@@ -28,6 +28,4 @@ theorem exists_power_and_line (S : System X) : ∃ (n : ℕ) (f : Line X), ((∃
 
 variable {F R : Type} [OpField F] [Algebra Qbar F] [OpField R] [Algebra Qbar R] [IsHard (lin R)] [AlgClosed R] (γ : Germs F R)
 
-def first (S : System X) : Λ (obj X).var γ := chernΛ γ (Classical.epsilon fun f => Gives S f.2)
-
 end Arakelov.Flag

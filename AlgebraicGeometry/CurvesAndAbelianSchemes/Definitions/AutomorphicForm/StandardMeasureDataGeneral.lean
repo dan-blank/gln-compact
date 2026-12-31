@@ -1,12 +1,12 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.StandardMeasureDataCompact
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.ArithmeticCuspRealization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.SiegelCovering
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.HeckeEigensystem
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.LocalHecke.HeckePair
 
 set_option autoImplicit false
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open NumberField.AdelicHaar NumberField.AdelicLevel NumberField.AdelicBox
-open AutomorphicForm AutomorphicForm.AdelicSiegelSet AutomorphicForm.SiegelCovering
+open AutomorphicForm AutomorphicForm.AdelicSiegelSet
 
 noncomputable section
 

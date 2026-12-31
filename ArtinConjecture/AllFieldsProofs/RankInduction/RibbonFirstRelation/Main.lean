@@ -162,11 +162,6 @@ def TM {k : ℕ} (𝔶 : Ideal (𝒰 O D.K (k + k + 1))) (b : ℕ) (X : Finset D
       (uS O D.K k).map (d ∘ subMap O _ _ (k + 1) k) =
         ((uS O D.K k).map (Ideal.Quotient.mkₐ O z ∘ subMap O _ _ (k + 1) k)).tw ψ
 
-example (𝔜 : Chain O A) (I : ℕ → ∀ n, ℕ → D.K.Lev → ℕ → Ideal (𝕋 O D.K n)) (H : LadderSegmentFamilies 𝔜 I) {a k b : ℕ}
-    (h : IsSeg D a k b) : ∀ᶠ S in high A, IsSwapStableAtLevel 𝔜 I a k b S := H.swap_jet h
-
-example {k b : ℕ} {𝔶 : Ideal (𝒰 O D.K (k + k + 1))} (y : IsBase A 𝔶) (h : b + 2 * D.b ≤ k) (X : Finset D.K.Prime) :
-    ∀ᶠ S in far A, TM 𝔶 b X S := y.tied_move h X
 end moved
 
 section moved2

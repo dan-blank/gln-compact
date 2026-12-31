@@ -123,37 +123,4 @@ theorem IsLogEdge.needs_part (h : IsLogEdge ψ) (l : ∀ u, ψ u ≤ t) (m : Mea
   · filter_upwards [piWeight_atEnds a b logCostWidthConstant p] with i k z _
     simp only [k, Pi.mul_apply, Line.weight, e, h.ω_blowUp, mul_pow _ _ (expo t i), mul_assoc]
 
-theorem IsLogEdge.coprime {K : Lin} [Tensor K] [ValuedField K] [AdicField σ K] (h : IsLogEdge ψ) (l : ∀ u, ψ u ≤ t) (p : 0 < t) (m : MeasurableSet Z)
-    (T : DisjointFramings K A) {a b : A} (w : ∀ c, atEnds a b (graphCostWidth * (3 * t)) c < (T c).w) :
-    T.ideal 1 ≤ T.ideal (graphWeight a b (Z.indicator ψ)) ⊔ T.ideal (graphWeight a b (Zᶜ.indicator ψ)) := by
-  classical
-  have q (Y) {g z δ} (n : Nearest (hsMap a) (hsMap b) (support ψ) g z δ) : graphGap a b (Y ∩ support ψ) g z = _ :=
-    (finprod_congr fun _ => finprod_eq_if.trans (by convert rfl using 2 <;> rfl)).trans (n.graphsOf (inter_subset_right (s := Y)) gap_of_far)
-  have k := Forests.skoda (L := T.label) (j := T.cocycle) (r := fun k => graphGap a b (![Z, Zᶜ] k ∩ support ψ)) (t := 2 * t) (w := 3 * t)
-    (fun k => isNef_graphGap a b (.inter (by fin_cases k; exacts [m, m.compl]) (measurableSet_support h.measurable)) (h.isCompact inter_subset_right)
-      (h.isEdge.sparse.mono le_rfl inter_subset_right)) (fun _ _ _ _ => graphGap_smul ..)
-    (Needs.one.isWide fun c => sub_pos.2 (w c)) (fun _ => graphGap_le_one _ _ _) (Needs.one.keeps_mul _) (by
-      have o : 0 ≤ 3 * t := by positivity
-      filter_upwards [piWeight_atEnds a b graphCostWidth o,
-        eventually_all.2 fun c => metric_add (σ := σ) (sub_pos.2 (w c)).le (atEnds_nonneg a b (mul_nonneg graphCostWidth.cast_nonneg o) c)] with i e f g z
-      simp only [sub_add_cancel] at f
-      simp only [← e g, piWeight, f, Finset.prod_mul_distrib, Pi.one_apply, mul_one]) (by positivity) (by linarith)
-  refine (Forests.T_mono (.of_forall fun i g z => le_mul_of_one_le_right' (one_le_pow₀ ?_))).trans (k.trans (iSup₂_le fun x ⟨_, e⟩ => ?_))
-  · obtain ⟨δ, n⟩ := exists_nearest (hsMap a) (hsMap b) h.sparse g z
-    by_cases c : Lam.shift (g a) (g b) δ ∈ Z
-    exacts [Finset.le_sup_of_le (Finset.mem_univ 1) (by simp [q _ n, c]), Finset.le_sup_of_le (Finset.mem_univ 0) (by simp [q _ n, c])]
-  have r (k) (c : t ≤ x k) : ∀ᶠ i : σ in σ.𝒰, ∀ g z, T.metric i g z * 1 * ∏ k, graphGap a b (![Z, Zᶜ] k ∩ support ψ) g z ^ expo (x k) i ≤
-      T.metric i g z * gapWeight (hsMap a) (hsMap b) ((![Z, Zᶜ] k).indicator ψ) i g z := by
-    filter_upwards [h.finite.eventually_all.2 fun y m => scaledExponent_mono (σ := σ) (((forall_mem_range (p := (· ≤ t))).2 l y m).trans c)] with i e g z
-    obtain ⟨δ, n⟩ := exists_nearest (hsMap a) (hsMap b) h.sparse g z
-    grw [mul_one, Finset.prod_le_prod_of_subset_of_le_one (Finset.subset_univ {k}) fun _ _ _ => pow_le_one' (graphGap_le_one ..) _]
-    rw [Finset.prod_singleton, q _ n, n.gapWeight (by simp)]
-    split_ifs with s
-    · rw [indicator_of_mem s.1]; exact mul_le_mul_right (pow_le_pow_right_of_le_one' (gap_le_one ..) (e _ ⟨_, rfl⟩)) _
-    · rw [← support_indicator, notMem_support] at s
-      rw [s]; simp
-  rw [Fin.sum_univ_two] at e
-  obtain c | c : t ≤ x 0 ∨ t ≤ x 1 := by grind
-  exacts [le_sup_of_le_left (Forests.T_mono (r 0 c)), le_sup_of_le_right (Forests.T_mono (r 1 c))]
-
 end SteinbergRankThree.Bundles

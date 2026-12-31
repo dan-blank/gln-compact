@@ -1,4 +1,5 @@
-import GaussianModel.SteinbergRankThree.Frames.Forms.Wronskians.Operator
+import GaussianModel.SteinbergRankThree.Frames.Forms.Wronskians.Monomials
+import GaussianModel.SteinbergRankThree.Lamination.Diagonals.TaylorIdentities
 import GaussianModel.SteinbergRankThree.Frames.Forms.Wronskians.LocalGeneration
 
 noncomputable section
@@ -35,51 +36,6 @@ theorem le_realDim_of_generates_jets {P H κ : Type} [Leaf P] [TopologicalSpace 
     ENNReal.ofReal_le_ofReal_iff (add_nonneg ENNReal.toReal_nonneg (Finset.sum_nonneg n))] at c
   simpa [sub_mul, realModuleDim₂, Finset.mul_sum, mul_left_comm h] using c
 
-theorem integral_steps {α : Gt → ℝ} (s : IsSimple α) {Z : Set G} (m : MeasurableSet Z) (c : IsCompact (closure Z)) (l : support α ⊆ onLeaf 1 '' Z) :
-    haarRatio * ∫ u, α u ^ 2 = ∑ t ∈ s.finite.toFinset, volume.real (Z ∩ onLeaf 1 ⁻¹' (α ⁻¹' {t})) * t ^ 2 := by
-  classical
-  have n (t) := ((isOpenEmbedding_onLeaf 1).measurableEmbedding.measurableSet_image.2 m).inter (s.measurable (.singleton t))
-  have e (u) : α u ^ 2 = ∑ t ∈ s.finite.toFinset, (onLeaf 1 '' Z ∩ α ⁻¹' {t}).indicator (fun _ => t ^ 2) u := by
-    by_cases h : u ∈ onLeaf 1 '' Z
-    · simp [Set.indicator, h, -Set.mem_image]
-    · simpa [Set.indicator, h, -Set.mem_image] using mt (@l u) h
-  simp only [e]
-  rw [integral_finsetSum _ fun t _ => (integrable_indicator_iff (n t)).2 (integrableOn_const <| measure_ne_top_of_subset
-    (Set.inter_subset_left.trans (Set.image_mono subset_closure)) (c.image (continuous_onLeaf _)).measure_ne_top), Finset.mul_sum]
-  simp only [integral_indicator_const _ (n _), volume_onLeaf 1, Set.image_inter_preimage, smul_eq_mul, mul_assoc]
-
 variable {J : Type} [Fintype J] [DecidableEq J] {L : Cuts K (Option J → Hs) (Option J → G)} {s e : L.Fun} {Z : Option J → Set G}
-
-theorem Slow.mul_area_le_realModuleDim (S : Slow σ J t q h) (z : 0 ≤ h) (f : Fills L (.pi .univ Z) (box L (fun _ => S.y) fun _ => t) (s + (e - L.app S.op e)))
-    (m : ∀ a, MeasurableSet (Z a)) (w : .pi .univ Z ⊆ L.window) (c : IsCompact (closure (Z none))) {A : Option J → Profile 𝔾} (b : ∀ u, A none u ≤ t)
-    (l : support (A none) ⊆ onLeaf 1 '' Z none) (p : ∀ j : J, ∀ g ∈ Z j, t ≤ A j (onLeaf 1 g)) :
-    (1 - h) * (L.unit / 2 * ∏ j : J, volume.real (Z j) * (t ^ 2 / 2)) * (haarRatio * (A none).area) ≤
-      realModuleDim₂ ((span _ {s}).map (L.boxKer Finset.univ.toList (fun _ => point S.y) (A ·)).mkQ) := by
-  refine le_of_tendsto (((tendsto_below (A none)).const_mul _).const_mul _) (eventually_mem_nhdsWithin.mono fun ε (o : 0 < ε) => ?_)
-  have a := isSimple_below o (A none)
-  have u := below_le o (A none)
-  rw [integral_steps a (m none) c (support_below.trans l)]
-  generalize below ε (A none) = α at a u
-  have i (k : a.finite.toFinset) : k.1 ∈ Set.Icc 0 t := let ⟨x, e⟩ := a.finite.mem_toFinset.1 k.2; e ▸ ⟨a.nonneg x, (u x).trans (b x)⟩
-  let Y (k : a.finite.toFinset) (j : Option J) := j.elim (Z none ∩ onLeaf 1 ⁻¹' (α ⁻¹' {k.1})) fun j => Z j
-  have M (k) : ∀ j, MeasurableSet (Y k j) := Option.rec ((m _).inter (measurable_onLeaf 1 (a.measurable (.singleton _)))) fun _ => m _
-  have Yl (k) : Set.univ.pi (Y k) ⊆ Set.univ.pi Z := Set.pi_mono (Option.rec (fun _ => Set.inter_subset_left) fun _ _ => le_rfl)
-  convert le_realDim_of_generates_jets (L := L) (s := s) (e := e) z (fun k => .univ_pi (M k))
-    (fun k j n => Set.disjoint_left.2 fun g x y => n (Subtype.ext ((x none trivial).2.symm.trans (y none trivial).2)))
-    (fun k => isProjection_taylorBox (t := (·.elim k.1 fun _ => t)) (fun _ : Option J => S.y) (Option.rec (i k).1 fun _ => S.pos.le))
-    (IsOper.id.sub S.isOper) (fun k => ?_) (fun u => (f u).imp fun c f k => ?_) fun k x n => mem_boxKer.1 n _ _ _ ?_ using 1
-  · rw [mul_assoc, ← Finset.sum_coe_sort, Finset.mul_sum]
-    congr! 2 with k
-    rw [Set.inter_eq_left.2 ((Yl k).trans w)]
-    simp only [Measure.real, volume_pi_pi, ENNReal.toReal_prod]
-    simp only [Fintype.prod_option, Y, Option.elim, Finset.prod_mul_distrib]; ring
-  · convert S.rankLe (i k).1 using 1; simp only [Fintype.prod_option, Option.elim, Finset.prod_const, Finset.card_univ]; ring
-  · have E (s) : L.only (.pi .univ (Y k)) (box L (fun _ => S.y) (·.elim k.1 fun _ => t) s) =
-        L.only (.pi .univ (Y k)) (box L (fun _ => S.y) (·.elim k.1 fun _ => t) (L.only (.pi .univ Z) (box L (fun _ => S.y) (fun _ => t) s))) := by
-      rw [← only_box (.pi .univ Z), L.only_only (.univ_pi (M k)) (.univ_pi m), Set.inter_eq_left.2 (Yl k), ← Module.End.mul_apply (box ..),
-        box_mul_box (t := fun a : Option J => a.elim k.1 fun _ => t) (u := fun _ => t) (Option.rec (i k).2 fun _ => le_rfl)]
-    erw [L.app_sub .id S.isOper, L.app_id, ← box, E, E u, ← f, map_smul, map_smul]; rfl
-  rintro (_ | j)
-  exacts [⟨M k _, 1, one_smul .., fun g x => x.2.symm.trans_le (u _)⟩, ⟨m _, 1, one_smul .., p j⟩]
 
 end SteinbergRankThree.Lam.Wronskian

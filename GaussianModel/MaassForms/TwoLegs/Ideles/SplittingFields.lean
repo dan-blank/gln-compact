@@ -66,42 +66,6 @@ include Q in
 theorem norm_ratCast (q : ℚ) : ‖(q : E)‖ = ‖(q : ℚ_[ℓ])‖ := by
   simpa only [Rat.cast_zero, mul_zero, sub_zero, norm_zero, max_eq_left (_root_.norm_nonneg _)] using Q.norm_eq q 0
 
-theorem exists_congruent [CompleteSpace E] (i j : ℤ) : ∃ Q' : Quadratic ℓ E, Q'.tr = Q.tr + ℓ * i ∧ Q'.nm = Q.nm + ℓ * j := by
-  have P : ℓ.Prime := Fact.out
-  have : IsUltrametricDist E := IsUltrametricDist.isUltrametricDist_of_forall_norm_natCast_le_one fun n => by
-    rw [← Rat.cast_natCast, norm_ratCast Q]; exact mod_cast Padic.norm_int_le_one n
-  have e (a b : ℤ) : ‖(a : E) - Q.z * b‖ = max ‖(a : ℚ_[ℓ])‖ ‖(b : ℚ_[ℓ])‖ := by simpa using Q.norm_eq a b
-  have lt : (ℓ : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (mod_cast P.one_lt)
-  let c := ((ℓ * j : ℤ) : E) - Q.z * (ℓ * i : ℤ)
-  let d := ((Q.tr + ℓ * i : ℤ) : E) - Q.z * (2 : ℤ)
-  have hc : ‖c‖ ≤ (ℓ : ℝ)⁻¹ := by
-    rw [e, max_le_iff]; push_cast; simp only [norm_mul, Padic.norm_p]
-    constructor <;> exact mul_le_of_le_one_right (by positivity) (Padic.norm_int_le_one _)
-  have hd : ‖d‖ = 1 := (e ..).trans <| (max_le (Padic.norm_int_le_one _) (Padic.norm_int_le_one _)).eq_of_not_lt fun h => by
-    simp only [max_lt_iff, Padic.norm_intCast_lt_one_iff, Int.dvd_add_self_mul] at h
-    refine (Padic.norm_intCast_lt_one_iff.2 ((h.2.trans (Int.two_dvd_mul_add_one Q.nm)).sub (h.1.mul_right Q.nm))).ne ?_
-    convert norm_det Q ![Q.nm, 1] using 2 <;> simp [det_times, Padic.norm_int_le_one]; ring
-  have maps : Set.MapsTo (fun h => (c + h ^ 2) / d) (Metric.closedBall 0 (ℓ : ℝ)⁻¹) (Metric.closedBall 0 (ℓ : ℝ)⁻¹) := fun h m => by
-    rw [mem_closedBall_zero_iff] at *
-    rw [norm_div, hd, div_one]
-    exact (IsUltrametricDist.norm_add_le_max ..).trans (max_le hc (by simpa only [sq, mul_one] using norm_mul_le_of_le m (m.trans lt.le)))
-  obtain ⟨h, m, f, -⟩ := ContractingWith.exists_fixedPoint' (K := (ℓ : NNReal)⁻¹) Metric.isClosed_closedBall.isComplete maps
-    ⟨by simpa [← NNReal.coe_lt_coe] using lt, .of_dist_le_mul fun x y => by
-      simp only [Subtype.dist_eq, dist_eq_norm, Set.MapsTo.val_restrict_apply]
-      rw [← sub_div, norm_div, hd, div_one, add_sub_add_left_eq_sub, sq_sub_sq]
-      exact norm_mul_le_of_le ((IsUltrametricDist.norm_add_le_max ..).trans
-        (max_le (mem_closedBall_zero_iff.1 x.2) (mem_closedBall_zero_iff.1 y.2))) le_rfl⟩ (Metric.mem_closedBall_self (by positivity))
-    (edist_ne_top _ _)
-  have f := (div_eq_iff (norm_ne_zero_iff.1 (ne_zero_of_eq_one hd))).1 f.eq
-  refine ⟨⟨Q.z + h, Q.tr + ℓ * i, Q.nm + ℓ * j, by simp only [c, d] at f; push_cast at f ⊢; linear_combination f + Q.root, fun a b => ?_⟩, rfl, rfl⟩
-  obtain rfl | n := eq_or_ne b 0
-  · simpa using Q.norm_eq a 0
-  have : ‖-(h * b)‖ < ‖a - Q.z * b‖ := by
-    rw [Q.norm_eq, norm_neg, norm_mul, norm_ratCast Q]
-    exact lt_max_of_lt_right (mul_lt_of_lt_one_left (norm_pos_iff.2 (mod_cast n)) ((mem_closedBall_zero_iff.1 m).trans_lt lt))
-  rw [← Q.norm_eq, ← max_eq_right this.le, ← IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm this.ne]
-  congr 1; ring
-
 theorem exists_larger (P : p.Prime) (im : Q.tr ^ 2 < 4 * Q.nm) (sp : SplitsAt Q p) (g : ¬Generates Q) :
     ∃ Q' : Quadratic ℓ E, SplitsAt Q' p ∧ ∃ k : ℕ, 1 < k ∧ 4 * Q.nm - Q.tr ^ 2 = k ^ 2 * (4 * Q'.nm - Q'.tr ^ 2) := by
   have := Fact.mk P

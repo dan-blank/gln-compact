@@ -70,7 +70,4 @@ theorem inv_le (x : GL (Fin n) F) {c : ℝ} (c1 : 1 ≤ c) (h : ∀ a b, ‖x.va
     · rw [norm_zero]; linarith
   · exact h _ _
 
-example {k : Type} [Field k] [NumberField k] (v : Pl k) [ProperSpace (v.adicCompletion k)] (μ : Measure (v.adicCompletion k)) [μ.IsAddHaarMeasure] :
-    OpensMeasurableSpace (Mx n (v.adicCompletion k)) ∧ IsFiniteMeasureOnCompacts (Measure.pi fun _ : Fin n => Measure.pi fun _ : Fin n => μ) := ⟨inferInstance, inferInstance⟩
-
 end GeneralLinearForms.Proofs₂.LocalZetaFiniteSum

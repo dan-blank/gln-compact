@@ -10,14 +10,9 @@ variable [Datum] {Z : Flow} {K : Lin} [Tensor K] [Complete K] {W : Weil Z} {σ :
 
 namespace Takes
 
-theorem unique (a : 𝓢.Takes y A X) (b : 𝓢.Takes y A Y) : X = Y := 𝓢.incl.eq_iff.1 (a.val.symm.trans b.val)
-
 theorem rk_eq (a : 𝓢.Takes y A X) : rk X = rk A := by rw [← 𝓢.incl.rk_eq, ← a.val, (𝓢.val y).rk_eq]
 
 theorem mono (a : 𝓢.Takes y A X) (b : 𝓢.Takes y B Y) (l : A ≤ B) : X ≤ Y := by simpa [a.val, b.val] using (𝓢.val y).mono l
-
-theorem dist_le (a : 𝓢.Takes y A X) (b : 𝓢.Takes y B Y) : dist X Y ≤ dist A B := by
-  rw [← 𝓢.incl.dist_eq, ← a.val, ← b.val]; apply (𝓢.val y).dist_le
 
 protected theorem on {S} (a : 𝓢.Takes y A X) (o : On S A) : On S X := 𝓢.incl.on_iff.1 (a.val ▸ (𝓢.val y).on o)
 

@@ -14,7 +14,6 @@ import AbelianVarieties.UniformBounds.LatticeBounds.Smallness
 import AbelianVarieties.UniformBounds.Periods.CoherentResidues
 import AbelianVarieties.UniformBounds.AndrePinkZannier.OrbitDensity
 import AbelianVarieties.UniformBounds.AndrePinkZannier.CountLevelChange
-import AbelianVarieties.UniformBounds.AndrePinkZannier.Part04
 import AbelianVarieties.UniformBounds.AndrePinkZannier.RationalElementDensity
 import AbelianVarieties.UniformBounds.AndrePinkZannier.Degrees
 import AbelianVarieties.UniformBounds.AndrePinkZannier.Dimension

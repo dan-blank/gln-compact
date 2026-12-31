@@ -92,31 +92,7 @@ variable {k : Fld} [NumberField k] [IsCMField k]
 def Loc (k : Fld) [NumberField k] (n : ℕ) : Prop := ∀ (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n)) w,
   Pi.IsLoc w (Pi.loc w) ∧ ∀ σ, Pi.IsLoc w σ → AutomorphicRepresentationsGL.IsIsomorphicRep σ (Pi.loc w)
 
-noncomputable def tS (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n)) (i : HeckeOperatorIndex₃ Z.F) : ℂ :=
-  Classical.epsilon (IsHeckeSumScalarOnFixed (Pi.loc i.1.1) (SymplecticTransfer.IntegralGLSubgroup _ _) ((Z.Q.J i).image (splitPlaceProjection C i.1.2.1)))
-
-theorem heckeEigenvalue_eq_sum_satake (T : FirstHeckeOperatorFrobeniusTrace) (hn : 0 < n) (hL : Loc k n) (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n)) (i : HeckeOperatorIndex₃ Z.F)
-    (h : (Pi.loc i.1.1).Sph) : IsHeckeSumScalarOnFixed (Pi.loc i.1.1) (SymplecticTransfer.IntegralGLSubgroup _ _) ((Z.Q.J i).image (splitPlaceProjection C i.1.2.1)) (tS Z Pi i) ∧
-    ∀ P hP ho, tS Z Pi i =
-      (SymmetricPowerDeduction.Loc.sat (AutomorphicRepresentationsGL.rec' (pt i.1.1 P hP ho) _ ((Pi.loc i.1.1).tw ((1 - (n : ℂ)) / 2)))).sum := by
-  have a : ∀ P hP ho, IsHeckeSumScalarOnFixed (Pi.loc i.1.1) (SymplecticTransfer.IntegralGLSubgroup _ _) ((Z.Q.J i).image (splitPlaceProjection C i.1.2.1))
-      (SymmetricPowerDeduction.Loc.sat (AutomorphicRepresentationsGL.rec' (pt i.1.1 P hP ho) _ ((Pi.loc i.1.1).tw ((1 - (n : ℂ)) / 2)))).sum :=
-    fun P hP ho => T (pt i.1.1 P hP ho) n _ _ _ _ hn (hL Pi _).1.1 h i.2.2.2.2 (Z.Q.eq i) (Z.Q.repsL i)
-  obtain ⟨P, hP, ho⟩ := WeilDeligneTheory.exists_over k i.1.1
-  have b := Classical.epsilon_spec ⟨_, a P hP ho⟩
-  exact ⟨b, fun P hP ho => b.uniq h (a P hP ho)⟩
-
 variable {c ι}
-def Same' (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → (∀ j, Fin (c.d j)) → ℂ)) (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n)) : Prop :=
-  ∀ w ∉ S, conjPlace k w ≠ w → ∀ ψ : Spl B n w, ∃ σ, Comp (c.τ ι) π ψ σ ∧ Pi.IsLoc w σ
-
-theorem eigen (T : FirstHeckeOperatorFrobeniusTrace) (hn : 0 < n) (hL : Loc k n) {π Pi} (hπ : Const (RationalPoints B C) (c.τ ι) π)
-    (h : Same' (ι := ι) π Pi) (i : HeckeOperatorIndex₃ Z.F) (hs : (Pi.loc i.1.1).Sph) {v} (hv : v ∈ π)
-    (hf : ∀ k ∈ Z.F.K ⊓ LocalUnitarySubgroup₂ B C i.1.1, act (c.τ ι) k v = v) :
-    ∑ j ∈ Z.Q.J i, act (c.τ ι) j v = tS Z Pi i • v := by
-  obtain ⟨σ, a, b⟩ := h _ i.2.1 i.2.2.1 i.1.2.1
-  exact hecke_scalar Z.H Z.Q hπ i a _ ((heckeEigenvalue_eq_sum_satake Z T hn hL Pi i hs).1.aut
-    (isConjugateRep_refl_of_iso (repIso_symm₇ ((hL Pi _).2 σ b)))) hv hf
 end
 end DefiniteUnitaryGroup
 end

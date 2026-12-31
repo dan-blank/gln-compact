@@ -8,33 +8,6 @@ open GaussianFoundations Maass RankTwoForms Half Lam Bundles Filter Submodule
 open scoped ENNReal
 variable [Datum] {σ : Scale} {K : Lin} [Tensor K] [ValuedField K]
 
-variable (K) in
-theorem exists_diffuse [AdicField σ K] {S : Set Site} (c : S.Countable) : ∃ (t : Bop K) (U : Set Site), U.Finite ∧ Disjoint S U ∧ IsDiffuse t U := by
-  obtain ⟨R, d, o⟩ := exists_chart_one (K := K) (ι := fun i => Fin (σ.N i + 1)) (by simpa using Scale.Poly.N.add (.const 1))
-    (.of_forall fun _ => ⟨0⟩) c
-  let t (i) : Matrix (Fin (σ.N i + 1)) _ Cl := .diagonal fun k => k.1
-  let g (e : ∀ i, Fin (σ.N i + 1)) (i) : Matrix (Fin (σ.N i + 1)) (Fin (σ.N i + 1)) Cl := .of fun u v => if v = u + e i then 1 else 0
-  have T : Ordinary t := .of_int ⊥ fun i u v => by simp [t, Matrix.diagonal_apply, ite_mem]
-  have G (e) : Ordinary (g e) := .of_int ⊥ fun i u v => by simp [g, ite_mem]
-  have e : ordOp K R (g fun _ => 1) * ordOp K R (g fun _ => -1) = 1 := by
-    rw [← ordOp_mul R (G _) (G _), ← ordOp_eq_one.2 o]; congr 1; ext i u v
-    rw [Matrix.mul_apply, Finset.sum_eq_single (u + 1)] <;> simp +contextual [g, Matrix.one_apply, eq_comm (a := v)]
-  refine ⟨ordOp K R t, R.sites, R.sites.finite_toSet, d, on_ordOp .., norm_ordOp_le_one R (C := 1) (.of_forall fun i u v => ?_),
-    ⟨_, _, e, mul_eq_one_comm.1 e⟩, on_ordOp .., norm_ordOp_le_one R (C := 1) (.of_forall fun i u v => ?_), ?_⟩
-  · by_cases h : u = v <;> simp [t, h, IsUltrametricDist.norm_natCast_le_one]
-  · by_cases h : v = u + 1 <;> simp [g, h]
-  have G := G fun _ => 1
-  dsimp only
-  rw [add_mul, one_mul, ← ordOp_mul R, ← ordOp_mul R, ← ordOp_add R, ← sub_eq_zero, ← ordOp_sub R, ← Bop.rank_eq_zero]
-  refine le_antisymm ((rank_ordOp_le ..).trans (ordRank_le_of_rank (.of_forall fun _ => ⟨0⟩) fun s p => ?_)) (Bop.rank_nonneg _)
-  filter_upwards [(σ.tendsto_cast.const_mul_atTop p).eventually_ge_atTop 1] with i l
-  rw [show g (fun _ => 1) i * t i - (t i * g (fun _ => 1) i + g (fun _ => 1) i) = .vecMulVec (Pi.single (.last _) 1) (Pi.single 0 (-(σ.N i + 1))) by
-    ext u v
-    obtain ⟨u, rfl⟩ | rfl := u.eq_castSucc_or_eq_last
-    · by_cases h : v = u.succ <;> simp [t, g, h, Matrix.vecMulVec_apply]
-    · by_cases h : v = 0 <;> simp [t, g, h, Matrix.vecMulVec_apply]]
-  grw [Matrix.rank_vecMulVec_le]; simp; linarith
-
 variable {A V G : Type*} [CommRing A] [AddCommGroup V] [Module (Bop K)ᵐᵒᵖ V] [Module A V] [AddCommMonoid G] {T : G → Submodule (UnitBallSubring₆ K) V}
   {m : Matrix (Fin 2) (Fin 2) A} {μ a : G} {s : V}
 

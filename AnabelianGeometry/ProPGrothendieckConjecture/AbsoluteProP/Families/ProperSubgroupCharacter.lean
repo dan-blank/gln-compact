@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteProP.Statement
+import AnabelianGeometry.ProPGrothendieckConjecture.Statement
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteProP.LocalFieldSteps
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Statements.GaussPoint
 

@@ -50,12 +50,6 @@ theorem excess_cellKer_le_integral_sub {ψ φ : Gt → ℝ} (a : IsSimple ψ) (b
     grw [← F.excess_cellKer_le_integral_sub (isSimple_below p ψ) (isSimple_above p φ) (fun u => (below_le p ψ u).trans ((l u).trans (le_above p φ u))) x,
       cellKer_anti (le_above p φ), cellKer_anti (below_le p ψ)]
 
-theorem tendsto_excess_steps (x) (ψ : Profile 𝔾) : Tendsto
-    (fun ε => exc (F.source.sub (F.label.cellKer x (below ε ψ))) (F.source.sub (F.label.cellKer x (above ε ψ)))) (𝓝[>] 0) (𝓝 0) :=
-  squeeze_zero' (.of_forall fun _ => exc_nonneg ..) (eventually_mem_nhdsWithin.mono fun _ p =>
-    F.excess_cellKer_le_integral_sub (isSimple_below p ψ) (isSimple_above p ψ) (fun u => (below_le p ψ u).trans (le_above p ψ u)) x)
-    (by simpa using ((tendsto_above ψ).sub (tendsto_below ψ)).const_mul F.label.cellUnit)
-
 @[simps w] def copy (g : Equiv.Perm Site) : Framing K := ⟨F.label.copy g, F.w, F.pos, F.source.copy g⟩
 
 theorem frame_copy (g) : (F.copy g).frame = F.frame.move g :=
@@ -68,11 +62,6 @@ end Framing
 theorem Label.exists_framing (L : Label K Hs Γ G) {w : ℝ} (p : 0 < w) : ∃ F : Framing K, F.w = w ∧ F.label.window = L.window :=
   let ⟨_, T, _⟩ := L.exists_shrink_source (canonical w) Set.countable_empty; ⟨⟨_, w, p, T⟩, rfl, rfl⟩
 
-theorem Label.exists_framing_disjoint (L : Label K Hs Γ G) {w : ℝ} (p : 0 < w) {S : Set Site} (c : S.Countable) :
-    ∃ F : Framing K, F.w = w ∧ F.label.window = L.window ∧ Disjoint S F.source.sites :=
-  let ⟨F, a, b⟩ := L.exists_framing p
-  let ⟨g, d⟩ := Site.exists_disjoint F.source.countable c; ⟨F.copy g, a, b, d⟩
-
 variable (K) in
 def frames : Set (Frame K 𝔾 Point) := {T | ∃ (F : Framing K) (g : 𝔾), F.frame.translate g = T}
 
@@ -81,8 +70,6 @@ variable {T : Frame K 𝔾 Point}
 theorem Framing.frame_mem (F : Framing K) : F.frame ∈ frames K := ⟨F, 1, by simp⟩
 
 theorem translate_mem_frames (h : T ∈ frames K) (g) : T.translate g ∈ frames K := let ⟨F, u, e⟩ := h; ⟨F, u * g, by simp [← e]⟩
-
-theorem move_mem_frames (h : T ∈ frames K) (g) : T.move g ∈ frames K := let ⟨F, u, e⟩ := h; ⟨F.copy g, u, by rw [F.frame_copy, ← e]; rfl⟩
 
 theorem Label.exists_frame (L : Label K Hs Γ G) {w : ℝ} (p : 0 < w) : ∃ T ∈ frames K, T.width = w :=
   let ⟨F, e, _⟩ := L.exists_framing (div_pos p rate_pos); ⟨_, F.frame_mem, by rw [F.frame_width, e, mul_div_cancel₀ _ rate_pos.ne']⟩

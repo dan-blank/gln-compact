@@ -986,11 +986,6 @@ theorem CommuteModIdeal.mul (ha : a ∈ L.hecke) (hb : b ∈ L.hecke) (h : Commu
   unfold CommuteModIdeal
   convert this using 1
   noncomm_ring
-theorem CommuteModIdeal.smul (s : S) (h : CommuteModIdeal L a c) : CommuteModIdeal L (s • a) c := by
-  have := L.ideal.mul_mem_left (algebraMap S _ s) h
-  unfold CommuteModIdeal
-  convert this using 1
-  rw [Algebra.smul_def, mul_sub, mul_assoc, ← mul_assoc c, ← Algebra.commutes s c, mul_assoc]
 theorem CommuteModIdeal.congr {a' : MonoidAlgebra S 𝒢} (hc : c ∈ L.hecke) (h : a - a' ∈ L.ideal) (h' : CommuteModIdeal L a' c) : CommuteModIdeal L a c := by
   have := L.ideal.add_mem h' (L.ideal.sub_mem (hc _ h) (L.ideal.mul_mem_left c h))
   unfold CommuteModIdeal

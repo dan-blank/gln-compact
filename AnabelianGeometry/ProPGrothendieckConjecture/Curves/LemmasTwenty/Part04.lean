@@ -25,15 +25,6 @@ def SL : Prop := CurveTowers.F.ForAllDerivationFields fun p _ F _ _ v D L => ∀
 def SmoothLayersFormModPower : Prop := AV fun p _ Y T v D ζ U s => (∃ I : Subgroup Y.Q, I = DistinguishedElements T v ∧ IsClosed (I : Set Y.Q) ∧ ∀ d ∈ I, ∀ a, v (T.af d a) = v a) ∧ (∀ d ∈ U, ∀ a, D (T.af d a) = T.af d (D a)) ∧
   (∀ O : OpenSubgroup Y.Q, O.toSubgroup ≤ U → (∃ s', IsSmoothWithCoordinate v D (fx _ T.af O) s') ∧ (DistinguishedElements T v ∩ U ⊆ O → IsSmoothWithCoordinate v D (fx _ T.af O) s)) ∧
   ∀ (e : U →* Multiplicative ℤ_[p]) m, Continuous e → (∃ y, Km T ζ e m y) ∧ ∀ r y, Km T ζ e m y → v (p ^ m * D s) < r → IsLeadApproximation T v D ζ e (p ^ m * D y / y) r
-def ForAllTowersWithRadii (R : ∀ (p : ℕ) [Fact p.Prime] (Y : Su p) (T : BranchedGaloisCover (Qb p) Y.Q) (J : Type), (J → AbsoluteValue T.KK ℝ) → Derivation (Qb p) T.KK T.KK → (ℕ → Qb p) → (J → ℝ) → (_ _ : Subgroup Y.Q) → (J → T.KK) → Prop) : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Y : Su p) (T : BranchedGaloisCover (Qb p) Y.Q) (J : Type) [Finite J] (v : J → AbsoluteValue T.KK ℝ) D (ζ : ℕ → Qb p) (r : J → ℝ) N (U : OpenSubgroup Y.Q) (s : J → _), (∀ m, IsPrimitiveRoot (ζ m) (p ^ m) ∧ ζ (m + 1) ^ p = ζ m) →
-    N ≤ U → (N.subgroupOf U.toSubgroup).Normal → EveryKillingClassIsNorm p N U.toSubgroup → (∀ j, IsNonarchimedean (v j) ∧ (∀ c : Qb p, v j (algebraMap _ _ c) = ‖c‖) ∧ 0 < r j ∧ IsSmoothWithCoordinate (v j) D (fx _ T.af U) (s j) ∧ ∀ u ∈ U, ∃ d ∈ DistinguishedElements T (v j), d⁻¹ * u ∈ N) →
-    R p Y T J v D ζ r N U.toSubgroup s
 def FormDivisionLemma : Prop := AV fun p _ Y T v D ζ U _ => ∀ (e e' : U →* Multiplicative ℤ_[p]) (r r' : ℝ), (∀ ρ > r, IsLeadApproximation T v D ζ e 0 ρ ∧ IsLeadApproximation T v D ζ e' 0 ρ) → 0 < r → r < r' →
   ∀ᶠ j in atTop, ∀ (V : Subgroup Y.Q) s, (∀ d, d ∈ V ↔ ∃ o : U, o = d ∧ (p : ℤ_[p]) ^ j ∣ (e o).toAdd ∧ (p : ℤ_[p]) ^ j ∣ (e' o).toAdd) → IsSmoothWithCoordinate v D (fx _ T.af V) s → ‖ζ 1 - 1‖ * v (p ^ j * D s) ≤ r'
-def TowerAuxiliaryStatement : Prop := ForAllTowersWithRadii fun _ _ _ T _ v D ζ r N U _ => ∀ K ≤ N, ∀ c > 0, ∀ X, X = KillingClassForms T v D ζ r K N U c → 0 ∈ X ∧ ∀ ξ ∈ X, (∀ μ, (∀ j, v j μ ≤ r j ∧ v j (μ - ξ) < c * r j) → μ ∈ X) ∧ ∀ ξ' ∈ X, ξ - ξ' ∈ X
-def G2 : Prop := ∀ (q : ℕ), ∀ c₀ < (1 : ℝ), ∃ c < (1 : ℝ), ForAllTowersWithRadii fun p _ _ T _ v D ζ r N U _ => p = q → ∀ ξ ∈ KillingClassForms T v D ζ r N N U c₀, ∀ ξ' ∈ KillingClassForms T v D ζ r N N U c₀,
-  ∃ μ ∈ KillingClassForms T v D ζ r N N U c, ∀ j, v j (μ ^ p - ξ ^ (p - 1) * ξ') ≤ (c * r j) ^ p
-def RootsOfClassForms : Prop := ∀ (q a : ℕ), ∀ c₀ < (1 : ℝ), ∃ c < (1 : ℝ), ForAllTowersWithRadii fun p _ _ T _ v D ζ r N U _ => p = q → (∀ j, v j p ≤ c) ∧ ∀ n (ξ : Fin n → Fin (p ^ a) → T.KK), (∀ i k, ξ i k ∈ KillingClassForms T v D ζ r N N U c₀) →
-  ∃ μ ∈ KillingClassForms T v D ζ r N N U c, ∀ j, v j (μ ^ p ^ a - ∑ i, ∏ k, ξ i k) ≤ (c * r j) ^ p ^ a
 end ProPGrothendieck.CurveTowers.T.K

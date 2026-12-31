@@ -73,19 +73,9 @@ structure Windows : Prop where
 
 def Fits (R ε : ℝ) (a : 𝒞.A) (y y' : CMPoint) (μ : Addr) : Prop := ∀ u, 𝒞.meanGap P R a y y' (re u) (re u * μ) ≤ ε
 
-def Matching : Prop := ∀ s : Finset 𝒞.A, (∀ a ∈ s, ↑(Addr.lattice 1) ⊆ 𝒞.periods a) → ∀ ε > 0, ∀ᶠ R in atTop, ∀ O ∈ 𝓝 (1 : Addr),
-  ∃ t : Finset 𝒞.A, ∃ δ > 0, ∀ P y y', good P y → good P y' → (∀ a ∈ t, 𝒞.gap P a y y' 0 0 ≤ δ) → ∃ μ ∈ O, ∀ a ∈ s, 𝒞.Fits P R ε a y y' μ
-
 structure IsFrobenius (y : CMPoint) (s : ℕ → ℝ) (h : ℕ → Addrˣ) : Prop where
   tendsto : Tendsto h atTop (𝓝 1)
   near (a) {ε : ℝ} : 0 < ε → ∀ᶠ n in atTop, ∀ u, dist (P.red (𝒞.val a y 0 (u * h n))) (P.red (𝒞.val a y (s n) u)) ≤ ε
-
-def Commutes : Prop := ∃ ε > 0, ∀ᶠ R in atTop, ∀ᶠ μ in 𝓝 (1 : Addr), ∀ P y y', good P y → good P y' → 𝒞.Fits P R ε 𝒞.ruler y y' μ →
-  ∀ s h h', 𝒞.IsFrobenius P y s h → 𝒞.IsFrobenius P y' s h' → ∀ᶠ n in atTop, realMat (h n * μ) = realMat (μ * h' n)
-
-def Distinct {Z : Flow} (W : Weil Z) (σ : Action Z K) : Prop := ∀ V ∈ 𝓝 (1 : Gt), ∃ t : Finset 𝒞.A, ∃ δ > 0, ∀ᶠ p : ℕ in atTop,
-  ∀ [Fact p.Prime] (P : Val K) {H} (𝒟 : W.Local p H) (s : Split ℚ_[p]) (v), s.IsAt v → s.Integral → (∀ z ∈ H, ∀ X : K.Sub Unit, P.red (σ z X) = P.red X) →
-    ∀ y y', good P y → good P y' → y.Ordinary 𝒟.emb s → y'.Ordinary 𝒟.emb s → (∀ a ∈ t, 𝒞.gap P a y y' 0 0 ≤ δ) → ∃ g ∈ V, g • y = y'
 
 end Coords
 end SteinbergRankThree.Separation

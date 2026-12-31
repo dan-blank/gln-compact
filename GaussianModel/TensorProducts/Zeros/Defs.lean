@@ -31,31 +31,13 @@ def Datum.Small {q : ℕ} (D : Datum q) (a : ℕ → ℂ) (M t y θ θ' : ℝ) :
 
 def Sharp (a : ℕ → ℂ) (q : ℕ) : Prop := ∃ D : Datum q, ∀ ε > 0, ∀ᶠ t in atTop, ∀ y θ θ', |y| ≤ exp t → D.Small a (exp (ε * t)) t y θ θ'
 
-def Weak (a : ℕ → ℂ) (q : ℕ) : Prop := ∃ D : Datum q, ∀ ε > 0, ∀ y θ θ', ∀ᶠ t in atTop, D.Small a (exp (ε * t)) t y θ θ'
-
 def Holds (E : (ℕ → ℂ) → ℕ → Prop) : Prop := ∀ (I : Type) [Fintype I] [Nonempty I] (n : I → ℕ) (f : ∀ i, Eigenform (n i) ℚ), (∀ i, 2 ≤ n i) →
   ∃ a, (a = traces f ∨ a = conj (traces f)) ∧ {q : ℕ | q.Prime ∧ E a q}.Nontrivial
 
 def Geometry : Prop := Holds Sharp
 
-def WeakGeometry : Prop := Holds Weak
-
-theorem Sharp.weak {a q} : Sharp a q → Weak a q := .imp fun _ h ε e y θ θ' => by
-  filter_upwards [h ε e, tendsto_exp_atTop.eventually_ge_atTop |y|] with t h using h y θ θ'
-
-theorem Geometry.weak (h : Geometry) : WeakGeometry := fun I _ _ n f two => (h I n f two).imp fun _ => .imp_right (·.mono fun _ => .imp_right Sharp.weak)
-
-theorem wave_mem_Icc (y θ σ) : oscillatingProfile y θ σ ∈ Set.Icc (1 / 2) 1 := by
-  constructor <;> unfold oscillatingProfile <;> linarith [neg_one_le_cos (y * σ + θ), cos_le_one (y * σ + θ)]
-
 @[fun_prop] theorem contDiff_oscillation {k} (y θ) : ContDiff ℝ k (oscillatingProfile y θ) := by unfold oscillatingProfile; fun_prop
 
 @[fun_prop] theorem continuous_oscillatingProfile (y θ) : Continuous (oscillatingProfile y θ) := by unfold oscillatingProfile; fun_prop
-
-theorem abs_wave_sub_wave_le (y θ σ σ') : |oscillatingProfile y θ σ - oscillatingProfile y θ σ'| ≤ |y| * |σ - σ'| := by
-  have := abs_cos_sub_cos_le (y * σ + θ) (y * σ' + θ)
-  rw [add_sub_add_right_eq_sub, ← mul_sub, abs_mul] at this
-  rw [oscillatingProfile, oscillatingProfile, ← sub_div, add_sub_add_left_eq_sub, abs_div]
-  exact (div_le_self (abs_nonneg _) (by simp)).trans this
 
 end GaussianTensorProducts.Zeros

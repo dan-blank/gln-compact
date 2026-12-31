@@ -58,7 +58,6 @@ theorem has_iff : Has N F f ↔ ∃ (κ : Type) (_ : Finite κ) (Y : L.Sheaf κ)
 theorem has_pull : Has (N'.pull g) F f ↔ Has N' F (g ∘ₗ f) := .rfl
 
 namespace Has
-theorem anti (l : G ≤ F) (h : Has N F f) : Has N G f := Colon.anti l h
 theorem mono (l : N ≤ P) (h : Has N F f) : Has P F f := Colon.mono l h
 theorem sup (h : Has N F f) (k : Has N G f) : Has N (F ⊔ G) f := Colon.sup h k
 theorem add (h : Has N F f) (k : Has N F f') : Has N F (f + f') := Colon.add h k
@@ -72,19 +71,7 @@ theorem congr (h : Has N F f) (e : ∀ u ∈ vectors (sat F), f u = f' u) : Has 
 
 theorem sum {α : Type} {s : Finset α} {f : α → _} (h : ∀ a ∈ s, Has N F (f a)) : Has N F (∑ a ∈ s, f a) := Finset.sum_induction _ _ (fun _ _ => add) (zero (by simp)) h
 
-theorem inf (h : Has N F f) (k : Has P F f) : Has (N ⊓ P) F f := by
-  obtain ⟨_, _, Y, m, i, h, e⟩ := h
-  have e : (Y ⊓ F.comap m).map m = F := by rw [Lin.Sub.map_inf_comap, inf_eq_right.2 e]
-  obtain ⟨_, _, Z, n, j, k, l⟩ := (Colon.gen_iff i).2 ⟨inf_le_left, e.symm ▸ k⟩
-  exact e ▸ ((Colon.gen_iff i).1 ((Colon.of_mem (N := N ⊓ P) j ⟨N.smul_mem _ h, k⟩).anti l)).2
 end Has
-
-namespace AdditiveSheafSize
-variable (μ : AdditiveSheafSize)
-
-def piece (F : L.Sheaf ι) (f : (ι → Tame) →ₗ[Tame] V) (P : Lat V) : ℝ≥0∞ := ⨅ (G) (_ : Has P G f), μ.of F G
-
-end AdditiveSheafSize
 
 def inside (U : Submodule Tame V) : Lat V := ⟨⟨⟨{x | ∀ p, x.val p ∈ U}, fun h k p => U.add_mem (h p) (k p)⟩, fun _ => U.zero_mem⟩, fun _ _ h _ => h _⟩
 

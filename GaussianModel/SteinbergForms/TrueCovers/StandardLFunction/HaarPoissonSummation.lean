@@ -55,8 +55,6 @@ abbrev det : AdelicMatricesˣ →* Idele F := Matrix.GeneralLinearGroup.det
 
 theorem val_det (g) : (det g).1 = g.1.det := rfl
 theorem continuous_det : Continuous det := Matrix.GeneralLinearGroup.continuous_det
-theorem det_global (δ) : det (global δ) = diag δ.det := Units.ext (RingHom.map_det ..).symm
-
 def size : AdelicMatricesˣ →* ℝ := inorm.comp det
 
 theorem size_pos (g) : 0 < size g := inorm_pos _
@@ -71,9 +69,6 @@ theorem integral_mul (x y : AdelicMatricesˣ) (f : AdelicMatrices → ℂ) : ∫
   have : detPos y⁻¹ = -detPos y := by simp [detPos]
   rw [← Complex.ofReal_pow, ← Complex.ofReal_inv, Complex.real_smul, size_eq, ← Real.exp_nat_mul, ← Real.exp_neg, RamanujanBound.Change.Constant.rho, this, RamanujanBound.Change.detPos_mul]
   congr 3; ring
-
-theorem integral_eq_zero {u : AdelicMatricesˣ → ℂ} (i : Integrable u) (h : ∀ g, HasSum (fun δ => u (global δ * g)) 0) : ∫ g, u g = 0 :=
-  (RamanujanBound.Change.integral_vol_tsum i).symm.trans (integral_eq_zero_of_ae (.of_forall fun g => (h g).tsum_eq))
 
 variable {Φ : AdelicMatrices → ℂ}
 
@@ -121,22 +116,5 @@ structure IsBalanced (Φ : AdelicMatrices → ℂ) : Prop where
   bruhat : IsBruhat Φ
   zero (x : AdelicMatrices) : x.det = 0 → Φ x = 0
   dual (x : AdelicMatrices) : x.det = 0 → transform Φ x = 0
-
-theorem IsRapid.hasSum (r : IsRapid Φ) (z : ∀ x : AdelicMatrices, x.det = 0 → Φ x = 0) (x y : AdelicMatricesˣ) :
-    HasSum (fun δ => Φ (x * global δ * y).1) (∑' d : AdelicMatrixIndex → F, Φ (x * coords.symm (algebraMap F _ ∘ d) * y)) := by
-  refine (Injective.hasSum_iff (g := fun (δ : GL (Fin n) F) (p : AdelicMatrixIndex) => δ p.1 p.2) (fun a b e => Units.ext (Matrix.ext fun i j => congrFun e (i, j)))
-    fun d ne => z _ ?_).2 (Rapid.summable (r.mul x y)).hasSum
-  have : (coords.symm (Automorphic.Tate.rat d)).det = 0 := ((algebraMap F (Adele F)).map_det (.of fun i j => d (i, j))).symm.trans <| by
-    rw [not_not.1 fun k => ne ⟨.mkOfDetNeZero (.of fun i j => d (i, j)) k, rfl⟩, map_zero]
-  simp only [Matrix.det_mul, this, mul_zero, zero_mul]
-
-theorem IsBalanced.poisson (b : IsBalanced Φ) (x y : AdelicMatricesˣ) :
-    HasSum (fun δ => Φ (x * global δ * y).1 - ((size (x * y) : ℂ) ^ n)⁻¹ * transform Φ (x * global δ * y)⁻¹.1) 0 := by
-  convert (b.1.rapid.hasSum b.2 x y).sub (((Equiv.inv _).hasSum_iff.2 ((isBruhat_iff.1 b.1).2.hasSum b.3 y⁻¹ x⁻¹)).mul_left ((size (x * y) : ℂ) ^ n)⁻¹) using 1
-  · simp only [comp_def, Equiv.inv_apply, map_inv, mul_inv_rev, mul_assoc]
-  rw [eq_comm, sub_eq_zero, Automorphic.Tate.Bruhat.poisson (b.1.mul x y), ← tsum_mul_left,
-    ← (Involutive.toPerm (fun (d : AdelicMatrixIndex → F) p => -d p.swap) fun d => by simp).tsum_eq]
-  refine tsum_congr fun d => .trans ?_ ((transform_eq _ _).trans (transform_mul ..))
-  exact congrArg _ (funext fun p => map_neg (algebraMap F _) _)
 
 end SteinbergForms.Actual.Linear

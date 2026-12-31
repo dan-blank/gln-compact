@@ -99,12 +99,6 @@ end LeR
 theorem le_E_succ_of_realScaleLe {k R : ℕ} {x : ℝ} (hR : Big R) (h : LeR 99 (E k R) x) : x ≤ E (k + 1) R :=
   let ⟨_, h1, h2⟩ := h; ((le_abs_self x).trans h1).trans (Nat.cast_le.2 (step hR h2))
 
-example {R a b : ℕ} (hR : Big R) (ha : a ≤ R) (hb : b ≤ E 3 R) : (a + 2) ^ b * b.factorial + 7 ≤ E 5 R := by
-  have ha := up0 4 ha
-  have hb : b ≤ E 4 R := up hb
-  refine step hR ?_
-  repeat' first | exact Le.atom ha | exact Le.atom hb | (apply Le.lit; decide) | apply Le.add | apply Le.mul | apply Le.pow | apply Le.fact
-
 theorem Good.big {g M b : ℕ} (h : Good g M b) : Big b :=
   le_trans (le_trans (show 65536 ≤ powerTower 2 4 from le_rfl) ((tw_mono 2 (by omega)).trans (tw_mono_left (by norm_num) _)))
     (h.low.trans h.le.1)

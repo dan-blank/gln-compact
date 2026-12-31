@@ -38,8 +38,6 @@ namespace AbcNumberFields.DegreeFree.Vojta.VojtaExplicitBounds
 open AbcNumberFields.V
 open AbcNumberFields.V.EffectiveHeightInequalities (Good jump Lift Jump NextState QuotHeight TangentQuot)
 
-def baseBound (B : ℕ → ℕ) (k : ℕ) : ℕ := (k + 2) ^ (k + 2) + ∑ j ∈ Finset.range (k + 1), B j
-def BaseOf : Prop := ThresholdLaws → ∀ B, CalcOneWith B → Good (baseBound B) ∧ CalcOneWith (baseBound B)
 def NormalBoundWithOf : Prop := ThresholdLaws → Gauss.BlocksWithoutFree → ∀ G G', Lift G G' → QuotFramesWith G →
   EffectiveHeightInequalities.FrameVojtaInequalities.PlacesBoundWith G → EffectiveHeightInequalities.FrameVojtaInequalities.Homogenise G → NormalBoundWith G'
 def GaussWithOf : Prop := ThresholdLaws → ∀ G G', Lift G G' → NormalBoundWith G → GaussWith G'

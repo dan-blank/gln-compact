@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.TraceFormula.UnitaryComparison.Statement
-import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.FrobeniusTraces
 import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.QuadraticExtensions
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.TwistingAndInduction
 import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.SymmetricSquareIsobaric

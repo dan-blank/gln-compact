@@ -55,20 +55,6 @@ theorem invariant_map_doubleCosetAverage (hf : (dc U g).Finite) (L : X →ₗ[�
   exact doubleCosetAverage_congr_on fun u hu v hv => by rw [rinv hy _ v hv, map_mul, Module.End.mul_apply, hL u hu]
 end av
 
-section iso
-variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {K : Subgroup G}
-def HeckeActsByScalar (ρ : Rp G) (K : Subgroup G) (g : G) (t : ℂ) : Prop :=
-  ∀ y, (∀ u ∈ K, ρ.π u y = y) → av K g (fun x => ρ.π x y) = t • y
-theorem HeckeActsByScalar.iso (ho : IsOpen (K : Set G)) (hc : IsCompact (K : Set G)) {ρ ρ' : Rp G} (e : AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ') {g t}
-    (h : HeckeActsByScalar ρ K g t) : HeckeActsByScalar ρ' K g t := fun y hy => by
-  obtain ⟨e, he⟩ := e
-  obtain ⟨y, rfl⟩ := e.surjective y
-  have := congrArg e (h y fun u hu => e.injective (by rw [he, hy u hu]))
-  rw [map_smul] at this
-  rw [← this]
-  exact ((linearMap_doubleCosetAverage (finite_doubleCoset_of_compact_open ho hc g) e.toLinearMap _).trans (congrArg _ (funext fun x => he x y))).symm
-end iso
-
 end UnitaryTraceComparison.Gl
 end
 end
@@ -90,28 +76,6 @@ theorem Seq.Van.congr {G : Type} [Group G] {s : Seq G} {U : Subgroup G} {T T' : 
   induction r with
   | zero => exact hf
   | succ r ih => rw [Function.iterate_succ_apply']; exact hP _ _ ih
-
-section
-variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
-  {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
-  {C : AdConj E} {S : Finset (Pl E)} (Z : Setup n B C S) (A : Arch n (E := E) B)
-
-theorem IsAdmissibleType.erase {κ : Type} [Fintype κ] [DecidableEq κ] {τ : FiniteAdelicUnitaryGroup₄ B C →* Matrix κ κ ℂ} {L : Lev E}
-    (h : IsAdmissibleType Z L τ) {w} (hw : conjPlace E w = w) : IsAdmissibleType Z (L.erase w hw) τ := ⟨h.1, fun u hu => by
-  obtain ⟨a, h1, h2⟩ := Z.H.dec {w} (by rintro _ rfl; exact hw) u
-  have e : τ a = 1 := h.1 a fun v hv => h2 v fun e => Z.nS hw (e ▸ hv)
-  have : τ (u * a⁻¹) = 1 := h.2 _ (Subgroup.mem_iInf.2 fun v => by
-    by_cases e : v = w
-    · subst e; rw [Subgroup.mem_comap, map_mul, map_inv, h1 v rfl, mul_inv_cancel]; exact one_mem _
-    · have := Subgroup.mem_iInf.1 hu v
-      rw [Subgroup.mem_comap, map_mul, map_inv, h2 v e, inv_one, mul_one]
-      simpa [LocalCongruenceUnits, Lev.erase, Function.update_of_ne e] using this)
-  rw [← inv_mul_cancel_right u a, map_mul, this, e, one_mul]⟩
-theorem IsAdmissibleHeckeSequence.erase {L : Lev E} {hf w s} (h : IsAdmissibleHeckeSequence (B := B) (C := C) L hf (S := S) w s) {u} (hu : conjPlace E u = u) :
-    IsAdmissibleHeckeSequence (L.erase u hu) hf (S := S) w s := fun i => ⟨(h i).1, (h i).2.1, by
-  by_cases e : w i = u <;> simp [Lev.erase, e, Function.update_of_ne, (h i).2.2.1], (h i).2.2.2⟩
-
-end
 
 end UnitaryTraceComparison
 end

@@ -18,10 +18,6 @@ theorem isNilpotent {a : A.A} (h : A.r a = 0) : IsNilpotent a :=
   have := IsArtinianRing.of_finite (Qp p) A.A
   Ring.KrullDimLE.isNilpotent_iff_mem_nonunits.2 fun u => (u.map A.r).ne_zero h
 
-theorem isUnit {a : A.A} (h : A.r a ≠ 0) : IsUnit a := by
-  simpa using (A.isNilpotent (a := a - algebraMap _ _ (A.r a)) (by simp)).isUnit_add_right_of_commute
-    (h.isUnit.map (algebraMap _ A.A)) (.all _ _)
-
 variable (Y) in
 theorem exists_finite_padicInt_ringHom : ∃ j : ℤ_[p] →+* Y.O, (∀ z, algebraMap _ (Qp p) (j z) = algebraMap _ _ z) ∧ j.Finite ∧
     (algebraMap _ Y.𝕋).comp j = algebraMap _ _ := by

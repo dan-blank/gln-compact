@@ -155,19 +155,6 @@ theorem HasForm.norm_le (h : HasForm A x m Θ w) {c} (s : Size (A.short x) (2 * 
   | term c u k r => rw [M.even c fun i => reads (r i), map_smul]
   | add _ _ a b => rw [map_add, map_add, a, b]
 
-theorem norm_frozen {G : List (Term F m)} {w c} (h : A.Presents x G w) (s : Size (A.short x) (2 * m) (w x) c) :
-    ‖F.cls (F.near F.z U) (G.map fun a => value U a.f • ∏ i, X (a.u i).1).sum‖ ≤ c * rate F ^ m := by
-  obtain ⟨pt, leaf, -, -, equal⟩ := exists_leaf conv mem
-  have val {f : F.coords} (h : Fn n) (e : Around A x fun p y => f.1 p = h.1 y) : value U f = h.1 x :=
-    tendsto_nhds_unique (((tendsto_value U f).congr' (equal h e)).mono_left (le_near u)) ((leaf.tendsto h).mono_left (le_near u))
-  refine HasForm.norm_le conv mem u ?_ s
-  clear s
-  induction h with
-  | zero h => rw [List.sum_eq_zero (List.forall_mem_map.2 fun a m => by simp [val 0 (h a m)])]; exact .zero
-  | @term a c h k e r => simpa [val (c.re • h) e, monomial, cx, ← smul_smul] using HasForm.term (c * h.1 x) a.u k r
-  | add _ _ a b => simpa using a.add b
-  | congr _ e a => exact e.self_of_nhds ▸ a
-
 theorem Sized.exists_linear {g : F.coords} {R} (size : Sized g R) (m : ℕ) : ∃ Λ : Jet n →ₗ[ℝ] F.Local (F.near F.z U),
     (∀ w c, A.JetLE x (m + 1) w c → ‖Λ w‖ ≤ c * (R * (F.K * rate F ^ (m + 1) + 3 * rate F ^ (m + 2)))) ∧
     (∀ {Θ w} {f : F.coords} {h : Fn n}, HasForm A x (m + 1) Θ w → (Around A x fun p y => f.1 p = h.1 y) →

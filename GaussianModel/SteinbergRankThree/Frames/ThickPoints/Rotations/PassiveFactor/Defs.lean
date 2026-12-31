@@ -26,8 +26,4 @@ structure _root_.SteinbergRankThree.Lam.DisjointFramings.IsNode (p : Hs) (δ : D
   root {y r s} : T.label.along 0 (fun _ => y) r s = 0 → T.label.along 0 (fun _ => y) r (Φ s) = 0
   graph {γ : GL (Fin 3) ℚ_[ℓ]} {r s} : T.label.along 3 (fun z => γ • z 0) r s = 0 → T.label.along 3 (fun z => γ • z 0) r (Φ s) = 0
 
-structure TakesJets (T : Framing K) (V : Set G) (p : Hs) (t : ℝ) : Prop where
-  measurable : MeasurableSet V
-  out (u) : ∃ s ∈ T.label.sections (canonical T.w), T.label.jetsOn V p t s = T.label.jetsOn V p t u
-
 end SteinbergRankThree.Rotations

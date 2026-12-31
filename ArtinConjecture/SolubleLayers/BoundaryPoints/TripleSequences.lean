@@ -7,8 +7,6 @@ abbrev Idx : Type := ℕ × ℕ × ℕ
 
 def U3 : Ultrafilter Idx := NatHyperfilter.bind fun j => NatHyperfilter.bind fun i => NatHyperfilter.map fun t => (j, i, t)
 
-theorem eventually_tripleUltrafilter_iff {P : Idx → Prop} : (∀ᶠ a in U3, P a) ↔ ∀ᶠ j in NatHyperfilter, ∀ᶠ i in NatHyperfilter, ∀ᶠ t in NatHyperfilter, P (j, i, t) := .rfl
-
 def Lim (C : Type) : Type := Germ (U3 : Filter Idx) C
 
 variable {p : ℕ} [Fact p.Prime] {C : Type} [NormedField C] [NormedAlgebra (PadicAlgCl p) C]
@@ -18,7 +16,6 @@ instance : Field (Lim C) := inferInstanceAs (Field (Germ (U3 : Filter Idx) C))
 def Lim.mk : (Idx → C) →+* Lim C := Germ.coeRingHom _
 
 theorem Lim.mk_surjective : Function.Surjective (Lim.mk (C := C)) := Quot.mk_surjective
-theorem Lim.mk_eq {a b : Idx → C} : Lim.mk a = Lim.mk b ↔ ∀ᶠ t in U3, a t = b t := Germ.coe_eq
 instance : Algebra (PadicAlgCl p) (Lim C) := (Lim.mk.comp (algebraMap _ _)).toAlgebra
 
 variable (p) in
@@ -74,9 +71,5 @@ def limChar (χ : Idx → G →* (PadicAlgCl p)ˣ) : G →* Lim C :=
 open Classical in
 def valChar (χ : Idx → G →* (PadicAlgCl p)ˣ) : G →* (Val p C)ˣ :=
   if h : ∀ g, limChar C χ g ∈ Val p C then ((limChar C χ).codRestrict _ h).toHomUnits else 1
-
-theorem coe_valChar {χ : Idx → G →* (PadicAlgCl p)ˣ} (h : ∀ t g, ‖(χ t g : PadicAlgCl p)‖ ≤ 1) (g : G) :
-    ((valChar C χ g : Val p C) : Lim C) = Lim.of C fun t => (χ t g : PadicAlgCl p) := by
-  rw [valChar, dif_pos fun g => show limChar C χ g ∈ _ from of_mem_val fun t => h t g]; rfl
 
 end ArtinSoluble.D

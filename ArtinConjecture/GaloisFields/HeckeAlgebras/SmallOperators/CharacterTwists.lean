@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SmallOperators.LatticeAndPointsDefs
-import ArtinConjecture.GaloisFields.LFunctions.IsobaricSums.RamakrishnanLemma
 import ArtinConjecture.GaloisFields.LFunctions.InducedDatumComparison.NormCharacters
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.SatakeParameters
 import Functoriality.SmallRank.Assembly.CuspForms.Main

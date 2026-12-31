@@ -1,5 +1,5 @@
 import GaussianModel.RationalPoints.Construction.RegularSheaves.AmbientSheaf
-import GaussianModel.RationalPoints.HardConstants.Maass.Complement
+import GaussianModel.MaassForms.RichFields.Complement
 
 noncomputable section
 namespace GaussianFoundations.Points.Construction

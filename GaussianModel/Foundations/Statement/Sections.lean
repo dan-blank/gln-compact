@@ -80,12 +80,4 @@ structure Kernels (T : ℝ≥0 ⥤ S) where
   sup {ψ φ} (w) : IsProfile ψ → IsProfile φ → Tendsto (fun n => distance (K (ψ ⊔ φ) w n) (K ψ w n ⊓ K φ w n)) atTop (𝓝 0)
   width {ψ w w'} (h : w ⟶ w') : IsProfile ψ → Tendsto (fun n => distance (K ψ w n) (preimg (ι.map (T.map h)) (K ψ w' n))) atTop (𝓝 0)
 
-variable {ι A} in
-structure Kernels.IsBump {T} (κ : Kernels ι A T) (ψ : Z → ℝ) : Prop extends IsProfile ψ where
-  continuous : Continuous ψ
-  mass_pos : 0 < ∫ z, ψ z
-  balanced : ∫ z, Z.exp z * ψ z = ∫ z, ψ z
-  height_le : ∃ c, ∀ h > 0, ∀ u w, ∃ Y, IsSubbundle Y ∧ Tendsto (fun n => distance (κ.K (fun z => h * ψ (z * u⁻¹)) w n) Y) atTop (𝓝 0) ∧
-    Statement.height Y ≤ h * Z.exp u * ((∫ z, ψ z) * w + c * h)
-
 end GaussianFoundations.Cat

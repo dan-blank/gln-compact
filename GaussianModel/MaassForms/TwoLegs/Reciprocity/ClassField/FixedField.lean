@@ -31,11 +31,6 @@ abbrev group : Subgroup Z := fixingSubgroupOfFlow N S.field
 theorem faithful (h : ∀ X : L.Sub Unit, S.LF X → S.act c X = X) : c = 1 :=
   by_contra fun n => (S.moves c n).elim fun A ⟨a, ne⟩ => ne (by simpa [S.spread.act_code a] using h _ (code_mem a 1))
 
-theorem tendsto_one {α : Type} {l : Filter α} {g : α → Y} (pos : Tendsto (Y.pos <| g ·) l (𝓝 0))
-    (h : ∀ X : L.Sub Unit, S.LF X → Tendsto (fun a => S.act (g a) X) l (𝓝 X)) : Tendsto g l (𝓝 1) :=
-  Motives.Fields.tendsto_one (B := fun (X : {X : L.Sub Unit // S.LF X}) c => S.act c X.1) (fun X => S.act.continuous X.2)
-    (fun _ _ e => S.faithful fun X m => (e ⟨X, m⟩).trans (S.act.one_apply m)) pos fun X => (S.act.one_apply X.2).symm ▸ h _ X.2
-
 variable [HasCopies L]
 
 variable (N) in
@@ -125,19 +120,6 @@ theorem fixed_all : S.act.fixed = S.field := by
 
 def galExt : GalExt S.field S.LF Y.ker := S.act.galExt (fun _ _ h => S.faithful (h _)) S.fixed_all
 
-theorem le_of_moves {E : SubField L} (lo : S.field ≤ E) (h : ∀ g ≠ 1, ∃ X : L.Sub Unit, S.LF X ∧ E X ∧ S.act g X ≠ X) : S.LF ≤ E := fun _ _ X m =>
-  And.right <| (facts S.galExt (Θ.constants_le.trans S.le_field)).intermediate (le_inf S.field_le_LF lo) inf_le_left m fun g k => by
-    obtain rfl : g = 1 := Subtype.ext (by_contra fun n => (h g n).elim fun X ⟨a, b, c⟩ => c (k _ X ⟨a, b⟩))
-    exact S.act.one_apply m
-
-theorem eventually_le : ∀ᶠ N in covers Θ, S.LF ≤ N.2.field := by
-  choose A a ne using fun g : {g : Y // g ≠ 1} => S.moves g.1 g.2
-  obtain ⟨T, c, e⟩ := TopologicalSpace.isOpen_iUnion_countable (fun g => {h | A g h ≠ A g 1}) fun g => isOpen_ne_fun (a g).uniformContinuous.continuous continuous_const
-  filter_upwards [eventually_le_covers S.cover, (eventually_countable_ball c).2 fun g _ => eventually_fieldOf_le (a g)] with N x y
-  refine S.le_of_moves (S.field_le.trans x) fun g n => ?_
-  obtain ⟨k, m, h⟩ := Set.mem_iUnion₂.1 (e.superset (Set.mem_iUnion.2 ⟨⟨g, n⟩, ne ⟨g, n⟩⟩))
-  exact ⟨A k 1, code_mem (a k) 1, y k m (fieldOf_self _ 1), by rwa [S.spread.act_code (a k), one_mul]⟩
-
 theorem mem_of_rel (le : S.field ≤ N.field) (r : (z, c) ∈ S.rel N) : z ∈ S.group N := by
   obtain ⟨w, s⟩ := S.spread.surjective N (Y.real (-Y.pos c / 2))
   have t := mul_mem r (mul_mem s s)
@@ -146,10 +128,6 @@ theorem mem_of_rel (le : S.field ≤ N.field) (r : (z, c) ∈ S.rel N) : z ∈ S
   refine (mul_mem_cancel_right ((mul_mem_iff (a := w) (S.index_dvd S.deg le)).2 .rfl)).1 (mem_fixers.2 fun _ _ X m n => ?_)
   rw [phase_eq ((Spread.rel_pos t).trans p), Spread.rel_act t (S.field_le_LF m) n]
   exact (S.act.fixed_apply.1 (S.le_fixed m)).2 _ p
-
-open scoped Classical in
-variable (N) in
-def art (z : Z) : Y := if h : ∃ c, (z, c) ∈ S.rel N then h.choose else 1
 
 section
 variable (le : S.LF ≤ N.field)
@@ -163,32 +141,6 @@ theorem existsUnique_rel (m : z ∈ S.group N) : ∃! c, (z, c) ∈ S.rel N := b
   obtain ⟨g, e⟩ := S.galExt.conjugate (S.act (Y.real (Z.pos z))) ((N.act z).restrict le) fun _ _ X k => by
     rw [PartialFieldEmb.restrict_apply, ← Spread.rel_act r (S.field_le_LF k) (l k), act_fixingSubgroupOfFlow m k (l k), act_fixingSubgroupOfFlow (S.mem_of_rel l r) k (l k), Spread.rel_pos r, Y.pos_real]
   exact ⟨g * Y.real (Z.pos z), by simp [Y.mem_ker.1 g.2], fun _ _ X k _ => (e k).trans (S.act.apply_apply _ _ k)⟩
-
-theorem rel_artinMap (m : z ∈ S.group N) : (z, S.art N z) ∈ S.rel N := by
-  have h := (S.existsUnique_rel le m).exists
-  simpa only [art, h, dite_true] using h.choose_spec
-
-theorem art_eq_of_mem_rel (r : (z, c) ∈ S.rel N) : S.art N z = c := have m := S.mem_of_rel (S.field_le_LF.trans le) r; (S.existsUnique_rel le m).unique (S.rel_artinMap le m) r
-
-theorem artinMap_level_mul (m : z ∈ S.group N) (n : w ∈ S.group N) : S.art N (z * w) = S.art N z * S.art N w := S.art_eq_of_mem_rel le (mul_mem (S.rel_artinMap le m) (S.rel_artinMap le n))
-
-def artinHom : S.group N →ₜ* Y :=
-  let f : S.group N →* Y := .mk' (S.art N ·) fun a b => S.artinMap_level_mul le a.2 b.2
-  ⟨f, continuous_of_continuousAt_one f <| by
-    rw [ContinuousAt, map_one]
-    exact S.tendsto_one (((Z.continuous_pos.comp continuous_subtype_val).tendsto' (1 : S.group N) 0 Z.pos_one).congr fun z => Spread.rel_pos (S.rel_artinMap le z.2))
-      fun X m => ((N.act.tendsto_one (le m)).comp (continuous_subtype_val.tendsto (1 : S.group N))).congr fun z => Spread.rel_act (S.rel_artinMap le z.2) m (le m)⟩
-
-theorem artin_frob_near_cls {V : Set Y} (o : V ∈ 𝓝 1) : ∀ᶠ x in most Θ.primes, x ∈ S.θ.given → ∀ u, Frob N x u → u ∈ S.group N ∧ (S.art N u)⁻¹ * S.θ.cls x ∈ V := by
-  have near := S.tendsto_one (l := comap Prod.fst (most Θ.primes) ⊓ 𝓟 {a : _ × Z | a.1 ∈ S.θ.given ∧ Frob N a.1 a.2 ∧ a.2 ∈ S.group N})
-    (g := fun a => (S.art N a.2)⁻¹ * S.θ.cls a.1)
-    (tendsto_nhds_of_eventually_eq (eventually_inf_principal.2 (.of_forall fun a ⟨_, f, m⟩ => by simp [← Spread.rel_pos (S.rel_artinMap le m), f.2, S.θ.pos_cls])))
-    (fun X k => Metric.tendsto_nhds.2 fun ε e => eventually_inf_principal.2 (((S.spread.near_class k (le k) e).comap _).mono fun a h ⟨g, f, m⟩ => by
-      have := h g _ f
-      rwa [Spread.rel_act (z := a.2⁻¹) (c := (S.art N a.2)⁻¹) (inv_mem (S.rel_artinMap le m)) k (le k), ← S.act.dist_mul k k _ _ (S.θ.cls a.1), inv_mul_cancel, S.act.one_apply k] at this)) o
-  filter_upwards [eventually_comap.1 (eventually_inf_principal.1 near), most_le_likely (S.frob_fixes S.deg (S.field_le_LF.trans le))] with x h split g u f
-  have m := (split u f).2 (S.ours.given.1 g)
-  exact ⟨m, h (x, u) rfl ⟨g, f, m⟩⟩
 
 end
 

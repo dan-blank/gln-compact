@@ -22,20 +22,4 @@ def HasMatrices [DecidableEq ι] (n r : ℕ) (Δ : Set (Equiv.Perm ι)) (𝔓 : 
 
 variable [LinearOrder ι]
 
-structure KatzPair (n r : ℕ) (P P' : Finset ι → A) : Prop where
-  sys : IsSystem P
-  sys' : IsSystem P'
-  wick : Wick (red n ∘ P)
-  wick' : Wick (red n ∘ P')
-  rank : Within r (red n ∘ P') (red n ∘ P)
-
-structure Triple (n r d : ℕ) (P P' F : Finset ι → A) : Prop extends KatzPair n r P P' where
-  sysF : IsSystem F
-  cross : Within d (red n ∘ F) (red n ∘ P)
-  cross' : Within (r - d) (red n ∘ F) (red n ∘ P')
-
-def HasThreeRoots (n r d : ℕ) (e : ι → ℤˣ) (D D' Db : Finset ι → A) : Prop :=
-  ∃ P P' F : Finset ι → A, Triple n r d P P' F ∧
-    ∀ J, P J ^ 2 = D J ∧ P' J ^ 2 = D' J ∧ F J ^ 2 = (∏ q ∈ J, (e q : ℤ)) • Db J
-
 end ArtinSoluble.T

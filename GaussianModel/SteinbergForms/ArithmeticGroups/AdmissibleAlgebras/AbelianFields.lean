@@ -98,34 +98,4 @@ theorem exists_conj : ∃ (φ : E →+* ℂ) (c : Gal(E/ℚ)), ∀ x, φ (c x) =
   obtain ⟨c, e⟩ := ComplexEmbedding.exists_comp_symm_eq_of_comp_eq (k := ℚ) φ (ComplexEmbedding.conjugate φ) (Subsingleton.elim ..)
   exact ⟨φ, c.symm, fun x => congr($e x)⟩
 
-theorem dvd_two_mul (z : n ≠ 0) (e : x ^ n = A) (prime : p.Prime) : n ∣ 2 * A.factorization p := by
-  obtain ⟨φ, c, k⟩ := exists_conj E
-  have abs (g : Gal(E/ℚ)) : ‖φ (g x)‖ = ‖φ x‖ := (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) z).1 (by simp only [← norm_pow, ← map_pow, e, map_natCast])
-  obtain ⟨r, f⟩ := (IsGalois.mem_range_algebraMap_iff_fixed (F := ℚ) (x * c x)).2 fun g => φ.injective <| by
-    rw [map_mul, ← AlgEquiv.mul_apply, mul_comm g]; simp [k, Complex.mul_conj', abs]
-  have := Fact.mk prime
-  have : r ^ n = (A : ℚ) ^ 2 := (algebraMap ℚ E).injective (by rw [map_pow, f, mul_pow, ← map_pow, e]; simp [sq])
-  exact Int.natCast_dvd_natCast.1 ⟨padicValRat p r, by simpa [Nat.factorization_def _ prime] using congrArg (padicValRat p) this.symm⟩
-
-theorem exists_imaginary (r : IsPrimitiveRoot ζ q) (z : q ≠ 0) (ε : Gal(E/ℚ) →* ℤˣ) (odd : ∀ g, g ζ = ζ⁻¹ → ε g = -1) :
-    ∃ (x : E) (d : ℕ), d ≠ 0 ∧ x ^ 2 = -d ∧ ∀ g ∈ ε.ker, g x = x := by
-  let b := IsGalois.normalBasis ℚ E
-  obtain ⟨x, x0, act⟩ : ∃ x : E, x ≠ 0 ∧ ∀ g, g x = (ε g).1 * x := by
-    refine ⟨∑ g, ((ε g).1 : ℚ) • b g, fun e => by simpa using Fintype.linearIndependent_iff.1 b.linearIndependent _ e 1, fun g => ?_⟩
-    rw [map_sum, Finset.mul_sum]
-    refine Fintype.sum_equiv (.mulLeft g) _ _ fun h => ?_
-    rw [map_rat_smul, IsGalois.normalBasis_apply h, IsGalois.normalBasis_apply (Equiv.mulLeft g h)]
-    obtain e | e := Int.units_eq_one_or (ε g) <;> simp [e]
-  obtain ⟨a, e⟩ := (IsGalois.mem_range_algebraMap_iff_fixed (F := ℚ) (-x ^ 2)).2 fun g => by obtain e | e := Int.units_eq_one_or (ε g) <;> simp [act, e]
-  rw [eq_ratCast] at e
-  obtain ⟨φ, c, k⟩ := exists_conj E
-  have o := odd c (φ.injective (by rw [k, map_inv₀, Complex.inv_eq_conj ((r.map_of_injective φ.injective).norm'_eq_one z)]))
-  have : (a : ℝ) = Complex.normSq (φ x) := Complex.ofReal_injective (by rw [← Complex.mul_conj, ← k, act, o]; simpa [sq] using congrArg φ e)
-  have pos : 0 < a.num := Rat.num_pos.2 (Rat.cast_pos.1 (this ▸ Complex.normSq_pos.2 (by simpa)))
-  obtain ⟨d, f⟩ := Int.eq_ofNat_of_zero_le pos.le
-  refine ⟨x * a.den, d * a.den, mul_ne_zero (by omega) a.den_nz, ?_, fun g (m : ε g = 1) => by simp [act, m]⟩
-  have := congrArg (algebraMap ℚ E) a.mul_den_eq_num
-  rw [map_mul, f] at this; simp only [eq_ratCast, e] at this; push_cast at this ⊢
-  linear_combination -a.den * this
-
 end SteinbergForms.Hasse

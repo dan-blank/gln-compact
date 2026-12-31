@@ -22,9 +22,6 @@ def ofRat : (Fin m → Fin r → k) →+ Mat k m r := ((principal k).toAddMonoid
 
 @[simp] theorem ofRat_apply (η : Fin m → Fin r → k) (i j) : ofRat η i j = principal k (η i j) := rfl
 
-theorem ofRat_injective : Function.Injective (ofRat : _ → Mat k m r) := fun _ _ h =>
-  funext fun i => funext fun j => (principal k).injective (congrFun₂ h i j)
-
 variable (k) in
 theorem adeleCell_spec : MeasurableSet (adeleCell k) ∧ IsCompact (closure (adeleCell k)) ∧
     ∀ x, ∃! a : k, principal k a + x ∈ adeleCell k := by
@@ -86,75 +83,10 @@ theorem volume_cell_ne_zero : volume (cell k m r) ≠ 0 := isFundamental_cell.me
 theorem volume_cell_ne_top : volume (cell k m r) ≠ ⊤ :=
   ((measure_mono subset_closure).trans_lt isCompact_closure_cell.measure_lt_top).ne
 
-theorem integral_cellMeasure (φ : Mat k m r → ℂ) :
-    ∫ y, φ y ∂cellMeasure k m r = (volume (cell k m r))⁻¹.toReal * ∫ y in cell k m r, φ y := by
-  rw [cellMeasure, ProbabilityTheory.cond, integral_smul_measure, Complex.real_smul]
-  rfl
-
-theorem integral_cell_add {φ : Mat k m r → ℂ} (h : ∀ η x, φ (ofRat η + x) = φ x) (a : Mat k m r) :
-    ∫ y, φ (a + y) ∂cellMeasure k m r = ∫ y, φ y ∂cellMeasure k m r := by
-  rw [integral_cellMeasure, integral_cellMeasure, isFundamental_cell.setIntegral_eq (f := φ)
-    (isFundamental_cell.vadd_of_comm a) (by rintro ⟨_, η, rfl⟩ x; exact h η x)]
-  congr 1
-  exact ((measurePreserving_add_left volume a).setIntegral_image_emb (measurableEmbedding_addLeft a) φ _).symm
-
-theorem integral_eq_tsum_cell {φ : Mat k m r → ℂ} (h : Integrable φ) :
-    ∫ y, φ y = ∑' η, ∫ y in cell k m r, φ (ofRat η + y) := by
-  rw [isFundamental_cell.integral_eq_tsum'' φ h, ← (AddMonoidHom.ofInjective ofRat_injective).toEquiv.tsum_eq]
-  rfl
-
-theorem lintegral_eq_tsum_cell (φ : Mat k m r → ENNReal) : ∫⁻ y, φ y = ∑' η, ∫⁻ y in cell k m r, φ (ofRat η + y) := by
-  rw [isFundamental_cell.lintegral_eq_tsum'' φ, ← (AddMonoidHom.ofInjective ofRat_injective).toEquiv.tsum_eq]
-  rfl
-
-def mulRight (a : G k r) : Mat k m r ≃ₜ Mat k m r where
-  toFun y i := y i ᵥ* a.1
-  invFun y i := y i ᵥ* (a⁻¹).1
-  left_inv y := by simp only [vecMul_vecMul, Units.mul_inv, vecMul_one]
-  right_inv y := by simp only [vecMul_vecMul, Units.inv_mul, vecMul_one]
-  continuous_toFun := continuous_pi fun i => (continuous_apply i).matrix_vecMul continuous_const
-  continuous_invFun := continuous_pi fun i => (continuous_apply i).matrix_vecMul continuous_const
-
-theorem integral_mul_right {a : G k r} (ha : absDet a = 1) (φ : Mat k m r → ℂ) :
-    ∫ y : Mat k m r, φ (fun i => y i ᵥ* a.1) = ∫ y, φ y := by
-  have : MeasurePreserving (fun x : Fin r → Adele k => x ᵥ* a.1) :=
-    ⟨(continuous_id.matrix_vecMul continuous_const).measurable, by
-      rw [map_vecMul_volume, show ideleNorm a.1.det = 1 from ha]; simp⟩
-  exact MeasurePreserving.integral_comp (f := mulRight a) (volume_preserving_pi fun _ : Fin m => this)
-    (mulRight a).measurableEmbedding φ
-
-theorem integral_swap : ∃ c : NNReal, ∀ φ : Mat k m r → ℂ, ∫ y, φ y = c • ∫ y : Mat k r m, φ (fun i j => y j i) := by
-  let E : Mat k r m ≃ₜ+ Mat k m r :=
-    { toFun y i j := y j i, invFun y i j := y j i, map_add' _ _ := rfl,
-      continuous_toFun := by fun_prop, continuous_invFun := by fun_prop }
-  refine ⟨Measure.addHaarScalarFactor volume (volume.map E), fun φ => ?_⟩
-  conv_lhs => rw [Measure.isAddLeftInvariant_eq_smul volume (volume.map E)]
-  rw [integral_smul_nnreal_measure]
-  congr 1
-  exact E.toHomeomorph.measurableEmbedding.integral_map φ
-
-theorem integral_mul_left {a : Matrix (Fin m) (Fin m) (Adele k)} (unit : IsUnit a.det) (ha : ideleNorm a.det = 1)
-    (φ : Mat k m r → ℂ) : ∫ y : Mat k m r, φ (fun i j => ∑ l, a i l * y l j) = ∫ y, φ y := by
-  obtain ⟨c, hc⟩ := integral_swap (k := k) (m := m) (r := r)
-  rw [hc, hc φ, ← integral_mul_right (a := GeneralLinearGroup.mk'' aᵀ (by rwa [det_transpose]))
-    (by rw [← det_transpose] at ha; exact ha) fun y : Mat k r m => φ fun i j => y j i]
-  congr 2 with y
-  congr 1
-  funext i j
-  exact Finset.sum_congr rfl fun l _ => mul_comm _ _
-
 end Sharp
 open Sharp
 
 instance : IsProbabilityMeasure (cellMeasure k m r) :=
   ProbabilityTheory.cond_isProbabilityMeasure_of_finite volume_cell_ne_zero volume_cell_ne_top
-
-variable (k m r) in
-theorem exists_compact_cellMeasure : ∃ C, IsCompact C ∧ ∀ᵐ y ∂cellMeasure k m r, y ∈ C :=
-  ⟨_, isCompact_closure_cell, (ProbabilityTheory.ae_cond_mem measurableSet_cell).mono fun _ h => subset_closure h⟩
-
-theorem integrable_cellMeasure {φ : (Fin m → Fin r → Adele k) → ℂ} (hφ : Continuous φ) : Integrable φ (cellMeasure k m r) :=
-  Integrable.smul_measure ((hφ.continuousOn.integrableOn_compact isCompact_closure_cell).mono_set subset_closure)
-    (ENNReal.inv_ne_top.2 volume_cell_ne_zero)
 
 end AutomorphicGLn.Family

@@ -157,10 +157,6 @@ theorem Series.comp_id (φ : Series B) : φ.comp (Series.id B) = φ := by
   funext i
   exact congrFun MvPowerSeries.subst_self (φ i)
 
-theorem Series.constantCoeff_comp {ψ φ : Series B} (hψ : ∀ i, constantCoeff (ψ i) = 0)
-    (hφ : ∀ i, constantCoeff (φ i) = 0) (i : Fin 2) : constantCoeff ((ψ.comp φ) i) = 0 :=
-  constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero hφ) hφ (hψ i)
-
 end SpecialFormal
 
 open SpecialFormal
@@ -284,10 +280,6 @@ def actRingHom (X : FormalODModule p B) : Zp2 p →+* MvFormalGroup.End X.F wher
 @[simp] theorem varpiEnd_toPowerSeries (X : FormalODModule p B) :
     X.varpiEnd.toPowerSeries = X.varpi := rfl
 
-theorem act_pow_add (X : FormalODModule p B) (a b : ℕ) :
-    X.act ((p : Zp2 p) ^ (a + b)) = (X.act ((p : Zp2 p) ^ a)).comp (X.act ((p : Zp2 p) ^ b)) := by
-  rw [pow_add, X.act_mul]
-
 abbrev Lie (_X : FormalODModule p B) : Type u := Fin 2 → B
 
 def lieAct (X : FormalODModule p B) (a : Zp2 p) : X.Lie →ₗ[B] X.Lie :=
@@ -410,77 +402,6 @@ namespace Rigidified
 
 variable {O : Type v} [CommRing O] {Φ : FormalODModule p (O ⧸ pIdeal p O)}
 variable {B B' B'' : Type u} [CommRing B] [CommRing B'] [CommRing B'']
-
-abbrev ReductionModP (t : Rigidified p Φ B) : FormalODModule p (B ⧸ pIdeal p B) :=
-  t.X.map (Ideal.Quotient.mk (pIdeal p B))
-
-def IsIsomorphic (t t' : Rigidified p Φ B) : Prop :=
-  ∃ (u v : Series B) (m : ℕ), FormalODModule.IsODHom t.X t'.X u ∧ FormalODModule.IsODHom t'.X t.X v ∧
-    v.comp u = Series.id B ∧ u.comp v = Series.id B ∧
-    (t'.ReductionModP.act ((p : Zp2 p) ^ (m + t'.n))).comp ((u.map (Ideal.Quotient.mk (pIdeal p B))).comp t.ρ)
-      = (t'.ReductionModP.act ((p : Zp2 p) ^ (m + t.n))).comp t'.ρ
-
-theorem IsIsomorphic.refl (t : Rigidified p Φ B) (hρ : ∀ i, constantCoeff (t.ρ i) = 0) :
-    t.IsIsomorphic t := by
-  refine ⟨Series.id B, Series.id B, 0, FormalODModule.IsODHom.id t.X, FormalODModule.IsODHom.id t.X,
-    Series.comp_id _, Series.comp_id _, ?_⟩
-  rw [Series.map_id, Series.id_comp _ hρ]
-
-theorem IsIsomorphic.symm {t t' : Rigidified p Φ B} (h : t.IsIsomorphic t')
-    (hρ : ∀ i, constantCoeff (t.ρ i) = 0) (hρ' : ∀ i, constantCoeff (t'.ρ i) = 0) :
-    t'.IsIsomorphic t := by
-  obtain ⟨u, v, m, hu, hv, hvu, huv, h⟩ := h
-  refine ⟨v, u, m, hv, hu, huv, hvu, ?_⟩
-  set mk := Ideal.Quotient.mk (pIdeal p B)
-  have hub : FormalODModule.IsODHom t.ReductionModP t'.ReductionModP (u.map mk) := hu.map mk
-  have hvb : FormalODModule.IsODHom t'.ReductionModP t.ReductionModP (v.map mk) := hv.map mk
-  have hA' : ∀ k i, constantCoeff (t'.ReductionModP.act ((p : Zp2 p) ^ k) i) = 0 :=
-    fun k => (t'.ReductionModP.isLawHom_act _).1
-  have huρ : ∀ i, constantCoeff (((u.map mk).comp t.ρ) i) = 0 :=
-    Series.constantCoeff_comp hub.constantCoeff hρ
-  have hvu' : (v.map mk).comp (u.map mk) = Series.id _ := by
-    rw [← Series.map_comp mk _ _ hu.constantCoeff, hvu, Series.map_id]
-  rw [← Series.comp_assoc _ _ _ hvb.constantCoeff hρ', ← hvb.2.1, Series.comp_assoc _ _ _ (hA' _) hρ',
-    ← h, ← Series.comp_assoc _ _ _ (hA' _) huρ, hvb.2.1, Series.comp_assoc _ _ _ hvb.constantCoeff huρ,
-    ← Series.comp_assoc _ _ _ hub.constantCoeff hρ, hvu', Series.id_comp _ hρ]
-
-theorem IsIsomorphic.trans {t t' t'' : Rigidified p Φ B} (h₁ : t.IsIsomorphic t') (h₂ : t'.IsIsomorphic t'')
-    (hρ : ∀ i, constantCoeff (t.ρ i) = 0) (hρ' : ∀ i, constantCoeff (t'.ρ i) = 0)
-    (hρ'' : ∀ i, constantCoeff (t''.ρ i) = 0) :
-    t.IsIsomorphic t'' := by
-  obtain ⟨u₁, v₁, m₁, hu₁, hv₁, hvu₁, huv₁, h₁⟩ := h₁
-  obtain ⟨u₂, v₂, m₂, hu₂, hv₂, hvu₂, huv₂, h₂⟩ := h₂
-  refine ⟨u₂.comp u₁, v₁.comp v₂, m₁ + m₂ + t'.n, hu₂.comp hu₁, hv₁.comp hv₂, ?_, ?_, ?_⟩
-  · rw [Series.comp_assoc _ _ _ hv₂.constantCoeff (hu₂.comp hu₁).constantCoeff,
-      ← Series.comp_assoc _ _ _ hu₂.constantCoeff hu₁.constantCoeff, hvu₂,
-      Series.id_comp _ hu₁.constantCoeff, hvu₁]
-  · rw [Series.comp_assoc _ _ _ hu₁.constantCoeff (hv₁.comp hv₂).constantCoeff,
-      ← Series.comp_assoc _ _ _ hv₁.constantCoeff hv₂.constantCoeff, huv₁,
-      Series.id_comp _ hv₂.constantCoeff, huv₂]
-  set mk := Ideal.Quotient.mk (pIdeal p B)
-  have hub₁ : FormalODModule.IsODHom t.ReductionModP t'.ReductionModP (u₁.map mk) := hu₁.map mk
-  have hub₂ : FormalODModule.IsODHom t'.ReductionModP t''.ReductionModP (u₂.map mk) := hu₂.map mk
-  have hA' : ∀ k i, constantCoeff (t'.ReductionModP.act ((p : Zp2 p) ^ k) i) = 0 :=
-    fun k => (t'.ReductionModP.isLawHom_act _).1
-  have hA'' : ∀ k i, constantCoeff (t''.ReductionModP.act ((p : Zp2 p) ^ k) i) = 0 :=
-    fun k => (t''.ReductionModP.isLawHom_act _).1
-  have hu₁ρ : ∀ i, constantCoeff (((u₁.map mk).comp t.ρ) i) = 0 :=
-    Series.constantCoeff_comp hub₁.constantCoeff hρ
-  have hu₂ρ' : ∀ i, constantCoeff (((u₂.map mk).comp t'.ρ) i) = 0 :=
-    Series.constantCoeff_comp hub₂.constantCoeff hρ'
-  have e₁ : m₁ + m₂ + t'.n + t''.n = (m₂ + t''.n) + (m₁ + t'.n) := by omega
-  have e₂ : m₁ + m₂ + t'.n + t.n = (m₁ + t.n) + (m₂ + t'.n) := by omega
-  rw [Series.map_comp mk _ _ hu₁.constantCoeff, e₁, e₂, FormalODModule.act_pow_add t''.ReductionModP (m₂ + t''.n) (m₁ + t'.n),
-    Series.comp_assoc _ _ _ hub₁.constantCoeff hρ,
-    Series.comp_assoc _ _ _ (hA'' _) (Series.constantCoeff_comp hub₂.constantCoeff hu₁ρ),
-    ← Series.comp_assoc _ _ _ hub₂.constantCoeff hu₁ρ, ← hub₂.2.1,
-    Series.comp_assoc _ _ _ (hA' _) hu₁ρ, h₁,
-    ← Series.comp_assoc _ _ _ (hA' _) hρ', hub₂.2.1,
-    Series.comp_assoc _ _ _ hub₂.constantCoeff hρ',
-    ← Series.comp_assoc _ _ _ (hA'' _) hu₂ρ', ← FormalODModule.act_pow_add t''.ReductionModP (m₂ + t''.n) (m₁ + t.n),
-    add_comm (m₂ + t''.n) (m₁ + t.n), FormalODModule.act_pow_add t''.ReductionModP (m₁ + t.n) (m₂ + t''.n),
-    Series.comp_assoc _ _ _ (hA'' _) hu₂ρ', h₂,
-    ← Series.comp_assoc _ _ _ (hA'' _) hρ'', ← FormalODModule.act_pow_add]
 
 def map (f : B →+* B') (t : Rigidified p Φ B) : Rigidified p Φ B' where
   X := t.X.map f

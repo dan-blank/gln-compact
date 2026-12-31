@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.Descent
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.Period
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.UnramifiedOrbitMaps
 noncomputable section
 namespace ArtinSoluble.C.Deep

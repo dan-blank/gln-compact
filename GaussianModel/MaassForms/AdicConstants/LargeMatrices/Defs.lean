@@ -32,9 +32,6 @@ variable (τ : Scale) (𝒱 : Ultrafilter ℕ)
 variable {τ 𝒱} in
 theorem eventually_outer {p : ℕ × τ → Prop} : (∀ᶠ i in (τ.outer 𝒱).𝒰, p i) ↔ ∀ᶠ m in 𝒱, ∀ᶠ i in τ.𝒰, p (m, i) := .rfl
 
-theorem poly_outer (f : ℕ → ℕ) : (τ.outer 𝒱).Poly fun i => f i.1 :=
-  Poly.N.mono (eventually_outer.2 (.of_forall fun m => τ.tendsto_N.eventually_ge_atTop (f m)))
-
 @[reducible] def stretch (c : ℕ → ℕ+) : Scale :=
   { τ.outer 𝒱 with
     N i := c i.1 * τ.N i.2

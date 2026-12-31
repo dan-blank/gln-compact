@@ -189,10 +189,6 @@ theorem ωA_n0 {ΦR Φ} (c : IsPureSchwartzTensor Φ) {u} (hu : u ∈ adelicUnip
   have h1 : ψ.rr 0 = 1 := by simp [GlobalAddCharacter.rr, GlobalAddCharacter.re]
   have h2 : ψ.af 0 = 1 := by simp [GlobalAddCharacter.af]
   simp [ωA_n c, h1, h2]
-theorem R_nn {u u'} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) (hu' : u' ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) :
-    R M C (nH C M (u * u')) (nH C M u * nH C M u') :=
-  ⟨by simp [metaplecticProjection_mul, metaplecticProjection_unipotentLift, hu, hu', mul_mem], fun _ _ c t => by
-    rw [mul_assoc, ωA_n0 c hu, ωA_n0 c hu', ωA_n0 c (mul_mem hu hu')]⟩
 theorem coverRelation_leviLift_unipotentLift (a) {u} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) :
     R M C (mH C M a * nH C M u) (nH C M (mA a * u * (mA a)⁻¹) * mH C M a) :=
   ⟨by simp [metaplecticProjection_mul, metaplecticProjection_unipotentLift, metaplecticProjection_leviLift, hu, mA_conj_mem_siegelRadical a hu], fun _ _ c t => by

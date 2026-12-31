@@ -11,11 +11,6 @@ variable {L K : Lin} [Tensor L] [Degrees L] {ι : Type} [Finite ι]
 section
 variable [Tensor K] [Degrees K]
 
-structure IsCompletion (φ : Ext L K) : Prop where
-  dense (ι : Type) [Finite ι] : DenseRange fun X : L.Sub ι => φ X
-  div : Function.Surjective φ.div
-  best {ι : Type} [Finite ι] {Y : K.Sub ι} : Bdl Y → ∀ ε > 0, ∃ X, Bdl X ∧ dist (φ X) Y ≤ ε ∧ ht X ≤ ht Y + ε
-
 theorem mem_closure_on [Invariant K] [Complete K] {S} {Y : K.Sub ι} (o : On S Y) : Y ∈ closure {X | Bdl X ∧ On S X} :=
   Metric.mem_closure_iff.2 fun _ e => let ⟨_, _, d⟩ := Tilt.exists_step_near Y e
     ⟨_, ⟨Tilt.bundle_tilt_step .., Tilt.All.on_step _ (by simpa) _⟩, (dist_comm ..).trans_lt d⟩

@@ -6,25 +6,6 @@ namespace ProPGrothendieck.HigherDimensionalSources
 open Polynomial ProPGrothendieck.FinitelyGeneratedFields
 open scoped Pointwise
 
-def DC' : Prop :=
-  ∀ (K Ω Ω₀ : Type) [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
-    [Field Ω₀] [Algebra K Ω₀] (L : IntermediateField K Ω) [Algebra.IsAlgebraic L Ω]
-    (V : ValuationSubring Ω) (r : V →+* Ω₀) (L₀ : IntermediateField K Ω₀),
-    Function.Surjective r →
-    (∀ k : K, ∃ h : algebraMap K Ω k ∈ V, r ⟨_, h⟩ = algebraMap K Ω₀ k) →
-    (∀ y : Ω₀, y ∈ L₀ ↔ ∃ z : V, (z : Ω) ∈ L ∧ r z = y) →
-    IsAlgClosed Ω₀ ∧ Algebra.IsAlgebraic L₀ Ω₀ ∧
-    ∃ (D : Subgroup (Ω ≃ₐ[L] Ω)) (q : D →* (Ω₀ ≃ₐ[L₀] Ω₀))
-      (e : algebraicClosure K Ω₀ ≃ₐ[K] algebraicClosure K Ω),
-      (∀ s, s ∈ D ↔ ∀ z, s z ∈ V ↔ z ∈ V) ∧ IsClosed (D : Set (Ω ≃ₐ[L] Ω)) ∧
-      Continuous q ∧ Function.Surjective q ∧
-      (∀ (s : D) (z w : V), (w : Ω) = (s : Ω ≃ₐ[L] Ω) z → r w = q s (r z)) ∧
-      (∀ x, ∃ h : (e x : Ω) ∈ V, r ⟨_, h⟩ = x)
-
-example : DC' ↔ DecompositionGroupSurjective :=
-  ⟨fun h K Ω Ω0 _ _ _ _ _ _ _ L _ V r L0 e => h K Ω Ω0 L V r L0 e.1 e.2.1 e.2.2,
-   fun h K Ω Ω0 _ _ _ _ _ _ _ L _ V r L0 a b c => h K Ω Ω0 L V r L0 ⟨a, b, c⟩⟩
-
 theorem exists_smul_inducing_residue_aut {G B k : Type} [Group G] [CommRing B] [MulSemiringAction G B] [TopologicalSpace G]
     [CompactSpace G] [TotallyDisconnectedSpace G] [IsTopologicalGroup G] [TopologicalSpace B]
     [DiscreteTopology B] [ContinuousSMul G B] [Field k] (f : B →+* k) (hf : Function.Surjective f)
@@ -239,11 +220,4 @@ theorem dc : DecompositionGroupSurjective := by
     obtain ⟨z, z', rfl, a, b⟩ := H y
     exact (hq ⟨g, hg⟩ z z' a).symm.trans b
 
-theorem trivial_place_complex_example : Algebra.IsAlgebraic (⊥ : IntermediateField ℝ ℂ) ℂ ∧
-    IsResidueData (⊥ : IntermediateField ℝ ℂ) (⊤ : ValuationSubring ℂ) (ValuationSubring.subtype ⊤)
-      (⊥ : IntermediateField ℝ ℂ) :=
-  ⟨inferInstance, fun y => ⟨⟨y, trivial⟩, rfl⟩, fun _ => ⟨trivial, rfl⟩,
-    fun y => ⟨fun hy => ⟨⟨y, trivial⟩, hy, rfl⟩, fun ⟨_, a, b⟩ => b ▸ a⟩⟩
-
-example : IsAlgClosed ℂ := (dc ℝ ℂ ℂ ⊥ ⊤ _ ⊥ trivial_place_complex_example.2).1
 end ProPGrothendieck.HigherDimensionalSources

@@ -58,8 +58,6 @@ open IsCohenMacaulayOfDim
 
 variable {R} {d : ℕ}
 
-lemma depth_eq (h : IsCohenMacaulayOfDim R d) : Module.depth R R = d := h.2
-
 private lemma _root_.Module.depth_le_depth_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) :
     Module.depth R R ≤ Module.depth S S := by
@@ -84,31 +82,12 @@ lemma of_ringEquiv {S : Type*} [CommRing S] [IsLocalRing S] (e : R ≃+* S)
   · exact (Module.depth_le_depth_of_ringEquiv e.symm).trans (le_of_eq h.2)
   · exact (le_of_eq h.2.symm).trans (Module.depth_le_depth_of_ringEquiv e)
 
-lemma of_field (K : Type*) [Field K] : IsCohenMacaulayOfDim K 0 :=
-  _root_.FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.IsLocalRing.IsCohenMacaulayOfDim.of_field K
-
-lemma of_isDiscreteValuationRing (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞]
-    [IsDiscreteValuationRing 𝓞] : IsCohenMacaulayOfDim 𝓞 1 :=
-  _root_.FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.IsLocalRing.IsCohenMacaulayOfDim.of_isDiscreteValuationRing 𝓞
-
 end IsCohenMacaulayOfDim
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 end IsLocalRing
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
-namespace PowerSeries
-open PowerSeries
-
-p2m_open "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing"
-
-variable (R : Type*) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-
-theorem isCohenMacaulayOfDim_succ {d : ℕ} (h : IsCohenMacaulayOfDim R d) :
-    IsCohenMacaulayOfDim R⟦X⟧ (d + 1) :=
-  _root_.FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.PowerSeries.isCohenMacaulayOfDim_succ R h
-
-end PowerSeries
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 end
@@ -121,48 +100,8 @@ p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsA
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_isDiscreteValuationRing)
-example (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
-    ∃ x ∈ maximalIdeal 𝓞,
-      x ∉ (maximalIdeal 𝓞) ^ 2 ∧ IsSMulRegular 𝓞 x ∧ IsSMulRegular 𝓞 x := by
-  refine IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_isDiscreteValuationRing 𝓞 𝓞 ?_
-  rw [(IsCohenMacaulayOfDim.of_isDiscreteValuationRing 𝓞).depth_eq]
-  exact_mod_cast Nat.one_pos
-
 p2m_open "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.RingTheory Submodule Pointwise"
 
-noncomputable section
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-section DepthExamples
-
-variable (K : Type) [Field K]
-
-open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (Module.depth_quotSMulTop_succ_eq PowerSeries.X_mem_maximalIdeal PowerSeries.isSMulRegular_X)
-example : Module.depth (PowerSeries K) (QuotSMulTop (PowerSeries.X : PowerSeries K)
-      (PowerSeries K)) + 1 = Module.depth (PowerSeries K) (PowerSeries K) :=
-  Module.depth_quotSMulTop_succ_eq (PowerSeries K)
-    PowerSeries.X_mem_maximalIdeal PowerSeries.isSMulRegular_X
-
-open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (Module.ringKrullDim_quotient_span_singleton_succ)
-example : ringKrullDim ((PowerSeries K) ⧸ Ideal.span {(PowerSeries.X : PowerSeries K)}) + 1 =
-      ringKrullDim (PowerSeries K) :=
-  Module.ringKrullDim_quotient_span_singleton_succ (PowerSeries K)
-    PowerSeries.isSMulRegular_X PowerSeries.X_mem_maximalIdeal
-
-attribute [local instance] FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.instIsLocalRingQuotientPowerSeriesIdealSpanSingletonSetX
-
-open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (Module.depth_quotient_quotSMulTop_succ_eq)
-example : Module.depth ((PowerSeries K) ⧸ Ideal.span {(PowerSeries.X : PowerSeries K)})
-      (QuotSMulTop (PowerSeries.X : PowerSeries K) (PowerSeries K)) + 1 =
-      Module.depth (PowerSeries K) (PowerSeries K) :=
-  Module.depth_quotient_quotSMulTop_succ_eq (PowerSeries K)
-    PowerSeries.X_mem_maximalIdeal PowerSeries.isSMulRegular_X
-
-end DepthExamples
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-end
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 p2m_open "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.RingTheory"
@@ -171,92 +110,10 @@ p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsA
 
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
-namespace DepthZeroAssociatedPrime
-open DepthZeroAssociatedPrime
-
-example (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
-    Module.depth 𝓞 𝓞 = 1 := by
-  exact_mod_cast (IsLocalRing.IsCohenMacaulayOfDim.of_isDiscreteValuationRing 𝓞).depth_eq
-
-example (K : Type*) [Field K] : Module.depth K K = 0 := by
-  exact_mod_cast (IsLocalRing.IsCohenMacaulayOfDim.of_field K).depth_eq
-
-end DepthZeroAssociatedPrime
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 p2m_open "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.RingTheory Pointwise"
 
-noncomputable section
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-section Unmixedness
-
-variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-
-namespace IsLocalRing
-p2m_open "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing"
-
-namespace IsCohenMacaulayOfDim
-open IsCohenMacaulayOfDim
-
-theorem mem_minimalPrimes_of_mem_associatedPrimes {d : ℕ}
-    (hCM : IsCohenMacaulayOfDim R d) {p : Ideal R}
-    (hp : p ∈ associatedPrimes R R) :
-    p ∈ minimalPrimes R :=
-  _root_.FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.IsLocalRing.IsCohenMacaulayOfDim.mem_minimalPrimes_of_mem_associatedPrimes hCM hp
-
-end IsCohenMacaulayOfDim
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-end IsLocalRing
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-end Unmixedness
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-section Gates
-
-variable (K : Type) [Field K]
-
-example :
-    (⊥ : Ideal K) ∈ associatedPrimes K K ∧
-      .some (Module.depth K K) ≤ ringKrullDim (K ⧸ (⊥ : Ideal K)) ∧
-      (⊥ : Ideal K) ∈ minimalPrimes K := by
-  have hbot : (⊥ : Ideal K) ∈ associatedPrimes K K := by
-    rw [AssociatedPrimes.mem_iff, isAssociatedPrime_iff]
-    refine ⟨Ideal.isPrime_bot, 1, ?_⟩
-    ext r
-    rw [Submodule.mem_colon_singleton, smul_eq_mul, mul_one]
-  refine ⟨hbot, ?_, ?_⟩
-  · exact Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes K hbot
-  · exact (IsLocalRing.IsCohenMacaulayOfDim.of_field K).mem_minimalPrimes_of_mem_associatedPrimes
-      hbot
-
-example :
-    ∃ p ∈ associatedPrimes (PowerSeries K) (PowerSeries K),
-      .some (Module.depth (PowerSeries K) (PowerSeries K)) ≤
-        ringKrullDim (PowerSeries K ⧸ p) := by
-  obtain ⟨p, hp⟩ := associatedPrimes.nonempty (PowerSeries K) (PowerSeries K)
-  exact ⟨p, hp,
-    Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes (PowerSeries K) hp⟩
-
-example {p : Ideal (PowerSeries K)}
-    (hp : p ∈ associatedPrimes (PowerSeries K) (PowerSeries K)) :
-    p ∈ minimalPrimes (PowerSeries K) :=
-  (PowerSeries.isCohenMacaulayOfDim_succ K
-    (IsLocalRing.IsCohenMacaulayOfDim.of_field K)).mem_minimalPrimes_of_mem_associatedPrimes hp
-
-end Gates
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-end
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 end DepthRegularRingsAndInertia

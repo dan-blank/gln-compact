@@ -79,19 +79,6 @@ theorem Psi_act (C : UnitaryIdeleCharacterPair K) (μ : Measure (G K j)) [μ.IsH
   field_simp
 theorem out_rel (p : {p : X K j // Reg p}) : ∃ x, act x (Quotient.out (Quotient.mk (orb K j) p)).1 = p.1 :=
   Quotient.exact (Quotient.out_eq (Quotient.mk (orb K j) p))
-theorem Psi_zero (C : UnitaryIdeleCharacterPair K) (μ : Measure (G K j)) {Φ} (hN : HasRegularSupport Φ) {p : X K j} (h : d1 p = 0 ∨ d2 p = 0) : Psi C μ Φ p = 0 := by
-  have : ∀ x, Fn C Φ (toA p) x = 0 := fun x => by
-    rw [Fn]
-    by_cases h0 : Φ (act (jG x) (toA p)) = 0
-    · rw [h0, zero_mul]
-    · exfalso
-      obtain ⟨e1, e2⟩ := hN _ h0
-      rw [d1_act, toA_eq, d1_mapPoint] at e1
-      rw [d2_act, toA_eq, d2_mapPoint] at e2
-      rcases h with h | h
-      · rw [h, map_zero] at e1; exact e1 rfl
-      · rw [h, map_zero] at e2; exact e2 rfl
-  rw [Psi_eq]; simp [this]
 end CyclicBaseChange.E.RegularOrbitalIntegrals
 end
 end

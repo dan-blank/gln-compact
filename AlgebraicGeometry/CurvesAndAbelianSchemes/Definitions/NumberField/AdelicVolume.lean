@@ -1,8 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.MeasureTheory.ScalingDichotomy
+import Mathlib.MeasureTheory.Group.Measure
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.WindowedSiegelSet
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.AdelicCentre
 
-open MeasureTheory Set IsDedekindDomain NumberField MeasureTheory.ScalingDichotomy
+open MeasureTheory Set IsDedekindDomain NumberField
 open scoped ENNReal
 
 noncomputable section

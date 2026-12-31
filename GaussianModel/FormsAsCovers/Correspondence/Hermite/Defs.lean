@@ -12,8 +12,4 @@ def Unramified (𝔭 : Place F) (U : Subgroup (flow Λ)) : Prop :=
   ∃ (p : Nat.Primes) (Ω : Lin) (_ : Tensor Ω) (x : CoverPoint N Ω), 𝔭 ∈ primesAbove F p ∧ Z.HasLength x.periods (Real.log p) ∧
     (∃ u : Λ.group, u.1 ∈ x.periods ∧ Λ.IsFrob 𝔭 u) ∧ ∀ w, (flowEquiv Λ w).1 ∈ x.periods → (flow Λ).pos w = 0 → w ∈ U
 
-structure Carries (R : Recurrence F) (Fr : DegOne F → flow Λ) (S : Finset (Place F)) (ρ : flow Λ →ₜ* Matrix.unitaryGroup (Fin d) ℂ) : Prop where
-  recurrence : ∀ᶠ v in cofinite, aeval (ρ (Fr v)).1 (R.h v) = 0
-  unramified : ∀ 𝔭 ∉ S, Unramified 𝔭 ρ.ker
-
 end FormsAsCovers.Close.Hermite

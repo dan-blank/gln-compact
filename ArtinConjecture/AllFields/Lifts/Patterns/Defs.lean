@@ -57,8 +57,6 @@ abbrev AmbientPatternRing : Type := MvPolynomial (J × Fin (n + 1) ⊕ J × Fin 
 namespace Base
 variable (B : Base J n Λ) (π : Pattern J n) (ω : J → Fin (n + 1) → O) (j : Fin (n + 1)) (y : AmbientPatternRing n J Λ →+* R)
 
-def IsType : Prop := ∀ w, Function.Injective (ω w) ∧ ∀ i, ω w i ^ B.ord w = 1
-
 @[simps] def loc : Loc J n R :=
   ⟨fun i => y (.C (B.t i)), fun w => (B.g w).map fun a => y (.C a), fun w i => y (.X (.inl (w, i))), fun w i => y (.X (.inr (w, i)))⟩
 
@@ -84,10 +82,5 @@ def yIdeal : Ideal (AmbientPatternRing n J Λ) := .span {a | ∃ s ∉ B.zIdeal 
 abbrev Y : Type := AmbientPatternRing n J Λ ⧸ B.yIdeal p ω j
 
 end Base
-
-variable (O) in
-class IsCoef [IsDomain O] [IsDiscreteValuationRing O] : Prop where
-  ne : (p : O) ≠ 0
-  mem : (p : O) ∈ IsLocalRing.maximalIdeal O
 
 end ArtinAllFields.GaloisLifts.LiftPatterns

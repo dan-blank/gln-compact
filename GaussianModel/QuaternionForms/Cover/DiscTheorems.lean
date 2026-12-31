@@ -1,2 +1,0 @@
-import GaussianModel.QuaternionForms.Cover.Disc
-import GaussianModel.QuaternionForms.Disc.ChangeOfGroup.Theorems

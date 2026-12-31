@@ -1,6 +1,6 @@
 import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Sections.Vanishing
 import GaussianModel.RankTwo.HybridCorrelationCriterion.ProductOfSurfaces.Existence.PaddingProducts
-import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Ideals.Lemmas
+import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Ideals.Quotients
 import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.NumericalClasses.Lemmas
 
 namespace RankTwoForms.Hybrid

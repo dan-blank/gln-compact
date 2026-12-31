@@ -37,13 +37,6 @@ def archEval (w : InfinitePlace K) : InfiniteAdeleRing K →+* w.Completion wher
   map_zero' := rfl
   map_add' _ _ := rfl
 
-def finAdeleEval (v : HeightOneSpectrum R) : FiniteAdeleRing R K →+* v.adicCompletion K where
-  toFun a := a v
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
 def adeleArch : AdeleRing R K →+* InfiniteAdeleRing K where
   toFun a := a.1
   map_one' := rfl
@@ -60,10 +53,6 @@ def adeleFin : AdeleRing R K →+* FiniteAdeleRing R K where
 
 def archComponent (w : InfinitePlace K) : GL (Fin 2) (InfiniteAdeleRing K) →* GL (Fin 2) w.Completion :=
   Matrix.GeneralLinearGroup.map (archEval K w)
-
-def finComponent (v : HeightOneSpectrum R) :
-    GL (Fin 2) (FiniteAdeleRing R K) →* GL (Fin 2) (v.adicCompletion K) :=
-  Matrix.GeneralLinearGroup.map (finAdeleEval R K v)
 
 def glArch : GL (Fin 2) (AdeleRing R K) →* GL (Fin 2) (InfiniteAdeleRing K) :=
   Matrix.GeneralLinearGroup.map (adeleArch R K)

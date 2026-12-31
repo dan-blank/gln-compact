@@ -36,8 +36,6 @@ theorem mul (f g : X → R) : Φ (fun h => f h * g h) = Φ f * Φ g := map_mul �
 def prod : Glue R (X × X) :=
   ⟨.mk' ⟨⟨fun f => Φ fun h => Ψ fun k => f (h, k), by simp⟩, by simp [mul]⟩ (by simp [add]), fun a => by change Φ (fun _ => Ψ fun _ => a) = a; simp⟩
 
-theorem prod_apply (f) : Φ.prod Ψ f = Φ fun h => Ψ fun k => f (h, k) := rfl
-
 def part (A : Set X) : R := Φ (A.indicator 1)
 
 end Glue

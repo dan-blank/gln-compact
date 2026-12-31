@@ -41,7 +41,6 @@ theorem Regular.mem_nonZeroDivisors (h : Regular E Θ) : Θ ∈ nonZeroDivisors 
 
 section
 variable {P Q R P' Q' : Bool → E.𝔸 A}
-theorem Sim.refl (P : Bool → E.𝔸 A) : Sim E P P := ⟨1, 1, by simp⟩
 theorem Sim.symm (h : Sim E P Q) : Sim E Q P := by
   obtain ⟨b, u, e, h⟩ := h
   have un := IsUnit.mul_iff.1 (e ▸ u.isUnit.map (algebraMap A (E.units.𝔸 A)))

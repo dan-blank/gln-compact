@@ -34,17 +34,5 @@ variable {X B f} (T : FlipDat X B f) {κ : Type} [Field κ] [Fintype κ] [CharP 
 
 def cm (r : ℕ) : CMTypeData k p := X.flip (T.τ true r) (cs.b r)
 
-open Classical in
-def locFn (r s : ℕ) (x : n → Af k) (m : ℕ) (e : n → (k →+* ℂ) → ℕ) (y : n × Bool → WittVector p κ) : C :=
-  ∏ a, if ‖B.type L.τ₀ 0 (y a) / p ^ s - T.c (padicEmb X.ι (T.τ a.2 0) (x a.1))‖ ≤ ‖(m : C)‖ then
-    ∏ i : Fin (f - 1), (B.type L.τ₀ (r + 1 + i) (y a) / p ^ s) ^ e a.1 (T.τ a.2 (r + 1 + i)) else 0
-
-def value (μ : (n × Bool → IntAwayPrime p) → ((n → Af k) → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]) (r s : ℕ) (x : n → Af k) (m : ℕ)
-    (e : n → (k →+* ℂ) → ℕ) : C :=
-  cs.u r ^ Fintype.card n *
-    (∏ a : n × Bool, ((e a.1 (T.τ a.2 r)).factorial : C) * (p ^ s / cs.h a.2 r) ^ (e a.1 (T.τ a.2 r) + 1)) *
-    ∑' α : Idx p (n × Bool), L.tv r (T.locFn L r s x m e) (Finsupp.equivFunOnFinite.symm fun a => e a.1 (T.τ a.2 r)) α *
-      T.c (μ (p ^ (f * s) • α.1) ((T.cm cs r).test x m e))
-
 end FlipDat
 end ArtinSoluble.Z.K

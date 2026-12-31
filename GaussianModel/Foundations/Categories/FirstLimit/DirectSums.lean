@@ -132,10 +132,6 @@ theorem tendsto_degree : Tendsto (fun n => degree (E.obj n) / (ξ n).exp) (hyper
   rw [Real.dist_eq, abs_lt] at d ⊢
   constructor <;> linarith [h₁_eq (Λ.bundle E) w, h₁_nonneg (Λ.lim.obj E) w]
 
-theorem tendsto_h₁ (w) : Tendsto (fun n => h₁ (E.obj n) (w * (ξ n).exp) / (ξ n).exp) (hyperfilter ℕ) (𝓝 (h₁ (Λ.lim.obj E) w)) := by
-  rw [h₁_eq (Λ.bundle E)]
-  exact (((Λ.tendsto_h₀ E w).sub ((Λ.tendsto_rank_obj E).const_mul w)).sub (Λ.tendsto_degree E)).congr fun n => by rw [h₁_eq (E.2.1 n)]; field_simp
-
 theorem constant (U : ConstSeq C) : IsConstant (Λ.strict.obj U) := by
   choose b d l using fun n => constant_iff.1 (U.2.1 n)
   refine constant_iff.2 ⟨Λ.bundle _, tendsto_nhds_unique (Λ.tendsto_degree (U.tame ξ)) (by simp [d]), ?_⟩

@@ -38,7 +38,4 @@ variable {J : Type} {δ : ℝ} {κ : Exact.TheoryConstantsCost} {tubes : TubeFam
 variable (le : modelConstantsCost d ≤ κ) (s : ℝ) {Γ : Set (Special n)} (count : Γ.Countable)
 include le count
 
-omit le count in
-example (A : T.counted.Atlas) : Model (T.P × ℝ) (2 * Grand.frank n - 1 + 1 + 1) := A.model.line
-
 end FormsAsCovers.Summit.Total

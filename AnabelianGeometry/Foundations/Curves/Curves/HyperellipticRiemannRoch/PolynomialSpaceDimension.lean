@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticRiemannRoch.Independence
+import AnabelianGeometry.Foundations.Curves.Curves.Hyperelliptic.Defs
 
 noncomputable section
 

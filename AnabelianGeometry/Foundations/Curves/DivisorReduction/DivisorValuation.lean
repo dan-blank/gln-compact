@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.DivisorReduction.SimpleZero
 import AnabelianGeometry.Foundations.Curves.PlaceReduction.DivisorPushforward
-import AnabelianGeometry.Foundations.LFunctions.CharacterSumVanishing.PeriodicPointValues
+import AnabelianGeometry.Foundations.Ordinarity.Automorphisms.CanonicalClassInvariant
 import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.RiemannRoch
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.PrincipalDegreeZero
 

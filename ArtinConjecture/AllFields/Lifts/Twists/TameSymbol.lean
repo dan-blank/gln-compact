@@ -1,4 +1,5 @@
-import ArtinConjecture.AllFields.Lifts.Twists.CyclotomicCharacter
+import ArtinConjecture.AllFields.Lifts.Twists.Defs
+import ArtinConjecture.AllFields.Monodromy.AmpleMonotone
 import ArtinConjecture.AllFields.Lifts.Tori.LocalTorsion
 namespace ArtinAllFields.GaloisLifts.EnlargementTwists.Aux
 open ArtinSoluble Fld Function BaseChange₃ BaseChange₃.UnitsAndCharacters DiscreteCohomology Dual

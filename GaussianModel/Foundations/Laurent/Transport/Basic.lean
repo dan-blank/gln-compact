@@ -72,11 +72,6 @@ theorem map_between (ι : K' →ₒ K'') : (Y.between φ ψ).image (Ser.map ι) 
   IsIso.eq_between_of_coeff (d.map ι) (e.map ι) (by simpa using (Y.isIso_between d e).image (Ser.map ι))
     (by simp [(Y.poles_between d e).meromorphic.series, coeff_between d e])
 
-theorem subst_between (s) : (Y.between φ ψ).image (subst s) = Y.between ((subst s).comp φ) ((subst s).comp ψ) := by
-  by_cases p : 0 < ord s; swap; · simp [subst_of_not_ord_pos p]
-  exact IsIso.eq_between_of_coeff (d.subst s) (e.subst s) (by simpa using (Y.isIso_between d e).image (subst s))
-    (by simp [coeff_zero_subst p, Link.poles_zero_iff.1 (Y.poles_between d e), coeff_between d e])
-
 theorem IsIso.between_mul (h : Y.IsIso Y' m) : Y.between φ ψ * m.image ψ = m.image φ * Y'.between φ ψ := by
   have i := Y.isIso_between d e; have j := Y'.isIso_between d e
   have x := (i.comp (h.image ψ)).value (Y.poles_between d e).bounded (e.poles_link m).bounded
@@ -107,7 +102,6 @@ end
 
 variable (Y : Cover (Ser F) G) (Z : Cover (Ser F) H)
 
-theorem isIso_transport : (Y.image taylor).IsIso (Y.image C) Y.transport := Y.isIso_between deforms_taylor deforms_C
 theorem poles_transport : Y.transport.Poles 0 := Y.poles_between deforms_taylor deforms_C
 @[simp] theorem transport_mem_val (a b B) : Y.transport a b B ∈ Val 0 := Link.poles_zero_iff.1 Y.poles_transport a b B
 @[simp] theorem value_transport : Y.transport.value atZero = Y.toLink := (value_between deforms_taylor deforms_C).trans (by simp)
@@ -125,11 +119,6 @@ theorem map_transport (ι : Ser F →ₒ K) : Y.transport.image (Ser.map ι) = Y
 
 @[simp] theorem transport_map (φ : F →ₒ F') : (Y.image (Ser.map φ)).transport = Y.transport.image (Ser.map (Ser.map φ)) := by
   rw [map_transport, transport, between_image, taylor_comp_map]
-
-theorem transport_subst {s : Scalar (Ser F)} {u} (p : 0 < ord s) (q : 0 < ord u) (e : taylor.scalar s = C.scalar s * (1 + u)) :
-    (Y.image (subst s)).transport = (Y.transport.image (Ser.map (subst s))).image (subst u) := by
-  rw [map_transport, subst_between (deforms_taylor.map _) (deforms_C.comp (subst s)), transport, between_image, taylor_comp_subst p q e,
-    ← OpHom.comp_assoc (subst s) C, subst_comp_C]
 
 variable {Y} in
 theorem IsIso.transport_eq {Y' m} (h : Y.IsIso Y' m) : Y.transport = m.image taylor * Y'.transport * (m.image C)⁻¹ := h.between_eq deforms_taylor deforms_C

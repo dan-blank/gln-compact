@@ -15,26 +15,6 @@ structure Frame (N r : ℕ) where
 
 variable {N r m : ℕ}
 
-theorem exists_frame (N : ℕ) [NeZero N] : ∃ r, Nonempty (Frame N r) := by
-  let G := Abelianization (Gamma0 N) ⧸ Subgroup.zpowers (Abelianization.of (shift N))
-  let π : Gamma0 N →* G := (QuotientGroup.mk' _).comp Abelianization.of
-  have s : Function.Surjective π := QuotientGroup.mk_surjective.comp QuotientGroup.mk_surjective
-  have z : π (shift N) = 1 := (QuotientGroup.eq_one_iff _).2 (Subgroup.mem_zpowers _)
-  have := Group.fg_of_surjective s
-  have : Module.Finite ℤ (Additive G) := Module.Finite.iff_addGroup_fg.2 inferInstance
-  let T := Submodule.torsion ℤ (Additive G)
-  let b := Module.finBasis ℤ (Additive G ⧸ T)
-  choose g e using fun i => (T.mkQ_surjective.comp (Additive.ofMul.surjective.comp s)) (b i)
-  simp only [Function.comp] at e
-  have : Finite T := Module.finite_of_fg_torsion T Submodule.torsion_isTorsion
-  refine ⟨_, g, fun γ => b.equivFun (T.mkQ (.ofMul (π γ))), fun _ _ => by simp only [map_mul, ofMul_mul, map_add], by simp only [z, ofMul_one, map_zero],
-    fun i => by rw [e]; simp [Finsupp.single_eq_pi_single], Nat.card T, Nat.card_pos.ne', fun A _ φ h γ => ?_⟩
-  obtain ⟨ψ, rfl⟩ : ∃ ψ : G →* A, ψ.comp π = φ := ⟨QuotientGroup.lift _ (Abelianization.lift φ) (Subgroup.zpowers_le.2 h), rfl⟩
-  have := congrArg (ψ ·.1.toMul) (card_nsmul_eq_zero' (G := T) (x := ⟨.ofMul (π γ) - ∑ i, b.equivFun (T.mkQ (.ofMul (π γ))) i • .ofMul (π (g i)),
-    T.ker_mkQ.le (by simp only [LinearMap.mem_ker, map_sub, map_sum, map_smul, e, b.sum_equivFun, sub_self])⟩))
-  simpa only [Submodule.coe_smul_of_tower, toMul_nsmul, toMul_sub, toMul_sum, toMul_zsmul, toMul_ofMul, map_pow, map_div, map_prod, map_zpow, div_pow,
-    Submodule.coe_zero, toMul_zero, map_one, div_eq_one, MonoidHom.comp_apply] using this
-
 namespace Frame
 variable (B : Frame N r) {z : Fin r → ℂ}
 

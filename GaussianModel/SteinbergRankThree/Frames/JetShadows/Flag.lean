@@ -135,9 +135,6 @@ theorem integral_excess_shade_eq_rank_sub (Y) : ∫ τ in 0..1, exc Y (v.shade E
 theorem integral_excess_shade_le (Y) : ∫ τ in 0..1, exc Y (v.shade E τ A) ≤ v.acts E Y A := by
   linarith [v.integral_excess_shade_eq_rank_sub e a Y, (v.isShadow_shadeFlag e a).le (Z := Y) trivial]
 
-theorem acts_shade (σ) : v.acts E (v.shade E σ A) A = ∫ τ in 0..1, exc (v.shade E σ A) (v.shade E τ A) := by
-  rw [v.integral_excess_shade_eq_rank_sub e a, v.shade_eq e a, ← (v.isShadow_shadeFlag e a).eq, sub_sub_cancel]
-
 theorem integrable_excess_shade_shade (b : v.field B) : IntervalIntegrable (fun τ => exc (v.shade E τ A) (v.shade E τ B)) volume 0 1 :=
   (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).2 (integrable_excess₃ (v.monotone_shade e a).stronglyMeasurable (v.monotone_shade e b).stronglyMeasurable)
 

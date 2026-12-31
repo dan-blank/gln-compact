@@ -46,8 +46,6 @@ namespace Pair
 
 variable {β : Profile G} (p : Pair v u β) (X : ℕ → Ω.Sub Unit) (r r' : ℕ → Root Ω G P)
 
-abbrev swap : Pair v u β := ⟨p.T', p.T, p.R, p.one_le, p.large, p.cell, p.sized', p.sized, p.countable, p.le', p.le, fun n => (p.disjoint n).symm⟩
-
 structure Apart (Q Q' : ℕ → Set Site) : Prop where
   left (n) : Disjoint (p.R n) (Q n)
   right (n) : Disjoint (p.R n) (Q' n)

@@ -128,10 +128,6 @@ theorem continuous_ev (f : IntLaurentPolynomialRing n) : Continuous fun t : T n 
     simp only [map_zsmul, evalTorus_monomial]
     exact (UnitAddTorus.mFourier w).continuous.const_smul c
 
-theorem Del_ne_zero : Del n ≠ 0 := by
-  refine Finset.prod_ne_zero_iff.2 fun p hp => sub_ne_zero.2 fun h => ?_
-  exact (Finset.mem_offDiag.1 hp).2.2 (basisWeight_injective (laurentMonomial_injective h))
-
 end SchurFunctorLifts
 end
 end

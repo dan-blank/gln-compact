@@ -46,57 +46,6 @@ end DiagonalCurves.JacobiSumHeckeCharacter
 end
 end
 section
-open NumberField IsDedekindDomain Complex
-open scoped Classical
-noncomputable section
-namespace DiagonalCurves
-structure Sym (K : Type) [Field K] [NumberField K] (ι : K →+* ℂ) (e : ℕ) where
-  ζ : 𝓞 K
-  prim : IsPrimitiveRoot ζ e
-  fld : ∀ w : RamanujanSelberg.Pl K, Field (𝓞 K ⧸ w.asIdeal)
-  fin : ∀ w : RamanujanSelberg.Pl K, Fintype (𝓞 K ⧸ w.asIdeal)
-  χ : ∀ w : RamanujanSelberg.Pl K, MulChar (𝓞 K ⧸ w.asIdeal) ℂ
-  res : ∀ (w : RamanujanSelberg.Pl K) (x ξ : 𝓞 K), (e : 𝓞 K) ∉ w.asIdeal → x ∉ w.asIdeal → ξ ^ e = 1 →
-    ξ - x ^ ((Ideal.absNorm w.asIdeal - 1) / e) ∈ w.asIdeal → χ w (Ideal.Quotient.mk _ x) = ι ξ
-def Sym.J {K : Type} [Field K] [NumberField K] {ι : K →+* ℂ} {e : ℕ} (D : Sym K ι e) (i j : ℕ) (w : RamanujanSelberg.Pl K) : ℂ :=
-  letI := D.fin w; -jacobiSum (D.χ w ^ i) (D.χ w ^ j)
-end DiagonalCurves
-end
-end
-section
-open Finset Polynomial NumberField IsDedekindDomain
-open scoped Classical
-noncomputable section
-namespace DiagonalCurves.JacobiSumOrbitFactors
-variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
-def Aut (N : 𝓞 F) (d : ℕ) (α : RamanujanSelberg.Pl F → Multiset ℂ) : Prop := (∃ S : RamanujanSelberg.RealIsobaricSum F, S.rank = d ∧ S.Unitary ∧
-  (∀ τ, ∃ Z, S.HasIsobaricInfinitesimalCharacter τ Z ∧ Z + Z = d • {1 / 2, -1 / 2}) ∧ ∀ v, N ∉ v.asIdeal → S.HasIsobaricSatakeParameters v (α v)) ∧
-  ∃ L : ℂ → ℂ, Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 < s.re → HasProd (fun v : {v : RamanujanSelberg.Pl F // N ∉ v.asIdeal} =>
-    ((α v.1).map fun z : ℂ => (1 - √(RamanujanSelberg.q v.1) * z * (RamanujanSelberg.q v.1 : ℂ) ^ (-s))⁻¹).prod) (L s)
-theorem multiset_map_finset_sum₂₂ {I : Type} (s : Finset I) (α : I → Multiset ℂ) (g : ℂ → ℂ) : (∑ i ∈ s, α i).map g = ∑ i ∈ s, (α i).map g :=
-  map_sum (Multiset.mapAddMonoidHom g) α s
-theorem Aut.sum {N : 𝓞 F} {I : Type} [Fintype I] {d : I → ℕ} {α : I → RamanujanSelberg.Pl F → Multiset ℂ}
-    (h : ∀ i, Aut N (d i) (α i)) : Aut N (∑ i, d i) fun v => ∑ i, α i v := by
-  choose S h1 h2 h3 h4 using fun i => (h i).1
-  choose L h5 h6 using fun i => (h i).2
-  choose Z h3 h7 using h3
-  let u := (Fintype.equivFin (Σ i, Fin (S i).r)).symm
-  have hs : ∀ {M : Type} [AddCommMonoid M] (g : (Σ i, Fin (S i).r) → M), ∑ k, g (u k) = ∑ i, ∑ j, g ⟨i, j⟩ :=
-    fun g => (u.sum_comp g).trans (Fintype.sum_sigma g)
-  refine ⟨⟨⟨_, fun k => (S (u k).1).f (u k).2, fun k => (S (u k).1).x (u k).2⟩, ?_, fun k => h2 _ _, fun τ => ?_,
-    fun v hv => ?_⟩, fun s => ∏ i, L i s, by fun_prop, fun s hs => ?_⟩
-  · exact (hs fun x => ((S x.1).f x.2).n).trans (sum_congr rfl fun i _ => h1 i)
-  · choose b hb hZ using fun i => h3 i τ
-    refine ⟨∑ i, Z i τ, ⟨fun k => b _ (u k).2, fun k => hb _ _, ?_⟩, by simp [← sum_add_distrib, h7, sum_smul]⟩
-    exact (sum_congr rfl fun i _ => hZ i).trans (hs fun x => (b x.1 x.2).map fun z : ℂ => z + (S x.1).x x.2).symm
-  · choose b hb hZ using fun i => h4 i v hv
-    exact ⟨fun k => b _ (u k).2, fun k => hb _ _, (sum_congr rfl fun i _ => hZ i).trans
-      (hs fun x => (b x.1 x.2).map fun z : ℂ => z * (RamanujanSelberg.q v ^ (-(S x.1).x x.2) : ℝ)).symm⟩
-  · simpa only [multiset_map_finset_sum₂₂, Multiset.prod_sum] using hasProd_prod (s := univ) fun i _ => h6 i s hs
-end DiagonalCurves.JacobiSumOrbitFactors
-end
-end
-section
 open NumberField IsDedekindDomain
 noncomputable section
 namespace DiagonalCurves.JacobiSumHeckeCharacter

@@ -83,13 +83,4 @@ theorem IsHalfPlanar.isPlanar (h : c.IsHalfPlanar) (m : c.fieldMirror.IsHalfPlan
   replace m := m (blur.smul _ _)
   exact (Value.Rank.rank_q'_le dual).trans (((SmoothedBallAction.rank_flow _).trans (SmoothedBallAction.rank_flow _)).ge.trans m)
 
-theorem IsPlanar.exists_forms (h : c.IsPlanar) (fixed : c.IsFixed) (k : c.IsSmoothedChain b) (tube : c.InTube) :
-    ∃ (ρ : _) (l : (Fin j → ℝ) →ₗ[ℝ] ℂ) (l' : (Fin n → ℝ) →ₗ[ℝ] ℂ), b.IsLinear ρ c.place ∧
-      ((∀ a t, l ((ρ a).map (algebraMap ℚ ℝ) *ᵥ t) = c.place.embedding a * l t) ∧ ∀ t, b.quad t = ‖l t‖ ^ 2) ∧
-      (∀ a ξ, l' ((multIn n ℝ a)ᵀ *ᵥ ξ) = c.place.embedding a * l' ξ) ∧ ∀ ξ, ξ ⬝ᵥ b.q' *ᵥ ξ = ‖l' ξ‖ ^ 2 :=
-  have ⟨ρ, lin⟩ := fixed.exists_isLinear k
-  have ⟨l, e⟩ := lin.forms.exists_form_q (h.1 k)
-  have ⟨l', e'⟩ := lin.forms.exists_form_q' (h.2 k tube)
-  ⟨ρ, l, l', lin, e, e'⟩
-
 end Grand.Chain

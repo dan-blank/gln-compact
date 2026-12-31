@@ -96,8 +96,6 @@ theorem exists_middle {Z} (h : Parallel b x z T V X Z) (y : A → P') (w : ∀ i
   | map f _ k => exact k.elim fun _ k => ⟨_, k.1.map f, k.2.map f⟩
   | comap f _ k => exact k.elim fun _ k => ⟨_, k.1.comap f, k.2.comap f⟩
 
-theorem same {U : I → Frame Ω G P} (h : Parallel b x x T U X X') : Same T U ∅ X X' := by induction h <;> same_expr
-
 theorem hom (f : F.Hom F') (h : Parallel S.bound x y T (fun i => f.frame (T i)) X Y) (r : ∀ a, F.Rational (x a))
     (e : ∀ a, ∀ T ∈ F.frames, ∀ ψ, f.emb (T.K (x a) ψ) = (f.frame T).K (y a) ψ) (m : ∀ i, T i ∈ F.frames)
     (d : Pairwise fun i j => Disjoint (T i).sites (T j).sites) : F.const X ∧ f.emb X = Y := by
@@ -135,16 +133,6 @@ namespace Mirror
 
 theorem refl (d : Pairwise fun i j => Disjoint (T i).sites (T j).sites) : Mirror b x x T T := ⟨fun _ => rfl, d, fun p => by rw [p.eq]⟩
 
-theorem of_copies [IsRich Ω] {U : I → Frame Ω G P} (h : AreCopies T U ∅) : Mirror b x x T U :=
-  ⟨fun i => (h.copy i).width.symm, h.left, fun p => h.rk_eq p.same⟩
-
-theorem of_hom (f : F.Hom F') (r : ∀ a, F.Rational (x a)) (e : ∀ a, ∀ T ∈ F.frames, ∀ ψ, f.emb (T.K (x a) ψ) = (f.frame T).K (y a) ψ)
-    (m : ∀ i, T i ∈ F.frames) (d : Pairwise fun i j => Disjoint (T i).sites (T j).sites) : Mirror S.bound x y T fun i => f.frame (T i) := by
-  refine ⟨fun i => by simp [f.width_eq (m i)], d, fun p => ?_⟩
-  obtain ⟨c, e⟩ := (p.inf (Parallel.finsetInf (s := univ) fun i _ => .space i).pow).hom f r e m d
-  have u i : (f.frame (T i)).unit = (T i).unit := by simpa using f.unit_eq (m i)
-  simp only [u, ← e, f.emb.rk_eq c]
-
 variable (h : Mirror b x y T U)
 include h
 
@@ -155,14 +143,6 @@ theorem trans (k : Mirror b y z U V) : Mirror b x z T V :=
   ⟨fun i => (h.width i).trans (k.width i), h.sites, fun p => have ⟨_, p, q⟩ := p.exists_middle y k.width; (k.rk_inf_eq q).trans (h.rk_inf_eq p)⟩
 
 theorem comp {A' : Type} (c : A' → A) : Mirror b (x ∘ c) (y ∘ c) T U := ⟨h.width, h.sites, fun p => h.rk_inf_eq p.of_comp⟩
-
-theorem excess_inf_joint_eq_of_parallel (p : Parallel b x y T U X Y) (q : Parallel b x y T U X' Y') :
-    exc (Y ⊓ (joint U).pow ι) Y' / ∏ i, (U i).unit = exc (X ⊓ (joint T).pow ι) X' / ∏ i, (T i).unit := by
-  rw [GaussianFoundations.excess_eq_rank_sub_rank_inf₂, GaussianFoundations.excess_eq_rank_sub_rank_inf₂, sub_div, sub_div, h.rk_inf_eq p, inf_right_comm Y, h.rk_inf_eq (p.inf q), inf_right_comm]
-
-theorem le (k : X ≤ X') (l : Y ≤ (joint U).pow ι) (p : Parallel b x y T U X Y) (q : Parallel b x y T U X' Y') : Y ≤ Y' := by
-  have := h.excess_inf_joint_eq_of_parallel p q
-  rwa [inf_eq_left.2 l, excess_eq_zero₂.2 (inf_le_left.trans k), zero_div, div_eq_iff (prod_pos fun i _ => (U i).unit_pos).ne', zero_mul, excess_eq_zero₂] at this
 
 end Mirror
 end SteinbergRankThree.Frame

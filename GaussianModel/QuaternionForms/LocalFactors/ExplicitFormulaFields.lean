@@ -9,46 +9,7 @@ open GaussianFoundations (Flow)
 variable {K L G V : Type} [CField K] [CField L] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {α : Translations K Flow.line}
   {β : Translations L (Flow.line × G)} {i : K →ₒ L} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] {π : Representation ℂ G V}
 
-theorem IsUnitaryRep.integral_trace (u : IsUnitaryRep π) [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] :
-    ∫ g, (π g).trace ℂ V ∂μ = Module.finrank ℂ π.invariants := by
-  have i := Factors.integrable μ (continuous_clm_apply (f := fun g => (π g).toContinuousLinearMap) |>.2 u.continuous)
-  refine ((LinearMap.trace ℂ V ∘ₗ ContinuousLinearMap.coeLM ℂ).toContinuousLinearMap.integral_comp_comm i).trans (LinearMap.IsProj.trace ⟨fun x g => ?_, fun x m => ?_⟩)
-  all_goals simp only [ContinuousLinearMap.coeLM_apply, ContinuousLinearMap.coe_coe, ContinuousLinearMap.integral_apply i]
-  · exact ((π g).toContinuousLinearMap.integral_comp_comm (i.apply_continuousLinearMap x)).symm.trans (.trans (by simp) (integral_mul_left_eq_self _ g))
-  · simp [m _]
-
-theorem IsUnitaryRep.exists_matrices (u : IsUnitaryRep π) : ∃ (n : ℕ) (m : Module.End ℂ V ≃ₐ[ℂ] Matrix (Fin n) (Fin n) ℂ) (H : Type) (_ : Group H)
-    (_ : TopologicalSpace H) (_ : IsTopologicalGroup H) (_ : CompactSpace H) (_ : TopologicalSpace.MetrizableSpace H) (f : G →ₜ* H)
-    (r : H →ₜ* Matrix.unitaryGroup (Fin n) ℂ), Surjective f ∧ ∀ g, r (f g) = m (π g) := by
-  obtain ⟨n, ⟨B⟩⟩ : ∃ n, Nonempty (OrthonormalBasis (Fin n) ℂ V) := ⟨_, ⟨stdOrthonormalBasis ℂ V⟩⟩
-  obtain ⟨f, e⟩ : ∃ f : G →* Matrix.unitaryGroup (Fin n) ℂ, ∀ g, f g = (π g).toMatrixAlgEquiv B.toBasis :=
-    ⟨((LinearMap.toMatrixAlgEquiv B.toBasis).toMonoidHom.comp π).codRestrict _ fun g =>
-      (LinearIsometry.toLinearIsometryEquiv ⟨π g, u.norm g⟩ rfl).toMatrix_mem_unitaryGroup B B, fun _ => rfl⟩
-  have c : Continuous f := continuous_induced_rng.2 (continuous_matrix fun a b => by
-    simpa [e, LinearMap.toMatrixAlgEquiv_apply, B.repr_apply_apply] using continuous_const.inner (𝕜 := ℂ) (u.continuous (B b)))
-  have : TopologicalSpace.MetrizableSpace (Matrix (Fin n) (Fin n) ℂ) := inferInstanceAs (TopologicalSpace.MetrizableSpace (Fin n → Fin n → ℂ))
-  exact ⟨n, _, f.range, _, _, inferInstance, isCompact_iff_compactSpace.1 (isCompact_range c), (IsEmbedding.subtypeVal.comp .subtypeVal).metrizableSpace,
-    ⟨f.rangeRestrict, c.subtype_mk _⟩, ⟨f.range.subtype, continuous_subtype_val⟩, f.rangeRestrict_surjective, e⟩
-
 namespace Translations
-
-theorem Extends.exists_rep (x : β.Extends α i (.fst _ G)) (u : IsUnitaryRep π) : ∃ (Z : Flow) (q : _ →ₜ* Z) (_ : Level α β i q) (ρ : GaussianFoundations.Zeros.URep Z),
-    (∀ σ, ρ.char (q σ) = (π σ.2).trace ℂ V) ∧ ∫ g, ρ.char g ∂GaussianFoundations.Zeros.haar Z = Module.finrank ℂ π.invariants := by
-  obtain ⟨n, m, H, _, _, _, _, _, f, r, onto, eq⟩ := u.exists_matrices
-  let Z := Flow.prod H
-  let q : Flow.line × G →ₜ* Z := .prodMap (.id _) f
-  let ρ : GaussianFoundations.Zeros.URep Z := ⟨Fin n, (Submonoid.subtype _).comp (r.1.comp (Flow.snd H).1), continuous_subtype_val.comp (r.2.comp continuous_snd),
-    fun z => congrArg Subtype.val (map_inv r z.2), fun _ => congrArg Subtype.val (map_one r)⟩
-  let π' : Representation ℂ Z.ker V := m.symm.toMonoidHom.comp (ρ.hom.comp Z.ker.subtype)
-  have e (g) : π' ⟨q (1, g), rfl⟩ = π g := m.symm_apply_eq.2 (eq g)
-  have s : Surjective fun g => (⟨q (1, g), rfl⟩ : Z.ker) := fun z => (onto z.1.2).imp fun _ e => Subtype.ext (Prod.ext z.2.symm e)
-  have tr (σ) : ρ.char (q σ) = (π σ.2).trace ℂ V := (congrArg Matrix.trace (eq σ.2)).trans
-    ((Matrix.trace_toLin'_eq _).symm.trans (LinearMap.trace_map (m.trans Matrix.toLinAlgEquiv') _))
-  refine ⟨Z, q, (x.exists_fixed q (surjective_id.prodMap onto) fun _ => rfl).choose, ρ, tr, ?_⟩
-  rw [show π.invariants = π'.invariants by ext; simp only [Representation.mem_invariants, s.forall, e],
-    ← IsUnitaryRep.integral_trace (π := π') ⟨s.forall.2 fun g => e g ▸ u.norm g, fun y =>
-      (LinearMap.applyₗ (R := ℂ) y ∘ₗ m.symm.toLinearMap).continuous_of_finiteDimensional.comp (ρ.continuous.comp continuous_subtype_val)⟩ (GaussianFoundations.Zeros.haar Z)]
-  exact congrArg _ (funext (s.forall.2 fun g => e g ▸ tr (1, g)))
 
 theorem Place.exists_spot [α.Integral] (o : α.Place) : ∃ v, o.IsOver v := α.arithmetic.choose_spec.exists_spot o
 

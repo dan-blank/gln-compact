@@ -1,1 +1,0 @@
-import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.GodementJacquetRankinSelberg.Statement

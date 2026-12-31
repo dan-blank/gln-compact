@@ -1,4 +1,4 @@
-import ForMathlib.CommutativeAlgebra.Localization.Specialization
+import ForMathlib.Polynomial.Multivariate.Descent
 import ForMathlib.Elimination.Polynomial.Combination
 import ForMathlib.Growth.Scale
 import ForMathlib.Polynomial.Multivariate.TotalDegree

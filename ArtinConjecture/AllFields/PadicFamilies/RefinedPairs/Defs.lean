@@ -31,8 +31,6 @@ variable {F : Base p}
 namespace Pt
 variable (z : Pt F N)
 
-def rep : LRep p N := F.extend z.ρ
-
 def slope (i : Fin N) : ℝ := F.d / F.f * -Real.logb p ‖∏ l ≤ i, (z.u l).val‖
 
 def IsAlg (h : Γ p → Fin N → ℤ) (α : Fin N → Qp p) : Prop := ∀ i, F.IsCrysChar (z.χ i) (h · i) (α i / z.u i)

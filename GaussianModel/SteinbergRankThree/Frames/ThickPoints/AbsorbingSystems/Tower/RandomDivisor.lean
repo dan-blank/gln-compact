@@ -80,38 +80,4 @@ theorem exists_absorbs (c : ℕ) (f : ℕ[X]) (d : 0 < δ) : ∃ g, ∀ {e : M �
     grw [← l, ← s.sum_le_tsum I fun _ _ => by positivity, sum_div]
     exact sum_le_sum fun i _ => le_of_eq (by push_cast; field_simp)) k)
 
-variable (M) in
-theorem exists_pad (c : ℕ) (f : ℕ[X]) (d : 0 < δ) (n : 0 < η) : ∃ θ > 0, ∀ {e e' : M → ℝ} {Z : ℝ → M} {F c'}, (∀ A B, A ∣ B → e' A ≤ e' B) →
-    (∀ w, Mild e c (Z w)) → (∀ w, Mild e' c (Z w)) → Mild e c' F → Mild e' c' F → (∀ᶠ w in atTop, ∀ Y, e' (Z w * Y) ≤ e' Y + θ) →
-      ∃ L : ℕ, ∀ᶠ w in atTop, ∀ I, ∃ V P J g, bulk J g ≤ η ∧ P ∣ tower Z w J g * F ^ L ∧
-        e (tower Z w I f * F * V) ≤ e V + δ ∧ e' (tower Z w I f * F * V * P) ≤ e' P + δ := by
-  obtain ⟨g, G⟩ := exists_absorbs M c f d
-  obtain ⟨h, H⟩ := exists_absorbs M c (f + g) (half_pos d)
-  obtain ⟨T, tail⟩ := (summable_bulk h).vanishing (Iic_mem_nhds n)
-  obtain ⟨θ, p, small⟩ := exists_pos_mul_lt (half_pos d) (∑ i ∈ T, (((f + g).eval i : ℕ) : ℝ))
-  refine ⟨θ, p, fun {e e' Z F c'} mono z z' a a' still => ?_⟩
-  obtain ⟨K, G⟩ := G z a
-  obtain ⟨L, H⟩ := H z' (a'.pow (K + 1))
-  use (K + 1) * L
-  filter_upwards [(eventually_all_finset T).2 fun i _ => (tendsto_id.atTop_div_const (pow_pos two_pos i)).eventually still] with w still I
-  have top : ∀ Y, e' (tower Z w T (f + g) * Y) ≤ e' Y + (∑ i ∈ T, (((f + g).eval i : ℕ) : ℝ)) * θ := by
-    clear tail small
-    intro Y
-    induction T using Finset.cons_induction with
-    | empty => simp [tower]
-    | cons i T _ ih =>
-      rw [forall_mem_cons] at still
-      rw [tower, prod_cons, sum_cons]
-      induction (f + g).eval i with
-      | zero => simpa [tower] using ih still.2
-      | succ m ih => rw [pow_succ', mul_assoc, mul_assoc]; grw [show e' (Z (w / 2 ^ i) * _) ≤ _ from still.1 _, ← mul_assoc, ih]; push_cast; linarith
-  obtain ⟨V, v, G⟩ := G w I
-  obtain ⟨P, q, H⟩ := H w (I \ T)
-  refine ⟨V, P, I \ T, h, tail _ sdiff_disjoint, by rwa [pow_mul], G, ?_⟩
-  refine (mono _ _ ?_).trans ((top (tower Z w (I \ T) (f + g) * F ^ (K + 1) * P)).trans (by linarith))
-  calc _ ∣ tower Z w I f * F * (tower Z w I g * F ^ K) * P := by gcongr
-    _ = tower Z w I (f + g) * F ^ (K + 1) * P := by simp only [tower, eval_add, pow_add, prod_mul_distrib, pow_one]; ac_rfl
-    _ ∣ tower Z w (T ∪ I \ T) (f + g) * F ^ (K + 1) * P := by gcongr; exact prod_dvd_prod_of_subset _ _ _ (by simp)
-    _ = _ := by simp only [tower, prod_union disjoint_sdiff, mul_assoc]
-
 end SteinbergRankThree.Pads

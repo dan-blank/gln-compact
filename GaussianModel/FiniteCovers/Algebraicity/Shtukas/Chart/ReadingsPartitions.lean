@@ -60,9 +60,6 @@ theorem IsChart.exists_mix {q : ι → Setoid Ω} (h : IsChart q) (s : Set ι) (
 theorem IsChart.eq_of_joint {q : ι → Setoid Ω} (h : IsChart q) {s : Set ι} {x y : Ω} (a : joint q s x y)
     (b : joint q sᶜ x y) : x = y := (isChart_iff.1 h).1 _ _ fun k => (em (k ∈ s)).elim (a k) (b k)
 
-theorem IsChart.compl {q : ι → Setoid Ω} (h : IsChart q) (s : Set ι) : IsChart ![joint q s, joint q sᶜ] :=
-  isChart_iff.2 ⟨fun _ _ k => h.eq_of_joint (k 0) (k 1), fun a => (h.exists_mix s (a 0) (a 1)).imp fun _ k => Fin.forall_fin_two.2 k⟩
-
 theorem IsChart.isReading_joint {q : ι → Setoid Ω} (h : IsChart q) (s : Set ι) : IsEquipartitionReading (joint q s) := by
   choose m a b using h.exists_mix s
   have back {x y} (x') (e : joint q s x y) : m x (m x' y) = y :=

@@ -18,8 +18,4 @@ structure Same (V : Hodge.Variety Ω) (A : RankTwoForms.Ground) where
 
 attribute [simp] Same.dot_cl Same.nef_cl
 
-structure Measures {V : Hodge.Variety Ω} (h : Height V.const V.field) (ξ : V.Cl) : Prop where
-  bdl {N A} : V.Finite (sys N A) → Bdl (h.emb (N ⊓ A))
-  ht {N A} : V.Finite (sys N A) → ht (h.emb (N ⊓ A)) = ξ ⬝ V.chern (sys N A)
-
 end SteinbergRankThree.Descent

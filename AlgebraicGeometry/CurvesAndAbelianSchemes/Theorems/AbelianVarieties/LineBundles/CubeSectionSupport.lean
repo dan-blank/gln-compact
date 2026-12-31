@@ -34,15 +34,8 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 p2m_export "AlgebraicGeometry.Scheme.Modules.PullbackTensorSections" "pf"
 
-example : pullback₀ f = PresheafOfModules.pullback f.toRingCatSheafHom.hom := rfl
 open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2.AlgebraicGeometry.Scheme.Modules.PullbackTensorSections (adj₀)
-example : adj₀ f = PresheafOfModules.pullbackPushforwardAdjunction f.toRingCatSheafHom.hom := rfl
 open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2.AlgebraicGeometry.Scheme.Modules.PullbackTensorSections (e)
-example : e f =
-    Localization.Lifting.iso (Modules.sheafify Y)
-      (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj)
-      (pullback₀ f ⋙ Modules.sheafify X) (Modules.pullback f) := rfl
-
 end PullbackTensorSections
 
 end AlgebraicGeometry.Scheme.Modules
@@ -99,14 +92,7 @@ section translate_product
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry"
 open scoped CategoryTheory.MonObj
 
-namespace TensorCubeSectionSupport
-
-variable {k : Type u} [Field k] {X : Scheme.{u}} (t : X ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk t)]
-
-end TensorCubeSectionSupport
-
 set_option maxHeartbeats 3200000 in
-open TensorCubeSectionSupport in
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_hom_tensorPow_three_support_zeroSchemeIdeal_eq
     (k : Type u) [Field k] {X : Scheme.{u}} (t : X ⟶ Spec (CommRingCat.of k))
     [GrpObj (Over.mk t)] [IsCommMonObj (Over.mk t)]

@@ -54,16 +54,9 @@ variable (x : Tuple X r) (y : Tuple X s)
 
 abbrev of (x : X.System (Fin (r + 1))) : Tuple X r := ⟨x.deg, x.val, x.mem⟩
 abbrev pull (p : Variety.Map Y X) : Tuple Y r := ⟨p.deg x.deg, (p.ring <| x.val ·), fun j => p.map_mem (x.mem j)⟩
-abbrev forms (τ : Scale) : (adm τ X).Axes r := ⟨⊤, x.deg, trivial, fun j i => x.val j ^ τ.N i, fun j => adm_pow (x.mem j)⟩
-abbrev axes (τ : Scale) := (x.forms τ).graded
-
 def Divides : Prop := ∀ j, ∃ i, ∃ f ∈ X.deg (y.deg - x.deg), y.val j = x.val i * f
 
 theorem Divides.rfl : x.Divides x := fun j => ⟨j, 1, by simpa using X.one_mem⟩
-
-variable {x y} in
-theorem Divides.axes (h : x.Divides y) : (x.axes τ).Divides (y.axes τ) := fun j => have ⟨i, _, m, e⟩ := h j
-  ⟨i, _, Legs.const_mem (adm_pow m), by simp only [e, mul_pow, ← map_mul]; rfl⟩
 
 abbrev prod : Tuple X ((r + 1) * s + r) := ⟨x.deg + y.deg, fun j => x.val (Axes.pairs j).1 * y.val (Axes.pairs j).2, fun _ => X.mul_mem (x.mem _) (y.mem _) rfl⟩
 
@@ -118,17 +111,6 @@ theorem injective (h : ∀ a, Injective (φ a)) (a) : Injective (B.map L φ a) :
 theorem exact (h : ∀ a, Mod.Short φ ψ a) (a) : Function.Exact (B.map L φ a) (B.map L ψ a) := fun m => by
   refine Subtype.ext_iff.trans (((L.times _ (B.rows.place τ)).exact (h _).2 m.1).trans ⟨fun ⟨s, e⟩ => ⟨⟨s, ?_⟩, Subtype.ext e⟩, fun ⟨s, e⟩ => ⟨s.1, congr($e.1)⟩⟩)
   exact (L.times _ (B.cols.place τ)).injective (h _).1 ((map_arrow φ B.matrices.germ.cast s).trans (e ▸ Eq.trans m.2 (map_zero _).symm))
-
-theorem splits {x : Tuple X r} (split : ∀ j, B.Split c x.deg (x.val j)) (onto : ∀ a, Surjective (φ a)) :
-    Mod.Splits (x.axes τ) c (B.sub L T) ((B.sub L T).incl.comp (B.map L φ)).range := (x.forms τ).splits T L _ _ _ (by rintro _ _ ⟨m, rfl⟩; exact Subtype.prop _) fun j => by
-  obtain ⟨k, v, e⟩ := split j
-  have u : Entries ((adm τ X).deg (c • x.deg)) fun i => (x.val j ^ τ.N i) ^ c • 1 - B.mat (τ.unit i) * k _ :=
-    .sub (.smul (.one (adm τ X).one) ((adm τ X).mul_mem ((adm τ X).pow_mem (adm_pow (x.mem j)) c) ·)) (B.matrices.germ.comp (B.cols.place τ) v.germ (add_sub_cancel ..))
-  refine ⟨_, _, u, v.germ, by simp, fun _ m => ?_⟩
-  obtain ⟨m, rfl⟩ := (L.times _ (B.rows.place τ)).surjective (onto _) m
-  refine ⟨⟨_, ?_⟩, map_arrow φ u.cast m⟩
-  exact (arrow_arrow u.cast B.matrices.germ.cast m).trans ((arrow_congr (u.comp (B.rows.place τ) B.matrices.germ)
-    (.of_forall fun i => by simp [Matrix.sub_mul, e, pow_mul']) m).trans (arrow_zero m))
 
 end Subbundle
 end Digit

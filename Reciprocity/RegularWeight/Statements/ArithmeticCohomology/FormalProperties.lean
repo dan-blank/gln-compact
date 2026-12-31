@@ -272,30 +272,3 @@ def KerImLocalization : Prop := ∀ (Λ A B D A' B' D' : Type) [CommRing Λ] [Ad
 end IntegralDuality
 end
 end
-section
-open CategoryTheory
-open ArithmeticGroupCohomology (funRep)
-open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-section cup
-variable {Γ Y S Λ : Type} [Group Γ] [MulAction Γ Y] [MulAction Γ S] [CommRing Λ]
-def tupleCupProduct {A A' C : Type} (β : A → A' → C) {a b : ℕ} (f : (Fin (a + 1) → Γ × Y) → S → A)
-    (g : (Fin (b + 1) → Γ × Y) → S → A') : (Fin (a + b + 1) → Γ × Y) → S → C :=
-  fun y σ => β (f (fun i => y ⟨i, by omega⟩) σ) (g (fun i => y ⟨a + i, by omega⟩) σ)
-end cup
-def CupLaw : Prop := ∀ (Γ Y S Λ : Type) [Group Γ] [MulAction Γ Y] [MulAction Γ S] [CommRing Λ] (A A' C : Rep.{0} Λ Γ)
-  (β : A.V →ₗ[Λ] A'.V →ₗ[Λ] C.V) (ℬ ℬ' ℬ'' : InvariantDownwardFamily Γ Y) (a b : ℕ), (∀ γ v w, β (A.ρ γ v) (A'.ρ γ w) = C.ρ γ (β v w)) →
-  ((∀ B, ℬ''.mem B → ℬ.mem B) ∨ (∀ B, ℬ''.mem B → ℬ'.mem B)) →
-  ∀ (f : coch InvariantDownwardFamily.all.fr ℬ.fr (funRep S A) a) (g : coch InvariantDownwardFamily.all.fr ℬ'.fr (funRep S A') b),
-    (tupleCupProduct (fun v w => β v w) f.1 g.1 ∈ coch InvariantDownwardFamily.all.fr ℬ''.fr (funRep S C) (a + b)) ∧
-    ∀ (y : Fin (a + b + 2) → Γ × Y) (σ : S), alternatingFaceSum (a + b + 1) (tupleCupProduct (fun v w => β v w) f.1 g.1) y σ =
-      tupleCupProduct (S := S) (fun v w => β v w) (a := a + 1) (dCo _ _ _ a f).1 g.1 (fun i => y (Fin.cast (by omega) i)) σ +
-        (-1 : Λ) ^ a • tupleCupProduct (S := S) (fun v w => β v w) (b := b + 1) f.1 (dCo _ _ _ b g).1 (fun i => y (Fin.cast (by omega) i)) σ
-variable {Γ Y S : Type} [Group Γ] [MulAction Γ Y] [MulAction Γ S]
-abbrev trivialZModPowRep (Γ : Type) [Group Γ] (p k : ℕ) : Rep.{0} (ZMod (p ^ k)) Γ := Rep.trivial (ZMod (p ^ k)) Γ (ZMod (p ^ k))
-end IntegralDuality
-end
-end

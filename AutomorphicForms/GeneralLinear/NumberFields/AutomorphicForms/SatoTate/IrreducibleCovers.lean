@@ -1,5 +1,9 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.Lemmas
-import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.Main
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Hecke
+import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.ConverseHypotheses
+import GaussianModel.FormsAsCovers.Correspondence.RankinSelberg
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar
+import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.WeilGroup
 import GaussianModel.RankTwo.Automorphic.Main
 
 open NumberField Filter Matrix ComplexConjugate MeasureTheory

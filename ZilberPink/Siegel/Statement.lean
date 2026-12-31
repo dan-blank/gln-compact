@@ -60,29 +60,9 @@ def Optimal (V W : Set (Pt g)) : Prop :=
   Subvariety 𝓕 W ∧ W ⊆ V ∧
     ∀ W', Subvariety 𝓕 W' → W ⊂ W' → W' ⊆ V → defect 𝓕 Γ W < defect 𝓕 Γ W'
 
-def Atypical (S V W : Set (Pt g)) : Prop :=
-  ∃ T, Special Γ T ∧ T ⊆ S ∧ Maximal (fun Y => Subvariety 𝓕 Y ∧ Y ⊆ V ∩ T) W ∧
-    dim 𝓕 V + dim 𝓕 T < dim 𝓕 W + dim 𝓕 S
-
-def OptFinite : Prop := ∀ V, Subvariety 𝓕 V → {W | Optimal 𝓕 Γ V W}.Finite
-
-def AtypFinite : Prop :=
-  ∀ S V, Special Γ S → Subvariety 𝓕 V → V ⊆ S → ∃ 𝒬 : Set (Set (Pt g)), 𝒬.Finite ∧
-    (∀ Q ∈ 𝒬, Atypical 𝓕 Γ S V Q) ∧ ∀ W, Atypical 𝓕 Γ S V W → ∃ Q ∈ 𝒬, W ⊆ Q
-
-def Sound : Prop :=
-  (∀ τ ∈ siegel g, Subvariety 𝓕 {τ' | ∃ γ ∈ Γ, τ' = act γ.1 τ}) ∧
-  (∀ S, Special Γ S → Subvariety 𝓕 S) ∧
-  IsGreatest (chains 𝓕 (siegel g)) (g * (g + 1) / 2) ∧
-  ∀ W, Subvariety 𝓕 W → ∃ S, IsLeast {S | Special Γ S ∧ W ⊆ S} S
-
 end
 
 def Congruence (Γ : Subgroup (Sp g)) : Prop :=
   ∃ N : ℕ, 0 < N ∧ ∀ γ : Sp g, (∀ i j, (N : ℤ) ∣ (γ.1 - 1) i j) → γ ∈ Γ
-
-def ZilberPink : Prop :=
-  ∀ (g : ℕ) (Γ : Subgroup (Sp g)), Congruence Γ →
-    Sound (forms Γ) Γ ∧ OptFinite (forms Γ) Γ ∧ AtypFinite (forms Γ) Γ
 
 end SiegelZilberPink

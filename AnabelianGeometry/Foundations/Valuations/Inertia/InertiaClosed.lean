@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.MarkedLines.Defs
+import AnabelianGeometry.Foundations.Statements.FermatCovers.Main
 import AnabelianGeometry.Foundations.Curves.PicardPTorsion.AbelianizedLayer
 import AnabelianGeometry.Foundations.Statements.FermatCovers.Systems
 

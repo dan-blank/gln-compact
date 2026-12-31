@@ -48,30 +48,4 @@ theorem safe_one (e : K.Hom F) : Safe e (1, 0) := fun A B μ a _ _ h Y y lo hi =
   rw [same, Emb.rk_eq, ← (δ.upow _).rk_eq oY]
   exact (sub_le_sub_left le _).trans this
 
-theorem Safe.lowering (h : Safe e α) (nef : Nef α) : Lowering e α := fun R c big => by
-  obtain ⟨δ, u, v, i, int⟩ := exists_stack e.emb c big
-  refine ⟨δ, fun _ _ Y Z y z => ?_, fun Y s r => ?_⟩
-  · rw [← e.emb.map_inf, Emb.rk_eq]
-    simpa [δ.base z] using δ.le_rk_inf y (e.emb.on z)
-  have field : K.S.V.field (δ.upow _ Y) := (subsheaf_deg (f := K.id) δ r s).1.1
-  obtain ⟨y, _, o, rfl⟩ := exists_ultralimit_on r
-  obtain ⟨T, cT, oy⟩ := HasLim.exists_on y
-  rw [δ.degenerationUltrapower_ultralimit _ o] at field ⊢
-  let A n := shadowOver e.emb (.ind (y n))
-  have «on» {T} (o : ∀ n, On T (y n)) (t n) : On T (A n t) := shadowOver_on _ (lawSupportedIn_ind _) ((Flag.isLat_class _).ind (o n)) t
-  have lim t : HasLim (A · t) := .of_on cT («on» oy t)
-  have g := Algebraicity₂.Gauss.hasIntegral_ultralimit v (fun n => int _ (o n)) (fun n => (A n).antitone) fun t =>
-    Label.In.off (S := R) (fun V => (Fun.const _).on (i V)) (on_ultralimit (.of_forall («on» o t)))
-  have const : (u.image (Fun.const _).toEmb).In K.S.V.const.toClass := fun V => K.S.const_eq ▸ SitedFieldEmbedding.range_self ..
-  have law : (u.image (Fun.const _).toEmb).law = volume.restrict (Set.Ioo 0 1) := (v.image _).trans (Measure.restrict_congr_set Ioo_ae_eq_Ioc).symm
-  have ae := (g.mem_iff fun V => K.S.V.le (const V)).1 field
-  have stack := height_stack g const
-  rw [law] at ae stack
-  obtain ⟨m, j, l⟩ := h.integral_le_of_ae nef s (A := fun t => ulim _ (A · t)) <| ae.mono fun t f => ⟨f, fun Z _ => by
-    obtain ⟨z, _, -, rfl⟩ := exists_ultralimit_on (on_univ Z)
-    simp only [SitedFieldEmbedding.upow, SitedFieldEmbedding.uprod_ultralimit, ← ultralimit_inf]
-    refine le_of_tendsto_of_tendsto' ((tendsto_rk_ultralimit ..).sub ((tendsto_rk_ultralimit ..).const_mul t)) ((tendsto_rk_ultralimit ..).sub ((tendsto_rk_ultralimit ..).const_mul t)) fun n => ?_
-    simpa using (isShadow_shadowOver e.emb (lawSupportedIn_ind (y n))).max t (e.emb.range_self (z n))⟩
-  exact (stack m j).imp_right (·.trans_le l)
-
 end SteinbergRankThree.Descent

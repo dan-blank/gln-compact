@@ -6,17 +6,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {E : ImagQuad p} {F : Fld E} {M : ℕ} (�
 
 def kerEps (N : LimitField p) : Subgroup (𝔾 p) := N.toSubgroup ⊓ epsKer p
 
-structure IsKer : Prop where
-  eq : ∃ N, Γ = kerEps N
-  le : Γ ≤ F.G
-  level : ∀ g ∈ clKer F.G S.set, ↑g ∈ Γ
-  wild : ∀ w ∈ pPlaces p, ∀ g ∈ F.G, ∃ d ∈ w.D, d⁻¹ * g ∈ Γ
-  tors : ∀ w ∈ pPlaces p, ∀ g ∈ w.D ⊓ F.G, IsOfFinOrder (cl (w.D ⊓ F.G) Set.univ g) → g ∈ Γ
-  deep : ∀ w ∈ S, w.IsDeep F.G → w.D ⊓ F.G ≤ Γ
-
-structure Adds : Prop extends S.DeepLE T where
-  split : ∀ w ∈ T, w ∉ S → w.D ≤ Γ
-
 variable (F) in
 def Tied (Z : Set (Place p)) (w : Place p) : Prop := ∃ V, IsPrimeSet F.G V ∧ (∀ v ∈ V, v.IsFixed ∧ v ∉ pPlaces p ∧ v ∉ Z) ∧
   ∀ L : LimitField p, IsFixedField L.toSubgroup → (∀ v ∈ V, v.D ⊓ F.G ≤ L) → w.D ⊓ F.G ≤ L

@@ -1,4 +1,6 @@
-import AbcConjecture.NumberFields.RelativeDiscriminant.Descent
+import AbcConjecture.NumberFields.Vojta.Effective.Descent.Statement
+import AbcConjecture.NumberFields.TorusDescent.Saturation
+import AbcConjecture.NumberFields.RelativeDiscriminant.TorusInequality
 
 noncomputable section
 namespace AbcNumberFields.Relative.SystemOfState

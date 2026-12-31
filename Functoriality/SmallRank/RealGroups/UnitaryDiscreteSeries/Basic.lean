@@ -24,9 +24,6 @@ theorem isClosed_UC : IsClosed (UC S : Set (GL ι ℂ)) :=
   isClosed_eq ((Units.continuous_val.matrix_mul continuous_const).matrix_mul
     Units.continuous_val.matrix_conjTranspose) continuous_const
 instance unitaryGroup_complex_locallyCompactSpace : LocallyCompactSpace (UC S) := locallyCompactSpace_closed_subgroup isClosed_UC
-example : SecondCountableTopology (UC S) := inferInstance
-example : BorelSpace (UC S) := inferInstance
-example : T2Space (UC S) := inferInstance
 theorem IsHermitianInvolution.h (hS : IsHermitianInvolution S) : Sᴴ = S := hS.1
 theorem mat_inv (hS : IsHermitianInvolution S) (g : UC S) : mat g⁻¹ = S * (mat g)ᴴ * S := by
   have : mat g * (S * (mat g)ᴴ * S) = 1 := by

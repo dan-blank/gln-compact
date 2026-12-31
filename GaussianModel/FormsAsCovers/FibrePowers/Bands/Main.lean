@@ -40,21 +40,5 @@ theorem Eqn.IsFor.change {e : Eqn R.curve} (h : e.IsFor θ δ) (i : Integrable �
 
 theorem Eqn.IsFor.mono {e : Eqn R.curve} (h : e.IsFor θ δ) (l : δ ≤ ε) : e.IsFor θ ε := ⟨h.1.mono l, h.2.mono l⟩
 
-theorem exists_eqns (rich : (consts R.curve).Rich) : ∃ e : ℕ × ℕ → Eqn R.curve, ∀ θ ∈ profiles R, ∃ s, ∀ n : ℕ, ∃ j,
-    (e j).IsFor θ (1 / (n + 1)) ∧ max (e j).degree (e j).swap.degree ≤ s := by
-  obtain ⟨a, b, m, dense⟩ := exists_dense_matched R.curve.square
-  choose e c c' d d' using fun j : ℕ × ℕ => (m j.1).1.null.exists_eqn (m j.1).2.1.null rich (m j.1).2.2.1 (m j.1).2.2.2 (ε := 1 / (j.2 + 1) / 3) (by positivity)
-  refine ⟨e, ?_⟩
-  rintro _ ⟨θ, θ', h, rfl⟩
-  refine ⟨max (mass θ + 4) (comass θ + 4), fun n => ?_⟩
-  obtain ⟨j, l, l'⟩ := dense h (1 / (n + 1) / 3) (by positivity)
-  have i := h.1.integrable; have i' := h.2.1.integrable; have k := (m j).1.integrable; have k' := (m j).2.1.integrable
-  have one : 1 / (n + 1 : ℝ) ≤ 1 := div_le_one_of_le₀ (by simp) (by positivity)
-  have near := mass_le_add_size i k
-  refine ⟨(j, n), Eqn.IsFor.change ⟨c _, c' _⟩ (k.sub k') (i.sub i') ?_, max_le_max ((d _).trans (by linarith)) ((d' _).trans (by linarith))⟩
-  have s := size_add_le (i.sub k) (i'.sub k').neg
-  rw [show size (-(θ' - b j)) = size (θ' - b j) by simp only [size, Pi.neg_apply, abs_neg], show θ - a j + -(θ' - b j) = θ - θ' - (a j - b j) by abel] at s
-  linarith
-
 instance instNeBotCopyCopiesExt : R.ext.copies.NeBot := R.ext.neBot_copies R.keeps R.swaps
 end FormsAsCovers.Powers.Bands

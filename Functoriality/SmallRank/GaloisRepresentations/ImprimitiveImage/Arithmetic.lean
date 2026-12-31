@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.GaloisRepresentations.ImprimitiveImage.ArithmeticStatement
-import Functoriality.SmallRank.GaloisRepresentations.ImprimitiveImage.DimensionStatement
 import Functoriality.SmallRank.GaloisRepresentations.ImprimitiveImage.FrobeniusElements
 section
 
@@ -90,83 +89,6 @@ section
 
 namespace ImprimitiveImage
 
-open Matrix
-
-universe u
-
-theorem prop72b : UpperTriangularContractionFamily.{u} := by
-  intro G O' A _ _ _ _ m 𝔪 ρ' g y hup h1
-  let U : G →* Matrix (Fin m) (Fin m) A :=
-    { toFun := fun s => of fun i j => y ^ (j.val - i.val) * algebraMap O' A ((ρ' s).val i j)
-      map_one' := by
-        ext i j
-        by_cases h : i = j <;> simp [h, one_apply]
-      map_mul' := fun s t => by
-        ext i j
-        simp only [map_mul, Units.val_mul, mul_apply, of_apply, map_sum, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun k _ => ?_
-        by_cases hik : k < i
-        · simp [hup s i k hik]
-        by_cases hkj : j < k
-        · simp [hup t k j hkj]
-        rw [show j.val - i.val = (k.val - i.val) + (j.val - k.val) by
-          simp only [Fin.lt_def] at hik hkj; omega, pow_add]
-        ring }
-  have hU : ∀ s i j, U s i j = y ^ (j.val - i.val) * algebraMap O' A ((ρ' s).val i j) :=
-    fun _ _ _ => rfl
-  let ρt : G →* GL (Fin m) A := (MulAut.conj g).toMonoidHom.comp U.toHomUnits
-  have e1 : ∀ s, (ρt s).val = g.val * U s * (g⁻¹).val := fun s => rfl
-  have e2 : ∀ s, (g⁻¹ * ρt s * g).val = U s := fun s => by
-    have : g⁻¹ * ρt s * g = U.toHomUnits s := by simp [ρt, mul_assoc]
-    rw [this]; rfl
-  have e3 : ∀ (φ : A →ₐ[O'] O') (g₀ : GL (Fin m) O'), g.val.map φ = g₀.val →
-      ∀ s, (ρt s).val.map φ = g₀.val * (U s).map φ * (g₀⁻¹).val := by
-    intro φ g₀ hg s
-    have hgg : GeneralLinearGroup.map (φ : A →+* O') g = g₀ := Units.ext hg
-    have hi : (g⁻¹).val.map φ = (g₀⁻¹).val := by
-      rw [← hgg, ← map_inv]; rfl
-    rw [e1, Matrix.map_mul, Matrix.map_mul, hg, hi]
-  refine ⟨ρt, fun s => ?_, fun s i j h => by rw [e2, hU, hup s i j h]; simp,
-    fun s i => by rw [e2, hU]; simp, fun s i j => ?_, fun φ g₀ hy hg s => ?_, fun φ hy hg s => ?_⟩
-  · ext i j
-    rw [e2, mul_diagonal, diagonal_mul, hU, map_apply]
-    by_cases h : j < i
-    · simp [hup s i j h]
-    have := j.2
-    rw [show m - 1 - i.val = (j.val - i.val) + (m - 1 - j.val) by
-      simp only [Fin.lt_def] at h; omega, pow_add]
-    ring
-  · have : (ρt s).val - 1 = g.val * (U s - 1) * (g⁻¹).val := by
-      rw [e1, mul_sub, sub_mul, mul_one, Units.mul_inv]
-    rw [this]
-    simp only [mul_apply]
-    refine Ideal.sum_mem _ fun a _ => Ideal.mul_mem_right _ _
-      (Ideal.sum_mem _ fun c _ => Ideal.mul_mem_left _ _ ?_)
-    have h := Ideal.mem_map_of_mem (algebraMap O' A) (h1 s c a)
-    by_cases hca : c = a
-    · subst hca
-      simpa [hU] using h
-    · simp only [Matrix.sub_apply, one_apply_ne hca, sub_zero, hU] at h ⊢
-      exact Ideal.mul_mem_left _ _ h
-  · rw [e3 φ g₀ hg, Units.val_mul, Units.val_mul]
-    congr 2
-    ext i j
-    simp [hU, hy]
-  · rw [e3 φ 1 hg]
-    ext i j
-    simp only [Units.val_one, inv_one, one_mul, mul_one, map_apply, hU, map_mul, map_pow, hy,
-      AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply]
-    rcases lt_trichotomy i j with h | h | h
-    · rw [zero_pow (by simp only [Fin.lt_def] at h; omega), diagonal_apply_ne _ h.ne, zero_mul]
-    · subst h; simp
-    · rw [hup s i j h, diagonal_apply_ne _ h.ne', mul_zero]
-
-end ImprimitiveImage
-end
-section
-
-namespace ImprimitiveImage
-
 open TensorProduct
 
 universe u
@@ -181,15 +103,6 @@ theorem inj_of_dim {C B : Type*} [CommRing C] [CommRing B] [IsDomain C] (f : C �
   have h2 : (n : WithBot ℕ∞) + 1 ≤ n := le_trans (by gcongr) (hC ▸ h)
   norm_cast at h2
   omega
-
-theorem dim_ps_ge (R : Type*) [CommRing R] (n : ℕ) :
-    ringKrullDim R + n ≤ ringKrullDim (MvPowerSeries (Fin n) R) := by
-  induction n with
-  | zero => simp [ringKrullDim_eq_of_ringEquiv (MvPowerSeries.isEmptyEquiv (Fin 0) R).toRingEquiv]
-  | succ n ih =>
-    rw [ringKrullDim_eq_of_ringEquiv (MvPowerSeries.finSuccEquiv R n).toRingEquiv, Nat.cast_succ,
-      ← add_assoc]
-    exact le_trans (by gcongr) ringKrullDim_succ_le_ringKrullDim_powerseries
 
 theorem dim_ps_one (R : Type*) [CommRing R] [IsNoetherianRing R] :
     ringKrullDim (PowerSeries R) = ringKrullDim R + 1 := by

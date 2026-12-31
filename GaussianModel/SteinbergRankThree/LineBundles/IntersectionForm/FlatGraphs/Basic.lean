@@ -30,8 +30,6 @@ theorem logWeight_le_one (ψ) (i : σ) (g z) : logWeight a b ψ i g z ≤ 1 :=
 
 theorem keeps_logWeight (ψ) : (1 : Cocycle σ P Δ).Keeps (logWeight a b ψ) := .of_invariant fun _ _ _ _ => logWeight_smul ..
 
-theorem graphTube_mono (h : S ⊆ T) : graphTube a b S ⊆ graphTube a b T := fun _ ⟨δ, m, l⟩ => ⟨δ, h m, l⟩
-
 variable {a b} in
 theorem logWeight_eq_one (h : (g, z) ∉ graphTube a b (support ψ)) (i : σ) : logWeight a b ψ i g z = 1 :=
   finprod_eq_one_of_forall_eq_one fun δ => by_contra fun n => h ⟨δ, fun e => n (by simp [e]), (logGap_le_one ..).lt_of_ne fun e => n (by simp [e])⟩

@@ -122,9 +122,6 @@ theorem ev_each (c : α → Scalars K) (f : Mat ι κ) (y) : ev c ((each f).app 
 theorem ev_mul (z : Scalars K) (c : α → Scalars K) (y : α × ι → K.M) : ev (fun a => z * c a) y = z • ev c y := by
   ext; simp [ev_apply, Finset.smul_sum, mul_smul]
 
-theorem ev_smul (z : Scalars K) (c : α → Scalars K) (y : α × ι → K.M) : ev c (z • y) = z • ev c y := by
-  ext; simp [ev_apply, Finset.smul_sum, smul_comm z]
-
 variable (j : SitedFieldEmbedding K F) (t : AddChar ℝ (Scalars F)) (e : α → ℝ) (Y Y' : K.Sub (α × ι))
 
 def value : F.Sub ι := (ev fun a => t (e a)).image (j Y)
@@ -164,25 +161,6 @@ theorem rk_span {e : α → ℝ} (w : Window e) : rk (w.span Y) ≤ card w.β * 
 theorem rk_eq {j' : SitedFieldEmbedding K F} {t'} (h' : Generic j' t') : rk (value j t e Y) = rk (value j' t' e Y) :=
   (le_of_windows e (rk_nonneg _) fun w => (h.le_rk Y w).trans (h'.rk_span Y w)).antisymm
     (le_of_windows e (rk_nonneg _) fun w => (h'.le_rk Y w).trans (h.rk_span Y w))
-
-theorem dilate (σ : SitedFieldEmbedding K K) {c : ℝ} (n : c ≠ 0) : Generic (j.comp σ) (t.mulShift c) where
-  rk_le Y i := (σ.rk_eq Y).ge.trans (h.rk_le (σ Y) ((mul_right_injective₀ n).comp i))
-  le_rk {_ _ _ _ e} Y w := (h.le_rk (e := (c * e ·)) (σ Y) ⟨w.γ, w.β, _, _, (mul_right_injective₀ n).comp w.r_inj, (mul_right_injective₀ n).comp w.d_inj,
-    w.base, by simp [w.d_base], w.shift, by simp [w.d_shift, mul_add]⟩).trans_eq (by rw [← σ.rk_eq (w.span Y)]; simp [Window.span])
-
-theorem exists_ker (f : Mat ι κ) {ε : ℝ} (p : 0 < ε) : ∃ (w : Window e) (X : _), dist (value j t e Y ⊓ ker f) (value j t w.d X) < ε := by
-  by_contra! far
-  have (w : Window e) : card w.γ * rk (value j t e Y) ≤ card w.β * (rk (value j t e Y) - ε) := by
-    have l : value j t w.d (w.span Y ⊓ ker (each f)) ≤ value j t e Y ⊓ ker f := le_inf ((value_mono _ _ _ inf_le_left).trans (value_span ..))
-      (map_le_iff.1 (by rw [← value_each, map_inf_comap]; simp [value]))
-    have a := far w (w.span Y ⊓ ker (each f)); rw [dist_comm, dist_of_le l] at a
-    have b : rk ((w.span Y).map (each f)) ≤ card w.β * rk ((value j t e Y).map f) :=
-      (h.rk_le _ w.d_inj).trans (by rw [value_each]; gcongr; apply value_span)
-    nlinarith [h.le_rk Y w, h.rk_le (w.span Y ⊓ ker (each f)) w.d_inj, rk_exact (each f) (w.span Y), rk_exact f (value j t e Y),
-      (card w.β).cast_nonneg (α := ℝ)]
-  obtain ⟨s, u, n, i, m, -⟩ := exists_folner e one_lt_two
-  have z := this ⟨s, u, (↑), (↑), Subtype.val_injective, Subtype.val_injective, fun g => ⟨_, i g.2⟩, fun _ => rfl, fun g a => ⟨_, m _ g.2 a⟩, fun _ _ => rfl⟩
-  linarith [le_of_windows e (nonneg_of_mul_nonneg_right (z.trans' (mul_nonneg (by positivity) (rk_nonneg _))) (by simpa using n.mono i)) this]
 
 end Generic
 end SteinbergRankThree.Gauss.Primes.Numbers

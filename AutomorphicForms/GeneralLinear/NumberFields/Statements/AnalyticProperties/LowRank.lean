@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.AnalyticProperties.Poles
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.AnalyticProperties.AsaiPoles
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Main
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Cuspidality.Members
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 

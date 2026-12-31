@@ -51,11 +51,6 @@ theorem isRow (j) : IsRow T (segreC y h.avoid j) (zC y h.avoid j) (2 • (d (D.p
     ext z : 1; simp [u, v, ← mul_assoc, e, add_mul]
   · convert Lam.Full.iInf fun z => .ker_op (L.jetAt z); ext; simp [Jets.Fun.ext_iff]
 
-theorem deg_segre (j k l) : HasDeg T (D.segre L.toJets (y ·) j k l) (2 • (d (D.pencil j).a + d (D.pencil j).b)) :=
-  val_segreC y h.avoid .. ▸ (h.isRankOne j).deg k l
-
-theorem deg_z (j k) : HasDeg T (D.z L.toJets (y ·) j k) (2 • (d (D.pencil j).a + d (D.pencil j).b)) := val_centreElement y h.avoid .. ▸ (h.isRow j).deg_row k
-
 theorem areRoots : AreRoots T (fun b => (centreFinePoint y h.avoid b).x) (fun b => (centreFinePoint y h.avoid b).η) (fun b => (pointC y h.avoid b false).η) d := by
   refine ⟨fun b => IsPencil.isNet (Centre.isPencil (h.net b).isPencil) (.all ..), h.deg, fun b => h.deg_η b false,
     fun b => Centre.val_injective (by rw [map_pow, map_pow]; exact sq_eq y h.avoid b), fun b k => ?_⟩
@@ -75,13 +70,6 @@ abbrev solved : Finset B → G → Submodule (UnitBallSubring₆ K) L.Fun :=
 
 theorem mem_solved {S a s} : s ∈ h.solved S a ↔ s ∈ T (a + ∑ b ∈ S, 2 • d b) ∧ ∀ b ∈ S, D.eqn L.toJets (y ·) b s = 0 := Isogeny.mem_solved
 
-theorem twist_le (a c) : D.twist L.toJets (y ·) (T a) c ≤ T (a + Finsupp.linearCombination ℕ (fun j => 2 • (d (D.pencil j).a + d (D.pencil j).b)) c) :=
-  spread_le (U := fun c => T (a + Finsupp.linearCombination ℕ _ c)) (by simp) (fun _ j k _ m => (h.deg_z j k).mem m (by simp [add_assoc])) c
-
-theorem syzygy {j c a} {s : Fin 2 → L.Fun} (m : ∀ k, s k ∈ D.twist L.toJets (y ·) (T a) c) (e : ∑ l, D.z L.toJets (y ·) j l (s l) = 0) (k) :
-    ∑ l, D.segre L.toJets (y ·) j k l (s l) = 0 := by
-  simpa [Centre.smul_def] using (h.isRow j).syzygy (h.twist_le a c (m 0)) (h.twist_le a c (m 1)) (by simpa [Centre.smul_def] using e) k
-
 variable [Fintype B] [Fintype J]
 
 theorem twist_eq (a) : D.twist L.toJets (y ·) (T (a + D.margin d)) =
@@ -92,45 +80,6 @@ theorem inherits (S : Finset J) (c : J →₀ ℕ) (o : ∀ j ∉ S, c j = 0) : 
     spread (D.z L.toJets (y ·)) (h.solved .univ (a + ∑ j ∈ S, 2 • 2 • (d (D.pencil j).a + d (D.pencil j).b))) c :=
   have i : Inherits (Centre (D.commutant L y)) T fun a => spread (D.z L.toJets (y ·)) (h.solved .univ a) 0 := by simpa using h.areRoots.inherits _
   i.trans (IsRow.several (N := fun c a => spread _ (h.solved .univ a) c) (fun j => (h.isRow j).inherit i) (isNext h.avoid _) S c o)
-
-theorem eqn_exact {S : Finset B} {b} (n : b ∉ S) (ε : ℤˣ) {a s} (m : s ∈ T (a + 2 • d b + D.margin d)) (k : ∀ c ∈ S, D.eqn L.toJets (y ·) c s = 0)
-    (e : ((finePoint L.toJets (y b)).η - ε.1 • (D.point L.toJets (y ·) b false).η) s = 0) : ∃ r ∈ T (a + D.margin d),
-    (∀ c ∈ S, D.eqn L.toJets (y ·) c r = 0) ∧ ((finePoint L.toJets (y b)).η + ε.1 • (D.point L.toJets (y ·) b false).η) r = s := by
-  classical
-  obtain ⟨w, f⟩ : ∃ w, D.margin d = w + ∑ c ∈ S.cons b n, 2 • d c := ⟨_, by rw [margin, ← Finset.sum_compl_add_sum (S.cons b n), ← add_assoc]⟩
-  rw [f, Finset.sum_cons] at m ⊢
-  obtain ⟨r, o, g⟩ := (h.areRoots.exact (h.areRoots.inherits S) n (ε = -1) (a + w) s).1 ⟨h.mem_solved.2 ⟨regrade m, k⟩, by
-    obtain rfl | rfl := Int.units_eq_one_or ε <;> simp at e <;> exact e⟩
-  refine ⟨r, regrade (h.mem_solved.1 o).1, (h.mem_solved.1 o).2, ?_⟩
-  obtain rfl | rfl := Int.units_eq_one_or ε <;> simp [← sub_eq_add_neg] <;> exact g
-
-theorem segre_exact {j} {c : J →₀ ℕ} (n : c j = 0) {M} (k : M = D.segre L.toJets (y ·) j ∨ M = adj (D.segre L.toJets (y ·) j)) {a} {s : Fin 2 → L.Fun}
-    (m : ∀ k, s k ∈ D.twist L.toJets (y ·) (T (a + 2 • (d (D.pencil j).a + d (D.pencil j).b) + D.margin d)) c) (e : ∀ k, ∑ l, M k l (s l) = 0) :
-    ∃ r : Fin 2 → L.Fun, (∀ k, r k ∈ D.twist L.toJets (y ·) (T (a + D.margin d)) c) ∧ ∀ k, ∑ l, adj M k l (r l) = s k := by
-  classical
-  simp only [h.twist_eq, ← Finset.add_sum_erase _ _ (Finset.mem_univ j), ← add_assoc] at m ⊢
-  have x (b z) := (((h.isRow j).inherit (h.inherits (Finset.univ.erase j) c (by simpa))).exact b a s).1 ⟨m, z⟩
-  obtain rfl | rfl := k <;> [refine (x false ?_).imp fun r => .imp_right fun e => ?_; refine (x true ?_).imp fun r => .imp_right fun e => ?_] <;>
-    simpa [funext_iff, adj, Centre.smul_def] using e
-
-theorem twist_net {q : ι → L.End} (n : IsNet T q e) (k : ∀ i, D.Commutes L y (q i)) (c) :
-    IsNet (fun a => D.twist L.toJets (y ·) (T (a + D.margin d)) c) q e := by
-  have := (h.inherits .univ c (by simp)).net (E := D.commutant L y) (q := fun i => ⟨q i, k i⟩) ⟨fun _ _ => Subtype.ext (n.1 ..), n.2, n.3⟩
-  simp only [h.twist_eq]; exact ⟨n.1, this.2, this.3⟩
-
-theorem twist_pencil (a j c) :
-    KosExact (D.z L.toJets (y ·) j) fun S => D.twist L.toJets (y ·) (T (a + D.margin d)) (c + .single j S.card) := by
-  have r := (h.isRow j).inherit (h.inherits .univ c (by simp))
-  simp only [← h.twist_eq] at r
-  let M (n a) := D.twist L.toJets (y ·) (T (a + D.margin d)) (c + .single j n)
-  have n (n) : IsNext (zC y h.avoid j) (M n) (M (n + 1)) := by
-    have := isNext (y := y) h.avoid (fun a : G => T (a + D.margin d) ⊓ D.solutions (UnitBallSubring₆ K) L.toJets (y ·)) (c + .single j n) j
-    simpa only [M, twist, Finsupp.single_add, ← add_assoc] using this
-  have r : IsRow (M 0) (segreC y h.avoid j) (zC y h.avoid j) (2 • (d (D.pencil j).a + d (D.pencil j).b)) := by
-    simp only [M, Finsupp.single_zero, add_zero]; exact r
-  have e (k s) : D.z L.toJets (y ·) j k s = zC y h.avoid j k • s := by simp [Centre.smul_def]
-  have := IsRow.kosExact (V := L.Fun) (R := UnitBallSubring₆ K) (E := (Bop K)ᵐᵒᵖ) (M := M) (q := D.z L.toJets (y ·) j) r n e a
-  exact this
 
 variable (k : D.Fits L y T' d) (i : D.Fits L y (T ⊓ T') d)
 include k i

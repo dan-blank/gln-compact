@@ -1,3 +1,0 @@
-import GaussianModel.QuaternionForms.Threefold.Algebra.Determinant
-import GaussianModel.QuaternionForms.Threefold.Algebra.Fields
-import GaussianModel.QuaternionForms.Threefold.Curve.Main

@@ -26,10 +26,4 @@ theorem G.exists_toLevel {V : Set 𝔾} (h : V ∈ 𝓝 1) : ∃ (N : ℕ) (n : 
   let ⟨N, n, l⟩ := G.exists_level_subset (G.isOpenEmbedding_toGt.continuous.tendsto' 1 1 (map_one _) (interior_mem_nhds.2 h))
   ⟨N, n, subset_interior_iff_mem_nhdsSet.1 (Set.image_subset_iff.2 l)⟩
 
-theorem G.frequently_fixes : ∃ᶠ α in thin 𝔾, ∃ N n, (G.toLevel N n).Fixes α := fun h => by
-  obtain ⟨V, m, δ, d, h⟩ := Level.eventually_thin.1 (Level.thin_bot (G := 𝔾) ▸ h)
-  obtain ⟨N, n, m⟩ := G.exists_toLevel (nhds_le_nhdsSet (one_mem _) m)
-  refine (G.toLevel N n).thin_neBot.ne (eventually_false_iff_eq_bot.1 (Level.eventually_thin.2 ⟨V, m, δ, d, fun α z f s p => ?_⟩))
-  exact h α z Level.bot_fixes s p ⟨N, n, f⟩
-
 end SteinbergRankThree

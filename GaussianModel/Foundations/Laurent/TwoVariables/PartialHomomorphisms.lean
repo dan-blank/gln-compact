@@ -111,7 +111,6 @@ theorem copy (h : u.Bounded φ) : (g • u).Bounded φ := h.imp fun _ h B => φ.
 theorem pair : u.Bounded φ → v.Bounded φ → (u.pair v).Bounded φ := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, in_pair (φ.closed _) fun A B => φ.mul_mem (h A) (k B)⟩
 theorem mul (h : c.Bounded φ) (k : d.Bounded φ) : (c * d).Bounded φ := (h.pair k).map
 theorem inv (h : c.Bounded φ) : c⁻¹.Bounded φ := h.map
-theorem value_in {S S'} (h : u.Bounded φ) (k : u.In S) (m : MapsTo φ S S') : (u.value φ).In S' := fun B => h.apply B ▸ m (k B)
 theorem value_map (h : u.Bounded φ) {f : T → U} {m} : (u.map f m).value φ = (u.value φ).map f m := h.map.value_eq fun B b => by simp [b, h.apply]
 
 theorem commute (h : u.Bounded φ) (k : v.Bounded φ) (c : u.Commute v) : (u.value φ).Commute (v.value φ) := fun A B => by
@@ -186,8 +185,6 @@ theorem inv (h : m.Bounded φ) : m⁻¹.Bounded φ := h.imp fun _ h => h.inv
 theorem push (h : m.Bounded φ) (π : G →ₜ* H) : (m.push π).Bounded φ := h.imp fun _ h => h.push π
 theorem prod : m.Bounded φ → m'.Bounded φ → (m.prod m').Bounded φ := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, in_prod (φ.closed _) h k fun _ p _ q => φ.mul_mem p q⟩
 theorem mul : l.Bounded φ → m.Bounded φ → (l * m).Bounded φ := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, Link.in_mul (φ.closed _) h k fun _ p _ q => φ.mul_mem p q⟩
-theorem value_in {S S'} (h : m.Bounded φ) (k : m.EntryIdempotentsMem S) (p : MapsTo φ S S') : (m.value φ).EntryIdempotentsMem S' := fun a b => (h.label a b).value_in (k a b) p
-
 theorem value_eq {n : Link R' G} (h : m.Bounded φ) (e : ∀ a b B, φ (m a b B) = n a b B) : m.value φ = n :=
   Link.ext fun a b _ => (h.label a b).value_eq fun B _ => e a b B
 

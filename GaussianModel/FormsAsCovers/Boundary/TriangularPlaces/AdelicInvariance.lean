@@ -36,11 +36,4 @@ theorem upto_move {c' : Chain n} {p : 0 < w} (e : c'.fwd.1 = c.fwd.1.move g p) (
   rw [sub_zero] at a b
   exact tendsto_nhds_unique_of_eventuallyEq a b ((eventually_le_atBot s).mono fun _ l => by simp only [upto_sub _ l, e, Radii.integral_move])
 
-theorem upto_smul (c : Chain n) (g : GL (Fin n) 𝔸) (z : φ 0 = 0) (s) : (g • c).upto s φ = c.upto s (g⁻¹ • φ) :=
-  (upto_move (c := c) (c' := g • c) (g := g) (p := one_pos) rfl z s).trans (one_mul _)
-
-theorem upto_smul_mirror (c : Chain n) (g : GL (Fin n) 𝔸) (z : φ 0 = 0) (s) :
-    (g • c).mirror.upto s φ = absDet g⁻¹ * c.mirror.upto s ((dualGL g)⁻¹ • φ) :=
-  upto_move (c := c.mirror) (c' := (g • c).mirror) (g := dualGL g) (p := absDet_pos g⁻¹) rfl z s
-
 end FormsAsCovers.Boundary.Bars

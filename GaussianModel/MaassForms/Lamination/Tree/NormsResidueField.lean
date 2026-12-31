@@ -31,8 +31,6 @@ theorem discrete {a b : ℚ} (h : ‖(a : ℂ_[ℓ])‖ < ‖(b : ℂ_[ℓ])‖)
   rw [← zpow_one_add₀ ell_pos.ne']
   exact zpow_le_zpow_right₀ one_lt_ell.le (by have := (zpow_lt_zpow_iff_right₀ one_lt_ell).1 h; omega)
 
-theorem ell_le {q : ℚ} (h : 1 < ‖(q : ℂ_[ℓ])‖) : ℓ ≤ ‖(q : ℂ_[ℓ])‖ := by simpa using discrete (ℓ := ℓ) (a := 1) (b := q) (by simpa)
-
 theorem exists_digit {q : ℚ} (h : ‖(q : ℂ_[ℓ])‖ ≤ 1) : ∃ j : Fin ℓ, ℓ * ‖(q - j : ℂ_[ℓ])‖ ≤ 1 := by
   obtain ⟨n, l, m⟩ := PadicInt.exists_mem_range (⟨q, norm_ratCast (ℓ := ℓ) q ▸ h⟩ : ℤ_[ℓ])
   have k : ‖(q - n : ℚ_[ℓ])‖ < 1 := PadicInt.mem_nonunits.1 m

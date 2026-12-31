@@ -107,16 +107,6 @@ def IsReducedCharpolyOf (x : B) (q : E[X]) : Prop := IsPrd n E ((1 : E) ⊗ₜ[E
 
 include Z
 variable {w : Pl E}
-theorem mem_O (hw : w ∉ S) (x : LocalAlgebraAt B w) : x ∈ Z.F.O w ↔ ∀ i j, Valued.v (Z.F.ψ w hw x i j) ≤ 1 := by
-  rw [← SetLike.mem_coe, Z.F.O_spl w hw]; rfl
-
-theorem smul_mem_localOrder (hw : w ∉ S) {c : E} (hc : w.valuation E c ≤ 1) {x : LocalAlgebraAt B w} (hx : x ∈ Z.F.O w) :
-    c • x ∈ Z.F.O w := by
-  rw [mem_O Z hw] at *
-  intro i j
-  rw [← algebraMap_smul (Ew E w), map_smul, Matrix.smul_apply, smul_eq_mul, map_mul, v_alg]
-  exact mul_le_one' hc (hx i j)
-
 end UnitaryTraceComparison.LandherrPencil
 end
 section

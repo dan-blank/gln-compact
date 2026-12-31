@@ -17,17 +17,4 @@ def LatticeHeightLogNormBound : Prop :=
       height ι n Λ ≤ c * (1 + Real.log (t * M)) ∧ |Pol ι n Λ n| ≤ c * (1 + Real.log (t * M)) ∧
         |deg ι Λ| ≤ c * (1 + Real.log (t * M))
 
-def PartialLFunctionPoleRemoval : Prop :=
-  ∀ (P I : Type) [Fintype I] (π : I → P) (L : P → ℂ → ℂ) (ch : ℝ → P) (Z f : ℂ → ℂ) (b₀ : ℝ)
-    (n k : ℕ), 0 ≤ b₀ → (∀ x, MeromorphicOn (L x) Set.univ) →
-    (∀ x (A : ℝ), meromorphicOrderAt (L x) (1 + A) < 0 → x = ch A) →
-    (∀ A : ℝ, L (ch A) = fun s => Z (s - A)) → meromorphicOrderAt Z 1 < 0 →
-    (∀ s : ℂ, 1 < s.re → AnalyticAt ℂ Z s ∧ Z s ≠ 0) →
-    (∀ s : ℂ, 1 + b₀ < s.re → AnalyticAt ℂ f s ∧ f s ≠ 0) →
-    let A : ℕ → ℝ := fun j => (b₀ + n + 2) * (j + 1)
-    (∃ c : ℝ, ∀ s : ℂ, c < s.re → ∏ i, L (π i) s = f s * ∏ j ∈ Finset.range k, Z (s - A j)) →
-    ∃ Sg : Multiset P, Finset.univ.val.map π = Sg + (Multiset.range k).map (fun j => ch (A j)) ∧
-      ∀ (C : Type) [AddCancelCommMonoid C] (inv : P → C) (x : C),
-        x + ∑ j ∈ Finset.range k, inv (ch (A j)) = ∑ i, inv (π i) → x = (Sg.map inv).sum
-
 end CellEstimates.MirabolicSeriesAndConstantTerms

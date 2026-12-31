@@ -6,7 +6,7 @@ noncomputable section
 open Classical
 
 namespace PadicSections.G.WeilPairingTateCoordinates
-open PadicSections.B PadicSections.G.ProLSectionsOverRationals PadicSections.G.ArtinSchreierPicard
+open PadicSections.B PadicSections.G.ArtinSchreierPicard
 
 variable {l : ℕ} [hl : Fact l.Prime] {K F : Type} [Field K] [Field F] [Algebra K F]
 

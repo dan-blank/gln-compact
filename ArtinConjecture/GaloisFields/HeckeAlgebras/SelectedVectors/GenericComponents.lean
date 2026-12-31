@@ -1,7 +1,8 @@
 import ArtinConjecture.GaloisFields.Families.AuxiliaryPlaces.BlockCondition
 import ArtinConjecture.GaloisFields.AutomorphicForms.TransposeInverse.HarishChandraDual
 import ArtinConjecture.GaloisFields.AutomorphicForms.TransposeInverse.GenericTwist
-import ArtinConjecture.GaloisFields.AutomorphicForms.Genericity.TwistLocal
+import ArtinConjecture.GaloisFields.AutomorphicForms.Genericity.TwistedCharacter
+import ArtinConjecture.GaloisFields.AutomorphicForms.Genericity.LocalComponent
 import ArtinConjecture.GaloisFields.AutomorphicForms.Genericity.Main
 import ArtinConjecture.GaloisFields.Adeles.StandardCharacter.TateCharacter
 import ArtinConjecture.GaloisFields.AutomorphicForms.Duality.SelfDual

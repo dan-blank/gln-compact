@@ -64,9 +64,6 @@ instance (F : Sys X R M) : DistribMulAction C (Fn F) where
   smul_zero g := by funext σ; show F.tr g _ 0 = 0; simp
   smul_add g f f' := by funext σ; show F.tr g _ (f _ + f' _) = F.tr g _ (f _) + F.tr g _ (f' _); simp
 
-def bd (F : EquivariantLocalSystem X R M) (c : Fn F.toSys) : Fn F.toSys := fun τ =>
-  (-1 : ℤ) ^ X.dim τ • ∑ᶠ σ, X.inc σ τ • F.back σ τ (c σ)
-
 variable {F : Sys X R M}
 
 abbrev EquivariantCochain (F : Sys X R M) : Type := ∀ a : ℕ, Coch C (Fn F) a

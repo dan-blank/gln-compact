@@ -201,11 +201,6 @@ namespace IsIrr
 
 theorem isChar (h : IsIrr H u) : IsChar H u := let ⟨d, ρ, _, e⟩ := h; ⟨d, ρ, e⟩
 
-protected theorem conjugate (h : IsIrr H u) (e : ∀ σ, σ ∈ H' ↔ g⁻¹ * σ * g ∈ H) : IsIrr H' (conjugate g u) := by
-  obtain ⟨_, ρ, i, rfl⟩ := h
-  refine ⟨_, ρ.comp (conjHom e), ⟨i.1, fun V s => i.2 V fun σ => ?_⟩, char_conjHom e ρ⟩
-  simpa [conjHom, mul_assoc] using s ⟨g * σ * g⁻¹, by simp [e, mul_assoc]⟩
-
 theorem twist (h : IsIrr H u) (χ : G →* ℂ) : IsIrr H (⇑χ * u) := by
   obtain ⟨d, ρ, i, rfl⟩ := h
   exact ⟨d, _, irreducible_twistRep i χ, char_twistRep χ ρ⟩

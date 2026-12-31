@@ -44,31 +44,6 @@ def CarriesBesselWhittakerWitnesses {Tw : Tower2 k} {n : ℕ} {i : ArtinGalois.P
       ArtinGalois.Aut.Loc (g.Qi v h).w φ σ ∧ IsInertRepresentingWhittakerVector g v h (Φi v h) σ (Wf (g.Qi v h).w))
 end defs
 
-def IsZeroOrIsotypic {k : Fld} [NumberField k] [IsCMField k] {Tw : Tower2 k} {n : ℕ} {i : ArtinGalois.PW.Fam Tw} (τ : ArtinGalois.PW.Mem Tw i)
-    (ψ : RamanujanSelberg.G k (2 * n + 1) → ℂ) : Prop := ψ = 0 ∨ Iso τ ψ
-
-def Orth : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ (S : Sys T Tw n gc g κ O) i (ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ), (∀ τ, IsZeroOrIsotypic τ (ψ τ)) →
-    (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) → ∀ τ (φ : RamanujanSelberg.G k (2 * n + 1) → ℂ), Iso τ φ →
-      peterssonProduct g (ψ τ) φ = peterssonProduct g (g.θ (S.Φ i 0)) φ
-
-def Loc2 : Prop := GlobalUnfoldingIdentity → Per → Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k,
-  Tw.N = 2 * n + 1 → ∀ (S : Sys T Tw n gc g κ O) (Sg : Finset (places k).V), ∃ (C : ℂ)
-    (I : (InfinitePlace k → Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) ℂ → ℂ) → ℂ),
-  ∀ i f Φs Φi, LocData S i f Φs Φi → Large T Tw n gc g i f Φs Φi ∅ Sg →
-    ∀ τ (π : Form k) φ Wi Wf, Match T gc Tw n i τ π → Iso τ φ → IsArchimedeanKFinite φ → WhittakerFactorsOverPlaces g φ Wi Wf → SphOff Sg Wf →
-      peterssonProduct g (g.θ (S.Φ i 0)) φ = C * conj (PartialAsaiContinuation (base T) Sg 1 π 0) * I Wi * ∏ v ∈ Sg, locInt g v Φs Φi Wf
-
-def Riesz : Prop := Orth → Loc2 → GlobalUnfoldingIdentity → Per → Norm → Arch → Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O =>
-  ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 → ∀ S : Sys T Tw n gc g κ O,
-  ∃ (C : ℂ) (W0i : InfinitePlace k → Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) ℂ → ℂ) (E : Finset (places k).V),
-  ∀ i f Φs Φi, LocData S i f Φs Φi →
-    ∀ ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ, (∀ τ, IsZeroOrIsotypic τ (ψ τ)) → (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) →
-    ∀ Sg, Large T Tw n gc g i f Φs Φi E Sg → ∀ τ (π : Form k), Match T gc Tw n i τ π →
-      ∃ (l : ℂ) (φ : RamanujanSelberg.G k (2 * n + 1) → ℂ) (Wf : ∀ w : RamanujanSelberg.Pl k, GL (Fin (2 * n + 1)) (w.adicCompletion k) → ℂ),
-        Iso τ φ ∧ WhittakerFactorsOverPlaces g φ W0i Wf ∧ CarriesBesselWhittakerWitnesses g Φs Φi τ Sg Wf ∧ ψ τ = l • φ ∧
-        l * (PartialRankinSelbergResidue (base T) Sg π : ℂ) = C * PartialAsaiContinuation (base T) Sg 1 π 0
-
 def Prod : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k,
   Tw.N = 2 * n + 1 → ∀ S : Sys T Tw n gc g κ O, ∃ E : Finset (places k).V, ∀ i f Φs Φi, LocData S i f Φs Φi →
     ∀ Sg, Large T Tw n gc g i f Φs Φi E Sg → ∀ (τ : ArtinGalois.PW.Mem Tw i) Wf, CarriesBesselWhittakerWitnesses g Φs Φi τ Sg Wf →

@@ -31,22 +31,4 @@ def KeepsHeights {F : SubField L} (j : PartialFieldEmb F L') : Prop :=
 
 end
 
-class HasImages : Prop where
-  out {L : Lin} [World L] [Sheaves L] [Places L] [Integers.Large L] {Θ : Integers.Theta L} {Z : Flow} {N : Cover Θ Z} {F : Type} [Field F]
-    [NumberField F] {A : Artin Z F} {div} : Arithmetic N A div → ∃ J : Place F → L.Place → ℝ,
-      (Pairwise fun p q => ∀ᵐ v, J p v = 0 ∨ J q v = 0) ∧ ∀ᶠ p in cofinite, IsImage N.field ((Module.finrank ℚ F : ℝ) • div p) (J p)
-
-class HasTwists : Prop where
-  out {L K : Lin} [World L] [Sheaves L] [Places L] [World K] {M : SubField L} {j : PartialFieldEmb M K} {P : Type} [Countable P] [Infinite P]
-    {V : P → L.Div} {J : P → L.Place → ℝ} : constants L ≤ M → (constants L).Swaps M → (Neutral : Class K).HasSwaps → KeepsHeights j →
-      (Pairwise fun p q => ∀ᵐ v, J p v = 0 ∨ J q v = 0) → (∀ᶠ p in cofinite, IsImage M (V p) (J p)) →
-        ∃ (L' : Lin) (_ : World L') (_ : Integers.Large L') (φ : SitedFieldEmbedding K L') (D : PrimeDivisors L' (Option P)),
-          KeepsHeights (φ.toPartialFieldEmb ⊤) ∧ ∀ᶠ p in cofinite, Carries (push j φ) (V p) (D.div (some p))
-
-class HasLifts : Prop where
-  out {L L' k K M : Lin} [World L] [Integers.Large L] [World L'] [Integers.Large L'] [Tensor k] [Complete k] [IsRich k] [Tensor K] [Complete K]
-    [Tensor M] [Complete M] {Θ : Integers.Theta L} {Θ' : Integers.Theta L'} {Z : Flow} {N : Cover Θ Z} (𝓔 : Enlargement N k K) {i : SitedFieldEmbedding K L'}
-    {m : SitedFieldEmbedding K M} {s : Set (M.Sub Unit)} : 𝓔.const.range ≤ (constants L').preimage i → (∀ t, Θ'.A t = i (𝓔.old (Θ.A t))) →
-      IsClosure m.range ⊤ → s.Countable → ∃ (Z' : Flow) (N' : Cover Θ' Z') (𝓛 : Lift 𝓔 m N'), 𝓛.emb.comp 𝓛.base = i ∧ ∀ X ∈ s, 𝓛.part X
-
 end SteinbergRankThree.Constants

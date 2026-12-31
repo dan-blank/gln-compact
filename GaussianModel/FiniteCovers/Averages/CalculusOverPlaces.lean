@@ -164,45 +164,4 @@ theorem momentLE {B : ℝ} (l : ∀ ω, (m ω).MomentLE B) : (M.avg m).MomentLE 
     exact mul_le_mul_right (l ω) _
   · rw [lintegral_const, mul_right_comm, ← ofReal_measureReal, ← ENNReal.ofReal_mul (by simp), inv_mul_cancel₀ q.ne']; simp
 
-private theorem flat_finite (c : IsFlatCone C) (k : ∀ ω, m ω ∈ C) (g : SimpleFunc Ω Ω) :
-    M.avg (fun ω => m (g ω)) ∈ C ∧ ∀ x ∈ C, pair (M.avg fun ω => m (g ω)) x = ∫ ω, pair (m (g ω)) x ∂M.μ := by
-  classical
-  let f (A : Finset Ω) ω := if g ω ∈ A then m (g ω) else 0
-  have b (A) : BddFlags (f A) := .ite (g.measurableSet_preimage A) (h.comp g.measurable) (.const 0)
-  rw [show (fun ω => m (g ω)) = f g.range by simp only [f, g.mem_range_self, ite_true]]
-  simp only [show ∀ ω, m (g ω) = f g.range ω by simp only [f, g.mem_range_self, ite_true, implies_true]]
-  induction g.range using Finset.induction with
-  | empty => simp [show M.avg (f ∅) = 0 from Flag.norm_eq_zero.1 (le_antisymm ((norm_le M ((b ∅))).trans (by simp [f])) (by simp)), c.zero]; simp [f]
-  | insert a A n ih =>
-    let κ := (g ⁻¹' {a}).indicator fun _ => (1 : ℝ)
-    have i : BddReal κ := (BddReal.const 1).indicator (g.measurableSet_preimage _)
-    have p : ∀ ω, 0 ≤ κ ω := indicator_nonneg (by simp)
-    have q : 0 ≤ ∫ ω, κ ω ∂M.μ := integral_nonneg p
-    have e (ω) : f (insert a A) ω = f A ω + κ ω • m a := by by_cases x : g ω = a <;> simp [f, κ, x, n]
-    have j {x} (l : x ∈ C) : ∫ ω, pair (f (insert a A) ω) x ∂M.μ = pair (M.avg (f A)) x + (∫ ω, κ ω ∂M.μ) * pair (m a) x := by
-      rw [ih.2 x l, ← integral_mul_const, ← integral_add ((b A).pair (.const x)).integrable (i.integrable.mul_const _)]
-      refine integral_congr_ae (.of_forall fun ω => ?_)
-      simp only [e, c.pair_add l (show f A ω ∈ C from ite_mem.2 ⟨fun _ => k _, fun _ => c.zero⟩) (c.smul (p ω) (k a)), pair_smul_left _ _ (p ω)]
-    suffices e : M.avg (f (insert a A)) = M.avg (f A) + (∫ ω, κ ω ∂M.μ) • m a from
-      e ▸ ⟨c.add ih.1 (c.smul q (k a)), fun x l => by rw [j l, c.pair_add l ih.1 (c.smul q (k a)), pair_smul_left _ _ q]⟩
-    have u := pow_le_pow_left₀ (d2_nonneg ..) (d2_le M ((b (insert a A))) (b A)) 2
-    simp only [e, d2_add_self, Flag.norm_smul _ (p _), integral_mul_const] at u
-    have l := mul_le_mul_of_nonneg_left ((j (k a)).ge.trans (le_pair M ((b _)) (c.neutral (k a)))) q
-    refine d2_eq_zero.1 ((sq_nonpos_iff _).1 ((d2_add_sq_le ..).trans ?_))
-    rw [pair_self] at l
-    rw [Flag.norm_smul _ q, pair_smul_right _ _ q, pair_smul_right _ _ q]; linarith
-
-theorem flat (c : IsFlatCone C) (k : ∀ ω, m ω ∈ C) (i : y ∈ C) (e : ∀ x ∈ C, pair y x = ∫ ω, pair (m ω) x ∂M.μ) : M.avg m = y := by
-  obtain ⟨g, t⟩ := exists_samples h M.μ measurable_id'
-  have b (n) := h.comp (g n).measurable
-  have l : Converges _ _ _ := .of_le t (.of_forall fun n => d2_le M ((b n)) h)
-  have u {x} (j : x ∈ C) : pair (M.avg m) x ≤ pair y x :=
-    le_of_tendsto_of_tendsto' (l.pair (.const x)) (by simpa using (t.mul_const ‖x‖).const_add (pair y x)) fun n => by
-      rw [(flat_finite M h c k _).2 x j, e x j, ← integral_mul_const, ← sub_le_iff_le_add',
-        ← integral_sub ((b n).pair (.const x)).integrable (h.pair (.const x)).integrable]
-      exact integral_mono (((b n).pair (.const x)).sub (h.pair (.const x))).integrable (((b n).d2 h).integrable.mul_const _)
-        fun _ => le_of_abs_le (abs_pair_sub_le ..)
-  have := le_of_tendsto_of_tendsto' ((Converges.const _).pair l) ((Converges.const y).pair l) fun n => u (flat_finite M h c k (g n)).1
-  exact eq_of_le_pair (by simp only [← pair_self]; linarith [e y i, le_pair M h (c.neutral i), Flag.pair_comm y (M.avg m)])
-
 end FiniteCoverTheory.MarkedPlaceFamily

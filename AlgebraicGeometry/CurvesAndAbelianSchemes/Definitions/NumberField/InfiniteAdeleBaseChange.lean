@@ -21,14 +21,6 @@ def evalAlgHom (v : InfinitePlace K) : InfiniteAdeleRing K →ₐ[K] v.Completio
 @[simp] lemma evalAlgHom_apply (v : InfinitePlace K) (x : InfiniteAdeleRing K) :
     evalAlgHom K v x = x v := rfl
 
-structure InfinitePlaceData where
-
-  placeEquiv (v : InfinitePlace K) :
-    (v.Completion ⊗[K] L) ≃+* ((w : v.Extension L) → w.1.Completion)
-
-  placeEquiv_one_tmul (v : InfinitePlace K) (l : L) (w : v.Extension L) :
-    placeEquiv v ((1 : v.Completion) ⊗ₜ[K] l) w = algebraMap L w.1.Completion l
-
 def tensorPiAlgHom :
     ((InfiniteAdeleRing K) ⊗[K] L) →ₐ[K] ((v : InfinitePlace K) → (v.Completion ⊗[K] L)) :=
   Pi.algHom K (fun v : InfinitePlace K => v.Completion ⊗[K] L)

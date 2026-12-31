@@ -1,1 +1,3 @@
-import GaussianModel.SteinbergRankThree.Descent.Tower.Tails.Main
+import GaussianModel.SteinbergRankThree.Descent.Tower.Construction.JetTails.Defs
+import GaussianModel.SteinbergRankThree.Descent.Tower.Tails.GenericPointTails
+import GaussianModel.SteinbergRankThree.Descent.Tower.Construction.Jets.FatPointBaseChange

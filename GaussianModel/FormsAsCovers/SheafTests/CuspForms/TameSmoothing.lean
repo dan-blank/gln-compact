@@ -45,10 +45,6 @@ structure IsTame (N : ℕ) (φ : GA k E → ℂ) : Prop where
 
 theorem IsTame.mono (t : IsTame N φ) (d : N ∣ M) : IsTame M φ := ⟨t.1, fun h m => t.2 h (principal_le d m), t.3, t.4⟩
 
-open ComplexConjugate in
-theorem IsTame.conjugate (t : IsTame N φ) : IsTame N fun g => conj (φ g) :=
-  ⟨by simp only [t.1, implies_true], fun h m g => by rw [t.2 h m], by simpa only [IsLip, ← map_sub, Complex.norm_conj] using t.3, t.4.conjugate⟩
-
 variable {V : Set (GA k E)} {β : GA k E → ℝ}
 
 theorem exists_kernel (m : V ∈ 𝓝 1) : ∃ N ≠ 0, ∃ β : GA k E → ℝ, Continuous β ∧ 0 ≤ β ∧ β 1 ≠ 0 ∧ (∀ g, β g ≠ 0 → g ∈ V) ∧

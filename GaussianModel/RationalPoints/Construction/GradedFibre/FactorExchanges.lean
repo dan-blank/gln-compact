@@ -1,4 +1,4 @@
-import GaussianModel.RationalPoints.HardConstants.Maass.Setting
+import GaussianModel.MaassForms.RichFields.AmbientField
 import GaussianModel.RationalPoints.HardConstants.Maass.Isomorphism
 import GaussianModel.RationalPoints.Scalars.Field
 

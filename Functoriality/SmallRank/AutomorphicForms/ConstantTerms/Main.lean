@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.HeckeActionStateme
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.TranslationAnnihilators
 import Functoriality.SmallRank.Analysis.ExponentialPolynomials.ShiftEquations
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.WhittakerExpansion
-import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.Poles
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.GramComparison
 section
 

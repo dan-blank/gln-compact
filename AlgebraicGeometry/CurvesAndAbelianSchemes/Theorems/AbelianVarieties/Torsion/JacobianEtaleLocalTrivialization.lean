@@ -331,38 +331,6 @@ namespace TorsionBySmulSurjective
 
 open Module Submodule Function
 
-structure Pres (M : Type*) [AddCommGroup M] (n : ℕ) (V : Type*) [AddCommGroup V] where
-  ι : V →+ M
-  hι : Injective ι
-  hιr : ∀ x : M, x ∈ ι.range ↔ ((n : ℕ) : ℤ) • x = 0
-
-namespace Pres
-
-variable {M : Type*} [AddCommGroup M] {n : ℕ} {V : Type*} [AddCommGroup V]
-
-theorem mem_torsionBy (P : Pres M n V) (v : V) : P.ι v ∈ torsionBy ℤ M ((n : ℕ) : ℤ) :=
-  (mem_torsionBy_iff _ _).2 ((P.hιr _).1 ⟨v, rfl⟩)
-
-noncomputable def equiv (P : Pres M n V) : V ≃ torsionBy ℤ M ((n : ℕ) : ℤ) :=
-  Equiv.ofBijective (fun v => ⟨P.ι v, P.mem_torsionBy v⟩)
-    ⟨fun v w h => P.hι (Subtype.ext_iff.1 h), fun x => by
-      obtain ⟨v, hv⟩ := (P.hιr x.1).2 ((mem_torsionBy_iff _ _).1 x.2)
-      exact ⟨v, Subtype.ext hv⟩⟩
-
-variable (M) in
-
-def self (n : ℕ) : Pres M n (torsionBy ℤ M ((n : ℕ) : ℤ)) where
-  ι := (torsionBy ℤ M ((n : ℕ) : ℤ)).subtype.toAddMonoidHom
-  hι := Subtype.val_injective
-  hιr x := by
-    constructor
-    · rintro ⟨v, rfl⟩
-      exact (mem_torsionBy_iff _ _).1 v.2
-    · intro hx
-      exact ⟨⟨x, (mem_torsionBy_iff _ _).2 hx⟩, rfl⟩
-
-end Pres
-
 section S
 
 variable {M : Type*} [AddCommGroup M] (ℓ m : ℕ)

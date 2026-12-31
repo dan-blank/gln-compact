@@ -100,12 +100,6 @@ theorem exists_maximalAt (h : s • origin = origin) : ∃ k ∈ maximalAt ℓ, 
   rw [Units.val_mul, Matrix.det_mul, norm_mul, e]
   simp [-map_inv, n]
 
-theorem isOpen_stabilizer (v : Vertex) : IsOpen {γ : GL (Fin 3) ℚ_[ℓ] | γ • v = v} := by
-  obtain ⟨s, rfl⟩ := exists_smul_origin v
-  have := Subgroup.isOpen_mono (H₂ := MulAction.stabilizer _ origin) (fun k m => (mem_maximalAt_iff_origin.1 m).1) (isOpen_maximalAt (p := ℓ))
-  convert this.preimage (f := (s⁻¹ * · * s)) (by fun_prop)
-  ext; simp [mul_smul, inv_smul_eq_iff]
-
 theorem valuation_det_mul (s t : GL (Fin 3) ℚ_[ℓ]) : (s * t).1.det.valuation = s.1.det.valuation + t.1.det.valuation := by
   rw [Units.val_mul, Matrix.det_mul, Padic.valuation_mul s.det_ne_zero t.det_ne_zero]
 

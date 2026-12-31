@@ -1,6 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.AlmostRegularSubquotient
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.RegularityBound
-import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Hodge.BoundarySupportedComplexes
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Hodge.ComparablePolarisationBound
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Hodge.ComparablePolarisationBound
 
 set_option backward.isDefEq.respectTransparency false

@@ -78,8 +78,5 @@ theorem exists_algebraMap_eq_of_over (hG : IsGalois F K) {v : RamanujanSelberg.P
   obtain ⟨t, ht⟩ := in_L e _ (h2 (span_mem e' he' z))
   exact ⟨t, by rw [← ht, RingEquiv.apply_symm_apply]⟩
 
-example (hG : IsGalois F K) : IsGaloisGroup (K ≃ₐ[F] K) (𝓞 F) (𝓞 K) := by
-  have := hG
-  infer_instance
 end loc
 end ArtinGaloisProofs.e_conj

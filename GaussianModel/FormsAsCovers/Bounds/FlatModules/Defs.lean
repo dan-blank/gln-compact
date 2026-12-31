@@ -77,9 +77,6 @@ structure IsGeneric (b : ℕ) (v : ℕ → Λ → ℝ) : Prop where
   generic : ∀ g ∈ 𝔹.G, v b g = 0
   flat : v b 0 = b * v 1 0
 
-def HasSubbands : Prop := ∀ b ≥ 2, ∀ f : (ℕ → Λ → ℝ) →L[ℝ] ℝ, (∀ v, 𝔹.IsGeneric b v → f v ∈ Set.Icc 0 (v 1 0)) →
-  ∀ ε > 0, ∃ e : Λ, ∃ s ∈ Set.Icc (0 : ℝ) 1, ∀ v, 𝔹.IsGeneric b v → ∀ c ≥ 1, |f v - s * v c e| ≤ ε * v 1 0
-
 def Steady (η : ℝ) (μ : ∀ ⦃V⦄, Mod Λ V → ℝ) : Prop := ∀ c, ∃ s : Finset Λ, ∃ g ∈ 𝔹.G, ∃ δ > 0, ∀ ⦃V V'⦄ (W : Mod Λ V) (W' : Mod Λ V'),
   𝔹.Depth c W → 𝔹.Depth c W' → W.len = 1 → W'.len = 1 → W.corank g ≤ δ → W'.corank g ≤ δ →
     (∀ a ∈ s, |W.corank a - W'.corank a| ≤ δ) → |μ W - μ W'| ≤ η

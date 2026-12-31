@@ -16,14 +16,6 @@ def IndexFitsDatum (x : Idx ι φ s k) (g : ℕ → φ → ℕ) (τ : ι → ℝ
   (∀ l, τ l + eC k / k ≤ mainTowerWeight x l ∧ (mainTowerWeight x l : ℝ) ≤ τ l + eC k / k + 3 / szC k) ∧
   (∀ i : Fin s, γ i + 2 * eC k ≤ stageCutParameter x i)
 
-open Classical in
-def Gap (x : Idx ι φ s k) (dq : Fin s → φ → ℝ) : Prop :=
-  (∀ (i : Fin s) (f : φ), x.2.2.2 i f = true → 0 ≤ dq i f) ∧
-  (∀ i : Fin s, cutLetterExponent k s (i + 1) (stageCutParameter x i) + cC k s (i + 1) * eC k ≤
-      ∑ f ∈ Finset.univ.filter (fun f => x.2.2.2 i f = true), dq i f * placeExponent k s (i + 1) (x.2.2.1 i f)) ∧
-  (∀ i : Fin s, ∑ f ∈ Finset.univ.filter (fun f => x.2.2.2 i f = true),
-      dq i f * placeExponent k s (i + 1) (x.2.2.1 i f) ≤ cC k s (i + 1) * (k : ℝ) ^ 2 / 3)
-
 def Cong (p n : ℕ) {V L : Type} (y y' : V → L → ℤ) : Prop := ∀ v l, y v l ≡ y' v l [ZMOD (p : ℤ) ^ n]
 
 def newS (p : ℕ) [Fact p.Prime] (n k : ℕ) (r : Pt p κ (O (JetTheory.Kb p) fun _ : ι => n)) (τ : ι → ℝ) (γ : ℕ → ℝ)

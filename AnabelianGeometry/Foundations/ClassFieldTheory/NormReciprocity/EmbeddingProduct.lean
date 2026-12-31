@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.Reciprocity
+import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.GeometricCurve
 import AnabelianGeometry.Foundations.Adeles.LevelNorm.NormResidueDefs
 
 noncomputable section

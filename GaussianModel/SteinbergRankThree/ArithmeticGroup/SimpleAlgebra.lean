@@ -297,8 +297,4 @@ theorem adjoin_eq_of_notMem_bot_of_ne_top {A : Subalgebra E D} {x : D} (h : x �
 theorem mem_adjoinD {x y : D} (h : x ∉ (⊥ : Subalgebra E D)) : y ∈ Algebra.adjoin E {x} ↔ Commute x y := by
   rw [adjoin_eq_of_notMem_bot_of_ne_top h (by simp [Subalgebra.mem_centralizer_iff]) (centralizer_ne_top_of_notMem_bot h)]; simp [Subalgebra.mem_centralizer_iff, commute_iff_eq]
 
-theorem subalgebra_eq_top {A : Subalgebra E D} {x y : D} (a : x ∈ A) (b : y ∈ A) (h : ¬Commute x y) : A = ⊤ := by_contra fun t => by
-  have n : x ∉ (⊥ : Subalgebra E D) := fun ⟨r, e⟩ => h (e ▸ Algebra.commutes r y)
-  exact h ((mem_adjoinD n).1 ((adjoin_eq_of_notMem_bot_of_ne_top n a t).ge b))
-
 end SteinbergRankThree

@@ -49,40 +49,6 @@ end
 end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
-set_option linter.unusedVariables false
-noncomputable section
-namespace GT
-namespace AdeleQuotientUnipotent
-open AutomorphicRepresentationsGL hiding IsCusp
-def rot (p q : ℝ) (h : p ^ 2 + q ^ 2 = 1) : G2 ℝ :=
-  ⟨!![p, -q; q, p], !![p, q; -q, p], by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith, by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith⟩
-variable {H : Type} [Group H] (j : G2 ℝ →* H) (φ : H → ℂ)
-end AdeleQuotientUnipotent
-end GT
-end
-end
-section
-open NumberField IsDedekindDomain MeasureTheory Matrix Complex
-set_option linter.unusedVariables false
-noncomputable section
-namespace GT
-namespace AdeleQuotientUnipotent
-open AutomorphicRepresentationsGL hiding IsCusp
-abbrev M4 := Fin 2 → Fin 2 → ℝ
-def RealMatrixDet (x : M4) : ℝ := x 0 0 * x 1 1 - x 0 1 * x 1 0
-def MoebiusImageOfI (x : M4) : ℂ := (((x 0 0 * x 1 0 + x 0 1 * x 1 1) / (x 1 0 ^ 2 + x 1 1 ^ 2) : ℝ) : ℂ) +
-  ((RealMatrixDet x / (x 1 0 ^ 2 + x 1 1 ^ 2) : ℝ) : ℂ) * I
-def DetPowerLift (f : ℂ → ℂ) (s : ℂ) (x : M4) : ℂ := exp (s * ((Real.log (RealMatrixDet x) / 2 : ℝ) : ℂ)) * f (MoebiusImageOfI x)
-def NegFirstRow (x : M4) : M4 := fun i k => (if i = 0 then (-1 : ℝ) else 1) * x i k
-variable {H : Type} [Group H] (j : G2 ℝ →* H) (φ : H → ℂ)
-end AdeleQuotientUnipotent
-end GT
-end
-end
-section
-open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open NumberField.InfinitePlace.Completion
 set_option linter.unusedVariables false
 noncomputable section

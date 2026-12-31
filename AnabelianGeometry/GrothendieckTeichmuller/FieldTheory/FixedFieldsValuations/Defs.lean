@@ -39,8 +39,4 @@ def FixedElementQuotientFact1 : Prop := ∀ (h : Qb[X]) (w v : RatFuncClosure₂
 def FixedElementQuotientFact2 : Prop := ∀ (h : Qb[X]) (w v : RatFuncClosure₂), aeval w h = tt → v ∈ IntermediateField.adjoin Qb {w} →
   v ∈ IntegralOverRatPolynomial → ∃ q : Qb[X], aeval w q = v
 
-example : AV ↔ FixedFieldValuationFact1 ∧ FixedFieldValuationFact2 ∧ FixedFieldValuationFact3 ∧ FixedFieldValuationFact4 ∧ FixedFieldValuationFact5 ∧ FixedFieldValuationFact6 ∧ FixedFieldValuationFact7 ∧ ∀ (J : RatFuncClosure₂ →+* ℂ) (u : RatFuncClosure₂), Par u → J u ∉ kk ∧
-    (∀ (q : ℂ[X][X]) (z : ℂ), q.Monic → BivariateSubfieldCondition kk q → q.evalEval (J u) z = 0 → ∃ w ∈ IntegralOverRatPolynomial, J w = z) ∧
-    ∀ J' : RatFuncClosure₂ →+* ℂ, J' tt = J tt → ∃ a : RatFuncAbsoluteGaloisGroup, ∀ w, J' w = J (a w) := Iff.rfl
-
 end PadicSections.GrothendieckTeichmullerTheory.GaloisActionOnCovers

@@ -46,12 +46,4 @@ abbrev RescaledLimit.family {F : Family Z} (G : F.RescaledLimit) : Family Z := {
 
 end Family
 
-def LimitsExist : Prop := ∀ (C : ℕ → Type) [∀ n, SmallCategory (C n)] [∀ n, Abelian (C n)] [∀ n, MonoidalCategory (C n)]
-  [∀ n, SymmetricCategory (C n)] [∀ n, Numbers (C n)] [∀ n, Statement.Rules (C n)] (ξ : ℕ → ℝ), Nonempty (LimitCategory C ξ)
-
-def TheoremB : Prop := ∀ (Z : Flow) [IsMulCommutative Z] (π : Primes Z) (F : Family Z) (τ : Twists F.C π.P),
-  Z.Lie → π.Independent → IsCode π τ F.A → IsLipschitz π τ F.A → IsFaithful F.A →
-    ∃ (G : F.RescaledLimit) (H : G.family.RescaledLimit) (σ : SectionSpaces H.Λ.strict H.A) (κ : Kernels H.Λ.strict H.A σ.T),
-      (∀ V ∈ 𝓝 (1 : Z), ∃ ψ, κ.IsBump ψ ∧ tsupport ψ ⊆ V) ∧ ∀ ψ, κ.IsBump ψ → π.Weil ψ
-
 end GaussianFoundations.Cat

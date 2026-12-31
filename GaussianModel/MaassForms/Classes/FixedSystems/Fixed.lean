@@ -51,21 +51,12 @@ theorem Fixed.pow (x : V.Fixed X) (m : ℕ) : V.Fixed (X ^ m) := by
   | zero => simp
   | succ m h => exact pow_succ X m ▸ h.mul x
 
-theorem degree_pow (x : V.Fixed X) (m : ℕ) (i) : (V.var i).degree (X ^ m) = m * (V.var i).degree X := by
-  induction m with
-  | zero => simp
-  | succ m h => simp [pow_succ, degree_mul (x.pow m) x, h, add_mul]
-
 theorem Fixed.prod {s : Finset α} {X : α → Sys Ω} (x : ∀ a ∈ s, V.Fixed (X a)) : V.Fixed (∏ a ∈ s, X a) :=
   s.prod_induction X V.Fixed (fun _ _ => .mul) .one x
 
 theorem Fixed.sub (x : V.Fixed (sys N A)) (c : V.const K) (l : K ≤ N) (p : 0 < exc K A) : V.Fixed (sys K A) := by
   obtain ⟨-, f, -, b⟩ := V.fixed_sys.1 x
   exact V.fixed_sys.2 ⟨c, f, p, by simpa only [← inf_assoc, inf_of_le_left l] using V.FiniteHeight₂.inf (V.finiteHeight_of_const₂ c) b⟩
-
-theorem Fixed.quot (x : V.Fixed (sys N A)) (b : V.FiniteHeight₂ B) (l : B ≤ N) (p : 0 < exc N (A ⊔ B)) : V.Fixed (sys N (A ⊔ B)) := by
-  obtain ⟨c, f, -, a⟩ := V.fixed_sys.1 x
-  exact V.fixed_sys.2 ⟨c, V.field.sup f b.1, p, inf_sup_assoc_of_le A l ▸ V.FiniteHeight₂.sup a b⟩
 
 variable [Fintype α] {p : α → ℝ} {Z : α → Sys Ω}
 

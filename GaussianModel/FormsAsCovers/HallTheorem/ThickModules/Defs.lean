@@ -27,14 +27,9 @@ variable {X : Pads K E} {j : K →ₒ R} {S : Set GaussianFoundations.Site} {deg
 
 def one (v : V) : R := M.act v v 1
 
-def SmallJointImageWith (v w : V) (δ ε : ℝ) : Prop := ∀ ⦃ι : Type⦄ [Finite ι] (f : ι → X.Lim) (y : X.Lim), (∀ i, f i ∈ X.𝒜 (deg w - deg v)) →
-  ‖y‖ ≤ δ → (∀ i, y ∣ f i) → ∃ z : R, ‖z‖ ≤ ε ∧ ∀ i, z ∣ M.act v w (f i)
-
 structure IsHom {C : Type*} [Category C] [Preadditive C] {Y : C} (ρ : R →+* End Y) (φ : V → End Y) : Prop where
   wild (v) : ActsOn ρ ρ S (φ v)
   comm {v w s} : s ∈ X.𝒜 (deg w - deg v) → φ w * ρ (M.act v w s) = ρ (M'.act v w s) * φ v
-
-def Generates (u v : V) (δ ε : ℝ) : Prop := ∀ σ ∈ X.𝒜 (deg v - deg u), 1 - δ ≤ ‖σ‖ → ‖M.one v‖ ≤ ‖M.act u v σ‖ + ε
 
 end SecMod
 

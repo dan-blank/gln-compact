@@ -8,8 +8,6 @@ open Grand.Variety (Serves late emb)
 
 variable {P A : Type} [Ring A] [MulSemiringAction Laurent.Sym A] {Y : Tests.Space P} {d : ℕ} (F : Filtration Y d A) {H : Y.Convex} (g : Y.under H)
 
-def freshOff (Z : Set Site) (a : ℝ) : Set (F.Alg H) := F.of (a • g) '' {s | s ∈ F.sec ↑(a • g) ∧ Lies Zᶜ s}
-
 def scalars (a : ℝ) : Set (F.Alg H) := F.of (a • g) '' {s | s ∈ F.sec ↑(a • g) ∧ s ∈ Subring.center A}
 
 def HasSwaps : Prop := ∀ (γ : Laurent.Sym) (s : A), ∃ θ ∈ F.sec 0, ∃ θ' ∈ F.sec 0, θ * θ' = 1 ∧ θ * s * θ' = γ • s

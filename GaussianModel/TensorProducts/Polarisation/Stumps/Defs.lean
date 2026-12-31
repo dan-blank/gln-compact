@@ -16,8 +16,6 @@ namespace Combines
 variable {S : (ι → Cls P) → Prop} {x y : ι → Cls P}
 
 protected theorem congr (h : Combines R S x) (e : ∀ i, x i = y i) : Combines R S y := funext e ▸ h
-theorem near (h : Combines R S x) (e : IsNegligibleClass R fun i => y i - x i) : Combines R S y := (h.add (.negl e)).congr (by simp)
-
 protected theorem sub (a : Combines R S x) (b : Combines R S y) : Combines R S fun i => x i - y i :=
   (a.add (b.smul (.const (-1)))).congr (by simp [sub_eq_add_neg])
 

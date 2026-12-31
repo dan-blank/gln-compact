@@ -1,5 +1,5 @@
 import GaussianModel.SteinbergForms.Canonical.Purity.Cores.Action
-import GaussianModel.SteinbergForms.Canonical.Purity.Cores.Fractions
+import GaussianModel.SteinbergForms.Canonical.Purity.Cores.CoreConstruction
 import GaussianModel.SteinbergForms.Canonical.Purity.Cores.Defs
 import GaussianModel.SteinbergForms.Canonical.Separation.FibreVanishing
 

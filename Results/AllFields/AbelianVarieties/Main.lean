@@ -4,7 +4,8 @@ import Results.AllFields.AbelianVarieties.MultiplicationOnCohomology
 import Results.AllFields.AbelianVarieties.TorsionCharacterClasses
 import Results.AllFields.AbelianVarieties.TateModuleDuality
 import Results.AllFields.AbelianVarieties.Projectivity
-import Results.AllFields.AbelianVarieties.Reduction
+import Results.AllFields.AbelianVarieties.NeronOggShafarevich
+import Results.AllFields.AbelianVarieties.TateModuleConstituents
 import Results.AllFields.AbelianVarieties.InertiaAndWeights
 import Results.AllFields.AbelianVarieties.FormsAndFamilies
 import Results.AllFields.AbelianVarieties.Assembly

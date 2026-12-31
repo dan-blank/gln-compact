@@ -47,8 +47,6 @@ theorem unramified (n : M ≠ 0) : ∀ᶠ p : ℕ in atTop, p.Prime → ∃ H, D
 
 theorem finite (hp : p.Prime) (pos : 0 < j) : IsFiniteMeasure (slice κ p j) := ⟨by simp [slice_univ s.full hp pos]⟩
 
-theorem real_univ (hp : p.Prime) (pos : 0 < j) : (slice κ p j).real .univ = Real.log p := by simp [Measure.real, slice_univ s.full hp pos, hp.log_pos.le]
-
 theorem integrable {E : Type} [NormedAddCommGroup E] {f : Z → E} (hp : p.Prime) (c : Continuous f) : Integrable f (slice κ p 1) := by
   have := s.finite hp one_pos
   obtain ⟨C, le⟩ := (Crossings.isCompact_level (Z := Z) ((1 : ℕ) * Real.log p)).exists_bound_of_continuousOn c.continuousOn
@@ -104,72 +102,6 @@ theorem large (h : Adapted A χ) {ψ : Statement.Hecke F} (same : ∀ᶠ v : Pla
 
 variable [Zeros.Riemann] (hp : p.Prime) (ne : 𝔭 ≠ 𝔮) (a : pnorm 𝔭 = p) (b : pnorm 𝔮 = p)
 include hp ne a b
-
-theorem integral_ind (h : Adapted A χ) (triv : ∀ u ∈ units F p, χ u = 1) :
-    ∫ z, ind A (χ ·) z ∂slice κ p 1 = Real.log p * (χ (primeClass 𝔭) + χ (primeClass 𝔮)) := by
-  obtain ⟨𝓔, S, crosses, gives, int⟩ := s.zeros
-  obtain ⟨ψ, m, Λ, xi, same, unram⟩ := exists_xi χ h.eq_zero
-  obtain ⟨ι, _, ρ, irr, sum⟩ := h.rep.char_eq_sum
-  obtain ⟨α, n, obeys, -, terms⟩ := exists_terms crosses gives int h.rep (fun i => ⟨_, irr i, rfl⟩) sum
-  obtain ⟨β, c, terms'⟩ := exists_completes xi
-  rw [h.rep.integral_char] at obeys
-  rw [h.char_rep] at terms
-  obtain ⟨e, -⟩ := (completes_product obeys.formula).rigid c (by
-    filter_upwards [s.large two h same] with p t hp j pos
-    refine mul_left_cancel₀ (a := (Real.log p * Real.log p : ℂ)) (mod_cast (mul_pos hp.log_pos hp.log_pos).ne') ?_
-    have := integral_congr_ae (t hp j pos)
-    rw [integral_const_mul, integral_const, s.real_univ hp pos, terms p hp j pos, ← terms', vonMangoldt_pow hp pos] at this
-    simpa only [mul_assoc, Complex.real_smul] using this)
-  rw [terms p hp 1 one_pos, e _ (hp.isPrimePow.pow one_ne_zero), terms', mangoldt_split two hp ψ one_pos ne a b,
-    unram p triv 𝔭 (mem_of_eq (j := 1) (by simpa)), unram p triv 𝔮 (mem_of_eq (j := 1) (by simpa)), pow_one, pow_one]
-
-variable (A) in
-theorem of_support (m : g * z * g⁻¹ ∈ (slice κ p 1).support) : ∃ 𝔯 : Place F, pnorm 𝔯 = p ∧ ∃ u ∈ unitsAt F p, (z, primeClass 𝔯 * u) ∈ A.rel := by
-  let X : Submonoid (Cl F → ℂ) := ⟨⟨{P | ∃ χ, Adapted A χ ∧ (∀ u ∈ units F p, χ u = 1) ∧ P = fun c => (χ c : ℂ)}, by
-    rintro _ _ ⟨χ, h, k, rfl⟩ ⟨η, h', k', rfl⟩
-    exact ⟨χ * η, fun t c r => by simp [h t c r, h' t c r], fun u m => by simp [k u m, k' u m], rfl⟩⟩, 1, fun _ _ _ => rfl, fun _ _ => rfl, rfl⟩
-  have key {P} (m : P ∈ Algebra.adjoin ℂ (X : Set (Cl F → ℂ))) : Continuous (ind A P) ∧ ind A P (g * z * g⁻¹) = ind A P z ∧
-      ∫ z, ind A P z ∂slice κ p 1 = Real.log p * (P (primeClass 𝔭) + P (primeClass 𝔮)) := by
-    rw [← Subalgebra.mem_toSubmodule, Algebra.adjoin_eq_span, Submonoid.closure_eq] at m
-    induction m using Submodule.span_induction with
-    | mem P m =>
-      obtain ⟨χ, h, k, rfl⟩ := m
-      exact ⟨h.char_rep ▸ h.rep.continuous_char, h.ind_conj g z, s.integral_ind two hp ne a b h k⟩
-    | zero => simp [show ind A 0 = 0 by ext; simp [ind, value], continuous_zero]
-    | add P Q _ _ h k =>
-      rw [show ind A (P + Q) = ind A P + ind A Q by ext; simp only [ind, value, Pi.add_apply]; split_ifs <;> ring]
-      exact ⟨h.1.add k.1, by simp [h.2.1, k.2.1], by simp only [Pi.add_apply, integral_add (s.integrable hp h.1) (s.integrable hp k.1), h.2.2, k.2.2]; ring⟩
-    | smul c P _ h =>
-      rw [show ind A (c • P) = c • ind A P by ext; simp only [ind, value, Pi.smul_apply, smul_eq_mul]; split_ifs <;> ring]
-      exact ⟨h.1.const_smul c, by simp [h.2.1], by simp only [Pi.smul_apply, smul_eq_mul, integral_const_mul, h.2.2]; ring⟩
-  have ex : ∃ c, (z, c) ∈ A.rel := A.mem_group.1 (by_contra fun no => by
-    obtain ⟨c, e, int⟩ := key (one_mem _)
-    have := s.eq_zero (f := fun z => 2 - ind A 1 z) hp (by fun_prop) (fun z => by simp only [ind, value]; split_ifs <;> norm_num)
-      (by rw [integral_sub (s.integrable hp continuous_const) (s.integrable hp c), int, integral_const, s.real_univ hp one_pos]; norm_num) m
-    simp [e, ind_off A _ no] at this)
-  by_contra! no
-  have far {𝔯 : Place F} (e : pnorm 𝔯 = p) : ∃ f : Cl F → ℝ, (fun c => (f c : ℂ)) ∈ Algebra.adjoin ℂ (X : Set (Cl F → ℂ)) ∧ (∀ c, 0 ≤ f c) ∧
-      f (primeClass 𝔯) = 0 ∧ 0 < f ex.choose := by
-    have zero : pos (ex.choose / primeClass 𝔯) = 0 := by
-      have : Z.pos (g * z * g⁻¹) = _ := (Crossings.isCompact_level _).isClosed.closure_subset (Measure.support_restrict_subset m).1
-      simpa [e, ← A.pos_eq ex.choose_spec, sub_eq_zero] using this
-    obtain ⟨η, triv, n⟩ := exists_separating (p := p) (q := ℓ) zero fun m => by
-      obtain ⟨u, mu, v, mv, eq⟩ := Subgroup.mem_sup.1 m
-      exact no 𝔯 e u mu (by simpa [eq_div_of_mul_eq' eq, ← mul_div_assoc] using div_mem ex.choose_spec (A.ker.2 mv))
-    obtain ⟨χ, h, same⟩ := exists_adapted A fun u m => triv u (Subgroup.mem_sup_right m)
-    have k u (m : u ∈ units F p) : χ u = 1 := (same u (Ideles.pos_of_U (units_le m))).trans (triv u (Subgroup.mem_sup_left m))
-    refine ⟨fun c => Complex.normSq (χ c - χ (primeClass 𝔯)), ?_, fun _ => Complex.normSq_nonneg _, by simp,
-      Complex.normSq_pos.2 (sub_ne_zero.2 fun e => n (by rw [← same _ zero, map_div, Circle.ext e, div_self']))⟩
-    have sub P (m : P ∈ X) := sub_mem (Algebra.subset_adjoin (R := ℂ) m) (Subalgebra.algebraMap_mem _ (P (primeClass 𝔯)))
-    convert mul_mem (sub _ ⟨χ, h, k, rfl⟩) (sub (fun c => conj (χ c : ℂ)) ⟨χ⁻¹, fun t c r => inv_eq_one.2 (h t c r), fun u m => inv_eq_one.2 (k u m),
-      funext fun c => (Circle.coe_inv_eq_conj _).symm⟩) using 1
-    ext c; simp [← Complex.mul_conj]
-  obtain ⟨f, mf, nf, zf, pf⟩ := far a; obtain ⟨k, mk, nk, zk, pk⟩ := far b
-  obtain ⟨c, e, int⟩ := key (P := fun c => (f c : ℂ) * k c) (mul_mem mf mk)
-  have nonneg w : 0 ≤ (value A (fun c => (f c : ℂ) * k c) w).re := by unfold value; split_ifs <;> simp [mul_nonneg (nf _) (nk _)]
-  have := s.eq_zero hp c (fun _ => add_nonneg (nonneg _) (nonneg _)) (by simp [int, zf, zk]) m
-  rw [e] at this
-  exact (add_pos_of_pos_of_nonneg (by simpa [value, ex] using mul_pos pf pk) (nonneg _)).ne' this
 
 end Setting
 end Maass.Legs.Frobenius

@@ -56,8 +56,6 @@ abbrev Atlas.Places.model {A : W.Atlas} (Y : A.Places P') : Model P' (d + 1) := 
 
 abbrev Atlas.places (A : W.Atlas) : A.Places P := { A.model with val := W.val, unit ψ := (W.mem_units _).2 ⟨ψ, rfl⟩ }
 
-example (A : W.Atlas) : A.places.model = A.model := rfl
-
 theorem eventually_models_pairwise_piece {p : W.Piece → W.Piece → Prop} (h : ∀ B, ∀ᶠ C in W.pieces, p B C) : ∀ᶠ A in W.models, ∀ m, ∀ n > m, p (A.piece m) (A.piece n) := by
   choose S c h using h
   exact (CountableUnitData.eventually ⟨fun _ => ∅, ∅, S, by simpa⟩).mono fun A o m n l => h _ _ (o.later l)

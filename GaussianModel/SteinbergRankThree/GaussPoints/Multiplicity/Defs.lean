@@ -7,17 +7,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Filter Topolog
 
 variable {F L : Lin} [Tensor F] [Tensor L] {k : SubField F}
 
-def Slow (k : SubField F) (X : Sys F) : Prop := ∀ q > (1 : ℝ), ∀ σ > 0, ∃ n > 0, (X ^ n).hull k (q ^ n) ≤ σ * q ^ n
-
-structure Whole (V : Hodge.Variety F) : Prop where
-  top : V.field = ⊤
-  dense : Dense {A | V.Finite (sys ⊤ A)}
-  slow {X : Sys F} : X.Over V.const ⊤ → Slow V.const X
-
-structure IsLevel (k : SubField F) (u δ : ℝ) (X : Sys F) : Prop where
-  le : (1 - δ) * u ≤ X.hull k u
-  ge : X.hull k (u / δ) ≤ (1 + δ) * u
-
 structure Layout (P : Sys F) (T : Set Site) where
   (N A : F.Sub Unit)
   S : Set Site
@@ -63,9 +52,6 @@ instance (V : Hodge.Variety F) : (late V).NeBot := by
     ((eventually_gt_atTop 0).filter_mono Nat.hyperfilter_le_atTop).mono fun m q => (V.pads_neBot (by positivity)).map _
 
 namespace Fibre
-
-def Arc.potential {B : Fibre k} (w : B.Arc) (θ : ℝ) (N A : F.Sub Unit) (I : B.κ.Sub Unit) : ℝ :=
-  1 - excMod θ (w.j I) (w.x (N ⊓ A)) / exc N A
 
 def cost (B : Fibre k) (Λ : ℝ) (N A : F.Sub Unit) (I : B.κ.Sub Unit) : ℝ :=
   (⨅ R : {R : F.Sub Unit // k R ∧ R ≤ N}, exc (B.c N) (I ⊔ B.c R.1) + Λ * exc R.1 A) / exc N A

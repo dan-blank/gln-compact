@@ -34,19 +34,7 @@ def KCurve.Lifts (C : KCurve Om F f) (σ : Om ≃+* Om) (s : F ≃+* F) : Prop :
 
 variable (O : ValuationSubring Om)
 
-def HasHyperellipticGoodReduction (fO : O[X]) (g : ℕ) : Prop :=
-  1 ≤ g ∧ IsUnit (2 : O) ∧ fO.natDegree ≤ 2 * g + 2 ∧
-    Squarefree (fO.map (IsLocalRing.residue O)) ∧
-    2 * g + 1 ≤ (fO.map (IsLocalRing.residue O)).natDegree
-
 variable {O}
-
-def KRedPt {fO : O[X]} {Fb : Type u} [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]
-    (C : KCurve Om F (fO.map (algebraMap O Om)))
-    (Cb : KCurve (IsLocalRing.ResidueField O) Fb (fO.map (IsLocalRing.residue O))) (g : ℕ)
-    (V : B.HPlace Om F) (W : B.HPlace (IsLocalRing.ResidueField O) Fb) : Prop :=
-  (∃ a b : O, C.IsFirstChartPoint V a b ∧ Cb.IsFirstChartPoint W (IsLocalRing.residue O a) (IsLocalRing.residue O b)) ∨
-  (∃ u w : O, C.IsSecondChartPoint g V u w ∧ Cb.IsSecondChartPoint g W (IsLocalRing.residue O u) (IsLocalRing.residue O w))
 
 end K
 end PadicSections

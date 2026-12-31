@@ -74,13 +74,4 @@ theorem Fits.dim_le (h : F.Fits T c) (m : ∀ k v, Measurable (c k v)) (o : 0 < 
   exact (r.dim_le (.pi fun _ => isMetric_metric _) (.pi fun _ => keeps_metric _) (Label.dim_sections_ne_top _ _)
     x y a (fun s m => l s (a m) (b s m)) (half_pos o)).trans (dim_mono (iSup_mono fun k => le_inf inf_le_left (le_iInf (w k).ideal_le)))
 
-theorem Fits.exists_within {ψ : V → Gt → ℝ} (h : F.Fits T fun _ : Unit => ψ) (m : ∀ v, Measurable (ψ v)) (o : 0 < ε) :
-    ∃ ρ, F.Within (ψ · · - ε) ρ ∧ T.label.sections T.cocycle ⊓ ⨅ v, F.ker T.label.toCuts v (ψ v) ≤ T.ideal ρ := by
-  obtain ⟨ι, _, X, top, c, r, x, y, l, w⟩ := h.exists_crossing (fun _ => m) (half_pos o)
-  rw [mul_div_cancel₀ _ two_ne_zero] at w
-  refine ⟨_, w (), fun s ⟨a, b⟩ => SetLike.le_def.1 (iSup₂_le fun a h => Forests.T_mono ?_) (r.mem_hull (.pi fun _ => isMetric_metric _)
-    (.pi fun _ => keeps_metric _) x y a (l s a (.of_mem () m ((Submodule.mem_iInf _).1 b))) (F := .pi .univ fun n => .Ioi (c () n - ε / 2))
-    (isOpen_set_pi Set.finite_univ fun _ _ => isOpen_Ioi) (convex_pi fun _ _ => convex_Ioi _) fun _ _ _ => sub_lt_self _ (half_pos o))⟩
-  exact (X.weight_anti fun n => (h n trivial).le).mono fun _ l g z => mul_le_mul_right (l g z) _
-
 end SteinbergRankThree.Lam.Forest

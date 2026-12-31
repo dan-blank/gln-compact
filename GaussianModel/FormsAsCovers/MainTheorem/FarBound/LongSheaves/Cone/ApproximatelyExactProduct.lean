@@ -88,8 +88,4 @@ def HasGenericLengths : Prop := ∀ ⦃D⦄, IsConvex D → ∀ ⦃ε⦄, 0 < ε
 theorem HasGenericLengths.of (free : S.IsFree) (h : Pairing.IsDeep l U) : HasGenericLengths l 𝓢 U := fun _ cv _ pos =>
   ((h.finite free cv).and (Below.iff.1 (h.below free cv) _ pos)).mono fun i k => ⟨h.full i, k.1, k.2⟩
 
-theorem HasGenericLengths.inf (a : HasGenericLengths l 𝓢 U) (b : HasGenericLengths l 𝓢 V) (comm : ∀ i (φ : S.Φ) v, σ i (φ • v) = φ • σ i v) : HasGenericLengths l 𝓢 fun i => U i ⊓ (V i).comap (σ i) := fun _ cv ε pos =>
-  have half := ENNReal.half_pos pos.ne'
-  ((a cv half).and (b cv half)).mono fun i k => (exists_over _ (comm i)).elim fun _ h => (k.1.square k.2 h).1.mono (ENNReal.add_halves ε).le
-
 end FormsAsCovers.Summit.Far.Wide

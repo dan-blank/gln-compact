@@ -86,14 +86,6 @@ structure IsAlgebraic : Prop where
     ∀ (g : Fin m → Equiv.Perm Site) (v : Fin m → Addr) (s : Finset Addr), Pairwise (fun i j => Disjoint (g i '' S) (g j '' S)) →
       rk (s.sup fun u => univ.inf fun i => perm (g i) (𝒞.val a y 0 (u + v i))) ≤ (Real.exp (ε * m) + ε * #s) * α ^ m
 
-variable {𝒞} in
-theorem IsAlgebraic.even (h : 𝒞.IsAlgebraic) (a) {ε : ℝ} (e : 0 < ε) :
-    ∀ᶠ R in atTop, ∀ y s u u', rk (𝒞.val a y s u') ≤ mean R (fun v => rk (𝒞.val a y s (u + v))) + ε :=
-  (h.even_sup a e).mono fun _ k y s u u' => by simpa using k y s u u' 0
-
-def HasLaw {Z : Flow} (W : Weil Z) (σ : Action Z K) : Prop := ∀ a, ∀ ε > 0, ∀ᶠ h : Addrˣ in 𝓝 1, ∀ z y y', W.Moves (z, h⁻¹) y y' →
-  ∀ u, dist (σ z (𝒞.val a y 0 (u * h))) (𝒞.val a y' (Z.pos z) u) ≤ ε
-
 def Measures (l : Filter CMPoint) : Prop := ∃ δ > 0, ∀ᶠ R in atTop, ∀ u, ∀ v ∈ shell, ∀ᶠ y in l,
   δ ≤ mean R fun t => dist (𝒞.val 𝒞.ruler y 0 (u + t)) (𝒞.val 𝒞.ruler y 0 (u + re v + t))
 

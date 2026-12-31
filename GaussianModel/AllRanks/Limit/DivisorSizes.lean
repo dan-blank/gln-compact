@@ -89,8 +89,6 @@ protected theorem neg (h : NegligibleSize R u) : NegligibleSize R fun i p => -u 
 protected theorem add (h : NegligibleSize R u) (h' : NegligibleSize R v) : NegligibleSize R fun i p => u i p + v i p := (h.on.add h'.on).size (by simp)
 protected theorem sub (h : NegligibleSize R u) (h' : NegligibleSize R v) : NegligibleSize R fun i p => u i p - v i p := (h.on.sub h'.on).size (by simp)
 protected theorem symm (h : NegligibleSize R fun i p => u i p - v i p) : NegligibleSize R fun i p => v i p - u i p := h.on.symm.size (by simp)
-theorem triangle {w : ι → P → V} (h : NegligibleSize R fun i p => u i p - v i p) (h' : NegligibleSize R fun i p => v i p - w i p) :
-    NegligibleSize R fun i p => u i p - w i p := (h.on.triangle h'.on).size (by simp)
 protected theorem mul (h : NegligibleSize R f) (hc : Bounded R c) : NegligibleSize R fun i p => c i * f i p := (h.on.mul hc).size (by simp)
 
 end NegligibleSize

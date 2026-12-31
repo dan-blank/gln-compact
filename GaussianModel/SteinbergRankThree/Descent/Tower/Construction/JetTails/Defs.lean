@@ -1,5 +1,4 @@
 import GaussianModel.RankTwo.Multipliers.Tails.Main
-import GaussianModel.SteinbergRankThree.Descent.Tower.Construction.Balls.Generic.Main
 import GaussianModel.SteinbergRankThree.Descent.Tower.Construction.JetTails.FatPointDegree
 
 namespace RankTwoForms

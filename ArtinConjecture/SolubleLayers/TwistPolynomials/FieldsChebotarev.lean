@@ -169,64 +169,6 @@ theorem ξ_conj (hg : g ∈ D.Kc) (hx : x ∈ D.K1) {i j} (e : D.ξ (D.act g i) 
   rw [show D.c * g * x * (D.c * g)⁻¹ = D.c * (g * x * g⁻¹) * D.c⁻¹ by group] at e
   simpa [D.ξ_c _ _ (D.conj_mem_K (D.K_le_F h) (D.K1_le_K hx)), D.act_mul D.c_mem_F (D.K_le_F h), D.ξ_conj h hx] using e
 
-theorem exists_fixed (h1 : D.N ≤ L) (h2 : L ≤ D.Kω) (hc : ∀ x ∈ L, D.c * x * D.c⁻¹ ∈ L) (hi : Inert D L v) :
-    ∃ t ∈ L, ∃ n ∈ D.N, D.c * n ∈ (t • v).D := by
-  obtain ⟨l, hl : l ∈ L, e⟩ := sy hi
-  suffices ∃ t ∈ L, ∃ e ∈ v.D, t * e * t⁻¹ * D.c⁻¹ ∈ D.N by
-    obtain ⟨t, ht, e, he, h⟩ := this
-    exact ⟨t, ht, _, D.conj_mem_N (inv_mem D.c_mem_F) h, by simpa [Place.mem_D_smul, mul_assoc] using he⟩
-  by_contra! H
-  obtain ⟨U, hU, sub⟩ := exists_isGalPExt_subset (p := p) (H := D.Kω.toSubgroup) D.Kω.isOpen ((L.isClosed.prod v.isClosed_D).isCompact.image
-    (f := fun x : 𝔾 p × 𝔾 p => x.1 * x.2 * x.1⁻¹ * D.c⁻¹) (by fun_prop)).isClosed.isOpen_compl (by
-      rintro _ h ⟨x, hx, rfl⟩; exact H _ hx.1 _ hx.2 h)
-  obtain ⟨V, hV, le, nor⟩ := Setting.Aux.exists_core D.F.toSubgroup U hU.isOpen
-  obtain ⟨n, hn⟩ := hU.pow_mem
-  obtain ⟨a, ha⟩ := D.p_odd.pow (n := n)
-  obtain ⟨Q, _, _, π, -, k, -⟩ := corr (L := D.F) (L' := V) ⟨fun _ h => D.K_le_F (D.Kω_le_K (hU.le (le h))), nor⟩
-  have pw : ∀ x : D.F.toSubgroup, x.1 ∈ L → π x ^ (2 * a + 1) = 1 := fun x hx => by
-    rw [← map_pow, k, hV, ← ha]; intro g hg; rw [Subgroup.coe_pow, ← conj_pow]; exact hn _ (D.conj_mem_Kω hg (h2 hx))
-  obtain ⟨c, ec⟩ : ∃ c : D.F.toSubgroup, c.1 = D.c := ⟨⟨_, D.c_mem_F⟩, rfl⟩
-  obtain ⟨d, ed⟩ : ∃ d : D.F.toSubgroup, d.1 = l * D.c := ⟨⟨l * D.c, mul_mem (D.K_le_F (D.Kω_le_K (h2 hl))) D.c_mem_F⟩, rfl⟩
-  have m1 : d.1 ^ 2 ∈ L := by simpa [ed, sq, mul_assoc] using mul_mem (mul_mem hl (hc l hl)) (show _ ∈ L from h1 D.c_sq)
-  have m2 : d.1 ^ (2 * a + 1) * c.1⁻¹ ∈ L := by
-    rw [pow_succ, pow_mul, mul_assoc]; exact mul_mem (pow_mem m1 a) (by simpa [ed, ec] using hl)
-  have := Setting.PointWeights.conj_involution (e := π (d ^ (2 * a + 1))) (c := π c) (a := a)
-    (by rw [← pw (d ^ 2) m1, ← sq, map_pow, map_pow, pow_right_comm])
-    (by rw [← map_mul, k, hV, Subgroup.coe_mul, ec]; exact fun g hg => hU.proPKer_le (D.conj_mem_N hg D.c_sq))
-    (by rw [← map_inv, ← map_mul]; exact pw _ m2)
-  simp only [← map_inv, ← map_mul, ← map_pow, k] at this
-  exact sub (le this) ⟨(_, d.1 ^ (2 * a + 1)), ⟨pow_mem m2 a, v.D.pow_mem (by rw [ed, Place.mem_D, mul_smul, e]) _⟩, by simp [ec]⟩
-
-theorem commutator_frobenius_mem (q : D.Probe) (hD : g ∈ q.w.D) (hg : g ∈ D.Kc) : g * q.φ * g⁻¹ * q.φ⁻¹ ∈ D.N := by
-  have com : ∀ x ∈ q.w.D, x ∈ D.K → x * q.φ * x⁻¹ = q.φ := fun x a b =>
-    (q.isDeep.deep.commute ⟨a, b⟩ ⟨q.isDeep.isFrob.mem_D, q.φK.2⟩).mul_inv_cancel
-  rcases D.mem_Kc.1 hg with h | h
-  · simp [com g hD h]
-  obtain ⟨n, hn, d⟩ := q.c_fixes
-  have e := com ((D.c * n)⁻¹ * g) (mul_mem (inv_mem d) hD) (by
-    rw [mul_inv_rev, mul_assoc]; exact mul_mem (D.N_le_K (inv_mem hn)) h)
-  rw [show g * q.φ * g⁻¹ = D.c * n * ((D.c * n)⁻¹ * g * q.φ * ((D.c * n)⁻¹ * g)⁻¹) * (D.c * n)⁻¹ by group, e]
-  simpa [mul_assoc] using mul_mem (D.conj_mem_N D.c_mem_F (mul_mem hn (D.conj_mem_N (g := q.φ) (D.K_le_F q.φK.2) (inv_mem hn)))) q.c_φ
-
-theorem exists_probe_eq_smul (q : D.Probe) (hg : g ∈ D.K) (h : ∃ n ∈ D.N, D.c * n ∈ (g • q.w).D) :
-    ∃ q' : D.Probe, q'.w = g • q.w ∧ q'.φ = g * q.φ * g⁻¹ := by
-  have gc := D.setting_le_conjugationFixedField hg
-  have d := q.isDeep.conj (nm_of_mem_Kc₂ gc)
-  obtain ⟨τ, hτ, t⟩ := Place.tame_surjOn (w := g • q.w) d.moving.not_mem_pPlaces 1
-  have k1 := D.conj_mem_K1 (D.K_le_F hg) q.φ_mem_K1
-  have cφ : D.c * (g * q.φ * g⁻¹) * D.c⁻¹ * (g * q.φ * g⁻¹)⁻¹ ∈ D.N := by
-    obtain ⟨n, hn, h⟩ := h
-    have a := D.conj_mem_N (D.K_le_F hg) (commutator_frobenius_mem q (Place.mem_D_smul.1 h)
-      (mul_mem (mul_mem (inv_mem gc) (mul_mem D.conjugation_mem_conjugationFixedField (D.setting_le_conjugationFixedField (D.N_le_K hn)))) gc))
-    simpa [mul_assoc] using mul_mem (D.conj_mem_N D.c_mem_F (mul_mem (D.conj_mem_N (D.K_le_F (D.K1_le_K k1)) hn) (inv_mem hn))) a
-  have one : ∀ j, D.ξ j (g * q.φ * g⁻¹) = 1 → j = D.act g 0 := (act_surj gc).forall.2 fun j e =>
-    congrArg _ (by_contra fun n => q.ξ_ne_one j n (by rwa [D.ξ_conj hg q.φ_mem_K1] at e))
-  refine ⟨⟨⟨g • q.w, τ, g * q.φ * g⁻¹⟩, ⟨⟨d.moving, ⟨⟨hτ, D.K_fixed _ (d.moving.toAbsoluteGalois_eq_one_of_mem_inertia hτ)⟩, fun _ _ => t ▸ one_dvd _⟩, d.isFrob⟩, d.deep⟩,
-    t, h, cφ, fun j n e => n ((one j e).trans (one 0 ?_).symm)⟩, rfl, rfl⟩
-  have := D.ξ_mul_K1 (D.N_le_K cφ) k1 0
-  rwa [inv_mul_cancel_right, D.ξ_c _ _ (D.K1_le_K k1), D.ξ_N cφ, one_mul, neg_zero, inv_eq_iff_mul_eq_one, ← sq,
-    pow_eq_one_iff_left two_ne_zero] at this
-
 variable (D) in
 structure Gen (g : 𝔾 p) : Prop where
   K1 : g ∈ D.K1

@@ -181,19 +181,4 @@ theorem separate [Finite J] (r : 0 < ρ) (r' : ρ ≤ 1 / 8) (α : J → ℝ) : 
     (k.trans (mul_le_mul_of_nonneg_right (le j) nn))).trans_eq ?_
   cases σ <;> simp only [cond, Bool.not_false, Bool.not_true] <;> ring
 
-variable (P) in
-theorem deep_apart [Finite J] (r : 0 < ρ) (r' : ρ ≤ 1 / 8) (α : J → ℝ) : ∃ C ≥ 0, ∀ {ι : Type} {R t : ι → ℝ} {S T : ι → Finset ℕ},
-    (Bounded R fun i => exp |t i|) → (∀ i, C ≤ |t i|) → (∀ i (q : ℕ), q.Prime → q ≤ exp |t i| * big (R i) → q ∈ S i ∨ q ∈ T i) →
-    ∃ δ : ι → ℝ, Negligible R δ ∧ ∀ j k i, ∀ ω ≥ C,
-      SizeLE (fun p : P => min (deep (S i) ω (actual ρ (α j) (T i)) p) (deep (S i) ω (fun p => actual ρ (α k) (T i) (flow (t i) p)) p)) (δ i) := by
-  obtain ⟨C, C0, h⟩ := separate P r r' α
-  refine ⟨C, C0, fun {ι R t S T} b gap primes => ?_⟩
-  obtain ⟨U, δ, -, -, small, h⟩ := h (R := R) (t := fun σ i => bif σ then t i else 0) (S := S) (T := T) (Bool.forall_bool.2 ⟨.const (exp |0|), b⟩) (by simpa) (by simpa)
-  refine ⟨_, small.abs, fun j k i ω l p => ?_⟩
-  have x := h false j i p; have y := h true k i p
-  have := mul_le_mul_of_nonneg_right l (setFibre_nonneg (S i) p); have := mul_nonneg C0 (setFibre_nonneg (S i) p)
-  simp only [cond, flow_zero, deep] at x y ⊢
-  rw [norm_eq_abs, ← abs_of_pos (majorant_pos p), ← abs_mul]
-  grind only [= abs.eq_1, = max_def, = min_def]
-
 end GaussianTensorProducts

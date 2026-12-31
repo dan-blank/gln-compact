@@ -109,9 +109,6 @@ theorem exists_cochain_lift₂ (e : EquivOn ρ ρ' H q) (hρ : Smooth ρ) (t : T
   obtain ⟨a, b, d⟩ := hΛ Unit _ (.const c.2) fun _ x => ⟨x, rfl⟩
   exact ⟨⟨Λ c.1, a.single.of_through (d () N t c.2.through)⟩, Subtype.ext (funext (b ()))⟩
 
-theorem Unram.mono (t : Unram ρ H S) (lH : H' ≤ H) (lS : S ⊆ S') : Unram ρ H' S' :=
-  fun w hw g hg => t w (fun e => hw (lS e)) g ⟨lH hg.1, hg.2⟩
-
 theorem trivialOn_bot : TrivialOn ρ (H ⊓ ⊥) := fun g hg m => by
   rw [show g = 1 from Subtype.ext hg.2]; simp
 

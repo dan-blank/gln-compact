@@ -39,9 +39,6 @@ theorem Adm.near (h : L.Adm ρ g b) : L.Near (L.torus ρ) g b := fun i => by
   rw [L.norm_sub, aff, ← Finset.add_sum_erase _ _ (Finset.mem_univ i), add_assoc, add_sub_cancel_left]
   exact norm_add_le_of_le_ultrametric₄ (norm_sum_le_of_le_ultrametric ((norm_nonneg _).trans a3) fun j hj => a1 j hj x hx) a3
 
-theorem Adm.mapsTo (h : L.Adm ρ g b) : Set.MapsTo (L.aff g b) (L.torus ρ) (L.torus ρ) :=
-  fun _ hx i => (h.near.norm h.rad.dom hx i).trans (hx i)
-
 variable (L) in
 def IsMul (m : (d → L.X) → T) : Prop := (∀ U, L.Dom U → L.IsLaurentAnalyticOn (.id p T) ∅ U m) ∧ ∀ x, ‖m x‖ ≤ 1
 
@@ -70,36 +67,8 @@ theorem _root_.ArtinSoluble.P.Phase.Teich.Conv.sum {ι : Type} (s : Finset ι) (
   squeeze_zero (fun _ => by positivity) (fun _ => sum_weight _ _ _ (norm_nonneg _))
     (by simpa using tendsto_finsetSum s fun i hi => Tendsto.const_mul ‖c i‖ (h i hi))
 
-theorem _root_.ArtinSoluble.P.Phase.Teich.Decay.sum {ι : Type} (s : Finset ι) (c : ι → R) {t : ι → Idx p d → R}
-    (h : ∀ i ∈ s, τ.Decay f ρ (t i)) : τ.Decay f ρ fun α => ∑ i ∈ s, c i * t i α := by
-  choose! M h using h
-  refine ⟨∑ i ∈ s, ‖c i‖ * M i, fun k β hk => (sum_weight _ _ _ (norm_nonneg _)).trans ?_⟩
-  simp only [Finset.sum_mul, mul_assoc]
-  exact Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (h i hi k β hk) (norm_nonneg _)
-
 variable [CompleteSpace R] (h : L.Adm ρ g b) (hm : L.IsMul m)
 include h hm
-
-theorem isLaurentAnalyticOn_mul_comp_affine {S : Set d} (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ) F) : L.IsLaurentAnalyticOn τ S (L.torus ρ) fun x => τ.tm (m x) * F (L.aff g b x) :=
-  ((hm.1 _ h.rad.dom).any.tm h.rad.dom).mul h.rad.dom (hF.comp h.rad.dom h.near h.mapsTo)
-
-theorem isLaurentAnalyticOn_kernel (β : d → IntAwayPrime p) : L.IsLaurentAnalyticOn τ .univ (L.torus ρ) fun x => τ.tm (m x * L.mono (L.aff g b x) β) :=
-  (isLaurentAnalyticOn_mul_comp_affine h hm (.monomial β (by simp))).congr (by simp)
-
-theorem ker_le (α β : Idx p d) : ‖L.ker τ.tm ρ (L.aff g b) m α β‖ ≤ ‖τ.tm (mon ρ α.1)‖ * ‖τ.tm (mon ρ (-β.1))‖ :=
-  norm_principalPart_le₃ h.rad (isLaurentAnalyticOn_kernel h hm _) (fun x hx => by rw [map_mul]; exact nmul (τ.le_one (hm.2 x)) (norm_mono (h.mapsTo hx) _).le) α
-
-theorem ker_indep (h' : L.Adm ρ' g b) : L.ker τ.tm ρ (L.aff g b) m = L.ker τ.tm ρ' (L.aff g b) m := by
-  ext α β
-  have hU : L.Dom (L.torus ρ ∪ L.torus ρ') := h.rad.dom.union h'.rad.dom
-  exact congrFun (principalPart_indep_radius h.rad h'.rad (((hm.1 _ hU).univ.mul hU ((h.near.union h'.near).an hU _ (by simp))).tm hU)) α
-
-theorem op_indep (h' : L.Adm ρ' g b) : L.op τ.tm ρ (L.aff g b) m = L.op τ.tm ρ' (L.aff g b) m := by
-  unfold op; rw [ker_indep h hm h']
-
-theorem ker_map {R' : Type} [NormedCommRing R'] (φ : R →+* R') (hφ : Continuous φ) (α β : Idx p d) :
-    φ (L.ker τ.tm ρ (L.aff g b) m α β) = L.ker (fun x => φ (τ.tm x)) ρ (L.aff g b) m α β :=
-  (Tendsto.limUnder_eq (((hφ.tendsto _).comp ((isLaurentAnalyticOn_kernel h hm _).tendsto_avg_principalPart₂ h.rad α)).congr (by simp [avg]))).symm
 
 end
 end ArtinSoluble.P.Phase.LT

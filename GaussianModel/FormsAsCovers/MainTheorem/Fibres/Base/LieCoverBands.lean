@@ -11,23 +11,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [IsPrin
   (𝓗 : Grand.Setting L (base n)) {Z : GaussianFoundations.Flow} {W : Integers.Cover (thetaCode L) Z} {Λ : LanglandsGroupTheory.Labels W (Fld n)} (Fr : Ideles.DegOne (Fld n) → flow Λ)
   (S : Finset (Ideles.Place (Fld n)))
 
-structure OverCover where
-  Y : GaussianFoundations.Flow
-  cover : Integers.Cover (thetaCode L) Y
-  lie : Y.Lie
-  labels : LanglandsGroupTheory.Labels cover (Fld n)
-  q : flow Λ →ₜ* flow labels
-  restricts : Fast.IsRestriction q
-  L' : Lin
-  [world : World L']
-  [sheaves : GaussianFoundations.Sheaves L']
-  [places : GaussianFoundations.Places L']
-  R : Realisation cover L'
-  surface : Total.Surface L n
-  field : surface.F = .of cover
-  total : Total 𝓖 𝓗 surface
-  good : Summit.Cover.IsGood R S (q ∘ Fr) total.base
-
 namespace OverCover
 attribute [instance] world sheaves places
 variable {𝓖 𝓗 Fr S}

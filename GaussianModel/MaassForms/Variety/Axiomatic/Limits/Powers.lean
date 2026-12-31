@@ -108,9 +108,6 @@ theorem ample_of_covers (p : 0 < η) (h : ∀ t, 0 ≤ t → 𝓕.Covers (ξ.pow
   ⟨η / 2, half_pos p, (eventually_ge_atTop 2).mono fun t l => (h t (by linarith)).trans <| (covers_of_eq (F.cube_pow p.le (Nat.floor_pos.2 (by linarith)))).trans <|
     F.covers (fun _ => by dsimp; positivity) fun _ => by nlinarith [Nat.lt_floor_add_one t]⟩
 
-theorem ample_mul (x : 𝓕.Rational X) (p : 0 < η) : F.Ample (of (x.mul (F.rational_cube p.le))) :=
-  F.ample_of_covers p fun t _ => by simpa [mul_pow, mul_comm] using covers_mul ((F.over fun _ => η).pow ⌊t⌋₊) (x.over.pow ⌊t⌋₊)
-
 theorem even_ruling (i) : 𝓕.Even (F.sys (Pi.single i 1)) (Pi.single i 1) := F.even (Pi.single_nonneg.2 zero_le_one)
 
 def rulings : NefSum 𝓕 := ∑ i, of (F.even_ruling i).rational
@@ -225,19 +222,6 @@ theorem theorem_18_6_3 (a : F.Ample ξ) (l : 0 ≤ Λ) : Tendsto (fun t => scale
     rw [div_mul_div_cancel₀ (by positivity)]
     gcongr ?_ / _
   exacts [mono (by positivity) (Nat.floor_le (by positivity)), mono (by positivity) (Nat.le_ceil t)]
-
-theorem theorem_18_6_2 (U : Scale J) (ξ : NefSum 𝓕) (l : 0 ≤ Λ) : (U.seq 𝓕).limit.hull (U.bundle ξ) Λ = min (𝓕.vol (toCl ξ)) Λ := by
-  have F : Boxes 𝓕 := Classical.ofNonempty
-  refine U.hull_bundle_of_le F ξ l fun η p Λ l => ?_
-  have o := (U.rational_bundle (ξ + of (F.rational_cube p.le))).over
-  have a : F.Ample (of (F.rational_cube p.le)) := F.ample_of_covers p fun _ _ => by simpa using Covers.refl _
-  have t := Sequence.tendsto_hull (S := U.seq 𝓕) o l
-  have h := (tendsto_nhds_unique ((theorem_18_6_3 (a.add ξ) l).comp U.tendsto) t).trans_le (Sequence.le_hull_limit (S := U.seq 𝓕) o l)
-  rwa [map_add, toCl_single, NNReal.coe_one, one_smul, F.cls_cube p.le] at h
-
-theorem Scale.NefSumLe.vol_le {U : Scale J} {ξ' : NefSum 𝓕} (h : U.NefSumLe ξ' ξ) : 𝓕.vol (toCl ξ') ≤ 𝓕.vol (toCl ξ) := by
-  have l := ξ'.nef.vol_nonneg
-  simpa [theorem_18_6_2 U _ l] using (h 1 one_pos).hull_le l
 
 end
 end Maass.Varieties.Printed.Limits

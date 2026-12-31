@@ -100,9 +100,5 @@ theorem hull_le_mean_sample (pos : 0 < n) (l : 0 ≤ Λ := by positivity) :
   have : 1 + m ^ 2 * t ^ 2 ≤ 3 * m * t := by nlinarith
   exact le_of_mul_le_mul_left (by grw [k m, this]; linarith) p
 
-theorem exists_hull_sample {p : P → Prop} (h : ∀ᶠ z in w.ae, p z) (pos : 0 < n) (e : 3 * √(Λ / n) * rk N < ε) (l : 0 ≤ Λ := by positivity) :
-    ∃ y : Fin n → P, (∀ i, p (y i)) ∧ w.hull Λ N A - ε < (uniform _).hull Λ N fun i => A (y i) :=
-  ((w.ae_pow h).and_frequently ((w.pow n).frequently_const_lt (by linarith [w.hull_le_mean_sample N A pos l]))).exists
-
 end Weight
 end RankTwoForms

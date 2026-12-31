@@ -76,7 +76,6 @@ protected theorem smul (h : T.Neutral Y) (N : I.Z) : T.Neutral (N • Y) := h.ma
 protected theorem pull (h : T.Neutral Y) (f : A.Hom B) (k : T.Neutral V) : T.Neutral (Y.pull f V) :=
   fun ξ => by simpa using (h ξ).pull f (k ξ)
 protected theorem sup (h : T.Neutral Y) (k : T.Neutral Y') : T.Neutral (Y ⊔ Y') := fun ξ => by simpa using (h ξ).sup (k ξ)
-protected theorem inf (h : T.Neutral Y) (k : T.Neutral Y') : T.Neutral (Y ⊓ Y') := h.pull (.id A) k
 protected theorem prod (h : T.Neutral Y) (k : T.Neutral V) : T.Neutral (Y.prod V) := (h.map _).sup (k.map _)
 protected theorem pi (h : T.Neutral Y) (n) : T.Neutral (.pi n fun _ => Y) :=
   fun ξ => by simpa using Ht.pi (n := n) (Y := fun _ => Y) (H := fun _ => 0) fun _ _ => h ξ

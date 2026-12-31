@@ -18,8 +18,6 @@ theorem range_mul_idem {p c : Op L} (i : p * p = p) (k : c * c = c) (h : Commute
 omit [Complete L] [Products L] in
 theorem on_range {S} {c : Op L} (l : Lies S c) : On S c.range := Class.map _ (Op.lies_iff.1 l)
 
-def Embeds (p : Op L) (α β : Fin m → Op L) : Prop := ∀ t u, β t * α u * p = if t = u then p else 0
-
 variable (d : Pairwise (Disjoint on fun s => g s '' M.sites)) (o : ∀ s, On M.sites (π s))
 include d o
 

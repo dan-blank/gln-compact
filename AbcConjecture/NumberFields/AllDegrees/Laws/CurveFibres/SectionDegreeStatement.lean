@@ -1,2 +1,0 @@
-import AbcConjecture.NumberFields.AllDegrees.Laws.CurveFibres.HeightStatement
-import AbcConjecture.NumberFields.AllDegrees.Laws.FibreInequalities.TorsionStatement

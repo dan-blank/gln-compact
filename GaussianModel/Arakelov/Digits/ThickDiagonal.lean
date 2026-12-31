@@ -37,37 +37,6 @@ abbrev π := S.𝒜.π α
 @[simp] theorem jet_left (a) : S.jet α (left a) = (S.T α).θ (S.π α a) := by rw [jet]; exact Algebra.TensorProduct.productMap_left_apply ..
 @[simp] theorem jet_right (a) : S.jet α (right a) = C (S.π α a) := by rw [jet]; exact Algebra.TensorProduct.productMap_right_apply ..
 
-theorem jet_high (h : f ∈ diagonal X ^ t) : S.jet α f ∈ high t :=
-  high_pow (Ideal.le_comap_pow (S.jet α) t (Ideal.pow_right_mono (diagonal_le (by simp [mem_high_one, Shift.const, mul_comm])) t h))
-
-theorem exists_mul_mem (m : f ∈ (X.prod X).deg (a, b)) (h : S.jet α f ∈ high t) (j) : ∃ n : ℕ, (left (S.x.val j) * right (S.𝒜.s α).val) ^ n * f ∈ diagonal X ^ t := by
-  refine GaussianVarieties.Jets.exists_pow_mem (k := k) fun L _ _ Φ unit zero => ?_
-  rw [map_mul, IsUnit.mul_iff] at unit
-  let χ := S.𝒜.chart α
-  let N := (diagonal X).map Φ
-  have nil : N ^ t = ⊥ := (Ideal.map_pow ..).symm.trans ((Ideal.map_eq_bot_iff_le_ker _).2 zero)
-  have minor {g a b} (p : a ∈ X.deg g) (q : b ∈ X.deg g) : Φ (left a) * Φ (right b) - Φ (left b) * Φ (right a) ∈ N := by simpa using Ideal.mem_map_of_mem Φ (minor_mem p q)
-  obtain ⟨q, hq⟩ := χ.desc L (Φ.comp right) unit.2
-  choose w' unit' eq' using hq
-  have move {g a b} (p : a ∈ X.deg g) (m : b ∈ X.deg g) (u : IsUnit (Φ (left a))) (v : IsUnit (χ.π b)) : IsUnit (Φ (left b)) :=
-    isUnit_of_mul_isUnit_left (y := Φ (right a)) (by
-      simpa using IsNilpotent.isUnit_add_right_of_commute ⟨t, nil.le (Ideal.pow_mem_pow (minor m p) t)⟩
-        (u.mul (show IsUnit (Φ.comp right b) from eq' g b m ▸ (unit' g).mul (v.map q))) (.all ..))
-  obtain ⟨p, hp⟩ := χ.desc L (Φ.comp left) <| by
-    obtain ⟨n, c, m, u⟩ := (χ.pad (-χ.s.deg)).exists
-    have := move (X.pow_mem (S.x.mem j) n) (X.mul_mem χ.s.mem m) (by simpa using unit.1.pow n) (by simpa using χ.unit.mul u)
-    rw [map_mul, map_mul] at this; exact isUnit_of_mul_isUnit_left this
-  choose w unit eq using hp
-  simp only [AlgHom.comp_apply] at eq eq'
-  obtain ⟨ev, kill, spec⟩ := (S.T α).formula p q nil fun r => by
-    obtain ⟨g, a, ha, b, hb, u, e⟩ := χ.frac r
-    refine (N.unit_mul_mem_iff_mem (((unit g).mul (unit' g)).mul ((u.map p).mul (u.map q)))).1 ?_
-    convert minor ha hb using 1
-    rw [eq g a ha, eq g b hb, eq' g a ha, eq' g b hb, e, map_mul, map_mul]; ring
-  suffices Φ f = w a * w' b * ev (S.jet α f) by rw [this, kill _ h, mul_zero]
-  refine pair_deg_induction m (fun x hx y hy => ?_) fun _ _ a b => by simp [a, b, mul_add]
-  simp only [map_mul, eq a x hx, eq' b y hy, jet_left, jet_right, spec]; exact mul_mul_mul_comm ..
-
 def leftForm (j : S.σ) : (X.prod X).Form := ⟨_, _, left_deg (S.x.mem j)⟩
 
 theorem noZero : (X.prod X).NoZero S.leftForm := (X.fst X).irr_le.trans (Ideal.radical_le_radical_iff.2
@@ -106,37 +75,6 @@ theorem large : S.Large S.m := S.exists_large.choose_spec
 
 abbrev Big (t : ℕ) (a : X.G) := Above S.m t a
 
-variable {S} in
-theorem Big.saturated (p : S.Big t a) (q : S.Big t b) (m : f ∈ (X.prod X).deg (a, b)) (h : ∀ j, ∃ n : ℕ, left (S.x.val j) ^ n * f ∈ diagonal X ^ t) : f ∈ diagonal X ^ t := by
-  obtain ⟨n, h⟩ := (eventually_all.2 fun j => eventually_atTop.2 ((h j).imp fun _ h _ l => Ideal.mem_of_dvd _ (mul_dvd_mul_right (pow_dvd_pow _ l) f) h)).exists
-  have key {s} (l : s ≤ t) {c : Finset S.σ → _} (h : ∀ T, c T ∈ (X.prod X).deg (a + (#T * n) • S.x.deg, b) ∧ c T ∈ diagonal X ^ s) :=
-    S.large.koszul (I := Unit) (u := 0) (c := fun _ => c) (.const a) (.const b) (.const s) (.const n)
-      (fun _ => ⟨p.mono le_rfl l (by simp), q.mono le_rfl l (by simp)⟩) fun T => ⟨.const _, fun _ => h T⟩
-  obtain ⟨y, hy, e⟩ := key le_rfl (c := Koszul.d (fun j => left (S.x.val j) ^ n) (Pi.single ∅ f)) (fun T => by
-    refine sum_induction _ (fun f => f ∈ _ ∧ f ∈ _) (fun _ _ a b => ⟨add_mem a.1 b.1, add_mem a.2 b.2⟩) ⟨zero_mem _, zero_mem _⟩ fun j k => ?_
-    obtain z | z := eq_or_ne (T.erase j) ∅
-    · rw [← card_erase_add_one k, z, Pi.single_eq_same]
-      exact ⟨zsmul_mem (mul_deg (map_pow left (S.x.val j) n ▸ left_deg (X.pow_mem (S.x.mem j) n) :) m (by simp [add_comm])) _, zsmul_mem (h j) _⟩
-    · simp [z]) fun _ => Koszul.d_d ..
-  obtain ⟨_, -, z⟩ := key t.zero_le (c := Pi.single ∅ f - y ()) (fun T => ⟨sub_mem (by by_cases z : T = ∅ <;> simp [z, m]) ((hy T).2 ()).1, by simp⟩) fun _ => by simp [e]
-  rw [show f = y () ∅ by simpa [Koszul.d_apply, sub_eq_zero] using (congrFun (z ()) ∅).symm]
-  exact ((hy _).2 _).2
-
-variable {S α} in
-theorem Big.exists_pow (p : S.Big t a) (m : f ∈ (X.prod X).deg (a, b)) (h : S.jet α f ∈ high t) : ∀ᶠ n : ℕ in atTop, right (S.𝒜.s α).val ^ n * f ∈ diagonal X ^ t := by
-  obtain ⟨n, h⟩ := (eventually_all.2 fun j => eventually_atTop.2 ((S.exists_mul_mem α m h j).imp fun _ h _ l => Ideal.mem_of_dvd _ (mul_dvd_mul_right (pow_dvd_pow _ l) f) h)).exists
-  obtain ⟨c, big, y, deg, unit⟩ := ((eventually_le S.pos (b + n • (S.𝒜.s α).deg) (S.m * (t + 1))).and ((S.𝒜.chart α).pad 0)).exists
-  have := p.saturated big (mul_deg (right_deg (X.mul_mem deg (X.pow_mem (S.𝒜.s α).mem n) rfl)) m) fun j => ⟨n, Ideal.mem_of_dvd _ ⟨right y, by simp; ring⟩ (h j)⟩
-  rw [← map_add_atTop_eq_nat n]
-  exact ((S.𝒜.chart α).exists_cofactor deg unit).mono fun N ⟨z, _, e⟩ => Ideal.mem_of_dvd _ ⟨right z, by rw [pow_add, ← map_pow, ← e]; simp; ring⟩ this
-
-variable {S} in
-theorem Big.mem_iff (p : S.Big t a) (q : S.Big t b) (m : f ∈ (X.prod X).deg (a, b)) : f ∈ diagonal X ^ t ↔ ∀ α, S.jet α f ∈ high t := by
-  refine ⟨fun h α => S.jet_high α h, fun h => turn_mem.1 (q.saturated p (turn_deg m) fun j => ?_)⟩
-  obtain ⟨n, h⟩ := (eventually_all.2 fun α => p.exists_pow m (h α)).exists
-  exact (Ideal.radical_le_radical_iff.2 (S.𝒜.irr_le n) (S.irr j)).imp fun m l => map_pow left (S.x.val j) m ▸
-    (Ideal.span_le (I := .comap left (Submodule.comap (LinearMap.mulRight _ (turn f)) (diagonal X ^ t)))).2 (Set.range_subset_iff.2 fun α => by simpa using turn_mem.2 (h α)) l
-
 theorem exists_monomials {w} (big : S.Big 0 w) : ∃ (Z : ∀ t, Mono d t → (X.prod X).A) (r : S.R α), Digits (I := Σ t, Mono d t) (·.1) (Z _ ·.2) ∧ IsUnit r ∧
     ∀ t γ, Z t γ ∈ (X.prod X).deg (t • w, t • w) ∧ S.jet α (Z t γ) = monomial γ.1 (r ^ t) * (S.T α).θ (r ^ t) := by
   obtain ⟨b, hb, unit, H⟩ := S.large.frac α w big
@@ -162,13 +100,6 @@ theorem expand_push (m : f ∈ (X.prod X).deg (b - a, g)) (v) : S.expand α b (S
   rw [map_smul, smul_mul_assoc, ← jet_left, ← map_mul, ← S.F.gather_coords (g := b) (mul_deg (left_deg (S.F.vec_mem a p)) m (by abel) rfl), ← expand_gather]; rfl
 
 def row (t : ℕ) (a) : S.𝒜.Sub (S.F.V a) := fun α => (cut t ∘ₗ S.expand α a).ker
-
-theorem mem_row {v} : v ∈ S.row t a α ↔ S.expand α a v ∈ high t := cut_eq_zero
-
-variable {S} in
-theorem Big.sheaf (p : S.Big t a) : IsSheaf (S.row t a) := fun α β g v m h => by
-  simp only [mem_row, map_smul, expand_gather] at h ⊢
-  exact (p.exists_pow (S.F.gather_deg m) h).mono fun _ h => by simpa [MvPowerSeries.smul_eq_C_mul] using S.jet_high β h
 
 variable {t : I → ℕ} {a : I → X.G} (ht : Short u t) (ha : ShortDeg u a)
 

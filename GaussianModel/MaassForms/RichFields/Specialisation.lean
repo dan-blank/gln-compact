@@ -55,11 +55,6 @@ theorem of_pi {A : G → Ω.Sub ι} {A' : G → Ω'.Sub ι} (h : ∀ (n : ℕ) (
 theorem comp (h : SameType j A A') (e : H → G) : SameType j (fun h => A (e h)) fun h => A' (e h) := fun _ _ p g => h p fun a => e (g a)
 theorem mono (h : SameType j A A') (l : k₀ ≤ k) : SameType (j.restrict l) A A' := fun _ _ p g K c => h p g K (l c)
 
-theorem of_finset (h : ∀ S : Finset G, SameType j (fun g : S => A g) fun g => A' g) : SameType j A A' := fun α _ p g => by
-  classical
-  have := Fintype.ofFinite α
-  exact h (.image g .univ) p fun a => ⟨g a, by simp⟩
-
 theorem of_tendsto {l : Filter T} [l.NeBot] {B : T → ∀ g, Ω.Sub (s g)} {B' : T → ∀ g, Ω'.Sub (s g)} (h : ∀ t, SameType j (B t) (B' t))
     (a : ∀ g, Tendsto (B · g) l (𝓝 (A g))) (a' : ∀ g, Tendsto (B' · g) l (𝓝 (A' g))) : SameType j A A' :=
   iff_sameRanks.2 (.of_tendsto (l := l) (fun t => iff_sameRanks.1 (h t)) (fun _ => ((perm _).continuous.tendsto _).comp (a _))
@@ -111,13 +106,6 @@ theorem of_tendsto {l : Filter T} [l.NeBot] {B : T → ∀ g, Ω.Sub (s g)} {B' 
   rk_eq g := tendsto_nhds_unique (((continuous_rk.tendsto _).comp (a' g)).congr fun t => (h t).rk_eq g) ((continuous_rk.tendsto _).comp (a g))
   le p g K c := le_of_tendsto_of_tendsto' ((continuous_rk.tendsto _).comp ((tendsto_blockOf a p g).inf_nhds tendsto_const_nhds))
     ((continuous_rk.tendsto _).comp ((tendsto_blockOf a' p g).inf_nhds tendsto_const_nhds)) fun t => (h t).le p g K c
-
-theorem of_finset (h : ∀ S : Finset G, Specialises j (fun g : S => A g) fun g => A' g) : Specialises j A A' where
-  rk_eq g := (h {g}).rk_eq ⟨g, by simp⟩
-  le {α} _ p g := by
-    classical
-    have := Fintype.ofFinite α
-    exact (h (.image g .univ)).le p fun a => ⟨g a, by simp⟩
 
 section
 variable (h : Specialises j A A')

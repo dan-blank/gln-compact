@@ -117,17 +117,6 @@ end Carries
 
 variable [IsRich F] [IsRich F']
 
-variable (v) in
-theorem carries_act (top : v.field = ⊤) {σ : SitedFieldEmbedding F F} {g : G} (h : ∀ {ι : Type} [Finite ι] (X : F.Sub ι), σ X = v.act g X) :
-    Carries σ v v (.inner g) where
-  top := top
-  top' := top
-  const c := by rwa [h, v.act_const g c]
-  bound_eq := rfl
-  frame m := by simpa only [h] using! (Map.act v g).frame m
-  onto m := ⟨_, v.translate_mem m g⁻¹, rfl, (one_mul _).symm, fun ψ => by
-    rw [h, v.act_K g (v.translate_mem m g⁻¹), Frame.K_smul, Frame.translate_K]; congr 1; ext; simp⟩
-
 theorem Vanishes.map (h : Γ.Vanishes v ψ) (c : Carries σ v v' τ) (n : S.nhd ∈ 𝓝ˢ (tsupport ψ)) : (Γ.map σ).Vanishes v' (τ.app ψ) := by
   obtain ⟨χ, -, small, one, le⟩ := (⊥ : Level G).exists_cutoff ψ.hasCompactSupport (fun _ k _ => Level.bot_fixes.mul_mem_tsupport k)
     (isOpen_interior.mem_nhdsSet.2 (subset_interior_iff_mem_nhdsSet.2 n))

@@ -4,13 +4,6 @@ noncomputable section
 namespace ProPGrothendieck
 namespace FinitelyGeneratedFields
 
-def KM' : Prop := ∀ (F Ω : Type) [Field F] [CharZero F] [Field Ω] [Algebra F Ω] [IsAlgClosure F Ω] (H : Subgroup (Ω ≃ₐ[F] Ω))
-  (κ : H →* Ωˣ), IsLocallyConstant κ → (∀ h g : H, (g : Ω ≃ₐ[F] Ω) (κ h : Ω) = κ h) →
-  ∃ r : Ω, r ≠ 0 ∧ ∀ g : H, (g : Ω ≃ₐ[F] Ω) r = (κ g : Ω) * r
-
-example : KM' ↔ KummerResolvents :=
-  ⟨fun h F Ω _ _ _ _ _ H κ h1 h2 => h F Ω H κ h1 fun a b => h2 b a, fun h F Ω _ _ _ _ _ H κ h1 h2 => h F Ω H κ h1 fun a b => h2 b a⟩
-
 theorem km : KummerResolvents := by
   intro F Ω _ _ _ _ _ H κ hκ hfix
   obtain ⟨E, hE, hk⟩ : ∃ E : IntermediateField F Ω, FiniteDimensional F E ∧ ∀ g : H, g.1 ∈ E.fixingSubgroup → κ g = 1 := by

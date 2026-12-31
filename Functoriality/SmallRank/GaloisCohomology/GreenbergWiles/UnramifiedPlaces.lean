@@ -361,8 +361,6 @@ end PolarisedDeformation.GreenbergWilesCohomology.ArithmeticModuleLemmas
 namespace PolarisedDeformation.GreenbergWilesCohomology
 theorem f_globalRecSurjective {l} (E : Dat l) (O : Obj E) : ∀ S : Subgroup (Gal E.F), E.p.ker ≤ S → IsPGroup l (S.map E.p) →
     ∀ x : GroupRingModuleOfAction O.aX, (∀ s ∈ S, o (E.p s) • x = x) → ∃ g ∈ S, IsTransferImage E.p O.r S g x := ArithmeticModuleLemmas.f_globalRecSurjective O
-example {l} (E : Dat l) (O : Obj E) (h : O.IsClassFieldData) : ∀ S : Subgroup (Gal E.F), E.p.ker ≤ S → IsPGroup l (S.map E.p) →
-    ∀ x : GroupRingModuleOfAction O.aX, (∀ s ∈ S, o (E.p s) • x = x) → ∃ g ∈ S, IsTransferImage E.p O.r S g x := h.globalRecSurjective
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end
@@ -540,8 +538,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory 
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology.ArithmeticModuleLemmas
 variable {l : ℕ} {E : Dat l}
-example : IsGalois E.F Qb := inferInstance
-example : CompactSpace G := inferInstance
 theorem conj_form {c : G} (φ : Qb →+* ℂ) (hφ : ∀ z, φ (c z) = starRingEnd ℂ (φ z)) :
     ∃ j, ∃ h : Gal E.F, c = ((h * E.c j * h⁻¹ : Gal E.F) : G) := by
   have : IsTotallyReal E.F := E.tr.2
@@ -661,9 +657,6 @@ namespace PolarisedDeformation.GreenbergWilesCohomology
 theorem f_globalRecInjective {l} (E : Dat l) (O : Obj E) : ∀ S : Subgroup (Gal E.F), E.p.ker ≤ S → IsPGroup l (S.map E.p) →
     ∀ g ∈ S, IsTransferImage E.p O.r S g 0 → g ∈ Subgroup.closure (CommutatorSet₃ S ∪ {n | E.p n = 1 ∧ O.r n = 0} ∪
       {x | x ∈ S ∧ ∃ j h, x = h * E.c j * h⁻¹}) := ArithmeticModuleLemmas.f_globalRecInjective O
-example {l} (E : Dat l) (O : Obj E) (h : O.IsClassFieldData) : ∀ S : Subgroup (Gal E.F), E.p.ker ≤ S → IsPGroup l (S.map E.p) →
-    ∀ g ∈ S, IsTransferImage E.p O.r S g 0 → g ∈ Subgroup.closure (CommutatorSet₃ S ∪ {n | E.p n = 1 ∧ O.r n = 0} ∪
-      {x | x ∈ S ∧ ∃ j h, x = h * E.c j * h⁻¹}) := h.globalRecInjective
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end
@@ -891,13 +884,6 @@ theorem f_unr (E : Dat l) (O : Obj E) : ∀ w, (∀ i (γ : E.Γ), γ • E.y i 
     · intro x _ hx
       rw [ideleAtPlace_inv]; exact neg_mem hx
 
-section test
-variable (E : Dat l) (O : Obj E) (h : O.IsClassFieldData)
-example : ∀ w, (∀ i (γ : E.Γ), γ • E.y i ≠ w) → ∀ S ≤ MulAction.stabilizer E.Γ w,
-    (∀ a ∈ O.U, O.pr w a = a → (∀ g ∈ S, o g • a = a) → ∃ b ∈ O.U, O.pr w b = b ∧ a = GroupRingNormElement₂ S • b) ∧
-    ∀ a ∈ O.U, O.pr w a = a → GroupRingNormElement₂ S • a = 0 →
-      a ∈ AddSubgroup.closure {x | ∃ g ∈ S, ∃ b ∈ O.U, O.pr w b = b ∧ x = o g • b - b} := h.unr
-end test
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end
@@ -1255,11 +1241,6 @@ theorem exists_isTransferImage_of_local_invariant₂ (E : Dat l) (O : Obj E) : �
   have hxa : x = a := hk.trans (h5.trans ea.symm)
   exact hxa ▸ hx
 
-section test
-variable (E : Dat l) (O : Obj E) (h : O.IsClassFieldData)
-example : ∀ i, ∀ S ≤ E.D i, E.D i ⊓ E.p.ker ≤ S → ∀ a, O.pr (E.y i) a = a →
-    (∀ s ∈ S, o (E.p s) • a = a) → ∃ g ∈ S, IsTransferImage E.p (O.ρ i) S g a := h.locS
-end test
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end
@@ -1653,11 +1634,6 @@ theorem mem_closure_of_local_isTransferImage_zero (E : Dat l) (O : Obj E) : ∀ 
   have h5 : π ⟨g, hg⟩ = 1 := by rw [← hyg, powMonoidHom_apply, key2]
   exact Subgroup.mem_subgroupOf.1 ((QuotientGroup.eq_one_iff _).1 h5)
 
-section test
-variable (E : Dat l) (O : Obj E) (h : O.IsClassFieldData)
-example : ∀ i, ∀ S ≤ E.D i, E.D i ⊓ E.p.ker ≤ S → ∀ g ∈ S, IsTransferImage E.p (O.ρ i) S g 0 →
-    g ∈ Subgroup.closure (CommutatorSet₃ S ∪ {n | n ∈ E.D i ∧ E.p n = 1 ∧ O.ρ i n = 0}) := h.locI
-end test
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end

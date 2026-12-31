@@ -57,8 +57,5 @@ theorem eventually_le_dot_shiftCl (x : Nef ξ) (z : Nef ζ) : ∀ ε > 0, ∀ᶠ
   have := mul_le_mul_of_nonneg_left (k _ (finite_shifted f g) (cls_shifted f g ▸ le g _) c.1 c.2) t0
   simp only [map_smul, dot_smul, ← cls_shifted f]; linarith
 
-theorem eventually_dot_shiftCl_le (x : Nef ξ) (z : Nef (c • v.H - ξ)) (e : 0 < ε) : ∀ᶠ g in 𝓝 1, ξ ⬝ v.shiftCl g ξ ≤ ξ ⬝ ξ + ε :=
-  (eventually_le_dot_shiftCl z x ε e).mono fun g h => by simp only [sub_dot, smul_dot, H_dot_shiftCl] at h; linarith
-
 end Surface.Var
 end SteinbergRankThree

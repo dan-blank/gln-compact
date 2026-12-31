@@ -94,10 +94,6 @@ theorem core (q : ℕ) (hq : 1 < q) (mean pa pb d3 : ℂ → ℂ) (C' : ℝ) (PV
 
 def lev (N L i : ℕ) : ℕ := (i + 1) * (2 * L + N)
 
-theorem lev_zero (N L : ℕ) : lev N L 0 = 2 * L + N := by simp [lev]
-
-theorem lev_succ (N L i : ℕ) : lev N L (i + 1) = lev N L i + (2 * L + N) := by simp only [lev]; ring
-
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k}
 
 theorem lam_ne (Q : QL G) {a : LocalCorrespondence.ArtinMapFamily} {εf : LocalCorrespondence.EpsilonFactorFunction} {rr : LocalCorrespondence.Rec} {lam : ℂ}

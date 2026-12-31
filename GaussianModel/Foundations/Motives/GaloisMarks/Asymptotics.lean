@@ -166,6 +166,4 @@ macro_rules | `(tactic| tiny) => `(tactic| with_reducible first
   | (refine Tiny.mul_left ?_ ?_; (· tiny); (· moderate)) | (refine Tiny.mul_right ?_ ?_; (· tiny); (· moderate))
   | (refine Tiny.div ?_ ?_; (· tiny); (· moderate)))
 
-example (h : Tiny f) (k : Moderate g) : Tiny fun j => √(8 * (f j + f j * (g j + 1) ^ 3)) + (j : ℝ) ^ 2 * f j ^ (1 / 4 : ℝ) + f j / 3 := by tiny
-
 end GaussianFoundations.Motives

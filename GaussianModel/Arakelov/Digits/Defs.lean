@@ -123,8 +123,6 @@ namespace Arrow
 
 abbrev free (a : X.G) (V : ℕ+ → Type) [∀ n, Fintype (V n)] [∀ n, DecidableEq (V n)] : Arrow X := ⟨a, a, fun n => (1 : Matrix (V n) (V n) X.A)⟩
 
-abbrev line (a : X.G) : Arrow X := free a fun _ => Unit
-
 abbrev times (f : Arrow X) (L : ℕ+ → Type) [∀ n, Fintype (L n)] [∀ n, DecidableEq (L n)] : Arrow X :=
   ⟨f.a, f.b, fun n => f.mat n ⊗ₖ (1 : Matrix (L n) (L n) X.A)⟩
 

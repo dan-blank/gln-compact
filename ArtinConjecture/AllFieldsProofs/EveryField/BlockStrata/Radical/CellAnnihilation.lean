@@ -1,4 +1,6 @@
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.Main
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.OrbitDecomposition
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.ParabolicFibres
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.StratumEvaluation
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.SemilinearPower
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

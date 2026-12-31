@@ -68,9 +68,6 @@ variable (φ : Fibre I S)
 section
 variable {R M M' : Type} [CommRing R] [Adic R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
 
-def IsQuasiIntegralBounded (Y : ∀ i, (S i).Boxes R M) (Y' : ∀ i, (S i).Boxes R M') (f : I → M →ₗ[R] M') (a : ℝ) : Prop :=
-  ∃ m b, I.IntSize m b ∧ φ.Bdd Y Y' (fun i => m i • f i) (a + b)
-
 def Closed (Y : ∀ i, (S i).Boxes R M) (g : I → M →ₗ[R] M') : Prop :=
   ∃ (P : Type) (_ : AddCommGroup P) (_ : Module R P) (_ : Module.Free R P) (_ : Module.Finite R P)
     (Y' : ∀ i, (S i).Boxes R P) (f : I → M →ₗ[R] P) (a : ℝ), φ.IsLattice Y' ∧ φ.Bdd Y Y' f a ∧

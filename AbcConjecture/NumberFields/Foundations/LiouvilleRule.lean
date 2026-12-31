@@ -74,24 +74,7 @@ structure IsWellFormedTemplate : Prop where
   size : (T.rules.map fun r => WittJets.AutomorphicFormDictionary.wordSize₂ (r.K T.o)).sum ≤ T.k
   rule : ∀ r ∈ T.rules, r.S.All (Letter.IsBoundedAdmissibleLetter T.k) ∧ (r.K T.o).All (fun a => a.IsBoundedAdmissibleLetter T.k ∧ a.IsCutOrAtPointIn T.small) ∧
     ∀ f ∈ r.pl, T.dep f.ϖ = 1 ∧ 0 ≤ f.g
-def RulesAt (p : ℕ) [Fact p.Prime] (N : ℝ) (y : T.V → T.ι → ℤ) (dp : T.V → T.ι → ℝ) : Prop :=
-  ∀ r ∈ T.rules, ((r.pl.map fun f => dp r.z f.ϖ * f.g).sum - r.γ) * dr p T.dep N y r.S (r.K T.o) ≤
-    (r.pl.map fun f => dp r.z f.ϖ * f.g *
-      (dr p T.dep N y r.S f.P + dr p T.dep N y r.S (.atom (.t r.z {f.ϖ} r.θ)))).sum + 1 / T.k
-structure Val (Q : ℕ) (J : ℝ) (y : T.V → T.ι → ℤ) : Prop where
-  zero : y T.o = 0
-  adm : ∀ v l, lp (y v l) ≤ (T.τ l - 1 / T.k) * J
-  small : ∀ v ∈ T.small, ∀ l, Q * lp (y v l) ≤ J
-  wt : ∀ r ∈ T.rules, ∀ l, r.ω l = T.τ l ∨ r.ω l = 0 ∧ y r.z l = 0
-  placeConditions : ∀ r ∈ T.rules, (∀ f ∈ r.pl, 0 < y r.z f.ϖ ∧ J / T.k ≤ lp (y r.z f.ϖ) ∧
-                  2 * lp (y r.z f.ϖ) ≤ (T.τ f.ϖ - 1 / T.k) * J) ∧
-    r.pl.Pairwise fun f f' => IsCoprime (y r.z f.ϖ) (y r.z f'.ϖ)
-def Holds (J₀ Q : ℕ) : Prop :=
-  ∀ J : ℝ, J₀ ≤ J → ∀ y, T.Val Q J y → ∀ M : ℤ, M ≠ 0 → lp M ≤ T.k * J →
-    ∃ (p : ℕ) (_ : Fact p.Prime) (N : ℝ), ¬ (p : ℤ) ∣ M ∧ T.k < p ∧ T.k ≤ N ∧ N ^ 3 ≤ p ∧
-      T.RulesAt p N y fun v l => lp (y v l) / J
 end Template
-def Machine : Prop := ∀ T : Template, T.IsWellFormedTemplate → ∃ J₀ Q : ℕ, T.Holds J₀ Q
 section
 variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] {ι κ φ : Type} (n k : ℕ)
 def null₀ (r : Pt p κ (O K fun _ : ι => n)) : Submodule K (O K fun _ : ι => n) :=

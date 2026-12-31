@@ -126,9 +126,6 @@ theorem sup_sup (h : u.LenLe W X c) (k : u.LenLe Y Z d) : u.LenLe (W ⊔ Y) (X �
   h.add_aux k (fun _ a b => (a.eventually.and b.eventually).exists.imp fun _ h ω => (Hom.map_sup ..).le.trans (sup_le_sup (h.1 ω) (h.2 ω)))
     fun _ _ a b => len_sup_sup _ _ _ _ a b
 
-theorem nonneg (h : u.LenLe Y Z c) (p : ∀ j, 0 < u.unit j) : 0 ≤ c := le_of_forall_pos_le_add fun ε e =>
-  (h ε e).exists.elim fun j h => nonneg_of_mul_nonneg_left ((u.mean.nonneg (fun _ => len_nonneg ..) h.1.bdd).trans h.2) (p j)
-
 end LenLe
 
 namespace Near

@@ -66,64 +66,6 @@ def toAct (W : Mod Λ V) : Act Λ (BigLength.finite V.R).FullSubcategory where
   ρ := { toFun a := ObjectProperty.homMk (ModuleCat.ofHom (W.act a)), map_one' := by rw [map_one]; rfl, map_mul' _ _ := by rw [map_mul]; rfl
          map_zero' := by rw [map_zero]; rfl, map_add' _ _ := by rw [map_add]; rfl }
 
-theorem rank_toAct (a) : rank (Hall.act W.toAct.ρ a) = W.dim (W.im a) := BigLength.rank_eq _
-
-structure Like (X : Mod Λ V') (W : Mod Λ V) : Prop where
-  corank : X.corank = W.corank
-  zero (a : Λ) : W.act a = 0 → X.act a = 0
-
-theorem dim_congr (e : X.corank = W.corank) (a) : X.dim (X.im a) = W.dim (W.im a) := by
-  have l : X.len = W.len := by simpa using congrFun e 0
-  simpa [corank, l] using congrFun e a
-
-theorem exists_top_eq (s : HasSpectators Λ) (t g : Λ) : ∃ z, ∀ {V} (W : Mod Λ V), W.top t g = W.dim (W.im 1) - 2 * W.dim (W.im z) := by
-  obtain ⟨e, mul, sum, comm⟩ := s (Fin 2) ![t, g]
-  have ct (k l) : Commute (e k l) t := (comm k l 0).symm
-  have cg (k l) : Commute (e k l) g := (comm k l 1).symm
-  have key {V} (W : Mod Λ V) : W.top t g = W.dim (W.im 1) - 2 * W.dim (W.im (t * e 0 0 + g * e 0 1)) := by
-    let S := W.im t ⊔ W.im g
-    let N (i : Fin 2) := S.map (W.act (e i i))
-    have act (i j k l x) : W.act (e i j) (W.act (e k l) x) = if j = k then W.act (e i l) x else 0 := by
-      rw [← Module.End.mul_apply, ← map_mul, mul]; split <;> simp
-    have st (i j) : S.map (W.act (e i j)) ≤ S := (Submodule.map_sup ..).trans_le (sup_le_sup (map_im_le (ct i j)) (map_im_le (cg i j)))
-    have le (i j) : W.dim (N i) ≤ W.dim (N j) := (W.dim_mono (K' := (N j).map (W.act (e i j))) (by
-      rintro _ ⟨x, m, rfl⟩; exact ⟨_, ⟨_, st j i ⟨x, m, rfl⟩, rfl⟩, by simp [act]⟩)).trans ((dim_map ..).trans_le (sub_le_self _ (W.dim_nonneg _)))
-    have p : N 0 ⊔ N 1 = S := (sup_le (st ..) (st ..)).antisymm fun x m =>
-      Submodule.mem_sup.2 ⟨_, ⟨x, m, rfl⟩, _, ⟨x, m, rfl⟩, by simpa using congr(W.act $sum x)⟩
-    have q : N 0 ⊓ N 1 = ⊥ := eq_bot_iff.2 (by rintro _ ⟨⟨x, -, rfl⟩, z, -, h⟩; simpa [act] using congrArg (W.act (e 0 0)) h.symm)
-    have r : W.im (t * e 0 0 + g * e 0 1) = N 0 := by
-      refine le_antisymm ?_ ?_
-      · rintro _ ⟨x, rfl⟩
-        exact ⟨_, Submodule.add_mem_sup ⟨x, rfl⟩ ⟨W.act (e 0 1) x, rfl⟩, by simp [act_comm (ct _ _), act_comm (cg _ _), act]⟩
-      · simp only [N, S, Submodule.map_sup, ← W.im_mul]
-        exact sup_le (W.im_le ⟨e 0 0, by simp [add_mul, mul_assoc, mul, (ct _ _).eq]⟩) (W.im_le ⟨e 1 0, by simp [add_mul, mul_assoc, mul, (cg _ _).eq]⟩)
-    have := W.dim_sup (N 0) (N 1)
-    rw [p, q, dim_bot] at this
-    rw [r, im_one, dim_top, top]; linarith [le 0 1, le 1 0]
-  exact ⟨_, key⟩
-
-theorem top_congr (s : HasSpectators Λ) (same : X.corank = W.corank) : X.top = W.top := funext₂ fun t g => by
-  obtain ⟨_, key⟩ := exists_top_eq s t g
-  simp only [key, dim_congr same]
-
-theorem Tiles.congr {U j} {Y : Mod Λ U} (h : W.Tiles j Y) (e : X.top = W.top) : X.Tiles j Y := by
-  induction h with
-  | one k => exact .one (k.trans e.symm)
-  | ext s _ _ a c => exact .ext s a c
-
 end Mod
 
-namespace Band
-variable {I : Type} {𝔹 : Band Λ} {μ : ∀ ⦃V⦄, Mod Λ V → ℝ} {ε C D θ : ℝ} {V : I → Values} {m : ℕ → Λ → ℝ} {l : Filter I} {b : I → ℕ} {B : ∀ i, Mod Λ (V i)}
-  {w : I → ℕ → Λ → ℝ}
-
-theorem IsBoxes.congr (S : 𝔹.IsBoxes m D θ l b B w) (s : HasSpectators Λ) {U : I → Values} {P : ∀ i, Mod Λ (U i)} (h : ∀ i, (P i).Like (B i)) :
-    𝔹.IsBoxes m D θ l b P w := by
-  have top (i) := Mod.top_congr s (h i).corank
-  refine ⟨S.pos, S.nonneg, S.box.mono fun i k => ⟨k.depth.of_zero (h i).zero, ?_, closure_mono ?_ k.tiles, k.generic⟩, S.deep, ?_, S.thick⟩
-  · simpa only [defect, ← Mod.corank_zero, (h i).corank] using k.flat
-  · rintro v ⟨_, _, _, d, t, e⟩; exact ⟨_, _, _, d, t.congr (top i), e⟩
-  · simpa only [top] using S.generic
-
-end Band
 end FormsAsCovers.Bound.Flat

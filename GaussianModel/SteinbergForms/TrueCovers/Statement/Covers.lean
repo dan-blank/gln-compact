@@ -1,4 +1,4 @@
-import GaussianModel.SteinbergForms.TrueCovers.Statement
+import GaussianModel.SteinbergForms.TrueCovers.Statement.Exponents
 import GaussianModel.LanglandsGroup.PrimeLabels.Defs
 import GaussianModel.LanglandsGroup.Models.Defs
 
@@ -10,7 +10,5 @@ def IsIrreducibleCover {F : Type} [Field F] [NumberField F] (α : HeightOneSpect
     Nonempty (Labels N F) ∧ ∀ Λ : Labels N F, ∃ (n : ℕ) (ρ : Λ.group →ₜ* Matrix.unitaryGroup (Fin n) ℂ),
       (∀ᶠ v in cofinite, (∃ u, Λ.IsFrob v u) ∧ ∀ u, Λ.IsFrob v u → (ρ u).1.charpoly.roots = α v) ∧
       ∀ k : ℕ, 0 < k → ∀ M, (∀ g, Commute M (ρ (g ^ k)).1) → ∃ c : ℂ, M = c • 1
-
-def TrueCovers : Prop := ∀ (F : Type) [Field F] [NumberField F] (α : HeightOneSpectrum (𝓞 F) → Multiset ℂ), OnAlgebra α → IsIrreducibleCover α
 
 end SteinbergForms.Statement

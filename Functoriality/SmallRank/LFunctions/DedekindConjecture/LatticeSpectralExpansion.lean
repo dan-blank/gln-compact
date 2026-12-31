@@ -92,30 +92,6 @@ theorem fn_ker (h : IsContinuousCompactSupport₇ a) {x} (m : (fun y => conj (Au
   rw [fn_j hD hΓ, integral_eq_setIntegral_kernel hD h.1.measurable f.2.1.measurable f.2.2.1 (EisensteinContinuation.N.integrable_testFunction_mul_translate h.1 h.2 f.2.1 x)]
   refine ((inner_hilbertEmbedding _ _ _).trans (integral_congr_ae ((jH_ae_eq_restrict (cuspidalL2Space_closed_invariant hD) ⟨_, m⟩).mono fun y hy => ?_))).symm
   simp only [hy, Complex.conj_conj, mul_comm]
-theorem integral_mul_conj_kernel (ha : IsContinuousCompactSupport₇ a) (hb : IsContinuousCompactSupport₇ b) (x) :
-    ∫ g, a g * conj (AutomorphicKernel Γ b x (x * g)) ∂μ = AutomorphicKernel Γ (cv μ a (adj b)) x x := by
-  obtain ⟨F, hF⟩ := exists_finset_vanishing_of_isCompact hΓ hb.2 (isCompact_singleton (x := x⁻¹)) ((isCompact_singleton (x := x)).mul ha.2)
-  have z : ∀ δ ∉ F, ∀ g, a g * conj (b (x⁻¹ * δ * (x * g))) = 0 := fun δ hδ g => by
-    by_cases e : a g = 0
-    · rw [e, zero_mul]
-    · rw [hF _ rfl _ ⟨_, rfl, _, subset_tsupport _ e, rfl⟩ δ hδ, map_zero, mul_zero]
-  have e : ∀ δ : Γ, cv μ a (adj b) (x⁻¹ * (δ⁻¹ : Γ) * x) = ∫ g, a g * conj (b (x⁻¹ * δ * (x * g))) ∂μ := fun δ => by
-    simp [cv, adj, mul_assoc]
-  rw [AutomorphicKernel, ← (Equiv.inv Γ).tsum_eq]
-  simp only [Equiv.inv_apply, e]
-  rw [tsum_eq_sum (s := F) fun δ hδ => by simp only [z δ hδ, integral_zero],
-    ← integral_finsetSum (f := fun (δ : Γ) g => a g * conj (b (x⁻¹ * δ * (x * g)))) _ fun δ _ =>
-    Continuous.integrable_of_hasCompactSupport (by have := ha.1; have := hb.1; fun_prop) ha.2.mul_right]
-  refine integral_congr_ae (.of_forall fun g => ?_)
-  simp only [AutomorphicKernel, Complex.conj_tsum, ← tsum_mul_left]
-  exact tsum_eq_sum fun δ hδ => z δ hδ g
-theorem parseval {ι : Type} (e : HilbertBasis ι ℂ (LC 𝒩 hD).E) (ha : IsContinuousCompactSupport₇ a) (hb : IsContinuousCompactSupport₇ b) {x}
-    (m : (fun y => conj (AutomorphicKernel Γ b x y)) ∈ C2S Γ μ D 𝒩) :
-    HasSum (fun i => fn hD ha (e i) x * conj (fn hD hb (e i) x)) (AutomorphicKernel Γ (cv μ a (adj b)) x x) := by
-  rw [← integral_mul_conj_kernel hΓ ha hb, ← fn_j hD hΓ ha ⟨_, m⟩]
-  have := (ev (cuspidalL2Space_closed_invariant hD) ha.1 ha.2 x).hasSum (e.hasSum_repr (jH (cuspidalL2Space_closed_invariant hD) ⟨_, m⟩))
-  refine (congrArg (HasSum · _) (funext fun i => ?_)).mp this
-  rw [fn_ker hD hΓ hb m, inner_conj_symm, e.repr_apply_apply, map_smul, smul_eq_mul, mul_comm]; rfl
 theorem hs (hf : μ D < ⊤) {ι : Type} {e : ι → (LC 𝒩 hD).E} (he : Orthonormal ℂ e) (ha : IsContinuousCompactSupport₇ a) {C : ℝ}
     (hC : ∀ f ∈ C2 Γ 𝒩 μ D, ∀ g, ‖∫ x, a x * f (g * x) ∂μ‖ ≤ C * (eLpNorm f 2 (μ.restrict D)).toReal) :
     Summable fun i => (eLpNorm (fn hD ha (e i)) 2 (μ.restrict D)).toReal ^ 2 := by
@@ -149,32 +125,4 @@ theorem fn_ne {σ} (ha : IsContinuousCompactSupport₇ a) {v : (LC 𝒩 hD).E} (
     (ContinuousLinearMap.isClosed_ker _) hv
   rintro _ ⟨f, hf, rfl⟩
   exact (fn_j hD hΓ ha f g).trans (congrFun (not_not.1 fun z => n ⟨_, hf, z⟩) g)
-theorem main (hf : μ D < ⊤) (hc : ∀ U ∈ 𝒩, IsClosed (U : Set H)) {P : Type} (σ : P → Submodule ℂ (H → ℂ))
-    (hσ : ∀ p, ClosedInv Γ 𝒩 μ D (σ p)) (h0 : ∀ Z, (LC 𝒩 hD).IrrSub Z → ∃ p, Z = fwd (cuspidalL2Space_closed_invariant hD) (σ p))
-    (h1 : ∀ Z, (LC 𝒩 hD).IsClosedInvariant Z → Z ≠ ⊥ → ∃ Z' ≤ Z, (LC 𝒩 hD).IrrSub Z')
-    (h2 : ∀ Z Z', (LC 𝒩 hD).IrrSub Z → (LC 𝒩 hD).IrrSub Z' → Z ≠ Z' → Z ⟂ Z')
-    (hu : IsContinuousCompactSupport₇ u) (ha : IsContinuousCompactSupport₇ a) (hb : IsContinuousCompactSupport₇ b) (cb : CuspFn 𝒩 b) {C C' : ℝ}
-    (hC : ∀ f ∈ C2 Γ 𝒩 μ D, ∀ g, ‖∫ x, a x * f (g * x) ∂μ‖ ≤ C * (eLpNorm f 2 (μ.restrict D)).toReal)
-    (hC' : ∀ f ∈ C2 Γ 𝒩 μ D, ∀ g, ‖∫ x, b x * f (g * x) ∂μ‖ ≤ C' * (eLpNorm f 2 (μ.restrict D)).toReal) :
-    ∃ (ι : Type) (_ : Countable ι) (p : ι → P) (φ ψ : ι → H → ℂ),
-      (∀ i, φ i ∈ σ (p i) ∧ ψ i ∈ σ (p i) ∧ ∃ f ∈ σ (p i), (fun g => ∫ x, a x * f (g * x) ∂μ) ≠ 0) ∧
-      (Summable fun i => (eLpNorm (φ i) 2 (μ.restrict D)).toReal ^ 2) ∧
-      (Summable fun i => (eLpNorm (ψ i) 2 (μ.restrict D)).toReal ^ 2) ∧
-      ∀ g, HasSum (fun i => (∫ x, u x * φ i (g * x) ∂μ) * conj (∫ x, u x * ψ i (g * x) ∂μ))
-        (AutomorphicKernel Γ (cv μ (cv μ u a) (adj (cv μ u b))) g g) := by
-  have := sep (𝒩 := 𝒩) hD hf
-  obtain ⟨ι, e, he⟩ := basis _ h1 h2
-  have := cnt e.orthonormal
-  choose Z hZ mZ using he
-  choose p hp using fun i => h0 _ (hZ i)
-  have mp : ∀ i, e i ∈ fwd (cuspidalL2Space_closed_invariant hD) (σ (p i)) := fun i => hp i ▸ mZ i
-  have on := e.orthonormal.comp (fun i : {i // fn hD ha (e i) ≠ 0} => i.1) Subtype.val_injective
-  refine ⟨{i // fn hD ha (e i) ≠ 0}, inferInstance, fun i => p i.1, fun i => fn hD ha (e i.1),
-    fun i => fn hD hb (e i.1), fun i => ⟨fn_in hD hΓ (hσ _) ha (mp _), fn_in hD hΓ (hσ _) hb (mp _),
-      fn_ne hD hΓ ha (mp _) i.2⟩, hs hD hΓ hf on ha hC, hs hD hΓ hf on hb hC', fun g => ?_⟩
-  have m := ((adm H Γ μ D 𝒩 hD hf hΓ).1 _ (hu.cv (μ := μ) hb).1 (hu.cv hb).2).2 hc (cuspFn_conv hc hu hb cb) g
-  have := parseval hD hΓ e (hu.cv (μ := μ) ha) (hu.cv (μ := μ) hb) m
-  simp only [← integral_mul_smoothed_eq_conv hD hΓ hu ha, ← integral_mul_smoothed_eq_conv hD hΓ hu hb] at this
-  refine (hasSum_subtype_iff_of_support_subset (s := {i | fn hD ha (e i) ≠ 0}) fun i hi z => hi ?_).2 this
-  simp [z]
 end DedekindConjecture.LatticeSpectralExpansion

@@ -78,40 +78,12 @@ def HasUnit (x : S.Cell → P) (y : P) : Prop := ∃ Z : S.Piece → k.Sub Unit,
 
 end Shape
 
-structure Successive {γ : Profile G} {n : ℕ} (ρ : Point F k) (T : Frame F G P) (X : F.Sub Unit) (R : Set (P × P))
-    (S : Fin n → Shape γ) (x : ∀ i, (S i).Cell → P) : Prop where
-  cluster (i) : IsCluster R (S i).profile (x i)
-  unit {i j} : i < j → ∀ a u, 0 < (S j).profile a u → (S i).HasUnit ρ T X (x i) (u • x j a)
-
-class Remainders : Prop where
-  frame (G : HaarGroup) (c : ℝ) {w ε : ℝ} : 0 < w → 0 < ε → ∀ᶠ γ in thin G,
-    ∀ {F k : Lin} [Tensor F] [Complete F] [IsRich F] [Tensor k] [Complete k] [IsRich k] {P : Type} [MulAction G P] [Points G P] [IsCancelSMul G P]
-      {ρ : Point F k} {C : Curve F G P} {T R} {𝓢 : Set (Shape γ)}, Onto ρ → HasLattices C → C.bound ≤ c → T ∈ C.frames → T.width = w →
-      Separated ρ C.frames R → 𝓢.Finite → ∀ᶠ n : ℕ in atTop, ∀ᶠ t : ℝ in atTop,
-        ∃ T' ∈ C.frames, ∃ X ≤ T'.K 0, T'.width = n * t * w ∧
-          ∀ (S : Fin n → Shape γ) (x), (∀ i, S i ∈ 𝓢) → Successive ρ T (T.K 0) R S x →
-            rk (cut ρ T' X (fun a : Σ i, (S i).Cell => t • (S a.1).profile a.2) fun a => x a.1 a.2) +
-              T'.unit * (t * ∑ i, (S i).mass - ε * T'.width) ≤ rk X
-  mass_le {G : HaarGroup} {F k : Lin} [Tensor F] [Complete F] [IsRich F] [Tensor k] [Complete k] [IsRich k] {P : Type} [MulAction G P] [Points G P]
-    [IsCancelSMul G P] {ρ : Point F k} {C : Curve F G P} {T X R} {γ : Profile G} {S : Shape γ} : Onto ρ → T ∈ C.frames → 0 < T.width → X ≤ T.K 0 →
-      Separated ρ C.frames R → (∀ n, ∃ x, Successive ρ T X R (fun _ : Fin n => S) x) → γ.mass * S.mass ≤ γ.mass * T.width + C.bound * ∫ g, γ g ^ 2
-
 variable (G) in
 def Rigid : Prop := ∃ V ∈ 𝓝 (1 : G), ∀ H : Subgroup G, IsClosed (H : Set G) → V * (H : Set G) = .univ → H = ⊤
-
-def OneGeneric (ρ : Point F k) (C : Curve F G P) : Prop := ∀ (ι : Type) [Finite ι] (ψ : ι → Profile G), ∀ ε > 0, ∃ (N : ℕ) (K : Set G), IsCompact K ∧
-  ∀ T : ι → Frame F G P, (∀ i, T i ∈ C.frames) → ∀ (X : ι → F.Sub Unit) (Y), ∃ a : ℝ, ∀ (x : P) (g : Fin N → G),
-    Pairwise (fun m n => g m * (g n)⁻¹ ∉ K) → ∃ n, |exc (pi fun i => ρ (X i ⊓ (T i).K ((ψ i).about (g n • x)))) Y - a| ≤ ε
 
 def Resolves (ρ : Point F k) (C : Curve F G P) (T : Frame F G P) (ψ : Profile G) : Prop := ∃ δ > 0, ∀ (R) (x x' : P), Separated ρ C.frames R →
   ∀ᶠ g : G × G in cocompact G ×ˢ cocompact G, IsCluster R ![ψ, ψ] ![g.1 • x, g.2 • x'] →
     δ ≤ dist (ρ (T.K (ψ.about (g.1 • x)))) (ρ (T.K (ψ.about (g.2 • x'))))
-
-class GenericPoint : Prop where
-  out {G : HaarGroup} (c : ℝ) : Rigid G → ∃ ψ γ : Profile G, ∃ δ > 0, ∃ w > 0,
-    ∀ {F k : Lin} [Tensor F] [Complete F] [IsRich F] [Tensor k] [Complete k] [IsRich k] {P : Type} [MulAction G P] [Points G P] [IsCancelSMul G P]
-      {ρ : Point F k} {C : Curve F G P} {T}, Good ρ C → C.bound ≤ c → T ∈ C.frames → T.width = w →
-      (∀ᶠ u in cocompact G, ∀ x, Interpolates ρ T δ ![ψ, γ] ![x, u • x]) → OneGeneric ρ C ∧ Resolves ρ C T ψ
 
 structure Faithful (ρ : Point F k) (C : Curve F G P) (T : Frame F G P) : Prop where
   mem : T ∈ C.frames
@@ -171,13 +143,6 @@ structure Reduced.Frobenius {ρ : Point F k} {C : Curve F G P} {𝒰 : Ultrafilt
   τ_pt {x} : IsFar G 𝒰 x → τ (r.pt x) = r.pt fun n => s.τ (x n)
   neighbours {x} : IsFar G 𝒰 x → ∃ j, ∀ i, r.pt (fun n => h.nb (x n) i) = if i = j then τ.symm (r.pt x) else τ (r.pt x)
   eq_zero {n : ℤ} {g : G} {y} : (τ ^ n) y = g • y → n = 0
-
-class EichlerShimura : Prop where
-  out {G : HaarGroup} {F k : Lin} [Tensor F] [Complete F] [IsRich F] [Tensor k] [Complete k] [IsRich k] {P : Type} [MulAction G P] [Points G P]
-    [IsCancelSMul G P] [(𝓝[≠] (1 : G)).NeBot] {ρ : Point F k} {C : Curve F G P} {𝒰 : Ultrafilter ℕ} {p : ℕ} (s : Scaling C p) (h : Hecke C p) {σ' T ψ} :
-      1 < p → Reduced ρ C 𝒰 → Good ρ C → Induces ρ s.σ σ' → StayApart ρ (rational ρ s) → T ∈ rational ρ s → Resolves ρ C T ψ →
-        (∀ x, ∃ e : Equiv.Perm (Fin (p + 1)), ∀ i, h.nb (s.τ x) i = s.τ (h.nb x (e i))) → (∃ x i, h.nb x i = s.τ x) →
-          ∃ r : Reduced ρ C 𝒰, Nonempty (r.Frobenius s h)
 
 end
 end Maass.Reduction

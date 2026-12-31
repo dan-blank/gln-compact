@@ -1,2 +1,0 @@
-import GaussianModel.Foundations.Lines.Correspondences.Isomorphisms
-import GaussianModel.Foundations.Lines.Correspondences.Reversal

@@ -91,11 +91,6 @@ theorem move_nonneg (g : G) : 0 ≤ move g := nrm_nonneg _
 @[simp] theorem move_inv (g : G) : move g⁻¹ = move g := by simp [move_eq, adjugate_fin_two]; ring
 @[simp] theorem move_upper (x : ℝ) : move (upper x) = |x| := by simp [move_eq]
 @[simp] theorem move_lower (x : ℝ) : move (lower x) = |x| := by simp [move_eq]
-theorem move_conj_le (g h : G) : move (g * h * g⁻¹) ≤ size g ^ 2 * move h := by
-  have e : g.1 * g⁻¹.1 = 1 := congrArg Subtype.val (mul_inv_cancel g)
-  rw [move, show (g * h * g⁻¹).1 - 1 = g.1 * (h.1 - 1) * g⁻¹.1 by rw [mul_sub, sub_mul, mul_one, e]; rfl]
-  grw [nrm_mul_le, nrm_mul_le]
-  exacts [by change size g * move h * size g⁻¹ ≤ _; rw [size_inv]; linarith, nrm_nonneg _]
 @[fun_prop] theorem continuous_size : Continuous size := by simp only [funext size_eq]; fun_prop
 @[fun_prop] theorem continuous_move : Continuous move := by simp only [funext move_eq]; fun_prop
 

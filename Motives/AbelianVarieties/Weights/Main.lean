@@ -2,7 +2,7 @@ import Motives.AbelianVarieties.Comparison.MostPrimesBound
 import Motives.AbelianVarieties.Comparison.SquareRootCancellation
 import Motives.AbelianVarieties.Comparison.SumOverPlaces
 import Motives.AbelianVarieties.Weights.Purity.Main
-import Motives.AbelianVarieties.Weights.Representation.Main
+import Motives.AbelianVarieties.Weights.NumberField.Main
 import Motives.AbelianVarieties.Weights.NumberField.SumOverPlaces
 import Motives.AbelianVarieties.Weights.LFunction.Main
 import Motives.AbelianVarieties.Weights.SatoTate.Main

@@ -34,11 +34,6 @@ end
 
 variable (U : SubquotientModule₂ ℚ R Λ) (𝓡 : Graded ℚ R) (L Rel : ℚ → Submodule Λ U.V)
 
-structure IsAxis : Prop where
-  laws : U.Over 𝓡
-  stable : U.Stable 𝓡 L
-  bot : U.bot ≤ L
-
 variable (G) in
 structure Holds (δ : ℝ≥0∞) (a b : ℚ) (s : R) : Prop where
   defect : G ((Rel a ⊓ U.part a).map (U.act a b s)) (Rel b) ≤ δ
@@ -46,15 +41,6 @@ structure Holds (δ : ℝ≥0∞) (a b : ℚ) (s : R) : Prop where
   single : G (Rel b ⊓ U.part b ⊓ L b) (U.bot b) ≤ δ
 
 variable {U 𝓡 L Rel} {a b T : ℚ} {s s' : R}
-
-theorem IsAxis.image (x : IsAxis U 𝓡 L) (m : s ∈ 𝓡.sec (b - a)) (h : Holds G U L Rel δ a b s) :
-    G ((U.top a).map (U.act a b s)) (Rel b ⊓ (U.top a).map (U.act a b s) ⊔ L b) ≤ δ + δ := by
-  refine (G.triangle _ ((Rel a ⊓ U.part a ⊔ L a).map (U.act a b s)) _).trans (add_le_add (le_trans (G.mono_left ?_) ((G.map_le ..).trans h.total)) ?_)
-  · rintro _ ⟨ξ, k, rfl⟩; exact ⟨_, ⟨ξ, k, rfl⟩, x.laws.act_one m ξ⟩
-  rw [Submodule.map_sup]
-  refine (G.sup_sup ..).trans ?_
-  rw [G.eq_zero (Y := L b) (map_le_iff_le_comap.2 (x.stable m)), add_zero]
-  exact le_trans (le_of_inf G le_rfl fun ξ k r => ⟨r, map_mono (inf_le_right.trans x.laws.part_le) k⟩) h.defect
 
 end Fixed
 

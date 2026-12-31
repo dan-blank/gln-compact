@@ -22,11 +22,6 @@ structure Spectator where
   «on» : u.In (On R)
   countable : R.Countable
 
-theorem nonempty_spectator [Complete K] [IsRich K] (c : R.Countable) (n : R.Infinite) : Nonempty (Spectator K R) := by
-  obtain ⟨u, T, w, -, cT, -, o⟩ := (rich_top (Ω := K)).packings.exists_isUniform c
-  obtain ⟨g, -, l⟩ := exists_perm_into countable_empty cT n (by simp) (by simp)
-  exact ⟨u.image (perm g), w.image _, fun V => On.mono (On.image (o V) g) l, c⟩
-
 namespace Spectator
 variable (U : Spectator K R)
 

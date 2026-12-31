@@ -1,4 +1,5 @@
-import GaussianModel.Cohomology.Field.Hardness.GaussianToSigns
+import GaussianModel.MaassForms.HardSubspace.Permutations.SudakovFernique
+import GaussianModel.Ramanujan.Pigeonhole.Width
 import GaussianModel.Cohomology.Field.Hardness.EqualDimensions
 import GaussianModel.Cohomology.Statement
 import GaussianModel.Ramanujan.Field.ScalarExtension

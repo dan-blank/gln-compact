@@ -25,16 +25,7 @@ attribute [instance] Test.finiteα Test.finiteι
 
 def Test.val (t : Test F S P κ) (σ : SitedFieldEmbedding F E) (X : E.Sub κ) : ℝ := rk (copies t.g (X.right t.ι) ⊓ σ t.Y)
 
-def Inside (e : SitedFieldEmbedding K F) (S P : Set Site) (a : ℝ) (G : F.Sub κ) : Prop :=
-  ∃ (M : F.Sub Unit) (X : K.Sub κ), M ≠ ⊥ ∧ On S M ∧ On (S ∪ P) X ∧ Stable P a 0 X ∧
-    ∀ ⦃ι : Type⦄ [Finite ι] ⦃g : ι → Perm Site⦄ ⦃Y⦄, (∀ a, ∀ s ∈ S, g a s = s) → On Sᶜ Y →
-      rk M * rk (copies g G ⊓ Y) ≤ rk (copies g (e X) ⊓ Y ⊓ M.pow _)
-
 def Keeps (S : Set Site) (G : F.Sub κ) (X : E.Sub κ) : Prop :=
   ∀ ⦃f : Mat κ κ⦄ ⦃g : Perm Site⦄, (∀ s ∈ S, g s = s) → G ≤ (perm g G).comap f → X ≤ (perm g X).comap f
-
-def Alike (e : SitedFieldEmbedding K F) (H : Set Site) (δ : ℝ) (X : K.Sub κ) (B : F.Sub κ) : Prop :=
-  ∀ ⦃α : Type⦄ [Finite α] ⦃g : α → Perm Site⦄ ⦃Y : K.Sub (α × κ)⦄, (∀ a, ∀ s ∈ H, g a s = s) → On Hᶜ Y →
-    |rk (copies g B ⊓ e Y) - rk (copies g X ⊓ Y)| ≤ δ * Nat.card α
 
 end SteinbergRankThree.Descent.Matrices

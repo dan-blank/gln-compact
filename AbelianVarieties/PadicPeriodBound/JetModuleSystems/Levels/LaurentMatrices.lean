@@ -63,7 +63,6 @@ def cop (ν : ExponentialSizeIndexSets b) (f : ∀ j, ι.ι j × ν.ι j → κ.
 def lay (a a' : MonomialBoxLevel b V) (f : ℕ → ℕ → ℕ → ℕ → ℕ) (x : S.X (amb ι a)) : S.X (amb ι a') :=
   S.op (ι := (amb ι a).mul (a'.div a).ix) (fun j y x => if y.1 = x.1.1 ∧ ∀ v, (y.2 v : ℕ) = f (a.s j v) ((a'.div a).s j v) (x.1.2 v) (x.2 v) then 1 else 0) (S.cp 1 x)
 def up (a a' : MonomialBoxLevel b V) : S.X (amb ι a) → S.X (amb ι a') := lay S a a' fun s _ e q => e + s * q
-def levelFrobenius (a a' : MonomialBoxLevel b V) : S.X (amb ι a) → S.X (amb ι a') := lay S a a' fun _ p e q => q + p * e
 def wid (a : MonomialBoxLevel b V) (ν : ExponentialSizeIndexSets b) : S.X (amb ι a) → S.X (amb (ι.mul ν) a) := cop S ν (fun _ x => ((x.1.1, x.2), x.1.2)) 1
 def tw {ν : ExponentialSizeIndexSets b} (f : ∀ j, ι.ι j → ν.ι j) (ρ : RenamingFamily ν) : S.X ι → S.X ι := S.gr (fun j x => equivFin _ (f j x)) fun j x => ρ j (f j x)
 def Fx (a : MonomialBoxLevel b V) (𝒜 : ∀ j, Set (Matrix (ι.ι j) (ι.ι j) (LL V (k j)))) (x : S.X (amb ι a)) : Prop :=
@@ -73,10 +72,6 @@ def Fx (a : MonomialBoxLevel b V) (𝒜 : ∀ j, Set (Matrix (ι.ι j) (ι.ι j)
 def IsModularAtLevel (a : MonomialBoxLevel b V) : S.X (amb ι a) → Prop := Fx S a fun _ => {1}
 end
 
-section
-variable {X : Type*} [MetricSpace X] [Hadamard X] [HCone X]
-def prj (Γ : Set (X → X)) (x : X) : X := @epsilon X ⟨0⟩ fun y => (∀ g ∈ Γ, g y = y) ∧ ∀ y', (∀ g ∈ Γ, g y' = y') → dist x y ≤ dist x y'
-end
 def Slow {F : PeriodBoundJetGap.Fld} (σ : ∀ j, F.L j →+* ℂ) (n : ℕ → ℝ) (p : Sight b F → Prop) : Prop := ∃ ρ : ℕ → ℝ, Tendsto ρ b.U atTop ∧
   ∀ S : Sight b F, (∀ j x, S.σ j x = σ j) → Tendsto (fun j => n j / S.et j) b.U (𝓝 0) → (∀ᶠ j in (b.U : Filter ℕ), S.r j ≤ ρ j * n j) → p S
 

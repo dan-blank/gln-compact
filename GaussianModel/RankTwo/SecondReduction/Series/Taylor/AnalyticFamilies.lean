@@ -67,8 +67,6 @@ theorem prod (b : Φ.Analytic S T) : Φ.Analytic S fun u => (R u).prod (T u) :=
   (a.family.prod b.family).analytic fun _ p c => ⟨2, fun ε e => ((a.eventually p c e).and (b.eventually p c e)).mono
     fun _ ⟨⟨r, _, z⟩, t, _, v⟩ => ⟨_, two_mul ε ▸ z.prod v r t p⟩⟩
 
-theorem sup (b : Φ.Analytic S R') : Φ.Analytic S fun u => R u ⊔ R' u := ((a.prod b).map _).congr fun _ => (Lin.Sub.sup_eq_map ..).symm
-
 theorem inf_comap (b : Φ.Analytic S T) (f : Mat ι κ) (l : ∀ u, ball (d u) ≤ T u) (k : Continuous d := by fun_prop) : Φ.Analytic S fun u => R u ⊓ (T u).comap f := by
   refine Family.analytic (by simpa [l] using a.family.inf_comap b.family k f) fun ψ p c => ?_
   obtain ⟨φ, q, c, le, deep⟩ := Φ.exists_deeper p c k

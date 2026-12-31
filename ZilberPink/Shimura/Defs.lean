@@ -83,27 +83,6 @@ structure Base (M : ℕ) {κ : Type} [Fintype κ] (θ : CoordVector D.n ℝ → 
   ext : ∀ c : D.Cusp, ∃ Θ, c.Ext M θ 𝒯 Θ
   low : ∃ 𝒞 : Set D.Cusp, 𝒞.Finite ∧ (∀ y ∈ D.X, ∃ γ ∈ D.lev M, ∃ c ∈ 𝒞, act γ y ∈ c.set) ∧
     ∀ c ∈ 𝒞, ∃ Θ, c.Ext M θ 𝒯 Θ ∧ ∀ p ∈ Metric.closedBall 0 1 ×ˢ (D.co D.y₀ '' c.K), Θ p ≠ 0
-abbrev MarkingRelation := (ℂ ≃+* ℂ) → CoordVector D.n ℝ → CoordVector D.n ℝ → (ℕ → SquareMatrix₁₁ D.n ℤ) → Prop
-structure Canon where
-  r : ℕ → ℕ
-  θ : ∀ M, CoordVector D.n ℝ → Fin (r M) → ℂ
-  𝒯 : ∀ M, Finset (Finset (Fin (r M)))
-  ζ : ℕ → ℂ
-  Mark : D.MarkingRelation
-  base : ∀ M, 0 < M → 3 ∣ M → D.Base M (θ M) (𝒯 M) ∧ IsAlgebraic ℚ (ζ M)
-  wf : ∀ σ y y' u, Mark σ y y' u → y ∈ D.X ∧ y' ∈ D.X ∧ MatrixCongruentMod₂ 3 (u 3) 1 ∧
-    (∀ N N', 0 < N' → N ∣ N' → MatrixCongruentMod₂ N (u N) (u N')) ∧ ∀ N : ℕ, 0 < N → ∀ a,
-      MatrixCongruentMod₂ N (u N * ad D.L ℤ a) (ad D.L ℤ (u N *ᵥ a) * u N) ∧
-        ((∀ x ∈ D.X, ad D.L ℝ x *ᵥ cq (cz a) = 0) → ∀ i, (N : ℤ) ∣ (u N *ᵥ a - a) i)
-  ex : ∀ M σ, 0 < M → 3 ∣ M → σ (ζ M) = ζ M → (∀ y ∈ D.X, ∃ y' u, Mark σ y y' u ∧ MatrixCongruentMod₂ M (u M) 1) ∧
-    ∀ y y' u, Mark σ y y' u → MatrixCongruentMod₂ M (u M) 1 → SiegelZilberPink.F.Conj D.X (θ M) σ y y'
-  one : ∀ y ∈ D.X, ∀ y' u, Mark (RingEquiv.refl ℂ) y y' u ↔
-    ∃ γ ∈ D.lev 3, y' = act γ y ∧ ∀ N, 0 < N → MatrixCongruentMod₂ N (u N) γ.1
-  inv : ∀ σ y y' u, Mark σ y y' u → ∃ u', Mark σ.symm y' y u' ∧ ∀ N, 0 < N → MatrixCongruentMod₂ N (u' N * u N) 1
-  mul : ∀ σ σ' y y' y'' u u', Mark σ y y' u → Mark σ' y' y'' u' → Mark (σ.trans σ') y y'' fun N => u' N * u N
-  lin : ∀ M σ y y' u, 0 < M → 3 ∣ M → Mark σ y y' u → ∃ A : Matrix (Fin (r M)) (Fin (r M)) ℂ, A.det ≠ 0 ∧
-    ∀ x ∈ D.X, (∃ x' v, Mark σ x x' v ∧ MatrixCongruentMod₂ M (v M) (u M)) ∧
-      ∀ x' v, Mark σ x x' v → MatrixCongruentMod₂ M (v M) (u M) → Par (fun i => σ (θ M x i)) (A *ᵥ θ M x')
 end LieLatticeDatum
 
 end ShimuraZilberPink

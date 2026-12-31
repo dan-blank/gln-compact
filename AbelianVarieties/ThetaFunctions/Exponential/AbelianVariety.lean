@@ -74,8 +74,6 @@ noncomputable def AdditivePoints₂.map (A : AbVar F) {i : F →+* R} {i' : F �
   map_zero' := MonObj.comp_one (specHom ψ h)
   map_add' P Q := MonObj.comp_mul (specHom ψ h) P.hom Q.hom
 
-noncomputable def dim (A : AbVar F) : ℕ := ((topologicalKrullDim A.X.left).unbotD 0).toNat
-
 end Points
 
 variable {K : Fld}
@@ -107,18 +105,5 @@ structure Emb (w : FinitePrime₃ K) where
   above : ∀ z : 𝓞 K, z ∈ w.asIdeal ↔ ‖e ((z : K) : Qb)‖ < 1
 
 attribute [instance] Emb.prime
-
-open Classical in
-noncomputable def ev {R : Type} [CommRing R] {Y : Scheme} (P : Spec (.of R) ⟶ Y) (U : Y.Opens)
-    (s : Γ(Y, U)) : R :=
-  if h : ⊤ ≤ P ⁻¹ᵁ U then (Scheme.ΓSpecIso (.of R)).hom (P.appLE U ⊤ h s) else 0
-
-structure IsExp {F : Fld} {X : AbVar F} {σ : F →+* ℂ} {I : Type} [Fintype I] {U : X.X.left.Opens}
-    (t : I → Γ(X.X.left, U)) (u : (I → ℂ) →+ AdditivePoints₂ X σ) : Prop where
-  surj : Function.Surjective u
-  hol : ∀ (V : X.X.left.Opens) (s : Γ(X.X.left, V)), IsOpen {z | ⊤ ≤ (u z).mor ⁻¹ᵁ V} ∧
-    DifferentiableOn ℂ (fun z => ev (u z).mor V s) {z | ⊤ ≤ (u z).mor ⁻¹ᵁ V}
-  mem : ⊤ ≤ (u 0).mor ⁻¹ᵁ U
-  deriv : HasFDerivAt (fun z i => ev (u z).mor U (t i)) (ContinuousLinearMap.id ℂ (I → ℂ)) 0
 
 end AbelianVarietyPoints

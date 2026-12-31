@@ -114,10 +114,6 @@ theorem exists_flowed (x) : ∃ y, twice (R.Φ₀.hom t) (twice (emb R.B₀.Ω X
 
 variable {R} {U : Set (GL (Fin n) 𝔸)} (T : R.Thin U)
 
-example [NeZero d] : IsCell R.ready.B.core (R.cell U) := R.ready.isCell U
-example (H) := R.along.exists_words_seq (S := T.kernel.S) (C := T.kernel.C) (E := R.map.base) (H := H) (R.along.agree R.seed₀ _) (R.along.lowering R.seed₀ _)
-  (R.seed.contactTransfer _ T.same) T.kernel.free
-
 abbrev Thin.flowed : Subquotient₃.ScaledKernel T.kernel t where
   φ := twice (R.ready.Φ.hom t)
   ψ := (UltraPower.map tripleUltrafilter (R.ready.Φ.hom t⁻¹)).toRingHom

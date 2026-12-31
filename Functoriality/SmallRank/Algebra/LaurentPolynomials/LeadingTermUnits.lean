@@ -30,84 +30,8 @@ theorem lc_eq {f : IntLaurentPolynomialRing n} (h : f ≠ 0) : lc f = f.coeff (o
 theorem lc_ne_zero {f : IntLaurentPolynomialRing n} (h : f ≠ 0) : lc f ≠ 0 :=
   (AddMonoidAlgebra.leadingCoeff_ne_zero D_inj).2 h
 
-theorem lc_eq_zero {f : IntLaurentPolynomialRing n} : lc f = 0 ↔ f = 0 := AddMonoidAlgebra.leadingCoeff_eq_zero D_inj
-
 theorem coeff_leadingExp_ne_zero {f : IntLaurentPolynomialRing n} (h : f ≠ 0) : f.coeff (ofLex (ld f)) ≠ 0 := by
   rw [← lc_eq h]; exact lc_ne_zero h
-
-theorem le_leadingExp_of_coeff_ne_zero {f : IntLaurentPolynomialRing n} {w : W n} (h : f.coeff w ≠ 0) : toLex w ≤ ld f := by
-  have hf : f ≠ 0 := by rintro rfl; simp at h
-  have : D w ≤ f.supDegree D := Finset.le_sup (f := D) (Finsupp.mem_support_iff.2 h)
-  rw [supDegree_eq hf] at this
-  exact WithBot.coe_le_coe.1 this
-
-theorem coeff_mul_top {f g : IntLaurentPolynomialRing n} {a b : W n} (ha : ∀ x, f.coeff x ≠ 0 → toLex x ≤ toLex a)
-    (hb : ∀ y, g.coeff y ≠ 0 → toLex y ≤ toLex b) :
-    (f * g).coeff (a + b) = f.coeff a * g.coeff b := by
-  have key : ∀ x y, f.coeff x ≠ 0 → g.coeff y ≠ 0 → x + y = a + b → x = a ∧ y = b := by
-    intro x y hx hy hxy
-    have h1 := ha x hx
-    have h2 := hb y hy
-    have e : toLex x + toLex y = toLex a + toLex b := congrArg toLex hxy
-    have hxa : toLex x = toLex a := by
-      by_contra hne
-      have hlt := lt_of_le_of_ne h1 hne
-      have := add_lt_add_of_lt_of_le hlt h2
-      rw [e] at this
-      exact lt_irrefl _ this
-    have hx' : x = a := hxa
-    subst hx'
-    exact ⟨rfl, add_left_cancel hxy⟩
-  rw [AddMonoidAlgebra.coeff_mul]
-  unfold Finsupp.sum
-  rw [Finset.sum_eq_single a]
-  · dsimp only
-    rw [Finset.sum_eq_single b]
-    · simp
-    · intro y hy hyb
-      by_cases h0 : f.coeff a = 0
-      · simp [h0]
-      rw [if_neg]
-      intro hab
-      exact hyb (key a y h0 (Finsupp.mem_support_iff.1 hy) hab).2
-    · intro hb'
-      simp [Finsupp.notMem_support_iff.1 hb']
-  · intro x hx hxa
-    refine Finset.sum_eq_zero fun y hy => ?_
-    dsimp only
-    rw [if_neg]
-    intro hab
-    exact hxa (key x y (Finsupp.mem_support_iff.1 hx) (Finsupp.mem_support_iff.1 hy) hab).1
-  · intro ha'
-    simp [Finsupp.notMem_support_iff.1 ha']
-
-theorem coeff_mul_leadingExp_add {f g : IntLaurentPolynomialRing n} (_hf : f ≠ 0) (_hg : g ≠ 0) :
-    (f * g).coeff (ofLex (ld f) + ofLex (ld g)) = f.coeff (ofLex (ld f)) * g.coeff (ofLex (ld g)) :=
-  coeff_mul_top (fun x hx => le_leadingExp_of_coeff_ne_zero hx) (fun y hy => le_leadingExp_of_coeff_ne_zero hy)
-
-theorem leadingExp_mul {f g : IntLaurentPolynomialRing n} (hf : f ≠ 0) (hg : g ≠ 0) : ld (f * g) = ld f + ld g := by
-  refine le_antisymm ?_ ?_
-  · have hfg : f * g ≠ 0 := mul_ne_zero hf hg
-    have h := coeff_leadingExp_ne_zero hfg
-    rw [AddMonoidAlgebra.coeff_mul] at h
-    unfold Finsupp.sum at h
-    obtain ⟨x, hx, h⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
-    obtain ⟨y, hy, h⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
-    have hxy : x + y = ofLex (ld (f * g)) := by by_contra hc; simp [hc] at h
-    have : ld (f * g) = toLex x + toLex y := by rw [← toLex_add, hxy]; rfl
-    rw [this]
-    exact add_le_add (le_leadingExp_of_coeff_ne_zero (Finsupp.mem_support_iff.1 hx)) (le_leadingExp_of_coeff_ne_zero (Finsupp.mem_support_iff.1 hy))
-  · have := le_leadingExp_of_coeff_ne_zero (f := f * g) (w := ofLex (ld f) + ofLex (ld g)) (by
-      rw [coeff_mul_leadingExp_add hf hg]; exact mul_ne_zero (coeff_leadingExp_ne_zero hf) (coeff_leadingExp_ne_zero hg))
-    simpa using this
-
-theorem lc_mul (f g : IntLaurentPolynomialRing n) : lc (f * g) = lc f * lc g := by
-  by_cases hf : f = 0
-  · subst hf; simp [lc]
-  by_cases hg : g = 0
-  · subst hg; simp [lc]
-  rw [lc_eq (mul_ne_zero hf hg), leadingExp_mul hf hg, lc_eq hf, lc_eq hg, ← coeff_mul_leadingExp_add hf hg]
-  rfl
 
 @[simp] theorem leadingExponent_monomial (w : W n) : ld (laurentMonomial₃ w) = toLex w := by
   have h := coeff_leadingExp_ne_zero (laurentMonomial_ne_zero w)
@@ -118,18 +42,6 @@ theorem lc_mul (f g : IntLaurentPolynomialRing n) : lc (f * g) = lc f * lc g := 
 
 @[simp] theorem leadingCoeff_laurent_monomial (w : W n) : lc (laurentMonomial₃ w) = 1 := by
   rw [lc_eq (laurentMonomial_ne_zero w), leadingExponent_monomial]; simp
-
-theorem lead_iff (f : IntLaurentPolynomialRing n) (M : W n) : Lead f M ↔ ld f = toLex M ∧ lc f = 1 := by
-  constructor
-  · rintro ⟨h1, h2⟩
-    have hf : f ≠ 0 := by rintro rfl; simp at h1
-    have e : ld f = toLex M := le_antisymm (h2 _ (coeff_leadingExp_ne_zero hf)) (le_leadingExp_of_coeff_ne_zero (by rw [h1]; simp))
-    refine ⟨e, ?_⟩
-    rw [lc_eq hf, e]; exact h1
-  · rintro ⟨h1, h2⟩
-    have hf : f ≠ 0 := by rintro rfl; simp [lc] at h2
-    refine ⟨?_, fun w hw => h1 ▸ le_leadingExp_of_coeff_ne_zero hw⟩
-    rw [lc_eq hf, h1] at h2; exact h2
 
 end SchurFunctorLifts
 end
@@ -255,9 +167,6 @@ def sb (i j : Fin n) : IntLaurentPolynomialRing n →+* IntLaurentPolynomialRing
 
 @[simp] theorem subst_monomial₂ (i j : Fin n) (w : W n) : sb i j (laurentMonomial₃ w) = laurentMonomial₃ (weightSubstHom i j w) := by
   simp [sb, laurentMonomial₃]
-
-theorem monomial_basisWeight_sub_ne_zero {i j : Fin n} (hij : i ≠ j) : laurentMonomial₃ (er i) - laurentMonomial₃ (er j) ≠ 0 :=
-  sub_ne_zero.2 fun h => hij (basisWeight_injective (laurentMonomial_injective h))
 
 end SchurFunctorLifts
 end

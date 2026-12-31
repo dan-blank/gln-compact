@@ -13,13 +13,6 @@ local notation "I" => ℕ × ℕ × ℕ
 variable {P : Type} [Divisors P] {d : ℕ} {X : Model P d} {Y : X.Over} {H : (convex P).Convex} {𝕋 : EvenSiteBaseChange Y} {n : Deg H → ℕ} {R : Matrices Y.all 𝕋.base.C n}
   {a b c h u : Deg H} {r : ℝ} {pos : 0 < r} {σ : I → Y.Fn} {U : P → ℝ}
 
-theorem limitMatrix_mulVec {K α β : Type} [OpField K] [Fintype β] (W : I → Matrix α β K) (v : I → β → K) :
-    limitMatrix₂ W *ᵥ (fun j => lim (v · j)) = fun i => lim fun q => (W q *ᵥ v q) i := funext fun _ => by
-  simp only [limitMatrix₂, mulVec, dotProduct, of_apply, ← map_mul, ← map_sum]; congr 1; ext; simp
-
-def IsRatio (s : 𝕋.base.flat.Fn) (τ : I → Y.Ring) (p : I → List (Y.Ring × 𝕋.base.C)) : Prop := ∃ D Q x, X.Near D Q ∧ 𝕋.IsSlow Q x ∧ mk₃ x = s ∧
-  Shares 𝕋.change.hom.toRingHom fun q => 𝕋.change.hom (Y.fn (τ q)) * x q - 𝕋.value (p q)
-
 namespace Seed
 variable (t : Seed R h pos) {q : I}
 
@@ -47,39 +40,7 @@ def rel (σ : I → Y.Fn) (b : Deg H) : Submodule 𝕋.base.flat.Cᵐᵒᵖ (Fre
       s.dvd fun q => ⟨emb _ _ (regroup⁻¹ • c q), by rw [sub_mul, mul_assoc]; rfl⟩,
       funext fun i => (map_mul lim (x · |>.2 i) (regroup⁻¹ • c ·)).trans (congrArg _ (eq_inv_smul_iff.1 (smul_mk₃ ..).symm))⟩
 
-theorem combine_mem {x p} (m : ∀ u ∈ p, u.1 ∈ Y.all.sec ↑(c - b)) (k : x ∈ t.fresh q b) : (ev (ev (𝕋.value p)) * x.1, combine (R.act b c) p *ᵥ x.2) ∈ t.graph q c := by
-  induction p with
-  | nil => simp [EvenSiteBaseChange.value, combine, Prod.mk_zero_zero]
-  | cons u p ih =>
-    obtain ⟨m, rest⟩ := List.forall_mem_cons.1 m
-    simp only [EvenSiteBaseChange.value, combine, List.map_cons, List.sum_cons, map_add, add_mul, add_mulVec, ← Prod.mk_add_mk]
-    refine add_mem ((Submodule.span_le (p := (t.graph q c).comap ((lmul _ _).prodMap (Mx.lin _)))).2 ?_ k) (ih rest)
-    rintro _ ⟨⟨s, n⟩, ⟨o, comm⟩, rfl⟩
-    refine (congrArg (· ∈ t.graph q c) (Prod.ext ?_ ?_)).mpr ((t.graph q c).smul_mem (op (ev (ev u.2))) (Submodule.subset_span ⟨⟨_, Y.all.mul_mem_sub n (toEven_mem m)⟩, rfl⟩))
-    · have := ((lies_ev (emb _ 𝕋.base.Fn u.2)).apart (𝕋.change.hom.lies_iff.2 (UltraPower.lies_mk late (Lies.apply o))) disjoint_halves).commute.map ev
-      change _ * _ = _ * emb 𝕋.base.C 𝕋.base.Fn (ev (ev u.2))
-      simp only [map_mul, fn_toEven, map_ev]; exact this.right_comm _
-    · exact (EvenSiteBaseChange.op_smul_mulVec _ (comm _)).trans (congrArg _ (act_act R n (toEven_mem m) _))
-
 variable {t}
-
-theorem sub_mem_nulls {s τ p v w w'} (ratio : IsRatio (𝕋 := 𝕋) s τ p) (sec : ∀ᶠ q in tripleUltrafilter, τ q ∈ Y.all.sec ↑(c - b) ∧ ∀ u ∈ p q, u.1 ∈ Y.all.sec ↑(c - a))
-    (k : (v, w) ∈ t.rel σ a) (k' : (s • v, w') ∈ t.rel σ b) :
-    limitMatrix₂ (fun q => R.act b c (Y.toEven (τ q))) *ᵥ w' - limitMatrix₂ (fun q => combine (R.act a c) (p q)) *ᵥ w ∈ t.nulls c := by
-  obtain ⟨D, Q, x, near, slow, rfl, shares⟩ := ratio
-  obtain ⟨⟨U, R, z, u, m, rfl, g, mem, r, rfl⟩, V, R', z', u', m', e, g', mem', r', rfl⟩ := And.intro k k'
-  rw [limitMatrix_mulVec _ (g' · |>.2), limitMatrix_mulVec _ (g · |>.2)]
-  have comm (a b : 𝕋.base.Fn) := (commute_evenEmbedding_oddEmbedding a b).map ev
-  have odd {y} (z : I → 𝕋.base.Fn) (s : Shares (ev.comp (od.comp 𝕋.change.hom.toRingHom)) y) : Shares (ev.comp 𝕋.change.hom.toRingHom) ((ev <| ev <| z ·) * y) :=
-    (s.mul fun _ _ => comm ..).mono fun y => ⟨od y, congrArg ev (map_oddEmbedding 𝕋.change.hom y)⟩
-  refine Submodule.mem_iSup_of_mem ⟨_, sec.mono fun q h => sub_mem (t.combine_mem (p := [(τ q, 1)]) (List.forall_mem_singleton.2 h.1) (mem' q)) (t.combine_mem h.2 (mem q)),
-    (slow.isOldNull near u u' m m' e).congr (fun q => ev (Y.fn (τ q)) * od (σ q)) ?_⟩
-    (Submodule.subset_span (funext fun i => (map_sub lim ..).symm.trans (congrArg lim (funext fun q => by simp [combine]))))
-  refine (((odd (𝕋.value <| p ·) r).sub (odd (𝕋.change.hom <| Y.fn <| τ ·) r')).add ((((shares.map ev).map ev).mono fun y =>
-    ⟨ev y, congrArg ev (map_ev 𝕋.change.hom y)⟩).dvd fun q => dvd_mul_right _ (ev (od (𝕋.change.hom (σ q))) * z q))).dvd fun q => dvd_of_eq ?_
-  have : 𝕋.value [(τ q, 1)] = 𝕋.change.hom (Y.fn (τ q)) := by simp [EvenSiteBaseChange.value]
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Prod.fst_sub, this, map_sub, map_mul, map_ev, map_oddEmbedding, mul_sub, sub_mul, mul_assoc, (comm (x q) _).left_comm]
-  abel
 
 end Seed
 

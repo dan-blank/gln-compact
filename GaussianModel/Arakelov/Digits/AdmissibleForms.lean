@@ -1,4 +1,5 @@
-import GaussianModel.Arakelov.Digits.LongChainBundle
+import GaussianModel.Arakelov.Digits.Syzygy
+import GaussianModel.Arakelov.Digits.ArrowsToSubbundles
 import GaussianModel.Arakelov.MatrixModules.FreeModules
 import GaussianModel.Arakelov.Digits.FormMatrices
 
@@ -108,32 +109,6 @@ theorem Matrices.entries {V W : I → Type} {g} {f : ∀ i, Matrix (V i) (W i) X
 theorem entries_of {V W : τ → Type} {P : (τ → R) → Prop} [SumClosed P] {f f' : ∀ i, Matrix (V i) (W i) R} (h : Digits₂ τ.N f) (e : ∀ᶠ i in τ.𝒰, f i = f' i)
     (imp : ∀ x, (∀ᶠ i in τ.𝒰, ∃ v w, f' i v w = x i) → Admissible x → P x) : Entries P f' :=
   fun x m => imp x m (DigitsOn.admissible h .refl (m.mp (e.mono fun _ e => e ▸ id)))
-
-theorem Frame.fits (a) : Fits (τ := τ) (fun i => F.V (D.val a i)) (card (Fin d)) :=
-  have ⟨C, h⟩ := F.card_le (D.short a)
-  ⟨C * 2 ^ d, .of_forall fun i => (h i).trans (by rw [Fintype.card_fin, mul_assoc, ← mul_pow]; gcongr; linarith [τ.N_pos i])⟩
-
-def Frame.product {Z : Variety k} [Z.Projective] (p : Map (X.prod Y) Z) (C : Degrees τ H Z.G) (left : H →+ G) (right : H →+ G')
-    (eq : ∀ a i, p.deg (C.val a i) = (D.val (left a) i, E.val (right a) i)) : (forms Y E).Expansion (forms Z C) (Fin d) where
-  Γ a i := F.V (D.val (left a) i)
-  place a := (F.fits D _).nonempty.some
-  deg := right
-  mat _ _ _ := (F.push _ _).comp p.ring.toAddMonoidHom
-  entries {a b x} := by
-    rintro ⟨⟨y, h, e⟩, m⟩
-    refine entries_of (f := fun i => F.push _ _ (p.ring (y i))) (digits₂_iff.2 (F.push_digits _ _ ((D.short _).comp _) ((D.short _).comp _) ((h.map p.ring).comp _)))
-      (e.mono fun _ e => by rw [e]; rfl) fun z n h => ⟨h, ?_⟩
-    filter_upwards [m, n] with i m ⟨v, w, n⟩
-    rw [← n, ← map_sub]
-    exact GaussianVarieties.Jets.evalFst_mem _ (g := (_, _)) ((X.prod Y).mul_mem ((X.fst Y).map_mem (F.vec_mem _ v)) (eq .. ▸ p.map_mem m) (Prod.ext rfl (zero_add _)))
-  mul {a b _ _ _} h _ := by
-    filter_upwards [h.2, D.sub (left a) (left b)] with i h e
-    exact (F.push_mul (e ▸ map_sub left b a ▸ eq .. ▸ p.map_mem h) _).trans (congrArg _ (p.ring.map_mul ..).symm)
-
-abbrev Frame.first : (forms Y E).Expansion (forms (X.prod Y) (D.prod E)) (Fin d) := F.product D E (.id _) _ (.fst ..) (.snd ..) fun _ _ => rfl
-
-abbrev Frame.second : (forms Y E).Expansion (forms (Y.prod X) (E.prod D)) (Fin d) :=
-  F.product D E (flip Y X) _ (.snd ..) (.fst ..) fun _ _ => Prod.ext (zero_add _) (add_zero _)
 
 end Digit
 end Arakelov

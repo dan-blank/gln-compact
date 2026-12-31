@@ -52,11 +52,6 @@ theorem lat_le_or (h : lat N ⊓ lat N' ≤ sub E ⊔ (sub E' ⊔ ball t)) : lat
 theorem lat_cancel (l : ¬red N ≤ red E) (h : lat N ⊓ lat N' ≤ sub E ⊔ (sub E' ⊔ ball t)) : lat N' ≤ sub E' ⊔ ball t := by
   simpa using lat_le_of_inf_le (s := 0) n e n' e' h fun k => l (by simpa using (lead_mono le_rfl le_sup_left).trans k)
 
-theorem lat_inf_le (h : lat N ≤ sub E ⊔ ball s) (k : lat N' ≤ sub E' ⊔ ball t) : lat N ⊓ lat N' ≤ sub E ⊔ (sub E' ⊔ ball (s + t)) := by
-  rw [← lat_inf, ← lat_mul_lat]
-  refine (mul_le_mul_of_apart h k).trans ?_
-  rw [sup_mul_eq]; exact sup_le_sup (by simp) (by simp)
-
 end
 
 theorem len_cancel (n : On R N) (e : On R E) (a : Lies Rᶜ A) (b : Lies Rᶜ B) (l : E ≤ N) (w : A ≲ B) (f : span B = ⊤) :

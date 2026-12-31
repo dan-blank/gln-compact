@@ -9,10 +9,6 @@ open CategoryTheory Limits Filter Free
 
 abbrev Ranks (P : Type*) [Category P] := ∀ ⦃V W : P⦄, (V ⟶ W) → ℝ
 
-structure IsRank {P : Type*} [Category P] [Preadditive P] [HasFiniteBiproducts P] (ρ : Ranks P) : Prop where
-  comp {U V W Z : P} (a : U ⟶ V) (f : V ⟶ W) (b : W ⟶ Z) : ρ (a ≫ f ≫ b) ≤ ρ f
-  sum {ι : Type} [Fintype ι] {V W : ι → P} (f : ∀ i, V i ⟶ W i) : ρ (biproduct.map f) = ∑ i, ρ (f i)
-
 variable {G B σ : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike σ B] [AddSubgroupClass σ B] {𝒜 : G → σ} [GradedRing 𝒜]
 
 variable (𝒜) in
@@ -55,11 +51,5 @@ structure Graphs (h : G) (p : Pencil 𝒜) (S : Set G) (𝓓 : Set B) (E m R : �
     (twisted ρ (t • h) (𝟙 (cells 𝒜 Unit b)) + η)
   graph₀ : ∀ b ∈ S, ∀ t ∈ Set.Icc 1 E, Spans (twisted ρ (t • h)) e (b - m • p.deg)
     {c | ∃ a ∈ S, ∃ d ∈ 𝓓, d ∈ 𝒜 (b - a) ∧ ∃ i, ∀ s, c s = d * g a i s} (twisted ρ (t • h) (𝟙 (cells 𝒜 Unit b)) + η)
-
-def NearGraph {P : Type*} [Category P] (ρ : Ranks P) {N V Q : P} (v : N ⟶ V) (π : V ⟶ Q) (ε : ℝ) : Prop :=
-  ρ (𝟙 Q) ≤ ρ (v ≫ π) + ε ∧ ρ v ≤ ρ (𝟙 Q) + ε
-
-def Rounds (h : G) (ν : Ranks (FreeIn 𝒜 Pos)) (E C : ℕ) : Prop := ∀ ⦃N V Q : FreeIn 𝒜 Pos⦄ (v : N ⟶ V) (π : V ⟶ Q), ∀ ε > 0,
-  (∀ t ∈ Set.Icc 1 E, NearGraph (twisted ρ (t • h)) v.hom π.hom ε) → NearGraph ν v π (C * ε)
 
 end FormsAsCovers.Sheaf

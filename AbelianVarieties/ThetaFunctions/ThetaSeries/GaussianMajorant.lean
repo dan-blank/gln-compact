@@ -82,14 +82,6 @@ theorem sym_add_right₂ (a b c : V n) : sym a (b + c) = sym a b + sym a c := by
   simp only [sym, Prod.fst_add, Prod.snd_add, dotProduct_add]; ring
 
 omit [DecidableEq n] in
-theorem sym_smul_left₂ (c : ℝ) (a b : V n) : sym (c • a) b = c * sym a b := by
-  simp only [sym, Prod.smul_fst, Prod.smul_snd, smul_dotProduct, smul_eq_mul]; ring
-
-omit [DecidableEq n] in
-theorem sym_smul_right₂ (c : ℝ) (a b : V n) : sym a (c • b) = c * sym a b := by
-  simp only [sym, Prod.smul_fst, Prod.smul_snd, dotProduct_smul, smul_eq_mul]; ring
-
-omit [DecidableEq n] in
 theorem sym_lat_lat (l l' : (n → ℤ) × (n → ℤ)) :
     sym (lat l) (lat l') = ((l.1 ⬝ᵥ l'.2 - l.2 ⬝ᵥ l'.1 : ℤ) : ℝ) := by
   simp [sym, lat, dotProduct]

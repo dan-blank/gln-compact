@@ -16,16 +16,6 @@ variable {R R₂ : Type} [Sections R] [Ring R₂] {k : ℕ} {P : Stencil R k} {y
 
 theorem mem_of_image {𝓡 : Graded ℚ R} {F : ℚ → ℚ × ℚ} {φ : R → R₂} (h : (fun p => (F p.1, φ p.2)) '' 𝓡.all ⊆ 𝓢.all) {t s} (m : s ∈ 𝓡.sec t) : φ s ∈ 𝓢.sec (F t) := h ⟨(t, s), m, rfl⟩
 
-theorem row_eq {π 𝓡₀ 𝓡'} {Φ : ℚ × ℚ → ℚ × ℚ → R₂ → R} (f : P.Fits π 𝓡₀ 𝓡') (h : IsRep 𝓢 Φ) (a : ∀ r i, y (od (P.q r i)) ∈ 𝓢.sec (P.deg r, 0))
-    (b : ∀ r i, x (od (ev (P.c r i))) ∈ 𝓢.sec (0, P.deg' r)) (agree : ∀ a b T, ∀ s ∈ 𝓡'.sec (b - a), Φ (a, T) (b, T) (y s) = π a b s) (one : ∀ D, ∃ e, Φ D D 1 = od e)
-    (shift : ∀ t T T', Φ (t, T) (t, T) 1 = Φ (t, T') (t, T') 1) (other : ∀ t T T' s, x s ∈ 𝓢.sec ((t, T') - (t, T)) → Φ (t, T) (t, T') (x s) = ev s * Φ (t, T) (t, T) 1) (t T r) :
-    Φ ((t, T) - (P.deg r, P.deg' r)) (t, T) (P.eqn y x r) = P.row π t r := by
-  replace a (i) : y (od (P.q r i)) ∈ 𝓢.sec ((t, T) - (t - P.deg r, T)) := by simpa using a r i
-  replace b (i) : x (od (ev (P.c r i))) ∈ 𝓢.sec ((t - P.deg r, T) - (t - P.deg r, T - P.deg' r)) := by simpa using b r i
-  refine (h.map_sum _ fun i => Graded.mul_mem' (a i) (b i)).trans (Finset.sum_congr rfl fun i _ => (h.mul (a i) (b i)).trans ?_)
-  obtain ⟨e, one⟩ := one (t - P.deg r, T)
-  rw [other _ _ _ _ (b i), shift _ _ T, one, (Variety.commute_evenEmbedding_oddEmbedding ..).eq, ← one, ← mul_assoc, h.mul_one (a i), agree _ _ _ _ (f.mem t r i)]; rfl
-
 end
 
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] {𝓖 : Setting L n} {𝔾 : Subgroup (GL (Fin n) 𝔸)} {V : Submodule ℚ (Grand.Test (Fin n) ℝ)}

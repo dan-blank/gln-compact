@@ -42,9 +42,6 @@ instance instCountableSubtypeAdeleRingRingOfIntegersMemAddSubgroupPrincipalSubgr
 theorem lintegral_unfold (f : Adele F → ℝ≥0∞) : ∑' a : F, ∫⁻ x in domain F, f (algebraMap F _ a + x) = ∫⁻ x, f x := by
   rw [(fundamental_domain F).lintegral_eq_tsum'', ← (principal F).tsum_eq]; rfl
 
-theorem integral_unfold {f : Adele F → E} (i : Integrable f) : ∑' a : F, ∫ x in domain F, f (algebraMap F _ a + x) = ∫ x, f x := by
-  rw [(fundamental_domain F).integral_eq_tsum'' f i, ← (principal F).tsum_eq]; rfl
-
 theorem affine {a : F} (n : a ≠ 0) (z : Adele F) : MeasurePreserving (algebraMap F _ a * · + z) ∧ MeasurableEmbedding (algebraMap F _ a * · + z) ∧
     IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 F) F) ((algebraMap F _ a * · + z) ⁻¹' domain F) := by
   have e := embedding_idele_mul (diag (.mk0 a n))

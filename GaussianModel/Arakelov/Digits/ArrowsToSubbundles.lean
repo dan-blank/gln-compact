@@ -25,7 +25,6 @@ theorem Splits.embed (s : Splits n 𝒜 f) (t : Splits n 𝒜 g) (inj : ∀ i, �
 
 variable {U V W : Type} [Fintype U] [Fintype V] (f : Matrix U V X.A) (g : Matrix V W X.A)
 
-theorem Atlas.ker_mul : 𝒜.ker (f * g) = 𝒜.comap f (𝒜.ker g) := by ext; simp only [Submodule.mem_comap, lin_mul]
 theorem Atlas.range_mul : 𝒜.range (f * g) = fun α => (𝒜.range f α).map (𝒜.lin α g) := by ext; simp [Matrix.map_mul]
 end
 
@@ -62,11 +61,6 @@ structure Presentation (O : I → S.Obj) where
 
 variable {K : ∀ i, S.𝒜.Sub (V i)} {t : I → X.G} {O : I → S.Obj}
 
-theorem eventually_presentation (h : IsBundle n K) (s : ShortDeg (n ·) t) :
-    ∀ᶠ m : ℕ in atTop, ∃ P : Presentation n (S.𝒜.ι × V ·) (S.𝒜.ι × V ·) fun i => (⟨K i, t i⟩ : S.Obj), P.b = m • S.x.deg :=
-  have ⟨c, f, mf, sf, range⟩ := (h.eventually_range s).exists
-  ((IsBundle.bot (V := V)).eventually_ker s.neg).mono fun m ⟨g, mg, sg, ker⟩ => ⟨⟨-(c • S.x.deg), m • S.x.deg, f, g, mf.cast, mg.cast, sf, sg, range, ker⟩, rfl⟩
-
 namespace Presentation
 variable {U' W' : I → Type} [∀ i, Fintype (U' i)] [∀ i, Fintype (W' i)] [CardHasFewDigits (n ·) U'] [CardHasFewDigits (n ·) W'] (P : Presentation n U W O) (Q : Presentation n U' W' O)
 
@@ -79,11 +73,6 @@ def comp (φ : J → I) : Presentation (n <| φ ·) (U <| φ ·) (W <| φ ·) (O
   ⟨P.a, P.b, (P.f <| φ ·), (P.g <| φ ·), ⟨P.mf.1.comp φ, fun _ => P.mf.2 _⟩, ⟨P.mg.1.comp φ, fun _ => P.mg.2 _⟩, fun α => have ⟨_, t, e⟩ := P.sf α; ⟨_, t.family φ, fun _ => e _⟩,
     fun α => have ⟨_, t, e⟩ := P.sg α; ⟨_, t.family φ, fun _ => e _⟩, fun _ => P.range _, fun _ => P.ker _⟩
 
-theorem unique {n' O'} (Q : Presentation n' U' W' O') (hn : n = n') (hO : O = O') : ∀ᶠ w in S.windows, ∀ r p, Path w.l n p →
-    Small w.l r (U <| p ·) ∧ Small w.l r (W <| p ·) → Small w.l r (U' <| p ·) ∧ Small w.l r (W' <| p ·) → P.value w r p = Q.value w r p := by
-  subst hn hO
-  filter_upwards [(P.split P).ker (P.split Q) (by simp only [Atlas.ker_mul, P.ker, Q.ker, implies_true]),
-    (P.split Q).range (Q.split Q) fun i => by rw [Atlas.range_mul, Atlas.range_mul, P.range, Q.range]] with w x y r p path ⟨_, _⟩ ⟨_, _⟩ using (x r p path).trans (y r p path)
 end Presentation
 
 omit [∀ i, Fintype (V i)] [∀ i, Fintype (W i)] in
@@ -120,20 +109,6 @@ abbrev Joint.count (w : S.Joint) : S.Count := ⟨w.l, w.is.dvd, w.val, w.germ⟩
 
 variable (S) in
 def joint : Filter S.Joint := S.windows.comap (·.1) ⊓ ⨅ F : S.Family, 𝓟 {w | ∀ r p, F.Valid w.l r p → w.val r (F.O <| p ·) = F.P.value w.1 r p}
-
-theorem Family.unique (F G : S.Family) : ∀ᶠ w in S.windows, ∀ r p q, F.Valid w.l r p → G.Valid w.l r q → (∀ᶠ m in w.l, F.O (p m) = G.O (q m)) → F.P.value w r p = G.P.value w r q := by
-  let J := {i : F.I × G.I // F.n i.1 = G.n i.2 ∧ F.O i.1 = G.O i.2}
-  have hn : (fun i : J => F.n i.1.1) = fun i => G.n i.1.2 := funext (·.2.1)
-  have := F.hasFewDigits_U.comp fun i : J => i.1.1; have := F.hasFewDigits_W.comp fun i : J => i.1.1
-  have move {V : G.I → Type} [∀ i, Fintype (V i)] (h : CardHasFewDigits (G.n ·) V) : CardHasFewDigits (fun i : J => F.n i.1.1) (V ·.1.2) := by simpa only [congrFun hn] using h.comp fun i : J => i.1.2
-  have := move G.hasFewDigits_U; have := move G.hasFewDigits_W
-  refine ((F.P.comp fun i : J => i.1.1).unique (G.P.comp (·.1.2)) hn (funext (·.2.2))).mono fun w h r p q x y e => ?_
-  obtain ⟨s, eq⟩ := Eventually.choice (l := w.l.1) (r := fun m (i : J) => i.1.1 = p m ∧ i.1.2 = q m)
-    (by filter_upwards [x.1, y.1, e] with m a b e using ⟨⟨(p m, q m), a.trans b.symm, e⟩, rfl, rfl⟩)
-  obtain ⟨a, b⟩ := eventually_and.1 eq
-  have small {I : Type} (V : I → Type) [∀ i, Fintype (V i)] {p q : ℕ+ → I} (e : p =ᶠ[w.l] q) (h : Small w.l r (V <| q ·)) : Small w.l r (V <| p ·) :=
-    ⟨h.1.imp fun _ h => h.mp (e.mono fun _ e => e ▸ id)⟩
-  exact (w.congr _ a).symm.trans ((h r s (x.1.mp (a.mono fun _ e => e ▸ id)) (x.2.imp (small _ a) (small _ a)) (y.2.imp (small _ b) (small _ b))).trans (w.congr (fun i => G.P.f i * G.P.g i) b))
 
 theorem to_joint {P : S.Window → Prop} (h : ∀ᶠ w in S.windows, P w) : ∀ᶠ w in S.joint, P w.1 := (h.comap _).filter_mono inf_le_left
 
@@ -174,66 +149,6 @@ theorem Presentation.add (P : Presentation n U W fun i => (⟨K i, t i⟩ : S.Ob
     exact ⟨fun ⟨_, ⟨⟨u, e⟩, z⟩, h⟩ => ⟨u, e ▸ ⟨z, h⟩⟩, fun ⟨u, z, h⟩ => ⟨_, ⟨⟨u, rfl⟩, z⟩, h⟩⟩)] with w x y z z' r p path _ _ _ _
   refine .trans (b := w.1.at P.a P.b r p fun i => (R.f i * R.g i).toCols₁) ?_ rfl
   linear_combination y r p path - x r p path + z r p path - z' r p path
-
-theorem Split.kronecker [∀ i, DecidableEq (Z i)] {f : ∀ i, Matrix (V i) (W i) X.A} (m : Maps X n t f) (s : Splits n S.𝒜.1 f) :
-    letI g := fun i => f i ⊗ₖ (1 : Matrix (Z i) (Z i) X.A)
-    Maps X n t g ∧ Splits n S.𝒜.1 g ∧ ∀ i, S.𝒜.range (g i) = copies (S.𝒜.range (f i)) (Z i) ∧ S.𝒜.ker (g i) = copies (S.𝒜.ker (f i)) (Z i) := by
-  have eq (i α v) : S.𝒜.lin α (f i ⊗ₖ (1 : Matrix (Z i) (Z i) X.A)) v = fun q => S.𝒜.lin α (f i) (v ⟨·, q.2⟩) q.1 := by
-    ext; simp [vecMul, dotProduct, Fintype.sum_prod_type, Matrix.one_apply, apply_ite (S.π α)]
-  refine ⟨⟨m.1.kronecker .one, fun i _ _ => X.mul_mem (m.2 i _ _) ((Maps.one (n := n)).2 i _ _)⟩, fun α => ?_, fun i => ⟨?_, ?_⟩⟩
-  · obtain ⟨s, t, e⟩ := s α
-    exact ⟨fun i => .funLeft _ _ Prod.swap ∘ₗ each (Z i) (s i) ∘ₗ .funLeft _ _ Prod.swap, (Tidy.index fun _ => Prod.swap).comp ((t.each Z).comp (.index fun _ => Prod.swap)),
-      fun i v => by simp only [eq]; exact funext fun q => congrFun (e i (v ⟨·, q.2⟩)) q.1⟩
-  · ext α v; simp only [mem_copies, LinearMap.mem_range, eq, Classical.skolem]
-    exact ⟨fun ⟨y, e⟩ => ⟨fun z p => y (p, z), fun _ => e ▸ rfl⟩, fun ⟨y, e⟩ => ⟨fun q => y q.2 q.1, funext fun q => congrFun (e q.2) q.1⟩⟩
-  · ext α v; simp only [mem_copies, Submodule.mem_comap, eq]
-    exact ⟨fun h z => funext fun w => congrFun h (w, z), fun h => funext fun q => congrFun (h q.2) q.1⟩
-
-theorem tendsto_joint : Tendsto Joint.count S.joint (S.counts b) := le_generate_iff.2 fun _ h => mem_map.2 <| by
-  cases h with
-  | @add _ n _ _ _ _ _ _ K N L a c f o m hK hN hL ha hc =>
-    obtain ⟨j, ⟨P, eP⟩, ⟨Q, eQ⟩, g, mg, sg, ker⟩ := ((eventually_presentation hK ha.1).and ((eventually_presentation hL hc.1).and (hN.eventually_ker hc.1.neg))).exists
-    have same {i α u v} : u - v ∈ N i α ↔ S.𝒜.lin α (g i) u = S.𝒜.lin α (g i) v := ker i ▸ LinearMap.sub_mem_ker_iff
-    choose s ts es using sg
-    have into {i α v} (m : v ∈ L i α) := ((L i α).sub_mem_iff_left m).1 (o.le i α (same.2 (es α i v)))
-    have one := P.sf.mul (g := fun i => f i * g i) fun α => have ⟨r, t, e⟩ := o.out α; ⟨fun i => r i ∘ₗ s α i, t.comp (ts α), fun i v h => by
-      rw [P.range] at h ⊢
-      simp only [Atlas.lin_mul]
-      exact (e i _ (into (o.mem i α h))).imp_right fun h => (same.1 h).trans (es ..)⟩
-    have two := Q.sf.mul fun α => ⟨_, ts α, fun i v h => ⟨Q.range i ▸ into (Q.range i ▸ h :), es α i v⟩⟩
-    have mP : Maps X n (fun i => (n i : ℕ) • P.b - a i) fun i => f i * g i := eP ▸ m.mul mg
-    have mQ : Maps X n (fun i => (n i : ℕ) • Q.b - c i) g := eQ ▸ mg.cast
-    have x := P.add ha.1 mP one; have y := Q.add hc.1 mQ two
-    simp only [Atlas.ker_mul, ker, inf_eq_right.2 (o.le _)] at x y
-    filter_upwards [x (o.bundle m hK hN), y hN, to_joint (Split.range (a := P.a) (b := Q.a) (c := Q.b) ⟨eP.trans eQ.symm ▸ P.mf.mul mP, one⟩ ⟨Q.mf.mul mQ, two⟩ fun i => by
-      ext α v
-      rw [Atlas.range_mul, Atlas.range_mul, P.range, Q.range]
-      simp only [Submodule.mem_map, Atlas.lin_mul]
-      exact ⟨fun ⟨_, h, e⟩ => ⟨_, o.mem i α h, e⟩, fun ⟨y, h, e⟩ => have ⟨_, _, p⟩ := o.out α; ⟨_, (p i y h).1, (same.1 (p i y h).2).trans e⟩⟩)] with w x y z r p path _ _
-    exact (x r p path).trans (.trans (by rw [eP, eQ]) ((z r p path).trans (y r p path).symm))
-  | @bot _ n V _ _ _ ha =>
-    classical
-    obtain ⟨-, P, -⟩ := (eventually_presentation (S := S) (V := V) .bot ha.1).exists
-    filter_upwards [P.agrees, to_joint ((P.split P).exact .one fun i => by rw [Atlas.range_mul, P.range]; ext; simp)] with w x y r p path _
-    exact (x r p path).trans (add_eq_right.1 (y r p path))
-  | @times _ n V W _ _ _ _ K a hK ha =>
-    classical
-    obtain ⟨-, P, -⟩ := (eventually_presentation hK ha.1).exists
-    obtain ⟨mf, sf, ef⟩ := Split.kronecker (Z := W) P.mf P.sf; obtain ⟨mg, sg, eg⟩ := Split.kronecker (Z := W) P.mg P.sg
-    let Q : Presentation n _ _ fun i => (⟨copies (K i) (W i), a i⟩ : S.Obj) := ⟨P.a, P.b, _, _, mf, mg, sf, sg, fun i => (ef i).1.trans (by rw [P.range]),
-      fun i => (eg i).2.trans (P.ker i ▸ eq_bot_iff.2 fun _ _ m => funext fun p => congrFun (mem_copies.1 m p.2) p.1)⟩
-    have s := Q.split Q; have agrees := Q.agrees
-    simp only [Presentation.value, Q, ← mul_kronecker_mul, mul_one] at s agrees
-    filter_upwards [P.agrees, agrees, to_joint ((P.split P).times s)] with w x y z r s p t path _ lim
-    have := Small.prod (l := w.l) (r := r) (V := fun m => S.𝒜.ι × V (p m)) inferInstance (.of_tendsto lim)
-    exact (y _ p path).trans ((z r s p t path lim).trans (congrArg _ (x r p path).symm))
-  | @bounded _ _ V _ _ _ _ hK ha =>
-    obtain ⟨-, P, -⟩ := (eventually_presentation hK ha.1).exists
-    filter_upwards [P.agrees, to_joint (P.split P).bounded] with w x ⟨C, y⟩
-    refine ⟨C * (2 * card S.𝒜.ι), fun r p t path le => ?_⟩
-    have : Small w.l r (V <| p ·) := ⟨⌈t⌉₊, le.mono fun m l => mod_cast l.trans (mul_le_mul_of_nonneg_right (Nat.le_ceil _) (by positivity))⟩
-    rw [mul_assoc]
-    exact (congrArg _ (x r p path)).trans_le (y r p _ path (le.mono fun m l => by simp; nlinarith [(card S.𝒜.ι).cast_nonneg (α := ℝ)]))
 
 theorem Split.count {V W : ℕ+ → Type} [∀ n, Fintype (V n)] [∀ n, Fintype (W n)] [CardHasFewDigits (fun n : ℕ+ => n) V] [CardHasFewDigits (fun n : ℕ+ => n) W] {f : ∀ n, Matrix (V n) (W n) X.A} {r}
     (h : S.Split (fun n => n) a b f) (hV : ∃ C, ∀ n : ℕ+, card (V n) ≤ C * n ^ r) (hW : ∃ C, ∀ n : ℕ+, card (W n) ≤ C * n ^ r) :

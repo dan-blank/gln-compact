@@ -12,13 +12,6 @@ variable {Z : Flow} {W : Weil Z} {z : Z} {F : Type} [Field F] [NumberField F]
 
 namespace Special
 
-theorem tendsto_of_rel {A : Artin Z F} {ι : Type} {l : Filter ι} {w : ι → Z} {a : ι → Ideles.Class F} {c} (h : ∀ᶠ i in l, (w i, a i) ∈ A.rel)
-    (r : (z, c) ∈ A.rel) (t : Tendsto w l (𝓝 z)) : Tendsto a l (𝓝 c) := tendsto_iff_ultrafilter .. |>.2 fun 𝒰 l => by
-  obtain ⟨c, -, k : Tendsto a 𝒰 _⟩ := (Ideles.Facts.isCompact_preimage_pos (isCompact_closedBall (Z.pos z) 1)).ultrafilter_le_nhds' (𝒰.map a) <| l <| by
-    filter_upwards [h, (Z.continuous_pos.tendsto _).comp t (Metric.closedBall_mem_nhds _ one_pos)] with y h m
-    simpa [← A.pos_eq h] using m
-  rwa [A.unique (A.closed.mem_of_tendsto ((t.mono_left l).prodMk_nhds k) (l h)) r] at k
-
 theorem exists_idele {A : Artin Z F} : z ∈ A.group ↔ ∃ t : Idele F, (z, (t : Ideles.Class F)) ∈ A.rel :=
   A.mem_group.trans QuotientGroup.mk_surjective.exists
 
@@ -30,18 +23,6 @@ end Special
 variable [Datum] {h : Addrˣ}
 
 namespace Weil
-
-theorem isClosed_pairs : IsClosed (W.pairs : Set (Z × Addrˣ)) := IsSeqClosed.isClosed fun f φ m l => by
-  choose t r e using fun n => W.mem_pairs.1 (m n)
-  obtain ⟨c, k⟩ := (Artin.mem_group _).1 <| (Subgroup.isClosed_of_isOpen _ (W.artin embE).isOpen_group).mem_of_tendsto l.fst_nhds <|
-    .of_forall fun n => exists_idele.2 ⟨_, r n⟩
-  have i : Continuous (Away.idele (v := lam)) := .units_map _ (Away.continuous_adele.add continuous_const)
-  have i : Continuous fun h => (Away.idele (unitReducedNorm₂ h) : Ideles.Class E) := QuotientGroup.continuous_mk.comp (i.comp continuous_unitNrd)
-  obtain ⟨u, e⟩ := (isClosedEmbedding_atFin lam).isClosed_range.mem_of_tendsto
-    (((i.tendsto _).comp l.snd_nhds).inv.mul (tendsto_of_rel (.of_forall r) k l.fst_nhds)) <|
-    .of_forall fun n => ⟨_, eq_inv_mul_of_mul_eq (congrArg QuotientGroup.mk (awayIdele_mul (u := unitReducedNorm₂ (f n).2) (e n)))⟩
-  exact W.mem_pairs.2 ⟨Away.idele (unitReducedNorm₂ φ.2) * atFin lam u, by rwa [QuotientGroup.mk_mul, mul_eq_of_eq_inv_mul e],
-    by rw [Units.val_mul, map_mul, proj_atFin]; simp⟩
 
 @[simp] theorem one_mem_pairs : (1, h) ∈ W.pairs ↔ h ∈ Gt := by
   rw [mem_pairs]
@@ -60,13 +41,6 @@ theorem exists_pair (h) : ∃ z, (z, h) ∈ W.pairs ∧ Z.exp z * modulus h = 1 
   refine ⟨z, W.mem_pairs.2 ⟨_, r, by simp⟩, ?_⟩
   rw [Flow.exp, Artin.pos_eq _ r, Ideles.pos_mk, Real.exp_neg, Real.exp_log (Ideles.inorm_pos _)]
   exact inv_mul_cancel₀ (modulus_pos h).ne'
-
-theorem eventually_pair {V : Set Addrˣ} (n : V ∈ 𝓝 1) : ∀ᶠ z in 𝓝 1, ∃ h ∈ V, (z, h) ∈ W.pairs := by
-  choose! a r using fun z => ((W.artin embE).mem_group (z := z)).1
-  have r := ((W.artin embE).isOpen_group.eventually_mem (W.artin embE).group.one_mem).mono r
-  have n := (Continuous.units_map (Away.proj lam).toMonoidHom Away.continuous_proj).tendsto' 1 _ (by simp) (isOpenMap_unitNrd.image_mem_nhds n)
-  filter_upwards [r, tendsto_of_rel r (one_mem _) tendsto_id (QuotientGroup.isOpenMap_coe.image_mem_nhds n)] with z r ⟨t, ⟨h, m, e⟩, k⟩
-  exact ⟨h, m, W.mem_pairs.2 ⟨t, k ▸ r, congrArg Units.val e.symm⟩⟩
 
 instance normal_group : (W.artin embE).group.Normal where
   conj_mem z m g := W.mem_group.2 fun a => by

@@ -1088,7 +1088,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ql Ol)
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime]
-example (x : F) : star x = IsCMField.complexConj F x := rfl
 theorem norm_le_one_int (y : PadicAlgCl p) (hy : IsIntegral ℤ y) : ‖y‖ ≤ 1 := by
   have hv := Valuation.integer.integers (Valued.v : Valuation (PadicAlgCl p) NNReal)
   have h2 : IsIntegral (Valued.v : Valuation (PadicAlgCl p) NNReal).integer y := hy.tower_top

@@ -56,8 +56,4 @@ variable [Fintype ι] [Fintype κ]
 
 variable {σ : Type} [Fintype σ] {I J : σ → Type} [∀ u, Fintype (I u)] [∀ u, Fintype (J u)]
 
-def rk (U : Space ι) : ℝ := rank.real U ⊥
-
-def size (s : ℝ) (U : Space ι) : ℝ := rk U + s * GaussianFoundations.ht (space U)
-
 end Arakelov.Motive

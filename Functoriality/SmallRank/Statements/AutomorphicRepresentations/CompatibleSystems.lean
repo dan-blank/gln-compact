@@ -35,7 +35,6 @@ def Sys.Irr (R : Sys k M n) : Prop := ∃ 𝓛, HasDirichletDensityOne 𝓛 ∧ 
 end
 section
 variable {n l : ℕ} [Fact l.Prime]
-def oE (E : Cf l) : OE E →+* Ol l := Subring.inclusion (T := (Ol l).toSubring) inf_le_right
 abbrev ContinuousLocalEmbedding (x : Pt) (l : ℕ) [Fact l.Prime] : Type := {τ : x.K →+* Ql l // Continuous τ}
 end
 def Cusp.IsFin {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) (ρ : Rp (FiniteAdelicGLAwayFrom (K := K) ∅ n)) :

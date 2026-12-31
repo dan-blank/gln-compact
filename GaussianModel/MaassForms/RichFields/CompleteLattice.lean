@@ -108,8 +108,6 @@ theorem iInf_of_directed (d : Directed (· ≥ ·) X) (c : IsClosed {A | p A}) (
 
 theorem rk_iSup_le (d : Directed (· ≤ ·) X) (h : ∀ i, rk (X i) ≤ c) : rk (⨆ i, X i) ≤ c :=
   iSup_of_directed (p := (rk · ≤ c)) d (isClosed_le continuous_rk continuous_const) h
-theorem le_rk_iInf (d : Directed (· ≥ ·) X) (h : ∀ i, c ≤ rk (X i)) : c ≤ rk (⨅ i, X i) :=
-  iInf_of_directed (p := (c ≤ rk ·)) d (isClosed_le continuous_const continuous_rk) h
 theorem excess_iSup_le₂ (d : Directed (· ≤ ·) X) (h : ∀ i, exc (X i) A ≤ c) : exc (⨆ i, X i) A ≤ c :=
   iSup_of_directed (p := (exc · A ≤ c)) d (isClosed_le (by fun_prop) continuous_const) h
 theorem excess_iInf_le₂ (d : Directed (· ≥ ·) X) (h : ∀ i, exc A (X i) ≤ c) : exc A (⨅ i, X i) ≤ c :=
@@ -152,8 +150,6 @@ theorem excess_iSup_iSup_le (h : ∀ j, exc (X j) (Y j) ≤ e j) (s : HasSum e c
 theorem excess_iInf_iInf_le (h : ∀ j, exc (X j) (Y j) ≤ e j) (s : HasSum e c) : exc (⨅ j, X j) (⨅ j, Y j) ≤ c :=
   le_of_tendsto_of_tendsto' (((continuous_excess₃ continuous_fst continuous_snd).tendsto (⨅ j, X j, ⨅ j, Y j)).comp
     ((tendsto_finsetInf X).prodMk_nhds (tendsto_finsetInf Y))) s fun t => (exc_finsetInf_le_sum₂ t X Y).trans (Finset.sum_le_sum fun j _ => h j)
-theorem dist_iSup_iSup_le (h : ∀ j, dist (X j) (Y j) ≤ e j) (s : HasSum e c) : dist (⨆ j, X j) (⨆ j, Y j) ≤ c :=
-  le_of_tendsto_of_tendsto' ((tendsto_finsetSup X).dist (tendsto_finsetSup Y)) s fun t => (dist_finsetSup t X Y).trans (Finset.sum_le_sum fun j _ => h j)
 theorem excess_iInf_le_sum (h : ∀ j, exc A (X j) ≤ e j) (s : HasSum e c) : exc A (⨅ j, X j) ≤ c :=
   (excess_mono₃ le_iInf_const le_rfl).trans (excess_iInf_iInf_le h s)
 end
@@ -172,8 +168,6 @@ end Sited
 section Tensor
 variable [Tensor L] [Complete L] {X : I → L.Sub ι} {R : I → L.Sub Unit} {Y : L.Sub κ} {Q : L.Sub Unit}
 
-theorem iSup_inf_pow (h : ∀ i, Indep (X i) Q) : (⨆ i, X i) ⊓ Q.pow ι = ⨆ i, X i ⊓ Q.pow ι :=
-  apply_iSup_of_class (f := (· ⊓ Q.pow ι)) (Apart Q) (Continuous.continuousWithinAt (by fun_prop)) (by simp) (fun _ _ => sup_inf_pow) h
 theorem iInf_sup_pow (h : ∀ i, Indep (X i) Q) : (⨅ i, X i) ⊔ Q.pow ι = ⨅ i, X i ⊔ Q.pow ι :=
   apply_iInf_of_class (f := (· ⊔ Q.pow ι)) (Apart Q) (Continuous.continuousWithinAt (by fun_prop)) (by simp) (fun _ _ => inf_sup_pow) h
 
@@ -185,7 +179,6 @@ theorem sup_pow_iInf (h : ∀ i, Indep Y (R i)) : Y ⊔ (⨅ i, R i).pow κ = �
   rw [← sup_sup_distrib_left, ← pow_sup, r a, r b, r ((Apart Y).sup a b)] at e
   rw [r ((Apart Y).inf a b)]; linear_combination e - (Nat.card κ - rk Y) * rk_sup_add_inf A B
 
-theorem iSup_inf_of_indep (h : ∀ i, Indep (R i) Q) : (⨆ i, R i) ⊓ Q = ⨆ i, R i ⊓ Q := by simpa using iSup_inf_pow h
 theorem iInf_sup_of_indep (h : ∀ i, Indep (R i) Q) : (⨅ i, R i) ⊔ Q = ⨅ i, R i ⊔ Q := by simpa using iInf_sup_pow h
 
 end Tensor

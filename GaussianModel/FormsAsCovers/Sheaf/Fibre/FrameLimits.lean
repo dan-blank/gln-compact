@@ -61,27 +61,6 @@ end
 
 abbrev Frame.gen {O : Pole L W} {G : C} {b : L.S → (G ⟶ G)} (F : Frame O b) : Gen (lift O.O) G := ⟨_, F.A, F.u, O.ρ F.A⟩
 
-open GenericFibreTheory.Rational in
-theorem Gens.scaled {K K' S : Type*} [Category K] [Category K'] {J : K ⥤ C} {E : K' ⥤ C} {act : S → (E ⟶ E)} {y} {is : ∀ A, Gen J (E.obj A) → Prop}
-    (h : Gens act y is 0) (w : NNReal) : Gens (J := ofScaled K w ⋙ J ⋙ toScaled C w) (E := ofScaled K' w ⋙ E ⋙ toScaled C w)
-      (fun f => Functor.whiskerLeft _ (Functor.whiskerRight (act f) _)) y (fun A a => is A ⟨a.U, a.A, a.u, a.ρ⟩) 0 := by
-  have x {X Y Z : Scaled w C} (j : X ⟶ Z) (f : Y ⟶ Z) : exc j f = w * exc ((ofScaled C w).map j) ((ofScaled C w).map f) := by rw [exc, rank_scaled, rank_map_π]
-  have mul {a b : ℝ} (l : a ≤ b) := mul_le_mul_of_nonneg_left l w.coe_nonneg
-  have mono {X Y : Scaled w C} (f : X ⟶ Y) (l : len ((ofScaled C w).obj X) ≤ rank ((ofScaled C w).map f) + 0) : len X ≤ rank f + 0 :=
-    (mul l).trans (by rw [rank_scaled]; simp)
-  refine ⟨fun m => h.epi m, fun g m => h.desc ((ofScaled C w).map g) m, fun f f' a b m n => ?_, fun {A Y Z θ} j k m l => ?_⟩
-  · obtain ⟨c, k, l, p, q, le⟩ := h.sum ((ofScaled K' w).map f) ((ofScaled K' w).map f') m n
-    refine ⟨⟨(toScaled C w).obj c.U, c.A, c.u, c.ρ⟩, k, mono _ l, p, q, fun g => ?_⟩
-    rw [rank_scaled, rank_scaled, rank_scaled, ← mul_add]; exact mul (le ((ofScaled C w).map g))
-  have : Nonempty S := ⟨y⟩
-  let r (f) := exc ((ofScaled C w).map k) ((ofScaled C w).map j ≫ (act f).app ((ofScaled K' w).obj A))
-  obtain ⟨c, n, p, q, s⟩ := h.ex (A := (ofScaled K' w).obj A) ((ofScaled C w).map j) ((ofScaled C w).map k) m
-    (le_ciSup (f := r) ⟨_, Set.forall_mem_range.2 fun _ => rank_le_src _⟩)
-  have le := (Real.mul_iSup_of_nonneg w.coe_nonneg r).trans_le (ciSup_le fun f => le_of_eq_of_le (x k _).symm (l f))
-  have near {a : ℝ} (l : a ≤ iSup r + 0) : w * a ≤ θ + 0 := by linarith [mul l]
-  have big {a b c d : ℝ} (l : 2 * a + b ≤ 2 * c - d + 3 * iSup r + 0) : 2 * (w * a) + w * b ≤ 2 * (w * c) - w * d + 3 * θ + 0 := by linarith [mul l]
-  exact ⟨⟨(toScaled C w).obj c.U, c.A, c.u, c.ρ⟩, n, mono _ p, (x ..).trans_le (near q), by rw [x]; exact big s⟩
-
 variable (thick : L.Thick W)
 include thick
 
@@ -114,18 +93,5 @@ theorem gens (pos : 0 < ε) : Gens (fun f => liftNat (B.ratio f)) L.y (fun A a =
     rw [rank_desc, rank_of_mono j] at r
     dsimp only [Gen.size]
     linarith [rank_le_src F.u]
-
-omit thick in
-open GenericFibreTheory.Rational in
-theorem HasGens.limit {K K' S I : Type*} [Category K] [Abelian K] [SemiLength K] [Category K'] [Abelian K'] [SemiLength K'] {J : K ⥤ C} {E : K' ⥤ C} [J.Additive]
-    [PreservesFiniteLimits J] [PreservesFiniteColimits J] [Scales J 1] [E.Additive] [PreservesFiniteLimits E] [PreservesFiniteColimits E] [Scales E 1]
-    {act : S → (E ⟶ E)} {y} (h : HasGens J act y) {𝒲 : Ultrafilter I} [Errors 𝒲] {w : I → NNReal} {act' : (I → S) → (Limit.map E 𝒲 w ⟶ Limit.map E 𝒲 w)}
-    (comm : ∀ f X, (act' f).app ((Q _).obj X) = (Q _).map (X := (GenericFibreTheory.Rational.terms E 𝒲 w).obj X) (Y := (GenericFibreTheory.Rational.terms E 𝒲 w).obj X)
-      (BddFamily.homMk fun i => (toScaled C (w i)).map ((act (f i)).app _))) : HasGens (Limit.map J 𝒲 w) act' fun _ => y := by
-  obtain ⟨is, h, -⟩ := h
-  obtain ⟨ε, pos, small⟩ := Errors.out (𝒰 := 𝒲)
-  have _j (i : I) : Scales (ofScaled K (w i) ⋙ J ⋙ toScaled C (w i)) 1 := ⟨fun _ => (congrArg ((w i : ℝ) * ·) ((len_obj J _).trans (one_mul _))).trans (one_mul _).symm⟩
-  have _e (i : I) : Scales (ofScaled K' (w i) ⋙ E ⋙ toScaled C (w i)) 1 := ⟨fun _ => (congrArg ((w i : ℝ) * ·) ((len_obj E _).trans (one_mul _))).trans (one_mul _).symm⟩
-  exact hasGens_ultra (fun i => h.scaled (w i)) tendsto_const_nhds pos small comm
 
 end FormsAsCovers.Sheaf.Fibre

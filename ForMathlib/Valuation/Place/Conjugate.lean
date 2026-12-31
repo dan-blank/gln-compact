@@ -1,7 +1,9 @@
 import ForMathlib.CommutativeAlgebra.IntegralExtension.Conjugate
 import ForMathlib.Field.Automorphism.Complex
 import ForMathlib.Valuation.Extension.Basic
-import ForMathlib.Valuation.Extension.Finite
+import ForMathlib.LinearAlgebra.Subspace.EchelonBasis
+import ForMathlib.Curve.Reduction.Basic
+import ForMathlib.Valuation.Inertia.Basic
 import ForMathlib.Valuation.Inertia.Basic
 import ForMathlib.Valuation.IntegralClosure.Basic
 

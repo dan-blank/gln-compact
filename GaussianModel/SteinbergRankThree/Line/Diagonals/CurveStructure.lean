@@ -1,7 +1,8 @@
 import GaussianModel.MaassForms.Line.Diagonals.LineIsCurve
 import GaussianModel.SteinbergRankThree.Line.Diagonals.FramePairAxioms
 import GaussianModel.MaassForms.Line.Diagonals.Sums
-import GaussianModel.SteinbergRankThree.Line.Frames.Main
+import GaussianModel.SteinbergRankThree.Line.Frames.DiscSubdivision
+import GaussianModel.SteinbergRankThree.Line.Frames.Semicontinuity
 
 noncomputable section
 namespace SteinbergRankThree.Line

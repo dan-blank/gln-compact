@@ -46,8 +46,6 @@ namespace Br
 variable (b : Br l n L Lp ι r D)
 
 def Φ (i : b.I) : G → ℂ := th ι (hf n) r * subgroupExtendByZero₃ fun g : Gal (b.E i) => ((b.c i g : ℂˣ) : ℂ)
-def Ψ (i : b.I) : G → ℂ := induceCharacter (Gal L) (Gal (b.E i)) (restrictConjCharacter (Gal (b.E i)) 1 (b.Φ i))
-
 end Br
 end DworkFamily.BrauerGaloisStep
 end

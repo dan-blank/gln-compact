@@ -15,12 +15,6 @@ theorem act_legs (g) (X : (LegField C.N).Sub ι) : T.second.act g (T.legs.emb X)
     simp [m, C.N.act.mem g m, C.N.act.one_apply m]
     exact ⟨T.second.act_const .., T.second.act_original g m⟩) (by simp)
 
-theorem isFree_self : IsFree (.id E) 𝔰.const 𝔰.const (.id _) := by
-  obtain ⟨_, 𝒰, x, e⟩ := 𝔰.functions.enough
-  refine ⟨fun _ => rfl, fun A s _ p => ?_⟩
-  have := (IsFree.upow (.id E) (c := 𝔰.const) x fun X => congr($e X))
-  simpa only [← show ∀ X : E.Sub _, _ = udiag 𝒰 E X from this.agree, Emb.excess_hom_eq, SitedFieldEmbedding.id_apply] using this.imitate A s p
-
 theorem isFree_act {i : SitedFieldEmbedding E E'} {a : SitedFieldEmbedding E' Fn} {β} (h : IsFree i 𝔰.const a β) (σ : 𝔰.Sym) : IsFree (i.comp (𝔰.base σ.1.1)) 𝔰.const a (β.comp (𝔰.act σ)) :=
   ⟨by simp [h.agree], fun A s _ p => let ⟨X, k⟩ := h.imitate (𝔰.act σ A) s p; ⟨𝔰.base σ.1.1⁻¹ X, by simpa using k⟩⟩
 
@@ -87,9 +81,6 @@ variable {G} {b : (G.below γ).Inner F}
 @[simps] def Anchor.berth (h : G.Anchor 𝔰 γ b) : G.PrimeFibreData 𝔰 γ F := ⟨b, 1, map_one q.f.1, one_mem _, by
   convert h; obtain ⟨b⟩ := b; simp only [Sheet.Below.Inner.twist]; congr; exact SitedFieldEmbedding.ext fun _ _ _ => by simp [Action.one_apply]⟩
 
-theorem over_self (𝓜 : Model 𝔰) : 𝔰.Over (G.below γ) γ⁻¹ 𝔰.const (.id _) ((T.legs.emb.comp (actEmb C.N (γ⁻¹, γ⁻¹))).comp 𝔰.incl) :=
-  ⟨⟨𝓜⟩, top_unique (le_sup_of_le_right fun _ _ X _ => (SitedFieldEmbedding.id _).range_self X), _, isFree_self, rfl⟩
-
 theorem PrimeFibreData.over (B : G.PrimeFibreData 𝔰 γ F) (𝓜 : Model 𝔰) {i : SitedFieldEmbedding E E'} {a : SitedFieldEmbedding E' Fn} {β u} (free : IsFree i 𝔰.const a β) (gen : a.range ⊔ β.range = ⊤)
     (e : SitedFieldEmbedding.comp u i = T.legs.emb.comp 𝔰.incl) {σ : 𝔰.Sym} (h : σ.1.1 = (γ⁻¹, γ⁻¹)) :
     𝔰.Over (G.below γ) γ⁻¹ a (β.comp (𝔰.act (σ * ⟨_, B.mem⟩))) (.comp (T.second.act B.w⁻¹) u) :=
@@ -109,31 +100,6 @@ theorem exists_twist (b c : (G.below γ).Inner F) : ∃ (w : _) (one : q.f w = 1
   have : c.emb = (b.twist one).emb := emb_ext T.second (fun _ _ _ => (c.const _).trans ((b.twist one).const _).symm) fun _ _ _ m =>
     (h m).trans (congrArg (b.emb ·) (T.second.act_original w m).symm)
   exact ⟨w, one, by cases c; cases this; rfl⟩
-
-theorem Anchor.exists_shift (h : G.Anchor 𝔰 γ b) (𝓜 : Model 𝔰) (part : IsPart (⊤ : SubField E)) (r : G.Ready 𝔰) (mem : γ ∈ weil C) (zero : C.Z.pos γ = 0) {j : ℕ}
-    (e : F'.pt = (SteinbergRankThree.Datum.ℓ : ℚ_[SteinbergRankThree.Datum.ℓ]) ^ j • F.pt) : ∃ B : G.PrimeFibreData 𝔰 γ F', B.inner.emb = b.emb.comp (T.second.act ((γ * G.z * γ⁻¹) ^ j)) := by
-  have off := e ▸ off_smul h.off j
-  obtain ⟨x, s, fix, -⟩ := h.special
-  obtain ⟨c, sp⟩ := Sheet.Below.exists_inner_fixed (B := G.below γ) G.lines G.closed fix G.under.num G.below_first off
-  have k : G.Anchor 𝔰 γ c := ⟨r.small, r.keeps, off, G.lines, r.fine.imp fun _ => .imp fun _ h => h.mono fun _ h => h off, x, s, fix, sp⟩
-  obtain ⟨w, one, rfl⟩ := exists_twist (b.shift e (z := (γ * G.z * γ⁻¹) ^ j) (by simp; rfl)) c
-  refine ⟨⟨_, w, one, ?_, k⟩, rfl⟩
-  obtain ⟨z, ⟨ψ, a, t⟩, χ, a', t'⟩ := ((h.ae_takes (over_self 𝓜) part).and (k.ae_takes (over_self 𝓜) part)).exists
-  have unit : offset G.c.𝔭 j ∈ CM.units := inv_mem (pow_mem (gl_mem_units _ _) j)
-  have pair := 𝔰.pair_mem (G.artin_conj (one_mem _) j) unit
-  have const {ι : Type} [Finite ι] (X : E.Sub ι) : χ (𝔰.const X) = ψ (𝔰.const (𝔰.base (1, γ⁻¹ * w * γ * G.z ^ j) X)) := by
-    refine congr($a' X).trans (.trans ?_ congr($a.symm _))
-    simp only [SitedFieldEmbedding.comp_apply, Sheet.Below.Inner.twist, Sheet.Below.Inner.shift, act_legs, actEmb_apply, ← 𝔰.incl_base, ← Action.mul_apply, conj_pow]; simp [mul_assoc]
-  have coord (c) : χ (𝔰.coord c) = ψ (𝔰.coord (c.1, ⟨_, unit⟩ * c.2.1, c.2.2)) := (t' c).trans (.trans (by simp only [Scope.values, fixed_smul G.c e]; rfl) (t _).symm)
-  have le : ⊤ ≤ SubField.preimage χ ψ.range := 𝔰.generates ▸ SubField.adjoin_le.2
-    ⟨𝔰.const.range_le.2 fun _ _ X => ψ.range_apply.2 ⟨_, (const X).symm⟩, fun c => ψ.range_apply.2 ⟨_, (coord c).symm⟩⟩
-  have pos : C.Z.pos w = 0 := (q.restricts.pos_eq w).symm.trans ((congrArg _ one).trans q.Z.pos_one)
-  obtain ⟨τ, eq⟩ : ∃ τ : SitedFieldEmbedding 𝔰.Far 𝔰.Far, ∀ {ι : Type} [Finite ι] {X Y : 𝔰.Far.Sub ι}, χ X = ψ Y → τ X = Y :=
-    ⟨ψ.invOn.after χ fun _ _ _ => le trivial, fun e => (congrArg (ψ.invOn ·) e).trans (by simp)⟩
-  have key : ((1, γ⁻¹ * w * γ * G.z ^ j), (offset G.c.𝔭 j)⁻¹) ∈ 𝔰.Sym := ⟨τ, inv_mem unit,
-    by simpa [pos, Real.exp_neg] using pair.choose_spec.modulus_eq, fun _ => eq (const _), fun _ => (eq (coord _)).trans (by rw [C.Z.pos_one, add_zero]; rfl)⟩
-  obtain ⟨v, g⟩ := 𝔰.exists_diagonal_mem mem zero
-  simpa [mul_assoc] using mul_mem (mul_mem g (mul_mem key pair)) (inv_mem g)
 
 variable {x : CM.Special} {s : SL(n, ℚ_[SteinbergRankThree.Datum.ℓ])} (r : G.Ready 𝔰)
 include r

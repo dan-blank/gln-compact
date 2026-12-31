@@ -58,22 +58,4 @@ theorem dirichlet {M : ℕ} (hM : M ≠ 0) (χ : DirichletCharacter ℂ M) : ∃
 
 def Match (l μ : Multiset ℂ) : Prop := l.map (1 - ·) + l.map (2 - ·) = μ.map (2 - ·) + μ.map fun w => 1 + conj w
 
-theorem Match.zero {n : ℕ} {μ} (h : Match (Multiset.replicate n 0) μ) : ∀ m ∈ μ, m = 0 ∨ m = 1 := fun m hm => by
-  have : 2 - m ∈ μ.map (2 - ·) + μ.map fun w => 1 + conj w := Multiset.mem_add.2 (.inl (Multiset.mem_map_of_mem _ hm))
-  rw [← h, Multiset.map_replicate, Multiset.map_replicate, Multiset.mem_add] at this
-  rcases this with k | k <;> have k := Multiset.eq_of_mem_replicate k
-  · exact .inr (by linear_combination -k)
-  · exact .inl (by linear_combination -k)
-
-theorem Match.half {l μ} (key : Match l μ) (hμ : Half μ) : ∀ z ∈ l, ∃ j : ℤ, 2 * z.re = j := fun z hz => by
-  have hm : 1 - z ∈ l.map (1 - ·) + l.map (2 - ·) := Multiset.mem_add.2 (Or.inl (Multiset.mem_map_of_mem _ hz))
-  rw [key, Multiset.mem_add, Multiset.mem_map, Multiset.mem_map] at hm
-  rcases hm with ⟨w, hw, h⟩ | ⟨w, hw, h⟩ <;> obtain ⟨j, hj⟩ := hμ w hw <;> have h' := congrArg re h
-  · refine ⟨j - 2, ?_⟩
-    simp only [sub_re, one_re, re_ofNat] at h'
-    push_cast; linarith
-  · refine ⟨-j, ?_⟩
-    simp only [sub_re, add_re, one_re, conj_re] at h'
-    push_cast; linarith
-
 end GeneralLinearForms.LanglandsGroupStatements.ArtinRepresentations₂

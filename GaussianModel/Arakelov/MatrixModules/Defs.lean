@@ -189,9 +189,6 @@ protected theorem commute (h : f ∈ sized P S) (k : g ∈ sized Q T) (d : Disjo
   obtain ⟨⟨_, _, l, h, rfl⟩, _, _, l', h', rfl⟩ := h, k
   exact mk_eq.2 ((h.1.and h'.1).mono fun _ h => Rows.commute_on h.1 h.2 (d.mono l l'))
 
-theorem commute_shift {e e' : Site ↪ Site} (d : ∀ s t, e s ≠ e' t) (f g : Legs τ A) : Commute (shift e f) (shift e' g) :=
-  f.ind fun _ => g.ind fun _ => mk_congr fun _ => Rows.commute_shift d ..
-
 theorem shift_congr (h : f ∈ sized P S) {e e' : Site ↪ Site} (k : S.EqOn e e') : shift e f = shift e' f := by
   obtain ⟨_, _, l, h, rfl⟩ := h; exact mk_eq.2 (h.1.mono fun _ h => Rows.shift_congr h (k.mono l))
 

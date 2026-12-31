@@ -115,7 +115,5 @@ theorem val_symmetry (x ψ) : val T x ((h.symmetry g).exp ψ) = val T (turn g⁻
 variable {h} in
 abbrev Above.places {A : T.counted.Atlas} {B : h.counted.Atlas} (k : h.Above A B) : B.Places (Twin T.under) := { k.model with val := val T, unit := unit }
 
-example {A : T.counted.Atlas} {B : h.counted.Atlas} (k : h.Above A B) : k.places.model = k.model := rfl
-
 end HasSquare
 end FormsAsCovers.Summit.Total

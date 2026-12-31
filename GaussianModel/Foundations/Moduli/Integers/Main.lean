@@ -113,9 +113,4 @@ theorem SmoothCurve.exists_integers (c : SmoothCurve L) (e : PartialFieldEmb (co
       InvariantExpression.map, Θ.cover.act.const _ n]
     exact inv (r.rescale (Real.exp_pos (-ξ))) n s
 
-theorem SmoothCurve.IsModuli.integers {c : SmoothCurve L} {M} (h : c.IsModuli M) (e : PartialFieldEmb (constants L₀) L) (le : e.range ≤ c.consts) :
-    ∃ τ : PartialFieldEmb Θ.field L, Extends τ e ∧ M = c.consts ⊔ τ.range ∧ ∀ t ξ, τ (Θ.A (t + ξ)) = c.flow ξ (τ (Θ.A t)) :=
-  have ⟨τ, ext, _, gen, flow⟩ := c.exists_integers Θ e le
-  ⟨τ, ext, (c.isModuli_iff.1 h).trans gen, fun t ξ => by simpa [Θ.cover.act_theta] using flow ξ (Θ.mem t)⟩
-
 end GaussianFoundations.Moduli

@@ -1,1 +1,0 @@
-import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.WeilDeligneComparison

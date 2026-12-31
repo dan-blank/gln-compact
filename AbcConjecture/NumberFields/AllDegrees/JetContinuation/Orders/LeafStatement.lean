@@ -54,6 +54,4 @@ def StandardLeaves : Prop := ForAllDense fun {p} _ _ {W} _ S U lam m =>
 
 def StandardLeavesOf : Prop := NearLimit → IntegerRowsAgree → StandardLevels → LeafTori → StandardLeaves
 
-def LeafOrdersOfStandard : Prop := StandardLeaves → ForAllDense fun S U lam m => OrdersAgree S U lam m IsLeaf
-
 end AbcNumberFields.DegreeFree.Continued

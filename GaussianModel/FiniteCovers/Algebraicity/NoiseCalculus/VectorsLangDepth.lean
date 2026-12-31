@@ -52,7 +52,6 @@ theorem lack_smul (h : T.IsVector M p γ t u α) {N : I.Z} {τ} (hτ : 0 ≤ τ)
     T.lack M p γ t' u τ (N • α) = 0 := 
   T.vectors.lack_smul (τ := t' - t) t' u α h.free (by linarith) (by simpa using h.lack (t' - t) (by linarith [N.size_nonneg]))
 
-protected theorem zero (free : M.Free p γ) : T.IsVector M p γ t u 0 := ⟨free, fun _ _ => T.vectors.lack_zero _ _ _ free⟩
 protected theorem add (h : T.IsVector M p γ t u α) (k : T.IsVector M p γ t u α') : T.IsVector M p γ t u (α + α') :=
   of_le h.free fun τ hτ => (T.vectors.lack_add _ _ _ α α' h.free).trans_eq (by rw [h.lack τ hτ, k.lack τ hτ, add_zero])
 protected theorem smul (h : T.IsVector M p γ t u α) {N : I.Z} (le : t + N.size ≤ t') : T.IsVector M p γ t' u (N • α) :=

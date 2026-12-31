@@ -285,13 +285,6 @@ theorem IsToric.tendsto (a : IsToric D) {l : Filter ι} {G : ι → Val E} {G' :
 theorem IsToric.continuous [TopologicalSpace ι] (a : IsToric D) {G : ι → Val E} (h : ∀ φ, Continuous (G · φ)) : Continuous fun i => D (G i) :=
   a.induction h (fun _ _ _ _ => .sub) fun _ _ _ _ => .max
 
-theorem IsToric.measurable [MeasurableSpace ι] (a : IsToric D) {G : ι → Val E} (h : ∀ φ, Measurable (G · φ)) : Measurable fun i => D (G i) :=
-  a.induction h (fun _ _ _ _ => .sub) fun _ _ _ _ => .max
-
-open MeasureTheory in
-theorem IsToric.aemeasurable [MeasurableSpace ι] {μ : Measure ι} (a : IsToric D) {G : ι → Val E} (h : ∀ φ, AEMeasurable (G · φ) μ) :
-    AEMeasurable (fun i => D (G i)) μ := a.induction h (fun _ _ _ _ => .sub) fun _ _ _ _ => .max
-
 open MeasureTheory in
 theorem IsToric.integrable [MeasurableSpace ι] {μ : Measure ι} (a : IsToric D) {G : ι → Val E} (h : ∀ φ, Integrable (G · φ) μ) :
     Integrable (fun i => D (G i)) μ := a.induction h (fun _ _ _ _ => .sub) fun _ _ _ _ => .sup
@@ -334,13 +327,6 @@ theorem toric (a : Dominates H D) : IsToric D := ⟨_, _, a.1, a.isPolytope, by 
 theorem smul (a : Dominates H D) {q : ℚ} (h : 0 ≤ q) : Dominates ((q : ℝ) • H) ((q : ℝ) • D) :=
   ⟨smul_add (q : ℝ) H D ▸ a.1.ratCast_smul h, smul_sub (q : ℝ) H D ▸ a.2.ratCast_smul h⟩
 
-theorem smul_right (a : Dominates H D) {q : ℚ} (h : |q| ≤ 1) : Dominates H ((q : ℝ) • D) := by
-  have p : 0 ≤ (1 + q) / 2 := by linarith [neg_abs_le q]
-  have n : 0 ≤ (1 - q) / 2 := by linarith [le_abs_self q]
-  constructor
-  · convert (a.1.ratCast_smul p).add (a.2.ratCast_smul n) using 1; push_cast; module
-  · convert (a.1.ratCast_smul n).add (a.2.ratCast_smul p) using 1; push_cast; module
-
 end Toric.Dominates
 
 theorem IsToric.exists_dominates (a : IsToric D) : ∃ H, IsPolytope H ∧ Toric.Dominates H D := by
@@ -352,11 +338,5 @@ theorem Toric.exists_dominates [Finite ι] {D : ι → Val E → ℝ} (a : ∀ i
   have := Fintype.ofFinite ι
   choose H p d using fun i => (a i).exists_dominates
   exact ⟨∑ i, H i, .sum fun i _ => p i, fun i => add_sum_erase _ H (mem_univ i) ▸ (d i).add_right (.sum fun i _ => p i)⟩
-
-example (φ ψ : E) (a : IsToric D) (p : IsPolytope P) : IsToric fun G : Val E => min (|G φ| - 2 * G ψ) (max (D G) 0) - P G := by fun_prop
-
-example (φ ψ : E) (p : IsPolytope P) : IsPolytope fun G : Val E => max (|G φ| - G ψ) 0 + P G := by fun_prop
-
-example (a : IsToric D) (p : IsPolytope P) : IsToric (D ⊓ P - (D + P)) := by fun_prop
 
 end Grand

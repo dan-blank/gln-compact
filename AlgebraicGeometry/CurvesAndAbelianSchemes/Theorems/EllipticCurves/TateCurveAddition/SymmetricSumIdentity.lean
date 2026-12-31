@@ -1,2 +1,0 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurveAddition.SymmetricSum
-attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.ellipticNetTwoZero_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.ellipticNetTwoZero_zero

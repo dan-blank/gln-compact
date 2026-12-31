@@ -198,18 +198,5 @@ namespace AutomorphicComparison
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData
 def SquareIntegrableParameterBounded {W : AutomorphicData} (R : LLC W) : Prop := ∀ (K : TotallyRealSubfield) (v : TotallyRealFieldFinitePlace K) (ι : Type) [Fintype ι] [DecidableEq ι]
   (δ : SymplecticTransfer.SqInt v ι) (t : ℝ), Nonempty ι → ∃ a, R.rec' ((squareIntegrableRep δ).tw (t * Complex.I)) = {(a, 0)}
-def RamanujanBoundLowRank : Prop := ∀ (K : TotallyRealSubfield) (v₀ : TotallyRealFieldFinitePlace K) (n : ℕ) (ρ : SymplecticTransfer.CuspFin K.K {v₀} (Fin n))
-  (v : SymplecticTransfer.Pf K.K {v₀}) (c : SymplecticTransfer.LocComp ρ v) (𝔣 : SymplecticTransfer.Fam n v.1) (z : Fin 𝔣.β.r → ℂ), n ≤ 5 →
-  (Antitone fun i => (z i).re) → Quo (𝔣.InducedFamilySpace z) (localComponentRep c) → ∀ i, (z i).re = 0
-theorem ramConc {W : AutomorphicData} (D : AutomorphicDictionary W) (h : SquareIntegrableParameterBounded D.R) (c3 : RamanujanRankLeFive₂ W) : RamanujanBoundLowRank := by
-  intro K v₀ n ρ v c 𝔣 z hn hz hq i
-  have ne : Nonempty (Fin n) := let ⟨a, _⟩ := 𝔣.β.surj i; ⟨a⟩
-  have t := c3 K ((D.cusp K v₀).cusp ρ 0) (by rw [(D.cusp K v₀).rank _ _ ne]; simpa) (.inl v.1)
-  rw [IsTemperedAt, (D.cusp K v₀).par _ _ v c ne, Complex.ofReal_zero, zero_mul, tw_zero,
-    D.R.lang 𝔣 z _ hz (good_loc c) hq] at t
-  obtain ⟨a, ha⟩ := h K v.1 _ (𝔣.δ i) (z i).im (nonempty_B _ i)
-  refine t (a, (z i).re) (Multiset.mem_sum.2 ⟨i, Finset.mem_univ i, ?_⟩)
-  rw [← Complex.re_add_im (z i), D.R.tw _ _ _ (good_sq _), ha]
-  simp [shift]
 end AutomorphicComparison
 end

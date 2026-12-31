@@ -107,10 +107,6 @@ protected theorem add (h : HasDegree P U f s) (h' : HasDegree P U f' s') : HasDe
   obtain ⟨⟨D, a, e, rfl⟩, D', a', e', rfl⟩ := And.intro h h'
   exact ⟨_, a.add a', fun p m => by rw [e p m, e' p m, add_mul], degree_add a.tame a'.tame⟩
 
-theorem const_mul (h : HasDegree P U f s) (c : ℂ) : HasDegree P U (fun y => c * f y) (c * s) := by
-  obtain ⟨D, a, e, rfl⟩ := h
-  exact ⟨_, a.mul c, fun p m => by rw [e p m, mul_assoc], degree_mul c D⟩
-
 protected theorem congr (h : HasDegree P U f s) (e : ∀ p : P, U.IsSharp (chain p) → f (of.symm (U.g (chain p))) = f' (of.symm (U.g (chain p)))) :
     HasDegree P U f' s := h.imp fun _ h => ⟨h.1, fun p m => e p m ▸ h.2.1 p m, h.2.2⟩
 
@@ -119,10 +115,5 @@ protected theorem sum {t : Finset ι} {f : ι → Square n → ℂ} {s : ι → 
   induction t using Finset.cons_induction with
   | empty => exact .zero
   | cons i t _ ih => simpa only [Finset.sum_cons] using (h i (by simp)).add (ih fun j m => h j (by simp [m]))
-
-theorem unique (h : HasDegree P U f s) (h' : HasDegree P U f s') : s = s' := by
-  obtain ⟨⟨D, a, e, rfl⟩, D', a', e', rfl⟩ := And.intro h h'
-  exact degree_congr a.tame a'.tame fun p o => by_contra fun ne =>
-    have m := Chart.isSharp_of_ne (a.sub a') (sub_ne_zero.2 ne) o; ne ((e p m).trans (e' p m).symm)
 
 end Grand.Label.HasDegree

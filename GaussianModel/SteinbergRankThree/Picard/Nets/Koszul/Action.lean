@@ -62,10 +62,6 @@ theorem times_mem_T_of_le (k : IsWeight ρ) (l : ∀ R g, ∀ᶠ i in σ.𝒰, �
   exact ⟨h.times_mem_sections e m.1, Submodule.span_le (p := (Submodule.span _ {s | L.Le s τ}).comap (L.times f)) |>.2
     (fun _ b => Submodule.subset_span (h.le_times b k l)) m.2⟩
 
-omit e in
-theorem times_mem_T (k : IsWeight (ρ * ν.weight w)) : s ∈ L.T (j * ν.cocycle w) (ρ * ν.weight w) → L.times f s ∈ L.T (j * μ.cocycle w) (ρ * μ.weight w) :=
-  h.times_mem_T_of_le (by rw [mul_right_comm]) k fun R g => (h.le R g).mono fun _ l z m => (mul_left_comm ..).trans_le (mul_le_mul_right (l z m) _)
-
 end IsSect
 
 end SteinbergRankThree.Picard

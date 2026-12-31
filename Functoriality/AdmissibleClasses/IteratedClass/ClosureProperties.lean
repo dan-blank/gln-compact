@@ -6,7 +6,9 @@ import Functoriality.AdmissibleClasses.TensorProducts.CyclicSteps
 import Functoriality.AdmissibleClasses.TensorProducts.TemperedInduction
 import Functoriality.AdmissibleClasses.SolubleCase.Part06
 import Functoriality.AdmissibleClasses.IteratedClass.SolubleMatching
-import Functoriality.AdmissibleClasses.Statements.BaseChangeGL2
+import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeTori.GlobalStatement
+import Functoriality.SmallRank.TraceFormula.GL2BaseChangeSpectral.SelfDualFourierStatement
+import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeAutomorphy.DegreeInduction
 namespace AdmissibleClasses.Q
 open CharactersWithLocalConditions
 theorem strongMultiplicityOneCoprime_holds : StrongMultiplicityOneCoprime := T.strongMultiplicityOneCoprime_of_inputs SolubleTowers.M.I

@@ -1,6 +1,7 @@
 import GaussianModel.RankTwo.Square.Division.Multiplication
 import GaussianModel.RankTwo.Square.Division.Basic
-import GaussianModel.RankTwo.Square.Kernels.Basic
+import GaussianModel.RankTwo.Square.Kernels.Jets
+import GaussianModel.RankTwo.Square.Kernels.Energy
 
 noncomputable section
 namespace RankTwoForms.Heights.Thick

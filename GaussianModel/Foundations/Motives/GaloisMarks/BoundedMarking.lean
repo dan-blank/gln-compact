@@ -21,11 +21,6 @@ theorem _root_.GaussianFoundations.Flag.MomentLE.norm_le {y : L.SubspaceFlag} (h
   · linarith [sq_nonneg (x ^ 2 - 1)]
   · rw [integral_div, integral_add (by fun_prop) i]; simp; nlinarith
 
-def Curve.shrink [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes} {Z : Flow} (C : Curve D Z) (s : Set Nat.Primes) (l : s ⊆ C.good) (h : ∀ᶠ p in cofinite, p ∈ s) :
-    Curve D Z :=
-  { C with good := s, eventually_good := h, crossing p m := C.crossing p (l m), conj_frob p m := C.conj_frob p (l m), chain p m := C.chain p (l m),
-           apart p m := C.apart p (l m) }
-
 namespace Marking
 variable (m : Marking L)
 

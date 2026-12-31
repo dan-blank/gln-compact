@@ -51,20 +51,6 @@ theorem exists_detects (R u) : ∃ S c, J.Detects S R c u := by
   · exact ⟨∅, 0, by simp, by simp [e]⟩
   · obtain ⟨S, c, h, -⟩ := J.exists_detects_near m le_rfl u; exact ⟨S, c, h⟩
 
-theorem detects_point (m : z ∈ region P R) : ∃ c > (0 : ℝ), ∀ u ∈ Set.Ioc (0 : ℝ) 1, J.Detects {z} R u (c * u) := by
-  obtain ⟨C, h⟩ := small_of_taylor m
-  obtain ⟨c, p, l⟩ := exists_pos_mul_lt one_pos (3 * C : ℝ)
-  refine ⟨c, p, fun u ⟨q, k⟩ => J.detects_of (by simpa) (v := 2 * (c * u)) (by nlinarith) ?_⟩
-  have := mul_pos p q
-  filter_upwards [eventually_mul_lt_exponent (s := 2 * (c * u)) (t := 5 / 2 * (c * u)) (by linarith),
-    eventually_exponent_lt_mul (s := 5 / 2 * (c * u)) (t := 3 * (c * u)) (by linarith) (by linarith)] with i a b 𝕜 f n s y m
-  generalize expo _ i = e at a b
-  have b : (C * e : ℕ) ≤ u * σ.N i := by push_cast; grw [b, ← mul_assoc]; gcongr; nlinarith
-  refine (h 𝕜 e f n (fun d r => (s z (by simp) d (r.trans_le ?_)).trans ?_) y m).trans (inv_pow_le_size a.le)
-  · exact_mod_cast b.trans (mul_le_of_le_one_left (by positivity) k)
-  · rw [size_neg, inv_pow]; refine inv_anti₀ (pow_pos ell_pos _) ?_
-    rw [← NNReal.rpow_natCast]; exact NNReal.rpow_le_rpow_of_exponent_le one_lt_ell.le b
-
 theorem jetMap_mem {f : P → Cl} (h : IsFn 𝕜 f) (k : 𝕜.Has z) (i u) : J.jetMap i z f u ∈ 𝕜 := by rw [J.jetMap_eq h]; exact h.coeff_mem k _
 
 variable {J} {M : σ → Submodule 𝕜.int (κ → P → Cl)} {s : κ → P → Bop K} {k : κ}
@@ -114,14 +100,6 @@ variable (J) in
 theorem exists_jets (m : z ∈ region P R) (u : ℝ) : ∃ (S : Finset P) (c : ℝ), (∀ y ∈ S, y ∈ region P R ∧ ∀ 𝕜 : Coef, 𝕜.Has z → 𝕜.Has y) ∧
     ∀ s t, J.Bdd (R + 1) t s → (∀ y ∈ S, ‖s y‖ ≤ (ℓ : ℝ) ^ (t - c)) → J.Bdd R (t - u) s :=
   let ⟨S, c, C, k⟩ := J.exists_detects_near m le_rfl u; ⟨S, c, k, fun _ _ h => h.small C⟩
-
-variable (J) in
-theorem three_circles (m : z ∈ region P R) : ∃ c > (0 : ℝ), ∀ s t, ∀ u ∈ Set.Icc (0 : ℝ) 1,
-    J.Bdd (R + 1) t s → ‖s z‖ ≤ (ℓ : ℝ) ^ (t - u) → J.Bdd R (t - c * u) s := by
-  obtain ⟨c, p, C⟩ := J.detects_point m
-  refine ⟨c, p, fun s t u k h l => ?_⟩
-  obtain rfl | q := k.1.eq_or_lt
-  exacts [h.mono R.le_succ (by simp), h.small (C u ⟨q, k.2⟩) (by simpa)]
 
 theorem apply_eq_zero_of_bdd {s} (m : z ∈ region P R) (h : ∀ t, J.Bdd R t s) : s z = 0 :=
   eq_zero_of_forall_rpow fun t => ((h (t - _)).norm_le m).trans_eq (by rw [sub_add_cancel])

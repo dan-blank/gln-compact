@@ -30,10 +30,6 @@ theorem Proper.mono {B'} (h : O.Proper B) (l : B ≤ B') : O.Proper B' := by
   rw [e, prod_add, Centre.vanishing_mul _ (x _) (x _), (y _).share_add (y _)]
   linarith [l.2, mul_nonneg (sub_nonneg.2 (y B.members).share_le_one) (K.centre.vanishing (O.prod t)).share_nonneg]
 
-theorem eventually_proper : ∀ᶠ B in atTop, O.Proper B := by
-  obtain ⟨m, p⟩ := O.exists_share_pos K.centre
-  exact eventually_atTop.2 ⟨⟨{m}, _, div_pos p (by norm_num : (0 : ℝ) < 5)⟩, fun _ => Proper.mono (by unfold Proper; linarith)⟩
-
 variable {O B}
 
 theorem Proper.lt (h : O.Proper B) : 4 * B.radius < (z.vanishing (O.prod B.members)).share := lt_of_lt_of_eq h (Centre.share_vanishing _ z (O.fixed_prod _).isOver)

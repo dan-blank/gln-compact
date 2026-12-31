@@ -40,6 +40,4 @@ structure IsForm (S : Finset (Place E)) (α : Place E → Fin n → ℂ) (f : GA
 
 def Decays (f : GA n E → ℂ) : Prop := ∀ k : ℕ, ∃ C, ∀ g, height g ^ k * ‖f g‖ ≤ C
 
-def mean {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (u : GA n E → V) : V := ∫ g in detPos ⁻¹' Set.Ioc 0 1, u g ∂vol n E
-
 end Grand.Cusp

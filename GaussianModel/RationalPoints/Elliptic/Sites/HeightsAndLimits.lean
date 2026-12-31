@@ -54,9 +54,6 @@ theorem Joint.ht_pi_le [Fintype σ] {P : σ → Point k L} (h : Joint P) (b : �
     ht (pi P E) ≤ Nat.card (formula E).β * ∑ j, ht (P j line) :=
   h.pi_eq_eval E ▸ (formula E).ht_le b fun j => Finset.single_le_sum (fun j _ => Degrees.ht_nonneg (b j)) (Finset.mem_univ j)
 
-theorem ht_le {P : Point k L} (b : Bdl (P line)) (E : M k → Submodule k (ι → k)) : ht (P E) ≤ Nat.card (formula E).β * ht (P line) :=
-  P.eq_eval E ▸ (formula E).ht_le (fun _ => b) fun _ => le_rfl
-
 variable {K : Class L} [K.HasScalars k] {P Q : Point k L}
 
 omit [(Neutral : Class L).HasScalars k] in

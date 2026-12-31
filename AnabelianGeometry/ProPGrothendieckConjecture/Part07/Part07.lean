@@ -121,16 +121,5 @@ theorem norm_frobenius_pow_sub_lt_one (σ : PadicAlgCl q ≃ₐ[ℚ_[q]] PadicAl
     rw [e]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ih h2)
 
-theorem exists_pow_fixes_finite_set (σ : PadicAlgCl q ≃ₐ[ℚ_[q]] PadicAlgCl q) (T : Set (PadicAlgCl q)) (hT : T.Finite) :
-    ∃ n, 1 ≤ n ∧ ∀ z ∈ T, (σ ^ n) z = z := by
-  have := hT.to_subtype
-  let E := IntermediateField.adjoin ℚ_[q] T
-  have : FiniteDimensional ℚ_[q] E :=
-    IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
-  have ho : IsOpen (E.fixingSubgroup : Set (PadicAlgCl q ≃ₐ[ℚ_[q]] PadicAlgCl q)) := E.fixingSubgroup_isOpen
-  have := Subgroup.quotient_finite_of_isOpen _ ho
-  have : E.fixingSubgroup.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
-  obtain ⟨n, hn, -, h⟩ := Subgroup.exists_pow_mem_of_index_ne_zero (Subgroup.FiniteIndex.index_ne_zero (H := E.fixingSubgroup)) σ
-  exact ⟨n, hn, fun z hz => (IntermediateField.mem_fixingSubgroup_iff _ _).1 h z (IntermediateField.subset_adjoin _ _ hz)⟩
 end FinitelyGeneratedFields
 end ProPGrothendieck

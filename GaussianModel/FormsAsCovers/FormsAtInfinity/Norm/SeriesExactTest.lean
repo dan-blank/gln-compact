@@ -48,14 +48,6 @@ theorem Glues.smul (h : L.Glues Z T s t) (c : ℝ) : L.Glues Z T (c • s) (c �
 
 variable (L)
 
-theorem exists_cover (le : Z ≤ F.z) : ∃ E : Bool → P → ℝ, (∀ i, E i ∈ Y.Div) ∧ (∀ p, 0 < Z p → ∃ i, Z p ≤ 2 * E i p) ∧
-    L.inner Z = Z ⊓ E false ∧ L.outer Z = Z ⊓ E true := by
-  refine ⟨fun i => F.z * (bif i then L.g else 1 - L.g).1, fun i => Setup.tame_div (bif i then L.g else 1 - L.g).2.one, fun p _ => ?_, rfl, rfl⟩
-  by_contra! h
-  have a := h false; have b := h true
-  simp at a b
-  linarith [le p]
-
 variable {L}
 
 end Line

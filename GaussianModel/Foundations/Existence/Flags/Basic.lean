@@ -18,8 +18,6 @@ theorem lawSupportedIn_Icc_iff₃ : y.LawSupportedIn (Icc a b) ↔ const a ≤ y
 
 theorem step_eq_top (h : 0 ≤ y) (l : t ≤ 0) : y t = ⊤ := const_le_iff.1 ((const_mono l).trans h)
 
-theorem nonneg_iff : 0 ≤ y ↔ y.LawSupportedIn (Ici 0) := const_le_iff.trans lawSupportedIn_Ici_iff.symm
-
 theorem le_of_pos_steps (h : 0 ≤ z) (l : ∀ t > 0, y t ≤ z t) : y ≤ z := fun t => (le_or_gt t 0).elim (fun k => le_top.trans (step_eq_top h k).ge) (l t)
 
 theorem ext_pos (h : 0 ≤ y) (k : 0 ≤ z) (e : ∀ t > 0, y t = z t) : y = z :=

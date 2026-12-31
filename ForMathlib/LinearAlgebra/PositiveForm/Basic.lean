@@ -7,10 +7,6 @@ namespace Matrix
 
 variable {m n R 𝕜 : Type*} [Fintype m] [Fintype n] [RCLike 𝕜]
 
-theorem dotProduct_transpose_mul_mul_mulVec [CommSemiring R] (Q : Matrix m m R) (B : Matrix m n R)
-    (u v : n → R) : u ⬝ᵥ (Bᵀ * Q * B) *ᵥ v = B *ᵥ u ⬝ᵥ Q *ᵥ B *ᵥ v := by
-  rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
-
 theorem PosSemidef.dotProduct_mulVec_sq_le {Q : Matrix n n ℝ} (hQ : Q.PosSemidef) (u v : n → ℝ) :
     (u ⬝ᵥ Q *ᵥ v) ^ 2 ≤ (u ⬝ᵥ Q *ᵥ u) * (v ⬝ᵥ Q *ᵥ v) := by
   classical
@@ -54,22 +50,5 @@ theorem PosDef.exists_pos_mul_dotProduct_self_le {Q : Matrix n n ℝ} (hQ : Q.Po
     simpa using hQ.dotProduct_mulVec_le_trace_mul .one v
   grw [le, ← mul_assoc, mul_comm c, small, one_mul]
   exact hQ.posSemidef.dotProduct_mulVec_nonneg v
-
-theorem PosDef.eventually_le_two_mul {Q : Matrix n n ℝ} (hQ : Q.PosDef) :
-    ∀ᶠ Q' in 𝓝 Q, ∀ v, v ⬝ᵥ Q *ᵥ v ≤ 2 * (v ⬝ᵥ Q' *ᵥ v) := by
-  classical
-  have small : ∀ᶠ Q' in 𝓝 Q, (Q⁻¹ * ((Q - Q')ᵀ * Q⁻¹ * (Q - Q'))).trace ≤ 4⁻¹ :=
-    (Continuous.tendsto (by fun_prop) Q).eventually_le_const (by simp)
-  filter_upwards [small] with Q' small v
-  set D := Q - Q'
-  have nonneg : 0 ≤ v ⬝ᵥ Q *ᵥ v := hQ.posSemidef.dotProduct_mulVec_nonneg v
-  have gram : (Dᵀ * Q⁻¹ * D).PosSemidef := hQ.inv.posSemidef.conjTranspose_mul_mul_same D
-  have close : v ⬝ᵥ D *ᵥ v ≤ v ⬝ᵥ Q *ᵥ v / 2 := by
-    refine le_of_sq_le_sq ?_ (by positivity)
-    grw [dotProduct_comm, hQ.dotProduct_sq_le_inv_mul, ← dotProduct_transpose_mul_mul_mulVec,
-      hQ.dotProduct_mulVec_le_trace_mul gram, small]
-    exact le_of_eq (by ring)
-  rw [sub_mulVec, dotProduct_sub] at close
-  linarith
 
 end Matrix

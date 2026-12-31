@@ -44,8 +44,6 @@ protected theorem bot (p : 0 ≤ H) : 𝒮.Scalar ∅ H ⊥ := ⟨by simp, by si
 include h
 
 theorem pos : 0 < 1 - rk Z := sub_pos.2 h.rk_lt
-protected theorem nonneg : 0 ≤ H := nonneg_of_mul_nonneg_right h.costs.nonneg h.pos
-
 protected theorem mono (l : H ≤ H') : 𝒮.Scalar T H' Z := { h with costs := h.costs.mono (mul_le_mul_of_nonneg_left l h.pos.le) }
 
 theorem of_subset (l : T ⊆ T') (c : T'.Countable) : 𝒮.Scalar T' H Z := ⟨c, On.mono h.on_sites l, h.rk_lt, h.costs⟩

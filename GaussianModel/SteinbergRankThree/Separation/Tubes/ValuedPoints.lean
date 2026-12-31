@@ -42,9 +42,6 @@ theorem act_ofReal (r) (X : 𝓜.Fn.Sub Unit) : 𝓜.act (ofReal 𝓜 r) X = �
 
 variable {𝓜}
 
-theorem eventually_stages {Q : Stage 𝓜 → Prop} : (∀ᶠ s in stages 𝓜, Q s) ↔ ∀ᶠ t in atTop, ∀ (L : Lin) [Tensor L] [ValuedField L], Q ⟨t, L⟩ :=
-  eventually_comap.trans <| eventually_congr <| .of_forall fun _ => ⟨fun h _ _ _ => h _ rfl, fun h s e => by subst e; exact h s.L⟩
-
 @[ext] structure Stage.Pt (s : Stage 𝓜) where
   val : 𝓜.Fn.Sub Unit → s.L.Sub Unit
   isValue : 𝓜.v.IsValue val
@@ -63,14 +60,7 @@ instance : MulAction (tame 𝓜) s.Pt where
 instance : MulAction ArchimedeanGroup₂ s.Pt := .compHom _ (ofReal 𝓜)
 instance : MulAction (centre W) s.Pt := .compHom _ (ofCentre 𝓜)
 
-theorem val_smul (φ : tame 𝓜) (x : s.Pt) (X) : (φ • x).val X = x.val (𝓜.act φ X) := rfl
-theorem val_centre (φ : centre W) (x : s.Pt) (X) : (φ • x).val X = x.val (𝓜.act φ X) := rfl
 theorem val_real (r : ArchimedeanGroup₂) (x : s.Pt) (X) : (r • x).val X = x.val (𝓜.v.act (G.toGt (G.real r)) X) := congrArg x.val (act_ofReal ..)
-
-theorem centre_comm (φ : centre W) (r : ArchimedeanGroup₂) (x : s.Pt) : φ • r • x = r • φ • x := by
-  change ofCentre 𝓜 φ • ofReal 𝓜 r • x = ofReal 𝓜 r • ofCentre 𝓜 φ • x
-  rw [smul_smul, smul_smul]
-  exact congrArg (· • x) (Subtype.ext (commute_translation φ _))
 
 def Same (x y : s.Pt) : Prop := ∀ X, 𝓜.v.const X → x.val X = y.val X
 
@@ -82,60 +72,11 @@ theorem symm : Same y x := fun X c => (h X c).symm
 theorem left (r : ArchimedeanGroup₂) : Same (r • x) y := fun X c => by rw [val_real, 𝓜.v.act_const _ c, h X c]
 theorem right (r : ArchimedeanGroup₂) : Same x (r • y) := (h.symm.left r).symm
 theorem smul (φ : centre W) : Same (φ • x) (φ • y) := fun _ c => h _ (const_act 𝓜 _ c)
-theorem isPair : 𝓜.v.IsPair s.t x.val y.val := ⟨x.isValue, y.isValue, h _, by simpa using x.keeps 1⟩
-
 end Same
-
-theorem exists_same (s : Stage 𝓜) {x y : 𝓜.Fn.Sub Unit → s.L.Sub Unit} (h : 𝓜.Sound s.t x y) : ∃ p q : s.Pt, Same p q ∧ p.val = x ∧ q.val = y := by
-  have e (X) : 𝓜.v.const X → x X = y X := by
-    rw [𝓜.const_eq, SitedFieldEmbedding.range_apply]
-    rintro ⟨Y, rfl⟩
-    exact h.const Y
-  refine ⟨⟨x, h.left, h.keeps⟩, ⟨y, h.right, fun φ X a Y b c d => ?_⟩, e, rfl, rfl⟩
-  simpa only [e _ (const_act 𝓜 φ c), e _ (const_act 𝓜 φ d)] using h.keeps φ X a Y b c d
 
 variable (B : 𝓜.v.regular) (θ : ℝ) (x y z : s.Pt)
 
 def far : ℝ := if 0 < θ then excMod θ (x.val B) (y.val B) else exc (red (x.val B)) (red (y.val B))
-
-theorem far_zero : far B 0 x y = exc (red (x.val B)) (red (y.val B)) := by simp [far]
-
-variable {θ} in
-theorem far_of_pos (p : 0 < θ) : far B θ x y = excMod θ (x.val B) (y.val B) := by simp [far, p]
-
-theorem far_comm : far B θ x y = far B θ y x := by
-  unfold far; split_ifs with p
-  · rw [excMod_swap _ _ p]; simp [x.isValue.rk_eq B.2, y.isValue.rk_eq B.2]
-  · rw [excess_swap₂]; simp [x.isValue.rk_eq B.2, y.isValue.rk_eq B.2]
-
-theorem far_triangle : far B θ x z ≤ far B θ x y + far B θ y z := by
-  unfold far; split_ifs with p
-  exacts [excMod_triangle _ _ _ p, excess_triangle₄ ..]
-
-theorem far_left : far B θ x y ≤ far B θ z x + far B θ z y := far_comm B θ x z ▸ far_triangle ..
-theorem far_right : far B θ x y ≤ far B θ x z + far B θ y z := far_comm B θ z y ▸ far_triangle ..
-
-theorem far_mono : Monotone (far B · x y) := fun θ θ' l => by
-  unfold far; dsimp only; split_ifs with p q q
-  exacts [excMod_mono _ _ l p, (q (p.trans_le l)).elim, red_le_excMod _ _ q, le_rfl]
-
-variable {B x y} in
-theorem exists_depth {a : ℝ} (h : far B 0 x y < a) : ∃ θ > 0, far B θ x y ≤ a := by
-  rw [far_zero] at h
-  obtain ⟨θ, l, p⟩ := (((tendsto_excMod_zero _ _).eventually_le_const h).and self_mem_nhdsWithin).exists
-  exact ⟨θ, p, (far_of_pos B x y p).trans_le l⟩
-
-theorem far_smul_le (φ χ : tame 𝓜) : far B θ (φ • x) (χ • x) ≤ dist (𝓜.act φ B.1) (𝓜.act χ B.1) := by
-  refine le_trans ?_ ((x.isValue.excess_value_le_of_regular (regular_tame φ B.2) (regular_tame χ B.2)).trans (excess_le_dist₂ ..))
-  unfold far; split_ifs with p
-  exacts [reducedExcess_le_excess _ _ p, red.excess_spec_le ..]
-
-theorem eventually_far (u : ArchimedeanGroup₂) {ε : ℝ} (p : 0 < ε) : ∀ᶠ r in 𝓝 u, ∀ {s : Stage 𝓜} (θ) (x : s.Pt), far B θ (r • x) (u • x) ≤ ε :=
-  (Metric.tendsto_nhds.1 (((𝓜.act.continuous B.1).comp (continuous_ofReal 𝓜).subtype_val).tendsto u) ε p).mono fun r h _ θ x =>
-    (far_smul_le B θ x (ofReal 𝓜 r) (ofReal 𝓜 u)).trans h.le
-
-theorem eventually_small {ε : ℝ} (p : 0 < ε) : ∀ᶠ r : ArchimedeanGroup₂ in 𝓝 1, ∀ {s : Stage 𝓜} (θ) (x : s.Pt), far B θ (r • x) x ≤ ε := by
-  simpa only [one_smul] using eventually_far B 1 p
 
 structure Laws (a : ℝ) (O : Set ArchimedeanGroup₂) : Prop where
   pos : 0 < a

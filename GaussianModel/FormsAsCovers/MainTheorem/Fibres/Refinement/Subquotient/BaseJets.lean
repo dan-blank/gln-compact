@@ -26,13 +26,6 @@ structure Stage [Consts Y.C F] {S : Exchange Y.C F} (T : NearSectionPair H S) wh
 variable (Y) in
 def HasLines : Prop := ∀ H, ∀ r > 0, ∃ E : Y.Sheaf H, Prime.Yoneda.HasSectionRanks E r ∧ E.IsTidy (CategoryTheory.CategoryStruct.id E.M) ∧ Nonempty (Second E.M)
 
-theorem HasLines.nonempty_stage (free : HasLines Y) [Consts Y.C F] [Serves Y.C F] {S : Exchange Y.C F} {T : NearSectionPair H S} (h : T.HasPencils) (big : X.IsBig H) (vol : 0 < X.vol (T.deg 1))
-    (𝒪 : Order Y.C F) : Nonempty (Stage T) := by
-  obtain ⟨⟨_, one, -⟩, E, fair, tidy, ⟨σ⟩⟩ := And.intro (free H 1 one_pos) (free H _ (inv_pos.2 vol))
-  obtain ⟨L⟩ : Nonempty (Flat fun _ => E.M) := Model.Over.nonempty_flat big (fun a => (ENNReal.exists_nat_gt (E.finite a)).imp fun _ l _ => l.le) tidy.thick
-  obtain ⟨line, even⟩ := h.isLine L big vol tidy fair fun p => by rw [h.vol_eq rfl one p]; field_simp
-  exact (line.nonempty_trivial 𝒪).map fun R => ⟨_, L, σ, R, even, tidy.thick, big, vol⟩
-
 end
 
 variable {L : Lin} [World L] [Arith L] {F : CoverField L} {𝓣 : F.Two} {G : Set (Op F.lin)} {P₀ P P' : Type} {d₀ d : ℕ} [FormsAsCovers.Graph.Meets d₀ P₀] [Divisors P] [Divisors P']
@@ -84,22 +77,6 @@ abbrev square : ConstantCompositum (toFn H f' β.model) :=
 variable {U} (h : IsBase H B A) (Λ : (thin U.change B).Layout) {K' : (convex P').Convex} (dom' : ∀ v, π' (poles H v) ∈ Deg K')
 
 abbrev finerBaseComparison : NearSectionPair (Y := β.model) K' Λ.exchange := h.baseComparison₂ (β.square U) Λ dom'
-
-theorem hasPencils : (β.finerBaseComparison h Λ dom').HasPencils := h.hasPencils (β.square U) Λ dom'
-
-omit dom' in
-theorem exists_stage (𝒪 : Order Y.C U.F) (big : 0 < X'.vol (π' (poles H 1))) : ∃ (K' : _) (dom' : ∀ v, π' (poles H v) ∈ Deg K'), Nonempty (Stage (β.finerBaseComparison h Λ dom')) := by
-  have c {v} (p : 0 ≤ v) := f'.isPull.convex (h.isConvex p)
-  have dom (v : ℝ × ℝ) : π' (poles H v) ∈ Deg ⟨_, c zero_le_one⟩ := by
-    obtain ⟨a, b⟩ := And.intro (abs_le.1 (le_max_left |v.1| |v.2|)) (abs_le.1 (le_max_right |v.1| |v.2|))
-    generalize max |v.1| |v.2| = m at a b
-    refine ⟨m, ?_, ?_⟩
-    all_goals first
-      | refine Products.Lat.conv (c (v := (m + v.1, m + v.2)) ⟨neg_le_iff_add_nonneg'.1 a.1, neg_le_iff_add_nonneg'.1 b.1⟩) (funext fun p => ?_)
-        obtain ⟨_, k⟩ | k := f'.isPull.1 p <;> simp [k, poles]; ring1
-      | refine Products.Lat.conv (c (v := (m - v.1, m - v.2)) ⟨sub_nonneg.2 a.2, sub_nonneg.2 b.2⟩) (funext fun p => ?_)
-        obtain ⟨_, k⟩ | k := f'.isPull.1 p <;> simp [k, poles]; ring1
-  exact ⟨_, dom, HasLines.nonempty_stage (Y := β.model) β.lines (β.hasPencils h Λ dom) ⟨c zero_le_one, (h.degrees f' dom).nonneg zero_le_one, big⟩ big 𝒪⟩
 
 variable {β h Λ dom'} (S : Stage (β.finerBaseComparison h Λ dom')) {K : (convex P).Convex} (dom : ∀ v, π (poles H v) ∈ Deg K)
 

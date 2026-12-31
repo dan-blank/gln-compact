@@ -160,9 +160,6 @@ theorem triClass_slight (a : Deg H) : Tests.IsTriClass fun E : Y.Cx H =>
 theorem isoError_tw (E : Y.Cx H) (g a b j x) : isoError ((coh j ((tw g).obj E)).act a b x) = isoError ((coh j E).act (a + g) (b + g) x) := by
   simp only [isoError_eq, Language.Thick.rank_tw, len_coh, ← cohomologyLength_twist₂]; rfl
 
-theorem IsThickComplex.tw {E : Y.Cx H} (h : IsThickComplex E) (g) : IsThickComplex ((tw g).obj E) := fun a j =>
-  (h (a + g) j).congr fun _ => by rw [isoError_tw, add_assoc, add_assoc]
-
 theorem isoError_model {E : Y.Cx H} {K j} (i : E.obj ≅ ((Y.all.axes H).Q _).obj K) (e : K.homology j ≅ M) (u : (Y.all.axes H).Saturated K a)
     (v : (Y.all.axes H).Saturated K b) (s) : isoError ((coh j E).act a b (Y.all.of (b - a) s)) = dim M a + dim M b - 2 * reach M a b s := by
   have k {a b} (u : (Y.all.axes H).Saturated K a) (v : (Y.all.axes H).Saturated K b) s : reach M a b s = RamanujanBound.rank ((coh j E).act a b (Y.all.of (b - a) s)) := by

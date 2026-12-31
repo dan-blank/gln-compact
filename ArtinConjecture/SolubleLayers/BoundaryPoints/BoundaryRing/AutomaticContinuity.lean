@@ -159,16 +159,6 @@ theorem Lin.summable [CompleteSpace C] {y : R → C} (h : Lin p O y) {e : ι →
   have : IsUltrametricDist C := .of_normedAlgebra (PadicAlgCl p)
   NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero ((h.tendsto he).zero_mul_isBoundedUnder_le (isBoundedUnder_of ⟨M, hc⟩))
 
-theorem pt_padic (j : ℤ_[p] →+* R) (a : ℤ_[p]) : x (j a) = algebraMap ℚ_[p] _ (a : ℚ_[p]) := by
-  have : Continuous (x.toRingHom.comp j) := AddMonoidHomClass.continuous_of_bound _ 1 fun a => by
-    rcases eq_or_ne a 0 with rfl | h
-    · simp
-    obtain ⟨n, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible h PadicInt.irreducible_p
-    rw [map_mul]
-    exact norm_mul_le_of_le (pt_norm_le x _) (by simp [Disc.norm_p])
-  exact congr_fun (PadicInt.denseRange_natCast.equalizer (h := fun a : ℤ_[p] => algebraMap ℚ_[p] _ (a : ℚ_[p])) this (by fun_prop)
-    (funext fun n => by simp)) a
-
 theorem pt_gen : ∃ (n : ℕ) (t : Fin n → PadicAlgCl p), (∀ i, ‖t i‖ ≤ 1) ∧ ∀ a, ∃ c : Fin n → ℤ_[p], ∑ i, c i • t i = x a := by
   obtain ⟨E, _, hE⟩ : ∃ E : IntermediateField ℚ_[p] (PadicAlgCl p), FiniteDimensional ℚ_[p] E ∧ ∀ a, x a ∈ E := by
     obtain ⟨E, _, hE⟩ := hO.range

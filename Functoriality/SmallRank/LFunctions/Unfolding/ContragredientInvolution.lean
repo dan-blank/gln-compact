@@ -209,7 +209,6 @@ theorem starφ_starφ (φ : NormOneAdelicGL F S0 n → ℂ) : starφ (starφ φ)
 def starρ (ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)) : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ) := pull normOneContragredient ρ
 theorem mem_starρ : φ ∈ starρ ρ ↔ starφ φ ∈ ρ := Iff.rfl
 theorem starφ_mem (h : φ ∈ ρ) : starφ φ ∈ starρ ρ := by rw [mem_starρ, starφ_starφ]; exact h
-theorem starρ_starρ (ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)) : starρ (starρ ρ) = ρ := pull_pull normOneContragredient_involutive ρ
 theorem normOneProjection_starA (hn : 1 ≤ n) (a : AdelicGL F S0 (Fin n)) : pj (adelicContragredient a) = normOneContragredient (pj a) := by
   conv_lhs => rw [eq_splitCentre_mul_normOneProjection hn a, adelicContragredient_mul, adelicContragredient_centralScaling]
   exact normOneProjection_centralScaling_mul hn _ (normOneContragredient (pj a))

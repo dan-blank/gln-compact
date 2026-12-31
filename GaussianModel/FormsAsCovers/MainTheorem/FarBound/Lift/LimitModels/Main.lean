@@ -63,10 +63,6 @@ structure Holds (β : Bridge A) (T : ∀ V : Values, 𝔸.Mod V.R → ℝ) (w : 
   close (V : Values) {Y} : P.D.Has Y → Inv β.charts Y → β.far.Has Y → |P.t V Y - T V Y| ≤ w * Transport.size P.D.h Y
   near : ∃ F, Nonempty ((β.joint P.D eq).Near Z.e F η) ∧ β.far.Has F ∧ w * Transport.size P.D.h F ≤ η
 
-variable (𝓐 Z η η') in
-def Linked (Z' : Ops (Sym A) (Spaces V'.R)) : Prop := ∃ (β : Bridge A) (T : ∀ V : Values, 𝔸.Mod V.R → ℝ), ∃ w ∈ Set.Icc 0 (huge r)⁻¹,
-  (∀ V, β.far.IsTest (T V)) ∧ preservedPolynomials β ⊆ 𝓐 ∧ P.Holds η Z β T w ∧ P'.Holds η' Z' β T w
-
 end Part
 
 variable (P P' : K → Part A) (w : K → Λ → ℤ) {F : K → 𝔸.Mod V.R} {Z : Words.Ops (Sym A) V} {Z' : Words.Ops (Sym A) V'}
@@ -97,35 +93,5 @@ theorem len_le_of_near {X : Words.Ops (Sym A) V'} {Y : Words.Ops (Sym A) V''} {N
   have := Preadditive.epi_of_isZero_cokernel q (len_eq_zero_iff.1 (z.antisymm (len_nonneg _)))
   have := huge_pos (r := r)
   grw [← l]; exact length_le_of_epi ((P k).test _) (c.near (n k)) q φ
-
-theorem tied {L : Layout Γ (Sym A) Λ} {X Y : Words.Ops Γ V''} {m T U} {s s' : ℝ} (link : ∀ k, (P k).Linked η η' 𝓐 (P' k) Z.spaces Z'.spaces)
-    (v : L.Valid X) (v' : L.Valid Y) (pos : 0 < γ) (p : 0 < s) (p' : 0 < s') (l : s * η ≤ γ) (l' : s' * η' ≤ γ)
-    (near : Words.Near .univ γ (s • Z.type) (X.comap (L.arr m)).type) (near' : Words.Near .univ γ (s' • Z'.type) (Y.comap (L.arr m)).type)
-    (long : s * (ruleOf P w).len Z ≤ (ruleOf P w).len (X.comap (L.arr m)) + γ) (long' : s' * (ruleOf P' w).len Z' ≤ (ruleOf P' w).len (Y.comap (L.arr m)) + γ)
-    (sub : T ⊆ (Orders.polys {g | L.tag m g = 1} : Set (FreeRing Γ)) ∪ .range .of) (tie : X.IsApproximateGraph Y (FreeRing.map (L.arr m) '' 𝓐 ∪ T) γ U) :
-    L.Tied T (10 * (Fintype.card K * huge r) * (Fintype.card K * huge r + 3) * γ) ((ruleOf P w).type L [m] X) ((ruleOf P' w).type L [m] Y) := by
-  lift s to ℝ≥0 using p.le; lift s' to ℝ≥0 using p'.le
-  have := huge_pos (r := r)
-  have _ := mul_pos this pos
-  have _ : 0 ≤ Fintype.card K * huge r * γ := by positivity
-  obtain ⟨δ, e⟩ : ∃ δ, δ = (Fintype.card K * huge r + 3) * γ := ⟨_, rfl⟩
-  have side {P : K → Part A} {V k β T u η} {s : ℝ≥0} {Z : Words.Ops _ V} {X : Words.Ops _ V''} (h : (P k).Holds η Z.spaces β T u) (p : 0 < s) (l : s * η ≤ γ)
-      (near : Words.Near .univ γ ((s : ℝ) • Z.type) X.type) (long : s * (ruleOf P w).len Z ≤ (ruleOf P w).len X + γ) : ∀ᶠ W : LimitModel in valueSystemUltrafilter,
-      (Bridge.ApproximatingLocalClass.mk _ _ h.eq ((P k).test W.U) (h.close _)).Holds ((W.ops V s).obj Z.spaces).e δ ∧ (∃ φ : (W.ops V s).obj Z.spaces ⟶ (W.ops _ 1).obj X.spaces, isoError φ ≤ δ) ∧
-        (P k).family.c _ ((W.ops V s).obj Z.spaces) ≤ (P k).family.c _ ((W.ops _ 1).obj X.spaces) + δ := by
-    have one := Finset.single_le_sum (fun k _ => sub_nonneg.2 ((P k).family.le_of_onto near.1)) (Finset.mem_univ k)
-    rw [rule_len, rule_len] at long
-    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at one
-    change _ + huge r * γ - _ ≤ _ + huge r * _ - _ at one
-    obtain ⟨F, ⟨n⟩, far, size⟩ := h.near
-    filter_upwards [eventually_copy F s, eventually_near near, ((P k).family.tendsto V s Z.spaces).eventually_lt (((P k).family.tendsto_one _ X.spaces).add_const δ) (by linarith)]
-      with W c ⟨φ, _⟩ lt
-    exact ⟨⟨_, ⟨nearOf (c.near n) (𝟙 _) (by rw [isoError_of_isIso]; linarith)⟩, c.has far, by grw [c.size, mul_left_comm, size]; linarith⟩, ⟨φ, by linarith⟩, lt.le⟩
-  rw [show 10 * _ * _ * γ = Fintype.card K * (10 * huge r * δ) by rw [e]; ring]
-  refine rule_tied w v v' sub tie fun k => ?_
-  obtain ⟨β, T, u, small, test, sub, h, h'⟩ := link k
-  filter_upwards [side h p l near long, side h' p' l' near' long'] with W ⟨x, ⟨φ, a⟩, b⟩ ⟨x', ⟨φ', a'⟩, b'⟩
-  exact passes (b := ⟨_, _, h.eq, (P k).test W.U, h.close _⟩) (b' := ⟨_, _, h'.eq, (P' k).test W.U, h'.close _⟩) (γ := δ) (test _) small (by linarith)
-    x x' φ φ' a a' b b' sub (by linarith)
 
 end FormsAsCovers.Summit.Far.Lift.Worlds

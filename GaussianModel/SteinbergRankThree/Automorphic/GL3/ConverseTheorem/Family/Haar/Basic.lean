@@ -29,10 +29,6 @@ theorem Unimodular.lintegral_mul_right (hH : Unimodular H) (h : IsHaar H μ) (ha
     ∫⁻ g, F (g * a) ∂μ = ∫⁻ g, F g ∂μ :=
   MeasurePreserving.lintegral_comp_emb ⟨measurable_mul_const a, hH.map_mul_right h a ha⟩ (measurableEmbedding_mulRight a) F
 
-theorem Unimodular.integral_mul_right [NormedSpace ℝ E] (hH : Unimodular H) (h : IsHaar H μ) (ha : a ∈ H) (F : G k n → E) :
-    ∫ g, F (g * a) ∂μ = ∫ g, F g ∂μ :=
-  MeasurePreserving.integral_comp ⟨measurable_mul_const a, hH.map_mul_right h a ha⟩ (measurableEmbedding_mulRight a) F
-
 namespace Haar
 
 theorem exists_model (P : Subgroup (G k n)) (hP : IsClosed (P : Set (G k n))) : ∃ m, IsHaar (P : Set (G k n)) m ∧
@@ -154,9 +150,6 @@ theorem Unimodular.map_inv (hH : Unimodular H) (h : IsHaar H μ) : μ.map (·⁻
 
 theorem Unimodular.lintegral_inv (hH : Unimodular H) (h : IsHaar H μ) (F : G k n → ℝ≥0∞) : ∫⁻ g, F g⁻¹ ∂μ = ∫⁻ g, F g ∂μ :=
   MeasurePreserving.lintegral_comp_emb ⟨measurable_inv, hH.map_inv h⟩ measurableEmbedding_inv F
-
-theorem IsClosedSub.unimodular_of_comm (hH : IsClosedSub H) (h : ∀ a ∈ H, ∀ b ∈ H, a * b = b * a) : Unimodular H :=
-  ⟨hH, fun hμ a ha => (Measure.map_congr ((isHaar_ae_mem hμ).mono fun g hg => h g hg a ha)).trans (hμ.invariant a ha)⟩
 
 theorem IsClosedSub.unimodular_of_isCompact (hH : IsClosedSub H) (h : IsCompact H) : Unimodular H := by
   refine ⟨hH, fun {μ} hμ a ha => ?_⟩

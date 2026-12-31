@@ -6,26 +6,6 @@ namespace ProPGrothendieck.ProSigmaFreeGroups
 open AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.CurveSurfaceGroup IntermediateField CurvesBelowTowersStatements ProPGrothendieck.ProSigmaSurfaceGroups
 open AbsoluteGrothendieck.L0 (Qb)
 
-example : (∀ (K Ω : Type) [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [CharZero (algebraicClosure K Ω)]
-    [IsAlgClosed (algebraicClosure K Ω)] (L : IntermediateField K Ω) (C : Set (ValuationSubring L)) (p : ℕ) [Fact p.Prime]
-    (_ : algebraicClosure K Ω →+* PadicAlgCl p) (P : Set ℕ) (n : ℕ) (S : Finset (Place (algebraicClosure K Ω) (GeometricFunctionField L))),
-    Cv L C → IsFunctionFieldOfGenus (algebraicClosure K Ω) (GeometricFunctionField L) n →
-    (S : Set (Place (algebraicClosure K Ω) (GeometricFunctionField L))) = {V | V.1.comap (geometricFunctionFieldInclusion L) ∈ C} → S ≠ ∅ →
-    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (_ : T2Space G) (h : Ge L →* G),
-      Continuous h ∧ Function.Surjective h ∧ (∀ s, h s = 1 ↔ s ∈ NuS L C P) ∧ ∃ a : Fin (2 * n + S.card - 1) → G,
-        ∀ (H : Type) [Group H] [Finite H], (∀ q, q.Prime → q ∣ Nat.card H → q ∈ P) →
-          ∀ α, ∃! t : G →* H, IsLocallyConstant t ∧ t ∘ a = α) ↔ OpenCurveProPFree := by
-  constructor
-  · intro H K Ω _ _ _ _ _ _ _ L C hC p _ P n r S ⟨ι⟩ hn hS h0 hr
-    obtain rfl : r = 2 * n + S.card - 1 := by omega
-    obtain ⟨G, _, _, _, _, h, h1, h2, h3, a, h4⟩ := H K Ω L C p ι P n S hC hn (Set.ext hS) h0.ne_empty
-    exact ⟨G, _, _, ‹_›, ‹_›, a, h, h4, h1, h2, Subgroup.ext h3⟩
-  · intro H K Ω _ _ _ _ _ _ _ L C p _ ι P n S hC hn hS h0
-    have h0 := Finset.nonempty_iff_ne_empty.2 h0
-    have := h0.card_pos
-    obtain ⟨G, _, _, _, _, a, h, h4, h1, h2, h3⟩ := H K Ω L C hC p P n (2 * n + S.card - 1) S ⟨ι⟩ hn (Set.ext_iff.1 hS) h0 (by omega)
-    exact ⟨G, _, _, ‹_›, ‹_›, h, h1, h2, fun s => by rw [← h3]; rfl, a, h4⟩
-
 theorem exists_free_quotient_unramified_off {k M Ω : Type} [Field k] [CharZero k] [IsAlgClosed k] [Field M] [Algebra k M] [Field Ω] [Algebra M Ω]
     [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω] {p : ℕ} [Fact p.Prime] (hι : Nonempty (k →+* PadicAlgCl p)) {n r : ℕ} (hn : IsFunctionFieldOfGenus k M n)
     (S : Finset (Place k M)) (h0 : S.Nonempty) (hr : 2 * n + S.card = r + 1) :

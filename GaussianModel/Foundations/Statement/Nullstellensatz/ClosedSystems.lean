@@ -11,23 +11,6 @@ def ExistsFlatSpecialisation : Prop := ∀ (K : Lin) [Tensor K] [Complete K], Ri
     (∀ b, ρ.LawSupportedIn (Iic b) → ρ'.LawSupportedIn (Iic b)) ∧ entropy ρ ≤ entropy ρ' ∧
     ∀ d C, P.IsTest d C → Flag.pair (P.statePower ρ d) (img E.j.toEmb C) ≤ Flag.pair (P.statePower ρ' d) (img E'.j.toEmb C)
 
-structure ClosedSystem (K : Lin) [Sited K] where
-  P : Spins
-  bounds : Set ℝ
-  nonempty : bounds.Nonempty
-  entropies : Set ℝ
-  I : Type
-  d : I → ℕ
-  C : I → RankOneConstantFlag K
-  isTest (i) : P.IsTest (d i) (C i)
-  θ : I → ℝ
-
-structure ClosedSystem.Solves (s : ClosedSystem K) (j : SitedFieldEmbedding K L) (ρ : RankOneConstantFlag L) : Prop where
-  state : IsState (s.P.sites {0}) ρ
-  bound : ∀ b ∈ s.bounds, ρ.LawSupportedIn (Iic b)
-  entropy : ∀ h ∈ s.entropies, h ≤ entropy ρ
-  pair (i) : s.θ i ≤ Flag.pair (s.P.statePower ρ (s.d i)) (img j.toEmb (s.C i))
-
 def Family.steps [Complete L] {I : Type} (C : I → RankOneConstantFlag L) : Family (fun _ => I × ℝ) L := fun n a => ((C a.1).above a.2).pow (Fin n)
 
 variable {J : Type} {ι : J → Type} [∀ a, Finite (ι a)]

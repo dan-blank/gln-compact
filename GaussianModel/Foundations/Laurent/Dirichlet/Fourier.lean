@@ -39,13 +39,6 @@ theorem schur (M) : ∫ x, (M * ρ.hom x).trace ∂ν = fourier ρ ν * M.trace 
   simp only [one_mul] at one
   simp [fourier, integral_div, e, one, k, this]
 
-theorem norm_le : ‖fourier ρ ν‖ ≤ 1 := by
-  have := h.1
-  refine (norm_integral_le_of_norm_le_const (C := 1) (.of_forall fun x => ?_)).trans (by simp)
-  rw [norm_div]
-  exact div_le_one_of_le₀ ((norm_sum_le_of_le _ fun i _ => entry_norm_bound_of_unitary
-    (mem_unitaryGroup_iff.2 (by rw [ρ.star_eq, ← map_mul]; simp)) i i).trans (by simp)) (by simp)
-
 end Central
 
 end GaussianFoundations.Laurent.Dirichlet

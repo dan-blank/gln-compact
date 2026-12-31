@@ -78,8 +78,4 @@ theorem largestTower_iff_of_constantExtension (r : ℕ) : Max T r ↔ Max U r :=
     obtain ⟨g, hg⟩ := exists_place_restriction_meetsBranchOrbits_image c r1 r2 T.lin U.lin T.inj e.eqv
     exact ⟨n, S.image g, (gn_iff_constant_extension e n).2 h1, h2.image g, by have := S.card_image_le (f := g); omega, hg S h4⟩
 
-theorem unramified_iff_of_constantExtension : Unr T ↔ Unr U := by
-  obtain ⟨n, hn⟩ := T.curveCondition
-  have h := (glu_holds₂ k k' G ι T T U U J J e e).2.2.2.2 n
-  exact ⟨fun u => (h.1 ⟨hn, u⟩).2, fun u => (h.2 ⟨(gn_iff_constant_extension e n).1 hn, u⟩).2⟩
 end ProPGrothendieck.FreeGroupTowers

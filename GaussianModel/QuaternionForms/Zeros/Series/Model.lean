@@ -55,31 +55,7 @@ def coord (k : κ) (x : Pt F.Alg) : ℝ≥0∞ := x.len (F.fn k)
 @[simp] theorem act_var (i) : F.variety.act (F.var i) = .X i := F.model.act_var i
 @[simp] theorem act_fn (k) : F.variety.act (F.fn k) = F k := F.model.act_fn k
 
-theorem param_var (i) : F.variety.Param i 1 (F.var i) := F.model.param.2 ⟨1, .X, by simp, ⟨one_pos, by simp, by simp, by simp⟩, Polynomial.aeval_X (F.var i)⟩
-theorem depth_eq (i x) : F.variety.depth i x = x.len (F.var i) := by simp [(F.param_var i).len_eq]
 @[fun_prop] theorem continuous_coord (k) : Continuous (F.coord k) := continuous_len_scalar (F.smul_fn · k)
-
-theorem generate (Q : Subring F.Alg) (p : ∀ c, F.variety.alg c ∈ Q) (q : ∀ i, Sum.elim F.var F.fn i ∈ Q) : ∀ a, a ∈ Q :=
-  F.model.generate Q p (fun i => q (.inl i)) fun k => q (.inr k)
-
-end
-
-section
-variable {F : SeriesFamily B ι κ} {H : SeriesFamily B₁ ι₁ κ₁} {G : SeriesFamily B' ι' κ'}
-
-structure Sends (π : F.variety.Hom G.variety) (j : κ → κ') : Prop where
-  var (i) : π.ring (F.var i) = G.var (π.line i)
-  fn (k) : π.ring (F.fn k) = G.fn (j k)
-
-variable {π : F.variety.Hom G.variety} {σ : H.variety.Hom G.variety} {j : κ → κ'} {j₁ : κ₁ → κ'}
-
-theorem Sends.coord (h : Sends π j) (k) (x : Pt G.Alg) : F.coord k (x.comap π.ring) = G.coord (j k) x := congrArg x.len (h.fn k)
-
-theorem Sends.fixed (h : Sends π j) (g : 𝔖) (e : g • (fun k => G (j k)) = fun k => G (j k)) :
-    g • (germ G.variety.act).comap π.ring = (germ G.variety.act).comap π.ring :=
-  germ_scalars (ρ := g • G.variety.act.comp π.ring.toAct) (τ := G.variety.act.comp π.ring.toAct) _ (by simp) F.generate
-    (by rw [← Germ.smul_germ, ← Germ.comap_germ, Germ.comap_copy, ← Germ.comap_comp, germ_base π.ring_alg, Germ.copy_of])
-    (by simpa [Act.smul_apply, h.var, h.fn] using congrFun e)
 
 end
 

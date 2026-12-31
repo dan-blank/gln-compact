@@ -36,9 +36,6 @@ theorem span_ex {X Y : Type} {A : Set (X → ℂ)} {S : Submodule ℂ (Y → ℂ
 theorem ind_ev {β : SymplecticTransfer.Blocks n} {d : Fin β.r → Md 𝕜} {o} : ∀ f ∈ ind β d o, ∃ F ∈ leviTensor d,
     ∀ p l, InP β o l p → f p = dl β l * F l :=
   span_ex _ _ fun f h => let ⟨F, a, e⟩ := h.2.2 1 (one_mem _); ⟨F, a, fun p l q => (congrArg f (mul_one p)).symm.trans (e l p q)⟩
-def d2 (x y : Md 𝕜) : Fin 2 → Md 𝕜
-  | 0 => x
-  | 1 => y
 end AutomorphicRepresentationsGL.ShintaniLocalBaseChange
 end
 end

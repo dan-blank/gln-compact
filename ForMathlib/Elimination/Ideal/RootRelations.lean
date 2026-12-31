@@ -1,4 +1,4 @@
-import ForMathlib.Elimination.Specialization.BoundedGenericPoints
+import ForMathlib.Elimination.Root.Family
 
 open MvPolynomial Set
 

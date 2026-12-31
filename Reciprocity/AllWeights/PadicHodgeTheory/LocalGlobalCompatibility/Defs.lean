@@ -1,4 +1,5 @@
-import Reciprocity.FontaineMazur.Automorphy.CMFields.Statement
+import Reciprocity.FontaineMazur.Automorphy.CMFields.PlacesOverEll.Statement
+import Reciprocity.FontaineMazur.Automorphy.CMFields.InfinitePlaces.Statement
 
 open NumberField IsDedekindDomain Polynomial Matrix Filter Topology FontaineMazurTheory.Automorphy.CMFields FontaineMazurTheory.Local FontaineMazurTheory.Local.Parameters.AtEll
 

@@ -28,8 +28,6 @@ theorem EntriesVanishBelowDistance.neg {s : ℤ} {M : Matrix (Fin n) (Fin n) A} 
   fun i j h => by rw [Matrix.neg_apply, a i j h, neg_zero]
 theorem EntriesVanishBelowDistance.sub {s : ℤ} {M N : Matrix (Fin n) (Fin n) A} (a : EntriesVanishBelowDistance k s M) (b : EntriesVanishBelowDistance k s N) : EntriesVanishBelowDistance k s (M - N) := by
   rw [sub_eq_add_neg]; exact a.add b.neg
-theorem EntriesVanishBelowDistance.smul {s : ℤ} {M : Matrix (Fin n) (Fin n) A} (a : EntriesVanishBelowDistance k s M) (c : A) : EntriesVanishBelowDistance k s (c • M) :=
-  fun i j h => by rw [Matrix.smul_apply, a i j h, smul_zero]
 theorem EntriesVanishBelowDistance.mono {s t : ℤ} (h : t ≤ s) {M : Matrix (Fin n) (Fin n) A} (a : EntriesVanishBelowDistance k s M) : EntriesVanishBelowDistance k t M :=
   fun i j h' => a i j (by omega)
 theorem EntriesVanishBelowDistance.mul {s t : ℤ} {M N : Matrix (Fin n) (Fin n) A} (a : EntriesVanishBelowDistance k s M) (b : EntriesVanishBelowDistance k t N) :

@@ -92,8 +92,6 @@ theorem add {f g : X i ⟶ X j} {u v} (a : h.Rel f u) (b : h.Rel g v) : h.Rel (f
 theorem sum {f : ι → (X i ⟶ X j)} {u : ι → _} (a : ∀ k, h.Rel (f k) (u k)) : h.Rel (∑ k, f k) (∑ k, u k) :=
   Finset.sum_hom_rel (h.zero i j) fun _ _ _ => h.add (a _)
 
-theorem unique {f : X i ⟶ X j} {u v} (a : h.Rel f u) (b : h.Rel f v) : (h.obj j).dim (u - v).range = 0 := by simpa using h.rank (h.sub a b)
-
 theorem act {ω : G → End (X i)} {ω'} (a : ∀ g, h.Rel (i := i) (j := i) (ω g) (ω' g)) (y) : h.Rel (Hall.act (FreeRing.lift ω) y) (Ops.act ⟨_, ω'⟩ y) := by
   induction y with
   | neg_one => simpa using h.sub (h.zero i i) (h.id i)

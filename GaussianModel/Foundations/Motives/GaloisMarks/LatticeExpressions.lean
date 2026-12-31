@@ -32,9 +32,6 @@ theorem size_pos : 0 < t.size := one_pos.trans_le t.one_le_size
 
 theorem sum_le {c : ℝ} (h : ∀ i, f i ≤ c) : t.sum f ≤ t.size * c := by induction t <;> simp [h] <;> linarith
 theorem sum_mono (h : ∀ i, f i ≤ g i) : t.sum f ≤ t.sum g := by induction t <;> simp [h] <;> linarith
-theorem sum_nonneg (h : ∀ i, 0 ≤ f i) : 0 ≤ t.sum f := by induction t <;> simp [h] <;> linarith
-theorem sum_div (c : ℝ) : t.sum f / c = t.sum fun i => f i / c := by induction t <;> simp [add_div, *]
-
 theorem eval_mono (h : ∀ i, x i ≤ y i) : t.eval x ≤ t.eval y := by induction t <;> simp only [eval, h] <;> gcongr
 @[simp] theorem eval_const (a : α) : t.eval (fun _ => a) = a := by induction t <;> simp [*]
 theorem le_eval {a : α} (h : ∀ i, a ≤ x i) : a ≤ t.eval x := t.eval_const a ▸ t.eval_mono h

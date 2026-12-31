@@ -24,8 +24,6 @@ protected theorem sub (h : IsPiecewiseLinear f) (k : IsPiecewiseLinear g) : IsPi
 
 protected theorem inf (h : IsPiecewiseLinear f) (k : IsPiecewiseLinear g) : IsPiecewiseLinear fun z => f z ⊓ g z := by simpa [max_neg_neg] using (h.neg.sup k.neg).neg
 
-protected theorem abs (h : IsPiecewiseLinear f) : IsPiecewiseLinear fun z => |f z| := h.sup h.neg
-
 protected theorem sum (h : ∀ a ∈ S, IsPiecewiseLinear (F a)) : IsPiecewiseLinear fun z => ∑ a ∈ S, F a z :=
   (Finset.sum_induction F IsPiecewiseLinear (fun _ _ => .add) .zero h).congr (by simp)
 
@@ -51,16 +49,6 @@ theorem exists_rat (h : IsPiecewiseLinear f) (z) : ∃ q : ℚ, f z = q := by
   | sup _ _ a b => obtain ⟨p, a⟩ := a; obtain ⟨q, b⟩ := b; exact ⟨p ⊔ q, by simp [a, b]⟩
 
 end IsPiecewiseLinear
-
-theorem affine_combination (h : f ∈ affines ι) {c : α → ℝ} {x : α → Pt ι} (e : ∀ i u, z i u = ∑ a ∈ S, c a * x a i u) : f z = ∑ a ∈ S, c a * f (x a) := by
-  induction h using Submodule.span_induction with
-  | mem _ h =>
-    obtain ⟨i, b, -, rfl⟩ := h
-    simp only [Pos.log, e, Finset.mul_sum, mul_finsum, mul_left_comm (c _)]
-    exact finsum_sum_comm _ _ fun a _ => (x a i).finite.subset fun _ n => right_ne_zero_of_mul (right_ne_zero_of_mul n)
-  | zero => simp
-  | add _ _ _ _ a b => simp [a, b, mul_add, Finset.sum_add_distrib]
-  | smul _ _ _ a => simp [a, Finset.mul_sum, mul_left_comm]
 
 namespace Mesh
 
@@ -89,11 +77,7 @@ variable {M}
 
 protected theorem congr (h : M.Linear f) (e : ∀ z, f z = g z) : M.Linear g := funext e ▸ h
 
-protected theorem const (c : ℝ) : M.Linear fun _ => c := fun z => by rw [← finsum_mul, M.sum, one_mul]
-
 protected theorem coord (i u) : M.Linear fun z => z i u := fun z => (M.coord z i u).symm
-
-protected theorem affine (h : f ∈ affines ι) : M.Linear f := M.linear_iff.2 fun z => affine_combination h fun i u => M.linear_iff.1 (.coord i u) z
 
 protected theorem hat (x) : M.Linear (M.hat x) := M.linear_iff.2 fun z => by
   classical
@@ -106,8 +90,6 @@ protected theorem neg (h : M.Linear f) : M.Linear fun z => -f z := M.meshLinearF
 protected theorem sub (h : M.Linear f) (k : M.Linear g) : M.Linear fun z => f z - g z := M.meshLinearFunctions.sub_mem h k
 
 protected theorem mul (h : M.Linear f) (c : ℝ) : M.Linear fun z => c * f z := M.meshLinearFunctions.smul_mem c h
-
-theorem mul_const (h : M.Linear f) (c : ℝ) : M.Linear fun z => f z * c := (h.mul c).congr fun _ => mul_comm ..
 
 protected theorem sum (h : ∀ a ∈ S, M.Linear (F a)) : M.Linear fun z => ∑ a ∈ S, F a z := Linear.congr (M.meshLinearFunctions.sum_mem h) (by simp)
 

@@ -215,12 +215,6 @@ variable {a b : HeightOneSpectrum (𝓞 K) → ℝ}
 @[simp] theorem primeAverage_zero : primeAverage (fun _ : HeightOneSpectrum (𝓞 K) ↦ 0) = 0 := by
   simp [primeAverage]
 
-theorem primeAverage_add (ha : HasFiniteSupport a := by fun_prop)
-    (hb : HasFiniteSupport b := by fun_prop) :
-    primeAverage (fun v ↦ a v + b v) = primeAverage a + primeAverage b := by
-  simp only [primeAverage, add_mul]
-  rw [finsum_add_distrib (by fun_prop) (by fun_prop), add_div]
-
 theorem primeAverage_sub (ha : HasFiniteSupport a := by fun_prop)
     (hb : HasFiniteSupport b := by fun_prop) :
     primeAverage (fun v ↦ a v - b v) = primeAverage a - primeAverage b := by
@@ -344,21 +338,8 @@ theorem truncatedCount_coe (S : Finset (HeightOneSpectrum (𝓞 K))) :
 @[simp] theorem truncatedCount_empty : truncatedCount (∅ : Set (HeightOneSpectrum (𝓞 K))) = 0 := by
   simp [truncatedCount]
 
-theorem truncatedCount_of_infinite (hS : S.Infinite) : truncatedCount S = 0 := by
-  rw [truncatedCount, finsum_mem_eq_zero_of_infinite (hS.mono fun v hv ↦ ⟨hv, v.logNorm_pos.ne'⟩),
-    zero_div]
-
 theorem truncatedCount_nonneg : 0 ≤ truncatedCount S :=
   div_nonneg (finsum_nonneg fun v ↦ finsum_nonneg fun _ ↦ v.logNorm_pos.le) (Nat.cast_nonneg _)
-
-theorem truncatedCount_union_le : truncatedCount (S ∪ T) ≤ truncatedCount S + truncatedCount T := by
-  obtain infinite | finite := (S ∪ T).infinite_or_finite
-  · rw [truncatedCount_of_infinite infinite]
-    exact add_nonneg truncatedCount_nonneg truncatedCount_nonneg
-  obtain ⟨hS, hT⟩ := Set.finite_union.1 finite
-  have : truncatedCount (S ∪ T) + truncatedCount (S ∩ T) = truncatedCount S + truncatedCount T := by
-    simp only [truncatedCount, ← add_div, finsum_mem_union_inter hS hT]
-  linarith [truncatedCount_nonneg (S := S ∩ T)]
 
 theorem truncatedCount_le_log_of_residueChar_dvd {n : ℕ} (hn : n ≠ 0)
     (dvd : ∀ v ∈ S, v.residueChar ∣ n) : truncatedCount S ≤ log n := by

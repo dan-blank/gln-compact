@@ -75,10 +75,6 @@ theorem times_sum_packed {γ : Type} [Fintype γ] (β : γ ↪ I) {n : γ → Ω
   · rw [Finset.sum_smul]; exact sum_mem fun k _ => mem_iSup_of_mem k ⟨ξ, m, rfl⟩
   · simp [← mul_smul, packed, Finset.sum_mul, mul_assoc, (c _ _ _ _).eq, u.mul']
 
-theorem pack_pi {α : I ↪ I} (e : ∀ i, α i = i) (h : Stable E X) : (Submodule.pi .univ fun _ => X).map (Y.pack α o E) = X :=
-  le_antisymm (map_le_iff_le_comap.2 fun ξ m => by rw [mem_comap, pack_apply]; exact sum_mem fun i _ => h _ _ (m i trivial)) fun ξ m =>
-    ⟨fun i => E o i • ξ, fun i _ => h o i m, by simp [pack_apply, e, ← mul_smul, u.mul, ← Finset.sum_smul, u.sum]⟩
-
 end Space
 
 theorem spanOf_map {R Λ V 𝔻 Ω : Type} [Ring R] [Ring Λ] [AddCommGroup V] [Module R V] [Module Λ V] [SMulCommClass R Λ V] [AddCommGroup 𝔻]

@@ -14,8 +14,6 @@ inductive Tower (M : Rep.{0} Λ G) : ℕ → ∀ V : Rep.{0} Λ G, (V ⟶ V) →
 
 def Step (m : ℕ) (V V' : Rep.{0} Λ G) : Prop := ∃ φ, Tower V m V' φ ∧ ∀ x, φ.hom x = D • x
 
-def Near (V V' : Rep.{0} Λ G) : Prop := ∃ α : V.V ≃ₗ[Λ] V'.V, ∀ g x, α (V.ρ g x) - V'.ρ g (α x) ∈ I • (⊤ : Submodule Λ V'.V)
-
 section
 variable {F : Type} [NormedField F] (χ : Fin N → Fˣ →* Λˣ)
 

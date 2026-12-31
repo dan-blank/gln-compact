@@ -55,8 +55,6 @@ variable {f}
 
 theorem Holds.closure (k : f.Holds U) : f.Holds ((𝔤).closure U) := fun c m l => closure_keeps _ (k c m l)
 
-theorem Holds.inf (a : f.Holds U) (b : f.Holds V) : f.Holds (U ⊓ V) := fun c m l => inf_le_inf (a c m l) (b c m l)
-
 theorem Holds.iInf {U : ι → Submodule A.R (f.AmbientQuotient A p)} (k : ∀ i, f.Holds (U i)) : f.Holds (⨅ i, U i) := fun c m l =>
   (iInf_mono (k · c m l)).trans (Submodule.comap_iInf ..).ge
 

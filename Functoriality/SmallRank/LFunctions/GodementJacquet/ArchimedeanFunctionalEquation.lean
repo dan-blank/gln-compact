@@ -35,41 +35,6 @@ theorem zk_hat_PG_eq (T : Tau τ d a) (μ : Measure (Mt 𝕜 n)) [μ.IsAddHaarMe
   simp only [zk, hat, PolynomialGaussian, ft T, det_real_smul, map_mul]
   generalize s - (n + 1) / 2 = v at this ⊢
   field_simp
-theorem gj1 (T : Tau τ d a) (μ : Measure (Mt 𝕜 n)) [μ.IsAddHaarMeasure] {χ : Fin n → 𝕜 → ℂ} {Γ Γ' Γ₁ Γ₁' h : ℂ → ℂ} {σ : ℝ}
-    (P : PP ι n) {m : ℕ} {z : Fin m → ℂ} {l : Fin m → ℂ → ℂ} (hσ : (n + 1) / 2 ≤ σ) (hz : ∀ j, σ < (z j).re)
-    (hl : ∀ j, Differentiable ℂ (l j)) (H : ∀ F, Coef χ F → (∀ j, Integrable (fun x => ev τ x P * gs π x * DetTwistedFunction F (om 𝕜 (z j - (n + 1) / 2)) x) μ) ∧
-      (∀ s : ℂ, σ < s.re → GaussianPolynomialIntegral μ τ F (om 𝕜 (s - (n + 1) / 2)) P =
-        Γ s * ∑ j, l j s * GaussianPolynomialIntegral μ τ F (om 𝕜 (z j - (n + 1) / 2)) P) ∧ ∀ s : ℂ, s.re < -σ →
-      GaussianPolynomialIntegral μ τ (F ∘ SymplecticTransfer.starGL) (om 𝕜 (1 - s - (n + 1) / 2)) (FF d P) = Γ' s * ∑ j, l j s * GaussianPolynomialIntegral μ τ F (om 𝕜 (z j - (n + 1) / 2)) P)
-    (hh : Differentiable ℂ h) (e1 : ∀ s, Γ s = Γ₁ s * h s)
-    (e2 : ∀ s, (om 𝕜 (1 - s - (n + 1) / 2) (((dk 𝕜 : ℝ) : 𝕜) ^ n))⁻¹ * (∏ a, χ a (dk 𝕜 : ℝ)) * Γ' s = Γ₁' s * h s) :
-    GodementJacquetEntireKernel μ χ (PolynomialGaussian τ P) Γ₁ fun s => (∫ x, gs π x ∂μ) * (|((dk 𝕜 : ℝ) ^ Module.finrank ℝ (Mt 𝕜 n))⁻¹| : ℝ) * Γ₁' s := by
-  have r0 := (realDegree_pos₃ (𝕜 := 𝕜)).ne'
-  refine ⟨σ, m, fun j => zk (PolynomialGaussian τ P) (z j), fun j s => h s * l j s, fun j => integrable_zk_PG T.nm μ P (hσ.trans (hz j).le),
-    fun j => hh.mul (hl j), fun s hs => integrable_zk_PG T.nm μ P (hσ.trans hs.le), fun s hs => ?_, fun F hF => ⟨fun j => ((H F hF).1 j).congr (.of_forall fun x => by simp only [zk, PolynomialGaussian, DetTwistedFunction]; ring), fun s hs => ?_, fun s hs => ?_⟩⟩
-  · rw [_root_.funext (zk_hat_PG_eq T μ P (1 - s))]
-    exact ((integrable_zk_PG T.nm μ _ (by simp; linarith)).comp_smul r0).const_mul _
-  · simp only [integral_zk_mul_eq_Zf, (H F hF).2.1 s hs, e1, mul_assoc, ← Finset.mul_sum]
-  · have e (x : Mt 𝕜 n) : zk (PolynomialGaussian τ (FF d P)) (1 - s) ((dk 𝕜 : ℝ) • x) * F (SymplecticTransfer.starGL (un x)) = (∏ a, χ a (dk 𝕜 : ℝ)) *
-        (zk (PolynomialGaussian τ (FF d P)) (1 - s) ((dk 𝕜 : ℝ) • x) * (F ∘ SymplecticTransfer.starGL) (un ((dk 𝕜 : ℝ) • x))) := by
-      by_cases h0 : (of x).det = 0
-      · have : (dk 𝕜 : ℂ) * (1 - s - (n + 1) / 2) ≠ 0 := mul_ne_zero (by exact_mod_cast r0) fun e => by
-          have := congrArg re e; simp at this; linarith
-        simp [zk, det_real_smul, h0, om_apply₂, this]
-      let u : 𝕜ˣ := Units.mk0 ((dk 𝕜 : ℝ) : 𝕜) (RCLike.ofReal_ne_zero.2 r0)
-      have : un ((dk 𝕜 : ℝ) • x) = un x * GeneralLinearGroup.scalar _ u := Units.ext (by
-        rw [val_un_of_det_ne_zero (by rw [det_real_smul]; exact mul_ne_zero (pow_ne_zero _ u.ne_zero) h0), Units.val_mul, val_un_of_det_ne_zero h0]
-        ext a b
-        show _ = (of x * diagonal (fun _ => u.val) : Matrix (Fin n) (Fin n) 𝕜) a b
-        simp [u, RCLike.real_smul_eq_coe_mul, mul_comm])
-      have k := coef_sc hF u (SymplecticTransfer.starGL (un x) * GeneralLinearGroup.scalar _ u⁻¹)
-      rw [mul_assoc, ← map_mul, inv_mul_cancel, map_one, mul_one] at k
-      rw [Function.comp, this, SymplecticTransfer.starGL_mul, AutomorphicRepresentationsGL.star_scalar, k]; simp only [u, Units.val_mk0]; ring
-    simp only [zk_hat_PG_eq T, mul_assoc, integral_const_mul, e]
-    rw [Measure.integral_comp_smul μ (fun x => zk (PolynomialGaussian τ (FF d P)) (1 - s) x * (F ∘ SymplecticTransfer.starGL) (un x)), integral_zk_mul_eq_Zf, (H F hF).2.2 s hs]
-    simp only [integral_zk_mul_eq_Zf, ← Finset.mul_sum, real_smul]
-    linear_combination (∫ x, gs π x ∂μ) * (|((dk 𝕜 : ℝ) ^ Module.finrank ℝ (Mt 𝕜 n))⁻¹| : ℝ) *
-      (∑ j, l j s * GaussianPolynomialIntegral μ τ F (om 𝕜 (z j - (n + 1) / 2)) P) * e2 s
 theorem c_ne (μ : Measure (Mt 𝕜 n)) [μ.IsAddHaarMeasure] :
     (∫ x, gs π x ∂μ) * (|((dk 𝕜 : ℝ) ^ Module.finrank ℝ (Mt 𝕜 n))⁻¹| : ℝ) ≠ 0 :=
   mul_ne_zero (integral_gs_mul_ep μ 0).2 (ofReal_ne_zero.2 (abs_ne_zero.2 (inv_ne_zero (pow_ne_zero _ (realDegree_pos₃ (𝕜 := 𝕜)).ne'))))

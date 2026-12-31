@@ -98,9 +98,6 @@ theorem Null.equivalent (x : 𝓕.Null X) : 𝓕.Equivalent X 1 := ⟨x.over, .o
 
 theorem Null.mild (x : 𝓕.Null X) : 𝓕.Mild X := x.equivalent.symm.mild .one
 
-theorem Null.equivalent_mul (y : 𝓕.Null Y) (x : 𝓕.Over X) : 𝓕.Equivalent (X * Y) X :=
-  ⟨x.mul y.over, x, fun z l => by rw [← mul_assoc, y.hull_mul (z.over.mul x) l]⟩
-
 theorem Inverse.mild (i : 𝓕.Inverse L L') : 𝓕.Mild L := by
   have := 𝓕.neBot_pads 𝓕.unit_pos
   obtain ⟨W, e, m⟩ := (i.equivalent.and (by simpa using 𝓕.eventually_mild one_pos)).exists

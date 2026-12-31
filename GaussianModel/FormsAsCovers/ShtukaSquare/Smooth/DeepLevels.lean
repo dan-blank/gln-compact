@@ -116,51 +116,5 @@ theorem refine (le : l ≤ l') {F : J → Gens R} (f : ∀ j, F j ⊆ all 𝒮) 
   grw [← grow, Finset.sum_le_sum fun j _ => bound j]
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum _ γ, Finset.sum_const, nsmul_eq_mul]; exact le_of_eq (by ring)
 
-theorem exists_multipliers [IsDirectedOrder ℒ] [Nonempty ℒ] (K : ∀ j, 𝓛.IsLocal (𝒦 j)) {n : ℕ} (ν : ℕ) {δ : ℝ≥0} (pos : 0 < δ)
-    (total : ∀ l, 𝓛.index l * ∑ j, B.excess (Gen j l) (Rel j l) D ≤ (n + 1) * δ) :
-    ∀ᶠ l in atTop, ∃ F : J → Gens R, (∀ j, F j ⊆ 𝒦 j l ∧ (F j).encard ≤ (n * ν : ℕ)) ∧ ∀ {y N Z m}, 𝓛.IsFree y N Z m → ∀ l' ≥ l, ∃ F' : J → Gens R, (∀ j, F' j ⊆ all 𝒮) ∧
-      ∀ b : J → Gens R, (∀ j, b j ⊆ 𝒦 j l' ∧ (b j).encard ≤ ν) → 𝓛.index l' * ∑ j, (m * B.excess ((Gen j l').mul (b j)) (Rel j l' ∪ (Gen j l').mul (F' j)) D +
-        N.image Z ((Gen j l').mul (F' j)) (Rel j l') (Gen j l') D) ≤
-          𝓛.index l * ∑ j, N.image Z ((Gen j l).mul (F j)) (Rel j l) ((Gen j l).mul (F j)) D + m * (δ + δ) := by
-  let val (l) (F : J → Gens R) := 𝓛.index l * ∑ j, B.excess (Rel j l ∪ (Gen j l).mul (F j)) (𝔫 l) D
-  let P (k : ℕ) := {x : ℒ × (J → Gens R) // ∀ j, x.2 j ⊆ 𝒦 j x.1 ∧ (x.2 j).encard ≤ k}
-  let ℓ (k) := ⨆ x : P k, val x.1.1 x.1.2
-  have sup {k} (x : P k) : val x.1.1 x.1.2 ≤ ℓ k := le_iSup (fun x : P k => val x.1.1 x.1.2) x
-  have secs {k} (x : P k) (j) : x.1.2 j ⊆ all 𝒮 := (x.2 j).1.trans ((K j).subset _)
-  have back {k} (x : P k) {l} (le : x.1.1 ≤ l) (y) (c : 𝓛.cell x.1.1) (j) :
-    (x.1.2 j).map (𝓛.act (onSide y c.1))⁻¹ ⊆ 𝒦 j l ∧ ((x.1.2 j).map (𝓛.act (onSide y c.1))⁻¹).encard ≤ k :=
-    ⟨(Gens.map_mono (x.2 j).1).trans ((K j).back le y c), (Set.encard_image_le ..).trans (x.2 j).2⟩
-  obtain ⟨k, le, step⟩ := exists_step_le (ℓ := fun k => ℓ (k * ν)) (n := n) (δ := δ) <| iSup_le fun x => by
-    refine le_trans ?_ (add_le_add (sup ⟨(x.1.1, fun _ => ∅), by simp⟩) (total x.1.1))
-    simp only [val, ← mul_add, ← Finset.sum_add_distrib, Space₂.excess, B.ideal_union]
-    gcongr with j
-    exact (B.G.sup_left ..).trans_le (add_le_add (B.G.mono_left le_sup_left) (B.G.mono (B.isSub_Γ.ideal_mul_le (secs x j)) le_sup_left))
-  replace le := Nat.mul_le_mul_right ν le
-  rw [add_one_mul] at step; generalize k * ν = k at le step
-  obtain ⟨L, fin⟩ := ring.finite
-  replace fin : ℓ k ≠ ∞ := ne_top_of_le_ne_top (b := ∑ _ : J, (L : ℝ≥0∞)) (by simp [ENNReal.mul_eq_top]) <| iSup_le fun x => (Finset.mul_sum ..).trans_le <|
-    Finset.sum_le_sum fun j _ => (mul_le_mul_right (B.G.mono_left (B.isSub_Γ.ideal_le
-      (Set.union_subset ((rel j).subset _) (mul_subset 𝓛.mul_mem ((gen j).subset _) (secs x j))))) _).trans (fin _)
-  have : Nonempty (P k) := ⟨(Classical.arbitrary _, fun _ => ∅), by simp⟩
-  obtain ⟨x, near⟩ := lt_iSup_iff.1 ((ENNReal.lt_add_right fin (ENNReal.coe_pos.2 pos).ne').trans_eq (ENNReal.iSup_add _))
-  refine (eventually_ge_atTop x.1.1).mono fun l deep => ?_
-  obtain ⟨c, grow⟩ := (refine ring gen rel sub deep (secs x) true).1
-  obtain ⟨F, f, near⟩ : ∃ F : J → Gens R, (∀ j, F j ⊆ 𝒦 j l ∧ (F j).encard ≤ k) ∧ ℓ k ≤ val l F + δ := ⟨_, back x deep true c, near.le.trans (add_le_add_left grow _)⟩
-  refine ⟨F, fun j => ⟨(f j).1, (f j).2.trans (Nat.cast_le.2 le)⟩, fun {y N Z m} free l' deep => ?_⟩
-  obtain ⟨c, bound⟩ := (refine ring gen rel sub deep (secs ⟨(l, F), f⟩) y).2 free
-  obtain ⟨F', f', bound⟩ : ∃ F' : J → Gens R, (∀ j, F' j ⊆ 𝒦 j l' ∧ (F' j).encard ≤ k) ∧
-    𝓛.index l' * ∑ j, N.image Z ((Gen j l').mul (F' j)) (Rel j l') (Gen j l') D + m * val l F ≤
-      𝓛.index l * ∑ j, N.image Z ((Gen j l).mul (F j)) (Rel j l) ((Gen j l).mul (F j)) D + m * val l' F' := ⟨_, back ⟨(l, F), f⟩ deep y c, bound⟩
-  refine ⟨F', secs ⟨(l', F'), f'⟩, fun b mem => ?_⟩
-  have more : val l' F' + 𝓛.index l' * ∑ j, B.excess ((Gen j l').mul (b j)) (Rel j l' ∪ (Gen j l').mul (F' j)) D ≤ val l F + δ + δ := by
-    refine le_trans ?_ ((sup (k := k + ν) ⟨(l', fun j => F' j ∪ b j), fun j => ⟨Set.union_subset (f' j).1 (mem j).1,
-      (Set.encard_union_le ..).trans (add_le_add (f' j).2 (mem j).2)⟩⟩).trans (step.trans (add_le_add_left near _)))
-    simp only [val, ← mul_add, ← Finset.sum_add_distrib, Gens.mul, Set.image2_union_right, ← Set.union_assoc, Space₂.excess, B.ideal_union (𝔞 := _ ∪ _), B.G.sup_left]
-    exact mul_le_mul_right (Finset.sum_le_sum fun j _ => add_le_add le_rfl (B.G.anti_right (sup_le le_rfl (B.ideal_mono ((sub j l').trans Set.subset_union_left))))) _
-  refine ENNReal.le_of_add_le_add_right (a := m * val l F) (ENNReal.mul_ne_top (by simp) (ne_top_of_le_ne_top fin (sup ⟨(l, F), f⟩))) ?_
-  rw [Finset.sum_add_distrib, mul_add, ← Finset.mul_sum, mul_left_comm, add_assoc]
-  grw [bound, add_left_comm, ← mul_add, add_comm _ (val l' F'), more]
-  exact le_of_eq (by ring)
-
 end Levels
 end FormsAsCovers.Blur.Image

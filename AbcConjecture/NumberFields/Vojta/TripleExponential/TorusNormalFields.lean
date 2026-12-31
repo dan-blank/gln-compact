@@ -56,13 +56,6 @@ end Locus
 
 variable (a : ℕ) (G : ℕ → ℕ)
 
-def TorusInequality : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : Locus σ r) (K k δ l y g Q : ℕ)
-  (x : σ ⊕ Fin r → ℚ) V A (J Λ : ℝ), 0 < r → 0 < 𝓛.s → 0 < k → card σ + r ≤ K →
-  (∀ i, (subst 𝓛.c (𝓛.ρ i)).totalDegree ≤ 2 ^ δ) → (K + 1) * (2 * l + δ + 10 * K + 20) ≤ 2 ^ y →
-  100 * k * (K + 1) ^ 2 * (y + K + 1) ≤ l → 2 ^ (l + 1) ≤ a → 𝓛.Size g → 𝓛.At x V A → 𝓛.HasNormalFields x A g Λ →
-  (Q + 2) ^ G g * (𝓛.height + Λ) ≤ J → ∑ l, Height.logHeight₁ (x l) ≤ K * J → LatticeGain x V (J / k) →
-    HasRelation (G g) (J / (Q + 1)) fun i => x (.inl (𝓛.e i))
-
 def NormalFields (Y : ℕ → ℕ) : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : Locus σ r) (g : ℕ)
   (x : σ ⊕ Fin r → ℚ) V A, (card σ + r + 1) ^ (card σ + 1) ≤ a → (∀ i, ∃ f, 𝓛.ρ i = rename .inr f) → 𝓛.Size g →
   𝓛.At x V A → Exceptional (Y g) (x ∘ .inl) ∨ (HasRelation (G g) (Y g * 𝓛.height) fun i => x (.inl (𝓛.e i))) ∨

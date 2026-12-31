@@ -1,4 +1,0 @@
-import GaussianModel.SteinbergRankThree.Coordinates.Interpolation.Independence
-import GaussianModel.SteinbergRankThree.Coordinates.Interpolation.PrescribedJets
-import GaussianModel.SteinbergRankThree.Coordinates.Interpolation.JetEmbedding
-import GaussianModel.SteinbergRankThree.Coordinates.Interpolation.RationalMatrices

@@ -54,9 +54,6 @@ abbrev κ (j) := ν × (Λ → Fin (𝔖.b j))
 variable (ν) in
 abbrev M := ∀ j, Matrix (𝔖.κ ν j) (𝔖.κ ν j) Ops
 
-def filter : Filter U := ⨆ j, map (𝔖.link j) τ.𝒰
-
-theorem eventually {p : U → Prop} : (∀ᶠ u in 𝔖.filter, p u) ↔ ∀ j, ∀ᶠ i in τ.𝒰, p (𝔖.link j i) := eventually_iSup
 variable (ν) in
 def adm : Subring (Mats Λ ν U) where
   carrier := {A | ∀ j, Entries Adm fun i => A (𝔖.link j i)}
@@ -72,18 +69,10 @@ def hom : 𝔖.adm ν →+* 𝔖.M ν := .mk' ⟨⟨(𝔖.act ·), funext fun j 
     simp only [act, Pi.mul_apply]; exact (Action.mat_mul _ _ _ _ (A.2 j) (B.2 j)).symm⟩
   fun A B => funext fun j => Action.mat_add _ _ _ (A.2 j) (B.2 j)
 
-theorem act_mul (a : A ∈ 𝔖.adm ν) (b : B ∈ 𝔖.adm ν) : 𝔖.act (A * B) = 𝔖.act A * 𝔖.act B := 𝔖.hom.map_mul ⟨A, a⟩ ⟨B, b⟩
 theorem act_add (a : A ∈ 𝔖.adm ν) (b : B ∈ 𝔖.adm ν) : 𝔖.act (A + B) = 𝔖.act A + 𝔖.act B := funext fun j => by
   simp only [act, Pi.add_apply]; exact Action.mat_add _ _ _ (a j) (b j)
 @[simp] theorem act_zero : 𝔖.act (ν := ν) 0 = 0 := by simpa using 𝔖.act_add (ν := ν) (zero_mem _) (zero_mem _)
-theorem act_neg (a : A ∈ 𝔖.adm ν) : 𝔖.act (-A) = -𝔖.act A := eq_neg_of_add_eq_zero_left (by rw [← 𝔖.act_add (neg_mem a) a, neg_add_cancel, act_zero])
 @[simp] theorem act_one : 𝔖.act (ν := ν) 1 = 1 := 𝔖.hom.map_one
-theorem isUnit (adm : A ∈ 𝔖.adm ν) (h : ∀ᶠ u in 𝔖.filter, IsUnit (A u)) : IsUnit (𝔖.act A) := Pi.isUnit_iff.2 fun j => by
-  have : mrank (𝔖.act A j) = card (𝔖.κ ν j) := (congrArg _ (twist_mat _ _ _ _ (adm j))).trans <| tendsto_nhds_unique (tendsto_rank _ _ _ (entries_map (adm j) _))
-    ((generic (.id _) 𝔖.legs (𝔖.link j)).tendsto_card.congr' ((𝔖.eventually.1 h j).mono fun _ h => by beta_reduce; rw [GaussianVarieties.Transfer.rank_map, rank_of_isUnit _ h]))
-  obtain ⟨y, e⟩ := vecMul_surjective_iff_exists_left_inverse.1 ((surjective_iff_linearMapRealRank (f := (𝔖.act A j).vecMulLinear)).2 (this.ge.trans' (by simp)))
-  exact isUnit_iff_exists.2 ⟨y, ext_iff_vecMul.2 fun v => (injective_iff_linearMapRealRank (f := (𝔖.act A j).vecMulLinear)).2 (this.ge.trans' (by simp)) (by simp [mul_assoc, e]), e⟩
-
 inductive Light (S : Set Site) : ℝ → (𝔖.M ν)ˣ → Prop
   | of {x : (𝔖.M ν)ˣ} {D : L.Div} : 0 ≤ D → (∀ j p q, Lies S (x.1 j p q) ∧ (toMap (x.1 j p q)).Mor 0 fun _ => D) → Light S (ddeg D) x
   | inv {a x} : Light S a x → Light S a x⁻¹
@@ -107,14 +96,6 @@ def _root_.Arakelov.Eigen.conj {M : Type} [Ring M] (u : Mˣ) : M →+* M := MulS
 theorem _root_.Arakelov.Eigen.actOp_const (z) (c : R) : actOp z (const c) = const c := onOps_const z _
 
 variable {𝔖} (𝒟 : 𝔖.Descent ν S)
-
-def Descent.ring : Subring (Mats Λ ν U) where
-  carrier := {A | A ∈ 𝔖.adm ν ∧ 𝔖.act A ∈ ops 𝒟.ℱ}
-  zero_mem' := ⟨zero_mem _, by simp⟩
-  one_mem' := ⟨one_mem _, by simp⟩
-  neg_mem' h := ⟨neg_mem h.1, by rw [𝔖.act_neg h.1]; exact neg_mem h.2⟩
-  add_mem' h k := ⟨add_mem h.1 k.1, by rw [𝔖.act_add h.1 k.1]; exact add_mem h.2 k.2⟩
-  mul_mem' h k := ⟨mul_mem h.1 k.1, by rw [𝔖.act_mul h.1 k.1]; exact mul_mem h.2 k.2⟩
 
 end Scene
 end Arakelov.Eigen

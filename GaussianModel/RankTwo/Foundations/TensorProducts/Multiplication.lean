@@ -180,9 +180,6 @@ theorem sup_mul_eq (h : Apart I J := by sites) (h' : Apart I' J := by sites) : (
 theorem mul_finsetSup {J : β → K.Mod Unit} (h : ∀ a ∈ F, Apart I (J a) := by sites) : I * F.sup J = F.sup fun a => I * J a := smul_finsetSup h
 theorem finsetSup_mul {I : β → K.Mod Unit} (h : ∀ a ∈ F, Apart (I a) J := by sites) : F.sup I * J = F.sup fun a => I a * J := finsetSup_smul h
 theorem mul_inf_sub (h : Apart I J := by sites) (h' : Apart I (sub Q) := by sites) : I * (J ⊓ sub Q) = I * J ⊓ sub Q := smul_inf_sub
-theorem inf_sub_mul (h : Apart I J := by sites) (h' : Apart (sub Q) J := by sites) : (I ⊓ sub Q) * J = I * J ⊓ sub Q := by
-  rw [mul_comm, mul_inf_sub, mul_comm]
-
 @[gcongr high] theorem mul_le_mul_of_apart (l : I ≤ I') (l' : J ≤ J') (h : Apart I J := by sites) (h' : Apart I J' := by sites)
     (h'' : Apart I' J' := by sites) : I * J ≤ I' * J' := smul_le_smul_of_apart l l'
 @[gcongr] protected theorem Within.mul (w : I ≲ I') (w' : J ≲ J') (h : Apart I J := by sites) (h' : Apart I J' := by sites)
@@ -196,8 +193,5 @@ theorem mul_le_inf (l : I ≤ ball 0) (l' : J ≤ ball 0) (h : Apart I J := by s
 theorem mul_lat (h : Apart I (sub Q) := by sites) : I * lat Q = I ⊓ sub Q := by rw [mul_eq_smul, smul_lat, pow_unit, inf_comm]
 theorem lat_mul (h : Apart (sub Q) I := by sites) : lat Q * I = sub Q ⊓ I := by rw [mul_comm, mul_lat, inf_comm]
 theorem lat_mul_lat (h : Indep Q Q' := by sites) : lat Q * lat Q' = lat (Q ⊓ Q') := by rw [mul_lat, lat_inf_sub]
-
-example (l : I ≤ I') (_ : Lies S I) (_ : Lies S I') (_ : Lies Sᶜ J) : twist t (I * J) ≤ twist t (I' * J) := by gcongr
-example (l : Y ≤ Y') (_ : Apart I Y) (_ : Apart I Y') (_ : Apart J Y) (_ : Apart J Y') : (I * J) • Y ≤ (I * J) • Y' := by gcongr
 
 end RankTwoForms.ValuedField

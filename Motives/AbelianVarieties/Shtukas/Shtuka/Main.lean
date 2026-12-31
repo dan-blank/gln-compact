@@ -19,6 +19,4 @@ instance hasShtukas : W.HasShtukas where
   zFacts := zFacts
   changes := changes W
 
-example : Statement.RepresentationHasShtuka W := theoremD W
-
 end ShtukaTheory.Shtuka

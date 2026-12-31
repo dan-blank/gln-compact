@@ -7,52 +7,7 @@ open Half Finset Function
 
 variable [Datum] {ι : Type} [Fintype ι] {d : ι → ℕ} {γ : GL (Fin 3) ℚ_[ℓ]} {z : Hs}
 
-def cube (z : Hs) (a : Fin 3 → ℚ_[ℓ]) : ℝ≥0 := ‖z.form a‖₊ ^ 3 * canon z
-
-theorem cube_pos (z) (γ : GL (Fin 3) ℚ_[ℓ]) (a) : 0 < cube z (γ a) := mul_pos (pow_pos (z.row_pos γ a) 3) (canon_pos z)
-
-theorem cube_le (z y a) : cube y a ≤ cube z a * spread z y ^ 3 := by
-  obtain ⟨δ, e⟩ := exists_logForm_eq y
-  have k := prod_le_prod (s := univ) fun i _ => spread_le_iff.1 (spread_comm y z).le a (δ i)
-  simp only [prod_mul_distrib, prod_const, card_univ, Fintype.card_fin] at k
-  grw [cube, cube, ← e, ← logForm_le δ z, nnnorm_logForm, nnnorm_logForm]
-  rw [← mul_div_assoc, ← mul_div_assoc, div_mul_eq_mul_div, div_le_div_iff₀ (y.prod_row_pos δ) (z.prod_row_pos δ), mul_right_comm]
-  grw [k]; apply le_of_eq; ring
-
-theorem prod_cube (o : (γ • z).Orth) : ∏ a, cube z (γ a) = ‖γ.1.det‖₊ ^ 3 := by
-  simp only [cube, prod_mul_distrib, prod_const, card_univ, Fintype.card_fin, prod_pow]
-  rw [← mul_pow, ← (Hs.orth_smul γ).1 o, nnnorm_logForm, mul_div_cancel₀ _ (z.prod_row_pos γ).ne']
-
-theorem exists_basis (z : Hs) : ∃ γ : GL (Fin 3) ℚ_[ℓ], (γ • z).Orth ∧ (∀ i j, ‖γ i j‖₊ ≤ 1) ∧ (∀ i j, ‖γ⁻¹ i j‖₊ ≤ 1) ∧
-    ∀ (w : Fin 3 → ℕ) (μ t : ℝ), 6 * ∑ a, |w a - μ| ≤ t → ∏ a, cube z (γ a) ^ w a ≤ height z ^ t ∧ 1 ≤ (∏ a, cube z (γ a) ^ w a) * height z ^ t := by
-  obtain ⟨γ, o, det, p, q⟩ := exists_integral_orth z
-  refine ⟨γ, o, p, q, fun w μ t le => ?_⟩
-  have one : (1 : ℝ) ≤ height z := le_sup_left (α := ℝ≥0) (a := 1)
-  have pos (a) : (0 : ℝ) < cube z (γ a) := cube_pos z γ a
-  have abs (a) : |Real.log (cube z (γ a))| ≤ 6 * Real.log (height z) := by
-    have n : ‖γ a‖₊ = 1 := (pi_nnnorm_le_iff.2 (p a)).antisymm (by
-      have k : ‖(γ * γ⁻¹) a a‖₊ ≤ _ := (nnnorm_le_pi_nnnorm _ a).trans (Hs.nnnorm_vecMul_le q (γ a))
-      simpa using k)
-    have u : cube z (γ a) ≤ height z ^ 6 := by grw [cube, z.form_le_height, canon_le, n]; apply le_of_eq; ring
-    have l : (cube z (γ a))⁻¹ ≤ height z ^ 6 := by
-      grw [cube, mul_inv, ← inv_pow, inv_canon_le, (inv_le_iff_one_le_mul₀ (z.row_pos γ a)).2 (n ▸ z.le_height_mul_form _), ← pow_add]
-    have u := Real.log_le_log (pos a) (NNReal.coe_le_coe.2 u)
-    have l := Real.log_le_log (inv_pos.2 (pos a)) (NNReal.coe_le_coe.2 l)
-    exact abs_le'.2 ⟨by simpa using u, by simpa using l⟩
-  have zero : ∑ a, Real.log (cube z (γ a)) = 0 := by rw [← Real.log_prod fun a _ => (pos a).ne', ← NNReal.coe_prod, prod_cube o]; simp [det]
-  have k : |Real.log (∏ a, (cube z (γ a) : ℝ) ^ w a)| ≤ t * Real.log (height z) := calc
-    _ = |∑ a, (w a - μ) * Real.log (cube z (γ a))| := by rw [Real.log_prod fun a _ => (pow_pos (pos a) _).ne']; simp [sub_mul, ← mul_sum, zero]
-    _ ≤ ∑ a, |w a - μ| * (6 * Real.log (height z)) := (abs_sum_le_sum_abs ..).trans (sum_le_sum fun a _ => by grw [abs_mul, abs a])
-    _ ≤ _ := by rw [← sum_mul]; nlinarith [Real.log_nonneg one]
-  have all := prod_pos (s := univ) fun a _ => pow_pos (pos a) (w a)
-  simp only [← NNReal.coe_le_coe]; push_cast
-  rw [← Real.exp_log all, Real.rpow_def_of_pos (by positivity), ← Real.exp_add, Real.exp_le_exp, Real.one_le_exp_iff]
-  constructor <;> linarith [abs_le.1 k]
-
 def monoIn (γ : GL (Fin 3) ℚ_[ℓ]) (e : Mono d) (y : ι → Hs) : Cl := ∏ j, ∏ a, (y j).form (γ a) ^ (e j).1 a
-
-theorem size_monoIn (e : Mono d) (y) : ‖monoIn γ e y‖₊ ^ 3 * ∏ j, canon (y j) ^ d j = ∏ j, ∏ a, cube (y j) (γ a) ^ (e j).1 a := by
-  simp only [monoIn, cube, mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum, fun j => (e j).2, nnnorm_prod, nnnorm_pow, ← prod_pow, pow_right_comm _ 3]
 
 theorem exists_point (o : (γ • z).Orth) {n} (c : TernaryMonomialExponent n → Cl) (e : TernaryMonomialExponent n) :
     ∃ y, spread z y = 1 ∧ ‖c e‖₊ * ‖∏ a, y.form (γ a) ^ e.1 a‖₊ ≤ ‖∑ f, c f * ∏ a, y.form (γ a) ^ f.1 a‖₊ := by

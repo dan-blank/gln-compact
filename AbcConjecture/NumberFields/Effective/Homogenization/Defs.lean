@@ -31,8 +31,6 @@ def tau' (n k : ℕ) (τ : ι → ℝ) (u : ℕ → φ → MvPolynomial ι ℤ) 
       (1 / 4 + homogenisationEta k) / scH k, (1 / (homogenizationDegree n k : ℝ) + 2 * homogenisationEta k) / scH k] : Fin 4 → ℝ) a
 def gam' (k : ℕ) (γ : ℕ → ℝ) (j : ℕ) : ℝ := (γ j + 1 / (2 * (k : ℝ))) / scH k
 def pl' (s : ℕ) (j : ℕ) (f : φ) : Tw' ι φ s := if h : j < s then qT ⟨j, h⟩ f 0 else tT
-def M' [Fintype φ] (s : ℕ) (z : ι → ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (M : ℤ) : ℤ := M * ∏ j : Fin s, ∏ f, eval z (u j f)
-
 def iQ (n k q : ℕ) (J : ℝ) : ℕ := ⌈J / ((homogenizationDegree n k : ℝ) * Real.log q)⌉₊
 def rho' (n k : ℕ) (τ : ι → ℝ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) :
     Rl' κ φ s → MvPolynomial (Tw' ι φ s) ℤ

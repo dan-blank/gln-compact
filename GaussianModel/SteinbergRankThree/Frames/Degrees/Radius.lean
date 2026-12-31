@@ -108,16 +108,6 @@ theorem rad_mul_deficit_le (n : k N) (m : M.Over k F) (p : 0 < κ) (l : 0 ≤ r)
   rw [rad_zero, rad_zero] at a
   linear_combination a + b + r * excess_inf_eq_add₂ N A A'
 
-theorem Over.sq_rad_le (x : X.Over k F) (p : 0 < κ) (l : 0 ≤ r) : X.rad k κ r ^ 2 ≤ X.hull k (κ * r ^ 2) / κ := by
-  obtain z | q := (X.rad_nonneg (k := k) p l).eq_or_lt
-  · simpa [← z] using div_nonneg (hull_nonneg (by positivity)) p.le
-  have h := (X.hull_sub_mem k p q.le (x.rad_le p l)).1
-  have c := (X.mean k p).sub_mono .sq q.le fun _ _ => (div_le_iff₀' p).2 (x.hull_le (by positivity))
-  rw [sub_div] at h
-  generalize X.hull k (κ * X.rad k κ r ^ 2) / κ = u at *
-  field_simp at c
-  linarith
-
 theorem Over.hull_le_mul_rad (x : X.Over k F) (p : 0 < κ) (l : 0 ≤ r) : X.hull k (κ * r ^ 2) / κ ≤ r * X.rad k κ r := by
   have := x
   simpa using (X.hull_sub_mem k p le_rfl l).2

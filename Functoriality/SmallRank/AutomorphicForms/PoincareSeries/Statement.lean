@@ -23,13 +23,6 @@ def PrimeTo (S0 : Finset (Pl F)) (D : 𝓞 F) : Prop := D ≠ 0 ∧ ∀ v ∈ S0
 def emb (S0 : Finset (Pl F)) (r : Fin n → F) : Rn F S0 n :=
   (fun w i => re w (r i), fun v i => toV v.1 (r i))
 def nrm (𝔞 : Ideal (SIntegerRing F S0)) : ℝ := Nat.card (SIntegerRing F S0 ⧸ 𝔞)
-def den (S0 : Finset (Pl F)) (β : Matrix (Fin n) (Fin n) F) : Ideal (SIntegerRing F S0) where
-  carrier := {a | ∀ i j, (a : F) * β i j ∈ SIntegerRing F S0}
-  zero_mem' := by intro i j; simp
-  add_mem' := by
-    intro a b ha hb i j; simpa [add_mul] using (SIntegerRing F S0).add_mem (ha i j) (hb i j)
-  smul_mem' := by
-    intro c a ha i j; simpa [mul_assoc] using (SIntegerRing F S0).mul_mem c.2 (ha i j)
 def per (φ : (Fin n → SIntegerRing F S0) → ℂ) : Ideal (SIntegerRing F S0) where
   carrier := {a | ∀ z z', φ (z + a • z') = φ z}
   zero_mem' := by intro z z'; simp
@@ -98,8 +91,6 @@ def IsSiegelLeviPart (gL : Mat n F) (T : ℕ) (g : SAdicSymplecticGroup F S0 n) 
     gL.map (toV v.1) * scalarLeviMatrix n _ T * (g.2 v).val = siegelUnipotentMatrix b * siegelLeviBlockMatrix (a.2 v) * k
 def hT (a : SAdicGeneralLinearGroup F S0 n) : ℝ :=
   ((∏ w, |(a.1 w).val.det|) * ∏ v, ‖(a.2 v).val.det‖)⁻¹
-def br (y : Fin n → F) (a : SAdicGeneralLinearGroup F S0 n) : ℝ :=
-  ∏ w, (1 + ‖(fun i => re w (y i)) ᵥ* (a.1 w).val‖)
 def IsPrimeToPlaces (S0 : Finset (Pl F)) (T : ℕ) : Prop := PrimeTo S0 (T : 𝓞 F)
 def hQ (gL : Mat n F) (T : ℕ) (𝔮 : Ideal (SIntegerRing F S0)) (g : SAdicSymplecticGroup F S0 n) : ℝ :=
   hH gL * absR S0 (T : F) * nrm 𝔮 * ht g

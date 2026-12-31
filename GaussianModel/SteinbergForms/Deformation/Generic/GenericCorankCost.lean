@@ -1,5 +1,9 @@
 import GaussianModel.SteinbergForms.Deformation.Generic.TensorProduct
-import GaussianModel.SteinbergForms.FactorTheorem.Length.Main
+import GaussianModel.SteinbergForms.FactorTheorem.Length.GenericSlopesCost
+import GaussianModel.SteinbergForms.FactorTheorem.Length.SchwarzLemma
+import GaussianModel.SteinbergForms.FactorTheorem.Length.MixedJets
+import GaussianModel.SteinbergForms.Lamination.Cells.Frames
+import GaussianModel.SteinbergForms.Variety.Limit
 
 noncomputable section
 namespace SteinbergForms.Deform

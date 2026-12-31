@@ -60,10 +60,6 @@ theorem weilAt_comap {E z} : WeilAt (comap R q) E z ↔ WeilAt R E (q z) := by r
 
 variable [Sheaves L] [Places L] {S : Stage L Z} {Λ : Local Z'} {R q}
 
-variable (S Λ) in
-def TrueClasses (q : Z → Z') : Prop := ∀ p ∈ Λ.good, ∀ᵐ v ∂placesOver S.Θ.primes p,
-  IsConj (Λ.cls p) (q (S.T.θ (p, v))) ∧ ∀ u ∈ S.E.act.periods v, Z.pos u = 0 → q u = 1
-
 theorem eventually_isPower (h : S.HasClasses (.ofHom q) Λ) (lie : Z'.Lie) :
     ∀ᶠ p in cofinite, ∀ y, Λ.IsPower p y ↔ ∃ z, IsFrobenius S.E.toCover p z ∧ ∃ r > 0, q (z ^ (r : ℕ)) = y := by
   have := S.ground.large

@@ -45,10 +45,6 @@ theorem monotone_shift (y : GaussianFoundations.Flag L) : Monotone y.shift := by
 theorem shift_le_shift_iff {y z : GaussianFoundations.Flag L} : y.shift t ≤ z.shift t ↔ y ≤ z := by
   refine ⟨fun h u => ?_, fun h => shift_mono t h⟩
   simpa using Flag.le_def.1 h (u + t)
-theorem shift_le (y : GaussianFoundations.Flag L) (h : t ≤ 0) : y.shift t ≤ y := by
-  refine Flag.le_def.2 fun u => ?_
-  rw [Flag.shift_apply]
-  exact y.step_le (by linarith)
 theorem le_shift_iff {y z : GaussianFoundations.Flag L} : y ≤ z.shift t ↔ y.shift (-t) ≤ z := by
   rw [← shift_le_shift_iff (t := -t), Flag.shift_shift, add_neg_cancel, Flag.shift_zero]
 theorem anchor_mono : Monotone (Flag.const : ℝ → GaussianFoundations.Flag L) := by

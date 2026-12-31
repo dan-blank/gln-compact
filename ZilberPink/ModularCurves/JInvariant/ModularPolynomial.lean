@@ -1,5 +1,5 @@
 import Mathlib
-import ZilberPink.ModularCurves.JInvariant.Statements
+import ZilberPink.ModularCurves.LocalBranches.Statements
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

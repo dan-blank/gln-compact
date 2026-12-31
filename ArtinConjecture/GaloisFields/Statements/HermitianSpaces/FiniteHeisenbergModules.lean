@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HermitianSpaces.TateCohomologyCyclic
+import ArtinConjecture.SolubleLayers.Lagrangians.LocalisationFormula
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGalois.CyclicTateCohomology
@@ -25,11 +25,6 @@ variable (H : FiniteHeisenbergModule V Ω ψ)
 def Std (_H : FiniteHeisenbergModule V Ω ψ) : Prop := Module.Free O Ω ∧ Module.Finite O Ω ∧ finrank O Ω = qq F ^ finrank F V
 def lift (g : Uni F V) : End O Ω :=
   Ring.inverse ((-(qq F : O)) ^ (finrank F V + finrank F (LinearMap.ker (g.1.toLinearMap - LinearMap.id)))) • ∑ x, H.ρ (g.1 x) * H.ρ (-x)
-def fixed (L : Submodule F V) : Submodule O Ω := ⨅ x : L, LinearMap.ker (H.ρ x - 1)
-def tensor (H' : FiniteHeisenbergModule V' Ω' ψ) : FiniteHeisenbergModule (V × V') (Ω ⊗[O] Ω') ψ :=
-  ⟨fun x => map (H.ρ x.1) (H'.ρ x.2), by simp [H.zero, H'.zero, TensorProduct.map_one], fun x y => by
-    rw [← TensorProduct.map_mul, H.mul, H'.mul, form_prod, AddChar.map_add_eq_mul, TensorProduct.map_smul_left,
-      TensorProduct.map_smul_right, smul_smul]; rfl⟩
 end FiniteHeisenbergModule
 end Defs
 

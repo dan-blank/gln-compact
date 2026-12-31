@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Duality.DualLattice
-import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Duality.ExchangedCoordinates
 import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Duality.LocalAgreement
 
 noncomputable section

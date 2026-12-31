@@ -31,19 +31,6 @@ theorem exists_crystalline_char_extending_inertia (h25 : WeilDeligneTheory.CMCha
   have := b s hs (fun z => sn (by rw [← E, Gal_sup]; exact ⟨hs, z⟩)) g hg
   rwa [zpow_natCast] at this
 
-theorem t_const (hN : N.Prime) (φ₀ : Qb →+* ℂ) (ι : Ql l ≃+* ℂ) {Q : Ideal Zb} (hQ : Dec Q ≤ Gal (cyc N))
-    {j j' : Qb →+* Ql l} (hj : PadicHodge.Ind j Q) (hj' : PadicHodge.Ind j' Q) :
-    tC N φ₀ (ι.toRingHom.comp j) = tC N φ₀ (ι.toRingHom.comp j') := by
-  obtain ⟨γ, hγ⟩ := (PadicHodge.trans l).conj Q j j' hj hj'
-  have m : PadicHodge.res j γ ∈ Dec Q := by
-    rw [← (PadicHodge.trans l).range Q j hj]
-    exact ⟨γ, rfl⟩
-  refine (embeddingExponent_eq_of_prime hN φ₀ _ fun z hz => ?_).symm
-  have e : j' z = j z := by
-    rw [hγ, ← PadicHodge.res_spec, mem_Gal_cyc.1 (hQ m) z hz]
-  have := embeddingExponent_spec_of_prime hN φ₀ (ι.toRingHom.comp j) hz
-  simpa [e] using this
-
 theorem th_conj {L : Fld} (fL : Fd L) {θ : G → (Ol l)ˣ} {e : ℕ} (r : IsRep (Gal L) (c1 θ))
     (pl : ∀ s ∈ Gal (kp L), s ∉ Gal L → ∀ g ∈ Gal L,
       eps l g ^ e * (((θ g : Ol l) : Ql l) * ((θ (s * g * s⁻¹) : Ol l) : Ql l)) = 1)

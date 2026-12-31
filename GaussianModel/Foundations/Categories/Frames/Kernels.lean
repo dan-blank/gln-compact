@@ -35,11 +35,6 @@ theorem emb_widen (h : k ≤ j) : τ.emb j X = (τ.emb k X).map (.widen h) := by
   rw [emb, emb, ← t.map_map, rep_image, rep_image, map_im, Mat.widen_app]; congr; ext1 i
   split_ifs with z; exacts [rfl, by simp [τ.zero (l.trans (Nat.cast_le.2 (not_lt.1 z)))]]
 
-theorem ht_emb (h : Keeps t) (s : IsSubbundle X) : ht (τ.emb k X) = Statement.height X := by
-  have q := (isQuot_ofSubobject_cokernel X).along (τ.inj l)
-  rw [← auxiliaryTransform.map_top, ← rep, ← rep, rep_top] at q
-  rw [emb, h.ht_eq ((q.bundle_iff.1 s).trans (strict_sat (strict_sim _))), Statement.height, (isQuot_rep (τ.inj l) X).size degree, size_bot, sub_zero]
-
 end Widths
 
 structure HasKernels (t : Chart L (ι.obj B)) (A : Z → Subobject (ι.obj W)) : Prop where

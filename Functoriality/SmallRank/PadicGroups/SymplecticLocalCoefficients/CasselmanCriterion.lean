@@ -23,44 +23,9 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι
   {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (D : JD v ι G) {μ ν x κ : ι → ℤ} {m : ℕ}
   {V W : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
   {π : Representation ℂ G V} {z : ℂ} (w : ι → ι → ℝ)
-open Classical in
-def NegModulusExponent (κ x : ι → ℤ) : ℝ := ∑ a, ∑ b, if D.r a b ∧ κ b < κ a then w a b * (x a - x b) else 0
-theorem Sw_neg_neg_of_symm (hw : ∀ a b, w a b = w b a) : NegModulusExponent D w (-x) (-x) = NegModulusExponent D w x x := by
-  classical
-  rw [NegModulusExponent, NegModulusExponent, Finset.sum_comm]
-  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  have : D.r b a ↔ D.r a b := ⟨D.r.symm, D.r.symm⟩
-  simp only [this, Pi.neg_apply, neg_lt_neg_iff, hw b a]
-  split_ifs <;> simp; left; ring
-variable [MeasurableSpace G] [BorelSpace G]
-end LocalHarmonicAnalysis.WeakCasselmanCriterion
-end
-end
-section
-open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace LocalHarmonicAnalysis.WeakCasselmanCriterion
-open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.Jac.JD LocalHarmonicAnalysis.SquareIntegrableExponents
-variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι]
-  {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (D : JD v ι G) {μ ν x κ : ι → ℤ} {m : ℕ}
-  {V W : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-  {π : Representation ℂ G V} {z : ℂ} (w : ι → ι → ℝ)
 abbrev SmallNoncentralCocharacter : Type := {e : ι → ℤ // e ∈ D.Λ ∧ ¬ D.Cen e ∧ e ∈ Set.Icc (fun _ => -1) fun _ => 1}
 instance : Fintype (SmallNoncentralCocharacter D) := @Fintype.ofFinite _ ((Set.finite_Icc _ _).subset fun _ h => h.2.2).to_subtype
-def cf (x : ι → ℤ) : ℝ≥0 := ⟨qv v ^ (-NegModulusExponent D w x x), (Real.rpow_pos_of_pos (residueCard_pos₃ v) _).le⟩
-def CartanDoubleCoset (μ : ι → ℤ) : Set G := (D.K : Set G) * {D.t μ} * (D.K : Set G)
 variable [MeasurableSpace G] [BorelSpace G]
-def CartanCosetVolumeBound (ν : Measure G) : Prop := ∃ C : ℝ≥0∞, C < ⊤ ∧ ∀ μ ∈ D.Λ, ν (CartanDoubleCoset D μ) ≤ C * ((cf D w μ)⁻¹ : ℝ≥0)
-theorem CartanCosetVolumeBound.inv (hw : ∀ a b, w a b = w b a) {ν : Measure G} (h : CartanCosetVolumeBound D w ν) : CartanCosetVolumeBound D w ν.inv :=
-  let ⟨C, a, b⟩ := h; ⟨C, a, fun μ h => by
-    have := b _ (neg_mem h)
-    rw [show cf D w (-μ) = cf D w μ by simp only [cf, Sw_neg_neg_of_symm D w hw]] at this
-    rwa [Measure.inv_apply, show (CartanDoubleCoset D μ)⁻¹ = CartanDoubleCoset D (-μ) by
-      rw [CartanDoubleCoset, CartanDoubleCoset, _root_.mul_inv_rev, _root_.mul_inv_rev, inv_coe_set, Set.inv_singleton, D.t_neg h, mul_assoc]]⟩
 end LocalHarmonicAnalysis.WeakCasselmanCriterion
 end
 end
@@ -76,9 +41,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F} {m n : ℕ}
 def eG (m n : ℕ) (i : Fin m) : SymplecticIndex₂ (m + n) := .inl (i.castAdd n)
 def eS (m n : ℕ) : SymplecticIndex₂ n → SymplecticIndex₂ (m + n) := Sum.map (Fin.natAdd m) (Fin.natAdd m)
 theorem lev_lamQ_one_eG : G4.Lev (maximalParabolicCocharacter m n) 1 (eG m n) := ⟨fun a b e => by simpa [eG] using e, fun a => by
-  rcases a with a | a <;> induction a using Fin.addCases <;> simp [wtL, maximalParabolicCocharacter, eG, Fin.ext_iff]
-  omega⟩
-theorem levi_neg_one_swap : G4.Lev (maximalParabolicCocharacter m n) (-1) (fun i => (eG m n i).swap) := ⟨fun a b e => by simpa [eG] using e, fun a => by
   rcases a with a | a <;> induction a using Fin.addCases <;> simp [wtL, maximalParabolicCocharacter, eG, Fin.ext_iff]
   omega⟩
 theorem lev_lamQ_zero_eS : G4.Lev (maximalParabolicCocharacter m n) 0 (eS m n) := ⟨Sum.map_injective.2 ⟨Fin.natAdd_injective _ _, Fin.natAdd_injective _ _⟩,
@@ -105,25 +67,6 @@ theorem lev_mul (k : AutomorphicRepresentationsGL.Sp.Lev a h l) (k' : Automorphi
   obtain ⟨s, rfl, rfl⟩ := lev_iff.1 k
   obtain ⟨s', rfl, rfl⟩ := lev_iff.1 k'
   exact lev_iff.2 ⟨mul_mem s s', by rw [← map_mul]; rfl, by rw [← map_mul]; rfl⟩
-theorem lev_inv (k : AutomorphicRepresentationsGL.Sp.Lev a h l) : AutomorphicRepresentationsGL.Sp.Lev a⁻¹ h⁻¹ l⁻¹ := by
-  obtain ⟨s, rfl, rfl⟩ := lev_iff.1 k
-  exact lev_iff.2 ⟨inv_mem s, by rw [← map_inv]; rfl, by rw [← map_inv]; rfl⟩
-theorem lev_m (k : AutomorphicRepresentationsGL.Sp.Lev a h l) (i j) : l.val (eG m n i).swap (eG m n j).swap = (a⁻¹).val j i := by
-  rw [← (lev_inv k).2.1, symplectic_inv_apply]; simp [sg, eG]
-theorem lev_uniq (k : AutomorphicRepresentationsGL.Sp.Lev a h l) (k' : AutomorphicRepresentationsGL.Sp.Lev a h l') : l = l' := Subtype.ext (Matrix.ext fun x y => by
-  by_cases e : wq m n x = wq m n y
-  · have := neg_one_le_wq_and_wq_le_one x
-    rcases (by omega : wq m n x = 1 ∨ wq m n x = 0 ∨ wq m n x = -1) with c | c | c
-    · obtain ⟨i, rfl⟩ := (lev_lamQ_one_eG.2 x).1 c
-      obtain ⟨j, rfl⟩ := (lev_lamQ_one_eG.2 y).1 (e.symm.trans c)
-      exact (k.2.1 i j).trans (k'.2.1 i j).symm
-    · obtain ⟨i, rfl⟩ := (lev_lamQ_zero_eS.2 x).1 c
-      obtain ⟨j, rfl⟩ := (lev_lamQ_zero_eS.2 y).1 (e.symm.trans c)
-      exact (k.2.2 i j).trans (k'.2.2 i j).symm
-    · obtain ⟨i, rfl⟩ := (levi_neg_one_swap.2 x).1 c
-      obtain ⟨j, rfl⟩ := (levi_neg_one_swap.2 y).1 (e.symm.trans c)
-      exact (lev_m k i j).trans (lev_m k' i j).symm
-  · rw [mem_leviSp.1 k.1 x y e, mem_leviSp.1 k'.1 x y e])
 variable (n) in
 def iG (a : GLv (Fin m) v) : Sp (m + n) (Fv F v) := mS (LocalHarmonicAnalysis.MirabolicRankinSelberg.emb (Nat.le_add_right m n) a)
 variable (m) in
@@ -157,34 +100,11 @@ namespace LocalCoefficients.SymplecticLocalCoefficient
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp AdelicSymplecticBasics SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.G2 SymplecticTransfer.G4 WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan LocalHarmonicAnalysis.FourierJacobiUniqueness
 open AutomorphicComparison (Rp GLv)
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {m n : ℕ}
-open Polynomial LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.MirabolicRankinSelberg
-variable {ψ : AddChar (Fv F v) Circle} {σ : Rp (GLv (Fin m) v)} {𝒲 : Submodule ℂ (Sp n (Fv F v) → ℂ)}
-def HasEntriesBoundedByPow {ι κ : Type} (N : ℕ) (g : Matrix ι κ (Fv F v)) : Prop := ∀ i j, ‖g i j‖ ≤ qv v ^ N
-theorem HasEntriesBoundedByPow.mul {ι κ μ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] {N N'} {g : Matrix ι κ (Fv F v)} {h : Matrix κ μ (Fv F v)} (a : HasEntriesBoundedByPow N g)
-    (b : HasEntriesBoundedByPow N' h) : HasEntriesBoundedByPow (N + N') (g * h) := fun i j => by
-  rw [pow_add]; exact norm_mul_entry_le_nonarchimedean (pow_pos (residueCard_pos₃ v) _).le (pow_pos (residueCard_pos₃ v) _).le a b i j
-theorem HasEntriesBoundedByPow.mono {ι κ : Type} {N N'} {g : Matrix ι κ (Fv F v)} (a : HasEntriesBoundedByPow N g) (l : N ≤ N') : HasEntriesBoundedByPow N' g := fun i j =>
-  (a i j).trans (pow_le_pow_right₀ (one_lt_residueCard₇ v).le l)
-theorem HasEntriesBoundedByPow.inv {k N} {g : Sp k (Fv F v)} (a : HasEntriesBoundedByPow N g.val) : HasEntriesBoundedByPow N (g⁻¹).val := fun i j => by
-  rw [symplectic_inv_apply]; rcases i with i | i <;> rcases j with j | j <;> simpa [G1.sg] using a _ _
-end LocalCoefficients.SymplecticLocalCoefficient
-end
-end
-section
-open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace LocalCoefficients.SymplecticLocalCoefficient
-open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp AdelicSymplecticBasics SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.G2 SymplecticTransfer.G4 WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan LocalHarmonicAnalysis.FourierJacobiUniqueness
-open AutomorphicComparison (Rp GLv)
-variable {F : Type} [Field F] [NumberField F] {v : Pl F} {m n : ℕ}
 variable {ψ : AddChar (Fv F v) Circle} {σ : Rp (GLv (Fin m) v)} {𝒲 : Submodule ℂ (Sp n (Fv F v) → ℂ)}
   {f : Sp (m + n) (Fv F v) → ℂ} {p u k w : Sp (m + n) (Fv F v)} {z : ℂ}
 variable (ψ σ 𝒲) in
 abbrev ProductWhittakerSpan := Submodule.span ℂ
   {W : GLv (Fin m) v × Sp n (Fv F v) → ℂ | ∃ W₁ ∈ Wh σ ψ⁻¹, ∃ W₂ ∈ 𝒲, W = fun p => W₁ p.1 * W₂ p.2}
-theorem w1 (i) : wq m n (ω m n (eG m n i)) = -1 := by rw [wq_omega_eq_neg]; exact congrArg _ ((lev_lamQ_one_eG.2 _).2 ⟨i, rfl⟩)
 end LocalCoefficients.SymplecticLocalCoefficient
 end
 end

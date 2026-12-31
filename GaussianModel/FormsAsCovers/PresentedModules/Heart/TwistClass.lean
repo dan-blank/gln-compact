@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.PresentedModules.Heart.StabilityCondition
-import GaussianModel.FormsAsCovers.PresentedModules.Heart.ConvolutionInverse
 import GaussianModel.FormsAsCovers.GenericFibre.TestFunctions.HeartCrossingNumbers
 
 set_option backward.isDefEq.respectTransparency false

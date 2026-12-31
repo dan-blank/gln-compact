@@ -86,9 +86,4 @@ instance invariantMetric_right : @IsIsometricSMul Gᵐᵒᵖ G (letI := invarian
   letI := invariantMetric G
   ⟨fun a => .of_dist_eq fun x y => by simpa using invariantMetric_dist 1 a.unop x y⟩
 
-example (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [IsLie G] :
-    let m := invariantMetric G
-    IsIsometricSMul G G ∧ IsIsometricSMul Gᵐᵒᵖ G ∧ @CompactSpace G m.toUniformSpace.toTopologicalSpace := by
-  intro m; exact ⟨inferInstance, inferInstance, inferInstance⟩
-
 end GaussianFoundations.Lie

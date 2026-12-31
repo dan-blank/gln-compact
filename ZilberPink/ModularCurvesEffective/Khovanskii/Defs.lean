@@ -84,7 +84,6 @@ def K2c : Prop :=
     ∀ (D : KhovanskiiChain Y) (η : Y → Y →L[ℝ] Y), Nice D α η →
       Nice (C.prod D) α (fun p => (ξ p.1).prodMap (η p.2)) ∧
       ∀ K c, IsFirstIntegral D α η K c → IsFirstIntegral (C.prod D) α (fun p => (ξ p.1).prodMap (η p.2)) K (fun p => c p.2)
-def K3 : Prop := HasKhovanskiiBound (⟨univ, ∅⟩ : KhovanskiiChain (Fin 0 → ℂ)) (fun M => (M + 2) ^ (4 * (M + 1) ^ 2))
 def Lift {X V : Type} [NormedAddCommGroup X] [NormedAddCommGroup V] [NormedSpace ℝ V] (U : Set X)
     (H : X → V) (v d : V) (a b : ℝ) (σ : ℝ → X) : Prop :=
   ContinuousOn σ (Icc a b) ∧ ∀ t ∈ Icc a b, σ t ∈ U ∧ H (σ t) = v + t • d
@@ -128,36 +127,6 @@ def K2d : Prop :=
       Base (D.adj r) (n + e + 2)) ∧
     ∀ g, Pol D e g → (∀ z ∈ D.U, g z ≠ 0) → Base ⟨D.U, insert (fun z => (g z)⁻¹) D.G⟩ (n + e + 3)
 
-def eP (z : ℂ) : ℂ := EisensteinSeries.E2 (UpperHalfPlane.ofComplex z)
-def eQ (z : ℂ) : ℂ := ModularForm.E₄ (UpperHalfPlane.ofComplex z)
-def eR (z : ℂ) : ℂ := ModularForm.E₆ (UpperHalfPlane.ofComplex z)
-def sS (z : ℂ) : ℂ := ModularForm.eta z ^ 4
-def g2 (z : ℂ) : ℂ := eQ z / sS z ^ 2
-def g3 (z : ℂ) : ℂ := eR z / sS z ^ 3
-def rr (z : ℂ) : ℂ := eP z / sS z
-def twoPiI₂ : ℂ := 2 * Real.pi * Complex.I
-def xi0 (z : ℂ) : ℂ →L[ℝ] ℂ := ContinuousLinearMap.mul ℝ ℂ (twoPiI₂ * sS z)⁻¹
-structure IsAlgebraicChainPiece (D : KhovanskiiChain ℂ) : Prop where
-  sub : D.U ⊆ ZilberPinkModularCurves.UpperHalfPlaneSet₅
-  base : Base D 100
-  nice : Nice D 10 xi0
-  p2 : IsChainPolynomialMap D 1 g2
-  p3 : IsChainPolynomialMap D 1 g3
-  ex : ∃ (y0 lam lam' : ℂ → ℂ) (a : ℂ) (g : Fin 3 → ℂ → ℝ), IsChainPolynomialMap D 2 y0 ∧ IsChainPolynomialMap D 2 lam ∧ IsChainPolynomialMap D 2 lam' ∧
-    DifferentiableOn ℂ y0 D.U ∧ DifferentiableOn ℂ lam D.U ∧ (∀ i, Pol D 2 (g i)) ∧
-    ∀ z ∈ D.U, lam z * lam' z = 1 ∧ ‖(rr z - y0 z) * lam' z‖ < 1 ∧ (∀ i, |g i z| ≤ 1) ∧
-      ‖(z - a) * sS z * lam z‖ ≤ 1 / 4 ∧ ∀ e : ℂ, |(twoPiI₂ * eP z / 6 * e).im| +
-        4 * (‖deriv (fun w => (w - a) * sS w * lam w) z‖ +
-          ‖deriv (fun w => (w - a) * sS w * (rr w - y0 w)) z‖) * ‖e‖ ≤ ∑ i, |fderiv ℝ (g i) z e|
-def J1 : Prop :=
-  ∀ D : KhovanskiiChain ℂ, IsAlgebraicChainPiece D → ∃ D' : KhovanskiiChain ℂ, D'.U = D.U ∧ Nice D' 30 xi0 ∧ IsChainPolynomialMap D' 6 id ∧ IsChainPolynomialMap D' 6 eP ∧
-    IsChainPolynomialMap D' 6 eQ ∧ IsChainPolynomialMap D' 6 eR ∧ IsChainPolynomialMap D' 6 (fun z => (dC z)⁻¹) ∧
-    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] (C : KhovanskiiChain X)
-      (ξ : X → X →L[ℝ] X) (b : ℕ → ℕ), Monotone b → Nice C 30 ξ → HasKhovanskiiBound C b →
-        HasKhovanskiiBound (C.prod D') (fun M => (M + 100) ^ 2000 * b ((M + 100) ^ 2000))
-def J2 : Prop :=
-  ∀ z₀ : ℂ, 3 / 4 ≤ z₀.im → z₀.im ≤ 20 → ∃ D, IsAlgebraicChainPiece D ∧ ball z₀ (1 / 10 ^ 224) ⊆ D.U
-def J3 : Prop := ∀ a : ℝ, ∃ D, IsAlgebraicChainPiece D ∧ {z : ℂ | |z.re - a| ≤ 1 / 8 ∧ 20 ≤ z.im} ⊆ D.U
 end
 
 end ModularCurvesEffective.K

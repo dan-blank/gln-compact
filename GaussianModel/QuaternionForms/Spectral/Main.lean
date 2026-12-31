@@ -1,1 +1,2 @@
-import GaussianModel.QuaternionForms.Spectral.SpectralParts.Main
+import GaussianModel.QuaternionForms.Spectral.SpectralParts.Projections
+import GaussianModel.QuaternionForms.Spectral.SpectralParts.Tower

@@ -59,10 +59,4 @@ variable [IsLocalRing B] [IsLocalRing R] [IsLocalHom g]
 
 end IsExt
 
-theorem Perf.lift {Y : OperatorCalculus.Cx B} {Y'} (L : OperatorCalculus.Lift g Y Y') (h : Perf (g'.comp g) Y) : Perf g' Y' :=
-  fun i => (h i).imp fun _ h => OperatorCalculus.RieszCalculus.of_eq (L.rankAt (z := 1) h) L.map.map_one
-
-theorem Perf.map {Y : OperatorCalculus.Cx B} (h : Perf g Y) (g' : R →+* R') : Perf (g'.comp g) Y :=
-  fun i => (h i).imp fun _ h => h.of_ker (by simp +contextual) fun _ u => u.map g'
-
 end ArtinAllFields.GaloisLifts.WordAlgebraLifts

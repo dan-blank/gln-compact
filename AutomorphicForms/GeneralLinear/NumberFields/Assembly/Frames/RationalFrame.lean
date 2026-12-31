@@ -1,9 +1,12 @@
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.Statement.RationalField
+import GaussianModel.FormsAsCovers.Statement
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.ExponentBound.Hypotheses
 import AutomorphicForms.GeneralLinear.Assembly.Statement.RationalField
 import AutomorphicForms.GeneralLinear.EveryPlace.SatakeParameterComparison
 import GaussianModel.LanglandsGroup.Main
 import GaussianModel.FiniteCovers.MainTheoremPart01
-import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.Main
+import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.ConverseHypotheses
+import GaussianModel.FormsAsCovers.Correspondence.RankinSelberg
+import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.WeilGroup
 
 open NumberField Filter RamanujanSelberg Matrix
 
@@ -30,9 +33,6 @@ theorem hasSatake_iff {v : Pl ℚ} {φ : G ℚ n → ℂ} {α : Fin n → ℂ} :
 def toRelease (f : Eigenform n) : FormsOfAllRanks.Statement.Eigenform n ℚ :=
   ⟨f.φ, f.S, f.α, isCusp_iff.1 f.cusp, fun v hv => hasSatake_iff.1 (f.sat v hv)⟩
 
-def ofRelease (f : FormsOfAllRanks.Statement.Eigenform n ℚ) : Eigenform n :=
-  ⟨f.φ, f.S, f.α, isCusp_iff.2 f.cusp, fun v hv => hasSatake_iff.2 (f.satake v hv)⟩
-
 theorem hasShifts {χ : QuaternionForms.WeilReal → ℂ} {μ : Multiset ℂ} (h : FiniteCoverTheory.HasShifts χ μ) : HasShifts χ μ := by
   induction h with
   | one β => exact .one β
@@ -43,32 +43,5 @@ theorem hasShifts {χ : QuaternionForms.WeilReal → ℂ} {μ : Multiset ℂ} (h
 
 def completion {α : Nat.Primes → Multiset ℂ} {μ : Multiset ℂ} (c : FiniteCoverTheory.Completion α μ) : Completion α μ :=
   ⟨c.extra, c.norm_extra, c.poles, c.Q, c.Q_pos, c.η, c.norm_η, c.Ξ, c.entire, c.riemann, c.equation, c.hasProd⟩
-
-def frame {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hR : Realised Q)
-    (hC : ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n ℚ, FormsAsCovers.Statement.IsCover f)
-    {L : GaussianFoundations.Lin} [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] {Θ : GaussianFoundations.Integers.Theta L} {Z : GaussianFoundations.Flow} {N : GaussianFoundations.Integers.Cover Θ Z}
-    (hE : LanglandsGroupTheory.Equipped L) (hA : LanglandsGroupTheory.IsAbsolute N) (Λ : LanglandsGroupTheory.Labels N ℚ) {ι : QuaternionForms.WeilReal →ₜ* Z.carrier} {Fr : Nat.Primes → Z.carrier}
-    (hFr : ∀ p, LanglandsGroupTheory.IsFrobenius N p (Fr p)) (hc : FiniteCoverTheory.Completes ι Fr) : Frame where
-  Z := Z.carrier
-  pos := Z.pos
-  IsFrobenius := LanglandsGroupTheory.IsFrobenius N
-  group := Λ.group
-  index := Λ.index
-  IsFrob := Λ.IsFrob
-  prime := Λ.eventually_prime.mono fun _ h θ hθ =>
-    let ⟨v, hv, _, hu⟩ := h θ hθ; ⟨v, Maass.Legs.mem_primesAbove.1 hv, hu⟩
-  cover := fun n hn f => (hC n hn (toRelease f) L Θ Z N hE hA).2 Λ
-  Rep := LanglandsGroupTheory.Represents Θ
-  rep := fun _ h => ⟨Z, N, Λ, h⟩
-  rep_tensor := fun _ _ a b => a.tensor b
-  Cusp := Q.Form
-  α := Q.α
-  forms := fun _ h => FormsAsCovers.Close.exists_rational_forms hE hK h
-  realised := fun π => let ⟨n, hn, f, h⟩ := hR π; ⟨n, hn, ofRelease f, h⟩
-  ι := ι
-  Fr := Fr
-  frob := hFr
-  pos_ι := hc.pos
-  completes := fun π => let ⟨μ, h, ⟨c⟩⟩ := hc.out π; ⟨μ, hasShifts h, ⟨completion c⟩⟩
 
 end GeneralLinearForms.Link

@@ -1,5 +1,4 @@
 import Functoriality.AdmissibleClasses.CuspidalityCriteria.Basic
-import Functoriality.Statements.AutomorphicForms.IsobaricSums.Statement
 import Functoriality.Statements.AutomorphicForms.BaseChangeCuspidality.GaloisConjugate
 import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 import Functoriality.Statements.AutomorphicForms.Parameters.LocalComponent

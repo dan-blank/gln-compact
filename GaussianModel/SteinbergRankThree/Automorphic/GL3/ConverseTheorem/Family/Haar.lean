@@ -1,2 +1,3 @@
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar.BlockIwasawa
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar.Parabolic
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar.Iwasawa
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar.Volume

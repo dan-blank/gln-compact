@@ -86,11 +86,6 @@ theorem BoundedBy.finiteDim (h : 𝓕.BoundedBy X B) : 𝓕.FiniteDim X := ⟨_,
 omit [Complete Ω] in
 theorem dim_le (h : ∀ Λ ≥ 0, 𝓕.hull X Λ ≤ B) : 𝓕.dim X ≤ B := ciSup_le fun m : ℕ => h m m.cast_nonneg
 
-omit [Complete Ω] in
-theorem dim_congr (e : ∀ᶠ n in 𝓕.𝒰, X n = Y n) : 𝓕.dim X = 𝓕.dim Y := by rw [dim, dim, hull_congr e]
-
-theorem dim_nonneg (x : 𝓕.Sourced X) : 0 ≤ 𝓕.dim X := Real.iSup_nonneg fun m : ℕ => (isHull_hull x).nonneg m.cast_nonneg
-
 theorem FiniteDim.hull_le (h : 𝓕.FiniteDim X) (x : 𝓕.Sourced X) (l : 0 ≤ Λ) : 𝓕.hull X Λ ≤ 𝓕.dim X :=
   le_ciSup_of_le (f := fun m : ℕ => 𝓕.hull X m) (h.imp fun _ h => Set.forall_mem_range.2 fun m : ℕ => h m m.cast_nonneg) ⌈Λ⌉₊
     ((isHull_hull x).mono l (Nat.le_ceil Λ))
@@ -115,9 +110,6 @@ theorem HasShare.finiteDim (h : 𝓕.HasShare K X σ) (x : 𝓕.Over X) (s : 0 <
 theorem Covers.finiteDim (h : 𝓕.Covers X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) (f : 𝓕.FiniteDim X) : 𝓕.FiniteDim Y :=
   f.imp fun _ f Λ l => (h.hull_le x y l).trans (f Λ l)
 
-theorem Covers.dim_le (h : 𝓕.Covers X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) (f : 𝓕.FiniteDim X) : 𝓕.dim Y ≤ 𝓕.dim X :=
-  Family.dim_le fun _ l => (h.hull_le x y l).trans (f.hull_le x.sourced l)
-
 theorem tendsto_mul_hull (x : 𝓕.Sourced X) (s : 0 ≤ σ) (h : ∀ Λ ≥ 0, σ * 𝓕.hull X Λ ≤ B) : Tendsto (σ * 𝓕.hull X ·) atTop (𝓝 (σ * 𝓕.dim X)) := by
   obtain rfl | s := s.eq_or_lt
   · simp
@@ -125,8 +117,5 @@ theorem tendsto_mul_hull (x : 𝓕.Sourced X) (s : 0 ≤ σ) (h : ∀ Λ ≥ 0, 
 
 theorem HasShare.tendsto_hull (h : 𝓕.HasShare K X σ) (x : 𝓕.Over X) (f : 𝓕.FiniteDim X) : Tendsto (σ * 𝓕.hull K ·) atTop (𝓝 (σ * 𝓕.dim K)) :=
   tendsto_mul_hull h.sourced h.nonneg fun _ l => (h.hull_le x l).trans (f.hull_le x.sourced l)
-
-theorem HasShare.dim_le (h : 𝓕.HasShare K X σ) (x : 𝓕.Over X) (f : 𝓕.FiniteDim X) : σ * 𝓕.dim K ≤ 𝓕.dim X :=
-  le_of_tendsto_of_tendsto (h.tendsto_hull x f) (f.tendsto x.sourced) ((eventually_ge_atTop 0).mono fun _ => h.hull_le x)
 
 end SteinbergRankThree.Hodge.Family

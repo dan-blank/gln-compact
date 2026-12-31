@@ -82,24 +82,6 @@ theorem excess_le_sum_of_pairwiseDisjoint (d : (s : Set I).PairwiseDisjoint E) (
   have := excess_inf_le₂ S (T.K 0 ⊔ Y) (s.inf fun i => T.K (E i) ⊔ Y)
   rwa [← e, excess_eq_zero₂.2 (le_sup_of_le_left l), zero_add] at this
 
-theorem excess_disjoint_marks_eq_sum (d : (s : Set I).PairwiseDisjoint E) (w : ∑ i ∈ s, (E i).mass ≤ T.width) (y : On T.sitesᶜ Y)
-    (o : ∀ i ∈ s, On T.sitesᶜ (A i)) :
-    exc (T.K 0 ⊓ Y) (s.inf fun i => T.K (E i) ⊔ A i) = ∑ i ∈ s, T.unit * (E i).mass * exc Y (A i) := by
-  refine le_antisymm ((excess_finsetInf_le₇ _ _ _).trans (sum_le_sum fun i m => ?_)) ?_
-  · rw [excess_product₂ (T.on_K _) (T.on_K _) y (o i m)]; exact mul_le_mul_of_nonneg_right (excess_kernel_le_mass₂ T _) (exc_nonneg _ _)
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s _ h =>
-    obtain ⟨d, n⟩ := pairwise_cons d
-    rw [sum_cons] at w
-    have w' : ∑ j ∈ s, (E j).mass ≤ T.width := by linarith [(E i).mass_nonneg]
-    rw [sum_cons, inf_cons, excess_inf₂, add_comm]
-    refine add_le_add (h d w' fun j m => o j (by simp [m])) (le_trans ?_ (excess_mono₃ (a := T.K (∑ j ∈ s, E j) ⊓ Y) ?_ le_rfl))
-    · rw [excess_product₂ (T.on_K _) (T.on_K _) y (o i (by simp)), excess_eq_rank_sub_rank_inf₂ (T.K _), ← T.K_sup, sup_comm, Divisor.sup_eq_add n]
-      simp only [T.rk_K, Divisor.mass_add, Divisor.mass_sum, max_eq_left (sub_nonneg.2 w), max_eq_left (sub_nonneg.2 w')]
-      linarith
-    · rw [K_sum T d, inf_right_comm]; exact inf_le_inf_left _ (inf_mono_fun fun _ _ => le_sup_left)
-
 theorem rk_le_sum (d : (s : Set I).PairwiseDisjoint E) (w : T.width ≤ ∑ i ∈ s, (E i).mass) (l : S ≤ T.K 0) (o : ∀ i ∈ s, On T.sitesᶜ (A i)) :
     rk S ≤ ∑ i ∈ s, (exc S (T.K (E i) ⊔ A i) + T.unit * (E i).mass * rk (A i)) := by
   simpa using (excess_le_sum_of_pairwiseDisjoint T d w l (Class.bot _)).trans (sum_le_sum fun i m => excess_mark_le₂ T (E i) l (o i m) (Class.bot _))
@@ -107,15 +89,5 @@ theorem rk_le_sum (d : (s : Set I).PairwiseDisjoint E) (w : T.width ≤ ∑ i �
 theorem excess_inf_mark_le (E : Divisor G P) (y : On T.sitesᶜ Y) (y' : On T.sitesᶜ Y') : exc (S ⊓ Y) (T.K E ⊔ Y' ⊓ Y) ≤ exc S (T.K E ⊔ Y') := by
   rw [sup_comm, inf_sup_indep (On.indep_compl (T.on_K E) y').symm (On.indep_compl (T.on_K E) y).symm, sup_comm Y']
   exact (excess_mono₃ le_rfl (inf_le_inf_left _ le_sup_left)).trans (excess_inf_right_le _ _ _)
-
-theorem rk_le_of_marks (d : (s : Set I).PairwiseDisjoint E) (w : ∑ i ∈ s, (E i).mass ≤ T.width) (l : S ≤ T.K 0) (y : On T.sitesᶜ Y)
-    (o : ∀ i ∈ s, On T.sitesᶜ (A i)) (h : ∀ i ∈ s, S ≤ T.K (E i) ⊔ A i) :
-    rk S ≤ T.unit * (T.width * rk Y - ∑ i ∈ s, (E i).mass * exc Y (A i)) + exc S Y := by
-  have e := excess_disjoint_marks_eq_sum T d w y o
-  rw [excess_eq_rank_sub_rank_inf₂, (On.indep_compl (T.on_K 0) y).rk_inf, rk_space T ((sum_nonneg fun _ _ => Divisor.mass_nonneg _).trans w)] at e
-  have : rk (S ⊓ Y) ≤ rk (T.K 0 ⊓ Y ⊓ s.inf fun i => T.K (E i) ⊔ A i) :=
-    rk_mono (le_inf (inf_le_inf_right _ l) (inf_le_left.trans (Finset.le_inf h)))
-  simp only [mul_assoc, ← mul_sum] at e
-  rw [excess_eq_rank_sub_rank_inf₂ S]; linarith
 
 end Maass.Line

@@ -9,13 +9,6 @@ open Filter Topology MeasureTheory Set GaussianFoundations.Flag Real Galois
 open Integers (PrimePlace placesOver window most most_iff Acts)
 variable {L : Lin} [World L] {S : Set Site} {A C : ℕ → ℝ × ℝ → L.SubspaceFlag} {K : Ladder L S} {ε : ℝ}
 
-variable (S A) in
-structure Family : Prop where
-  on (a i) : (A a i).In (On S ·)
-  height_le (a κ ξ) : (A a (κ, ξ)).height ≤ .ofReal (exp ξ)
-  position (a κ) : UniformContinuous fun ξ => Sq.mk (A a (κ, ξ))
-  push (a ξ) : Continuous fun κ => Sq.mk (A a (κ, ξ))
-
 variable (Q : IndependentSpectators L S (ℕ × ℚ))
 
 variable [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes}

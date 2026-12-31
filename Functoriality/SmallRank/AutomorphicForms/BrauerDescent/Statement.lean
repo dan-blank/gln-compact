@@ -33,14 +33,6 @@ def DescentFromBiquadraticCM : Prop := ∀ (l n : ℕ) [Fact l.Prime] (F : Fld) 
     IsSplitPlaceSetAwayFromEll l Q.k D ∧ Two D ∅ ∧ Irr (Gal Q.k) (gen r) ∧ UnramifiedAtNonsplitPlaces Q.k l r ∧ AutOver l n Q.k ι r D π) →
   ∃ π : Cusp F (Fin n), W0 π ∧ IsAttachedIntegerExponent π ι (hf n) r
 
-def NilpotentDescent : Prop := ∀ (l n : ℕ) [Fact l.Prime] (L Lp E : Fld) [NumberField L] [NumberField (Lp ⊔ L : Fld)]
-  [NumberField E] (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l)) (D : Set (Ideal Zb)) (π' : Cusp (Lp ⊔ L : Fld) (Fin n)),
-  Odd n → 1 < n → Fd L → TR Lp → GalOver (kp L) Lp → RamSpl L Lp →
-  IsRep (Gal L) r → Pol (kp L) L (eps l) (gen r) → Irr (Gal (Lp ⊔ L)) (gen r) → UnramifiedAtNonsplitPlaces L l r →
-  IsSplitPlaceSetAwayFromEll l L D → Two D ∅ → (∀ P ∈ D, loc (kp L) P ≤ Gal Lp) →
-  L ≤ E → E ≤ Lp ⊔ L → (∃ _ : ((Gal (Lp ⊔ L : Fld)).subgroupOf (Gal E)).Normal,
-    Group.IsNilpotent (Gal E ⧸ (Gal (Lp ⊔ L : Fld)).subgroupOf (Gal E))) →
-  AutOver l n (Lp ⊔ L) ι r D π' → ∃ π : Cusp E (Fin n), AutOver l n E ι r D π ∧ IsWeakBaseChangeOf π π'
 end DworkFamily
 end
 end

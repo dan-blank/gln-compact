@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.LocalTests.Defs
-import GaussianModel.FormsAsCovers.MainTheorem.ExactTests.GraphTest
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

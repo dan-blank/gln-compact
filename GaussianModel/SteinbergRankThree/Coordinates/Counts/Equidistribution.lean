@@ -32,8 +32,4 @@ theorem eventually_sum_sites {f : Addr → ℝ} (hf : Continuous f) (hs : HasCom
     |(∑ᶠ (a : D) (_ : matL a - c ∈ matricesWithRowsInSubgroup m), f (addr a + u)) / (ℓ : ℝ) ^ (9 * m) - density * ∫ v, f v| ≤ ε :=
   density_eq ▸ Sums.exists_density.choose_spec.2 f hf hs ε hε
 
-theorem tendsto_sum_sites {f : Addr → ℝ} (hf : Continuous f) (hs : HasCompactSupport f) :
-    Tendsto (fun m : ℕ => (∑ᶠ (a : D) (_ : matL a ∈ matricesWithRowsInSubgroup m), f (addr a)) / (ℓ : ℝ) ^ (9 * m)) atTop (𝓝 (density * ∫ u, f u)) :=
-  density_eq ▸ tendsto_choose f hf hs
-
 end SteinbergRankThree.Coordinates

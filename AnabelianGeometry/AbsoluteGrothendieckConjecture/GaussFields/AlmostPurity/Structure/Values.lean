@@ -43,22 +43,4 @@ theorem galoisValueGroupEq_thm : galoisValueGroupEq := by
   rw [mul_right_inj' this] at hnd
   rw [hnd]
 
-example {N : Type} [Field N] (L : Subfield N) [FiniteDimensional L N] [IsGalois L N] (y : N) :
-    FiniteDimensional (IntermediateField.adjoin L {y}).toSubfield N :=
-  inferInstanceAs (FiniteDimensional (IntermediateField.adjoin L {y}) N)
-
-example {N : Type} [Field N] (L : Subfield N) [FiniteDimensional L N] [IsGalois L N] (y : N) :
-    IsGalois (IntermediateField.adjoin L {y}).toSubfield N :=
-  inferInstanceAs (IsGalois (IntermediateField.adjoin L {y}) N)
-
-example {N : Type} [Field N] (L : Subfield N) (E : IntermediateField L N)
-    (h : IsPGroup 3 (N ≃ₐ[E] N)) : IsPGroup 3 (N ≃ₐ[E.toSubfield] N) := h
-
-example {N : Type} [Field N] (L : Subfield N) (E : IntermediateField L N) :
-    Module.finrank E.toSubfield N = Module.finrank E N := rfl
-
-example {N : Type} [Field N] (F : Type) [Field F] [Algebra F N] (y : N) :
-    ((IntermediateField.adjoin F {y} : IntermediateField F N) : Set N) =
-      Subfield.closure (Set.range (algebraMap F N) ∪ {y}) := rfl
-
 end AbsoluteGrothendieck.GaussFields.AlmostPurity₂

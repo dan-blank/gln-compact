@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.LFunctions.GaussSums.Defs
 import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.RootStatements
 import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerSums.Statement
 

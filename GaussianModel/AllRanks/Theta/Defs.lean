@@ -23,13 +23,6 @@ structure IsTheta (σ : G → ℝ) (ρ : G → InvertibleMatrixClass L) (s : ℝ
 
 variable {H}
 
-theorem Size.of_absorbs {π : P → P} {Y : Ω.Sub ι} (h : H.Size X s δ) (a : H.Absorbs π c) (y : v.field Y)
-    (e : ∀ᶠ z in H.filter, v.val z Y = v.val (π z) X) : H.Size Y (c * s) (c * δ) :=
-  ⟨y, fun Λ p => ((a (fun _ => tiltHt_nonneg p _) (h.le Λ p)).trans (by linarith)).mono (e.mono fun z e => by rw [tilt, e])⟩
-
-protected theorem Size.tr {g : G} (h : H.Size X s δ) (a : H.Absorbs (g • ·) c) : H.Size (v.tr g X) (c * s) (c * δ) :=
-  h.of_absorbs a (v.field_tr g h.1) (.of_forall fun y => v.val_tr g y h.1)
-
 namespace IsTheta
 variable {σ : G → ℝ} {ρ : G → InvertibleMatrixClass L} {Θ : ℕ → Auto Ω} (h : H.IsTheta σ ρ s Θ)
 include h

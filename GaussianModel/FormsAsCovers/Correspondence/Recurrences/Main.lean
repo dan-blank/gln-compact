@@ -45,26 +45,6 @@ theorem exists_weights : ∃ w : Weights, ∀ f, R.Holds Fr f → w.Recovers f :
     rw [Fin.val_rev, Nat.cast_sub j.2]; push_cast; ring
   · simp
 
-theorem exists_profile (lie : Z.Lie) {U : Set Z} (n : U ∈ 𝓝 1) : ∃ φ : Z → ℝ, (∃ K, LipschitzWith K φ) ∧ HasCompactSupport φ ∧ tsupport φ ⊆ U ∧
-    ∫ z, φ z = 1 ∧ ∀ f σ, R.Holds Fr f → ∫ z, Z.shift σ φ z * f z = f σ := by
-  have := R.finiteDimensional_solutions c lie
-  obtain ⟨K, n, closed, sub⟩ := exists_mem_nhds_isClosed_subset n
-  let W := R.solutions Fr ⊔ ℝ ∙ 1
-  have w : W ≤ continuousSubmodule Z ℝ ℝ := sup_le (fun _ h => h.1) ((Submodule.span_singleton_le_iff_mem ..).2 continuous_const)
-  let B := lipschitzCompactSupport.pairing (P := lipschitzCompactSupport Z ⊓ .pi Kᶜ fun _ => ⊥) inf_le_left w
-  obtain ⟨φ, e⟩ : LinearMap.proj 1 ∘ₗ W.subtype ∈ LinearMap.range B := by
-    rw [← (LinearMap.range B).span_eq]
-    refine FiniteDimensional.mem_span_of_iInf_ker_le_ker (L := B) fun f h => abs_nonpos_iff.1 (le_of_forall_gt_imp_ge_of_dense fun ε p => ?_)
-    have d : Continuous f.1 := w f.2
-    obtain ⟨φ, m, nn, s, o⟩ := lipschitzCompactSupport.exists_bump (inter_mem n (d.tendsto 1 (Metric.closedBall_mem_nhds _ p)))
-    have : ∫ z, φ z * f.1 z = 0 := (Submodule.mem_iInf _).1 h ⟨φ, m, fun z k => image_eq_zero_of_notMem_tsupport fun a => k (s a).1⟩
-    simpa [this] using lipschitzCompactSupport.abs_mean_sub_le m nn o d (a := f.1 1) fun z a => (s a).2
-  have e {f} (m : f ∈ W) : ∫ z, φ.1 z * f z = f 1 := congr($e ⟨f, m⟩)
-  refine ⟨φ, φ.2.1.1, φ.2.1.2, (closure_minimal (Function.support_subset_iff'.2 φ.2.2) closed).trans sub,
-    by simpa using e (Submodule.mem_sup_right (Submodule.mem_span_singleton_self _)), fun f σ h => ?_⟩
-  rw [← integral_mul_right_eq_self _ σ]
-  simpa [Flow.shift] using e (Submodule.mem_sup_left (h.right σ))
-
 theorem exists_density (lie : Z.Lie) {t : (Z → ℝ) → ℝ} (m : IsMeasure t) (h : ∀ᶠ v in cofinite,
     {θ | IsConj (Fr v) θ} ⊆ closure {θ | ∀ ψ ∈ lipschitzCompactSupport Z, ((R.h v).sum fun j c => c * t fun z => ψ ((θ ^ j)⁻¹ * z)) = 0}) :
     ∃ g, R.Holds Fr g ∧ ∀ ψ ∈ lipschitzCompactSupport Z, t ψ = ∫ z, ψ z * g z := by

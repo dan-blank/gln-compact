@@ -50,8 +50,6 @@ theorem image_le {A B : L.Sub} (l : ∀ s ∈ L.sections j, s ∈ A → Φ s ∈
 
 theorem image_space_le {B : L.Sub} (l : Φ T.sec ∈ B) : (Bop.val m).image T.space ≤ T'.sub B := T.sub_top ▸ h.image_le fun _ m _ => T.map_mem l m
 
-theorem image_sub (k : T.Gives T' Ψ n) (e : Φ = Ψ) : (Bop.val (m - n)).image T.space ≤ ⊥ := T'.sub_bot ▸ (h.sub k).image_space_le (by simp [e])
-
 theorem sec_apply (z) : Φ T.sec z = T'.sec z * T'.code (Φ T.sec) := (DFunLike.congr_fun (T'.code_smul_sec h.1) z).symm
 
 end Gives
@@ -71,21 +69,6 @@ structure Ladder (Y : Set G) (W : Set ℝ) where
   disjoint : Pairwise fun a b => Disjoint (sites a) (sites b)
   subset (a w) : (source a w).sites ⊆ sites a
   allSites_subset (a) : (label a).allSites ⊆ sites a
-
-theorem Label.nonempty_ladder (L : Label K Hs Γ G) (h : L.Lower) {W : Set ℝ} (f : W.Finite) (p : ∀ w ∈ W, 0 < w) : Nonempty (Ladder K L.window W) := by
-  have := f.to_subtype
-  choose C q d using fun w : W => L.exists_dim_shrink_le (canonical w)
-  obtain ⟨c, o, l⟩ := ((eventually_ge_atTop 1).and (eventually_all.2 fun w => eventually_ge_atTop (C w))).exists
-  obtain ⟨e, r, -⟩ := L.exists_part (c := c⁻¹) (by positivity) (inv_le_one_of_one_le₀ o) Set.countable_empty
-  choose T _ using fun w : W => (L.shrink e).exists_source (canonical w)
-    ((d w e).trans (ENNReal.ofReal_le_one.2 (r ▸ mul_inv_le_one_of_le₀ (l w) (by positivity)))) Set.countable_empty
-  have k := (L.shrink e).countable_allSites.union (Set.countable_iUnion fun w => (T w).countable)
-  obtain ⟨g, n⟩ := Site.exists_disjoint k k
-  refine ⟨fun a => (L.shrink e).copy (![1, g] a), fun a => ![1, g] a '' _, fun a w => (T w).copy _, fun w => p w w.2, fun _ => h, fun _ => le_rfl,
-    fun _ => k.image _, ?_, fun a w => Set.image_mono fun _ m => .inr (Set.mem_iUnion.2 ⟨w, m⟩),
-    fun a => (allSites_copy ..).trans_le (Set.image_mono Set.subset_union_left)⟩
-  generalize ((L.shrink e).allSites ∪ ⋃ w, (T w).sites) = S at n
-  simp [Pairwise, n, n.symm]
 
 namespace Ladder
 

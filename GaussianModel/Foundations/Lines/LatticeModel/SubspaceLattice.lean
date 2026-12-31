@@ -1,5 +1,5 @@
-import GaussianModel.Foundations.Lines.LatticeModel.Free.Main
-import GaussianModel.Foundations.Lines.LatticeModel.Subquotients.Main
+import GaussianModel.Foundations.Lines.LatticeModel.Free.Placement
+import GaussianModel.Foundations.Lines.LatticeModel.Subquotients.Legs
 
 noncomputable section
 namespace GaussianFoundations.Lines

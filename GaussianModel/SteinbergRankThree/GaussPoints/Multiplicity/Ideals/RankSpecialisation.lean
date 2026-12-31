@@ -1,6 +1,7 @@
 import GaussianModel.SteinbergRankThree.GaussPoints.Multiplicity.Ideals.ParametrisedIdeals
 import GaussianModel.SteinbergRankThree.GaussPoints.Multiplicity.Ideals.Monomials
-import GaussianModel.SteinbergRankThree.GaussPoints.Place.Values.Defs
+import GaussianModel.SteinbergRankThree.GaussPoints.PointTypes.Basic
+import GaussianModel.SteinbergRankThree.Surface.Variety
 
 noncomputable section
 namespace SteinbergRankThree.Gauss
@@ -84,46 +85,11 @@ theorem Poly.map (h : Poly S T I) (z : B.Pt) : I z.fibre (fun p => z.j (y p)) = 
   | sup _ _ a b => simp [a, b]
   | inf _ _ _ _ a b => simp [a, b]
 
-theorem Poly.sums {K : Lin} [Tensor K] {k' : SubField K} {B' : Fibre k} {j : SitedFieldEmbedding K B'.κ} {c : Maass.PPoint k' B.κ} {Q} {A : Q → _} {Y}
-    {y' : P → B'.κ.Sub Unit} (h : Poly S T I) (hc : ∀ N : F.Sub Unit, k N → Cut j c A Y (B'.c N) (B.c N))
-    (hv : ∀ g p, Cut j c A Y (perm g (y' p)) (perm g (y p))) (r : ∀ p, rk (y p) = rk (y' p)) (o : ∀ p, On (S p) (y p))
-    (o' : ∀ p, On (S p) (y' p)) : Sums j c A Y T (I B' y') (I B y) := by
-  induction h with
-  | const n o => exact .one (hc _ n) ((B.c.rk_eq n).trans (B'.c.rk_eq n).symm) (B'.c.on n o) (B.c.on n o)
-  | var g p s => exact .one (hv g p) (by simp [r]) ((var (k := k) g p s).on o') ((var (k := k) g p s).on o)
-  | sup _ _ a b => exact a.sup b
-  | inf _ _ d s a b => exact (a.inf b d).mono s
-
-theorem Poly.rk_le_of_leOn {s : Set (F.Sub Unit)} {S} {I : FibrewiseSubspaceMap k (B.κ.Sub Unit ⊕ s)} (h : Poly S T I) {z z' : B.Pt} (l : z.LeOn s z')
-    (o : ∀ Y, On (S (.inl Y)) Y) (a : ∀ C : s, On (S (.inr C)) (z.x C.1)) (a' : ∀ C : s, On (S (.inr C)) (z'.x C.1)) :
-    rk (I z.fibre (Sum.elim (z.j ·) (z.x ·.1))) ≤ rk (I z'.fibre (Sum.elim (z'.j ·) (z'.x ·.1))) := by
-  refine (h.sums (j := z'.j) (c := z.j.toPoint.toPPoint ⊤) (A := fun q : _ × s => perm q.1 (z'.x q.2.1))
-    (Y := fun q => perm q.1 (z.x q.2.1)) (B := z.fibre) (B' := z'.fibre) (fun N n => ?_) (fun g => ?_) (by simp)
-    (Sum.forall.2 ⟨fun Y => z.j.on (o Y), a⟩) (Sum.forall.2 ⟨fun Y => z'.j.on (o Y), a'⟩)).rk_le ⟨by simp, fun {α} _ g X _ => ?_⟩
-  · change Cut _ _ _ _ (z'.x N) (z.x N); rw [z.const n, z'.const n]; exact .const trivial
-  · rintro (Y | C)
-    · change Cut _ _ _ _ (perm g (z'.j Y)) (perm g (z.j Y)); rw [← z.j.map_perm, ← z'.j.map_perm]; exact .const trivial
-    · exact .var (g, C)
-  · have := l α (fun a => (g a).2) (fun a => (g a).1) X fun a => (g a).2.2
-    rwa [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, rk_pi_congr (X' := fun a => perm (g a).1 (z'.x (g a).2.1)) (by simp), sub_le_sub_iff_left] at this
-
 variable (k) in
 abbrev Fibre.HasGeneric : Prop := KeepsPackings ((SitedFieldEmbedding.id F).toPoint.toPPoint k)
 
 instance (V : Hodge.Polarised F) : Fibre.HasGeneric V.const := ⟨fun ι _ _ => (V.packings ι).imp fun _ h => ⟨h.1, h.2, h.1⟩⟩
 
 variable [Complete F] [IsRich F] [Fibre.HasGeneric k]
-
-variable (k) in
-abbrev Fibre.generic : Fibre k := { κ := F, c := (SitedFieldEmbedding.id F).toPoint.toPPoint k }
-
-theorem Poly.rk_le_of_partial {A : P → F.Sub Unit} (h : Poly S T I) (l : B.IsPartial A y) (o : ∀ p, On (S p) (y p)) (a : ∀ p, On (S p) (A p)) :
-    rk (I B y) ≤ rk (I (.generic k) A) :=
-  (h.sums (j := .id F) (c := B.c) (A := fun q : _ × P => perm q.1 (A q.2)) (Y := fun q => perm q.1 (y q.2)) (B' := .generic k)
-    (fun _ => .const) (fun g p => .var (g, p)) l.rk_eq o a).rk_le ⟨by simp [l.rk_eq], fun g _ => l.le (fun a => (g a).1) fun a => (g a).2⟩
-
-omit [Complete F] [IsRich F] [Fibre.HasGeneric k] in
-theorem Fibre.Rat.isPartial (y : B.Rat) (A : P → F.Sub Unit) : B.IsPartial A fun p => y.x (A p) :=
-  ⟨by simp, fun p g X m => by simpa [y.const m] using y.x.le_rk_inf (.pi fun a => perm (p a) (A (g a))) X⟩
 
 end SteinbergRankThree.Gauss

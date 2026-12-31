@@ -1,5 +1,9 @@
 import Reciprocity.FontaineMazur.Automorphy.Conditional.Main
-import Reciprocity.FontaineMazur.Automorphy.HasseWeil.Main
+import Reciprocity.FontaineMazur.Automorphy.HasseWeil.BadPrimes
+import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.CongruenceSubgroups
+import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.GammaFactorShape
+import Reciprocity.FontaineMazur.Automorphy.HasseWeil.CompletedLFunction
+import Reciprocity.FontaineMazur.Character.Main
 import Functoriality.SmallRank.Assembly.SolubleTransfers.SolubleRadical
 import Functoriality.SmallRank.GaloisRepresentations.Polarisable.Main
 import Functoriality.SmallRank.Assembly.CuspForms.Main

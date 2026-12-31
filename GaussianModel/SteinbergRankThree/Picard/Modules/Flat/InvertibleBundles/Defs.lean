@@ -15,17 +15,6 @@ structure Approx (ξ : V.Cl) where
 
 noncomputable def Approx.bundle (L : Approx ξ) (u : ℕ → ℝ) (n : ℕ) : Sys Ω := L.X n ^ ⌈L.c n * u n⌉₊
 
-theorem Nef.nonempty_approx (h : Nef ξ) : Nonempty (Approx ξ) := by
-  obtain ⟨a, m, t⟩ := mem_closure_iff_seq_limit.1 h
-  have (n : ℕ) : ∃ (X : _) (c : ℝ), V.Finite X ∧ 0 < c ∧ c • V.cls X = a n := by
-    by_cases z : a n = 0
-    · exact ⟨1, 1, .of_width V.width_one, one_pos, by simp [z, cls_one]⟩
-    obtain ⟨X, c, l, e⟩ := m n
-    rw [← e, smul_eq_zero, not_or] at z
-    exact ⟨X, c, not_not.1 (mt cls_of_not z.2), l.lt_of_ne' z.1, e⟩
-  choose X c x p e using this
-  exact ⟨X, c, x, p, by simpa only [e]⟩
-
 structure IsBundle (B : (ℕ → ℝ) → ℕ → Sys Ω) (ξ : V.Cl) : Prop where
   finite (u n) : V.Finite (B u n)
   near {U} : U ∈ 𝓝 ξ → ∀ᶠ n in atTop, ∀ᶠ N : ℕ in atTop, ∃ X Y, V.Finite X ∧ V.Finite Y ∧ (N : ℝ)⁻¹ • V.cls X ∈ U ∧ (N : ℝ)⁻¹ • V.cls Y ∈ U ∧

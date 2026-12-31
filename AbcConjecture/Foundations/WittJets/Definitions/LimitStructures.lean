@@ -12,8 +12,6 @@ noncomputable section
 namespace AbcFoundations.WittJets
 open Heights
 
-abbrev RelativeDimensionFunction := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ), ℝ →
-  LatticeWord (Letter (Pt (ZMod (p ^ n)))) → LatticeWord (Letter (Pt (ZMod (p ^ n)))) → ℝ
 abbrev ExactnessPredicate := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : JetTheory.ResData p) (n : ℕ), Comb W n → ℝ → Prop
 
 def sig {A : Type} [CommRing A] (v : Fin 3) (e : ℕ) (z : Fin 3 → A) : Pt A :=
@@ -36,18 +34,6 @@ variable (c : Cst)
 def wH : Fin 7 → ℝ≥0 := ![0, 0, 0, 0, 1, 1, 1]
 def h {V : Type} : LatticeWord (Letter V) := .atom (.c wH c.θ)
 end Cst
-
-def RelLengthDimensionComparison (X : ExactnessPredicate) (D : RelativeDimensionFunction) : Prop :=
-  ∀ (n : ℕ) {V : Type} (𝒲 : List (LatticeWord (Letter V) × LatticeWord (Letter V))) (η : ℝ), 0 < n →
-    (∀ q ∈ 𝒲, q.1.All Letter.IsAdmissibleLetter ∧ q.2.All Letter.IsAdmissibleLetter) → 0 < η →
-    ∃ (s : Scale) (v₀ σ₀ : ℝ), 0 < v₀ ∧ ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : JetTheory.ResData p) (ζ : Comb W n) (σ : ℝ)
-      (E : BlockName₂ n → NameSampleSpace → ZMod (p ^ n)) (y : V → Pt (ZMod (p ^ n))),
-      X p W n ζ (σ ^ 2) → Unif (fun ω α => E α ω) → σ₀ ≤ σ → σ ^ 3 ≤ p →
-      let val := fun x : LatticeWord (Atom (Pt (ZMod (p ^ n))) n) => x.eval (atP ζ E σ)
-      let ℓ₀ := ValLat.rel (val (s.M n)) (val (s.O n))
-      v₀ ≤ ℓ₀ ∧ ∀ q ∈ 𝒲,
-        |ValLat.rel (val ((q.1.map (Letter.map y)).bind (s.S n))) (val ((q.2.map (Letter.map y)).bind (s.S n))) -
-          ℓ₀ * D p n (s.N * σ) (q.1.map (Letter.map y)) (q.2.map (Letter.map y))| ≤ η * ℓ₀
 
 def Adm (R : Regime) (τ : Fin 7 → ℝ≥0) (x : Pt IntegerSeq) : Prop :=
   ∀ l, R.Exp (x l) ∧ R.sz (fun i => Real.log (max 1 |(x l i : ℝ)|)) < τ l
@@ -92,8 +78,5 @@ structure LimitConfiguration (X : ExactnessPredicate) (R : Regime) (τ : Fin 7 �
       ((x'.map (Atom.map (res p.1 _))).eval (atP (ζ p) (E p) (σ p)))) R.mostP (𝓝 (ValLat.rel (x.eval val) (x'.eval val)))
 
 attribute [instance] LimitConfiguration.rk
-
-def LiouvilleLimitExists (X : ExactnessPredicate) : Prop :=
-  ∀ (R : Regime) (τ : Fin 7 → ℝ≥0), 0 < R.n → (∀ l, 0 < τ l ∧ τ l < 2 ∧ ∃ q : ℚ, (τ l : ℝ) = q) → Nonempty (LimitConfiguration X R τ)
 
 end AbcFoundations.WittJets

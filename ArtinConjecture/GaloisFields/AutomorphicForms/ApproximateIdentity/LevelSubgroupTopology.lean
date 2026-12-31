@@ -14,9 +14,6 @@ variable {k : Type} [Field k] [NumberField k] {r : ℕ}
 section arch
 variable [IsTotallyComplex k]
 
-def arch (A : InfinitePlace k → GL (Fin r) ℂ) : RamanujanSelberg.G k r :=
-  ((Finset.univ : Finset (InfinitePlace k)).toList.map fun p => complexPlaceInclusion₂ p (A p)).prod
-
 theorem component_complexEmbedding (v : RamanujanSelberg.Pl k) (p : InfinitePlace k) (A : GL (Fin r) ℂ) : cpt v (complexPlaceInclusion₂ p A) = 1 := by
   ext i j
   rw [cpt_val, jC_val_apply, ad_snd_add,

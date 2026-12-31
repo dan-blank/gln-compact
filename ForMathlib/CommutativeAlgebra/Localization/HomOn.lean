@@ -36,26 +36,7 @@ include h
 theorem map_zero : z 0 = 0 :=
   h.toRingHom.map_zero
 
-theorem map_neg (hf : f ∈ A) : z (-f) = -z f :=
-  h.toRingHom.map_neg ⟨f, hf⟩
-
 end Ring
-
-section Field
-
-variable [Field K] [Field F] [SubringClass S K] {z : K → F} {A : S} {f g : K} (h : IsRingHomOn z A)
-include h
-
-omit [SubringClass S K] in
-theorem map_mul_map_inv (hf : f ∈ A) (inv : f⁻¹ ∈ A) (ne : f ≠ 0) : z f * z f⁻¹ = 1 := by
-  rw [← h.map_mul hf inv, mul_inv_cancel₀ ne, h.map_one]
-
-theorem map_inv (hf : f ∈ A) (inv : f⁻¹ ∈ A) : z f⁻¹ = (z f)⁻¹ := by
-  obtain rfl | ne := eq_or_ne f 0
-  · rw [inv_zero, h.map_zero, inv_zero]
-  · exact eq_inv_of_mul_eq_one_right (h.map_mul_map_inv hf inv ne)
-
-end Field
 
 end IsRingHomOn
 

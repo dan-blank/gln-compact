@@ -23,18 +23,10 @@ theorem mem_box_diag {b : Kˣ} : a ∈ box (x * diag b) z ↔ b * a ∈ box x z 
 theorem sub_mem_of_box (p : a ∈ box x z) (q : b ∈ box x z) : x.1 * algebraMap K _ (a - b) ∈ cube K 2 := by
   rw [← site_sub x z, ← one_add_one_eq_two]; exact sub_mem_cube (mem_box.1 p) (mem_box.1 q)
 
-theorem mem_cube_of_small {r : ℝ} (h : z' - z ∈ small K N 0) (m : z ∈ cube K r) : z' ∈ cube K r := by
-  simpa using sub_mem_cube m (small_subset_cube (neg_mem_small.2 h))
-
 theorem site_sub_site (m : z ∈ cube K 1) (h : a ∈ box x z) (p : u.1 - 1 ∈ small K N δ) (q : z' - z ∈ small K N ε) :
     site (u * x) z' a - site x z a ∈ small K N (δ * 2 + ε) := by
   convert add_mem_small (mul_mem_small p (sub_mem_of_box h (zero_mem_box.2 m))) q using 1
   simp [site]; ring
-
-theorem box_level (m : z ∈ cube K 1) (h : u ∈ level K N) : box (u * x) z = box x z := by
-  have key (x u) (h : u ∈ level K N) : box x z ⊆ box (u * x) z := fun a k => mem_box.2 <| mem_cube_of_small (N := N)
-    (by simpa using site_sub_site (z' := z) (ε := 0) m k (sub_one_of_level h) (by simp [small])) (mem_box.1 k)
-  exact subset_antisymm (by simpa using key (u * x) u⁻¹ (inv_mem h)) (key x u h)
 
 theorem ncard_sites (P : Adele K → Prop) [DecidablePred fun a => P (site x z a)] :
     (site x z ⁻¹' {s ∈ cube K 1 | P s}).ncard = {a ∈ box x z | P (site x z a)}.card := by

@@ -40,18 +40,6 @@ theorem Hull.exists_tendsto_hull_thin_cells {T : ∀ i, Frame Ω (V.curve i).G (
     refine key ((h i).tendsto_hull (by simpa [k] using q i) x p) ((h i).over.mono fun β y => ?_)
     simpa +contextual [Finset.prod_insert k, up, mul_assoc] using (ih _ Λ (x.mul (y.mono le_rfl (V.fieldOn_le _))) p).2 b q
 
-theorem exists_cells {T : ∀ i, Frame Ω (V.curve i).G (V.curve i).P} (m : ∀ i, T i ∈ V.frames i) (w : ∀ i, 0 < (T i).width)
-    {P : ∀ i, Profile (V.curve i).G → Prop} (h : ∀ i, ∃ᶠ α in thin _, P i α) (s : Finset (Sys Ω × ℝ)) (e : 0 < ε) :
-    ∃ α : ∀ i, Profile (V.curve i).G, (∀ i, P i (α i)) ∧ ∀ p ∈ s, p.1.Over V.const V.field → 0 ≤ p.2 →
-      |(∏ i, (α i).mass) * ((∏ i, V.cell i (T i) (α i)) * p.1).hull V.const (p.2 / ∏ i, (α i).mass) - V.hull p.1 (fun i => (T i).width) p.2| ≤ ε := by
-  classical
-  have := fun i => frequently_iff_neBot.1 (h i)
-  obtain ⟨l, _, t, h⟩ := exists_tendsto_hull_thin_cells (fun i => isKernel (m i) (w i)) (fun _ => rfl) (fun i => thin _ ⊓ 𝓟 {α | P i α}) fun _ => inf_le_left
-  refine Eventually.exists (f := l) ?_
-  simp only [eventually_and, eventually_all_finset]; simp only [eventually_all]
-  exact ⟨fun i => t i (mem_inf_of_right (mem_principal_self _)), fun p _ x q => by
-    simpa only [mul_comm p.1, ← Real.dist_eq, Metric.mem_closedBall, cell] using (h _ _ x q).1.eventually_mem (Metric.closedBall_mem_nhds _ e)⟩
-
 theorem IsCell.mono {w δ} (h : V.IsCell i X w δ) (l : δ ≤ ε) : V.IsCell i X w ε :=
   ⟨h.over, h.fixed, h.even.mono l l, h.degree.trans l, fun p q => h.linear p (by linarith)⟩
 

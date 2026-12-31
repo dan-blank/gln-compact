@@ -53,10 +53,6 @@ theorem map_binom (k) : (binom z m k).map (φ : F →+* F') = binom (fun j => φ
 theorem map_binom₃ (k) : (binom₃ z m k).map (φ : F →+* F') = binom₃ (fun j => φ (z j)) m k := by
   ext n; simp [binom₃_eq, MvPolynomial.coeff_map, coeff_pure₃, ← map_binom]
 
-theorem map_coef₃ (k) : φ (coef₃ z m k f) = coef₃ (fun j => φ (z j)) m k (f.map (φ : F →+* F')) := by
-  have (v : Fin 3 → F) : φ (f.eval v) = (f.map (φ : F →+* F')).eval fun j => φ (v j) := MvPolynomial.map_eval (φ : F →+* F') ..
-  simp only [coef₃_apply, newton, map_sum, map_mul, map_prod, map_div₀, map_dot, this]
-
 end
 
 namespace HasBoundedDistortion

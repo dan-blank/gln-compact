@@ -124,11 +124,6 @@ theorem Fine.congr (h : S.Fine k a T) {S' : Right s M} (act : S'.act = S.act) (d
     have : 0 ≤ (q * c : ℤ) := by positivity
     simpa only [Exact, mat, act, deg g (by omega), deg (g + c) (by omega), add_right_comm g _ e] using h.exact q p (g + e) (by omega)⟩
 
-theorem Fine.pi (h : S.Fine k a T) (l : a ≤ b + e := by grind) : (S.pi μ e).Fine k b T := ⟨h.reg.pi, fun q p g _ z m w => by
-  have this (q v j i) : (S.pi μ e).mat (T.d q) v j i = S.mat (T.d q) (v · i) j := by simp [mat_apply]
-  choose y u v using fun i => h.exact q p (g + e) (by omega) (z · i) (fun j => add_right_comm g c e ▸ m j i trivial) (funext fun j => by simp [← this, w])
-  exact ⟨fun j i => y i j, fun j i _ => u i j, funext₂ fun j i => by simp [this, v]⟩⟩
-
 theorem Fine.onto (h : S.Fine k b T) {q} (p : k ≤ q) (l : b ≤ g) : (S.hom_d T (q + 1)).ker.deg g ≤ ((S.axial.pi _ (q * c)).deg g).map (S.mat (T.d q)) :=
   fun z ⟨m, e⟩ => (h.exact q p (g + q * c) (by omega) z (fun i => by simpa [add_mul, add_assoc] using m i trivial) e).imp fun _ h => ⟨fun i _ => h.1 i, h.2⟩
 

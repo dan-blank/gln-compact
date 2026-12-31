@@ -119,10 +119,6 @@ theorem takes [IsRich Ω] (a : S.Fits r.frame β) (i : IsLocal v f T T') (o : On
   ⟨i.space, image_le_of_off o l.on_source d, (f.image_sup ..).trans_le <| sup_le_sup (i.image_D (.of_off i.const o (d.mono_right l.sites_le)) l.mem t.1 t'.1
     (t.2.2.mono_left l.sites_le) (t'.2.2.mono_left l.sites_le) a t.2.1 t'.2.1) (image_le_of_off o l.on_null d)⟩
 
-theorem excess_rootRelations_le (d : Disjoint T.sites Q) (β) : exc (T.space ⊓ r.source) (r.rootRelations T β) ≤ rk T.space * exc r.source r.null :=
-  (excess_mono₃ le_rfl le_sup_right).trans_eq <| by
-    simpa using excess_inf_sup_of_on_compl₂ (A := ⊥) T.on_space (Class.bot _) (On.mono l.on_source d.subset_compl_left) (On.mono l.on_null d.subset_compl_left)
-
 end Lies
 
 end Root
@@ -198,18 +194,6 @@ theorem takes (y : b.Hangs k T' β) (i : IsLocal v f T T') (o : On R f.graph) (d
   ⟨i.space, image_le_of_off o (b.on_space k) d, (f.image_sup ..).trans_le <| sup_le_sup
     (i.image_D (.of_off i.const o (d.mono_right b.root_le)) b.root_mem x.mem y.mem (x.isStar.root none) (y.isStar.root none)
       (x.root none) x.fits y.fits) (image_le_of_off o (b.on_inner k) d)⟩
-
-theorem takes_leaf (y : b.Hangs k' T β) {j} (e : k' = k + Pi.single j 1) (c) : Part.Takes ((b.leaf j).op (k j) c) T T (b.part k β) (b.part k' β) := by
-  have o := (b.leaf j).on_op (k j) c
-  have r := IsLocal.of_off ((b.leaf j).isLocal _ c).const o (b.apart j).symm
-  have l (i) : IsLocal v ((b.leaf j).op (k j) c) ((b.leaf i).frame (k i)) ((b.leaf i).frame (k' i)) := by
-    obtain rfl | n := eq_or_ne i j
-    · simpa [e] using (b.leaf i).isLocal (k i) c
-    · simpa [e, n] using IsLocal.of_off ((b.leaf j).isLocal _ c).const o ((b.disjoint n.symm).mono_right (Leaf.sites_le _ (k i)))
-  have d := x.apart.mono_left (b.leaf_le j)
-  exact ⟨image_le_of_off o T.on_space d, image_inf_le r.space (image_finsetInf_le fun i _ => (l i).space), (Lin.Map.image_sup ..).trans_le <| sup_le_sup
-    (image_le_of_off o (Frame.on_D ..) (Set.disjoint_union_right.2 ⟨(b.apart j).symm, d⟩)) <| image_finsetSup_le fun i _ =>
-      (l i).image_D r b.root_mem (Leaf.mem ..) (Leaf.mem ..) (x.isStar.root (some i)) (y.isStar.root (some i)) (x.root (some i)) (x.leaf i) (y.leaf i)⟩
 
 end Hangs
 

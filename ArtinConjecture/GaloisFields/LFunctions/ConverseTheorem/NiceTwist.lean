@@ -2,7 +2,7 @@ import ArtinConjecture.GaloisFields.LFunctions.ConverseTheorem.GenericLocalFacto
 import ArtinConjecture.GaloisFields.LFunctions.ConverseTheorem.ArchimedeanFactors
 import ArtinConjecture.GaloisFields.LFunctions.ConverseTheorem.ArchimedeanBlockData
 import ArtinConjecture.GaloisFields.LFunctions.ConverseTheorem.TateProduct
-import Functoriality.Statements.AutomorphicForms.SolubleTransfers.Part01
+import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.ParameterFamilies
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Filter Complex

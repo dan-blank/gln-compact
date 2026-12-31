@@ -13,7 +13,6 @@ import Functoriality.SmallRank.AutomorphicForms.JacquetLanglands.KFiniteVectors
 import Functoriality.SmallRank.AutomorphicForms.JacquetLanglands.SatakeParameterBound
 import Functoriality.SmallRank.TraceFormula.JacquetLanglandsSpectral.IteratedIntegration
 import Functoriality.SmallRank.TraceFormula.JacquetLanglandsSpectral.SL2InvariantCuspForms
-import Functoriality.SmallRank.AutomorphicForms.JacquetLanglands.SchurMultiplicityOne
 section
 namespace QuaternionJacquetLanglands.Z
 theorem satakeTransformFacts_holds : SatakeTransformFacts := S3.satakeTransformFacts_of_smoothOperatorCalculus SimpleTraceFormula.operatorDatum

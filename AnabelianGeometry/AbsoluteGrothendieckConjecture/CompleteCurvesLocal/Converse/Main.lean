@@ -96,18 +96,5 @@ theorem localTheoremConverse_of_H2 (hH : H2_Cut p) : LocalTheoremConverse p := b
   obtain rfl : τ1 = Subgroup.inclusion hle τ := Subtype.ext e.symm
   exact hinn τ
 
-variable (p) in
-theorem existsCompleteCurveInstance_of_H2 (hH : H2_Cut p) : ExistsCompleteCurveInstance p := by
-  intro hp g hg
-  obtain ⟨M, _, _, _, _, _, rfl⟩ := FunctionFieldAdelesRiemannRoch.instEx (k := Qb p) g
-  obtain ⟨⟨ε, hε⟩, ⟨F, _, _, _, _, _, _, π, hπ⟩, -⟩ := curveGroupExists_holds p (Qb p) M (AlgebraicClosure M) ∅
-  obtain ⟨G, s, H3, ρ3, ρ, -, ha, hs, -, hj, hM, -, -⟩ := exists_section_at_point hp π hπ (by omega) ∅ ⊤ isOpen_univ
-  have hX := isCurve1_of_section (b := Fin.elim0) (O := Fin.elim0) (γ := Fin.elim0) hπ hε (fun c => c.elim0)
-    (fun V => by simp) (fun c => c.elim0) hs (by simp) hj
-  rw [Subsingleton.elim (fun c : Fin 0 => π (Fin.elim0 c)) (nil F)] at hX
-  obtain ⟨h1, h2, -, -, ⟨a, b, h3⟩, h4⟩ := localTheoremConverse_of_H2 p hH hp G H3 F ρ3 ρ _ hg ha hX
-  exact ⟨G, H3, F, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, ρ3, ρ,
-    a, b, h1, h3, ha, h4 a b h3, h2, hM, hX⟩
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Cv

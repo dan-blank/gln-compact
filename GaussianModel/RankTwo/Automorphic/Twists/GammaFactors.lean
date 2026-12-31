@@ -26,21 +26,6 @@ instance : Nonempty LogGamma := by
       (fun s h => ((hasDerivAt_archimedean_k1 m b (by linarith [h.out])).add_const B).hasDerivWithinAt)
       fun s h => (norm_archimedean_k2_le b (by linarith [h.out])).trans (by gcongr; linarith [h.out])⟩
 
-namespace LogGamma
-variable (G : LogGamma)
-
-theorem step (p : 0 < z.re) : G.D (z + 2) = G.D z + z⁻¹ := by
-  have d {z : ℂ} (p : 0 < z.re) : HasDerivAt Gammaℝ (Gammaℝ z * G.D z) z :=
-    G.eq p ▸ (G.deriv p).cexp.congr_of_eventuallyEq (((GaussianFoundations.HeckeCharacters₂.isOpen_re 0).eventually_mem p).mono fun _ => G.eq)
-  have n := ne_zero_of_re_pos p
-  have e := ((d (z := z + 2) (by simp; linarith)).comp_add_const z 2).unique
-    (((((d p).fun_mul (hasDerivAt_id' z)).div_const 2).div_const (π : ℂ)).congr_of_eventuallyEq ((eventually_ne_nhds n).mono fun _ => Gammaℝ_add_two))
-  have := Gammaℝ_ne_zero_of_re_pos p
-  rw [Gammaℝ_add_two n] at e
-  field_simp at e ⊢; linear_combination e
-
-end LogGamma
-
 variable {ι : Type} [Fintype ι] {r : ℝ} {ν : ι → ℂ}
 
 def gamma (r : ℝ) (ν : ι → ℂ) (s : ℂ) : ℂ := exp (r * s) * ∏ i, Gammaℝ (s + ν i)

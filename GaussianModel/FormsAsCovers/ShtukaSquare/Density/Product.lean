@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.ShtukaSquare.Density.SiegelLemma
+import GaussianModel.FormsAsCovers.ShtukaSquare.Density.Defs
+import GaussianModel.FormsAsCovers.ShtukaSquare.Density.RuzsaCovering
 
 noncomputable section
 

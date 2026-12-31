@@ -1,5 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Splitting.NearlyRegularInterior
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Splitting.BoundaryTest
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Splitting.SubquotientRounding
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.Bracket
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.PartialMaps
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.Lift.KoszulRegularityIndependence
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.HodgeBound.ThetaVerticalPoles
@@ -42,21 +43,7 @@ def part (Z : GradedSubmodules M) : Generic.Part M := ⟨Z.1, fun _ _ _ _ => Z.2
 variable (M) in
 def im (w : Deg H) : GradedSubmodules M := (times M w).map ⊤
 
-variable (M) in
-def IsInverted (y : Form (Y.all.deg H)) : Prop := ∀ ⦃a b⦄, a + y.g = b → Function.Bijective (M.act a b y.x).hom
-
 def IsPure (Z : GradedSubmodules M) (y : Form (Y.all.deg H)) (b : Deg H) : Prop := ∀ ⦃a⦄, a + y.g = b → (Z.1 b).comap (M.act a b y.x).hom = Z.1 a
-
-theorem IsInverted.pure_iff (i : IsInverted M y) : IsPure Z y b ↔ ∀ ⦃a⦄, a + y.g = b → (Z.1 a).map (M.act a b y.x).hom = Z.1 b :=
-  forall₂_congr fun _ e => ⟨fun k => k ▸ map_comap_eq_of_surjective (i e).2 _, fun k => k ▸ comap_map_eq_of_injective (i e).1 _⟩
-
-theorem IsInverted.pure_im (i : IsInverted M y) : IsPure (im M w) y b := i.pure_iff.2 fun a e => by
-  change (Submodule.map ((times M w).app (a - w) a) ⊤).map _ = Submodule.map ((times M w).app (b - w) b) ⊤
-  rw [← Submodule.map_comp, ← show (times M w).app (b - w) b ∘ₗ (M.act (a - w) _ y.x).hom = (M.act a b y.x).hom ∘ₗ (times M w).app _ a from
-    LinearMap.ext ((times M w).comm (sub_add_cancel ..) (sub_add_cancel ..) _), Submodule.map_comp, Submodule.map_top, LinearMap.range_eq_top.2 (i (by rw [← e]; abel)).2]
-
-theorem IsPure.outer (p : IsPure U y b) (i : IsInverted M y) : IsPure (outer U e) y b := i.pure_iff.2 fun _ k =>
-  (Submodule.map_sup ..).trans (congrArg₂ _ (i.pure_iff.1 i.pure_im k) (i.pure_iff.1 p k))
 
 theorem IsPure.inner (p : IsPure U y (b + e)) : IsPure (inner U e) y b := fun a k => Submodule.ext fun v => by
   change (times M e).app b (b + e) (M.act a b y.x v) ∈ U.1 _ ↔ (times M e).app a (a + e) v ∈ U.1 _
@@ -107,8 +94,6 @@ theorem defect_subquotient_comap_le (𝔸 : Axes (Y.all.deg H) d) (u : Shifted M
   refine congrArg (Rough.submoduleKoszulLength _ _ · a) (Subtype.ext (funext fun a => .trans (le_antisymm ?_ ?_) (e a)))
   · rintro _ ⟨⟨_, v, m, rfl⟩, -, rfl⟩; exact ⟨_, ⟨v, m, rfl⟩, rfl⟩
   · rintro _ ⟨_, ⟨v, m, rfl⟩, rfl⟩; exact ⟨⟨_, v, m, rfl⟩, trivial, rfl⟩
-
-abbrev core (U : GradedSubmodules M) (w : Deg H) := sq (im M w) (inner U w)
 
 variable (pos : 0 ≤ w)
 include pos

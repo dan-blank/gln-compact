@@ -55,10 +55,4 @@ structure Carrier (V : Set G) (ψ : Profile G) (w u : ℝ) (a n : ℕ) where
   Λ_onto {i} {β α : Profile G} : i < n → tsupport β ⊆ V → tsupport α ⊆ V → S.Fits (T i) β → S.Fits src α → InGraphs ψ β α →
     (T (i + 1)).space ⊓ leaf.space ≤ (Λ i).image ((T i).space ⊓ src.space) ⊔ (T (i + 1)).box leaf v.pt β α
 
-def HasCarriers : Prop := ∃ C > 0, ∃ V ∈ 𝓝 (1 : G), ∀ (ψ : Profile G) (w u a n), tsupport ψ ⊆ V → 0 < u → C * ψ.peak ≤ u → C * u ≤ w →
-  Nonempty (v.Carrier V ψ w u a n)
-
-def HasCopies : Prop := ∀ {T T' α}, T ∈ v.frames → T' ∈ v.frames → S.Fits T α → α ≠ 0 → T.width = T'.width → ∀ ε > 0,
-  Into v.const ε (v.pad T α) (v.pad T' α)
-
 end SteinbergRankThree.Surface.Var

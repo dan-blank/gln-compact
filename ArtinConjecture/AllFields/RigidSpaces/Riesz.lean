@@ -145,9 +145,6 @@ theorem Nil.riesz (h : Nil x z) : Riesz x z := fun i =>
 
 theorem Sharp.riesz (h : Sharp x z) : Riesz x z := fun i => ⟨1, h i⟩
 
-theorem Sharp.of_ker (h : Sharp x z) (hk : ∀ a, x a = 0 → y a = 0) (hu : ∀ a, IsUnit (x a) → IsUnit (y a)) : Sharp y z := fun i =>
-  ⟨(h i).1.imp fun _ k => k.of_ker hk hu, (h i).2.imp fun _ k => ⟨hu _ k.1, k.2.of_ker hk hu⟩⟩
-
 theorem Nil.of_ker (h : Nil x z) (hk : ∀ a, x a = 0 → IsNilpotent (y a)) (hu : ∀ a, IsUnit (x a) → IsUnit (y a)) : Nil y z := fun i => by
   obtain ⟨n, h⟩ := h i
   obtain ⟨k, h⟩ := (thick h hk hu).exists
@@ -189,9 +186,6 @@ theorem Riesz.congr (h : Riesz x z) (e : Null x (z - w : End Y)) : Riesz x w := 
 
 theorem Nil.congr (h : Nil x z) (e : Null x (z - w : End Y)) : Nil x w := fun i =>
   transfer_nil (h i) (dom_congr e)
-
-theorem Sharp.congr (h : Sharp x z) (e : Null x (z - w : End Y)) : Sharp x w := fun i =>
-  transfer (n := 0) (m := 1) (h i) (dom_congr e)
 
 theorem Riesz.smul (h : Riesz x z) {c : A} (u : IsUnit (x c)) : Riesz x (c • z) := by
   have := riesz_aeval h (dvd_mul_left X (C c)) fun Q v =>

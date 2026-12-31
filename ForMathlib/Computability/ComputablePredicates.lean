@@ -197,10 +197,4 @@ end List
     Computable fun a => List.replicate (n a) (x a) :=
   (map (range hn) (h := fun a _ => x a) (by fun_prop)).of_eq fun a => by simp
 
-example (R : ℕ → List β) (hR : Computable R) (d : β) :
-    Computable fun x : (ℕ × ℕ) × List β × (Fin 2 → Fin 2 → ℤ × ℤ) =>
-      ((R (x.1.1 + 2)).map fun z => (z, x.2.1.getD x.1.2 d, (x.2.2 0 1).1 * 2),
-        fun i j : Fin 2 => x.2.2 j i, [x.1.1, x.1.2.factorial]) := by
-  fun_prop
-
 end ComputabilityAndHeights.ComputableClosure

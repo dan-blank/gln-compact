@@ -54,15 +54,6 @@ theorem unr_ae {N : ℕ} (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin N) ℂ) (h
       rw [this]; exact hI y
   filter_upwards [eventually_all.2 key] with v hv Q hQ s hs using hv _ Q hQ s rfl hs
 
-section dual
-variable {H : Type} [Group H] {N : ℕ}
-def dual (ρ : H →* GL (Fin N) ℂ) : H →* GL (Fin N) ℂ where
-  toFun g := ⟨(ρ g⁻¹).valᵀ, (ρ g).valᵀ, by rw [← transpose_mul, ← Units.val_mul, ← map_mul]; simp,
-    by rw [← transpose_mul, ← Units.val_mul, ← map_mul]; simp⟩
-  map_one' := Units.ext (by simp)
-  map_mul' a b := Units.ext (by simp only [_root_.mul_inv_rev, map_mul, Units.val_mul, transpose_mul])
-end dual
-
 variable {K : Type} [Field K] [NumberField K] [Algebra F K]
 def ovE (v : P F) : {w : P K | w.under (𝓞 F) = v} ≃ v.asIdeal.primesOver (𝓞 K) where
   toFun w := ⟨w.1.asIdeal, w.1.isPrime, ⟨(congrArg (·.asIdeal) w.2).symm⟩⟩

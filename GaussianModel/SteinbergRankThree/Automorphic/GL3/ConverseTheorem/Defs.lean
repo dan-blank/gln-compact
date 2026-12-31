@@ -66,8 +66,4 @@ structure IsFamily (ex : Finset ℕ) (θ c D : ℝ) (w : F.Form →₀ ℝ) : Pr
   narrow (y : ℝ) (b B : Poly k) : IsNarrow F K N θ D y b → IsHecke ex (y + 1 / 3) b → IsHecke ex (y + 1 / 3) B →
     ‖mean F w (normal b * B) - gauss (normal b * B)‖ ≤ Real.exp (-c * D)
 
-def HasFamilies : Prop :=
-  ∀ K ≥ 2, ∀ θ > 0, ∀ᶠ N : ℕ in atTop, Odd N → ∀ p : ℕ, p.Prime → ¬(p : ℤ) ∣ NumberField.discr k →
-    ∃ ex : Finset ℕ, p ∉ ex ∧ ∀ c ≥ 1, ∀ᶠ D : ℝ in atTop, ∃ w, IsFamily F K N ex θ c D w
-
 end AutomorphicGLn.Converse

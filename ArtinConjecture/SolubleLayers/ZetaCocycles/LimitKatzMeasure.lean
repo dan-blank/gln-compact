@@ -143,8 +143,6 @@ namespace Seq
 variable (h : Seq B L π S) {S' : ℕ → Set QPlace} {f k : L.toSubgroup → Ultra ℂ_[p]} {f' : ℕ → GQ → ℂ_[p]}
 include h
 
-theorem of_level (hT : IsLevel L T) : Seq B L π T := ⟨h.z, h.le_E, h.field, hT⟩
-
 theorem exists_set : ∃ S', IsSetSeq S S' := h.field.exists_setSeq h.level.toIsPrimeSet
 
 theorem ae_le : ∀ᶠ m in NatHyperfilter, (π m).G ≤ B.E :=
@@ -185,10 +183,6 @@ theorem hasKatz_iff (hf : IsLimFn S f) {z} : B.HasKatz star π S f z ↔ z = B.l
   obtain ⟨f', e, k⟩ := hf.exists_seq h.field hS
   exact ⟨S', f', hS, e, k, h.hasLim star hf.cont hS e k⟩
 
-theorem norm_le (hf : IsLimFn S f) {r : ℝ} (hr : ∀ g, ‖f g‖ ≤ r) : ‖B.lim star π S f‖ ≤ r := by
-  obtain ⟨S', f', a, b, c, d⟩ := (h.hasKatz_iff (star := star) hf).2 rfl
-  exact le_of_forall_gt_imp_ge_of_dense fun t ht => d.norm_le (h.ae_bound a b c fun g => (hr g).trans_lt ht)
-
 theorem add (hf : IsLimFn S f) (hk : IsLimFn S k) :
     B.lim star π S (fun g => f g + k g) = B.lim star π S f + B.lim star π S k := by
   obtain ⟨S', f', a, b, c, d⟩ := (h.hasKatz_iff (star := star) hf).2 rfl
@@ -216,29 +210,6 @@ theorem sum {ι : Type} (s : Finset ι) (z : ι → Ultra ℂ_[p]) {f : ι → L
   | cons i s hi ih =>
     simp only [Finset.sum_cons]
     rw [h.add ((IsLimFn.const _).mul (hf i)) (.sum s fun i => (IsLimFn.const _).mul (hf i)), ih, h.smul (hf i)]
-
-theorem norm_rel {N : ℕ} (hN : ∀ᶠ m in NatHyperfilter, (π m).N = N) {v : ℕ → QPlace} (hv : Place.ofSeq p v ∉ S)
-    {H : ℕ → Ultra ℂ_[p]} (hH : ∀ i, HasLim (fun m => ((π m).H B.ι (v m)).coeff i) (H i))
-    {φ : L.toSubgroup} (hφ : (Place.ofSeq p v).IsFrob L φ) {χ : L.toSubgroup →ₜ* Ultra ℂ_[p]} (hχ : UnrOut S χ) :
-    B.lim star π (S ∪ (Place.ofSeq p v).prime L) χ =
-      (∑ i ∈ Finset.range (N + 1), H i * χ φ ^ i) * B.lim star π S χ := by
-  obtain ⟨S', f', a, b, c, -⟩ := (h.hasKatz_iff (star := star) hχ.isLimFn).2 rfl
-  obtain ⟨t, ht, ht'⟩ := h.field.exists_frob v
-  have e : χ ⟨_, ht'.1⟩ = χ φ := by
-    simpa using hχ.isLimFn.unr _ hv φ (φ⁻¹ * ⟨_, ht'.1⟩) (hφ.isFrob_iff.1 ht').1
-  have l : ∀ i : ℕ, HasLim (fun m => B.katz star (π m) (S' m) fun g => f' m (t m ^ i * g))
-      (χ φ ^ i * B.lim star π S χ) := fun i => by
-    rw [← h.smul hχ.isLimFn]
-    refine h.hasLim star (hχ.isLimFn.cont.const_mul _) a (fun s hs => ?_)
-      ((c.and ht).mono fun m h => h.1.shift (pow_mem h.2.1 i))
-    have := b.of_eq (t ^ i * s) (⟨_, ht'.1⟩ ^ i * ⟨_, hs⟩) (by simp)
-    rwa [map_mul, map_pow, e] at this
-  refine ((h.of_level (h.level.union (Place.isPrimeSet_prime _ _))).hasLim star hχ.isLimFn.cont
-    (a.union (h.field.prime v)) b (c.mono fun m h => h.mono le_rfl Set.subset_union_left)).unique ?_
-  rw [Finset.sum_mul, Finset.sum_congr rfl fun i _ => mul_assoc (H i) _ _]
-  refine (HasLim.sum _ fun i _ => (hH i).mul (l i)).congr ?_
-  filter_upwards [h.ae_le, h.modulus star a, (a.not_mem v).1 hv, ht, c, hN] with m h1 h2 h3 h4 h5 h6
-  exact h6 ▸ (h.z.norm _ _ _ _ h1 h2 _ h3 _ h4 _ h5).symm
 
 theorem of_field (e : ∀ᶠ m in NatHyperfilter, (π₁ m).G = (π m).G) : Seq B L π₁ S :=
   ⟨h.z, h.le_E, fun s => (h.field s).trans (eventually_congr (e.mono fun m e => by simp only [e])), h.level⟩

@@ -87,7 +87,10 @@ import ZilberPink.Siegel.ThetaHeightComparison.Height
 import ZilberPink.Siegel.GenusDoubling.EquationsAndMarkings
 import ZilberPink.Siegel.GenusDoubling.DistinctEmbeddings
 import ZilberPink.Siegel.PointCounting.ThetaConstants
-import ZilberPink.Siegel.PointCounting.ChartFrame
+import ZilberPink.Modular.ModularTorusCounting.Statement
+import ZilberPink.Modular.ConvergentSeries.Main
+import ZilberPink.Modular.ConvergentSeries.WeierstrassDivision
+import ZilberPink.ModularCurves.Defs
 import ZilberPink.Siegel.GaloisAction.Main
 import ZilberPink.Siegel.HeightBound.Fractions.Equations
 import ZilberPink.Siegel.HeightBound.Fractions.FractionField
@@ -157,7 +160,6 @@ import ZilberPink.Siegel.SpecialSubvarieties.ModularFormNorm
 import ZilberPink.Siegel.SpecialSubvarieties.FormPowers
 import ZilberPink.Siegel.SpecialSubvarieties.ThetaZeroSetsClosed
 import ZilberPink.Siegel.SpecialSubvarieties.ModularZeroSets
-import ZilberPink.Siegel.SpecialSubvarieties.CongruenceQuotient
 import ZilberPink.Siegel.SpecialSubvarieties.ThetaGaloisConjugates
 import ZilberPink.Siegel.SpecialSubvarieties.StabiliserSpecialSets
 import ZilberPink.Siegel.SpecialSubvarieties.ArcCoordinates
@@ -182,7 +184,6 @@ import ZilberPink.Siegel.ProjectiveModels.SpecialConjugation
 import ZilberPink.Siegel.ProjectiveModels.GenericNoJump
 import ZilberPink.Siegel.ProjectiveModels.FiniteOrbitQuotient
 import ZilberPink.Siegel.ProjectiveModels.HomomorphismExtension
-import ZilberPink.Siegel.ProjectiveModels.BoundedDegreeSpecialisation
 import ZilberPink.Siegel.ProjectiveModels.CorrespondenceTransport
 import ZilberPink.Siegel.IdealDenominators.PerfectIdealDenominator
 import ZilberPink.Siegel.AuxiliaryFunction.Main

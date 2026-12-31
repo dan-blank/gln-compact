@@ -10,9 +10,6 @@ variable (S) in
 def HasGrids (c : I → P) : Prop := ∀ ψ : Profile G, tsupport ψ ⊆ S.nhd → ∃ δ > 0, ∃ w, ∀ t > 0, ∀ T ∈ S.frames, t * w ≤ T.width →
   ∃ (n : ℕ) (x : Fin n → I), δ * (T.width / t) ^ 2 ≤ n ∧ T.unit * (n * (t • ψ).area) ≤ exc T.space (univ.inf fun j => T.K (c (x j)) (t • ψ))
 
-theorem HasGrids.of_comp (f : J → I) (h : S.HasGrids (c ∘ f)) : S.HasGrids c := fun ψ s =>
-  have ⟨δ, p, w, k⟩ := h ψ s; ⟨δ, p, w, fun t q T m l => have ⟨n, x, a⟩ := k t q T m l; ⟨n, f ∘ x, a⟩⟩
-
 theorem HasGrids.full [IsRich Ω] (h : S.HasGrids c) : S.full.HasGrids c := fun ψ s => by
   obtain ⟨δ, p, w, k⟩ := h ψ s
   refine ⟨δ, p, w, fun t q U ⟨T, m, h⟩ l => ?_⟩

@@ -29,7 +29,6 @@ theorem IsThickness.const_mul (hA : IsThickness A) (h : 0 ≤ c) : IsThickness f
   hA.of_le (hA.continuous.const_mul c) fun _ => mul_nonpos_of_nonneg_of_nonpos h
 theorem IsThickness.sub_const (hA : IsThickness A) (h : 0 ≤ c) : IsThickness fun u => A u - c :=
   hA.of_le (hA.continuous.sub continuous_const) fun _ _ => by linarith
-theorem IsThickness.comp_add (hA : IsThickness A) (v : Addr) : IsThickness fun u => A (u + v) := hA.comp_homeomorph (.addRight v)
 theorem IsThickness.comp_mul (hA : IsThickness A) (g : Addrˣ) : IsThickness fun u => A (u * g) := hA.comp_homeomorph (timesUnit g)
 theorem IsThickness.hasCompactSupport (hA : IsThickness A) : HasCompactSupport fun u => max (A u) 0 :=
   let ⟨_, k, h⟩ := hA.compact; .intro k fun u n => max_eq_right (h u n)
@@ -61,11 +60,6 @@ theorem mass_le_mass (hB : IsThickness B) (h : ∀ u, A u ≤ max (B u) 0) : mas
   refine mul_le_mul_of_nonneg_left (integral_mono_of_nonneg (.of_forall fun _ => by positivity) hB.integrable_cube (.of_forall fun u => ?_)) density_pos.le
   dsimp only; gcongr ?_ ^ 3 / 6; exact max_le (h u) (le_max_right ..)
 theorem mass_mono (hB : IsThickness B) (h : A ≤ B) : mass A ≤ mass B := mass_le_mass hB fun u => le_max_of_le_left (h u)
-theorem mass_sup_add_inf (hA : IsThickness A) (hB : IsThickness B) : mass (A ⊔ B) + mass (A ⊓ B) = mass A + mass B := by
-  simp only [mass, ← mul_add]
-  rw [← integral_add (hA.sup hB).integrable_cube (hA.inf hB).integrable_cube, ← integral_add hA.integrable_cube hB.integrable_cube]
-  congr 2; ext u
-  obtain h | h := le_total (A u) (B u) <;> simp [h, add_comm]
 theorem mass_const_mul (A : Addr → ℝ) (h : 0 ≤ c) : (mass fun u => c * A u) = c ^ 3 * mass A := by
   have e u : max (c * A u) 0 = c * max (A u) 0 := by rw [mul_max_of_nonneg _ _ h, mul_zero]
   simp only [mass, e, mul_pow, mul_div_assoc, integral_const_mul]; ring
@@ -76,7 +70,6 @@ theorem mass_pull (A : Addr → ℝ) (g : Addrˣ) (v : Addr) : (mass fun u => A 
   rw [e, integral_smul_measure, integral_add_right_eq_self (fun u => max (A u) 0 ^ 3 / 6), ENNReal.toReal_ofReal (pow_pos (modulus_pos _) _).le, map_inv] at this
   refine (congrArg (density * ·) this.symm).trans ?_
   simp only [mass, smul_eq_mul]; ring
-theorem mass_comp_add (A : Addr → ℝ) (v : Addr) : (mass fun u => A (u + v)) = mass A := by simpa using mass_pull A 1 v
 theorem mass_comp_mul (A : Addr → ℝ) (g : Addrˣ) : (mass fun u => A (u * g)) = mass A / modulus g ^ 3 := by simpa using mass_pull A g 0
 
 def massDist (A B : Addr → ℝ) : ℝ := mass (A ⊔ B) - mass (A ⊓ B)

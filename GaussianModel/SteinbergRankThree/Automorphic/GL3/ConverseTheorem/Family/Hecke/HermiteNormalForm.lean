@@ -25,22 +25,10 @@ theorem val_entry (h : a ∈ orderSet n v j) (i l) : Valued.v ((locPart v a).1 i
 
 theorem det_at (a : G k n) : a.1.det.2 v = (locPart v a).1.det := (compAt v).map_det _
 
-theorem val_det_le (h : ∀ i l, Divides v 0 (a i l)) : Valued.v (a.1.det.2 v) ≤ 1 := by
-  rw [det_at, Matrix.det_apply]
-  refine Valuation.map_sum_le (Valued.v (R := 𝕜)) fun σ _ => ?_
-  have : Valued.v (∏ i, (locPart v a).1 (σ i) i) ≤ 1 := by
-    rw [map_prod]; exact Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => divides_zero.1 (h _ _)
-  rcases Int.units_eq_one_or σ.sign with e | e <;> simpa [e] using this
-
 theorem val_det_div {i} (h : HasOrder a v i) (h' : HasOrder a' v j) : Valued.v ((a * a'⁻¹).1.det.2 v) = exp (j - i : ℤ) := by
   have : Valued.v ((a * a'⁻¹ * a').1.det.2 v) = exp (-i : ℤ) := by rw [inv_mul_cancel_right, h.2]
   rw [Units.val_mul, Matrix.det_mul, Prod.snd_mul, fin_mul_apply, map_mul, h'.2] at this
   exact mul_right_cancel₀ exp_ne_zero (this.trans (by rw [← exp_add]; congr 1; ring))
-
-theorem order_le {i} (h : HasOrder a v i) (h' : HasOrder a' v j) (int : ∀ i l, Divides v 0 ((a * a'⁻¹) i l)) : j ≤ i := by
-  have := val_det_le int
-  rw [val_det_div h h', ← exp_zero, exp_le_exp] at this
-  omega
 
 theorem div_mem_cong (h : a ∈ orderSet n v j) (h' : a' ∈ orderSet n v j) (int : ∀ i l, Divides v 0 ((a * a'⁻¹) i l)) :
     a * a'⁻¹ ∈ congruence n {v} 0 :=
@@ -50,9 +38,6 @@ theorem exists_order {x : 𝕜} (h : x ≠ 0) (le : Valued.v x ≤ 1) : ∃ j : 
   obtain ⟨l, hl⟩ : ∃ l, Valued.v x = exp l := ⟨_, (exp_log (by simpa using h)).symm⟩
   rw [hl, ← exp_zero, exp_le_exp] at le
   exact ⟨(-l).toNat, by rw [hl]; congr 1; omega⟩
-
-theorem exists_hasOrder (h : ∀ i l, Divides v 0 (a i l)) : ∃ j, HasOrder a v j :=
-  (exists_order (by rw [det_at]; exact (Matrix.isUnits_det_units _).ne_zero) (val_det_le h)).imp fun _ e => ⟨h, e⟩
 
 theorem order_unique {i} (h : HasOrder a v i) (h' : HasOrder a v j) : i = j := by
   have := exp_injective (h.2.symm.trans h'.2); omega
@@ -84,9 +69,6 @@ def upper (x : Fin n × Fin n → 𝕜) : G k n :=
 
 theorem upper_apply (x : Fin n × Fin n → 𝕜) (i l) :
     upper x i l = if i < l then singleAt v (x (i, l)) else if i = l then 1 else 0 := rfl
-
-theorem upper_mem_Uni (x : Fin n × Fin n → 𝕜) : upper x ∈ Uni k n := fun i l h => by
-  simp [upper_apply, h.not_gt, Matrix.one_apply]
 
 theorem upper_mem_At (x : Fin n × Fin n → 𝕜) : upper x ∈ SubgroupAtPlaces k n {some v} := by
   have e (i l) : upper x i l = (1 : G k n) i l + if i < l then singleAt v (x (i, l)) else 0 := by

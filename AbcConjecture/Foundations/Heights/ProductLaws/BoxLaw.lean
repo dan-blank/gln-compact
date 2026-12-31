@@ -60,10 +60,6 @@ theorem prod_map_optionElim (ν : Measure α) [IsProbabilityMeasure ν] :
   rw [Measure.map_apply hm (MeasurableSet.univ_pi hs), e, Measure.prod_prod, Measure.pi_pi, Fintype.prod_option]
   rfl
 
-theorem pi_unit_map (ν : Measure α) [IsProbabilityMeasure ν] :
-    (Measure.pi fun _ : Unit => ν).map (fun x => x ()) = ν :=
-  (measurePreserving_eval (fun _ : Unit => ν) ()).map_eq
-
 end Pi
 
 section Box

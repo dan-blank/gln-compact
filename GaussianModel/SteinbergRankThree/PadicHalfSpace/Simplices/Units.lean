@@ -69,9 +69,6 @@ def divisors : AddSubgroup (Vertex → ℤ) where
 
 variable {u v w : Vertex} {z : Hs} (γ : GL (Fin 3) ℚ_[ℓ]) {S : Set Vertex}
 
-theorem const_mem_divisors (c : ℤ) : (fun _ => c) ∈ divisors :=
-  ⟨_, by simpa using HasOrders.const (zpow_ne_zero c (NeZero.ne (ℓ : ℚ_[ℓ])))⟩
-
 theorem comp_smul_mem_divisors {d} : d ∈ divisors → (fun v => d (γ • v)) ∈ divisors | ⟨_, h⟩ => ⟨_, h.comp_smul γ⟩
 
 theorem exists_hasOrders_form {a} (h : a ≠ 0) : ∃ m, HasOrders (·.form a) m := by
@@ -80,19 +77,6 @@ theorem exists_hasOrders_form {a} (h : a ≠ 0) : ∃ m, HasOrders (·.form a) m
   rw [← affine_form, ← affine_neg]
   refine affine_congr fun v _ => ?_
   rw [← coe_nnnorm, e]; exact logb_padic (nnnorm_ne_zero_iff.1 (by rw [← e]; simpa))
-
-theorem exists_hasOrders_logForm : ∃ m, HasOrders (logForm γ) m := by
-  choose m h using fun i => exists_hasOrders_form (row_ne_zero γ i)
-  exact ⟨_, ((HasOrders.const γ.det_ne_zero).mul (.prod (F := .univ) fun i _ => (h i).inv)).congr fun z => by simp [logForm]⟩
-
-theorem exists_canon_eq : ∃ m : Vertex → ℤ, ∀ z, canon z = (ℓ : ℝ≥0) ^ (-affine (m ·) z) := by
-  choose m h using exists_hasOrders_logForm
-  choose γ e using fun v => exists_logForm_eq (pt v)
-  refine ⟨fun v => m (γ v) v, fun z => ?_⟩
-  obtain ⟨s, c⟩ := exists_inv_smul_mem z
-  rw [← (orth_smul _).1 (orth_of_mem c), (h _).nnnorm, affine_congr fun v n => ?_]
-  obtain ⟨k, rfl⟩ := support_hat_subset c n
-  simpa [(h _).logb] using congrArg (fun x : ℝ≥0 => Real.logb ℓ x) (((orth_smul _).1 (orth_of_mem (pt_corner_mem s k))).trans (e _).symm)
 
 theorem exists_spread_eq (v R) : ∃ F : Finset (Hs → Cl), (∀ θ ∈ F, ∃ m, HasOrders θ m) ∧ EqOn (maxNorm F) (spread (pt v)) (region Hs R) := by
   classical
@@ -145,16 +129,6 @@ theorem exists_side_divisor (s i) : ∃ d ∈ divisors, d (corner s 0) = 0 ∧ d
     ∀ j, d (corner (s * side j) 1) = if j = i then 1 else 0 := by
   simpa [isChamber_standard_panel_iff, (corner_side_injective s).eq_iff] using exists_corner_divisor (s * side i)
 
-theorem IsSimplex.exists_divisor (h : IsSimplex S) (m : Vertex → ℤ) : ∃ d ∈ divisors, EqOn d m S := by
-  obtain ⟨s, l⟩ := h
-  choose d p a b c using exists_side_divisor s
-  have c (i) := c i none
-  simp only [side_none, mul_one] at c
-  refine ⟨_, add_mem (const_mem_divisors (m (corner s 0))) (add_mem (zsmul_mem (p none) (m (corner s 1) - m (corner s 0)))
-    (zsmul_mem (p (some 0)) (m (corner s 2) - m (corner s 1)))), fun v h => ?_⟩
-  obtain ⟨k, rfl⟩ := l h
-  fin_cases k <;> simp [a, b, c]
-
 theorem exists_sum_divisors {R : Type*} [CommRing R] (h : IsSimplex {u, v}) (n : u ≠ v) (m : Vertex → R) (a : m u = 0) (b : m v = 0)
     (e : ∑ᶠ w ∈ {w | IsChamber u v w}, m w = 0) :
     ∃ (c : Option (Fin ℓ) → R) (d : _ → divisors), ∀ w, IsSimplex {u, v, w} → ∑ i, c i * (d i).1 w = m w := by
@@ -170,11 +144,6 @@ theorem exists_sum_divisors {R : Type*} [CommRing R] (h : IsSimplex {u, v}) (n :
     · simp [← r, x, b]
     obtain ⟨j, rfl⟩ := isChamber_standard_panel_iff.1 ⟨h, (corner_injective s).ne (by decide), q, r⟩
     simp [z, -Fintype.sum_option]
-
-theorem exists_divisor_of_sum (h : IsSimplex {u, v}) (n : u ≠ v) (m : Vertex → ℤ) (a : m u = 0) (b : m v = 0)
-    (e : ∑ᶠ w ∈ {w | IsChamber u v w}, m w = 0) : ∃ d ∈ divisors, ∀ w, IsSimplex {u, v, w} → d w = m w := by
-  obtain ⟨c, d, k⟩ := exists_sum_divisors h n m a b e
-  exact ⟨∑ i, c i • (d i).1, sum_mem fun i _ => zsmul_mem (d i).2 _, by simpa using k⟩
 
 theorem exists_span_divisors (h : IsSimplex {u, v}) (n : u ≠ v) (m : Vertex → ℝ) (a : m u = 0) (b : m v = 0)
     (e : ∑ᶠ w ∈ {w | IsChamber u v w}, m w = 0) :

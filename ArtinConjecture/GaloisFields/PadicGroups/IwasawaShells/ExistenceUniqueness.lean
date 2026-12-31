@@ -12,8 +12,6 @@ variable {x : LF} {n : ℕ}
 
 local instance bK : BorelSpace x.K := ⟨rfl⟩
 
-example : SecondCountableTopology x.K := inferInstance
-
 def tD (D : Ms x) (a : Fin n → ℤ) : x.G n := SymplecticTransfer.dg fun i => D.ϖ ^ a i
 
 theorem uniformizer_torus_val (D : Ms x) (a : Fin n → ℤ) : (tD D a).val = diagonal fun i => (D.ϖ ^ a i).val := rfl

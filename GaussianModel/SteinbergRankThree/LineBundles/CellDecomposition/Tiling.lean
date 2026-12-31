@@ -30,16 +30,12 @@ omit [Datum]
 @[simp] theorem col_smul (γ : Γ) (g w) : T.col (γ • g) (γ • w) = T.col g w :=
   let ⟨δ, h⟩ := (T.col_eq (g := g) (w := w)).1 rfl; T.col_eq.2 ⟨δ * γ⁻¹, by simpa [mul_smul]⟩
 
-theorem col_v (m : g ∈ T.Z j) : T.col g (T.v j) = j := T.col_eq.2 ⟨1, by simpa⟩
-
 end
 
 def hat (j : Fin T.n) (g : H) : P → ℝ := M.interp fun w => if T.col g w = j then 1 else 0
 
 theorem isVertical (j) : IsVertical Γ (T.hat M j) := by
   unfold hat; simpa using M.isVertical (n := fun g w => if T.col g w = j then 1 else 0) (by simp) fun w => (T.step w).map (if · = j then 1 else 0)
-
-theorem hat_nonneg (j g z) : 0 ≤ T.hat M j g z := M.interp_nonneg (fun _ => by positivity) z
 
 theorem hat_pos : 0 < T.hat M j g z ↔ ∃ w, T.col g w = j ∧ 0 < M.hat w z := by rw [hat, M.interp_pos fun _ => by positivity]; simp [apply_ite]
 

@@ -360,21 +360,5 @@ theorem inGod_of (l : LeviMeasureData F S0 n) (h1 : l.m.μ.IsMulRightInvariant) 
     Real.rpow_add_one (by linarith)]
   exact mul_le_mul_of_nonneg_left (H' s) (by positivity)
 end SymplecticTransfer.GodementMeasure
-namespace SymplecticTransfer
-open AdelicSymplecticBasics
-theorem inGod {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} (hn : 1 ≤ n)
-    (l : LeviMeasureData F S0 n) (spec : InSpecL l) (qU : ∃ ν E, IsQ (ΓG (F := F) S0 n) (adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) ν E) :
-    GodementModerateGrowth (F := F) S0 n :=
-  have : NeZero n := ⟨by omega⟩
-  GodementMeasure.inGod_of l spec.1 spec.2.1 qU
-theorem inputsEis_of {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {κ : ℝ}
-    {ψ : GlobalAddCharacter F S0} {m : SymplecticMeasureData F S0 n} {σ0 : Sigma0 F S0 n κ} {ℒ : LT S0 n} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
-    {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ} (hn : 1 ≤ n) (eps : IsEps C M ε)
-    (loc : ∀ v : Pf F S0, InBern n v.1 ∧ InSep n v.1 ∧ InGen n (ψ.loc v) ∧ InSupp n (ψ.loc v) ∧ KirillovRestrictionOnto n (ψ.loc v))
-    (gam : InGamMul ψ m σ0 ℒ) (spec : InSpecL l) (four : InFourier ψ l) (flath : FlathUniquenessGL ψ l) (bdd : InBddL l)
-    (pw : PeterWeylDensity) (whR : WhittakerUniquenessSemilocal ψ m σ0) (eis : InEis ψ M C l ε) (rs : RankinSelbergFunctionalEquation ψ m σ0 ℒ l) (prod : InProdHaar)
-    (qU : ∃ ν E, IsQ (ΓG (F := F) S0 n) (adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) ν E) : InputsEis ψ m σ0 ℒ M C l ε :=
-  ⟨eps, loc, gam, spec, four, flath, bdd, pw, whR, eis, rs, inGod hn l spec qU, prod, qU⟩
-end SymplecticTransfer
 end
 end

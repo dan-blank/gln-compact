@@ -55,9 +55,6 @@ structure Gives (G : Gauge Λ) (𝓓 : Set ℚ) (δ : ℝ≥0∞) (B : ℚ → S
   le {t : ℚ} : t ∈ 𝓓 → G ((X.transferredModule N B).top t ⊓ B t) ((X.f t).val N X.T) ≤ δ
   ge {t : ℚ} : t ∈ 𝓓 → G ((X.transferredModule N B).top t ⊓ (X.f t).val N X.T) (B t) ≤ δ
 
-def letters (p : Letter R) : Set (Letter R) := let f := X.f p.tgt
-  {⟨X.T, X.T, X.π p.src p.tgt p.val⟩, ⟨X.src, X.T, X.θ p.src⟩, ⟨X.T, f.tgt, f.L⟩, ⟨f.src, f.tgt, f.E⟩}
-
 end BoundedRowFormula
 
 variable (R) in
@@ -75,9 +72,6 @@ def coeff (r i : Fin k) : R := ev (od (ev (P.c r i)))
 def coeffs : Set (ℚ × R) := .range fun p : Fin k × Fin k => (P.deg' p.1, P.coeff p.1 p.2)
 
 def needs (𝓡 : Graded ℚ R) : Set (ℚ × R) := Prod.map id ev '' 𝓡.all ∪ .range fun p : Fin k × Fin k => (P.deg p.1, od (P.q p.1 p.2))
-
-abbrev sheaf : SubquotientModule₂ ℚ R Λ := (N.pull (fun _ => T) fun a b s => (π a b (ev s)).1).quot fun t =>
-  ⨆ r, (N.top (T - P.deg' r)).map (N.act (T - P.deg' r) T (∑ i, (π (t - P.deg r) t (od (P.q r i))).1 * P.coeff r i))
 
 end Stencil
 end FormsAsCovers.Blur.ModuleRanks

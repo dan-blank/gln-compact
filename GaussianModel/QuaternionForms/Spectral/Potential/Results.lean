@@ -1,1 +1,0 @@
-import GaussianModel.QuaternionForms.Spectral.Potential.Laws

@@ -7,9 +7,6 @@ variable {Ω Ω' : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] [Tensor Ω'] [Comp
   [MulAction G P'] {ι κ : Type} [Finite ι] [Finite κ] {S : Surface Ω G P} {S' : Surface Ω' G P'} (v : S.Var) {T T' : Frame Ω G P}
   {E E' α ψ : Profile G} {A B X Y Z : Ω.Sub ι} {U : Level G} {ε : ℝ}
 
-omit [IsRich Ω] in
-theorem dom_iff : v.dom T A ↔ v.field A ∧ On T.sitesᶜ A := .rfl
-
 section
 variable (m : T ∈ v.frames) (e : S.Fits T E)
 include m e
@@ -51,14 +48,6 @@ theorem jets_eq_of_le {v' : S.Var} (l : v.toGround.GroundLe v'.toGround) (p : v'
   simpa using (v.emb_jets m e (v' := v') (.id _) 1 (l.frames m) (by simpa) (by simp [p]) (l.const ·)
     (fun x => ⟨by rw [field, p]; exact l.adjoin_le _ x.1, x.2⟩) a).symm
 
-theorem hom_jets {v' : S'.Var} {τ} (f : v.toGround.Hom v'.toGround τ) {σ : PartialFieldEmb v.field Ω'}
-    (c : ∀ {ι : Type} [Finite ι] {X : Ω.Sub ι}, v.const X → σ X = f.emb X)
-    (k : ∀ T ∈ v.frames, ∀ ψ, σ (T.K v.pt ψ) = (f.frame T).K v'.pt (τ.app ψ)) (e' : S'.Fits (f.frame T) (τ.app E)) (a : v.dom T A) :
-    σ (v.jets T E A) = v'.jets (f.frame T) (τ.app E) (σ A) := by
-  have l : v.field ≤ σ.preimage v'.field := v.field_le.2 ⟨fun _ _ _ x => ⟨v.const_le x, v'.const_le (c x ▸ f.const x)⟩,
-    fun T m ψ => ⟨v.field_K m ψ, show v'.field (σ _) from k T m ψ ▸ v'.field_K (f.mem m) _⟩⟩
-  exact v.emb_jets m e σ.toPartialRankEmbedding τ (f.mem m) e' (k T m) (fun x => c x ▸ f.const x) (fun x => ⟨(l x.1).2, f.sites_eq m ▸ on_emb σ x.1 x.2⟩) a
-
 end
 
 theorem level_dist_jets (m : T ∈ v.frames) (u : S.nhd ∈ 𝓝ˢ (U : Set G)) (a : v.fieldAt U A) (o : On T.sitesᶜ A) (p : 0 < ε) :
@@ -74,9 +63,5 @@ theorem mem_of_fixed {F : SubField Ω} (m : T ∈ v.frames) (u : S.nhd ∈ 𝓝�
   refine v.mem_of_near_mark l m' b.2 fun ε p => ?_
   obtain ⟨α, k, z, e, h⟩ := (h.and_eventually <| U.thin_ne_zero.and <| (S.level_fits u (v.subset m')).and (v.fixed_dist_jets m' u b x p)).exists
   exact ⟨α, _, z, e, F.perm_mem g k, v.jets_mem m' e l (F.perm_mem g k) b, h⟩
-
-theorem fieldAt_le_of_thin {F : SubField Ω} (m : T ∈ v.frames) (u : S.nhd ∈ 𝓝ˢ (U : Set G)) (l : v.const ≤ F)
-    (h : ∃ᶠ α in U.thin, F (T.K v.pt α)) : v.fieldAt U ≤ F :=
-  fun _ _ _ a => v.mem_of_fixed m u l h (v.fieldAt_le_field U a) fun _ g => v.act_of_mem g a
 
 end SteinbergRankThree.Surface.Var

@@ -8,7 +8,6 @@ variable {n : ℕ} [HasField n] {R S R' S' κ μ ν : Type} [CommRing R] [CommRi
 
 def scal : S →+* Matrix (Fin n) (Fin n) R := e.mat.comp (scalar _)
 
-theorem scal_eq (a) : e.scal a = e.mat (scalar _ a) := rfl
 theorem scal_vec (a x) : e.scal a *ᵥ e.vec x = e.vec (a • x) := (e.mat_vec ..).trans (congrArg _ (funext fun _ => mulVec_diagonal ..))
 theorem scal_lift (r) : e.scal (e.lift r) = scalar _ r := e.mat_lift r
 theorem scal_emb [Algebra ℚ R] (c) : e.scal (e.emb c) = multIn n R c := e.mat_emb c

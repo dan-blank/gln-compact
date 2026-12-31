@@ -34,8 +34,6 @@ end Theta.Bridge
 
 namespace HasDiv
 
-theorem error_nonneg : HasDiv v x₀ σ R s δ → 0 ≤ δ := fun ⟨_, _, _, _, _, _, _, _, d⟩ => dist_nonneg.trans d
-
 theorem mono (h : HasDiv v x₀ σ R s δ) (l : s ≤ t) (l' : δ ≤ ε) : HasDiv v x₀ σ R t ε :=
   have ⟨r, ψ, ψ', e, m, B, b, h, d⟩ := h; ⟨r, ψ, ψ', e, m, B, b, h.trans l, d.trans l'⟩
 

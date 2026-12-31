@@ -30,9 +30,4 @@ theorem nudge_mem_disc (h : z ∈ region P ρ) (l : ρ < s) (b) : nudge z s b �
 theorem has_nudge {𝕜 : Coef} (m : 𝕜.Has z) (h : z ∈ region P ρ) (l : ρ < s) (b) : 𝕜.Has (nudge z s b) := fun k => by
   rw [coord_nudge h l]; exact add_mem (m k) (mul_mem (pow_mem (natCast_mem ..) _) (Coef.algebraMap_mem ..))
 
-def GenericAt (φ : P → ℝ) (r : ℝ) (y : P) : Prop := ∀ ε > 0, ∃ δ > 0, ∀ y' ∈ disc y δ, |φ y' - r| ≤ ε
-
-theorem GenericAt.eq {φ : P → ℝ} {r y} (h : GenericAt φ r y) : φ y = r :=
-  eq_of_forall_dist_le fun ε p => let ⟨_, _, k⟩ := h ε p; k y fun _ => by simp
-
 end SteinbergRankThree

@@ -143,19 +143,5 @@ theorem exists_swap {g : Equiv.Perm Site} {R : Set Site} (r : R.Countable) (fix 
   rw [← turnHom_apply p (sigma X), Lax.map_sigma, Lax.map_sigma, dist_sigma]
   exact Finset.single_le_sum (f := fun a => dist (turn Θ (X a)) (perm g (X a))) (fun _ _ => dist_nonneg) (Finset.mem_univ a)
 
-theorem swaps_values {I : Type} (x : I → c.Valued Ω) (x₀ : c.Valued Ω) (agree : ∀ i ⦃ι : Type⦄ [Finite ι] (C : L.Sub ι), c.C C → x i C = x₀ C)
-    {k F : SubField Ω} (const : ∀ ⦃ι : Type⦄ [Finite ι] ⦃C : L.Sub ι⦄, c.C C → k (x₀ C))
-    (gen : ∀ N : SubField Ω, (∀ i ⦃ι : Type⦄ [Finite ι] ⦃X : L.Sub ι⦄, c.Alg X → N (x i X)) → F ≤ N) : k.Swaps F := by
-  let J := I × Σ ι : {ι : Type // Finite ι}, {X : L.Sub ι // @Class.Mem _ c.Alg ι ι.2 X}
-  have (ι : {ι : Type // Finite ι}) : Finite ι := ι.2
-  let A (j : J) : Ω.Sub j.2.1 := x j.1 j.2.2.1
-  have self i {ι : Type} [Finite ι] {X : L.Sub ι} (h : c.Alg X) : (Class.gen A).closure (x i X) :=
-    Class.le_closure _ (Class.gen_self A (i, ⟨⟨ι, ‹_›⟩, X, h⟩))
-  refine swaps_of_gen A (gen ⟨_, Class.closed_closure _, fun g _ h => ?_⟩ fun i _ _ _ => self i) fun g R r fix α _ j ε pos => ?_
-  · refine ((Class.closed_closure _).preimage (perm g)).closure_le.2 (Class.gen_le.2 fun j => ?_) h
-    simpa [A, (x j.1).map_perm g j.2.2.2] using self j.1 ((c.alg_perm (g := g)).2 j.2.2.2)
-  obtain ⟨Θ, t, o, p, d⟩ := c.exists_swap r fix (fun a => (j a).2.2.2) pos
-  exact ⟨x₀ Θ, const t, x₀.on (c.alg_of_const t) o, c.isPacking_value x₀ t p, fun a => agree (j a).1 Θ t ▸ d _ a⟩
-
 end SmoothCurve
 end GaussianFoundations.Moduli

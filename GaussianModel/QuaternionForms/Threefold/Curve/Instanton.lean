@@ -10,8 +10,6 @@ open Grad
 variable {X κ : Type} [Fintype κ] [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] [SigmaCompactSpace X]
   {H : Set (X → ℝ≥0∞)} [Boxed H] {U K : Set X} {Y : Cut H U} {φ ψ f g w : X → ℝ} {r : ℝ}
 
-def Grad.component (s : Fin 4) : ℍ →L[ℝ] ℝ := (EuclideanSpace.proj s).comp Quaternion.linearIsometryEquivTuple.toLinearIsometry.toContinuousLinearMap
-
 def Grad.quat (r : Fin 4 → ℝ) : ℍ := ⟨r 0, r 1, r 2, r 3⟩
 
 @[simp] theorem Grad.quat_parts (r) : (quat r).re = r 0 ∧ (quat r).imI = r 1 ∧ (quat r).imJ = r 2 ∧ (quat r).imK = r 3 := ⟨rfl, rfl, rfl, rfl⟩

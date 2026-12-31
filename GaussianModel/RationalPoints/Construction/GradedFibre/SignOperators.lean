@@ -1,5 +1,5 @@
 import GaussianModel.RationalPoints.Construction.GradedFibre.DirectSummands
-import GaussianModel.RationalPoints.HardConstants.Maass.Mixing
+import GaussianModel.MaassForms.RichFields.Mixture
 import GaussianModel.RationalPoints.HardConstants.Maass.Isomorphism
 
 noncomputable section

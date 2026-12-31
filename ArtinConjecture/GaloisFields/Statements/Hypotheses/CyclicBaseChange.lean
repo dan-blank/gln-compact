@@ -33,19 +33,6 @@ def diagonalGL₂ (d : Fin n → x.Kˣ) : GL (Fin n) x.K :=
 def lp (j : ℕ) (ϖ : x.Kˣ) : GL (Fin n) x.K := diagonalGL₂ fun a => if a.val < j then ϖ else 1
 def lm (i j : ℕ) (ϖ : x.Kˣ) : GL (Fin n) x.K := diagonalGL₂ fun a => if i ≤ a.val ∧ a.val < i + j then ϖ else 1
 
-structure Dec (V : WD x n) where
-  ι : Type
-  [fι : Fintype ι]
-  U : ι → Submodule ℂ (Fin n → ℂ)
-  indep : iSupIndep U
-  top : ⨆ s, U s = ⊤
-  stab : ∀ s w y, y ∈ U s → V.ρ w *ᵥ y ∈ U s
-  stabN : ∀ s y, y ∈ U s → V.N *ᵥ y ∈ U s
-  indec : ∀ s (A B : Submodule ℂ (Fin n → ℂ)), (∀ w y, y ∈ A → V.ρ w *ᵥ y ∈ A) → (∀ y, y ∈ A → V.N *ᵥ y ∈ A) →
-    (∀ w y, y ∈ B → V.ρ w *ᵥ y ∈ B) → (∀ y, y ∈ B → V.N *ᵥ y ∈ B) → A ⊔ B = U s → A ⊓ B = ⊥ → A = ⊥ ∨ B = ⊥
-instance {V : WD x n} (d : Dec V) : Fintype d.ι := d.fι
-def Dec.ker {V : WD x n} (d : Dec V) (s : d.ι) (k : ℕ) : Submodule ℂ (Fin n → ℂ) :=
-  d.U s ⊓ LinearMap.ker ((V.N ^ k).mulVecLin)
 def Mono (ϖ : x.Kˣ) (g : GL (Fin n) x.K) : Prop :=
   ∃ (s : Equiv.Perm (Fin n)) (e : Fin n → ℤ), ∀ a b, g.val a b = if s b = a then ((ϖ ^ e b : x.Kˣ) : x.K) else 0
 def J1 (i : ℕ) : Set (GL (Fin n) x.K) :=

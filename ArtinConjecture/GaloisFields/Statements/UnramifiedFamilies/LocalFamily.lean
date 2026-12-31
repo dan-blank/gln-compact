@@ -28,24 +28,6 @@ def IsSphericalHeckeEigenvector₃ (w : RamanujanSelberg.Pl k) {N : ℕ} (σ : L
     hkLoc w g (fun x => Λ (σ.π x v)) y = sphericalHeckeEigenvalue₂ w e g * Λ (σ.π y v)
 end defs2
 
-def UnrFamSt : Prop := ∀ (k : Type) [Field k] [NumberField k] (w : RamanujanSelberg.Pl k) (D : LocalCorrespondence.Ms (LocalCorrespondence.lf w)) (N : ℕ), 0 < N →
-  ∀ t : GL (Fin N) (LocalCorrespondence.lf w).K, IsDiagonalNormalizingAddChar w D.ψ t →
-  ∀ (Ω : Type) [MeasurableSpace Ω] (e : Ω → Fin N → ℂ), Measurable e → (∀ o i, ‖e o i‖ = 1) →
-  ∃ (τ₁ τ₂ : Ω → LocalCorrespondence.Irr (LocalCorrespondence.lf w) N) (W₁ W₂ : Ω → (LocalCorrespondence.lf w).G N → ℂ),
-    (∀ o, IsTranslatedSphericalWhittaker w D.ψ t (e o) (W₁ o) ∧ IsTranslatedSphericalWhittaker w D.ψ⁻¹ t (fun i => (starRingEnd ℂ) (e o i)) (W₂ o)) ∧
-    (∀ o, W₁ o 1 = 1 ∧ W₂ o 1 = 1) ∧
-    (∀ o (μ : Fin N → ℤ), W₁ o (cocharacterDiagonal D μ) = casselmanShalikaValue₂ w μ (e o) ∧
-      W₂ o (cocharacterDiagonal D μ) = casselmanShalikaValue₂ w μ (fun i => (starRingEnd ℂ) (e o i))) ∧
-    (∀ g₁ g₂, Measurable fun o => W₁ o g₁ * W₂ o g₂) ∧
-    (∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (r : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ o,
-      (r (LocalCorrespondence.lf w) N (τ₁ o)).IsTemperedParameter ∧ (r (LocalCorrespondence.lf w) N (τ₂ o)).IsTemperedParameter) ∧
-    (∀ o, W₁ o ∈ (τ₁ o).Wh D.ψ ∧ W₂ o ∈ (τ₂ o).Wh D.ψ⁻¹) ∧
-    (∀ o, (τ₁ o).IsDual (τ₂ o)) ∧
-    (∀ o, IsUnramifiedWithPowerSums (τ₁ o) fun m => ∑ i, e o i ^ m) ∧
-    (∀ (D₁ D₂ : LocalCorrespondence.Ms (LocalCorrespondence.lf w)) (r : ℕ) (σ₁ σ₂ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) r) (s : ℂ),
-      Measurable fun o => rankinSelbergGamma D₁ (τ₁ o) σ₁ s * rankinSelbergGamma D₂ (τ₂ o) σ₂ s) ∧
-    GaugeW D W₁ ∧ GaugeW D W₂
-
 def URepSt : Prop := ∀ (k : Type) [Field k] [NumberField k] (w : RamanujanSelberg.Pl k) (N : ℕ), 0 < N →
   ∀ e : Fin N → ℂ, (∀ i, ‖e i‖ = 1) → ∃ σ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) N,
     IsUnramifiedWithPowerSums σ (fun m => ∑ i, e i ^ m) ∧
@@ -56,12 +38,6 @@ def ShintaniCasselmanShalikaFormula : Prop := ∀ (k : Type) [Field k] [NumberFi
   ∀ (ψ : AddChar (LocalCorrespondence.lf w).K Circle) (t : GL (Fin N) (LocalCorrespondence.lf w).K), IsDiagonalNormalizingAddChar w ψ t →
   ∀ (e : Fin N → ℂ) (W : (LocalCorrespondence.lf w).G N → ℂ), (∀ i, e i ≠ 0) → IsTranslatedSphericalWhittaker w ψ t e W →
     (∀ μ : Fin N → ℤ, W (cocharacterDiagonal D μ) = W 1 * casselmanShalikaValue₂ w μ e) ∧ (W 1 = 0 → ∀ g, W g = 0)
-
-def UMeasSt : Prop := ∀ (k : Type) [Field k] [NumberField k] (w : RamanujanSelberg.Pl k) (D : LocalCorrespondence.Ms (LocalCorrespondence.lf w)) (N : ℕ), 0 < N →
-  ∀ (ψ : AddChar (LocalCorrespondence.lf w).K Circle) (t : GL (Fin N) (LocalCorrespondence.lf w).K), IsDiagonalNormalizingAddChar w ψ t →
-  ∀ (Ω : Type) [MeasurableSpace Ω] (e : Ω → Fin N → ℂ), Measurable e →
-  ∀ W : Ω → (LocalCorrespondence.lf w).G N → ℂ, (∀ o, IsTranslatedSphericalWhittaker w ψ t (e o) (W o) ∧ ∀ μ : Fin N → ℤ, W o (cocharacterDiagonal D μ) = casselmanShalikaValue₂ w μ (e o)) →
-  ∀ g, Measurable fun o => W o g
 
 def UDualSt : Prop := ∀ (k : Type) [Field k] [NumberField k] (w : RamanujanSelberg.Pl k) (N : ℕ), 0 < N →
   ∀ e : Fin N → ℂ, (∀ i, ‖e i‖ = 1) → ∀ (σ₁ σ₂ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) N) (v₁ : σ₁.V) (v₂ : σ₂.V),

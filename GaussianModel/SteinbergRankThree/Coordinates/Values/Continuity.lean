@@ -92,7 +92,4 @@ theorem equicontinuous_value (hg : Continuous g) (hu : Continuous u) (hs : Conti
 theorem continuous_value (hg : Continuous g) (hu : Continuous u) (hs : Continuous s) (ht : Continuous t) (z ζ) :
     Continuous fun x => ((p.pull (g x) (u x)).scale (s x) (t x)).value z ζ := (p.equicontinuous_value hg hu hs ht).continuous (z, ζ)
 
-theorem equicontinuous_coord : Equicontinuous fun z g => p.coord g z :=
-  (p.equicontinuous_value continuous_id continuous_zero (continuous_modulus.log fun h => (modulus_pos h).ne').neg continuous_zero).comp (·, 0)
-
 end SteinbergRankThree.Coordinates.Pattern

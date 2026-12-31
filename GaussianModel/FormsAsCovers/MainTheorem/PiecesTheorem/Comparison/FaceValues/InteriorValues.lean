@@ -32,11 +32,6 @@ abbrev DensityRay.widen (ω : DensityRay X 𝒱 h z z' θ c) {𝒯 U p} (norm : 
     norm := ⟨𝒯, U, p, r, n, norm, cv.1, pos, top, tall.mono fun _ k => ⟨(k.1.add cv.2).congr fun _ => by dsimp [long]; ring, (k.2.1.add cv.2).congr fun _ => by dsimp [long]; ring,
       grows (cv.2.congr fun _ => by dsimp [long]; ring) k.2.2⟩⟩ }
 
-theorem DensityRay.Values.congr {ω : DensityRay X 𝒱 h z z' θ c} {zeros other} (values : ω.Values j R b zeros η x)
-    (same : ∀ r : Fin (d + 1), ∀ t ∈ Finset.Icc (d + 2 + r.1) (measureCount d (d + 2 + r.1)), zeros (t • h + b) = other (t • h + b)) : ω.Values j R b other η x :=
-  fun L g taut onto γ le r _ few => (values L g taut onto γ le r few).imp fun _ => .imp_right fun k U shows => k U fun t m a p e => by
-    subst e; exact same r t m ▸ shows t m _ p rfl
-
 set_option maxHeartbeats 800000 in
 theorem DensityRay.Values.eventually_label [HasLengths E.M] {ω : DensityRay X 𝒱 (h + w) z z' θ c} {zeros} (values : ω.Values j R b zeros η x) (le : η ≤ γ) (γ0 : 0 < γ) (big : X.IsBig H)
     {M M₀ : Y.Mod H} {L' : Flat fun _ => M} {L₀ : Flat fun _ => M₀} {g : E.M ⟶ M} {g₀ : E.M ⟶ M₀} {U J : GradedSubmodules E.M} (t : IsTaut E.M ∧ IsTaut M ∧ IsTaut M₀)

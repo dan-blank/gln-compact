@@ -20,8 +20,6 @@ lemma Sys.ne (s : Sys l y) (n : ℕ) : y n ≠ 0 := by
   induction n with
   | zero => exact s.1
   | succ n ih => exact fun e => ih (by rw [← s.2, e, zero_pow hl.out.ne_zero])
-def kp (l : ℕ) [Fact l.Prime] (ζ : ℕ → Qb) (g : G) (y y' : ℕ → Qb) : ℤ_[l] :=
-  Classical.epsilon fun κ => ∀ n, g (y n) = zn ζ n κ * y' n
 def EventuallyNearOne (D : Subgroup G) (p : G → Prop) : Prop := ∀ᶠ g in 𝓝 (1 : G), g ∈ D → p g
 lemma nr_iff {D : Subgroup G} {p : G → Prop} :
     EventuallyNearOne D p ↔ ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ D ⊓ Gal N, p g :=
@@ -50,36 +48,6 @@ variable {D : Subgroup G} {D' : Subgroup D}
 def ot (t : D ⧸ D') : G := (t.out : D)
 lemma cosetRep_mem (t : D ⧸ D') : ot t ∈ D := t.out.2
 def ac (g : G) (t : D ⧸ D') : D ⧸ D' := if h : g ∈ D then (⟨g, h⟩ : D) • t else t
-end TotallyRealModularity.H.r
-end
-end
-section
-open scoped Matrix Pointwise Classical Topology
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField PadicInt Filter
-open EllipticTateModule (IsOpenKernelHom IsValuationRingOf ez zO)
-open TotallyRealModularity.P.H (zp)
-noncomputable section
-namespace TotallyRealModularity.H.r
-variable {l : ℕ} [hl : Fact l.Prime] {ζ : ℕ → Qb}
-def eu (l : ℕ) [Fact l.Prime] (g : G) : (Ol l)ˣ := Units.map (zO l).toMonoidHom (ez l g)
-lemma coe_cyclotomicUnit (g : G) : (eu l g : Ol l) = eo l g := rfl
-def sg (μ ψ : G → (Ol l)ˣ) (c : G → Ol l) : Rep 2 (Ol l) := fun g => Matrix.GeneralLinearGroup.mk''
-  !![μ g, μ g * c g * ((eu l g * ψ g)⁻¹ : (Ol l)ˣ); 0, μ g * ((eu l g * ψ g)⁻¹ : (Ol l)ˣ)] (by
-    rw [Matrix.det_fin_two_of, mul_zero, sub_zero]; exact (μ g * (μ g * (eu l g * ψ g)⁻¹)).isUnit)
-lemma val_triangularRep (μ ψ : G → (Ol l)ˣ) (c : G → Ol l) (g : G) : (sg μ ψ c g).val =
-  !![(μ g : Ol l), μ g * c g * ((eu l g * ψ g)⁻¹ : (Ol l)ˣ); 0, μ g * ((eu l g * ψ g)⁻¹ : (Ol l)ˣ)] := rfl
-lemma uinv (u : (Ol l)ˣ) : (((u⁻¹ : (Ol l)ˣ) : Ol l) : Ql l) = ((u : Ol l) : Ql l)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by exact_mod_cast congrArg (fun x : Ol l => (x : Ql l)) u.inv_mul)
-lemma val_generic_triangularRep (μ ψ : G → (Ol l)ˣ) (c : G → Ol l) (g : G) : (gen (sg μ ψ c) g).val =
-    !![((μ g : Ol l) : Ql l), (μ g : Ol l) * c g * (eps l g * (ψ g : Ol l))⁻¹; 0, (μ g : Ol l) * (eps l g * (ψ g : Ol l))⁻¹] := by
-  have : (((eu l g * ψ g)⁻¹ : (Ol l)ˣ) : Ol l) = (eps l g * (ψ g : Ol l))⁻¹ := uinv _
-  rw [← this]
-  ext i j; fin_cases i <;> fin_cases j <;> rfl
-lemma lift_GL (W : GL (Fin 2) (kl l)) : ∃ X : GL (Fin 2) (Ol l), Matrix.GeneralLinearGroup.map (residue _) X = W := by
-  choose m hm using fun i j => residue_surjective (W.val i j)
-  have e : (residue (Ol l)).mapMatrix (Matrix.of m) = W.val := by ext i j; exact hm i j
-  refine ⟨Matrix.GeneralLinearGroup.mk'' (Matrix.of m) ((residue_ne_zero_iff_isUnit _).1 ?_), Units.ext e⟩
-  rw [RingHom.map_det, e]; exact (Matrix.isUnit_iff_isUnit_det _).1 W.isUnit |>.ne_zero
 end TotallyRealModularity.H.r
 end
 end

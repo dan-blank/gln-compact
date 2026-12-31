@@ -42,20 +42,5 @@ theorem gh_surj [IsGalois L Ω] [IsGalois K A] (h : algebraicClosure K L = ⊥) 
   exact MonoidHom.range_eq_top.1 this.symm
 end
 
-theorem gh_lc {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (p : ℕ) [Fact p.Prime] (hf : IsFinitelyGeneratedField K)
-    (ι : algebraicClosure K Ω →+* PadicAlgCl p) : Lc p ι := by
-  obtain ⟨S, hS⟩ := hf
-  let φ : K →+* PadicAlgCl p := ι.comp (algebraMap K _)
-  let E := adjoin ℚ_[p] (φ '' S)
-  have : Finite (φ '' S) := (S.finite_toSet.image φ).to_subtype
-  have : FiniteDimensional ℚ_[p] E := finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
-  have hle : Subfield.closure (S : Set K) ≤ E.toSubfield.comap φ :=
-    Subfield.closure_le.2 fun x hx => subset_adjoin ℚ_[p] _ ⟨x, hx, rfl⟩
-  have h2 : adjoin ℚ_[p] (Set.range fun c : K => ι (algebraMap K _ c)) ≤ E := by
-    rw [adjoin_le_iff]
-    rintro _ ⟨c, rfl⟩
-    exact hle (hS ▸ Subfield.mem_top c)
-  exact Module.Finite.of_injective (inclusion h2).toLinearMap (inclusion_injective h2)
-
 end FinitelyGeneratedFields
 end ProPGrothendieck

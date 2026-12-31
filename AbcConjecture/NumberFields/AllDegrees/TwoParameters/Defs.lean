@@ -1,4 +1,7 @@
-import AbcConjecture.NumberFields.AllDegrees.BinaryForms.Statement
+import AbcConjecture.NumberFields.AllDegrees.Calculus
+import AbcConjecture.NumberFields.AllDegrees.Lattice
+import AbcConjecture.NumberFields.BinaryForm.Defs
+import AbcConjecture.NumberFields.FieldSide.Statements
 import AbcConjecture.NumberFields.AllDegrees.SlopeLawStatements
 import AbcConjecture.NumberFields.TowerBound.Bounds
 import AbcConjecture.NumberFields.SharpBound.Main

@@ -14,14 +14,6 @@ structure IsReps (v : Place k) (j : ℕ) (R : Finset (G k n)) : Prop where
   mem : ∀ a ∈ R, a ∈ orderSet n v j
   unique : ∀ a ∈ orderSet n v j, ∃! b, b ∈ R ∧ a * b⁻¹ ∈ congruence n {v} 0
 
-structure IsResidues (v : Place k) (a : G k n) (C : Finset (Fin n → Adele k)) : Prop where
-  mem : ∀ c ∈ C, ∀ i, (c i).1 = 0 ∧ (∀ w ≠ v, (c i).2 w = 0) ∧ Divides v 0 (c i)
-  unique (x : Fin n → Adele k) : (∀ i, Divides v 0 (x i)) → ∃! c, c ∈ C ∧ ∀ i, Divides v 0 (((x - c) ᵥ* (a⁻¹).1) i)
-
-def Unram (B : Poly k) (F : G k n → ℂ) : Prop := ∀ x ∈ B.vars, Fixed (congruence n {x.1} 0) F
-
-def hsym (α : Multiset ℂ) (j : ℕ) : ℂ := (α.map fun a => PowerSeries.mk (a ^ ·)).prod.coeff j
-
 def IsUnramChar (v : Place k) (ψ : AddChar (Adele k) Circle) : Prop :=
   ∀ x : Adele k, x.1 = 0 → (∀ w ≠ v, x.2 w = 0) → (Divides v 0 x ↔ ∀ y, Divides v 0 y → ψ (x * y) = 1)
 

@@ -137,9 +137,6 @@ theorem IsCrudeSubgroup₂.sum (h : S.IsCrudeSubgroup₂ x) (k : S.IsCrudeSubgro
 
 instance [h : S.IsCrudeSubgroup₂ x] [k : S.IsCrudeSubgroup₂ y] : S.IsCrudeSubgroup₂ fun i => (P i).sum (x i) (y i) := h.sum k
 
-theorem IsCrudeSubgroupOn.near (h : S.IsCrudeSubgroupOn ι x) (k : S.Short fun i => dist (x i) (x' i)) : S.IsCrudeSubgroupOn ι x' :=
-  ⟨h.zero.near_right k, (h.self.near_left k).near_right k, h.neg.near_left k⟩
-
 theorem IsCrudeSubgroup₂.near (h : S.IsCrudeSubgroup₂ x) (k : S.Short fun i => dist (x i) (x' i)) : S.IsCrudeSubgroup₂ x' :=
   ⟨h.zero.near_right k, (h.self.near_left k).near_right k, h.neg.near_left k⟩
 

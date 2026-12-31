@@ -18,11 +18,6 @@ inductive CyclicAlternatingTower : Fld → Fld → Prop
       CyclicAlternatingTower k k' → d.Prime → CyclicAlternatingTower k k''
   | alt (k k' K L : Fld) [NumberField k'] [NumberField K] [NumberField L] (X : E.A5 k' K L) : CyclicAlternatingTower k k' → CyclicAlternatingTower k L
 def Tr (k K : Fld) [NumberField k] [NumberField K] : Prop := AIx k K ∧ BCx k K
-theorem CyclicAlternatingTower.trans {k K M : Fld} (a : CyclicAlternatingTower k K) (b : CyclicAlternatingTower K M) : CyclicAlternatingTower k M := by
-  induction b with
-  | refl => exact a
-  | cyc k' k'' d s σ η C t hd ih => exact .cyc k k' k'' d s σ η C ih hd
-  | alt k' K L X t ih => exact .alt k k' K L X ih
 section
 variable {k K M : Fld} [NumberField k] [NumberField K] [NumberField M]
 theorem Tr.trans (a : k ≤ K) (b : K ≤ M) (x : Tr k K) (y : Tr K M) : Tr k M := by

@@ -12,7 +12,8 @@ import Functoriality.SmallRank.TraceFormula.GL2BaseChangeGeometric.ArchimedeanTe
 import Functoriality.SmallRank.TraceFormula.GL2BaseChangeGeometric.ProductFunctions
 import Functoriality.SmallRank.TraceFormula.GL2BaseChangeGeometric.LatticeSumBounds
 import Functoriality.SmallRank.TraceFormula.GL2BaseChangeGeometric.OrbitInvolution
-import Functoriality.SmallRank.TraceFormula.GL2BaseChangeMonomial.GeneralisedLifts
+import Functoriality.SmallRank.TraceFormula.GL2BaseChangeMonomial.SmoothVectors
+import Functoriality.SmallRank.TraceFormula.GL2BaseChangeMonomial.DescentPointStabiliser
 import Functoriality.SmallRank.TraceFormula.GL2BaseChangeSpectral.Main
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeAutomorphy.Main
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChange.CuspidalAlongTowers
@@ -53,51 +54,6 @@ def m0 (v : Pl K) (j : ℕ) : Measure (GLv (Fin j) v) := Measure.haarMeasure
   ⟨⟨(SymplecticTransfer.IntegralGLSubgroup v (Fin j) : Set (GLv (Fin j) v))⁻¹, SymplecticTransfer.integralGLSubgroup_compact.inv⟩, by
     rw [(SymplecticTransfer.integralGLSubgroup_open.inv).interior_eq]; exact ⟨1, by simp⟩⟩
 instance : (m0 v j).IsHaarMeasure := by unfold m0; infer_instance
-end CyclicBaseChange.E.OrbitalIntegralDescent
-end
-end
-section
-open Matrix Filter Topology MeasureTheory Set
-open scoped ENNReal Pointwise NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace CyclicBaseChange.E.OrbitalIntegralDescent
-open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG adelicMatrixHom₂ tG)
-open AutomorphicRepresentationsGL (RP CP FiniteAdeles₄ ev GA IntegralFiniteAdeles₃)
-open RankinSelbergTheory (G em)
-variable {K : Type} [Field K] [NumberField K] {j : ℕ}
-def HasDenominator₂ (N : ℕ) (x : FiniteAdeles₄ K) : Prop := (N : FiniteAdeles₄ K) * x ∈ IntegralFiniteAdeles₃ K
-def MemFractionalLattice (L E : ℕ) (x : FiniteAdeles₄ K) : Prop := ∃ y, x = (L : FiniteAdeles₄ K) * y ∧ (E : FiniteAdeles₄ K) * y ∈ IntegralFiniteAdeles₃ K
-theorem HasDenominator₂.mono {N M : ℕ} {x : FiniteAdeles₄ K} (h : HasDenominator₂ N x) (d : N ∣ M) : HasDenominator₂ M x := by
-  obtain ⟨c, rfl⟩ := d
-  have : ((N * c : ℕ) : FiniteAdeles₄ K) * x = (c : FiniteAdeles₄ K) * ((N : FiniteAdeles₄ K) * x) := by push_cast; ring
-  unfold HasDenominator₂; rw [this]; exact mul_mem (natCast_mem _ c) h
-theorem HasDenominator₂.mul {N M : ℕ} {x y : FiniteAdeles₄ K} (h : HasDenominator₂ N x) (h' : HasDenominator₂ M y) : HasDenominator₂ (N * M) (x * y) := by
-  have : ((N * M : ℕ) : FiniteAdeles₄ K) * (x * y) = ((N : FiniteAdeles₄ K) * x) * ((M : FiniteAdeles₄ K) * y) := by push_cast; ring
-  unfold HasDenominator₂; rw [this]; exact mul_mem h h'
-theorem HasDenominator₂.add {N : ℕ} {x y : FiniteAdeles₄ K} (h : HasDenominator₂ N x) (h' : HasDenominator₂ N y) : HasDenominator₂ N (x + y) := by
-  unfold HasDenominator₂; rw [mul_add]; exact add_mem h h'
-theorem HasDenominator₂.sub {N : ℕ} {x y : FiniteAdeles₄ K} (h : HasDenominator₂ N x) (h' : HasDenominator₂ N y) : HasDenominator₂ N (x - y) := by
-  unfold HasDenominator₂; rw [mul_sub]; exact sub_mem h h'
-theorem HasDenominator₂.sum {ι : Type} {N : ℕ} (s : Finset ι) {f : ι → FiniteAdeles₄ K} (h : ∀ i ∈ s, HasDenominator₂ N (f i)) : HasDenominator₂ N (∑ i ∈ s, f i) := by
-  unfold HasDenominator₂; rw [Finset.mul_sum]; exact sum_mem h
-theorem dn_one {x : FiniteAdeles₄ K} (h : x ∈ IntegralFiniteAdeles₃ K) : HasDenominator₂ 1 x := by unfold HasDenominator₂; simpa using h
-theorem HasDenominator₂.int {N : ℕ} {x : FiniteAdeles₄ K} (h : x ∈ IntegralFiniteAdeles₃ K) : HasDenominator₂ N x := (dn_one h).mono (one_dvd _)
-theorem MemFractionalLattice.zero (L E : ℕ) : MemFractionalLattice (K := K) L E 0 := ⟨0, by simp, by simp⟩
-theorem MemFractionalLattice.add {L E : ℕ} {x y : FiniteAdeles₄ K} (h : MemFractionalLattice L E x) (h' : MemFractionalLattice L E y) : MemFractionalLattice L E (x + y) := by
-  obtain ⟨a, rfl, ha⟩ := h; obtain ⟨b, rfl, hb⟩ := h'
-  exact ⟨a + b, by ring, by rw [mul_add]; exact add_mem ha hb⟩
-theorem MemFractionalLattice.mono {L E M : ℕ} {x : FiniteAdeles₄ K} (h : MemFractionalLattice L E x) (d : E ∣ M) : MemFractionalLattice L M x := by
-  obtain ⟨a, rfl, ha⟩ := h
-  exact ⟨a, rfl, HasDenominator₂.mono (N := E) ha d⟩
-theorem MemFractionalLattice.sum {ι : Type} {L E : ℕ} (s : Finset ι) {f : ι → FiniteAdeles₄ K} (h : ∀ i ∈ s, MemFractionalLattice L E (f i)) : MemFractionalLattice L E (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using MemFractionalLattice.zero L E
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self _ _)).add (ih fun k hk => h k (Finset.mem_insert_of_mem hk))
 end CyclicBaseChange.E.OrbitalIntegralDescent
 end
 end

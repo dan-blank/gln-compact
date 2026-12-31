@@ -1,23 +1,6 @@
 import Functoriality.SmallRank.Statements.SatoTate.Defs
 import Functoriality.SmallRank.Statements.SatoTate.SatakeClasses
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.MassAndWeights
-import Functoriality.SmallRank.RepresentationTheory.BasedRings.GradedRingOfWords
-section
-open Filter Finset
-open scoped Classical ENNReal
-noncomputable section
-namespace SchurFunctorLifts.LL.LatticeTopTermCongruence
-variable {n : ℕ}
-
-theorem wt_succ (t : LevelTower₂ n) (k l : ℕ) (M : ℕ → ℤ) :
-    t.wt (k + 1) l M = M l • er (t.x l) + t.wt k (l + 1) M := by
-  unfold LevelTower₂.wt
-  rw [Finset.sum_eq_sum_Ico_succ_bot (by omega)]
-  rw [show l + (k + 1) = l + 1 + k by omega]
-
-end SchurFunctorLifts.LL.LatticeTopTermCongruence
-end
-end
 section
 open Filter Finset
 open scoped Classical ENNReal

@@ -1,5 +1,7 @@
-import ForMathlib.WittJet.Expansion
-import GaussianModel.AbcAndZeta.Vojta.AuxiliaryPolynomial.SiegelLemma
+import ForMathlib.WittJet.Ball
+import ForMathlib.Compatibility.MemLp
+import GaussianModel.AbcAndZeta.Vojta.AuxiliaryPolynomial.Level
+import GaussianModel.AbcAndZeta.Vojta.AuxiliaryPolynomial.GibbsWeight
 import ForMathlib.Compatibility02.LemmasPart03
 later_mathlib
 

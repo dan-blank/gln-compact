@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Defs
 import ArtinConjecture.AllFields.Assembly.Induction.FlagsLatticesDefs
-import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Reductions
 import ArtinConjecture.GaloisFields.Families.EigenvalueIntegrality.EmbeddingsAbovePlace
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.FrobeniusMaxToCrystalline
 import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffaille.CrystallineLattices

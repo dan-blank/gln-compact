@@ -1,4 +1,3 @@
-import GaussianModel.Foundations.Moduli.Integers.Defs
 import GaussianModel.Foundations.Moduli.Integers.TripodFamilies
 import GaussianModel.Foundations.Moduli.Integers.CauchyFamilies
 import GaussianModel.Foundations.Moduli.Germ.Convergence.Basic
@@ -135,11 +134,5 @@ def allOrbits : Orbits c c.stages (tripodFamilyAtStage c) where
 
 theorem hasChar_all : c.HasChar p → (allOrbits c).HasChar p :=
   .imp_right fun ⟨v, n, h⟩ => ⟨v, n, h, fun _ _ _ s => .of_hasLength (s.isRegular (c.isRegular_place v)) (by rw [s.periods]; exact h)⟩
-
-instance meeting : Meeting := by
-  refine ⟨fun c c' e e' h => ?_⟩
-  obtain ⟨Ω, _, _, j, σ, σ', a, b, r, s⟩ := (allOrbits c).meet (allOrbits c') e e'
-    ((Nat.frequently_atTop_iff_infinite.2 h).mono fun _ => .imp hasChar_all hasChar_all)
-  exact ⟨Ω, _, _, j, σ, σ', a, b, r, by simp only [sameTangent_iff_same, ← slab_value_eq_tripod, Rough.rescale_one]; exact s⟩
 
 end GaussianFoundations.Moduli.SpecZ

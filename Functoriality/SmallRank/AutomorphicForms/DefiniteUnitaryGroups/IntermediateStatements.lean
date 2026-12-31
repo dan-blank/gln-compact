@@ -30,11 +30,6 @@ def IsFirstHeckeDiagonal {k : Type} [Field k] {n : ℕ} (ϖ : k) (g : GL (Fin n)
 def IsReps {H : Type} [Group H] (K : Subgroup H) (g : H) (J : Finset H) : Prop :=
   (∀ j ∈ J, ∃ u ∈ K, ∃ v ∈ K, j = u * g * v) ∧ ∀ u ∈ K, ∀ v ∈ K, ∃! j, j ∈ J ∧ j⁻¹ * (u * g * v) ∈ K
 
-def FirstHeckeOperatorFrobeniusTrace : Prop := ∀ (x : Pt) (n : ℕ) (σ : Rp (AutomorphicComparison.GLv (Fin n) x.v)) (ϖ : x.K) g J, 0 < n → σ.Good →
-  σ.Sph → x.Unif ϖ → IsFirstHeckeDiagonal ϖ g → IsReps (SymplecticTransfer.IntegralGLSubgroup x.v (Fin n)) g J →
-  ∀ y : σ.Y, (∀ k ∈ SymplecticTransfer.IntegralGLSubgroup x.v (Fin n), σ.π k y = y) →
-    ∑ j ∈ J, σ.π j y = (SymmetricPowerDeduction.Loc.sat (AutomorphicRepresentationsGL.rec' x _ (σ.tw ((1 - (n : ℂ)) / 2)))).sum • y
-
 def Spread {E : Type} [Field E] [NumberField E] {w : Pl E} {n : ℕ} (σ : Rp (AutomorphicComparison.GLv (Fin n) w)) : Prop :=
   ∃ (p : Ew E w) (ψ : AddChar (Ew E w) ℂ) (β : Fin n → Ew E w), TensorProductLifting.W.Setup p ψ β ∧
     ∃ y ≠ 0, ∀ g, TensorProductLifting.W.Near ‖p‖ g → σ.π g y = TensorProductLifting.W.chi ψ β g • y
@@ -331,34 +326,6 @@ theorem exists_mem_Gv_iw_eq (H : FrameFacts F) {w : Pl E} (hw : conjPlace E w �
   let y : (LocalAlgebraAt B w)ˣ := Units.map ψ.symm.toRingEquiv.toRingHom.toMonoidHom k
   exact ⟨j y, h1 ▸ ⟨y, rfl⟩, by ext : 1; simp [splitPlaceProjection, h2, y]⟩
 
-theorem KL_surj (H : FrameFacts F) (Q : Hk F) (i : HeckeOperatorIndex₃ F) : ∀ k ∈ SymplecticTransfer.IntegralGLSubgroup i.1.1 (Fin n),
-    ∃ x ∈ F.K ⊓ LocalUnitarySubgroup₂ B C i.1.1, splitPlaceProjection C i.1.2.1 x = k := fun k hk => by
-  obtain ⟨x, m, e⟩ := exists_mem_Gv_iw_eq H i.2.2.1 i.1.2.1 k
-  exact ⟨x, ⟨(Q.KL i _ m).2 (e ▸ hk), m⟩, e⟩
-
-theorem hecke_scalar (H : FrameFacts F) (Q : Hk F) (hπ : Const (RationalPoints B C) τ π) (i : HeckeOperatorIndex₃ F) {σ}
-    (hσ : Comp τ π i.1.2.1 σ) (t : ℂ) (ht : ∀ y : σ.Y, (∀ k ∈ SymplecticTransfer.IntegralGLSubgroup i.1.1 (Fin n), σ.π k y = y) →
-      ∑ j ∈ (Q.J i).image (splitPlaceProjection C i.1.2.1), σ.π j y = t • y) {v} (hv : v ∈ π)
-    (h : ∀ k ∈ F.K ⊓ LocalUnitarySubgroup₂ B C i.1.1, act τ k v = v) : ∑ j ∈ Q.J i, act τ j v = t • v := by
-  obtain ⟨φ, h2, e⟩ := H.tr hπ hσ _ inf_le_right (H.cptV _) 1 isOpen_setOf_one_hom_eq_one hv (mem_iso1.2 h)
-  have hJ : ∀ j ∈ Q.J i, j ∈ LocalUnitarySubgroup₂ B C i.1.1 := fun j hj => by
-    obtain ⟨a, ha, b, hb, rfl⟩ := (Q.reps i).1 j hj
-    exact mul_mem (mul_mem ha.2 (Q.mem i)) hb.2
-  clear h hv
-  induction e using Submodule.span_induction with
-  | mem _ h =>
-    obtain ⟨a, ha, y, hy, rfl⟩ := h
-    have := ht y fun k hk => by
-      obtain ⟨x, hx, rfl⟩ := KL_surj H Q i k hk
-      simpa using hy ⟨x, hx⟩
-    rw [Finset.sum_image fun a ha b hb => Q.inj i (hJ a ha) (hJ b hb)] at this
-    rw [← map_smul, ← map_smul, ← this, map_sum, map_sum]
-    refine Finset.sum_congr rfl fun j hj => ?_
-    rw [h2 j (hJ j hj), ← Module.End.mul_apply, ← map_mul, H.cm _ j (hJ j hj) a ha, map_mul,
-      Module.End.mul_apply]
-  | zero => simp
-  | add a b _ _ ha hb => simp [Finset.sum_add_distrib, ha, hb]
-  | smul c a _ ha => simp only [map_smul, ← Finset.smul_sum, ha, smul_comm c]
 end
 end DefiniteUnitaryGroup
 end

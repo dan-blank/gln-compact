@@ -11,12 +11,6 @@ def term (a : Power k → ℂ) (s : ℂ) (n : Power k) : ℂ := a n / (n.2 : ℕ
 
 def partialSum (a : Power k → ℂ) (x : ℝ) (s : ℂ) : ℂ := ∑ n ∈ upTo k x, term a s n
 
-theorem partialSum_sub (a a' : Power k → ℂ) (x : ℝ) (s : ℂ) : partialSum (a - a') x s = partialSum a x s - partialSum a' x s := by
-  simp [partialSum, term, sub_div, sub_mul]
-
-theorem euler_eq (a : Power k → ℂ) (s : ℂ) : euler a s = exp (∑' n, term a s n) := by
-  simp only [euler, term, size_cpow, neg_mul, exp_neg, ← div_eq_mul_inv, div_div]
-
 theorem norm_term_le (a : Power k → ℂ) (s : ℂ) (n : Power k) : ‖term a s n‖ ≤ ‖a n‖ * Real.exp (-s.re * deg n) :=
   norm_mul_le_of_le (by rw [norm_div, norm_natCast]; exact div_le_self (norm_nonneg _) (Nat.one_le_cast.2 n.2.2))
     (by simp [norm_exp])
@@ -43,14 +37,6 @@ theorem ae_ne_zero_line (hη : 0 < η) (h : AnalyticOnNhd ℂ L {s | 1 / 2 - η 
     (isDiscrete_of_codiscreteWithin (s := {s | L s = 0}) d)
   filter_upwards [(c.preimage (f := fun t : ℝ => 1 / 2 + t * I) fun _ _ e => by simpa using e).ae_notMem volume]
     with t ht e using ht ⟨e, by simpa using hη.le⟩
-
-theorem isGood_one : IsGood η 0 0 U (0 : Power k → ℂ) 1 where
-  coeff := by simp
-  eq := by simp [term]
-  analytic := analyticOnNhd_const
-  bound := by simp
-  symm s _ := by simp only [(analyticOrderAt_eq_zero (f := (1 : ℂ → ℂ))).2 (.inr one_ne_zero)]
-  transform φ h _ := ⟨0, by simpa [Pi.one_def] using h.const 0, by simp⟩
 
 namespace IsGood
 variable (h : IsGood η H c U a L)
@@ -105,20 +91,5 @@ theorem mul (h' : IsGood η H' c' U a' L') : IsGood η (H + H') (c + c') U (a + 
     exact congrArg re (logDeriv_mul _ x y (h.differentiableAt hη t) (h'.differentiableAt hη t)).symm
 
 end IsGood
-
-def clear (bad : Finset ℕ) : Set ℝ := {x | 1 / 2 < x ∧ ∀ p ∈ bad, p.Prime → ∀ j : ℕ, x ≠ j * Real.log p}
-
-theorem eventually_eq_size (n : Power k) : ∀ᶠ x in nhds (deg n), ∀ m : ℕ, 0 < m → x = Real.log m → m = size n := by
-  filter_upwards [Metric.tendsto_nhds.1 (Real.continuous_exp.tendsto (deg n)) 1 one_pos] with x hx m hm e
-  rw [e, exp_deg, Real.exp_log (mod_cast hm), Nat.dist_cast_real] at hx
-  exact not_not.1 fun ne => hx.not_ge (Nat.pairwise_one_le_dist ne)
-
-theorem clear_mem_nhds {bad : Finset ℕ} {n : Power k} (hn : below n.1 ∉ bad) : clear bad ∈ nhds (deg n) := by
-  filter_upwards [eventually_eq_size n,
-    lt_mem_nhds (show 1 / 2 < deg n by linarith [log_two_le_deg n, Real.log_two_gt_d9])] with x hx l
-  refine ⟨l, fun p m hp j e => hn ?_⟩
-  have e := hx (p ^ j) (pow_pos hp.pos _) (by simpa using e)
-  have : below n.1 ∣ p ^ j := by rw [e, below_eq_minFac]; exact Nat.minFac_dvd _
-  rwa [Nat.prime_eq_prime_of_dvd_pow (prime_below _) hp this]
 
 end AutomorphicGLn.Converse.Error

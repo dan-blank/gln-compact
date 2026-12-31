@@ -78,75 +78,7 @@ theorem nearIso_of_map {k : SubField Ω} {X X' : I → Ω.Sub Unit} {Q' : Ω.Sub
   · exact top
   · exact h i
 
-theorem price_eventually_area_div_mem_Ioo₂ (z : E ≠ 0) : ∀ᶠ β : Profile G in thin G, β.area / (2 * E.area) ∈ Set.Ioo 0 1 := by
-  have p := mul_pos two_pos (Divisor.area_pos.2 z)
-  filter_upwards [thin_ne_zero, tendsto_area_thin.eventually_lt_const p] with β n l
-  exact ⟨div_pos (Divisor.area_pos.2 n) p, (div_lt_one p).2 l⟩
-
-theorem thin_full (m : T ∈ v.frames) (p : 0 < δ) : ∀ᶠ β : Profile G in thin G,
-    (1 - δ) * (T.width ^ 2 / β.area) ≤ (v.pad T β).hull v.const (T.width ^ 2 / β.area) := by
-  have h := v.le_hull_pad (U := ⊥) (show S.nhd ∈ 𝓝ˢ {1} from nhdsSet_singleton (X := G) ▸ S.nhd_mem) m (mul_pos p (pow_pos T.width_pos 2))
-  filter_upwards [Level.thin_bot (G := G) ▸ h, thin_ne_zero] with β h n
-  rw [← mul_div_assoc, div_le_iff₀ (Divisor.area_pos.2 n)]; linarith
-
 end Filling
 open Filling
-
-theorem thin_nearIso_shade {ψ : I → Profile G} (m : T ∈ v.frames) (fits : ∀ i, S.Fits T (ψ i)) (z : ∀ i, ψ i ≠ 0) (p : 0 < δ) :
-    ∀ᶠ β : Profile G in thin G, ∀ N A, (sys N A).Over v.const v.field → A ≤ N → Into v.const δ (v.pad T β) (sys N A) →
-      rk N ≤ (1 + δ) * (T.width ^ 2 / β.area) * exc N A →
-        NearIso v.const (7800 * δ) T.space (fun i => T.K v.pt (ψ i)) N fun i => v.shade (ψ i) (β.area / (2 * (ψ i).area)) A := by
-  have w := T.width_pos
-  have u := T.unit_pos
-  filter_upwards [S.thin_fits (v.subset m), thin_ne_zero, thin_full m p, eventually_all.2 fun i => price_eventually_area_div_mem_Ioo₂ (z i),
-    eventually_all.2 fun i => thin_detects (η := 6 * δ * T.width ^ 2) m (fits i) (z i) (by positivity)] with β b b0 full price detects N A y l into size
-  obtain ⟨n, a, pos⟩ := Sys.over_sys.1 y
-  obtain ⟨R, c, oN, oA⟩ := Sys.exists_sites N A
-  have oT := T.on_space
-  have oK := T.on_K v.pt β
-  obtain ⟨Q, Q', f, q, q', q0, q0', o, o', rank, g, -, into, -, -, d⟩ := into.exists_spectators (δ := 3 * δ) v.rich
-    (v.rich.swaps_iff_le_exchangeable.2 v.field_le_overfield_const) (v.over_pad m b b0) y (by linarith) Set.countable_empty (T.countable.union c) (by simp)
-    ⟨by sites, by sites, by sites, by sites⟩
-  rw [Set.empty_union] at o o'
-  have off : On T.sitesᶜ Q := by sites
-  have const := v.const.inf (v.const_space m) q
-  replace b0 := Divisor.area_pos.2 b0
-  replace q0 : 0 < rk Q := (rk_nonneg Q).lt_of_ne' (by simpa)
-  replace q0' : 0 < rk Q' := (rk_nonneg Q').lt_of_ne' (by simpa)
-  have rM : rk (T.space ⊓ Q) = T.unit * T.width ^ 2 * rk Q := by rw [Indep.rk_inf (by sites), T.rk_space]
-  have rN : rk (N ⊓ Q') = rk N * rk Q' := Indep.rk_inf (by sites)
-  have pM : 0 < δ * rk (T.space ⊓ Q) := by rw [rM]; positivity
-  rw [S.exc_K b] at rank d
-  replace size : rk (N ⊓ Q') ≤ (1 + δ) * rk (T.space ⊓ Q) := by
-    grw [rN, size, mul_assoc, ← rank, rM]; exact le_of_eq (by field)
-  have ker : rk (T.space ⊓ Q ⊓ f.ker) ≤ 4 * δ * rk (T.space ⊓ Q) := by
-    have h := rawHull_le (N := T.space ⊓ Q) (A := T.K v.pt β) (Λ := T.width ^ 2 / β.area) (K := T.space ⊓ Q ⊓ f.ker) (by positivity)
-      (v.const.inf const (Class.relPreimage _ g (Class.bot _)))
-    have e : exc (T.space ⊓ Q ⊓ f.ker) (T.K v.pt β) ≤ _ :=
-      (excess_mono₃ (inf_le_inf_left _ (f.preimage_mono bot_le)) inf_le_right).trans ((excess_le_dist₂ ..).trans ((dist_comm ..).trans_le d))
-    rw [pad, Sys.hull_sys, S.exc_K b, le_div_iff₀ (by positivity)] at full
-    grw [unnormalisedHull_inf_const v.rich (by positivity) (v.const_space m) q oT oK off, ← full, e, excess_of_ge₂ inf_le_left] at h
-    rw [rM] at h ⊢
-    linear_combination (norm := (apply le_of_eq; field)) h
-  have exact := f.rk_exact (T.space ⊓ Q)
-  have le := rk_mono into
-  have e (i) := (fits i).isCell (z i)
-  refine (nearIso_of_map (δ := 78 * δ) v.rich ⟨v.const_space m, n, q, q'⟩ g (On.inl oT) (On.inr oN) o o'
-    (fun i => ⟨T.K_le .., On.inl (T.on_K ..), v.field_le_overfield_const (v.field_K m _)⟩)
-    (fun i => ⟨v.shade_le_const (e i) a n l (price i).2, v.on_shade (e i) a (On.inr oA) _, v.field_le_overfield_const (v.field_shade (e i) a _)⟩)
-    (fun h => by simp [h, rk_bot] at pM) (fun h => (mul_pos (pos.trans_le (excess_le_rk₂ ..)) q0').ne' (by rw [← rN, h, rk_bot])) (by positivity)
-    (abs_le.2 ⟨by linarith, by linarith⟩) (by linarith [dist_of_le into]) fun i => ?_).mono (by linarith)
-  have h := detects i Q q off
-  rw [show T.unit * (6 * δ * T.width ^ 2) * rk Q = 6 * δ * rk (T.space ⊓ Q) by rw [rM]; ring] at h
-  have shade := v.shade_inf_pow (e i) a q' (by sites) (price i).2
-  rw [pow_unit] at shade
-  rw [← shade]
-  refine (h.dist_le (e i) (price i) const (v.const.inf n q') (v.field.inf (v.field_K m β) (v.const_le q)) (v.field.inf a (v.const_le q')) g
-    (inf_le_inf_right _ l) into ?_ (by linarith) (by linarith)).trans (by linarith)
-  have area : (ψ i).area ≤ T.width ^ 2 := le_of_mul_le_mul_left (by rw [← S.exc_K (fits i) v.pt, ← T.rk_space]; exact excess_le_rk₂ ..) u
-  have := (e i).pos
-  rw [inf_right_comm, inf_of_le_right (T.K_le ..)] at d
-  grw [inf_comm A, f.preimage_inf, ← inf_assoc, inf_of_le_left (Lin.Map.image_le_iff.1 (into.trans inf_le_right)), d, rM, ← area]
-  exact le_of_eq (by field)
 
 end SteinbergRankThree.Surface.Var

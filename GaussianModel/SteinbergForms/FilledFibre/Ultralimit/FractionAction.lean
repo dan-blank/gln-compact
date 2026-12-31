@@ -1,6 +1,7 @@
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Translates
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.FrameMultiple
-import GaussianModel.SteinbergForms.FilledFibre.DiscFractions.Main
+import GaussianModel.SteinbergForms.FilledFibre.DiscFractions.Bounds
+import GaussianModel.SteinbergForms.FilledFibre.DiscFractions.Translation
 import GaussianModel.SteinbergForms.FilledFibre.Irreducible.FractionLengths
 
 noncomputable section

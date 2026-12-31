@@ -48,9 +48,6 @@ theorem exists_gate_of_chart : ∃ (γ : Gate I (Fin ℓ)) (e : (Σ j, Fin (n j)
 def flag (c : J → ℝ) : L.SubspaceFlag :=
   R.gate h.exists_gate_of_chart.choose⁻¹ • R.q (.embDomain h.exists_gate_of_chart.choose_spec.choose (Finsupp.equivFunOnFinite.symm fun a => c a.1))
 
-theorem law_flag (c) : (h.flag R c).law = gaussianReal 0 (∑ j, n j * c j ^ 2).toNNReal := by
-  rw [flag, Aut.law_smul, R.law_q, Finsupp.sum_embDomain]; simp [Finsupp.sum_fintype, Fintype.sum_sigma]
-
 theorem level (c : J → ℝ) (τ x y) : EqOn (h.exists_gate_of_chart.choose.1 x) (h.exists_gate_of_chart.choose.1 y)
     {i | τ ≤ (Finsupp.equivFunOnFinite.symm fun a : Σ j, Fin (n j) => c a.1).embDomain h.exists_gate_of_chart.choose_spec.choose i} ↔
       (∀ j, τ ≤ c j → k j x = k j y) ∧ ∀ i ∉ T, τ ≤ 0 → x i = y i := by

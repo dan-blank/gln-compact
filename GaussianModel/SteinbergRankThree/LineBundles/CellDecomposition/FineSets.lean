@@ -39,10 +39,6 @@ theorem fine_nhds [OpensMeasurableSpace H] (z : p ∅) (h : ∀ x, ∀ᶠ Z in (
   · obtain ⟨x, a, b⟩ := mem_iUnion₂.1 (s (l n))
     exact h x Z ((k x a g n b).trans interior_subset)
 
-theorem fine_dist [OpensMeasurableSpace H] {f : H → ℝ} (c : Continuous f) {ε} (e : 0 < ε) : ∀ᶠ Z in fine H, ∀ g ∈ Z, ∀ g' ∈ Z, |f g - f g'| ≤ ε :=
-  fine_nhds (by simp) fun x => eventually_smallSets.2 ⟨_, c.tendsto x (Metric.closedBall_mem_nhds _ (half_pos e)), fun _ s _ a _ b =>
-    (dist_triangle_right (f _) (f _) (f x)).trans ((add_le_add (s a) (s b)).trans (add_halves ε).le)⟩
-
 theorem exists_fine_partition (h : ∀ᶠ Z in fine H, p Z) (c : IsCompact C) (s : W ⊆ C) (m : MeasurableSet W) :
     ∃ (n : ℕ) (Z : Fin n → Set H), Pairwise (Disjoint on Z) ∧ ⋃ k, Z k = W ∧ ∀ k, MeasurableSet (Z k) ∧ (Z k).Nonempty ∧ p (Z k) := by
   obtain ⟨S, k, h⟩ := h C c

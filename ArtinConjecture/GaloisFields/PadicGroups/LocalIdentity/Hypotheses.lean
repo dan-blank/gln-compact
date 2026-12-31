@@ -74,23 +74,6 @@ def GamFlat (G : Glob F k) (Q : QL G) {r' : ℕ} (σ' : LocalCorrespondence.Irr 
 def FlickerGammaFactorExists : Prop := ∀ (G : Glob F k) (Q : QL G) (r' : ℕ) (σ' : LocalCorrespondence.Irr Q.x (r' + 1)), σ'.Generic →
   ∃ pa pb : Polynomial ℂ, GamFlat G Q σ' pa pb
 
-def InertLocalIdentity (G : Glob F k) (m r' : ℕ) (c : Fin 3 → kˣ) (j : ℤ) (M₀ : ℝ) : Prop :=
-  ∀ (Q : QL G) (a : LocalCorrespondence.ArtinMapFamily) (εf : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec) (lam : ℂ),
-    LocalCorrespondence.IsLocalLanglandsData a εf rr → Q.Lam εf lam → IsCompactMeasureNormalized Q.Dx → IsCompactMeasureNormalized Q.Dy →
-    ∀ (ω : Q.x.Kˣ →* ℂˣ) (Φ : Matrix (Fin (m + 1)) (Fin (m + 1)) Q.x.K → ℂ) (E : Fam Q m Φ), Q.Test ω Φ →
-    ∀ (σ' : LocalCorrespondence.Irr Q.x (r' + 1)) (ωP : Q.x.Kˣ →* ℂˣ), σ'.Generic → HasExponentsBelowHalf σ' → σ'.IsCentralCharacter ωP →
-    ∀ pa pb : Polynomial ℂ, GamFlat G Q σ' pa pb →
-    ∀ V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) Q.x.K), V ∈ 𝓝 1 → IsCompact V → (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) →
-      (∀ (a₁ p : Q.x.G (r' + 1)), p.val ∈ V → (∀ i, p.val (Fin.last r') i = if i = Fin.last r' then 1 else 0) →
-        Q.InertSliceIntegral (m + 1) (r' + 1) Φ (a₁ * p) = Q.InertSliceIntegral (m + 1) (r' + 1) Φ a₁) →
-    ∀ W' ∈ σ'.Wh Q.Dx.ψ⁻¹, SpecialD Q.Dx V W' →
-      ∃ ha hb : Polynomial ℂ, hb ≠ 0 ∧
-        (∃ C : ℝ, ∀ s : ℂ, s.re < C → (∫ o, E.f o * rankinSelbergGamma Q.Dx (E.τ o) σ' (1 / 2 + s) ∂E.μ) *
-          hb.eval ((Q.x.q : ℂ) ^ (-s)) = ha.eval ((Q.x.q : ℂ) ^ (-s))) ∧
-        ∀ s : ℂ, M₀ ≤ s.re → ∃ J, HasSum (fun t : ℤ => Q.slice (m + 1) (r' + 1) Φ t W' s) J ∧
-          pa.eval ((Q.y.q : ℂ) ^ (-(2 * s))) * J * hb.eval ((Q.x.q : ℂ) ^ (-s)) =
-            Q.inertProportionalityFactor c j lam ωP s * ha.eval ((Q.x.q : ℂ) ^ (-s)) * pb.eval ((Q.y.q : ℂ) ^ (-(2 * s)))
-
 def Unr (G : Glob F k) (Q : QL G) : Prop :=
   ((∀ a : Q.x.K, ‖a‖ ≤ 1 → Q.Dx.ψ a = 1) ∧ ∃ a : Q.x.K, ‖a‖ ≤ Q.x.q ∧ Q.Dx.ψ a ≠ 1) ∧
   ((∀ a : Q.y.K, ‖a‖ ≤ 1 → Q.Dy.ψ a = 1) ∧ ∃ a : Q.y.K, ‖a‖ ≤ Q.y.q ∧ Q.Dy.ψ a ≠ 1)
@@ -121,5 +104,4 @@ def WhittakerOrbitalStepClaim : Prop := WhittakerOrbitalStep
 def L5 : Prop := WhittakerFunctionalUnique → FlickerGammaFactorExists (F := F) (k := k)
 
 def InertUnramifiedWhittakerClaim : Prop := InertUnramifiedWhittakerValue (F := F) (k := k)
-def E1 : Prop := ArtinGalois.EllipticPrimeRank.E1
 end ArtinGalois.EllipticWhittakerLocal

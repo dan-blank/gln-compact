@@ -47,7 +47,6 @@ abbrev specAlong {R : Type} [CommRing R] (f : K →+* R) : Over (Spec (.of K)) :
 
 def AbelianVariety.Simple (A : AbelianVariety K) : Prop := 𝟙 A.X ≠ 1 ∧
   ∀ (B : AbelianVariety K) (f : B.X ⟶ A.X), IsMonHom f → IsClosedImmersion f.left → f = 1 ∨ IsIso f
-example (A : AbelianVariety K) : (1 : A.X ⟶ A.X) = CartesianMonoidalCategory.toUnit _ ≫ η := rfl
 def AbelianVariety.Centre (A : AbelianVariety K) : Type :=
   {e : A.X ⟶ A.X // IsMonHom e ∧ ∀ f : A.X ⟶ A.X, IsMonHom f → e ≫ f = f ≫ e}
 def AbelianVariety.EndRank (A : AbelianVariety K) (N : ℕ) : Prop :=

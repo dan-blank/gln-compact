@@ -38,10 +38,6 @@ theorem almost_smul {q : P → Prop} (h : ∀ᶠ w in almost G P, q w) : ∀ᶠ 
 
 def Stable (L : Subgroup G) (T : Set P) : Prop := ∀ g ∈ L, ∀ w ∈ T, g • w ∈ T
 
-structure Reps (L : Subgroup G) {ι : Type} (v : ι → P) (T : Set P) : Prop where
-  mem_iff : ∀ w, w ∈ T ↔ ∃ j, ∃ g ∈ L, g • v j = w
-  inj : ∀ i j, ∀ g ∈ L, g • v i = v j → i = j
-
 variable [TopologicalSpace G] {K K' : Subgroup G} {R R' : Type} [Ring R] [Ring R'] {M M' M₂ : Type}
   [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] [AddCommGroup M₂] [Module R' M₂] {k n : ℕ}
 
@@ -83,9 +79,6 @@ theorem conj (h : IsFam ρ H u) {ρ' : Representation R' K' M₂} {g : G} {φ : 
 end IsFam
 
 variable [HasInertia G P]
-
-def Unram (ρ : Representation R K M) (H : Subgroup G) (S : Set P) : Prop :=
-  ∀ w ∉ S, TrivialOn ρ (H ⊓ inertia w)
 
 structure IsSemi (ρ : Representation R K M) (H : Subgroup G) (S T : Set P) (a : P → Fn G M k) : Prop where
   fam : IsFam ρ H a

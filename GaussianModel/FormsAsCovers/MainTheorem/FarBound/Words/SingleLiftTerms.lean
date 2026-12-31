@@ -26,10 +26,6 @@ theorem Level.near {X Z X' Z' : Ops G V} {e l l'} (s : Level O X Z e) (t : Level
     keep_eq (polys_mono (sub.trans Set.inter_subset_right) (keep_mem _))] at a ⊢
   linarith [top.2]
 
-theorem Rule.Hall.len_le {P : Ops Λ V} {X : Ops A V} {j} (h : R.Hall η c P X j) : R.len X ≤ c * P.space.len + η :=
-  (R.len_le_of_onto (X := (Ops.Stable.bot (X := X)).quot) (f := Submodule.liftQ ⊥ .id bot_le) (fun _ _ => (Submodule.mkQ_surjective _).forall.2 fun _ => rfl)
-    fun x => ⟨Submodule.mkQ _ x, rfl⟩).trans (by simpa using h .bot .bot bot_le)
-
 namespace Cube
 
 variable {X : Cube Λ N V L}

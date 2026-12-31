@@ -4,11 +4,12 @@ import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroDatum.Automorphi
 import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldDegree.FrobeniusExtension
 import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.Restriction
 import AnabelianGeometry.Foundations.FundamentalGroups.ProLQuotient.AdmissibleSubgroups
-import AnabelianGeometry.Foundations.Statements.Tripod.SmallImage
-import AnabelianGeometry.Foundations.LFunctions.CharacterSums.RootsModuloLevel
+import AnabelianGeometry.Foundations.Statements.KummerTheory.LocalCharacters
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.LocalizedPolynomialRing
+import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
 import AnabelianGeometry.Foundations.FieldTheory.FiniteFields.CloseRoot
-import AnabelianGeometry.Foundations.Statements.Correspondences.SingleClosure
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Statement
 
 noncomputable section
 

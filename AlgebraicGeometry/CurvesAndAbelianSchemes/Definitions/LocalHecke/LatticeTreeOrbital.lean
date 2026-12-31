@@ -13,22 +13,6 @@ open scoped Matrix
 
 namespace LT.LatticeTree
 
-section Helpers
-
-variable {α : Type*} [CommRing α]
-
-theorem mulVec_single_one (M : Matrix (Fin 2) (Fin 2) α) (j : Fin 2) :
-    M *ᵥ (Pi.single j 1) = fun i => M i j := by
-  funext i
-  simp [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, Finset.sum_ite_eq']
-
-theorem diagonal_mulVec (d v : Fin 2 → α) :
-    Matrix.diagonal d *ᵥ v = fun i => d i * v i := by
-  funext i
-  simp [Matrix.mulVec, dotProduct, Matrix.diagonal_apply, ite_mul, Finset.sum_ite_eq]
-
-end Helpers
-
 variable (R : Type*) [CommRing R]
 variable (K : Type*) [Field K] [Algebra R K]
 
@@ -44,46 +28,6 @@ theorem mem_stdLattice {v : Fin 2 → K} :
     v ∈ stdLattice R K ↔ ∀ i, IsLocalization.IsInteger R (v i) := Iff.rfl
 
 attribute [local simp] mem_stdLattice
-theorem single_one_mem_stdLattice (j : Fin 2) :
-    (Pi.single j 1 : Fin 2 → K) ∈ stdLattice R K := by
-  intro i
-  rcases eq_or_ne i j with rfl | h
-  · rw [Pi.single_eq_same]
-    exact IsLocalization.isInteger_one
-  · rw [Pi.single_eq_of_ne h]
-    exact IsLocalization.isInteger_zero
-
-theorem stdLattice_eq_span :
-    stdLattice R K = Submodule.span R (Set.range fun j => (Pi.single j 1 : Fin 2 → K)) := by
-  apply le_antisymm
-  · intro v hv
-    choose w hw using hv
-    have hv' : v = w 0 • (Pi.single 0 1 : Fin 2 → K) + w 1 • (Pi.single 1 1 : Fin 2 → K) := by
-      funext i
-      have h0 : algebraMap R K (w 0) = v 0 := hw 0
-      have h1 : algebraMap R K (w 1) = v 1 := hw 1
-      fin_cases i <;>
-        simp [Algebra.smul_def, ← h0, ← h1]
-    rw [hv']
-    exact add_mem
-      (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩))
-      (Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩))
-  · rw [Submodule.span_le]
-    rintro _ ⟨j, rfl⟩
-    exact single_one_mem_stdLattice R K j
-
-theorem stdLattice_fg : (stdLattice R K).FG := by
-  rw [Submodule.fg_def]
-  exact ⟨Set.range fun j => (Pi.single j 1 : Fin 2 → K), Set.finite_range _,
-    (stdLattice_eq_span R K).symm⟩
-
-theorem stdLattice_span_top :
-    Submodule.span K ((stdLattice R K : Set (Fin 2 → K))) = ⊤ := by
-  rw [eq_top_iff, ← (Pi.basisFun K (Fin 2)).span_eq, Submodule.span_le]
-  rintro _ ⟨j, rfl⟩
-  exact Submodule.subset_span (by
-    simpa only [Pi.basisFun_apply, SetLike.mem_coe] using single_one_mem_stdLattice R K j)
-
 variable {R K}
 
 def mulVecLinR (g : Matrix.GeneralLinearGroup (Fin 2) K) :
@@ -100,11 +44,6 @@ def mulVecLinR (g : Matrix.GeneralLinearGroup (Fin 2) K) :
 def latticeMap (g : Matrix.GeneralLinearGroup (Fin 2) K) (L : Submodule R (Fin 2 → K)) :
     Submodule R (Fin 2 → K) :=
   L.map (mulVecLinR g)
-
-theorem mem_latticeMap {g : Matrix.GeneralLinearGroup (Fin 2) K}
-    {L : Submodule R (Fin 2 → K)} {v : Fin 2 → K} :
-    v ∈ latticeMap g L ↔ ∃ w ∈ L, (g : Matrix (Fin 2) (Fin 2) K) *ᵥ w = v :=
-  Submodule.mem_map
 
 theorem mulVec_mem_latticeMap {g : Matrix.GeneralLinearGroup (Fin 2) K}
     {L : Submodule R (Fin 2 → K)} {w : Fin 2 → K} (hw : w ∈ L) :
@@ -140,11 +79,6 @@ theorem latticeMap_inv_latticeMap (g : Matrix.GeneralLinearGroup (Fin 2) K)
     latticeMap g⁻¹ (latticeMap g L) = L := by
   rw [← latticeMap_mul, inv_mul_cancel, latticeMap_one]
 
-theorem latticeMap_latticeMap_inv (g : Matrix.GeneralLinearGroup (Fin 2) K)
-    (L : Submodule R (Fin 2 → K)) :
-    latticeMap g (latticeMap g⁻¹ L) = L := by
-  rw [← latticeMap_mul, mul_inv_cancel, latticeMap_one]
-
 theorem latticeMap_injective (g : Matrix.GeneralLinearGroup (Fin 2) K) :
     Function.Injective (latticeMap (R := R) g) :=
   Function.LeftInverse.injective (latticeMap_inv_latticeMap g)
@@ -169,9 +103,6 @@ theorem latticeMap_lt_latticeMap_iff (g : Matrix.GeneralLinearGroup (Fin 2) K)
 
 def IsFullLattice (L : Submodule R (Fin 2 → K)) : Prop :=
   L.FG ∧ Submodule.span K (L : Set (Fin 2 → K)) = ⊤
-
-theorem isFullLattice_stdLattice : IsFullLattice (stdLattice R K) :=
-  ⟨stdLattice_fg R K, stdLattice_span_top R K⟩
 
 theorem IsFullLattice.map {L : Submodule R (Fin 2 → K)} (hL : IsFullLattice L)
     (g : Matrix.GeneralLinearGroup (Fin 2) K) : IsFullLattice (latticeMap g L) := by
@@ -200,27 +131,6 @@ theorem IsFullLattice.map {L : Submodule R (Fin 2 → K)} (hL : IsFullLattice L)
     simp only [Matrix.mulVec_smul]
     exact Submodule.smul_mem _ c hx
 
-theorem isInteger_apply_of_mem_range {g : Matrix.GeneralLinearGroup (Fin 2) K}
-    (hg : g ∈ (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range)
-    (i j : Fin 2) : IsLocalization.IsInteger R ((g : Matrix (Fin 2) (Fin 2) K) i j) := by
-  obtain ⟨h, rfl⟩ := hg
-  exact ⟨h i j, (Matrix.GeneralLinearGroup.map_apply (algebraMap R K) i j h).symm⟩
-
-theorem latticeMap_le_stdLattice_of_isInteger {g : Matrix.GeneralLinearGroup (Fin 2) K}
-    (hg : ∀ i j, IsLocalization.IsInteger R ((g : Matrix (Fin 2) (Fin 2) K) i j)) :
-    latticeMap g (stdLattice R K) ≤ stdLattice R K := by
-  rintro _ ⟨w, hw, rfl⟩
-  intro i
-  show IsLocalization.IsInteger R (((g : Matrix (Fin 2) (Fin 2) K) *ᵥ w) i)
-  have hcoord : ((g : Matrix (Fin 2) (Fin 2) K) *ᵥ w) i =
-      (g : Matrix (Fin 2) (Fin 2) K) i 0 * w 0 +
-        (g : Matrix (Fin 2) (Fin 2) K) i 1 * w 1 := by
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
-  rw [hcoord]
-  exact IsLocalization.isInteger_add
-    (IsLocalization.isInteger_mul (hg i 0) (hw 0))
-    (IsLocalization.isInteger_mul (hg i 1) (hw 1))
-
 def scalarGL (c : Kˣ) : Matrix.GeneralLinearGroup (Fin 2) K :=
   ⟨(c : K) • 1, ((c⁻¹ : Kˣ) : K) • 1, by
       rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, Matrix.one_mul, Units.mul_inv,
@@ -231,11 +141,6 @@ def scalarGL (c : Kˣ) : Matrix.GeneralLinearGroup (Fin 2) K :=
 @[simp] theorem scalarGL_coe (c : Kˣ) :
     ((scalarGL c : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
       (c : K) • 1 := rfl
-
-theorem scalarGL_mulVec (c : Kˣ) (v : Fin 2 → K) :
-    ((scalarGL c : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) *ᵥ v =
-      (c : K) • v := by
-  rw [scalarGL_coe, Matrix.smul_mulVec, Matrix.one_mulVec]
 
 theorem scalarGL_mul (c c' : Kˣ) :
     (scalarGL (c * c') : Matrix.GeneralLinearGroup (Fin 2) K) = scalarGL c * scalarGL c' := by
@@ -253,15 +158,6 @@ theorem scalarGL_mul_comm (c : Kˣ) (g : Matrix.GeneralLinearGroup (Fin 2) K) :
   rw [Units.val_mul, Units.val_mul, scalarGL_coe, Matrix.smul_mul, Matrix.mul_smul,
     Matrix.one_mul, Matrix.mul_one]
 
-theorem mem_latticeMap_scalarGL {c : Kˣ} {L : Submodule R (Fin 2 → K)} {v : Fin 2 → K} :
-    v ∈ latticeMap (scalarGL c) L ↔ ∃ w ∈ L, (c : K) • w = v := by
-  rw [mem_latticeMap]
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    exact ⟨w, hw, (scalarGL_mulVec c w).symm⟩
-  · rintro ⟨w, hw, rfl⟩
-    exact ⟨w, hw, scalarGL_mulVec c w⟩
-
 def diagSnd (x : Kˣ) : Matrix.GeneralLinearGroup (Fin 2) K :=
   ⟨Matrix.diagonal ![1, (x : K)], Matrix.diagonal ![1, ((x⁻¹ : Kˣ) : K)], by
     rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
@@ -276,40 +172,6 @@ def diagSnd (x : Kˣ) : Matrix.GeneralLinearGroup (Fin 2) K :=
 @[simp] theorem diagSnd_coe (x : Kˣ) :
     ((diagSnd x : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
       Matrix.diagonal ![1, (x : K)] := rfl
-
-theorem diagSnd_mulVec (x : Kˣ) (v : Fin 2 → K) :
-    ((diagSnd x : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) *ᵥ v =
-      ![v 0, (x : K) * v 1] := by
-  rw [diagSnd_coe, diagonal_mulVec]
-  funext i
-  fin_cases i <;> simp
-
-theorem mem_latticeMap_diagSnd_stdLattice {x : Kˣ} {v : Fin 2 → K} :
-    v ∈ latticeMap (diagSnd x) (stdLattice R K) ↔
-      IsLocalization.IsInteger R (v 0) ∧
-        ∃ w : K, IsLocalization.IsInteger R w ∧ (x : K) * w = v 1 := by
-  rw [mem_latticeMap]
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    rw [diagSnd_mulVec]
-    exact ⟨by simpa using hw 0, w 1, hw 1, by simp⟩
-  · rintro ⟨h0, w1, hw1, hw1'⟩
-    refine ⟨![v 0, w1], ?_, ?_⟩
-    · intro i
-      fin_cases i
-      · simpa using h0
-      · simpa using hw1
-    · rw [diagSnd_mulVec]
-      funext i
-      fin_cases i <;> simp [hw1']
-
-theorem single_zero_one_mem_latticeMap_diagSnd (x : Kˣ) :
-    (Pi.single 0 1 : Fin 2 → K) ∈ latticeMap (diagSnd x) (stdLattice R K) := by
-  rw [mem_latticeMap_diagSnd_stdLattice]
-  refine ⟨by rw [Pi.single_eq_same]; exact IsLocalization.isInteger_one,
-    0, IsLocalization.isInteger_zero, ?_⟩
-  rw [mul_zero, Pi.single_eq_of_ne]
-  decide
 
 def Homothetic (L L' : Submodule R (Fin 2 → K)) : Prop :=
   ∃ c : Kˣ, latticeMap (scalarGL c) L = L'
@@ -348,10 +210,6 @@ variable (R K) in
 def Vertex.mk (L : Submodule R (Fin 2 → K)) (hL : IsFullLattice L) : Vertex R K :=
   Quotient.mk (homothetySetoid R K) ⟨L, hL⟩
 
-variable (R K) in
-
-def stdVertex : Vertex R K := Vertex.mk R K (stdLattice R K) isFullLattice_stdLattice
-
 theorem Vertex.mk_eq_mk_iff {L L' : Submodule R (Fin 2 → K)} {hL : IsFullLattice L}
     {hL' : IsFullLattice L'} :
     Vertex.mk R K L hL = Vertex.mk R K L' hL' ↔ Homothetic L L' :=
@@ -379,123 +237,7 @@ theorem Vertex.act_mul (g h : Matrix.GeneralLinearGroup (Fin 2) K) (v : Vertex R
   induction v using Quotient.inductionOn with
   | h L => exact congrArg _ (Subtype.ext (latticeMap_mul g h L.1))
 
-theorem eq_stdLattice_of_homothetic_of_le {L : Submodule R (Fin 2 → K)}
-    (hhom : Homothetic (stdLattice R K) L) (hle : L ≤ stdLattice R K)
-    {v : Fin 2 → K} (hv : v ∈ L) (hv0 : v 0 = 1) : L = stdLattice R K := by
-  obtain ⟨c, rfl⟩ := hhom
-
-  have hc : IsLocalization.IsInteger R ((c : K)) := by
-    have h1 : (c : K) • (Pi.single 0 1 : Fin 2 → K) ∈
-        latticeMap (scalarGL c) (stdLattice R K) :=
-      mem_latticeMap_scalarGL.mpr ⟨Pi.single 0 1, single_one_mem_stdLattice R K 0, rfl⟩
-    have h2 := hle h1 0
-    rwa [Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, mul_one] at h2
-
-  obtain ⟨w, hw, hwv⟩ := mem_latticeMap_scalarGL.mp hv
-  have hcw : (c : K) * w 0 = 1 := by
-    have h3 := congrFun hwv 0
-    rw [Pi.smul_apply, smul_eq_mul] at h3
-    rw [h3, hv0]
-  have hcinv : IsLocalization.IsInteger R (((c⁻¹ : Kˣ) : K)) := by
-    have h4 : ((c⁻¹ : Kˣ) : K) = w 0 := by
-      calc ((c⁻¹ : Kˣ) : K) = ((c⁻¹ : Kˣ) : K) * ((c : K) * w 0) := by rw [hcw, mul_one]
-        _ = (((c⁻¹ : Kˣ) : K) * (c : K)) * w 0 := by rw [mul_assoc]
-        _ = w 0 := by rw [Units.inv_mul, one_mul]
-    rw [h4]
-    exact hw 0
-
-  apply le_antisymm hle
-  intro u hu
-  rw [mem_latticeMap_scalarGL]
-  refine ⟨((c⁻¹ : Kˣ) : K) • u, fun i => ?_, ?_⟩
-  · rw [Pi.smul_apply, smul_eq_mul]
-    exact IsLocalization.isInteger_mul hcinv (hu i)
-  · rw [smul_smul, Units.mul_inv, one_smul]
-
 variable [IsFractionRing R K]
-
-theorem latticeMap_stdLattice_eq_iff_mem_range (g : Matrix.GeneralLinearGroup (Fin 2) K) :
-    latticeMap g (stdLattice R K) = stdLattice R K ↔
-      g ∈ (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range := by
-  have hinj : Function.Injective (algebraMap R K) := IsFractionRing.injective R K
-  have hinjM : Function.Injective
-      ((algebraMap R K).mapMatrix : Matrix (Fin 2) (Fin 2) R →+* Matrix (Fin 2) (Fin 2) K) :=
-    fun M N h => by
-      ext i j
-      apply hinj
-      have := congrArg (fun X => X i j) h
-      simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using this
-  constructor
-  · intro hfix
-
-    have hcol : ∀ i j, IsLocalization.IsInteger R ((g : Matrix (Fin 2) (Fin 2) K) i j) := by
-      intro i j
-      have hj : (g : Matrix (Fin 2) (Fin 2) K) *ᵥ (Pi.single j 1) ∈ stdLattice R K :=
-        hfix ▸ mulVec_mem_latticeMap (single_one_mem_stdLattice R K j)
-      have := hj i
-      rwa [mulVec_single_one] at this
-
-    have hfix' : latticeMap g⁻¹ (stdLattice R K) = stdLattice R K := by
-      conv_lhs => rw [← hfix, latticeMap_inv_latticeMap]
-    have hcol' : ∀ i j,
-        IsLocalization.IsInteger R (((g⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) :
-          Matrix (Fin 2) (Fin 2) K) i j) := by
-      intro i j
-      have hj : ((g⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) *ᵥ
-          (Pi.single j 1) ∈ stdLattice R K :=
-        hfix' ▸ mulVec_mem_latticeMap (single_one_mem_stdLattice R K j)
-      have := hj i
-      rwa [mulVec_single_one] at this
-
-    choose a ha using fun p : Fin 2 × Fin 2 => hcol p.1 p.2
-    choose b hb using fun p : Fin 2 × Fin 2 => hcol' p.1 p.2
-    set A : Matrix (Fin 2) (Fin 2) R := Matrix.of fun i j => a (i, j) with hA
-    set B : Matrix (Fin 2) (Fin 2) R := Matrix.of fun i j => b (i, j) with hB
-    have hmapA : (algebraMap R K).mapMatrix A = (g : Matrix (Fin 2) (Fin 2) K) := by
-      ext i j
-      exact ha (i, j)
-    have hmapB : (algebraMap R K).mapMatrix B =
-        ((g⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) := by
-      ext i j
-      exact hb (i, j)
-    have hAB : A * B = 1 := by
-      apply hinjM
-      rw [map_mul, map_one, hmapA, hmapB, ← Units.val_mul, mul_inv_cancel, Units.val_one]
-    have hBA : B * A = 1 := by
-      apply hinjM
-      rw [map_mul, map_one, hmapA, hmapB, ← Units.val_mul, inv_mul_cancel, Units.val_one]
-    refine ⟨⟨A, B, hAB, hBA⟩, ?_⟩
-    ext i j
-    exact ha (i, j)
-  · intro hg
-    apply le_antisymm (latticeMap_le_stdLattice_of_isInteger
-      (isInteger_apply_of_mem_range hg))
-
-    have hg' : g⁻¹ ∈ (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range :=
-      Subgroup.inv_mem _ hg
-    have h1 : latticeMap g⁻¹ (stdLattice R K) ≤ stdLattice R K :=
-      latticeMap_le_stdLattice_of_isInteger (isInteger_apply_of_mem_range hg')
-    intro v hv
-    have hv' : v ∈ latticeMap g (latticeMap g⁻¹ (stdLattice R K)) := by
-      rw [latticeMap_latticeMap_inv]
-      exact hv
-    obtain ⟨w, hw, rfl⟩ := mem_latticeMap.mp hv'
-    exact mulVec_mem_latticeMap (h1 hw)
-
-theorem Vertex.act_stdVertex_eq_iff (g : Matrix.GeneralLinearGroup (Fin 2) K) :
-    Vertex.act g (stdVertex R K) = stdVertex R K ↔
-      ∃ c : Kˣ, scalarGL c * g ∈
-        (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range := by
-  rw [stdVertex, Vertex.act_mk, Vertex.mk_eq_mk_iff]
-  constructor
-  · rintro ⟨c, hc⟩
-    exact ⟨c, (latticeMap_stdLattice_eq_iff_mem_range _).mp (by
-      rw [latticeMap_mul]
-      exact hc)⟩
-  · rintro ⟨c, hc⟩
-    exact ⟨c, by
-      rw [← latticeMap_mul]
-      exact (latticeMap_stdLattice_eq_iff_mem_range _).mpr hc⟩
 
 def unitOfNeZero {ϖ : R} (hϖ : ϖ ≠ 0) : Kˣ :=
   Units.mk0 (algebraMap R K ϖ)
@@ -504,81 +246,9 @@ def unitOfNeZero {ϖ : R} (hϖ : ϖ ≠ 0) : Kˣ :=
 @[simp] theorem unitOfNeZero_coe {ϖ : R} (hϖ : ϖ ≠ 0) :
     ((unitOfNeZero (K := K) hϖ : Kˣ) : K) = algebraMap R K ϖ := rfl
 
-theorem isUnit_of_algebraMap_mul_eq_one {ϖ : R} {w : K}
-    (hw : IsLocalization.IsInteger R w) (h : algebraMap R K ϖ * w = 1) : IsUnit ϖ := by
-  obtain ⟨r, rfl⟩ := hw
-  rw [← map_mul] at h
-  have h1 : ϖ * r = 1 := IsFractionRing.injective R K (by rw [h, map_one])
-  exact ⟨⟨ϖ, r, h1, (mul_comm r ϖ).trans h1⟩, rfl⟩
-
-theorem single_one_one_notMem_latticeMap_diagSnd {ϖ : R} (hϖ : Irreducible ϖ) :
-    (Pi.single 1 1 : Fin 2 → K) ∉
-      latticeMap (diagSnd (unitOfNeZero (K := K) hϖ.ne_zero)) (stdLattice R K) := by
-  rw [mem_latticeMap_diagSnd_stdLattice]
-  rintro ⟨-, w, hw, hweq⟩
-  rw [unitOfNeZero_coe, Pi.single_eq_same] at hweq
-  exact hϖ.not_isUnit (isUnit_of_algebraMap_mul_eq_one hw hweq)
-
-theorem latticeMap_diagSnd_ne_stdLattice {ϖ : R} (hϖ : Irreducible ϖ) :
-    latticeMap (diagSnd (unitOfNeZero (K := K) hϖ.ne_zero)) (stdLattice R K) ≠
-      stdLattice R K := fun h =>
-  single_one_one_notMem_latticeMap_diagSnd hϖ (h ▸ single_one_mem_stdLattice R K 1)
-
-theorem latticeMap_diagSnd_le_stdLattice {ϖ : R} (hϖ : ϖ ≠ 0) :
-    latticeMap (diagSnd (unitOfNeZero (K := K) hϖ)) (stdLattice R K) ≤ stdLattice R K := by
-  intro v hv
-  rw [mem_latticeMap_diagSnd_stdLattice] at hv
-  obtain ⟨h0, w, hw, hw'⟩ := hv
-  intro i
-  fin_cases i
-  · exact h0
-  · show IsLocalization.IsInteger R (v 1)
-    rw [← hw', unitOfNeZero_coe]
-    exact IsLocalization.isInteger_mul ⟨ϖ, rfl⟩ hw
-
-theorem not_homothetic_stdLattice_diagSnd {ϖ : R} (hϖ : Irreducible ϖ) :
-    ¬ Homothetic (stdLattice R K)
-      (latticeMap (diagSnd (unitOfNeZero (K := K) hϖ.ne_zero)) (stdLattice R K)) := by
-  intro hhom
-  exact latticeMap_diagSnd_ne_stdLattice hϖ
-    (eq_stdLattice_of_homothetic_of_le hhom (latticeMap_diagSnd_le_stdLattice hϖ.ne_zero)
-      (single_zero_one_mem_latticeMap_diagSnd _) (Pi.single_eq_same 0 1))
-
-theorem stdVertex_ne_act_diagSnd {ϖ : R} (hϖ : Irreducible ϖ) :
-    Vertex.act (diagSnd (unitOfNeZero (K := K) hϖ.ne_zero)) (stdVertex R K) ≠
-      stdVertex R K := by
-  rw [stdVertex, Vertex.act_mk, Ne, Vertex.mk_eq_mk_iff]
-  exact fun h => not_homothetic_stdLattice_diagSnd hϖ h.symm
-
 def AdjacentLattice (L L' : Submodule R (Fin 2 → K)) : Prop :=
   ∃ (ϖ : R) (hϖ : Irreducible ϖ),
     latticeMap (scalarGL (unitOfNeZero (K := K) hϖ.ne_zero)) L < L' ∧ L' < L
-
-theorem mem_latticeMap_scalarGL_stdLattice {ϖ : R} (hϖ : ϖ ≠ 0) {v : Fin 2 → K} :
-    v ∈ latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K) ↔
-      ∀ i, ∃ w : K, IsLocalization.IsInteger R w ∧ algebraMap R K ϖ * w = v i := by
-  rw [mem_latticeMap_scalarGL]
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    intro i
-    exact ⟨w i, hw i, by rw [Pi.smul_apply, smul_eq_mul, unitOfNeZero_coe]⟩
-  · intro h
-    choose w hw hw' using h
-    refine ⟨w, hw, ?_⟩
-    funext i
-    rw [Pi.smul_apply, smul_eq_mul, unitOfNeZero_coe]
-    exact hw' i
-
-example : IsDiscreteValuationRing ℤ_[2] := inferInstance
-example : IsFractionRing ℤ_[2] ℚ_[2] := inferInstance
-example : Irreducible (2 : ℤ_[2]) := PadicInt.irreducible_p
-
-example :
-    Vertex.act (R := ℤ_[2]) (K := ℚ_[2])
-        (diagSnd (unitOfNeZero (K := ℚ_[2]) (PadicInt.irreducible_p (p := 2)).ne_zero))
-        (stdVertex ℤ_[2] ℚ_[2]) ≠
-      stdVertex ℤ_[2] ℚ_[2] :=
-  stdVertex_ne_act_diagSnd PadicInt.irreducible_p
 
 end LT.LatticeTree
 
@@ -593,49 +263,6 @@ section NeighbourFamily
 
 variable {R : Type*} [CommRing R] {K : Type*} [Field K] [Algebra R K]
 
-theorem isInteger_neg {a : K} (ha : IsLocalization.IsInteger R a) :
-    IsLocalization.IsInteger R (-a) := by
-  obtain ⟨a', rfl⟩ := ha
-  exact ⟨-a', map_neg _ _⟩
-
-theorem isInteger_sub {a b : K} (ha : IsLocalization.IsInteger R a)
-    (hb : IsLocalization.IsInteger R b) : IsLocalization.IsInteger R (a - b) := by
-  rw [sub_eq_add_neg]
-  exact IsLocalization.isInteger_add ha (isInteger_neg hb)
-
-variable (R K) in
-
-def interLattice (ϖ c d : R) : Submodule R (Fin 2 → K) where
-  carrier := {v | (∀ i, IsLocalization.IsInteger R (v i)) ∧
-    ∃ w : K, IsLocalization.IsInteger R w ∧
-      algebraMap R K d * v 0 - algebraMap R K c * v 1 = algebraMap R K ϖ * w}
-  add_mem' := by
-    rintro v u ⟨hv, wv, hwv, hv'⟩ ⟨hu, wu, hwu, hu'⟩
-    refine ⟨fun i => IsLocalization.isInteger_add (hv i) (hu i),
-      wv + wu, IsLocalization.isInteger_add hwv hwu, ?_⟩
-    simp only [Pi.add_apply]
-    linear_combination hv' + hu'
-  zero_mem' := by
-    refine ⟨fun _ => IsLocalization.isInteger_zero, 0, IsLocalization.isInteger_zero, ?_⟩
-    simp
-  smul_mem' := by
-    rintro r v ⟨hv, w, hw, hv'⟩
-    refine ⟨fun i => by rw [Pi.smul_apply]; exact IsLocalization.isInteger_smul (hv i),
-      r • w, IsLocalization.isInteger_smul hw, ?_⟩
-    simp only [Pi.smul_apply, Algebra.smul_def]
-    linear_combination algebraMap R K r * hv'
-
-theorem mem_interLattice {ϖ c d : R} {v : Fin 2 → K} :
-    v ∈ interLattice R K ϖ c d ↔
-      (∀ i, IsLocalization.IsInteger R (v i)) ∧
-        ∃ w : K, IsLocalization.IsInteger R w ∧
-          algebraMap R K d * v 0 - algebraMap R K c * v 1 = algebraMap R K ϖ * w :=
-  Iff.rfl
-
-theorem interLattice_le_stdLattice (ϖ c d : R) :
-    interLattice R K ϖ c d ≤ stdLattice R K :=
-  fun _ hv => hv.1
-
 variable (R K) in
 
 def vecPair (c d : R) : Fin 2 → K := ![algebraMap R K c, algebraMap R K d]
@@ -644,161 +271,9 @@ def vecPair (c d : R) : Fin 2 → K := ![algebraMap R K c, algebraMap R K d]
 
 @[simp] theorem vecPair_one (c d : R) : vecPair R K c d 1 = algebraMap R K d := rfl
 
-theorem vecPair_mem_stdLattice (c d : R) : vecPair R K c d ∈ stdLattice R K := by
-  intro i
-  fin_cases i
-  · exact ⟨c, rfl⟩
-  · exact ⟨d, rfl⟩
-
-theorem vecPair_mem_interLattice (ϖ c d : R) :
-    vecPair R K c d ∈ interLattice R K ϖ c d := by
-  refine ⟨vecPair_mem_stdLattice c d, 0, IsLocalization.isInteger_zero, ?_⟩
-  simp [mul_comm]
-
 variable [IsFractionRing R K]
 
-theorem exists_isInteger_eq_algebraMap_mul_iff_dvd {ϖ x : R} :
-    (∃ w : K, IsLocalization.IsInteger R w ∧ algebraMap R K x = algebraMap R K ϖ * w) ↔
-      ϖ ∣ x := by
-  constructor
-  · rintro ⟨w, ⟨w', rfl⟩, hw⟩
-    rw [← map_mul] at hw
-    exact ⟨w', IsFractionRing.injective R K hw⟩
-  · rintro ⟨y, rfl⟩
-    exact ⟨algebraMap R K y, ⟨y, rfl⟩, by rw [map_mul]⟩
-
-theorem vecPair_mem_interLattice_iff_dvd {ϖ c d x y : R} :
-    vecPair R K x y ∈ interLattice R K ϖ c d ↔ ϖ ∣ d * x - c * y := by
-  rw [mem_interLattice]
-  constructor
-  · rintro ⟨-, w, hw, hweq⟩
-    refine exists_isInteger_eq_algebraMap_mul_iff_dvd.mp ⟨w, hw, ?_⟩
-    rw [map_sub, map_mul, map_mul, ← vecPair_zero (K := K) x y, ← vecPair_one (K := K) x y]
-    exact hweq
-  · intro hdvd
-    obtain ⟨w, hw, hweq⟩ := exists_isInteger_eq_algebraMap_mul_iff_dvd (K := K).mpr hdvd
-    refine ⟨vecPair_mem_stdLattice x y, w, hw, ?_⟩
-    rw [vecPair_zero, vecPair_one, ← hweq, map_sub, map_mul, map_mul]
-
-theorem dvd_of_interLattice_eq {ϖ c d c' d' : R}
-    (h : interLattice R K ϖ c d = interLattice R K ϖ c' d') :
-    ϖ ∣ d' * c - c' * d := by
-  have hmem := vecPair_mem_interLattice (R := R) (K := K) ϖ c d
-  rw [h, vecPair_mem_interLattice_iff_dvd] at hmem
-  exact hmem
-
-omit [IsFractionRing R K] in
-
-theorem interLattice_one_eq_of_dvd_sub {ϖ a a' : R} (h : ϖ ∣ a - a') :
-    interLattice R K ϖ 1 a = interLattice R K ϖ 1 a' := by
-  have key : ∀ {b b' : R}, ϖ ∣ b - b' →
-      interLattice R K ϖ 1 b ≤ interLattice R K ϖ 1 b' := by
-    rintro b b' ⟨y, hy⟩ v ⟨hv, w, hw, hweq⟩
-    obtain ⟨r, hr⟩ := hv 0
-    refine ⟨hv, w - algebraMap R K (y * r), isInteger_sub hw ⟨y * r, rfl⟩, ?_⟩
-    have hb : algebraMap R K b' =
-        algebraMap R K b - algebraMap R K ϖ * algebraMap R K y := by
-      rw [← map_mul, ← map_sub]
-      exact congrArg _ (by linear_combination -hy)
-    rw [hb]
-    simp only [map_mul, map_one, one_mul] at hweq ⊢
-    linear_combination hweq + algebraMap R K ϖ * algebraMap R K y * hr
-  exact le_antisymm (key h) (key (dvd_sub_comm.mp h))
-
-theorem latticeMap_scalarGL_le_interLattice {ϖ : R} (hϖ : ϖ ≠ 0) (c d : R) :
-    latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K) ≤
-      interLattice R K ϖ c d := by
-  intro v hv
-  rw [mem_latticeMap_scalarGL_stdLattice hϖ] at hv
-  choose w hw hw' using hv
-  refine ⟨fun i => by rw [← hw' i]; exact IsLocalization.isInteger_mul ⟨ϖ, rfl⟩ (hw i),
-    algebraMap R K d * w 0 - algebraMap R K c * w 1,
-    isInteger_sub (IsLocalization.isInteger_mul ⟨d, rfl⟩ (hw 0))
-      (IsLocalization.isInteger_mul ⟨c, rfl⟩ (hw 1)),
-    by rw [← hw' 0, ← hw' 1]; ring⟩
-
-theorem dvd_of_vecPair_mem_latticeMap_scalarGL {ϖ : R} (hϖ : ϖ ≠ 0) {x y : R}
-    (h : vecPair R K x y ∈
-      latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K)) :
-    ϖ ∣ x ∧ ϖ ∣ y := by
-  rw [mem_latticeMap_scalarGL_stdLattice hϖ] at h
-  obtain ⟨w0, hw0, hw0'⟩ := h 0
-  obtain ⟨w1, hw1, hw1'⟩ := h 1
-  rw [vecPair_zero] at hw0'
-  rw [vecPair_one] at hw1'
-  exact ⟨exists_isInteger_eq_algebraMap_mul_iff_dvd.mp ⟨w0, hw0, hw0'.symm⟩,
-    exists_isInteger_eq_algebraMap_mul_iff_dvd.mp ⟨w1, hw1, hw1'.symm⟩⟩
-
-theorem latticeMap_scalarGL_lt_interLattice {ϖ : R} (hϖ : ϖ ≠ 0) {c d : R}
-    (hcd : ¬(ϖ ∣ c ∧ ϖ ∣ d)) :
-    latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K) <
-      interLattice R K ϖ c d := by
-  refine lt_of_le_of_ne (latticeMap_scalarGL_le_interLattice hϖ c d) (fun h => hcd ?_)
-  exact dvd_of_vecPair_mem_latticeMap_scalarGL hϖ
-    (h ▸ vecPair_mem_interLattice (R := R) (K := K) ϖ c d)
-
-theorem interLattice_lt_stdLattice {ϖ : R} {c d : R} (hcd : ¬(ϖ ∣ c ∧ ϖ ∣ d)) :
-    interLattice R K ϖ c d < stdLattice R K := by
-  rw [lt_iff_le_and_ne]
-  refine ⟨interLattice_le_stdLattice ϖ c d, fun h => ?_⟩
-  rcases not_and_or.mp hcd with hc | hd
-  ·
-    have he : vecPair R K 0 1 ∈ stdLattice R K := vecPair_mem_stdLattice 0 1
-    rw [← h, vecPair_mem_interLattice_iff_dvd] at he
-    rw [mul_zero, mul_one, zero_sub] at he
-    exact hc (dvd_neg.mp he)
-  ·
-    have he : vecPair R K 1 0 ∈ stdLattice R K := vecPair_mem_stdLattice 1 0
-    rw [← h, vecPair_mem_interLattice_iff_dvd] at he
-    rw [mul_zero, mul_one, sub_zero] at he
-    exact hd he
-
-variable (R K) in
-
-noncomputable def neighborOfOption (ϖ : R) (x : Option (R ⧸ Ideal.span {ϖ})) :
-    Submodule R (Fin 2 → K) :=
-  x.elim (interLattice R K ϖ 0 1) (fun y => interLattice R K ϖ 1 y.out)
-
-theorem neighborOfOption_mem_interval {ϖ : R} (hϖ : Irreducible ϖ)
-    (x : Option (R ⧸ Ideal.span {ϖ})) :
-    latticeMap (scalarGL (unitOfNeZero (K := K) hϖ.ne_zero)) (stdLattice R K) <
-        neighborOfOption R K ϖ x ∧
-      neighborOfOption R K ϖ x < stdLattice R K := by
-  have hcd : ∀ y : R, ¬(ϖ ∣ (1 : R) ∧ ϖ ∣ y) := fun y h =>
-    hϖ.not_isUnit (isUnit_of_dvd_one h.1)
-  have hcd' : ¬(ϖ ∣ (0 : R) ∧ ϖ ∣ (1 : R)) := fun h =>
-    hϖ.not_isUnit (isUnit_of_dvd_one h.2)
-  cases x with
-  | none => exact ⟨latticeMap_scalarGL_lt_interLattice hϖ.ne_zero hcd',
-      interLattice_lt_stdLattice hcd'⟩
-  | some y => exact ⟨latticeMap_scalarGL_lt_interLattice hϖ.ne_zero (hcd _),
-      interLattice_lt_stdLattice (hcd _)⟩
-
 end NeighbourFamily
-
-section PadicGates
-
-example : interLattice ℤ_[2] ℚ_[2] 2 1 0 ≠ interLattice ℤ_[2] ℚ_[2] 2 1 1 := by
-  intro h
-  have hd := dvd_of_interLattice_eq h
-  rw [mul_one, one_mul, sub_zero] at hd
-  exact (PadicInt.irreducible_p (p := 2)).not_isUnit (isUnit_of_dvd_one hd)
-
-example : interLattice ℤ_[2] ℚ_[2] 2 0 1 ≠ interLattice ℤ_[2] ℚ_[2] 2 1 0 := by
-  intro h
-  have hd := dvd_of_interLattice_eq h
-  rw [mul_zero, one_mul, zero_sub] at hd
-  exact (PadicInt.irreducible_p (p := 2)).not_isUnit
-    (isUnit_of_dvd_one (dvd_neg.mp hd))
-
-example : interLattice ℤ_[2] ℚ_[2] 2 1 0 = interLattice ℤ_[2] ℚ_[2] 2 1 2 :=
-  interLattice_one_eq_of_dvd_sub ⟨-1, by ring⟩
-
-example (x : Option (ℤ_[2] ⧸ Ideal.span {(2 : ℤ_[2])})) :
-    neighborOfOption ℤ_[2] ℚ_[2] 2 x < stdLattice ℤ_[2] ℚ_[2] :=
-  (neighborOfOption_mem_interval PadicInt.irreducible_p x).2
-
-end PadicGates
 
 end LT.LatticeTree
 
@@ -863,11 +338,6 @@ attribute [local simp] symm_toField
 theorem symm_toBase (σ : IntegralAut R K) : σ.symm.toBase = σ.toBase.symm := rfl
 
 attribute [local simp] symm_toBase
-theorem isInteger_map (σ : IntegralAut R K) {x : K}
-    (hx : IsLocalization.IsInteger R x) : IsLocalization.IsInteger R (σ.toField x) := by
-  obtain ⟨r, rfl⟩ := hx
-  exact ⟨σ.toBase r, (σ.commutes r).symm⟩
-
 def mapGL (σ : IntegralAut R K) :
     Matrix.GeneralLinearGroup (Fin 2) K →* Matrix.GeneralLinearGroup (Fin 2) K :=
   Matrix.GeneralLinearGroup.map (σ.toField : K →+* K)
@@ -967,15 +437,6 @@ theorem galVec_mem_latticeGal {σ : IntegralAut R K} {L : Submodule R (Fin 2 →
   ext v
   exact ⟨fun ⟨w, hw, h⟩ => h ▸ hw, fun hv => ⟨v, hv, rfl⟩⟩
 
-theorem latticeGal_comp (σ τ : IntegralAut R K) (L : Submodule R (Fin 2 → K)) :
-    latticeGal (σ.comp τ) L = latticeGal σ (latticeGal τ L) := by
-  ext v
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    exact ⟨galVec τ w, galVec_mem_latticeGal hw, rfl⟩
-  · rintro ⟨_, ⟨w, hw, rfl⟩, rfl⟩
-    exact ⟨w, hw, rfl⟩
-
 theorem latticeGal_symm_latticeGal (σ : IntegralAut R K)
     (L : Submodule R (Fin 2 → K)) : latticeGal σ.symm (latticeGal σ L) = L := by
   ext v
@@ -1008,16 +469,6 @@ theorem latticeGal_span (σ : IntegralAut R K) (s : Set (Fin 2 → K)) :
   · rw [Submodule.span_le]
     rintro _ ⟨x, hx, rfl⟩
     exact galVec_mem_latticeGal (Submodule.subset_span hx)
-
-theorem latticeGal_stdLattice (σ : IntegralAut R K) :
-    latticeGal σ (stdLattice R K) = stdLattice R K := by
-  apply le_antisymm
-  · rintro _ ⟨w, hw, rfl⟩
-    intro i
-    exact σ.isInteger_map (hw i)
-  · intro v hv
-    refine ⟨galVec σ.symm v, fun i => ?_, galVec_galVec_symm σ v⟩
-    exact σ.symm.isInteger_map (hv i)
 
 theorem latticeGal_latticeMap (σ : IntegralAut R K)
     (g : Matrix.GeneralLinearGroup (Fin 2) K) (L : Submodule R (Fin 2 → K)) :
@@ -1082,57 +533,6 @@ def Vertex.galAct (σ : IntegralAut R K) : Vertex R K → Vertex R K :=
     Vertex.galAct σ (Vertex.mk R K L hL) = Vertex.mk R K (latticeGal σ L) (hL.gal σ) :=
   rfl
 
-theorem Vertex.galAct_stdVertex (σ : IntegralAut R K) :
-    Vertex.galAct σ (stdVertex R K) = stdVertex R K := by
-  rw [stdVertex, Vertex.galAct_mk, Vertex.mk_eq_mk_iff, latticeGal_stdLattice]
-  exact Homothetic.refl _
-
-def twistedLatticeMap (δ : Matrix.GeneralLinearGroup (Fin 2) K) (σ : IntegralAut R K)
-    (L : Submodule R (Fin 2 → K)) : Submodule R (Fin 2 → K) :=
-  latticeMap δ (latticeGal σ L)
-
-theorem twistedLatticeMap_twistedLatticeMap (δ δ' : Matrix.GeneralLinearGroup (Fin 2) K)
-    (σ τ : IntegralAut R K) (L : Submodule R (Fin 2 → K)) :
-    twistedLatticeMap δ σ (twistedLatticeMap δ' τ L) =
-      twistedLatticeMap (δ * σ.mapGL δ') (σ.comp τ) L := by
-  unfold twistedLatticeMap
-  rw [latticeGal_latticeMap, ← latticeMap_mul, latticeGal_comp]
-
-def normTwo (δ : Matrix.GeneralLinearGroup (Fin 2) K) (σ : IntegralAut R K) :
-    Matrix.GeneralLinearGroup (Fin 2) K :=
-  δ * σ.mapGL δ
-
-theorem twistedLatticeMap_two_of_orderTwo (δ : Matrix.GeneralLinearGroup (Fin 2) K)
-    {σ : IntegralAut R K} (hσ : σ.comp σ = IntegralAut.refl R K)
-    (L : Submodule R (Fin 2 → K)) :
-    twistedLatticeMap δ σ (twistedLatticeMap δ σ L) = latticeMap (normTwo δ σ) L := by
-  rw [twistedLatticeMap_twistedLatticeMap, hσ]
-  unfold twistedLatticeMap normTwo
-  rw [latticeGal_refl]
-
-theorem complex_I_ne_neg_I : Complex.I ≠ -Complex.I := by
-  intro h
-  have h2 : Complex.I.im = (-Complex.I).im := congrArg Complex.im h
-  rw [Complex.neg_im, Complex.I_im] at h2
-  norm_num at h2
-
-def conjAut : IntegralAut ℂ ℂ where
-  toField := starRingAut
-  toBase := starRingAut
-  commutes r := by
-    simp [Algebra.algebraMap_self]
-
-theorem conjAut_comp_conjAut : conjAut.comp conjAut = IntegralAut.refl ℂ ℂ := by
-  unfold conjAut IntegralAut.comp IntegralAut.refl
-  congr 1 <;>
-  · ext x
-    exact star_star x
-
-example (δ : Matrix.GeneralLinearGroup (Fin 2) ℂ) (L : Submodule ℂ (Fin 2 → ℂ)) :
-    twistedLatticeMap δ conjAut (twistedLatticeMap δ conjAut L) =
-      latticeMap (normTwo δ conjAut) L :=
-  twistedLatticeMap_two_of_orderTwo δ conjAut_comp_conjAut L
-
 end LT.LatticeTree
 
 set_option autoImplicit false
@@ -1156,16 +556,6 @@ theorem mem_fixedVertexSet {g : Matrix.GeneralLinearGroup (Fin 2) K}
   Iff.rfl
 
 attribute [local simp] mem_fixedVertexSet
-variable (R) in
-
-noncomputable def unitOrbitalCount (g : Matrix.GeneralLinearGroup (Fin 2) K) : ℕ :=
-  Nat.card (fixedVertexSet (R := R) g)
-
-theorem isFixedVertex_mk_iff {g : Matrix.GeneralLinearGroup (Fin 2) K}
-    {L : Submodule R (Fin 2 → K)} {hL : IsFullLattice L} :
-    IsFixedVertex g (Vertex.mk R K L hL) ↔ Homothetic (latticeMap g L) L := by
-  rw [IsFixedVertex, Vertex.act_mk, Vertex.mk_eq_mk_iff]
-
 theorem isFixedVertex_scalarGL (c : Kˣ) (v : Vertex R K) :
     IsFixedVertex (scalarGL c) v := by
   induction v using Quotient.inductionOn with
@@ -1173,19 +563,6 @@ theorem isFixedVertex_scalarGL (c : Kˣ) (v : Vertex R K) :
     show Vertex.act (scalarGL c) (Vertex.mk R K L.1 L.2) = Vertex.mk R K L.1 L.2
     rw [Vertex.act_mk, Vertex.mk_eq_mk_iff]
     exact Homothetic.symm ⟨c, rfl⟩
-
-theorem not_subsingleton_fixedVertexSet_scalarGL [IsFractionRing R K] {ϖ : R}
-    (hϖ : Irreducible ϖ) (c : Kˣ) :
-    ¬ (fixedVertexSet (R := R) (scalarGL c)).Subsingleton := by
-  intro hsub
-  exact stdVertex_ne_act_diagSnd (K := K) hϖ
-    (hsub (isFixedVertex_scalarGL c _) (isFixedVertex_scalarGL c _)).symm
-
-theorem isFixedVertex_stdVertex_of_mem_range [IsFractionRing R K]
-    {g : Matrix.GeneralLinearGroup (Fin 2) K}
-    (hg : g ∈ (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range) :
-    IsFixedVertex g (stdVertex R K) :=
-  (Vertex.act_stdVertex_eq_iff g).mpr ⟨1, by rwa [scalarGL_one, one_mul]⟩
 
 section Engine
 
@@ -1202,403 +579,7 @@ def mulVecPair (M : Matrix (Fin 2) (Fin 2) R) (c d : R) : Fin 2 → R :=
     mulVecPair M c d 1 = M 1 0 * c + M 1 1 * d := by
   simp [mulVecPair, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
-theorem mulVecPair_mul (M N : Matrix (Fin 2) (Fin 2) R) (c d : R) (i : Fin 2) :
-    mulVecPair (M * N) c d i =
-      mulVecPair M (mulVecPair N c d 0) (mulVecPair N c d 1) i := by
-  have h0 : mulVecPair (M * N) c d 0 =
-      mulVecPair M (mulVecPair N c d 0) (mulVecPair N c d 1) 0 := by
-    simp only [mulVecPair_zero, mulVecPair_one, Matrix.mul_apply, Fin.sum_univ_two]
-    ring
-  have h1 : mulVecPair (M * N) c d 1 =
-      mulVecPair M (mulVecPair N c d 0) (mulVecPair N c d 1) 1 := by
-    simp only [mulVecPair_zero, mulVecPair_one, Matrix.mul_apply, Fin.sum_univ_two]
-    ring
-  fin_cases i
-  · exact h0
-  · exact h1
-
-omit [IsFractionRing R K] in
-
-theorem map_coe_apply (M : Matrix.GeneralLinearGroup (Fin 2) R) (i j : Fin 2) :
-    ((Matrix.GeneralLinearGroup.map (algebraMap R K) M :
-        Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i j =
-      algebraMap R K ((M : Matrix (Fin 2) (Fin 2) R) i j) :=
-  Matrix.GeneralLinearGroup.map_apply (algebraMap R K) i j M
-
-omit [IsFractionRing R K] in
-
-theorem latticeMap_map_interLattice_le (M : Matrix.GeneralLinearGroup (Fin 2) R)
-    (ϖ c d : R) :
-    latticeMap (Matrix.GeneralLinearGroup.map (algebraMap R K) M)
-        (interLattice R K ϖ c d) ≤
-      interLattice R K ϖ (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0)
-        (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1) := by
-  rintro _ ⟨w, hwmem, rfl⟩
-  obtain ⟨hwint, t, ht, hweq⟩ := hwmem
-
-  have hcoord : ∀ i : Fin 2,
-      (mulVecLinR (R := R) (Matrix.GeneralLinearGroup.map (algebraMap R K) M) w) i =
-        algebraMap R K ((M : Matrix (Fin 2) (Fin 2) R) i 0) * w 0 +
-          algebraMap R K ((M : Matrix (Fin 2) (Fin 2) R) i 1) * w 1 := by
-    intro i
-    rw [mulVecLinR_apply]
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
-    rw [map_coe_apply, map_coe_apply]
-  refine ⟨fun i => ?_, algebraMap R K ((M : Matrix (Fin 2) (Fin 2) R).det) * t,
-    IsLocalization.isInteger_mul ⟨_, rfl⟩ ht, ?_⟩
-  · rw [hcoord i]
-    exact IsLocalization.isInteger_add
-      (IsLocalization.isInteger_mul ⟨_, rfl⟩ (hwint 0))
-      (IsLocalization.isInteger_mul ⟨_, rfl⟩ (hwint 1))
-  · rw [hcoord 0, hcoord 1, mulVecPair_zero, mulVecPair_one,
-      Matrix.det_fin_two, map_add, map_add, map_mul, map_mul, map_mul, map_mul, map_sub,
-      map_mul, map_mul]
-
-    linear_combination
-      (algebraMap R K ((M : Matrix (Fin 2) (Fin 2) R) 0 0) *
-          algebraMap R K ((M : Matrix (Fin 2) (Fin 2) R) 1 1) -
-        algebraMap R K ((M : Matrix (Fin 2) (Fin 2) R) 0 1) *
-          algebraMap R K ((M : Matrix (Fin 2) (Fin 2) R) 1 0)) * hweq
-
-omit [IsFractionRing R K] in
-
-theorem latticeMap_map_interLattice (M : Matrix.GeneralLinearGroup (Fin 2) R)
-    (ϖ c d : R) :
-    latticeMap (Matrix.GeneralLinearGroup.map (algebraMap R K) M)
-        (interLattice R K ϖ c d) =
-      interLattice R K ϖ (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0)
-        (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1) := by
-  refine le_antisymm (latticeMap_map_interLattice_le M ϖ c d) ?_
-
-  have hinv := latticeMap_map_interLattice_le (K := K) M⁻¹ ϖ
-    (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0)
-    (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1)
-
-  have hcomp : ∀ i : Fin 2, mulVecPair ((M⁻¹ : Matrix.GeneralLinearGroup (Fin 2) R) :
-        Matrix (Fin 2) (Fin 2) R)
-      (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0)
-      (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1) i = ![c, d] i := by
-    intro i
-    rw [← mulVecPair_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one]
-    show ((1 : Matrix (Fin 2) (Fin 2) R) *ᵥ ![c, d]) i = ![c, d] i
-    rw [Matrix.one_mulVec]
-  rw [show mulVecPair ((M⁻¹ : Matrix.GeneralLinearGroup (Fin 2) R) :
-        Matrix (Fin 2) (Fin 2) R)
-      (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0)
-      (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1) 0 = c from hcomp 0,
-    show mulVecPair ((M⁻¹ : Matrix.GeneralLinearGroup (Fin 2) R) :
-        Matrix (Fin 2) (Fin 2) R)
-      (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0)
-      (mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1) 1 = d from hcomp 1] at hinv
-
-  have hmono := latticeMap_mono (R := R)
-    (Matrix.GeneralLinearGroup.map (algebraMap R K) M) hinv
-  rwa [← latticeMap_mul, ← map_mul, mul_inv_cancel, map_one, latticeMap_one] at hmono
-
 end Engine
-
-section Dichotomy
-
-variable [IsFractionRing R K]
-
-omit [IsFractionRing R K] in
-
-theorem interLattice_congr {ϖ c d c' d' : R} (hc : ϖ ∣ c - c') (hd : ϖ ∣ d - d') :
-    interLattice R K ϖ c d = interLattice R K ϖ c' d' := by
-  have key : ∀ {a b a' b' : R}, ϖ ∣ a - a' → ϖ ∣ b - b' →
-      interLattice R K ϖ a b ≤ interLattice R K ϖ a' b' := by
-    rintro a b a' b' ⟨x, hx⟩ ⟨y, hy⟩ v ⟨hv, w, hw, hweq⟩
-    obtain ⟨r0, hr0⟩ := hv 0
-    obtain ⟨r1, hr1⟩ := hv 1
-    refine ⟨hv, w - algebraMap R K y * algebraMap R K r0 +
-        algebraMap R K x * algebraMap R K r1,
-      IsLocalization.isInteger_add
-        (isInteger_sub hw (IsLocalization.isInteger_mul ⟨y, rfl⟩ ⟨r0, rfl⟩))
-        (IsLocalization.isInteger_mul ⟨x, rfl⟩ ⟨r1, rfl⟩), ?_⟩
-    have ha' : algebraMap R K a' =
-        algebraMap R K a - algebraMap R K ϖ * algebraMap R K x := by
-      rw [← map_mul, ← map_sub]
-      exact congrArg _ (by linear_combination -hx)
-    have hb' : algebraMap R K b' =
-        algebraMap R K b - algebraMap R K ϖ * algebraMap R K y := by
-      rw [← map_mul, ← map_sub]
-      exact congrArg _ (by linear_combination -hy)
-    rw [ha', hb']
-    linear_combination hweq + algebraMap R K ϖ * algebraMap R K y * hr0 -
-      algebraMap R K ϖ * algebraMap R K x * hr1
-  exact le_antisymm (key hc hd) (key (dvd_sub_comm.mp hc) (dvd_sub_comm.mp hd))
-
-omit [IsFractionRing R K] in
-
-theorem interLattice_unit_mul (ϖ : R) (u : Rˣ) (c d : R) :
-    interLattice R K ϖ ((u : R) * c) ((u : R) * d) = interLattice R K ϖ c d := by
-  have hu : algebraMap R K ((u⁻¹ : Rˣ) : R) * algebraMap R K (u : R) = 1 := by
-    rw [← map_mul, ← map_one (algebraMap R K)]
-    exact congrArg _ (by rw [← Units.val_mul, inv_mul_cancel, Units.val_one])
-  ext v
-  rw [mem_interLattice, mem_interLattice]
-  constructor
-  · rintro ⟨hv, w, hw, hweq⟩
-    refine ⟨hv, algebraMap R K ((u⁻¹ : Rˣ) : R) * w,
-      IsLocalization.isInteger_mul ⟨_, rfl⟩ hw, ?_⟩
-    rw [map_mul, map_mul] at hweq
-    calc algebraMap R K d * v 0 - algebraMap R K c * v 1
-        = algebraMap R K ((u⁻¹ : Rˣ) : R) *
-            (algebraMap R K (u : R) * algebraMap R K d * v 0 -
-              algebraMap R K (u : R) * algebraMap R K c * v 1) := by
-          rw [mul_sub, ← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_assoc, hu, one_mul,
-            one_mul]
-      _ = algebraMap R K ϖ * (algebraMap R K ((u⁻¹ : Rˣ) : R) * w) := by
-          rw [hweq]; ring
-  · rintro ⟨hv, w, hw, hweq⟩
-    refine ⟨hv, algebraMap R K (u : R) * w, IsLocalization.isInteger_mul ⟨_, rfl⟩ hw, ?_⟩
-    rw [map_mul, map_mul]
-    calc algebraMap R K (u : R) * algebraMap R K d * v 0 -
-          algebraMap R K (u : R) * algebraMap R K c * v 1
-        = algebraMap R K (u : R) * (algebraMap R K d * v 0 - algebraMap R K c * v 1) := by
-          ring
-      _ = algebraMap R K ϖ * (algebraMap R K (u : R) * w) := by rw [hweq]; ring
-
-omit [IsFractionRing R K] in
-
-theorem latticeMap_map_interLattice_eq_self (M : Matrix.GeneralLinearGroup (Fin 2) R)
-    {ϖ c d : R} (lam : Rˣ)
-    (h0 : ϖ ∣ mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0 - (lam : R) * c)
-    (h1 : ϖ ∣ mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1 - (lam : R) * d) :
-    latticeMap (Matrix.GeneralLinearGroup.map (algebraMap R K) M)
-        (interLattice R K ϖ c d) =
-      interLattice R K ϖ c d := by
-  rw [latticeMap_map_interLattice, interLattice_congr h0 h1, interLattice_unit_mul]
-
-theorem dvd_of_latticeMap_map_interLattice_eq_self
-    (M : Matrix.GeneralLinearGroup (Fin 2) R) {ϖ c d : R}
-    (h : latticeMap (Matrix.GeneralLinearGroup.map (algebraMap R K) M)
-        (interLattice R K ϖ c d) = interLattice R K ϖ c d) :
-    ϖ ∣ d * mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0 -
-      c * mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1 := by
-  rw [latticeMap_map_interLattice] at h
-  exact dvd_of_interLattice_eq h
-
-end Dichotomy
-
-section Rigidity
-
-variable [IsFractionRing R K]
-
-omit [Algebra R K] [IsFractionRing R K] in
-
-theorem isUnit_or_isUnit_or_associated_of_mul_eq_sq [IsDomain R] {ϖ a b : R}
-    (hϖ : Prime ϖ) (h : a * b = ϖ * ϖ) :
-    IsUnit a ∨ IsUnit b ∨ ∃ u : R, IsUnit u ∧ a = ϖ * u := by
-  have hne : ϖ ≠ 0 := hϖ.ne_zero
-  rcases hϖ.2.2 a b ⟨ϖ, by rw [← h]⟩ with ha | hb
-  ·
-    obtain ⟨a', rfl⟩ := ha
-    have hcancel : a' * b = ϖ := by
-      have h2 : ϖ * (a' * b) = ϖ * ϖ := by linear_combination h
-      exact mul_left_cancel₀ hne h2
-    rcases hϖ.2.2 a' b ⟨1, by rw [mul_one]; exact hcancel⟩ with ha' | hb'
-    ·
-      obtain ⟨a'', rfl⟩ := ha'
-      have h3 : a'' * b = 1 := by
-        have h2 : ϖ * (a'' * b) = ϖ * 1 := by rw [mul_one]; linear_combination hcancel
-        exact mul_left_cancel₀ hne h2
-      exact Or.inr (Or.inl (IsUnit.of_mul_eq_one_right a'' h3))
-    ·
-      obtain ⟨b', rfl⟩ := hb'
-      have h3 : a' * b' = 1 := by
-        have h2 : ϖ * (a' * b') = ϖ * 1 := by rw [mul_one]; linear_combination hcancel
-        exact mul_left_cancel₀ hne h2
-      exact Or.inr (Or.inr ⟨a', IsUnit.of_mul_eq_one b' h3, rfl⟩)
-  ·
-    obtain ⟨b', rfl⟩ := hb
-    have hcancel : a * b' = ϖ := by
-      have h2 : ϖ * (a * b') = ϖ * ϖ := by linear_combination h
-      exact mul_left_cancel₀ hne h2
-    rcases hϖ.2.2 a b' ⟨1, by rw [mul_one]; exact hcancel⟩ with ha' | hb''
-    ·
-      obtain ⟨a', rfl⟩ := ha'
-      have h3 : a' * b' = 1 := by
-        have h2 : ϖ * (a' * b') = ϖ * 1 := by rw [mul_one]; linear_combination hcancel
-        exact mul_left_cancel₀ hne h2
-      exact Or.inr (Or.inr ⟨a', IsUnit.of_mul_eq_one b' h3, rfl⟩)
-    ·
-      obtain ⟨b'', rfl⟩ := hb''
-      have h3 : a * b'' = 1 := by
-        have h2 : ϖ * (a * b'') = ϖ * 1 := by rw [mul_one]; linear_combination hcancel
-        exact mul_left_cancel₀ hne h2
-      exact Or.inl (IsUnit.of_mul_eq_one b'' h3)
-
-omit [IsFractionRing R K] in
-
-theorem latticeMap_scalarGL_eq_self_of_isUnit {e : Kˣ} {u : R} (hu : IsUnit u)
-    (heu : (e : K) = algebraMap R K u) (L : Submodule R (Fin 2 → K)) :
-    latticeMap (scalarGL e) L = L := by
-  obtain ⟨v, rfl⟩ := hu
-  ext x
-  rw [mem_latticeMap_scalarGL]
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    rw [heu, algebraMap_smul]
-    exact L.smul_mem _ hw
-  · intro hx
-    refine ⟨((v⁻¹ : Rˣ) : R) • x, L.smul_mem _ hx, ?_⟩
-    rw [heu, algebraMap_smul, smul_smul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
-      one_smul]
-
-theorem isInteger_mul_algebraMap_of_latticeMap_le {e : Kˣ} {ϖ : R} (hϖ : ϖ ≠ 0)
-    {N : Submodule R (Fin 2 → K)}
-    (hlow : latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K) ≤ N)
-    (hup : latticeMap (scalarGL e) N ≤ stdLattice R K) :
-    IsLocalization.IsInteger R ((e : K) * algebraMap R K ϖ) := by
-  have h1 : (algebraMap R K ϖ) • (Pi.single 0 1 : Fin 2 → K) ∈
-      latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K) := by
-    rw [mem_latticeMap_scalarGL]
-    exact ⟨Pi.single 0 1, single_one_mem_stdLattice R K 0, by rw [unitOfNeZero_coe]⟩
-  have h2 : (e : K) • ((algebraMap R K ϖ) • (Pi.single 0 1 : Fin 2 → K)) ∈
-      latticeMap (scalarGL e) N := by
-    rw [mem_latticeMap_scalarGL]
-    exact ⟨_, hlow h1, rfl⟩
-  have h3 := hup h2 0
-  simp only [Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, mul_one] at h3
-  exact h3
-
-theorem latticeMap_scalarGL_inv_le_of_mul_eq_unit {e : Kˣ} {ϖ : R} (hϖ : ϖ ≠ 0) {u : R}
-    (hu : IsUnit u) (heu : (e : K) * algebraMap R K ϖ = algebraMap R K u)
-    {N : Submodule R (Fin 2 → K)} (hN : N ≤ stdLattice R K) :
-    latticeMap (scalarGL e⁻¹) N ≤
-      latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K) := by
-  obtain ⟨v, rfl⟩ := hu
-
-  have hprod : (e : K) *
-      (algebraMap R K ϖ * algebraMap R K ((v⁻¹ : Rˣ) : R)) = 1 := by
-    rw [← mul_assoc, heu, ← map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
-      map_one]
-  have hinv : ((e⁻¹ : Kˣ) : K) =
-      algebraMap R K ϖ * algebraMap R K ((v⁻¹ : Rˣ) : R) := by
-    have h1 := congrArg (fun z => ((e⁻¹ : Kˣ) : K) * z) hprod
-    simp only [mul_one] at h1
-    rw [← mul_assoc, Units.inv_mul, one_mul] at h1
-    exact h1.symm
-  intro x hx
-  rw [mem_latticeMap_scalarGL] at hx
-  obtain ⟨w, hw, rfl⟩ := hx
-  rw [mem_latticeMap_scalarGL_stdLattice hϖ]
-  intro i
-  obtain ⟨wi, hwi⟩ := hN hw i
-  refine ⟨algebraMap R K ((v⁻¹ : Rˣ) : R) * algebraMap R K wi,
-    IsLocalization.isInteger_mul ⟨_, rfl⟩ ⟨_, rfl⟩, ?_⟩
-  rw [Pi.smul_apply, smul_eq_mul, hinv, ← hwi]
-  ring
-
-theorem eq_of_homothetic_of_mem_interval [IsDomain R] {ϖ : R} (hϖ : Prime ϖ)
-    {N N' : Submodule R (Fin 2 → K)}
-    (hLowerBlockUnipotentMaximalIdeal : latticeMap (scalarGL (unitOfNeZero (K := K) hϖ.ne_zero)) (stdLattice R K) < N)
-    (hNup : N ≤ stdLattice R K)
-    (hN'low : latticeMap (scalarGL (unitOfNeZero (K := K) hϖ.ne_zero)) (stdLattice R K) < N')
-    (hN'up : N' ≤ stdLattice R K)
-    (h : Homothetic N N') : N = N' := by
-  obtain ⟨e, he⟩ := h
-  have hInvariantUnderN : latticeMap (scalarGL e⁻¹) N' = N := by
-    rw [← he, ← latticeMap_mul, ← scalarGL_mul, inv_mul_cancel, scalarGL_one,
-      latticeMap_one]
-
-  obtain ⟨a, ha⟩ := isInteger_mul_algebraMap_of_latticeMap_le hϖ.ne_zero hLowerBlockUnipotentMaximalIdeal.le
-    (he ▸ hN'up)
-  obtain ⟨b, hb⟩ := isInteger_mul_algebraMap_of_latticeMap_le hϖ.ne_zero hN'low.le
-    (hInvariantUnderN ▸ hNup)
-  have hϖK : algebraMap R K ϖ ≠ 0 := fun h0 =>
-    hϖ.ne_zero (IsFractionRing.injective R K (h0.trans (map_zero _).symm))
-
-  have hab : a * b = ϖ * ϖ := by
-    apply IsFractionRing.injective R K
-    rw [map_mul, map_mul, ha, hb]
-    calc (e : K) * algebraMap R K ϖ * (((e⁻¹ : Kˣ) : K) * algebraMap R K ϖ)
-        = ((e : K) * ((e⁻¹ : Kˣ) : K)) * (algebraMap R K ϖ * algebraMap R K ϖ) := by
-          ring
-      _ = algebraMap R K ϖ * algebraMap R K ϖ := by rw [Units.mul_inv, one_mul]
-  rcases isUnit_or_isUnit_or_associated_of_mul_eq_sq hϖ hab with hua | hub | ⟨u, hu, hau⟩
-  ·
-    exfalso
-    have hkey := latticeMap_scalarGL_inv_le_of_mul_eq_unit (e := e) hϖ.ne_zero hua
-      ha.symm hN'up
-    rw [hInvariantUnderN] at hkey
-    exact absurd (le_antisymm hkey hLowerBlockUnipotentMaximalIdeal.le) hLowerBlockUnipotentMaximalIdeal.ne'
-  ·
-    exfalso
-    have hkey := latticeMap_scalarGL_inv_le_of_mul_eq_unit (e := e⁻¹) hϖ.ne_zero hub
-      hb.symm hNup
-    rw [inv_inv, he] at hkey
-    exact absurd (le_antisymm hkey hN'low.le) hN'low.ne'
-  ·
-    have heu : (e : K) = algebraMap R K u := by
-      have h2 : (e : K) * algebraMap R K ϖ = algebraMap R K u * algebraMap R K ϖ := by
-        rw [← ha, hau, map_mul]; ring
-      exact mul_right_cancel₀ hϖK h2
-    rw [← he, latticeMap_scalarGL_eq_self_of_isUnit hu heu]
-
-theorem dvd_of_isFixedVertex_interLattice [IsDomain R]
-    (M : Matrix.GeneralLinearGroup (Fin 2) R)
-    {ϖ c d : R} (hϖ : Prime ϖ) (hcd : ¬(ϖ ∣ c ∧ ϖ ∣ d))
-    (hcd' : ¬(ϖ ∣ mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0 ∧
-      ϖ ∣ mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1))
-    {hL : IsFullLattice (interLattice R K ϖ c d)}
-    (h : IsFixedVertex (Matrix.GeneralLinearGroup.map (algebraMap R K) M)
-      (Vertex.mk R K (interLattice R K ϖ c d) hL)) :
-    ϖ ∣ d * mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0 -
-      c * mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1 := by
-  rw [isFixedVertex_mk_iff, latticeMap_map_interLattice] at h
-  have heq := eq_of_homothetic_of_mem_interval hϖ
-    (latticeMap_scalarGL_lt_interLattice hϖ.ne_zero hcd')
-    (interLattice_le_stdLattice _ _ _)
-    (latticeMap_scalarGL_lt_interLattice hϖ.ne_zero hcd)
-    (interLattice_le_stdLattice _ _ _) h
-  exact dvd_of_interLattice_eq heq
-
-theorem not_isFixedVertex_interLattice_of_not_dvd [IsDomain R]
-    (M : Matrix.GeneralLinearGroup (Fin 2) R)
-    {ϖ c d : R} (hϖ : Prime ϖ) (hcd : ¬(ϖ ∣ c ∧ ϖ ∣ d))
-    (hcd' : ¬(ϖ ∣ mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0 ∧
-      ϖ ∣ mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1))
-    (hnofix : ¬ ϖ ∣ d * mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 0 -
-      c * mulVecPair (M : Matrix (Fin 2) (Fin 2) R) c d 1)
-    {hL : IsFullLattice (interLattice R K ϖ c d)} :
-    ¬ IsFixedVertex (Matrix.GeneralLinearGroup.map (algebraMap R K) M)
-      (Vertex.mk R K (interLattice R K ϖ c d) hL) :=
-  fun h => hnofix (dvd_of_isFixedVertex_interLattice M hϖ hcd hcd' h)
-
-end Rigidity
-
-section FullLattice
-
-variable [IsFractionRing R K]
-
-theorem isFullLattice_of_le_of_le [IsNoetherianRing R] {ϖ : R} (hϖ : ϖ ≠ 0)
-    {N : Submodule R (Fin 2 → K)}
-    (hlow : latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K) ≤ N)
-    (hup : N ≤ stdLattice R K) : IsFullLattice N := by
-  constructor
-  ·
-    have : IsNoetherian R (stdLattice R K) :=
-      isNoetherian_of_fg_of_noetherian _ (stdLattice_fg R K)
-    have h1 : (Submodule.comap (stdLattice R K).subtype N).FG :=
-      IsNoetherian.noetherian _
-    have h2 := Submodule.FG.map (f := (stdLattice R K).subtype) h1
-    rwa [Submodule.map_comap_subtype, inf_eq_right.mpr hup] at h2
-  ·
-    have hfull : IsFullLattice
-        (latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K)) :=
-      (isFullLattice_stdLattice).map _
-    rw [eq_top_iff, ← hfull.2]
-    exact Submodule.span_mono hlow
-
-theorem isFullLattice_interLattice [IsNoetherianRing R] {ϖ : R} (hϖ : Irreducible ϖ)
-    (c d : R) : IsFullLattice (interLattice R K ϖ c d) :=
-  isFullLattice_of_le_of_le hϖ.ne_zero
-    (latticeMap_scalarGL_le_interLattice hϖ.ne_zero c d)
-    (interLattice_le_stdLattice ϖ c d)
-
-end FullLattice
 
 section PadicGates
 
@@ -1620,78 +601,6 @@ noncomputable def twoAdicTransvection : Matrix.GeneralLinearGroup (Fin 2) ℤ_[2
     (twoAdicTransvection : Matrix (Fin 2) (Fin 2) ℤ_[2]) = !![1, 1; 0, 1] :=
   IsUnit.unit_spec _
 
-theorem not_two_dvd_one_padic : ¬ ((2 : ℤ_[2]) ∣ 1) := fun h =>
-  (PadicInt.irreducible_p (p := 2)).not_isUnit (isUnit_of_dvd_one h)
-
-example : IsFixedVertex
-    (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) gammaZero)
-    (stdVertex ℤ_[2] ℚ_[2]) :=
-  isFixedVertex_stdVertex_of_mem_range ⟨gammaZero, rfl⟩
-
-example : ¬ IsFixedVertex
-    (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) gammaZero)
-    (Vertex.mk ℤ_[2] ℚ_[2] (interLattice ℤ_[2] ℚ_[2] 2 1 0)
-      (isFullLattice_interLattice PadicInt.irreducible_p 1 0)) := by
-  have hv0 : mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 1 0 0 = 0 := by
-    simp
-  have hv1 : mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 1 0 1 = 1 := by
-    simp
-  refine not_isFixedVertex_interLattice_of_not_dvd gammaZero PadicInt.prime_p
-    (fun h => not_two_dvd_one_padic h.1) ?_ ?_
-  · rw [hv0, hv1]
-    exact fun h => not_two_dvd_one_padic h.2
-  · rw [hv0, hv1]
-    intro hcon
-    apply not_two_dvd_one_padic
-    apply dvd_neg.mp
-    have hval : (0 : ℤ_[2]) * 0 - 1 * 1 = -1 := by ring
-    rwa [hval] at hcon
-
-example :
-    latticeMap (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) gammaZero)
-        (interLattice ℤ_[2] ℚ_[2] 2 0 1) ≠ interLattice ℤ_[2] ℚ_[2] 2 0 1 := by
-  intro h
-  have hd := dvd_of_latticeMap_map_interLattice_eq_self gammaZero h
-  have hv0 : mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 0 1 0 = -1 := by
-    simp
-  have hval : (1 : ℤ_[2]) * mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 0 1 0 -
-      0 * mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 0 1 1 = -1 := by
-    rw [hv0]; ring
-  rw [hval] at hd
-  exact not_two_dvd_one_padic (dvd_neg.mp hd)
-
-example :
-    latticeMap (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) gammaZero)
-        (interLattice ℤ_[2] ℚ_[2] 2 1 1) ≠ interLattice ℤ_[2] ℚ_[2] 2 1 1 := by
-  intro h
-  have hd := dvd_of_latticeMap_map_interLattice_eq_self gammaZero h
-  have hv0 : mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 1 1 0 = -1 := by
-    simp
-  have hv1 : mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 1 1 1 = 0 := by
-    simp
-  have hval : (1 : ℤ_[2]) * mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 1 1 0 -
-      1 * mulVecPair (gammaZero : Matrix (Fin 2) (Fin 2) ℤ_[2]) 1 1 1 = -1 := by
-    rw [hv0, hv1]; ring
-  rw [hval] at hd
-  exact not_two_dvd_one_padic (dvd_neg.mp hd)
-
-example :
-    latticeMap (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) twoAdicTransvection)
-        (interLattice ℤ_[2] ℚ_[2] 2 1 0) = interLattice ℤ_[2] ℚ_[2] 2 1 0 := by
-  refine latticeMap_map_interLattice_eq_self twoAdicTransvection 1 ?_ ?_
-  · have hv : mulVecPair (twoAdicTransvection : Matrix (Fin 2) (Fin 2) ℤ_[2]) 1 0 0 = 1 := by
-      simp
-    rw [hv]
-    simp
-  · have hv : mulVecPair (twoAdicTransvection : Matrix (Fin 2) (Fin 2) ℤ_[2]) 1 0 1 = 0 := by
-      simp
-    rw [hv]
-    simp
-
-example : ¬ (fixedVertexSet (R := ℤ_[2])
-    (scalarGL (Units.mk0 (2 : ℚ_[2]) (by norm_num)))).Subsingleton :=
-  not_subsingleton_fixedVertexSet_scalarGL PadicInt.irreducible_p _
-
 end PadicGates
 
 end LT.LatticeTree
@@ -1710,26 +619,6 @@ def Vertex.twistedAct (δ : Matrix.GeneralLinearGroup (Fin 2) K) (σ : IntegralA
     (v : Vertex R K) : Vertex R K :=
   Vertex.act δ (Vertex.galAct σ v)
 
-theorem Vertex.twistedAct_mk (δ : Matrix.GeneralLinearGroup (Fin 2) K)
-    (σ : IntegralAut R K) (L : Submodule R (Fin 2 → K)) (hL : IsFullLattice L) :
-    Vertex.twistedAct δ σ (Vertex.mk R K L hL) =
-      Vertex.mk R K (twistedLatticeMap δ σ L) ((hL.gal σ).map δ) :=
-  rfl
-
-theorem Vertex.galAct_refl (v : Vertex R K) :
-    Vertex.galAct (IntegralAut.refl R K) v = v := by
-  induction v using Quotient.inductionOn with
-  | h L =>
-    show Vertex.galAct (IntegralAut.refl R K) (Vertex.mk R K L.1 L.2) =
-      Vertex.mk R K L.1 L.2
-    rw [Vertex.galAct_mk, Vertex.mk_eq_mk_iff, latticeGal_refl]
-    exact Homothetic.refl _
-
-theorem Vertex.twistedAct_refl (δ : Matrix.GeneralLinearGroup (Fin 2) K)
-    (v : Vertex R K) :
-    Vertex.twistedAct δ (IntegralAut.refl R K) v = Vertex.act δ v := by
-  rw [Vertex.twistedAct, Vertex.galAct_refl]
-
 def IsTwistedFixedVertex (δ : Matrix.GeneralLinearGroup (Fin 2) K)
     (σ : IntegralAut R K) (v : Vertex R K) : Prop :=
   Vertex.twistedAct δ σ v = v
@@ -1744,140 +633,4 @@ theorem mem_twistedFixedVertexSet {δ : Matrix.GeneralLinearGroup (Fin 2) K}
   Iff.rfl
 
 attribute [local simp] mem_twistedFixedVertexSet
-noncomputable def twistedUnitOrbitalCount (δ : Matrix.GeneralLinearGroup (Fin 2) K)
-    (σ : IntegralAut R K) : ℕ :=
-  Nat.card (twistedFixedVertexSet δ σ)
-
-theorem twistedFixedVertexSet_refl (δ : Matrix.GeneralLinearGroup (Fin 2) K) :
-    twistedFixedVertexSet δ (IntegralAut.refl R K) = fixedVertexSet (R := R) δ := by
-  ext v
-  rw [mem_twistedFixedVertexSet, mem_fixedVertexSet, Vertex.twistedAct_refl]
-
-theorem twistedUnitOrbitalCount_refl (δ : Matrix.GeneralLinearGroup (Fin 2) K) :
-    twistedUnitOrbitalCount δ (IntegralAut.refl R K) = unitOrbitalCount R δ := by
-  rw [twistedUnitOrbitalCount, unitOrbitalCount, twistedFixedVertexSet_refl]
-
-theorem Vertex.twistedAct_two_of_orderTwo (δ : Matrix.GeneralLinearGroup (Fin 2) K)
-    {σ : IntegralAut R K} (hσ : σ.comp σ = IntegralAut.refl R K) (v : Vertex R K) :
-    Vertex.twistedAct δ σ (Vertex.twistedAct δ σ v) = Vertex.act (normTwo δ σ) v := by
-  induction v using Quotient.inductionOn with
-  | h L =>
-    show Vertex.twistedAct δ σ (Vertex.twistedAct δ σ (Vertex.mk R K L.1 L.2)) =
-      Vertex.act (normTwo δ σ) (Vertex.mk R K L.1 L.2)
-    rw [Vertex.twistedAct_mk, Vertex.twistedAct_mk, Vertex.act_mk, Vertex.mk_eq_mk_iff,
-      twistedLatticeMap_two_of_orderTwo δ hσ]
-    exact Homothetic.refl _
-
-theorem isFixedVertex_normTwo_of_isTwistedFixedVertex
-    (δ : Matrix.GeneralLinearGroup (Fin 2) K) {σ : IntegralAut R K}
-    (hσ : σ.comp σ = IntegralAut.refl R K) {v : Vertex R K}
-    (hv : IsTwistedFixedVertex δ σ v) : IsFixedVertex (normTwo δ σ) v := by
-  have hv' : Vertex.twistedAct δ σ v = v := hv
-  show Vertex.act (normTwo δ σ) v = v
-  rw [← Vertex.twistedAct_two_of_orderTwo δ hσ, hv', hv']
-
-theorem isTwistedFixedVertex_stdVertex_of_mem_range [IsFractionRing R K]
-    {δ : Matrix.GeneralLinearGroup (Fin 2) K}
-    (hδ : δ ∈ (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range)
-    (σ : IntegralAut R K) :
-    IsTwistedFixedVertex δ σ (stdVertex R K) := by
-  show Vertex.twistedAct δ σ (stdVertex R K) = stdVertex R K
-  rw [Vertex.twistedAct, Vertex.galAct_stdVertex]
-  exact isFixedVertex_stdVertex_of_mem_range hδ
-
-theorem latticeGal_interLattice_le (σ : IntegralAut R K) (ϖ c d : R) :
-    latticeGal σ (interLattice R K ϖ c d) ≤
-      interLattice R K (σ.toBase ϖ) (σ.toBase c) (σ.toBase d) := by
-  rintro _ ⟨w, hw, rfl⟩
-  obtain ⟨hwint, t, ht, hweq⟩ := hw
-  refine ⟨fun i => σ.isInteger_map (hwint i), σ.toField t, σ.isInteger_map ht, ?_⟩
-  have key : algebraMap R K (σ.toBase d) * σ.toField (w 0) -
-      algebraMap R K (σ.toBase c) * σ.toField (w 1) =
-        algebraMap R K (σ.toBase ϖ) * σ.toField t := by
-    rw [← σ.commutes d, ← σ.commutes c, ← σ.commutes ϖ]
-    calc σ.toField (algebraMap R K d) * σ.toField (w 0) -
-          σ.toField (algebraMap R K c) * σ.toField (w 1)
-        = σ.toField (algebraMap R K d * w 0 - algebraMap R K c * w 1) := by
-          rw [map_sub, map_mul, map_mul]
-      _ = σ.toField (algebraMap R K ϖ * t) := by rw [hweq]
-      _ = σ.toField (algebraMap R K ϖ) * σ.toField t := by rw [map_mul]
-  rw [galVec_apply, galVec_apply]
-  exact key
-
-theorem latticeGal_interLattice (σ : IntegralAut R K) (ϖ c d : R) :
-    latticeGal σ (interLattice R K ϖ c d) =
-      interLattice R K (σ.toBase ϖ) (σ.toBase c) (σ.toBase d) := by
-  refine le_antisymm (latticeGal_interLattice_le σ ϖ c d) ?_
-  have h := latticeGal_interLattice_le σ.symm (σ.toBase ϖ) (σ.toBase c) (σ.toBase d)
-  rw [IntegralAut.symm_toBase, RingEquiv.symm_apply_apply, RingEquiv.symm_apply_apply,
-    RingEquiv.symm_apply_apply] at h
-  intro v hv
-  exact ⟨galVec σ.symm v, h (galVec_mem_latticeGal hv), galVec_galVec_symm σ v⟩
-
-theorem twistedLatticeMap_map_interLattice (δ : Matrix.GeneralLinearGroup (Fin 2) R)
-    (σ : IntegralAut R K) {ϖ : R} (hϖ : σ.toBase ϖ = ϖ) (c d : R) :
-    twistedLatticeMap (Matrix.GeneralLinearGroup.map (algebraMap R K) δ) σ
-        (interLattice R K ϖ c d) =
-      interLattice R K ϖ
-        (mulVecPair (δ : Matrix (Fin 2) (Fin 2) R) (σ.toBase c) (σ.toBase d) 0)
-        (mulVecPair (δ : Matrix (Fin 2) (Fin 2) R) (σ.toBase c) (σ.toBase d) 1) := by
-  rw [twistedLatticeMap, latticeGal_interLattice, hϖ, latticeMap_map_interLattice]
-
-example :
-    twistedUnitOrbitalCount
-        (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) gammaZero)
-        (IntegralAut.refl ℤ_[2] ℚ_[2]) =
-      unitOrbitalCount ℤ_[2]
-        (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) gammaZero) :=
-  twistedUnitOrbitalCount_refl _
-
-example :
-    IsTwistedFixedVertex
-      (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) gammaZero)
-      (IntegralAut.refl ℤ_[2] ℚ_[2]) (stdVertex ℤ_[2] ℚ_[2]) :=
-  isTwistedFixedVertex_stdVertex_of_mem_range ⟨gammaZero, rfl⟩ _
-
-example : ¬ (twistedFixedVertexSet (R := ℤ_[2])
-    (scalarGL (Units.mk0 (2 : ℚ_[2]) (by norm_num)))
-    (IntegralAut.refl ℤ_[2] ℚ_[2])).Subsingleton := by
-  rw [twistedFixedVertexSet_refl]
-  exact not_subsingleton_fixedVertexSet_scalarGL PadicInt.irreducible_p _
-
-example (δ : Matrix.GeneralLinearGroup (Fin 2) ℤ_[2]) (c d : ℤ_[2]) :
-    twistedLatticeMap (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[2] ℚ_[2]) δ)
-        (IntegralAut.refl ℤ_[2] ℚ_[2]) (interLattice ℤ_[2] ℚ_[2] 2 c d) =
-      interLattice ℤ_[2] ℚ_[2] 2
-        (mulVecPair (δ : Matrix (Fin 2) (Fin 2) ℤ_[2]) c d 0)
-        (mulVecPair (δ : Matrix (Fin 2) (Fin 2) ℤ_[2]) c d 1) :=
-  twistedLatticeMap_map_interLattice δ (IntegralAut.refl ℤ_[2] ℚ_[2]) rfl c d
-
-example (δ : Matrix.GeneralLinearGroup (Fin 2) ℂ) (v : Vertex ℂ ℂ)
-    (hv : IsTwistedFixedVertex δ conjAut v) : IsFixedVertex (normTwo δ conjAut) v :=
-  isFixedVertex_normTwo_of_isTwistedFixedVertex δ conjAut_comp_conjAut hv
-
-example :
-    latticeGal conjAut (interLattice ℂ ℂ 0 1 Complex.I) =
-      interLattice ℂ ℂ (conjAut.toBase 0) (conjAut.toBase 1)
-        (conjAut.toBase Complex.I) :=
-  latticeGal_interLattice conjAut 0 1 Complex.I
-
-example :
-    latticeGal conjAut (interLattice ℂ ℂ 0 1 Complex.I) ≠
-      interLattice ℂ ℂ 0 1 Complex.I := by
-  rw [latticeGal_interLattice,
-    show conjAut.toBase (0 : ℂ) = 0 from map_zero _,
-    show conjAut.toBase (1 : ℂ) = 1 from map_one _,
-    show conjAut.toBase Complex.I = -Complex.I from Complex.conj_I]
-  intro h
-  have hd := dvd_of_interLattice_eq h
-
-  rw [zero_dvd_iff] at hd
-  apply complex_I_ne_neg_I
-  have h2 : (2 : ℂ) * Complex.I = 0 := by linear_combination hd
-  have hI : Complex.I = 0 := by
-    rcases mul_eq_zero.mp h2 with h' | h'
-    · exact absurd h' (by norm_num)
-    · exact h'
-  rw [hI, neg_zero]
-
 end LT.LatticeTree

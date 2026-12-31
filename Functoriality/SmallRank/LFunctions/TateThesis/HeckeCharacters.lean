@@ -1,6 +1,6 @@
 import Functoriality.SmallRank.LFunctions.TateThesis.HarmonicGaussians
 import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Part04
-import Functoriality.SmallRank.LFunctions.HeckeCharacters.FunctionalEquation
+import Functoriality.SmallRank.LFunctions.HeckeCharacters.UnitaryCharacters
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter SymmetricPowerDeduction.Loc Complex
@@ -339,9 +339,4 @@ theorem tate_thesis_unitary_hecke : TateG := fun k _ χ u => ⟨TateHarmonicGaus
   convert TateHarmonicGaussians.final u h hG s1 using 3 <;> congr!⟩
 end BaseChangeAndInduction
 end
-end
-section
-namespace BaseChangeAndInduction
-example : TateG := tate_thesis_unitary_hecke
-end BaseChangeAndInduction
 end

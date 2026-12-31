@@ -1,5 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionSeparation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SymmetricSumIdentity
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurveAddition.SymmetricSum
 namespace FermatProofs.S_TateCurve_symAddHyps_unconditional
 
 open TateCurve

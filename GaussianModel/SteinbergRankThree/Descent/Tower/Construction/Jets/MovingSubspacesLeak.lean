@@ -114,34 +114,9 @@ theorem fibreImageRankLeak_mul (x : K.Moving R N A) (c : K.S.V.const N') (f : K.
     Spot.share_mul_full _ (x.isOver _ p) (Balls.over_map _ (Sys.over_sys.2 ⟨c, f, q⟩)), mul_right_comm]
   rw [(SubsystemClass.exists_perm ..).choose_spec.1]; exact K.S.V.field.perm_mem _ x.part
 
-theorem fibreImageRankLeak_inf_sup_le_add₂ (x : K.Moving R N A) (c : K.S.V.const N') (f : K.S.V.field A') (r : On S R) (n : On S N) (a : On S A) (n' : On Sᶜ N') (a' : On Sᶜ A') :
-    O.fibreImageRankLeak B m (N ⊓ N' ⊓ (R ⊔ A')) (N ⊓ N') (A ⊔ A') ≤ O.fibreImageRankLeak B m R N A * exc N' A' + O.fibreImageRankLeak B m (N' ⊓ A') N' A' * exc N A := by
-  have y : K.Moving (N' ⊓ A') N' A' := ⟨Class.inf _ (K.S.V.le c) f, c, f, inf_le_left⟩
-  rw [kernel_inf_sup n r n' a', inf_of_le_right x.le, ← O.fibreImageRankLeak_mul B m x c f r n a n' a',
-    ← O.fibreImageRankLeak_mul B m y x.source x.kernel (Class.inf _ n' a') n' a' (by rwa [compl_compl]) (by rwa [compl_compl]), inf_comm _ N, inf_comm _ N, sup_comm A']
-  exact O.fibreImageRankLeak_sup_le B m ⟨Class.inf _ x.part (K.S.V.le c), Class.inf _ x.source c, Class.sup _ x.kernel f, inf_le_inf_right _ x.le⟩
-    ⟨Class.inf _ (K.S.V.le x.source) y.part, Class.inf _ x.source c, Class.sup _ x.kernel f, inf_le_inf_left _ y.le⟩
-
 @[simp] theorem fibreImageRankLeak_perm (g) (R N A) : O.fibreImageRankLeak B m (perm g R) (perm g N) (perm g A) = O.fibreImageRankLeak B m R N A := by rw [fibreImageRankLeak_def, fibreImageRankLeak_def, subsystemClassMk_perm, Emb.excess_hom_eq]
 
 variable {u : ℕ → ℕ} {P : ℕ → Sys (Fun K.k)} {ε : ℝ}
-
-theorem eventually_fibreImageRankLeak_inf_le (p : K.S.V.family.Over P) (h : O.variation B u P < ε) :
-    ∀ᶠ n in hyperfilter ℕ, ∀ N A, sys N A = P n → O.fibreImageRankLeak B (u n) (N ⊓ A) N A ≤ ε * exc N A := by
-  filter_upwards [p, (O.tendsto_error K.centre B u (p.mono fun _ => K.centre.over_vanishing)).eventually_le_const h] with n o h N A e
-  have ⟨c, f, _⟩ := Sys.over_sys.1 (e ▸ o)
-  rw [← e, Centre.vanishing_sys _ (K.S.V.le c) f] at h
-  rw [O.fibreImageRankLeak_eq B _ (Class.inf _ (K.S.V.le c) f), mul_comm]
-  exact mul_le_mul_of_nonneg_right h (exc_nonneg ..)
-
-theorem variation_le_of_fibreImageRankLeak_le (p : K.S.V.family.Over P) (h : ∀ᶠ n in hyperfilter ℕ, ∃ N A, sys N A = P n ∧ O.fibreImageRankLeak B (u n) (N ⊓ A) N A ≤ ε * exc N A) :
-    O.variation B u P ≤ ε := by
-  refine le_of_tendsto (O.tendsto_error K.centre B u (p.mono fun _ => K.centre.over_vanishing)) ?_
-  filter_upwards [p, h] with n o ⟨N, A, e, h⟩
-  have ⟨c, f, p⟩ := Sys.over_sys.1 (e ▸ o)
-  rw [← e, Centre.vanishing_sys _ (K.S.V.le c) f]
-  rw [O.fibreImageRankLeak_eq B _ (Class.inf _ (K.S.V.le c) f), mul_comm] at h
-  exact le_of_mul_le_mul_right h p
 
 variable {O B} (h : O.Small B) (t : Tendsto u (hyperfilter ℕ) atTop)
 include h t

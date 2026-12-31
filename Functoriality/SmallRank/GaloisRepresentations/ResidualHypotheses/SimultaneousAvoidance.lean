@@ -459,8 +459,6 @@ def Desc : Prop := ∀ (l : ℕ) [Fact l.Prime] (k K₁ K₂ : Fld) [NumberField
   (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (π₁ : Cusp K₁ (Fin 2)) (π₂ : Cusp K₂ (Fin 2)), Two l k K₁ K₂ → IsRep (Gal k) R →
   (∃ B : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B P → Unram k P R) →
   (∀ g ∈ Gal k, eps l g * (gen R g).val.det = 1) → MtD ι R π₁ → MtD ι R π₂ → ∃ ρ : Cusp k (Fin 2), MatchesAtDegreeOnePlaces ι R K₁ K₂ ρ
-def DescOf : Prop := TotallyRealFunctoriality.WeakInductionRealOrCM → TotallyRealFunctoriality.WeakBaseChangeRealOrCM → CyclicBaseChange.Adj → CyclicBaseChange.BcF → TotallyRealModularity.TrEq → TotallyRealModularity.BaseChangeInductionTraces → TotallyRealModularity.CentralCharacterFromSatake → WeightZeroOrTowerImplication → WtC → SphericalBaseChangeExactCM → Z.LocalParameterDetOne₂ →
-  Z.InertiaTrivialSphericalOrSteinberg → Desc
 def CgK : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k K₁ K₂ : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
   (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q : ℕ) (ρ : Cusp k (Fin 2)), C < l → EllipticTateModule.SplC l k → HypQ False k ι R q →
   TotallyRealModularity.IsBigResidualCyclotomicDet k r → TotallyRealModularity.DualRed (Gal k) R r → Two l k K₁ K₂ → EllipticTateModule.SplC q K₁ → MatchesAtDegreeOnePlaces ι R K₁ K₂ ρ → L.KnownFormCongruenceHypotheses ι R ρ

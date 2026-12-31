@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootResidue
-import AnabelianGeometry.Foundations.Statements.FrobeniusCorrespondence.Conclusions
+import AnabelianGeometry.Foundations.FieldTheory.RationalFunctionField.ClosureGaloisGroup
+import AnabelianGeometry.Foundations.ProfiniteGroups.ClosedRelations.Defs
 import AnabelianGeometry.Foundations.Valuations.PlacesOfLine.FrobeniusPeriodicSubfield
 
 noncomputable section

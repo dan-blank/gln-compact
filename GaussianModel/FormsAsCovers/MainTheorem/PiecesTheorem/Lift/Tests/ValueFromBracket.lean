@@ -16,9 +16,6 @@ section
 variable {G B S R : Type} [AddCommGroup G] [DecidableEq G] [Module ℝ G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {r : ℕ} [NeZero r] {𝔸 : Axes 𝒜 r} {A : Rich 𝔸}
   [Ring R] [Algebra ℚ R] [BigLength R] {κ : Kind 𝒜} {h : G} {V : GrMod 𝒜 (ModuleCat.{0} R)} {η v w e f : ℝ} {s t : 𝔸.Mod R → ℝ}
 
-theorem RoundingTestNear.add (k : RoundingTestNear κ h V s η v e) (l : RoundingTestNear κ h V t η w f) : RoundingTestNear κ h V (s + t) η (v + w) (e + f) := fun _ _ x y => by
-  grw [Pi.add_apply, add_sub_add_comm, abs_add_le, k x y, l x y]
-
 theorem RoundingTestNear.mul (k : RoundingTestNear κ h V t η v e) (c : ℝ) : RoundingTestNear κ h V (c * t ·) η (c * v) (|c| * e) := fun _ _ x y => by grw [← mul_sub, abs_mul, k x y]
 
 theorem RoundingTestNear.sum {ι : Type} [Fintype ι] {t : ι → 𝔸.Mod R → ℝ} {v e : ι → ℝ} (k : ∀ i, RoundingTestNear κ h V (t i) η (v i) (e i)) : RoundingTestNear κ h V (∑ i, t i ·) η (∑ i, v i) (∑ i, e i) := fun _ _ x y => by

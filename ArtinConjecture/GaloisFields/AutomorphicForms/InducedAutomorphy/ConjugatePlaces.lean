@@ -14,8 +14,6 @@ theorem cc_res {K : Fld} [NumberField K] [IsCMField K] {c : AbsGaloisRat} (hc : 
   simp only [RingHom.comp_apply] at this
   exact (this.trans (by rfl)).symm
 
-example (c : AbsGaloisRat) (z : Zb) : ((c • z : Zb) : Qb) = c (z : Qb) := rfl
-example {K : Fld} [NumberField K] (y : 𝓞 K) : ((algebraMap (𝓞 K) Zb y : Zb) : Qb) = ((y : K) : Qb) := rfl
 theorem smul_nat (c : AbsGaloisRat) (n : ℕ) : c • (n : Zb) = n := by
   apply RingOfIntegers.ext
   show c ((n : Zb) : Qb) = ((n : Zb) : Qb)

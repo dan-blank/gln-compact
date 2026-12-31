@@ -4,8 +4,6 @@ namespace RankTwoForms.Planes.Shadow.Vary
 open GaussianFoundations
 variable {α β : Type*} [Preorder α] {h h' : ℝ} {f g k : α → ℝ}
 
-theorem same (f : α → ℝ) : Vary 0 f f := ⟨0, 0, antitone_const, antitone_const, by simp⟩
-
 theorem swap : Vary h f g → Vary h g f
   | ⟨u, v, a, b, e⟩ => ⟨v, u, b, a, fun x => ⟨(e x).2.1, (e x).1, (e x).2.2.symm⟩⟩
 

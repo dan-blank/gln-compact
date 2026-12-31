@@ -23,16 +23,6 @@ def dv (π : G →* (H →L[ℂ] H)) (j : RealMatrixProduct W ι → G) (X : Rea
   fderiv ℝ (fun a => π (j a) v) (one W ι) X
 def IsWeakLimitOfCombinations (π : G →* (H →L[ℂ] H)) (T : H →L[ℂ] H) : Prop := ∀ v v' u u' : H,
   (∀ g, inner ℂ u (π g v) = inner ℂ u' (π g v')) → inner ℂ u (T v) = inner ℂ u' (T v')
-def StLip : Prop := ∀ (W ι G H : Type) [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι] [Group G]
-  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (π : G →* (H →L[ℂ] H)) (U : Set (RealMatrixProduct W ι))
-  (j : RealMatrixProduct W ι → G), Ctx π U j → ∀ T : H →L[ℂ] H, IsWeakLimitOfCombinations π T →
-  (∀ V : Submodule ℂ H, (∀ v ∈ V, T v = v) → FiniteDimensional ℂ V) → (∃ v, v ≠ 0 ∧ T v = v) →
-  (∀ v, T v = v → IsTwiceDifferentiableVector π j v) → ∀ c : ℝ, ∃ C δ : ℝ, 0 < δ ∧ ∀ v, IsTwiceDifferentiableVector π j v →
-    (∀ w i k, ‖dv π j (ElementaryMatrixAtPlace w i k - ElementaryMatrixAtPlace w k i) v‖ ≤ c * ‖v‖) →
-    ∀ a, ‖a - one W ι‖ < δ → ‖π (j a) v - v‖ ≤ C * ‖a - one W ι‖ * ‖v‖
-def StFd : Prop := ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] (T : H →L[ℂ] H),
-  (∃ M : ℝ, ∀ (k : ℕ) (e : Fin k → H), Orthonormal ℂ e → ∑ i, ‖T (e i)‖ ^ 2 ≤ M) →
-  ∀ V : Submodule ℂ H, (∀ v ∈ V, ‖T v - v‖ ≤ 1 / 2 * ‖v‖) → FiniteDimensional ℂ V
 end EisensteinContinuation.M
 end
 end
@@ -41,29 +31,6 @@ open Filter Topology
 set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.M
-theorem stFd : StFd := by
-  intro H _ _ T ⟨M, hM⟩ V hV
-  by_contra hfd
-  let b := Module.Basis.ofVectorSpace ℂ V
-  have : Infinite (Module.Basis.ofVectorSpaceIndex ℂ V) := by
-    by_contra h
-    have := not_infinite_iff_finite.1 h
-    exact hfd (Module.Finite.of_basis b)
-  have li := b.linearIndependent.comp _ (Infinite.natEmbedding _).injective
-  have on := InnerProductSpace.gramSchmidtNormed_orthonormal li
-  obtain ⟨k, hk⟩ := exists_nat_gt (4 * M)
-  set e := InnerProductSpace.gramSchmidtNormed ℂ (b ∘ Infinite.natEmbedding _)
-  have o2 : Orthonormal ℂ fun i : Fin k => (e i).1 := (on.comp _ Fin.val_injective).comp_linearIsometry V.subtypeₗᵢ
-  have h1 := hM k _ o2
-  have h2 : ∀ i : Fin k, (1 / 4 : ℝ) ≤ ‖T (e i).1‖ ^ 2 := fun i => by
-    have a := hV _ (e i).2
-    have c := o2.1 i
-    have d := norm_sub_norm_le (e i).1 (T (e i).1)
-    rw [norm_sub_rev] at d
-    nlinarith
-  have := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => h2 i
-  simp at this
-  linarith
 variable {W ι : Type} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 theorem mul_assoc' (a b c : RealMatrixProduct W ι) : mul (mul a b) c = mul a (mul b c) := by
   funext w i k
@@ -80,16 +47,6 @@ def mulR (b : RealMatrixProduct W ι) : RealMatrixProduct W ι →L[ℝ] RealMat
     map_add' := fun a c => by funext w i k; simp [mul, add_mul, Finset.sum_add_distrib]
     map_smul' := fun t a => by funext w i k; simp [mul, Finset.mul_sum, mul_assoc] }
 theorem mulL_apply (a b : RealMatrixProduct W ι) : mulL a b = mul a b := rfl
-theorem norm_mul_le' (a b : RealMatrixProduct W ι) : ‖mul a b‖ ≤ Fintype.card ι * (‖a‖ * ‖b‖) := by
-  refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun w => (pi_norm_le_iff_of_nonneg (by positivity)).2
-    fun i => (pi_norm_le_iff_of_nonneg (by positivity)).2 fun k => ?_
-  have e : ∀ (c : RealMatrixProduct W ι) i k, ‖c w i k‖ ≤ ‖c‖ := fun c i k =>
-    (norm_le_pi_norm _ k).trans ((norm_le_pi_norm _ i).trans (norm_le_pi_norm c w))
-  refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun l _ => (norm_mul_le _ _).trans
-    (mul_le_mul (e a i l) (e b l k) (norm_nonneg _) (norm_nonneg _))).trans (by simp))
-theorem expand (X : RealMatrixProduct W ι) : X = ∑ w, ∑ i, ∑ k, X w i k • ElementaryMatrixAtPlace w i k := by
-  funext w i k
-  simp [ElementaryMatrixAtPlace, Finset.sum_apply, ite_and]
 theorem mul_elementaryMatrixAtPlace_mul (p p' : RealMatrixProduct W ι) (w : W) (i k : ι) :
     mul (mul p (ElementaryMatrixAtPlace w i k)) p' = ∑ a, ∑ b, (p w a i * p' w k b) • ElementaryMatrixAtPlace w a b := by
   funext w' a' b'
@@ -212,61 +169,11 @@ theorem contDiff_parametric_setIntegral {A Z X : Type} [NormedAddCommGroup A] [N
       (.of_forall fun h b _ => (h2 (b, z h)).comp b (hasFDerivAt_prodMk_left b (z h)))
     filter_upwards [ae_restrict_mem hK.measurableSet] with h hh b hb using hB (b, z h) ⟨hb, h, hh, rfl⟩
 variable {W ι : Type} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
-theorem contDiff_algebra_mul : ContDiff ℝ 2 fun p : RealMatrixProduct W ι × RealMatrixProduct W ι => mul p.1 p.2 := by
-  unfold mul; fun_prop
-def matrixAlgebraInverse (a : RealMatrixProduct W ι) : RealMatrixProduct W ι := Ring.inverse (mulL a) (one W ι)
-theorem matrixAlgebraInverse_eq {a a' : RealMatrixProduct W ι} (e : mul a a' = one W ι) (e' : mul a' a = one W ι) : matrixAlgebraInverse a = a' := by
-  let u : (RealMatrixProduct W ι →L[ℝ] RealMatrixProduct W ι)ˣ := ⟨mulL a, mulL a', ContinuousLinearMap.ext fun b => by
-    show mul a (mul a' b) = b
-    rw [← mul_assoc', e, one_mul'], ContinuousLinearMap.ext fun b => by
-    show mul a' (mul a b) = b
-    rw [← mul_assoc', e', one_mul']⟩
-  exact (congrArg (fun L : RealMatrixProduct W ι →L[ℝ] RealMatrixProduct W ι => L (one W ι)) (Ring.inverse_unit u)).trans (mul_one' a')
-theorem contDiffAt_matrixAlgebraInverse_one : ContDiffAt ℝ 2 matrixAlgebraInverse (one W ι) := by
-  let m : RealMatrixProduct W ι →L[ℝ] RealMatrixProduct W ι →L[ℝ] RealMatrixProduct W ι := LinearMap.toContinuousLinearMap
-    { toFun := mulL
-      map_add' := fun a b => ContinuousLinearMap.ext fun c => (mulR c).map_add a b
-      map_smul' := fun t a => ContinuousLinearMap.ext fun c => (mulR c).map_smul t a }
-  have e : m (one W ι) = ((1 : (RealMatrixProduct W ι →L[ℝ] RealMatrixProduct W ι)ˣ) : _) := ContinuousLinearMap.ext fun b => one_mul' b
-  exact (ContDiffAt.comp _ (g := Ring.inverse) (by rw [e]; exact contDiffAt_ringInverse ℝ 1)
-    m.contDiff.contDiffAt).clm_apply contDiffAt_const
 variable {G H : Type} [Group G] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {π : G →* (H →L[ℂ] H)} {U : Set (RealMatrixProduct W ι)} {j : RealMatrixProduct W ι → G}
   {X : Type} [Group X] [TopologicalSpace X] [IsTopologicalGroup X] [T2Space X] [LocallyCompactSpace X]
   [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X] {μ : Measure X} [μ.IsMulLeftInvariant]
   [IsLocallyFiniteMeasure μ] {i : X →* G} {η : X → ℂ}
-theorem garding_vector_contDiff_two (c : Ctx π U j) {u : H} (hu : Continuous fun h => π (i h) u) (hs : HasCompactSupport η)
-    {η₁ : RealMatrixProduct W ι → ℂ} (h1 : ContDiff ℝ 2 η₁) {η₂ : X → ℂ} (h2 : Continuous η₂) {r : X → RealMatrixProduct W ι}
-    (hr : Continuous r) (hη : ∀ h, η h = η₁ (r h) * η₂ h) {e : RealMatrixProduct W ι → X} (he : ContinuousAt e (one W ι))
-    (hj : ∀ a ∈ U, j a = i (e a)) (hre : ∀ a ∈ U, ∀ h, r (e a * h) = mul a (r h) ∧ η₂ (e a * h) = η₂ h) :
-    IsTwiceDifferentiableVector π j (∫ h, η h • π (i h) u ∂μ) := by
-  obtain ⟨K₀, hK₀, hn⟩ := exists_compact_mem_nhds (e (one W ι))
-  have cη : Continuous η := (funext hη : η = _) ▸ (h1.continuous.comp hr).mul h2
-  have it := (cη.smul hu).integrable_of_hasCompactSupport (μ := μ) hs.smul_right
-  have cd := contDiff_parametric_setIntegral μ (hK₀.mul hs) (z := fun h => (r h, η₂ h • π (i h) u)) (hr.prodMk (h2.smul hu)) 2 H
-    (fun p : RealMatrixProduct W ι × RealMatrixProduct W ι × H => η₁ (mul p.1 p.2.1) • p.2.2)
-    ((h1.comp (contDiff_algebra_mul.comp (contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)))).smul
-      (contDiff_snd.comp contDiff_snd))
-  refine (cd.contDiffAt.comp _ contDiffAt_matrixAlgebraInverse_one).congr_of_eventuallyEq ?_
-  filter_upwards [c.op.mem_nhds c.one_mem, he.preimage_mem_nhds hn] with a ha hK
-  obtain ⟨a', ha', e1, e2⟩ := c.inv a ha
-  have k : ∀ h, η₁ (mul a' (r (e a * h))) • η₂ (e a * h) • π (i (e a * h)) u = π (j a) (η h • π (i h) u) := fun h => by
-    rw [(hre a ha h).1, (hre a ha h).2, ← mul_assoc', e2, one_mul', smul_smul, ← hη, map_smul, hj a ha, map_mul,
-      π_mul c]
-  show _ = ∫ h in _, η₁ (mul (matrixAlgebraInverse a) (r h)) • η₂ h • π (i h) u ∂μ
-  rw [matrixAlgebraInverse_eq e1 e2, setIntegral_eq_integral_of_forall_compl_eq_zero]
-  · refine ((π (j a)).integral_comp_comm it).symm.trans (Eq.trans ?_ (integral_mul_left_eq_self _ (e a)))
-    exact integral_congr_ae (.of_forall fun h => (k h).symm)
-  · intro h hh
-    have := k ((e a)⁻¹ * h)
-    rw [mul_inv_cancel_left] at this
-    rw [this, image_eq_zero_of_notMem_tsupport fun h' => hh ⟨_, hK, _, h', mul_inv_cancel_left _ _⟩]
-    simp
-theorem isWeakLimitOfCombinations_of_integral {Y : Type} [MeasurableSpace Y] {ν : Measure Y} {k : Y → G} {α : Y → ℂ} {T : H →L[ℂ] H}
-    (hi : ∀ u, Integrable (fun y => α y • π (k y) u) ν) (hT : ∀ u, T u = ∫ y, α y • π (k y) u ∂ν) : IsWeakLimitOfCombinations π T := by
-  intro v v' u u' h
-  rw [hT, hT, ← integral_inner (hi v), ← integral_inner (hi v')]
-  simp only [inner_smul_right, h]
 theorem IsWeakLimitOfCombinations.comp {S T : H →L[ℂ] H} (c : Ctx π U j) (hS : IsWeakLimitOfCombinations π S) (hT : IsWeakLimitOfCombinations π T) : IsWeakLimitOfCombinations π (S.comp T) := by
   intro v v' u u' h
   refine hS _ _ _ _ fun g => ?_
@@ -289,63 +196,8 @@ def rot (w : W) (i k : ι) (t : ℝ) : RealMatrixProduct W ι :=
 theorem of_mul (a b : RealMatrixProduct W ι) (w : W) : of (mul a b w) = of (a w) * of (b w) := by
   ext i k; simp [mul, Matrix.mul_apply]
 theorem of_one (w : W) : of (one W ι w) = (1 : Matrix ι ι ℝ) := by ext i k; simp [one, Matrix.one_apply]
-theorem Y_props (w : W) (i k : ι) (w' : W) : (of (RotationGenerator w i k w'))ᵀ = -of (RotationGenerator w i k w') ∧
-    of (RotationGenerator w i k w') * of (RotationGenerator w i k w') * of (RotationGenerator w i k w') = -of (RotationGenerator w i k w') := by
-  by_cases h : w' = w
-  · have e : of (RotationGenerator w i k w') = single i k (1 : ℝ) - single k i 1 := by
-      ext a b; simp [RotationGenerator, ElementaryMatrixAtPlace, h, single, eq_comm]
-    rw [e]
-    refine ⟨by simp [transpose_single], ?_⟩
-    by_cases hik : i = k
-    · simp [hik]
-    · have h2 : k ≠ i := fun e => hik e.symm
-      simp [mul_sub, sub_mul, single_mul_single_same, single_mul_single_of_ne _ _ _ _ hik,
-        single_mul_single_of_ne _ _ _ _ h2]
-      abel
-  · have e : of (RotationGenerator w i k w') = (0 : Matrix ι ι ℝ) := by ext a b; simp [RotationGenerator, ElementaryMatrixAtPlace, h]
-    simp [e]
-theorem rot_orth (w : W) (i k : ι) (t : ℝ) (w' : W) : of (rot w i k t w') * (of (rot w i k t w'))ᵀ = 1 := by
-  obtain ⟨h1, h2⟩ := Y_props w i k w'
-  have e : of (rot w i k t w') = 1 + Real.sin t • of (RotationGenerator w i k w') +
-      (1 - Real.cos t) • (of (RotationGenerator w i k w') * of (RotationGenerator w i k w')) := by
-    rw [← of_mul, ← of_one w']; rfl
-  rw [e]
-  generalize of (RotationGenerator w i k w') = Y at h1 h2
-  have h3 : Y * (Y * Y) = -Y := by rw [← Matrix.mul_assoc, h2]
-  have h4 : Y * Y * (Y * Y) = -(Y * Y) := by rw [← Matrix.mul_assoc, h2, Matrix.neg_mul]
-  simp only [transpose_add, transpose_smul, transpose_mul, transpose_one, h1, Matrix.neg_mul, Matrix.mul_neg,
-    neg_neg, add_mul, mul_add, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, h2, h3, h4, smul_neg, smul_smul,
-    smul_add]
-  have := Real.sin_sq_add_cos_sq t
-  have e2 : (1 - Real.cos t) * (1 - Real.cos t) = 2 * (1 - Real.cos t) - Real.sin t * Real.sin t := by
-    nlinarith
-  rw [e2]; module
-theorem rot_zero (w : W) (i k : ι) : rot w i k 0 = one W ι := by simp [rot]
-theorem rot_deriv (w : W) (i k : ι) : HasDerivAt (rot w i k) (RotationGenerator w i k) 0 := by
-  have := (((Real.hasDerivAt_sin 0).smul_const (RotationGenerator w i k)).const_add (one W ι)).add
-    (((Real.hasDerivAt_cos 0).const_sub 1).smul_const (mul (RotationGenerator w i k) (RotationGenerator w i k)))
-  exact this.congr_deriv (by simp)
 variable {G H : Type} [Group G] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   {π : G →* (H →L[ℂ] H)} {U : Set (RealMatrixProduct W ι)} {j : RealMatrixProduct W ι → G} {v : H}
-theorem hasDerivAt_rotation_action (c : Ctx π U j) (h : IsTwiceDifferentiableVector π j v) (w i k) :
-    HasDerivAt (fun t => π (j (rot w i k t)) v - v) (dv π j (ElementaryMatrixAtPlace w i k - ElementaryMatrixAtPlace w k i) v) 0 := by
-  have h1 : HasFDerivAt (fun a => π (j a) v) (fderiv ℝ (fun a => π (j a) v) (one W ι)) (rot w i k 0) := by
-    rw [rot_zero]; exact h.dd.hasFDerivAt
-  exact (h1.comp_hasDerivAt 0 (rot_deriv w i k)).sub_const v
-theorem rot_lip (c : Ctx π U j) (h : IsTwiceDifferentiableVector π j v) (w i k) :
-    ∃ C, ∀ᶠ t in 𝓝 (0 : ℝ), ‖π (j (rot w i k t)) v - v‖ ≤ C * |t| := by
-  obtain ⟨C, hC⟩ := (hasDerivAt_rotation_action c h w i k).isBigO_sub.bound
-  refine ⟨C, hC.mono fun t ht => ?_⟩
-  simpa [rot_zero, c.j_one] using ht
-theorem norm_derivVector_rotation_le (c : Ctx π U j) (h : IsTwiceDifferentiableVector π j v) (w i k) {C : ℝ}
-    (hC : ∀ᶠ t in 𝓝 (0 : ℝ), ‖π (j (rot w i k t)) v - v‖ ≤ C * |t|) : ‖dv π j (ElementaryMatrixAtPlace w i k - ElementaryMatrixAtPlace w k i) v‖ ≤ C := by
-  have t := (hasDerivAt_rotation_action c h w i k).tendsto_slope.norm
-  refine le_of_tendsto t ?_
-  filter_upwards [mem_nhdsWithin_of_mem_nhds hC, self_mem_nhdsWithin] with s hs h0
-  have h0' : 0 < |s| := abs_pos.2 h0
-  rw [slope_def_module, norm_smul, rot_zero, c.j_one, map_one]
-  simp only [one_apply_eq_self, sub_self, sub_zero, norm_inv, Real.norm_eq_abs]
-  rw [inv_mul_le_iff₀ h0', mul_comm]; exact hs
 end EisensteinContinuation.M
 end
 end
@@ -435,91 +287,6 @@ theorem Ctx.scalar {T : H →L[ℂ] H} (hT : IsWeakLimitOfCombinations π T)
     have := (e ▸ Submodule.mem_top : v ∈ Z) v hv
     rw [c.inner_casimirAction_left hv hv] at this
     linear_combination -this
-omit c in
-theorem le_of_sq_le_sq' {a b : ℝ} (h : a ^ 2 ≤ b ^ 2) (hb : 0 ≤ b) : a ≤ b := (abs_le_of_sq_le_sq' h hb).2
-omit c in
-theorem stLip : StLip := by
-  intro W ι G H _ _ _ _ _ _ _ _ π U j c T hT fd ⟨v₀, h0, h1⟩ hs c₀
-  obtain ⟨lam, hl⟩ := c.scalar hT fd h0 h1 hs
-  set N : ℝ := Fintype.card W * (Fintype.card ι * Fintype.card ι) with hN
-  set n : ℝ := (Fintype.card ι : ℝ) with hn
-  have n0 : 0 ≤ n := Nat.cast_nonneg _
-  set K := Real.sqrt (N * c₀ ^ 2 + 2 * ‖lam‖)
-  obtain ⟨δ₀, d0, hδ⟩ := Metric.isOpen_iff.1 c.op _ c.one_mem
-  have o1 : ‖one W ι‖ ≤ 1 := (pi_norm_le_iff_of_nonneg zero_le_one).2 fun w =>
-    (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => (pi_norm_le_iff_of_nonneg zero_le_one).2 fun k => by
-      unfold one; split_ifs <;> simp
-  refine ⟨N * K * (n * 2), min δ₀ (1 / (2 * (n + 1))), by positivity, fun v hv hc a ha => ?_⟩
-  have b1 : ∀ w i k, ‖dv π j (ElementaryMatrixAtPlace w i k) v‖ ≤ K * ‖v‖ := fun w i k => by
-    set d : W → ι → ι → H := fun w i k => dv π j (ElementaryMatrixAtPlace w i k) v with hd
-    have e1 : ∀ w i k, ‖d w i k‖ ^ 2 + ‖d w k i‖ ^ 2 ≤ c₀ ^ 2 * ‖v‖ ^ 2 + 2 * (inner ℂ (d w i k) (d w k i)).re :=
-      fun w i k => by
-        have h1 := norm_sub_sq (𝕜 := ℂ) (d w i k) (d w k i)
-        have h2 := hc w i k
-        rw [dv, map_sub] at h2
-        have h3 := pow_le_pow_left₀ (norm_nonneg _) h2 2
-        rw [mul_pow] at h3
-        change ‖d w i k - d w k i‖ ^ 2 ≤ _ at h3
-        simp only [RCLike.re_to_complex] at h1
-        linarith
-    have e2 := Finset.sum_le_sum fun w (_ : w ∈ Finset.univ) => Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) =>
-      Finset.sum_le_sum fun k (_ : k ∈ Finset.univ) => e1 w i k
-    have e3 : ∑ w, ∑ i, ∑ k, (inner ℂ (d w i k) (d w k i)).re ≤ ‖lam‖ * ‖v‖ ^ 2 := by
-      have := (Complex.re_le_norm _).trans_eq (congrArg norm (hl v hv))
-      rw [norm_mul, norm_neg, inner_self_eq_norm_sq_to_K, norm_pow, CasimirForm] at this
-      simpa using this
-    simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at e2
-    have p : ∀ w i k, 0 ≤ ‖d w i k‖ ^ 2 := fun _ _ _ => sq_nonneg _
-    have e4 : ‖d w i k‖ ^ 2 ≤ ∑ w, ∑ i, ∑ k, ‖d w i k‖ ^ 2 :=
-      (Finset.single_le_sum (fun k _ => p w i k) (Finset.mem_univ k)).trans
-        ((Finset.single_le_sum (f := fun i => ∑ k, ‖d w i k‖ ^ 2)
-          (fun i _ => Finset.sum_nonneg fun k _ => p w i k) (Finset.mem_univ i)).trans
-        (Finset.single_le_sum (f := fun w => ∑ i, ∑ k, ‖d w i k‖ ^ 2)
-          (fun w _ => Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun k _ => p w i k) (Finset.mem_univ w)))
-    have e5 : 0 ≤ ∑ w, ∑ i, ∑ k, ‖d w k i‖ ^ 2 :=
-      Finset.sum_nonneg fun w _ => Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun k _ => p w k i
-    refine le_of_sq_le_sq' ?_ (by positivity)
-    rw [mul_pow, Real.sq_sqrt (by positivity), hN]
-    nlinarith
-  have b2 : ∀ X, ‖dv π j X v‖ ≤ N * K * ‖X‖ * ‖v‖ := fun X => by
-    have e : ∀ w i k, ‖X w i k‖ ≤ ‖X‖ := fun w i k =>
-      (norm_le_pi_norm _ k).trans ((norm_le_pi_norm _ i).trans (norm_le_pi_norm X w))
-    conv_lhs => rw [dv, expand X]
-    simp only [map_sum, map_smul]
-    refine (norm_sum_le_of_le _ fun w _ => norm_sum_le_of_le _ fun i _ => norm_sum_le_of_le _ fun k _ =>
-      (norm_smul_le _ _).trans (mul_le_mul (e w i k) (b1 w i k) (norm_nonneg _) (norm_nonneg _))).trans
-      (le_of_eq ?_)
-    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hN]; ring
-  have key : ∀ b ∈ Metric.ball (one W ι) (min δ₀ (1 / (2 * (n + 1)))), ∃ D, HasFDerivAt (fun b => π (j b) v) D b ∧
-      ‖D‖ ≤ N * K * (n * 2) * ‖v‖ := fun b hb => by
-    have hb' := mem_ball_iff_norm.1 hb
-    have bU := hδ (mem_ball_iff_norm.2 (hb'.trans_le (min_le_left _ _)))
-    obtain ⟨b', h', e, e'⟩ := c.inv b bU
-    have nb : ‖b'‖ ≤ 2 := by
-      have q : b' = one W ι - mul b' (b - one W ι) := by
-        rw [← mulL_apply, map_sub, mulL_apply, mulL_apply, e', mul_one']; abel
-      have q1 := norm_mul_le' b' (b - one W ι)
-      have q2 : ‖b'‖ ≤ ‖one W ι‖ + ‖mul b' (b - one W ι)‖ := by
-        conv_lhs => rw [q]
-        exact norm_sub_le _ _
-      have q3 := hb'.trans_le (min_le_right _ _)
-      rw [lt_div_iff₀ (by positivity)] at q3
-      have q4 : n * ‖b - one W ι‖ ≤ 1 / 2 := by nlinarith [norm_nonneg (b - one W ι)]
-      nlinarith [norm_nonneg b']
-    refine ⟨_, c.fd_at hv.dd bU h' e e', ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun Y => ?_⟩
-    show ‖π (j b) (dv π j (mul b' Y) v)‖ ≤ _
-    rw [c.iso]
-    refine (b2 _).trans ?_
-    have := (norm_mul_le' b' Y).trans (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right nb (norm_nonneg Y)) n0)
-    calc _ ≤ N * K * (n * (2 * ‖Y‖)) * ‖v‖ := by gcongr
-      _ = _ := by ring
-  have := (convex_ball (one W ι) _).norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ)
-    (fun b hb => (key b hb).choose_spec.1.differentiableAt)
-    (fun b hb => (key b hb).choose_spec.1.fderiv ▸ (key b hb).choose_spec.2)
-    (Metric.mem_ball_self (by positivity)) (mem_ball_iff_norm.2 ha)
-  rw [c.j_one, map_one] at this
-  exact this.trans (le_of_eq (by ring))
 end EisensteinContinuation.M
 end
 end

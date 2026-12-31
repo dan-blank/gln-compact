@@ -103,15 +103,4 @@ variable (A) in
   leaf_smul := by simp [Torus.smul_def, zpow_add, div_eq_mul_inv, mul_mul_mul_comm, -mul_inv_rev, mul_inv]
   base_smul _ _ := by simp [Odometer.smul_def, div_eq_mul_inv]; ring
 
-theorem tame_poincare (b c : B) : (poincare A b c).Tame (polar A B) := by
-  have n := nef_line (H := Odometer) Torus.polarisation
-  obtain ⟨ν, k, a, e⟩ := (((Map.tame_y A b).add (Map.tame_y A c)).nsmul 2).1
-  have : ((Map.mul A b c).line (Torus.polarisation.line _)).Tame (polar A B) := by
-    refine ⟨⟨_, k, ((Map.div A b c).nef n).add a, fun γ z => ?_⟩, _, 0, (Map.mul A b c).nef n, by simp⟩
-    rw [← e, Line.factor_add, ← mul_assoc]
-    simp only [two_nsmul, Line.factor_add, Map.line_apply_factor, Polarisation.line_factor, Torus.polarisation, ← Units.val_mul]
-    refine congrArg (Units.val · * _) (Additive.ofMul.injective ?_)
-    simp [-zpow_neg, div_eq_mul_inv]; module
-  exact (((this.sub (Map.tame_y A b)).sub (Map.tame_y A c)).nsmul 3).congr fun _ _ => rfl
-
 end SteinbergRankThree.Bundles

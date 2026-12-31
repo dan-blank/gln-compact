@@ -1,4 +1,5 @@
-import ForMathlib.CommutativeAlgebra.Affine.DifferentialIdeal
+import ForMathlib.Derivation.Basic
+import ForMathlib.Polynomial.Divisibility.Relations
 import ForMathlib.Compatibility.Lemmas
 import ForMathlib.Field.Transcendence.AlgebraicIndependent
 import ForMathlib.Derivation.Basic

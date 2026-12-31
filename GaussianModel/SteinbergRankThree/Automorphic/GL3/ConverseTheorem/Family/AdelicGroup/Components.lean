@@ -48,8 +48,6 @@ def part (S : Set (Option (Place k))) : G k n →* G k n := Units.map
       simp only [mul_add, add_mul, one_mul, mul_one, smul_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul, Grp.idem_mul]
       abel }
 
-theorem coe_part (S) (g : G k n) : (part S g).1 = 1 + idem S • (g.1 - 1) := rfl
-
 theorem Grp.part_apply (S) (g : G k n) (i j) : part S g i j = (1 : G k n) i j + idem S * (g i j - (1 : G k n) i j) := rfl
 
 theorem agree_part {w} (h : w ∈ S) (g : G k n) : Agree (part S g) g w := by
@@ -86,10 +84,6 @@ theorem Grp.part_eq (h : ∀ w ∈ S, Agree g a w) (ha : a ∈ SubgroupAtPlaces 
   · exact (agree_part_one hw g).trans (ha w hw).symm
 
 theorem mem_At_iff_part : g ∈ SubgroupAtPlaces k n S ↔ part S g = g := ⟨Grp.part_eq fun _ _ => .rfl, fun h => h ▸ part_mem_At S g⟩
-
-theorem part_part (S S') (g : G k n) : part S (part S' g) = part (S ∩ S') g := by
-  classical
-  refine Grp.ext ?_ fun v => ?_ <;> simp only [Grp.infPart_part, Grp.locPart_part, Set.mem_inter_iff, ite_and]
 
 @[simp] theorem part_univ (g : G k n) : part .univ g = g := mem_At_iff_part.1 fun _ h => (h trivial).elim
 @[simp] theorem part_empty (g : G k n) : part ∅ g = 1 := Grp.part_eq (fun _ h => h.elim) (one_mem _)
@@ -130,26 +124,5 @@ theorem mem_At_finite_iff : g ∈ SubgroupAtPlaces k n {none}ᶜ ↔ infPart g =
 
 theorem commute_atInfinity (a : GL (Fin n) ℂ) (h : infPart g = 1) : Commute (atInfinity a) g :=
   commute_of_At disjoint_compl_right (atInfinity_mem_At a) (mem_At_finite_iff.2 h)
-
-theorem exists_locPart_eq (v : Place k) (a : GL (Fin n) (v.adicCompletion k)) : ∃ g ∈ SubgroupAtPlaces k n {some v}, locPart v g = a := by
-  let f (b : Matrix (Fin n) (Fin n) (v.adicCompletion k)) : Matrix (Fin n) (Fin n) (Adele k) := 1 + (b - 1).map (singleAt v)
-  have h0 (b) : (RingHom.fst _ _).mapMatrix (f b) = 1 := by
-    rw [map_add, map_one, add_eq_left]; ext i j; simp
-  have h1 (b) : (compAt v).mapMatrix (f b) = b := by
-    rw [map_add, map_one, ← eq_sub_iff_add_eq']; exact Matrix.ext fun i j => singleAt_self v _
-  have h2 (b w) (h : w ≠ v) : (compAt w).mapMatrix (f b) = 1 := by
-    rw [map_add, map_one, add_eq_left]; exact Matrix.ext fun i j => singleAt_of_ne h _
-  have inv (b c) (h : b * c = 1) : f b * f c = 1 := by
-    have e0 : (RingHom.fst _ _).mapMatrix (f b * f c) = (RingHom.fst _ (FiniteAdeleRing (𝓞 k) k)).mapMatrix 1 := by
-      rw [map_mul, h0, h0, map_one, one_mul]
-    have e1 (w) : (compAt w).mapMatrix (f b * f c) = (compAt w).mapMatrix 1 := by
-      obtain rfl | hw := eq_or_ne w v
-      · rw [map_mul, h1, h1, h, map_one]
-      · rw [map_mul, h2 _ _ hw, h2 _ _ hw, map_one, one_mul]
-    exact Matrix.ext fun i j => adele_ext (congrFun₂ e0 i j) fun w => congrFun₂ (e1 w) i j
-  refine ⟨⟨f a.1, f a⁻¹.1, inv _ _ a.mul_inv, inv _ _ a.inv_mul⟩, ?_, Units.ext (h1 _)⟩
-  rintro (_ | w) h
-  · rw [agree_none_iff, map_one]; exact Units.ext (h0 _)
-  · rw [agree_some_iff, map_one]; exact Units.ext (h2 _ _ (by simpa using h))
 
 end AutomorphicGLn.Family

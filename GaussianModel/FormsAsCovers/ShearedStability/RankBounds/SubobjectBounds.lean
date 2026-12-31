@@ -37,9 +37,6 @@ theorem Ceil.of_iso (h : Ceil σ δ b E) (e : E ≅ X) : Ceil σ δ b X := fun _
 theorem Floor.ceil (h : Floor σ δ b E) (add : TriAdditive δ) : Ceil σ δ (b + δ E) E := fun _ _ t => by linarith [h t, add t.1]
 theorem Ceil.floor (h : Ceil σ δ c E) (add : TriAdditive δ) : Floor σ δ (c - δ E) E := fun _ _ t => by linarith [h t, add t.1]
 
-theorem Ceil.of_below (add : TriAdditive δ) (h : σ.below (-(π / 2)) E) : Ceil σ δ 0 E :=
-  fun _ _ t => (add.zero ((t.1.below₃ t.2 h).isZero t.3)).le
-
 variable [IsTriangulated D]
 
 theorem _root_.RamanujanBound.IsExt.sum (t : IsExt A E B) (t' : IsExt A' E' B') : ∃ Y, IsExt (A ⊞ A') (E ⊞ E') Y ∧ IsExt B Y B' := by

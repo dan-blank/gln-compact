@@ -3,12 +3,16 @@ import GaussianModel.RankTwo.Square.Kernels.Existence
 import GaussianModel.RankTwo.Square.Crossings.Orbit
 import GaussianModel.RankTwo.Square.Division.Main
 import GaussianModel.RankTwo.Square.Margins.Main
-import GaussianModel.RankTwo.Square.FunctionField.Main
+import GaussianModel.RankTwo.Square.FunctionField.PolynomialJets
+import GaussianModel.RankTwo.Square.FunctionField.Field
 import GaussianModel.RankTwo.Square.FarImages.Main
 import GaussianModel.RankTwo.Square.Interpolation.Main
 import GaussianModel.RankTwo.Square.Reciprocity.Main
 import GaussianModel.RankTwo.Square.FixedPointFunctions.Main
-import GaussianModel.RankTwo.Square.ModerateSize.Main
+import GaussianModel.RankTwo.Square.ModerateSize.RationalFunctions
+import GaussianModel.RankTwo.Square.ModerateSize.SectionReplacement
+import GaussianModel.RankTwo.Square.ModerateSize.Gluing.Main
+import GaussianModel.RankTwo.Square.ModerateSize.Pointwise.Main
 
 namespace RankTwoForms.Square
 open GaussianFoundations GaussianFoundations.Integers

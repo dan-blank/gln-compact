@@ -28,11 +28,6 @@ def Red (x : S.X) (w : ∀ p : ℕ × Nat.Primes, (S.A.res p.2).M.F) : Prop := R
 open Classical in
 def K {σ : Type} [Fintype σ] (Z : σ → IntVariableSeq) (a : σ × Fin R.n → ℝ≥0) : S.X :=
   if h : (∀ α i, Loc (Z α i)) ∧ ∃ x : S.X, ∃ E, R.Hat Z E ∧ S.Red x fun p => S.ζ p (E p) a then h.2.choose else 0
-def tri (x y z : S.A.M.F) : S.A.M.F := hI S.A.mass (N3 ℚ) ![x, y, z] (0, 1)
-def LimitTripleNorm (x y z : S.X) : ℝ := ulim R.U fun i => HCone.nrm (S.tri (S.rep x i) (S.rep y i) (S.rep z i)) / S.lam i
-def finiteIncrement (v : ℕ → ℕ) (y z : S.X) : ℝ :=
-  ulim R.U fun i => S.A.gain (v i) (S.rep y i) (S.rep z i) / ((S.lam i : ℝ) ^ 2 * R.J i)
-
 structure LimPlace : Type 1 where
   B : Type
   [mB : MetricSpace B]

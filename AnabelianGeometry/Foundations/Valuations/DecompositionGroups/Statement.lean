@@ -1,5 +1,6 @@
-import AnabelianGeometry.Foundations.Statements.Tripod.SmallImage
-import AnabelianGeometry.Foundations.LFunctions.CharacterSums.RootsModuloLevel
+import AnabelianGeometry.Foundations.Statements.KummerTheory.LocalCharacters
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.LocalizedPolynomialRing
+import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 
 noncomputable section
 

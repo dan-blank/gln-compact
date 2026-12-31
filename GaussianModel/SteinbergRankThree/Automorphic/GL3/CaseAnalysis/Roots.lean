@@ -12,12 +12,6 @@ open Analysis (Place pnorm Hecke IsUnitary)
 
 variable {K : Type} [Field K] [NumberField K]
 
-theorem large_eq : large = map (pnorm : Place ℚ → ℕ) cofinite := by
-  have e := (Rat.HeightOneSpectrum.primesEquiv (R := NumberField.RingOfIntegers ℚ)).bijective
-  rw [large, ← e.1.tendsto_cofinite.antisymm e.2.le_map_cofinite, map_map, funext GaussianFoundations.Theta.pnorm_rat]; rfl
-
-theorem large_place {P : ℕ → Prop} : (∀ᶠ p in large, P p) ↔ ∀ᶠ v : Place ℚ in cofinite, P (pnorm v) := large_eq ▸ .rfl
-
 theorem isCharacter_iff {χ : Place K → ℂ} : IsCharacter χ ↔ ∃ ψ : Hecke K, ∀ᶠ v in cofinite, χ v = ψ.χ v.asIdeal := by
   have good (ψ : Hecke K) : ∀ᶠ v : Place K in cofinite, IsCoprime v.asIdeal ψ.𝔪 :=
     (Ideal.finite_factors ψ.ne_bot).eventually_cofinite_notMem.mono fun _ => GaussianFoundations.HeckeCharacters₂.coprime_iff.2

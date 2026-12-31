@@ -20,16 +20,7 @@ structure Over [∀ i, Fintype (ι i)] (𝕜 : Coef) (b : Tests α κ ι) : Prop
   bounded : ∃ C, AtMost b C
   mem : ∀ᶠ i in σ.𝒰, ∀ a r u, b a i r u ∈ 𝕜
 
-def passing [∀ i, Fintype (ι i)] {K : Lin} [Tensor K] [Complete K] [AdicAction σ K] (𝕜 : Coef) (Y : α → K.Sub Unit) (b : Tests α κ ι) : ℝ :=
-  portion (adic K 𝕜) (fun a x => Kills (b a) fun i u => (x i u : Cl)) Y .univ
-
-open Classical in
-def copies (S : σ → Type) (b : Tests α κ ι) : Tests α (fun i => S i × κ i) fun i => S i × ι i := fun a i => (1 : Matrix (S i) (S i) Cl) ⊗ₖ b a i
-
 def expo [Finite ν] {n : ℕ} (e : ν → Fin n) : ν →₀ ℕ := Finsupp.equivFunOnFinite.symm fun k => e k
-
-def box [Finite ν] (n : σ → ℕ) (b : Tests α κ ι (MvPolynomial ν Cl)) : Tests α (fun i => (ν → Fin (n i)) × κ i) fun i => (ν → Fin (n i)) × ι i :=
-  fun a i => .of fun r u => (MvPolynomial.monomial (expo u.1) 1 * b a i r.2 u.2).coeff (expo r.1)
 
 variable [CommRing R] [Algebra ℚ_[ℓ] R]
 
@@ -48,12 +39,5 @@ def point (z : Fin 3 → Cl) (m : σ → ℕ) (w : ℝ) (A : α → Addr → ℝ
   jetTestFamily z m w (fun i k => denominatorInv z (m i) fun j => k j) A
 
 def moving [Fintype ν] (z : Fin 3 → Cl) (v : ν → Fin 3 → Cl) (l : Fin 3) : MvPolynomial ν Cl := .C (z l) + ∑ k, .C (v k l) * .X k
-
-def thick [Fintype ν] (z : Fin 3 → Cl) (v : ν → Fin 3 → Cl) (T : ℕ) (m : σ → ℕ) (w : ℝ) (A : α → Addr → ℝ) :=
-  box (fun i => T * σ.N i) (jetTestFamily (moving z v) m w (fun i k => .C (denominatorInv z (m i) fun j => k j)) A)
-
-def Window (V : Set Addr) (H : ℝ) (A : α → Addr → ℝ) : Prop := ∀ a u, 0 < A a u → A a u ≤ H ∧ u ∈ V
-
-def seen (g : G) (A : α → Addr → ℝ) (a : α) (u : Addr) : ℝ := A a (u * g.1.1)
 
 end SteinbergRankThree.Coordinates.Many

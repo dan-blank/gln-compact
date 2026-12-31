@@ -76,12 +76,6 @@ theorem isSecondKindIntegral_zero_iff_regular : IsSecondKindIntegral X V G 0 ↔
 theorem IsSecondKindIntegral.subset (s : V' ⊆ V) : IsSecondKindIntegral X V G u → IsSecondKindIntegral X V' G u :=
   fun ⟨L, H, t, o, θ, m, η, an, pe, e⟩ => ⟨L, H, t, o, θ, m, η, an, pe, fun z h => e z (s h)⟩
 
-theorem IsSecondKindIntegral.period : IsSecondKindIntegral X V G u → ∃ L, tors L = X.M n ∧ ∀ z ∈ V, ∀ z' ∈ V, z' - z ∈ L → G z' = G z + u (z' - z) := by
-  rintro ⟨L, H, t, o, θ, m, η, an, pe, e⟩
-  refine ⟨L, t, fun z hz z' hz' l => ?_⟩
-  rw [(e z hz).2, (e z' hz').2, div_add' _ _ _ (e z hz).1, div_eq_div_iff (e z' hz').1 (e z hz).1]
-  simpa using pe _ l z
-
 theorem IsSecondKindIntegral.pull (A : Matrix n n' k) : Ch X V₀ U₀ → IsSecondKindIntegral X V G u →
     IsSecondKindIntegral X (V₀ ∩ (mat X A *ᵥ ·) ⁻¹' V) (fun z => G (mat X A *ᵥ z)) fun z => u (mat X A *ᵥ z) := by
   rintro ⟨L₀, t₀, c, rfl, -⟩ ⟨L, H, t, o, θ, m, η, an, pe, e⟩

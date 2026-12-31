@@ -32,17 +32,6 @@ theorem smoothing_map (b : ℝ) (A : Λ.Sub ι) (w : ℝ) : smoothing b (φ A) w
 
 end Keeps
 
-variable (Λ Z) in
-structure Flowing where
-  old : SubField Λ
-  new : SubField Λ
-  le : old ≤ new
-  act : Acts Z new
-  act_mem {ι : Type} [Finite ι] (u) {X : Λ.Sub ι} : old X → old (act u X)
-  steps : old.toClass.HasSteps
-  smoothing {A : Λ.Sub Unit} : old A → ∀ b w, old (smoothing b A w)
-  ht_act {ι : Type} [Finite ι] (u) {X : Λ.Sub ι} : old X → Bdl X → Bdl (act u X) ∧ ht (act u X) = Z.exp u * ht X
-
 variable [HasCopies Λ] {Θ : Theta Λ} (N : Cover Θ Z)
 
 theorem cover_ht (u : Z) (x : N.field X) (b : Bdl X) : Bdl (N.act u X) ∧ ht (N.act u X) = Z.exp u * ht X := by

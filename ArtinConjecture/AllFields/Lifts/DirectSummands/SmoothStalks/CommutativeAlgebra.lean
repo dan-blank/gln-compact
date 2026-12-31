@@ -1,4 +1,11 @@
-import ArtinConjecture.AllFields.Lifts.DirectSummands.SmoothSheetStep
+import ArtinConjecture.AllFields.PatchedComplexes.MovedPoints.Stalk
+import ArtinConjecture.AllFields.PatchedComplexes.InitialPoints.Fibre
+import ArtinConjecture.AllFields.PatchedComplexes.MovedPoints.RankStep
+import ArtinConjecture.AllFields.Lifts.Deformations.Defs
+import ArtinConjecture.AllFields.BaseChange.IntersectionLength.RegularIwasawaAlgebra
+import ArtinConjecture.AllFields.Lifts.IwasawaQuotients.TangentVectors
+import ArtinConjecture.AllFields.PatchedComplexes.Units.Basis
+import ArtinConjecture.AllFields.Lifts.TamePrimeDefs
 import ArtinConjecture.AllFields.RigidSpaces.Stalk
 import ArtinConjecture.AllFields.RigidSpaces.RegularLocalRings
 noncomputable section

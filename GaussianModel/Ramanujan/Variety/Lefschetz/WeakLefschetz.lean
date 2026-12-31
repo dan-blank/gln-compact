@@ -102,15 +102,6 @@ theorem exists_eq_toFormal {F : X.formal M I} {g : X.G} (hF : F ∈ M.formalDeg 
   simpa [sub_eq_zero] using e _ (sub_mem (M.proj_mem _ (m (max n i))) (M.proj_mem _ (m n)))
     (by simpa [sub_eq_zero] using ((a (max n i)).mono (le_max_left n i)).symm.trans (a n)) i
 
-theorem LocalWeakLefschetz.finite (w : M.LocalWeakLefschetz I) (g : X.G) : Module.Finite k (M.formalDeg I g) := by
-  obtain ⟨n, s, e, c⟩ := exists_forms_of_closed (isClosed_zeros I) (w g)
-  let φ : X.formal M I →ₗ[k] Fin n → X.formal M I := .pi fun i => (LinearMap.lsmul X.A _ (s i).val).restrictScalars k
-  have fg := Submodule.fg_pi fun i => (M.fg_deg ((s i).deg + g)).map ((X.toFormal M I).restrictScalars k)
-  refine Module.Finite.iff_fg.2 <| Submodule.fg_of_fg_map_injective φ ?_ (Submodule.FG.of_le (M := Fin n → X.formal M I) fg ?_)
-  · exact (injective_iff_map_eq_zero φ).2 fun F h => formal_eq_zero fun x z => (c x z).elim fun i a => ⟨s i, a, congrFun h i⟩
-  · rintro _ ⟨F, hF, rfl⟩ i -
-    exact (exists_numerator hF (s i).mem (e i F hF)).imp fun _ e => ⟨e.1, e.2.symm⟩
-
 theorem LocalWeakLefschetz.of_injOn {N : X.Mod} (w : M.LocalWeakLefschetz I) (f : N ⟶ M) (h : X.InjOn (X.zeros I) f.hom) : N.LocalWeakLefschetz I := fun g x z => by
   obtain ⟨s, hs, e⟩ := w g x z
   obtain ⟨t, ht, e'⟩ := x.exists_denominator (M.deg (s.deg + g)) f.hom.range

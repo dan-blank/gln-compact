@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Conclusion
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.UpperBound
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.TensorEstimate
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Hadamard
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.KatzFunctionalEquation
 import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Values

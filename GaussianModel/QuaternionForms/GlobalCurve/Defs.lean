@@ -2,7 +2,7 @@ import GaussianModel.QuaternionForms.GlobalCurve.TranslationsAndPeriods
 import GaussianModel.QuaternionForms.GlobalCurve.SmallRank
 import GaussianModel.QuaternionForms.Specialisation.Place.Main
 import GaussianModel.QuaternionForms.Disc.Defs
-import GaussianModel.QuaternionForms.Spectral.Unvalued.Main
+import GaussianModel.QuaternionForms.Spectral.Unvalued.Idempotents
 
 noncomputable section
 namespace QuaternionForms

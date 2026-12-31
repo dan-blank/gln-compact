@@ -48,7 +48,6 @@ section
 namespace SolubleTowers.M
 theorem _root_.BundledImplications.L.SO.M.mA (hG : _root_.BundledImplications.A2) : MtA := Sh.mtA (BundledImplications.L.SO.M.I hG)
 theorem _root_.BundledImplications.L.SO.M.xU (hG : _root_.BundledImplications.A2) : ExU := Sh.exU (BundledImplications.L.SO.M.I hG) (BundledImplications.K.LL.LocalLanglandsResults.supercuspidalCorrespondenceExists_of_bundle hG)
-theorem _root_.BundledImplications.L.SO.M.rf (hG : _root_.BundledImplications.A2) : Ref := ref (BundledImplications.L.SO.M.I hG) monI (BundledImplications.L.SO.M.xU hG) (wXb (BundledImplications.L.SO.M.I hG)) art mtE
 end SolubleTowers.M
 end
 section
@@ -82,13 +81,5 @@ section
 namespace NonSolubleDescent.B
 theorem _root_.BundledImplications.L.BundledAuxiliaryAutomorphy.B.O (hG : _root_.BundledImplications.A2) : TotallyRealFunctoriality.Open := (BundledImplications.K.LL.LocalLanglandsResults.op hG)
 theorem _root_.BundledImplications.L.BundledAuxiliaryAutomorphy.B.I (hG : _root_.BundledImplications.A2) : AutomorphicTensorProduct.In := (BundledImplications.L.BundledAuxiliaryAutomorphy.B.O hG).core.gl
-theorem _root_.BundledImplications.L.BundledAuxiliaryAutomorphy.B.au (hG : _root_.BundledImplications.A2) : AuA := auA (BundledImplications.L.BundledAuxiliaryAutomorphy.B.I hG)
-theorem _root_.BundledImplications.L.BundledAuxiliaryAutomorphy.B.ia (hG : _root_.BundledImplications.A2) : ClassFunctionEmbeddingProperties := inA fsA fsR (BundledImplications.L.BundledAuxiliaryAutomorphy.B.au hG) ag fl
-theorem _root_.BundledImplications.L.BundledAuxiliaryAutomorphy.B.ins (hG : _root_.BundledImplications.A2) : Inst := inst (BundledImplications.L.BundledAuxiliaryAutomorphy.B.ia hG) (inB fsA fsR fi (BundledImplications.L.BundledAuxiliaryAutomorphy.B.au hG) fl (BundledImplications.L.BundledAuxiliaryAutomorphy.B.ia hG) (BundledImplications.L.BundledAuxiliaryAutomorphy.B.O hG).aiW (BundledImplications.L.BundledAuxiliaryAutomorphy.B.O hG).bcW) (inC exE fsA fi (BundledImplications.L.BundledAuxiliaryAutomorphy.B.au hG) fl (BundledImplications.L.BundledAuxiliaryAutomorphy.B.ia hG) BaseChangeAndInduction.Main.poleX (BundledImplications.L.BundledAuxiliaryAutomorphy.B.I hG).smo)
-  (inD fsA fsR fi (BundledImplications.L.BundledAuxiliaryAutomorphy.B.au hG) fl (BundledImplications.L.BundledAuxiliaryAutomorphy.B.ia hG) (BundledImplications.L.BundledAuxiliaryAutomorphy.B.O hG).aiW (BundledImplications.L.BundledAuxiliaryAutomorphy.B.O hG).bcW)
-theorem _root_.BundledImplications.L.BundledAuxiliaryAutomorphy.B.rd (hG : _root_.BundledImplications.A2) (hT : TwistedTraceFormulaCriterion) : Red := red hT (BundledImplications.L.BundledAuxiliaryAutomorphy.B.I hG) (BundledImplications.L.BundledAuxiliaryAutomorphy.B.O hG).bcW (BundledImplications.L.BundledAuxiliaryAutomorphy.B.O hG).op4.op3.X2' (WeilDeligneTheory.solvableExtPrescribedCompletions_of_cft_of_cheb ClassFieldsTheory.classFieldTheory_of_reciprocity ClassFieldsTheory.chebotarev_holds₂) (BundledImplications.K.LL.LocalLanglandsResults.supercuspidalCorrespondenceExists_of_bundle hG) LocalLanglandsCorrespondence.M.rs LocalLanglandsCorrespondence.M.rf LocalLanglandsCorrespondence.galA
-  LocalLanglandsCorrespondence.M.is (BundledImplications.L.BundledAuxiliaryAutomorphy.B.au hG) hCj
-theorem _root_.BundledImplications.L.BundledAuxiliaryAutomorphy.B.desc (hG : _root_.BundledImplications.A2) (hT : TwistedTraceFormulaCriterion) : CuspFormDescent₂ := cuspFormDescent_holds A.desc A.crc (BundledImplications.L.BundledAuxiliaryAutomorphy.B.ins hG) (inR (hilbertNinetyDichotomy_of_extC (SolubleTowers.extC SolubleTowers.extA)) ((BundledImplications.L.BundledAuxiliaryAutomorphy.B.rd hG) hT) fsA fsR (BundledImplications.L.BundledAuxiliaryAutomorphy.B.au hG) hCj fl (BundledImplications.L.BundledAuxiliaryAutomorphy.B.I hG) (BundledImplications.L.BundledAuxiliaryAutomorphy.B.I hG).smo)
-  (modEx fsA) invariantCharNormTimesFiniteOrder_holds fsA fsR (BundledImplications.L.BundledAuxiliaryAutomorphy.B.au hG) ag hCj fl
 end NonSolubleDescent.B
 end

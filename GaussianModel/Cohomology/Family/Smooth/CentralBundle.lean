@@ -12,9 +12,6 @@ open GaussianFoundations (Site)
 open GaussianFoundations.Laurent (OpField Lies lying)
 variable {R : Type} [OpField R] {r : ℕ} [NeZero r] {s : Scale r}
 
-variable (R s) in
-abbrev central := ((s.lines R).rankFn 0).comap (FinPart.map (up r R))
-
 theorem exists_further {S T : Set Site} (c : T.Countable) (l : S ⊆ T) : ∃ e : Site ↪ Site, (∀ x : R, Lies S x → copyAlong e x = x) ∧
     (lying R Sᶜ).map (copyAlong e) = lying R Tᶜ := by
   obtain ⟨u, a⟩ := Exact.exists_onto_compl (c.mono l)

@@ -1,1 +1,0 @@
-import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.LengthDefs

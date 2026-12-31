@@ -11,34 +11,6 @@ noncomputable section
 
 namespace Hironaka
 
-structure SmoothStep {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData)
-    (E : List X.IdealSheafData) : Type (u + 1) where
-  center : X.IdealSheafData
-  center_smooth : AlgebraicGeometry.Smooth (center.subschemeι ≫ p)
-  markedOrderReductionField1 : CoordinatesDef1 p center E
-  ideal_vanishes : VanishesAlong I center
-  obj : Scheme.{u}
-  map : obj ⟶ X
-  isBlowup : IsBlowup map center
-  idealUp : obj.IdealSheafData
-  transform_rule : exceptionalIdeal map center * idealUp = I.comap map
-
-namespace SmoothStep
-
-variable {k : Type u} [Field k] {X : Scheme.{u}} {p : X ⟶ Spec (CommRingCat.of k)}
-  {I : X.IdealSheafData} {E : List X.IdealSheafData}
-
-def structMap (s : SmoothStep p I E) : s.obj ⟶ Spec (CommRingCat.of k) := s.map ≫ p
-
-def exceptional (s : SmoothStep p I E) : s.obj.IdealSheafData :=
-  exceptionalIdeal s.map s.center
-
-def boundary (s : SmoothStep p I E) : List s.obj.IdealSheafData :=
-  E.map (strictTransform s.map s.center) ++ [s.exceptional]
-
-end SmoothStep
-
 structure MarkedSeq {k : Type u} [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData)
     (E : List X.IdealSheafData) extends BlowupSeq X where

@@ -126,15 +126,6 @@ theorem addHaar_unique (μ ν : Measure H) [μ.IsAddHaarMeasure] [ν.IsAddHaarMe
   simp [this]
 end add
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι]
-example : (normalizedHaar (Kv n v) Set.univ).IsHaarMeasure := inferInstance
-example : IsProbabilityMeasure (normalizedHaar (Kv n v) Set.univ) := inferInstance
-example : (normalizedHaar (Kv n v) Set.univ).IsMulRightInvariant := inferInstance
-example : (normalizedHaar (Kv n v) Set.univ).IsInvInvariant := inferInstance
-example : IsProbabilityMeasure (normalizedHaar (IntegralGLSubgroup v ι) Set.univ) := inferInstance
-example : IsProbabilityMeasure (normalizedHaar (Kre n) Set.univ) := inferInstance
-example : (haarAny (unipotentRadicalSp (n := n) (wtB n) ℝ)).IsHaarMeasure := inferInstance
-example : (haarAny (unipotentRadicalSp (n := n) (wtB n) (Fv F v))).IsHaarMeasure := inferInstance
-example [IsTotallyReal F] (S0 : Finset (Pl F)) : (haarAny (SAdicSymplecticGroup F S0 n)).IsHaarMeasure := inferInstance
 instance haarGL_haar : (normalizedHaar (GL ι (Fv F v)) (IntegralGLSubgroup v ι)).IsHaarMeasure :=
   (normalizedHaar_spec_of_isCompact_isOpen integralGLSubgroup_compact integralGLSubgroup_open ⟨1, one_mem _⟩).1
 theorem haarGL_K : normalizedHaar (GL ι (Fv F v)) (IntegralGLSubgroup v ι) (IntegralGLSubgroup v ι) = 1 :=

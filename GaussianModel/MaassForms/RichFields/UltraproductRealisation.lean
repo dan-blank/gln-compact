@@ -139,6 +139,4 @@ theorem exists_realisation [Complete L] [IsRich L] [∀ i, Complete (K i)] [l.Ne
     exact F.range_incl.le.trans (SubField.adjoin_le.2 ⟨le_baseConstantPart, fun g => (u g).exchangeable_ultralimit_of_uniformlyExchangeable le⟩)
   exact ⟨w, ⟨j.rich_range.packings.mono le_top, w.mono le_top le_rfl⟩⟩
 
-example (Y : L.Sub ι) (p : Perm Site) : NatExpr (ι × ι) L fun _ : ℕ => ι := { eval := fun c A => (c Y ⊔ A 1 0).tens (A p 3) }
-
 end Maass

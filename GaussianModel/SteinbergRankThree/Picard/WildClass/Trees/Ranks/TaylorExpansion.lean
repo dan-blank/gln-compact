@@ -49,11 +49,6 @@ inductive Flat [Fintype ι] : ((ι → Hs) → Cl) → Prop
 
 variable {φ}
 
-omit [DecidableEq ι] in
-theorem card_idx : ∀ l, Fintype.card (Idx a l) = (l.map fun b => Fintype.card (Jet Hs (a b))).prod
-  | [] => rfl
-  | _ :: l => (Fintype.card_prod ..).trans (congrArg _ (card_idx l))
-
 @[simp] theorem expand_nil : expand φ a [] f = f := (Fintype.sum_unique (ι := Unit) _).trans (mul_one f)
 
 theorem expand_cons : expand φ a (b :: l) f = ∑ e : Jet Hs (a b), expand φ a l (slope φ b e f) * power φ b e :=
@@ -65,13 +60,6 @@ theorem Free.coef (h : Free b f) (k : ∀ c ∈ l, c ≠ b ∧ Free b (φ c)) (d
   | cons c l i =>
     obtain ⟨⟨n, e⟩, k⟩ := List.forall_mem_cons.1 k
     exact i (fun z y => by simp only [slope, e z, update_comm n.symm, h _ y]) k _
-
-theorem free_term (k : ∀ c ∈ l, c ≠ b ∧ Free b (φ c)) (d : Idx a l) : Free b (term φ d) := fun z y => by
-  induction l with
-  | nil => rfl
-  | cons c l i =>
-    obtain ⟨⟨n, e⟩, k⟩ := List.forall_mem_cons.1 k
-    simp [term, power, i k, e z, n]
 
 theorem Sorted.free (s : Sorted φ l) (m : b ∈ l) : Free b (φ b) := by induction s <;> grind
 
@@ -140,13 +128,6 @@ theorem subst (h : Flat 𝕜 φ a l f) (i : IsFn 𝕜 g) {φ'} (k : ι → GL (F
     rw [← q b m, e, Pi.zero_comp, o, mul_zero, o]
 
 theorem mul (h : Flat 𝕜 φ a l f) (i : IsFn 𝕜 g) : Flat 𝕜 φ a l (f * g) := by simpa [mul_comm, Pi.mul_def] using h.subst (φ' := φ) i 1
-
-theorem along (h : Flat 𝕜 φ a [b] f) (k : IsGraph 𝕜 b (φ b)) : taylorAlong (a b) b (φ b) f = 0 := by
-  have t := isLinear_taylorAlong (a := b) k.1 (a b)
-  induction h with
-  | zero => exact t.zero
-  | add h k a b => rw [t.add h.isFn k.isFn, a, b, add_zero]
-  | of m _ e => exact (taylorAlong_eq_zero k.2).2 (List.mem_singleton.1 m ▸ e)
 
 end Flat
 

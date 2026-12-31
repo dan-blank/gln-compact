@@ -73,31 +73,6 @@ theorem Locally.of_mem (k) (a : ∀ v, Measurable (c k v)) (h : ∀ v, s ∈ F.k
   Cuts.only_mem_of_fibres m (fun g v => β v ≤ c k v (F.addr v (δ v) g)) (by have := F.measurable_addr; fun_prop) (Set.toFinite _) fun _ y m g o e =>
     let ⟨v, a, b⟩ := l g (y o) k; (vanishes_of_mem (h v) m fun g o => (congrFun (e g o) v).mpr b).mem a
 
-theorem Locally.of_single {e : κ → V} {ψ : κ → Gt → ℝ} (h : ∀ (S : Finset V) (δ : V → Dˣ) (β : V → ℝ) Z, MeasurableSet Z → (∀ k, e k ∈ S ∧ 0 < β (e k)) →
-    (∀ g ∈ Z, ∀ k, β (e k) ≤ ψ k (F.addr (e k) (δ (e k)) g)) → L.only Z s ∈ L.missing (fun v _ => F.dist v (δ v)) S β) :
-    F.Locally L (fun k => Pi.single (e k) (ψ k)) s := by
-  intro S δ β Z m p l
-  have this (g) (z : g ∈ Z) (k) : e k ∈ S ∧ β (e k) ≤ ψ k (F.addr (e k) (δ (e k)) g) := by
-    obtain ⟨v, a, b⟩ := l g z k
-    obtain rfl : v = e k := by_contra fun n => (p v a).not_ge (by simpa [n] using b)
-    exact ⟨a, by simpa using b⟩
-  obtain rfl | ⟨g, z⟩ := Z.eq_empty_or_nonempty
-  exacts [by simp, h S δ β Z m (fun k => ⟨(this g z k).1, p _ (this g z k).1⟩) fun g z k => (this g z k).2]
-
-theorem Locally.of_taylor {l : List V} {ψ : V → Gt → ℝ} (h : ∀ (δ : V → Dˣ) (t : V → ℝ) Z, MeasurableSet Z →
-    (∀ v ∈ l, ∀ g ∈ Z, t v ≤ ψ v (F.addr v (δ v) g)) → L.only Z ((l.map fun v => L.along v (F.base v (δ v)) (t v)).prod s) = 0) :
-    F.Locally L (fun v : {v // v ∈ l} => Pi.single v.1 (ψ v)) s := .of_single fun S δ β Z m a b => by
-  rw [← sub_zero (L.only Z s), ← h δ β Z m fun v o g z => b g z ⟨v, o⟩]
-  replace a (v) (o : v ∈ l) : v ∈ S := (a ⟨v, o⟩).1
-  clear h b
-  induction l with
-  | nil => simp
-  | cons v l ih =>
-    obtain ⟨a, b⟩ := List.forall_mem_cons.1 a
-    obtain ⟨𝕜, k, -⟩ := F.exists_isGraph v (δ v)
-    rw [List.map_cons, List.prod_cons, Module.End.mul_apply, Cuts.along, Cuts.only_app _ (isOper_taylorAlong (.expo _) k), ← sub_add_sub_cancel]
-    exact add_mem (ih b) (Cuts.Vanishes.mem a (Cuts.vanishes_sub_along (Cuts.only_univ_only m _) k v _))
-
 end Forest
 
 end SteinbergRankThree.Lam

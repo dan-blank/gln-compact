@@ -415,8 +415,6 @@ attribute [local instance] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exis
 attribute [local instance] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero.instIsCentralScalar
 
 open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero (T)
-example (U : P.Opens) : CommRing (T F U) := inferInstance
-
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero.fst_ρ
 
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero.snd_ρ

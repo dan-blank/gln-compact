@@ -63,23 +63,6 @@ theorem HasBoundedErrorDensity.unique (p : NonzeroPrime K → Prop) (δ δ' : �
     push_cast; ring)
   linarith
 
-theorem HasBoundedErrorDensity.hasDirichletDensity (p : NonzeroPrime K → Prop) (δ : ℝ) (hp : HasBoundedErrorDensity p δ) : NumberField.Set.HasDirichletDensity {v | p v} δ := by
-  have key : ∀ (q : NonzeroPrime K → Prop) (c : ℝ), HasBoundedErrorDensity q c → Tendsto
-      (fun s => NumberField.Set.primeIdealZetaSum {v | q v} s / logPole s) (𝓝[>] 1) (𝓝 c) := by
-    intro q c hq
-    obtain ⟨C, hC⟩ := hq
-    rw [← tendsto_sub_nhds_zero_iff]
-    refine squeeze_zero_norm' ?_ (tendsto_logPole.const_div_atTop C)
-    filter_upwards [hC, tendsto_logPole.eventually_gt_atTop 0] with s h1 h2
-    rw [primeSum_primeIndicator, ← Complex.ofReal_sub, Complex.norm_real] at h1
-    rw [div_sub' h2.ne', norm_div, Real.norm_of_nonneg h2.le, mul_comm]
-    exact (div_le_div_iff_of_pos_right h2).2 h1
-  have := (key p δ hp).div (key (fun _ => True) 1 hasBoundedErrorDensity_true) one_ne_zero
-  rw [div_one, Set.ofPred_true] at this
-  refine this.congr' ?_
-  filter_upwards [tendsto_logPole.eventually_gt_atTop 0] with s h2
-  exact div_div_div_cancel_right₀ h2.ne' _ _
-
 theorem finsum_ite_one_eq_card {α : Type} (A : α → Prop) (h : {a | A a}.Finite) :
     (∑ᶠ a, if A a then (1 : ℂ) else 0) = (Nat.card {a // A a} : ℂ) := by
   rw [finsum_eq_sum_of_support_subset _ (s := h.toFinset) (fun a ha => by simp_all)]

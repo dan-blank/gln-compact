@@ -1,4 +1,5 @@
-import ZilberPink.Shimura.HermitianDomains.StronglyOrthogonalComponents
+import ZilberPink.Shimura.Defs
+import ZilberPink.Shimura.HermitianDomains.FunctionalCalculus
 import ZilberPink.Siegel.PointCounting.Statement
 import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.Shimura.LieTheory.Statements

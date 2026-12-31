@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.GenericFibreSheaves
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.KernelFormula.Hypotheses
-import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.ShtukaSquare
 
 noncomputable section
 set_option maxHeartbeats 800000
@@ -54,8 +53,6 @@ def directs : Filter c.Direct := atTop.comap Direct.τ ⊓ c.square.graded.large
 
 abbrev fst : c.R →ₒ c.square.R := c.square.fst
 
-abbrev move (g : c.𝔾) (e : ℚ) (N : SubquotientModule₂ ℚ c.R Λ) : SubquotientModule₂ ℚ c.R Λ := N.along (· - e) (c.act g)
-
 abbrev out (s : {s : ℚ // 0 < s}) (T : ℚ) (X : SubquotientModule₂ (ℚ × ℚ) c.square.R Λ) : SubquotientModule₂ ℚ c.R Λ := (X.slice c.fst (T * s)).along (· * s.1) (c.flow s).inv
 
 def IsLow (𝓡 : Graded ℚ c.R) (G : Gauge Λ) (w : ℚ) (N : SubquotientModule₂ ℚ c.R Λ) : Prop := ∃ 𝒢 m, (∀ g ∈ 𝒢, g ∈ Set.Icc 0 w) ∧ N.Thick 𝓡 G c.Y 𝒢 m
@@ -86,15 +83,9 @@ def scaled (𝓡 : Graded ℚ c.R) : Graded ℚ c.R := 𝓡.comap (.mulRight s.1
 
 theorem scaled_le (h : 𝓡 ≤ sections c.R) : c.scaled s 𝓡 ≤ sections c.R := fun _ _ m => (c.flow s).mem_rat.1 (h _ m)
 
-theorem Direct.large : ∀ᶠ 𝓡 in (sections c.R).large, φ.𝓢.all.Countable → φ.𝓢.Maps 𝓡 Prod.snd φ.Φ := eventually_imp_distrib_left.2 fun h =>
-  (eventually_countable_forall.2 fun a => eventually_countable_forall.2 fun b => (eventually_countable_ball (h.preimage (Prod.mk_right_injective (b - a)))).2
-    fun _ m => Graded.eventually_mem (φ.is.mem_sec m)).mono fun _ h => ⟨φ.is.isRep, h _ _ _⟩
-
 variable {s φ}
 
 namespace IsLow
-
-theorem toOver : c.IsLow 𝓡 G w N → N.Over 𝓡 | ⟨_, _, _, h⟩ => h.1
 
 theorem mono (le : 𝓡₀ ≤ 𝓡) (l : w ≤ w') : c.IsLow 𝓡 G w N → c.IsLow 𝓡₀ G w' N | ⟨_, _, k, h⟩ => ⟨_, _, fun g m => ⟨(k g m).1, (k g m).2.trans l⟩, h.mono le⟩
 

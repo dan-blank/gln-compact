@@ -41,13 +41,3 @@ theorem Defs_red_mem (G : GoodRed E O F Fb) {f : F} (hf : f ∈ G.A) :
 
 variable (E F) in
 def AllDegOne : Prop := ∀ V : HPlace E F, V.deg = 1
-
-def GoodRed.FormRedTo (G : GoodRed E O F Fb) (ω : KaehlerDifferential E F)
-    (ωb : KaehlerDifferential (IsLocalRing.ResidueField O) Fb) : Prop :=
-  ∃ h t' : F, h ∈ G.A ∧ t' ∈ G.A ∧
-    KaehlerDifferential.D (IsLocalRing.ResidueField O) Fb (G.red t') ≠ 0 ∧
-    ω = h • KaehlerDifferential.D E F t' ∧
-    ωb = G.red h • KaehlerDifferential.D (IsLocalRing.ResidueField O) Fb (G.red t')
-
-def GoodRed.IsIntForm (G : GoodRed E O F Fb) (ω : KaehlerDifferential E F) : Prop :=
-  ∃ ωb, G.FormRedTo ω ωb

@@ -6,7 +6,6 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 import Mathlib.Algebra.Homology.ConcreteCategory
 import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.TorsionImage
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.TranslationStability
 import ArtinConjecture.AllFields.Lifts.Classicality.Control.CongruenceSubgroupHomology
 noncomputable section
 open CategoryTheory NumberField Filter Topology ArtinAllFieldsProofs.P3_11
@@ -67,11 +66,6 @@ include H
 theorem keep {x : MonoidAlgebra O (GLa K N)} (off : ∀ h ∈ x.coeff.support, ∀ w, Wild p w → localComponentGL w h = 1) (mem : x ∈ (ArithmeticGroupCohomology.Level.triv O (Off' p N b c.S (Wild p))).hecke)
     (M : Type) [AddCommGroup M] [Module O M] (F) (h : F ∈ SchwartzLifting.A M _ σ) : ArithmeticGroupCohomology.transl (V ⊗[O] M) x F ∈ SchwartzLifting.A M _ σ :=
   ArtinAllFieldsLemmas.HeckeInducedModuleConv.main p _ (Fact.out : p.Prime).ne_zero _ _ _ (mem_tameLevel_iff_isJ H.le) isJt' σ (fun j m => H.triv j fun w => (mem_split.1 m w).1) _ off mem h
-
-theorem const (r : O) : Rep' ι a σ τ ell (.C r) (algebraMap _ _ r) :=
-  ⟨fun h m w _ => by rw [Finset.mem_singleton.1 (Finsupp.support_single_subset m), map_one], algebraMap_mem _ r, fun M _ _ l f F m e => by
-    rw [subst, MvPolynomial.bind₁_C_right, torusHeckeAction_C, AlgHom.commutes, Module.algebraMap_end_apply, ArtinAllFieldsLemmas.SchwartzHomologyAnnihilation.e_smul _ _ _ closed_Up H.opn _ m, ← e]; rfl,
-    by simpa [tr_single] using a.alg (ι r)⟩
 
 theorem mul {s t x y} (h : Rep' ι a σ τ ell s x) (k : Rep' ι a σ τ ell t y) : Rep' ι a σ τ ell (s * t) (x * y) := by
   refine ⟨fun g m w hw => ?_, mul_mem h.2 k.2, fun M _ _ l f F m e => by

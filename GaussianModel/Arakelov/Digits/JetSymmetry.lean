@@ -88,16 +88,7 @@ theorem digits_untwist {y : ∀ p : Σ i, Mono d (t i), V p.1 → R} (h : Digits
 theorem tidy_map {f : ∀ i, (V i → R) →ₗ[R] W i → R} (h : Tidy u (f ·)) : Tidy u fun i => T.map (t i) (f i) :=
   fun _ e _ k => (T.digits_untwist (V := (W <| e ·)) (s.comp e) (h _ (T.digits_twist (s.comp e) k)) :)
 
-theorem framed_jets [∀ i, Fintype (V i)] [CardHasFewDigits u V] {K : ∀ i, Submodule R (V i → R)} (h : Framed u K) : Framed u fun i => T.jets (t i) (K i) :=
-  have ⟨P, tidy, mem, fix⟩ := h.proj; have := cardHasFewDigits_monomials_of_short (d := d) s
-  Framed.top.retract (fun i => T.map _ (P i)) (fun _ => .id) (T.tidy_map s tidy) .id (by simp [mem_jets, mem]) fun i _ m => ⟨trivial, T.twist_ext fun γ => by simp [fix i _ (m γ)]⟩
-
 end Shift
-
-def Resolved (u : I → ℕ) : ℕ → ∀ {V : I → Type}, (∀ i, Submodule R (V i → R)) → Prop
-  | 0, _, K => Framed u K
-  | n + 1, V, K => ∃ (U : I → Type) (_ : ∀ i, Fintype (U i)) (_ : CardHasFewDigits u U) (f : ∀ i, (U i → R) →ₗ[R] V i → R),
-    Tidy u (f ·) ∧ (∀ i x, f i x ∈ K i) ∧ Covers u (f ·) (fun _ => .univ) (K ·) ∧ Resolved u n (f · |>.ker)
 
 variable [∀ i, Fintype (U i)] [CardHasFewDigits u U] [∀ i, Fintype (V i)] [CardHasFewDigits u V] {K : ∀ i, Submodule R (V i → R)} {L : ∀ i, Submodule R (W i → R)} {n : ℕ}
 
@@ -105,67 +96,5 @@ omit [∀ i, Fintype (U i)] [CardHasFewDigits u U] in
 theorem Covers.lift {f : ∀ i, (U i → R) →ₗ[R] W i → R} (c : Covers u (f ·) (fun _ => .univ) (L ·)) (g : ∀ i, (V i → R) →ₗ[R] W i → R) (t : Tidy u (g ·))
     (m : ∀ i x, g i x ∈ L i) : ∃ s : ∀ i, (V i → R) →ₗ[R] U i → R, Tidy u (s ·) ∧ ∀ i x, f i (s i x) = g i x := by
   simpa using Framed.top.lift (L := fun _ => ⊤) c t fun i x _ => m i x
-
-variable (u K L) in
-def Retracts : Prop := ∃ (φ : ∀ i, (V i → R) →ₗ[R] W i → R) (ψ : ∀ i, (W i → R) →ₗ[R] V i → R) (χ : ∀ i, Module.End R (V i → R)),
-  Tidy u (φ ·) ∧ Tidy u (ψ ·) ∧ Tidy u (χ ·) ∧ (∀ i, ∀ x ∈ K i, φ i x ∈ L i ∧ χ i x = 0) ∧ (∀ i, ∀ y ∈ L i, ψ i y ∈ K i) ∧ ∀ i x, x - ψ i (φ i x) - χ i x ∈ K i
-
-theorem Retracts.ker {U' : I → Type} [∀ i, Fintype (U' i)] [CardHasFewDigits u U'] (h : Retracts u K L) {f : ∀ i, (U i → R) →ₗ[R] V i → R} {g : ∀ i, (U' i → R) →ₗ[R] W i → R}
-    (tf : Tidy u (f ·)) (mf : ∀ i x, f i x ∈ K i) (cf : Covers u (f ·) (fun _ => .univ) (K ·))
-    (tg : Tidy u (g ·)) (mg : ∀ i x, g i x ∈ L i) (cg : Covers u (g ·) (fun _ => .univ) (L ·)) : Retracts u (f · |>.ker) (g · |>.ker) := by
-  obtain ⟨φ, ψ, χ, a, b, c, p, q, r⟩ := h
-  obtain ⟨φ', a', p'⟩ := cg.lift (fun i => φ i ∘ₗ f i) (a.comp tf) fun i x => (p i _ (mf i x)).1
-  obtain ⟨ψ', b', q'⟩ := cf.lift (fun i => ψ i ∘ₗ g i) (b.comp tg) fun i x => q i _ (mg i x)
-  obtain ⟨χ', c', r'⟩ := cf.lift (fun i => .id - ψ i ∘ₗ φ i - χ i) ((Tidy.id.sub (b.comp a)).sub c) r
-  exact ⟨φ', ψ', fun i => χ' i ∘ₗ f i, a', b', c'.comp tf, by simp +contextual [p'], by simp +contextual [q'], fun i x => by simp [p', q', r', p i _ (mf i x)]⟩
-
-theorem Resolved.retract (h : Resolved u n L) (k : Retracts u K L) : Resolved u n K := by
-  induction n generalizing V W with obtain ⟨φ, ψ, χ, a, b, c, p, q, r⟩ := id k
-  | zero =>
-    obtain ⟨P, t, mem, fix⟩ := Framed.proj h
-    exact Framed.top.retract (fun i => .id - ψ i ∘ₗ φ i - χ i + ψ i ∘ₗ P i ∘ₗ φ i) (fun _ => .id) (((Tidy.id.sub (b.comp a)).sub c).add (b.comp (t.comp a))) .id
-      (fun i x _ => add_mem (r i x) (q i _ (mem ..))) fun i x m => by simp [fix, p i x m]
-  | succ n ih =>
-    obtain ⟨U, _, _, g, tg, mg, cg, h⟩ := h
-    let f (i) : (V i ⊕ U i → R) →ₗ[R] _ := (.id - ψ i ∘ₗ φ i - χ i) ∘ₗ .funLeft R R .inl + ψ i ∘ₗ g i ∘ₗ .funLeft R R .inr
-    have tf : Tidy u (f ·) := (((Tidy.id.sub (b.comp a)).sub c).comp (.index _)).add (b.comp (tg.comp (.index _)))
-    have mf (i x) : f i x ∈ K i := add_mem (r i _) (q i _ (mg ..))
-    refine ⟨_, _, inferInstance, f, tf, mf, ?cf, ih h (k.ker tf mf ?cf tg mg cg)⟩
-    intro J e y hy m
-    obtain ⟨x, hx, eq⟩ := cg e (a e hy) fun j => (p _ _ (m j)).1
-    exact ⟨fun j => Sum.elim (y j) (x j), (hy.union hx).mono (by simp), fun j => by simp [f, LinearMap.funLeft, (eq j).2, p _ _ (m j)]⟩
-
-theorem Resolved.ker (h : Resolved u (n + 1) K) {f : ∀ i, (U i → R) →ₗ[R] V i → R} (t : Tidy u (f ·)) (m : ∀ i x, f i x ∈ K i)
-    (c : Covers u (f ·) (fun _ => .univ) (K ·)) : Resolved u n (f · |>.ker) :=
-  have ⟨_, _, _, _, t', m', c', h⟩ := h
-  h.retract (Retracts.ker (K := K) (L := K) ⟨fun _ => .id, fun _ => .id, 0, .id, .id, .zero, by simp, by simp, by simp⟩ t m c t' m' c')
-
-theorem Resolved.succ (h : Resolved u n K) : Resolved u (n + 1) K := by
-  induction n generalizing V with
-  | zero =>
-    obtain ⟨P, t, mem, fix⟩ := Framed.proj h
-    exact ⟨V, _, ‹_›, P, t, mem, fun _ _ y h m => ⟨y, h, fun j => ⟨trivial, fix _ _ (m j)⟩⟩,
-      Framed.top.retract (1 - P ·) (fun _ => .id) (Tidy.id.sub t) .id (by simp [fix, mem]) (by simp)⟩
-  | succ n ih => obtain ⟨U, _, s, f, t, m, c, h⟩ := h; exact ⟨U, _, s, f, t, m, c, ih h⟩
-
-theorem Resolved.jets (h : Resolved u n K) (T : Shift R d) (s : Short u t) : Resolved u n fun i => T.jets (t i) (K i) := by
-  have := cardHasFewDigits_monomials_of_short (d := d) s
-  induction n generalizing V with
-  | zero => exact T.framed_jets s h
-  | succ n ih =>
-    obtain ⟨U, _, _, f, tf, m, c, h⟩ := h
-    refine ⟨_, _, inferInstance, fun i => T.map _ (f i), T.tidy_map s tf, by simp [Shift.mem_jets, m], fun J e y hy m => ?_, ?_⟩
-    · obtain ⟨x, hx, eq⟩ := c _ (T.digits_twist (s.comp e) hy) fun p => m p.1 p.2
-      exact ⟨_, T.digits_untwist (V := (U <| e ·)) (s.comp e) hx, fun j => ⟨trivial, T.twist_ext fun γ => by simpa using (eq ⟨j, γ⟩).2⟩⟩
-    convert ih h with i
-    exact (congrArg (Submodule.comap _) T.jets_bot).symm.trans (by ext; simp [Shift.mem_jets, -Shift.jets_bot])
-
-theorem Resolved.inf (h : Resolved u n K) {N : ∀ i, Submodule R (U i → R)} (k : Framed u N) {f : ∀ i, (U i → R) →ₗ[R] V i → R} (t : Tidy u (f ·))
-    (m : ∀ i, ∀ x ∈ N i, f i x ∈ K i) (c : Covers u (f ·) (N ·) (K ·)) : Resolved u (n - 1) fun i => N i ⊓ (f i).ker := by
-  obtain ⟨P, p, mem, fix⟩ := k.proj
-  replace h : Resolved u (n - 1 + 1) K := by cases n; exacts [h.succ, h]
-  refine (h.ker (f := fun i => f i ∘ₗ P i) (t.comp p) (fun i x => m i _ (mem i x))
-    fun _ e _ a b => (c e a b).imp fun x h => ⟨h.1, fun j => ⟨trivial, (congrArg _ (fix _ _ (h.2 j).1)).trans (h.2 j).2⟩⟩).retract ?_
-  exact ⟨fun _ => .id, P, (1 - P ·), .id, p, Tidy.id.sub p, by simp +contextual [fix], by simp [mem], by simp⟩
 
 end Arakelov.Digit

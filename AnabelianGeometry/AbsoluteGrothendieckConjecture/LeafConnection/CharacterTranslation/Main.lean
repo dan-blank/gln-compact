@@ -82,7 +82,5 @@ theorem tr_of_ind (hInd : IndependenceStatement p) : CharacterTranslationIsometr
     rw [this, norm_neg, norm_mul, norm_inv, hy1, inv_one, one_mul]
     exact hy l
 
-theorem tr_main (_ : IsNormProperties p) (hInd : IndependenceStatement p) : CharacterTranslationIsometric p := tr_of_ind hInd
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.Tr

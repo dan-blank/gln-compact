@@ -11,14 +11,6 @@ theorem descend {X Y Z : Type*} [TopologicalSpace X] [CompactSpace X] [Topologic
   have e (x) : f (surjInv s (p x)) = f x := h _ _ (surjInv_eq s _)
   ⟨f ∘ surjInv s, (c.isClosedMap.isQuotientMap c s).continuous_iff.2 (k.congr fun x => (e x).symm), e⟩
 
-theorem equiv_of_same_ker {X Y Z : Type*} [Group X] [Group Y] [Group Z] [TopologicalSpace X] [CompactSpace X] [TopologicalSpace Y] [T2Space Y]
-    [TopologicalSpace Z] [T2Space Z] (p : X →* Y) (c : Continuous p) (s : Surjective p) (f : X →* Z) (k : Continuous f) (t : Surjective f)
-    (h : ∀ x, p x = 1 ↔ f x = 1) : Nonempty (Y ≃ₜ* Z) := by
-  replace h (x y) : p x = p y ↔ f x = f y := by simpa [div_eq_one] using h (x / y)
-  obtain ⟨F, cF, e⟩ := descend c s k fun x y => (h x y).1
-  obtain ⟨P, cP, d⟩ := descend k t c fun x y => (h x y).2
-  exact ⟨⟨⟨F, P, s.forall.2 (by simp [e, d]), t.forall.2 (by simp [e, d])⟩, s.forall₂.2 (by simp only [← map_mul, e, implies_true])⟩, cF, cP⟩
-
 instance instIsTopologicalGroupSubtypeMatrixMemSubmonoidSpecialUnitaryGroupOfIsTopologicalRingOfContinuousStar {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] [StarRing R] [TopologicalSpace R] [IsTopologicalRing R] [ContinuousStar R] :
     IsTopologicalGroup (specialUnitaryGroup n R) where
   continuous_inv := continuous_subtype_val.star.subtype_mk _

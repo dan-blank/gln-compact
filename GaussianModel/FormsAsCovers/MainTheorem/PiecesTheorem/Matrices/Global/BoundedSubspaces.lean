@@ -51,10 +51,6 @@ omit [Serves Y.C F] in
 theorem IsStable.map (h : W.IsStable U 𝒵) {f : ∀ j i, T.Maps M (a i) (b j)} (l : W.IsLinear L U f) : W.IsStable U fun v => (𝒵 v).map (push L f _) :=
   fun _ _ c _ _ ⟨x, m, e⟩ => ⟨_, h c x m, e ▸ l c x⟩
 
-omit [Serves Y.C F] in
-theorem IsStable.inf (h : W.IsStable U 𝒵) {f : ∀ j i, T.Maps M (a i) (a j)} (l : W.IsLinear L U f) : W.IsStable U fun v => 𝒵 v ⊓ (𝒵 v).comap (push L f _) :=
-  fun _ _ c _ x m => ⟨h c x m.1, Submodule.mem_comap.2 (by rw [l c]; exact h c _ m.2)⟩
-
 variable (A : ∀ i, T.Frame L 𝒪 (a i) (k i))
 
 theorem Vectors.exists_stable (p : W.Vectors M a) (plain : ∀ i g, T.IsPlain (p.e i g)) : ∃ (U : Set Site) (𝒵 : _), U.Countable ∧ W.IsStable U 𝒵 ∧ W.Matches A 𝒵 (Mx.img (p.val A)) := by
@@ -146,26 +142,6 @@ theorem exists_vector {x : (Σ i, Fin (k i)) → J} (fix : ∀ i, W.lift (A i).o
 
 variable [DecidableEq ι] {p q : (Σ i, Fin (k i)) → J} (pq : p ⬝ᵥ q = 1) (qp : vecMulVec (j ∘ q) (j ∘ p) = blockDiagonal' fun i => W.lift (A i).one)
 
-variable (j q) in
-abbrev _root_.FormsAsCovers.Summit.Prime.Yoneda.unfolded (z : J) := Mx.img (replicateCol Unit fun r => j (q r * z))
-
 include pq qp
-
-theorem exists_near (x : J) (pos : 0 < ε) : ∃ (V : W.Vectors M a) (b z : J), (∀ i g, T.IsPlain (V.e i g)) ∧ Mx.img (V.val A) = unfolded j q z ∧ IsUnit b ∧ ‖x * b - z‖ ≤ ε := by
-  have val (y : _ → J) (i r) : (W.lift (A i).one *ᵥ (j ∘ (y ⟨i, ·⟩))) r = j (q ⟨i, r⟩ * p ⬝ᵥ y) := by
-    refine (blockDiagonal'_mulVec (fun i => W.lift (A i).one) (j ∘ y) i r).symm.trans ?_
-    rw [← qp]; simp [mulVec, dotProduct, vecMulVec, Finset.mul_sum, mul_assoc]
-  obtain ⟨η, z, small⟩ := exists_pos_mul_lt pos (Fintype.card (Σ i, Fin (k i)))
-  have back : p ⬝ᵥ (q · * x) = x := by simp only [dotProduct, ← mul_assoc, ← Finset.sum_mul]; exact (congrArg (· * x) pq).trans (one_mul x)
-  obtain ⟨V, b, z, plain, eq, unit, near⟩ := h.exists_vector A gen (x := (q · * x)) (fun i => funext fun r => (val (q · * x) i r).trans (by rw [back]; rfl)) z
-  obtain ⟨w, e⟩ : j ∘ z ∈ Mx.img (V.val A) := eq.ge ⟨1, by ext; simp [mulVec, dotProduct]⟩
-  refine ⟨V, b, p ⬝ᵥ z, plain, eq.trans (congrArg (Mx.img <| replicateCol _ ·) (funext fun ⟨i, r⟩ => .trans ?_ (val z i r))), unit, ?_⟩
-  · have k : j ∘ (z ⟨i, ·⟩) = W.lift (mx (A i).G (V.e i)) *ᵥ (.of (V.y ⟨i, ·⟩) *ᵥ w) := by rw [mulVec_mulVec]; exact funext fun r => congrFun e.symm ⟨i, r⟩
-    refine (congrFun k r).trans ?_
-    have fix : (A i).one * mx (A i).G (V.e i) = mx (A i).G (V.e i) := Matrix.ext fun r g => congrFun ((A i).fix (V.e i g)) r
-    rw [k, mulVec_mulVec _ (W.lift (A i).one), ← Matrix.map_mul, fix]
-  rw [← back, dotProduct, dotProduct, Finset.sum_mul, ← Finset.sum_sub_distrib]
-  refine (norm_sum_le ..).trans ((Finset.sum_le_card_nsmul _ _ η fun r _ => ?_).trans ((nsmul_eq_mul ..).trans_le small.le))
-  rw [mul_assoc, ← mul_sub]; exact (Laurent.rank_mul_le_right ..).trans (near r)
 
 end FormsAsCovers.Summit.Prime.Yoneda.Plane.Bounds

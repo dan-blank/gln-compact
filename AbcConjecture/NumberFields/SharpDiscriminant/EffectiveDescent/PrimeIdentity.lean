@@ -2,7 +2,8 @@ module
 public import AbcConjecture.NumberFields.UniformInequality.ExplicitBounds
 public import AbcConjecture.NumberFields.SharpDiscriminant.Statements.AuxiliaryPolynomial
 public import AbcConjecture.NumberFields.SharpDiscriminant.Statements.RationalSystems
-public import AbcConjecture.NumberFields.SharpDiscriminant.DescentToRationals.WittVectors
+public import AbcConjecture.NumberFields.SharpDiscriminant.Statements.ProductFormulas
+public import AbcConjecture.NumberFields.Vojta.Cover.Statement
 public import AbcConjecture.NumberFields.Vojta.Cover.RootJets
 
 @[expose] public section

@@ -105,12 +105,6 @@ theorem mono {P' e'} {Γ' : L.Sub ι} (h' : IsApproxLimit P' e' Γ') (k : ∀ X,
   h.map_le h' continuous_id zero_le_one (by simpa using k)
 
 theorem unique (h' : IsApproxLimit P e A) : Γ = A := le_antisymm (h.mono h' (by simp)) (h'.mono h (by simp))
-theorem semicontinuous {ε : ℝ} (p : 0 < ε) :
-    ∃ δ > 0, ∀ {P' e' Γ'}, IsApproxLimit P' e' Γ' → (∀ X, P' X → P X ∧ e X ≤ e' X + δ) → exc Γ' Γ ≤ ε := by
-  obtain ⟨δ, d, c⟩ := h.contains ε p
-  exact ⟨_, half_pos d, fun h' k => h'.of_closed (p := (exc · Γ ≤ ε)) (isClosed_le (by fun_prop) continuous_const) (half_pos d)
-    fun X x u => (c X (k X x).1 (by linarith [(k X x).2])).le⟩
-
 end IsApproxLimit
 end Ranked
 

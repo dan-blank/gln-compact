@@ -13,10 +13,6 @@ def inner (z υ : P → ℝ) : P → ℝ := (2 : ℝ) • z - (3 : ℝ) • υ
 
 def outer (z υ : P → ℝ) : P → ℝ := (3 : ℝ) • υ - z
 
-def IsFactor (Y : Space P) (z Z g : P → ℝ) : Prop := ∃ R ≥ (1 : ℝ), (∀ p, |g p| ≤ R) ∧ Y.Dominates (R • Z) (z * g) ∧ Y.Dominates (R • Z) (z * g ^ 2)
-
-abbrev Series (P : Type) := ℕ → List ((P → ℝ) × Tests.Poly P)
-
 structure Data (Y : Space P) where
   (z υ : P → ℝ)
   (V E τ : P → ℝ)

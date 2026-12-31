@@ -29,10 +29,6 @@ theorem trdeg_adjoin_le_of_isAlgebraic_image {E E' : Type} [Field E] [Field E'] 
   rw [← trdeg_adjoin_add_trdeg_adjoin_eq_union, h2, add_zero, h3] at h1
   exact h1
 
-theorem trdeg_adjoin_tower {E : Type} [Field E] [CharZero E] (S T : Set E) :
-    Algebra.trdeg ℚ (adjoin ℚ S) + Algebra.trdeg (adjoin ℚ S) (adjoin (adjoin ℚ S) T) = Algebra.trdeg ℚ (adjoin ℚ (S ∪ T)) :=
-  trdeg_adjoin_add_trdeg_adjoin_eq_union S T
-
 theorem trdeg_adjoin_singleton_of_transcendental {E : Type} [Field E] [CharZero E] (x : E) (h : Transcendental ℚ x) : Algebra.trdeg ℚ (adjoin ℚ {x}) = 1 := by
   set K := adjoin ℚ ({x} : Set E)
   let y : K := ⟨x, mem_adjoin_simple_self ℚ x⟩

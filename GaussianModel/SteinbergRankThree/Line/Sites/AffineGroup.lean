@@ -98,19 +98,11 @@ instance : Points F.Affine (Away v) where
   unbounded x := by rw [far_affine]; exact .of_forall (MulAction.exists_smul_eq F.Affine x)
 
 variable (F) in
-theorem exists_stabilizer : ∃ g : F.Affine, g • x = x ∧ ¬IsOfFinOrder g :=
-  let ⟨f, h⟩ := Circle.exists_infinite_order F
-  ⟨F.affine (x - f • x, f), by simp, fun k => h (F.multiplier.isOfFinOrder k)⟩
-
-variable (F) in
 def conjAffine (t : (Away v)ˣ) : F.Affine ≃ₜ* F.Affine :=
   .mk' (F.affine.symm.trans (((Homeomorph.smul t).prodCongr (.refl _)).trans F.affine)) fun g h =>
     Prod.ext ((smul_add t g.1 _).trans (congrArg (t • g.1 + ·) (g.2.idele_smul_comm t h.1))) rfl
 
 @[simp] theorem conjAffine_affine (t) : F.conjAffine t (F.affine (c, f)) = F.affine (t • c, f) := rfl
-
-theorem conjAffine_smul (t g) : F.conjAffine t g • t • x = t • g • x := by
-  obtain ⟨c, f, rfl⟩ := exists_affine g; simp [f.idele_smul_comm t]
 
 variable (F) in
 def toDiv : Divisor F.Affine (Away v) ≃+o Div v where

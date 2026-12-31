@@ -28,9 +28,6 @@ def strict : S → ℝ := fun p => max (band (d p) ψ - (c p).zp N) 0
 theorem band_eq_zero_of_not_isFinite₂ {c : Chain m} (f : c.IsFixed) (no : ¬Graph.IsFinite c) : band c ψ = 0 := by
   simp [band, fun σ => not_imp_comm.1 (Graph.isFinite_of_graph (σ := σ) f) no]
 
-theorem finite_of_strict (V : IsChains d) {p : S} (q : 0 < strict N S c d ψ p) : Graph.IsFinite (d p) :=
-  by_contra fun no => by simp [strict, band_eq_zero_of_not_isFinite₂ (V.fixed p) no, (c p).fibreWeight_nonneg N] at q
-
 theorem band_mem_div (V : IsChains d) (fin : ∀ p ∈ S, (d p).z = 0 ∨ (d p).mirror.z = 0) (s : ContDiff ℝ ∞ ψ) (k : HasCompactSupport ψ) :
     (fun p : S => band (d p) ψ) ∈ (space S).Div ∧ ∃ v ∈ (space S).Convex, ∀ p : S, max (band (d p) ψ) 0 = max (-v p) 0 := by
   have one {ψ} (s : ContDiff ℝ ∞ ψ) (k : HasCompactSupport ψ) : ∃ v ∈ (space S).Convex, ∀ p : S, max (band (d p) ψ) 0 = max (-v p) 0 := by

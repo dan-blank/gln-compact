@@ -136,26 +136,4 @@ theorem exists_solutions : ∃ T ∈ C.frames, T.width = s * M / 2 ∧ Disjoint 
   · exact le_trans (by nlinarith [(count_sub E (X := X m) s0 q).2]) (le_abs_self _)
   · exact le_trans (by nlinarith [(count_sub E (X := X m) s0 q).1]) (abs_nonneg _)
 
-theorem isTheta (u : Dial L) (ru : Disjoint R u.sites) (c0 : 0 ≤ c) {O : ℝ → Set (Plane ℓ)} {B} {V : Plane ℓ → ℕ → L.Sub Unit} (n : ∀ ε > 0, O ε ∈ 𝓝 0)
-    (f : B ∈ cocompact _) (ov : ∀ v ∈ B, ∀ m, On (R ∪ u.sites) (V v m)) (half : ∀ v ∈ B, ∀ᶠ m in atTop, rk (V v m) = 1 / 2)
-    (near : ∀ ε > 0, ∀ v ∈ B, ∀ᶠ m : ℕ in atTop, ∀ a ∈ disc ℓ (m + j), addr ℓ a - v ∈ O ε → μ (addr ℓ a) = ⊤ ∧ exc (value 𝓜 u (X m) s (e a)) (V v m) ≤ ε) :
-    IsTheta C emb μ M s c (R ∪ u.sites) O B fun v => red hat (V v) := by
-  refine ⟨cR.union u.countable, n, f, fun v => On.inl (o v), fun v m => on_red (.of_forall (ov v m)),
-    fun v m => tendsto_nhds_unique (tendsto_rk_red ..) (tendsto_nhds_of_eventually_eq (le (half v m))), fun w l => ?_⟩
-  have p := (mul_pos s0 h.pos).trans l
-  obtain ⟨T, m, rfl, d, P, r⟩ := br j _ (cR.union u.countable) w p
-  obtain ⟨S, sub, -, rank, follows⟩ := exists_sections hat E r.sites u s0 c0 (X := X)
-    (fun m => e.surjective.forall.2 fun a => by rw [b]; split; exacts [o _, Class.top _]) ru d (tendsto_unit E he r p r.width)
-    (tendsto_unit E he r p (c := s * M) (by simpa only [mul_div_assoc] using ((h.tendsto_card b).mono_left le).const_mul s))
-    (mul_lt_mul_of_pos_left l T.unit_pos) (le ((h.eventually_mean b).and big))
-  obtain ⟨l₀, l₁⟩ := red_le (s := s) E he const b o r (d.mono_left Set.subset_union_left)
-  refine ⟨T, m, rfl, d, S, sub.trans l₀, by linarith, fun D Y y q => sub.trans (l₁ D Y y q), fun ε q α thin v i => ?_⟩
-  rw [K_eq he r]
-  refine (follows (η := ε) (ε := ε) (fun _ => sample_nonneg e _ _) (tendsto_unit E he r p ((tendsto_sample e j _).mono_left le))
-    (fun m => On.compl (ov v i m) d.symm) (le ((near ε q v i).mono fun m near x n => ?_))).trans (by rw [Divisor.mass_about]; linarith)
-  obtain ⟨a, i, rfl, q, n⟩ := of_sample e n
-  rw [about_apply] at q n
-  obtain ⟨t, l⟩ := near a i (thin _ n).1
-  exact ⟨q ▸ (thin _ n).2, by simp [b m, t], l⟩
-
 end Maass.Legs.Theta

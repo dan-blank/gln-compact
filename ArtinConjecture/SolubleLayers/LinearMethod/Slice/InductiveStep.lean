@@ -1,6 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Slice.Domination
 import ArtinConjecture.SolubleLayers.LinearMethod.Slice.ArcPolynomials
-import ArtinConjecture.SolubleLayers.TwistPolynomials.CanonicalMatrices.FreeVariation
+import ArtinConjecture.SolubleLayers.TwistPolynomials.CanonicalMatrices.Towers
 noncomputable section
 namespace ArtinSoluble.L.SliceTheory
 open Function Charts

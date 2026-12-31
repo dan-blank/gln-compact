@@ -31,13 +31,6 @@ theorem Nondeg.semisimple (h : Nondeg A) : IsSemisimpleRing A := by
   rw [hk] at this
   exact trace_nil ⟨k, congrArg Subtype.val this⟩
 
-variable (A) in
-structure Minimal (e : Matrix n n K) : Prop where
-  mem : e ∈ A
-  idem : e * e = e
-  ne : e ≠ 0
-  corner : ∀ x ∈ A, ∃ c : K, e * x * e = c • e
-
 variable [CharZero K]
 
 variable {Γ : Type} [Group Γ] (ρ : Γ →* Matrix n n K) (N : Subgroup Γ)

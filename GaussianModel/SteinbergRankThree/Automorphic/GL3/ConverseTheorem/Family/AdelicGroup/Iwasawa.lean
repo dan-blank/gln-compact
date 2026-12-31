@@ -175,11 +175,6 @@ theorem torus_div_mem {t t' : Fin n → (Adele k)ˣ}
   · rw [Pi.mul_apply, Units.val_mul, Prod.snd_mul, fin_mul_apply, map_mul, (h i).2, Pi.inv_apply, val_inv,
       inv_mul_cancel₀ (val_pos _ v).ne']
 
-theorem exists_lower (e : r + s = n) (hu : u ∈ Uni k n) (t) : ∃ h x g', invTranspose₃ (u * torus t) = block e h x g' :=
-  exists_block e fun i j => by
-    rw [invTranspose_eq, transp_apply, mul_inv_rev, ← map_inv, torus_mul_apply, (mem_Uni.1 (inv_mem hu)).1 (by
-      change i.1 < r + j.1; omega), mul_zero]
-
 theorem exists_part_torus (S : Set (Option (Place k))) (t : Fin n → (Adele k)ˣ) :
     ∃ t', part S (torus t) = torus t' ∧ ∀ i, (t' i).1 = 1 + idem S * ((t i).1 - 1) := by
   refine ⟨fun i => .mkOfMulEqOne (1 + idem S * ((t i).1 - 1)) (1 + idem S * ((t i)⁻¹.1 - 1)) ?_,
@@ -227,34 +222,5 @@ theorem iwasawa_real [IsImaginaryQuadratic k] (h : g ∈ real k n) :
   change _ = ‖((Real.exp (x i) : ℝ) : ℂ)‖
   rw [Real.exp_log (norm_pos_iff.2 (fst_ne_zero _))]
   simp
-
-theorem iwasawa_unique {u' κ' : G k n} {t t'} (hu : u ∈ Uni k n) (hu' : u' ∈ Uni k n) (hκ : κ ∈ Kmax k n) (hκ' : κ' ∈ Kmax k n)
-    (h : u * torus t * κ = u' * torus t' * κ') (i) :
-    ‖(t i).1.1‖ = ‖(t' i).1.1‖ ∧ ∀ v, Valued.v ((t i).1.2 v) = Valued.v ((t' i).1.2 v) := by
-  have key {u u' κ κ' : G k n} {t t'} (hu : u ∈ Uni k n) (hu' : u' ∈ Uni k n) (hκ : κ ∈ Kmax k n) (hκ' : κ' ∈ Kmax k n)
-      (h : u * torus t * κ = u' * torus t' * κ') :
-      ‖(t i).1.1‖ ≤ ‖(t' i).1.1‖ ∧ ∀ v, Valued.v ((t i).1.2 v) ≤ Valued.v ((t' i).1.2 v) := by
-    have e : u'⁻¹ * u * torus t = torus t' * (κ' * κ⁻¹) := by rw [mul_assoc, eq_mul_inv_of_mul_eq h]; group
-    have e : (u'⁻¹ * u * torus t : G k n) i i = (torus t' * (κ' * κ⁻¹) : G k n) i i := by rw [e]
-    rw [mul_torus_apply, torus_mul_apply, (mem_Uni.1 (mul_mem (inv_mem hu') hu)).2, one_mul] at e
-    have m := mul_mem hκ' (inv_mem hκ)
-    simp only [e, Prod.fst_mul, Prod.snd_mul, fin_mul_apply, norm_mul, map_mul]
-    exact ⟨mul_le_of_le_one_right (norm_nonneg _) (norm_le_of_mem_maximalCompact m i i), fun v => mul_le_of_le_one_right' (isInt_of_mem_maximalCompact m i i v)⟩
-  have h1 := key hu hu' hκ hκ' h
-  have h2 := key hu' hu hκ' hκ h.symm
-  exact ⟨h1.1.antisymm h2.1, fun v => (h1.2 v).antisymm (h2.2 v)⟩
-
-theorem iwasawa_block (e : r + s = n) (g : G k n) : ∃ h x g', ∃ κ ∈ Kmax k n, g = block e h x g' * κ := by
-  obtain ⟨u, hu, t, κ, hκ, eq, -⟩ := iwasawa (invTranspose₃ g)
-  obtain ⟨h, x, g', eb⟩ := exists_lower e hu t
-  exact ⟨h, x, g', invTranspose₃ κ, transp_mem_maximalCompact (inv_mem hκ), by rw [← eb, ← map_mul, ← eq, invTranspose_invTranspose₁₂]⟩
-
-theorem iwasawa_block_real [IsImaginaryQuadratic k] (e : r + s = n) (hg : g ∈ real k n) : ∃ h ∈ real k r, ∃ x, ∃ g' ∈ real k s,
-    ∃ κ ∈ real k n ⊓ Kmax k n, (∀ i j, x i j ∈ realAdeles k) ∧ g = block e h x g' * κ := by
-  obtain ⟨u, hu, y, d, κ, hκ, eq⟩ := iwasawa_real (g := invTranspose₃ g) (transp_mem_real (inv_mem hg))
-  obtain ⟨h, x, g', eb⟩ := exists_lower e hu.2 fun i => realUnit k (y i) (d i)
-  obtain ⟨h1, h2, h3⟩ := (block_mem_real e h x g').1 (eb ▸ transp_mem_real (inv_mem (mul_mem hu.1 (torus_realUnit_mem_real y d))))
-  exact ⟨h, h1, x, g', h3, invTranspose₃ κ, ⟨transp_mem_real (inv_mem hκ).1, transp_mem_maximalCompact (inv_mem hκ).2⟩, h2,
-    by rw [← eb, ← map_mul, ← eq, invTranspose_invTranspose₁₂]⟩
 
 end AutomorphicGLn.Family

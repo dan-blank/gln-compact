@@ -6,8 +6,6 @@ open Finset
 variable {ι : Type} [LinearOrder ι] [Fintype ι] {R : Type} [CommRing R] {M M' : Matrix ι ι R}
 local notation "lin" => ExteriorAlgebra.ι (M := ι → R) R
 
-lemma IsAlt.sub (h : IsAlt M) (h' : IsAlt M') : IsAlt (M - M') :=
-  ⟨fun i => by simp [h.1, h'.1], fun i j => by simp [h.2 i j, h'.2 i j]; ring⟩
 def xx (i j : ι) : Subalgebra.center R (GrassmannAlgebra R ι) := ⟨gen i * gen j, Subalgebra.mem_center_iff.2 fun u => by
   induction u using ExteriorAlgebra.induction with
   | algebraMap r => exact Algebra.commutes _ _

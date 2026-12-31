@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.FormsAtInfinity.ExactTest.ClosedFormTest
+import GaussianModel.FormsAsCovers.FormsAtInfinity.ThomForm.ClosedFormDecomposition
+import GaussianModel.FormsAsCovers.FormsAtInfinity.Norm.Main
 import GaussianModel.FormsAsCovers.FormsAtInfinity.ThomForm.CuspFormDecay
 import GaussianModel.FormsAsCovers.FormsAtInfinity.Polarisation.Main
 import GaussianModel.FormsAsCovers.FormsAtInfinity.Polarisation.GaussianPlanarChains

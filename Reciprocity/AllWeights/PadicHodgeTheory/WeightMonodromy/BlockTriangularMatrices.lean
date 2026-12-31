@@ -26,8 +26,6 @@ theorem grade_map (A : Matrix l m R) {f : R → S} (zero : f 0 = 0) : grade lam 
 theorem IsTri.map {A : Matrix l m R} (h : IsTri lam μ A) {f : R → S} (zero : f 0 = 0) : IsTri lam μ (A.map f) := fun a b hab => by
   rw [Matrix.map_apply, h a b hab, zero]
 
-theorem IsTri.zero : IsTri lam μ (0 : Matrix l m R) := fun _ _ _ => rfl
-
 theorem IsTri.neg {A : Matrix l m R} (h : IsTri lam μ A) : IsTri lam μ (-A) := fun a b hab => by
   rw [Matrix.neg_apply, h a b hab, neg_zero]
 

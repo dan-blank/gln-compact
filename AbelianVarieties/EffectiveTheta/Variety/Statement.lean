@@ -1,2 +1,0 @@
-import AbelianVarieties.EffectiveTheta.Theta.Parts
-import AbelianVarieties.ThetaFunctions.Exponential.AbelianVariety

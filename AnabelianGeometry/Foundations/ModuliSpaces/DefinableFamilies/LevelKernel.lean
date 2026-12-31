@@ -1,7 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.ModuliSpaces.DefinableFamilies.Spaces
+import AnabelianGeometry.Foundations.LFunctions.OrbitEulerProducts.Statement
 import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.CanonicalBasis
-import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.Base
 
 noncomputable section
 

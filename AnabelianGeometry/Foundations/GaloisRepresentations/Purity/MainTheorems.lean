@@ -62,8 +62,6 @@ import AnabelianGeometry.Foundations.EtaleCohomology.TraceMeans.Main
 import AnabelianGeometry.Foundations.EtaleCohomology.ArtinSchreierTwist.Main
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part02
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part01
-import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldBaseChange.ClosureIdentification
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.GenericPurity
 namespace PadicSections.G.PurityGeneralLinear
 theorem purityMain_wd : PadicSections.G.FunctionFieldLFunctionRoots.WeilDifferentialExists :=
   PadicSections.G.FunctionFieldLFunctionRoots.weilDifferentialExists_holds PadicSections.G.FunctionFieldLFunctionRoots.base_holds

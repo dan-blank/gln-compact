@@ -33,10 +33,4 @@ def DoubledUnitaryGroup (N : ℕ) : Subgroup (GL (Fin N ⊕ Fin N) A) where
       _ = (dag c (a⁻¹).1 * dag c a.1) * J N * (a.1 * (a⁻¹).1) := by simp only [Matrix.mul_assoc]
       _ = J N := by rw [h1, h2, Matrix.one_mul, Matrix.mul_one]
 
-structure Psi (A : Type) [CommRing A] (c : A ≃+* A) where
-  ψ : AddChar A ℂ
-  inv : ∀ a, ψ (c a) = ψ a
-  nontriv : ∃ a, ψ a ≠ 1
-  norm_one : ∀ a, ‖ψ a‖ = 1
-
 end ArtinGalois.UnitaryWeilRepresentation

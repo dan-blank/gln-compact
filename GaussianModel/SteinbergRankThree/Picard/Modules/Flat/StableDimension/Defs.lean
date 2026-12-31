@@ -180,13 +180,6 @@ def Acyclic (𝓕 : Family V) (κ : ℕ → ℝ) (Y : ℕ → Sys Ω := 1) : Pro
   letI A₁ n := Lin.Sub.pi fun b => (s.X₁ b).kernel n
   𝓕.dimOf κ s.graph (fun n => (A n).prod (A₁ n)) Y ≤ 𝓕.dimOf κ s.boundaries A Y + 𝓕.dimOf κ (fun n => (s.graph n).map .snd) A₁ Y
 
-structure Real (𝓕 : Family V) (κ ω : ℕ → ℝ) where
-  M : ι → ℕ → Ω.Sub Unit
-  M₁ : β → ℕ → Ω.Sub Unit
-  realised₀ (a) : ∃ M, (s.X₀ a).Realised 𝓕 κ ω M
-  realised (i) : (s.X i).Realised 𝓕 κ ω (M i)
-  realised₁ (b) : (s.X₁ b).Realised 𝓕 κ ω (M₁ b)
-
 end Spot
 
 end

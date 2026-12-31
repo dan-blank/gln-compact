@@ -81,14 +81,6 @@ structure AreBandCutoffProfiles (η : ℝ) (ψ ρ : ℝ → ℝ) : Prop where
   one (t) : |t| ≤ η → ρ t = 1
   wide (t) : ρ t ≠ 0 → |t| ≤ 2 * η
 
-variable (pr υ) in
-structure IsClass (C : ℕ) (L B : ℝ) (τ W D Z : X → ℝ) (ζ : ℕ → Tests.Poly X) : Prop where
-  basic : IsBasic (fun p => (pr p).det) υ Z
-  nonneg : 0 ≤ Z
-  depth : IsDivisor τ
-  near : ∃ (F : Setup (whole X)) (π : _) (u : Unit → _), F.z = (fun p => (pr p).chain.z) ∧ F.C = C ∧ IsNear F τ W D u π L B ζ ∧
-    ∀ v ∈ {F.z, W ⊔ 0, D} ∪ Set.range u, (whole X).Dominates Z v
-
 variable (pr N) in
 abbrev FiniteCharts := Charts {p | (pr p).chain.z = 0} (fun p => (pr p).chain) (fun p => graph (pr p).det) N
 

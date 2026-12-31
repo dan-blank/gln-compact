@@ -3,7 +3,7 @@ import AnabelianGeometry.Foundations.Statements.ArtinSchreierPicard.Part02
 noncomputable section
 open Classical Matrix Filter IntermediateField
 namespace PadicSections.G.ArtinSchreierPicard
-open PadicSections.B PadicSections.G.SectionDatumSenTheory PadicSections.G.ProLSectionsOverRationals PadicSections.G.HR
+open PadicSections.B PadicSections.G.SectionDatumSenTheory PadicSections.G.HR
 section D
 variable {k F k' F' : Type} [Field k] [Field F] [Algebra k F] [Field k'] [Field F'] [Algebra k' F']
 abbrev Val (V : HPlace k F) (f : F) (c : k) := PadicSections.V.IsValueAtPlace V f c
@@ -33,13 +33,6 @@ def TM : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [Field F] [
     (t.σ = s.σ * s'.σ → Pic.push t = (Pic.push s).comp (Pic.push s') ∧ T.m t = T.m s * T.m s')
 def WeilPairingOnPicardTorsion : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (T : PicardTorsionBasis l k F), PadicSections.V.IsCharZeroOrAlgOverFinite k →
   IsFunField k F → (l : k) ≠ 0 → ∃ J : Matrix _ _ ℂ_[l], Jᵀ = -J ∧ J.det ≠ 0 ∧ ∀ s g, OnK s g → (T.m s)ᵀ * J * T.m s = ch l g • J
-def C1 : Prop := ∀ (l j m : ℕ) (k F : Type) [Field k] [Field F] [Algebra k F] (y : k) (z w : F), Cv l j m y z w → IsFunField k F ∧
-  Module.finrank k⟮z⟯ F = l ^ m ∧ IsGalois k⟮z⟯ F ∧ (∀ g : k ≃+* k, g y = y → (∀ ξ, ξ ^ l ^ m = 1 → ∃ s, FixesBaseScalesFibre z w s g ξ) ∧
-    ∀ β, y ≠ 0 → β ^ l ^ m = y ^ (l ^ j + 1) → ∃ s, ActsByTwistedInvolution y z w s g β) ∧
-  (∀ (s s' : ConstantPreservingAut₃ k F) g, OnK s g → OnK s' g → s.σ z = s'.σ z → s.σ w = s'.σ w → s = s') ∧
-  ∀ t s : k, s ^ l ^ m = hh l j m y t → ∃ V : HPlace k F, Val V z t ∧ Val V w s
-def C2 : Prop := ∀ (l j m : ℕ) (k F : Type) [Field k] [Field F] [Algebra k F] (y : k) (z w : F), Cv l j m y z w →
-  ∀ s ξ (V : HPlace k F), FixesBaseScalesFibre z w s 1 ξ → ξ ^ l = 1 → V.1.valuation w ≠ 1 → HPlace.push s V = V
 def SmoothPlanePointProposition : Prop := ∀ (k F : Type) [Field k] [Field F] [Algebra k F] (Y w : F) (G : P2 k) (t s : k) (V : HPlace k F), IsFunField k F →
   adjoin k {Y, w} = ⊤ → ev (algebraMap k F) Y w G = 0 → ev (RingHom.id k) t s G.derivative ≠ 0 → Val V Y t → Val V w s →
   IsUnif V (Y - algebraMap k F t) ∧ ∀ V' : HPlace k F, Val V' Y t → Val V' w s → V' = V

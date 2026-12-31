@@ -35,10 +35,6 @@ def BddOver (D : Set G) (f : Chars G C → V) : Prop := ∀ r : ℝ, r < 1 → �
 def SeesOnly {α : Type} (D : Set G) (f : Chars G C → α) : Prop :=
   ∀ χ ν : Chars G C, (∀ d ∈ D, ν d = 1) → f (χ * ν) = f χ
 
-structure LocalScalar (D Dp : Set G) (s : Chars G C → C) : Prop where
-  ne_zero : ∀ χ, s χ ≠ 0
-  pow_eq : ∀ (χ ν : Chars G C) (m : ℕ), (∀ d ∈ D, ν d = 1) → (∀ g ∈ Dp, ν g ^ m = 1) → s (χ * ν) ^ m = s χ ^ m
-
 def logForm (c : G →₀ C) (χ : Chars G C) : C := c.sum fun g a => a * P.padicLogarithm (χ g : C)
 
 end Chars

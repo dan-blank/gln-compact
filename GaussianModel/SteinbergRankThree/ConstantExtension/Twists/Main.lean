@@ -36,7 +36,4 @@ theorem exists_twists {L K : Lin} [World L] [Sheaves L] [Places L] [World K] {M 
   rw [map_smul, sheaf_prod x y, ← Lin.Sub.sup_eq_map] at key
   rw [lenDist_prime (PrimeDivisors.divisorDegree_div ..) q, PartialRankEmbedding.rk_eq _ m, PartialRankEmbedding.rk_eq _ n, ← PHom.map_prod _ m n, ← key]; rfl
 
-instance : HasTwists where
-  out le swaps := exists_twists (fun ι _ _ => (World.exists_packing ι).imp fun _ h => ⟨h.1, le h.2, h.2⟩) (swaps.mono (le_inf le le_rfl) le_rfl)
-
 end SteinbergRankThree.Constants

@@ -4,7 +4,9 @@ import GaussianModel.RankTwo.Heights.Sizes.ExplicitLegs
 import GaussianModel.RankTwo.Heights.Sections.Main
 import GaussianModel.RankTwo.Heights.Frames.Main
 import GaussianModel.RankTwo.Heights.Frames.Exact.ConcreteSurfaceFit
-import GaussianModel.RankTwo.Heights.Exponents.Main
+import GaussianModel.RankTwo.Heights.Exponents.FarClassSection
+import GaussianModel.RankTwo.Heights.Exponents.OppositeSections
+import GaussianModel.RankTwo.Heights.Exponents.SeparatingSubsystems
 import GaussianModel.RankTwo.Heights.Poles.Main
 import GaussianModel.RankTwo.Heights.GaussPoints.Main
 

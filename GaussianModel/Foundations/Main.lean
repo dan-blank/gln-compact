@@ -1,6 +1,6 @@
 import GaussianModel.Foundations.RiemannHypothesisAndCodes
 import GaussianModel.Foundations.Galois.Main
-import GaussianModel.Foundations.Integers.Nonvacuity
+import GaussianModel.Foundations.Integers.Main
 import GaussianModel.Foundations.LargeExtensions.Splitting.Completion
 import GaussianModel.Foundations.LargeExtensions.Splitting.AlgebraicSubspaces
 import GaussianModel.Foundations.LargeExtensions.Splitting.Twist
@@ -19,11 +19,5 @@ theorem theorem1 (K : Lin) [Tensor K] [Complete K] (rich : (⊤ : SubField K).Ri
   theorem_1 K rich
 
 open Integers Filter Topology
-
-theorem cyclotomic {N : ℕ} (n : N ≠ 0) : ∃ (L : Lin) (_ : World L) (_ : Sheaves L) (_ : Places L) (_ : Integers.Large L) (Θ : Integers.Theta L)
-    (Z Z' : Flow) (q : Ideles.Onto ℚ Z) (M : Cover Θ Z') (i : Z' →ₜ* Z), (∀ u, q.map u = 1 → u ∈ Ideles.U ℚ N) ∧ Finite Z.ker ∧ Z'.Lie ∧
-      Function.Bijective i ∧ (∀ u, Z.pos (i u) = Z'.pos u) ∧ ∀ Fr : ℕ → Z', (∀ p, Z'.pos (Fr p) = Real.log p) →
-        Tendsto (fun p => placesOver Θ.primes p {v | ¬∃ u ∈ M.act.periods v, IsConj (Fr p) u}) cofinite (𝓝 0) →
-          HoldsForMostPlaces Θ.primes fun x => i (Fr x.1) = q.map (Ideles.primeClass (GaussianFoundations.Theta.ratPrimes x.1).1) := Integers.cyclotomic n
 
 end GaussianFoundations.Main

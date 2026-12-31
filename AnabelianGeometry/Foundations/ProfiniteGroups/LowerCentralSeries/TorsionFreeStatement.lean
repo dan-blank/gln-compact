@@ -1,9 +1,0 @@
-import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.ConjugationContinuity.TowerGalois
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.CrossedMaps
-import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Defs
-import AnabelianGeometry.Foundations.LieTheory.LyndonWords.Statements
-
-attribute [local instance 100] LieRing.ofAssociativeRing
-
-noncomputable section

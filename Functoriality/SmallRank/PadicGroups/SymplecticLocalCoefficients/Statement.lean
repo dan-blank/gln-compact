@@ -14,7 +14,6 @@ open AutomorphicComparison (Rp GLv)
 variable {F : Type} [Field F] [NumberField F] {v : Pl F}
 def nu (v : Pl F) : Measure (Fv F v) := (localFieldHaar v).withDensity fun x => ((‖x‖₊⁻¹ : ℝ≥0) : ℝ≥0∞)
 instance : SFinite (nu v) := by unfold nu; infer_instance
-theorem eq_one_of_unitriangular_fin_one {u : GLv (Fin 1) v} (h : UniT u) : u = 1 := Units.ext (Matrix.ext fun i j => h i j (Subsingleton.elim i j).ge)
 end LocalCoefficients.SymplecticLocalCoefficients₂
 end
 end
@@ -59,10 +58,7 @@ theorem IsQuasiCharacter₃.tw (h : IsQuasiCharacter₃ κ) (z : ℂ) : IsQuasiC
     rw [h.mul, norm_mul, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _)]; ring,
    by simp [h.one], by simp [h.zero], h.loc.imp fun δ ⟨a, b, c⟩ => ⟨a, b, fun u hu => by
     simp [c u hu, norm_one_of (hu.trans_lt b)]⟩⟩
-def BoundedOnBalls (κ : Fv F v → ℂ) : Prop := ∀ R : ℝ, ∃ C : ℝ, ∀ x, ‖x‖ ≤ R → ‖κ x‖ ≤ C
 variable (ψ : AddChar (Fv F v) Circle)
-def ee (x : Fv F v) : ℂ := ψ (x * 2⁻¹)
-def u0 : Fv F v := Classical.epsilon fun u => ee ψ u ≠ 1
 variable {ψ} (hc : Continuous ψ) (h1 : ψ ≠ 1)
 include hc
 include h1

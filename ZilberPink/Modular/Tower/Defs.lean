@@ -22,9 +22,6 @@ def ee (w : ℂ) : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I * w)
 def EventuallyForAllInSeq {α : Type} (S : SeqOf α) (P : ℕ → α → Prop) : Prop :=
   ∀ᶠ m in Hy, ∀ x ∈ S m, P m x
 
-def Base {N ℓ : ℕ} (T : ℕ → ℝ) (S : Seq N ℓ) : Prop :=
-  ∃ η : ℝ, 0 < η ∧ EventuallyForAllInSeq S (fun m x => ‖x.1‖ ≤ T m ^ (-η))
-
 structure Par (ℓ : ℕ) where
   r : ℕ
   p : ℕ
@@ -45,13 +42,6 @@ def Par.arg {N ℓ : ℕ} (π : Par ℓ) (m : ℕ) (x : X N ℓ) : π.W N :=
 
 def Adm {N ℓ : ℕ} (T : ℕ → ℝ) (π : Par ℓ) (S : Seq N ℓ) : Prop :=
   ∀ C : ℝ, EventuallyForAllInSeq S (fun m x => ‖π.nu m x.2‖ ≤ T m ^ (-C))
-
-def RepresentedByAnalyticGerm {N ℓ : ℕ} (π : Par ℓ) (S : Seq N ℓ) (Φ : π.W N → ℂ) (f : ℕ → X N ℓ → ℂ) : Prop :=
-  AnalyticAt ℂ Φ 0 ∧ ∃ γ : ℕ → ℂ, (∀ m, γ m ≠ 0) ∧
-    EventuallyForAllInSeq S (fun m x => f m =ᶠ[𝓝 x] fun y => γ m * Φ (π.arg m y))
-
-def InF {N ℓ : ℕ} (T : ℕ → ℝ) (S : Seq N ℓ) (f : ℕ → X N ℓ → ℂ) : Prop :=
-  ∃ (π : Par ℓ) (Φ : π.W N → ℂ), Adm T π S ∧ RepresentedByAnalyticGerm π S Φ f
 
 def zeroInitialCoords {N : ℕ} (j : ℕ) (t : Fin N → ℂ) : Fin N → ℂ := fun i => if (i : ℕ) < j then 0 else t i
 

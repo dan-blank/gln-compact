@@ -109,10 +109,6 @@ instance : LocallyCompactSpace (ArchimedeanPartUnitaryNN E n) := locallyCompactS
 theorem isClosed_NI : IsClosed (ArchimedeanUnipotentNN E n : Set (ArchimedeanPartUnitaryNN E n)) :=
   (isClosed_unipotentRadical (S := EvenFormMatrix n (AdeleRingProduct E)) (wtB n)).preimage continuous_subtype_val
 instance : LocallyCompactSpace (ArchimedeanUnipotentNN E n) := locallyCompactSpace_closed_subgroup isClosed_NI
-section pM
-variable {ι : Type} [Fintype ι] [DecidableEq ι]
-def pM (M : Matrix ι ι (AdeleRingProduct E)) : Matrix ι ι (AdeleRingProduct E) := Matrix.of fun i j => ((M i j).1, (1 : Matrix ι ι (AutomorphicRepresentationsGL.FiniteAdeles₄ E)) i j)
-end pM
 end Cv
 end UnitaryWhittaker
 end

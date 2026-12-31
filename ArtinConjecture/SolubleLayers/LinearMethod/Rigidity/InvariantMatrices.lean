@@ -30,12 +30,6 @@ theorem connected_of_rigid {M : Matrix ι ι K} (h : Rigid M) : Connected (pmino
     · simp [Matrix.mul_apply, h1, h2, Matrix.one_apply]
   · simp [Matrix.mul_apply, h1, Matrix.one_apply]
 
-theorem IsNotDiagonallySymmetrizable.map {M : Matrix ι ι K} (h : IsNotDiagonallySymmetrizable M) (j : K →+* K') : IsNotDiagonallySymmetrizable (M.map j) := fun d hd a => by
-  let := j.toAlgebra
-  refine (Module.forall_dual_apply_eq_zero_iff K _).1 fun l => h (l ∘ d) (fun a b => ?_) a
-  have : M a b • d b = M b a • d a := (hd a b).trans (mul_comm _ _)
-  simpa [mul_comm] using congrArg l this
-
 variable [IsAlgClosed K]
 
 variable (φ) in

@@ -1,9 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Analysis.TorsionCharacterFunctions.FunctionalEquation
+import AnabelianGeometry.Foundations.Analysis.TorsionCharacterFunctions.BoundedFunctionsLattice
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.Defs
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFiniteness.Defs
-import AnabelianGeometry.Foundations.FundamentalGroups.OuterAction.CoefficientRings
-import AnabelianGeometry.Foundations.FundamentalGroups.OuterActions.SkewTerms
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.NumberFieldInstance
 
 noncomputable section
 namespace PadicSections

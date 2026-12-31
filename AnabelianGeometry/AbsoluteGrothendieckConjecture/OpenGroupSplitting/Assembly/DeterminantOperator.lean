@@ -2,7 +2,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.SenTr
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.BaseChange.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.BaseChange.InertiaConjugation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.LeibnizRule
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.SenDeterminant.ProductRule
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.SenDeterminant.LeibnizRule
 namespace AbsoluteGrothendieck.SenSplittingMarkedGroup
 variable (p : ℕ) [Fact p.Prime]
 

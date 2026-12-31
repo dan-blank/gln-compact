@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.FormsAtInfinity.ExactTest.PatchTermOffCycles
 import GaussianModel.FormsAsCovers.FormsAtInfinity.ExactTest.CuspDecay
-import GaussianModel.FormsAsCovers.FormsAtInfinity.ExactTest.ClosedFormTest
 
 noncomputable section
 

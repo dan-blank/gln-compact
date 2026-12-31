@@ -117,11 +117,6 @@ theorem dot_le_of_rank (r : T.V.family.Rational X) (l : ∀ n, (Fun.sys x (X n))
   have p := Varieties.Nef.cls (𝓕 := T'.V.family) fun n => Fun.sys x (X n)
   linarith [p.dot_nonneg p, mul_le_mul_of_nonneg_left v (sq_nonneg (n : ℝ))]
 
-theorem dot_le (r : T.V.family.Rational X) (l : ∀ n, (X n).kernel ≤ (X n).source) (s : T.V.family.Rational Y)
-    (m : ∀ n, (Y n).kernel ≤ (Y n).source) (v : T.V.family.vol (T.V.family.cls Y) ≤ T'.V.family.vol (T'.V.family.cls fun n => Fun.sys x (Y n))) :
-    T'.V.family.dot (T'.V.family.cls fun n => Fun.sys x (Y n)) (T'.V.family.cls fun n => Fun.sys x (X n)) ≤ T.V.family.dot (T.V.family.cls Y) (T.V.family.cls X) :=
-  h.dot_le_of_rank r (fun n => rank_sysAt _ (l n)) s (fun n => rank_sysAt _ (m n)) v
-
 end Surf.IsPoint
 
 theorem Descent.isPoint_of_comp (h : S.IsChange T f) (h' : S.IsChange T' f') (e : x.comp f.toPoint = f'.toPoint) : T.IsPoint T' x := ⟨E, _, ‹_›, S, f, f', h, h', e⟩

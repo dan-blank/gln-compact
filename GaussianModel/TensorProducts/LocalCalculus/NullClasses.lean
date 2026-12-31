@@ -161,8 +161,6 @@ theorem congr_good (a : 𝒯.Null X) (h : ∀ i, Step (Y i)) (e : ∀ i, ∀ p �
 protected theorem zero : 𝒯.Null fun _ => 0 := .of_lives .zero
 theorem mul_left (a : 𝒯.Null X) (b : 𝒯.Tame Y) : 𝒯.Null fun i => Y i * X i := (a.mul b).congr fun _ => mul_comm ..
 protected theorem smul (a : 𝒯.Null X) (b : Bounded R c) : 𝒯.Null fun i => c i • X i := (a.mul_left (.const b)).congr fun _ => (Algebra.smul_def ..).symm
-theorem small (a : 𝒯.Tame X) (b : Negligible R c) : 𝒯.Null fun i => c i • X i :=
-  ((Null.faint (w := fun i _ => c i) ⟨_, b.norm, fun _ _ _ => le_rfl⟩).mul a).congr fun i => (Algebra.smul_def (c i) (X i)).symm
 protected theorem neg (a : 𝒯.Null X) : 𝒯.Null fun i => -X i := (a.smul (.const (-1))).congr fun _ => neg_one_smul ..
 protected theorem sub (a : 𝒯.Null X) (b : 𝒯.Null Y) : 𝒯.Null fun i => X i - Y i := (a.add b.neg).congr fun _ => (sub_eq_add_neg ..).symm
 protected theorem symm (a : 𝒯.Null fun i => X i - Y i) : 𝒯.Null fun i => Y i - X i := a.neg.congr fun _ => neg_sub ..

@@ -159,25 +159,4 @@ theorem Norms.Rapid.null {F : Type u} [AddCommGroup F] [Module ℝ F] {ν : Norm
   rw [pow_one] at r
   exact ν.mono r (fun p => sub_le_sub_left (mul_le_mul_of_nonneg_right x (majorant_pos _).le) _) y
 
-theorem eventually_thick (d : ∃ H, Dominates H h) {b : ℝ} (hb : 1 < b) : ∀ᶠ T in Y.rich, ∀ {F : Type u} [AddCommGroup F] [Module ℝ F] (ν : Norms P F) e t,
-    ν.Cuts T e → ν.Rapid b (h ∘ f) (majorant ∘ f) t → ν.Thick (majorant ∘ f) t → ν.Null (h ∘ f) t := by
-  obtain ⟨M, d⟩ := d.choose_spec.exists_dominatedSizeLE
-  have grows := tendsto_pow_atTop_atTop_of_one_lt hb
-  have dom (J k : ℕ) := domLE_inv_pow_smul_majorant (P₀ := P₀) (one_le_pow₀ (n := J) hb.le) k
-  filter_upwards [eventually_countable_forall.2 fun k : ℕ => eventually_cut.{u} hY (m := 1)
-    (E := fun J => ![(h - ((b ^ J) ^ k)⁻¹ • majorant) ⊔ 0, ((b ^ J) ^ k)⁻¹ • majorant]) hb.le <| (grows.eventually_ge_atTop (3 * (M + 1 + 0))).mono fun J l =>
-      Fin.forall_fin_two.2 ⟨⟨fun _ => le_max_right .., (((d.sub (dom J k)).max (.zero le_rfl)).mono l).congr (by simp)⟩,
-        fun p => mul_nonneg (by positivity) (majorant_pos p).le, (dom J k).mono (one_le_pow₀ hb.le)⟩] with T cut F _ _ ν e t cuts r ⟨k, thick⟩ ε hε
-  obtain ⟨l, small⟩ := exists_absorb hb (A := (2 * b) ^ e) (by positivity) 1
-  obtain ⟨C, cut⟩ := cut ((l + 1) * (k + 1)) ν e cuts
-  obtain ⟨J, cut, small, r, thick, le⟩ := (cut.and ((small C).and ((r ((l + 1) * (k + 1))).and
-    ((((tendsto_pow_atTop l.add_one_ne_zero).comp grows).eventually thick).and (grows.inv_tendsto_atTop.eventually_le_const hε))))).exists
-  have one : 1 ≤ b ^ J := one_le_pow₀ hb.le
-  refine ν.mono (cut t ((b ^ J) ^ (l + 1))⁻¹ (by positivity) (Fin.forall_fin_two.2 ⟨ν.pos (ν.mono r le_rfl ?_), ν.mono thick (fun p => ?_) le_rfl⟩))
-    (fun p => ?_) (small.trans (by simpa using le))
-  · gcongr; nlinarith
-  · refine mul_le_mul_of_nonneg_right ?_ (majorant_pos _).le
-    rw [Function.comp_apply, ← pow_mul (b ^ J)]; gcongr; omega
-  · simp [← sub_le_iff_le_add]
-
 end FormsAsCovers.Boundary.Good

@@ -1,19 +1,10 @@
-import ForMathlib.NumberTheory.ExplicitFormula.Proof.Defs
+import ForMathlib.Complements
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 open Complex MeasureTheory Set Filter Topology
 open scoped Real
 
 namespace Science.ExplicitFormula
-
-lemma SmallRight.mul {f g : ℂ → ℂ} (hf : SmallRight f) (hg : SmallRight g) :
-    SmallRight fun s => f s * g s := by
-  obtain ⟨C, hC, h⟩ := hf
-  obtain ⟨D, hD, h'⟩ := hg
-  refine ⟨C + D, by positivity, fun s hs => ?_⟩
-  rw [norm_mul, add_mul, Real.exp_add]
-  gcongr
-  exacts [h s hs, h' s hs]
 
 lemma hasDerivAt_Gammaℝ {z : ℂ} (hz : 0 < z.re) :
     HasDerivAt Gammaℝ (Gammaℝ z * ((digamma (z / 2) - Real.log π) / 2)) z := by

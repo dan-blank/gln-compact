@@ -1,4 +1,5 @@
-import GaussianModel.Foundations.LargeExtensions.Splitting.DirectImageSteps
+import GaussianModel.Foundations.LargeExtensions.Splitting.CocycleSummands
+import GaussianModel.Foundations.LargeExtensions.Splitting.CauchySequences
 import GaussianModel.Foundations.LargeExtensions.Splitting.SummandSlopes
 
 noncomputable section

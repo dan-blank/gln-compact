@@ -353,11 +353,6 @@ theorem weilDeligneRep_twist (hD : T.GaloisWeilDeligneProperties R) (hA : ArtinM
     (world R).WD (r.twist χ) v = tenP ((world R).WD r v) ((world R).par ((world R).art χ) (.inl v)) :=
   fun r χ L h hχ v hv => (hD.twist r χ L h hχ v hv).trans
     (congrArg (tenP ((world R).WD r v)) (congrFun (hA χ L hχ).2 (.inl v)).symm)
-theorem irred_of_weilDeligneRep_eq_singleton (hD : T.GaloisWeilDeligneProperties R) : ∀ {ι K} (r : MatrixGaloisRep ι K) (u : TotallyRealFieldFinitePlace K) a x, r.IsContinuousRep → ¬ Dv u ι.l →
-    (world R).WD r u = {(a, x)} → ((world R).loc K (.inl u)).len a = 1 → r.Irred := hD.irr
-theorem chebotarev_iso_of_eventually_weilDeligneRep_eq (hD : T.GaloisWeilDeligneProperties R) : ∀ {ι K} (r r' : MatrixGaloisRep ι K), r.IsContinuousRep → r'.IsContinuousRep → r.Irred → r'.Irred →
-    (∀ᶠ v : TotallyRealFieldFinitePlace K in Filter.cofinite, Unr ((world R).WD r v) ∧ (world R).WD r v = (world R).WD r' v) →
-    r.Iso r' := hD.cheb
 theorem rank_artin_character (hA : ArtinMapCompatible R) : ∀ {K} (χ : GG K →* ℂˣ) (L : TotallyRealSubfield), TrivOn χ L →
     (world R).rank ((world R).art χ) = 1 := fun χ L h => (hA χ L h).1
 theorem artin_induction_parameters (hD : T.GaloisWeilDeligneProperties R) (hA : ArtinMapCompatible R) (h1 : ∀ K v, R.par (R.one K) v = {((loc K v).one, 0)}) :
@@ -376,10 +371,6 @@ theorem artin_induction_parameters (hD : T.GaloisWeilDeligneProperties R) (hA : 
 theorem galoisWeilDeligneProperties_of_chebotarev (hc : CharactersWithLocalConditions.Chebotarev) (R : Rest) : T.GaloisWeilDeligneProperties R := galoisWeilDeligneProperties_of_weil_of_monodromy weil groth hc R
 theorem character_decomposition : T.Dec := dec' weil
 
-example (G : GalFacts (world R)) (hD : T.GaloisWeilDeligneProperties R) (hA : ArtinMapCompatible R)
-    (h1 : ∀ K v, R.par (R.one K) v = {((loc K v).one, 0)}) : GalFacts (world R) :=
-  { G with wd_twist := weilDeligneRep_twist hD hA, wd_irr := irred_of_weilDeligneRep_eq_singleton hD, cheb := chebotarev_iso_of_eventually_weilDeligneRep_eq hD,
-           artinCharacter_rank := rank_artin_character hA, artin := artin_induction_parameters hD hA h1 }
 end WeilDeligneTheory
 end
 end

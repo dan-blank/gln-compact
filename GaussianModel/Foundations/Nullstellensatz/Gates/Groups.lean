@@ -77,10 +77,4 @@ end Represents
 
 variable [Sited K] {Θ : Aut R → K.Sub (Unit ⊕ Unit)} {X : Site → L.Sub Unit}
 
-theorem Preserved.on [Sited L] {j : SitedFieldEmbedding K L} (h : Preserved Θ j X) (v) : On {v} (X v) := (on_iff (by simp)).2 fun g f => by rw [h.copy, f v rfl]
-
-theorem Preserved.image [Sited L] {Ω : Lin} [Sited Ω] {j : SitedFieldEmbedding K L} (h : Preserved Θ j X) (σ : SitedFieldEmbedding L Ω) : Preserved Θ (σ.comp j) fun v => σ (X v) :=
-  ⟨fun g v => by rw [← σ.map_perm, h.copy], fun v e => by simpa using congrArg (σ ·) (h.exchange v e), by simpa using h.rk_eq,
-    fun v e => by simpa using congrArg (σ ·) (h.gate v e)⟩
-
 end GaussianFoundations.Nullstellensatz.Gates

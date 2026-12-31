@@ -1,6 +1,6 @@
 import GaussianModel.Foundations.Statement.LinesOfPrimes
-import GaussianModel.Foundations.Lines.Isomorphisms.MainResults
-import GaussianModel.Foundations.Lines.Closure.MainResults
+import GaussianModel.Foundations.Lines.Isomorphisms.Main
+import GaussianModel.Foundations.Lines.Closure.Main
 import GaussianModel.Foundations.Lines.Points.Main
 
 noncomputable section

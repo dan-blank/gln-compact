@@ -1,9 +1,10 @@
 import GaussianModel.QuaternionForms.WeilGroup.WeilIdentification
 import GaussianModel.QuaternionForms.WeilGroup.FilteredGroupProduct
-import GaussianModel.QuaternionForms.WeilGroup.NumberFields.Theorems
-import GaussianModel.QuaternionForms.Stepanov.Results
+import GaussianModel.QuaternionForms.WeilGroup.NumberFields.Main
+import GaussianModel.QuaternionForms.Stepanov.Main
 import GaussianModel.QuaternionForms.Tree.Results
-import GaussianModel.QuaternionForms.TheoremOfTheSquare.Results
+import GaussianModel.QuaternionForms.Tree.Results
+import GaussianModel.QuaternionForms.TheoremOfTheSquare.Main
 import GaussianModel.QuaternionForms.Position.GenericPointsQuotientsSubgroups
 import GaussianModel.QuaternionForms.Disc.ChangeOfGroup.Theorems
 

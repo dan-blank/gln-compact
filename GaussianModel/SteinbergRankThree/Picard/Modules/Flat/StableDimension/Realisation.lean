@@ -49,71 +49,6 @@ instance : CountableInterFilter 𝓕.bases :=
 variable [Complete Ω]
 
 variable (𝓕) in
-theorem bases_isBase : ∀ᶠ p in 𝓕.bases, 𝓕.IsBase p := eventually_bind.2 (by simpa using slow_pads (𝓕 := 𝓕) fun _ : Empty => .one)
-
-theorem Over.eventually_bases_stabilisesHulls {X} (x : 𝓕.Over X) : ∀ᶠ p in 𝓕.bases, 𝓕.Late p X := eventually_bind.2 (eventually_slow_pads_stable x)
-
-theorem Filled.tendsto_rawHull_div (h : 𝓕.Filled κ ω N A) (s : 𝓕.Sized κ N A) (p : ∀ᶠ n in 𝓕.𝒰, 0 < ω n) (l : 0 ≤ Λ) :
-    Tendsto (fun n => rawHull V.const (ω n * Λ) (N n) (A n) / (ω n * κ n)) 𝓕.𝒰 (𝓝 (𝓕.portion κ N A * 𝓕.hull (fun n => sys (N n) (A n)) Λ)) := by
-  obtain h | ⟨q, Y, b, y, late, e⟩ := h
-  · have t := s.tendsto_portion.mul_const Λ
-    rw [s.little_iff_portion.1 h, zero_mul] at t ⊢
-    refine squeeze_zero' (p.mono fun n p => div_nonneg (unnormalisedHull_nonneg (by positivity)) (mul_pos p (s.pos n)).le) (p.mono fun n p => ?_) t
-    have := s.pos n
-    grw [unnormalisedHull_le_mul (s.source n) (by positivity)]; exact le_of_eq (by field_simp)
-  rw [hull_congr (Y := (fun n => (q n).1) * Y) (e.mono fun _ => And.left), b.null.mul_hull y l]
-  refine (s.tendsto_portion.mul (Saturation.tendsto_hull late b y l)).congr' ?_
-  filter_upwards [e, p] with n ⟨a, b⟩ p
-  rw [← Sys.raw_sys_eq_unnormalisedHull, ← Sys.rank_mul_hull (by simp [s.source]) (by positivity), ← a, ← b, Sys.rank_sys, div_mul_div_comm, mul_comm (κ n)]
-
-theorem Tempered.isLUB_portion (t : 𝓕.Tempered κ N A) :
-    IsLUB (.range fun Λ : ℕ => 𝓕.portion κ N A * 𝓕.hull (fun n => sys (N n) (A n)) Λ) (𝓕.dimOf κ N A) := by
-  rw [t.dimOf_eq .one, mul_one, ← portion]
-  obtain e | p := t.portion_nonneg.eq_or_lt'
-  · simp [e]
-  have m := t.modest p
-  exact isLUB_of_tendsto_atTop (fun _ _ l => mul_le_mul_of_nonneg_left (hull_mono m.over (by simp) (mod_cast l)) p.le)
-    (((m.finiteDim.tendsto m.over.sourced).comp tendsto_natCast_atTop_atTop).const_mul _)
-
-theorem Filled.slow_relations (h : 𝓕.Filled κ ω N A) (t : 𝓕.Tempered κ N A) (p : ∀ n, 0 < ω n) :
-    ∀ᶠ Λ in 𝓕.slow, 𝓕.Relations κ ω N A fun n => minimiser V.const (ω n * Λ n) (N n) (A n) := by
-  have pos (n) := mul_pos (p n) (t.pos n)
-  filter_upwards [slow_of_eventually ((eventually_gt_atTop 0).mono fun (j : ℕ) z => (h.tendsto_rawHull_div t.toSized (.of_forall p) j.cast_nonneg).eventually_le_const
-    (lt_add_of_le_of_pos (t.isLUB_portion.1 ⟨j, rfl⟩) (inv_pos.2 (Nat.cast_pos.2 z)))), slow_pos, slow_tendsto] with Λ le z top
-  have m (n) := isMinimiser (t.source n) (mul_nonneg (p n).le (Λ n).cast_nonneg) (A n)
-  have i := (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)).comp top
-  simp only [div_le_iff₀ (pos _), (m _).eq] at le
-  refine ⟨fun n => (m n).mem, (little_iff_exists (.of_forall t.pos)).2 ⟨_, by simpa using i.mul (i.const_add (𝓕.dimOf κ N A)), le.mono fun n le => ?_⟩,
-    (little_iff_exists (.of_forall pos)).2 ⟨_, i, le.mono fun n le => ?_⟩⟩ <;> have := p n <;> have := z n
-  · rw [inf_eq_right.2 (m n).le, mul_assoc, le_inv_mul_iff₀ (by positivity)]
-    exact le_of_mul_le_mul_left (by linarith [le_of_add_le_of_nonneg_right le (exc_nonneg ..)]) (p n)
-  · dsimp; linarith [le_of_add_le_of_nonneg_left le (mul_nonneg (by positivity) (exc_nonneg ..))]
-
-theorem Filled.tight (h : 𝓕.Filled κ ω N A) (t : 𝓕.Tempered κ N A) (p : ∀ᶠ n in 𝓕.𝒰, 0 < ω n) (c : ∀ n, V.const (M n))
-    (null : 𝓕.Little κ fun n => exc (N n ⊓ M n) (A n)) : 𝓕.Tight κ ω N A M := by
-  intro ε e
-  obtain ⟨_, ⟨Λ, rfl⟩, lt, -⟩ := t.isLUB_portion.exists_between (sub_lt_self _ e)
-  obtain ⟨d, z, null⟩ := (little_iff_exists (.of_forall t.pos)).1 null
-  filter_upwards [((h.tendsto_rawHull_div t.toSized p Λ.cast_nonneg).sub (z.const_mul (Λ : ℝ))).eventually_const_le (lt.trans_eq (by simp)), p, null] with n h p null
-  rw [le_sub_iff_add_le, le_div_iff₀ (mul_pos p (t.pos n))] at h
-  grw [rawHull_le (by positivity) (V.const.inf (t.source n) (c n)), null, Hulls.excess_self_inf₃] at h
-  dsimp; linarith
-
-theorem Sized.eventually_filled (s : 𝓕.Sized κ N A) (a : ∀ n, On (R n) (N n)) (b : ∀ n, On (R n) (A n)) : ∀ᶠ p in 𝓕.bases, ∀ f : Copy V, f.Off R →
-    (∀ᶠ n in 𝓕.𝒰, f.sys n = (p n).1) → 𝓕.Filled (κ * f.rank) (fun n => (p n).2 * 𝓕.unit n ^ 2) (N ⊓ f.source) (A ⊔ f.kernel) := by
-  have e {f : Copy V} (o : f.Off R) (n) := sys_mul_of_disjoint (o.disjoint n) (a n) (b n) (f.on_source n) (f.on_kernel n)
-  obtain z | x := s.zero_or_over
-  · refine .of_forall fun _ f o _ => .inl fun ε p => (s.little_iff_portion.2 z ε p).mono fun n h => ?_
-    have := congrArg Sys.rank (e o n)
-    simp at this; dsimp; nlinarith [o.pos n]
-  filter_upwards [𝓕.bases_isBase, x.eventually_bases_stabilisesHulls] with p b l f o h
-  exact .inr ⟨p, _, b, x, l, h.mono fun n h => ⟨by rw [← h, mul_comm, e o]; rfl, rfl⟩⟩
-
-theorem Sized.tempered_const [V.HasWidths] (s : 𝓕.Sized κ N A) (c : ∀ n, V.const (A n)) : 𝓕.Tempered κ N A := s.tempered fun p =>
-  have x := s.zero_or_over.resolve_left p.ne'
-  Modest.one.covers (by simpa using covers_mul_const .one (x.mono fun n x => ⟨x.source, by simp [c], x.pos⟩)) x
-
-variable (𝓕) in
 structure Constants (κ : ℕ → ℝ) (R : ℕ → Set Site) (Q C : ℕ → Ω.Sub Unit) : Prop extends 𝓕.Sized κ Q C where
   const (n) : V.const (C n)
   on_source (n) : On (R n)ᶜ (Q n)
@@ -207,21 +142,5 @@ theorem Tight.congr (h : 𝓕.Tight κ ω N A M) (_ : 𝓕.Sized κ N A) (c : �
 end Family
 
 variable [Complete Ω]
-
-theorem Sheaf.eventually_realised (X : Sheaf V) (t : 𝓕.Tempered κ X.source X.kernel) : ∀ᶠ p in 𝓕.bases, ∀ f : Copy V, f.Off X.sites →
-    (∀ᶠ n in 𝓕.𝒰, f.sys n = (p n).1) → letI ω n := (p n).2 * 𝓕.unit n ^ 2
-      𝓕.Filled (κ * f.rank) ω (X.mul f).source (X.mul f).kernel ∧
-        ∀ M, 𝓕.Relations (κ * f.rank) ω (X.mul f).source (X.mul f).kernel M → (X.mul f).Realised 𝓕 (κ * f.rank) ω M := by
-  filter_upwards [t.eventually_filled X.on_source X.on_kernel, (t.mono X.const_top X.le).eventually_filled X.on_top X.on_kernel,
-    (t.mono (N' := X.low) (fun n => V.const.inf (X.const n) (X.const_bot n)) fun _ => inf_le_left).eventually_filled
-      (fun n => Class.inf _ (X.on_source n) (X.on_bot n)) X.on_kernel, 𝓕.bases_isBase] with p all top low b f o e
-  have T := t.mul o ((covers_of_eq (e.mono fun _ => Eq.symm)).null b.null (b.over.congr (e.mono fun _ => Eq.symm))).mild
-  have pos := b.pos.mono fun n p => mul_pos p (pow_pos (𝓕.unit_pos n) 2)
-  refine ⟨all f o e, fun M r => ?_⟩
-  have tight {N} (h) (c) (l : N ≤ (X.mul f).source) :=
-    Filled.tight h (T.mono c l) pos r.const fun ε e => (r.null ε e).mono fun n h => by beta_reduce; grw [l n]; exact h
-  refine ⟨pos, T, all f o e, r, tight (top f o e) (X.mul f).const_top (X.mul f).le,
-    tight ?_ (fun n => V.const.inf ((X.mul f).const n) (X.const_bot n)) fun _ => inf_le_left⟩
-  convert low f o e using 1; exacts [inf_right_comm X.source f.source X.bot, rfl]
 
 end SteinbergRankThree.Hodge

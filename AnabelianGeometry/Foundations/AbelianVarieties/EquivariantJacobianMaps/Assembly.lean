@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Models
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.TowerPairs
 
 noncomputable section
 

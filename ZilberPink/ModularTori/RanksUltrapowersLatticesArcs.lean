@@ -2,7 +2,10 @@ import Mathlib
 import ZilberPink.ModularTori.Defs
 import ZilberPink.Modular.AxSchanuel.Rank
 import ZilberPink.ModularCurves.GeneralField.EmbeddingExtension
-import ZilberPink.ModularCurves.GaloisOrbits.Statements
+import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfCyclicSubgroup
+import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
+import AbelianVarieties.IsogenyEstimate.Velu.Part02
+import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import ZilberPink.ModularCurves.JInvariant.ModularPolynomial
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.ShearedStability.RankBounds.SlopeConstants
-import GaussianModel.FormsAsCovers.ShearedStability.RankBounds.RankUpperBound
 import GaussianModel.Ramanujan.Stability.Sums
 
 noncomputable section
@@ -72,10 +71,6 @@ def stage (σ : Stability D) (Q : D) : ℕ → D
 
 def next (σ : Stability D) (Q : D) (l : ℕ) : L.up.obj (L.stage σ Q l) ⟶ L.stage σ Q (l + 1) := σ.hiπ ..
 
-def toStage (σ : Stability D) (Q : D) : ∀ l, Q ⟶ L.stage σ Q l
-  | 0 => 𝟙 Q
-  | l + 1 => toStage σ Q l ≫ L.y _ ≫ L.next σ Q l
-
 def total (σ : Stability D) (Q : D) : ℕ → D
   | 0 => 0
   | l + 1 => total σ Q l ⊞ L.stage σ Q l
@@ -94,10 +89,6 @@ omit [IsTriangulated D] in
 theorem below_up (l : β ≤ 1) (x : σ.below θ X) : σ.below θ (L.up.obj X) :=
   have ⟨_, u, y⟩ := exists_koszul t x; u.below₃ y (x.biprod x) (by linarith [two_le_pi])
 
-theorem ceil_up (h : IsSlope σ δ β C) (x : σ.below (π / 2) X) (k : Ceil σ δ c X) : Ceil σ δ (2 * c) (L.up.obj X) :=
-  have ⟨_, u, y⟩ := exists_koszul t x
-  ((k.ext h.additive (.biprod ..) k).ext h.additive u.rot (h.steep.ceil h.additive h.pos.le (y.shift 1))).mono
-
 omit [IsTriangulated D] in
 theorem heart_stage (o : β ≤ 1) (q : InHeart σ Q) : ∀ l, InHeart σ (L.stage σ Q l)
   | 0 => q
@@ -110,22 +101,6 @@ theorem steps (o : β ≤ 1) (q : InHeart σ Q) (s : IsSection L.up z) : ∀ l, 
 
 variable (h : IsSlope σ δ β C) {i : X ⟶ E} {p : E ⟶ Q} (u : IsTri i p) (x : σ.below (π / 2) X) (k : Ceil σ δ c X) (hy : σ.mass (cone (L.y E)) ≤ κ)
 include h u x k hy
-
-theorem exists_stage (l : ℕ) : ∃ (X' E' : D) (f : E ⟶ E') (j : X' ⟶ E') (g : E' ⟶ L.stage σ Q l), IsTri j g ∧ f ≫ g = p ≫ L.toStage σ Q l ∧
-    σ.below (π / 2) X' ∧ Ceil σ δ (2 ^ l * c) X' ∧ σ.mass (cone f) ≤ l * κ ∧ ∀ z, IsSection L.up z → σ.mass (cone (z E')) = σ.mass (cone (z E)) := by
-  induction l with
-  | zero =>
-    exact ⟨X, E, 𝟙 _, i, p, u, (Category.id_comp p).trans (Category.comp_id p).symm, x, k.mono,
-      by simp [σ.mass_zero ((tri_cone (𝟙 E)).isIso_left.1 inferInstance)], fun _ _ => rfl⟩
-  | succ l ih =>
-    obtain ⟨X', E', f, j, g, u, e, x, k, m, same⟩ := ih
-    obtain ⟨Y, j', u'⟩ := IsTri.cocone (L.up.map g ≫ L.next σ Q l)
-    obtain ⟨_, _, o, -⟩ := (u.map L.up).octahedral_cocone (σ.isTri (-(π / 2)) _) u'
-    refine ⟨Y, _, f ≫ L.y E', j', _, u', ?_, o.isExt.below₂ (below_up t h.le_one x) (σ.below_lo ..).mono,
-      ((ceil_up t h x k).ext h.additive o.isExt (.of_below h.additive (σ.below_lo ..))).mono (le_of_eq (by ring)), ?_,
-      fun z s => (σ.mass_iso (s.fibre E').some).trans (same z s)⟩
-    · rw [Category.assoc, ← reassoc_of% L.section_y.comm g, reassoc_of% e, toStage]
-    · push_cast; linarith [σ.isNorm.le_add (ext_comp (f := f) (g := L.y E') rfl), same _ L.section_y]
 
 end Curve
 end FormsAsCovers.Shear

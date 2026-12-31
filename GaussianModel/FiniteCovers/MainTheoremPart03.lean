@@ -6,8 +6,6 @@ import GaussianModel.FiniteCovers.CuspForms.Classical.Main
 namespace FiniteCoverTheory.Main
 open Statement
 
-theorem components : Covers.Components := Join.components
-
 theorem artin : Covers.Artin := Join.artin
 
 theorem artin_representations : ArtinRepresentations := Join.artinRepresentations no_legs artin

@@ -550,14 +550,6 @@ theorem sI_map_ringHom {R S : Type} [Semiring R] [Semiring S] (f : R →+* S) : 
   ext a c
   simp only [sI, map_apply, of_apply]
   split_ifs <;> simp
-theorem tri {R : Type} [CommRing R] {g : Matrix (Fin N) (Fin N) R} (h : g.IsUpperTriangular) :
-    g * sI R N i = sI R N i * g.submatrix Subtype.val Subtype.val := by
-  ext a c
-  rw [mul_initialInclusion_apply]
-  refine Eq.trans ?_ (initialInclusion_mul_apply (g.submatrix Subtype.val Subtype.val) a c).symm
-  split_ifs with e
-  · rfl
-  · exact h (show c.1 < a from Fin.lt_def.2 (lt_of_lt_of_le c.2 (not_lt.1 e)))
 theorem trace_initialInclusion_compression (Z : Matrix (Fin N) (Fin N) ℂ) :
     trace ((sI ℂ N i)ᴴ * Z * sI ℂ N i) = ∑ a : Fin N, if (a : ℕ) < i then Z a a else 0 := by
   rw [← Finset.sum_filter, Finset.sum_subtype (p := fun a : Fin N => (a : ℕ) < i) _ (fun x => by simp)]
@@ -617,70 +609,7 @@ theorem matrixDeriv_inv_expG (Y : Matrix (Fin N) (Fin N) ℂ) : UnitaryWhittaker
   have h := AutomorphicRepresentationsGL.Loc.exp_deriv Y 0 a b
   rw [← neg_zero] at h
   simpa [AutomorphicRepresentationsGL.Loc.expG_zero, ← AutomorphicRepresentationsGL.Loc.expG_neg, Function.comp_def] using h.scomp 0 (hasDerivAt_neg 0)
-theorem tri_inv {b : GL (Fin N) ℂ} (hb : b.val.IsUpperTriangular) : (b⁻¹).val.IsUpperTriangular := by
-  let _ : Invertible b.val := b.invertible
-  have := Matrix.blockTriangular_inv_of_blockTriangular hb
-  rwa [← Matrix.coe_units_inv] at this
 end MatrixEntryBounds₄
-open MatrixEntryBounds₄ in
-theorem der : DegreeHermitianDerivative := by
-  intro K _ _ N i x w b k Y hY hb hk hx
-  obtain ⟨T, T', hB, h1, h2⟩ := std_bas K N i
-  set B := columnMatrix₄ (fun j => ((Module.finBasis K (standardFlagSubspace K N i) j : standardFlagSubspace K N i) : Fin N → K)) with hBd
-  set S := sI ℂ N i with hS
-  let Tc := T.map (AutomorphicRepresentationsGL.coE w)
-  let Tc' := T'.map (AutomorphicRepresentationsGL.coE w)
-  have hT1 : Tc * Tc' = 1 := by
-    simp only [Tc, Tc']; rw [← Matrix.map_mul, h1]; simp
-  have hT2 : Tc' * Tc = 1 := by
-    simp only [Tc, Tc']; rw [← Matrix.map_mul, h2]; simp
-  let E : Matrix {a : Fin N // (a : ℕ) < i} {a : Fin N // (a : ℕ) < i} ℂ := (b⁻¹).val.submatrix Subtype.val Subtype.val
-  let F : Matrix {a : Fin N // (a : ℕ) < i} {a : Fin N // (a : ℕ) < i} ℂ := b.val.submatrix Subtype.val Subtype.val
-  have t1 : b.val * S = S * F := tri hb
-  have t2 : (b⁻¹).val * S = S * E := tri (tri_inv hb)
-  have cancel : ∀ {P Q : Matrix {a : Fin N // (a : ℕ) < i} {a : Fin N // (a : ℕ) < i} ℂ}, S * P = S * Q → P = Q := fun {P Q} h => by
-    have := congrArg (fun Z => Sᴴ * Z) h
-    simpa only [← Matrix.mul_assoc, conjTranspose_sI_mul_self, hS, Matrix.one_mul] using this
-  have hEF : E * F = 1 := cancel (by
-    rw [Matrix.mul_one, ← Matrix.mul_assoc, ← t2, Matrix.mul_assoc, ← t1, ← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul])
-  have hFE : F * E = 1 := cancel (by
-    rw [Matrix.mul_one, ← Matrix.mul_assoc, ← t1, Matrix.mul_assoc, ← t2, ← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul])
-  let D := E * Tc
-  let D' := Tc' * F
-  have hD : D * D' = 1 := by
-    calc D * D' = E * (Tc * Tc') * F := by simp only [D, D', Matrix.mul_assoc]
-      _ = 1 := by rw [hT1, Matrix.mul_one, hEF]
-  have hD' : D' * D = 1 := by
-    calc D' * D = Tc' * (F * E) * Tc := by simp only [D, D', Matrix.mul_assoc]
-      _ = 1 := by rw [hFE, Matrix.mul_one, hT2]
-  let U := (k⁻¹).val * S
-  have hki : (k⁻¹).val = k.valᴴ := inv_eq_conjTranspose_of_mem_KU hk
-  have hkk : k.val * k.valᴴ = 1 := by rw [← hki]; exact Units.mul_inv k
-  have hU : Uᴴ * U = 1 := by
-    calc Uᴴ * U = Sᴴ * (k.val * k.valᴴ) * S := by
-          simp only [U, conjTranspose_mul, hki, conjTranspose_conjTranspose, Matrix.mul_assoc]
-      _ = 1 := by rw [hkk, Matrix.mul_one]; exact conjTranspose_sI_mul_self
-  have key := gram_der hU hD hD' hY (matrixDeriv_inv_expG Y) (by simp [AutomorphicRepresentationsGL.Loc.expG_zero])
-  have hmap : B.map (AutomorphicRepresentationsGL.coE w) = S * Tc := by
-    rw [hB, Matrix.map_mul, sI_map_ringHom]
-  have hinv : ∀ t, ((x.1.2 w * AutomorphicRepresentationsGL.matrixExpGL Y t)⁻¹).val * B.map (AutomorphicRepresentationsGL.coE w) = ((AutomorphicRepresentationsGL.matrixExpGL Y t)⁻¹).val * (U * D) := fun t => by
-    rw [hx, hmap]
-    simp only [_root_.mul_inv_rev, Units.val_mul, U, D, Matrix.mul_assoc]
-    rw [← Matrix.mul_assoc (b⁻¹).val, t2, Matrix.mul_assoc]
-  have fn : (fun t : ℝ => deg (x * AutomorphicRepresentationsGL.jC w (AutomorphicRepresentationsGL.matrixExpGL Y t)) (standardFlagSubspace K N i)) = fun t =>
-      (degB x B + Real.log (nuC w (x.1.2 w) B)) -
-        Real.log ((((((AutomorphicRepresentationsGL.matrixExpGL Y t)⁻¹).val * (U * D))ᴴ * (((AutomorphicRepresentationsGL.matrixExpGL Y t)⁻¹).val * (U * D))).det).re) := by
-    funext t
-    show degB _ B = _
-    rw [basisDegree_mul_jC]
-    unfold nuC
-    rw [hinv t]
-  rw [fn]
-  refine (key.const_sub _).congr_deriv ?_
-  have e : Uᴴ * Y * U = Sᴴ * (k.val * Y * (k⁻¹).val) * S := by
-    simp only [U, conjTranspose_mul, hki, conjTranspose_conjTranspose, Matrix.mul_assoc]
-  rw [e, trace_initialInclusion_compression]
-  ring
 end C
 end TwistedTraceFormula
 end

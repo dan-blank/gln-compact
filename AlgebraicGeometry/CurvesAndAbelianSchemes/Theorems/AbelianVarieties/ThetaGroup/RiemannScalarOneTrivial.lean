@@ -14,38 +14,6 @@ noncomputable section
 namespace ScalSec
 set_option backward.isDefEq.respectTransparency false
 
-section homothety
-open Opposite
-variable {X : Scheme.{0}}
-
-def res (r : Γ(X, ⊤)) (U : (X.Opens)ᵒᵖ) : ↑(X.ringCatSheaf.obj.obj U) :=
-  (X.ringCatSheaf.obj.map (homOfLE (le_top (a := U.unop))).op) (show ↑(X.ringCatSheaf.obj.obj (op ⊤)) from r)
-
-theorem res_map (r : Γ(X, ⊤)) {U V : (X.Opens)ᵒᵖ} (i : U ⟶ V) :
-    X.ringCatSheaf.obj.map i (res r U) = res r V := by
-  change (X.ringCatSheaf.obj.map (homOfLE (le_top (a := U.unop))).op ≫ X.ringCatSheaf.obj.map i) _ = _
-  rw [← Functor.map_comp]
-  rfl
-
-theorem res_comm (r : Γ(X, ⊤)) (U : (X.Opens)ᵒᵖ) (a : ↑(X.ringCatSheaf.obj.obj U)) :
-    res r U * a = a * res r U := by
-  change (res r U : Γ(X, U.unop)) * (a : Γ(X, U.unop)) = (a : Γ(X, U.unop)) * (res r U : Γ(X, U.unop))
-  exact @mul_comm Γ(X, U.unop) _ _ _
-
-def homothety (M : X.Modules) (r : Γ(X, ⊤)) : M ⟶ M :=
-  ⟨{ app := fun U => ModuleCat.ofHom
-        { toFun := fun s => (res r U) • s
-          map_add' := fun a b => smul_add _ a b
-          map_smul' := fun a s => by
-            change res r U • (a • s) = a • (res r U • s)
-            rw [smul_smul, smul_smul, res_comm] }
-     naturality := fun {U V} i => by
-        ext s
-        change res r V • (M.val.map i s) = M.val.map i (res r U • s)
-        rw [PresheafOfModules.map_smul, res_map] }⟩
-
-end homothety
-
 section const
 variable {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
 

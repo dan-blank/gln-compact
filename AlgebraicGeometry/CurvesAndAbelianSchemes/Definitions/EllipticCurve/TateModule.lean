@@ -196,30 +196,6 @@ theorem rep_sub_mem_of_apply_eq (g : G) (x : TateModule p M) (n : ℕ)
 
 end action
 
-section TateModuleInstances
-
-noncomputable example [Module ℤ_[p] M] : SMul ℤ_[p] (TateModule p M) := inferInstance
-
-example [Module ℤ_[p] M] : (inferInstance : SMul ℤ_[p] (TateModule p M)) = instSMul := by
-  with_reducible_and_instances rfl
-
-example [Module ℤ_[p] M] : (inferInstance : Module ℤ_[p] (TateModule p M)) = instModule := by
-  with_reducible_and_instances rfl
-
-example [Module ℤ_[p] M] :
-    (inferInstance : DistribMulAction ℤ_[p] (TateModule p M)).toMulAction.toSMul = instSMul := by
-  with_reducible_and_instances rfl
-
-example {G : Type} [Monoid G] [DistribMulAction G M] : True := by
-  fail_if_success (have _i : SMul G (TateModule p M) := inferInstance)
-  trivial
-
-example [Module ℤ_[p] M] : True := by
-  fail_if_success (fail_if_success (have _i : SMul ℤ_[p] (TateModule p M) := inferInstance))
-  trivial
-
-end TateModuleInstances
-
 end TateModule
 
 namespace GaloisRep

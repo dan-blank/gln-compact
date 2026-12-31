@@ -12,7 +12,6 @@ variable {p : ℕ} [Fact p.Prime] {X : Fr p} (G : Subgroup X.E)
 abbrev ka : Set (X.Q → X.Q) := (X.κ ·) '' (G : Set X.E)
 def IsRigidFamily (Θ : Fam p X.E) : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] ρ Φ, SurfaceGroupOuterActions.IsOuterRepresentation ρ → SurfaceGroupOuterActions.IsHiggsFieldIndependent (Set.range (ρ ∘ X.j)) (Θ ι ρ) Φ → ∀ e ∈ G,
   Φ.eval (fun x => (bc (ρ e) * Θ ι ρ * bc (ρ e⁻¹)) x.1 x.2) = Φ.eval fun x => Θ ι ρ x.1 x.2
-def LogKillsPowerClasses (y : X.Q) (e : X.E) : Prop := ∀ O (k : ℕ) (f : X.F), IsOpenActionStableSubgroup O → IsZeroExtendedHom O f → ActionLogarithm e f (y ^ p ^ k) = 0
 end
 def A0 (T : ∀ (p : ℕ) [Fact p.Prime] (X : Fr p), Subgroup X.E → Prop) : Prop := SurfaceGroupOuterActions.ForAllFrattiniTrivialActions fun p _ X => ∀ G : Subgroup X.E, IsClosed (G : Set X.E) → X.j.range ≤ G → G ≤ X.χ.ker → T p X G
 def J2 : Prop := A0 fun p _ X G => ∀ Θ (T : X.F → X.F) (O : Subgroup X.Q) y l (z : ℂ_[p]), IsNaturalTensorDerivation X.χ 1 Θ → IsRigidFamily G Θ → IsInducedOperator Θ T → IsOpenCharacteristicSubgroup O → IsZeroExtendedHom O l → T l = z • l → (∀ k : ℤ, z ≠ k) → IsTraceRatioConstantAlong p (ka G) O (IsFiniteOrderCharNontrivialAt p y) l

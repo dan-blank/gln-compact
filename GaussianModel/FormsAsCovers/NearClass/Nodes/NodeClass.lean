@@ -21,15 +21,4 @@ theorem res_eq_of_zero {T : Sheaves P} {Q : T.Ob → Prop} {t M} (q : T.IsThick 
     simpa using this
   rw [← key e le_sup_left inf_le_left, key e' le_sup_right inf_le_right]
 
-structure IsNode (Y : Space P) (B τ z S R : P → ℝ) : Prop where
-  near : B ∈ Y.Div
-  far : τ ∈ Y.Div ∧ 0 ≤ τ
-  leg : z ∈ Y.Div ∧ 0 ≤ z
-  fibre : S ∈ Y.Div ∧ 0 ≤ S
-  rest : R ∈ Y.Div ∧ 0 ≤ R
-  disjoint (p) : S p = 0 ∨ R p = 0
-  meet : ∃ c ≥ 0, ∀ p, min (B p) (τ p) ≤ c * (S p + R p) ∧ min (B p) (z p) ≤ c * S p
-  deep : ∃ c ≥ 0, ∀ p, 0 < S p → c * S p < B p → τ p = z p
-  flat : Y.FlatOn {p | 0 < (B ⊓ S) p} (τ - z)
-
 end FormsAsCovers.Near

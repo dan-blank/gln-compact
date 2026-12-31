@@ -1,4 +1,5 @@
-import GaussianModel.RationalPoints.Construction.QuadraticForms.Defs
+import GaussianModel.RationalPoints.Construction.QuadraticForms.RealForms
+import GaussianModel.RationalPoints.Construction.QuadraticForms.QuadraticDegree
 
 noncomputable section
 namespace GaussianFoundations.Points.Construction.Mixture

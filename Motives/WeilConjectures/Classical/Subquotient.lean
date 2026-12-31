@@ -62,12 +62,6 @@ theorem rank_homology_subcomplex (j : ℤ) : Module.rank K ((subcomplex d N h).h
 
 variable {T : ℤ → Y →ₗ[K] X} {O Z : ℤ → Submodule K Y}
 
-variable (d N d' T O Z) in
-structure Identifies : Prop where
-  map (n) : (O n).map (T n) = N n
-  ker (n) : O n ⊓ (T n).ker = Z n
-  comm {n y} : y ∈ O n → d' y ∈ O (n + 1) ∧ T (n + 1) (d' y) = d (T n y)
-
 theorem acyclic_subcomplex :
     (subcomplex d N h).Acyclic ↔ ∀ j, N j ⊓ d.ker ≤ (N (j - 1)).map d := by
   simp [Acyclic, ExactAt, ShortComplex.moduleCat_exact_iff, Subtype.ext_iff, sc,

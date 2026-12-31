@@ -38,12 +38,6 @@ structure IsGround (F : S.full.Ground) : Prop where
   field_K {T} : T ∈ F.frames → ∀ ψ, R.field (T.K v.pt ψ)
   values {T} : T ∈ F.frames → ∀ ψ, v.Values (T.K v.pt ψ) (T.K · ψ)
 
-structure Symmetric (F : S.full.Ground) extends R.IsGround F where
-  connected : IsConnected F.frames
-  sym (φ : Φ) : F.Hom F (R.scaling φ)
-  sym_emb {ι : Type} [Finite ι] (φ) {X : Ω.Sub ι} : F.const X → (sym φ).emb X = R.act φ X
-  act_K {T} (φ) : T ∈ F.frames → ∀ ψ, R.act φ (T.K v.pt ψ) = ((sym φ).frame T).K v.pt ((R.scaling φ).app ψ)
-
 end RationalField
 end Var
 end SteinbergRankThree.Surface

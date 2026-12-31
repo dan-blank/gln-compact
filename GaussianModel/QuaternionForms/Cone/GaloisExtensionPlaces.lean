@@ -1,7 +1,7 @@
 import GaussianModel.QuaternionForms.Statement.LocalGroups
 import GaussianModel.QuaternionForms.Cone.PeriodicPlaces
-import GaussianModel.QuaternionForms.Cover.Theorems
-import GaussianModel.QuaternionForms.Cover.ValuationExtension.SpecialisationTheorems
+import GaussianModel.QuaternionForms.Cover.Group
+import GaussianModel.QuaternionForms.Cover.FixedField
 import GaussianModel.QuaternionForms.Specialisation.Main
 
 noncomputable section

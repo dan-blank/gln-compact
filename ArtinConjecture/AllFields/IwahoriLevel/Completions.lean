@@ -163,8 +163,6 @@ theorem card_units : Nat.card (ResidueField (v.adicCompletionIntegers K))ˣ = Id
   rw [Nat.card_units, card_res]
 end IwahoriCompletions
 
-example : IsUltrametricDist (v.adicCompletion K) := inferInstance
-
 theorem isUniformizer_of_valued {ϖ : (v.adicCompletion K)ˣ} (h : Valued.v ϖ.1 = WithZero.exp (-1 : ℤ)) : IsUniformizer ϖ := by
   refine ⟨(IwahoriCompletions.norm_lt_one v).2 (by rw [h]; decide), fun x hx => Valued.toNormedField.norm_le_iff.2 ?_⟩
   rw [h, ← WithZero.lt_mul_exp_iff_le (by simp)]

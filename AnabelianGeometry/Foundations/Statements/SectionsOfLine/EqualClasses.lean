@@ -3,10 +3,10 @@ import Mathlib.GroupTheory.Nilpotent
 import Mathlib.Topology.Algebra.Group.Basic
 import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Defs
 import Mathlib.NumberTheory.Padics.PadicIntegers
-import AnabelianGeometry.Foundations.Statements.Tripod.SmallImage
-import AnabelianGeometry.Foundations.LFunctions.CharacterSums.RootsModuloLevel
+import AnabelianGeometry.Foundations.Statements.KummerTheory.LocalCharacters
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.LocalizedPolynomialRing
+import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
-import AnabelianGeometry.Foundations.Statements.SectionsOfLine.AlgebraicOverFunctionField
 
 namespace PadicSections
 namespace G

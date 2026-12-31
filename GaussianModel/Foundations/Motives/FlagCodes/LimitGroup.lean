@@ -51,45 +51,4 @@ structure CurveInverseLimit (F : Frobenii D) {N : SubField L} (ρ : Acts Z N) wh
 
 variable {F : Frobenii D} {N : SubField L} {ρ : Acts Z N} {X : L.Sub Unit} {ε : ℝ}
 
-omit [Sheaves L] [Places L] in
-theorem Arms.near_fixed (ρ : Acts Z N) (q : Onto Z Z') (n : N X) (h : ∀ u, q u = 1 → dist X (ρ u X) ≤ ε) :
-    ∃ Y, N Y ∧ dist X Y ≤ 2 * ε ∧ ∀ u, q u = 1 → ρ u Y = Y := by
-  have : CompactSpace q.hom.toMonoidHom.ker := isCompact_iff_compactSpace.1 (q.isProperMap.isCompact_preimage isCompact_singleton)
-  let α : Action q.hom.toMonoidHom.ker N.lin := ⟨fun g => (N.toLin.comp (ρ g) fun _ _ _ => ρ.mem g).toSitedFieldEmbedding, by simp [ρ.one_apply],
-    by intros; simp [ρ.mem]; rfl, fun X => N.toLin.continuous (fun _ => ρ.mem _ (N.incl_mem X)) ((ρ.continuous (N.incl_mem X)).comp continuous_subtype_val)⟩
-  have e g (X : N.lin.Sub Unit) : N.incl (α g X) = ρ g (N.incl X) := by simp [α, ρ.mem]
-  obtain ⟨X, rfl⟩ := N.exists_incl n
-  obtain ⟨Y, y, d⟩ := α.near_fixed (X := X) (ε := ε) fun g => by simpa [← e] using h g g.2
-  exact ⟨N.incl Y, N.incl_mem Y, by simpa, fun u k => by rw [← e ⟨u, k⟩, α.fixed_apply.1 y]⟩
-
-namespace CurveInverseLimit
-variable (T : CurveInverseLimit F ρ)
-
-theorem orbit [Stepanov L] (n : N X) (hε : 0 < ε) : ∃ h > 0, ∀ᶠ p in cofinite,
-    placesOver D p {v | ∃ k : ℕ, ε < locDist v (h * Real.log p * D.ord p v) X (ρ (T.frob (p, v) ^ k) X)} ≤ .ofReal ε := by
-  have e5 : 0 < ε / 5 := by positivity
-  obtain ⟨Z', q, C, small, same⟩ := T.curves (Metric.tendsto_nhds.1 (ρ.tendsto_one n) _ e5)
-  obtain ⟨Y, nY, near, fix⟩ := Arms.near_fixed ρ q n fun u e => (dist_comm ..).trans_le (small u e).out.le
-  obtain ⟨x, e⟩ : ∃ x : Z' → L.Sub Unit, ∀ z, x (q z) = ρ z Y := ⟨fun z => ρ (Function.surjInv q.surjective z) Y, fun z => by
-    dsimp only
-    rw [← inv_mul_cancel_right (Function.surjInv ..) z, ρ.mul_apply _ _ nY, fix (_ * _) (by simp [Function.surjInv_eq q.surjective])]⟩
-  have c := T.isCode nY
-  have code : IsCode D C.frob x := by
-    refine ⟨Metric.uniformContinuous_iff.2 fun ε p => ?_, fun ε p => (c.cheap ε p).imp fun A k => q.surjective.forall.2 fun z => by simpa [e] using k z,
-      fun ε p => (c.crosses ε p).imp fun h k => ⟨k.1, q.surjective.forall.2 fun z => most_iff.2 ?_⟩⟩
-    · have cx : Continuous x := q.isOpenQuotientMap.isQuotientMap.continuous_iff.2 (by simpa only [Function.comp_def, e] using ρ.continuous nY)
-      refine (Metric.continuous_iff.1 cx 1 ε p).imp fun r k => ⟨k.1, q.surjective.forall₂.2 fun a b d => ?_⟩
-      have := k.2 (q (a * b⁻¹)) (by rwa [← dist_mul_right _ _ (q b), ← map_mul, inv_mul_cancel_right, one_mul])
-      rw [← map_one q.hom, e, e, ← (ρ b).dist_eq (ρ.mem _ nY) (ρ.mem _ nY), ← ρ.mul_apply _ _ nY, ← ρ.mul_apply _ _ nY] at this
-      simpa [e] using this
-    · filter_upwards [most_iff.1 (k.2 z), Integers.most_le_likely (Integers.likely_of_ae (Q := fun ω => C.frob ω = q (T.frob ω)) same)] with ω l s
-      simpa only [show _ = _ from s, ← map_inv, ← map_mul, e, q.exp_hom] using l
-  refine (Stepanov.orbit_code 1 code e5).imp fun h k => ⟨k.1, (k.2.and same).mono fun p l => le_trans (measure_mono_ae ?_) (l.1.trans (by gcongr; linarith))⟩
-  filter_upwards [l.2] with v s ⟨j, bad⟩
-  refine ⟨j, ?_⟩
-  rw [one_mul, s, ← map_pow, ← map_one q.hom, e, e, ρ.one_apply nY]
-  grw [Integers.locDist_le_add _ _ _ _ Y (ρ (T.frob (p, v) ^ j) Y), (ρ _).dist_eq n nY] at bad
-  linarith
-
-end CurveInverseLimit
 end GaussianFoundations.Motives

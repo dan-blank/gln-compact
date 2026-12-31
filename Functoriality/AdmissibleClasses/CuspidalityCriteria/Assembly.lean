@@ -1,7 +1,6 @@
 import Functoriality.AdmissibleClasses.CuspidalityCriteria.Basic
 import Functoriality.AdmissibleClasses.CuspidalityCriteria.Mackey
 import Functoriality.SmallRank.AutomorphicForms.Definitions.ArchimedeanPlaces
-import Functoriality.Statements.AutomorphicForms.IsobaricSums.Statement
 import Functoriality.Statements.AutomorphicForms.Cuspidality.Main
 import Functoriality.Statements.GaloisRepresentations.ArtinFamilies.InductionMatching
 import Functoriality.Statements.Statements.AutomorphicRepresentations.Main

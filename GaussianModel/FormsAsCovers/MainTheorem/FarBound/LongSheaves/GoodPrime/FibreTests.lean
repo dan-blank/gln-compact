@@ -1,7 +1,9 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.GoodPrime.ModulusBound
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.GoodPrime.NearNullDecomposition
 import GaussianModel.FormsAsCovers.MainTheorem.Boundary.FibreTransport
-import GaussianModel.FormsAsCovers.MainTheorem.Boundary.GoodPrimeVanishing
+import GaussianModel.FormsAsCovers.MainTheorem.Boundary.WeakLimitNorm
+import GaussianModel.FormsAsCovers.MainTheorem.Boundary.BoundaryDecomposition
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Hecke.VanishingOperators
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Hecke.VanishingOperators
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.FarTests.Lines
 

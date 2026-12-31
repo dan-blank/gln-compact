@@ -105,8 +105,6 @@ theorem Near.of_bijective (f : ∀ i, A i ⟶ B i) (b : ∀ i, Bijective (f i).h
   .of f (small_of_zero fun i g => by rw [dim_ker, linearMapRealRank_of_injective (Rep.part_injective (b i).1 g), dim, sub_self])
     (small_of_zero fun i g => by rw [dim_coker, linearMapRealRank_of_surjective (Rep.part_surjective (b i).2 g), dim, sub_self])
 
-theorem Near.refl (A : Family X R I) : Near o x A A := .of_bijective (fun _ => 𝟙 _) fun _ => bijective_id
-
 theorem Near.iff {P : Family X R I → Prop} (h : Near o x A B)
     (H : ∀ A B C : Family X R I, (∀ i, Seq (A i) (B i) (C i)) → (A.Small o x → (P B ↔ P C)) ∧ (C.Small o x → (P A ↔ P B))) : P A ↔ P B := by
   induction h with

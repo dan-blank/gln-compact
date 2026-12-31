@@ -179,12 +179,6 @@ instance wellFoundedGT [h : IsNoetherian R M] : WellFoundedGT (Submodule R M) :=
 
 end
 
-namespace Ordinal
-@[deprecated mul_le_iff_le_div (since := "2026-02-27")]
-theorem le_div {a b c : Ordinal} (c0 : c ≠ 0) : a ≤ b / c ↔ c * a ≤ b :=
-  (mul_le_iff_le_div c0).symm
-end Ordinal
-
 section
 open CategoryTheory MonoidalCategory
 universe v u v₁ v₂ u₁ u₂
@@ -335,13 +329,8 @@ end
 @[expose] section
 namespace PresheafOfModules
 @[reducible] alias Derivation := PresheafOfModulesOfCommRing.Derivation
-@[reducible] alias Derivation.Universal := PresheafOfModulesOfCommRing.Derivation.Universal
 @[reducible] alias Derivation.d := PresheafOfModulesOfCommRing.Derivation.d
 @[reducible] alias Derivation.mk := PresheafOfModulesOfCommRing.Derivation.mk
-@[reducible] alias Derivation.Universal.mk := PresheafOfModulesOfCommRing.Derivation.Universal.mk
-@[reducible] alias Derivation.Universal.desc := PresheafOfModulesOfCommRing.Derivation.Universal.desc
-@[reducible] alias Derivation'.mk := PresheafOfModulesOfCommRing.Derivation'.mk
-@[reducible] alias Derivation'.app := PresheafOfModulesOfCommRing.Derivation'.app
 @[reducible] alias Derivation'.Universal.mk := PresheafOfModulesOfCommRing.Derivation'.Universal.mk
 alias Derivation.d_mul :=
   PresheafOfModulesOfCommRing.Derivation.d_mul
@@ -349,10 +338,6 @@ alias Derivation.ext :=
   PresheafOfModulesOfCommRing.Derivation.ext
 alias Derivation.ext_iff :=
   PresheafOfModulesOfCommRing.Derivation.ext_iff
-alias Derivation.Universal.fac :=
-  PresheafOfModulesOfCommRing.Derivation.Universal.fac
-alias HasDifferentials.mk :=
-  PresheafOfModulesOfCommRing.HasDifferentials.mk
 end PresheafOfModules
 end
 
@@ -572,9 +557,6 @@ section
 set_option linter.unusedVariables false
 set_option linter.deprecated false
 set_option linter.overlappingInstances false
-
-theorem CompatibilityTheory.Finset.prod_le_prod.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommMonoidWithZero R] [Preorder R] [ZeroLEOneClass R] [PosMulMono R] {f g : ι → R} {s : Finset ι} (h0 : ∀ i ∈ s, (0 : R) ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
-  apply _root_.Finset.prod_le_prod₀ <;> assumption
 
 theorem CompatibilityTheory.mul_le_one'.{u_1} {α : Type u_1} [MulOneClass α] [Preorder α] [MulLeftMono α] {a b : α} (ha : a ≤ (1 : α)) (hb : b ≤ (1 : α)) : a * b ≤ (1 : α) := by
   apply _root_.mul_le_one' <;> assumption

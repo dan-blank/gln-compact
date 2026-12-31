@@ -11,12 +11,6 @@ variable [Datum] {F : Type} [NontriviallyNormedField F] [NormedAlgebra ℚ_[ℓ]
   (𝒜 : Adic σ F K) {z ζ : Fin 3 → F} {m : σ → ℕ} {w w' : ℝ} {A B : Addr → ℝ} {M N L : Set (Mark F K)} {μ ν : Mark F K} {Y Y' : K.Sub Unit}
   {J : Type*} [Fintype J]
 
-theorem countAt_nonneg (hw : 0 < w) : 0 ≤ countAt 𝒜 z m w M := by
-  rw [countAt_eq_portion]; exact mul_nonneg (by positivity) (portion_nonneg 𝒜)
-
-theorem countAt_le (hw : 0 < w) : countAt 𝒜 z m w M ≤ w ^ 3 := by
-  rw [countAt_eq_portion]; exact mul_le_of_le_one_right (by positivity) (portion_le_one 𝒜)
-
 variable (hz : LinearIndependent ℚ_[ℓ] z)
 include hz
 

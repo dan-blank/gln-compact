@@ -13,10 +13,6 @@ namespace TotallyRealModularity.G
 variable {l : ℕ} [Fact l.Prime]
 def IsSymmetricWeightPairOfParity (w : ℤ) (s : Multiset ℂ) : Prop := ∃ k : ℕ, 0 < k ∧ Even ((k : ℤ) - w) ∧ s = apM 2 k
 def hw (q : ℕ) (w : ℤ) (s : Multiset ℂ) : ℂ[X] := (s.map fun α : ℂ => X - C ((q : ℂ) ^ ((w : ℂ) / 2) * α)).prod
-def Sg {K : Fld} [NumberField K] (e : ℤ) (ω : Hecke K) : Prop := ∀ x : RP K → ℝˣ,
-  ω.χ ((x, 1), 1) = ∏ v, (if 0 < (x v : ℝ) then 1 else -1 : ℂˣ) ^ e
-def CentralCharacterAtInfinity : Prop := ∀ (w : ℤ) (K : Fld) [NumberField K] [IsTotallyReal K] (π : Cusp K (Fin 2)), π.Unitary →
-  (∀ τ, IsSymmetricWeightPairOfParity w (π.inf τ)) → ∃ ω : Hecke K, π.IsCC ω ∧ Sg (w + 1) ω
 def GaloisRepRegularParitiousWeight : Prop := ∀ (w : ℤ) (F : Fld) [NumberField F] [IsTotallyReal F] (π : Cusp F (Fin 2)) (l : ℕ) [Fact l.Prime]
   (ι : Ql l ≃+* ℂ), π.Unitary → (∀ τ, IsSymmetricWeightPairOfParity w (π.inf τ)) → ∃ R : Rep 2 (Ol l), IsRep (Gal F) R ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal F) (gen R) ∧
     ∀ P (hP : P.IsMaximal), (l : Zb) ∉ P → Sph π P → UnramifiedWithFrobeniusCharpoly ι F P R (hp π w P hP)

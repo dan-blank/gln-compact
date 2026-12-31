@@ -1,31 +1,6 @@
 import Functoriality.SmallRank.LFunctions.Hecke.GaussianTheta
 section
 open MeasureTheory Set Complex NumberField NumberField.InfinitePlace NumberField.mixedEmbedding WeilDeligneTheory.F
-open scoped Real Classical
-noncomputable section
-namespace LocalCoefficients.GlobalHeckeLFunctions
-open ClassFieldsTheory ClassFieldsTheory.Th
-attribute [-instance] AutomorphicRepresentationsGL.instFintypeRP AutomorphicRepresentationsGL.instFintypeCP
-variable {K : Type} [Field K] [NumberField K]
-open NumberField.Units NumberField.Units.dirichletUnitTheorem Filter Asymptotics
-def el (t : RealInfinitePlace₂ K → ℝ) (u : InfinitePlace K → ℝ) : ℂ := cexp (I * (∑ w : RealInfinitePlace₂ K, t w * u w : ℝ))
-lemma el_add_right (t : RealInfinitePlace₂ K → ℝ) (u v) : el t (u + v) = el t u * el t v := by
-  simp only [el, Pi.add_apply, mul_add, Finset.sum_add_distrib, ofReal_add, Complex.exp_add]
-lemma el_neg_left (t : RealInfinitePlace₂ K → ℝ) (u) : el (-t) u = el t (-u) := by simp [el]
-def sg (p : Finset (RealInfinitePlace₂ K)) (t : RealInfinitePlace₂ K → ℝ) (x : K) : ℂ := sgn p x * el (-t) (lg x)
-def DtT (p : Finset (RealInfinitePlace₂ K)) (t : RealInfinitePlace₂ K → ℝ) (Φ : K → ℂ) (s : ℂ) (q : Kˣ ⧸ IntegerUnitsSubgroup K) : ℂ :=
-  Φ (q.out : Kˣ) * sg p t ((q.out : Kˣ) : K) * ((|(Algebra.norm ℚ ((q.out : Kˣ) : K) : ℚ)| : ℝ) : ℂ) ^ (-s)
-variable {Φ : K → ℂ} {V : Subgroup Kˣ} {β : logSpace K → ℝ} {t : RealInfinitePlace₂ K → ℝ}
-def cc (t : RealInfinitePlace₂ K → ℝ) (h : logSpace K) : ℂ := el t (AA K (0, h))
-lemma cc_add (a b) : cc t (a + b) = cc t a * cc t b := by rw [cc, cc, cc, ← el_add_right, ← map_add]; simp
-lemma cc_neg (a) : cc (-t) a = cc t (-a) := by rw [cc, cc, el_neg_left, ← map_neg]; simp
-def GsT (p : Finset (RealInfinitePlace₂ K)) (t : RealInfinitePlace₂ K → ℝ) (Φ : K → ℂ) (β : logSpace K → ℝ) (τ : ℝ) : ℂ :=
-  ∫ h, cc t h * (β h * thetaWithoutConstantTerm p Φ (AA K (τ, h)))
-end LocalCoefficients.GlobalHeckeLFunctions
-end
-end
-section
-open MeasureTheory Set Complex NumberField NumberField.InfinitePlace NumberField.mixedEmbedding WeilDeligneTheory.F
 open scoped Real Classical Pointwise
 noncomputable section
 namespace LocalCoefficients.GlobalHeckeLFunctions
@@ -35,19 +10,6 @@ variable {K : Type} [Field K] [NumberField K]
 open NumberField.Units NumberField.Units.dirichletUnitTheorem Filter Asymptotics
 variable {Φ : K → ℂ} {V : Subgroup Kˣ} {β : logSpace K → ℝ} {t : RealInfinitePlace₂ K → ℝ}
 def Str (f : ℂ → ℂ) : Prop := ∀ a b : ℝ, ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖f s‖ ≤ C
-def HasQuadraticGrowthInStrips (f : ℂ → ℂ) : Prop := ∀ a b : ℝ, ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖f s‖ ≤ C * (1 + ‖s‖) ^ 2
-lemma HasQuadraticGrowthInStrips.add {f g} (hf : HasQuadraticGrowthInStrips f) (hg : HasQuadraticGrowthInStrips g) : HasQuadraticGrowthInStrips fun s => f s + g s := fun a b => by
-  obtain ⟨C, h⟩ := hf a b; obtain ⟨D, k⟩ := hg a b
-  exact ⟨C + D, fun s x y => (norm_add_le _ _).trans (by linarith [h s x y, k s x y])⟩
-lemma HasQuadraticGrowthInStrips.mul {f g} (hf : Str f) (hg : HasQuadraticGrowthInStrips g) : HasQuadraticGrowthInStrips fun s => f s * g s := fun a b => by
-  obtain ⟨C, h⟩ := hf a b; obtain ⟨D, k⟩ := hg a b
-  refine ⟨C * D, fun s x y => ?_⟩
-  rw [norm_mul, mul_assoc]
-  exact mul_le_mul (h s x y) (k s x y) (norm_nonneg _) ((norm_nonneg _).trans (h s x y))
-lemma HasQuadraticGrowthInStrips.sum {I : Type} (S : Finset I) {f : I → ℂ → ℂ} (h : ∀ i, HasQuadraticGrowthInStrips (f i)) : HasQuadraticGrowthInStrips fun s => ∑ i ∈ S, f i s := by
-  induction S using Finset.induction_on with
-  | empty => exact fun a b => ⟨0, by simp⟩
-  | insert a S ha ih => simp only [Finset.sum_insert ha]; exact (h a).add ih
 lemma Str.const (c : ℂ) : Str fun _ => c := fun _ _ => ⟨‖c‖, fun _ _ _ => le_rfl⟩
 lemma Str.mul {f g} (hf : Str f) (hg : Str g) : Str fun s => f s * g s := fun a b => by
   obtain ⟨C, h⟩ := hf a b; obtain ⟨D, k⟩ := hg a b
@@ -89,8 +51,6 @@ lemma FT_unit_mul_mul_inv_eq {N : ℕ} (h : Lev N Φ) {a b : ℂ} (s : a * b = 1
     rw [e1, show ((Quotient.out j : 𝓞 K) : K) / N * (ε * y) = ε * (((Quotient.out j : 𝓞 K) : K) / N) * y by ring]
     rw [mul_right_comm, mul_assoc (Φ _), s, mul_one]
   · simp
-def F0T (p : Finset (RealInfinitePlace₂ K)) (t : RealInfinitePlace₂ K → ℝ) (Φ : K → ℂ) (β : logSpace K → ℝ) : ℂ :=
-  (∫ h, cc t h * β h) * (Φ 0 * if p = ∅ then 1 else 0)
 lemma wt_ind : Wt (IntegerUnitsSubgroup K) ind := by
   obtain ⟨R, hR⟩ := (show Bornology.IsBounded (UnitLatticeFundamentalDomain K) from ZSpan.fundamentalDomain_isBounded _).exists_norm_le
   refine ⟨measurable_one.indicator (ZSpan.fundamentalDomain_measurableSet _), ⟨1, fun h => ?_⟩,

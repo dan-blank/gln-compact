@@ -82,6 +82,4 @@ variable [BigLength R]
 variable (𝔸 M) in
 def defect (a b c : G) : ℝ≥0∞ := ParametrisedFamilies.gauge R (kos 𝔸 M b c).ker (kos 𝔸 M a b).range
 
-def colength (f : F ⟶ N) (a : G) : ℝ≥0∞ := ParametrisedFamilies.gauge R ⊤ (f.app a).hom.range
-
 end FormsAsCovers.Sheaf

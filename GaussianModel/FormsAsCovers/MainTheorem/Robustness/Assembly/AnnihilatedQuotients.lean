@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.MainTheorem.Robustness.RoundingLatticeQuotients
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Ranks.NearlyRegularModule
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.IrregularityRank
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.RankFunctions.Defs
 
 set_option backward.isDefEq.respectTransparency false

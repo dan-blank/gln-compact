@@ -13,8 +13,6 @@ def LayersAt (β : Set (Label n)) (t₁ : ℝ) : Prop := ∀ ε > (0 : ℝ), ∃
       ∀ᶠ t' : ℝ in atTop, S.G (⨆ f ∈ F, ⨆ x ∈ B, S.im (f * x) ((t, t') - (θ • (t₁, T) + D)))
         ((⨆ f ∈ F', S.im f ((t, t') - (θ + δ) • (t₁, T))) ⊔ ⨆ e ∈ E, S.im e.2 ((t, t') - e.1)) ≤ .ofReal (ε * δ * t' ^ S.d)
 
-def HasLayers (β : Set (Label n)) : Prop := ∃ t₁ > (0 : ℝ), S.LayersAt β t₁
-
 def steps (β : Set (Label n)) (θ δ : ℝ) (D E : ℝ × ℝ) : Set S.R :=
   S.eqns β 1 E ∪ {z | ∃ f ∈ S.eqns β θ (θ • D), ∃ g ∈ S.eqns β δ (E - θ • D), f * g = z}
 

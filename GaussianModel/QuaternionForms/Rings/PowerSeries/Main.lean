@@ -129,8 +129,6 @@ def subst (ρ : Act A (MvPowerSeries τ B)) (e : σ ↪ τ) : Act (MvPowerSeries
   ⟨Series.subst ρ.toNonUnitalRingHom e, ρ.exists_sites.imp fun _ h => ⟨h.1, fun g k f => by
     ext n; simp only [coeff_copy, Series.coeff_subst, h.2 g k, Finset.smul_sum]⟩⟩
 
-abbrev bind (ρ : Act A (MvPowerSeries σ B)) : Act (MvPowerSeries σ A) (MvPowerSeries σ B) := ρ.subst (.refl σ)
-
 section
 variable (ρ : Act A (MvPowerSeries τ B)) (e : σ ↪ τ)
 

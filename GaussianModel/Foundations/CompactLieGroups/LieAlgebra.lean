@@ -48,8 +48,6 @@ theorem map_Exp (X : Alg G) : π (Exp X) = exp (diff π X) := by
 theorem diff_eq_iff {Z : A} : diff π X = Z ↔ ∀ t : ℝ, π (Exp (t • X)) = exp (t • Z) := by
   simp only [map_Exp c, map_smul]; exact ⟨fun h t => by rw [h], eq_of_exp_eq⟩
 
-theorem diff_eq_zero : diff π X = 0 ↔ ∀ t : ℝ, π (Exp (t • X)) = 1 := by simp [diff_eq_iff c]
-
 theorem hasDerivAt_diff (X : Alg G) : HasDerivAt (fun t : ℝ => π (Exp (t • X))) (diff π X) 0 := by
   simpa only [map_Exp c, map_smul] using hasDerivAt_line _
 

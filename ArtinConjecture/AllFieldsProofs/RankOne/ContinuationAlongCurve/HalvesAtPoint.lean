@@ -49,12 +49,6 @@ theorem tautologicalTwist_at_point {χ : F.G →* Rˣ} {δ : 𝒯.G →* (𝕆 R
     IsPoint.evHom_apply, ev_of, ev_algebraMap, ← hδ, ← hχ₀]
   simp [mul_comm]
 
-example {ι : 𝕆 R →+* C} (pt : IsPoint ι) (y : Chars 𝒯.G C) : IsPoint (atU (𝒯 := 𝒯) (ev pt y)) := by
-  letI := NormedAlgebra.restrictScalars ℚ_[p] (PadicAlgCl p) C
-  exact (pt.isPoint_evHom y).comp _
-example : IsNoetherianRing (Iwasawa R 𝒯.G) := inferInstance
-example : IsNoetherianRing (Iwasawa (CompletedUnramifiedIntegers p u.K) 𝒯.G) := inferInstance
-
 theorem val_sum_def {G ι A : Type} [CommRing A] (c : Form G ι A) (y : G → ι → A) : c.val y = ∑ a ∈ c.support, c a * y a.1 a.2 := rfl
 
 theorem lin_coord {G A : Type} [CommRing A] {n : ℕ} (cob : G → A) (zh : Fin n → G → A) (hs : Fin n → Form G Unit A)

@@ -101,7 +101,4 @@ protected theorem Within.finsetProd (w : ∀ a ∈ F, I a ≲ J a) (h : Spaced F
 
 theorem finsetProd_le_ball (l : ∀ a ∈ F, I a ≤ ball 0) (h : Spaced F I := by spaced) : ∏ a ∈ F, I a ≤ ball 0 := by simpa using finsetProd_mono l
 
-example {g : ℕ → Equiv.Perm Site} {T} (_ : Copies S T g) {I : K.Mod Unit} (_ : Lies T I) (n) : frk (∏ a ∈ .range n, move (g a) I) = frk I ^ n := by
-  rw [fibreRank_finsetProd]; simp
-
 end RankTwoForms.ValuedField

@@ -47,11 +47,6 @@ theorem exists_jetEmb_pieces (p q : JetPiece Ω) : ∃ (U : _) (_ : v.JetEmb E U
   replace o (i) := On.mono (o i) d.subset_compl_left
   exact ⟨U, D, ⟨o 0, o 1, o 2⟩, o 3, o 4, o 5⟩
 
-theorem sizeOn_const (c : v.const Z) : v.sizeOn E ⟨p.src, p.rel ⊔ Z, p.ker⟩ = v.sizeOn E ⟨p.src, p.rel, Z ⊔ p.ker⟩ := by
-  obtain ⟨U, D, a, b, k, z⟩ := v.exists_jetEmb_off e p.src p.rel p.ker Z
-  rw [D.sizeOn_eq (p := ⟨p.src, p.rel ⊔ Z, p.ker⟩) f ⟨a, Class.sup _ b z, k⟩, 
-    D.sizeOn_eq (p := ⟨p.src, p.rel, Z ⊔ p.ker⟩) (Class.sup _ (v.const_le c) f) ⟨a, b, Class.sup _ z k⟩, D.emb.map_sup ⟨v.const_le c, z⟩ ⟨f, k⟩, D.const c z, sup_assoc]
-
 theorem sizeOn_mul_rel (o : p.In (On R)) (y : On Rᶜ Y) (z : On Rᶜ Z) : v.sizeOn E (p * ⟨Y, Z, ⊥⟩) = v.sizeOn E p * exc Y Z := by
   obtain ⟨U, D, ⟨a, b, k⟩, uy : On _ Y, uz : On _ Z, -⟩ := v.exists_jetEmb_pieces e p ⟨Y, Z, ⊥⟩
   obtain ⟨s, r, o⟩ := o

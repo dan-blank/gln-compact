@@ -1,6 +1,6 @@
 import GaussianModel.RationalPoints.Construction.Main
 import GaussianModel.RationalPoints.Isotropic.Main
-import GaussianModel.RationalPoints.HardConstants.Main
+import GaussianModel.Arakelov.Spectrum.Points.HardSubspaces.Main
 
 namespace GaussianFoundations.Points
 

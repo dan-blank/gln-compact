@@ -109,8 +109,6 @@ variable {J 𝒩 c C 𝒰 F b π o} {X Y : ∀ x : ι × β, Lat (Λ x.1)} {T : 
 set_option quotPrecheck false
 local notation "𝐋" => (layout (K := K) (Φ := Φ) (Arr := Lift.Sym A) (J := J) (I := I) (E := E) (some ∘ π)).levels (Λ := Φ)
 
-abbrev rules (P : ι → B → Part A) (x : ι × β) := ruleOf (P x.1) (projections (B := B))
-
 abbrev atLevel (i : ι) : FreeRing (Words.Sym (Name K Φ (ι → Arr) J I E) Φ) →+* FreeRing (Words.Sym (Name K Φ Arr J I E) Φ) := FreeRing.map (Sym.arrows (Function.eval i))
 
 variable (J F b π) in

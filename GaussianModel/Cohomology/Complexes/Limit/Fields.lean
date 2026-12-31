@@ -1,7 +1,8 @@
 import GaussianModel.Cohomology.Complexes.Limit.Functoriality
 import GaussianModel.Cohomology.Complexes.Limit.Family
 import GaussianModel.Cohomology.Classes.Product.Ring
-import GaussianModel.Cohomology.Classes.LineBundles.Main
+import GaussianModel.Cohomology.Classes.LineBundles.Product
+import GaussianModel.Cohomology.Classes.LineBundles.ProjectiveBundle
 import GaussianModel.Cohomology.Field.Ultraproduct
 
 noncomputable section

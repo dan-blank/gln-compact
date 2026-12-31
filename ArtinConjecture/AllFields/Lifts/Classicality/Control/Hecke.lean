@@ -72,25 +72,7 @@ theorem tr_mul (ι : O →+* ℂ) (x y : MonoidAlgebra O G) : tr ι (x * y) = tr
   | _ => simp [*, mul_add, add_mul]
 end
 
-structure Stands (c : Chr K N O) (P : Pl K → Prop) (ι : O →+* ℂ) (a : (ArithmeticGroupCohomology.Level.triv ℂ (Lev N b c.S)).Act (MvPolynomial ({v // v ∉ c.S} × Fin N) ℂ))
-    (T : MvPolynomial ({v // v ∉ c.S} × Fin N) O) (x : MonoidAlgebra O (GLa K N)) : Prop where
-  off : ∀ h ∈ x.coeff.support, ∀ w ∈ c.S, localComponentGL w h = 1
-  mem : x ∈ (ArithmeticGroupCohomology.Level.triv O (Off N b c.S P)).hecke
-  eq : ∀ (M : Type) [AddCommGroup M] [Module O M] (f : c.ind M), (act (T.rename fun x => (x.1.1, x.2)) f).1 = ArithmeticGroupCohomology.transl M x f.1
-  dual : a.op (T.map ι) - tr ι x ∈ (ArithmeticGroupCohomology.Level.triv ℂ (Lev N b c.S)).ideal
-
 variable {c : Chr K N O} {P : Pl K → Prop} {ι : O →+* ℂ} {a : (ArithmeticGroupCohomology.Level.triv ℂ (Lev N b c.S)).Act (MvPolynomial ({v // v ∉ c.S} × Fin N) ℂ)}
-
-theorem Stands.const (r : O) : Stands c P ι a (.C r) (algebraMap _ _ r) :=
-  ⟨fun h m w _ => by rw [Finset.mem_singleton.1 (Finsupp.support_single_subset m), map_one], algebraMap_mem _ r,
-    fun M _ _ f => by rw [MvPolynomial.rename_C, act_C, AlgHom.commutes]; rfl, by simpa [tr_single] using a.alg (ι r)⟩
-
-theorem Stands.mul {s t x y} (h : Stands c P ι a s x) (k : Stands c P ι a t y) : Stands c P ι a (s * t) (x * y) := by
-  refine ⟨fun g m w hw => ?_, mul_mem h.2 k.2, fun M _ _ f => by simp [act_mul, h.3, k.3], ?_⟩
-  · obtain ⟨u, hu, z, hz, rfl⟩ := Finset.mem_mul.1 (support_coeff_mul_subset x y m)
-    rw [map_mul, h.1 u hu w hw, k.1 z hz w hw, one_mul]
-  have := add_mem (a.mul (t.map ι) (s.map ι)) (add_mem (a.mem (s.map ι) _ k.4) (Ideal.mul_mem_left _ (tr ι y) h.4))
-  rwa [sub_mul, mul_sub, sub_add_sub_cancel, sub_add_sub_cancel, ← tr_mul, ← map_mul, mul_comm t] at this
 
 theorem loc_mem {J : ∀ w : Pl K, Subgroup (GL (Fin N) (Fv K w))} {k} (h : k ∈ J v) : localToAdelicGL v k ∈ ArithmeticGroupCohomology.prodGL J := Subgroup.mem_iInf.2 fun w => by
   obtain rfl | ne := eq_or_ne w v

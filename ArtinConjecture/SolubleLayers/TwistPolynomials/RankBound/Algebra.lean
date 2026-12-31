@@ -135,42 +135,4 @@ theorem slopes_eq (h2 : (2 : K') ≠ 0) (hc : Involutive c) (hr : Even r) (big :
     exact l fun _ => x
   · rw [f1]; exact (rank_submatrix_le (diff U) (Sum.map k id) (Sum.map k id)).trans hU.rank
 
-theorem inC_of_slopes (h2 : (2 : K') ≠ 0) (hc : Involutive c) (hr : Even r) (big : Large I W r)
-    (hU : IsUniv (Sum.map id c) r U) {a : Bool → Finset (I ⊕ W) → K} (ha : ∀ e, ∃ G, pminor G = a e)
-    (sp : Spec a.uncurry (polys U))
-    (h : ∀ t : W → K, (∀ e (m : W → ℤ), ev (a e) (Sum.elim 0 fun y => m y * t y) ≠ 0) →
-      InC r (fun e => part Sum.inl (slope (a e) (Sum.elim 0 t))).uncurry) :
-    InC r (fun e => part Sum.inr (a e)).uncurry := by
-  have h' : ∀ G : Pair (I ⊕ W) K, (∀ e, pminor (G e) = a e) → ∀ t : W → K,
-      (∀ e (m : W → ℤ), (den (G e) fun y => m y * t y).det ≠ 0) → InC r (polys fun e => sl (G e) t) := fun G hG t n => by
-    have := h t fun e m => by rw [← hG, ev_eq]; exact n e m
-    have n1 : ∀ e, (den (G e) t).det ≠ 0 := fun e => by simpa using n e 1
-    simp only [← hG, ← pminor_sl (n1 _)] at this
-    exact this
-  obtain ⟨G, hG, sp, rk⟩ : ∃ G : Pair (I ⊕ W) K, (∀ e, pminor (G e) = a e) ∧ Spec (ents G) (ents U) ∧
-      (diff G).toBlocks₁₁.rank ≤ r := by
-    choose G₀ h0 using ha
-    have e0 : polys G₀ = a.uncurry := funext fun x => congrFun (h0 x.1) x.2
-    have g := hU.general h2 (invol_sum hc) hr (big.1.trans (Fintype.card_le_of_injective (fun i => ⟨.inl i, rfl⟩)
-      fun _ _ e => Sum.inl_injective (congrArg Subtype.val e)))
-    obtain ⟨o⟩ : Nonempty I := Fintype.card_pos_iff.1 (by have := big.2; omega)
-    obtain ⟨G, e1, sp⟩ := exists_lift (G := G₀) g.rigid (o := .inl o) (fun e _ n => hU.ne_zero (invol_sum hc) e n) (e0 ▸ sp)
-    have hG : ∀ e, pminor (G e) = a e := fun e => funext fun J => congrFun (e1.trans e0) (e, J)
-    obtain ⟨S, hS⟩ := Sp.of_spec sp
-    obtain ⟨T, d, hT, d1, hd⟩ := regauge (G := fun e => (G e).toBlocks₁₁) h2 hr big.1
-      (hU.submatrix (invol_sum hc) Sum.inl_injective (c' := id) fun _ => rfl) (fun e a b => hS (e, .inl a, .inl b)) hS
-      (by simpa [sl, mid] using h' G hG (fun _ => 0) (by simp [den]))
-    have d2 : ∀ e (i : I ⊕ W), T.R (Sum.elim (d e) 1 i) 1 := fun e => Sum.forall.2 ⟨d1 e, fun _ => .one⟩
-    refine ⟨fun e => gauge (Sum.elim (d e) 1) (G e), fun e =>
-      (pminor_gauge (fun i => (d2 e i).ne_zero one_ne_zero) _).trans (hG e), T.spec fun x => ?_, hd⟩
-    have := ((d2 x.1 x.2.1).mul (hT x)).div (d2 x.1 x.2.2) one_ne_zero
-    rwa [one_mul, div_one] at this
-  obtain ⟨k, f1, f2, f3, l⟩ := exists_low h2 hc hr big hU sp rk 1 id fun t n => by simpa using h' G hG t n
-  obtain ⟨d, d0, hd⟩ := exists_gauge (G := cut k G) (fun t => by simpa using l t) f2 f3
-  have := inC_polys_of_rank_le (r := r) (G := fun e => cond e (gauge d ((G true).submatrix .inr .inr)) ((G false).submatrix .inr .inr))
-    ((congrArg Matrix.rank (by rfl)).trans_le ((rank_submatrix_le _ Sum.inr Sum.inr).trans (hd.trans f1.le)))
-  refine (congrArg (InC r) ?_).mp this
-  ext ⟨e, J⟩
-  cases e <;> simp [polys, ← hG, part_pminor_eq_pminor_submatrix Sum.inr_injective, pminor_gauge d0]
-
 end ArtinSoluble.G.TwistRankBound

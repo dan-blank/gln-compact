@@ -66,36 +66,4 @@ structure Chart {M : Type} [CommRing M] (s : X ⟶ Spec (.of M)) where
 
 attribute [instance] Chart.ring Chart.alg Chart.chartIsOpenImmersion
 
-theorem exists_charts {M : Type} [CommRing M] (s : X ⟶ Spec (.of M)) [IsProper s] :
-    ∃ (J : Type) (_ : Finite J) (C : J → Chart s), ∀ y, ∃ j, y ∈ Set.range (C j).ι := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace s
-  have h : ∀ y : X, ∃ C : Chart s, y ∈ Set.range C.ι := fun y => by
-    obtain ⟨R, ι, _, hy, -⟩ := Scheme.exists_affine_mem_range_and_range_subset
-      (U := ⊤) (x := y) trivial
-    obtain ⟨a, ha⟩ := exists_eq_specMap₃ (R := M) (S := R) (ι ≫ s)
-    have h1 : LocallyOfFiniteType (sp a) := ha ▸ inferInstance
-    let _ := a.toAlgebra
-    have h2 : Algebra.FiniteType M R :=
-      (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).1 h1
-    obtain ⟨t, ht⟩ := h2.out
-    refine ⟨⟨R, ι, ha, t.card, fun i => t.equivFin.symm i, ?_⟩, hy⟩
-    rw [← ht]
-    congr 1
-    ext z
-    exact ⟨fun ⟨i, e⟩ => e ▸ (t.equivFin.symm i).2, fun hz => ⟨t.equivFin ⟨z, hz⟩, by simp⟩⟩
-  choose C hC using h
-  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun y => Set.range (C y).ι)
-    (fun y => (C y).ι.isOpenEmbedding.isOpen_range) fun y _ => Set.mem_iUnion.2 ⟨y, hC y⟩
-  refine ⟨t, inferInstance, fun j => C j, fun y => ?_⟩
-  obtain ⟨j, hj, h⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ y))
-  exact ⟨⟨j, hj⟩, h⟩
-
-theorem exists_lift {M Ω : Type} [CommRing M] [Field Ω] (s : X ⟶ Spec (.of M)) [IsProper s]
-    (O : ValuationSubring Ω) (a : M →+* O) (P : Spec (.of Ω) ⟶ X)
-    (h : P ≫ s = sp (O.subtype.comp a)) : ∃ Q : Spec (.of O) ⟶ X, P = sp O.subtype ≫ Q := by
-  have h1 : ValuativeCriterion.Existence s :=
-    (UniversallyClosed.eq_valuativeCriterion.le _ _ s (inferInstanceAs (UniversallyClosed s))).1
-  obtain ⟨l, h2, -⟩ := (h1 ⟨O, Ω, P, sp a, ⟨h.trans (sp_comp _ _)⟩⟩).exists_lift
-  exact ⟨l, h2.symm⟩
-
 end Five.ValuativeLift

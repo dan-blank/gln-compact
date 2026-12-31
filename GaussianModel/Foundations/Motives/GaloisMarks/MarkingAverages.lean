@@ -101,8 +101,6 @@ theorem avg (ξ) : Avg D (A.load ξ) (exp (ξ - A.t)) A.mark := ⟨A.load_nonneg
 
 def Y (ξ : ℝ) (g : G) : L.SubspaceFlag := A.γ g • average D (A.load ξ) (exp (ξ - A.t)) A.mark
 
-theorem smul_Y (ξ g f) : A.γ g • A.Y ξ f = A.Y ξ (g * f) := by simp [Y, mul_smul]
-theorem smul_step (ξ g f τ) : A.γ g • A.Y ξ f τ = A.Y ξ (g * f) τ := by rw [← smul_Y]; rfl
 theorem rk_Y (ξ g τ) : rk (A.Y ξ g τ) = rk (A.Y ξ 1 τ) := by simp [Y]
 
 variable {A} in

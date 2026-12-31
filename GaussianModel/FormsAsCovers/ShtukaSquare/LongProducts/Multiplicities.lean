@@ -22,28 +22,7 @@ theorem pow (x : X ∈ 𝓑) (a : ℕ) (L) : 𝓥.inter (X ^ a ::ₘ L) = a * �
 
 theorem vol_nonneg (X) : 0 ≤ 𝓥.vol X := div_nonneg (𝓥.nonneg _) (by positivity)
 
-structure InterNumberLe (X Y : I → Sys Ω) : Prop where
-  left : X ∈ 𝓑
-  right : Y ∈ 𝓑
-  le (L) : 𝓥.inter (X ::ₘ L) ≤ 𝓥.inter (Y ::ₘ L)
-
 variable {𝓥}
-
-namespace InterNumberLe
-theorem refl (x : X ∈ 𝓑) : 𝓥.InterNumberLe X X := ⟨x, x, fun _ => le_rfl⟩
-theorem trans (h : 𝓥.InterNumberLe X Y) (h' : 𝓥.InterNumberLe Y X') : 𝓥.InterNumberLe X X' := ⟨h.1, h'.2, fun L => (h.3 L).trans (h'.3 L)⟩
-
-theorem mul (h : 𝓥.InterNumberLe X Y) (h' : 𝓥.InterNumberLe X' Y') : 𝓥.InterNumberLe (X * X') (Y * Y') :=
-  ⟨mul_mem h.1 h'.1, mul_mem h.2 h'.2, fun L => by rw [𝓥.mul h.1 h'.1, 𝓥.mul h.2 h'.2]; exact add_le_add (h.3 L) (h'.3 L)⟩
-
-theorem inter (h : 𝓥.InterNumberLe X Y) (n L) : 𝓥.inter (replicate n X + L) ≤ 𝓥.inter (replicate n Y + L) := by
-  induction n generalizing L with
-  | zero => rfl
-  | succ n e => grw [replicate_succ, cons_add, h.3, ← add_cons, e, replicate_succ, cons_add, add_cons]
-
-theorem vol (h : 𝓥.InterNumberLe X Y) : 𝓥.vol X ≤ 𝓥.vol Y := div_le_div_of_nonneg_right (by simpa using h.inter d 0) (by positivity)
-
-end InterNumberLe
 
 end
 

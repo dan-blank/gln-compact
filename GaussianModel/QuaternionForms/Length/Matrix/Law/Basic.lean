@@ -75,12 +75,8 @@ theorem rks_eq_zero (h : s < Mx.v a) : Mx.rks s a = 0 := le_antisymm (by simpa u
 theorem rks_add_le (s : ℝ) (a a' : Matrix ι κ E) : Mx.rks s (a + a') ≤ Mx.rks s a + Mx.rks s a' := le_rks_add fun d d' p q =>
   (rks_le (a' := d + d') (lt_v.2 fun i j => lt_v_add (lt_v.1 p i j) (lt_v.1 q i j)) _).trans (by rw [add_sub_add_comm]; exact rk_add_le ..)
 
-theorem rks_sub_le (s : ℝ) (a a' : Matrix ι κ E) : Mx.rks s (a - a') ≤ Mx.rks s a + Mx.rks s a' := by simpa [sub_eq_add_neg] using rks_add_le s a (-a')
 theorem rks_sum_le (s : ℝ) (S : Finset α) (f : α → Matrix ι κ E) : Mx.rks s (∑ i ∈ S, f i) ≤ ∑ i ∈ S, Mx.rks s (f i) :=
   Finset.le_sum_of_subadditive _ rks_zero.le (rks_add_le s) _ _
-
-theorem abs_rks_sub_le (s : ℝ) (a a' : Matrix ι κ E) : |Mx.rks s a - Mx.rks s a'| ≤ Mx.rks s (a - a') :=
-  abs_sub_le_iff.2 ⟨by simpa using rks_add_le s (a - a') a', by simpa [add_comm] using rks_sub_le s a (a - a')⟩
 
 theorem MatrixLaw.lt_add {t' : EReal} (p : (s - r : ℝ) < t) (h : r ≤ t') : s < t + t' := by
   have := (EReal.add_lt_add_right_coe p r).trans_le (add_le_add le_rfl h)

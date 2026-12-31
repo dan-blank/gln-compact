@@ -59,8 +59,6 @@ def Eta_Cut : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M), ∃ c C : ℝ, 
 
 def FoxMatrixProperty : Prop := MarkedGroupDataExist p → FunAuxiliaryStatement p → RestrictionToSigmaRingHom p → ClassesOfPoint p → SenCommutesTwistedEquivariantMap p → Fox_Cut p
 def EtaBoundStatement : Prop := EtaExistsUnique p → EtaEmbeddingNaturality p → EtaBoundByIndex p → ClassesOfPoint p → Eta_Cut p
-def BU : Prop := MarkedGroupDataExist p → EmbeddingStatement p → RestrictionToSigmaRingHom p → SplittingProperty p → FreeModuleSplittingOnSigma p → SplittingOnTorsionTranslates p → BaseChangeStatement p →
-  FunAuxiliaryStatement p → Cmp_Cut p → Tau_Cut p → ClassesEqOnTorsionTranslates p
 def StepBoundStatement : Prop := MarkedGroupDataExist p → FunAuxiliaryStatement p → SplittingProperty p → BaseChangeStatement p → ClassesOfPoint p → Cmp_Cut p → Iso_Cut p →
   Fox_Cut p → Eta_Cut p → StepProperties p
 
@@ -83,26 +81,6 @@ def Data {X : Ctx p} (M : Mod X) (act : OpenInertiaAction p M.h) (c : Fin (M.d +
     Bare p M.d M.e M.R act c up U M.T
 def del {X : Ctx p} (M : Mod X) : Fin M.R → M.B := fun r => M.ab (M.b r)
 
-def TransportedAction : Prop := ∀ (X X1 : Ctx p) (M : Mod X) (M1 : Mod X1) (y : Sym M M1) act c up U act1 c1 up1 U1,
-    Data p M act c up U → Data p M1 act1 c1 up1 U1 →
-    (∀ v ∈ M.V, dZ p (del p M) (M.D v) = th p (M.ab v) - 1) ∧
-    (∀ Ψ Ψ' : Matrix (Fin M1.R) (Fin M.R) (padicIntMvPowerSeries p M1.h),
-      (∀ v ∈ M.V, Ψ.mulVec (fun r => psh p (latticeMapMatrix₂ p y.q) (M.D v r)) = Ψ'.mulVec fun r => psh p (latticeMapMatrix₂ p y.q) (M.D v r)) →
-      Ψ = Ψ') ∧
-    ∃ (Φ : Matrix (Fin M1.R) (Fin M.R) (padicIntMvPowerSeries p M1.h)) (Φ' : Matrix (Fin M.R) (Fin M1.R) (padicIntMvPowerSeries p M1.h))
-      (U' : padicInertiaSubgroup p → Matrix (Fin M.R) (Fin M.R) (padicIntMvPowerSeries p M.h))
-      (T' : Matrix (Fin M.R) (Fin M.R) (padicComplexPowerSeries p M.h)) (H : Subgroup (padicInertiaSubgroup p)),
-      Φ * Φ' = 1 ∧ Φ' * Φ = 1 ∧
-      (∀ v ∈ M.V, M1.D (y.φ v) = Φ.mulVec fun r => psh p (latticeMapMatrix₂ p y.q) (M.D v r)) ∧
-      (∀ r, ∑ r1, Φ r1 r * (th p (del p M1 r1) - 1) = psh p (latticeMapMatrix₂ p y.q) (th p (del p M r) - 1)) ∧
-      Bare p M.d M.e M.R act c up U' T' ∧ IsOpen (H : Set (padicInertiaSubgroup p)) ∧
-      (∀ σ ∈ H, ∀ m, dZ p (del p M) (auxiliaryActionDatum p act U σ m) = openActionSubst p act σ (dZ p (del p M) m)) ∧
-      (∀ σ ∈ H, ∀ m, dZ p (del p M) m = 0 → auxiliaryActionDatum p act U' σ m = th p (M.ab (y.u σ)) • auxiliaryActionDatum p act U σ m) ∧
-      ∀ t1 u1, isLogHodgeTateDecomposition p M1.d M1.e c1 up1 t1 u1 →
-        (Φ.map (iA p)).map (senDerivation₂ p M1.d M1.e c1 t1) + M1.T * Φ.map (iA p) =
-          Φ.map (iA p) * T'.map (twistedSubstitutionCp p y.σ (latticeMapMatrix₂ p y.q))
-
-def TransportedActionReduction : Prop := galoisDataGivesSenOperator → SenCommutesTwistedEquivariantMap p → TransportedAction p
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.TransportRankOne
 end

@@ -1,6 +1,7 @@
 module
 
-public import AbcConjecture.Foundations.Heights.Variables.Shear
+public import AbcConjecture.Foundations.Heights.Variables.MostPrimes
+public import AbcConjecture.Foundations.Heights.ShearDivision.Residues
 
 @[expose] public section
 

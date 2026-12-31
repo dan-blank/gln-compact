@@ -143,22 +143,6 @@ def ChartSections : Prop := ∀ (σ γ Φ ψ : Type) [Fintype σ] [DecidableEq �
     𝒩.Fit 𝓛 δ D W l' (c ∘ j) T v) →
   ∀ (p : ℕ) [Fact p.Prime], W < p → ∀ c, Satisfies I c → GenericSections 𝓜 𝒩.classes p (2 ^ l + 1) c (20 * K * W)
 
-def ChartModel (a : ℕ) (G : ℕ → ℕ) : Prop := ∀ (σ γ' : Type) [Fintype σ] [DecidableEq σ] [Fintype γ'] (s r r' δ g D W l' : ℕ)
-  (𝓛 : Locus σ r) (ε : Fin s ≃ σ) (c' : γ' → ℚ) (x : σ ⊕ Fin r → ℚ) V A (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ) (Λ : ℝ),
-  0 < 𝓛.s → s + r ≤ a → r' ≤ s → l' ≤ D → D ≤ W → W ≤ a ^ 3 → 𝓛.Size g → card γ' ≤ g → (∀ k, AbcVojtaHyperbolicity.ht (c' k) ≤ Λ) →
-  (∀ i, (subst 𝓛.c (𝓛.ρ i)).totalDegree ≤ 2 ^ δ) → 𝓛.At x V A → 𝓛.Normal x A ν Λ →
-  (∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) →
-  (HasRelation (G g) (G g * (𝓛.height + Λ)) fun i => x (.inl (𝓛.e i))) ∨
-  ∃ (γ Φ ψ : Type) (_ : Fintype γ) (_ : Fintype Φ) (_ : Fintype ψ) (𝓜 : Model γ 𝓛.s Φ Unit) (I : Ideal (MvPolynomial γ ℤ))
-    (c : γ → ℚ) (j : 𝓛.γ → γ) (𝒩 : ColumnSymbolCharts σ s 𝓛.s r r' Φ ψ) (ϑ : ℚ) (v : Φ → ℚ), Valid (G g) 𝓜 I ∧ 𝒩.classes.Size (G g) ∧
-    Satisfies I c ∧ (∀ k, AbcVojtaHyperbolicity.ht (c k) ≤ G g * (𝓛.height + Λ)) ∧
-    (∀ (S : Type) [CommRing S] (c'' : γ → S) T Θ (v' : Φ → S), Satisfies I c'' → IsPoint 𝓜 c'' T Θ v' →
-      𝒩.Fit 𝓛 δ D W l' (c'' ∘ j) T v') ∧
-    IsPoint 𝓜 c (fun i => x (.inl (𝓛.e i))) ϑ v ∧ (∀ f, AbcVojtaHyperbolicity.ht (v f) ≤ G g * (𝓛.height + Λ + ∑ l, AbcVojtaHyperbolicity.ht (x l))) ∧
-    (𝒩.name.map fun o => o.elim 0 v) = columnsAt ε x V A ν ∧
-    ∀ κ : Chart σ s 𝓛.s r, κ.Regular (columnsAt ε x V A ν) W → κ ∈ Set.range 𝒩.chart
-
 def ChartSectionsOf : Prop :=
   Cover.SpanLaws → PivotColumns → TorusAuxiliary → GenericSlides → TensorSection → ChartSections
-def ChartModelOf : Prop := BoundedLaws → PolyDominatingIterateLaws → ∀ a G G', Four.Step a G G' → ModelAtPoint a G → ChartModel a G'
 end AbcNumberFields.TorusTowers

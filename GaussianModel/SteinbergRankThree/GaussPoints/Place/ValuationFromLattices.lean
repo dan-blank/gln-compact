@@ -67,36 +67,11 @@ theorem red_rescaled (t : ℝ) (A : F.Sub (ι ⊕ κ)) :
 
 variable {z z'}
 
-theorem isClosed_agree : IsClosed {A : F.Sub ι | Agree z z' A} := by
-  simp only [Agree, Set.ofPred_forall]
-  have h (z : ValuedPoint c) : Continuous fun A : F.Sub ι => red (z.x A) := red.continuous.comp z.x.continuous
-  exact isClosed_iInter fun Y => isClosed_eq (continuous_excess₃ continuous_const (h z)) (continuous_excess₃ continuous_const (h z'))
-
 theorem Agree.map_snd {A : F.Sub (ι ⊕ κ)} (h : Agree z z' A) (Y) :
     exc (red (z.e Y)) ((red (z.x A)).map .snd) = exc (red (z'.e Y)) ((red (z'.x A)).map .snd) := by
   have a := h (.prod ⊤ Y); have b := h (.prod ⊤ ⊥)
   simp only [Lax.map_prod, Lax.map_top, Lax.map_bot] at a b
   rw [excess_map_snd_eq_sub, excess_map_snd_eq_sub, a, b]
-
-theorem Agree.of_lead {l : Filter ℝ} [l.NeBot] {A : F.Sub (ι ⊕ κ)} {B} (h : ∀ t, Agree z z' (rescaled c t A))
-    (a : Tendsto (fun t => lead (t / z.d) ((sub (z.x A)).relImage (ball 0))) l (𝓝 (red (z.x B))))
-    (b : Tendsto (fun t => lead (t / z'.d) ((sub (z'.x A)).relImage (ball 0))) l (𝓝 (red (z'.x B)))) : Agree z z' B := fun Y =>
-  tendsto_nhds_unique (((continuous_excess₃ continuous_const continuous_id).tendsto _).comp a) <|
-    (((continuous_excess₃ continuous_const continuous_id).tendsto _).comp b).congr fun t => by
-      dsimp; rw [← red_rescaled, ← red_rescaled, (h _).map_snd]
-
-theorem IsGeneric.tendsto_image (g : z.IsGeneric) (A : F.Sub (ι ⊕ κ)) :
-    Tendsto (fun t => lead (t / z.d) ((sub (z.x A)).relImage (ball 0))) atTop (𝓝 (red (z.x (A.map .snd)))) := by
-  rw [show z.x (A.map .snd) = (z.x A).map .snd from (z.x.toSitedFieldEmbedding g).map_map ..]
-  simpa [Function.comp_def, relImage_top] using (tendsto_lead_red ((sub (z.x A)).relImage (ball 0))).comp (tendsto_id.atTop_div_const z.scales.pos)
-
-theorem IsGeneric.tendsto_kernel (g : z.IsGeneric) (A : F.Sub (ι ⊕ κ)) :
-    Tendsto (fun t => lead (t / z.d) ((sub (z.x A)).relImage (ball 0))) atBot (𝓝 (red (z.x (A.comap .inr)))) := by
-  have e : z.x (A.comap .inr) = core ((sub (z.x A)).relImage (ball 0)) := ((z.x.toSitedFieldEmbedding g).map_comap ..).trans (by simp [relImage_bot]; rfl)
-  rw [e, tendsto_iff_dist_tendsto_zero]
-  generalize (sub (z.x A)).relImage (ball 0) = M
-  refine (tendsto_sub_nhds_zero_iff.2 ((tendsto_lead_atBot M).comp (tendsto_id.atBot_div_const z.scales.pos))).congr fun t => ?_
-  rw [dist_comm, dist_of_le (red_core_le_lead (t / z.d) M), red.rk_eq]; rfl
 
 variable {𝓡 : ∀ {ι : Type} [Finite ι], F.Sub ι → Prop} (l : AllLattices c @𝓡) (h : ∀ {ι : Type} [Finite ι] {A : F.Sub ι}, 𝓡 A → Agree z z' A)
   {A : F.Sub ι} (r : 𝓡 A)
@@ -127,16 +102,6 @@ theorem rk_inf_eq (C : L.Sub ι) : rk (z.x A ⊓ z.e C) = rk (z'.x A ⊓ z'.e C)
   have := rk_map_eq l h (l.prod C r) (.fst + .snd)
   simp only [Lax.map_prod, ← Lin.Sub.sup_eq_map, z.const.eq, z'.const.eq] at this
   linarith [rk_sup_add_inf (z.x A) (z.e C), rk_sup_add_inf (z'.x A) (z'.e C), z.x.rk_eq A, z'.x.rk_eq A, z.e.rk_eq C, z'.e.rk_eq C]
-
-theorem agree_relImage (g : z.IsGeneric) (g' : z'.IsGeneric) (R : L.Sub (ι ⊕ κ)) : Agree z z' ((c R).relImage A) := by
-  have k {ι : Type} [Finite ι] {A : F.Sub ι} (r : 𝓡 A) (C) : Agree z z' (A ⊓ c C) := by
-    have r := l.comap (l.prod C r) (f := .pair .snd (.fst + .snd)) fun v =>
-      ⟨Sum.elim (fun i => v (.inr i) - v (.inl i)) fun i => v (.inl i), by ext (i | i) <;> simp⟩
-    convert Agree.of_lead (fun t => h (l.preimage (surjective_rescale t) r)) (g.tendsto_kernel _) (g'.tendsto_kernel _)
-    ext; simp
-  refine .of_lead (fun t => ?_) (g.tendsto_image _) (g'.tendsto_image _)
-  rw [rescaled, Lin.Map.preimage_inf, ← Hom.map_preimage]
-  exact k (l.preimage (surjective_rescale t) (l.comap r fun v => ⟨Sum.elim v 0, by simp⟩)) _
 
 end ValuedPoint
 end SteinbergRankThree.Gauss

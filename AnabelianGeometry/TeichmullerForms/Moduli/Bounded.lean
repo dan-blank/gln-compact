@@ -1,6 +1,8 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Boundary
 import AnabelianGeometry.TeichmullerForms.Moduli.Bounded.Compactness
-import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi
+import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.BersNorm
+import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.Evaluation
+import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.Padic
 import AnabelianGeometry.TeichmullerForms.Rigidity.BoundedFunctionals
 import AnabelianGeometry.TeichmullerForms.Rigidity.Frames
 

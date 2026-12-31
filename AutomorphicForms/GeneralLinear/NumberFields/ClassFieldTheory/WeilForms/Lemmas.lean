@@ -98,6 +98,4 @@ theorem Basic.kills (B : F.Basic) (f : K →+* E) (h : F.Kills i w) : F.Kills (i
 theorem Basic.kills_conj (B : F.Basic) (y : F.W) (h : F.Kills i w) : F.Kills (F.act y i) (y * w * y⁻¹) := ⟨(conj_mem_H y).2 h.1, ((B.2 _ _).conj y w h.1).trans h.2⟩
 end Pre
 
-theorem Tied.mem {M : Model} {F : Pre} {θ : M.Z →ₜ* F.W} (T : Tied M F θ) {z : M.Z} : θ z ∈ F.H (M.ε E) ↔ z ∈ M.H E := by rw [Pre.mem_H, M.mem, T.gal]
-
 end GeneralLinearForms.WeilForms

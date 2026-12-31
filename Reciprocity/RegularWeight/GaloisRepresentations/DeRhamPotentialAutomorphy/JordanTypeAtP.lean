@@ -26,9 +26,6 @@ namespace DeRhamClosure
 
 theorem deRhamSymProduct_of (hL : SemistableCompatibility.T.SemistableLocalLaws) (hX : SemistableCompatibility.T.SphericalCrystallinePure) : DeRhamSymProduct := deRhamSymProduct_of_pure hL hX (SymProductPurity.symProductIsPure_of hL)
 
-example : DeRhamSymPower := deRhamSymPower_holds
-example (hL : SemistableCompatibility.T.SemistableLocalLaws) : DeRhamTensor := deRhamTensor_of hL
-
 end DeRhamClosure
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 

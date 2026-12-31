@@ -100,22 +100,6 @@ theorem topologicalClosure_closure_freeSys_eq_top (hP : ProP p G) {x : Fin r →
     Subgroup.le_topologicalClosure _ (Subgroup.subset_closure ⟨i, rfl⟩)
 end
 
-example : (∀ (p r : ℕ) (G : Type) [Fact p.Prime] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
-    [TotallyDisconnectedSpace G] (e : Fin r → (⊤ : Subgroup G)), FreeSys p ⊤ r e → ProP p G → 1 < r → p ≠ 2 →
-      (∀ V : OpenSubgroup G, Fr p V.toSubgroup (V.toSubgroup.index * (r - 1) + 1)) ∧
-      (∀ (d : G) (n : ℕ), 0 < n → d ^ n = 1 → d = 1) ∧
-      ∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G)) ↔ allFreeProPSchreier := by
-  have key : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (H : Subgroup G),
-      Dense (H : Set G) ↔ H.topologicalClosure = ⊤ := fun G _ _ _ H => by
-    rw [dense_iff_closure_eq, ← Subgroup.topologicalClosure_coe, Subgroup.coe_eq_univ]
-  constructor
-  · rintro H p _ G _ _ _ _ _ _ r ⟨h1, h2, h3, e, he⟩
-    obtain ⟨a, b, s, c⟩ := H p r G e he h2 h3 h1
-    exact ⟨fun d hd => let ⟨n, hn, e⟩ := isOfFinOrder_iff_pow_eq_one.1 hd; b d n hn e, ⟨s, (key _ _).1 c⟩, fun V hV => a ⟨V, hV⟩⟩
-  · intro H p r G _ _ _ _ _ _ _ e he h2 h3 h1
-    obtain ⟨b, ⟨s, c⟩, a⟩ := H p G r ⟨h1, h2, h3, e, he⟩
-    exact ⟨fun V => a _ V.isOpen, fun d n hn e => b d (isOfFinOrder_iff_pow_eq_one.2 ⟨n, hn, e⟩), s, (key _ _).2 c⟩
-
 theorem allFreeProPSchreier_holds : allFreeProPSchreier := by
   classical
   intro p _ G _ _ _ _ _ _ r h

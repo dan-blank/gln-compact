@@ -60,9 +60,6 @@ def PlaneBound (poles : Prop) (𝒟 : Set ℕ) (A : ℕ → ℕ) (B C : ℕ → 
         A n * (coeffHeight (fun _ : Unit => G) + finrank ℚ F) +
         B n (finrank ℚ F) * Real.log |(discr F : ℝ)| + C n (finrank ℚ F)
 
-def Effective : Prop := ∃ A C, Computable A ∧ Computable₂ C ∧
-  AmpleBound False Set.univ A C C ∧ PlaneBound False Set.univ A C C
-
 def DegreeFree : Prop := ∃ (A B : ℕ → ℕ) (C : ℕ → ℕ → ℕ),
   AmpleBound True Set.univ A (fun n _ => B n) C ∧ PlaneBound True Set.univ A (fun n _ => B n) C
 

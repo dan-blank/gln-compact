@@ -1,4 +1,5 @@
-import AbcConjecture.NumberFields.AllDegrees.WittCalculus.RecursionStatements
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.LocalAlgebraStatements
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.GridStatement
 import AbcConjecture.NumberFields.AllDegrees.WittCalculus.AdicPoints
 import AbcConjecture.NumberFields.GridTemplates.Stages
 

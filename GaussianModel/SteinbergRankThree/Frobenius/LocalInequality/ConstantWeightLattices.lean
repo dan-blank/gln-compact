@@ -43,10 +43,6 @@ theorem Near.drop {a : ℝ} (x : 𝒦.Near (P * X) v r e) (l : 𝒦.cls P ≤ a 
 
 theorem Near.mono (x : 𝒦.Near X v r e) (s : e ≤ e') : 𝒦.Near X v r e' := .drop (P := 1) (by rwa [one_mul]) (by simp) le_rfl (by simpa)
 
-theorem Near.of_const (x : 𝒦.Near X v r e) (h : ∀ k ∈ ϖ.K, v k = v 1) : 𝒦.Near X 0 r e := by
-  obtain ⟨Q, X', w, c, l, a, b, t⟩ := x
-  exact ⟨Q, X', w, v 1 + c, l, a, fun k m => by simpa [sub_sub, h k m] using b k m, t⟩
-
 theorem Near.prod {α : Type} {s : Multiset α} {X : α → M} {v : α → _} (x : ∀ a ∈ s, 𝒦.Near (X a) (v a) r e) :
     𝒦.Near (s.map X).prod (fun k => (s.map (v · k)).sum) (s.card * r) (s.card * e) := by
   induction s using Multiset.induction with

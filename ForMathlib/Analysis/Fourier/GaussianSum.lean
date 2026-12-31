@@ -1,6 +1,14 @@
 import ForMathlib.Analysis.SumBounds
 import ForMathlib.Valuation.Place.Chevalley
-import ForMathlib.LinearAlgebra.Denominator.Projector
+import ForMathlib.LinearAlgebra.BaseChange.MatrixSpan
+import ForMathlib.LinearAlgebra.Spectrum.Semisimple
+import ForMathlib.LinearAlgebra.Integral.IntegerMatrix
+import ForMathlib.LinearAlgebra.PositiveForm.Basic
+import ForMathlib.Elimination.DegreeHeightBounds
+import ForMathlib.Height.Combination
+import ForMathlib.LinearAlgebra.SmallEntries.EntryBound
+import ForMathlib.Derivation.Unramified
+import ForMathlib.LinearAlgebra.SmallEntries.Product
 later_mathlib
 
 open Matrix Real

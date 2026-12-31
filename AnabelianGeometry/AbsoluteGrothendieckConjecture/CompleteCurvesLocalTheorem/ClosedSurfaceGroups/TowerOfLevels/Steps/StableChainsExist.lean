@@ -114,31 +114,3 @@ theorem sc_twist {X : Ctx p} {M : Mod X} (y : Sym M M) (c : Fin M.h → ℂ_[p])
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Sc
 end
-
-section
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Sc
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
-noncomputable section
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Nl
-variable {p : ℕ} [Fact p.Prime]
-
-variable {X : Ctx p} {A : Arith X.toBase}
-
-def sc_Law {M : Mod X} (z : Pt M) (e : ArithSemidirectProduct A) (N : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]) : Prop :=
-  ∀ v ∈ M.V, ∀ i, form (z.c i) (M.ab (cj e v)) = chi p (gl e) * ∑ j, N i j * gl e • form (z.c j) (M.ab v)
-
-theorem sc_law_conj {M : Mod X} {z z' : Pt M} {e : ArithSemidirectProduct A} {N N' P : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]}
-    (h : sc_Law z e N) (hc : ∀ i, z'.c i = ∑ j, P i j • z.c j) (hP : P * N = N' * P.map (gl e • ·)) :
-    sc_Law z' e N' := by
-  intro v hv i
-  have h1 := congrFun (congrArg (fun Q => Q *ᵥ fun j => gl e • form (z.c j) (M.ab v)) hP) i
-  simp only [← Matrix.mulVec_mulVec] at h1
-  simp only [Matrix.mulVec, dotProduct, Matrix.map_apply] at h1
-  simp only [hc, form_sum_smul₅, h v hv, padicAbsGalois_smul_sum, padicAbsGalois_smul_mul₂]
-  rw [← h1, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => by ring
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Sc
-end

@@ -43,32 +43,6 @@ def Stable (H : Subgroup (Γ p)) (ρ : Γ p → Module.End (Qp p) V) (W : Submod
   ∀ g ∈ H, ∀ x ∈ W, ρ g x ∈ W
 end Sub
 
-section Std
-variable {C : Type} [NormedField C] [NormedAlgebra (Qp p) C] {f N : ℕ} {A : Type} [CommRing A] [Algebra (Qp p) A]
-  {B : Boundary p C} {D : Seed p f N} {ρ : Γ p → Matrix (Fin N) (Fin N) A}
-
-def Grades {U : Type} [AddCommGroup U] [Module (Qp p) U] {σ : Type} [Fintype σ] (H : Subgroup (Γ p))
-    (π : Γ p → σ → ℤ_[p]) (ℓ : σ → ℚ_[p]) (ρU : Γ p → Module.End (Qp p) U) (r : ℕ)
-    (h : (Chars p σ → Γ p → U) → ZMod f → Fin r → MvPowerSeries σ B.F) (χ : Chars p σ)
-    (g : ZMod f → GL (Fin r) B.F) (κ : ℕ → (Γ p → U) →ₗ[Qp p] ZMod f → Fin r → Qp p) : Prop :=
-  (∀ᶠ n in atTop, IsGraded H (twist ρU (along π (B.θ ℓ n * χ))) n (κ n)) ∧
-    ∀ c, IsFamily H π ρU c → ∀ ν i, B.Takes atTop (∑ j, g ν i j * ev (h c ν j) χ) fun n =>
-      algebraMap _ C (κ n (c (B.θ ℓ n * χ)) ν i)
-
-def rW (W : Submodule (Qp p) (Fin N → A)) (μ : Γ p → (Qp p)ˣ) : Γ p → Module.End (Qp p) W :=
-  restr W (twist (ofMatrix ρ) μ)
-
-def Std (t : Test B D ρ) (W : Submodule (Qp p) (Fin N → A)) : Prop :=
-  ∀ h : (Chars p t.σ → Γ p → W) → ZMod f → Fin (t.L.H.index / f * Module.finrank (Qp p) W) →
-      MvPowerSeries t.σ B.F,
-    (∀ c ν i, Bdd (h c ν i)) →
-    (∀ χ, ∃ g κ, Grades t.L.H (t.L.π t.L.w₀) t.L.ℓ (rW (ρ := ρ) W t.L.μ₀) _ h χ g κ) →
-    ∀ τ, ∀ χ ∈ t.L.X τ, ∀ g κ, Grades t.L.H (t.L.π t.L.w₀) t.L.ℓ (rW (ρ := ρ) W t.L.μ₀) _ h χ g κ →
-      ∀ᶠ n in ofType f t.τ₀ τ, ∀ c ∈ Z1 t.L.H (twist (rW (ρ := ρ) W t.L.μ₀) (along (t.L.π t.L.w₀) (B.θ t.L.ℓ n * χ))),
-        κ n c t.τ₀ = 0 → t.y τ (B.θ t.L.ℓ n * χ) (fun g => (c g : Fin N → A)) = 0
-
-end Std
-
 section P93
 def ball {σ : Type} (r : ℝ) : Set (Chars p σ) := {χ | ∀ i, ‖coord χ i‖ ≤ r}
 

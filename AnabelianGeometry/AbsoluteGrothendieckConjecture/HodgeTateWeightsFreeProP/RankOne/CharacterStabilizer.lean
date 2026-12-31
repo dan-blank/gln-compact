@@ -9,8 +9,6 @@ noncomputable section
 
 variable {p : ℕ} [Fact p.Prime]
 
-example (σ : padicInertiaSubgroup p) (a b : ℂ_[p]) : σ • (a * b) = σ • a * σ • b := smul_mul' σ a b
-
 def cyclotomicKerModPow (p : ℕ) [Fact p.Prime] (n : ℕ) : Subgroup (padicInertiaSubgroup p) :=
   ((PadicInt.toZModPow (p := p) n).toMonoidHom.comp
     ((Units.coeHom ℤ_[p]).comp (inertiaCyclotomicChar p))).ker

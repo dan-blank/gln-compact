@@ -50,19 +50,6 @@ theorem extendedLength_homology_mappingCone_le (f : K ⟶ L) (j a) : elen (((map
 theorem CohomologyBoundedBy.cone (h : CohomologyBoundedBy φ K) (k : CohomologyBoundedBy ψ L) (f : K ⟶ L) : CohomologyBoundedBy (φ + ψ) (mappingCone f) := fun j a =>
   (extendedLength_homology_mappingCone_le f j a).trans <| by rw [add_comm, Pi.add_apply, ENNReal.coe_add]; gcongr <;> split_ifs <;> simp [h _ a, k _ a]
 
-variable (W) in
-def NearlyQuasiIsoOver (φ : G → NNReal) (K : GradedComplex 𝒜 R) : Prop := ∃ T T' : ShortComplex (GradedComplex 𝒜 R), Splits T ∧ Splits T' ∧ T.X₁ = K ∧ T.X₃ = T'.X₃ ∧
-  CohomologyBoundedBy φ T.X₂ ∧ CohomologyBoundedBy φ T'.X₂ ∧ ∀ n, Close W φ (T'.X₁.X n)
-
-theorem NearlyQuasiIsoOver.close (h : NearlyQuasiIsoOver W φ K) (j) : Close W (φ + φ + φ) (K.homology j) := by
-  obtain ⟨T, T', s, s', rfl, e, l, l', c⟩ := h
-  replace s := shortExact_of_splits s; replace s' := shortExact_of_splits s'
-  have rel : (ComplexShape.up ℤ).Rel (j - 1) j := by simp
-  have := (((c j).sub (T'.X₁.iCycles j)).quot (T'.X₁.homologyπ j)).pull (ψ := φ) (s'.δ _ _ rel) fun a =>
-    ((elen_eq_erank_add_of_exact (s'.homology_exact₃ _ _ rel) a).trans (add_comm ..)).trans_le (add_le_add le_rfl ((imageLength_le_src _).trans (l' _ a)))
-  rw [← e] at this
-  exact this.push (s.δ _ _ rel) fun a => (elen_eq_erank_add_of_exact (s.homology_exact₁ _ _ rel) a).trans_le (add_le_add le_rfl ((imageLength_le_tgt _).trans (l _ a)))
-
 theorem exists_total (K : GradedComplex 𝒜 R) (A : Mat_ (Deg 𝒜)) : ∃ (p : ∀ i, (onComplex K).obj A ⟶ (twistComplex 𝒜 R (A.X i).g).obj K) (q : ∀ i, _ ⟶ _), ∑ i, p i ≫ q i = 𝟙 _ := by
   have := Abelian.hasFiniteBiproducts (C := GradedComplex 𝒜 R)
   have e := matSum (onComplex K) A ≪≫ biproduct.mapIso fun i => onComplexIso K (A.X i)
@@ -76,12 +63,6 @@ theorem CohomologyBoundedBy.on (h : CohomologyBoundedBy φ K) (A) : CohomologyBo
   push_cast
   exact (elen_le_sum_of_sum_comp_eq_id (homologyFunctor _ _ j ⋙ GrMod.eval 𝒜 _ a) e).trans <| sum_le_sum fun i _ =>
     (objectLength_congr ((GrMod.eval 𝒜 _ a).mapIso (homologyTwist K _ j))).trans_le (h j _)
-
-theorem close_on (h : ∀ n, Close W φ (K.X n)) (A n) : Close W (fun a => ∑ i, φ (a + (A.X i).g)) (((onComplex K).obj A).X n) := by
-  obtain ⟨p, q, e⟩ := exists_total K A
-  obtain ⟨f, k⟩ := h n
-  exact .of_total (X := fun i => ((twistComplex 𝒜 R (A.X i).g).obj K).X n) (φ := fun i a => φ (a + (A.X i).g)) (p := fun i => (p i).f n) (q := fun i => (q i).f n) (fun i => ⟨fun a => f _, k.twist _⟩)
-    (((HomologicalComplex.eval _ _ n).map_sum (fun i => p i ≫ q i) _).symm.trans (HomologicalComplex.congr_hom e n))
 
 theorem saturated_on (h : ∀ a, 𝔸.Saturated K a) (A a) : 𝔸.Saturated ((onComplex K).obj A) a := fun j => by
   obtain ⟨p, q, e⟩ := exists_total K A
@@ -102,15 +83,6 @@ theorem saturated_apply (V : Ordinary 𝒜) (h : ∀ a, 𝔸.Saturated K a) : �
 def spread : Ordinary 𝒜 → (G → NNReal) → G → NNReal
   | [], φ => φ
   | x :: V, φ => spread V fun a => ∑ i, φ (a + (x.left.X i).g) + ∑ i, φ (a + (x.right.X i).g)
-
-theorem NearlyQuasiIsoOver.apply (h : NearlyQuasiIsoOver W φ K) (V : Ordinary 𝒜) : NearlyQuasiIsoOver W (spread V φ) ((V.operation 𝔸 R).F.obj K) := by
-  induction V generalizing K φ with
-  | nil => exact h
-  | cons x V ih =>
-    obtain ⟨T, T', s, s', rfl, e, l, l', c⟩ := h
-    let τ := (onModules 𝒜 R).map x.hom
-    exact ih ⟨_, _, s.cone τ, s'.cone τ, rfl, congrArg (naturalConeFunctor τ).obj e, (l.on _).cone (l.on _) _, (l'.on _).cone (l'.on _) _, fun n =>
-      ((close_on c _ _).sum (close_on c _ _)).sub (HomologicalComplex.homotopyCofiber.XIsoBiprod ((onComplex T'.X₁).map x.hom) n _ rfl).hom⟩
 
 theorem CohomologyBoundedBy.ext {K L M : HomotopyCategory (GrMod 𝒜 (ModuleCat.{0} R)) (.up ℤ)} (h : CohomologyBoundedBy φ K.as) (k : CohomologyBoundedBy ψ L.as) : IsExt K L M → CohomologyBoundedBy (φ + ψ) M.as := by
   rintro ⟨f, _, t⟩ j a

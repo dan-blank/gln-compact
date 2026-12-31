@@ -141,10 +141,6 @@ def rmul : N →L[ℂ] L2 N →L[ℂ] L2 N := (exists_extend₂ _ nrm_flip_le).c
 @[simp] theorem rmul_toL2 (x y : N) : rmul x (toL2 y) = toL2 (y * x) := (exists_extend₂ _ nrm_flip_le).choose_spec.1 x y
 @[simp] theorem lmul_one : lmul (1 : N) = 1 := by ext; simp
 @[simp] theorem rmul_one : rmul (1 : N) = 1 := by ext; simp
-theorem inner_rmul (x : N) (v w : L2 N) : ⟪v, rmul x w⟫_ℂ = ⟪rmul (star x) v, w⟫_ℂ :=
-  denseRange_toL2.induction_on₂ (p := fun v w => ⟪v, rmul x w⟫_ℂ = ⟪rmul (star x) v, w⟫_ℂ) (isClosed_eq (by fun_prop) (by fun_prop))
-    (fun a b => by simp [inner_toL2, ← mul_assoc, τ_cycle _ b x]) v w
-
 def Conv (l : Filter α) (a : α → N) (x : N) : Prop := Tendsto (fun i => toL2 (a i)) l (𝓝 (toL2 x))
 
 variable {a b : α → N}

@@ -8,13 +8,7 @@ noncomputable section
 variable {R : Type} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
   {C : Type} [NormedField C] [IsUltrametricDist C] {ν : Type} [Fintype ν] [DecidableEq ν] {A : Type}
 
-def EntriesNormLe₅ (G : Matrix ν ν C) (r : ℝ) : Prop := ∀ i j, ‖G i j‖ ≤ r
-
 variable {G H : Matrix ν ν C} {r s : ℝ}
-theorem EntriesNormLe₅.mul (h : EntriesNormLe₅ G r) (k : EntriesNormLe₅ H s) : EntriesNormLe₅ (G * H) (r * s) := fun i j =>
-  norm_sum_le_of_le_ultrametric ((norm_nonneg _).trans (norm_mul_le_of_le (h i j) (k i j))) fun l _ => norm_mul_le_of_le (h i l) (k l j)
-theorem EntriesNormLe₅.one : EntriesNormLe₅ (1 : Matrix ν ν C) 1 := fun i j => by rw [Matrix.one_apply]; split_ifs <;> simp
-
 variable (R A) in
 abbrev Ser : Type := lp (fun _ : List A => R) ⊤
 

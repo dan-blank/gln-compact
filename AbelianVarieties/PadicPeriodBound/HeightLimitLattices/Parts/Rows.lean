@@ -15,10 +15,6 @@ def PartsDef24 : Prop := ∀ (Y : Type v) [MetricSpace Y] [Hadamard Y] [HCone Y]
 namespace Setup
 variable {R Kd : Type} [Fintype R] [DecidableEq R] [Fintype Kd] {S : Setup R Kd} {A : Arith}
 abbrev AC (S : Setup R Kd) := ∀ j, (Aff R (S.C j) ℂ)ˣ
-def PolC (h : S.AC) : Prop := S.Pol (fun j (p : Bool × R × (R ⊕ S.C j)) =>
-  Sum.elim ((if p.1 then h j else (h j)⁻¹).1.a p.2.1) ((if p.1 then h j else (h j)⁻¹).1.b p.2.1) p.2.2)
-def cx (h : S.IntegralAffineSequences) : S.AC := fun j => Units.map (Aff.map (Int.castRingHom ℂ)) (h j)
-def gl (S : Setup R Kd) (a : (Matrix R R ℂ)ˣ) : S.AC := fun _ => Units.map Aff.lin a
 def addRow {C F : Type} [CommRing F] (r : R) (ψ : R → F) : (Aff R C F)ˣ :=
   Aff.nil (vecMulVec (Pi.single r 1) (Function.update ψ r 0)) (by
     ext i k; simp [Matrix.mul_apply, vecMulVec_apply, Pi.single_apply])
@@ -34,25 +30,7 @@ variable {Ar : Arena A S} {V : S.reg.tower.Sight}
 def Arena.sub (Lk : Ar.Lk V) (k : ∀ j, V.P j → S.G j) (h : S.AC) : Lk.Y → Lk.Y :=
   Lk.act fun j p => kr ℂ (k j p) (S.τ j (h j).1)
 def Arena.c (Lk : Ar.Lk V) (Y : S.Var) : Lk.Y := Lk.φ.fam fun _ => Ar.Pl.pt Y
-def ShFix (Pl : Plain S) (y : Pl.Y) (r r' : R) : Prop :=
-  ∀ (e : r ≠ r') (c : ℕ → ℤ), S.Pol (fun j (_ : Unit) => c j) → Pl.m 1 (fun j => Aff.sh e (c j)) y = y
 open Arena
-structure SubLaws (Lk : Ar.Lk V) : Prop where
-  tame : ∀ (k : ∀ j, V.P j → S.G j) h, PolC h → Tower.Sight.Tame (S := V) fun j p => kr ℂ (k j p) (S.τ j (h j).1)
-  pol : (∀ h ∈ S.BoundedTranslationShearSubgroup, PolC (cx h)) ∧ (∀ a, PolC (S.gl a)) ∧ (∀ r ψ, PolC (S := S) fun _ => addRow r ψ) ∧
-    ∀ h h' : S.AC, PolC h → PolC h' → PolC (h * h') ∧ PolC h⁻¹
-  el : ∀ (a : ℕ → Matrix R R ℤ) (R₂ : Set R) (e : ∀ j, a j * a j = 0), S.Pol (fun j (p : R × R) => a j p.1 p.2) →
-    (∀ j r r', a j r r' ≠ 0 → r ∈ R₂ ∧ r' ∉ R₂) → (fun j => Aff.nil (a j) (e j)) ∈ S.BoundedTranslationShearSubgroup
-  iso : ∀ k h, PolC h → Iso (sub Lk k h)
-  one : ∀ y, sub Lk 1 1 y = y
-  mul : ∀ k k' h h', PolC h → PolC h' → ∀ y, sub Lk (k * k') (h * h') y = sub Lk k' h' (sub Lk k h y)
-  fam : ∀ (k : ∀ j, V.P j → S.G j), ∀ h ∈ S.BoundedTranslationShearSubgroup, ∀ y, Lk.φ.In y → Lk.φ.In (fun p => Ar.Pl.m (fun j => k j (p j)) h (y p)) ∧
-    sub Lk k (cx h) (Lk.φ.fam y) = Lk.φ.fam fun p => Ar.Pl.m (fun j => k j (p j)) h (y p)
-  row : ∀ y r (ψ : R → ℂ), Lk.φ.In y → (∀ p r', ψ r' ≠ 0 → ShFix Ar.Pl (y p) r r') →
-    sub Lk 1 (fun _ => addRow r ψ) (Lk.φ.fam y) = Lk.φ.fam y
-  sl : ∀ y (R₂ : Set R) (a : (Matrix R R ℂ)ˣ), Lk.φ.In y → (∀ p, ∀ r ∈ R₂, ∀ r' ∈ R₂, ShFix Ar.Pl (y p) r r') → a.1.det = 1 →
-    (∀ r r', r ∉ R₂ ∨ r' ∉ R₂ → a.1 r r' = (1 : Matrix R R ℂ) r r') → sub Lk 1 (S.gl a) (Lk.φ.fam y) = Lk.φ.fam y
-
 structure Rd (S : Setup R Kd) (s : ℕ) where
   R₁ : Set R
   Tp : Set R

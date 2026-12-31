@@ -69,24 +69,6 @@ theorem freeProP_univ_of_freeAll {G : Type} [Group G] [TopologicalSpace G] {r : 
   obtain ⟨t, ⟨h1, h2⟩, hu⟩ := h H α
   exact ⟨t, ⟨h1, funext h2⟩, fun u ⟨k1, k2⟩ => hu u ⟨k1, congrFun k2⟩⟩
 
-example (p : ℕ) [Fact p.Prime] (P : Set ℕ) (Q F : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q]
-    [TotallyDisconnectedSpace Q] [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (r : ℕ) :
-    (∀ (a : Fin r → Q) (V : OpenNormalSubgroup Q) (q : V.toSubgroup →* F), p ≠ 2 → p ∈ P → 1 < r → FeP P a →
-      (∀ U : Subgroup Q, U.Normal → IsOpen (U : Set Q) → ∀ l, l.Prime → l ∉ P → ¬ l ∣ U.index) → Up p V.toSubgroup q →
-      ProP p F ∧ 0 < V.toSubgroup.index * (r - 1) ∧ (∃ e, FreeSys p (⊤ : Subgroup F) (V.toSubgroup.index * (r - 1) + 1) e) ∧
-        ∀ s ∉ V.toSubgroup, ∃ u : V.toSubgroup, q ⟨s * u * s⁻¹, V.isNormal'.conj_mem _ u.2 s⟩ ≠ q u) ↔ FreeLevelProPQuotients p P Q F r := by
-  constructor
-  · rintro h ⟨a, b, ⟨e, c, d⟩, f⟩ V q hV hN hq
-    obtain ⟨x, y, z, w⟩ := h e ⟨⟨V, hV⟩, hN⟩ q a b c d (fun U h1 h2 l hl hn hd => hn (f ⟨⟨U, h2⟩, h1⟩ l hl hd)) hq
-    refine ⟨⟨a, x, Nat.succ_le_succ y, z⟩, fun s hs => by_contra fun hn => ?_⟩
-    obtain ⟨u, hu⟩ := w s hn
-    exact hu (hs _ _ rfl)
-  · intro h e V q a b c d f hq
-    obtain ⟨⟨-, x, y, z⟩, w⟩ := h ⟨a, b, ⟨e, c, d⟩, fun U l hl hd => by_contra fun hn => f _ U.isNormal' U.isOpen l hl hn hd⟩
-      V.toSubgroup q V.isOpen V.isNormal' hq
-    refine ⟨x, Nat.le_of_succ_le_succ y, z, fun s hs => by_contra fun hn => hs (w s fun u u' hu => by_contra fun k => hn ⟨u, ?_⟩)⟩
-    rwa [show u' = ⟨s * u * s⁻¹, V.isNormal'.conj_mem _ u.2 s⟩ from Subtype.ext hu] at k
-
 theorem aLV_holds_proSigmaFree : aLV := by
   intro p _ P Q _ _ _ _ _ _ F _ _ _ _ _ _ r ⟨hp2, hp, ⟨a, hr, hS⟩, hP⟩ V q hV hN hq
   obtain ⟨m, rfl⟩ : ∃ m, r = m + 1 := ⟨r - 1, by omega⟩

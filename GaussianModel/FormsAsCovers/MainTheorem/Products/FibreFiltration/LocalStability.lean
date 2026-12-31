@@ -1,6 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FibreFiltration.FirmPreimage
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FibreFiltration.BigFibreLengths
-import GaussianModel.FormsAsCovers.MainTheorem.Products.FibreFiltration.FirmHulls
+import GaussianModel.FormsAsCovers.MainTheorem.Products.SaturatedChains.CommonGenerators
 
 noncomputable section
 

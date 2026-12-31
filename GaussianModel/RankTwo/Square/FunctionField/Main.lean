@@ -1,2 +1,0 @@
-import GaussianModel.RankTwo.Square.FunctionField.PolynomialJets
-import GaussianModel.RankTwo.Square.FunctionField.Field

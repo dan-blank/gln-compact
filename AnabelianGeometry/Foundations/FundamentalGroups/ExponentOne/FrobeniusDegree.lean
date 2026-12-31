@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.ProjectiveLineHomomorphism.InertiaCorrespondence
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.ProfiniteGroups.ClosedRelations.Defs
 
 noncomputable section
 

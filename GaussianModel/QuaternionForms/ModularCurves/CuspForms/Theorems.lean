@@ -1,3 +1,0 @@
-import GaussianModel.QuaternionForms.ModularCurves.CuspForms.HeckeOnClasses
-import GaussianModel.QuaternionForms.ModularCurves.CuspForms.EulerProduct
-import GaussianModel.QuaternionForms.ModularCurves.CuspForms.DedekindEta

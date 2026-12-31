@@ -22,8 +22,6 @@ open Classical in
 def hS [Infinite K] (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p] (N : Fin k → OnePoint K) (z : Fin k → M.F)
     (s : OnePoint K) : M.F :=
   JetTheory.hInf p (Finset.univ.image N) (Function.extend N z 0) s
-def N3 (K : Type) [Field K] : Fin 3 → OnePoint K := ![((0 : K) : OnePoint K), ((1 : K) : OnePoint K), OnePoint.infty]
-def rc (ρ : ℕ) (x : M.F) : M.F := (x.round 1 0 one_pos).clip ρ
 def lab (W : LeveledPartitionPartyModel K) (l : ℝ≥0) {Γ : Type} (Z : NameSampleSpace → Γ) : W.M.F := l • W.F (LeveledPartitionParty.F (Setoid.ker Z))
 end Fibres
 

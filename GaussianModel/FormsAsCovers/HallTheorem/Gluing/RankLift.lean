@@ -60,20 +60,6 @@ instance instSemiLengthHeart : SemiLength (σ.Heart a) where
 
 theorem len_cohomology (E : D) : len ((cohomology σ.toSlicing a).obj E) = σ.rk (a + π / 2) E := (σ.rk_hi (a := a) _).trans (σ.rk_lo (a := a + π) E)
 
-theorem exists_factor (a : ℝ) (f : X ⟶ Y) : ∃ (I : D) (p : X ⟶ I) (i : I ⟶ Y), p ≫ i = f ∧ rank ((cohomology σ.toSlicing a).map f) = σ.rk (a + π / 2) I ∧
-    (∀ α ≥ a, σ.below α X → σ.below α I) ∧ ∀ α ≤ a + π, σ.above α Y → σ.above α I := by
-  obtain ⟨Z, g, t⟩ := IsTri.cone f
-  obtain ⟨I, i, s⟩ := IsTri.cocone (g ≫ σ.hiπ a Z)
-  obtain ⟨p, q, r, rfl, -⟩ := t.octahedral_cocone (σ.isTri a Z) s
-  refine ⟨I, p, i, rfl, ?_, fun α l b => r.isExt.below₂ b (σ.below_lo a Z).mono, fun α l b => s.isExt.above₁ b (σ.above_hi a Z)⟩
-  obtain ⟨e, s⟩ := s.inv
-  have x := rank_le_tgt ((cohomology σ.toSlicing a).map q); have y := rank_le_src ((cohomology σ.toSlicing a).map e)
-  rw [len_cohomology, σ.rk_of_below (θ := a + π / 2) (σ.below_lo a Z)] at x
-  rw [len_cohomology, σ.rk_of_above (θ := a + π / 2) ((σ.above_hi a Z).shift (θ := a + π) (-1))] at y
-  rw [← len_cohomology, Functor.map_comp]
-  have := rank_sylvester ((cohomology σ.toSlicing a).map p) ((cohomology σ.toSlicing a).map i)
-  exact (rank_comp_le_mid ..).antisymm (by linarith [len_of_isTri (cohomology σ.toSlicing a) r, len_of_isTri (cohomology σ.toSlicing a) s])
-
 variable {σ σ'} {F : D ⥤ C}
 
 variable {θ φ η : ℝ}

@@ -65,28 +65,6 @@ theorem Up_hγ (h : Γ) (m : ℕ) : Up (X (h * γ ^ m)) = Up (X h) * diagonal fu
   | zero => simp
   | succ m ih => rw [pow_succ, Up_mul, ih, Up_γ X γ hγ, diagonal_mul_diagonal]; simp [pow_succ]
 
-include hγ hind in
-theorem regular (h : Γ) : ∃ m0 : ℕ, ∀ m, m0 ≤ m → (toMat 0 (X (h * γ ^ m)).y).charpoly.Separable := by
-  classical
-  have hM : ∀ p : Fin (n + 1) × Fin (n + 1), ∃ M : ℕ, ∀ m, M ≤ m → p.1 ≠ p.2 →
-      (X h).y p.1 p.1 * (X γ).y p.1 p.1 ^ m ≠ (X h).y p.2 p.2 * (X γ).y p.2 p.2 ^ m := by
-    intro p
-    by_cases hp : p.1 = p.2
-    · exact ⟨0, fun _ _ h' => absurd hp h'⟩
-    · obtain ⟨M, hM⟩ := eventually_ne ((X h).y p.1 p.1) ((X h).y p.2 p.2) ((X γ).y p.1 p.1) ((X γ).y p.2 p.2)
-        (diag_ne_zero X h _) (d_ne_zero X γ hind _) (fun r hr => d_pow_ne X γ hind hp r hr)
-      exact ⟨M, fun m hm _ => hM m hm⟩
-  choose M hM using hM
-  refine ⟨Finset.univ.sup M, fun m hm => ?_⟩
-  have hup : (toMat 0 (X (h * γ ^ m)).y) = Up (X (h * γ ^ m)) := rfl
-  have htri : (Up (X (h * γ ^ m))).IsUpperTriangular := fun i l hil => by
-    rw [Up_apply, if_neg (not_le.2 (show l < i from hil))]
-  rw [hup, charpoly_of_isUpperTriangular _ htri, Polynomial.separable_prod_X_sub_C_iff']
-  intro i _ l _ heq
-  by_contra hne
-  rw [Up_hγ X γ hγ, mul_diagonal, mul_diagonal, Up_diag, Up_diag] at heq
-  exact hM (i, l) m (le_trans (Finset.le_sup (Finset.mem_univ _)) hm) hne heq
-
 end regular
 
 end ArtinAllFieldsProofs.UpperLowerBlockAlgebra

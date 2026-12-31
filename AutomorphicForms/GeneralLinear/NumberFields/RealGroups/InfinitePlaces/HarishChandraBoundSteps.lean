@@ -56,7 +56,4 @@ def St_pair : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyPro
 def AllAllowed (k : Type) [Field k] [NumberField k] : Prop := ∀ n, 2 ≤ n → ∀ f : FormsOfAllRanks.Statement.Eigenform n k, FormsAsCovers.Summit.Main.Allowed f
 def St_allowed : Prop := Chh → St_smooth → St_place → St_cls → St_ker → St_pair →
   ∀ (k : Type) [Field k] [NumberField k] [IsTotallyComplex k], Module.finrank ℚ k = 2 → HalfIntegralAtInfinity k → AllAllowed k
-def St_ind : Prop := ∀ (k : Type) [Field k] [NumberField k] [AutomorphicGLn.Statement.IsImaginaryQuadratic k], WeakInduction ℚ k → ∀ γ : ℕ → Multiset ℂ, R.Sum (R.res k γ) →
-  ∃ δ : Pl ℚ → Multiset ℂ, R.Sum δ ∧ ∀ᶠ p : Pl ℚ in cofinite, (δ p).sum = (1 + AutomorphicGLn.Statement.quadChar k (Weights.Statement.ResidueFieldSize p)) * (γ (Weights.Statement.ResidueFieldSize p)).sum
-
 end GeneralLinearForms.Link.A

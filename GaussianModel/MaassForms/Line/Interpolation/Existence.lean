@@ -133,24 +133,4 @@ theorem exists_follows {s : Set P} {X : k.Sub Unit} {c : ℝ} (z : 0 < n)
   obtain ⟨x, m, d, b⟩ := this n le_rfl
   exact (h x m d).not_gt (b z)
 
-theorem exists_interpolates {s : Set P} (p : 0 < T.width) (e : T.width = n * α.mass) (d : 0 ≤ δ) (u : ∃ᶠ x in far G P, x ∈ s)
-    (o : ∀ x ∈ s, On T.sitesᶜ (A x) ∧ rk (A x) = a)
-    (h : ∀ x y, (∀ i < n, x i ∈ s) → (∀ i < n, y i ∈ s) → IsList α n x → IsList α n y → (a - δ) * (T.unit * T.width) ≤
-      rk (T.K 0 ⊓ ((range n).inf fun i => T.K (α.about (x i)) ⊔ A (x i)) ⊓ (range n).inf fun i => T.K (α.about (y i)) ⊔ A (y i))) :
-    ∃ S, T.Interpolates α (far G P ⊓ 𝓟 s) A a (2 * δ) S := by
-  obtain ⟨x, m, l⟩ := exists_list α u
-  have z : 0 < n := Nat.cast_pos.1 (pos_of_mul_pos_left (e ▸ p) α.mass_nonneg)
-  replace h y m' := h x y (fun i _ => m i) m' (l n)
-  set X := T.K 0 ⊓ (range n).inf fun i => T.K (α.about (x i)) ⊔ A (x i)
-  have r : rk X ≤ a * (T.unit * T.width) := (rk_le_sum T (l n) (by simp [e]) inf_le_left fun i _ => (o _ (m i)).1).trans <| by
-    rw [sum_congr rfl (g := fun _ => T.unit * α.mass * a) fun i k => by
-      rw [excess_eq_zero₂.2 (inf_le_right.trans (inf_le k)), (o _ (m i)).2]; simp]
-    simp only [sum_const, card_range, nsmul_eq_mul, e]; linarith
-  rw [e] at r h
-  obtain ⟨S, le, b, f⟩ := T.exists_follows (X := X) (A := A) (α := α) (c := δ * (T.unit * α.mass)) z
-    (fun y m l => by rw [excess_eq_rank_sub_rank_inf₂]; linarith [h y m l]) (mul_nonneg d (mul_nonneg T.unit_pos.le α.mass_nonneg)) u
-  refine ⟨S, inf_le_left, p, ⟨n, e⟩, le.trans inf_le_left, ?_, eventually_inf_principal.2 (f.mono fun y f m => ⟨(o y m).1, (o y m).2,
-    (f m).trans (mul_le_mul_of_nonneg_right (by linarith) (mul_nonneg T.unit_pos.le α.mass_nonneg))⟩)⟩
-  rw [e]; linarith [(h x (fun i _ => m i) (l n)).trans (rk_mono inf_le_left)]
-
 end Maass.Frame

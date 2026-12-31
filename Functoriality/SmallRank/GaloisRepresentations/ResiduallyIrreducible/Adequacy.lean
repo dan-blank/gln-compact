@@ -28,26 +28,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.LocalKummer
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open EllipticTateModule (IsOpenKernelHom IsComplexConjugation₄)
-open DworkFamily (K0)
-open DworkFamily.M (HasFrobeniusFixedEntries)
-open TotallyRealModularity.D.p (K0_le normal_K0 cyc_ab exists_rational_over_finite_field tr_F1)
-open TotallyRealModularity.D.q
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace TotallyRealModularity.Rb
-variable {l N : ℕ} [Fact l.Prime]
-
-theorem tw_val (r : Rep 2 (kl l)) (θ : G → (kl l)ˣ) (g : G) : (TensorProductLifting.tw r θ g).val = (θ g : kl l) • (r g).val := by
-  simp only [TensorProductLifting.tw, TensorProductLifting.dg, Units.val_mul]
-  rw [Matrix.smul_eq_diagonal_mul]
-
-end TotallyRealModularity.Rb
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open EllipticTateModule (IsOpenKernelHom IsComplexConjugation₄ IsValuationRingOf)
 noncomputable section
 namespace TotallyRealModularity.PlaceOrbitRepresentatives₂.A

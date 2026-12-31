@@ -1,5 +1,4 @@
 import GaussianModel.Ramanujan.Variety.Dimension.Family
-import GaussianModel.Ramanujan.Variety.Dimension.Family.GenericFreeness
 import GaussianModel.Ramanujan.Variety.Dimension.ClosedMaps
 
 noncomputable section

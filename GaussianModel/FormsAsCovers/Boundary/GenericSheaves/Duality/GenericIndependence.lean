@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Duality.PlacesExist
-import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Cuts.Basic
 import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.ModelAlgebras
 
 noncomputable section
@@ -29,12 +28,6 @@ end
 
 variable {n m N : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [NeZero N] [HasField m] [Graph.RankOne m] [IsPrincipalIdealRing (𝓞 (Fld m))] [Divisors P] [NeZero m]
   [Graph.IsGauss (Fld m)] {S : Set P} {c : P → Chain n} {d : P → Chain m} {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} {σ : ℝ} {χ : ℝ → ℂ} {ψ ψ' : ℝ → ℝ} {W : Ground S}
-
-variable (W c) in
-structure HasLegs : Prop where
-  band : W.τ ∈ (space S).Div
-  div (j) : W.z j ∈ (space S).Div
-  le {u} : Small (fun p : S => c p) u → ∃ j, u ≤ W.z j
 
 variable (h : IsSharp S c d) (K : Charts S c (fun p => graph (d p)) N) (tame : IsTame N φ) (l : LocallyLipschitz χ) (s : χ.support ⊆ closedBall σ (1 / 4)) (b : IsShort σ ψ)
 include h tame l s b

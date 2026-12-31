@@ -56,26 +56,5 @@ theorem green_comp (h : ρ.Lined A E S Z Q ℓ) (hΞ : IsUnit (ρ.selmerDetGener
   obtain ⟨k, hk, h1⟩ := h.exists_greenClass hΞ (e w)
   exact ((h.comp e).green_apply hΞ hk h1 z).trans (h.green_apply hΞ hk h1 (e z)).symm
 
-theorem green_map [Algebra A' R'] (h : ρ.Lined A E S Z Q ℓ) (hΞ : IsUnit (ρ.selmerDetGenerator A S Z)) (f : R →+* R')
-    (j : A →+* A') [IsLocalHom j] (hf : ∀ a, f (algebraMap A R a) = algebraMap A' R' (j a)) :
-    (ρ.map f).green A' S Z Q (fun i => f ∘ ℓ i) = (ρ.green A S Z Q ℓ).map f := by
-  have h' := h.map f j hf
-  have hΞ' : IsUnit ((ρ.map f).selmerDetGenerator A' S Z) := by
-    rw [← Ideal.span_singleton_eq_top] at hΞ ⊢
-    rw [h'.rep.span_selDet h.bal, h.rep.selmerDetIdeal_map h.bal j f hf, ← h.rep.span_selDet h.bal, hΞ, Ideal.map_top]
-  ext z w
-  obtain ⟨k, hk, h1⟩ := h.exists_greenClass hΞ w
-  rw [Matrix.map_apply, h.green_apply hΞ hk h1, f.map_dotProduct]
-  refine h'.green_apply hΞ' (k := fun g => f ∘ k g) ⟨⟨fun g g' => ?_, ?_, fun g hg => ?_⟩, fun v hv => ?_⟩
-    (by rw [← f.map_dotProduct, h1, map_one]) z
-  · ext; simp [hk.1.mul, f.map_mulVec]
-  · algebraize [f, j, f.comp (algebraMap A R)]
-    have : IsScalarTower A R R' := .of_algebraMap_eq fun _ => rfl
-    have : IsScalarTower A A' R' := .of_algebraMap_eq hf
-    exact .pi fun i => ((hk.1.cont.apply i).algebraMap R').extend (IsCont.jacobson_le j)
-  · simp [hk.1.unr g hg]
-  · obtain ⟨x, hx⟩ := hk.2 v hv
-    exact ⟨f ∘ x, fun g hg => by ext; simp [hx g hg, f.map_mulVec]⟩
-
 end Lined
 end ArtinSoluble.MatRep

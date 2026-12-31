@@ -27,8 +27,6 @@ def n (a : Fin p × Fin p) : ϖ.group :=
 
 variable {ϖ} {A : Type*} [AddCommMonoid A]
 
-def U (F : ϖ.group → A) (g : ϖ.group) : A := ∑ a, F (g * (ϖ.n a * ϖ.S))
-
 def Fixes {A : Type*} (H : Subgroup ϖ.group) (F : ϖ.group → A) : Prop := ∀ g, ∀ k ∈ H, F (g * k) = F g
 
 structure IsWeight (w : ϖ.group → ℝ) : Prop where

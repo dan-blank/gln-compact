@@ -93,38 +93,10 @@ variable {l : ℕ} [Fact l.Prime]
 def Coc {A : Type} [CommRing A] (D : Subgroup G) (a c : G → A) : Prop := ∀ g ∈ D, ∀ h ∈ D, c (g * h) = c g + a g * c h
 def IsOpenSubgroupInvariant {A : Type} (D : Subgroup G) (c : G → A) : Prop :=
   ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ D, ∀ h ∈ D ⊓ Gal N, c (g * h) = c g
-def BlochKatoExponential : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) (E : Cf l) (ψ : G → (OE E)ˣ), At l F P →
-  FiniteDimensional ℚ_[l] E → LocalLiftingRing.Large E F P → IsHom (loc F P) ψ →
-  ContinuousOn (fun g => ((ψ g : OE E) : Ql l)) (loc F P) → (∃ m, 0 < m ∧ ∀ g ∈ Ine P ⊓ Gal F, ψ g ^ m = 1) →
-  ∃ c : Fin (PerfectRingCohomology.deg l F P) → G → OE E, (∀ i, ContinuousOn (fun g => (c i g : Ql l)) (loc F P) ∧
-      Coc (loc F P) (fun g => integralCyclotomicChar E g * ψ g) (c i)) ∧
-    (∀ (a : Fin _ → Ql l) (b : Ql l), (∀ g ∈ loc F P, ∑ i, a i * c i g = (eps l g * (ψ g : OE E) - 1) * b) → a = 0) ∧
-    ∀ (a : Fin _ → Ql l) (b : Ql l) (σ : Rep 2 (Ol l)), IsRep (loc F P) σ → (∀ g ∈ loc F P, (gen σ g).val =
-      !![1, (∑ i, a i * c i g + (eps l g * (ψ g : OE E) - 1) * b) * (eps l g * (ψ g : OE E))⁻¹;
-        0, (eps l g * (ψ g : OE E))⁻¹]) → PadicHodge.D.IsPotentiallyCrystalline₂ F P σ ∧ PadicHodge.D.dR 2 l F P σ (eta l 2)
 def IsLocallyConstantCyclotomicCocycle (k : Subfield (kl l)) (D : Subgroup G) (c : G → kl l) : Prop := Coc D (ek l) c ∧ IsOpenSubgroupInvariant D c ∧ ∀ g ∈ D, c g ∈ k
 def CupProductIsCoboundary (D : Subgroup G) (η c : G → kl l) : Prop := ∃ c₁ : G → kl l, IsOpenSubgroupInvariant D c₁ ∧
   ∀ g ∈ D, ∀ h ∈ D, c₁ (g * h) = c₁ g + ek l g * c₁ h + ek l g * η g * c h
 def IsAdditiveCharacterModL (D : Subgroup G) (η : G → ZMod l) : Prop := (∀ g ∈ D, ∀ h ∈ D, η (g * h) = η g + η h) ∧ IsOpenSubgroupInvariant D η
-end TotallyRealModularity.Q
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
-open TotallyRealModularity.G (ek)
-noncomputable section
-namespace TotallyRealModularity.Q
-def KummerLocalCohomologyValuation : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb), l ≠ 2 → At l F P → ∃ v : (G → kl l) → kl l,
-  (∃ c, IsLocallyConstantCyclotomicCocycle ⊥ (loc F P) c ∧ v c ≠ 0) ∧
-  (∀ c c' (a b : kl l), IsLocallyConstantCyclotomicCocycle ⊤ (loc F P) c → IsLocallyConstantCyclotomicCocycle ⊤ (loc F P) c' →
-    v (fun g => a * c g + c' g + (ek l g - 1) * b) = a * v c + v c') ∧
-  (∀ c c', (∀ g ∈ loc F P, c g = c' g) → v c = v c') ∧ (∀ k c, IsLocallyConstantCyclotomicCocycle k (loc F P) c → v c ∈ k) ∧
-  (∀ (n : ℕ) (c : Fin n → G → kl l), PerfectRingCohomology.deg l F P + 1 + (if ∀ g ∈ loc F P, ek l g = 1 then 1 else 0) < n →
-    (∀ i, IsLocallyConstantCyclotomicCocycle ⊤ (loc F P) (c i)) → ∃ (a : Fin n → kl l) (b : kl l), a ≠ 0 ∧ ∀ g ∈ loc F P, ∑ i, a i * c i g = (ek l g - 1) * b) ∧
-  (∀ η : G → ZMod l, IsAdditiveCharacterModL (loc F P) η → (∀ g ∈ Ine P ⊓ Gal F, η g = 0) → (∃ g ∈ loc F P, η g ≠ 0) →
-    ∀ c, IsLocallyConstantCyclotomicCocycle ⊤ (loc F P) c → CupProductIsCoboundary (loc F P) (fun g => ((η g).val : kl l)) c → v c = 0) ∧
-  ∃ η : G → ZMod l, IsAdditiveCharacterModL (loc F P) η ∧ ∃ c, IsLocallyConstantCyclotomicCocycle ⊥ (loc F P) c ∧ v c = 0 ∧ ¬ CupProductIsCoboundary (loc F P) (fun g => ((η g).val : kl l)) c
 end TotallyRealModularity.Q
 end
 end

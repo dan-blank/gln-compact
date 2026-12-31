@@ -25,5 +25,4 @@ structure Weil {Y : Flow} (S : Spectrum Y) (κ : Measure Y) (ι : WeilReal →�
   integral : S.Integral
   explicit : FiniteCoverTheory.Diffusion.Explicit S κ
   weil (f : Y → ℝ≥0∞) : Measurable f → (∀ x y, f (x * y) = f (y * x)) → f 1 = 0 → ∫⁻ y, f y ∂κ = Sig.weil ι j f
-def Fits (a : ℝ → ℂ) (u : Terms) (μ : Multiset ℂ) : Prop := (∀ (p : Nat.Primes) (k : ℕ+), a ((k : ℕ) * Real.log (p : ℕ)) = u p k) ∧ a =ᵐ[volume] dec μ
 end GeneralLinearForms.Converse

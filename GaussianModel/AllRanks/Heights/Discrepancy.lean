@@ -21,8 +21,6 @@ theorem tilt_matrixClass (a : Auto L) (Λ : ℝ) : (matrixClass a).tilt Λ = til
 
 theorem tilt_nonneg (X : InvertibleMatrixClass L) (p : 0 ≤ Λ) : 0 ≤ X.tilt Λ := tiltHt_nonneg p _
 
-theorem exists_size (X : InvertibleMatrixClass L) (p : 0 < δ) : ∃ s, X.Size s δ := exists_hasSize _ p
-
 theorem exists_tilt (X : InvertibleMatrixClass L) (p : 0 ≤ Λ) : ∃ s δ, X.Size s δ ∧ s + Λ * δ = X.tilt Λ :=
   have ⟨B, b, _, e⟩ := exists_tiltHt' p X.graph
   ⟨_, _, ⟨B, b, le_rfl, le_rfl⟩, e⟩

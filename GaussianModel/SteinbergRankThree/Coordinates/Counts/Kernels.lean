@@ -95,17 +95,9 @@ theorem kernel_le_top : kernel 𝒜 z R ζ A ≤ 𝒜.top R := ker_le_top ..
 theorem kernel_le_kernel (h : ∀ u, A u ≤ max (B u) 0) : kernel 𝒜 z R ζ B ≤ kernel 𝒜 z R ζ A :=
   ker_mono _ _ fun _ _ k => Null.comp k fun _ => Set.inclusion (jetsOf_subset h _ _)
 
-theorem kernel_anti : Antitone (kernel 𝒜 z R ζ) := fun _ _ h => kernel_le_kernel 𝒜 R fun u => le_max_of_le_left (h u)
-
 theorem kernel_of_nonpos (h : ∀ u, A u ≤ 0) : kernel 𝒜 z R ζ A = 𝒜.top R :=
   ker_eq_top _ _ fun _ _ _ => .of_forall fun _ p =>
     (p.2.2.not_ge ((mul_nonpos_of_nonpos_of_nonneg (h _) (Nat.cast_nonneg _)).trans (Nat.cast_nonneg _))).elim
-
-theorem kernel_sup (hz : LinearIndependent ℚ_[ℓ] z) (hm : σ.Poly fun i => ℓ ^ m i) :
-    kernel 𝒜 z R ζ (A ⊔ B) = kernel 𝒜 z R ζ A ⊓ kernel 𝒜 z R ζ B := by
-  refine le_antisymm (le_inf (kernel_anti 𝒜 R le_sup_left) (kernel_anti 𝒜 R le_sup_right)) ?_
-  refine (ker_and 𝒜 R (Mark.isCond (K := K) ⟨ζ, A, ⊥⟩ hz hm) (Mark.isCond (K := K) ⟨ζ, B, ⊥⟩ hz hm)).ge.trans (ker_mono _ _ fun x _ h => ?_)
-  exact null_union (f := fun i (p : D × _) => (shifted (site z (matL p.1) + ζ) (poly z i (x i))).coeff p.2) h.1 h.2 fun _ => (jetsOf_max ..).le
 
 theorem excess_kernel_le₂ (hz : LinearIndependent ℚ_[ℓ] z) (hm : IsLevel m) (hw : 0 < w) (hA : IsThickness A) (hB : IsThickness B) :
     exc (kernel 𝒜 z R ζ A) (kernel 𝒜 z R ζ B) ≤ rk (𝒜.top R) * (mass (A ⊔ B) - mass A) / w ^ 3 := by

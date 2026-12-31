@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.SymmetricPowers
+import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.Conclusions
 import Functoriality.SmallRank.Statements.AutomorphyLifting.GlobalHypotheses
 
 open scoped Matrix
@@ -38,9 +38,5 @@ def AuxiliaryPropertyOfSerre : Prop := ∀ W : SymmetricPowerDeduction.Automorph
 
 def DictionaryAuxiliaryProperty : Prop := ∀ (W : SymmetricPowerDeduction.AutomorphicData) (m : ℕ) (W9 : AutomorphyLiftingStatement.World m), m.Prime → m ≠ 2 →
   SelfDualFormsDictionary W9 W → IrreducibleOnOpenSubgroups W → W9.IrreducibleOverFiniteExtensions
-
-def DictionaryConsistent : Prop := ∀ (m : ℕ) (W9 : AutomorphyLiftingStatement.World m), m ≠ 1 →
-  (∀ F π, W9.SD F π → ∀ (l : ℕ) [Fact l.Prime] ι, AutomorphyLiftingStatement.IsHom (CharactersWithLocalConditions.Gal F) (W9.r π l ι)) →
-  ∃ W : SymmetricPowerDeduction.AutomorphicData, Nonempty (SelfDualFormsDictionary W9 W)
 
 end GaloisComparison

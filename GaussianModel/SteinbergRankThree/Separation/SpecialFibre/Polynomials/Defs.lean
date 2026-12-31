@@ -52,22 +52,7 @@ structure IsSection (w s : ℝ) (V : Set Addr) (A : Addr → K.Sub Unit) (M : K.
 def Reaches (w s : ℝ) (V : Set Addr) (A : Addr → K.Sub Unit) (u : Addr) (B : K.Sub Unit) : Prop :=
   On 𝒥.sitesᶜ B ∧ ∃ M, 𝒥.IsSection w s V A M ∧ 𝒥.Takes (M - 1) (about V u) s B ⊥
 
-def IsFunction (w s : ℝ) (V : Set Addr) (η : ℝ) (A : Addr → K.Sub Unit) : Prop :=
-  ∀ u, ∃ B ≤ A u, rk (A u) ≤ rk B + η ∧ 𝒥.Reaches w s V A u B
-
-def HasCutoffs : Prop := ∀ w > 0, ∃ s > 0, ∀ c, ∃ f : K.Map Unit Unit,
-  (On 𝒥.sites).HasMap f ∧ 𝒥.IsPoly w f ∧ 𝒥.Takes (f - 1) c s ⊤ ⊥ ∧ 𝒥.Takes f cᶜ s ⊤ ⊥
-
 end Jets
-
-structure IsFibre (C : ℝ) (l : Filter (Jets K)) : Prop where
-  one_le : 1 ≤ C
-  neBot : l.NeBot
-  fresh {S : Set Site} : S.Countable → ∀ᶠ 𝒥 in l, Disjoint S 𝒥.sites
-  cutoffs : ∀ᶠ 𝒥 in l, 𝒥.HasCutoffs
-  volume {c t} : IsOpen c → 0 < t → ∀ᶠ 𝒥 in l, 𝒥.unit * volume.real c * t ^ 3 / C ≤ rk (𝒥.sub c t)
-  inject : ∀ᶠ 𝒥 in l, ∀ u, ∀ t > 0, 𝒥.sub (about unitCell u) t ⊓ 𝒥.null (C * t) = ⊥
-  onto {c w} : IsOpen c → c.Nonempty → 0 < w → ∀ᶠ 𝒥 in l, ∃ t, exc (𝒥.sub c t) (𝒥.null w) = 𝒥.unit * w ^ 3
 
 namespace Coords
 variable (𝒞 : Coords K)
@@ -81,10 +66,6 @@ variable (𝒞 : Coords K)
   affine a d v := by simpa using 𝒞.affine a d v
   ruler := 𝒞.ruler
   ruler_add := by simpa using 𝒞.ruler_add
-
-def IsPolynomial : Prop := ∃ (C : ℝ) (l : CMPoint → Filter (Jets K)), (∀ y, IsFibre C (l y)) ∧ ∀ a, ∀ η > 0, ∃ k > 0, ∃ V ∈ 𝓝 0,
-  ∀ y (h : Gt) s v, ∀ᶠ 𝒥 in l y, 𝒥.IsFunction (k * (Real.exp s / modulus h)) (Real.exp s / k) {x | x * h.1.1 ∈ V} η
-    fun u => 𝒞.val a (h⁻¹ • y) s (u * h.1.1 + v)
 
 end Coords
 end SteinbergRankThree.Separation

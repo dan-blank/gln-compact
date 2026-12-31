@@ -531,29 +531,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg {f : F} (hf : f �
     f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
   ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
 
-theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  refine ⟨(π : F), ?_, ?_⟩
-  · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-  · rw [v.ord_coe_irreducible hπ]
-    exact one_pos
-
 end SinglePlace
-
-section Restrict
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F']
-  [Algebra K F'] [Algebra F F']
-
-private theorem _root_.AlgebraicCurve.Place.algebraMap_ne_zero {f : F} (hf : f ≠ 0) : algebraMap F F' f ≠ 0 := by
-  simpa using hf
-
-p2m_export "AlgebraicCurve.Place" "algebraMap_ne_zero"
-variable (w : Place K F')
-
-variable [Algebra.IsIntegral F F']
-
-end Restrict
 
 end Place
 

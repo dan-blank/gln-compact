@@ -1,5 +1,8 @@
 import AnabelianGeometry.Foundations.Statements.FermatCovers.Main
-import AnabelianGeometry.Foundations.Statements.OrbifoldLevels.Defs
+import AnabelianGeometry.Foundations.Statements.FreeGroups.NonconstantTripod
+import AnabelianGeometry.Foundations.Statements.MarkedExtensions.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.ProLQuotient.AdmissibleSubgroups
+import AnabelianGeometry.Foundations.Statements.Places.Basic
 import AnabelianGeometry.Foundations.Statements.FermatCovers.WittVectorEmbedding
 
 namespace PadicSections

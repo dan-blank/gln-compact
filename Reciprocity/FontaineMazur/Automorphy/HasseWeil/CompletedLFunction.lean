@@ -103,9 +103,6 @@ theorem IsHalf.exists_isCompleted (h : IsHalf L m Λ) (pos : 0 < N) (shifts : �
 
 namespace IsCompleted
 
-theorem congr (h : IsCompleted L N μ m ξ) (eq : ∀ s, 1 < s.re → L s = L' s) : IsCompleted L' N μ m ξ :=
-  { h with eq := fun s hs => eq s hs ▸ h.eq s hs }
-
 theorem one : IsCompleted 1 1 0 0 1 := ⟨one_pos, by simp, differentiable_const 1, by simp [gammaFactor], ⟨1, by simp⟩, by simp⟩
 
 theorem mul (h : IsCompleted L N μ m ξ) (h' : IsCompleted L' N' μ' m' ξ') : IsCompleted (L * L') (N * N') (μ + μ') (m + m') (ξ * ξ') := by

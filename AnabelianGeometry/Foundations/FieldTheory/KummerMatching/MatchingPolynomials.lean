@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.KummerMatching.MatchingCharacters
+import AnabelianGeometry.Foundations.FieldTheory.KummerMatching.ConstantSubfield
 
 noncomputable section
 
@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace KummerClassPolynomials
 
-open Polynomial ConstantSubfieldAlgClosed KummerClassLinearFactors
+open Polynomial ConstantSubfieldAlgClosed
 
 section
 variable {p : ℕ} [hp : Fact p.Prime] [CharP (HE.Cl (RatFunc (ZMod p))) p]

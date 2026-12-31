@@ -86,17 +86,6 @@ lemma om_mul_om (x : Pt) (a b : ℂ) : E.om x a * E.om x b = E.om x (b + a) := b
   rw [← cpow_add _ _ (q_ne x)]; congr 1; ring
 variable {K : SymmetricPowerDeduction.TotallyRealSubfield} {ω : IdeleGroup₄ K.K →* ℂˣ} {p : Finset (RealInfinitePlace₂ K.K)} {τ : RealInfinitePlace₂ K.K → ℝ}
 instance : IsTotallyReal K.K := K.tr
-def ReD (μ : AutomorphicRepresentationsGL.Hecke K.K) (e : RealInfinitePlace₂ K.K → Bool) (t : RealInfinitePlace₂ K.K → ℝ) : Prop :=
-  ∀ w (y : ℝˣ), (μ.re w y : ℂ) = AutomorphicRepresentationsGL.chR (e w).toNat ((0 : ℝ) + t w * I) y
-def IsUnitaryHeckeCharacter₈ (μ : AutomorphicRepresentationsGL.Hecke K.K) : Prop := ∀ x, ‖(μ.χ x : ℂ)‖ = 1
-lemma ReD.mul {μ μ' : AutomorphicRepresentationsGL.Hecke K.K} {e t e' t'} (h : ReD μ e t) (h' : ReD μ' e' t') :
-    ReD (μ.hmul μ') (fun w => xor (e w) (e' w)) (t + t') := fun w y => by
-  rw [show ((μ.hmul μ').re w y : ℂ) = μ.re w y * μ'.re w y from rfl, h, h', AutomorphicRepresentationsGL.Loc.chR_mul _ _ _ _ y.ne_zero]
-  refine AutomorphicRepresentationsGL.Loc.realChar_congr_mod_two (by beta_reduce; cases e w <;> cases e' w <;> rfl) (by simp; ring) y.ne_zero
-def hinv (μ : AutomorphicRepresentationsGL.Hecke K.K) : AutomorphicRepresentationsGL.Hecke K.K := ⟨μ.χ⁻¹, μ.cont.inv, fun a => by simp [μ.triv]⟩
-lemma ReD.inv {μ : AutomorphicRepresentationsGL.Hecke K.K} {e t} (h : ReD μ e t) : ReD (hinv μ) e (-t) := fun w y => by
-  rw [show (hinv μ).re w y = (μ.re w y)⁻¹ from rfl, ← map_inv, h, Units.val_inv_eq_inv_val, AutomorphicRepresentationsGL.Loc.realChar_inv _ _ y.ne_zero]
-  simp
 end LocalCoefficients.GlobalHeckeLFunctions
 end
 end

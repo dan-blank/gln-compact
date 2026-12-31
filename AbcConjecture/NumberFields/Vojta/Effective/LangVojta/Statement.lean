@@ -14,5 +14,4 @@ def RootHeight : Prop := ∀ (g : ℕ) (F τ : Type) [Field F] [NumberField F] [
   (R : Polynomial (MvPolynomial τ ℤ)), BoundedPoly g R → (∃ k, aeval w (R.coeff k) ≠ 0) →
     R.eval₂ (aeval w).toRingHom x = 0 → ht x ≤ G g * (1 + ∑ l, ht (w l))
 
-def RootHeightOf : Prop := ∀ G G', Lift G G' → QuotHeight G → RootHeight G'
 end AbcNumberFields.V.EffectiveHeightInequalities.Lang

@@ -1,6 +1,6 @@
-import GaussianModel.Foundations.SlidingFunctions.Averages.RandomMarks
+import GaussianModel.Foundations.SlidingFunctions.Averages.Main
 import GaussianModel.Foundations.SlidingFunctions.Consequences.Main
 import GaussianModel.Foundations.SlidingFunctions.Curves.SmoothProfiles
 import GaussianModel.Foundations.SlidingFunctions.EllipticCurves.Main
 import GaussianModel.Foundations.SlidingFunctions.Assembly.CommonExtension
-import GaussianModel.Foundations.SlidingFunctions.SatoTate.Examples
+import GaussianModel.Foundations.SlidingFunctions.SatoTate.Main

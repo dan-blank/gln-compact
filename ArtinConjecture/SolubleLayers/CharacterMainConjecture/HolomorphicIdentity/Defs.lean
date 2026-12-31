@@ -16,9 +16,6 @@ structure Nice (N T : Set (Place p)) (X : Set (Z.Twist K)) (y : Z.Twist K → �
   bdd : ∀ χ ∈ X, ∀ (σ : Type) [Fintype σ] (γ : Z.Coords K σ), Z.UnrOut (T \ N) γ →
     ∃ a, P.Bdd a ∧ ∀ ξ : P.Chars p σ, y (χ * ξ.comp γ) = P.ev a ξ
 
-variable (B T) in
-def IsAlgPt (χ : Z.Twist K) (k : GQ → ℤ) : Prop := ∃ S χ', IsAlgSeq B T χ k S χ'
-
 variable (F τ) in
 def both : Set GQ := F.embeddingsOver₂ τ ∪ F.embeddingsOver₂ (Qb.conj * τ)
 

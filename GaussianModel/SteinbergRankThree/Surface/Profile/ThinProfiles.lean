@@ -147,10 +147,6 @@ theorem tendsto_star : Tendsto Divisor.star U.thin U.thin := by
     U.thin_fixes_star
   simpa only [tsupport_star_eq, Set.inv_subset] using U.thin_support (V := V⁻¹) (continuous_inv.tendsto_nhdsSet (fun _ m => inv_mem m) v)
 
-theorem tendsto_smul (p : 0 < c) : Tendsto (c • ·) U.thin U.thin :=
-  U.tendsto_thin (fun _ v => (U.thin_support v).mono fun _ => (tsupport_smul_subset ..).trans) (by simpa using U.tendsto_peak.const_mul (max c 0))
-    (U.thin_ne_zero.mono fun α z => peak_pos.1 (by simp [p, peak_pos.2 z])) (U.thin_fixes.mono fun _ f => f.smul c)
-
 @[simp] theorem thin_bot : (⊥ : Level G).thin = Maass.thin G := by
   have e : 𝓝ˢ ((⊥ : Level G) : Set G) = 𝓝 1 := nhdsSet_singleton
   refine Filter.ext' fun p => ⟨fun h => ?_, fun h => ?_⟩

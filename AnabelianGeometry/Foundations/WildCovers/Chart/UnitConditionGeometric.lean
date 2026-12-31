@@ -1,6 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.Curves.HolomorphicForms.Defs
-import AnabelianGeometry.Foundations.WildCovers.Chart.IndependenceStatement
+import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.RankOneStatements
+import AnabelianGeometry.Foundations.WildCovers.Frame.CurveData
 import AnabelianGeometry.Foundations.Curves.Curves.GoodReduction.RankOne
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.AlgebraicallyClosed
 import AnabelianGeometry.Foundations.OrdinaryCovers.LiftingForms.ReductionOfPlacesSurjective

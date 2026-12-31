@@ -1,4 +1,5 @@
-import GaussianModel.RationalPoints.ProfileCalculus.Main
+import GaussianModel.RationalPoints.ProfileCalculus.ThinLayers
+import GaussianModel.RationalPoints.ProfileCalculus.Cutting
 
 noncomputable section
 namespace GaussianFoundations.Points.Construction

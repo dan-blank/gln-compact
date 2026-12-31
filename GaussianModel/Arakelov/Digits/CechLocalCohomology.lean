@@ -134,11 +134,6 @@ theorem Good.mono {p} (h : C.Good K g p) (l : p ≤ q) : C.Good K g q := fun m c
 theorem Good.empty (h : C.Good K g) (a : c ∈ C.level K g m) (z : d (C.x · ^ m) c = 0) : ∃ n, C.raise n c ∅ = 0 :=
   have ⟨n, _, _, e⟩ := h m c a (by simp) z; ⟨n, e ▸ rfl⟩
 
-theorem Good.of_le (h : C.Good K g 1) (k : C.Good L g) (le : K ≤ L) (acts : C.Acts K) : C.Good K g := fun m c a _ z => by
-  obtain ⟨n, e⟩ := k.empty (fun T => le _ (a T)) z
-  obtain ⟨n', r⟩ := h _ _ (acts.raise a n) (by simpa) (by rw [d_raise, z, map_zero])
-  exact ⟨n + n', by simpa only [raise_raise, add_assoc] using r⟩
-
 variable [Fintype σ]
 
 theorem Onto.lift (o : C.Onto f M K g) (h : C.Good M g) (k : C.Good (kernel M f) g (q + 2)) (acts : C.Acts M) (a : c ∈ C.level K g m)

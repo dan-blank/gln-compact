@@ -21,32 +21,7 @@ namespace Values
 
 theorem eventually_marks (hM : IsProblem M) : ∀ᶠ T in Site.large, ∀ μ ∈ M, On T μ.sub := hM.finite.eventually_all.2 fun _ _ => eventually_on _
 
-theorem count_insert_eq_iff (hz : LinearIndependent ℚ_[ℓ] z) (hw : 0 < w) (hM : IsProblem M) (h : IsThickness β) {R : Chart (Idx (stdLevel σ) w)}
-    (t : 𝒜.top R = ⊤) (d : Disjoint T R.sites) (o : ∀ μ ∈ M, On T μ.sub) (y : On T Y) :
-    count 𝒜 z w (insert ⟨0, β, Y⟩ M) = count 𝒜 z w M ↔ sol 𝒜 z R M ≤ kernel 𝒜 z R 0 β ⊔ Y := by
-  rw [← excess_eq_zero₂, excess_solutions_eq 𝒜 R hz (isLevel_stdLevel σ) hw hM h (fun μ m => On.mono (o μ m) d.subset_compl_right) (by sites)]
-  simp [t, hw.ne', sub_eq_zero, eq_comm (a := count 𝒜 z w M)]
-
 variable [IsRich K]
-
-theorem exists_least {K' : Lin} [Tensor K'] [Complete K'] (j : SitedFieldEmbedding K K') {Y' : K'.Sub Unit} (s : S.Countable) (t : T.Countable) (d : Disjoint T S)
-    (n : On S N) (x : On (S ∪ T) X) (y : On T Y') (l : j X ≤ j N ⊔ Y') : ∃ Y, On T Y ∧ j Y ≤ Y' ∧ X ≤ N ⊔ Y := by
-  obtain rfl | p := eq_top_or_lt_top N; exact ⟨⊥, by simp⟩
-  obtain ⟨Y, e⟩ : ∃ Y : K.Sub Unit, ∀ Z, Z ≤ Y ↔ j Z ≤ Y' := ⟨⨆ Z : {Z // j Z ≤ Y'}, Z.1, fun Z =>
-    ⟨fun l => (j.mono l).trans ((j.map_iSup _).trans_le (iSup_le (·.2))), fun l => le_iSup_of_le ⟨Z, l⟩ le_rfl⟩⟩
-  have b := (e Y).1 le_rfl
-  have o : On T Y := by
-    refine ⟨T, le_rfl, t, fun g f => eq_of_le_of_rk_le ((e _).2 ?_) (by simp)⟩
-    obtain ⟨U, u, -, k⟩ := y
-    rw [← k g fun s m => f s (u m)]; simpa using b
-  refine ⟨Y, o, b, ?_⟩
-  obtain ⟨c, new⟩ := exists_cancel p s n (by simp) t
-  have := c.disjoint
-  have : c.down X ≤ Y := (e _).2 <| by
-    rw [c.map_down, ← (c.map j).down_off (Y := Y') (by rw [c.map_new]; sites), ← (c.map j).down_sup_kernel Y']
-    exact Cancel.down_mono _ (by rwa [pow_unit', sup_comm])
-  rw [← c.down_off (Y := Y) (by sites), c.down_le_iff (by sites) (by sites)] at this
-  simpa [pow_unit', sup_comm] using this
 
 theorem exists_jets (h : IsBoundedThickness β) (hz : HasBoundedDistortion z B) (l : ∀ v, 0 < β v → jetCostInterpolationConst B * β v ≤ w) (hM : IsProblem M) (t : T.Countable)
     (o : ∀ μ ∈ M, On T μ.sub) : ∃ (R : Chart (Idx (stdLevel σ) w)) (c : Cancel R.sites (kernel 𝒜 z R 0 β) ⊤),
@@ -98,20 +73,6 @@ theorem step_mono (hz : LinearIndependent ℚ_[ℓ] z) (hw : 0 < w) (hM : IsProb
     step 𝒜 z w M ≤ step 𝒜 z w' M' := le_sInf fun Y ⟨β, b, p, e⟩ => step_le 𝒜 b p <| by
   linarith [count_insert_le 𝒜 hz hw hM (μ := ⟨0, β, Y⟩) b, count_sub_insert_le 𝒜 hz hw hM (μ := ⟨0, β, Y⟩) hM' b h l]
 
-theorem map_step {K' : Lin} [Tensor K'] [Complete K'] (j : SitedFieldEmbedding K K') (hz : LinearIndependent ℚ_[ℓ] z) (hw : 0 < w) (hM : IsProblem M) :
-    j (step 𝒜 z w M) = step (𝒜.map j) z w ((fun μ => ⟨μ.shift, μ.thick, j μ.sub⟩) '' M) := by
-  refine le_antisymm (le_sInf fun Y' ⟨β, b, p, e⟩ => ?_) ?_; swap
-  · conv_rhs => rw [step, sInf_eq_iInf']
-    refine (le_iInf fun ⟨Y, β, h, p, c⟩ => step_le _ h p ?_).trans (j.map_iInf _).ge
-    dsimp only; rw [count_map, ← c, ← count_map 𝒜 j, image_insert_eq]
-  obtain ⟨T, t, o, y⟩ := Site.exists_large ((eventually_marks hM).and (eventually_on Y'))
-  obtain ⟨R, d, top, -⟩ := hM.exists_chart 𝒜 (isLevel_stdLevel σ).poly hw t
-  rw [count_insert_eq_iff (𝒜.map j) hz hw ⟨hM.finite.image _, by rintro _ ⟨μ, m, rfl⟩; exact hM.thick μ m⟩
-    b (by simp [← 𝒜.map_top, top]) d (by rintro _ ⟨μ, m, rfl⟩; exact j.on (o μ m)) y] at e
-  obtain ⟨Y, y, l, k⟩ := Values.exists_least j (N := kernel 𝒜 z R 0 β) R.sites.countable_toSet t d (on_kernel 𝒜 R) (on_sol 𝒜 (z := z) R o) y <| by
-    simpa only [sol, iInf_image, kernel, ← 𝒜.map_top, ← 𝒜.map_ker', j.map_inf, j.map_iInf, j.map_sup] using e
-  exact (j.mono (step_le 𝒜 b p ((count_insert_eq_iff 𝒜 hz hw hM b top d o y).2 k))).trans l
-
 theorem Margin.exists_between (h : Margin B β w M w' M') (hz : HasBoundedDistortion z B) (b : IsBoundedThickness β') (l : β' ≤ β) (Y) :
     ∃ Z, reading 𝒜 z w M β Z = 0 ∧ reading 𝒜 z w M β Y ≤ exc Z Y ∧ exc Z Y ≤ reading 𝒜 z w' M' β' Y := by
   obtain ⟨T, t, ⟨o, o'⟩, y⟩ := Site.exists_large (((eventually_marks h.2).and (eventually_marks h.3)).and (eventually_on Y))
@@ -149,10 +110,5 @@ theorem Margin.reading_le_exc_step (h : Margin B β w M w' M') (hz : HasBoundedD
   refine ((e _ (k X m)).trans_le (lo.trans hi)).trans_eq ((b.reading_eq_zero_iff_count_insert_eq 𝒜).2 ?_)
   exact (count_insert_le 𝒜 hz.indep h.pos' h.3 b.1).antisymm (good.ge.trans (count_le_count 𝒜 hz.indep h.pos' (h.3.insert a) (h.3.insert b.1)
     (forall_mem_insert.2 ⟨⟨_, .inl rfl, rfl, by simp, le_rfl⟩, Stronger.of_subset (subset_insert ..)⟩)))
-
-theorem Margin.count_insert (h : Margin B β w M w' M') (hz : HasBoundedDistortion z B) (l : step 𝒜 z w' M' ≤ Y) :
-    count 𝒜 z w (insert ⟨0, β, Y⟩ M) = count 𝒜 z w M :=
-  (h.probe.reading_eq_zero_iff_count_insert_eq 𝒜).1 (((h.reading_le_exc_step 𝒜 hz Y).trans_eq (excess_eq_zero₂.2 l)).antisymm
-    (div_nonneg (sub_nonneg.2 (count_insert_le 𝒜 hz.indep h.pos h.2 h.probe.1)) (mass_nonneg β)))
 
 end SteinbergRankThree.Coordinates

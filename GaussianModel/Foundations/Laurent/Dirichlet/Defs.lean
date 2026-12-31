@@ -78,11 +78,6 @@ structure IsOuter (f : G → ℝ) (a b : Frame) (Θ : Side → Ser (Ser F)) : Pr
   outer : Outer (Θ .left) (Θ .right)
   above (s) : Above s (𝒟.edge a b) (Θ s) (s.sign * f ·) (3 * 𝒟.D)
 
-def Solved (j : Irrep G → ℂ) (K : ℝ) : Prop :=
-  ∀ {F' : Type} [OpField F'] {φ : F →ₒ F'} {p q : Point φ} (ρ : Irrep G) (M) {a b Θ}, q.n < p.n →
-    𝒟.IsOuter (fun g => (M * ρ.hom g).trace.re) a b Θ → ∀ s, Above s (𝒟.c p q a b) (ev p q (Θ s))
-      (fun g => s.sign * (M * ρ.H j (p.n, 1) (q.n, g)).trace.re) (K * p.n)
-
 theorem poles_fibre : (𝒟.fibre p).Poles (p.n * 𝒟.D) := 𝒟.poles.image p.scales
 theorem connected_fibre : (𝒟.fibre p).Connected := 𝒟.connected p
 

@@ -60,14 +60,6 @@ theorem solution
     Module.finrank k (𝒱.sectionsOf (pullback.snd c s) (𝟙_ (pullback c s).Modules)).H0 = 1 :=
   AlgebraicGeometry.RelPicard.H0UnitAux.finrank_H0_unit_fibre_eq_one' c k s 𝒱
 
-open CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_RelPicard_finrank_H0_unit_fibre_eq_one.AlgebraicGeometry in
-example {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
-    [IsProper c] [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (k : Type u) [Field k] [IsAlgClosed k] {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (x : Spec (CommRingCat.of k) ⟶ T) (𝒱 : (pullback c (x ≫ t)).TwoAffineOpenCover) :
-    Module.finrank k (𝒱.sectionsOf (pullback.snd c (x ≫ t)) (𝟙_ _)).H0 = 1 :=
-  solution c k (x ≫ t) 𝒱
-
 end
 end FibreStructureSheafH0
 end S_AlgebraicGeometry_RelPicard_finrank_H0_unit_fibre_eq_one

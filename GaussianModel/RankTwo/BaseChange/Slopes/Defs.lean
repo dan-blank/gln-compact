@@ -56,12 +56,6 @@ theorem exists_away {κ μ : Type} [Finite κ] [Finite μ] {X : Ω.Sub ι} {Y : 
   obtain ⟨S, T, -, t, d, x, y⟩ := i.exists_countable
   exact (exists_perm_off t (On.compl x d.symm) Z).imp fun _ h => ⟨h.1, (On.indep_compl y h.2).symm⟩
 
-theorem exists_away₂ {ι' κ μ : Type} [Finite ι'] [Finite κ] [Finite μ] {X : Ω.Sub ι} {X' : Ω.Sub ι'} {Y : Ω.Sub κ} (i : Indep X Y) (j : Indep X' Y)
-    (Z : Ω.Sub μ) : ∃ g, perm g X = X ∧ perm g X' = X' ∧ Indep (perm g Z) Y := by
-  obtain ⟨g, e, h⟩ := exists_away (X := X.prod X') (Y := Y) (by indep) Z
-  rw [Lax.map_prod] at e
-  exact ⟨g, by simpa using congr(map .fst $e), by simpa using congr(map .snd $e), h⟩
-
 theorem small {ε : ℝ} (f : ℝ → ℝ) (e : f 0 < ε := by simp <;> positivity) (c : Continuous f := by fun_prop) : ∀ᶠ δ in 𝓝[>] 0, f δ ≤ ε :=
   nhdsWithin_le_nhds ((c.tendsto 0).eventually_le_const e)
 

@@ -118,32 +118,5 @@ include h
 
 theorem mem (x : Within 𝓕 𝓛 f q X) : X ∈ 𝓛 := let ⟨_, _, _, _, s, _⟩ := h.block 0; x.mem s.axis
 
-theorem const_large : 1 ≤ ε * phaseConst ε M ∧ 64 ≤ phaseConst ε M := by
-  have ⟨_, _, _, _, _⟩ := h
-  have := le_self_pow₀ (a := 4 * M / ε) ((one_le_div h.pos).2 (by linarith)) four_ne_zero
-  rw [div_le_iff₀ h.pos] at this
-  unfold phaseConst
-  constructor <;> nlinarith
-
-theorem upper_le (k : 1 ≤ K) (b : ∀ x, 1 ≤ x → ∀ X, Within 𝓕 𝓛 f (fun _ => x) X → 𝓕.deg (φ.jets X) i ≤ K * x ^ 2) (x1 : 1 ≤ x) (m : ∀ k, q k ∈ Set.Icc 0 x)
-    (w : Within 𝓕 𝓛 f q X) : 𝓕.upper (φ.jets X) i (q i + 6 * (15 * ε) * x) ≤ (1000 * phaseConst ε M) ^ 3 * K * √x := by
-  have e0 := h.pos
-  have ⟨c₁, c₂⟩ := h.const_large
-  have r {q X} (w : Within 𝓕 𝓛 f q X) := (h.good _ (h.mem w)).rational
-  refine Rules.sharp (P := fun q u y => ∀ X, Within 𝓕 𝓛 f q X → 𝓕.upper (φ.jets X) i u ≤ y) ⟨?_, ?_, ?_⟩ ⟨by positivity, by linarith [h.small]⟩ c₂ (by linarith) k
-    (by simpa using b) x1 m X w
-  · exact fun p u0 l l' l'' X w => ((r w).upper_anti i u0 l').trans ((p X (w.mono l)).trans l'')
-  · exact fun p u0 X w => by grw [upper_zero, (r w).deg_le_upper i u0, p X w]
-  intro a x y u B z q large hq hy u0 deg tail X w
-  obtain ⟨_, _, _, _, s, rigid⟩ := h.block a
-  obtain ⟨Y, Y', P, wY, wY', p, pay, le⟩ := phase h.good s rigid e0 (by linarith [h.small]) h.large large hq hy w i
-  have y0 := hy.1
-  have x0 := y0.trans hy.2
-  rw [add_assoc u]
-  have v0 : 0 ≤ (Pi.single a y : Fin 2 → ℝ) i + 15 * ε * x := by rw [Pi.single_apply]; positivity
-  simp only [upper_zero] at deg
-  linear_combination le _ (add_nonneg u0 v0) + pay + 2 * ((r wY).upper_mul p i u0 v0 + tail Y wY) + (h.good _ (one_mem _)).rational.upper_nonneg i (add_nonneg u0 v0) +
-    phaseConst ε M / √x * (deg Y' wY' + 𝓕.deg_nonneg (φ.jets 1) i)
-
 end Ready
 end SteinbergRankThree.Descent.Tower.Tails

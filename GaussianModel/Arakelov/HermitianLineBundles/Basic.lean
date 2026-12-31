@@ -118,11 +118,6 @@ theorem mul (k : Y.IsBase E e' t) : Y.IsBase (D + E) (e + e') fun p : κ × κ' 
 theorem pow (n : ℕ) : Y.IsBase (n • D) (n * e) (s · ^ n) :=
   ⟨fun _ => (h.sec _).pow n, fun v => (h.large v).imp fun _ p => by grw [map_pow, norm_pow, ← p, ← exp_nat_mul]; simp [mul_sub]⟩
 
-theorem near (k : D.1 = E.1) (l : ∀ v : Y.sphere, |D.2 v - E.2 v| ≤ e') : Y.IsBase E (e + 2 * e') fun k => (exp (-e') : ℂ) • s k :=
-  ⟨fun _ => ((h.sec _).smul (Complex.norm_of_nonneg (exp_nonneg _)).le).mono (fun v => by simp; linarith [abs_le.1 (l v)]) (by simpa),
-    fun v => (h.large v).imp fun _ p => by
-      grw [map_smul, norm_smul, Complex.norm_of_nonneg (exp_nonneg _), ← p, ← exp_add, exp_le_exp]; linarith [abs_le.1 (l v)]⟩
-
 end IsBase
 
 namespace Positive

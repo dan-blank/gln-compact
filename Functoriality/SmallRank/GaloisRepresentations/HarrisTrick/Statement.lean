@@ -1488,22 +1488,6 @@ end
 end
 section
 
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
-
-noncomputable section
-namespace PolarisedDeformation
-namespace hi
-def SphericalDescent : Prop := ∀ (n d : ℕ) (K K' : Fld) [NumberField K] [NumberField K'] (π : Cusp K (Fin n))
-  (π' : Cusp K' (Fin n)) (P : Ideal Zb), Step d K K' → π.Unitary → π'.Unitary → IsWeakBaseChangeOf π π' →
-  Ine P ⊓ Gal K ≤ Gal K' → Sph π' P → Sph π P
-end hi
-end PolarisedDeformation
-end
-end
-section
-
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
 

@@ -85,38 +85,4 @@ structure IsNear (B : ℝ) (ζ : ℕ → Poly P) : Prop where
   near (j) : ∃ N ≥ j, ∃ L, ζ j - π.upto D N ∈ shallow Y F.z W L
   isTest : ∀ᶠ T in F.theories, ∀ s, IsLong F τ W D u K T s → ∀ᶠ j in atTop, ∀ χ, T.IsTest (fun _ => True) 1 χ → T.IsTest (fun _ => True) (B * s) (T.op (ζ j) χ)
 
-theorem Expansion.exists_near (E : Expansion A m τ W D u π) (t : Tidy F τ W D u π a) (h : IsBand Y F.z W) (dτ : τ ∈ Y.Div) (pb : ∀ i, 0 ≤ b i)
-    (sum : Summable fun i => |π.c i| * b i)
-    (deep : ∀ i, ∀ᶠ T in F.theories, ∀ s, IsLong F τ W D u K T s → DeepNorm T F.z W (T.LiesOn W) (π.cycle D i) (b i * s)) :
-    ∃ B ζ, IsNear F τ W D u π K B ζ := by
-  obtain ⟨B, pB, x⟩ := E.exists_correction t K
-  have pos (j : ℕ) : (0 : ℝ) < 1 / (j + 1) := by positivity
-  choose l late x using fun j => ((eventually_ge_atTop j).and (x _ (pos j))).exists
-  choose N many ζ x using fun j => ((eventually_ge_atTop j).and (x j)).exists
-  have all := eventually_countable_forall.2 fun j => (x j).isTest t h dτ pB (pos j) (S := ∑' i, |π.c i| * b i + 1)
-    (add_nonneg (tsum_nonneg fun i => mul_nonneg (abs_nonneg _) (pb i)) zero_le_one)
-  exact ⟨_, fun j => ζ j + π.upto D (N j), fun j => add_mem (x j).mem (sum_mem fun i _ => F.polys.smul_mem (t.bounded_cycle i).mem _),
-    fun j => ⟨N j, many j, 2 * l j + 4, by simpa using (x j).null⟩,
-    ((all.and (eventually_countable_forall.2 deep)).and (t.deep_upto pb sum)).mono fun T ⟨⟨all, deep⟩, upto⟩ s long =>
-      ((tendsto_one_div_add_atTop_nhds_zero_nat.eventually_le_const long.pos).and
-        ((tendsto_atTop_mono late tendsto_id).eventually (upto s long.pos (deep · s long)))).mono fun j y => all j s y.1 long (y.2 _)⟩
-
-theorem Expansion.deepNorm (E : Expansion A m τ W D u π) (t : Tidy F τ W D u π a) (h : IsBand Y F.z W) (dτ : τ ∈ Y.Div) {i} (dG : π.G i ∈ Y.Div) :
-    ∀ᶠ T in F.theories, ∀ s, IsLong F τ W D u K T s → DeepNorm T F.z W (fun M => T.LiesOn F.z M ∧ KilledByDominatedDivisor T 1 (π.G i) M) (π.Θ i) (K * (2 * s)) ∧
-      DeepNorm T F.z W (fun M => T.LiesOn F.z M ∧ T.LiesOn W M) (π.cycle D i) (K * (s * fee F * (a i + 1) + 4 * s)) := by
-  have pos (j : ℕ) : (0 : ℝ) < 1 / (j + 1) := by positivity
-  have late {Q : ℕ → Sheaves P → Prop} (h : ∀ᶠ l in atTop, ∀ᶠ T in F.theories, Q l T) : ∀ᶠ T in F.theories, ∀ᶠ l in atTop, Q l T :=
-    (eventually_countable_forall.2 fun l => eventually_imp_distrib_left.2 (id (α := ∀ᶠ T in F.theories, Q l T))).mono fun _ => h.mono
-  filter_upwards [eventually_countable_forall.2 fun j => late ((E.norm_edge t i (pos j)).mono fun l x =>
-      (normOn_of_based (K := K) (u := Empty.elim) (t.bounded i).mem nofun (concave_deep h l) (inf_div dG (h.deep l)) dτ le_rfl (pos j)
-        fun U f d => based_of_norm le_rfl (x U f d)).and (F.rich (eventually_inf dG (h.deep l)))),
-    eventually_countable_forall.2 fun j => late ((E.based_cycle t i (pos j)).mono fun l => normOn_of_based (K := K) (t.bounded_cycle i).mem (fun _ => t.tame)
-      (concave_deep h l) (h.deep l) dτ (t.bounded i).nonneg (mul_pos two_pos (pos j)))] with T edge cycle s long
-  obtain ⟨j, lt⟩ := exists_nat_one_div_lt long.pos
-  have := long.rules.pos
-  exact ⟨(edge j).mono fun l x c χ test M on => (x.1 long.shallow s long.pos nofun).mono (by grw [lt]; simp) test
-      ⟨on.1.1, on.2, fun N i => x.2 N (on.1.2.inherits i).liesOn⟩,
-    (cycle j).mono fun l x c χ test M on => (x long.shallow s long.pos fun _ => long.point).mono (by grw [lt, Fintype.card_unit]; apply le_of_eq; push_cast; ring) test
-      ⟨on.1.1, on.2, fun _ _ => id⟩⟩
-
 end FormsAsCovers.Near.Arch

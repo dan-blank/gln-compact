@@ -73,9 +73,6 @@ theorem typical_eventually_iff : (∀ᶠ x in typical l μ, ∀ᶠ i in l, p i (
     · exact (Set.not_subset.1 s).imp fun _ h => ⟨h.2, fun k => (h.1 k).elim⟩
   filter_upwards [h x (k.mono fun _ => And.left), k, b] with i h k b using (measureReal_mono (k.2 h)).trans (b.trans (min_le_left ..))
 
-theorem typical_iff_tendsto_real : (∀ᶠ x in typical l μ, ∀ᶠ i in l, p i (x i)) ↔ Tendsto (fun i => (μ i).real {z | ¬p i z}) l (𝓝 0) :=
-  typical_eventually_iff.trans (tendsto_zero_iff_le fun _ => measureReal_nonneg).symm
-
 section Limits
 variable [Unbounded l]
 

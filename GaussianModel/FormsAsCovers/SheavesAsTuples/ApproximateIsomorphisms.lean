@@ -17,14 +17,6 @@ structure IsTuple (p : Op L) (x : ι → Op L) : Prop where
 omit [Fintype ι] in
 theorem Grading.isTuple {A P} (G : Grading (L := L) A P) (a : ι → Op L) : IsTuple G.total fun i => G.gr (a i) := by constructor <;> simp
 
-omit [Fintype ι] in
-theorem IsTuple.conj {p α β : Op L} {x : ι → Op L} (t : IsTuple p x) (h : β * α * p = p) : IsTuple (α * p * β) fun i => α * x i * β := by
-  have e {y z} (l : p * z = z) : α * y * β * (α * z * β) = α * (y * z) * β := by
-    conv_rhs => rw [← l, ← h]
-    conv_lhs => rw [← l]
-    noncomm_ring
-  exact ⟨by rw [e t.idem, t.idem], fun i => by rw [e (t.left i), t.left], fun i => by rw [e t.idem, t.right]⟩
-
 theorem sum_mul_sum_diag {a b : X → Op L} (h : Pairwise fun x y => a x * b y = 0) : (∑ x, a x) * ∑ x, b x = ∑ x, a x * b x := by
   rw [sum_mul_sum]; exact sum_congr rfl fun x _ => Fintype.sum_eq_single x fun _ n => h n.symm
 

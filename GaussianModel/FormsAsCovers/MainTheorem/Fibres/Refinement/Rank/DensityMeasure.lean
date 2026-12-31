@@ -80,36 +80,6 @@ variable (h o Φ z z' q τ) in
 def _root_.FormsAsCovers.Summit.Fibres.Finer.FibreRefinement.IsTestValue (Y X : GradedSubmodules (moved (J.trans T.free) L)) (v : ℤˣ → ℝ) (η δ : ℝ) : Prop := ∀ ⦃ω⦄, Tendsto ω (𝓝[>] 0) (𝓝 0) → ∀ᶠ i in 𝒰,
   ∀ Q : Strong.Rounded 𝕐 (long h Φ z z' m p i) η ω, Mirrors Q (ray.weight i) (part Y) (part X) (q • h + o) → ∀ s : ℤˣ, |v s - (s : ℤ) * τ i Q.chi| ≤ δ
 
-section
-variable {σ} {X Y X' Y' : Sites.Sub W R j} {U V U' V' : GradedSubmodules (moved (J.trans T.free) L)}
-  (rank : AreBrackets (hasRows_moved (J.trans T.free) L) (q • h + o) 𝒰 (bed.isAmple ray) ray.weight (part (torsion J L T)) τ (longCount d) (a * bracketCostConstant d) σ)
-  (x : Shows ε (measureCount d q) U X bed.round) (w : Shows ε (measureCount d q) V Y bed.round) (low : torsion J L T ≤ U) (pos : 0 < ε)
-include rank x w low pos
-
-theorem near (x' : Shows ε 𝐧 U' X' bed.round) (w' : Shows ε 𝐧 V' Y' bed.round) (u : U ≤ U') (v : V ≤ V') (η0 : 0 ≤ η)
-    (le : ∀ t ∈ Finset.Icc 1 𝐧, bed.gap Y X t + bed.gap Y' X' t - 2 * bed.gap Y X' t ≤ η) (s) : |σ s (part V) (part U) - σ s (part V') (part U')| ≤ a * nearCostConst₂ d * (η + 24 * ε) := by
-  refine (rank.near s (X := part U) (Y := part V) (X' := part U') (Y' := part V') (η := (3 * Generic.reach d ^ 2 + 1) * (η + 24 * ε)) low u v (by positivity)
-    ((Finset.Icc _ _).eventually_all.2 fun t l => ?_)).trans_eq (by rw [nearCostConst₂]; ring)
-  rw [Finset.mem_Icc] at l
-  have mem : q + t ∈ Finset.Icc 1 𝐧 := by rw [Finset.mem_Icc, measureCount]; omega
-  have eq : (q + t) • h + o = q • h + o + t • h := by rw [add_nsmul, add_right_comm]
-  have key {X Y : Sites.Sub W R j} {U V : GradedSubmodules (moved (J.trans T.free) L)} (x : Shows ε 𝐧 U X bed.round) (w : Shows ε 𝐧 V Y bed.round) (low : torsion J L T ≤ U) : ∃ r, |r - bed.gap Y X (q + t)| ≤ 6 * ε ∧
-      Tendsto (fun i => ray.weight i * ex (V.1 (t • long h Φ z z' m p i + (q • h + o))) (U.1 _)) 𝒰 (𝓝 (r * (t ^ 2 * (1 + e)))) := by
-    choose r rate using fun V : GradedSubmodules (moved (J.trans T.free) L) => exists_hasRate V bed.pencils bed.rows N.order (many bed.round (q + t))
-    refine ⟨_, ?_, tendsto_gap ray bed.fit bed.slant bed.legs (K := torsion J L T) (fun _ _ => rfl) bed.pole (eq ▸ rate (V ⊔ U)) (eq ▸ rate U) low
-      (eq ▸ Divisors.add_mem (many bed.round _) bed.start)⟩
-    have h₁ := (rate (V ⊔ U)).abs_le bed.holds bed.pencils bed.rows (many bed.round _) (family_sup (V := V) (V' := U) ▸ (w _ mem).sup (x _ mem))
-    have h₂ := (rate U).abs_le bed.holds bed.pencils bed.rows (many bed.round _) (x _ mem)
-    grw [gap, relLength_eq_mass_sup_sub, sub_sub_sub_comm, abs_sub, h₁, h₂]; linarith only
-  obtain ⟨⟨r₁, a₁, t₁⟩, ⟨r₂, a₂, t₂⟩, r₃, a₃, t₃⟩ := And.intro (key x w low) (And.intro (key x' w' (low.trans u)) (key x' w (low.trans u)))
-  simp only [gauge_ex]
-  refine ((t₁.add t₂).sub (t₃.const_mul 2)).eventually_le_const ?_
-  have := bed.slant.nonneg
-  refine lt_of_le_of_lt (b := (η + 24 * ε) * (Generic.reach d ^ 2 * (1 + 2))) ?_ (by linarith only [pos, η0])
-  grw [← mul_assoc 2, ← add_mul, ← sub_mul, show r₁ + r₂ - 2 * r₃ ≤ η + 24 * ε by linarith only [le _ mem, le_of_abs_le a₁, le_of_abs_le a₂, neg_le_of_abs_le a₃], bed.small, l.2]
-
-end
-
 variable (q τ) in
 structure IsDensity (C : ℝ) (ν : ℤˣ → Sites.Sub W R j → Sites.Sub W R j → ℝ) : Prop where
   add (s : ℤˣ) {X Y Z : {Z : Sites.Sub W R j // Z.IsSteady bed.round}} : X ≤ Y → Y ≤ Z → ν s Z X ≤ ν s Y X + ν s Z Y

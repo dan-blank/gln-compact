@@ -12,8 +12,6 @@ variable [Datum] {P Γ H : Type} [Leaf P] [Group Γ] [MulAction Γ P] [Topologic
 variable (P Γ H) in
 def verticalFunctions : AddSubgroup (H → P → ℝ) := ⟨⟨⟨{δ | IsVertical Γ δ}, IsVertical.add⟩, IsVertical.zero⟩, IsVertical.neg⟩
 
-theorem isVertical_val (δ : verticalFunctions P Γ H) : IsVertical Γ δ.1 := δ.2
-
 instance : Lattice (verticalFunctions P Γ H) := Subtype.lattice (fun _ _ => IsVertical.sup) fun _ _ => IsVertical.inf
 
 @[simp] theorem verticalFunctions_sup (δ ε : verticalFunctions P Γ H) : (δ ⊔ ε).1 = δ.1 ⊔ ε.1 := rfl

@@ -55,8 +55,4 @@ noncomputable def evI (a : ι → A) : RestrictedSeriesSubalgebra I ι →ₐ[A]
 
 theorem restricted_evalHom_apply (a : ι → A) (f : RestrictedSeriesSubalgebra I ι) : evI I a f = evF I f.1 a := rfl
 
-noncomputable def ev {R : Type*} [CommRing R] [IsLocalRing R]
-    [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {σ : Type*} (a : σ → R) : Res R σ →ₐ[R] R :=
-  evI (IsLocalRing.maximalIdeal R) a
-
 end ChangeOfWeight.TateRestrictedSeries

@@ -23,9 +23,5 @@ theorem riemannRochAddLocalSubmodule_le_comap₂ {τ : k →+* k} (φ : L →ₛ
   · rw [Submodule.span_le]; intro f hf
     exact Submodule.mem_sup_right (Submodule.subset_span (hon f hf))
 
-example (p n : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p] (c : k) : iterateFrobeniusEquiv k p n c = iterateFrobenius k p n c := by simp
-example (p : ℕ) [Fact p.Prime] [CharP k p] : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-
-
 end G
 end PadicSections

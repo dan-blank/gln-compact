@@ -12,17 +12,6 @@ theorem exists_wedges (h2 : (2 : K) ≠ 0) (hc : Function.Involutive c) {M : Mat
   obtain ⟨n, hn⟩ := Sk.rank_even h2 hc h
   obtain ⟨x, y, e⟩ := Sk.wedges h2 n (Sk.alt_of_skew hc h) ((rank_submatrix_le _ _ _).trans (by omega))
   exact ⟨n, x, y, hn, by ext a b; simpa [Matrix.sum_apply, wedge, hc _] using congrFun₂ e a (c b)⟩
-theorem alt_rank_le_iff {M : Matrix ι ι K} (h : IsSkew id M) : M.rank ≤ r ↔ ∀ J : Finset ι, r < J.card → pminor M J = 0 := by
-  refine ⟨fun l J hJ => of_not_not fun n => ?_, fun H => not_lt.1 fun l => ?_⟩
-  · have := (rank_of_det_ne_zero n).ge.trans (rank_submatrix_le _ _ _)
-    simp at this; omega
-  obtain ⟨a, b, n⟩ := (G.le_rank_iff M _).1 le_rfl
-  obtain ⟨T, hT⟩ := Sk.skeleton (M := M) a b (by simp [rank_of_det_ne_zero n])
-  have e : M.submatrix b b * T.submatrix id a = -(M.submatrix a b)ᵀ := Matrix.ext fun i j => (congrFun₂ hT (b i) (a j)).trans (h _ _)
-  have n' : (M.submatrix b b).det ≠ 0 := left_ne_zero_of_mul (by rw [← det_mul, e, det_neg, det_transpose]; simpa)
-  have inj : Function.Injective b := fun i j e => of_not_not fun ne => n' (det_zero_of_row_eq ne (by ext; simp [e]))
-  refine n' ((det_submatrix_equiv_self (Equiv.subtypeUnivEquiv Finset.mem_univ) _).symm.trans ?_)
-  exact (congrFun (part_pminor_eq_pminor_submatrix inj M) .univ).symm.trans (H _ (by simpa [Finset.card_image_of_injective _ inj]))
 theorem exists_univ [Uncountable K] (h2 : (2 : K) ≠ 0) (hc : Function.Involutive c) (r : ℕ) : ∃ G : Pair ι K, IsUniv c r G := by
   obtain ⟨t, ht⟩ := exists_generic (σ' := Sk.Par ι (Fin (r / 2) ⊕ Fin (r / 2))) (0 : Empty → K)
   refine ⟨Sk.psiAt c t, Sk.psi_skewPair hc (by simp; omega) _ _ _, fun H hH => ?_⟩
@@ -162,30 +151,5 @@ theorem dominant_univ [Infinite K] [Infinite K'] (h2 : (2 : K') ≠ 0) (hc : Fun
       (fun x y h => (span (x ()) (y ()) (h ())).imp fun _ h => ⟨h.1, fun _ => h.2⟩) (f.rename (Sigma.mk ()))
     simp only [MvPolynomial.eval_rename] at this
     exact this (fun t a b => hf t a (b ())) (fun _ => H) fun _ => hH
-
-theorem exists_gram_rank [Infinite K] (h2 : (2 : K) ≠ 0) {M : Matrix (ι ⊕ κ) (ι ⊕ κ) K} (h : IsSkew id M) {n : ℕ} (hn : Even n)
-    (h1 : n ≤ Fintype.card ι) (h3 : n ≤ M.rank) : ∃ U : Matrix ι κ K, n ≤ (fromCols (1 : Matrix ι ι K) U * M * (fromCols (1 : Matrix ι ι K) U)ᵀ).rank := by
-  obtain ⟨N, hN, rk⟩ := Sk.exists_alt K hn h1
-  obtain ⟨Q₀, rfl⟩ := Sk.represents h2 (Sk.alt_iff.1 h) hN (rk.le.trans h3)
-  obtain ⟨a, b, ne⟩ := (G.le_rank_iff _ _).1 rk.ge
-  let X := mvPolynomialX ι (ι ⊕ κ) K
-  obtain ⟨Q, q1, q2⟩ := Sk.exists_both ((X * M.map (MvPolynomial.C (σ := ι × (ι ⊕ κ))) * Xᵀ).submatrix a b).det X.toCols₁.det
-    (f := fun Q => ((Q * M * Qᵀ).submatrix a b).det) (g := fun Q => Q.toCols₁.det)
-    (fun j hj => ⟨by rw [j.map_det, RingHom.mapMatrix_apply, ← submatrix_map, Matrix.map_mul, Matrix.map_mul, map_map, hj]; rfl, j.map_det _⟩)
-    ⟨Q₀, ne⟩ ⟨fromCols 1 0, by simp⟩
-  obtain ⟨A, U, rfl⟩ : ∃ (A : Matrix ι ι K) (U : Matrix ι κ K), A * fromCols (1 : Matrix ι ι K) U = Q :=
-    ⟨Q.toCols₁, Q.toCols₁⁻¹ * Q.toCols₂, by simp [q2]⟩
-  refine ⟨U, ((G.le_rank_iff _ _).2 ⟨a, b, q1⟩).trans (le_trans ?_ (Sk.rank_gram _ A))⟩
-  simp only [transpose_mul, Matrix.mul_assoc, le_rfl]
-theorem exists_gram_eq (h2 : (2 : K) ≠ 0) {M : Matrix (ι ⊕ κ) (ι ⊕ κ) K} (h : IsSkew id M) (h1 : M.rank ≤ r) (h3 : r ≤ M.toBlocks₂₂.rank)
-    {N : Matrix ι ι K} (hN : IsSkew id N) (h4 : N.rank ≤ r) : ∃ U : Matrix ι κ K, fromCols (1 : Matrix ι ι K) U * M * (fromCols (1 : Matrix ι ι K) U)ᵀ = N := by
-  have s := Sk.alt_iff.1 h
-  obtain ⟨Q, rfl⟩ := Sk.represents h2 s (Sk.alt_iff.1 hN) (h4.trans (h3.trans (rank_submatrix_le M .inr .inr)))
-  obtain ⟨T, hT : M.toCols₂ * T = M⟩ := Sk.skeleton (M := M) .inr .inr (h1.trans h3)
-  obtain ⟨U, e⟩ : ∃ U : Matrix ι κ K, M * (fromCols (1 : Matrix ι ι K) U)ᵀ = M * Qᵀ := ⟨(T * Qᵀ - T.toCols₁)ᵀ, by
-    conv_lhs => rw [← fromCols_toCols M, transpose_fromCols, fromCols_mul_fromRows]
-    simp [Matrix.mul_sub, ← Matrix.mul_assoc, hT, show M.toCols₂ * T.toCols₁ = M.toCols₁ from congrArg toCols₁ hT]⟩
-  have e' : fromCols (1 : Matrix ι ι K) U * M = Q * M := by simpa [s] using congrArg transpose e
-  exact ⟨U, by rw [e', Matrix.mul_assoc, e, Matrix.mul_assoc]⟩
 
 end ArtinSoluble.G

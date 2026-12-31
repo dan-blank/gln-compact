@@ -14,9 +14,6 @@ omit [IsRich M] in
 theorem const_le : R.emb.range ≤ R.v.const := by rintro _ _ _ ⟨X, -, rfl⟩; exact R.under.const ⟨j X, trivial, rfl⟩
 
 omit [IsRich M] in
-theorem gen_mem (a) : R.field (R.gen a) := (SubField.adjoin_le.1 le_rfl).2 a
-
-omit [IsRich M] in
 theorem field_le : R.field ≤ R.v.field := SubField.adjoin_le.2 ⟨R.const_le.trans R.v.const_le, fun a => (R.hasValue a).field⟩
 
 theorem act_translate {g : 𝔾} {φ : W.pairs} (e : φ.1 = (1, g.1)) {X : R.Ω.Sub ι} (m : R.field X) : R.act φ X = R.v.act g X := by
@@ -52,34 +49,5 @@ theorem act_translate {g : 𝔾} {φ : W.pairs} (e : φ.1 = (1, g.1)) {X : R.Ω.
     Fr_comm := W.Fr_comm
     scale_Fr := by simp
     aut_Fr := aut }
-
-theorem _root_.SteinbergRankThree.Coordinates.Reader.atPoint_central (q : Reader K) (b : Eˣ) :
-    (q.translate (central (Units.map (algebraMap E Scal).toMonoidHom b))).atPoint = q.atPoint := by
-  let δ : Dˣ := Units.map (algebraMap E D).toMonoidHom b
-  have e (g : Addrˣ) : g * central (Units.map (algebraMap E Scal).toMonoidHom b) = unitAddr δ * g := Units.ext (by simp [δ, Algebra.commutes])
-  refine funext (Quotient.ind fun y => ?_)
-  simp only [Reader.atPoint, Quotient.lift_mk]
-  rw [← Reader.coord_mul, e, ← q.coord_units δ y.1.1⁻¹, (Half.Hs.mem_field_iff (δ := δ)).1 (y.2.field.algebraMap_mem b)]
-
-theorem exists_compact_Fr (a : R.Index) : ∃ C, IsCompact C ∧ ∀ s, ∃ g ∈ C, R.act (W.Fr s) (R.gen a) = R.gen (a.1, a.2.1 + s, g) := by
-  obtain ⟨C, c, k⟩ := Away.exists_compact_units Datum.lam
-  refine ⟨(central · * a.2.2) '' C, c.image (continuous_central.mul continuous_const), fun s => ?_⟩
-  obtain ⟨t, e⟩ := W.Fr_snd s
-  obtain ⟨b, m⟩ := k t⁻¹
-  refine ⟨_, Set.mem_image_of_mem _ m, ?_⟩
-  rw [act_gen]
-  simp only [gen, reader, ← Reader.translate_scale, Scaled.move, e, W.Fr_fst, Z.pos_real]
-  rw [mul_comm t⁻¹, map_mul, mul_assoc, Reader.translate_mul _ (central _), Reader.atPoint_central, map_inv]
-
-theorem bounded (a) : R.symmetries.Bounded (R.gen a) := by
-  refine ⟨R.gen_mem a, fun φ => ?_⟩
-  obtain ⟨𝒦, c, k⟩ := R.exists_compact_Fr (a.1, Scaled.move φ.1 a.2)
-  obtain ⟨C, tame⟩ := Presents.tame R.presents R.under (a.1.1.map j) c
-  refine ⟨Real.exp (a.2.1 + Z.pos φ.1.1) * C, fun s T m o => ?_⟩
-  obtain ⟨g, n, e⟩ := k s
-  replace o := (R.act (φ * W.Fr s)).on (R.gen_mem a) o
-  show R.v.deficit T (R.act (φ * W.Fr s) _) ≤ _
-  rw [R.act.mul_apply _ _ (R.gen_mem a), act_gen, e] at o ⊢
-  exact ((tame g n).deficit_le _ m o).trans_eq (by simp [Real.exp_add _ s, mul_right_comm])
 
 end SteinbergRankThree.GenericPointFieldData

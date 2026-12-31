@@ -24,6 +24,4 @@ def RealVec {W : AutomorphicData} (D : AutomorphicComparison.AutomorphicDictiona
   (x : HilbertCompletionVector ρ) (lam : ℂ) (w : TotallyRealFieldInfinitePlace RatAsTotallyRealField), x.Λ ≠ 0 → x.IsWeightZeroVector lam → ∃ (ε ε' : Bool) (s₁ s₂ : ℂ),
     toRealWeilRep (reP (W.par ((D.cusp RatAsTotallyRealField v₀).cusp ρ 0)) w) = ({(ε, s₁), (ε', s₂)}, 0) ∧
     lam = 1 / 4 - ((s₁ - s₂) / 2) ^ 2
-def RealDictionaryOfVector : Prop := ∀ (W : SymmetricPowerDeduction.AutomorphicData) (D : AutomorphicComparison.AutomorphicDictionary W), (∀ v₀, GL2QuotientFiniteVolume RatAsTotallyRealField.K {v₀}) → RealVec D →
-  RealPlaceDictionary D
 end MaassForm

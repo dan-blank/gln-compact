@@ -43,11 +43,6 @@ theorem InForwardCone.add {a b : E} (x : InForwardCone a) (y : InForwardCone b) 
 theorem InForwardCone.smul {a : E} {t : ℝ} (x : InForwardCone a) (p : 0 ≤ t) : InForwardCone (t • a) := by
   unfold InForwardCone at *; grw [norm_smul_of_nonneg p, x, inner_smul_right, mul_left_comm]
 
-theorem InForwardCone.timelike_add {a h : E} (x : InForwardCone a) (t : Timelike h) : Timelike (a + h) := by
-  have := x.dot_nonneg (inForwardCone_of_timelike t)
-  rw [inForwardCone_iff_axis] at x
-  constructor <;> simp only [add_dot, dot_add, dot_comm h a] <;> linarith [t.1, t.2]
-
 instance : PartialOrder (Cone E) where
   le a b := InForwardCone (b - a)
   le_refl _ := by simp [InForwardCone]
@@ -66,14 +61,5 @@ instance : IsOrderedAddMonoid (Cone E) where
 instance : IsOrderedModule ℝ (Cone E) := .of_smul_nonneg fun t p a h => by
   simp only [Cone.nonneg_iff, InForwardCone, norm_smul_of_nonneg p, inner_smul_right] at *
   grw [h, mul_left_comm]
-
-theorem eventually_timelike {h : E} (t : Timelike h) : ∀ᶠ a in 𝓝 h, Timelike a := by
-  filter_upwards [(Continuous.tendsto (f := fun a : E => a ⬝ a) (by fun_prop) h).eventually_const_lt t.1,
-    (Continuous.tendsto (f := fun a : E => axis ⬝ a) (by fun_prop) h).eventually_const_lt t.2] with _ using .mk
-
-theorem Cone.normal (h : Cone E) : ∃ c, ∀ (a : Cone E) (t : ℝ), 0 ≤ a → 0 ≤ t → a ≤ t • h → ‖a‖ ≤ c * t := ⟨√2 * ⟪axis, h⟫, fun a t p _ l => by
-  rw [nonneg_iff] at p
-  simp only [le_iff, InForwardCone, inner_sub_right, inner_smul_right] at p l
-  linarith [norm_nonneg (t • h - a)]⟩
 
 end SteinbergRankThree.Frobenius

@@ -18,41 +18,10 @@ variable [SteinbergRankThree.Datum] {n j : ℕ} [n.AtLeastTwo] {G : Type} [Group
 variable (n j) in
 abbrev labels : OpenSubgroup SL(n, ℚ_[ℓ]) := ⟨level n {j}, Cover.Points.isOpen_level⟩
 
-theorem isCompact_labels : IsCompact (labels n j : Set SL(n, ℚ_[ℓ])) := ((IsClosed.isClosedEmbedding_subtypeVal (X := Fin n → Fin n → ℚ_[ℓ])
-  (isClosed_eq (Continuous.matrix_det continuous_id) continuous_const)).isCompact_preimage (isCompact_univ_pi fun a => isCompact_univ_pi fun b =>
-    isCompact_closedBall 0 (‖Cover.Points.step j b‖ / ‖Cover.Points.step j a‖))).of_isClosed_subset (labels n j).isClosed fun _ m a _ b _ =>
-      mem_closedBall_zero_iff.2 ((le_div_iff₀' (by simp)).2 ((norm_mul ..).ge.trans (m.1 j (by simp) a b)))
-
 omit [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] in
 theorem Stable.ofLabels (h : Stable Γ (labels n j) B) : OfLabels Γ {j} (· ∈ B) := fun γ a u b w => propext ⟨Function.mtr (h.compl γ a u b w), h γ a u b w⟩
 
-theorem Embeds.exists_sparse (L : Embeds Γ) {C} (c : IsCompact C) (w : G × SL(n, ℚ_[ℓ])) :
-    ∃ B ∈ 𝓝 w, Stable Γ (labels n j) B ∧ ∀ᶠ g in 𝓝 1, ∀ z ∈ B, ∀ u ∈ C, z * (g, u) ∈ B → u ∈ labels n j := by
-  have := L.discrete
-  have o := ((Subgroup.isClosed_of_discreteTopology : IsClosed (Γ : Set (G × SL(n, ℚ_[ℓ])))).isClosedMap_subtype_val _ (isClosed_discrete ({1}ᶜ : Set Γ))).isOpen_compl
-  have k := isCompact_labels (n := n) (j := j)
-  have H := (c.prod (k.prod k)).eventually_forall_of_forall_eventually (x₀ := ((1 : G), w.1, w.1))
-    (P := fun g u => (g.2.2, w.2 * u.2.2) * (g.1, u.1)⁻¹ * (g.2.1, w.2 * u.2.1)⁻¹ ∉ Subtype.val '' ({1}ᶜ : Set Γ)) fun u _ =>
-      (o.preimage (by fun_prop)).mem_nhds fun ⟨γ, ne, e⟩ => ne (Subtype.ext (L.free _ γ.2 (by simp [e])))
-  rw [nhds_prod_eq, nhds_prod_eq] at H
-  obtain ⟨⟨N, Z⟩, m, H⟩ := ((𝓝 (1 : G)).basis_sets.prod (𝓝 w.1).basis_sets.prod_self).eventually_iff.1 H
-  refine ⟨tile Γ _ Z w.2, mem_of_superset (prod_mem_nhds m.2 (smul_mem_nhds_self.2 (labels n j).mem_nhds_one)) (Set.subset_mul_right _ Γ.one_mem), stable_tile,
-    mem_of_superset m.1 fun g i z a u mu b => ?_⟩
-  obtain ⟨⟨γ, p, a, x⟩, δ, q, b, y⟩ := And.intro (mem_tile.1 a) (mem_tile.1 b)
-  obtain rfl : δ = γ := by_contra fun e => H (x := (g, _, _)) ⟨i, a, b⟩ (u, _, _) ⟨mu, x, y⟩
-    ⟨⟨_, mul_mem q (inv_mem p)⟩, by simpa [mul_inv_eq_one], Prod.ext (by simp [mul_assoc]) (by simp [mul_assoc])⟩
-  simpa [mul_assoc] using mul_mem (inv_mem x) y
-
 variable [LocallyCompactSpace G] [SecondCountableTopology G]
-
-theorem Embeds.exists_inside (L : Embeds Γ) (s : Stable Γ (labels n j) B) {w} (m : B ∈ 𝓝 w) : ∃ A, IsOpenNullBoundary Γ A ∧ Stable Γ (labels n j) A ∧ A ∈ 𝓝 w ∧ closure A ⊆ B := by
-  let _ := borel G; have : BorelSpace G := ⟨rfl⟩; have := L.discrete
-  obtain ⟨Z, i, o, cZ, -, null, small⟩ := L.exists_tile .haar (isCompact_labels (j := j)) w ((Continuous.prodMk_left w.2).tendsto w.1 m)
-  have o : IsOpen (tile Γ (labels n j) Z w.2) := (o.prod ((labels n j).isOpen.smul _)).mul_left
-  exact ⟨_, ⟨o, ⟨_, stable_tile⟩, fun k => (null k).mono fun _ h => by simpa [o.frontier_eq]⟩, stable_tile, o.mem_nhds (mem_tile.2 ⟨1, one_mem _, by simpa⟩),
-    (closure_minimal (Set.mul_subset_mul_left (Set.prod_mono_left subset_closure))
-      (Subgroup.isClosed_of_discreteTopology.mul_right_of_isCompact (cZ.prod (isCompact_labels.smul w.2)))).trans fun _ m =>
-        let ⟨_, c, x, y⟩ := mem_tile.1 m; by_contra (s.compl.slice c y · (small x))⟩
 
 variable {I O : Type} {𝒰 : Ultrafilter I} {K : Lin} [Tensor K] [ValuedField K] {V : ValuedPow 𝒰 1 K} {out : I → O} {y : O → Roots Cl} {Y : Filled Γ V out y}
 
@@ -143,14 +112,5 @@ theorem joined_of_sparse (big : (10 * n) ^ 6 ≤ ℓ) (L : Embeds Γ) : ∃ C, I
   obtain ⟨γ, m, i⟩ := back w
   obtain ⟨α, h, i⟩ := Set.mem_iUnion₂.1 (cover i)
   exact ⟨⟨α, h⟩, (H _ _ s).2.2 rfl w spot (by simpa [Prod.mk_one_one] using stable_tile _ (inv_mem m) 1 (one_mem _) _ i)⟩
-
-variable (j) in
-theorem exists_joined (big : (10 * n) ^ 6 ≤ ℓ) (L : Embeds Γ) (w : G × SL(n, ℚ_[ℓ])) : ∃ B ∈ 𝓝 w, OfLabels Γ {j} (· ∈ B) ∧ ∃ E, ∃ κ > 0, Nearby j Γ fun Y M =>
-    Tubular Y {j} → ∀ Z : Y.Pt → Bool, (∀ᶠ x in Y.gauss.mean.ae, Z x → label Y {j} x ∈ B) → Y.Joined Z E κ M := by
-  obtain ⟨C, cC, E, κ, p, h⟩ := joined_of_sparse j big L
-  obtain ⟨B₁, m₁, s₁, sparse⟩ := L.exists_sparse (j := j) cC w
-  obtain ⟨B₂, ⟨o₂, -⟩, s₂, m₂, l₂⟩ := L.exists_inside s₁ m₁
-  obtain ⟨B, neat, st, mem, sub⟩ := L.exists_inside s₂ m₂
-  exact ⟨B, mem, st.ofLabels, E, κ, p, h sparse o₂ s₂ l₂ neat st sub⟩
 
 end SteinbergForms.Canonical.Graph

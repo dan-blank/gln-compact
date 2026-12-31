@@ -80,10 +80,6 @@ namespace IsGentle
 variable (h : IsGentle M o T) (taut : IsTaut M)
 include h taut
 
-theorem multiple {Q w} (m : IsMultiple w M Q) (t : IsTaut Q) (pos : 0 < w) : IsGentle Q o T := fun e ε p => (h e _ (div_pos p pos)).mono fun _ h a b s x y z mem unit i => by
-  specialize h a b s x y z mem unit i
-  rw [taut.loss_eq, ← mul_div_assoc, le_div_iff₀ pos] at h; rw [t.loss_eq, m.dim, m.dim, m.reach]; linarith
-
 theorem quot (t : IsTied U k Γ) (zero : 0 ∈ Γ) (fin : Γ.Finite) (far : ∀ e ∈ Γ, Cvx (u + e - o).1) : IsGentle (Y := Y) (GradedSubmodules.quot U) u T := fun c ε p => by
   filter_upwards [fin.eventually_all.2 fun e _ => h (c + e) (ε / (k + 1)) (by positivity)] with θ h a b s side eq x mem unit i
   refine (t.loss_le taut (η := (2 ^ i) ^ 2 * (ε / (k + 1))) zero fun e m => ?_).trans_eq (by field_simp)

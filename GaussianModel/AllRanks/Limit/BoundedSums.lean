@@ -49,16 +49,6 @@ theorem Bounded.negligible_of_large {f : ι → E} (hf : Bounded R f) (h : ∀ K
   exact ⟨Max.max M (T ^ C), fun i => (le_total T (big (R i))).elim (fun hi => le_max_of_le_left (hM i hi))
     fun hi => le_max_of_le_right ((hC i).trans (pow_le_pow_left₀ (big_pos _).le hi C))⟩
 
-theorem exists_order {X : Type*} (g : ℕ → X → ℝ) (mono : ∀ x, Monotone fun r => g r x) (f : ι → X → E)
-    (h : ∀ (e : ℕ → ι) (x : ℕ → X), (∀ r, ∃ M, ∀ m, g r (x m) ≤ M) → Bounded (fun m => R (e m)) fun m => f (e m) (x m)) :
-    ∃ r : ℕ, ∀ i x, g r x ≤ 1 → ‖f i x‖ ≤ big (R i) ^ r := by
-  by_contra! H
-  choose e x hx lt using H
-  obtain ⟨C, hC⟩ := h e x fun r => by
-    obtain ⟨M, hM⟩ := Finite.exists_le fun m : Fin r => g r (x m)
-    exact ⟨max M 1, fun m => (lt_or_ge m r).elim (fun l => le_max_of_le_left (hM ⟨m, l⟩)) fun l => le_max_of_le_right ((mono _ l).trans (hx m))⟩
-  exact (lt C).not_ge (hC C)
-
 section Many
 variable {A : ι → Type*} {s : ∀ i, Finset (A i)} {f : ∀ i, A i → E}
 

@@ -23,7 +23,6 @@ theorem pow (h : HasDeg T f d) : ∀ n : ℕ, HasDeg T (f ^ n) (n • d)
   | n + 1 => by simpa [pow_succ, succ_nsmul] using (h.pow n).mul h
 
 variable [AddSubgroupClass S V]
-theorem zero : HasDeg T (0 : E) d := fun _ _ _ => by simp
 theorem add (h : HasDeg T f d) (k : HasDeg T g d) : HasDeg T (f + g) d := fun _ _ m => by rw [add_smul]; exact add_mem (h m) (k m)
 theorem neg (h : HasDeg T f d) : HasDeg T (-f) d := fun _ _ m => by simpa using h m
 theorem sub (h : HasDeg T f d) (k : HasDeg T g d) : HasDeg T (f - g) d := sub_eq_add_neg f g ▸ h.add k.neg

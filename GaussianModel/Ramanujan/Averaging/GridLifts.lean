@@ -1,6 +1,7 @@
 import GaussianModel.Ramanujan.Averaging.LiftJets
 import GaussianModel.Ramanujan.Averaging.GenericFibre.Main
-import GaussianModel.Ramanujan.Averaging.DescentVariety.Main
+import GaussianModel.Ramanujan.Averaging.DescentVariety.Cohomology
+import GaussianModel.Ramanujan.Averaging.DescentVariety.FiniteFlatCover
 import GaussianModel.Ramanujan.Lifting.Main
 import GaussianModel.Ramanujan.Lifting.GenericFibre
 

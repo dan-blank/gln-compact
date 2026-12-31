@@ -1,7 +1,7 @@
 import ZilberPink.Shimura.Transport.Basic
 import ZilberPink.Shimura.Analysis.Statements
 import ZilberPink.Shimura.LieTheory.Statements
-import ZilberPink.UniversalFamily.Words
+import ZilberPink.UniversalFamily.Statement
 set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.As

@@ -52,9 +52,4 @@ theorem NefGradedModule.Good.form_eq (p : P.Good) (k : c ∈ M.cones) {μ : Fin 
   rw [e, show diffs P.hilbert (.ofFn fun i => (2 • ν i).1) a = _ from t, h.eq.2, sub_eq_iff_eq_add.1 l]
   simp only [Fin.sum_univ_three, n, two_nsmul, AddSubmonoid.coe_add, map_add, AddMonoidHom.add_apply]; ring
 
-theorem NefGradedModule.Good.difference_nonneg (p : P.Good) {n : ℕ} (a : M.nef) (μ : Fin n → M.nef) :
-    0 ≤ ∑ I : Finset (Fin n), (-1) ^ (n - I.card) * P.hilbert (a + ∑ i ∈ I, μ i) := by
-  have := short p
-  simpa [Function.comp_def, diffs_ofFn] using (least_nonneg ..).trans_eq (least_bot (c := ⊤) p.regular (.ofFn fun i => .full ⟨μ i, trivial⟩) a)
-
 end SteinbergRankThree.Bundles.Curves

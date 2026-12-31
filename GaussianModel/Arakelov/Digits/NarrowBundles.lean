@@ -1,4 +1,4 @@
-import GaussianModel.Arakelov.Digits.Cubes
+import GaussianModel.Arakelov.Digits.SubbundleCounts
 
 noncomputable section
 namespace Arakelov.Digit
@@ -93,18 +93,6 @@ abbrev power (s : ∀ i, Finset (Λ i)) := S.glued fun α β i => legs (s i) (N 
 
 include h
 
-theorem Cocycle.same (s t : ∀ i, Finset (Λ i)) (eq : ∀ i, #(s i) = #(t i)) (ha : Twist n b a) :
-    ∀ᶠ ν in S.counts b, ∀ r p, Path ν.l n p → ∀ [Small ν.l r fun m => S.𝒜.ι × (Λ (p m) → M (p m))], ν.at r p (S.power N s) a = ν.at r p (S.power N t) a := by
-  have := slim_family_pi (M := M) short
-  choose σ image using fun i => Equiv.Perm.exists_map_finset_eq _ _ (eq i)
-  let φ (i) := (σ i).arrowCongr (.refl (M i))
-  refine count_equiv (fun i => .prodCongr (.refl _) (φ i).symm) (h.power s short).bundle (h.power t short).bundle ha fun i α v => ?_
-  have (f : Matrix _ _ (S.R α)) (y q) : ((y ∘ (φ i).symm) ᵥ* legs (t i) f) (φ i q) = (y ᵥ* legs (s i) f) q :=
-    .symm (Fintype.sum_equiv (φ i) _ _ fun p => by simp only [legs_apply]; exact congrArg₂ _ (by simp) (Fintype.prod_equiv (σ i) _ _ (by simp [φ, ← image])))
-  refine (h.power t short).mem.trans (.trans (((φ i).arrowCongr (.refl _)).exists_congr fun y => forall_congr' fun β => ?_).symm (h.power s short).mem.symm)
-  simp only [funext_iff, legs_map]
-  exact (φ i).forall_congr fun q => by simp [← this]; rfl
-
 theorem Cocycle.single (l : ∀ i, Λ i) (ha : Twist n b a) : ∀ᶠ ν in S.counts b, ∀ r s p t, Path ν.l n p → Small ν.l r (M <| p ·) →
     Tendsto (fun m : ℕ+ => (card ({j // j ≠ l (p m)} → M (p m)) / m ^ s : ℝ)) ν.l (𝓝 t) → ν.at (r + s) p (S.power N ({l ·})) a = t * ν.at r p (S.glued N) a := by
   have := slim_family_pi (M := M) short
@@ -129,9 +117,6 @@ theorem Cocycle.single (l : ∀ i, Λ i) (ha : Twist n b a) : ∀ᶠ ν in S.cou
 end
 
 variable {n u : ℕ × J → ℕ+} {a w : ℕ × J → X.G} {M : ℕ × J → Type} [∀ i, Fintype (M i)]
-
-variable (S J) in
-abbrev Steps := {i : (ℕ × J) × ℕ // i.2 ≤ card S.𝒜.ι * (i.1.1 + 1) + 1}
 
 variable (ha : Twist n b a) (hw : ShortDeg (n ·) fun i => (i.1 + 1) • w i) (pos : ∀ i, 0 ≤ e.degree (w i))
 include ha hw pos

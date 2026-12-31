@@ -67,7 +67,6 @@ def zk (l : ℕ) [Fact l.Prime] : ZMod l →+* kl l := ZMod.castHom dvd_rfl _
 lemma natCast_val_eq_zmodEmbedding (a : ZMod l) : (a.val : kl l) = zk l a := by rw [zk, ZMod.castHom_apply, ZMod.cast_eq_val]
 lemma residue_cyclotomic_eq_zmodEmbedding (g : G) : residue _ (eo l g) = zk l (eb l g) := (residue_padicInt _).trans (natCast_val_eq_zmodEmbedding _)
 variable {D : Subgroup G}
-def hm {ψ : G → (Ol l)ˣ} (h : IsOpenKernelHom D ψ) : D →* (Ol l)ˣ := MonoidHom.mk' (fun g => ψ g) fun a b => h.1 _ a.2 _ b.2
 variable {F : Fld} {P : Ideal Zb} {ψ : G → (Ol l)ˣ} {f : G → kl l}
 end TotallyRealModularity.H.r
 end

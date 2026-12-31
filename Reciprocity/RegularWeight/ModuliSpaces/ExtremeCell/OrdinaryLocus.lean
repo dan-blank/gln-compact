@@ -85,44 +85,6 @@ open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
-namespace IwahoriModel.ModuliPoints.ClosedPointObjects
-open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS Inv tp IsOrderLinearHom orderActionOnPoints IsFrob KEq HasQuasiInverse)
-open _root_.UnitaryShimuraModels.AbS _root_.IwahoriModel _root_.IwahoriModel.SG _root_.IwahoriModel.IsogenyCorrespondence
-section pts
-variable {T : Type} [CommRing T] {g : ℕ} {X Y Z : AbS T g} {S : SmallScheme₄} {t : S ⟶ Sp T}
-theorem pt_iso {l n N₁ N₂ : ℕ} {f₁ : Hom X Y} {f₂ : Hom X Z} {θ : Hom Y Z} {a : X.Pt t} {b₁ : Y.Pt t} {b₂ : Z.Pt t}
-    (e : Hom.comp θ f₁ = f₂) (h₁ : Hom.app (l ^ N₁ • f₁) t a = l ^ (N₁ + n) • b₁)
-    (h₂ : Hom.app (l ^ N₂ • f₂) t a = l ^ (N₂ + n) • b₂) :
-    Hom.app (l ^ (N₁ + N₂ + n) • θ) t b₁ = l ^ (N₁ + N₂ + n) • b₂ := by
-  rw [_root_.UnitaryShimuraModels.LevelGroupActionPolarization.app_nsmul] at h₁ h₂ ⊢
-  subst e
-  rw [Hom.comp_app] at h₂
-  calc l ^ (N₁ + N₂ + n) • Hom.app θ t b₁ = l ^ N₂ • Hom.app θ t (l ^ (N₁ + n) • b₁) := by
-        rw [map_nsmul, smul_smul, ← pow_add, show N₂ + (N₁ + n) = N₁ + N₂ + n by omega]
-    _ = l ^ N₁ • (l ^ N₂ • Hom.app θ t (Hom.app f₁ t a)) := by rw [← h₁, map_nsmul, smul_comm]
-    _ = _ := by rw [h₂, smul_smul, ← pow_add, show N₁ + (N₂ + n) = N₁ + N₂ + n by omega]
-end pts
-section lvl
-variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D} {T : Type} [CommRing T]
-def LevelScaledUpToPower (l n : ℕ) (u u' : NaiveModuliObject i T) (f : Hom u.X u'.X) : Prop := ∃ N, Lvl (l ^ (N + n)) u u' (l ^ N • f)
-variable {u u' u'' : NaiveModuliObject i T} {l n : ℕ}
-theorem LevelScaledUpToPower.of {f : Hom u.X u'.X} (h : Lvl (l ^ n) u u' f) : LevelScaledUpToPower l n u u' f :=
-  ⟨0, by simpa using h⟩
-theorem LevelScaledUpToPower.iso {f₁ : Hom u.X u'.X} {f₂ : Hom u.X u''.X} {θ : Hom u'.X u''.X} (h₁ : LevelScaledUpToPower l n u u' f₁) (h₂ : LevelScaledUpToPower l n u u'' f₂)
-    (e : Hom.comp θ f₁ = f₂) : ∃ m, Lvl (l ^ m) u' u'' (l ^ m • θ) := by
-  obtain ⟨N₁, a₁, b₁⟩ := h₁
-  obtain ⟨N₂, a₂, b₂⟩ := h₂
-  exact ⟨N₁ + N₂ + n, fun j => pt_iso e (a₁ j) (a₂ j), fun s => pt_iso e (b₁ s) (b₂ s)⟩
-end lvl
-end IwahoriModel.ModuliPoints.ClosedPointObjects
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
-open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
 open _root_.MiddleDegreeVanishing.HeckeCorrespondence (ClosedPointsClosure)
 open _root_.IwahoriModel.ModuliPoints.ClosedPointObjects _root_.UnitaryShimuraModels.AbS

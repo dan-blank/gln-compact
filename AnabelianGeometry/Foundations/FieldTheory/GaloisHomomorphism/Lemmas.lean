@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.GaloisHomomorphism.FractionFieldAutomorphism
+import ForMathlib.Compatibility.MemLp
 
 noncomputable section
 

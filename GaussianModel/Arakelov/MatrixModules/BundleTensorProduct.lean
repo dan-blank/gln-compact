@@ -1,6 +1,6 @@
 import GaussianModel.Arakelov.MatrixModules.MatrixRank
 import GaussianModel.Arakelov.MatrixModules.KoszulExactness
-import GaussianModel.Arakelov.MatrixModules.LocalSummands
+import GaussianModel.Arakelov.GradedModules.KoszulEstimates
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -79,17 +79,7 @@ variable {T L O P Q}
 
 theorem coe_arrow (h : Entries (C.deg (b - a)) f) (m) : (T.arrow L P Q a b f m).1 = T.mat a b (P.mat L.legs Q f) m.1 := by rw [arrow, dite_eq_left h]; rfl
 
-theorem arrow_congr (h : Entries (C.deg (b - a)) f) (e : ∀ᶠ i in τ.𝒰, f i = f' i) (m) : T.arrow L P Q a b f m = T.arrow L P Q a b f' m :=
-  Subtype.ext (by rw [coe_arrow h, coe_arrow (h.congr e), P.mat_congr Q e])
-
 @[simp] theorem arrow_zero (m) : T.arrow L P Q a b (fun _ => 0) m = 0 := Subtype.ext ((coe_arrow .zero m).trans (by simp))
-
-theorem arrow_add (h : Entries (C.deg (b - a)) f) (k : Entries (C.deg (b - a)) f') (m) : T.arrow L P Q a b (fun i => f i + f' i) m = T.arrow L P Q a b f m + T.arrow L P Q a b f' m :=
-  Subtype.ext (by rw [coe_arrow (h.add k), P.mat_add, T.mat_add (P.maps Q h) (P.maps Q k), ← coe_arrow h, ← coe_arrow k]; rfl)
-
-theorem arrow_arrow (h : Entries (C.deg (b - a)) g) (k : Entries (C.deg (c - b)) f) (m) :
-    T.arrow L P Q b c f (T.arrow L O P a b g m) = T.arrow L O Q a c (fun i => g i * f i) m :=
-  Subtype.ext (by rw [coe_arrow k, coe_arrow h, coe_arrow (h.comp P k), T.mat_mat (O.maps P h) (P.maps Q k), Place.mat_mul])
 
 theorem arrow_smul {y} (h : C.deg (b - a) y) (m) : T.arrow L P P a b (fun i => y i • 1) m = (T.times L P).act a b (const y) m :=
   Subtype.ext ((coe_arrow (.smul (.one C.one) (C.mul_mem h ·)) m).trans (.trans (by simp [Place.mat_smul]) ((L.times C P).coe_act T (const_mem h) m).symm))
@@ -128,29 +118,6 @@ structure IsExact (a b c : G) (g : ∀ i, Matrix (U i) (V i) A) (f : ∀ i, Matr
     ∀ᶠ i in τ.𝒰, h i * g i + f i * k i = x.val j i ^ n • 1
 
 variable {x n} (T : C.graded.Mod K) (L : Layout Λ) (O : Place Λ U) (P : Place Λ V) (Q : Place Λ W)
-
-theorem splits (h : Entries (C.deg (b - a)) f) {J} (l : J ≤ (T.arrowHom L P Q h).ker) (k : ∀ j, ∃ (p : _) (k : ∀ i, Matrix (W i) (V i) A), Entries (C.deg (n • x.unit)) p ∧
-    Entries (C.deg (n • x.unit - (b - a))) k ∧ (∀ᶠ i in τ.𝒰, p i + f i * k i = x.val j i ^ n • 1) ∧ ∀ e m, T.arrow L P P (a + (-(n • x.unit) + e)) _ p m ∈ J e) :
-    Splits x.graded n (T.arrowHom L P Q h).ker J := ⟨l, fun j => by
-  obtain ⟨p, k, u, v, e, mem⟩ := k j
-  refine ⟨.of (fun _ => T.arrow L P P _ _ p) fun _ _ _ k => arrow_act u.cast (Graded.cast k) (by simp), fun d m => ⟨mem d m, fun z => ?_⟩⟩
-  have w := arrow_smul (b := a + d) (y := (x.val j · ^ n)) (by simpa using C.pow_mem (x.mem j) n) m
-  rw [← arrow_congr (u.cast.add (h.comp Q v)) e, arrow_add u.cast (h.comp Q v), ← arrow_arrow (P := Q) (b := b + (-(n • x.unit) + d)) h.cast v.cast,
-    show T.arrow L P Q _ _ f m = 0 from z, map_zero, add_zero, ← Pi.pow_def, map_pow] at w
-  exact w⟩
-
-theorem IsSplit.splits (h : x.IsSplit n a b f) : Splits x.graded n (T.arrowHom L P Q h.1).ker (T.arrowHom L P Q h.1).ker := Axes.splits T L P Q _ le_rfl fun j => by
-  obtain ⟨k, v, e⟩ := h.out j
-  have u : Entries (C.deg (n • x.unit)) fun i => x.val j i ^ n • 1 - f i * k i := .sub (.smul (.one C.one) (C.mul_mem (C.pow_mem (x.mem j) n) ·)) (h.1.comp Q v)
-  exact ⟨_, k, u, v, by simp, fun _ m => (arrow_arrow u.cast h.1.cast m).trans
-    ((arrow_congr (u.comp P h.1) (e.mono (by simp +contextual [Matrix.sub_mul])) m).trans (arrow_zero m))⟩
-
-theorem IsExact.splits (h : x.IsExact n a b c g f) : Splits x.graded n (T.arrowHom L P Q h.right).ker (T.arrowHom L O P h.left).range := by
-  refine Axes.splits T L P Q _ ?_ fun j => ?_
-  · rintro _ _ ⟨m, rfl⟩
-    exact (arrow_arrow h.left.cast h.right.cast m).trans ((arrow_congr (h.left.comp P h.right) h.zero m).trans (arrow_zero m))
-  obtain ⟨p, k, u, v, e⟩ := h.out j
-  exact ⟨_, k, u.comp O h.left, v, e, fun _ m => ⟨_, arrow_arrow u.cast h.left.cast m⟩⟩
 
 end Forms.Axes
 end Arakelov

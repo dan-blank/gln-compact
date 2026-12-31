@@ -34,20 +34,6 @@ def evA {σ : Type} [Fintype σ] {A : Type} [NormedCommRing A] [NormedAlgebra �
 
 def ev {σ : Type} [Fintype σ] (f : MvPowerSeries σ ℂ) (x : σ → ℂ) : ℂ := evA x f
 
-def sumExp {Λ X : Type} (γ : Λ →₀ ℕ) (β : X →₀ ℕ) : Λ ⊕ X →₀ ℕ :=
-  Finsupp.sumFinsuppEquivProdFinsupp.symm (γ, β)
-
-def slice {Λ X : Type} (f : MvPowerSeries (Λ ⊕ X) ℂ) (β : X →₀ ℕ) : MvPowerSeries Λ ℂ :=
-  fun γ => MvPowerSeries.coeff (sumExp γ β) f
-
-open Classical in
-def includeLeftSeries {Λ X : Type} (a : MvPowerSeries Λ ℂ) : MvPowerSeries (Λ ⊕ X) ℂ :=
-  fun γ => if (Finsupp.sumFinsuppEquivProdFinsupp γ).2 = 0 then
-    MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp γ).1 a else 0
-
-def rightMonomial {Λ X : Type} (β : X →₀ ℕ) : MvPowerSeries (Λ ⊕ X) ℂ :=
-  MvPowerSeries.monomial (sumExp 0 β) 1
-
 def B1a : Prop :=
   ∀ (σ : Type) [Fintype σ] (ρ : σ → ℝ≥0) (f g : MvPowerSeries σ ℂ) (c : ℂ),
     wnorm ρ (f + g) ≤ wnorm ρ f + wnorm ρ g ∧
@@ -98,12 +84,6 @@ def B5b : Prop :=
     MvPowerSeries.coeff (Finsupp.single none μ) P ≠ 0 →
     ∀ f ∈ ConvergentSeries (Option Y), ∃ h ∈ ConvergentSeries (Option Y),
       ∀ α : Option Y →₀ ℕ, μ ≤ α none → MvPowerSeries.coeff α (f - h * P) = 0
-
-def B7 : Prop :=
-  ∀ (Λ X : Type) [Fintype Λ] [Fintype X] (Φ : MvPowerSeries (Λ ⊕ X) ℂ), Φ ∈ ConvergentSeries (Λ ⊕ X) →
-    ∃ (A : Finset (X →₀ ℕ)) (U : (X →₀ ℕ) → MvPowerSeries (Λ ⊕ X) ℂ),
-      (∀ β ∈ A, slice Φ β ≠ 0) ∧ (∀ β ∈ A, U β ∈ ConvergentSeries (Λ ⊕ X) ∧ slice (U β) 0 = 1) ∧
-        Φ = ∑ β ∈ A, includeLeftSeries (slice Φ β) * rightMonomial β * U β
 
 theorem wnorm_zero {σ : Type} [Fintype σ] (ρ : σ → ℝ≥0) : wnorm ρ 0 = 0 := by
   simp [wnorm]

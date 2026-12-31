@@ -11,24 +11,6 @@ open Bars (Whole Long)
 open scoped Matrix
 variable {n : ℕ} {c : Chain n}
 
-theorem stays_int (s : Stays c) (U : GL (Fin n) ℤ) :
-    Stays (Matrix.GeneralLinearGroup.map (Int.castRingHom 𝔸) U • c) ∧ duration c ≤ duration (Matrix.GeneralLinearGroup.map (Int.castRingHom 𝔸) U • c) := by
-  obtain ⟨g, k, eg, e⟩ : ∃ g k, g.1 = U.1.map Int.cast ∧ Matrix.GeneralLinearGroup.map (Int.castRingHom 𝔸) U = Chain.join g k :=
-    ⟨Matrix.GeneralLinearGroup.map (Int.castRingHom _) U, Matrix.GeneralLinearGroup.map (Int.castRingHom _) U, rfl, Units.ext rfl⟩
-  have cast (v) : WithLp.toLp 2 (g.1 *ᵥ Tube.ι v) = Tube.ι (U.1 *ᵥ v) := by ext; simp [eg, Tube.ι, Matrix.mulVec, dotProduct]
-  have key {t} (m : t + c.G ((Chain.join g k)⁻¹ • origin n) ∈ Tube.stay c (Tube.grid n)) : t ∈ Tube.stay (Chain.join g k • c) (Tube.grid n) :=
-    ⟨(mem_times_smul ..).2 m.1, AddSubgroup.ext fun u => by
-      obtain ⟨u, rfl⟩ : ∃ v : Euc (Fin n), WithLp.toLp 2 (g.1 *ᵥ v) = u := ⟨WithLp.toLp 2 (g⁻¹.1 *ᵥ u), by simp⟩
-      rw [Tube.points_smul, m.2]
-      refine ⟨fun ⟨v, e⟩ => ⟨_, e ▸ (cast v).symm⟩, fun ⟨v, e⟩ => ?_⟩
-      obtain ⟨v, rfl⟩ := Matrix.mulVec_surjective_iff_isUnit.2 U.isUnit v
-      exact ⟨v, WithLp.ofLp_injective 2 (Matrix.mulVec_injective_of_isUnit g.isUnit (WithLp.toLp_injective 2 ((cast v).trans e)))⟩⟩
-  have s' : Stays (Chain.join g k • c) := s.2.elim fun t m => ⟨by simp [s.1], t - c.G ((Chain.join g k)⁻¹ • origin n), key (by rwa [sub_add_cancel])⟩
-  rw [e]
-  simp only [s.stay_eq, s'.stay_eq, Set.add_mem_Ico_iff_left] at key
-  have := (Set.Ico_subset_Ico_iff (sub_lt_sub_right (sub_pos.1 s.duration_pos) _)).1 @key
-  exact ⟨s', by unfold duration; linarith⟩
-
 theorem exists_basis (F : Type) [Field F] [NumberField F] [IsGauss F] : ∃ (i : 𝓞 F) (ω : Basis (Fin (finrank ℚ F)) ℤ (𝓞 F)),
     finrank ℚ F ≤ 2 ∧ ∀ a, (ω a = 1 ∨ ω a = i) ∧ i * ω a = (a.rev - a : ℤ) • ω a.rev := by
   obtain h | h := IsGauss.out F
@@ -92,21 +74,9 @@ instance : Nonempty (Square n) := by
   rw [← mul_inv_rev, map_inv, map_inv, inv_inj]
   exact Matrix.GeneralLinearGroup.ext fun j k => (congrArg (algebraMap ℚ 𝔸) (by simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using key (Pi.single k 1) j)).trans (map_intCast _ (U.1 j k))
 
-variable (n) in
-def squares : Square n := Classical.arbitrary _
-
 namespace Square
 variable (Q : Square n) {h : GL (Fin n) 𝔸}
 omit [IsGauss (Fld n)]
-
-theorem stable (f : c.IsFixed) (ball : ∀ s, Blocks.IsBall (ratGL Q.mat • c).fwd.1 s) : Q.Stable (ratGL Q.mat • c) := fun s x m => by
-  have e := (Units.eq_mul_inv_iff_mul_eq _).2 Q.conj
-  obtain z | z := eq_or_ne Q.root 0
-  · simp [e, z]
-  obtain k | k := Q.kind
-  · convert zero_mem ((ratGL Q.mat • c).fwd.stab s); ext1; simp [Mates.turn_mulVec, k]
-  replace e : Q.turn = (ratGL Q.mat * multGL n (.mk0 _ z) * (ratGL Q.mat)⁻¹).1 := by rw [e, Units.val_mul, Units.val_mul, val_multGL]; rfl
-  exact e ▸ turn_mem (fun φ => by simp only [smul_val, mul_smul, inv_smul_smul, f _ _]) (e ▸ Q.turn_sq k) ball m
 
 theorem linear (comm : Commute h.1 Q.turn) : (ratGL Q.mat)⁻¹ * h * ratGL Q.mat ∈ linearGL n := by
   refine mem_linearIn.2 fun a => Commute.eq ?_
@@ -118,53 +88,6 @@ theorem linear (comm : Commute h.1 Q.turn) : (ratGL Q.mat)⁻¹ * h * ratGL Q.ma
 
 end Square
 
-omit [IsGauss (Fld n)] in
-theorem isFinite_of_smul {g : GL (Fin n) 𝔸} (h : IsFinite (g • c)) : IsFinite c := by
-  rw [show g • c = view c (g⁻¹ * (ratGL (coords n).mat)⁻¹) by simp [view]] at h
-  simpa [IsFinite, Tube.view_mirror_z, (absDet_pos g).ne'] using h
-
 variable (P : Type) [PairPlaces n P] [NeZero n]
-
-theorem bar_le_flat (Q : Square n) {h : GL (Fin n) 𝔸} {τ : P → ℝ} {I : Set ℝ} (two : 2 ≤ frank n) (whole : ∀ᶠ p in almost P, Whole (pair p).chain) (lin : h ∈ linearGL n)
-    (flat : FlatOn {p | IsFinite (pair p).chain} τ) (zτ : ∀ p, 0 ≤ τ p) (op : IsOpen I) (le : ∀ σ ∈ I, ∀ p, graph (pair p).det σ ≤ τ p) :
-    ∀ᶠ p in almost P, ∀ g ∈ interior {g | Q.Near g} ∩ {g | position (h⁻¹ * up g) ∈ I}, ((ratGL Q.mat * h) • (pair p).chain).z = 0 →
-      Tri ((ratGL Q.mat * h) • (pair p).chain) g → ∀ ρ, Bar ((up g)⁻¹ • (ratGL Q.mat * h) • (pair p).chain) ρ → ρ ≤ τ p := by
-  obtain ⟨r, er⟩ := Nat.exists_eq_add_one_of_ne_zero (by omega : frank n ≠ 0)
-  have cont : Continuous fun g : GL (Fin n) ℝ => position (h⁻¹ * up g) := ((continuous_absDet.comp (by fun_prop)).log fun _ => (absDet_pos _).ne').neg
-  set Ω := interior {g | Q.Near g} ∩ {g | position (h⁻¹ * up g) ∈ I}
-  have near (g) (m : g ∈ Ω) := And.intro (interior_subset m.1 : g ∈ {g | Q.Near g}) (le _ m.2)
-  have stable {p : P} {g} (t : Tri ((ratGL Q.mat * h) • (pair p).chain) g) : Q.Stable ((ratGL Q.mat * h) • (pair p).chain) := by
-    rw [mul_smul] at t ⊢
-    exact Q.stable ((pair p).fixed.smul lin) fun s => by simpa using isBall_smul (t.ball s) (up g)
-  have two' := Q.two
-  have F : Family (fun p : P => (ratGL Q.mat * h) • (pair p).chain) _ τ (fun k => restrictionIndexEquiv n (k.cast er.symm, 0)) (fun k => restrictionIndexEquiv n (k.cast er.symm, .rev 0)) Ω :=
-    { hasUnits := .smul ⟨(PairPlaces.chains P).unit, (PairPlaces.chains P).bound⟩ _
-      first := by simp [Fin.le_def, val_restrictionIndexEquiv]
-      whole := whole.mono fun p w g => ⟨(w.smul _).smul g, isFinite_of_smul ∘ isFinite_of_smul⟩
-      flat
-      nonneg := zτ
-      affine u m := by
-        obtain ⟨φ, e⟩ := PairPlaces.exists_exponent m
-        obtain ⟨W, f, l⟩ := (PairPlaces.dets P).exists_flat_le φ.2
-        simp only [Pair.isFinite_det] at f l
-        exact ⟨(ratGL Q.mat * h) • φ.1, W, f, fun p m => by rw [smul_val, inv_smul_smul]; simpa [e, Pair.val] using l p m⟩
-      paired g m p t := by
-        refine (stable t).paired (near g m).1 t ?_ ?_ <;> refine (restrictionIndexEquiv n).surjective.forall.2 fun ⟨k, a⟩ l => ⟨k.cast er, ?_⟩ <;>
-          simp [Q.mate, Fin.le_def, val_restrictionIndexEquiv] at l <;> simp [Fin.ext_iff] <;> omega
-      deep := (duration_le_order (P := P)).mono fun p B z g m t ρ bar => by
-        have e : ∀ c : Chain n, 0 < c.zp 2 → c.zp 2 = c.anomaly 2 := fun c z => max_eq_left (by simpa [zp] using z : 0 < c.anomaly 2).le
-        replace e := e _ z
-        rw [e] at z ⊢
-        obtain l | l := le_or_gt ρ (3 * ((ratGL Q.mat * h) • (pair p).chain).anomaly 2)
-        · linarith [zτ p]
-        obtain ⟨T, comm, det, s, long⟩ := (stable t).exists_tube (near g m).1 t z bar l
-        obtain ⟨U, eU⟩ := Q.int
-        replace s := stays_int s U
-        have v : Matrix.GeneralLinearGroup.map (Int.castRingHom 𝔸) U • T⁻¹ • (ratGL Q.mat * h) • (pair p).chain = seen p ⟨_, mul_mem (inv_mem lin) (Q.linear comm)⟩ := by
-          simp only [← eU, seen, view, smul_smul, map_mul, map_inv]; congr 1; group
-        rw [v] at s
-        have := (B _ s.1).trans (le_of_eq_of_le (by simp [Graph.order, position, det]) ((near g m).2 p))
-        linarith [s.2] }
-  exact F.le (by omega) (by omega) (isOpen_interior.inter (op.preimage cont))
 
 end FormsAsCovers.Boundary.Lower

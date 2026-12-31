@@ -1,7 +1,8 @@
 import Functoriality.SmallRank.NumberFields.Landherr.HermitianPencil
 import ForMathlib.Compatibility.ShortNames
 import Functoriality.SmallRank.Algebra.CentralSimpleAlgebras.LocalDivisionRamification
-import Functoriality.SmallRank.NumberFields.Landherr.Main
+import Functoriality.SmallRank.NumberFields.Landherr.UnimodularBinaryForms
+import Functoriality.SmallRank.NumberFields.Landherr.ReducedCharacteristicPolynomial
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.Frame
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.GeometricSums
 import Functoriality.SmallRank.ClassFieldTheory.HasseNorm.UnramifiedInvolution

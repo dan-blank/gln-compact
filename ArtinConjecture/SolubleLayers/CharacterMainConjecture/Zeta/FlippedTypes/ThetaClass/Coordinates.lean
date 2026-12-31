@@ -13,10 +13,6 @@ open Ad (ev val)
 
 open Classical
 
-def sl (z : F × F) (v : Pl F) : F := if v.under (𝓞 k) ∈ P then z.2 else z.1
-
-def Cong (M : ℕ) (z z' : F × F) : Prop := ∀ v ∈ ov F S, v.valuation F (sl P z v - sl P z' v) ≤ v.valuation F M
-
 variable {P S}
 
 theorem mk_eq {x y : n → Af k} {m : k} : y ∈ box S x m ↔ (y : _ ⧸ Ad.boxGrp n S m) = x :=

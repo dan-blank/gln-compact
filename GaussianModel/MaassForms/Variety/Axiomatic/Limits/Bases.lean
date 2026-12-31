@@ -6,21 +6,6 @@ open Fintype (card)
 noncomputable section
 set_option linter.unusedSectionVars false
 
-def IsPiece {Ω : Lin} [Tensor Ω] (k : SubField Ω) (Q X : Sys Ω) : Prop :=
-  ∃ N A C C', k C ∧ k C' ∧ C' ≤ C ∧ C ≤ N ∧ sys N A = X ∧ sys C (A ⊔ C') = Q
-
-theorem IsPiece.le {Ω : Lin} [Tensor Ω] [Complete Ω] {k F : SubField Ω} {Q X M : Sys Ω} {Λ : ℝ} (h : IsPiece k Q X) (r : k.Rich) (x : X.Over k F)
-    (m : M.Over k F) (l : 0 ≤ Λ) : Q.rank * ((M * Q).hull k Λ - M.hull k Λ) ≤ X.rank * ((M * X).hull k Λ - M.hull k Λ) := by
-  obtain ⟨N, A, C, C', c, c', lo, hi, rfl, rfl⟩ := h
-  have n := (Sys.over_sys.1 x).1
-  have h₄ {N} (n : k N) (A) : exc N A * M.hull k Λ ≤ exc N A * (sys N A * M).hull k Λ := by
-    rw [Sys.excess_mul_hull_mul n m l, Sys.hull_eq_div, mul_comm _ M]
-    grw [← Sys.unnormalizedHull_le_mul r m.source (Sys.source_mem_sys.2 n) l]
-    exacts [le_of_eq (by simp; ring), m.pos.le]
-  simp only [Sys.rank_sys, mul_comm M]
-  linear_combination Sys.hull_mul_add_quot c n m l hi A + Sys.hull_mul_add_quot c' c m l lo A + h₄ c' A + h₄ n (A ⊔ C) -
-    M.hull k Λ * (Hulls.exc_sup_eq_sub_of_le lo A + Hulls.exc_sup_eq_sub_of_le hi A)
-
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] [Nonempty ι] {𝓕 : Varieties Ω ι}
   {F : Boxes 𝓕} {X Y Z N Q : ∀ n, Sys (Ω n)} {a b : ι → ℝ} {κ : I → ℝ} {c t σ C Λ Λ' : ℝ}
 

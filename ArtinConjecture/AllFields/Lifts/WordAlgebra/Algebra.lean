@@ -26,46 +26,9 @@ theorem mon_ind {P : FreeAlgebra B α → Prop} (of : ∀ (c : B) w, P (c • mo
 @[simp] theorem form_chg (u : FreeMonoid α → R') (f) : form g' u (chg g f) = form (g'.comp g) u f := by
   induction f using mon_ind <;> simp [*]
 
-section
-variable {𝔼 𝔼' : Type} [Ring 𝔼] [Algebra B 𝔼] [Ring 𝔼'] [Algebra R 𝔼'] {z ε ε' : 𝔼}
-
-theorem IsFit.map [IsLocalRing B] [IsLocalRing R] (h : IsFit B z ε) (g : B →+* R) [IsLocalHom g] (t : 𝔼 →+* 𝔼')
-    (ht : ∀ (c : B) a, t (c • a) = g c • t a) : IsFit R (t z) (t ε) := by
-  obtain ⟨i, c, ⟨u, a, b⟩, n, s⟩ := h
-  refine ⟨by rw [← map_mul, i], c.map t, ⟨t u, by simp only [← map_mul, a, b, and_self]⟩, n, ?_⟩
-  rw [← t.map_one, ← map_sub, ← map_mul, ← map_pow]
-  exact Submodule.smul_induction_on s (fun r h a _ => ht r a ▸ Submodule.smul_mem_smul (map_nonunit g r h) trivial) fun _ _ a b => by
-    rw [map_add]; exact add_mem a b
-
-variable [IsCNL B] [Module.Finite B 𝔼]
-
-end
-
 namespace Mod
 variable {M : Mod B α β} {M' : Mod R α β} {M'' : Mod R' α β} {j : ℤ} {ε ε' a b : M.E} {I I' : Ideal B} {r r' : B}
 
-theorem Line.idem (h : M.Line j ε I) : ε * ε = ε := by
-  obtain ⟨o, ξ, e, s, -⟩ := h
-  ext i v
-  rcases eq_or_ne i j with rfl | n
-  · obtain ⟨r, h⟩ := s v; simp [h, e]
-  · simp [o i n]
-theorem Line.conj (h : M.Line j ε I) (v : Val ε (b * a) (1 : B)) : M.Line j (a * ε * b) I := by
-  obtain ⟨o, ξ, e, s, an⟩ := h
-  have k : ε j (b j (a j ξ)) = ξ := by simpa [e] using LinearMap.congr_fun (congrFun v j) ξ
-  exact ⟨fun i n => by simp [o i n], a j ξ, by simp [k], fun v => (s (b j v)).imp fun r e => by simp [e], fun r =>
-    .trans ⟨fun h => by simpa [k] using congr(ε j (b j $h)), fun h => by rw [← map_smul, h, map_zero]⟩ (an r)⟩
-theorem Line.eq [IsLocalRing B] (h : M.Line j ε I) (h' : M.Line j ε' I') (ne : I ≠ ⊤) (v : Val ε (b * ε' * a) r) (u : IsUnit r) : I = I' := by
-  obtain ⟨ξ, e, s, an⟩ := h.top
-  obtain ⟨ξ', -, s', an'⟩ := h'.top
-  obtain ⟨c, hc⟩ := s' (a j ξ)
-  obtain ⟨d, hd⟩ := s (b j ξ')
-  have : c * d - r ∈ I := (an _).1 (by simpa [e, hc, hd, sub_smul, sub_eq_zero, mul_smul] using LinearMap.congr_fun (congrFun v j) ξ)
-  obtain ⟨uc, ud⟩ := IsUnit.mul_iff.1 <| of_not_not fun n : c * d ∈ maximalIdeal B => (Submodule.sub_mem_iff_right _ n).1 (le_maximalIdeal ne this) u
-  ext t
-  refine ⟨fun h => (I'.mul_unit_mem_iff_mem uc).1 ((an' _).1 ?_), fun h => (I.mul_unit_mem_iff_mem ud).1 ((an _).1 ?_)⟩
-  · simpa [hc, mul_smul] using congr(ε' j (a j $((an t).2 h)))
-  · simpa [hd, mul_smul] using congr(ε j (b j $((an' t).2 h)))
 @[simp] theorem act_ι (l) : M.act (.ι B l) = M.Z l := FreeAlgebra.lift_ι_apply ..
 @[simp] theorem Ext.hom_Z (X : M.Ext M' g) (l) : X.hom (M.Z l) = M'.Z l := funext (X.choose_spec.1 l)
 theorem Ext.spec (X : M.Ext M' g) (i) : ∃ η : M.H i →ₛₗ[g] M'.H i, IsExt η ∧ ∀ a v, X.hom a i (η v) = η (a i v) :=
@@ -80,8 +43,6 @@ theorem ext_iff : M.Ext M' g ↔
   have k (i) {a : Module.End B (M.H i)} {b : Module.End R (M'.H i)} (c : ∀ v, b (η i v) = η i (a v)) : (e i).conj (a.baseChange R) = b :=
     LinearMap.ext ((h i).ind (fun r v => by rw [map_smul, map_smul, c]; simp [← he]) fun _ _ a b => by simp only [map_add, a, b])
   exact ⟨e, fun l i => k i (z i l), fun l i => k i (t i l)⟩
-variable (M) in
-theorem Ext.refl : M.Ext M (.id B) := ext_iff.2 fun i => ⟨.id, ⟨TensorProduct.lid B (M.H i), one_smul B⟩, fun _ _ => rfl, fun _ _ => rfl⟩
 theorem Ext.trans (X : M.Ext M' g) (X' : M'.Ext M'' g') : M.Ext M'' (g'.comp g) := ext_iff.2 fun i => by
   obtain ⟨η, h, z, t⟩ := ext_iff.1 X i
   obtain ⟨η', h', z', t'⟩ := ext_iff.1 X' i
@@ -124,29 +85,5 @@ end Mod
 
 variable {y : (ℕ → B) →+* R} {s : (ℕ → R) →+* R'} {K K' : Submodule B (FreeAlgebra B α)} {f f' : ℕ → FreeAlgebra B α} {F F' : FreeAlgebra R α}
   {M : Mod B α β} {M' : Mod R α β} {M'' : Mod R' α β}
-
-theorem Lim.const (b) : Lim y K (fun _ => b) (chg (cst y) b) := by simpa using Lim.term (y := y) (K := K) 1 b
-theorem Lim.mul (h : Lim y K f F) (h' : Lim y K f' F') (two : ∀ k ∈ K, ∀ a b, a * k * b ∈ K) : Lim y K (f * f') (F * F') := by
-  induction h with
-  | term c b => induction h' with
-    | term d b' =>
-      simp only [Pi.mul_def, smul_mul_smul_comm, ← map_mul]; exact .term _ _
-    | null h => rw [mul_zero]; exact .null fun m => by simpa using two _ (h m) (c m • b) 1
-    | add _ _ a b => simpa only [mul_add] using a.add b
-  | null h => rw [zero_mul]; exact .null fun m => by simpa using two _ (h m) 1 (f' m)
-  | add _ _ a b => simpa only [add_mul] using a.add b
-theorem Lim.map (h : Lim y K f F) {K' : Submodule B (FreeAlgebra B α')} (d : FreeAlgebra B α →ₗ[B] FreeAlgebra B α')
-    (d' : FreeAlgebra R α →ₗ[R] FreeAlgebra R α') (e : ∀ b, d' (chg (cst y) b) = chg (cst y) (d b)) (le : ∀ k ∈ K, d k ∈ K') :
-    Lim y K' (d ∘ f) (d' F) := by
-  induction h with
-  | term c b => simpa [Function.comp_def, e] using Lim.term (y := y) (K := K') c (d b)
-  | null h => rw [map_zero]; exact .null fun m => le _ (h m)
-  | add _ _ a b => simpa [Function.comp_def] using! a.add b
-theorem Lim.comp (h : Lim y K f F) (g' : R →+* R') : Lim (g'.comp y) K f (chg g' F) := by
-  induction h with
-  | term c b => rw [chg_smul, chg_chg]; exact .term c b
-  | null h => rw [map_zero]; exact .null h
-  | add _ _ a b => rw [map_add]; exact a.add b
-theorem Moved.comp [IsLocalRing B] (h : Moved y) (g' : R →+* R') : Moved (g'.comp y) := fun x Y k => (h x Y k).map g'
 
 end ArtinAllFields.GaloisLifts.WordAlgebraLifts

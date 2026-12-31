@@ -126,17 +126,6 @@ theorem deg_pow_mul_mono (x : ξ.Nef) (y : η.Nef) (l : ξ ≤ η) (e : ℕ) (m 
     rw [pow_succ, pow_succ', mul_assoc, mul_assoc]
     exact (ih (.mul (.of x) m)).trans (by rw [mul_left_comm]; exact deg_mul_mono l (((Moving.of y).pow e).mul m))
 
-theorem Moving.eq_zero (m : Moving c) (h : ∀ e : ℕ, deg 𝓕 (c * (NS.H 𝓕 : Cyc 𝓕) ^ e) = 0) : c = 0 := ext fun k => by
-  obtain ⟨k, rfl⟩ := mk_surjective k
-  rw [zero_mul, map_zero]
-  induction k using Cycles.pow_induction with
-  | pow ξ n e =>
-    refine le_antisymm ?_ (m.mul ((Varieties.Moving.of n).pow e).cyc).deg_nonneg
-    have := deg_pow_mul_mono (NS.nef_mk n) (NS.nef_H.smul (norm_nonneg _)) (NS.le_norm _) e m
-    rw [NS.coe_mk] at this
-    simpa [smul_pow, mul_comm _ c, h] using this
-  | _ => simp [mul_add, *]
-
 theorem deg_prod_eq_zero (ξ : α → NS 𝓕) (h : s.card ≠ d) : deg 𝓕 (∏ a ∈ s, (ξ a : Cyc 𝓕)) = 0 := by
   obtain ⟨x, rfl⟩ := NS.mk_surjective.comp_left ξ
   simp only [Function.comp, NS.coe_mk, ← map_prod, deg_mk]

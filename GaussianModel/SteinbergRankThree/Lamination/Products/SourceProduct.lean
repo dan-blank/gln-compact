@@ -114,16 +114,6 @@ theorem sub_ker_prod {F : List ι} (n : F.Nodup) (m : ∀ a ∈ F, MeasurableSet
     · by_cases h : b ∈ F
       exacts [by simp [Φ, h, Cuts.only_only .univ (m.2 b h)], by simpa [Φ, h] using (mem_sections.1 (T b).sec_mem).1]
 
-theorem sub_ker_factor (a) {Z A} (m : MeasurableSet Z) (o : IsOper A) :
-    (pi T d).sub (LinearMap.ker ((apart T d).factor a Z A)) = (pi T d).space ⊓ (T a).sub (LinearMap.ker ((L a).only Z * (L a).app A)) := by
-  simpa [m, o] using sub_ker_prod T d (F := [a]) (Z := update (fun _ => ∅) a Z) (A := update 0 a A)
-
-theorem sub_ker_pair {a b} (n : a ≠ b) {Z Z' A A'} (m : MeasurableSet Z) (m' : MeasurableSet Z') (o : IsOper A) (o' : IsOper A') :
-    (pi T d).sub (LinearMap.ker ((apart T d).factor a Z A * (apart T d).factor b Z' A')) =
-      (pi T d).space ⊓ ((T a).sub (LinearMap.ker ((L a).only Z * (L a).app A)) ⊔ (T b).sub (LinearMap.ker ((L b).only Z' * (L b).app A'))) := by
-  simpa [m, o, m', o', n, iSup_or, iSup_sup_eq] using
-    sub_ker_prod T d (F := [a, b]) (Z := update (update (fun _ => ∅) a Z) b Z') (A := update (update 0 a A) b A')
-
 end Label.Source
 
 end SteinbergRankThree.Lam

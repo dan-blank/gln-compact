@@ -115,16 +115,11 @@ def _root_.GaussianFoundations.Galois.SitedFieldEmbedding.ops (φ : SitedFieldEm
 
 variable {N : SubField (lin R)} {φ : SitedFieldEmbedding F (lin R)} {x : Op F} {y z : R}
 
-theorem mem_ops : y ∈ N.ops ↔ N (toOp R y).graph := .rfl
 theorem toOp_ops : toOp R (φ.ops x) = x.map φ.toHom := toOp_ofOp _
 theorem graph_ops : (toOp R (φ.ops x)).graph = φ x.graph := by simp [toOp_ops]
 theorem ops_eq_iff : φ.ops x = y ↔ φ x.graph = (toOp R y).graph := by rw [← graph_ops, Op.graph_inj, (toOp R).injective.eq_iff]
-theorem ops_injective : Injective φ.ops := fun _ _ h => by simpa [graph_ops] using ops_eq_iff.1 h
 @[simp] theorem rank_ops : ‖φ.ops x‖ = ‖x‖ := by rw [← (toOp R).rank_map, toOp_ops]; simp [← rk_range]
 @[simp] theorem ops_smul (g : Sym) : φ.ops (g • x) = g • φ.ops x := ops_eq_iff.2 (by simp [graph_ops])
 @[simp] theorem ops_comp (σ : R →ₒ R') : (σ.toLin.comp φ).ops x = σ (φ.ops x) := ops_eq_iff.2 (by rw [SitedFieldEmbedding.comp_apply, ← graph_ops, σ.toLin_graph])
-
-theorem mem_range_ops [Complete F] : y ∈ φ.range.ops ↔ ∃ x, φ.ops x = y :=
-  ⟨fun h => (exists_map φ h).imp fun _ e => (toOp R).injective (toOp_ops.trans e), fun ⟨_, e⟩ => ⟨_, trivial, ops_eq_iff.1 e⟩⟩
 
 end GaussianFoundations.Laurent

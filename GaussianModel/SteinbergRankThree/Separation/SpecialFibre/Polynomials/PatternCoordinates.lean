@@ -2,7 +2,7 @@ import GaussianModel.SteinbergRankThree.Separation.SpecialFibre.Polynomials.Defs
 import GaussianModel.SteinbergRankThree.Separation.SpecialFibre.Basic.RealFiniteParts
 import GaussianModel.SteinbergRankThree.Shimura.ReciprocityLaw
 import GaussianModel.SteinbergRankThree.Coordinates.SpecialPoints.Main
-import GaussianModel.SteinbergRankThree.Coordinates.Values.Basic
+import GaussianModel.SteinbergRankThree.Coordinates.Values.Continuity
 import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.SturmLargeNumbers
 
 noncomputable section
@@ -67,18 +67,6 @@ theorem continuous_value {ε : ℝ} (e : 0 < ε) : ∀ᶠ v in 𝓝 0, ∀ y s u
   rw [← j.dist_eq, map_value, map_value]
   simpa [Pattern.coord, Pattern.translate, Pattern.pull_scale, Pattern.scale_scale, Pattern.pull_pull] using k g.1⁻¹ u _ s x.pt 0
 
-theorem act_value {ε : ℝ} (e : 0 < ε) (v) : ∀ᶠ h : Addrˣ in 𝓝 1, ∀ z y y', W.Moves (z, h⁻¹) y y' →
-    ∀ u, dist (ρ z (𝒮.value y 0 (u * h + v))) (𝒮.value y' (Z.pos z) (u + v)) ≤ ε := by
-  have m := SteinbergRankThree.continuous_modulus
-  have c : Continuous fun h : Addrˣ => (h, (0 : Addr), -Real.log (modulus h), (0 : ℝ)) := by fun_prop (disch := exact fun _ => (modulus_pos _).ne')
-  refine ((c.tendsto' 1 _ (by simp)).eventually (((𝒮.pattern.map j).pull 1 v).eventually_dist_value e)).mono fun h k z y y' mov u => ?_
-  obtain ⟨g, x, rfl⟩ := y'.exists_eq
-  rw [← j.dist_eq, map_value, value, (𝒮.isRational _).act_val mov]
-  refine le_of_eq_of_le ?_ (k g.1⁻¹ u (-Real.log (modulus g.1⁻¹) + Z.pos z) (Z.pos z) x.pt 0)
-  simp only [Scaled.IsRational.map_val, Scaled.cm_point, Scaled.move, Pattern.scaled, Pattern.coord, Pattern.translate, Pattern.map_pull, Pattern.pull_scale,
-    Pattern.scale_scale, Pattern.pull_pull, log_modulus_mul, inv_inv, Units.val_one, mul_one, zero_add, add_zero]
-  congr 3; ring
-
 def sites : Set Site := 𝒮.pattern.exists_on.choose
 
 omit [Complete M] [IsRich M] [IsRich K] in
@@ -100,9 +88,6 @@ theorem on_events (n) : (𝒮.events n).In (On (𝒮.away '' 𝒮.sites)) := fun
 
 @[simp] theorem rk_events (n i) : rk (𝒮.events n i) = (n + 1 : ℝ)⁻¹ := by simp [events, Pattern.rk_slot]
 
-theorem act_events (n z) : (𝒮.events n).image (ρ z).toEmb = 𝒮.events n :=
-  Maass.Partition.ext fun _ => ((ρ z).map_perm ..).trans congr(perm 𝒮.away (($(𝒮.fixed z)).label _))
-
 theorem off_events (n) {X : M.Sub Unit} (o : On 𝒮.sites X) : (𝒮.events n).Off X := (𝒮.on_events n).off_of_disjoint 𝒮.disjoint o
 
 @[simps] abbrev coords : Coords M where
@@ -122,12 +107,6 @@ theorem off_events (n) {X : M.Sub Unit} (o : On 𝒮.sites X) : (𝒮.events n).
   affine a d v := ⟨⟨a.1, fun i => ((a.2 i).1 * d, addr (a.2 i).1 * v + (a.2 i).2)⟩, by simp [mul_add, mul_assoc, add_assoc]⟩
   ruler := ⟨𝒮.n, fun i => (𝒮.dilate i, 0)⟩
   ruler_add v m y s u := by simp only [add_zero, mul_add, 𝒮.value_add (𝒮.level _ v m)]
-
-theorem hasLaw : 𝒮.coords.HasLaw W ρ := fun a ε e => by
-  filter_upwards [eventually_all.2 fun i => 𝒮.act_value e (a.2 i).2] with h k z y y' m u
-  rw [Partition.map_mix, act_events]
-  exact Partition.dist_mix_le _ (fun _ => 𝒮.off_events _ ((ρ z).on (𝒮.on_value ..))) (fun _ => 𝒮.off_events _ (𝒮.on_value ..)) fun i => by
-    rw [← mul_assoc]; exact k i z y y' m _
 
 end Seed
 end Separation

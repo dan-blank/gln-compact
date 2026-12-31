@@ -8,11 +8,6 @@ open scoped ENNReal
 
 variable {E E' R : Type} [VField E] [VField E'] [NRing R] {a b e f : E} {a' : E'} {s s' r ε : ℝ} {n : ℕ} {ι : Type*}
 
-theorem IsPow.rank_eq (p : IsPow a n b) : ‖b‖ = ‖a‖ ^ n := by
-  induction p with
-  | zero => simp
-  | succ g _ h i => simp [h.rank_mul, i, pow_succ]
-
 theorem IsPow.rks_zero_eq (p : IsPow a n b) (h : 0 ≤ v a) : rks 0 b = rks 0 a ^ n := by
   induction p with
   | zero => simp [rks_one]

@@ -122,14 +122,6 @@ theorem total (b0 : b ≠ 0) : w 1 0 = B.corank 𝔹.y := h.mem (S := {v | v 1 0
   mul_left_cancel₀ j0.ne' <| (e 1 0).symm.trans <| le_antisymm (by simpa using show 𝔹.weight W 1 0 ≤ j * 𝔹.weight B 1 0 from t.top_le ..) <|
     le_of_mul_le_mul_left (a := (b : ℝ)) (by rw [weight_zero, pow_one]; linarith [h.len_eq ▸ t.len_eq, d.len_le]) (by positivity)
 
-theorem isGeneric (b0 : b ≠ 0) : 𝔹.IsGeneric b w := by
-  refine ⟨h.mem isClosed_closure fun _ W j v d t j0 e => ?_, h.generic, ?_⟩
-  · obtain ⟨U, X, x, z⟩ := W.exists_rescale (inv_pos.2 j0)
-    exact subset_closure ⟨U, X, d.of_zero z, funext₂ fun c a => (x ..).trans ((inv_mul_eq_iff_eq_mul₀ j0.ne').2 (e c a))⟩
-  · rw [h.total b0, ← h.len_eq]
-    exact h.mem (S := {v | v b 0 = _}) (isClosed_eq (by fun_prop) continuous_const) fun _ W j v d t j0 e =>
-      mul_left_cancel₀ j0.ne' (by rw [← e, d.weight_eq, W.corank_zero, t.len_eq])
-
 theorem le_gauge (m : IsGauge 𝔹.Z C μ) (f : 𝔹.Fits η μ b L g A) : L (w b) ≤ μ B + η * B.len := by
   simpa [h.generic g f.mem] using h.mem (S := {v | L (v b) ≤ μ B + η * B.len + A * v b g}) (isClosed_le (by fun_prop) (by fun_prop))
     fun _ W j v d t j0 e => le_of_mul_le_mul_left (by

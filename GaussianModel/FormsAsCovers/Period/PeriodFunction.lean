@@ -118,10 +118,6 @@ theorem inertia (d : HasDensity A 𝒯 r t f) (n : 𝔭 ∉ S) (p : B.IsPeriod �
   simpa [neg_add_eq_zero] using h.relation_density (I := {1, 0}) (c := ((-1) ^ ·)) d n p
     (fun s _ _ _ e => ⟨fun j J ψ => (-1) ^ j * t s J ψ, fun j _ => by simpa [IsLipschitz, ← mul_sub] using h.near 𝔭 s, by simp [z, e.le]⟩) σ
 
-theorem recurrence (d : HasDensity A 𝒯 r t f) (n : 𝔭 ∉ S) (p : B.IsPeriod 𝔭 θ) (z : Z.pos θ = Real.log (pnorm 𝔭)) (k : B.SatisfiesHeckeRecurrence A 𝒯 r t 𝔭 H) (σ) :
-    (H.sum fun j c => c * f (θ ^ j * σ)) = 0 :=
-  let ⟨_, l, k⟩ := k; (sum_eq_zero_iff l).2 fun L => h.relation_density d n p (z ▸ k L) σ
-
 theorem exists_density (R : Recurrence F) {Fr : DegOne F → Z} (c : IsChebotarev Fr) (lie : Z.Lie)
     (p : ∀ᶠ v : DegOne F in cofinite, ∀ θ, IsConj (Fr v) θ → B.IsPeriod v.1 θ) (k : ∀ᶠ v : DegOne F in cofinite, B.SatisfiesHeckeRecurrence A 𝒯 r t v.1 (R.h v)) :
     ∃ f, HasDensity A 𝒯 r t f ∧ R.Holds Fr f := by

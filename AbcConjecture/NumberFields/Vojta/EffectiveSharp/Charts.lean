@@ -27,15 +27,6 @@ structure Chart : Type 1 extends Fibration where
 
 attribute [instance] Chart.fintypeγ Chart.fintypeι
 
-namespace Chart
-variable (X : Chart)
-
-def y : Fin X.m ⊕ Fin X.s → X.K := Sum.elim (X.c ∘ X.j) X.T
-
-def Size (g : ℕ) : Prop := Sized g X.toFibration X.y X.c X.w
-
-end Chart
-
 variable (G G' : ℕ → ℕ)
 
 end AbcNumberFields.V.EffSharp

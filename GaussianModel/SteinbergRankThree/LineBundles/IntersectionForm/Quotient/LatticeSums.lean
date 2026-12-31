@@ -100,10 +100,4 @@ theorem IsLogEdge.zerosIn (h : IsLogEdge ψ) (x : a.TameCanon p) (y : b.TameCano
     split_ifs with v
     exacts [pow_le_pow_right_of_le_one' (by simp) (u _ ⟨_, rfl⟩), by simp [notMem_support.1 v]]
 
-theorem ZerosIn.lat_le_sup (h : ∀ k, ZerosIn p (B k) (X k)) (v : IsVertical Δ δ) (o : 0 ≤ δ) (e : ∀ x, (∀ k, x ∈ X k) → δ x.1 x.2 = 0) (L : Label K P Δ H) :
-    ∃ ν ∈ powers H p, ∀ j ρ, IsGood p j ρ → L.lat (j * ν.cocycle 1) (ρ * ν.weight 1) ≤
-      L.lat (j * ν.cocycle 1) (ρ * ν.weight 1 * (-vert Δ δ).weight 1) ⊔ ⨆ k, L.lat (j * ν.cocycle 1) (ρ * ν.weight 1 * B k) := by
-  simpa only [iSup_option, Option.elim] using! lat_le (p := p) (B := fun k : Option κ => k.elim _ B) (X := fun k => k.elim _ X) (Option.rec (v.zerosIn o) h)
-    (fun x => not_forall.1 fun k => k none (e x (k <| some ·))) L
-
 end SteinbergRankThree.Bundles

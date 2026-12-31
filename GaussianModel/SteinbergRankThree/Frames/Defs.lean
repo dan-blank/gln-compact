@@ -28,11 +28,6 @@ def HasWronskians (κ : ℝ) : Prop := ∃ C > 0, ∀ h > 0, ∀ᶠ m : ℕ in a
 
 variable [v.Pointed]
 
-def JetsAdd (ψ : Profile G) (c : ℝ) : Prop :=
-  ∀ {N A B : Ω.Sub Unit} {d}, A ≤ N → v.IsJets ψ A B → v.DegLe (sys N A) d → v.DegLe (sys N B) (d + c)
-
-def HasJetDegrees (κ : ℝ) : Prop := ∀ t > 0, ∀ h > 0, ∀ᶠ ψ in plateau G t, v.JetsAdd ψ ((κ + h) * t)
-
 end
 
 namespace Symmetries
@@ -59,10 +54,6 @@ structure DegLe (t : Finset Φ) (X : Sys Ω) (d : ℝ) : Prop where
   le {φ} : φ ∈ t → v.DegLe (R.conj φ X) ((R.scaling φ).scale * d)
 
 def Reaches (t : Finset Φ) (ρ : ℝ) : Prop := ∀ w > 0, ∀ ε > 0, ∃ᶠ α in thin G, ∃ X, R.Has t ε w α X ∧ R.DegLe t X (ρ * w)
-
-def Coarsens : Prop := ∀ (t : Finset Φ), ∀ ε > 0, ∃ δ > 0, ∀ w > 0, ∀ h > 0, ∀ {ψ : Profile G}, ψ ≠ 0 →
-  (∀ φ ∈ t, S.nhd ∈ 𝓝ˢ (tsupport ((R.scaling φ).app ψ))) → S.bound * ψ.peak ≤ w → ∀ᶠ α in thin G, ∀ {X d c}, R.Has t δ w α X → R.DegLe t X d →
-    (∀ φ ∈ t, v.JetsAdd ((R.scaling φ).app ψ) ((R.scaling φ).scale * c)) → ∃ Y, R.Has t ε w ψ Y ∧ R.DegLe t Y (d + h + c)
 
 end Symmetries
 end SteinbergRankThree.Surface.Var

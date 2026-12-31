@@ -96,8 +96,6 @@ structure Smooth : Prop where
   homogeneous : X.ideal ≤ .span {f ∈ X.ideal | ∃ g, f ∈ X.forms g}
   smooth (P : Ideal X.ring) [P.IsPrime] : X.IsPoint P → Algebra.IsSmoothAt k P
 
-def IsPureDimensional (d : ℕ) : Prop := ∀ P ∈ minimalPrimes X.ring, X.IsPoint P → ringKrullDim (X.ring ⧸ P) = (d + Fintype.card X.ι : ℕ)
-
 variable {X Y} in
 def subst (f : X.ι → Y.ι) : X.MultigradedPolynomial →ₐ[k] Y.MultigradedPolynomial := rename (Prod.map f id)
 
@@ -203,9 +201,6 @@ def push (f : X.ι → Y.ι) (y : A Y R) : A X R := Classical.epsilon fun x => �
 def comp (x : A (X ⊠ Y) R) (y : A (Y ⊠ Z) R) : A (X ⊠ Z) R :=
   push (Y := X ⊠ Y ⊠ Z) (Sum.map id .inr) (mul (pull (Sum.map id .inl) x) (pull Sum.inr y))
 
-def ω : A X R →L[ℝ] A X R :=
-  -∑ᶠ j : ℕ, (j + 1 : ℝ)⁻¹ • (1 - mul (Pres.line (∑ i, .single i 1) ![]).cls) ^ (j + 1)
-
 variable (k R) in
 structure Motive where
   X : Variety k
@@ -232,11 +227,5 @@ def Rules : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algeb
     ∀ (L : Type) [RealField L] [Algebra k L] (φ : R →ₐ[k] L) (M : Pres X R), IsExtension φ → M.IsBundle →
       (M.map φ f).IsBundle ∧ change φ f M.cls = (M.map φ f).cls) ∧
   ∀ x : A X R, (∀ y, dot x y = 0) → x = 0
-
-def Examples : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algebra k R], Hard R →
-  (∀ X Y : Variety k, X.Smooth → Y.Smooth → (X ⊠ Y).Smooth) ∧
-  (∀ n, let P : Variety k := .of (n := n + 1) ⊥; P.Smooth ∧ P.IsPureDimensional n ∧ Module.finrank ℝ (A P R) = n + 1 ∧
-    ∃ x : A P R, (ω ^ (n + 1)) x = 0 ∧ dot x ((ω ^ n) x) = 1) ∧
-  ∀ (W : WeierstrassCurve k) [W.IsElliptic], (curve W).Smooth ∧ (Closed k R → Module.finrank ℝ (A (curve W ⊠ curve W) R) = 8)
 
 end GaussianCohomology.Statement

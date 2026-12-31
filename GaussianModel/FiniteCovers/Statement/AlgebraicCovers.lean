@@ -62,15 +62,6 @@ def Generation : Prop := Always fun Z _ ι =>
 def Weil : Prop := Always fun _ N ι => ∀ (F : Type) [Field F] [NumberField F] (Λ : Labels N F) (d a : ℕ) ρ α,
   HasWeight (d := d) ι ρ a → HasEigenvalues Λ ρ α → IsWeil α a
 
-def GoodPrimes : Prop := ∀ (L : Lin) [World L] [Integers.Large L] (Θ : Integers.Theta L) (Z : Flow) (M : Cover Θ Z) (ι) (H : Subgroup Z) (d a : ℕ)
-  (ρ : H →ₜ* Matrix.unitaryGroup (Fin d) ℂ), Equipped L → Z.Lie → IsInfinite M ι → IsOpen (H : Set Z) → HasWeight ι ρ a →
-    ∃ E : Subfield ℂ, NumberField E ∧ ∀ p θ (n : ℕ) (x : H), IsGood M p → IsFrobenius M p θ → 0 < n → x.1 = θ ^ n →
-      letI P := (((√p ^ (a * n) : ℝ) : ℂ) • (ρ x).1).charpoly
-      (∀ i, P.coeff i ∈ E) ∧ ∀ z ∈ P.roots, IsIntegral ℤ z ∧ ∀ z' ∈ (minpoly ℚ z).aroots ℂ, ‖z'‖ = √p ^ (a * n)
-
-def Components : Prop := Always fun Z N _ => ∃ γ : Z →ₜ* GalQ, Function.Surjective γ ∧ (∀ z, γ z = 1 ↔ z ∈ connectedComponent 1) ∧
-  ∀ U ∈ 𝓝 1, ∀ᶠ p : Nat.Primes in cofinite, ∀ z, IsFrobenius N p z → ∃ σ, Motives.IsFrobenius p σ ∧ σ⁻¹ * γ z ∈ U
-
 def Artin : Prop := Always fun _ N _ => ∀ (F : Type) [Field F] [NumberField F] (Λ : Labels N F) (d : ℕ) ρ α,
   HasEigenvalues (d := d) Λ ρ α → (Set.range ρ).Finite → IsArtin α d
 

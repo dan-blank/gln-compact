@@ -95,7 +95,4 @@ def SectionConjecture : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (X : Over (Spec (.of K))) [SmoothOfRelativeDimension 1 X.hom] [IsProper X.hom]
     [GeometricallyConnected X.hom], 2 ≤ genus X → Conclusion X
 
-example {X : Over (Spec (.of K))} (ξ : GeomPoint X) (γ δ : EtaleFundamentalGroup ξ) (Y : Cover X) (y : (fibre ξ).obj Y) :
-    (γ * δ).hom.app Y y = γ.hom.app Y (δ.hom.app Y y) := rfl
-
 end SectionsAndComplements

@@ -19,14 +19,6 @@ def IsAdmissibleFunction (c : X.F → W) : Prop := Module.Finite ℂ_[p] W ∧ �
 def Tr (c c' : X.F → W) : Prop := ∀ l : Dual ℂ_[p] W, ∀ y ∈ O, l (c' y) = FunctionalOperator ζ (l ∘ c) y
 variable (ρ : X.F → End ℂ_[p] W)
 end
-def ForallProfiniteGroup (T : ∀ (p : ℕ) [Fact p.Prime] (Γ : Type) [Group Γ] [TopologicalSpace Γ], Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] (Γ : Type) [Group Γ] [TopologicalSpace Γ] [Pf Γ], T p Γ
-def K1 : Prop := ForallProfiniteGroup fun p _ Γ _ _ => (1 ∈ MatrixCoefficientGerms p Γ ∧ ∀ f ∈ MatrixCoefficientGerms p Γ, (f ·⁻¹) ∈ MatrixCoefficientGerms p Γ ∧ (∀ h, h =ᶠ[𝓝 1] f → h ∈ MatrixCoefficientGerms p Γ) ∧ ∀ h ∈ MatrixCoefficientGerms p Γ, f * h ∈ MatrixCoefficientGerms p Γ) ∧
-  (∀ J : Subgroup Γ, J.Normal → ∀ f ∈ MatrixCoefficientGerms p Γ, IsLocallyInvariantUnder J f → f ∈ Submodule.span ℂ_[p] {h | ∃ (m : ℕ) (ρ : Γ →* Matrix (Fin m) (Fin m) ℚ_[p]) (i k : _), Continuous ρ ∧ (∀ᶠ x in 𝓝 1, x ∈ J → ρ x = 1) ∧ h =ᶠ[𝓝 1] fun e => algebraMap _ _ (ρ e i k)}) ∧
-  (∀ (m : ℕ) (ρ : Γ → Matrix (Fin m) (Fin m) ℚ_[p]), IsOpenSubgroupRepresentation ρ → ∃ (k : ℕ) (r : Γ →* Matrix (Fin k) (Fin k) ℚ_[p]) (A : Matrix (Fin k) (Fin m) ℚ_[p]) (B : Matrix (Fin m) (Fin k) ℚ_[p]), Continuous r ∧ B * A = 1 ∧ ∀ᶠ e in 𝓝 1, A * ρ e = r e * A ∧ ρ e * B = B * r e) ∧
-  ∀ (B : Type) [Group B] [TopologicalSpace B] [Pf B] (q : Γ →* B), Continuous q → (∀ f ∈ MatrixCoefficientGerms p B, f ∘ q ∈ MatrixCoefficientGerms p Γ) ∧ (∀ ζ, IsSemisimplePoint (p := p) ζ → IsSemisimplePoint (ζ ∘ₗ LinearMap.funLeft _ _ q)) ∧
-    (Function.Surjective q → ∀ f ∈ MatrixCoefficientGerms p Γ, IsLocallyInvariantUnder q.ker f → ∃ h ∈ MatrixCoefficientGerms p B, f =ᶠ[𝓝 1] h ∘ q)
-def K2 : Prop := ForallProfiniteGroup fun p _ Γ _ _ => ∀ ζ (ι : Type) [Fintype ι] [DecidableEq ι] (ρ : Γ → Matrix ι ι ℚ_[p]), IsSemisimplePoint ζ → IsOpenSubgroupRepresentation ρ → (∀ i k, (fun e => algebraMap _ _ (ρ e i k)) ∈ MatrixCoefficientGerms p Γ) ∧
-  mz ζ ρ * mz ζ (ρ ·⁻¹) = 1 ∧ End.IsSemisimple (toLin' (mz ζ ρ))
 def ForallOpenSubgroupOddPrime (T : ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (X : HyperbolicMarkedExtension p g n), OpenSubgroup X.F → Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] g n X O, p ≠ 2 → T p g n X O
 def ForallFunctionalAndModule (T : ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (X : HyperbolicMarkedExtension p g n), ((X.E → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]) → OpenSubgroup X.F → ∀ (W : Type) [AddCommGroup W] [Module ℂ_[p] W], Prop) : Prop :=
   ForallOpenSubgroupOddPrime fun p _ g n X O => ∀ ζ (W : Type) [AddCommGroup W] [Module ℂ_[p] W], IsSemisimplePoint ζ → T p g n X ζ O W

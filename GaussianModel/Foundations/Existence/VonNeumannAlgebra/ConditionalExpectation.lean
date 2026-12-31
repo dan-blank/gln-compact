@@ -72,11 +72,6 @@ theorem exists_bounded_mem {v : L2 N} (p : 0 ≤ c) (m : v ∈ closure (toL2 '' 
 
 end
 
-theorem exists_bounded {v : L2 N} (p : 0 ≤ c) (h : ∀ x, ‖rmul x v‖ ≤ c * ‖x‖₂) : ∃ a, ‖a‖ ≤ c ∧ toL2 a = v := by
-  refine (exists_bounded_mem (B := ⊤) p (by simpa using denseRange_toL2 v) fun x _ y _ => ?_).imp fun _ => And.right
-  rw [← rmul_toL2, ← star_star y, ← inner_rmul]
-  grw [norm_inner_le_norm, h, norm_toL2]; simp [mul_left_comm]
-
 variable (B) [IsVonNeumannSubalgebra B]
 
 theorem exists_expect (x : N) : ∃ a ∈ B, ‖a‖ ≤ ‖x‖ ∧ ∀ z ∈ B, τ (z * a) = τ (z * x) := by

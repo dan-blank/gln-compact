@@ -32,10 +32,6 @@ section ana
 variable {H : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H]
 def Bd (Γ : Subgroup H) (φ : H → ℂ) : Prop := ∀ Q : Set H, IsCompact Q → ∃ M : ℝ, ∀ x ∈ Q, ∀ y ∈ Q,
   Summable (fun δ : Γ => ‖φ (x * δ * y)‖) ∧ ∑' δ : Γ, ‖φ (x * δ * y)‖ ≤ M
-def Fac (Γ : Subgroup H) (μ : Measure H) (φ : H → ℂ) : Prop := Continuous φ ∧ Bd Γ φ ∧
-  ∃ (r : ℕ) (a κ : Fin r → H → ℂ), (∀ j, Continuous (a j) ∧ Bd Γ (a j) ∧ Measurable (κ j) ∧
-    (∃ M : ℝ, ∀ x, ‖κ j x‖ ≤ M) ∧ ∃ Q, IsCompact Q ∧ ∀ x ∉ Q, κ j x = 0) ∧
-    ∀ g, φ g = ∑ j, ∫ y, κ j y * a j (g * y) ∂μ
 end ana
 
 structure Bump (n : ℕ) where
@@ -108,10 +104,6 @@ structure Dom where
 def IsCl (X : Finset (FiniteAdelicUnitaryGroup₄ B C)) : Prop :=
   ∀ g, ∃! a, a ∈ X ∧ ∃ γ : unitary B, ∃ u ∈ UL Z L, g = jG B C γ * a * u
 variable {κ κ' : Type} [Fintype κ] [DecidableEq κ] [Fintype κ'] [DecidableEq κ']
-def IsAdmissibleType (τ : FiniteAdelicUnitaryGroup₄ B C →* Matrix κ' κ' ℂ) : Prop :=
-  (∀ g, (∀ w ∈ S, prG C w g = 1) → τ g = 1) ∧ ∀ u ∈ UL Z L, τ u = 1
-def IsAdmissibleHeckeSequence (h : Half E) (w : ℕ → Pl E) (s : Seq (FiniteAdelicUnitaryGroup₄ B C)) : Prop :=
-  ∀ i, w i ∈ h.W ∧ w i ∉ S ∧ L.M (w i) = 1 ∧ s.g i ∈ LocalUnitarySubgroup₂ B C (w i)
 def up (C : AdConj E) (w : Pl E) (g : FiniteAdelicUnitaryGroup₄ B C) : FiniteAdelicUnits E B := Classical.epsilon fun y =>
   prF w y = prG C w g ∧ ∀ u, u ≠ w → prF u y = 1
 end

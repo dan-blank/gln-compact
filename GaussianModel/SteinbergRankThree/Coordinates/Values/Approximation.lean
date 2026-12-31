@@ -75,10 +75,6 @@ def slots (n : ℕ) [NeZero n] : Maass.Partition K (Fin n) :=
 
 theorem map_mix (j : SitedFieldEmbedding K K') : j ((p.slots n).mix I) = ((p.map j).slots n).mix fun k => j (I k) := (p.slots n).map_mix j.toEmb I
 
-theorem dist_mix_le_sum (I I' : Fin n → K.Sub Unit) : dist ((p.slots n).mix I) ((p.slots n).mix I') ≤ ∑ k, dist (I k) (I' k) := by
-  simp only [Maass.Partition.mix, Finset.sup_univ_eq_iSup]
-  exact dist_iSup_iSup_le (fun k => (dist_inf_inf ..).trans (by simp)) (hasSum_fintype _)
-
 variable [IsRich K]
 
 theorem dist_mix_of_steps (hz : LinearIndependent ℚ_[ℓ] z) (o : ∀ k, p.label.Off (I k))

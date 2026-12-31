@@ -67,24 +67,4 @@ theorem IsUniform.small (u : IsUniform X) : ∃ e, ∀ n : ℕ, 0 < n → Grows 
   ext G
   simp [eq, Function.comp_def, map_rat_smul, Rat.smul_def, Finset.mul₀_sup' (inv_nonneg.2 (n.cast_nonneg (α := ℝ)))]
 
-theorem IsUniform.exists_grows_add_zonotope (u : IsUniform X) (r : ℕ) : ∃ e, ∀ n : ℕ, 0 < n → ∀ φ : Fin r → E, Grows X.toPads ((n : ℝ)⁻¹ • X.H + ∑ j, seg (φ j)) e := by
-  induction r with
-  | zero => simpa using u.small
-  | succ r ih =>
-    obtain ⟨e, ih⟩ := ih
-    refine (exists_step d e).imp fun _ step n p φ => ?_
-    rw [Fin.sum_univ_castSucc, ← add_assoc]
-    exact step _ ((X.isPolytope_narrow n).add (by fun_prop)) ⟨(n : ℝ)⁻¹, by positivity, by simpa using Finset.sum_nonneg fun _ _ => Toric.seg_nonneg _⟩ (ih n p _)
-
-theorem IsUniform.grows (u : IsUniform X) (r : ℕ) : ∃ e, ∀ h, Edges r h → Ring.Absorbs X h → Grows X.toPads h e := by
-  obtain ⟨e, grows⟩ := u.exists_grows_add_zonotope r
-  refine ⟨_, fun h ⟨φ, a, z, b⟩ ⟨t, pos, low⟩ => (exists_nat_one_div_lt pos).elim fun n small => (grows (n + 1) n.succ_pos φ).compare X.axioms (c := r + 1) r.succ_pos ?_
-    fun δ p => ⟨1, X.𝒜_mono (a := 0) ?_ (by simpa using X.const_mem 1), isUnit_one⟩⟩
-  · have : 0 ≤ ((n + 1 : ℕ) : ℝ)⁻¹ • X.H := smul_nonneg (by positivity) X.H_nonneg
-    exact (le_add_of_nonneg_of_le this b).trans (le_self_nsmul (add_nonneg this (z.trans b)) r.succ_ne_zero)
-  · have : ((n + 1 : ℕ) : ℝ)⁻¹ • X.H + ∑ j, seg (φ j) ≤ ((r + 1 : ℕ) : ℝ) • h := by
-      rw [Nat.cast_smul_eq_nsmul, succ_nsmul']
-      exact add_le_add ((smul_le_smul_of_nonneg_right (by simpa using small.le) X.H_nonneg).trans low) (by simpa using Finset.sum_le_card_nsmul .univ _ _ fun j _ => a j)
-    grw [this, smul_smul, div_mul_cancel₀ _ (by positivity), sub_self]
-
 end FormsAsCovers.Rate

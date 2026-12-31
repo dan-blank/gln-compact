@@ -40,8 +40,6 @@ theorem commute (a b) : Commute (t.θ a) (t.θ b) := by
 
 def prod (S : Finset Site) : Op L := S.noncommProd t.θ fun a _ b _ _ => t.commute a b
 
-theorem prod_insert (n : s ∉ S) : t.prod (insert s S) = t.θ s * t.prod S := Finset.noncommProd_insert_of_notMem _ _ _ _ n
-
 theorem prod_insert' (n : s ∉ S) : t.prod (insert s S) = t.prod S * t.θ s := Finset.noncommProd_insert_of_notMem' _ _ _ _ n
 
 theorem isUnit (S) : IsUnit (t.prod S) := Finset.noncommProd_induction _ _ _ IsUnit (fun _ _ => .mul) isUnit_one fun s _ => t.unit s

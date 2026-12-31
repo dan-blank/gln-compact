@@ -32,11 +32,4 @@ structure Laminates (F : Fld p) extends C.Operands 𝒞 where
   symbols {K : Type} [Field K] (ι : k →+* K) (D : LenCat K) : D.Over F → Nonempty (toOperands.Symbols c ι D F)
   label {K : Type} [Field K] (ι : k →+* K) (D : LenCat K) : D.Over F → ∃ L : C.Label 𝒞 c' ι D F, L.deg = frameDeg
 
-class IsWeakLamination : Prop where
-  projective : X.Projective
-  integral : X.Integral
-  weakLef : X.WeakLefschetz₃ C.I
-  entropy : 𝒞.FiniteEntropy Γ
-  out (p : ℕ) [Fact p.Prime] [CharP k p] : ∃ F : Fld p, IsHard F.L ∧ Nonempty (C.Laminates 𝒞 F)
-
 end RamanujanBound.Variety.Covering

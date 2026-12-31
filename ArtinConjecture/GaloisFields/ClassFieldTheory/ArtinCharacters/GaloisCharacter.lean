@@ -10,8 +10,6 @@ namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
 set_option linter.unusedSectionVars false
 variable {F : DworkFamily.St.Fld} [NumberField F] {ρ : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ}
 
-example : CharactersWithLocalConditions.Gal F = DworkFamily.St.Gal F := rfl
-
 def chi (ρ : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ) (hρ : ArtinGalois.Aut.ArtinRep F ρ) : ↥(CharactersWithLocalConditions.Gal F) →* ℂˣ where
   toFun g := Matrix.GeneralLinearGroup.det (ρ g.1)
   map_one' := by

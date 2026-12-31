@@ -66,18 +66,6 @@ theorem above {h p : Deg H} {N : ℝ} {u v} (am : IsAmple (X.self.all.rich H) h)
   have : IsConvex (p - h).1 := (k.add (c.const_mul (zero_le_one.trans one))).congr fun _ => by simp
   ⟨add_sub_cancel h p ▸ am.add this, (e.add (this.const_mul (zero_le_one.trans R1))).congr fun _ => by dsimp; ring, (k.add am.nef).congr fun _ => by dsimp; ring⟩
 
-theorem HasEnds.eventually (k : HasEnds d m Z U ζ z V σ) (R1 : 1 ≤ R) (pos : 0 < Δ) : ∀ᶠ j in atTop, ∀ᶠ H in polars Q, ∀ {X : Summit.Model Q d} {I : Type} {l : Filter I} {p : I → Deg H} {N 𝒵 𝒵'},
-    Tendsto N l atTop → (∀ᶠ i in l, Has H (𝒵 i) (strict z V j ∘ σ)) → IsEnd H (σ · |>.2) 𝒵 𝒵' →
-    (∀ i, IsAmple (X.self.all.rich H) (p i) ∧ IsConvex (R • (p i).1 - U ∘ σ) ∧ IsConvex ((p i).1 - N i • Z ∘ σ)) →
-    ∃ a ≤ Δ, AreLinear X l p N 𝒵' ((ζ.pull (σ · |>.1)).poly (point (V ∘ Prod.fst) Prod.snd ∘ σ)) a := by
-  obtain ⟨B, walled⟩ := k.walled
-  have := (Real.tendsto_exp_atBot.comp ((tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop).atBot_div_const four_pos)).const_mul (B * R ^ (m + 1))
-  filter_upwards [eventually_ge_atTop 1, this.eventually_le_const ((mul_zero _).trans_lt pos)] with j j1 small
-  filter_upwards [eventually_wall walled k.pulls k.convex.1 k.convex.2 k.dom k.div.1 k.div.2 j1 R1, eventually_pole (d := d) k.valid k.div.1 k.unit] with H wall pole X I l p N 𝒵 𝒵' top has e fits
-  obtain ⟨sub, e | e⟩ := e
-  · exact ⟨_, small, wall X top (has.mono fun i h => ⟨(fits i).1, (fits i).2.1, (fits i).2.2, e i, h.imp fun _ => .imp_left (sub i ·)⟩)⟩
-  · exact ⟨_, pos.le, pole X ((top.eventually_gt_atTop 0).mono fun i z => ⟨z, (fits i).1, e i⟩)⟩
-
 theorem polars_le : polars Q ≤ Summit.Exact.polarisations Q :=
   le_countableGenerate_iff_of_countableInterFilter.2 (Set.forall_mem_image.2 fun _ c => Fibres.polars_mem (Tests.Space.mem_div (Y := convex Q) c))
 

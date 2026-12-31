@@ -1,6 +1,5 @@
 import AnabelianGeometry.TameKummerData.TwoUnits
 import AnabelianGeometry.TameKummerData.FieldWithUnitGroup
-import AnabelianGeometry.TameKummerData.MetabelianMagnusModel
 import AnabelianGeometry.TameKummerData.FreeProPTower
 
 namespace TameKummerData

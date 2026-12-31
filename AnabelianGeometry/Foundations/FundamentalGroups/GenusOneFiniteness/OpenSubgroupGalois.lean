@@ -1,5 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusOneFiniteness.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.LevelsAndTraceFunctions
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.NumberFieldInstance
+import AnabelianGeometry.Foundations.Curves.FixedFieldModel.LevelData
+import AnabelianGeometry.Foundations.Curves.PicardTorsion.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.TorsionMarkings
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
 import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
@@ -9,7 +12,6 @@ import AnabelianGeometry.Foundations.Valuations.ResidueFields.Cardinality
 import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.FiniteZeros
 import AnabelianGeometry.Foundations.Curves.UltraproductPlaces.Membership
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.GaloisAction
-import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Towers
 import AnabelianGeometry.Foundations.FieldTheory.FixedSeparatingElement.IntegralResidues
 import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.ResidueAlgebraic
 import AnabelianGeometry.Foundations.FundamentalGroups.LiftingAutomorphisms.Lemmas

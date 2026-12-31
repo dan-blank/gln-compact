@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FieldMap.CorrespondingPairs
+import AnabelianGeometry.Foundations.Curves.FieldMap.Statement
+import AnabelianGeometry.Foundations.Curves.FieldMap.ValuesAtPlaces
 
 namespace PadicSections
 namespace G

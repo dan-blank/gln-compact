@@ -18,10 +18,6 @@ def bar : IntLaurentPolynomialRing n →+* IntLaurentPolynomialRing n := AddMono
 def Lead (f : IntLaurentPolynomialRing n) (M : W n) : Prop := f.coeff M = 1 ∧ ∀ w, f.coeff w ≠ 0 → toLex w ≤ toLex M
 def mass (f : IntLaurentPolynomialRing n) : ℤ := f.coeff.sum fun _ c => c
 def weightMultiset₂ (f : IntLaurentPolynomialRing n) : Multiset (W n) := f.coeff.sum fun w c => c.toNat • ({w} : Multiset (W n))
-def evC (x : Fin n → ℂˣ) : IntLaurentPolynomialRing n →+* ℂ := (AddMonoidAlgebra.lift ℤ ℂ (W n)
-  { toFun := fun w => ((∏ i, x i ^ (Multiplicative.toAdd w i) : ℂˣ) : ℂ)
-    map_one' := by simp
-    map_mul' := fun a b => by simp [zpow_add, Finset.prod_mul_distrib] }).toRingHom
 end
 abbrev T (n : ℕ) := UnitAddTorus (Fin n)
 def dz (n : ℕ) : Measure (T n) := Measure.pi fun _ => AddCircle.haarAddCircle
@@ -84,10 +80,6 @@ def Gal.U : Prop := (∃ C : ℤ, ∀ β : W n, (∀ i j, i ≠ j → C ≤ |β 
     ∃ ρ, g.k (D.b ρ) = g.Φ β ∨ g.k (D.b ρ) = -g.Φ β) ∧
   ∀ s ∈ g.G, ∃ γ, act s g.h = laurentMonomial₃ γ * g.h ∨ act s g.h = -(laurentMonomial₃ γ * g.h)
 end
-section
-variable {n : ℕ} (blk : Fin n → ℕ)
-def Dom (l : W n) : Prop := ∀ i j, i ≤ j → blk i = blk j → l j ≤ l i
-end
 end SchurFunctorLifts
 end
 end
@@ -114,12 +106,6 @@ theorem coeff_laurentMonomial (a w : W n) : (laurentMonomial₃ a).coeff w = if 
   simp [laurentMonomial₃, Finsupp.single_apply]
 
 @[simp] theorem coeff_laurentMonomial_self (a : W n) : (laurentMonomial₃ a).coeff a = 1 := by simp [coeff_laurentMonomial]
-
-theorem laurentMonomial_injective : Function.Injective (laurentMonomial₃ : W n → IntLaurentPolynomialRing n) := fun a b h => by
-  have := congrArg (fun f : IntLaurentPolynomialRing n => f.coeff a) h
-  simp only [coeff_laurentMonomial_self, coeff_laurentMonomial] at this
-  by_contra hab
-  simp [Ne.symm hab] at this
 
 theorem basisWeight_injective : Function.Injective (er : Fin n → W n) := fun a b h => by
   have := congrFun h a

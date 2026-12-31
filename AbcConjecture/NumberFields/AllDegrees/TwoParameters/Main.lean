@@ -2,12 +2,9 @@ import AbcConjecture.NumberFields.AllDegrees.TwoParameters.WittPointRules
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.AdicCalculus
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Homogenisation
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.BalancedPlaces
-import AbcConjecture.NumberFields.BinaryForm.RelationCoefficients
-import AbcConjecture.NumberFields.AllDegrees.BinaryForms.LocalAlgebra.HighPart
+import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.Defs
 import Mathlib.RingTheory.Coprime.Lemmas
-import AbcConjecture.NumberFields.SharpDiscriminant.ExplicitBounds.WittHenselJets
 import AbcConjecture.NumberFields.SharpDiscriminant.RationalSystems.ClearDenominator
-import AbcConjecture.NumberFields.AllDegrees.BinaryForms.LocalAlgebra.BetaSideDegrees
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import AbcConjecture.NumberFields.AllDegrees.GeometryOfNumbers.BalancedElement

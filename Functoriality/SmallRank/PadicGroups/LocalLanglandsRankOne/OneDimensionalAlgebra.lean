@@ -145,32 +145,12 @@ theorem si_aI_int_mul_log_two_mem_Gam (k : ℤ) : si hd A (aI (k * Real.log 2)) 
     ← th_two hd A, si_th_eq_self]
   exact Subgroup.mem_sup_right ⟨k, rfl⟩
 def fn (χ : Hecke E) (h : AdelicAlgebraUnits A) : ℂ := χ.χ (th hd A h)
-theorem fn_ne (χ : Hecke E) : fn hd A χ ≠ 0 := fun e => (χ.χ _).ne_zero (congrFun e 1)
 variable {A} {μ : Measure (AdelicAlgebraUnits A)} {D : Set (AdelicAlgebraUnits A)}
 instance : BorelSpace (AdelicAlgebraUnits A) := ⟨rfl⟩
 theorem scal (hμ : μ.IsHaarMeasure) (hD : SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ) {σ} (h : SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ) (z) :
     ∃ c : ℂ, ∀ φ ∈ σ, SymplecticTransfer.rt (si hd A z) φ = c • φ := by
     have := AdelicTopologyLemmas.cnt A
     exact exists_scalar_rightTranslate hD h (si hd A).toMonoidHom (continuous_si hd A) (comm hd A) (si_ratI_mem_Gam hd A) (si_aI_int_mul_log_two_mem_Gam hd A) z
-theorem line (hμ : μ.IsHaarMeasure) (hD : SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ) {σ} (h : SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ) :
-    ∃ χ : Hecke E, χ.χ (aI (Real.log 2)) = 1 ∧ σ = Submodule.span ℂ {fn hd A χ} := by
-  choose c hc using scal hd hμ hD h
-  replace hc : ∀ z, ∀ φ ∈ σ, ∀ g, φ (g * si hd A z) = c z * φ g := fun z φ m g => congrFun (hc z φ m) g
-  obtain ⟨φ, hφ, h0⟩ := (Submodule.ne_bot_iff _).1 h.2.1
-  obtain ⟨g, h0⟩ := Function.ne_iff.1 h0
-  replace h0 : φ g ≠ 0 := h0
-  have p := h.1.1 hφ
-  have tr : ∀ z, si hd A z ∈ Gam A → c z = 1 := fun z m => mul_right_cancel₀ h0 (by
-    rw [← hc _ φ hφ, comm hd A, p.2.1 _ m, one_mul])
-  refine ⟨Hecke.mk' c ?_ (fun x y => mul_right_cancel₀ h0 ?_) fun a => tr _ (si_ratI_mem_Gam hd A a),
-    Units.ext (tr _ (by simpa using si_aI_int_mul_log_two_mem_Gam hd A 1)), ((nonzero_span_atom _ (fn_ne hd A _)).le_iff.1 fun ψ m =>
-      Submodule.mem_span_singleton.2 ⟨ψ 1, funext fun x => ?_⟩).resolve_left h.2.1⟩
-  · rw [show c = fun z => φ (g * si hd A z) / φ g from funext fun z => by rw [hc z φ hφ, mul_div_cancel_right₀ _ h0]]
-    exact (p.1.comp (continuous_const.mul (continuous_si hd A))).div_const _
-  · rw [← hc _ φ hφ, map_mul, ← mul_assoc, hc _ φ hφ, hc _ φ hφ]; ring
-  · have := hc (th hd A x) ψ m 1
-    rw [si_th_eq_self, one_mul] at this
-    exact (mul_comm _ _).trans this.symm
 end LocalCoefficients.Loc
 end
 end

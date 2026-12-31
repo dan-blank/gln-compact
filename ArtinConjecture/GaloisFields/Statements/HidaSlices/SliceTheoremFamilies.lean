@@ -77,19 +77,9 @@ def FiniteOrderDenseAll : Prop := ArtinGalois.Fam.SliceBasicProperties → Artin
 def FiniteOrderPointsCountable : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl _ => {x | Sl.IsFiniteOrderSlicePoint x}.Countable
 def FiniteOrderCountableAll : Prop := ArtinGalois.Fam.SliceCompleteLocal → FiniteOrderPointsCountable
 
-def FamilyApproximantEulerConvergence : Prop := AllSl fun J D _ _ _ _ 𝓕 _ _ _ Bz => ∀ χ x Fs, 𝓕.Appr χ x Fs →
-  (∀ᶠ n in NatHyperfilter, ∃ π : Form, IsOf π (Fs n)) ∧ ∀ (π : ℕ → Form) (X : 𝓕.HeckeRingScalarExtension →+* PadicComplexUltrapower J.p), 𝓕.Ext x X →
-    (∀ᶠ n in NatHyperfilter, IsOf (π n) (Fs n)) → (∀ᶠ n in NatHyperfilter, (π n).N = J.p) ∧
-    ∀ (v : ℕ → QPlace) (w : ℕ → RamanujanSelberg.Pl D.K), Place.ofSeq J.p v ∉ FamilyThroughAnchor.SR D → (∀ n, Lies (v n).ideal (w n)) →
-      (∀ᶠ n in NatHyperfilter, (π n).Unr (v n)) ∧
-      ∀ i, HasLim (fun n => ((π n).H Bz.ι (v n)).coeff i) (X (𝓕.toW ((𝓕.FamilyHeckePolynomial w).coeff i)))
-
 def PowPolyN : Prop := ∀ f d : ℕ, 0 < f → ∃ Φ : ℕ → MvPolynomial (Fin (d + 1)) ℤ, ∀ (R : Type) [CommRing R] (P : R[X]),
   P.natDegree ≤ d → RootsPow f P
     (∑ i ∈ Finset.range (d * f + 1), C (MvPolynomial.eval₂ (Int.castRingHom R) (fun k : Fin (d + 1) => P.coeff k) (Φ i)) * X ^ i)
-
-def UnramifiedEulerBaseChangeSatake : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (π π' : Form) (v : QPlace), π.IsBC π' → π.Unr v →
-  π'.Unr v ∧ RootsPow (resDeg π'.G v / resDeg π.G v) (π.H ι v) (π'.H ι v)
 
 structure IsBaseChangeFamily {Bz : ArtinSoluble.Z.Base J.p} {Sl : Slice a b} (X : Family Bz (LimitField.ofField J.p D.K) Sl.Λ) (R : Reached D A)
     (Y : Family Bz R.L Sl.Λ) : Prop where
@@ -99,15 +89,5 @@ structure IsBaseChangeFamily {Bz : ArtinSoluble.Z.Base J.p} {Sl : Slice a b} (X 
   level : Y.S₀ = FamilyThroughAnchor.SR D
   roots : ∀ w ∉ FamilyThroughAnchor.SR D, RootsPow (w.resDeg R.L / w.resDeg (FamilyThroughAnchor.GaloisSubgroupOfK D)) (X.H w) (Y.H w)
 
-def BaseChangeOpenLocus : Prop := AllSl fun _ D _ A _ _ _ _ _ Sl Bz => ∀ X : Family Bz (LimitField.ofField _ D.K) Sl.Λ, IsBase Sl X →
-  ∀ R : Reached D A, ∃ d ∈ nonZeroDivisors Sl.Λ, ∀ x ∈ X.pts, x d ≠ 0 → ∀ᶠ m in NatHyperfilter,
-    ∃ π' : Form, π'.G = Gal (R.F R.m m) ∧ (X.π x m).IsBC π'
-def BaseChangeOpenOfInputs : Prop := ArtinGalois.Fam.AxisOpenLocus → ArtinGalois.Fam.SliceCompleteLocal → BaseChangeOpenLocus
-
-def PolarC : Prop := AllSl fun _ D _ A _ _ _ _ _ Sl Bz => ∀ X : Family Bz (LimitField.ofField _ D.K) Sl.Λ, IsBase Sl X →
-  (∀ g, InvolK D g → X.Polarised g) ∧ ∀ (R : Reached D A) (Y : Family Bz R.L Sl.Λ), IsBaseChangeFamily X R Y → ∀ g, Invol R g → Y.Polarised g
-def PolarN : Prop := ArtinGalois.Fam.CentralCharacterStatement → ArtinGalois.Fam.FamilyPolarisationStatement → FamilyApproximantEulerConvergence → PolarC
-
-def FamiliesAreSliced : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl Bz => ∀ T : SliceFamilyTower Bz Sl, ArtinGalois.ZZ.Sliced T.X0 ∧ ∀ R, ArtinGalois.ZZ.Sliced (T.fam R)
 end nodes
 end ArtinGalois.ZW

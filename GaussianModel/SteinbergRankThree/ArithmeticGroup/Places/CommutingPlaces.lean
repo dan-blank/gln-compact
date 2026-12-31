@@ -33,8 +33,6 @@ theorem mat_gl (m) : s.mat (t.gl m) = 1 := by rw [val_gl, map_add, a.mat_single]
 theorem glAt_gl (m) : s.glAt (t.gl m) = 1 := Units.ext (a.mat_gl m)
 theorem slAt_sl (m) : s.slAt (t.sl m) = 1 := Subtype.ext (a.mat_gl m)
 theorem commute_gl (m n) : Commute (s.gl m) (t.gl n) := t.commute_gl (by simp [a.symm.glAt_gl])
-theorem commute_sl (m n) : Commute (s.sl m) (t.sl n) := Subtype.ext (a.commute_gl m n)
-
 end Apart
 
 end
@@ -115,9 +113,6 @@ theorem gl_mem_level {m : GL (Fin 3) K} (h : ∀ i j, ‖m.1 i j‖ ≤ 1) (d : 
   rw [Matrix.coe_units_inv, Matrix.inv_def, Matrix.smul_apply, norm_smul, Ring.inverse_eq_inv, norm_inv, d, inv_one, one_mul, Matrix.adjugate_apply]
   refine det_le fun p q => ?_
   rw [Matrix.updateRow_apply, Pi.single_apply]; split_ifs <;> simp [h]
-
-theorem sl_mem_level {m : SL(3, K)} (h : ∀ i j, ‖m.1 i j‖ ≤ 1) (n : ‖(N : K)‖ = 1) : s.sl m ∈ G.level N :=
-  a.gl_mem_level (m := m) h (by simp) n
 
 end Integral
 

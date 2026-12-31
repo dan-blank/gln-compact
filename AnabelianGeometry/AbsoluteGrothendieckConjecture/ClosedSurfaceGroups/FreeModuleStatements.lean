@@ -22,16 +22,6 @@ def SurfaceWeightOneVector : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)
         ∀ (l : F → ℤ_[p]) (φ : ContinuousPadicComplexHoms p V'), DeterminantFactorization.AbH p ρ V l → (∀ u : V', (φ : V' → ℂ_[p]) u = padicIntToComplexPadic p (l u)) →
           ‖Y φ‖ ≤ (p : ℝ) ^ (2 * (k : ℝ) + c) * C / (V'.relIndex S : ℝ)
 
-def TwV {d e R q : ℕ} (act : OpenInertiaAction p (d + 1 + e)) (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p]))
-    (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p (d + 1 + e))) (H : Subgroup (padicInertiaSubgroup p))
-    (W : Fin q → Fin R → padicIntMvPowerSeries p (d + 1 + e)) (a : Fin q → Fin (d + 1) → ℂ_[p]) : Prop :=
-  ∃ y : Fin q → padicInertiaSubgroup p → Fin (d + 1 + e) → ℤ_[p], ∀ i, ∀ σ ∈ H,
-    auxiliaryActionDatum p act U σ (W i) = (MvPowerSeries.C (inertiaCyclotomicCharVal p σ) * th p (y i σ)) • W i ∧
-      ∀ j, c j (toV p (y i σ)) = chi p (σ : padicAbsGaloisGroup p) * (σ : padicAbsGaloisGroup p) • a i j - a i j
-def HasWeightZeroModulo {h R q : ℕ} (T : Matrix (Fin R) (Fin R) (padicComplexPowerSeries p h)) (W : Fin q → Fin R → padicIntMvPowerSeries p h)
-    (m : Fin R → padicIntMvPowerSeries p h) : Prop :=
-  ∀ ζ, IsPrimePowerTorsionPoint p ζ → (T.map (evZ p ζ)).mulVec (fun r => evZ p ζ (iA p (m r))) ∈
-    Submodule.span ℂ_[p] (Set.range fun i r => evZ p ζ (iA p (W i r)))
 def Inv2 {S : Type} [CommRing S] {R m q : ℕ} (E : Matrix (Fin R) (Fin m) S) (W : Matrix (Fin R) (Fin q) S)
     (La : Matrix (Fin m) (Fin R) S) (La' : Matrix (Fin q) (Fin R) S) (g : S) : Prop :=
   g ≠ 0 ∧ La * E = g • (1 : Matrix (Fin m) (Fin m) S) ∧ La * W = 0 ∧ La' * E = 0 ∧
@@ -51,44 +41,6 @@ def IsEigensectionInSpan {CC : Type} [NontriviallyNormedField CC] [CharZero CC] 
     (La' : Matrix (Fin q) (Fin R) (PowerSeries CC)) (g : PowerSeries CC) (x : CC)
     (v : Fin R → PowerSeries CC) : Prop :=
   IsEig β T x v ∧ g • v = E.mulVec (La.mulVec v) + W.mulVec (La'.mulVec v)
-
-def SurfaceGroupEigensections : Prop := ∀ (g0 h R m q : ℕ) (G : GaussField₂ p g0) (β : (Fin h → ℤ_[p]) → G.CC) T xs ws E W La La' g Γ,
-    (∀ a, β a = ∑ i, G.zp (a i) * β (Pi.single i 1)) → EigBasis p (R := R) β T xs ws → 0 < m →
-    IsEigensectionConnection p (m := m) (q := q) β T E W La La' g Γ → ∃ x v, La.mulVec v ≠ 0 ∧ IsEigensectionInSpan p β T E W La La' g x v
-
-def MinorLogDerivIndependent : Prop := ∀ (g0 h R m q : ℕ) (G : GaussField₂ p g0) (β : (Fin h → ℤ_[p]) → G.CC) T xs ws E W La La' g Γ,
-    (∀ a, β a = ∑ i, G.zp (a i) * β (Pi.single i 1)) → (∀ a, β a ∈ G.FF) → EigBasis p (R := R) β T xs ws →
-    IsEigensectionConnection p (m := m) (q := q) β T E W La La' g Γ → (∀ i j n, PowerSeries.coeff n (T i j) ∈ G.FF) →
-    (∀ i j n, PowerSeries.coeff n (E i j) ∈ G.FF) → (∀ i j n, PowerSeries.coeff n (W i j) ∈ G.FF) →
-    (∀ i j n, PowerSeries.coeff n (La i j) ∈ G.FF) → (∀ i j n, PowerSeries.coeff n (La' i j) ∈ G.FF) →
-    (∀ i j n, PowerSeries.coeff n (Γ i j) ∈ G.FF) → (∀ n, PowerSeries.coeff n g ∈ G.FF) →
-    ∀ (L : Subfield G.CC) (x0 : G.CC) (F : Polynomial G.CC) (hL : GaussFieldAbelConverse.GenOver G.FF L x0 F)
-      (D : Fin g0 → G.CC → G.CC) (x : G.CC), isLogDerivations (G.ext hL) D → (∀ σ : isometricAutFixing L, Eqv β x (σ.1 x)) →
-      (∃ v, La.mulVec v ≠ 0 ∧ IsEigensectionInSpan p β T E W La La' g x v) → ∃ μ : ℕ, 0 < μ ∧
-      ∀ (k : Fin g0) (C : Matrix (Fin m) (Fin m) (PowerSeries G.CC)), (∀ i j, Hol β (C i j)) →
-        (∃ g', Hol β g' ∧ CoefficientwiseDerivation₂ (D k) g = PowerSeries.X * g') →
-        g • Γ.map (CoefficientwiseDerivation₂ (D k)) - CoefficientwiseDerivation₂ (D k) g • Γ + (PowerSeries.X : PowerSeries G.CC) • (C * Γ - Γ * C) -
-          (g • ((PowerSeries.X : PowerSeries G.CC) • C).map (PowerSeries.derivative (R := G.CC)) -
-            (PowerSeries.derivative (R := G.CC) g * PowerSeries.X) • C) = 0 →
-        ∃ γ : G.CC, ∀ (ψ : AddChar (Fin h → ℤ_[p]) G.CC) (n : ℕ), Tors β ψ → (∀ a, ψ a ^ p ^ n = 1) →
-          val β ψ g ≠ 0 → ∃ a : G.CC, a ≠ 0 ∧ a ^ p ^ n ∈ L ∧
-            (∀ (σ : isometricAutFixing L) b, σ.1 x = x + β b → σ.1 a = ψ b ^ μ * a) ∧
-            D k (a ^ p ^ n) = (p : G.CC) ^ n * γ * a ^ p ^ n
-
-def WeightZeroCycleConstantClass₂ : Prop := 3 ≤ p → ∀ (d e R : ℕ) act c up U T, Bare p d e R act c up U T →
-    ∀ (H : Subgroup (padicInertiaSubgroup p)) (δ : Fin R → Fin (d + 1 + e) → ℤ_[p]) (q : ℕ)
-      (W : Fin q → Fin R → padicIntMvPowerSeries p (d + 1 + e)) (a : Fin q → Fin (d + 1) → ℂ_[p]), IsOpen (H : Set (padicInertiaSubgroup p)) →
-    (∀ σ ∈ H, ∀ m, dZ p δ (auxiliaryActionDatum p act U σ m) = openActionSubst p act σ (dZ p δ m)) → TwV p act c U H W a →
-    (∀ i, dZ p δ (W i) = 0) → ∀ m0 : Fin R → padicIntMvPowerSeries p (d + 1 + e),
-    LinearIndependent (padicIntMvPowerSeries p (d + 1 + e)) (Fin.cons m0 W : Fin (q + 1) → Fin R → padicIntMvPowerSeries p (d + 1 + e)) →
-    dZ p δ m0 = 0 → HasWeightZeroModulo p T W m0 →
-    ∀ (G : GaussField₂ p (d + 1)) (β : (Fin (d + 1 + e) → ℤ_[p]) → G.CC), β = beta p G.io G.θ c → Function.Injective β →
-    (∀ x, KK β (T.map (onS G.io β)) δ x ≠ ⊥ → G.IsContinuousHomOnOpenSubgroup (G.PP β x) ∧
-      ∃ (L : Subfield G.CC) (x0 : G.CC) (F : Polynomial G.CC), GaussFieldAbelConverse.GenOver G.FF L x0 F ∧
-        ∀ σ : G.De, (∀ a ∈ L, σ.1 a = a) → Eqv β x (σ.1 x)) →
-    ∃ x, ∃ v ∈ KK β (T.map (onS G.io β)) δ x, G.hy (G.PP β x) = 0 ∧
-      ∀ (g : PowerSeries G.CC) (f : Fin q → PowerSeries G.CC),
-        g • v = ∑ i, f i • (fun r => onZ G.io β (W i r)) → g = 0
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem

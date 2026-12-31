@@ -11,32 +11,7 @@ structure CanonicalAnticommutationRelations₂ (e ι : ν → R) : Prop where
 theorem half {M : Type} [AddCommGroup M] [Module ℂ M] {x y : M} (h : x + x = y + y) : x = y := by
   have : (2 : ℂ) • x = (2 : ℂ) • y := by simpa [two_smul] using h
   exact smul_right_injective M two_ne_zero this
-def om (e : ν → R) (m : ν → ν → ν → ℂ) (k : ν) : R := ∑ i, ∑ j, m i j k • (e i * e j)
-def dd (e ι N : ν → R) (m : ν → ν → ν → ℂ) : R := ∑ i, e i * N i - ∑ k, om e m k * ι k
 variable {e ι N : ν → R} {m : ν → ν → ν → ℂ}
-def HasCommutatorWeight (Θ : R) (s : ℂ) (x : R) : Prop := Θ * x - x * Θ = s • x
-theorem HasCommutatorWeight.mul {Θ x y : R} {s t : ℂ} (h : HasCommutatorWeight Θ s x) (h' : HasCommutatorWeight Θ t y) : HasCommutatorWeight Θ (s + t) (x * y) := by
-  unfold HasCommutatorWeight at *
-  rw [add_smul, ← smul_mul_assoc, ← mul_smul_comm, ← h, ← h']; noncomm_ring
-theorem HasCommutatorWeight.add {Θ x y : R} {s : ℂ} (h : HasCommutatorWeight Θ s x) (h' : HasCommutatorWeight Θ s y) : HasCommutatorWeight Θ s (x + y) := by
-  unfold HasCommutatorWeight at *; rw [smul_add, ← h, ← h']; noncomm_ring
-theorem HasCommutatorWeight.sub {Θ x y : R} {s : ℂ} (h : HasCommutatorWeight Θ s x) (h' : HasCommutatorWeight Θ s y) : HasCommutatorWeight Θ s (x - y) := by
-  unfold HasCommutatorWeight at *; rw [smul_sub, ← h, ← h']; noncomm_ring
-theorem HasCommutatorWeight.sum {Θ : R} {s : ℂ} {κ : Type} (S : Finset κ) (x : κ → R) (h : ∀ k, HasCommutatorWeight Θ s (x k)) :
-    HasCommutatorWeight Θ s (∑ k ∈ S, x k) := by
-  unfold HasCommutatorWeight at *; simp only [Finset.mul_sum, Finset.sum_mul, Finset.smul_sum, ← Finset.sum_sub_distrib, h]
-theorem HasCommutatorWeight.smul {Θ x : R} {s : ℂ} (c : ℂ) (h : c ≠ 0 → HasCommutatorWeight Θ s x) : HasCommutatorWeight Θ s (c • x) := by
-  by_cases hc : c = 0
-  · simp [hc, HasCommutatorWeight]
-  · have := h hc; unfold HasCommutatorWeight at *; rw [smul_comm, ← this]; simp [smul_sub]
-theorem HasCommutatorWeight.of {Θ x : R} {s t : ℂ} (h : HasCommutatorWeight Θ s x) (e : s = t) : HasCommutatorWeight Θ t x := e ▸ h
-theorem HasCommutatorWeight.comm {Θ x : R} (h : Θ * x = x * Θ) : HasCommutatorWeight Θ 0 x := by simp [HasCommutatorWeight, h]
-theorem HasCommutatorWeight.dd {Θ : R} {α : ν → ℂ} {s : ℂ} (he : ∀ i, HasCommutatorWeight Θ (-α i) (e i)) (hi : ∀ i, HasCommutatorWeight Θ (α i) (ι i))
-    (hN : ∀ i, HasCommutatorWeight Θ (α i + s) (N i)) (hm : ∀ i j k, m i j k ≠ 0 → α k = α i + α j + s) : HasCommutatorWeight Θ s (dd e ι N m) := by
-  refine (HasCommutatorWeight.sum _ _ fun i => ((he i).mul (hN i)).of (by ring)).sub (HasCommutatorWeight.sum _ _ fun k => ?_)
-  simp only [om, Finset.sum_mul, smul_mul_assoc]
-  exact HasCommutatorWeight.sum _ _ fun i => HasCommutatorWeight.sum _ _ fun j => HasCommutatorWeight.smul _ fun h =>
-    (((he i).mul (he j)).mul (hi k)).of (by rw [hm i j k h]; ring)
 end UnitaryBaseChange.ChevalleyEilenbergAlgebra
 end
 end

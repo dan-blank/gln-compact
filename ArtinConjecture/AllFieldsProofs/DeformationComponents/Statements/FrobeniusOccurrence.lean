@@ -10,7 +10,12 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.Perturbation.Bound
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.PeriodExistence.Periods
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.UnbrokenSlopes.Slopes
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.GaloisActionOnPeriods.Main
-import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.Main
+import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.Admissibility
+import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.Idempotents
+import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.PeriodRingMap
+import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.InvertiblePeriodMatrix
+import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.HodgeTateWeights
+import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.LinearFrobenius
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CompanionCharpoly.CyclotomicTwist
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CompanionCharpoly.CompanionMatrix
 set_option autoImplicit false
@@ -566,5 +571,4 @@ theorem nCharpoly : NCharpoly p := by
     ring
   rw [CompanionMatrixFirstRow, ArtinAllFieldsProofs.CompanionTwistCharpoly.comp_charpoly a _ (fun i => pow_ne_zero _ hp), frobPolyC]
   simp only [key]
-example : OverS0 (1 : PadicHodge.Γ p) := fun _ _ => rfl
 end ThetaMeasures.CrystallinePath

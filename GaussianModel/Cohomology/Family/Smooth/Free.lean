@@ -13,21 +13,8 @@ open Filter Finset Function CategoryTheory RamanujanBound RamanujanBound.Variety
 open GaussianFoundations.Laurent (OpField)
 variable {k R J : Type} [Field k] [Fintype J] [OpField R] [Algebra k R] {E F G : (space k J).Rep R} {a b n : ℤ}
 
-variable (k J) in
-def axes : (space k J).System J := ⟨(1 : ℤ), MvPolynomial.X, (ordinary_space k _).mem, Ideal.le_radical.trans (ordinary_space k _).irr.le⟩
-
-theorem add_axes (a : ℤ) (m : ℕ) : HAdd.hAdd (α := (space k J).G) a (m • (axes k J).deg) = (a + m : ℤ) := congrArg (a + ·) (nsmul_one (A := ℤ) m)
-
 variable (E n) in
 def GoodFrom : Prop := ∀ a ≥ n, E.Good a
-
-theorem GoodFrom.regular (h : GoodFrom E n) (l : n ≤ a) : E.Regular (axes k J).deg a := fun m => by rw [add_axes]; exact h _ (by omega)
-
-theorem GoodFrom.gen (h : GoodFrom E n) (l : n + Fintype.card J ≤ a) (l' : a ≤ b) {x : E} (m : x ∈ E.deg b) : x ∈ E.spanDeg {a} := by
-  obtain ⟨c, rfl⟩ := Int.le.dest l'
-  have := (h.regular (le_sub_right_of_add_le l)).mem_spanDeg (Nat.le_succ _) (Nat.le_add_right _ c) (m := x)
-  simp only [add_axes] at this
-  simpa using this (by simpa [← add_assoc])
 
 theorem Tame.of_equiv {V : ℤ → Type} [∀ a, AddCommGroup (V a)] [∀ a, Module R (V a)] [∀ a, Module.Finite R (V a)] [∀ a, Module.Projective R (V a)]
     (e : ∀ a : ℤ, V a ≃ₗ[R] E.Part a) : Tame E := ⟨fun a => .equiv (e a), fun a => .of_equiv (e a)⟩
@@ -54,8 +41,5 @@ structure IsFreeOn (L : (space k J).Rep R) (n : ℤ) (g : V →ₗ[R] L) : Prop 
 variable {V} {L : (space k J).Rep R} {g : V →ₗ[R] L} (h : IsFreeOn k J V L n g)
 include h
 omit [Module k V] [IsScalarTower k R V]
-
-theorem IsFreeOn.low {x : L} (d : x ∈ L.deg a) (l : a < n) : x = 0 :=
-  let ⟨_, e⟩ := h.gen a x d; e ▸ sum_eq_zero fun m _ => by have := m.2; rw [wt_eq] at this; omega
 
 end GaussianCohomology.Family.Smooth

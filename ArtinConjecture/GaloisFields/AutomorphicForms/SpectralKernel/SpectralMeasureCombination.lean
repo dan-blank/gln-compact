@@ -55,7 +55,4 @@ theorem continuous_projectionToPlaces₂ (T : Finset (RamanujanSelberg.Pl k)) : 
     simp only [prT]
     rw [this]; exact Units.continuous_coe_inv.matrix_map hφ
 
-example (T : Finset (RamanujanSelberg.Pl k)) : SecondCountableTopology (GT T r) := inferInstance
-example (T : Finset (RamanujanSelberg.Pl k)) : T2Space (GT T r) := inferInstance
-
 end ArtinGaloisProofs.SpectralMeasureMeasurability

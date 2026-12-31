@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MixedArtin
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.SymmetricPowersAtInfinity
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.NonNormalTensorProducts
 import Functoriality.SmallRank.AutomorphicForms.Definitions.ArchimedeanPlaces
-import Functoriality.Statements.AutomorphicForms.IsobaricSums.Statement
 import Functoriality.Statements.AutomorphicForms.AdmissibleFields.ConjugateFields
 import Functoriality.Statements.Assembly.LocalGlobal.RegularParameters
 import Functoriality.Statements.AutomorphicForms.Parameters.LocalComponent

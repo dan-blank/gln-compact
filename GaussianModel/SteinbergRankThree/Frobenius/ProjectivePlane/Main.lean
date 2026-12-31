@@ -1,2 +1,1 @@
-import GaussianModel.SteinbergRankThree.Frobenius.ProjectivePlane.StrictMinimum
-import GaussianModel.SteinbergRankThree.Frobenius.ProjectivePlane.HeckePolynomial
+import GaussianModel.SteinbergRankThree.Frobenius.ProjectivePlane.ParahoricOrbits

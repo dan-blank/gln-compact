@@ -394,7 +394,6 @@ theorem res_bij (a : ℕ) (c : TestObjectOverScheme ι f) : Function.Bijective (
 instance (a : ℕ) : IsIso (res ha ι a) := by
   have : ∀ c, IsIso ((res ha ι a).app c) := fun c => (isIso_iff_bijective _).2 (res_bij ha ι a c)
   exact NatIso.isIso_of_isIso_app _
-def e (a : ℕ) : cechNerveTuples (u0 ha ι) a ≅ fib ι f (v ha a) := (asIso (res ha ι a)).symm
 theorem face_comp_proj (a : ℕ) (j : Fin (a + 2)) (i : Fin (a + 1)) :
     (face P a j).comp (pr P a i) = pr P (a + 1) (j.succAbove i) := by
   refine RingHom.ext fun φ => funext fun I => ?_

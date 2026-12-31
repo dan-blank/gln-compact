@@ -62,9 +62,4 @@ def cellDataAction (γ : GL (Fin (N + 1)) K) (c : Cell B N) : Cell B N where
 def GG (C : Subgroup Kˣ) : Set (GL (Fin (N + 1)) K) :=
   {γ | γ ∈ U B.X (1 : Matrix (Fin (N + 1)) (Fin (N + 1)) K) ∧ ∃ ς ∈ C, γ.1.det = (ς : K)}
 
-abbrev CellWithMajorants (d : ℕ) := Cell B N × (Fin (d + 1) → RealMajorant B (N + 1))
-
-def CellWithMajorants.Valid (Q₀ : Finset (PlaceOfField K)) (good₂ : PlaceOfField K → ℕ) {d : ℕ} (z : CellWithMajorants (B := B) (N := N) d) : Prop :=
-  z.1.Valid Q₀ good₂ ∧ ∀ k, z.2 k ∈ cone
-
 end ArtinGalois.MiddleSpaceCells

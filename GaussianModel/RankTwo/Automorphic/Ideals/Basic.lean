@@ -106,8 +106,6 @@ theorem norm_sym_le {r : ℝ} (a : ‖α‖ ≤ r) (b : ‖β‖ ≤ r) (k : ℕ
   | zero => simp
   | succ k ih => grw [sym_succ, norm_add_le, norm_mul, norm_pow, ih, a, b]; push_cast; exact le_of_eq (by ring)
 
-theorem norm_sym_le_succ (a : ‖α‖ ≤ 1) (b : ‖β‖ ≤ 1) (k : ℕ) : ‖sym α β k‖ ≤ k + 1 := by simpa using norm_sym_le a b k
-
 section
 variable (one : ∀ v, c v 0 = 1)
 include one

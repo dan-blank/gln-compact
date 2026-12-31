@@ -24,17 +24,6 @@ theorem isTest_zero {T : Sheaves P} {Q} (p : 0 ≤ a) : T.IsTest Q a 0 := ⟨fun
 
 variable [Divisors P] {d n N : ℕ} [NeZero d] {X : Summit.Model P d} {B : (convex P).Convex} {Φ Θ : Operator P}
 
-theorem Fills.const_mul [HasField n] {c : P → Chain n} {S} (h : Fills c S U) (p : 0 < a) : Fills c S (a * U ·) := by
-  classical
-  obtain ⟨M, h⟩ := h
-  have smul (q) (φ : Exponent n) : (c q).val (a • φ) = a * (c q).val φ := by simp
-  refine ⟨a * M, fun ε e => ?_⟩
-  obtain ⟨s, x, y⟩ := h _ (div_pos e p)
-  refine ⟨s.image (a • ·), Finset.forall_mem_image.2 fun φ m => ?_, fun q m => ?_⟩
-  · simp only [smul]; exact ⟨(x φ m).1.const_mul p.le, fun q o => mul_le_mul_of_nonneg_left ((x φ m).2 q o) p.le⟩
-  obtain ⟨φ, m, l⟩ := y q m
-  exact ⟨_, Finset.mem_image_of_mem _ m, by beta_reduce; grw [l, smul]; exact le_of_eq (by field)⟩
-
 variable (X) in
 def IsProduct (Z : P → ℝ) (Θ : Operator P) : Prop := ∃ (ι : Type) (_ : Countable ι) (Ψ : ι → Operator P), (∀ i, IsClass d Z (Ψ i) ∧ IsLocal Z d (Ψ i)) ∧
   ∀ᶠ H in polars P, (∃ a, ∀ Y : X.Over, (theory H Y).IsTest ((theory H Y).LiesOn Z) a (Θ _ euler)) ∧

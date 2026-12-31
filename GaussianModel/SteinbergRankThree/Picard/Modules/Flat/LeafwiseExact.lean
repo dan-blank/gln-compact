@@ -26,12 +26,6 @@ variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} {P : T
 
 variable (𝓕 𝓛)
 
-def Stays (κ : ℕ → ℝ) (X : Graded v.variety h) (Y : ℕ → Sys Ω) : Prop :=
-  ∀ ⦃J⦄ ⦃B : Fin J → LeafSequence 𝓕 𝓛⦄, Fresh B X.sites → ∀ k, X.spot.Acyclic 𝓕 κ ((leafSequenceProduct φ B k).sys * Y)
-
-def HasExactLeafNets (κ : ℕ → ℝ) (X : Sheaf v.variety) (Y : ℕ → Sys Ω) : Prop :=
-  ∀ (B : LeafSequence 𝓕 𝓛) d k, Stays 𝓕 𝓛 φ (κ * (B.copy φ 0).rank) (B.graded φ X d k) Y
-
 structure Undoes (L L' : ℕ → Sys Ω) : Prop where
   left : 𝓕.Mild L
   right : 𝓕.Mild L'

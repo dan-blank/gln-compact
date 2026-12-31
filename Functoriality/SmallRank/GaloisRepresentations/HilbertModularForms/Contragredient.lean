@@ -35,8 +35,6 @@ def invTranspose₂ (a : GL (Fin n) K) : GL (Fin n) K :=
 
 theorem invTranspose_val₃ (a : GL (Fin n) K) : (invTranspose₂ a).val = (a⁻¹).valᵀ := rfl
 
-theorem invTranspose_inv_val (a : GL (Fin n) K) : (invTranspose₂ a)⁻¹.val = a.valᵀ := rfl
-
 end ContragredientRepresentation
 end HilbertGaloisRepresentation
 end

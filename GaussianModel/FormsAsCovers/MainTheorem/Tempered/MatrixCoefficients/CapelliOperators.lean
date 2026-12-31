@@ -15,16 +15,6 @@ theorem rightEnd_apply (h : g ∈ invertibles n) (e a b) (f : Weights n) : right
     have := (f.smooth h).fderiv_right (m := (⊤ : ℕ∞)) (by simp)
     exact ((this.clm_apply (by fun_prop)).sub ((this.clm_apply (by fun_prop)).const_smul _)).const_smul _) h
 
-theorem wirtinger_left_eq_sum (h : g ∈ invertibles n) (e) (f : Weights n) (ξ : Matrix (Fin n) (Fin n) ℂ) {v : Mat n} (eq : Matrix.of v = ξ * .of g) :
-    wirtingerDeriv e f g v = ∑ a, ∑ b, tw e (ξ a b) * leftDer e a b f g := by
-  rw [show v = ∑ a, ∑ b, ξ a b • leftField a b g by ext a l; exact congr($eq a l).trans (by simp [leftField, Matrix.mul_apply])]
-  simp [wirtinger_sum_right, wirtinger_smul_right, leftDer_apply h]
-
-theorem wirtinger_right_eq_sum (h : g ∈ invertibles n) (e) (f : Weights n) (ξ : Matrix (Fin n) (Fin n) ℂ) {v : Mat n} (eq : Matrix.of v = .of g * ξ) :
-    wirtingerDeriv e f g v = ∑ a, ∑ b, tw e (ξ a b) * rightEnd e a b f g := by
-  rw [show v = ∑ a, ∑ b, ξ a b • fun i j => (if b = j then 1 else 0) * g i a by ext a l; exact congr($eq a l).trans (by simp [Matrix.mul_apply, mul_comm])]
-  simp only [wirtinger_sum_right, wirtinger_smul_right, rightEnd_apply h, smul_eq_mul]
-
 def IsField (e : Bool) (D : Module.End ℂ (Weights n)) (A : Mat n → Mat n) : Prop := IsLinearMap ℂ A ∧ ∀ f, ∀ g ∈ invertibles n, D f g = wirtingerDeriv e f g (A g)
 
 theorem IsField.commute {D D'} {A A' : Mat n → _} (h : IsField e D A) (k : IsField e' D' A') (c : e = e' → ∀ g, A (A' g) = A' (A g)) : Commute D D' := by
@@ -53,9 +43,6 @@ theorem leftF_mem_envelope (e) (a b : Fin n) : leftFunDerivation e a b ∈ envel
 
 theorem commute_rightF {D} (m : D ∈ envelope n) (e a b) : Commute D (rightF e a b) := commute_traceless (fun _ _ =>
   (commute_envelope (fun _ _ _ => (isField_right ..).commute (isField_left ..) fun _ _ => funext₂ fun _ _ => mul_left_comm ..) m).symm) a b
-
-theorem rightF_mixed (ne : e ≠ e') (a b c d : Fin n) : Commute (rightF e a b) (rightF e' c d) :=
-  commute_traceless (fun _ _ => (commute_traceless (fun _ _ => (isField_right ..).commute (isField_right ..) (absurd · ne.symm)) a b).symm) c d
 
 def flip : Weights n ≃ₗ[ℂ] Weights n := .ofInvolutive
   { toFun f := ⟨fun g => f fun a b => g b a, fun g d => ContDiffAt.comp (g := f) g (f.smooth ((Matrix.det_transpose (.of g)).trans_ne d)) (by fun_prop),

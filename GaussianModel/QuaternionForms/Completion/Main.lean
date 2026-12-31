@@ -1,7 +1,8 @@
 import GaussianModel.QuaternionForms.Completion.Crossings
-import GaussianModel.QuaternionForms.Completion.PeriodicPoints.Theorems
-import GaussianModel.QuaternionForms.Completion.Twist.Theorems
-import GaussianModel.QuaternionForms.Completion.Kernels.Theorems
+import GaussianModel.QuaternionForms.Completion.PeriodicPoints.ConstantValues
+import GaussianModel.QuaternionForms.Completion.Twist.Main
+import GaussianModel.QuaternionForms.Completion.Kernels.CompletionIsDisc
+import GaussianModel.QuaternionForms.Completion.Kernels.CrossingUniqueness
 import GaussianModel.QuaternionForms.Completion.Kernels.CrossingUniqueness
 
 noncomputable section

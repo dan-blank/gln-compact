@@ -20,12 +20,6 @@ theorem _root_.FormsAsCovers.Summit.Counted.IsGood.box_pos {P Q ι : Type} {d n 
   have big := lt_of_lt_of_eq (good.fibred Y R).vol_box ((C.chart.map (C.change H.hom)).vol_eq cube)
   rwa [div_pos_iff_of_pos_right (by positivity), show (C.chart.map _).numbers = _ from C.numbers, Numbers.comap_num, map_pow, Chow.map_of _ cube.toric] at big
 
-theorem _root_.FormsAsCovers.Summit.Counted.IsGood.box_le {P Q ι : Type} {d n : ℕ} [Meets d P] [Divisors Q] {W : Counted P} {L : Lin} [World L] [Arith L] [HasField n] [NeZero n]
-    {𝓖 : Grand.Setting L n} [Fintype ι] {H : W.Fibres 𝓖 ι} {C A} (good : IsGood Q H C A) (Y : A.Places Q) (R) {v : Q → ℝ}
-    (h : ∀ ψ, ∃ M, ∀ p, |Y.val p (H.hom.exp ψ)| ≤ M * v p) : ∃ M : ℝ, (good.fibred Y R).Z ≤ M • v := by
-  choose M h using h
-  exact ⟨∑ i, M ((good.fibred Y R).box i).1, fun p => (Finset.sum_le_sum fun _ _ => (max_le (le_abs_self _) (abs_nonneg _)).trans (h _ p)).trans_eq (Finset.sum_mul ..).symm⟩
-
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)] {𝓖 : Grand.Setting L n}
   {𝓗 : Grand.Setting L (Graph.base n)} {S : Surface L n} {T : Total 𝓖 𝓗 S} (full : T.IsFull)
 

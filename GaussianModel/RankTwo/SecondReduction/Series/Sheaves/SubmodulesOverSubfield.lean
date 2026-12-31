@@ -24,9 +24,6 @@ protected theorem lat (x : P X) : ModOver P (lat X) := (ModOver P).inf (ModOver.
 protected theorem span : ModOver P Y → P (span Y) := by
   rintro ⟨κ, _, R, r, rfl⟩; simpa [span_sub] using P.relImage r P.top
 
-protected theorem core : ModOver P Y → P (core Y) := by
-  rintro ⟨κ, _, R, r, rfl⟩; simpa using P.relImage r P.bot
-
 protected theorem move (g) : ModOver P Y → ModOver P (move g Y) := by
   rintro ⟨κ, _, R, r, rfl⟩; exact ⟨κ, ‹_›, perm g R, P.perm_mem g r, by simp⟩
 

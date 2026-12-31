@@ -1,4 +1,6 @@
-import GaussianModel.AllRanks.Heights.FarHeight
+import GaussianModel.AllRanks.Heights.FarHeight.ScalarInvariance
+import GaussianModel.AllRanks.Heights.FarHeight.SmallDirections
+import GaussianModel.AllRanks.Heights.FarHeight.Flow
 import GaussianModel.AllRanks.SmallDirections.ExceptionalLattices
 import GaussianModel.AllRanks.Chain.LatticeFlag
 import GaussianModel.AllRanks.ModeratePlaces.Exceptional.Liouville

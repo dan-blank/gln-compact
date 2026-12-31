@@ -114,14 +114,6 @@ theorem sum_mass (h : IsPartition ψ s U) (i : Integrable ψ) : ∑ i ∈ s, mas
 theorem mono {φ : Z → ℝ} (h : IsPartition ψ s U) (l : ∀ z, φ z ≠ 0 → ψ z ≠ 0) : IsPartition φ s U :=
   ⟨h.isOpen, h.disjoint, h.ae.mono fun z a n => a (l z n)⟩
 
-theorem inter {t : Finset κ} {V : κ → Set Z} (h : IsPartition ψ s U) (k : IsPartition ψ t V) : IsPartition ψ (s ×ˢ t) fun i => U i.1 ∩ V i.2 := by
-  refine ⟨fun _ => (h.isOpen _).inter (k.isOpen _), fun i a j b n => disjoint_left.2 fun z c d => n ?_, ?_⟩
-  · simp only [Finset.coe_product, mem_prod] at a b
-    exact Prod.ext (h.disjoint.elim_set a.1 b.1 z c.1 d.1) (k.disjoint.elim_set a.2 b.2 z c.2 d.2)
-  · filter_upwards [h.ae, k.ae] with z a b n
-    obtain ⟨i, m, a⟩ := a n; obtain ⟨j, l, b⟩ := b n
-    exact ⟨(i, j), Finset.mk_mem_product m l, a, b⟩
-
 end IsPartition
 
 def meanOver (ψ F : Z → ℝ) : ℝ := (∫ z, ψ z * F z) / mass ψ

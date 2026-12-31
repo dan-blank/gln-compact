@@ -15,6 +15,4 @@ def IsSemisimple [IsTopologicalGroup G] : Prop := Finite (Subgroup.center (Subgr
 abbrev SpecialOrthogonalThree := Matrix.specialOrthogonalGroup (Fin 3) ℝ
 abbrev SU2 := Matrix.specialUnitaryGroup (Fin 2) ℂ
 
-def IsQuaternionic : Prop := Subsingleton G ∨ Nonempty (G ≃ₜ* SpecialOrthogonalThree) ∨ Nonempty (G ≃ₜ* SU2)
-
 end GaussianFoundations.Lie

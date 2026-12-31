@@ -7,13 +7,6 @@ open CategoryTheory RamanujanBound RamanujanBound.Axes
 open Grand.Limit (Divisors IsConvex units)
 variable {P : Type}
 
-theorem exists_dominant [Divisors P] {u A : P → ℝ} (unit : u ∈ units P) (cv : IsConvex A) (pos : 0 ≤ A) : letI Z := (u - A) ⊔ 0
-    ∃ Φ, IsConvex Φ ∧ IsConvex (Φ + Z) ∧ IsConvex (Φ - Z) ∧ 0 ≤ Φ ∧ u ⊔ 0 ≤ Z + Φ ∧ Φ ≤ A + A + -u ⊔ 0 := by
-  have a : IsConvex (A - u) := sub_eq_add_neg A u ▸ cv.add (.of_unit (neg_mem unit))
-  have b : IsConvex ((A - u) ⊔ 0) := a.max .zero
-  refine ⟨A + (A - u) ⊔ 0, cv.add b, ((cv.max (.of_unit unit)).add b).congr fun p => ?_, (cv.add a).congr fun p => ?_, fun p => ?_, fun p => ?_, fun p => ?_⟩ <;>
-    have := pos p <;> dsimp at this ⊢ <;> grind
-
 variable {G B S R : Type} [AddCommGroup G] [DecidableEq G] [Module ℝ G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {r : ℕ} {𝔸 : Axes 𝒜 r} [Ring R]
   (K : Tests.Cox 𝔸 P) (V : GrMod 𝒜 (ModuleCat.{0} R))
 

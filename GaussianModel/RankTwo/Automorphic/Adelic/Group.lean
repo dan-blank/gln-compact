@@ -164,9 +164,4 @@ theorem iwasawa_local (g : GAt v) : ∃ k ∈ localLevel v ⊤, (g * k).1 1 0 = 
   · exact ⟨⟨!![-x, 1; 1, 0], !![0, 1; 1, x], by simp [Matrix.one_fin_two], by simp [Matrix.one_fin_two]⟩,
       by simpa [mem_localLevel_top] using l, by simp [Matrix.mul_apply, e]⟩
 
-theorem iwasawa (g : GA F) : ∃ k ∈ congruence ⊤, ∀ v, ev v ((g * k).1 1 0) = 0 := by
-  choose z m e using fun v => iwasawa_local (map (ev v) g)
-  obtain ⟨k, a, b⟩ := GA.exists 1 z (.of_forall m)
-  exact ⟨k, by simp [mem_congruence, *], fun v => by rw [← e v, ← b, ← map_mul]; rfl⟩
-
 end Automorphic

@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.MovingDivisor.Defs
+import AnabelianGeometry.Foundations.Curves.DivisorPullback.Defs
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionPerfectnessResidues
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.RiemannRochResidueMaps
 
 noncomputable section
 

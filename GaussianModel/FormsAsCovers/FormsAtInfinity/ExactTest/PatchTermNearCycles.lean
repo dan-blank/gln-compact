@@ -13,21 +13,6 @@ open scoped ContDiff
 variable {P : Type} {Y : Tests.Space P} {n m N : ℕ} {F : Setup Y} {A : Atlas n F.toFibre} {l : Line F} {D : P → ℝ}
   {h : Matrix (Fin n) (Fin n) ℂ} {δ B a b : ℝ} {x : Point n} {v w : Point n → ExteriorFockSpace (Idx n)}
 
-variable (A l D m) in
-def Weighs (w : Point n → ExteriorFockSpace (Idx n)) (c : ℝ) : Prop := ∃ G : List (Term F (m + 1)),
-  (∀ᶠ T in F.theories, ∀ b χ, T.IsTest (T.LiesOn D) b χ → T.IsTest (T.LiesOn D) (c * b) (T.op (poly l.g G) χ)) ∧
-    (∀ a ∈ G, A.TendsToConstantAtEscape D a.f) ∧ ∀ x ∈ A.points D, A.Presents x G w
-
-theorem Weighs.add (h : Weighs m A l D v a) (k : Weighs m A l D w b) : Weighs m A l D (v + w) (a + b) := by
-  obtain ⟨⟨G, s, f, p⟩, G', s', f', p'⟩ := And.intro h k
-  refine ⟨G ++ G', ?_, List.forall_mem_append.2 ⟨f, f'⟩, fun x m => (p x m).add (p' x m)⟩
-  filter_upwards [s, s'] with T s s' c χ t
-  rw [show poly l.g (G ++ G') = poly l.g G + poly l.g G' by simp [poly], add_mul]
-  simpa using (s c χ t).add (s' c χ t)
-
-theorem Weighs.congr (h : Weighs m A l D v a) (e : ∀ x ∈ A.points D, v =ᶠ[𝓝 x] w) (le : a ≤ b) : Weighs m A l D w b :=
-  h.imp fun _ ⟨s, f, p⟩ => ⟨s.mono fun _ s c χ t => (s c χ t).of_le (mul_le_mul_of_nonneg_right le t.nonneg), f, fun x m => (p x m).congr (e x m)⟩
-
 def Sized.frame (s : Sized B h) : Frame n := ⟨h, h⁻¹, 1, 1, 1, one_ne_zero, nonsing_inv_mul _ s.1, by simp⟩
 
 @[simp] theorem Sized.map (s : Sized B h) : s.frame.map = move h 1 := by simp only [Frame.map, frame, map_one]

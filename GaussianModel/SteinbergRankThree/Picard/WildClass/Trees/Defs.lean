@@ -52,8 +52,6 @@ variable {𝒯} [Fintype ι] [Fintype κ] (X : 𝒯.Star ι)
 
 namespace Star
 
-def treeEdgeSum : K.Sub Unit := univ.sup fun i => edge X.root (X.leaf i) (X.α i)
-
 def jets : ℝ := X.root.frame.unit * ∏ i, ((X.leaf i).frame.unit * ∫ u, X.α i u ^ 2)
 
 def width : ℝ := X.root.frame.width + ∑ i, (X.leaf i).frame.width

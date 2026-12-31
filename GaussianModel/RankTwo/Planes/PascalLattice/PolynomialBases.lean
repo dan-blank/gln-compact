@@ -147,9 +147,6 @@ theorem of_poly (h : IsInt K α S W f) (p : f ∈ polys α' S' W') : IsInt K α'
 theorem mono (h : IsInt K α S W f) (s : 0 < S) (w : 0 < W) (a : S ≤ S') (b : W ≤ W') : IsInt K α S' W' f := h.of_poly (polys_mono s w a b h.1)
 theorem of_le (h : IsInt K α S W f) (l : K ≤ K') : IsInt K' α S W f := ⟨h.1, fun t => ⟨l (h.2 t).1, (h.2 t).2⟩, h.3⟩
 
-theorem const (s : 0 < S) (w : 0 < W) (c : x ∈ subfieldIntegers₃ K) : IsInt K α S W fun _ => x :=
-  ⟨(polys_eq s w).ge (graded.const x zero_le_one), fun _ => c, mixed.const c.2⟩
-
 theorem mul (h : IsInt K α (d * S) (d * W) f) (k : IsInt K α (d' * S) (d' * W) g) (s : 0 < S) (w : 0 < W) (a : 0 < d) (b : 0 < d') :
     IsInt K α ((d + d') * S) ((d + d') * W) (f * g) :=
   ⟨(polys_mul_eq s w (add_pos a b)).ge (graded.mul ((polys_mul_eq s w a).le h.1) ((polys_mul_eq s w b).le k.1)),
@@ -165,7 +162,6 @@ theorem affine (h : IsInt K α S W f) (s : 0 < S) (w : 0 < W) (b : Pt) (u : FldI
   ⟨polys_affine s w b u h.1, fun _ => h.2 _, mixed.comp _ (fun j => by
     convert add_mem (mixed.int (b j)) (mul_mem (mixed.int u) (mixed.var j)) using 2; simp) h.3⟩
 
-theorem translate (h : IsInt K α S W f) (s : 0 < S) (w : 0 < W) (b : Pt) : IsInt K α S W fun t => f (b + t) := by simpa using h.affine s w b 1
 theorem rescale (h : IsInt K α S W f) (s : 0 < S) (w : 0 < W) (u : FldInt) : IsInt K α S W fun t => f (u • t) := by simpa using h.affine s w 0 u
 
 end IsInt

@@ -27,8 +27,4 @@ structure Multiplicity where
       mult a (fun w => h w.down ⊓ (g w.down + Γ.order z'.rat w)) ≤ mult a fun w => h w.down ⊓ (g w.down + Γ.order z.rat w)
   extend {B : Fibre V.const} {a h} (z : B.Pt) : a.Finite V → B.Order a h → mult a (fun w : z.fibre.Arc => h w.down) = mult a h
 
-variable {V} in
-def Multiplicity.Fills (M : Multiplicity V) (Γ : Cell F) (m : ℝ) : Prop :=
-  ∀ (B : Fibre V.const) (y : B.Rat) (a : Letters F), a.Finite V → Γ.letters ≤ a → m ≤ M.mult a (Γ.order y)
-
 end SteinbergRankThree.Gauss

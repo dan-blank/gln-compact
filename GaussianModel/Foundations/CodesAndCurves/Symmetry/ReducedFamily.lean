@@ -40,20 +40,6 @@ theorem exists_parts {S : Set Site} (c : S.Countable) : ∃ Q : ℕ → L.Sub Un
   refine (ample k).of_sup_pow i (fun b => by norm_num [b] at small) ?_
   rw [pow_unit, ← e]; exact F.sup h (k (mem closed_neutral fun m _ => neutral m))
 
-def stabiliser (A : Z → L.Sub Unit) : Subgroup Z where
-  carrier := {u | ∀ z, A (z * u) = A z}
-  one_mem' := by simp
-  mul_mem' a b z := by rw [← mul_assoc, b, a]
-  inv_mem' {u} a z := by simpa using (a (z * u⁻¹)).symm
-
-theorem stabiliser_le (f : FiniteHeight A) {z} (n : ¬Neutral (A z)) : stabiliser A ≤ Z.ker := by
-  obtain ⟨C, f⟩ := f
-  have le u (m : u ∈ stabiliser A) : 0 ≤ Z.pos u := not_lt.1 fun l => n <| neutral_iff_le.2 ⟨(f z).1, by
-    have t := ((tendsto_pow_atTop_nhds_zero_of_lt_one (Z.exp_pos u).le (Real.exp_lt_one_iff.2 l)).const_mul (Z.exp z)).const_mul C
-    rw [mul_zero, mul_zero] at t
-    exact ge_of_tendsto' t fun n => by simpa [pow_mem m n z, Flow.exp, Z.pos_mul, Real.exp_nat_mul, Real.exp_add] using (f (z * u ^ n)).2⟩
-  exact fun u m => Z.mem_ker.2 (le_antisymm (by simpa using le _ (inv_mem m)) (le u m))
-
 variable [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes} {θ : Classes D Z} {θ' : Classes D Z'}
 
 theorem exists_generator (c : θ.IsCode A) (f : FiniteHeight A) {i} (m : Moved θ i θ') (ρ : Acts Z' (fieldOf A)) (gen : ∀ u z, ρ u (A z) = A (z * i u))
@@ -96,56 +82,5 @@ theorem exists_generator (c : θ.IsCode A) (f : FiniteHeight A) {i} (m : Moved �
 
 @[simps] def push (θ : Classes D Z) (q : Z.Hom Z') : Classes D Z' :=
   { θ with cls x := q (θ.cls x), measurable := (map_continuous q).measurable.comp θ.measurable, pos_cls := by simp [θ.pos_cls] }
-
-theorem isCode_push {A : Z' → L.Sub ι} (q : Z.Hom Z') (c : θ.IsCode fun z => A (q z)) (u : UniformContinuous A) : (push θ q).IsCode A :=
-  ⟨u, by simpa only [SubspaceFamilyCondition, q.surjective.forall, q.exp_map] using c.cheap, by simpa [Classes.Crosses, q.surjective.forall] using c.crosses⟩
-
-theorem lipschitz_push {A : Z' → L.Sub ι} (q : Z.Hom Z') (l : θ.Lipschitz fun z => A (q z)) : (push θ q).Lipschitz A := by
-  simpa [Classes.Lipschitz, q.surjective.forall] using l
-
-theorem reducedFamilies [PrimeNumbers] [CodesHaveTestExtension] : ReducedFamilies := by
-  refine ⟨fun {L} _ _ _ D Z θ A c f ⟨_, high⟩ => ?_⟩
-  obtain ⟨Z', i, ρ, θ', inj, range, gen, m, code⟩ := exists_symmetries c
-  obtain ⟨B, b, parts, height, lip⟩ := exists_generator c f m ρ gen (code _)
-  have k := constants_le_fieldOf A
-  have split z : ∃ g t, Z.pos g = 0 ∧ z = g * i (Z'.real t) := ⟨z * (i (Z'.real (Z.pos z)))⁻¹, Z.pos z, by simp [m.pos]⟩
-  let N := (stabiliser A).comap (i : Z' →* Z)
-  have fix u (h : u ∈ N) {X : L.Sub Unit} (x : fieldOf A X) : ρ u X = X :=
-    fieldOf_ext (ρ u) ((SitedFieldEmbedding.id L).toPartialFieldEmb ⊤) le_rfl le_top (ρ.const u) (fun z => (gen u z).trans (h z)) x
-  have mem u (h : ρ u B = B) : u ∈ N := fun z => by
-    obtain ⟨g, t, p, rfl⟩ := split z
-    have e : ρ u (A g) = A g :=
-      (parts (agree (ρ u) ((SitedFieldEmbedding.id L).toPartialFieldEmb ⊤)) (fun _ _ _ n => ⟨⟨k n, trivial⟩, ρ.const u n⟩) ⟨⟨b, trivial⟩, h⟩ g p).2
-    refine (gen u _).symm.trans ?_
-    rw [← gen, ρ.apply_apply _ _ (fieldOf_self A g), Z'.real_comm, ρ.mul_apply _ _ (fieldOf_self A g), e]
-  have : N.Normal := ⟨fun u h g => mem _ (by rw [ρ.mul_apply _ _ b, ρ.mul_apply _ _ b, fix u h (ρ.mem g b)]; simp [b])⟩
-  have closed : IsClosed (N : Set Z') := by
-    convert isClosed_eq (ρ.continuous b) (continuous_const (y := B)); exact Set.ext fun u => ⟨fun h => fix u h b, mem u⟩
-  have le : N ≤ Z'.ker := fun u h => (m.pos u).symm.trans (stabiliser_le f high h)
-  let q := Z'.toQuotient N closed le
-  have eq u u' : q u = q u' ↔ ρ u B = ρ u' B := by
-    rw [← mul_inv_eq_one, ← map_inv, ← map_mul, Flow.toQuotient_eq_one]
-    exact ⟨fun h => by simpa [b] using congrArg (ρ u' ·) (fix _ h b), fun h => mem _ (by rw [ρ.mul_apply _ _ b, h]; simp [b])⟩
-  obtain ⟨A', e⟩ : ∃ A' : _ → L.Sub Unit, ∀ u, A' (q u) = ρ u B := ⟨fun z => ρ (surjInv q.surjective z) B, fun u => (eq ..).1 (surjInv_eq ..)⟩
-  have gen' u : ∀ z, ρ u (A' z) = A' (z * q u) := q.surjective.forall.2 fun z => by rw [← map_mul, e, e, ρ.mul_apply _ _ b]
-  have field : fieldOf A' = fieldOf A := by
-    refine le_antisymm (fieldOf_le.2 ⟨k, q.surjective.forall.2 fun u => e u ▸ ρ.mem u b⟩) (fieldOf_le.2 ⟨constants_le_fieldOf _, fun z => ?_⟩)
-    obtain ⟨g, t, p, rfl⟩ := split z
-    exact gen .. ▸ (parts (into (ρ (Z'.real t)) (fieldOf A')) (fun _ _ _ n => ⟨k n, by simpa only [ρ.const _ n] using constants_le_fieldOf A' n⟩)
-      ⟨b, by simp [← e]⟩ g p).2
-  have cont : UniformContinuous A' := Metric.uniformContinuous_iff.2 fun ε p => by
-    obtain ⟨δ, d, H⟩ := Metric.uniformContinuous_iff.1 (ρ.uniformContinuous b) ε p
-    refine ⟨δ, d, fun z z' l => ?_⟩
-    obtain ⟨u, rfl⟩ := q.surjective z
-    obtain ⟨u', rfl, h⟩ := Flow.exists_lift u z'
-    rw [e, e]; exact H (h.trans_lt l)
-  have sym : symmetries A' = .univ := Set.eq_univ_of_forall <| q.surjective.forall.2 fun u => ⟨(ρ u).restrict field.le, fun _ _ _ => ρ.const u, gen' u⟩
-  have code := code _ B b
-  simp only [← e] at code height lip eq
-  obtain ⟨L', _, φ, keeps, swaps, all⟩ := CodesHaveTestExtension.out L
-  obtain ⟨b, rich, sym, l⟩ := all _ (isCode_push q code cont)
-    (by simpa only [FiniteHeight, q.surjective.forall, q.exp_map] using height) sym
-  exact ⟨Z', _, i, q, ρ, A', inj, m.pos, range, fun _ => Flow.toQuotient_eq_one, gen, gen', field, q.surjective.forall₂.2 fun _ _ => (eq ..).2,
-    L', _, φ, b, rich, sym, keeps, swaps, fun h => l (lipschitz_push q (lip h))⟩
 
 end GaussianFoundations.Integers.Symmetry

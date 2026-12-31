@@ -134,10 +134,6 @@ inductive Letter (V : Type)
 def Letter.map {V V' : Type} (f : V → V') : Letter V → Letter V'
   | .t z T θ => .t (f z) T θ
   | .c ω γ => .c ω γ
-def Letter.IsAdmissibleLetter {V : Type} : Letter V → Prop
-  | .t _ T θ => T.Nonempty ∧ 0 ≤ θ
-  | .c ω γ => (∀ l, ω l ≤ 1) ∧ (∃ l, 1 / 2 ≤ ω l) ∧ 0 ≤ γ
-
 structure Scale where
   A : ℝ
   ε : ℝ

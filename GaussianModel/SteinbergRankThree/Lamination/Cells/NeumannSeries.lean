@@ -60,10 +60,6 @@ theorem taylorPoly_mul_smul {𝕜 : Coef} {θ f f' : Hs → Cl} {n y} (a : IsFn 
 def LeafSeparated (R R' : ℕ) (A : Set Gt) : Prop :=
   ∀ (u : Gt) (δ : Dˣ), u ∈ A → u * toGt δ ∈ A → ∀ z ∈ region Hs R, unitMat δ • z ∈ region Hs R' → δ = 1
 
-theorem exists_leafSeparated (R R') : ∃ B, ∀ A, Sparse B A → LeafSeparated R R' A :=
-  ⟨(ℓ ^ R' * ℓ ^ R) ^ 2 + 1, fun A s u δ a b z m m' => (s u 1).eq (by simpa) (by simpa) fun h => (h z).not_gt <| by
-    grw [map_one, one_smul, spread_le_height, mem_region_iff_height.1 m, mem_region_iff_height.1 m']; exact lt_add_one _⟩
-
 theorem Pieces.far {W A R R' z} (p : Pieces W A) (sp : LeafSeparated R R' A) {γ : Γ} {k k' g} (ne : k = k' → γ ≠ 1) (m : g ∈ p.Z k) (m' : γ • g ∈ p.Z k')
     (r : (unitMat (p.δ k'))⁻¹ • z ∈ region Hs R) : (unitMat (p.δ k))⁻¹ • γ⁻¹ • z ∉ region Hs R' := fun r' => by
   have o (k g) (m : g ∈ p.Z k) := p.cover.le (mem_iUnion_of_mem k (mem_image_of_mem _ m))

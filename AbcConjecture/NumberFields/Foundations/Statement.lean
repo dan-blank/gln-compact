@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.Foundations.Statement.AbcConjecture
+public import Mathlib
 
 @[expose] public section
 
@@ -14,9 +14,5 @@ noncomputable def ht (x : F) : ℝ := logHeight₁ x / finrank ℚ F
 noncomputable def normalizedLogRadical (x : F) : ℝ :=
   (∑ᶠ (v : HeightOneSpectrum (𝓞 F)) (_ : v.valuation F x ≠ 1 ∨ v.valuation F (x - 1) ≠ 1),
     log (Ideal.absNorm v.asIdeal)) / finrank ℚ F
-
-def HeightBoundAtDegree (d : ℕ) (ε A : ℝ) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ x : F, x ≠ 0 → x ≠ 1 →
-    ht x ≤ (1 + ε) * normalizedLogRadical x + A * (1 + log |(discr F : ℝ)|)
 
 end AbcVojtaHyperbolicity

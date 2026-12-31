@@ -44,7 +44,4 @@ def first (i : Fin (k + 2)) : ℝ := (if i = 0 then 1 else 0) - (k + 2 : ℝ)⁻
 
 def stretch (s : ℂ) : Module.End ℂ (Weights (k + 2)) := Capelli.translate (diag (s * first ·)) 1
 
-theorem stretch_apply (s) (u : Weights (k + 2)) (g) : stretch s u g = u fun i j => (s * first i).exp * g i j :=
-  (translate_apply ..).trans (congrArg u (by ext; simp [diag]))
-
 end FormsAsCovers.Summit.Tempered.Mean

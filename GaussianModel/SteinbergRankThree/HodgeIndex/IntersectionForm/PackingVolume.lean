@@ -1,6 +1,7 @@
 import GaussianModel.SteinbergRankThree.HodgeIndex.IntersectionForm.Serre
 import GaussianModel.SteinbergRankThree.HodgeIndex.IntersectionForm.MumfordRegularity
-import GaussianModel.SteinbergRankThree.HodgeIndex.Saturation.Main
+import GaussianModel.SteinbergRankThree.HodgeIndex.Saturation.Degree
+import GaussianModel.SteinbergRankThree.HodgeIndex.Saturation.GeneralPencils
 
 noncomputable section
 

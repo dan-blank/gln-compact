@@ -113,11 +113,4 @@ structure OnSums (A : Z → Subobject (ι.obj W)) where
 
 end
 
-def FamiliesHaveLimits : Prop := ∀ (Z : Flow) (F : Family Z) (ξ) (Λ : LimitCategory (fun _ => F.C) ξ), (∀ z, IsSubbundle (F.A z)) →
-  (∃ c, ∀ z, Statement.height (F.A z) ≤ c * Z.exp z) →
-    ∀ z, ∃ A : Subobject (Λ.strict.obj F.copies), IsSubbundle A ∧ Λ.HasSubobjectLimit (fun n => F.A (z * Z.real (ξ n))) A
-
-def CompletionsExist : Prop := ∀ (C P : Type) [SmallCategory C] [Abelian C] [MonoidalCategory C] [SymmetricCategory C] [Numbers C] [Statement.Rules C]
-  (τ : Twists C P), ∃ (L : Lin) (_ : World L) (K : Completion C L) (δ : PrimeDivisors L P), ∀ l h, Realizes τ δ (K.φ l h)
-
 end GaussianFoundations.Cat

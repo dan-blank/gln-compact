@@ -65,19 +65,6 @@ protected theorem IsDenom.pow (h : S.IsDenom D σ) (N : ℕ) : S.IsDenom (N • 
   | succ N i => rw [succ_nsmul, pow_succ]; exact i.mul h
 
 variable (S) in
-def CongruentToDegree (A : Set (Label n)) (θ : ℝ) (Z : Set S.R) (D D' : ℝ × ℝ) : Prop :=
-  ∃ E σ s₀, S.IsDenom E σ ∧ S.IsDenom (E + D - D') s₀ ∧ ∀ s ∈ Z, s ∈ S.sec D ∧ ∃ b ∈ S.sec D', S.Nearly A θ 0 (σ * s - s₀ * b)
-
-theorem CongruentToDegree.len_le {Z : Set S.R} (h : S.CongruentToDegree A θ Z D D') (E) : S.G (⨆ s ∈ Z, S.im s E) (S.null A θ) ≤ S.G (S.Γ (D' + E)) (S.null A θ) := by
-  obtain ⟨_, σ, s₀, d, d₀, k⟩ := h
-  rw [← d.len_map, ← d₀.len_map (S.Γ _), ← S.G.sup_self (.map (S.act s₀) _)]
-  refine S.G.mono_left ?_
-  simp only [Submodule.map_iSup, iSup_le_iff, ← im_mul]
-  rintro s m _ ⟨ξ, x, rfl⟩
-  obtain ⟨-, b, mb, near⟩ := k s m
-  exact Submodule.mem_sup.2 ⟨_, ⟨_, S.smul_mem mb x, rfl⟩, _, im_le_null near E ⟨ξ, x, rfl⟩, by simp [← mul_smul, ← add_smul]⟩
-
-variable (S) in
 def side (y : Bool) : S.R₁ →ₒ S.R := cond y S.fst S.snd
 
 def bidegree (y : Bool) (a b : ℝ) : ℝ × ℝ := cond y (a, b) (b, a)
@@ -143,14 +130,5 @@ theorem exists_scalar_identity (h : S.HasMonomials) (pw : 0 < w) (y : Bool) : �
     _, _, S.side y (S.Θ 1) ^ j, fun f => ((h.theta y).comm f).pow_left j, dτ.mul ((Θ !y).pow N), by convert (Θ y).pow j using 1; module, Set.forall_mem_image.2 fun s m => ⟨?_, ?_⟩⟩
   · exact ((tame s m).2.2 y).tensorPow_eq_pow (fr := (exists_frame ()).choose) N ▸ tensorPow_mem_sec (side_mem (tame s m).1 y) N
   · rw [mul_assoc, ← ((h.theta !y).comm _).mul_pow, ← (((mono s m).comm τ).pow_left N).eq]; exact key s m
-
-theorem trade (h : S.HasMonomials) (pw : 0 < w) (y : Bool) : ∃ β ∈ 𝓝 (1 : Label n), ∀ θ, ∀ᶠ N : ℕ in atTop, ∀ A ⊆ β, ∀ a b, w * N < a → 0 < b →
-    S.length A θ (bidegree y (a + N) b) ≤ S.length A θ (bidegree y (a + w * N) (b + (1 + w) * N)) := by
-  refine (exists_scalar_identity h (half_pos pw) y).imp fun β k => ⟨k.1, fun θ => (k.2 θ).mono fun N ⟨Z, _, gen, D, l, E, σ, s₀, _, d, d₀, t⟩ A sub a b pa pb => ?_⟩
-  have pos : 0 ≤ w / 2 * N := by positivity
-  have key := CongruentToDegree.len_le ⟨E, σ, s₀, d, d₀, fun s m => ⟨(t s m).1, (t s m).2.imp fun _ x => ⟨x.1, x.2.subset sub⟩⟩⟩ (bidegree y (a + w / 2 * N) b)
-  replace key := ENNReal.toReal_mono (ne_top le_rfl) ((S.G.triangle ..).trans ((add_le_add (gen a b (by linarith) pb).le key).trans (zero_add _).le))
-  rw [im, (IsDenom.theta (by cases y <;> simp [bidegree, Prod.le_def, pos])).len_map, ← length_eq, ← length_eq] at key
-  exact key.trans (length_mono le_rfl le_rfl ((add_le_add l le_rfl).trans (by cases y <;> constructor <;> simp [bidegree] <;> linarith)))
 
 end FormsAsCovers.Blur.Diagonal.Square

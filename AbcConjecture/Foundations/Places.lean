@@ -8,7 +8,7 @@ public import AbcConjecture.Foundations.Places.ArithmeticDataOfModel
 public import AbcConjecture.Foundations.Places.Degree
 public import AbcConjecture.Foundations.Places.DegreeExistence.InvariantDegree
 public import AbcConjecture.Foundations.Places.Heights
-public import AbcConjecture.Foundations.Places.FiberAdditivity
+import AbcConjecture.Foundations.HarderNarasimhan.Additivity
 public import AbcConjecture.Foundations.Places.Real.Existence
 public import AbcConjecture.Foundations.Places.FiberBounds.AbcPointBound.LowerBound
 public import AbcConjecture.Foundations.Places.FiberBounds.Contact.Fiber

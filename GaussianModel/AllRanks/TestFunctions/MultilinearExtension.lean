@@ -39,29 +39,6 @@ theorem BoundedAt.mono {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {T 
 
 def synth (v : WaveIndex ι → F) (φ : Test ι 𝕜) : F := ∑' j, coeff j φ • v j
 
-def WaveIndex.Moderate (v : WaveIndex ι → F) (N k : ℕ) (M : ℝ) : Prop := N ≠ 0 ∧ ∀ j : WaveIndex ι, j.Fits N → ‖v j‖ ≤ M * j.size ^ k
-
-namespace WaveIndex.Moderate
-
-variable {v : WaveIndex ι → F} {φ ψ : Test ι 𝕜}
-
-theorem nonneg (h : Moderate v N k M) : 0 ≤ M := by simpa [size] using (norm_nonneg _).trans (h.2 0 (by simp [Fits]))
-
-theorem term_le (h : Moderate v N k M) (d : φ.level ∣ N) (j) : ‖coeff j φ • v j‖ ≤ M * (j.size ^ k * ‖coeff j φ‖) := by
-  obtain z | z := eq_or_ne (coeff j φ) 0
-  · simp [z]
-  · grw [norm_smul, h.2 j ((fits_of_coeff z).imp (lattice_inv_le d h.1 ·) (lattice_inv_le d h.1 ·)), mul_comm, mul_assoc]
-
-variable [CompleteSpace F]
-
-theorem hasSum (h : Moderate v N k M) (d : φ.level ∣ N) : HasSum (fun j => coeff j φ • v j) (synth v φ) :=
-  (((φ.summable_coeff k).mul_left M).of_norm_bounded (h.term_le d)).hasSum
-
-theorem add (h : Moderate v N k M) (a : φ.level ∣ N) (b : ψ.level ∣ N) : synth v (φ + ψ) = synth v φ + synth v ψ :=
-  (tsum_congr fun j => by rw [map_add, add_smul]).trans ((h.hasSum a).add (h.hasSum b)).tsum_eq
-
-end WaveIndex.Moderate
-
 def extend (T : (κ → Test ι ℝ) → F) (Ψ : Test (ι × κ) 𝕜) : F := synth (fun j => T fun c => modulatedWindow (j.part (·, c))) Ψ
 
 theorem WaveIndex.size_part_le (j : WaveIndex ι) {f : κ → ι} (h : f.Injective) : (j.part f).size ≤ j.size := by

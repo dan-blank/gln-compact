@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Statements.Correspondences.SingleClosure
+import AnabelianGeometry.Foundations.Curves.AffineCurves.Defs
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Statement
 
 noncomputable section
 

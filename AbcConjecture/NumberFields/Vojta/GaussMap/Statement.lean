@@ -42,10 +42,6 @@ def rhs {F : Type} [Field F] [NumberField F] (ε : ℝ) (C : ℕ → ℝ) (x : S
 def Exceptional {F : Type} [Field F] (e : ℕ) (x : S.σ ⊕ S.ν → F) : Prop :=
   ∃ H : MvPolynomial S.σ ℤ, H ≠ 0 ∧ Small (S.β ∘ Sum.inl) e H ∧ aeval (x ∘ Sum.inl) H = 0
 
-def Bound (ε : ℝ) (e : ℕ) (C : ℕ → ℝ) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F), S.Hyp x v →
-    S.Exceptional e x ∨ logHeight (S.plucker v) ≤ S.rhs ε C x
-
 def IsLead (lead : S.B → S.σ) : Prop := ∀ s, S.β (.inl (lead (S.β (.inl s)))) = S.β (.inl s)
 
 def NormalAt {F : Type} [Field F] (lead : S.B → S.σ) (x : S.σ ⊕ S.ν → F) : Prop :=
@@ -82,41 +78,18 @@ structure Model (lead : S.B → S.σ) : Type 1 where
 def Model.gen {S : System} {lead : S.B → S.σ} (M : S.Model lead) (l : S.σ ⊕ S.ν) : Algebra.adjoin ℚ (Set.range M.X) :=
   ⟨M.X l, Algebra.subset_adjoin (Set.mem_range_self l)⟩
 
-def Covering (lead : S.B → S.σ) : Prop :=
-  ∃ (k : ℕ) (M : Fin k → S.Model lead), ∀ G : (j : Fin k) → Finset (M j).P.K, ∃ (e : ℕ) (H : MvPolynomial S.σ ℤ),
-    H ≠ 0 ∧ Small (S.β ∘ Sum.inl) e H ∧ ∀ (F : Type) [Field F] [NumberField F] (x : S.σ ⊕ S.ν → F)
-      (v : S.σ → S.σ ⊕ S.ν → F), S.Hyp x v → S.NormalAt lead x → aeval (x ∘ Sum.inl) H ≠ 0 →
-      ∃ (j : Fin k) (z : Point (M j).P.K F), (∀ g ∈ G j, g ∈ z.A) ∧ (∀ q : ℚ, (q : (M j).P.K) ∈ z.A) ∧
-        ∀ l, ∃ h : (M j).X l ∈ z.A, z.φ ⟨_, h⟩ = x l
-
 end System
 
 open System
 
-def Systems : Prop :=
-  (∀ S : System, ∀ ε > (0 : ℝ), ∃ (e : ℕ) (C : ℕ → ℝ), S.Bound ε e C) → Gauss
-
 def BlocksWithoutFree : Prop := ∀ (S : System) (F : Type) [Field F] (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F),
   S.Hyp x v → ∀ l, (∀ s, S.β (.inl s) ≠ S.β l) → x l = 0
-
-def Components : Prop := ∀ (S : System) (lead : S.B → S.σ), S.IsLead lead →
-  ∃ (k : ℕ) (M : Fin k → S.Model lead), ∀ (F : Type) [Field F] [NumberField F] (x : S.σ ⊕ S.ν → F)
-    (v : S.σ → S.σ ⊕ S.ν → F), S.Hyp x v → S.NormalAt lead x →
-    ∃ (j : Fin k) (φ : Algebra.adjoin ℚ (Set.range (M j).X) →ₐ[ℚ] F), ∀ l, φ ((M j).gen l) = x l
 
 def Exit : Prop := ∀ (S : System) (lead : S.B → S.σ), S.IsLead lead → ∀ (M : S.Model lead) (G : Finset M.P.K),
   ∃ (e : ℕ) (H : MvPolynomial S.σ ℤ), H ≠ 0 ∧ Small (S.β ∘ Sum.inl) e H ∧
     ∀ (F : Type) [Field F] [NumberField F] (φ : Algebra.adjoin ℚ (Set.range M.X) →ₐ[ℚ] F),
       aeval (fun s => φ (M.gen (.inl s))) H ≠ 0 → ∃ z : Point M.P.K F, (∀ g ∈ G, g ∈ z.A) ∧
         (∀ q : ℚ, (q : M.P.K) ∈ z.A) ∧ ∀ l, ∃ h : M.X l ∈ z.A, z.φ ⟨_, h⟩ = φ (M.gen l)
-
-def PlacesBound : Prop := ∀ (S : System) (lead : S.B → S.σ), S.IsLead lead → ∃ c : ℝ,
-  ∀ (F : Type) [Field F] [NumberField F] (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F), S.Hyp x v →
-    S.NormalAt lead x → ∃ (a : InfinitePlace F → S.Frame) (b : FinitePlace F → S.Frame),
-      (∀ w, S.frameJac lead x v (a w) ≠ 0 ∧ ∀ t, S.frameU lead x (a w) t ≠ 0) ∧
-      (∀ w, S.frameJac lead x v (b w) ≠ 0 ∧ ∀ t, S.frameU lead x (b w) t ≠ 0) ∧
-      logHeight (S.plucker v) ≤ frameSum (S.frameJac lead x v) (S.frameU lead x) a b +
-        ∑ s, blockHeight S.β x (S.β (.inl s)) + c * finrank ℚ F
 
 def HeightOfBlocks : Prop := ∀ (ι B F : Type) [Fintype ι] [Fintype B] [DecidableEq B] [Field F] [NumberField F]
   (β : ι → B) (x : ι → F) (m : ℕ) (y : Fin (m + 1) → F), y 0 = 1 → (∀ j, y j = 1 ∨ ∃ l, y j = x l) →

@@ -1,6 +1,7 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Conjugates
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Liouville
-import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Basic
+import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Substitution
+import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Liouville
 
 set_option autoImplicit false
 

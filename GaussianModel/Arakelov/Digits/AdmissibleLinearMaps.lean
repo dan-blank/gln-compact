@@ -106,20 +106,4 @@ theorem pi [Fintype α] {K : α → ∀ i, Submodule k (V i → A)} (h : ∀ a, 
 
 end Framed
 
-theorem exists_contraction {K : ℕ → ∀ i, Submodule k (V i → A)} {L : ∀ i, Submodule k (V i → A)} {d : ∀ i, Module.End k (V i → A)} (framed : ∀ q, Framed u (K q))
-    (le : ∀ i, K 0 i ≤ L i) (anti : ∀ q i, K (q + 1) i ≤ K q i) (tidy : Tidy u (d ·)) (dd : ∀ i x, d i (d i x) = 0) (mem : ∀ i, ∀ x ∈ L i, d i x ∈ L i) (up : ∀ q i, ∀ x ∈ K q i, d i x ∈ K (q + 1) i)
-    {N} (top : ∀ i, K N i = ⊥) (exact : Covers u (d ·) (L ·) fun i => {x | x ∈ L i ∧ d i x = 0}) :
-    ∃ H : ∀ i, Module.End k (V i → A), Tidy u (H ·) ∧ (∀ i x, H i x ∈ L i) ∧ ∀ i, ∀ x ∈ K 0 i, d i (H i x) + H i (d i x) = x := by
-  induction N generalizing K with
-  | zero => exact ⟨0, .zero, by simp, by simp [top]⟩
-  | succ N ih =>
-    obtain ⟨H, t, m, e⟩ := ih (K := (K <| · + 1)) (fun _ => framed _) (fun i => (anti 0 i).trans (le i)) (fun _ => anti _) (fun _ => up _) top
-    obtain ⟨P, p, into, fix⟩ := (framed 1).proj
-    obtain ⟨s, ts, ms, es⟩ := (framed 0).lift (g := fun i => 1 - d i * H i - H i * d i) exact ((Tidy.id.sub (tidy.comp t)).sub (t.comp tidy))
-      fun i x z => ⟨sub_mem (sub_mem (le _ z) (mem _ _ (m ..))) (m ..), by simpa [dd, sub_eq_zero] using (e i _ (up 0 i x z)).symm⟩
-    refine ⟨fun i => H i + s i * (1 - P i), t.add (ts.comp (Tidy.id.sub p)), fun i x => add_mem (m ..) (ms ..), fun i x z => ?_⟩
-    have := e i _ (into i x)
-    simp [fix i _ (up 0 i x z), es i x z, es i _ (anti 0 i (into i x))]
-    linear_combination this
-
 end Arakelov.Digit

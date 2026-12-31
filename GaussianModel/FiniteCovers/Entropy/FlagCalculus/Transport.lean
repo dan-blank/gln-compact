@@ -113,30 +113,7 @@ theorem total (t) : G.gate δ • M.total t = N.total t := by
   rw [total_eq_line, N.total_eq_line, aut_line, total_one, total_one, h.flag, smul_total_eq, total_neg_one_eq]; congr 2; ext x y
   simp only [Setoid.ker_def, Lens.rest_eq_iff, Equiv.eq_symm_apply, ← h.set, ← h.get, Equiv.apply_symm_apply]
 
-theorem gate (γ) : G.gate δ * M.gate γ * (G.gate δ)⁻¹ = N.gate γ := by
-  simp only [mul_inv_eq_iff_eq_mul, Model.gate, MonoidHom.comp_apply, ← map_mul]
-  exact congrArg _ (Subtype.ext (Equiv.ext fun s => by simp [h.get, h.set]))
-
 end Moves
-
-theorem exists_split {B : Type} (M : Model G (A × B)) : ∃ (τ : Aut L) (U : Set Site), C (Aut.graph τ) ∧ On G.sites (Aut.graph τ) ∧
-    ((∀ k : Setoid A, (τ • (M.restrict .fst).flag (Quotient.mk k)).In (On U ·)) ∧ (∀ t, (τ • (M.restrict .fst).total t).In (On U ·)) ∧
-      ∀ γ, On U (Aut.graph (τ * (M.restrict .fst).gate γ * τ⁻¹))) ∧
-    (∀ k : Setoid B, (τ • (M.restrict .snd).flag (Quotient.mk k)).In (On Uᶜ ·)) ∧ (∀ t, (τ • (M.restrict .snd).total t).In (On Uᶜ ·)) ∧
-      ∀ γ, On Uᶜ (Aut.graph (τ * (M.restrict .snd).gate γ * τ⁻¹)) := by
-  have fresh {A} (M : Model G A) (T) := have := M.finite; have := M.nonempty; exists_fresh G A T
-  obtain ⟨S, _, a, -⟩ := fresh (M.restrict .fst) ∅
-  obtain ⟨T, _, b, d⟩ := fresh (M.restrict .snd) S
-  obtain ⟨P, e, f⟩ := a.exists_prod b d
-  obtain ⟨δ, h⟩ := exists_moves M P
-  have key {A} {M N : Model G A} {T U} (h : Moves δ M N) (w : N.Within T) (l : G.sitesOf T ⊆ U) :
-      (∀ k : Setoid A, (G.gate δ • M.flag (Quotient.mk k)).In (On U ·)) ∧ (∀ t, (G.gate δ • M.total t).In (On U ·)) ∧
-        ∀ γ, On U (Aut.graph (G.gate δ * M.gate γ * (G.gate δ)⁻¹)) := by
-    simp only [h.flag, h.total, h.gate]
-    exact ⟨fun k a => On.mono (N.sited_flag w.1 _ a) l, fun t a => On.mono (N.sited_total w.1 w.2 t a) l, fun γ => On.mono (G.on_gate
-      ⟨fun s => (w.2 _).writes s, fun {s s'} e => by simpa [w.1 e] using (w.2 (γ (N.lens.get s'))).reads e⟩) l⟩
-  exact ⟨_, _, G.const_gate δ, G.on_sites_graph_gate δ, key (h.restrict _) (e ▸ a) le_rfl,
-    key (h.restrict _) (f ▸ b) (G.disjoint_sitesOf (Finset.disjoint_coe.2 d)).subset_compl_left⟩
 
 variable {k k'} in
 theorem joint_hidden (h : k.FactorsThrough k') : joint (M.flag k) (M.hidden k') = (M.flag k).law.prod (M.hidden k').law := by

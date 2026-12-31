@@ -40,20 +40,6 @@ theorem Space.HasRank.pos (h : S.HasRank a) : 0 < a :=
   have := h.1.nontrivial
   ENNReal.ofReal_pos.1 (h.2 ▸ pos_iff_ne_zero.2 (by simp))
 
-theorem exists_hasRank (rich : (⊤ : SubField Ω).Rich) (pos : 0 < a) : ∃ Q : Space Ω, Q.HasRank a := by
-  obtain ⟨n, l⟩ := exists_nat_gt a
-  have o := pos.trans l
-  obtain ⟨X, -, -, e⟩ := Class.Ample.exists_rk (P := (⊤ : Class Ω)) (t := a / n) ⟨⟨Class.closed_top, fun _ _ => id⟩, rich.packings⟩
-    Set.countable_empty (by positivity) ((div_le_one o).2 l.le)
-  let Q : Space Ω := ⟨Fin n, ⊥, .of id (X.pow (Fin n)), bot_le⟩
-  have r : (⊤ : Q.Sub).rank = .ofReal a := by
-    change (Ind.of id (X.pow (Fin n))).excess ⊥ = _
-    rw [Ind.excess_of, Ind.part_bot Function.injective_id]; congr 1
-    simp [exc, e, rk_bot]; field_simp
-  refine ⟨Q, ⟨inferInstanceAs (Finite (Fin n)), fun h => ?_⟩, r⟩
-  rw [show (⊤ : Q.Sub) = ⊥ from Subtype.ext h.symm, Space.Sub.rank_bot] at r
-  exact (ENNReal.ofReal_pos.2 pos).ne r
-
 namespace Flags
 
 theorem StrictlyIsomorphic.isomorphic : StrictlyIsomorphic A A' → Isomorphic A A' := fun ⟨_, _, _, j, g, _⟩ => ⟨_, _, _, j, ⟨g⟩⟩
@@ -91,22 +77,6 @@ theorem HasGraph.strict (h : HasGraph A A') (rich : (⊤ : SubField Ω).Rich) : 
   h.choose_spec.isStraightGraph.isomorphic rich IsLine.tripod IsLine.tripod
 
 theorem HasGraph.isomorphic (h : HasGraph A A') (rich : (⊤ : SubField Ω).Rich) : Isomorphic A A' := (h.strict rich).isomorphic
-
-theorem proposition42 (A : Flags Ω) [A.IsLine] : A.LineUniquenessAndRescaling where
-  unique := IsGraph.unique IsLine.tripod IsLine.tripod
-  straight := IsGraph.isStraightGraph
-  hasGraph := Isomorphic.hasGraph
-  isomorphic rich h := h.strict rich
-  symm := .symm
-  trans := .trans
-  rescale := isLine_rescale A
-  space := exists_hasRank
-  ofHasRank h := by
-    have p := h.pos
-    obtain ⟨s, r⟩ := h
-    have := isLine_times A s
-    refine ⟨isLine_rescale _ p, ?_, hasGraph_rescale p (hasGraph_times A s)⟩
-    rw [this.tripod.unit_rescale p, (carries_times s A).unit, size, r, ENNReal.toReal_ofReal p.le, mul_div_cancel_left₀ _ p.ne']
 
 theorem Symmetry.exists_point (g : A.Symmetry) (z : A.Point) : ∃ w : A.Point, g.Takes z.step w.step := by
   have := isLine_times A g.spectators.1; have := isLine_times A g.spectators.2

@@ -1,6 +1,9 @@
 import GaussianModel.FormsAsCovers.GenericFibre.TestFunctions.NearlyExactCohomology
 import GaussianModel.FormsAsCovers.GenericFibre.TestFunctions.Defs
-import GaussianModel.FormsAsCovers.GenericFibre.TestFunctions.ExtensionToComplexes
+import GaussianModel.FormsAsCovers.GenericFibre.Descent.RoofLayers
+import GaussianModel.FormsAsCovers.HallTheorem.Gluing.RankLift
+import GaussianModel.FormsAsCovers.ShearedStability.RankBounds.SubobjectBounds
+import GaussianModel.FormsAsCovers.ShearedStability.Slopes
 import GaussianModel.FormsAsCovers.GenericFibre.Band.Nodes
 
 noncomputable section

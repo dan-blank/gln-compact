@@ -1,5 +1,9 @@
 import ForMathlib.Polynomial.Divisibility.Relations
-import ForMathlib.Field.Transcendence.Derivation
+import ForMathlib.Derivation.Unramified
+import ForMathlib.Polynomial.Multivariate.Descent
+import ForMathlib.Field.Transcendence.Dimension
+import ForMathlib.Field.Embedding
+import ForMathlib.LinearAlgebra.BaseChange.Basic
 import ForMathlib.Compatibility02.Lemmas
 later_mathlib
 

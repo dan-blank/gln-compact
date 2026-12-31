@@ -44,14 +44,6 @@ theorem Fibre.HasPackings.exists_excess_eq (pk : B.HasPackings) (X X' : F.Sub ι
   rw [← Lin.Sub.sup_eq_map, rk_prod, inf_comm, z.x.rk_eq X] at a
   rw [← h, excess_eq_rank_sub_rank_inf₂ (z.j _), z.j.rk_eq, b, Lax.map_prod, exc]; linarith
 
-theorem Fibre.HasPackings.excess_le_of_type_le (pk : B.HasPackings) {z z' : B.Pt} (l : z.type ≤ z'.type) (X : F.Sub ι) (Y) :
-    exc (z.x X) (z.j Y) ≤ exc (z'.x X) (z'.j Y) := by
-  obtain ⟨t, c, p, h⟩ := pk.exists_test X Y
-  rw [excess_swap₂, excess_swap₂ (z'.j Y), h, h]; simpa using mul_le_mul_of_nonneg_left (l t) p
-
-theorem Fibre.HasPackings.leOn (pk : B.HasPackings) {z z' : B.Pt} (l : z.type ≤ z'.type) (s) : z.LeOn s z' := fun _ _ C g X _ => by
-  simpa only [Lax.map_pi, Galois.Point.map_perm] using pk.excess_le_of_type_le l (pi fun i => perm (g i) (C i)) X
-
 theorem Fibre.HasPackings.fibre (pk : B.HasPackings) (z : B.Pt) : z.fibre.HasPackings := fun ι _ _ =>
   (pk ι).imp fun _ ⟨p, m, q⟩ => ⟨p, m, show IsPacking (z.x _) from z.const m ▸ q.hom z.j.toHom⟩
 

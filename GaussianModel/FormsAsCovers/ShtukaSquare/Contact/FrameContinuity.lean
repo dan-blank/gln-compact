@@ -41,9 +41,6 @@ def Lossless : Prop := ∀ t : FarTest L n, ∀ᶠ g in fresh t.Frames, ∀ θ, 
 variable (T T') in
 def Moves : Prop := ∀ θ w l, dist (red θ (T w l)) (red θ (T' w l)) ≤ 2 * θ * (bulk l.1 / w)
 
-theorem Exact.lossless {y : SitedFieldEmbedding k (lin E)} (h : Exact y) (j : SitedFieldEmbedding (Const L) k) (T : FarModel k n) : Lossless (y.comp j) fun w l => y (T w l) :=
-  fun t => .of_forall fun g θ => by simpa [Layout.input, spread, Layout.kernels, SitedFieldEmbedding.map_perm] using h.loss (θ := θ) (t.input T g) (j t.coeff)
-
 namespace Moves
 
 variable (m : Moves T T')

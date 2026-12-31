@@ -190,8 +190,6 @@ end Has
 namespace GeneratesAndVanishes
 variable {h : Set (B.Arc × ℝ≥0)}
 
-theorem zero (u : U.Over k ⊤) : GeneratesAndVanishes ζ h U 0 0 := let ⟨v, q⟩ := Has.top u; ⟨_, v, q, le_rfl, fun p _ => by simpa using q.short_le p.1 le_rfl⟩
-
 theorem mono (d : GeneratesAndVanishes ζ h U s e) (p : 0 ≤ t) (l : t ≤ s) (m : e ≤ e₁) : GeneratesAndVanishes ζ h U t e₁ :=
   let ⟨_, _, q, a, b⟩ := d; ⟨_, _, q, a.trans m, fun o n => (q.ratio (by positivity) (by gcongr) (b o n)).trans (by gcongr)⟩
 

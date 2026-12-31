@@ -1,4 +1,4 @@
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.ExplicitFormula.Formula
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Statement.Sequences
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.EulerFactors.LFunctions.SparseMultiplicities
 
 noncomputable section
@@ -6,10 +6,6 @@ namespace AutomorphicGLn.Input.Continuation
 open Complex Filter Topology Set MeasureTheory GaussianFoundations.Zeros GaussianFoundations.Zeros.LFun
 
 variable {a : ℝ → ℂ} {n : ℝ → ℕ} {d : ℝ} {s z : ℂ}
-
-theorem norm_k2_mono {ξ : ℝ} (hξ : 0 < ξ) (h : z.re ≤ s.re) : ‖k2 s ξ‖ ≤ ‖k2 z ξ‖ := by
-  simp only [k2, norm_div, norm_mul, norm_exp]; gcongr _ * Real.exp ?_ / _
-  simp; gcongr
 
 variable {b : ℕ → ℂ} {p : ℕ} {δ : ℝ}
 

@@ -74,19 +74,6 @@ theorem IsCochain.twist {f : GL (Fin 3) ℚ_[p] → ℂ} (h : IsCochain f) (χ :
   iwahori s k m := by rw [h.iwahori s k m]; simp [(mem_maximalAt.1 (iwahoriAt_le m)).2]
   sum s n l := by simp [← Finset.mul_sum, ← mul_add, h.sum s n l]
 
-theorem IsCochain.average {f : GL (Fin 3) ℚ_[p] → ℂ} (h : IsCochain f) (c : ∀ s, f (s * rotationAt p ^ 3) = f s) :
-    IsHarmonic fun s => f s + f (s * rotationAt p) + f (s * rotationAt p ^ 2) where
-  iwahori s k m := by
-    have a (n : ℕ) : f (s * k * rotationAt p ^ n) = f (s * rotationAt p ^ n) := by
-      rw [← h.iwahori (s * rotationAt p ^ n) _ ((conj_pow_mem n).2 m)]; group
-    rw [a 2, h.iwahori s k m, ← pow_one (rotationAt p), a 1]
-  rotation s := by rw [mul_assoc, mul_assoc, ← pow_two, ← pow_succ', c]; ring
-  sum s := by
-    have a := h.sum s 0 (by simp)
-    have b := h.sum s 1 (by simp)
-    simp only [Finset.sum_add_distrib, pow_zero, pow_one, mul_one] at a b ⊢
-    linear_combination a + b + h.sum s 2 (by simp)
-
 variable (p) in
 def reverseAt : GL (Fin 3) ℚ_[p] := ⟨!![0, 0, 1; 0, 1, 0; 1, 0, 0], !![0, 0, 1; 0, 1, 0; 1, 0, 0], by simp [one_fin_three], by simp [one_fin_three]⟩
 
@@ -157,23 +144,5 @@ theorem isCochain (i : ∀ s, ∀ k ∈ iwahori v, φ (s * k) = φ s) (h : ∀ s
     rw [hecke_equiv θ m i, hecke, finsum_out_eq_sum (f := fun x => φ (_ * θ x)) (fun x k o => by rw [map_mul θ, ← mul_assoc, i _ _ ((m k).2 o)])
       bijOn_adjacentAt, eq_neg_iff_add_eq_zero, add_comm] at a
     simpa only [e, ← map_mul, mul_assoc, mul_inv_cancel_left] using a
-
-theorem hasSatake {α : Fin 3 → ℂ} (i : ∀ s, ∀ k ∈ maximal v, φ (s * k) = φ s) (h : ∀ s (m : GL (Fin 3) (v.adicCompletion E)),
-    let T := hecke (maximal v) m fun x => φ (s * x)
-    (m.1 = .diagonal ![(p : v.adicCompletion E), 1, 1] → T = pnorm v * (α 0 + α 1 + α 2) * φ s) ∧
-    (m.1 = .diagonal ![(p : v.adicCompletion E), p, 1] → T = pnorm v * (α 0 * α 1 + α 0 * α 2 + α 1 * α 2) * φ s) ∧
-    (m.1 = .diagonal ![(p : v.adicCompletion E), p, p] → T = α 0 * α 1 * α 2 * φ s)) : HasSatake (fun s => φ (glEquiv ψ s)) α where
-  unramified s k m := by rw [map_mul, i _ _ ((mem_maximal iso k).2 m)]
-  sum s n := by
-    simp only [map_mul]
-    refine (hecke_equiv _ (mem_maximal iso) i _ _).symm.trans ?_
-    have a := h (glEquiv ψ s) (glEquiv ψ (minusculeAt p n))
-    have d : (glEquiv ψ (minusculeAt p n)).1 = .diagonal fun j => ψ (if j.1 < n then p else 1) := diagonal_map (map_zero ψ)
-    simp only [d, pnorm_eq iso, diagonal_eq_diagonal_iff, Fin.forall_fin_succ] at a
-    fin_cases n
-    · rw [show minusculeAt p _ = 1 from Units.ext (by simp [minusculeAt]), map_one]
-      refine (finsum_out_eq_sum (f := fun x => φ (glEquiv ψ s * x)) (T := {()}) (m := fun _ => 1) (fun x k o => by rw [← mul_assoc, i _ _ o])
-        (bijOn_orbit (fun _ _ => ⟨1, by simp⟩) (by simp) (by simp))).trans (by simp)
-    exacts [a.1 (by simp), a.2.1 (by simp), a.2.2 (by simp)]
 
 end SteinbergRankThree.Forms

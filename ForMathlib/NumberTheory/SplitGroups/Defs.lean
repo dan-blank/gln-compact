@@ -93,18 +93,7 @@ theorem eval_smul (w : ExtendedWeyl P) (x : Apartment P) (α : ι × ℤ) :
 
 end ExtendedWeyl
 
-def affineWeyl : Subgroup (ExtendedWeyl P) := Subgroup.closure (Set.range (ExtendedWeyl.reflection P))
-
 variable {P} (b : P.Base)
-
-def IsPosAffine (α : ι × ℤ) : Prop := 0 < α.2 ∨ α.2 = 0 ∧ b.IsPos α.1
-
-def SimpleAffine : Type _ :=
-  {α : ι × ℤ // IsPosAffine b α ∧
-    ∀ β, IsPosAffine b β → β ≠ α → IsPosAffine b (ExtendedWeyl.reflection P α • β)}
-
-def SimpleAffine.reflection (α : SimpleAffine b) : affineWeyl P :=
-  ⟨.reflection P α.1, Subgroup.subset_closure ⟨_, rfl⟩⟩
 
 section Hecke
 

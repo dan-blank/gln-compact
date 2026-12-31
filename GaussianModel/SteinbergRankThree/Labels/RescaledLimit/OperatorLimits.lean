@@ -78,11 +78,6 @@ theorem rk_le : HasOperatorLimit₂ V a b → (∀ᶠ i in 𝒰, rk (a i).range 
     have k {L : Lin} (f : L.Map Unit Unit) : f.range = f.graph.map .snd := by simp [Lin.Map.range, Lin.Map.image, relImage]
     rw [k, ← h]; exact V.rk_map_lim_le (by filter_upwards [e, l] with i e l; rwa [e, ← k])
 
-theorem eq_of_near (h : HasOperatorLimit₂ V a b) (k : HasOperatorLimit₂ V a' b') (l : ∀ ε > 0, ∀ᶠ i in 𝒰, rk (a i - a' i).range ≤ ε) : b = b' := by
-  have z : (b - b').range = ⊥ := rk_eq_zero.1 ((rk_nonneg _).antisymm' (le_of_forall_gt_imp_ge_of_dense fun ε p => (h.sub k).rk_le (l ε p)))
-  ext x : 1
-  exact sub_eq_zero.1 (mem_bot.1 (z.le (Lin.Map.mem_image.2 ⟨x, by simp⟩)))
-
 end HasOperatorLimit₂
 
 variable (V)

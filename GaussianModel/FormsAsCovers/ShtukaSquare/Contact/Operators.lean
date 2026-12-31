@@ -100,9 +100,6 @@ theorem Exact.v_nonneg {y : SitedFieldEmbedding k (lin E)} (h : Exact y) (a : Op
   rw [Valued.Basic.inverse_eq (mul_eq_one_symm e), neg_zero] at w
   simpa using le_v_sub w p
 
-theorem Exact.within {y : SitedFieldEmbedding k (lin E)} (h : Exact y) (a : (Op k)ˣ) : Within 0 0 (value y a) :=
-  within_of_mul_eq_one (b := value y a⁻¹.1) (by simp [← map_mul]) (h.v_nonneg _) (by simpa using h.v_nonneg _)
-
 theorem matrix_congruence (a : Op (Sht (matrices L) n)) (p : 0 < ε) : ∃ θ > 0, ∀ (E : Type) [VField E] (y x : SitedFieldEmbedding (Sht (matrices L) n) (lin E)),
     IsContact y x → rks θ (value y a - value x a) < ε := by
   obtain ⟨θ, l⟩ := (eventually_modulus_lt a.graph p).exists

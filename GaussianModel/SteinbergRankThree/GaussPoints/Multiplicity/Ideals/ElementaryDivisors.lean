@@ -13,8 +13,6 @@ variable {F : Lin} [Tensor F] {k : SubField F} {B : Fibre k} (w : B.Arc) {N A N'
 
 theorem cdf_mono (l : I ≤ J) (h : s ≤ t) : w.cdf N A I s ≤ w.cdf N A J t := expProb_mono (lat_mono (w.j.mono l)) h
 
-theorem intervalIntegrable_cdf : IntervalIntegrable (w.cdf N A I) volume s t := Monotone.intervalIntegrable fun _ _ => w.cdf_mono le_rfl
-
 @[simp] theorem cdf_perm (g) : w.cdf (perm g N) (perm g A) (perm g I) = w.cdf N A I := by
   refine .trans ?_ (expProb_move g ..)
   rw [cdf, ← Hom.map_inf, w.x.map_perm, w.x.map_perm, w.j.map_perm, Hom.map_sup, move_lat, move_lat, move_sub]
@@ -54,27 +52,6 @@ theorem cdf_sup_le' (j : J ≤ B.c N) : w.cdf N A (I ⊔ J) t ≤ w.cdf N A I t 
 
 set_option linter.unusedSectionVars false in
 theorem cdf_sup_le (j : J ≤ B.c N) : w.cdf N A (I ⊔ J) t ≤ w.cdf N A I t + w.cdf N A J t := w.cdf_sup_le' n j
-
-theorem excMod_eq_integral_cdf (z : 0 ≤ θ) : excMod θ (w.j I) (w.x (N ⊓ A)) = exc N A * (∫ u in 0..θ, w.cdf N A I u) / θ := by
-  have l := w.lat_le_source n i
-  rw [← w.latticeRank_target_eq_excess, cdf, ← len_twist_eq_intervalIntegral (by rw [twist_zero]; exact le_sup_of_le_left l) z, Hom.map_sup, twist_sub, twist_lat, sup_comm,
-    inf_comm _ (ball θ), ← sup_inf_assoc_of_le _ (sub.mono (w.x.mono inf_le_left)), len_inf_of_le (l.trans (lat_le_sub _)), excMod]
-
-theorem potential_eq_integral_cdf (p : 0 < exc N A) (z : 0 ≤ θ) : w.potential θ N A I = 1 - (∫ u in 0..θ, w.cdf N A I u) / θ := by
-  rw [potential, w.excMod_eq_integral_cdf n i z, mul_div_assoc, mul_div_cancel_left₀ _ p.ne']
-
-theorem potential_le_of_cdf (j : J ≤ B.c N) (p : 0 < exc N A) (z : 0 < θ) (l : s ≤ t) (a : w.cdf N A J s ≤ d) (b : t < θ → 1 - d ≤ w.cdf N A I t) :
-    w.potential θ N A I ≤ w.potential θ N A (I ⊔ J) + (d + (t - s) / θ) := by
-  have : ∫ u in 0..θ, w.cdf N A (I ⊔ J) u - w.cdf N A I u ≤ θ * d + (t - s) := by
-    have top (u) : w.cdf N A (I ⊔ J) u ≤ 1 := w.cdf_le_one
-    refine integral_le_off (w.intervalIntegrable_cdf.sub w.intervalIntegrable_cdf) z.le l (fun u => ?_) fun u h m => ?_
-    · linarith [top u, w.cdf_nonneg.trans a, show 0 ≤ w.cdf N A I u from w.cdf_nonneg]
-    obtain c | c : u ≤ s ∨ t < u := by grind
-    · linarith [w.cdf_sup_le' (A := A) (I := I) (t := u) n j, (w.cdf_mono le_rfl c).trans a]
-    · linarith [top u, (b (c.trans_le h)).trans (w.cdf_mono le_rfl c.le)]
-  rw [intervalIntegral.integral_sub w.intervalIntegrable_cdf w.intervalIntegrable_cdf] at this
-  rw [w.potential_eq_integral_cdf n i p z.le, w.potential_eq_integral_cdf n (sup_le i j) p z.le]
-  field_simp; linarith
 
 variable (n' : k N') (oN : On T N) (oA : On T A) (oI : On T I) (oN' : On Tᶜ N') (oA' : On Tᶜ A')
 include n' oN oA oI oN' oA'

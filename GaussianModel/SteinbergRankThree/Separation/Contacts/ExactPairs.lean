@@ -23,13 +23,6 @@ structure Laws where
   inner : V ⊆ outer
   ideals : Frame.Ideals S.frames outer C
 
-theorem Ideals.nonempty_laws (h : S.Ideals) : Nonempty S.Laws := by
-  obtain ⟨V, n, C, h⟩ := h
-  obtain ⟨O, l, o, m⟩ := mem_nhds_iff.1 (inter_mem n S.nhd_mem)
-  exact ⟨O ∩ O⁻¹, max C S.bound, o.inter o.inv, by simpa, by simp +contextual, fun _ k => (l k.1).2, le_max_right .., V, fun _ k => (l k.1).1,
-    h.disjoint, fun a b c d e => h.triangle a b c d ⟨e.mem, fun T m => le_trans
-      (mul_le_mul_of_nonneg_right (le_max_left ..) (add_nonneg (add_nonneg (by simp) (by simp)) (by simp))) (e.wide T m), e.sites⟩, h.mul_le, h.le_mul⟩
-
 namespace Laws
 variable (R : S.Laws)
 

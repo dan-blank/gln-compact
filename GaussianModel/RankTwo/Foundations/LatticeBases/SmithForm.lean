@@ -85,19 +85,6 @@ theorem exists_smith (i : IsCompl (lead t Y) (red C)) : ∃ X, IsStage t Y X ∧
 theorem exists_isStage (t : ℝ) (Y : K.Mod ι) : ∃ X, IsStage t Y X :=
   (exists_const_isCompl (lead t Y)).elim fun _ h => (exists_smith h.2).imp fun _ => And.left
 
-theorem exists_stages {e : ℕ → ℝ} (m : Monotone e) (n : ℕ) (Y : K.Mod ι) :
-    ∃ X : ℕ → K.Sub ι, Monotone X ∧ (∀ i, X i ≤ span Y) ∧ ∀ i < n, IsStage (e i) Y (X i) := by
-  induction n generalizing Y with
-  | zero => exact ⟨fun _ => ⊥, monotone_const, by simp⟩
-  | succ n ih =>
-    obtain ⟨B, h⟩ := exists_isStage (e n) Y
-    obtain ⟨X, x, l, k⟩ := ih (Y ⊓ sub B)
-    simp only [Hom.map_inf, span_sub, le_inf_iff] at l
-    refine ⟨fun i => if i < n then X i else B, fun i j o => by have := x o; grind, by have := h.le_span; grind, fun i o => ?_⟩
-    obtain o | rfl := Nat.lt_succ_iff_lt_or_eq.1 o
-    · simpa [o] using h.trans (k i o) (m o.le)
-    · simpa
-
 theorem exists_within_near (l : span Y ≤ span M) (c : core Y ≤ core M) (p : 0 < ε) : ∃ A ≤ span Y, exc (span Y) A < ε ∧ Y ⊓ sub A ≲ M := by
   obtain ⟨E, -, ⟨b⟩⟩ := exists_basis Y
   obtain ⟨t, h⟩ := ((tendsto_rkLead_atTop Y M).eventually_const_lt (sub_lt_self _ p)).exists

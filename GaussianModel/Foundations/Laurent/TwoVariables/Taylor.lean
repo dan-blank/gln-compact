@@ -75,9 +75,6 @@ private theorem dilate_mem (a) (X : Ser F) (h : X ∈ Val a) : (dilate (1 + t F)
 
 theorem taylor_eq_swap (h : X ∈ series F) : taylor X = Ser.swap (dilate (1 + t F) (map C X)) := swapped_apply (Val₂.plane <| dilate_mem · · ·) h
 
-theorem swap_taylor (h : X ∈ series F) : Ser.swap (taylor X) = dilate (1 + t F) (map C X) :=
-  let ⟨_, v⟩ := exists_val h; taylor_eq_swap h ▸ swap_swap (Val₂.plane (dilate_mem _ X v))
-
 protected theorem Val₂.taylor (h : X ∈ Val a) : taylor X ∈ Val₂ a 0 := taylor_eq_swap (Val.series h) ▸ Val₂.swap (dilate_mem a X h)
 @[simp] theorem taylor_mem_plane (h : X ∈ series F) : taylor X ∈ plane F := let ⟨_, v⟩ := exists_val h; Val₂.plane (Val₂.taylor v)
 theorem valAt_zero : ValAt (F := F) 0 a = Val₂ a 0 := by ext; simp [mem_valAt, mem_val₂]
@@ -88,8 +85,6 @@ theorem coeff_taylor' (h : X ∈ series F) : coeff i (coeff j (taylor X)) = coef
   rw [taylor_eq_swap h, coeff_swap (by exact Val₂.plane (dilate_mem _ X v)), coeff_dilate h]
 
 theorem coeff_taylor (h : X ∈ series F) (i) (j : ℕ) : coeff i (coeff j (taylor X)) = Ring.choose i j • coeff i X := by rw [coeff_taylor' h, coeff_binomial]
-
-theorem coeff_one_taylor (h : X ∈ series F) : coeff i (coeff 1 (taylor X)) = i • coeff i X := by simpa using coeff_taylor h i 1
 
 theorem deforms_taylor : Deforms taylor (.id (Ser F)) := .of_series (fun _ h => let ⟨_, v⟩ := exists_val h; (Val₂.taylor v).1)
   fun _ h => ext (plane_coeff (taylor_mem_plane h)) h fun i => by simpa using coeff_taylor h i 0
@@ -106,9 +101,6 @@ instance {N : Null F} : Weak taylor N.ser.ser N.ser := ⟨fun ⟨⟨a, h⟩, k�
     simp only [coeff_taylor' (Val.series v), Finset.sum_singleton, Algebra.smul_def, coeff_mul_C scalar_mem_series, coeff_scalar]⟩⟩⟩
 
 theorem taylor_comp_map (φ : F →ₒ F') : taylor.comp (map φ) = (map (map φ)).comp taylor := weak_ext (Null.discrete F').ser.ser (by simp) (by simp)
-
-theorem taylor_comp_subst {s : Scalar (Ser F)} {u} (p : 0 < ord s) (q : 0 < ord u) (e : taylor.scalar s = C.scalar s * (1 + u)) :
-    taylor.comp (subst s) = (subst u).comp ((map (subst s)).comp taylor) := weak_ext (Null.discrete F).ser.ser (by simp) (by simp [*])
 
 theorem deforms_shift : Deforms shift (.id (Ser F)) := deforms_taylor.subst _
 instance {N : Null F} : Weak shift N.ser.ser N.ser := by unfold shift; infer_instance

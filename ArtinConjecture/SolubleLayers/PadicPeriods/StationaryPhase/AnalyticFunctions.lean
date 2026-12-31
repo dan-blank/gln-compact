@@ -25,14 +25,6 @@ theorem Dom.ne (hU : L.Dom U) {x} (hx : x ∈ U) (i : d) : L.c (x i) ≠ 0 := by
   obtain ⟨a, b, ha, -, h⟩ := hU i
   rw [← norm_pos_iff, norm_c]; exact ha.trans_le (h x hx).1
 
-theorem Dom.union (h : L.Dom U) (h' : L.Dom U') : L.Dom (U ∪ U') := fun i => by
-  obtain ⟨a, b, ha, hb, h⟩ := h i
-  obtain ⟨a', b', ha', hb', h'⟩ := h' i
-  refine ⟨min a a', max b b', lt_min ha ha', max_lt hb hb', ?_⟩
-  rintro x (hx | hx)
-  · simp [h x hx]
-  · simp [h' x hx]
-
 namespace IsLaurentAnalyticOn
 theorem approx {ι : Type} {l : Filter ι} [l.NeBot] {e : ι → ℝ} (he : Tendsto e l (𝓝 0))
     (h : ∀ᶠ n in l, ∃ G, L.IsLaurentAnalyticOn τ S U G ∧ ∀ x ∈ U, ‖F x - G x‖ ≤ e n) : L.IsLaurentAnalyticOn τ S U F := by
@@ -245,22 +237,6 @@ def Near (U : Set (d → L.X)) (g : Matrix d d (WittVector p κ)) (b : d → Wit
     ‖L.c (L.aff g b x i) - L.emb (WittVector.constantCoeff (g i i)) * L.c (x i)‖ ≤ c * ‖x i‖
 
 variable {g : Matrix d d (WittVector p κ)} {b : d → WittVector p κ}
-
-theorem Near.union (h : L.Near U g b) (h' : L.Near U' g b) : L.Near (U ∪ U') g b := fun i => by
-  obtain ⟨u, c, hc, h⟩ := h i
-  obtain ⟨-, c', hc', h'⟩ := h' i
-  refine ⟨u, max c c', max_lt hc hc', ?_⟩
-  rintro x (hx | hx)
-  · exact (h x hx).trans (by gcongr; simp)
-  · exact (h' x hx).trans (by gcongr; simp)
-
-theorem Near.norm (hU : L.Dom U) (h : L.Near U g b) {x} (hx : x ∈ U) (i : d) : ‖L.aff g b x i‖ = ‖x i‖ := by
-  obtain ⟨u, c, hc, h⟩ := h i
-  have e : ‖L.emb (WittVector.constantCoeff (g i i)) * L.c (x i)‖ = ‖x i‖ := by
-    rw [norm_mul, norm_emb _ (u.map _).ne_zero, one_mul, norm_c]
-  rw [← norm_c, neq ((h x hx).trans_lt _), e]
-  rw [e, ← norm_c]
-  exact mul_lt_of_lt_one_left (norm_pos_iff.2 (hU.ne hx i)) hc
 
 theorem Near.an (hU : L.Dom U) (h : L.Near U g b) (α : d → IntAwayPrime p) (hα : ∀ i ∉ S, 0 ≤ α i) :
     L.IsLaurentAnalyticOn (.id p T) S U fun x => L.mono (L.aff g b x) α := by

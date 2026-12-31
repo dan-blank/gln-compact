@@ -30,7 +30,4 @@ def LevelHasCompletedGroup : Prop := ForallFunctionFieldQuotients fun p _ k _ _ 
   ∀ (T : BranchedGaloisCover k G) (e : T.KK →ₐ[k] Ω) (V : Subgroup G) (m : ℕ), isFieldOfKernel π T e → IsOpen (V : Set G) → V.Normal → 2 ≤ m → IsFunctionFieldOfGenus k (fx k T.af V) m → Lev p T V
 def NonabelianTowerGenusGrowth : Prop := ForallFunctionFieldQuotients fun p _ k _ _ _ _ Ω _ _ _ _ _ G _ _ _ S π => p ≠ 2 → Nonempty (k →+* Qb p) → CurveSurfaceGroup.Grp p S π → (∃ x y : G, x * y ≠ y * x) →
   ∀ (T : BranchedGaloisCover k G) (e : T.KK →ₐ[k] Ω), isFieldOfKernel π T e → ∃ (V : Subgroup G) (m : ℕ), IsOpen (V : Set G) ∧ 2 ≤ m ∧ IsFunctionFieldOfGenus k (fx k T.af V) m
-def CurveWithDoubleCoverExists : Prop := ∀ (F : Type) [Field F] [CharZero F] (g : ℕ), ∃ (K Ω : Type) (_ : Field K) (_ : Algebra F K) (_ : FiniteDimensional F K)
-  (_ : Field Ω) (_ : Algebra K Ω) (_ : IsAlgClosed Ω) (_ : CharZero (algebraicClosure K Ω)) (_ : IsAlgClosed (algebraicClosure K Ω))
-  (M L : IntermediateField K Ω), M ≤ L ∧ Cv M ∅ ∧ Cv L ∅ ∧ IsFunctionFieldOfGenus (algebraicClosure K Ω) (CurvesBelowTowersStatements.GeometricFunctionField M) g ∧ relfinrank (CurvesBelowTowersStatements.GeometricFunctionField M) (CurvesBelowTowersStatements.GeometricFunctionField L) = 2
 end ProPGrothendieck

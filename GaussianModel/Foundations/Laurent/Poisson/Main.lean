@@ -1,14 +1,14 @@
 import GaussianModel.Foundations.Statement.Poisson
 import GaussianModel.Foundations.Laurent.Poisson.Characters
-import GaussianModel.Foundations.Laurent.Dirichlet.SheetsAtOrigin
-import GaussianModel.Foundations.Laurent.Towers.AnalyticFunctions
-import GaussianModel.Foundations.Laurent.Towers.States
+import GaussianModel.Foundations.Laurent.Series.Ultrapower
 import GaussianModel.Foundations.Laurent.Dirichlet.Semigroup
 import GaussianModel.Foundations.CompactLieGroups.NearestOrbitPoint
 import GaussianModel.Foundations.CompactLieGroups.RankOne.Main
 import GaussianModel.Foundations.Laurent.Clifford.InvariantMetric
 import GaussianModel.Foundations.Laurent.GaussLemma.Main
-import GaussianModel.Foundations.Laurent.Residue.Main
+import GaussianModel.Foundations.Laurent.Residue.Unramified
+import GaussianModel.Foundations.Laurent.ClassicalSeries.PowerSeries
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.RationalFunctions
 
 noncomputable section
 namespace GaussianFoundations.Laurent.Poisson

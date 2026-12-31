@@ -12,7 +12,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots CharacterSumRootsModLevel KummerReductionSourceData
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots KummerReductionSourceData
 
 def PlacesBasicProperties : Prop := ForallGlobalFunctionField fun p _ _ _ K _ _ => ∀ (X : Cv K) (w : ValuationSubring (HE.Cl K)), FiniteDimensional K X.F → w ≠ ⊤ →
   (∃! rs : w →+* kF (K := K) p, ∀ x : w, w.valuation ((x : HE.Cl K) - (rs x : HE.Cl K)) < 1) ∧ (∃ g ∈ X.G, ∃ n, HE.Fr p g w n) ∧

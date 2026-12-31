@@ -144,9 +144,6 @@ def GlEx : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k], BaseField k → 
 def SpectralSideExpansion : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
   ∀ S : Sys T Tw n gc g κ O, ∃ m : ∀ i, Mem Tw i → ℂ, ∀ i μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
     ∑ᶠ τ : Mem Tw i, m i τ * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2
-def OrbitDecomposition₄ : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ (S : Sys T Tw n gc g κ O) i μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
-    (∫ x, mon T Tw n gc i μ x ∂(W0 T Tw n gc).μK) + ∑ r ∈ Finset.Icc 1 n, GeometricRankTerm g _ r (S.Φ i μ)
 def LamN : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ O' M₁ : ℝ, ∀ M₀ ≥ M₁, ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
   ∀ (S : Sys T Tw n gc g κ O) M, M₀ < M → M < 2 * M₀ → ∃ C : ℝ, ∀ i μ, IsSupportedOffS T Tw n gc μ → ∀ r ∈ Finset.Icc 1 n,
     ∃ Λ : ConfigurationMeasure k, IsLam g _ r (S.Φ i μ) M Λ ∧

@@ -55,8 +55,6 @@ theorem preimage (h : IsFine B N U) (e : Z ≃ᵢ Z) (m : MeasurePreserving e) :
 theorem shift (h : IsFine B N U) (a b : Z) : IsFine ((a * · * b) ⁻¹' B) N fun i => (a * · * b) ⁻¹' U i :=
   (h.preimage (.mulRight b) (measurePreserving_mul_right ..)).preimage (.mulLeft a) (measurePreserving_mul_left ..)
 
-theorem inv (h : IsFine B N U) : IsFine B⁻¹ N fun i => (U i)⁻¹ := h.preimage (.inv Z) (Measure.measurePreserving_inv _)
-
 theorem of_colours (h : IsFine (Z.pos ⁻¹' Icc 0 1) N U) (c : ∀ i z t, z * Z.real t ∈ U i ↔ z ∈ U i) {a b : ℝ} (l : a ≤ b) :
     IsFine (Z.pos ⁻¹' Icc a b) ((b - a) * N) U := by
   refine ⟨h.isOpen, h.disjoint, fun η p => ?_⟩

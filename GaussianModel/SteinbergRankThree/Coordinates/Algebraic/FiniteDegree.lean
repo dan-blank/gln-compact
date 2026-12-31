@@ -16,12 +16,6 @@ structure Tame (C : ℝ) (B : ℝ → P → K.Sub Unit) : Prop where
 
 variable {e v}
 
-theorem Tame.deficit_le {C B T} (h : e.Tame v C B) (s) (m : T ∈ v.frames) (o : On T.sitesᶜ (e.value v (B s))) :
-    v.deficit T (e.value v (B s)) ≤ exp s * C / T.width := by
-  obtain t | t := le_total (exp s * C) T.width
-  · exact (le_div_iff₀' T.width_pos).2 ((h.degree s).2 T ⟨m, t⟩ o)
-  · exact (sub_le_self _ (div_nonneg (rk_nonneg _) (rk_nonneg _))).trans ((rk_mono le_top).trans (by simpa [one_le_div T.width_pos]))
-
 theorem Under.hasValue_mix (u : e.Under v) {J : Type} [Fintype J] (Q : Maass.Partition K J) {B : J → P → K.Sub Unit} {A : J → K'.Sub Unit}
     (h : ∀ a, e.HasValue v (B a) (A a)) : e.HasValue v (fun x => Q.mix (B · x)) ((Q.image e.emb.toEmb).mix A) := by
   unfold Partition.mix

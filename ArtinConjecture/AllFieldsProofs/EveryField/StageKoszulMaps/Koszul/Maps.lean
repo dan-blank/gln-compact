@@ -182,8 +182,6 @@ def TwistedKoszulComposite (χ χ' : (Af K)ˣ →* Rˣ) (k : (X.one S χ').Ch �
 theorem koszulMap_apply₂ (χ χ' : (Af K)ˣ →* Rˣ) (k : (X.one S χ').Ch →ₗ[R] R) (y) :
     TwistedKoszulComposite X S B δ V χ χ' k y = kMap (k ∘ₗ twTwo X S δ χ χ') (face X S B δ V y) := rfl
 
-example : (chainBoundarySequence X S B δ V).B = kernelComplex₃ (resT X S (πH X S B δ V)) := rfl
-example : (chainBoundarySequence X S B δ V).E = (X.valid_sys (S := S) (U := cong p K n) (π := π0 X S B δ V) (A := ∅)).isDifferentialGraded₂.cx := rfl
 end L
 section phi
 open CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.Sh.Face ArtinAllFields.EF.BlockStep₂

@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.MixedTypes.ExponentOneCase
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Statement
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FunctionalEquation.Sequences
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.Defs
 
 noncomputable section
 namespace ArtinSoluble.C.Crit
@@ -18,18 +17,11 @@ def Data : Prop := ∀ (S) (χ : Twist K) (g : K.toSubgroup), IsLevel K.toSubgro
     (fr' : Frame t.bar K) (u u' : _) (T₀ T₀' : _), Imports W fr z u T₀ ∧ Imports W fr' z u' T₀' ∧ (∃ Q ⊆ T₀, Aux.Onto K ℚ_[p] (pPlaces p) Q) ∧
       ∀ w ∈ T₀ \ pPlaces p, ¬ TrivOn (up χ) w.D
 
-variable (t T k χ) in
-def HasVal (I : Set QPlace) (v : 𝕌 p) : Prop :=
-  ∃ X, MixedFunctionalEquation.Alg B k χ X ∧ MixedFunctionalEquation.HasLevelEventually K T X ∧ Ultra.HasLim (fun m => t.val (fixedGrp K) (MixedFunctionalEquation.sq T m) I (X m)) v
-
 def Sums (a : MvPowerSeries σ (𝕌 p)) (ξ : P.Chars p σ) (v : 𝕌 p) : Prop :=
   P.Bdd a ∧ HasSum (fun m => a.coeff m * m.prod fun i k => emb (P.coord ξ i) ^ k) v
 
 variable (K T) in
 abbrev univ : MatRep K.toSubgroup Unit (Iwasawa ℤ_[p] (Cl K.toSubgroup T)) := .ofChar (universalChar ℤ_[p] K.toSubgroup T)
-
-variable (fr) in
-abbrev embOf (i : Fin fr.n) : GQ := toAbsoluteGalois p (B.dec 1 (fr.s i) * fr.base i)
 
 scoped instance : CA.IsCNL ℤ_[p] := {}
 

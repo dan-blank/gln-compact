@@ -66,8 +66,6 @@ structure NormRel : Prop where
 
 def arc (l : K.toSubgroup → ℤ_[p]) : PowerSeries B := .mk fun n => θ.m T (up fun g => Ring.choose (l g) n)
 
-def eul (Z : Set (Place p)) : B := prodPrimes K (fun w => (θ.H w).eval 1) Z
-
 def cof (q : Marked p) : B := -(θ.H q.w).derivative.eval 1
 
 def raw (J : Finset (Marked p)) : B := θ.m (lev K T J) (up (dualFn K T J))

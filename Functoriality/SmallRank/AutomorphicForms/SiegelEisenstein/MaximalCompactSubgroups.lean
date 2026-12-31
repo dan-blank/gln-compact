@@ -1316,9 +1316,3 @@ theorem tBasic : TBasic := by
 end UnitaryWhittaker
 end
 end
-section
-namespace UnitaryWhittaker
-example : SiegelSectionAdmissibility := tAdmL
-example : TBasic := tBasic
-end UnitaryWhittaker
-end

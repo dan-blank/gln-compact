@@ -31,11 +31,6 @@ theorem isSimplex_iff_hat : IsSimplex S ↔ ∃ z, ∀ v ∈ S, 0 < hat v z := b
   obtain ⟨z, e⟩ := exists_hat_eq s (a := fun _ => 3⁻¹) (fun _ => by simp) (by simp)
   exact ⟨z, fun v m => by obtain ⟨k, rfl⟩ := l m; simp [e]⟩
 
-theorem IsSimplex.exists_sl (h : IsSimplex S) : ∃ s : SL(3, ℚ_[ℓ]), S ⊆ range (corner s.toGL) := by
-  obtain ⟨z, h⟩ := isSimplex_iff_hat.1 h
-  obtain ⟨s, m⟩ := exists_smul_mem_chamber z
-  exact ⟨s⁻¹, fun v k => support_hat_subset (by rwa [map_inv, inv_inv]) (h v k).ne'⟩
-
 theorem finite_star (v) : {w | IsSimplex {v, w}}.Finite := by
   obtain ⟨R, m⟩ := exists_region (pt v)
   refine (finite_hat (R + 1)).subset fun w h => ?_

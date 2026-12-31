@@ -9,21 +9,12 @@ variable [Datum] {F : Type} [NontriviallyNormedField F] [NormedAlgebra ℚ_[ℓ]
   (𝒜 : Adic σ F K) {z ζ : Fin 3 → F} {m : σ → ℕ} {w w' : ℝ} {A B : Addr → ℝ} {M N L : Set (Mark F K)} {μ ν : Mark F K} {Y Y' : K.Sub Unit}
   {J : Type*} [Fintype J]
 
-theorem count_nonneg (hw : 0 < w) : 0 ≤ count 𝒜 z w M := countAt_nonneg 𝒜 hw
-
-theorem count_le (hw : 0 < w) : count 𝒜 z w M ≤ w ^ 3 := countAt_le 𝒜 hw
-
 variable (hz : LinearIndependent ℚ_[ℓ] z) (hw : 0 < w)
 include hz hw
 
 theorem count_empty : count 𝒜 z w ∅ = w ^ 3 := have _ := hz; countAt_empty 𝒜 (isLevel_stdLevel σ).poly hw
 
 variable (hM : IsProblem M)
-
-theorem count_le_add {μ ν : J → Mark F K} (hμ : ∀ a, IsThickness (μ a).thick) (hν : ∀ a, IsThickness (ν a).thick) (e : ∀ a, (μ a).shift = (ν a).shift) :
-    count 𝒜 z w (.range μ) ≤ count 𝒜 z w (.range ν) +
-      ∑ a, (mass ((μ a).thick ⊔ (ν a).thick) - mass (μ a).thick + mass (μ a).thick * exc (μ a).sub (ν a).sub) :=
-  countAt_le_add 𝒜 hz (isLevel_stdLevel σ) hw hμ hν e
 
 theorem abs_count_sub_le {μ ν : J → Mark F K} (hμ : ∀ a, IsThickness (μ a).thick) (hν : ∀ a, IsThickness (ν a).thick) (e : ∀ a, (μ a).shift = (ν a).shift) :
     |count 𝒜 z w (.range μ) - count 𝒜 z w (.range ν)| ≤ ∑ a, (massDist (μ a).thick (ν a).thick + mass (μ a).thick * dist (μ a).sub (ν a).sub) :=
@@ -38,8 +29,6 @@ theorem count_anti (h : N ⊆ M) : count 𝒜 z w M ≤ count 𝒜 z w N := coun
 
 theorem count_sub_mem (l : w ≤ w') : count 𝒜 z w' M - count 𝒜 z w M ∈ Set.Icc 0 (w' ^ 3 - w ^ 3) :=
   countAt_sub_mem 𝒜 hz (isLevel_stdLevel σ).poly hw hM l
-
-theorem count_mono (l : w ≤ w') : count 𝒜 z w M ≤ count 𝒜 z w' M := sub_nonneg.1 (count_sub_mem 𝒜 hz hw hM l).1
 
 theorem abs_count_sub_le_degree (hw' : 0 < w') : |count 𝒜 z w M - count 𝒜 z w' M| ≤ |w ^ 3 - w' ^ 3| :=
   abs_countAt_sub_le_degree 𝒜 hz (isLevel_stdLevel σ).poly hw hM hw'
@@ -70,14 +59,6 @@ private theorem count_top_mark (hA : IsThickness A) : count 𝒜 z w (insert ⟨
 theorem count_sub_insert_le_mass (hμ : IsThickness μ.thick) : count 𝒜 z w M - count 𝒜 z w (insert μ M) ≤ mass μ.thick * (1 - rk μ.sub) := by
   rw [sub_le_iff_le_add']
   simpa [count_top_mark 𝒜 hz hw hM hμ, excess_of_ge₂] using count_insert_le_add 𝒜 (ζ := μ.shift) (Y := ⊤) (Y' := μ.sub) hz hw hM hμ hμ
-
-theorem count_insert_sup (hA : IsThickness A) (hB : IsThickness B) :
-    count 𝒜 z w (insert ⟨ζ, A ⊔ B, Y⟩ M) = count 𝒜 z w (insert ⟨ζ, A, Y⟩ (insert ⟨ζ, B, Y⟩ M)) := by
-  refine count_eq_of_sol 𝒜 hz hw (hM.insert (hA.sup hB)) (.insert (hM.insert hB) hA) fun R o => ?_
-  have k (A) : Indep (kernel 𝒜 z R ζ A) Y := On.indep_compl (on_kernel 𝒜 R) (o _ (.inl (.inl rfl)))
-  have := inf_sup_pow (k A) (k B)
-  simp only [Lin.Sub.pow_unit] at this
-  simp only [sol_insert, kernel_sup 𝒜 R hz (isLevel_stdLevel σ).poly, this]; ac_rfl
 
 theorem count_insert_inf (hA : IsThickness A) :
     count 𝒜 z w (insert ⟨ζ, A, Y ⊓ Y'⟩ M) = count 𝒜 z w (insert ⟨ζ, A, Y⟩ (insert ⟨ζ, A, Y'⟩ M)) := by

@@ -18,7 +18,4 @@ variable {W Γ}
 theorem comul_of (g : Γ) : comul W Γ (of W g) = algebraMap (Iwasawa W Γ) _ (of W g) * of (Iwasawa W Γ) g := by
   simp [comul, prodEquiv_of]
 
-def CutsAt (𝔭 : Ideal (Iwasawa W Γ)) [𝔭.IsPrime] (I : Ideal (Iwasawa W Γ)) (A : Set Γ) (m R : ℕ) : Prop :=
-  Cuts ((I.map (comul W Γ) ⊔ augIdeal _ A).map (mapCoeff Γ (algebraMap _ 𝔭.ResidueField))) m R
-
 end ArtinAllFields.BaseChange₃

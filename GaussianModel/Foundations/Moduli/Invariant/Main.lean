@@ -1,23 +1,15 @@
 import GaussianModel.Foundations.Moduli.Invariant.FlowAction
 import GaussianModel.Foundations.Moduli.Invariant.Points
-import GaussianModel.Foundations.Moduli.Tangent
+import GaussianModel.Foundations.Moduli.Tripod.Main
+import GaussianModel.Foundations.Moduli.Subcurve.Swaps
+import GaussianModel.Foundations.Moduli.Integers.Fields
+import GaussianModel.Foundations.Lines.Main
 
 noncomputable section
 namespace GaussianFoundations.Moduli.SmoothCurve
 open Lin.Sub Filter Topology Galois Set Tripod Integers
 variable {L L' : Lin} [World L] [Sheaves L] [Places L] [World L'] [Sheaves L'] [Places L'] (c : SmoothCurve L) (c' : SmoothCurve L')
   [Tripod.Theory] [Converges]
-
-theorem exists_common [Meeting] (e : PartialFieldEmb c.consts L') (le : e.range ≤ c'.consts) (inf : {p | c.HasChar p ∧ c'.HasChar p}.Infinite) :
-    ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω) (σ : PartialFieldEmb c.field Ω) (σ' : PartialFieldEmb c'.field Ω) (A : Lines.Flags Ω), (⊤ : SubField Ω).Rich ∧ A.unit = 1 ∧
-      (∀ {ι : Type} [Finite ι] {X : L.Sub ι}, c.C X → σ' (e X) = σ X) ∧ c.SameTangent c' 1 (c.embed σ) (c'.embed σ') ∧ c.IsTangent (c.embed σ) A := by
-  obtain ⟨K, _, _, j, σ, σ', k, k', rich, same⟩ := Meeting.out c c' (c'.consts.toLin.comp e fun _ _ X m => le ⟨X, m, rfl⟩) c'.consts.toLin inf
-  obtain ⟨Ω, t, cp, i, A, isRich_field₂, unit, a⟩ := (Moved.embed σ).exists_isTangent_rich
-  have e₁ : c.embed (i.compPartialFieldEmb σ) = c.extend i (c.embed σ) := rfl
-  have e₂ : c'.embed (i.compPartialFieldEmb σ') = c'.extend i (c'.embed σ') := rfl
-  refine ⟨Ω, t, cp, i.compPartialFieldEmb σ, i.compPartialFieldEmb σ', A, isRich_field₂ (rich (Regular.rich_constants₄ c')), unit,
-    fun m => congrArg (i ·) ((k' (le ⟨_, m, rfl⟩)).trans (k m).symm), ?_⟩
-  rw [e₁, e₂, sameTangent_extend]; exact ⟨same, a⟩
 
 theorem type_shift {Ω : Lin} [Tensor Ω] [Complete Ω] {x : c.Valued Ω} (m : Moved c x) (ξ) :
     c.tangentType (c.shift ξ x) = (c.tangentType x).rescale (inv_pos.2 (Real.exp_pos ξ)) := ((m.sameTangent_shift ξ).symm (Real.exp_pos ξ)).type_eq _

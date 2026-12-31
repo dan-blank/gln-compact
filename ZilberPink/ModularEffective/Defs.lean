@@ -19,12 +19,6 @@ noncomputable section
 
 section
 variable (K : Type) {F F' ι I : Type} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-def HasRelationOfDegreeLe₂ (δ : ℕ) (y : ι → F) (S : Finset ι) : Prop :=
-  ∃ G : MvPolynomial ι K, G ≠ 0 ∧ G.totalDegree ≤ δ ∧ (∀ i ∈ G.vars, i ∈ S) ∧ aeval y G = 0
-def IsBoundedDeformation (δ e : ℕ) (η : ι → F) (y : ι → F') : Prop :=
-  (∀ G : MvPolynomial ι K, aeval η G = 0 → aeval y G = 0) ∧
-  (∀ G : MvPolynomial ι K, G.totalDegree ≤ e → aeval y G = 0 → aeval η G = 0) ∧
-  ∀ S : Finset ι, AlgebraicIndependent K (fun i : S => η i) ∨ HasRelationOfDegreeLe₂ K δ η S
 variable {K}
 def evK (t : I → F) (u : F) (m : Polynomial (MvPolynomial I K)) : F :=
   Polynomial.eval₂ (aeval t : MvPolynomial I K →ₐ[K] F).toRingHom u m
@@ -42,16 +36,6 @@ def LiftingStatement₂ : Prop :=
     (t : I → Ω) (z : I → F) (y : ι → F) (m : ι → Polynomial (MvPolynomial I K)), AlgebraicIndependent K t →
     (∀ j, aeval z (m j).leadingCoeff ≠ 0 ∧ evK z (y j) (m j) = 0) → ∃ η : ι → Ω, (∀ j, evK t (η j) (m j) = 0) ∧
       ∀ G : MvPolynomial (I ⊕ ι) K, aeval (Sum.elim t η) G = 0 → aeval (Sum.elim z y) G = 0
-
-structure Pos {n : ℕ} (k : IntermediateField ℚ ℂ) (x : Fin n → ℂ) (J T1 I : Finset (Fin n)) : Prop where
-  cnt : Countable k
-  qb : algebraicClosure ℚ ℂ ≤ k
-  mem : ∀ i, i ∈ J ↔ IsAlgebraic k (x i)
-  sub : I ⊆ T1
-  ne : I.Nonempty
-  ind : AlgebraicIndependent k fun i : I => x i
-  alg : ∀ i, IsAlgebraic (IntermediateField.adjoin k (x '' (I : Set (Fin n)))) (x i)
-  existsModularRelation : ∀ i, i ∉ J → ∃ a ∈ T1, ∃ N, ModRel N (x i) (x a)
 
 def IsConstantOverAlgebraicCurves {ι : Type} [Fintype ι] (g : KhovanskiiBound.Fn ι) (Λ : Finset ι) (p : ι → ℝ) : Prop :=
   ∀ H : ι → Polynomial (Polynomial ℝ), ∀ᶠ x in 𝓝 p, g x = 0 → (∃ t, ∀ l ∈ Λ,

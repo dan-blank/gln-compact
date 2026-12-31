@@ -1,5 +1,10 @@
-import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.FinitePlaces
-import GaussianModel.FormsAsCovers.Boundary.FinitePlaceVanishing.SumOverCharts
+import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.Main
+import GaussianModel.FormsAsCovers.SheafTests.GlobalAtlas.BandTests
+import GaussianModel.FormsAsCovers.Boundary.FinitePlaceVanishing.ProductCycle
+import GaussianModel.FormsAsCovers.SheafTests.CuspForms.RapidWeights
+import GaussianModel.FormsAsCovers.Boundary.UnitHalves.FrameMeasures
+import GaussianModel.FormsAsCovers.Boundary.Whittaker.AdelicMeasure
+import GaussianModel.FormsAsCovers.SheafTests.CrossingNumbers.FarTestsCommute
 import GaussianModel.Ramanujan.BaseChange.SpectralTheory.CompactConvolution
 import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.Main
 
@@ -23,10 +28,6 @@ namespace Ground
 variable (W : Ground P)
 
 theorem mono : Monotone W.z := monotone_nat_of_le_succ fun m => (le_add_of_nonneg_left (W.nonneg m)).trans (W.grows m)
-
-structure IsFlat (N : PointedCone ℝ (P → ℝ)) : Prop where
-  band : W.τ ∈ N ∧ -W.τ ∈ N
-  z (m) : W.z m ∈ N ∧ -W.z m ∈ N
 
 structure Generic (T : Sheaves P) (M : T.Ob) : Prop where
   lies : T.LiesOn W.τ M

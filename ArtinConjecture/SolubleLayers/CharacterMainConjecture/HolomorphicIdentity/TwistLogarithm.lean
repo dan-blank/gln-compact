@@ -11,12 +11,6 @@ open P (padicLogarithm)
 variable {p : ℕ} [Fact p.Prime] {B : Z.Base p} {L : LimitField p} {T : Set (Place p)} {F : Z.Flip B} {τ g h : GQ}
   {χ ψ η : Z.Twist L} {σ : Type} [Fintype σ] {γ : Z.Coords L σ} {u : σ → Qp p} {t : Qp p}
 
-def lg (χ : Z.Twist L) (g : L.toSubgroup) : Qp p := padicLogarithm (χ g : Qp p)
-
-structure IsTorus (η : Z.Twist L) (γ : Z.Coords L σ) (u : σ → Qp p) : Prop where
-  indep : LinearIndependent ℚ_[p] u
-  eq : ∀ g, lg η g = ∑ i, ((γ g).toAdd i : ℚ_[p]) • u i
-
 theorem artin {k K : Type} [Field k] [Field K] [Algebra k K] [IsGalois k K] {u : σ → K} (hu : LinearIndependent k u) (S : Finset σ)
     (a : σ → K) (supp : ∀ i ∉ S, a i = 0) (h : ∀ s : Gal(K/k), ∑ i, u i * s (a i) = 0) : ∀ i, a i = 0 := by
   classical

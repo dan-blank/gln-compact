@@ -152,8 +152,6 @@ theorem affine_le_affine (l : ∀ v, hat v z ≠ 0 → m v ≤ n v) : affine m z
 theorem affine_congr (e : ∀ v, hat v z ≠ 0 → m v = n v) : affine m z = affine n z :=
   le_antisymm (affine_le_affine fun v h => (e v h).le) (affine_le_affine fun v h => (e v h).ge)
 
-theorem affine_mono (l : m ≤ n) (z) : affine m z ≤ affine n z := affine_le_affine fun v _ => l v
-
 theorem affine_smul (m z) : affine m (γ • z) = affine (fun v => m (γ • v)) z := by
   rw [affine, ← finsum_comp_equiv (MulAction.toPerm γ)]; simp [affine]
 
@@ -176,24 +174,6 @@ theorem affine_form (a z) : affine (fun v => Real.logb ℓ ‖(pt v).form a‖) 
     rw [q, norm_div, Real.logb_div (norm_ne_zero_iff.2 this.1) (by simp), factor, e _ _ h, e _ _ h]
     simp [hat_corner_eq s, sub_mul]
   simp [affine_eq h, e z h, e _ (pt_corner_mem ..), hat_pt, (corner_injective s).eq_iff]
-
-theorem form_le_iff_hat {a b} : ‖z.form a‖₊ ≤ ‖z.form b‖₊ ↔ ∀ v, hat v z ≠ 0 → ‖(pt v).form a‖₊ ≤ ‖(pt v).form b‖₊ := by
-  refine ⟨fun l v h => form_le_of_hat h l, fun h => ?_⟩
-  rcases eq_or_ne a 0 with rfl | m
-  · simp
-  rcases eq_or_ne b 0 with rfl | n
-  · simpa using affine_congr (z := z) (m := fun _ => 0) (n := fun _ => 1) fun v k => by simpa [m] using h v k
-  have e (y : Hs) : Real.logb ℓ ‖y.form a‖ ≤ Real.logb ℓ ‖y.form b‖ ↔ ‖y.form a‖₊ ≤ ‖y.form b‖₊ :=
-    Real.logb_le_logb one_lt_real (by simpa) (by simpa)
-  rw [← e, ← affine_form a, ← affine_form b]
-  exact affine_le_affine fun v k => (e _).2 (h v k)
-
-theorem smul_mem_chamber_iff : s⁻¹ • z ∈ chamber ↔ support (hat · z) ⊆ range (corner s) := by
-  refine ⟨support_hat_subset, fun h => mem_chamber_of_forms fun a b l => form_le_iff_hat.2 fun v n => l _ ?_⟩
-  rw [← hat_smul s, smul_inv_smul] at n
-  obtain ⟨k, e⟩ := h n
-  rw [corner_eq_smul, smul_left_cancel_iff] at e
-  simpa [e] using pt_corner_mem 1 k
 
 end Vertex
 end SteinbergRankThree.Half

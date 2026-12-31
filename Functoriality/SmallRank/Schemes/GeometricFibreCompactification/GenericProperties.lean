@@ -118,8 +118,6 @@ theorem locallyOfFiniteType_of_smoothOfRelativeDimension {R : Type} [CommRing R]
   haveI := SmoothOfRelativeDimension.smooth n f
   infer_instance
 
-example {X Y : SmallScheme₂} (p : Y ⟶ X) [IsFinite p] : IsAffineHom p := inferInstance
-
 end GenericPropertiesOfModels
 end UniformisedCompactification
 end

@@ -1,4 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.AutomorphicFunction
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.MeasureData
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.ConstantTerm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.LocalHecke.SmoothVectors
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.AdelicLevel
 
@@ -14,14 +15,6 @@ variable (F : Type) [Field F] [NumberField F]
 
 def finiteAdelicGL2Subgroup : Subgroup (AdelicGL2 (𝓞 F) F) :=
   MonoidHom.ker (NumberField.AdelicLevel.glArch (𝓞 F) F)
-
-def IsKfSmooth (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
-  IsSmoothVector (finiteAdelicGL2Subgroup F)
-    (RightTranslationFn.mk φ : RightTranslationFn (AdelicGL2 (𝓞 F) F) ℂ)
-
-def IsSmoothCuspAutomorphicFnAt (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
-  IsCuspAutomorphicFnAt F pins ξ φ ∧ IsKfSmooth F φ
 
 end AutomorphicForm
 

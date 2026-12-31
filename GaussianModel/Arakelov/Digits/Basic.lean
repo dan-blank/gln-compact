@@ -122,8 +122,6 @@ theorem one [∀ i, DecidableEq (V i)] : Digits₂ u fun i => (1 : Matrix (V i) 
 
 theorem submatrix (h : Digits₂ u a) (v : ∀ i, V' i → V i) (w : ∀ i, W' i → W i) : Digits₂ u fun i => (a i).submatrix (v i) (w i) := of fun _ _ _ => h.seq ..
 
-theorem kronecker {b : ∀ i, Matrix (V' i) (W' i) R} (h : Digits₂ u a) (k : Digits₂ u b) : Digits₂ u fun i => a i ⊗ₖ b i := of fun _ _ _ => (h.seq ..).mul (k.seq ..)
-
 theorem mul [∀ i, Fintype (W i)] [s : CardHasFewDigits u W] {b : ∀ i, Matrix (W i) (U i) R} (h : Digits₂ u a) (k : Digits₂ u b) : Digits₂ u fun i => a i * b i :=
   of fun e _ _ => .univ_sum ((h.seq ..).mul (k.seq ..)) (s.1.comp e)
 

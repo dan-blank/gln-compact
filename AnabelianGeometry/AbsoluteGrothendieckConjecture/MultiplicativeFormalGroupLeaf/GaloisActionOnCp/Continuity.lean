@@ -54,8 +54,6 @@ theorem padicAbsGalois_subgroup_smul_algebraMap (h : H) (q : ℚ_[p]) :
     h • (algebraMap ℚ_[p] ℂ_[p] q) = algebraMap ℚ_[p] ℂ_[p] q :=
   padicAbsGalois_smul_algebraMap (h : padicAbsGaloisGroup p) q
 
-example : IsTopologicalGroup H := inferInstance
-
 end Closed
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal

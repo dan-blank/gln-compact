@@ -134,51 +134,6 @@ theorem point_cong {f'} (h : C.IsPoint L b S χ f) (h' : C.IsPoint L b S χ' f')
   · show Ideal.Quotient.mk I (f _) = Ideal.Quotient.mk I (f' _)
     rw [← cl_coe, h.eq g g.2, h'.eq g g.2]; cases b <;> simp [e g g.2]
 
-theorem isUnit_groupRing {Δ : Type} [CommGroup Δ] [Finite Δ] (hΔ : IsPGroup p Δ) {x : MonoidAlgebra C.O Δ}
-    (h : IsUnit (MonoidAlgebra.lift C.O C.O Δ 1 x)) : IsUnit x := by
-  by_contra n
-  obtain ⟨M, hM, m⟩ := exists_max_ideal_of_mem_nonunits n
-  have : (p : C.O) ∈ M.comap (algebraMap C.O _) := by
-    rw [IsLocalRing.eq_maximalIdeal (CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := C.O) M)]; simp [C.isUnit_iff]
-  rw [Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem, map_natCast, map_natCast, ← CharP.charP_iff_prime_eq_zero hp.out] at this
-  have e : Ideal.Quotient.mkₐ C.O M = (Algebra.ofId _ _).comp (MonoidAlgebra.lift C.O C.O Δ 1) :=
-    (MonoidAlgebra.lift C.O _ Δ).symm.injective (MonoidHom.ext fun g => by
-      obtain ⟨k, hk⟩ := hΔ g
-      apply iterateFrobenius_inj _ p k
-      rw [iterateFrobenius_def, iterateFrobenius_def, ← map_pow, ← map_pow, hk, map_one, map_one])
-  exact (h.map (Algebra.ofId C.O (_ ⧸ M))).ne_zero ((AlgHom.congr_fun e x).symm.trans (Ideal.Quotient.eq_zero_iff_mem.2 m))
-
-theorem exists_taut (h : C.IsPoint L b S χ f) {Δ : Type} [CommGroup Δ] [Fintype Δ] (hΔ : IsPGroup p Δ) (γ : L.toSubgroup →* Δ)
-    (o : IsOpen (γ.ker : Set L.toSubgroup)) (u : ∀ v ∉ S, ∀ g : L.toSubgroup, g.1 ∈ v.I → γ g = 1) :
-    ∃ F : Iwasawa C.X.Λ (Cl L.toSubgroup S) →ₐ[C.X.Λ] MonoidAlgebra C.O Δ,
-      (∀ g : L.toSubgroup, F (of _ (cl L.toSubgroup S g)) = .single (γ g) (f (of _ (cl L.toSubgroup S g)))) ∧ ∀ (ν : Δ →* C.O) (η : C.UnitValuedFunctions),
-      (∀ g : L.toSubgroup, η g = ν (γ g)) → C.IsPoint L b S (χ * η) (((MonoidAlgebra.lift C.O C.O Δ ν).restrictScalars _).comp F) := by
-  obtain ⟨R, s, m⟩ := h.small
-  have := C.cnl s
-  have := System.zpFinite h.level
-  let _ : TopologicalSpace Δ := ⊥
-  have : DiscreteTopology Δ := ⟨rfl⟩
-  obtain ⟨n, hn⟩ : ∃ n, ∀ d : Δ, d ^ p ^ n = 1 := (IsPGroup.iff_card.1 hΔ).imp fun _ e _ => e ▸ pow_card_eq_one'
-  obtain ⟨δ, hδ⟩ := Cl.exists_lift (A := Δ) (S := S) (fun a ha => ⟨⟨⊥, isOpen_discrete _⟩, ha, n, hn⟩)
-    ⟨γ, continuous_of_continuousAt_one γ (Filter.EventuallyEq.continuousAt (y := 1) (o.mem_nhds γ.map_one))⟩ u
-  obtain ⟨t, ht⟩ := Iwasawa.exists_twist (IsLocalRing.maximalIdeal R) (Char.p_nonunit s) ((f.codRestrict R m).toMonoidHom.comp (of _)).toHomUnits
-    (.of_sub_one_mem (Char.p_nonunit s) (Char.of_sub_one s (f.codRestrict R m)))
-  obtain ⟨G, G1, G2⟩ : ∃ G : Iwasawa C.X.Λ (Cl L.toSubgroup S) →+* MonoidAlgebra R Δ,
-      (∀ a : C.X.Λ, G (algebraMap _ _ a) = .single 1 (algebraMap _ _ a)) ∧ ∀ g, G (of _ g) = .single (δ g) (f.codRestrict R m (of _ g)) :=
-    ⟨((toGroupRing R δ.toMonoidHom ((isOpen_discrete {1}).preimage δ.continuous)).comp t.toAlgHom).toRingHom.comp (mapCoeff _ (algebraMap _ R)),
-      fun a => by simp, fun g => by simp [ht]⟩
-  let F : _ →ₐ[C.X.Λ] _ := ⟨(MonoidAlgebra.mapRingHom Δ R.val.toRingHom).comp G, fun a => by simp [G1]⟩
-  have e : ∀ g : L.toSubgroup, F (of _ (cl L.toSubgroup S g)) = .single (γ g) (f (of _ (cl L.toSubgroup S g))) := fun g => by
-    simp [F, G2, show δ (toCl _ S g) = γ g from hδ g]
-  refine ⟨F, e, fun ν η k => ⟨h.1, h.2, h.3, ?_, fun g hg => ?_⟩⟩
-  · obtain ⟨R', s', m'⟩ := Char.HasSmallOneUnitValues.of_pow (V := C.toValues) (u := ν.toHomUnits) (k := n) fun d => by rw [← map_pow, hn, map_one]
-    obtain ⟨R'', s'', a, b⟩ := C.directed s s'
-    refine ⟨R'', s'', fun x => ?_⟩
-    rw [AlgHom.comp_apply, AlgHom.restrictScalars_apply, MonoidAlgebra.lift_apply]
-    refine sum_mem fun d _ => R''.mul_mem (a (by simp [F])) (b ?_)
-    obtain ⟨y, -, e : ν d = _⟩ := m' d
-    exact e ▸ (1 + y).2
-  · rw [AlgHom.comp_apply, e ⟨g, hg⟩, h.eq g hg]; cases b <;> simp [← k, mul_right_comm]
 end Calc
 
 namespace Ctx
@@ -213,46 +168,5 @@ theorem Reg.mul (r : C.Reg L χ) (hη : C.IsChar L η) {I : Ideal C.O} (hI : I �
   rw [eq, eq, ← Ideal.Quotient.eq]
   exact ((u e).map (Ideal.Quotient.mk I)).mul_left_cancel this.symm
 
-theorem Reg.exists_groupRing (r : C.Reg L χ) {Δ : Type} [CommGroup Δ] [Fintype Δ] (hΔ : IsPGroup p Δ) (γ : L.toSubgroup →* Δ)
-    (hγ : ∀ g : L.toSubgroup, (g : 𝔾 p) ∈ L' → γ g = 1) (m : C.MovesOn L L' χ) (t : ∀ i, C.Through L χ (w i) ∧ (w i).Split L L') (e J) :
-    ∃ a : Δ → C.O, ∀ (ν : Δ →* C.Oˣ) (η : C.UnitValuedFunctions), (∀ g : L.toSubgroup, η g = ν (γ g)) → C.A L (χ * η) w e J = ∑ d, a d * ν d := by
-  obtain ⟨T, hT, un⟩ := L'.exists_level
-  obtain ⟨b, S, f, h, u, sub, n⟩ := Calc.point r (Calc.ram_hom γ hT.finite fun v a g b _ => hγ _ (un v a b))
-    fun v a b => (m v b).resolve_left fun k => a fun g x y => hγ _ (k ⟨x, y⟩)
-  obtain ⟨F, F1, F2⟩ := Calc.exists_taut h hΔ γ (Subgroup.isOpen_mono (H₁ := L'.toSubgroup.subgroupOf L) hγ (L'.isOpen.preimage continuous_subtype_val))
-    fun v n g a => by_contra fun k => n (sub fun x => k (x g a g.2))
-  obtain ⟨_, z, d, hz, eq⟩ := Calc.exists_list C L ((Finset.finite_toSet J).image w)
-  have : ∀ i, C.Through L χ (z i) ∧ ∀ g ∈ (z i).D, ∀ h, γ ⟨g, h⟩ = 1 := fun i => by
-    obtain ⟨j, -, e⟩ := hz i; rw [← e]; exact ⟨(t j).1, fun g a b => hγ _ ((t j).2 ⟨a, b⟩)⟩
-  choose t1 sp using this
-  replace n := fun i => n (Calc.line_notMem (t1 i).line) (t1 i).unr (not_not.2 fun g a => sp i g (Place.I_le_D _ a))
-  have th := Calc.through h r.1 r.2 d t1 n e
-  have fr := fun i => (th.deep i).isFrob
-  have lift : ∀ x, IsUnit (f x) → IsUnit (F x) := fun x k => Calc.isUnit_groupRing hΔ (by
-    have := F2 1 1 fun _ => rfl
-    rw [mul_one] at this
-    rwa [(h.unique this).2] at k)
-  have tF := th.of_isUnit (f' := F.toRingHom) lift fun i => by
-    have a : F (of _ (cl L.toSubgroup S (C.mark L (z i)).φ)) = algebraMap C.O _ (f (of _ (cl L.toSubgroup S (C.mark L (z i)).φ))) := by
-      rw [F1 ⟨_, (fr i).1⟩, sp i _ (fr i).mem_D]; rfl
-    show F _ = 0
-    rw [System.euler, ← Polynomial.aeval_algHom_apply, a, Polynomial.aeval_algebraMap_apply, Polynomial.aeval_algHom_apply]
-    exact (congrArg _ (th.root i)).trans (map_zero _)
-  obtain ⟨Dn, ku⟩ := tF.exists_isKurihara
-  obtain ⟨a, ha⟩ := (lift _ (u e)).dvd (a := Dn .univ)
-  refine ⟨a.coeff, fun ν η k => ?_⟩
-  let j := MonoidAlgebra.lift C.O C.O Δ ((Units.coeHom _).comp ν)
-  have h' := F2 ((Units.coeHom _).comp ν) η fun g => congrArg Units.val (k g)
-  have red : ∀ g ∈ L, C.red (η g) = 1 := fun g hg => by
-    obtain ⟨n, hn⟩ := hΔ (γ ⟨g, hg⟩)
-    apply iterateFrobenius_inj _ p n
-    rw [iterateFrobenius_def, k ⟨g, hg⟩, ← map_pow, ← Units.val_pow_eq_pow_val, ← map_pow, hn]; simp
-  have r' : C.Reg L (χ * η) := ⟨r.1, r.2.imp fun g k => by simpa [red g k.1] using k, b, S, _, h', fun e => (lift _ (u e)).map j⟩
-  have one : ∀ i, ∀ g ∈ (z i).D, g ∈ L → (χ * η) g = χ g := fun i g a b => by simp [k ⟨g, b⟩, sp i g a]
-  have := (r'.isKurihara_iff h' d (fun i => ⟨(t1 i).1, (t1 i).2, fun g a b => (one i g (Place.I_le_D _ a) b).trans ((t1 i).unr g a b),
-    by rw [one i _ (fr i).mem_D (fr i).1, (t1 i).eq]⟩) n e _).1 (ku.map j.toRingHom) .univ
-  rw [ha, map_mul] at this
-  rw [A, eq, ← ((lift _ (u e)).map j).mul_left_cancel this]
-  simp [j, MonoidAlgebra.lift_apply, Finsupp.sum_fintype]
 end Ctx
 end ArtinSoluble.G

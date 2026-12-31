@@ -16,9 +16,7 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.DensityTheorem
 import Functoriality.SmallRank.LFunctions.Asai.TensorProductMain
 import Functoriality.SmallRank.Statements.SatoTate.SatakeClasses
 import Functoriality.SmallRank.RepresentationTheory.BasedRings.SeparatingLinearForm
-import Functoriality.SmallRank.RepresentationTheory.BasedRings.RingOfWords
 import Functoriality.SmallRank.Lattices.LatticeTheorem.LevelInduction
-import Functoriality.SmallRank.RepresentationTheory.BasedRings.GradedRingOfWords
 import Functoriality.SmallRank.RepresentationTheory.WeylIntegration.Alternants
 import Functoriality.SmallRank.Lattices.LatticeTheorem.ClassSums
 import Functoriality.SmallRank.RepresentationTheory.BasedRings.GaloisData
@@ -35,12 +33,6 @@ namespace TotallyRealModularity
 structure Core : Prop where
   setup : Setup
   lift : Lift2
-theorem modE : ModularityAndHasseBound := modEOf GT.main gm cc upC (toWeightTwoOfLowering_holds GT.main low)
 theorem dn : RamanujanSelberg.Dn := RamanujanSelberg.asDn RamanujanSelberg.down RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.jacquetContractingOperatorEigenvalueBound_holds
-theorem ofModT (M : ModularityTotallyRealFields) : Main := fun F _ _ _ W _ =>
-  have m := M F W
-  ⟨(modE F W m).1, hw2 gm F W (modE F W m).2.2 (hw1 RankinSelbergTheory.Main.part F W m),
-    stOf CyclicBaseChange.satoTate2 CyclicBaseChange.primeIdealThm RamanujanSelberg.up dn gm weightTwoIffInfinitesimalCharacter_holds quad F W m⟩
-theorem final (c : Core) : Main := ofModT (modT c.setup c.lift)
 end TotallyRealModularity
 end

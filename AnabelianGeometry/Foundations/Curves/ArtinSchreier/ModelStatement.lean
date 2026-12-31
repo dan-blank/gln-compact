@@ -3,7 +3,7 @@ import AnabelianGeometry.Foundations.Statements.ArtinSchreierPicard.PicardMap
 noncomputable section
 open Classical IntermediateField
 namespace PadicSections.G.ArtinSchreierPicard.ModelStatement
-open PadicSections.B PadicSections.G.SectionDatumSenTheory PadicSections.G.ProLSectionsOverRationals PadicSections.G.HR PadicSections.G.ArtinSchreierPicard
+open PadicSections.B PadicSections.G.SectionDatumSenTheory PadicSections.G.HR PadicSections.G.ArtinSchreierPicard
 
 def ArtinSchreierCurveExists : Prop := ∀ (l : ℕ) (k : Type) [Field k], l.Prime → l ≠ 2 → CharP k l → IsAlgClosed k →
   ∃ (F : Type) (_ : Field F) (_ : Algebra k F) (Y w : F), IsArtinSchreierCurve (k := k) l Y w

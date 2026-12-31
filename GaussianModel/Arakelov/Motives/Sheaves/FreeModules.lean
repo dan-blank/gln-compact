@@ -51,7 +51,6 @@ variable (𝓧 𝓨 : Based)
 
 abbrev C := Digit.forms 𝓧.X 𝓧.D
 abbrev κ (a) := (𝓧.place a).κ
-abbrev forms (a) (S : Set Site := .univ) := Legs.sized (𝓧.C.deg a) S
 abbrev unit := 𝓧.axes.unit
 
 variable {𝓧 𝓨} in

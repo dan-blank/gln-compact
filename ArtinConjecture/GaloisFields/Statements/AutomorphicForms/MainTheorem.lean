@@ -21,7 +21,6 @@ attribute [instance] MainTheoremSetting.hp MainTheoremSetting.fE MainTheoremSett
 namespace MainTheoremSetting
 variable (X : MainTheoremSetting) {K K₁ : Type} [Field K] [NumberField K] [Algebra X.E K] [Field K₁] [NumberField K₁] [Algebra X.E K₁]
 abbrev J : ℂ →+* ℂ_[X.p] := X.j.toRingHom
-abbrev Fn (S : Finset (RamanujanSelberg.Pl K)) := C(Ray S, ℂ_[X.p])
 end MainTheoremSetting
 def herm {N : ℕ} (d : Fin N → ℝ) (z : {q : Fin N × Fin N // q.1 < q.2} → ℂ) : Matrix (Fin N) (Fin N) ℂ :=
   Matrix.of fun a b => if h : a < b then z ⟨(a, b), h⟩ else if h' : b < a then star (z ⟨(b, a), h'⟩) else d a

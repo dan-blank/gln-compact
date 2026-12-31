@@ -35,14 +35,6 @@ theorem same_hom : (same W).change.hom = .id _ := Laurent.Generates.ext W.scalar
   | .inl a => ((same W).change_emb a).trans (congrArg (Variety.emb _ W.F) (Op.graph_inj.1 (by simp [same])))
   | .inr ψ => (same W).change_x ψ
 
-theorem eventually_core (H : W.Fibres 𝓖 Unit) (base : ∀ ψ, H.hom.exp ψ (H.index ()) = 0) (C) : ∀ᶠ B in W.models, ∀ᶠ A in W.models,
-    ∀ (good : IsGood P H C A) (S C') (good' : IsGood P H C' B) (S'),
-      ∃ c : Core (good.fibred A.places S) (good'.fibred B.places S') () id (rest B.places (H.index ())), c.change = (same W).change :=
-  (Beside.eventually_core P (H := H) (H' := H) (i := ()) (f := same W) ⟨SitedFieldEmbedding.ext fun _ _ _ => rfl, fun _ => id, .id _, fun _ => rfl, by simp [same], base⟩ C).mono fun B h =>
-    (h B).mono fun _ h good S C' good' S' => h good S C' good' S' B.places id ⟨⟨(.inl ⟨·, fun _ => rfl⟩), id⟩, (same W).change, fun _ => .id _,
-      fun k => by rw [same_hom]; exact ⟨fun _ => rfl, (B.base (le_refl k)).congr fun _ => (image_id _).symm⟩, fun _ _ => rfl, 1, one_pos, fun _ => (one_mul _).ge⟩ rfl
-        (fun _ _ => rfl) ⟨1, one_pos, (⟨·, rfl, (one_mul _).ge⟩)⟩ ⟨_, Limit.Divisors.majorant_mem, 0, zero_mem _, (add_zero _).ge⟩
-
 end Far.Halves
 
 namespace Total
@@ -69,24 +61,6 @@ def beside (i : Fin 2) : Beside (W := T.counted) (W' := h.counted) h.full.fibres
 variable {h} {A₀ : T.counted.Atlas} {B : h.counted.Atlas} (k : h.Above A₀ B)
 
 abbrev Above.pairs : B.Places (Twin T.under) := { k.model with val := val T, unit := unit }
-
-example : k.pairs.model = k.model := rfl
-
-theorem Above.mem_rest {i j : Fin 2} (ne : j ≠ i) {D} (c : IsConvex D) : D ∘ π j ∈ (rest k.pairs (h.fibres.index i)).cone :=
-  Kind.pull_mem (K' := rest k.pairs _) (k.over.hom j) (fun m ψ _ => ((k j m).chart.x ψ).symm ▸ rest_is k.pairs (by
-    show Square.expo 𝓖 𝓗 S (u := 1) j ψ.1 (.at' i (some true)) = 0
-    simp only [Square.expo, Powers.expMap, AddMonoidHom.mk'_apply, Finset.sum_apply]
-    refine Finset.sum_eq_zero fun b _ => Pi.single_eq_of_ne' (fun e => ?_) _
-    obtain rfl : b = some true := congrArg Sigma.fst e
-    exact ne (congrArg Square.Index.copy e)) _) (Kind.mem_all c)
-
-variable (h) in
-theorem eventually_core (C) (i : Fin 2) : ∀ᶠ B in h.counted.models, ∀ {A₀} (k : h.Above A₀ B), ∀ᶠ A in T.counted.models,
-    ∀ (good : IsGood (W := T.counted) T.P h.full.fibres C A) (R C') (good' : IsGood (Twin T.under) h.fibres C' B) (R'),
-      ∃ c : Far.Halves.Core (good.fibred A.places R) (good'.fibred k.pairs R') i (π i) (rest k.pairs (h.fibres.index i)), c.change = (h.hom i).change :=
-  ((h.beside i).eventually_core (Twin T.under) C).mono fun _ e A₀ k => (e A₀).mono fun _ e good R C' good' R' => e good R C' good' R' k.pairs (π i) (k.over.hom i) rfl
-    (val_expo_eq_val_proj · i) ⟨2, two_pos, fun p => ⟨.diag _ p, rfl, show Twin.weak _ ≤ _ by simp [Twin.weak]⟩⟩
-      ⟨_, Limit.Divisors.majorant_mem, _, k.mem_rest (j := 1 - i) (by omega) Limit.Divisors.majorant_mem, fun x => by fin_cases i <;> simp [Twin.majorant_eq, add_comm]⟩
 
 end HasSquare
 

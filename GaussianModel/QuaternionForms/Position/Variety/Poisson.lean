@@ -1,6 +1,5 @@
 import GaussianModel.QuaternionForms.Position.Variety.TwoVariables
 import GaussianModel.QuaternionForms.Position.Gradient.VectorFields
-import GaussianModel.QuaternionForms.Disc.Potential.ZerosConvergenceTheorems
 
 noncomputable section
 namespace QuaternionForms.Position

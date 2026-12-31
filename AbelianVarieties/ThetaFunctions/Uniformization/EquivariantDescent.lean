@@ -1,11 +1,7 @@
 import AbelianVarieties.ThetaFunctions.Assembly.Lemmas
 import AbelianVarieties.ThetaFunctions.GeometricPoints.AlgebraicMapDefs
 import AbelianVarieties.ThetaFunctions.GeometricPoints.BaseChangeMorphism
-import AbelianVarieties.ThetaFunctions.Parts.Part01
-import AbelianVarieties.ThetaFunctions.Galois.Baire
-import AbelianVarieties.ThetaFunctions.GeometricPoints.FixedField
 import AbelianVarieties.ThetaFunctions.Uniformization.Defs
-import AbelianVarieties.ThetaFunctions.FieldEmbeddings.FixedElements
 
 open Five ThetaGeometricPoints TorusPolarisation.T AnalyticThetaSeries.K ThetaAlgebraization ConjugateThetaModels Matrix Filter Topology CategoryTheory AlgebraicGeometry
 noncomputable section

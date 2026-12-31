@@ -5,7 +5,7 @@ noncomputable section
 open Classical
 
 namespace PadicSections.G.ArtinSchreierPicard
-open PadicSections.B PadicSections.G.ProLSectionsOverRationals PadicSections.G.WeilPairingTateCoordinates PadicSections.G.WeilPairingPart01 Matrix
+open PadicSections.B PadicSections.G.WeilPairingTateCoordinates PadicSections.G.WeilPairingPart01 Matrix
 
 theorem weilPairing_exists_tateMod_lift_of_torsion {l : ℕ} [hl : Fact l.Prime] {K F : Type} [Field K] [Field F] [Algebra K F]
     (hDeg : PadicSections.V.PrincipalDivisorDegreeZero₄.{0}) [IsAlgClosed K] (hF : IsFunField K F) (T : PicardTorsionBasis l K F)

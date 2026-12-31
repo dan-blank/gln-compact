@@ -78,10 +78,6 @@ structure Follows {E : Tests.Filtration (convex P) d S} (φ : F →+* L) (N : Ro
   keeps {W : ∀ a, Matrix (Fin (A.n a)) (Fin (A.n a)) F} : (∀ a i j, Lies (.range TestsBoundedBy.odd) (W a i j)) → A.R.Keeps (Mx.img <| W ·) →
     (∀ ⦃b : Deg H⦄, IsConvex b.1 → G b → ∀ ε > 0, ∃ᶠ θ : ℝ in 𝓝[>] 0, Mx.rk (W (b + θ • 𝐡)) ≤ Mx.rk (W b) + ε) → N.Keeps fun a => Mx.img ((W a).map φ)
 
-structure Truth {Y' : X.Over} (φ : F →+* Y'.C) (N : Rows Y'.C G A.n Y'.all.sec) : Prop extends A.Follows φ N where
-  odd {x : F} : Lies (.range odd) x → Lies (.range odd) (φ x)
-  const {a : Deg H} (c) : N.act a a (Y'.const c) = ev (UltraPower.mk late c) • N.act a a 1
-
 variable {A Z}
 
 end Action

@@ -38,9 +38,6 @@ theorem map_ker_d (q : ℕ) :
 def kerEquiv (q : ℕ) : LinearMap.ker (F.d K q) ≃ₗ[R] LinearMap.ker (G.d K' q) :=
   LinearEquiv.ofSubmodules (e q) _ _ (map_ker_d F G K K' e he q)
 
-theorem kerEquiv_apply_coe (q : ℕ) (x : LinearMap.ker (F.d K q)) :
-    (kerEquiv F G K K' e he q x).1 = e q x.1 := rfl
-
 include he in
 theorem map_comap_range (q : ℕ) :
     Submodule.map (kerEquiv F G K K' e he (q + 1) : _ →ₗ[R] _)

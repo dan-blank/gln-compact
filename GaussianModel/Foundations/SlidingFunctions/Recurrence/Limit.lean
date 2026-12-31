@@ -1,6 +1,9 @@
 import GaussianModel.Foundations.SlidingFunctions.Recurrence.ReturnsAndTraces
 import GaussianModel.Foundations.SlidingFunctions.Recurrence.RecurrentFamily
-import GaussianModel.Foundations.Motives.Limits.Main
+import GaussianModel.Foundations.Motives.Limits.RampConvergenceInLaw
+import GaussianModel.Foundations.Motives.Limits.FrobeniusLaw
+import GaussianModel.Foundations.Motives.Limits.TameSequences
+import GaussianModel.Foundations.Motives.Limits.Extensions
 
 noncomputable section
 namespace GaussianFoundations.SlidingFunctions.RecurrentFamily

@@ -25,9 +25,4 @@ theorem isReps_add (hS : IsStable K S) (hv : IsReps K S v) (hw : w ∉ S) :
 
 variable [CA.IsCNL A]
 
-theorem lower (hρ : ρ.IsRep A S) (hw : w ∉ S) (hq : Marked.IsDeep ⟨w, τ, φ⟩ K) (hh : h ∈ ρ.cocycles A (S ∪ w.prime K))
-    (h0 : h τ = 0) : h ∈ ρ.cocycles A S :=
-  Lines.lower hh (fun g hg x => by rw [MatRep.lin_apply, hρ.unr g hg, one_mulVec])
-    fun _ a b => ⟨_, hq, hw, a.resolve_left b, by simpa only [Lines.inK_coe] using h0⟩
-
 end ArtinAllFields.AppS.Points

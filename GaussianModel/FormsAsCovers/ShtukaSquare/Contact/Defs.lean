@@ -45,8 +45,4 @@ protected theorem mirror : IsContact (y.comp (mirror L n)) (x.comp (mirror L n))
 
 end IsContact
 
-theorem congruence (X : (Sht (matrices L) n).Sub ι) (p : 0 < ε) : ∀ᶠ θ in shallow, ∀ (E : Type) [VField E] (y x : SitedFieldEmbedding (Sht (matrices L) n) (lin E)),
-    IsContact y x → ∀ g, absDet g = 1 → dist (red θ (y (Sht.act _ g X))) (red θ (x (Sht.act _ g X))) < ε :=
-  (eventually_modulus_lt X p).mono fun θ l _ _ _ _ h _ d => (h.dist_le θ _).trans_lt (by rwa [modulus_act X d])
-
 end FormsAsCovers.Blur.Contact

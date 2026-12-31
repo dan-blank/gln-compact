@@ -140,34 +140,4 @@ theorem Lift.exists_pi (σ : J → I) {φ : ∀ j, A (σ j) →+* A' j} (L : ∀
 
 variable {C : I → Type} [∀ i, CommRing (C i)] {φ : ∀ i, A i →+* C i} {x : (∀ i, A i) →+* R} {y : (∀ i, C i) →+* R}
 
-variable (φ x y) in
-structure Descends : Prop where
-  surj : ∀ i, Function.Surjective (φ i)
-  eq : ∀ a, x a = y fun i => φ i (a i)
-  fg : ∃ 𝔞 : Ideal (∀ i, A i), 𝔞.FG ∧ 𝔞 ≤ RingHom.ker x ∧ ∀ i, RingHom.ker (φ i) ≤ 𝔞.map (Pi.evalRingHom A i)
-
-theorem Descends.rankAt (D : Descends φ x y) [∀ i n, Module.Projective (A i) ((Y i).X n)] {f : ∀ i, Y i ⟶ Y₁ i} {n : ℤ} {r : ℕ}
-    (h : RankAt y (piMap fun i => (tens (φ i)).cx.map (f i)) n r) : RankAt x (piMap f) n r := by
-  obtain ⟨c, u, a, b, s, t, k⟩ := CoefficientChange.rankAt_pi_iff.1 h
-  obtain ⟨𝔞, fg, le, ker⟩ := D.fg
-  let Φ := RingHom.pi fun i => (φ i).comp (Pi.evalRingHom A i)
-  have sΦ : Function.Surjective Φ := Function.Surjective.piMap D.surj
-  obtain ⟨c, rfl⟩ := sΦ c
-  choose a' ha using fun i => CoefficientChange.tens_surjective (D.surj i) (a i)
-  choose b' hb using fun i => CoefficientChange.tens_surjective (D.surj i) (b i)
-  choose s' hs using fun i => CoefficientChange.tens_surjective (D.surj i) (s i ≫ (CoefficientChange.free (tens (φ i)) r).inv)
-  choose t' ht using fun i => CoefficientChange.tens_surjective (D.surj i) ((CoefficientChange.free (tens (φ i)) r).hom ≫ t i)
-  let g : (∀ i, (Y i).X n ⟶ (Y₁ i).X n) →ₛₗ[Φ] ∀ i, (tens (φ i)).F.obj ((Y i).X n) ⟶ (tens (φ i)).F.obj ((Y₁ i).X n) :=
-    ⟨⟨fun v i => CoefficientChange.hom (tens (φ i)) (v i), fun v w => funext fun i => map_add _ (v i) (w i)⟩,
-      fun a v => funext fun i => (tens (φ i)).smul (a i) (v i)⟩
-  refine CoefficientChange.rankAt_pi_iff.2 ⟨c, by rw [D.eq]; exact u, a', b', s', t', CoefficientChange.mem_of_map g (J := RingHom.ker y)
-    (sΦ.forall.2 fun a ha => ⟨a, (D.eq a).trans ha, rfl⟩) (Function.Surjective.piMap fun i => CoefficientChange.tens_surjective (D.surj i))
-    (fun m hm => ?_) (Set.mem_of_eq_of_mem (funext fun i => ?_) k)⟩
-  · exact Submodule.smul_mono_left le (CoefficientChange.pi_mem fg _ fun i => CoefficientChange.mem_of_range (fg.map _) _ fun v =>
-      Submodule.smul_mono_left (ker i) (CoefficientChange.tens_ker (D.surj i) _ (congrFun hm i) v))
-  have : (tens (φ i)).F.map (s' i) ≫ (tens (φ i)).F.map (t' i) = s i ≫ t i := by
-    rw [hs, ht]; exact congrArg (s i ≫ ·) ((CoefficientChange.free (tens (φ i)) r).inv_hom_id_assoc (t i))
-  refine (CoefficientChange.hom_defect (tens (φ i)) ..).trans ?_
-  rw [this, ha, hb]; rfl
-
 end ArtinAllFields.OperatorCalculus

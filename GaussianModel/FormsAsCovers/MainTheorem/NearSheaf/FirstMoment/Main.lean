@@ -1,4 +1,0 @@
-import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.LiftExistence
-import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.TwistInvariance
-import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.ModelComplexes
-import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.Support

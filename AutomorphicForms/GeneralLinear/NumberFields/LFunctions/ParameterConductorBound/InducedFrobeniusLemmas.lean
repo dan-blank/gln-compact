@@ -74,12 +74,4 @@ theorem ind_frob {L : Lin} [World L] [Large L] {Θ : Theta L} {Z : Flow} {N : Co
   rw [← hγ v v.2 (u v) ⟨cu v, p, _, v.2, by simpa using (isFrobenius_frob N p).conj (g v)⁻¹, (pw v).symm⟩, FunctorialLifts₂.ps, uni_pow, ← map_pow]
   rfl
 
-theorem places : ∃ e : Pl ℚ ≃ Nat.Primes, ∀ v, ((e v : ℕ) : 𝓞 ℚ) ∈ v.asIdeal ∧ ∀ γ j, sm γ (e v) j = ps j (γ v) := by
-  obtain ⟨e, he⟩ := Cmp.rat_places
-  obtain ⟨e', he'⟩ := rational_places_aux_one
-  refine ⟨e, e'.surjective.forall.2 fun l => ⟨((he' l).2 _).1.2 (dvd_of_eq ?_), (he _).2⟩⟩
-  have t := (he (e' l)).1
-  rw [q, (he' l).1] at t
-  exact_mod_cast t
-
 end GeneralLinearForms.B

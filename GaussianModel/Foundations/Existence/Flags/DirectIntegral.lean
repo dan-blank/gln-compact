@@ -40,8 +40,6 @@ theorem comp {φ} (s : Score φ) : Integral u S (fun t => (y t).comp φ s) (Y.co
   obtain e | e | ⟨a, e⟩ := s.cases r <;> simp only [comp_eq_on, e, on_Ici, ofPred_false, ofPred_true, on_empty, Flag.on_univ]
   exacts [.bot, .top, h.step a]
 
-theorem smul (c : ℝ) : Integral u S (fun t => c • y t) (c • Y) := h.comp _
-
 theorem push {f : T → Op (L.Sub ι)} {F : Op (L.Sub ι)} (p : ∀ t, 0 ≤ y t) (o : ∀ t s, On Sᶜ (f t (y t s))) (e : ∀ s, u.HasIntegral (fun t => f t (y t s)) (F (Y s))) :
     Integral u S (fun t => Flags.push (f t) (y t)) (Flags.push F Y) := by
   have ⟨a, b, m⟩ := h.bounded

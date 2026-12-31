@@ -50,7 +50,4 @@ variable {I ι}
 
 theorem mem_restrictedSeriesSubalgebra {f : MvPowerSeries ι A} : f ∈ RestrictedSeriesSubalgebra I ι ↔ IsRes I f := Iff.rfl
 
-def Res (R : Type*) [CommRing R] [IsLocalRing R] (σ : Type*) : Subalgebra R (MvPowerSeries σ R) :=
-  RestrictedSeriesSubalgebra (IsLocalRing.maximalIdeal R) σ
-
 end ChangeOfWeight.TateRestrictedSeries

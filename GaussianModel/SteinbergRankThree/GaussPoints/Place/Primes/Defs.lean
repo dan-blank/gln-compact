@@ -26,12 +26,6 @@ structure Ruler (x : Galois.Point K k) where
 def upTo (x : Galois.Point K k) (τ : Aut K) (f : Mat ι κ) (X : K.Sub ι) : ℝ :=
   rk ((x (X.comap .fst ⊓ ((diag κ τ⁻¹.1).comp (.ofMat f)).graph)).map .snd)
 
-structure Ruler.ScalesOrders {x : Galois.Point K k} (R : Ruler x) (σ : ℤ → SitedFieldEmbedding K K) (c : ℝ) : Prop where
-  pos : 0 < c
-  add {ι : Type} [Finite ι] (i j) (X : K.Sub ι) : σ (i + j) X = σ i (σ j X)
-  induces (j) : ∃ σ', Induces x (σ j) σ'
-  pure {s τ} (j) : R.Pure s τ → R.Pure (c ^ j * s) (mapAut (σ j).toHom τ)
-
 structure Ruler.Valued {x : Galois.Point K k} (R : Ruler x) (σ : ℤ → SitedFieldEmbedding K K) (c : ℝ) where
   L : Lin
   [tensor : Tensor L]
@@ -45,9 +39,5 @@ structure Ruler.Valued {x : Galois.Point K k} (R : Ruler x) (σ : ℤ → SitedF
   frob_compat_base {ι : Type} [Finite ι] (j) (X : K.Sub ι) : frob j (old X) = old (σ j X)
 
 attribute [instance] Ruler.Valued.tensor Ruler.Valued.valued
-
-class HasNumbers : Prop where
-  out {K k : Lin} [Tensor K] [Complete K] [CharZero (Scalars K)] [Tensor k] [Complete k] {x : Galois.Point K k} {C} {R : Ruler x} {σ c} :
-    HasConstants x C → R.ScalesOrders σ c → Nonempty (R.Valued σ c)
 
 end SteinbergRankThree.Gauss.Primes

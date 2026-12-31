@@ -66,16 +66,6 @@ def SU (κ : (Fv F v)ˣ →* ℂˣ) (𝒲 : Submodule ℂ (Sp n (Fv F v) → ℂ
 theorem RInv_SU : IsRightInvariantSpace (SU κ 𝒲) := fun x f a => ⟨a.1.rt x, fun u h g => by simp only [rt, mul_assoc, a.2.1 u h],
   fun y g => by simp only [rt, mul_assoc, a.2.2.1], fun g => by simpa only [rt, mul_assoc] using a.2.2.2 (g * x)⟩
 def πS (κ : (Fv F v)ˣ →* ℂˣ) (𝒲 : Submodule ℂ (Sp n (Fv F v) → ℂ)) : Representation ℂ (GG v n) (SU κ 𝒲) := RInv_SU.rep
-structure Dat (ψ : AddChar (Fv F v) Circle) (𝒲 : Submodule ℂ (Sp n (Fv F v) → ℂ)) (W : Sp n (Fv F v) → ℂ) : Prop where
-  odd : OddUnram v ψ
-  wm : IsWhittakerModel₂ ψ 𝒲
-  mem : W ∈ 𝒲
-  sph : IsNormalizedSphericalSp W
-def IsUnramifiedLocalCharacter₂ (κ : (Fv F v)ˣ →* ℂˣ) : Prop := ∀ a, ‖a.val‖ = 1 → κ a = 1
-theorem Dat.one (D : Dat ψ 𝒲 W) {Y} (hY : Y ∈ 𝒲) (h : ∀ k ∈ Kv n v, rt k Y = Y) : Y = Y 1 • W := by_contra fun e =>
-  sphOneSp v n ψ D.odd 𝒲 D.wm _ (sub_mem hY (𝒲.smul_mem _ D.mem)) (sub_ne_zero.2 e) (fun k hk => by
-    funext x; simp only [rt, Pi.sub_apply, Pi.smul_apply]
-    rw [show Y (x * k) = Y x from congrFun (h k hk) x, show W (x * k) = W x from congrFun (D.sph.2 k hk) x]) (by simp [D.sph.1])
 variable {f : SU κ 𝒲} {hf : f ∈ fx (πS κ 𝒲) (Kv _ v)} {a b : SymplecticIndex₂ (1 + n)}
 end LocalCoefficients.SymplecticLocalCoefficients
 end

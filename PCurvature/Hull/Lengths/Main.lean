@@ -1,7 +1,6 @@
 import PCurvature.Hull.Lengths.Conjugates
 import PCurvature.Hull.Steps.Main
 import PCurvature.Hull.Unit.Main
-import PCurvature.Hull.Words.Scales
 
 noncomputable section
 namespace PCurvatureTheory.Hull

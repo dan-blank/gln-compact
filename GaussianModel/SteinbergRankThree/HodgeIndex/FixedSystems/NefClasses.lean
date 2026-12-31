@@ -89,15 +89,6 @@ theorem _root_.SteinbergRankThree.Hodge.Timelike.eventually (t : Timelike h) : �
   filter_upwards [((continuous_id.hodgeDot continuous_id).tendsto h).eventually_const_lt t.pos,
     ((continuous_const.hodgeDot continuous_id).tendsto h).eventually_const_lt t.forward] with a p q using ⟨p, q⟩
 
-theorem exists_le_norm_smul (t : Timelike h) : ∃ C, ∀ a : V.Cl, a ≤ (C * ‖a‖) • h := by
-  obtain ⟨r, p, k⟩ := Metric.nhds_basis_closedBall.eventually_iff.1 t.eventually
-  refine ⟨r⁻¹, fun a => ?_⟩
-  obtain rfl | z := eq_or_ne a 0
-  · simp
-  have q : 0 < r⁻¹ * ‖a‖ := by positivity
-  rw [← inv_smul_le_iff_of_pos q, ← sub_nonneg]
-  exact (k (by simp [norm_smul, abs_of_pos p, mul_right_comm _ r, z])).nonneg
-
 theorem exists_norm_le_dot (t : Timelike h) : ∃ C > 0, ∀ ξ : V.Cl, Nef ξ → ‖ξ‖ ≤ C * (h ⬝ ξ) := by
   obtain ⟨C, p, k⟩ := t.exists_norm_le
   refine ⟨√(2 * C), by positivity, fun ξ n => ?_⟩

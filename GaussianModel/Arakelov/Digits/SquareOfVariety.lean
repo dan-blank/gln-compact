@@ -50,8 +50,6 @@ variable {g g' : X.G} {a : X.A} {f : (X.prod X).A} (φ : X.A →ₗ[k] k)
 
 theorem left_deg (m : a ∈ X.deg g) : left a ∈ (X.prod X).deg (g, 0) := (X.fst X).map_mem m
 theorem right_deg (m : a ∈ X.deg g) : right a ∈ (X.prod X).deg (0, g) := (X.snd X).map_mem m
-theorem turn_deg (m : f ∈ (X.prod X).deg (g, g')) : turn f ∈ (X.prod X).deg (g', g) := by convert! (flip X X).map_mem m; exact .symm (Prod.ext (zero_add _) (add_zero _))
-
 theorem mul_deg {f'} {a b a' b' : X.G} (m : f ∈ (X.prod X).deg (a, b)) (n : f' ∈ (X.prod X).deg (a', b')) (p : a + a' = g := by module) (q : b + b' = g' := by module) :
     f * f' ∈ (X.prod X).deg (g, g') := (X.prod X).mul_mem m n (Prod.ext p q)
 
@@ -66,9 +64,6 @@ theorem mul_deg {f'} {a b a' b' : X.G} (m : f ∈ (X.prod X).deg (a, b)) (n : f'
 @[simp] theorem turn_turn : turn (turn f) = f := by induction f using pair_induction <;> simp [*]
 @[simp] theorem eval_right : evalFst φ (f * right a) = evalFst φ f * a := by rw [mul_comm, mul_comm _ a]; exact GaussianVarieties.Jets.evalFst_snd ..
 @[simp] theorem eval_left : evalFst φ (left a) = algebraMap k _ (φ a) := by simpa [Algebra.smul_def, -fst_ring, -snd_ring] using! evalFst_mul (Y := X) φ a 1
-theorem eval_turn (ψ : X.A →ₗ[k] k) : ψ (evalFst φ (turn f)) = φ (evalFst ψ f) := by
-  induction f using pair_induction <;> simp [*, mul_comm (right _), ← Algebra.smul_def]; exact mul_comm ..
-
 theorem minor_mem {b} (p : a ∈ X.deg g) (q : b ∈ X.deg g) : left a * right b - left b * right a ∈ diagonal X := Ideal.subset_span ⟨g, a, p, b, q, rfl⟩
 
 theorem diagonal_le {J : Ideal (X.prod X).A} (h : ∀ g, ∀ a ∈ X.deg g, ∀ b ∈ X.deg g, left a * right b - left b * right a ∈ J) : diagonal X ≤ J :=
@@ -91,11 +86,6 @@ def coords (g) (f : (X.prod X).A) (p : F.V g) : X.A := evalFst (F.cov g p) f
 
 theorem gather_eq (v : F.V g → X.A) : F.gather v = ∑ p, left (F.vec g p) * right (v p) := rfl
 
-theorem coords_deg {e} (m : f ∈ (X.prod X).deg (e, g')) (p) : F.coords g f p ∈ X.deg g' := GaussianVarieties.Jets.evalFst_mem _ m
-
-theorem gather_deg {v : F.V g → X.A} (m : ∀ p, v p ∈ X.deg g') : F.gather v ∈ (X.prod X).deg (g, g') :=
-  sum_mem fun p _ => mul_deg (left_deg (F.vec_mem g p)) (right_deg (m p))
-
 theorem gather_coords (m : f ∈ (X.prod X).deg (g, g')) : F.gather (F.coords g f) = f := by
   simp only [gather_eq, coords]
   refine pair_deg_induction m (fun a m b _ => ?_) fun _ _ a b => by simp only [map_add, mul_add, sum_add_distrib, a, b]
@@ -108,9 +98,6 @@ theorem coords_digits {g : I → X.G} {f} (p : ∀ i, F.V (g i)) (s : ShortDeg u
     ((F.cov_digits (fun i : Σ i, V i => p i.1) (s.comp _) (digits₁_iff.1 hx)).smul (digits₁_iff.1 hy)) few).congr fun i => by rw [coords, e, map_sum]; rfl
 
 theorem cardHasFewDigits_of_shortDeg {g : I → X.G} (s : ShortDeg u g) : CardHasFewDigits u (F.V <| g ·) := have ⟨C, l⟩ := F.card_le s; ⟨((HasFewDigits.const C).mul (Short.succ.hasFewDigits_of_short.pow d)).mono l⟩
-
-theorem gather_digits {g : I → X.G} {v : ∀ i, F.V (g i) → X.A} (s : ShortDeg u g) (h : Digits₁ u v) : Digits u fun i => F.gather (v i) :=
-  .univ_sum (((F.vec_digits _ (s.comp _)).map left).mul ((digits₁_iff.1 h).map right)) (F.cardHasFewDigits_of_shortDeg s).1
 
 end Frame
 

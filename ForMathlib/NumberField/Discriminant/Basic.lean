@@ -51,28 +51,3 @@ theorem logDegreeRootDiscr_le_mul_degreeDiscrError {B : ℕ} (hB : 0 < B) :
   linarith [logRootDiscr_nonneg K]
 
 end NumberField
-
-namespace IntermediateField
-
-open NumberField
-
-variable {Ω : Type*} [Field Ω] [Algebra ℚ Ω] {K L M : IntermediateField ℚ Ω} [NumberField K]
-  [NumberField L] [NumberField M] {d d' : ℕ} {ε ε' : ℝ}
-
-variable (K L d ε) in
-structure IsBoundedExtension : Prop where
-  le : K ≤ L
-  finrank_le : finrank ℚ L ≤ d * finrank ℚ K
-  logRootDiscr_le : logRootDiscr L ≤ logRootDiscr K + ε
-
-theorem IsBoundedExtension.mono (h : K.IsBoundedExtension L d ε) (hd : d ≤ d') (hε : ε ≤ ε') :
-    K.IsBoundedExtension L d' ε' :=
-  ⟨h.le, by grw [h.finrank_le, hd], by grw [h.logRootDiscr_le, hε]⟩
-
-theorem IsBoundedExtension.trans (h : K.IsBoundedExtension L d ε)
-    (h' : L.IsBoundedExtension M d' ε') :
-    K.IsBoundedExtension M (d' * d) (ε + ε') :=
-  ⟨h.le.trans h'.le, by grw [h'.finrank_le, h.finrank_le, mul_assoc],
-    by grw [h'.logRootDiscr_le, h.logRootDiscr_le, add_assoc]⟩
-
-end IntermediateField

@@ -32,10 +32,6 @@ variable {Λ : LanglandsGroupTheory.Labels W (Fld n)} (C : LieCover Λ) (Fr : Id
 
 variable {C Fr S}
 
-theorem _root_.FormsAsCovers.Summit.Cover.IsGood.comap {X' : Total.Surface L n} {G G' : Set _} {Fr} (h : Summit.Cover.IsGood (Γ := C.labels) C.R S Fr G) (f : X.Hom X')
-    (l : ∀ r : _ × (ℕ → ℝ), r ∈ G' → (r.1, r.2 ∘ f.index) ∈ G) : Summit.Cover.IsGood C.R S Fr G' := fun _ _ y m chains unit =>
-  h (fun p => ((y p).1, (y p).2 ∘ f.index)) (fun p => l _ (m p)) chains fun _ => by simpa only [f.extra_comp] using unit _
-
 variable (Λ) in
 theorem exists_nhds : ∃ V ∈ nhds (1 : Z), ∀ {Y} (f : Z.Hom Y), Y.Lie → (∀ z, f z = 1 → z ∈ V) → ∃ C : LieCover Λ, ∀ w, C.q w = 1 ↔ f (Fast.incl Λ w) = 1 := by
   refine (FormsAsCovers.Cover.exists_nhds_labels Λ).imp fun V => .imp_right fun h Y f lie ker => ?_

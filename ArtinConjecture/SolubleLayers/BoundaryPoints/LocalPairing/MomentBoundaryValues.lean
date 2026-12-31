@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.BoundaryPoints.LocalPairing.Defs
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Layers.Tori
 import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.AutomaticContinuity
 import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Twisting
 import ArtinConjecture.SolubleLayers.BoundaryPoints.ArtinFormalism.Layer

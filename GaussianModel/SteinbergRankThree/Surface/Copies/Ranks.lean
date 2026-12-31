@@ -105,15 +105,6 @@ theorem tendsto_miss (s : Same T U R X Y) : Tendsto (fun m => miss m.all.Θ X Y)
       (((tendsto_const_nhds (x := Y')).dist y).div_const (rk (joint U)))).eventually_lt_const (u := ε / 2) (by simpa)).exists
     exact ((a n).eventually_lt_const (half_pos p)).mono fun m e => by linarith [m.miss_le (.lim s x y) (s n)]
 
-theorem exists_exact (a : Separate T U) {𝒰 : Ultrafilter ℕ} (l : (𝒰 : Filter ℕ) ≤ atTop) [Countable J] {ι : J → Type} [∀ j, Finite (ι j)]
-    {X Y : ∀ j, (FieldUltrapower 𝒰 Ω).Sub (ι j)} (s : ∀ j, Same (fun i => (T i).map (udiag 𝒰 Ω)) (fun i => (U i).map (udiag 𝒰 Ω)) R (X j) (Y j)) :
-    ∃ m : Matching (fun i => (T i).map (udiag 𝒰 Ω)) (fun i => (U i).map (udiag 𝒰 Ω)) R, ∀ j, miss m.all.Θ (X j) (Y j) = 0 := by
-  choose E f δ p e using fun j (n : ℕ) => ((h.map _).tendsto_miss (s j)).eventually_le_const (Nat.one_div_pos_of_nat (n := n))
-  have := (Set.countable_iUnion fun j => Set.countable_iUnion fun n => (f j n).countable).to_subtype
-  obtain ⟨m, near⟩ := (h.map (udiag 𝒰 Ω)).exists_near (E := ⋃ (j) (n), E j n) a fun i => (h.copy i).exact_ultrapower₂ l _
-  exact ⟨m, fun j => miss_nonneg.antisymm' (ge_of_tendsto' tendsto_one_div_add_atTop_nhds_zero_nat fun n =>
-    e j n m (near.mono (Set.subset_iUnion₂ (s := E) j n) (p j n).le))⟩
-
 theorem share_eq (s : Same T U R X Y) : rk (Y ⊓ (joint U).pow ι) / rk (joint U) = rk (X ⊓ (joint T).pow ι) / rk (joint T) := by
   wlog a : Separate T U generalizing T U X Y
   · obtain ⟨g, f, a, b⟩ := h.exists_move

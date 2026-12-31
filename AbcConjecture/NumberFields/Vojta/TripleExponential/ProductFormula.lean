@@ -32,27 +32,6 @@ def ImplicitAt {γ σ ν ζ φ : Type} (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (p : 
         ev (Kb p) _ (fun l => x (.inl l)) (bar p (fun _ : σ => n) _ h) =
           ∑ i, ev (Kb p) _ (fun l => x (.inl l)) (A i) * q i
 
-def StagesPower : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype β] [Fintype σ]
-  (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → MvPolynomial (γ ⊕ α) ℤ) (e : σ → α) (u : α) (n k d b a' κ E g Q : ℕ)
-  (r : ℝ), card σ + d ≤ a → 0 < n → n + k + d + b + a' + κ + E + card γ + card α + card β + card σ ≤ g → Bounded g den →
-  (∀ l, Bounded g (num l)) → 1 ≤ (Q + 1) * r → ∃ ρ : ℝ, 1 ≤ (Q + 2) ^ G g * ρ ∧
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ (J γ' : ℝ) (c : γ → 𝓞 F) z τ M,
-    IntegralPoint den num k ρ J c z τ M → 0 ≤ γ' → (d * γ' + 1) * J ≤ b * lp (Algebra.norm ℤ (z (.inl u))) →
-    (∀ (p : ℕ) [Fact p.Prime], k < p → ¬ (p : ℤ) ∣ M → ∀ s : 𝓞 F →+* WittVector p (JetTheory.Kb p),
-      denBar p _ n (β := β) (specialize (s ∘ c) den) ≠ 0 →
-      Killable p _ n (specialize (s ∘ c) den) (fun l => specialize (s ∘ c) (num l)) e u τ γ' b a' κ E k) →
-    HasForm κ (r * J) fun i => z (.inl (e i))
-
-def MasterPower : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype β] [Fintype σ]
-  (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → MvPolynomial (γ ⊕ α) ℤ) (e : σ → α) (u : α) (n k d κ g Q : ℕ) (r : ℝ),
-  card σ + d ≤ a → 0 < n → 0 < k → n + k + d + κ + card γ + card α + card β + card σ ≤ g → Bounded g den →
-  (∀ l, Bounded g (num l)) → 1 ≤ (Q + 1) * r → ∃ ρ : ℝ, 1 ≤ (Q + 2) ^ G g * ρ ∧
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ (J γ' : ℝ) (c : γ → 𝓞 F) z τ M,
-    IntegralPoint den num k ρ J c z τ M → 0 ≤ γ' → (d * γ' + 1 / k) * J ≤ lp (Algebra.norm ℤ (z (.inl u))) →
-    (∀ (p : ℕ) [Fact p.Prime], k < p → ¬ (p : ℤ) ∣ M → ∀ s : 𝓞 F →+* WittVector p (JetTheory.Kb p),
-      Family p _ n (specialize (s ∘ c) den) (fun l => specialize (s ∘ c) (num l)) e u τ γ' κ k) →
-    HasForm κ (r * J) fun i => z (.inl (e i))
-
 def InputImplicit : Prop := ∀ (γ σ ν ζ φ : Type) [Fintype σ] [Fintype ν] [Fintype ζ] [Fintype φ] [Nonempty φ]
   (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (n k e g : ℕ) den cof num, 0 < n → 𝒜.W.natDegree = 1 → Presents 𝒜 (n * k) e den cof num →
   n + k + e + card σ + card ν + card ζ + card φ ≤ g → CoverSize g 𝒜 → Bounded g den → Bounded g cof →
@@ -98,8 +77,6 @@ end Covers
 
 def Leaf (P : (ℕ → ℕ) → Prop) : Prop := ∀ a G G', Step a G G' → P G'
 
-def MasterPowerOf : Prop := ∀ a G G', Step a G G' → FamilyRetractionWith G → SpecializeBoundWith G → StagesPower a G →
-  MasterPower a G'
 def RootJetsPowerOf : Prop := ∀ a G G', Step a G G' → RootJetsPower a G'
 def TraceImplicitOf : Prop := ∀ a G G', Step a G G' → RootJetsPower a G → TraceImplicit a G'
 def ImplicitDescendsOf : Prop := ∀ a G G', Step a G G' → TraceImplicit a G → ImplicitDescends a G'

@@ -66,20 +66,6 @@ def RepBlock : Prop := ∀ {A : Host} {n : ℕ} (S : Window A n) (P : A.FieldPai
   (w : σ → 𝒜 → A.O) (w' : σ' → 𝒜' → A.O) a a' (y y' : A.M.F) (e e' p t : ℝ), P ∈ S.W → (∀ α, Loc (Z α)) → (∀ α, Loc (Z' α)) →
   S.RepAt P Z w a y e p → S.RepAt P Z' w' a' y' e' p → dist (A.reduceFiltration₂ P (y ⊞₂ y')) (A.reduceFiltration₂ P y ⊞₂ A.reduceFiltration₂ P y') ≤ t →
   S.RepAt P (Sum.elim Z Z') (blockRows w w') (blockWeights a a') (y ⊞₂ y') (e + e' + t) p
-def Finish : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {𝒜' : Type} [Fintype 𝒜']
-  [DecidableEq 𝒜'] (Z : 𝒜 → IVar) (Z' : 𝒜' → IVar) (φ : (𝒜 → ℤ) → 𝒜' → ℤ) (w : σ → 𝒜 → A.O) (w' : σ → 𝒜' → A.O)
-  (a : σ × Fin n → ℝ≥0) (y : A.M.F) (g : GG) (k : ℝ≥0) (D e m : ℝ), 0 < k → A.Fin' y → A.D y ≤ k * D →
-  L.S.IsRep Z w (k • a) y (k * e) (90 * L.π) m → L.S.Fam Z L.π → (∀ α, Loc (Z α)) → Off (mvF g (app φ Z)) Z' L.π →
-  Pulls φ w' w → Fintype.card 𝒜' ≤ L.N → ∑ q, (a q : ℝ) ≤ L.U →
-  ∃ y', A.Obj L.ρ D y' ∧ L.S.IsRep Z' w' a y' (e + L.ε / 2) (100 * L.π) m
-def LiftBasic : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → (∀ z, L.x ≤ z → L.Base z → ∀ j, L.Lift (fun _ : Unit => z) (fun _ _ : Unit => 1)
-    (Pi.single ((), j) 1) 0 1) ∧ ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] (z : 𝒜 → ℝ) (w : σ → 𝒜 → A.O),
-  ((∀ P, FrameAt P w) → L.Lift z w 0 0 0) ∧ ∀ (a : σ × Fin n → ℝ≥0) (D : ℝ) (c : ℕ), L.Lift z w a D c →
-    (∀ D' c', D + c * L.h ≤ D' + (c' : ℕ) * L.h → c ≤ c' → L.Lift z w a D' c') ∧
-    (∀ {τ : Type} [Fintype τ] (f : τ → σ), Function.Injective f → (∀ q, q.1 ∉ Set.range f → a q = 0) →
-      L.Lift z (w ∘ f) (fun q => a (f q.1, q.2)) D c) ∧
-    ∀ {𝒜' : Type} [Fintype 𝒜'] [DecidableEq 𝒜'] (f : 𝒜 → 𝒜') (z' : 𝒜' → ℝ) (w' : σ → 𝒜' → A.O), Function.Injective f →
-      z' ∘ f = z → (∀ α v, form w' α v = form w α (v ∘ f)) → L.Lift z' w' a D c
 def HalfLabels : Prop := ∀ {X : Type} [MetricSpace X] [HCone X] [Hadamard X] (y z : X) (r e : ℝ), nrm z = r → dist y z ≤ e →
   0 < r → 2 * e ≤ r → dist ((2 : ℝ≥0)⁻¹ • y) z ≤ r - nrm y / 2 + e ^ 2 / r
 def LiftSharp : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ {𝒜 : Type} [Fintype 𝒜] [DecidableEq 𝒜] (z z' : 𝒜 → ℝ) (w : 𝒜 → A.O) (j : Fin n)
@@ -87,18 +73,6 @@ def LiftSharp : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums →
   Real.log u ≤ L.J → L.Lift (Sum.elim z z') (fun b => cond b (Sum.elim 0 w) (Sum.elim w 0)) (planeWeight j) D c →
   L.Lift (Sum.elim z z') (fun b => cond b (Sum.elim 0 w) (Sum.elim w fun l => u * w l)) (planeWeight j)
     (D + L.κ₁ * Real.log u) (c + 1)
-def LiftRemove : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {σ' : Type} [Fintype σ']
-  [DecidableEq σ'] (z : 𝒜 → ℝ) (w : σ → 𝒜 → A.O) (w' : σ' → 𝒜 → A.O) (a : (σ ⊕ σ') × Fin n → ℝ≥0) (k : σ' → 𝒜 → ℤ)
-  (D : ℝ) (c : ℕ), L.Ok z a D c → Fintype.card σ' ≤ L.U → (∀ α β, form w α (k β) = 0) →
-  (Matrix.of fun β β' => form w' β (k β')).det ≠ 0 → logNorm (Matrix.of fun β β' => form w' β (k β')).det ≤ L.J ^ 2 →
-  (∀ β l, |(k β l : ℝ)| * Real.exp (3 * L.x) ≤ Real.exp (z l)) → L.Lift z (Sum.elim w w') a D c →
-  L.Lift z w (fun q => a (.inl q.1, q.2)) D (c + 1)
-def LiftPush : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ {𝒜 : Type} [Fintype 𝒜] [DecidableEq 𝒜] (z z₁ : 𝒜 → ℝ) (w : 𝒜 → A.O)
-  (a : Unit × Fin n → ℝ≥0) (u : ℕ) (D : ℝ) (c : ℕ), L.Ok (Sum.elim z₁ fun α => z α - Real.log u) a D c → 0 < u →
-  (∀ α, Real.log u + L.x ≤ z₁ α ∧ z₁ α + L.x ≤ z α) →
-  L.Lift (Sum.elim z₁ fun α => z α - Real.log u) (fun _ => Sum.elim w fun l => u * w l) a D c →
-  L.Lift z (fun _ => w) a D (c + 1)
-
 def LeafBounds : Prop := ∀ (x : ℝ) (p : ℕ) (z : ℝ), 1 ≤ x → 0 ≤ z → (LiftScale.leaves x p z).card ≤ 2 ^ p ∧
   ∀ z' ∈ LiftScale.leaves x p z, z / 2 ^ p ≤ z' ∧ z' ≤ z / 2 ^ p + 6 * x
 

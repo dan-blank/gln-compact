@@ -103,7 +103,6 @@ theorem trans (h' : π'.Iso π'') : π.Iso π'' := h.elim fun f => h'.elim fun g
 theorem coeffs_subset : coeffs π'.ρ ⊆ coeffs π.ρ := fun _ ⟨x, l, a, b⟩ => have ⟨f, hf⟩ := iso_iff.1 h
   ⟨f.symm x, l ∘ₗ f.toLinearMap, smooth_dual_iff.2 ((smooth_dual_iff.1 a).imp fun _ c κ d y => (congrArg l (hf κ y)).trans (c κ d _)), b.trans (funext fun g => by simp [hf])⟩
 theorem coeffs_eq : coeffs π.ρ = coeffs π'.ρ := h.symm.coeffs_subset.antisymm h.coeffs_subset
-theorem tempered : π.Tempered ↔ π'.Tempered := by simp only [Tempered, h.coeffs_eq]
 theorem exponent {k c} : π.Exponent L k c ↔ π'.Exponent L k c :=
   have ⟨f, a⟩ := iso_iff.1 h; have ⟨f', b⟩ := iso_iff.1 h.symm; ⟨fun c => c.of_injective f.toLinearMap a f.injective, fun c => c.of_injective f'.toLinearMap b f'.injective⟩
 theorem pure {x} : π.Pure L x ↔ π'.Pure L x := by simp only [Adm.Pure, h.exponent]

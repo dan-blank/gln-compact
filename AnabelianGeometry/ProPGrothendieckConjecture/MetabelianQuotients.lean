@@ -30,11 +30,6 @@ def IsWeightOneUnramifiedHom (S : Finset (Place (Qb p) M)) {h : ℕ} (c : Fin h 
     (∀ z, γ' (τ z) = τ (γ z)) → form c (P γ') = chi p σ * σ • form c (P γ)
 def HasAssociatedForm {h : ℕ} (c : Fin h → ℂ_[p]) (P : GaM M → Fin h → ℤ_[p]) (g : M) : Prop :=
   CrossedProductTowers.LogFormPullbackAt p (algebraMap M (AlgebraicClosure M) (xM p M)) (fun (γ : GaM M) z => γ z) Set.univ c P ![1] ![algebraMap M _ g]
-def tup {Ω : Type} [Field Ω] [Algebra (Qb p) Ω] {m : ℕ} (g : Fin m → M) (io : M →ₐ[Qb p] Ω) : (Fin m → Fin m → Ω) × (Fin m → Fin m → Fin m → Ω) :=
-  (fun a b => io (g a / g b), fun j a b => io (dx (Qb p) M (g a / g b) / g j))
-def Src {X : Base p} (A : Arith X) (Φ : RingAut (AlgebraicClosure M) → X.F) (B : Finset (AlgebraicClosure M)) : Prop :=
-  (∀ (σ : A.G1) σ' τ τ', LiesOverAndFixes₂ p σ τ B → LiesOverAndFixes₂ p σ' τ' B → ∃ n ∈ Z2 X.F, Φ (τ * τ') = Φ τ * A.ρ1 σ (Φ τ') * n) ∧
-  ∀ W : Subgroup X.F, IsOpen (W : Set X.F) → Z2 X.F ⊆ W → ∃ B', ∀ σ τ, LiesOverAndFixes₂ p σ τ B' → Φ τ ∈ W
 variable (M)
 def PointsAndDerivationsExist : Prop := (∃ (n : ℕ) (G : GaussField₂ p n) (io : AlgebraicClosure M →+* G.CC), (∀ s, io (algebraMap (Qb p) _ s) = G.io (algebraMap (Qb p) ℂ_[p] s)) ∧
     io (algebraMap M _ (xM p M)) ∉ G.C' ∧ isAlgebraicOverSubfield G.FF (io (algebraMap M _ (xM p M)))) ∧
@@ -50,20 +45,6 @@ def WeightOneHomHasAssociatedForm : Prop := p ≠ 2 → ∀ (S : Finset (Place (
   (∃ g, HasAssociatedForm p c P g ∧ (S = ∅ → g ∈ FunctionFieldAdelesRiemannRoch.WW (0 : FunctionFieldAdelesRiemannRoch.Dv (Qb p) M))) ∧
   ∀ S' h' (c' : Fin h' → ℂ_[p]) P' g g', IsWeightOneUnramifiedHom p S' c' P' → HasAssociatedForm p c P g → HasAssociatedForm p c' P' g' → (g = g' ↔ ∀ γ, form c (P γ) = form c' (P' γ))
 variable (M' : Type) [Field M'] [Algebra (RatFunc (Qb p)) M'] [FiniteDimensional (RatFunc (Qb p)) M'] [Algebra (Qb p) M'] [IsScalarTower (Qb p) (RatFunc (Qb p)) M']
-def FunctionFieldMapCompatibility : Prop := ∀ (f : M' →ₐ[Qb p] M) (Θ : AlgebraicClosure M' ≃+* AlgebraicClosure M) (t : GaM M → GaM M'),
-  (∀ z, Θ (algebraMap M' _ z) = algebraMap M _ (f z)) → (∀ γ z, Θ (t γ z) = γ (Θ z)) → ∀ h (c : Fin h → ℂ_[p]) P,
-  (∀ S', IsWeightOneUnramifiedHom p S' c P → ∃ S, IsWeightOneUnramifiedHom p S c (P ∘ t)) ∧ ∀ g, HasAssociatedForm p c P g → HasAssociatedForm p c (P ∘ t) (f g * dx (Qb p) M (f (xM p M')))
-end
-def HodgeTateMetabelianFormsLemma : Prop := ∀ (X : Base p) (A : Arith X), UniformWeights.HasHodgeTateMetabelianJets p X.ρ → ∃ (h m : ℕ) (ab : X.F → Fin h → ℤ_[p]) (c : Fin m → Fin h → ℂ_[p])
-  (Ω : Type) (_ : Field Ω) (_ : CharZero Ω) (_ : IsAlgClosed Ω) (_ : Algebra (Qb p) Ω) (θ : Fin m → Ω) (Y : Finset _),
-  (∀ i, IsHom p ⊤ fun v => ab v i) ∧ ClosedSurfaceTowers.Spn A ⊤ (fun j v => form (c j) (ab v)) ∧ AlgebraicIndependent (Qb p) θ ∧ Y.card + 2 ≤ 2 * X.g ∧
-  ∀ (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M] [Algebra (Qb p) M] [IsScalarTower (Qb p) (RatFunc (Qb p)) M]
-    Φ B (P : GaM M → Fin h → ℤ_[p]) (g : Fin m → M), Src p A Φ B → (∀ γ : GaM M, (∀ z ∈ B, γ z = z) → P γ = ab (Φ γ.toRingEquiv)) →
-    (∀ j, HasAssociatedForm p (c j) P (g j)) → g ≠ 0 → ∀ io ∈ TowerFormsPoints.HyperplanePointSet (Qb p) g θ, tup p g io ∈ Y
-section
-variable {k G : Type} [Field k] [CharZero k] [IsAlgClosed k] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-def HasWeightOneOn (T : BranchedGaloisCover (Qb p) G) (V : Subgroup G) (w : G → ℂ_[p]) : Prop := ContinuousOn w V ∧ (∀ v ∈ V, ∀ v' ∈ V, w (v * v') = w v + w v') ∧
-  ∃ B, ∀ (σ : padicAbsGaloisGroup p) τ κ, T.LiesOverWithActionFixing σ τ κ B → ∀ v ∈ V, w (κ v) = chi p σ * σ • w v
 end
 variable (k k' G : Type) [Field k] [CharZero k] [IsAlgClosed k] [Field k'] [CharZero k'] [IsAlgClosed k'] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]

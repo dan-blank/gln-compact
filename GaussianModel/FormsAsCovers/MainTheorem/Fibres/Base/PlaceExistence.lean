@@ -28,9 +28,6 @@ end
 variable {L L' : Lin} [World L] [Arith L] [World L'] [GaussianFoundations.Sheaves L'] [GaussianFoundations.Places L'] {Z : GaussianFoundations.Flow} {N : Integers.Cover (thetaCode L) Z} (R : Realisation N L')
   {n : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] {Γ : LanglandsGroupTheory.Labels N (Fld n)} (S : Finset (Ideles.Place (Fld n))) (Fr : Ideles.DegOne (Fld n) → flow Γ)
 
-def IsGood (G : Set (Chain (base n) × (ℕ → ℝ))) : Prop := ∀ ⦃P : Type⦄ [Divisors P] (y : P → Chain (base n) × (ℕ → ℝ)), (∀ p, y p ∈ G) → IsChains (fun p => (y p).1) →
-  (∀ χ, (fun p => extra (y p).2 χ) ∈ units P) → Nonempty (Cover.Bands (n := base n) R Γ S Fr fun p => (y p).1)
-
 variable {Fr} [NeZero n] [IsGauss (Fld n)] (le : legField L (base n) ≤ N.field) (group : Γ.group = Graph.Base.fixing le)
 include group
 

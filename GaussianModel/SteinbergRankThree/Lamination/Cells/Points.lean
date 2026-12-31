@@ -68,13 +68,6 @@ theorem cellPoints_eq (u : Gt) (z S g) : cellPoints (u • point z) S g = (unitM
   ext; simp only [cellPoints, smul_smul_point_eq_place]
   exact ⟨fun ⟨_, m, δ, a, b⟩ => ⟨δ, by rwa [a] at m, b⟩, fun ⟨δ, m, b⟩ => ⟨_, m, δ, rfl, b⟩⟩
 
-theorem exists_smul_point_region : ∃ R, ∀ x : Point, ∃ u : Gt, ∃ z ∈ region Hs R, u • point z = x := by
-  obtain ⟨R, h⟩ := IsLamination.cocompact (P := Hs) (Γ := Γ) (H := G) isOpen_univ univ_nonempty
-  refine ⟨R, fun x => ?_⟩
-  obtain ⟨g, z, rfl⟩ := exists_place x
-  obtain ⟨γ, -, m⟩ := h g z
-  exact ⟨_, _, m, place_smul γ g z⟩
-
 theorem finite_units (c : IsCompact S) (R) : {δ : Dˣ | toGt δ ∈ S ∧ ∃ z ∈ region Hs R, unitMat δ • z ∈ region Hs R}.Finite := by
   refine c.induction_on (by simp) (fun _ _ l f => f.subset fun _ m => ⟨l m.1, m.2⟩)
     (fun _ _ a b => (a.union b).subset fun _ m => m.1.imp (⟨·, m.2⟩) (⟨·, m.2⟩)) fun u _ => ?_

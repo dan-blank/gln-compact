@@ -109,18 +109,6 @@ theorem idele_mem_fits (s u) : std.idele u ∈ fits s := .inr fun w i j h =>
   ext_both (K := M) (f := fun z => realMat (adele (ofM (B := D)).toRingHom z) w i j) (g := fun _ => 0) (fun a b => by simp [adele_both, mats_ofM, h])
     (Continuous.matrix_elem (by fun_prop) i j) continuous_const u.1
 
-theorem eventually_integral : ∀ᶠ v : Ideles.Place F in cofinite, ∀ h z, (∀ w, SteinbergRankThree.primeUnder (algebraMap F x.K) w = v → ‖ev w z‖ ≤ 1) →
-    ‖Alg.coords (Addr.fin v h (adele x.incl.toRingHom z))‖ ≤ 1 := by
-  obtain ⟨N, o, b⟩ := exists_smul_adele x.incl
-  filter_upwards [Ideles.eventually_norm_nat F o] with v u h z i
-  let S := (SteinbergRankThree.finite_primeUnder (algebraMap F x.K) v).toFinset
-  have := Addr.mem_multiples_iff_fin.1 (b ((1 - Away.idem S) * z) fun w => by
-    by_cases m : w ∈ S
-    · simpa [Away.ev_idem_of_mem m] using i w (by simpa [S] using m)
-    · simp [Away.ev_idem m]) v h
-  rwa [map_nsmul, map_nsmul, ← Nat.cast_smul_eq_nsmul (v.adicCompletion F), norm_smul, u, one_mul, Nat.cast_one, norm_one,
-    fin_adele_congr x.incl h (z := z) fun w e => by simp [Away.ev_idem_of_mem (show w ∈ S by simpa [S])]] at this
-
 theorem exists_frame {K : Type} [Field K] [NumberField K] [Algebra F K] (h : Module.finrank F K = n) (f : K →ₐ[F] D) {i : K →+* Qbar}
     (e : i.comp (algebraMap F K) = baseFieldEmbedding₂) : ∃ B : GL (Fin n) Qbar, ∀ x, Matrix.vecMul (B.1 0) (algebraicMatrixRep (f x)) = i x • B.1 0 ∧ (B.1 * algebraicMatrixRep (f x) * B⁻¹.1).IsDiag := by
   let := baseFieldEmbedding₂.toAlgebra

@@ -80,8 +80,6 @@ theorem lack_inf_right (X Y Z : K.Mod ι) : lack (X ⊓ Z) (Y ⊓ Z) ≤ lack X 
 theorem lack_sup_le (X Y Z : K.Mod ι) : lack (X ⊔ Y) Z ≤ lack X Z + lack Y Z := by
   grw [lack_triangle (X ⊔ Y) (Z ⊔ Y) Z, lack_sup_right, sup_comm Z, lack_sup]
 
-theorem lack_sup_of_le (l : Y ≤ Z) (X : K.Mod ι) : lack (X ⊔ Y) Z = lack X Z := by rw [← lack_sup, sup_assoc, sup_eq_right.2 l, lack_sup]
-
 theorem lack_map_le (f : Mat ι κ) (X Z : K.Mod ι) : lack (X.map f) (Z.map f) ≤ lack X Z := by
   rw [lack_map]; exact lack_mono le_rfl (map_le_iff.1 le_rfl)
 
@@ -105,11 +103,6 @@ theorem lack_le_excess_span (X : K.Mod ι) (A : K.Sub ι) : lack X (sub A) ≤ e
 @[simp] theorem lack_sub (B A : K.Sub ι) : lack (sub B) (sub A) = exc B A := by
   refine le_antisymm (by simpa using lack_le_excess_span (sub B) A) (le_trans ?_ (gens_le_lack (lat_le_sub B) _))
   rw [gens_lat, ← Hom.map_inf, fib_sub, inf_comm]; simp only [Spec.rk_eq]; linarith [rk_sup_add_inf B A, show exc B A = rk (B ⊔ A) - rk A from rfl]
-
-theorem gens_sup_twist (X Z : K.Mod ι) {t : ℝ} (p : 0 < t) : gens X (Z ⊔ twist t X) = gens X Z :=
-  tendsto_nhds_unique_of_eventuallyEq (tendsto_gens ..) (tendsto_gens ..) <| by
-    filter_upwards [Ioc_mem_nhdsGT p] with s h
-    rw [sup_assoc, sup_eq_right.2 (antitone_twist X h.2)]
 
 end ValuedField
 end

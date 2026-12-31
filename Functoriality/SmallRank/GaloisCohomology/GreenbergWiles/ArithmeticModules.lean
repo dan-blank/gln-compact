@@ -444,11 +444,6 @@ theorem mem_range_kappa_of_smul_eq : ∀ b a, O.Φ b = 0 → l • b = O.κ a �
   obtain ⟨u, hu⟩ := exists_fp_eq_prin_of_pow_eq (noReal E) (l := l) E.prime.pos h1 (a := a.val) (Prod.ext (by simp [fp_apply]) (by
     simpa [fp_apply] using e2))
   exact ⟨GroupRingModuleOfAction.mk _ u, GroupRingModuleOfAction.ext (by rw [O.hκ]; exact (congrArg Prod.snd hu).symm)⟩
-example (h : O.IsClassFieldData) : Function.Surjective O.Φ := h.Φ_surj
-example (h : O.IsClassFieldData) : Finite (GroupRingModuleOfAction O.aX ⧸ O.U.map O.Φ) := h.fin
-example (h : O.IsClassFieldData) : ∀ b ∈ O.U, O.Φ b = 0 → ∃ a, ∃ b' ∈ O.U, O.Φ b' = 0 ∧ b = O.κ a + l • b' := h.divE
-example (h : O.IsClassFieldData) : ∀ b, O.Φ b = 0 → ∃ a b', O.Φ b' = 0 ∧ b = O.κ a + l • b' := h.div
-example (h : O.IsClassFieldData) : ∀ b a, O.Φ b = 0 → l • b = O.κ a → b ∈ LinearMap.range O.κ := h.tf
 end PolarisedDeformation.GreenbergWilesCohomology.ArithmeticModuleLemmas
 namespace PolarisedDeformation.GreenbergWilesCohomology
 variable {l : ℕ} (E : Dat l) (O : Obj E)
@@ -696,9 +691,6 @@ theorem f_ind : ∀ j₀ h₀, ∃ χ : (Subgroup.zpowers (E.p (h₀ * E.c j₀ 
       linarith
     · intro e
       exact hu1 _ e
-example (h : O.IsClassFieldData) : ∀ j₀ h₀, ∃ χ : (Subgroup.zpowers (E.p (h₀ * E.c j₀ * h₀⁻¹))).comap E.p →* ℤˣ,
-    (∀ n, E.p n.1 = 1 → O.r n.1 = 0 → χ n = 1) ∧ ∀ x j h, x.1 = h * E.c j * h⁻¹ →
-      (χ x = 1 ↔ ¬ (j = j₀ ∧ (E.p h = E.p h₀ ∨ E.p h = E.p (h₀ * E.c j₀)))) := h.ind
 end PolarisedDeformation.GreenbergWilesCohomology.ArithmeticModuleLemmas
 namespace PolarisedDeformation.GreenbergWilesCohomology
 theorem f_ind {l} (E : Dat l) (O : Obj E) : ∀ j₀ h₀, ∃ χ : (Subgroup.zpowers (E.p (h₀ * E.c j₀ * h₀⁻¹))).comap E.p →* ℤˣ,
@@ -1436,24 +1428,6 @@ theorem f_ker (E : Dat l) (O : Obj E) : ∀ a, O.Φ (O.κ a) = 0 := fun a => by
   rw [e]
   exact (globalArtinMap_spec₂ ClassFieldsTheory.classFieldTheory_of_reciprocity.gr E.K).2.2.2 _
 
-section test
-variable (E : Dat l) (O : Obj E) (h : O.IsClassFieldData)
-example : Eqv E.p ⊤ O.r := h.eqv
-example : ∀ x, ∃ n, E.p n = 1 ∧ O.r n = x := h.r_surj
-example : ∀ (g : E.Γ) w a, o g • O.pr w a = O.pr (g • w) (o g • a) := h.projectionSmul₂
-example : ∀ w a, O.pr w (O.pr w a) = O.pr w a := h.pr_idem
-example : ∀ w w' a, w ≠ w' → O.pr w (O.pr w' a) = 0 := h.projectionOrthogonal₂
-example : ∀ a, (∀ w, O.pr w a = 0) → a = 0 := h.sep
-example : ∀ w, ∀ a ∈ O.U, O.pr w a ∈ O.U := h.projection_on_subgroup
-example : ∀ f : ClassFieldsTheory.Pl E.K → GroupRingModuleOfAction O.aJ, (∀ w, O.pr w (f w) = f w ∧ f w ∈ O.U) →
-    ∃ a ∈ O.U, ∀ w, O.pr w a = f w := h.glue
-example : ∀ i (γ : E.Γ) a, O.pr (γ • E.y i) a ∈ O.U := h.full
-example : ∀ j, E.c j * E.c j = 1 := h.c_sq
-example : ∀ j, E.p (E.c j) ≠ 1 := h.c_ne
-example : ∀ a, l • a ∈ O.U → a ∈ O.U := h.tfU
-example : Function.Injective O.κ := h.inj
-example : ∀ a, O.Φ (O.κ a) = 0 := h.ker
-end test
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end
@@ -1621,14 +1595,6 @@ theorem f_ρ_Φ (E : Dat l) (O : Obj E) : ∀ i, ∀ n ∈ E.D i, E.p n = 1 → 
       rw [map_inv, localArtinMap_weilReciprocityMap ClassFieldsTheory.classFieldTheory_of_reciprocity, toAb_inv, inv_inv]
     exact (globalArtinMap_spec₂ ClassFieldsTheory.classFieldTheory_of_reciprocity.gr E.K).2.1 _ _ _ (E.x i).ov _ _ _ (isLocalIdeleAtFinitePlace_localIdele _ _) e
 
-section test
-variable (E : Dat l) (O : Obj E) (h : O.IsClassFieldData)
-example : ∀ i i' (γ : E.Γ), γ • E.y i = E.y i' → i = i' := h.y_inj
-example : ∀ i, MulAction.stabilizer E.Γ (E.y i) = (E.D i).map E.p := h.stab
-example : ∀ i, Eqv E.p (E.D i) (O.ρ i) := h.ρ_eqv
-example : ∀ i a, O.pr (E.y i) a = a ↔ ∃ n ∈ E.D i, E.p n = 1 ∧ O.ρ i n = a := h.ρ_range
-example : ∀ i, ∀ n ∈ E.D i, E.p n = 1 → O.Φ (O.ρ i n) = O.r n := h.ρ_Φ
-end test
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end

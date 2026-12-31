@@ -52,12 +52,5 @@ theorem rank_sum (h : P * x = x) (k : x * P' = x) : ‖A.sum B x‖ = n * ‖x�
     · push_cast; ring
     all_goals simp [Finset.mul_sum, Finset.sum_mul, mul_assoc, A.mul', B.mul', h', k', new]
 
-theorem le_of_dvd (h : P * x = x) (i : P * P = P) (d : ∀ l, y ∣ A.a l * x) : n * ‖x‖ ≤ ‖y‖ := by
-  obtain ⟨z, e⟩ := OpField.regular x
-  obtain ⟨w, f⟩ : y ∣ A.sum A (x * (z * P)) := by
-    rw [sum_apply]; exact dvd_sum fun l _ => by rw [← mul_assoc]; exact ((d l).mul_right _).mul_right _
-  rw [← rank_mul_quasi (x := x) (y := z * P) (by rw [← mul_assoc, mul_assoc _ P, h, e]), ← A.rank_sum A (by rw [← mul_assoc, h]) (by simp [mul_assoc, i]), f]
-  exact rank_mul_le_left ..
-
 end Copies
 end FormsAsCovers.Near.Cells

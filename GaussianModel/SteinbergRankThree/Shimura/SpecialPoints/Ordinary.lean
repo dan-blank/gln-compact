@@ -124,25 +124,5 @@ theorem Local.moves (𝒟 : W.Local p H) (o : y.Ordinary 𝒟.emb s) (z) : W.Mov
 theorem Local.Selects.pair_mem {𝒟 : W.Local p H} (e : 𝒟.Selects s) (z) : 𝒟.pair s z ∈ W.pairs :=
   (CMPoint.exists_ordinary e).elim fun _ o => (𝒟.moves o z).mem_pairs
 
-theorem eventually_selects : ∀ᶠ p : ℕ in atTop, ∀ [Fact p.Prime] {Z : Flow} {W : Weil Z} {H} (𝒟 : W.Local p H), (∃ v : Place E, pnorm v = p) →
-    ∃ (v : Place E) (s : Split ℚ_[p]), pnorm v = p ∧ s.IsAt v ∧ s.Integral ∧ 𝒟.Selects s := by
-  filter_upwards [(eventually_cofinite.1 eventually_split_padic).eventually_all.2 fun v _ => eventually_ne_atTop (pnorm v)] with p h _ Z W H 𝒟 ⟨v, e⟩
-  have h (v) (e : pnorm v = p) := not_not.1 (fun n => h v n e.symm) p e
-  obtain ⟨j, k⟩ : ∃ j : E →+* ℚ_[p], ∀ a, algebraMap ℚ_[p] _ (j a) = 𝒟.emb (embE a) := by
-    obtain ⟨s, -⟩ := h v e
-    let j := s.val.comp (algebraMap E Scal)
-    let := ((algebraMap ℚ_[p] (PadicAlgCl p)).comp j).toAlgebra
-    let f := (𝒟.emb.comp embE).toRatAlgHom
-    exact ⟨j.comp (f.restrictNormal E).toRingHom, f.restrictNormal_commutes E⟩
-  obtain ⟨s, a, i⟩ := h _ (pnorm_padicPlace j)
-  refine ⟨_, s, pnorm_padicPlace j, a, i, fun b => ?_⟩
-  have n (b) : ‖s.val (algebraMap E Scal b)‖ = ‖j b‖ := by
-    have n : padicPlace j ≠ lam := fun e => by have := a 1; rw [e] at this; simp at this
-    rw [a, ← Away.fin_apply n, Away.fin_algebraMap, ← norm_padicEquiv, padicEquiv_algebraMap]
-  have (t : ℚ_[p]) : ‖s.val (algebraMap E Scal b) - t‖ = ‖j b - t‖ :=
-    (Padic.denseRange_ratCast p).induction_on t (isClosed_eq (by fun_prop) (by fun_prop)) fun q => by
-      simpa only [← s.val.comp_apply, map_sub, map_ratCast] using n (b - q)
-  rw [← k, show s.val (algebraMap E Scal b) = j b by simpa [sub_eq_zero] using this (j b)]
-
 end Weil
 end SteinbergRankThree

@@ -1,5 +1,5 @@
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.SerreGammaFactor.HodgeTate.Defs
-import Reciprocity.FontaineMazur.Comparison.NonnegativeWeights.Examples
+import Reciprocity.FontaineMazur.Comparison.NonnegativeWeights.Weights
 
 open Matrix Topology Filter TensorProduct
 open FontaineMazurTheory.Checks.NonnegWeightExamples (completedAction)

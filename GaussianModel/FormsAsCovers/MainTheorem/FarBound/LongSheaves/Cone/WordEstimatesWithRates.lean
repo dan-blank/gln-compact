@@ -94,38 +94,7 @@ theorem Fills.generic [Serves K Φ] (h : Fills B P η) (same : ∀ ⦃Z⦄, P.Be
   refine (Gauge.triangle _ _ (P.row 0 ⊓ L) _).trans (add_le_add ((Gauge.inf_inf ..).trans (by simpa using a)) ((Gauge.inf_le_add ..).trans ?_))
   rw [Gauge.eq_zero _ inf_le_left, zero_add]; exact (Gauge.mono_left _ (inf_le_inf_right _ (P.row_le 0))).trans h.pure
 
-theorem length_unit (s : Φˣ) (Z) : length P.V (Submodule.map (P.φ s) Z) ⊥ = length P.V Z ⊥ := by
-  rw [← Gauge.map_eq _ (f := P.φ s) ((Module.End.isUnit_iff _).1 (s.isUnit.map P.φ)).1 Z ⊥, Submodule.map_bot]
-
 theorem length_row_inf (c) (Z : Submodule P.V.R P.N) : length P.V (P.row c ⊓ Z) ⊥ ≤ length P.V (P.row c) (P.row 0) + length P.V (P.row 0 ⊓ Z) ⊥ :=
   (Gauge.triangle _ _ (P.row 0 ⊓ Z) _).trans (add_le_add_left ((Gauge.inf_inf ..).trans (by simp)) _)
-
-theorem fills_of {L : Set Φ} {e m ν : ℝ≥0} {c : ℕ} {s : Φˣ} (le : ∀ ⦃Z⦄ (n), P.Between Z → P.span B (P.row n ⊓ Z) ≤ P.span A (times P.φ Ξ (P.row n ⊓ Z)))
-    (tame : ∀ Z, length P.V (times P.φ A Z) ⊥ ≤ (1 + e) * length P.V (times P.φ L Z) ⊥) (one : 1 ∈ L) (unit : 1 ∈ Ξ) (comm : ∀ a, Commute a s.1) (mem : ∀ x ∈ L, ∀ y ∈ Ξ, s * (x * y) ∈ Λ.sec c)
-    (size : length P.V (P.row 0) ⊥ ≤ m) (narrow : length P.V (P.row c) (P.row 0) ≤ ν) (pure : length P.V (P.hi ⊓ P.span A P.lo) P.lo ≤ δ) :
-    Fills B P (e * m + (1 + e) * ν + δ) := by
-  have fin Z : length P.V (P.row 0 ⊓ Z) ⊥ ≠ ∞ := ne_top_of_le_ne_top (P.finite 0) (Gauge.mono_left _ inf_le_left)
-  refine ⟨fun Z z => ENNReal.le_of_add_le_add_right (fin Z) ?_, ?_⟩
-  · have into : (times P.φ L (times P.φ Ξ (P.row 0 ⊓ Z))).map (P.φ s) ≤ P.row c ⊓ Z :=
-      Submodule.map_le_iff_le_comap.2 ((times_times fun _ a _ b => mul_mem_mul a b).trans (times_le.2 fun _ ⟨x, a, y, b, e⟩ v i => by simpa [← e] using z.sub.keeps (n := 0) (mem x a y b) i))
-    push_cast
-    grw [Gauge.add_of_le _ le_word bot_le, Gauge.mono_left _ (le 0 z), Lat.span, word, Gauge.closure_left, tame, ← length_unit s, Gauge.mono_left _ into, length_row_inf, narrow,
-      ← size, ← Gauge.mono_left _ (inf_le_left (a := P.row 0) (b := Z)), ← le_self_add (b := (δ : ℝ≥0∞))]
-    exact le_of_eq (by ring)
-  have into : P.span B P.lo ≤ (P.span A P.lo).comap (P.φ s) := by
-    refine (closure_le_comap (Y := P.span A P.lo) (Gauge.eq_zero _ (Submodule.map_le_iff_le_comap.2 (times_le.2 fun x a v i => ?_)))).trans
-      (Submodule.comap_mono (Gauge.closed_closure _ _ (Gauge.closure_self _ _)))
-    obtain ⟨n, k⟩ := (Submodule.mem_iSup_of_directed _ P.mono.directed_le).1 (P.le i)
-    exact word_central comm (times_le.2 fun y b v i => by simpa using P.stable (mem 1 one y b) v i.2) (le n P.between_lo (mem_word a (le_word ⟨k, i⟩)))
-  have part : length P.V (P.row 0 ⊓ P.span B P.lo) (P.row 0 ⊓ P.lo) ≤ ν + δ := ENNReal.le_of_add_le_add_right (fin P.lo) <| by
-    have into : (P.row 0 ⊓ P.span B P.lo).map (P.φ s) ≤ P.row c ⊓ P.span A P.lo :=
-      Submodule.map_le_iff_le_comap.2 fun v i => ⟨by simpa using P.keeps (mem 1 one 1 unit) i.1, into i.2⟩
-    have rest : length P.V (P.row 0 ⊓ P.span A P.lo) (P.row 0 ⊓ P.lo) ≤ δ := (Gauge.inf_le_add ..).trans <| by
-      rw [Gauge.eq_zero _ inf_le_left, zero_add]; exact (Gauge.mono_left _ (inf_le_inf_right _ (P.row_le 0))).trans pure
-    grw [Gauge.add_of_le _ (inf_le_inf_left _ le_word) bot_le, ← length_unit s, Gauge.mono_left _ into, length_row_inf, narrow, Gauge.triangle _ (P.row 0 ⊓ P.span A P.lo) (P.row 0 ⊓ P.lo), rest, add_assoc]
-  have null : length P.V (P.hi ⊓ P.span B P.lo) (P.row 0 ⊓ P.span B P.lo ⊔ P.lo) = 0 := by
-    rw [sup_comm, ← sup_inf_assoc_of_le _ le_word, sup_comm]; exact nonpos_iff_eq_zero.1 ((Gauge.inf_inf ..).trans (by simp [P.hi_null]))
-  grw [Gauge.triangle _ _ (P.row 0 ⊓ P.span B P.lo ⊔ P.lo), null, zero_add, Gauge.sup_self, Gauge.anti_right _ (inf_le_right (a := P.row 0)), part]
-  exact_mod_cast add_le_add_left (le_add_left (le_mul_of_one_le_left' le_self_add)) δ
 
 end FormsAsCovers.Summit.Far.Wide

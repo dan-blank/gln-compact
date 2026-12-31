@@ -315,8 +315,6 @@ namespace IsFrame
 variable {V} {g g' : Fin (Module.finrank R O) → GalQ} (f : V.IsFrame e g)
 include f
 
-theorem mono {e' : ℕ} (le : e ≤ e') : V.IsFrame e' g := ⟨f.mem, (mults_antitone le).trans f.span⟩
-
 theorem exists_coeff (z : O) : ∃ c : _ → R, ∑ j, c j • V.ρ (g j) = (Adic.L R : R) ^ e • z :=
   (Submodule.mem_span_range_iff_exists_fun R).1 (f.span (smul_mem_mults z))
 

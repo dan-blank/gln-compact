@@ -19,8 +19,6 @@ def JacquetShalikaIsobaricClassification : Prop := ∀ (K : Type) [Field K] [Num
 section
 variable {K : SymmetricPowerDeduction.TotallyRealSubfield} {n m : ℕ}
 abbrev rp (w : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace K) : RP K.K := ⟨w, K.tr.isReal w⟩
-def SymAt (S : Finset (SymmetricPowerDeduction.Pl K)) (α : SymmetricPowerDeduction.TotallyRealFieldFinitePlace K → Fin n → ℂ) (s a : ℂ) : Prop :=
-  HasProd (fun v : SymmetricPowerDeduction.AutomorphicData.Out S => (SymplecticTransfer.iSym (α v.1) ((SymplecticTransfer.qv v.1 : ℂ) ^ (-s)))⁻¹) a
 def tR (π : Cusp K.K (Fin n)) (π' : Cusp K.K (Fin m)) (w : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace K) : locR.Par :=
   tenP (l := locR) (π.parR (rp w)) (π'.parR (rp w))
 def Cont (P : SymmetricPowerDeduction.TotallyRealFieldFinitePlace K → Polynomial ℂ) (θ : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace K → locR.Par) (Q f : ℂ → ℂ) : Prop := ∃ x₀ : ℝ,

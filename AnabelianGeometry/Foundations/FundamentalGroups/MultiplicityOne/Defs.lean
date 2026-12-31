@@ -29,12 +29,6 @@ def FrobeniusMarkingWitness (π : E →* G) (c : Fin n → π.ker) (C : Cv l) (S
     (twStab W).map al.toMulEquiv.toMonoidHom = MulAut.conj f • GenusZeroNumberField.KernelMarkedClosure π.ker c i) ∧
   ∀ σ σ', twIsConj ph σ σ' → ((al σ' : π.ker) : E) = e * (al σ : E) * e⁻¹
 
-def PreservesCuspGroups (π : E →* G) (π' : E' →* G) (c : Fin n → π.ker) (c' : Fin n → π'.ker) (be : π.ker ≃ₜ* π'.ker) : Prop :=
-  ∀ i, ∃ f : π'.ker, (GenusZeroNumberField.KernelMarkedClosure π.ker c i).map be.toMulEquiv.toMonoidHom = MulAut.conj f • GenusZeroNumberField.KernelMarkedClosure π'.ker c' i
-
-def ActsInnerModFrattini (l m : ℕ) (π : E →* G) (g : G) : Prop :=
-  ∃ e, π e = g ∧ ∀ x : π.ker, x⁻¹ * MulAut.conjNormal e x ∈ FrattiniFrame.frattiniSeries₂ π.ker l m
-
 end MultiplicityOne₂
 open MultiplicityOne₂
 

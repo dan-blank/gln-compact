@@ -9,23 +9,6 @@ open Polynomial Ultra
 
 variable {p : ℕ} [Fact p.Prime]
 
-def numComplexPlaces (L : LimitField p) (c : 𝔾 p) : ℕ :=
-  Nat.card {σ : 𝔾 p ⧸ L.toSubgroup // c⁻¹ * (σ.out⁻¹ * complexConjugation p * σ.out) ∉ L} / 4
-
-structure KatzThetaProperties (B : Base p) : Prop where
-  remove : ∀ (L : LimitField p) (A : Type) [CommRing A] (X : Family B L A), X.HasMeasures →
-    ∀ S, IsLevel L S → X.EulerAt (X.S₀ \ S) → X.HasMeasuresAt S
-  flip : ∀ (L : LimitField p) (A : Type) [CommRing A] (X : Family B L A) c (hc : X.Polarised c), X.HasMeasures →
-    ∀ star η, IsCentral c η → ∀ S (hS : ∀ w, c • w ∈ S → w ∈ S), IsLevel L S → X.S₀ ⊆ S →
-    (∀ w ∈ S, w ∉ pPlaces p → w.IsDeep L) →
-    Associated (X.meas star S η (toCl L S))
-      (Iwasawa.push A (Cl.conj (K := L.toSubgroup) (L := L.toSubgroup) c hc.conj_mem hS)⁻¹ (X.meas star S η (toCl L S)))
-  sign : ∀ (L : LimitField p) (A : Type) [CommRing A] (X : Family B L A) c, X.Polarised c → X.HasMeasures →
-    ∀ star η, IsCentral c η → ∀ S, (∀ w, c • w ∈ S → w ∈ S) → IsLevel L S → X.S₀ ⊆ S →
-    ∀ (j : ℕ) (v : Fin j → Place p), IsReps L {w ∈ S | Inert L c w} v → (∀ i, (v i).IsDeep L) → Odd (numComplexPlaces L c + j) →
-    ∀ (G : Type) [CommGroup G] [TopologicalSpace G] (γ : Cl L.toSubgroup S →ₜ* G),
-      (∀ g ∈ L, γ (cl L S (c * g * c⁻¹)) = (γ (cl L S g))⁻¹) → Iwasawa.push A γ (X.meas star S η (toCl L S)) = 0
-
 def IsPrimeDegreeGaloisExt (L L₁ : LimitField p) : Prop := IsGaloisExt L.toSubgroup L₁ ∧ (L₁.toSubgroup.relIndex L).Prime
 
 def Reached (D : R.Setting p) (L : LimitField p) : Prop := Relation.ReflTransGen IsPrimeDegreeGaloisExt D.K L ∧ ¬ L ≤ D.K1

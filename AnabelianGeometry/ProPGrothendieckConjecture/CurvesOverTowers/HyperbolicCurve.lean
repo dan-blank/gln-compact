@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Birational.CurveOverAlgebraicNumbers
+import AnabelianGeometry.ProPGrothendieckConjecture.Birational.FieldTowers
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.BigImage.TowerDefs
 
 noncomputable section
 namespace ProPGrothendieck.CurvesOverTowers

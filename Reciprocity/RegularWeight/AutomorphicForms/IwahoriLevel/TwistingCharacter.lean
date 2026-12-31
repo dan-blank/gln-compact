@@ -895,22 +895,6 @@ end WeightedShifting
 end
 end
 section
-namespace WeightedShifting
-section
-variable [IwahoriModel.Rank]
-example : IwahoriLiftingStatements.IwahoriDoubleCosetOperatorEq := iwahoriDoubleCosetOperatorEq_holds
-example : IwahoriLiftingStatements.NatEqUnitMulPrimePow := crSat_holds
-example : IwahoriLiftingStatements.FinitelyManyRefinements := finitelyManyRefinements_holds
-example : IwahoriLiftingStatements.IwahoriMapsToConjugateIwahori := iwahoriMapsToConjugateIwahori_holds
-example : IwahoriLiftingStatements.PlaceOverAndFrobeniusExist := placeOverAndFrobeniusExist_holds
-example : IwahoriLiftingStatements.WeightZeroCuspGaloisPoint := weightZeroCuspGaloisPoint_holds
-example : IwahoriLiftingStatements.RefinementEigenvaluesIntegral := refinementEigenvaluesIntegral_holds
-example : IwahoriLiftingStatements.SphericalVectorsAtMostLine := sphericalVectorsAtMostLine_holds
-example : IwahoriLiftingStatements.IwahoriEigenvectorGivesRefinement := iwahoriEigenvectorGivesRefinement_holds
-end
-end WeightedShifting
-end
-section
 set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting

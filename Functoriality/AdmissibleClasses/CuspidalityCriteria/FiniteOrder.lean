@@ -1,6 +1,5 @@
 import Functoriality.AdmissibleClasses.CuspidalityCriteria.Basic
 import Functoriality.AdmissibleClasses.CuspidalityCriteria.Dihedral
-import Functoriality.Statements.AutomorphicForms.IsobaricSums.Statement
 import Functoriality.Statements.AutomorphicForms.BaseChangeCuspidality.GaloisConjugate
 import Functoriality.Statements.GaloisRepresentations.ArtinFamilies.Descent
 import Functoriality.Statements.GaloisRepresentations.ArtinFamilies.TetrahedralOctahedral

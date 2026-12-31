@@ -142,14 +142,4 @@ theorem pow (hy : PoleOrderLE j y) (m : ℕ) : PoleOrderLE (j * m) (y ^ m) :=
 
 end PoleOrderLE
 
-abbrev IsMonicPole (j : ℕ) (y : R⸨X⸩) : Prop := StartsWith y (-j) 1
-
-theorem IsMonicPole.map {j : ℕ} {y : R⸨X⸩} (hy : IsMonicPole j y) (e : R →+* R') :
-    IsMonicPole j (mapRingHom e y) := by
-  simpa using StartsWith.map hy e
-
-theorem IsMonicPole.mul {i j : ℕ} {y z : R⸨X⸩} (hy : IsMonicPole i y) (hz : IsMonicPole j z) :
-    IsMonicPole (i + j) (y * z) := by
-  simpa [IsMonicPole, add_comm] using StartsWith.mul hy hz
-
 end LaurentSeries

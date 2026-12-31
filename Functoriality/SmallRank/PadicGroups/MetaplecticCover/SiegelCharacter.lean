@@ -144,12 +144,6 @@ theorem θ_mul {x : M.G} (h : InP (M.pr x)) (Φ y) : θ M Φ (x * y) = e M x * �
 theorem e_mul {x : M.G} (h : InP (M.pr x)) (y) : e M (x * y) = e M x * e M y := θ_mul M h _ y
 theorem hp_ne (a : GL (Fin n) (Fv F v)) (s : ℂ) : ((‖a.val.det‖ : ℝ) : ℂ) ^ s ≠ 0 := by
   rw [Ne, Complex.cpow_eq_zero_iff]; exact fun h => ofReal_norm_det_ne_zero a h.1
-theorem e_ne {x : M.G} (h : InP (M.pr x)) : e M x ≠ 0 := by
-  obtain ⟨a, b, h⟩ := exists_eq_siegelLevi_mul_siegelUnipotent h
-  have := mul_ne_zero (γ_ne M a) (hp_ne a (1 / 2))
-  rcases lift_P M h with rfl | rfl
-  · rwa [siegelCharacter_leviLift_mul_unipotentLift]
-  · rwa [siegelCharacter_central_mul, siegelCharacter_leviLift_mul_unipotentLift, neg_ne_zero]
 theorem eq_of_e {x y : M.G} (h : M.pr x = M.pr y) (h0 : e M y ≠ 0) (he : e M x = e M y) : x = y := by
   rcases M.eq_or_eq_central_mul_of_proj_eq h with h | h
   · exact h

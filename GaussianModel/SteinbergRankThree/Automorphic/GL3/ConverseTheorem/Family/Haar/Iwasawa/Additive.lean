@@ -113,12 +113,6 @@ theorem Scales.inv (h : Scales m t c) : Scales m t⁻¹ c⁻¹ := by
   conv_rhs => rw [e, smul_smul, inv_inv, ← ENNReal.ofReal_mul h.1.le, mul_inv_cancel₀ h.1.ne']
   simp
 
-theorem Scales.zpow (h : Scales m t c) (l : ℤ) : Scales m (t ^ l) (c ^ l) := by
-  induction l with
-  | zero => simpa using Scales.one
-  | succ l ih => rw [zpow_add_one, zpow_add_one₀ h.1.ne']; exact ih.mul h
-  | pred l ih => rw [zpow_sub_one, zpow_sub_one₀ h.1.ne']; exact ih.mul h.inv
-
 theorem scales_volume [IsImaginaryQuadratic k] (t : (Adele k)ˣ) : Scales volume t (ideleNorm t.1) :=
   ⟨ideleNorm_pos t, map_mul_volume t⟩
 
@@ -131,46 +125,5 @@ theorem scales_real [IsImaginaryQuadratic k] (h : t.1 ∈ realAdeles k) : Scales
     Measure.map_map hv (measurable_mul_const _)]
   · rfl
   all_goals exact hv.aemeasurable
-
-def fixedBy (e : Adele k) : NonUnitalSubring (Adele k) where
-  carrier := {x | e * x = x}
-  zero_mem' := mul_zero e
-  add_mem' {a b} (ha : e * a = a) (hb : e * b = b) := show e * _ = _ by rw [mul_add, ha, hb]
-  neg_mem' {a} (ha : e * a = a) := show e * _ = _ by rw [mul_neg, ha]
-  mul_mem' {a b} (ha : e * a = a) _ := show e * _ = _ by rw [← mul_assoc, ha]
-
-theorem isClosed_fixedBy (e : Adele k) : IsClosed (fixedBy e : Set (Adele k)) :=
-  isClosed_eq (continuous_const.mul continuous_id) continuous_id
-
-theorem IsAddHaar.exists_factor (h : IsAddHaar A m) {e : Adele k} (he : e * e = e) (mem : e ∈ A) :
-    ∃ m', IsAddHaar (A ⊓ fixedBy e) m' ∧ ∀ (t : (Adele k)ˣ) c, (1 - e) * t.1 = 1 - e → Scales m t c → Scales m' t c := by
-  have := h.finite
-  obtain ⟨i, hi⟩ : ∃ i, m (((1 - e) * ·) ⁻¹' compactCovering (Adele k) i) ≠ 0 := by
-    by_contra! z
-    have := measure_iUnion_null z
-    rw [← Set.preimage_iUnion, iUnion_compactCovering] at this
-    exact h.ne_zero (by simpa using this)
-  have hB := isCompact_compactCovering (Adele k) i
-  set S := ((1 - e) * ·) ⁻¹' compactCovering (Adele k) i with hS
-  have mS : MeasurableSet S := measurable_const_mul _ hB.measurableSet
-  have me : Measurable (e * ·) := measurable_const_mul e
-  have cl : IsClosed ((A ⊓ fixedBy e : NonUnitalSubring _) : Set (Adele k)) := h.closed.inter (isClosed_fixedBy e)
-  have key (f : Adele k → Adele k) (hf : Measurable f) (h₁ : ∀ x, f (e * x) = e * f x)
-      (h₂ : ∀ x, (1 - e) * f x = (1 - e) * x) :
-      ((m.restrict S).map (e * ·)).map f = ((m.map f).restrict S).map (e * ·) := by
-    rw [Measure.restrict_map hf mS, Measure.map_map hf me, Measure.map_map me hf]
-    simp only [comp_def, h₁, hS, Set.preimage_preimage, h₂]
-  refine ⟨(m.restrict S).map (e * ·), ⟨cl, ?_, ?_, ⟨fun C hC => ?_⟩, fun a ha => ?_⟩, fun t c ht sc => ⟨sc.1, ?_⟩⟩
-  · rwa [Measure.map_ne_zero_iff me.aemeasurable, Ne, Measure.restrict_eq_zero]
-  · refine (ae_map_iff me.aemeasurable cl.measurableSet).2 (ae_restrict_of_ae (h.mem.mono fun x hx => ?_))
-    exact ⟨A.mul_mem mem hx, show e * _ = _ by rw [← mul_assoc, he]⟩
-  · rw [Measure.map_apply me hC.measurableSet, Measure.restrict_apply' mS]
-    exact (hC.add hB).measure_lt_top.trans_le' (measure_mono (μ := m) fun x hx => ⟨_, hx.1, _, hx.2, by ring⟩)
-  · have : e * a = a := ha.2
-    rw [key _ (measurable_add_const a) (fun x => by linear_combination -this) (fun x => by linear_combination -this),
-      h.invariant a ha.1]
-  · rw [key _ (measurable_mul_const _) (fun x => by ring) (fun x => by linear_combination x * ht), sc.2,
-      Measure.restrict_smul, Measure.map_smul]
-    all_goals exact me.aemeasurable
 
 end AutomorphicGLn.Family.IwasawaMeasure

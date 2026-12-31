@@ -1,4 +1,3 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.RestrictedRamification.TransferStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.RestrictedRamification.DecompositionGroups.Statement
 
 noncomputable section

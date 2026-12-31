@@ -27,7 +27,6 @@ theorem symm (h : Same g I J) : Same g J I := ⟨h.2, h.1⟩
 theorem trans (h : Same g I J) (k : Same g J K) : Same g I K := ⟨h.1.trans k.1, k.2.trans h.2⟩
 theorem span (h : Same g I J) (t) : Same (g + t) (𝒟.span t I) (𝒟.span t J) := ⟨(h.1.span t).sup (.of_le le_rfl), (h.2.span t).sup (.of_le le_rfl)⟩
 theorem exc (h : Same g I I') (k : Same g J J') : exc g I J = exc g I' J' := le_antisymm (h.1.excess_le_excess₂ k.2) (h.2.excess_le_excess₂ k.1)
-theorem size (h : Same g I J) : I.size g = J.size g := le_antisymm h.1.size_le h.2.size_le
 theorem cast (h : Same g I J) (e : g = g') : Same g' I J := e ▸ h
 end Same
 

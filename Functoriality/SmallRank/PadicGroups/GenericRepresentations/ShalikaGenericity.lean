@@ -40,10 +40,4 @@ theorem gen_tw {ρ : Rp (GLv (Fin n) v)} {z} : Generic (ρ.tw z) ψ ↔ Generic 
       Finset.prod_eq_one fun a _ => by simpa using hu a a le_rfl]; simp
   rw [this]; rfl
 end
-section
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (AdelicSymplecticBasics.Pl F)}
-theorem gl_ext {a b : GL (Fin n) (SymplecticTransfer.Af F S0)}
-    (h : ∀ v, GeneralLinearGroup.map (finiteAdeleEval v) a = GeneralLinearGroup.map (finiteAdeleEval v) b) : a = b :=
-  Units.ext (Matrix.ext fun i j => finiteAdelesAway_ext fun v => congrArg (·.val i j) (h v))
-end
 end AutomorphicRepresentationsGL.Red

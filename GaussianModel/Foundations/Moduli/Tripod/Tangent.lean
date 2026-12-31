@@ -138,11 +138,6 @@ theorem Moved.of_pow (m : Moved c x) (k : p.Prime) (l : 0 < Real.log (p ^ n)) (h
   obtain ⟨p', n', k', e, s⟩ := m.period (Real.exp_log (one_pos.trans l) ▸ m.of_period h) l
   rwa [prime_eq k k' l e]
 
-theorem hasChar_of_hasLength (r : c.IsRegular x) (a : c.IsTangent x A) (k : p.Prime) (h : line.HasLength (c.periods x) (Real.log (p ^ n))) :
-    A.HasChar p :=
-  have m := Moved.of_hasLength r h; let ⟨_, u, e⟩ := h.mem
-  ⟨k, (sameTangent_iff m m a a (mod_cast k.pos)).1 (m.of_pow k h.pos (e ▸ u))⟩
-
 theorem Moved.exists_shift_of_period (m : Moved c x) (m' : Moved c' x') (l : 0 < t) (h : line.real t ∈ c.periods x)
     (h' : line.real t ∈ c'.periods x') : ∃ ξ, c.SameTangent c' 1 x (c'.shift ξ x') := by
   obtain ⟨p, n, k, e, s⟩ := m.period (m.of_period h) (by simpa)
@@ -163,13 +158,5 @@ theorem Moved.free (m : Moved c x) (l : ℓ < Real.log 2) : c.Free ℓ x := fun 
   exact (b.trans_lt l).not_ge (Real.log_le_log two_pos (mod_cast this))
 
 instance primePowers : PrimePowers := ⟨fun _ _ _ _ _ r h => let ⟨_, u, e⟩ := h.mem; (Moved.of_hasLength r h).exists_pow h.pos (e ▸ u)⟩
-
-theorem Moved.isTangent_shift [Complete Ω] {A A' : Flags Ω} (m : Moved c x) (a : c.IsTangent x A) (ξ) :
-    c.IsTangent (c.shift ξ x) A' ↔ A'.IsLine ∧ A.HasGraph (A'.rescale (Real.exp ξ)) := by
-  have m' := m.shift ξ; have p := Real.exp_pos ξ
-  refine ⟨fun b => ⟨b.1, (sameTangent_iff m m' a b p).1 (m.sameTangent_shift ξ)⟩, fun ⟨b, g⟩ => m'.isTangent_iff.2 ⟨b, ?_⟩⟩
-  obtain ⟨_, a⟩ := m.isTangent_iff.1 a; have k := hasPackings x; have t := (cauchy_truncate A').rescale p
-  simpa using (Same.trans k (m'.cauchy.rescale p) m.cauchy t (sameTangent_iff_same.1 (m.sameTangent_shift ξ)).symm
-    (.trans k m.cauchy (cauchy_truncate A) t a ((hasGraph_rescale_iff p).1 g))).rescale (inv_pos.2 p)
 
 end GaussianFoundations.Moduli.Tripod

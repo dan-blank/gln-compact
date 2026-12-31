@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.ShearedStability.SmallCones
-import GaussianModel.FormsAsCovers.ShearedStability.Descent
+import GaussianModel.FormsAsCovers.ShearedStability.FibreDescent
 import GaussianModel.Ramanujan.Descent.ProductOfLines
 
 noncomputable section

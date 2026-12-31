@@ -16,8 +16,6 @@ variable {σ : Type} [Fintype σ]
 
 theorem residue_prob_mono {A B : NameSampleSpace → Prop} (h : ∀ ω, A ω → B ω) : pr A ≤ pr B := measureReal_mono fun ω => h ω
 
-theorem residue_prob_nonneg (A : NameSampleSpace → Prop) : 0 ≤ pr A := measureReal_nonneg
-
 theorem totalVariation_residues_le_add {Z : σ → NameSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (Q : σ → ℤ) (hQ : ∀ α, 1 ≤ Q α) (p : Measure (σ → ℤ))
     [IsProbabilityMeasure p] :
     tv (UniformNameMeasure.map fun ω α => Z α ω % Q α) (Measure.pi fun α => resLaw (Q α)) ≤
@@ -52,17 +50,6 @@ theorem unif_map_val {E : NameSampleSpace → σ → ZMod q} (h : Unif E) :
       rw [← Set.mem_singleton_iff.1 hω]
       exact ⟨Nat.cast_nonneg _, Int.ofNat_lt.2 (ZMod.val_lt _)⟩
     rw [e, measureReal_empty, Finset.prod_eq_zero (Finset.mem_univ α) (by simp [hα])]
-
-theorem totalVariation_residues_le_prob_ne {Z : σ → NameSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) {E : σ → NameSampleSpace → ZMod q} (h : Unif fun ω α => E α ω) :
-    tv (UniformNameMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => resLaw q) ≤
-      pr fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q) := by
-  rw [← unif_map_val h]
-  refine (totalVariation_le_prob_ne ((JetTheory.Loc.pi l).comp fun x α => x α % (q : ℤ))
-    (h.1.comp fun x α => ((x α).val : ℤ))).trans (measureReal_mono fun ω hω => ?_)
-  by_contra hcon
-  refine hω (funext fun α => ?_)
-  have : E α ω = Z α ω := by_contra fun hne => hcon ⟨α, hne⟩
-  simp only [Function.comp, this, ZMod.val_intCast]
 
 theorem exists_hat_index {Z : σ → NameSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) : ∃ E : σ → NameSampleSpace → ZMod q,
     (Unif fun ω α => E α ω) ∧ (pr fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q)) ≤
@@ -104,63 +91,5 @@ theorem shearHom_surjective [DecidableEq σ] {α γ : σ} (hne : α ≠ γ) {b :
 end Hom
 
 variable {R : Regime} {σ τ : Type} [Fintype σ] [Fintype τ]
-
-theorem most_prime : ∀ᶠ p in R.most, p.2.Prime := by
-  filter_upwards [R.most_mem_window, R.most_fst.eventually (tendsto_J.eventually_ge_atTop 1)] with p h hJ
-  exact (R.prime_and_bounds_of_mem_window h hJ).1
-
-theorem isBigO_most_iff {f g : ℕ × ℕ → ℝ} :
-    f =O[R.most] g ↔ (fun p : ℕ × Nat.Primes => f (p.1, p.2)) =O[R.mostP] fun p => g (p.1, p.2) := by
-  simp only [isBigO_iff, R.eventually_mostPrimes₂]
-  refine exists_congr fun c => ⟨fun h => h.mono fun p hp _ => hp, fun h => ?_⟩
-  filter_upwards [h, most_prime] with p hp hP using hp hP
-
-theorem indepRes_iff {Z : σ → IntVariableSeq} : R.IndepRes Z ↔
-    (fun p : ℕ × Nat.Primes => tv (UniformNameMeasure.map fun ω α => Z α p.1 ω % (((p.2 : ℕ) ^ R.n : ℕ) : ℤ))
-      (Measure.pi fun _ => resLaw (((p.2 : ℕ) ^ R.n : ℕ) : ℤ))) =O[R.mostP] fun p => 1 / R.J p.1 := by
-  simp only [Nat.cast_pow]
-  exact isBigO_most_iff
-
-theorem mostPrimes_mul_pow_le_exp : ∀ᶠ p in R.mostP, R.J p.1 * (((p.2 : ℕ) ^ R.n : ℕ) : ℝ) ≤ Real.exp (R.LogScaleSq p.1) := by
-  rw [R.eventually_mostPrimes₂]
-  have hlog := (Real.tendsto_log_atTop.comp (tendsto_J (R := R))).eventually_ge_atTop ((11 * R.n + 1 : ℕ) : ℝ)
-  filter_upwards [R.most_mem_window, R.most_fst.eventually (tendsto_J.eventually_ge_atTop 2), R.most_fst.eventually hlog]
-    with p h hJ hl _
-  have hP := (R.prime_and_bounds_of_mem_window h (by linarith)).2.2.1
-  have hJ0 : 0 < R.J p.1 := by linarith
-  have h11 : (p.2 : ℝ) ≤ R.J p.1 ^ 11 := by
-    refine hP.trans ?_
-    rw [pow_succ' _ 10]
-    gcongr
-  have hl0 : 0 ≤ Real.log (R.J p.1) := Real.log_nonneg (by linarith)
-  calc R.J p.1 * ((p.2 ^ R.n : ℕ) : ℝ) ≤ R.J p.1 * (R.J p.1 ^ 11) ^ R.n := by
-        push_cast
-        gcongr
-    _ = Real.exp (((11 * R.n + 1 : ℕ) : ℝ) * Real.log (R.J p.1)) := by
-        rw [Real.exp_nat_mul, Real.exp_log hJ0]
-        ring
-    _ ≤ Real.exp (R.LogScaleSq p.1) := by
-        rw [LogScaleSq, sq]
-        exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hl hl0)
-
-theorem mostPrimes_isUnit {u : IntegerSeq} (hu : R.Exp u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
-    ∀ᶠ p in R.mostP, IsUnit (u p.1 : ZMod ((p.2 : ℕ) ^ R.n)) := by
-  filter_upwards [R.mostPrimes_not_dvd u hu h0] with p hp
-  rw [ZMod.coe_int_isUnit_iff_isCoprime]
-  push_cast
-  exact ((Nat.prime_iff_prime_int.1 p.2.2).coprime_iff_not_dvd.2 hp).pow_left
-
-theorem hat_map [DecidableEq σ] [DecidableEq τ] {Z : σ → IntVariableSeq} {E} (h : R.Hat Z E) {Z' : τ → IntVariableSeq}
-    (Φ : ∀ p : ℕ × Nat.Primes, (σ → ZMod ((p.2 : ℕ) ^ R.n)) →+ (τ → ZMod ((p.2 : ℕ) ^ R.n)))
-    (hΦ : ∀ᶠ p in R.mostP, Function.Surjective (Φ p))
-    (hZ : ∀ p ω, Φ p (fun α => (Z α p.1 ω : ZMod _)) = fun β => (Z' β p.1 ω : ZMod _)) :
-    R.Hat Z' fun p β ω => Φ p (fun α => E p α ω) β := by
-  refine ⟨?_, isBigO_of_nonneg_of_le h.2 (fun _ => residue_prob_nonneg _) (Eventually.of_forall fun p => residue_prob_mono fun ω hω => ?_)⟩
-  · filter_upwards [h.1, hΦ] with p hp hs using hp.comp (JetTheory.balanced_hom _ hs)
-  · by_contra hcon
-    have e : (fun α => E p α ω) = fun α => (Z α p.1 ω : ZMod _) :=
-      funext fun α => by_contra fun hne => hcon ⟨α, hne⟩
-    obtain ⟨β, hβ⟩ := hω
-    exact hβ (congrFun ((congrArg (Φ p) e).trans (hZ p ω)) β)
 
 end AbcFoundations.Heights.ShearDivision

@@ -82,33 +82,6 @@ theorem exists_stage : ∃ n : ℕ, 0 < n ∧ ∃ ρ, ∃ E ≤ n * ε, Stage V 
       rw [← mul_assoc, div_mul_cancel₀ _ (half_pos r).ne']
       linarith [mul_le_mul_of_nonneg_right this (cls_dot_nonneg (V := V) X Z)]) (h (by omega)) using 1 <;> push_cast <;> ring
 
-theorem exists_isRoof_common_factor : ∃ m : ℕ, 0 < m ∧ ∃ C R, V.Finite C ∧ V.IsRoof R (C * X ^ m) (C * Z ^ m) ∧
-    V.cls X ⬝ (V.cls R - V.cls (C * Z ^ m)) ≤ ε * m := by
-  obtain ⟨n, n0, _, E, l, M, P, C, R, pos, c, p, roof, top⟩ := exists_stage x z big le e
-  simp only [← pow_mul] at roof
-  refine ⟨n * M, by positivity, C, R, c, roof.mono (Variety.incl_mul _ (p 0).1) (Variety.incl_mul _ (p 1).1), ?_⟩
-  grw [l] at top
-  simp only [cls_mul c (z.pow _), cls_pow z, dot_sub, dot_add, dot_smul, Nat.cast_mul]
-  linarith
-
 end Riemann
-
-theorem Variety.exists_isRoof_pow_riemann (x : V.Finite X) (z : V.Finite Z) (le : V.cls X ≤ V.cls Z) (h : V.Finite H) (big : 0 < V.cls H ⬝ V.cls H) (e : 0 < ε) :
-    ∃ m : ℕ, 0 < m ∧ ∃ R, V.IsRoof R (X ^ m) (Z ^ m) ∧ V.cls H ⬝ V.cls R ≤ m * (V.cls H ⬝ V.cls Z + ε) := by
-  have p := cls_dot_nonneg (V := V)
-  obtain ⟨m, pos, C, R, c, roof, top⟩ := Riemann.exists_isRoof_common_factor (h.mul x) (h.mul z)
-    (by simp only [cls_mul h x, dot_add, add_dot]; linarith [p X X, p X H, p H X]) (by simpa [cls_mul h x, cls_mul h z]) (half_pos e)
-  simp only [mul_pow, ← mul_assoc] at roof top
-  replace c := c.mul (h.pow m)
-  generalize C * H ^ m = C at c roof top
-  have := (nef_cls X).dot_le (cls_le_of_incl roof.right (c.mul (z.pow m)) roof.finite)
-  obtain ⟨j, j0, small⟩ := ((eventually_gt_atTop 0).and ((tendsto_const_div_atTop_nhds_zero_nat (V.cls H ⬝ V.cls C)).eventually_le_const
-    (show 0 < m * (ε / 2) by positivity))).exists
-  rw [div_le_iff₀ (by positivity)] at small
-  obtain ⟨P, r, l⟩ := roof.cancel c (x.pow m) (z.pow m) j
-  refine ⟨m * j, by positivity, P, by simpa only [pow_mul] using r.mono (incl_mul _ c) (incl_mul _ c), ((nef_cls H).dot_le l).trans ?_⟩
-  simp only [cls_mul h x, cls_mul c (z.pow m), cls_pow z, dot_add, add_dot, dot_sub, dot_smul, Nat.cast_mul] at this top ⊢
-  grw [show V.cls H ⬝ V.cls R - V.cls H ⬝ V.cls C ≤ m * (V.cls H ⬝ V.cls Z + ε / 2) by linarith]
-  linarith
 
 end SteinbergRankThree.Hodge

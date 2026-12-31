@@ -55,8 +55,6 @@ variable {T} in theorem Nef.congr (h : T.Nef a) (e : a = b := by module) : T.Nef
 theorem nef_H : T.Nef T.H := T.polytope
 theorem nef_f : T.Nef T.f := fun i => by simp [deg_f]
 theorem nef_one : T.Nef (T.H + T.f) := T.nef_H.add T.nef_f
-theorem nef_h (J) : T.Nef (T.h J) := T.nef_H.add T.nef_f.smul
-
 theorem absorbs_h (i J) : Ring.Absorbs (T.Y i) (T.deg i (T.h J)) := (T.absorbs i).mono fun v => by have := T.f_nonneg i v; simp; positivity
 theorem absorbs_one (i) : Ring.Absorbs (T.Y i) (T.deg i (T.H + T.f)) := by simpa using T.absorbs_h i 1
 

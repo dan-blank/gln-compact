@@ -19,25 +19,6 @@ theorem mem_P {g} : B.inducedPlace g ∈ B.P star ↔ (g ∈ B.E ↔ star = fals
   have k : ∀ {star}, (g ∈ B.E ↔ star = false) → B.inducedPlace g ∈ B.P star := fun h => (B.placesOf_eq _).ge ⟨g, h, rfl⟩
   exact ⟨fun h => by_contra fun n => ((isMod le_rfl star).ConjugatePlaces_subset (k (by cases star <;> simpa using n))).2 h, k⟩
 
-theorem good (h : IsFlip t star) : t.Good := by
-  obtain ⟨-, F, τ, -, i, rfl⟩ := h
-  split_ifs; exacts [(Typ.good_flip F i).bar, Typ.good_flip F i]
-
-theorem exists_unflipped (F : Z.Flip B) {τ} (h : F.Induces τ) (g) : ∃ x, B.inducedPlace x = B.inducedPlace g ∧ (x ∈ F.type τ ↔ g ∈ B.E) := by
-  obtain ⟨a, ha, e⟩ := h
-  rw [B.placesOf_eq, Set.image_singleton, Set.mem_singleton_iff, ← eq_inv_smul_iff, ← B.inducedPlace_mul] at e
-  obtain ⟨y, hy, n⟩ := SetLike.not_le_iff_exists.1 F.deg
-  obtain ⟨s, rfl⟩ := (B.mem_D_inducedPlace _).1 (e ▸ hy)
-  rw [B.loc_mul_left, Subgroup.mul_mem_cancel_right _ ha, Subgroup.mul_mem_cancel_left _ (inv_mem ha), eq_inv_mul_of_mul_eq (mul_loc τ s)] at n
-  have k : ∀ τ, τ⁻¹ * (B.loc 1 s * τ) ∉ F.k → ∃ x, B.inducedPlace x = B.inducedPlace g ∧ x ∉ F.embeddingsOver₂ τ := fun τ n => by
-    by_cases h : τ⁻¹ * g ∈ F.k
-    exacts [⟨_, inducedPlace_loc g s, fun (k : _ ∈ F.k) => n (by simpa [mul_loc, mul_assoc] using mul_mem k (inv_mem h))⟩, ⟨g, rfl, h⟩]
-  have E : ∀ {x}, B.inducedPlace x = B.inducedPlace g → (x ∈ B.type false ↔ g ∈ B.E) := fun e => mem_P.symm.trans (by simp [e, mem_P])
-  by_cases hg : g ∈ B.E
-  · exact (k τ n).imp fun x h => ⟨h.1, iff_of_true (.inl ⟨(E h.1).2 hg, h.2⟩) hg⟩
-  · refine (k (Qb.conj * τ) fun h => n ?_).imp fun x h => ⟨h.1, iff_of_false (not_or.2 ⟨fun a => hg ((E h.1).1 a.1), h.2⟩) hg⟩
-    simpa [mul_assoc] using mul_mem h (mul_mem (inv_mem (F.cm τ⁻¹)) (F.cm (B.loc 1 s * τ)⁻¹))
-
 theorem emb_eq {L : Leg p} {G g} (hL : L.IsAt t star G g) {a b} : Rec.emb L.K a = Rec.emb L.K b ↔ (g * B.loc g a)⁻¹ * (g * B.loc g b) ∈ G := by
   rw [show (g * B.loc g a)⁻¹ * (g * B.loc g b) = B.locHom g (a⁻¹ * b) by rw [map_mul, map_inv]; simp [mul_assoc], B.locHom_apply, ← hL.field, AlgHom.ext_iff]
   exact forall_congr' fun x => (algebraMap (Qp p) ℂ_[p]).injective.eq_iff.trans (eq_comm.trans a.symm_apply_eq.symm)

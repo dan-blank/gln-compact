@@ -14,9 +14,6 @@ variable [Datum] {ι ι' κ κ' : Type} {v : κ' → Corner ι} {x : κ → Pt �
 
 theorem pos_surjective : Surjective pos := fun x => x.out.imp fun _ e => Pos.ext e.symm
 
-theorem smul_pos_eq (γ : Γ) (z) : γ • pos z = pos (unitMat γ • z) := by
-  ext u; rw [Pos.smul_val, pos_val, pos_val, ← hat_smul (unitMat γ), ← smul_vertex, smul_inv_smul]
-
 theorem exists_rat_logb (r : Half.Cl) : ∃ q : ℚ, Real.logb ℓ ‖r‖ = q := by
   rcases eq_or_ne r 0 with rfl | n
   · exact ⟨0, by simp⟩
@@ -99,43 +96,6 @@ theorem Corner.pt_val (v : Corner ι) (i u) : v.pt i u = if u = v i then 1 else 
   refine .trans (iff_of_eq (congrArg _ (Set.ext ((MulAction.surjective (γ i)).forall.2 fun u => ?_)))) (isSimplex_smul (unitMat (γ i)))
   refine .trans ?_ Set.smul_mem_smul_set_iff.symm
   simp
-
-theorem finite_near {F : Set Vertex} (h : F.Finite) : {w | ∃ u ∈ F, IsSimplex {u, w}}.Finite :=
-  (h.biUnion fun u _ => finite_star u).subset fun _ => by simp
-
-theorem log_mem_affines (i : ι) (a) : (fun z : Pt ι => (z i).log a) ∈ affines ι := by
-  rcases eq_or_ne a 0 with rfl | n
-  · convert (affines ι).zero_mem; simp [Pos.log]
-  · exact Submodule.subset_span ⟨i, a, n, rfl⟩
-
-theorem smul_mem_affines (h : f ∈ affines ι) (γ : ι → Γ) : (fun z => f (γ • z)) ∈ affines ι := by
-  refine (Submodule.span_le (p := (affines ι).comap (.funLeft ℝ ℝ (γ • ·)))).2 ?_ h
-  rintro _ ⟨i, a, n, rfl⟩
-  rw [SetLike.mem_coe, Submodule.mem_comap]
-  convert sub_mem (log_mem_affines i (Matrix.vecMul a (unitMat (γ i)).1)) (log_mem_affines i ((unitMat (γ i)).1 2))
-  ext x
-  obtain ⟨z, e⟩ := pos_surjective (x i)
-  have n := (Hs.form_eq_zero (z := unitMat (γ i) • z)).not.2 n
-  rw [Hs.form_smul, inv_mul_eq_div, div_eq_zero_iff, not_or] at n
-  simp only [LinearMap.funLeft_apply, Pi.smul_apply', Pi.sub_apply, ← e, smul_pos_eq, Pos.log_pos, Hs.form_smul, inv_mul_eq_div, norm_div]
-  exact Real.logb_div (norm_ne_zero_iff.2 n.1) (norm_ne_zero_iff.2 n.2)
-
-theorem comp_mem_affines (h : f ∈ affines ι) (e : ι → ι') : (fun z => f (z ∘ e)) ∈ affines ι' :=
-  (Submodule.span_le (p := (affines ι').comap (.funLeft ℝ ℝ (· ∘ e)))).2 (by rintro _ ⟨i, a, -, rfl⟩; exact log_mem_affines (e i) a) h
-
-theorem isClosed_affineOn [Finite ι] (v : Corner ι) (h : ∀ x, p x → Together ![v] ![x]) : IsClosed {f | AffineOn p f} := by
-  let R := LinearMap.funLeft ℝ ℝ (Subtype.val (p := p))
-  let V := Submodule.span ℝ (Set.range fun (s : Σ i, (finite_star (v i)).toFinset) (x : Subtype p) => x.1 s.1 s.2)
-  have : FiniteDimensional ℝ V := .span_of_finite _ (Set.finite_range _)
-  have : FiniteDimensional ℝ ((affines ι).map R) := Submodule.finiteDimensional_of_le (S₂ := V) <| (Submodule.map_span_le ..).2 <| by
-    rintro _ ⟨i, a, -, rfl⟩
-    convert V.sum_mem fun u m => V.smul_mem (Real.logb ℓ ‖(Vertex.pt u).form a‖) (x := fun x => x.1 i u) (Submodule.subset_span ⟨⟨i, u, m⟩, rfl⟩)
-    ext x
-    rw [Finset.sum_apply]
-    exact (x.1 i).finsum_eq (fun u n => (Set.Finite.mem_toFinset _).2 ((h x x.2 i).mono (by simp [Set.pair_subset_iff, n]))) _
-  convert ((affines ι).map R).closed_of_finiteDimensional.preimage (f := R) (continuous_pi fun _ => continuous_apply _)
-  ext f
-  simp [AffineOn, R, funext_iff, eq_comm]
 
 namespace Mesh
 

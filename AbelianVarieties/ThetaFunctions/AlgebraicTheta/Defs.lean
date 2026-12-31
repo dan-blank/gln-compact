@@ -26,9 +26,4 @@ structure ThetaRelations₂ (r : ℕ) (e : ℚ → k) (θ : RationalVectorPair n
     r ^ Fintype.card n * ∏ i, θ (a i - (r : ℚ)⁻¹ • ∑ j, a j) =
       ∑ b, e (c b + sy (pq b) (∑ j, a j)) * ∏ i, θ (a i + pq b)
 
-def Supp (r : ℕ) (θ : RationalVectorPair n → k) : Prop := ∀ a, ∃ b, r • b ∈ IntegralVectors₂ n ∧ θ (a + b) ≠ 0
-
-def thetaCoordinate₂ (m : ℕ) (e : ℚ → k) (θ : RationalVectorPair n → k) (a : RationalVectorPair n) (b : ThetaIndex n m) : k :=
-  e (sy (pq b) (m • a)) * θ (m • a + pq b)
-
 end ThetaAlgebraization

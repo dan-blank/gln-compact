@@ -1,5 +1,5 @@
 import ForMathlib.Elimination.Ideal.Cramer
-import ForMathlib.Elimination.Specialization.BackAndForth
+import ForMathlib.Elimination.Specialization.ValuedFieldTransfer
 later_mathlib
 
 open MvPolynomial Set

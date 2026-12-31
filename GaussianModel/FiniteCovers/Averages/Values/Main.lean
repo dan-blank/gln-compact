@@ -1,4 +1,5 @@
-import GaussianModel.FiniteCovers.Averages.Values.LawsWithoutDiffusion
+import GaussianModel.FiniteCovers.Averages.Values.Norm
+import GaussianModel.FiniteCovers.Averages.Values.Congruences
 import GaussianModel.FiniteCovers.Averages.Values.ThickStrips
 import GaussianModel.FiniteCovers.Square.PlaneExistence
 import GaussianModel.Foundations.SlidingFunctions.Averages.Main

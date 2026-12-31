@@ -63,9 +63,6 @@ theorem raises : σ.Raises τ.toSlicing id π := fun θ E b => by
 
 theorem turns : σ.Turns τ.toSlicing id π := ⟨h.raises, raises_id_iff.1 h.symm.raises⟩
 
-theorem unique (k : IsShear σ ρ δ) : τ = ρ :=
-  Stability.eq_of_turns (h.symm.trans k).turns (funext fun E => Complex.ext ((h.re E).trans (k.re E).symm) ((h.im E).trans (k.im E).symm))
-
 theorem mass_le (e : InHeart σ E) (k : ∀ A B, IsExt A E B → InHeart σ A → InHeart σ B → -b ≤ δ A) : τ.mass E ≤ rank σ E + δ E + 2 * b := by
   replace e := h.heart.2 e
   have u := mass_le_quadrant τ (e.above.between_lo 0) (by ring)

@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SmallExponents.UnitarySums
-import Functoriality.Statements.AutomorphicForms.LocalGlobal.Defs
+import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.WeilDeligneComparison
 set_option autoImplicit false
 open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.Par
 

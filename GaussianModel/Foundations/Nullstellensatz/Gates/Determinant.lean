@@ -68,19 +68,7 @@ theorem sign (h : HasDet (permute π : Aut R).toLinearMap c) : ∃ s : ℤˣ, �
 
 end HasDet
 
-def Signed (M : Aut ℝ) : Prop := ∃ (π : Perm Pt) (s : Pt → ℤˣ), ∀ x p, M x (π p) = s p • x p
-
 variable {M N : Aut ℝ}
-
-theorem signed_permute (π) : Signed (permute π) := ⟨π, 1, by simp⟩
-
-theorem Signed.mul : Signed M → Signed N → Signed (M * N) := fun ⟨π, s, h⟩ ⟨σ, t, k⟩ => ⟨π * σ, fun p => s (σ p) * t p, fun x p => by simp [h, k, mul_smul]⟩
-
-theorem Signed.inv : Signed M → Signed M⁻¹ ∧ ∀ I, block I M⁻¹.toLinearMap = (block I M.toLinearMap).transpose := fun ⟨π, s, h⟩ => by
-  have e (x p) : M.symm x p = s p • x (π p) := by obtain ⟨x, rfl⟩ := M.surjective x; simp [h, smul_smul]
-  refine ⟨⟨π⁻¹, s ∘ π.symm, fun x p => by simp [e]⟩, fun I => Matrix.ext fun p ⟨q, _⟩ => ?_⟩
-  obtain ⟨q, rfl⟩ := π.surjective q
-  by_cases c : q = p <;> simp [block, e, h, c, Ne.symm]
 
 def half (M : Aut ℝ) : Module.End ℝ (Pt →₀ ℝ) := (2⁻¹ : ℝ) • (1 + M)
 
@@ -94,14 +82,6 @@ theorem HasDet.halfDet_eq {c} (h : HasDet (half M) c) : halfDet M = c := unique 
 
 theorem HasDet.halfDet {c} (h : HasDet M.toLinearMap c) : HasDet (half M) (halfDet M) := let ⟨_, h, _⟩ := h.exists; Classical.epsilon_spec ⟨_, h.half.hasDet⟩
 
-theorem block_half : block I (half M) = (2⁻¹ : ℝ) • (1 + block I M.toLinearMap) := by rw [← block_one]; rfl
-
 @[simp] theorem halfDet_one : halfDet 1 = 1 := by simpa using (Changes.half (I := ∅) (M := 1) fun _ _ _ => rfl).hasDet.halfDet_eq
-
-theorem Signed.twist {c} (s : Signed M) (h : HasDet M.toLinearMap c) : c * halfDet M = halfDet M := by
-  obtain ⟨I, ⟨-, rfl⟩, ⟨i, -⟩, -, e⟩ := (h.and (h.inv.and h.halfDet)).exists
-  rw [← e, block_half, ← Matrix.det_transpose (_ • _), ← Matrix.det_mul, Matrix.det_transpose]; congr 1
-  rw [Matrix.transpose_smul, Matrix.transpose_add, ← s.inv.2, Matrix.mul_smul, mul_add, ← i.block_mul, ← LinearEquiv.coe_toLinearMap_mul, mul_inv_cancel]
-  simp [← Module.End.one_eq_id, add_comm]
 
 end GaussianFoundations.Nullstellensatz.Gates

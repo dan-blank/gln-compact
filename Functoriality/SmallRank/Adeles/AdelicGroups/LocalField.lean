@@ -143,8 +143,6 @@ instance fvProper : ProperSpace (Fv F v) := by
   have : LocallyCompactSpace (Fv F v) := (isCompact_int v).locallyCompactSpace_of_mem_nhds_of_addGroup
     (x := 0) ((isOpen_int v).mem_nhds (by simp))
   exact .of_nontriviallyNormedField_of_weaklyLocallyCompactSpace _
-example : IsUltrametricDist (Fv F v) := inferInstance
-example : SecondCountableTopology (Fv F v) := inferInstance
 instance localField_charZero : CharZero (Fv F v) := charZero_of_injective_algebraMap (algebraMap F _).injective
 theorem summable_residueCard_rpow_neg₂ {σ : ℝ} (hσ : 1 < σ) : Summable fun v : Pl F => qv v ^ (-σ) :=
   (DirichletSeriesPositivity.ideal_summable F hσ).comp_injective (i := fun v : Pl F => v.asIdeal)

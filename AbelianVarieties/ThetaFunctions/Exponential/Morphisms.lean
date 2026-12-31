@@ -1,7 +1,6 @@
 import AbelianVarieties.ThetaFunctions.Assembly.Lemmas
 import AbelianVarieties.ThetaFunctions.GeometricPoints.AlgebraicMapDefs
 import AbelianVarieties.ThetaFunctions.GeometricPoints.BaseChangeMorphism
-import AbelianVarieties.ThetaFunctions.Parts.Part01
 import AbelianVarieties.ThetaFunctions.Galois.PowerFixes
 import AbelianVarieties.ThetaFunctions.GeometricPoints.BaseChange
 

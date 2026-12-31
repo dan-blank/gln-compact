@@ -95,10 +95,6 @@ structure Within (B : ∀ i, Deg (C i).H) (x y : ℝ) (D : ∀ i, Deg (C i).H) :
   low : Slight 𝒰 C fun i => (B i).1 + x • (C i).e.1 - (D i).1
   high : Slight 𝒰 C fun i => (D i).1 - ((B i).1 + y • (C i).e.1)
 
-structure IsNearby (x : ℝ) (h : ∀ i, Deg (C i).H) : Prop where
-  fixed : ∃ k : ℝ, ∀ᶠ i in 𝒰, Dom (C i).A (k • (C i).p) (h i)
-  within : ∃ B, (∀ᶠ i in 𝒰, (C i).InNefDegreeRange 1 2 (B i)) ∧ Within 𝒰 C B (-x) x h
-
 variable (Z : ∀ i, Set (Form ((C i).Y.all.deg (C i).H)))
 
 abbrev Member (i : ι) (E : (C i).Cx) : Prop := (kind (Z i)).Has (C i).p E
@@ -106,13 +102,5 @@ abbrev Member (i : ι) (E : (C i).Cx) : Prop := (kind (Z i)).Has (C i).p E
 structure IsTest (h : ∀ i, Deg (C i).H) (t : ∀ i, (C i).Cx → ℝ) : Prop where
   add : ∀ᶠ i in 𝒰, (kind (Z i)).IsAdditive (C i).p (t i)
   norm : HasNorm 𝒰 h (Member C Z) t 1
-
-structure IsTestCompatible (K : ℕ) (Δ : ℝ) (t : ∀ i, (C i).Cx → ℝ) : Prop extends IsTest 𝒰 C Z (fun i => (C i).p) t where
-  nonneg : 0 ≤ Δ
-  kills : ∀ᶠ i in 𝒰, ∀ y ∈ Z i, Dom (C i).A ((K : ℝ)⁻¹ • (C i).p) y.g ∧ ∀ D, (C i).Γ.row D ≤ ((C i).Rel.row (D + y.g)).comap ((C i).φ y.x)
-  grows : ∀ k > (0 : ℝ), ∃ m > (0 : ℝ), ∀ᶠ i in 𝒰, ∀ ⦃D⦄, (C i).InNefDegreeRange 0 k D → letI f D := (Rk ((C i).Γ.row D) ⊥).toReal
-    f D ≤ m ∧ ∀ θ ∈ Set.Icc 0 k, ∀ ⦃g⦄, (C i).InNefDegreeRange 0 θ g → f (D + g) ≤ f D + m * θ
-  ignores : ∀ θ > (0 : ℝ), ∃ W, IsConvex W ∧ 0 ≤ W ∧ HasNorm 𝒰 (fun i => (C i).p) (KilledByDivisor (Member C Z) W) t Δ ∧
-    ∃ k : ℝ, ∀ᶠ i in 𝒰, IsConvex (k • (C i).p.1 - W) ∧ X.Effective (θ • (C i).q.1 - |W - (C i).e.1|)
 
 end FormsAsCovers.Summit.Robustness.Inner

@@ -102,8 +102,6 @@ theorem ppow_pos (l : ℤ) : 0 < ppow p l := zpow_pos (a := (p : ℚ)) (mod_cast
 @[simp] theorem fracPow_zero (x : T) : pw x (0 : IntAwayPrime p) = 1 := by simpa using fracPow_intCast₂ (p := p) x 0
 @[simp] theorem fracPow_one (x : T) : pw x (1 : IntAwayPrime p) = x := by simpa using fracPow_intCast₂ (p := p) x 1
 @[simp] theorem one_fracPow (α : IntAwayPrime p) : pw (1 : T) α = 1 := by simp [pw]
-theorem mul_fracPow (x y : T) (α : IntAwayPrime p) : pw (x * y) α = pw x α * pw y α := by simp [pw, mul_zpow]
-theorem fracPow_ne_zero {x : T} (h : x ≠ 0) (α : IntAwayPrime p) : pw x α ≠ 0 := zpow_ne_zero _ (by simpa)
 theorem fracPow_add {x : T} (h : x ≠ 0) (α β : IntAwayPrime p) : pw x (α + β) = pw x α * pw x β := by
   obtain ⟨l, ⟨m, a⟩, n, b⟩ := ((ex_rep α).and (ex_rep β)).exists
   rw [fracPow_eq_frobenius_zpow x a, fracPow_eq_frobenius_zpow x b, ← zpow_add₀ (by simpa)]
@@ -127,11 +125,6 @@ variable {d : Type} [Fintype d] {x y : d → T}
 @[simp] theorem mon_zero : mon x (0 : d → IntAwayPrime p) = 1 := by simp [mon]
 theorem mon_add (h : ∀ i, x i ≠ 0) (α β : d → IntAwayPrime p) : mon x (α + β) = mon x α * mon x β := by
   simp [mon, fracPow_add (h _), Finset.prod_mul_distrib]
-theorem mon_neg (α : d → IntAwayPrime p) : mon x (-α) = (mon x α)⁻¹ := by simp [mon, fracPow_neg]
-theorem mul_mon (α : d → IntAwayPrime p) : mon (fun i => x i * y i) α = mon x α * mon y α := by
-  simp [mon, mul_fracPow, Finset.prod_mul_distrib]
-theorem mon_ne (h : ∀ i, x i ≠ 0) (α : d → IntAwayPrime p) : mon x α ≠ 0 :=
-  Finset.prod_ne_zero_iff.2 fun i _ => fracPow_ne_zero (h i) _
 theorem norm_mon (α : d → IntAwayPrime p) : ‖mon x α‖ = ∏ i, ‖x i‖ ^ ((α i : ℚ) : ℝ) := by simp [mon, norm_fracPow]
 theorem mon_single [DecidableEq d] (i : d) (a : IntAwayPrime p) : mon x (Pi.single i a) = pw (x i) a := by
   rw [mon, Fintype.prod_eq_single i fun j h => by simp [h]]; simp
@@ -170,14 +163,6 @@ theorem le (h : ‖x‖ ≤ ‖y‖) : ‖τ.tm x‖ ≤ ‖τ.tm y‖ := by
   rw [τ.normTeichmuller₂, τ.normTeichmuller₂]; exact Real.rpow_le_rpow (norm_nonneg _) h τ.e_pos.le
 theorem le_one (h : ‖x‖ ≤ 1) : ‖τ.tm x‖ ≤ 1 := by simpa using τ.le (x := x) (y := 1) (by simpa)
 theorem pos (h : x ≠ 0) : 0 < ‖τ.tm x‖ := by rw [τ.normTeichmuller₂]; positivity
-theorem norm_inv (x : T) : ‖τ.tm x⁻¹‖ = ‖τ.tm x‖⁻¹ := by
-  rw [τ.normTeichmuller₂, τ.normTeichmuller₂, _root_.norm_inv, Real.inv_rpow (norm_nonneg _)]
-theorem norm_mul (x : T) (r : R) : ‖τ.tm x * r‖ = ‖τ.tm x‖ * ‖r‖ := by
-  rcases eq_or_ne x 0 with rfl | h
-  · simp
-  refine (norm_mul_le _ _).antisymm ?_
-  have := norm_mul_le (τ.tm x⁻¹) (τ.tm x * r)
-  rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ h, map_one, one_mul, τ.norm_inv, le_inv_mul_iff₀ (τ.pos h)] at this
 theorem add' (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖τ.tm (x + y) - (τ.tm x + τ.tm y)‖ ≤ τ.ε := by
   rw [← sub_sub]
   exact (τ.add x y).trans (mul_le_of_le_one_right τ.ε_pos.le (max_le (τ.le_one hx) (τ.le_one hy)))
@@ -208,15 +193,6 @@ theorem cont : ∃ c : ℝ, 0 < c ∧ ∀ (n : ℕ) (x y : T), ‖x‖ ≤ 1 →
   rw [τ.normTeichmuller₂, ← Real.le_rpow_inv_iff_of_pos (norm_nonneg _) this.le τ.e_pos]
   exact le_of_pow_le_pow_left₀ hn (by positivity) h
 
-theorem norm_sub_one_mul (hx : ‖x‖ ≤ 1) (h : τ.ε < ‖τ.tm (x - 1)‖) (r : R) :
-    ‖(τ.tm x - 1) * r‖ = ‖τ.tm (x - 1)‖ * ‖r‖ := by
-  rcases eq_or_ne r 0 with rfl | h0
-  · simp
-  rw [← τ.norm_mul]
-  refine neq ?_
-  rw [← sub_mul, τ.norm_mul]
-  refine (norm_mul_le _ _).trans_lt (mul_lt_mul_of_pos_right (lt_of_le_of_lt ?_ h) (by positivity))
-  simpa using τ.sub' hx norm_one.le
 end Teich
 
 theorem norm_emb {κ : Type} [Field κ] [Fintype κ] (σ : κ →+* T) {a : κ} (h : a ≠ 0) : ‖σ a‖ = 1 :=
@@ -265,9 +241,6 @@ theorem E_le (x : L.X) : ‖L.E x - 1‖ ≤ max (‖L.ξ‖ ^ (4 / 5 : ℝ)) �
     (nmul h1 (by simp))
 @[simp] theorem norm_E (x : L.X) : ‖L.E x‖ = 1 :=
   none ((L.E_le x).trans_lt (max_lt (Real.rpow_lt_one (norm_nonneg _) (L.norm_lt _) (by norm_num)) (L.norm_lt x)))
-theorem E_ppow (k : ℕ) (x : L.X) : L.E ((p : WittVector p κ) ^ k • x) = frobeniusZPow p k (L.E x) := by
-  rw [frobeniusIterate_natCast, ← AddChar.map_nsmul_eq_pow, ← Nat.cast_smul_eq_nsmul (WittVector p κ), Nat.cast_pow]
-
 end LT
 end
 end ArtinSoluble.P.Phase

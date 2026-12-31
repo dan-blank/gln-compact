@@ -1,6 +1,4 @@
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassHomomorphism
-import AbelianVarieties.IsogenyEstimate.Velu.Part01
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
+import AbelianVarieties.IsogenyEstimate.Statement
 import AbelianVarieties.IsogenyEstimate.Assembly.TorsionGaloisInvarianceOfAdditivity
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Frame
 

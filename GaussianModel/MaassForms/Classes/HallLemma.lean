@@ -120,30 +120,5 @@ theorem Good.paths (h : F.Good μ δ) [Nonempty F.U] (one : 1 ≤ μ 1) (n : ℕ
       have := mul_le_mul_of_nonneg_left (le b) (Fintype.card F.U).cast_nonneg
       rw [rk_snd_inl]; simp; rw [E] at y ⊢; linarith
 
-theorem exists_good (F : Conditions α) [Nonempty F.U] (w : F.Weighs μ) (one : 1 ≤ μ 1) (d : 0 < δ) : ∃ F : Conditions α, Nonempty F.U ∧ F.Good μ δ := by
-  have start : F.Good μ 1 := ⟨w, fun {L _ P N A s} b => by
-    have z : μ (fun _ => 0) = 0 := by simpa using (w fun _ => 0).symm
-    have : 0 ≤ s := by simpa [rk_bot, z, excess_eq_rank_sub_rank_inf₂] using b.2.2 ⊥ P.bot bot_le
-    exact (rk_le_card _).trans (by simpa [Fintype.card_pos])⟩
-  obtain ⟨n, big⟩ := exists_nat_ge (2 / δ)
-  have pos : 0 < ∑ i ∈ range n, μ 1 ^ i := geom_sum_pos (by linarith) (Nat.cast_pos.1 (big.trans_lt' (by positivity))).ne'
-  generalize e : ∑ i ∈ range n, μ 1 ^ i = r at pos
-  have all (m : ℕ) : ∀ η ≥ δ, 1 ≤ η + m * r⁻¹ → ∃ F : Conditions α, Nonempty F.U ∧ F.Good μ η := by
-    induction m with
-    | zero => exact fun η _ l => ⟨F, ‹_›, start.mono (by simpa using l)⟩
-    | succ m ih =>
-      intro η l u; push_cast at u
-      have := inv_pos.2 pos
-      obtain ⟨F, _, h⟩ := ih (η + r⁻¹) (by linarith) (by linarith)
-      obtain ⟨G, V, _, _, o, g, card, le⟩ := h.paths one n
-      rw [e] at card
-      refine ⟨G, Fintype.card_pos_iff.1 ((Nat.cast_pos (α := ℝ)).1 (by rw [card]; positivity)), g.1, fun {L _ P N A s} b => ?_⟩
-      have x := (le b).trans (add_le_add le_rfl (rk_le_card _))
-      have y : 2 ≤ n * (η + r⁻¹) := ((div_le_iff₀ d).1 big).trans (by gcongr; linarith)
-      have z : Fintype.card G.U * r⁻¹ = Fintype.card V := by simp [card, pos.ne']
-      rw [Nat.card_eq_fintype_card] at x; linarith [mul_le_mul_of_nonneg_right y (Fintype.card V).cast_nonneg]
-  obtain ⟨m, l⟩ := exists_nat_ge r
-  exact all m δ le_rfl (by linarith [(le_mul_inv_iff₀ pos).2 ((one_mul r).trans_le l)])
-
 end Conditions
 end Maass.Falls

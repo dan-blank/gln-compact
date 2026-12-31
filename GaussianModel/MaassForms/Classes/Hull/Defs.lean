@@ -22,8 +22,6 @@ def hilbertOn (s : Finset ι) (N A : Ω.Sub κ) (a : ι → ℝ) : ℝ := V.sect
 def hullOn (s : Finset ι) (N A : Ω.Sub κ) (a : ι → ℝ) (Λ : ℝ) : ℝ :=
   ⨅ B : {B : Ω.Sub κ // V.fieldOn s B}, V.hilbertOn s N B.1 a + Λ * exc B.1 A
 
-def cell (i : ι) (T : Frame Ω (V.curve i).G (V.curve i).P) (α : Profile (V.curve i).G) : Sys Ω := sys (T.K 0) (T.K (α.about (V.pt i)))
-
 structure IsCell [Fintype ι] (i : ι) (E : Sys Ω) (w ε : ℝ) : Prop where
   «over» : E.Over V.const (V.fieldOn {i})
   fixed : V.Fixed E

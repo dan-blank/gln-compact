@@ -62,15 +62,4 @@ theorem s_all (H : ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberF
   · rintro x _ rfl s
     exact ⟨ite_eq_left s, key x _ rfl s⟩
 
-theorem twisted_of (h : St_all) : NoTransfers.St_twisted := by
-  rintro k K _ _ _ _ _ _ _ _ - m hm ℓ u α ⟨φ, hφ, h0, hz, ⟨δ, ϖ, hu, ty⟩, st⟩ su sl η
-  obtain ⟨P, hP, e⟩ := u.asIdeal.exists_ideal_over_prime_of_isIntegral_of_isDomain (S := 𝓞 K) (by
-    rw [(RingHom.injective_iff_ker_eq_bot (algebraMap (𝓞 k) (𝓞 K))).1 (FaithfulSMul.algebraMap_injective _ _)]; exact bot_le)
-  have eu : HeightOneSpectrum.under (𝓞 k) ⟨P, hP, fun h => u.ne_bot (by rw [← e, h]; exact Ideal.comap_bot_of_injective _ (FaithfulSMul.algebraMap_injective _ _))⟩ = u :=
-    HeightOneSpectrum.ext e
-  have l : ∀ x : Pl K, (ℓ : 𝓞 K) ∈ x.asIdeal → (ℓ : 𝓞 k) ∈ (x.under (𝓞 k)).asIdeal := fun x hx => Ideal.mem_comap.2 (by rwa [map_natCast])
-  obtain ⟨α', φ', ⟨a, b, c, δ', ϖ', d⟩, f⟩ := h k K m hm u _ α φ eu ⟨hφ, h0, hz, δ, ϖ, ty⟩ su η
-  exact ⟨_, α', eu, ⟨φ', a, b, c, ⟨δ', ϖ', fun h => hu (eu ▸ l _ h), d⟩, fun x hx => ((f x _ rfl (sl _ (l x hx))).2 fun e => hu (e ▸ l x hx)).2 (st _ (l x hx))⟩,
-    .of_forall fun x s => (f x _ rfl s).1⟩
-
 end GeneralLinearForms.TwistedTrace

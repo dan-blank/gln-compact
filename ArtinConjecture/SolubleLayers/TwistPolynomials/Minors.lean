@@ -86,15 +86,6 @@ theorem Minor.exists_reduce [IsAlgClosed K] {G : Matrix ι ι K} {a : Finset ι 
   refine ⟨V, Ω, _, j, f, d, G', d0, e, fun J => ?_⟩
   rw [principalMinor_map₂, ← h2]
   exact congrArg f (IsFractionRing.injective V K (by rw [← principalMinor_map₂, e, pminor_gauge d0, h1]))
-theorem exists_matrix_of_closure [IsAlgClosed K] {a : Finset ι → K}
-    (h : ∀ f : MvPolynomial (Finset ι) ℤ, (∀ (k : Type) [Field k] (G : Matrix ι ι k), MvPolynomial.aeval (pminor G) f = 0) → MvPolynomial.aeval a f = 0) :
-    ∃ G : Matrix ι ι K, pminor G = a := by
-  obtain ⟨k, _, _, G, -, s⟩ := Gauge.exists_pair_spec_polys_of_inC (r := 0) (a := a ∘ Prod.snd) fun f hf =>
-    (MvPolynomial.aeval_rename _ _ _).symm.trans
-      (h _ fun k _ G => (MvPolynomial.aeval_rename _ _ _).trans (hf k (fun _ => G) (by simp [diff])))
-  obtain ⟨V, Ω, _, j, f, -, G', -, -, e⟩ := Minor.exists_reduce (G := G true) (a := a) (s.comp fun J => (true, J))
-  obtain ⟨H, e, -⟩ := Gauge.exists_down j (a := a ∘ Prod.snd) (G := fun _ => G'.map f) fun x => e x.2
-  exact ⟨H true, funext fun J => congrFun e (true, J)⟩
 theorem Rigid.of_spec {G : Matrix ι ι K} {H : Matrix ι ι K'} (hH : Rigid H) (h : Spec (pminor G) (pminor H)) : Rigid G := by
   obtain ⟨L, _, _, -, ⟨i⟩⟩ := Gauge.exists_big K
   obtain ⟨V, Ω, _, j, f, d, G', d0, h1, h2⟩ := Minor.exists_reduce (G := G.map i) (a := pminor H)

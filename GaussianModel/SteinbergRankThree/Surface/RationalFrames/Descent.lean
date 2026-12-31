@@ -94,18 +94,6 @@ theorem D (u : Frame.Under j T U) (u' : Frame.Under j T' U') (f : S.Fits T ψ) (
     rw [h.fits_iff m n u] at f; rw [h.fits_iff m' n' u'] at f'; rw [u.sites, u'.sites] at d
     rw [SubField.preimage_apply, h.D u u' f f' d]; exact F.const_D m m' d f f'
 
-theorem exists_up : ∃ f : h.ground.Hom F, f.emb = j.toPartialFieldEmb _ ∧ ∀ U ∈ S₀.frames, Frame.Under j (f.frame U) U := by
-  have : Nonempty (Frame Ω G P) := (F.exists_frame one_pos).nonempty
-  choose! T m u using @h.up
-  have e {U T'} (n : U ∈ S₀.frames) (k : T' ∈ F.frames) (v : Frame.Under j T' U) : @T U = T' :=
-    restrict_injOn h.dense (F.subset (m n)) (F.subset k) ((u n).eq.symm.trans v.eq)
-  exact ⟨⟨j.toPartialFieldEmb _, @T, id, m, fun n => by simp [(u n).width], fun n => (u n).sites.symm,
-    fun n g => e (S₀.translate_mem n g) (F.translate_mem (m n) g) ((u n).translate g),
-    fun n g => e (S₀.move_mem n g) (F.move_mem (m n) g) ((u n).move g), fun n => (u n).space,
-    fun n n' d f f' => by
-      rw [Scaling.one_app]
-      exact h.D (u n) (u n') ((h.fits_iff (m n) n (u n)).1 f) ((h.fits_iff (m n') n' (u n')).1 f') ((u n).sites ▸ (u n').sites ▸ d)⟩, rfl, fun _ => u⟩
-
 theorem exists_down : ∃ f : F.Hom h.ground, (∀ {ι : Type} [Finite ι] {X : Ω.Sub ι}, F.const X → j (f.emb X) = X) ∧
     ∀ T ∈ F.frames, Frame.Under j T (f.frame T) := by
   have : Nonempty (Frame Ω₀ G Q) := (S₀.exists_frame one_pos).nonempty
@@ -116,25 +104,10 @@ theorem exists_down : ∃ f : F.Hom h.ground, (∀ {ι : Type} [Finite ι] {X : 
     fun m => j.eq_iff.1 ((e (F.const_space m)).trans (u m).space.symm),
     fun m m' d f f' => j.eq_iff.1 (by rw [e (F.const_D m m' d f f'), Scaling.one_app, h.D (u m) (u m') f f' d])⟩, e, fun _ => u⟩
 
-theorem exists_hom {τ} (f : F.Hom F τ) : ∃ f₀ : h.ground.Hom h.ground τ,
-    (∀ {ι : Type} [Finite ι] {X : Ω₀.Sub ι}, F.const (j X) → j (f₀.emb X) = f.emb (j X)) ∧
-      ∀ U ∈ S₀.frames, ∃ T ∈ F.frames, Frame.Under j T U ∧ Frame.Under j (f.frame T) (f₀.frame U) := by
-  obtain ⟨a, e, u⟩ := h.exists_up
-  obtain ⟨b, k, d⟩ := h.exists_down
-  refine ⟨b.comp (f.comp a h.bound_eq.ge (mul_one τ).symm) h.bound_eq.ge (one_mul τ).symm, fun c => ?_,
-    fun U n => ⟨_, a.mem n, u U n, d _ (f.mem (a.mem n))⟩⟩
-  rw [Ground.Hom.comp_emb, Ground.Hom.comp_emb, e]; exact k (f.const c)
-
 theorem generic {x : Q} (g : F.Generic x) : h.ground.Generic x := Ground.generic_iff.2 fun n U ψ X f c y => by
   choose T m u using fun i => h.up (f i).1
   simpa only [← Frame.Under.block u, Emb.excess_hom_eq] using
     g.excess_block_le m (fun i => (h.fits_iff (m i) (f i).1 (u i)).1 (f i).2) (X := j X) c y
-
-theorem adjoin_eq_top {x : Q} (l : j.range ≤ F.adjoin x) : h.ground.adjoin x = ⊤ := by
-  have : F.adjoin x ≤ (h.ground.adjoin x).image j := F.adjoin_le.2
-    ⟨fun _ _ X c => by obtain ⟨Y, -, rfl⟩ := h.const_le c; exact ⟨Y, h.ground.const_le_adjoin x c, rfl⟩,
-      fun T m ψ => have ⟨U, n, u⟩ := h.down m; ⟨_, h.ground.adjoin_K n x ψ, u.K x ψ⟩⟩
-  exact top_unique fun _ _ X _ => by simpa using this (l (j.range_self X))
 
 end Under
 end Surface

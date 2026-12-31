@@ -111,67 +111,6 @@ theorem Converges.exists_chart (h : A.Converges U x) (m : x ∈ A.Ω) (Z) :
   filter_upwards [k, near _ (inter_mem n o)] with p k ⟨y, m, a⟩
   exact ⟨y, m.1, a, by rw [← eq k.1, ← eq m.2, ← e p _ a, ← e p _ k.2]⟩
 
-variable (A m) in
-theorem exists_local (L : Line F) : ∃ K ≥ 0, ∀ (Z) (U : Ultrafilter P), ∀ x ∈ A.Ω, A.Converges U x → ∃ Λ : Jet n →ₗ[ℝ] F.Local (F.near Z U),
-    (∀ (G : List (Term F (m + 1))) w, A.Presents x G w → F.cls (F.near Z U) (poly L.g G) = Λ (jet w x)) ∧
-    (∀ w c, A.JetLE x (m + 1) w c → ‖Λ w‖ ≤ c * K) ∧ (F.co (F.near Z U) L.g = 0 → ∀ w, w.2 = 0 → Λ w = 0) := by
-  obtain ⟨-, ⟨R, r, d⟩, S, s, d'⟩ := L.g.2
-  have pos := F.K_pos
-  let K := 2 * ((27 + (S + 2 * R + 1)) * F.K + 1)
-  refine ⟨(R + 1) * F.K * K ^ (m + 1) + 3 * K ^ (m + 2), by positivity, fun Z U x mem conv => ?_⟩
-  obtain ⟨pt, chart⟩ := conv.exists_chart mem Z
-  have above {c} (h : Fn n) (φ : P → ℝ → ℝ) (o : F.Over A.At x c fun p y => φ p (h.1 y)) : F.Above (F.near Z U) c fun p => φ p (h.1 (pt p)) := by
-    obtain ⟨N, n, s, cov, k⟩ := o
-    obtain ⟨E, m, le⟩ := (U.eventually_exists_mem_iff s.finite_toSet).1 ((conv N n).mono fun p ⟨y, a, b⟩ => cov p y a b)
-    obtain ⟨d, v, c, e⟩ := k E m
-    exact ⟨_, (chart h N n).and (q := (0 < E ·)) ⟨E, d, le, fun _ _ _ => id⟩, v, c, fun p ⟨⟨y, m, a, f⟩, z⟩ => by simp [e p y m a z, f]⟩
-  have equal {f : P → ℝ} (h : Fn n) (e : ∀ᶠ y in 𝓝 x, ∀ p, A.At p y → f p = h.1 y) : f =ᶠ[F.near Z U] h.1 ∘ pt :=
-    (chart h _ e).mono fun p ⟨y, m, a, e⟩ => (m p a).trans e.symm
-  have leaf : F.LeafAt (F.near Z U) pt x := by
-    refine ⟨(A.ne mem).1, (A.ne mem).2.1, fun h N n => (chart h _ (h.2.1.continuous.tendsto x n)).mono fun p ⟨y, m, _, e⟩ => ?_, fun h => ?_,
-      fun h z => ⟨fun ε e => above h (F.z · * ·) (A.flat h mem z ε e), fun ε e => ?_⟩⟩
-    · exact Set.mem_of_eq_of_mem (s := N) e m
-    · obtain ⟨O, o, r⟩ := A.extend mem univ_mem
-      obtain ⟨β, g, eq, -⟩ := r h
-      obtain ⟨f, -, e⟩ := g.exists_coord
-      exact ⟨f, equal h (mem_of_superset o fun y m p a => (e p y a).trans (eq m))⟩
-    · refine (above (-h) (F.z · * ·) (A.flat _ mem ?_ ε e)).congr (.of_forall (by simp)) le_rfl
-      rw [hessian_eq (smooth _)] at z ⊢
-      rw [show hessianMatrix (cx (-h)) x = -hessianMatrix (cx h) x from (hessianLinearMap x).map_neg h]
-      simpa only [by₂, Pi.neg_apply, mul_neg, neg_smul, Finset.sum_neg_distrib, neg_eq_zero] using z
-  obtain ⟨t, ht, lim⟩ := (isCompact_Icc (a := (-1 : ℝ)) (b := 1)).ultrafilter_le_nhds' (U.map L.g.1)
-    (U.1.univ_mem' fun p => ⟨by linarith [L.nonneg p], L.le_one p⟩)
-  have ht := abs_le.2 ht
-  obtain ⟨M⟩ := leaf.nonempty_maps (G := S + 2 * R + 1) (tendsto_near (tame_div L.g.2.one) lim) ht (by positivity)
-    ⟨_, univ_mem, on_congr (on_of_mem (((d'.add (d.smul (-2 * t))).add (F.dom_z.smul (t ^ 2))).mono (b := S + 2 * R + 1)
-      (by rw [abs_mul, abs_pow]; grw [ht]; simp)).2) fun p _ => by simp; ring⟩
-  have sub : A.short x ⊆ F.short (F.near Z U) pt x := fun _ ⟨s, f, o, e⟩ => ⟨s, f, above f (fun p t => -(F.z p * (t - f.1 x) ^ 2)) o, e⟩
-  refine ⟨(LinearMap.mulLeft ℝ (F.co (F.near Z U) L.g) ∘ₗ M.Φ).coprod M.Ψ, fun G w h => ?_, fun w c h => ?_, fun z w e => by simp [z, e]⟩
-  · suffices ∃ v, ContDiff ℝ ∞ v ∧ v =ᶠ[𝓝 x] w ∧ F.cls (F.near Z U) (poly L.g G) = F.co (F.near Z U) L.g * M.Φ (jet v x).1 + M.Ψ (jet v x).2 from
-      let ⟨v, _, e, k⟩ := this; jet_congr e ▸ k
-    rw [cls_poly]
-    induction h with
-    | zero h =>
-      refine ⟨0, contDiff_const, .rfl, (List.sum_eq_zero (List.forall_mem_map.2 fun a m => ?_)).trans (by simp)⟩
-      rw [co_congr (g := 0) ((equal 0 (h a m)).mono fun p e => by simp [e]), map_zero, zero_mul]
-    | @term a c h k e r =>
-      have s : ContDiff ℝ ∞ (monomial h k) := (smooth h).smul (closed_hessProd k).1
-      obtain ⟨f, eq⟩ := leaf.coord h
-      refine ⟨c • monomial h k, s.const_smul c, .rfl, ?_⟩
-      rw [jet_smul s, M.odd c (fun i => ⟨(a.u i).2, fun ε e => above (k i) (fun p t => (a.u i).1 p - F.z p * t) (r i ε e).1,
-        fun ε e => above (k i) (fun p t => -((a.u i).1 p - F.z p * t)) (r i ε e).2⟩) eq, List.map_singleton, List.sum_singleton, ← smul_mul_assoc,
-        ← map_smul, co_congr (g := c.re • (L.g * f))]
-      filter_upwards [equal (c.re • h) e, eq] with p a b
-      simp [a, b, mul_left_comm]
-    | add _ _ p q =>
-      obtain ⟨⟨v, s, e, p⟩, w, t, f, q⟩ := And.intro p q
-      refine ⟨v + w, s.add t, e.add f, ?_⟩
-      rw [List.map_append, List.sum_append, p, q, jet_add s t, Prod.fst_add, Prod.snd_add, map_add, map_add]; ring
-    | congr _ e p => exact p.imp fun _ => .imp_right (.imp_left (·.trans e))
-  · have d := d.mono (b := R + 1) (by simp)
-    exact (norm_add_le_of_le (norm_mul_le_of_le (norm_X_le L.g.2.one (by positivity) ⟨_, univ_mem, on_of_mem d.1⟩ ⟨_, univ_mem, on_of_mem d.2⟩)
-      (M.even_le (h.val.mono sub))) (M.odd_le (m := m) (w := w.2) (h.one.mono sub) (h.two.mono sub) (h.both.mono sub))).trans_eq (by simp only [K]; ring)
-
 theorem TendsToConstantAtEscape.co_mul {f W} (h : A.TendsToConstantAtEscape Z f) (le : W ≤ Z) (u : A.Escapes W U) (g : F.coords) :
     ∃ t, Tendsto f.1 U (𝓝 t) ∧ F.co (F.near W U) (g * f) = t • F.co (F.near W U) g := by
   obtain ⟨t, lim, p, q⟩ := h U (u.mono le)

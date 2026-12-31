@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.MainTheorem.ExactTests.GraphTest
+import GaussianModel.FormsAsCovers.MainTheorem.ExactTests.Statement
+import GaussianModel.FormsAsCovers.MainTheorem.ExactTests.Homogeneity
 import GaussianModel.FormsAsCovers.MainTheorem.ExactTests.Scaling
 
 namespace FormsAsCovers.Summit.Exact

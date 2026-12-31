@@ -1,6 +1,5 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
-import AnabelianGeometry.Foundations.PadicHodgeTheory.HodgeTate.RepresentationFromTrace
 import AnabelianGeometry.Foundations.PadicHodgeTheory.HodgeTate.GaloisFixedVectors
 noncomputable section
 open Classical Polynomial

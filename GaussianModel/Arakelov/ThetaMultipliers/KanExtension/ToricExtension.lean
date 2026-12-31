@@ -219,34 +219,6 @@ theorem comm {N : 𝒜.Mod Λ} (L : ∀ a, Φ.Kan 𝒢 (X.twist a) →ₗ[Λ] N 
   · rw [(W.isLinear_act m).add trivial p q, _root_.map_add, x, y, N.act_add p q]
   · rw [(W.isLinear_act m).mul trivial trivial p q, ← N.act_act p (W.φ.mem q), ← x, ← toric _ _ _ q]; simp [q]
 
-variable (X) in
-abbrev self : 𝒜.Mod Λ := .of (Φ.obj <| X.twist ·)
-  (fun a b f h => (LinearMap.pi fun i => E.act _ _ (W.ψ f) ∘ₗ .proj i).restrict fun k m => by
-    have := Φ.mem (move (𝟙 (X.twist a)) b) (W.mem h m)
-    convert this; ext j
-    rw [mat_apply, Fintype.sum_eq_single j (by simp +contextual)]
-    simp [E.act_one_act (show b - a + (a + X.src j) = b + X.src j by abel)])
-  (by intros; ext; simp) (fun a b _ _ p q _ => by
-    ext i; simp [E.act_add (a := a + X.src i) (b := b + X.src i) (Graded.cast (W.ψ.mem p)) (Graded.cast (W.ψ.mem q))])
-  fun a b c _ _ p q _ _ => by
-    ext i; simp [E.act_act (a := a + X.src i) (b := b + X.src i) (c := c + X.src i) (Graded.cast (W.ψ.mem p)) (Graded.cast (W.ψ.mem q))]
-
-theorem self_act (h : f ∈ 𝒜.deg (b - a)) (m : Φ.obj (X.twist a)) (i) : Subtype.val ((W.self X).act a b f m) i = E.act _ _ (W.ψ f) (m.1 i) :=
-  by simp only [self, dite_eq_left h]; rfl
-
-variable (X) in
-def value : (W.mod X).Hom (W.self X) := .of (Φ.value 𝒢 <| X.twist ·) <| W.comm (N := W.self X) _
-  (fun a b t h m => Subtype.ext <| funext fun j => by
-    obtain ⟨P, p, u, k, rfl⟩ := Φ.exists_cls m
-    refine .trans ?_ (W.self_act (W.φ.mem h) _ j).symm
-    rw [push_cls, Φ.value_cls p, Φ.value_cls p, ← map_map, coe_map, mat_apply, Fintype.sum_eq_single j] <;> simp +contextual [W.agree])
-  fun a P p u k => (W.opens p).mono <| by
-    rintro _ q b rfl f h
-    refine (Φ.value_cls q ..).trans (Subtype.ext (funext fun j => .trans ?_ (W.self_act h _ j).symm))
-    rw [Φ.value_cls p, W.map_mul h, coe_map, mat_apply, map_sum]
-    exact Finset.sum_congr rfl fun i _ => (congrArg (E.act _ _ · _) (W.commute h (maps_val u i j))).trans
-      (E.act_act (θ.mem (maps_val u i j)) (Graded.cast (W.ψ.mem h)) _).symm
-
 end Whole
 end Steps
 end Arakelov.Theta

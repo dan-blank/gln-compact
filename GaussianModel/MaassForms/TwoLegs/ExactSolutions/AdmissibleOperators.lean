@@ -137,9 +137,6 @@ end IsModulus
 
 def Coprime (P Q : τ → F[X]) : Prop := ∃ U V, TamePoly τ.N U ∧ TamePoly τ.N V ∧ ∀ i, U i * P i + V i * Q i = 1
 
-theorem Coprime.of_dvd {P Q R : τ → F[X]} (h : Coprime (fun i => R i * P i) Q) (t : TamePoly τ.N R) : Coprime P Q :=
-  let ⟨_, _, u, v, e⟩ := h; ⟨_, _, u.mul t, v, by simpa only [mul_assoc]⟩
-
 theorem Coprime.symm {P Q : τ → F[X]} : Coprime P Q → Coprime Q P | ⟨_, _, u, v, e⟩ => ⟨_, _, v, u, fun i => (add_comm ..).trans (e i)⟩
 
 theorem coprime_pow {G H : F[X]} (c : IsCoprime G H) (h : Short τ.N k) (h' : Short τ.N l) : Coprime (fun i => G ^ k i) fun i => H ^ l i := by

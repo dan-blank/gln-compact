@@ -5,11 +5,6 @@ noncomputable section
 namespace SiegelZilberPink.ScaleAuxiliaryFunction
 open Polynomial
 
-def PolynomiallyBounded (f : ℕ → ℕ) : Prop := ∃ c : ℕ, ∀ W, 2 ≤ W → f W ≤ W ^ c
-theorem PolynomiallyBounded.mul {f g : ℕ → ℕ} : PolynomiallyBounded f → PolynomiallyBounded g → PolynomiallyBounded fun W => f W * g W
-  | ⟨a, ha⟩, ⟨b, hb⟩ => ⟨a + b, fun W h => by rw [pow_add]; exact Nat.mul_le_mul (ha W h) (hb W h)⟩
-theorem PolynomiallyBounded.pow {f : ℕ → ℕ} (k : ℕ) : PolynomiallyBounded f → PolynomiallyBounded fun W => f W ^ k
-  | ⟨a, ha⟩ => ⟨a * k, fun W h => by rw [pow_mul]; exact Nat.pow_le_pow_left (ha W h) k⟩
 def Bd (x : ℝ) (Y : ℕ) : Prop := 0 ≤ x ∧ x ≤ 2 ^ Y
 theorem Bd.mul {x y : ℝ} {a b : ℕ} (h : Bd x a) (h' : Bd y b) : Bd (x * y) (a + b) :=
   ⟨mul_nonneg h.1 h'.1, by rw [pow_add]; exact mul_le_mul h.2 h'.2 h'.1 (by positivity)⟩

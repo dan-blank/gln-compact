@@ -1,1 +1,0 @@
-import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.SmallParameters

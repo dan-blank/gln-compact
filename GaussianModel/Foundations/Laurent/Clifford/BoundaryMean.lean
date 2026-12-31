@@ -100,8 +100,6 @@ theorem of_le [NormedSpace ℝ X] [FiniteDimensional ℝ X] {f : Ω → V} {g : 
 
 variable {A : Type*} [NormedRing A] [NormedSpace ℝ A] [FiniteDimensional ℝ A] {f g f' g' : Ω → A}
 
-theorem mul_right (a : M.dom.NormSqMem f) (b : M.null.NormSqMem g) : M.Zero fun x => f x * g x := of_le a b 1 fun _ => by simpa using norm_mul_le ..
-
 theorem mul_left (a : M.null.NormSqMem f) (b : M.dom.NormSqMem g) : M.Zero fun x => f x * g x := of_le b a 1 fun _ => (norm_mul_le ..).trans_eq (by ring)
 
 end Zero

@@ -1,6 +1,6 @@
 import GaussianModel.RankTwo.Multipliers.Jets.Defs
 import GaussianModel.RankTwo.Multipliers.Tails.Defs
-import GaussianModel.SteinbergRankThree.Descent.Tower.Defs
+import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Defs
 
 noncomputable section
 namespace SteinbergRankThree.Descent.Tower

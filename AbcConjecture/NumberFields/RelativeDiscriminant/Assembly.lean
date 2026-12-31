@@ -1,5 +1,7 @@
 import AbcConjecture.NumberFields.RelativeDiscriminant.Calculus
-import AbcConjecture.NumberFields.RelativeDiscriminant.Descent
+import AbcConjecture.NumberFields.Vojta.Effective.Descent.Statement
+import AbcConjecture.NumberFields.TorusDescent.Saturation
+import AbcConjecture.NumberFields.RelativeDiscriminant.TorusInequality
 import AbcConjecture.NumberFields.Vojta.TripleExponential.Jets.Main
 import AbcConjecture.NumberFields.Vojta.TripleExponential.ProductFormula.SectionsAtPrime
 import AbcConjecture.NumberFields.Vojta.TripleExponential.ProductFormula.RootJets
@@ -29,7 +31,6 @@ import AbcConjecture.NumberFields.TorusDescent.Pivots
 import AbcConjecture.NumberFields.HeightInequalities.Effective.PolynomialBounds.CuttingFreeCoordinate
 import AbcConjecture.NumberFields.HeightInequalities.CurveHeights.BalancedDenominator
 import AbcConjecture.NumberFields.HeightInequalities.Towers.Fibre.Main
-import AbcConjecture.NumberFields.HeightInequalities.Towers.Symbols.SymbolDegrees
 import Mathlib.NumberTheory.Ostrowski
 import Mathlib.Topology.Algebra.Ring.Basic
 import AbcConjecture.NumberFields.HeightInequalities.Effective.GenericPoint.RelativeLift

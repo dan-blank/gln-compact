@@ -126,21 +126,4 @@ theorem HasComplexMultiplier.isIntegral_j {W : WeierstrassCurve ℂ} [W.IsEllipt
   exact eq ▸ Multiplier.isIntegral_of_quadratic (a := b) (b := a - d) (c := -c) (fun e => proper a (by simpa [e] using one.symm))
     (by push_cast; linear_combination τ * one - two)
 
-theorem not_hasComplexMultiplier {K : Type} [Field K] {W : WeierstrassCurve (𝓞 K)} (ne : W.Δ ≠ 0) (h : ¬W.Δ ∣ W.c₄ ^ 3) (e : K →+* ℂ) (α : ℂ) :
-    ¬HasComplexMultiplier ((W.baseChange K).map e) α := fun multiplier => by
-  have : (W.baseChange K).IsElliptic := ⟨by simpa [WeierstrassCurve.baseChange]⟩
-  have integral := multiplier.isIntegral_j
-  rw [map_j] at integral
-  refine h ⟨⟨_, (isIntegral_algHom_iff e.toIntAlgHom e.injective).1 integral⟩, RingOfIntegers.ext ?_⟩
-  show algebraMap _ K (W.c₄ ^ 3) = algebraMap _ K W.Δ * (W.baseChange K).j
-  rw [map_pow, ← map_c₄, ← map_Δ]
-  exact ((W.baseChange K).Δ'.mul_inv_cancel_left _).symm
-
-example {K : Type} [Field K] [NumberField K] (e : K →+* ℂ) (α : ℂ) :
-    ¬HasComplexMultiplier (((⟨0, -1, 1, 0, 0⟩ : WeierstrassCurve (𝓞 K)).baseChange K).map e) α := by
-  refine not_hasComplexMultiplier (by norm_num [Δ, b₂, b₄, b₆, b₈]) (fun ⟨x, eq⟩ => ?_) e α
-  norm_num [Δ, c₄, b₂, b₄, b₆, b₈] at eq
-  have unit : IsUnit (algebraMap ℤ (𝓞 K) 11) := .of_mul_eq_one (-3 * x - 1117) (by rw [map_ofNat]; linear_combination -3 * eq)
-  exact absurd (Int.isUnit_iff.1 unit.of_map) (by decide)
-
 end FontaineMazurTheory.Elliptic

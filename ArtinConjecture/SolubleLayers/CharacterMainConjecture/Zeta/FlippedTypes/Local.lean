@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.Defs
-import ForMathlib.Compatibility.Basic
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Reciprocity.Main
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Exponential
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DualExponential

@@ -143,15 +143,6 @@ theorem tame_iff (d : OfDegree m w f) (p : 0 ≤ r) : Tame z m f ↔ ∃ C, ∀�
   filter_upwards [eventually_size_le F P q e, d, l] with i a b l
   grw [a z h _ b, size_mono (ρ' := fun _ => r) le_rfl fun _ => p, l, add_mul, exp_add]
 
-theorem faint_iff (d : OfDegree m w f) (p : 0 ≤ r) : Faint z m f ↔ ∀ C, ∀ᶠ i in σ.𝒰, size z (m i) (fun _ => r) (f i) ≤ exp (C * σ.N i) := by
-  suffices ∀ r s : ℝ, 0 ≤ r → 0 ≤ s → (∀ C, ∀ᶠ i in σ.𝒰, size z (m i) (fun _ => r) (f i) ≤ exp (C * σ.N i)) →
-      ∀ C, ∀ᶠ i in σ.𝒰, size z (m i) (fun _ => s) (f i) ≤ exp (C * σ.N i) from
-    Coordinates.faint_iff.trans ⟨this 1 r zero_le_one p, this r 1 p zero_le_one⟩
-  intro r s p q l C
-  obtain ⟨δ, e⟩ := exists_gt (3 * w * (B * s) ^ 3)
-  filter_upwards [eventually_size_le F P q e, d, l (C - δ)] with i a b l
-  grw [a z h _ b, size_mono (ρ' := fun _ => r) le_rfl fun _ => p, l, ← exp_add, ← add_mul, add_sub_cancel]
-
 theorem tame_shifted (d : OfDegree m w f) (t : Tame z m f) (l : ∀ᶠ i in σ.𝒰, ‖v i‖ ≤ r) : Tame z m fun i => shifted (v i) (f i) := by
   refine (h.tame_iff P (d.shifted v) (abs_nonneg r)).2 (((h.tame_iff P d (abs_nonneg r)).1 t).imp fun C t => ?_)
   filter_upwards [t, l] with i t l
@@ -191,9 +182,6 @@ end HasBoundedDistortion
 theorem vanishes_iff : Vanishes z m ζ A f ↔ ∀ C, ∀ᶠ i in σ.𝒰, ∀ a : D, matL a ∈ matricesWithRowsInSubgroup (m i) → ∀ n : Fin 3 →₀ ℕ, n.degree < A (addr a) * σ.N i →
     ‖(shifted (site z (matL a) + ζ) (f i)).coeff n‖ ≤ exp (C * σ.N i) :=
   forall_congr' fun _ => eventually_congr (.of_forall fun _ => ⟨fun h a c n l => h ⟨(a, n), c, l⟩, fun h p => h _ p.2.1 _ p.2.2⟩)
-
-theorem vanishes_shifted {ζ' : Fin 3 → F} : Vanishes z m ζ A (fun i => shifted ζ' (f i)) ↔ Vanishes z m (ζ + ζ') A f := by
-  simp only [Vanishes, shifted_shifted, add_assoc]
 
 theorem Faint.vanishes (h : Faint z m fun i => shifted ζ (f i)) (A) : Vanishes z m ζ A f := by
   simpa only [Vanishes, shifted_shifted] using Null.comp h fun i (p : jetsOf (m i) (σ.N i) A) => (⟨_, p.2.1⟩, p.1.2)

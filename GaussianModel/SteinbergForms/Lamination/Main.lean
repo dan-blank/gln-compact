@@ -1,7 +1,8 @@
 import GaussianModel.SteinbergForms.Lamination.Cells.Connectedness
 import GaussianModel.SteinbergForms.Lamination.Diagonals.BoxedFrames
 import GaussianModel.SteinbergForms.Lamination.Forests.KernelProductsGenerate
-import GaussianModel.SteinbergForms.Lamination.Lists.EventualInequalities
+import GaussianModel.SteinbergForms.Lamination.Lists.ListsAndGrids
+import GaussianModel.SteinbergForms.Lamination.Lists.UpperBounds.StarInequality
 import GaussianModel.SteinbergForms.Lamination.Labels
 noncomputable section
 namespace SteinbergForms.Lam

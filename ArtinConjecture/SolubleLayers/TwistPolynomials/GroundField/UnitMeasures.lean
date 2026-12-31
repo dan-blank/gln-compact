@@ -142,37 +142,4 @@ theorem Pt.step (P : Pt C) (hW : IsCStablePrimeSet D D.K W) (th : ∀ v ∈ W, C
   rw [if_neg (Finset.notMem_empty i)]
   exact neg_ne_zero.mpr (hy i fun e => not_inert le_rfl (.inr (gz i)) ((n.lines.inert_iff i).mpr e))
 
-variable (C) in
-theorem exists_regular [Fintype ι] (hw : Lines D D.K w c) : ∃ P : Pt C, P.Regular ∧ ∀ i, C.Through D.K P.χ (w i) := by
-  classical
-  obtain ⟨z₀, test, new⟩ := exists_test C (bdd_range w)
-  obtain ⟨u, c, hu, uw, u₀⟩ : ∃ (u : ι ⊕ Unit ⊕ Unit → Place p) (c : _), Lines D D.K u c ∧ (∀ i, u (.inl i) = w i) ∧ u (.inr (.inl ())) = z₀ :=
-    ⟨_, _, hw.sum (norm_pairs (z := fun _ => z₀) (fun _ => test.line) (fun _ => test.good) fun _ _ _ => rfl).lines (new_pairs fun _ => new), fun _ => rfl, rfl⟩
-  obtain ⟨χ, tw, val, ram, an, -⟩ := Ctx.exists_twist (C := C) (isFld_K D) hu (fun i => C.root (D.c • u i))
-    (fun i => C.root_oneUnit ((hu.line i).smul D.conjugation_mem_conjugationFixedField)) (bdd_range w) (χ := Empty.elim) (·.elim)
-  have th : ∀ i, C.Through D.K χ (u i) := fun i => ⟨hu.line i, hu.unram i, (val i).1, by rw [(val i).2]; simp [C.root_c (hu.line i)]⟩
-  obtain ⟨ψ, tw', nd, dom, an', gd, m1, m2, -⟩ := Ctx.exists_dominates (isFld_K D) hu (χ := fun _ : Unit => χ) (fun _ => ⟨tw, test.nondeg (u₀ ▸ th _), th⟩)
-    D.isGoodModulus_basePlaces.finite (fun v hv => ⟨not_inert le_rfl (or_iff_not_imp_left.mpr (D.isGoodModulus_basePlaces.good v hv)),
-      fun i ⟨g, hg, e⟩ => notMem_exceptionalPlaces_of_line ((hu.line i).smul (D.setting_le_conjugationFixedField hg)) (e ▸ hv)⟩) (bdd_range w)
-  have key : ∀ s : Finset (Bool × Bool), ∃ P : Pt C, (∀ v ∈ primesOf D.K.toSubgroup (Set.range u), C.Through D.K P.χ v) ∧
-      P.z₀ ∈ primesOf D.K.toSubgroup (Set.range u) ∧ ∀ x ∈ s, P.Unit x := fun s => by
-    induction s using Finset.induction_on with
-    | empty =>
-      have t : ∀ v ∈ primesOf D.K.toSubgroup (Set.range u), C.Through D.K ψ v := fun v hv => by
-        have := (dom ()).through (η := 1) le_rfl le_rfl hv
-        obtain ⟨i, g, hg, rfl⟩ := mem_primesOf_range.mp hv
-        rw [mul_one, mul_one] at this
-        exact this.mpr ((th i).smul le_rfl (.inl tw.isChar) hg)
-      refine ⟨⟨ψ, tw', an' fun _ => an fun i => ?_, gd fun _ v _ n => (ram v).resolve_right (n ·.1), nd,
-        fun v h => h.elim (m1 v) (m2 v).resolve_left, z₀, test, t _ (u₀ ▸ self_mem_primesOf _)⟩, t, (u₀ ▸ self_mem_primesOf _ : z₀ ∈ _), by simp⟩
-      obtain ⟨g, hg, e⟩ := hu.conj i
-      rw [C.root_c (hu.line _), ← e, C.root_smul (hu.line _) g hg]
-    | insert x s _ ih =>
-      obtain ⟨P, t, h₀, h⟩ := ih
-      obtain ⟨P', t', h₀', a, b⟩ := P.step (hu.cSet (isFld_K D)) t h₀ x
-      exact ⟨P', t', h₀', Finset.forall_mem_insert _ _ _ |>.mpr ⟨a, fun x hx => b x (h x hx)⟩⟩
-  obtain ⟨P, t, -, h⟩ := key .univ
-  exact ⟨P, fun b => ⟨.K, (Ctx.IsChar'.nondeg_iff (.inl P.twist.isChar) le_rfl (isFin_boolCharacter b)).mpr P.nondeg, b, _, _, isPoint_mul_boolCharacter P.point b,
-    fun e => by rw [C.I.Θ_K]; exact h (e, b) (Finset.mem_univ _)⟩, fun i => t _ (uw i ▸ self_mem_primesOf _)⟩
-
 end ArtinSoluble.G.Base

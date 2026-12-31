@@ -46,34 +46,6 @@ end
 
 section
 
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.PointsSpecialisationsForms
-open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
-  AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 Filter Topology Matrix
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-structure InC : Prop where
-  ex : ClosedGroupDataExist p
-  hy : EtaExistsUnique p
-  hyn : EtaEmbeddingNaturality p
-  fld : EtaBoundByIndex p
-  fn : FunAuxiliaryStatement p
-  ind : IndependenceStatement p
-  ons : RestrictionToSigmaRingHom p
-  cl1 : ClassesOfPoint p
-
-variable {p}
-variable (p)
-
-variable {p}
-variable (p)
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.PointsSpecialisationsForms
-end
-
-section
-
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.W77
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix

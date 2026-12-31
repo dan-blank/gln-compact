@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace TwoAdicTraceWeights
 
-open TwoAdicTowerPoints UnramifiedTowerFamily B HR GenusZeroSpecialisation Fin0
+open TwoAdicTowerPoints UnramifiedTowerFamily B HR
 open Classical
 
 def IsComplexConjugation₇ (c : HE.GK ℚ) : Prop := ∃ ι : HE.Cl ℚ →+* ℂ, ∀ x, ι (c x) = star (ι x)

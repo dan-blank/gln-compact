@@ -2,7 +2,11 @@ import GaussianModel.FormsAsCovers.Correspondence.Defs
 import GaussianModel.FormsAsCovers.Correspondence.RankinSelberg
 import GaussianModel.FormsAsCovers.Correspondence.GraphAverage
 import GaussianModel.FormsAsCovers.Correspondence.Irreducible
-import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.Main
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Hecke
+import GaussianModel.RankTwo.Automorphic.FourthMoment.Resolution.InfinityTypes
+import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.ConverseHypotheses
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar
+import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.WeilGroup
 
 noncomputable section
 namespace FormsAsCovers.Close
@@ -38,35 +42,5 @@ theorem Persists.congr {b c : Place k → ℝ} (e : b =ᶠ[cofinite] c) : Persis
 
 variable [IsImaginaryQuadratic k] (h : Equipped L) (K : F.SatisfiesClassicalTheorems) (t : Tempered (F.α σ))
 include h K t
-
-theorem orthogonal_or (r : Represents Θ α) : Mean (fun v => (F.α σ v).sum * conj (α v).sum) 0 ∨
-    Represents Θ (F.α σ) ∧ ∀ᶠ v in cofinite, (F.α σ v).card ≤ (α v).card := by
-  obtain ⟨l, each, e⟩ := exists_forms h K r
-  refine or_iff_not_imp_right.2 fun no => ?_
-  have zero τ (m : τ ∈ l) := (rankin K.1.some t (tempered_of_represents (each τ m)).1).resolve_right fun ⟨s, eq⟩ =>
-    no ⟨funext eq ▸ represents_map_mul_osc (each τ m) s, e.mono fun v e => by
-      rw [eq, e, Multiset.card_map]; exact Multiset.card_le_card (Multiset.le_bind (f := (F.α · v)) l m)⟩
-  suffices Mean (fun v => (F.α σ v).sum * conj (l.bind (F.α · v)).sum) 0 from fun s =>
-    residue_congr (this s) (eventually_degOne.2 (e.mono fun v e _ => by simp only [e])) rfl
-  clear e each
-  induction l using Multiset.induction with
-  | empty => simpa using (mean_one (F := k)).mul 0
-  | cons τ l ih => exact ((zero τ (by simp)).add (ih fun τ m => zero τ (by simp [m]))).congr (by simp [mul_add]) (add_zero 0)
-
-theorem uncorrelated (no : ¬Represents Θ (F.α σ)) {L' : Lin} [World L'] {Θ' : GaussianFoundations.Integers.Theta L'}
-    (back : ∀ {α : Place k → Multiset ℂ}, Represents Θ' α → Represents Θ α) {b : Place k → ℝ} {B} (le : ∀ v, |b v| ≤ B)
-    (z : ℂ) (e : ∀ᶠ v in cofinite, b v = (z * (F.α σ v).sum).re) : Uncorrelated Θ' b := fun Z Fr belongs => spreads_of_windows belongs.pos le <| by
-  rintro _ ⟨ρ, -, rfl⟩
-  have both {d χ} (c : IsChar d χ) : Windows (fun v => (F.α σ v.1).sum * conj (χ (Fr v))) 0 ∧ Windows (fun v => conj (F.α σ v.1).sum * χ (Fr v)) 0 := by
-    obtain ⟨α, r, e⟩ := belongs.char c
-    obtain ⟨C, p⟩ := t.bounded (.of_forall (K.1.some.card_α σ))
-    obtain ⟨-, D, q⟩ := tempered_of_represents (back r)
-    have le v := norm_mul_le_of_le (p v) ((RCLike.norm_conj _).trans_le (q v))
-    have m := (orthogonal_or h K t (back r)).resolve_right (no ·.1)
-    exact ⟨(windows_of_mean m le).congr (e.mono fun v e => by rw [e]) rfl,
-      (windows_of_mean m.star fun v => (RCLike.norm_conj _).trans_le (le v)).congr (e.mono fun v e => by simp [e]) (map_zero _)⟩
-  have c : IsChar _ ρ.char := isChar_trace ρ.hom ρ.continuous ρ.mem_unitary
-  refine ((((both c.star).1.mul z).add ((both c).2.mul (conj z))).mul 2⁻¹).congr ((Subtype.val_injective.tendsto_cofinite.eventually e).mono fun v e => ?_) (by simp)
-  rw [e, Complex.re_eq_add_conj]; simp; ring
 
 end FormsAsCovers.Close

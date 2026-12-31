@@ -44,15 +44,6 @@ theorem inter_le {s} {C : Sieve x p h V} (m : C ∈ s) : inter s ≤ C := fun _ 
 
 theorem congr (C : Sieve x p h V) {φ ψ : P.Hom _} (m : C.has φ) (e : ∀ a z, φ a z = ψ a z) : C.has ψ := Hom.ext (funext fun a => LinearMap.ext (e a)) ▸ m
 
-def comap (C : Sieve x p h V) (f : U.Hom V) : Sieve x p h U where
-  has ψ := C.has (f.forget.comp ψ)
-  regular := C.regular
-  zero u := C.congr (C.zero u) fun a _ => (f a).map_zero.symm
-  add a b := C.congr (C.add a b) fun a _ => ((f a).map_add ..).symm
-  smul t a e := C.smul t a fun a z => (congrArg (f a) (e a z)).trans (map_smul ..)
-  comp ι u := C.comp ι u
-  quot ι u o := C.quot (θ := f.forget.comp _) ι u o
-
 variable (x p h) in
 def within (I : V.Sub) : Sieve x p h V where
   has {P} ψ := P.Regular x (x.above p) ∧ ∀ a ∈ x.above h, ∀ z, ψ a z ∈ I a

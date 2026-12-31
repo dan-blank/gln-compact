@@ -95,9 +95,6 @@ theorem Complex.integerComplement.mem_iff {x : ℂ} : x ∈ Complex.integerCompl
 protected theorem InvImage.trans.{u_1, u_2} {α : Sort u_1} {β : Sort u_2} (r : β → β → Prop) (f : α → β) [IsTrans β r] : IsTrans α (InvImage r f) := by
   apply _root_.InvImage.isTrans <;> assumption
 
-theorem IsDedekindDomainDvr.isIntegrallyClosed.{u_1} (A : Type u_1) [CommRing A] [IsDomain A] [h : IsDedekindDomainDvr A] : IsIntegrallyClosed A := by
-  intros; infer_instance
-
 theorem IsEquivalent.summable_iff.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f g : ι → E} (h : Asymptotics.IsEquivalent Filter.cofinite f g) : Summable f ↔ Summable g := by
   apply _root_.Asymptotics.IsEquivalent.summable_iff <;> assumption
 
@@ -138,9 +135,6 @@ theorem ProfiniteGrp.topologicalGroup.{u} (self : ProfiniteGrp.{u}) : IsTopologi
   intros; infer_instance
 
 protected theorem TopologicalSpace.IsCompletelyMetrizableSpace.MetrizableSpace.{u_1} {X : Type u_1} [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] : TopologicalSpace.MetrizableSpace X := by
-  intros; infer_instance
-
-protected theorem TopologicalSpace.IsCompletelyPseudoMetrizableSpace.PseudoMetrizableSpace.{u_1} {X : Type u_1} [TopologicalSpace X] [TopologicalSpace.IsCompletelyPseudoMetrizableSpace X] : TopologicalSpace.PseudoMetrizableSpace X := by
   intros; infer_instance
 
 theorem Transitive.comap.{u_1, u_2} {α : Type u_1} {β : Type u_2} {r : β → β → Prop} [IsTrans β r] (f : α → β) : IsTrans α (Function.onFun r f) := by

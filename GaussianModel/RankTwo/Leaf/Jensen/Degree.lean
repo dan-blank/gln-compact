@@ -69,9 +69,6 @@ theorem comp (e : α' → α) : V.Degree H n fun i => W (e i) := ⟨fun _ _ => h
 theorem mono (l : n ≤ n') : V.Degree H n' W :=
   ⟨h.regular, fun e _ _ t p => have ⟨A, M, c, p, f, r, m, _, a⟩ := h.approx e t p; ⟨A, M, c, p, f, r, m, by linarith, a⟩⟩
 
-theorem nonneg : 0 ≤ n := le_of_forall_pos_le_add fun _ p =>
-  have ⟨_, _, _, p, f, _, _, l, _⟩ := h.approx Empty.elim (V.tame_gauss 0 0) p; (mul_nonneg p (H.nonneg f)).trans l
-
 theorem congr' (e : ∀ i j, ∀ᶠ z in generic, W i z - W j z = W' i z - W' j z) : V.Degree H n W' :=
   of_near (fun i j => (h.regular i j).congr (e i j)) fun _ _ f _ t η p =>
     ⟨_, (h.comp f).mono (by linarith), fun i j => t.generic ((e (f i) (f j)).mono fun z e => by simp [e, p.le])⟩

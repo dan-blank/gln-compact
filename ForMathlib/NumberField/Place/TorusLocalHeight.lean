@@ -1,4 +1,6 @@
-import ForMathlib.NumberField.Place.LocalError
+import ForMathlib.Elimination.Arithmetic.Height
+import ForMathlib.NumberField.Approximation.Strong
+import ForMathlib.Compatibility02.LemmasPart03
 import ForMathlib.Compatibility02.LemmasPart03
 later_mathlib
 

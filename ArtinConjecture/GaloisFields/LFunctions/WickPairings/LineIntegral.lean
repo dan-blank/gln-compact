@@ -11,7 +11,6 @@ def IsContinuousBounded {X : Type} [TopologicalSpace X] (f : X → ℂ) : Prop :
 section cb
 variable {X : Type} [TopologicalSpace X] {f g : X → ℂ}
 
-lemma IsContinuousBounded.const (z : ℂ) : IsContinuousBounded fun _ : X => z := ⟨continuous_const, ‖z‖, fun _ => le_rfl⟩
 lemma IsContinuousBounded.add (hf : IsContinuousBounded f) (hg : IsContinuousBounded g) : IsContinuousBounded fun x => f x + g x := by
   obtain ⟨c1, b, hb⟩ := hf; obtain ⟨c2, b', hb'⟩ := hg
   exact ⟨c1.add c2, b + b', fun x => (norm_add_le _ _).trans (add_le_add (hb x) (hb' x))⟩

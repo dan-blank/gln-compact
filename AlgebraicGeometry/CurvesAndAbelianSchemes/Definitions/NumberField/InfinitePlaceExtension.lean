@@ -4,33 +4,6 @@ section
 
 noncomputable section
 
-namespace NumberField.ComplexEmbedding
-
-variable {K : Type*} {L : Type*} [Field K] [Field L] [Algebra K L]
-  (f : K →+* ℂ) (g : L →+* ℂ)
-
-abbrev IsExtension := g.comp (algebraMap K L) = f
-
-variable {f g} in
-theorem IsExtension.ne {r : L →+* ℂ} (hg : IsExtension f g) (hr : ¬IsExtension f r) :
-    g ≠ r := by
-  simp_all only [← hg, RingHom.ext_iff, RingHom.coe_comp, Function.comp_apply, not_forall,
-    ne_eq]
-  let ⟨x, hx⟩ := hr
-  exact ⟨algebraMap K L x, by aesop⟩
-
-abbrev IsMixedExtension :=
-  IsExtension f g ∧ ComplexEmbedding.IsReal f ∧ ¬ComplexEmbedding.IsReal g
-
-namespace IsMixedExtension
-
-theorem isReal (h : IsMixedExtension f g) :
-    ComplexEmbedding.IsReal f := h.2.1
-
-end IsMixedExtension
-
-end NumberField.ComplexEmbedding
-
 namespace NumberField.InfinitePlace
 
 open NumberField.ComplexEmbedding
@@ -53,9 +26,6 @@ theorem mk_embedding : mk (w.1.embedding.comp (algebraMap K L)) = v := by
 variable (L)
 
 variable (v : InfinitePlace K) (w : v.Extension L)
-
-class IsLift where
-  isExtension' : IsExtension v.embedding w.1.embedding
 
 end Extension
 

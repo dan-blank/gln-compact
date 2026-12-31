@@ -12,23 +12,6 @@ section
 variable {G B S : Type} [AddCommGroup G] [Module ℝ G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {r : ℕ}
   {𝔸 : Axes 𝒜 r} {R : Type} [Ring R] [BigLength R] {ξ : ℝ → Form 𝒜} {γ : G} (X : 𝔸.Mod R) {N : Narrow 𝒜 𝔸.h}
 
-theorem Narrow.IsThick.sheaf {C : Type*} [Category C] [Abelian C] [SemiLength C] {M : GrMod 𝒜 C} (k : N.IsThick M) (A : Ample 𝔸) {U : C ⥤ ModuleCat.{0} R}
-    [U.Additive] [PreservesFiniteLimits U] [PreservesFiniteColimits U] (hU : ∀ X, elen (U.obj X) = .ofReal (len X)) (i : X.obj ≅ (𝔸.of R).obj (M.map U))
-    (good : ∀ g ∈ A.nef, 𝔸.Good (M.map U) g) : N.IsThickComplex X := N.of_small A fun g m _ j => (k g).mono fun t k p => by
-  replace m := add_mem m (A.nef.smul_mem p.1.le A.mem)
-  generalize g + t • 𝔸.h = a at *
-  refine sub_eq_zero.2 ((N.injectiveAt_iff ..).1 fun ε p => ?_).symm
-  filter_upwards [k.1 ε p, self_mem_nhdsWithin] with δ k d s n
-  rw [len_coh, cohomologyLength_congr₂ i, cohomologyLength_of_good₂ (good a m)]
-  split_ifs with e
-  · have q {V W : C} (f : V ⟶ W) : erank (U.map f) = .ofReal (rank f) :=
-      (objectLength_congr ((ModuleCat.imageIsoRange _).symm ≪≫ PreservesImage.iso U f)).trans (hU _)
-    rw [e, rank_model i (good a m) (good _ (add_mem m (A.nef.smul_mem (le_of_lt d) A.mem))),
-      erank_act (HomologicalComplex.singleObjHomologySelfIso (.up ℤ) 0 (M.map U)), GrMod.map_act, q, hU, ENNReal.toReal_ofReal (len_nonneg _),
-      ENNReal.toReal_ofReal (rank_nonneg _)]
-    exact k s n
-  · exact add_nonneg (rank_nonneg _) p.le
-
 theorem norm_cone_mul (y : Form 𝒜) {a b} (e : a + y.g = b) : ‖cone (mul a b y.x X)‖ = ‖(tw a).obj (res y X)‖ :=
   (exists_support _).choose_spec.2.unique <| (hasSum_tw (res y X) a).congr_fun fun j => sum_congr rfl fun n _ => by
     have i : X.obj ≅ (𝔸.Q R).obj ((𝔸.cech R).obj X.obj.cx) := X.obj.complexIso ≪≫ asIso ((𝔸.Q R).map ((𝔸.toCech R).app _))

@@ -1,5 +1,7 @@
 import PadicHodgeTheory.PeriodRings.SenTheorem
-import PadicHodgeTheory.PeriodRings.GaussNormRamification
+import PadicHodgeTheory.PeriodRings.Transcendence
+import PadicHodgeTheory.PeriodRings.TiltValuation
+import PadicHodgeTheory.PeriodRings.WittVectorGaussValuation
 
 open WittVector
 noncomputable section

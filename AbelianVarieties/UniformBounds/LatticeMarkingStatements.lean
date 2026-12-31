@@ -52,11 +52,6 @@ def LatticeIsogenyBound : Prop := Two fun {_ ι κ} _ _ _ _ _ L L' => ∀ R X χ
 def DiscriminantBound₃ : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (R X : ℕ) (Q : Matrix ι ι ℝ) (O : Subring (Matrix ι ι ℤ)),
   Big R → card ι ≤ R → Q.PosDef → Adj Q O.toAddSubgroup → Small X (O : Set (Matrix ι ι ℤ)) → Order (pw 2 R X) O
 def EndomorphismOrderBound : Prop := One fun {_ ι} _ _ _ L => ∀ R X χ Δ, Big R → card ι ≤ R → Pol χ L → Full L Δ X → Ord L Δ (pw 16 R X)
-def SmallSubspaceCount : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (R X : ℕ), Big R → card ι ≤ R →
-  {O : Subring (Matrix ι ι ℤ) | Small X (O : Set (Matrix ι ι ℤ)) ∧ Sat O.toAddSubgroup}.encard ≤ pw 1 R X ∧
-    {x : LieSubalgebra ℚ (Matrix ι ι ℚ) × Matrix ι ι ℤ | Datum X x}.encard ≤ pw 1 R X
-def PeriodBasisChange₂ : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] g Λ (P : Matrix (Fin g) ι ℂ) j j₁ (γ : GL ι ℤ), IsBasis Λ P j →
-  zc ℝ γ.1 * j₁ = j * zc ℝ γ.1 → IsBasis Λ (P * zc ℂ γ.1) j₁
 def NumericalBounds₂ : Prop := (∀ a b c R X Y, Big R → a < c → b < c → X ≤ pw b R Y → pw a R X ≤ pw c R Y) ∧
   (∀ a R X, Big R → X ≤ pw a R X ∧ pw a (SiegelEffective.E 1 R) X = pw (a + 1) R X ∧
     ∀ n ≤ R, 4 ^ (n * n) * X ≤ pw 1 R X ∧ X ^ n ≤ pw 1 R X ∧ (SiegelEffective.E 1 R * X * (SiegelEffective.E 1 R * X)) ^ 2 ≤ pw 2 R X) ∧

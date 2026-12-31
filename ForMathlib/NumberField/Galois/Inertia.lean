@@ -1,6 +1,11 @@
 import ForMathlib.Compatibility02.Zeta
 import ForMathlib.NumberField.Discriminant.Different
-import ForMathlib.Valuation.Inertia.Field
+import ForMathlib.Derivation.Unramified
+import ForMathlib.LinearAlgebra.BaseChange.Basic
+import ForMathlib.CommutativeAlgebra.Etale.Coordinates
+import ForMathlib.PowerSeries.Adic
+import ForMathlib.Valuation.Discrete.Order
+import ForMathlib.CommutativeAlgebra.IntegralExtension.Basic
 later_mathlib
 
 open Module Function IsDedekindDomain NumberField

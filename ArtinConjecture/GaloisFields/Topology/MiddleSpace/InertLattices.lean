@@ -27,26 +27,8 @@ variable {X : CMConjugation K}
 
 abbrev O (q : Inert X) : ValuationSubring K := (q.v.valuation K).valuationSubring
 
-def IsLat (q : Inert X) {m : ℕ} (L : Submodule (O q) (Fin m → K)) : Prop :=
-  L.FG ∧ Submodule.span K (L : Set (Fin m → K)) = ⊤
-
 def dual (q : Inert X) (a : K) {m : ℕ} (L : Submodule (O q) (Fin m → K)) : Set (Fin m → K) :=
   {x | ∀ y ∈ L, h X a x y ∈ O q}
-
-def IsVertex (q : Inert X) (a : K) {m : ℕ} (L : Submodule (O q) (Fin m → K)) (i : ℕ) : Prop :=
-  IsLat q L ∧ i < 2 ∧ dual q a L = (q.ϖ ^ i)⁻¹ • (L : Set (Fin m → K))
-
-structure ColouredLatticeVertex (q : Inert X) (a : K) (m : ℕ) where
-  L : Submodule (O q) (Fin m → K)
-  col : ℕ
-  isV : IsVertex q a L col
-
-structure Edge (q : Inert X) (a : K) (m : ℕ) where
-  v₀ : ColouredLatticeVertex q a m
-  v₁ : ColouredLatticeVertex q a m
-  c₀ : v₀.col = 0
-  c₁ : v₁.col = 1
-  le : v₁.L ≤ v₀.L
 
 def act (q : Inert X) {m : ℕ} (γ : Matrix (Fin m) (Fin m) K) (L : Submodule (O q) (Fin m → K)) :
     Submodule (O q) (Fin m → K) :=

@@ -467,15 +467,3 @@ theorem uniformizerNormProd_holds : ProductWeights := fun _ p _ M _ s D θ Y k e
 end DeRhamReciprocity.N.InducedRepProperties
 end
 end
-section
-
-namespace DeRhamReciprocity.N.InducedRepProperties
-
-example : SymPowerRepExists := symPowerRepExists_holds
-example : SymPowerRepWeights := symPowerRepWeights_holds
-example : TwP := twist_potCrystalline_holds
-example : ProductWeights := uniformizerNormProd_holds
-
-end DeRhamReciprocity.N.InducedRepProperties
-
-end

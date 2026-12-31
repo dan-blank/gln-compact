@@ -1,6 +1,8 @@
 import GaussianModel.FiniteCovers.Converse.Boxes.RandomMarkings
 import GaussianModel.FiniteCovers.Converse.Boxes.LeadingBits
-import GaussianModel.FiniteCovers.Converse.DigitRamps.Defs
+import GaussianModel.FiniteCovers.Converse.DigitRamps.RealDigits
+import GaussianModel.FiniteCovers.Converse.DigitRamps.Staircase
+import GaussianModel.FiniteCovers.Converse.DigitRamps.BlindTranslationInvariance
 
 noncomputable section
 namespace FiniteCoverTheory.Converse.Boxes

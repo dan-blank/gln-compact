@@ -16,10 +16,6 @@ def slide (p : ℕ) : Ser (Ser F) →ₒ Ser (Ser (Ser F)) := (dilate ((1 + C.sc
 theorem radius_unit (hp : p ≠ 0) : 1 + C.scalar (t F) * t _ ^ p ≠ 0 ∧ ord (1 + C.scalar (t F) * t _ ^ p) = 0 := one_add_of_ord (by simp; omega)
 theorem ord_radius (hp : p ≠ 0) : ord (t _ ^ q * (1 + C.scalar (t F) * t _ ^ p)) = q := by simp [radius_unit hp]
 
-theorem scales_radius (hp : p ≠ 0) (hq : q ≠ 0) : Scales (radius (F := F) p q) q := by
-  have o := ord_radius (F := F) (q := q) hp
-  simpa [radius, o] using (scales_subst (lt_of_lt_of_eq (by omega) o.symm)).comp (scales_map C)
-
 instance : Adic (radius (F := F) p q) := by unfold radius; infer_instance
 instance {N : Null F} : Weak (radius p q) N.ser.ser N.ser := by unfold radius; infer_instance
 instance {N : Null F} : Weak (slide p) N.ser.ser.ser N.ser.ser := by unfold slide; infer_instance
@@ -28,25 +24,11 @@ instance {N : Null F} : Weak (slide p) N.ser.ser.ser N.ser.ser := by unfold slid
 @[simp] theorem radius_t (hp : p ≠ 0) (hq : q ≠ 0) : (radius p q).scalar (t F) = t _ ^ q * (1 + C.scalar (t F) * t _ ^ p) := by
   rw [radius, comp_scalar_apply, map_t, subst_t (by rw [ord_radius hp]; omega)]
 
-theorem exists_radius (h : 0 ≤ a) (l : a < b) : ∃ p q : ℕ, p ≠ 0 ∧ q ≠ 0 ∧ a < p / q ∧ p / q < b := by
-  obtain ⟨r, x, y⟩ := exists_rat_btwn l
-  have : 0 < r.num := Rat.num_pos.2 (mod_cast h.trans_lt x)
-  obtain ⟨p, e⟩ := Int.eq_ofNat_of_zero_le this.le
-  rw [Rat.cast_def, e] at x y
-  exact ⟨p, r.den, by omega, r.den_nz, x, y⟩
-
 theorem zoom_mem_iff (hq : q ≠ 0) : zoom p q X ∈ Val₂ (q * a) 0 ↔ X ∈ ValAt (p / q) a := by
   simp [← valAt_zero, zoom, rotate_mem_valAt_iff, (scales_expand hq).mem_valAt_iff, hq, -map_pow]
 
 protected theorem ValAt.zoom (h : X ∈ ValAt r a) (hq : q ≠ 0) (l : r ≤ p / q) : zoom p q X ∈ Val₂ (q * a) 0 := (zoom_mem_iff hq).2 (ValAt.mono_radius h l)
 protected theorem ValAt.atRadius (h : X ∈ ValAt r a) (hq : q ≠ 0) (l : r ≤ p / q) : atRadius p q X ∈ Val₂ 0 (q * a) := Val₂.swap (ValAt.zoom h hq l)
-
-theorem valAt_le_dom (hq : q ≠ 0) (l : r ≤ p / q) (a) : ValAt (F := F) r a ≤ (atRadius p q).dom ⌈-(q * a)⌉₊ := fun _ h =>
-  Val₂.mono (ValAt.zoom h hq l) (neg_le.1 (Nat.le_ceil _)) (by simp)
-
-theorem ValAt.atRadius_mem_iff (h : X ∈ ValAt r b) (hq : q ≠ 0) (l : r ≤ p / q) : atRadius p q X ∈ Val (q * a) ↔ X ∈ ValAt (p / q) a := by
-  have v := ValAt.zoom h hq l
-  rw [← zoom_mem_iff hq, mem_val₂_iff_swap (Val₂.plane v), and_iff_left v.1]; rfl
 
 @[simp] theorem atRadius_C (h : x ∈ series F) : atRadius p q (C x) = expand q (map C x) := by simp [atRadius, zoom, h]
 

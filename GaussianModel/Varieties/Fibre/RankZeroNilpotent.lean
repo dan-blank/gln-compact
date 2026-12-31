@@ -60,6 +60,4 @@ theorem RankZero.isNilpotent (h : RankZero x) (p : X.PureDim d) : IsNilpotent x 
     refine ⟨(n + 1) * 3, (pow_mul ..).trans <| RankZero.cube (fun v => by simp [h v]) p v.polarises.ample ?_⟩
     exact ((Weil.hyperplane_even p v.embeds tr _).out 1 2).2 (by simp [pow_succ, z])
 
-theorem RankZero.isUnit (h : RankZero (x - 1)) (p : X.PureDim d) : IsUnit x := by simpa using (h.isNilpotent p).isUnit_add_one
-
 end GaussianVarieties.Fibre

@@ -57,8 +57,6 @@ theorem _root_.QuaternionForms.Valued.Measure.summable_int [CompleteSpace (𝒪 
 @[fun_prop] theorem continuous_lenTo (s : ℝ) : Continuous fun a : 𝒪 E => lenTo s (a : E) :=
   continuous_iff_continuousAt.2 fun a => (tendstoM_coe a).lenTo s
 
-theorem lowerSemicontinuous_len : LowerSemicontinuous fun a : 𝒪 E => len (a : E) := lowerSemicontinuous_iff_le_liminf.2 fun a => (tendstoM_coe a).len_le
-
 theorem tendsto_zero_iff_lenTo {f : α → 𝒪 E} : Tendsto f l (𝓝 0) ↔ ∀ s, 0 < s → Tendsto (fun i => lenTo s (f i : E)) l (𝓝 s) := by
   refine tendsto_iff.trans ⟨fun h s p => by simpa [p.le] using h.lenTo s, fun h s => ?_⟩
   obtain ⟨r, p, q⟩ := ((eventually_gt_atTop 0).and (eventually_ge_atTop s)).exists

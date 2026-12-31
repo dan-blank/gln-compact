@@ -4,7 +4,7 @@ import AnabelianGeometry.Foundations.Curves.Curves.WeilPairingPerfect.Main
 import AnabelianGeometry.Foundations.CurvesGoodReduction.TateModule.EndomorphismMatrices
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.TorsionStructure
 import AnabelianGeometry.Foundations.Curves.Curves.TorsionClasses.PicardTorsion
-import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.PicardMaps
+import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.PlaceSeparation
 import AnabelianGeometry.Foundations.Ordinarity.NonHyperelliptic.Uniformizer
 import AnabelianGeometry.Foundations.Ordinarity.Divisors.ZeroDivisorConstant
 import AnabelianGeometry.Foundations.OrdinaryCovers.CartierOperator.Main

@@ -1,4 +1,4 @@
-import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.LawsAtPrimes.LimitLaws
+import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.LawsAtPrimes.TightnessAndFlats
 
 open Filter Topology Matrix Fintype NumberField
 open scoped NNReal Kronecker

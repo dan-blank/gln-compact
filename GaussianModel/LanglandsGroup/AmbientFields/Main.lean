@@ -1,9 +1,11 @@
 import GaussianModel.LanglandsGroup.IntermediateStatements
 import GaussianModel.LanglandsGroup.AmbientFields.ImagesOfPrimes
 import GaussianModel.LanglandsGroup.AmbientFields.RationalPoint
-import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Covers
+import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Covers.GroupSurjective
+import GaussianModel.SteinbergRankThree.ConstantExtension.Covers.GroupSurjective
 import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Curve
-import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.PrimeImages
+import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Divisors
+import GaussianModel.SteinbergRankThree.ConstantExtension.Twists.Main
 
 namespace LanglandsGroupTheory
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers Maass Filter SteinbergRankThree.Constants SteinbergRankThree.Constants.Small

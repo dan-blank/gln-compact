@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.RestrictedRamification.TransferStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.RestrictedRamification.Defs
 import ForMathlib.Compatibility.MemLp
 
 noncomputable section

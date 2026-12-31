@@ -1,6 +1,6 @@
 import GaussianModel.Foundations.SlidingFunctions.Consequences.FieldOfMotives
 import GaussianModel.Foundations.SlidingFunctions.Consequences.Conductor
-import GaussianModel.Foundations.SlidingFunctions.Consequences.ZetaExample
+import GaussianModel.Foundations.SlidingFunctions.Systems.Calculus
 
 namespace GaussianFoundations.SlidingFunctions.Consequences
 variable [Weights] {L : Lin} [World L] [Sheaves L] [Places L] {Θ : GaussianFoundations.Integers.Theta L} {F : Motives.Frobenii Θ.primes} {Z : Flow}

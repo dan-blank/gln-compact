@@ -1,4 +1,4 @@
-import GaussianModel.QuaternionForms.GlobalCurve.Cover.DensityOfPlaces
+import GaussianModel.QuaternionForms.GlobalCurve.Cover.HiddenLength.Main
 import GaussianModel.QuaternionForms.GlobalCurve.Cover.Triangle.TriangleRule
 
 noncomputable section

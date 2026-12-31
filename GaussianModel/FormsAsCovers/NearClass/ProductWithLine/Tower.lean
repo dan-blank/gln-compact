@@ -268,23 +268,4 @@ theorem closed (u) : ∀ w ∈ (tower S big).space.Div, (∀ ε > 0, ∃ v ∈ (
   obtain ⟨v, ⟨Q, k⟩, e⟩ := h δ q
   exact ⟨v, Q, k, fun x => by have := weight_pos x; grw [e, le_abs_self (w x), l, ← s]; linarith⟩
 
-omit [Algebra ℚ K] in
-theorem exists_near {u : P × ℝ → ℝ} (h : IsConvex u) : ∃ s ⊆ (units P : Set (P → ℝ)), s.Countable ∧
-    ∀ S : ℕ → Stage K P, (∀ v ∈ s, ∀ᶠ n in late, (S n).Has v) → ∃ Q, Tends S u Q := by
-  replace h : Gen u := h
-  induction h with
-  | old h => exact (Stage.exists_near (K := K) h).imp fun _ h => ⟨h.1, h.2.1, fun S m => (h.2.2 S m).elim fun _ h => ⟨_, .old h⟩⟩
-  | unit c => exact let ⟨_, _, _, t⟩ := c.exists_seq_rat_strictAnti_tendsto; ⟨∅, by simp, by simp, fun _ _ => ⟨_, .unit (t.mono_left Nat.hyperfilter_le_atTop)⟩⟩
-  | smul p _ h => exact let ⟨_, z, t⟩ := exists_nonneg_rat_seq_tendsto p; h.imp fun _ h => ⟨h.1, h.2.1, fun S m => (h.2.2 S m).elim fun _ h => ⟨_, h.smul z t⟩⟩
-  | add _ _ a b | sup _ _ a b =>
-    obtain ⟨⟨s, l, c, a⟩, t, k, e, b⟩ := And.intro a b
-    refine ⟨s ∪ t, Set.union_subset l k, c.union e, fun S m => ?_⟩
-    obtain ⟨⟨_, a⟩, _, b⟩ := And.intro (a S fun v i => m v (.inl i)) (b S fun v i => m v (.inr i))
-    first | exact ⟨_, a.add b⟩ | exact ⟨_, a.sup b⟩
-  | limit v _ l h =>
-    choose s m c h using fun j : ℕ => h (1 / (j + 1)) (by positivity)
-    refine ⟨⋃ j, s j, Set.iUnion_subset m, Set.countable_iUnion c, fun S a => Tends.limit fun ε p => ?_⟩
-    obtain ⟨j, k⟩ := exists_nat_one_div_lt p
-    exact ⟨_, (h j S fun v m => a v (Set.mem_iUnion.2 ⟨j, m⟩)).imp fun _ h => ⟨h, fun x => by have := majorant_pos x.1; grw [l _ (by positivity), k, le_weak]⟩⟩
-
 end FormsAsCovers.Near.Line

@@ -127,10 +127,6 @@ theorem norm_pos_sub_le : ‖F.pos a - F.pos b‖ ≤ (ℓ : ℝ) ^ r ↔ a - b 
 theorem le_norm_pos : (ℓ : ℝ) ^ (r + 1) ≤ ‖F.pos a‖ ↔ a ∉ disc ℓ r := by
   rw [← not_lt, not_iff_not]; simp [norm_pos, mem_disc, Padic.norm_le_pow_iff_norm_lt_pow_add_one]
 
-theorem exists_norm_pos (h : a ≠ 0) : ∃ r : ℤ, ‖F.pos a‖ = (ℓ : ℝ) ^ r := by
-  obtain ⟨r, l, u⟩ := exists_mem_Ioc_zpow (norm_pos_iff.2 (F.pos_eq_zero.not.2 h)) (one_lt_prime (ℓ := ℓ))
-  exact ⟨_, u.antisymm (F.le_norm_pos.2 (F.norm_pos_le.not.1 l.not_ge))⟩
-
 theorem pos_smul (q : ℚ) (a) : F.pos (q • a) = q * F.pos a := by simp [pos_apply]; ring
 
 end Quadratic

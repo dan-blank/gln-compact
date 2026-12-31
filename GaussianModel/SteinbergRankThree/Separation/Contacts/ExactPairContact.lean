@@ -42,24 +42,6 @@ end Touches
 variable (m : T ∈ v.frames) (f : R.Fits T ψ)
 include m f
 
-theorem not_red_le (p : v.Pair) (a : tsupport (ψ.about u) ⊆ R.V) (b : (tsupport (ψ.about u))⁻¹ * tsupport ψ ⊆ R.V)
-    (h : ¬tsupport (ψ.about u) ⊆ tsupport ψ) : ¬red (p.x (T.K v.pt ψ)) ≤ red (p.x (T.K (u • v.pt) ψ)) := fun k => by
-  obtain ⟨w, pos, out⟩ := Set.not_subset.1 fun l => h (closure_minimal l (isClosed_tsupport ψ))
-  obtain ⟨κ, s, one⟩ := exists_bump isCompact_singleton (isClosed_tsupport ψ).isOpen_compl (Set.singleton_subset_iff.2 out) 0
-  obtain ⟨B, l, d, n⟩ : ∃ B ≤ ψ.about u, tsupport B ⊆ (tsupport ψ)ᶜ ∧ B ≠ 0 :=
-    ⟨_, inf_le_left, (tsupport_subset inf_le_right).trans s, DFunLike.ne_iff.2 ⟨w, (lt_min (apply_pos.2 pos) (one w rfl)).ne'⟩⟩
-  have fu := f.of_peak a (by simp)
-  rw [T.K_smul] at k
-  have := tendsto_excMod_zero (p.x (T.K v.pt ψ)) (p.x (T.K v.pt B))
-  rw [excess_eq_zero₂.2 (k.trans (p.reduced.mono (regular_K m (fu.fits m)) (regular_K m ((fu.mono l).fits m)) (T.K_anti _ l)))] at this
-  obtain ⟨θ, e, t : 0 < θ⟩ := ((this.eventually_le_const (half_pos (mul_pos T.unit_pos (area_pos.2 n)))).and self_mem_nhdsWithin).exists
-  obtain ⟨χ, s, big⟩ := exists_bump (B.hasCompactSupport.isCompact.inv.mul ψ.hasCompactSupport) (R.isOpen.inter (isOpen_ne (x := 1)))
-    (fun g ⟨x, i, y, j, e⟩ => ⟨b ⟨x, tsupport_subset l i, y, j, e⟩, fun z => d i (inv_eq_of_mul_eq_one_right (e.trans z) ▸ j)⟩) (4 * ψ.peak)
-  obtain ⟨ε, r, one⟩ := exists_bump isCompact_singleton (R.isOpen.sdiff (isClosed_tsupport χ)) (Set.singleton_subset_iff.2 ⟨R.one_mem, fun z => (s z).2 rfl⟩) 0
-  exact (p.diag.vanishes_of_share m f.wide f.small (fu.mono l).small (fun _ z => (s z).1) le_rfl (by simpa using peak_mono l) n big t e).not_disjoint
-    (p.vanishes_diag (one 1 rfl) fun _ z => R.subset (r z).1) (fun _ z => (s z).1) (fun _ z => (r z).1) (by positivity) one_pos
-    (Set.disjoint_right.2 fun _ z => (r z).2)
-
 variable (n : ψ ≠ 0)
 include n
 
@@ -108,28 +90,5 @@ theorem exists_touches (h : p.Shares T ψ) : ∃ u ∈ (tsupport ψ)⁻¹ * tsup
   replace s := (tsupport_smul_subset c χ).trans s
   exact ⟨c • χ, fun _ z => (s z).1, by simp [pos, one], fun θ t => .of_forall fun _ q z e =>
     k _ (fun _ z => interior_subset (s z).2) (by simpa [pos.le, mul_comm] using l.le) θ t (e ▸ z)⟩
-
-theorem exists_double [IsRich Ω] {W : Set G} (w : W ∈ 𝓝 1) : ∀ᶠ M in atTop, ∀ p : v.Pair, p.Shares T ψ → ∀ u ∈ R.V, p.Touches u →
-    ∃ χ : Profile G, tsupport χ ⊆ W ∧ χ.peak ≤ M ∧ (p.translate u 1).Vanishes χ 2 := by
-  refine eventually_of_shares m f n fun g a => ?_
-  obtain ⟨U, w, split⟩ := exists_nhds_split_inv (inter_mem w S.nhd_mem)
-  obtain ⟨O, l, o, mem⟩ := mem_nhds_iff.1 (inter_mem (R.isOpen.mem_nhds (small a)) (ContinuousAt.preimage_mem_nhds (f := (· / g)) (t := U) (by fun_prop) (by simpa)))
-  obtain ⟨F, s, one⟩ := exists_bump isCompact_singleton o (Set.singleton_subset_iff.2 mem) 0
-  rw [Set.subset_inter_iff] at l
-  have power (N : ℕ) : ∃ χ : Profile G, tsupport χ ⊆ O ∧ ∀ (p : v.Pair) (θ), p.Vanishes F θ → p.Vanishes χ (2 ^ N * θ) := by
-    induction N with
-    | zero => exact ⟨F, s, by simp⟩
-    | succ N h =>
-      obtain ⟨χ, s, h⟩ := h
-      exact (exists_square v o s l.1).imp fun _ k => ⟨k.1, fun p θ z => (k.2 p _ (h p θ z)).anti (le_of_eq (by ring))⟩
-  refine ⟨F, s.trans l.1, one g rfl, fun θ t => ?_⟩
-  obtain ⟨N, big⟩ := pow_unbounded_of_one_lt (2 / θ) one_lt_two
-  obtain ⟨χ, s, h⟩ := power N
-  filter_upwards [eventually_ge_atTop χ.peak] with M b p z u i touch
-  replace z := (h p θ z).anti ((div_lt_iff₀ t).1 big).le
-  have : tsupport (((1 : G) • χ).about u⁻¹) ⊆ W ∩ S.nhd := fun x k => by
-    rw [one_smul, tsupport_about_eq] at k
-    simpa using split _ (l.2 (s k)) _ (l.2 (s (touch.mem i z two_pos (s.trans l.1))))
-  exact ⟨_, fun _ k => (this k).1, by simpa, z.translate u 1 fun _ k => (this k).2⟩
 
 end SteinbergRankThree.Surface.Var.Pair

@@ -86,13 +86,6 @@ def rels (N : SubquotientModule₂ ℚ R Λ) (π : ℚ → ℚ → R → consts 
 
 variable {P}
 
-theorem coeff_mem (sub : P.coeffs ⊆ 𝓡.all) (r i) : P.coeff r i ∈ 𝓡.sec (T - (T - P.deg' r)) := Graded.mem_sub (sub ⟨(r, i), rfl⟩) T
-
-theorem row_mem (const : 𝓡.HasConsts) (sub : P.coeffs ⊆ 𝓡.all) (t r) : P.row π t r ∈ 𝓡.sec (T - (T - P.deg' r)) :=
-  sum_mem fun i _ => Graded.mul_mem' (const.mem (π ..).2 T) (coeff_mem T sub r i)
-
-theorem lies_coeff (r i) : Lies (even '' (odd '' .range even)) (P.coeff r i) := lies_move _ (lies_move _ (lies_ev _))
-
 namespace Fits
 variable (f : P.Fits π 𝓡₀ 𝓡')
 include f
@@ -108,17 +101,6 @@ theorem free : (N.pull (fun _ => T) fun a b s => (π a b (ev s)).1).Over 𝓡₀
   h.pull ⟨(f.rep.comp (Graded.maps_hom (p := id) ev f.mem_ev)).map (consts R).subtype, fun _ => const.mem (π ..).2 T⟩
 
 include sub
-
-theorem stable : (N.pull (fun _ => T) fun a b s => (π a b (ev s)).1).Stable 𝓡₀ (P.rels N π T) := fun a b s m => by
-  change P.rels N π T a ≤ (P.rels N π T b).comap _
-  refine iSup_le fun r => map_le_iff_le_comap.2 fun ξ x => mem_iSup_of_mem r ⟨_, h.top (const.mem (π (a - P.deg r) (b - P.deg r) (ev s)).2 _) ξ x, ?_⟩
-  have m' : ev s ∈ 𝓡'.sec (b - P.deg r - (a - P.deg r)) := by simpa using f.mem_ev m
-  refine (h.act_act (row_mem T const sub b r) (const.mem (π ..).2 _) ξ).trans (.trans ?_ (h.act_act (const.mem (π ..).2 _) (row_mem T const sub a r) ξ).symm)
-  simp only [row, Finset.sum_mul, Finset.mul_sum]; congr 3 with i
-  rw [(Apart.commute ⟨_, lies_coeff r i, f.lies m' ((lies_ev s).mono fun _ m k => disjoint_halves.notMem_of_mem_left m (Set.image_subset_range _ _ k))⟩).right_comm,
-    ← mul_assoc, ← Subring.coe_mul, ← Subring.coe_mul, ← f.rep.mul (f.mem ..) m', ← f.rep.mul (f.mem_ev m) (f.mem ..), (commute_evenEmbedding_oddEmbedding ..).eq]
-
-theorem sheaf : (P.sheaf N π T).Over 𝓡₀ := (f.free T h const).quot (f.stable T h const sub)
 
 end Fits
 

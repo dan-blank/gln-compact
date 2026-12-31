@@ -17,8 +17,6 @@ def finitePlaces : Set L.Place := {v | order matrices.infty v ≤ 0}
 
 abbrev AdditiveSheafSize.finite : AdditiveSheafSize := region finitePlaces 1
 
-abbrev AdditiveSheafSize.infinite : AdditiveSheafSize := region finitePlacesᶜ 0
-
 variable [Plain] {m : Legs τ Qbar}
 
 theorem exists_mor {Z T} (h : m ∈ Legs.sized (matrices.SizeOn Z D) T) : ∃ E : L.Div, (∀ z ∈ Z, E.1 z ≤ D.1 z) ∧ (toMap (admissibleSiteAction.op m)).Mor 0 fun _ => E := by

@@ -25,11 +25,4 @@ def Tot {k : ℕ} (E : IntegerNodeData A k) : ℝ :=
 
 abbrev mvS (A : Arith) (g : GG Name) (T : A.M.Sub Unit) : A.M.Sub Unit := (A.act.hom g).app Unit T
 
-def IsRenamingAwayFrom (I : Finset Name) (g : GG Name) : Prop := ∃ K, Disjoint I K ∧ Renaming g.1 K
-
-structure Slope (A : Arith) (I : Finset Name) (Φ : A.M.F → ℝ) (Rm : ℕ) (a a' μ : ℝ) : Prop where
-  box : ∀ y z, A.Fin' y → A.Fin' z → HarderNarasimhan.IsIntegerLabel y Rm → HarderNarasimhan.IsIntegerLabel z Rm → Φ y + Φ z - μ ≤ Φ (y ⊞₂ z)
-  inv : ∀ g y, IsRenamingAwayFrom I g → A.Fin' y → HarderNarasimhan.IsIntegerLabel y Rm → Φ y - a' * nrm y.ctr ≤ Φ (A.toLeveledPartitionPartyModel.mv g y)
-  le : ∀ y, A.Fin' y → HarderNarasimhan.IsIntegerLabel y Rm → Φ y ≤ a * nrm y.ctr
-
 end AbcNumberFields.E.Exact

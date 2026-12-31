@@ -55,15 +55,6 @@ theorem Lam.spreads_toLam (h : S₀.frames = Lam.frames K) : S₀.full.Spreads C
 
 theorem Lam.isGeneric (h : S₀.frames = Lam.frames K) : Weil.IsGeneric (S₀.full.generic.comap CMPoint.toLam) := (spreads_toLam h).isGeneric
 
-variable (K) in
-theorem Lam.eventually_hasGrids : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ S₀ : Surface K 𝔾 Lam.Point, S₀.frames = Lam.frames K → S₀.nhd = V →
-    S₀.HasGrids CMPoint.toLam := (eventually_grids K).mono fun V h S₀ f e ψ s => by
-  obtain ⟨δ, p, w, h⟩ := h ψ (e ▸ s)
-  refine ⟨δ, p, w, fun t q T m l => ?_⟩
-  have y : CMPoint := Special.point Classical.ofNonempty
-  obtain ⟨n, u, a, b⟩ := h t q _ l y.toLam
-  exact ⟨n, (u · • y), a, by simpa using b T (f ▸ m) le_rfl⟩
-
 namespace Surface.AtGeneric
 variable (X : S₀.AtGeneric)
 

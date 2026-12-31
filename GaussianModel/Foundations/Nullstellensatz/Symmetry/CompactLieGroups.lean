@@ -49,11 +49,6 @@ theorem norm_apply (g) : ‖M g‖ = ‖(1 : M.E)‖ := by simpa using M.norm_mu
 @[simp] theorem norm_sub_inv (g h) : ‖M g⁻¹ - M h⁻¹‖ = ‖M g - M h‖ := by
   rw [← M.norm_sub_left g, ← M.norm_sub_right h, norm_sub_rev]; simp
 
-include M in
-theorem noSmallSubgroups : NoSmallSubgroups G :=
-  letI : NormedAlgebra ℝ M.E := { Algebra.ofModule (R := ℝ) (A := M.E) smul_mul_assoc mul_smul_comm with norm_smul_le := norm_smul_le }
-  noSmallSubgroups_of_injective M.toHom M.continuous M.injective
-
 section
 open scoped Matrix Matrix.Norms.Frobenius
 variable {ι : Type} [Fintype ι] [DecidableEq ι]

@@ -272,43 +272,6 @@ noncomputable section
 namespace TotallyRealModularity.ConstantTraceCosets
 variable {k K : Fld} [NumberField k] [NumberField K]
 
-theorem bc (mf : ModularityTotallyRealSubfields) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) (sm : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (B : EllipticTateModule.T.MinimalModelComparison) (X : EllipticTateModule.T.TateModuleExistence) (T : EllipticTateModule.T.TateModuleGoodReduction) [IsTotallyReal k]
-    [IsTotallyReal K] (h : k ≤ K) (W : WeierstrassCurve k) [W.IsElliptic] (π : Cusp k (Fin 2)) (hW : QuaternionJacquetLanglands.IsWeightTwo π)
-    (hM : ∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v) :
-    ∃ πK : Cusp K (Fin 2), QuaternionJacquetLanglands.IsWeightTwo πK ∧ (∀ w, Good (W.map (incl h)) w → (πK.loc w).Sph ∧ RamanujanSelberg.satR πK w = sE (W.map (incl h)) w) ∧
-      ∀ v w, AutomorphicRepresentationsGL.PlaceLiesOver₆ h v w → AutomorphicRepresentationsGL.Cusp.par (ptV K w) πK =
-        resP (ptV k v) (ptV K w) (mv (ptV k v) (ptV K w)) (AutomorphicRepresentationsGL.Cusp.par (ptV k v) π) := by
-  obtain ⟨πK, hK, hMK⟩ := mf K (W.map (incl h))
-  refine ⟨πK, hK, hMK, ?_⟩
-  let u : UC k := ⟨⟨2, π⟩, two_pos, hW.1⟩
-  let uK : UC K := ⟨⟨2, πK⟩, two_pos, hK.1⟩
-  obtain ⟨S, uS, hR⟩ := C.c6_totallyReal k K h ‹_› u
-  have key := Bx.res_key h u uS hR
-  have e1 : Bx.toI S = {cf πK two_pos} := sm K _ _ (Bx.unitary_toI₂ S)
-    (fun x hx => by rw [Multiset.mem_singleton.1 hx]; exact hK.1) (by
-      filter_upwards [BaseChangeAndInduction.eventually_placeUnder (h := h) (gm k W).2, (gm K (W.map (incl h))).2] with w a b
-      refine (key w (hM _ a).1).2.trans ?_
-      rw [Bx.satI_singleton₂]
-      have c1 : AutomorphicTensorProduct.sat (π.loc (und h w)) = sE W (und h w) := (hM _ a).2
-      have c2 : AutomorphicTensorProduct.sat (πK.loc w) = sE (W.map (incl h)) w := (hMK w b).2
-      rw [c2, frobeniusRoots_map_eq_pow B X T h W w a b]
-      exact congrArg (Multiset.map _) c1)
-  have c1 : Multiset.card S = 1 := by
-    have := congrArg Multiset.card e1
-    simpa [Bx.toI] using this
-  obtain ⟨p, rfl⟩ := Multiset.card_eq_one.1 c1
-  have e2 : TotallyRealFunctoriality.ofUnitaryCusp p.1 = cf πK two_pos := by simpa [Bx.toI] using e1
-  have e3 : p.1 = uK := by
-    have e0 : (TotallyRealFunctoriality.ofUnitaryCusp p.1).1 = (⟨2, πK⟩ : Σ n : ℕ, Cusp K (Fin n)) := congrArg Subtype.val e2
-    exact Subtype.ext e0
-  have e4 : p.2 = 0 := uS p (Multiset.mem_singleton_self _)
-  obtain ⟨p1, p2⟩ := p
-  obtain rfl : p1 = uK := e3
-  obtain rfl : p2 = 0 := e4
-  intro v w o
-  have := hR.1 v w o
-  simpa [TotallyRealAndCMFunctoriality.isobaricLocalParameters, TotallyRealAndCMFunctoriality.cuspidalLocalParameters, SymmetricPowerDeduction.Loc.shift] using this
-
 open WeilDeligneTheory AutomorphicRepresentationsGL.GaloisRepresentationBasics in
 theorem trace_frobenius_pow_of_unramified_restriction (v : Pl k) (h : k ≤ K) (w : Pl K) (hw : (ptV k v).P.under (𝓞 K) = w.asIdeal) (φ : WeilDeligneTheory.Par (ptV k v))
     (hu : SymmetricPowerDeduction.Loc.Unr (resP (ptV k v) (ptV K w) (mv (ptV k v) (ptV K w)) φ)) {g : G} (hg : IsFrob K (ptV k v).P g)
@@ -529,54 +492,6 @@ theorem jIntegralAtPrime_of_jIntegral (W : WeierstrassCurve k) (v : Pl k) (hj : 
   rw [e3]
   exact (O.valuation_le_one_iff _).2 (hO _).1
 
-theorem generalLinearAtP₂ (mf : ModularityTotallyRealSubfields) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) (sm : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (B : EllipticTateModule.T.MinimalModelComparison) (X : EllipticTateModule.T.TateModuleExistence) (T : EllipticTateModule.T.TateModuleGoodReduction) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch)
-    (fa : TotallyRealFieldWithFrobeniusPower) [IsTotallyReal k] (W : WeierstrassCurve k) [W.IsElliptic] (π : Cusp k (Fin 2)) (hW : QuaternionJacquetLanglands.IsWeightTwo π)
-    (hM : ∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v) (v : Pl k) (N : Fld) (fN : FiniteDimensional ℚ N)
-    (gN : GalOver k N) (hN : ∀ K : Fld, k ≤ K → FiniteDimensional ℚ K → Ine (ptV k v).P ⊓ Gal K ≤ Gal N →
-      ∃ a, EllipticTateModule.GoodAt K (W.map (algebraMap k Qb)) (ptV k v).P a) {g : G} {d : ℕ} (hgk : g ∈ Gal k)
-    (hg : ∀ x : Zb, g • x - x ^ (GaloisComparison.qq k (ptV k v).P ^ d) ∈ (ptV k v).P) (d0 : 0 < d) :
-    ∃ K : Fld, k ≤ K ∧ FiniteDimensional ℚ K ∧ (∀ e ∈ AutomorphicRepresentationsGL.Cusp.par (ptV k v) π, e.1.2 = 0) ∧
-      SymmetricPowerDeduction.Loc.parameterDim (AutomorphicRepresentationsGL.Cusp.par (ptV k v) π) = 2 ∧ ∃ (α β : ℂ) (b : ℤ), α * β = 1 ∧
-        α + β = (b : ℂ) / (√((GaloisComparison.qq k (ptV k v).P ^ d : ℕ)) : ℝ) ∧
-        (∀ (t : ℂˣ) (n : ℤ), Z (ptV k v) (AutomorphicRepresentationsGL.Cusp.par (ptV k v) π) t (g ^ n) = α ^ (-n) + β ^ (-n)) ∧
-        ∀ (l : ℕ) [Fact l.Prime] e (ρ : Rep 2 ℤ_[l]), EllipticTateModule.Tate k (W.map (algebraMap k Qb)) e ρ →
-          (l : Zb) ∉ (ptV k v).P → Unram K (ptV k v).P ρ ∧ (ρ g).val.trace = b := by
-  have hP := (ptV k v).max
-  obtain ⟨K, h, fK, tK, fr, qK, hI⟩ := fa k (ptV k v).P g N d hP hgk hg fN gN d0
-  haveI : NumberField K := { to_finiteDimensional := fK }
-  obtain ⟨a₀, ga⟩ := hN K h fK hI
-  obtain ⟨πK, hK, hMK, hb⟩ := bc mf C sm B X T h W π hW hM
-  let w : Pl K := (WeilDeligneTheory.ptP K fK (ptV k v).P hP).v
-  have hw : (ptV k v).P.under (𝓞 K) = w.asIdeal := rfl
-  have hK0 : (W.map (incl h)).Δ ≠ 0 := (W.map (incl h)).isUnit_Δ.ne_zero
-  have BK := goodAt_compare_good B (W.map (incl h)) hK0 hP w hw
-  rw [map_incl] at BK
-  have gd : Good (W.map (incl h)) w := BK.2.2.2 a₀ ga
-  have o : AutomorphicRepresentationsGL.PlaceLiesOver₆ h v w := (AutomorphicRepresentationsGL.CM.over_iff h v w hw).2 (ptV k v).ov
-  have ov := AutomorphicRepresentationsGL.CM.liesOver_point_of_placeLiesOver o
-  have ep := hb v w o
-  let uK : UC K := ⟨⟨2, πK⟩, two_pos, hK.1⟩
-  have pw := pu K uK w
-  have sp : RamanujanSelberg.sph uK w := (hMK w gd).1
-  have hu : SymmetricPowerDeduction.Loc.Unr (resP (ptV k v) (ptV K w) (mv (ptV k v) (ptV K w)) (AutomorphicRepresentationsGL.Cusp.par (ptV k v) π)) :=
-    ep ▸ pw.1.1 sp
-  have hs : SymmetricPowerDeduction.Loc.sat (resP (ptV k v) (ptV K w) (mv (ptV k v) (ptV K w)) (AutomorphicRepresentationsGL.Cusp.par (ptV k v) π)) =
-      rt ((a (W.map (incl h)) w : ℂ) / (√(q w) : ℝ)) :=
-    (congrArg SymmetricPowerDeduction.Loc.sat ep.symm).trans ((pw.2 sp).trans (hMK w gd).2)
-  obtain ⟨α, β, s1, s2, s3⟩ := exists_add_mul_roots_eq ((a (W.map (incl h)) w : ℂ) / (√(q w) : ℝ))
-  refine ⟨K, h, fK, res_zero ov hu, ?_, α, β, a (W.map (incl h)) w, s2, ?_, ?_, ?_⟩
-  · have c := AutomorphicRepresentationsGL.GaloisRepresentationBasics.sat_card hu
-    rw [hs, s3] at c
-    rw [← WeilDeligneTheory.dim_restrictParameter WeilDeligneTheory.weil ov]
-    exact c.symm
-  · rw [s1, ← qK, show q w = GaloisComparison.qq K (ptV k v).P from BK.2.1.symm]
-  · intro t n
-    rw [trace_frobenius_pow_of_unramified_restriction v h w hw _ hu fr t n, hs, s3]
-    simp
-  · intro l _ e ρ hT hl
-    have hTK : EllipticTateModule.Tate K (W.map (algebraMap k Qb)) e ρ := ⟨hT.1, fun g hg => hT.2 g (Gal_anti h hg)⟩
-    obtain ⟨un, f⟩ := T l K _ e ρ _ _ BK.1 hTK hP (BK.2.2.1 gd) hl
-    exact ⟨un, (f g fr).1⟩
 end TotallyRealModularity.ConstantTraceCosets
 end
 end
@@ -625,89 +540,6 @@ theorem hom_inv {l : ℕ} [Fact l.Prime] {ρ : Rep 2 ℤ_[l]} {H : Subgroup G} (
   rw [mul_inv_cancel, one] at this
   exact (inv_eq_of_mul_eq_one_right this.symm).symm
 
-theorem core (mf : ModularityTotallyRealSubfields) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) (sm : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (fa : TotallyRealFieldWithFrobeniusPower) (pg : PotentiallyGoodReduction) (no : NeronOggShafarevichPotentiallyGood)
-    (X : EllipticTateModule.T.TateModuleExistence) (T : EllipticTateModule.T.TateModuleGoodReduction) (B : EllipticTateModule.T.MinimalModelComparison) [IsTotallyReal k] (W : WeierstrassCurve k) [W.IsElliptic]
-    (π : Cusp k (Fin 2)) (hW : QuaternionJacquetLanglands.IsWeightTwo π) (hM : ∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v) (v : Pl k)
-    (hj : IsJIntegralAt₂ W v) (ng : ¬ Good W v) : ∀ e ∈ AutomorphicRepresentationsGL.Cusp.par (ptV k v) π, ¬ WeilDeligneTheory.IsUnramifiedIrreducible e.1.1 := by
-  intro e he u
-  have hP := (ptV k v).max
-  have hv := (ptV k v).ov
-  have hW0 : W.Δ ≠ 0 := W.isUnit_Δ.ne_zero
-  have Bk := goodAt_compare_good B W hW0 hP v hv
-  have hJ := jIntegralAtPrime_of_jIntegral W v hj hv
-  obtain ⟨N, fN, gN, hN⟩ := pg k _ _ Bk.1 hP hJ
-  have AT := fun {g : G} {d : ℕ} => @generalLinearAtP₂ k _ mf C sm B X T pu fa _ W _ π hW hM v N fN gN hN g d
-  obtain ⟨φ0, hφ0⟩ := exists_frob k (ptV k v).P
-  have a1 : ∀ g, IsFrob k (ptV k v).P g → ∀ x : Zb, g • x - x ^ (GaloisComparison.qq k (ptV k v).P ^ 1) ∈ (ptV k v).P := fun g hg x => by
-    rw [pow_one]; exact hg.2 x
-  obtain ⟨K0, _, f0, z0, d2, _, _, _, _, _, _, hρ0⟩ := AT hφ0.1 (a1 _ hφ0) one_pos
-  have hun : SymmetricPowerDeduction.Loc.Unr (AutomorphicRepresentationsGL.Cusp.par (ptV k v) π) := unr_of z0 d2 (fun g hg => by
-    obtain ⟨_, _, _, _, _, α, β, _, p, _, hZ, _⟩ := AT hg.1 (a1 g hg) one_pos
-    exact ⟨α, β, p, hZ⟩) he u
-  obtain ⟨l, lp, hl⟩ := ex_l _ hP
-  haveI : Fact l.Prime := ⟨lp⟩
-  obtain ⟨e', ρ, hT⟩ := ((X k _ Bk.1).2.2.2.2 l).1
-  have hom : IsHom (Gal k) ρ := (((X k _ Bk.1).2.2.2.2 l).2 e' ρ hT).1
-  have same : ∀ (g g' : G) (d : ℕ), g ∈ Gal k → g' ∈ Gal k →
-      (∀ x : Zb, g • x - x ^ (GaloisComparison.qq k (ptV k v).P ^ d) ∈ (ptV k v).P) →
-      (∀ x : Zb, g' • x - x ^ (GaloisComparison.qq k (ptV k v).P ^ d) ∈ (ptV k v).P) → 0 < d →
-      (ρ g).val.trace = (ρ g').val.trace := by
-    intro g g' d hg hg' ag ag' d0
-    obtain ⟨_, _, _, _, _, α, β, b, p, s, hZ, hr⟩ := AT hg ag d0
-    obtain ⟨_, _, _, _, _, α', β', b', p', s', hZ', hr'⟩ := AT hg' ag' d0
-    have D := isDeg_of (P := (ptV k v).P) hg ag
-    have D' := isDeg_of (P := (ptV k v).P) hg' ag'
-    have dg : WeilDeligneTheory.deg (ptV k v).k (ptV k v).P g = d := D.deg_eq
-    have dg' : WeilDeligneTheory.deg (ptV k v).k (ptV k v).P g' = d := D'.deg_eq
-    have z := hZ 1 1
-    have z' := hZ' 1 1
-    rw [zpow_one, AutomorphicRepresentationsGL.GaloisRepresentationBasics.Z_unr hun 1 (WeilDeligneTheory.mem_weilGroup_iff_exists_isDeg.2 ⟨_, D⟩), dg, inv_sum p, s] at z
-    rw [zpow_one, AutomorphicRepresentationsGL.GaloisRepresentationBasics.Z_unr hun 1 (WeilDeligneTheory.mem_weilGroup_iff_exists_isDeg.2 ⟨_, D'⟩), dg', inv_sum p', s'] at z'
-    have Q0 : ((√((GaloisComparison.qq k (ptV k v).P ^ d : ℕ)) : ℝ) : ℂ) ≠ 0 := by
-      have q1 := WeilDeligneTheory.one_lt_residueCard₁₃ k (ptV k v).P
-      have : (0 : ℝ) < (GaloisComparison.qq k (ptV k v).P ^ d : ℕ) := by exact_mod_cast pow_pos (by omega) d
-      exact_mod_cast (Real.sqrt_pos.2 this).ne'
-    have e1 : (b : ℂ) = b' := (div_left_inj' Q0).1 (z.symm.trans z')
-    have e2 : b = b' := by exact_mod_cast e1
-    rw [(hr l e' ρ hT hl).2, (hr' l e' ρ hT hl).2, e2]
-  have hφD : φ0 ∈ Dec (ptV k v).P := (WeilDeligneTheory.frob_loc hφ0).1
-  have g2 : ∀ x : Zb, (φ0 * φ0) • x - x ^ (GaloisComparison.qq k (ptV k v).P ^ 2) ∈ (ptV k v).P := fun x => by
-    have h1 : φ0 • φ0 • x - (φ0 • x) ^ GaloisComparison.qq k (ptV k v).P ∈ (ptV k v).P := hφ0.2 _
-    have h2 : φ0 • x - x ^ GaloisComparison.qq k (ptV k v).P ∈ (ptV k v).P := hφ0.2 x
-    rw [← Ideal.Quotient.eq] at h1 h2 ⊢
-    rw [mul_smul, h1, map_pow, h2, ← map_pow, ← pow_mul, pow_two]
-  have hII : ∀ a ∈ LocalInertiaGroup k (ptV k v).P, ∀ b ∈ LocalInertiaGroup k (ptV k v).P, ρ (a * b) = ρ a * ρ b :=
-    fun a ha b hb => hom a ha.2 b hb.2
-  let H : Subgroup (GL (Fin 2) ℤ_[l]) :=
-    { carrier := ρ '' (LocalInertiaGroup k (ptV k v).P : Set G)
-      mul_mem' := by
-        rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
-        exact ⟨a * b, mul_mem ha hb, hII a ha b hb⟩
-      one_mem' := ⟨1, one_mem _, by simpa using hII 1 (one_mem _) 1 (one_mem _)⟩
-      inv_mem' := by
-        rintro _ ⟨a, ha, rfl⟩
-        exact ⟨a⁻¹, inv_mem ha, hom_inv hom ha.2⟩ }
-  have hF : (H : Set (GL (Fin 2) ℤ_[l])).Finite := by
-    have := WeilDeligneTheory.gal_fi f0
-    exact fin_img _ (Gal K0) ρ hII fun g h1 h2 => (hρ0 l e' ρ hT hl).1 g ⟨h1.1, h2⟩
-  have hφk := hφ0.1
-  have ch := fin_triv H hF (ρ φ0) (by
-      rintro _ ⟨τ, hτ, rfl⟩
-      constructor
-      · refine ⟨φ0 * τ * φ0⁻¹, WeilDeligneTheory.conj_II' (WeilDeligneTheory.frob_loc hφ0) hτ, ?_⟩
-        rw [hom _ (mul_mem hφk hτ.2) _ (inv_mem hφk), hom _ hφk _ hτ.2, hom_inv hom hφk]
-      · refine ⟨φ0⁻¹ * τ * φ0, WeilDeligneTheory.conj_mem_localInertiaGroup (WeilDeligneTheory.frob_loc hφ0) hτ, ?_⟩
-        rw [hom _ (mul_mem (inv_mem hφk) hτ.2) _ hφk, hom _ (inv_mem hφk) _ hτ.2, hom_inv hom hφk]) (by
-      rintro _ ⟨τ, hτ, rfl⟩
-      rw [← hom _ hφk _ hτ.2]
-      exact same _ _ 1 (mul_mem hφk hτ.2) hφk (mul_inertia_smul_sub_pow_mem hφD (a1 _ hφ0) hτ.1) (a1 _ hφ0) one_pos) (by
-      rintro _ ⟨τ, hτ, rfl⟩
-      rw [← hom _ hφk _ hφk, ← hom _ (mul_mem hφk hφk) _ hτ.2]
-      exact same _ _ 2 (mul_mem (mul_mem hφk hφk) hτ.2) (mul_mem hφk hφk)
-        (mul_inertia_smul_sub_pow_mem (mul_mem hφD hφD) g2 hτ.1) g2 two_pos)
-  have un : Unram k (ptV k v).P ρ := fun g hg => ch _ ⟨g, hg, rfl⟩
-  obtain ⟨b, gb⟩ := no l k _ e' ρ _ Bk.1 hT hP hl hJ un
-  exact ng (Bk.2.2.2 b gb)
 end TotallyRealModularity.ConstantTraceCosets
 end
 end

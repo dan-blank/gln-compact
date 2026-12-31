@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.NearClass.Archimedean.Main
+import GaussianModel.FormsAsCovers.NearClass.Archimedean.NormBound
 import GaussianModel.FormsAsCovers.SheafTests.Main
 
 namespace FormsAsCovers.Near.Arch

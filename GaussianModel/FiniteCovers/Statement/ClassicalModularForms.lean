@@ -35,14 +35,7 @@ def HasArtinRepresentation (a : ℕ → ℂ) (ε : ℂ) : Prop := ∃ r : Galois
   (∀ v : HeightOneSpectrum (𝓞 ℚ), ¬v.asIdeal.absNorm ∣ N → HasPolynomial r v (heckePolynomial χ a 0 v)) ∧
     ∀ (ι : AlgebraicClosure ℚ →+* ℂ) (c : GaloisGroup ℚ), (∀ x, ι (c x) = star (ι x)) → (r c).1.det = ε
 
-def HasAdicRepresentations (a : ℕ → ℂ) (w : ℤ) : Prop := ∃ (E : Subfield ℂ) (P : HeightOneSpectrum (𝓞 ℚ) → E[X]), NumberField E ∧
-  (∀ᶠ v in cofinite, (P v).map E.subtype = heckePolynomial χ a w v) ∧ ∀ (ℓ : ℕ) [Fact ℓ.Prime] (μ : E →+* PadicAlgCl ℓ),
-    ∃ r : GaloisGroup ℚ →ₜ* GL (Fin 2) (PadicAlgCl ℓ), ∀ᶠ v in cofinite, HasPolynomial r v ((P v).map μ)
-
 def MaassForms : Prop := ∀ N > 0, ∀ (χ : DirichletCharacter ℂ N) f a, IsMaassEigenform χ (1 / 4) f a → HasArtinRepresentation χ a 1
-
-def HolomorphicForms : Prop := ∀ N > 0, ∀ k ≥ 1, ∀ (χ : DirichletCharacter ℂ N) (f : CuspForm (Gamma1 N) k) a,
-  IsHolomorphicEigenform χ f a → HasAdicRepresentations χ a (k - 1) ∧ (k = 1 → HasArtinRepresentation χ a (-1))
 
 def HasAdelicForm (a : ℕ → ℂ) (w : ℕ) (s : ℂ) : Prop := ∃ g : Eigenform ℚ, (∀ σ, HasExponents g.φ σ s (-s)) ∧
   ∀ v : HeightOneSpectrum (𝓞 ℚ), (v.asIdeal ∣ g.level ↔ v.asIdeal.absNorm ∣ N) ∧

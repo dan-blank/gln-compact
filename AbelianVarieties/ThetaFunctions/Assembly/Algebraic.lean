@@ -1,1 +1,0 @@
-import AbelianVarieties.ThetaFunctions.GeometricPoints.AlgebraicMapGroup

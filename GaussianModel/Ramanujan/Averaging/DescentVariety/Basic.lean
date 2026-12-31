@@ -74,9 +74,6 @@ variable {M N W : Type} [AddCommGroup M] [Module (R.stage n).A M] [AddCommGroup 
 theorem Lies.annihilator (h : R.Lies G M) : G.ideal.map (R.toProd n).ring ≤ Module.annihilator _ M :=
   Ideal.map_le_iff_le_comap.2 fun a m => Module.mem_annihilator.2 (h.kills a m)
 
-theorem Lies.of_exact (h : R.Lies G M) (h' : R.Lies G W) {f : N →ₗ[(R.stage n).A] M} {g : M →ₗ[(R.stage n).A] W} (i : Injective f)
-    (e : Exact f g) : R.Lies G N := ⟨fun a ha m => i (by rw [map_smul, h.kills a ha, map_zero]), h.saturated.of_exact h'.saturated i e⟩
-
 theorem Lies.of_equiv (h : R.Lies G M) (e : N ≃ₗ[(R.stage n).A] M) : R.Lies G N :=
   ⟨fun a ha m => e.injective (by rw [map_smul, h.kills a ha, map_zero]), h.saturated.of_equiv e⟩
 

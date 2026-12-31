@@ -54,27 +54,5 @@ theorem Boxed.D_eq (b : S.Boxed) {T T' : I → Frame Ω G P} {U U' : Frame (Fiel
 
 variable [IsRich Ω]
 
-theorem _root_.SteinbergRankThree.Frame.exists_copy_on (T : Frame Ω G P) (r : R.Infinite) : ∃ U, T.IsCopy U ∧ rk U.space = 1 ∧ U.sites ⊆ R := by
-  obtain ⟨U, c, e, -⟩ := IsCopy.exists_rk T one_pos le_rfl Set.countable_empty
-  obtain ⟨f, i⟩ := Set.countable_iff_exists_injOn.1 U.countable
-  obtain ⟨g, h⟩ := Site.exists_extend U.countable ((Subtype.val_injective.comp (r.natEmbedding R).injective).comp_injOn i)
-  exact ⟨U.move g, c.trans (.move ..), by simpa, Set.image_subset_iff.2 fun s m => by simp [h s m]⟩
-
-variable (𝒰) in
-theorem exists_limit (b : S.Boxed) (f : S.IsFull) (p : ∀ i, 0 < t i) : ∃ S' : Surface (FieldUltrapower 𝒰 Ω) G (I → P), S'.bound = S.bound ∧ S'.nhd = S.nhd ∧
-    S'.frames = {U | ∃ T, (∀ i, T i ∈ S.frames) ∧ IsLim t T U} := by
-  have := (S.exists_frame one_pos).nonempty
-  set s : Set (Frame (FieldUltrapower 𝒰 Ω) G (I → P)) := {U | ∃ T, (∀ i, T i ∈ S.frames) ∧ IsLim t T U}
-  choose! T m h using fun U (m : U ∈ s) => m
-  refine Limits.exists_surface ⟨s, T, m _, h _, fun f f' d => b.D_eq (h _ f.mem) (h _ f'.mem) d
-    (fun i => (h _ f.mem).fits (m _ f.mem i) f.small f.wide) fun i => (h _ f'.mem).fits (m _ f'.mem i) f'.small f'.wide⟩ (fun n => ?_)
-    (fun ⟨_, m, h⟩ g => ⟨_, fun i => S.translate_mem (m i) g, h.translate g⟩) fun ⟨_, m, h⟩ g => ⟨_, fun i => S.move_mem (m i) g, h.move g⟩
-  refine (S.connected n).imp fun c H w q => ?_
-  choose T m e z using fun i => H _ (mul_pos (p i) q)
-  obtain ⟨R, -, a, r⟩ := (Set.infinite_univ (α := Site)).exists_subset_countable_infinite
-  choose V k u o using fun i => (T i).exists_copy_on r
-  obtain ⟨U, h, rfl, -⟩ := exists_isLim 𝒰 q (fun i => (k i).width.trans (e i)) a o one_pos (.of_forall fun i => (u i).ge)
-  exact ⟨U, ⟨V, fun i => f _ (m i) _ (k i), h⟩, rfl, fun x => by simp [h.K, scale_scale (p _).le, mul_left_comm _ c, (k _).K_eq_bot (z ..)]⟩
-
 end Surface
 end SteinbergRankThree

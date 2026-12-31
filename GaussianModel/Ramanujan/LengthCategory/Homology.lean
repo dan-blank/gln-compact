@@ -67,18 +67,6 @@ end
 
 variable {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D] {W X Y Z : C} {ι : Type*} {s : ComplexShape ι}
 
-namespace IsAdditive
-variable {ν : C → ℝ} (h : IsAdditive ν)
-include h
-
-theorem of_exact {S : ShortComplex C} (e : S.Exact) : ν S.X₂ = ν (image S.f) + ν (image S.g) := by
-  linarith [h.homology S, h.of_isZero (S.exact_iff_isZero_homology.1 e)]
-
-variable (p : ∀ X, 0 ≤ ν X)
-include p
-
-end IsAdditive
-
 variable [SemiLength C] [SemiLength D]
 
 theorem rank_le_of_mono {f : W ⟶ X} {g : Y ⟶ Z} (a : W ⟶ Y) (b : X ⟶ Z) [Mono b] (w : f ≫ b = a ≫ g) : rank f ≤ rank g := by

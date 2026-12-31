@@ -4,8 +4,6 @@ import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.FormsCartierOperat
 import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.ReductionOfPlaces
 import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.PlaceReductionStatements
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.Defs
-import AnabelianGeometry.Foundations.WildCovers.BasePoints.Statement
-import AnabelianGeometry.Foundations.WildCovers.NonTorsion.CurveAndCoverData
 
 universe u
 

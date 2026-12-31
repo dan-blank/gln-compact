@@ -18,9 +18,6 @@ theorem Limit.tendsto_rks_zero_iff : Tendsto (fun i => rks s (a i)) l (𝓝 0) �
 theorem Limit.ereal_le {e f : EReal} (h : ∀ r : ℝ, r ≤ e → r ≤ f) : e ≤ f := EReal.ge_of_forall_gt_iff_ge.1 fun r p => h r p.le
 
 
-theorem TendstoM.lawTo {c : ι → F} (h : TendstoM c l x) : LawTo l c x :=
-  ⟨(h.rks _).eventually_lt_const, fun p k => (h.rks _).eventually_const_lt (k.trans_le (rks_mono _ p.le))⟩
-
 namespace LawTo
 
 theorem of_rks_eq (h : ∀ s, ∀ᶠ i in l, rks s (a i) = rks s x) : LawTo l a x :=

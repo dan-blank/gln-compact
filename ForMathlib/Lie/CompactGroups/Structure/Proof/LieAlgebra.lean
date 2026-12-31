@@ -1,5 +1,8 @@
 import ForMathlib.Calculus.MatrixExpContinuous
-import ForMathlib.Lie.CompactGroups.Proof.Structure
+import ForMathlib.Lie.CompactGroups.Proof.Averaging
+import ForMathlib.Lie.MatrixGroups.Theorems
+import ForMathlib.Operators.QuantumControl.UnitaryGroups
+import ForMathlib.Lie.CompactGroups.Proof.Exponential
 import ForMathlib.Lie.CompactGroups.Structure.Proof.Defs
 
 open NormedSpace Filter Topology

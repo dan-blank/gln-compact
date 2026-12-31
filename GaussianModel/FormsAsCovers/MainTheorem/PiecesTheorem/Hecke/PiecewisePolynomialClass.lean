@@ -10,20 +10,6 @@ open FormsAsCovers.Infinity.True.Finite (on)
 open MvPolynomial (X)
 variable {P ι : Type} {T : Sheaves P} {Z D u : P → ℝ} {χ χ' t : T.Ob → ℝ} {a b r R : ℝ}
 
-theorem exists_norm_op (ζ : Tests.Poly P) (C : ℕ) (R : (P → ℝ) → ℝ) : ∃ E, ∀ T : Sheaves P, T.C = C → (∀ u ∈ T.Div, T.Dom (R u) u) →
-    T.NormLE (MvPolynomial.aeval T.log ζ) E := by
-  induction ζ using MvPolynomial.induction_on with
-  | C c => exact ⟨_, fun _ _ _ => by rw [MvPolynomial.aeval_C]; exact normLE_const c⟩
-  | add _ _ a b => exact ⟨_, fun T e d => by rw [map_add]; exact (a.choose_spec T e d).add (b.choose_spec T e d)⟩
-  | mul_X _ u a =>
-    obtain ⟨n, p⟩ := price_exists_degreeNormBound_eq_pow C
-    refine ⟨a.choose * (2 * max (R u) 1) ^ n, fun T e d => ?_⟩
-    rw [map_mul, MvPolynomial.aeval_X]
-    refine (a.choose_spec T e d).mul ?_
-    by_cases m : u ∈ T.Div
-    · exact p T e _ ▸ (normLE_todd_log (le_max_right ..) ((d u m).mono (le_max_left ..))).2
-    · simpa [log, shift, m] using (normLE_const (T := T) 0).mono (b := (2 * max (R u) 1) ^ n) (by rw [abs_zero]; positivity)
-
 variable [Divisors P] {Ω : Set P}
 
 variable (Z) in

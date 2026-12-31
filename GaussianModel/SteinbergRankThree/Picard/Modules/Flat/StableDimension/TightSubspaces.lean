@@ -59,8 +59,6 @@ theorem excess_image_eq₄ (f : Ω.Map ι β) (X Y) : exc (f.image X) Y = exc X 
 
 namespace Family
 
-theorem Sized.inside (s : 𝓕.Sized κ N A) : Inside V N N := ⟨s.source, fun _ => le_rfl⟩
-
 variable (𝓕 κ ω N A M) in
 structure IsTightRealisation : Prop extends 𝓕.Tempered κ N A where
   weight : ∀ᶠ n in 𝓕.𝒰, 0 < (ω * κ) n
@@ -102,51 +100,6 @@ theorem dimOf_image_add_le (z : 𝓕.Little κ fun n => exc ((f n).image (T n)) 
 
 end Tempered
 
-theorem Filled.little_dim_sub_excess {N A S : ℕ → Ω.Sub Unit} (h : 𝓕.Filled κ ω N A) (t : 𝓕.Tempered κ N A) (p : ∀ᶠ n in 𝓕.𝒰, 0 < ω n) (s : Inside V S N) :
-    𝓕.Little (ω * κ) fun n => (𝓕.dimOf κ N A - 𝓕.dimOf κ S A) * (ω n * κ n) - exc (N n) (S n) := by
-  intro ε e
-  have lim {S} (s : Inside V S N) : Tendsto (fun n => exc (S n) (A n) / κ n) 𝓕.𝒰 (𝓝 (𝓕.lim fun n => exc (S n) (A n) / κ n)) :=
-    let ⟨_, h⟩ := (t.part s).size; 𝓕.tendsto_lim (h.mono fun n h => ⟨div_nonneg (exc_nonneg ..) (t.pos n).le, (div_le_iff₀ (t.pos n)).2 h⟩)
-  by_contra k
-  replace k : ∀ᶠ n in 𝓕.𝒰, exc (N n) (S n) < (𝓕.dimOf κ N A - 𝓕.dimOf κ S A - ε) * (ω n * κ n) :=
-    (Ultrafilter.eventually_not.2 k).mono fun n k => by dsimp at k; linarith
-  have c : 0 < 𝓕.dimOf κ N A - 𝓕.dimOf κ S A - ε :=
-    let ⟨n, p, k⟩ := (p.and k).exists; pos_of_mul_pos_left ((exc_nonneg ..).trans_lt k) (mul_pos p (t.pos n)).le
-  have a := t.dimOf_eq .one; have b := (t.part s).dimOf_eq .one; have l := lim t.inside; have l' := lim s
-  generalize (𝓕.lim fun n => exc (N n) (A n) / κ n) = σ at a l
-  generalize (𝓕.lim fun n => exc (S n) (A n) / κ n) = τ at b l'
-  have pos : 0 < σ := (ge_of_tendsto' l fun n => div_nonneg (exc_nonneg ..) (t.pos n).le).lt_of_ne' fun z => by
-    rw [z, zero_mul] at a; linarith [(t.part s).dimOf_nonneg .one]
-  obtain h | ⟨q, Y, base, y, late, eq⟩ := h
-  · linarith [le_of_tendsto l ((h _ (half_pos pos)).mono fun n => (div_le_iff₀ (t.pos n)).2)]
-  have x := t.modest (𝓕.lim_eq l ▸ pos)
-  have sh := hasShare_sys (𝓕 := 𝓕) (A := A) (.of_forall fun n => ⟨s.const n, s.le n⟩)
-    ((l'.div l pos.ne').congr fun n => div_div_div_cancel_right₀ (t.pos n).ne' ..)
-  rw [mul_one] at a b
-  set d := 𝓕.dimOf κ N A - 𝓕.dimOf κ S A - ε with hd
-  suffices (𝓕.dim fun n => sys (N n) (A n)) ≤ τ / σ * (𝓕.dim fun n => sys (S n) (A n)) + (d + ε / 2) / σ by field_simp at this; linarith
-  refine dim_le fun Λ z => ?_
-  have := late.hull_le_sub (c := (d + ε / 2) / σ) z ⟨by filter_upwards [sh.sub, eq] with n h e using e.1 ▸ h,
-    sh.share.congr' (eq.mono fun n e => by simp only [e.1])⟩ <| by
-      filter_upwards [eq, k, p, (l.const_mul ((d + ε / 2) / σ)).eventually_const_lt (u := d) (by field_simp; linarith)] with n e k p l
-      rw [← mul_div_assoc, lt_div_iff₀ (t.pos n)] at l
-      simp only [← e.1, ← e.2, Sys.size_sys, Sys.rank_sys, ← excess_of_ge₂ (s.le n)]; nlinarith
-  rw [hull_congr (eq.mono fun _ e => e.1), ← Pi.mul_def, base.null.mul_hull y z]
-  obtain o | o := sh.nonneg.eq_or_lt
-  · simpa [← o] using this
-  grw [this, (sh.finiteDim x.over o x.finiteDim).hull_le sh.sourced z]
-
-theorem Relations.realm {N A M : ℕ → Ω.Sub Unit} (r : 𝓕.Relations κ ω N A M) (h : 𝓕.Filled κ ω N A) (t : 𝓕.Tempered κ N A)
-    (p : ∀ᶠ n in 𝓕.𝒰, 0 < ω n) : 𝓕.IsTightRealisation κ ω N A M := by
-  refine ⟨t, p.mono fun n p => mul_pos p (t.pos n), r.const, r.null, fun {S} s => ?_⟩
-  have m := t.inside.inf r.const
-  refine ((h.little_dim_sub_excess t p (s.sup m)).add r.corank).mono fun n => ?_
-  rw [(t.part s).dimOf_sup_null .one m.const r.null, Pi.sup_apply, Pi.inf_apply, sup_comm, exc_sup_eq_sub_of_le (s.le n), excess_inf_right_of_le₂ (s.le n), excess_self_inf₃]
-  linarith
-
-theorem _root_.SteinbergRankThree.Hodge.Sheaf.Realised.realm {X : Sheaf V} {M} (r : X.Realised 𝓕 κ ω M) : 𝓕.IsTightRealisation κ ω X.source X.kernel M :=
-  r.relations.realm r.filled r.tempered r.pos
-
 variable (𝓕 κ ω N A M) in
 def Lowers : Prop := (∀ n, V.const (M n)) ∧
   ∀ S, Inside V S N → 𝓕.Little (ω * κ) fun n => exc (S n) (M n) - (𝓕.dimOf κ S A - 𝓕.dimOf κ (S ⊓ M) A) * (ω n * κ n)
@@ -185,33 +138,6 @@ theorem pi {N A M : α → ℕ → Ω.Sub ι} (p : ∀ n, 0 < κ n) (q : ∀ᶠ 
 
 variable (r : 𝓕.IsTightRealisation κ ω N A M) (s : Inside V S N)
 include r s
-
-theorem tendsto (h : 𝓕.Tight κ ω S A M) : Tendsto (fun n => exc (S n) (M n) / (ω n * κ n)) 𝓕.𝒰 (𝓝 (𝓕.dimOf κ S A)) :=
-  Little.tendsto r.weight (r.exc_le s) h
-
-theorem tight_sup (t : Inside V T N) (h : 𝓕.Tight κ ω S A M) (k : 𝓕.Tight κ ω T A M) : 𝓕.Tight κ ω (S ⊔ T) A M := by
-  have m := r.inside.inf r.constant
-  have a := (r.part s).dimOf_submodular .one (r.part (t.sup m))
-  rw [← sup_assoc, (r.part (s.sup t)).dimOf_sup_null .one m.const r.small, (r.part t).dimOf_sup_null .one m.const r.small] at a
-  refine (((Little.add h k).add (r.exc_le (s.inf (t.sup m).const))).add (.const r.weight (sub_nonpos.2 a))).mono fun n => ?_
-  have b := excess_triangle₄ (S n) (S n ⊓ (T n ⊔ N n ⊓ M n)) (M n)
-  have c : exc (S n) (T n ⊔ N n ⊓ M n) = exc (S n) (M n ⊔ T n) := by rw [sup_comm, inf_sup_assoc_of_le _ (t.le n), excess_inf_right_of_le₂ (s.le n)]
-  rw [excess_self_inf₃] at b; rw [Pi.sup_apply S, excess_sup_eq_add₅]; dsimp; linarith
-
-theorem tight_image (r' : 𝓕.IsTightRealisation κ ω P B K) (c : Carries V f N A P B) (h : 𝓕.Tight κ ω S A M) : 𝓕.Tight κ ω (fun n => (f n).image (S n)) B K := by
-  have m := s.inf fun n => (c.const n).preimage (r'.constant n)
-  have := r.dimOf_image_add_le .one r'.toTempered c s ⟨m.const, fun _ => inf_le_left⟩
-    (r'.small.mono fun n => by grw [Pi.inf_apply, Lin.Map.image_inf_preimage, (s.image c).le n])
-  refine ((Little.add h (r.exc_le m)).add (.const r.weight (sub_nonpos.2 this))).mono fun n => ?_
-  have := excess_triangle₄ (S n) (S n ⊓ (f n).preimage (K n)) (M n)
-  rw [excess_self_inf₃] at this; rw [excess_image_eq₄]; dsimp; linarith
-
-theorem excess_sup_le₄ (t : Inside V T N) (h : 𝓕.Tight κ ω T A M) :
-    𝓕.Little (ω * κ) fun n => exc (S n) (T n ⊔ M n) - (𝓕.dimOf κ (S ⊔ T) A - 𝓕.dimOf κ T A) * (ω n * κ n) :=
-  ((r.exc_le (s.sup t)).add h).mono fun n => by rw [Pi.sup_apply, excess_sup_eq_add₅, sup_comm (M n)]; linarith
-
-theorem little (t : Inside V T N) (h : 𝓕.Tight κ ω T A M) (l : 𝓕.dimOf κ (S ⊔ T) A ≤ 𝓕.dimOf κ T A) : 𝓕.Little (ω * κ) fun n => exc (S n) (T n ⊔ M n) :=
-  ((r.excess_sup_le₄ s t h).add (.const r.weight (sub_nonpos.2 l))).mono (by simp)
 
 end IsTightRealisation
 

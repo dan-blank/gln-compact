@@ -18,9 +18,6 @@ theorem isFrobeniusAbove_frobeniusElement [IsGalois K L] (v : NonzeroPrime K) : 
   rw [frobeniusElement, dif_pos h]
   exact h.choose_spec
 
-example (v : NonzeroPrime K) : IsFrobeniusAbove v (1 : Gal(K/K)) :=
-  Subsingleton.elim (frobeniusElement K v) 1 ▸ isFrobeniusAbove_frobeniusElement v
-
 theorem IsFrobeniusAbove.conj (v : NonzeroPrime K) (σ τ : Gal(L/K)) (h : IsFrobeniusAbove v σ) : IsFrobeniusAbove v (τ * σ * τ⁻¹) := by
   obtain ⟨w, hw, hσ⟩ := h
   exact ⟨τ • w, (under_gal_smul τ w).trans hw, hσ.conj τ⟩

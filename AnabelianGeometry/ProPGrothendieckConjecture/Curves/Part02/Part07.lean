@@ -1,4 +1,7 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part02.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part02.Part05
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part05.Part09
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part09.Part04
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part04.Part05
 
 noncomputable section
 namespace ProPGrothendieck.CurveTowers.C

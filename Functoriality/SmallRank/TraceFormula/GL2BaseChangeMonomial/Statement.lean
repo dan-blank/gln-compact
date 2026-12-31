@@ -31,18 +31,3 @@ def Rel {K : Type} [Field K] [NumberField K] {j : ℕ} {v : Pl K} (ε : ℝ) (l 
 end CyclicBaseChange.E
 end
 end
-section
-open NumberField Matrix MeasureTheory Filter Topology
-open scoped Classical
-set_option linter.unusedVariables false
-noncomputable section
-namespace CyclicBaseChange.E.MonomialDataInduction
-open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
-open AutomorphicComparison (GLv)
-open AdelicSymplecticBasics (Pl Fv)
-variable {K : Type} [Field K] [NumberField K] {j : ℕ} {v : Pl K}
-theorem rw_mk {A : Type} [CommRing A] (g : Matrix (Fin j) (Fin j) A) (x y) : rw (mk g x y) = x := rfl
-theorem cl_mk {A : Type} [CommRing A] (g : Matrix (Fin j) (Fin j) A) (x y) : cl (mk g x y) = y := rfl
-end CyclicBaseChange.E.MonomialDataInduction
-end
-end

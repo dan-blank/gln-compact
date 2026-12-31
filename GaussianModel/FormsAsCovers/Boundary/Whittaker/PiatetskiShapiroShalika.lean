@@ -108,13 +108,4 @@ theorem Approx.step (h : Approx f l r) (u : IsCusp f) (ne : f ≠ 0) (d : Decays
   grw [Finset.sum_const, nsmul_eq_mul, count g lies S (·.1) (fun x y h => Subtype.ext (x.2.2.symm.trans (h.trans y.2.2))) fun ξ => (s ξ).1, ← small]
   exact le_of_eq (by rw [pow_add]; field_simp)
 
-theorem approx (u : IsCusp f) (ne : f ≠ 0) (d : Decays f) (r) (k : Fin (n + 1)) : Approx f k r := by
-  induction k using Fin.induction with
-  | succ k h => exact h.step u ne d rfl
-  | zero =>
-    refine fun C c A ε p => (exists_weight (continuous_whittaker u.1) (whittaker_upper (a := 1) u.left) c).imp fun w h => ⟨h.1, ?_⟩
-    rintro _ ⟨-, γ, q, c, m, rfl⟩
-    rw [Fin.val_zero, h.2 γ q c m, stage_zero, sub_self, norm_zero]
-    exact (div_pos p (pow_pos (height_pos _) A)).le
-
 end FormsAsCovers.Boundary.Whittaker

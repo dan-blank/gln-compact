@@ -56,32 +56,10 @@ namespace Arena
 variable (Ar : Arena A S)
 abbrev W := Ar.up.W
 abbrev Sight := Ar.X.reg.tower.Sight
-abbrev Lk (V : Ar.Sight) := Look Ar.toPre.src Ar.W Ar.up.io Ar.up.gr Ar.up.dW V
 variable {Ar} {V : Ar.Sight}
-def mat (V : Ar.Sight) (k : ∀ j, V.P j → S.G j) (h : S.AC) : V.Mat :=
-  fun j p => kr ℂ (k j p) (S.τ j (h j).1 ⊗ₖ (1 : Matrix (Ar.X.μ j) (Ar.X.μ j) ℂ))
-def sub (Lk : Ar.Lk V) (k : ∀ j, V.P j → S.G j) (h : S.AC) : Lk.Y → Lk.Y := Lk.act (mat V k h)
 end Arena
 open Arena
 variable {Ar : Arena A S} {V : Ar.Sight}
-structure SubLaws (Lk : Ar.Lk V) : Prop where
-  tame : ∀ (k : ∀ j, V.P j → S.G j) h, PolC h → Tower.Sight.Tame (mat V k h)
-  pol : (∀ h ∈ S.BoundedTranslationShearSubgroup, PolC (cx h)) ∧ (∀ a, PolC (S.gl a)) ∧ (∀ r ψ, PolC (S := S) fun _ => addRow r ψ) ∧
-    ∀ h h' : S.AC, PolC h → PolC h' → PolC (h * h') ∧ PolC h⁻¹
-  el : ∀ (a : ℕ → Matrix R R ℤ) (R₂ : Set R) (e : ∀ j, a j * a j = 0), S.Pol (fun j (p : R × R) => a j p.1 p.2) →
-    (∀ j r r', a j r r' ≠ 0 → r ∈ R₂ ∧ r' ∉ R₂) → (fun j => Aff.nil (a j) (e j)) ∈ S.BoundedTranslationShearSubgroup
-  iso : ∀ k h, PolC h → Iso (sub Lk k h)
-  one : ∀ y, sub Lk 1 1 y = y
-  mul : ∀ k k' h h', PolC h → PolC h' → ∀ y, sub Lk (k * k') (h * h') y = sub Lk k' h' (sub Lk k h y)
-  fam : ∀ (k : ∀ j, V.P j → S.G j), ∀ h ∈ S.BoundedTranslationShearSubgroup, ∀ y : _ → Ar.Pl.Y, Lk.φ.In y →
-    Lk.φ.In (fun p => Ar.Pl.m (fun j => k j (p j)) h (y p)) ∧
-    sub Lk k (cx h) (Lk.φ.fam y) = Lk.φ.fam fun p => Ar.Pl.m (fun j => k j (p j)) h (y p)
-  row : ∀ (y : _ → Ar.Pl.Y) r (ψ : R → ℂ), Lk.φ.In y → (∀ p r', ψ r' ≠ 0 → ShFix Ar.Pl (y p) r r') →
-    sub Lk 1 (fun _ => addRow r ψ) (Lk.φ.fam y) = Lk.φ.fam y
-  sl : ∀ (y : _ → Ar.Pl.Y) (R₂ : Set R) (a : (Matrix R R ℂ)ˣ), Lk.φ.In y → (∀ p, ∀ r ∈ R₂, ∀ r' ∈ R₂, ShFix Ar.Pl (y p) r r') →
-    a.1.det = 1 → (∀ r r', r ∉ R₂ ∨ r' ∉ R₂ → a.1 r r' = (1 : Matrix R R ℂ) r r') → sub Lk 1 (S.gl a) (Lk.φ.fam y) = Lk.φ.fam y
-  gr : ∀ k h, PolC h → (∀ᶠ j in (S.U : Filter ℕ), ∀ p, k j p ∈ Ar.St j) → ∀ x y,
-    dist (Lk.g.f (sub Lk k h x)) (Lk.g.f (sub Lk k h y)) = dist (Lk.g.f x) (Lk.g.f y)
 variable (D : Rd S s)
 variable {D}
 end

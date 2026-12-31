@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.Syzygy.LinearSystems
+public import AbcConjecture.NumberFields.Vojta.Effective.Size.Statement
 
 @[expose] public section
 

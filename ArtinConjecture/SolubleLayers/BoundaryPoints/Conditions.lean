@@ -1,7 +1,7 @@
 import ArtinConjecture.SolubleLayers.BoundaryPoints.SelmerConditions.Point
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Lifting
 import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.GaloisNumbers
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Twist
+import ArtinConjecture.SolubleLayers.BoundaryPoints.CocycleAlgebra.Values
 
 open Matrix Function Module LinearMap Filter IsLocalRing
 

@@ -71,40 +71,5 @@ theorem val (h : ∀ g, r ≤ s.sign * f g) : Θ s ∈ Val₂ 0 (r - 3 * 𝒟.D)
 
 end IsOuter
 
-variable (𝒟) in
-def box (a b a' b' : Frame) (A A' : Set G) : Ser (Ser F) := mulVar (𝒟.Y a a' A) * Ser.map C (𝒟.Y b' b A')
-
-theorem box_val : 𝒟.box a b a' b' A A' ∈ Val₂ (-𝒟.D + 0) (-𝒟.D + -𝒟.D) :=
-  Val₂.mul (Val₂.mulVar (𝒟.poles.val ..)) (Val₂.map_C (𝒟.poles.val ..))
-
-theorem _root_.GaussianFoundations.Laurent.Dirichlet.Side.val₂ (s : Side) (h : X ∈ Val₂ d r) (k : X' ∈ Val₂ e e') : s.mul X X' ∈ Val₂ (d + e) (r + e') := by
-  cases s; exacts [Val₂.mul h k, Val₂.mono (Val₂.mul k h)]
-
-theorem _root_.GaussianFoundations.Laurent.Dirichlet.Side.ev (s : Side) (l : q.n < p.n) (h : X ∈ Val₂ d r) (k : X' ∈ Val₂ e e') :
-    ev p q (s.mul X X') = s.mul (ev p q X) (ev p q X') := by
-  cases s <;> apply ev_mul l <;> in_plane
-
-variable (𝒟) in
-structure Analytic (s : Side) (a b : Frame) (X : Ser (Ser F)) (f : G → ℝ) (d e : ℝ) : Prop where
-  pole : ∃ r, X ∈ Val₂ (-d) r
-  above : Above s (𝒟.edge a b) X f e
-
-namespace Analytic
-
-theorem mul (h : 𝒟.Analytic s a b X f 0 (3 * 𝒟.D)) (o : 𝒟.IsOuter f' a' b' Θ') (c : Continuous f) (ab : a ⫫ b) (x : (a, b, X) ⫫ (a', b'))
-    (w : ∀ x ∈ A, ∀ y ∈ A', ∀ g, k (x * g * y) ≤ f (x * g * y) + s.sign * f' g) :
-    𝒟.Analytic s a b (s.mul (𝒟.box a b a' b' A A') (s.mul X (Θ' s))) k 𝒟.D (10 * 𝒟.D) := by
-  obtain ⟨_, u⟩ := h.pole
-  obtain ⟨_, v⟩ := o.mem s
-  simp only [prod_apart, apart_prod] at x
-  casesm* _ ∧ _
-  exact ⟨⟨_, Val₂.mono (s.val₂ box_val (s.val₂ u v)) (by simp) le_rfl⟩,
-    ((square_of_iso 𝒟.isIso_edge ab o.frames (by apart)).above h.above (o.above s) c (o.continuous.const_mul _) (by apart) (𝒟.poles_edge a b)
-      (𝒟.poles.image scales_mulVar a a') (𝒟.poles.map C b' b) w).mono fun _ => by linarith⟩
-
-theorem val (h : 𝒟.Analytic s a b X (fun _ => r) d e) : X ∈ Val₂ (-d) (r - e) :=
-  h.pole.elim fun _ v => mem_val₂.2 ⟨h.above.val fun _ => le_rfl, (mem_val₂.1 v).2⟩
-
-end Analytic
 end Disc
 end GaussianFoundations.Laurent.Dirichlet

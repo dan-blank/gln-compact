@@ -1,6 +1,5 @@
 import Functoriality.TensorProducts.ArchimedeanData.RealCharacterFactors
 import Functoriality.SmallRank.AutomorphicForms.Definitions.ArchimedeanPlaces
-import Functoriality.Statements.AutomorphicForms.IsobaricSums.Statement
 import Functoriality.Statements.Assembly.LocalGlobal.RegularParameters
 import Functoriality.Statements.LFunctions.CompletedLFunctions.SumsOfFamilies
 import Functoriality.Statements.LFunctions.CompletedLFunctions.EulerProductNonvanishing

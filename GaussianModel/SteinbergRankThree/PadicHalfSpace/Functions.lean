@@ -159,9 +159,6 @@ end IsInv
   obtain ⟨n, rfl | rfl⟩ := n.eq_nat_or_neg
   exacts [by simpa using a.pow n, by simpa using b.isFn.pow n]
 
-example (γ : SL(3, ℚ_[ℓ])) (a) (c : Cl) (h : c ∈ 𝕜) (n : ℤ) : IsFn 𝕜 fun z : (Fin 2 → Hs) × Cl =>
-    ((γ • z.1 0).vec 1 - c * z.2) ^ 3 / ((z.1 1).form a * c) + (z.1 0).factor γ.toGL ^ n + (ℓ : Cl) ^ 2 := by is_fn
-
 theorem region_mono : Monotone (region P) := fun _ _ l _ h =>
   ⟨fun i => (h.1 i).trans (pow_le_pow_right' one_lt_ell.le l), fun a m => (h.2 a m).trans (pow_le_pow_right' one_lt_ell.le l)⟩
 

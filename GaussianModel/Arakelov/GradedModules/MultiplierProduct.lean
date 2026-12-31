@@ -73,27 +73,9 @@ theorem Stable.back {𝒦 : Set (𝒜.Mod Λ)} (h : Stable 𝒦) : Stable (back 
 variable (H T a) in
 def entries : H.mod T a →ₗ[Λ] K.cx.V 1 → T (a + K.tw 1 • x.unit) := (Theta.image K ρ T a).subtype
 
-variable (H T a) in
-def generate : (K.cx.V 2 → T (a + K.tw 2 • x.unit)) →ₗ[Λ] H.mod T a := (Theta.mat T (Theta.term x K a 2) _ (Theta.diff K ρ 1)).rangeRestrict
-
 theorem entries_injective : Injective (entries H T a) := Subtype.val_injective
 
-theorem generate_surjective : Surjective (generate H T a) := LinearMap.surjective_rangeRestrict _
-
 theorem entries_act (h : f ∈ 𝒜.deg (b - a)) (z i) : entries H T b ((H.mod T).act a b (H.incl f) z) i = T.act _ _ (ρ.copy f) (entries H T a z i) := H.act_incl T h z i
-
-theorem hom_generate (φ : S.Hom T) (z) : H.hom φ a (generate H S a z) = generate H T a (φ _ <| z ·) := entries_injective (funext fun _ => Theta.hom_mat ..)
-
-theorem act_generate (h : f ∈ 𝒜.deg (b - a)) (z) : (H.mod T).act a b (H.incl f) (generate H T a z) = generate H T b (T.act _ _ (ρ.copy f) <| z ·) := by
-  classical
-  have d := Theta.Has.diagonal (ι := K.cx.V 2) (ρ.copy_mem h)
-  have e : H.val (H.incl f) = .diagonal (fun _ => ρ.copy f) * Theta.diff K ρ 1 := (H.val_incl f).trans <| Matrix.ext fun i j => by
-    rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
-    exact Theta.toric_induction (C := fun _ g => Commute (Theta.eval x ρ.const g) (ρ.copy f)) (by simp) (by simp [ρ.commute])
-      (fun _ _ _ p q => by simpa using p.add_left q) (fun _ j _ p => by simpa using p.mul_left (x.central j _)) (K.cx.maps 1 i j)
-  refine entries_injective ((H.act_eq T (H.incl_mem h) _ (k := z) rfl).trans ?_)
-  rw [e, ← Theta.mat_mat T d.maps (Theta.maps_diff K ρ b 1)]
-  exact congrArg (Theta.mat ..) (funext fun i => (Theta.mat_apply ..).trans ((Fintype.sum_eq_single i (by simp +contextual)).trans (by simp)))
 
 theorem mem_back {𝒦 : Set (𝒜.Mod Λ)} (h : ρ.Closed 𝒦) (k : T ∈ 𝒦) : H.mod T ∈ back H ⁻¹' 𝒦 := by
   refine h.sub (S := back H (H.mod T)) (T := .pi fun _ : K.cx.V 1 => (T.comap ρ.map (·)).twist (K.tw 1 • x.unit))
@@ -111,11 +93,6 @@ theorem rank_le (h : f ∈ 𝒜.deg (b - a)) : rank a b (H.mod T) μ (H.incl f) 
 
 theorem length_le : (H.mod T).length μ a ≤ card (K.cx.V 1) * T.length μ (a + K.tw 1 • x.unit) := by
   simpa only [map_one, rank_one] using rank_le (H := H) (T := T) (a := a) (b := a) μ (cast 𝒜.one_mem)
-
-theorem generate_le (I J : Submodule Λ (T _)) {I' J' : Submodule Λ _} (onto : ∀ z ∈ I', ∃ y, (∀ i, y i ∈ I) ∧ generate H T a y = z)
-    (mem : ∀ y, (∀ i, y i ∈ J) → generate H T a y ∈ J') : μ I' J' ≤ card (K.cx.V 2) * μ I J := by
-  rw [← nsmul_eq_mul, ← card_univ, ← sum_const, ← μ.pi]
-  exact μ.le_of_onto (generate H T a) (by simpa using onto) (by simpa using mem)
 
 variable (H) in
 @[simps] def central (s : 𝒜.Central) : H.graded.Central := ⟨_, _, H.incl_mem s.mem, H.central s.comm⟩

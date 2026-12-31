@@ -1,5 +1,9 @@
 import GaussianModel.Foundations.Moduli.Primes
-import GaussianModel.Foundations.Moduli.Tangent
+import GaussianModel.Foundations.Moduli.Tripod.Main
+import GaussianModel.Foundations.Moduli.Subcurve.Swaps
+import GaussianModel.Foundations.Moduli.Integers.Fields
+import GaussianModel.Foundations.Nullstellensatz.CocycleCorrection.Complements
+import GaussianModel.Foundations.Lines.Main
 import GaussianModel.Foundations.Moduli.Regular.Main
 import GaussianModel.Foundations.Moduli.Regular.Flat
 import GaussianModel.Foundations.Moduli.Germ.Main
@@ -10,7 +14,6 @@ import GaussianModel.Foundations.Moduli.Integers.Main
 import GaussianModel.Foundations.Moduli.Matrices.Geometry
 import GaussianModel.Foundations.Moduli.Height.Main
 import GaussianModel.Foundations.Moduli.PrimeMultiplicityOne.Main
-import GaussianModel.Foundations.Moduli.HeightUniqueness.Main
 import GaussianModel.Foundations.Moduli.Integers.Enlargement
 import GaussianModel.Foundations.Motives.Crossings.LocalBounds
 import GaussianModel.Foundations.Nullstellensatz.Flat.Main

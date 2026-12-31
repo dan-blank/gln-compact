@@ -1,4 +1,3 @@
-import ForMathlib.LinearAlgebra.MatrixPolynomial
 import ForMathlib.Growth.Scale
 
 namespace Matrix

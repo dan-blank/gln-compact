@@ -3,7 +3,11 @@ import ZilberPink.Modular.Statement
 import ZilberPink.Modular.Reduction.Statement
 import ZilberPink.ModularCurves.Defs
 import ZilberPink.ModularCurves.JInvariant.ModularPolynomial
-import ZilberPink.ModularCurves.GeneralField.ReductionStatements
+import ZilberPink.ModularCurves.GeneralField.Statements
+import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfCyclicSubgroup
+import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
+import AbelianVarieties.IsogenyEstimate.Velu.Part02
+import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import ZilberPink.ModularCurves.GeneralField.EmbeddingExtension
 import ZilberPink.Modular.AxSchanuel.Statement
 

@@ -33,12 +33,4 @@ theorem Chart.kernel_site_one {τ : Scale} {A : Type*} [Zero A] [One A] (s) : (s
     congr($(𝓦.act_congr (.site _ s) (.of_found a.2) (.of_found b.2) (Nat.hyperfilter_le_atTop h)) (fun _ => u) ())
   deg_graph {a _} h := 𝓦.deg_graph _ (.of_found a.2) (.of_found h)
 
-class ExistsChargedBitsAllSizes : Prop where
-  out (K : Type) [Field K] [NumberField K] : ∃ (L : Lin) (_ : World L) (𝓦 : Wide .factorial K L), 𝓦.unit = 1 ∧ (Neutral : Class L).HasSwaps ∧
-    ∃ (B : GaussianFoundations.Statement.BitPermutationGraphs L) (C : ℝ), ∀ ξ, TestsBoundedBy.HasKurtosisBound C (B.q ξ)
-
-class WideGaussian : Prop where
-  out : ∃ C : ℝ, ∀ (K : Type) [Field K] [NumberField K], ∃ (L : Lin) (_ : World L) (𝓦 : Wide .factorial K L) (B : GaussianFoundations.Statement.BitPermutationGraphs L),
-    𝓦.unit = 1 ∧ (∀ ξ, TestsBoundedBy.HasKurtosisBound C (B.q ξ)) ∧ (Neutral : Class L).HasSwaps ∧ HasReadings L
-
 end Maass

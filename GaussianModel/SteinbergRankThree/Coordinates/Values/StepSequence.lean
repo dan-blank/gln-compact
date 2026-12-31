@@ -45,13 +45,6 @@ theorem hasIntegral : p.label.HasIntegral (p.stepAt 𝒜 z ζ) (p.valueOver 𝒜
 
 theorem on_valueOver (o : p.In (On S)) : On S (p.valueOver 𝒜 z ζ) := (p.hasIntegral 𝒜 hz ζ).mem (On.closed S) o.label (p.on_stepAt 𝒜 hz ζ o.sub)
 
-theorem map_stepAt {K' : Lin} [Tensor K'] [Complete K'] (j : SitedFieldEmbedding K K') (τ) : j (p.stepAt 𝒜 z ζ τ) = (p.map j).stepAt (𝒜.map j) z ζ τ :=
-  (map_step 𝒜 j hz (p.degreeAt_pos τ) (p.isProblem τ ζ)).trans (congrArg _ (range_comp ..).symm)
-
-theorem map_valueOver {K' : Lin} [Tensor K'] [Complete K'] (j : SitedFieldEmbedding K K') : j (p.valueOver 𝒜 z ζ) = (p.map j).valueOver (𝒜.map j) z ζ := by
-  have := (p.hasIntegral 𝒜 hz ζ).image j
-  simp only [p.map_stepAt 𝒜 hz] at this; exact this.eq.symm
-
 theorem stepAt_smul {c : F} (hc : c ≠ 0) : p.stepAt 𝒜 (c • z) (c • ζ) = p.stepAt 𝒜 z ζ := funext fun τ => step_congr fun β Y => by
   have k {M} (h) := count_smul 𝒜 (z := z) (w := p.degreeAt τ) (M := M) h hc
   intro b; rw [← k (p.isProblem τ ζ), ← k ((p.isProblem τ ζ).insert (μ := ⟨0, β, Y⟩) b)]

@@ -69,11 +69,6 @@ theorem idem_mem_realAdeles (S : Set ℕ) : idem {v : Option (Place k) | under v
   rw [e, map_mul, map_pow, val_natCast hq]
   exact mul_le_of_le_one_right' (isInt_intCast c v)
 
-theorem exists_int_sub_isMul (h : x ∈ realAdeles k) (hx : IsInt x) (hq : q ≠ 0) : ∃ a : ℤ, IsMul q (x - (a : Adele k)) := by
-  obtain ⟨a, ha⟩ := (mem_realAdeles_iff.1 h).2 q hq
-  obtain ⟨b, rfl⟩ := (isInt_ratCast_iff (k := k) (a := a)).1 (by simpa using hx.sub ha.isInt)
-  exact ⟨b, by simpa using ha⟩
-
 theorem existsUnique_rat (h : x ∈ realAdeles k) :
     ∃! a : ℚ, IsInt (x - principal k a) ∧ x.1.re - a ∈ Set.Ico (0 : ℝ) 1 := by
   obtain ⟨a, ha⟩ := (mem_realAdeles_iff.1 h).2 1 one_ne_zero

@@ -1,5 +1,4 @@
 import GaussianModel.QuaternionForms.Spectral.SpectralParts.TensorPowers
-import GaussianModel.QuaternionForms.Spectral.Potential.Results
 
 noncomputable section
 namespace QuaternionForms

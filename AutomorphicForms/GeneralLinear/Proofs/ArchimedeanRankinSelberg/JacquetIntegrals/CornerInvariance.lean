@@ -9,8 +9,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 
 variable {i l : ℕ}
 
-example : OpensMeasurableSpace (GL (Fin i) ℝ) := inferInstance
-
 lemma blockDiag_mul_blockDiag₃ (a c : GL (Fin i) ℝ) (b d : GL (Fin l) ℝ) : bl a b * bl c d = bl (a * c) (b * d) := by
   ext1; simp [bl, fromBlocks_multiply]
 

@@ -653,12 +653,6 @@ theorem w₁_eq : eOne γ' γ ≫ A''.g = presentationToModelFibreProduct γ' γ
   simp only [presentationToModelFibreProduct, Category.assoc, γ'.w₁, pullback.lift_fst_assoc]
 theorem w₂_eq : eTwo γ' γ ≫ A.g = presentationToModelFibreProduct γ' γ ≫ aTwo γ' γ := by
   simp only [presentationToModelFibreProduct, Category.assoc, γ.w₂, pullback.lift_snd_assoc]
-example : IsProper (aOne γ' γ) := inferInstance
-example : IsProper (aTwo γ' γ) := inferInstance
-example : IsFinite (eOne γ' γ) := inferInstance
-example : Etale (eOne γ' γ) := inferInstance
-example : IsFinite (eTwo γ' γ) := inferInstance
-example : Etale (eTwo γ' γ) := inferInstance
 end CorrespondenceFibreProduct
 end NearbyCycles
 end

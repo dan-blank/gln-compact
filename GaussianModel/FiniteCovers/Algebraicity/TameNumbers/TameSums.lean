@@ -66,9 +66,6 @@ theorem sum_add (hf : Internal f := by fun_prop) (hg : Internal g := by fun_prop
 theorem sum_const_mul (a : I.K) (hf : Internal f := by fun_prop) : (n.sum fun j => a * f j) = a * n.sum f := by
   simp only [sum, n.range.mean_const_mul a hf, mul_left_comm]
 
-theorem sum_neg (hf : Internal f := by fun_prop) : (n.sum fun j => -f j) = -n.sum f := by
-  simp only [sum, n.range.mean_neg hf, mul_neg]
-
 theorem sum_mono (h : ∀ j < n, f j ≤ g j) (hf : Internal f := by fun_prop) (hg : Internal g := by fun_prop) :
     n.sum f ≤ n.sum g := by
   rcases eq_zero_or_pos n with rfl | pos
@@ -105,11 +102,6 @@ theorem _root_.FiniteCoverTheory.DivisibilityMarkings.Family.mean_sum (s : Famil
     (s.mean fun x => n.sum fun j => F x j) = n.sum fun j => s.mean fun x => F x j := by
   simp only [sum]
   rw [s.mean_const_mul _, s.mean_comm _]
-
-theorem sum_comm (m : I.N) {F : I.N → I.N → I.K} (h : (Internal fun z : I.N × I.N => F z.1 z.2) := by fun_prop) :
-    (n.sum fun j => m.sum fun k => F j k) = m.sum fun k => n.sum fun j => F j k := by
-  rw [sum, Family.mean_sum _ _, ← sum_const_mul _ _]
-  rfl
 
 theorem _root_.FiniteCoverTheory.DivisibilityMarkings.Family.ae_forall (s : Family X) (n : I.N) {F G : X → I.N → I.K} (h : ∀ j < n, ∀ᶠ x in s.ae, F x j ≤ G x j)
     (hF : (Internal fun z : X × I.N => F z.1 z.2) := by fun_prop) (hG : (Internal fun z : X × I.N => G z.1 z.2) := by fun_prop) :

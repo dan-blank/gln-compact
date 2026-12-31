@@ -51,29 +51,12 @@ def Has (m : Matrix U V (Toric R r)) : Prop := (m.map (down S)).map (up S) = m
 
 variable {S} {f : Matrix U V (Toric R r)} {d : Matrix V W (Toric R r)}
 
-theorem maps (h : (toric R r).Maps a b f) : (toric S r).Maps a b (f.map (down S)) := fun i j => changeCoefficients_mem _ (h i j)
-
 theorem ext {m n : Matrix U V (Toric S r)} (h : m.map (up S) = n.map (up S)) : m = n := Matrix.map_injective (Function.LeftInverse.injective (down_up S)) h
 
 variable (R) in
 def large : Filter (Subalgebra Qbar R) := .countableGenerate (Set.range fun t => {S | t ∈ S})
 
 instance : CountableInterFilter (large R) := by unfold large; infer_instance
-
-variable (f) in
-theorem has : ∀ᶠ S in large R, Has S f := by
-  have this (f : Toric R r) : ∀ᶠ S in large R, f ∈ (up S).range := by
-    induction f using TensorProduct.inductionOn with
-    | add _ _ p q => exact (p.and q).mono fun _ h => add_mem h.1 h.2
-    | tmul t p => exact mem_of_superset (CountableGenerateSets.basic ⟨t, rfl⟩) fun _ h => ⟨⟨t, h⟩ ⊗ₜ p, rfl⟩
-  exact (eventually_all.2 fun i => eventually_all.2 fun j => this (f i j)).mono fun S h => Matrix.ext fun i j => by obtain ⟨_, e⟩ := h i j; simp [← e, down_up]
-
-theorem splits (h : (toric R r).Splits c a b e f d) : ∀ᶠ S in large R, (toric S r).Splits c a b e (f.map (down S)) (d.map (down S)) := by
-  choose u v p q w using h.out
-  filter_upwards [has f, has d, eventually_all.2 (has <| u ·), eventually_all.2 (has <| v ·)] with S x y x' y'
-  unfold Has at *
-  refine ⟨maps h.1, maps h.2, ext (by rw [Matrix.map_mul, x, y, h.3]; simp), fun j => ⟨_, _, maps (p j), maps (q j), ext ?_⟩⟩
-  rw [Matrix.map_add _ (map_add _), Matrix.map_mul, Matrix.map_mul, x, y, x', y', w]; simp [Scale.pow, up]
 
 end Descent
 end Arakelov.Theta.Core

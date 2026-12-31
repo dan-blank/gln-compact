@@ -127,13 +127,7 @@ theorem ext_on {u : E.obj ⟶ E'.obj} {v : E'.obj ⟶ E''.obj} {w} (e : (ShortCo
   choose y l using l
   exact ⟨X, 𝟙 _, inferInstance, ∑ x, y x ≫ P.π a x, Q.ext fun _ => by simp [p, P.π_ι_assoc, ← h, reassoc_of% l, ← Q.π_ι, Q.sum]⟩
 
-def Maps (u : R) : Prop := ∀ a b, ∀ s ∈ A.hom a b, ∀ x z, ∑ y, τ.act a b y z s * u * ρ.act a a x y 1 = u * ρ.act a b x z s
-
 variable {ρ τ} {u : R}
-
-variable (E) in
-theorem Maps.exists_hom (h : Maps ρ τ u) : ∃ f : ρ.on E ⟶ τ.on E, ∀ a x, f.app a ≫ (τ.frame E).ι a x = (ρ.frame E).ι a x ≫ E.hom u :=
-  Presents.exists_hom _ _ _ fun a b s m x z => by simp [E.hom_comp, ← h a b s m]
 
 end Action
 

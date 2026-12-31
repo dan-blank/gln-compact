@@ -16,7 +16,6 @@ instance chr : CharP (kl l) l := (CharP.charP_iff_prime_eq_zero Fact.out).2 (by
   rw [← map_natCast (residue (Ol l))]; exact LocalLiftingRing.res_eq_zero.2 (by simpa using LocalLiftingRing.norm_natCast_lt_one_and_ne_zero.1))
 def zk (l : ℕ) [Fact l.Prime] : ZMod l →+* kl l := ZMod.castHom dvd_rfl _
 variable {D : Subgroup G}
-def hm {ψ : G → (Ol l)ˣ} (h : IsOpenKernelHom D ψ) : D →* (Ol l)ˣ := MonoidHom.mk' (fun g => ψ g) fun a b => h.1 _ a.2 _ b.2
 lemma fin_q {D' : Subgroup D} (op : EventuallyNearOne D fun g => ∀ h : g ∈ D, ⟨g, h⟩ ∈ D') : Finite (D ⧸ D') := by
   obtain ⟨N, fN, h⟩ := nr_iff.1 op
   have := WeilDeligneTheory.finiteIndex_gal_of_finiteDimensional N

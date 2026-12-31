@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.PresentedModules.Defs
+import GaussianModel.FormsAsCovers.GenericFibre.TestFunctions.Defs
 import GaussianModel.FormsAsCovers.GenericFibre.TestFunctions.CrossingNumbers
 
 set_option backward.isDefEq.respectTransparency false

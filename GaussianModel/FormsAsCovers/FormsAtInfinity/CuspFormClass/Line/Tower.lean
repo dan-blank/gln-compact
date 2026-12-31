@@ -30,14 +30,6 @@ def IsExact (ζ : ℕ → Tests.Poly X) (N B : ℝ) (S : Sheaves X) : Prop := �
 
 variable [NeZero d] [Divisors X]
 
-variable (d) in
-def AtScales (γ Z : X → ℝ) (Q : ℝ → Sheaves X → Prop) : Prop := ∃ H₁ : X → ℝ, IsConvex H₁ ∧ ∀ (K : Type) [OpField K] [Algebra ℚ K], ∀ᶠ T in towers K X d,
-  ∀ N ≥ (1 : ℝ), ∀ H : T.space.Convex, H.1 - (H₁ + N • Z) ∈ T.space.Convex →
-    ∃ m : γ ∈ Tests.Space.under H, ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], Q N (thick T H ⟨γ, m⟩ R)
-
-theorem AtScales.mono {γ Z : X → ℝ} {Q Q'} (h : AtScales d γ Z Q) (l : ∀ N ≥ 1, ∀ S, Q N S → Q' N S) : AtScales d γ Z Q' :=
-  h.imp fun _ h => ⟨h.1, fun K _ _ => (h.2 K).mono fun _ k N one H m => (k N one H m).imp fun _ x R _ _ _ => l N one _ (x R)⟩
-
 end
 
 end FormsAsCovers.Infinity.True

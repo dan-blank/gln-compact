@@ -104,8 +104,6 @@ theorem _root_.Arakelov.Current.Region.Apart.isExact {G : Type} [AddCommGroup G]
 
 theorem IsToric.mem (h : 𝔓.IsToric P U w L) {f : τ → A} {t : ℚ} (s : Y.Small (t • .unit) f) (a) : ∀ v ∈ L a, 𝔓.act P f * v ∈ L (a + t) := h.stable.mem (s.mem (rat_mem t)) a
 
-theorem IsToric.mono (h : 𝔓.IsToric P U w L) {n} (l : n ≤ w) : 𝔓.IsToric P U n L := { h with exact k _ := h.exact k (by omega) }
-
 theorem eventually_times (𝔓 : Infinite τ γ E) (s : Splits p q) (w) : ∀ᶠ n in atTop, ∀ {X} {U V : Region X} {P : Sample X Y τ} {P' P'' L L'}, U.Apart V → P.Over p P' → P.Over q P'' →
     𝔓.IsToric P' U n L → 𝔓.IsToric P'' V n L' → 𝔓.Inside P (U ⊔ V) → 𝔓.IsToric P (U ⊔ V) w fun a => U.times V (L a) (L' a) := by
   obtain ⟨r, e, onto⟩ : ∃ (r : ℕ) (e : Fin (r + 1) → Fin (card σ' + 1) × Fin (card σ'' + 1)), Surjective e := ⟨(card σ' + 1) * card σ'' + card σ', _, finProdFinEquiv.symm.surjective⟩

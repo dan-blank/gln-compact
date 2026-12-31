@@ -1,6 +1,5 @@
 import AnabelianGeometry.Foundations.Statements.MarkedLines.PlaceReduction
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.Statements
-import AnabelianGeometry.Foundations.FundamentalGroups.CyclicCoverFiniteness.Statement
 
 namespace PadicSections
 namespace G

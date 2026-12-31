@@ -1,4 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.SmoothAlgebraRegularStalks
+import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 400000

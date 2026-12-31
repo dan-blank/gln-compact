@@ -1,6 +1,6 @@
 import GaussianModel.SteinbergRankThree.Frames.ReaderField.GenericTranslates
 import GaussianModel.SteinbergRankThree.Shimura.ShimuraReciprocity
-import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.FaithfulAction
+import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.Main
 import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.Main
 
 noncomputable section

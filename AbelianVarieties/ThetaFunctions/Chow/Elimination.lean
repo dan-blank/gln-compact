@@ -1,4 +1,4 @@
-import AbelianVarieties.ThetaFunctions.Chow.Defs
+import AbelianVarieties.ThetaFunctions.Chow.Cone
 
 set_option linter.unusedSectionVars false
 namespace AnalyticThetaSeries.K

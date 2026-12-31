@@ -119,21 +119,6 @@ theorem measurable_error : Measurable (error V P X m ρ M h) := measurable_of_Ii
 
 end
 
-theorem Compares.sup (c : Compares V P X m ρ M h g b) {S} (o : Lies 𝒜.sitesᶜ M) (s : Lies S M) (r : On (𝒜.sites ∪ X.sites ∪ S)ᶜ R) (l : Layer 𝒜 e L L')
-    (z : 0 ≤ h) (x : twist h M ⊔ sub R ≤ L') (y : twist h L ≤ M ⊔ sub R) : |gap V P X m ρ ⊥ L L' g| ≤ e * (1 - rk R) * b := by
-  have ⟨_, _, _, _, _⟩ := l
-  have := V.lies_polyLat m ρ
-  have E {N} (a : L' ≤ N) (b : N ≤ L) : N = N ⊓ twist (-h) M ⊔ sub R := by
-    rw [inf_sup_assoc_of_le _ ((le_sup_right.trans x).trans a), inf_of_le_left (b.trans (by simpa using twist_le_iff.1 y))]
-  have k {ι : Type} [Finite ι] (A B : K.Mod ι) (R J : K.Sub ι) : len (A ⊔ sub R) (B ⊔ sub R ⊔ sub J) = len A (B ⊔ sub (J ⊔ R)) := by
-    rw [len_sup_of_le (le_sup_of_le_left le_sup_right), Hom.map_sup, sup_right_comm, sup_assoc]
-  convert c s r (L := L ⊓ twist (-h) M) (L' := L' ⊓ twist (-h) M) ⟨l.nonneg, inf_le_inf_right _ l.le,
-    (Hom.map_inf ..).trans_le (inf_le_inf l.ge (twist_le _ l.nonneg)), by sites, by sites⟩
-    (le_inf (le_sup_left.trans x) (twist_le_twist (by linarith) le_rfl)) (twist_le_iff.2 inf_le_right) using 2
-  conv_lhs => rw [E l.le le_rfl, E le_rfl l.le]
-  rw [gap_bot, sup_smul_eq, sup_smul_eq]
-  simp only [sub_smul_eq, V.span_polyLat, top_inf_eq, k, gap, jetLen, tubeLen]
-
 variable {H : Heights 𝓛.toFunctions} {O : Origin V} (S : Sheets H O) (link : O.Linked) {k : ℕ}
 include link
 

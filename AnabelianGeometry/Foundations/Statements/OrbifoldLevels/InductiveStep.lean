@@ -1,4 +1,7 @@
-import AnabelianGeometry.Foundations.Statements.OrbifoldLevels.Defs
+import AnabelianGeometry.Foundations.Statements.FreeGroups.NonconstantTripod
+import AnabelianGeometry.Foundations.Statements.MarkedExtensions.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.ProLQuotient.AdmissibleSubgroups
+import AnabelianGeometry.Foundations.Statements.Places.Basic
 
 namespace PadicSections
 namespace G

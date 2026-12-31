@@ -52,12 +52,6 @@ def CalcAdic : Prop :=
           KillsAt p n s k z (fun i => MvPolynomial.map σ (ρ i)) pl g τ γ
 end Calculus
 
-def HoldsWith (P : ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) [Fintype ι] [Fintype κ], ℕ → ℕ → ℕ → ℕ → ℝ → Prop)
-    (B : ℕ → ℕ) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ) (J : ℝ), Fintype.card ι ≤ k →
-    Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k → threshold (B k) F ≤ J → P F ι κ n s k (B k) J
-
-def CalcOneWith (B : ℕ → ℕ) : Prop := HoldsWith (fun F _ _ ι κ _ _ => CalcOne F ι κ) B
 section Mirror
 variable {ι V : Type} [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (N : ℝ) (y : V → ι → Witt p)
 def mirror : Letter ι V → Submodule (JetTheory.Kb p) (TruncatedDistribution p dep (JetTheory.Kb p) N)

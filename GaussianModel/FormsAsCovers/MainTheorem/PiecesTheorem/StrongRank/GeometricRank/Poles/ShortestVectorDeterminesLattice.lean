@@ -90,13 +90,6 @@ theorem IsPure.green_zero [NeZero d] {s M σ} {c : Chain d} (k : IsPure s M σ c
   exact k.plain.2.green_zero k.turns.2 (c.mirror_mirror.symm ▸ k.plain.1) (k.turns.1.hasRealLine k.plain.1.sharp line).2
     (fun σ => by_contra fun k => line (c.hasRealLine_core (c.inTube_mirror.1 (inTube_of_mem (densityTime_ne_zero.1 k).some_mem)))) tidy.1
 
-theorem exists_ratio [NeZero d] (s M) (φ : Test (Fin d) ℝ) : ∃ C, ∀ ⦃σ⦄ ⦃c : Chain d⦄, IsPure s M σ c → densityTime c σ ≠ 0 → |c.G φ / densityTime c σ| ≤ C := by
-  obtain ⟨ψ, tidy, same⟩ := exists_tidy φ
-  obtain ⟨u, summable, bound⟩ := exists_decay ψ (Real.exp_pos ((-s - 1 / 10) / d))
-  refine ⟨∑' v, u v, fun σ c k on => ?_⟩
-  obtain ⟨_, -, O, x, -, mem, sum⟩ := k.plain.1.exists_orbit k.turns.1 k.plain.2 on k.only
-  exact same c ▸ (sum ψ tidy.1 tidy.2).norm_le_of_bounded summable.hasSum fun v => bound v _ (by rw [(mem v).2.1, norm_node]; gcongr; linarith only [le_of_abs_le k.near])
-
 set_option maxHeartbeats 800000 in
 theorem exists_part [NeZero d] (s M) (φ : Test (Fin d) ℝ) (pos : 0 < θ) : ∃ χ, ∀ ⦃σ⦄ ⦃c : Chain d⦄, IsPure s M σ c → |c.G χ - max (c.G φ) 0| ≤ 2 * θ * densityTime c σ := by
   classical

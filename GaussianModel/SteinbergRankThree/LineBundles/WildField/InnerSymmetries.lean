@@ -41,8 +41,6 @@ def gen (S : Set Site) : Set (Perm Site → Op Z.N) :=
 def test (S : Set Site) : Set (Perm Site → Z.N.Sub Unit) :=
   {X | ∃ I P, 𝒯.Mem I P ∧ sites I ⊆ S ∧ On S P ∧ X = fun g => Z.pr (g • I) (perm g P)}
 
-theorem κ_mem {a : Bop K} (o : a.On S) : (fun g : Perm Site => Z.κ (g • a)) ∈ Z.gen S := ⟨a, 1, o, by simp⟩
-
 variable [SaturatedField K]
 
 theorem inner (g : Perm Site) {R : Set Site} (c : R.Countable) (f : ∀ s ∈ R, g s = s) : ∃ l : Filter (Perm Site → Op Z.N),

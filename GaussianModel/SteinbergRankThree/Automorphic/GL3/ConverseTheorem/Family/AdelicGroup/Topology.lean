@@ -28,15 +28,6 @@ instance : Countable (global k n) :=
 
 @[fun_prop] theorem continuous_entry (i j) : Continuous fun g : G k n => g i j := Units.continuous_val.matrix_elem i j
 
-theorem continuous_G_iff {X : Type*} [TopologicalSpace X] {f : X → G k n} :
-    Continuous f ↔ (∀ i j, Continuous fun x => f x i j) ∧ ∀ i j, Continuous fun x => (f x)⁻¹ i j :=
-  ⟨fun h => ⟨fun i j => (continuous_entry i j).comp h, fun i j => (continuous_entry i j).comp h.inv⟩,
-    fun h => Units.continuous_iff.2 ⟨continuous_matrix h.1, continuous_matrix h.2⟩⟩
-
-theorem continuous_generic (h : Continuous ψ) : Continuous (generic ψ : G k n → ℂ) := by
-  unfold generic
-  exact continuous_subtype_val.comp (h.comp (by fun_prop))
-
 @[fun_prop] theorem continuous_infPart : Continuous (infPart : G k n → _) := Continuous.units_map _ (continuous_id.matrix_map continuous_fst)
 
 @[fun_prop] theorem continuous_locPart (v) : Continuous (locPart v : G k n → _) :=
@@ -96,13 +87,6 @@ theorem Grp.isClosed_pattern (P : Fin n → Fin n → Prop) : IsClosed {g : G k 
   isClosed_entries (C := fun i j => {x | P i j → x = (1 : G k n) i j}) fun i j => by by_cases h : P i j <;> simp [h]
 
 theorem isClosed_Uni : IsClosed (Uni k n : Set (G k n)) := isClosed_pattern _
-theorem isClosed_Rad : IsClosed (Rad k n r : Set (G k n)) := isClosed_pattern _
-theorem isClosed_Corner : IsClosed (Corner k n : Set (G k n)) := isClosed_pattern _
-
-theorem isClosed_At (S) : IsClosed (SubgroupAtPlaces k n S : Set (G k n)) := by
-  rw [show (SubgroupAtPlaces k n S : Set (G k n)) = {g | part S g = g} from Set.ext fun _ => mem_At_iff_part]
-  exact isClosed_eq (continuous_part S) continuous_id
-
 theorem isClosed_real [IsImaginaryQuadratic k] : IsClosed (real k n : Set (G k n)) := by
   rw [show (real k n : Set (G k n)) = {g : G k n | ∀ i j, g i j ∈ realAdeles k} from Set.ext fun _ => mem_real_iff]
   exact isClosed_entries fun _ _ => isClosed_realAdeles
@@ -207,21 +191,6 @@ theorem exists_compact_Uni [IsImaginaryQuadratic k] : ∃ C ⊆ (Uni k n : Set (
   refine ⟨_, fun _ h => h.1, isCompact_Uni hC, fun u hu => ?_⟩
   obtain ⟨γ, h1, h2, h3⟩ := exists_reduce le_top (fun x _ => h x) hu fun _ _ => trivial
   exact ⟨γ, ⟨mem_global_iff.2 h2, h1⟩, mul_mem h1 hu, h3⟩
-
-theorem exists_compact_Rad [IsImaginaryQuadratic k] (r) : ∃ C ⊆ (Rad k n r : Set (G k n)), IsCompact C ∧
-    ∀ u ∈ Rad k n r, ∃ γ ∈ global k n ⊓ Rad k n r, γ * u ∈ C := by
-  obtain ⟨C, hC, h⟩ := exists_cocompact k
-  choose f h1 h2 using h
-  refine ⟨_, Set.inter_subset_right, (isCompact_Uni (hC.insert 0)).inter_right isClosed_Rad, fun u hu => ?_⟩
-  obtain ⟨γ, -, e⟩ := exists_Uni (fun i j : Fin n => if i < r ∧ r ≤ j then -f (u i j) else (1 : G k n) i j)
-    fun i j l => ite_eq_right (by omega)
-  have hγ : γ ∈ Rad k n r := fun i j l => (e i j).trans (ite_eq_right l)
-  refine ⟨γ, ⟨mem_global_iff.2 fun i j => ?_, hγ⟩, ⟨Rad_le_Uni (mul_mem hγ hu), fun i j l => ?_⟩, mul_mem hγ hu⟩
-  · rw [e]; split_ifs; exacts [neg_mem (h1 _), one_entry_mem (principal k).range i j]
-  · by_cases c : i < r ∧ r ≤ j
-    · rw [coe_mul_of_mem_Rad hγ hu, Matrix.sub_apply, Matrix.add_apply, e, ite_eq_left c, Matrix.one_apply_ne l.ne, sub_zero, neg_add_eq_sub]
-      exact .inr (h2 _)
-    · exact .inl ((mul_mem hγ hu i j c).trans (Matrix.one_apply_ne l.ne))
 
 theorem exists_compact_real_Uni [IsImaginaryQuadratic k] : ∃ C ⊆ ((real k n ⊓ Uni k n : Subgroup _) : Set (G k n)), IsCompact C ∧
     ∀ u ∈ real k n ⊓ Uni k n, ∃ γ ∈ global k n ⊓ (real k n ⊓ Uni k n), γ * u ∈ C := by

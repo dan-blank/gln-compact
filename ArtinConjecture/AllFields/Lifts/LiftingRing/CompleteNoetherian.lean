@@ -221,15 +221,4 @@ theorem good : Good b S (universalLift n b S) ∧ (oIdeal b.frame (universalLift
   rw [RingHom.ker, ← Ideal.map_le_iff_le_comap, oIdeal_map, e, oIdeal_le]
   simp
 
-theorem nil_of_loc [IsLocalRing R] (h : IsLocLift b S P) (f : R →+* R') {m : ℕ} (l : maximalIdeal R ^ m ≤ RingHom.ker f) :
-    IsNilLift b S (P.map f) := by
-  let _ := f.toAlgebra
-  have N {x} (a : x ∈ maximalIdeal R) : IsNilpotent (f x) := ⟨m, by simpa using l (Ideal.pow_mem_pow a m)⟩
-  have C {u : F.G → R} (c : IsCont R u) : IsCont ℤ fun g => f (u g) := isCont_int_iff.2 ((IsLocallyConstant.iff_eventually_eq _).2 fun g =>
-    (isCont_self_iff.1 c m g).mono fun _ a => (RingHom.sub_mem_ker_iff f).1 (l a))
-  exact { h.1.map' (.id R) le_rfl f fun _ => rfl with
-    cont_y := fun i k => C (h.cont_y i k), cont_e := fun j => C (h.cont_e j)
-    nil_p := by simpa using N h.2
-    nil := fun c => by simpa [map_o] using N (h.3 c) }
-
 end ArtinAllFields.GaloisLifts.LiftingRing.Nil

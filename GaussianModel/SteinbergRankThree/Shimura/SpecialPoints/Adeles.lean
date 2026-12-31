@@ -88,12 +88,6 @@ theorem isHomeomorph_sum {b : Fin 3 → D} (h : Function.Bijective fun a : Fin 3
       fun a => funext (by simp [k, v]),
     fun u => denseRange_addr.induction_on u (isClosed_eq (by fun_prop) (by fun_prop)) (by simp [k, v]), by fun_prop⟩
 
-theorem isClosedEmbedding_away : Topology.IsClosedEmbedding x.away := by
-  obtain ⟨l, e⟩ := x.incl.toLinearMap.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 x.incl_injective)
-  obtain ⟨f, c, v⟩ := x.extend_toField l
-  exact LeftInverse.isClosedEmbedding (fun u => x.denseRange_algebraMap.induction_on u (isClosed_eq (by fun_prop) (by fun_prop))
-    fun a => by simpa [v] using LinearMap.congr_fun e a) c x.continuous_away
-
 theorem exists_away_eq {y : Addr} (h : ∀ a, Commute y (addr (x.incl a))) : ∃ u, x.away u = y := by
   obtain ⟨a, i⟩ := x.exists_generator
   let d := LinearMap.mulRight E (x.incl a) - LinearMap.mulLeft E (x.incl a)

@@ -31,18 +31,6 @@ def second (φ : X.A →ₗ[k] k) : (X.prod X).A →ₗ[k] X.A := evalFst φ ∘
 
 @[simp] theorem second_left (φ : X.A →ₗ[k] k) (f a) : second φ (f * left a) = second φ f * a := by simp [second]
 
-namespace Frame
-variable (F : Frame X d) {g g' : X.G}
-
-theorem second_gather (φ) (v : F.V g → X.A) : second φ (F.gather v) = ∑ q, φ (v q) • F.vec g q := by simp [gather_eq, second, mul_comm (right _), Algebra.smul_def]
-
-include F
-theorem eq_of_cov {a b} (p : a ∈ X.deg g) (q : b ∈ X.deg g) (h : ∀ φ : X.A →ₗ[k] k, φ a = φ b) : a = b := by rw [← F.sum p, ← F.sum q]; simp only [h]
-
-end Frame
-
-theorem second_deg {g g' f} (m : f ∈ (X.prod X).deg (g, g')) (φ) : second φ f ∈ X.deg g := GaussianVarieties.Jets.evalFst_mem φ (turn_deg m)
-
 namespace Setup
 variable [e : Standard X] [base : Base X d] (S : Setup d X)
 
@@ -62,10 +50,6 @@ def omega (K : S.𝒜.Sub V) := S.𝒜.const (S.lin a K) ⊓ S.near t a ⊥
 variable {S α t a b} {K : S.𝒜.Sub V} {f : Matrix V W X.A}
 
 theorem spread_apply (p q) : S.spread a b f p q = algebraMap k _ (S.F.coord b (S.F.vec a p.2 • f p.1) q) := (congrArg (evalFst _) (map_mul left ..).symm).trans (eval_left _)
-
-theorem mem_near_bot {v} : v ∈ S.near t a (⊥ : S.𝒜.Sub V) α ↔ ∀ p, (v ⟨p, ·⟩) ∈ S.row t a α := by
-  simp only [near, Pi.bot_apply, Shift.jets_bot]
-  exact ⟨fun h p => funext fun γ => congrFun h (p, γ), fun h => funext fun q => congrFun (h q.1) q.2⟩
 
 theorem twist_tay (v γ) (p : V) : (S.T α).twist (S.tay α t a v) γ p = MvPowerSeries.coeff γ.1 ((S.T α).σ (S.expand α a (v ⟨p, ·⟩))) :=
   (S.T α).twist_cut (fun p => S.expand α a (v ⟨p, ·⟩)) γ p
@@ -90,18 +74,6 @@ theorem tay_spread (m : Pure X (b - a) f) (v) : S.tay α t b (S.𝒜.lin α (S.s
 theorem near_comap (m : Pure X (b - a) f) (N) : S.near t a (S.𝒜.comap f N) = S.𝒜.comap (S.spread a b f) (S.near t b N) := by
   ext α v; simp only [near, Submodule.mem_comap, tay_spread m, Shift.mem_jets, Shift.twist_map]
 
-theorem mem_sec_const {N : Submodule k (V → k)} (P : Module.End k (V → k)) (mem : ∀ v, P v ∈ N) (fix : ∀ v ∈ N, P v = v) {v} :
-    v ∈ sec (S.𝒜.const N) a ↔ (∀ p, v p ∈ X.deg a) ∧ ∀ φ : X.A →ₗ[k] k, φ ∘ v ∈ N := by
-  classical
-  refine mem_sec.trans (and_congr_right fun m => ⟨fun h φ => ?_, fun h α => ?_⟩)
-  · obtain ⟨Q, eq⟩ : ∃ Q : Matrix V V k, ∀ v, v ᵥ* Q = v - P v := ⟨_, LinearMap.congr_fun (LinearMap.toMatrixRight'.symm_apply_apply (1 - P))⟩
-    have := (ker_iff (𝒜 := S.𝒜.1) (f := Q.map (algebraMap k X.A)) (fun _ _ => SetLike.algebraMap_mem_graded X.deg _) m).1 fun α =>
-      (Submodule.span_le (p := S.𝒜.ker (Q.map (algebraMap k X.A)) α)).2 (Set.image_subset_iff.2 fun y z => funext fun p => by
-        simpa [eq, fix y z, Function.comp_def] using ((algebraMap k (S.R α)).map_vecMul Q y p).symm) (h α)
-    rw [sub_eq_zero.1 ((eq (φ ∘ v)).symm.trans (funext fun p => by simpa [vecMul, dotProduct, mul_comm (v _), ← Algebra.smul_def, mul_comm (φ _)] using congr(φ ($this p))))]
-    exact mem _
-  · convert sum_mem fun q (_ : q ∈ univ) => Submodule.smul_mem (S.𝒜.const N α) (S.π α (S.F.vec a q)) (Submodule.subset_span ⟨_, h (S.F.cov a q), rfl⟩)
-    ext p; simpa [Algebra.smul_def, mul_comm] using congr(S.π α $(S.F.sum (m p))).symm
 end
 
 variable {S} {n : I → ℕ+} {V W : I → Type} [∀ i, Fintype (V i)] [CardHasFewDigits (n ·) V] {K : ∀ i, S.𝒜.Sub (V i)} {t : I → ℕ} {a b : I → X.G} {f : ∀ i, Matrix (V i) (W i) X.A}
@@ -125,19 +97,6 @@ theorem exists_tay (α) : ∃ s : ∀ i, _ →ₗ[S.R α] _, Tidy (n ·) (s ·) 
   have ⟨s, tidy, eq⟩ := S.exists_jet α ht ha big
   ⟨fun i => each _ (s i), tidy.each V, fun i y => funext fun q => congrFun (eq i (y ⟨q.1, ·⟩)) q.2⟩
 
-theorem bundle_near (h : IsBundle n K) : IsBundle n fun i => S.near (t i) (a i) (K i) := by
-  have := S.F.cardHasFewDigits_of_shortDeg ha
-  obtain ⟨r, g, maps, -, ker⟩ := (h.eventually_ker (.const 0)).exists
-  refine ⟨fun i => ?_, fun α => ?_⟩
-  · have up : S.Big (t i) (a i + (n i : ℕ) • r • S.x.deg) := (big i).mono le_rfl le_rfl fun j => by have := S.pos j; simp; positivity
-    rw [← ker, near_comap (b := a i + (n i : ℕ) • r • S.x.deg) (by simpa using maps.2 i)]
-    refine .comap (fun α β g v m h => ?_) ((maps_spread ha (ha.add (.smul .refl _)) maps.1).2 i)
-    simp only [mem_near_bot] at h ⊢
-    exact eventually_all.2 fun p => up.sheaf α β g _ (fun _ => m _) (h p)
-  · obtain ⟨s, tidy, eq⟩ := exists_tay (V := V) ht ha big α
-    obtain ⟨P, p, mem, fix⟩ := ((S.T α).framed_jets ht (h.2 α)).proj
-    exact (Framed.top.inf ((S.T α).framed_jets ht (h.2 α)) (tidy_tay ht ha α) tidy (by simp [eq])).congr fun _ => top_inf_eq _
-
 theorem onto_near {N L : ∀ i, S.𝒜.Sub (W i)} (hb : ShortDeg (n ·) b) (m : ∀ i, Pure X (b i - a i) (f i)) (o : Onto n f K N L) :
     Onto n (fun i => S.spread (a i) (b i) (f i)) (fun i => S.near (t i) _ (K i)) (fun i => S.near (t i) _ (N i)) fun i => S.near (t i) _ (L i) := by
   refine ⟨fun i α _ h γ => o.le i α (h γ), fun i => near_comap (S := S) (m i) _ ▸ fun α _ h γ => o.mem i α (h γ), fun α => ?_⟩
@@ -146,21 +105,6 @@ theorem onto_near {N L : ∀ i, S.𝒜.Sub (W i)} (hb : ShortDeg (n ·) b) (m : 
   refine ⟨fun i => s i ∘ₗ (S.T α).map _ (r i) ∘ₗ S.tay α (t i) (b i), tidy.comp (((S.T α).tidy_map ht tidy').comp (tidy_tay ht hb α)), fun i y h => ?_⟩
   simpa only [near, Submodule.mem_comap, LinearMap.comp_apply, map_sub, tay_spread (m i), eq, Shift.mem_jets, Pi.sub_apply, Shift.twist_map, forall_and] using fun γ => p i _ (h γ)
 end
-
-theorem bundle_const (ha : ShortDeg (n ·) a) (h : Framed (n ·) fun i => sec (K i) (a i)) : IsBundle n fun i => S.𝒜.const (S.lin (a i) (K i)) := by
-  classical
-  have := S.F.cardHasFewDigits_of_shortDeg ha
-  obtain ⟨P, tidy, mem, fix⟩ := h.proj
-  obtain ⟨Q, hQ, eq⟩ := Tidy.matrix (f := fun i => S.F.coord _ ∘ₗ P i ∘ₗ S.F.form _) ((S.F.tidy_coord ha).comp (tidy.comp (S.F.tidy_form ha)))
-  have maps : Maps X n (fun _ => 0) fun i => (Q i).map (algebraMap k X.A) := ⟨hQ.map _, fun _ _ _ => SetLike.algebraMap_mem_graded X.deg _⟩
-  have into (i α v) : S.𝒜.lin α ((Q i).map (algebraMap k X.A)) v ∈ S.𝒜.const (S.lin _ (K i)) α :=
-    lin_mem (fun p => Submodule.subset_span (by exact ⟨Q i p, ⟨_, mem i _, (eq i _).symm.trans (single_one_vecMul ..)⟩, by ext; simp⟩)) v
-  have same (i α) : S.𝒜.const (S.lin _ (K i)) α ≤ LinearMap.eqLocus (S.𝒜.lin α ((Q i).map (algebraMap k X.A))) .id := Submodule.span_le.2 <| by
-    rintro _ ⟨_, ⟨v, m, rfl⟩, rfl⟩
-    exact funext fun p => by simpa [eq, S.F.form_coord _ (mem_sec.1 m).1, fix i v m, Function.comp_def] using ((algebraMap k (S.R α)).map_vecMul (Q i) (S.F.coord _ v) p).symm
-  refine ⟨fun i => ?_, fun α => Framed.top.retract _ (fun _ => .id) (maps.tidy α) .id (fun i v _ => into i α v) fun i v m => ⟨trivial, same i α m⟩⟩
-  convert IsSheaf.range (𝒜 := S.𝒜.1) (maps.2 i)
-  exact le_antisymm (fun α v m => ⟨v, same i α m⟩) fun α _ ⟨v, e⟩ => e ▸ into i α v
 
 theorem onto_const [∀ i, Fintype (W i)] [∀ i, DecidableEq (W i)] {L : ∀ i, S.𝒜.Sub (W i)} (ht : Short (n ·) t) (ha : ShortDeg (n ·) a) (hb : ShortDeg (n ·) b)
     (big : ∀ i, S.Big (t i) (a i)) (hf : Digits₂ (n ·) f) (rows : ∀ i p, f i p ∈ sec (L i) (b i - a i)) (h : IsBundle n L)
@@ -188,10 +132,6 @@ theorem Positive.onto [∀ n, DecidableEq (V n)] (h : S.Positive E a) {c : ℕ} 
       (fun n => S.near (V := V n) (t * n) ((n : ℕ) • (a + c • S.x.deg)) ⊥) fun n => S.near (t * n) _ (E n) :=
   have ⟨_, _, _, _, hf, rows, cover⟩ := h.generated
   onto_const (.times t) (.smul .refl _) (.smul .refl _) big.smul hf (fun n p => by convert rows n p using 2; module) h.bundle cover
-
-theorem bundle_omega {V : I → Type} [∀ i, Fintype (V i)] [∀ i, DecidableEq (V i)] [CardHasFewDigits (n ·) V] {K N L : ∀ i, S.𝒜.Sub (V i)} (o : Onto n (fun _ => 1) K N L)
-    (a : IsBundle n K) (b : IsBundle n N) : IsBundle n fun i => K i ⊓ N i := by
-  convert o.bundle .one a b; ext; simp
 
 end Setup
 end Arakelov.Digit

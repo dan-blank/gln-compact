@@ -1,7 +1,6 @@
 module
 public import Mathlib.Computability.Partrec
-public import AbcConjecture.NumberFields.UniformBoundedness.Statements.Heights
-public import AbcConjecture.NumberFields.UniformBoundedness.Statements.Fekete
+public import AbcConjecture.NumberFields.UniformBoundedness.Defs
 public import AbcConjecture.NumberFields.Vojta.Effective.Bound
 
 @[expose] public section

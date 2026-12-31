@@ -40,8 +40,6 @@ theorem rk_sub_le (a) (X Y : Ser F) : rk a (X - Y) ≤ rk a X + rk a Y := by sim
 theorem rk_le_add_rk (a) (X Y : Ser F) : rk a X ≤ rk a Y + rk a (X - Y) := by simpa using rk_add_le a Y (X - Y)
 theorem rk_le_add_rank (a) (X Y : Ser F) : rk a X ≤ rk a Y + ‖X - Y‖ := by grw [← rk_le_rank a]; exact rk_le_add_rk ..
 theorem abs_rk_sub_le (a) (X Y : Ser F) : |rk a X - rk a Y| ≤ ‖X - Y‖ := by have := rk_le_add_rank a X Y; have := rk_le_add_rank a Y X; have := norm_sub_rev X Y; grind
-theorem rk_sum_le (a) (s : Finset ι) (X : ι → Ser F) : rk a (∑ i ∈ s, X i) ≤ ∑ i ∈ s, rk a (X i) := Finset.le_sum_of_subadditive _ rk_zero.le (rk_add_le a) ..
-
 theorem rk_congr (h : X - Y ∈ Val a) : rk a X = rk a Y := by
   linarith [rk_le_add_rk a X Y, rk_le_add_rk a Y X, rk_sub_comm a X Y, Val.rk_eq_zero h]
 

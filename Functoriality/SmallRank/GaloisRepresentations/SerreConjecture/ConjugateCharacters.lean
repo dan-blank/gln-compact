@@ -16,19 +16,6 @@ theorem res_comp (j : Qb →+* Ql l) (s : G) (γ : PadicHodge.Γ l) : res (j.com
   have := e y
   rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, ← this]
   exact (s.symm_apply_apply _).symm
-theorem rep_tw {H : Subgroup G} {n : ℕ} {r : Rep n (Ol l)} {θ : G → (Ol l)ˣ} (hr : IsRep H r) (hθ : TensorProductLifting.IsCh H θ) :
-    IsRep H (TensorProductLifting.tw r θ) := by
-  have d : IsRep H (TensorProductLifting.dg fun _ : Fin n => θ) := TensorProductLifting.isRep_diagonalCharacters_iff.2 fun _ => hθ
-  have sc : ∀ g, (TensorProductLifting.dg (fun _ : Fin n => θ) g).val = (θ g : Ol l) • 1 := fun g => by
-    rw [TensorProductLifting.diagonalCharacters_val₂]
-    ext i j
-    by_cases e : i = j <;> simp [Matrix.diagonal_apply, Matrix.one_apply, e]
-  refine ⟨fun a ha b hb => ?_, ?_⟩
-  · refine Units.ext ?_
-    simp only [TensorProductLifting.tw, Units.val_mul, hr.1 a ha b hb, d.1 a ha b hb, sc]
-    simp [mul_assoc, mul_comm, mul_left_comm, smul_smul]
-  · refine ((continuous_fst.matrix_mul continuous_snd).comp_continuousOn (ContinuousOn.prodMk d.2 hr.2)).congr fun g _ => ?_
-    simp [TensorProductLifting.tw, gen]
 end TotallyRealModularity.H.i
 end
 end

@@ -84,16 +84,6 @@ def Full : Prop := ∀ J, Y.Probes L J → ∃ x, IsDual L.K 𝒯.S J x
 def Lines : Set (Marked p) := {q | IsStd L.K q ∧ q.w ∉ 𝒯.S ∧ (∀ i, 𝒯.l i (inK _ q.φ) = 0) ∧
   ∃ γ ∈ D.K, ∃ h ∈ Y.N, q.φ = γ * (h * (D.g₀ * D.g₀)) * γ⁻¹}
 
-structure IsTorusEnlargement (𝒯' : Torus Y L) : Prop where
-  S : 𝒯.S ⊆ 𝒯'.S
-  k : 𝒯.k ≤ 𝒯'.k
-  l : ∀ i, 𝒯'.l (Fin.castLE k i) = 𝒯.l i
-  tame : ∀ i : Fin 𝒯'.k, 𝒯.k ≤ i → 𝒯'.l i ∈ Tame L.K 𝒯'.S
-  ell : 𝒯'.ell = Fin.castLE k 𝒯.ell
-  σ : 𝒯'.σ = 𝒯.σ
-
-def TorusEnlargement : Torus Y L → Torus Y L → Prop := Relation.ReflTransGen fun 𝒯 𝒯' => 𝒯.IsTorusEnlargement 𝒯' ∧ (𝒯.S = 𝒯'.S ∨ 𝒯.k = 𝒯'.k)
-
 abbrev Λ : Type := Iwasawa Y.𝕋 (Multiplicative (Fin 𝒯.k → ℤ_[p]))
 
 variable {R : Type} [CommRing R] (f : 𝒯.Λ →+* R)

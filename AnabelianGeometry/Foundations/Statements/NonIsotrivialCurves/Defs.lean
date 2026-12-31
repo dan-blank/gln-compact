@@ -10,10 +10,6 @@ namespace PadicSections.G.Mv
 
 open PadicSections.B
 
-def IsNonIsotrivial (k F : Type) [Field k] [Field F] [Algebra k F] : Prop :=
-  ∀ J : Finset F, Subfield.closure (Set.range (algebraMap k F) ∪ (J : Set F)) = ⊤ →
-    ∃ x ∈ J, ∃ y ∈ J, AlgebraicIndependent (⊥ : Subfield F) ![x, y]
-
 section G
 
 variable {k F A : Type} [Field k] [Field F] [Algebra k F] [Field A] [Algebra F A]

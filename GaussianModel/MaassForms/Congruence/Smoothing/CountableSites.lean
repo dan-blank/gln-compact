@@ -21,11 +21,6 @@ theorem exists_room (c : R.Countable) (c' : R'.Countable) (d : Disjoint R R') :
 
 variable {Ω Ω' : Lin} {Θ : Ω.Sub (Unit ⊕ κ)} {X : Ω.Sub ι} {U Q : Ω.Sub Unit} {P : Class Ω} {n : ℕ}
 
-variable (ι) in
-def spread (Θ : Ω.Sub (Unit ⊕ κ)) : Ω.Sub (ι ⊕ ι × κ) := (Θ.right ι).reindex ((prodSumDistrib ι Unit κ).trans (.sumCongr (.prodPUnit ι) (.refl _)))
-
-def lower (Θ : Ω.Sub (Unit ⊕ κ)) (X : Ω.Sub ι) : Ω.Sub ι := (spread ι Θ).relPreimage (X.left κ)
-
 variable [Tensor Ω]
 
 end Maass.Congruence.Smoothing

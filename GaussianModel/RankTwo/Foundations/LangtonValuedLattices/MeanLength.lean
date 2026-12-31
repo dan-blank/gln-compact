@@ -99,7 +99,5 @@ theorem lenShare_restrict_add (s : Set P) (B : P → K.Mod ι) (Y) : (w.restrict
 theorem lenShare_restrict_le (s : Set P) (B : P → K.Mod ι) (Y) (u : Y ≲ᵤ B := by within_all) : (w.restrict s).lenShare B Y ≤ w.lenShare B Y := by
   linarith [w.lenShare_restrict_add s B Y, (w.restrict sᶜ).lenShare_nonneg B Y]
 
-example (l : X ≤ Y) (_ : Y ≤ M) (_ : M ≲ᵤ B) : w.lenShare B X ≤ w.lenShare B Y := by gcongr
-
 end Weight
 end RankTwoForms

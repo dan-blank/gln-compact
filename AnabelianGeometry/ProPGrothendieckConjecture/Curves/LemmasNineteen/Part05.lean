@@ -1,4 +1,6 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasNineteen.Part04
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasNineteen.Part03
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part05.Part03
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part05.Part15
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part05.Part11
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part05.Part09
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part05.Part19

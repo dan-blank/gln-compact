@@ -15,8 +15,4 @@ theorem map_top : j (𝒜.top R) = (𝒜.map j).top R := by simp [top, map_op]
 
 variable [∀ i, Fintype (ι i)] [Complete k] [Complete k']
 
-theorem map_ker' (P) : j (𝒜.ker R P) = (𝒜.map j).ker R P := by simp [ker, sub, map_op]
-
-theorem map_ker {P} (_ : IsCond P) : j (𝒜.ker R P) = (𝒜.map j).ker R P := map_ker' ..
-
 end Maass.Adic

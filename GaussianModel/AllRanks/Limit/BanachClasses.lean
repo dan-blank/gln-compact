@@ -69,9 +69,6 @@ attribute [irreducible] incl
 
 def sum : Banach P := ⟨B.Index ⊕ B'.Index, Sum.elim B.gen B'.gen, Summable.sum _ B.summable B'.summable⟩
 
-def mulLeft (x : Class P) : Banach P :=
-  ⟨B.Index, fun j => x * B.gen j, (B.summable.mul_left ‖x‖).of_nonneg_of_le (fun _ => norm_nonneg _) fun _ => norm_mul_le _ _⟩
-
 end Banach
 
 end Grand.Limit

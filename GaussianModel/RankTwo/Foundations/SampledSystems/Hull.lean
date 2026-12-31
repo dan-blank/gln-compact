@@ -14,9 +14,6 @@ theorem le_hull (h : ∀ J, c ≤ exc N J + Λ * w.share A J) : c ≤ w.hull Λ 
 theorem le_hull_of_le (h : ∀ J ≤ N, c ≤ exc N J + Λ * w.share A J) (l : 0 ≤ Λ := by positivity) : c ≤ w.hull Λ N A :=
   w.le_hull fun J => (h (N ⊓ J) inf_le_left).trans (by rw [excess_self_inf₃]; gcongr; exact inf_le_right)
 
-theorem le_hull_iff (l : 0 ≤ Λ := by positivity) : c ≤ w.hull Λ N A ↔ ∀ J ≤ N, c ≤ exc N J + Λ * w.share A J :=
-  ⟨fun h J _ => h.trans (w.hull_le Λ N A J), fun h => w.le_hull_of_le h⟩
-
 theorem exists_lt_of_hull_lt (h : w.hull Λ N A < c) (l : 0 ≤ Λ := by positivity) : ∃ J ≤ N, exc N J + Λ * w.share A J < c := by
   contrapose! h; exact w.le_hull_of_le h
 

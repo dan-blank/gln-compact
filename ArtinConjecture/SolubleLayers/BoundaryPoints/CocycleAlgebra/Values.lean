@@ -15,12 +15,6 @@ structure Frame (G : Type) [Group G] where
   central : ∀ g, σ * g * σ⁻¹ * g⁻¹ ∈ H
 attribute [instance] Frame.normal
 
-def Z1 (ρ : MatRep G ν R) (M : Type) [AddCommGroup M] [Module R M] : Submodule R (G → ν → M) where
-  carrier := {a | ∀ g h, a (g * h) = a g + ρ.tensor M g (a h)}
-  zero_mem' _ _ := by simp [-MatRep.tensor_apply]
-  add_mem' a b g h := by simp only [Pi.add_apply, a g h, b g h, map_add]; abel
-  smul_mem' r _ a g h := by simp [a g h, -MatRep.tensor_apply]
-
 def comp (ℓ : ν → R) {M : Type} [AddCommGroup M] [Module R M] : (ν → M) →ₗ[R] M where
   toFun x := ∑ i, ℓ i • x i
   map_add' _ _ := by simp [Finset.sum_add_distrib]

@@ -49,17 +49,6 @@ theorem hull_inf_pow [Complete Ω] (r : k.Rich) (l : 0 ≤ Λ) (n : Indep N Q) (
   have : rk P = 1 - rk Q := by have := rk_sup_add_inf Q P; simp [h.sup_eq_top, h.inf_eq_bot] at this; linarith
   rw [this] at h₂; linarith
 
-variable (k) in
-structure Test where
-  M : Ω.Sub Unit
-  B : Ω.Sub Unit
-  price : ℝ
-  const : k M
-  pos : 0 < exc M B
-  nonneg : 0 ≤ price
-
-def Test.pair (t : Test k) (N A : Ω.Sub ι) : ℝ := rawHull k t.price (N ⊓ t.M.pow ι) (A ⊔ t.B.pow ι) / exc t.M t.B
-
 variable [Complete Ω] (r : k.Rich)
 include r
 

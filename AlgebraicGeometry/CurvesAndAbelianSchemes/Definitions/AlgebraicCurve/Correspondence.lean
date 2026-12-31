@@ -249,35 +249,3 @@ end Fiber
 end Place
 
 end AlgebraicCurve
-
-namespace AlgebraicCurve
-
-namespace SemilinearAut
-
-section Intertwines
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-
-def IntertwinesAlong (ι : F →+* F') (g : SemilinearAut K F) (g' : SemilinearAut K F') : Prop :=
-  ∀ x : F, g' • (ι x) = ι (g • x)
-
-theorem IntertwinesAlong.inv {ι : F →+* F'} {g : SemilinearAut K F} {g' : SemilinearAut K F'}
-    (h : IntertwinesAlong ι g g') : IntertwinesAlong ι g⁻¹ g'⁻¹ := fun x => by
-  have hx := h (g⁻¹ • x)
-  rw [smul_inv_smul] at hx
-  rw [← hx, inv_smul_smul]
-
-theorem IntertwinesAlong.one (ι : F →+* F') :
-    IntertwinesAlong ι (1 : SemilinearAut K F) (1 : SemilinearAut K F') := fun x => by
-  rw [one_smul, one_smul]
-
-theorem IntertwinesAlong.mul {ι : F →+* F'} {g₁ g₂ : SemilinearAut K F}
-    {g₁' g₂' : SemilinearAut K F'} (h₁ : IntertwinesAlong ι g₁ g₁')
-    (h₂ : IntertwinesAlong ι g₂ g₂') : IntertwinesAlong ι (g₁ * g₂) (g₁' * g₂') := fun x => by
-  rw [mul_smul, mul_smul, h₂ x, h₁ (g₂ • x)]
-
-end Intertwines
-
-end SemilinearAut
-
-end AlgebraicCurve

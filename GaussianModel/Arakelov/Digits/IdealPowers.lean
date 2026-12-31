@@ -74,15 +74,6 @@ theorem Standard.comes_iff {g : I → X.G} {f} : Comes u e.block e.reduce (e.deg
   refine ⟨_, h.proj (X := spaces k e.block) (e.degree <| g ·), fun i => ⟨(spaces k e.block).O.proj_mem .., ?_⟩⟩
   exact ((spaces k e.block).O.proj_comm X.O e.reduce e.degree.symm.injective (fun _ _ => reduce_mem) ..).symm.trans ((congrArg _ (q i)).trans (X.O.proj_of_mem (by simpa using m i)))
 
-theorem exists_koszul [IsNoetherianRing k] [LinearOrder σ] {s : σ → X.Form} (h : X.NoZero s)
-    (pos : ∀ j, 0 ≤ e.degree (s j).deg) : ∃ m : ℕ, ∀ (I : Type) (u : I → ℕ) (g : I → X.G) (n : σ → I → ℕ) (c : I → Finset σ → X.A),
-      (∀ i a, m ≤ e.degree (g i) a) → (∀ j, Short u (n j)) → (∀ T, Digits u (c · T) ∧ ∀ i, c i T ∈ X.deg (g i + ∑ j ∈ T, n j i • (s j).deg)) →
-      (∀ i, Koszul.d (fun j => (s j).val ^ n j i) (c i) = 0) → ∃ b : I → Finset σ → X.A,
-        (∀ T, Digits u (b · T) ∧ ∀ i, b i T ∈ X.deg (g i + ∑ j ∈ T, n j i • (s j).deg)) ∧ ∀ i, Koszul.d (fun j => (s j).val ^ n j i) (b i) = c i := by
-  choose p mem eq using fun j => mem_deg.1 (s j).mem
-  refine (eventually_comes e.reduce.toRingHom univ mem pos (rad h eq)).exists.imp fun m H I u g n c big short => ?_
-  simpa [← comes_iff, eq] using H I u n (e.degree <| g ·) c short fun i a _ => big i a
-
 variable (X) in
 class IsFlatProjectiveOverPID : Prop where
   [domain : IsDomain k]

@@ -68,9 +68,6 @@ theorem traceless (z : Subgroup.center G = ⊥) (ρ : Irrep G) : ∃ C ≥ 0, �
     simpa [Function.comp_def, trace_diff z, e] using (((trace ρ).map.toContinuousLinearMap.isBigO_comp _ _).trans
       (remainder_isBigO ρ.continuous)).comp_tendsto ((continuous_const_mul g⁻¹).tendsto' g 1 (by simp))
 
-theorem eq_zero_of_diff {X : Alg G} (h : ∀ ρ : Irrep G, diff ρ.hom X = 0) : X = 0 :=
-  eq_of_Exp_eq fun t => by simpa using Irrep.eq_one fun ρ => (diff_eq_zero ρ.continuous).1 (h ρ) t
-
 @[simp] theorem star_diff_hom (ρ : Irrep G) (X : Alg G) : star (diff ρ.hom X) = -diff ρ.hom X := star_diff ρ.continuous ρ.star_eq X
 
 end GaussianFoundations.Laurent.Clifford

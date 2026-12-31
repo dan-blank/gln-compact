@@ -20,18 +20,6 @@ variable {α} in
 def Extension.IsNumbers (E : α.Extension (.prod GalQ)) : Prop := ∀ (U : Subgroup GalQ) [U.Normal], IsOpen (U : Set GalQ) →
   E.Frobenius (fun σ => (Flow.snd GalQ σ : GalQ ⧸ U)) fun p g => ∃ σ, IsFrobenius p σ ∧ σ = g
 
-namespace Place.Completion
-variable {α} {o : α.Place} (C : o.Completion)
-
-def _root_.QuaternionForms.PreDisc.Configurations {F D : Type} [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] {S : Scaling F D}
-    (Δ : PreDisc S) (Y : Shape D) : Prop := ∀ I : Type,
-  (∃ f : (I → ℍˣ) → Pt (ConfigurationRing F I), Continuous f ∧ (∀ a, Δ.Places Y (fun i => (ConfigurationRing.var _ i).map (f a).hom) (a ·)) ∧
-    (∀ a b, f a = f b ↔ ∃ g : S3, ∀ i, b i = g.1 * a i) ∧ ∀ p, (∀ i, (ConfigurationRing.var _ i).depthAt p ≠ 0) → (∀ i, (ConfigurationRing.var _ i).depthAt p ≠ ⊤) → p ∈ range f) ∧
-  ∀ (E : Type) [VField E] (c : Const F →ᵣ 𝒪 E) (x : I → Point c) (a), Δ.Places Y x a →
-    ∀ i j, (Δ.green (x i) (x j)).restrict {σ | x i ≠ S.move σ (x j)} = Y.measure (a i) (a j)
-
-end Place.Completion
-
 section
 variable (ι : WeilReal →ₜ* Flow.line × G) (j : ∀ p : Nat.Primes, WeilGroup p × S3 →ₜ* Flow.line × G)
 

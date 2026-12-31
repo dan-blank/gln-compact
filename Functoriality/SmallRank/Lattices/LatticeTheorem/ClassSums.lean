@@ -4,7 +4,8 @@ import Functoriality.SmallRank.RepresentationTheory.BasedRings.IntegerGrading
 import Functoriality.SmallRank.Lattices.LatticeTheorem.DescentStep
 import Functoriality.SmallRank.RepresentationTheory.BasedRings.SeparatingLinearForm
 import Functoriality.SmallRank.Lattices.LatticeTheorem.LevelInduction
-import Functoriality.SmallRank.Statements.SatoTate.GaloisData
+import ForMathlib.Compatibility.ShortNames
+import Functoriality.SmallRank.Algebra.LaurentPolynomials.DeepSets
 section
 open Filter
 open scoped Classical ENNReal

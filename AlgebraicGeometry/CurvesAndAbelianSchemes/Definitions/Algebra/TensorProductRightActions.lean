@@ -129,9 +129,6 @@ theorem LinearMap.baseChange_comp (R : Type*) [CommRing R]
   ext
   simp [_root_.LinearMap.baseChange_comp]
 
-example (X Y) (f : X → Y) (g : Y → X) : Function.LeftInverse f g ↔ f ∘ g = id := by
-  exact Function.leftInverse_iff_comp
-
 noncomputable abbrev LinearEquiv.baseChange (R : Type*) [CommRing R]
     (V W : Type*) [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
     (A : Type*) [CommRing A] [Algebra R A]

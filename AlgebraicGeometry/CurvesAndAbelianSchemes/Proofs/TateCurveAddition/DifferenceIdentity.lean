@@ -423,9 +423,6 @@ theorem congr (hfg : ∀ u v : K, u ≠ 0 → v ≠ 0 → u ≠ 1 → v ≠ 1 �
   exact ⟨w, hw, fun u v hu hv hu1 hv1 hm hd M hM =>
     (hfg u v hu hv hu1 hv1 hm hd M hM) ▸ hrow u v hu hv hu1 hv1 hm hd M hM⟩
 
-theorem zero : HasCanonicalTable K fun _ _ _ => 0 :=
-  ⟨fun _ _ _ => 0, fun _ _ _ => by simp, fun _ _ _ _ _ _ _ _ _ _ => by simp⟩
-
 theorem add (hf : HasCanonicalTable K f) (hg : HasCanonicalTable K g) :
     HasCanonicalTable K fun u v M => f u v M + g u v M := by
   obtain ⟨w₁, hw₁, hrow₁⟩ := hf

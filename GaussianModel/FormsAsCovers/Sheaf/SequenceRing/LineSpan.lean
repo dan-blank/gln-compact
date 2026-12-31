@@ -44,14 +44,6 @@ theorem mul_mem (b) {v} (m : v ∈ box J Y h n) : S.mul b v ∈ S.wide n :=
 include S in
 theorem floor_le : ⌊(ε * J : ℝ)⌋₊ ≤ J := Nat.floor_le_of_le (mul_le_of_le_one_left (by simp) (mod_cast S.le_one))
 
-include S in
-theorem size_le {c : ℝ} (z : 0 ≤ c) :
-    (n * J + ⌊(ε * J : ℝ)⌋₊ : ℕ) * ENNReal.ofReal (Y.vol (((n + ε : ℚ) : ℝ) • h) * c) ≤ .ofReal (c * (n + ε) ^ (d + 1) * (J * Y.vol h)) := by
-  have := S.pos; have := vol_nonneg Y h
-  rw [vol_smul Y S.polytope (by positivity), ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity)]
-  push_cast
-  grw [Nat.floor_le (by positivity)]; exact le_of_eq (by congr 1; ring)
-
 abbrev _root_.FormsAsCovers.Sheaf.Ring.values (θ : Bool → Y.Lim) : (Bool → ℕ →₀ Y.Amb) →ₗ[(Values K)ᵐᵒᵖ] Bool → Y.Amb := .pi fun b => value _ _ (θ b) ∘ₗ .proj b
 
 def graph (n : ℕ) : Submodule (Values K)ᵐᵒᵖ (Bool → ℕ →₀ Y.Amb) := .pi .univ (fun _ => box J Y h n) ⊓

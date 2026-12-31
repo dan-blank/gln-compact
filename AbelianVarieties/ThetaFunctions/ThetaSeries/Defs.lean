@@ -20,8 +20,6 @@ def sym (a b : V n) : ℝ := a.1 ⬝ᵥ b.2 - a.2 ⬝ᵥ b.1
 
 def lat (l : (n → ℤ) × (n → ℤ)) : V n := (fun i => l.1 i, fun i => l.2 i)
 
-def IsRat (a : V n) : Prop := ∃ (m : ℕ) (l : (n → ℤ) × (n → ℤ)), m ≠ 0 ∧ (m : ℝ) • a = lat l
-
 def Hol (Ω : Matrix n n ℂ) (k : ℝ) (F : V n → ℂ) : Prop :=
   ∃ f : (n → ℂ) → ℂ, Differentiable ℂ f ∧ ∀ a, F a = ex (k * (cx a.1 ⬝ᵥ per Ω a)) * f (per Ω a)
 

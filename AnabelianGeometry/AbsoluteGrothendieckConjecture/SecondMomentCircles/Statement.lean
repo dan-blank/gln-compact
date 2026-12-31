@@ -16,9 +16,6 @@ def U2 : Set ℤ_[p] := {u | ‖u - 1‖ ≤ (p : ℝ) ^ (-2 : ℤ)}
 def cell {ι : Type} (n : ℕ) (a : Lat p ι) : Set (Lat p ι) :=
   {x | ∀ i, ‖x i - a i‖ ≤ (p : ℝ) ^ (-(n : ℤ))}
 
-def HasOrderTwoGrowth {ι : Type} (μ : Dist p (Lat p ι)) : Prop :=
-  ∃ c : ℕ, ∀ (n : ℕ) (a : Lat p ι) f, IsInd p f (cell p n a) → ‖μ f‖ ≤ (p : ℝ) ^ (2 * n + c)
-
 def FT {ι : Type} (μ : Dist p (Lat p ι)) (B : ℝ) : Prop :=
   ∀ ψ : LocallyConstant (Lat p ι) ℂ_[p], ψ 0 = 1 → (∀ x y, ψ (x + y) = ψ x * ψ y) → ‖μ ψ‖ ≤ B
 

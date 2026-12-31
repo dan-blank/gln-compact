@@ -1,5 +1,8 @@
 import GaussianModel.QuaternionForms.Position.Nahm.SeparatedPotentials
-import GaussianModel.QuaternionForms.Threefold.Curve.Main
+import GaussianModel.QuaternionForms.Threefold.Curve.GradientExistence
+import GaussianModel.QuaternionForms.Threefold.Curve.Fibre
+import GaussianModel.QuaternionForms.Threefold.Curve.Instanton
+import GaussianModel.QuaternionForms.Threefold.Curve.Star
 import GaussianModel.QuaternionForms.Walls.Smooth.Main
 
 noncomputable section

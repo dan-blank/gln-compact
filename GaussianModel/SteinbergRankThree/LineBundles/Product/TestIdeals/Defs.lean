@@ -1,5 +1,7 @@
 import GaussianModel.SteinbergRankThree.LineBundles.Product.GradedModuleOfWeight
-import GaussianModel.SteinbergRankThree.LineBundles.Product.Odometer.Main
+import GaussianModel.SteinbergRankThree.LineBundles.Product.Odometer.TorusLabel
+import GaussianModel.SteinbergRankThree.LineBundles.Product.Odometer.DimensionMonomial
+import GaussianModel.SteinbergRankThree.LineBundles.Product.Odometer.DimensionMultiplicative
 import GaussianModel.SteinbergRankThree.LineBundles.Product.Permutation.Defs
 import GaussianModel.SteinbergRankThree.LineBundles.Product.Kunneth.Bipartitions
 import GaussianModel.SteinbergRankThree.Lamination.Diagonals.Defs

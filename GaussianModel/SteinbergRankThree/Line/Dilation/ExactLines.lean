@@ -34,18 +34,6 @@ theorem exists_sols (s) {w : ℝ} (p : 0 < w) (c : R.Countable) (o : ∀ b, On R
     exact whole.inf (.finsetInf fun a _ => (whole.inf (ker a)).sup (to_const ..))
   exact ⟨T', T, w', d', width, d, fun D => ⟨low D, sols.inf (low D), fun a η => image a η (sols.inf (low D))⟩⟩
 
-theorem tendsto_count (s D : ℝ) : Tendsto (fun t => count 𝓜 X (e t * s) (e t * D) / e t) 𝒯 (𝓝 (count 𝓜' (marked Λ X) s D)) := by
-  have q t : (0 : ℝ) < e t := mod_cast (e t).2
-  obtain p | p := le_or_gt D 0
-  · simp only [count_of_nonpos p, count_of_nonpos (mul_nonpos_of_nonneg_of_nonpos (q _).le p), zero_div, tendsto_const_nhds]
-  obtain ⟨R, -, c, o⟩ := X.exists_on (R := .univ) (by simp)
-  obtain ⟨T', T, w', d', w, d, h⟩ := exists_sols Λ W j X s p c o
-  convert ((h D).2.1.tendsto_rk.div (h D).1.tendsto_rk (by rw [T'.rk_low p.le w'.ge]; exact (mul_pos T'.unit_pos p).ne')).mul_const D using 2 with t
-  · have := (T t).unit_pos; have := q t
-    rw [Pi.div_apply, rk_sols_low _ (fun b => On.compl (o b) (d t).symm) (by positivity) (w t).ge, (T t).rk_low (by positivity) (w t).ge]; field_simp
-  · have := T'.unit_pos
-    rw [rk_sols_low _ (fun b => (const Λ).on (On.compl (o b) d'.symm)) p.le w'.ge, T'.rk_low p.le w'.ge]; field_simp
-
 theorem exists_le_step (s) (top : X a = ⊤) (p : 0 ≤ D) (l : D < D') :
     ∃ Y, Λ.To Y (step 𝓜' (marked Λ X) s a D) ∧ ∀ t, Y t ≤ step 𝓜 X (e t * s) a (e t * D') := by
   obtain ⟨Y, S, lim, c', o'⟩ := Λ.exists_to_on (step 𝓜' (marked Λ X) s a D)

@@ -105,13 +105,4 @@ theorem eventually_le_thin {C : ℝ} (C1 : 1 ≤ C) (theta : X.HasTheta B) (B0 :
     grw [first, second, mul_add (Nat.cast _), ← mul_assoc _ (ε / 3 / _), mul_div_cancel₀ _ (by positivity)]
     linarith only [mul_le_mul_of_nonneg_right hδ μ0, mul_le_mul_of_nonneg_right hθ μ0]
 
-theorem eventually_le (theta : X.HasTheta B) (B0 : 0 ≤ B) (cB : IsConvex B) (du : u ∈ (convex P).Div) (u0 : 0 ≤ u) {L : ℕ → List (P → ℝ)}
-    (cover : ∀ n : ℕ, Covers X B u (1 / (n + 1)) (L n)) : ∀ᶠ H in polars P, X.IsBig H.1 → ∀ ⦃b g : Deg H⦄, b.1 = B → g.1 = u → ∀ r > 0, ∀ ⦃ω⦄, Tendsto ω (𝓝[>] 0) (𝓝 0) →
-    ∀ c, ∀ ε > 0, ∀ᶠ n in atTop, ∃ η > 0, ∀ᶠ N in atTop, ∀ ⦃h⦄, Above b r N h → Dom (X.self.all.rich H) ((80 * supportFrameCostConst d)⁻¹ • h) g →
-      ∀ ⦃Y : X.Over⦄ ⦃σ⦄ ⦃E : Y.Cx H⦄ ⦃m τ⦄, IsFrame (Y.all.rich H) h (supportFrameCostConst d) σ → Regular (Y.all.rich H) h E → HasModulus h ω m E → Killed g E →
-        OnShares h E (supportFrameCostConst d) σ τ c → ∀ a ≥ 0, (∀ D ∈ L n, ∀ ⦃G : Deg H⦄ ⦃I⦄, G.1 = D → IsShare σ E I h (supportFrameCostConst d) (lastPiecesConstCost (supportFrameCostConst d)) (Y.all.rich H) →
-          σ.Between (-(Real.pi / 4)) (1 / 4) I → Killed G I → |τ I| ≤ a * size h I + η * m) → |τ E| ≤ 290 * supportFrameCostConst d ^ 4 * a * size h E + ε * m :=
-  (eventually_le_thin (Hecke.one_le_supportFrameCostConst d) theta B0 cB du u0 cover).mono fun _ k big _ _ eb eg r r0 _ lim c ε p => (k big eb eg r r0 lim c ε p).mono fun _ k => by
-    simpa only [one_smul] using k 1 one_pos
-
 end FormsAsCovers.Summit.Boundary

@@ -82,7 +82,6 @@ structure Setup where
 namespace Setup
 variable {W} (E : Setup W S G A)
 
-abbrev Cω : Type := ∀ σ : S, ωX W E.l (E.𝕏 σ) ⊗[O X] A
 abbrev TensorCochains : Type := ∀ (σ : S) (b : ℕ), (D W E.l (E.𝕏 σ)).X b ⊗[O X] A
 
 def δD (t : E.TensorCochains) (σ : S) (b : ℕ) : (D W E.l (E.𝕏 σ)).X b ⊗[O X] A :=
@@ -91,19 +90,6 @@ def tensorCochainDifferential (t : E.TensorCochains) (σ : S) : ∀ b : ℕ, (D 
   | 0 => 0
   | b + 1 => ((D W E.l (E.𝕏 σ)).d b).rTensor A (t σ b)
 
-structure IsLift (d : ℕ) (φ : E.Cω) (t : E.TensorCochains) : Prop where
-  rel : ∀ σ ∈ E.𝔹.ok, ∀ b ≤ W.index, E.𝔹.dim σ + b = d + W.index → (σ ∈ E.Off → t σ b = 0) ∧
-    ∀ g : G, t (g • σ) b = TensorProduct.map (trD W W E.l (E.u g⁻¹).1.1 (E.𝕏 σ) (E.𝕏 (g • σ)) b) (E.ρ g) (t σ b)
-  top : ∀ σ ∈ E.𝔹.ok, E.𝔹.dim σ = d → ∃ z : IsotropicCocycles W E.l (E.𝕏 σ) ⊗[O X] A,
-    (IsotropicCocycles.inc W E.l (E.𝕏 σ)).rTensor A z = t σ W.index ∧ (IsotropicCocycles.cls W E.l (E.𝕏 σ)).rTensor A z = φ σ
-  liftCocycle₃ : ∀ σ ∈ E.𝔹.ok, ∀ b ≤ W.index, E.𝔹.dim σ + b = d + W.index + 1 →
-    E.δD t σ b + (-1 : ℤ) ^ E.𝔹.dim σ • E.tensorCochainDifferential t σ b = 0
-
-def IsRelTheta (d : ℕ) (φ : E.Cω) (β : S → A) : Prop := ∃ t : E.TensorCochains, E.IsLift d φ t ∧
-  ∀ σ ∈ E.𝔹.ok, E.𝔹.dim σ = d + W.index →
-    β σ = TensorProduct.lid (O X) A ((evO W E.l (E.𝕏 σ)).rTensor A (t σ 0))
-
-def ofω (φ₀ : S → W.ω ⊗[O X] A) : E.Cω := fun σ => (toXω W E.l (E.𝕏 σ)).rTensor A (φ₀ σ)
 end Setup
 
 end ArtinGalois.SmoothComplexQuotients

@@ -6,17 +6,6 @@ namespace FinitelyGeneratedFields
 open Polynomial
 open scoped Pointwise
 
-def CJ' : Prop := ∀ (F : Type) [Field F] [CharZero F] (Ω : Type) [Field Ω] [Algebra F Ω]
-  [IsAlgClosure F Ω],
-  (∀ V W : ValuationSubring Ω, (∀ a : F, algebraMap F Ω a ∈ V ↔ algebraMap F Ω a ∈ W) →
-    ∃ g : Ω ≃ₐ[F] Ω, ∀ x : Ω, g x ∈ W ↔ x ∈ V) ∧
-  (∀ (V : ValuationSubring Ω) (g : Ω ≃ₐ[F] Ω), (∀ x : Ω, g x ∈ V ↔ x ∈ V) →
-    ∀ x : Ω, V.valuation (g x) = V.valuation x)
-
-example : CJ' ↔ PlaceExtensionsConjugate :=
-  ⟨fun h F Ω _ _ _ _ _ V W => ⟨fun e => (h F Ω).1 V W fun a => SetLike.ext_iff.1 e a, (h F Ω).2 V⟩,
-   fun h F _ _ Ω _ _ _ => ⟨fun V W e => (h F Ω V W).1 (SetLike.ext e), fun V => (h F Ω V V).2⟩⟩
-
 section
 variable {F Ω : Type} [Field F] [Field Ω] [Algebra F Ω]
 

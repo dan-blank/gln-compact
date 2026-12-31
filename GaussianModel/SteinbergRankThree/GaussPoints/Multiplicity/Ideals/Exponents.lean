@@ -24,18 +24,6 @@ theorem point_kernel (x : Galois.Point F K) {N A N' A' : F.Sub Unit} {T : Set Si
   · rw [← e, ← i, ← j]; exact le_inf (x.mono inf_le_left) (x.mono inf_le_right)
   · rw [r, Maass.excess_inf_sup_of_on_compl₂ (x.on n) (x.on b) (x.on n') (x.on b'), excess_point₂, excess_point₂, ← i, x.rk_eq, x.rk_eq, r (N ⊓ N'), Maass.excess_inf_sup_of_on_compl₂ n a n' a']
 
-theorem integral_le_off {f : ℝ → ℝ} (i : IntervalIntegrable f volume 0 θ) (z : 0 ≤ θ) (l : s ≤ t) (a : ∀ u, f u ≤ d + 1)
-    (b : ∀ u ≤ θ, u ∉ Ioc s t → f u ≤ d) : ∫ u in 0..θ, f u ≤ θ * d + (t - s) := by
-  have j : Integrable ((Ioc s t).indicator (1 : ℝ → ℝ)) := (integrable_indicator_iff measurableSet_Ioc).2 (integrableOn_const (by simp))
-  refine (intervalIntegral.integral_mono_on z i ((intervalIntegrable_const (c := d)).add j.intervalIntegrable) fun u m => ?_).trans ?_
-  · by_cases h : u ∈ Ioc s t
-    · rw [indicator_of_mem h]; exact a u
-    · rw [indicator_of_notMem h, add_zero]; exact b u m.2 h
-  rw [intervalIntegral.integral_add intervalIntegrable_const j.intervalIntegrable]
-  refine add_le_add (by simp) ?_
-  rw [intervalIntegral.integral_of_le z]
-  exact (setIntegral_le_integral j (.of_forall (indicator_nonneg (by simp)))).trans (by simp [integral_indicator_one, l])
-
 variable [ValuedField K] {ι : Type} [Finite ι] {M Y Z : K.Mod ι}
 
 theorem expProb_sup_le (Y : K.Mod ι) (l : Z ≤ M) (w : Z ≲ ball 0) : expProb M (Y ⊔ Z) t ≤ expProb M Y t + expProb M Z t := by

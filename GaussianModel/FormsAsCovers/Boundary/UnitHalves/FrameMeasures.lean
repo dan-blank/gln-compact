@@ -20,8 +20,6 @@ theorem near_iff {Q} : Near (halves c w) Q l Λ ↔
     ∃ g : Fin (j + 1) → Test (Fin n) ℝ, (∀ i, (∀ y, 0 ≤ g i y) ∧ g i 0 = 0 ∧ 0 < g i (coords Λ i)) ∧ Q (factors c w .univ g + l) :=
   exists_congr fun _ => and_congr (forall_congr' fun _ => ⟨fun ⟨a, b, d⟩ => ⟨a, b, d⟩, fun ⟨a, b, d⟩ => ⟨a, b, d⟩⟩) (by rw [add_comm]; rfl)
 
-theorem mem_domain_iff : coords Λ ∈ domain S c w l ↔ Near (halves c w) S.Proper l Λ := near_iff.symm
-
 include h in
 theorem subset_domain (F : Fits S (halves c w) l K) : coords '' K ⊆ domain S c w l := image_subset_iff.2 fun Λ m =>
   (near_iff.1 (F.near Λ m)).imp fun _ => .imp_right (.mk (by simpa [factors, or_imp, forall_and, h.isDiv] using F.div))
@@ -108,25 +106,5 @@ def Degree.measures : Measures S (halves c w) E where
         convert (keeps_shear I h k.succ_ne_zero (γ k)).comp ih using 1
         ext1 Λ; simp only [Function.comp, Fin.update_cons_zero, Fin.cons_zero, Fin.cons_succ, Fin.tail, Finset.sum_cons]; abel_nf
     simpa only [algebraMap_smul] using! (key .univ f (allowed h F hf)).2
-
-theorem Degree.measures_mul (F : Fits S (halves c w) l K) (hf : IsWeight K f) {γ : Matrix (Fin (j + 1)) (Fin (j + 1)) (Fld n)} (z : γ.det ≠ 0) :
-    (I.measures h).ν l (fun Λ => f fun i => ∑ k, γ i k • Λ k) = (I.measures h).ν l f := by
-  refine (Matrix.diagonal_transvection_induction_of_det_ne_zero (fun γ => Keeps I l h fun Λ i => ∑ k, γ i k • Λ k) γ z (fun d z => ?_) (fun t => ?_)
-    (fun A B _ _ a b => ?_) f (allowed h F hf)).2
-  · have key (s : Finset (Fin (j + 1))) : Keeps I l h fun Λ i => if i ∈ s then d i • Λ i else Λ i := by
-      induction s using Finset.cons_induction with
-      | empty => simp +contextual [Keeps, Function.comp_def]
-      | cons k s m ih =>
-        convert (keeps_scale I h k (.mk0 (d k) (Finset.prod_ne_zero_iff.1 (Matrix.det_diagonal (d := d) ▸ z) k (by simp)))).comp ih using 1
-        ext1 Λ; ext1 i; obtain rfl | ne := eq_or_ne i k; exacts [by simp [m], by simp [ne]]
-    simpa [Matrix.diagonal] using key .univ
-  · convert keeps_shear (l := l) I h t.hij.symm t.c using 1
-    ext1 Λ; ext1 i
-    obtain rfl | ne := eq_or_ne t.i i
-    · simp [Matrix.TransvectionStruct.toMatrix, Matrix.transvection, add_smul, Finset.sum_add_distrib, Matrix.one_apply, Matrix.single]
-    · simp [Matrix.TransvectionStruct.toMatrix, Matrix.transvection, Matrix.one_apply, ne, ne.symm]
-  · convert a.comp b using 1
-    ext1 Λ; ext1 i
-    simp only [Function.comp, Matrix.mul_apply, Finset.sum_smul, Finset.smul_sum, mul_smul]; exact Finset.sum_comm
 
 end FormsAsCovers.Boundary

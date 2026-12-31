@@ -42,11 +42,6 @@ theorem above_above (h : 0 ≤ u) (h' : 0 ≤ u') : (Y.above u).above u' = Y.abo
 theorem shift_above (h : 0 ≤ u) (k : 0 ≤ b) : (Y + b • 1).above (u + b) = Y.above u :=
   eq_of_forall_ge_iff fun Z => by rw [above_le_iff, above_le_iff, ← shift_shift h k, add_smul_one_le_iff]
 
-theorem smul_above (k : 0 ≤ b) : (b • Y).above (b * u) = b • Y.above u := by
-  have e : (b • Y).above (b * u) + (b * u) • 1 = b • Y.above u + (b * u) • 1 := by
-    rw [above_add, ← State.smul_smul k, ← State.smul_add, above_add, smul_sup]
-  exact (add_smul_one_le_iff.1 e.le).antisymm (add_smul_one_le_iff.1 e.ge)
-
 theorem above_map_le {f : A.Hom B} (h : Y.map f ≤ Y') : (Y.above u).map f ≤ Y'.above u := by
   rcases le_total u 0 with k | k
   · rwa [above_nonpos k, above_nonpos k]
@@ -218,14 +213,6 @@ theorem IsLayer.prod (h : Y.IsLayer u N) (k : Y'.IsLayer u N') : (Y.prod Y').IsL
   exact prod_mono (above_le_iff.1 (le.trans (smul_le_smul (le_max_left ..) le_rfl)))
     (above_le_iff.1 (le'.trans (smul_le_smul (le_max_right ..) le_rfl)))
 
-theorem IsLayer.smul (h : Y.IsLayer u N) (k : 0 < b) : (b • Y).IsLayer (b * u) N := by
-  obtain ⟨c, le⟩ := h.above_le
-  refine ⟨mul_pos k h.pos, h.2, ?_, b * c, ?_⟩
-  · rw [← State.smul_smul k.le]
-    exact smul_le_smul le_rfl h.smul_le
-  · rw [smul_above k.le, ← State.smul_smul k.le]
-    exact smul_le_smul le_rfl le
-
 theorem IsLayer.shift (h : Y.IsLayer u N) (k : 0 ≤ b) : (Y + b • 1).IsLayer (u + b) N :=
   (isLayer_iff (by linarith [h.pos])).2 ⟨h.2, by rw [shift_pair k, h.pair_eq, shift_above h.pos.le k]; ring⟩
 
@@ -244,12 +231,6 @@ theorem IsLayer.pull (h : Y.IsLayer u N) (f : A.Hom B) (k : Y'.IsLayer u N') : (
   rw [smul_pull, le_pull_iff]
   exact ⟨((above_mono pull_le le_rfl).trans le).trans (smul_le_smul (le_max_left ..) le_rfl),
     ((above_map_le (le_pull_iff.1 le_rfl).2).trans le').trans (smul_le_smul (le_max_right ..) le_rfl)⟩
-
-theorem IsLayer.sup (h : Y.IsLayer u N) (k : Z.IsLayer u N₁) : (Y ⊔ Z).IsLayer u (N ⊔ N₁) := by
-  simpa [map_coprod] using (h.prod k).map (.coprod (.id A) (.id A))
-
-theorem IsLayer.inf (h : Y.IsLayer u N) (k : Z.IsLayer u N₁) : (Y ⊓ Z).IsLayer u (N ⊓ N₁) := by
-  simpa using h.pull (.id A) k
 
 theorem IsLayer.sqDist_le_dim_sub_pair (h : Y.IsLayer (1 / 2) N) (le : Y ≤ 1) : Y.flag.sqDist₂ N.flag ≤ Y.dim - Y.pair Y := by
   show Y.pair Y + N.pair N - 2 * Y.pair N ≤ _

@@ -89,7 +89,6 @@ theorem chi_eq (p : ℕ) [Fact p.Prime] {k k' : Type} [Field k] [CharZero k] [Is
   have h2 := cyclotomicCharacter.spec p (n := n) σ (ι ζ) (by rw [← map_pow, hζ.pow_eq_one, map_one])
   rw [← h, h1, ← map_pow] at h2
   exact (ZMod.val_injective _ (hζ.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) (ι.injective h2))).symm
-theorem padicCyclotomicChar_eq_cyclotomicCharacter (p : ℕ) [Fact p.Prime] (σ : padicAbsGaloisGroup p) : padicCyclotomicChar σ = cyclotomicCharacter (Qb p) p σ.toRingEquiv := rfl
 theorem co_iff {K Ω Q : Type} [Field K] [Field Ω] [Algebra K Ω] (L : IntermediateField K Ω) (p : ℕ) [Group Q] (h : Ge L →* Q) :
     IsGroupOfUniqueCompleteCurve L p h ↔ ∃! M, IsCompleteCurveBelow L p h M := Iff.rfl
 end CurvesBelowTowersStatements

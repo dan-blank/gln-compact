@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Assembly.GaloisComparison.Statement
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.PrimeTrichotomy
 import Functoriality.SmallRank.Assembly.GaloisComparison.SteinbergCondition
-import Functoriality.SmallRank.Assembly.GaloisComparison.LocalIrreducibility
 import Functoriality.SmallRank.Assembly.GaloisComparison.CentreMap
 import Functoriality.SmallRank.Assembly.GaloisComparison.CoefficientFields
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Main02
@@ -113,49 +112,4 @@ theorem lem12Nine : DictionaryAuxiliaryProperty := by
   exact (CharactersWithLocalConditions.isOpen_Gal N).preimage continuous_subtype_val
 
 end GaloisComparison
-end
-section
-
-namespace GaloisComparison
-open AutomorphyLiftingStatement AutomorphyLiftingStatement.World
-
-theorem linkLocal : LinkLocal := fun _ _ _ hm hK C T L =>
-  { L with
-    st_lift := st_lift hm hK L, st_of_simB := steinberg_of_special_of_similar hm C T L, st_irr := st_irr C L,
-    prop72 := prop72_of hm L }
-
-theorem thmB9 {W : SymmetricPowerDeduction.AutomorphicData} (nt : NumberTheoryFacts) (gf : SymmetricPowerDeduction.GalFacts W) (se : Serre W) {m : ℕ}
-    (hm : m.Prime) (h2 : m ≠ 2) {W9 : World m} {J : ℕ} {Q : ℕ → ℕ} (C : SelfDualFormsDictionary W9 W)
-    (I : GaloisComparisonHypotheses W9 J Q) : W9.SelfDualTotallyRealBaseChange := by
-  have h3 : 3 ≤ m := by have := hm.two_le; omega
-  have H := section9 m W9 J Q hm h2
-    ⟨nt.cheb, nt.a21, nt.pt, nt.chebDen, nt.classCheb, nt.hermite, I.ind, I.compat,
-      linkLocal m W9 Q hm.pos nt.kummer I.compat I.printed I.loc, I.printed,
-      lem12Nine W m W9 hm h2 C (galoisComparisonOfSerre_holds W gf se),
-      link92 m W9 J h3 (link92S m W9 J I.compat (bigImageOfResidualStructure_holds m W9 J h3 I.compat I.p92)), I.p63⟩
-  exact I.lift.elim (fun T => (H.1 T).2) fun ⟨p, T⟩ => (H.2 p T).2
-
-theorem thmB_l12 {W : SymmetricPowerDeduction.AutomorphicData} (nt : NumberTheoryFacts) (gf : SymmetricPowerDeduction.GalFacts W) (se : Serre W)
-    (h9 : ∀ m : ℕ, m.Prime → m ≠ 2 → ∃ (W9 : World m) (J : ℕ) (Q : ℕ → ℕ),
-      Nonempty (SelfDualFormsDictionary W9 W) ∧ GaloisComparisonHypotheses W9 J Q) : SymmetricPowerDeduction.SelfDualPrimeRankBaseChange W ∧ SymmetricPowerDeduction.IrreducibleOnOpenSubgroups W :=
-  ⟨galoisComparisonImplication_holds W fun m hm h2 => by
-    obtain ⟨W9, J, Q, ⟨C⟩, I⟩ := h9 m hm h2
-    exact ⟨W9, ⟨C⟩, thmB9 nt gf se hm h2 C I⟩, galoisComparisonOfSerre_holds W gf se⟩
-
-theorem final : Final := fun W nt lf af gf se A l11 l58 h9 =>
-  have B := thmB_l12 nt gf se h9
-  have H : SymmetricPowerDeduction.Hyp W := ⟨SymmetricPowerDeduction.main_FieldFacts, nt.brauer, lf, af, gf, A, B.1, l11, B.2, l58⟩
-  ⟨H, SymmetricPowerDeduction.main_C1 H, SymmetricPowerDeduction.main_weakTensorProductTransfer H, SymmetricPowerDeduction.main_C2 H, SymmetricPowerDeduction.main_temperedAECriterion H, SymmetricPowerDeduction.main_archimedeanTemperedOfTemperedAE H,
-    SymmetricPowerDeduction.main_C3 H, SymmetricPowerDeduction.main_C4 H, SymmetricPowerDeduction.main_ramanujanSelbergRankTwo H⟩
-
-theorem final' : ConclusionOfAutomorphicHypotheses := fun W nt lf af gf se A l11 =>
-  final W nt lf af gf se A (link11 W lf af l11)
-
-theorem main : GaloisComparisonImplication ∧ SelfDualFormsComparison ∧ AuxiliaryPropertyOfSerre ∧ DictionaryAuxiliaryProperty ∧ DictionaryConsistent ∧ PolarCheck ∧ AdequacyOfLargeImage ∧
-    LargeImageRestriction ∧ BigImageOfResidualStructure ∧ LinkLocal ∧ TransferIrreducibilityReduction ∧ Final ∧ ConclusionOfAutomorphicHypotheses :=
-  ⟨galoisComparisonImplication_holds, linkBAll, galoisComparisonOfSerre_holds, lem12Nine, dictionaryConsistent_holds, polarCheck, link92, link92S, bigImageOfResidualStructure_holds,
-    linkLocal, link11, final, final'⟩
-
-end GaloisComparison
-
 end

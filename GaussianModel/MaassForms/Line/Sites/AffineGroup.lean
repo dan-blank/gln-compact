@@ -98,11 +98,6 @@ instance : Points F.Affine (Plane ℓ) where
   unbounded x := by rw [far_affine]; exact .of_forall (MulAction.exists_smul_eq F.Affine x)
 
 variable (F) in
-theorem exists_stabilizer [CharZero E] : ∃ g : F.Affine, g • x = x ∧ ¬IsOfFinOrder g :=
-  let ⟨f, h⟩ := Circle.exists_infinite_order F
-  ⟨F.affine (x - f • x, f), by simp, fun k => h (F.multiplier.isOfFinOrder k)⟩
-
-variable (F) in
 def conjAffine (t : F.ideles) : F.Affine ≃ₜ* F.Affine :=
   .mk' (F.affine.symm.trans (((Homeomorph.smul t.1).prodCongr (.refl _)).trans F.affine)) fun g h =>
     Prod.ext ((smul_add t.1 g.1 _).trans (congrArg (t.1 • g.1 + ·) (g.2.idele_smul_comm t.2 h.1))) rfl

@@ -1,2 +1,0 @@
-import GaussianModel.QuaternionForms.Completion.Kernels.CompletionIsDisc
-import GaussianModel.QuaternionForms.Completion.Kernels.CrossingUniqueness

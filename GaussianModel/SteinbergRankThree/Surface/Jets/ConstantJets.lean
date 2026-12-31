@@ -67,9 +67,6 @@ theorem off_indep_K : Indep A (T.K x E) := (On.indep_compl (T.on_K x E) a).symm
 theorem mark_comap (f : Mat κ ι) : T.mark x E (A.comap f) = (T.mark x E A).comap f ⊓ T.space.pow κ :=
   (layer_pow_comap (off_indep_K x E a) (T.K_le ..) f).symm
 
-theorem mark_map (f : Mat ι κ) : T.mark x E (A.map f) = (T.mark x E A).map f ⊔ (T.K x E).pow κ :=
-  (layer_pow_map (off_indep_space a) f).symm.trans (sup_comm ..)
-
 theorem mark_inf (b : On T.sitesᶜ B) : T.mark x E (A ⊓ B) = T.mark x E A ⊓ T.mark x E B :=
   layer_pow_inf (off_indep_space a) (off_indep_K x E a) (off_indep_space b) (off_indep_K x E b) (T.K_le ..)
 

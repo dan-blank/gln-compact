@@ -63,13 +63,6 @@ theorem real_mul (x y) : D.real (x * y) = times Q (D.real x) *ᵥ D.real y := by
   rw [← D.real.eq_symm_apply]
   exact ((combine_mul D.mixed_root _ _).trans (congrArg₂ _ (D.real.symm_apply_apply x) (D.real.symm_apply_apply y))).symm
 
-include D in
-theorem isTotallyComplex : IsTotallyComplex F := ⟨fun w => InfinitePlace.not_isReal_iff_isComplex.1 fun h => by
-  have e := congrArg (InfinitePlace.embedding_of_isReal h) D.root
-  have i : (Q.tr : ℝ) ^ 2 < 4 * Q.nm := mod_cast D.imaginary
-  simp only [map_pow, map_sub, map_mul, map_intCast] at e
-  nlinarith [sq_nonneg (2 * InfinitePlace.embedding_of_isReal h D.z - Q.tr)]⟩
-
 theorem isIntegral_z : IsIntegral ℤ D.z := open Polynomial in ⟨X ^ 2 - C Q.tr * X + C Q.nm, by monicity!, by simp [-eq_intCast, D.root]⟩
 
 variable {v : Place F} {p : ℕ}

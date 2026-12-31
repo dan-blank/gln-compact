@@ -59,17 +59,6 @@ end
 
 variable [Group Γ] [MulAction Γ P] [MulAction Γ H] [X : IsLamination P Γ H]
 
-variable (P) in
-include X in
-theorem eventually_smallSets_return_of_cofinite (g : H) {p : Γ → Prop} (h : ∀ᶠ γ in cofinite, p γ) :
-    ∀ᶠ Z in (𝓝 g).smallSets, ∀ γ ≠ 1, (∃ x ∈ Z, γ • x ∈ Z) → p γ := by
-  lamination_instances P Γ H
-  have k (γ : Γ) (_ : γ ∈ {γ | ¬p γ}) : ∀ᶠ Z in (𝓝 g).smallSets, γ ≠ 1 → ∀ x ∈ Z, γ • x ∉ Z := eventually_imp_distrib_left.2 fun n => by
-    obtain ⟨U, V, u, v, d⟩ := t2_separation_nhds (mt (X.free (γ := γ) (g := g)) n)
-    filter_upwards [eventually_smallSets_subset.2 v, eventually_smallSets_subset.2 ((continuous_const_smul γ).continuousAt u)] with Z a b x m k
-    exact Set.disjoint_left.1 d (b m) (a k)
-  filter_upwards [(eventually_all_finite h).2 k] with Z k γ n ⟨x, a, b⟩ using by_contra (k γ · n x a b)
-
 variable {L : Label K P Γ H} {j : Cocycle σ P Γ} {F e : L.Fun}
 
 omit X in
@@ -78,29 +67,5 @@ theorem only_mem_ball {R t} (h : F ∈ L.ball R t) (Z) : L.only Z F ∈ L.ball R
 
 theorem decays_only (h : L.Decays j F) (m : MeasurableSet Z) : L.Decays j (L.only Z F) :=
   Jets.summable_iff.2 fun R t => (Jets.summable_iff.1 h R t).mono fun γ h => L.act_only γ m F ▸ only_mem_ball h _
-
-theorem eventually_near (h : L.Decays j F) (g : H) {U} (n : U ∈ 𝓝 (0 : L.Fun)) :
-    ∀ᶠ Z in (𝓝 g).smallSets, MeasurableSet Z → L.only Z (L.series j (L.only Z F)) - L.only Z F ∈ U := by
-  classical
-  obtain ⟨⟨R, t⟩, -, l⟩ := L.hasBasis_ball.mem_iff.1 n
-  filter_upwards [eventually_smallSets_return_of_cofinite P g (Jets.summable_iff.1 h R t)] with Z k m
-  rw [← (((decays_only h m).hasSum.map (L.only Z) (L.continuous_only Z)).sub (hasSum_ite_eq 1 (L.only Z F))).tsum_eq]
-  refine l (tsum_mem (AddSubgroup.isClosed_of_isOpen _ (AddSubgroup.isOpen_of_mem_nhds _ (L.ball_mem_nhds R t))) fun γ => ?_)
-  split_ifs with o
-  · simp [o, Label.act_one, L.only_only, m]
-  rw [sub_zero, Function.comp_apply, L.act_only γ m, L.only_only m (L.measurable_smul m γ)]
-  obtain e | ⟨_, a, x, b, rfl⟩ := (Z ∩ γ • Z).eq_empty_or_nonempty
-  · rw [e, L.only_empty]; exact zero_mem _
-  · exact only_mem_ball (k γ o ⟨x, b, a⟩) _
-
-theorem fills_series (h : IsProjection A r) (d : L.Decays j F) {g : H}
-    (f : ∀ᶠ Z in (𝓝 g).smallSets, MeasurableSet Z → Fills L.toCuts Z (L.app A) (F + e)) :
-    ∀ᶠ Z in (𝓝 g).smallSets, MeasurableSet Z → Fills L.toCuts Z (L.app A) (L.series j (L.only Z F) + e) := by
-  lamination_instances P Γ H
-  obtain ⟨V, n, v, f⟩ := f.exists_measurable_mem_of_smallSets
-  filter_upwards [eventually_near d g ((f v).eventually h), eventually_smallSets_subset.2 n] with Z k l m u
-  refine (Fills.mono (k m) v m l u).imp fun a q => ?_
-  rw [← q, L.only_app _ h.isOper, L.only_app _ h.isOper]
-  congr 2; simp [L.only_only m m]; abel
 
 end SteinbergRankThree.Lam.Wronskian

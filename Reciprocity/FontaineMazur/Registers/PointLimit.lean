@@ -87,15 +87,7 @@ theorem exists_keepsRegisters : ∃ _ : Registers G', L.KeepsRegisters := by
 
 variable [Registers G'] [keeps : L.KeepsRegisters]
 
-abbrev PointLim (x : ∀ i, Point (H i) Ω) (x' : Point G' Ω) : Prop := L.FiltLim (fun i => (x i).filt) x'.filt
-
 variable {L} {x : ∀ i, Point (H i) A} {x' : Point G' A} {y : ∀ i, Point (H i) B} {y' : Point G' B}
-
-theorem PointLim.read (h : L.PointLim x x') (P : Placement A) : L.FiltLim (fun i => (x i).read P) (x'.read P) :=
-  L.filtLim_perm h _
-
-theorem PointLim.sum (h : L.PointLim x x') (k : L.PointLim y y') : L.PointLim (fun i => (x i).sum (y i)) (x'.sum y') :=
-  (h.read _).coneAdd (k.read _)
 
 end Scales.GroundLimit
 

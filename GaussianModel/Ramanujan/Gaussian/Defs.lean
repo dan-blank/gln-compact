@@ -43,7 +43,4 @@ end Gauss
 class IsGaussian (L : Lin) [Sited L] : Prop where
   product {ι : Type} [Fintype ι] [DecidableEq ι] (Ω : ι → Type) [∀ i, Fintype (Ω i)] [∀ i, Nonempty (Ω i)] : Nonempty (Gauss.ProductModel L Ω)
 
-class HasGaussModels (L : Lin) [Ranked L] : Prop where
-  model (Ω : Type) [Fintype Ω] [Nonempty Ω] : Nonempty (Gauss.Model L Ω)
-
 end RamanujanBound

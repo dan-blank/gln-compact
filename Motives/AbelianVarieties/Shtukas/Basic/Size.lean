@@ -390,11 +390,4 @@ theorem exists_hasSize [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)] (h : I.Sa
   Moderate.exists_hasSize h (.of_forall fun _ => by exact_mod_cast Nat.card_pos)
 end Sample
 
-variable (I) in
-def sz (m : I → ℝ) : ℝ := I.lim fun i => log (m i) / I.U i
-
-theorem HasSize.sz_eq (h : I.HasSize m a) : I.sz m = a := lim_eq h.tendsto
-theorem Moderate.hasSize (h : I.Moderate m) (le : ∀ᶠ i in I.𝒰, 1 ≤ m i) : I.HasSize m (I.sz m) :=
-  (h.exists_hasSize le).elim fun _ k => k.2.sz_eq ▸ k.2
-
 end ShtukaTheory.Index

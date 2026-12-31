@@ -14,10 +14,6 @@ def PlaceAtSomeChartPoint : Prop := ∀ (K F : Type u) [Field K] [IsAlgClosed K]
   (C : KCurve K F f), KSmooth f g → ∀ V : PadicSections.B.HPlace K F,
   (∃ a b : K, C.IsFirstChartPoint V a b) ∨ ∃ w : K, C.IsSecondChartPoint g V 0 w
 
-def PlacePointOnCurve : Prop := ∀ (K F : Type u) [Field K] [IsAlgClosed K] [Field F] [Algebra K F] (f : K[X]) (g : ℕ)
-  (C : KCurve K F f), KSmooth f g → ∀ V : PadicSections.B.HPlace K F,
-  (∀ a b : K, C.IsFirstChartPoint V a b → b ^ 2 = f.eval a) ∧ ∀ w : K, C.IsSecondChartPoint g V 0 w → w ^ 2 = f.coeff (2 * g + 2)
-
 def CurvePointHasPlace : Prop := ∀ (K F : Type u) [Field K] [IsAlgClosed K] [Field F] [Algebra K F] (f : K[X]) (g : ℕ)
   (C : KCurve K F f), KSmooth f g →
   (∀ a b : K, b ^ 2 = f.eval a → ∃ V : PadicSections.B.HPlace K F, C.IsFirstChartPoint V a b) ∧

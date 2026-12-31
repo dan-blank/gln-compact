@@ -124,35 +124,7 @@ theorem hasGroup_bot : Y.HasGroup ⊥ ↔ Y ≋ 1 := by
   obtain rfl : f = 1 := ContinuousMonoidHom.ext fun d => e.le ⟨d, rfl⟩
   exact k.iso hasHom_one
 
-theorem reduces_bot : Y.Reduces ⊥ ↔ Y ≋ 1 := Iff.trans ⟨fun h => ⟨h, fun _ => .of_le bot_le⟩, (·.1)⟩ hasGroup_bot
-
 theorem HasGroup.iso_one_iff (h : Y.HasGroup Γ) : Y ≋ 1 ↔ Γ = ⊥ := hasGroup_bot.symm.trans ⟨(·.eq_of_normal h), (· ▸ h)⟩
-
-theorem push_iso_one {π : G →ₜ* H} : Y.push π ≋ 1 ↔ Y.Reduces (π : G →* H).ker := by
-  obtain ⟨Γ, h⟩ := Y.exists_group
-  rw [(h.push π).iso_one_iff, Subgroup.map_eq_bot_iff]
-  exact ⟨(h.1.mono · (isClosed_singleton.preimage π.continuous)), fun k => (h.2 k).le⟩
-
-theorem quotient_iso_one [N.Normal] [IsClosed (N : Set G)] : Y.push (quotHom N) ≋ 1 ↔ Y.Reduces N :=
-  push_iso_one.trans (congrArg Y.Reduces (QuotientGroup.ker_mk' N)).to_iff
-
-theorem HasGroup.exists_normal [IsTopologicalGroup Δ] [CompactSpace Δ] (h : Y.HasGroup Γ) {ρ : OpAction Δ R'} (o : ρ.Over φ) :
-    ∃ N ≤ Γ, (Y.image φ).HasGroup N ∧ (∀ g ∈ Γ, ∀ x ∈ N, g * x * g⁻¹ ∈ N) ∧ (ρ.Faithful → N.relIndex Γ ∣ Nat.card Δ) := by
-  obtain ⟨f, ⟨u, k⟩, rfl⟩ := h.exists_hom
-  obtain ⟨τ, e⟩ := o.isGalois.exists_lift (emb R)
-  have t x : τ (φ x) = emb R x := congr($e x)
-  obtain ⟨A, c, m, p⟩ := (galois R).exists_subgroup τ fun x => ⟨_, t x⟩
-  have : CompactSpace A := isCompact_iff_compactSpace.1 c.isCompact
-  refine ⟨A.map f, A.map_le_range _, ?_, ?_, fun i => ?_⟩
-  · convert (k.image (τ := .id _) (r := subHom A) p e.symm fun _ _ => rfl).hasGroup; ext; simp
-  · rintro _ ⟨d, rfl⟩ _ ⟨a, n, rfl⟩
-    obtain ⟨g, q⟩ := o.conjugate τ ((action R d⁻¹).comp τ) (by ext1; simp [t, (galois R).fixes])
-    replace q x : action R d⁻¹ (τ x) = τ (ρ g x) := congr($q x)
-    exact ⟨d * a * d⁻¹, (m _).2 fun x => by simp only [OpAction.mul_apply]; rw [q, (m a).1 n, ← q]; simp, by simp⟩
-  obtain ⟨r, q⟩ := o.exists_restriction i τ (action R) (by simp [t, (galois R).fixes])
-  rw [← Subgroup.index_comap]
-  refine (Subgroup.index_dvd_of_le (H := r.ker) (K := (A.map f.1).comap f.1) fun d (z : r d = 1) => ⟨d, (m d).2 (by simp [q, z]), rfl⟩).trans ?_
-  exact Subgroup.index_ker r.1 ▸ Subgroup.card_subgroup_dvd_card _
 
 theorem connected_iff : Y.Connected ↔ ∀ N, Y.Reduces N → N = ⊤ := ⟨fun h _ k => (h.2 k).eq_top, fun h => ⟨reduces_top, fun k => .of_le (h _ k).ge⟩⟩
 theorem HasGroup.connected_iff (h : Y.HasGroup Γ) : Y.Connected ↔ Γ = ⊤ := ⟨fun k => (k.2 h.1).eq_top, fun e => show Y.HasGroup ⊤ from e ▸ h⟩
@@ -163,7 +135,6 @@ namespace Connected
 
 theorem hasGroup (h : Y.Connected) : Y.HasGroup ⊤ := h
 theorem of_iso (h : Y.Connected) (i : Y ≋ Y') : Y'.Connected := i.connected_iff.1 h
-theorem of_image (h : (Y.image φ).Connected) : Y.Connected := connected_iff.2 fun _ k => (h.2 (k.image φ)).eq_top
 theorem image (h : Y.Connected) (s : Surjective φ) : (Y.image φ).Connected := (hasGroup_image_of_surjective s).2 h
 theorem push (h : Y.Connected) {π : G →ₜ* H} (s : Surjective π) : (Y.push π).Connected := (h.hasGroup.push π).connected_iff.2 (Subgroup.map_top_of_surjective _ s)
 theorem subsingleton (h : Y.Connected) (i : Y ≋ 1) : Subsingleton G := Subgroup.subsingleton_iff.1 (subsingleton_of_bot_eq_top (h.hasGroup.iso_one_iff.1 i).symm)

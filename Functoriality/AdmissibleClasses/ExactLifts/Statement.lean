@@ -1,12 +1,11 @@
 import Functoriality.TensorProducts.Statements.Joint
 import Functoriality.TensorProducts.GlobalIntegral.Main
-import Functoriality.TensorProducts.ExactParameter.Smoothness
-import Functoriality.TensorProducts.SphericalComponent.FiniteDimensional
+import Functoriality.Statements.PadicGroups.ParabolicInduction.SphericalLine
+import Functoriality.Statements.AutomorphicForms.ConstantTerm.Admissibility
+import Functoriality.Statements.AutomorphicForms.Parameters.TemperedInfinitePlace
+import Functoriality.Statements.AutomorphicRepresentations.GaloisParameterUniqueness
 import Functoriality.Statements.Assembly.AutomorphicRepresentations.Main
-import Functoriality.TensorProducts.JacquetIntegral.LeadingTerm
-import Functoriality.TensorProducts.JacquetIntegral.StandardModuleBlocks
-import Functoriality.TensorProducts.Transport.FieldIsomorphismModules
-import Functoriality.TensorProducts.Converse.PureWhittakerFunctions
+import Functoriality.TensorProducts.JacquetIntegral.Defs
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChange.CuspidalAlongTowers
 import Functoriality.AdmissibleClasses.ExactLifts.Defs
 open NumberField Filter Complex

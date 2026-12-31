@@ -18,11 +18,6 @@ theorem fieldOver_eq (n : ℕ) : MultiSurfaceFunctions.fieldOver (A.field n) f.e
   · rw [Fun.value_const]; exact c X
   · rw [← MultiSurfaceFunctions.map_value]; exact MultiSurfaceFunctions.fieldOver_map (field_value y)
 
-theorem exists_presents {Y : α → (MultiSurfaceFunctions n B.k).Sub ι} (y : ∀ a, B.field n (Y a)) (c : R.Countable) (e : 0 < ε) :
-    ∃ (X : _) (P : Set Site), A.field n X ∧ MultiSurfaceFunctions.Flat ε X ∧ P.Countable ∧ Disjoint R P ∧ On P X ∧
-      ∀ a, ∃ C, MultiSurfaceFunctions.Presents ε (MultiSurfaceFunctions.map n f.emb X) C (Y a) ∧ ∀ U, On U (Y a) → On (U ∪ P) C :=
-  (A.isFunctions n).exists_presents (f.fieldOver_eq n ▸ y) c e
-
 end Hom
 
 variable (A) {y : (Fin n → ℕ) → A.k.Sub ι}

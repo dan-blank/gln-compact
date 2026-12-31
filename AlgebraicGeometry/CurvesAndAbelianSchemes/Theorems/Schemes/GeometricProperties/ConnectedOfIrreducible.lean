@@ -19,8 +19,6 @@ theorem solution {X Y : Scheme.{u}} (f : X ⟶ Y)
   have : IrreducibleSpace X' := hg hI hS
   infer_instance
 
-example {X Y : Scheme.{u}} (f : X ⟶ Y) [GeometricallyIntegral f] : GeometricallyConnected f :=
-  solution f
 end S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
 end FermatProofs
 end

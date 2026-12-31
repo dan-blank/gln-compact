@@ -29,19 +29,4 @@ theorem bd (h : SmoothingLinearBound) {c : ℝ} {μ : Measure (G K n)} {D} {α :
   have := (hC f hf).2.2 0 le_rfl (g * (RankinSelbergTheory.uI 1, 1)⁻¹)
   rwa [norm_iteratedFDeriv_zero, RankinSelbergTheory.lc, inv_mul_cancel_right] at this
 end LatticeSpectralExpansion
-theorem diagonalSpectralExpansion (h : SmoothingLinearBound) : DiagonalSpectralExpansion₂ := by
-  intro K _ _ n c μ D α β υ A B u s hα hβ hυ hA hB hu _ cb
-  obtain ⟨C, hC⟩ := LatticeSpectralExpansion.bd h s hα hA
-  obtain ⟨C', hC'⟩ := LatticeSpectralExpansion.bd h s hβ hB
-  obtain ⟨hn, hc, hμ, hD⟩ := s
-  have S := SimpleTraceFormula.soft K n
-  have := S.lgA
-  have := S.cnt c
-  have := S.uhA μ hμ
-  obtain ⟨b1, -, b3, -, b5, b6, -⟩ := SimpleTraceFormula.cuspidalSpectrumComparison_of_adelicGroupProperties SimpleTraceFormula.soft (SimpleTraceFormula.smoothedCuspFormsBounded_of_adelicGroupProperties SimpleTraceFormula.soft) K n c μ D hD hn hc
-  obtain ⟨ι, i, p, φ, ψ, r1, r2⟩ := LatticeSpectralExpansion.main hD (S.disc hn c hc) ((S.fd hn c hc μ hμ).2 D hD) S.closed
-    (fun p : {π : Cusp K (Fin n) // Triv c π} => p.1.1) (fun p => ((b1 _).2 ⟨p.1, rfl, p.2⟩).1)
-    (fun Z hZ => let ⟨π, t, e⟩ := (b3 Z).1 hZ; ⟨⟨π, t⟩, e⟩) b5 b6
-    (LatticeSpectralExpansion.compactlySupported_tensorFunction hυ hu) (LatticeSpectralExpansion.compactlySupported_tensorFunction hα hA) (LatticeSpectralExpansion.compactlySupported_tensorFunction hβ hB) cb hC hC'
-  exact ⟨ι, i, fun j => (p j).1, φ, ψ, fun j => ⟨(p j).2, r1 j⟩, r2⟩
 end DedekindConjecture

@@ -89,25 +89,6 @@ theorem of_cls (h : toCl ξ' ≤ toCl ξ) : U.NefSumLe ξ' ξ := by
     exact U.dominates .one (fun _ => (NefSum.rational _ _).over) (fun _ => x.over.pow _) fun k => by
       simpa only [power_smul, mul_one, NNReal.coe_natCast] using ξ.power_pow p (Nat.floor_le (mul_nonneg (U.pos k).le t.coe_nonneg))
 
-theorem pieces {C : ℕ → ∀ n, (Ω n).Sub Unit} {A : ∀ n, (Ω n).Sub Unit} {m : ℕ} {q : Fin m → ℝ≥0} (x : 𝓕.Rational fun n => sys (C 0 n) (A n))
-    (y : ∀ j : {j // q j ≠ 0}, 𝓕.Rational fun n => sys (C j n) (A n ⊔ C (j + 1) n))
-    (c : ∀ᶠ n in 𝓕.𝒰, ∀ j, 𝓕.const n (C j n) ∧ C (j + 1) n ≤ C j n)
-    (t : ∀ j : Fin m, Tendsto (fun n => exc (C j n) (A n ⊔ C (j + 1) n) / exc (C 0 n) (A n)) 𝓕.𝒰 (𝓝 (q j))) (one : ∑ j, (q j : ℝ) = 1) :
-    U.NefSumLe (∑ j : {j // q j ≠ 0}, q j • of (y j)) (of x) := by
-  have := sum_cls_nonneg (𝓕 := 𝓕) (α := Option (Fin m)) (X := fun j => j.elim (fun n => sys (C 0 n) (A n)) fun j n => sys (C j n) (A n ⊔ C (j + 1) n))
-    (p := fun j => j.elim 1 fun j n => -(exc (C j n) (A n ⊔ C (j + 1) n) / exc (C 0 n) (A n))) (q := fun j => j.elim 1 (-q ·)) (by simp [one])
-    (Option.rec (fun _ => x) fun j h => y ⟨j, by simpa using h⟩) (Option.rec tendsto_const_nhds fun j => (t j).neg) ?_
-    (c.mono fun n c => Option.rec (by simp [c]) (by simp [c]))
-  · refine of_cls ?_
-    rw [Fintype.sum_option, ← Fintype.sum_subtype_add_sum_subtype (q · ≠ 0), Finset.sum_eq_zero (ι := {j // ¬q j ≠ 0}) fun j _ => by simp [not_not.1 j.2]] at this
-    simpa using this
-  filter_upwards [c, x.over] with n c x M o Λ l
-  have p := (Sys.over_sys.1 x).2.2
-  have h := (Sys.sum_raw_sys_mul_le_sub (C := (C · n)) (j := m) (fun _ _ => (c _).1) l (fun _ _ => (c _).2) (A n) M).trans (sub_le_self _ (Sys.unnormalised_nonneg l))
-  have h := div_le_div_of_nonneg_right h o.pos.le
-  simp only [Finset.sum_div, ← Sys.excess_mul_hull_mul (c _).1 o l, Finset.sum_range] at h
-  simpa [div_mul_eq_mul_div, ← Finset.sum_div, div_le_iff₀' p] using h
-
 end NefSumLe
 end Scale
 

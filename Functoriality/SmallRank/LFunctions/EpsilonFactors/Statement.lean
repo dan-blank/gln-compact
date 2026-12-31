@@ -987,11 +987,6 @@ end ClassFieldsTheory
 end
 end
 section
-example : ClassFieldsTheory.T.HeckeFunctionalEquation₃ → ClassFieldsTheory.T.LogEulerTermsSummable → ClassFieldsTheory.T.NormGroupProperties → ClassFieldsTheory.T.OpenSub → ClassFieldsTheory.T.LocalNormSubgroupOpen → ClassFieldsTheory.T.SecondInequality := ClassFieldsTheory.secondInequality_of_functionalEquation
-example : ClassFieldsTheory.T.Recip → ClassFieldsTheory.T.HeckeFunctionalEquation₃ → ClassFieldsTheory.T.LogEulerTermsSummable → WeilDeligneTheory.Cheb := ClassFieldsTheory.cheb
-example : ClassFieldsTheory.T.Brauer0 := ClassFieldsTheory.brauer0
-end
-section
 open scoped NumberField Classical Topology
 open IsDedekindDomain NumberField Filter Finset
 noncomputable section

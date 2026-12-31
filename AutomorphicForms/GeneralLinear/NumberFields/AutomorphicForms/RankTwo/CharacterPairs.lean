@@ -27,8 +27,6 @@ theorem Pair.pow (h : Pair Λ n φ γ) : ∀ᶠ v in cofinite, ∀ u, Λ.IsFrob 
 theorem pair_of (c : IsChar n φ) (h : ∀ᶠ v in cofinite, 0 ∉ γ v ∧ ∀ u, Λ.IsFrob v u → ∀ j : ℕ+, φ (u ^ (j : ℕ)) = ps j (γ v)) : Pair Λ n φ γ :=
   let ⟨ρ, c, e⟩ := Automorphic.isChar_iff.1 c
   ⟨⟨ρ, c⟩, fun u => (e u).symm, h.mono fun v h u hu => B.roots_eq _ h.1 fun j => by rw [← h.2 u hu j, ← e, map_pow]; rfl⟩
-theorem Pair.congr (h : Pair Λ n φ γ) (e : γ =ᶠ[cofinite] τ) : Pair Λ n φ τ :=
-  let ⟨ρ, a, b⟩ := h; ⟨ρ, a, (b.and e).mono fun _ h u hu => (h.1 u hu).trans h.2⟩
 theorem Pair.mul (h : Pair Λ n φ γ) (h' : Pair Λ m ψ τ) : Pair Λ (n * m) (φ * ψ) (tn γ τ) := by
   refine pair_of (h.isChar.mul h'.isChar) ?_
   filter_upwards [h.unit, h'.unit, h.pow, h'.pow] with v a b c d

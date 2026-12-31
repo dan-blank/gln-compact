@@ -7,11 +7,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Filter Topolog
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} {P : Type} [MulAction G P] {S : Surface Ω G P} {v : S.Var}
   {T L : Frame Ω G P} {E E' α β γ : Profile G} {A B Q Y : Ω.Sub Unit}
 
-theorem Vanishes.const_image (h : v.Vanishes E Y A) {Θ : Ω.Sub (Unit ⊕ Unit)} (c : v.const Θ) : v.Vanishes E (Θ.relImage Y) (Θ.relImage A) := by
-  have e (X) : Θ.relImage X = (Θ ⊓ X.comap .fst).map .snd := by ext; rw [mem_map_snd]; simp [and_comm]
-  simp only [e]
-  exact ((v.vanishes_of_le c (v.const_le c) le_rfl).inf (h.comap _)).map _
-
 variable (v)
 
 private theorem jets_inf_le (m : T ∈ v.frames) (e : S.Fits T E) (a : v.dom T A) (q : v.const Q) (o : On T.sitesᶜ Q) (z : A ⊓ Q = ⊥) :

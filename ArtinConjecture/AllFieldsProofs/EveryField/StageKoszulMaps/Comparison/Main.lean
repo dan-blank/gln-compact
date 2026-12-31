@@ -157,8 +157,4 @@ theorem hP_final (pos : n ≠ 0) (s : ℕ) : ∀ (R : Type) [CommRing R] [Algebr
   case hB' =>
     exact hBf_of hδ le (hB X 𝔫 S δ 𝔟 χ ι) ok Bf W incl (fun i => (i / 2).negOnePow) TW (fun i x => (hW i x).trans (Units.smul_def _ _).symm) TB h3'
 
-example (pos : n ≠ 0) (s : ℕ) : True := by
-  have := bridge_fromE (q := q) (r := r) X 𝔫 pos s (hP_final X 𝔫 pos s)
-  trivial
-
 end ArtinAllFieldsProofs.StageKoszulMapReduction

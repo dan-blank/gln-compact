@@ -69,10 +69,6 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 
 private abbrev PMod := PresheafOfModules.{u} (𝒪 ⋙ forget₂ CommRingCat RingCat)
 
-private abbrev W : MorphismProperty (PMod 𝒪) :=
-  (J.W (A := AddCommGrpCat.{u})).inverseImage
-    (PresheafOfModules.toPresheaf (𝒪 ⋙ forget₂ CommRingCat RingCat))
-
 private abbrev auxiliaryTransform : PMod 𝒪 ⥤ SheafOfModules.{u} R := PresheafOfModules.sheafification α
 
 private abbrev inc : SheafOfModules.{u} R ⥤ PMod 𝒪 :=

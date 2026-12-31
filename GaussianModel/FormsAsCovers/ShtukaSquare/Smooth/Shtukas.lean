@@ -71,21 +71,4 @@ def cellAction : 𝓒.Action (Q.square mem) H where
 variable (M) in
 abbrev single : MulSemiringAction H M.X.Lim := .compHom _ ((Pi.constMonoidHom ℕ 𝔾).comp ι)
 
-theorem isProduct {C} (p : 0 < C) : letI := single M ι; M.X.geometry.Uniform H C →
-    (Q.cellAction mem ι incl dense same).IsProduct C M.X.geometry (UltraPower.map late Q.y) (UltraPower.map late Q.x) := fun hom => by
-  let _ := single M ι
-  obtain ⟨a, b⟩ := M.X.symmetric 𝔾 (A := M.acts)
-  have sym : M.X.geometry.Symmetric H := ⟨fun _ => a.const _, fun _ => a.sec _, fun _ => a.len _⟩
-  have strong : M.X.geometry.Strong H := ⟨b.kernel, fun _ => b.len _⟩
-  have act (j : M.X.F →ₒ Q.F) (c : H × H) (g : H) (e : ∀ s, Q.hom (ι c.1, ι c.2) (j s) = j (M.acts.hom (ι g) s)) (s : M.X.Lim) :
-      Q.translate ι c (UltraPower.map late j s) = UltraPower.map late j (g • s) := by
-    obtain ⟨s, rfl⟩ := UltraPower.mk_surjective late s
-    refine (Q.translate_eq ..).trans (Eq.trans ?_ (congrArg _ (M.X.smul_mk (fun _ => ι g) s).symm))
-    simp only [UltraPower.map_mk, e]
-  exact ⟨⟨sym, strong, (Q.cellAction mem ι incl dense same).copy, fun c => act _ c _ (Q.hom_x _)⟩,
-    ⟨sym, strong, (Q.cellAction mem ι incl dense same).copy, fun c => act _ c _ (Q.hom_y _)⟩,
-    (Q.isSquare.hasImage_prod (X := M.X)).fewer (𝒮' := (Q.square mem).sec) (fun _ => inf_le_left) (Q.square mem).mul_mem (Q.square mem).copy_mem (Q.mem_sec₁ mem · |>.2),
-    (IsSquare.hasImage_swap (X := M.X) (x := Q.x) Q.isSquare Q.isSquare_flip).fewer (𝒮' := fun D => (Q.square mem).sec D.swap) (fun _ => inf_le_left) (Q.square mem).mul_mem
-      (fun g => (Q.square mem).copy_mem g) (Q.mem_sec₁ mem · |>.1), hom, p, M.X.ample⟩
-
 end FormsAsCovers.Blur.True.HodgeSquare

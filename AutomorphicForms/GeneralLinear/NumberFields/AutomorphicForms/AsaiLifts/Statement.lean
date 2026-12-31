@@ -81,14 +81,6 @@ def Functorial (R : Family) : Prop := ∀ (K N : Type) [Field K] [NumberField K]
 
 def weilActionOnEmbeddings {E : Type} [Field E] (g : LG p) (t : E →+* PadicAlgCl p) : E →+* PadicAlgCl p := (MulSemiringAction.toRingHom _ _ g.1).comp t
 
-def TensorInduction (R : Family) : Prop := ∀ (K E : Type) [Field K] [NumberField K] [Field E] [NumberField E] [Algebra K E] (f : RealIsobaricSum E) (δ : Sys E), Has f δ →
-  ∃ (Y : RealIsobaricSum K) (γ : Sys K), Has Y γ ∧ Y.rank = f.rank ^ Module.finrank K E ∧
-    (∀ (v : Pl K) (a : Sys E), (∀ w : Pl E, w.under (𝓞 K) = v → w.asIdeal.ramificationIdx (𝓞 K) = 1 ∧ f.HasIsobaricSatakeParameters w (a w)) → ∃ b, Y.HasIsobaricSatakeParameters v b ∧ ∀ j : ℕ,
-      FunctorialLifts₂.ps j b = ∏ᶠ w ∈ {w : Pl E | w.under (𝓞 K) = v}, FunctorialLifts₂.ps (j / j.gcd (w.asIdeal.inertiaDeg (𝓞 K))) (a w) ^ j.gcd (w.asIdeal.inertiaDeg (𝓞 K))) ∧
-    (∀ l l', HasIsobaricInfinitesimalCharacter₂ δ l → HasIsobaricInfinitesimalCharacter₂ γ l' → ∀ τ ζ, tx (l' τ) ζ = ∏ τ' : E →+* ℂ with τ'.comp (algebraMap K E) = τ, tx (l τ') ζ) ∧
-    ∀ (p : Nat.Primes) (t : K →+* PadicAlgCl p), ∀ g ∈ CompletionLanglandsSubgroup t, ∀ T : Finset (E →+* PadicAlgCl p), Reps (weilActionOnEmbeddings g) {t' | t'.comp (algebraMap K E) = t} T →
-      R t γ g = ∏ t' ∈ T, R t' δ (g ^ Function.minimalPeriod (weilActionOnEmbeddings g) t')
-
 def pairs (a : Multiset ℂ) : Multiset ℂ := (a.powersetCard 2).map Multiset.prod
 
 end GeneralLinearForms.Twisted

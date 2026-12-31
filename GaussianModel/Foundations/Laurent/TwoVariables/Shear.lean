@@ -198,7 +198,6 @@ theorem isLocalizationExtension_ofShift : ofShift.IsLocalizationExtension (shear
 theorem mem_dom_ofShift : X ∈ ofShift.dom n ↔ (C.scalar (t F) + t (Ser F)) ^ n • X ∈ Val₂ (-n) 0 := isLocalizationExtension_ofShift.mem
 
 theorem toShift_mem (h : X ∈ Val₂ (-n) (-n)) : toShift X ∈ ofShift.dom n := (isLocalizationExtension_toShift.inverse isLocalizationExtension_ofShift (shear_shear 1) (by simpa)).1
-theorem ofShift_mem (h : X ∈ ofShift.dom n) : ofShift X ∈ Val₂ (-n) (-n) := by simpa using (isLocalizationExtension_ofShift.inverse isLocalizationExtension_toShift (shear_shear (-1)) h).1
 @[simp] theorem ofShift_toShift (h : X ∈ plane F) : ofShift (toShift X) = X :=
   let ⟨n, k⟩ := h; (isLocalizationExtension_toShift.inverse (n := n) isLocalizationExtension_ofShift (shear_shear 1) (by simpa)).2
 

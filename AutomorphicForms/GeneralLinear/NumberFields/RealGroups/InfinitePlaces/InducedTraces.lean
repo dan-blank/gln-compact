@@ -34,8 +34,6 @@ open GeneralLinearForms.SatakeSystemBackground LanglandsGroupStatements GeneralL
 namespace Ind
 variable {k : Type} [Field k] [NumberField k]
 
-theorem was : Was := cuspidalSumRulesImplication_holds (dirichletMeanRulesImplication_holds s_chr) s_chr
-
 theorem sum_of_weaklyAutomorphic {a : Sys k} (h : IsWeaklyAutomorphic a) : R.Sum a := by
   obtain ⟨S, l, hl, e⟩ := h
   refine ⟨l, fun c hc => ?_, S.eventually_cofinite_notMem.mono e⟩

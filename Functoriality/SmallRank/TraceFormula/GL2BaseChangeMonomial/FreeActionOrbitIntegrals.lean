@@ -121,22 +121,6 @@ open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (psi)
 namespace FreeActionSection
 open RowColumnOrbits (CyclicRowMatrix₂ RowMatrixUnit rowMatrix_act matrixPart_mk_eq rw_mk cl_mk mk_eta inv_val val_inv)
 variable {K : Type} [Field K] [NumberField K] {j n : ℕ} {v : Pl K}
-section slice
-variable {H Z : Type} [TopologicalSpace H] [TopologicalSpace Z]
-theorem slice {w : H × Z → ℂ} (h : SimpleTraceFormula.IsLocallyConstantCompactSupport₂ w) (h₀ : H) : ∀ᶠ a in 𝓝 h₀, ∀ z, w (a, z) = w (h₀, z) := by
-  have c : IsCompact (Prod.snd '' tsupport w) := h.2.isCompact.image continuous_snd
-  have e : ∀ᶠ a in 𝓝 h₀, ∀ z ∈ Prod.snd '' tsupport w, w (a, z) = w (h₀, z) :=
-    c.eventually_forall_of_forall_eventually fun z _ => by
-      have a1 := h.1.eventually_eq (h₀, z)
-      have a2 := (h.1.comp_continuous (f := fun p : H × Z => (h₀, p.2)) (by fun_prop)).eventually_eq (h₀, z)
-      filter_upwards [a1, a2] with p h1 h2
-      exact h1.trans h2.symm
-  filter_upwards [e] with a ha z
-  by_cases hz : z ∈ Prod.snd '' tsupport w
-  · exact ha z hz
-  · have n : ∀ b, w (b, z) = 0 := fun b => image_eq_zero_of_notMem_tsupport fun m => hz ⟨_, m, rfl⟩
-    rw [n, n]
-end slice
 abbrev LocalCoordinateSpace (v : Pl K) (j : ℕ) := Fin j → Fv K v
 end FreeActionSection
 end CyclicBaseChange.E

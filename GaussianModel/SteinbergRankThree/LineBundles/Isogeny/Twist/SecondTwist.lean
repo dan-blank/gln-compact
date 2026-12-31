@@ -93,11 +93,6 @@ theorem chain {M : ℕ → G → Submodule R V} (o : M 0 = T) (n : ∀ c, IsNext
 
 end IsRow
 
-theorem IsRow.kosExact {M : ℕ → G → Submodule R V} (h : IsRow (M 0) m z μ) (n : ∀ c, IsNext z (M c) (M (c + 1))) {E : Type*} [Ring E] [Module E V]
-    {q : Fin 2 → Module.End E V} (e : ∀ k s, q k s = z k • s) (a) : KosExact q fun I => M I.card a := by
-  simp only [kosExact_two (M · a), e]
-  exact ⟨h.inj a, fun _ p _ q => h.glue (n 0) p q, fun s m => let ⟨u, p, v, q, e⟩ := (n 1 a s).1 m; ⟨v, q, u, p, by rwa [add_comm]⟩⟩
-
 theorem IsRow.several {m : J → Matrix (Fin 2) (Fin 2) A} {z : J → Fin 2 → A} {μ : J → G} {N : (J →₀ ℕ) → G → Submodule R V}
     (h : ∀ j, IsRow (N 0) (m j) (z j) (μ j)) (n : ∀ c j, IsNext (z j) (N c) (N (c + .single j 1))) (S : Finset J) (c : J →₀ ℕ)
     (o : ∀ j ∉ S, c j = 0) : Inherits A (N 0) fun a => N c (a + ∑ j ∈ S, 2 • μ j) := by

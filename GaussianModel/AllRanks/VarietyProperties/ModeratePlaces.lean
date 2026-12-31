@@ -7,17 +7,6 @@ namespace Grand
 open GaussianFoundations GaussianFoundations.Galois Maass Filter Topology MeasureTheory Far Place FarHeightComposite Lower
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n]
 
-variable (L n) in
-theorem Sht.exists_rational : ∃ x : GenericPoint (matrices L) n, ∀ {ι : Type} [Finite ι] (X : (Sht (matrices L) n).Sub ι),
-    (∃ Y : ℕ → L.Sub ι, (∀ i, legField L n (Y i)) ∧ x.emb X = ulim x.𝒰 Y) ∧ ∀ Z, x.emb X = udiag x.𝒰 L Z → legField L n Z := by
-  obtain ⟨x, h⟩ := GenericPoint.exists_int (W := matrices L) (n := n) (tendsto_shrink_stableRecedingFilter.comp tendsto_natCast_atTop_atTop)
-  refine ⟨x, fun X => ?_⟩
-  obtain ⟨Y, v, m⟩ := Sht.exists_values X
-  have mem (i) : legField L n (Y (x.pt i)) := FarPoint.legField_invariant (m _) (let ⟨_, α, e⟩ := h i; fun a => e ▸ ⟨_, rfl⟩)
-  refine ⟨⟨_, mem, v.emb_eq x⟩, fun Z e => (legField L n).closed.of_dist fun ε p => ?_⟩
-  obtain ⟨i, d⟩ := ((tendsto_dist_ultralimit x.𝒰 (fun _ => Z) (Y <| x.pt ·)).eventually_lt_const (u := ε) (by rwa [← v.emb_eq, e, ulim_const_eq_ultrapowerDiagonal, dist_self])).exists
-  exact ⟨_, mem i, d⟩
-
 namespace Setting
 
 theorem exists_places (𝓖 : Setting L n) : ∃ (S : ModeratePlaces (listed (heights 𝓖.sights)) (hyperfilter ℕ)) (ψ : _), ∃ᵐ x ∂S.μ, S.order (𝓖.u ψ) x ≠ 0 := by

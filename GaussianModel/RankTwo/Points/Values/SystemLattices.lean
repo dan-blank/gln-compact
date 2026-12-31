@@ -110,8 +110,6 @@ theorem exists_sys_sub (e : Q.Evaluates w X Y) (s : Y'.IsSub Y) : ∃ X', Q.Eval
 theorem of_le {v : Weight Q.P} (e : Q.Evaluates w X Y) (l : v.ae ≤ w.ae) : Q.Evaluates v X Y :=
   let ⟨N, A, B, b, a, e⟩ := e; ⟨N, A, B, b, Tracks.of_le a l, e⟩
 
-theorem size_eq (e : Q.Evaluates w X Y) : Y.size = X.size := by obtain ⟨N, A, B, _, a, rfl, rfl⟩ := e; simp
-
 theorem hasRank (e : Q.Evaluates w X Y) (h : Q.IsGeneric w) : Y.HasRank w X.rank := by
   obtain ⟨N, A, B, _, a, rfl, rfl⟩ := e
   rw [Samp.hasRank_iff_tendsto, Sys.rank_sys]; exact (h.type.tendsto_excess (Q.values_const w N) a).congr fun z => (Samp.rank_sampledSystem ..).symm
@@ -182,8 +180,6 @@ include l
 
 theorem iso (i : M.Iso M') : Q.IsLattice w X M' := l.imp fun _ => .imp_right (·.trans i)
 theorem of_le {v : Weight Q.P} (le : v.ae ≤ w.ae) : Q.IsLattice v X M := l.imp fun _ => .imp_left (·.of_le le)
-theorem size_eq : M.size = X.size := let ⟨_, e, i⟩ := l; i.size_eq ▸ e.size_eq
-
 omit l [Complete Ω] [ValuedField K] in
 theorem iso_sub {P : Type} {Y Y' M : Samp K P} (i : Y.Iso M) (s : Y'.IsSub Y) : ∃ M', Y'.Iso M' ∧ M'.IsSub M := by
   obtain ⟨N, N', A, R, _, r, rfl, rfl⟩ := i

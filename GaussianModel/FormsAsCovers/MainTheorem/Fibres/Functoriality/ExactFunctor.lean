@@ -91,17 +91,6 @@ variable [Divisors P] [Divisors P']
 
 theorem div_comp (h : Pulls ρ) (d : u ∈ (whole Q).Div) : u ∘ ρ ∈ (whole P).Div := let ⟨_, a, b⟩ := mem_span_cone.1 d; mem_span_cone.2 ⟨_, h a, h b⟩
 
-theorem Formula.unique (Φ : Formula Z) (h : Pulls ρ) : ∀ᶠ T in (whole P).rich, ∀ ⦃χ χ' t t'⦄, Φ.Gives ρ T χ t → Φ.Gives ρ T χ' t' →
-    (∀ M, T.LiesOn (Z ∘ ρ) M → χ M = χ' M) → ∀ M, T.LiesOn (Z ∘ ρ) M → t M = t' M := by
-  have := Φ.finite
-  choose c pos le using Φ.cover
-  filter_upwards [eventually_countable_forall.2 fun l => eventually_cover _ (div_comp h Φ.eff.1) (fun x => div_comp h (Φ.div l x).1) _ (fun p => le l (ρ p)) (pos l)]
-    with T cover χ χ' t t' ⟨s, a, k⟩ ⟨s', a', k'⟩ e M o
-  refine (k M o).1.unique ((k' M o).1.congr_fun fun l => sub_eq_zero.1 (cover l _ ((a l).sub (a' l)) (fun x N m => sub_eq_zero.2 ?_) M o))
-  have o := m.mono fun _ _ => inf_le_left
-  have y := m.mono fun _ _ => inf_le_right
-  rw [(k N o).2 l x y, (k' N o).2 l x y, (thick_liesOn _).op_congr e _ o]
-
 theorem rename_mem {σ τ : Type} {s : Set σ} {t : Set τ} {ζ : MvPolynomial σ ℝ} {g} (m : ζ ∈ supported ℝ s) (h : s.MapsTo g t) : ζ.rename g ∈ supported ℝ t :=
   MvPolynomial.mem_supported.2 fun _ k => let ⟨_, a, e⟩ := MvPolynomial.mem_vars_rename _ _ k; e ▸ h (MvPolynomial.mem_supported.1 m a)
 

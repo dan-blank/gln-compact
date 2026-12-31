@@ -1,6 +1,10 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.VarietiesAutomorphy.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.VarietiesOverRationals.Automorphy
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.FromGeometry
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.ExactBaseChange
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.TransfersTheorem
+import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.ConditionalTheorems
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.ExactLifts
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CompletedRiemannHypothesis.Main
 
 open NumberField Filter RamanujanSelberg
 

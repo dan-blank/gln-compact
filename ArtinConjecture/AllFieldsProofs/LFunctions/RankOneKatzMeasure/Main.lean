@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.RankOneKatzMeasure.UniversalCh
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzFixedField.CoefficientStatement
 import Mathlib.Topology.Category.Profinite.Nobeling.Induction
 import ArtinConjecture.SolubleLayers.ZetaCocycles.FlippedFunctions
-import ArtinConjecture.AllFieldsProofs.LFunctions.KatzSpecialisation.Statement
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureExistence.Sigma
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureExistence.SigmaBar
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.UniquenessSigma

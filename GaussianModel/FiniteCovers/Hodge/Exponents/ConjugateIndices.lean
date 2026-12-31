@@ -78,17 +78,5 @@ def label := (U.exists_label Λ).choose
 
 theorem label_spec : HasCover Λ ι η μ m → ∀ c, m c = -μ (U.label Λ c) := (U.exists_label Λ).choose_spec
 
-theorem parameters (h : ∀ σ, HasExponents f.φ σ (s σ) (t σ)) {ρ : Join.Unitary Λ.group d} (e : HasEigenvalues Λ ρ (satake f)) (g : Z) (z) :
-    (ρ (atCoset Λ ι g (unitExp z))).1.trace = unitaryExpCharacter (-s (U.label Λ g)) z + unitaryExpCharacter (-t (U.label Λ g)) z := by
-  obtain ⟨η, μ, type, un, inj⟩ := exists_separating F
-  obtain ⟨m, cover⟩ := U.cover Λ type
-  obtain ⟨ν, w, -⟩ := exists_hasExponentsOnCosets ι (Join.isChar_unitary ρ)
-  have map {I : Type} [Fintype I] (φ : ℂ × ℂ → ℂ) (u : I → Multiset _) : (∑ i, u i).map φ = ∑ i, (u i).map φ := map_sum (Multiset.mapAddMonoidHom φ) ..
-  have pairs := U.pairs h e w un cover
-  rw [← (U.label Λ).sum_comp] at pairs
-  have := congrArg (fun u => (u.map fun x : ℂ × ℂ => unitaryExpCharacter x.1 z * Set.indicator {-μ (U.label Λ g)} 1 x.2).sum) pairs
-  simp only [map, Multiset.map_map, Multiset.sum_sum, Function.comp, Multiset.sum_map_mul_right, U.label_spec cover] at this
-  exact (w g z).trans (by simpa [inj.eq_iff, waves_apply, Set.indicator_apply, Pi.single_apply] using this)
-
 end Usual
 end FiniteCoverTheory.Hodge.Exponents

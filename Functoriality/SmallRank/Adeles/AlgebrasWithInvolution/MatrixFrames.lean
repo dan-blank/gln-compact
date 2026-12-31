@@ -592,44 +592,6 @@ instance instIsModuleTopologyOverRing (A : Type) [CommRing A] [TopologicalSpace 
     IsModuleTopology A (Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) A) :=
   inferInstanceAs (IsModuleTopology A (OddUnitaryIndex n → OddUnitaryIndex n → A))
 
-omit so in
-variable (n) in
-def eG : FiniteAdelicUnits₃ E (MatrixAlgebraWithInvolution₂ n E) ≃ₜ* GL (OddUnitaryIndex n) (AutomorphicRepresentationsGL.FiniteAdeles₄ E) := hU (TensorMatrixAlgEquiv₂ n (AutomorphicRepresentationsGL.FiniteAdeles₄ E))
-
-omit so in
-theorem form_conjTranspose_mul_eq_one_iff (M : Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) (AutomorphicRepresentationsGL.FiniteAdeles₄ E)) :
-    OddFormMatrix n _ * Mᴴ * OddFormMatrix n _ * M = 1 ↔ M * OddFormMatrix n _ * Mᴴ = OddFormMatrix n _ := by
-  constructor
-  · intro h
-    have h' := mul_eq_one_comm.1 h
-    calc M * OddFormMatrix n _ * Mᴴ = M * (OddFormMatrix n _ * Mᴴ * OddFormMatrix n _) * OddFormMatrix n _ := by
-          simp only [Matrix.mul_assoc, UnitaryLift.oddFormMatrix_mul_self, Matrix.mul_one]
-      _ = OddFormMatrix n _ := by rw [h', Matrix.one_mul]
-  · intro h
-    refine mul_eq_one_comm.1 ?_
-    calc M * (OddFormMatrix n _ * Mᴴ * OddFormMatrix n _) = (M * OddFormMatrix n _ * Mᴴ) * OddFormMatrix n _ := by simp only [Matrix.mul_assoc]
-      _ = 1 := by rw [h, UnitaryLift.oddFormMatrix_mul_self]
-
-omit so in
-theorem star_mul_self_eq_one_iff_mem_GG (x : FiniteAdelicUnits₃ E (MatrixAlgebraWithInvolution₂ n E)) : star x * x = 1 ↔ eG n x ∈ UnitaryLift.GG n (AutomorphicRepresentationsGL.FiniteAdeles₄ E) := by
-  change _ ↔ (TensorMatrixAlgEquiv₂ n (AutomorphicRepresentationsGL.FiniteAdeles₄ E) x.val) * OddFormMatrix n (AutomorphicRepresentationsGL.FiniteAdeles₄ E) * (TensorMatrixAlgEquiv₂ n (AutomorphicRepresentationsGL.FiniteAdeles₄ E) x.val)ᴴ = OddFormMatrix n (AutomorphicRepresentationsGL.FiniteAdeles₄ E)
-  rw [← form_conjTranspose_mul_eq_one_iff, ← tensorMatrixAlgEquiv_star₂, ← map_mul]
-  have e : star x * x = 1 ↔ star x.val * x.val = 1 :=
-    ⟨fun h => by show (star x * x).val = (1 : FiniteAdelicUnits₃ E (MatrixAlgebraWithInvolution₂ n E)).val; rw [h], fun h => Units.ext h⟩
-  rw [e]
-  exact ⟨fun h => by rw [h, map_one], fun h => (TensorMatrixAlgEquiv₂ n (AutomorphicRepresentationsGL.FiniteAdeles₄ E)).injective (by rw [h, map_one])⟩
-
-omit so in
-variable (n) in
-def eGF : FiniteAdelicUnitaryGroup₃ E (MatrixAlgebraWithInvolution₂ n E) ≃ₜ* UnitaryLift.GG n (AutomorphicRepresentationsGL.FiniteAdeles₄ E) where
-  toFun x := ⟨eG n x.1, (star_mul_self_eq_one_iff_mem_GG x.1).1 x.2⟩
-  invFun g := ⟨(eG n).symm g.1, (star_mul_self_eq_one_iff_mem_GG _).2 (by rw [ContinuousMulEquiv.apply_symm_apply]; exact g.2)⟩
-  left_inv x := Subtype.ext ((eG n).symm_apply_apply x.1)
-  right_inv g := Subtype.ext ((eG n).apply_symm_apply g.1)
-  map_mul' x y := Subtype.ext (map_mul (eG n) x.1 y.1)
-  continuous_toFun := ((map_continuous (eG n)).comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := ((map_continuous (eG n).symm).comp continuous_subtype_val).subtype_mk _
-
 end UnitaryBaseChange.MatrixAlgebraFrames
 end
 end

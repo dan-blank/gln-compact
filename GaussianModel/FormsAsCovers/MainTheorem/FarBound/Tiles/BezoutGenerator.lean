@@ -109,14 +109,6 @@ theorem exists_column (A : Submodule Kᵐᵒᵖ F) (W : RIdeal F) (e : K) (pos :
   grw [Rk.triangle _ (img (b * z)), Rk_img_mul_le, q b mem, p, big.le, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul m.cast_nonneg, less.le,
     ← ENNReal.ofReal_add (half_pos small).le (half_pos small).le, add_halves]
 
-variable (Γ) in
-def Raises (n : ℕ) (c : F) (κ : ℝ) : Prop := 0 ≤ κ ∧ ∀ (E : Free Γ) (T s), E.G (E.row T s) ((E.row T (s + n)).comap (E.φ c)) ≤ .ofReal κ * .ofReal (s * E.u)
-
-omit [Serves K F] [Algebra ℚ F] in
-theorem Raises.add {a b κ μ} (p : Raises Γ n a κ) (q : Raises Γ n b μ) : Raises Γ n (a + b) (κ + μ) := ⟨add_nonneg p.1 q.1, fun E T s => by
-  grw [ENNReal.ofReal_add p.1 q.1, add_mul, ← p.2 E T, ← q.2 E T, ← E.G.inf_le_add]
-  exact E.G.anti_right fun v m => by simpa using (E.row ..).add_mem m.1 m.2⟩
-
 namespace Free
 
 variable (E : Free Γ) {J : Submodule Kᵐᵒᵖ F} {V : E.Sub} (n0 : 0 < n)

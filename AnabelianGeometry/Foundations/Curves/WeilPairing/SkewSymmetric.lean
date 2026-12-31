@@ -6,7 +6,7 @@ noncomputable section
 open Classical
 
 namespace PadicSections.G.WeilPairingSkew
-open PadicSections.B PadicSections.G.ProLSectionsOverRationals PadicSections.G.ArtinSchreierPicard PadicSections.G.WeilPairingTateCoordinates PadicSections.G.WeilPairingPart01 Matrix
+open PadicSections.B PadicSections.G.ArtinSchreierPicard PadicSections.G.WeilPairingTateCoordinates PadicSections.G.WeilPairingPart01 Matrix
 
 variable {l : ℕ} [hl : Fact l.Prime] {K F : Type} [Field K] [Field F] [Algebra K F] {ι : Type}
   [Fintype ι] [DecidableEq ι]

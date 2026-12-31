@@ -5,14 +5,8 @@ variable {ι : Type} [LinearOrder ι]
 
 def eps (a : ι) (J : Finset ι) : ℤ := ∏ b ∈ J, if b < a then -1 else 1
 def sh (J K : Finset ι) : ℤ := ∏ a ∈ J, eps a K
-def sg (Q J : Finset ι) : ℤ := (-1) ^ (J.card / 2) * sh J (Q \ J)
 section
 variable {A : Type} [Ring A]
-def IsSystem (P : Finset ι → A) : Prop := ∀ J : Finset ι, Odd J.card → P J = 0
-def Wick (P : Finset ι → A) : Prop := ∀ Q : Finset ι, Even Q.card → 2 < Q.card → ∀ q ∈ Q,
-  ∑ J ∈ Q.powerset with Even J.card ∧ q ∈ J, sg Q J • (P (Q \ J) * P J) = 0
-def Within (n : ℕ) (P' P : Finset ι → A) : Prop := ∀ Q : Finset ι, Even Q.card → n < Q.card →
-  ∑ J ∈ Q.powerset with Even J.card, sg Q J • (P' (Q \ J) * P J) = 0
 def IsAlt {κ : Type} (M : Matrix κ κ A) : Prop := (∀ i, M i i = 0) ∧ ∀ i j, M j i = -M i j
 end
 

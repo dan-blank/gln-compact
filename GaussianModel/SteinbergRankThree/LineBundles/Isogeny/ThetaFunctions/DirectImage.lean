@@ -114,7 +114,3 @@ theorem split_join {ψ : Fin n × Fin n → ℂ → V} (h : ∀ q, Automorphic �
 theorem Sec.splitPiece {f : ℂ → ℂ} (h : f ∈ Sec τ (n ^ 2 * d) (n * c)) (q : Fin n × Fin n) :
     splitPiece τ d c f q ∈ Sec τ d (c - smallPeriod τ q / n) :=
   ⟨by have := h.1; unfold Isogeny.splitPiece fibreMean; fun_prop (disch := simp [q.1.pos.ne']), h.2.splitPiece q⟩
-
-theorem Sec.joinPieces {g : Fin n × Fin n → ℂ → ℂ} (h : ∀ q, g q ∈ Sec τ d (c - smallPeriod τ q / n)) :
-    joinPieces τ g ∈ Sec τ (n ^ 2 * d) (n * c) :=
-  ⟨.fun_sum fun q _ => by have := (h q).1; fun_prop, .joinPieces fun q => (h q).2⟩

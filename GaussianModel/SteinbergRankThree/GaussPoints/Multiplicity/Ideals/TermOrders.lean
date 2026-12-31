@@ -110,10 +110,4 @@ theorem Valid.above (w : B.Arc) {c : ℝ} (l : c < 0 ∨ .ofReal c < t.order B y
 
 end
 
-theorem Valid.approach {V : Hodge.Variety F} {B : Fibre V.const} {y : P → B.κ.Sub Unit} {a} (v : t.Valid B y) (u : t.Uses V.const a)
-    (cS : ∀ p, (S p).Countable) (o : ∀ p, On (S p) (y p)) :
-    B.Approach a (t.order B y) fun δ s => ((t.ideal V.const S δ s).adaptedMarked (a.power V.const s)).I B y :=
-  ⟨⟨fun δ _ s => (v.inside o δ s).le _, fun w c l => by simpa only [cdf_fit_eq_law o (v.inside o ..) (u ..)] using v.above cS o w (.inr l)⟩,
-    fun δ d => ⟨fun s => (v.inside o δ s).le _, by simpa only [cdf_fit_eq_law o (v.inside o ..) (u ..)] using v.under cS o d⟩⟩
-
 end SteinbergRankThree.Gauss.Term

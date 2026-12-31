@@ -114,10 +114,6 @@ structure IsDeRhamRep : Prop extends IsRep H ρ where
   continuous : Continuous ρ
   mem : ∀ a b i j, (fun g => ρ (a * g * b) i j) ∈ deRham (ℓ := ℓ) Ω ⊤
 
-variable (H w ρ) in
-structure IsGeometric : Prop extends IsDeRhamRep H ρ where
-  isArithmetic : ∃ bad, IsArithmetic bad H w fun g => algebraMap _ (PadicAlgCl ℓ) (ρ g).trace
-
 theorem isDeRhamRep_of_hom (R : Gal(Ω/ℚ) →* Matrix n n ℚ_[ℓ]) (cont : Continuous R) (h : ∀ i j, (R · i j) ∈ deRham (ℓ := ℓ) Ω ⊤) :
     IsDeRhamRep ⊤ R := ⟨⟨R.map_one, fun _ _ => R.map_mul .., by simp⟩, isOpen_univ, cont, fun a b i j => by
   convert sum_mem (t := .univ) fun d _ => sum_mem (t := .univ) fun c _ => Subalgebra.smul_mem _ (h c d) (R a i c * R b d j) with g

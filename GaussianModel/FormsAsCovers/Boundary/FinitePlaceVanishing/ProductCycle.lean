@@ -284,29 +284,5 @@ theorem product : dual y ∘ σ ∈ domain S (fun p => (S.chain p).fieldMirror) 
   refine (sub_eq_zero.1 (R.cl_sub P' leg.isDiv_cutTime (leg.isDiv _) ▸ R.ext fun m k => ?_)).symm
   rw [R.num_cons (leg.isDiv_cutTime.sub (leg.isDiv _)) k, Multiset.add_comm, Multiset.singleton_add, same i k, zero_mul, map_zero]
 
-theorem eventually_null {D : Set (κ → Fin n → 𝔸)} (c : IsClosed D) (mem : ∀ p, 0 < π.e p → ∀ x ∈ frames n, x.1 = basis h π p → dual x ∘ σ ∈ D) :
-    ∀ᶠ v in 𝓝 (dual y ∘ σ), v ∉ D → ∃ g : κ → Test (Fin n) ℝ, (∀ i, (∀ y, 0 ≤ g i y) ∧ g i 0 = 0 ∧ 0 < g i (v i)) ∧
-      S.Null (factors (fun p => (S.chain p).fieldMirror) w .univ g + 0) := by
-  have : Nonempty κ := ⟨σ.symm ⟨0, HasField.fieldRank_pos n⟩⟩
-  obtain ⟨O, nhd, tubes⟩ := C.exists_tube inn univ_mem
-  filter_upwards [eventually_all.2 fun i => (continuous_apply i).continuousAt.eventually (eventually_mem_nhds_iff.2
-    (inter_mem (nhd (σ i)) (isOpen_room.mem_nhds (C.nearlyFixesDualBasis₂.dual_mem (by simpa using inn.2.self_of_nhds.1)))))] with v near out
-  obtain ⟨_, -, W, far, out⟩ := Filter.mem_pi.1 (nhds_pi (a := v) ▸ c.compl_mem_nhds out)
-  choose g b using fun i => Chain.exists_bump_at (inter_mem (near i) (far i))
-  have sub (i x) (ne : g i x ≠ 0) := not_imp_comm.1 (b i).eq_zero ne
-  choose i least using fun p => Finite.exists_min fun i => mirrorHalf S.chain w (g i) p
-  obtain ⟨⟨B, pB, Z, sZ, up⟩, -⟩ := tubes (χ := g ∘ σ.symm) (e := fun p => mirrorHalf S.chain w (g (i p)) p) (fun i x ne => by simpa using (sub _ x ne).1) fun _ p => least p _
-  obtain ⟨M, ne, eq⟩ := (divisible_ne_zero.and (eventually_all.2 fun i => C.half_eq (sub i · · |>.1.2))).exists
-  obtain ⟨Y, sY, eq⟩ := Slight.sum eq
-  have l := le_deep pB le_rfl sZ (.of_forall up)
-  obtain ⟨Z, sZ, no⟩ : ∀ᶠ _ in deep S fun p => mirrorHalf S.chain w (g (i p)) p, False := by
-    filter_upwards [l eq, l (C.frameAt_spec ne), l (deep_gt .zero), deep_gt sY] with p eq f q big
-    refine out (fun j _ => (sub j _ fun z => ?_).2) (mem p q _ f.1 rfl)
-    have := le_of_abs_le (eq j)
-    rw [show g j (dual _ (σ j)) = 0 from z] at this; linarith [least p j]
-  have z (i) : g i 0 = 0 := by_contra fun ne => cov_ne (σ i) (ι_short (lt_trans (by simpa using (sub i 0 ne).1.2.2) (show (4⁻¹ : ℝ) < 1 by norm_num)))
-  exact ⟨g, fun i => ⟨(b i).nonneg, z i, one_pos.trans_eq ((b i).eq_one rfl).symm⟩, _, S.nonempty.some_mem, _, sZ.abs, fun p =>
-    .inr ⟨mirrorHalf S.chain w (g (i p)), by simp [factors], (abs_of_nonneg (half_nonneg _ (b _).nonneg (z _))).trans_le (not_lt.1 (no p))⟩⟩
-
 end Chart
 end FormsAsCovers.Boundary.FinitePlaceVanishing

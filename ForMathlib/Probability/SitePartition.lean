@@ -1,4 +1,3 @@
-import ForMathlib.Combinatorics.CardBound
 import ForMathlib.Combinatorics.Setoid
 import ForMathlib.Probability.Independent
 

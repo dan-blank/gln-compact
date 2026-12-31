@@ -50,13 +50,6 @@ theorem value_eq {z : Hs} {ζ} {z' ζ' : Fin 3 → 𝕜.field} (e : ∀ j, (z' j
   simp only [image_univ, Option.range_eq] at k
   simp only [within_eq]; exact congr(($(k X) - $(k ⊥)) / _).symm
 
-theorem on_value (o : q.In (On S)) (z ζ) : On S (q.value z ζ) := by
-  obtain ⟨𝕜, z', ζ', e, e'⟩ := exists_columns z ζ
-  rw [q.value_eq e e']; exact q.on_valueOver _ (indep_of_coe e) _ o
-
-theorem map_value [IsRich K] (j : SitedFieldEmbedding K K') (e : ∀ 𝕜, (adic K 𝕜).map j = adic K' 𝕜) (z ζ) : j (q.value z ζ) = (q.map j).value z ζ := by
-  unfold value; rw [q.map_valueOver _ (indep_of_coe (z := z) (by simp [lower, (coefOf_spec z ζ).1])), e]
-
 theorem value_units (δ : Dˣ) (z : Hs) (ζ : Fin 3 → Cl) :
     (q.translate (unitAddr δ)).value (unitMat δ • z) ((z.factor (unitMat δ))⁻¹ • ζ) = q.value z ζ := by
   obtain ⟨𝕜, z', ζ', e, e'⟩ := exists_columns z ζ

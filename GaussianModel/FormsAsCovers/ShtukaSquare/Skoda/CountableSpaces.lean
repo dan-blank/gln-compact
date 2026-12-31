@@ -81,34 +81,4 @@ theorem exists_stage {κ : I → ℕ} (j : InPower K F L 𝒰) {X : α → Submo
 
 variable {𝓒 : Counter K F 𝒰} {B M N W : I → Finset F} {κ : I → ℝ} {k : I → ℕ} {w Λ : ℝ}
 
-theorem exists_unit (o : 1 ≤ B) (r : Reads K 𝒰 𝓒.tail B κ 1) (z : 𝓒.HasMult 1 0) (h : 𝓒.HasMult W w) (p : 0 < w) : ∃ k : I → ℕ,
-    ∀ {N}, Reads K 𝒰 𝓒.tail B κ N → 𝓒.StableHullLe N W → (space K 𝒰 k (N * B)).FG ∧ Rk (space K 𝒰 k (N * B)) ⊥ = .ofReal (𝓒.dim N / w) := by
-  have t : Tendsto (fun i => w * κ i) 𝒰 atTop := tendsto_atTop.2 fun b => by
-    have e : 𝓒.tail 1 w = 0 := by simpa [p.le, p.ne'] using z w p
-    filter_upwards [(e ▸ r.tendsto p).eventually_lt_const (u := (max b 1)⁻¹) (by simp)] with i l
-    exact not_lt.1 fun h => l.not_ge ((inv_le_tail (by simpa using o i) le_sup_right).trans (Variety.excess_mono (h.le.trans le_sup_left) le_rfl le_rfl))
-  refine ⟨fun i => ⌈w * κ i⌉₊, fun {N} r le => ?_⟩
-  have lim {Λ} (q₁ : 1 < Λ) : Tendsto (fun i => Λ * tail K (⌈w * κ i⌉₊ * Λ) (N i * B i)) 𝒰 (𝓝 (𝓒.dim N / w)) := by
-    have q := one_pos.trans q₁
-    have u := r.tendsto (mul_pos q p)
-    rw [h.dim_eq le (lt_mul_left p q₁), mul_right_comm, mul_div_cancel_right₀ _ p.ne']
-    refine .const_mul _ (tendsto_of_tendsto_of_tendsto_of_le_of_le (div_one (𝓒.tail N _) ▸ u.div (tendsto_nat_ceil_div_atTop.comp t) one_ne_zero) u
-      (fun i => ?_) fun i => Variety.excess_mono (by grw [← Nat.le_ceil]; linarith) le_rfl le_rfl)
-    have := r.pos i
-    have l : 1 ≤ ⌈w * κ i⌉₊ / (w * κ i) := (one_le_div (by positivity)).2 (Nat.le_ceil _)
-    refine (div_le_iff₀' (one_pos.trans_le l)).2 ((Variety.excess_le_mul l).trans_eq ?_)
-    dsimp only [tail]; congr 2; field_simp
-  have d : DimLe K 𝒰 (⌈w * κ ·⌉₊) (fun i => ((N * B) i : Set F)) (fun _ => ∅) (𝓒.dim N / w) := fun Λ q ε e =>
-    ((lim (lt_add_of_pos_left 1 q)).eventually_le_const (lt_add_of_pos_right _ e)).mono fun i l => by
-      grw [← l, Variety.excess_le_mul ((one_le_div q).2 (lt_add_one Λ).le), ← mul_assoc, mul_div_cancel₀ _ q.ne', tail]
-      apply le_of_eq; congr 2; field_simp
-  have z := Variety.Ambient.of_empty (K := K) (F := F) (U := 𝒰) (κ := (⌈w * κ ·⌉₊))
-  refine ⟨Variety.Ambient.fg_of (fun _ => Finset.finite_toSet _) d, (z ▸ Variety.Ambient.Rk_of_le d).antisymm (le_of_forall_gt_imp_ge_of_dense fun s l => ?_)⟩
-  induction s using ENNReal.recTopCoe with
-  | top => simp
-  | coe s =>
-    have := Variety.Ambient.dimLe_of_Rk (B := fun _ => ∅) (fun i => Nat.ceil_pos.2 (mul_pos p (r.pos i))) (fun _ => Finset.finite_toSet _) (by simp) d s.coe_nonneg
-      (by simpa only [z, ENNReal.ofReal_coe_nnreal] using l.le)
-    simpa using le_of_forall_pos_le_add fun ε e => le_of_tendsto (lim one_lt_two) (this _ two_pos ε e)
-
 end FormsAsCovers.Blur.Skoda

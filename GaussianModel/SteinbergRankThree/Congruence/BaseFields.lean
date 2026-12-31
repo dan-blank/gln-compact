@@ -1,10 +1,51 @@
-import GaussianModel.SteinbergRankThree.Frames.ReaderField.Existence
+import GaussianModel.SteinbergRankThree.Frames.ReaderField.Defs
+import GaussianModel.SteinbergRankThree.Shimura.SpecialPointLines
+import GaussianModel.SteinbergRankThree.Line.Dilation.Embeddings
+import GaussianModel.SteinbergRankThree.Labels.GroundFields
+import GaussianModel.SteinbergRankThree.Coordinates.ManySolutions.MarkedTests
+import GaussianModel.SteinbergRankThree.Line.BalancedPatterns.Defs
+import GaussianModel.SteinbergRankThree.Coordinates.ManySolutions.Length.Defs
+import GaussianModel.SteinbergRankThree.Coordinates.ManySolutions.MeanValue.LineFrames
+import GaussianModel.SteinbergRankThree.Coordinates.ManySolutions.NearbyPoints.RescaledBoxes
+import GaussianModel.SteinbergRankThree.Coordinates.ManySolutions.ThickBoxes.MultipoleMoments
+import GaussianModel.RankTwo.Lattices.PrimeSums
+import GaussianModel.SteinbergRankThree.Coordinates.ManySolutions.ThickBoxes.Liouville.ConstantSequences
+import GaussianModel.RankTwo.Automorphic.Measure.Poisson.RapidDecay
+import GaussianModel.SteinbergRankThree.Line.BalancedPatterns.Existence
+import GaussianModel.SteinbergRankThree.Separation.SpecialFibre.Polynomials.SeparatingCoordinate.Defs
+import GaussianModel.SteinbergRankThree.Separation.SpecialFibre.Basic.RealFiniteParts
+import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.ThetaForms.ThetaSection
+import GaussianModel.SteinbergRankThree.Lamination.Products.Defs
+import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.UpperBound.ShortTestColumns
+import GaussianModel.SteinbergRankThree.Adic.OperatorCalculus
+import GaussianModel.SteinbergRankThree.Coordinates.Labels
+import GaussianModel.SteinbergRankThree.Line.SmallSubfields.Compactness
+import GaussianModel.SteinbergRankThree.Line.Theta.Values
+import GaussianModel.SteinbergRankThree.Line.Theta.ClassField
+import GaussianModel.SteinbergRankThree.Line.Dilation.Main
+import GaussianModel.MaassForms.TwoLegs.FixedLeg.Main
+import GaussianModel.MaassForms.Descent.Main
+import GaussianModel.SteinbergRankThree.Line.Theta.Existence
+import GaussianModel.MaassForms.TwoLegs.Square.Main
 import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.HardSeparating
-import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Main
+import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Curve
+import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Divisors
+import GaussianModel.SteinbergRankThree.ConstantExtension.DivisorImages.Main
+import GaussianModel.SteinbergRankThree.ConstantExtension.Twists.Main
+import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Codes
+import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Covers.GroupSurjective
+import GaussianModel.SteinbergRankThree.ConstantExtension.Covers.GroupSurjective
 import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.ThetaCode
 import GaussianModel.SteinbergRankThree.ConstantExtension.ArtinMap
-import GaussianModel.SteinbergRankThree.Labels.Main
-import GaussianModel.SteinbergRankThree.Congruence.Readings
+import GaussianModel.SteinbergRankThree.Labels.Approximate.Main
+import GaussianModel.SteinbergRankThree.Labels.NormalBasis.Main
+import GaussianModel.SteinbergRankThree.Labels.AmbientField.Places
+import GaussianModel.SteinbergRankThree.Labels.RescaledLimit.Ultraproduct
+import GaussianModel.SteinbergRankThree.Labels.TameFamilies.Basic
+import GaussianModel.SteinbergRankThree.Labels.RescaledLimit.Cuts
+import GaussianModel.SteinbergRankThree.Labels.RescaledLimit.DeepFields
+import GaussianModel.RankTwo.Foundations.ValuedLimits.Main
+import GaussianModel.SteinbergRankThree.Adic.Place.FieldAtPlace
 
 noncomputable section
 namespace SteinbergRankThree.Join
@@ -12,30 +53,8 @@ open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers
 
 variable [Datum]
 
-structure Start (O : Origin) where
-  S : O.Stretch
-  Z : Flow
-  N : Cover O.codes.Θ Z
-  𝔽 : SmallField N
-  𝔊 : Ground S (hyperfilter ℕ)
-  r : 𝔊.deep.Rational 𝔽
-  readers {S₀ : Surface 𝔊.K 𝔾 Lam.Point} : S₀.frames = Lam.frames 𝔊.K → Nonempty (GenericPointFieldData r.W 𝔽.action r.emb S₀)
-  flat : IsFlat 𝔽
-  lifts ⦃k K : Lin⦄ [Tensor k] [Complete k] [IsRich k] [Tensor K] (𝓔 : Enlargement 𝔽 k K) : Lifts 𝓔.act r.W (r.W.artin embE)
-  readings : ExtensionsHaveReadings 𝔽.field
-  strong : RankTwoForms.Hybrid.Strong 𝔽.field.lin
-
 instance (O : Origin) : Nonempty O.Stretch :=
   have ⟨L, _, ⟨Λ⟩⟩ := HasLimits.out (hyperfilter ℕ) (fun _ => O.L) (fun n => n.succPNat) Nat.hyperfilter_le_atTop fun _ => by positivity
   ⟨_, Nat.succPNat, (tendsto_add_atTop_nat 1).mono_left Nat.hyperfilter_le_atTop, L, Λ⟩
-
-theorem nonempty_start {O : Origin} (theta : ∀ t, RankTwoForms.finitary (O.codes.Θ.A t)) : Nonempty (Start O) := by
-  obtain ⟨S⟩ : Nonempty O.Stretch := inferInstance
-  obtain ⟨N, readers, arithmetic⟩ := ((O.hasLabels.eventually_nonempty_rational_readers S Nat.hyperfilter_le_atTop).and <| eventually_all.2 fun i : E →+* Motives.Qbar =>
-    Constants.eventually_arithmetic (O.codes.factors i) O.codes.hasNumberFields fun _ => O.codes.ideleCode i).exists
-  obtain ⟨𝔽, ⟨flat, lifts⟩, readers, readings, strong⟩ := ((frequently_lifts (RayClassTheory.primeDiv O.W (F := E)) theta).and_eventually <|
-    readers.and <| (eventually_extensionsHaveReadings _).and (O.eventually_strong _)).exists
-  obtain ⟨𝔊, r, -, readers⟩ := readers ∅ Set.countable_empty
-  exact ⟨S, _, _, 𝔽, 𝔊, r, readers _, flat, lifts (arithmetic _ _ (r.isTrue _)) (r.isTrue _) r.isEuler, readings, strong⟩
 
 end SteinbergRankThree.Join

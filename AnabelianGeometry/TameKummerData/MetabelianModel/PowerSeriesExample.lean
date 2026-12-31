@@ -1,4 +1,4 @@
-import AnabelianGeometry.TameKummerData.MetabelianMagnusModel
+import Mathlib
 
 namespace TameKummerData
 open MvPowerSeries

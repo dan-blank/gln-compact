@@ -17,7 +17,4 @@ import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ParameterConductor
 namespace GeneralLinearForms.B
 
 theorem one : One := one_of s_roots s_sig s_obeys s_xi s_closed s_spec s_zeros (s_ratio s_euler) s_pos
-theorem growsK : GrowsK := s_growthK (s_size s_euler) s_cond
-theorem overK : ConverseBoundOverNumberField := converseBoundOverNumberField_of_steps one growsK noPoleLargerDimension_holds
-
 end GeneralLinearForms.B

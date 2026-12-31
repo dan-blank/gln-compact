@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.SchurLemma
 import Functoriality.Statements.Assembly.LocalGlobal.Part01
-import Functoriality.Statements.AutomorphicForms.LocalGlobal.Part07
-import Functoriality.Statements.AutomorphicForms.LocalGlobal.Part02
 import Functoriality.Statements.Assembly.LocalLanglands.Part01
 set_option autoImplicit false
 open scoped Classical

@@ -46,19 +46,6 @@ end BesselInequality
 
 open BesselInequality
 
-variable (ℓ) in
-class ErdosTuran : Prop where
-  relation (ι : Type) [Fintype ι] : ∃ A : ℕ, ∀ N > 0, ∀ {I : Type} (δ : ι → (I → Fin ℓ) → UnitAddCircle), (∀ i, Finitary (δ i)) →
-    NearUniform ((ℓ : ℝ) ^ N)⁻¹ (fun x i => lead (ℓ ^ N) (δ i x)) ∨ ∃ h : ι → ℤ, h ≠ 0 ∧ (∀ i, |h i| ≤ ℓ ^ (A * N)) ∧
-      ∀ (K : Control ℓ I) (α : UnitAddCircle), DependsOn (fun x => ∑ i, h i • δ i x - K.u x • α) (↑K.digits)ᶜ → ‖α‖ ≤ (ℓ : ℝ) ^ (A * N) / K.U
-  linear (ι : Type) [Fintype ι] : ∃ A : ℕ, ∀ N > 0, ∀ {I J : Type} [Fintype J] (K : J → Control ℓ I) (α : J → ι → UnitAddCircle),
-    Pairwise (Disjoint on fun j => (K j).digits) → NearUniform ((ℓ : ℝ) ^ N)⁻¹ (fun x i => lead (ℓ ^ N) (∑ j, (K j).u x • α j i)) ∨
-      ∃ h : ι → ℤ, h ≠ 0 ∧ (∀ i, |h i| ≤ ℓ ^ (A * N)) ∧ ∀ j, ‖∑ i, h i • α j i‖ ≤ (ℓ : ℝ) ^ (A * N) / (K j).U
-  exists_reads {I B : Type} {k : (I → Fin ℓ) → B} {ε n S} : NearUniform ε k → ε < 1 / 2 → Nat.card B = ℓ ^ n → DependsOn k S →
-    ∃ k' : _ → B, Reads k' n ∧ DependsOn k' S ∧ unif.real {x | k x ≠ k' x} ≤ ε
-  scrambles_mul (a₁ : ℝ) : ∀ a₀ > 0, ∀ ε > 0, ∀ᶠ N in atTop, ∀ {I : Type} (K : Control ℓ I) (a : ℝ), 2 * N ≤ K.digits.card → |a| ∈ Icc a₀ a₁ →
-    Scrambles N ε fun x => ↑(a * (K.u x / K.U))
-
 variable [Fact ℓ.Prime] (c : Lead R)
 
 class Scrambling : Prop where

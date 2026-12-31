@@ -9,8 +9,6 @@ open ArtinGalois.Z ArtinGalois.ZZ
 section lift
 variable {p : ℕ} [Fact p.Prime] {B : Base p} {star : Bool} {Mx : Set QPlace} {G : Geo B star Mx} (𝒯 : Tower G)
 
-example : Algebra G.O ℂ_[p] := inferInstance
-
 def mkLim (g : ∀ j, WittExtendedSubring G.O ⊗[G.O] (𝒯.D j).R)
     (hg : ∀ j, Algebra.TensorProduct.map (AlgHom.id G.O (WittExtendedSubring G.O)) (𝒯.tr j) (g (j + 1)) = g j) : 𝒯.Lim :=
   ⟨g, by

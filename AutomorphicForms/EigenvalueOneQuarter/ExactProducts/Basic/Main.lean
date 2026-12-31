@@ -1,4 +1,5 @@
-import AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Pieces.Basic
+import AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Pieces.PairDegree
+import AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Pieces.ProductLaws
 import AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Selection.Main
 import AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Twists.Main
 import AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Tame.Main

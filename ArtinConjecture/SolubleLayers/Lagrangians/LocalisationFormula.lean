@@ -1,26 +1,10 @@
-import ArtinConjecture.SolubleLayers.Lagrangians.TateCupProduct
+import ArtinConjecture.SolubleLayers.Lagrangians.ExteriorAlgebra
 import ArtinConjecture.SolubleLayers.Lagrangians.Inert
 set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.T
-open Finset Cup Weil TensorProduct Function
+open Finset Weil TensorProduct Function
 variable {R ι : Type} [CommRing R] [LinearOrder ι] {n b : ℕ}
-
-namespace Cup
-variable {U M : ι → Type} {N : Type} [∀ q, CommGroup (U q)] [∀ q, AddCommGroup (M q)] [∀ q, Module R (M q)] [AddCommGroup N] [Module R N]
-  (S : ∀ q, Representation R (U q) (M q)) (ζ : ∀ q, U q) {Q : Finset ι} (Λ : MultilinearMap R (fun q : Q => M q) N)
-def orbit (y : ∀ q, M q) (g : ∀ q, U q) : N := Λ fun q => S q (g q) (y q)
-variable (n) in
-def tate (y : ∀ q, M q) : N := cup n (fun q => Pi.mulSingle q (ζ q)) Q.sort (orbit S Λ y)
-def Invariant : Prop := ∀ y : ∀ q, M q, orbit S Λ y ζ = Λ fun q => y q
-
-variable {S ζ Λ}
-lemma Invariant.stab (h : Invariant S ζ Λ) (y : ∀ q, M q) : ζ ∈ stab (orbit S Λ y) := fun g =>
-  Eq.trans (by rw [mul_comm]; simp [orbit]) (h fun q => S q (g q) (y q))
-lemma Invariant.prod (h : Invariant S ζ Λ) (y : ∀ q, M q) : ∏ q ∈ Q, Pi.mulSingle q (ζ q) ∈ Cup.stab (orbit S Λ y) := fun g =>
-  Eq.trans (congrArg Λ (funext fun a => by simp [Finset.prod_pi_mulSingle])) (h.stab y g)
-
-end Cup
 
 variable (R n b) in
 structure Vertex where
@@ -55,19 +39,6 @@ def h : D.Ω := hvec D.T D.H (∑ t, D.a t)
 def act (first : Prop) [Decidable first] : Representation R (unitary D.F) (D.Ω ⊗[R] D.Ω') :=
   (D.H.tensor D.H').snd.S.comp (if first then .id _ else invMonoidHom)
 end Vertex
-
-variable (R n b) in
-structure Locus (Q J : Finset ι) where
-  D : ι → Vertex R n b
-  ϑ₁ : MultilinearMap R (fun q : J => (D q).Ω') R
-  ϑ₂ : MultilinearMap R (fun q : ↥(Q \ J) => (D q).Ω') R
-  inv₁ : Invariant (fun q => (D q).H'.S) (fun q => (D q).ζ) ϑ₁
-  inv₂ : Invariant (fun q => (D q).H'.S) (fun q => (D q).ζ) ϑ₂
-  norm₁ : tate n (fun q => (D q).H'.S) (fun q => (D q).ζ) ϑ₁ (fun q => (D q).a' (D q).ζ) = 1
-  norm₂ : tate n (fun q => (D q).H'.S) (fun q => (D q).ζ) ϑ₂ (fun q => (D q).a' (D q).ζ) = 1
-  Λ : MultilinearMap R (fun q : Q => (D q).Ω ⊗[R] (D q).Ω') (⨂[R] q : Q, (D q).Ω)
-  Λ_tmul : ∀ (x : ∀ q, (D q).Ω) (y : ∀ q, (D q).Ω'),
-    Λ (fun q => x q ⊗ₜ y q) = (ϑ₁ (fun q => y q) * ϑ₂ fun q => y q) • PiTensorProduct.tprod R fun q : Q => x q
 
 variable {A : Type} [Ring A] {P₂ P₁ : Finset ι → A}
 end ArtinSoluble.T

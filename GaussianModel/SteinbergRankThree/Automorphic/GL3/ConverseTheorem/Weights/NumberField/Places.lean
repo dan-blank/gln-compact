@@ -103,23 +103,6 @@ instance infinite_place : Infinite (Place K) := by
   refine ⟨fun _ => Nat.infinite_setOfPred_prime ((Set.finite_range (below (K := K))).subset ?_)⟩
   exact fun p hp => exists_below K hp
 
-theorem sum_below_le (s : Finset (Place K)) {f : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n) :
-    ∑ v ∈ s, f (below v) ≤ Module.finrank ℚ K * ∑ p ∈ s.image below, f p := by
-  rw [Finset.sum_comp, Finset.mul_sum]
-  refine Finset.sum_le_sum fun p _ => ?_
-  rw [nsmul_eq_mul]
-  exact mul_le_mul_of_nonneg_right (mod_cast card_le_finrank fun v hv => (Finset.mem_filter.1 hv).2) (hf p)
-
-variable (K) in
-theorem summable_Nm_rpow_neg {s : ℝ} (hs : 1 < s) : Summable fun v : Place K => (ResidueFieldSize v : ℝ) ^ (-s) := by
-  have h := Real.summable_nat_rpow.2 (neg_lt_neg hs)
-  refine summable_of_sum_le (c := Module.finrank ℚ K * ∑' n : ℕ, (n : ℝ) ^ (-s)) (fun v => by positivity) fun t => ?_
-  refine le_trans (Finset.sum_le_sum fun v _ => ?_)
-    ((sum_below_le t (f := fun n => (n : ℝ) ^ (-s)) fun n => by positivity).trans ?_)
-  · exact Real.rpow_le_rpow_of_nonpos (mod_cast (below_prime v).pos) (mod_cast below_le v) (by linarith)
-  · gcongr
-    exact h.sum_le_tsum _ fun n _ => by positivity
-
 theorem exists_natCast_sub_mem {v : Place K} (h : (ResidueFieldSize v).Prime) (x : 𝓞 K) : ∃ n : ℕ, x - n ∈ v.asIdeal := by
   have := Fintype.ofFinite (𝓞 K ⧸ v.asIdeal)
   have := Fact.mk h

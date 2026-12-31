@@ -23,6 +23,4 @@ structure Frame.Ideals (s : Set (Frame Ω G P)) (V : Set G) (C : ℝ) : Prop whe
     ∃ (χ ε : Profile G) (w : ℝ), tsupport χ ⊆ O ∧ 0 < ε 1 ∧ tsupport ε ⊆ V ∧ ∀ T₀ T₀' T₁ T₁', Apart s w [T₀, T₀', T₁, T₁'] →
       T₀.D T₀' χ ⊓ (T₁.space ⊓ T₁'.space) ≤ T₀.D T₀' ψ ⊓ T₁.D T₁' ψ ⊔ (T₀.D T₁ ε ⊔ T₀'.D T₁' ε)
 
-def Surface.Ideals (S : Surface Ω G P) : Prop := ∃ V ∈ 𝓝 1, ∃ C, Frame.Ideals S.frames V C
-
 end SteinbergRankThree

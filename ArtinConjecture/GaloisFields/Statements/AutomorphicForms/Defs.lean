@@ -77,7 +77,6 @@ def Polarised [IsCMField F] (f : RamanujanSelberg.Form F) : Prop := Sph f.φ ∧
 def stepPar (b : ℕ) (κ : ℤ) : Multiset (ℤ × ℂ) := (Finset.Icc (-(b : ℤ)) b).val.map fun j => (2 * j * κ, 0)
 def Step (κ : ℤ) (f : RamanujanSelberg.Form F) : Prop := ∃ b : ℕ, f.n = 2 * b + 1 ∧
   ∀ w : InfinitePlace F, ∃ hw : w.IsComplex, HasComplexLocalParameter w hw f.φ (stepPar b κ)
-def Tempered (S : RamanujanSelberg.RealIsobaricSum F) : Prop := S.Unitary ∧ (∀ i, Sph (S.f i).φ) ∧ ∀ i, (S.f i).Tempered
 end pol
 section gal
 open DworkFamily.St
@@ -106,12 +105,5 @@ def ArtinRep (F : Fld) (ρ : AbsGaloisRat → GL (Fin n) ℂ) : Prop :=
   (∀ a ∈ Gal F, ∀ b ∈ Gal F, ρ (a * b) = ρ a * ρ b) ∧ ContinuousOn (fun g => (ρ g).val) (Gal F)
 def ArtinIrr (F : Fld) (ρ : AbsGaloisRat → GL (Fin n) ℂ) : Prop := 0 < n ∧
   ∀ W : Submodule ℂ (Fin n → ℂ), (∀ g ∈ Gal F, ∀ y ∈ W, (ρ g).val *ᵥ y ∈ W) → W = ⊥ ∨ W = ⊤
-def ArtinExact (F : Fld) [NumberField F] (ρ : AbsGaloisRat → GL (Fin n) ℂ) (φ : RamanujanSelberg.G F n → ℂ) : Prop :=
-  (∀ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ (v : RamanujanSelberg.Pl F) (i : Qb →+* (lf v).Kb), RegularReciprocity.St.Over v i →
-     ∃ V : LocalCorrespondence.WD (lf v) n, HasFiniteLocalParameter r v φ V ∧ V.N = 0 ∧ ∀ w g, RegularReciprocity.St.IsWeilGroupImage i w g → V.ρ w = (ρ g).val) ∧
-  (∀ (w : InfinitePlace F) (hw : w.IsReal) (c : AbsGaloisRat) (j : Qb →+* ℂ), c ∈ Gal F → (∀ z, j (c z) = star (j z)) →
-     w = InfinitePlace.mk (j.comp (algebraMap F Qb)) →
-     HasRealLocalParameter w hw φ ((ρ c).val.charpoly.roots.map fun z => ((Sum.inl (decide (z = -1), (0 : ℝ)) : SymmetricPowerDeduction.RI), (0 : ℝ)))) ∧
-  ∀ (w : InfinitePlace F) (hw : w.IsComplex), HasComplexLocalParameter w hw φ (Multiset.replicate n ((0 : ℤ), (0 : ℂ)))
 end artin
 end ArtinGalois.Aut

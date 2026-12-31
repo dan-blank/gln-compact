@@ -7,9 +7,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Maass.Hulls In
 variable {Ω : Lin} [Tensor Ω] {k : SubField Ω} {X Y : Sys Ω} {N A N' A' Q : Ω.Sub Unit} {ε δ η e : ℝ} {f : Ω.Map Unit Unit} {S : Set Site}
   {Δ : Ω.Sub (Unit ⊕ Unit)}
 
-theorem excess_pos_of_dist (p : 0 < exc N A) (d : dist (N ⊓ A) (N ⊓ A') ≤ δ * exc N A) (l : δ < 1) : 0 < exc N A' := by
-  nlinarith [(abs_le.1 (abs_excess_sub_le_dist₃ N A A')).1]
-
 theorem Including.sys_inf (n : On S N) (a : On S A) (q : On Sᶜ Q) : sys (N ⊓ Q) A = sys N A * sys Q ⊥ := by
   rw [sys_mul n a q (Class.bot _), sup_bot_eq]
 

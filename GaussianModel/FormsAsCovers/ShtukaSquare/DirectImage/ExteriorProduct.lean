@@ -49,18 +49,6 @@ theorem spanOf_singles₁ [Finite J] [DecidableEq J] (X) (𝔯 : J → Set (ℝ 
 theorem singles₁_mem [DecidableEq J] {𝔯 : J → Set (ℝ × R)} {Q : ℝ → Prop} (h : ∀ j, ∀ p ∈ 𝔯 j, Q p.1 ∧ p.2 ∈ sec R p.1) : ∀ p ∈ singles₁ 𝔯, Q p.1 ∧ ∀ i, p.2 i ∈ sec R p.1 := by
   rintro _ ⟨_, ⟨j, rfl⟩, p, m, rfl⟩; exact ⟨(h j p m).1, fun i => by by_cases e : i = j <;> simp [e, h j p m]⟩
 
-theorem len_corner {W Z : Submodule Y.Λ Y.Amb} (c : A ∈ consts R) (i : A * A = A) (w : W ≤ Y.im A T) (z : Z ≤ Y.Γ T) :
-    Y.G (Y.Γ T) (Y.im (1 - A) T ⊔ W ⊔ Z) = Y.G (Y.im A T) (W ⊔ Y.times A Z) := by
-  have fix : Y.times A W ≤ W := Y.times_le.2 fun ξ m => by obtain ⟨η, -, rfl⟩ := w m; simpa [← mul_smul, i] using m
-  refine le_antisymm ?_ ((Y.G.anti_right ?_).trans (Y.G.map_le (Y.act A) ..))
-  · have one {ξ} (m : ξ ∈ Y.Γ T) : ξ - A • ξ ∈ Y.im (1 - A) T := ⟨ξ, m, by simp [sub_smul]⟩
-    refine (Y.G.mono_left (X' := Y.im (1 - A) T ⊔ Y.im A T) fun ξ m => sub_add_cancel ξ _ ▸ Submodule.add_mem_sup (one m) ⟨ξ, m, rfl⟩).trans ((Y.G.sup_le_add ..).trans ?_)
-    rw [Y.G.eq_zero (le_sup_of_le_left le_sup_left), zero_add]
-    exact Y.G.anti_right (sup_le (le_sup_of_le_left le_sup_right) (Y.times_le.2 fun ξ m =>
-      sub_sub_cancel ξ (A • ξ) ▸ sub_mem (Submodule.mem_sup_right m) (Submodule.mem_sup_left (Submodule.mem_sup_left (one (z m))))))
-  · change Y.times A _ ≤ _
-    rw [Y.times_sup, Y.times_sup, ← Y.times_mul]; exact sup_le_sup_right (by simpa [mul_sub, i]) _
-
 end
 
 variable [Group 𝔾] [MulSemiringAction 𝔾 R] {𝒮 : ℝ × ℝ → AddSubgroup R₂} {B : Space₂ 𝒮} {Y : Space R} {x : R →ₒ R₂} {𝓓 : Set ℝ} {𝓢 𝔞 𝔟 𝔠 : Gens R₂}

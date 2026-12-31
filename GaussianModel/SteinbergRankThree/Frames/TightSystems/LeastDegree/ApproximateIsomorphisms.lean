@@ -30,17 +30,4 @@ theorem _root_.Maass.NearIso.act [IsRich Ω] (h : NearIso v.const δ N X N' X') 
   rw [← (v.act (g j)).dist_eq (Class.relImage _ (v.const_le t) a) (v.field.inf (x' j) (v.const_le q'))]
   simp [PHom.map_relImage, PHom.map_inf, v.act_const, x, x', q, q', t, a, v.const_le q, v.const_le q', v.const_le t]
 
-theorem exists_small_cells [Fintype I] (ψ : I → Profile G) {V : Set G} (n : V ∈ 𝓝 1) : ∃ (J : Type) (_ : Fintype J) (χ : J → Profile G) (g : J → G)
-    (s : I → Finset J), (∀ j, χ j ≠ 0 ∧ tsupport (χ j) ⊆ V ∧ ∃ i, (χ j).peak ≤ (ψ i).peak) ∧ ∀ i, ((s i).sup fun j => (χ j).about (g j)) = ψ i := by
-  classical
-  choose k χ g small e using fun i => (ψ i).exists_sup_about n
-  refine ⟨{p : Σ i, Fin (k i) // χ p.1 p.2 ≠ 0}, inferInstance, fun p => χ _ p.1.2, fun p => g _ p.1.2, fun i => {p | p.1.1 = i},
-    fun p => ⟨p.2, (small ..).1, _, (small ..).2⟩, fun i => Eq.trans (le_antisymm (Finset.sup_le ?_) (Finset.sup_le fun j _ => ?_)) (e i)⟩
-  · rintro ⟨⟨a, j⟩, _⟩ m
-    obtain rfl : a = i := by simpa using m
-    exact le_sup_of_le (mem_univ j) le_rfl
-  · by_cases z : χ i j = 0
-    · simp [z]
-    · exact le_sup_of_le (b := ⟨⟨i, j⟩, z⟩) (by simp) le_rfl
-
 end SteinbergRankThree

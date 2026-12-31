@@ -1,4 +1,4 @@
-import AbelianVarieties.ThetaFunctions.Algebraization.Defs
+import AbelianVarieties.ThetaFunctions.GeometricPoints.ExponentialMap
 
 namespace ThetaAlgebraization
 

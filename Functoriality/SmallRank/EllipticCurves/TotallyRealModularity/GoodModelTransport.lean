@@ -814,21 +814,12 @@ theorem lie_add (h : SmoothAt j φ) (h' : SmoothAt j ψ) (X) : lie j X (φ + ψ)
   funext fun g => ((hasDerivAt_lie_zero h X g).add (hasDerivAt_lie_zero h' X g)).deriv
 theorem lie_smul (h : SmoothAt j φ) (c : ℂ) (X) : lie j X (c • φ) = c • lie j X φ :=
   funext fun g => ((hasDerivAt_lie_zero h X g).const_mul c).deriv
-theorem sa_add (h : SmoothAt j φ) (h' : SmoothAt j ψ) : SmoothAt j (φ + ψ) := fun g => smoothG_add₂ (sm h g) (sm h' g)
-theorem sa_smul (h : SmoothAt j φ) (c : ℂ) : SmoothAt j (c • φ) := fun g => smoothG_smul c (sm h g)
 def tr (x : H) (φ : H → ℂ) (g : H) : ℂ := φ (g * x)
 theorem lie_tr (X : M2 ℝ) (h : G2 ℝ) : lie j X (tr (j h) φ) = tr (j h) (lie j (h⁻¹.val * X * h.val) φ) := funext fun g => by
   have e (t : ℝ) : ex (h⁻¹.val * X * h.val) t = h⁻¹ * ex X t * h := by
     have := expG_conj X h⁻¹ t
     rwa [inv_inv] at this
   simp only [lie, tr, e]; simp [mul_assoc]
-theorem lie_tr' {x : H} (c : ∀ a, Commute x (j a)) (X : M2 ℝ) : lie j X (tr x φ) = tr x (lie j X φ) := funext fun g => by
-  simp only [lie, tr, mul_assoc, (c _).eq]
-theorem sa_tr (s : SmoothAt j φ) (h : G2 ℝ) : SmoothAt j (tr (j h) φ) := fun g => by
-  have := smoothG_rightTranslate (sm s g) h
-  simp only [tr, mul_assoc, ← map_mul]; exact this
-theorem sa_tr' (s : SmoothAt j φ) {x : H} (c : ∀ a, Commute x (j a)) : SmoothAt j (tr x φ) := fun g => by
-  simpa only [tr, mul_assoc, (c _).eq] using s (g * x)
 theorem casimir_eq_DD_invariantTensor : casimir (lie j) φ = DD j CasimirInvariantTensor.c3 (CasimirInvariantTensor.X3 ℝ) (CasimirInvariantTensor.Y3 ℝ) φ := by
   funext g
   simp only [DD, CasimirInvariantTensor.sum3, casimir]
@@ -843,8 +834,6 @@ theorem casimir_translate (s : SmoothAt j φ) (h : G2 ℝ) (g) : casimir (lie j)
   rw [inv_inv] at this
   simp only [casimir_eq_DD_invariantTensor, DD, lie_tr]
   exact this
-theorem casimir_translate_of_commute {x : H} (c : ∀ a, Commute x (j a)) (g) : casimir (lie j) (tr x φ) g = casimir (lie j) φ (g * x) := by
-  simp only [casimir, lie_tr' c]; rfl
 theorem dInt {p p' : ℝ → ℝ → ℂ} (c : Continuous (uncurry p)) (c' : Continuous (uncurry p'))
     (d : ∀ t θ, HasDerivAt (fun t => p t θ) (p' t θ) t) :
     HasDerivAt (fun t => ∫ θ in (0 : ℝ)..2 * Real.pi, p t θ) (∫ θ in (0 : ℝ)..2 * Real.pi, p' 0 θ) 0 := by
@@ -860,106 +849,10 @@ theorem dInt {p p' : ℝ → ℝ → ℂ} (c : Continuous (uncurry p)) (c' : Con
 variable [TopologicalSpace H] [IsTopologicalGroup H] {ι : Type} {J : ι → G2 ℝ →* H}
 def IsLieClosedSmoothSet (J : ι → G2 ℝ →* H) (V : Set (H → ℂ)) : Prop :=
   ∀ ψ ∈ V, Continuous ψ ∧ ∀ i, SmoothAt (J i) ψ ∧ ∀ X, lie (J i) X ψ ∈ V
-def IsLieStableSmoothFamily (J : ι → G2 ℝ →* H) (P : Set (ℝ → H → ℂ)) : Prop := ∀ p ∈ P, Continuous (uncurry p) ∧
-  ∀ i, (∀ θ, SmoothAt (J i) (p θ)) ∧ ∀ X, (fun θ => lie (J i) X (p θ)) ∈ P
 def In (p : ℝ → H → ℂ) (g : H) : ℂ := ∫ θ in (0 : ℝ)..2 * Real.pi, p θ g
 variable {P : Set (ℝ → H → ℂ)} {p : ℝ → H → ℂ} {V : Set (H → ℂ)}
-theorem In_cont (c : Continuous (uncurry p)) : Continuous (In p) :=
-  intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' (f := fun g θ => p θ g)
-    (c.comp continuous_swap) _ _
-theorem In_int (c : Continuous (uncurry p)) (g) : IntervalIntegrable (fun θ => p θ g) volume 0 (2 * Real.pi) :=
-  (c.comp (Continuous.prodMk_left g)).intervalIntegrable _ _
-theorem In_der (cJ : ∀ i, Continuous (J i)) (F : IsLieStableSmoothFamily J P) (hp : p ∈ P) (i X g) :
-    HasDerivAt (fun t => In p (g * J i (ex X t))) (In (fun θ => lie (J i) X (p θ)) g) 0 := by
-  have e : Continuous fun q : ℝ × ℝ => (q.2, g * J i (ex X q.1)) :=
-    continuous_snd.prodMk (continuous_const.mul ((cJ i).comp ((continuous_expG X).comp continuous_fst)))
-  have := dInt (p := fun t θ => p θ (g * J i (ex X t))) (p' := fun t θ => lie (J i) X (p θ) (g * J i (ex X t)))
-    ((F p hp).1.comp e) ((F _ (((F p hp).2 i).2 X)).1.comp e) fun t θ => der (((F p hp).2 i).1 θ) X g t
-  simpa only [ex0, map_one, mul_one, In] using this
-theorem In_lie (cJ : ∀ i, Continuous (J i)) (F : IsLieStableSmoothFamily J P) (hp : p ∈ P) (i X) :
-    lie (J i) X (In p) = In fun θ => lie (J i) X (p θ) := funext fun g => (In_der cJ F hp i X g).deriv
-theorem smoothAt_integral_of_mem (cJ : ∀ i, Continuous (J i)) (F : IsLieStableSmoothFamily J P) (hp : p ∈ P) (i) : SmoothAt (J i) (In p) := fun g => by
-  let C : P → G2 ℝ → ℂ := fun q h => In q.1 (g * J i h)
-  let d : M2 ℝ → P → P := fun X q => ⟨_, ((F _ q.2).2 i).2 X⟩
-  have B : Bd.Fam C d :=
-    { cont := fun q => (In_cont (F _ q.2).1).comp (continuous_const.mul (cJ i))
-      der := fun q X h => by
-        have := In_der cJ F q.2 i X (g * J i h)
-        simp only [C, d, map_mul, ← mul_assoc]; exact this
-      lin := fun q h => ⟨
-        { toFun := fun X => C (d X q) h
-          map_add' := fun X Y => by
-            simp only [C, d, In, lie_addX (((F _ q.2).2 i).1 _), Pi.add_apply]
-            exact intervalIntegral.integral_add (In_int (F _ (d X q).2).1 _) (In_int (F _ (d Y q).2).1 _)
-          map_smul' := fun c X => by
-            simp only [C, d, In, lie_smul_left (((F _ q.2).2 i).1 _), Pi.smul_apply, smul_eq_mul,
-              intervalIntegral.integral_const_mul, RingHom.id_apply, Complex.real_smul] }, fun X => rfl⟩ }
-  exact Bd.smooth B ⟨p, hp⟩
-theorem In_tame (cJ : ∀ i, Continuous (J i)) (F : IsLieStableSmoothFamily J P) : IsLieClosedSmoothSet J (In '' P) := by
-  rintro _ ⟨p, hp, rfl⟩
-  exact ⟨In_cont (F p hp).1, fun i => ⟨smoothAt_integral_of_mem cJ F hp i, fun X => ⟨_, ((F p hp).2 i).2 X, (In_lie cJ F hp i X).symm⟩⟩⟩
-theorem casimir_In_eq_zero (cJ : ∀ i, Continuous (J i)) (F : IsLieStableSmoothFamily J P) (hp : p ∈ P) (i g)
-    (h : ∀ θ, casimir (lie (J i)) (p θ) g = 0) : casimir (lie (J i)) (In p) g = 0 := by
-  have m (X) := ((F p hp).2 i).2 X
-  have t (X Y) := In_int (F _ (((F _ (m Y)).2 i).2 X)).1 g
-  simp only [casimir_eq_DD_invariantTensor, DD] at h ⊢
-  simp only [In_lie cJ F hp, In_lie cJ F (m _), In, ← intervalIntegral.integral_const_mul]
-  rw [← intervalIntegral.integral_finsetSum fun k _ => (t _ _).const_mul _]
-  simp [h]
-def PairwiseCommuting (J : ι → G2 ℝ →* H) : Prop := ∀ i i', i ≠ i' → ∀ a b, Commute (J i a) (J i' b)
-theorem smoothAt_translate (c : PairwiseCommuting J) (i i' h) (s : SmoothAt (J i') φ) : SmoothAt (J i') (tr (J i h) φ) := by
-  by_cases e : i = i'
-  · subst e; exact sa_tr s h
-  · exact sa_tr' s (c i i' e h)
-theorem casimir_translate_of_pairwiseCommuting (c : PairwiseCommuting J) (i i' h) (s : SmoothAt (J i') φ) (g) :
-    casimir (lie (J i')) (tr (J i h) φ) g = casimir (lie (J i')) φ (g * J i h) := by
-  by_cases e : i = i'
-  · subst e; exact casimir_translate s h g
-  · exact casimir_translate_of_commute (c i i' e h) g
-theorem tr_tame (c : PairwiseCommuting J) (T : IsLieClosedSmoothSet J V) (i h) : IsLieClosedSmoothSet J (tr (J i h) '' V) := by
-  rintro _ ⟨ψ, hψ, rfl⟩
-  refine ⟨(T ψ hψ).1.comp (continuous_mul_const _), fun i' => ⟨smoothAt_translate c i i' h ((T ψ hψ).2 i').1, fun X => ?_⟩⟩
-  by_cases e : i = i'
-  · subst e; exact ⟨_, ((T ψ hψ).2 i).2 _, (lie_tr X h).symm⟩
-  · exact ⟨_, ((T ψ hψ).2 i').2 _, (lie_tr' (c i i' e h) X).symm⟩
 def gen (j : G2 ℝ →* H) (V : Set (H → ℂ)) : Set (ℝ → H → ℂ) :=
   {p | ∃ c : ℝ → ℂ, ∃ ψ ∈ V, Continuous c ∧ p = fun θ => c θ • tr (j (rot θ)) ψ}
-theorem lie_sum (s : SmoothAt j φ) (Y : M2 ℝ) : lie j Y φ = ∑ a, ∑ b, (Y a b : ℂ) • lie j (single a b 1) φ := by
-  have : Y = Y 0 0 • single 0 0 1 + Y 0 1 • single 0 1 1 + (Y 1 0 • single 1 0 1 + Y 1 1 • single 1 1 1) := by
-    ext a b; fin_cases a <;> fin_cases b <;> simp
-  conv_lhs => rw [this]
-  simp only [Fin.sum_univ_two, lie_addX s, lie_smul_left s]
-theorem isLieStableSmoothFamily_span_gen (cJ : ∀ i, Continuous (J i)) (c : PairwiseCommuting J) (T : IsLieClosedSmoothSet J V) (i) :
-    IsLieStableSmoothFamily J (Submodule.span ℂ (gen (J i) V) : Submodule ℂ (ℝ → H → ℂ)) := fun p hp => by
-  have cr : Continuous rot := continuous_expG _
-  induction hp using Submodule.span_induction with
-  | zero => exact ⟨continuous_const, fun i' => ⟨fun θ g => smoothG_const 0, fun X => by
-      rw [show (fun θ => lie (J i') X ((0 : ℝ → H → ℂ) θ)) = 0 from funext₂ fun θ g => by simp [lie]]
-      exact zero_mem _⟩⟩
-  | add p q _ _ a b => exact ⟨a.1.add b.1, fun i' => ⟨fun θ => sa_add ((a.2 i').1 θ) ((b.2 i').1 θ), fun X => by
-      simp only [Pi.add_apply, lie_add ((a.2 i').1 _) ((b.2 i').1 _)]
-      exact add_mem ((a.2 i').2 X) ((b.2 i').2 X)⟩⟩
-  | smul z p _ a => exact ⟨a.1.const_smul z, fun i' => ⟨fun θ => sa_smul ((a.2 i').1 θ) z, fun X => by
-      simp only [Pi.smul_apply, lie_smul ((a.2 i').1 _)]
-      exact Submodule.smul_mem _ z ((a.2 i').2 X)⟩⟩
-  | mem p hp =>
-    obtain ⟨z, ψ, hψ, cz, rfl⟩ := hp
-    refine ⟨(cz.comp continuous_fst).mul ((T ψ hψ).1.comp (continuous_snd.mul (((cJ i).comp cr).comp continuous_fst))),
-      fun i' => ?_⟩
-    obtain ⟨s, l⟩ := (T ψ hψ).2 i'
-    refine ⟨fun θ => sa_smul (smoothAt_translate c i i' _ s) _, fun X => ?_⟩
-    simp only [lie_smul (smoothAt_translate c i i' _ s)]
-    by_cases e : i = i'
-    · subst e
-      rw [show (fun θ => z θ • lie (J i) X (tr (J i (rot θ)) ψ)) = ∑ a, ∑ b, fun θ =>
-        (z θ * (((rot θ)⁻¹.val * X * (rot θ).val) a b : ℝ)) • tr (J i (rot θ)) (lie (J i) (single a b 1) ψ) from
-        funext₂ fun θ g => by
-          rw [lie_tr, lie_sum s]; simp [tr, mul_assoc, mul_add]]
-      refine sum_mem fun a _ => sum_mem fun b _ => Submodule.subset_span ⟨_, _, l _, cz.mul ?_, rfl⟩
-      exact Complex.continuous_ofReal.comp ((((Units.continuous_val.comp cr.inv).matrix_mul continuous_const).matrix_mul
-        (Units.continuous_val.comp cr)).matrix_elem a b)
-    · simp only [lie_tr' (c i i' e _)]
-      exact Submodule.subset_span ⟨_, _, l _, cz, rfl⟩
 end TotallyRealModularity.Lo
 end
 end
@@ -975,37 +868,8 @@ section
 variable {H : Type} [Group H] {j : G2 ℝ →* H} {φ : H → ℂ}
 def av (j : G2 ℝ →* H) (m : ℤ) (h : G2 ℝ) (φ : H → ℂ) (g : H) : ℂ :=
   ∫ θ in (0 : ℝ)..2 * Real.pi, exp (-(m * θ * I)) * φ (g * j (rot θ) * j h)
-theorem rot_add (a b : ℝ) : rot (a + b) = rot a * rot b := expG_add _ a b
 theorem rot_two : rot (2 * Real.pi) = 1 := Units.ext (by rw [sanRot]; simp [one_fin_two])
-theorem av_mul_rot (m : ℤ) (h) (α : ℝ) (g) : av j m h φ (g * j (rot α)) = exp (m * α * I) * av j m h φ g := by
-  let u : ℝ → ℂ := fun θ => exp (-(m * θ * I)) * φ (g * j (rot θ) * j h)
-  have pe : Periodic u (2 * Real.pi) := fun θ => by
-    simp only [u, rot_add, rot_two, mul_one]
-    rw [show -(m * ((θ + 2 * Real.pi : ℝ) : ℂ) * I) = -(m * θ * I) + (-m : ℤ) * (2 * Real.pi * I) by push_cast; ring,
-      exp_add, exp_int_mul_two_pi_mul_I, mul_one]
-  have := pe.intervalIntegral_add_eq 0 α
-  rw [zero_add, ← add_zero α, add_zero α (M := ℝ), show ∫ x in α..α + 2 * Real.pi, u x = ∫ x in (0 : ℝ)..2 * Real.pi, u (α + x) by
-    rw [intervalIntegral.integral_comp_add_left]; simp] at this
-  show _ = _ * ∫ x in (0 : ℝ)..2 * Real.pi, u x
-  rw [this, ← intervalIntegral.integral_const_mul]
-  refine intervalIntegral.integral_congr fun θ _ => ?_
-  simp only [u, rot_add, map_mul, ← mul_assoc, ← exp_add]
-  congr 2; push_cast; ring
 variable [TopologicalSpace H] [IsTopologicalGroup H] {ι : Type} {J : ι → G2 ℝ →* H} {V : Set (H → ℂ)}
-theorem av_mem_tameS_and_casimir_eq_zero (cJ : ∀ i, Continuous (J i)) (c : PairwiseCommuting J) (T : IsLieClosedSmoothSet J V) (hφ : φ ∈ V) (i m h) :
-    (∃ V', av (J i) m h φ ∈ V' ∧ IsLieClosedSmoothSet J V') ∧ ∀ i', (∀ g, casimir (lie (J i')) φ g = 0) →
-      ∀ g, casimir (lie (J i')) (av (J i) m h φ) g = 0 := by
-  have F := isLieStableSmoothFamily_span_gen cJ c (tr_tame c T i h) i
-  have hp : (fun θ : ℝ => exp (-(m * θ * I)) • tr (J i (rot θ)) (tr (J i h) φ)) ∈
-      Submodule.span ℂ (gen (J i) (tr (J i h) '' V)) := Submodule.subset_span ⟨_, _, ⟨φ, hφ, rfl⟩, by fun_prop, rfl⟩
-  refine ⟨⟨_, Set.mem_image_of_mem In hp, In_tame cJ F⟩, fun i' z g => casimir_In_eq_zero cJ F hp i' g fun θ => ?_⟩
-  have s := ((T φ hφ).2 i').1
-  have s1 := smoothAt_translate c i i' h s
-  have s2 := smoothAt_translate c i i' (rot θ) s1
-  have := casimir_translate_of_pairwiseCommuting c i i' (rot θ) s1 g
-  rw [casimir_translate_of_pairwiseCommuting c i i' h s, z] at this
-  simp only [casimir, lie_smul s2, lie_smul (sa_lie s2 _), Pi.smul_apply, smul_eq_mul] at this ⊢
-  linear_combination exp (-(m * θ * I)) * this
 end
 section
 variable {H : Type} [Group H] {j : G2 ℝ →* H} {φ : H → ℂ}
@@ -1015,60 +879,9 @@ theorem tame_id : IsLieClosedSmoothSet (fun _ : Unit => MonoidHom.id (G2 ℝ)) {
   ⟨smoothG_continuous_comp s fun a b => Units.continuous_val.matrix_elem a b, fun _ => ⟨sa_id s, fun X => smoothG_lieDerivative s X⟩⟩
 theorem casimir_mul_eq_casimir_id (g x) : casimir (lie j) φ (g * j x) = casimir (lie (.id _)) (fun x => φ (g * j x)) x := by
   simp only [casimir, lie_mul_eq_lD]; rfl
-theorem av_smoothAt_and_casimir_eq_zero (s : SmoothAt j φ) (z : ∀ g, casimir (lie j) φ g = 0) (m h) :
-    SmoothAt j (av j m h φ) ∧ ∀ g, casimir (lie j) (av j m h φ) g = 0 := by
-  have k (g) := av_mem_tameS_and_casimir_eq_zero (J := fun _ : Unit => MonoidHom.id (G2 ℝ)) (fun _ => continuous_id) (fun _ _ e => absurd rfl e)
-    tame_id (sm s g) () m h
-  have e (g) : (fun x => av j m h φ (g * j x)) = av (.id _) m h fun x => φ (g * j x) := funext fun x => by
-    simp only [av, map_mul, mul_assoc, MonoidHom.id_apply]
-  refine ⟨fun g => ?_, fun g => ?_⟩
-  · obtain ⟨V, a, b⟩ := (k g).1
-    have := sm ((b _ a).2 ()).1 1
-    simp only [one_mul, MonoidHom.id_apply, ← e] at this
-    exact this
-  · have := (k g).2 () (fun x => by rw [← casimir_mul_eq_casimir_id, z]) 1
-    rwa [← e, ← casimir_mul_eq_casimir_id, map_one, mul_one] at this
 end
 variable {F : Type} [Field F] [NumberField F] {φ : G F → ℂ}
 abbrev jw (w : InfinitePlace F) (hw : w.IsReal) : G2 ℝ →* G F := jInf w (ringEquivRealOfIsReal hw)
-theorem realPlace_embeddings_continuous_and_commute : (∀ w : AutomorphicRepresentationsGL.RP F, Continuous (jw w.1 w.2)) ∧ PairwiseCommuting fun w : AutomorphicRepresentationsGL.RP F => jw w.1 w.2 := by
-  obtain ⟨e, hE⟩ := isoA F
-  obtain ⟨-, -, h, -⟩ := isoB F e hE
-  refine ⟨fun w => ?_, fun w w' ne a b => e.injective ?_⟩
-  · rw [show (jw w.1 w.2 : _ → _) = fun x => e.symm (AutomorphicRepresentationsGL.jR w x) from funext fun x => by rw [← h, e.symm_apply_apply]]
-    exact e.symm.continuous.comp (by
-      classical
-      exact (Continuous.prodMk_left 1).comp ((Continuous.prodMk_left 1).comp
-        (continuous_mulSingle (A := fun _ : AutomorphicRepresentationsGL.RP F => G2 ℝ) w)))
-  · classical
-    rw [map_mul, map_mul, h, h]
-    exact ((Pi.mulSingle_commute (f := fun _ : AutomorphicRepresentationsGL.RP F => G2 ℝ) ne a b).map (MonoidHom.inl _ _)).map (MonoidHom.inl _ _)
-theorem n_cont : Continuous (n : Ad F → G F) := Units.continuous_iff.2 ⟨by
-  refine continuous_matrix fun a b => ?_
-  fin_cases a <;> fin_cases b <;> simp [n] <;> fun_prop, by
-  refine continuous_matrix fun a b => ?_
-  fin_cases a <;> fin_cases b <;> simp [n] <;> fun_prop⟩
-theorem isCusp_av (h : IsCusp φ) {j : G2 ℝ →* G F} (cj : Continuous j) (m x) (ne : av j m x φ ≠ 0) : IsCusp (av j m x φ) := by
-  have c : Continuous (uncurry fun (θ : ℝ) g => exp (-(m * θ * I)) * φ (g * j (rot θ) * j x)) := by
-    exact (by fun_prop : Continuous fun q : ℝ × G F => exp (-(m * q.1 * I))).mul (h.cont.comp
-      ((continuous_snd.mul ((cj.comp (continuous_expG _)).comp continuous_fst)).mul continuous_const))
-  obtain ⟨C, hC⟩ := h.bdd
-  have b (θ : ℝ) (g) : ‖exp (-(m * θ * I)) * φ g‖ ≤ C := by
-    rw [norm_mul, show -(m * θ * I) = ((-(m * θ) : ℝ) : ℂ) * I by push_cast; ring, norm_exp_ofReal_mul_I, one_mul]
-    exact hC g
-  refine ⟨In_cont c, fun γ g => ?_, fun z => ?_, ⟨_, fun g =>
-    intervalIntegral.norm_integral_le_of_norm_le_const fun θ _ => b θ _⟩, fun μ _ D hD g => ?_, ne⟩
-  · simp only [av, mul_assoc, h.inv]
-  · obtain ⟨a, ha⟩ := h.cen z
-    exact ⟨a, fun g => by simp only [av, mul_assoc, ha, mul_left_comm _ a, intervalIntegral.integral_const_mul]⟩
-  · have : IsFiniteMeasure (μ.restrict D) := isFiniteMeasure_restrict.2 ((sanDom F).2 μ μ D D hD hD).2.1.ne
-    simp only [av, intervalIntegral.integral_of_le Real.two_pi_pos.le]
-    rw [integral_integral_swap]
-    · simp only [integral_const_mul, mul_assoc, h.cusp μ D hD, mul_zero, integral_zero]
-    · refine (integrable_const C).mono' (Continuous.aestronglyMeasurable ?_) (.of_forall fun q => b _ _)
-      exact (by fun_prop : Continuous fun q : Ad F × ℝ => exp (-(m * q.2 * I))).mul (h.cont.comp
-        ((((n_cont.comp continuous_fst).mul continuous_const).mul
-          ((cj.comp (continuous_expG _)).comp continuous_snd)).mul continuous_const))
 def Tame (φ : G F → ℂ) : Prop := ∃ V : Set (G F → ℂ), φ ∈ V ∧ ∀ ψ ∈ V, Continuous ψ ∧
   ∀ w hw, SmoothAt (jw w hw) ψ ∧ ∀ X, lie (jw w hw) X ψ ∈ V
 end TotallyRealModularity.Lo
@@ -1227,24 +1040,6 @@ theorem low : Low := fun f m s ne h2 e w c => by
       fun g => (casimir_translate (j := .id _) s eps g).trans (c _)
     refine ne (funext fun g => ?_)
     simpa [tr] using congrFun (congrArg Subtype.val this) (g * eps⁻¹)
-theorem hol (M : GT.Main) : Hol := fun F _ _ _ φ c w hw ⟨s, wt, z⟩ => by
-  refine ⟨s, wt, fun g => ?_⟩
-  have a (h) : av (jw w hw) 0 h φ = 0 := by
-    by_contra ne
-    obtain ⟨s', z'⟩ := av_smoothAt_and_casimir_eq_zero s z 0 h
-    rcases (M F (.inl inferInstance)).2.2.1 _ w hw 0 0 (isCusp_av c.1 (realPlace_embeddings_continuous_and_commute.1 ⟨w, hw⟩) 0 h ne) s' (av_mul_rot 0 h)
-      (fun g => by rw [z', zero_mul]) with ⟨x, p, q⟩ | ⟨k, p, q, -⟩
-    · have : x = 0 := by exact_mod_cast q.symm
-      linarith
-    · simp at q; omega
-  let f : S := ⟨fun x => φ (g * jw w hw x), sm s g⟩
-  have zf : f ∈ Z 0 := fun h x => by
-    simpa only [av, f, map_mul, mul_assoc, MonoidHom.id_apply, Pi.zero_apply] using congrFun (a h) (g * jw w hw x)
-  have wf := W_L (W_of (f := f) (m := 2) fun θ x => by
-    simpa only [f, map_mul, mul_assoc] using wt θ (g * jw w hw x))
-  have := congrFun (congrArg Subtype.val (Z_wt (Z_L zf) (by simpa using wf))) 1
-  rw [lie_one, lie_one]
-  exact this
 end TotallyRealModularity
 end
 end

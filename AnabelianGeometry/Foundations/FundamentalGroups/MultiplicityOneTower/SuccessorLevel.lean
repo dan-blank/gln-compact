@@ -51,44 +51,12 @@ instance t2 : T2Space J.E' := KernelFrattiniClosed.t2
 
 def π₁ : J.E' →* V.E := J.ι.toMulEquiv.toMonoidHom.comp J.π'
 
-theorem π₁_apply (y : J.E') : J.π₁ y = J.ι (J.π' y) := rfl
-
 theorem kE : J.π₁.ker = J.π'.ker := MonoidHom.ker_comp_of_injective _ _ J.ι.injective
 
 def groupEquivNextLevelKernel : (X.full e0).D.E ≃ₜ* J.π₁.ker := J.iF.trans (KernelFrattiniClosed.kc J.kE.symm)
 
-theorem coe_kernel_equiv_apply (x : (X.full e0).D.E) : ((J.groupEquivNextLevelKernel x : J.π₁.ker) : J.E') = (J.iF x : J.E') := rfl
-
-def c₁ : Fin (n + 1) → J.π₁.ker :=
-  Fin.snoc (α := fun _ => J.π₁.ker)
-    (fun i => J.groupEquivNextLevelKernel ((X.full e0).D.c (Fin.cast ((X.hr e0).trans J.hn).symm i))) (J.groupEquivNextLevelKernel (X.full e0).D.de)
-
-def ιF : X.F →* V.π.ker where
-  toFun z := ⟨J.ι z, (J.hF z).1 z.2⟩
-  map_one' := by ext; simp
-  map_mul' x y := by ext; simp
-
-theorem ιF_val (z : X.F) : ((J.ιF z : V.π.ker) : V.E) = J.ι z := rfl
-
-def nu₁ : J.π₁.ker →* Qm :=
-  V.nu.comp (J.ιF.comp ((X.mark e0).toMulEquiv.toMonoidHom.comp
-    ((QuotientGroup.mk' (sdJ (X.full e0).D)).comp J.groupEquivNextLevelKernel.symm.toMulEquiv.toMonoidHom)))
-
-theorem nu₁_apply (x : J.π₁.ker) :
-    J.nu₁ x = V.nu (J.ιF (X.mark e0 (sdPi _ (J.groupEquivNextLevelKernel.symm x)))) := rfl
-
 end In
 
-namespace In
-variable (J : In V X e0)
-
-theorem closure_zpowers_eq_map_generatorClosedSubgroup (o : Option (Fin (X.full e0).D.r)) :
-    (Subgroup.zpowers (J.groupEquivNextLevelKernel (sdGen (X.full e0).D o))).topologicalClosure =
-      (generatorClosedSubgroup (X.full e0).D o).map J.groupEquivNextLevelKernel.toMulEquiv.toMonoidHom := by
-  rw [generatorClosedSubgroup, KernelFrattiniClosed.closure_map, MonoidHom.map_zpowers]
-  rfl
-
-end In
 end NextLevelData
 end G
 end PadicSections

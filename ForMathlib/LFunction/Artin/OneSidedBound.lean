@@ -1,4 +1,4 @@
-import ForMathlib.Analysis.Mellin.SmoothMean
+import ForMathlib.Analysis.Mellin.Laplace
 import ForMathlib.LFunction.Artin.Holomorphy
 later_mathlib
 

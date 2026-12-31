@@ -1,4 +1,4 @@
-import AbcConjecture.NumberFields.SizeFunction.SizeInequalities
+import AbcConjecture.NumberFields.Calculus.LocalAlgebraStatements
 import AbcConjecture.NumberFields.TowerBound.Bounds
 import AbcConjecture.NumberFields.Calculus.TemplateInequalities
 import AbcConjecture.NumberFields.Calculus.LastStageVanishing

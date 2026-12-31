@@ -92,45 +92,9 @@ protected def cls : (ℕ → Sys Ω) → 𝓕.SequenceClass := 𝓕.space.cls
 def fixed : V.Cl →L[ℝ] 𝓕.SequenceClass := 𝓕.space.fixed
 
 @[simp] theorem dot_fixed (a b : V.Cl) : 𝓕.fixed a ⬝ 𝓕.fixed b = a ⬝ b := 𝓕.space.dot_fixed a b
-theorem fixed_cls (y : V.Finite Y) : 𝓕.fixed (V.cls Y) = 𝓕.cls (𝓕.line Y) := 𝓕.space.fixed_cls _ y
-
 variable {𝓕}
 
 theorem dot_cls (x : 𝓕.Rational X) (x' : 𝓕.Rational X') : 𝓕.cls X ⬝ 𝓕.cls X' = 𝓕.inter X X' := 𝓕.space.dot_cls x x'
-
-theorem cls_dot_proj (x : 𝓕.Rational X) (y : V.Finite Y) : V.cls Y ⬝ 𝓕.proj X = 𝓕.inter (𝓕.line Y) X := by
-  obtain ⟨d, e⟩ := V.exists_dual
-  refine Classical.epsilon_spec (p := fun ξ => ∀ Y, V.Finite Y → V.cls Y ⬝ ξ = 𝓕.inter (𝓕.line Y) X) ⟨d ((form (𝓕.cls X)).comp 𝓕.fixed), fun Y y => ?_⟩ Y y
-  rw [dot_comm, e, ← dot_cls (𝓕.rational_line y) x, ← 𝓕.fixed_cls y, dot_comm]; rfl
-
-theorem dot_proj (x : 𝓕.Rational X) (a) : a ⬝ 𝓕.proj X = 𝓕.fixed a ⬝ 𝓕.cls X :=
-  DFunLike.congr_fun (ext_cls (f := form.flip (𝓕.proj X)) (g := (form.flip (𝓕.cls X)).comp 𝓕.fixed) fun Y y =>
-    show V.cls Y ⬝ _ = 𝓕.fixed _ ⬝ _ by rw [cls_dot_proj x y, 𝓕.fixed_cls y, dot_cls (𝓕.rational_line y) x]) a
-
-theorem proj_eq (x : 𝓕.Rational X) (h : ∀ Y, V.Finite Y → 𝓕.inter (𝓕.line Y) X = V.cls Y ⬝ a) : 𝓕.proj X = a := ext_dot fun Y => by
-  by_cases y : V.Finite Y
-  · rw [dot_comm, cls_dot_proj x y, h Y y, dot_comm]
-  · simp [cls_of_not y]
-
-theorem proj_line (y : V.Finite Y) : 𝓕.proj (𝓕.line Y) = V.cls Y := proj_eq (𝓕.rational_line y) fun _ x => 𝓕.inter_line x y
-
-theorem proj_mul (x : 𝓕.Rational X) (x' : 𝓕.Rational X') : 𝓕.proj (X * X') = 𝓕.proj X + 𝓕.proj X' :=
-  proj_eq (x.mul x') fun _ y => by rw [inter_mul (𝓕.rational_line y) x x', dot_add, cls_dot_proj x y, cls_dot_proj x' y]
-
-theorem Null.proj_eq (x : 𝓕.Null X) : 𝓕.proj X = 0 := Family.proj_eq x.rational fun _ y => by simp [x.inter_eq (𝓕.rational_line y)]
-
-theorem Covers.proj_le (h : 𝓕.Covers X X') (x : 𝓕.Rational X) (o : 𝓕.Over X') : 𝓕.proj X' ≤ 𝓕.proj X := fun Y => by
-  by_cases y : V.Finite Y
-  · simpa only [dot_comm _ (V.cls Y), cls_dot_proj x y, cls_dot_proj (h.rational x o) y] using h.inter_le (𝓕.rational_line y) x o
-  · simp [cls_of_not y]
-
-theorem Covers.proj_eq (h : 𝓕.Covers X X') (h' : 𝓕.Covers X' X) (x : 𝓕.Rational X) (o : 𝓕.Over X') : 𝓕.proj X' = 𝓕.proj X :=
-  (h.proj_le x o).antisymm (h'.proj_le (h.rational x o) x.over)
-
-theorem proj_nonneg (x : 𝓕.Rational X) : 0 ≤ 𝓕.proj X := fun Y => by
-  by_cases y : V.Finite Y
-  · simpa only [dot_comm _ (V.cls Y), cls_dot_proj x y, dot_zero] using inter_nonneg (𝓕.rational_line y) x
-  · simp [cls_of_not y]
 
 end Family
 end SteinbergRankThree.Hodge

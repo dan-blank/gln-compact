@@ -1,5 +1,6 @@
 import GaussianModel.QuaternionForms.Position.Nahm.SphericalHarmonics
-import GaussianModel.QuaternionForms.Position.UnitQuaternions.NahmPoleTheorems
+import GaussianModel.QuaternionForms.Position.UnitQuaternions.NahmPole
+import GaussianModel.QuaternionForms.Position.UnitQuaternions.Casimir
 
 noncomputable section
 namespace QuaternionForms.Position

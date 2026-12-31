@@ -1,5 +1,4 @@
 import GaussianModel.SteinbergRankThree.LineBundles.Product.Signs.Main
-import GaussianModel.SteinbergRankThree.LineBundles.Product.Odometer.Main
 import GaussianModel.SteinbergRankThree.Lamination.Diagonals.Weights
 
 noncomputable section

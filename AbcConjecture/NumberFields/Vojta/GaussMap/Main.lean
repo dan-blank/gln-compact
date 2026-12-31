@@ -25,6 +25,4 @@ def GaussWith (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
           ∑ s, blockHeight β x (β (.inl s)) + (1 / (n + 1) : ℝ) * ∑ b, blockHeight β x b +
             C n (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
 
-def Gauss : Prop := ∃ e C, GaussWith e C
-
 end GaussHyp

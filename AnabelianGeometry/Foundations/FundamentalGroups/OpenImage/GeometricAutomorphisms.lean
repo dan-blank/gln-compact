@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.ProjectiveLineHomomorphism.PointCounts
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.ProfiniteGroups.ClosedRelations.Defs
+import AnabelianGeometry.Foundations.FieldTheory.RationalFunctionField.ClosureGaloisGroup
 
 noncomputable section
 

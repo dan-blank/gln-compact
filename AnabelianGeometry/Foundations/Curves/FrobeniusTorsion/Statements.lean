@@ -6,10 +6,6 @@ namespace G
 
 open B WeilBoundSetting Polynomial
 
-def MatrixNewtonIdentities : Prop := ∀ (R : Type) [CommRing R] (n : ℕ) (A : Matrix (Fin n) (Fin n) R)
-  (k : ℕ), k ≤ n → (k : R) * A.charpoly.coeff (n - k) =
-    -∑ i ∈ Finset.range k, A.charpoly.coeff (n - k + i + 1) * (A ^ (i + 1)).trace
-
 def PolynomialNewtonIdentities : Prop := ∀ (P : ℤ[X]) (n : ℕ) (t : ℕ → ℤ), P.Monic → P.natDegree = n →
   (∀ j : ℕ, 1 ≤ j → ((complexRoots P).map (· ^ j)).sum = ((t j : ℤ) : ℂ)) →
   ∀ k : ℕ, k ≤ n → (k : ℤ) * P.coeff (n - k) =

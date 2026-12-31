@@ -1,4 +1,3 @@
-import AbcConjecture.NumberFields.AllDegrees.JetContinuation.Frames.ModularLaw
 import AbcConjecture.NumberFields.AllDegrees.JetContinuation.Frames.TransportStatement
 
 open Filter

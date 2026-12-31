@@ -15,22 +15,6 @@ def vmap (φ : κ → ι) (h : ∀ k, dep' k = dep (φ k)) (v : Var dep') : Var 
 variable {φ : κ → ι} (h : ∀ k, dep' k = dep (φ k))
 
 omit [Fact p.Prime] in
-theorem ev_uni_comp : ev K dep' (fun k => uni p dep K (φ k)) = rename (vmap φ h) := by
-  refine MvPolynomial.algHom_ext fun v => ?_
-  have hv : v.1.2 < dep (φ v.1.1) := h v.1.1 ▸ v.2
-  rw [ev_X, rename_X, uni, WittVector.coeff_mk, dite_eq_left hv]
-  rfl
-
-theorem map_rename_uni (k : κ) :
-    WittVector.map (rename (vmap φ h) : O K dep' →ₐ[K] O K dep).toRingHom (uni p dep' K k) = uni p dep K (φ k) := by
-  ext1 j
-  rw [WittVector.map_coeff, uni, uni, WittVector.coeff_mk, WittVector.coeff_mk]
-  by_cases hj : j < dep' k
-  · rw [dite_eq_left hj, dite_eq_left (h k ▸ hj)]
-    exact rename_X _ _
-  · rw [dite_eq_right hj, dite_eq_right (h k ▸ hj), map_zero]
-
-omit [Fact p.Prime] in
 theorem deg_mapDomain (ω : ι → ℝ) (a : Mon dep') :
     deg p ω (Finsupp.mapDomain (vmap φ h) a) = deg p (fun k => ω (φ k)) a := by
   induction a using Finsupp.induction_linear with

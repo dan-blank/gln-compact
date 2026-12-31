@@ -42,10 +42,6 @@ theorem HasComplexity.mono (h : HasComplexity N m β) (pos : 0 < N') (d : N ∣ 
   let ⟨_, form, osc, _, big⟩ := h
   complexity form pos d ((osc.of_le le).of_dvd d pos) big
 
-theorem HasComplexity.congr (h : HasComplexity N m β) (eq : ∀ v, ¬Divides v N → β' v = β v) :
-    HasComplexity N m β' :=
-  h.imp fun _ k => ⟨{ k.1 with eigen := fun v hv => eq v hv ▸ k.1.eigen v hv }, k.2⟩
-
 section
 
 variable {R : Type} [CommRing R]

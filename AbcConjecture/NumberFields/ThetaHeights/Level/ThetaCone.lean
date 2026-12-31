@@ -1,7 +1,7 @@
 module
 public import AbcConjecture.NumberFields.ThetaHeights.Level.GoodLevel
 public import AbcConjecture.NumberFields.ThetaHeights.SiegelReduction.ExactReduction
-public import AbcConjecture.NumberFields.ThetaHeights.ThetaCone.Complements
+public import AbcConjecture.NumberFields.ThetaHeights.ThetaCone.Defs
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaCone.FibresAlmostAllPrimes
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaRing.Symmetry.SameType
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaRing.Vanishing.Main
-public import AbcConjecture.NumberFields.ThetaHeights.ThetaConstantRing.ThetaRealisation
+public import AbcConjecture.NumberFields.ThetaHeights.Statements.Basic
 public import Mathlib.Computability.Partrec
 
 @[expose] public section

@@ -1,4 +1,3 @@
-import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.FarTwistContinuation
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.FarTwistCoordinates
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.ScalarSide
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.Overconvergence

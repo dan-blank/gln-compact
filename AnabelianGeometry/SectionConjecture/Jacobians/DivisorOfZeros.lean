@@ -220,4 +220,3 @@ theorem fibre : AllFn fun κ F => ∀ (f : F) (D : Div κ F) (L : Type) [Field L
   rw [Valuation.isEquiv_iff_valuationSubring, ← hq i, ← hP, h]
 
 end SectionsAndComplements.Jac
-example (h : SectionsAndComplements.Jac.StDivisor) : SectionsAndComplements.Jac.StDivisor := { h with fibre := SectionsAndComplements.Jac.fibre }

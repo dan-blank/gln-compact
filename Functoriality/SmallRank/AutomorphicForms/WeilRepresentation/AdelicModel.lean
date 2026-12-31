@@ -2,54 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CellEstimates.GaussExpansion
 import Functoriality.SmallRank.AutomorphicForms.WeilRepresentation.HeisenbergAction
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.Lemmas
 section
-open NumberField Matrix MeasureTheory
-open scoped ENNReal
-noncomputable section
-namespace CellEstimates
-variable {F : Type} [Field F] [NumberField F] {S : Finset (FinitePrime F)} {n : ℕ} {𝓛 : Type}
-
-structure AdeleModel (S : Finset (FinitePrime F)) (n : ℕ) (A : Type) [CommRing A] [Algebra F A]
-    [MeasurableSpace (Fin n → A)] (μ : Measure (Fin n → A)) (O : Subring A)
-    (ψ : AddChar A Circle) : Prop where
-  int_iff : ∀ x : F, algebraMap F A x ∈ O ↔ x ∈ SIntegerRing₂ S
-  den : ∀ a : A, ∃ D : 𝓞 F, PrimeTo S D ∧ algebraMap F A D * a ∈ O
-  triv : ∀ z ∈ O, ψ z = 1
-  ann : ∃ e : 𝓞 F, PrimeTo S e ∧ ∀ x : A, (∀ z ∈ O, ψ (x * z) = 1) → algebraMap F A e * x ∈ O
-  meas : ∀ r M, MeasurableSet (cosetO (n := n) O r M)
-  vol_ne_zero : μ (cosetO O 0 1) ≠ 0
-  vol_ne_top : μ (cosetO O 0 1) ≠ ⊤
-  vol : ∀ M : 𝓞 F, PrimeTo S M →
-    μ (cosetO O 0 (algebraMap F A M)) * ENNReal.ofReal (nrm M ^ n) = μ (cosetO O 0 1)
-
-section
-variable {A : Type} [CommRing A] [Algebra F A] [MeasurableSpace (Fin n → A)]
-  {μ : Measure (Fin n → A)} {O : Subring A} {ψ : AddChar A Circle}
-
-theorem AdeleModel.size (h : AdeleModel S n A μ O ψ) {N M : 𝓞 F} (hN : PrimeTo S N)
-    (hM : PrimeTo S M) {c : ℂ} (hc : ‖c‖ₑ ^ 2 * μ (cosetO O 0 (algebraMap F A M)) ≤
-      μ (cosetO O 0 (algebraMap F A N))) : ‖c‖ ≤ (nrm M / nrm N) ^ ((n : ℝ) / 2) := by
-  have hN0 := nrm_pos hN.1
-  have hM0 := nrm_pos hM.1
-  have h1 : ‖c‖ₑ ^ 2 * ENNReal.ofReal (nrm N ^ n) * μ (cosetO O 0 1) ≤
-      ENNReal.ofReal (nrm M ^ n) * μ (cosetO O 0 1) := by
-    calc _ = ‖c‖ₑ ^ 2 * μ (cosetO O 0 (algebraMap F A M)) *
-          (ENNReal.ofReal (nrm M ^ n) * ENNReal.ofReal (nrm N ^ n)) := by
-          rw [← h.vol M hM]; ring
-      _ ≤ μ (cosetO O 0 (algebraMap F A N)) *
-          (ENNReal.ofReal (nrm M ^ n) * ENNReal.ofReal (nrm N ^ n)) := by gcongr
-      _ = _ := by rw [← h.vol N hN]; ring
-  rw [ENNReal.mul_le_mul_iff_left h.vol_ne_zero h.vol_ne_top, ← ofReal_norm,
-    ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_mul (by positivity),
-    ENNReal.ofReal_le_ofReal_iff (by positivity), ← le_div_iff₀ (by positivity), ← div_pow] at h1
-  rw [show (n : ℝ) / 2 = n * (1 / 2) by ring, Real.rpow_mul (by positivity), Real.rpow_natCast,
-    ← Real.sqrt_eq_rpow]
-  exact Real.le_sqrt_of_sq_le h1
-end
-
-end CellEstimates
-end
-end
-section
 open NumberField IsDedekindDomain Matrix
 noncomputable section
 namespace CellEstimates

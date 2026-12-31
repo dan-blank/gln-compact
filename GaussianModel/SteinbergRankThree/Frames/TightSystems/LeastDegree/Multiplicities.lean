@@ -1,55 +1,10 @@
-import GaussianModel.SteinbergRankThree.Frames.TightSystems.TightSystem
-import GaussianModel.SteinbergRankThree.Frames.TightSystems.JetBundle
+import GaussianModel.SteinbergRankThree.Frames.TightSystems.Defs
+import GaussianModel.SteinbergRankThree.Frames.Defs
+import GaussianModel.SteinbergRankThree.Frames.TightSystems.JetBundle.Basic
+import GaussianModel.SteinbergRankThree.Frames.TightSystems.JetBundle.StackInclusions
 import GaussianModel.SteinbergRankThree.Frames.Degrees.Basic
 import GaussianModel.SteinbergRankThree.Frames.Inclusions.Basic
 import GaussianModel.SteinbergRankThree.Surface.FatPointVanishing
-
-namespace SteinbergRankThree.Surface.Var
-open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Filter Topology
-
-variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} {P : Type} [MulAction G P] {S : Surface Ω G P} {v : S.Var}
-  {T : Frame Ω G P} {β : Profile G} {Y Z : Sys Ω} {ε Λ a r d : ℝ}
-
-theorem thin_hull_bundle_le (m : T ∈ v.frames) (f : S.Fits T β) (n : β ≠ 0) (z : Z.Over v.const v.field) (l : 0 < Λ) (e : 0 < ε) :
-    ∀ᶠ α : Profile G in thin G,
-      β.area * (v.bundle T β Z).hull v.const (Λ / β.area) ≤ α.area * (v.pad T α * Z).hull v.const (Λ / α.area) + ε := by
-  obtain ⟨N, A, R, -, d, oN, oA, rfl⟩ := Z.exists_off T.countable
-  replace oN : On T.sitesᶜ N := by sites
-  replace oA : On T.sitesᶜ A := by sites
-  obtain ⟨c, a, p⟩ := Sys.over_sys.1 z
-  have b := Divisor.area_pos.2 n
-  have u := T.unit_pos
-  have near := v.excess_jets_le_excess_mark m f v.tower.small Level.bot_fixes (v.fieldAt_bot.ge a) oA (ε := ε * T.unit * exc N A * β.area / Λ) (by positivity)
-  have rank := v.excess_inf_space_jets₂ m f (v.dom_iff.2 ⟨a, oA⟩) c oN
-  rw [pow_unit] at rank
-  rw [show v.tower.level.thin = thin G from Level.thin_bot] at near
-  filter_upwards [near, S.thin_fits f.mem, thin_ne_zero] with α near f' n'
-  have b' := Divisor.area_pos.2 n'
-  have : rawHull v.const (Λ / β.area) (N ⊓ T.space) (v.jets T β A) - ε * T.unit * exc N A ≤
-      rawHull v.const (Λ / α.area) (N ⊓ T.space) (A ⊔ T.K v.pt α) :=
-    le_unnormalisedHull_of_le (v.const.inf c (v.const_space m)) (by positivity) fun K k i => by
-      have i : K ≤ T.space.pow Unit := by simpa using i.trans inf_le_right
-      grw [rawHull_le (by positivity) k, near v (.refl _) rfl K k i, T.excess_mark_right _ _ i, pow_unit]
-      exact le_of_eq (by field)
-  rw [v.bundle_sys m f oN (v.dom_iff.2 ⟨a, oA⟩), Sys.hull_sys, rank, Sys.hull_eq_div, Sys.rank_mul, v.rank_pad f', pad,
-    sys_mul T.on_space (T.on_K ..) oN oA, Sys.raw_sys_eq_unnormalisedHull, Sys.rank_sys, inf_comm T.space, sup_comm]
-  linear_combination (norm := (apply le_of_eq; field)) this / (T.unit * exc N A)
-
-theorem IsFree.hull_le [v.Pointed] (h : v.IsFree ε d β Y) (y : Y.Over v.const v.field) (n : β ≠ 0) (p : 0 < a) :
-    β.area * Y.hull v.const ((2 * a) ^ 2 / β.area) + 2 * (β.area * Y.hull v.const (a ^ 2 / β.area)) ≤ 3 * a * d + 6 * ε * a ^ 2 := by
-  obtain ⟨T, m, Z, f, z, i⟩ := h
-  have b := Divisor.area_pos.2 n
-  have c (r : ℝ) : β.area * Y.hull v.const (r ^ 2 / β.area) ≤ β.area * (v.bundle T β Z).hull v.const (r ^ 2 / β.area) + ε * r ^ 2 := by
-    linear_combination (norm := (apply le_of_eq; field))
-      β.area * (i.covers v.rich y (v.over_bundle m f n z.over)).hull_le (Λ := r ^ 2 / β.area) (by positivity)
-  refine le_of_forall_pos_le_add fun δ e => ?_
-  have e : 0 < δ / 4 := by positivity
-  obtain ⟨α, h, h₁, h₂⟩ := ((z.hull_le_of_le m (r := 2 * a) p (by linarith) e).and ((thin_hull_bundle_le m f n z.over (pow_pos p 2) e).and
-    (thin_hull_bundle_le m f n z.over (Λ := (2 * a) ^ 2) (by positivity) e))).exists
-  rw [mul_div_cancel_right₀ _ p.ne'] at h
-  linarith [c a, c (2 * a)]
-
-end SteinbergRankThree.Surface.Var
 
 namespace Maass.Sys
 open GaussianFoundations GaussianFoundations.Galois Lin.Sub SteinbergRankThree Hulls

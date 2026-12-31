@@ -18,56 +18,7 @@ def IsPersistentVector (late : Test (Fin n) ℝ →ₗ[ℝ] P → ℝ) (𝓕 : F
 
 theorem isPersistentVector_zero : IsPersistentVector late 𝓕 0 := fun _ b => by simpa [b.zero] using b.pos
 
-theorem bump_smul (b : IsBump g x) {r : ℝ} (p : 0 < r) : IsBump (r • g) x := ⟨fun v => mul_nonneg p.le (b.1 v), by simp [b.zero], mul_pos p b.pos⟩
-
-theorem bump_ne (b : IsBump g x) : x ≠ 0 := fun z => by simpa [z, b.zero] using b.pos
-
-theorem exists_bump (z : x ≠ 0) {O} (o : O ∈ 𝓝 (adelicCoordinates n x)) : ∃ g, IsBump g x ∧ (∀ v, g v ≤ 1) ∧ tsupport g ⊆ O \ {0} :=
-  have ⟨φ, one, b, _, s⟩ := Test.exists_plateau (isCompact_singleton (x := adelicCoordinates n x)) ((isOpen_interior (s := O)).sdiff (isClosed_singleton (x := 0)))
-    (singleton_subset_iff.2 ⟨mem_interior_iff_mem_nhds.2 o, EmbeddingLike.map_ne_zero_iff.2 z⟩)
-  ⟨φ, ⟨fun y => (b y).1, image_eq_zero_of_notMem_tsupport fun m => (s m).2 rfl, by simp [one]⟩, fun v => (b v).2, s.trans (sdiff_subset_sdiff_left interior_subset)⟩
-
-theorem exists_lower (b : IsBump g x) (b' : IsBump g' x) {O} (o : O ∈ 𝓝 (adelicCoordinates n x)) :
-    ∃ φ, IsBump φ x ∧ (∀ v, φ v ≠ 0 → v ∈ O) ∧ ∀ v, φ v ≤ g v ∧ φ v ≤ g' v := by
-  obtain ⟨r, p, l⟩ := exists_between (lt_min b.pos b'.pos)
-  obtain ⟨φ, i, one, s⟩ := exists_bump (bump_ne b) (inter_mem o (((g.continuous.min g'.continuous).tendsto _).eventually (lt_mem_nhds l)))
-  refine ⟨_, bump_smul i p, fun v h => (s (subset_tsupport _ (right_ne_zero_of_mul h))).1.1, fun v => le_min_iff.1 ?_⟩
-  by_cases z : φ v = 0
-  · simp [z, b.1 v, b'.1 v]
-  · exact (mul_le_of_le_one_right p.le (one v)).trans (s (subset_tsupport _ z)).1.2.out.le
-
-theorem Beyond.not_near [𝓕.NeBot] (b : Beyond S 𝓕) (a : ∀ i, IsPersistentVector late 𝓕 (Λ i)) : ¬Near late S.Vertical 0 Λ := by
-  rintro ⟨g, i, c, m, R, Z, s, h⟩
-  obtain ⟨q, x, y, z⟩ := ((b.lt R s).and ((b.le m).and (eventually_all.2 fun k => a k _ (i k)))).exists
-  obtain l | ⟨u, m, l⟩ := h q.1
-  · exact x.not_ge (y.trans l)
-  · obtain ⟨k, -, rfl⟩ := Multiset.mem_map.1 (Multiset.zero_add _ ▸ m)
-    exact x.not_ge ((z k).trans ((le_abs_self _).trans l))
-
 variable [Divisors P]
-
-theorem second_half_mono (h : Halves S early late) (b : IsBump g x) (b' : IsBump g' x) (l : ∀ v, g v ≤ g' v) : late g ≤ late g' := by
-  simpa using (h.nonneg (φ := g' - g) (fun v => sub_nonneg.2 (l v)) (by simp [b.zero, b'.zero])).2
-
-theorem exists_beyond (h : Halves S early late) (z : ∀ i, Λ i ≠ 0) (far : ¬Near late S.Vertical 0 Λ) : ∃ 𝓕 : Filter _, 𝓕.NeBot ∧ Beyond S 𝓕 ∧ ∀ i, IsPersistentVector late 𝓕 (Λ i) := by
-  choose g₀ b₀ using fun i => exists_isBump (z i)
-  obtain ⟨a₀, m₀⟩ := S.nonempty
-  let T : Set (Set (P × ℝ)) := {s | ∃ g : Fin j → _, (∀ i, IsBump (g i) (Λ i)) ∧ ∃ a ∈ S.cells, ∃ R Z, Small S.chain Z ∧
-    ∀ q : P × ℝ, R * S.band q.1 + Z q.1 < q.2 → q.2 ≤ a q.1 → (∀ i, q.2 ≤ late (g i) q.1) → q ∈ s}
-  refine ⟨⟨T, ⟨g₀, b₀, a₀, m₀, 0, 0, .zero, by simp⟩, fun ⟨g, b, a, m, R, Z, s, k⟩ l => ⟨g, b, a, m, R, Z, s, fun q x y z => l (k q x y z)⟩, ?_⟩,
-    ⟨mt empty_mem_iff_bot.2 ?_⟩, ⟨fun R Z s => ⟨g₀, b₀, a₀, m₀, R, Z, s, fun _ x _ _ => x⟩, fun m => ⟨g₀, b₀, _, m, 0, 0, .zero, fun _ _ x _ => x⟩⟩,
-    fun i g b => ⟨Function.update g₀ i g, by grind, a₀, m₀, 0, 0, .zero, fun _ _ _ x => by simpa using x i⟩⟩
-  · rintro _ _ ⟨g, b, a, m, R, Z, s, k⟩ ⟨g', b', a', m', R', Z', s', k'⟩
-    choose φ i _ l using fun i => exists_lower (b i) (b' i) univ_mem
-    obtain ⟨c, m, u, u'⟩ := S.directed a m a' m'
-    refine ⟨φ, i, c, m, max R R', _, s.abs.add s'.abs, fun q x y z => ?_⟩
-    have := S.band_nonneg q.1
-    exact ⟨k q (x.trans_le' (by gcongr <;> simp; grind)) (y.trans (u _)) fun k => (z k).trans (second_half_mono h (i k) (b k) (fun v => (l k v).1) _),
-      k' q (x.trans_le' (by gcongr <;> simp; grind)) (y.trans (u' _)) fun k => (z k).trans (second_half_mono h (i k) (b' k) (fun v => (l k v).2) _)⟩
-  · refine fun ⟨g, b, a, m, R, Z, s, k⟩ => far ⟨g, b, a, m, R, Z, s, fun p => by_contra fun o => ?_⟩
-    simp only [not_or, not_le, not_exists, not_and, zero_add, Multiset.forall_mem_map_iff, Finset.mem_val, Finset.mem_univ, true_implies] at o
-    obtain ⟨ρ, x, y, z⟩ := ((eventually_le_nhds o.1).and (eventually_all.2 fun i => eventually_le_nhds (o.2 i))).exists_gt
-    exact k (p, ρ) x y fun i => (z i).trans_eq (abs_of_nonneg ((h.nonneg (b i).1 (b i).2).2 p))
 
 variable (S late) in
 structure Spans : Prop where

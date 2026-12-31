@@ -164,9 +164,4 @@ theorem tendsto_acts_level {U : Level G} (u : S.nhd ∈ 𝓝ˢ (U : Set G)) (a :
 theorem tendsto_acts_thin (a : v.field A) : Tendsto (v.acts · A A) (thin G) (𝓝 0) := by
   simpa using v.tendsto_acts_level (U := ⊥) (mem_nhdsSet_iff_forall.2 fun _ h => Level.mem_bot.1 h ▸ S.nhd_mem) (by simpa using a)
 
-variable {v} in
-theorem Vanishes.acts_eq_zero (h : v.Vanishes E Y A) (e : S.IsCell E) : v.acts E Y A = 0 := by
-  obtain ⟨T, m, f, a, y⟩ := v.exists_frame_acts e h.1 Y
-  rw [v.acts_eq m f a y, excess_eq_zero₂.2 (h.le_jets m f a.2), zero_div]
-
 end SteinbergRankThree.Surface.Var

@@ -1,7 +1,19 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.Theorem
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodFieldLocal.Main
-import AutomorphicForms.GeneralLinear.NumberFields.Assembly.GaussianField.Unconditional
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Main
+import AutomorphicForms.GeneralLinear.NumberFields.TraceFormula.TwistedTraceFormula.Main
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.InducedSystems
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.Criterion
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.GrowthCondition
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RationalField.QuadraticExtensions
+import GaussianModel.SteinbergForms.TrueCovers.Theorems
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.DivisionAlgebraModel.EisensteinClasses
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ConductorGrowth.Theorem
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.LowRank
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.EulerFactors
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.InducedConductors
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.GrowthBound
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.EllipticCurves
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.ArtinRepresentations
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.PartialFromTransfers
 
 namespace GeneralLinearForms
@@ -11,7 +23,6 @@ class Footing : Prop where
   core : Descent.Core
 
 namespace Footing
-theorem free : Footing := ⟨NoTransfers.automorphyOverRat_of_twisted TwistedTrace.twisted, NoTransfers.end_core⟩
 theorem second (t : AdelicTransferComparison.Transfers) : Footing := ⟨UnramifiedPlaces.automorphy_second t, MainTheorems₃.core t (MainTheorems₃.potential t)⟩
 
 theorem fields [Footing] : Fields.EndGood := Fields.endGood GoodFieldModel.endLocal core

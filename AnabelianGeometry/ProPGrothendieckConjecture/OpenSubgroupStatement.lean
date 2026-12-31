@@ -36,7 +36,6 @@ def OpenSubgroupCriterion (b : Prop) (S : ExtensionCondition₂) : Prop :=
 def sL : ExtensionCondition₂ := fun p _ P K _ Q E _ _ _ _ _ _ _ j π => ∃ ι, MapsIntoFinitePadicExtension₂ p K ι ∧ ∃ (g : ℕ) (a b : Fin g → Q), SfS P a b ∧
   ∀ U : OpenSubgroup E, ∃ s ∈ U, IsPadicInertiaElement p ι (π s) ∧ ¬ ConjActsOnSecondHomologyBy p a b j s 1
 def sS : ExtensionCondition₂ := fun p _ P K _ Q _ _ _ _ _ _ _ _ j π => IsSubPadic p K ∧ ∃ (r : ℕ) (a : Fin r → Q), FeS P a ∧ HasTopPowerWeightCofinally p r (IsConjugationBy₂ j) fun s => ck p (π s)
-def sH : ExtensionCondition₂ := fun _ _ P K _ Q _ _ _ _ _ _ _ _ _ _ => (∃ s : Finset K, Subfield.closure (s : Set K) = ⊤) ∧ ∃ (r : ℕ) (a : Fin r → Q), FeS P a
 def OpenSubgroupCriterionFirstCase : Prop := OpenSubgroupCriterion True sL
 def OpenSubgroupCriterionThirdCase : Prop := OpenSubgroupCriterion False sS
 end ProPGrothendieck

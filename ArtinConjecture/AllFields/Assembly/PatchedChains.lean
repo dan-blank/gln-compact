@@ -10,7 +10,6 @@ import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.Main
 import ArtinConjecture.AllFields.GaloisPoints.FlagPaths.PointLift
 import ArtinConjecture.AllFields.Assembly.UnitRank
 import ArtinConjecture.AllFields.Assembly.Support.CohenMacaulayPoint
-import ArtinConjecture.AllFieldsProofs.Statements.SatoTate.Lemmas
 import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Defs
 import ArtinConjecture.AllFields.Assembly.ConstantLimitField
 namespace ArtinAllFields.Top

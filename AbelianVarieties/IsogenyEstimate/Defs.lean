@@ -13,76 +13,13 @@ section Curve
 
 variable {Om : Type*} [Field Om] [CharZero Om] [DecidableEq Om]
 
-def f (l : Om) : Om[X] := X * (X - 1) * (X - Polynomial.C l)
-
 def a2 (l : Om) : Om := -(1 + l)
 
 def Leg (l : Om) : WeierstrassCurve Om := { a₁ := 0, a₂ := a2 l, a₃ := 0, a₄ := l, a₆ := 0 }
 
-def xc {W : WeierstrassCurve.Affine Om} : W.Point → Om
-  | .zero => 0
-  | .some x _ _ => x
-
 variable (l : Om) (C : AddSubgroup (Leg l).toAffine.Point)
 
-abbrev Cstar : Set (Leg l).toAffine.Point := (C : Set (Leg l).toAffine.Point) \ {0}
-
-def ord : ℕ := Nat.card C
-
-def ratFuncDeriv (z : RatFunc Om) : RatFunc Om :=
-  algebraMap Om[X] (RatFunc Om) (derivative z.num * z.denom - z.num * derivative z.denom) /
-    (algebraMap Om[X] (RatFunc Om) z.denom) ^ 2
-
-def M (z : RatFunc Om) : RatFunc Om :=
-  algebraMap Om[X] (RatFunc Om) (derivative (f l)) * z +
-    2 * algebraMap Om[X] (RatFunc Om) (f l) * ratFuncDeriv z
-
-def t1 : Om := ∑ᶠ T ∈ Cstar l C, (derivative (f l)).eval (xc T)
-
-def t2 : Om :=
-  ∑ᶠ T ∈ Cstar l C, (2 * (f l).eval (xc T) + xc T * (derivative (f l)).eval (xc T))
-
-def R : Om :=
-  (2 * a2 l ^ 3 / 27 - a2 l * (l - 5 * t1 l C) / 3 + (-4 * a2 l * t1 l C - 7 * t2 l C)) /
-    (2 * (ord l C : Om) ^ 3)
-
-def a : Om := 1 / (2 * l * (l - 1))
-
 end Curve
-
-section Ring
-
-open MvPolynomial
-
-variable (k : Type*) [CommRing k]
-
-abbrev FiveVariablePolynomialRing : Type _ := MvPolynomial (Fin 5) k
-
-def VariableL : FiveVariablePolynomialRing k := X 0
-def VariableA : FiveVariablePolynomialRing k := X 1
-def VariableP : FiveVariablePolynomialRing k := X 2
-def VariableQ : FiveVariablePolynomialRing k := X 3
-def VariableR : FiveVariablePolynomialRing k := X 4
-
-def e : Derivation k (FiveVariablePolynomialRing k) (FiveVariablePolynomialRing k) :=
-  (VariableP k ^ 2 - VariableQ k) • pderiv 2 + (4 * (VariableP k * VariableQ k - VariableR k)) • pderiv 3 +
-    (6 * (VariableP k * VariableR k - VariableQ k ^ 2)) • pderiv 4
-
-def ff : Derivation k (FiveVariablePolynomialRing k) (FiveVariablePolynomialRing k) := pderiv 2
-
-def cY : FiveVariablePolynomialRing k := VariableA k * VariableL k * (VariableL k - 1)
-
-def D : Derivation k (FiveVariablePolynomialRing k) (FiveVariablePolynomialRing k) :=
-  pderiv 0 - (2 * VariableA k ^ 2 * (2 * VariableL k - 1)) • pderiv 1 + VariableA k • e k + cY k • ff k
-
-def r0 : FiveVariablePolynomialRing k := 2 * VariableL k * (VariableL k - 1) * VariableA k - 1
-
-def D2 : FiveVariablePolynomialRing k := VariableQ k ^ 3 - VariableR k ^ 2
-
-def Good {F : Type*} [CommRing F] (y : Fin 5 → F) : Prop :=
-  aeval y (r0 ℤ) = 0 ∧ aeval y (D2 ℤ) ≠ 0
-
-end Ring
 
 end
 

@@ -169,15 +169,6 @@ theorem IsQuot.trans (h : IsQuot H H' μ) (h' : IsQuot H' H'' μ') : IsQuot H H'
   rw [← Measure.mconv_assoc]
   exact h'.isHaar (h.isHaar h.small.isHaar)
 
-theorem IsQuot.sameOn_mul_right (h : IsQuot H H' μ) (hH' : Unimodular H') (ha : a ∈ H') : SameOn H (μ.map (· * a)) μ := by
-  have := h.sfinite
-  refine Haar.sameOn_of_mconv h.small h.small.isHaar ?_
-  rw [← Measure.mconv_dirac, ← Measure.mconv_assoc, Measure.mconv_dirac, hH'.map_mul_right (h.isHaar h.small.isHaar) a ha]
-
-theorem IsQuot.integral_mul_right (h : IsQuot H H' μ) (hH' : Unimodular H') (ha : a ∈ H') {F : G k n → ℂ}
-    (hF : Measurable F) (inv : LeftInv H F) : ∫ g, F (g * a) ∂μ = ∫ g, F g ∂μ := by
-  rw [← (h.sameOn_mul_right hH' ha).integral hF inv, (measurableEmbedding_mulRight a).integral_map]
-
 theorem IsQuot.measure_pos (h : IsQuot H H' μ) (hS : IsOpen S) (inv : LeftInv H (· ∈ S)) (ne : (S ∩ H').Nonempty) : 0 < μ S := by
   have := h.sfinite
   refine pos_iff_ne_zero.2 fun z => (h.large.measure_pos (h.isHaar h.small.isHaar) hS ne).ne' ?_

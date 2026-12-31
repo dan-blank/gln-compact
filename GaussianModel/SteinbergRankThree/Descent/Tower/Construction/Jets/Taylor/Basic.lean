@@ -9,8 +9,6 @@ variable {Ω Ω' : Lin} [Tensor Ω] [Tensor Ω'] {E X : Sys Ω} {m : ℕ} {H : �
 
 variable {K : Ground} (O : Origin₃ K) {X : Sys (Fun K.k)} {H : ℕ → (Fun K.k).Sub Unit} {C N A : (Fun K.k).Sub Unit} {B : Ball} {s : Multiset Member}
 
-theorem Taylor.over_prod₃ (s) : (O.prod s).Over K.S.V.const K.S.V.field := (O.fixed_prod s).over.exists.choose_spec
-
 theorem Taylor.exists_kernel₃ (s) : ∃ Y, sys ⊤ Y = O.prod s := by
   have := O.size_prod s
   exact ⟨(O.prod s).kernel, by rw [← rk_eq_card (X := (O.prod s).source).1 (by simpa [Sys.size] using this), Sys.sys_source]⟩
@@ -22,11 +20,5 @@ theorem Origin₃.exists_isTaylor (e : sys N A = O.prod s ^ m * X) : ∃ H, IsTa
   obtain ⟨H, N', A', h⟩ := y ▸ RankTwoForms.exists_isTaylor Y X m
   obtain ⟨p, rfl, rfl⟩ := sys_eq_iff.1 (h.sys_eq.trans e.symm)
   exact ⟨_, h.copy p⟩
-
-theorem Origin₃.exists_isTaylor_eq (e : subsystemClassMk C N A = O.moving B m * full X) : ∃ H, IsTaylor (O.prod B.members) X m H N A ∧ H ⌈B.radius * m⌉₊ = C := by
-  obtain ⟨Y, y⟩ := Taylor.exists_kernel₃ O B.members
-  obtain ⟨H, N', A', h⟩ := y ▸ RankTwoForms.exists_isTaylor Y X m
-  obtain ⟨p, rfl, rfl, rfl⟩ := subsystem_eq_iff.1 (h.subsystemClassMk_eq₃.trans e.symm)
-  exact ⟨_, h.copy p, rfl⟩
 
 end RankTwoForms

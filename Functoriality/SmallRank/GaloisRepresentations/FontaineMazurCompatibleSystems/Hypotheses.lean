@@ -109,9 +109,6 @@ def ExistsSplitPrime : Prop := ∀ (X : Fld) (C : ℕ), FiniteDimensional ℚ X 
 def ConjActsByNeg : Prop := ∀ (L : Fld) (N n u : ℕ), Fd L → Par N n u → N.Prime → K0 N n u ≤ L →
   ∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)
 
-def CyclotomicTower : Prop := ∀ (k : Fld) (N n u : ℕ), Fd k → Par N n u → N.Prime →
-  (∀ P : Ideal Zb, P.IsMaximal → (N : Zb) ∈ P → Spl k P) → FieldTower₃ k (k ⊔ K0 N n u)
-
 def wt (m s : ℕ) (a : Fin s → ZMod m) (t : ZMod m) : ℤ := (∑ i, ((t * a i).val : ℤ)) / m - 1
 def tOf {l : ℕ} [Fact l.Prime] (m : ℕ) (j τ : Qb →+* Ql l) : ZMod m :=
   if h : ∃ t : ZMod m, ∀ z : Qb, z ^ m = 1 → τ z = j z ^ t.val then h.choose else 0
@@ -232,107 +229,7 @@ theorem mem_powerSubgroupFinset {a : ZMod N} : a ∈ PowerSubgroupFinset N n u �
   simp only [PowerSubgroupFinset, Finset.mem_image, Finset.mem_range, MemPowersMod]
   exact ⟨fun ⟨i, h, e⟩ => ⟨i, h, e.symm⟩, fun ⟨i, h, e⟩ => ⟨i, h, e.symm⟩⟩
 
-theorem upow (hp : Par N n u) : (u : ZMod N) ^ n = 1 := hp.ord ▸ pow_orderOf_eq_one _
-
-theorem memPowersMod_pow₃ (hp : Par N n u) (i : ℕ) : MemPowersMod N n u ((u : ZMod N) ^ i) :=
-  ⟨i % n, Nat.mod_lt _ hp.np.pos, by rw [← hp.ord, pow_mod_orderOf]⟩
-
-theorem memPowersMod_exists_mul_eq_one (hp : Par N n u) {x : ZMod N} (hx : MemPowersMod N n u x) : ∃ y, MemPowersMod N n u y ∧ x * y = 1 := by
-  obtain ⟨i, hi, rfl⟩ := hx
-  exact ⟨_, memPowersMod_pow₃ hp (n - i), by rw [← pow_add, Nat.add_sub_cancel' hi.le, upow hp]⟩
-
-theorem card_powerSubgroupFinset (hp : Par N n u) : (PowerSubgroupFinset N n u).card = n := by
-  rw [PowerSubgroupFinset, Finset.card_image_of_injOn, Finset.card_range]
-  intro a ha b hb e
-  have := pow_injOn_Iio_orderOf (x := (u : ZMod N))
-  exact this (by simpa [hp.ord] using ha) (by simpa [hp.ord] using hb) e
-
 variable [hN : Fact N.Prime]
-
-theorem ne_zero_of_memPowersMod₄ (hp : Par N n u) {x : ZMod N} (hx : MemPowersMod N n u x) : x ≠ 0 := fun e => by
-  obtain ⟨y, -, h⟩ := memPowersMod_exists_mul_eq_one hp hx
-  rw [e, zero_mul] at h
-  exact zero_ne_one h
-
-theorem val_neg_add {y : ZMod N} (hy : y ≠ 0) : y.val + (-y).val = N := by
-  have : NeZero y := ⟨hy⟩
-  have h := ZMod.val_lt y
-  rw [ZMod.val_neg_of_ne_zero]
-  omega
-
-theorem sum_val (t : ZMod N) (ht : t ≠ 0) : 2 * ∑ y : ZMod N, ((t * y).val : ℤ) = N * (N - 1) := by
-  have e : ∑ y : ZMod N, ((t * y).val : ℤ) = ∑ y : ZMod N, (y.val : ℤ) :=
-    Equiv.sum_comp (Equiv.mulLeft₀ t ht) fun y : ZMod N => (y.val : ℤ)
-  have e' : ∑ y : ZMod N, ((-y).val : ℤ) = ∑ y : ZMod N, (y.val : ℤ) :=
-    Equiv.sum_comp (Equiv.neg (ZMod N)) fun y : ZMod N => (y.val : ℤ)
-  have s : ∑ y : ZMod N, ((y.val : ℤ) + ((-y).val : ℤ)) = ∑ y : ZMod N, (if y = 0 then 0 else (N : ℤ)) :=
-    Finset.sum_congr rfl fun y _ => by
-      split_ifs with h
-      · simp [h]
-      · exact_mod_cast val_neg_add h
-  rw [Finset.sum_add_distrib, e', Finset.sum_ite, Finset.sum_const_zero, zero_add, Finset.sum_const,
-    Finset.filter_not, Finset.filter_eq' Finset.univ (0 : ZMod N), if_pos (Finset.mem_univ _),
-    Finset.card_sdiff_of_subset (by simp), Finset.card_univ, ZMod.card, Finset.card_singleton] at s
-  have : 1 ≤ N := hN.out.pos
-  rw [e, two_mul, s, nsmul_eq_mul, Nat.cast_sub this]
-  push_cast
-  ring
-
-theorem val_add_split (a b : ZMod N) :
-    ((a + b).val : ℤ) = a.val + b.val - N * (if N ≤ a.val + b.val then 1 else 0) := by
-  have ha := ZMod.val_lt a
-  have hb := ZMod.val_lt b
-  rw [ZMod.val_add]
-  split_ifs with h
-  · have : (a.val + b.val) % N = a.val + b.val - N := by
-      rw [Nat.mod_eq_sub_mod h, Nat.mod_eq_of_lt (by omega)]
-    rw [this]; omega
-  · rw [Nat.mod_eq_of_lt (by omega)]; omega
-
-theorem sum_fin (F : ZMod N → ℤ) : ∑ k : Fin N, F (k.val : ZMod N) = ∑ y : ZMod N, F y := by
-  have : NeZero N := ⟨hN.out.ne_zero⟩
-  have bij : Function.Bijective (fun k : Fin N => (k.val : ZMod N)) := by
-    refine (Fintype.bijective_iff_injective_and_card _).2 ⟨fun a b e => ?_, by simp [ZMod.card]⟩
-    have := (ZMod.natCast_eq_natCast_iff' _ _ _).1 e
-    rw [Nat.mod_eq_of_lt a.2, Nat.mod_eq_of_lt b.2] at this
-    exact Fin.ext this
-  exact Function.Bijective.sum_comp bij F
-
-theorem sum_comp_label_add₂ (hp : Par N n u) (F : ZMod N → ℤ) (b : ZMod N) :
-    ∑ y : ZMod N, F (lab N n u y + b) = ∑ y : ZMod N, F (y + b) + (n : ℤ) * F b
-      - ∑ a ∈ PowerSubgroupFinset N n u, F (a + b) := by
-  have z : (0 : ZMod N) ∉ PowerSubgroupFinset N n u := fun h => ne_zero_of_memPowersMod₄ hp (mem_powerSubgroupFinset.1 h) rfl
-  have e : ∑ y : ZMod N, (F (lab N n u y + b) - F (y + b)) =
-      ∑ y ∈ insert 0 (PowerSubgroupFinset N n u), (F (lab N n u y + b) - F (y + b)) := by
-    refine (Finset.sum_subset (Finset.subset_univ _) fun y _ hy => ?_).symm
-    have : lab N n u y = y := if_neg fun c => hy (by
-      rcases c with c | c
-      · simp [c]
-      · exact Finset.mem_insert_of_mem (mem_powerSubgroupFinset.2 c))
-    rw [this, sub_self]
-  rw [Finset.sum_sub_distrib, Finset.sum_insert z] at e
-  have l0 : lab N n u 0 = 0 := if_pos (.inl rfl)
-  have l1 : ∀ a ∈ PowerSubgroupFinset N n u, lab N n u a = 0 := fun a h => if_pos (.inr (mem_powerSubgroupFinset.1 h))
-  have c : ∑ a ∈ PowerSubgroupFinset N n u, F (lab N n u a + b) = n * F b := by
-    rw [Finset.sum_congr rfl (fun a h => by rw [l1 a h, zero_add] : ∀ a ∈ PowerSubgroupFinset N n u, F (lab N n u a + b) = F b),
-      Finset.sum_const, card_powerSubgroupFinset hp, nsmul_eq_mul]
-  rw [Finset.sum_sub_distrib, c, l0] at e
-  simp only [zero_add] at e
-  linarith
-
-theorem modulus_dvd_XX (hp : Par N n u) (t : ZMod N) : (N : ℤ) ∣ XX N n u t := by
-  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-  have s : ∑ a ∈ PowerSubgroupFinset N n u, a = 0 := by
-    have hu : (u : ZMod N) ≠ 1 := fun e => by
-      have := hp.unit 1 one_pos hp.np.one_lt
-      simp [e] at this
-    have g : (1 - (u : ZMod N)) * ∑ a ∈ PowerSubgroupFinset N n u, a = 0 := by
-      rw [PowerSubgroupFinset, Finset.sum_image fun a ha b hb e => pow_injOn_Iio_orderOf (x := (u : ZMod N))
-        (by simpa [hp.ord] using ha) (by simpa [hp.ord] using hb) e, mul_neg_geom_sum, upow hp, sub_self]
-    exact (mul_eq_zero.1 g).resolve_left (sub_ne_zero.2 hu.symm)
-  have : ∀ a : ZMod N, (((t * a).val : ℤ) : ZMod N) = t * a := fun a => by simp
-  simp only [XX, Int.cast_sum, this]
-  rw [← Finset.mul_sum, s, mul_zero]
 
 end DworkFamily.CyclotomicEmbeddingExponent
 end
@@ -348,41 +245,6 @@ variable {N n u : ℕ} [hN : Fact N.Prime]
 def aa (N n u : ℕ) (b : ZMod N) : Fin N → ZMod N := fun k => lab N n u (k.val : ZMod N) + b
 def cc (N n u : ℕ) (t b : ZMod N) : ℕ :=
   ((PowerSubgroupFinset N n u).filter fun a => N ≤ (t * a).val + (t * b).val).card
-
-theorem sum_val_mul_aa (hp : Par N n u) (t b : ZMod N) (ht : t ≠ 0) :
-    ∑ k, ((t * aa N n u b k).val : ℤ) = (N : ℤ) * (((N : ℤ) - 1) / 2 + cc N n u t b) - XX N n u t := by
-  have e1 := sum_fin (N := N) fun y => ((t * (lab N n u y + b)).val : ℤ)
-  have e2 := sum_comp_label_add₂ hp (fun y => ((t * y).val : ℤ)) b
-  have e3 : ∑ y : ZMod N, ((t * (y + b)).val : ℤ) = ∑ y : ZMod N, ((t * y).val : ℤ) :=
-    Equiv.sum_comp (Equiv.addRight b) fun y : ZMod N => ((t * y).val : ℤ)
-  have e4 := sum_val t ht
-  have e5 : ∑ a ∈ PowerSubgroupFinset N n u, ((t * (a + b)).val : ℤ) =
-      XX N n u t + n * ((t * b).val : ℤ) - N * cc N n u t b := by
-    have : ∀ a ∈ PowerSubgroupFinset N n u, ((t * (a + b)).val : ℤ) = ((t * a).val : ℤ) + ((t * b).val : ℤ) -
-        N * (if N ≤ (t * a).val + (t * b).val then 1 else 0) := fun a _ => by
-      rw [mul_add, val_add_split]
-    rw [Finset.sum_congr rfl this, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const,
-      card_powerSubgroupFinset hp, ← Finset.mul_sum, cc, Finset.card_filter]
-    simp [XX]
-  obtain ⟨r, hr⟩ := hp.odd
-  have h2 : ((N : ℤ) - 1) / 2 = r := by rw [hr]; push_cast; omega
-  have h3 : (N : ℤ) - 1 = 2 * r := by rw [hr]; push_cast; ring
-  rw [h3] at e4
-  have e4' : ∑ y : ZMod N, ((t * y).val : ℤ) = N * r := by
-    have := e4
-    linarith
-  simp only [aa]
-  rw [e1, e2, e3, e5, e4', h2]
-  ring
-
-theorem wt_eq (hp : Par N n u) (t b : ZMod N) (ht : t ≠ 0) :
-    Z.wt N N (aa N n u b) t = mm N n u t + cc N n u t b - 1 := by
-  have n0 : (N : ℤ) ≠ 0 := by exact_mod_cast hN.out.ne_zero
-  obtain ⟨q, hq⟩ := modulus_dvd_XX hp t
-  rw [Z.wt, sum_val_mul_aa hp t b ht, mm, hq,
-    show (N : ℤ) * (((N : ℤ) - 1) / 2 + cc N n u t b) - N * q = N * (((N : ℤ) - 1) / 2 + cc N n u t b - q) by ring,
-    Int.mul_ediv_cancel_left _ n0, Int.mul_ediv_cancel_left _ n0]
-  ring
 
 theorem map_card_filter_le_eq_range_succ {α : Type} (g : α → ℕ) (S : Finset α) : Set.InjOn g S →
     S.val.map (fun a => (S.filter fun b => g a ≤ g b).card) = (Multiset.range S.card).map (· + 1) := by

@@ -173,8 +173,6 @@ theorem IsOrthogonalProjectionOnto.uniq {W : Submodule ℂ (L → E)} {P} (h : I
   have : ip (u - P y) (u - P y) = 0 := by
     rw [map_sub (ip (u - P y)), e _ m, h.2 _ m, sub_self]
   exact sub_eq_zero.1 (eq_zero_of_ip_self_eq_zero this)
-theorem IsOrthogonalProjectionOnto.self {W : Submodule ℂ (L → E)} {P} (h : IsOrthogonalProjectionOnto W P) {u} (hu : u ∈ W) : P u = u :=
-  (h.uniq hu fun _ _ => rfl).symm
 theorem IsOrthogonalProjectionOnto.comm {W : Submodule ℂ (L → E)} {W' : Submodule ℂ (L' → E')} {P P'} (h : IsOrthogonalProjectionOnto W P) (h' : IsOrthogonalProjectionOnto W' P')
     (a : (L → E) → (L' → E')) (b : (L' → E') → (L → E)) (ab : ∀ z y, ip z (a y) = ip (b z) y)
     (ha : ∀ y ∈ W, a y ∈ W') (hb : ∀ z ∈ W', b z ∈ W) (y) : a (P y) = P' (a y) :=

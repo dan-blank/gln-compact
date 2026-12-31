@@ -44,9 +44,6 @@ variable {c}
 
 theorem Shows.mono (x : Shows ε n V Z c) (l : ε ≤ δ) : Shows δ n V Z c := (x · · |>.mono l)
 
-theorem Shows.sup (x : Shows ε n V Z c) (y : Shows δ n V' Z' c) (l : Z' ≤ Z) : Shows (ε + δ) n (V ⊔ V') Z c := fun t m => by
-  rw [family_sup, ← sup_eq_left.2 (show Z'.row (many c t) ≤ Z.row (many c t) from l ⟨_, many c t⟩)]; exact (x t m).sup (y t m)
-
 theorem nears_torsion (fit : IsFit L T) (start : IsConvex o.1) {η} (η0 : 0 < η) :
     W.Nears (fun _ => (R _ (many c t)).1.1) (Sites.family T L (t • h) o (torsion J L T).1) ⊥ η := ⟨_, _, .bot, by simp [Prime.Yoneda.Close, xs, η0.le],
     (((tendsto_add_atTop_nat 1).eventually (le_square (fit.null (a := t • h + o) (Divisors.add_mem (many c t) start)).diag (div_pos η0 four_pos))).and (eventually_ge_atTop 1)).mono

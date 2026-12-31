@@ -11,11 +11,6 @@ attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 
 variable {V k : Type} [Field k] [Fintype V] {ι κ μ ν : Type} [Fintype ι] [Fintype κ] [Fintype μ] [Fintype ν] {s s' : Option V → ℕ} {n : ℕ}
   {φ φ' : Matrix κ ι (LL V k)} {θ θ' : Matrix (κ × Box s) (ι × Box s) k} {w w' u u' : ℝ}
-abbrev SeriesVectorSubspace (V k : Type) [Field k] (ι : Type) := Submodule (LevelCoefficients V k) (ι → LL V k)
-def MapsOrderModulo (m n : ℕ) (φ : Matrix κ ι (LL V k)) (W : SeriesVectorSubspace V k κ) : Prop := ∀ x ∈ Lat V k ι m, φ *ᵥ x ∈ Lat V k κ n ⊔ W
-variable (s) in
-def R0 (w u : ℝ) (φ : Matrix κ ι (LL V k)) (θ : Matrix (κ × Box s) (ι × Box s) k) : Prop := ∃ (W : SeriesVectorSubspace V k κ) (U : Submodule k (ι × Box s → k)),
-  IsSmallSubspace w W ∧ cod U ≤ u ∧ MapsOrderModulo (s none) (s none) φ W ∧ ∀ x ∈ U, emb (θ *ᵥ x) - φ *ᵥ emb x ∈ Lat V k κ (s none) ⊔ W
 theorem card_edge {V : Type} [Fintype V] [DecidableEq V] {s : V → ℕ} (v : V) (d : ℕ) :
     card {a : ι × ExponentBox₅ s // s v ≤ a.2 v + d} * s v ≤ d * card (ι × ExponentBox₅ s) := by
   suffices card ({a : ι × ExponentBox₅ s // s v ≤ a.2 v + d} × Fin (s v)) ≤ card (Fin d × ι × ExponentBox₅ s) by rwa [card_prod, card_prod (Fin d), card_fin, card_fin] at this

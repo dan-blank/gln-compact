@@ -111,7 +111,6 @@ theorem act_inf (M N : K.Mod ι) : a.act (M ⊓ N) = a.act M ⊓ a.act N := act_
 theorem act_le_act_iff : a.act M ≤ a.act N ↔ M ≤ N := by rw [act_le_iff, preact_act, a.injective_iff.1 i]; simp
 theorem act_within_act_iff : a.act M ≲ a.act N ↔ M ≲ N := exists_congr fun _ => by rw [← act_twist, act_le_act_iff i]
 theorem len_act (M N : K.Mod ι) (w : M ≲ N := by within) : len (a.act M) (a.act N) = len M N := len_act' (by simp [a.injective_iff.1 i])
-theorem gens_act (M N : K.Mod ι) : gens (a.act M) (a.act N) = gens M N := gens_eq_of_len fun t _ => by rw [← act_twist, ← act_sup, len_act i _ _]
 end
 
 theorem pol_eq_rk_fib (a : K.Map ι κ) : pol red.toSpec a = Nat.card ι - rk (fib (a.submodulePreimage (ball 0))) := by
@@ -137,9 +136,6 @@ theorem fib_act (h : HasValue red.toSpec a a') (l : M ≤ ball 0) : fib (a.act M
 
 theorem act_ball_eq_iff (h : HasValue red.toSpec a a') : a.act (ball 0) = ball 0 ↔ Function.Surjective a' := by
   rw [← (act_le_ball h le_rfl).ge_iff_eq, ← fib_eq_top, fib_act h le_rfl]; simp [a'.surjective_iff]
-
-theorem act_lat (h : HasValue red.toSpec a a') (i : Function.Injective a') (A : K.Sub ι) : a.act (lat A) = lat (a.image A) :=
-  eq_lat_of_rk (le_lat_iff.2 ⟨by simp, act_le_ball h (by simp)⟩) (by simpa [fib_act h, a'.rk_image_eq _ i] using a.rk_image_le A)
 
 theorem act_eq_of_sub_one {a : K.Map ι ι} (h : (a - 1).act M ≤ twist t M) (p : 0 < t) (w : M ≲ ball 0 := by within) : a.act M = M := by
   have x := act_add_le (a - 1) 1 M; have y := act_sub_le a (a - 1) M

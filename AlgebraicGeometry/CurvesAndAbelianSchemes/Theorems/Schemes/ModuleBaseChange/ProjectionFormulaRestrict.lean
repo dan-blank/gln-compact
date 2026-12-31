@@ -77,15 +77,8 @@ def shUnit {Z : Scheme.{u}} (A : Z.PresheafOfModules) (W : Z.Opens) (a : A.obj (
     Γ((Modules.sheafify Z).obj A, W) :=
   ((adj Z).unit.app A).app (op W) a
 
-example : pullback₀ f = PresheafOfModules.pullback f.toRingCatSheafHom.hom := rfl
 open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2.AlgebraicGeometry.Scheme.Modules.PullbackTensorSections (adj₀)
-example : adj₀ f = PresheafOfModules.pullbackPushforwardAdjunction f.toRingCatSheafHom.hom := rfl
 open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2.AlgebraicGeometry.Scheme.Modules.PullbackTensorSections (e)
-example : e f =
-    Localization.Lifting.iso (Modules.sheafify Y)
-      (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj)
-      (pullback₀ f ⋙ Modules.sheafify X) (Modules.pullback f) := rfl
-
 lemma sheafify_map_app_shUnit {Z : Scheme.{u}} {A A' : Z.PresheafOfModules} (g : A ⟶ A') (W : Z.Opens)
     (z : A.obj (op W)) :
     Scheme.Modules.Hom.app ((Modules.sheafify Z).map g) W (shUnit A W z) = shUnit A' W (g.app (op W) z) := by

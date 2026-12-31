@@ -1,5 +1,6 @@
 import GaussianModel.QuaternionForms.Position.Gradient.Cone
-import GaussianModel.QuaternionForms.Threefold.Results
+import GaussianModel.QuaternionForms.Threefold.Algebra.Determinant
+import GaussianModel.QuaternionForms.Threefold.Algebra.Fields
 
 noncomputable section
 namespace QuaternionForms.Position

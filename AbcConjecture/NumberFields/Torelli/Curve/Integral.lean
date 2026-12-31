@@ -1,4 +1,0 @@
-import AbcConjecture.NumberFields.Torelli.Curve.Integral.Measure
-import AbcConjecture.NumberFields.Torelli.Curve.Integral.Parametrization
-import AbcConjecture.NumberFields.Torelli.Curve.Integral.Integrability
-import AbcConjecture.NumberFields.Torelli.Curve.Integral.LocalIntegrability

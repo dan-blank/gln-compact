@@ -1,4 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModPModularForm
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.SupersingularNodePlaces
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.MaximalIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.MemIffNonnegative
 section

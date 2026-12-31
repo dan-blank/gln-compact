@@ -30,9 +30,6 @@ theorem left_zero (m : M) : LeftOps.left (0 : Bop K) m = 0 := h.ext fun f l => b
 
 theorem left_one (m : M) : LeftOps.left (1 : Bop K) m = m := h.ext fun f l => by simp [l]
 
-theorem left_add (o : a.On Sᶜ) (p : b.On Sᶜ) (m : M) : LeftOps.left (a + b) m = LeftOps.left a m + LeftOps.left b m :=
-  h.ext fun f l => by simp [l, o, p, o.add p, add_mul]
-
 theorem left_mul (o : a.On Sᶜ) (p : b.On Sᶜ) (m : M) : LeftOps.left (a * b) m = LeftOps.left a (LeftOps.left b m) :=
   h.ext fun f l => by simp [l, o, p, o.mul p, mul_assoc]
 

@@ -1,6 +1,5 @@
-import ArtinConjecture.SolubleLayers.PadicPeriods.Residues.ResidueTheorem
-import ArtinConjecture.SolubleLayers.PadicPeriods.Residues.ResidueIndependence
-import ArtinConjecture.SolubleLayers.PadicPeriods.Residues.TransformationLaw
+import ArtinConjecture.SolubleLayers.PadicPeriods.Residues.CosetResidue
+import ArtinConjecture.SolubleLayers.PadicPeriods.Residues.Taylor
 import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Lipschitz
 noncomputable section
 open Filter Topology

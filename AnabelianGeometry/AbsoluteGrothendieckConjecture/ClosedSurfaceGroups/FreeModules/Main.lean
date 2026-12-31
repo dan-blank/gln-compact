@@ -1,6 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.GaussFieldTheorems
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.StepTheorems
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.TransportTheorems
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.TwistGroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.AbelRelationTheorems
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up
@@ -14,7 +14,6 @@ theorem up_Iso : L0.KernelClassesInvariant p :=
   W72.kernelClassesInvariant_of_classes p (up_Ex p) (discFunctionProperties_holds₃ p) (functionsDirectSumDecomposition_holds p) (restrictionToSigmaRingHom_holds p) (markedGroups_classesOfPoint p)
 theorem up_Step : L0.StepProperties p := W72.stepProperties_of_eta p (up_Ex p) (discFunctionProperties_holds₃ p) (functionsDirectSumDecomposition_holds p) (restrictionToSigmaRingHom_holds p) (splittingProperty_holds p)
   (eigenbasisBaseChange_holds p) (markedGroups_classesOfPoint p) (etaExistsUnique_holds₂ p) (etaEmbeddingNaturality_holds p) (etaBoundByIndex_holds p)
-theorem transportedAction_holds : TransportRankOne.TransportedAction p := TransportRankOne.transportedAction_holds₂ p
 theorem up_HI : L0.OldEtaComponentsGrowthBound p := PointsSpecialisationsForms.etaComponentsGrowthBound_of_step p (PointsSpecialisationsForms.w75_InC p) (AbsoluteGrothendieck.PointsSpecialisationsForms.gaussFieldCocycleHypotheses_holds p) (up_Step p)
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up

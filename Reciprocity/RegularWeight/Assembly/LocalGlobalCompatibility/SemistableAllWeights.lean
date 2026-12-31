@@ -454,8 +454,6 @@ theorem gExBlk_holds : GExBlk := by
     by_cases hh : Rank.r ≤ i.val ∧ Rank.r ≤ k.val
     · rw [dif_pos hh]; exact BlockDiagonalConjugation.unipotent_lower_block_entry_eq_one_entry hg i k h hh
     · rw [dif_neg hh]
-namespace BlockDiagonalConjugation
-end BlockDiagonalConjugation
 end WeightedShifting
 end
 end
@@ -509,12 +507,6 @@ theorem gExTorSplit_holds : GExTorSplit := by
       intro e; subst e; omega
 end WeightedShifting
 end
-end
-section
-example : WeightedShifting.GExRad := WeightedShifting.gExRad_holds
-example : WeightedShifting.GExPar := WeightedShifting.gExPar_holds
-example : WeightedShifting.GExBlk := WeightedShifting.gExBlk_holds
-example : WeightedShifting.GExTorSplit := WeightedShifting.gExTorSplit_holds
 end
 section
 

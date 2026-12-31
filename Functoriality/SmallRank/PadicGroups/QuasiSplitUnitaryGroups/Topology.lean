@@ -168,14 +168,4 @@ theorem isCompact_semilocal_matrix_closedBall {κ μ : Type} (r : ℝ) : IsCompa
       (Set.univ.pi fun _ : κ => Set.univ.pi fun _ : μ => {x : SemilocalCompletion v | ‖x‖ ≤ r}) :=
     Set.ext fun g => ⟨fun h i _ j _ => h i j, fun h i j => h i trivial j trivial⟩
   rw [e]; exact this
-example : LocallyCompactSpace (LocalOddUnitary n v) := inferInstance
-example : SecondCountableTopology (LocalOddUnitary n v) := inferInstance
-example : T2Space (LocalOddUnitary n v) := inferInstance
-example : IsTopologicalGroup (LocalOddUnitary n v) := inferInstance
-example : BorelSpace (LocalOddUnitary n v) := inferInstance
-example : BorelSpace (OddUnitaryBorelRadical n (SemilocalCompletion v)) := inferInstance
-example : LocallyCompactSpace (OddUnitaryBorelRadical n (SemilocalCompletion v)) := inferInstance
-example : LocallyCompactSpace (LocalSiegelLevi n v) := inferInstance
-example : BorelSpace (Fin n → SemilocalCompletion v) := inferInstance
-example : IsTopologicalAddGroup (Skew n (SemilocalCompletion v)) := inferInstance
 end UnitaryLift

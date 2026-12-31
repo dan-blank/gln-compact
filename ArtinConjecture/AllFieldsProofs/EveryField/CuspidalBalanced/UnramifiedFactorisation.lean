@@ -16,7 +16,4 @@ theorem isPrimeSet_pPlaces (K : ArtinSoluble.LimitField p) : ArtinSoluble.IsPrim
     exact hw
   finite := (Set.finite_singleton (Filter.Germ.const p)).subset fun _ ⟨w, hw, e⟩ => e ▸ hw
 
-def congr (r : ArtinSoluble.MatRep F.G (Fin n) O) (m : ℕ) : Subgroup F.G :=
-  MonoidHom.ker (((Ideal.Quotient.mk (maximalIdeal O ^ m)).mapMatrix : Matrix (Fin n) (Fin n) O →+* _).toMonoidHom.comp r)
-
 end ArtinAllFieldsProofs.UnramifiedFrobeniusCharpoly.B

@@ -1,7 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Basic
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.TransfersStatement
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CyclicBaseChange.Main
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Main
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
 open NumberField Filter RamanujanSelberg

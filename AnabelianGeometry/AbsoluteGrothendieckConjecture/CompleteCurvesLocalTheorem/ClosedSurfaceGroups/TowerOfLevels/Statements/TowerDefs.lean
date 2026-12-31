@@ -39,11 +39,6 @@ abbrev k (l : ℕ) : ℕ := (S.s l).k
 def ι0 : ∀ l, S.J 0 → S.J l
   | 0 => id
   | l + 1 => fun j => (S.s l).ι (ι0 l j)
-def φ0 : ∀ l, S.C 0 →+* S.C l
-  | 0 => RingHom.id _
-  | l + 1 => (S.s l).φ.comp (φ0 l)
-def nv (l : ℕ) (e : ArithSemidirectProduct A) (y : S.J l → S.C 0) : S.J l → S.C 0 := ((S.N l e).map (S.z 0).G.io) *ᵥ y
-abbrev nF (l : ℕ) (v : X.F) (y : S.J l → S.C 0) : S.J l → S.C 0 := S.nv l (SemidirectProduct.inl v) y
 def Big (κ : (M0 : Mod X) → Pt M0 → Mod X → ℕ) : Prop := ∀ l, κ (S.M 0) (S.z 0) (S.M l) ≤ S.k l
 end Sc
 
@@ -84,75 +79,12 @@ structure Fam {X : Ctx p} (A : Arith X.toBase) extends Ap A where
 namespace Fam
 variable {X : Ctx p} {A : Arith X.toBase} (Φ : Fam A)
 abbrev I (l : ℕ) : Type := Fin (Φ.n l)
-def x0 (x : Φ.I 0) : Φ.C 0 := Φ.rep 0 x 0
-def ancestorZero : ∀ l, Φ.I l → Φ.I 0
-  | 0 => id
-  | l + 1 => fun x => ancestorZero l (Φ.par l x)
-inductive IsAncestor₃ {m : ℕ} (x : Φ.I m) : ∀ l, Φ.I l → Prop
-  | refl : IsAncestor₃ x m x
-  | step (l : ℕ) (x' : Φ.I (l + 1)) : IsAncestor₃ x (l + 1) x' → IsAncestor₃ x l (Φ.par l x')
 def et (l : ℕ) (x : Φ.I l) (t : ℕ) (i : Fin (Φ.M l).h) (b : Φ.J 0) : Φ.C l :=
   (Φ.zt t l).eta (Φ.rep l x t) i (Φ.ι0 l b)
 def Y (l : ℕ) (x : Φ.I l) (t : ℕ) (j : Φ.J l) (b : Φ.J 0) : Φ.C l :=
   (Φ.z l).G.frm ((Φ.z l).c j) fun i => Φ.et l x t i b
-def LevelZeroEtaCoordinate (x : Φ.I 0) (a b : Φ.J 0) : Φ.C 0 := (Φ.z 0).E (Φ.x0 x) a b
-def PointTendsTo₃ (l : ℕ) (x : Φ.I l) (y : Φ.J l → Φ.C 0) : Prop :=
-  ∀ b j j', Tendsto (fun t => Φ.Y l x t j b * Φ.φ0 l (y j') - Φ.Y l x t j' b * Φ.φ0 l (y j)) NonprincipalUltrafilter (𝓝 0)
-def IsEventuallyVisible₂ (l : ℕ) (x : Φ.I l) (a : Φ.J 0) : Prop :=
-  ∀ᶠ t in NonprincipalUltrafilter, (Φ.zt t l).IsVisiblePoint₂ fun j => (Φ.zt t l).E (Φ.rep l x t) j (Φ.ι0 l a)
-def VisiblePointLimits (a : Φ.J 0) (l : ℕ) : Set (Φ.J l → Φ.C 0) := {y | y (Φ.ι0 l a) = 1 ∧ ∃ x, Φ.IsEventuallyVisible₂ l x a ∧ Φ.PointTendsTo₃ l x y}
-def Chain (a : Φ.J 0) (y : ∀ l, Φ.J l → Φ.C 0) : Prop :=
-  ∀ l, y l ∈ Φ.VisiblePointLimits a l ∧ ∀ j, y (l + 1) ((Φ.s l).ι j) = y l j
-def IsEmbeddingOverPadicAlgClosure₂ {K : Type} [Field K] [Algebra (Qb p) K] (τ : K →+* Φ.C 0) : Prop :=
-  ∀ s : Qb p, τ (algebraMap (Qb p) K s) = (Φ.z 0).G.io (algebraMap (Qb p) ℂ_[p] s)
-def IsClosedTowerGeneratedByMatrixFamily (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) : Prop :=
-  IntermediateField.adjoin (Qb p) {u : T.KK | ∃ l j, u = f l j} = ⊤ ∧ T.E ≤ Φ.E0 ∧
-  (∀ l j, f (l + 1) ((Φ.s l).ι j) = f l j) ∧ (∃ j, T.x = f 0 j) ∧
-  (∀ τ : T.KK →+* Φ.C 0, Φ.IsEmbeddingOverPadicAlgClosure₂ τ → ∀ (e : T.E) (l : ℕ),
-    Φ.nv l e (fun j => τ (T.act e (f l j))) = fun j => τ (f l j)) ∧
-  ∀ v ∈ Φ.V 0, ∀ τ τ' : T.KK →+* Φ.C 0, Φ.IsEmbeddingOverPadicAlgClosure₂ τ → Φ.IsEmbeddingOverPadicAlgClosure₂ τ' →
-    (∀ l, Φ.nF l v (fun j => τ' (f l j)) = fun j => τ (f l j)) → v ∈ T.D ∧ ∀ u, τ' u = τ (T.a v u)
-def MapsGeneratorsToChain₃ (a : Φ.J 0) (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0) : Prop :=
-  Φ.IsEmbeddingOverPadicAlgClosure₂ τ ∧ τ T.x ∉ (Φ.z 0).G.C' ∧ Φ.Chain a fun l j => τ (f l j)
-def Cov (T : Pre0 A) (τ : T.KK →+* Φ.C 0) (σ : (Φ.z 0).G.De) (d : X.F) : Prop :=
-  d ∈ T.D ∧ ∀ u, σ.1 (τ u) = τ (T.a d u)
-def IsDecompositionLift₂ (T : Pre0 A) (τ : T.KK →+* Φ.C 0) (q : (Φ.z 0).G.De → X.F) : Prop :=
-  ∀ σ, (∃ d, Φ.Cov T τ σ d) → Φ.Cov T τ σ (q σ)
 end Fam
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower
-end
-
-section
-
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerAuxiliary
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints Filter Topology
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-section
-variable {X : Ctx p} {A : Arith X.toBase}
-
-abbrev gl (e : ArithSemidirectProduct A) : padicAbsGaloisGroup p := ((e.right : A.G1) : padicAbsGaloisGroup p)
-def Trn (f : ArithSemidirectProduct A) (V V' : Subgroup X.F) (w w' : X.F → ℂ_[p]) : Prop :=
-  ∀ v v', SemidirectProduct.inl v' = f * SemidirectProduct.inl v * f⁻¹ →
-    (v' ∈ V' ↔ v ∈ V) ∧ w' v' = chi p (gl f) * gl f • w v
-def Good (T : Pre0 A) (f : ArithSemidirectProduct A) (ψ : T.KK →+* T.KK) : Prop :=
-  (∀ s : Qb p, ψ (algebraMap (Qb p) T.KK s) = algebraMap (Qb p) T.KK (gl f s)) ∧
-  ∀ (V V' : Subgroup X.F) (w1 w2 w1' w2' : X.F → ℂ_[p]) (g1 g2 g1' g2' : T.KK), IsOpen (V : Set X.F) →
-    w1 ∈ SurfaceWeightOneHoms A V → w2 ∈ SurfaceWeightOneHoms A V → Trn f V V' w1 w1' → Trn f V V' w2 w2' → T.IsDifferentialFormOf V w1 g1 → T.IsDifferentialFormOf V w2 g2 →
-    T.IsDifferentialFormOf V' w1' g1' → T.IsDifferentialFormOf V' w2' g2' → ψ (g1 / g2) = g1' / g2'
-def Mx (T : Pre0 A) (V : Subgroup X.F) : Prop :=
-  ∀ s ∈ V, ∀ ψ : T.KK →+* T.KK, Good T (SemidirectProduct.inl s) ψ → s ∈ T.D
-end
-variable (p)
-
-def VisibleClassFromTower : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), NoStableNoncuspidalClass p X.ρ X.x →
-    ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ ∀ (M : Mod X) (z : Pt M), M.V ≤ N → M.IsFull → z.Level → z.Alg A →
-      ∀ y, z.IsVisiblePoint₂ y → ∃ x, z.Cl x ∧ z.BlockHasPointAt x y ∧ ∃ T : Pre A, T.Tower ∧ Mx T.toPre0 M.V ∧
-        ∃ (io : T.KK →+* z.G.CC) (q : z.G.De → X.F), IsPt T.toPre0 M.V z.G io q ∧
-          z.eta x = - z.G.hy fun δ => M.ab (q δ)
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerAuxiliary
 end

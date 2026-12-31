@@ -62,19 +62,4 @@ structure Standard (o : ℕ → Ops Ω h l J) (X : ℕ → Pieces Ω J) (μ : �
   leaf {a} (k : Fin J → ℕ) (c) : a ≤ h → Almost μ fun n =>
     Exact (fun d => (o n).leaf c (k c + d)) (fun d => (X n).top (a, k + Pi.single c d)) fun d => (X n).bot (a, k + Pi.single c d)
 
-structure Follows (o : ℕ → Ops Ω h l J) (X : ℕ → ℕ → Pieces Ω J) (μ : ℕ → ℕ → ℝ) (W : ℕ → Pieces Ω J) (ν : ℕ → ℝ) : Prop where
-  pos : ∀ᶠ n in hyperfilter ℕ, 0 < ν n
-  acts : ∀ᶠ n in hyperfilter ℕ, (o n).Acts (W n) 1
-  kills {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {c} {e : ι → Deg J} {e₁ : κ → Deg J} {e₀ : α → Deg J}
-    {g : ℕ → κ → ι → Ω.Map Unit Unit} {p : ℕ → ι → α → Ω.Map Unit Unit} (j) :
-    (∀ i, (e i).IsNarrowCorner h c) → (∀ k, (e₁ k).IsNarrowCorner h c) → (∀ a, (e₀ a).IsNarrowCorner h c) →
-    (∀ n k i, (o n).Word c (e i) (e₁ k) (g n k i)) → (∀ n i a, (o n).Word c (e₀ a) (e i) (p n i a)) →
-    (∀ m, Almost (μ m) fun n ε => kernelImageRank (g n) (p n) 1 ((X m n).top ∘ e) ((X m n).bot ∘ e₁) ((X m n).top ∘ e₀) ((X m n).bot ∘ e) ≤ ε) →
-      Almost ν fun n ε => kernelImageRank (g n) (p n) ((o n).leaf c 0 j) ((W n).top ∘ e) ((W n).bot ∘ e₁)
-        ((W n).top ∘ Deg.up c ∘ e₀) ((W n).bot ∘ Deg.up c ∘ e) ≤ ε
-  generate {α : Type} [Fintype α] {c} {e : Deg J} {e₀ : α → Deg J} {p : ℕ → α → Ω.Map Unit Unit} :
-    e.IsNarrowCorner h c → (∀ a, (e₀ a).IsNarrowCorner h c) → (∀ n a, (o n).Word c (e₀ a) e (p n a)) →
-    (∀ m, Almost (μ m) fun n ε => exc ((X m n).top e) ((univ.sup fun a => (p n a).image ((X m n).top (e₀ a))) ⊔ (X m n).bot e) ≤ ε) →
-      Almost ν fun n ε => exc ((W n).top (e.up c)) ((univ.sup fun a => (p n a).image ((W n).top ((e₀ a).up c))) ⊔ (W n).bot (e.up c)) ≤ ε
-
 end SteinbergRankThree.Picard.Modules.Flat

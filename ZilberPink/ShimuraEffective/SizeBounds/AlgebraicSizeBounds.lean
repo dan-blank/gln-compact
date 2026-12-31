@@ -6,12 +6,9 @@ noncomputable section
 namespace ShimuraEffective.SizeClosure
 open MvPolynomial
 
-theorem iterate_pw_le_A_one {k R : ℕ} (h : 4 * k ≤ R) : pw^[k] R ≤ A 1 R := (iterate_pw_le_ack_four h).trans (ack_le_ack (by omega) le_rfl)
-theorem big_A {k R : ℕ} (b : Big R) (h : k ≤ 16384 := by omega) : pw^[k] R ≤ A 1 R := iterate_pw_le_A_one (by unfold Big at b; omega)
 section
 variable {K σ τ α : Type} [CommRing K] {R R' : ℕ} {x y : K} {P Q : MvPolynomial σ K} {s : Finset α}
 theorem algebraicSize_mono (h : IsSmallAlgebraicNumber R x) (l : R ≤ R') : IsSmallAlgebraicNumber R' x := SmallElementCondition.mono h l
-theorem algebraicSize_intCast {c : ℤ} (h : |c| ≤ R) (p : 1 ≤ R) : IsSmallAlgebraicNumber R (c : K) := smallAlgebraic_intCast h p
 theorem algebraicSize_zero (p : 1 ≤ R) : IsSmallAlgebraicNumber R (0 : K) := smallAlgebraic_zero p
 theorem algebraicSize_add (h : IsSmallAlgebraicNumber R x) (h' : IsSmallAlgebraicNumber R y) (l : 2 ≤ R) : IsSmallAlgebraicNumber (pw^[4] R) (x + y) := SmallElementCondition.add h h' l
 theorem algebraicSize_mul (h : IsSmallAlgebraicNumber R x) (h' : IsSmallAlgebraicNumber R y) (l : 2 ≤ R) : IsSmallAlgebraicNumber (pw^[4] R) (x * y) := SmallElementCondition.mul h h' l
@@ -25,5 +22,4 @@ theorem ps_prod {f : α → MvPolynomial σ K} (c : s.card ≤ R) (h : ∀ a ∈
 theorem ps_mul (h : IsSmallPolynomial R P) (h' : IsSmallPolynomial R Q) (l : 2 ≤ R) : IsSmallPolynomial (pw^[8] R) (P * Q) := SmallMvPolynomialCondition.mul n h h' l
 end
 variable {K : Type} [Field K] {R : ℕ} {z : K}
-theorem algebraicSize_inv (h : IsSmallAlgebraicNumber R z) : IsSmallAlgebraicNumber R z⁻¹ := SmallElementCondition.inv h
 end ShimuraEffective.SizeClosure

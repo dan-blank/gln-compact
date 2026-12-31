@@ -13,8 +13,6 @@ variable {P : Type} [Divisors P] {d : ℕ} (X : Model P d)
 
 local notation "𝔽" => X.self.Fn
 
-def tight : Set 𝔽 := {s | ∀ ε > 0, ∃ D, IsConvex D ∧ ∃ τ ∈ secs X D, ∃ b ∈ secs X D, IsUnit τ ∧ ‖s * τ - b‖ ≤ ε}
-
 variable {X} in
 structure Letter (F₀ : Set 𝔽) where
   {k : ℕ}

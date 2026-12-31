@@ -109,14 +109,9 @@ theorem reduceFil_smul (ξ : ℝ≥0) (y : A.M.F) : A.reduceFiltration P (ξ •
 theorem reduceFil_addConst (y : A.M.F) (c : ℝ) : A.reduceFiltration P (y.addConst c) = (A.reduceFiltration P y).addConst c := rfl
 theorem reduceFil_clip (y : A.M.F) (a : ℝ≥0) : A.reduceFiltration P (y.clip a) = (A.reduceFiltration P y).clip a :=
   Fil.mapVal_clip_comm _ _ _ a y
-theorem reduceFil_round (y : A.M.F) {δ : ℝ} (θ : ℝ) (hδ : 0 < δ) :
-    A.reduceFiltration P (y.round δ θ hδ) = (A.reduceFiltration P y).round δ θ hδ := rfl
 theorem reduceFil_move (g : GG Name) (y : A.M.F) : A.reduceFiltration P (A.toLeveledPartitionPartyModel.mv g y) = (A.res P).mv g (A.reduceFiltration P y) :=
   Fil.ext (funext fun a => A.red_act P g Unit (y.step a))
-theorem redF_F_eq_res_F {x : LeveledPartitionParty Name} (h : x.Plus) : A.reduceFiltration P (A.F x) = (A.res P).F x :=
-  Fil.ext (funext fun a => A.red_F P x a h)
 theorem reduceFil_ind (S : A.M.Sub Unit) : A.reduceFiltration P (Fil.ind S) = Fil.ind (A.red P S) := Fil.mapVal_ind _ _ _ S
-theorem reduceFil_law (y : A.M.F) : (A.reduceFiltration P y).law = y.law := Fil.law_mapVal _ _ _ y
 theorem reduceFil_mean (y : A.M.F) : (A.reduceFiltration P y).mean = y.mean := Fil.mean_mapVal _ _ _ y
 theorem norm_reduceFil (y : A.M.F) : nrm (A.reduceFiltration P y) = nrm y := (Fil.inner_le_mapVal _ _ _ y y).2
 theorem lipschitz_reduceFil : LipschitzWith 1 (A.reduceFiltration P) := Fil.mapVal_lip _ (A.reduction_length P) (A.red_top_unit P)

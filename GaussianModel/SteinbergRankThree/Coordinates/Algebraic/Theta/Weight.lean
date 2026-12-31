@@ -38,8 +38,6 @@ instance : IsFoliation AffineLeaf Aff AffineTransversal where
 
 theorem hasBoundedDistortion_height (z : Hs) : HasBoundedDistortion z.vec (height z) := fun x => ⟨z.form_le_height x, z.le_height_mul_form x⟩
 
-theorem growth_nonneg (y) : 0 ≤ growth y := Finset.sum_nonneg fun _ _ => potential_nonneg ..
-
 @[simp] theorem growth_slide (a y) : growth (slide a y) = growth y := by
   refine Finset.sum_congr rfl fun j _ => congrArg _ ?_
   rw [← Metric.infDist_image (isometry_add_left (y.1.form (a j))) (x := y.2 j), ← Set.range_comp]
@@ -56,47 +54,10 @@ theorem growth_nonneg (y) : 0 ≤ growth y := Finset.sum_nonneg fun _ _ => poten
   simp only [growth, e, r, Pi.smul_apply, infDist_smul₀ n, potential_smul _ n, mul_div_cancel_left₀ _ (norm_ne_zero_iff.2 n)]
   simp [(hasBoundedDistortion_height y.1).potential_site]
 
-theorem growth_le (y : AffineLeaf) : growth y ≤ 3 * (height y.1 * ‖y.2‖) ^ 3 := by
-  have (j : Fin 3) : Metric.infDist (y.2 j) (Set.range y.1.form) ≤ ‖y.2‖ :=
-    (Metric.infDist_le_dist_of_mem (Set.mem_range_self 0)).trans (by simpa using norm_le_pi_norm y.2 j)
-  have d := hasBoundedDistortion_height y.1
-  exact (Finset.sum_le_sum fun j _ => (d.potential_mono (this j)).trans (d.potential_le (norm_nonneg _))).trans (by simp)
-
-theorem growth_le_of_mem {R y} (h : y ∈ region AffineLeaf R) : growth y ≤ 3 * (ℓ : ℝ) ^ (6 * R) := by
-  have ⟨a, (b : ‖y.2‖ ≤ ℓ ^ R)⟩ := mem_region_aff.1 h
-  have a : (height y.1 : ℝ) ≤ ℓ ^ R := mem_region_iff_height.1 a
-  grw [growth_le, a, b]; exact le_of_eq (by ring)
-
 @[simp] theorem weight_slide (i : σ) (x a y) : weight w₀ w i x (slide a y) = weight w₀ w i x y := by simp [weight]
-
-theorem weight_eq (i : σ) (x y) : weight w₀ w i x y = canon y.1 ^ expo w₀ i * Lam.size (w * growth y / Real.log ℓ) i := by
-  have := (Real.log_pos RowVol.one_lt).ne'
-  rw [weight]; congr 1; ext; rw [size_eq_exp, Real.coe_toNNReal _ (Real.exp_nonneg _)]; congr 1; field_simp
-
-theorem weight_mono (h : w ≤ w') : weight (σ := σ) w₀ w ≤ weight w₀ w' := fun i x y => by
-  have := growth_nonneg y
-  unfold weight; gcongr
-
-theorem isMetric_weight (w₀ w) : IsMetric (weight (σ := σ) w₀ w) := by
-  have k (R) : ∃ t, ∀ y ∈ region AffineLeaf R, |w * growth y / Real.log ℓ| ≤ t :=
-    ⟨|w| * (3 * ℓ ^ (6 * R)) / |Real.log ℓ|, fun y m => by grw [abs_div, abs_mul, abs_of_nonneg (growth_nonneg y), growth_le_of_mem m]⟩
-  rw [funext₃ weight_eq]
-  exact ((isMetric_metric w₀).comp continuous_fst measurable_fst (isFn_fst (𝕜 := ⊥))).mul
-    ⟨⟨fun _ => .const _, fun R _ => (k R).imp fun t h => .of_forall fun i y m => Lam.size_mono (abs_le.1 (h y m)).2⟩,
-      fun R _ => (k R).elim fun t h => ⟨-t, .of_forall fun i y m => Lam.size_mono (abs_le.1 (h y m)).1⟩⟩
 
 @[simp] theorem bundle_ofShift (a : D) (i : σ) (y) : bundle w₀ (.ofShift a) i y = 1 := (canonical w₀).one i _
 
-theorem keeps_weight (w₀ w) : (bundle (σ := σ) w₀).Keeps (weight w₀ w) := fun a => (keeps_metric w₀ a.lin).mono fun i h x y => by
-  rw [weight, growth_smul, ← mul_assoc]; exact congrArg (· * _) (h x.1 y.1)
-
 variable {L : Lam.Label K AffineLeaf Aff AffineTransversal} {s : L.Fun}
-
-theorem mem_thetas : s ∈ thetas L w₀ w ↔ s ∈ L.sections (bundle w₀) ∧ ∃ t, L.Le s fun i x y => Lam.size t i * weight w₀ w i x y :=
-  Lam.Label.mem_T (isMetric_weight ..).1
-
-theorem thetas_le : thetas L w₀ w ≤ L.sections (bundle w₀) := inf_le_left
-
-theorem thetas_mono (h : w ≤ w') : thetas L w₀ w ≤ thetas L w₀ w' := inf_le_inf_left _ (Submodule.span_mono fun _ b => Cuts.Le.trans b (weight_mono h))
 
 end SteinbergRankThree.Coordinates.Theta

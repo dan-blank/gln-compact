@@ -19,13 +19,4 @@ class Scales : Prop where
   out {τ : Scale} {F : Type} [Field F] [NumberField F] {L : Lin} [World L] (𝓦 : Wide τ F L) (X : Marked F L) {s : ℝ} (D) :
     0 < s → count 𝓦.toMatrices X s (s * D) = s * count 𝓦.toMatrices X 1 D
 
-structure Flows {L : Lin} [World L] {Θ : Integers.Theta L} {Z : Flow} {ι : Type} (N : Cover Θ Z) (Z₁ : Subgroup Z) (V : ι → ℝ → L.Sub Unit) : Prop where
-  mem (i) : ∀ s > 0, N.field (V i s)
-  act : ∀ z ∈ Z₁, ∀ i, ∀ s > 0, N.act z (V i s) = V i (Z.exp z * s)
-
-class HasFlows : Prop where
-  out {τ : Scale} {F : Type} [Field F] [NumberField F] {L : Lin} [World L] [Sheaves L] [Places L] [Integers.Large L] (Θ : Integers.Theta L)
-    (𝓦 : Wide τ F L) (u : Dial L) {ι : Type} (X : ι → Marked F L) : (Set.range X).Countable → (∀ i, X i 0 = ⊤ ∧ ∀ a, On u.sitesᶜ (X i a)) →
-      ∀ᶠ N in covers Θ, ∀ A : Artin N.1 F, (A.IsTrue N.2 fun 𝔭 => 𝓦.div (some 𝔭)) → Flows N.2 A.group fun i s => value 𝓦.toMatrices u (X i) s 0
-
 end SteinbergRankThree.Line

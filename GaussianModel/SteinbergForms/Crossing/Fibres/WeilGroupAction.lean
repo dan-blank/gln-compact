@@ -8,50 +8,6 @@ open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers
 open GaussianFoundations.Ideles (Idele pnorm primeClass primeIdele realIdele ev)
 variable [Datum] {O : SteinbergRankThree.Origin} [Sheaves O.L] [Places O.L] {C : TrueCover O} [C.Large] {K : Type} [Field K] [NumberField K] {f : K →+* F} {ε : ℝ}
 
-theorem irreducible_param : Irreducible (X ^ n - Polynomial.C (algebraMap F M (Cyclic.param D))) := by
-  have ne := X_pow_sub_C_ne_zero (NeZero.pos n) (algebraMap F M (Cyclic.param D))
-  obtain ⟨g, irr, dvd⟩ := WfDvdMonoid.exists_irreducible_factor (not_isUnit_of_natDegree_pos _ (by rw [natDegree_X_pow_sub_C]; exact NeZero.pos n)) ne
-  have := Fact.mk irr
-  refine (associated_of_dvd_of_natDegree_le dvd ne ?_).irreducible irr
-  have e := congr(Algebra.norm M $(sub_eq_zero.1 ((map_sub ..).symm.trans (AdjoinRoot.mk_eq_zero.2 dvd))))
-  rw [_root_.map_pow, _root_.map_pow, AdjoinRoot.mk_C, ← AdjoinRoot.algebraMap_eq, Algebra.norm_algebraMap, (AdjoinRoot.powerBasis irr.ne_zero).finrank,
-    AdjoinRoot.powerBasis_dim] at e
-  generalize Algebra.norm M (AdjoinRoot.mk g X) = y at e
-  have a : ‖algebraMap F ((lam 0).adicCompletion F) (Cyclic.param D)‖ = ℓ := (norm_embL ..).symm.trans norm_param_zero
-  obtain ⟨k, h⟩ := Ramified.exists_zpow (B := D) (v := lam 0) (.of (.inl a)) (c := y) (by rintro rfl; simpa [Cyclic.param_ne_zero] using e.symm)
-  replace e := congr(absReducedNorm (lam 0) (ofM $e : D))
-  simp only [_root_.map_pow, h, AlgHom.commutes, absReducedNorm_algebraMap, Inert.abv_apply, a] at e
-  rw [pow_right_comm _ n, pow_left_inj₀ (by positivity) (by positivity) (NeZero.ne n), ← zpow_natCast, zpow_right_inj₀ (one_pos.trans SteinbergRankThree.Bop.one_lt) SteinbergRankThree.Bop.one_lt.ne'] at e
-  rw [natDegree_X_pow_sub_C]
-  exact Nat.le_of_dvd irr.natDegree_pos (Int.natCast_dvd_natCast.1 (e ▸ dvd_mul_left ..))
-
-omit [C.Large] in
-theorem exists_factors {γ} (h : γ ∈ (C.W.artin baseFieldEmbedding₂).group) :
-    ∃ (x : CM.Special) (u : _), C.Z.pos u = 0 ∧ u ∈ (C.W.artin Special.std.emb).group ∧ u⁻¹ * γ ∈ (C.W.artin x.emb).group := by
-  let := (Abelian.embeddingQbar place).toAlgebra
-  have : Algebra.IsAlgebraic M Qbar := .tower_top (K := ℚ) M
-  have : IsAlgClosure M Qbar := ⟨inferInstance, inferInstance⟩
-  obtain ⟨α, root⟩ := IsAlgClosed.exists_pow_nat_eq (baseFieldEmbedding₂ (Cyclic.param D)) (NeZero.pos n)
-  rw [C.W.mem_group] at h
-  have min {α : Qbar} (e : α ^ n = baseFieldEmbedding₂ (Cyclic.param D)) := minpoly.eq_of_irreducible_of_monic (x := α) irreducible_param (by simp [e, sub_eq_zero]; rfl)
-    (monic_X_pow_sub_C _ (NeZero.ne n))
-  obtain ⟨σ, e⟩ := (Normal.minpoly_eq_iff_mem_orbit Qbar).1 ((min (α := C.W.gal γ α) (by rw [← _root_.map_pow, root, h])).symm.trans (min root))
-  obtain ⟨u, eq⟩ := C.W.surjective (σ.restrictScalars ℚ)
-  have : Fact (Irreducible (X ^ n - Polynomial.C (Cyclic.param D))) :=
-    ⟨(monic_X_pow_sub_C _ (NeZero.ne n)).irreducible_of_irreducible_map (algebraMap F M) _ (by simpa using irreducible_param)⟩
-  let b := AdjoinRoot.powerBasis this.out.ne_zero
-  have := b.finite
-  have := NumberField.of_module_finite F (AdjoinRoot (X ^ n - Polynomial.C (Cyclic.param D)))
-  have dim := b.finrank.trans natDegree_X_pow_sub_C
-  let i : AdjoinRoot (X ^ n - Polynomial.C (Cyclic.param D)) →ₐ[F] D := Ideal.Quotient.liftₐ _ (aeval (Cyclic.gen : D)) fun _ m => by
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton.1 m; simp [Cyclic.gen_pow]
-  let j := AdjoinRoot.lift (f := X ^ n - Polynomial.C (Cyclic.param D)) baseFieldEmbedding₂ α (by simp [root, eval₂_pow])
-  obtain ⟨B, k⟩ := Special.exists_frame dim i (i := j) (AdjoinRoot.lift_comp_of _)
-  refine ⟨⟨_, dim, i, j, B, (k · |>.1), (k · |>.2)⟩, C.Z.phase u, by simp, C.W.mem_group.2 fun a => by simp [C.Z.phase_apply, eq]; exact σ.commutes a, C.W.mem_group.2 fun a => ?_⟩
-  have : (C.W.gal γ : Qbar →+* Qbar).comp j = (σ : Qbar →+* Qbar).comp j :=
-    AdjoinRoot.ringHom_ext (RingHom.ext fun a => by simp [j, h]; exact (σ.commutes (algebraMap F M a)).symm) (by simpa [j] using e.symm)
-  simpa [C.Z.phase_apply, eq, AlgEquiv.symm_apply_eq] using congr($this a)
-
 omit [C.Large] in
 theorem fixes_base {x : CM.Special} {γ} (h : γ ∈ (C.W.artin x.emb).group) (a) : C.W.gal γ (baseFieldEmbedding₂ a) = baseFieldEmbedding₂ a := by
   rw [← Heights.emb_algebraMap x]; exact C.W.mem_group.1 h _
@@ -163,23 +119,3 @@ theorem exists_units {I : Type} [Finite I] [Nonempty I] (w : I → Ideles.Place 
   exact ⟨v * Ideles.diag (Units.mk0 _ z)⁻¹, QuotientGroup.mk_mul_of_mem _ ⟨_, rfl⟩, fun i => by simp [-map_inv, -norm_eq_zero, Ideles.diag, h, ne]⟩
 
 end SteinbergForms.Legs.Central
-
-namespace SteinbergForms.Scope
-open GaussianFoundations Maass CM SteinbergForms.Legs.Central
-variable [Datum] {O : SteinbergRankThree.Origin} [Sheaves O.L] [Places O.L] {C : TrueCover O} [C.Large] {E : Lin} [Tensor E] [Complete E] (𝔰 : Scope C E)
-
-theorem exists_diagonal_mem {γ} (h : γ ∈ (C.W.artin baseFieldEmbedding₂).group) (zero : C.Z.pos γ = 0) : ∃ z, ((γ, γ), central z) ∈ 𝔰.Sym := by
-  have key (x : CM.Special) {γ} (mem : γ ∈ (C.W.artin x.emb).group) (zero : C.Z.pos γ = 0) : ∃ z, ((γ, γ), central z) ∈ 𝔰.Sym := by
-    obtain ⟨K, _, _, f, q⟩ : ∃ (K : Type) (_ : Field K) (_ : NumberField K) (f : K →+* F), IsQuad f := ⟨_, _, inferInstance, _, isQuad⟩
-    obtain ⟨c, rel⟩ := (SteinbergRankThree.Artin.mem_group (C.W.artin (baseFieldEmbedding₂.comp f))).1 (C.W.mem_group.2 fun _ => fixes_base mem _)
-    obtain ⟨v, rfl, one⟩ := exists_units (fun w : Option primesOverEll => Maass.Legs.ReciprocityClassField.ClassField.below f (w.elim (lam 0) (·.1))) c
-    suffices ((γ, γ), cent f v) ∈ 𝔰.Sym from ⟨_, subfieldIdeleHom_eq_central f v ▸ this⟩
-    refine 𝔰.mem_of_sameType (fun w m => ?_) (by simp [q.modulus_centralElement, ((C.W.artin (baseFieldEmbedding₂.comp f)).pos_eq rel).symm.trans zero, zero]) ?_
-    · simp [subfieldIdeleHom_eq_central, (Maass.Legs.ReciprocityClassField.ClassField.norm_ev_adeleMap_eq_one_iff f (v := w)).2 (one (some ⟨w, m⟩))]
-    simpa only [TrueCover.Triple.label, zero, add_zero] using (q.sameType x zero mem rel).comp fun q : 𝔰.Coord => (q.1.1, q.2.1.1, q.2.2)
-  obtain ⟨x, u, z, a, b⟩ := exists_factors h
-  obtain ⟨c, a⟩ := key _ a z
-  obtain ⟨d, b⟩ := key _ b (by simp [z, zero])
-  exact ⟨c * d, by simpa using mul_mem a b⟩
-
-end SteinbergForms.Scope

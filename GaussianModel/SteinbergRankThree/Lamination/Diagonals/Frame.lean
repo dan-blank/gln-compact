@@ -54,25 +54,6 @@ theorem D_le_sub_graphKer (p : 0 < ε) : T.source.space ⊓ (T a).frame.D (T b).
   rw [T.source.sub_iInf fun _ => by exact Cuts.full_boxKer _ _ _]
   exact le_inf inf_le_left (le_iInf fun c => (inf_le_inf_left _ (Frame.D_le_box _ _ _ c.2.2)).trans (T.sub_pairKer n ..).ge)
 
-theorem tendsto_sub_graphKer {α : Type*} {l : Filter α} {φ : α → Gt → ℝ} (h : ∀ᶠ k in l, ∃ ε > 0, φ k ≤ ψ.lower ε)
-    (k : ∀ ε > 0, ∀ᶠ k in l, ψ.lower ε ≤ φ k) :
-    Tendsto (fun k => T.source.sub (T.label.graphKer a b (φ k))) l (𝓝 (T.source.space ⊓ (T a).frame.D (T b).frame ψ)) := by
-  refine Metric.tendsto_nhds.2 fun η p => ?_
-  obtain ⟨ε, d, p⟩ := (((Metric.tendsto_nhds.1 ((tendsto_const_nhds (x := T.source.space)).inf_nhds
-    ((T a).frame.tendsto_D_lower (T b).frame ψ)) η p).filter_mono nhdsWithin_le_nhds).and (eventually_mem_nhdsWithin (s := Set.Ioi 0))).exists
-  filter_upwards [h, k ε p] with i ⟨δ, q, h⟩ k
-  have h := (T.D_le_sub_graphKer n ψ q).trans (T.source.sub_mono (Cuts.graphKer_anti h))
-  have k := (T.source.sub_mono (Cuts.graphKer_anti k)).trans (T.sub_graphKer_le_D n _)
-  rw [dist_comm, dist_of_le (h.trans k)] at d
-  rw [dist_comm, dist_of_le h]; linarith [rk_mono k]
-
-theorem tendsto_inside (s : Sparse graphSpread (support ψ)) (l : ∀ u, graphCostWidth * ψ u ≤ (T a).w ⊓ (T b).w) :
-    Tendsto (fun ε => T.source.sub (T.ideal (graphWeight a b (inside ε ψ)))) (𝓝[>] 0) (𝓝 (T.source.space ⊓ (T a).frame.D (T b).frame ψ)) := by
-  refine (T.tendsto_sub_graphKer n ψ (φ := (inside · ψ)) (eventually_nhdsWithin_of_forall fun ε p => ⟨ε, p, inside_le_lower p ψ⟩) fun δ q => ?_).congr'
-    (eventually_nhdsWithin_of_forall fun ε p => (T.sub_ideal_graphWeight n (isEdge_inside p s) fun u => by grw [inside_le p, l]).symm)
-  filter_upwards [Ioo_mem_nhdsGT (half_pos q)] with ε ⟨p, l⟩ u
-  exact (Divisor.lower_le_lower le_rfl (by linarith) u).trans (lower_le_inside p ψ u)
-
 theorem D_layer_le_box (e : ∀ c, c = a ∨ c = b) (x) {A B C E : Profile 𝔾}
     (h : ∀ u v, A u < C u → 0 < B v → C u - A u + B v ≤ ψ (v * u⁻¹) ∧ C u + B v ≤ E v) :
     ((T a).frame.D (T b).frame ψ ⊔ (T a).frame.space ⊓ (T b).frame.K x E) ⊓ (T a).frame.K x A ≤ (T a).frame.box (T b).frame x C B := by

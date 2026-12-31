@@ -15,7 +15,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Abeli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.DescendToFiniteSubextension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.AffineHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import Functoriality.SmallRank.Statements.AbelianSurfaces.Defs
 section
 open CategoryTheory Limits AlgebraicGeometry
 open scoped TensorProduct

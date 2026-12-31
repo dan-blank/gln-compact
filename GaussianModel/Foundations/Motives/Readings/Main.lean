@@ -1,4 +1,5 @@
-import GaussianModel.Foundations.Motives.Readings.Values.Main
+import GaussianModel.Foundations.Motives.Readings.Values.Approximation
+import GaussianModel.Foundations.Motives.Readings.Values.Entropy
 import GaussianModel.Foundations.Motives.Readings.Splitting.Main
 import GaussianModel.Foundations.Motives.Readings.Charts
 

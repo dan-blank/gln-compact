@@ -86,7 +86,4 @@ theorem masser {ℓ : ℕ} [Fact ℓ.Prime] {g : ℕ} {X : Family ℓ g} (h : X.
   exact (hC k K φ x a hk ne).trans (mul_le_mul_of_nonneg_right ((le_abs_self _).trans
     (single_le_sum (f := fun k => |C k|) (fun _ _ => abs_nonneg _) (mem_univ k))) (zero_le_one.trans (one_le_height _)))
 
-example {ℓ : ℕ} [Fact ℓ.Prime] {g : ℕ} {X : Family ℓ g} (h : X.HasCurves) (A : X.Arithmetic) : X.Arithmetic :=
-  { A with masser := masser h }
-
 end AbelianMotives.ClassicalResults₂

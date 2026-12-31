@@ -221,9 +221,4 @@ macro_rules
 
 end Lies
 
-example (hX : Lies S X) (hA : On T A) (d : Disjoint S (g '' T)) : Apart (twist t X ⊔ ball 0) (move g (lat A)) := by sites
-example (hX : Lies S X) (hA : On T A) : On (S ∪ T) (lead t (X ⊓ sub A) ⊔ red A) := by sites
-example (a : Apart (sub A) (twist t Z)) : Apart Z (lat A) := by sites
-example (a : Apart X Z) : Indep (fib X) (red (span Z)) := by sites
-
 end RankTwoForms.ValuedField

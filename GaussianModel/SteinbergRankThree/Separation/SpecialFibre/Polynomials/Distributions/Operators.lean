@@ -57,9 +57,6 @@ theorem act_one_eq [∀ i, DecidableEq (ι i)] : T.act z R d (fun _ => 1) = 𝒜
   simp only [act, mulMat_one, ← one_kronecker_one, op_kronecker _ _ _ _ .one .one]
   exact Lin.Map.ext fun x => congrArg (𝒜.op R _) (op_one _ _ (T.full ▸ trivial))
 
-theorem act_one [∀ i, DecidableEq (ι i)] (t : 𝒜.top R = ⊤) : T.act z R d (fun _ => 1) = 1 :=
-  (T.act_one_eq R d).trans (Lin.Map.ext fun _ => op_one _ _ (t ▸ trivial))
-
 theorem act_op_one [∀ i, DecidableEq (ι i)] (f) : T.act z R d f * 𝒜.op R (fun _ => 1) = T.act z R d f := by
   rw [← T.act_one_eq (z := z) R d]
   by_cases b : Bounded fun i => T.mulMat z (i := i) (f i)
@@ -81,24 +78,6 @@ include hz
 
 theorem act_mul (h : IsPolyMatrix z w f) (k : IsPolyMatrix z w' f') : T.act z R d (fun i => f i * f' i) = T.act z R d f * T.act z R d f' := by
   simp only [act, mulMat_mul, op_mul _ _ (T.bounded_mulMat hz h) (T.bounded_mulMat hz k)]
-
-theorem act_mem_proj (h : IsPolyMatrix z w f) (m : x ∈ (T.proj g c t).range) : T.act z R d f x ∈ (T.proj g c t).range := by
-  classical
-  have b := T.bounded_mulMat hz h
-  have p := (Bounded.one (α := ι)).kronecker (T.bounded_projMat g c t)
-  have e := congrArg (𝒜.op (R.tens T.chart d)) (funext fun i => T.proj_mulMat z g (f i) c t)
-  rw [op_mul _ _ p (b.mul p), op_mul _ _ b p, op_kronecker _ _ _ _ .one (T.bounded_projMat ..), ← mul_assoc (𝒜.op (R.tens _ d) _), ← act,
-    act_op_one, op_comm _ _ _ d] at e
-  exact Lin.Map.mem_image.2 ⟨_, trivial, congr($e x).trans (congrArg (T.act z R d f) ((T.mem_proj g).1 m))⟩
-
-theorem act_mem_null (h : IsPolyMatrix z w f) (m : x ∈ T.null z (w' + w)) : T.act z R d f x ∈ T.null z w' := by
-  classical
-  obtain ⟨b, bb, e⟩ := T.exists_pairing hz h w'
-  rw [← act_op_one]
-  refine ((ker_right 𝒜 R T.chart d (T.bounded_pairing hz w')).le (op_mem_ker _ _ (T.bounded_mulMat hz h)
-    (isCond_kills (Bounded.one.kronecker (T.bounded_pairing hz w'))) (fun y _ k => ?_)
-    ((ker_right 𝒜 R T.chart d (T.bounded_pairing hz (w' + w))).ge ⟨op_mem_top .., op_mem _ _ _ (On.compl (on_ker ..) (by simpa)) m⟩))).2
-  exact (bb.null k).congr (e.mono fun i e => by simp only [mulVec_mulVec]; exact congrArg (· *ᵥ y i) e.symm)
 
 theorem act_tens (R' : Chart κ) (d') (r : Disjoint R.sites R'.sites) {f'} (h : IsPolyMatrix z w f) (k : IsPolyMatrix z w' f') :
     T.act z R d f * T.act z R' d' f' = T.act z (R.tens R' r) (by simp [d, d']) fun i => f i ⊗ₖ f' i := by

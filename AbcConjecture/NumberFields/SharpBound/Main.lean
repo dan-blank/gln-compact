@@ -25,8 +25,6 @@ noncomputable section
 namespace AbcNumberFields.Sharp
 open E AbcFoundations
 
-def Parameters : Prop := ∀ j : ℕ, 2 ≤ j → Gap j (classes j) (depth j) (gainDegree j) (auxDegree j) ∧ 1000 ≤ unit j ∧
-  3 * classes j + 5 ≤ size j ∧ depth j + 1 ≤ size j
 def TowerBound : Prop := ∀ j : ℕ, 2 ≤ j → heightBound calcBound j ≤ AbcVojtaHyperbolicity.tower 2 (36 * j + 107)
 
 end AbcNumberFields.Sharp

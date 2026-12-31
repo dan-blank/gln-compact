@@ -91,10 +91,4 @@ structure Tripod extends Fn κ where
   flag : ∀ S (x : X S) (i : Fin 2) (a), IsNilpotent a → Upper (m x) → m x i.castSucc i.succ = 0 → G S (act (Pi.single i.castSucc a) x) = G S x
   good : ∀ S (x : X S), Upper (m x) → s x 0 = 0 ∨ s x 1 = 0 ∧ m x 0 1 = 0 → G S x = 0
 
-def Tripod.Covers {k} (Z : Tripod κ) (P : Pair κ k) (G : ∀ S, P.X S → S) : Prop :=
-  ∀ (R : ArtinLocalAlgebra κ) (x : P.X R) (a b : R), IsNilpotent a → IsNilpotent b → (P.co x).t = a * b → (P.co x).T = 0 →
-    ∃ z, Z.s z = ![a, b, 0] ∧ Z.m z = !![(P.co x).m 0 0, (P.co x).m 0 1, 0; (P.co x).m 1 0, (P.co x).m 1 1, 0; 0, 0, 0] ∧
-      ∀ (S : ArtinLocalAlgebra κ) (f : R →ₐ[κ] S) (t ζ y : S), IsNilpotent ζ → ((P.co x).map f).act ζ = .corner t y →
-        Z.G S (Z.act ![-ζ, 0, 0] (Z.map f z)) = G S (P.act ζ (P.map f x))
-
 end ArtinAllFields.EF.LocalAtP

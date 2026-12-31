@@ -29,16 +29,6 @@ theorem _root_.SteinbergRankThree.Separation.lower_le_map {B : Type} (p : B → 
     (∀ Y, (∀ b, p b → Y ≤ j (X b)) → Y ≤ O) ↔ j (⨅ b : {b // p b}, X b) ≤ O := by
   rw [j.map_iInf]; exact ⟨fun h => h _ fun b q => iInf_le_of_le ⟨b, q⟩ le_rfl, fun h Y l => h.trans' (le_iInf fun b : {b // p b} => l b.1 b.2)⟩
 
-theorem Bezout.of_map (h : (𝒞.map j).Bezout ι C k V fun n => (Q n).image j.toEmb) : 𝒞.Bezout ι C k V Q := by
-  intro y I _ l X S α η H d c s o t p n u O car
-  have := h y I (fun i => (l i).up j) (fun i u => j (X i u)) S α η
-    (fun i => ⟨(Letter.isMean_up j).2 ⟨X i, (H i).1, rfl⟩, by simpa using (H i).2⟩) d c s o t p n u fun m => j (O m)
-  refine (dependent_map j).1 (this fun m v i => ?_)
-  obtain ⟨w, a, e⟩ := car m v i
-  refine ⟨w, a, ?_⟩
-  simp only [← j.map_finsetSup]
-  exact (lower_le_map j ..).2 (j.mono (e _ fun J q => iInf_le_of_le ⟨J, q⟩ le_rfl))
-
 theorem Bezout.map (h : 𝒞.Bezout ι C k V Q) : (𝒞.map j).Bezout ι C k V fun n => (Q n).image j.toEmb := by
   intro y I _ l X S α η H d c s o t p n u O car
   choose Y mean e using fun i => (Letter.isMean_up j (l := (l i).down j)).1 (H i).1

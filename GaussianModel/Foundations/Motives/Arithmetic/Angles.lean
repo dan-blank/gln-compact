@@ -85,13 +85,6 @@ theorem norm_angle (a : z ∈ S.angles p) : ‖z‖ = 1 := by
   obtain ⟨z, m, rfl⟩ := Multiset.mem_map.1 a
   rw [norm_div, h.norm_root z m, Complex.norm_of_nonneg (h.rpow_pos _).le, div_self (h.rpow_pos _).ne']
 
-theorem isAlgebraic_angle (a : z ∈ S.angles p) : IsAlgebraic ℚ z := by
-  obtain ⟨z, m, rfl⟩ := Multiset.mem_map.1 a
-  have i : IsIntegral ℚ z := .tower_top (R := ℤ) ⟨_, h.monic, (mem_aroots.1 m).2⟩
-  refine (i.mul (IsIntegral.of_pow two_pos ?_).inv).isAlgebraic
-  rw [← h.norm_root z m, ← Complex.mul_conj']
-  exact i.mul (i.map (starRingEnd ℂ).toRatAlgHom)
-
 theorem trace_pow (f : IsFrobMod p σ) (k : ℕ) : (S.ρ (σ ^ k)).trace = S.intTrace p k :=
   map_pow S.ρ σ k ▸ trace_eq_powerSum h.monic (h.charpoly_eq f) k
 

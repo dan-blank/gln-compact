@@ -100,8 +100,6 @@ theorem index_pos (π : ScaledHom D D') (h : IsOpenMap π) : 0 < π.index :=
   have := π.isOpenMap_iff.1 h
   Nat.pos_of_ne_zero Subgroup.FiniteIndex.index_ne_zero
 
-theorem index_eq_one (π : ScaledHom D D') (h : Surjective π) : π.index = 1 := Subgroup.relIndex_eq_one.2 fun σ _ => h σ
-
 theorem map_haar (π : ScaledHom D D') (h : Surjective π) : (haar D).map π = haar D' := by
   have : ((haar D).map π).IsMulLeftInvariant := isMulLeftInvariant_map (π : D →ₙ* D') π.measurable h
   apply haar_unique

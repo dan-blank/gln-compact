@@ -25,19 +25,4 @@ def unipotentGL2 (x : R) : GL (Fin 2) R where
 
 end Unipotent
 
-section ConstantTerm
-
-variable {Q : Type*} [MeasurableSpace Q] {G : Type*} [Group G]
-
-def constantTermIntegrand (u : Q → G) (f : G → ℂ) (g : G) : Q → ℂ :=
-  fun q => f (u q * g)
-
-noncomputable def constantTerm (μ : Measure Q) (u : Q → G) (f : G → ℂ) (g : G) : ℂ :=
-  ∫ q, constantTermIntegrand u f g q ∂μ
-
-def IsCuspidalFn (μ : Measure Q) (u : Q → G) (f : G → ℂ) : Prop :=
-  ∀ g : G, constantTerm μ u f g = 0
-
-end ConstantTerm
-
 end AutomorphicForm

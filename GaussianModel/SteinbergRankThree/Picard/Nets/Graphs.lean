@@ -101,8 +101,6 @@ theorem admissible_of_below (h : ν.Below μ) : ν ∈ admissible ι → μ ∈ 
 
 theorem admissible_of_like (h : Line.Like μ ν) : ν ∈ admissible ι → μ ∈ admissible ι := admissible_of_below h.2
 
-theorem sup_mem_admissible (e) : μ ∈ admissible ι → μ.sup ν e ∈ admissible ι := admissible_of_below (.of_le rfl fun _ _ => le_sup_left)
-
 theorem basic_mem (c) : Line.basic c ∈ admissible ι := ⟨_, AddSubmonoid.subset_closure ⟨c, rfl⟩, .rfl⟩
 
 @[simp] theorem canon_mem (a) : Line.canon a ∈ admissible ι := basic_mem (.inl a)

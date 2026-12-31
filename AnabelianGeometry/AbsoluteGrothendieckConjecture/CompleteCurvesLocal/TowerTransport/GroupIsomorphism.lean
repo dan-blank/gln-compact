@@ -87,9 +87,6 @@ structure towerTransportData (A : Arith X) (A' : Arith X') (σ : padicAbsGaloisG
   l1 : hasLocalPartners A A' σ φ
   l2 : hasLocalPartners A' A σ⁻¹ φ.symm
 
-theorem towerTransportData_symm (h : towerTransportData A A' σ φ) : towerTransportData A' A σ⁻¹ φ.symm :=
-  ⟨h.c2, h.c1, h.z2, h.z1, h.l2, by rw [inv_inv, MulEquiv.symm_symm]; exact h.l1⟩
-
 theorem partnerRel_left_unique (h : towerTransportData A A' σ φ) {e1 e2 : ArithSemidirectProduct A} {e' : ArithSemidirectProduct A'}
     (h1 : Rel σ φ e1 e') (h2 : Rel σ φ e2 e') : e1 = e2 := partnerRel_right_unique h.z1 (partnerRel_symm h1) (partnerRel_symm h2)
 
@@ -434,10 +431,6 @@ theorem mem_weightOneHoms_of_transportCharacterRel (h : towerTransportData A A' 
         absGalois_smul_mul, absGalois_smul_chi, absGalois_smul_smul, e2, chi_inv_mul_mul_conj,
         show σ * (σ⁻¹ * (u : padicAbsGaloisGroup p) * σ) = u * σ by group]
       ring
-
-theorem mem_weightOneHoms_iff_of_transportCharacterRel (h : towerTransportData A A' σ φ) (hr : transportCharacterRel σ φ V V' w w') (hV : IsOpen (V : Set X.F)) :
-    w' ∈ SurfaceWeightOneHoms A' V' ↔ w ∈ SurfaceWeightOneHoms A V :=
-  ⟨mem_weightOneHoms_of_transportCharacterRel (towerTransportData_symm h) (transportCharacterRel_symm hr) (transportCharacterRel_open h hr hV), mem_weightOneHoms_of_transportCharacterRel h hr hV⟩
 
 theorem isHom_comp_transport (c : Continuous φ) (hV : ∀ v, v ∈ V → φ v ∈ V') (l : X'.F → ℤ_[p])
     (hl : IsHom p V' l) : IsHom p V fun v => l (φ v) :=

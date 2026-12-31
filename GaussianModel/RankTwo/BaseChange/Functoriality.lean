@@ -216,9 +216,4 @@ end Terms
 theorem Terms.AreTermsOf.degrees_le {τ : Terms S f T U} {X Y a} (h : τ.AreTermsOf X Y) (l : Tendsto (fun i => ((T i).cls (Y i)).1) 𝒰 (𝓝 a)) :
     U.Fixed X ∧ (U.cls X).1 ≤ a := h.below.degrees_le_lim l
 
-theorem Terms.sq_le (τ : Terms S f T U) {α : Type} [Fintype α] {X : α → _} {Y : α → _} {c : α → ℝ} {a b : Fin 2 → ℝ} {v : ℝ} (h : ∀ j, τ.AreTermsOf (X j) (Y j))
-    (c0 : 0 ≤ c) (a0 : 0 ≤ a) (bdd : ∀ j, ∀ᶠ i in 𝒰, ((T i).cls (Y j i)).1 ≤ b)
-    (l : ∀ᶠ i in 𝒰, letI ξ : (T i).SystemClass₂ := (a, 0) + ∑ j, c j • (T i).cls (Y j i); dot ξ ξ ≤ v) :
-    letI ξ : U.SystemClass₂ := (a, 0) + ∑ j, c j • U.cls (X j); dot ξ ξ ≤ v := Below.sum_sq_le τ.pairs (fun _ => AreTermsOf.below) h c0 a0 bdd l
-
 end RankTwoForms.Surf

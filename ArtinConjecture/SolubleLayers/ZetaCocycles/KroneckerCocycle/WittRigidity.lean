@@ -1,5 +1,6 @@
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.WittRigidity.IsotypicProjectors
-import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Reciprocity.ConjugateTorus
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Reciprocity.ConjugateThetaValues
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Reciprocity.Idele
 noncomputable section
 open Matrix NumberField IsDedekindDomain Filter Topology Set
 open scoped Real ComplexOrder

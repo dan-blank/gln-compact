@@ -22,8 +22,6 @@ theorem dist_jetLabel (z z' : M.F) (q : ℕ) : dist (jetLabel z q) (jetLabel z' 
 theorem jetLabel_geo (z z' : M.F) (q : ℕ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     jetLabel (geo z z' t) q = geo (jetLabel z q) (jetLabel z' q) t := by
   simp only [jetLabel, directSumFiltration_geo _ _ ht, isometry_geo (Fil.isometry_addConst _) z z' ht]
-theorem Curve.law_fib {p p' : K × K} (hp : p ≠ 0) (hp' : p' ≠ 0) : (c.fib p).law = (c.fib p').law :=
-  Fil.law_unique _ fun a => (Fil.law_Ici _ a).trans (((c.step a).length_fiber_eq_rank hp').trans ((c.step a).length_fiber_eq_rank hp).symm)
 theorem Curve.curve_degree_nonneg₂ : 0 ≤ c.dg := integral_nonneg fun a => (c.step a).subbundle_degree_nonneg
 include hg
 theorem Subbundle₂.tendsto_con (z : M.F) : Tendsto (fun q : ℕ => (ip (jetLabel z q) (Fil.ind (𝔟.jet g q)) -

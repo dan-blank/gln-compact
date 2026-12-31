@@ -233,18 +233,10 @@ def Endo (G : RelativeGroupLaw R f) : Type u := SchemeHomOver f f
 
 def Pts (G : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) : Type u := SchemeHomOver t f
 
-class IsComm (G : RelativeGroupLaw R f) : Prop where
-  out : G.IsCommutative
-
 variable (G : RelativeGroupLaw R f)
 
 scoped instance : Group (Endo G) := G.pointGroup f
 scoped instance {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) : Group (Pts G t) := G.pointGroup t
-
-scoped instance [IsComm G] : CommGroup (Endo G) :=
-  { (inferInstance : Group (Endo G)) with mul_comm := fun x y => RelativeGroupLaw.IsCommutative.mul_comm (IsComm.out (G := G)) f x y }
-scoped instance [IsComm G] {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) : CommGroup (Pts G t) :=
-  { (inferInstance : Group (Pts G t)) with mul_comm := fun x y => RelativeGroupLaw.IsCommutative.mul_comm (IsComm.out (G := G)) t x y }
 
 def Endo.mk (u : SchemeHomOver f f) : Endo G := u
 
@@ -348,8 +340,6 @@ namespace GroupLawEndoBaseChange
 variable {R : Type u} [CommRing R] {R' : Type u} [CommRing R']
 variable (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {G : RelativeGroupLaw R f}
-
-scoped instance [IsComm G] : IsComm (G.baseChange ι) := ⟨RelativeGroupLaw.IsCommutative.baseChange ι IsComm.out⟩
 
 def fstPt : SchemeHomOver (pullback.snd f ι ≫ ι) f := ⟨pullback.fst f ι, pullback.condition⟩
 

@@ -13,23 +13,6 @@ open AutomorphicRepresentationsGL hiding WBC
 open PolarisedDeformation WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 
-structure Hy (l n : ℕ) [Fact l.Prime] (L Lp : Fld) [NumberField L] [NumberField (Lp ⊔ L : Fld)]
-    (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l)) (D : Set (Ideal Zb)) (π' : Cusp (Lp ⊔ L : Fld) (Fin n)) : Prop where
-  odd : Odd n
-  one : 1 < n
-  fd : Fd L
-  tr : TR Lp
-  gal : GalOver (kp L) Lp
-  ram : RamSpl L Lp
-  rep : IsRep (Gal L) r
-  pol : Pol (kp L) L (eps l) (gen r)
-  irr : Irr (Gal (Lp ⊔ L)) (gen r)
-  unr : UnramifiedAtNonsplitPlaces L l r
-  dv : IsSplitPlaceSetAwayFromEll l L D
-  two : Two D ∅
-  spl : ∀ P ∈ D, loc (kp L) P ≤ Gal Lp
-  au : AutOver l n (Lp ⊔ L) ι r D π'
-
 structure Br (l n : ℕ) [Fact l.Prime] (L Lp : Fld) [NumberField L] (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l))
     (D : Set (Ideal Zb)) where
   pos : 0 < n

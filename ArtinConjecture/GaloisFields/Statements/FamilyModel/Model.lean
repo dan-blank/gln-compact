@@ -2,7 +2,7 @@ import ArtinConjecture.SolubleLayers.Main.AxisData
 import ArtinConjecture.SolubleLayers.Lagrangians.SecondIdentityFromFirst
 import ArtinConjecture.SolubleLayers.Main.BoundaryData.InvolutionAxis
 import ArtinConjecture.GaloisFields.Statements.Rigidity.ContinuousModels
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.UpperBound
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.TensorEstimate
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnits
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Hadamard
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.GaussIntegral
@@ -13,15 +13,11 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.ConjugatePlaceForms
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Epsilon.LocalIntegrality
 import ArtinConjecture.SolubleLayers.Main.HeckeAlgebraModel
-import ArtinConjecture.SolubleLayers.Main.FamilySlice
 import ArtinConjecture.SolubleLayers.Main.LargeScalars
 set_option autoImplicit false
 
 namespace ArtinGalois.J3
 open ArtinSoluble.Main
-
-def F_R_model : Prop := ∀ {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : ArtinGalois.Fam.Coef B} {G : Ground Δ c} {Bz : ArtinSoluble.Z.Base B.p},
-  FamilyTheorems → Bz.Fits → ∀ {S : ArtinSoluble.R.Setting B.p}, G.Fits S → Nonempty (G.Model Bz)
 
 def F_R_model_X : Prop := ∀ {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : ArtinGalois.Fam.Coef B} {G : Ground Δ c} {Bz : ArtinSoluble.Z.Base B.p},
   FamilyTheorems → Bz.Fits → ∀ {S : ArtinSoluble.R.Setting B.p}, G.Fits S →

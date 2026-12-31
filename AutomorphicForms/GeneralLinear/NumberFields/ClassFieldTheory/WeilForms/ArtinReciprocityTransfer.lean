@@ -15,8 +15,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.LanglandsGroup
 namespace ArtinTransfer
 variable {K N : Type} [Field K] [NumberField K] [Field N] [NumberField N] [Algebra K N] {M : Model} {F : Pre} {θ : M.Z →ₜ* F.W} {p : Nat.Primes}
 
-def emb (p : Nat.Primes) (x : M.Z) : Qbar →+* PadicAlgCl p := (M.e p).comp (M.gal x : Qbar →+* Qbar)
-
 theorem J_le [IsGalois K N] (i : N →+* Qbar) (c : ∀ σ τ : Gal(N/K), σ * τ = τ * σ) : F.J (i.comp (algebraMap K N)) ≤ F.H i :=
   Subgroup.topologicalClosure_minimal _ (Subgroup.commutator_le.2 fun a ha b hb => by
     obtain ⟨σ, s⟩ := exists_over ha

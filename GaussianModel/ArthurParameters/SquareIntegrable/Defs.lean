@@ -27,9 +27,4 @@ def WeaklyContained {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] 
   ∀ (a : Γ →₀ ℂ) (c : ℝ≥0), (∀ f : Ω → ℂ, 𝒞.IsStep f → eLpNorm (fun ω => a.sum fun γ z => z * f (γ⁻¹ • ω)) 2 𝒞.μ ≤ c * eLpNorm f 2 𝒞.μ) →
     ∀ v, ‖a.sum fun γ z => z • ρ γ v‖ ≤ c * ‖v‖
 
-class SquareAveraging : Prop where
-  averages {k : Type} [Field k] [IsAlgClosed k] [Countable k] (p : ℕ) [Fact p.Prime] [CharP k p] [Formal.IsLocallyFinite k p] {X : Variety k}
-    {Γ Ω H : Type} [Group Γ] [MeasurableSpace Ω] [MulAction Γ Ω] [NormedAddCommGroup H] [InnerProductSpace ℂ H] (C : X.Covering Γ) (𝒞 : Colours Ω)
-    [𝒞.Invariant Γ] [C.IsLamination 𝒞] [IsSymmetric 𝒞 Γ] {ρ : Representation ℂ Γ H} : WeaklyContained 𝒞 ρ → C.Averages ρ {0}
-
 end ArthurParameters

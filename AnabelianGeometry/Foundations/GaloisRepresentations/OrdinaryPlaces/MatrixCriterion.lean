@@ -1,7 +1,6 @@
 import AnabelianGeometry.Foundations.Valuations.Places.Main
 import AnabelianGeometry.Foundations.Valuations.DecompositionGroups.ConstantsUnramified
 import AnabelianGeometry.Foundations.FundamentalGroups.LevelTransport.FunctionField
-import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Reduction
 
 noncomputable section
 
@@ -9,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace FermatCoverSystems
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots CharacterSumRootsModLevel KummerReductionSourceData AffineCurveCorrespondences
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots KummerReductionSourceData AffineCurveCorrespondences
 
 theorem pc_holds₂ : PlacesBasicProperties := by
   have hT0 : DecompositionGroupBasics := decompositionGroupBasics_holds

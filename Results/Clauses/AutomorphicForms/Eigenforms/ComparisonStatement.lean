@@ -47,13 +47,4 @@ structure EveryRank (pos : 0 < n) : Prop where
   back (σ : AutomorphicRepresentationsGL.Cusp k (Fin n)) (S : Finset (Pl k)) : σ.Unitary → (∀ v ∉ S, (σ.loc v).Sph) → ∃ f : FormsOfAllRanks.Statement.Eigenform n k, f.S = S ∧ IsCuspForm f.φ ∧ IsVector f.φ σ
   nonempty : ∃ (σ : AutomorphicRepresentationsGL.Cusp k (Fin n)) (S : Finset (Pl k)), σ.Unitary ∧ ∀ v ∉ S, (σ.loc v).Sph
 
-open GaussianFoundations LanglandsGroupTheory in
-def Covers (D : LocalLanglandsTheory.Datum) : Prop := ∀ (f : FormsOfAllRanks.Statement.Eigenform n k) π, HasParameters π (params f) → ∃ ρ : Param.Rep D k n, LocalLanglandsTheory.Irreducible k D (Param.mat ρ) ∧
-  (∀ v ∉ f.S, D.Unr (LocalLanglandsTheory.inc k) (Param.mat ρ) v (params f v)) ∧
-  (∀ ρ' : Param.Rep D k n, (Param.IsParameter {π} ρ' ↔ ∃ a, ∀ z, ρ' z = a * ρ z * a⁻¹) ∧ (Param.IsParameter {π} ρ' ↔ ∀ᶠ v in cofinite, D.Unr (LocalLanglandsTheory.inc k) (Param.mat ρ') v (params f v))) ∧
-  ∀ (L : Lin) [World L] [Integers.Large L] (Θ : Integers.Theta L) (Z : Flow) (N : Integers.Cover Θ Z), Equipped L → IsAbsolute N →
-    Nonempty (Labels N k) ∧ ∀ Λ : Labels N k, ∃ t : Λ.group →ₜ* Matrix.unitaryGroup (Fin n) ℂ,
-      (∀ V : Submodule ℂ (Fin n → ℂ), (∀ g, ∀ x ∈ V, (t g).1.mulVec x ∈ V) → V = ⊥ ∨ V = ⊤) ∧
-      ∀ᶠ v in cofinite, (∃ u, Λ.IsFrob v u) ∧ ∀ u, Λ.IsFrob v u → (t u).1.charpoly.roots = satI {π} v ∧ D.Unr (LocalLanglandsTheory.inc k) (Param.mat ρ) v (t u).1.charpoly.roots
-
 end MainClauses.ArithmeticGeometry.Eigen

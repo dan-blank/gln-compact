@@ -1,4 +1,3 @@
-import ZilberPink.AbelianType.PoincareSeries.Numerator
 import ZilberPink.Shimura.Transport.Iface
 import ZilberPink.Siegel.AlgebraicityStatements
 import ZilberPink.MumfordTateComplexity.DescentStatements

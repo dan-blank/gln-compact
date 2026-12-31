@@ -1,5 +1,6 @@
 import GaussianModel.QuaternionForms.Statement.LocalGroups
-import GaussianModel.QuaternionForms.Cover.DiscTheorems
+import GaussianModel.QuaternionForms.Cover.Disc
+import GaussianModel.QuaternionForms.Disc.ChangeOfGroup.Theorems
 import GaussianModel.QuaternionForms.Disc.ChangeOfGroup.Theorems
 import GaussianModel.QuaternionForms.Cone.PeriodicPlaces
 import GaussianModel.QuaternionForms.LocalFactors.UnitaryDecomposition

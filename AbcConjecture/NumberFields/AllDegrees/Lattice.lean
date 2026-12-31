@@ -78,22 +78,4 @@ def jetRow {R : Type} [CommRing R] {r : ℕ} (s : Fin r → R) (I J : Finset (Fi
 
 abbrev JetIndex (n r : ℕ) : Type := {I : Finset (Fin r) // 1 ≤ I.card ∧ I.card < n}
 
-structure Generators (F : Type) [Field F] [NumberField F] (n K : ℕ) (H : ℝ) where
-  r : ℕ
-  r_le : (r : ℝ) ≤ 20 * n ^ 2 * (1 + Real.log (finrank ℚ F))
-  s : Fin r → 𝓞 F
-  house_le : ∀ i, house ((s i : 𝓞 F) : F) ≤ Real.exp H
-  off : ∀ i (w : InfinitePlace F), 2 * (K : ℝ) + 4 ≤ w (s i)
-  rel : JetIndex n r → Finset (Fin r) → ℤ
-  rel_le : ∀ A J, |(rel A J : ℝ)| ≤ Real.exp H
-  rel_zero : ∀ A, ∑ J, (rel A J : 𝓞 F) * jetRow s ∅ J = 0
-  jac_ne : (Matrix.of fun I A : JetIndex n r => ∑ J, (rel A J : 𝓞 F) * jetRow s I.1 J).det ≠ 0
-  express : ∀ (Λ : Type) [Fintype Λ] (z : Λ → 𝓞 F), ∃ (m : 𝓞 F) (c : Λ → Finset (Fin r) → ℤ), m ≠ 0 ∧
-    house (m : F) ≤ Real.exp ((Fintype.card Λ + 1) * H) ∧
-    ∀ l, m * z l = ∑ J, (c l J : 𝓞 F) * jetRow s ∅ J ∧ (z l = 0 → c l = 0) ∧
-      ∀ J, |(c l J : ℝ)| ≤ Real.exp ((Fintype.card Λ + 1) * H) * max 1 (house ((z l : 𝓞 F) : F))
-
-def generatorSize (F : Type) [Field F] [NumberField F] (n K : ℕ) : ℝ :=
-  400 * n ^ 4 * (1 + Real.log (finrank ℚ F)) ^ 3 * (1 + logRootDisc F + Real.log (K + 1))
-
 end AbcNumberFields.DegreeFree

@@ -13,8 +13,6 @@ theorem rad_eq (x : X) : D.rad x = ‖D.T x () 1‖ :=
 def part (c : ℚ → ℂ_[p]) (N : ℕ) : M p Unit := .ofFun fun a => c (N - a.e ())
 
 variable (D) in
-def tt (x : X) : ℂ_[p] := D.T x () 1
-variable (D) in
 structure Inv (ρ C : ℝ) (f : X → ℂ_[p]) (c : ℚ → ℂ_[p]) : Prop where
   pos : 0 < ρ
   lt : ρ < 1

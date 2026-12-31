@@ -43,11 +43,4 @@ def quotientDegree {C B : Type*} [CommRing B] (𝔞 : Ideal (MvPolynomial C B)) 
   LinearMap.range (((Ideal.Quotient.mkₐ B 𝔞).toLinearMap ∘ₗ
     (homogeneousSubmodule C B m).subtype).rTensor P)
 
-def SerreVanishing : Prop :=
-  ∀ (B C : Type) [CommRing B] [IsNoetherianRing B] [Fintype C] [LinearOrder C]
-    (𝔞 : Ideal (MvPolynomial C B)), (∀ G ∈ 𝔞, ∀ m, homogeneousComponent m G ∈ 𝔞) →
-    (∀ c, Module.Flat B (Localization.Away (Ideal.Quotient.mk 𝔞 (X c)))) →
-    ∃ n₀ : ℕ, ∀ (B' ν : Type) [CommRing B'] [Algebra B B'] (q m : ℕ), n₀ ≤ m →
-      Vanish (quotientVariable 𝔞 (ν →₀ B')) (quotientDegree 𝔞 (ν →₀ B')) q m
-
 end AbcNumberFields.ThetaHeights.Cech

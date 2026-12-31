@@ -25,17 +25,6 @@ variable {D Dp : Set G} {X Y : Set (Chars G C)}
 theorem seesOnly_iff {f : Chars G C → α} : SeesOnly D f ↔ ∀ χ ψ : Chars G C, (∀ d ∈ D, χ d = ψ d) → f χ = f ψ :=
   ⟨fun h χ ψ k => by simpa using h ψ (χ / ψ) fun d hd => by simp [k d hd], fun h χ ν k => h _ _ fun d hd => by simp [k d hd]⟩
 
-namespace LocalScalar
-variable {s t : Chars G C → C}
-theorem of_seesOnly (h : SeesOnly D s) (k : ∀ χ, s χ ≠ 0) : LocalScalar D Dp s := ⟨k, fun χ ν _ a _ => by rw [h χ ν a]⟩
-theorem const {a : C} (h : a ≠ 0) : LocalScalar D Dp fun _ => a := of_seesOnly (fun _ _ _ => rfl) fun _ => h
-theorem mul (h : LocalScalar D Dp s) (k : LocalScalar D Dp t) : LocalScalar D Dp fun χ => s χ * t χ :=
-  ⟨fun χ => mul_ne_zero (h.1 χ) (k.1 χ), fun χ ν m a b => by rw [mul_pow, mul_pow, h.2 χ ν m a b, k.2 χ ν m a b]⟩
-theorem prod (I : Finset α) {s : α → Chars G C → C} (h : ∀ i ∈ I, LocalScalar D Dp (s i)) :
-    LocalScalar D Dp fun χ => ∏ i ∈ I, s i χ := by
-  rw [← Finset.prod_fn]; exact Finset.prod_induction s _ (fun _ _ => mul) (const one_ne_zero) h
-end LocalScalar
-
 namespace HolOn
 theorem mono (h : HolOn X f) (k : Y ⊆ X) : HolOn Y f := fun U hU χ hχ =>
   let ⟨a, b, ha, hb, n, e⟩ := h U hU χ (hχ.imp_left (k ·)); ⟨a, b, ha, hb, n, fun ψ h => e ψ (h.imp_left (k ·))⟩
@@ -67,8 +56,6 @@ theorem pow {f : Chars G C → A} (h : HolOn X f) (n : ℕ) : HolOn X fun χ => 
 theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, HolOn X fun χ => f χ i j) :
     HolOn X fun χ => (f χ).det := by
   simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
-theorem pi [Fintype α] {f : Chars G C → α → V} (h : ∀ i, HolOn X fun χ => f χ i) : HolOn X f := by
-  classical simpa [Finset.univ_sum_single] using sum Finset.univ fun i _ => (h i).map (.single C (fun _ => V) i)
 theorem inv {f : Chars G C → C} (h : HolOn X f) (k : ∀ χ ∈ X, f χ ≠ 0) : HolOn X fun χ => (f χ)⁻¹ := fun U hU χ hχ =>
   let ⟨a, b, ha, hb, n, e⟩ := h U hU χ hχ
   ⟨b, a, hb, ha, e χ hχ ▸ mul_ne_zero n (k χ hχ.1), fun ψ h => by simp [← e ψ h, k ψ h.1]⟩
@@ -179,8 +166,6 @@ theorem pow {f : Chars G C → A} (h : E.HolAt c f) (n : ℕ) : E.HolAt c fun χ
 theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, E.HolAt c fun χ => f χ i j) :
     E.HolAt c fun χ => (f χ).det := by
   simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
-theorem pi [Fintype α] {f : Chars G C → α → V} (h : ∀ i, E.HolAt c fun χ => f χ i) : E.HolAt c f := by
-  classical simpa [Finset.univ_sum_single] using sum Finset.univ fun i _ => (h i).map (.single C (fun _ => V) i)
 theorem of_pow (M : ℝ) (h : ∀ k : ℕ, ∃ g, E.HolAt c g ∧ ∀ χ ∈ E.nearSet C c, ‖f χ - g χ‖ ≤ M * ‖E.t χ‖ ^ k) : E.HolAt c f := by
   refine E.holAt_iff.2 fun U hU => .of_approx |M| fun ε hε => ?_
   obtain ⟨r, -, h1, hr⟩ := hU.subset_ball_on E.D
@@ -218,8 +203,6 @@ theorem pow {f : Chars G C → A} (h : E.HolNear f) (n : ℕ) : E.HolNear fun χ
 theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, E.HolNear fun χ => f χ i j) :
     E.HolNear fun χ => (f χ).det := by
   simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
-theorem pi [Fintype α] {f : Chars G C → α → V} (h : ∀ i, E.HolNear fun χ => f χ i) : E.HolNear f := by
-  classical simpa [Finset.univ_sum_single] using sum Finset.univ fun i _ => (h i).map (.single C (fun _ => V) i)
 theorem inv {f g : Chars G C → C} (h : E.HolNear f) (hg : E.HolNear g) (k : ∀ᶠ χ in E.near C, ‖f χ * g χ - 1‖ ≤ ‖E.t χ‖) :
     E.HolNear fun χ => (f χ)⁻¹ := by
   refine (hg.mul (((h.mul hg).eventually.and (E.eventually_near'.1 k)).exists.imp fun _ h => h.1.inv h.2)).congr (k.mono fun χ k => ?_)

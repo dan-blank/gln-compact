@@ -13,18 +13,6 @@ open scoped Matrix
 
 local notation "I" => ℕ × ℕ × ℕ
 
-theorem fill_le {C : Type*} [Category C] [Abelian C] [SemiLength C] {T U V W Z : C} {τ : T ⟶ T} {s : T ⟶ U} {g : U ⟶ W} {σ : W ⟶ Z} {f : T ⟶ V} {e p x} (fix : f ≫ e = f)
-    (l : RamanujanBound.rank (((τ ≫ s) ≫ g) ≫ σ - f ≫ p) ≤ x) : rank (e ≫ p) ≤ rank (s ≫ g) + (rank e - rank f) + x := by
-  have := rank_frobenius f e p
-  grw [← Category.assoc, fix, ← sub_sub_cancel (((τ ≫ s) ≫ g) ≫ σ) (f ≫ p), RamanujanBound.rank_sub_le, l, rank_comp_le_left _ σ, Category.assoc, rank_comp_le_right τ] at this; linarith
-
-theorem exists_rest {K ι A W : Type} [OpField K] [Fintype ι] [AddCommGroup A] [Module Kᵐᵒᵖ A] [AddCommGroup W] [Module Kᵐᵒᵖ W] {Φ : Submodule Kᵐᵒᵖ (A × W)}
-    {V : Submodule Kᵐᵒᵖ A} {φ : V →ₗ[Kᵐᵒᵖ] W} (mem : ∀ v, (v.1, φ v) ∈ Φ) {w : ι → W} (m : ∀ j, ∃ v ∈ V, (v, w j) ∈ Φ) : ∃ f g, f + φ ∘ₗ g = Free.comb w ∧ ∀ x, (0, f x) ∈ Φ := by
-  choose v i m using m
-  refine ⟨_, Free.comb fun j => ⟨v j, i j⟩, sub_add_cancel .., fun x => ?_⟩
-  convert sub_mem (sum_mem (t := .univ) fun j _ => Φ.smul_mem (.op (x j)) (m j)) (mem (Free.comb (fun j => ⟨v j, i j⟩) x)) using 1
-  ext : 1 <;> simp [Prod.fst_sum, Prod.snd_sum]
-
 variable {P α β : Type} [Fintype α] [Fintype β] [Divisors P] {d : ℕ} {X : Model P d} {Y : X.Over} {H : (convex P).Convex} {𝕋 : EvenSiteBaseChange Y} {n : Deg H → ℕ}
   {R : Matrices Y.all 𝕋.base.C n} (S : GrMod (Y.all.deg H) (Spaces 𝕋.base.Cᵐᵒᵖ)) {a b h u o : Deg H} {r η ρ : ℝ} {pos : 0 < r} {𝒞 : Set (Deg H)}
 
@@ -49,197 +37,27 @@ structure IsCover (Γ : GrMod (𝕋.base.flat.all.deg H) (Spaces 𝕋.base.flat.
 
 variable {S}
 
-namespace Shows
-variable (k : Shows R S)
-include k
-
-theorem rk_one (a) : Mx.rk (R.act a a 1) = len (S.obj a) := by rw [k.rk (Y.all.one_mem_sub a), sub_self, Tests.Filtration.of_one, S.act_one, rank_id]
-
-theorem le_rk (j : Bijects S u ρ η a) {s} (m : s ∈ Y.all.sec u) (l : 1 - ρ ≤ ‖Y.fn s‖) : max (len (S.obj a)) (len (S.obj (a + u))) ≤ Mx.rk (R.act a (a + u) s) + η := by
-  have e := k.rk (mem_step m a); have := j m l
-  rw [add_sub_cancel_left] at e
-  generalize S.act a _ _ = g at e this
-  rw [isoError_eq] at this; apply max_le <;> linarith [rank_le_src g, rank_le_tgt g]
-
-theorem thick (j : Bijects S u ρ η a) : Thick R u ρ η a := fun s m l => by
-  obtain ⟨p, q⟩ := max_le_iff.1 (k.le_rk j m l)
-  have e : (row R a).map (Mx.lin (R.act a (a + u) s)) = Mx.img (R.act a (a + u) s) := (Mx.img_mul ..).symm.trans (congrArg _ (R.mul_one (mem_step m a)))
-  have x := Rk.real_map_add_ker (Mx.lin (R.act a (a + u) s)) (row R a) (Rk.ne_top _ _)
-  have y := congrArg ENNReal.toReal (Rk.add_of_le (show Mx.img (R.act a (a + u) s) ≤ row R _ from Set.range_subset_iff.2 (mem_row R (mem_step m a))) bot_le)
-  rw [e] at x; rw [ENNReal.toReal_add (Rk.ne_top _ _) (Rk.ne_top _ _)] at y
-  simp only [← k.rk_one, Mx.rk, Gauge.real] at p q x
-  constructor <;> exact (ENNReal.ofReal_toReal (Rk.ne_top _ _)).ge.trans (ENNReal.ofReal_le_ofReal (by linarith))
-
-end Shows
-
-variable (R) in
-abbrev proj (a : Deg H) := mx (limitMatrix₂ fun _ => R.act a a 1)
-
-theorem rank_const {K : Type} [GaussianFoundations.Laurent.OpField K] (A : Matrix α β K) : rank (mx (limitMatrix₂ fun _ => A)) = Mx.rk A :=
-  (rank_matrixHom _).trans (tendsto_nhds_unique (tendsto_rank_limitMatrix _) tendsto_const_nhds)
-
-theorem tendsto_blockMatrixRank {K : Type} [OpField K] {m n} (A : I → α → β → Matrix (Fin m) (Fin n) K) :
-    Tendsto (fun q => blockMatrixRank (mx <| A q · ·)) tripleUltrafilter (𝓝 (blockMatrixRank fun i j => mx (limitMatrix₂ (A · i j)))) := by simp only [blockMatrixRank_eq_rk]; exact tendsto_rank_limitMatrix _
-
-theorem limitMatrix_mul {K α γ : Type} [GaussianFoundations.Laurent.OpField K] (A : I → Matrix α β K) (B : I → Matrix β γ K) : limitMatrix₂ (fun q => A q * B q) = limitMatrix₂ A * limitMatrix₂ B :=
-  Matrix.ext fun i j => (congrFun (limitMatrix_mulVec A (B · · j)) i).symm
-
-theorem proj_comp {W : I → Matrix α _ _} (e : ∀ᶠ q in tripleUltrafilter, W q * R.act a a 1 = W q) : proj R a ≫ mx (limitMatrix₂ W) = mx (limitMatrix₂ W) := by
-  rw [matrixHom_comp, ← limitMatrix_mul]; exact congr(mx (Matrix.map $(limitMatrix_congr e) (regroup • ·)))
-
-theorem combine_fix {p : List (Y.Ring × _)} {v} (e : R.act a a 1 *ᵥ v = v) (o : ∀ k i, Commute (ev k) (v i)) :
-    (combine (R.act a b) p * R.act a a 1) *ᵥ v = ∑ i : Fin p.length, MulOpposite.op (ev (ev p[i.1].2)) • (R.act a b (Y.toEven p[i.1].1) *ᵥ v) := by
-  rw [← Matrix.mulVec_mulVec, e, combine, ← Fin.sum_univ_fun_getElem, Matrix.sum_mulVec]
-  exact Finset.sum_congr rfl fun _ _ => EvenSiteBaseChange.op_smul_mulVec _ (o _)
-
 variable (𝕋 pos) in
 theorem hasRows : Rate.Fast.HasRows (Free.module 𝕋.base pos H) := fun a => (Free.isPlain.isOver a).finite
 
 variable (𝕋 pos u) in
 abbrev free := (toSpaces.obj ⟨_, hasRows (H := H) 𝕋 pos⟩).twist u
 
-theorem act_eq {M : 𝕋.base.flat.Mod H} (k : Rate.Fast.HasRows M) (s) :
-    ((toSpaces.obj ⟨M, k⟩).twist u).act a b (𝕋.base.flat.all.of (b - a) s) = spMap (k _) (k _) (Over.mul M (a + u) (b + u) s).hom := by
-  rw [← add_sub_add_right_eq_sub b a u]; rfl
-
-theorem square_eq {K U V : Type} [OpField K] [AddCommGroup U] [Module Kᵐᵒᵖ U] [AddCommGroup V] [Module Kᵐᵒᵖ V] {m} (u v) (s : U →ₗ[Kᵐᵒᵖ] V) (f g) (A : Matrix (Fin m) α K)
-    (B : Matrix (Fin m) β K) : (spMap u v s ≫ spMap v _ g) ≫ mx A - spMap u _ f ≫ mx B = spMap u _ (Mx.lin A ∘ₗ g ∘ₗ s - Mx.lin B ∘ₗ f) := by
-  rw [map_sub, spMap_comp]; exact congr($(spMap_comp ..) - $(spMap_comp ..))
-
-theorem gap_eq : b + o + u - (a + o) = b - a + u := by abel
-
-theorem IsScalar.ratio {x y} : IsScalar (𝕋 := 𝕋) x y → IsRatio (𝕋.base.flat.fn x) (fun _ => 1) fun q => [((y q.1).1, 1)] :=
-  fun ⟨_, _, near, slow, e⟩ => ⟨_, _, _, near, slow, e, Shares.zero.dvd (by simp [EvenSiteBaseChange.value])⟩
-
-theorem ratio_one : IsRatio (𝕋.base.flat.fn 1) (fun _ => 1) fun _ => [(1, 1)] := IsScalar.ratio (y := 1)
-  ⟨0, _, .zero, fun n => ⟨_, EvenSiteBaseChange.tendsto_monomials (Y.variety n).toPads (Q := 0) (s := {0}) (by simp) (by simp), fun _ => Submodule.subset_span (by simp)⟩,
-    by simpa using! map_one mk₃⟩
-
-theorem exists_ratio (large : X.IsBig H) (wide : ∃ δ > (0 : ℝ), δ • H.1 ≤ u) {D Q x s} {g : Deg H} (near : X.Near D Q) (l : D ≤ g) (slow : 𝕋.IsSlow Q x) (e : s = mk₃ x) :
-    ∃ c : 𝕋.Cleared H D x, IsRatio (𝕋 := 𝕋) s c.τ c.p ∧ ∀ᶠ q in tripleUltrafilter, c.τ q ∈ Y.all.sec u ∧ ∀ t ∈ c.p q, t.1 ∈ Y.all.sec ↑(g + u) := by
-  obtain ⟨⟨c⟩, δ, p, le⟩ := And.intro (slow.nonempty_cleared large near) wide
-  exact ⟨c, ⟨_, _, _, near, slow, e.symm, c.shares⟩, (c.δ.2.2.eventually_le_const p).mono fun q lt => have k := (smul_le_smul_of_nonneg_right lt large.nonneg).trans le
-    ⟨Y.sec_le k (c.mem q), fun t m => Y.sec_le (add_le_add l k) (c.terms q t m)⟩⟩
-
-theorem terms_mem {D Q} {s : Y.Ring} (q : X.Near D Q) (m : ∀ n, s n ∈ (Y.variety n).𝒜 (Q n)) : s ∈ Y.all.sec D := (Tests.Tower.mem_sec (T := Y.tower) q).2 (.of_mem m)
-
-theorem right_mem {D s τ} (m : s ∈ Y.all.sec D) (z : τ ∈ Y.all.sec 0) : s * τ ∈ Y.all.sec D := add_zero D ▸ Y.all.mul m z
-
-theorem rank_unit {s} (m : s ∈ 𝕋.base.flat.all.sec ↑(b - a)) (i : IsUnit (𝕋.base.flat.fn s)) :
-    rank ((free 𝕋 u pos).act a b (𝕋.base.flat.all.of (b - a) s)) = len ((free 𝕋 u pos).obj a) := by
-  rw [act_eq, rank_spMap, Rk.range_left]
-  exact (congrArg (fun Z => (Rk ⊤ Z).toReal) (LinearMap.ker_eq_bot.2 (Free.injective (pos := pos) (mem_shift m u) i))).trans (Rate.Fast.len_toSpaces (hasRows 𝕋 pos) (a + u)).symm
-
-theorem FillsOdd.le_rk (k : Shows R S) (f : FillsOdd R a b r) (convex : IsConvex (b - a).1) (η0 : 0 < η) {D x} (c : 𝕋.Cleared H D x) (unit : IsUnit (mk₃ x))
-    (sec : ∀ᶠ q in tripleUltrafilter, ∀ t ∈ c.p q, t.1 ∈ Y.all.sec ↑(b - a)) : len (S.obj b) ≤ rank (proj R a ≫ mx (limitMatrix₂ fun q => combine (R.act a b) (c.p q))) + (r + η) := by
-  obtain ⟨_, v, odd, fills⟩ := f
-  obtain ⟨ε, ε0, lt⟩ := exists_pos_mul_lt η0 (2 * len (S.obj a))
-  have lim := (tendsto_mk₃ ((𝕋.change.hom <| Y.fn <| c.τ ·) * x)).eventually_const_le (u := 1 - ε) <| by
-    rw [map_mul, rank_mul_unit unit, tendsto_nhds_unique (tendsto_mk₃ _) ((tendsto_mk₃ (Y.fn <| c.τ ·)).congr fun _ => (𝕋.change.hom.rank_map _).symm), ← seq_apply,
-      isUnit_iff_rank.1 c.unit]; linarith
-  rw [matrixHom_comp, ← limitMatrix_mul, rank_matrixHom]
-  refine ge_of_tendsto ((tendsto_rank_limitMatrix _).add_const _) ?_
-  filter_upwards [lim, sec, c.shares ε ε0] with q lim sec ⟨y, l, w, e⟩
-  generalize c.p q = p at sec e
-  have := (fills.complete (ρ := 2 * ε) odd convex).2 (fun i : Fin p.length => Y.toEven p[i.1].1) (fun i => ev p[i.1].2) (fun i => toEven_mem (sec _ (List.getElem_mem i.2))) <| by
-    refine le_of_le_of_eq (b := ‖ev (𝕋.value p)‖) ?_ (by simp only [EvenSiteBaseChange.value, ← Fin.sum_univ_fun_getElem, map_sum, map_mul, fn_toEven, map_ev])
-    have := (norm_sub_norm_le ..).trans ((congrArg norm e).trans_le ((Laurent.rank_mul_le_left ..).trans ((𝕋.change.hom.rank_map y).trans_le l)))
-    rw [Pi.mul_apply] at lim; rw [norm_hom ev]; linarith
-  rw [k.rk_one, k.rk_one] at this
-  refine this.trans (add_le_add (Rk.real_mono' (Submodule.span_le.2 (Set.range_subset_iff.2 fun j => ⟨v j, ?_⟩)) le_rfl) (by linarith))
-  exact combine_fix (by simpa using fills.1 j 1) fun k i => ((lies_ev k).apart ((odd.apply j).apply i) disjoint_halves).commute
-
 namespace Maps
 variable (F : Maps R h u o pos 𝒞 (2 * η))
 
 abbrev hom (c : Deg H) : (free 𝕋 u pos).obj c ⟶ sp (free_ne_top (Fin (n (c + o))) _) := spMap (hasRows 𝕋 pos (c + u)) _ (F.φ c)
 
-theorem fix {U : Type} [AddCommGroup U] [Module 𝕋.base.flat.Cᵐᵒᵖ U] (fin) {f : U →ₗ[𝕋.base.flat.Cᵐᵒᵖ] _} (m : ∀ x, ∃ v, (v, f x) ∈ F.t.rel F.σ b) :
-    spMap fin _ f ≫ proj R b = spMap fin _ f := (spMap_comp ..).trans <| congrArg _ <| LinearMap.ext fun v => by
-  obtain ⟨_, -, -, -, -, -, -, x, g, -, (e : _ = f v)⟩ := m v
-  have k q : R.act b b 1 *ᵥ (x q).2 = (x q).2 := LinearMap.eqOn_span (f := Mx.lin _ ∘ₗ .snd ..) (g := .snd ..)
-    (Set.forall_mem_image.2 fun s _ => (Matrix.mulVec_mulVec ..).trans (congrArg (· *ᵥ _) (R.one_mul s.2))) (g q)
-  change _ *ᵥ f v = _
-  rw [← e, limitMatrix_mulVec _ (x · |>.2)]; simp only [k]
-
-theorem hom_proj (m : a ∈ 𝒞) : F.hom a ≫ proj R _ = F.hom a := F.fix _ fun v => ⟨_, F.mem m v⟩
-
 variable (k : Shows R S) (big : X.IsBig u) (ρ0 : 0 < ρ) (η0 : 0 < η) (first : Bijects S u ρ η h) (rest : ∀ c ∈ 𝒞, Bijects S u ρ η (c + o) ∧ Bijects S u ρ η (c + o + u))
   (ma : a ∈ 𝒞) (mb : b ∈ 𝒞) {τ : I → Y.Ring} {s : 𝕋.base.flat.Ring}
 include k rest
 
-include mb in
-theorem cancel (l : ∀ᶠ q in tripleUltrafilter, τ q ∈ Y.all.sec u ∧ 1 - ρ ≤ ‖Y.fn (τ q)‖) {U} {g : U ⟶ _} (e : g ≫ proj R (b + o) = g) :
-    rank g ≤ rank (g ≫ mx (limitMatrix₂ fun q => R.act (b + o) (b + o + u) (Y.toEven (τ q)))) + η := by
-  have := rank_frobenius g (proj R _) (mx (limitMatrix₂ fun q => R.act (b + o) (b + o + u) (Y.toEven (τ q))))
-  rw [proj_comp (l.mono fun _ l => R.mul_one (mem_step (toEven_mem l.1) _)), e, rank_const, k.rk_one, rank_matrixHom] at this
-  linarith [ge_of_tendsto ((tendsto_rank_limitMatrix _).add_const η) (l.mono fun _ l =>
-    le_of_max_le_left (k.le_rk (rest b mb).1 (toEven_mem l.1) (by rw [fn_toEven, norm_hom ev]; exact l.2)))]
-
 include big ρ0 η0 first
-
-include mb in
-theorem small {U : Type} [AddCommGroup U] [Module 𝕋.base.flat.Cᵐᵒᵖ U] (fin) {f : U →ₗ[𝕋.base.flat.Cᵐᵒᵖ] _} (m : ∀ x, f x ∈ F.t.nulls (b + o + u)) :
-    rank (spMap fin (free_ne_top _ _) f) ≤ 5 * η := (rank_spMap ..).trans_le <| ENNReal.toReal_le_of_le_ofReal (by positivity) <|
-  (Rk.mono_left (Set.range_subset_iff.2 m)).trans (F.t.nulls_le big ρ0 η0 (k.thick first) (k.thick (rest b mb).2))
-
-include ma mb in
-theorem comm {p} (m : s ∈ 𝕋.base.flat.all.sec ↑(b - a)) (ratio : IsRatio (𝕋.base.flat.fn s) τ p)
-    (sec : ∀ᶠ q in tripleUltrafilter, τ q ∈ Y.all.sec u ∧ ∀ t ∈ p q, t.1 ∈ Y.all.sec ↑(b - a + u)) :
-    rank (((free 𝕋 u pos).act a b (𝕋.base.flat.all.of (b - a) s) ≫ F.hom b) ≫ mx (limitMatrix₂ fun q => R.act (b + o) (b + o + u) (Y.toEven (τ q))) -
-      F.hom a ≫ mx (limitMatrix₂ fun q => combine (R.act (a + o) (b + o + u)) (p q))) ≤ 5 * η := by
-  rw [← add_sub_add_right_eq_sub b a u] at m
-  rw [act_eq, square_eq]
-  refine F.small k big ρ0 η0 first rest mb _ fun v => ?_
-  have l := F.mem mb (Over.mul (Free.module 𝕋.base pos H) (a + u) (b + u) s v)
-  rw [Free.mul_module m v] at l
-  exact (Seed.sub_mem_nulls (c := b + o + u) ratio (by rwa [add_sub_cancel_left, gap_eq]) (F.mem ma v) l :)
-
-omit k rest η0 first in
-theorem good_one : ∀ᶠ _ : I in tripleUltrafilter, 1 ∈ Y.all.sec u ∧ 1 - ρ ≤ ‖Y.fn 1‖ := .of_forall fun _ => ⟨Y.all.one big.nonneg, by simp [ρ0.le]⟩
-
-theorem onto (zero : 0 ∈ 𝒞) : len (S.obj (0 + o)) ≤ rank (F.hom 0) + 8 * η := by
-  obtain ⟨w, l, m⟩ := F.large
-  obtain ⟨f, g, eq, z⟩ := exists_rest (F.mem zero) m
-  have c := cancel k rest zero (good_one big ρ0) (F.fix (free_ne_top _ _) fun x => ⟨_, z x⟩)
-  erw [spMap_comp] at c
-  grw [F.small k big ρ0 η0 first rest zero _ (f := _ ∘ₗ f) fun x => ?_] at c; swap
-  · simpa only [Matrix.mulVec_zero, sub_zero] using!
-      Seed.sub_mem_nulls (a := 0 + o) (c := 0 + o + u) (v := 0) (w := 0) ratio_one (by simp [Y.all.one big.nonneg]) (zero_mem _) (by rw [smul_zero]; exact z x)
-  have e := RamanujanBound.rank_add_le (spMap (free_ne_top _ _) _ f) (spMap _ (hasRows 𝕋 pos (0 + u)) g ≫ F.hom 0)
-  nth_rw 1 [spMap_comp, ← map_add, eq, rank_spMap, Free.range_comb] at e
-  rw [k.rk_one, extent] at l; linarith [rank_comp_le_right (spMap (free_ne_top _ _) (hasRows 𝕋 pos (0 + u)) g) (F.hom 0)]
 
 include ma mb
 
-theorem blocks {x : α → β → _} {y : α → β → _} {r : ℝ} (m : ∀ i j, x i j ∈ 𝕋.base.flat.all.sec ↑(b - a) ∧ IsScalar (x i j) (y i j))
-    (l : ∀ᶠ n in late, (∀ i j, (y i j n).1 ∈ Y.all.sec ↑(b - a + u)) ∧ r ≤ blockMatrixRank fun i j => S.act (a + o) (b + o + u) (Y.all.of (b - a + u) (y i j n))) :
-    r ≤ blockMatrixRank (fun i j => (free 𝕋 u pos).act a b (𝕋.base.flat.all.of (b - a) (x i j)) ≫ F.hom b) +
-      Fintype.card α * (len (S.obj (a + o)) - rank (F.hom a) + Fintype.card β * (5 * η)) := by
-  replace l := Summit.tendsto_stage.eventually l
-  have c i j := F.comm k big ρ0 η0 first rest ma mb (m i j).1 (m i j).2.ratio (l.mono fun _ l => ⟨Y.all.one big.nonneg, List.forall_mem_singleton.2 (l.1 i j)⟩)
-  replace c := (blockMatrixRank_le_add c).trans (add_le_add (blockMatrixRank_comp_le ..) le_rfl)
-  simp only [combine, List.map_singleton, List.sum_singleton, map_one, MulOpposite.op_one, one_smul, toEven_central] at c
-  rw [← gap_eq (o := o)] at l
-  have e := blockMatrixRank_le_of_fix (F.hom_proj ma) fun i j => proj_comp (l.mono fun q l => R.mul_one (l.1 i j))
-  rw [rank_const, k.rk_one] at e
-  linarith [ge_of_tendsto (tendsto_blockMatrixRank fun q i j => R.act (a + o) (b + o + u) (y i j q.1)) (l.mono fun q l => l.2.trans_eq (k.scalars l.1).symm)]
-
 variable (large : X.IsBig H) (wide : ∃ δ > (0 : ℝ), δ • H.1 ≤ u)
 include large wide
-
-theorem unit {r} (convex : IsConvex (b - a).1) (fills : FillsOdd R (a + o) (b + o + u) r) (s) (m : s ∈ 𝕋.base.flat.all.sec ↑(b - a)) (us : IsUnit s) :
-    len (S.obj (b + o + u)) ≤ rank ((free 𝕋 u pos).act a b (𝕋.base.flat.all.of (b - a) s) ≫ F.hom b) + (len (S.obj (a + o)) - rank (F.hom a)) + r + 6 * η := by
-  obtain ⟨Q, q⟩ := X.exists_near convex
-  obtain ⟨N, τ, near, t, st, i⟩ := exists_narrow_terms q m
-  obtain ⟨τ', x, -, z, i', slow, -, e, -⟩ := 𝕋.exists_slow st
-  obtain ⟨c, ratio, sec⟩ := exists_ratio large wide (g := b - a) (q.add near) (add_zero _).le slow e
-  have low := fills.le_rk k (by rw [gap_eq]; exact Divisors.add_mem convex big.convex) η0 c (by rw [← e, map_mul, map_mul]; exact ((us.map _).mul i).mul (i'.map _))
-    (by rw [gap_eq]; exact sec.mono fun _ => And.right)
-  have le := F.comm k big ρ0 η0 first rest ma mb (right_mem (right_mem m (terms_mem near t)) z) ratio sec
-  rw [mul_assoc, ← Tests.Filtration.act_of _ (by rw [sub_self]; exact right_mem (terms_mem near t) z) m] at le
-  have fro := fill_le (F.hom_proj ma) le
-  rw [rank_const, k.rk_one] at fro; linarith
 
 end Maps
 

@@ -171,8 +171,6 @@ theorem IsMult.comp (h : IsMult E loc f Θ) {K' : I → PField p} [∀ v, Finite
     rw [wt_norm (χ.comp (loc' (b w))) (j w) ((χ.comp π).comp (loc w)) fun u => congrArg χ (hj w u)]; exact hi _ _
   exact ⟨c, fun ψ hψ => h (ψ.comp π) fun d hd => hψ _ (hD d hd)⟩
 
-theorem Cross.refl (Θ : Chars G C → A) : Cross E Θ Θ := .of_forall fun _ _ _ => rfl
-
 theorem Cross.congr (h : Cross E Θ Θ') (e : ∀ᶠ χ in E.near C, Θ χ = f χ) (e' : ∀ᶠ χ in E.near C, Θ' χ = f' χ) : Cross E f f' := by
   let _ := NormedAlgebra.restrictScalars ℚ_[p] (PadicAlgCl p) C
   filter_upwards [h, e, e', E.eventually_mul_ball (e.and e') one_pos] with χ h e e' k ψ hψ

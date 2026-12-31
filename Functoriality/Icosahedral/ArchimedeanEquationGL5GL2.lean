@@ -48,9 +48,4 @@ def ArchimedeanEquationOfGlobal : Prop := ∀ (k : Fld) [NumberField k] (l : Mea
     (∀ X, Adm true P X → IsGaugeBounded (n := 4) true (pW W X) ∧ IsGaugeBounded (n := 4) false (dualWhittaker₃ (pW W X))) → IsSec ν → α < 1 / 2 →
     ContinuesZetaIntegralGL2 ν α (fun h => W (archimedeanEmbedding two_le_five h) * w h) M → ContinuesZetaIntegralGL2 ν α (fun h => ArchMatrixIntegral l (TotallyRealFunctoriality.dualWhittakerArchimedean W) h * TotallyRealFunctoriality.dualWhittakerArchimedean w h) Md →
     ∀ s : ℂ, α < s.re → s.re < 1 - α → Md (1 - s) * b s = C * a s * M s
-def ArchimedeanEquationGL5GL2 : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (l : Measure (Fin 2 → Fin 2 → ArchimedeanCompletionProduct k)), l.IsAddHaarMeasure →
-  ∃ (𝒲 : Set (ArchimedeanGL₃ k 5 → ℂ)) (C : ℂ), C ≠ 0 ∧ (∀ ω : Hecke k, (∀ x, ω.χ (x, 1) = 1) → TotallyRealFunctoriality.WhittakerFamily (n := 4) ω 𝒲) ∧
-    ∀ τ : Cusp k (Fin 2), τ.Unitary → ∃ e u l' z, ∃ α : ℝ, RankinSelbergTheory.Ind τ e u l' z ∧ (∀ v, τ.parC v = Finset.univ.val.map fun i => (l' v i, z v i)) ∧
-      0 ≤ α ∧ α < 1 / 2 ∧ ContinuousOn (ArchimedeanWhittakerTheory.TateGammaProduct (n := 5) 0 0 0 e l' (u, z)) {s | α < s.re ∧ s.re < 1 - α} ∧
-      ArchFE5 l 𝒲 τ α fun s => C * ArchimedeanWhittakerTheory.TateGammaProduct (n := 5) 0 0 0 e l' (u, z) s
 end IcosahedralArtin.Cv

@@ -66,43 +66,6 @@ theorem hull_conj (x : X ∈ fullSystems R.field) (φ Λ) : (R.conj φ X).hull R
   Sys.hull_map (σ := R.act φ) R.le (fun _ => ⟨fun c => ⟨_, R.act_const φ⁻¹ c, R.act.apply_inv_apply φ (R.le c)⟩,
     fun ⟨_, c, e⟩ => e ▸ R.act_const φ c⟩) (over_of_full x _) Λ
 
-theorem exists_ent_pow_le (x : X ∈ fullSystems R.field) (p : v.Polynomial X) : ∃ C > 0, ∀ (W : Weight R.const R.field) (φ) (m : ℕ),
-    ∀ M ∈ fullSystems R.field, W.ent (R.conj φ X ^ m * M) ≤ W.ent M + C * √m := by
-  obtain ⟨C, h⟩ := p 1
-  obtain ⟨n, h⟩ := Filter.eventually_atTop.1 h
-  have o := over_of_full x R.const
-  have l := log_nonneg ((one_le_inv₀ o.pos).2 (X.rank_le_size.trans X.size_le_one))
-  refine ⟨2 * (C + 1) + (1 + (n + 1) * log X.rank⁻¹), by positivity, fun W φ m M f => ?_⟩
-  obtain rfl | m0 := m.eq_zero_or_pos
-  · simp
-  have m1 : (1 : ℝ) ≤ m := Nat.one_le_cast.2 m0
-  have y := pow_mem x m
-  have b : (R.conj φ X ^ m).hull R.const (m ^ (C + 1)) ≤ (n + 1) / m * m ^ (C + 1) := by
-    rw [← R.conj_pow φ o, hull_conj R y]
-    obtain c | c := le_total n m
-    · rw [Sys.hull, ← R.rawHull_eq R.values (R.le (o.pow m).1) (o.pow m).2 (by positivity)]
-      exact (h m c).trans (by rw [pow_succ]; field_simp; simp)
-    · exact ((o.pow m).hull_le (by positivity)).trans (le_mul_of_one_le_left (by positivity) ((one_le_div (by positivity)).2 (by norm_cast; omega)))
-  have s := log_le_self (sqrt_nonneg m)
-  rw [log_sqrt m.cast_nonneg] at s
-  grw [W.ent_mul_le_hull (pow_mem (conj_full R x φ) m) f (one_le_pow₀ m1) b]
-  rw [Sys.rank_pow, show (R.conj φ X).rank = X.rank from Sys.rank_map (σ := R.act φ) R.le o, ← inv_pow, log_pow, log_pow, ← mul_assoc,
-    div_mul_cancel₀ _ (by positivity)]
-  push_cast
-  linarith [mul_le_mul_of_nonneg_left s (by positivity : (0 : ℝ) ≤ C + 1),
-    le_mul_of_one_le_right (by positivity : 0 ≤ 1 + (n + 1) * log X.rank⁻¹) (one_le_sqrt.2 m1)]
-
-theorem exists_ent_mul_le (p : 0 < r) (e : 0 < ε) : ∃ δ > 0, ∀ (W : Weight R.const R.field) {A}, W.field A → r ≤ exc ⊤ A → W A A ≤ δ →
-    ∀ M ∈ fullSystems R.field, W.ent (sys ⊤ A * M) ≤ W.ent M + ε := by
-  obtain ⟨n, l⟩ := exists_nat_one_div_lt (half_pos (mul_pos e p))
-  refine ⟨ε * r / 2 / (n + 1), by positivity, fun W A a b c M m => ?_⟩
-  have q := p.trans_le b
-  have n1 : (1 : ℝ) ≤ n + 1 := by simp
-  have h := mul_le_mul c (log_le_self (zero_le_one.trans n1)) (log_nonneg n1) (by positivity)
-  rw [div_mul_cancel₀ _ (by positivity)] at h
-  grw [W.ent_mul_le (W.le a) a q m le_rfl n1, div_one, div_one, h, l, b, log_one]
-  exact le_of_eq (by field_simp; ring)
-
 variable {R} {s : Finset Φ} {ψ : Profile G} {C : Ω.Sub Unit} {T : Set Site}
 
 noncomputable def localWeight (e : R.Cells s ψ) : Weight R.const R.field :=

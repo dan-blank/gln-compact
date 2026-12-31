@@ -481,10 +481,6 @@ def TwistedLocalLFactor (φ : CD S n) (P : ∀ v, Cl (ptV k v) → Polynomial �
   ((φ.D v).map fun a => evq v.1 (P v a) s).prod⁻¹
 def PartialEpsilonFactor (φ : CD S n) (ε : ∀ v, Cl (ptV k v) → ℂ → ℂ) (s : ℂ) : ℂ :=
   ∏ᶠ v : {v // v ∉ S}, ((φ.D v).map fun a => ε v a s).prod
-def FunctionalEquationCondition (φ : CD S n) (x₀ : ℝ) (τ : Cusp k (Fin N)) (aa bb H E : ℂ → ℂ) : Prop := Differentiable ℂ E ∧ RankinSelbergTheory.Poly E ∧
-  ∀ P Pd ε, φ.LE τ P Pd ε → ∃ D Ep : ℂ → ℂ, ContinuousOn D {s | x₀ ≤ s.re} ∧ ContinuousOn Ep {s | x₀ ≤ s.re} ∧
-    ∀ s : ℂ, x₀ ≤ s.re → D s ≠ 0 ∧ Ep s ≠ 0 ∧ Ep s = PartialEpsilonFactor φ ε (1 - s) ∧ HasProd (TwistedLocalLFactor φ P s) (E s) ∧
-      HasProd (TwistedLocalLFactor φ Pd s) (D s) ∧ E (1 - s) * bb (1 - s) = aa (1 - s) * H s * Ep s * D s
 def gLim (aa bb H : ℂ → ℂ) (s : ℂ) : ℂ :=
   limUnder (𝓝[>] (0 : ℝ)) fun t : ℝ => aa (1 - (s + t)) * H (s + t) / bb (1 - (s + t))
 theorem ev_ne {bb : ℂ → ℂ} (hb : Differentiable ℂ bb) (hb0 : bb ≠ 0) (s : ℂ) :
@@ -510,14 +506,6 @@ def FunctionalEquationOffDiscrete (φ : CD S n) (x₀ : ℝ) (τ : Cusp k (Fin N
     (∀ s : ℂ, x₀ ≤ s.re → D s ≠ 0 ∧ Ep s ≠ 0 ∧ Ep s = PartialEpsilonFactor φ ε (1 - s) ∧ HasProd (TwistedLocalLFactor φ P s) (E s) ∧
       HasProd (TwistedLocalLFactor φ Pd s) (D s)) ∧
     ∀ᶠ s in codiscrete ℂ, x₀ ≤ s.re → E (1 - s) * bb (1 - s) = aa (1 - s) * H s * Ep s * D s
-theorem FunctionalEquationCondition.w {φ : CD S n} {x₀ : ℝ} {τ : Cusp k (Fin N)} {aa bb H E : ℂ → ℂ} (h : FunctionalEquationCondition φ x₀ τ aa bb H E) :
-    FunctionalEquationOffDiscrete φ x₀ τ aa bb H E := by
-  obtain ⟨h1, h2, h⟩ := h
-  refine ⟨h1, h2, fun P Pd ε hl => ?_⟩
-  obtain ⟨D, Ep, hD, hE, h⟩ := h P Pd ε hl
-  refine ⟨D, Ep, hD, hE, fun s hs => ?_, Eventually.of_forall fun s hs => (h s hs).2.2.2.2.2⟩
-  obtain ⟨a1, a2, a3, a4, a5, -⟩ := h s hs
-  exact ⟨a1, a2, a3, a4, a5⟩
 theorem ev_ne_of_codiscrete {P : ℂ → Prop} (h : ∀ᶠ u in codiscrete ℂ, P u) (x : ℂ) : ∀ᶠ u in 𝓝[≠] x, P u := by
   have := (mem_codiscreteWithin.1 h) x (Set.mem_univ x)
   rw [Filter.disjoint_principal_right] at this

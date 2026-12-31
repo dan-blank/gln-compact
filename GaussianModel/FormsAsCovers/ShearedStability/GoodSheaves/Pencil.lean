@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.ShearedStability.GoodSheaves.SlopeInterval
+import GaussianModel.FormsAsCovers.ShearedStability.GoodSheaves.PencilLayers
 import GaussianModel.FormsAsCovers.ShearedStability.GoodSheaves.SectionSpan
 import GaussianModel.FormsAsCovers.ShearedStability.MapToLine
 

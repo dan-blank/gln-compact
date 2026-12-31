@@ -72,69 +72,6 @@ theorem supports : ∃ (n : ℕ) (C : ℝ≥0) (κ : Fin (r + 1) → ℝ), ∀ {
     (mem_near (Set.mem_singleton a) (k + K.tw 1) (by module)) (congrArg₂ (rank · _ T μ ·) (sub_add_eq_add_sub ..) ?_).le) _)
   exact prod_induction s (fun f => ρ.copy f = f) (by simp +contextual) (by simp) fun j _ => (mem j).2
 
-theorem pieces : ∃ (n : ℕ) (C : ℝ≥0) (κ : Fin (r + 1) → ℝ), ∀ {G A Λ ι : Type} [AddCommGroup G] [Ring A] [Ring Λ] [Fintype ι] {𝒜 : Graded G A}
-    (x : 𝒜.Axes r) (ρ : x.Room R) (μ : Gauge Λ) (𝒦 : Set (𝒜.Mod Λ)) (s : ι → Subring.center A) (D : ι → G), x.IsRegular → ρ.Closed 𝒦 →
-    (∀ j, (s j).1 ∈ 𝒜.deg (D j) ∧ ρ.copy (s j) = s j ∧ D j ∈ x.ball w) → ∀ {S T : 𝒜.Mod Λ} (φ : S.Hom T),
-    S ∈ x.torsion μ 𝒦 n → T ∈ x.torsion μ 𝒦 n → ∃ P ∈ x.torsion μ 𝒦 (w + r), ∃ Q ∈ x.torsion μ 𝒦 (w + r),
-    (∀ j, P.Kills .univ (D j) (s j) ∧ Q.Kills .univ (D j) (s j)) ∧ ∀ a ∈ x.ball w,
-    ‖T.len μ a - S.len μ a - ∑ i, κ i * (Q.len μ (a + i.1 • x.unit) - P.len μ (a + i.1 • x.unit))‖ₑ ≤ C * ∑ j, ⨆ b ∈ x.near n {a},
-      μ ((φ (b - D j)).ker.map (S.act _ b (s j))) ⊥ + μ (T.act (b - D j) b (s j)).range (φ b).range := by
-  obtain ⟨c, ends⟩ := Theta.exists_ends R r
-  obtain ⟨k, n₁, killing⟩ := exists_killing r c (w + r + r + 1)
-  obtain ⟨n₂, C, two⟩ := exists_two r c (n₁ + w + r)
-  obtain ⟨K, lin, ends⟩ := ends (n₁ + n₂)
-  obtain ⟨κ, n, _, product⟩ := exists_product lin (n₂ + w + r + k)
-  refine ⟨n, (∑ i, ‖κ i‖₊) * ((r + 1) * (C * (card (K.cx.V 1) + card (K.cx.V 2)))), κ, fun {G A Λ ι _ _ _ _ 𝒜} x ρ μ 𝒦 s D reg closed mem S T φ t₁ t₂ => ?_⟩
-  obtain ⟨H, her⟩ := ends x ρ reg
-  obtain ⟨r₁, l₁⟩ := product H t₁.2.1; replace l₁ := l₁ μ t₁.2.2
-  obtain ⟨r₂, l₂⟩ := product H t₂.2.1; replace l₂ := l₂ μ t₂.2.2
-  obtain ⟨P, Q, eq, all⟩ := two (H.hom φ) (hereditary her) (r₁.mono window_mono) (r₂.mono window_mono)
-  have st := closed.stable.back (H := H)
-  have key (X) (m : X ∈ [P, Q]) : ∃ Y ∈ x.torsion μ 𝒦 (w + r), (∀ j, Y.Kills .univ (D j) (s j)) ∧ ∀ a ∈ x.ball w, ∀ i : Fin (r + 1), X.length μ (a + i.1 • x.unit) ≠ ⊤ ∧
-      ∃ v, X.length μ (a + i.1 • x.unit) = v + Y.length μ (a + i.1 • x.unit) ∧ v ≤ (r + 1) * ∑ j, C * ((card (K.cx.V 1) + card (K.cx.V 2)) * ⨆ b ∈ x.near n {a},
-        μ ((φ (b - D j)).ker.map (S.act _ b (s j))) ⊥ + μ (T.act (b - D j) b (s j)).range (φ b).range) := by
-    obtain ⟨reg, cl, bound⟩ := all X m
-    have fin (a) (i : a ∈ x.ball (w + r)) : X.length μ a ≠ ⊤ := by
-      refine ne_top_of_le_ne_top (ENNReal.mul_ne_top (by simp) (iSup_ne_top fun b j => ?_)) (le_of_eq_of_le (by rw [sub_zero, rank_one]) (bound μ a 0 1))
-      have j : b ∈ x.ball (n₂ + w + r + k) := near_subset (Set.singleton_subset_iff.2 i) (by omega) j
-      exact ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨(l₁ b j).1, (l₂ b j).1⟩) (add_le_add (μ.mono_left le_top) (μ.mono le_top bot_le))
-    obtain ⟨M, u, h⟩ := killing (central H <| toCentral _ <| mem · |>.1) (hereditary her) (reg.mono window_mono) fun j => widen (x := x) (mem j).2.2
-    obtain ⟨Y, tor, kills, eq⟩ := exists_killed (x := x) (μ := μ) (w := w + r) (T := back H M.quot) closed.stable
-      ⟨st.quotient (cl _ st (mem_back closed t₁.1) (mem_back closed t₂.1)) _, regular_back ((u.mono (window_mono (x := H.axes))).quot (reg.mono window_mono)),
-        fun a i => (ENNReal.add_ne_top.1 (((M.short a).length μ).symm.trans_ne (fin a i))).2⟩ (toCentral _ <| mem · |>.1) fun j a i => Quot.ind fun z => by
-        rw [back_act (toCentral _ (mem j).1).maps]; exact (Submodule.Quotient.mk_eq_zero _).2 ((h a i).1 j ⟨z, rfl⟩)
-    refine ⟨Y, tor, kills, fun a m i => ⟨fin _ (move m i), _, ((M.short _).length μ).trans (congrArg _ (eq _ (move m i)).symm),
-      (M.length_mod μ).trans_le (((h _ (move (x := x) m i)).2 μ).trans (mul_le_mul_right (sum_le_sum fun j _ => (bound ..).trans (mul_le_mul_right (iSup₂_le ?_) _)) _))⟩⟩
-    intro b o
-    replace o : b ∈ x.near (r + k + n₂) {a} := near_near (x := x) (m := r + k) (Set.singleton_subset_iff.2 (mem_near (Set.mem_singleton a) (i + k) (by simp; module))) le_rfl o
-    have d : (s j).1 ∈ 𝒜.deg (b - (b - D j)) := cast (mem j).1
-    rw [add_mul]
-    refine add_le_add ((map_act_le μ d (J := (φ _).ker) fun z e => congrFun (congrArg (entries H T _) e)).trans (mul_le_mul_right ?_ _))
-      ((generate_le μ (T.act (b - D j + K.tw 2 • x.unit) _ (ρ.copy (s j))).range (φ _).range ?_ fun y k => ?_).trans (mul_le_mul_right ?_ _))
-    · rw [(mem j).2.1, sub_add_eq_add_sub]
-      exact le_iSup₂_of_le _ (near_near (n := (K.tw 1).natAbs) le_rfl (by omega) (mem_near o (K.tw 1) rfl)) le_self_add
-    · rintro _ ⟨z, rfl⟩; obtain ⟨z, rfl⟩ := generate_surjective z; exact ⟨_, fun i => ⟨z i, rfl⟩, (act_generate d z).symm⟩
-    · choose z e using k; exact ⟨_, (hom_generate φ z).trans (congrArg _ (funext e))⟩
-    · rw [(mem j).2.1, sub_add_eq_add_sub]
-      exact le_iSup₂_of_le _ (near_near (n := (K.tw 2).natAbs) le_rfl (by omega) (mem_near o (K.tw 2) rfl)) le_add_self
-  obtain ⟨P', p, kp, hp⟩ := key P (by simp)
-  obtain ⟨Q', q, kq, hq⟩ := key Q (by simp)
-  refine ⟨P', p, Q', q, fun j => ⟨kp j, kq j⟩, fun a m => ?_⟩
-  rw [(l₁ a (widen m)).2, (l₂ a (widen m)).2, ENNReal.coe_mul, mul_assoc]
-  simp only [← sum_sub_distrib, ← mul_sub]
-  refine enorm_sum_mul fun i _ => ?_
-  obtain ⟨f, u, e, b⟩ := hp a m i
-  obtain ⟨f', v, e', b'⟩ := hq a m i
-  refine le_of_eq_of_le (congrArg _ ?_) ((enorm_sub_toReal b' b).trans_eq (by simp only [← mul_sum]; push_cast; ring))
-  have o : a + i.1 • x.unit ∈ x.ball (w + r) := move m i
-  have : (H.mod T).length μ (a + i.1 • x.unit) + P.length μ (a + i.1 • x.unit) = (H.mod S).length μ (a + i.1 • x.unit) + Q.length μ (a + i.1 • x.unit) := by
-    rw [Mod.length.eq_1 (H.mod T), Mod.length.eq_1 (H.mod S), ← μ.range_add_ker (H.hom φ _), ← μ.add_of_le (le_top (a := (H.hom φ _).range)) bot_le, add_right_comm, eq μ _ (widen (x := x) o)]; ring
-  replace this := congrArg ENNReal.toReal this
-  rw [ENNReal.toReal_add (l₂ _ (widen o)).1 f, ENNReal.toReal_add (l₁ _ (widen o)).1 f'] at this
-  rw [e, ENNReal.add_ne_top] at f; rw [e', ENNReal.add_ne_top] at f'
-  rw [e, e', ENNReal.toReal_add f.1 f.2, ENNReal.toReal_add f'.1 f'.2] at this
-  simp only [len]; linear_combination this
-
 theorem count_le : ∃ (n : ℕ) (C : ℝ≥0), ∀ {G A Λ ι : Type} [AddCommGroup G] [Ring A] [Ring Λ] {𝒜 : Graded G A} (x : 𝒜.Axes r)
     (ρ : x.Room R) (μ : Gauge Λ) (𝒦 : Set (𝒜.Mod Λ)) {J : ℕ} (s : Fin J → Subring.center A) (D : Fin J → G) (c : G →₀ ℝ) (grid : Finset ι) (g : ι → G) (α : ℝ≥0∞),
     x.IsRegular → ρ.Closed 𝒦 → (∀ j, (s j).1 ∈ 𝒜.deg (D j) ∧ ρ.copy (s j) = s j) → x.Narrow D → ↑c.support ⊆ x.ball w → (∀ a ∈ grid, g a ∈ x.ball w) →

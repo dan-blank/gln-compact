@@ -71,8 +71,6 @@ theorem fieldAt_K (m : T ∈ v.frames) (f : U.Fixes ψ) : v.fieldAt U (T.K v.pt 
 
 theorem fieldAt_le_field (U) : v.fieldAt U ≤ v.field := v.fieldAt_le.2 ⟨v.const_le, fun _ m ψ _ => v.field_K m ψ⟩
 
-theorem fieldAt_anti (l : U' ≤ U) : v.fieldAt U ≤ v.fieldAt U' := v.fieldAt_le.2 ⟨v.const_le_fieldAt _, fun _ m _ f => v.fieldAt_K m (f.anti l)⟩
-
 @[simp] theorem fieldAt_bot : v.fieldAt ⊥ = v.field :=
   (v.fieldAt_le_field _).antisymm (v.field_le.2 ⟨v.const_le_fieldAt _, fun _ m _ => v.fieldAt_K m Level.bot_fixes⟩)
 

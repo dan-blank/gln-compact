@@ -1,4 +1,4 @@
-import GaussianModel.Arakelov.MatrixModules.LocalSummands
+import GaussianModel.Arakelov.GradedModules.KoszulEstimates
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

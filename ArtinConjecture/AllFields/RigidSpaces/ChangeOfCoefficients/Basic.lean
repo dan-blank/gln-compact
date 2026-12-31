@@ -79,16 +79,6 @@ def free (r : ℕ) : C.F.obj (.of A (Fin r → A)) ≅ .of B (Fin r → B) where
     dsimp only at this
     simp [this, Pi.single_apply]
 
-open TensorProduct in
-theorem tens_surjective (s : Function.Surjective φ) [Module.Projective A M] : Function.Surjective ((tens φ).F.map (X := M) (Y := N)) := by
-  letI := φ.toAlgebra
-  have (f : B ⊗[A] M →ₗ[B] B ⊗[A] N) : ∃ g : M →ₗ[A] N, g.baseChange B = f := by
-    obtain ⟨g, hg⟩ := Module.projective_lifting_property (mk A B N 1) (f.restrictScalars A ∘ₗ mk A B M 1) (mk_surjective A N B s)
-    exact ⟨g, by ext m; exact congr($hg m)⟩
-  intro f
-  obtain ⟨g, hg⟩ := this f.hom
-  exact ⟨ModuleCat.ofHom g, ModuleCat.hom_ext hg⟩
-
 theorem mem_iff_sum {M : Type} [AddCommGroup M] [Module A M] {n : ℕ} (g : Fin n → A) (m : M) :
     m ∈ Ideal.span (Set.range g) • (⊤ : Submodule A M) ↔ ∃ u : Fin n → M, ∑ k, g k • u k = m := by
   refine ⟨fun hm => ?_, ?_⟩
@@ -99,26 +89,6 @@ theorem mem_iff_sum {M : Type} [AddCommGroup M] [Module A M] {n : ℕ} (g : Fin 
     exact ⟨a + b, by simp [Finset.sum_add_distrib]⟩
   · rintro ⟨u, rfl⟩
     exact sum_mem fun k _ => Submodule.smul_mem_smul (Ideal.subset_span ⟨k, rfl⟩) trivial
-
-theorem mem_of_range [Module.Projective A M] {I : Ideal A} (fg : I.FG) (f : M ⟶ N) (h : ∀ m, f.hom m ∈ I • (⊤ : Submodule A N)) :
-    f ∈ I • (⊤ : Submodule A (M ⟶ N)) := by
-  obtain ⟨n, g, rfl⟩ := Submodule.fg_iff_exists_fin_generating_family.1 fg
-  let p : (Fin n → N) →ₗ[A] N := ∑ k, g k • LinearMap.proj k
-  obtain ⟨u, hu⟩ := Module.projective_lifting_property p.rangeRestrict
-    (f.hom.codRestrict _ fun m => by simpa [p] using (mem_iff_sum g _).1 (h m)) p.surjective_rangeRestrict
-  refine (mem_iff_sum g _).2 ⟨fun k => ModuleCat.ofHom (LinearMap.proj k ∘ₗ u), ?_⟩
-  ext m
-  have : p (u m) = f.hom m := congr(($hu m).1)
-  simpa [p] using this
-
-open TensorProduct in
-theorem tens_ker (s : Function.Surjective φ) (f : M ⟶ N) (h : (tens φ).F.map f = 0) (m : M) :
-    f.hom m ∈ RingHom.ker φ • (⊤ : Submodule A N) := by
-  letI := φ.toAlgebra
-  have h : (1 : B) ⊗ₜ[A] f.hom m = 0 := congr(($h).hom ((1 : B) ⊗ₜ[A] m))
-  have e : B →ₐ[A] A ⧸ RingHom.ker φ := (Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId A B) s).symm.toAlgHom
-  have := congr(quotTensorEquivQuotSMul N (RingHom.ker φ) (e.toLinearMap.rTensor N $h))
-  simpa using this
 
 theorem rankAt_iff {x : A →+* B} {Y Y' : Cx A} {f : Y ⟶ Y'} {i : ℤ} {r : ℕ} (e : M ≅ .of A (Fin r → A)) : RankAt x f i r ↔
     ∃ h : A, IsUnit (x h) ∧ ∃ (a : Y.X i ⟶ Y'.X (i - 1)) (b : Y.X (i + 1) ⟶ Y'.X i) (s : Y.X i ⟶ M) (t : M ⟶ Y'.X i),

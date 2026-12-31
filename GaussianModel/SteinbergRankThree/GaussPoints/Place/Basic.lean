@@ -11,8 +11,6 @@ variable [Datum] {Z : Flow} {K : Lin} [Tensor K] [Complete K] {W : Weil Z} {σ :
 
 namespace Place
 
-theorem tendsto_p : Tendsto (fun x : Place W σ => x.p) (sound W σ) atTop := tendsto_comap.mono_left inf_le_left
-
 theorem mem_pairs {φ : Z × Addrˣ} : φ ∈ x.pairs ↔ φ ∈ W.pairs ∧ ∃ j : ℤ, φ.1 = x.θ ^ j :=
   and_congr_right' (exists_congr fun _ => eq_comm)
 
@@ -24,12 +22,6 @@ theorem moves (o : y.Ordinary x.𝒟.emb x.s) (j : ℤ) : W.Moves (x.frobPair ^ 
   rw [map_zpow] at this; convert this using 2
   simp [Weil.Local.pair, x.val_θ]
 
-theorem red_zpow (j : ℤ) (X : K.Sub ι) : red (x.old (σ (x.θ ^ j) X)) = red (x.old X) := by
-  induction j using Int.induction_on with
-  | zero => simp [σ.one_apply]
-  | succ j h => rw [zpow_add_one, σ.mul_apply, x.red_θ, h]
-  | pred j h => rw [← x.red_θ, ← σ.mul_apply, ← zpow_add_one, sub_add_cancel, h]
-
 end Place
 
 namespace Setting
@@ -39,8 +31,6 @@ theorem ρ_eq (g : Gt) (X : 𝓢.F.Sub ι) : 𝓢.ρ.toAction g X = 𝓢.v.act g
   𝓢.emb_ext _ ((𝓢.v.act g).after (.id _) fun _ _ _ => 𝓢.field_eq.ge trivial)
     (fun X => (𝓢.ρ.const g (𝓢.const_self X)).trans (𝓢.v.act_const g (𝓢.const_self X)).symm)
     (fun X => (𝓢.act_original _ X).trans ((congrArg _ (𝓜.act_translate (g := g) rfl X)).trans (𝓢.toOver.act_original g X).symm)) X
-
-theorem toAction_baseChange_eq_baseChange_act (g : Gt) (X : 𝓜.Fn.Sub ι) : 𝓢.ρ.toAction g (𝓢.old X) = 𝓢.old (𝓜.v.act g X) := by rw [ρ_eq, Over.act_original]
 
 theorem exists_sym (φ : x.pairs) : ∃ f : 𝓢.v.toGround.Hom 𝓢.v.toGround (scaling φ.1), f.emb = (𝓢.act φ).toPartialFieldEmb _ ∧
     ∀ T ∈ 𝓢.v.frames, ∀ ψ, 𝓢.act φ (T.K 𝓢.v.pt ψ) = (f.frame T).K 𝓢.v.pt ((scaling φ.1).app ψ) := by
@@ -64,13 +54,6 @@ def Takes (y : CMPoint) (A : 𝓢.F.Sub ι) (Y : x.L.Sub ι) : Prop :=
 
 variable (x) in
 def _root_.SteinbergRankThree.Gauss.Place.Fixes (y : CMPoint) : Prop := ∀ φ : x.pairs, ∃ y', W.Moves φ.1 y y'
-
-theorem _root_.SteinbergRankThree.Gauss.Place.Fixes.of_ordinary (o : y.Ordinary x.𝒟.emb x.s) : x.Fixes y := fun φ => by
-  obtain ⟨j, e⟩ := (Place.mem_pairs.1 φ.2).2
-  obtain ⟨⟨⟨z, h⟩, m⟩, rfl⟩ := mul_left_surjective (x.frobPair ^ j) φ
-  obtain rfl : z = 1 := by simpa using e
-  let g : Gt := ⟨h, Weil.one_mem_pairs.1 m.1⟩
-  exact ⟨g⁻¹ • y, (Place.moves o j).mul (by simpa using W.moves_one g (g⁻¹ • y))⟩
 
 theorem _root_.SteinbergRankThree.Gauss.Place.Fixes.moves {φ : x.pairs} (f : x.Fixes y) (m : W.Moves φ.1 y y') : x.Fixes y' := fun ψ =>
   (f (φ * ψ)).imp fun _ h => by simpa using m.inv.mul h
@@ -132,45 +115,6 @@ theorem exists_takes_baseChange {X} (r : X ∈ 𝓜.v.regular) (y) : ∃ Y, 𝓢
 
 theorem regular_baseChange {X} (r : X ∈ 𝓜.v.regular) : 𝓢.Regular (𝓢.old X) := fun y _ => (exists_takes_baseChange r y).elim fun _ h => ⟨_, h⟩
 
-theorem Regular.type_moves {A : 𝓢.F.Sub Unit} (r : 𝓢.Regular A) (f : x.Fixes y) (m : W.Moves φ.1 y y') (e : φ.1.1 = x.θ ^ j) (Y) :
-    (𝓢.cm y').type (𝓢.act φ A, red (𝓢.incl (x.frob j Y))) = (𝓢.cm y).type (A, red (𝓢.incl Y)) := by
-  obtain ⟨X, t⟩ := r y f
-  simp only [Fibre.Rat.type, cm_apply, t.val, (t.moves m e).val, ← 𝓢.scales.res_red, ← (x.frob_scales j).res_red]
-  exact (𝓢.scales.res.excess_hom_eq ..).trans (((x.frob_scales j).res.excess_hom_eq ..).trans (𝓢.scales.res.excess_hom_eq ..).symm)
-
-theorem Regular.cm_smul (r : 𝓢.Regular A) (f : x.Fixes y) (g : Gt) : (𝓢.cm (g • y)).x A = (𝓢.cm y).x (𝓢.ρ.toAction g A) := by
-  obtain ⟨X, t⟩ := r _ (f.smul g)
-  have h := (t.moves (φ := x.shift g) (W.moves_one g y) (zpow_zero _).symm).val
-  rw [x.frob_zero, ← t.val] at h; exact congrArg (fun X => red X) h.symm
-
-theorem cm_moves {X} (r : X ∈ 𝓜.v.regular) (m : W.Moves φ.1 y y') : (𝓢.cm y').x (𝓢.act φ (𝓢.old X)) = (𝓢.cm y).x (𝓢.old X) := by
-  obtain ⟨Y, t⟩ := exists_takes_baseChange (𝓢 := 𝓢) r y
-  obtain ⟨j, e⟩ := (Place.mem_pairs.1 φ.2).2
-  simp only [cm_apply, t.val, (t.moves m e).val, x.frob_compat_base, ← 𝓢.scales.res_red, Place.red_zpow]
-
-theorem exists_finite (A : 𝓢.F.Sub Unit) {ε : ℝ} (p : 0 < ε) : ∃ B, dist A B < ε ∧ ∀ N, 𝓢.V.const N → 0 < exc N B → 𝓢.V.Finite (sys N B) :=
-  (𝓢.v.tower.exists_finite (𝓢.field_eq.ge trivial) p).imp fun _ => And.right
-
 end Setting
-
-theorem eventually_sound (𝓜 : Model W σ) (t) : ∀ᶠ x in sound W σ, ∀ (𝓢 : Setting 𝓜 x) (Ω : Lin) [Tensor Ω] [ValuedField Ω] (e : SitedFieldEmbedding 𝓢.B.κ Ω)
-    (ξ ξ' : Galois.Point 𝓢.F Ω), (∀ X Y : 𝓢.B.κ.Sub Unit, red (e (X ⊔ Y)) = red (e X) ⊔ red (e Y)) →
-      (∀ X : 𝓢.F.Sub Unit, 𝓢.V.const X → ξ X = e (𝓢.B.c X)) → (∀ X : 𝓢.F.Sub Unit, 𝓢.V.const X → ξ' X = e (𝓢.B.c X)) →
-        𝓜.Sound t (fun X => ξ (𝓢.old X)) fun X => ξ' (𝓢.old X) := by
-  obtain ⟨ε, p, small⟩ := exists_pos_mul_lt one_pos (t.2 : ℝ)
-  have h (X Y : K.Sub Unit) : ∀ᶠ x : Place W σ in sound W σ, ∀ z, exc X Y ≤ exc (red (x.old (σ z X))) (red (x.old (σ z Y))) + ε :=
-    mem_inf_of_right (mem_iInf_of_mem X (mem_iInf_of_mem Y (mem_iInf_of_mem ε (mem_iInf_of_mem p (mem_principal_self _)))))
-  filter_upwards [t.1.eventually_all.2 fun X _ => t.1.eventually_all.2 fun Y _ => h (𝓜.const.invOn X) (𝓜.const.invOn Y)] with x h 𝓢 Ω _ _ e ξ ξ' triv c c'
-  refine ⟨(ξ.comp 𝓢.old.toPoint).isValue, (ξ'.comp 𝓢.old.toPoint).isValue, fun X => ?_, fun φ X a Y b k l => ?_⟩
-  · rw [𝓢.const_compatibility, c _ (𝓢.const_self _), c' _ (𝓢.const_self _)]
-  have h := h X a Y b φ.1.1
-  obtain ⟨X, rfl⟩ := 𝓜.const.range_apply.1 (𝓜.const_eq.le k)
-  obtain ⟨Y, rfl⟩ := 𝓜.const.range_apply.1 (𝓜.const_eq.le l)
-  have r (X : x.L.Sub Unit) : ξ (𝓢.const X) = e (𝓢.scales.res (red X)) := by rw [c _ (𝓢.const_self _), 𝓢.c_const, 𝓢.scales.res_red]
-  refine (mul_le_mul_of_nonneg_left ?_ t.2.cast_nonneg).trans small.le
-  simp only [𝓜.act_const, 𝓢.const_compatibility, r]
-  rw [← triv, red.rk_eq, e.rk_eq, ← 𝓢.scales.res.map_sup, 𝓢.scales.res.rk_eq, ← 𝓜.const.map_sup, 𝓜.const.rk_eq]
-  simp only [SitedFieldEmbedding.invOn_apply, exc, red.rk_eq, x.old.rk_eq, (σ _).rk_eq] at h
-  linarith
 
 end SteinbergRankThree.Gauss

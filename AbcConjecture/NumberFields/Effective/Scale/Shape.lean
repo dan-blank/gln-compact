@@ -1,10 +1,8 @@
-import AbcConjecture.NumberFields.AlgebraAtPrime.KoszulMembership
-import AbcConjecture.NumberFields.AlgebraAtPrime.FirstStage
-import AbcConjecture.Foundations.WittJets.WittPolynomials.DiagonalLocus.BinaryForms
+import AbcConjecture.NumberFields.Foundations.NumberFieldDefs
+import AbcConjecture.Foundations.WittJets.WittPolynomials.PowerLocus.MonomialFactors
 import AbcConjecture.NumberFields.FieldSide.HouseCalculus
 import AbcConjecture.NumberFields.FieldSide.FractionHeight
 import AbcConjecture.NumberFields.FieldSide.ApproximateUnit
-import AbcConjecture.NumberFields.FieldSide.LetterMap
 import AbcConjecture.NumberFields.IntegralCoordinates.WittHensel
 import AbcConjecture.NumberFields.Calculus.RelativeDimensionLowerBound
 import AbcConjecture.NumberFields.Calculus.GridVanishing
@@ -14,7 +12,9 @@ import AbcConjecture.NumberFields.Calculus.PlaceFormPowers
 import AbcConjecture.NumberFields.Calculus.TaylorExpansionModuloGrid
 import AbcConjecture.NumberFields.Calculus.LastStageVanishing
 import AbcConjecture.NumberFields.LiouvilleRule.WordsAndMirrors
-import AbcConjecture.NumberFields.LiouvilleRule.LimitOfTowers
+import AbcConjecture.NumberFields.LiouvilleRule.FrameBasic
+import AbcConjecture.Foundations.WittJets.LiouvillePoints.Frame
+import AbcConjecture.Foundations.WittJets.LiouvillePoints.LimitStructure
 import AbcConjecture.NumberFields.Effective.Correspondence.Count
 import AbcConjecture.NumberFields.Effective.Correspondence.Psi
 import AbcConjecture.NumberFields.Effective.Correspondence.Situation

@@ -103,10 +103,6 @@ theorem len {Λ W Ω : Type} [Ring Λ] [AddCommGroup W] [Module Λ W] [Finite Ω
 theorem unique (h' : IsModel X ν τ 𝓡 π') : ∃ k, Conjugates 𝓡.all k (fun a b s => (π a b s).1) fun a b s => (π' a b s).1 :=
   let ⟨k, e⟩ := h.comes.unique h'.comes; ⟨(units X <| k ·), fun _ _ _ m => conjugates_iff.2 (e m)⟩
 
-theorem conj {k} (e : Conjugates 𝓡.all k (fun a b s => (π a b s).1) fun a b s => (π' a b s).1) : IsModel X ν τ 𝓡 π' := by
-  obtain ⟨k, rfl⟩ := (units X).surjective.comp_left k
-  exact ⟨h.le, h.comes.conj k fun _ _ _ m => conjugates_iff.1 (e m)⟩
-
 theorem map {γ : ℕ → X.F →ₒ X.F} {auto : ∀ n, IsAuto K (γ n)} {c : ℚ} {pos : 0 < c} (above : ∀ n, X.tower.Above (X.tower.map (auto n) pos))
     (e : ∀ a b, ∀ s' ∈ 𝓡'.sec (b - a), ∃ s ∈ 𝓡.sec (c * b - c * a), termwise γ s = s' ∧ termwise γ (π (c * a) (c * b) s).1 = (π' a b s').1) :
     IsModel X (ν * c ^ d) (τ / c) 𝓡' π' := by

@@ -1,4 +1,4 @@
-import GaussianModel.QuaternionForms.Walls.Main
+import GaussianModel.QuaternionForms.Walls.Product.Factors
 
 noncomputable section
 namespace QuaternionForms.Walls.Circles

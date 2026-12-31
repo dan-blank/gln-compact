@@ -49,7 +49,4 @@ structure IsPlaneCurve (ξ : CombOver W n) (κ : ℝ) {A σ : Type} [Fintype A] 
     c.fib (t : JetTheory.Kb p) = ξ Z (rowShear α γ t' w) e ∧
       nrm (ξ Z w e) ^ 2 ≤ c.con (t : JetTheory.Kb p) (ξ Z (rowShear α γ t' w) e)
 
-def planePart {σ : Type} [DecidableEq σ] (α γ : σ) (a : σ × Fin n → ℝ≥0) : σ × Fin n → ℝ≥0 := fun x =>
-  if x.1 = α ∨ x.1 = γ then a x else 0
-
 end AbcNumberFields.DegreeFree.Continued.Curve

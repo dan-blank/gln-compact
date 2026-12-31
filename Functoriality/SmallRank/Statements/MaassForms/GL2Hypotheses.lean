@@ -33,15 +33,6 @@ def IsWeightZeroEigenfunction (lam : ℂ) (φ : AdelicGL2NormOne F S0 → ℂ) :
   ∀ h y, IsRealPlaceLift h y → φ (g * y) = f (h • UpperHalfPlane.I)
 end glob
 
-open SymmetricPowerDeduction SymmetricPowerDeduction.AutomorphicData in
-def RealPlaceDictionary {W : AutomorphicData} (D : AutomorphicComparison.AutomorphicDictionary W) : Prop := ∀ (v₀ : TotallyRealFieldFinitePlace RatAsTotallyRealField) (ρ : CuspFin RatAsTotallyRealField.K {v₀} (Fin 2))
-  (φ : AdelicGL2NormOne RatAsTotallyRealField.K {v₀} → ℂ) (lam : ℂ) (w : TotallyRealFieldInfinitePlace RatAsTotallyRealField), IsBoundedCuspFormGL2 φ → IsWeightZeroEigenfunction lam φ →
-  (∃ ψ ∈ ρ.ρ, ∫ g in ρ.m.D, φ g * starRingEnd ℂ (ψ g) ∂ρ.m.μ ≠ 0) → ∃ (ε ε' : Bool) (s₁ s₂ : ℂ),
-    toRealWeilRep (reP (W.par ((D.cusp RatAsTotallyRealField v₀).cusp ρ 0)) w) = ({(ε, s₁), (ε', s₂)}, 0) ∧
-    lam = 1 / 4 - ((s₁ - s₂) / 2) ^ 2
-
-def SelOf : Prop := ∀ (W : SymmetricPowerDeduction.AutomorphicData) (D : AutomorphicComparison.AutomorphicDictionary W), (∀ v₀, GL2CuspidalDiscreteInnerProduct RatAsTotallyRealField.K {v₀}) → RealPlaceDictionary D →
-  SymmetricPowerDeduction.RamanujanSelbergRankTwo W → Selberg
 section loc
 variable {F : Type} [Field F] [NumberField F]
 def al (A : Type) [Field A] [CharZero A] (p : ℕ) (hp : p.Prime) : Option (Fin p) → GL (Fin 2) A

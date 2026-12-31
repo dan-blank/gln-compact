@@ -166,12 +166,9 @@ instance : Adic (subst s) := by by_cases p : 0 < ord s; exacts [(scales_subst p)
 
 @[simp] theorem subst_self : subst (t F) = .id _ := hom_ext (by simp) (by simp)
 
-theorem subst_comp_subst (p : 0 < ord s) (q : 0 < ord u) : (subst s).comp (subst u) = subst ((subst s).scalar u) := hom_ext (by simp) (by simp [p, q])
 theorem map_comp_subst (φ : F →ₒ F') (s) : (map φ).comp (subst s) = (subst ((map φ).scalar s)).comp (map φ) := by
   by_cases p : 0 < ord s
   exacts [hom_ext (by simp) (by simp [p]), by rw [subst_of_not_ord_pos p, subst_of_not_ord_pos (by rwa [ord_map])]; rfl]
-
-theorem map_subst (φ : F →ₒ F') (s X) : map φ (subst s X) = subst ((map φ).scalar s) (map φ X) := DFunLike.congr_fun (map_comp_subst φ s) X
 
 theorem coeff_zero_subst (p : 0 < ord s) (h : X ∈ Val 0) : coeff 0 (subst s X) = coeff 0 X := by
   simpa [sub_eq_zero] using Val.coeff_eq_zero (n := 0) ((scales_subst p).val (Val.sub_C h)) (by simpa)
@@ -181,31 +178,6 @@ theorem coeff_rotate {c : Scalar F} (z : c ≠ 0) (h : X ∈ series F) : coeff n
   rw [subst_eq_adicSum p h, coeff_adicSum (converges_monomials p h)]
   simp only [mul_zpow, ← map_zpow₀, mul_smul, coeff_C_smul, coeff_zpow_smul, coeff_C, sub_eq_zero]
   rw [finsum_eq_single _ n fun _ e => by simp [e.symm]]; simp
-
-theorem subst_surjective (e : ord s = 1) : Surjective (subst s) := by
-  have p : 0 < ord s := by omega
-  have z := ne_zero_of_ord p
-  let R (X : Ser F) := s⁻¹ • (X - C (coeff 0 X))
-  let Y (X : Ser F) := mk 0 fun n => coeff 0 (R^[n.toNat] X)
-  have step (X) : Y X = C (coeff 0 X) + t F • Y (R X) := ext mk_mem_series (add_mem C_mem_series (smul_mem_series mk_mem_series)) fun n => by
-    simp only [Y, map_add, coeff_C, coeff_t_smul, coeff_mk, ← iterate_succ_apply]
-    obtain l | rfl | l := lt_trichotomy n 0
-    · rw [ite_eq_right, ite_eq_right, ite_eq_right, add_zero] <;> omega
-    · simp
-    · rw [ite_eq_left l.le, ite_eq_right l.ne', ite_eq_left (by omega), zero_add, show (n - 1).toNat.succ = n.toNat by omega]
-  have k (n : ℕ) : ∀ X ∈ Val 0, subst s (Y X) - X ∈ Val n := by
-    induction n with
-    | zero => exact fun X h => sub_mem (by simpa [p] using mk_mem_val (F := F) (m := 0)) (by simpa)
-    | succ n k =>
-      intro X h
-      have := Val.smul (s := s) (k (R X) (Val.mono (Val.smul (Val.sub_C h)) (by simp [e])))
-      rw [smul_sub, smul_inv_smul₀ z, e] at this
-      convert Val.mono (b := (n + 1 : ℕ)) this (by simp [add_comm]) using 1
-      rw [step X]; simp [p]; abel
-  refine fun X => denseRange_of.induction_on X (subst s).isometry.isClosedEmbedding.isClosed_range fun P => ?_
-  obtain ⟨n, h⟩ := exists_val (of_mem_series P)
-  have := eq_of_val fun m => k m ((s ^ n)⁻¹ • of P) (Val.mono (Val.smul h) (by simp [e]))
-  exact ⟨t F ^ n • Y _, by rw [hom_smul, this, map_zpow₀, subst_t p, smul_inv_smul₀ (zpow_ne_zero _ z)]⟩
 
 def expand (n : ℕ) : Ser F →ₒ Ser F := subst (t F ^ n)
 
@@ -226,23 +198,8 @@ theorem scales_expand (z : n ≠ 0) : Scales (expand (F := F) n) n := by simpa [
 
 theorem expand_comp_expand (y : m ≠ 0) (z : n ≠ 0) : (expand m).comp (expand n) = expand (F := F) (m * n) := hom_ext (by simp) (by simp [y, z, pow_mul])
 theorem expand_expand (y : m ≠ 0) (z : n ≠ 0) : expand m (expand n X) = expand (m * n) X := DFunLike.congr_fun (expand_comp_expand y z) X
-theorem subst_comp_expand (p : 0 < ord s) (z : n ≠ 0) : (subst s).comp (expand n) = subst (s ^ n) := by simp [expand, subst_comp_subst p (ord_t_pow_pos z), p]
 theorem map_comp_expand (φ : F →ₒ F') (n) : (map φ).comp (expand n) = (expand n).comp (map φ) := by simp [expand, map_comp_subst]
 @[simp] theorem map_expand (φ : F →ₒ F') : map φ (expand n X) = expand n (map φ X) := DFunLike.congr_fun (map_comp_expand φ n) X
-
-theorem coeff_expand (z : n ≠ 0) (h : X ∈ series F) (k : ℤ) : coeff k (expand n X) = if ↑n ∣ k then coeff (k / n) X else 0 := by
-  rw [expand, subst_eq_adicSum (ord_t_pow_pos z) h, coeff_adicSum (converges_monomials (ord_t_pow_pos z) h)]
-  simp only [← zpow_natCast, ← zpow_mul, coeff_zpow_smul, coeff_C, sub_eq_zero]
-  rw [finsum_eq_single _ (k / n) fun i e => ite_eq_right (by rintro rfl; simp [z] at e)]
-  exact if_congr ⟨fun e => ⟨_, e⟩, fun d => (Int.mul_ediv_cancel' d).symm⟩ rfl rfl
-
-theorem exists_expand_eq (z : n ≠ 0) (h : X ∈ series F) (e : ∀ k : ℤ, ¬↑n ∣ k → coeff k X = 0) : ∃ Y, expand n Y = X := by
-  obtain ⟨m, v⟩ := exists_val h
-  obtain ⟨Y, p, q⟩ := exists_coeff_eq (a := m / n) (f := fun k => coeff (n * k) X) fun k l =>
-    Val.coeff_eq_zero v (by simpa using (lt_div_iff₀' (by positivity)).1 l)
-  refine ⟨Y, ext (by simp [Val.series p]) h fun k => ?_⟩
-  rw [coeff_expand z (Val.series p), q]; split_ifs with d
-  exacts [by rw [Int.mul_ediv_cancel' d], (e k d).symm]
 
 macro_rules | `(tactic| val_bound) => `(tactic| with_reducible first | assumption | (apply Val.map; val_bound))
 macro_rules | `(tactic| is_series) => `(tactic| with_reducible (apply Adic.series; is_series))

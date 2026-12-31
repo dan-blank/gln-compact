@@ -42,9 +42,6 @@ def ofQuot (U : OpenSubgroup G) (α : G ⧸ U.toSubgroup →* ℂ_[p]ˣ) : Finit
 theorem ev_push (φ : H →ₜ* G) (Θ) : ψ.ev x (push A φ Θ) = (ψ.comp φ).ev x Θ := eval_push ..
 theorem ev_mapCoeff (f : A' →+* A) (Θ) : ψ.ev x (mapCoeff G f Θ) = ψ.ev (x.comp f) Θ := eval_mapCoeff ..
 
-theorem ev_aeval (g : G) (P : Polynomial A) : ψ.ev x (Polynomial.aeval (of A g) P) = (P.map x).eval ↑(ψ.u g) := by
-  induction P using Polynomial.induction_on' <;> simp_all
-
 end FiniteOrderCharacter
 
 variable [IsTopologicalGroup G]

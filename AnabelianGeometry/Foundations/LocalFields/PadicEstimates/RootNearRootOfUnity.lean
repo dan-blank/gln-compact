@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.PeriodModule
+import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Tripod
 noncomputable section
 open Classical IntermediateField
 namespace PadicSections.G.RootNearRootOfUnity

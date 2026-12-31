@@ -74,8 +74,4 @@ theorem degree_congr {μ ν : admissible ι} (e : μ.1.factor = ν.1.factor) : d
 
 @[simp] theorem degree_twist (e : Edge ι) : degree ⟨_, twist_mem e⟩ = degree ⟨_, graph_mem e⟩ := degree_congr rfl
 
-theorem Degrees.same (μ : admissible ι) (w : ℝ) : (μ.1.cocycle (σ := σ) w).Same (.pi fun a => canonical (degree μ a * w)) := fun γ =>
-  (eventually_all.2 fun a => eventually_exponent_nat_mul (degree μ a) w).mono fun i e => funext fun z => by
-    simp [show _ = _ from has_degree μ, Cocycle.pi, canonical, e, ← prod_pow, ← pow_mul, mul_assoc]
-
 end SteinbergRankThree.Picard

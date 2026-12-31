@@ -35,9 +35,6 @@ theorem CochainSupportedOn.mono (h : CochainSupportedOn B α) (k : B ⊆ B') : C
 theorem CochainSupportedOn.sub (h : CochainSupportedOn B α) (k : CochainSupportedOn B β) : CochainSupportedOn B (α - β) := fun s m => (em (α s = 0)).elim (fun e => k s (by simpa [e] using m)) (h s)
 theorem CochainSupportedOn.smul (h : CochainSupportedOn B α) (n : ℤ) : CochainSupportedOn B (n • α) := fun s m => h s (right_ne_zero_of_mul m)
 
-theorem CochainSupportedOn.cob (h : CochainSupportedOn B α) : CochainSupportedOn B (cob α) := fun _ m =>
-  let ⟨t, a, _, b⟩ := cob_ne m; (h t b).imp fun _ => And.imp_right (hull_mono a ·)
-
 theorem closed_sub {α β : List I → ℤ} (a : cob α = 0) (b : cob β = 0) : cob (α - β) = 0 := funext fun _ => cob_sub.trans (by simp [a, b])
 theorem closed_smul {α : List I → ℤ} (a : cob α = 0) (n : ℤ) : cob (n • α) = 0 := funext fun _ => (cob_smul n).trans (by simp [a])
 

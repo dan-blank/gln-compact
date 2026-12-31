@@ -129,11 +129,9 @@ theorem Poles.prod (h : Y.Poles D) (k : Z.Poles D') : (Y.prod Z).Poles (D + D') 
 theorem Poles.image (h : Y.Poles D) (k : Scales φ r) : (Y.image φ).Poles (r * D) := h.link.image k
 theorem Poles.map (h : Y.Poles D) (φ : F →ₒ F') : (Y.image (Ser.map φ)).Poles D := h.link.map φ
 theorem Poles.subst (h : Y.Poles D) (p : 0 < ord s) : (Y.image (subst s)).Poles (ord s * D) := h.link.subst p
-theorem Poles.expand (h : Y.Poles D) {n : ℕ} (z : n ≠ 0) : (Y.image (expand n)).Poles (n * D) := h.image (scales_expand z)
 theorem Poles.meromorphic (h : Y.Poles D) : Y.Meromorphic := ⟨D, h⟩
 theorem poles_one : (1 : Cover (Ser F) G).Poles 0 := Link.poles_one
 theorem poles_C (Y : Cover F G) : (Y.image C).Poles 0 := Link.poles_C _
-theorem poles_zero_iff : Y.Poles 0 ↔ ∀ a b B, Y a b B ∈ Val 0 := Link.poles_zero_iff
 theorem poles_image_iff (h : Scales φ r) : (Y.image φ).Poles D ↔ Y.Poles (D / r) := Link.poles_image_iff h
 @[simp] theorem poles_map_iff {φ : F →ₒ F'} : (Y.image (Ser.map φ)).Poles D ↔ Y.Poles D := Link.poles_map_iff
 
@@ -157,8 +155,6 @@ theorem meromorphic_image_iff (k : Scales φ r) : (Y.image φ).Meromorphic ↔ Y
 theorem Meromorphic.image (h : Y.Meromorphic) (k : Scales φ r) : (Y.image φ).Meromorphic := (meromorphic_image_iff k).2 h
 theorem Meromorphic.map (h : Y.Meromorphic) (φ : F →ₒ F') : (Y.image (Ser.map φ)).Meromorphic := by simpa
 theorem Meromorphic.subst (h : Y.Meromorphic) (s) : (Y.image (subst s)).Meromorphic := by simpa
-theorem Meromorphic.expand (h : Y.Meromorphic) (n) : (Y.image (expand n)).Meromorphic := by simpa
-
 end Cover
 
 macro_rules | `(tactic| val_bound) => `(tactic| with_reducible first

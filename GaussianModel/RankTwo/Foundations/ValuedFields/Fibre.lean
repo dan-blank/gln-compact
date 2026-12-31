@@ -37,9 +37,6 @@ theorem lat_le_of_fib (h : Y ≤ sub A) (l : red A ≤ fib Y) : lat A ≤ Y := b
 
 theorem eq_lat_of_fib (h : Y ≤ lat A) (l : red A ≤ fib Y) : Y = lat A := h.antisymm (lat_le_of_fib (h.trans (by simp)) l)
 
-theorem eq_lat_of_rk (h : Y ≤ lat A) (l : rk A ≤ rk (fib Y)) : Y = lat A :=
-  eq_lat_of_fib h (eq_of_le_of_rk_le (fib_le_red (h.trans (lat_le_sub A))) (by simpa)).ge
-
 theorem fib_eq_top : fib Y = ⊤ ↔ ball 0 ≤ Y :=
   ⟨fun h => by simpa [h] using lat_le_of_fib (Y := Y) (A := ⊤), fun h => by simpa using fib.mono h⟩
 

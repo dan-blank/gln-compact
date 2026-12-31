@@ -93,9 +93,6 @@ def pt (f : 𝒴 n b S →+* R) : GPt F n R := (universalLift n b S).map f
 theorem pt_comp [CommRing R'] (f : 𝒴 n b S →+* R) (g : R →+* R') : pt (g.comp f) = (pt f).map g := rfl
 @[simp] theorem pt_low (f : 𝒴 n b S →+* R) (h : S ≤ T) : pt (f.comp (low n b h)) = pt f := congrArg (·.map f) (universalLift_map_low n b h)
 
-def IsTrunc (f : 𝒴 (n + 1) b S →+* R) (f' : 𝒴 n b S →+* R) : Prop :=
-  (pt f).t (.last n) = 0 ∧ f'.range ≤ f.range ∧ pt f' = (pt f).trunc b.frame
-
 variable (b) in
 structure IsTame (t : Fin n → R) (v : F.Prime) (φ : F.G) (Φ T Z : El n R) : Prop where
   y : Z.y = opow t T.y (Δ v)

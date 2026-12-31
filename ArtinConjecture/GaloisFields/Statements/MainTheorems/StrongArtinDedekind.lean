@@ -8,13 +8,6 @@ namespace ArtinGalois.Top
 open DworkFamily.St ArtinGalois.Aut
 open LocalCorrespondence (lf)
 
-section artin2
-variable {n : ℕ}
-def StrongArtin (F : Fld) [NumberField F] (d : ℕ) : Prop := ∀ (n : ℕ) (ρ : AbsGaloisRat → GL (Fin n) ℂ), n ≤ d →
-  ArtinRep F ρ → ArtinIrr F ρ → ∃ φ : RamanujanSelberg.G F n → ℂ, RamanujanSelberg.IsCuspForm φ ∧ ArtinExact F ρ φ
-end artin2
-
-
 def ArtinAll : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L] [IsGalois F L]
   (N : ℕ) (ρ : Gal(L/F) →* GL (Fin N) ℂ), Continuous ρ → (ArtinSatoTate.rep ρ).IsIrreducible → ρ ≠ 1 →
   ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧ ArtinSatoTate.IsArtinLFunction ρ Λ

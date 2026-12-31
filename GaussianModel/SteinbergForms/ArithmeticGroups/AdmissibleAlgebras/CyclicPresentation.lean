@@ -26,22 +26,6 @@ theorem _root_.SteinbergForms.Statement.Splitting.nonempty_algHom [NeZero n] (ι
   let b := AlgEquiv.ofBijective a ⟨i, (a.toLinearMap.injective_iff_surjective_of_finrank_eq_finrank (by rw [e]; simp [finrank_matrix, sq])).1 i⟩
   exact ⟨(b.symm.toAlgHom.restrictScalars F).comp Algebra.TensorProduct.includeRight⟩
 
-theorem nonempty_splitting (ρ : Matrix (Fin n) (Fin n) (v.adicCompletion F) →ₐ[v.adicCompletion F] v.adicCompletion F ⊗[F] D) :
-    Nonempty (Statement.Splitting n v D) := by
-  have ext {x y : Adele F} (a : arch x = arch y) (b : ev v x = ev v y) (c : ∀ w ≠ v, ev w x = ev w y) : x = y :=
-    Adele.ext a fun w => (eq_or_ne w v).elim (· ▸ b) (c w)
-  have mul (z x) : adeleAt v (ev v z * x) = z * adeleAt v x := by apply ext <;> simp +contextual [ev_adeleAt_ne]
-  let l : v.adicCompletion F →ₗ[F] Adele F := ⟨⟨adeleAt v, fun _ _ => by apply ext <;> simp +contextual [ev_adeleAt_ne]⟩,
-    fun a x => by simp only [Algebra.smul_def, ← mul, ev_algebraMap, RingHom.id_apply]⟩
-  have m (x y : v.adicCompletion F ⊗[F] D) : l.rTensor D (x * y) = l.rTensor D x * l.rTensor D y := by
-    induction x using TensorProduct.inductionOn with
-    | add _ _ a b => simp only [add_mul, map_add, a, b]
-    | tmul => induction y using TensorProduct.inductionOn with
-      | add _ _ a b => simp only [mul_add, map_add, a, b]
-      | tmul => simp [l, ← mul]
-  exact ⟨.comp (β := v.adicCompletion F ⊗[F] D) ⟨⟨l.rTensor D, m⟩, (l.rTensor D).map_zero, (l.rTensor D).map_add⟩ ρ.toNonUnitalRingHom,
-    fun x => congrArg (l.rTensor D) (ρ.commutes x)⟩
-
 variable [IsCMField F]
 
 variable (F) in

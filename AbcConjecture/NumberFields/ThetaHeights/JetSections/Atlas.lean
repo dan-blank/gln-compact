@@ -108,14 +108,4 @@ structure Atlas (𝒮 : Setting k) where
 attribute [instance] Atlas.genRing Atlas.genNontrivial Atlas.genAlgebra Atlas.locRing
   Atlas.locAlgebra
 
-namespace Atlas
-
-variable {𝒮 : Setting k} (𝒜 : Atlas 𝒮) {A : Type} [CommRing A]
-
-def Covers (x : 𝒮.Red →+* A) : Prop :=
-  ∃ s : Set A, Ideal.span s = ⊤ ∧ ∀ c ∈ s, ∃ (a : 𝒜.Index) (y : 𝒜.Loc a →+* Localization.Away c),
-    ∀ w, y ((𝒜.loc a).coord w) = algebraMap A _ (x w)
-
-end Atlas
-
 end AbcNumberFields.ThetaHeights.Section

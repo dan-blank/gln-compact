@@ -22,7 +22,6 @@ def IsZeroSheetForClasses : Prop := (∀ m ≠ 0, ∀ n, d.τ (n * m) ^ m = d.τ
 def IsInertiaFixingClasses (g : X.Au) : Prop := A.NormalisesGroupAndCusps g ∧ X.res g ∈ padicInertiaSubgroup p ∧ (∀ m, X.res g (X.ζ m) = X.ζ m) ∧ cj ℤ_[p] g e = e ∧ cj ℤ_[l] g f = f
 def SheetWithZero.FixesPlaceAndRoots (g : X.Au) : Prop := g • d.V = d.V ∧ ∀ n, g (d.τ n) = d.τ n
 def HasValuesAtZero (g : X.Au) (x : ℤ_[p]) (y : ℤ_[l]) : Prop := ∃ u ∈ A.J, ∃ a a' a'', d.FixesPlaceAndRoots (u⁻¹ * g) ∧ HasKummerExponent X.ζ (X.res g) d.z a ∧ HasKummerExponent X.ζ (X.res g) (NormedSpace.exp (ser d.φ d.z)) a' ∧ HasKummerExponent η (X.res g) d.z a'' ∧ x = e u - d.c * a - a' ∧ y = f u - d.cl * a''
-def MatchAlongGraph (R : Subgroup (X.Au × X'.Au)) {M : Type} (e : X.Au → M) (e' : X'.Au → M) : Prop := ∀ g ∈ R, g.1 ∈ A.J → e g.1 = e' g.2
 end
 def L1 : Prop := ForallCurvesWithCusps fun p _ X A => ∀ t V ρ b, A.IsDiscSheet₂ t V ρ b → A.AllClassesExpandOnSheet t V (p ^ 2 * ρ) b ∧ ∀ (l : ℕ) [Fact l.Prime] η f, IsCompatibleRootsOfUnity₃ l η → A.IsPadicClass l f → (∃ c, A.IsKummerClassOnSheet t V ρ b η f c fun _ _ w => ‖w - 1‖ < 1) ∧
   ∀ c R, A.IsKummerClassOnSheet t V ρ b η f c R → (c = 0 ↔ A.Z0 V f) ∧ ∀ s ∈ A.J, ∀ x : ℤ_[l], s • V = V → (∀ m y, y ^ l ^ m = t → s y = X.c (η m) ^ x.appr m * y) → f s = c * x

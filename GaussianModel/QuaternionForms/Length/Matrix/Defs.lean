@@ -29,10 +29,6 @@ instance canLift : CanLift (Matrix ι κ E) (Matrix ι κ (𝒪 E)) val (0 ≤ M
 
 end
 
-protected def TendstoM {α : Type*} (f : α → Matrix ι κ E) (l : Filter α) (a : Matrix ι κ E) : Prop := ∀ i j, TendstoM (f · i j) l (a i j)
-
-protected def TendstoMean {α : Type*} (f : α → Matrix ι κ E) (l : Filter α) (a : Matrix ι κ E) : Prop := ∀ i j, TendstoMean (f · i j) l (a i j)
-
 variable [Fintype ι] [Fintype κ] [Fintype μ] [Fintype σ]
 
 protected structure Within [DecidableEq ι] (s s' : ℝ) (a : Matrix ι ι E) : Prop where

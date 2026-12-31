@@ -38,9 +38,6 @@ def act (a : (z, u) ∈ A.rel) : SitedFieldEmbedding (idelic A).lin (idelic A).l
 theorem incl_act (a : (z, u) ∈ A.rel) (X : (idelic A).lin.Sub ι) : (idelic A).incl (act a X) = N.act z ((idelic A).incl X) :=
   (idelic A).incl_retract (idelic_act ((idelic A).incl_mem X) a)
 
-theorem act_comm (h : idelic A X) (a : (z, u) ∈ A.rel) (b : (z', u') ∈ A.rel) : N.act (z * z') X = N.act (z' * z) X :=
-  act_congr (u := u * u') h (mul_mem a b) (by rw [mul_comm u]; exact mul_mem b a)
-
 variable [ExactLines] [Boxes] [TwoLines] [Reciprocity] [Integers.Large L]
 
 end Theta

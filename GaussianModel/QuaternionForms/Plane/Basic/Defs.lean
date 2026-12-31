@@ -26,12 +26,6 @@ def conjLabel (w : Eˣ) (u : Label E T) : Label E T where
   rank a := by rw [rank_mul_unit (Units.isUnit _), rank_unit_mul w.isUnit, u.rank a]
   junk a := by simp [u.junk a]
 
-structure HasDirectIntegralInMeasure [MetricSpace T] (u : Label E T) (a : T → E) : Prop where
-  compact : IsCompact u.law.support
-  bounded : ∃ C : ℝ, ∀ V, C ≤ v (u V)
-  cont : ContinuousOn (fun y => toMeas (a y)) u.law.support
-  apart : ∀ y ∈ u.law.support, a y ⫫ u
-
 variable [HasLimits E]
 open HasLimits
 

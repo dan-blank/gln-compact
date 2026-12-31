@@ -5,7 +5,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyCalculus
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
 import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyData
 import AnabelianGeometry.Foundations.Families.UltraproductLimits.Isomorphism
 
 noncomputable section
@@ -45,8 +44,6 @@ def towerPairEmbedding (e : TowerAutPairGroup l a) : HE.GK K × (MarkedLineTower
 
 instance towerPairGroup_topologicalSpace : TopologicalSpace (TowerAutPairGroup l a) :=
   TopologicalSpace.induced (towerPairEmbedding l a) (@instTopologicalSpaceProd _ _ _ (towerPointwiseTopology l a))
-
-def towerPairProj : TowerAutPairGroup l a →* HE.GK K := (MonoidHom.fst _ _).comp (TowerAutPairSubgroup l a).subtype
 
 variable {l a}
 

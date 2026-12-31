@@ -73,7 +73,4 @@ theorem IsPure.norm_eq (h : IsPure S) (m : x ∈ fractions zero one) : ‖x.1‖
   obtain ⟨n, m⟩ := Filter.Eventually.exists m
   simpa [Mx.rk_unit] using h.divided zero one n Unit _ fun _ _ => m
 
-theorem IsPure.unique (h : IsPure S) (m : x ∈ fractions zero one) (k : y ∈ fractions zero one) (e : x.1 = y.1) : x.2 = y.2 := by
-  simpa [e, sub_eq_zero] using (h.norm_eq (sub_mem m k)).symm
-
 end FormsAsCovers.Rate

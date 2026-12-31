@@ -9,10 +9,6 @@ variable {E : Type} [CField E] {Z : Type*} {R : Subring (Z → E)} {l : Filter Z
 
 def form {κ : Type} [Fintype κ] (c : κ → R) (z : Z) (u : κ → E) : E := ∑ j, (c j).1 z * u j
 
-variable (R l) in
-def Described (a : Z → E) : Prop := ∃ (κ μ : Type) (_ : Fintype κ) (_ : Fintype μ) (G : μ → κ → R) (p q : κ → R),
-  ∀ᶠ z in l, ∀ x y, y = a z * x ↔ ∃ u, (∀ i, form (G i) z u = 0) ∧ form p z u = x ∧ form q z u = y
-
 section
 variable {κ κ' : Type} [Fintype κ] [Fintype κ'] {c : κ → R} {c' : κ' → R} {z : Z} {u : κ → E} {u' : κ' → E}
 
@@ -20,41 +16,7 @@ variable {κ κ' : Type} [Fintype κ] [Fintype κ'] {c : κ → R} {c' : κ' →
 @[simp] theorem form_zero : form (0 : κ → R) z u = 0 := by simp [form]
 @[simp] theorem form_neg : form (-c) z u = -form c z u := by simp [form]
 
-theorem exists_elim {p : (κ ⊕ κ' → E) → Prop} : (∃ u, p u) ↔ ∃ u u', p (Sum.elim u u') :=
-  ⟨fun ⟨u, h⟩ => ⟨u ∘ .inl, u ∘ .inr, by simpa⟩, fun ⟨_, _, h⟩ => ⟨_, h⟩⟩
-
 end
-
-namespace Described
-
-theorem of_mem (m : a ∈ R) : Described R l a := ⟨Unit, Empty, inferInstance, inferInstance, 0, 1, fun _ => ⟨a, m⟩,
-  .of_forall fun z x y => ⟨fun e => ⟨fun _ => x, by simp [form, e]⟩, by simp +contextual [form]⟩⟩
-
-theorem add : Described R l a → Described R l b → Described R l (a + b) := by
-  rintro ⟨κ, μ, _, _, G, p, q, h⟩ ⟨κ', μ', _, _, G', p', q', k⟩
-  refine ⟨κ ⊕ κ', Unit ⊕ μ ⊕ μ', inferInstance, inferInstance, Sum.elim (fun _ => Sum.elim p (-p'))
-    (Sum.elim (fun i => Sum.elim (G i) 0) fun i => Sum.elim 0 (G' i)), Sum.elim p 0, Sum.elim q q', ?_⟩
-  filter_upwards [h, k] with z h k x y
-  simp only [exists_elim]; simp [add_neg_eq_zero]
-  constructor
-  · obtain ⟨u, h⟩ := (h x _).1 rfl; obtain ⟨u', k⟩ := (k x _).1 rfl
-    exact fun e => ⟨u, u', by simp [h, k, e, add_mul]⟩
-  · rintro ⟨u, u', ⟨e, g, g'⟩, rfl, rfl⟩
-    rw [add_mul, (h _ _).2 ⟨u, g, rfl, rfl⟩, (k _ _).2 ⟨u', g', rfl, rfl⟩, e]
-
-theorem mul : Described R l a → Described R l b → Described R l (a * b) := by
-  rintro ⟨κ, μ, _, _, G, p, q, h⟩ ⟨κ', μ', _, _, G', p', q', k⟩
-  refine ⟨κ ⊕ κ', Unit ⊕ μ ⊕ μ', inferInstance, inferInstance, Sum.elim (fun _ => Sum.elim p (-q'))
-    (Sum.elim (fun i => Sum.elim (G i) 0) fun i => Sum.elim 0 (G' i)), Sum.elim 0 p', Sum.elim q 0, ?_⟩
-  filter_upwards [h, k] with z h k x y
-  simp only [exists_elim]; simp [add_neg_eq_zero]
-  constructor
-  · obtain ⟨u, h⟩ := (h (b z * x) _).1 rfl; obtain ⟨u', k⟩ := (k x _).1 rfl
-    exact fun e => ⟨u, u', by simp [h, k, e, mul_assoc]⟩
-  · rintro ⟨u, u', ⟨e, g, g'⟩, rfl, rfl⟩
-    rw [mul_assoc, (h _ _).2 ⟨u, g, rfl, rfl⟩, e, (k _ _).2 ⟨u', g', rfl, rfl⟩]
-
-end Described
 
 theorem generic_complement {a e : E} {γ : Const E} (g : IsGeneric (Const.incl E).toNHom {a, e} γ) (r : ‖e‖ = 1 - ‖a‖) :
     IsUnit (a + γ * e * γ) ∧ a * Ring.inverse (a + γ * e * γ) * a = a := by

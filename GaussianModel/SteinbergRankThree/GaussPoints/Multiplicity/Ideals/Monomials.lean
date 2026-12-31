@@ -7,10 +7,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass
 variable {K L L' : Lin} [Tensor K] [Tensor L] [Tensor L'] {k : SubField K} {Q ι κ : Type} [Finite ι] [Finite κ]
   (j : SitedFieldEmbedding K L) (c : Maass.PPoint k L') (A : Q → L.Sub Unit) (Y : Q → L'.Sub Unit)
 
-structure Special : Prop where
-  rk_eq (q) : rk (Y q) = rk (A q)
-  le {α : Type} [Finite α] (g : α → Q) {X} : k X → rk (.pi (A ∘ g) ⊓ j X) ≤ rk (.pi (Y ∘ g) ⊓ c X)
-
 def Cut (U : L.Sub ι) (V : L'.Sub ι) : Prop := ∃ (α : Type) (_ : Finite α) (g : α → Q) (f : Mat ι (α × Unit)) (X : K.Sub ι),
   k X ∧ U = j X ⊓ (pi (A ∘ g)).comap f ∧ c X ⊓ (pi (Y ∘ g)).comap f ≤ V
 
@@ -19,15 +15,6 @@ inductive Sums (T : Set Site) : L.Sub Unit → L'.Sub Unit → Prop
   | sup {U V U' V'} : Sums T U V → Sums T U' V' → Sums T (U ⊔ U') (V ⊔ V')
 
 variable {j c A Y}
-
-theorem rk_pi_congr {X : ι → L.Sub κ} {X' : ι → L'.Sub κ} (h : ∀ i, rk (X i) = rk (X' i)) : rk (pi X) = rk (pi X') := by
-  have := Fintype.ofFinite ι
-  simp [h]
-
-theorem excess_comap_eq (f : Mat ι κ) (X : L.Sub ι) (Z : L.Sub κ) : exc X (Z.comap f) = exc (X.map f) Z := by
-  have := rk_exact f (X ⊓ Z.comap f)
-  rw [map_inf_comap, inf_assoc, inf_of_le_right (comap_mono f bot_le)] at this
-  rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂]; linarith [rk_exact f X]
 
 namespace Cut
 variable {U U' : L.Sub ι} {V V' : L'.Sub ι}
@@ -50,14 +37,6 @@ theorem comap (p : Mat κ ι) : Cut j c A Y U V → Cut j c A Y (U.comap p) (V.c
   rintro ⟨α, _, g, f, X, m, rfl, l⟩
   refine ⟨α, ‹_›, g, f.comp p, X.comap p, k.comap m, by simp [comap_inf, comap_comap], ?_⟩
   grw [← l, comap_inf, comap_comap, c.comap_le p m]
-
-theorem rk_le (s : Special j c A Y) : Cut j c A Y U V → rk U ≤ rk V := by
-  rintro ⟨α, _, g, f, X, m, rfl, l⟩
-  have : exc (c X) ((pi (Y ∘ g)).comap f) ≤ exc (j X) ((pi (A ∘ g)).comap f) := by
-    grw [excess_comap_eq, excess_comap_eq, c.map_le f m, ← j.map_map, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, c.rk_eq (k.map m), j.rk_eq, inf_comm (j _),
-      s.le g (k.map m), inf_comm]
-  rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, c.rk_eq m, j.rk_eq] at this
-  linarith [rk_mono l]
 
 end Cut
 
@@ -86,25 +65,6 @@ theorem inf (h : Sums j c A Y T U V) (h' : Sums j c A Y T' U' V') (d : Disjoint 
     | one h' r' u' v' =>
       exact one (h.inf h') (by rw [(On.indep u u' d).rk_inf, (On.indep v v' d).rk_inf, r, r']) ((On _).inf (On.inl u) (On.inr u'))
         ((On _).inf (On.inl v) (On.inr v'))
-
-theorem exists_map (h : Sums j c A Y T U V) : ∃ (ι : Type) (_ : Finite ι) (f : Mat ι Unit) (X : L.Sub ι) (Z : L'.Sub ι),
-    Cut j c A Y X Z ∧ rk Z = rk X ∧ U = X.map f ∧ V = Z.map f := by
-  induction h with
-  | one h r => exact ⟨Unit, inferInstance, 1, _, _, h, r, by simp, by simp⟩
-  | sup _ _ a b =>
-    obtain ⟨ι, _, f, X, Z, h, r, rfl, rfl⟩ := a
-    obtain ⟨κ, _, f', X', Z', h', r', rfl, rfl⟩ := b
-    have e {L : Lin} (X : L.Sub ι) (X' : L.Sub κ) : X.map f ⊔ X'.map f' = (X.prod X').map (f.comp .fst + f'.comp .snd) := by
-      ext x; simp only [mem_sup, mem_map, mem_prod]
-      refine ⟨?_, fun ⟨a, m, e⟩ => ⟨_, ⟨_, m.1, rfl⟩, _, ⟨_, m.2, rfl⟩, by simpa using e⟩⟩
-      rintro ⟨_, ⟨a, m, rfl⟩, _, ⟨b, n, rfl⟩, rfl⟩
-      exact ⟨Sum.elim a b, ⟨m, n⟩, by simp⟩
-    exact ⟨_, inferInstance, _, X.prod X', Z.prod Z', (h.comap _).inf (h'.comap _), by simp [r, r'], e .., e ..⟩
-
-theorem rk_le (h : Sums j c A Y T U V) (s : Special j c A Y) : rk V ≤ rk U := by
-  obtain ⟨ι, _, f, X, Z, t, r, rfl, rfl⟩ := h.exists_map
-  have b : Cut j c A Y (⊥ : L.Sub Unit) ⊥ := by simpa using Cut.const (j := j) (c := c) (A := A) (Y := Y) (ι := Unit) k.bot
-  linarith [(t.inf (b.comap f)).rk_le s, rk_exact f X, rk_exact f Z]
 
 end Sums
 end SteinbergRankThree.Gauss.Monomials

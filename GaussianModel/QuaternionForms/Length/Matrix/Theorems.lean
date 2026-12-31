@@ -1,3 +1,2 @@
-import GaussianModel.QuaternionForms.Length.Matrix.Law.Theorems
-import GaussianModel.QuaternionForms.Length.Matrix.Convergence
+import GaussianModel.QuaternionForms.Length.Matrix.Tensor
 import GaussianModel.QuaternionForms.Length.Matrix.IdealChangeOfField

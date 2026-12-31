@@ -19,7 +19,6 @@ variable {p} (ζ : (Γ → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p])
 def mz (ρ : Γ → Matrix n n ℚ_[p]) : Matrix n n ℂ_[p] := of fun i k => ζ fun e => algebraMap _ _ (ρ e i k)
 def IsSemisimplePoint : Prop := ζ 1 = 1 ∧ (∀ f, f =ᶠ[𝓝 1] 0 → ζ f = 0) ∧ (∀ f ∈ MatrixCoefficientGerms p Γ, ∀ h ∈ MatrixCoefficientGerms p Γ, ζ (f * h) = ζ f * ζ h) ∧
   ∀ (m : ℕ) (ρ : Γ → Matrix (Fin m) (Fin m) ℚ_[p]), IsOpenSubgroupRepresentation ρ → Module.End.IsSemisimple (toLin' (mz ζ ρ))
-def IsLocallyInvariantUnder (J : Subgroup Γ) (f : Γ → ℂ_[p]) : Prop := ∀ᶠ z : Γ × Γ in 𝓝 1, z.2 ∈ J → f (z.1 * z.2) = f z.1
 end
 section
 variable {p : ℕ} [Fact p.Prime] {g n : ℕ} (X : HyperbolicMarkedExtension p g n) (D : Subgroup X.E)

@@ -12,14 +12,6 @@ open MvPolynomial NumberField AbcVojtaHyperbolicity Height AbcNumberFields.V.Eff
 open Fintype (card)
 variable (a : ℕ) (G : ℕ → ℕ)
 
-def NextLocus : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : Locus σ r) (x : σ ⊕ Fin r → ℚ) V A
-  (h : ℝ), card σ ≤ a → 𝓛.Size g → 𝓛.At x V A → (HasRelation g h fun i => x (.inl (𝓛.e i))) →
-    ∃ (𝓛' : Locus σ r) (A' : _), 𝓛'.Size (G g) ∧ 𝓛'.At x V A' ∧ 𝓛'.s < 𝓛.s ∧ 𝓛'.height ≤ 𝓛.height + G g * h ∧
-      ∀ i f, 𝓛.ρ i = rename .inr f → 𝓛'.ρ i = rename .inr f
-
-def IsolatedHeight : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : Locus σ r) (x : σ ⊕ Fin r → ℚ) V A,
-  card σ + r ≤ a → 𝓛.Size g → 𝓛.At x V A → 𝓛.s = 0 → ∑ l, logHeight₁ (x l) ≤ G g * 𝓛.height
-
 def TorusViolator : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r K k δ l y g : ℕ)
   (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ) (x : σ ⊕ Fin r → ℚ) (v : σ → σ ⊕ Fin r → ℚ), 0 < r → 0 < k → card σ + r ≤ K →
   (∀ i, (ρ i).totalDegree ≤ 2 ^ δ ∧ Bounded g (ρ i)) → (K + 1) * (2 * l + δ + 10 * K + 20) ≤ 2 ^ y →
@@ -43,9 +35,6 @@ def IntoTorus : Prop := ∀ (g : ℕ) (σ ν : Type) [Fintype σ] [DecidableEq �
 def TowerNumbers : Prop := ∀ g : ℕ, let Z := ((fair (2 ^ (20000 * (g + 1) ^ 4 + 1)))^[9 ^ 9])^[3 * (g + 1) + 3] (2 * 2 ^ 2 ^ g)
   2 ^ Z ^ (2 * g + 5) ≤ tower 3 (10 ^ 15 * (g + 1) ^ 5)
 
-def IsolatedHeightOf : Prop := ∀ a G G', Step a G G' → Lang.RootHeight G → EtaleParameters a G → IsolatedHeight a G'
-def TorusViolatorOf : Prop := ∀ a G, IsMonotoneDominating a G → (NormalFields a G fun g => 2 ^ G g) → TorusInequality a G → NextLocus a G →
-  IsolatedHeight a G → TorusViolator a G
 def FramesRatOf : Prop := PolyDominatingIterateLaws → Slow.FrameSumLe → Leaf QuotHeight → Leaf TangentQuot → GainOfFrames → IntoTorus →
   TowerNumbers → (∀ a, TorusViolator a (fair a)^[9 ^ 9]) → FramesRatTower
 end AbcNumberFields.V.Four

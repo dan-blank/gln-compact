@@ -1,6 +1,5 @@
 import Reciprocity.FontaineMazur.EllipticCurves.Defs
 import AbelianVarieties.EllipticCurves.MaximalUnramifiedSubfield
-import AbelianVarieties.EllipticCurves.RamificationGroups
 
 open WeierstrassCurve NumberField IsDedekindDomain IsLocalRing Matrix Polynomial Map
 open scoped Classical

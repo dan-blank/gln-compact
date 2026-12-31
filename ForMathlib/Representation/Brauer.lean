@@ -96,17 +96,3 @@ theorem DressCongruences.mem_closure_mark {S : Set (Subgroup G)} (lower : IsLowe
 end Burnside
 
 variable {Z : Subgroup ℂˣ}
-
-namespace Representation
-
-variable {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
-
-variable (Z) in
-noncomputable def twist : Representation ℂ (G × Z) V where
-  toFun γ := (γ.2.1 : ℂ)⁻¹ • ρ γ.1
-  map_one' := by simp
-  map_mul' γ δ := by simp [smul_smul]
-
-variable [Fintype G] [FiniteDimensional ℂ V]
-
-end Representation

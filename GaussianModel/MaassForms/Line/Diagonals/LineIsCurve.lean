@@ -1,6 +1,7 @@
 import GaussianModel.MaassForms.Line.Diagonals.FrameAxioms
 import GaussianModel.MaassForms.Line.Diagonals.Sums
-import GaussianModel.MaassForms.Line.Frames.Main
+import GaussianModel.MaassForms.Line.Frames.DiscSubdivision
+import GaussianModel.MaassForms.Line.Frames.Semicontinuity
 
 noncomputable section
 namespace Maass.Line

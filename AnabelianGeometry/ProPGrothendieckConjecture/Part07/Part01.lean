@@ -25,20 +25,6 @@ theorem ab_lc (p : ℕ) [Fact p.Prime] (k : ℕ) : IsLocallyConstant (PadicInt.t
   rwa [Metric.mem_closedBall, dist_eq_norm, PadicInt.norm_le_pow_iff_mem_span_pow, ← PadicInt.ker_toZModPow, RingHom.mem_ker,
     map_sub, sub_eq_zero] at hy
 
-def AB' : Prop := ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ (Ω : Type) [Field Ω] [CharZero Ω] [IsAlgClosed Ω] (u : ℤ_[p]ˣ), u ^ (p - 1) ≠ 1 →
-  ¬ IsOfFinOrder u ∧ ∃ κ : ℤ_[p]ˣ →* Ωˣ, IsLocallyConstant κ ∧ (∃ m : ℕ, ∀ v, κ v ^ p ^ m = 1) ∧ κ u ≠ 1
-
-example : AB' ↔ FiniteCharactersSeePrincipalUnits := by
-  constructor
-  · intro h p _ Ω _ _ _ u h2 hu
-    obtain ⟨a, κ, b, ⟨m, c⟩, d⟩ := h p h2 Ω u hu
-    exact ⟨fun n hn e => a (isOfFinOrder_iff_pow_eq_one.2 ⟨n, Nat.pos_of_ne_zero hn, e⟩), m, κ, b, MonoidHom.ext c, d⟩
-  · intro h p _ h2 Ω _ _ _ u hu
-    obtain ⟨a, m, κ, b, c, d⟩ := h p Ω u h2 hu
-    refine ⟨fun f => ?_, κ, b, ⟨m, fun v => DFunLike.congr_fun c v⟩, d⟩
-    obtain ⟨n, hn, e⟩ := isOfFinOrder_iff_pow_eq_one.1 f
-    exact a n hn.ne' e
-
 theorem ab : FiniteCharactersSeePrincipalUnits := by
   intro p hp Ω _ _ _ u h2 hu
   have hw : ((u ^ (p - 1) : ℤ_[p]ˣ) : ℤ_[p]) ≠ 1 := fun e => hu (Units.val_eq_one.1 e)

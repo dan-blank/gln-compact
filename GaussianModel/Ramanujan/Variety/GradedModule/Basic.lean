@@ -99,7 +99,6 @@ theorem toImage_surjective : Surjective (toImage u).hom := u.hom.surjective_rang
 
 abbrev modIdealMap (I : Ideal X.A) [X.Homog I] : M.modIdeal I ⟶ N.modIdeal I := quotMap u _ _ (Submodule.smul_top_le_comap_smul_top I u.hom)
 
-theorem mem_sub {m : S} : m ∈ (M.sub S).deg g ↔ m.1 ∈ M.deg g := .rfl
 theorem mk_mem {m : M} (hm : m ∈ M.deg g) : Submodule.Quotient.mk m ∈ (M.quot S).deg g := ⟨m, hm, rfl⟩
 end
 

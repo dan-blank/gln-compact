@@ -20,9 +20,6 @@ theorem agree (w) : ((f.seed Z).pairing S).x (X.self.embed (f.x w)) = ((f.seed Z
 
 abbrev lowering : f.link.Lowering ((f.seed Z).pairing S) (degrees B₀) := (f.seed Z).descent S (f.carries Z)
 
-example {C : S.Slight} {T : ((f.seed Z).pairing S).Contacts} (same : T.Slight = C.Exact) (E : Base X) (H : P → ℝ) :=
-  f.exists_words_seq (E := E) (H := H) (f.agree Z S) (f.lowering Z S) ((f.seed Z).contactTransfer S same) ((f.seed Z).isFree S)
-
 end Along
 
 end FormsAsCovers.Summit.Far

@@ -1,4 +1,4 @@
-import ForMathlib.Algebra.ClassicalGroups.LittlewoodRichardson.Proof.Rows
+import Mathlib.Combinatorics.Young.YoungDiagram
 import ForMathlib.Compatibility.MemLp
 import ForMathlib.NumberTheory.SphericalFunctions.Symmetrize
 

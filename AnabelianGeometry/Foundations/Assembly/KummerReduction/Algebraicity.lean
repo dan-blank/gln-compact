@@ -15,8 +15,6 @@ variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K]
 
 abbrev LetterTuple (X : Src K) : Type := Idx X.J X.t → Fin (qq X)
 
-def hx (X : Src K) (x : Idx X.J X.t → ℕ) : K := ∏ i, X.h i ^ x i
-
 abbrev WittRingOfSource (X : Src K) (om : TeichmullerMapData X.k p) : Type := TeichmullerWittSubring X.k om (qq X)
 
 abbrev SiV (X : Src K) : Type := Fin 3 → Fin (qq X)

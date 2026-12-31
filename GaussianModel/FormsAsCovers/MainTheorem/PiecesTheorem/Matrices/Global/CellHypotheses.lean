@@ -18,35 +18,6 @@ theorem pi_sup_range {U V : ι → Type} [∀ i, AddCommGroup (U i)] [∀ i, Mod
     simp only [Submodule.mem_pi, Set.mem_univ, true_imp_iff, Submodule.mem_sup, LinearMap.mem_range, exists_exists_eq_and] at m ⊢
     choose y k z e using m; exact ⟨y, k, z, funext e⟩
 
-theorem rk_compl [DecidableEq α] {z : Matrix α β F} {w : Matrix β α F} (e : z * w * z = z) : Mx.rk (1 - z * w) = Fintype.card α - Mx.rk z := by
-  obtain ⟨p, q⟩ := And.intro (Mx.rk_sylvester (1 - z * w) z) (Mx.rk_add_le (1 - z * w) (z * w))
-  rw [Matrix.sub_mul, Matrix.one_mul, e, sub_self, Mx.rk_zero] at p; rw [sub_add_cancel, Mx.rk_one] at q; linarith [Mx.rk_mul_le_left z w]
-
-abbrev Order.reduction {K : Type} [OpField K] [Consts K F] (𝒪 : Order K F) (R : Subring (Up F)) (le : 𝒪.ring ≤ R) (ρ : R →+* Ω)
-    (const : ∀ {α : Type} [Fintype α] (k : Matrix α α (Up K)), Mx.rk (k.map fun c => ρ ⟨_, le (𝒪.const c)⟩) = Mx.rk k) : Reduction (Up F) where
-  ring := R
-  Λ := Ω
-  ρ := ρ
-  proj {α β} _ _ z := by
-    classical
-    obtain ⟨w, reg, -⟩ := Mx.regular z
-    obtain ⟨k, u, mem, small, e⟩ := 𝒪.bezout (1 - z * w)
-    have l := (congrArg Mx.rk e).ge.trans (Mx.rk_mul_le_left ..)
-    have big := ((rk_hom (emb _ (Up F)) k).trans_le small).trans l
-    have same := (const k).trans (small.antisymm (l.trans ((Mx.rk_mul_le_right ..).trans_eq (rk_hom ..))))
-    obtain ⟨k', val, rank⟩ : ∃ x : Matrix α α R, k.map (emb _ (Up F)) = x.map R.subtype ∧ Mx.rk (x.map ρ) = Mx.rk (1 - z * w) := ⟨k.map fun c => ⟨_, le (𝒪.const c)⟩, rfl, same⟩
-    obtain ⟨u, rfl⟩ : ∃ x : Matrix α α R, x.map R.subtype = u := ⟨of fun i j => ⟨_, le (mem i j)⟩, rfl⟩
-    rw [val] at e big
-    refine ⟨1 - k' * u, ?_⟩
-    simp only [← RingHom.mapMatrix_apply, map_sub, _root_.map_one, _root_.map_mul]; simp only [RingHom.mapMatrix_apply]
-    refine ⟨?_, ⟨w * (1 - k'.map R.subtype * u.map R.subtype), ?_⟩, ?_⟩
-    · rw [Matrix.sub_mul, Matrix.mul_assoc, cancel_of_rk big (z := 0) (by simp only [← Matrix.mul_assoc, e]; simp [Matrix.sub_mul, reg])]; simp
-    · rw [← Matrix.mul_assoc, eq_comm, ← sub_eq_zero, ← one_sub_mul, mul_one_sub, ← mul_assoc, e, sub_self]
-    rw [rk_compl, rank, rk_compl reg, sub_sub_cancel]
-    simp only [← Matrix.map_mul]
-    refine congrArg (Matrix.map · _) (Matrix.map_injective R.subtype_injective ?_)
-    simp only [Matrix.map_mul]; rw [mul_assoc, cancel_of_rk big (z := 1) (by simp only [← mul_assoc, e, _root_.mul_one]), _root_.mul_one]
-
 set_option maxHeartbeats 1000000 in
 theorem NearSectionPair.Clears.exact [Serves Y.C F] (c : T.Clears) (ample : T.Ample L a) (e : T.Letter M a) : e.IsExact L := fun u z v w x w0 p h o l m n => by
   have key {δ : ℝ} (pos : 0 < δ) {w} (l : v + (u + (δ, δ)) ≤ w) : e.π L w (z • x) = Free.act L _ _ (up T.ι z) (e.π L v x) := by

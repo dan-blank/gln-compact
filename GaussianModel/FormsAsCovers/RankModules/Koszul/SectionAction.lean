@@ -32,13 +32,6 @@ def atRow (c a b : ℝ) (x : B) : (P.T a).obj ((P.T c).obj M) ⟶ (P.T b).obj ((
 
 theorem atRow_eq {a' b'} (h : c + a = a') (k : c + b = b') : O.atRow c a b x = (P.add M h).hom ≫ O.act _ _ x ≫ (P.add M k).inv := by subst h k; rfl
 
-theorem atRow_comm (m : x ∈ deg (b - a)) (n : y ∈ deg (c' - c)) (h : Commute x y) :
-    O.atRow c a b x ≫ (P.T b).map (O.act c c' y) = (P.T a).map (O.act c c' y) ≫ O.atRow c' a b x := by
-  rw [← cancel_mono (P.add M rfl).hom]
-  simp only [atRow, Category.assoc, O.twist rfl rfl, reassoc_of% O.twist (a := c) (b := c') (c := a) rfl rfl y, Iso.inv_hom_id_assoc, Iso.inv_hom_id,
-    Category.comp_id]
-  rw [O.mul (by simpa), O.mul (by simpa), h.eq]
-
 variable {J : Type} [Fintype J] {β : ℝ} {steps : ℝ → ℕ} (fit : P.Fits σ β steps) (d : J → ℝ) (mem : ∀ a, d a ∈ Set.Icc 0 1) {first last : J}
   (zero : d first = 0) (one : d last = 1)
 
@@ -71,13 +64,6 @@ def acting : Acting P (fit.twists d mem zero one) M where
       subst h; simp [O.atRow_eq (zero_add a) (zero_add b), O.unit]
     rw [Twists.head, Functor.map_comp, Functor.map_comp, Category.assoc]
     exact (O.spread_π_assoc ..).trans (_ ≫= (this zero _).trans (_ ≫= s.2.choose_spec.2))
-
-theorem commutes (j j' : J) (m : y ∈ deg (d j' - d j)) (h : ∀ a, ∀ x ∈ fresh a, Commute x y) :
-    (O.acting fit d mem zero one sub narrow nat).Commutes
-      (biproduct.π _ j ≫ O.act (d j) (d j') y ≫ biproduct.ι (fun j => (P.T (d j)).obj M) j') := fun a b s => by
-  simp only [Functor.map_comp, Category.assoc]
-  exact (O.spread_π_assoc ..).trans (_ ≫= ((reassoc_of% O.atRow_comm (sub _ s.2.choose_spec.1) m (h _ _ s.2.choose_spec.1)) _).trans
-    (_ ≫= (O.ι_spread d j').symm))
 
 end Operates
 end FormsAsCovers.Labels.Koszul

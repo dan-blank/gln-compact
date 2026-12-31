@@ -1,6 +1,6 @@
 import GaussianModel.Foundations.Nullstellensatz.Hensel.Newton
 import GaussianModel.Foundations.Nullstellensatz.Hensel.GaloisGroupOfLimit
-import GaussianModel.Foundations.Nullstellensatz.Hensel.Example
+import GaussianModel.Foundations.Nullstellensatz.Symmetry.CompactLieGroups
 import GaussianModel.Foundations.Nullstellensatz.CocycleCorrection.Main
 
 namespace GaussianFoundations.Nullstellensatz

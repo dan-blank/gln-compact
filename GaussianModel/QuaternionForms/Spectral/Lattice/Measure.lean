@@ -1,8 +1,9 @@
 import GaussianModel.QuaternionForms.Spectral.Lattice.Defs
 import GaussianModel.QuaternionForms.Spectral.Lattice.Algebra
-import GaussianModel.QuaternionForms.Spectral.Rigid.Results
+import GaussianModel.QuaternionForms.Spectral.Rigid.Main
 import GaussianModel.QuaternionForms.Spectral.Baire.Main
-import GaussianModel.QuaternionForms.Spectral.Potential.Main
+import GaussianModel.QuaternionForms.Spectral.Potential.Limits
+import GaussianModel.QuaternionForms.Spectral.Potential.Laws
 
 noncomputable section
 namespace QuaternionForms.Act

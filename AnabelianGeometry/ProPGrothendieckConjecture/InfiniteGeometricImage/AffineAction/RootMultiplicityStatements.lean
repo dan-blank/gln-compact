@@ -1,4 +1,6 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.AffineAction.SaturatedLogarithmStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.AffineAction.Statement
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.LogarithmStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.OrthogonalPairStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.AffineAction.MeasureStatements
 
 noncomputable section
@@ -14,7 +16,6 @@ variable {p : ℕ} [Fact p.Prime] {Y : SurfaceActionWeightCriterion.ClosedProPSu
 abbrev RelativeTowerStep (i : ℕ) : Subgroup O := (FrattiniTowerStep X O i).subgroupOf O
 def IsDualityPairingFamily (I : Subgroup Y.Q → Y.Q → Y.Q → ℤ_[p]) : Prop := ∀ U : Subgroup Y.Q, IsOpen (U : Set Y.Q) → (∀ l, IsZeroExtendedHom U l ↔ ∃ y ∈ U, I U y = l) ∧ (∀ y z, I U y z = -I U z y) ∧ (∀ k q, HasMultiplier₂ k q → C.IsOpenInvariant k U → ∀ y z, I U (k y) (k z) = q * I U y z) ∧
   (∀ O ≤ U, IsOpen (O : Set Y.Q) → ∀ y ∈ O, C.IsNormOfForm U O (I U y) (I O y)) ∧ ∀ h (a b : Fin h → U), IsProPSurfaceGroup p a b → ∃ e : ℤ_[p]ˣ, ∀ y z, I U y z = e * ∑ i, (I U y (a i) * I U z (b i) - I U y (b i) * I U z (a i))
-def ImageRootWeightZeroSubgroup (U : Subgroup Y.Q) : Subgroup Y.Q := .closure {y ∈ U | ∀ l : Y.Q → ℂ_[p], lg t l = 0 → (∀ z, IsRootDifference (zpowers t) U z → l z = 0) → (∀ m, ∃ l', IsZeroExtendedHom U l' ∧ l = (lg s)^[m] l') → l y = 0}
 variable {X O} (L : ℂ_[p]) {σ : MulAut O} {k : ℕ} (Γ : FloorPairingModule p O (RelativeTowerStep X O) σ k) (u : MulAut Y.Q) (π : Y.Q → Γ.M)
 end
 end ProPGrothendieck.SO.A.B

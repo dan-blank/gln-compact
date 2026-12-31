@@ -1,7 +1,8 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part13.Part40
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section02.Part05
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part22
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part02.Part17
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.ClopenClassStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.FreeBasis
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part13.Part45

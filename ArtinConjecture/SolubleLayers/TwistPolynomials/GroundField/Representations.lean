@@ -221,13 +221,5 @@ theorem regular (b : Bool) (hv : v ∈ P.S) : localInv (P.U b).lin v = ⊥ ∧ l
 
 variable [Fintype ι] [DecidableEq ι]
 
-def green (ρ : MatRep D.GK (ZMod p) B) (w : ι → Place p) : Pair ι B := fun e => ρ.green P.A P.S (P.Z e) (marks C w) (rows C B w)
-
-theorem skewPair (n : Norm D w c) (t : ∀ i, P.PassesThroughLine b (w i)) (hΞ : ∀ e, IsUnit ((P.U b).selmerDetGenerator P.A P.S (P.Z e))) :
-    SkewPair c (rk D D.K) (P.green (P.U b) w) :=
-  ⟨fun e => ((P.tw b).lined n.distinct t e).green_skew ((P.tw b).dualLines t) (P.polar b n) (P.c_Z e),
-    (((P.tw b).lined n.distinct t false).rank_le (P.bal true) (hΞ _).ne_zero (hΞ _).ne_zero (fun _ h => (P.regular b h.1).1)
-      fun _ h => (P.regular b h).2).trans_eq (by rw [ZMod.card, mul_comm]; rfl)⟩
-
 end Pt
 end ArtinSoluble.G.Base

@@ -71,11 +71,6 @@ def GaussSumInverseCharacterProduct : Prop :=
     HeckeGaussSum₂ ψ om pi K0 ch (HeckeConductorPlaces M ch) * HeckeGaussSum₂ ψ om pi K0 ch⁻¹ (HeckeConductorPlaces M ch) =
       (Nat.card ka : PadicAlgCl l) ^ (fD (HeckeConductorPlaces M ch)).deg
 
-def y0 {l : ℕ} [Fact l.Prime] {C E : Type} [Field C] [Field E] [Algebra ℚ_[l] E]
-    (j : E →ₐ[ℚ_[l]] EllAdicAlgClosure l) (W : HE.GK C →* Matrix.GeneralLinearGroup (Fin 2) E)
-    (s : HE.GK C →* (EllAdicAlgClosure l)ˣ) (g : HE.GK C) : EllAdicAlgClosure l :=
-  j (Matrix.trace (W g : Matrix (Fin 2) (Fin 2) E)) / (s g : EllAdicAlgClosure l)
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

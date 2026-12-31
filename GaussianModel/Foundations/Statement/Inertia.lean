@@ -44,18 +44,6 @@ def LaurentField.ComesFrom (ω : k →+* Op F) (N : SubField L) : Prop :=
 def LaurentField.IsRoot (p : ℕ) (N : SubField L) : Prop :=
   ∃ (n : ℕ) (s : Op L), ¬p ∣ n ∧ (∀ g : Equiv.Perm Site, g • s = s) ∧ T.Gives (X : (Op F)⟦X⟧) (s ^ n) ∧ N = T.field ⊔ .single s.graph
 
-def LaurentField.HasFrobenius {G : Type} [Group G] [TopologicalSpace G] (ρ : Action G L) (q : ℕ) : Prop :=
-  ∃ φ : SitedFieldEmbedding L L, (∀ (x : (Op F)⟦X⟧) y z, T.Gives x y → T.Gives (substitute x (X ^ q)) z → y.map φ.toHom = z) ∧
-    ∀ g, φ.comp (ρ g) = (ρ g).comp φ
-
 end
-
-def TheoremB : Prop :=
-  ∀ (F L : Lin) [Tensor F] [Complete F] [Rich F] [Tensor L] [Complete L] (Ω : Type) [Field Ω] (ω : Ω →+* Op F) (T : LaurentField F L)
-    (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [IsLie G] (ρ : Action G L) (p q : ℕ) [CharP Ω p],
-    IsClosure (⊤ : SubField F) ⊤ → IsScalars ω → ρ.Faithful → ρ.fixed = T.field → 2 ≤ q → T.HasFrobenius ρ q →
-      let G₀ := Subgroup.connectedComponentOfOne G
-      (p = 0 ∨ q.Coprime p → IsQuaternionic G₀ ∧ T.IsRoot p (ρ.fixedBy G₀)) ∧
-      ∀ [Fact p.Prime], (∃ n, q = p ^ n) → IsQuaternionic G₀ ∧ ∃ i : AlgebraicClosure (ZMod p) →+* Ω, T.ComesFrom (ω.comp i) (ρ.fixedBy G₀)
 
 end GaussianFoundations.Inertia

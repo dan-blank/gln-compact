@@ -93,8 +93,6 @@ theorem add (h : X.AreShapes A) (k : X.AreShapes B) : X.AreShapes fun i => A i +
 theorem sup (h : X.AreShapes A) (k : X.AreShapes B) : X.AreShapes fun i => A i ⊔ B i :=
   let ⟨_, a, b⟩ := (h.eventually.and k.eventually).exists; .of fun i => (a i).sup (b i)
 
-theorem abs (h : u ∈ X.charted) : X.AreShapes fun _ : I => |u| := (unit h).sup (unit (neg_mem h))
-
 theorem smul (h : X.AreShapes A) {c : I → ℝ} (z : ∀ i, 0 ≤ c i) : X.AreShapes fun i => c i • A i := h.imp fun _ a i => (a i).smul (z i)
 
 theorem sum {J : Type} {s : Finset J} {A : J → I → P → ℝ} (h : ∀ j, X.AreShapes (A j)) : X.AreShapes fun i => ∑ j ∈ s, A j i :=

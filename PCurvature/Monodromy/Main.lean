@@ -2,7 +2,9 @@ import PCurvature.Monodromy.TranscendenceCriterion
 import PCurvature.Monodromy.UniversalBoxes
 import PCurvature.Monodromy.Digits
 import PCurvature.Monodromy.Pullback
-import PCurvature.Basic.Main
+import PCurvature.Basic.ZeroCurvature
+import PCurvature.Basic.GaugeTransformation
+import PCurvature.Basic.Tame
 import PCurvature.ZeroEstimate.Main
 import PCurvature.DifferentialEquations.Main
 import PCurvature.TameSystems.Main

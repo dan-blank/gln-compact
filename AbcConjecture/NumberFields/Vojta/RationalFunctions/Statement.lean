@@ -52,15 +52,6 @@ def Stages : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype
       Killable p _ n (specialize (s ∘ c) den) (fun l => specialize (s ∘ c) (num l)) e u τ γ' a a' κ E k) →
     HasForm κ (r * J) fun i => z (.inl (e i))
 
-def DescentStep : Prop := ∀ (d a c : ℕ) (G : Fin d → ℕ), ∃ k : ℕ, ∀ (p : ℕ) [Fact p.Prime] (K ι : Type) [Field K] (n : ℕ)
-  (I : Submodule K (Jet K n ι)) (g : Jet K n ι) (h ℓ t w v : Fin d → Jet K n ι), g ∈ weightedDegreeLE p _ K 1 c →
-  (∀ i, h i ∈ weightedDegreeLE p _ K 1 c ∧ ℓ i ∈ weightedDegreeLE p _ K 1 c ∧ t i ∈ weightedDegreeLE p _ K 1 c ∧ w i ∈ weightedDegreeLE p _ K 1 c ∧ v i ∈ weightedDegreeLE p _ K 1 c ∧
-    ℓ i - (t i * h i + w i * v i) ∈ I) →
-  let F : ℕ → Jet K n ι := fun j => g * ∏ i : Fin d,
-    if (i : ℕ) < j then ℓ i ^ (a + G i) * ∏ i' ∈ Finset.univ.erase i, w i' ^ G i else h i ^ a
-  ∀ j : Fin d, F (j + 1) ∈ weightedDegreeLE p _ K 1 k ∧
-    F (j + 1) ∈ (Submodule.span K {(∏ i, w i) ^ G j} ⊔ I ⊔ Submodule.span K {F j}) * weightedDegreeLE p _ K 1 k
-
 def CommonDenominator : Prop := ∀ (F ι : Type) [Field F] [NumberField F] [Fintype ι] (x : ι → F),
   ∃ (N : ℕ) (y : ι → 𝓞 F), 0 < N ∧ Real.log N ≤ finrank ℚ F * ∑ i, ht (x i) ∧
     ∀ i, (y i : F) = N * x i ∧ lh (y i) ≤ 2 * finrank ℚ F * ∑ i, ht (x i)
@@ -82,37 +73,6 @@ def extendedRel {α β σ μ R : Type} [CommRing R] (den : MvPolynomial α R) (n
   | .inr (.inr (b, i)) => X (.inr (.inr (.inr (b, i, true)))) -
       (X (.inr (.inr (.inl b))) * rename (.inl ∘ .inl ∘ e) (monomial (mon i) 1) +
         X (.inr (.inl 3)) * X (.inr (.inr (.inr (b, i, false)))))
-
-def StagesAlgebra : Prop := ∀ (d N n k a a' κ E : ℕ), 0 < n → ∃ c₀ : ℕ, ∀ G : ℕ → ℕ, ∃ k₀ : ℕ, ∀ k' ≥ k₀,
-  ∀ (p : ℕ) [Fact p.Prime] (K α β σ μ : Type) [Field K] [CharP K p] [Fintype α] [Fintype β] [Fintype μ] [DecidableEq μ]
-    (den : Fin d → MvPolynomial α (WittVector p K)) (num : Fin d → β → MvPolynomial α (WittVector p K)) (e : σ → α)
-    (u : α) (mon : μ → σ →₀ ℕ) (τ : Extended α β μ → ℝ) (γ' t s : ℝ) (γ : ℕ → ℝ),
-    (∀ i, (den i).totalDegree ≤ N) → Function.Injective mon → (∀ b, Finsupp.degree b = κ → b ∈ Set.range mon) →
-    (∀ l, 0 ≤ τ l ∧ τ l ≤ t) → (∀ b i, τ (.inr (.inr (.inr (b, i, true)))) ≤ s) →
-    (∀ i, Killable p K n (den i) (num i) e u (τ ∘ .inl) γ' a a' κ E k) →
-    d * (γ' + E * τ (.inr (.inl 1))) ≤ γ 0 →
-    (∀ j < d, c₀ * t + ∑ i ∈ Finset.range (j + 1), ((a' + G i) * s + G i * (d - 1) * τ (.inr (.inl 3))) ≤ γ (j + 1)) →
-    ∀ x : Pt p (Extended α β μ × Fin d) K,
-      (∀ Q ∈ null (ι := Extended α β μ × Fin d) (κ := (β ⊕ Bool ⊕ μ × μ) × Fin d) (φ := Unit) p K n k'
-        (fun q => eval₂ (WittVector.map C) (fun l => uni p (fun _ : Extended α β μ × Fin d => n) K (l, q.2))
-          (extendedRel (den q.2) (num q.2) e u a E mon q.1)) (fun q => τ q.1) γ
-        (fun j _ => (∏ i, bar p _ K (X (.inr (.inl (if j = 0 then 2 else 3)), i))) ^ (if j = 0 then 1 else G (j - 1)))
-        (d + 1), ev K _ x Q = 0) →
-      ∃ i, (x (.inr (.inl 1), i) * eval (fun l => x (.inl (.inl l), i)) (den i) * x (.inr (.inl 3), i) *
-        (Matrix.of fun b j => x (.inr (.inr (.inr (b, j, true))), i)).det).coeff 0 = 0
-
-def Merge : Prop := ∀ (ζ φ : Type) [Fintype ζ] [Fintype φ] (d A : ℕ) (C : ℝ), ∃ N : ℕ,
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ (J : ℝ) (z : φ → ζ → F) (β : φ → F)
-    (a : InfinitePlace F → φ) (b : FinitePlace F → φ), lD F ≤ J → (∀ f i, ht (z f i) ≤ C * J) →
-    (∀ f, β f ≠ 0 ∧ ht (β f) ≤ C * J) → (∀ (w : FinitePlace F) i, w (z (b w) i) ≤ 1) →
-    (∀ (v : InfinitePlace F) i, v (z (a v) i) ≤ 1) →
-    ∃ (n : φ → Bool → 𝓞 F) (w : φ → Bool → ζ → 𝓞 F) (y g : φ → 𝓞 F) (U M μ : 𝓞 F) (ν ν' : ℝ),
-      (∀ f s, n f s ≠ 0 ∧ lh (n f s) ≤ ν ∧ ∀ i, (w f s i : F) = n f s * z f i ∧ lh (w f s i) ≤ ν) ∧
-      (∀ f, lh (y f) ≤ ν' ∧ lh (g f) ≤ N * J) ∧ ν ≤ N * J ∧ ν' ≤ N * J ∧ U ≠ 0 ∧ lh U ≤ N * J ∧ M ≠ 0 ∧
-      lh M ≤ N * lD F ∧ lh μ ≤ N * J ∧ ∑ f, (y f : F) * n f true ^ A / β f ≠ 0 ∧
-      (M : F) * ∑ f, (y f : F) * n f true ^ A / β f =
-        U * (∑ f, (g f : F) * n f false ^ A / β f + μ * ∑ f, (y f : F) * n f true ^ A / β f) ∧
-      d * (ν' + A * ν) + orderSum β a b ≤ lp (Algebra.norm ℤ U) + N * lD F
 
 abbrev Free (ι φ : Type) : Type := Option ι ⊕ φ × Fin 4 ⊕ Fin 2
 abbrev Dependent (ζ φ : Type) : Type := Option (φ × Bool × ζ)

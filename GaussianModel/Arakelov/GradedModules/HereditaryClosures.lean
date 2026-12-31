@@ -18,18 +18,6 @@ theorem range_times {s : 𝒜.Central} (e : a + s.deg = b) : (times T s b).range
   obtain rfl : a = -s.deg + b := by simp [← e]
   rfl
 
-variable (x p h t) in
-abbrev inside (I : T.Sub) := Sieve.within x p h (I.map (T.toCofree (x.above t)))
-
-theorem inside_le (I : T.Sub) : inside x p h t I ≤ whole x p h t T := fun _ _ k => ⟨k.1, fun a i z => LinearMap.map_le_range (k.2 a i z)⟩
-
-theorem range_le (Z : Zone x c d p h t) (μ : Gauge Λ) (f : N.Hom T) {I q ε} (le : f.range ≤ I) (pos : 0 < m) (i : a ∈ x.window q (p - c + m))
-    (small : ∀ b ∈ x.near ((r + 1) * m) {a}, N.koszulDefect μ x b ≤ ε) : μ (f a).range ((inside x p h t I).sub a) ≤ 2 ^ ((r + 1) * m) * ε := by
-  refine (μ.range_left ..).trans_le ((top_le_homology μ (x := x) (m := m) (a := a - ((r + 1) * m) • x.unit) ((inside x p h t I).sub.comap f)
-    (eq_top_iff.2 fun z _ => ?_) (by module)).trans (homology_jump μ pos fun q _ => small _ (mem_near (Set.mem_singleton a) (q - ((r + 1) * m : ℕ)) (by module))))
-  exact ⟨𝒜.self.twist _, ((T.toCofree _).comp f).forget.comp (N.forget.span z), ⟨1, cast 𝒜.one_mem (neg_add_cancel _).symm⟩,
-    ⟨Z.regular_free (q := q - m) (move i (-m) (by module)), fun b _ _ => ⟨_, le b ⟨_, rfl⟩, rfl⟩⟩, congrArg (T.toCofree _ _ <| f _ ·) (N.act_one _ z)⟩
-
 theorem sub_le (μ : Gauge Λ) {C : Sieve x p h (T.cofree (x.above t))} (u : Injective (T.toCofree (x.above t) a)) (v : Injective (x.raise m (T.cofree (x.above t)) a))
     {I} (le : C.image (a + m • x.unit) ≤ .map (T.toCofree _ _) I) : μ (C.sub a) ⊥ ≤ (r + 1) * μ I ⊥ :=
   (μ.le_of_map (T.toCofree _ a) (Y' := ⊥) (fun _ => id) fun _ _ e => (map_eq_zero_iff _ u).1 e).trans <| (sub_le_raise μ v C.image).trans <|
@@ -105,20 +93,6 @@ end Sieve
 end
 
 variable (r c w : ℕ)
-
-theorem exists_killing : ∃ k n : ℕ, ∀ {G A Λ ι : Type} [AddCommGroup G] [Ring A] [Ring Λ] [Fintype ι] {𝒜 : Graded G A} {x : 𝒜.Axes r} {T : 𝒜.Mod Λ} (s : ι → 𝒜.Central),
-    x.IsHereditary c n → T.Regular x (x.ball n) → (∀ j, (s j).deg ∈ x.ball w) → ∃ M : T.Sub, M.mod.Regular x (x.ball w) ∧ ∀ a ∈ x.ball w,
-    (∀ j, (T.act (a - (s j).deg) a (s j).val).range ≤ M a) ∧ ∀ μ : Gauge Λ, μ (M a) ⊥ ≤ (r + 1) * ∑ j, rank (a + k • x.unit - (s j).deg) (a + k • x.unit) T μ (s j).val := by
-  obtain ⟨t, k, n, _, zone⟩ := exists_zone r c (-w) (w + c + r + 1) (-w) (by omega)
-  refine ⟨k, n + 2 * w + (r + 1) * k, fun {G A Λ ι _ _ _ _ 𝒜 x T} s H u mem => ?_⟩
-  obtain ⟨Z, F, inj, inj'⟩ := zone H u (by omega)
-  let I := ⨆ j, (times T (s j)).range
-  refine ⟨_, (F.regular Z (inside_le I)).mono window_mono, fun a i => ⟨fun j => ?_, fun μ => ?_⟩⟩
-  · rw [← range_times (sub_add_cancel ..), ← Gauge.strict_eq_zero]
-    exact le_bot_iff.1 ((range_le Z _ _ (le_iSup (fun j => (times T (s j)).range) j) (m := k) (q := -w) (by omega) (widen i) fun b k => (koszulDefect_twist ..).trans_le (u.koszulDefect_eq_zero_of_regular _
-      (add_mem (neg_mem (mem j)) (near_subset (Set.singleton_subset_iff.2 i) ⟨le_rfl, le_rfl⟩ k))).le).trans (by simp))
-  · refine (sub_le μ (inj' a (widen i)) (inj k le_rfl (by omega) a (widen i)) (Sieve.le_within.1 le_rfl _ (climb (p := -w) i.1 k))).trans (mul_le_mul_right ?_ _)
-    simpa only [I, Sub.iSup_obj, Hom.range_obj, range_times (sub_add_cancel ..)] using μ.iSup_le_sum ..
 
 theorem exists_chain : ∃ k n : ℕ, ∀ {G A Λ : Type} [AddCommGroup G] [Ring A] [Ring Λ] {𝒜 : Graded G A} {x : 𝒜.Axes r} {T : 𝒜.Mod Λ} (s : ℕ → 𝒜.Central) (e : ℕ → G) (J),
     x.IsHereditary c n → T.Regular x (x.ball n) → (∀ j, e j ∈ x.cone ∧ e j + (s j).deg ∈ x.cone ∧ e j - (s j).deg ∈ x.cone) → x.unit - ∑ j ∈ range J, e j ∈ x.cone →

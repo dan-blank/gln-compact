@@ -32,8 +32,6 @@ theorem exists_odd_grading {A P} {X : ℕ → L.Sub Unit} (mono : Monotone X) (z
   exact ⟨⟨n, (g • F.e ·), F.orth.map (MulSemiringAction.toRingHom _ _ g), fun l => by simp [F.zero (e ▸ l)], by simp [eq, last], by simpa only [eq]⟩, rfl, eq,
     fun i => (l.apply i).mono (by simpa)⟩
 
-def graded (ρ : B.ring →+* Op L) (m b : ℕ) (x : B.ring) : ℝ := ∑ j ∈ range (m / (b + 1) + 1), rankAt ρ (j * (b + 1)) (b + 1) x
-
 namespace Below
 variable (h : B.Below r m (‖M.ρ ·‖))
 include h

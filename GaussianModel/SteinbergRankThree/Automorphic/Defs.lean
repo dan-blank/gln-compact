@@ -40,8 +40,6 @@ def chars (S : Finset (Place F)) (B Q : ℝ) : Finset (Hecke F) := if h : {ψ | 
 theorem inFamily_of_mem {B Q ψ} (h : ψ ∈ chars S B Q) : InFamily S B Q ψ := by
   unfold chars at h; split at h <;> simp_all
 
-def share (S : Finset (Place F)) (B Q : ℝ) (P : Hecke F → ℝ → Prop) : ℝ := (∑ ψ ∈ chars S B Q, volume.real {t | |t| ≤ B ∧ P ψ t}) / Q ^ 2
-
 def IsUnitary (α : Fin 3 → ℂ) : Prop := ‖∏ i, α i‖ = 1 ∧ conj (∑ i, α i) = ∑ i, (α i)⁻¹
 
 structure Series (S : Finset (Place F)) where
@@ -86,9 +84,6 @@ def Near {S' : Finset (Place F)} (A' : Series S') : Prop := HasMean (fun v => �
 
 def phase (Z : ℝ) (ψ : Hecke F) (t : ℝ) : Circle := A.ε ψ * Circle.exp (-(A.κ ψ * t)) * A.γ ψ t * Circle.exp (-(2 * (A.log Z ψ t).im))
 
-def InPhase : Prop := ∃ B, ∃ η > (0 : ℝ), ∀ δ > (0 : ℝ), ∀ᶠ Q in atTop,
-  η ≤ share S B Q fun ψ t => ‖(A.phase (Q ^ 2) ψ t - A'.phase (Q ^ 2) ψ t : ℂ)‖ ≤ δ
-
 end Series
 
 variable (F)
@@ -106,30 +101,5 @@ class HasRankin : Prop where
   generic {S S' : Finset (Place F)} {A : Series S} {A' : Series S'} (v i) : A'.IsCover → A.Near A' → ‖A.α v i‖ ^ 2 < pnorm v
   primes_le {S : Finset (Place F)} (A : Series S) : ∀ δ > (0 : ℝ), ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ P : Finset (Place F),
     s * ∑ v ∈ P, Real.log (pnorm v) * ‖A.trace v‖ ^ 2 / ((pnorm v : ℝ) ^ (1 + s) + ‖A.trace v‖ ^ 2) ≤ 1 + δ
-
-class HasDetect : Prop where
-  out {S : Finset (Place F)} {A : Series S} (M : ℝ) : A.IsCover → ∃ B > (0 : ℝ), ∀ᶠ Q : ℝ in atTop, ∀ c, mass (Q ^ (7 / 4 : ℝ)) c ≤ M →
-    (∀ v : Place F, Q ^ (1.49 : ℝ) ≤ pnorm v → pnorm v ≤ Q ^ (1.51 : ℝ) → ∃ w ≥ (1 : ℝ), c v.asIdeal = w * A.trace v) →
-      B⁻¹ ≤ share S B Q fun ψ t => B⁻¹ ≤ ‖poly (Q ^ (7 / 4 : ℝ)) c ψ t‖
-
-class HasBlocks : Prop where
-  out {S : Finset (Place F)} {A A' : Series S} : A'.IsCover → A.Near A' → A.InPhase A'
-
-class HasPhase : Prop where
-  out {S : Finset (Place F)} {A A' : Series S} : A'.IsCover → A.Near A' → A.InPhase A' →
-    ∀ᶠ v in cofinite, ∀ k : ℕ, ∑ i, A.α v i ^ k = ∑ i, A'.α v i ^ k
-
-class HasCovers : Prop where
-  out {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] (W : Weil F G) {f : G → ℂ} :
-    IsChar 3 f → HasMean (fun v => ‖f (W.Fr v)‖ ^ 2) 1 →
-      ∀ᶠ S : Finset (Place F) in atTop, ∃ A : Series S, A.IsCover ∧ ∀ v ∉ S, ∀ k : ℕ, f (W.Fr v ^ k) = ∑ i, A.α v i ^ k
-
-class HasImage : Prop where
-  out {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] (W : Weil F G) {d : ℕ}
-    (ρ : G →ₜ* Matrix.unitaryGroup (Fin d) ℂ) {S : Finset (Place F)} (A : Series S) (ω : Hecke F) : 0 < d →
-    (∀ᶠ v in cofinite, ∏ i, A.α v i = ω.χ v.asIdeal) →
-    (∀ δ > 0, HasMean ({v | ∃ z ∈ spectrum ℂ (ρ (W.Fr v)).1, ∀ i, δ ≤ ‖z - A.α v i‖}.indicator 1) (0 : ℝ)) →
-      (∃ n > 0, ∃ χ, IsChar 1 χ ∧ ∀ g, ∃ z ∈ spectrum ℂ (ρ g).1, z ^ (n : ℕ) = χ g) ∨
-      ∃ f, IsChar 3 f ∧ HasMean (fun v => ‖f (W.Fr v)‖ ^ 2) 1 ∧ HasMean (fun v => ‖A.trace v - f (W.Fr v)‖ ^ 2) 0
 
 end SteinbergRankThree.Analysis

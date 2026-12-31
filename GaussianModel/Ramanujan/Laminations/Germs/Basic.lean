@@ -120,11 +120,6 @@ theorem mapGerms_mapGerms (l : M →ₗ[X.A] N) (l' : N →ₗ[X.A] P) (φ) : C.
 
 @[simp] theorem mapGerms_id (φ : C.Germs M) : C.mapGerms .id φ = φ := by funext x n γ; simp [mapGerms_apply]
 
-theorem bind_add (σ τ : M →ₗ[X.A] C.Germs N) (φ) : C.bind (σ + τ) φ = C.bind σ φ + C.bind τ φ := by
-  funext x n γ; simp only [Pi.add_apply, bind_apply]; induction φ x n γ with
-  | tmul => simp
-  | add _ _ a b => simp only [map_add, a, b]; exact add_add_add_comm ..
-
 theorem bind_smul (a : X.A) (σ : M →ₗ[X.A] C.Germs N) (φ) : C.bind (a • σ) φ = a • C.bind σ φ := by
   funext x n γ; simp only [Pi.smul_apply, bind_apply]; induction φ x n γ <;> simp [smul_comm a, *]
 

@@ -7,9 +7,6 @@ open NumberField IsDedekindDomain
 open Z.K (Af idem)
 variable {k F n : Type} [Field k] [NumberField k] [Field F] [NumberField F] [Algebra k F] [Fintype n] [DecidableEq n]
 
-variable (F) in
-def ov (S : Set (Pl k)) : Set (Pl F) := HeightOneSpectrum.under (𝓞 k) ⁻¹' S
-
 variable (k) in
 abbrev res (τ : F →+* ℂ) : k →+* ℂ := τ.comp (algebraMap k F)
 

@@ -88,5 +88,4 @@ instance : CR (Matrix σ τ α) := inferInstanceAs (CR (σ → τ → α))
 variable (b : Big R) (n' : cd ℂ α ≤ R) (n : cd ℝ α ≤ R)
 include b n n'
 end
-theorem le_A (k R : ℕ) : R ≤ A k R := Function.id_le_iterate_of_id_le (fun x => (lt_ack_right 6 x).le) k R
 end ShimuraEffective.K.P

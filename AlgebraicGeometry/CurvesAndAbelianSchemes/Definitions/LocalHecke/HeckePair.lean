@@ -385,9 +385,5 @@ instance : IsScalarTower R₀ (HeckeAlgebra U R₀) (HeckeAlgebra U R₀) :=
 instance : Algebra R₀ (HeckeAlgebra U R₀) :=
   Algebra.ofModule HeckePair.smul_mul HeckePair.mul_smul_comm
 
-variable (U) in
-
-def doubleCoset (g : G) : Set G := (U : Set G) * {g} * (U : Set G)
-
 end
 end HeckePair

@@ -4,7 +4,6 @@ import Functoriality.Statements.PadicGroups.NewVector.Main
 import Functoriality.Statements.Assembly.LocalLanglands.Part02
 import Functoriality.Statements.PadicGroups.LocalLanglands.Part01
 import Functoriality.Statements.Assembly.LocalGlobal.Part01
-import Functoriality.Statements.AutomorphicForms.LocalGlobal.Part03
 import ArtinConjecture.GaloisFields.Statements.LocalConstants.BrauerOrthogonality
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.DirectSum
 set_option autoImplicit false

@@ -92,7 +92,6 @@ theorem hasProd_V {f : Pl E → M} {a : M} (h : HasProd f a) : HasProd (fun v : 
   hasProd_sigma' (f := f ∘ plE E) ((plE E).hasProd_iff.2 h)
 end
 instance : ContinuousStar (AutomorphicRepresentationsGL.FiniteAdeles₄ E) := ⟨DefiniteUnitaryGroup.cont_c (cA E)⟩
-example : ContinuousStar (AdeleRingProduct E) := inferInstance
 theorem evalAt_semilocalProj (w : Ov v) (x : AdeleRingProduct E) : evO w (prA v x) = AutomorphicRepresentationsGL.ev w.1 x.2 := rfl
 theorem continuous_semilocalProj (v : V E) : Continuous (prA v) := continuous_semilocalCompletion_of_eval fun w => (DefiniteUnitaryGroup.cont_eval w.1).comp continuous_snd
 theorem adele_ext_semilocal {x y : AdeleRingProduct E} (h : ∀ v, prA v x = prA v y) (h' : ∀ w, eC w x = eC w y) : x = y :=

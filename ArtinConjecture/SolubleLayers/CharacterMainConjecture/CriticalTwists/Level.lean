@@ -14,11 +14,6 @@ variable {p : ℕ} [Fact p.Prime] {B : Z.Base p} {t : Typ B} {K L : LimitField p
 
 theorem exists_seq (K : LimitField p) (w : Place p) : ∃ v, Place.ofSeq p v ∈ w.prime K ∧ True := by simpa using Z.exists_ofSeq_mem_prime K w
 
-theorem etale_union (hS : IsLevel K S) (le : S ⊆ T) : etale t S ∪ T \ S = etale t T := Set.ext fun v => by
-  have a : v ∈ above p t.conn → v ∈ S := fun h => hS.pPlaces_subset (conn_subset h)
-  have b := @le v
-  simp only [Set.mem_union, Set.mem_diff]; clear * - a b; tauto
-
 section
 variable {u₀ : 𝕌 p} {F Δ : ∀ T, fr.Form T W} {d : ∀ T, Iwasawa W (Cl K.toSubgroup T)}
 
@@ -78,80 +73,5 @@ theorem hasEq (I : Imports W fr z u T₀) (I' : Imports W fr' z u' T₀') (wide 
   exact this.2
 
 end
-
-theorem rebase (ht : t.Good) (hK : t.Over K) (hT : IsLevel K T) {Z x x'} (hZ : IsStable K Z) (hx : x ∈ Z) (hx' : x' ∈ Z) {Δ Δ' : fr.Form T W}
-    (h : Gal.IsGal (Iwasawa W (Cl K.toSubgroup T)) (.ofChar (universalChar W K.toSubgroup T)) U Z x Δ)
-    (h' : Gal.IsGal (Iwasawa W (Cl K.toSubgroup T)) (.ofChar (universalChar W K.toSubgroup T)) U Z x' Δ') :
-    ∃ v, IsUnit v ∧ ∀ I χ c, IsPt T χ → fr.BK I χ c → val Δ' χ c = ev T W χ v * val Δ χ c := by
-  have := zpFinite hT
-  obtain ⟨v, H⟩ := GaloisFormGerms.compare p h h' (.refl _)
-  refine ⟨v, v.isUnit, fun I χ c pt bk => ?_⟩
-  have := H (𝕌 p) (ev T W χ).toRingHom c c (fun _ => 1) fun M _ _ _ _ hM b hb i => by
-    have e : ∀ g : K.toSubgroup, b (x', g • x') () = b (x, g • x) () + emb ((χ g).1 - 1) • b (x, x') () := fun g => by
-      have := congrFun ((IsSymbol.add hb x hx (g • x) (hZ g g.2 x hx) (g • x') (hZ g g.2 x' hx')).trans
-        (IsSymbol.add hb x hx x' hx' (g • x') (hZ g g.2 x' hx')).symm) ()
-      rw [Pi.add_apply, Pi.add_apply, GaloisFormGerms.sym_equiv hb, hM _ (emb (χ g).1) (by simp [pt.ev_of hT, up])] at this
-      rw [map_sub, map_one, sub_smul, one_smul, add_sub, this, add_sub_cancel_left]
-    have z := congrArg (· • b (x, x') ()) (bk.kill i (fun g => (χ (inK _ g)).1 - 1) ((Loc.cut B.odd ht hK bk i).2 ⟨1, by simp [P.ofChar, P.twist, Frame.loc]⟩))
-    simp only [Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_smul, smul_assoc, Function.comp, zero_smul] at z
-    simp only [e, Finsupp.linearCombination_apply, Finsupp.sum, smul_add, Finset.sum_add_distrib, Equiv.refl_symm, Equiv.refl_apply, z, add_zero, one_smul]
-  rwa [GaloisFormGerms.ap_eq, GaloisFormGerms.ap_eq, Finset.prod_const_one, mul_one] at this
-
-variable (W fr z u χ T) in
-def CritEq : Prop := ∀ Δ : fr.Form T W, fr.IsXi Δ → ∃ (μ : Polynomial _) (x : _), μ.Monic ∧ IsUnit (μ.coeff 0) ∧ ev T W χ x ≠ 0 ∧
-  ∀ ψ k c v, OnBranch T χ ψ → t.Crit k → k 1 + k Qb.conj ≠ 0 → fr.IsStar z ψ c → fr.BK .univ ψ c → HasVal t T k ψ t.conn v → ev T W ψ x ≠ 0 →
-    hm (ev T W ψ).toRingHom μ (algebraMap ℂ_[p] _ (u k / ∏ i, ((-k (embOf fr i)).toNat.factorial : ℂ_[p])) * v) (val Δ ψ c) = 0
-
-theorem HasVal.norm (ht : t.Good) (fixed : IsFixedField K.toSubgroup) (hT : IsLevel K T) {v} (hv : Place.ofSeq p v ∉ T) :
-    ∃ φ : K.toSubgroup, (Place.ofSeq p v).IsFrob K φ ∧ ∀ k χ y, t.Crit k → HasVal t T k χ t.conn y →
-      HasVal t (T ∪ (Place.ofSeq p v).prime K) k χ t.conn ((1 - up χ φ) * y) := by
-  obtain ⟨φ, φ1, hφ⟩ := (MixedFunctionalEquation.fieldSeq fixed).exists_frob v
-  have add := MixedFunctionalEquation.sq_add fixed hT.1 v
-  refine ⟨⟨_, hφ.mem⟩, hφ, fun k χ y crit ⟨X, al, lv, lim⟩ => ⟨X, al, ?_, ?_⟩⟩
-  · filter_upwards [lv, add] with m h e using { h with unr := fun w n => h.unr w fun a => n (e.ge (.inl a)) }
-  have := (Ultra.hasLim_const_iff.2 ((al.lim φ hφ.mem).const_sub 1)).mul lim
-  rw [map_sub, map_one] at this
-  refine this.congr ?_
-  filter_upwards [lv, add, φ1, al.alg, MixedFunctionalEquation.sq_lev fixed hT, ((MixedFunctionalEquation.sq_spec hT.1).not_mem v).1 hv] with m h e f a l n
-  rw [e, ht.val_norm a crit l h (fun w c => by obtain ⟨g, -, rfl⟩ := (B.placesOf_eq _).le (show w ∈ t.conn from c); exact l.above _ (by simp)) n f]
-
-theorem CritEq.down (ht : t.Good) (hK : t.Over K) (fixed : IsFixedField K.toSubgroup) (hT : IsLevel K T) (pt : IsPt T χ) {v} (hw : Place.ofSeq p v ∉ T)
-    (n : ¬ TrivOn (up χ) (Place.ofSeq p v).D) (H : CritEq (T ∪ (Place.ofSeq p v).prime K) fr z χ W u) : CritEq T fr z χ W u := by
-  obtain ⟨φ, hφ, nm⟩ := HasVal.norm ht fixed hT hw
-  generalize Place.ofSeq p v = w at *
-  rintro Δ ⟨y, hy, h⟩
-  have hU := hT.union (w.isPrimeSet_prime K)
-  have le : T ⊆ T ∪ w.prime K := Set.subset_union_left
-  have := zpFinite hT
-  have := zpFinite hU
-  obtain ⟨Δ', xi⟩ := fr.exists_isXi W B.odd ht hK hU ⟨y, .inl hy.1, hy.2⟩
-  obtain ⟨μ, x, m, un, x0, H⟩ := H Δ' xi
-  obtain ⟨y', hy', h'⟩ := xi
-  have st := (Mix.primeSet_etale ht hK hU).stable
-  let j := (lower K.toSubgroup W le).toRingHom
-  have : IsLocalHom j := local_push _
-  have a := h.level hT.stable hU.stable (Mix.primeSet_etale ht hK hT).stable (fun _ h => h.1) le hy (isRep_universalChar W hT)
-    (v := fun _ : Unit => w) ⟨fun _ => ⟨.inr ⟨1, one_mem _, one_smul _ _⟩, hw⟩, fun v k => ⟨(), k.1.resolve_left k.2⟩, by simp⟩ fun _ => hφ
-  have b := h'.map hU.toIsPrimeSet st (isRep_universalChar W hU) j j fun _ => rfl
-  rw [show (MatRep.ofChar (universalChar W K.toSubgroup _)).map j = .ofChar (universalChar W K.toSubgroup T) from
-    MonoidHom.ext fun g => Matrix.ext fun _ _ => by simp [j]] at b
-  rw [etale_union hT le] at a
-  obtain ⟨r, hr, e⟩ := rebase ht hK hT st ⟨.inl hy.1, hy.2⟩ hy' a b
-  refine ⟨(μ.map j).scaleRoots r, lower K.toSubgroup W le x * (1 - of W (toCl _ T φ)), (Polynomial.monic_scaleRoots_iff _).2 (m.map _), ?_, ?_,
-    fun ψ k c v br cr wt star bk hv ne => ?_⟩
-  · rw [Polynomial.coeff_scaleRoots, Polynomial.coeff_map]; exact (un.map _).mul (hr.pow _)
-  · rw [map_mul, Wt0.ev_lower pt hT hU]
-    exact mul_ne_zero x0 (euler_ne pt hT fun e => n fun g hg => Units.ext (up_one.2
-      ((Subgroup.mem_map_iff_mem K.toSubgroup.subtype_injective).1 (hφ.D_le (H := χ.toMonoidHom.ker.map K.toSubgroup.subtype)
-        (K.isClosed.isClosedMap_subtype_val _ (isClosed_eq χ.continuous continuous_const))
-        (fun x hx => ⟨⟨x, hx.2⟩, pt.unr w hw _ hx.1, rfl⟩) ⟨_, e, rfl⟩ ⟨hg, g.2⟩))))
-  have q := br.toIsPt
-  rw [map_mul, Wt0.ev_lower q hT hU, mul_ne_zero_iff, map_sub, map_one, q.ev_of hT] at ne
-  replace H := H ψ k c _ (branch_mono br le) cr wt star bk (nm k ψ v cr hv) ne.1
-  replace e : val Δ' ψ c = ev T W ψ r * ((1 - up ψ φ) * val Δ ψ c) := by
-    simpa [val, Function.comp_def, j, Wt0.ev_lower q hT hU, q.ev_of hT, Gal.app_mul] using e _ ψ c q bk
-  rw [e, mul_left_comm, mul_left_comm (ev T W ψ r), homogenization_mul_mul] at H
-  rw [hm_scaleRoots m, show (ev T W ψ).toRingHom.comp j = _ from congrArg AlgHom.toRingHom (ev_comp q hT hU le)]
-  exact (mul_eq_zero.1 H).resolve_left (pow_ne_zero _ ne.2)
 
 end ArtinSoluble.C.Crit

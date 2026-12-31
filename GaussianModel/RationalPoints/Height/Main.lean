@@ -1,3 +1,0 @@
-import GaussianModel.RationalPoints.Height.Lattice
-import GaussianModel.RationalPoints.Height.HilbertSpace
-import GaussianModel.RationalPoints.Height.TightExactPoints

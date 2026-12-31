@@ -91,8 +91,6 @@ end Balls
 open scoped Matrix.Norms.Operator
 variable [Datum]
 
-theorem hasBalls : HasBalls 𝔾 := Balls.hasBalls Balls.isRealPart Balls.continuous_realAdjoint
-
 theorem OpenHom.hasBalls {H : DimGroup} (f : OpenHom H 𝔾) : HasBalls H := by
   refine Balls.hasBalls (ρ := Balls.realAdjoint.comp f.toMonoidHom) (fun W w => ?_) (Balls.continuous_realAdjoint.comp f.isOpenEmbedding.continuous)
   obtain ⟨O, o, one, e⟩ := Balls.isRealPart (f '' W) (map_one f.toMonoidHom ▸ f.isOpenEmbedding.image_mem_nhds.2 w)

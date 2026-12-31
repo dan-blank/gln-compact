@@ -1,6 +1,7 @@
 import GaussianModel.RankTwo.Leaf.GreenFunction.JensenOnChains
 import GaussianModel.RankTwo.Leaf.GreenFunction.Orders
-import GaussianModel.RankTwo.Leaf.Jensen.DegreeProperties
+import GaussianModel.RankTwo.Leaf.Jensen.HighPowers
+import GaussianModel.RankTwo.Leaf.Jensen.IdealExponents
 
 noncomputable section
 namespace RankTwoForms.Leaf.Green

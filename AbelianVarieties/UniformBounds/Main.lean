@@ -1,4 +1,12 @@
-import AbelianVarieties.UniformBounds.Deduction
+import AbelianVarieties.UniformBounds.Basic
+import AbelianVarieties.EffectiveTheta.Variety.Defs
+import AbelianVarieties.UniformBounds.LatticeMarkingStatements
+import AbelianVarieties.EffectiveTheta.Theta.Parts
+import AbelianVarieties.ThetaFunctions.Exponential.AbelianVariety
+import AbelianVarieties.EffectiveTheta.Equations.Main
+import AbelianVarieties.ThetaFunctions.Uniformization.EquivariantDescent
+import AbelianVarieties.ThetaFunctions.Exponential.Morphisms
+import AbelianVarieties.UniformBounds.LatticeTheorem
 import AbelianVarieties.UniformBounds.Endomorphisms.Adjoint
 import AbelianVarieties.UniformBounds.Endomorphisms.Averaging
 import AbelianVarieties.UniformBounds.MumfordTate.SmallAdmissibleAlgebra

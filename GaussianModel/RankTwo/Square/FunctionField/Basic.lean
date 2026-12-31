@@ -164,9 +164,4 @@ theorem IsRat.isFn₂ (a : IsRat Θ Θ.field A) : Q.IsFn₂ A := by
   obtain ⟨_, _, X, Y, f, x, y, h⟩ := a
   rw [funext h]; is_fn
 
-example (F : Q.Factor) (l : Θ.field ≤ P) (a : Q.IsFn₂ A) (b : Q.IsFn P B) (n : Neutral X) (p : Profile φ) (g : α → Equiv.Perm Site) :
-    Q.IsFn P fun t => Lin.Sub.pi fun i => perm (g i) (A t ⊔ (F.K (shift t φ) ⊓ F.T 1).pow ι) ⊓ B t ⊔ X := by is_fn
-
-example (F : Q.Factor) (a : Q.IsFn₂ A) (b : Q.IsFn P B) : Q.IsFn ⊤ fun t => A t ⊓ (F.T 1).pow ι ⊓ B t ⊔ X := by is_fn
-
 end RankTwoForms.Square

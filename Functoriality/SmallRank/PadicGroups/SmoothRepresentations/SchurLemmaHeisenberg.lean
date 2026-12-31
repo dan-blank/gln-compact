@@ -238,55 +238,6 @@ theorem mem_of_siegelParabolic_weyl_mem {K : Type} [Field K] {n : ℕ} (S : Subg
     e ▸ S.mul_mem (S.mul_mem (S.mul_mem (hm _) (hn _)) hw) (hn _)
   rwa [S.mul_mem_cancel_right hw, S.mul_mem_cancel_right (hn _), S.mul_mem_cancel_right hw] at this
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-theorem heis_loc {v : Pl F} {χ : AddChar (Fv F v) Circle} (hc : Continuous χ) (M : Mp n v χ) (x : M.G) :
-    ∀ (Φ Φ' : SchwartzBruhatSpace n v) a, Φ'.1 = localHeisenbergAction χ a Φ.1 →
-      (M.ω x Φ').1 = localHeisenbergAction χ (a ᵥ* ((M.pr x)⁻¹).val) (M.ω x Φ).1 := by
-  let _ : Invertible (2 : Fv F v) := invertibleOfNonzero two_ne_zero
-  have eh : ∀ a (Φ : (Fin n → Fv F v) → ℂ), CellEstimates.heis χ a Φ = localHeisenbergAction χ a Φ := fun a Φ => by
-    funext x
-    rw [CellEstimates.heis, localHeisenbergAction, invOf_eq_inv, inv_mul_eq_div]; rfl
-  let P : M.G → Prop := fun x => ∀ (Φ Φ' : SchwartzBruhatSpace n v) a, Φ'.1 = localHeisenbergAction χ a Φ.1 →
-      (M.ω x Φ').1 = localHeisenbergAction χ (a ᵥ* ((M.pr x)⁻¹).val) (M.ω x Φ).1
-  let T : Subgroup M.G :=
-    { carrier := {x | P x}
-      one_mem' := fun Φ Φ' a h => by simpa using h
-      mul_mem' := fun {x y} hx hy Φ Φ' a h => by
-        have := hx _ _ _ (hy Φ Φ' a h)
-        simpa only [map_mul, Module.End.mul_apply, _root_.mul_inv_rev, Submonoid.coe_mul, vecMul_vecMul] using this
-      inv_mem' := fun {x} hx Φ Φ' a h => by
-        let Ψ : SchwartzBruhatSpace n v := ⟨_, GlobalWeilRepresentation.heisenberg_mem_schwartzBruhat hc (a ᵥ* (M.pr x).val) (M.ω x⁻¹ Φ)⟩
-        have h1 := hx (M.ω x⁻¹ Φ) Ψ _ rfl
-        rw [vecMul_vecMul, ← Submonoid.coe_mul, mul_inv_cancel, OneMemClass.coe_one, vecMul_one,
-          ← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply, ← h] at h1
-        rw [← Subtype.ext h1, ← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, map_inv, inv_inv]
-        rfl }
-  have hz : M.zz ∈ T := fun Φ Φ' a h => by
-    rw [M.weilRep_central_eq_neg, M.weilRep_central_eq_neg, M.metaplectic_pr_zz_eq_one]
-    funext y
-    simp [h, localHeisenbergAction]
-  have : M.pr x ∈ T.map M.pr := by
-    refine mem_of_siegelParabolic_weyl_mem (T.map M.pr) (fun a => ⟨M.mt a, fun Φ Φ' r h => ?_, M.proj_auxMap_eq a⟩)
-      (fun b => ⟨M.nt b, fun Φ Φ' r h => ?_, M.proj_unipotentLift b⟩) ⟨M.wt, fun Φ Φ' r h => ?_, M.proj_weylLift⟩ _
-    · have k := CellEstimates.weilLevi_heisenberg χ ((M.γψ a.val.det)⁻¹ * (‖a.val.det‖ ^ (1 / 2 : ℝ) : ℝ)) a.val (a⁻¹).val
-        (by simp) Φ.1 r
-      rw [eh, eh, ← h] at k
-      rw [M.proj_auxMap_eq, ← siegelLevi_inv, siegelLevi_val, inv_inv, funext (M.ω_m a Φ'), funext (M.ω_m a Φ)]
-      exact k
-    · have k := CellEstimates.weilUnipotent_heisenberg χ b.1 b.2 Φ.1 r
-      rw [eh, eh, ← h] at k
-      have o : ∀ Ψ : SchwartzBruhatSpace n v, (M.ω (M.nt b) Ψ).1 = CellEstimates.omN χ b.1 Ψ.1 := fun Ψ => funext fun y => by
-        rw [M.ω_n, CellEstimates.omN, invOf_eq_inv, inv_mul_eq_div, dotProduct_mulVec]
-      rw [M.proj_unipotentLift, ← siegelUnipotent_neg₂, siegelUnipotent_val, o, o]
-      exact k
-    · have k := CellEstimates.weilWeylElement_heisenberg (integralVectorHaar n v) χ M.γ0 Φ.1 r
-      rw [eh, eh, ← h] at k
-      rw [M.proj_weylLift, wSp_inv_val, funext (M.ω_w Φ'), funext (M.ω_w Φ)]
-      exact k
-  obtain ⟨y, hy, e⟩ := this
-  rcases M.eq_or_eq_central_mul_of_proj_eq e.symm with rfl | rfl
-  · exact hy
-  · exact T.mul_mem hz hy
-theorem inHeis (ψ : GlobalAddCharacter F S0) (n : ℕ) : InHeis ψ n := fun M v x => heis_loc (ψ.loc_cont v) (M v) x
 end WhittakerFunctionals
 end
 end

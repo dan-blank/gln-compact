@@ -19,10 +19,6 @@ variable (p : Point φ)
 
 abbrev up : Point (C.comp φ) := ⟨C.scalar p.c, p.n, by simp, p.pos⟩
 
-abbrev generic : Point (C.comp φ) := ⟨t F' * C.scalar p.c, p.n, by simp, p.pos⟩
-
-abbrev root {k : ℕ} (l : 0 < k) : Point φ := ⟨p.c, k * p.n, p.c_ne, mul_pos l p.pos⟩
-
 end Point
 
 namespace Moves
@@ -35,23 +31,6 @@ theorem fibre : (𝒟.fibre p).image ψ = 𝒟.fibre P :=
 theorem c [𝒟.HasEquivalentFibres] (k : Moves ψ r q Q) : 𝒟.c P Q = (𝒟.c p q).image ψ := Disc.c_eq (by simpa only [h.fibre, k.fibre] using (𝒟.isIso p q).image ψ)
 
 end Moves
-
-variable (p q) in
-structure Takes (X : Ser (Ser F')) (Z : Ser F') (d : ℝ) : Prop where
-  pole : ∃ r, X ∈ Val₂ (-d) r
-  value : Ser.eval (.id F') (p.val / q.val) (t F') X = Z
-
-section
-variable (l : q.n < p.n) {X : Ser (Ser F)}
-include l
-
-theorem Takes.mul {X X' Z Z'} : Takes p q X Z d → Takes p q X' Z' d' → Takes p q (X * X') (Z * Z') (d + d') := fun ⟨⟨_, h⟩, e⟩ ⟨⟨_, k⟩, f⟩ =>
-  ⟨⟨_, neg_add d d' ▸ Val₂.mul h k⟩, by rw [eval_mul (by simpa) (by simp) (by in_plane) (by in_plane), e, f]⟩
-
-theorem Takes.val {X Z} (h : Takes p q X Z d) (v : X ∈ Val r) : Z ∈ Val ((p.n - q.n) * -d + r) := h.pole.elim fun _ k => by
-  simpa [h.value] using Val₂.eval (φ := .id F') (s := p.val / q.val) (u := t F') (mem_val₂.2 ⟨v, (mem_val₂.1 k).2⟩) (by simpa) (by simp)
-
-end
 
 namespace Disc.Harmonic
 variable (h : 𝒟.Harmonic p q ν)

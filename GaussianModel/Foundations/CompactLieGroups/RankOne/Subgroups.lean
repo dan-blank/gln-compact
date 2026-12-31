@@ -46,23 +46,4 @@ theorem S3.eq_top_or_commute {K : Subgroup S3} (cl : IsClosed (K : Set S3)) (c :
   have := torus (q⁻¹ * (g * a)) (by simpa [mul_assoc] using congr(q⁻¹ * $e * q))
   exact inv_mem_iff.1 ((K.mul_mem_cancel_right (mul_mem (torus g (by simpa [mul_assoc] using congr($d⁻¹))) ma)).1 this)
 
-theorem SpecialOrthogonalThree.eq_top_or_commute {K : Subgroup SpecialOrthogonalThree} (cl : IsClosed (K : Set SpecialOrthogonalThree)) (c : IsPreconnected (K : Set SpecialOrthogonalThree)) :
-    K = ⊤ ∨ ∀ a ∈ K, ∀ b ∈ K, Commute a b :=
-  (S3.eq_top_or_commute (K := K.comap rot) (cl.preimage continuous_rot) (by simpa [rot_surjective])).imp
-    (fun e => Subgroup.comap_injective rot_surjective e)
-    fun h => rot_surjective.forall.2 fun a m => rot_surjective.forall.2 fun b n => (h a m b n).map rot
-
-theorem S3.bijective (f : S3 →* S3) (c : Continuous f) (n : f ≠ 1) : Bijective f := by
-  have ker {a b} (h : f a = f b) : a = b ∨ a = -b := by
-    simpa [div_eq_iff_eq_mul] using normal (a := a / b) f.ker (fun e => n (MonoidHom.ext fun _ => e.ge trivial)) (by simp [h])
-  have i : Injective f := (injective_iff_map_eq_one f).2 fun a h => (ker (h.trans f.map_one.symm)).resolve_right fun e => by
-    have : f I * f I = 1 := by rw [← map_mul, ← h, e]; congr; simp [ext_iff]
-    have k (b) := @ker (I * b) (b * I) (by obtain e | e := sq_eq_one this <;> simp [e])
-    have := k ⟨⟨1 / 2, 1 / 2, 1 / 2, 1 / 2⟩, mem.2 (by norm_num)⟩
-    norm_num [ext_iff] at this
-  refine ⟨i, f.range_eq_top.1 <| (eq_top_or_commute (isCompact_range c).isClosed
-    ((isPreconnected_range c).image _ continuous_rot.continuousOn)).resolve_right fun h => ?_⟩
-  have := ((h _ ⟨I, rfl⟩ _ ⟨J, rfl⟩).of_map i).eq
-  norm_num [ext_iff] at this
-
 end GaussianFoundations.Lie

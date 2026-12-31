@@ -26,13 +26,6 @@ theorem _root_.SteinbergRankThree.IsEnergyMinimisingPair.eq_of_integral {X Y : �
 variable (e : S.IsCell E) (a : v.field A)
 include e a
 
-theorem integral_affine_shade {f : ℝ → ℝ} {c d : ℝ} (h : ∀ τ ∈ Set.Ico 0 1, f τ = c + rk (v.shade E τ A) * d) : ∫ τ in 0..1, f τ = c + rk A * d := by
-  have i : IntervalIntegrable (fun τ => rk (v.shade E τ A)) volume 0 1 := by simpa using v.integrable_rk_shade e a ⊤ 0 1
-  trans ∫ τ in 0..1, c + rk (v.shade E τ A) * d
-  · simp only [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
-    exact setIntegral_congr_fun measurableSet_Ioo fun τ t => h τ ⟨t.1.le, t.2⟩
-  · simp [intervalIntegral.integral_add intervalIntegrable_const (i.mul_const d), v.integral_rk_shade e a]
-
 theorem shade_preimage_le {f : Ω.Map κ ι} (c : v.const f.graph) (τ) : v.shade E τ (f.preimage A) ≤ f.preimage (v.shade E τ A) := by
   have i := v.shade_max e (Class.HasMap.preimage (v.const_le c) a) τ (v.shade E τ (f.preimage A) ⊓ f.preimage (v.shade E τ A))
   generalize v.shade E τ (f.preimage A) = Y at *
@@ -45,29 +38,6 @@ theorem shade_preimage_le {f : Ω.Map κ ι} (c : v.const f.graph) (τ) : v.shad
 theorem image_shade_le {f : Ω.Map ι κ} (c : v.const f.graph) (τ) : f.image (v.shade E τ A) ≤ v.shade E τ (f.image A) :=
   have b := Class.HasMap.image (v.const_le c) a
   Lin.Map.image_le_iff.2 ((v.shade_mono e a (Class.HasMap.preimage (v.const_le c) b) (f.gc.le_u_l A) le_rfl).trans (v.shade_preimage_le e b c τ))
-
-theorem shade_preimage_inf {f : Ω.Map κ ι} {X} (c : v.const f.graph) (x : v.const X) (l : A ≤ f.image X) (t : τ ∈ Set.Ico 0 1) :
-    v.shade E τ (f.preimage A ⊓ X) = f.preimage (v.shade E τ A) ⊓ X := by
-  have p := Class.HasMap.preimage (v.const_le c) a
-  have b := Class.inf _ p (v.const_le x)
-  have r {A} (l : A ≤ f.image X) : rk (f.preimage A ⊓ X) = rk X - rk (f.image X) + rk A * 1 := by
-    have h := IsEnergyMinimisingPair.excess_preimage_eq_excess_image₃ f X A
-    rw [excess_of_ge₂ l, excess_eq_rank_sub_rank_inf₂, inf_comm] at h; linarith
-  refine IsEnergyMinimisingPair.eq_of_integral (Y := fun τ => f.preimage (v.shade E τ A) ⊓ X) (v.monotone_shade e b)
-    (fun _ _ h => inf_le_inf_right _ (f.preimage_mono (v.monotone_shade e a h))) (v.tendsto_shade e b τ)
-    (fun τ t => le_inf ((v.shade_mono e b p inf_le_left le_rfl).trans (v.shade_preimage_le e a c τ)) (v.shade_le_const e b x inf_le_right t.2)) ?_ t
-  rw [v.integral_rk_shade e b, r l, v.integral_affine_shade e a fun τ t => r (v.shade_le_const e a (Class.HasMap.image c x) l t.2)]
-
-theorem shade_relImage {Θ : Ω.Sub (ι ⊕ κ)} {X' Z'} (c : v.const Θ) (i : GraphIso Θ X Z X' Z') (lo : X ≤ A) (hi : A ≤ Z) (t : τ ∈ Set.Ico 0 1) :
-    v.shade E τ (Θ.relImage A) = Θ.relImage (v.shade E τ A) := by
-  have b := Class.relImage _ (v.const_le c) a
-  have h := v.shade_preimage_inf e a (Class.HasMap.ofMat .fst) c (by simpa [i.source]) t
-  have k := v.shade_preimage_inf e b (Class.HasMap.ofMat .snd) c (by simpa [i.target] using i.relImage_le) t
-  have s : A.comap .fst ⊓ Θ = (Θ.relImage A).comap .snd ⊓ Θ := le_antisymm (le_inf (map_le_iff.1 le_rfl) inf_le_right) <|
-    le_inf (map_le_iff.1 ((i.relPreimage_relImage A).trans_le (sup_le inf_le_left lo))) inf_le_right
-  simp only [Lin.Map.preimage_ofMat] at h k
-  conv_rhs => rw [relImage, ← h, s, k, inf_comm, map_inf_comap]
-  exact (inf_eq_right.2 (v.shade_le_const e b (Class.map _ c) (i.target ▸ i.relImage_le) t.2)).symm
 
 theorem shade_inf_pow (c : v.const Q) (i : Indep A Q) (t : τ < 1) : v.shade E τ (A ⊓ Q.pow ι) = v.shade E τ A ⊓ Q.pow ι := by
   have q : v.const (Q.pow ι) := Class.pow _ c

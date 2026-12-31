@@ -39,8 +39,6 @@ variable (h : Places Ω (fun p => (x p).chain) fun p => graph (x p).det)
 variable (Ω x) in
 def linked (σ : ℝ) : Ω → ℝ := fun p => band (x p).det (link (step G.v) σ)
 
-theorem linked_nonneg (σ) : 0 ≤ G.linked Ω x σ := fun _ => tsum_nonneg fun _ => mul_nonneg (Graph.graph_nonneg ..) (link_nonneg G.le_step)
-
 include h
 
 theorem orders (p : Ω) : (x p).det.zFin G.v * step G.v = 𝐙 p ∧ (x p).det.fieldMirror.zFin G.v * step G.v = 𝐙' p := by
@@ -101,39 +99,6 @@ include dets
 theorem linked_div (σ) : G.linked Ω x σ ∈ (space Ω).Div :=
   (band_mem_div dets (fun p m => .inl ((Graph.z_eq_of_fieldAnomaly (x p).first).trans (h.sharp ⟨p, m⟩))) contDiff_link (hasCompactSupport_link G.le_step)).1
 
-theorem linked_flat (σ) : ∀ᶠ T in (space Ω).rich, T.Flat 𝐒 (G.linked Ω x σ) :=
-  let ⟨u, v, a, c, b⟩ := dets.flatOn_finite_band contDiff_link (hasCompactSupport_link (σ := σ) G.le_step)
-  have fin {p} (s : 0 < 𝐒 p) := let ⟨_, k⟩ := (G.progression h s).support; Graph.isFinite_of_graph (x p).det_fixed ((k _).2 ⟨0, rfl⟩)
-  Flat.eventually (G.div h) (G.linked_div h dets σ) ⟨⟨_, ⟨u, a, rfl⟩, fun _ s => (b _ (fin s)).1⟩, _, ⟨v, c, rfl⟩, fun _ s => neg_eq_iff_eq_neg.2 (b _ (fin s)).2⟩
-
 variable [NeZero N] (K : Charts Ω (fun p => (x p).chain) (fun p => graph (x p).det) N) {σ : ℝ}
-
-theorem recurrence {f : Lattices n N → ℝ} (w : IsWeight f) (s : ∀ {z}, f z ≠ 0 → |spot z - σ| ≤ 1 / 4) : ∀ᶠ T in (space Ω).rich, T.HasAngles 𝐒 →
-    ∀ a χ, T.IsTest (T.LiesOn 𝐒) a χ → ∀ F : T.DoubleCones 𝐒, G.combination K T f χ (F.cone 𝐙 𝐙') = 0 := by
-  let B (j : Fin (frank n + 1)) := G.linked Ω x (σ + j * step G.v)
-  have dB (j) : B j ∈ (space Ω).Div := G.linked_div h dets _
-  have dZ := Space.mem_div (G.flat h).1.1; have dZ' := G.div' h
-  obtain ⟨pZ, pZ'⟩ := G.nonneg h
-  obtain ⟨C, pC, eq⟩ : ∃ C : ℝ, 1 ≤ C ∧ ∀ j p, C * 𝐙' p < 𝐙 p → B j p = 𝐙' p := ((eventually_ge_atTop 1).and <| eventually_all.2 fun j : Fin (frank n + 1) =>
-    (eventually_ge_atTop (exp (σ + j * step G.v - step G.v / 2))⁻¹).mono fun C l p lt =>
-      G.linked_eq h ((inv_mul_lt_iff₀ (exp_pos _)).1 ((mul_le_mul_of_nonneg_right l (pZ' p)).trans_lt lt))).exists
-  filter_upwards [decompose (G.fibre h) K w s dB, G.eventually_flat h, eventually_div (inf_div dZ (Submodule.smul_mem _ C dZ')),
-    eventually_all.2 fun j : Fin (frank n + 1) => G.linked_flat h dets (σ + j * step G.v),
-    eventually_all.2 fun j => eventually_div (sup_div (dB j) dZ'), eventually_div (G.div h),
-    eventually_all.2 fun j => (Set.toFinite {B j, 𝐙'}).eventually_all.2 fun V v => (Set.toFinite {𝐙 ⊓ C • 𝐙', 𝐙 - 𝐙 ⊓ C • 𝐙'}).eventually_all.2 fun D d =>
-      eventually_div (Y := space Ω) (u := V ⊓ D) (by have := dB j; obtain rfl | rfl := v <;> obtain rfl | rfl := d <;> divisor)] with T dec ⟨z, z'⟩ dD fl sup dS inf an a χ t F
-  have m : T.Meet 𝐒 𝐙 𝐙' := .of 1 ⟨z.div, pZ⟩ ⟨z'.div, pZ'⟩ dS zero_le_one (by simp)
-  refine abs_nonpos_iff.1 (le_of_forall_gt fun η p => ?_)
-  obtain ⟨ε, p, lt⟩ := exists_pos_mul_lt p (T.mass (F.cone 𝐙 𝐙'))
-  obtain ⟨δ, δ', ⟨_, t₁⟩, t₂, s₁, s₂, b⟩ := dec an a χ t ε p
-  have e (j) := F.eq_zero_of_linked (t₂ j).choose_spec rfl pZ pZ' (G.linked_nonneg _) z z' (fl j) pC dD (sup j) (inf j) (eq j) (s₂ j j (G.linked_under h (σ + j * step G.v)))
-  exact lt_of_le_of_lt (by simpa [F.eq_zero t₁ s₁ z' m m, e, mul_comm ε] using b _ (F.liesOn m)) lt
-
-theorem satake {φ α} (t : IsTame N φ) (hα : RamanujanBound.Statement.HasSatake G.v φ α) {ψ : ℝ → ℂ} (l : LocallyLipschitz ψ) (s : ψ.support ⊆ Metric.closedBall σ (1 / 4)) :
-    ∀ᶠ T in (space Ω).rich, T.HasAngles 𝐒 → ∀ a χ, T.IsTest (T.LiesOn 𝐒) a χ → ∀ F : T.DoubleCones 𝐒,
-      ∑ j : Fin (frank n + 1), (-1) ^ j.1 * (G.v.asIdeal.absNorm : ℝ) ^ j.1.choose 2 *
-        K.net.test T (weight N φ fun s => RamanujanBound.heckeValue G.v.asIdeal.absNorm α j * ψ (s - j * log G.v.asIdeal.absNorm)) 𝐒 χ (F.cone 𝐙 𝐙') = 0 := by
-  simpa only [combination, coeff, hecke_weight G.not_mem t hα] using G.recurrence h dets K
-    (t.isWeight l (.of_support_subset_isCompact (isCompact_closedBall ..) s)) (σ := σ) fun o => s fun z => o (by simp [weight, z])
 
 end FormsAsCovers.Tests.Hecke.Good

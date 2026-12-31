@@ -30,25 +30,6 @@ theorem placeAtSomeChartPoint_holds : PlaceAtSomeChartPoint.{u} := by
     obtain ⟨w, -, hw⟩ := PlaceChartPoint.sqrt V (PlaceChartPoint.inf_sq C g hdeg V ht)
     exact ⟨w, by rw [map_zero, sub_zero]; exact ht, hw⟩
 
-theorem placePointOnCurve_holds : PlacePointOnCurve.{u} := by
-  intro K F _ _ _ _ f g C hS V
-  have hdeg : f.natDegree ≤ 2 * g + 2 := by rcases hS.2.2.2 with h | h <;> omega
-  have fin : ∀ {z : F} {c d : K}, V.1.valuation (z - algebraMap K F c) < 1 →
-      V.1.valuation (z - algebraMap K F d) < 1 → d = c := by
-    intro z c d h1 h2
-    have e : algebraMap K F (d - c) = (z - algebraMap K F c) - (z - algebraMap K F d) := by
-      rw [map_sub]; ring
-    have : V.1.valuation (algebraMap K F (d - c)) < 1 := by
-      rw [e]; exact lt_of_le_of_lt (V.1.valuation.map_sub _ _) (max_lt h1 h2)
-    exact sub_eq_zero.1 (PlaceChartPoint.const_eq V this)
-  refine ⟨fun a b hab => ?_, fun w hw => ?_⟩
-  · have h2 : V.1.valuation (C.y ^ 2 - algebraMap K F (f.eval a)) < 1 := by
-      rw [C.eq]; exact PlaceChartPoint.aeval_sub V hab.1 f
-    exact fin h2 (PlaceChartPoint.sq_sub V hab.2)
-  · have ht : V.1.valuation C.x⁻¹ < 1 := by
-      have := hw.1; rwa [map_zero, sub_zero] at this
-    exact fin (PlaceChartPoint.inf_sq C g hdeg V ht) (PlaceChartPoint.sq_sub V hw.2)
-
 theorem PlaceChartPoint.resid {K F : Type u} [Field K] [IsAlgClosed K] [Field F] [Algebra K F] {f : K[X]}
     (C : KCurve K F f) (V : PadicSections.B.HPlace K F) (h : F) (hv : V.1.valuation h ≤ 1) :
     ∃ c : K, V.1.valuation (h - algebraMap K F c) < 1 := by

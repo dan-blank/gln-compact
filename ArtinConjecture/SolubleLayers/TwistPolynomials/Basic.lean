@@ -134,7 +134,6 @@ theorem map_slope (j : R →+* R') {a : Finset ι → R} {t : ι → R} (h : IsU
 theorem ev_at_zero (a : Finset ι → R) : ev a 0 = a ∅ := by simp [ev, zero_pow_eq]
 theorem ev_slope (a : Finset ι → R) (t s : ι → R) : ev (slope a t) s = Ring.inverse (ev a t) * ev a (t + s) := by
   rw [← ev_shift]; simp only [ev, slope, Finset.mul_sum, mul_assoc]
-theorem slope_zero {a : Finset ι → R} (h : a ∅ = 1) : slope a 0 = a := ev_injective fun s => by simp [ev_slope, ev_at_zero, h]
 theorem slope_pminor {G : Matrix ι ι R} {t : ι → R} (h : IsUnit (ev (pminor G) t)) : slope (pminor G) t = pminor (matrixResolventSlope G t) := ev_injective fun s => by
   rw [ev_slope, Ring.inverse_mul_eq_iff_eq_mul _ _ _ h, mul_comm]
   simp only [ev_pminor] at h ⊢
@@ -154,12 +153,6 @@ theorem bracket_principalMinor (G : Matrix ι ι R) {i j} (h : i ≠ j) : br (pm
   have := pminor_image G (f := ![i, j]) (by simp [Function.Injective, Fin.forall_fin_two, h, h.symm])
   rw [show Finset.univ.image ![i, j] = {i, j} by ext; simp [eq_comm], det_fin_two] at this
   simp [br, this]
-theorem tripleBracket_principalMinor (G : Matrix ι ι R) {i j k} (h : i ≠ j) (h' : i ≠ k) (h'' : j ≠ k) :
-    tripleBracket (pminor G) i j k = G i j * G j k * G k i + G i k * G k j * G j i := by
-  have := pminor_image G (f := ![i, j, k]) (by simp [Function.Injective, Fin.forall_fin_succ, h, h.symm, h', h'.symm, h'', h''.symm])
-  rw [show Finset.univ.image ![i, j, k] = {i, j, k} by ext; simp [Fin.exists_fin_succ, eq_comm], det_fin_three] at this
-  have b := fun {i j} (h : i ≠ j) => sub_eq_iff_eq_add.1 (bracket_principalMinor G h)
-  simp [tripleBracket, this, b h, b h', b h'']; ring
 theorem le_rank_iff (M : Matrix ι κ K) (n : ℕ) : n ≤ M.rank ↔ ∃ (a : Fin n → ι) (b : Fin n → κ), (M.submatrix a b).det ≠ 0 := by
   have rows : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (M : Matrix ι κ K), n ≤ M.rank → ∃ a : Fin n → ι, LinearIndependent K (M.submatrix a id).row := by
     intro ι κ _ _ M h

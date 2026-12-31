@@ -30,7 +30,6 @@ def shrink (x : Idele K) (i : ℕ) : Idele K := x * realIdele K (Real.log i)
 theorem inorm_shrink (x : Idele K) {i : ℕ} (h : i ≠ 0) : inorm (shrink x i) = inorm x / i := by
   rw [shrink, map_mul, inorm_realIdele, Real.exp_neg, Real.exp_log (by positivity)]; rfl
 
-theorem shrink_mul (x u : Idele K) (i) : shrink (x * u) i = shrink x i * u := mul_right_comm ..
 theorem tendsto_shrink (x : Idele K) : Tendsto (shrink x) atTop (fine K) :=
   tendsto_comap_iff.2 ((tendsto_const_div_atTop_nhds_zero_nat (inorm x)).congr' ((eventually_ne_atTop 0).mono fun _ h => (inorm_shrink x h).symm))
 

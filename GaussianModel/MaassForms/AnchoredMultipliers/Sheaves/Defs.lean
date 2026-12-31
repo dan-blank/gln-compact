@@ -24,8 +24,4 @@ structure Exact : Prop where
 
 end Geometry
 
-inductive IsPower {Ω : Lin} [Sited Ω] (B : Ω.Sub Unit) : ℕ → Ω.Sub Unit → Prop
-  | zero : IsPower B 0 ⊤
-  | succ {j A} (g) : IsPower B j A → Indep A (perm g B) → IsPower B (j + 1) (A ⊓ perm g B)
-
 end Maass.Anchored

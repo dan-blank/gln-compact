@@ -63,13 +63,6 @@ theorem pencil_stretch (H : U.IsBlockProduct) (h : V.IsBlockProduct) (d : Disjoi
 
 variable {S : Finset I} {E : C}
 
-structure Steady (U V : Form I) (S : Finset I) (E : C) (z : ℝ) : Prop where
-  left : U.IsBlockProduct
-  right : V.IsBlockProduct
-  disjoint : Disjoint U.coins V.coins
-  corner : Disjoint S U.coins
-  charge : ∀ t > (0 : ℝ), ((K.σ ((U.weight.stretch (t * Complex.I)).mul (V.on S) U.coins)).Z E).re = z
-
 variable {K}
 
 end SteinbergForms.Descent.Angle

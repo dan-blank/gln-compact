@@ -6,7 +6,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots CharacterSumRootsModLevel KummerReductionSourceData
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots KummerReductionSourceData
 
 theorem act_inv_act₂ {K : Type} [Field K] (τ : HE.GK K) (u : ValuationSubring (HE.Cl K)) :
     HE.act τ⁻¹ (HE.act τ u) = u := by

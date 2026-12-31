@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.ShearedStability.Descent
+import GaussianModel.FormsAsCovers.ShearedStability.FibreDescent
 import GaussianModel.FormsAsCovers.ShearedStability.Deformation
 
 noncomputable section

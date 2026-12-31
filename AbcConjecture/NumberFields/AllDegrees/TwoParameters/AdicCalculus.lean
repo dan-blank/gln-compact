@@ -5,7 +5,12 @@ import AbcConjecture.NumberFields.AllDegrees.WittCalculus.IndexLocality
 import AbcConjecture.NumberFields.AllDegrees.WittCalculus.PlaceReadingDegrees
 import AbcConjecture.NumberFields.AllDegrees.WittCalculus.ValueAtGridPoint
 import AbcConjecture.NumberFields.AllDegrees.WittCalculus.PointRepresentatives
-import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Calculus.Main
+import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Calculus.RelationsModuloGrid
+import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Calculus.PlaceModuloGrid
+import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Calculus.StageAlgebra
+import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Calculus.DimensionRecursion
+import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Calculus.LastStageVanishing
+import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Calculus.AdmissibleValues
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Defs
 import AbcConjecture.NumberFields.SharpBound.LocalizedCalculus
 

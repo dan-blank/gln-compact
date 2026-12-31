@@ -12,9 +12,9 @@ import GaussianModel.Cohomology.Statement
 import GaussianModel.Varieties.Statement
 import GaussianModel.Varieties.Pascal.Field
 import GaussianModel.RationalPoints.Main
-import Results.Clauses.RuledForms.IndexInequality
-import Results.Clauses.RuledForms.PairingOfGraphs
-import Results.Clauses.Shtukas.Defs
+import GaussianModel.AllRanks.RestrictionOfScalars.Adeles
+import GaussianModel.AllRanks.Toric.ConvexPolytopes
+import GaussianModel.AllRanks.Toric.MonomialModules
 import Motives.AbelianVarieties.ClassicalResults.Assembly.MainTheorems.Shtukas
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Main
 import AnabelianGeometry.ReciprocityLaw.Statement

@@ -190,10 +190,6 @@ theorem len {Ω : Type} [Finite Ω] {Gen Rel : Set ((ℚ × ℚ) × (Ω → (Q.s
 theorem unique (h' : IsDirect Q mem y ν τ 𝓢 Φ') : ∃ k : ℚ → (consts M.X.Lim)ˣ, Conjugates 𝓢.all (k <| first y ·) Φ Φ' :=
   let ⟨k, e⟩ := h.comes.unique h'.comes; ⟨(units M.X <| k ·), e⟩
 
-theorem conj {k : ℚ → (consts M.X.Lim)ˣ} (e : Conjugates 𝓢.all (k <| first y ·) Φ Φ') : IsDirect Q mem y ν τ 𝓢 Φ' := by
-  obtain ⟨k, rfl⟩ := (units M.X).surjective.comp_left k
-  exact ⟨h.le, h.comes.conj k e⟩
-
 theorem map (g : ℕ → 𝔾 × 𝔾) (le : 𝓢' ≤ (Q.square mem).graded) (e : ∀ a b, ∀ f' ∈ 𝓢'.sec (b - a), ∃ f ∈ 𝓢.sec (b - a),
     termwise (Q.hom <| g ·) f = f' ∧ termwise (fun m => M.acts.hom (cond y (g m).2 (g m).1)) (Φ a b f) = Φ' a b f') : IsDirect Q mem y ν τ 𝓢' Φ' := by
   have auto (g) : IsAuto _ (M.acts.hom g) := ⟨⟨.id _, M.acts.const g⟩, (M.acts.hom g⁻¹).toRingHom, .id _, M.acts.const _, fun s =>

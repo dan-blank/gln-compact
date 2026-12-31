@@ -1,5 +1,5 @@
 import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldExtension.InducedAutomorphism
-import AnabelianGeometry.Foundations.Curves.PicardFrobenius.FixedTorsionSystemVanishes
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusEigenvectors.PicardTorsion
 
 noncomputable section
 

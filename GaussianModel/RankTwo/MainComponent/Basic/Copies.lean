@@ -50,11 +50,6 @@ structure IsCopy : Prop where
   source (i) : perm (g i) (N.source i) = N'.source i
   ker (i z) : perm (g i) (N.ker i z) = N'.ker i z
 
-theorem sample_eq_iff : N.familySample = N'.familySample ↔ ∃ g, N.IsCopy N' g := by
-  refine ⟨fun h => ?_, fun ⟨g, h⟩ => funext fun i => RankTwoForms.sample_eq_iff.2 ⟨g i, h.source i, h.ker i⟩⟩
-  choose g a b using fun i => RankTwoForms.sample_eq_iff.1 (congrFun h i)
-  exact ⟨g, a, b⟩
-
 variable {𝓢 : Surface K P} {Y J : I → K.Mod Unit}
 
 theorem exists_on (N : Fam K P I) (Y : I → K.Mod Unit) : ∃ S : I → Set Site, (∀ i, (S i).Countable) ∧ N.IsSupportedOn S ∧ ∀ i, Lies (S i) (Y i) := by
@@ -73,24 +68,6 @@ variable (h : N.IsCopy N' g)
 include h
 
 theorem symm : N'.IsCopy N g⁻¹ := ⟨fun i => by simp [← h.source], fun i z => by simp [← h.ker]⟩
-
-theorem sample_eq : N'.familySample = N.familySample := (sample_eq_iff.2 ⟨g, h⟩).symm
-
-theorem lat_eq (i) : move (g i) (N.lat i) = N'.lat i := by simp [Fam.lat, h.source]
-
-theorem le_lat (l : Y ≤ N.lat) : (fun i => move (g i) (Y i)) ≤ N'.lat := fun i => h.lat_eq i ▸ move_le_move_iff.2 (l i)
-
-theorem shareOn_eq (l : Y ≤ N.lat) (v f) : 𝓢.shareOn 𝒰 N' (fun i => move (g i) (Y i)) v f = 𝓢.shareOn 𝒰 N Y v f := by
-  unfold Surface.shareOn; congr 1; ext i
-  rw [h.sample_eq, ← lenShare_ker (h.le_lat l i).within, ← lenShare_ker (l i).within, ← v.lenShare_move (g i) _ (Y i)]
-  simp only [move_vanish, h.lat_eq, h.ker]
-
-theorem share_eq (l : Y ≤ N.lat) (m) : 𝓢.share 𝒰 N' (fun i => move (g i) (Y i)) m = 𝓢.share 𝒰 N Y m := h.shareOn_eq l ..
-
-theorem gaussShare_eq (l : Y ≤ N.lat) (k) : 𝓢.gaussShare 𝒰 N' (fun i => move (g i) (Y i)) k = 𝓢.gaussShare 𝒰 N Y k := h.shareOn_eq l ..
-
-theorem has (y : 𝓢.Has 𝒰 N Y m k) : 𝓢.Has 𝒰 N' (fun i => move (g i) (Y i)) m k :=
-  ⟨h.le_lat y.le, (h.share_eq y.le m).trans y.points, (h.gaussShare_eq y.le k).trans y.gauss⟩
 
 end IsCopy
 

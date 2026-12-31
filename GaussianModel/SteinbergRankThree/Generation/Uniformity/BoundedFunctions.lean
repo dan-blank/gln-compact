@@ -24,7 +24,4 @@ def boundedClass : Class Ω where
   comap a := bounded_iff_gauge.2 ⟨Class.comap _ a.1, fun φ => ((bounded_iff_gauge.1 a).2 φ).imp fun _ h s => by
     rw [PHom.map_comap _ _ a.1]; exact (h s).comap _⟩
 
-theorem boundedClass_act (b : R.Bounded B) (φ) : R.boundedClass (R.act φ B) := bounded_iff_gauge.2 ⟨R.act.mem _ b.1, fun ψ => by
-  simpa only [mul_assoc, R.act.mul_apply φ _ b.1] using (bounded_iff_gauge.1 b).2 (φ * ψ)⟩
-
 end SteinbergRankThree.Surface.Var.Symmetries

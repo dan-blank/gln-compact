@@ -20,10 +20,6 @@ theorem mixed_ofFn (μ : Fin n → N) (d : N → ℝ) : mixed (.ofFn μ) d = ∑
     rw [Finset.mem_powerset] at m
     simp [mt (@m x) o, fwdDiff, Nat.succ_sub ((Finset.card_le_card m).trans l.toFinset_card_le), add_comm (μ x), pow_succ]; ring
 
-def slot {Λ : Type} [AddCommGroup Λ] (B : MultilinearMap ℤ (fun _ : Fin n => Λ) ℝ) (v : Λ → Fin n → Λ) (k : Fin n)
-    (h : ∀ x i, update (v 0) k x i = v x i := by intro _ i; fin_cases i <;> rfl) : Λ →+ ℝ :=
-  .mk' (B <| v ·) fun x y => by rw [← funext (h x), ← funext (h y), ← funext (h (x + y)), B.map_update_add]
-
 theorem NefGradedModule.IsTop.product {B} (t : T.IsTop (n := 6) B) (p : 0 ≤ δ) (k : b - a = M.wt δ) {f : N' →+ M.nef} {e : N →+ M.nef} {l : N' → ℝ} {d : N → ℝ}
     (h : ∀ c ν, ((T.quot a b).length (f c + e ν)).toReal = l c * d ν) (u v w x y z) :
     B δ ![f u, f v, e w, e x, e y, e z] = mixed [u, v] l * mixed [w, x, y, z] d := by

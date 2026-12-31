@@ -1,4 +1,6 @@
-import GaussianModel.FormsAsCovers.MainTheorem.Tempered.MatrixCoefficients.HarishChandraWeight
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Defs
+import GaussianModel.FormsAsCovers.FormsAtInfinity.Smoothing.CartanBound
+import GaussianModel.QuaternionForms.Complements.Fields.Examples.SmithForm
 import GaussianModel.FormsAsCovers.MainTheorem.Tempered.MatrixCoefficients.CapelliOperators
 
 noncomputable section
@@ -13,52 +15,8 @@ open scoped MatrixGroups ContDiff
 
 variable {n N N' : ℕ} {κ ι : Type} {σ : ℝ} {μ : Bool → Fin n → ℂ} {u v : κ → Weights n} {D : Module.End ℂ (Weights n)} {w : Mat n → ℝ}
 
-theorem bdd_envelope {w : κ → ℝ} (h : Bdd (invertibles n) w (u ·)) (m : D ∈ envelope n) : Bdd (invertibles n) w fun i => D (u i) := by
-  induction m using Algebra.adjoin_induction generalizing u with
-  | algebraMap c => exact (Bdd.const isOpen_det fun _ _ => contDiffAt_const (c := c)).smul h
-  | add _ _ _ _ a b => exact (a h).add (b h)
-  | mul _ _ _ _ a b => exact a (b h)
-  | mem _ m =>
-    obtain ⟨e, a, b, rfl⟩ := m
-    have c (c : ℂ) := Bdd.const (ι := κ) (isOpen_det (n := n)) fun _ _ => contDiffAt_const (c := c)
-    exact ((c _).smul ((h.along (.const isOpen_det (f := leftField a b) fun _ _ => by unfold leftField; fun_prop)).sub ((c _).smul
-      (h.along (.const isOpen_det (f := (Complex.I • leftField a b ·)) fun _ _ => by unfold leftField; fun_prop))))).congr fun _ _ m => leftDer_apply m ..
-
-theorem bdd_of_envelope {w : κ → ℝ} (h : ∀ D ∈ envelope n, ∀ K, IsCompact K → K ⊆ invertibles n → ∃ C ≥ 0, ∀ i, ∀ g ∈ K, ‖D (u i) g‖ ≤ C * |w i|) :
-    Bdd (invertibles n) w (u ·) := fun k => by
-  induction k generalizing u with
-  | zero => exact ⟨isOpen_det, fun i _ => (u i).smooth, h 1 (one_mem _)⟩
-  | succ k ih =>
-    refine ⟨⟨isOpen_det, fun i _ => (u i).smooth, h 1 (one_mem _)⟩, fun v => ?_⟩
-    have s (e a b) (g) (h : g ∈ invertibles n) : ContDiffAt ℝ ∞ (fun g : Mat n => tw e (∑ l, v a l * (Matrix.of g)⁻¹ l b)) g :=
-      (contDiff_tw e).contDiffAt.comp g (.sum fun l _ => contDiffAt_const.mul (ContDiffAt.comp (g := invEntryCoef l b)
-        (f := fun g : Mat n => ((g, 1, 0) : Point n)) g ((invEntryCoef l b).smooth _ ⟨fun z => one_ne_zero (congrFun z l), h⟩) (by fun_prop)))
-    refine (Thom.BoundedUpToOrder.sum isOpen_det univ fun (a : Bool × Fin n × Fin n) _ => .bilin (.mul ℝ ℂ) (Bdd.const isOpen_det (s a.1 a.2.1 a.2.2) k)
-      (ih (u := fun i => leftDer a.1 a.2.1 a.2.2 (u i)) fun D m => h _ (mul_mem m (leftDer_mem _ _ _)))).congr fun i g m => ?_
-    simp only [fderiv_eq_wirtinger_add, wirtinger_left_eq_sum (v := v) m _ _ _ (Matrix.nonsing_inv_mul_cancel_right (.of g) (.of v) (Ne.isUnit m)).symm, Fintype.sum_prod_type, Fintype.sum_bool]
-    exact add_comm ..
-
-def Below (w : Mat n → ℝ) (u : κ → Weights n) : Prop := ∀ M, ∃ C ≥ 0, ∀ i, ∀ g ∈ boundedDeterminantSet n M, ‖u i g‖ ≤ C * w g
-
 theorem shiftW_eq (γ : SL(n, ℂ)) (f : Weights n) : shiftW γ f = Capelli.translate 1 γ.toGL f :=
   Weights.ext fun g m => (Weights.of_apply m).trans (by rw [translate_apply, Units.val_one, one_mul]; rfl)
-
-theorem bdd_iff_below [NeZero n] (m : IsModerate N w) :
-    Bdd (invertibles n) (fun a : κ × SL(n, ℂ) => w (a.2 · ·)) (fun a => ⇑(shiftW a.2 (u a.1))) ↔ ∀ D ∈ envelope n, Below w fun i => D (u i) := by
-  have comm {D} (m : D ∈ envelope n) (γ f) {g} (h : g ∈ invertibles n) : D (shiftW γ f) g = D f (times g (γ · ·)) := by
-    rw [shiftW_eq, ← Module.End.mul_apply, ← (envelope_translate m _).eq, Module.End.mul_apply, ← shiftW_eq]; exact Weights.of_apply h
-  refine ⟨fun h D mem M => ?_, fun h => bdd_of_envelope fun D mem K c sub => ?_⟩
-  · obtain ⟨S, sub, c, split⟩ := exists_isCompact_forall_boundedDeterminantSet n M
-    obtain ⟨⟨A, pA, a⟩, B, pB, b⟩ := And.intro ((bdd_envelope h mem).base.le S c sub) (m.compact c sub)
-    refine ⟨A * B, by positivity, fun i g mg => ?_⟩
-    obtain ⟨γ, ⟨h, mh, e⟩, h', mh', e'⟩ := split g mg
-    replace a := a (i, γ) h mh
-    grw [comm mem _ _ (sub mh), e, abs_of_nonneg (m.nonneg _), ← e', b h' mh' g mg.1] at a; linarith
-  obtain ⟨M, inside⟩ := exists_subset_slab_of_isCompact c sub
-  obtain ⟨⟨A, pA, a⟩, B, pB, b⟩ := And.intro (h D mem M) (m.compact c sub)
-  refine ⟨A * B, by positivity, fun ⟨i, γ⟩ g mg => ?_⟩
-  have det : (Matrix.of (times g (γ · ·))).det = (Matrix.of g).det := (Matrix.det_mul (.of g) γ.1).trans (by simp)
-  grw [comm mem _ _ (sub mg), a i _ (by simpa only [boundedDeterminantSet, invertibles, Set.mem_ofPred, det] using inside mg), b g mg _ (γ.2.trans_ne one_ne_zero), ← le_abs_self, mul_assoc]
 
 @[simp] theorem rights_nil : rights (n := n) [] = 1 := rfl
 
@@ -67,10 +25,6 @@ theorem bdd_iff_below [NeZero n] (m : IsModerate N w) :
 theorem rights_append (L L') : rights (n := n) (L ++ L') = rights L * rights L' := by simp [rights]
 
 theorem commute_rights (h : ∀ e a b, Commute D (rightF e a b)) (L) : Commute D (rights L) := .list_prod_right _ _ (List.forall_mem_map.2 fun _ _ => h ..)
-
-theorem isCoef_iff [NeZero n] (o : 0 ≤ σ) : IsCoef σ μ N u ↔
-    (∀ i, HasCharacter μ (u i)) ∧ ∀ L : List _, L.length ≤ N → ∀ D ∈ envelope n, Below (harish σ) fun i => D (rights L (u i)) := by
-  simp only [hasCharacter_iff, ← bdd_iff_below (harish_moderate o).choose_spec]; exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
 
 variable (n) in
 def rightAlg : Subalgebra ℂ (Module.End ℂ (Weights n)) := Algebra.adjoin ℂ {B | ∃ e a b, rightF e a b = B}
@@ -115,10 +69,6 @@ theorem smul {c : κ → ℂ} {B} (l : ∀ i, ‖c i‖ ≤ B) : IsCoef σ μ N 
 
 theorem const_smul (c : ℂ) : IsCoef σ μ N fun i => c • u i := h.smul fun _ => le_rfl
 
-theorem left (m : D ∈ envelope n) : IsCoef σ μ N fun i => D (u i) :=
-  of_character (fun i => hasCharacter_left (h.character i) (commute_rightF m)) fun L l => (bdd_envelope (h.2 L l) m).congr fun a g _ => by
-    simp only [shiftW_eq]; exact congr($(((envelope_translate m _).mul_left (commute_rights (commute_rightF m) L).symm).eq) (u a.1) g)
-
 theorem words (L) (l : N' + L.length ≤ N) : IsCoef σ μ N' fun i => rights L (u i) :=
   of_character (fun i => hasCharacter_right (h.character i) (list_prod_mem (List.forall_mem_map.2 fun _ _ => rightF_mem _ _ _))) fun L' k => by
     simpa [rights_append] using h.2 (L' ++ L) (by simp; omega)
@@ -133,8 +83,6 @@ theorem translate {t : κ → GL (Fin n) ℂ} {S} (c : IsCompact S) (sub : S ⊆
         rw [← Module.End.mul_apply, ← (commute_rights (translate_rightF _) L).eq]
         simp [shiftW_eq, translate_apply, of_times, mul_assoc]
 
-theorem below [NeZero n] (o : 0 ≤ σ) : Below (harish σ) u := ((isCoef_iff o).1 h).2 [] (by simp) 1 (one_mem _)
-
 end IsCoef
 
 theorem IsCoef.sum (s : Finset ι) {u : ι → κ → Weights n} (h : ∀ a ∈ s, IsCoef σ μ N (u a)) : IsCoef σ μ N fun i => ∑ a ∈ s, u a i := by
@@ -146,7 +94,5 @@ def finiteOrder : Subalgebra ℂ (Module.End ℂ (Weights n)) where
   algebraMap_mem' c N := ⟨N, (·.const_smul c)⟩
   add_mem' a b N := let ⟨i, a⟩ := a N; let ⟨j, b⟩ := b N; ⟨i + j, fun h => (a (h.mono (by simp))).add (b (h.mono (by simp)))⟩
   mul_mem' a b N := let ⟨i, a⟩ := a N; let ⟨j, b⟩ := b i; ⟨j, fun h => a (b h)⟩
-
-theorem rightAlg_le : rightAlg n ≤ finiteOrder σ μ := Algebra.adjoin_le (by rintro _ ⟨e, a, b, rfl⟩ N; exact ⟨N + 1, (·.right e a b)⟩)
 
 end FormsAsCovers.Summit.Tempered

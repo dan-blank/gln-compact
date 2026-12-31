@@ -45,14 +45,8 @@ theorem rk_pair_le (a : X ∈ v.regular) (b : Y ∈ v.regular) : rk (x X ⊔ x Y
 
 theorem excess_value_le_of_regular (a : X ∈ v.regular) (b : Y ∈ v.regular) : exc (x X) (x Y) ≤ exc X Y := sub_le_sub (h.rk_pair_le a b) (h.rk_eq b).ge
 
-theorem dist_le (a : X ∈ v.regular) (b : Y ∈ v.regular) : dist (x X) (x Y) ≤ dist X Y := add_le_add (h.excess_value_le_of_regular a b) (h.excess_value_le_of_regular b a)
-
 theorem mono (a : X ∈ v.regular) (b : Y ∈ v.regular) (l : X ≤ Y) : x X ≤ x Y :=
   excess_eq_zero₂.1 (((h.excess_value_le_of_regular a b).trans (excess_eq_zero₂.2 l).le).antisymm (exc_nonneg ..))
-
-theorem lipschitzOn : LipschitzOnWith 1 x v.regular := .mk_one fun _ a _ b => h.dist_le a b
-
-theorem continuousOn : ContinuousOn x v.regular := h.lipschitzOn.continuousOn
 
 protected theorem on {R} (a : X ∈ v.regular) : On R X → On R (x X) := fun ⟨T, l, c, e⟩ => ⟨T, l, c, fun g f => by rw [← h.map_perm g a, e g f]⟩
 
@@ -71,10 +65,6 @@ theorem le_sup_of_indep (a : X ∈ v.regular) (b : Y ∈ v.regular) (c : Z ∈ v
 
 theorem map_sup_of_indep (a : X ∈ v.regular) (b : Y ∈ v.regular) (c : X ⊔ Y ∈ v.regular) (i : Indep X Y) : x (X ⊔ Y) = x X ⊔ x Y :=
   (h.le_sup_of_indep a b c i le_rfl).antisymm (sup_le (h.mono a c le_sup_left) (h.mono b c le_sup_right))
-
-theorem map_inf_of_indep (a : X ∈ v.regular) (b : Y ∈ v.regular) (c : X ⊓ Y ∈ v.regular) (i : Indep X Y) : x (X ⊓ Y) = x X ⊓ x Y :=
-  eq_of_le_of_rk_le (le_inf (h.mono c a inf_le_left) (h.mono c b inf_le_right)) (by
-    rw [h.rk_eq c, i.rk_inf, (h.indep a b i).rk_inf, h.rk_eq a, h.rk_eq b])
 
 theorem congr (e : ∀ X ∈ v.regular, y X = x X) : v.IsValue y where
   rk_eq r := e _ r ▸ h.rk_eq r
@@ -104,36 +94,5 @@ theorem regular_act (g : G) : X ∈ v.regular → v.act g X ∈ v.regular := by
   · rw [act_K_smul g u m]; exact regular_K_smul m f _
 
 theorem IsValue.act (h : v.IsValue x) (g : G) : v.IsValue fun X => x (v.act g X) := h.comp (v.act g).toPPoint.isValue fun _ => regular_act g
-
-variable (v) in
-theorem exists_isValue (p : P) : ∃ x : Ω.Sub Unit → Ω.Sub Unit, v.IsValue x ∧ (∀ X, v.const X → x X = X) ∧
-    ∀ T ∈ v.frames, ∀ (g : G) (ψ), S.Fits T ψ → x (T.K (g • v.pt) ψ) = T.K (g • p) ψ := by
-  classical
-  let K (X Y : Ω.Sub Unit) := ∃ T ∈ v.frames, ∃ ψ, S.Wide T ψ ∧ rk Y = rk X ∧ T.K v.pt ψ = X ∧ T.K p ψ = Y
-  let R (X Y : Ω.Sub Unit) := v.const X ∧ Y = X ∨ K X Y
-  have rank {X Y} : R X Y → rk Y = rk X := by rintro (⟨-, rfl⟩ | ⟨_, _, _, _, e, _⟩); exacts [rfl, e]
-  have kernels {ι : Type} [Fintype ι] {X Y : ι → Ω.Sub Unit} (h : ∀ i, K (X i) (Y i)) {C} (c : v.const C) :
-      exc (Finset.univ.sup Y) C ≤ exc (Finset.univ.sup X) C := by
-    choose T m ψ w r a b using h
-    have := v.rk_block_inf_le m w (v.const.comap (f := .sumFst ι) c) p
-    simp only [Frame.block, a, b] at this
-    simp only [← map_sumFst_pi, ← Generation.excess_comap₇, excess_eq_rank_sub_rank_inf₂ (Lin.Sub.pi _), rk_pi, r]; linarith
-  have key {ι : Type} (s : Finset ι) {X Y : ι → Ω.Sub Unit} (h : ∀ i ∈ s, R (X i) (Y i)) : rk (s.sup Y) ≤ rk (s.sup X) := by
-    have o i (m : i ∈ s.filter fun i => ¬K (X i) (Y i)) := (h i (Finset.mem_filter.1 m).1).resolve_right (Finset.mem_filter.1 m).2
-    have := kernels (ι := s.filter fun i => K (X i) (Y i)) (fun i => (Finset.mem_filter.1 i.2).2) (v.const.finsetSup fun i m => (o i m).1)
-    rw [← s.filter_union_filter_not_eq fun i => K (X i) (Y i), Finset.sup_union, Finset.sup_union, Finset.sup_congr rfl fun i m => (o i m).2]
-    simpa only [exc, Finset.univ_eq_attach, Finset.sup_attach, sub_le_sub_iff_right] using this
-  have unique {X Y Z} (a : R X Y) (b : R X Z) : Y = Z := by
-    have : rk (Y ⊔ Z) ≤ rk X := by simpa using key {Y, Z} (X := fun _ => X) (Y := id) (by simp only [Finset.mem_insert, Finset.mem_singleton]; grind)
-    exact (eq_of_le_of_rk_le le_sup_left (rank a ▸ this)).trans (eq_of_le_of_rk_le le_sup_right (rank b ▸ this)).symm
-  have fit {T ψ} (m : T ∈ v.frames) (f : S.Fits T ψ) (g : G) : R (T.K (g • v.pt) ψ) (T.K (g • p) ψ) :=
-    .inr ⟨T, m, ψ.about g, ⟨f.mem, by simpa using f.wide⟩, by rw [S.rk_K f, S.rk_K f], (T.K_smul ..).symm, (T.K_smul ..).symm⟩
-  have : ∀ X ∈ v.regular, ∃ Y, R X Y := by rintro X (c | ⟨T, m, g, ψ, f, rfl⟩); exacts [⟨_, .inl ⟨c, rfl⟩⟩, ⟨_, fit m f g⟩]
-  choose! x h using this
-  refine ⟨x, ⟨fun r => rank (h _ r), fun g r => unique (h _ (regular_perm g r)) ?_, fun r => key _ fun X m => h X (r m)⟩,
-    fun X c => unique (h X (.inl c)) (.inl ⟨c, rfl⟩), fun T m g ψ f => unique (h _ (regular_K_smul m f g)) (fit m f g)⟩
-  obtain ⟨c, e⟩ | ⟨T, m, ψ, w, e, a, b⟩ := h _ r
-  · exact .inl ⟨v.const.perm_mem g c, by rw [e]⟩
-  · exact .inr ⟨T.move g, v.move_mem m g, ψ, ⟨S.move_mem w.mem g, w.wide⟩, by simpa, by simpa, by simpa⟩
 
 end SteinbergRankThree.Surface.Var

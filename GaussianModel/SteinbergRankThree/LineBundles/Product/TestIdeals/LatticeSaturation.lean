@@ -36,9 +36,6 @@ theorem central (o : a.On (Z.sites ∪ Curve.sites I)ᶜ) : Z.toOver.setup.Centr
     simp [(Z.avoids o).off.left_apply, (Cuts.Avoids.off ⟨_, k, Z.toOver.avoid c⟩).left_apply,
       (o.commute k (disjoint_compl_left.mono_right fun _ m => .inl (Z.image_copy_siteSet_subset_sites c (Set.image_mono τ.sites_subset m)))).left_comm]
 
-theorem commute_left (o : a.On (Z.sites ∪ Curve.sites I)ᶜ) (s) : Commute (restrictScalarsIntegral K _ (Z.row.pi.left a)) (Z.act s) :=
-  (Z.toOver.commute_act (Z.central o) (fun s => (s.commute_left one_pos (Z.avoids o)).symm) s).map _
-
 abbrev tori := Label.pi Z.torus (Z.row.apart_all.comp_of_injective Sum.inr_injective)
 
 end Stand

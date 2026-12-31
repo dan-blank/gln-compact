@@ -29,13 +29,6 @@ attribute [instance] FramedCuspidalLevel.gE FramedCuspidalLevel.tE FramedCuspida
 
 variable {G G' : Type} [Group G] [TopologicalSpace G] [Group G'] [TopologicalSpace G']
 
-def IsNextLevel (V : FramedCuspidalLevel C n Qm G) (V₁ : FramedCuspidalLevel C (n + 1) Qm V.E) : Prop :=
-  ∀ i S lab Q al ph e, FrobeniusMarkingWitness V.π V.c (C i) S lab Q al ph e → ∀ y, y ∉ S →
-    (∃ W, CurveTraceFormula.lies W y ∧ CurveTraceFormula.keeps ph 1 W) → ∀ S₁, S₁ = insert y S →
-    ∃ al₁ ph₁ e₁, FrobeniusMarkingWitness V₁.π V₁.c (C i) S₁ (Fin.snoc lab y) Q al₁ ph₁ e₁ ∧ V₁.π e₁ = e ∧
-      (∀ σ₁ σ, FrattiniFrame.IsRes l σ₁ σ → V₁.nu (al₁ σ₁) = V.nu (al σ)) ∧
-      ∀ a b : (C i).L, ph (algebraMap _ _ a) = algebraMap _ _ b → ph₁ (algebraMap _ _ a) = algebraMap _ _ b
-
 end MultiplicityOne₂
 open MultiplicityOne₂
 

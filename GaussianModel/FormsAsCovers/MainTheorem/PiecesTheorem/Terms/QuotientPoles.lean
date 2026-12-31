@@ -155,15 +155,6 @@ theorem Scaled.isPole (c : B.Cell tripleUltrafilter) (π : (Sites.inner R).Map (
   exact (Mx.rk_mul_le_left ..).trans (Mx.rk_mul_le_left ..)
 
 omit Γ clears big taut reg tied zero fin cv bed pole in
-theorem Scaled.isOpen (k : ((Sites.inner σ.R).allPoles N.splits).Mem u 1) (pos : 0 ≤ u.1) : Sites.IsOpen u σ.R := ⟨k.1, pos, fun c m a p => by
-  obtain ⟨W, mem, x, y⟩ := Inner.Poles.inv _ k p
-  replace mem (i j) := ((Sites.inner σ.R).mem_ring.1 (mem i j)).1
-  have loc := (Sites.inner σ.R).isLocal (Inner.Poles.joins k p)
-  replace x := (Ground.SplitsAt.mat_mul (h := N.splits) (c := c) (m := m) mem loc).symm.trans (congrArg _ x)
-  replace y := (Ground.SplitsAt.mat_mul (h := N.splits) (c := c) (m := m) loc mem).symm.trans (congrArg _ y)
-  exact ⟨(congrArg Mx.rk x).ge.trans (Mx.rk_mul_le_right ..), (congrArg Mx.rk y).ge.trans (Mx.rk_mul_le_left ..)⟩⟩
-
-omit Γ clears big taut reg tied zero fin cv bed pole in
 def Scaled.poles : (Sites.inner σ.R).Poles N.splits where
   Mem u y := ((Sites.inner σ.R).allPoles N.splits).Mem u y ∧ IsUnit y.1 ∧ ∃ m : ℕ, X.Effective ↑(T.deg (m, m) - u)
   one := ⟨Inner.Poles.one _, isUnit_one, 0, .of_nonneg (by simp [Prod.mk_zero_zero])⟩

@@ -9,40 +9,6 @@ set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] [NumberField K]
 
-theorem norm_embedding_div_eq_one (w : InfinitePlace K) {a : K} (ha : a ≠ 0) :
-    ‖w.embedding a / (w a : ℝ)‖ = 1 := by
-  rw [norm_div, InfinitePlace.norm_embedding_eq, Complex.norm_real, Real.norm_of_nonneg (apply_nonneg w a),
-    div_self ((map_ne_zero w).2 ha)]
-
-theorem sum_mult_mul_log_eq_log_norm (a : K) (ha : a ≠ 0) :
-    ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (w a) = Real.log |(Algebra.norm ℚ a : ℚ)| := by
-  have := InfinitePlace.prod_eq_abs_norm a
-  rw [← Rat.cast_abs, ← this, Real.log_prod]
-  · simp
-  · intro w _; exact pow_ne_zero _ (InfinitePlace.pos_iff.2 ha).ne'
-
-theorem one_le_sum_mult_mul_sq (x : 𝓞 K) (hx : x ≠ 0) :
-    1 ≤ ∑ w : InfinitePlace K, (w.mult : ℝ) * (w (x : K)) ^ 2 := by
-  by_contra hh
-  push Not at hh
-  have hlt : ∀ w : InfinitePlace K, w (x : K) < 1 := fun w => by
-    by_contra hw
-    push Not at hw
-    have h1 : (1 : ℝ) ≤ w.mult := by exact_mod_cast InfinitePlace.mult_pos
-    have h2 : (w.mult : ℝ) * (w (x : K)) ^ 2 ≤ ∑ w : InfinitePlace K, (w.mult : ℝ) * (w (x : K)) ^ 2 :=
-      Finset.single_le_sum (f := fun w : InfinitePlace K => (w.mult : ℝ) * (w (x : K)) ^ 2)
-        (fun w _ => by positivity) (Finset.mem_univ w)
-    nlinarith
-  have w₁ : InfinitePlace K := Classical.arbitrary _
-  have := InfinitePlace.one_le_of_lt_one (w := w₁) hx (fun z _ => hlt z)
-  linarith [hlt w₁]
-
-theorem log_absNorm_span_singleton_eq_sum (a : 𝓞 K) (ha : a ≠ 0) :
-    Real.log (Ideal.absNorm (Ideal.span {a}) : ℝ) = ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (w (a : K)) := by
-  rw [sum_mult_mul_log_eq_log_norm _ (RingOfIntegers.coe_ne_zero_iff.2 ha), Ideal.absNorm_span_singleton,
-    ← Algebra.coe_norm_int]
-  simp [Nat.cast_natAbs]
-
 theorem eq_of_embedding_of_isReal_eq {w w' : InfinitePlace K} (hw : w.IsReal) (hw' : w'.IsReal)
     (h : InfinitePlace.embedding_of_isReal hw = InfinitePlace.embedding_of_isReal hw') : w = w' := by
   rw [← w.mk_embedding, ← w'.mk_embedding]

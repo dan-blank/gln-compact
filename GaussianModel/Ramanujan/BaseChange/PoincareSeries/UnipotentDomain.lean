@@ -107,16 +107,8 @@ theorem tsum_lintegral_cell_left (f : (Above n → Adele E) → ℝ≥0∞) : �
 theorem tsum_lintegral_cell_right (f : (Above n → Adele E) → ℝ≥0∞) : ∑' γ, ∫⁻ y, f (umul y (rat γ)) ∂cell E (Above n) = ∫⁻ y, f y := by
   rw [cell_eq, tile_right.lintegral_eq_tsum'' f, ← MulOpposite.opEquiv.tsum_eq]; rfl
 
-theorem tsum_integral_cell_left (i : Integrable f) : ∑' γ, ∫ y, f (umul (rat γ) y) ∂cell E (Above n) = ∫ y, f y := by
-  rw [cell_eq]; exact (tile_left.integral_eq_tsum'' f i).symm
-
 theorem tsum_integral_cell_right (i : Integrable f) : ∑' γ, ∫ y, f (umul y (rat γ)) ∂cell E (Above n) = ∫ y, f y := by
   rw [cell_eq, tile_right.integral_eq_tsum'' f i, ← MulOpposite.opEquiv.tsum_eq]; rfl
-
-theorem integral_cell_tsum_left (i : Integrable f) : ∫ y, ∑' γ, f (umul (rat γ) y) ∂cell E (Above n) = ∫ y, f y := by
-  have := countable E
-  rw [integral_tsum (fun γ => ?_) ((tsum_lintegral_cell_left (‖f ·‖ₑ)).trans_ne i.2.ne), tsum_integral_cell_left i]
-  rw [cell_eq]; exact (i.1.comp_measurePreserving (measurePreserving_unipotentMul_left _)).restrict
 
 theorem integral_cell_unipotentMul_right (p : ∀ γ y, f (umul (rat γ) y) = f y) (z) : ∫ y, f (umul y z) ∂cell E (Above n) = ∫ y, f y ∂cell E (Above n) := by
   rw [cell_eq, ← (measurePreserving_unipotentMul_right z).setIntegral_preimage_emb (unipotentMulRight z).measurableEmbedding f]

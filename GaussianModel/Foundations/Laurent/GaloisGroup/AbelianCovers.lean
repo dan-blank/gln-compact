@@ -59,8 +59,6 @@ variable (x : CoverClass R G) (φ : R →ₒ R')
 
 @[simp] theorem image_push (π : G →ₜ* H) : image φ (push π x) = push π (image φ x) := rfl
 
-theorem pow_eq_one {n : ℕ} (h : ∀ g : G, g ^ n = 1) : x ^ n = 1 := ContinuousMonoidHom.ext fun d => (ContinuousMonoidHom.pow_apply x n d).trans (h _)
-
 instance [AlgClosed R] : Subsingleton (CoverClass R G) :=
   subsingleton_of_forall_eq 1 (Cover.cls_surjective.forall.2 fun Y => Cover.cls_eq_one.2 (AlgClosed.iso_one Y))
 

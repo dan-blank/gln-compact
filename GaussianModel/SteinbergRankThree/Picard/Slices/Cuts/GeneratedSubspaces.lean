@@ -59,10 +59,6 @@ theorem act_top (h : R.Hom a b s) (l : b ≤ D) (m : y ∈ E.top a) : E.act a b 
 theorem act_act (h : R.Hom b c s) (k : R.Hom a b t) (l : c ≤ D) (m : y ∈ E.top a) : E.act b c s (E.act a b t y) = E.act a c (s * t) y :=
   let ⟨_, e, h⟩ := h; let ⟨_, f, k⟩ := k; (E.act_mul f e l h k m).symm
 
-theorem act_comm (h : R.Hom a b s) (k : R.Hom a a' t) (e : a + c = b + a') (l : c ≤ D) (m : y ∈ E.top a) :
-    E.act b c t (E.act a b s y) = E.act a' c s (E.act a a' t y) := by
-  rw [(h.shift e).act_act k l m, (k.shift (e.trans (add_comm ..))).act_act h l m, mul_comm]
-
 theorem times_le (h : R.Hom a b s) (l : b ≤ D) (x : X ≤ E.top a) : times E a b s X ≤ E.top b :=
   image_le_iff.2 fun _ m => mem_preimage.2 (h.act_top l (x m))
 

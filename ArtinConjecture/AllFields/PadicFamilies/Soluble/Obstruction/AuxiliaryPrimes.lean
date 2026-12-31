@@ -23,15 +23,6 @@ theorem exists_ultrafilter_limit₂ [IsCNL R] [Finite (ResidueField R)] (U : Ult
   simp only [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] at e
   exact ⟨L, fun a => (h a).mono fun i m => by simpa using add_mem m (e a)⟩
 
-variable (S : F.Lev) in
-structure PSm (z : F.G → α) : Prop where
-  sm : IsLocallyConstantOfLevel S.set z
-  pow : ∀ g, ∀ᶠ k in atTop, ∀ a b, z (a * (g ^ p ^ k * b)) = z (a * b)
-
-variable {S : F.Lev} in
-theorem PSm.comp₂ {z : F.G → α} {z' : F.G → β} (h : PSm S z) (h' : PSm S z') (f : α → β → ι) : PSm S fun g => f (z g) (z' g) :=
-  ⟨h.1.comp₂ h'.1 f, fun g => ((h.2 g).and (h'.2 g)).mono fun _ e a b => congrArg₂ f (e.1 a b) (e.2 a b)⟩
-
 variable (S : F.Lev)
 variable [Fintype ι] [DecidableEq ι]
 

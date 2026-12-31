@@ -1,4 +1,0 @@
-import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.Theta.TranslateJets
-import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.Theta.CellRank
-import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.Theta.Tiling
-import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.Theta.IsolatingFunctions

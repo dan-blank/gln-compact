@@ -44,7 +44,6 @@ theorem gradedFiber_smul (a : ℝ≥0) : curveFiltrationGradedFiber (a • ξ) j
 theorem gradedFiber_const (y : M.F) : (cst Λ y).curveFiltrationGradedFiber j s c = c.degen.fil y :=
   Fil.ext (funext fun _ => (Cv.isGev j s c).cst _)
 theorem keeps_curveFiltrationGradedFiber : Fil.Keeps c.z c.z' (ξ.curveFiltrationGradedFiber j s c) := fun _ => (Cv.isGev j s c).keeps _
-theorem curveFiltrationGradedFiber_zero (hz : c.z = 0) : ξ.curveFiltrationGradedFiber j s c = ξ.fib s := Fil.ext (funext fun _ => (Cv.isGev j s c).zero hz _)
 theorem gradedFiber_succ : ξ.curveFiltrationGradedFiber (j + 1) s (c.smul Λ.q) = ξ.curveFiltrationGradedFiber j s c :=
   Fil.ext (funext fun _ => (Cv.isGev _ s _).unique (Cv.isGev j s c).succ _)
 theorem curveFiltrationGradedFiber_congr (c' : Cells M) (m : ℤ) (hz : c'.z = c.z.addConst m) (hz' : c'.z' = c.z'.addConst (-m)) :

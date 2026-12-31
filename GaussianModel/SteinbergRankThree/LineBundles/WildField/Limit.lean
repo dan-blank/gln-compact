@@ -43,15 +43,6 @@ structure Tower where
   𝒰 : Ultrafilter (𝒯.Stage × ℕ)
   eventually {p : 𝒯.Stage × ℕ → Prop} : (∀ᶠ T in 𝒯.stages, ∀ᶠ n in atTop, p (T, n)) → ∀ᶠ i in 𝒰, p i
 
-theorem HasModels.tower (h : 𝒯.HasModels) : Nonempty 𝒯.Tower := by
-  have : 𝒯.stages.NeBot := comap_neBot fun s m => by
-    obtain ⟨A, m⟩ := (Eventually.curry m).exists
-    obtain ⟨S, c, m⟩ := Site.exists_large m
-    obtain ⟨T, rfl, rfl⟩ := h.exists_stage A c
-    exact ⟨T, m⟩
-  have : (𝒯.stages.curry (atTop : Filter ℕ)).NeBot := frequently_true_iff_neBot _ |>.1 (by simp only [frequently_curry_iff, frequently_const])
-  exact ⟨.of (𝒯.stages.curry atTop), fun h => Ultrafilter.of_le _ h⟩
-
 abbrev level (i : 𝒯.Stage × ℕ) : Lin := power (i.1.model.N i.2) i.1.group
 
 def act (a : Bop K) (i : 𝒯.Stage × ℕ) : Op (level i) := Power.hom _ (i.1.model.κ a i.2)
@@ -188,22 +179,6 @@ theorem pr_inf_eq_of_subset (l : I ⊆ J) (a : Curve.Apart J) (o : On (sites (J 
 
 theorem pr_inf_eq_top (a : Curve.Apart I) : Z.pr I (I.inf 𝒯.V) = ⊤ :=
   eq_of_le_of_rk_le le_top (by simp [Z.rank_auxSub_eq (𝒯.frames a), share, (𝒯.pos a).ne'])
-
-theorem pr_range_inf {e : Bop K} (h : 𝒯.Mem I ((Bop.val e).range ⊓ I.inf 𝒯.V)) (o : e.IntOn (sites I)ᶜ) (i : e * e = e) :
-    Z.pr I ((Bop.val e).range ⊓ I.inf 𝒯.V) = (Z.κ e).range := by
-  have ev : ∀ᶠ T in 𝒯.stages, e.On T.S ∧ ∀ ρ ∈ T.group, T.hide I ((Bop.val e).range ⊓ I.inf 𝒯.V) ρ = (Bop.val e).range ⊓ T.curves.inf 𝒯.V :=
-    (h.eventually.and (𝒯.eventually_on (Bop.val e).graph)).mono fun T ⟨f, p⟩ =>
-      ⟨p, fun ρ m => f.1.hide_const m (Class.HasMap.image p (Class.top _)) (Class.HasMap.image o.2 (Class.top _))⟩
-  refine le_antisymm (fun x m => ?_) fun x m => ?_
-  · have := Z.image_le (a := 1 - e) (π := 1) (Y := fun _ _ => ⊥) h (sub_eq_add_neg 1 e ▸ (IsUltrametricDist.norm_add_le_max ..).trans (by simp [o.1]))
-      (by simp) (ev.mono fun T k ρ m => ⟨.inl rfl, Class.bot _, by
-        grw [mul_one, k.2 ρ m, inf_le_left, ← Bop.range_mul, sub_mul, i]; simp⟩) (Lin.Map.mem_image.2 ⟨x, m, rfl⟩)
-    rw [show value (fun (_ : 𝒯.Stage) _ => ⊥) = fun _ => ⊥ from funext fun i => le_bot_iff.1 fun x m => funext₂ fun _ ρ =>
-      congrFun (mem_bot.1 (i.1.model.Ψ_bot _ ▸ Power.mem_sum.1 m ρ)) (), Z.Λ.lim_bot] at this
-    exact Op.mem_range.2 ⟨x (), .symm (by simpa [Laurent.unit_fun_eq, sub_eq_zero] using this)⟩
-  · obtain ⟨y, q⟩ := Op.mem_range.1 m
-    exact Z.image_pr_le (π := 1) (𝒯.frames (𝒯.apart h)) h o.1 (by simp) (ev.mono fun T k ρ m => k.2 ρ m ▸ T.image_V k.1 (Lin.Map.image_mono _ le_top))
-      (Lin.Map.mem_image.2 ⟨fun _ => y, by simp [Z.pr_inf_eq_top (𝒯.apart h), q]⟩)
 
 theorem exists_stable (h : 𝒯.Mem I P) (o : On Uᶜ P) :
     ∃ X, Z.Λ.lim X = Z.pr I P ∧ ∀ᶠ i : 𝒯.Stage × ℕ in Z.𝒰, ∀ a : Bop K, a.IntOn U → a.On i.1.S → stable (act a i) (X i) := by

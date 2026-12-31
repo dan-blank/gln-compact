@@ -38,16 +38,4 @@ theorem exists_rdim_sections_inf_iInf_cellKer (R : ℕ) : ∃ R' : ℕ, ∃ C > 
     simp only [h.mem_cellKer le_rfl m]
     exact ⟨fun h => funext fun k => h k.2 k.1, fun h a b => congrFun h (b, a)⟩
 
-theorem Label.exists_rdim_sections_inf_cellKer : ∃ (B : ℝ≥0) (C : ℝ), ∀ (L : Label K Hs Γ G) w ψ, IsSimple ψ → Sparse B (support ψ) → (∀ u, C * ψ u ≤ w) → ∀ x,
-    realModuleDim₂ (L.sections (canonical w) ⊓ L.cellKer x ψ) = realModuleDim₂ (L.sections (canonical w)) - L.cellUnit * ∫ u, ψ u ^ 2 := by
-  obtain ⟨R, r⟩ := exists_smul_point_region
-  obtain ⟨R', C, -, h⟩ := exists_rdim_sections_inf_iInf_cellKer K R
-  obtain ⟨B, b⟩ := exists_leafSeparated R R'
-  refine ⟨B, C * (18 * (R + 1) * ℓ ^ 0 : ℕ), fun L w ψ s sp l x => ?_⟩
-  obtain ⟨u, z, m, rfl⟩ := r x
-  obtain ⟨Y, hY, sep⟩ := separates_grid (j := 0) (fun _ : Unit => m) 0 (fun _ _ _ => rfl) (by simp)
-  have h := h (fun k => (hY k).imp_right (.imp fun _ h => ⟨h.1, h.2.2⟩)) sep (by simp) L w _ (s.mul_right u⁻¹)
-    (b _ ((sp.translate 1 u⁻¹).mono le_rfl fun v m => by rw [mem_ofPred, one_mul]; exact m)) fun _ => l _
-  rwa [iInf_const, integral_mul_right_eq_self (ψ · ^ 2), Fintype.card_unit, Nat.cast_one, one_mul, ← cellKer_smul] at h
-
 end SteinbergRankThree.Lam

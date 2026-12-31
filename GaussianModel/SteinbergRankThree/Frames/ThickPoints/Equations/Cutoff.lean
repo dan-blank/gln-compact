@@ -145,38 +145,5 @@ theorem acts_le_of_still (e : S.IsCell E) (y : v.field Y) (a : v.field A) {V : S
   rw [← Finset.sum_mul] at m
   linarith [mul_le_mul_of_nonneg_right t.sum_le p, mul_le_mul_of_nonneg_right l (exc_nonneg ⊤ A)]
 
-theorem Symmetries.excess_act_scaling (R : v.Symmetries Φ) (y : R.field Y) (a : R.field A) (φ u) :
-    exc (R.act φ Y) (v.act ((R.scaling φ).aut u) (R.act φ A)) = exc Y (v.act u A) := by
-  rw [← R.act_act φ u a, (R.act φ).exc_apply_apply y (R.field_translate a u)]
-
-theorem Symmetries.excess_top_symmetry_act (R : v.Symmetries Φ) (a : R.field A) (φ) : exc ⊤ (R.act φ A) = exc ⊤ A := by
-  simp [exc, PartialRankEmbedding.rk_eq _ a]
-
-theorem Setting.exists_cutoff (R : v.Setting Φ) (i : tsupport E ⊆ interior S.nhd) (i' : tsupport E' ⊆ interior S.nhd)
-    (d : Disjoint (tsupport E) (tsupport E')) (e : 0 < ε) : ∃ Y A : Ω.Sub Unit, R.field Y ∧ R.field A ∧ 0 < exc ⊤ A ∧
-      (∀ φ, S.IsCell ((R.scaling φ).app E) → v.acts ((R.scaling φ).app E) (R.act φ Y) (R.act φ A) ≤ ε * exc ⊤ A) ∧
-      (E' ≠ 0 → v.leaves E' Y A ≤ ε * exc ⊤ A) := by
-  obtain ⟨f, ⟨Y, A, y, a, p, k⟩, l, l'⟩ := R.parts E.hasCompactSupport E'.hasCompactSupport i i' d _ (half_pos e)
-  have q := mul_pos (half_pos e) p
-  obtain ⟨θ, t, still⟩ := R.still a _ q
-  obtain ⟨s, b⟩ := ((Real.tendsto_exp_atTop.const_mul_atTop t).eventually_ge_atTop E.peak).exists
-  have y' := R.act.mem (R.Fr s) y
-  have a' := R.act.mem (R.Fr s) a
-  have w (u) := (R.excess_act_scaling y a (R.Fr s) u).trans (k u)
-  simp only [R.aut_Fr] at w
-  refine ⟨_, _, y', a', ?_⟩
-  simp only [leaves, R.excess_top_symmetry_act a]
-  refine ⟨p, fun φ c => ?_, fun z => ?_⟩
-  · obtain ⟨V, n, still⟩ := still (R.Fr s * φ)
-    rw [R.scale_Fr_mul, R.act.mul_apply _ _ a] at still
-    refine (acts_le_of_still c (R.field_le (R.act.mem φ y')) (R.field_le (R.act.mem φ a')) n (fun α u h => still α u (h.trans ?_)) ?_
-      (add_pos q q).le).trans_eq (by ring)
-    · rw [Scaling.peak_app]; nlinarith [R.scale_pos φ]
-    · rw [Scaling.tsupport_app]
-      rintro _ ⟨u, m, rfl⟩
-      rw [R.excess_act_scaling y' a', w]; exact mul_le_mul_of_nonneg_right (l u m) p.le
-  · linarith [v.le_acts ⟨i'.trans interior_subset, z⟩ (R.field_le a') fun u m =>
-      (mul_le_mul_of_nonneg_right (l' u (subset_tsupport _ m.ne')) p.le).trans (w u).ge]
-
 end Surface.Var
 end SteinbergRankThree

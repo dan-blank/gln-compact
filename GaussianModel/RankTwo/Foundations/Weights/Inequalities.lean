@@ -53,6 +53,4 @@ theorem jensen (c : ConvexOn ℝ S φ) (co : ContinuousOn φ S) (cl : IsClosed S
   exact (w.mem_of_convex (f := ![f, fun z => φ (f z)]) (c.convex_epigraph.linear_preimage e.toLinearMap) ((cl.epigraph co).preimage e.continuous)
     (.of_forall fun z => ⟨h z, le_rfl⟩) (Fin.forall_fin_two.2 ⟨b, b'⟩)).2
 
-theorem pow_le (p : ∀ z, 0 ≤ f z) (n : ℕ) (b : Bdd f := by fun_prop) : w f ^ n ≤ w fun z => f z ^ n := w.jensen (convexOn_pow n) (continuousOn_pow n) isClosed_Ici p
-
 end RankTwoForms.Weight

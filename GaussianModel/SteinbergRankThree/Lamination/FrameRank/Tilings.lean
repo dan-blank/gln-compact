@@ -58,18 +58,4 @@ variable [Datum] {δ : ℝ}
 
 def inner (δ : ℝ) (α : Profile 𝔾) : Gt → ℝ := below (δ / 2) (α.lower (δ / 2))
 
-theorem isSimple_inner (p : 0 < δ) (α) : IsSimple (inner δ α) := isSimple_below (half_pos p) _
-
-theorem inner_le (p : 0 < δ) (α u) : inner δ α u ≤ α.lower (δ / 2) u := below_le (half_pos p) ..
-
-theorem support_inner (δ α) : support (inner δ α) ⊆ support α :=
-  support_below.trans fun u h => ((Divisor.apply_pos.2 h).trans_le (α.lower_le_self _ u)).ne'
-
-theorem tendsto_inner (α) : Tendsto (fun δ => ∫ u, inner δ α u ^ 2) (𝓝[>] 0) (𝓝 α.area) := by
-  refine tendsto_integral_sq α (fun _ p => isSimple_inner p α) (support_inner · α) fun δ p u => ?_
-  have a := (inner_le p α u).trans (Divisor.le_def.1 (α.lower_le_self _) u)
-  have b : _ < inner δ α u + _ := lt_below_add (half_pos p) (α.lower (δ / 2)) u
-  rw [Divisor.lower_apply, max_eq_left (half_pos p).le, max_lt_iff] at b
-  exact abs_le.2 ⟨by linarith, by linarith⟩
-
 end SteinbergRankThree.Lam.Lists

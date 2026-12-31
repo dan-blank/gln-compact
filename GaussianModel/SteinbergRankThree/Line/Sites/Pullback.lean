@@ -28,7 +28,6 @@ theorem pull_injective : Function.Injective (pull g) := Function.LeftInverse.inj
 @[simp] theorem pullProfile_smul (c : ℝ) : pullProfile g (c • α) = c • pullProfile g α := rfl
 @[simp] theorem pullProfile_star : pullProfile g α.star = (pullProfile g α).star := Divisor.ext (shift.surjective.forall.2 (by simp))
 
-theorem map_smul_cocompact : map (g • ·) (cocompact (Away v)) = cocompact _ := (Homeomorph.smul g).map_cocompact
 variable {g A B α}
 
 @[simp] theorem pull_le_pull : pull g A ≤ pull g B ↔ A ≤ B := ((MulAction.surjective g).forall (p := fun u => A u ≤ B u)).symm

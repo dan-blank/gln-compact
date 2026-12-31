@@ -4,7 +4,6 @@ public import AbcConjecture.Foundations.JetTheory.TripodFiberFormula
 public import AbcConjecture.Foundations.HarderNarasimhan.PlaneCount
 public import AbcConjecture.Foundations.Places.VariableFiltrationPartyModel
 import AbcConjecture.Foundations.HarderNarasimhan.PlaneCount.Means
-import AbcConjecture.Foundations.HarderNarasimhan.PlaneCount.FanoPlane
 
 @[expose] public section
 
@@ -61,54 +60,6 @@ theorem curve_test (hM : M.mass = 1) (N N' : Finset (OnePoint K)) (hd : Disjoint
   rw [comm (hInf p N _ s)]
   linarith
 
-open Classical in
-theorem three_nodes (hM : M.mass = 1) (s t u : OnePoint K) (hst : s ≠ t) (hsu : s ≠ u) (htu : t ≠ u)
-    (z : OnePoint K → FiberFiltration M) : HCone.nrm (hInf p {s, t, u} z s) ^ 2 ≤
-      HCone.ip (z s) (hInf p {s, t, u} z s) + HCone.ip (z t ⊞₂ z u) (hInf p {s, t, u} z s) := by
-  have hh := isHarderNarasimhan_strongCurve p {s, t, u} z
-  have e := hh.eq
-  unfold HarderNarasimhan.CurveFiltration.Deg at e
-  rw [Finset.sum_insert (by simp [hst, hsu]), Finset.sum_pair htu] at e
-  have h₁ := HarderNarasimhan.CurveFiltration.con_le_fib (hC p {s, t, u} z) s (z s)
-  have h₂ := two_nodes p htu (z t) (z u) hh.fin
-  have h₃ := HarderNarasimhan.CurveFiltration.inner_le_inner_fiber (hC p {s, t, u} z) (HarderNarasimhan.CurveFiltration.cst _ (z t ⊞₂ z u)) s
-  rw [HarderNarasimhan.CurveFiltration.cst_fib, hC_fib] at h₃
-  rw [hC_fib] at h₁
-  have comm : HCone.ip (hInf p {s, t, u} z s) (z t ⊞₂ z u) = HCone.ip (z t ⊞₂ z u) (hInf p {s, t, u} z s) := by
-    unfold HCone.ip; rw [dist_comm]; ring
-  rw [← nrm_hC]
-  linarith
-
-open Classical in
-noncomputable def tri (x y z : FiberFiltration M) : FiberFiltration M :=
-  hInf p {((0 : K) : OnePoint K), ((1 : K) : OnePoint K), OnePoint.infty}
-    (fun v => if v = (0 : K) then x else if v = (1 : K) then y else z) OnePoint.infty
-
-theorem nrm_tri_swap (x y z : FiberFiltration M) : HCone.nrm (tri p x y z) = HCone.nrm (tri p y x z) :=
-  PlaneCount.nrm_swap_zero_one (by simp) (by simp) (by simp) _
-theorem nrm_tri_swap' (x y z : FiberFiltration M) : HCone.nrm (tri p x y z) = HCone.nrm (tri p x z y) :=
-  PlaneCount.nrm_swap_one_infty (by simp) (by simp) (by simp) _
 end HarderNarasimhanInequalities
-
-open AbcFoundations.JetTheory HCone in
-theorem fanoPlane_count {K : Type} [Field K] [Infinite K] [CharP K 2] [PerfectRing K 2] {M : FiniteLengthSystem.{0} K} (hM : M.mass = 1)
-    (z : Fin 4 → Fin 4 → FiberFiltration M) (hz : ∀ i j, z i j = z j i) :
-    HCone.nrm (tri 2 (z 0 1) (z 0 2) (z 0 3)) ^ 2 + HCone.nrm (tri 2 (z 1 0) (z 1 2) (z 1 3)) ^ 2 +
-      HCone.nrm (tri 2 (z 2 0) (z 2 1) (z 2 3)) ^ 2 + HCone.nrm (tri 2 (z 3 0) (z 3 1) (z 3 2)) ^ 2 +
-      (HCone.nrm (z 0 1 ⊞₂ z 2 3) ^ 2 + HCone.nrm (z 0 2 ⊞₂ z 1 3) ^ 2 + HCone.nrm (z 0 3 ⊞₂ z 1 2) ^ 2) -
-      2 * (HCone.nrm (z 0 1) ^ 2 + HCone.nrm (z 0 2) ^ 2 + HCone.nrm (z 0 3) ^ 2 + HCone.nrm (z 1 2) ^ 2 +
-        HCone.nrm (z 1 3) ^ 2 + HCone.nrm (z 2 3) ^ 2) ≤
-    HCone.nrm (tri 2 (z 0 1 ⊞₂ z 2 3) (z 0 2 ⊞₂ z 1 3) (z 0 3 ⊞₂ z 1 2)) ^ 2 := by
-  let _ : Algebra (ZMod 2) K := ZMod.algebra K 2
-  let ℓ : OnePoint (ZMod 2) → ZMod 2 → FiberFiltration M := fun j a => j.elim (if a = 0 then z 0 3 else z 1 2) fun s =>
-    if s = 0 then (if a = 0 then z 0 1 else z 2 3) else if a = 0 then z 0 2 else z 1 3
-  have count := PlaneCount.plane_two (tri 2) (fun x y u => ⟨_, by simp, by simp, by simp, rfl⟩) ℓ
-  have sum : ∀ g : ZMod 2 → ℝ, ∑ a, g a = g 0 + g 1 := Fin.sum_univ_two
-  have two : (1 + 1 : ZMod 2) = 0 := rfl
-  simp only [PlaneCount.sum_onePoint, sum, ℓ, OnePoint.elim_infty, OnePoint.elim_some, two, add_zero, zero_add, one_ne_zero,
-    ↓reduceIte] at count
-  rw [hz 1 0, hz 2 0, hz 2 1, hz 3 0, hz 3 1, hz 3 2, nrm_tri_swap' 2 (z 0 1) (z 1 2), nrm_tri_swap' 2 (z 0 2),
-    nrm_tri_swap 2 (z 0 2) (z 2 3), nrm_tri_swap 2 (z 0 3), nrm_tri_swap' 2 (z 1 3), nrm_tri_swap 2 (z 1 3)]
-  linarith
 
 end AbcFoundations.Heights

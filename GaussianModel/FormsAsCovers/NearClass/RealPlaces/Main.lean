@@ -82,24 +82,5 @@ def copies (hY : IsWhole Y) (s : ℕ) :
   div i := isWhole.div.2 (isDivisor_of_domLE (T.weighs.choose_spec _ (f.gentle i)))
   rapid q := by simpa only [← pow_mul] using f.rapid _
 
-theorem exists_near (hY : IsWhole Y) (U : IsUnits fun p => (pr p).chain) (concavity : IsConvex (-W)) {Θ ξ η c} (dξ : IsDivisor ξ) (dη : IsDivisor η)
-    (close : ∀ q : Many n P j, max |T.data.ξ q - ξ q| |T.data.η q - η q| ≤ c * (q.1.size ^ j * (pr q.2).chain.z))
-    (thom : IsThom (whole _) (frank n) (fun q : Many n P j => q.1.size ^ j * (pr q.2).chain.z) ξ η Θ) (s C : ℕ) (K : ℝ) :
-    ∀ᶠ H in Polar.large P, ∀ F : Norm.Setup Y, F.z = (fun p => (pr p).chain.z) → F.H = H → F.C = C →
-      ∀ {k m : ℕ} {κ : Type} [Fintype κ] {A : Norm.Atlas k F.toFibre} {τ} {u : κ → P → ℝ}, IsDivisor τ → W ≤ τ → D ∈ F.Tame → (∀ k, u k ∈ F.Tame) →
-        Expansion A m τ W D u ((T.copies f hY s).patches Θ) → ∃ B ζ, IsNear F τ W D u ((T.copies f hY s).patches Θ) K B ζ := by
-  have pos p := (pr p).chain.z_nonneg
-  have up (q : Many n P j) := le_mul_of_one_le_left (pos q.2) (one_le_pow₀ (n := j) q.1.one_le)
-  have tube := isTube_congr (isTube_mono (fun _ => Chain.z_nonneg _) (fun q => (Chain.smul_z ..).trans_le (up q)) T.data.tube)
-    (isWhole.div.2 dξ) (isWhole.div.2 dη) (.of_forall fun _ q _ _ => (max_le_iff.1 (close q)).1) (.of_forall fun _ q _ _ => (max_le_iff.1 (close q)).2) fun _ _ => rfl
-  obtain ⟨J, cJ, near⟩ := Copy.exists_near (Y := Y) (z := fun p => (pr p).chain.z) (W := W) (D := D) tube thom
-    ⟨Many.convex (convex_z U) le_rfl, fun q => (pos _).trans (up q), Many.convex_snd concavity⟩ C K
-  have large {v : ℕ → Many n P j → ℝ} {M} (d : ∀ i, DominatedSizeLE (v i) M) := eventually_dominates (R := fun i : ℕ => (i + 2) ^ (j + 2 + s)) (fun _ => by positivity)
-    (Polar.summable_squares.mul_left |M|) fun i => (Many.domLE ((d i).mono (le_abs_self M)) (f.h i)).mono <| by
-      grw [f.pow_le i (j.le_add_right s)]; apply le_of_eq; field_simp; ring
-  obtain ⟨_, dJ⟩ := (eventually_domLE (IsConvex.isDivisor cJ)).exists
-  filter_upwards [large fun _ => dJ, large fun i => T.weighs.choose_spec _ (f.gentle i)] with H a b F ez eH eC k m κ _ A τ u dτ le dD du
-  exact near F ez eC ⟨(hY _).2 (convex_z U), pos, (hY _).2 concavity⟩ _ (hY.div.2 dτ) le dD du fun i => ⟨(a F hY eH i).2, b F hY eH i⟩
-
 end Tubes
 end FormsAsCovers.Near.Copy

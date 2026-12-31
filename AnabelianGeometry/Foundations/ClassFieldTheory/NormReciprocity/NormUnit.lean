@@ -1,5 +1,5 @@
 import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.IdeleCharacter
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.Reciprocity
+import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.GeometricCurve
 
 noncomputable section
 open scoped Classical

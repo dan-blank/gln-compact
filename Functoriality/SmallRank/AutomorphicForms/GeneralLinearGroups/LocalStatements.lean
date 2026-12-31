@@ -30,10 +30,6 @@ def GenericEqUnlinkedSegmentProduct : Prop := ∀ (x : Pt) (n : ℕ) (ρ : Rp (G
 def BoundTowardsRamanujanFinitePlaces : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)) (v : AdelicSymplecticBasics.Pl K),
   0 < n → π.Unitary → ∃ (𝔣 : SymplecticTransfer.Fam n v) (s : Fin 𝔣.β.r → ℝ), Antitone s ∧
     Quo (𝔣.InducedFamilySpace fun i => s i) (π.loc v) ∧ ∀ i, |s i| ≤ 1 / 2 - 1 / ((n : ℝ) ^ 2 + 1)
-def WLiftH {k k' : Fld} [NumberField k] [NumberField k'] {n m r : ℕ} (π : Cusp k (Fin n))
-    (Pi : Fin r → Cusp k' (Fin m)) : Prop := ∃ B : Finset ℕ, ∀ P hP, Off B P →
-  ∃ (t : Fin n → ℂ) (t' : Fin r → Fin m → ℂ), HeckeM (π.loc (ptk k P hP).v) t ∧
-    (∀ j, HeckeM ((Pi j).loc (ptk k' P hP).v) (t' j)) ∧ (ms t).map (· ^ relativeResidueDegree₂ k k' P) = ∑ j, ms (t' j)
 end AutomorphicRepresentationsGL
 end
 end

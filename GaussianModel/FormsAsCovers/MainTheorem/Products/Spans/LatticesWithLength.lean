@@ -52,7 +52,6 @@ namespace Alike
 theorem rfl : x ≋ x := ⟨.rfl, .rfl⟩
 theorem symm (h : x ≋ y) : y ≋ x := And.symm h
 theorem trans (h : x ≋ y) (k : y ≋ z) : x ≋ z := ⟨h.1.trans k.1, k.2.trans h.2⟩
-theorem sup (h : x ≋ y) (k : x' ≋ y') : x ⊔ x' ≋ y ⊔ y' := ⟨h.1.sup k.1, h.2.sup k.2⟩
 theorem inf (h : x ≋ y) (k : x' ≋ y') : x ⊓ x' ≋ y ⊓ y' := ⟨h.1.inf k.1, h.2.inf k.2⟩
 theorem ex_eq (h : x ≋ x') (k : y ≋ y') : ex x y = ex x' y' := (h.1.ex_le k.2).antisymm (h.2.ex_le k.1)
 theorem size_eq (h : x ≋ y) : size x = size y := h.1.size_le.antisymm h.2.size_le

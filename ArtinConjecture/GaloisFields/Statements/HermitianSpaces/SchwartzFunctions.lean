@@ -32,13 +32,9 @@ def IntegralSchwartzFunctions (T : Set (Pl K)) : Set ((ι → K) → ℂ) := {f 
   ∀ l, f l ≠ 0 → ∀ w ∈ T, ∀ i, w.valuation K (l i) ≤ WithZero.exp r}
 def SchwartzSpanAtPlaces (T : Set (Pl K)) (Sm : Submodule (O X) ((ι → K) → ℂ)) : Submodule (O X) ((ι → K) → ℂ) :=
   Submodule.span _ {F | ∃ f ∈ IntegralSchwartzFunctions X ι (T \ mix X T), ∃ g ∈ Sm, F = f * g}
-def subst (S : Submodule (O X) ((ι → K) → ℂ)) (g : (ι → K) → ι → K) : Module.End (O X) S :=
-  if h : ∀ f ∈ S, LinearMap.funLeft (O X) ℂ g f ∈ S then (LinearMap.funLeft (O X) ℂ g).restrict h else 0
 namespace Sp
 variable {W : ArtinGalois.T.Herm n X} {Y : CMConjugation K} (V : Sp W Y ι)
-def Positive : Prop := ∀ τ, OverReal Y τ → ∀ x, x ≠ 0 → 0 < (τ (hG Y V.G x x)).re
 def Rep (g : (ι → K) → ι → K) (g' : W.U) : Prop := ∀ x, g'.1.1 *ᵥ V.e x = V.e (g x)
-def geo (g : (ι → K) → ι → K) : Module.End (O X) W.ω := if h : ∃ g', V.Rep g g' then W.geometricActionOnOmega h.choose else 0
 def ee (P : Set (Pl K)) (x y : ι → K) : ℂ := psi K (idem P * algebraMap K _ (algebraMap k K W.β * hG Y V.G x y))
 def dualAt (w : Pl K) (L : Set (ι → K)) : Set (ι → K) := {x | ∀ y ∈ L, V.ee {w} y x = 1}
 
@@ -71,49 +67,6 @@ variable {T q L} {ζ : K} (Sm : Submodule (O X) ((ι → K) → ℂ)) (D : ∀ a
 variable (T) in
 abbrev Mod : Type := SchwartzSpanAtPlaces T Sm ⊗[O X] (⨂[O X] a : J, (D a).Ω) →ₗ[O X] W.ω
 variable {V J Sm D} (Θ : V.Mod T J Sm D)
-variable (J D) in
-def odd : Finset κ := J.filter fun a => Odd (Module.finrank (D a).F (D a).E)
-variable (J Sm D) in
-structure Marks (N : ℕ) where
-  a : ∀ i, unitary (D i).F → (D i).Ω
-  b : ∀ i, (D i).Ω
-  ha : ∀ i ∈ odd J D, ArtinSoluble.T.Weil.Cocycle (D i).S (a i) ∧ OddMark N ((D i).S (D i).z) (a i (D i).z)
-  hb : ∀ i ∈ J, i ∉ odd J D → EvenMark N ((D i).S (D i).z) (b i)
-  c : O X
-  hc : c ^ N = 1
-  one : Sm
-  hone : EvenMark N (c • subst Sm (ζ⁻¹ • ·)) one
-
-end Sp
-
-section Theta
-variable {C A : Type} [Group C] [AddCommGroup A] [Module (O X) A] (W : ArtinGalois.T.Herm n X)
-variable (A) in
-def setupC (u : C →* W.U) : ArtinGalois.SmoothComplexQuotients.Setup W (ArtinGalois.SmoothComplexQuotients.VertexList C) C A := ⟨ArtinGalois.SmoothComplexQuotients.listBase fun _ => True, u, 1, 1, fun _ => ⊥, ∅⟩
-def uHom (c : C) (N i : ℕ) (r : A) (s : List C) : A :=
-  (∏ t ∈ Finset.range i, ArtinGalois.TTate.carry c N ((s.getD (2 * t) 1)⁻¹ * s.getD (2 * t + 1) 1)
-    ((s.getD (2 * t + 1) 1)⁻¹ * s.getD (2 * t + 2) 1)) • r
-def ThetaIs (u : C →* W.U) (c : C) (N : ℕ) (φ : W.ω ⊗[O X] A) (r : A) : Prop :=
-  ∃ β η : ArtinGalois.SmoothComplexQuotients.VertexList C → A, (setupC A W u).IsRelTheta 0 ((setupC A W u).ofω fun _ => φ) β ∧ (∀ (g : C) s, η (g • s) = η s) ∧
-    ∀ s : List C, s.length = W.index + 1 → β s - uHom c N (W.index / 2) r s = (setupC A W u).𝔹.δ η s
-def IsLam (u : C →* W.U) (c : C) (N : ℕ) (lam : W.ω →ₗ[O X] O X) : Prop := lam ∘ₗ W.geometricActionOnOmega (u c) = lam ∧
-  ∀ (A : Type) [AddCommGroup A] [Module (O X) A] (φ : W.ω ⊗[O X] A), (W.geometricActionOnOmega (u c)).rTensor A φ = φ →
-    ThetaIs W u c N φ (TensorProduct.lid _ A (lam.rTensor A φ))
-end Theta
-
-namespace Sp
-variable {W : ArtinGalois.T.Herm n X} {Y : CMConjugation K} (V : Sp W Y ι)
-def Lam (ζ : K) (N : ℕ) (lam : W.ω →ₗ[O X] O X) : Prop :=
-  ∃ u : Multiplicative (ZMod N) →* W.U, V.Rep (ζ • ·) (u (.ofAdd 1)) ∧ IsLam W u (.ofAdd 1) N lam
-variable {κ : Type} [LinearOrder κ] {T : Set (Pl K)} {q : κ → Inert Y} {J : Finset κ} {L : Pl K → Set (ι → K)} {ζ : K}
-  {Sm : Submodule (O X) ((ι → K) → ℂ)} {D : ∀ a, V.Red ζ (q a) (L (q a).v)} {N : ℕ}
-variable {V} in
-def Value (Θ : V.Mod T J Sm D) (mk : Marks J Sm D N) (r : O X) : Prop :=
-  ∀ lam, V.Lam ζ N lam → ∀ f₀ ∈ IntegralSchwartzFunctions X ι (T \ mix X T), f₀ 0 = 1 → (∀ l, f₀ (ζ • l) = f₀ l) → ∀ F : SchwartzSpanAtPlaces T Sm, F.1 = f₀ * mk.one.1 →
-    ∀ Λ : MultilinearMap (O X) (fun a : odd J D => (D a).Ω) (O X),
-      (∀ y : ∀ a, (D a).Ω, Λ (fun a => y a) =
-        lam (Θ (F ⊗ₜ PiTensorProduct.tprod _ fun a : J => if a.1 ∈ odd J D then y a else mk.b a))) →
-      (N : O X) ∣ ArtinSoluble.T.Cup.tate N (fun a => (D a).S) (fun a => (D a).z) Λ (fun a => mk.a a (D a).z) - r
 end Sp
 
 end ArtinGalois.CyclicTateCohomology

@@ -47,6 +47,4 @@ theorem fin_vals {p : ℕ} [Fact p.Prime] {R T : Type} [CommRing R] [CommRing T]
   | add a b _ _ ha hb => rw [map_add]; exact add_mem ha hb
   | smul r a _ ha => rw [Algebra.smul_def, map_mul]; exact mul_mem (le_sup_left (a := V) (hR r)) ha
 
-example (p : ℕ) [Fact p.Prime] : Normal ℚ_[p] (Ql p) := inferInstance
-
 end ArtinGaloisProofs.AnchorFiniteValues

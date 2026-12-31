@@ -185,11 +185,6 @@ theorem dil_between {M w : ℝ} {y : GaussianFoundations.Flag L} (h : y ∈ Set.
 
 def Gaussian (V : ℝ) (y : GaussianFoundations.Flag L) : Prop := ∃ v : ℝ≥0, v ≤ V ∧ y.law = gaussianReal 0 v
 
-theorem Gaussian.smul {V c : ℝ} {y : GaussianFoundations.Flag L} (h : Gaussian V y) (h0 : 0 ≤ c) (h1 : c ≤ 1) : Gaussian V ((c : ℝ) • y) := by
-  obtain ⟨v, l, e⟩ := h
-  refine ⟨_, ?_, by rw [y.smul_eq h0, GaussianFoundations.Flag.law_comp, e, gaussianReal_map_const_mul, mul_zero]⟩
-  exact (mul_le_of_le_one_left v.2 (pow_le_one₀ h0 h1)).trans l
-
 theorem Gaussian.dist_clip_sq_le_of_gaussian {V T : ℝ} {y : GaussianFoundations.Flag L} (h : Gaussian V y) (hT : 0 ≤ T) :
     dist y (clip y (-T) T) ^ 2 ≤ 4 * exp (V / 2 - T) := by
   obtain ⟨v, l, e⟩ := h

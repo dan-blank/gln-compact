@@ -1,4 +1,5 @@
-import GaussianModel.QuaternionForms.Zeros.Lattice.Theorems
+import GaussianModel.QuaternionForms.Zeros.Lattice.Support
+import GaussianModel.QuaternionForms.Zeros.Lattice.Product
 import GaussianModel.QuaternionForms.Rings.Tensor.Results
 
 noncomputable section

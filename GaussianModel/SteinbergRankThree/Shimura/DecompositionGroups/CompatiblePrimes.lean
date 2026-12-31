@@ -76,20 +76,4 @@ theorem exists_emb (v : ∀ {F : Type} [Field F] [NumberField F], (F →+* Qbar)
   obtain ⟨e, l⟩ := exists_emb_of_prime (p := p) 𝔓 (by simpa only [map_natCast, mem] using (k ..).2 m)
   exact ⟨e, fun i a => (k i a).symm.trans (l _)⟩
 
-theorem emb_unique (j : F →+* ℚ_[p]) (e : F →+* PadicAlgCl p) (h : ∀ a, a ∈ (padicPlace j).asIdeal ↔ ‖e a‖ < 1) (a) : e a = algebraMap ℚ_[p] _ (j a) := by
-  have int b (l : ‖j b‖ ≤ 1) : ‖e b‖ ≤ 1 := by
-    rw [← padicEquiv_algebraMap, norm_padicEquiv, Valued.toNormedField.norm_le_one_iff, Ideles.valued_algebraMap] at l
-    obtain ⟨n, d, k⟩ := (padicPlace j).exists_primeCompl_mul_eq_of_integer b l
-    have := norm_le_one e n
-    rw [show (n : F) = _ from k.symm, map_mul, norm_mul] at this
-    exact (le_mul_of_one_le_right (norm_nonneg _) (not_lt.1 (mt (h d).2 d.2))).trans this
-  refine eq_of_forall_dist_le fun ε pos => ?_
-  obtain ⟨n, small⟩ := exists_pow_lt_of_lt_one (half_pos pos) (Padic.norm_p_lt_one (p := p))
-  have r : 0 < ‖(p : ℚ_[p])‖ ^ n := pow_pos (norm_pos_iff.2 (mod_cast hp.out.ne_zero)) n
-  obtain ⟨q, near⟩ := Padic.rat_dense p (j a) r
-  have := int ((a - q) / p ^ n) (by simpa only [map_div₀, map_sub, map_ratCast, map_pow, map_natCast, norm_div, norm_pow, div_le_one r] using near.le)
-  rw [map_div₀, map_sub, map_ratCast, map_pow, map_natCast, norm_div, norm_pow, ← map_natCast (algebraMap ℚ_[p] _), norm_algebraMap', div_le_one r] at this
-  rw [← norm_algebraMap' (PadicAlgCl p) (_ - _), map_sub, map_ratCast] at near
-  grw [dist_triangle_right _ _ (q : PadicAlgCl p), dist_eq_norm, dist_eq_norm]; linarith
-
 end SteinbergRankThree.Decomposition

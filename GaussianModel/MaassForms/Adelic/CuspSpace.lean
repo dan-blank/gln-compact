@@ -187,14 +187,6 @@ theorem exists_kernel (c : Continuous φ) (s : HasCompactSupport φ) : ∃ k : E
   have := l _ _ (by positivity) a (fun y h => by rw [z m h, z (mem_of_mem_nhds n) h, sub_self]) v
   simpa [sub_mul, integral_sub, i, ← value_eq_integral, e, p'.ne'] using this
 
-theorem sum_value (c : Continuous φ) (s : HasCompactSupport φ) (v odd) (g : G ℓ) : ∑ i, value φ v (g * rat (slToRationalGL (adjacentEdgeMatrix ℓ odd i)) : G ℓ) = 0 := by
-  simp only [value]
-  rw [← integral_finsetSum, ← integral_mul_left_eq_self _ g, ← integral_inv_eq_self]
-  · exact integral_eq_zero_of_ae ((mem_harmonic.1 (H.range_toLp.le ⟨v, rfl⟩) odd).mono fun y e => by simp [← Finset.mul_sum, mul_assoc, e])
-  · intro i _
-    generalize g * _ = x
-    simpa using ((integrable_mul_toLp c s x v).comp_mul_right x).comp_inv
-
 theorem Smooth.lipschitz (h : Smooth φ) : ∃ C, ∀ r : SL(2, ℝ), ‖rep (real r) * op φ - op φ‖ ≤ C * ∑ i, ∑ j, |(r.1 - 1) i j| :=
   h.inv.integral_sub_le.imp fun C l r => by
     have i := h.integrable

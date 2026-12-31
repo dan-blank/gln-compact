@@ -145,9 +145,6 @@ def MochizukiHomTheorem : Prop := ∀ (K F Y : Type) [Field K] [NumberField K] [
   IsCurve K F → NonAb K F ∅ → IsCurve K Y → S.Finite → (∀ v ∈ S, IsPlace K v) → Function.Surjective α →
   (∀ γ a b, γ (ι' a) = ι' b → α γ (ι a) = ι b) → ∃ φ : unr K F ∅ →ₐ[K] unr K Y S, ∀ γ x, φ (α γ x) = γ (φ x)
 
-def P : Prop := ∀ (p : ℕ) [Fact p.Prime] (k F : Type) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] [Field F] [Algebra k F],
-  IsCurve k F → NonAb k F ∅ → Fixes k F
-
 section sections
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (ι : AlgebraicClosure K →ₐ[K] unr K F ∅) (s : Gal K →ₜ* FundamentalGroupOutside K F ∅)
 def IsPoint {k : Type} [Field k] [Algebra K k] (j : AlgebraicClosure K →ₐ[K] AlgebraicClosure k) (res : Gal k →ₜ* Gal K)

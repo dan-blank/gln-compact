@@ -1,6 +1,5 @@
 import AbelianVarieties.EllipticCurves.ReductionOfIsogenies
 import ForMathlib.Compatibility.MemLp
-import AbelianVarieties.EllipticCurves.RamificationGroups
 
 namespace Map
 open WeierstrassCurve Polynomial IsLocalRing Function

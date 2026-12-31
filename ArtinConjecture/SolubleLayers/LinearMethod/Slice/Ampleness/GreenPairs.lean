@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Slice.Ampleness.GreenMatrices
 import ArtinConjecture.SolubleLayers.LinearMethod.Slice.ArcPolynomials
-import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.Ampleness
 noncomputable section
 namespace ArtinSoluble.L.SliceTheory.SliceAmpleness
 open Matrix MatRep Function

@@ -9,10 +9,7 @@ structure ArtinSchreierExponent₂ (p : ℕ) where
   two : 2 ≤ ν
   nd : ¬ p ∣ ν
 variable {p : ℕ} [Fact p.Prime] (κ : ArtinSchreierExponent₂ p)
-def ArtinSchreierPoint₂ : Type := {x : PrimeFieldAlgClosure p × PrimeFieldAlgClosure p // x.2 ^ p - x.2 = x.1 ^ κ.ν}
 abbrev Rb : Type := AdjoinRoot (X ^ p - X - C (X ^ κ.ν) : (PrimeFieldAlgClosure p)[X][X])
-variable {κ} in
-def mE (E : ArtinSchreierPoint₂ κ →₀ ℤ) : Ideal (Rb κ) := E.prod fun x n => Ideal.span {AdjoinRoot.mk _ (C (X - C x.1.1)), AdjoinRoot.mk _ (X - C (C x.1.2))} ^ n.toNat
 variable {κ}
 theorem ArtinSchreierExponent₂.ne : κ.ν ≠ 0 := by have := κ.two; omega
 theorem artinSchreier_irreducible₂ : Irreducible (X ^ p - X - C (X ^ κ.ν) : (PrimeFieldAlgClosure p)[X][X]) := by
@@ -31,5 +28,4 @@ theorem artinSchreier_irreducible₂ : Irreducible (X ^ p - X - C (X ^ κ.ν) : 
   convert this using 1
   simp [Bivariate.swap_X, Bivariate.swap_Y]
 instance a0_dom : IsDomain (Rb κ) := AdjoinRoot.isDomain_of_prime artinSchreier_irreducible₂.prime
-def a0_ev (x : ArtinSchreierPoint₂ κ) : Rb κ →+* PrimeFieldAlgClosure p := AdjoinRoot.lift (evalRingHom x.1.1) x.1.2 (by simp [-map_pow, x.2])
 end ProPGrothendieck.CurvesOverTowers.N

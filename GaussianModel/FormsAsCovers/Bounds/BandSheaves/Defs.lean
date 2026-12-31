@@ -41,10 +41,6 @@ instance : Mul (Section σ) := ⟨fun g h => ⟨h.src ⋙ g.src, h.tgt ⋙ g.tgt
 
 def Tight (A E B : D) : Prop := IsExt A E B ∧ ∃ θ, σ.below (θ + π / 2) A ∧ σ.above θ B
 
-def Ker (θ : ℝ) {A B : D} (f : A ⟶ B) : D := (σ.lo θ (cone f))⟦(-1 : ℤ)⟧
-
-def Graded (E : D) (k : ℕ) (L : ℕ → D) : Prop := ∃ X : ℕ → D, X 0 = E ∧ IsZero (X k) ∧ ∀ j < k, IsExt (L j) (X j) (X (j + 1))
-
 structure Equation where
   up : ℝ → D ⥤ D
   y (u : ℝ) (E : D) : E ⟶ (up u).obj E

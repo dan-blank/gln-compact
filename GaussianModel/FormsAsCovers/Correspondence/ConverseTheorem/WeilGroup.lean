@@ -80,13 +80,4 @@ theorem exists_weil (fields : RayClassTheory.HasNumberFields Θ) (Λ : Labels N 
     obtain ⟨ρ, -, -, t⟩ := char
     simpa [← t, Forms.powerSum] using e 0
 
-theorem carries_rational {α : Place ℚ → Multiset ℂ} (W : SteinbergRankThree.Full.Motivic Z) (same : W.frob = 𝒢.frob) (r : Represents Θ α) : Carries W.toWeil α := by
-  obtain ⟨_, ⟨d, f, char, sums⟩, h⟩ := Forms.represents_iff.1 ((r.absolute a).2 (Forms.rationalLabels N))
-  have i : IsChar d fun z => f ⟨z, trivial⟩ := char.comp Subgroup.topEquiv.symm.toMonoidHom (continuous_id.subtype_mk _)
-  refine ⟨d, _, i, eventually_primesAbove.1 ?_⟩
-  filter_upwards [eventually_primesAbove.2 h, eventually_frobenius c i] with p h ⟨θ, fr, e⟩ v m j
-  rw [W.Fr_eq, same, Forms.pnorm_of_mem m, e,
-    ← h v m ⟨θ, trivial⟩ ⟨.trans (by rw [← fr.pos]; rfl) (Forms.real_eq_primeClass m), p, θ, m, fr, by simp [Forms.primeDegree_rat]⟩]
-  exact sums ⟨θ, trivial⟩ j
-
 end FormsAsCovers.Close.Converse

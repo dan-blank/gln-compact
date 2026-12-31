@@ -19,6 +19,4 @@ structure IsAtkinLehnerMatrix (N Q : ℕ) (W : Mat) : Prop where
 
 theorem IsAtkinLehnerMatrix.of_det (h : W.det = 1) (hc : (N : ℤ) ∣ W 1 0) : IsAtkinLehnerMatrix N 1 W := ⟨h, one_dvd _, hc, one_dvd _⟩
 
-def cosets (N q : ℕ) : Finset (Option (Fin q)) := {i | q ∣ N → i ≠ none}
-
 end QuaternionForms.Modular.Forms

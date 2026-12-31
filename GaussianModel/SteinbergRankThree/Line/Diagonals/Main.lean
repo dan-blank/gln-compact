@@ -2,7 +2,8 @@ import GaussianModel.MaassForms.Line.Values.Defs
 import GaussianModel.SteinbergRankThree.Line.Diagonals.Crossings
 import GaussianModel.SteinbergRankThree.Line.Defs
 import GaussianModel.MaassForms.Descent.Defs
-import GaussianModel.MaassForms.Descent.Separation.Main
+import GaussianModel.MaassForms.Descent.Separation.AsymptoticPoints
+import GaussianModel.MaassForms.Descent.Separation.FixedPoints
 
 namespace SteinbergRankThree.Line
 open GaussianFoundations Maass Maass.Line.Diagonals SteinbergRankThree.Line.Embedding Descent Diagonals
@@ -11,10 +12,6 @@ variable {K : Type} [Field K] [NumberField K] {v : Ideles.Place K} {σ : Scale} 
 
 instance : Lines := ⟨fun F _ _ _ _ 𝒜 _ h => ⟨_, isLine_line F 𝒜 h, isFull_line F 𝒜 h⟩⟩
 
-theorem isSpecial_affineLine (x) : IsSpecial (affineLine F 𝒜 h) x := special_of_shared (F.exists_stabilizer x) fun _ => sharedCrossings h (affineLine_spec F 𝒜 h).2.2.2
-
 variable {F 𝒜} {C : Curve k (Shift v) (Away v)}
-
-theorem IsLine.lift_mem (l : IsLine F 𝒜 m C) {T} (h : T ∈ C.frames) : F.lift T ∈ (affineLine F 𝒜 l.level).frames := l.full_frames.le (mem_full h)
 
 end SteinbergRankThree.Line

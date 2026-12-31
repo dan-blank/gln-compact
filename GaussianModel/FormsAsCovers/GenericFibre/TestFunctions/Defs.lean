@@ -1,7 +1,10 @@
 import GaussianModel.FormsAsCovers.GenericFibre.TestFunctions.KoszulHomology
-import GaussianModel.FormsAsCovers.GenericFibre.Descent.LipschitzEnvelope
+import GaussianModel.FormsAsCovers.GenericFibre.Descent.Defs
+import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.Defs
 import GaussianModel.FormsAsCovers.GenericFibre.Descent.SuperadditiveLowerBound
-import GaussianModel.FormsAsCovers.Sheaf.Irregularity.Cones
+import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.RoundingOnCones
+import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.GradedTests
+import GaussianModel.FormsAsCovers.HallTheorem.Angles.FreeComplexes.ProjectiveSpaceAndLines
 import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.GradedTests
 
 noncomputable section

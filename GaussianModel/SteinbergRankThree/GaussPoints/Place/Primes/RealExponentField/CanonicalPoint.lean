@@ -17,11 +17,6 @@ structure Choice (R : Ruler x) (F : Lin) [Tensor F] where
   pure (s) : R.Pure s (w s)
   w_zero : w 0 = 1
 
-omit [Complete k] in
-theorem exists_choice [CharZero (Scalars K)] (R : Ruler x) : ∃ (F : Lin) (_ : Tensor F) (_ : Complete F), Nonempty (Choice R F) := by
-  obtain ⟨F, _, _, j, t, h⟩ := exists_rational K; choose w p using R.exists_pure
-  exact ⟨F, _, ‹_›, j, t, h, (w · * (w 0)⁻¹), fun s => by simpa using R.mul (p s) (R.inv (p 0)), by simp⟩
-
 namespace Choice
 variable {R : Ruler x} (C : Choice R F) (P Q : Poly K ι) {A B : F.Sub ι}
 
@@ -77,45 +72,6 @@ theorem mem_point {w : ℝ → Aut K} (p : ∀ s, R.Pure s (w s)) (o : w 0 = 1) 
 
 @[simp] theorem point_comp_incl (X : K.Sub ι) : C.point (C.j X) = x X := .symm <| eq_of_le_of_rk_le (fun y m => by
   simpa [Poly.val_const, -Poly.val_of] using C.mem_point C.pure C.w_zero 0 X y (x.mono (fun _ => by simp [C.w_zero]) m) (by simp)) (by simp)
-
-theorem point_divide {s : ℝ} (p : 0 < s) {τ} (h : R.Pure s τ) (X : K.Sub (ι ⊕ κ)) :
-    rk ((C.point ((weigh (Sum.elim 1 fun _ => Scalars.val (C.t (-s)))).image (C.j X))).comap .inr) =
-      rk ((x ((weigh (Sum.elim 1 fun _ => τ⁻¹.1)).image X)).map .snd) := by
-  set A := (weigh _).image (C.j X); set B := (weigh _).image X
-  have ex {s τ} (n : s ≠ 0) (h : R.Pure s τ) : ∃ w : ℝ → Aut K, (∀ s, R.Pure s (w s)) ∧ w 0 = 1 ∧ w s = τ :=
-    ⟨update C.w s τ, (forall_update_iff _ R.Pure).2 ⟨h, fun s _ => C.pure s⟩, by simp [n.symm, C.w_zero], by simp⟩
-  have a : (x B).comap .inl ≤ (C.point A).map .fst := fun u m => by
-    obtain ⟨w, q, o, e⟩ := ex (by simpa using p.ne') (R.inv h)
-    have := C.mem_point q o (Sum.elim 0 fun _ => -s) X (Sum.elim u 0) 
-      (x.mono (le_of_eq (by unfold B; congr; ext1 (_ | _) <;> simp [o, e])) (show _ ∈ x B by simpa using m)) (by simp)
-    exact Lin.Sub.mem_map.2 ⟨_, C.point.mono (le_of_eq (by rw [Poly.val_of]; unfold A; congr; ext1 (_ | _) <;> simp)) this, by simp⟩
-  have b : rk ((x B).map .snd) ≤ rk ((C.point A).comap .inr) := by
-    obtain ⟨τ', h', f⟩ := exists_pure_indep R s X; obtain ⟨w, q, o, e⟩ := ex p.ne' h'; obtain ⟨u, v⟩ := exists_ratio (R.inv h) (R.inv h')
-    rw [← Lin.Map.rk_image_eq _ _ (Lin.Map.isUnit_iff.1 (u.isUnit.map (diag κ))).1]
-    refine rk_mono (Lin.Map.image_le_iff.2 (map_le_iff.2 fun y m => ?_))
-    have := C.mem_point q o (fun i => s + Sum.elim (0 : ι → ℝ) (fun _ => -s) i) X _ ((hasValue_weigh x (c := Sum.elim 1 fun _ => _) (d := Sum.elim 1 fun _ => u.1)
-      (Sum.forall.2 ⟨fun _ => .one, fun _ => v⟩)).mem m fun _ m => ?_) (by simp [p.not_gt])
-    · replace this := C.point.mono (Y := A) ?_ this
-      · refine mem_comap.2 (Lin.Map.mem_preimage.2 (mem_comap.2 ?_)); convert this using 1; ext (_ | _) <;> simp [p.ne', diag_eq_smul]
-      let := Fintype.ofFinite (ι ⊕ κ)
-      exact (value_shift _ _ _ _ s).trans_eq ((value_apart ..).trans (by unfold A; congr; ext1 (_ | _) <;> simp))
-    obtain ⟨y, n, rfl⟩ := Lin.Map.mem_image.1 m; obtain ⟨y, l, rfl⟩ := Lin.Map.mem_image.1 (f.ge n)
-    exact Lin.Map.mem_image.2 ⟨y, l, by ext (_ | _) <;> simp [diag_eq_smul, smul_smul, o, e, mul_assoc]⟩
-  have inj {L : Lin} (τ : Aut L) : Injective (weigh (Sum.elim (1 : ι → _) fun _ : κ => τ.1)) :=
-    LeftInverse.injective (g := weigh (Sum.elim 1 fun _ => τ⁻¹.1)) fun _ => by ext (_ | _) <;> simp [smul_smul]
-  have r : rk A = rk B := (Lin.Map.rk_image_eq _ _ (inj ((C.t.val_isUnit _).map Scalars.val).unit)).trans (by simp [B, Lin.Map.rk_image_eq _ _ (inj _)])
-  have c := Reduction.ValuationRanks.Valuations.rk_poles C.point.toSpec A
-  have d : rk ((x B).comap .inl) + rk ((x B).map .snd) = rk B := by
-    rw [← x.rk_eq B, ← rk_exact .snd (x B), ← rk_map_eq (f := (.inl : Mat ι (ι ⊕ κ))) (by simp [funext_iff])]; congr 2; ext v
-    exact ⟨by rintro ⟨u, m, rfl⟩; simpa [funext_iff] using m, fun m => have e : Mat.inl.app (fun i => v (.inl i)) = v := by simp_all [funext_iff]
-      ⟨_, mem_comap.2 (e.symm ▸ m.1), e⟩⟩
-  unfold Reduction.ValuationRanks.Valuations.poles at c; linarith [rk_mono a]
-
-theorem hasValue_zero {s : ℝ} (p : 0 < s) : HasValue C.point.toSpec (Scalars.val (C.t s)) 0 := .of_ge fun u => by
-  have := C.mem_point C.pure C.w_zero (Sum.elim 0 fun _ => s) (1 : K.Map Unit Unit).graph (Sum.elim u 0)
-    (x.mono (fun v m => Lin.Map.mem_image.2 ⟨fun _ => v (.inl ()), Lin.Map.mem_graph.2 rfl, ?_⟩) ((R.zero (C.pure s) p).rel.2 rfl)) (by simp)
-  · rw [Poly.val_number] at this; unfold Lin.Sub.Rel; convert this using 1; ext (_ | _) <;> simp [p.ne']
-  rw [weigh_apply]; ext (_ | _); exacts [by simp [C.w_zero], congrFun (Lin.Map.mem_graph.1 m) ()]
 
 end Choice
 end SteinbergRankThree.Gauss.Primes.Numbers

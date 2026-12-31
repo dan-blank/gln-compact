@@ -4,7 +4,6 @@ import ForMathlib.NumberTheory.ClassFieldTheory.RayClassGroup
 import ForMathlib.NumberTheory.NumberField.Ideals
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import ForMathlib.NumberTheory.HeckeCharacters.TotallyPositive.Defs
 
 open NumberField ClassFieldTheory AlgebraicNumberTheory
 

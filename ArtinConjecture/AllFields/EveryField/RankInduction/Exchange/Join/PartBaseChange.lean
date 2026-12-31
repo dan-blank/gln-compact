@@ -64,7 +64,6 @@ theorem act_baseChange (X : OrdinaryComplexParts B Ω) (f : B →+* B') (e) : (X
 
 theorem homotopic_tens_map {a b : P ⟶ P'} (h : Htpy a b) (f : B →+* B') : Htpy ((tens f).cx.map a) ((tens f).cx.map b) := ⟨(tens f).F.mapHomotopy h.some⟩
 
-theorem Eqv.refl : X.Eqv X := InductionComplexes.Eqv.refl
 theorem Eqv.symm (h : X.Eqv Y) : Y.Eqv X := InductionComplexes.Eqv.symm h
 theorem Eqv.trans : X.Eqv Y → Y.Eqv Y' → X.Eqv Y'
   | ⟨e, a, b⟩, ⟨e', a', b'⟩ => ⟨e.trans e', fun T => InductionComplexes.paste (a T) (a' T), fun T => InductionComplexes.paste (b' T) (b T)⟩

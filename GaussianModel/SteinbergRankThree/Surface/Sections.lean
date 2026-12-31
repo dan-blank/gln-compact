@@ -170,11 +170,6 @@ theorem boundedDeficitClass_kernel (m : T ∈ v.frames) (f : S.Fits T ψ) : v.Bo
   · grw [← le_max_right, ← l, div_self this.ne', ← rk_le_one (T.K v.pt ψ)]
     exact sub_le_self _ (div_nonneg (rk_nonneg _) (rk_nonneg _))
 
-theorem boundedDeficitClass_perm (a : v.BoundedDeficitClass A) (g) : v.BoundedDeficitClass (perm g A) := by
-  refine ⟨v.field.perm_mem g a.1, a.2.imp fun C h T m o => ?_⟩
-  rw [← v.deficit_move g⁻¹, perm_inv_perm]
-  exact h _ (v.move_mem m _) (by simpa [Equiv.image_compl] using On.image o g⁻¹)
-
 theorem exists_boundedDeficitClass_dist_lt (a : v.field A) (p : 0 < ε) : ∃ B, v.BoundedDeficitClass B ∧ dist A B < ε :=
   let ⟨_, _, _, _, h, c, d⟩ := v.exists_expr_fits a univ_mem p
   ⟨_, Class.relImage _ (v.boundedDeficitClass_const c) (Class.pi _ fun i => v.boundedDeficitClass_kernel (h i).1 (h i).2.1), d⟩

@@ -11,7 +11,6 @@ import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.ParallelWe
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.SubgroupsNormalizedBySL2
 import Functoriality.SmallRank.GaloisRepresentations.SerreNebentypus.Main
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.Polarization
-import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.CrystallineComponents
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.ConjugationTransport
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Main
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.HarrisIrreducibility
@@ -23,7 +22,8 @@ import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.ConjugateS
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.ConjugateCharacters
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.LocalNorms
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.UnipotentTameInertia
-import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.EvenCharacter
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.ResidualTwist
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.CrystallineInertia
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.Main
 import Functoriality.SmallRank.TraceFormula.TwistedAssembly.Main
 import Functoriality.SmallRank.TraceFormula.UnitarySpectralSide.FromTwistedTraceFormula
@@ -62,26 +62,6 @@ theorem ptV : PtV := localPointTameImplication_holds TotallyRealModularity.minEx
 variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
 include s
 end TotallyRealModularity.H
-end
-section
-
-open scoped Matrix Pointwise Classical Kronecker
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
-
-noncomputable section
-namespace TotallyRealModularity.H.h
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HarrisFields Fil
-open AutomorphyLifting.E (htx sw)
-open PolarisedDeformation.mh1
-variable {l m : ℕ} [Fact l.Prime]
-
-lemma conj_mem {k : Fld} {P : Ideal Zb} {s g : G} (hs : s ∈ Gal k) (hg : g ∈ loc k (s • P)) :
-    s⁻¹ * g * s ∈ loc k P :=
-  ⟨mem_Dec_smul.1 hg.1, (Gal k).mul_mem ((Gal k).mul_mem ((Gal k).inv_mem hs) hg.2) hs⟩
-
-end TotallyRealModularity.H.h
-end
 end
 section
 open scoped Matrix Pointwise Classical

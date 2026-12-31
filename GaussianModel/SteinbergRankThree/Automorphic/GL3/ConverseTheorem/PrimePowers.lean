@@ -10,8 +10,6 @@ variable {k : Type} [Field k] [NumberField k]
 
 theorem prime_below (v : Place k) : (below v).Prime := Weights.Field.below_prime v
 
-theorem placeNorm_eq_pow (v : Place k) : ResidueFieldSize v = below v ^ resDegree v := Weights.Field.placeNorm_eq_below_pow v
-
 theorem two_le_placeNorm₃ (v : Place k) : 2 ≤ ResidueFieldSize v := Weights.Field.two_le_norm_place v
 
 theorem placeNorm_pos₈ (v : Place k) : (0 : ℝ) < ResidueFieldSize v := mod_cast two_pos.trans_le (two_le_placeNorm₃ v)
@@ -32,15 +30,6 @@ theorem deg_pos (n : Power k) : 0 < deg n := (log_pos one_lt_two).trans_le (log_
 
 theorem size_rpow (n : Power k) (s : ℝ) : (size n : ℝ) ^ s = exp (s * deg n) := by
   rw [rpow_def_of_pos (size_pos n), mul_comm, deg]
-
-theorem size_cpow (n : Power k) (s : ℂ) : (size n : ℂ) ^ s = Complex.exp (s * deg n) := by
-  rw [Complex.cpow_def_of_ne_zero (mod_cast (size_pos n).ne'), mul_comm, deg, Complex.natCast_log]
-
-theorem norm_shift (M : Power k → ℂ) (s : ℂ) (n : Power k) : ‖shift M s n‖ = ‖M n‖ * exp (-s.re * deg n) := by
-  simp [shift, Complex.norm_exp]
-
-theorem shift_shift (M : Power k → ℂ) (s t : ℂ) : shift (shift M s) t = shift M (s + t) := by
-  ext n; simp only [shift, mul_assoc, ← Complex.exp_add]; ring_nf
 
 @[simp] theorem shift_zero (M : Power k → ℂ) : shift M 0 = M := by ext; simp [shift]
 
@@ -101,14 +90,6 @@ theorem bar_eq {v w : Place k} (ne : w ≠ v) (e : ResidueFieldSize w = ResidueF
 
 @[simp] theorem conjPower_conjPower (n : Power k) : conjPower (conjPower n) = n := by simp [conjPower]
 
-theorem conjPower_involutive : Function.Involutive (conjPower (k := k)) := conjPower_conjPower
-
-theorem norm_le_below_sq (v : Place k) : ResidueFieldSize v ≤ below v ^ 2 := by
-  have := Ideal.absNorm_dvd_norm_of_mem (Weights.Field.below_mem v)
-  rw [← map_natCast (algebraMap ℤ (NumberField.RingOfIntegers k)), Algebra.norm_algebraMap,
-    NumberField.RingOfIntegers.rank, IsImaginaryQuadratic.degree] at this
-  exact Nat.le_of_dvd (pow_pos (prime_below v).pos 2) (by exact_mod_cast this)
-
 theorem sum_size_le (s : Finset (Power k)) {f : ℕ → ℝ} (hf : ∀ m, 0 ≤ f m) :
     ∑ n ∈ s, f (size n) ≤ 2 * ∑ m ∈ s.image size, f m := by
   classical
@@ -120,15 +101,6 @@ theorem sum_size_le (s : Finset (Power k)) {f : ℕ → ℝ} (hf : ∀ m, 0 ≤ 
   rw [← Finset.card_image_of_injOn (f := Prod.fst) fun a ha b hb e => eq_of_size_eq e (by simp_all)]
   refine card_le_two (p := m.minFac) (Finset.forall_mem_image.2 fun n hn => ?_)
   rw [below_eq_minFac, (Finset.mem_filter.1 hn).2]
-
-theorem card_upTo (x : ℝ) : (upTo k x).card ≤ 2 * exp x := by
-  have h := sum_size_le (upTo k x) (f := fun _ => 1) (by simp)
-  have : ((upTo k x).image size).card ≤ (Finset.Icc 1 ⌊exp x⌋₊).card :=
-    Finset.card_le_card (Finset.image_subset_iff.2 fun n hn => Finset.mem_Icc.2
-      ⟨one_le_two.trans (two_le_size n), Nat.le_floor (exp_deg n ▸ exp_le_exp.2 (mem_upTo.1 hn))⟩)
-  rw [Nat.card_Icc, Nat.add_sub_cancel, Nat.le_floor_iff (exp_pos x).le] at this
-  simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at h
-  linarith
 
 variable (k) in
 theorem summable_deg {s : ℝ} (hs : 1 < s) : Summable fun n : Power k => exp (-s * deg n) := by

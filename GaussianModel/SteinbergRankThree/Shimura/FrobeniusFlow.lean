@@ -77,8 +77,6 @@ def Fr (s : ℝ) : W.pairs := ⟨_, W.exists_flow.choose_spec.2.2 s⟩
 
 @[simp] theorem Fr_fst (s) : (W.Fr s).1.1 = Z.real s := rfl
 
-theorem Fr_snd (s) : ∃ a, (W.Fr s).1.2 = central a := ⟨_, rfl⟩
-
 theorem Fr_add (s t) : W.Fr (s + t) = W.Fr s * W.Fr t := by simp [Fr, Z.real_add, W.exists_flow.choose_spec.2.1]
 
 @[fun_prop] theorem continuous_Fr : Continuous W.Fr :=

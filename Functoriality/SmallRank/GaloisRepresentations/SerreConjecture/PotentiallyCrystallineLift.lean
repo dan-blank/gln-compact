@@ -31,9 +31,6 @@ def KnF : Prop := ∀ (l : ℕ) [Fact l.Prime] (L N₀ : Fld) [NumberField L] [I
 def PotCrystallineLiftingRingDimension : Prop := ∀ (n l : ℕ) [Fact l.Prime] (k k' : Fld) P (E : Cf l) (ρb : Rep n (kl l)) (R : CompleteNoetherianLocalAlgebra E) ρ h I,
   PerfectRingCohomology.UniversalLiftingRingData k P E ρb R ρ → k ≤ k' → FiniteDimensional ℚ k' → IsQuot (loc k P) R ρ (PadicHodge.D.S k k' P h) I →
   ∀ 𝔮 ∈ I.minimalPrimes, ((PerfectRingCohomology.dm n k P h + 1 : ℕ) : WithBot ℕ∞) ≤ quotientKrullDim R 𝔮
-def CrystallineDeterminant : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (σ : Rep 2 (Ol l)), FiniteDimensional ℚ k → P.IsMaximal →
-  (l : Zb) ∈ P → IsRep (loc k P) σ → PadicHodge.D.cris 2 l k P σ → PadicHodge.D.dR 2 l k P σ (eta l 2) →
-  ∀ g ∈ Ine P ⊓ Gal k, eps l g * (gen σ g).val.det = 1
 structure IsPotCrystallineLocalLift (w : G → ℤ_[l]ˣ) (F : Fld) (P : Ideal Zb) (ρb : Rep 2 (kl l)) (σ : Rep 2 (Ol l)) : Prop where
   lift : σ ∈ Lifts (loc F P) ρb
   det : ∀ g ∈ Ine P ⊓ Gal F, eQ w g * (gen σ g).val.det = 1
@@ -335,54 +332,6 @@ theorem kill {F : Fld} {P : Ideal Zb} {ρb : Rep 2 (kl l)} (hP : P.IsMaximal) (h
     rw [hom _ (inv_mem (pow_mem sl i)) _ tl, hom.inv (pow_mem sl i), inv_mul_eq_one] at this
     rw [← this, hom.pow sl]
 end TotallyRealModularity.H.i
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing NumberField
-open PolarisedDeformation (V van IsGeometricallyIrreducibleSet quotientKrullDim Pt)
-open TotallyRealModularity.OrdinaryLocalFamily
-open TotallyRealModularity.SerreNebentypus (eO eQ dI)
-noncomputable section
-namespace TotallyRealModularity.H.v
-variable {l : ℕ} [Fact l.Prime] {E : Cf l}
-
-theorem two_det {A : Type} [CommRing A] (M : Matrix (Fin 2) (Fin 2) A) :
-    2 * M.det = M.trace ^ 2 - (M * M).trace := by
-  simp only [Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-  ring
-
-theorem unip {K : Type} [Field K] [CharZero K] {M : Matrix (Fin 2) (Fin 2) K} {e : ℕ} (e0 : 0 < e)
-    (h1 : M ^ e = 1) (ht : M.trace = 2) (hd : M.det = 1) : M = 1 := by
-  obtain ⟨N, rfl⟩ : ∃ N, M = 1 + N := ⟨M - 1, by simp⟩
-  have hN : N * N = 0 := by
-    have a := two_det (1 + N)
-    simp only [Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.add_apply, Matrix.one_apply_eq] at ht hd
-    simp only [Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide),
-      zero_add] at hd
-    have t : N 1 1 = - N 0 0 := by linear_combination ht
-    have d : N 0 0 * N 0 0 + N 0 1 * N 1 0 = 0 := by
-      rw [t] at hd; linear_combination -hd
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, t]
-    · exact d
-    · ring
-    · ring
-    · linear_combination d
-  have hp : ∀ k : ℕ, (1 + N) ^ k = 1 + (k : K) • N := fun k => by
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      rw [pow_succ, ih]
-      simp only [mul_add, add_mul, one_mul, mul_one, Matrix.smul_mul, hN, smul_zero, add_zero, Nat.cast_add, Nat.cast_one,
-        add_smul, one_smul]
-      abel
-  rw [hp e] at h1
-  have : (e : K) • N = 0 := by simpa using h1
-  have e' : (e : K) ≠ 0 := by exact_mod_cast e0.ne'
-  simpa [smul_eq_zero, e'] using this
-
-end TotallyRealModularity.H.v
 end
 end
 section

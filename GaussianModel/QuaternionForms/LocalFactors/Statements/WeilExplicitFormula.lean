@@ -1,5 +1,4 @@
 import GaussianModel.QuaternionForms.LocalFactors.Statements.LocalTheorems
-import GaussianModel.QuaternionForms.Complements.Places.ExplicitFormula
 
 noncomputable section
 namespace QuaternionForms.Stated

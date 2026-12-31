@@ -12,7 +12,4 @@ structure Holds (s : Set ℝ) (t ε : ℝ) (Y A : Ω.Sub Unit) : Prop where
   right : R.field A
   le (φ) : (R.scaling φ).scale ∈ s → ∀ᶠ ψ in plateau G ((R.scaling φ).scale * t), v.acts ψ (R.act φ Y) (R.act φ A) ≤ ε
 
-def HasIdeals : Prop := ∀ {s : Set ℝ} {t T : ℝ}, s.Finite → 0 < t → t < T → ∀ ε > 0, ∃ Y A, 0 < exc ⊤ A ∧ R.Holds s t (ε * exc ⊤ A) Y A ∧
-  ∀ᶠ E in plateau G T, v.leaves E Y A ≤ ((t / T) ^ 2 + ε) * exc ⊤ A
-
 end SteinbergRankThree.Surface.Var.Symmetries

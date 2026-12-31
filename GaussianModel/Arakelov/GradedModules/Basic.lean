@@ -39,8 +39,6 @@ theorem widen (h : a ∈ x.window m n) (l : p ≤ m ∧ n ≤ q := by omega) : a
 
 theorem window_mono (l : p ≤ m ∧ n ≤ q := by omega) : x.window m n ⊆ x.window p q := fun _ h => widen h
 
-theorem neg_mem (h : a ∈ x.window m n) : -a ∈ x.window (-n) (-m) := ⟨by convert h.2 using 1; module, by convert h.1 using 1; module⟩
-
 theorem mem_near {n : ℕ} (h : a ∈ W) (i : ℤ) (k : b = a + i • x.unit := by degrees) (l : -n ≤ i ∧ i ≤ n := by omega) : b ∈ x.near n W :=
   ⟨a, h, i, abs_le.2 l, k⟩
 
@@ -223,8 +221,6 @@ variable {x : 𝒜.Axes r} {R : Type} [Ring R] {ρ : x.Room R} {𝒦 𝒦' : Set
 theorem univ : ρ.Closed (.univ : Set (𝒜.Mod Λ)) := by constructor <;> simp
 
 theorem mod (h : ρ.Closed 𝒦) (k : T ∈ 𝒦) (I : T.Sub) : I.mod ∈ 𝒦 := h.sub I.incl (I.short · |>.injective) k
-
-theorem quotient (h : ρ.Closed 𝒦) (k : T ∈ 𝒦) (I : T.Sub) : I.quot ∈ 𝒦 := h.quot I.proj (I.short · |>.surjective) k
 
 end Axes.Room.Closed
 end Arakelov.Graded

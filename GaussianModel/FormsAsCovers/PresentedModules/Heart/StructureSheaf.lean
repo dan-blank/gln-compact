@@ -17,10 +17,6 @@ theorem vol_le_add : U ∈ T.space.Convex → V ∈ T.space.Convex → T.vol U �
 
 variable [Algebra ℚ K]
 
-theorem HasSheaf.congr {G B S : Type} [AddCommGroup G] [DecidableEq G] [_root_.Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜]
-    {𝔸 : RamanujanBound.Axes 𝒜 d} {N f f'} (h : HasSheaf 𝔸 N f) (e : ∀ g ∈ N, f g = f' g) : HasSheaf 𝔸 N f' :=
-  let ⟨R, a, b, c, M, h⟩ := h; ⟨R, a, b, c, M, fun g m => e g m ▸ h g m⟩
-
 variable (T ι) in
 abbrev large := Filtration.family fun _ : ι => T.whole
 

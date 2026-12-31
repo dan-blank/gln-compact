@@ -90,9 +90,6 @@ theorem eventually_copies (k : ℕ) {U} (u : U ∈ X.sections Q) : ∀ᶠ N in X
     rw [iUnion_fin_add_one_eq_iUnion_succ]
     exact sub (mk_mem_prod (b (g 0)⁻¹ _ (f.image (g 0 • ·)) (by simp only [image_image, inv_smul_smul, image_id', subset_span])) (a (g ·.succ)))
 
-variable (X) in
-def scaled (φ : E) (n p : ℕ) : Val E → ℝ := (n : ℝ)⁻¹ • (X.H + seg (p • φ))
-
 theorem edges_smul {r} {q : ℚ} (p : 0 ≤ (q : ℝ)) : Edges r D → Edges r ((q : ℝ) • D) := by
   have e (φ : E) : seg (q • φ) = (q : ℝ) • seg φ := by ext G; simp [seg, map_rat_smul, Rat.smul_def, mul_max_of_nonneg _ _ p]
   exact fun ⟨φ, a, b, c⟩ => ⟨(q • φ ·), fun j => by grw [e, a], smul_nonneg p b, by simp only [e, ← Finset.smul_sum]; gcongr⟩

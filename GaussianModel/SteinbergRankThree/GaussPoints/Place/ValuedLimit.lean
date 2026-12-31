@@ -41,18 +41,6 @@ theorem regular_block {T : ι → Frame 𝓢.F 𝔾 𝓜.P} {ψ} (f : ∀ i, �
   obtain ⟨U, f, e⟩ := 𝓢.exists_frame (f i)
   rw [← e, 𝓢.pt_eq]; exact regular_baseChange (.inr ⟨U, 𝓜.frames_eq ▸ f.mem, 1, _, f, by simp⟩)
 
-theorem liesOver (y) (g : Gt) : LiesOver ((𝓢.val y).comp (𝓢.ρ.toAction g).toPoint) 𝓢.v ((g : 𝔾) • 𝓜.cm y) where
-  const := .of_over 𝓢.const_eq (e := 𝓢.incl) ⟨fun X => (congrArg (𝓢.val y ·) (𝓢.ρ.const g (𝓢.const_mem X))).trans (𝓢.val_const y X)⟩
-  rational T m ψ := by
-    rw [𝓢.frames_eq, 𝓢.toFrames_eq] at m
-    obtain ⟨U, m, rfl⟩ := m
-    exact 𝓢.toMap.const ((𝓜.rational y).smul _ U (𝓜.frames_eq ▸ m) ψ)
-  eq _ h := by
-    obtain ⟨U, f, rfl⟩ := 𝓢.exists_frame h
-    have m : U ∈ 𝓜.v.frames := 𝓜.frames_eq ▸ f.mem
-    change 𝓢.val y (𝓢.ρ.toAction g (𝓢.old _)) = 𝓢.val y (𝓢.ρ.toAction g (𝓢.old _))
-    rw [toAction_baseChange_eq_baseChange_act, toAction_baseChange_eq_baseChange_act, 𝓢.pt_eq, 𝓜.v.act_K _ m, 𝓜.v.act_const _ ((𝓜.rational y).smul _ U m _), 𝓢.val_K _ _ f]
-
 structure Limit where
   𝒰 : Ultrafilter CMPoint
   ordinary : ∀ᶠ y : CMPoint in 𝒰, y.Ordinary x.𝒟.emb x.s
@@ -78,10 +66,6 @@ theorem type_const (z : 𝓢.B.Pt) (A Y) : z.type (A, red (𝓢.incl Y)) = exc (
 
 namespace Limit
 variable (ℓ : 𝓢.Limit)
-
-theorem tendsto_excess₂ (A B : 𝓢.F.Sub ι) : Tendsto (fun y => exc (red (𝓢.val y A)) (red (𝓢.val y B))) ℓ.𝒰 (𝓝 (exc (ℓ.ζ.x A) (ℓ.ζ.x B))) := by
-  obtain ⟨t, d, c, -, h⟩ := ℓ.packings.exists_excess_eq A B
-  rw [h]; exact (((tendsto_pi_nhds.1 ℓ.tendsto t).const_mul c).add_const d).congr fun y => (h (𝓢.cm y).toPt).symm
 
 theorem exists_point : ∃ z : ValuedPoint 𝓢.const, z.d = 1 ∧ ∀ ⦃ι : Type⦄ [Finite ι] (A B : 𝓢.F.Sub ι),
     exc (red (z.x A)) (red (z.x B)) = exc (ℓ.ζ.x A) (ℓ.ζ.x B) ∧ ∀ ε > 0, ∀ᶠ y in ℓ.𝒰, exc (z.x A) (z.x B) ≤ exc (𝓢.val y A) (𝓢.val y B) + ε := by
@@ -121,13 +105,6 @@ def group : Subgroup x.pairs where
   mul_mem' {φ _} a b _ _ r c := by rw [𝓢.act.mul_apply, 𝓢.act.mul_apply, ← a r c]; exact b (r.act φ) ((𝓢.actMap φ).const c)
   inv_mem' {φ} a A C r c := by
     simpa only [← 𝓢.act.mul_apply, inv_mul_cancel, 𝓢.act.one_apply] using (a (C := 𝓢.act φ⁻¹ C) (r.act φ⁻¹) ((𝓢.actMap φ⁻¹).const c)).symm
-
-theorem frobPair_mem : x.frobPair ∈ ℓ.group := fun A C r c => by
-  obtain ⟨Y, rfl⟩ := 𝓢.exists_const c
-  have e : x.frobPair.1.1 = x.θ ^ (1 : ℤ) := by simp
-  rw [𝓢.act_const e, ← type_const, ← type_const]
-  exact tendsto_nhds_unique_of_eventuallyEq (tendsto_pi_nhds.1 ℓ.tendsto _) (tendsto_pi_nhds.1 ℓ.tendsto _)
-    (ℓ.ordinary.mono fun y o => r.type_moves (.of_ordinary o) (by simpa using x.moves o 1) e Y)
 
 theorem shift_mem {g : G} (h : x.s.slAt g 0 1 = 0 ∧ x.s.slAt g 0 2 = 0) : x.shift (G.toGt g) ∈ ℓ.group := fun A C r c => by
   rw [show 𝓢.act _ C = C from 𝓢.ρ.const (G.toGt g) c]
@@ -205,23 +182,6 @@ theorem isGeneric : ℓ.point.IsGeneric := fun ι _ X Y => by
   linarith
 
 abbrev emb : SitedFieldEmbedding 𝓢.F ℓ.point.Ω := ℓ.point.x.toSitedFieldEmbedding (ℓ.isGeneric dense)
-
-variable {ℓ} in
-theorem test_act (m : φ ∈ ℓ.group) (e : φ.1.1 = x.θ ^ j) {t : ℝ} (p : 0 < t) (f : Mat ι κ) (A) :
-    test (x.p ^ j * t) f (ℓ.point.x (𝓢.act φ A)) = test t f (ℓ.point.x A) := by
-  have g := ℓ.isGeneric dense
-  have g' : (moved ℓ.point e).IsGeneric := fun ι _ X Y => le_trans (by rw [← (𝓢.act φ).map_sup, (𝓢.act φ).rk_eq]) (g (𝓢.act φ X) (𝓢.act φ Y))
-  have h {ι : Type} [Finite ι] (A : 𝓢.F.Sub ι) : (moved ℓ.point e).Agree ℓ.point A :=
-    ValuedPoint.isClosed_agree.closure_subset <| Metric.mem_closure_iff.2 fun ε p => by
-      obtain ⟨n, T, ψ, R, f, r, d⟩ := 𝓢.v.exists_expr_fits (A := A) (𝓢.field_eq.ge trivial) univ_mem p
-      obtain ⟨R, rfl⟩ := 𝓢.exists_const r
-      exact ⟨_, ValuedPoint.agree_relImage 𝓢.allLattices (agree_regular m e) (𝓢.regular_block fun i => (f i).2.1) g' g R, d⟩
-  simpa [mul_comm] using ValuedPoint.test_eq (𝓡 := fun _ => True) ⟨fun _ => id, fun _ => id⟩ (fun _ => h _) (A := A) trivial f p
-
-theorem tendsto_generic : Tendsto 𝓜.cm ℓ.𝒰 𝓢.S.generic := by
-  simpa using Gauss.tendsto_generic 𝓢.frames_eq 𝓢.field_eq (l := ℓ.𝒰) (𝓢.liesOver · 1) fun ι _ X Y => by
-    rw [← (ℓ.emb dense).excess_hom_eq]
-    simpa only [Galois.Point.comp_apply, SitedFieldEmbedding.toPoint_apply, 𝓢.ρ.one_apply] using! (ℓ.exists_point.choose_spec.2 X Y).2
 
 end Limit
 end Setting

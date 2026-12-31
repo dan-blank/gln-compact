@@ -137,7 +137,4 @@ def descent : ℓ.Lowering (Z.pairing S) (degrees B₀) where
       ((UltraPower.mk_surjective _).forall.2 (ℓ.onto.comp_left.forall.2 fun a => ⟨.mk _ a, UltraPower.map_mk ..⟩)) e
     exact ⟨n, u, e, by simpa only [Function.comp, OpHom.rank_map] using l, by simpa only [map_mul (UltraPower.map _ _), map_const] using! h⟩
 
-variable (B) in
-abbrev _root_.FormsAsCovers.Summit.Far.BaseLink.refl : BaseLink B B := ⟨.refl X, .id _, fun _ => rfl⟩
-
 end FormsAsCovers.Summit.Diagonal.Fibration.Seed

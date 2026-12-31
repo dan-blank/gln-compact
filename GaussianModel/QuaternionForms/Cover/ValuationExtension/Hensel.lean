@@ -1,6 +1,6 @@
 import GaussianModel.QuaternionForms.Cover.ValuationExtension.ConjugateSums
 import GaussianModel.QuaternionForms.Cover.ValuationExtension.Equicontinuity
-import GaussianModel.QuaternionForms.ValuedFieldLimits.Subfield.Theorems
+import GaussianModel.QuaternionForms.ValuedFieldLimits.Subfield.Main
 import GaussianModel.QuaternionForms.ValuedFieldLimits.Rescaling.Theorems
 
 noncomputable section

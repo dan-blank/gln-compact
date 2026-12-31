@@ -1,5 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.Coefficients
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.Descent
+import AutomorphicForms.GeneralLinear.NumberFields.Assembly.GaussianField.UnconditionalSteps
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAutomorphy.FromGeometry
 import AutomorphicForms.GeneralLinear.BridgeTransfers.WeakTransfers
 
 open NumberField IsDedekindDomain Filter Topology Complex RamanujanSelberg

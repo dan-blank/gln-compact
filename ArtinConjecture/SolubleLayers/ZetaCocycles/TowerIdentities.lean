@@ -64,19 +64,6 @@ theorem eta_seq (b) (h : L ≤ D.K) (hS : pPlaces p ⊆ S) : IsSeqChar S (toPadi
         (D.K1_fixed _ e)])
     (fun w hw g hg => by simp [toPadicComplexChar, eta_unr b le_rfl le_rfl w hw g hg]) hS
 
-theorem eta_central (b) (h : L ≤ D.K) : IsCentral D.c (eta D b h) := by
-  have s : ∀ g : L.toSubgroup, (D.sqrtEps (incl h g) : ℤ_[p]) ^ 2 = eps p g := fun g => congrArg Units.val (D.sqrtEps_spec.1 _)
-  refine ⟨fun g => Units.ext ?_, eta_unr b h le_rfl, fun g x e => Units.ext ?_⟩
-  · rw [Units.val_pow_eq_pow_val, eta_val, mul_pow, s]
-    rcases Int.units_eq_one_or (D.ω g) with e | e <;> simp [e]
-  have := s x
-  rw [e, map_mul, Units.val_mul, ← sq, sq_eq_sq_iff_eq_or_eq_neg] at this
-  rw [eta_val, e, map_mul D.ω, Int.units_mul_self, this.resolve_left]
-  · simp
-  intro k
-  have : Fact (2 < p) := ⟨by have := D.seven_le; omega⟩
-  exact ZMod.neg_one_ne_one (n := p) (by simpa [k, D.eps_K g (h g.2)] using D.sqrtEps_spec.2.1 (incl h x))
-
 theorem exists_step (h : IsGalPExt p K.toSubgroup L) (ne : ¬ K ≤ L) :
     ∃ M : LimitField p, L ≤ M ∧ IsGaloisExt K.toSubgroup M ∧ M.toSubgroup.relIndex K = p := by
   have := h.normal
@@ -193,30 +180,6 @@ theorem artin [IsFiniteZpModule p (Cl L.toSubgroup S)] {U : OpenSubgroup (Cl L.t
   rw [Θ, Θ, ← eta_comp false h.le le]
   exact Family.artin_det hU le (T.isBC h h₁ le) (T.at h z hS hR) (T.at h₁ z (hS.mono le) hR) (eta_unr false h.le hS.pPlaces_subset)
     (eta_seq false h.le hS.pPlaces_subset)
-
-theorem congruence (g : IsGalPExt p L.toSubgroup L₁) (u : UnramOutside L L₁ S) : (p : Iwasawa A (Cl L.toSubgroup S)) ∣
-    push A (Cl.map (K := L.toSubgroup) (L := L₁.toSubgroup) le (subset_refl S)) (T.Θ h₁ t false S) -
-      T.Θ h t false S ^ L₁.toSubgroup.relIndex L := by
-  refine (step_induction (P := fun M => ∃ (r : Reached D M) (le : M.toSubgroup ≤ L.toSubgroup),
-    (p : Iwasawa A (Cl L.toSubgroup S)) ∣ push A (Cl.map le (subset_refl S)) (T.Θ r t false S) -
-      T.Θ h t false S ^ M.toSubgroup.relIndex L) g ⟨h, le_rfl, by simp⟩ ?_).elim fun _ k => k.elim fun _ k => k
-  rintro M M' a b c ⟨r, l, ih⟩
-  have r' := r.step b c fun k => h₁.2 (a.trans k)
-  refine ⟨r', b.le.trans l, ?_⟩
-  have := System.zpFinite (hS.mono l)
-  have hU := comap_clSub (S := S) b c fun w hw x hx => a (u w hw ⟨hx.1, l hx.2⟩)
-  have d := dvd_groupDet_sub (p := p) (n := 1) ((card_eq_relIndex hU).trans (c.trans (pow_one p).symm))
-    fun c => (parts (clSub M M' S) (T.Θ r t false S)).coeff c
-  have := (PComplete.out : IsAdicComplete (Ideal.span {(p : A)}) A)
-  have hp := Ideal.mem_span_singleton_self (p : A)
-  have := isAdicComplete (Cl M.toSubgroup S) _ hp
-  have s := sum_parts (clSub M M' S) _ (.id _) (.id _) 1 (adicCont_univChar _ _ hp) (by simp) (by simp) (T.Θ r t false S)
-  simp only [RingHom.id_apply, MonoidHom.one_apply, mul_one] at s
-  rw [← T.artin r r' z t b.le (hS.mono l) hR hU, s, pow_one] at d
-  have := (map_dvd (push A (Cl.map l (subset_refl S))) d)
-  rw [map_natCast, map_sub, map_pow, System.push_push_map l b.le] at this
-  rw [← Subgroup.relIndex_mul_relIndex M'.toSubgroup M L b.le l, c, pow_mul']
-  simpa using this.add (ih.trans (sub_dvd_pow_sub_pow _ _ p))
 
 end Tower
 

@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Defs
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannHurwitz.LargeDegree
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.NonspecialDivisor

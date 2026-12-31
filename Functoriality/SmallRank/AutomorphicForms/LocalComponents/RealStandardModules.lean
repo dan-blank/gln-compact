@@ -877,23 +877,11 @@ namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open AutomorphicRepresentationsGL.Loc
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {Λ : Type}
 theorem Eqv.dim {x y : Md 𝕜} : Eqv x y → x.1 = y.1 := by rintro ⟨m, P, P', rfl, rfl, -⟩; rfl
-structure IndexedModuleFamily (E : Λ → ℕ → Md 𝕜) (ex : Λ → ℝ) (ε₀ : Λ → ℕ) : Prop where
-  mem : ∀ c ε, ∃ e, InD (E c ε) e
-  ex : ∀ c ε e, InD (E c ε) e → e = ex c
-  all : ∀ x e, InD x e → ∃ c, Eqv x (E c (ε₀ c))
-  inj : ∀ c ε c' ε', Eqv (E c ε) (E c' ε') → c = c'
 def Par (E : Λ → ℕ → Md 𝕜) (ex : Λ → ℝ) (M : Submodule ℂ (GL (Fin n) 𝕜 → ℂ)) (φ : Multiset Λ) : Prop :=
   ∃ (β : SymplecticTransfer.Blocks n) (a : Fin β.r → Λ) (ε : Fin β.r → ℕ) (o : ∀ i, Fin (E (a i) (ε i)).1 ≃o β.B i),
     (Antitone fun i => ex (a i)) ∧ φ = Finset.univ.val.map a ∧
     Maps (MonoidHom.id _) (ind β (fun i => E (a i) (ε i)) o) M
 variable {E : Λ → ℕ → Md 𝕜} {ex ε₀}
-theorem IndexedModuleFamily.mem' (L : IndexedModuleFamily E ex ε₀) (c ε) : InD (E c ε) (ex c) := let ⟨_, h⟩ := L.mem c ε; L.ex _ _ _ h ▸ h
-theorem IndexedModuleFamily.eqv (L : IndexedModuleFamily E ex ε₀) (c ε ε') : Eqv (E c ε) (E c ε') := by
-  obtain ⟨c₁, h⟩ := L.all _ _ (L.mem' c ε)
-  obtain ⟨c₂, h'⟩ := L.all _ _ (L.mem' c ε')
-  obtain rfl := L.inj _ _ _ _ h
-  obtain rfl := L.inj _ _ _ _ h'
-  exact h.trans (L.mem' _ _).2.1 (h'.symm (L.mem' _ _).2.1 (L.mem' _ _).2.1)
 theorem stage' {β : SymplecticTransfer.Blocks n} {m : Fin β.r → ℕ} (o : ∀ i, Fin (m i) ≃o β.B i) {χ : Fin n → 𝕜 → ℂ}
     {C P : ∀ i, Submodule ℂ (GL (Fin (m i)) 𝕜 → ℂ)} (h1 : ∀ a, χ a 1 = 1) (hC : ∀ i, IsLeftDefinedSpace (C i))
     (hP : ∀ i, P i = PrincipalSeriesSubmodule₂ (fun a => χ (o i a).1) ⊓ C i) : ind β (fun i => ⟨m i, P i⟩) o =

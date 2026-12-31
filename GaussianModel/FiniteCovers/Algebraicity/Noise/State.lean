@@ -91,7 +91,6 @@ instance : AddCommMagma (φ.State A) where add_comm _ _ := State.ext (add_comm .
 @[simp] protected theorem one_smul : (1 : I.K) • Y = Y := State.ext Flag.one_smul
 theorem smul_nonpos (h : a ≤ 0) : a • Y = ⊥ := State.ext (Flag.smul_nonpos h)
 protected theorem smul_smul (h : 0 ≤ a) : a • b • Y = (a * b) • Y := State.ext (Flag.smul_smul h)
-protected theorem smul_add : a • (Y + Z) = a • Y + a • Z := State.ext Flag.smul_add
 protected theorem add_smul (h : 0 ≤ a) (k : 0 ≤ b) : (a + b) • Y = a • Y + b • Y := State.ext (Flag.add_smul h k)
 theorem smul_prod : a • Y.prod Y' = (a • Y).prod (a • Y') := State.ext Flag.smul_oplus
 theorem prod_add_prod : Y.prod Y' + Z.prod Z' = (Y + Z).prod (Y' + Z') := State.ext Flag.oplus_add_oplus

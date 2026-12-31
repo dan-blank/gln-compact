@@ -42,29 +42,4 @@ theorem denseRange_triple {h : Addr} (n : h ∉ Set.range addr) : DenseRange fun
     simp only [φ, AddMonoidHom.mk'_apply, r, Full.addr_of, Full.mat_of]
     exact ⟨(_, _), rfl⟩
 
-theorem Kronecker.exists_ne_lam : ∃ v, v ≠ lam := by
-  by_contra! h
-  have k (p : ℕ) (P : p.Prime) : (p : 𝓞 E) ∈ lam.asIdeal := by
-    obtain ⟨I, m, i⟩ := exists_max_ideal_of_mem_nonunits (a := (p : 𝓞 E)) fun u => P.ne_one <| by
-      simpa [Int.isUnit_iff_natAbs_eq] using IsUnit.of_map (algebraMap ℤ (𝓞 E)) (p : ℤ) (by simpa using u)
-    exact h ⟨I, m.isPrime, fun e => P.ne_zero (by simpa [e] using i)⟩ ▸ i
-  exact lam.asIdeal.one_notMem (by convert sub_mem (k 3 Nat.prime_three) (k 2 Nat.prime_two); norm_num)
-
-theorem exists_conj_notMem {h : Addr} (n : ∀ e : E, h ≠ addr (algebraMap E D e)) : ∃ g : G, g.1.1 * h * (g.1⁻¹ : Addrˣ) ∉ Set.range addr := by
-  by_contra! k
-  obtain ⟨d, rfl⟩ : ∃ d, addr d = h := by simpa using k 1
-  obtain ⟨v, l⟩ := Kronecker.exists_ne_lam
-  obtain ⟨w⟩ : Nonempty (InfinitePlace E) := inferInstance
-  let ρ := (realSplit w).mat.comp addr
-  have c (m : SL(3, ℝ)) : Commute m.1 (ρ d) := by
-    obtain ⟨d', e⟩ := k (G.real fun _ => m)
-    rw [Units.eq_mul_inv_iff_mul_eq] at e
-    obtain rfl : d' = d := (Alg.of (v.adicCompletion E)).injective (by simpa using congrArg (Addr.fin v l) e)
-    have : (realSplit w).mat (G.real fun _ => m).1.1 = m.1 := congrArg (fun g => (g w).1) (G.realPart_real fun _ => m)
-    simpa [this, ρ, commute_iff_eq] using congrArg (realSplit w).mat e.symm
-  obtain ⟨r, e⟩ := Matrix.mem_range_scalar_of_commute_transvectionStruct fun t => c ⟨t.toMatrix, t.det⟩
-  obtain ⟨a, rfl⟩ := (Algebra.IsCentral.mem_center_iff E (x := d)).1 <| Subalgebra.mem_center_iff.2 fun x => ρ.injective <| by
-    rw [map_mul, map_mul, ← e]; exact (Matrix.scalar_commute r (.all _) _).symm
-  exact n a rfl
-
 end SteinbergRankThree

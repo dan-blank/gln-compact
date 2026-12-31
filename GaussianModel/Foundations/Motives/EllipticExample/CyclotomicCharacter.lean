@@ -20,26 +20,4 @@ theorem Example.cyclotomic_eq {p n : ℕ} (hp : p.Prime) (ne : p ≠ ℓ) {σ : 
     (prim.isOfFinOrder (NeZero.ne _)).pow_eq_pow_iff_modEq, ← prim.eq_orderOf, ← ZMod.natCast_eq_natCast_iff] at e
   simpa using e
 
-def System.cyclotomic : System ℓ 1 where
-  ρ := {
-    toFun σ := Matrix.diagonal fun _ => ((cyclotomicCharacter Qbar ℓ σ.toRingEquiv).1 : ℚ_[ℓ])
-    map_one' := by simp [show (1 : GalQ).toRingEquiv = 1 from rfl]
-    map_mul' σ τ := by simp [show (σ * τ).toRingEquiv = σ.toRingEquiv * τ.toRingEquiv from rfl]
-    continuous_toFun := .matrix_diagonal <| continuous_pi fun _ => by
-      have := Units.continuous_val.comp (cyclotomicCharacter.continuous ℓ ℚ Qbar)
-      exact continuous_subtype_val.comp this }
-  β := 1
-  χ p := X - C (p : ℤ)
-  pure := (eventually_ne_atTop ℓ).mono fun p ne hp => by
-    refine ⟨hp, fun {σ} ⟨𝔭, _, m, h⟩ => ?_, fun {σ} ⟨𝔭, _, m, h⟩ => ?_, fun z h => ?_⟩
-    · change Matrix.diagonal _ = _
-      rw [Example.cyclotomic_eq ℓ (n := 1) hp ne m (by simpa using h)]
-      simp
-    · change (Matrix.diagonal _).charpoly = _
-      rw [Example.cyclotomic_eq ℓ hp ne m h, Matrix.charpoly_diagonal]
-      simp
-    · have := (mem_aroots.1 h).2
-      simp [sub_eq_zero] at this
-      simp [this]
-
 end GaussianFoundations.Motives

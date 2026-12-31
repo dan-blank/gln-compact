@@ -1571,11 +1571,6 @@ attribute [local instance] rkL
 
 attribute [local instance] nfL
 
-example : IsUltrametricDist (LaurentSeries k) := inferInstance
-example : CompleteSpace (LaurentSeries k) := inferInstance
-example : Field (LaurentSeries k) := inferInstance
-example : (inferInstance : Field (LaurentSeries k)) = (nfL k).toNormedField.toField := rfl
-
 theorem norm_le_one_iff_mem_laurentValuationRing {f : LaurentSeries k} : ‖f‖ ≤ 1 ↔ f ∈ LaurentValuationRing k := by
   rw [Valued.toNormedField.norm_le_one_iff, mem_laurentValuationRing_iff_coeff]
   have := LaurentSeries.valuation_le_iff_coeff_lt_eq_zero k (D := 0) (f := f)

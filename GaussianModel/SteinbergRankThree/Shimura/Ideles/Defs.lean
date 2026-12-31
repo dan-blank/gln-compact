@@ -167,34 +167,4 @@ def padicIdele : ℚ_[p]ˣ →* Idele F := (atFin (padicPlace j)).comp (Units.ma
 theorem ev_padicIdele_ne {w : Place F} (h : w ≠ padicPlace j) (x) : ev w (padicIdele j x).1 = 1 := ev_atFin_ne h _
 @[simp] theorem inorm_padicIdele (x) : inorm (padicIdele j x) = ‖x.1‖ := (inorm_atFin _).trans (by rw [← norm_padicEquiv]; simp)
 
-theorem ideleNorm_padicIdele (x) : ideleNorm f (padicIdele j x) = padicIdele (j.comp f) x := by
-  obtain ⟨y, e⟩ : ∃ y, ideleNorm f (padicIdele j x) = atFin (padicPlace (j.comp f)) y := by
-    rw [← primeUnder_padicPlace]; exact (ideleNorm_atFin ..).imp fun _ => And.left
-  suffices padicEv (j.comp f) (ideleNorm f (padicIdele j x)) = x by
-    rw [e, padicEv_apply, ev_atFin] at this
-    exact e.trans (congrArg (atFin _) (Units.ext ((padicEquiv _).eq_symm_apply.2 this)))
-  let := f.toAlgebra
-  let b := Module.finBasis K F
-  obtain ⟨z, h⟩ := add_left_surjective 1 (padicIdele j x).1
-  obtain ⟨s, k⟩ : ∃ s : _ → Adele K, ∀ i, padicEv (j.comp f) (s i) = j (b i) := ⟨fun i => adeleAt _ ((padicEquiv (j.comp f)).symm (j (b i))), by simp [padicEv_apply]⟩
-  have r (i) : z * algebraMap F _ (b i) = adeleMap₃ (algebraMap K F) (s i) * z := by
-    rw [mul_comm, eq_sub_of_add_eq' h]
-    refine Adele.ext (by simp) fun w => ?_
-    obtain rfl | n := eq_or_ne w (padicPlace j)
-    · rw [map_mul, map_mul]
-      exact congrArg (· * _) ((padicEquiv j).injective ((padicEv_algebraMap ..).trans ((padicEv_adeleMap f j _).trans (k i)).symm))
-    · simp [ev_padicIdele_ne j n]
-  have d : adeleNorm f (1 + z) = 1 + s ⬝ᵥ adeleCoords b z := by
-    rw [← Matrix.det_one_add_replicateCol_mul_replicateRow (ι := Unit)]
-    refine (adeleNorm_eq_det b _).trans (congrArg _ (Matrix.ext fun i l => ?_))
-    rw [Matrix.of_apply, add_mul, r, map_add, Pi.add_apply, adeleCoords_adeleMap_mul]
-    simp [Matrix.mul_apply, Matrix.one_apply, Finsupp.single_apply, eq_comm, mul_comm]
-  rw [← padicEv_padicIdele j x, val_ideleNorm, ← h, d]
-  conv_rhs => rw [← sum_adeleCoords b z]
-  simp [dotProduct, k, mul_comm, RingHom.algebraMap_toAlgebra]
-
-theorem isClosedEmbedding_padicIdele : IsClosedEmbedding fun x => (padicIdele j x : GaussianFoundations.Ideles.Class F) :=
-  let e := (IsometryEquiv.mk (padicEquiv j).toEquiv (isometry_padicEquiv j)).toHomeomorph
-  (isClosedEmbedding_atFin _).comp (Units.mapContinuousMulEquiv ⟨(padicEquiv j).symm.toMulEquiv, e.symm.continuous, e.continuous⟩).toHomeomorph.isClosedEmbedding
-
 end SteinbergRankThree

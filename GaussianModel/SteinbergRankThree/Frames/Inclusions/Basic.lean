@@ -9,9 +9,6 @@ variable {Ω : Lin} [Tensor Ω] [Complete Ω] {G : HaarGroup} {P : Type} [MulAct
 theorem has_of_into (m : T ∈ v.frames) (f : S.Fits T α) (z : α ≠ 0) (x : X.Over v.const v.field) (h : ∀ δ > ε, Into v.const δ (v.pad T α) X) :
     v.Has ε T.width α X := ⟨x, z, fun δ l => ⟨T, m, rfl, f, h δ l⟩⟩
 
-theorem has_pad (m : T ∈ v.frames) (f : S.Fits T α) (z : α ≠ 0) : v.Has 0 T.width α (v.pad T α) :=
-  has_of_into m f z (v.over_pad m f z) fun _ l => (Into.refl ..).mono l.le
-
 namespace Has
 
 theorem nonneg (h : v.Has ε w α X) : 0 ≤ ε := le_of_forall_gt_imp_ge_of_dense fun δ l =>

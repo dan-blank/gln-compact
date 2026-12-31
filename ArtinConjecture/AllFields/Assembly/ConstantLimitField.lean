@@ -5,7 +5,8 @@ import ArtinConjecture.AllFields.Assembly.StageAnnihilator.LocalUnits
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Stages.LocalReciprocity
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.GlobalReciprocity.ClassFieldTheory
 import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
-import ArtinConjecture.AllFields.Assembly.Statement
+import ArtinConjecture.AllFields.GaloisPoints.TriangularAlgebra
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Top.Const

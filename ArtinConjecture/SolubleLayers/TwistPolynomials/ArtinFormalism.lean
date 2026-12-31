@@ -26,14 +26,6 @@ theorem Dual.reg [Fintype σ] {η : σ → C.UnitValuedFunctions} (h : C.Dual L 
     fun v hv => (m v hv).imp_left fun u g a b => h.triv s g (u ⟨a, b⟩)).1
   refine RingHom.mem_ker.2 (IsNilpotent.eq_zero ⟨p ^ n, ?_⟩)
   rw [map_sub, sub_pow_char_pow, ← map_pow, ← Units.val_pow_eq_pow_val, pw g hg]; simp
-theorem Reg.layer (r : C.Reg L χ) (r' : L = D.K → C.Reg L (χ * C.om)) (hχ : C.IsChar L χ) (h : IsLayer D L) (h' : IsLayer D L') (le : L' ≤ L)
-    (m : C.MovesOn L L' χ) : C.Reg L' χ :=
-  h.induction (P := (C.Reg · χ)) h' le r fun _ _ _ _ a b s k =>
-    (s.exists_char C).choose_spec.2.2.2.reg (hχ.mono b)
-      (fun v hv => (m v hv).imp (fun u _ x => a (u ⟨x.1, b x.2⟩)) (Artin.moves_up hχ s.lower.reached.le_K b)) k fun e _ => by
-        obtain rfl := le_antisymm (h.isFld.reached.le_K.trans e.ge) b
-        exact r' e
-
 structure IsArtinFormalismSituation [Fintype σ] (C : Ctx D) (L L' : LimitField p) (η : σ → C.UnitValuedFunctions) (χ : C.UnitValuedFunctions) (w : ι → Place p) (w' : ι' → Place p) (π : ι' → ι) : Prop where
   dual : C.Dual L L' η
   above : Over L L' w w' π
@@ -76,12 +68,6 @@ theorem IsArtinFormalismSituation.at_free (h : C.IsArtinFormalismSituation L L' 
 theorem IsArtinFormalismSituation.artin (h : C.IsArtinFormalismSituation L L' η χ w w' π) (j : C.O →+* B) (e) (t : ι → B) :
     ev (C.P L' j χ w' e) (t ∘ π) = ∏ s, ev (C.P L j (χ * η s) w e) (C.down L L' (χ * η s) w t) := by
   simp only [down_eq_cast]; exact (h.factors e).map j t
-theorem IsArtinFormalismSituation.deriv (h : C.IsArtinFormalismSituation L L' η χ w w' π) (j : C.O →+* B) (e) (t : ι → B) (u : IsUnit (ev (C.P L' j χ w' e) (t ∘ π))) {a} (ha : (w (π a)).Split L L') :
-    Fintype.card σ * slope (C.P L' j χ w' e) (t ∘ π) {a} = ∑ s, slope (C.P L j (χ * η s) w e) (C.down L L' (χ * η s) w t) {π a} := by
-  obtain ⟨d, n, th⟩ := h.at_free ha
-  rw [← n]
-  refine ((h.factors e).deriv j t u a).trans (Finset.sum_congr rfl fun s _ => ?_)
-  rw [if_pos (th s), d, Nat.cast_one, mul_one, down_eq_cast]; rfl
 theorem IsArtinFormalismSituation.hub (h : C.IsArtinFormalismSituation L L' η χ w w' π) (j : C.O →+* B) (e) (t : ι → B) (u : IsUnit (ev (C.P L' j χ w' e) (t ∘ π))) {a z} (ne : a ≠ z)
     (ha : (w (π a)).Split L L') (hz : deg L L' (w (π z)) = L'.toSubgroup.relIndex L) (tz : C.Through L χ (w (π z))) :
     br (slope (C.P L' j χ w' e) (t ∘ π)) z a = br (slope (C.P L j χ w e) (C.down L L' χ w t)) (π z) (π a) := by

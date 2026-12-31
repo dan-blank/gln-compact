@@ -33,7 +33,6 @@ theorem subbundleGradedFiber_inf_sup (j : ℕ) (hj : j ≤ 2 * c.R) :
 theorem subbundleGradedFiber_congr {g' : Matrix (Fin 2) (Fin 2) K} (hg' : g'.det ≠ 0) {a : K} (h : g' 0 = a • g 0) (c' : Cells M)
     (m : ℤ) (hz : c'.z = c.z.addConst m) (hz' : c'.z' = c.z'.addConst (-m)) : 𝔟.subbundleGradedFiber g' c' = 𝔟.subbundleGradedFiber g c :=
   (GradedFiberBundle.gradedFiber_shift hz hz' hg' 𝔟).trans (GradedFiberBundle.gradedFiber_congr_row hg hg' h 𝔟 c)
-theorem subbundleGradedFiber_zero (hz : c.z = 0) : 𝔟.subbundleGradedFiber g c = 𝔟.fib (zeroPt g) := GradedFiberBundle.gradedFiber_zero hg 𝔟 hz
 theorem subbundleGradedFiber_mobius (γ : GL (Fin 2) K) : (𝔟.subbundleMobius γ).subbundleGradedFiber (g * γ) c = 𝔟.subbundleGradedFiber g c := by
   simp only [subbundleGradedFiber, cell, mobius_jet]
 theorem subbundleGradedFiber_hom {N : FiniteLengthSystem.{0} K} (φ : M.toPP.Hom N.toPP)

@@ -159,14 +159,6 @@ variable [Complete Ω] [IsRich Ω] (x : Standard o X μ)
 
 include x
 
-theorem Standard.coherent : Coherent o X μ 0 := ⟨x.pos, x.regular, fun k b => let ⟨_, l⟩ := x.size b; ⟨_, l k⟩⟩
-
-theorem Standard.grows : Grows h 3 μ 0 X := fun a b => by
-  obtain ⟨C, l⟩ := x.size b
-  refine ⟨|C|, abs_nonneg C, fun k _ => ?_⟩
-  grw [le_of_tendsto (x.coherent.tendsto k b) (((l k).and x.pos).mono fun _ h => (div_le_iff₀ h.2).2 h.1), ← le_abs_self]
-  push_cast; linarith
-
 end
 
 end SteinbergRankThree.Picard.Modules.Flat

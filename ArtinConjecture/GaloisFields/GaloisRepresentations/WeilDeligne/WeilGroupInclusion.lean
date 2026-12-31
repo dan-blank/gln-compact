@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.InducedInv
 import ArtinConjecture.GaloisFields.Statements.BaseChange.WeilRepresentations
 import Functoriality.Statements.Assembly.LocalLanglands.Part02
 import Functoriality.Statements.Assembly.LocalGlobal.WeilDeligneOperations
-import Functoriality.Statements.AutomorphicForms.LocalGlobal.Part04
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.CosetProjectors
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

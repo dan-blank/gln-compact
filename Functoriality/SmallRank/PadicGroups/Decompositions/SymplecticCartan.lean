@@ -94,11 +94,4 @@ theorem inv_mem_integralSp_doubleCoset (g : Sp n (Fv F v)) : ∃ k ∈ Kv n v, �
   have e2 : wSp n _ * (mS (dg t))⁻¹ = mS (dg t) * wSp n (Fv F v) := by rw [mul_inv_eq_iff_eq_mul, e]
   calc g⁻¹ = q * w⁻¹ * (mS (dg t) * wSp n _) * (wSp n _)⁻¹ * p := by rw [e1]; group
     _ = _ := by rw [← e2, e1]; group
-theorem inSph {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} (ψ : GlobalAddCharacter F S0) (n : ℕ) :
-    InSph ψ n := by
-  intro v 𝒲 h W m W' m' a b
-  obtain ⟨c, hc⟩ := sph_line isOpen_Kv inv_mem_integralSp_doubleCoset h.1 m m' (fun e => by simpa [e] using a.1) a.2 b.2
-  have := congrFun hc 1
-  rw [b.1, Pi.smul_apply, a.1, smul_eq_mul, mul_one] at this
-  rw [hc, ← this, one_smul]
 end WhittakerFunctionals

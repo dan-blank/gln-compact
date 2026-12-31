@@ -117,29 +117,5 @@ theorem fills (d : Disjoint T.sites L.sites) (q : v.const Q) {R : Set Site} (c :
       exact le_of_eq (by ring)
     all_goals exact exc_nonneg ..
 
-theorem exists_fills (q : v.const Q) (e : sys N A = v.pad L β * v.pad T α * sys Q ⊥) :
-    ∃ g Q' D, v.Fills (T.move g) ψ E ε Λ (Λ * exc N A) N A Q' D := by
-  have u : Λ * exc N A = T.unit * L.unit * rk Q * (T.width ^ 2 * γ.area) := by
-    rw [← Sys.rank_sys, e, Sys.rank_mul, Sys.rank_mul, v.rank_pad s.thin.1, v.rank_pad (s.fits_thin (v.subset m)), Sys.rank_sys, excess_bot₂, ← s.price]
-    ring
-  obtain ⟨R, -, c, o⟩ := On.exists_countable (on_univ Q)
-  obtain ⟨h, off, dis⟩ := Frame.exists_moves c (cond · T L)
-  have d : Disjoint (T.move (h true)).sites (L.move (h false)).sites := dis (by decide : true ≠ false)
-  have dT : Disjoint (T.move (h true)).sites R := off true
-  have dL : Disjoint (L.move (h false)).sites R := off false
-  rw [← v.pad_move L (h false), ← v.pad_move T (h true), Surface.Var.pad, Surface.Var.pad,
-    sys_mul_of_disjoint d.symm (Frame.on_space _) (Frame.on_K ..) (Frame.on_space _) (Frame.on_K ..),
-    sys_mul_of_disjoint (dL.union_left dT) (Class.inf _ (On.inl (Frame.on_space _)) (On.inr (Frame.on_space _)))
-      (Class.sup _ (On.inl (Frame.on_K ..)) (On.inr (Frame.on_K ..))) o (Class.bot _), sup_bot_eq] at e
-  obtain ⟨g, rfl, rfl⟩ := sys_eq_iff.1 e.symm
-  have m' := v.move_mem (v.move_mem m (h true)) g
-  have n' := v.move_mem (v.move_mem n (h false)) g
-  have image {a b : Set Site} := Set.disjoint_image_of_injective (s := a) (t := b) g.injective
-  obtain ⟨Q', D, f⟩ := (s.of_width (v.subset m') (v.subset n') rfl rfl).fills m' n' (image d) (v.const.perm_mem g q) (c.image g) (On.image o g)
-    (image dT) (image dL)
-  refine ⟨g * h true, Q', D, ?_⟩
-  rw [u, ← Frame.move_move, (perm g).map_inf, (perm g).map_inf, (perm g).map_sup, ← (perm g).rk_eq Q]
-  exact f
-
 end Sizes
 end SteinbergRankThree.Uniqueness

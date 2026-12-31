@@ -84,28 +84,6 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix
 noncomputable section
 open Classical
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X.toBase} (Φ : Fam A)
-
-theorem cl_repCl (l : ℕ) : ∀ᶠ t in NonprincipalUltrafilter, ∀ x, (Φ.zt t l).Cl (Φ.rep l x t) :=
-  (Φ.reps l).mono fun _ h x => h.2.1 _ (Finset.mem_image_of_mem _ (Finset.mem_univ x))
-
-theorem Y_level_zero_eq_E0 (x : Φ.I 0) (t : ℕ) (j b : Φ.J 0) : Φ.Y 0 x t j b = Φ.EtaCoordinatesLevelZero x j b := by
-  have h2 : (Φ.zt t 0).eta = (Φ.z 0).eta := cl_sc_eta _ _ (Φ.e0 t)
-  simp only [Fam.Y, Fam.et, Fam.EtaCoordinatesLevelZero, Pt.E]
-  rw [congrFun h2 (Φ.rep 0 x t), Φ.rep0 x t]
-  rfl
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Cl
-end
-
-section
-
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Cl
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix
-noncomputable section
-open Classical
 variable {p : ℕ} [Fact p.Prime]
 
 section St
@@ -205,70 +183,6 @@ theorem cl_frm_φ {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'} (s : Step z
   simp only [GF.frm, map_sum, map_mul, s.mapCompEmbedding]
 
 variable {X : Ctx p} {A : Arith X.toBase} (Φ : Fam A)
-
-theorem cl_φ0_norm : ∀ (l : ℕ) (a : Φ.C 0), ‖Φ.φ0 l a‖ = ‖a‖
-  | 0, _ => rfl
-  | l + 1, a => by
-    show ‖(Φ.s l).φ (Φ.φ0 l a)‖ = _
-    rw [(Φ.s l).φ_norm, cl_φ0_norm l a]
-
-theorem cl_par (l : ℕ) : ∀ᶠ t in NonprincipalUltrafilter, ∀ x', (Φ.st t l).Par (Φ.rep (l + 1) x' t) (Φ.rep l (Φ.par l x') t) := by
-  refine (Filter.eventually_all.mpr (Φ.limitVector_eventually l)).mono fun t h x' => ?_
-  obtain ⟨κ0, a, h1, h2⟩ := h x'
-  refine ⟨κ0, h1, (p : ℤ_[p]) ^ (Φ.s l).k • a - Φ.clu l x', ?_⟩
-  have h3 : (Φ.zt t l).β ((p : ℤ_[p]) ^ (Φ.s l).k • a - Φ.clu l x') =
-      (Φ.zt t l).β ((p : ℤ_[p]) ^ (Φ.s l).k • a) - (Φ.zt t l).β (Φ.clu l x') := cl_beta_sub _ _ _
-  rw [h3, add_sub]
-  dsimp only at h2
-  exact eq_sub_of_add_eq h2
-
-theorem cl_stepbd (l : ℕ) (t : ℕ) (x' : Φ.I (l + 1)) (μ C : ℝ) (hF : (Φ.st t l).Fine μ C)
-    (hc : (Φ.zt t (l + 1)).Cl (Φ.rep (l + 1) x' t))
-    (hp : (Φ.st t l).Par (Φ.rep (l + 1) x' t) (Φ.rep l (Φ.par l x') t)) (j : Φ.J l) (b : Φ.J 0) :
-    ‖Φ.Y (l + 1) x' t ((Φ.s l).ι j) b - (Φ.s l).φ (Φ.Y l (Φ.par l x') t j b)‖ ≤ (∑ i, ‖(Φ.z l).c j i‖) * μ := by
-  have h1 := (hF.2.2.2.2.2 _ _ hc hp).1
-  simp only [Fam.Y, Fam.et]
-  erw [cl_frm_ι (Φ.s l), cl_frm_φ (Φ.s l), ← Finset.sum_sub_distrib]
-  refine (norm_sum_le _ _).trans ?_
-  rw [Finset.sum_mul]
-  refine Finset.sum_le_sum fun i _ => ?_
-  rw [← mul_sub, norm_mul, (Φ.z (l + 1)).G.io_norm]
-  exact mul_le_mul_of_nonneg_left (h1 i (Φ.ι0 l b)) (norm_nonneg _)
-
-theorem cl_step (l : ℕ) (x' : Φ.I (l + 1)) (j : Φ.J l) (b : Φ.J 0) :
-    Tendsto (fun t => Φ.Y (l + 1) x' t ((Φ.s l).ι j) b - (Φ.s l).φ (Φ.Y l (Φ.par l x') t j b)) NonprincipalUltrafilter (𝓝 0) := by
-  have hK : Tendsto (fun t : ℕ => (∑ i, ‖(Φ.z l).c j i‖) * (p : ℝ) ^ (-(t : ℝ))) NonprincipalUltrafilter (𝓝 0) := by
-    simpa using cl_pow_neg.const_mul (∑ i, ‖(Φ.z l).c j i‖)
-  refine squeeze_zero_norm' ?_ hK
-  refine ((cl_repCl Φ (l + 1)).and (cl_par Φ l)).mono fun t h => ?_
-  obtain ⟨μ, C, hμ, hF⟩ := Φ.fine t l
-  refine (cl_stepbd Φ l t x' μ C hF (h.1 x') (h.2 x') j b).trans ?_
-  exact mul_le_mul_of_nonneg_left hμ (Finset.sum_nonneg fun _ _ => norm_nonneg _)
-
-theorem cl_lim : ∀ (l : ℕ) (x : Φ.I l) (a b : Φ.J 0),
-    Tendsto (fun t => Φ.Y l x t (Φ.ι0 l a) b) NonprincipalUltrafilter (𝓝 (Φ.φ0 l (Φ.EtaCoordinatesLevelZero (Φ.ancestorZero l x) a b)))
-  | 0, x, a, b => by
-    simp only [show Φ.ι0 0 a = a from rfl, Y_level_zero_eq_E0]
-    exact tendsto_const_nhds
-  | l + 1, x, a, b => by
-    have h1 := cl_step Φ l x (Φ.ι0 l a) b
-    have h2 := cl_tφ (Φ.s l).φ (Φ.s l).φ_norm (cl_lim l (Φ.par l x) a b)
-    have h3 := h1.add h2
-    simp only [sub_add_cancel, zero_add] at h3
-    exact h3
-
-theorem cl_bdd : ∀ (l : ℕ) (x : Φ.I l), ∃ C : ℝ, ∀ᶠ t in NonprincipalUltrafilter, ∀ j b, ‖Φ.Y l x t j b‖ ≤ C
-  | 0, x => ⟨∑ j, ∑ b, ‖Φ.EtaCoordinatesLevelZero x j b‖, Eventually.of_forall fun t j b => by
-      rw [Y_level_zero_eq_E0]
-      exact (Finset.single_le_sum (fun b _ => norm_nonneg (Φ.EtaCoordinatesLevelZero x j b)) (Finset.mem_univ b)).trans
-        (Finset.single_le_sum (f := fun j => ∑ b, ‖Φ.EtaCoordinatesLevelZero x j b‖) (fun j _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
-          (Finset.mem_univ j))⟩
-  | l + 1, x => by
-    refine ⟨∑ j, (∑ i, ‖(Φ.z (l + 1)).c j i‖) * (p : ℝ) ^ (((Φ.s l).k : ℝ) + cH (Φ.M l)), ?_⟩
-    refine (cl_repCl Φ (l + 1)).mono fun t h j b => ?_
-    refine (cl_frm_norm _ _ _ _ fun i => Φ.hi t l _ (h x) i (Φ.ι0 l b)).trans ?_
-    exact Finset.single_le_sum (f := fun j => (∑ i, ‖(Φ.z (l + 1)).c j i‖) * (p : ℝ) ^ (((Φ.s l).k : ℝ) + cH (Φ.M l)))
-      (fun j _ => mul_nonneg (Finset.sum_nonneg fun _ _ => norm_nonneg _) (by positivity)) (Finset.mem_univ j)
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Cl

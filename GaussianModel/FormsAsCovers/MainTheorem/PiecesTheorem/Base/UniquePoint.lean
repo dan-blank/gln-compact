@@ -182,8 +182,5 @@ theorem exists_spans (X : Ω.Sub ι) {γ} (g : 0 < γ) : ∃ F, ∀ R, E.IsNear 
 
 theorem IsNear.exists_extends (h : E.IsNear R) : ∃ φ, R.Extends φ := (h.isSpecial packs).exists_extends fun _ _ X _ p => (exists_spans packs X p).imp fun _ k => k R h
 
-theorem IsNear.unique (h : E.IsNear R) {φ ψ} (a : R.Extends φ) (b : R.Extends ψ) (X : Ω.Sub ι) : φ X = ψ X :=
-  a.unique (fun _ _ X _ p => (exists_spans packs X p).imp fun _ k => k R h) b X
-
 end Plane
 end FormsAsCovers.Summit.Prime

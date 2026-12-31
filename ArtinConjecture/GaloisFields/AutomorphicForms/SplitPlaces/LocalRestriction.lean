@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocalConstants.BrauerOrthogonality
-import Functoriality.Statements.AutomorphicForms.LocalGlobal.Part01
+import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.InductionAndRestriction
 import Functoriality.Statements.AutomorphicForms.LocalGlobal.CompletionModels
 import Functoriality.Statements.Assembly.LocalGlobal.SymmetricPowerTwists
 import Functoriality.Statements.Assembly.LocalGlobal.Part01

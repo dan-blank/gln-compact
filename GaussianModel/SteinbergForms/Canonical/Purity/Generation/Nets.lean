@@ -31,9 +31,6 @@ theorem dep_sup_le (p : 0 ≤ θ) {M : α → K.Mod ι} (i : ∀ a, M a ≤ ball
 theorem range_sum_le {μ : Type} [Finite μ] (f : α → K.Map ι μ) : (∑ a, f a).range ≤ univ.sup fun a => (f a).range :=
   image_le_iff.2 fun x _ => Lin.Map.mem_preimage.2 (Lin.Map.sum_apply x _ f ▸ sum_mem fun a m => Finset.le_sup (f := fun a => (f a).range) m (Lin.Map.mem_image.2 ⟨x, trivial, rfl⟩))
 
-theorem Form.range_mul (h : Form Y s w f) (k : Form Y s a P) (u t) (l : w + a ≤ t - u := by linarith) : (op Y s u t (f * P)).range = (op Y s (t - w) t f).image (op Y s u (t - w) P).range := by
-  rw [h.op_mul k u (t - w) t]; exact image_comp ..
-
 theorem Form.excess_range_mul_le (h : Form Y s w f) (z : Fam Y V B) (o : Off V f) (x : Form Y s (t - b) P) (y : Form Y s (t - u) Q) :
     exc (op Y s b (t + w) (f * P)).range ((op Y s u (t + w) (f * Q)).range ⊔ sec Y s (t + w) B) ≤ exc (op Y s b t P).range ((op Y s u t Q).range ⊔ sec Y s t B) := by
   rw [h.op_mul x b t (t + w) (by simp) le_rfl, h.op_mul y u t (t + w) (by simp) le_rfl, Lin.Map.range, image_comp]

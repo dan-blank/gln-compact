@@ -1211,38 +1211,6 @@ variable {E : Type} [Field E] [NumberField E] (w : Pl E)
 
 abbrev PlaceCompletionIntegers : Type := w.adicCompletionIntegers E
 
-theorem hens (g : (PlaceCompletionIntegers w)[X]) (a : PlaceCompletionIntegers w) (h0 : Valued.v ((g.eval a : PlaceCompletionIntegers w) : Ew E w) < 1)
-    (h1 : Valued.v ((g.derivative.eval a : PlaceCompletionIntegers w) : Ew E w) = 1) : ∃ r : PlaceCompletionIntegers w, g.eval r = 0 := by
-  have hcv : Continuous (Valued.v : Ew E w → _) :=
-    Valued.continuous_valuation_of_surjective (w.valuedAdicCompletion_surjective E)
-  have : CompactSpace (PlaceCompletionIntegers w) := isCompact_iff_compactSpace.1 (int_cpt w)
-  have hc : ∀ p : (PlaceCompletionIntegers w)[X], Continuous fun x : PlaceCompletionIntegers w => Valued.v ((p.eval x : PlaceCompletionIntegers w) : Ew E w) := fun p =>
-    hcv.comp (continuous_subtype_val.comp p.continuous)
-  obtain ⟨x, hx, hm⟩ := (isClosed_eq (hc g.derivative) (continuous_const (y := 1))).isCompact.exists_isMinOn
-    ⟨a, h1⟩ (hc g).continuousOn
-  have hx' : Valued.v ((g.derivative.eval x : PlaceCompletionIntegers w) : Ew E w) = 1 := hx
-  have h2 : Valued.v ((g.eval x : PlaceCompletionIntegers w) : Ew E w) < 1 := lt_of_le_of_lt (hm h1) h0
-  obtain ⟨u, hu⟩ := HeightOneSpectrum.adicCompletionIntegers.isUnit_iff_valued_eq_one.2 hx'
-  refine ⟨x, by_contra fun hn => ?_⟩
-  let h : PlaceCompletionIntegers w := -(↑u⁻¹ * g.eval x)
-  have hh : Valued.v (h : Ew E w) ≤ Valued.v ((g.eval x : PlaceCompletionIntegers w) : Ew E w) := by
-    simp only [h, NegMemClass.coe_neg, MulMemClass.coe_mul, Valuation.map_neg, map_mul]
-    exact mul_le_of_le_one_left' (↑u⁻¹ : PlaceCompletionIntegers w).2
-  obtain ⟨c, e⟩ := exists_mul_sq_add_linear_part_eq_eval_add g x h
-  have e2 : g.derivative.eval x * h + g.eval x = 0 := by rw [← hu]; simp [h]
-  rw [add_assoc, e2, add_zero] at e
-  obtain ⟨d, e3⟩ := sub_dvd_eval_sub (x + h) x g.derivative
-  have h3 := hm (a := x + h) (by
-    rw [Set.mem_ofPred_eq, eq_add_of_sub_eq e3, add_sub_cancel_left, AddMemClass.coe_add,
-      Valuation.map_add_eq_of_lt_right, hx']
-    rw [hx', MulMemClass.coe_mul, map_mul]
-    exact mul_lt_one_of_lt_of_le (hh.trans_lt h2) d.2)
-  simp only [Set.mem_ofPred_eq, ← e, sq, MulMemClass.coe_mul, map_mul] at h3
-  have h4 : Valued.v ((g.eval x : PlaceCompletionIntegers w) : Ew E w) ≠ 0 := by simpa using hn
-  have h5 := h3.trans (mul_le_mul' c.2 (mul_le_mul' hh hh))
-  rw [one_mul, le_mul_iff_one_le_left (zero_lt_iff.2 h4)] at h5
-  exact h2.not_ge h5
-
 variable {L : Type} [Field L] [Algebra E L] [FiniteDimensional E L]
 
 variable [NumberField L]

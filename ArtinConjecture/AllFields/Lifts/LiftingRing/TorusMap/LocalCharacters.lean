@@ -18,11 +18,6 @@ structure IsLocalCharacterFamily : Prop where
   wild : Wild v → ∀ g ∈ Dec v, ∀ i, ψ g i = (pt f).δ v i g
   roots : ∀ g ∈ Dec v, ((pt f).mat g).charpoly = ∏ i, (X - .C (ψ g i))
 
-theorem _root_.ArtinAllFields.GaloisLifts.LiftingRing.CharsAt.ch (c : CharsAt (pt f) δ v) : IsLocalCharacterFamily f v (val δ v) :=
-  have m g (a : g ∈ Dec v) h (c : h ∈ Dec v) : val δ v (g * h) = val δ v g * val δ v h := funext fun i => by
-    simp [val, T.loc_mul (w := v.place) (a := g) (b := h) ⟨a, g.2⟩ ⟨c, h.2⟩]
-  ⟨(Pi.isUnit_iff.2 fun _ => Units.isUnit _ : IsUnit (val δ v 1)).mul_eq_left.1 (by rw [← m _ (one_mem _) _ (one_mem _), mul_one]), m, c.1, c.2⟩
-
 namespace IsLocalCharacterFamily
 variable (c : IsLocalCharacterFamily f v ψ)
 include c

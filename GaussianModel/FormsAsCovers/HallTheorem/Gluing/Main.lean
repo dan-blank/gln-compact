@@ -31,9 +31,6 @@ theorem Within.rank_le (h : Within f g) (q : Z ⟶ W) : rank (f ≫ q) ≤ rank 
   conv_rhs => rw [← Abelian.image.fac g, Category.assoc, rank_epi_comp]
   exact rank_comp_le_right ..
 
-theorem Within.corank_le (h : Within f g) (p : W ⟶ Z) : rank (p ≫ cokernel.π g) ≤ rank (p ≫ cokernel.π f) := by
-  rw [← cokernel.π_desc f _ h, ← Category.assoc]; exact rank_comp_le_left ..
-
 variable [Preadditive P] [HasFiniteBiproducts P]
 
 open scoped Freyd in

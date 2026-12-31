@@ -9,11 +9,6 @@ open Filter Topology GaussianFoundations GaussianFoundations.Galois GaussianFoun
 variable [Datum] {F : Type} [NontriviallyNormedField F] [NormedAlgebra ℚ_[ℓ] F] {σ : Scale} {K K' : Lin} [Tensor K] [Complete K]
   [Tensor K'] [Complete K'] {R S T U : Set Site} {I I' : K.Sub Unit} {c δ w : ℝ} {z : Fin 3 → F} {M : Set (Mark F K)} {β : Addr → ℝ}
 
-omit [Datum] [NormedAlgebra ℚ_[ℓ] F] [Complete K] in
-private theorem adic_map_id (𝒜 : Adic σ F K) : 𝒜.map (.id K) = 𝒜 := by
-  obtain ⟨⟨⟩⟩ := 𝒜
-  simp only [Adic.map, Matrices.map]; congr; exact funext fun _ => Lin.Map.graph_injective (Hom.map_graph ..).symm
-
 theorem within_eq (𝒜 : Adic σ F K) (X) :
     within 𝒜 z w M β X = (count 𝒜 z w (insert ⟨0, β, X⟩ M) - count 𝒜 z w (insert ⟨0, β, ⊥⟩ M)) / mass β := by unfold within reading; ring
 
@@ -93,20 +88,6 @@ theorem isShadow_on (o : ∀ a, On T (q.sub a)) : IsShadow (On T ·) (q.withinAt
 theorem hasIntegral : q.label.HasIntegral (q.flag 𝒜 z ζ) (q.valueOver 𝒜 z ζ) :=
   let ⟨_, _, _, _, d, a, b⟩ := q.apart; Label.hasIntegral_flag fun t => b.off_of_disjoint d (q.on_flag 𝒜 hz ζ a t)
 
-theorem on_valueOver (o : q.In (On S)) : On S (q.valueOver 𝒜 z ζ) := (q.hasIntegral 𝒜 hz ζ).mem (On.closed S) o.label (q.on_flag 𝒜 hz ζ o.sub)
-
-theorem rk_valueOver : rk (q.valueOver 𝒜 z ζ) = q.readingAtParameter 𝒜 z ζ 0 q.scaledThicknessAt ⊥ := by
-  rw [q.uniform.rk_eq_mean (q.hasIntegral 𝒜 hz ζ) (q.flag_lawSupportedIn_Icc 𝒜 hz ζ), (q.isShadow 𝒜 hz ζ).mean]
-  simp [within, reading, count_insert_top]
-
-theorem valueOver_le (o : q.label.Off I) (e : q.readingAtParameter 𝒜 z ζ 0 q.scaledThicknessAt I ≤ 0) : q.valueOver 𝒜 z ζ ≤ I := by
-  refine q.uniform.le (q.hasIntegral 𝒜 hz ζ) (Label.hasIntegral_const o) fun t m => ?_
-  have s := q.supermodular 𝒜 hz ζ
-  refine s.le_of_max (fun _ _ _ => le_rfl) m.1 ((q.isShadow 𝒜 hz ζ).max t trivial) ?_
-  have top : q.readingAtParameter 𝒜 z ζ 0 q.scaledThicknessAt ⊤ = 0 := by simp [reading, count_insert_top]
-  have := s.ge (le_top (a := q.flag 𝒜 z ζ t ⊔ I))
-  simp only [within, Pattern.readingAtParameter] at *; linarith
-
 theorem dist_stack_le (o : ∀ a, On T (q.sub a)) (s : q.Stacks T I) (m : c ∈ Icc 0 1) (h : ∀ X, On T X → |c * rk (I ⊓ X) - q.withinAt 𝒜 z ζ X| ≤ δ) :
     dist (q.stack T c I) (q.valueOver 𝒜 z ζ) ≤ √(2 * δ) := by
   have b := CoordinateFunctions.lawSupportedIn_smul₂ (lawSupportedIn_shadow (Shadow.lawSupportedIn_ind I) T) m
@@ -126,32 +107,5 @@ theorem dist_stack_min (o : ∀ a, On T (q.sub a)) (s : q.Stacks T I) (m : c ∈
   have := (excess_le_rk₂ I X).trans (rk_le_one _)
   have := exc_nonneg I X
   rw [abs_le]; rcases min_cases c 1 with ⟨e, l⟩ | ⟨e, l⟩ <;> rw [e] <;> constructor <;> nlinarith [m.2]
-
-theorem map_valueOver [IsRich K] (j : SitedFieldEmbedding K K') : j (q.valueOver 𝒜 z ζ) = (q.map j).valueOver (𝒜.map j) z ζ := by
-  obtain ⟨T, U, t, -, d, o, l⟩ := q.apart
-  have hm := isLevel_stdLevel σ
-  have hw := q.degreeAt_pos 0
-  have p := q.mass_scaledThicknessAt
-  obtain ⟨R, r, top, off⟩ := (q.isProblem 0 ζ).exists_chart 𝒜 hm.poly hw t
-  obtain ⟨I, e⟩ := exists_down (N := kernel 𝒜 z R 0 q.scaledThicknessAt) R.sites.countable_toSet t r.symm (on_kernel 𝒜 R) (On _).top
-    (on_sol 𝒜 (z := z) (M := q.problem 0 ζ) R (forall_mem_range.2 o)) le_top le_top
-  let c := q.degreeAt 0 ^ 3 * (1 - rk (kernel 𝒜 z R 0 q.scaledThicknessAt)) / mass q.scaledThicknessAt
-  have m : c ∈ Icc 0 1 := by
-    have := excess_kernel_le₂ 𝒜 (ζ := 0) R hz hm hw .zero q.isThickness_scaledThicknessAt
-    rw [kernel_of_nonpos 𝒜 R (A := 0) fun _ => le_rfl, top, mass_of_nonpos (A := 0) fun _ => le_rfl, mass_congr (B := q.scaledThicknessAt) (by simp [max_comm]),
-      le_div_iff₀' (by positivity)] at this
-    exact unitInterval.div_mem (mul_nonneg (by positivity) (sub_nonneg.2 (rk_le_one _))) p.le (by simpa [excess_eq_rank_sub_rank_inf₂] using this)
-  have key {K' : Lin} [Tensor K'] [Complete K'] (j : SitedFieldEmbedding K K') : j (q.stack T c I) = (q.map j).valueOver (𝒜.map j) z ζ := by
-    rw [(stacks_of_sites l d I).map_stack, ← dist_le_zero]
-    refine ((q.map j).dist_stack_valueOver_le_sqrt_of_readings _ (δ := 0) hz ζ (fun a => j.on (o a)) (stacks_of_sites (fun V => j.on (l V)) d _) m fun X x => ?_).trans (by simp)
-    have k := excess_solutions_eq (𝒜.map j) (ζ := 0) R hz hm hw ((q.map j).isProblem 0 ζ) q.isThickness_scaledThicknessAt
-      (forall_mem_range.2 fun a => j.on (off _ ⟨a, rfl⟩)) (On.mono x r.subset_compl_right)
-    replace k := Eq.trans (by simp only [sol, Pattern.problem, iInf_range, kernel, ← 𝒜.map_top, ← 𝒜.map_ker', j.map_inf, j.map_iInf, j.map_sup]; rfl) k |>
-      (e j X x).symm.trans
-    simp only [← 𝒜.map_top, top, j.rk_eq, show rk (⊤ : K.Sub Unit) = 1 by simp, one_mul] at k
-    rw [abs_nonpos_iff, sub_eq_zero, div_mul_eq_mul_div, mul_assoc, k, mul_div_cancel₀ _ (by positivity)]; rfl
-  have one := key (.id K)
-  rw [adic_map_id] at one
-  rw [← key j]; exact congrArg (fun X : K.Sub Unit => j X) one.symm
 
 end SteinbergRankThree.Coordinates.Reader

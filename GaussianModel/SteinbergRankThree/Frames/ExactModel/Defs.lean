@@ -21,19 +21,4 @@ structure NearModel (W : Weil Z) (σ : Action Z K) (v : S.Var) extends v.Rationa
   dense_G (y : CMPoint) : ∃ᶠ x in S.generic, ∃ g : G, x = (G.toGt g : 𝔾) • cm y
   moves {y y'} (φ : W.pairs) : W.Moves φ y y' → toRationalField.Moves φ (cm y) (cm y')
 
-structure Model.ComesFrom {v : S.Var} (𝓜 : Model W σ) (N : NearModel W σ v) where
-  emb : SitedFieldEmbedding 𝓜.Fn Ω
-  range_eq : emb.range = N.field
-  emb_const {ι : Type} [Finite ι] (X : K.Sub ι) : emb (𝓜.const X) = N.emb X
-  emb_act {ι : Type} [Finite ι] (φ) (X : 𝓜.Fn.Sub ι) : emb (𝓜.act φ X) = N.act φ (emb X)
-  bound_eq : 𝓜.S.bound = S.bound
-  nhd_eq : 𝓜.S.nhd = S.nhd
-  hom : 𝓜.v.toGround.Hom S.full.ground
-  hom_emb {ι : Type} [Finite ι] {X : 𝓜.Fn.Sub ι} : 𝓜.v.const X → hom.emb X = emb X
-  pt : 𝓜.P →[𝔾] P
-  pt_generic : pt 𝓜.v.pt = v.pt
-  pt_cm (y) : pt (𝓜.cm y) = N.cm y
-  emb_K {T} : T ∈ 𝓜.S.frames → ∀ x ψ, emb (T.K x ψ) = (hom.frame T).K (pt x) ψ
-  values {T} : T ∈ 𝓜.S.frames → ∀ ψ, v.Values ((hom.frame T).K v.pt ψ) ((hom.frame T).K · ψ)
-
 end SteinbergRankThree

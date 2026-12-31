@@ -33,10 +33,6 @@ theorem IsNilFamily.comp [FiniteDimensional ℚ_[p] V] (hF : IsNilFamily p F) (f
     ((f.continuous_of_finiteDimensional.tendsto' 0 0 f.map_zero).eventually hF.periodic).mono
       fun _ h x y => by simpa only [map_add] using h x (f y)⟩
 
-theorem IsNilFamily.translate (hF : IsNilFamily p F) (a : X → U) : IsNilFamily p fun x y => F x (y + a x) :=
-  ⟨fun x => ⟨_, (hF.nil x).choose_spec.translate _⟩, hF.bounded.imp fun _ h _ _ => h _ _,
-    hF.periodic.mono fun _ h x => (h x).add_const _⟩
-
 theorem IsNilFamily.sumElim {G : Y → U → ℂ} (hF : IsNilFamily p F) (hG : IsNilFamily p G) :
     IsNilFamily p (Sum.elim F G) :=
   let ⟨C, hC⟩ := hF.bounded

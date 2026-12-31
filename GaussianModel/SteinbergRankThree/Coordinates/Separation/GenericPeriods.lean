@@ -23,14 +23,8 @@ theorem Agree.symm (h : Agree A B) : Agree B A := by simpa only [Agree, dist_com
 theorem Agree.trans (h : Agree A B) (k : Agree B C) : Agree A C :=
   squeeze_zero (fun _ => dist_nonneg) (fun z => dist_triangle _ (B z) _) (by simpa using Tendsto.add h k)
 
-theorem isFn_site {𝕜 : Coef} {f : P → Fin 3 → Cl} (h : ∀ j, IsFn 𝕜 (f · j)) (m) : IsFn 𝕜 fun y => site (f y) m :=
-  isFn_pi fun j => IsFn.sum (s := .univ) fun i _ => (h i).smul (m j i)
-
 theorem isFn_shift (m) : IsFn ⊥ fun y : AffineLeaf => y.2 + site y.1.vec m :=
   isFn_pi fun j => ((isFn_apply j).comp isFn_snd).add (Hs.isFn_form isFn_fst (m j))
-
-theorem tendsto_shift (m) : Tendsto (fun y : AffineLeaf => (y.1, y.2 + site y.1.vec m)) (generic AffineLeaf) (generic AffineLeaf) :=
-  tendsto_generic (isFn_fst.prodMk (isFn_shift m)) (isFn_fst.prodMk (isFn_shift (-m))) (by simp) (by simp)
 
 open Polynomial IntermediateField in
 theorem exists_cubic : ∃ 𝕜 : Coef, (∃ z : Hs, 𝕜.Has z) ∧ ∀ z : Hs, 𝕜.Has z → ∀ ζ : Fin 3 → Cl, 𝕜.Has ζ → ∃ m, site z.vec m = ζ := by
@@ -99,30 +93,11 @@ open Separate
 variable [ValuedField K] [AdicField σ K] [IsRich K] {p : Pattern K} (b : p.Basic)
 include b
 
-theorem eq_zero {h : Addr} (per : ∀ d, Agree (fun y : AffineLeaf => (p.pull 1 (addr d * h)).value y.1 y.2) fun y => p.value y.1 y.2) : h = 0 := by
-  by_contra n
-  have d : DenseRange fun a : D × D => (addr a.1 + addr a.2 * h, matL a.1) := by
-    obtain ⟨c, rfl⟩ | m := em (h ∈ Set.range addr)
-    · refine Dense.mono (Set.range_subset_iff.2 fun a => ?_) (denseRange_addr.prodMap denseRange_matL)
-      refine ⟨(a.2, (a.1 - a.2) / c), Prod.ext ?_ rfl⟩
-      simp [← map_mul, div_mul_cancel₀ _ (ne_zero_of_map n)]
-    · exact (Function.surjective_id.prodMap Prod.fst_surjective).denseRange.comp (denseRange_triple m) (by fun_prop)
-  have s : Function.Surjective fun x : (Addr × M3 ℚ_[ℓ]) × M3 ℚ_[ℓ] => (x.1.1, x.2 + x.1.2, x.2) := fun x => ⟨((x.1, x.2.1 - x.2.2), x.2.2), by simp⟩
-  refine not_dense b p (s.denseRange.comp (d.prodMap denseRange_id) (by fun_prop)) fun ((a, d), m) z δ d0 ε e => ?_
-  refine ((frequently_mem_disc _ d0).and_eventually (((tendsto_shift m).eventually (agree_iff.1 (per d) ε e)).mono fun y l => ?_)).exists
-  rw [← p.value_rename _ _ a] at l
-  simpa [add_assoc, add_comm (addr a)] using l
-
 theorem mem_range (q : Pattern K) {h : Addrˣ} (e : ∀ u, Agree ((p.pull 1 u).value · 0) ((q.pull h u).value · 0)) : h.1 ∈ Set.range addr := by
   by_contra n
   refine not_dense b (q.pull h 0) (denseRange_triple (h := -h) fun ⟨a, e⟩ => n ⟨-a, by simp [e]⟩) fun (a, a') z δ d ε e0 => ?_
   obtain ⟨y, m, l⟩ := ((frequently_mem_disc z d).and_eventually (agree_iff.1 (e (-(addr a' * h))) ε e0)).exists
   rw [← p.value_rename _ _ a, ← q.value_rename _ _ a'] at l
   exact ⟨(y, 0), by rintro (i | i); exacts [m i, Jet.mem_disc (z := (0 : Fin 3 → Cl)) i], by simpa [add_comm (addr a)] using l⟩
-
-theorem exists_value (q : Pattern K) {h : Addrˣ} (n : h.1 ∉ Set.range addr) : ∃ u, ∃ r > 0,
-    Tendsto (fun z => dist ((p.pull 1 u).value z 0) ((q.pull h u).value z 0)) (generic Hs) (𝓝 r) :=
-  (not_forall.1 (mt (b.mem_range q) n)).imp fun _ =>
-    exists_pos (by simpa only [← coord_one] using isSlow_coord _ 1) (by simpa only [← coord_one] using isSlow_coord _ 1)
 
 end SteinbergRankThree.Coordinates.Pattern.Basic

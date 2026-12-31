@@ -12,78 +12,7 @@ noncomputable section
 
 def ee (u : ℂ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * u)
 
-def UpperHalfPlaneSet₅ : Set ℂ := {u | 0 < u.im}
-
-def R : Set ℂ := {u | 0 ≤ u.re ∧ u.re ≤ 1 ∧ 1 ≤ u.im}
-
 def modularJComplex₂ (z : ℂ) : ℂ := modularJ (UpperHalfPlane.ofComplex z)
-
-def modularJTuple₂ {n : ℕ} (z : Fin n → ℂ) : Fin n → ℂ := fun k => modularJComplex₂ (z k)
-
-structure Piece (n : ℕ) where
-  e : Fin n → ℕ
-  φ : Fin n → ℂ → ℂ
-  B : ℝ
-  y0 : ℝ
-  diff : ∀ k, DifferentiableOn ℂ (φ k) (ball 0 1)
-  bound : ∀ k, ∀ q ∈ ball (0 : ℂ) 1, ‖φ k q‖ ≤ B
-  y0_pos : 0 < y0
-  im_ge : ∀ k, ∀ q ∈ ball (0 : ℂ) 1, y0 ≤ (φ k q).im
-
-def Piece.β {n : ℕ} (P : Piece n) (u : ℂ) : Fin n → ℂ :=
-  fun k => (P.e k : ℂ) * u + P.φ k (ee u)
-
-def ZeroSet {n : ℕ} (G : Finset (MvPolynomial (Fin n) ℂ)) : Set (Fin n → ℂ) :=
-  {x | ∀ F ∈ G, MvPolynomial.eval x F = 0}
-
-structure Curve (n : ℕ) where
-  G : Finset (MvPolynomial (Fin n) ℂ)
-  S : Finset (Fin n)
-  c : Fin n → ℂ
-  Gik : Fin n → Fin n → Polynomial (Polynomial ℂ)
-  const : ∀ k, k ∉ S → ∀ x ∈ ZeroSet G, x k = c k
-  Gik_ne : ∀ i ∈ S, ∀ k ∈ S, Gik i k ≠ 0
-  Gik_zero : ∀ i ∈ S, ∀ k ∈ S, ∀ x ∈ ZeroSet G, Polynomial.evalEval (x i) (x k) (Gik i k) = 0
-  fibre : ∀ i ∈ S, ∀ a : ℂ, {x | x ∈ ZeroSet G ∧ x i = a}.Finite
-
-def Curve.V {n : ℕ} (C : Curve n) : Set (Fin n → ℂ) := ZeroSet C.G
-
-def Over {n : ℕ} (P : Piece n) (C : Curve n) : Prop :=
-  (∀ u ∈ UpperHalfPlaneSet₅, modularJTuple₂ (P.β u) ∈ C.V) ∧
-    (∀ k, k ∉ C.S → P.e k = 0 ∧ ∃ z : ℂ, ∀ u ∈ UpperHalfPlaneSet₅, P.β u k = z) ∧
-      ∀ k ∈ C.S, ¬ ∃ z : ℂ, ∀ u ∈ UpperHalfPlaneSet₅, P.β u k = z
-
-def Rel {n : ℕ} (N : ℕ) (x : Fin n → ℂ) (i k : Fin n) : Prop :=
-  ModRel N (x i) (x k) ∧ (i = k → 2 ≤ N)
-
-def CountSet {K : Type} [Field K] [Algebra K ℂ] {n : ℕ} (p : Ideal (MvPolynomial (Fin n) K))
-    (i k i' k' : Fin n) (X : ℝ) : Set (Fin n → ℂ) :=
-  {x | x ∈ ComplexZeroSet p ∧ ∃ N N' : ℕ, (N : ℝ) ≤ X ∧ (N' : ℝ) ≤ X ∧ Rel N x i k ∧ Rel N' x i' k'}
-
-def NotSpecialOn {K : Type} [Field K] [Algebra K ℂ] {n : ℕ} (T : Finset (Fin n))
-    (p : Ideal (MvPolynomial (Fin n) K)) : Prop :=
-  (∀ i ∈ T, ∀ c : ℂ, IsCMValue c → ∃ x ∈ ZeroLocusPoints p, algebraMap K ℂ (x i) ≠ c) ∧
-    ∀ i ∈ T, ∀ k ∈ T, ∀ N : ℕ, i ≠ k →
-      ∃ x ∈ ZeroLocusPoints p, ¬ ModRel N (algebraMap K ℂ (x i)) (algebraMap K ℂ (x k))
-
-def CurvePointCount : Prop :=
-  ∀ (K : Type) [Field K] [IsAlgClosed K] [Algebra K ℂ] (n : ℕ) (p : Ideal (MvPolynomial (Fin n) K)),
-    p.IsPrime → ringKrullDim (MvPolynomial (Fin n) K ⧸ p) ≤ 1 →
-      ∀ i k i' k' : Fin n, s(i, k) ≠ s(i', k') → NotSpecialOn {i, k, i', k'} p → ∀ ε : ℝ, 0 < ε →
-        ∃ C : ℝ, ∀ X : ℝ, 1 ≤ X →
-          (CountSet p i k i' k' X).Finite ∧ ((CountSet p i k i' k' X).ncard : ℝ) ≤ C * X ^ ε
-
-def Piece.constI (n : ℕ) : Piece n where
-  e := fun _ => 0
-  φ := fun _ _ => Complex.I
-  B := 1
-  y0 := 1
-  diff := fun _ => differentiableOn_const _
-  bound := fun _ _ _ => by simp
-  y0_pos := one_pos
-  im_ge := fun _ _ _ => by simp
-
-instance (n : ℕ) : Inhabited (Piece n) := ⟨Piece.constI n⟩
 
 end
 

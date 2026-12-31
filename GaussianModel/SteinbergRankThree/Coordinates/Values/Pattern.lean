@@ -85,9 +85,6 @@ theorem map_pull : (p.pull g u).map j = (p.map j).pull g u := rfl
 theorem map_scale : (p.scale s t).map j = (p.map j).scale s t := rfl
 theorem label_ext {a b : Label K ℝ} (e : ∀ V, a V = b V) (l : a.law = b.law) : a = b := by cases a; cases b; congr; exact funext e
 
-theorem map_congr {p : Pattern K} (h : p.In P) {j k : SitedFieldEmbedding K K'} (e : ∀ X : K.Sub Unit, P X → j X = k X) : p.map j = p.map k :=
-  ext rfl rfl rfl (fun _ _ => rfl) (fun a => e _ (h.sub a)) (label_ext (fun V => e _ (h.label V)) rfl)
-
 theorem map_eq_self {p : Pattern K} (h : p.In P) {j : SitedFieldEmbedding K K} (e : ∀ X : K.Sub Unit, P X → j X = X) : p.map j = p :=
   ext rfl rfl rfl (fun _ _ => rfl) (fun a => e _ (h.sub a)) (label_ext (fun V => e _ (h.label V)) rfl)
 
@@ -135,7 +132,5 @@ variable {σ : Scale} [Complete K] [AdicAction σ K]
 theorem coord_mul : p.coord (g * h) = (p.translate h).coord g := by unfold coord; rw [translate_mul]
 
 @[simp] theorem coord_one (z) : p.coord 1 z = p.value z 0 := by simp [coord]
-
-theorem coord_eq_pull {g} (e : modulus g = 1) (z) : p.coord g z = (p.pull g 0).value z 0 := by rw [coord, p.translate_eq_pull e]
 
 end SteinbergRankThree.Coordinates.Pattern

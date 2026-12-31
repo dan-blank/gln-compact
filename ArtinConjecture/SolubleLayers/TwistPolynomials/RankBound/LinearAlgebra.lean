@@ -76,22 +76,6 @@ theorem sl_sub (h : (den G t).det ≠ 0) (h' : (den H t).det ≠ 0) : sl G t - s
     Matrix.one_mul, Matrix.mul_assoc] at k ⊢
   linear_combination (norm := abel) -k
 
-theorem sl_gauge {d : W → K} (hd : ∀ y, d y ≠ 0) :
-    (den (gauge (Sum.elim 1 d) G) t).det = (den G t).det ∧ sl (gauge (Sum.elim 1 d) G) t = sl G t := by
-  have e : diagonal d * diagonal d⁻¹ = 1 := by simp [hd]
-  have e0 : den (gauge (Sum.elim 1 d) G) t = diagonal d * den G t * diagonal d⁻¹ := by
-    rw [den, den, mul_add, add_mul, mul_one, e]; congr 1
-    ext; simp [gauge, toBlocks₂₂]; ring
-  have e1 : mid (gauge (Sum.elim 1 d) G) t = gauge d (mid G t) := by
-    rw [mid, e0, Matrix.mul_inv_rev, Matrix.mul_inv_rev, inv_eq_left_inv e, inv_eq_right_inv e]
-    ext; simp [gauge, mid]; ring
-  refine ⟨by rw [e0, det_mul_right_comm, e, one_mul], ?_⟩
-  rw [sl, sl, e1]; congr 1 <;> ext a b
-  · simp [gauge, toBlocks₁₁]
-  · simp only [mul_apply, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-    simp [gauge, toBlocks₁₂, toBlocks₂₁]; field_simp [hd x, hd y]
-
 variable {S : Sp K K'} {G' : Matrix (I ⊕ W) (I ⊕ W) K'} {t' : W → K'}
 
 theorem Sp.M.den (h : S.M G G') (k : ∀ y, S.R (t y) (t' y)) : S.M (den G t) (den G' t') :=
@@ -163,60 +147,5 @@ theorem eq_of_low {t : Bool → W → K} (h : ∀ x : K, Low G (x • t)) (f : F
   convert sub_mem (deriv h hv) h2 using 1
   have : ∀ e, diagonal (t e) *ᵥ 1 = t e := fun e => by ext; simp [mulVec_diagonal]
   simp only [diff, sub_mulVec, ← mulVec_mulVec, e, ← h1, this, mulVec_sub]; abel
-
-theorem exists_gauge (h : ∀ t, Low G fun _ => t) (f : Free G) (f' : Free fun e => (G e)ᵀ) :
-    ∃ d : W → K, (∀ y, d y ≠ 0) ∧ (G false - gauge (Sum.elim 1 d) (G true)).rank ≤ (diff G).toBlocks₁₁.rank := by
-  set D := (diff G).toBlocks₁₁
-  have key : ∀ y v, D *ᵥ v = 0 → ((G false).toBlocks₂₁ *ᵥ v) y • (G false).toBlocks₁₂.col y -
-      ((G true).toBlocks₂₁ *ᵥ v) y • (G true).toBlocks₁₂.col y ∈ LinearMap.range D.mulVecLin := fun y v hv => by
-    have : ∀ z : W → K, diagonal (Pi.single y 1) *ᵥ z = Pi.single y (z y) := fun z => by
-      ext a; by_cases e : a = y <;> simp [mulVec_diagonal, e]
-    convert deriv (G := G) (t := fun _ => Pi.single y 1) (fun x => by rw [Pi.smul_def]; exact h _) hv using 1
-    simp only [diff, sub_mulVec, ← mulVec_mulVec, this, mulVec_single, op_smul_eq_smul]
-  have ind : ∀ y (c : K), c • (G false).toBlocks₁₂.col y ∈ LinearMap.range D.mulVecLin → c = 0 := fun y c hc => by
-    simpa using f'.eq_zero (x := Pi.single y c) (by rwa [mulVec_single, op_smul_eq_smul])
-  obtain ⟨c, k1⟩ : ∃ c : W → K, ∀ y, (G false).toBlocks₁₂.col y - c y • (G true).toBlocks₁₂.col y ∈
-      LinearMap.range D.mulVecLin := by
-    obtain ⟨v, hv, e⟩ := f 1
-    exact ⟨(G true).toBlocks₂₁ *ᵥ v, fun y => by simpa only [e, Pi.one_apply, one_smul] using key y v hv⟩
-  have c0 : ∀ y, c y ≠ 0 := fun y e => one_ne_zero (ind y 1 (by simpa [e] using k1 y))
-  have d0 : ∀ y, c⁻¹ y ≠ 0 := fun y => inv_ne_zero (c0 y)
-  refine ⟨c⁻¹, d0, ?_⟩
-  obtain ⟨x, S, hx, x0, hS⟩ := Sp.exists_small (ents G)
-  have n : ∀ e, (den (G e) fun _ => x).det ≠ 0 := fun e => Sp.M.den_ne (G' := G e) (fun a b => hS (e, a, b)) fun _ => x0
-  obtain ⟨g1, g2⟩ := sl_gauge (G := G true) (t := fun _ => x) d0
-  refine le_trans ?_ (h _ n)
-  change _ ≤ (sl (G false) _ - sl (G true) _).rank
-  have n' := g1 ▸ n true
-  rw [← g2, sl_sub (n false) n']
-  obtain ⟨A, B, F, e, hA, hB⟩ : ∃ A B F, G false - gauge (Sum.elim 1 c⁻¹) (G true) = fromBlocks D A B F ∧
-      LinearMap.range A.mulVecLin ≤ LinearMap.range D.mulVecLin ∧ ∀ v, D *ᵥ v = 0 → B *ᵥ v = 0 := by
-    refine ⟨of fun a y => G false (.inl a) (.inr y) - c y * G true (.inl a) (.inr y),
-      (G false).toBlocks₂₁ - diagonal c⁻¹ * (G true).toBlocks₂₁, (G false - gauge (Sum.elim 1 c⁻¹) (G true)).toBlocks₂₂,
-      ?_, ?_, fun v hv => funext fun y => ?_⟩
-    · ext (a | a) (b | b) <;> simp [D, diff, gauge, toBlocks₁₁, toBlocks₂₁, toBlocks₂₂, mul_comm]
-    · rw [range_mulVecLin, Submodule.span_le, Set.range_subset_iff]; exact k1
-    · have := ind y (c y * ((G false).toBlocks₂₁ *ᵥ v) y - ((G true).toBlocks₂₁ *ᵥ v) y) (by
-        convert sub_mem (Submodule.smul_mem _ (c y) (key y v hv))
-          (Submodule.smul_mem _ (((G true).toBlocks₂₁ *ᵥ v) y) (k1 y)) using 1
-        module)
-      rw [sub_mulVec, ← mulVec_mulVec, Pi.sub_apply, mulVec_diagonal, ← sub_eq_zero.1 this]; simp [c0]
-  have um : ∀ H : Matrix (I ⊕ W) (I ⊕ W) K, (den H fun _ => x).det ≠ 0 → IsUnit (mid H fun _ => x) := fun H a => by
-    simp [isUnit_iff_isUnit_det, mid, a, hx]
-  generalize gauge (Sum.elim 1 c⁻¹) (G true) = H at e n'
-  have eB : (G false).toBlocks₂₁ - H.toBlocks₂₁ = B := congrArg toBlocks₂₁ e
-  rw [e]
-  refine le_trans (rank_of_range fun z => ?_)
-    (rank_of_ker (A := fromBlocks D A B F * fromRows (1 : Matrix I I K) (-(mid H (fun _ => x) * H.toBlocks₂₁))) fun z hz => ?_)
-  · obtain ⟨s, hs⟩ := mulVec_surjective_iff_isUnit.2 (um H n') (-(z ∘ .inr))
-    obtain ⟨v, hv, e⟩ := f (s - H.toBlocks₂₁ *ᵥ z ∘ .inl)
-    have := hB v hv
-    rw [← eB, sub_mulVec, sub_eq_zero, e] at this
-    refine ⟨z ∘ .inl + v, ?_⟩
-    rw [← mulVec_mulVec, fromRows_mulVec, one_mulVec, neg_mulVec, ← mulVec_mulVec, mulVec_add, ← this, add_sub_cancel, hs]
-    simp [fromBlocks_mulVec, mulVec_add, hB v hv, show D *ᵥ v = 0 from hv]
-  · simp only [← mulVec_mulVec, fromBlocks_mulVec, fromCols_mulVec_sumElim, one_mulVec, neg_mulVec, add_neg_eq_zero] at hz ⊢
-    have := f'.eq_zero ((congrArg (· ∈ LinearMap.range D.mulVecLin) hz).mp (add_mem ⟨_, rfl⟩ (hA ⟨_, rfl⟩)))
-    rw [hz, mulVec_injective_iff_isUnit.2 (um _ (n false)) (this.trans (mulVec_zero _).symm)]; simp
 
 end ArtinSoluble.G.TwistRankBound

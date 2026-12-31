@@ -71,11 +71,4 @@ structure IsSlice (f : A.Hom B) (j : Fin n) (σ : PartialFieldEmb (A.field n) (F
 
 end Multi
 
-def subsheaf {Ω : Lin} [Tensor Ω] {κ : Type} [Fintype κ] (V : Variety Ω κ) : Class Ω where
-  Mem Y := V.field Y ∧ ∀ i, Bdl ((V.height i).emb Y)
-  top := ⟨V.field.top, fun i => by simp⟩
-  inf x y := ⟨V.field.inf x.1 y.1, fun i => by rw [PHom.map_inf _ x.1 y.1]; exact Class.inf _ (x.2 i) (y.2 i)⟩
-  map x := ⟨V.field.map x.1, fun i => by rw [PHom.map_map _ _ x.1]; exact Class.map _ (x.2 i)⟩
-  comap x := ⟨V.field.comap x.1, fun i => by rw [PHom.map_comap _ _ x.1]; exact Class.comap _ (x.2 i)⟩
-
 end RankTwoForms.Hybrid

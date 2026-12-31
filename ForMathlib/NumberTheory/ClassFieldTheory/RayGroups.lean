@@ -12,9 +12,6 @@ variable {K : Type} [Field K] [NumberField K]
 
 def IsTotallyPositive (x : K) : Prop := ∀ φ : K →+* ℝ, 0 < φ x
 
-example : IsTotallyPositive (2 : ℚ) ∧ ¬ IsTotallyPositive (-1 : ℚ) :=
-  ⟨fun φ => by simp, fun h => by simpa using (h (Rat.castHom ℝ)).not_gt⟩
-
 def coprimeIdeals (m : Ideal (𝓞 K)) : Subgroup (IdealGroup K) := Subgroup.closure {d | ∃ v : NonzeroPrime K, ¬ v.asIdeal ∣ m ∧ d = ofPrime v}
 
 def rayIdeals (m : Ideal (𝓞 K)) : Subgroup (IdealGroup K) :=
@@ -53,9 +50,6 @@ theorem mem_coprimeIdeals (m : Ideal (𝓞 K)) (d : IdealGroup K) :
   rintro _ ⟨w, hw, rfl⟩
   exact (ord_ofPrime v w).trans (if_neg fun h : v = w => hw (h ▸ hv))
 
-example : coprimeIdeals (⊤ : Ideal (𝓞 K)) = ⊤ :=
-  eq_top_iff.2 fun d _ => (mem_coprimeIdeals _ d).2 fun v hv => (v.isPrime.ne_top (top_le_iff.1 (Ideal.le_of_dvd hv))).elim
-
 theorem congOneMod_span_singleton_iff (g : 𝓞 K) (hg : g ≠ 0) (x : K) : CongOneMod (Ideal.span {g}) x ↔
     ∀ v : NonzeroPrime K, v.asIdeal ∣ Ideal.span {g} → v.valuation K (x - 1) ≤ v.valuation K (g : K) := by
   simp only [congOneMod_iff_multiplicity (Ideal.span_singleton_eq_bot.not.2 hg), valuation_coe_eq_exp_neg_multiplicity _ hg]
@@ -80,9 +74,6 @@ theorem mem_rayElements (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (x : Kˣ) :
 
 theorem mem_sUnits (m : Ideal (𝓞 K)) (x : Kˣ) :
     x ∈ sUnits m ↔ ∀ v : NonzeroPrime K, ¬ v.asIdeal ∣ m → v.valuation K (x : K) = 1 := Iff.rfl
-
-example : sUnits (⊥ : Ideal (𝓞 K)) = ⊤ :=
-  eq_top_iff.2 fun x _ => (mem_sUnits _ x).2 fun _ hv => (hv (dvd_zero _)).elim
 
 theorem mem_coprimeElements (m : Ideal (𝓞 K)) (x : Kˣ) :
     x ∈ coprimeElements m ↔ ∀ v : NonzeroPrime K, v.asIdeal ∣ m → v.valuation K (x : K) = 1 :=
@@ -123,10 +114,6 @@ theorem principalIdeal_mem_coprimeIdeals {m : Ideal (𝓞 K)} {x : K} (hx0 : x �
 theorem principalIdeal_coe_mem_rayIdeals {m : Ideal (𝓞 K)} {a : 𝓞 K} (h0 : a ≠ 0) (h1 : a - 1 ∈ m) (h2 : IsTotallyPositive (a : K)) :
     principalIdeal (a : K) ∈ rayIdeals m :=
   Subgroup.subset_closure ⟨a, h0, h1, h2, rfl⟩
-
-example : principalIdeal ((4 : 𝓞 ℚ) : ℚ) ∈ rayIdeals (Ideal.span {(3 : 𝓞 ℚ)}) :=
-  principalIdeal_coe_mem_rayIdeals (by norm_num) (Ideal.mem_span_singleton.2 ⟨1, by norm_num⟩) fun φ => by
-    simp [map_ofNat]
 
 theorem rayIdeals_le_coprimeIdeals (m : Ideal (𝓞 K)) : rayIdeals m ≤ coprimeIdeals m := by
   refine (Subgroup.closure_le _).2 ?_

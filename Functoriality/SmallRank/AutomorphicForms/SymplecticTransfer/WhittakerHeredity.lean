@@ -101,8 +101,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace)
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {lam lam' : Fin n → ℤ} {γ : ℤ → ℤ} {c : ℤ}
 namespace SymplecticLeviDatum
 variable (D : SymplecticLeviDatum v n)
-def ins (y₀ : ∀ c : positiveWeightValues D.lam, (D.δ c).Y) (w : D.σ.Y) (c : positiveWeightValues D.lam) : (D.δ c).Y →ₗ[ℂ] D.Y :=
-  (TensorProduct.mk ℂ _ _).flip w ∘ₗ (PiTensorProduct.tprod ℂ).toLinearMap y₀ c
 def Fr (D D' : SymplecticLeviDatum v n) (γ : ℤ → ℤ) (Ψ : D.Y →ₗ[ℂ] D'.Y) : Prop := (∃ y w, Ψ (tprod ℂ y ⊗ₜ w) ≠ 0) ∧
   ∀ p ∈ leviSp v D.lam, p ∈ parabolicSp v D'.lam → ∀ a h a' h', D.Comp p a h → D'.Comp p a' h' → ∀ t,
     Ψ (D.act a h t) = (md D.lam D'.lam γ p : ℂ) • D'.act a' h' (Ψ t)
@@ -156,21 +154,5 @@ theorem jSp_out {e : Fin m ↪o Fin n} (h : Sp m (Fv F v)) {i} (a : i ∉ Set.ra
     (symplecticBlockEmbedding e h).val (.inl i) (.inl j) = (1 : Matrix _ _ (Fv F v)) i j :=
   (ext_l _ _ (by rintro ⟨x | x, k⟩ <;> simp [ee] at k; exact a ⟨x, k⟩) _).trans (by simp [one_apply])
 end AutomorphicRepresentationsGL.Sp
-end
-end
-section
-open NumberField IsDedekindDomain Matrix Filter Topology
-open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace LocalHarmonicAnalysis.RodierWhittakerHeredity
-open SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.G2 SymplecticTransfer.G4 AdelicSymplecticBasics WhittakerFunctionals GelfandKazhdan FourierJacobiUniqueness AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp AutomorphicRepresentationsGL.Lt
-open AutomorphicComparison (Rp GLv)
-variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {χ : AddChar (Fv F v) Circle} (D : SymplecticLeviDatum v n)
-theorem jSp_o {m : ℕ} (e : Fin m ↪o Fin n) (h : Sp m (Fv F v)) {a b} (k : a ∉ Set.range (ee e) ∨ b ∉ Set.range (ee e)) :
-    (symplecticBlockEmbedding e h).val a b = (1 : Matrix _ _ (Fv F v)) a b := k.elim (ext_l _ _ · _) (ext_r _ _ _)
-end LocalHarmonicAnalysis.RodierWhittakerHeredity
 end
 end

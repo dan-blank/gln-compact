@@ -97,9 +97,6 @@ theorem RingAux.isMul_principal_iff (hq : q ≠ 0) {a : k} : IsMul q (principal 
   simp only [mul_right_inj' h, eq_comm]
 
 variable (k) in
-theorem exists_below {p : ℕ} (hp : p.Prime) : ∃ v : Place k, below v = p := Weights.Field.exists_below k hp
-
-variable (k) in
 theorem finite_below_dvd (hq : q ≠ 0) : {v : Place k | below v ∣ q}.Finite :=
   (Weights.Field.finite_le Weights.Field.tendsto_below q).subset fun _ h => Nat.le_of_dvd (Nat.pos_of_ne_zero hq) h
 

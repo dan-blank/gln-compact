@@ -153,11 +153,6 @@ theorem IsPow.len_eq (p : IsPow a n b) (h : 0 ≤ v a) : len b = n * len a := by
   | zero => simp
   | succ g p _ i => simp [len_mul (b := g • a) (p.v_nonneg h) (by simpa), i, add_mul]
 
-theorem IsPow.poleAt_le (p : IsPow a n b) (s : ℝ) : poleAt (n * s) b ≤ n * poleAt s a := by
-  induction p with
-  | zero => simp [← pole_eq_poleAt]
-  | succ g _ _ i => push_cast; grw [add_one_mul, add_one_mul, poleAt_mul_le, i, poleAt_smul]
-
 section
 variable {b : ℕ → E} (p : ∀ n, IsPow a n (b n))
 include p

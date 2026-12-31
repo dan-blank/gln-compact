@@ -61,8 +61,6 @@ open GaussianFoundations.Ideles hiding Class
 open scoped IsMulCommutative
 variable {F : Type} [Field F] [NumberField F] {N : Ideal (𝓞 F)} {Y : Flow}
 
-instance : ClassFields := ⟨fun _ _ _ _ => Takagi.exists_classField⟩
-
 theorem exists_level (n : N ≠ ⊥) : ∃ M ≤ N, M ≠ ⊥ ∧ (M * differentIdeal ℤ (𝓞 F)).IsPrincipal := by
   obtain ⟨a, m, z⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (mul_ne_zero n (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 F)))
   obtain ⟨I, e⟩ := Ideal.dvd_span_singleton.2 m

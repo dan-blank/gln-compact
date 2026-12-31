@@ -42,15 +42,7 @@ theorem coe_idele (t : (Away v)ˣ) : (idele t).1 = adele t.1 + adeleAt v 1 := rf
 theorem proj_smul (x : Idele K) (z) : proj v (x.1 * z) = toGL v x • proj v z := map_mul ..
 theorem toGL_eq_toGL : toGL v x = toGL v y ↔ arch x.1 = arch y.1 ∧ ∀ w ≠ v, ev w x.1 = ev w y.1 := Units.ext_iff.trans proj_eq_iff
 theorem toGL_eq_one : toGL v x = 1 ↔ arch x.1 = 1 ∧ ∀ w ≠ v, ev w x.1 = 1 := by simpa using toGL_eq_toGL (v := v) (x := x) (y := 1)
-theorem idele_ext (h : toGL v x = toGL v y) (k : ev v x.1 = ev v y.1) : x = y := Units.ext (adele_ext congr($h.1) k)
 @[simp] theorem toGL_π : toGL v (primeIdele v) = 1 := toGL_eq_one.2 ⟨by simp, fun _ => ev_primeIdele_ne⟩
-theorem exists_idele (v : Place K) (c : Class K) : ∃ x : Idele K, ‖ev v x.1‖ = 1 ∧ (x : Class K) = c := by
-  obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective c
-  have z : (uniformiser v : K) ≠ 0 := (v.valuation K).ne_zero_iff.1 (by rw [valuation_uniformiser]; simp)
-  refine ⟨x * diag (.mk0 _ z ^ (-ord v x)), ?_, QuotientGroup.mk_mul_of_mem _ ⟨_, rfl⟩⟩
-  rw [Units.val_mul, map_mul, norm_mul, map_zpow, ev_zpow, norm_zpow, norm_ev, diag_val, ev_algebraMap, Units.val_mk0, norm_uniformiser, ← mul_zpow,
-    mul_inv_cancel₀ (pnorm_pos v).ne', one_zpow]
-
 theorem mem_integral : u ∈ integral v ↔ adele u ∈ Ideles.integral K := .rfl
 theorem isOpen_integral : IsOpen (integral v : Set (Away v)) := Ideles.isOpen_integral.preimage Away.continuous_adele
 

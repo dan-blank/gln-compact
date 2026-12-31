@@ -1,4 +1,10 @@
-import GaussianModel.SteinbergRankThree.Descent.Walls.HeightDescent.InductiveStep
+import GaussianModel.RankTwo.HybridCorrelationCriterion.Degenerations.Monotonicity.SurfaceRestriction
+import GaussianModel.RankTwo.HybridCorrelationCriterion.Degenerations.Monotonicity.TiltedHeight
+import GaussianModel.RankTwo.HybridCorrelationCriterion.ProductOfSurfaces.Fibre.UltrapowerClasses
+import GaussianModel.RankTwo.HybridCorrelationCriterion.Degenerations.Monotonicity.Main
+import GaussianModel.RankTwo.HybridCorrelationCriterion.Degenerations.InductiveStep
+import GaussianModel.SteinbergRankThree.Descent.Walls.Defs
+import GaussianModel.RankTwo.HybridCorrelationCriterion.Degenerations.Height
 import GaussianModel.SteinbergRankThree.Descent.Walls.IndependentCopies
 
 noncomputable section
@@ -11,8 +17,6 @@ def fld (m : ℕ) : SubField c.A := c.field (min m n)
 instance : IsRich (fld c m).lin := (c.rich _ (min_le_right ..)).isRich_lin
 
 theorem fld_mono (h : m ≤ l) : fld c m ≤ fld c l := c.mono (min_le_min_right _ h)
-
-theorem fld_le (m) : fld c m ≤ c.field m := c.mono (min_le_left ..)
 
 variable [NeZero n]
 
@@ -35,24 +39,5 @@ theorem copy_comp (h : i % n < m) : (copy c h).comp e.emb = (SubField.inclusion 
   SitedFieldEmbedding.ext fun _ _ _ => (fld c m).incl.eq_iff.1 (by simp)
 
 abbrev high (h : i % n < m) : F.Hom ((stage c m).ground i) := ⟨copy c h, e.change.cancel ((toFirst c i).change.trans ((toStage c m).change i)) (copy_comp c h)⟩
-
-abbrev last (i) : F.Hom ((stage c n).ground i) := high c (Nat.mod_lt i (NeZero.pos n))
-
-theorem nonempty_stair (lt : j < n) : Nonempty (Stair e (toStage c n) (last c) j) := by
-  obtain ⟨I, 𝒰, σ, diag, old⟩ := c.view j lt
-  have mod {i m} (h : i < m) : i % n < m := (Nat.mod_le ..).trans_lt h
-  obtain ⟨ρ, hρ⟩ : ∃ ρ : SitedFieldEmbedding (fld c (j + 1)).lin (FieldUltrapower 𝒰 F.k), ∀ {ι : Type} [Finite ι] (X : Lin.Sub _ ι), ρ X = σ ((fld c (j + 1)).incl X) :=
-    ⟨σ.after _ fun _ _ X => fld_le c _ ((fld c _).incl_mem X), fun _ => rfl⟩
-  obtain ⟨τ, hτ⟩ : ∃ τ : SitedFieldEmbedding (fld c j).lin (FieldUltrapower 𝒰 K.k), ∀ {ι : Type} [Finite ι] (X : Lin.Sub _ ι), e.emb.upow 𝒰 (τ X) = σ ((fld c j).incl X) := by
-    have r ⦃ι : Type⦄ [Finite ι] (X : Lin.Sub _ ι) : (e.emb.upow 𝒰).range (σ ((fld c j).incl X)) := (SitedFieldEmbedding.range_apply _).2 (old (fld_le c _ ((fld c _).incl_mem X)))
-    exact ⟨(e.emb.upow 𝒰).invOn.after (σ.after _ fun _ _ X => c.mono j.le_succ (fld_le c _ ((fld c _).incl_mem X))) r, fun X => SitedFieldEmbedding.apply_invOn _ (r X)⟩
-  have up : (SubField.inclusion (fld_mono c lt)).comp (SubField.inclusion (fld_mono c (j + 1).zero_le)) = SubField.inclusion (fld_mono c n.zero_le) :=
-    SitedFieldEmbedding.ext fun _ _ _ => (fld c n).incl.eq_iff.1 (by simp)
-  refine ⟨stage c (j + 1), toStage c _, ⟨_, fun i => ((toStage c _).change i).cancel ((toStage c n).change i) up⟩, Multi.Hom.ext up, fun i h => high c (mod h),
-    fun i h => SitedFieldEmbedding.ext fun _ _ _ => (fld c n).incl.eq_iff.1 (by simp),
-    ⟨I, 𝒰, τ.comp (SubField.inclusion (fld_mono c j.zero_le)), ρ, SitedFieldEmbedding.ext fun _ _ _ => ?_, SitedFieldEmbedding.ext fun _ _ _ => ?_, toFirst c j, (copy_comp c (mod j.lt_add_one)).symm⟩,
-    fun i h => ⟨τ.comp (copy c (mod h)), e.change.cancel ((toFirst c i).change.trans (((first c).toMap _).change i)) (congrArg τ.comp (copy_comp c (mod h)))⟩,
-    fun i h => SitedFieldEmbedding.ext fun _ _ _ => ?_⟩
-  all_goals simp [hρ, hτ, Nat.mod_eq_of_lt lt, diag]
 
 end SteinbergRankThree.Descent.Steps.Chain

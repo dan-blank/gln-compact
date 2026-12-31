@@ -25,10 +25,6 @@ theorem PolyOn.add : PolyOn n s f → PolyOn n s g → PolyOn n s fun v => f v +
 theorem PolyOn.sub : PolyOn n s f → PolyOn n s g → PolyOn n s fun v => f v - g v :=
   fun ⟨p, a, b⟩ ⟨q, c, d⟩ => ⟨p - q, (degree_sub_le p q).trans_lt (max_lt a c), by simp_all⟩
 
-theorem PolyOn.const_mul (h : PolyOn n s f) (c : ℝ) : PolyOn n s fun v => c * f v :=
-  let ⟨p, a, b⟩ := h
-  ⟨c • p, (degree_smul_le c p).trans_lt a, by simp_all⟩
-
 theorem degree_comp_affine_lt (d : p.degree < n) (a b : ℝ) : (p.comp (C a + C b * X)).degree < n := by
   obtain rfl | z := eq_or_ne p 0
   · simp

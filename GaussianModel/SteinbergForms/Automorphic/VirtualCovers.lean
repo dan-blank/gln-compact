@@ -1,4 +1,6 @@
-import GaussianModel.SteinbergForms.Statement.Covers
+import GaussianModel.SteinbergForms.Statement
+import GaussianModel.LanglandsGroup.PrimeLabels.Defs
+import GaussianModel.LanglandsGroup.Models.Defs
 import GaussianModel.LanglandsGroup.AutomorphicForms.RepresentationOperations
 
 noncomputable section

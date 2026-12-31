@@ -41,12 +41,6 @@ def Hypotheses {E : Type} [Field E] {ℓ : ℕ} [Fact ℓ.Prime] (j : E →+* Pa
     ∀ 𝔭 ∉ S, ∀ e : E →+* ℂ, ∀ α ∈ ((P 𝔭).map e).roots,
       ‖α‖ = (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ ((w : ℝ) / 2)
 
-def Conclusion (S : Finset (HeightOneSpectrum (𝓞 F))) (f : HeightOneSpectrum (𝓞 F) → ℂ → ℂ)
-    (m : ℕ) : Prop :=
-  ∃ Λ : ℂ → ℂ, DifferentiableOn ℂ Λ {s | 0 < s.re} ∧
-    (∀ s : ℂ, 1 < s.re → HasProd (fun 𝔭 : {𝔭 // 𝔭 ∉ S} => f 𝔭.1 s) (Λ s / (s - 1) ^ m)) ∧
-    ∀ s : ℂ, 0 < s.re → Λ s = 0 → s.re = 1 / 2
-
 def NoSubspace {G : Type*} (M : G → Matrix (Fin r) (Fin r) R) : Prop :=
   ∀ W : Submodule R (Fin r → R), (∀ σ, ∀ v ∈ W, M σ *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤
 

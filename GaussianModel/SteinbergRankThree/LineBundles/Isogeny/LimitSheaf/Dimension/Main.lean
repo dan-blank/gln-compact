@@ -43,9 +43,6 @@ theorem span_comap (h : flat f ∘ₗ g = colMap G ∘ₗ flat f) (X) :
 
 end OpDim
 
-example [Scalars K] (A : Submodule (Op K)ᵐᵒᵖ (Bool → Op K)) : IsScalarTower ℂ (Op K)ᵐᵒᵖ A ∧ EmbedsInFiniteFree (Op K)ᵐᵒᵖ A ∧ FinDim A :=
-  ⟨inferInstance, inferInstance, inferInstance⟩
-
 open OpDim in
 theorem realises [Scalars K] : Realises K (Op K)ᵐᵒᵖ := fun M _ _ _ _ ⟨α, _, g, j⟩ p => by
   obtain ⟨f, i⟩ : ∃ f : M →ₗ[(Op K)ᵐᵒᵖ] α → Op K, Injective f :=

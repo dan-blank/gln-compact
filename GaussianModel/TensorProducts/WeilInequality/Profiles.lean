@@ -68,23 +68,4 @@ theorem exists_turn (vec : ∀ k, IsVector M (A k) (F k)) (r : 0 < ρ) (r' : ρ 
     smul_mul_assoc, smul_sub, smul_smul, inv_mul_cancel₀ (Complex.exp_ne_zero _), mul_inv_cancel₀ (Complex.exp_ne_zero _), one_smul]
   simp only [Algebra.smul_def]; ring
 
-theorem cauchy {l : Filter ι} {x y : ι → Cls P} {ε : ℝ} (pos : 0 < ε) (h : ∀ u : ι → ℂ, (∀ i, ‖u i‖ = 1) →
-    ∀ᶠ i in l, -C i ≤ (-1) ^ half n * (deg ((ε : ℂ) • (x i + u i • y i) * star ((ε : ℂ) • (x i + u i • y i)))).re) :
-    ∀ᶠ i in l, ‖deg (star (x i) * y i)‖ ≤ |C i| / ε ^ 2 + ‖deg (star (x i) * x i)‖ + ‖deg (star (y i) * y i)‖ := by
-  choose u one e using fun i => Complex.exists_norm_eq_mul_self (-(-1) ^ half n * deg (star (x i) * y i))
-  filter_upwards [h u one] with i h
-  have k : conj (deg (star (x i) * y i)) = deg (star (y i) * x i) := by simpa [mul_comm] using (deg_star (star (x i) * y i)).symm
-  have o : conj (u i) * u i = 1 := by simp [Complex.conj_mul', one]
-  rw [mul_comm (_ • _), show deg _ = (ε ^ 2 : ℝ) * (deg (star (x i) * x i) + deg (star (y i) * y i) + u i * deg (star (x i) * y i) + conj (u i * deg (star (x i) * y i))) by
-    simp only [star_smul, star_add, smul_mul_assoc, mul_smul_comm, mul_add, add_mul, map_smul, map_add, map_mul, k, smul_eq_mul, Complex.star_def, Complex.conj_ofReal]
-    push_cast; linear_combination ε ^ 2 * deg (star (y i) * y i) * o] at h
-  simp only [Complex.re_ofReal_mul, Complex.add_re, Complex.conj_re] at h
-  have a := abs_le.1 (Complex.abs_re_le_norm (deg (star (x i) * x i)))
-  have b := abs_le.1 (Complex.abs_re_le_norm (deg (star (y i) * y i)))
-  rw [mul_left_comm, ← div_le_iff₀' (by positivity), neg_div] at h
-  have : C i / ε ^ 2 ≤ |C i| / ε ^ 2 := by gcongr; exact le_abs_self _
-  have e := congrArg Complex.re (e i)
-  obtain p | p := (half n).even_or_odd <;> simp only [p.neg_one_pow, neg_neg, neg_mul, one_mul, mul_neg, norm_neg, Complex.neg_re, Complex.ofReal_re] at e h <;>
-    linarith [norm_nonneg (deg (star (x i) * y i))]
-
 end GaussianTensorProducts.WeilInequalityCycles

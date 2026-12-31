@@ -17,7 +17,6 @@ import AnabelianGeometry.Foundations.Curves.MovingDivisors.LargeReducedDivisor
 import AnabelianGeometry.Foundations.FunctionFields.Genus.DivisorExistence
 import AnabelianGeometry.Foundations.Curves.GenericPoint.RiemannRochSpaces
 import AnabelianGeometry.Foundations.Curves.GenericPoint.Evaluation
-import AnabelianGeometry.Foundations.Curves.GenericPoint.Ring
 import AnabelianGeometry.Foundations.Curves.DivisorPullback.Degree02
 import AnabelianGeometry.Foundations.Curves.MovingPoints.Admissibility
 import AnabelianGeometry.Foundations.Curves.SeriesEvaluation.ValuesAtPlace
@@ -26,14 +25,12 @@ import AnabelianGeometry.Foundations.Algebra.ReducedMonomials.Dimension
 import AnabelianGeometry.Foundations.Curves.Curves.ReductionOfPlaces.CommonPoleBound
 import AnabelianGeometry.Foundations.Curves.MovingDivisor.Place
 import AnabelianGeometry.Foundations.FundamentalGroups.KummerCovers.PlacesBelow
-import AnabelianGeometry.Foundations.Curves.FieldMap.Multiplicative
 import AnabelianGeometry.Foundations.FundamentalGroups.CharacteristicTwo.OrdinaryGenus
 import AnabelianGeometry.Foundations.Curves.OpenSubgroupField.DivisorDegree
 import AnabelianGeometry.Foundations.Curves.ConstantField.Main
 import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.PlaceRestriction
 import AnabelianGeometry.Foundations.WildCovers.FunctionFields.DiscretePlaces
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.AdjustmentLemmas
-import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Restriction
 import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroFiniteness.FrattiniIndexBound
 import AnabelianGeometry.Foundations.Families.DefinableFunctions.RiemannRochSpaces
 import AnabelianGeometry.Foundations.Families.MarkedCurves.TwistedConstants

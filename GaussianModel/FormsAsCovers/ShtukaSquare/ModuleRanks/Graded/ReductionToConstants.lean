@@ -65,25 +65,6 @@ theorem stages_mem {D f} (m : f ∈ (𝕊).graded.sec D) : ∀ᶠ s in stages Q 
 theorem stages_mem₁ {D : ℚ} {f} (m : f ∈ Blur.sec M.X.Lim D) : ∀ᶠ s in stages Q mem ν τ, f ∈ s.𝓡.sec D :=
   stages_factor (P := (f ∈ ·.sec D)) (Graded.eventually_mem (𝓐 := sections M.X.Lim) m)
 
-theorem exists_stage {𝓢 Φ 𝓡 π} (h : IsDirect Q mem true (ν true) (τ true) 𝓢 Φ) (k : IsModel M.X (ν false) (τ false) 𝓡 π) {P : Stage Q mem ν τ → Prop}
-    (large : ∀ᶠ s in stages Q mem ν τ, P s) :
-    ∃ s, P s ∧ (∀ a b, ∀ f ∈ 𝓢.sec (b - a), s.Φ true a b f = Φ a b f) ∧ ∀ a b, ∀ f ∈ 𝓡.sec (b - a), s.π true a b f = π a b f := by
-  obtain ⟨F, sub, count, large⟩ := Graded.eventually_large.1 (eventually_stages.1 large)
-  obtain ⟨Φ₁, h₁, same⟩ := h.extend sub count
-  obtain ⟨Φ₂, h₂, -⟩ := k.exists_direct false sub count
-  have direct (y) : IsDirect Q mem y (ν y) (τ y) (.closure F) (cond y Φ₁ Φ₂) := by
-    cases y; exacts [h₂.mono (Graded.closure_mono fun _ m => .inl (.inr m)), h₁.mono (Graded.closure_mono fun _ m => .inl (.inr m))]
-  replace count := Graded.countable_closure count
-  obtain ⟨E, sub, count', large⟩ := Graded.eventually_large.1 <| (large _ Graded.subset_closure _ direct).and <| eventually_all.2 fun y => eventually_countable_forall.2 fun b =>
-    (eventually_countable_ball count).2 fun p m => Graded.eventually_mem ((direct y).mem_sec (Graded.mem_sub m b))
-  obtain ⟨π₁, k₁, same'⟩ := k.extend sub count'
-  obtain ⟨π₀, k₀, -⟩ := h.exists_model (𝓡 := .closure ∅) (Graded.closure_le.2 (Set.empty_subset _)) (Set.image_subset_iff.2 fun p m =>
-    (Graded.mem_of_le ((Graded.closure_le (𝓡 := 𝓢.comap (.inl ℚ ℚ) (𝕊).fst.toRingHom)).2 (Set.empty_subset _)) (a := p.1) (s := p.2) m :))
-  obtain ⟨π₂, k₂, -⟩ := k₀.extend sub count'
-  obtain ⟨good, maps⟩ := large _ subset_generatedRing
-  exact ⟨⟨_, (cond · Φ₁ Φ₂), generatedRing E, (cond · π₁ π₂), count, direct, Bool.rec (k₂.mono (generatedRing_mono Set.subset_union_right)) (k₁.mono (generatedRing_mono Set.subset_union_right)),
-    fun _ => const_mem_generatedRing, fun y a b f m => by simpa only [sub_sub_cancel] using maps y b (b - a, f) m⟩, good _ rfl rfl rfl, same, same'⟩
-
 theorem graded_move (J) {D f} (m : f ∈ (𝕊).graded.sec D) : moveHom J f ∈ (𝕊).graded.sec D := move_mem' (S := 𝕊) (D := deg D) J m
 
 namespace Stage
@@ -137,8 +118,6 @@ theorem mirror : ∃ k : ℚ × ℚ → (consts M.X.Lim)ˣ, (∀ a, Lies unshare
     exact (Units.inv_mul_eq_iff_eq_mul _).2 (((Units.eq_mul_inv_iff_mul_eq _).2 (e m).symm).trans (mul_assoc ..))
 
 abbrev box (y : Bool) (Z : ℚ → Submodule Λ W) : SubquotientModule₂ (ℚ × ℚ) (𝕊).R Λ := (tensorSubquotient const (s.π y) ⊤ Z).pull (second y) (s.Φ y)
-
-def row (y : Bool) (E : ℚ × ℚ) (f : κ → (𝕊).R) (D : ℚ × ℚ) : (κ → W) →ₗ[Λ] W := lin const fun i => s.flat y (D - E) D (moveHom relationSites (f i))
 
 def cut (𝔞 : Gens (𝕊).R) : Set ((ℚ × ℚ) × (𝕊).R) := mult 𝕊 𝔞 ∩ s.𝓢.all
 

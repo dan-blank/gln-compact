@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.Statement
 import Functoriality.SmallRank.GaloisRepresentations.Patching.Statement
 import Functoriality.SmallRank.GaloisRepresentations.Basics.FrobeniusEigenvalues
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurRegularWeights.Defs
-import Functoriality.SmallRank.Statements.FontaineMazur.RegularWeights
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField IsDedekindDomain Polynomial

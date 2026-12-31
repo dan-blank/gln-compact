@@ -73,9 +73,6 @@ structure IsKernel : Prop where
   le (α) : I α ≤ T.K 0
   tendsto : Tendsto (fun α => exc (I α) (T.K (α.about (V.pt i))) / (T.unit * α.mass)) (thin _) (𝓝 0)
 
-theorem isKernel (m : T ∈ V.frames i) (w : 0 < T.width) : IsKernel V i T fun α => T.K (α.about (V.pt i)) :=
-  ⟨m, w, V.fieldOn_K m rfl, fun _ => T.on_K _, fun _ => le_rfl, fun _ => T.K_le _, by simp⟩
-
 namespace IsKernel
 variable (h : IsKernel V i T I)
 include h

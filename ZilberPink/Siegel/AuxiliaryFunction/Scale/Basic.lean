@@ -4,8 +4,6 @@ noncomputable section
 namespace SiegelZilberPink.ScaleAuxiliaryFunction.ScaleShear
 open MvPolynomial
 
-def ScalePolyBounded (f : ℕ → ℕ) : Prop := ∃ c : ℕ, ∀ X : ℕ, 2 ≤ X → f X ≤ X ^ c
-
 abbrev PolySizeLe {τ : Type} (f : MvPolynomial τ ℤ) (Y : ℕ) : Prop := PS f Y (2 ^ Y)
 abbrev ElementSizeLe {σ L : Type} [Field L] (T : σ → L) (a : L) (Y : ℕ) : Prop := HasPolyHouseBound T a Y (2 ^ Y)
 theorem two_le {a b : ℕ} (h : a ≤ b) : (2 : ℝ) ^ a ≤ 2 ^ b := pow_le_pow_right₀ one_le_two h

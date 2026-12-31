@@ -145,30 +145,4 @@ theorem reaches (x : V.Finite X) (vol : V.HasVolume X v) : Reaches V X √v := f
   · grw [Nat.floor_le (by positivity)]
     linear_combination (n : ℝ) * small.le
 
-theorem _root_.SteinbergRankThree.Hodge.Variety.sharp_packing {h : V.Cl} (x : V.Finite X) (t : Timelike h) (e : 0 < ε) :
-    ∀ᶠ r : ℕ in atTop, ∀ᶠ s : ℝ in atTop, ∀ n : ℕ, r * V.cost * s ^ 2 ≤ n ^ 2 * (V.cls X ⬝ V.cls X) →
-      ∃ P N A Y, V.Finite P ∧ V.cls P ≤ (n : ℝ) • h ∧ sys N A = X ^ n * P ∧ IsNew V.const Y ∧ V.points.defect s A Y ≤ ε * exc N A ∧
-        ∀ᶠ E in lists V.points.generic r, exc N (meet N Y E ⊔ A) ≤ ε * exc N A := by
-  obtain ⟨δ, δ0, le, cls⟩ : ∃ δ > 0, δ ≤ ε ∧ ∀ (n : ℕ) G, V.Width G (δ * n) → V.cls G ≤ (n : ℝ) • h := by
-    obtain ⟨⟨B, b⟩, C, c⟩ := And.intro (Variety.exists_le_norm_smul t) V.exists_norm_cls_le
-    obtain ⟨δ, δ0, l⟩ := exists_pos_mul_lt one_pos (|B| * C)
-    refine ⟨min δ ε, by positivity, min_le_right .., fun n G w => (b _).trans (smul_le_smul_of_nonneg_right ?_ (Variety.nonneg_of_sq t t.1.le t.1.le))⟩
-    grw [le_abs_self B, c G (δ * n) (V.width_mono w (by grw [min_le_left]))]
-    linear_combination (n : ℝ) * l.le
-  have β := V.hasCostPointCodim_least_bound.pos
-  have v0 := Variety.cls_dot_nonneg (V := V) X X
-  filter_upwards [reaches x (Variety.hasVolume x) δ δ0, eventually_gt_atTop 0] with r p r0
-  obtain ⟨m, p⟩ := eventually_atTop.1 p
-  filter_upwards [eventually_gt_atTop (√(V.cls X ⬝ V.cls X) * m / √(V.cost * r))] with s large n mass
-  have s0 : 0 < s := large.trans_le' (by positivity)
-  replace mass : s ≤ √(V.cls X ⬝ V.cls X) * n / √(V.cost * r) := le_of_sq_le_sq (by
-    rw [div_pow, mul_pow, Real.sq_sqrt v0, Real.sq_sqrt (by positivity), le_div_iff₀ (by positivity)]; linarith) (by positivity)
-  obtain ⟨P, _, ⟨o, G, w, c⟩, ⟨N, A, Y, ⟨-, -, a, y, -, B, b, d⟩, q, rfl⟩, g⟩ :=
-    (p n (le_of_not_ge fun l => large.not_ge (mass.trans (by gcongr)))).mono mass le_rfl le
-  have f := Polarised.Finite.of_width w
-  simp only [← q, Sys.rank_sys, Letters.positiveOrderDefect_eq_defect s0] at d g
-  refine ⟨P, N, A, Y, f.of_covers o c, (Variety.cls_le_of_covers f c).trans (cls n G w), q, y, ?_, g.mono fun E g => ?_⟩
-  · linarith [V.points.mono s0 le_rfl a b y y (by simp)]
-  · rw [sup_comm, exc_sup_eq_sub_of_le meet_le]; linarith
-
 end SteinbergRankThree.Hodge.Packing

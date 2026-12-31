@@ -31,42 +31,6 @@ theorem hasIntegral_jets {I : Type*} [MeasurableSpace I] {u : Label Ω I} {A : I
     simp only [v.rk_jets m f (a _), mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, Partition.sum_rk, one_mul, Finset.mul_sum,
       mul_left_comm (T.unit * E.area), le_refl]
 
-theorem acts_stack_le {u : Label Ω ℝ} {R : Set Site} (w : u.IsUniform) (k : u.In v.const.toClass) (r : R.Countable) (oU : u.In (On R))
-    (oA : On Rᶜ A) (e : S.IsCell E) (e' : S.IsCell E') (c : S.IsCell α) (i : Margin E α E') (l : E ≤ E') (a : v.field A) (n : v.const N) (le : A ≤ N)
-    (lt : E'.area / E.area < ρ) : v.acts α (v.stack E u A) (v.stack E u A) ≤ (ρ - 1) * exc N A := by
-  have one : 1 < ρ := ((one_le_div e.pos).2 (Divisor.area_mono l)).trans_lt lt
-  have pos : 0 < ρ := one_pos.trans one
-  have price {τ : ℝ} (t : 0 < τ) : E'.area * (τ / ρ) < E.area * τ := by
-    rw [← mul_div_assoc, div_lt_iff₀ pos]; nlinarith [(div_lt_iff₀ e.pos).1 lt]
-  have h := v.hasIntegral_stack e a (oU.off oA)
-  have j := v.isJets_stack e a w k (oU.off oA)
-  have h' := u.hasIntegral_of_monotone (A := fun τ => v.shade E' (τ / ρ) A) (fun _ _ l => v.monotone_shade e' a (by gcongr))
-    fun _ => oU.off (v.on_shade e' a oA _)
-  generalize (u.integral fun τ => v.shade E' (τ / ρ) A) = Y at h'
-  generalize v.stack E u A = B at *
-  have b := j.field e a
-  have y : Y ≤ B := w.le h' h fun τ t => v.shade_le_shade_of_le e e' l a (price t.1).le
-  have z : v.acts α Y B = 0 := by
-    obtain ⟨T, m, f, d, o, oY, b⟩ := (v.fresh_mem.and <| (v.fresh_fits c.small).and <| (v.fresh_disjoint r).and <| (v.fresh_off A).and <|
-      (v.fresh_off Y).and (v.fresh_dom b)).exists
-    have s τ : v.dom T (v.shade E τ A) := ⟨v.field_shade e a τ, v.on_shade e a o τ⟩
-    rw [v.acts_eq m f b oY, excess_eq_zero₂.2, zero_div]
-    refine w.le (h'.inf (Label.hasIntegral_on oU (Class.pow _ (On.compl T.on_space d.symm))))
-      (v.hasIntegral_jets m f h k (fun V => On.compl (oU V) d) s) fun τ t => excess_eq_zero₂.1 ?_
-    rw [v.excess_jets_eq_acts m f (s τ) (v.on_shade e' a o _),
-      v.acts_shade_shade e e' c i a ((div_lt_one pos).2 (t.2.trans one)) ⟨t.1.le, t.2.le⟩ (price t.1), mul_zero]
-  have mono : Monotone fun τ => rk (v.shade E' τ A) := fun _ _ l => rk_mono (v.monotone_shade e' a l)
-  have tail : ∫ τ in ρ⁻¹..1, rk (v.shade E' τ A) ≤ ∫ _ in ρ⁻¹..1, rk N :=
-    intervalIntegral.integral_mono_on_of_le_Ioo (inv_le_one_of_one_le₀ one.le) mono.intervalIntegrable intervalIntegrable_const
-      fun τ t => rk_mono (v.shade_le_const e' a n le t.2)
-  have sum := intervalIntegral.integral_add_adjacent_intervals (μ := volume) (a := 0) (b := ρ⁻¹) (c := 1) mono.intervalIntegrable mono.intervalIntegrable
-  have rank := w.rk_eq h'
-  rw [intervalIntegral.integral_comp_div (fun τ => rk (v.shade E' τ A)) pos.ne', zero_div, one_div, smul_eq_mul] at rank
-  rw [v.integral_rk_shade e' a] at sum
-  rw [intervalIntegral.integral_const, smul_eq_mul] at tail
-  grw [v.acts_le_add c b b B Y, z, excess_self₃, excess_of_ge₂ y, j.rk_eq e a, excess_of_ge₂ le]
-  linarith [mul_le_mul_of_nonneg_left tail pos.le, congr(ρ * $sum), congr($(mul_inv_cancel₀ pos.ne') * rk N)]
-
 def _root_.SteinbergRankThree.IsEnergyMinimisingPair.resampleBelow (ρ : ℝ) (p : ℝ × ℝ) : ℝ := if ρ < p.1 then p.1 else ρ * p.2
 
 @[fun_prop] theorem _root_.SteinbergRankThree.IsEnergyMinimisingPair.measurable_resampleBelow (ρ) : Measurable (IsEnergyMinimisingPair.resampleBelow ρ) :=

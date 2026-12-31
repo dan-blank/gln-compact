@@ -22,26 +22,5 @@ def IsEnt (u : Terms) (Λ : ℂ → ℂ) : Prop := Differentiable ℂ Λ ∧ (�
   ∀ a : ℝ, ∃ (C : ℝ) (n : ℕ), ∀ s : ℂ, |s.re| ≤ a → ‖Λ s‖ ≤ C * (1 + |s.im|) ^ n
 def HasEntireContinuation (u : Terms) : Prop := ∃ Λ, IsEnt u Λ
 def dirichletCharacterTerms {m : ℕ} (χ : DirichletCharacter ℂ m) : Terms := fun p j => χ (p : ℕ) ^ (j : ℕ)
-def Within (S : Finset Nat.Primes) (m : ℕ) : Prop := m ≠ 0 ∧ ∀ p : Nat.Primes, (p : ℕ) ∣ m → p ∈ S
 def IsRoot (k K : Type) [Field k] [Field K] [Algebra k K] (ℓ : ℕ) : Prop := Module.finrank k K = 2 ∧ ∃ z : K, z ^ 2 = -ℓ ∧ z ∉ Set.range (algebraMap k K)
-open Weights.Statement in
-def HasGalois {K : Type} [Field K] [NumberField K] (α : Sys K) : Prop := ∃ (n : ℕ) (M : Type) (_ : Field M) (_ : NumberField M) (Q : Pl K → Polynomial M)
-  (ρ : Reps 2 K M n) (e : M →+* ℂ) (w : ℕ), IsSystem Q ρ ∧ ∀ᶠ v in cofinite, rootsIn e (Q v) = (α v).map fun z : ℂ => z * (√(ResidueFieldSize v) ^ w : ℝ)
-def pairs {d : ℕ} (t : Fin d → ℝ) (x : ℕ) : Multiset ℂ := ∑ i, {(x : ℂ) ^ (t i * I), (x : ℂ) ^ (-(t i * I))}
-
-structure Twists (d : ℕ) (S : Finset Nat.Primes) (k : Type) [Field k] [NumberField k] : Type 1 where
-  T : Type
-  α : T → Sys k
-  (u u' : T → Terms)
-  C : T → ℝ
-  ε : T → ℂ
-  pos (τ) : 0 < C τ ∧ ε τ ≠ 0
-  zero (τ) : ∀ p ∈ S, u τ p = 0 ∧ u' τ p = 0
-  form (τ) : (∃ f : Form k, ∀ᶠ v in cofinite, Sat v f.φ (α τ v)) ∧ ∀ᶠ p in cofinite, ∀ j : ℕ+, u τ p j = sm (α τ) p j ∧ u' τ p j = u τ p j ∧ conj (u τ p j) = u τ p j
-  pure (τ) : HasGalois (α τ) ∨ ∃ M > 0, 8 ∣ M ∧ ∀ ℓ : ℕ, ℓ.Prime → M ∣ ℓ + 1 → ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : Algebra k K), IsRoot k K ℓ ∧ HasGalois (res K (α τ))
-  fe : ∃ g : ℂ → ℂ, ∀ τ, HasFunctionalEquation₂ (u τ) (u' τ) fun s => ε τ * g s * (C τ : ℂ) ^ s
-  twist (m) (χ : DirichletCharacter ℂ m) : Within S m → ∃ g : ℂ → ℂ, ∀ τ, ∃ c : ℂ, HasFunctionalEquation₂ (dirichletCharacterTerms χ * u τ) (star (dirichletCharacterTerms χ) * u' τ) fun s => c * g s * (C τ : ℂ) ^ s
-  converse (t : ℕ → Fin d → ℝ) (g : ℂ → ℂ) : letI a : Terms := fun p j => ps j (pairs (t p) p)
-    (∀ τ, ∃ Λ, IsEnt (a * u τ) Λ ∧ ∀ s : ℂ, 3 ≤ s.re → Λ (1 - s) = g s * (ε τ * (C τ : ℂ) ^ s) ^ (2 * d) * EulerProductOfTerms (a * u' τ) s) →
-    ∃ Y : RealIsobaricSum k, ∀ᶠ v : Pl k in cofinite, Y.HasIsobaricSatakeParameters v (pairs (t (Ideal.absNorm v.asIdeal).minFac) (Ideal.absNorm v.asIdeal))
 end GeneralLinearForms.Converse

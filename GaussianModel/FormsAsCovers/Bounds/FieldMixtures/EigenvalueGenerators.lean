@@ -1,6 +1,8 @@
 import GaussianModel.FormsAsCovers.Bounds.FieldMixtures.PieceLimit
 import GaussianModel.FormsAsCovers.HallTheorem.Gluing.MarriageTheorem
-import GaussianModel.FormsAsCovers.HallTheorem.ThickModules.WildCokernelBound
+import GaussianModel.AllRanks.Variety.StructureModule
+import GaussianModel.AllRanks.Variety.CommonDenominators
+import GaussianModel.FormsAsCovers.HallTheorem.ThickModules.ClearedDenominators
 
 set_option backward.isDefEq.respectTransparency false
 

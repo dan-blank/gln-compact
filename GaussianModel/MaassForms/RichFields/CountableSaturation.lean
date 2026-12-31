@@ -106,7 +106,4 @@ theorem FieldUltraproduct.exists_ranks [∀ i, Complete (K i)] (F : α → ∀ i
   simpa [Class.uprod_inf_on, sub_eq_zero] using saturated_in (f := fun c B => |rk (E c B) - r c|) (fun a i => (F a i).toClass ⊓ On (S a))
     (fun c => by have := h c; internal) (by simpa [Class.uprod_inf_on] using near)
 
-example (σ : ∀ i, SitedFieldEmbedding (K i) (K i)) (Y : (FieldUltraproduct 𝒰 K).Sub κ) (g) : InternalReal fun B : ℕ → (FieldUltraproduct 𝒰 K).Sub κ =>
-    dist (SitedFieldEmbedding.uprod 𝒰 σ (B 0 ⊔ Y)) (perm g (B 1)) - 2 * rk ((B 2).tens Y) := by internal
-
 end Maass

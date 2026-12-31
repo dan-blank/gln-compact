@@ -28,16 +28,6 @@ theorem MatrixLaw.one_apart [DecidableEq ι] [Nominal β] : (1 : Matrix ι ι E)
 
 theorem Like.copy {c : E} (h : Like a c) (g : 𝔖) : Like a (g • c) := ⟨by simp [h.rks]⟩
 
-theorem exists_like_apart [Nominal β] (a : Matrix ι κ E) (z : β) : ∃ c, Like a c ∧ v c = Mx.v a ∧ c ⫫ z :=
-  let ⟨c, h, e⟩ := exists_like a
-  let ⟨g, p⟩ := exists_apart_copy c z
-  ⟨_, h.copy g, by simpa, p⟩
-
-theorem exists_like_pair (h : a ⫫ b) : ∃ c d : E, c ⫫ d ∧ Like a c ∧ Like b d ∧ v c = Mx.v a ∧ v d = Mx.v b :=
-  let ⟨c, h, e⟩ := exists_like a
-  let ⟨d, k, f, p⟩ := exists_like_apart b c
-  ⟨c, d, p.symm, h, k, e, f⟩
-
 namespace MatrixLaw
 variable [DecidableEq ι] [DecidableEq ι'] {μ' : Type} [Fintype μ'] {d : Matrix ι μ E} {d' : Matrix ι' μ' E}
 

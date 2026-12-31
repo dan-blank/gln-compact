@@ -1,6 +1,6 @@
 module
 public import AbcConjecture.NumberFields.Consequences.PolarisedMaps.LimitSystem
-public import AbcConjecture.NumberFields.Consequences.PreperiodicPoints.Statement
+public import AbcConjecture.NumberFields.Vojta.Statement
 
 @[expose] public section
 
@@ -10,11 +10,5 @@ open Module Real NumberField Matrix AbcVojtaHyperbolicity
 variable {K K' : Type} [Field K] [NumberField K] [Field K'] [NumberField K'] {n : ℕ}
 
 def size (v : InfinitePlace K ⊕ FinitePlace K) (a : K) : ℝ := v.elim (fun v => v a ^ v.mult) fun w => w a
-
-structure Gauge (K : Type) [Field K] [NumberField K] (n : ℕ) where
-  A : InfinitePlace K ⊕ FinitePlace K → Matrix (Fin n) (Fin n) K
-  y : InfinitePlace K ⊕ FinitePlace K → Fin n → ℝ
-  det_ne : ∀ v, (A v).det ≠ 0
-  finite : {v | A v ≠ 1 ∨ y v ≠ 0}.Finite
 
 end AbcNumberFields.Polarised

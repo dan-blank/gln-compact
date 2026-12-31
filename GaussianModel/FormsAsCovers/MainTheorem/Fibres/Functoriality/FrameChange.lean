@@ -69,19 +69,6 @@ theorem near_moved (h : f.support ⊆ {z | |spot z - σ| ≤ 1 / 4}) (x : frames
 theorem IsRapid.moved (w : IsRapid f σ) (x : frames n) : IsRapid (moved x f) (σ - spot (span N x.1)) :=
   ⟨w.1.moved x, near_moved w.2 x, fun e => ⟨_, (w.3 e).choose_spec.moved x⟩⟩
 
-def ChartNet.move (W : ChartNet N Ω c τ) (h : IsMoved c c' τ τ' x) : ChartNet N Ω c' τ' where
-  chart l := (W.chart l).move h
-  bump l := moved x (W.bump l)
-  smooth l := (W.smooth l).moved x
-  mem l _ := W.mem l _
-  core l z ne := (W.core l ne).imp fun g => .imp_left fun e => smul_left_cancel (mark N x.1) (by simp [← e, smul_span, Chart.move, mul_assoc])
-  cover := by
-    obtain ⟨A, pos, M, k⟩ := W.cover
-    refine ⟨_, mul_pos pos (size_pos x.1.1), M, fun y m => (k _ (mul_mem x.2 m)).imp fun l k => ⟨?_, by rw [moved, smul_span, k.2]⟩⟩
-    have := size_pos (x.1.1 * y.1)
-    grw [k.1, Prod.fst_mul, size_mul, mul_assoc]
-  bounded := W.bounded
-
 variable {Z : P → ℝ} {pr pr' : P → Pair n} [NeZero d]
 
 end FormsAsCovers.Summit.Fibres

@@ -64,8 +64,6 @@ theorem le_core_iff : A ≤ core M ↔ sub A ≤ M := (exists_core M).choose_spe
 theorem Within.core_le : M ≲ N → core M ≤ core N := fun ⟨_, h⟩ => by simpa using core.mono h
 theorem core_eq_bot (w : M ≲ ball 0 := by within) : core M = ⊥ := by simpa using w.core_le
 protected theorem Lies.core {S} : Lies S M → On S (core M) := fun ⟨T, l, c, h⟩ => ⟨T, l, c, fun g f => by rw [← core_move, h g f]⟩
-theorem red_core_le_lead (t : ℝ) (M : K.Mod ι) : red (core M) ≤ lead t M := (lead_sub t _).ge.trans (lead_mono le_rfl (sub_core_le M))
-
 def freeRk (M : K.Mod ι) : ℝ := rk (span M) - rk (core M)
 
 @[simp] theorem freeRk_nonneg (M : K.Mod ι) : 0 ≤ freeRk M := sub_nonneg.2 (rk_mono (core_le_span M))

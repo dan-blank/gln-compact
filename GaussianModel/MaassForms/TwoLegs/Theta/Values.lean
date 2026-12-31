@@ -89,43 +89,7 @@ def Big (c : ℝ) : Prop := ∀ᶠ x in Ideles.fine F, ∀ z, ∀ s > 0,
 
 variable [ExactLines]
 
-theorem on_V (b : v ∈ S.B) (p : 0 < s) (c) : On (S.R ∪ S.dial.sites) (S.V v c s) :=
-  (ExactLines.out 𝓦).on_value _ p (by simpa [site] using S.unmarked b) (fun _ => S.P.class_mark S.off _) fun _ => S.P.class_mark (fun _ => S.spec.2.2 _) _
-
-theorem V_unit (b : v ∈ S.B) (p : 0 < s) {u} (m : u ∈ unitsAt F ℓ) (c) : S.V v (c * u) s = S.V v c s :=
-  S.P.box_unitsAt (ExactLines.out 𝓦) _ (S.unmarked b) p m (fun _ h => by rw [S.mem_place.1 h]; simp) c
-
-theorem Θ_unit (b : v ∈ S.B) (p : 0 < s) {u} (m : u ∈ unitsAt F ℓ) (c) : S.Θ v (c * u) s = S.Θ v c s := by
-  simp only [Θ, mul_right_comm c u, S.V_unit b p m]
-
 variable [Boxes]
-
-theorem exists_isTheta (c0 : 0 ≤ c) (big : S.Big c) (t : Q.ideles) : ∃ O, ∀ j : ℤ, ∀ s > 0,
-    IsTheta C emb (fun v => S.μ (t.1 • v)) (height S.integral / modulus t.1) s c (S.R ∪ S.dial.sites) O {v | t.1 • v ∈ S.B}
-      fun v => S.Θ (t.1 • v) (S.idele t * (S.π : Cl F) ^ j) s := by
-  have H := ExactLines.out 𝓦
-  choose! δ p near using Boxes.near 𝓦 S.dial S.P S.off
-  refine ⟨fun ε => {v | t.1 • v ∈ ball ℓ ∧ ‖arch (S.lift (t.1 • v))‖ ≤ δ ε ∧ t.1 • v ∈ S.integral}, fun j s s0 => ?_⟩
-  have cls (m : ℕ) : S.idele t * (S.π : Cl F) ^ j * (S.π : Cl F) ^ m = ↑(S.idele t * S.π ^ (m + j)) := by simp [add_comm _ j, zpow_add, mul_assoc]
-  refine isTheta H S.num_apply S.le S.bridge (S.const Unit) (S.marking.pull t.1) (S.areBoxes t j) s0 (fun _ => S.on_μ _) S.spec.1
-    (((tendsto_zpow _ _ j).eventually big).mono fun _ h => h _ s s0) S.dial S.spec.2.1 c0
-    (fun ε e => (continuous_const_smul t.1).tendsto' 0 0 (smul_zero _) (inter_mem (exists_compact_mem_nhds _).choose_spec.2 (S.small_mem (p ε e))))
-    ((Homeomorph.smul t.1).isClosedEmbedding.tendsto_cocompact S.far) (fun v b _ => S.on_V b s0 _) (fun v b => ?_) fun ε e v b => ?_
-  · filter_upwards [(S.P.tendsto_card_support (tendsto_zpow S.toAutomorphicFormDictionary (S.idele t) j) fun _ => S.lift (t.1 • v)).eventually_const_lt S.P.mass_pos] with m n
-    rw [cls, V, S.P.box_mk H _ (S.unmarked b) s0, H.rk_value _ s0 (by simpa only [Pattern.line_toFun, site, map_zero, mul_zero, add_zero] using S.unmarked b) fun _ => S.P.class_mark S.off _, Marked.mean,
-      expect_congr rfl (g := fun _ => 1 / 2) fun a i => ?_, expect_const (nonempty_iff_ne_empty.2 fun z => by rw [z] at n; simp at n)]
-    obtain ⟨x, y⟩ := S.P.mark_ne_top.1 (Marked.mem_support.1 i)
-    exact (congrArg rk (ite_eq_left y)).trans (S.balanced.rk_eq _ (not_not.1 (mt (S.balanced.eq_top _) x)))
-  filter_upwards [(tendsto_pow S.toAutomorphicFormDictionary (S.idele t * (S.π : Cl F) ^ j)).eventually (near ε e)] with m near a d ⟨close, small, int⟩
-  have top := b _ (smul_sub t.1 _ v ▸ close)
-  have free : S.P.mark (site (S.idele t * S.π ^ (m + j)) (S.lift 0) (S.num a)) = ⊤ := (S.areBoxes t j m a).trans ((ite_eq_left d).trans top)
-  refine ⟨top, (excess_le_dist₂ ..).trans (le_of_eq_of_le ?_ (near _ _ (S.unmarked b) free ?_ s s0))⟩
-  · rw [dist_comm, V, cls, S.P.box_mk H _ free s0]
-    exact congrArg _ (Box.value_affine H _ s0 free one_ne_zero fun x => by simp [site, mul_add]).symm
-  rw [smul_sub, sub_eq_neg_add] at small int
-  rw [show site _ _ _ - _ = site (S.idele t * S.π ^ (m + j)) (S.lift (-(t.1 • v))) (S.num a) by simp only [site, map_zero, map_neg]; abel,
-    mem_small, S.arch_site, S.site_mem_integral]
-  exact ⟨small, d, int⟩
 
 theorem exists_dense : ∃ I : Set S.B, I.Countable ∧ ∀ v : S.B, ∀ ε > 0, ∃ w : I, ∀ᶠ c in fine F, ∀ s > 0, dist (S.V v c s) (S.V w c s) ≤ ε := by
   obtain ⟨I, c, d⟩ := TopologicalSpace.exists_countable_dense S.B

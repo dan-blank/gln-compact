@@ -30,11 +30,6 @@ variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A
 def labelledPlaces {n s : ℕ} (S : Fin n → HPlace k L) (P : Fin s → HPlace k L) : Set (HPlace k L) :=
   Set.range S ∪ Set.range P
 
-def IsRes (l : ℕ) {S₀ S₁ : Set (HPlace k L)} (si : towerGaloisGroup₂ k L A l S₁) (ta : towerGaloisGroup₂ k L A l S₀) :
-    Prop :=
-  ∀ (y : twT k L A l S₀) (y' : twT k L A l S₁), (y' : A) = (y : A) →
-    ((ta y : twT k L A l S₀) : A) = ((si y' : twT k L A l S₁) : A)
-
 structure Fam where
   I : Type
   k : Type

@@ -1,7 +1,7 @@
 import ZilberPink.ShimuraEffective.Statement
 import ZilberPink.Shimura.CanonicalModels.Statements
 import ZilberPink.SiegelEffective.UniformBounds.ConeIdealTree
-import ZilberPink.UniversalFamily.ArithmeticHypotheses.Part01
+import ZilberPink.UniversalFamily.Arithmetic.Part01
 import ZilberPink.ShimuraEffective.SizeBounds.SizeCalculus
 import ZilberPink.Shimura.GaloisOrbits.RationalSubspaceSize
 import ZilberPink.SiegelEffective.EffectiveComplexity.RationalMatrixSpaces
@@ -9,7 +9,7 @@ import ZilberPink.SiegelEffective.EffectiveComplexity.RationalMatrixSpaces
 set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.GaloisOrbits.RationalSubspaceSize
-open Matrix ShimuraZilberPink.L ShimuraZilberPink.LieLatticeDatum
+open Matrix ShimuraZilberPink.LieLatticeDatum
 open MumfordTateComplexity (zq)
 open ShimuraEffective (A Big)
 variable {n R c : ℕ}

@@ -121,7 +121,6 @@ theorem on_D (ψ) : On (T.sites ∪ T'.sites) (T.D T' ψ) :=
   On.of_tendsto (Frames.tendsto_D T T' ψ) (.of_forall fun _ => by
     have a (E) := On.inl (T := T'.sites) (T.on_K E); have b (E) := On.inr (S := T.sites) (T'.on_K E); unfold box; in_class)
 
-theorem D_move (g ψ) : (T.move g).D (T'.move g) ψ = perm g (T.D T' ψ) := Frames.D_emb T T' (perm g) (fun _ => rfl) (fun _ => rfl) ψ
 theorem D_map [Complete k'] (j : SitedFieldEmbedding k k') (ψ) : (T.map j).D (T'.map j) ψ = j (T.D T' ψ) := Frames.D_emb T T' j.toEmb (fun _ => rfl) (fun _ => rfl) ψ
 theorem D_translate (g g' : G) (ψ : Profile G) : (T.translate g).D (T'.translate g') ψ = T.D T' (g • ψ.about g'⁻¹) := Frames.D_translate ..
 theorem D_sub_le (E E' ψ) : (T.sub E).D (T'.sub E') ψ ≤ T.D T' ψ ⊓ (T.K E ⊓ T'.K E') :=

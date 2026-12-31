@@ -48,10 +48,6 @@ def LegalCharts : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (s s' r 
   {κ : Chart σ s s' r | κ.Legal W}.Finite ∧
     Set.ncard {κ : Chart σ s s' r | κ.Legal W} ≤ chartCount (card σ + r) s' W
 
-def SpanBasis : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (s' r' : ℕ) (A : Matrix (Fin s') σ ℚ)
-  (ν : Matrix (Fin r') σ ℚ), (∀ z : σ → ℚ, ∃ y y', z = Matrix.vecMul y A + Matrix.vecMul y' ν) →
-  ∃ span : σ → Fin s' ⊕ Fin r', (Matrix.of fun i j => Sum.elim (fun a => A a i) (fun b => ν b i) (span j)).det ≠ 0
-
 def TangentQuotientsOf : Prop := BoundedLaws → Cramer → TangentQuotients
 
 end AbcNumberFields.Extra.Towers.Gate

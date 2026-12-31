@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FrobeniusCorrespondence.ClosedPairs
+import AnabelianGeometry.Foundations.FieldTheory.RationalFunctionField.ClosureGaloisGroup
+import AnabelianGeometry.Foundations.ProfiniteGroups.ClosedRelations.Defs
 import AnabelianGeometry.Foundations.GaloisRepresentations.CharacterExistence.FrobeniusOnConstants
 
 noncomputable section

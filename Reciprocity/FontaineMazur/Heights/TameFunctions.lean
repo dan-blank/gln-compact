@@ -12,8 +12,6 @@ variable {f g : ℝ → ℝ} {A B C D δ lo : ℝ} {ι : Type} {s : Finset ι} {
 
 namespace Tame
 
-theorem zero : Tame fun _ => 0 := ⟨by simp, by simp⟩
-
 theorem add (hf : Tame f) (hg : Tame g) : Tame fun μ => f μ + g μ :=
   ⟨by simp only [add_div]; exact hf.1.add hg.1, hf.2.add hg.2⟩
 

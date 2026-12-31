@@ -26,7 +26,4 @@ structure IsFieldOfMotives (ι : ℚ_[ℓ] →+* ℂ) (N : Cover Θ Z') (𝒢 : 
 variable (Θ F) in
 def HasFieldsOfMotives : Prop := ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ι : ℚ_[ℓ] →+* ℂ), ∃ (Z : Flow) (N : Cover Θ Z) (𝒢 : Lift Z.ker), IsFieldOfMotives F ι N 𝒢
 
-def FieldOfMotives : Prop := ∃ (L : Lin) (_ : World L) (_ : Sheaves L) (_ : Places L) (Θ : Integers.Theta L) (F : Frobenii Θ.primes),
-  Integers.Large L ∧ Appendix Θ F ∧ (∃ (Z : Flow) (E : Extension Θ F Z), E.Theorems) ∧ HasFieldsOfMotives Θ F
-
 end GaussianFoundations.SlidingFunctions.Consequences

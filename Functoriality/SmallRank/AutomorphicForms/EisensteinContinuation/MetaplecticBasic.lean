@@ -31,20 +31,6 @@ theorem quotientNormSp_rational_mul (γ) (g : GA F S0 n) : quotientNormSp (ιG S
   simp [ιG_mul, mul_assoc]
 theorem measurable_quotientNormSp [NeZero n] : Measurable (quotientNormSp : GA F S0 n → ℝ) :=
   Measurable.iInf fun γ => (continuous_const.add (htA_cont.comp (continuous_const_mul _))).measurable
-theorem one_le_quotientNormLevi (g : NormOneAdelicGL F S0 n) : 1 ≤ quotientNormLevi g := le_ciInf fun γ => by simpa using ht_nonneg _
-theorem measurable_quotientNormLevi [NeZero n] : Measurable (quotientNormLevi : NormOneAdelicGL F S0 n → ℝ) :=
-  Measurable.iInf fun γ => (continuous_const.add (htA_cont.comp (E4.continuous_adelicSiegelLevi.comp
-    ((continuous_const_mul _).comp continuous_subtype_val)))).measurable
-theorem le_mul_quotientNormSp_rpow {a B r : ℝ} {g : GA F S0 n} (h : ∀ γ, a ≤ B * (1 + htA (ιG S0 γ * g)) ^ r) :
-    a ≤ |B| * 2 ^ |r| * quotientNormSp g ^ |r| := by
-  have h1 := one_le_quotientNormSp g
-  obtain ⟨γ, hγ⟩ := exists_lt_of_ciInf_lt (f := fun γ : Sp n F => 1 + htA (ιG S0 γ * g))
-    (show quotientNormSp g < 2 * quotientNormSp g by linarith)
-  have h2 : 1 ≤ 1 + htA (ιG S0 γ * g) := by simpa using ht_nonneg _
-  refine (h γ).trans ?_
-  rw [mul_assoc, ← Real.mul_rpow (by norm_num) (by linarith)]
-  refine mul_le_mul (le_abs_self _) ((Real.rpow_le_rpow_of_exponent_le h2 (le_abs_self r)).trans
-    (Real.rpow_le_rpow (by linarith) hγ.le (abs_nonneg _))) (by positivity) (abs_nonneg _)
 theorem W_G {du w} (h : w ∈ 𝒲 ρ f du) : w ∈ 𝒢 f := ⟨h.1.1, h.2⟩
 theorem genuine_mul_heightFunction {b : ℝ → ℂ} (hb : Continuous b) {φ : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M φ) :
     GenFn C M fun x => b (Real.log (AdelicIwasawaHeight (prH C M x))) * φ x := by
@@ -153,10 +139,6 @@ open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
   {ψ : GlobalAddCharacter F S0} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
   {m : SymplecticMeasureData F S0 n} {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ} {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ}
-theorem W_ind {P : (AdelicMetaplecticGroup C M → ℂ) → Prop} (h1 : ∀ du, ∀ w ∈ 𝒲 ρ f du, P w) (h2 : ∀ a b, P a → P b → P (a + b))
-    {w} (h : w ∈ 𝒲 ρ f false ⊔ 𝒲 ρ f true) : P w := by
-  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 h
-  exact h2 _ _ (h1 _ _ ha) (h1 _ _ hb)
 theorem γH_z (t : ℝ) : γH C M (E2.zA S0 n t) = γH C M 1 := by
   have : (E2.zA (F := F) S0 n t).1.val.det = ((fun _ => Real.exp t ^ n, 1) : RR F S0) := by
     show (Matrix.scalar (Fin n) (HeckeIntegralRelation.eR F S0 t).val).det = _
@@ -167,49 +149,6 @@ theorem γH_z (t : ℝ) : γH C M (E2.zA S0 n t) = γH C M 1 := by
   · exact Finset.prod_congr rfl fun w _ => by
       exact ((C.re w).γψ_pos _ (show 0 < Real.exp t ^ n by positivity)).trans ((C.re w).γψ_pos _ (by simp)).symm
   · exact Finset.prod_congr rfl fun w _ => by simp [evS]
-theorem sec_z [NeZero n] {w} (h : Sec C M ρ false w) (t x) :
-    w (splitCentreElement C M t * x) = Real.exp (((n : ℝ) + 1) / 2 * t) * w x := by
-  obtain ⟨φ, -, e⟩ := h.2.2.2 ((mH C M 1)⁻¹ * x)
-  have e1 := e 1
-  rw [mul_inv_cancel_left] at e1
-  rw [splitCentreElement, mul_assoc, e, e1, γH_z, abDet_z, abDet_one, ← Real.exp_mul]
-  simp only [ex, Bool.false_eq_true, if_false, E2.normOneProjection_splitCentre, E2.normOneProjection_one, Real.one_rpow, mul_comm t]
-  push_cast; ring
-theorem sections (hb : InBddL l) (hρ : l.Cusp ρ) (S : Setup C M)
-    (h : FiniteDimensional ℂ (dataOf m l ε ρ f S).𝒲) : (dataOf m l ε ρ f S).Sections := by
-  have : NeZero n := ⟨by have := S.hn; omega⟩
-  refine ⟨h, fun w hw => W_ind (P := fun w => ∃ B, ∀ x, ‖w x‖ ≤ B * Real.exp (((n : ℝ) + 1) / 2 * Real.log (AdelicIwasawaHeight (prH C M x))))
-    (fun du w hw => ?_) (fun a b ⟨A, hA⟩ ⟨B, hB⟩ => ⟨A + B, fun x => ?_⟩) hw,
-    fun w hw => W_ind (P := fun w => ∀ t x, w (splitCentreElement C M t * x) = Real.exp (((n : ℝ) + 1) / 2 * t) * w x)
-      (fun du w hw => ?_) (fun a b ha hb t x => by simp only [Pi.add_apply, ha, hb, mul_add]) hw⟩
-  · obtain ⟨ρ', h1, h2⟩ := E6.sec_false S.hn hρ hw.1
-    obtain ⟨B, hB⟩ := E4.sec_bd hb h1 h2
-    refine ⟨B, fun x => (hB x).trans_eq ?_⟩
-    rw [Real.rpow_def_of_pos (adelicHeight_pos _), mul_comm (Real.log _)]
-  · exact (norm_add_le _ _).trans ((add_le_add (hA x) (hB x)).trans_eq (add_mul _ _ _).symm)
-  · obtain ⟨ρ', h1, h2⟩ := E6.sec_false S.hn hρ hw.1
-    exact sec_z h2
-theorem godement_metaplectic_data (hs : InSpecL l) (S : Setup C M) : (dataOf m l ε ρ f S).GodementBound₂ := by
-  have : NeZero n := ⟨by have := S.hn; omega⟩
-  intro x hx
-  have hx : ((n : ℝ) + 1) / 2 < x := hx
-  obtain ⟨B, r, h⟩ := inGod S.hn l hs ⟨_, _, S.q ⟨n, S.hn, le_rfl⟩⟩ S.Rp S.hR (x + ((n : ℝ) + 1) / 2) (by linarith)
-  refine ⟨_, _, fun g (s : Finset S.Rp) => le_mul_quotientNormSp_rpow (B := B) (r := r) fun γ => ?_⟩
-  obtain ⟨e, he⟩ := GlobalIntertwining.exists_shift S.hR γ⁻¹
-  refine le_trans (le_of_eq ?_) (h _ (s.map e.toEmbedding))
-  refine (Finset.sum_congr rfl fun r _ => ?_).trans (Finset.sum_map s e.toEmbedding _).symm
-  obtain ⟨a, b, h⟩ := he r
-  show Real.exp (_ * Real.log (AdelicIwasawaHeight (prH C M (liftH C M _ * g)))) = AdelicIwasawaHeight (ιG S0 (e r).1 * _) ^ _
-  have : ιG S0 r.1 * prH C M g = ιG S0 (mS a) * (ιG S0 (nS b) * (ιG S0 (e r).1 * (ιG S0 γ * prH C M g))) := by
-    simp only [← mul_assoc, ← ιG_mul, ← h]; simp
-  rw [Real.rpow_def_of_pos (adelicHeight_pos _), mul_comm, metaplecticProjection_mul, metaplecticProjection_lift, this, E6.adelicHeight_rational_levi_mul,
-    E6.adelicHeight_siegelRadical_mul (rationalEmbedding_mem_adelicUnipotentRadicalSp.2 (mem_siegelRadical_iff.2 ⟨_, rfl⟩))]; rfl
-theorem ineq (hI : WeylHeightInequality S0 n) (S : Setup C M) : (dataOf m l ε ρ f S).HeightWeylInequality := fun u x => by
-  show Real.log (AdelicIwasawaHeight (prH C M ((longWeylElementLift C M)⁻¹ * nH C M u.1 * x))) ≤ -Real.log (AdelicIwasawaHeight (prH C M x))
-  rw [le_neg_iff_add_nonpos_right, ← Real.log_mul (adelicHeight_pos _).ne' (adelicHeight_pos _).ne']
-  refine Real.log_nonpos (mul_pos (adelicHeight_pos _) (adelicHeight_pos _)).le ?_
-  rw [metaplecticProjection_mul, metaplecticProjection_mul, metaplecticProjection_inv, metaplecticProjection_unipotentLift u.2, longWeylElementLift, metaplecticProjection_lift]
-  exact hI _ u.2 _
 theorem siegel (hε : IsEps C M ε) (S : Setup C M) (h1 : ∀ g, ∃ γ j a, InSiegelSetWithMaxRoot S.Ω S.t (ιG S0 γ * g) j a)
     (h2 : ∃ c, ∀ g j a, InSiegelSetWithMaxRoot S.Ω S.t g j a → -c ≤ Real.log (AdelicIwasawaHeight g))
     (h3 : ∃ B c : ℝ, 0 < c ∧ ∀ g j a, InSiegelSetWithMaxRoot S.Ω S.t g j a → 1 + htA g ≤ B * a ^ c)
@@ -224,83 +163,16 @@ theorem siegel (hε : IsEps C M ε) (S : Setup C M) (h1 : ∀ g, ∃ γ j a, InS
     rwa [metaplecticProjection_lift]
   · show quotientNormSp (prH C M _) = _
     rw [metaplecticProjection_lift, quotientNormSp_rational_mul]; rfl
-theorem R_int {h φ : AdelicMetaplecticGroup C M → ℂ} (hh : IsTest f h) (hφ : GenFn C M φ) (x) :
-    Integrable (fun g => h (liftH C M g) * φ (x * liftH C M g)) m.μ := by
-  have := m.haar
-  obtain ⟨K, hK, e⟩ := hh.2.1
-  refine (E4.continuous_mul_lift_of_genuine hh.1 (GlobalIntertwining.gen_left hφ x)).integrable_of_hasCompactSupport
-    (HasCompactSupport.intro hK fun g hg => mul_eq_zero_of_left ?_ _)
-  by_contra h0
-  exact hg (metaplecticProjection_lift (C := C) (M := M) g ▸ e _ h0)
-theorem R_add {h φ φ' : AdelicMetaplecticGroup C M → ℂ} (hh : IsTest f h) (hφ : GenFn C M φ) (hφ' : GenFn C M φ') :
-    Rop m.μ h (φ + φ') = Rop m.μ h φ + Rop m.μ h φ' := funext fun x => by
-  simp only [Rop, Pi.add_apply, mul_add]
-  exact integral_add (R_int hh hφ x) (R_int hh hφ' x)
-theorem R_smul (h φ : AdelicMetaplecticGroup C M → ℂ) (c : ℂ) : Rop m.μ h (c • φ) = c • Rop m.μ h φ := funext fun x => by
-  simp only [Rop, Pi.smul_apply, smul_eq_mul, ← integral_const_mul, mul_left_comm c]
-theorem R_loc [NeZero n] {h : AdelicMetaplecticGroup C M → ℂ} (hh : IsTest f h) : ∃ c, ∀ T (Φ Φ' : AdelicMetaplecticGroup C M → ℂ),
-    (∀ x, T < Real.log (AdelicIwasawaHeight (prH C M x)) → Φ x = Φ' x) → ∀ x, T + c < Real.log (AdelicIwasawaHeight (prH C M x)) →
-      Rop m.μ h Φ x = Rop m.μ h Φ' x := by
-  obtain ⟨K, hK, e⟩ := hh.2.1
-  obtain ⟨c, c0, -, hc⟩ := GodementMeasure.exists_const_mul_HA_le_HA_mul_of_isCompact hK
-  refine ⟨-Real.log c, fun T Φ Φ' hΦ x hx => integral_congr_ae (.of_forall fun g => ?_)⟩
-  by_cases h0 : h (liftH C M g) = 0
-  · simp [h0]
-  have := Real.log_le_log (mul_pos c0 (adelicHeight_pos _)) (hc (prH C M x) _ (e _ h0))
-  rw [Real.log_mul c0.ne' (adelicHeight_pos _).ne', ← metaplecticProjection_mul] at this
-  dsimp only; rw [hΦ _ (by linarith)]
-theorem R_C {h φ : AdelicMetaplecticGroup C M → ℂ} (hφ : φ ∈ 𝒞 ε f) (hG : Rop m.μ h φ ∈ 𝒢 f) : Rop m.μ h φ ∈ 𝒞 ε f :=
-  ⟨hG, fun γ x hγ => by
-    simp only [Rop, mul_assoc γ, hφ.2 γ _ hγ, ← integral_const_mul, mul_left_comm (h _)]⟩
 theorem metaplecticLeviRestriction_add (a b : AdelicMetaplecticGroup C M → ℂ) (x) : metaplecticLeviRestriction (a + b) x = metaplecticLeviRestriction a x + metaplecticLeviRestriction b x :=
   funext fun _ => by simp [metaplecticLeviRestriction, mul_add]
 theorem metaplecticLeviRestriction_smul (c : ℂ) (a : AdelicMetaplecticGroup C M → ℂ) (x) : metaplecticLeviRestriction (c • a) x = c • metaplecticLeviRestriction a x :=
   funext fun _ => by simp [metaplecticLeviRestriction, mul_left_comm]
-theorem D_cont {Φ} (h : Φ ∈ 𝒟 l f) : E4.Gen Φ ∧ ∀ x, Continuous (metaplecticLeviRestriction Φ x) := by
-  refine Submodule.span_induction (fun Φ h => ⟨E4.GenFn.gen h.1.1, fun x => (h.2.2 x).1.1⟩)
-    ⟨E4.GenFn.gen genFn_zero, fun x => continuous_const.congr fun _ => (mul_zero _).symm⟩
-    (fun a b _ _ ha hb => ⟨fun z x hz => by simp [ha.1 z x hz, hb.1 z x hz, mul_add],
-      fun x => metaplecticLeviRestriction_add a b x ▸ (ha.2 x).add (hb.2 x)⟩)
-    (fun c a _ ha => ⟨fun z x hz => by simp [ha.1 z x hz, mul_left_comm],
-      fun x => metaplecticLeviRestriction_smul c a x ▸ (ha.2 x).const_smul c⟩) h
 theorem C2_smul {c : NormOneAdelicGL F S0 n → ℂ} (h : c ∈ C2L l) (a : ℂ) : a • c ∈ C2L l :=
   ⟨h.1.const_smul a, fun γ hγ g => by simp [h.2.1 γ hγ g], h.2.2.1.const_smul a, fun U hU ν E hq g => by
     simp only [Pi.smul_apply, smul_eq_mul, integral_const_mul, h.2.2.2 U hU ν E hq g, mul_zero]⟩
 theorem Rapid.smul {c : NormOneAdelicGL F S0 n → ℂ} (h : Rapid c) (a : ℂ) : Rapid (a • c) := fun r =>
   let ⟨B, hB⟩ := h r
   ⟨‖a‖ * B, fun x => by rw [Pi.smul_apply, norm_smul, mul_assoc]; gcongr; exact hB x⟩
-theorem mul_heightFunction_mem_D {b : ℝ → ℂ} (hb : Continuous b) {Φ} (h : Φ ∈ 𝒟 l f) :
-    (fun x => b (Real.log (AdelicIwasawaHeight (prH C M x))) * Φ x) ∈ 𝒟 l f := by
-  refine Submodule.span_induction (fun Φ h => Submodule.subset_span ⟨mul_heightFunction_mem_ambientSpace hb h.1, fun u hu x => ?_, fun x => ?_⟩)
-    (by simp only [Pi.zero_apply, mul_zero]; exact zero_mem _)
-    (fun a b _ _ ha hb => by simp only [Pi.add_apply, mul_add]; exact add_mem ha hb)
-    (fun c a _ ha => by simp only [Pi.smul_apply, mul_smul_comm]; exact Submodule.smul_mem _ c ha) h
-  · dsimp only; rw [h.2.1 u hu, metaplecticProjection_mul, metaplecticProjection_unipotentLift hu, E6.adelicHeight_siegelRadical_mul hu]
-  · have : metaplecticLeviRestriction (fun x => b (Real.log (AdelicIwasawaHeight (prH C M x))) * Φ x) x = b (Real.log (AdelicIwasawaHeight (prH C M x))) • metaplecticLeviRestriction Φ x :=
-      funext fun a => by
-        simp only [metaplecticLeviRestriction, metaplecticProjection_mul, metaplecticProjection_leviLift, HA_mA_mul_eq_abDet_mul, mem_normOneAdelicGL_iff.1 a.2, one_mul, Pi.smul_apply, smul_eq_mul, mul_left_comm]
-    rw [this]; exact ⟨C2_smul (h.2.2 x).1 _, (h.2.2 x).2.smul _⟩
-set_option synthInstance.maxHeartbeats 80000 in
-theorem D_inj {Φ} (h : Φ ∈ 𝒟 l f) (h0 : ∀ x, metaplecticLeviRestriction Φ x =ᵐ[l.m.μ.restrict l.m.D] 0)
-    (hΓ : ∀ x, ∀ γ ∈ (ΓL F S0 _).subgroupOf (G1 F S0 _), ∀ g, metaplecticLeviRestriction Φ x (γ * g) = metaplecticLeviRestriction Φ x g) : Φ = 0 := by
-  have := l.m.haar
-  funext x
-  have hc := ((D_cont h).2 ((mH C M 1)⁻¹ * x))
-  have h1 : ∫⁻ g, ‖metaplecticLeviRestriction Φ ((mH C M 1)⁻¹ * x) g‖ₑ ∂l.m.μ = 0 := by
-    rw [IsFundamentalDomain.lintegral_eq_tsum'' l.m.fd]
-    refine ENNReal.tsum_eq_zero.2 fun γ => (lintegral_congr_ae ((h0 ((mH C M 1)⁻¹ * x)).mono fun y hy => ?_)).trans lintegral_zero
-    show ‖metaplecticLeviRestriction Φ _ (γ.1 * y)‖ₑ = 0
-    rw [hΓ _ _ γ.2, hy]; simp
-  have h2 : metaplecticLeviRestriction Φ ((mH C M 1)⁻¹ * x) = 0 := by
-    refine (hc.ae_eq_iff_eq l.m.μ continuous_zero).1 ?_
-    filter_upwards [(lintegral_eq_zero_iff hc.measurable.enorm).1 h1] with g hg
-    exact enorm_eq_zero.1 hg
-  simpa [metaplecticLeviRestriction, γH_ne] using congrFun h2 1
-theorem D_Γ {Φ} (h : Φ ∈ 𝒟 l f) :
-    ∀ x, ∀ γ ∈ (ΓL F S0 _).subgroupOf (G1 F S0 _), ∀ g, metaplecticLeviRestriction Φ x (γ * g) = metaplecticLeviRestriction Φ x g :=
-  Submodule.span_induction (fun Φ h x => (h.2.2 x).1.2.1) (fun _ _ _ _ => by simp [metaplecticLeviRestriction])
-    (fun a b _ _ ha hb x γ hγ g => by simp [metaplecticLeviRestriction_add, ha x γ hγ, hb x γ hγ])
-    (fun c a _ ha x γ hγ g => by simp [metaplecticLeviRestriction_smul, ha x γ hγ]) h
 theorem sec_res {du w} (h : Sec C M ρ du w) (x) : ∃ φ ∈ ρ, metaplecticLeviRestriction w x =
     fun a => ex φ (if du then (starGL a.1.1, starGL a.1.2) else a.1) := by
   obtain ⟨φ, hφ, e⟩ := h.2.2.2 x
@@ -321,22 +193,6 @@ theorem W_D [NeZero n] (hn : 1 ≤ n) (hr : CuspFormsRapidDecay l) (hρ : l.Cusp
     have := (hr ρ' h1 φ hφ (e ▸ E4.kFinite_Psi_of_mem_maximalCompact h2 hk) (pj a)).smul (γH C M a * E4.ad (E4.rh n) a)
     convert this using 2 with t
     simp [E2.ex_coe]
-theorem W_orth [NeZero n] (hn : 1 ≤ n) (hρ : l.Cusp ρ) {w : AdelicMetaplecticGroup C M → ℂ} (h : w ∈ 𝒲 ρ f false ⊔ 𝒲 ρ f true) (x) {c}
-    (hc : c ∈ 𝒵 l ρ) : ∫ a in l.m.D, metaplecticLeviRestriction w x a * starRingEnd ℂ (c a) ∂l.m.μ = 0 := by
-  have k : ∀ a : NormOneAdelicGL F S0 n → ℂ, MemLp a 2 (l.m.μ.restrict l.m.D) →
-      Integrable (fun t => a t * starRingEnd ℂ (c t)) (l.m.μ.restrict l.m.D) := fun a ha =>
-    ha.integrable_mul hc.1.2.2.1.star
-  refine (W_ind (P := fun w => MemLp (metaplecticLeviRestriction w x) 2 (l.m.μ.restrict l.m.D) ∧
-    ∫ a in l.m.D, metaplecticLeviRestriction w x a * starRingEnd ℂ (c a) ∂l.m.μ = 0) (fun du w hw => ⟨?_, ?_⟩)
-    (fun a b ha hb => ⟨metaplecticLeviRestriction_add a b x ▸ ha.1.add hb.1, ?_⟩) h).2
-  · obtain ⟨ρ', h1, h2⟩ := E6.sec_false hn hρ hw.1
-    obtain ⟨φ, hφ, e⟩ := sec_res h2 x
-    simp only [Bool.false_eq_true, if_false, E2.ex_coe] at e
-    exact e ▸ (h1.1.1 hφ).2.2.1
-  · obtain ⟨φ, hφ, e⟩ := sec_res hw.1 x
-    rw [e]; exact hc.2.2 φ hφ du
-  · simp only [metaplecticLeviRestriction_add, Pi.add_apply, add_mul]
-    rw [integral_add (k _ ha.1) (k _ hb.1), ha.2, hb.2, add_zero]
 end EisensteinContinuation.C
 end
 end
@@ -471,9 +327,6 @@ theorem T_int {du} (hf : Sec C M ρ du f) {U : Type} [MeasurableSpace U] {ν : M
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finsupp.sum]
   rw [this]
   exact sum_mem fun j _ => Submodule.smul_mem _ _ (a j)
-theorem T_closed {du} (hf : Sec C M ρ du f) : IsClosed (𝒯 f : Set (MetaplecticMaximalCompact C M → ℂ)) :=
-  have := T_fd hf
-  Submodule.closed_of_finiteDimensional _
 theorem levelThetaFixedPoints_fd {du} (hf : Sec C M ρ du f) {φ} (h : IsFixedByIdempotent f φ) : FiniteDimensional ℂ (E4.CompactTranslateSpan φ) := by
   obtain ⟨k, τ, c, a, b⟩ := exists_lagrange_interpolation_kType hf
   have := FiniteDimensional.span_of_finite ℂ (Set.finite_range
@@ -488,45 +341,6 @@ theorem levelThetaFixedPoints_fd {du} (hf : Sec C M ρ du f) {φ} (h : IsFixedBy
   dsimp only
   rw [this]
   exact sum_mem fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
-theorem inSect (hn : 1 ≤ n) : InSect C M := by
-  classical
-  choose θ h1 h2 _ using fun g => exists_θ hn (liftH C M g)
-  let q : GA F S0 n → GA F S0 n → ℂ := fun g y => θ g (liftH C M y) * θ g (liftH C M y)
-  have hq : ∀ g, Continuous (q g) := fun g => E4.continuous_mul_lift_of_genuine (h1 g) (h1 g)
-  obtain ⟨s, s1, s2⟩ := TopologicalSpace.countable_cover_nhds (f := fun g => {y | q g y ≠ 0})
-    fun g => (isOpen_ne_fun (hq g) continuous_const).mem_nhds (by simp [q, h2])
-  obtain ⟨e, rfl⟩ := s1.exists_eq_range (by
-    obtain ⟨g, hg, -⟩ := Set.mem_iUnion₂.1 (s2 ▸ Set.mem_univ (1 : GA F S0 n)); exact ⟨g, hg⟩)
-  have ex : ∀ y, ∃ i, q (e i) y ≠ 0 := fun y => by
-    obtain ⟨_, ⟨i, rfl⟩, h⟩ := Set.mem_iUnion₂.1 (s2 ▸ Set.mem_univ y); exact ⟨i, h⟩
-  obtain ⟨w0⟩ : Nonempty (InfinitePlace F) := inferInstance
-  let z : AdelicMetaplecticGroup C M := ((Pi.mulSingle w0 (C.re w0).zz, 1), 1)
-  have z1 : prH C M z = 1 := Prod.ext (Prod.ext (funext fun w => by
-    by_cases h : w = w0
-    · subst h; simpa [prH, SemilocalMetaplecticCovers.pr, z] using ((C.re w).ker _).2 (.inr rfl)
-    · simp [prH, SemilocalMetaplecticCovers.pr, z, h]) (funext fun v => map_one _)) rfl
-  have z2 : E4.eR z.1 * E4.eF z.2 = -1 := by
-    have : (C.re w0).zz ≠ 1 := fun h => by
-      have := E4.realTheta_center_mul (C.re w0) 1
-      rw [h, one_mul, E4.θr_one] at this; norm_num at this
-    rw [E4.eR, Finset.prod_eq_single w0 (fun w _ h => by simp [z, h]) (by simp)]
-    simp [z, E4.sg, this]
-  have key : ∀ i y, ∃ x, prH C M x = y ∧ θ (e i) x = q (e i) y ^ (2⁻¹ : ℂ) := fun i y => by
-    rcases mul_self_eq_mul_self_iff.1 (show θ (e i) (liftH C M y) * _ = q (e i) y ^ (2⁻¹ : ℂ) * _ by
-      rw [← sq (_ ^ _), Complex.cpow_ofNat_inv_pow]) with h | h
-    · exact ⟨_, metaplecticProjection_lift _, h⟩
-    · exact ⟨z * liftH C M y, by rw [metaplecticProjection_mul, z1, one_mul, metaplecticProjection_lift], by
-        rw [E4.GenFn.gen (h1 _) _ _ z1, z2, h]; simp⟩
-  choose σ k1 k2 using key
-  refine ⟨fun y => σ (Nat.find (ex y)) y, fun y => k1 _ _, fun φ hφ => ?_⟩
-  have : (fun y => φ (σ (Nat.find (ex y)) y)) = fun y => (fun i y => φ (liftH C M y) * θ (e i) (liftH C M y) /
-      q (e i) y ^ (2⁻¹ : ℂ)) (Nat.find (ex y)) y := funext fun y => by
-    dsimp only
-    rw [(E4.GenFn.gen hφ).mul_eq (E4.GenFn.gen (h1 _)) (y := σ (Nat.find (ex y)) y) (by rw [k1, metaplecticProjection_lift]), k2,
-      mul_div_cancel_right₀ _ (by simpa using Nat.find_spec (ex y))]
-  rw [this]
-  exact Measurable.find (fun i => (E4.continuous_mul_lift_of_genuine hφ (h1 _)).measurable.div ((hq _).measurable.pow_const _))
-    (fun i => (isOpen_ne_fun (hq _) continuous_const).measurableSet) ex
 end EisensteinContinuation.C
 end
 end
@@ -540,228 +354,11 @@ open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
   {ψ : GlobalAddCharacter F S0} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
   {m : SymplecticMeasureData F S0 n} {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ} {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ}
-theorem exists_facts (hn : 1 ≤ n) (hε : IsEps C M ε) (I : MetaplecticHypotheses m l ε) (hρ : l.Cusp ρ) {du} (hf : Sec C M ρ du f)
-    {Rp} (hR : IsRepsP Rp) : ∃ S : Setup C M, S.Rp = Rp ∧ (dataOf m l ε ρ f S).Facts := by
-  have : NeZero n := ⟨by omega⟩
-  obtain ⟨Ω, t, s1, s2, s3, s4, s5, s6⟩ := I.S hn
-  choose ν E q using I.Q
-  obtain ⟨σ, hσ⟩ := I.sect
-  let S : Setup C M := ⟨hn, Rp, hR, ν, E, q, σ, hσ, Ω, s1, t, s2⟩
-  obtain ⟨r1, r2, r3, r4, r5⟩ := I.routine ρ hρ du f hf S
-  obtain ⟨c1, c2, c3, c4, c5⟩ := I.conv ρ hρ du f hf S
-  obtain ⟨b1, b2, b3⟩ := I.bound ρ hρ du f hf S
-  obtain ⟨l1, l2⟩ := I.levi ρ hρ du f hf S
-  refine ⟨S, rfl, basic hε I.meas S r1 r2 r3, sections I.bdd hρ S (I.fd ρ hρ du f hf S), godement_metaplectic_data I.spec S, ineq I.I S,
-    siegel hε S s3 s4 s5 s6, ⟨fun h φ a φ' b => R_add h.2 a.1 b.1, fun h c φ => R_smul _ _ _, c1,
-      fun h φ a => R_C a (c1 h φ a.1), c2, fun h => R_loc h.2, b1, b2, c3, c4, I.approx ρ hρ du f hf S, c5, b3⟩,
-    I.D ρ hρ du f hf S, I.bruhatConstantTerms₂ ρ hρ du f hf S, isFiniteMeasure_restrict.2 I.spec.2.1.ne, one_le_quotientNormLevi,
-    measurable_quotientNormLevi.aemeasurable, fun a => ?_, r4, r5, fun c hc => ⟨hc.1.1.aestronglyMeasurable, hc.2.1⟩,
-    fun w hw x c hc => W_orth hn hρ hw x hc, sup_le (fun _ => W_D hn I.rapidDecay₂ hρ) fun _ => W_D hn I.rapidDecay₂ hρ,
-    fun s Φ h => mul_heightFunction_mem_D (b := fun t => Complex.exp (s * t)) (by fun_prop) h,
-    fun Φ h x => ((D_cont h).2 x).aestronglyMeasurable, fun Φ h h0 => D_inj h h0 (D_Γ h), l1, l2⟩
-  show ‖(γH C M _)⁻¹‖ ≤ 1
-  rw [norm_inv, γH_norm, inv_one]
-theorem dataOf_flatSection (S : Setup C M) (s : ℂ) (w) : (dataOf m l ε ρ f S).flatSection s w = fl C M s w := funext fun x => by
-  show Complex.exp (s * (Real.log (AdelicIwasawaHeight (prH C M x)) : ℝ)) * w x = _
-  rw [fl, Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.2 (adelicHeight_pos _).ne'),
-    Complex.ofReal_log (adelicHeight_pos _).le, mul_comm s]
-theorem self_W {du} (hf : Sec C M ρ du f) : f ∈ 𝒲 ρ f du :=
-  ⟨hf, fun x => Submodule.subset_span ⟨(x, ⟨1, by rw [metaplecticProjection_one]; exact one_mem_KA⟩), funext fun k => by simp [onK, rt]⟩⟩
-theorem inEis_of (hA : EisensteinConvergence) (hH : EisensteinContinuation₂) : StInEis := by
-  intro F _ _ _ S0 n ψ M C m l ε hn hε I ρ hρ Rp hR ν E hq
-  refine ⟨fun du f hf => ⟨((n : ℝ) + 1) / 2, fun s hs x => ?_⟩, fun f hf => ?_⟩
-  · obtain ⟨S, rfl, h⟩ := exists_facts hn hε I hρ hf hR
-    have := hA _ _ h f (by
-      cases du
-      · exact Submodule.mem_sup_left (self_W hf)
-      · exact Submodule.mem_sup_right (self_W hf)) s hs x
-    rw [dataOf_flatSection] at this
-    exact this
-  · obtain ⟨S, rfl, h⟩ := exists_facts hn hε I hρ hf hR
-    obtain ⟨D, Et, k, μ, f', X, h1, h2, h3, h4, h5, h6⟩ := hH _ _ h f (self_W hf)
-    obtain rfl : ν = S.ν ⟨n, S.hn, le_rfl⟩ := hq.meas_eq (S.q ⟨n, S.hn, le_rfl⟩)
-    simp only [dataOf_flatSection] at h5 h6
-    refine ⟨D, Et, k, μ, f', X, h1, h2, fun j => ⟨(h3 j).1, (show f' j ∈ 𝒲 ρ f true from (h3 j).2).1⟩, fun x s => ?_, fun s => ?_, fun s => ?_,
-      fun s hs x => ⟨congrFun (h5 s hs).1 x, (h5 s hs).2.1 x, ?_⟩, fun s hs x => ?_⟩
-    · obtain ⟨δ, d0, a, -⟩ := h4 s
-      exact (a x).differentiableAt (Metric.ball_mem_nhds _ d0)
-    · obtain ⟨δ, d0, -, a, -⟩ := h4 s
-      exact (a s (Metric.mem_ball_self d0)).1.1
-    · obtain ⟨δ, d0, -, -, B, r, a⟩ := h4 s
-      refine ⟨|B|, |r|, Filter.mem_of_superset (Metric.ball_mem_nhds _ d0) fun t ht x => (a t ht x).trans ?_⟩
-      have := one_le_quotientNormSp (prH C M x)
-      exact mul_le_mul (le_abs_self _) ((Real.rpow_le_rpow_of_exponent_le this (le_abs_self r)).trans
-        (Real.rpow_le_rpow (by linarith) (quotientNormSp_le_one_add_height _) (abs_nonneg _))) (Real.rpow_nonneg (by exact zero_le_one.trans this) _)
-        (abs_nonneg _)
-    · have := congrFun (h5 s hs).2.2 x
-      rw [Finset.sum_apply] at this
-      exact this
-    · have := congrFun (h6 s hs) x
-      rw [Finset.sum_apply] at this
-      exact this
-end EisensteinContinuation.C
-end
-end
-section
-open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace EisensteinContinuation.C
-open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-  {ψ : GlobalAddCharacter F S0} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
-  {m : SymplecticMeasureData F S0 n} {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ} {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ}
-theorem nrm_pow_le (g : GA F S0 n) (r : ℝ) : quotientNormSp g ^ r ≤ (1 + htA g) ^ |r| :=
-  (Real.rpow_le_rpow_of_exponent_le (one_le_quotientNormSp g) (le_abs_self r)).trans
-    (Real.rpow_le_rpow (zero_le_one.trans (one_le_quotientNormSp g)) (quotientNormSp_le_one_add_height _) (abs_nonneg _))
-theorem C_closed [NeZero n] {du} (hf : Sec C M ρ du f) {φ : AdelicMetaplecticGroup C M → ℂ} {r : ℝ}
-    (h : ∀ δ > (0 : ℝ), ∃ φ' ∈ 𝒞 ε f, ∀ x, ‖(φ - φ') x‖ ≤ δ * quotientNormSp (prH C M x) ^ r) : φ ∈ 𝒞 ε f := by
-  have cl : φ ∈ closure (𝒞 ε f : Set (AdelicMetaplecticGroup C M → ℂ)) := by
-    choose! g h1 h2 using h
-    refine mem_closure_of_tendsto (b := 𝓝[>] (0 : ℝ)) (f := g) (tendsto_pi_nhds.2 fun x => ?_)
-      (eventually_nhdsWithin_of_forall h1)
-    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero' (.of_forall fun _ => norm_nonneg _)
-      (eventually_nhdsWithin_of_forall fun δ hδ => (norm_sub_rev _ _).trans_le (h2 δ hδ x)) ?_)
-    simpa using (tendsto_nhdsWithin_of_tendsto_nhds (s := Set.Ioi (0 : ℝ)) (a := 0) tendsto_id).mul_const (quotientNormSp (prH C M x) ^ r)
-  have eq : ∀ (a b : AdelicMetaplecticGroup C M) (c : ℂ), (∀ φ' ∈ 𝒞 ε f, φ' a = c * φ' b) → φ a = c * φ b := fun a b c e =>
-    closure_minimal (t := {φ : AdelicMetaplecticGroup C M → ℂ | φ a = c * φ b}) e (isClosed_eq (by fun_prop) (by fun_prop)) cl
-  refine ⟨mem_G hf (fun z x hz => eq _ _ _ fun φ' e => E4.GenFn.gen e.1.1 z x hz) (fun x => ?_) fun x =>
-    closure_minimal (t := (fun φ => onK φ x) ⁻¹' 𝒯 f) (fun φ' e => e.1.2 x)
-      ((T_closed hf).preimage (continuous_pi fun k => continuous_apply _)) cl,
-    fun γ x hγ => eq _ _ _ fun φ' e => e.2 γ x hγ⟩
-  let B : (∀ w, (C.re w).G) → ℝ := fun y => (1 + htA (prH C M (x * ((y, 1), 1)))) ^ |r|
-  have B0 : ∀ y, 0 < B y := fun y => Real.rpow_pos_of_pos (add_pos_of_pos_of_nonneg one_pos (ht_nonneg _)) _
-  have Bc : Continuous fun y => (B y : ℂ) := Complex.continuous_ofReal.comp
-    ((continuous_const.add (htA_cont.comp (continuous_metaplecticProjection_mul_real x))).rpow_const fun _ => .inr (abs_nonneg _))
-  have B1 : ∀ y, (B y : ℂ) ≠ 0 := fun y => Complex.ofReal_ne_zero.2 (B0 y).ne'
-  have : Continuous fun y => φ (x * ((y, 1), 1)) / B y := by
-    refine continuous_of_uniform_approx_of_continuous fun u hu => ?_
-    obtain ⟨δ, d0, hδ⟩ := Metric.mem_uniformity_dist.1 hu
-    obtain ⟨φ', a, b⟩ := h (δ / 2) (by positivity)
-    refine ⟨fun y => φ' (x * ((y, 1), 1)) / B y, (a.1.1.2.1 x).div Bc B1, fun y => hδ ?_⟩
-    rw [dist_eq_norm, ← sub_div, norm_div, Complex.norm_real, Real.norm_of_nonneg (B0 y).le, div_lt_iff₀ (B0 y)]
-    refine ((b _).trans (mul_le_mul_of_nonneg_left (nrm_pow_le _ r) (by positivity))).trans_lt ?_
-    exact mul_lt_mul_of_pos_right (by linarith) (B0 y)
-  exact (this.mul Bc).congr fun y => div_mul_cancel₀ _ (B1 y)
-def IsTh (θ : AdelicMetaplecticGroup C M → ℂ) : Prop := GenFn C M θ ∧
-    (∀ a x, θ (mH C M a * x) = (γH C M a)⁻¹ * (abDet a ^ (1 / 2 : ℝ) : ℝ) * θ x) ∧
-    ∀ u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n), ∀ x, θ (nH C M u * x) = θ x
-theorem exists_th (hn : 1 ≤ n) (t : AdelicMetaplecticGroup C M) : ∃ θ, IsTh θ ∧ θ t = 1 :=
-  let ⟨θ, a, b, c⟩ := exists_θ hn t; ⟨θ, ⟨a, c⟩, b⟩
-def dsc (φ θ : AdelicMetaplecticGroup C M → ℂ) (g : GA F S0 n) : ℂ := φ (liftH C M g) * θ (liftH C M g)
-theorem descendedProduct_proj {φ θ : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M φ) (h' : GenFn C M θ) (x) : dsc φ θ (prH C M x) = φ x * θ x :=
-  (E4.GenFn.gen h).mul_eq (E4.GenFn.gen h') (metaplecticProjection_lift _)
-theorem continuous_dsc_of_genFn {φ θ : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M φ) (h' : GenFn C M θ) : Continuous (dsc φ θ) := E4.continuous_mul_lift_of_genuine h h'
-theorem constantTerm_integrand_eq_descendedProduct {φ θ : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M φ) (hθ : IsTh θ) {j} (hj : j ≤ n) {u : GA F S0 n}
-    (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n j)) (y) :
-    (γH C M (lev u))⁻¹ * φ (uH C M u * y) * θ y = dsc φ θ (u * prH C M y) := by
-  conv_rhs => rw [← prH_uH_eq_of_mem_radA (C := C) (M := M) hj hu, ← metaplecticProjection_mul, descendedProduct_proj h hθ.1]
-  rw [show θ (uH C M u * y) = _ from by
-    rw [uH, mul_assoc, hθ.2.1, hθ.2.2 _ (lev_spec hj hu).2, GlobalIntertwining.abDet_N (lev_spec hj hu).1]]
-  simp only [Real.one_rpow, Complex.ofReal_one]; ring
-theorem continuous_constantTerm_integrand (hn : 1 ≤ n) {φ : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M φ) {j} (hj : j ≤ n) (y) :
-    Continuous fun u : adelicUnipotentRadicalSp (F := F) S0 (maximalParabolicWeight n j) => (γH C M (lev u.1))⁻¹ * φ (uH C M u.1 * y) := by
-  obtain ⟨θ, a, b⟩ := exists_th hn y
-  refine ((continuous_dsc_of_genFn h a.1).comp (continuous_subtype_val.mul (continuous_const (y := prH C M y)))).congr fun u => ?_
-  exact (constantTerm_integrand_eq_descendedProduct h a hj u.2 y).symm.trans (by rw [b, mul_one])
 def cT (S : Setup C M) (j : MaximalParabolicIndex n) (φ : AdelicMetaplecticGroup C M → ℂ) (x : AdelicMetaplecticGroup C M) : ℂ :=
   ∫ u in S.E j, (γH C M (lev u.1))⁻¹ * φ (uH C M u.1 * x) ∂S.ν j
-theorem cT_mul_eq_integral_dsc (S : Setup C M) (j) {φ θ : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M φ) (hθ : IsTh θ) (y) :
-    cT S j φ y * θ y = ∫ u in S.E j, dsc φ θ (u.1 * prH C M y) ∂S.ν j := by
-  rw [cT, ← integral_mul_const]
-  exact integral_congr_ae (.of_forall fun u => constantTerm_integrand_eq_descendedProduct h hθ j.2.2 u.2 y)
-theorem avg_cont (S : Setup C M) (j) {D : GA F S0 n → ℂ} (hD : Continuous D) :
-    Continuous fun g => ∫ u in S.E j, D (u.1 * g) ∂S.ν j :=
-  have := locallyCompactSpace_closed_subgroup (isClosed_adelicRadicalSp (S0 := S0) (maximalParabolicWeight n j.1))
-  ConstantTermBlocks.SymplecticTransfer.IsQ.cont (S.q j) (hD.comp ((continuous_subtype_val.comp continuous_snd).mul continuous_fst))
-theorem constantTerm_mem_ambientSpace {du} (hf : Sec C M ρ du f) (S : Setup C M) (j) {φ} (h : φ ∈ 𝒢 f) : cT S j φ ∈ 𝒢 f := by
-  refine mem_G hf (fun z x hz => ?_) (fun x => continuous_iff_continuousAt.2 fun y => ?_) fun x => ?_
-  · simp only [cT, smul_eq_mul, ← integral_const_mul]
-    refine integral_congr_ae (.of_forall fun u => ?_)
-    dsimp only
-    rw [← mul_assoc _ z, E4.ker_comm hz, mul_assoc z, E4.GenFn.gen h.1 _ _ hz, smul_eq_mul, mul_left_comm]
-  · obtain ⟨θ, a, b⟩ := exists_th S.hn (x * ((y, 1), 1))
-    have c1 := (avg_cont S j (continuous_dsc_of_genFn h.1 a.1)).comp (continuous_metaplecticProjection_mul_real x)
-    have c2 := a.1.2.1 x
-    refine (c1.continuousAt.div c2.continuousAt (by simp [b])).congr ?_
-    filter_upwards [(c2.continuousAt (x := y)).eventually_ne (y := 0) (by simp [b])] with t ht
-    simp only [Pi.div_apply, Function.comp, ← cT_mul_eq_integral_dsc S j h.1 a, mul_div_cancel_right₀ _ ht]
-  · have e := T_int hf (ν := (S.ν j).restrict (S.E j))
-      (g := fun u : adelicUnipotentRadicalSp (F := F) S0 (maximalParabolicWeight n j.1) => (γH C M (lev u.1))⁻¹ • onK φ (uH C M u.1 * x))
-      (fun u => Submodule.smul_mem _ _ (h.2 _)) (fun k => by
-        simpa only [onK, mul_assoc, Pi.smul_apply, smul_eq_mul, IntegrableOn] using
-          (S.q j).integrableOn (continuous_constantTerm_integrand S.hn h.1 j.2.2 (x * k.1)))
-    simp only [onK, mul_assoc, Pi.smul_apply, smul_eq_mul] at e
-    exact e
-theorem leviRestriction_constantTerm_eq_integral (S : Setup C M) (j) {φ θ : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M φ) (hθ : IsTh θ) {x} (hx : θ x = 1)
-    (a : NormOneAdelicGL F S0 n) : metaplecticLeviRestriction (cT S j φ) x a = ∫ u in S.E j, dsc φ θ (u.1 * (mA a.1 * prH C M x)) ∂S.ν j := by
-  rw [← metaplecticProjection_leviLift (C := C) (M := M), ← metaplecticProjection_mul, ← cT_mul_eq_integral_dsc S j h hθ, hθ.2.1, hx, mem_normOneAdelicGL_iff.1 a.2, metaplecticLeviRestriction]
-  simp [mul_comm]
-theorem continuous_leviRestriction_constantTerm (S : Setup C M) (j) {φ : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M φ) (x) : Continuous (metaplecticLeviRestriction (cT S j φ) x) := by
-  obtain ⟨θ, a, b⟩ := exists_th S.hn x
-  rw [funext (leviRestriction_constantTerm_eq_integral S j h a b)]
-  exact (avg_cont S j (continuous_dsc_of_genFn h a.1)).comp ((E4.continuous_adelicSiegelLevi.comp continuous_subtype_val).mul continuous_const)
 theorem adelicLevi_rational₂ (γ : GL (Fin n) F) : (mA (rationalToAdelicGL₃ γ) : GA F S0 n) = ιG S0 (mS γ) := by
   refine Prod.ext (Prod.ext (funext fun w => ?_) (funext fun w => ?_)) ?_ <;>
     simp only [mA, ιG, toLocalProductGroup, spMap_siegelLevi] <;> rfl
-theorem exists_norm_leviRestriction_constantTerm_le (hε : IsEps C M ε) (S : Setup C M) (r : ℝ) (x : AdelicMetaplecticGroup C M) : ∃ c r' : ℝ, ∀ φ ∈ 𝒞 ε f, ∀ B,
-    (∀ y, ‖φ y‖ ≤ B * quotientNormSp (prH C M y) ^ r) → ∀ a,
-      ‖metaplecticLeviRestriction (cT S ⟨n, S.hn, le_rfl⟩ φ) x a‖ ≤ c * B * quotientNormLevi a ^ r' := by
-  have : NeZero n := ⟨by have := S.hn; omega⟩
-  have := locallyCompactSpace_closed_subgroup (isClosed_adelicRadicalSp (S0 := S0) (maximalParabolicWeight n n))
-  have q : IsQ (ΓG S0 n) (adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) _ _ := S.q ⟨n, S.hn, le_rfl⟩
-  obtain ⟨K, hK, hE⟩ := ConstantTermBlocks.SymplecticTransfer.IsQ.ae q
-  obtain ⟨c1, h1⟩ := htA_bdd (hK.image continuous_subtype_val)
-  obtain ⟨c, c0, hc⟩ : ∃ c : ℝ, 1 ≤ c ∧ ∀ u ∈ K, ∀ g : GA F S0 n,
-      1 + htA (u.1 * (g * prH C M x)) ≤ c * (1 + htA g) := by
-    obtain ⟨A, A0, hA⟩ : ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : GA F S0 n, htA (a * b) ≤ A * (htA a * htA b) :=
-      ⟨_, by positivity, htA_mul⟩
-    refine ⟨1 + A * (|c1| * (A * htA (prH C M x))), by
-      have := ht_nonneg (prH C M x); simp only [le_add_iff_nonneg_right]; positivity, fun u hu g => ?_⟩
-    have e1 := (hA u.1 _).trans (mul_le_mul_of_nonneg_left (mul_le_mul ((h1 _ ⟨u, hu, rfl⟩).trans (le_abs_self _))
-      (hA g (prH C M x)) (ht_nonneg _) (abs_nonneg _)) A0)
-    have := ht_nonneg (prH C M x)
-    have := ht_nonneg g
-    have : 0 ≤ A * (|c1| * (A * htA (prH C M x))) := by positivity
-    nlinarith
-  refine ⟨(c * 2) ^ |r|, |r|, fun φ hφ B hB a => ?_⟩
-  have B0 : 0 ≤ B := nonneg_of_mul_nonneg_left ((norm_nonneg _).trans (hB 1))
-    (Real.rpow_pos_of_pos (one_pos.trans_le (one_le_quotientNormSp _)) _)
-  have h2 := one_le_quotientNormLevi a
-  obtain ⟨γ, hγ⟩ := exists_lt_of_ciInf_lt (f := fun γ : GL (Fin n) F => 1 + htA (mA (rationalToAdelicGL₃ γ * a.1)))
-    (show quotientNormLevi a < 2 * quotientNormLevi a by linarith)
-  let G : GA F S0 n → ℂ := fun g => (‖φ (liftH C M g)‖ : ℝ)
-  have GΓ : ∀ δ ∈ ΓG S0 n, ∀ g, G (δ * g) = G g := fun δ hδ g => by
-    obtain ⟨δ, rfl⟩ := mem_ΓG.1 hδ
-    exact congrArg Complex.ofReal (C_norm hε hφ δ (by rw [metaplecticProjection_lift, metaplecticProjection_lift]))
-  have m1 : mA (rationalToAdelicGL₃ γ) ∈ ΓG S0 n := mem_ΓG.2 ⟨_, (adelicLevi_rational₂ γ).symm⟩
-  have e := ConstantTermBlocks.SymplecticTransfer.IsQ.conj q (f := fun u => G (u * (mA (rationalToAdelicGL₃ γ * a.1) * prH C M x))) (x := (mA (rationalToAdelicGL₃ γ))⁻¹)
-    (fun δ hδ _ u => by simp only [mul_assoc δ, GΓ δ hδ]) (inv_mem m1)
-    (fun u hu => by simpa using mA_conj_mem_siegelRadical (rationalToAdelicGL₃ γ) hu) (fun u hu => by simpa [adelicSiegelLevi_inv] using mA_conj_mem_siegelRadical (rationalToAdelicGL₃ γ)⁻¹ hu)
-  simp only [inv_inv, adelicSiegelLevi_mul, mul_assoc, inv_mul_cancel_left, GΓ _ m1] at e
-  calc _ ≤ ‖∫ u in S.E ⟨n, S.hn, le_rfl⟩, G (u.1 * (mA a.1 * prH C M x)) ∂S.ν _‖ := by
-        rw [metaplecticLeviRestriction, norm_mul, norm_inv, γH_norm, inv_one, one_mul]
-        simp only [G, integral_complex_ofReal, Complex.norm_real]
-        refine (norm_integral_le_integral_norm _).trans (le_trans (le_of_eq ?_) (le_abs_self _))
-        refine integral_congr_ae (.of_forall fun u => ?_)
-        dsimp only
-        rw [norm_mul, norm_inv, γH_norm, inv_one, one_mul]
-        exact (E4.GenFn.gen hφ.1.1).norm_eq (by rw [metaplecticProjection_lift, metaplecticProjection_mul, metaplecticProjection_mul, metaplecticProjection_leviLift, prH_uH_eq_of_mem_radA le_rfl u.2])
-    _ ≤ _ := by
-        rw [e]
-        refine ConstantTermBlocks.SymplecticTransfer.IsQ.norm_le q (hE.mono fun u hu => ?_)
-        rw [Complex.norm_real, norm_norm, mul_right_comm, mul_comm _ B,
-          ← Real.mul_rpow (by positivity) (by positivity)]
-        refine (hB _).trans (mul_le_mul_of_nonneg_left ((nrm_pow_le _ r).trans (Real.rpow_le_rpow
-          (add_nonneg zero_le_one (ht_nonneg _)) ?_ (abs_nonneg _))) B0)
-        rw [metaplecticProjection_lift, ← mul_assoc (mA _), ← adelicSiegelLevi_mul, mul_assoc c]
-        exact (hc u hu _).trans (mul_le_mul_of_nonneg_left hγ.le (by linarith))
-theorem inRoutine (hε : IsEps C M ε) : InRoutine m l ε := fun ρ hρ du f hf S =>
-  have : NeZero n := ⟨by have := S.hn; omega⟩
-  ⟨fun φ r h => C_closed hf h, fun j φ h x => (S.q j).integrableOn (continuous_constantTerm_integrand S.hn h.1.1 j.2.2 x),
-    fun j φ h => constantTerm_mem_ambientSpace hf S j h.1, fun φ h x => (continuous_leviRestriction_constantTerm S _ h.1.1 x).aestronglyMeasurable,
-    fun r x => exists_norm_leviRestriction_constantTerm_le hε S r x⟩
 end EisensteinContinuation.C
 end
 end
@@ -777,125 +374,10 @@ variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl
   {m : SymplecticMeasureData F S0 n} {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ} {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ}
 def SymplecticReductionTheory (S0 : Finset (Pl F)) (n : ℕ) : Prop := 1 ≤ n → ∃ (Ω : Set (GA F S0 n)) (t : ℝ), IsΩ Ω ∧ 0 < t ∧
   ∀ g, ∃ γ j a, InSiegelSetWithMaxRoot Ω t (ιG S0 γ * g) j a
-theorem τ_bd {τ : Fin n → ℝ} {t a : ℝ} (ht : 0 < t) (h : ∀ i : MaximalParabolicIndex n, t ≤ root τ i.1 ∧ root τ i.1 ≤ a) (hn : 1 ≤ n) :
-    (Real.log t ≤ 2 * τx τ (n - 1) ∧ 2 * τx τ (n - 1) ≤ Real.log a) ∧ ∀ i : Fin n,
-      τx τ (n - 1) - n * |Real.log t| ≤ τ i ∧ τ i ≤ τx τ (n - 1) + n * |Real.log a| := by
-  have k : ∀ i : MaximalParabolicIndex n, ∀ x, root τ i.1 = Real.exp x → Real.log t ≤ x ∧ x ≤ Real.log a := fun i x e =>
-    ⟨(Real.log_le_iff_le_exp ht).2 (e ▸ (h i).1),
-      (Real.le_log_iff_exp_le (ht.trans_le ((h i).1.trans (h i).2))).2 (e ▸ (h i).2)⟩
-  refine ⟨k ⟨n, hn, le_rfl⟩ _ (by simp [root]), fun i => ?_⟩
-  have : ∀ d : ℕ, d ≤ n - 1 → τx τ (n - 1) - d * |Real.log t| ≤ τx τ (n - 1 - d) ∧
-      τx τ (n - 1 - d) ≤ τx τ (n - 1) + d * |Real.log a| := fun d => by
-    induction d with
-    | zero => simp
-    | succ d ih =>
-      intro hd
-      obtain ⟨i1, i2⟩ := ih (by omega)
-      obtain ⟨k1, k2⟩ := k ⟨n - 1 - d, by omega, by omega⟩ (τx τ (n - 1 - (d + 1)) - τx τ (n - 1 - d))
-        (by simp only [root]; rw [if_pos (by omega)]; rfl)
-      have := neg_abs_le (Real.log t)
-      have := le_abs_self (Real.log a)
-      push_cast
-      constructor <;> linarith
-  obtain ⟨i1, i2⟩ := this (n - 1 - i) (by omega)
-  rw [show n - 1 - (n - 1 - i) = i by omega, show τx τ i = τ i by simp [τx]] at i1 i2
-  have : ((n - 1 - i : ℕ) : ℝ) ≤ n := by exact_mod_cast (by omega : n - 1 - i ≤ n)
-  have := mul_le_mul_of_nonneg_right this (abs_nonneg (Real.log t))
-  have := mul_le_mul_of_nonneg_right ‹((n - 1 - i : ℕ) : ℝ) ≤ n› (abs_nonneg (Real.log a))
-  constructor <;> linarith
 theorem abDet_AD {τ : Fin n → ℝ} {d : AdelicGL F S0 (Fin n)} (h : IsArchimedeanDiagonal τ d) :
     abDet d = Real.exp (Fintype.card (InfinitePlace F) * ∑ i, τ i) := by
   rw [abDet, h.1, h.2, det_diagonal]
   simp [finiteAdelicAbs_one, semilocalAbs, Prod.fst_prod, Prod.snd_prod, Finset.prod_apply, ← Real.exp_sum, Real.exp_nat_mul]
-theorem ht_AD [NeZero n] {τ : Fin n → ℝ} {d : AdelicGL F S0 (Fin n)} (h : IsArchimedeanDiagonal τ d) {c : ℝ} (hc : ∀ i, |τ i| ≤ c) :
-    htA (mA d) ≤ Real.exp (Fintype.card (InfinitePlace F) * c) := by
-  have hi : (d.1⁻¹).val = diagonal fun i => ((fun _ => Real.exp (-τ i), 1) : RR F S0) := by
-    rw [Matrix.coe_units_inv, h.2]
-    refine inv_eq_left_inv ?_
-    rw [diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext i; ext <;> simp [← Real.exp_add]
-  have h2 : ∀ v, GeneralLinearGroup.map (evS v) d.1 = 1 := fun v => Units.ext (by
-    show d.1.val.map _ = _
-    rw [h.2, diagonal_map (map_zero _)]; exact diagonal_one)
-  have o : ∀ {v : Pl F}, matrixEntrySupNorm (1 : Sp n (Fv F v)).val = 1 := mnorm_one
-  unfold htA
-  simp only [mA, h2, h.1, siegelLevi_one₂, spMap_one, o, Finset.prod_const_one, finprod_one, mul_one]
-  rw [Real.exp_nat_mul, ← Finset.card_univ, ← Finset.prod_const]
-  refine Finset.prod_le_prod₀ (fun _ _ => mnorm_nonneg' _) fun w _ => (mnorm_le_iff (Real.exp_pos _).le).2 ?_
-  have e1 : (GeneralLinearGroup.map (evR w) d.1).val = diagonal fun i => Real.exp (τ i) := by
-    show d.1.val.map _ = _
-    rw [h.2, diagonal_map (map_zero _)]; rfl
-  have e2 : ((GeneralLinearGroup.map (evR w) d.1)⁻¹).val = diagonal fun i => Real.exp (-τ i) := by
-    show (d.1⁻¹).val.map _ = _
-    rw [hi, diagonal_map (map_zero _)]; rfl
-  rw [siegelLevi_val, e1, e2]
-  have p := (Real.exp_pos c).le
-  rintro (i | i) (j | j)
-  · by_cases e : i = j <;> simp [e, p, (le_abs_self _).trans (hc _)]
-  · simp [p]
-  · simp [p]
-  · by_cases e : i = j <;> simp [e, p, (neg_le_abs _).trans (hc _)]
-theorem siegelSets_of_symplecticReductionTheory (h : SymplecticReductionTheory (F := F) S0 n) : SiegelSetExists S0 n := fun hn => by
-  have : NeZero n := ⟨by omega⟩
-  obtain ⟨Ω, t, h1, h2, h3⟩ := h hn
-  obtain ⟨c, c0, hc⟩ := h1.1.exists_forall_le' (a := 0) continuous_adelicHeight.continuousOn fun y _ => adelicHeight_pos y
-  have D1 : (1 : ℝ) ≤ Fintype.card (InfinitePlace F) := by exact_mod_cast Fintype.card_pos
-  have n1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  set D : ℝ := (Fintype.card (InfinitePlace F) : ℝ)
-  have key : ∀ ω ∈ Ω, ∀ τ d, IsArchimedeanDiagonal τ d → ∀ k ∈ AdelicMaximalCompactSp S0 n, ∀ a, (∀ i : MaximalParabolicIndex n, t ≤ root τ i.1 ∧ root τ i.1 ≤ a) →
-      Real.log c + D * (n * (τx τ (n - 1) - n * |Real.log t|)) ≤ Real.log (AdelicIwasawaHeight (ω * mA d * k)) := by
-    intro ω hω τ d hd k hk a hr
-    obtain ⟨u, hu, b, -, -, rfl⟩ := h1.2 ω hω
-    have e := hc _ hω
-    have one : AdelicIwasawaHeight (1 : GA F S0 n) = 1 := by simpa [abDet_one, adelicSiegelLevi_one] using adelicIwasawaHeight_eq_absDet (1 : AdelicGL F S0 (Fin n)) (one_mem _) one_mem_KA
-    rw [E6.adelicIwasawaHeight_borelRadical_mul hu, ← mul_one (mA b), HA_mA_mul_eq_abDet_mul, one, mul_one] at e
-    rw [adelicHeight_mul_of_mem_KA _ hk, mul_assoc, E6.adelicIwasawaHeight_borelRadical_mul hu, HA_mA_mul_eq_abDet_mul, ← mul_one (mA d), HA_mA_mul_eq_abDet_mul, one, mul_one,
-      Real.log_mul (abDet_pos _).ne' (abDet_pos _).ne', abDet_AD hd, Real.log_exp]
-    refine add_le_add (Real.log_le_log c0 e) (mul_le_mul_of_nonneg_left ?_ (by linarith))
-    simpa using Finset.card_nsmul_le_sum Finset.univ τ _ fun i _ => ((τ_bd h2 hr hn).2 i).1
-  refine ⟨Ω, t, h1, h2, h3, ⟨-(Real.log c + D * (n * (Real.log t / 2 - n * |Real.log t|))), ?_⟩, ?_, fun T => ?_⟩
-  · rintro _ j a ⟨ω, hω, τ, d, hd, k, hk, rfl, -, hr⟩
-    rw [neg_neg]
-    refine le_trans ?_ (key ω hω τ d hd k hk a hr)
-    have := (τ_bd h2 hr hn).1.1
-    gcongr; linarith
-  · obtain ⟨A, A0, hA⟩ : ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : GA F S0 n, htA (a * b) ≤ A * (htA a * htA b) :=
-      ⟨_, by positivity, htA_mul⟩
-    obtain ⟨B1, b1⟩ := htA_bdd h1.1
-    obtain ⟨B2, b2⟩ := htA_bdd (E4.isCompact_adelicMaximalCompact (S0 := S0) (n := n))
-    refine ⟨(1 + A * (A * |B1| * |B2|)) * Real.exp (D * (n + 1) * (4 * |Real.log t|)), D * (n + 1), by positivity, ?_⟩
-    rintro _ j a ⟨ω, hω, τ, d, hd, k, hk, rfl, -, hr⟩
-    have ta : t ≤ a := (hr j).1.trans (hr j).2
-    have la := Real.log_le_log h2 ta
-    obtain ⟨⟨t1, t2⟩, t3⟩ := τ_bd h2 hr hn
-    have p1 := neg_abs_le (Real.log t)
-    have p2 := abs_nonneg (Real.log t)
-    have p3 : |Real.log a| ≤ Real.log a + 2 * |Real.log t| := abs_le.2 ⟨by linarith, by linarith⟩
-    have p4 := le_abs_self (Real.log a)
-    have p5 := abs_nonneg (Real.log a)
-    have hd' := ht_AD hd (c := (n + 1) * (4 * |Real.log t| + Real.log a)) fun i => by
-      obtain ⟨q1, q2⟩ := t3 i
-      have := mul_le_mul_of_nonneg_left p3 (n.cast_nonneg : (0 : ℝ) ≤ n)
-      have : (0 : ℝ) ≤ n * (Real.log a + |Real.log t|) := mul_nonneg n.cast_nonneg (by linarith)
-      have : (0 : ℝ) ≤ n * |Real.log t| := by positivity
-      refine abs_le.2 ⟨by nlinarith, by nlinarith⟩
-    rw [Real.rpow_def_of_pos (h2.trans_le ta), mul_assoc (1 + _), ← Real.exp_add,
-      show D * (n + 1) * (4 * |Real.log t|) + Real.log a * (D * (n + 1)) =
-        D * ((n + 1) * (4 * |Real.log t| + Real.log a)) by ring]
-    have E1 : 1 ≤ Real.exp (D * ((n + 1) * (4 * |Real.log t| + Real.log a))) :=
-      Real.one_le_exp (mul_nonneg (by linarith) (mul_nonneg (by linarith) (by linarith)))
-    set E := Real.exp (D * ((n + 1) * (4 * |Real.log t| + Real.log a)))
-    have : htA (ω * mA d * k) ≤ A * (A * (|B1| * E) * |B2|) := (hA _ _).trans (mul_le_mul_of_nonneg_left
-      (mul_le_mul ((hA _ _).trans (mul_le_mul_of_nonneg_left (mul_le_mul ((b1 _ hω).trans (le_abs_self _)) hd'
-        (ht_nonneg _) (abs_nonneg _)) A0)) ((b2 _ hk).trans (le_abs_self _)) (ht_nonneg _) (by positivity)) A0)
-    nlinarith
-  · refine ⟨Real.exp (2 * ((T - Real.log c) / (D * n) + n * |Real.log t|)), ?_⟩
-    rintro _ a ⟨ω, hω, τ, d, hd, k, hk, rfl, e, hr⟩ ha
-    refine lt_of_lt_of_le ?_ (key ω hω τ d hd k hk a hr)
-    simp only [e, root, lt_irrefl, if_false, Real.exp_lt_exp] at ha
-    have : (T - Real.log c) / (D * n) < τx τ (n - 1) - n * |Real.log t| := by linarith
-    rw [div_lt_iff₀ (by positivity)] at this
-    nlinarith
 end EisensteinContinuation.C
 end
 end
@@ -909,68 +391,6 @@ open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
   {ψ : GlobalAddCharacter F S0} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
   {m : SymplecticMeasureData F S0 n} {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ} {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ}
-theorem low_blk {A : Type} [CommRing A] {b β : Sym n A} {c : GL (Fin n) A} {k : Sp n A}
-    (h : (wSp n A)⁻¹ * nS b = mS c * nS β * k) : c.val.det = k.val.toBlocks₂₁.det := by
-  have : k = (nS β)⁻¹ * (mS c⁻¹ * ((wSp n A)⁻¹ * nS b)) := by rw [h, siegelLevi_inv]; group
-  rw [this, ← siegelUnipotent_neg₂]
-  simp [wSp_inv_val, siegelUnipotent_val, siegelLevi_val, fromBlocks_multiply]
-theorem Hv_wSp_inv_mul_nS_le_one {v : Pl F} (b : Sym n (Fv F v)) : LocalIwasawaHeight ((wSp n _)⁻¹ * nS b) ≤ 1 := by
-  obtain ⟨c, β, k, hk, e⟩ := iwasawa_Siegel ((wSp n (Fv F v))⁻¹ * nS b)
-  rw [e, localHeight_iwasawa_eq_norm_det _ _ hk, low_blk e]
-  exact IsIntegralMatrix₃.det (fun i j => mem_integralSp_iff.1 hk (.inr i) (.inl j))
-theorem det_ge {A : Matrix (Fin n) (Fin n) ℝ} (h : A.PosSemidef) : 1 ≤ (1 + A).det := by
-  have := h.1.spectral_theorem
-  set U := h.1.eigenvectorUnitary
-  have e : 1 + A = U.val * diagonal (fun i => 1 + h.1.eigenvalues i) * star U.val := by
-    rw [← diagonal_add, diagonal_one, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, U.2.2]
-    congr 1
-  rw [e, det_mul_right_comm, U.2.2, Matrix.one_mul, det_diagonal]
-  exact Finset.prod_induction _ (1 ≤ ·) (fun a b ha hb => one_le_mul_of_one_le_of_one_le ha hb) le_rfl
-    fun i _ => by simpa using h.eigenvalues_nonneg i
-theorem Hr_wSp_inv_mul_nS_le_one (b : Sym n ℝ) : RealIwasawaHeight ((wSp n _)⁻¹ * nS b) ≤ 1 := by
-  have : (((wSp n ℝ)⁻¹ * nS b).val * ((wSp n ℝ)⁻¹ * nS b).valᵀ).toBlocks₂₂ = 1 + b.1 * b.1ᵀ := by
-    simp [wSp_inv_val, siegelUnipotent_val, fromBlocks_multiply, fromBlocks_transpose]
-  rw [RealIwasawaHeight, this]
-  exact inv_le_one_of_one_le₀ (Real.one_le_sqrt.2 (det_ge (posSemidef_self_mul_conjTranspose b.1)))
-theorem HA_wSp_inv_mul_le_one_of_mem_radA {u : GA F S0 n} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) : AdelicIwasawaHeight ((ιG S0 (wSp n F))⁻¹ * u) ≤ 1 := by
-  obtain ⟨h1, h2, b, h3⟩ := exists_siegelUnipotent_components_of_mem_radical hu
-  rw [adelicHeight_eq_prod_local]
-  refine mul_le_one₀ (mul_le_one₀ (Finset.prod_le_one₀ (fun _ _ => (realHeight_pos _).le) fun w _ => ?_)
-    (Finset.prod_nonneg fun _ _ => (localHeight_pos₂ _).le) (Finset.prod_le_one₀ (fun _ _ => (localHeight_pos₂ _).le) fun w _ => ?_))
-    (finprod_nonneg fun _ => (localHeight_pos₂ _).le) (finprod_induction (fun x : ℝ => 0 ≤ x ∧ x ≤ 1) ⟨zero_le_one, le_rfl⟩
-      (fun a b ha hb => ⟨mul_nonneg ha.1 hb.1, mul_le_one₀ ha.2 hb.1 hb.2⟩) fun w => ⟨(localHeight_pos₂ _).le, ?_⟩).2
-  · obtain ⟨b, h⟩ := h1 w
-    show RealIwasawaHeight ((spMap (re w) (wSp n F))⁻¹ * u.1.1 w) ≤ 1
-    rw [h, spMap_wSp]; exact Hr_wSp_inv_mul_nS_le_one b
-  · obtain ⟨b, h⟩ := h2 w
-    show LocalIwasawaHeight ((spMap (toV w.1) (wSp n F))⁻¹ * u.1.2 w) ≤ 1
-    rw [h, spMap_wSp]; exact Hv_wSp_inv_mul_nS_le_one b
-  · show LocalIwasawaHeight (spMap (finiteAdeleEval w) ((spMap (toFiniteAdelesAway F S0) (wSp n F))⁻¹ * u.2)) ≤ 1
-    rw [h3, spMap_wSp, spMap_mul, spMap_inv, spMap_wSp, spMap_siegelUnipotent]; exact Hv_wSp_inv_mul_nS_le_one _
-def inverseTransposeGL₂ {A : Type} [CommRing A] (a : GL (Fin n) A) : GL (Fin n) A :=
-  ⟨(a⁻¹).valᵀ, a.valᵀ, by simp [← transpose_mul], by simp [← transpose_mul]⟩
-theorem w_m {A : Type} [CommRing A] (a : GL (Fin n) A) : (wSp n A)⁻¹ * mS a = mS (inverseTransposeGL₂ a) * (wSp n A)⁻¹ :=
-  Subtype.ext (by simp [wSp_inv_val, siegelLevi_val, fromBlocks_multiply, inverseTransposeGL₂])
-theorem weyl_inv_mul_adelicLevi (a : AdelicGL F S0 (Fin n)) :
-    (ιG S0 (wSp n F))⁻¹ * mA a = mA (inverseTransposeGL₂ a.1, inverseTransposeGL₂ a.2) * (ιG S0 (wSp n F))⁻¹ := by
-  refine Prod.ext (Prod.ext (funext fun w => ?_) (funext fun w => ?_)) ?_
-  · show (spMap _ (wSp n F))⁻¹ * mS _ = mS _ * (spMap _ (wSp n F))⁻¹
-    rw [spMap_wSp, w_m]; congr 2
-  · show (spMap _ (wSp n F))⁻¹ * mS _ = mS _ * (spMap _ (wSp n F))⁻¹
-    rw [spMap_wSp, w_m]; congr 2
-  · show (spMap _ (wSp n F))⁻¹ * mS _ = mS _ * (spMap _ (wSp n F))⁻¹
-    rw [spMap_wSp, w_m]
-theorem inI : WeylHeightInequality (F := F) S0 n := fun u hu g => by
-  obtain ⟨a, v, hv, k, hk, rfl⟩ := adelic_iwasawa_siegel g
-  let a' := (rationalToAdelicGL₃ (Jn n F))⁻¹ * a
-  have e : (ιG S0 (mS (Jn n F) * wSp n F))⁻¹ * u * (mA a * v * k) =
-      mA (inverseTransposeGL₂ a'.1, inverseTransposeGL₂ a'.2) * ((ιG S0 (wSp n F))⁻¹ * (mA a⁻¹ * u * (mA a⁻¹)⁻¹ * v) * k) := by
-    rw [← mul_assoc (mA (inverseTransposeGL₂ _, _)), ← mul_assoc (mA (inverseTransposeGL₂ _, _)), ← weyl_inv_mul_adelicLevi, ιG_mul, ← adelicLevi_rational₂, adelicSiegelLevi_mul, adelicSiegelLevi_inv, adelicSiegelLevi_inv]; group
-  have d : abDet (inverseTransposeGL₂ a'.1, inverseTransposeGL₂ a'.2) = (abDet a)⁻¹ := by
-    have : abDet (inverseTransposeGL₂ a'.1, inverseTransposeGL₂ a'.2) = abDet a'⁻¹ := by simp only [abDet, inverseTransposeGL₂, det_transpose]; rfl
-    rw [this, abDet_inv, abDet_mul, abDet_inv, adelicAbsDet_rationalGL, inv_one, one_mul]
-  rw [e, HA_mA_mul_eq_abDet_mul, adelicHeight_mul_of_mem_KA _ hk, d, adelicIwasawaHeight_eq_absDet _ hv hk, mul_right_comm, inv_mul_cancel₀ (abDet_pos a).ne', one_mul]
-  exact HA_wSp_inv_mul_le_one_of_mem_radA (mul_mem (mA_conj_mem_siegelRadical _ hu) hv)
 section q
 variable {A : Type} [CommRing A] {j : ℕ}
 theorem mS_mem_unipotentRadicalSp_wtQ {a : GL (Fin n) A} (h : Rad (om n j) a.val) : mS a ∈ unipotentRadicalSp (maximalParabolicWeight n j) A := mem_unipotentRadicalSp.2 (by

@@ -1,7 +1,11 @@
 import ArtinConjecture.SolubleLayers.TwistPolynomials.CanonicalMatrices.Defs
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Descent.Lemmas
 import ArtinConjecture.SolubleLayers.TwistPolynomials.ArtinFormalism
-import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField
+import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.ReducedPolynomials
+import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.TwistedPoints
+import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.DualNumbers
+import ArtinConjecture.SolubleLayers.TwistPolynomials.SkewPairs
+import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.UnitMeasures
 
 noncomputable section
 
@@ -141,69 +145,11 @@ end Splits
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {w : ι → Place p} {c : ι → ι} {M : BundledLayer D}
 
-omit [Fintype ι] [DecidableEq ι] in
-theorem nice_all (h : C.Nice D.K χ w) : C.Nice D.K χ fun q : D.Probe => q.w :=
-  ⟨⟨h.twist, h.reg, fun q => h.anti.through h.twist (K D).is.isFld (probe_line_and_inert q .K).1
-    (fun g hg => D.K_fixed g (q.isDeep.moving.toAbsoluteGalois_eq_one_of_mem_inertia hg)) (probe_line_and_inert q .K).2⟩, h.good, h.anti⟩
-
-omit [Fintype ι] [DecidableEq ι] in
-theorem through_K (h : C.Nice D.K χ w) (hv : v ∈ primesUnderProbes Q) : C.Through D.K χ v :=
-  let ⟨q, _, k⟩ := hv; through_prime h.reg k ((nice_all h).through q)
-
-omit [Fintype ι] [DecidableEq ι] in
-theorem eventually_dominates (h : C.Nice D.K χ₀ w) (Q : Finset D.Probe) :
-    ∀ᶠ χ in big C, C.Nice D.K χ (fun q : D.Probe => q.w) ∧ C.Dominates D.K (primesUnderProbes Q) χ χ₀ :=
-  Filter.mem_generate_of_mem ⟨χ₀, Q, nice_all h, rfl⟩
-
-variable (C) in
-theorem eventually_full (hw : Lines D D.K w c) (hQ : ∀ i, w i ∈ primesUnderProbes Q) : ∀ᶠ χ in big C,
-    Full c (rk D D.K) (C.P D.K C.red χ w).uncurry ∧ Full c (rk D D.K) (C.P D.K C.red (χ * C.om) w).uncurry := by
-  have sp (i) : (w i).Split D.K D.Kω := let ⟨q, _, k⟩ := hQ i
-    split_prime (gal ⟨_, step_Kω.1⟩) k (q.split_of_isAnticyclotomic Layer.isAnticyclotomic_top)
-  obtain ⟨χ₀, n, r, H⟩ := C.base hw Function.injective_id (c' := c) (fun _ => rfl) sp
-  have z : SkewPair c (rk D D.K) (0 : Pair ι C.κ) := ⟨fun _ _ _ => by simp, by simp [diff]⟩
-  filter_upwards [eventually_dominates n Q] with χ ⟨_, d⟩
-  refine ⟨fun P hP => ((d.simple le_rfl n.reg fun i => ⟨hQ i, n.through i⟩).2.2.spec C.red).trans
-    ((H P 0 hP z).comp .inl), fun P hP => Spec.trans ?_ ((H 0 P z hP).comp .inr)⟩
-  refine (d.dom (Bool × Finset ι) (fun _ => D.K) (fun _ => C.om) (·.1) (w '' ·.2) fun s =>
-    ⟨le_rfl, Ctx.isFin_omega, r, Set.toFinite _, ?_⟩).spec C.red
-  rintro _ ⟨i, -, rfl⟩
-  exact ⟨hQ i, ((n.through i).mul_iff le_rfl Ctx.isFin_omega.1).2 fun g h1 h2 => by
-    simp [Ctx.om, (D.mem_Kω.1 (sp i ⟨h1, h2⟩)).2]⟩
-
 variable (M χ) in
 structure Up : Prop where
   nice : C.Nice D.K χ fun q : D.Probe => q.w
   om : C.Reg D.K (χ * C.om)
   moves : ∀ v : Place p, ¬ v.Unram D.K M.U → C.Moves D.K χ v
-
-variable (C M) in
-theorem exists_up (hw : Lines D D.K w c) (hM : ∀ i, (w i).I ≤ M.U) :
-    ∃ χ : C.UnitValuedFunctions, M.Up χ ∧ C.Passes D.K χ w ∧ Full c (rk D D.K) (C.P D.K C.red χ w).uncurry := by
-  obtain ⟨χ₀, n, r, H⟩ := C.base hw (f := Empty.elim) (fun a => a.elim) (c' := id) (·.elim) (·.elim)
-  obtain ⟨χ, tw, -, d, an, gd, mv, -⟩ := Ctx.exists_dominates (χ := fun _ : Unit => χ₀) (K D).is.isFld hw
-    (fun _ => ⟨n.twist, n.reg.nondeg, n.through⟩) (cSet_ram (K D).is.isFld M.is.isFld M.gal).finite
-    (fun v hv => ⟨not_inert le_rfl (by by_contra! k; exact hv (M.is.unram v k.1 k.2)),
-      fun i k => hv (inf_le_left.trans (I_le_prime M.gal k (hM i)))⟩) bdd_empty
-  obtain ⟨ps, dom⟩ := passes_of_dominates (d ()) tw n.toPasses
-  exact ⟨χ, ⟨nice_all ⟨ps, gd fun _ => n.good, an fun _ => n.anti⟩, (d ()).reg _ le_rfl _ Ctx.isFin_omega r, mv⟩, ps,
-    fun P hP => (dom.spec C.red).trans ((H P 0 hP ⟨fun _ a => a.elim, by simp [diff]⟩).comp .inl)⟩
-
-variable (C) in
-theorem eventually_up (h : M.Splits Q) : ∀ᶠ χ in big C, M.Up χ := by
-  obtain ⟨χ₀, u, -⟩ := M.exists_up C h.linesK fun q => h.I_le ⟨_, q.2, Place.mem_prime_self _ _⟩
-  filter_upwards [eventually_dominates u.nice Q] with χ ⟨n, d⟩
-  exact ⟨n, d.reg _ le_rfl _ Ctx.isFin_omega u.om, fun v hv => d.moves v (u.moves v hv)⟩
-
-theorem Up.movesOn (u : M.Up χ) (le : M.U ≤ L.U) (B : BundledLayer D) : C.MovesOn B.U L.U χ := fun v _ =>
-  or_iff_not_imp_left.2 fun k => mul_one χ ▸ (u.nice.reg.isChar'.moves_iff B.le_K (Ctx.isFin_one B.le_K)).2
-    (u.moves v fun h => k fun _ hg => le (h ⟨hg.1, B.le_K hg.2⟩))
-
-theorem Up.reg (u : M.Up χ) (le : M.U ≤ L.U) : C.Reg L.U χ :=
-  u.nice.reg.layer (fun _ => u.om) u.nice.twist.isChar (K D).is L.is L.le_K (u.movesOn le (K D))
-
-theorem Up.through (u : M.Up χ) (h : L.Splits Q) (hv : v ∈ primesUnderProbes Q) : C.Through L.U χ v :=
-  (through_K u.nice hv).mono le_rfl u.nice.reg.isChar' L.le_K (h.I_le hv)
 
 end BundledLayer
 end ArtinSoluble.G.Can

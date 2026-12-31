@@ -10,10 +10,6 @@ open GaussianFoundations.Ideles (Place)
 open scoped MatrixGroups
 noncomputable section
 
-def Frobenius.Enters {F : Lin} [Tensor F] (k : SubField F) (δ : ℝ) (X Y : Sys F) : Prop :=
-  ∃ (P : Sys F) (κ : ℝ) (N A D N' A' : _) (f : F.Map Unit Unit), P.Over k ⊤ ∧ 0 < κ ∧ (1 - δ) * κ ≤ P.hull k κ ∧ sys N A = P * X ∧ sys N' A' = Y ∧
-    k D ∧ D ≤ N ∧ exc N D ≤ δ * κ * Y.rank ∧ k f.graph ∧ f.image D ≤ N' ∧ exc N A = Y.rank ∧ dist (D ⊓ A) (D ⊓ f.preimage A') ≤ δ * Y.rank
-
 variable [Datum] {Z : Flow} {K : Lin} [Tensor K] [Complete K] {W : Weil Z} {σ : Action Z K} (𝓕 : Functions W σ)
 
 namespace Functions

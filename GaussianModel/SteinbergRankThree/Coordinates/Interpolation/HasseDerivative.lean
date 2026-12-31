@@ -64,9 +64,6 @@ theorem below_mono : Monotone (below R) := fun _ _ l _ h => mem_below.2 fun n e 
 theorem mem_below_of_degreeOf (h : ∀ j, f.degreeOf j < d) : f ∈ below R d :=
   mem_below.2 fun _ e j => lt_of_le_of_lt (Nat.cast_le.2 (monomial_le_degreeOf j (mem_support_iff.2 e))) (h j)
 
-theorem exists_mem_below (f : Pol R) : ∃ d : ℕ, f ∈ below R d :=
-  ⟨f.totalDegree + 1, mem_below_of_degreeOf fun j => Nat.cast_lt.2 (Nat.lt_succ_of_le (f.degreeOf_le_totalDegree j))⟩
-
 theorem mul_mem_below (h : f ∈ below R d) (h' : g ∈ below R d') : f * g ∈ below R (d + d') := mem_below.2 fun n e j => by
   rw [coeff_mul] at e
   obtain ⟨p, m, k⟩ := Finset.exists_ne_zero_of_sum_ne_zero e

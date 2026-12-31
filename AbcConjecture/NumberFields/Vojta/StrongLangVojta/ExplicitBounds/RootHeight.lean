@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.Vojta.StrongLangVojta.ExplicitBounds.HeightStatement
+public import AbcConjecture.NumberFields.Vojta.Effective.LangVojta.Statement
 public import AbcConjecture.NumberFields.Vojta.StrongLangVojta.RootHeight
 public import AbcConjecture.NumberFields.Vojta.StrongLangVojta.LogCoordinateHeightSum
 

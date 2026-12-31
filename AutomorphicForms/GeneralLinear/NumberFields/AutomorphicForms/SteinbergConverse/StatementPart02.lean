@@ -48,7 +48,6 @@ structure Data (n : ℕ) where
 namespace Data
 variable (D : Data k n)
 def sys : Sys k := fun v => (Multiset.range n).map (D.a · v)
-def Hyp (m : ℕ) : Prop := ∀ θ > (1 : ℝ), Arcs.Hyp (fun i v => conj (D.a i v)) n θ m {α | JacquetLanglandsSteinberg.TestOn {z | ln z = 0} m D.ℓ α}
 def RightConditionsAtPlaces (τ : D.u.adicCompletion k) (φ : G k m → ℂ) : Prop := Eqv D.u₀ D.δ D.ϖ φ ∧ (∀ v ∈ D.L, Fix v (finitePlaceEmbedding v) (iwahoriSet₅ v m) φ) ∧
   Fix D.u (finitePlaceEmbedding D.u) (K0 D.u m τ) φ ∧ ∀ v ∈ D.S, v ∉ D.L → v ≠ D.u → v ≠ D.u₀ → Fix v (finitePlaceEmbedding v) (KO v m) φ
 def Unr (φ : G k m → ℂ) : Prop := ∀ v ∉ D.S, Fix v (finitePlaceEmbedding v) (KO v m) φ
@@ -129,16 +128,9 @@ variable (k)
 def St_supA : Prop := ∀ n ≥ 1, ∀ m (h : n + 1 < m) (D : Data k n) ε κ (η : ℝ → ℂ), D.Kern h ε κ → ContDiff ℝ ∞ η → HasCompactSupport η →
   ∃ C > (0 : ℝ), ∀ x ≥ (0 : ℝ), ∀ α φ, Arcs.InClass α φ → D.Unr φ → Arcs.IsUniformlyBoundedBy φ 1 →
     Arcs.IsUniformlyBoundedBy (opD D.S (fun y => conj (near η x κ y)) φ) (C * Real.exp ((1 - m) / 2 * x)) ∧ Arcs.IsUniformlyBoundedBy (opS D.S (near η x κ) φ) (C * Real.exp ((1 - m) / 2 * x))
-def St_supB : Prop := ∀ n ≥ 1, ∀ m (h : n + 1 < m) (D : Data k n) ε κ (η : ℝ → ℂ) M (c σ : ℝ), D.Hyp m → D.Kern h ε κ → ContDiff ℝ ∞ η → HasCompactSupport η →
-  IsModulus₂ D.S M → 0 < c → ∃ C > (0 : ℝ), ∀ x ≥ (0 : ℝ), ∀ τ α φ, ‖τ‖ ≤ 1 → Real.exp ((c - 1) * x) ≤ ‖τ‖ ^ n → JacquetLanglandsSteinberg.TestOn {z | ln z = 0} m D.ℓ α → Arcs.InClass α φ →
-    D.FixU M τ φ → Arcs.IsUniformlyBoundedBy φ 1 → Arcs.IsUniformlyBoundedBy (opD D.S (fun y => conj (near η x κ y)) φ) (C * Real.exp (-σ * x))
 def St_norm : Prop := ∀ m ≥ 1, ∀ (S : Finset (Pl k)) (κ : G k m → ℂ), Continuous κ → HasCompactSupport κ → IsBiInvariantIntegralFinite κ → (∀ y, κ y ≠ 0 → ∀ v ∈ S, gv v y ∈ KO v m) →
   ∃ T : Spectral.Op m k, (∀ w f, Arcs.Bc f → Spectral.Rep w f → Spectral.Rep (T w) (opS S κ f)) ∧ ∀ M R (A B : ℝ), IsModulus₂ S M → Rels S R → 0 < A → 0 < B →
     (∀ α φ, InF M R α φ → Arcs.IsUniformlyBoundedBy φ 1 → Arcs.IsUniformlyBoundedBy (opD S (fun y => conj (κ y)) φ) A ∧ Arcs.IsUniformlyBoundedBy (opS S κ φ) B) → ∀ w, IsCuspidalLevelRelationVector M R w → ‖T w‖ ≤ √(A * B) * ‖w‖
-def St_op : Prop := ∀ n ≥ 1, ∀ m (h : n + 1 < m) (D : Data k n) ε κ (η : ℝ → ℂ) (c σ : ℝ), Even m → 4 ≤ m → D.Hyp m → D.Kern h ε κ → ContDiff ℝ ∞ η → HasCompactSupport η → 0 < c →
-  ∃ C : ℝ, ∀ x ≥ (0 : ℝ), ∀ τ (t : ℕ) (φ : G k m → ℂ), ‖τ‖ ≤ 1 → Real.exp ((c - 1) * x) ≤ ‖τ‖ ^ n → Arcs.Aut φ → Arcs.n2 φ < ⊤ →
-    (∀ z g, ln z = 0 → φ (blockScalarDiagonal m z * g) = φ g) → D.RightConditionsAtPlaces τ φ → D.Unr φ → D.OddK φ →
-    Arcs.n2 (opS D.S (near η x κ) (D.LL t φ)) ≤ .ofReal (C * (Real.exp ((1 - m) / 2 * x) * (D.ℓ : ℝ) ^ (-t / 4 : ℝ) + Real.exp (-σ * x))) * Arcs.n2 φ
 def St_kern : Prop := ∀ n ≥ 1, ∀ m (h : n + 1 < m) (D : Data k n), ∀ ε > 0, ∃ κ, D.Kern h ε κ
 def St_loc : Prop := ∀ n m (D : Data k n), Even m → 4 ≤ m → ∃ (F : _ → G k m → ℂ) (μ : _) (Λ : _) (M : _), D.Loc F μ Λ M
 def St_seed : Prop := ∀ m, ∀ᶠ ε in 𝓝[>] (0 : ℝ), (∃ β : G k m → ℂ, Beta ε β) ∧ ∃ f : G k m → ℂ, Seed ε f
@@ -153,7 +145,4 @@ def St_V : Prop := ∀ n m (h : n + 1 < m) (S : Finset (Pl k)) a ε ζ (E : G k 
   (Continuous V ∧ IsInvariantRationalUnipotentFromRow n V ∧ (∀ v ∉ S, Fix v (finitePlaceEmbedding v) (KO v (n + 1)) V) ∧ ∃ C B : ℝ, ∀ g, ‖V g‖ ≤ C * Real.exp (-B * lnd g)) ∧
   (∀ v ∉ S, ∀ g, ‖lastRow₄ (gv v g)‖ ≤ 1 → Eq1At v (finitePlaceEmbedding v) (a v) V g) ∧
   ∃ c > (0 : ℝ), ∀ v ∉ S, ∀ ϖ, Unif v ϖ → ∀ r : ℕ, ∃ y, Uni y ∧ c ≤ √(q v) ^ (n * r) * ‖V (y * finitePlaceEmbedding v (blockScalarDiagonal n (ϖ ^ r)))‖
-def St_key : Prop := ∀ n ≥ 1, ∃ s : ℕ, ∀ m (h : n + 1 < m), Even m → 4 ≤ m → ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ (D : Data k n) (X : ConverseChoices D h ε), D.Hyp m → X.Key s
-def ConverseThickness : Prop := ∀ n ≥ 1, ∃ m > n + 1, ∀ D : Data k n, D.Hyp m → ∃ V : G k (n + 1) → ℂ, Series D.S D.sys V
-
 end GeneralLinearForms.Steinberg

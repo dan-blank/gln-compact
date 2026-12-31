@@ -22,8 +22,6 @@ def obey : AddSubgroup (Primes → ℕ → ℂ) where
     have ⟨l, a, b⟩ := e s h
     ⟨_, a.neg.congr_fun fun _ => neg_mul .., by simp [b, exp_neg]⟩, fun s a b c => ⟨(r s a b c).1.inv (r s a b c).2, inv_ne_zero (r s a b c).2⟩⟩
 
-def powers (A : Primes → Multiset ℂ) (p : Primes) (k : ℕ) : ℂ := ((A p).map (· ^ (k + 1))).sum
-
 variable {A : Primes → Multiset ℂ} {n : ℕ}
 
 theorem hasProd_iff {P : ℕ → Prop} [DecidablePred P] (h : ∀ p, P p → p.Prime) (A : ℕ → Multiset ℂ) {z : ℂ} :

@@ -31,8 +31,6 @@ theorem isFn_coeff_taylor {F : S → Q → Cl} {x : S → Q} (h : IsFn 𝕜 fun 
 
 def taylorAlong (n : ℕ) (a : ι) (φ : (∀ a, P a) → P a) (f : (∀ a, P a) → Cl) (z : ∀ a, P a) : Cl := taylorPoly n (φ z) (fun y => f (update z a y)) (z a)
 
-theorem taylorAlong_const (n) (x : P a) : taylorAlong n a (fun _ => x) = onFactor a (taylorPoly n x) := rfl
-
 theorem isLinear_taylorAlong (h : IsFn 𝕜 φ) (n) : IsLinear 𝕜 (taylorAlong n a φ) where
   isFn {f} k := .sum fun d _ => (isFn_coeff_taylor (F := fun z y => f (update z a y)) (k.comp (isFn_update isFn_fst isFn_snd)) h d.1).mul
     (.prod fun v _ => (((isFn_coord v).comp (isFn_apply a)).sub ((isFn_coord v).comp h)).pow _)

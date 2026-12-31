@@ -27,10 +27,6 @@ theorem lie {x : Mat n ℝ} : x * J (Fin n) ℝ + J (Fin n) ℝ * xᵀ = 0 ↔ t
     rw [h]; simp
 def ee : Fin n ⊕ Fin n → ℝ := Sum.elim (fun i => (-1) ^ (i : ℕ)) fun i => (-1) ^ (i : ℕ)
 def cc (x : Mat n ℝ) : Mat n ℝ := diagonal (fun a => ee a * sg ℝ a) * x * diagonal fun a => ee a * sg ℝ a
-def thL : Mat n ℝ →ₗ[ℝ] Mat n ℝ where
-  toFun := th
-  map_add' x y := by simp [th_eq, Matrix.mul_add, Matrix.add_mul, add_comm]
-  map_smul' c x := by simp [th_eq]
 def symplecticMatrixComponent (w : W) : IntertwinerWhittakerLemmas.SymplecticProductMatrixAlgebra W n →ₐ[ℝ] Matrix (Fin (n + n)) (Fin (n + n)) ℂ :=
   ((reindexAlgEquiv ℝ ℂ (ρ n)).toAlgHom.comp (Algebra.ofId ℝ ℂ).mapMatrix).comp (Pi.evalAlgHom ℝ _ w)
 theorem rho_ap (w : W) (a : IntertwinerWhittakerLemmas.SymplecticProductMatrixAlgebra W n) (i j) : symplecticMatrixComponent w a i j = (a w ((ρ n).symm i) ((ρ n).symm j) : ℂ) := rfl
@@ -50,23 +46,6 @@ theorem lift {u : W → Matrix (Fin (n + n)) (Fin (n + n)) ℂ} (re : ∀ w, u w
     simpa [rho_ap, a] using Complex.conj_eq_iff_re.1 (congrFun (congrFun (re w) i) j).symm
   exact ⟨fun w => ⟨a w, mem_Sp_of_th_mul_eq_one (rho_inj (a := (fun w => th (a w)) * a) (b := 1) (by
     rw [map_mul, rho_th, e, h, map_one]))⟩, e⟩
-end LocalHarmonicAnalysis.StrongMultiplicityOne₂.X
-end
-end
-section
-open Set Filter Topology MeasureTheory Matrix
-open scoped Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂.X
-open SymplecticTransfer IntertwinerWhittakerLemmas RealWhittakerUniqueness AdelicSymplecticBasics
-open SymplecticTransfer.G1 (sg symplectic_inv_apply)
-open GelfandKazhdan (ρ ρ_l ρ_r ρ_swap ρ_lt borelWeight_swap)
-variable {W : Type} [Fintype W] {n : ℕ}
-def Y0 (n : ℕ) : Mat n ℝ := fromBlocks (of fun i j => if (i : ℕ) = j + 1 then 1 else 0) 0
-  (of fun i j => if (j : ℕ) + 1 = n ∧ (i : ℕ) + 1 = n then 1 else 0) (of fun i j => if (j : ℕ) = i + 1 then -1 else 0)
-variable {α : W → ℝ} {hα : ∀ w, α w ≠ 0} {u : LocalHarmonicAnalysis.SymplecticRealProduct W n}
 end LocalHarmonicAnalysis.StrongMultiplicityOne₂.X
 end
 end

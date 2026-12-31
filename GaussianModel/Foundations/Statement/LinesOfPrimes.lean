@@ -17,14 +17,6 @@ def IsUltrapower {Ω' : Lin} [Tensor Ω'] (j : SitedFieldEmbedding Ω Ω') : Pro
 
 def Space.HasRank (Q : Space Ω) (q : ℝ) : Prop := Q.IsSpectator ∧ (⊤ : Q.Sub).rank = .ofReal q
 
-structure IsIntervalTripod {E : Space Ω} (P : ℝ → ℝ → E.Sub) (m : ℝ → E.Sub) : Prop where
-  rank {s t} : 0 ≤ s → s ≤ t → (P s t).rank = .ofReal (t - s)
-  sum {r s t} : 0 ≤ r → r ≤ s → s ≤ t → Disjoint (P r s) (P s t) ∧ P r t = P r s ⊔ P s t
-  isSpace {w} : 0 ≤ w → (P 0 w).IsSpace
-  union : ⨆ w ≥ 0, P 0 w = ⊤
-  flag : IsFlag m
-  compl {s t} : 0 ≤ s → s ≤ t → IsCompl (P s t) (m (t - s))
-
 namespace Flags
 variable (A A' : Flags Ω)
 
@@ -33,20 +25,6 @@ def Map.IsStrict (g : Map A A') : Prop := g.S.HasRank A'.unit ∧ g.S'.HasRank A
 
 def StrictlyIsomorphic : Prop := ∃ (Ω' : Lin) (_ : Tensor Ω') (_ : Complete Ω') (j : SitedFieldEmbedding Ω Ω') (g : Iso (A.map j) (A'.map j)),
   IsUltrapower j ∧ (⊤ : SubField Ω').Rich ∧ g.IsStrict
-
-abbrev rescaleBy (Q : Space Ω) (q : ℝ) : Flags Ω := (A.times Q).rescale q
-
-structure LineUniquenessAndRescaling : Prop where
-  unique {A' : Flags Ω} [A'.IsLine] {L L'} : IsGraph A A' L → IsGraph A A' L' → L = L'
-  straight {A' : Flags Ω} [A'.IsLine] {L} : IsGraph A A' L → IsStraightGraph A A' L
-  hasGraph {A' : Flags Ω} [A'.IsLine] : Isomorphic A A' → HasGraph A A'
-  isomorphic {A' : Flags Ω} [A'.IsLine] : (⊤ : SubField Ω).Rich → HasGraph A A' → StrictlyIsomorphic A A'
-  symm {A' : Flags Ω} [A'.IsLine] : HasGraph A A' → HasGraph A' A
-  trans {A' A'' : Flags Ω} [A'.IsLine] [A''.IsLine] : HasGraph A A' → HasGraph A' A'' → HasGraph A A''
-  rescale {q : ℝ} : 0 < q → (A.rescale q).IsLine
-  space {q : ℝ} : (⊤ : SubField Ω).Rich → 0 < q → ∃ Q : Space Ω, Q.HasRank q
-  ofHasRank {Q : Space Ω} {q : ℝ} : Q.HasRank q →
-    (A.rescaleBy Q q).IsLine ∧ (A.rescaleBy Q q).unit = A.unit ∧ HasGraph (A.rescaleBy Q q) (A.rescale q)
 
 variable [PointFields] [A.IsLine] [A'.IsLine]
 
@@ -74,20 +52,5 @@ structure LinePointFieldStructure : Prop where
   root (f : Polynomial A.Point) : 0 < f.degree → ∃ (E : A.Extension) (z : (A.map E.j).Point), f.eval₂ E.incl z = 0
 
 end Flags
-
-variable (Ω) in
-def IsoClass := Quot fun A A' : {A : Flags Ω // A.IsLine} => A.1.Isomorphic A'.1
-
-def Flags.isoClass (A : Flags Ω) [h : A.IsLine] : IsoClass Ω := Quot.mk _ ⟨A, h⟩
-
-variable (Ω) in
-structure ClosedOrbits [PointFields] [AddAction ℝ (IsoClass Ω)] : Prop where
-  classes (A A' : Flags Ω) [A.IsLine] [A'.IsLine] : A.isoClass = A'.isoClass ↔ A.StrictlyIsomorphic A'
-  existsLineOfIsoClass (x : IsoClass Ω) : ∃ (A : Flags Ω) (_ : A.IsLine), A.unit = 1 ∧ A.isoClass = x
-  flow (A : Flags Ω) [A.IsLine] (t : ℝ) : ∃ _ : (A.rescale t.exp).IsLine, t +ᵥ A.isoClass = (A.rescale t.exp).isoClass
-  closed (A : Flags Ω) [A.IsLine] : (∃ t : ℝ, 0 < t ∧ t +ᵥ A.isoClass = A.isoClass) ↔ ∃ p : ℕ, p.Prime ∧ CharP A.Point p
-  orbit (A A' : Flags Ω) [A.IsLine] [A'.IsLine] {p : ℕ} : p.Prime → CharP A.Point p →
-    (A'.isoClass ∈ AddAction.orbit ℝ A.isoClass ↔ CharP A'.Point p)
-  length (A : Flags Ω) [A.IsLine] {p : ℕ} : p.Prime → CharP A.Point p → AddAction.stabilizer ℝ A.isoClass = .zmultiples (Real.log p)
 
 end GaussianFoundations.Lines

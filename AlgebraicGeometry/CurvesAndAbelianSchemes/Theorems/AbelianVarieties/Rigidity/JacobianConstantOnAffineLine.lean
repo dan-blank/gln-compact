@@ -10,10 +10,6 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
-example : True := trivial
-
 noncomputable section
 namespace ProjectiveLineTwoAffineCover
 set_option synthInstance.maxHeartbeats 1600000

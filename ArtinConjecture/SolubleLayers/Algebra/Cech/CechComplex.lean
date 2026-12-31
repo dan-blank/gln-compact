@@ -22,7 +22,6 @@ variable {X Y Z : Cube R α} {K K' : Cx R} {T : Submonoid R}
 def Map.id (X : Cube R α) : Map X X := ⟨fun _ => .id _, fun _ _ _ => rfl⟩
 def Map.comp (ψ : Map Y Z) (φ : Map X Y) : Map X Z :=
   ⟨fun a => (ψ.app a).comp (φ.app a), fun h n x => by simp [Map.nat]⟩
-def Map.const (φ : Hom K K') : Map (const K : Cube R α) (const K') := ⟨fun _ => φ, fun _ _ _ => rfl⟩
 @[simp] theorem Map.comp_app (ψ : Map Y Z) (φ : Map X Y) (a) : (ψ.comp φ).app a = (ψ.app a).comp (φ.app a) := rfl
 @[ext] theorem Map.ext {φ ψ : Map X Y} (h : ∀ a n x, (φ.app a).f n x = (ψ.app a).f n x) : φ = ψ := by
   cases φ; cases ψ; congr; funext a; exact Hom.ext (h a)

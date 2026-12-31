@@ -1,5 +1,4 @@
 import ForMathlib.NumberTheory.ClassFieldTheory.Reciprocity.Cyclic
-import ForMathlib.NumberTheory.ClassFieldTheory.Statements
 
 noncomputable section
 namespace ClassFieldTheory
@@ -21,8 +20,6 @@ theorem exists_isRayCharacter_of_galoisCharacter (K L : Type) [Field K] [NumberF
   · intro v hv σ hσ
     have hu : Algebra.IsUnramifiedIn (𝓞 F) v.asIdeal := not_not.1 (mt (hr v).2 hv)
     rw [← hφ σ, Function.comp_apply, ← (isFrobeniusAbove_iff_frobeniusElement_eq v hu _).1 (IsFrobeniusAbove.restrictNormal (L := F) v σ hσ)]
-
-example : GaloisToHeckeStatement := exists_isRayCharacter_of_galoisCharacter
 
 theorem exists_rayIdeals_le_ker_artinMap [IsAbelianGalois K L] :
     ∃ m₀ : Ideal (𝓞 K), m₀ ≠ ⊥ ∧ (∀ v : NonzeroPrime K, v.asIdeal ∣ m₀ ↔ ¬ Algebra.IsUnramifiedIn (𝓞 L) v.asIdeal) ∧ rayIdeals m₀ ≤ (artinMap L).ker := by
@@ -72,7 +69,5 @@ theorem artin_reciprocity (K L : Type) [Field K] [NumberField K] [Field L] [Numb
         (coprimeIdeals m).map (artinMap L) = ⊤ ∧ (artinMap L).ker ⊓ coprimeIdeals m = normGroup L m := by
   obtain ⟨m₀, hm₀, hr, hk⟩ := exists_rayIdeals_le_ker_artinMap (K := K) (L := L)
   exact ⟨m₀, hm₀, hr, artin_reciprocity_of_rayIdeals_le_ker m₀ hr hk⟩
-
-example : ArtinReciprocityStatement := artin_reciprocity
 
 end ClassFieldTheory

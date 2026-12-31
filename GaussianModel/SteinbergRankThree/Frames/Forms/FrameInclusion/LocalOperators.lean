@@ -64,12 +64,6 @@ protected theorem sum [Fintype ι] (m : MeasurableSet Y') {u : ι → Bop K} (h 
 theorem only_left (h : L.Between Y Y' u) (s) : L.only Y' (L.left u s) = L.left u s := by
   rw [only, ← Module.End.mul_apply, ← (L.off_cut _).left_mul h.off, h.cut_mul]
 
-theorem left_only (h : L.Between Y Y' u) (s) : L.left u (L.only Y s) = L.left u s := by
-  rw [only, ← Module.End.mul_apply, ← h.off.left_mul (L.off_cut _), h.mul_cut]
-
-theorem app_left (h : L.Between Y Y' u) {A} (a : IsOper A) (s) : L.app A (L.left u s) = L.left u (L.app A s) :=
-  congr($((h.off.commute_app a).eq.symm) s)
-
 protected theorem le [OpensMeasurableSpace H] (h : L.Between Y Y' u) {s} (l : L.Le s fun i _ => τ i) : L.Le (L.left u s) fun i _ => τ i :=
   ⟨by rw [← h.only_left, only_only .univ h.measurable, Set.univ_inter], l.out.imp fun _ k => .of_fine fun R => .of_forall fun Z => by
     convert (k R .univ τ .univ (by simp)).left ((L.off_cut Z.set).mul h.off) (by grw [norm_mul_le, L.norm_cut, h.norm_le, one_mul]) with z
@@ -89,60 +83,8 @@ theorem exists_between (m : MeasurableSet Y) (m' : MeasurableSet Y') (e : volume
   · simp only [mul_assoc]
   · rw [i m, h, i m', i m']
 
-variable (L) in
-theorem exists_between_parts [Fintype ι] {A B : ι → Set H} (a : ∀ k, MeasurableSet (A k)) (b : ∀ k, MeasurableSet (B k))
-    (d : Pairwise (Disjoint on A)) (d' : Pairwise (Disjoint on B)) (l : ∀ k, A k ⊆ Y) (c : ⋃ k, B k = Y)
-    (e : ∀ k, volume.real (A k ∩ L.window) = volume.real (B k ∩ L.window)) : ∃ u v, L.Between Y Y u ∧ L.Between Y Y v ∧
-      (∀ s, L.left u (L.left v s) = L.only Y s) ∧
-      ∀ Z s, MeasurableSet Z → (∀ k, (Z ∩ B k).Nonempty → L.only (A k) s = 0) → L.only Z (L.left u s) = 0 := by
-  choose u v x y h using fun k => L.exists_between (a k) (b k) (e k)
-  have m : MeasurableSet Y := c ▸ .iUnion b
-  have l' (k) : B k ⊆ Y := c ▸ Set.subset_iUnion ..
-  have x' := Between.sum m fun k => (x k).mono (a k) (b k) m m (l k) (l' k)
-  have y' := Between.sum m fun k => (y k).mono (b k) (a k) m m (l' k) (l k)
-  have zero : L.cut ∅ = 0 := by simpa using L.cut_union .empty .empty (by simp)
-  refine ⟨_, _, x', y', fun s => Jets.Fun.ext fun z => ?_, fun Z s m k => Jets.Fun.ext fun z => ?_⟩
-  · have : L.only Y = ∑ k, L.only (B k) := by simpa [c] using L.only_biUnion (F := .univ) (fun k _ => b k) (d'.set_pairwise _)
-    rw [x'.off.left_apply, y'.off.left_apply, ← mul_assoc, Finset.sum_mul_sum, Finset.sum_mul, this, LinearMap.sum_apply, Jets.coe_sum,
-      Finset.sum_apply]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [Fintype.sum_eq_single k, h, only_apply]
-    intro n ne
-    rw [← (x k).mul_cut, ← (y n).cut_mul, mul_assoc, ← mul_assoc (L.cut _), ← L.cut_inter (a k) (a n), (d ne.symm).inter_eq, zero, zero_mul, mul_zero]
-  rw [only_apply, x'.off.left_apply, Finset.sum_mul, Finset.mul_sum]
-  refine Finset.sum_eq_zero fun n _ => ?_
-  obtain e | e := (Z ∩ B n).eq_empty_or_nonempty
-  · rw [← (x n).cut_mul, mul_assoc, ← mul_assoc, ← L.cut_inter m (b n), e, zero, zero_mul]
-  · rw [← (x n).mul_cut, mul_assoc, ← only_apply (A n), k n e]; simp
-
 end Cuts
 
 variable [Group Γ] [MulAction Γ P] [MulAction Γ H] [X : IsLamination P Γ H] {j : Cocycle σ P Γ}
-
-theorem Label.eventually_bdd_series (L : Label K P Γ H) {τ : σ → H → P → ℝ≥0} (d : j.Decays τ) (g : H) (R c) : ∀ᶠ Y in (𝓝 g).smallSets,
-    MeasurableSet Y → ∀ t φ, L.only Y φ = φ → (L.Le φ fun i g z => size t i * τ i g z) → L.Bdd R (t + c) (L.only Y (L.series j φ) - φ : L.Fun) := by
-  classical
-  lamination_instances P Γ H
-  have far (γ : Γ) : ∀ᶠ Y in (𝓝 g).smallSets, γ ≠ 1 → Y ∩ γ • Y = ∅ := eventually_imp_distrib_left.2 fun n => by
-    obtain ⟨U, V, u, v, d⟩ := t2_separation_nhds (mt X.free n : γ • g ≠ g)
-    refine eventually_smallSets.2 ⟨_, inter_mem ((continuous_const_smul γ).continuousAt u) v, fun Y l => (d.symm.mono ?_ ?_).inter_eq⟩
-    exacts [fun _ m => (l m).2, Set.image_subset_iff.2 fun _ m => (l m).1]
-  filter_upwards [(eventually_cofinite.1 (d.small R c L.bounded)).eventually_all.2 fun γ _ => far γ] with Y far m t φ e l
-  have w : IsWeight fun i g z => size t i * τ i g z := by have := d.1; ordinary
-  have h := ((decays_of_le l (d.mono w t (by simp))).hasSum.map _ (continuous_only Y)).update 1 0
-  rw [comp_apply, act_one, l.only_univ, e, zero_sub, neg_add_eq_sub] at h
-  rw [← h.tsum_eq]
-  refine tsum_mem (AddSubgroup.isClosed_of_isOpen _ (AddSubgroup.isOpen_of_mem_nhds _ (L.ball_mem_nhds R _))) fun γ => ?_
-  obtain rfl | n := eq_or_ne γ 1
-  · rw [update_self]; exact zero_mem _
-  rw [update_of_ne n, comp_apply]
-  by_cases k : Y ∩ γ • Y = ∅
-  · rw [← e, act_only _ m, only_only m (L.measurable_smul m γ), k, only_empty]; exact zero_mem _
-  refine ((le_act (ρ' := fun i g z => if γ⁻¹ • g ∈ L.window then size t i * j.translate γ τ i g z else 0) l w fun _ => .of_forall
-    (by simp +contextual [Cocycle.translate, mul_left_comm])).only m fun _ => .of_forall fun _ _ _ _ _ => le_rfl).bdd
-    ((not_not.1 fun h => k (far γ h n)).mono fun i h g x z r => ?_)
-  split_ifs with y
-  · grw [h g (subset_closure x) (subset_closure y) z r, size_add]
-  · exact zero_le
 
 end SteinbergRankThree.Lam

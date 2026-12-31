@@ -39,9 +39,6 @@ def twStab {l : ℕ} {S : Set (HPlace k L)} (W : towerPlace k L A l S) : Subgrou
     rw [show σ (σ⁻¹ a) = a from AlgEquiv.apply_symm_apply σ a] at this
     exact this.symm
 
-def towerInertiaGroupsOverSet (l : ℕ) (S : Set (HPlace k L)) : Set (Subgroup (towerGaloisGroup₂ k L A l S)) :=
-  {I | ∃ W : towerPlace k L A l S, twOverSet k L S _ W.1 ∧ I = twStab W}
-
 def twHypS (S : Set (HPlace k L)) : Prop :=
   S.Finite ∧ ∀ g : ℤ, IsGenus k L g → 0 < 2 * g - 2 + (S.ncard : ℤ)
 
@@ -57,20 +54,6 @@ def twFrob {l : ℕ} {S : Set (HPlace k L)} (Q : ℕ) (ph : twT k L A l S ≃+* 
 def twIsConj {l : ℕ} {S : Set (HPlace k L)} (ph : twT k L A l S ≃+* twT k L A l S)
     (g g' : towerGaloisGroup₂ k L A l S) : Prop :=
   ∀ x, g' x = ph (g (ph.symm x))
-
-def twMatch {k L A k' L' A' : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]
-    [Field k'] [Field L'] [Algebra k' L'] [Field A'] [Algebra L' A'] {l : ℕ}
-    (S : Set (HPlace k L)) (S' : Set (HPlace k' L')) (Q : ℕ)
-    (ph : twT k L A l S ≃+* twT k L A l S) (ps : twT k' L' A' l S' ≃+* twT k' L' A' l S')
-    (al : towerGaloisGroup₂ k L A l S ≃ₜ* towerGaloisGroup₂ k' L' A' l S') : Prop :=
-  IsAlgClosed k ∧ IsAlgClosed k' ∧ IsFunField k L ∧ IsFunField k' L' ∧
-  IsAlgClosed A ∧ Algebra.IsAlgebraic L A ∧ IsAlgClosed A' ∧ Algebra.IsAlgebraic L' A' ∧
-  (l : k) ≠ 0 ∧ (l : k') ≠ 0 ∧ l.Prime ∧
-  twHypS S ∧ twHypS S' ∧ PadicSections.V.IsAlgebraicOverFiniteField k ∧ PadicSections.V.IsAlgebraicOverFiniteField k' ∧
-  twFrob Q ph ∧ twFrob Q ps ∧
-  (∀ I : Subgroup (towerGaloisGroup₂ k L A l S),
-    I ∈ towerInertiaGroupsOverSet l S ↔ I.map al.toMulEquiv.toMonoidHom ∈ towerInertiaGroupsOverSet l S') ∧
-  ∀ g g', twIsConj ph g g' → twIsConj ps (al g) (al g')
 
 end G
 end PadicSections

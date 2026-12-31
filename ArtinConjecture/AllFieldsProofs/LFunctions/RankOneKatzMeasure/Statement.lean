@@ -37,8 +37,6 @@ def ThetaXiFixedCoefficients {p : ℕ} [Fact p.Prime] (B : Base p) : Prop :=
   ∀ π : ℕ → Form, IsFieldSeq K.toSubgroup (fun m => (π m).G) → (∀ᶠ m in NatHyperfilter, (π m).IsPadicAvatar B.ι 1) →
   ∀ S, IsLevel K S → (∀ w ∈ S, w.IsFixed) → Holds B star E W x K π S
 
-def Spec : Prop := ∀ {p : ℕ} [Fact p.Prime] (B : Base p), KatzTypeMainConjecture B → ThetaXiComparison B
-
 def Main : Prop := ∀ {p : ℕ} [Fact p.Prime] (B : Base p), B.IsStd → ThetaXiComparison B ∧ ThetaXiFixedCoefficients B
 
 end ArtinAllFieldsProofs.C

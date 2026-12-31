@@ -1,4 +1,0 @@
-import ForMathlib.NumberTheory.SphericalFunctions.CauchyPieri
-import ForMathlib.NumberTheory.SphericalFunctions.Satake
-import ForMathlib.Topology.SolomonTits.Defs
-import ForMathlib.NumberTheory.SphericalFunctions.Whittaker

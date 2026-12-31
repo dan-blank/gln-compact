@@ -21,9 +21,3 @@ def kc {K₁ K₂ : Subgroup E} (h : K₁ = K₂) : K₁ ≃ₜ* K₂ where
 @[simp] theorem coe_subgroup_congr_apply {K₁ K₂ : Subgroup E} (h : K₁ = K₂) (x : K₁) : ((kc h x : K₂) : E) = x := rfl
 
 @[simp] theorem coe_kc_symm_apply {K₁ K₂ : Subgroup E} (h : K₁ = K₂) (x : K₂) : (((kc h).symm x : K₁) : E) = x := rfl
-
-theorem closure_map (φ : E ≃ₜ* H) (Z : Subgroup E) :
-    Z.topologicalClosure.map φ.toMulEquiv.toMonoidHom = (Z.map φ.toMulEquiv.toMonoidHom).topologicalClosure := by
-  apply SetLike.coe_injective
-  rw [Subgroup.coe_map, Subgroup.topologicalClosure_coe, Subgroup.topologicalClosure_coe, Subgroup.coe_map]
-  exact φ.toHomeomorph.image_closure (Z : Set E)

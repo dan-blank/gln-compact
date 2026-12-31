@@ -169,41 +169,6 @@ theorem exists_quot (j : ℕ) : ∃ Λ > 0, ∃ m > 0, ∀ {ι : Type} {𝒰 : U
   exact ⟨by linarith [abs_le.1 (Ranks.abs_koszulHomologyLength_sub_le_sum_isoError (𝔸 := (am i).axes) (c := D i) ((C i).toQuot a)), mul_le_mul_of_nonneg_left s (pow_nonneg zero_le_two (d + 1))],
     by linarith [abs_le.1 (abs_len_sub_le (((C i).toQuot a).app (D i))), h.small]⟩
 
-theorem exists_rest : ∃ Λ > 0, ∃ m > 0, ∀ {ι : Type} {𝒰 : Ultrafilter ι} {C : ι → Cover X} {η a k : ℝ} {B B' D p} (am : ∀ i, IsAmple (C i).A (p i)),
-    IsInner K η a 𝒰 C → Based 𝒰 C 0 0 (2 : ℕ) B' p → Based 𝒰 C 0 2⁻¹ k B D → 0 ≤ k → k + room d 2 ≤ K → (∀ᶠ i in 𝒰, D i - a • (C i).e ∈ (C i).A.nef) →
-    ∀ᶠ i in 𝒰, koszulHomologyLength₃ (am i).axes ((C i).rest a) (D i) ≤ Λ * η ∧ len (((C i).rest a).obj (D i)) ≤ m := by
-  have L0 := lipschitzCostConstant_pos d K; have := cost_twist_constant_pos d (K + 4)
-  refine ⟨flawCostConstant d ((d + 1) * 2) * (1 + (2 ^ (d + 1) * ((d + 2) * 8) + 2) * (17 + 5 * lipschitzCostConstant d K)) + 2 ^ (d + 1) * ((d + 2) * (78 + 5 * lipschitzCostConstant d K)), by positivity,
-    cost d (K + 4) + 25 + 5 * lipschitzCostConstant d K, by positivity, fun {_ 𝒰 C η a k _ _ D _} am h near b k0 large nef => ?_⟩
-  have η0 := h.pos; have small := h.small; have big := le_room d 2; have d0 := d.cast_nonneg (α := ℝ)
-  have im := h.zero.isImage (R := fun i => (C i).Rel) le_rfl (by simp) (by simp)
-  filter_upwards [im.irregularity_nearby_polarisation_le (ε' := η) (fun B m => (m.and h.fits).mono fun _ k => k.2.flaw k.1.mono) am near b k0 large (by positivity) η0.le,
-    im.len_le (b.mono le_rfl (by push_cast at big; linarith)), h.koszulHomologyLength_interior_rest_le am near b (by linarith) nef] with i u v e
-  refine ⟨by linarith only [u, e, koszulHomologyLength_nonneg₂ (𝔸 := (am i).axes) (M := (C i).inner a) (c := D i)], ?_⟩
-  rw [Cover.length_subquotient_eq_dim (C i).finite]
-  exact (Lies.refl.between ((C i).finite _) (.of_le le_sup_right)).trans (by nlinarith only [v, small, L0])
-
 variable {X K}
-
-theorem IsTestCompatible.exists_fixed {Z Δ t} (h : IsTestCompatible 𝒰 C Z K Δ t) {Q : ∀ i, Deg (C i).H → Prop}
-    (k : ∀ {κ : Type} {𝒱 : Ultrafilter κ} {f : κ → ι} {W}, Tendsto f 𝒱 𝒰 → (∀ j, W j ∈ (C (f j)).A.nef) → Based 𝒱 (C <| f ·) 0 0 1 (fun j => (C (f j)).e) W → ∀ᶠ j in 𝒱, Q (f j) (W j)) :
-    ∃ (V : _) (W : ∀ i, Deg (C i).H) (c : ℝ), 0 ≤ V ∧ HasNorm 𝒰 (fun i => (C i).p) (KilledByDivisor (Member C Z) V) t Δ ∧ (∀ i, W i ∈ (C i).A.nef) ∧
-      ∀ᶠ i in 𝒰, (W i).1 = V ∧ Dom (C i).A (c • (C i).p) (W i) ∧ Q i (W i) := by
-  choose V cv pos norm c near using fun n : ℕ => h.ignores (1 / (n + 1)) (by positivity)
-  have deg n i : ∃ W ∈ (C i).A.nef, IsConvex (c n • (C i).p.1 - V n) → W.1 = V n := by
-    by_cases l : IsConvex (c n • (C i).p.1 - V n); swap
-    · exact ⟨0, zero_mem _, l.elim⟩
-    obtain ⟨z, u, v⟩ := (c n • (C i).p).2
-    refine ⟨⟨V n, z, ?_, ?_⟩, cv n, fun _ => rfl⟩
-    · convert (convex P).Convex.add_mem ((convex P).Convex.smul_mem one_half_pos.le (add_mem u v)) (cv n) using 1; module
-    convert (convex P).Convex.add_mem v l using 1; simp
-  choose W nef eq using deg
-  let 𝒱 := (hyperfilter ℕ).bind fun n => 𝒰.map (Prod.mk n)
-  have late {p : ℕ × ι → Prop} (e : ∀ᶠ n in atTop, ∀ᶠ i in 𝒰, p (n, i)) : ∀ᶠ j in 𝒱, p j := Nat.hyperfilter_le_atTop e
-  have : ∀ᶠ n in hyperfilter ℕ, ∀ᶠ i in 𝒰, Q i (W n i) := k (𝒱 := 𝒱) (f := Prod.snd) (W := fun j => W j.1 j.2) (fun _ m => late (.of_forall fun _ => m)) (fun _ => nef ..)
-    ⟨.of_forall fun _ => Cover.mem_interval_e _, .of_forall fun _ => nef .., fun θ p => late <| (tendsto_one_div_add_atTop_nhds_zero_nat.eventually_le_const p).mono fun n l =>
-      (near n).mono fun i ⟨a, b⟩ => b.mono (by simpa [eq n i a] using smul_le_smul_of_nonneg_right l (C i).nonneg)⟩
-  obtain ⟨n, good⟩ := this.exists
-  exact ⟨V n, W n, c n, pos n, norm n, nef n, ((near n).and good).mono fun i ⟨⟨a, _⟩, g⟩ => ⟨eq n i a, .of_nef (nef n i) (by rwa [← eq n i a] at a), g⟩⟩
 
 end FormsAsCovers.Summit.Robustness.Inner

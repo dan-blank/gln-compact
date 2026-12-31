@@ -48,21 +48,4 @@ theorem hasSubexponentialMultiplicity_pad (m : ∀ i, T i ∈ v.frames) (s : ∀
         · grw [sum_add_distrib, ← s₄]; linarith
     _ = _ := by simp only [Function.comp_def]; field_simp; ring
 
-theorem flatExt [IsRich Ω] {𝔽 : SubField Ω} (l : v.const ≤ 𝔽) (h : 𝔽 ≤ v.field) : Nullstellensatz.FlatExt (SubField.inclusion h) := by
-  let V := {p : v.frames × Profile G // S.nhd ∈ 𝓝ˢ (tsupport p.2) ∧ S.bound * p.2.peak < p.1.1.width ∧ p.2 ≠ 0}
-  refine flatExt_of_le_adjoin (v.rich.hasPackingsAndSwaps_of_le_of_le l (h.trans v.field_le_overfield_const)) (N := fun a : V => a.1.1.1.space) (A := fun a => a.1.1.1.K v.pt a.1.2)
-    (fun a => (v.over_pad a.1.1.2 ⟨v.subset a.1.1.2, subset_of_mem_nhdsSet a.2.1, a.2.2.1.le⟩ a.2.2.2).mono l le_top) (fun _ => Frame.K_le ..)
-    (fun s q p => ?_) h (v.field_le_of_fits (l.trans (SubField.le_adjoin ..)) (interior_mem_nhds.2 S.nhd_mem) fun T m ψ f s => ?_)
-  · rw [← prod_coe_sort]
-    exact ((v.hasSubexponentialMultiplicity_pad (fun a : s => a.1.1.1.2) (·.1.2.1) (·.1.2.2.1) (·.1.2.2.2)).mono l).prod_pow p
-  refine ((𝔽.adjoin fun a : V => a.1.1.1.K v.pt a.1.2).closed Unit).mem_of_tendsto ((T.tendsto_K_lower v.pt ψ).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0)))
-    (eventually_nhdsWithin_of_forall fun δ (d : 0 < δ) => ?_)
-  by_cases z : ψ.lower δ = 0
-  · rw [z, T.K_zero]; exact SubField.adjoin_const (l (v.const_space m))
-  have lt : (ψ.lower δ).peak < ψ.peak := lt_of_le_of_lt (b := max (ψ.peak - δ) 0)
-    (Divisor.peak_le.2 fun g => by grw [Divisor.lower_apply, ψ.le_peak g, max_eq_left d.le])
-    (max_lt (sub_lt_self _ d) ((Divisor.peak_pos.2 z).trans_le (Divisor.peak_mono (ψ.lower_le_self δ))))
-  exact 𝔽.adjoin_self (fun a : V => a.1.1.1.K v.pt a.1.2) ⟨(⟨T, m⟩, ψ.lower δ),
-    subset_interior_iff_mem_nhdsSet.1 ((Divisor.tsupport_subset (ψ.lower_le_self δ)).trans s), (mul_lt_mul_of_pos_left lt S.bound_pos).trans_le f.wide, z⟩
-
 end SteinbergRankThree.Surface.Var

@@ -18,18 +18,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {C : Type} [NormedField C] [NormedAlgebra
 def pull (n : ℕ) (g : Matrix d d (WittVector p κ)) (b : d → WittVector p κ) (Φ : (d → WittVector p κ) → Mon d D → C)
     (x : d → WittVector p κ) : Mon d D → C := sym D (g⁻¹.map (B.type L.τ₀ n)) *ᵥ Φ (g *ᵥ x + b)
 
-def Ana (n : ℕ) (Φ : (d → WittVector p κ) → Mon d D → C) : Prop := ∀ k, L.IsAnalytic n (Φ · k)
-
 variable {L} {n : ℕ} (h7 : 7 ≤ p)
-
-section scalar
-variable {Φ : (d → WittVector p κ) → Mon d D → C} {g : Matrix d d (WittVector p κ)}
-
-theorem Ana.pull (h : Ana L n Φ) (g b) : Ana L n (pull L n g b Φ) :=
-  fun _ => .sum .univ _ fun k _ => (h k).comp g b
-
-include h7
-end scalar
 
 variable {O} {U : 𝔅ˣ → Matrix ν ν C} {Φ : Mon d D → 𝔅 → Matrix ν ν C}
 

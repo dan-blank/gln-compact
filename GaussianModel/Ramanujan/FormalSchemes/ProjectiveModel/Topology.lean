@@ -1,5 +1,4 @@
 import GaussianModel.Ramanujan.FormalSchemes.ProjectiveModel.Basic
-import GaussianModel.Ramanujan.FormalSchemes.ProjectiveModel.Sober
 import GaussianModel.Ramanujan.Variety.Dimension.ClosedPoints
 
 namespace RamanujanBound.Formal.Space.Model

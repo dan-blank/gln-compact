@@ -33,7 +33,6 @@ def Hom.cofree (φ : S.Hom T) : (S.cofree H).Hom (T.cofree H) :=
   .of (fun a => ⟨⟨fun z e => (φ e).toAddMonoidHom.comp (z e), fun _ _ => funext fun _ => AddMonoidHom.ext fun _ => (φ _).map_add ..⟩,
     fun _ _ => funext fun _ => AddMonoidHom.ext fun _ => (φ _).map_smul ..⟩) fun _ _ _ h z => by rw [cofree_act _ _ h, cofree_act _ _ h]; rfl
 
-theorem Hom.toCofree (φ : S.Hom T) (z) : φ.cofree H a (S.toCofree H a z) = T.toCofree H a (φ a z) := funext fun _ => AddMonoidHom.ext fun _ => φ.comm ..
 end
 
 variable {H : Set G}

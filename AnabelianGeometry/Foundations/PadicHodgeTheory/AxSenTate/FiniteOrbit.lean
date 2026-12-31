@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.SenTheory.Extensions
+import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Tripod
+import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.OrbitSums
 noncomputable section
 open Classical Polynomial
 namespace PadicSections.G.FixedCoefficientsMem

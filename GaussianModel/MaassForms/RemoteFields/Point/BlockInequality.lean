@@ -23,14 +23,7 @@ theorem _root_.GaussianFoundations.Packs.comap_inl {Ψ : L.Sub (ι ⊕ κ)} {Q} 
   obtain ⟨y, z, r⟩ := mem_relPreimage.1 m
   exact (p.zero_iff r).2 z
 
-theorem _root_.GaussianFoundations.Packs.relSymm_comap_inl {Ψ : L.Sub (ι ⊕ κ)} {Q} (p : Packs Ψ Q) : Ψ.relSymm.comap .inl = ⊥ := by
-  rw [← relPreimage_bot, eq_bot_iff]; intro x m
-  obtain ⟨y, z, r⟩ := mem_relPreimage.1 m
-  exact (p.zero_iff (rel_relSymm.1 r)).1 z
-
 theorem pack_eq_relImage (Ψ : L.Sub (ι ⊕ κ)) (X) : pack Ψ X = Ψ.relImage X := by rw [pack, inf_comm]; rfl
-theorem unpack_eq_relImage (Ψ : L.Sub (ι ⊕ κ)) (X) : unpack Ψ X = Ψ.relSymm.relImage X := by rw [relImage_relSymm, unpack, inf_comm]; rfl
-
 namespace Below
 
 theorem rk_le (h : Below j i R X X') : rk X ≤ rk X' := by simpa using h ⊤ (Class.top _)
@@ -70,12 +63,6 @@ theorem rk_map_le (h : Below j i R X X') (r : rk X' = rk X) (f : Mat ι κ) : rk
 theorem both [IsRich L] (c : R.Countable) (h : Below j i R X X') : Both j i R X X' X X' := by
   have e {N : Lin} (X : N.Sub ι) : (X.left Bool).comap (.pull fun p => bif p.2 then .inr p.1 else .inl p.1) = X.prod X := by ext; simp
   exact ⟨e X ▸ e X' ▸ (h.left c Bool).comap _⟩
-
-theorem of_near (h : ∀ ε > 0, ∃ X₁ X₁', Below j i R X₁ X₁' ∧ dist X X₁ < ε ∧ dist X' X₁' < ε) : Below j i R X X' := fun Z z => by
-  have c : IsClosed {p : Ω.Sub ι × M.Sub ι | rk (p.1 ⊓ j Z) ≤ rk (p.2 ⊓ i Z)} := isClosed_le (by fun_prop) (by fun_prop)
-  refine c.closure_subset (a := (X, X')) (Metric.mem_closure_iff.2 fun ε p => ?_)
-  obtain ⟨A, B, b, d⟩ := h ε p
-  exact ⟨(A, B), b Z z, max_lt d.1 d.2⟩
 
 end Below
 

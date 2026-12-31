@@ -189,8 +189,4 @@ inductive GSph : ∀ {X Y : Cx p I}, GammaLift X → GammaLift Y → ℤ → (�
   | cancel_source {X Y Z : Cx p I} {a : GammaLift X} {b : GammaLift Y} {c : GammaLift Z} {e e' f} {g : ∀ i, Y.M i → Z.M i} : GSph a b e f →
       (∀ i, IsQuasiIsomorphism (f i)) → IsMap (𝟭 I) Y Z e' g → GSph a c (e + e') (fun i x => g i (f i x)) → GSph b c e' g
 
-example (u : I ⥤ J) (A : J ⥤ GSp) : (GammaLift.self p A).comap u = .self p (u ⋙ A) := rfl
-example (A : J ⥤ GSp) : stableChainComplex p A = underivedChainComplex p (A ⋙ flatResolution) := rfl
-example {X : Cx p I} (a : GammaLift X) : a.comap (𝟭 I) = a := rfl
-
 end ArtinAllFields.GammaSpaceModel

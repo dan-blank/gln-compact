@@ -92,7 +92,6 @@ theorem swap_eq (h : X ∈ plane F) (k : Y ∈ plane F) (e : ∀ i j, coeff j (c
 theorem swap_mul (h : X ∈ plane F) (k : Y ∈ plane F) : Ser.swap (X * Y) = Ser.swap X * Ser.swap Y := Swap.mul h k
 @[simp] theorem swap_swap (h : X ∈ plane F) : Ser.swap (Ser.swap X) = X := swap_eq (by in_plane) h (by simp [h])
 @[simp] theorem eval_swap (h : X ∈ plane F) : eval φ s u (Ser.swap X) = eval φ u s X := Swap.eval_flip h
-theorem swap_mem_val₂_iff (h : X ∈ plane F) : Ser.swap X ∈ Val₂ a b ↔ X ∈ Val₂ b a := ⟨fun k => swap_swap h ▸ Val₂.swap k, Val₂.swap⟩
 @[simp] theorem swap_C (h : Z ∈ series F) : Ser.swap (C Z) = map C Z := swap_eq (by in_plane) (by in_plane) fun i j => by by_cases i = 0 <;> simp [*]
 @[simp] theorem swap_map_C (h : Z ∈ series F) : Ser.swap (map C Z) = C Z := by rw [← swap_C h, swap_swap (by in_plane)]
 @[simp] theorem swap_monomial₂ : Ser.swap (monomial₂ i j x) = monomial₂ j i x := swap_eq (by in_plane) (by in_plane) (by simp [and_comm])
@@ -102,9 +101,6 @@ theorem swap_mem_val₂_iff (h : X ∈ plane F) : Ser.swap X ∈ Val₂ a b ↔ 
 
 theorem swap_map_C_smul {s : Scalar (Ser F)} (h : X ∈ plane F) : Ser.swap ((map C).scalar s • X) = C.scalar s • Ser.swap X := by
   simp [Algebra.smul_def, swap_mul, h]
-
-theorem mem_val₂_iff_swap (h : X ∈ plane F) : X ∈ Val₂ a b ↔ Ser.swap X ∈ Val a ∧ X ∈ Val b :=
-  ⟨fun k => ⟨(Val₂.swap k).1, k.1⟩, fun k => ⟨k.2, ((swap_mem_val₂_iff h).1 ⟨k.1, (swap_mem_plane h).choose_spec.2⟩).2⟩⟩
 
 theorem rank_coeff_le_swap {m : ℤ} (h : X ∈ Val₂ a m) : ‖coeff 0 X‖ ≤ ‖Ser.swap X‖ + ∑ j ∈ .Ico m 0, ‖coeff j X‖ := by
   have v := Val₂.sub_sum h 0

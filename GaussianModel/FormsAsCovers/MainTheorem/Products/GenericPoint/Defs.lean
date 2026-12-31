@@ -10,9 +10,6 @@ open Transport.Frame (rowsOf irreg)
 
 variable {P ι : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {H : (convex P).Convex} {F : Lat.Frame ι X H} {W : Lat.Stage F}
 
-variable (d) [NeZero d] in
-def width (σ q : ℕ) : ℕ := Nat.findGreatest (side d σ · + σ < q) q
-
 variable (W) in
 structure Site where
   p : Presented W

@@ -132,9 +132,6 @@ theorem inner_mul_right (h : IsTrue ρ) (γ : Corr C₁ C₂) (η : Corr C₁ C�
 theorem mul_add (h : IsTrue γ) (ρ ρ' : Corr C₂ C₃) : γ * (ρ + ρ') = γ * ρ + γ * ρ' :=
   ext_inner_right ℝ fun _ => by simp only [inner_add_left, h.inner_mul_left]
 
-theorem sub_mul (h : IsTrue ρ) (γ γ' : Corr C₁ C₂) : (γ - γ') * ρ = γ * ρ - γ' * ρ :=
-  ext_inner_right ℝ fun _ => by simp only [inner_sub_left, h.inner_mul_right]
-
 end IsTrue
 
 theorem isTrue_smul (h : t ≠ 0) : IsTrue (t • γ) ↔ IsTrue γ := ⟨fun k => by simpa [h] using k.smul t⁻¹, fun k => k.smul t⟩

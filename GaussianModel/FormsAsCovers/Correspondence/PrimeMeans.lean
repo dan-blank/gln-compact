@@ -45,8 +45,4 @@ def Recovers (f : Z → ℝ) : Prop := ∀ L σ, ∑ j, w.c L j * f (σ * Z.real
 
 end Weights
 
-def IsSmall (b : Place F → ℝ) : Prop := ∀ R, ∃ (Z : Flow) (Fr : DegOne F → Z) (w : Weights) (φ : Z → ℝ) (𝒰 : Filter ℝ),
-  (∀ v, Z.pos (Fr v) = Real.log (pnorm v.1)) ∧ Continuous φ ∧ HasCompactSupport φ ∧ ∫ z, φ z = 1 ∧ 𝒰.NeBot ∧ 𝒰 ≤ atTop ∧
-    ∀ σ, |Z.pos σ| ≤ R → ∀ᶠ L in 𝒰, mean Fr b (w.far L (Z.shift σ φ)) ≤ 1 / 3
-
 end FormsAsCovers.Close

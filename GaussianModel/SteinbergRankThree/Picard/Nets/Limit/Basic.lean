@@ -38,8 +38,6 @@ variable (x y : ℕ → K.Sub ι) (z : ℕ → α → K.Sub ι)
 @[simp] theorem sub_iInf [Fintype α] : τ.sub (fun n => ⨅ a, z n a) = ⨅ a, τ.sub (z · a) := by simp only [← Finset.inf_univ_eq_iInf, sub_finsetInf]
 @[simp] theorem sub_iSup [Fintype α] : τ.sub (fun n => ⨆ a, z n a) = ⨆ a, τ.sub (z · a) := by simp only [← Finset.sup_univ_eq_iSup, sub_finsetSup]
 
-theorem tendsto_excess₂ : Tendsto (fun n => exc (x n) (y n)) 𝒰 (𝓝 (exc (τ.sub x) (τ.sub y))) := by simpa [sub] using tendsto_exc_ultralimit 𝒰 x y
-
 variable {x y}
 
 @[gcongr] theorem sub_mono (l : ∀ n, x n ≤ y n) : τ.sub x ≤ τ.sub y := by simpa [sub] using ultralimit_mono₄ (𝒰 := 𝒰) (.of_forall l)
@@ -79,24 +77,11 @@ variable {f f'}
 
 theorem on_map (o : ∀ n, On R (f n).graph) : On R (τ.map f).graph := τ.sub_graph f ▸ τ.on_sub o
 
-theorem map_mem {x y : ℕ → _} (l : ∀ n, (f n).image (x n) ≤ y n) {z} (m : z ∈ τ.sub x) : τ.map f z ∈ τ.sub y :=
-  τ.sub_mono l (τ.sub_image f x ▸ Lin.Map.mem_image.2 ⟨z, m, rfl⟩)
-
-theorem map_congr {x : ℕ → K.Sub ι} (e : ∀ n, ∀ z ∈ x n, f n z = f' n z) {z} (m : z ∈ τ.sub x) : τ.map f z = τ.map f' z := by
-  have := τ.map_mem (f := fun n => f n + (-1 : ℤ) • f' n) (y := fun _ => ⊥) (fun n _ k => by
-    obtain ⟨z, m, rfl⟩ := Lin.Map.mem_image.1 k; simp [e n z m]) m
-  rw [τ.map_add, τ.map_zsmul] at this; simpa [add_neg_eq_zero]
-
 end
 
 def Lim (T : ℕ → Frame K 𝔾 Lam.Point) (U : Frame Ω 𝔾 P) : Prop := (∀ n, T n ∈ Lam.frames K) ∧ ∃ V, Frame.IsLim τ.t T V ∧ τ.hom.frame V = U
 
 variable {T T' : ℕ → Frame K 𝔾 Lam.Point} {U U' : Frame Ω 𝔾 P}
-
-theorem exists_lim (m : U ∈ v.frames) : ∃ T, τ.Lim T U := by
-  obtain ⟨V, m, e⟩ := τ.onto m
-  rw [τ.frames_eq, τ.lam] at m
-  exact m.imp fun _ h => ⟨h.1, V, h.2, e⟩
 
 theorem mem_of_isLim {V} (m : ∀ n, T n ∈ Lam.frames K) (h : Frame.IsLim τ.t T V) : V ∈ τ.S₁.ground.frames := τ.frames_eq.ge ⟨T, τ.lam ▸ m, h⟩
 

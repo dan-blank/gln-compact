@@ -71,14 +71,6 @@ theorem rankAt_le : rankAt p B V ≤ B.card * excess K B.card V ∅ := by
   · simpa [z] using k 1 0
   exact (div_le_iff₀' (by simpa using z)).1 (le_excess fun y r q l => (div_le_iff₀' (by simpa using z)).2 (k y r q (by simpa using l)))
 
-theorem le_rankAt (f : V.Finite) (l : 0 < Λ) : B.card * (excess K Λ V ∅ - B.card / Λ) ≤ rankAt p B V := by
-  obtain rfl | n := B.eq_empty_or_nonempty
-  · simp [rankAt]
-  have u : rankAt p B V ≤ B.card := h.rankAt_le.trans (mul_le_of_le_one_right (by simp) excess_le_one)
-  have z : (0 : ℝ) < B.card := by simpa
-  rw [← le_div_iff₀' z, sub_le_iff_le_add]
-  exact (h.le n f l).trans (by rw [add_mul, inv_mul_eq_div, inv_mul_eq_div]; gcongr)
-
 end IsGeneric
 
 theorem exists_iterate (U : Ultrafilter I) : ∃ W : Ultrafilter (ℕ → I), ∀ (B : Finset ℕ) k, (∀ l ∈ B, l < k) → ∀ Φ : Set I → I → Prop,

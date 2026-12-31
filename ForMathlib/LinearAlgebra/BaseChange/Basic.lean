@@ -18,9 +18,6 @@ def piBaseChange (L : Type*) [CommRing L] [Algebra K L] (V : Submodule K (ι →
     Submodule L (ι → L) :=
   span L ((algebraMap K L ∘ ·) '' V)
 
-noncomputable abbrev realSpan (U : Submodule ℚ (ι → ℚ)) : Submodule ℝ (ι → ℝ) :=
-  U.piBaseChange ℝ
-
 section CommRing
 
 variable [CommRing L] [Algebra K L] {V W : Submodule K (ι → K)} {w : ι → L}

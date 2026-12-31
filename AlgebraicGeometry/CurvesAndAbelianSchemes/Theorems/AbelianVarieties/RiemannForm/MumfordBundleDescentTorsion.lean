@@ -134,42 +134,9 @@ universe u
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.RiemannForm AlgebraicGeometry.Polarisation"
 
-namespace RigCoh
-
-variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-
-section core
-
-p2m_open "AlgebraicGeometry.Scheme.Modules"
-
-variable {B A Y Y₂ T T₂ : Scheme.{u}} (e : B ⟶ A) (ι : Y ⟶ A)
-  (ε : T ⟶ Y) (p : T ⟶ B) (hp : ε ≫ ι = p ≫ e)
-  (ε₂ : T₂ ⟶ Y₂) (j : Y₂ ⟶ Y) (lam : T₂ ⟶ T) (hlam : ε₂ ≫ j = lam ≫ ε)
-  (hp₂ : ε₂ ≫ j ≫ ι = (lam ≫ p) ≫ e)
-
-open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullback_map_conj_eq_trivialization_of_pullback_map_eq_trivialization.TrivializationConjugation (congr_app_comp congr_app_eqToIso mapIso_congr_app mapIso_mapIso mapIso_pullbackComp_app mapIso_pullbackUnitIso triv)
-include hlam in
-lemma core (N : A.Modules) (t : (Scheme.Modules.pullback e).obj N ≅ SheafOfModules.unit B.ringCatSheaf) :
-    ((Scheme.Modules.pullback ε₂).mapIso ((pullbackComp j ι).app N)).symm ≪≫
-      ((pullbackComp ε₂ j).app ((Scheme.Modules.pullback ι).obj N) ≪≫
-        (pullbackCongr hlam).app ((Scheme.Modules.pullback ι).obj N) ≪≫
-        ((pullbackComp lam ε).app ((Scheme.Modules.pullback ι).obj N)).symm) ≪≫
-      (Scheme.Modules.pullback lam).mapIso (triv e ε ι p hp N t) ≪≫ pullbackUnitIso lam =
-    triv e ε₂ (j ≫ ι) (lam ≫ p) hp₂ N t := by
-  simp only [Functor.comp_obj, triv, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
-    Iso.trans_assoc,
-    mapIso_pullbackComp_app, congr_app_comp hlam, mapIso_congr_app lam hp, congr_app_eqToIso hp₂,
-    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.symm_self_id_assoc, Iso.trans_refl]
-  ext : 1
-  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv, eqToHom_trans_assoc]
-
-end core
-
-end RigCoh
-
 namespace RigCocycle
 
-p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_RiemannForm_exists_cocycle_oneProdTranslation_of_rigidified_of_forall_torsion_nonempty_iso.RigCoh"
+p2m_open "AlgebraicGeometry.Scheme.Modules"
 
 section general
 
@@ -331,7 +298,7 @@ namespace RigCocycle
 
 section specific
 
-p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_RiemannForm_exists_cocycle_oneProdTranslation_of_rigidified_of_forall_torsion_nonempty_iso.RigCoh AlgebraicGeometry.RelPicard"
+p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.RelPicard"
 
 variable {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
   (L : RelativeGroupLaw k f) (hc : L.IsCommutative)

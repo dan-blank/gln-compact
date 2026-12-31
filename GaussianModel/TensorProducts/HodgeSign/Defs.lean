@@ -20,8 +20,6 @@ def Signed (N c : ℕ) (deg : Cls P →ₗ[ℂ] ℂ) : Prop :=
     IsConvex H → ξ ∈ dominated H N → (∀ a, Admissible H (D a) (Q a)) → cl H * ξ = ∑ a, α a • (cl (D a) * ∏ i, cl (Q a i)) →
     -∑ a, w a ^ c * ‖α a‖ ^ 2 * (deg (cl (D a) * (∏ i, cl (Q a i)) * cl H ^ (N - 1))).re ≤ (-1) ^ N * (deg (ξ * star ξ)).re
 
-theorem IsSummand.of_convex (q : IsConvex Q) (r : IsConvex fun p => H p - Q p) : IsSummand H D Q := ⟨q, _, r, by simp, by simp⟩
-
 theorem Signed.of_forall {f : ι → Cls P →ₗ[ℂ] ℂ} {deg : Cls P →ₗ[ℂ] ℂ} (h : ∀ t, Signed N c (f t))
     (mean : ∀ x, (∀ t, 0 ≤ (f t x).re) → 0 ≤ (deg x).re) : Signed N c deg := by
   intro H ξ A _ α D Q w two sum cv m ad e

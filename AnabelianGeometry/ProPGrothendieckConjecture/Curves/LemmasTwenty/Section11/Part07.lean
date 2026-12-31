@@ -50,9 +50,4 @@ theorem gm_gen (q a : ℕ) (c₀ : ℝ) (h₀ : c₀ < 1) (f : ℝ → ℝ) (f1 
   refine ⟨μ, gm_mono T v D ζ r0 N N U (max_le c2 (e2.trans c2)) k, fun j => (l j).trans ?_⟩
   rw [mul_pow]
   exact mul_le_mul_of_nonneg_right c3 (pow_nonneg (r0 j).le _)
-example (xa : TowerAuxiliaryStatement) (g2 : G2) : RootsOfClassForms := fun q a c₀ h₀ => by
-  choose! f f1 f2 using g2 q
-  obtain ⟨c, c1, h⟩ := gm_gen q a c₀ h₀ f f1
-  exact ⟨c, c1, fun p _ Y T J _ v D ζ r N U s h1 h2 h3 h4 h5 hq => h p Y.Q T J v D ζ r _ _ Y.odd (fun j => ⟨(h5 j).1, (h5 j).2.1, (h5 j).2.2.1⟩)
-    (xa p Y T J v D ζ r N U s h1 h2 h3 h4 h5 _ le_rfl) hq fun c k => f2 c k p Y T J v D ζ r N U s h1 h2 h3 h4 h5 hq⟩
 end ProPGrothendieck.CurveTowers.T.K

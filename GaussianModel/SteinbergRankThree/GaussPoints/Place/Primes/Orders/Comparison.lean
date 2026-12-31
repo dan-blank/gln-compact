@@ -76,20 +76,6 @@ theorem nakayama (p : 0 ≤ a) (f : Mat ι κ) {g : Mat μ ι} {G X} (l : G.map 
   linarith [rkAt_mono v (f.comp g) (le_refl a) (inf_le_left : G ⊓ C ≤ G), rk_exact g (val v G), (val v).rk_eq G, rk_sup_add_inf G C, rk_le_card (G ⊔ C),
     (rk_val_le_rkAt v a g (G ⊓ C)).trans (rkAt_le_rk ..)]
 
-theorem rkAt_le_of_rel (p : 0 ≤ a) (G : L.Sub (ι ⊕ μ)) (h : ∀ u w, G.Rel u w → u ∈ X ∧ w ∈ Y ∧ g.app w = f.app u) :
-    rkAt v a f X ≤ rkAt v a g Y + (rk X - rk ((val v G).map .fst)) ∧ rkAt v a g Y ≤ rkAt v a f X + (rk Y - rk ((val v G).map .snd)) := by
-  replace h (u) (m : u ∈ G) := h _ _ (mem_iff_rel.1 m)
-  constructor
-  · grw [nakayama p f (G := G) (g := .fst) (X := X) (map_le_iff.2 fun u m => by simpa using (h u m).1),
-      rkAt_le_of (f := g) (X := Y) (g := f.comp .fst) .snd fun u m => by simpa using (h u m).2]
-  · grw [nakayama p g (G := G) (g := .snd) (X := Y) (map_le_iff.2 fun u m => by simpa using (h u m).2.1),
-      rkAt_le_of (f := f) (X := X) (g := g.comp .snd) .fst fun u m => by simpa using And.intro (h u m).1 (h u m).2.2.symm]
-
-theorem rkAt_le_of_map (p : 0 ≤ a) {e : L.Map ι μ} (i : pol (val v) e ≤ 0) (h : ∀ u ∈ X, e u ∈ Y ∧ g.app (e u) = f.app u) : rkAt v a f X ≤ rkAt v a g Y := by
-  have x := (rkAt_le_of_rel (v := v) (f := f) (g := g) (X := X) (Y := Y) p (X.comap .fst ⊓ e.graph) (by simp +contextual [← @eq_comm _ (e _), h])).1
-  have y : rk (poles (val v) (X.comap .fst ⊓ e.graph)) ≤ 0 := (rk_mono (Lin.Sub.comap_mono _ ((val v).mono inf_le_right))).trans i
-  rw [rk_poles, PSpec.rk_comap_fst_inf] at y; simp at y; linarith
-
 theorem rkAt_compare (p : 0 ≤ a) (τ : Aut L) (f : Mat ι κ) (X) : let G := X.comap .fst ⊓ ((diag κ τ⁻¹.1).comp (.ofMat f)).graph
     rkAt v a f X ≤ rk (poles (val v) G) + Nat.card κ * rkAt v a .snd τ.1.graph ∧
       rk ((val v G).map .snd) ≤ rkAt v a f X + Nat.card κ * (1 - rkAt v a .snd τ.1.graph) := by

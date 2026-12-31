@@ -6,10 +6,6 @@ namespace ArtinAllFieldsProofs.P3_11
 
 variable {G : Type} [Group G] [TopologicalSpace G] {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
 
-def Lim.IsSch (N T₀ : Subgroup G) (lam : T₀ →* Rˣ) (f : G → M) : Prop :=
-  (∀ x, ∀ n ∈ N, f (x * n) = f x) ∧ (∀ x (τ : T₀), f (x * (τ : G)) = ((lam τ : Rˣ) : R) • f x) ∧
-  IsLocallyConstant f ∧ ∃ C : Set G, IsCompact C ∧ ∀ x, f x ≠ 0 → x ∈ C * (N : Set G)
-
 def Lim.ext (φ : G →₀ (G → M)) : G → M := φ.sum fun g v x => v (g⁻¹ * x)
 
 def Lim.piece (J N : Subgroup G) (t h : G) (v : G → M) : G → M :=

@@ -23,8 +23,4 @@ class Lines : Prop where
   exists_line {F : Type} [Field F] [NumberField F] {v : Place F} {σ : Scale} {E : Type} [NontriviallyNormedField E] [IsUltrametricDist E] [CharZero E]
     (Q : Embedding v E) {k : Lin} [Tensor k] [Complete k] [IsRich k] (𝒜 : Adic σ E k) {m} : IsLevel v σ m → ∃ C, IsLine Q 𝒜 m C ∧ C.IsFull
 
-def IsInert (N : Cover Θ Z) (A : Artin Z F) (v : Place F) : Prop :=
-  ∃ (ℓ : ℕ) (U : Subgroup Z), ℓ.Prime ∧ U.Normal ∧ A.group ≤ U ∧ pnorm v = ℓ ^ A.group.relIndex U ∧
-    ∀ ⦃Ω : Lin⦄ [Tensor Ω] (x : Legs.CoverPoint N Ω), Z.HasLength x.periods (Real.log ℓ) → x.periods ≤ U
-
 end SteinbergRankThree.Line

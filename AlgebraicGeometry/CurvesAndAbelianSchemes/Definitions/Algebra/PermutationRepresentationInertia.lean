@@ -55,10 +55,6 @@ theorem symm_inv' (e : AddAut A) : e.symm⁻¹ = e := rfl
 @[simp]
 theorem inv_apply' (e : AddAut A) (a : A) : e⁻¹ a = e.symm a := rfl
 
-example (e₁ e₂ : AddAut A) : e₁ * e₂ = e₁ + e₂ := rfl
-example : (1 : AddAut A) = 0 := rfl
-example (e : AddAut A) : e⁻¹ = -e := rfl
-
 end MulActionRepresentation
 
 end AddAut
@@ -96,12 +92,6 @@ def IsEllSequence' : Prop :=
   ∀ m n r : ℤ, W (m + n) * W (m - n) * W r ^ 2 =
     W (m + r) * W (m - r) * W n ^ 2 - W (n + r) * W (n - r) * W m ^ 2
 
-def IsDivSequence' : Prop :=
-  ∀ m n : ℕ, m ∣ n → W m ∣ W n
-
-def IsEllDivSequence' : Prop :=
-  IsEllSequence' W ∧ IsDivSequence' W
-
 lemma isEllSequence'_id : IsEllSequence' id :=
   fun _ _ _ => by simp_rw [id_eq]; ring1
 
@@ -110,12 +100,6 @@ variable {W}
 lemma IsEllSequence'.smul (h : IsEllSequence' W) (x : R) : IsEllSequence' (x • W) :=
   fun m n r => by
     linear_combination (norm := (simp_rw [Pi.smul_apply, smul_eq_mul]; ring1)) x ^ 4 * h m n r
-
-lemma IsDivSequence'.smul (h : IsDivSequence' W) (x : R) : IsDivSequence' (x • W) :=
-  fun m n r => mul_dvd_mul_left x <| h m n r
-
-lemma IsEllDivSequence'.smul (h : IsEllDivSequence' W) (x : R) : IsEllDivSequence' (x • W) :=
-  ⟨h.left.smul x, h.right.smul x⟩
 
 end IsEllDivSequence430
 

@@ -1,4 +1,5 @@
-import Reciprocity.FontaineMazur.Automorphy.CMFields.Statement
+import Reciprocity.FontaineMazur.Automorphy.CMFields.PlacesOverEll.Statement
+import Reciprocity.FontaineMazur.Automorphy.CMFields.InfinitePlaces.Statement
 import Reciprocity.FontaineMazur.Automorphy.EllipticTwists.Statement
 import Reciprocity.FontaineMazur.Automorphy.Parameters.Defs
 
@@ -26,9 +27,6 @@ def GeometricRepresentationsHaveTheirFormsOver (F : CharactersWithLocalCondition
       (∀ v : HeightOneSpectrum (𝓞 F), (ℓ : 𝓞 F) ∉ v.asIdeal → MatchesAway σ.toRingHom ρ' w ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v)) ∧
       (∀ v : HeightOneSpectrum (𝓞 F), (ℓ : 𝓞 F) ∈ v.asIdeal → MatchesAbove σ.toRingHom ρ' w ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v)) ∧
       IsAlgebraicAtInfinity σ.toRingHom ρ' w π ∧ MatchesWeights σ.toRingHom ρ' w π
-
-example : GeometricRepsOfCMFieldsAutomorphic ↔
-    AutomorphicRepresentationsGL.IsRecs AutomorphicRepresentationsGL.rec' ∧ ∀ (F : CharactersWithLocalConditions.Fld) [NumberField F], IsTotallyReal F ∨ IsCMField F → GeometricRepresentationsHaveTheirFormsOver F := .rfl
 
 structure TransfersOverEveryField : Prop where
   exact : ∀ (F : CharactersWithLocalConditions.Fld) [NumberField F], InducesExactly F

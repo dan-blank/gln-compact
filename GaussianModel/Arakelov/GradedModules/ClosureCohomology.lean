@@ -18,17 +18,6 @@ theorem exists_deep (u : P.Regular x (x.above p)) (d : ℤ) :
 
 theorem short_quot (φ : T.Hom U) (i : Injective (φ a)) : Short φ φ.range.proj a := ⟨i, LinearMap.exact_map_mkQ_range _, Submodule.mkQ_surjective _⟩
 
-theorem short_ker (φ : T.Hom U) (i : Surjective (φ a)) : Short φ.ker.incl φ a := ⟨Subtype.val_injective, (φ a).exact_subtype_ker_map, i⟩
-
-theorem exists_fibre (q : T.Hom V) (g : U.Hom V) (t : T.Regular x (x.above p)) (u : U.Regular x (x.above p)) (v : V.Regular x (x.above p))
-    (onto : ∀ b ∈ x.above p, Surjective (q b)) : ∃ (X : 𝒜.Mod Λ) (π : X.Hom T), X.Regular x (x.above p) ∧ ∀ b w, (∃ y, π b y = w) ↔ ∃ f, q b w = g b f := by
-  obtain ⟨σ, s⟩ : ∃ σ : (T.prod U).Hom V, ∀ b y, σ b y = q b y.1 - g b y.2 := ⟨q.comp .fst - g.comp .snd, fun _ _ => rfl⟩
-  refine ⟨σ.ker.mod, .comp .fst σ.ker.incl, .left (fun _ j V => short_ker σ <| (onto _ (climb j #V)).forall.2 fun w => ⟨(w, 0), by simp [s]⟩) (t.prod u) v, fun b w => ⟨?_, ?_⟩⟩
-  · rintro ⟨⟨y, e⟩, rfl⟩; exact ⟨y.2, sub_eq_zero.1 ((s b y).symm.trans e)⟩
-  · rintro ⟨f, e⟩; exact ⟨⟨(w, f), (s b _).trans (sub_eq_zero.2 e)⟩, rfl⟩
-
-theorem raise_forget (z : T a) : x.raise m T a z = x.raise m T.forget a z := rfl
-
 namespace Zone
 variable (Z : Zone x c d p h t)
 include Z
@@ -70,9 +59,6 @@ theorem has_closure {s} {ψ : P.Hom V.forget} (u : P.Regular x (x.above p)) : s 
 
 instance : Min (Sieve x p h V) := ⟨fun C D => inter {C, D}⟩
 
-theorem has_inf {C D : Sieve x p h V} {ψ : P.Hom _} : (C ⊓ D).has ψ ↔ C.has ψ ∧ D.has ψ :=
-  ⟨fun k => by simpa using k.2, fun k => ⟨C.regular k.1, by simpa⟩⟩
-
 theorem closure_onto (Z : Zone x c d p h t) {s} (C : Sieve x p h (T.cofree (x.above t))) (e : C = closure s) (f : N.Hom _)
     (thru : ∀ P (ψ : Hom P _), s ψ → P.Regular x (x.above p) ∧ ∃ g, f.forget.comp g = ψ) (l : p - d < m) (i : a ∈ x.window d (h - c - (r + 1) * m))
     {v} (cy : v ∈ x.cycles m C.image.mod 2 a) :
@@ -97,56 +83,6 @@ theorem closure_onto (Z : Zone x c d p h t) {s} (C : Sieve x p h (T.cofree (x.ab
   obtain ⟨X, θ, has, z, c, q⟩ := C.lift_cycles Z (by have := Z.le; omega) i cy
   obtain ⟨_, ⟨y, c, rfl⟩, _, ⟨w, t, rfl⟩, k⟩ := Submodule.mem_sup.1 ((le has).2 z c)
   exact ⟨y, c, w, t, by rw [map_sub, ← q]; exact eq_sub_of_add_eq k⟩
-
-theorem exists_pullback (Z : Zone x c d p h t) (pos : 0 < m) (i : a ∈ x.window d (p - c)) {W Y : 𝒜.Mod ℤ} (u : W.Regular x (x.above p))
-    (v : Y.Regular x (x.above p)) (q : W.Hom Y) (onto : ∀ b, Surjective (q b)) {z} (k : z ∈ x.cycles m Y 1 a) : ∃ (X : 𝒜.Mod ℤ) (π : X.Hom W),
-    X.Regular x (x.above p) ∧ ∀ b w, (∃ y, π b y = w) ↔ ∃ f ∈ 𝒜.deg (-a + b), x.raise m Y b (q b w) = (x.chains m Y).act a b f z := by
-  obtain ⟨X, π, reg, s⟩ := exists_fibre ((x.toCycles m Y).comp q) ((x.cycles m Y 1).mod.span (a := a) ⟨z, k⟩) u (Z.regular_free i)
-    ((Regular.congr _ fun _ j V => bijective_toCycles v pos (climb j #V)).1 v) fun b j => (bijective_toCycles v pos j).2.comp (onto b)
-  exact ⟨X, π, reg, fun b w => (s b w).trans ⟨fun ⟨f, e⟩ => ⟨f.1, f.2, congrArg Subtype.val e⟩, fun ⟨f, h, e⟩ => ⟨⟨f, h⟩, Subtype.ext e⟩⟩⟩
-
-theorem exists_hull (Z : Zone x c d p h t) (pos : 0 < m) (l : p + (r + 1) * m ≤ h) (i : a ∈ x.window d (p - c)) {W Y : 𝒜.Mod ℤ} (u : W.Regular x (x.above p))
-    (v : Y.Regular x (x.above p)) (q : W.Hom Y) (onto : ∀ b, Surjective (q b)) (δ : Y.Hom (U.cofree (x.above t)).forget) (w)
-    (cy : x.diff m Y a (x.chainMap m q a w) = 0) (kill : ∀ V, δ _ (q _ (w V)) = 0) :
-    ∃ (X : 𝒜.Mod ℤ) (π : X.Hom W), X.Regular x (x.above p) ∧ (∀ b y, δ b (q b (π b y)) = 0) ∧ ∀ j, ∃ y, π _ y = w {j} := by
-  obtain ⟨z, k, e⟩ : ∃ z ∈ x.cycles m Y 1 a, ∀ j, z {j} = q (x.jump m a {j}) (w {j}) := ⟨_, keep_cycles cy, fun j => ite_eq_left (card_singleton j)⟩
-  replace kill : x.chainMap m δ a z = 0 := term_ext (chainMap_mem δ k.1) (zero_mem _) fun j => by rw [chainMap_apply, e]; exact kill _
-  obtain ⟨X, π, reg, s⟩ := exists_pullback Z pos i u v q onto k
-  refine ⟨X, π, reg, fun b y => ?_, fun j => (s (x.jump m a {j}) _).2 ⟨_, x.pow_mem j m (by simp only [jump, card_singleton]; module), by rw [← e, raise_cycle k]⟩⟩
-  refine eq_zero_of_raise (a := b) (δ.comp (q.comp π)) reg pos (by have := Z.le; omega) (fun b y => ?_) y
-  obtain ⟨f, -, e⟩ := (s b _).1 ⟨y, rfl⟩
-  have := raise_map (x := x) (m := m) δ (q b (π b y))
-  rw [e, (x.chainMap m δ).comm, kill, map_zero] at this
-  exact (raise_forget _).trans this
-
-theorem link (Z : Zone x c d p h t) (C : Sieve x p h (T.cofree (x.above t))) (D : Sieve x p h (U.cofree (x.above t))) (f : Hom _ _) (pos : 0 < m)
-    (l : p + (r + 1) * m ≤ h) (i : a ∈ x.window d (p - c)) {g : x.chains m _ a} (gc : ∀ V, g V ∈ C.image _) (gd : ∀ V, f _ (g V) ∈ D.image _)
-    (gb : ∀ V, x.diff m _ a g V ∈ (C ⊓ D.comap f).image _) (j) : g {j} ∈ (C ⊓ D.comap f).image _ := by
-  have i' : a ∈ x.window d (h - c - (r + 1) * m) := widen i
-  obtain ⟨P, ψ, y, has, e, cy⟩ := lift_cocycle _ Z pos i' gb (diff_diff g)
-  rw [has_inf] at has
-  obtain ⟨P₁, ψ₁, ι₁, g₁, h₁, e₁, f₁, d₁⟩ := C.lift Z pos i' has.1 cy gc e.symm
-  obtain ⟨P₂, ψ₂, ι₂, g₂, h₂, e₂, f₂, d₂⟩ := D.lift Z pos i' has.2 cy (v := x.chainMap m f a g) gd (by rw [diff_chainMap, ← e]; rfl)
-  obtain ⟨K, κ, k, inj⟩ := exists_deep (C.regular has.1) d
-  obtain ⟨g₃, d₃⟩ : ∃ w, x.diff m K a w = x.chainMap m κ a y := Gauge.strict_eq_zero.1 (le_bot_iff.1 ((homology_jump (.strict ℤ) pos fun q _ =>
-    (k.koszulDefect_eq_zero_of_regular _ (climb (p := d) i.1 q)).le).trans (by simp))) ((diff_chainMap ..).trans (by rw [cy, map_zero]))
-  obtain ⟨W, ℓ, p₁, p₂, w, u, inj, rfl, rfl, rfl, rfl, dw⟩ : ∃ (W : 𝒜.Mod ℤ) (ℓ : P.Hom W) (p₁ : W.Hom P₁) (p₂ : W.Hom P₂) (w : _), W.Regular x (x.above p) ∧
-      (∀ b ∈ x.above p, Injective (ℓ b)) ∧ p₁.comp ℓ = ι₁ ∧ p₂.comp ℓ = ι₂ ∧ x.chainMap m p₁ a w = g₁ ∧ x.chainMap m p₂ a w = g₂ ∧ x.diff m W a w = x.chainMap m ℓ a y :=
-    let w : x.chains m ((P₁.prod P₂).prod K) a := fun V => ((g₁ V, g₂ V), g₃ V)
-    ⟨_, (ι₁.prod ι₂).prod κ, .comp .fst .fst, .comp .snd .fst, w, ((C.regular h₁).prod (D.regular h₂)).prod (k.mono fun _ j => have := Z.le; climb j 0),
-      fun b j _ _ e => inj b j (congrArg Prod.snd e), rfl, rfl, rfl, rfl, funext fun V => Prod.ext (Prod.ext
-        (congrFun ((diff_chainMap (.comp .fst .fst) w).symm.trans d₁) V) (congrFun ((diff_chainMap (.comp .snd .fst) w).symm.trans d₂) V))
-        (congrFun ((diff_chainMap .snd w).symm.trans d₃) V)⟩
-  have v := Regular.right (fun _ j V => short_quot ℓ (inj _ (climb j #V))) (C.regular has.1) u
-  obtain ⟨δ, s⟩ : ∃ δ : W.Hom (U.cofree (x.above t)).forget, ∀ b y, δ b y = 0 ↔ f b (ψ₁ b (p₁ b y)) = ψ₂ b (p₂ b y) :=
-    ⟨f.forget.comp (ψ₁.comp p₁) - ψ₂.comp p₂, fun _ _ => sub_eq_zero⟩
-  subst e₁ f₁
-  obtain ⟨X, π, reg, zero, all⟩ := exists_hull Z pos l i u v ℓ.range.proj (fun _ => Submodule.mkQ_surjective _)
-    (ℓ.range.desc δ (by rintro b _ ⟨z, rfl⟩; exact (s ..).2 (congrArg (·.app b z) e₂).symm)) w
-    (by rw [diff_chainMap, dw]; exact funext fun _ => (Submodule.Quotient.mk_eq_zero _).2 ⟨_, rfl⟩) fun V => (s _ (w V)).2 (congrFun f₂ V).symm
-  obtain ⟨y, e⟩ := all j
-  exact ⟨X, ψ₁.comp (p₁.comp π), y, has_inf.2 ⟨C.comp _ reg h₁, D.congr (D.comp (p₂.comp π) reg h₂) fun b y => ((s b (π b y)).1 (zero b y)).symm⟩,
-    congrArg (ψ₁ _ <| p₁ _ ·) e⟩
 
 end Sieve
 

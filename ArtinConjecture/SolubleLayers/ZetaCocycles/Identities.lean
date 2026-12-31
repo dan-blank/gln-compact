@@ -41,43 +41,6 @@ theorem Family.map_algebraMap_padicInt₂ [Algebra ℤ_[p] A] (hx : x ∈ X.pts)
     simpa using (mul_le_of_le_one_right (by positivity) (X.norm_le hx (algebraMap _ A c))).trans_lt hn
   exact congrFun (PadicInt.denseRange_natCast.equalizer this continuous_ofPadicInt (by ext; simp)) a
 
-theorem Seq.norm_eval [IsTopologicalGroup G] (h : Seq B L π S) {N : ℕ} (hN : ∀ᶠ m in NatHyperfilter, (π m).N = N) (hw : w ∉ S)
-    {v : ℕ → QPlace} (hv : Place.ofSeq p v ∈ w.prime L) {H : Polynomial (Ultra ℂ_[p])}
-    (hH : ∀ i, HasLim (fun m => ((π m).H B.ι (v m)).coeff i) (H.coeff i)) {φ : L.toSubgroup} (hφ : w.IsFrob L φ)
-    (hη : UnrOut S η) (hγ : UnrOut S γ) (ψ : FiniteOrderCharacter p G) :
-    (B.lim star π (S ∪ w.prime L) fun g => ofZp p (η g) * ψ.u (γ g)) =
-      H.eval (ofZp p (η φ) * ψ.u (γ φ)) * B.lim star π S fun g => ofZp p (η g) * ψ.u (γ g) := by
-  let χ : L.toSubgroup →ₜ* Ultra ℂ_[p] :=
-    { toFun g := ofZp p (η g) * ψ.u (γ g)
-      map_one' := by simp
-      map_mul' _ _ := by simp only [map_mul, Units.val_mul]; ring
-      continuous_toFun := hη.isLimFn_padicInt_char.cont.mul
-        (((isLocallyConstant_of_ker (adicCont_bot.1 ψ.adicCont)).comp Units.val).continuous.comp γ.continuous) }
-  have hd : H.natDegree ≤ N := Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun i hi => (hH i).unique <|
-    HasLim.zero.congr <| hN.mono fun m e =>
-      (Polynomial.coeff_eq_zero_of_natDegree_lt ((h.z.natDegree _ _).trans_lt (e ▸ hi))).symm
-  rw [← Place.prime_eq_of_mem hv, Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le hd)]
-  obtain ⟨g, hg, e⟩ := hv
-  have := h.norm_rel (star := star) hN (by rwa [← e, h.level.stable.smul_mem_iff hg]) hH
-    (φ := ⟨g, hg⟩ * φ * ⟨g, hg⟩⁻¹) (e ▸ hφ.smul hg) (χ := χ) fun w hw g hg => by
-      change ofZp p (η g) * (ψ.u (γ g)).val = _; simp [hη w hw g hg, hγ w hw g hg]
-  rwa [map_mul χ, mul_comm (χ _), ← map_mul, inv_mul_cancel_left] at this
-
-theorem Family.norm_rel [IsTopologicalGroup G] [CompactSpace G] [Algebra ℤ_[p] A] (h : X.At S) (h' : X.At (S ∪ w.prime L))
-    (hE : X.EulerAt (X.S₀ \ S)) (hw : w ∉ S) {φ : L.toSubgroup} (hφ : w.IsFrob L φ) (hη : UnrOut S η) (hγ : UnrOut S γ) :
-    X.meas star (S ∪ w.prime L) η γ =
-      Polynomial.aeval (of A (γ φ)) ((X.H w).comp (.C (algebraMap ℤ_[p] A (η φ)) * .X)) * X.meas star S η γ := by
-  refine ext_of_ev X.dense fun x hx ψ => ?_
-  obtain ⟨v, hv⟩ := exists_ofSeq_mem_prime L w
-  rw [map_mul, h.ev hη hγ hx, h'.ev (hη.mono Set.subset_union_left) (hγ.mono Set.subset_union_left) hx, ψ.ev_aeval,
-    (h.seq hx).norm_eval (X.rank x hx) hw hv (H := (X.H w).map x) (fun i => ?_) hφ hη hγ]
-  · simp [Polynomial.map_comp, X.map_algebraMap_padicInt₂ hx]
-  obtain ⟨g, hg, e⟩ := hv
-  rw [Polynomial.coeff_map, ← X.H_smul w g hg, e]
-  by_cases k : Place.ofSeq p v ∈ X.S₀
-  · exact hE x hx v ⟨k, by rwa [← e, h.level.stable.smul_mem_iff hg]⟩ i
-  · exact X.euler x hx v k i
-
 omit [Fact p.Prime] in
 theorem map_comp_toCl (hL : L₁ ≤ L) (h : S ⊆ T) :
     (Cl.map (K := L.toSubgroup) (L := L₁.toSubgroup) hL h).comp (toCl _ T) = (toCl _ S).comp (incl hL) := by
@@ -90,20 +53,6 @@ theorem UnrOut.frob_eq (h : UnrOut S γ) (hw : w ∉ S) {φ ψ : L.toSubgroup} (
 
 omit [Fact p.Prime] in
 theorem UnrOut.incl (h : UnrOut S γ) (hL : L₁ ≤ L) : UnrOut S (γ.comp (incl hL)) := fun w hw _ hg => h w hw _ hg
-
-theorem Family.normRel [Algebra ℤ_[p] A] (hS : IsLevel L S) (h : ∀ T, IsLevel L T → S ⊆ T → X.At T)
-    (hE : X.EulerAt (X.S₀ \ S)) (hη : UnrOut S η) {θ : System L.toSubgroup A}
-    (e : ∀ T, θ.meas T = X.meas star T η (toCl _ T))
-    (e' : ∀ w, ∃ φ : L.toSubgroup, w.IsFrob L φ ∧ θ.H w = (X.H w).comp (.C (algebraMap ℤ_[p] A (η φ)) * .X)) :
-    θ.NormRel S := by
-  choose F hF e' using e'
-  refine ⟨hS, fun w hw g hg => ?_, fun T hT k w hw φ hφ => ?_⟩
-  · rw [e', e', X.H_smul w g hg, hη.frob_eq (by rwa [hS.stable.smul_mem_iff hg]) (hF (g • w))
-      (ψ := ⟨g, hg⟩ * F w * ⟨g, hg⟩⁻¹) ((hF w).smul hg), map_mul η, map_mul η, map_inv, mul_inv_cancel_comm]
-  · have h' := h _ (hT.union (w.isPrimeSet_prime _)) (k.trans Set.subset_union_left)
-    rw [e, e, System.lower, h'.push (hη.mono (k.trans Set.subset_union_left)) unrOut_toCl, map_comp_toCl le_rfl, System.euler, e',
-      cl_of_mem hφ.1, (hη.mono k).frob_eq hw (hF w) (ψ := ⟨φ, hφ.1⟩) hφ]
-    exact Family.norm_rel (h T hT k) h' (fun x hx v hv => hE x hx v ⟨hv.1, mt (@k _) hv.2⟩) hw hφ (hη.mono k) unrOut_toCl
 
 theorem Family.conj [IsTopologicalGroup G] [CompactSpace G] {a : 𝔾 p} (ha : toAbsoluteGalois p a ∈ B.E) (hL : ∀ g ∈ L, a * g * a⁻¹ ∈ L)
     (hX : ∀ s, a⁻¹ * ofSeq p s ∈ L → X.Shares X fun m π => π.IsConj (s m)) (h : X.At S) (h' : X.At T)
@@ -206,33 +155,5 @@ theorem Family.artin_det [PComplete p A] (hL : L₁ ≤ L) (hb : X.IsBC X₁) (h
   · rw [(h.seq hx).eval_eq hη.isLimFn_padicInt_char unrOut_toCl (h.isMeas hη unrOut_toCl x hx)]
     exact congrArg _ (funext fun g => (mul_assoc _ _ _).symm)
 end
-
-theorem Family.artin_formalism_padicInt (hL : L₁ ≤ L) (hb : X.IsBC X₁) (h : X.At S) (h₁ : X₁.At S) (hη : UnrOut S η)
-    (hs : IsSeqChar S (toPadicComplexChar η)) {I : Type} [Fintype I] {α : I → L.toSubgroup →ₜ* ℤ_[p]ˣ} (hi : Function.Injective α)
-    (hI : Fintype.card I = L₁.toSubgroup.relIndex L) (hα : ∀ i, UnrOut S (α i)) (h1 : ∀ i g, α i (incl hL g) = 1) :
-    Associated (push A (Cl.map (K := L.toSubgroup) (L := L₁.toSubgroup) hL (subset_refl S))
-      (X₁.meas star S (η.comp (incl hL)) (toCl _ S))) (∏ i, X.meas star S (η * α i) (toCl _ S)) := by
-  obtain ⟨u, hu, -, main⟩ := (h.seq X.nonempty.some_mem).extension (h₁.seq X₁.nonempty.some_mem) hL star
-  have hp : p.Prime := Fact.out
-  obtain ⟨b, e⟩ := X.consts fun _ => ⟨u, Subring.le_topologicalClosure _ (Subring.subset_closure
-    ⟨2 ^ 2, fun h => B.odd ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).1 (hp.dvd_of_dvd_pow h)), hu⟩)⟩
-  replace e := fun x hx => (e x hx).unique (HasLim.const u)
-  have hb4 : b ^ 4 = 1 := sub_eq_zero.1 (X.dense _ fun x hx => by rw [map_sub, map_pow, e x hx, ← map_pow, hu]; simp)
-  refine .trans (.of_eq ?_) (associated_unit_mul_left _ _ (((IsUnit.of_pow_eq_one hb4 (by simp)).pow X.N).map (algebraMap A _)))
-  rw [h₁.push (hη.incl hL) unrOut_toCl, map_comp_toCl]
-  refine ext_of_ev (P := fun x => x ∈ X.pts ∧ x ∈ X₁.pts ∧ ∀ᶠ m in NatHyperfilter, (X.π x m).IsBC (X₁.π x m))
-    (fun b k => hb b fun x a b c => k x ⟨a, b, c⟩) fun x ⟨hx, hx₁, k⟩ ψ => ?_
-  have one : ∀ i g, α i g = 1 → toPadicComplexChar (α i) g = 1 := fun i g e => by simp [toPadicComplexChar, e]
-  have := (main _ _ S X.N _ (h.seq hx) (h₁.seq hx₁) (hs.mul ψ.isFinChar.isSeqChar)).2 (X.rank x hx) k I
-    (fun i => toPadicComplexChar (α i)) hI (fun i => ⟨isLocallyConstant_of_ker ⟨L₁.comap L.toSubgroup.subtype continuous_subtype_val,
-      fun g hg => one _ _ (h1 i ⟨g, hg⟩)⟩, fun w hw g hg => one _ _ (hα i w hw g hg)⟩) (fun i g => one _ _ (h1 i g))
-    fun i j e => hi (DFunLike.ext _ _ fun g => Units.ext (PadicInt.ext
-      ((algebraMap ℚ_[p] ℂ_[p]).injective (DFunLike.congr_fun e g))))
-  rw [h₁.ev (hη.incl hL) (unrOut_toCl.incl hL) hx₁, map_mul, map_prod, ψ.ev_algebraMap, map_pow, e x hx, ← map_pow]
-  refine this.trans (congrArg _ (Finset.prod_congr rfl fun i _ => ?_))
-  rw [h.ev (fun w hw g hg => by change η g * α i g = 1; rw [hη w hw g hg, hα i w hw g hg, one_mul]) unrOut_toCl hx]
-  refine congrArg _ (funext fun g => ?_)
-  change ofZp p (η g) * ψ.u (toCl _ S g) * ofZp p (α i g) = ofZp p (η g * α i g) * _
-  rw [map_mul]; ring
 
 end ArtinSoluble.Z

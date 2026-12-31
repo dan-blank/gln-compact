@@ -36,14 +36,7 @@ end coh
 section hecke
 variable (L : NumberFieldOddRank) {M : Type} [AddCommGroup M] [Module ℂ M]
 def comp (g : FiniteAdelicGL₁₂ L) (w : RamanujanSelberg.Pl L.K) : Matrix (Fin L.N) (Fin L.N) (w.adicCompletion L.K) := fun a b => (g.val a b) w
-def IsProd (U : Subgroup (FiniteAdelicGL₁₂ L)) (Uw : ∀ w : RamanujanSelberg.Pl L.K, Subgroup (GL (Fin L.N) (w.adicCompletion L.K))) : Prop :=
-  (∀ g : FiniteAdelicGL₁₂ L, g ∈ U ↔ ∀ w, ∃ h ∈ Uw w, h.val = comp L g w) ∧ ∀ᶠ w in cofinite, Uw w = RamanujanSelberg.KO w L.N
 def ev (w : RamanujanSelberg.Pl L.K) (j : ℕ) (a : Multiset ℂ) : ℂ := (Real.sqrt (RamanujanSelberg.q w) : ℂ) ^ (j * (L.N - j)) * a.esymm j
-def Lev (U : Subgroup (FiniteAdelicGL₁₂ L)) (Uw : ∀ w : RamanujanSelberg.Pl L.K, Subgroup (GL (Fin L.N) (w.adicCompletion L.K)))
-    (S : Set (RamanujanSelberg.Pl L.K)) : Prop :=
-  IsProd L U Uw ∧ S.Finite ∧ (∀ w ∉ S, Uw w = RamanujanSelberg.KO w L.N) ∧
-    (∀ w, IsOpen (Uw w : Set (GL (Fin L.N) (w.adicCompletion L.K))) ∧ IsCompact (Uw w : Set (GL (Fin L.N) (w.adicCompletion L.K)))) ∧
-    ∃ w, ∀ k ∈ Uw w, ∀ m : ℕ, 0 < m → k ^ m = 1 → k = 1
 end hecke
 
 def DatumTotallyComplex : Prop := ∀ {B : ArtinGalois.Fam.Base} (D : ArtinGalois.Fam.Datum B), IsTotallyComplex D.K

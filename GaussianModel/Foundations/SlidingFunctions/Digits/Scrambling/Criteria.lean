@@ -187,6 +187,4 @@ theorem scrambles_mul (a₁ a₀ : ℝ) (p : 0 < a₀) (ε : ℝ) (e : 0 < ε) :
   grw [card_floor_le _ _ (abs_pos.1 (by rw [abs]; positivity)), ← small, ← b, ← b', abs]
   apply le_of_eq; simp [Control.U]; field_simp; ring
 
-instance : ErdosTuran ℓ := ⟨relation, relation_linear, NearUniform.exists_reads, scrambles_mul⟩
-
 end GaussianFoundations.SlidingFunctions.BesselInequality

@@ -41,8 +41,6 @@ noncomputable def AdditiveValuedPoints.map (A : AbVar F) {i : F →+* R} {i' : F
   map_zero' := MonObj.comp_one (specHom ψ h)
   map_add' P Q := MonObj.comp_mul (specHom ψ h) P.hom Q.hom
 
-noncomputable def dim (A : AbVar F) : ℕ := ((topologicalKrullDim A.X.left).unbotD 0).toNat
-
 end Points
 
 variable {K F : Fld}

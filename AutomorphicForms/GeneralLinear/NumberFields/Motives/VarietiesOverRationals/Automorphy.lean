@@ -3,7 +3,7 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.Conjunction.FivePa
 import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.ArtinType.Main
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.GrandRiemannHypothesis
 import AutomorphicForms.GeneralLinear.Assembly.Theorems.AllNumberFields
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Main
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Induction
 
 open NumberField Filter RamanujanSelberg
 
@@ -24,26 +24,6 @@ theorem IsSumOfCuspidalSatake.auto {a : Pl K → Multiset ℂ} (F : Frame) (ev :
     exact G.ur ev _ v _ (h i) z hz⟩
   have s : ∀ v ∉ (eventually_cofinite.1 y).toFinset, Y.HasIsobaricSatakeParameters v (a v) ∧ ∀ z ∈ a v, ‖z‖ = 1 := fun v hv => not_not.1 fun z => hv ((Set.Finite.mem_toFinset _).2 z)
   exact ⟨Y, _, fun _ => rfl, fun _ => ev.1 _, fun v hv => (s v hv).1, G.isob' F ev c1 (fun _ => rfl) (fun v hv => (s v hv).2) (y.mono fun _ h => h.1)⟩
-
-theorem IsSumOfCuspidalSatake.base {a : Pl ℚ → Multiset ℂ} (c6 : BaseChangeExists ℚ K) : IsSumOfCuspidalSatake a → IsSumOfCuspidalSatake fun w : Pl K => (a (w.under (𝓞 ℚ))).map (· ^ w.asIdeal.inertiaDeg (𝓞 ℚ)) := by
-  rintro ⟨ι, _, f, h⟩
-  choose Y _ yU hY _ using fun i => c6 (f i)
-  obtain ⟨S, o⟩ := (numberFieldPlaces_aux_holds ℚ K).1 (eventually_cofinite.1 h).toFinset
-  refine ⟨Σ i, Fin (Y i).r, inferInstance, fun x => (Y x.1).f x.2, S.eventually_cofinite_notMem.mono fun w hw => ?_⟩
-  obtain ⟨b, h, k⟩ := not_not.1 fun z => hw ((o w).2 ((Set.Finite.mem_toFinset _).2 z))
-  choose c hc e using fun i => (SelbergMembership_prod.sat_iff_exists_sum_of_unitary _ (yU i) w _).1 (hY i w _ (h i))
-  exact ⟨fun x => c x.1 x.2, fun x => hc _ _, by beta_reduce; rw [k, Fintype.sum_sigma]; exact (map_sum (Multiset.mapAddMonoidHom _) ..).trans (Finset.sum_congr rfl fun i _ => e i)⟩
-
-theorem IsSumOfCuspidalSatake.bind {P : Type} {c : P → Pl ℚ → Multiset ℂ} {l : Multiset P} (h : ∀ π ∈ l, R.Eig (c π)) : IsSumOfCuspidalSatake fun v => l.bind (c · v) := by
-  induction l using Multiset.induction_on with
-  | empty => exact ⟨Empty, inferInstance, nofun, .of_forall fun _ => ⟨nofun, nofun, by simp⟩⟩
-  | cons π l ih =>
-    obtain ⟨ι, _, f, k⟩ := ih fun π m => h π (Multiset.mem_cons_of_mem m)
-    obtain ⟨n, hn, E, hE⟩ := h π (Multiset.mem_cons_self ..)
-    obtain ⟨g, hg⟩ := formOfEigenformImplication_holds (s_cen s_den) cuspConstantTermsVanish_holds n hn (ofRelease E)
-    refine ⟨Option ι, inferInstance, fun o => o.elim g f, ?_⟩
-    filter_upwards [k, hE, E.S.eventually_cofinite_notMem] with v ⟨b, h1, h2⟩ h3 h4
-    exact ⟨fun o => o.elim (c π v) b, fun o => by cases o; exacts [h3 ▸ hg v h4, h1 _], by simp [h2]⟩
 
 theorem AllVarieties.mono {P Q : (ℕ → Multiset ℂ) → Prop} (h : AllVarieties P) (k : ∀ a, P a → Q a) : AllVarieties Q :=
   fun d c S s => ⟨(h d c S s).1, fun N α x j l => k _ ((h d c S s).2 N α x j l)⟩

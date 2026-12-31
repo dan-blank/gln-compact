@@ -89,35 +89,4 @@ theorem chi {E : ∀ i, 𝔸.Mod (R i)} (h : Tends (fun i => (E i).obj) N) {b : 
 
 end Tends
 
-theorem negligible_of_ray [Module ℝ G] (A : Ample 𝔸) {R : Type} [Ring R] [BigLength R] {M : GrMod 𝒜 (ModuleCat.{0} R)} (z : ∀ n : ℕ, elen (M.obj (n • 𝔸.h)) = 0) :
-    𝔸.negligible R M := negligible_of_imageLength fun i a => by
-  obtain ⟨x, h⟩ := A.absorbs a
-  obtain ⟨s, d, k⟩ := A.sections (A.mono h (Nat.le_ceil x))
-  refine (k i).imp fun n e => ?_
-  obtain ⟨u, e⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 e
-  rw [← e, map_sum]
-  refine Finset.sum_induction _ (erank · = 0) (fun f g a b => by simpa [a, b] using imageLength_add_le f g) (by simp) fun j _ => ?_
-  rw [smul_eq_mul, M.act_mul (b := ⌈x⌉₊ • 𝔸.h) _ _ (s j).mem (by simp [d, Nat.cast_smul_eq_nsmul])]
-  exact nonpos_iff_eq_zero.1 ((imageLength_comp_le_right ..).trans ((imageLength_le_src _).trans (z _).le))
-
-theorem tends_of [Module ℝ G] (A : Ample 𝔸) (M : GrMod 𝒜 (Fam R)) (g : ∀ i (n : ℕ), 𝔸.Good (M.map (ev R i)) (n • 𝔸.h)) :
-    Tends (fun i => (𝔸.of _).obj (M.map (ev R i))) fun L : Lim R U c => (𝔸.of _).obj (M.map L.Φ) := by
-  let X : FamCochainComplex 𝒜 R := (HomologicalComplex.single _ _ 0).obj M
-  have e {S : Type} [Ring S] (F : Fam R ⥤ ModuleCat.{0} S) [F.Additive] : (mapFamCochainComplex F).obj X ≅ (HomologicalComplex.single _ _ 0).obj (M.map F) :=
-    (HomologicalComplex.singleMapHomologicalComplex (GrMod.mapCoefficientsFunctor 𝒜 F) _ 0).app M
-  obtain ⟨P, ⟨u : X ⟶ P.as⟩, l, o⟩ := exists_isLocal 𝔸 ((quotient ..).obj X)
-  have j {S : Type} [Ring S] (F : Fam R ⥤ ModuleCat.{0} S) [F.Additive] := CochainComplex.mappingCone.mapHomologicalComplexIso u (GrMod.mapCoefficientsFunctor 𝒜 F)
-  refine ⟨P, l, fun i => ⟨(@asIso _ _ _ _ _ (o i)).symm ≪≫ (𝔸.Q _).mapIso (e _)⟩, (sees (CochainComplex.mappingCone u)).mono fun L s => ?_⟩
-  suffices IsIso ((𝔸.Q _).map ((mapFamCochainComplex L.Φ).map u)) from ⟨(@asIso _ _ _ _ _ this).symm ≪≫ (𝔸.Q _).mapIso (e _)⟩
-  refine (𝔸.isTri_cone _).isIso_left.2 (.of_iso (isZero_Q_iff.2 fun k => negligible_of_ray A fun n => ?_) ((𝔸.Q _).mapIso (j L.Φ).symm))
-  have z i : elen ((PartCohomology 𝒜 _ (n • 𝔸.h) k).obj ((mapFamCochainComplex (ev R i)).obj (CochainComplex.mappingCone u))) = 0 := by
-    let _ := HasDerivedCategory.standard (GrMod 𝒜 (ModuleCat.{0} (R i)))
-    have := (𝔸.saturated_three (isTri_of_mem (DerivedCategory.mappingCone_triangle_distinguished ((mapFamCochainComplex (ev R i)).map u)))).2.2 ((g i n).of_iso (e _).symm) (l _ _)
-    rw [← cohomologyLength_of_saturated₂ (this.of_iso (j _).symm)]
-    exact Large.isZero_iff.1 (((𝔸.isTri_cone _).isIso_left.1 (o i)).of_iso ((𝔸.Q _).mapIso (j _))) ..
-  refine (objectLength_congr ((((mapFamCochainComplex L.Φ).obj (CochainComplex.mappingCone u)).sc k).mapHomologyIso (GrMod.eval 𝒜 _ (n • 𝔸.h)))).symm.trans ?_
-  have := s (n • 𝔸.h) k 0 (by simp)
-  simp only [z, mul_zero] at this
-  exact (tendsto_const_nhds_iff.1 (this (by simp))).symm
-
 end FormsAsCovers.Tests.Limit

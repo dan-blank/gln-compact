@@ -469,12 +469,6 @@ variable {W}
 lemma IsEllSequence'.map (h : IsEllSequence' W) : IsEllSequence' (f ∘ W) :=
   fun m n r => by simpa using congr_arg f (h m n r)
 
-lemma IsDivSequence'.map (h : IsDivSequence' W) : IsDivSequence' (f ∘ W) :=
-  (map_dvd f <| h · · ·)
-
-lemma IsEllDivSequence'.map (h : IsEllDivSequence' W) : IsEllDivSequence' (f ∘ W) :=
-  ⟨h.1.map f, h.2.map f⟩
-
 namespace IsEllSequence'
 
 open EllSequence

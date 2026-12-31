@@ -124,46 +124,4 @@ theorem s_criterion : St_criterion := by
     push_cast
     nlinarith [e.cast_nonneg (α := ℝ)]
 
-theorem crit (gr : St_growth) : Crit := by
-  intro k k' _ _ _ _ n e a π' π S₀ S₀' e1 ha hπ hπ' H
-  have := s_Ra_adelesLocallyCompact k
-  obtain ⟨m, hm, cr⟩ := s_criterion k k' n e e1
-  obtain ⟨ℓ, ⟨p, dg, M, P₀, H⟩, big, pl⟩ := ((H m hm).and_eventually ((eventually_ge_atTop 256).and (s_places k))).exists
-  obtain ⟨T, S₁, u₀, u, δ, ϖ, hT, c, un, sub, h₀, hu, ne, un₀, typ⟩ := pl p
-  obtain ⟨S₂, g⟩ := gr k
-  obtain ⟨S₂', g'⟩ := gr k'
-  let P := P₀ ∪ ((S₀ ∪ S₁ ∪ S₂ ∪ (eventually_cofinite.1 ha).toFinset).image (·.under (𝓞 ℚ)) ∪ (S₀' ∪ S₂').image (·.under (𝓞 ℚ)))
-  obtain ⟨S, o⟩ := (numberFieldPlaces_aux_holds ℚ k).1 P
-  obtain ⟨S', o'⟩ := (numberFieldPlaces_aux_holds ℚ k').1 P
-  have s : _ ⊆ S := fun v hv => (o v).2 (Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hv)))
-  have s' : _ ⊆ S' := fun v hv => (o' v).2 (Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hv)))
-  simp only [Finset.union_subset_iff] at s s'
-  obtain ⟨⟨⟨s0, hS⟩, s2⟩, s3⟩ := s
-  replace ha : ∀ v ∉ S, (a v).card = n * e ∧ ∀ z ∈ a v, ‖z‖ = 1 := fun v hv => by_contra fun h => hv (s3 (by simpa using h))
-  have ex : ∀ v, ∃ f : ℕ → ℂ, (∀ i, ‖f i‖ = if v ∈ S then 0 else 1) ∧ (v ∉ S → ((Multiset.range (n * e)).map f).map conj = a v) := fun v => by
-    by_cases hv : v ∈ S
-    · exact ⟨0, by simp [hv], fun h => (h hv).elim⟩
-    obtain ⟨l, hl⟩ := Quotient.exists_rep (a v)
-    obtain ⟨h1, h2⟩ := ha v hv
-    rw [← hl] at h1 h2 ⊢
-    refine ⟨fun i => conj (l.getD i 1), fun i => ?_, fun _ => ?_⟩
-    · by_cases h : i < l.length
-      · simpa [hv, h] using h2 _ (List.getElem_mem h)
-      · simp [hv, h]
-    · rw [← h1, Multiset.map_map]
-      exact congrArg Multiset.ofList (List.ext_getElem (by simp) fun i h _ => by simp at h; simp [h])
-  choose f nrm eq using ex
-  have up {v : Pl k} (hv : v ∈ S₁ \ T) : v ∈ S \ T := Finset.sdiff_subset_sdiff hS le_rfl hv
-  let D : Data k (n * e) := ⟨S, T, u₀, u, δ, ϖ, ℓ, fun i v => f v i, ⟨big, c, hT, fun v hv => ⟨dg v ((hT v).1 hv), un v hv⟩⟩,
-    ⟨sub.trans hS, up h₀, up hu, ne, un₀.1, fun D hD v hv => un₀.2 D hD v fun c => hv (hS c)⟩, typ, fun i v => nrm v i⟩
-  obtain ⟨c, G⟩ := g S s2
-  obtain ⟨c', G'⟩ := g' S' s'.2
-  refine (weaklyAutomorphic_conj (cr D S' c c' π π' M G G' (hπ.mono s'.1) (hπ'.mono s0) fun α τ hα hτ ae => ?_)).congr ((ev_notMem S).mono eq)
-  obtain ⟨Y, hY, E⟩ := H P Finset.subset_union_left S S' o o' α τ (s_testOf k _ D m (by omega) α hα).1 hτ ae
-  have fa : Flat S (n * e) a := fun v hv => ⟨(ha v hv).1.le, (ha v hv).2⟩
-  refine ⟨Y, hY, fun Λ => (s_euler _ P S' _ _ o' hY.flat Λ).trans ((euler_congr (fun p hp => (E p hp).1) Λ).trans
-    (s_euler _ P S _ _ o ((hπ'.mono s0).flat.tn hτ.flat) Λ).symm), fun Λ => (s_euler _ P S' _ _ o' ((hπ.mono s'.1).flat.tn hY.flat) Λ).trans
-    ((euler_congr (fun p hp => (E p hp).2) Λ).trans ((s_euler _ P S _ _ o (fa.tn hτ.flat) Λ).symm.trans (euler_congr (fun v hv => ?_) Λ)))⟩
-  exact congrArg (ten · (τ v)) (eq v hv).symm
-
 end GeneralLinearForms.NoTransfers

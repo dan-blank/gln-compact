@@ -96,8 +96,6 @@ theorem scalar_injective [Ranked L] [Module k L.M] [Linear k L] : Function.Injec
 variable [Module k L.M] [Module K L.M] (j : k → K) (e : ∀ (a : k) (x : L.M), j a • x = a • x)
 include e
 
-theorem Linear.restrict [Linear K L] : Linear k L :=
-  ⟨fun a => by simpa only [e] using Linear.graph (L := L) (j a), fun a X _ h => by simpa only [Pi.smul_def, e] using X.smul_mem (j a) h⟩
 theorem Scalars.restrict [World L] [Scalars K L] : Scalars k L := ⟨fun a => by simpa only [e] using Scalars.graph (L := L) (j a)⟩
 
 variable [Linear k L] [Linear K L]

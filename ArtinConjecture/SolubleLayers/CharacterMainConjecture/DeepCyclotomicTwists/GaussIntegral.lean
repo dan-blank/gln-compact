@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.Defs
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExponentialDefs
+import ArtinConjecture.SolubleLayers.PadicPeriods.Weights
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.StationaryPhase
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Galois.LocalClassFieldTheory
 namespace ArtinSoluble.C.Deep

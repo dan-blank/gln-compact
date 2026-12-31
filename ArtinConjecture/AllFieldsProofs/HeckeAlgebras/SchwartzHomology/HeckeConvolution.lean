@@ -1,4 +1,3 @@
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzLifting.SchwartzImageLemmas
 import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.PlacesAbovePrime
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

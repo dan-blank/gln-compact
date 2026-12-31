@@ -22,12 +22,4 @@ theorem rl (d : X0 →ₗ[C] X1) (f : E →ₗ[C] E') (x : X0 ⊗[C] E) :
   map_id x := Subtype.ext (lTensor_id_apply _ _ x.1)
   map_map f g x := Subtype.ext (lTensor_comp_apply _ g f x.1).symm
 
-structure IsFlatWithVanishingH1 (𝔫 : Ideal C) (d0 : X0 →ₗ[C] X1) (d1 : X1 →ₗ[C] X2) : Prop where
-  flat0 : Module.Flat C X0
-  flat1 : Module.Flat C X1
-  flat2 : Module.Flat C X2
-  dd : ∀ x, d1 (d0 x) = 0
-  h1 : ∀ (E : Type) [AddCommGroup E] [Module C E], Kills 𝔫 E →
-    ∀ x, d1.rTensor E x = 0 → ∃ y, d0.rTensor E y = x
-
 end ArtinSoluble.R.Lift

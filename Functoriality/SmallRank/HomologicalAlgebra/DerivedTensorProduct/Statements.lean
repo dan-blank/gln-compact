@@ -146,8 +146,6 @@ variable (Λ : Type) [Field Λ]
 attribute [local instance] EtaleCohomologyTheory.shMon
 abbrev shSym (X : SmallScheme₂) : SymmetricCategory (Sh Λ X) := Sheaf.symmetricCategory _ _
 attribute [local instance] shSym
-example (X : SmallScheme₂) (K L : Sh Λ X) : (β_ K L).hom ≫ (β_ L K).hom = 𝟙 _ := by simp
-example (X : SmallScheme₂) : ((sT Λ X).obj (one Λ X)).obj (one Λ X) = one Λ X ⊗ one Λ X := rfl
 end EtaleDuality.B.SheafTensorSymmetric
 end
 end
@@ -165,9 +163,6 @@ instance (X : SmallScheme₂) : (etaleSheafify Λ X).Monoidal := inferInstance
 abbrev underlyingPresheafLax (X : SmallScheme₂) : (etaleUnderlyingPresheaf Λ X).LaxMonoidal := (etaleSheafificationAdj Λ X).rightAdjointLaxMonoidal
 attribute [local instance] underlyingPresheafLax
 instance (X : SmallScheme₂) (P : Sh Λ X) : IsIso ((etaleSheafificationAdj Λ X).counit.app P) := isIso_sheafificationAdjunction_counit P
-example (f : X ⟶ Y) (F : Sh Λ X) : (etaleUnderlyingPresheaf Λ Y).obj ((push Λ f).obj F) = (bcE f).op ⋙ (etaleUnderlyingPresheaf Λ X).obj F := rfl
-example (f : X ⟶ Y) (F G : Sh Λ X) : (etaleUnderlyingPresheaf Λ Y).obj ((push Λ f).obj F) ⊗ (etaleUnderlyingPresheaf Λ Y).obj ((push Λ f).obj G) =
-  (bcE f).op ⋙ ((etaleUnderlyingPresheaf Λ X).obj F ⊗ (etaleUnderlyingPresheaf Λ X).obj G) := rfl
 def preLax (f : X ⟶ Y) (F G : Sh Λ X) : (etaleUnderlyingPresheaf Λ Y).obj ((push Λ f).obj F) ⊗ (etaleUnderlyingPresheaf Λ Y).obj ((push Λ f).obj G) ⟶
     (etaleUnderlyingPresheaf Λ Y).obj ((push Λ f).obj (F ⊗ G)) :=
   Functor.whiskerLeft (bcE f).op (μ (etaleUnderlyingPresheaf Λ X) F G)
@@ -434,9 +429,6 @@ variable (Λ : Type) [Field Λ]
 attribute [local instance] EtaleCohomologyTheory.shMon underlyingPresheafLax
 variable {X Y : SmallScheme₂}
 abbrev PtEt (X : SmallScheme₂) := GrothendieckTopology.Point.{0} X.smallEtaleTopology
-example (Φ : PtEt X) : (Φ.sheafFiber (A := ModuleCat.{0} Λ)).Monoidal := inferInstance
-example (Φ : PtEt X) : (Φ.presheafFiber (A := ModuleCat.{0} Λ)).Monoidal := inferInstance
-example (Φ : PtEt X) : NatTrans.IsMonoidal (Φ.presheafToSheafCompSheafFiberIso (ModuleCat.{0} Λ)).hom := inferInstance
 theorem toSh_eq (P : _) : (etaleSheafificationAdj Λ X).unit.app P = CategoryTheory.toSheafify X.smallEtaleTopology P := rfl
 theorem presheafFiber_mu (Φ : PtEt X) (P Q : (X.Etale)ᵒᵖ ⥤ ModuleCat.{0} Λ) :
     μ (Φ.presheafFiber (A := ModuleCat.{0} Λ)) P Q ≫ Φ.presheafFiber.map (CategoryTheory.toSheafify X.smallEtaleTopology (P ⊗ Q)) =
@@ -1415,7 +1407,6 @@ theorem ext₁ {X : SmallScheme₂} {C : Type*} [Category* C] {F G : D Λ X ⥤ 
   have e : τ = τb := Localization.natTrans_ext (SheafDerivedLocalization Λ X) (SheafQuasiIso X) (fun K => h K)
   exact congr_app e K
 
-example (X : SmallScheme₂) : done Λ X = (SheafDerivedLocalization Λ X).obj ((psC Λ).o X) := rfl
 end QuasiIsoLocalizationExt
 end EtaleDuality.B
 end

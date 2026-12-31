@@ -98,20 +98,6 @@ theorem Steady.exists_linear (s : 𝔹.Steady η μ) (h : IsGauge 𝔹.Z C μ) (
 variable (𝔹) in
 def IsFirm : Prop := ∀ ⦃c⦄, 2 ≤ c → ∀ ⦃v w⦄, 𝔹.IsGeneric c v → 𝔹.IsGeneric c w → v c 0 = w c 0 → v c ≤ w c → ∀ a, w c a ≤ v c a
 
-theorem HasSubbands.le (h : 𝔹.HasSubbands) (two : 2 ≤ c) {v w} (p : 𝔹.IsGeneric c v) (q : 𝔹.IsGeneric c w) (e : v c 0 = w c 0) (l : v c ≤ w c) (a) :
-    w c a ≤ v c a := by
-  have c0 : (0 : ℝ) < c := by positivity
-  rw [p.flat, q.flat, mul_right_inj' c0.ne'] at e
-  refine le_of_mul_le_mul_left (le_of_forall_pos_le_add fun δ δ0 => ?_) (inv_pos.2 c0)
-  obtain ⟨ε, pos, small⟩ := exists_pos_mul_lt δ0 (2 * w 1 0)
-  obtain ⟨x, s, m, k⟩ := h c two (rate (.proj 0) 1 - rate (.proj a) c) (fun v p => by
-    have := p.nonneg (f := fun v => v c 0 - v c a) (one_mem _) 0 fun _ W d => by simpa [d.weight_eq, W.corank_of_zero d.zero] using W.corank_le a
-    simpa [rate_apply, div_le_iff₀' c0, ← p.flat, div_nonneg (p.total_nonneg c a) c0.le] using this) ε pos
-  have u := le_of_abs_le (k v p c (by omega))
-  have u' := neg_le_of_abs_le (k w q c (by omega))
-  simp only [sub_apply, rate_apply, ContinuousLinearMap.proj_apply, e, div_eq_inv_mul] at u u'
-  linarith [mul_le_mul_of_nonneg_left (l x) m.1]
-
 theorem IsFirm.exists_near (h : 𝔹.IsFirm) (two : 2 ≤ c) (a) (pos : 0 < η) : ∃ g ∈ 𝔹.G, ∃ n : ℕ, ∀ ⦃V V'⦄ ⦃W : Mod Λ V⦄ ⦃W' : Mod Λ V'⦄,
     𝔹.Depth c W → 𝔹.Depth c W' → W.len = 1 → W'.len = 1 → W.corank ≤ W'.corank → W'.corank g + 𝔹.defect c W' ≤ 1 / (n + 1) →
       W'.corank a ≤ W.corank a + η := by

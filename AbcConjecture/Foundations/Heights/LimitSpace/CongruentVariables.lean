@@ -1,8 +1,7 @@
 module
 
-public import AbcConjecture.Foundations.Heights.LimitSpace.CrossDefect
-public import AbcConjecture.Foundations.Heights.ShearWords.InvariantShears
-import AbcConjecture.Foundations.Heights.AlmostIsometry.Variables
+public import AbcConjecture.Foundations.Heights.LimitSpace.Defs
+public import AbcConjecture.Foundations.Heights.LimitSpace.FlatCones
 
 @[expose] public section
 
@@ -11,7 +10,7 @@ open scoped NNReal BigOperators
 
 namespace AbcFoundations.Heights
 
-open Regime AlmostIsometry
+open Regime
 
 namespace LimData
 variable {R : Regime} (W : LimData R)

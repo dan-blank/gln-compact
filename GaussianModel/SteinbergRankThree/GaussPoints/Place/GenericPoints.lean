@@ -29,57 +29,6 @@ theorem KeepsConst.of_over {L : Lin} [Tensor L] [Complete L] {c : SitedFieldEmbe
   obtain ⟨Y, rfl⟩ : ∃ X, c X = Y := by simpa using h.le b
   rw [o.eq, o.eq, ← e.map_sup, ← c.map_sup, e.rk_eq, c.rk_eq]
 
-variable (x v) in
-structure LiesOver (y : P) : Prop where
-  const : KeepsConst x v
-  rational : v.Rational y
-  eq {T ψ} : T ∈ v.frames → S.Fits T ψ → x (T.K v.pt ψ) = x (T.K y ψ)
-
-theorem LiesOver.block {y} (h : LiesOver x v y) {T : ι → Frame F G P} {ψ} (f : ∀ i, T i ∈ v.frames ∧ S.Fits (T i) (ψ i)) :
-    x (Frame.block T ψ v.pt) = x (Frame.block T ψ y) := by simp [Frame.block, h.eq (f _).1 (f _).2]
-
-theorem exists_const_values {A : F.Sub ι} (a : v.field A) {R} (o : On R A) :
-    ∃ Y, v.Values A Y ∧ (∀ y, v.Rational y → v.const (Y y)) ∧ ∀ y, On R (Y y) :=
-  (v.exists_values a o).imp fun _ h => ⟨h.1, fun y r => r.adjoin_eq.le (h.2 y).1, fun y => (h.2 y).2⟩
-
-theorem eventually_near {A : F.Sub ι} {Y} (a : v.Values A Y) {ε : ℝ} (e : 0 < ε) :
-    ∀ᶠ y in S.generic, ∀ (Ω : Lin) [Tensor Ω] (x : Galois.Point F Ω), LiesOver x v y → dist (x A) (x (Y y)) ≤ ε := by
-  obtain ⟨n, T, ψ, R, f, r, d, near⟩ := v.exists_expr_values a (ε := ε / 5) (by positivity)
-  have b := v.values_block (fun i => (f i).1) ψ
-  filter_upwards [near, Metric.tendsto_nhds.1 (v.tendsto_rk (v.values_relImage r b)) (ε / 5) (by positivity),
-    Metric.tendsto_nhds.1 (v.tendsto_rk ((b.comap .fst).inf (v.values_const r))) (ε / 5) (by positivity)] with y near s t Ω _ x h
-  have c : v.const (Frame.block T ψ y) := Class.pi _ fun i => h.rational _ (f i).1 _
-  have p : (x R).relImage (x (Frame.block T ψ y)) = x (R.relImage (Frame.block T ψ y)) := (h.const.emb.map_relImage r c).symm
-  have q : rk ((x (Frame.block T ψ y)).comap .fst ⊓ x R) = rk ((Frame.block T ψ y).comap .fst ⊓ R) := by
-    simp only [h.const.emb_apply]
-    rw [← h.const.emb.map_comap _ c, ← h.const.emb.map_inf (Class.comap _ c) r]; exact x.rk_eq _
-  have u := excess_relImage_point_le_rk_sub x R (Frame.block T ψ v.pt)
-  rw [h.block f, p, q] at u
-  rw [Real.dist_eq, abs_lt] at s t
-  grw [dist_triangle _ (x (R.relImage (Frame.block T ψ v.pt))), x.dist_le A, dist_triangle_left (x _) _ (x (R.relImage (Frame.block T ψ y))),
-    x.dist_le _ (Y y), dist_eq_two_mul_excess (x _), x.rk_eq, x.rk_eq, dist_comm _ (Y y)]
-  linarith [s.1, t.2]
-
-theorem tendsto_generic [p : v.Pointed] (frames : v.frames = S.frames) (field : v.field = ⊤) {α : Type*} {l : Filter α} {x : α → Galois.Point F Ω}
-    {y : α → P} (o : ∀ a, LiesOver (x a) v (y a))
-    (h : ∀ (ι : Type) [Finite ι] (X Y : F.Sub ι), ∀ ε > 0, ∀ᶠ a in l, exc X Y ≤ exc (x a X) (x a Y) + ε) : Tendsto y l S.generic := by
-  simp only [Surface.generic, tendsto_iInf, tendsto_principal]
-  intro n T ψ f X ε e
-  have e : 0 < ε / 4 := by positivity
-  have m i : T i ∈ v.frames := frames ▸ (f i).mem
-  obtain ⟨q, r, big⟩ := (p.out.and_eventually (q := fun q => ∀ z, exc (Frame.block T ψ z) X ≤ exc (Frame.block T ψ q) X + ε / 4) <|
-    mem_iInf_of_mem n <| mem_iInf_of_mem T <| mem_iInf_of_mem ψ <| mem_iInf_of_mem f <| mem_iInf_of_mem X <| mem_iInf_of_mem _ <|
-      mem_iInf_of_mem e (mem_principal_self _)).exists
-  obtain ⟨R, B, -, d, b, k⟩ := v.exists_imitation (.refl _) v.generic (A := X) (field.ge trivial) (Set.countable_iUnion fun i => (T i).countable) e
-  have c {q} (r : v.Rational q) : v.const (Frame.block T ψ q) := Class.pi _ fun i => r _ (m i) _
-  have k {q} (r : v.Rational q) := abs_le.1 <| k _ (c r) <| Class.pi _ fun i =>
-    On.mono ((T i).on_K ..) (d.mono_right (Set.subset_iUnion (fun i => (T i).sites) i)).subset_compl_left
-  filter_upwards [h _ (Frame.block T ψ v.pt) B _ e] with a h z
-  grw [(o a).block fun i => ⟨m i, f i⟩, (x a).excess_spec_le, ← v.generic.excess_block_le m f b q] at h
-  have : rk (Frame.block T ψ q) = rk (Frame.block T ψ (y a)) := by simp [Frame.block, S.rk_K (f _)]
-  linarith [big z, (k r).2, (k r).1, (k (o a).rational).1, (k (o a).rational).2, excess_swap₂ B (Frame.block T ψ q), excess_swap₂ X (Frame.block T ψ q),
-    excess_swap₂ B (Frame.block T ψ (y a)), excess_swap₂ X (Frame.block T ψ (y a))]
-
 theorem KeepsConst.rk_map_le (h : KeepsConst x v) (b : ∀ (n : ℕ) (T : Fin n → Frame F G P) ψ X, (∀ i, T i ∈ v.frames ∧ S.Fits (T i) (ψ i)) →
     v.const X → rk (x (Frame.block T ψ v.pt) ⊓ x X) ≤ rk (Frame.block T ψ v.pt ⊓ X)) {A : F.Sub ι} (a : v.field A) (g : Mat ι κ) :
     rk (A.map g) ≤ rk ((x A).map g) := le_of_forall_pos_le_add fun ε e => by

@@ -28,9 +28,6 @@ structure IsChar (p₀ : ℕ) (ψ : AddChar (Adele k) Circle) : Prop where
   conductor (x : Adele k) : x.1 = 0 → (IsMul p₀ x ↔ ∀ y, IsInt y → ψ (x * y) = 1)
 
 variable (k) in
-def Splits (p : ℕ) : Prop := ∃ v : Place k, below v = p ∧ bar v ≠ v
-
-variable (k) in
 def realUnit (x : ℝ) (d : {d : ℚ // 0 < d}) : (Adele k)ˣ :=
   MulEquiv.prodUnits.symm (Units.mk0 (Real.exp x : ℂ) (by simp),
     Units.map (algebraMap k (FiniteAdeleRing (𝓞 k) k)) (Units.mk0 (d.1 : k) (by simpa using d.2.ne')))
@@ -156,44 +153,7 @@ def shear (e : r + (m + 1) = n) (y : Fin m → Fin r → Adele k) : G k n := blo
 def frame (e : r + (m + 1) = n) (h : G k r) (z : Fin r → Adele k) (g : G k (m + 1)) : G k n :=
   block e h (.of (Fin.snoc 0 z)) g
 
-def IsWhittaker (ψ : AddChar (Adele k) Circle) (F : G k n → ℂ) : Prop :=
-  ∀ u ∈ Uni k n, ∀ g, F (u * g) = generic ψ u * F g
-
-def CompactMod (H : Subgroup (G k n)) (F : G k n → ℂ) : Prop := ∃ C, IsCompact C ∧ ∀ g, F g ≠ 0 → ∃ u ∈ H, u * g ∈ C
-
-variable (k n) in
-def supp (y : ℝ) : Set (G k n) := {g | ∃ u ∈ Uni k n, ∃ t, ∃ κ ∈ Kmax k n, g = u * torus t * κ ∧
-  (∀ i, IsInt (t i).1 ∧ ‖(t i).1.1‖ ∈ Set.Icc 1 2) ∧ Real.exp (-y) ≤ ∏ i, ‖(t i).1.2‖}
-
-def Tame (d : ℕ) (A : ℝ) (F : G k n → ℂ) : Prop := ∀ L ∈ words n d, ∀ g, ‖derivs L F g‖ ≤ A
-
-structure IsTest (p₀ : ℕ) (ψ : AddChar (Adele k) Circle) (y : ℝ) (F : G k n → ℂ) : Prop where
-  whittaker : IsWhittaker ψ F
-  smooth : IsSmooth F
-  level : Fixed (PrincipalCongruenceAdelic k n (p₀ ^ 2)) F
-  real : Fixed (real k n ⊓ Kmax k n : Subgroup (G k n)) F
-  support : Function.support F ⊆ supp k n y
-
 abbrev Cosets (H : Subgroup (G k n)) := Quotient (QuotientGroup.rightRel ((Uni k n).subgroupOf (global k n ⊓ H)))
-
-def orbitSum {E : Type} [AddCommMonoid E] [TopologicalSpace E] (H : Subgroup (G k n)) (F : G k n → E) (g : G k n) : E :=
-  ∑' c : Cosets H, F (c.out.1 * g)
-
-def poincare (F : G k n → ℂ) (g : G k n) : ℂ := ∫ x : ℝ, orbitSum ⊤ F (torus (fun _ => realUnit k x 1) * g)
-
-def IsRealMod (q : ℕ) (g : G k n) : Prop := ∀ i j : Fin n, i.1 + 1 = n → ∃ x ∈ realAdeles k, ∀ v : Place k,
-  below v ∣ q → Valued.v ((g i j - x).2 v) ≤ Valued.v ((q : Adele k).2 v)
-
-def cut (q : ℕ) (F : G k n → ℂ) : G k n → ℂ := {g | IsRealMod q g}.indicator F
-
-def flickerIntegral₂ (F : G k n → ℂ) : ℂ := ∑' d : Fin n → {d : ℚ // 0 < d}, ∫ x : Fin n → ℝ,
-  F (torus fun i => realUnit k (x i) (d i)) * (∏ i, (Real.exp (x i) / (d i).1) ^ (2 * i.1 + 1 - n : ℤ) : ℝ)
-
-def sharp (e : r + (m + 1) = n) (F : G k n → ℂ) (g : G k n) : ℂ :=
-  ∑' c : Cosets (⊤ : Subgroup (G k r)), ∫ y, F (block e c.out.1 0 1 * shear e y * g)
-
-def reduced (e : r + (m + 1) = n) (F : G k n → ℂ) (z : Fin r → Adele k) (h : G k r) (g : G k (m + 1)) : ℂ :=
-  sharp e F (frame e h z g) * (absDet g ^ (-(r / 2) : ℝ) : ℝ)
 
 def heckeT (v : Place k) (j : ℕ) (F : G k n → ℂ) : G k n → ℂ :=
   (((√(ResidueFieldSize v) : ℝ) : ℂ) ^ (j * (n - 1)))⁻¹ • cosetSum v {a | a⁻¹ ∈ atPlaces n {some v} ∧ HasOrder a⁻¹ v j} F
@@ -208,7 +168,5 @@ def act (B : Poly k) (F : G k n → ℂ) : G k n → ℂ :=
 def mass (B : Poly k) : ℝ := ∑ a ∈ B.support, ‖B.coeff a‖
 
 def HasDegreeLE (y : ℝ) (B : Poly k) : Prop := ∀ a ∈ B.support, monomialDegree a ≤ y
-
-def bigQ (K N : ℕ) (D : ℝ) : ℝ := Real.exp (2 * K * D / N)
 
 end AutomorphicGLn.Family

@@ -69,17 +69,6 @@ variable {P : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Model P d} {Y : X.Ove
 
 local notation "𝐡" => Tests.Space.polar H
 
-structure Presents : Prop where
-  top : A.Lattice Γ
-  bot : A.Lattice Z
-  le : Z ≤ Γ
-  size {a : Deg H} : IsConvex a.1 → 𝔤 (Γ a) ⊥ = .ofReal (r * X.vol a)
-  kills {D} {a c : Deg H} : 0 ≤ D → Kills E.M D → a.1 + D ≤ c.1 → Γ a ≤ Z c
-  quot {a : Deg H} : IsConvex a.1 → 𝔤 (Γ a) (Z a) ≤ .ofReal (E.size (a + 𝐡))
-  onto {t : ℝ} {n : ℕ} : θ ≤ t → t ≤ θ + n → .ofReal (E.size (t • 𝐡 + 𝐡)) ≤ 𝔤 (Γ (t • 𝐡)) (Z (t • 𝐡)) + ↑((d + 1) ^ (d * n) * η)
-  has {T : Test (X.self.all.axes H)} {t : ℝ} {b n : ℕ} : T.IsPlain → 0 ≤ T.γ.1 → θ ≤ t → b + t ≤ θ + n → ∃ a, T.Has (A.action H).hom b (fun g => Γ (g + t • 𝐡)) 0 a ∧
-    T.Has (A.action H).hom b (fun g => Z (g + t • 𝐡)) ((d + 1) ^ (d * n) * η) (a - ∑ g ∈ T.t.support, T.t g * E.hilbert (g + t • 𝐡 + 𝐡))
-
 variable {E r θ η}
 
 theorem has_ker {T : Test (X.self.all.axes H)} (plain : T.IsPlain) (pos : 0 ≤ T.γ.1) (big : X.IsBig H) {V : Type} [AddCommGroup V] [Module Y.Cᵐᵒᵖ V] (y : Y.Fn →+* Module.End Y.Cᵐᵒᵖ V)

@@ -133,12 +133,6 @@ theorem rootSize_le (o : v ∉ S) : rootSize f v ^ 2 ≤ pnorm v :=
     (((Real.continuous_const_rpow (pnorm_pos v).ne').tendsto' _ _ (by simp)).mono_left nhdsWithin_le_nhds) <| eventually_nhdsWithin_of_forall fun _ l =>
       rootSize_le_rpow (h v o) (one_pos.trans l).le fun k => (Q.summable_real h l).le_tsum (⟨v, o⟩, k) fun _ _ => div_nonneg (logCoeff_nonneg ..) (by positivity)
 
-theorem hasProd_exp (ψ : Hecke F) (l : 1 < s.re) :
-    HasProd (fun v : {v // v ∉ S} => rankinFactor f v.1 (ψ.χ v.1.asIdeal) s) (exp (∑' x, ψ.χ x.1.1.asIdeal ^ (x.2 : ℕ) * logTerm f 1 S s x)) :=
-  have ⟨_, a, b⟩ := hasSum_rankin (fun v => ψ.norm_le v.asIdeal) (fun v n => (Q.rootSize_le h n).trans_lt
-    (Real.self_lt_rpow_of_one_lt (mod_cast one_lt_pnorm v) l)) ((Q.summable_rootSize h l).subtype _)
-  a.tsum_eq ▸ b
-
 theorem eq_exp (ψ : Hecke F) (l : 1 < s.re) :
     Q.R ψ s / ((s - drift ψ * I) * (s - drift ψ * I - 1)) = exp (∑' x, ψ.χ x.1.1.asIdeal ^ (x.2 : ℕ) * logTerm f 1 S s x) := by
   refine ((differentiableOn_div (Q.entire ψ) ψ).analyticOnNhd (isOpen_re 1)).eqOn_of_preconnected_of_eventuallyEq
@@ -151,10 +145,6 @@ theorem eq_exp (ψ : Hecke F) (l : 1 < s.re) :
     grw [norm_mul, norm_pow, ψ.norm_le, one_pow, one_mul, Complex.norm_of_nonneg this, Nat.cast_pow, Real.rpow_pow_comm (by positivity)]
   obtain ⟨_, a, b⟩ := Q.hasSum_far h ψ l
   simp only [a.tsum_eq, b]
-
-theorem hasProd (ψ : Hecke F) (l : 1 < s.re) :
-    HasProd (fun v : {v // v ∉ S} => rankinFactor f v.1 (ψ.χ v.1.asIdeal) s) (Q.R ψ s / ((s - drift ψ * I) * (s - drift ψ * I - 1))) :=
-  Q.eq_exp h ψ l ▸ Q.hasProd_exp h ψ l
 
 theorem moment : Moment (coeff f S) 2 := by
   classical

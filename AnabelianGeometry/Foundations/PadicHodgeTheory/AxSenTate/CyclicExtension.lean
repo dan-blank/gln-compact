@@ -1,9 +1,10 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.SenTheory.Extensions
+import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Tripod
+import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.OrbitSums
 noncomputable section
 open Classical
 namespace PadicSections.G.PrimeDegreeCyclicExtension
-open PadicSections.G.SectionDatumSenTheory PadicSections.G.SenCyclotomicExtensions
+open PadicSections.G.SectionDatumSenTheory
 
 variable {l : ℕ} [Fact l.Prime]
 

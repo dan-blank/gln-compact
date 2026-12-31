@@ -180,23 +180,5 @@ theorem isPositive : IsPositive S fun l => A.sizes.germ (A.value 1 (l.map S.rep)
 
 def degree : Degree S A.sizes.germs := A.isPositive.degree
 
-theorem degree_eq (h : AreEffectiveDivisors l) (v : S.Vertical l) : (A.degree.deg l).1 = A.value 1 l := by
-  have e : S.Eff l := fun u m => (h u m).imp_left .of_divisor
-  have := A.isPositive.expand_eff (k := 0) (m := 0) e (by simp) (by simp [Support.Eff])
-  simp only [zero_add, add_zero, expand_zero] at this
-  refine (congrArg _ this).trans ((A.bounds e v).coe_germ.trans (Germ.coe_eq.2 ?_))
-  suffices ∀ m, AreEffectiveDivisors m → S.Vertical (l + m) → A.value 1 (l + m) =ᶠ[F] A.value 1 (l.map S.rep + m) by simpa using (this 0 (by simp [AreEffectiveDivisors]) (by simpa)).symm
-  clear this e v
-  induction l using Multiset.induction with
-  | empty => exact fun _ _ _ => .rfl
-  | cons u l ih =>
-    intro m k v
-    obtain ⟨a, h⟩ := Multiset.forall_mem_cons.1 h
-    have s := (IsDiv.of_divisor (S := S) a.1).rep a.2
-    have b : AreEffectiveDivisors (l + m) := fun u e => (Multiset.mem_add.1 e).elim (h u) (k u)
-    have := ih h _ (k.cons (S.rep_spec u).1 (S.rep_spec u).2)
-    simp only [Multiset.cons_add, Multiset.add_cons, Multiset.map_cons] at this v ⊢
-    exact (A.value_congr (b.cons a.1 a.2) (b.cons (S.rep_spec u).1 (S.rep_spec u).2) v s).trans (this ((Close.rfl.cons s).vertical v))
-
 end Family
 end FormsAsCovers.Boundary

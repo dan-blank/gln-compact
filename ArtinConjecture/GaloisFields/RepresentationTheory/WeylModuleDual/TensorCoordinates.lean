@@ -7,8 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.HighestWeightTensorLattice
 open ArtinGalois.Fam
 
-example (p : ℕ) [Fact p.Prime] : DworkFamily.St.Ql p = PadicAlgCl p := rfl
-
 abbrev Kap (n m : ℕ) (j : Fin m ⊕ Unit) : Type := Sum.elim (fun _ => Fin n) (fun _ => Unit) j
 instance kapFin (n m : ℕ) : ∀ j, Fintype (Kap n m j)
   | .inl _ => inferInstanceAs (Fintype (Fin n))

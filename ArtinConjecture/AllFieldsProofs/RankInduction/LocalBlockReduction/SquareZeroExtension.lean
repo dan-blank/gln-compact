@@ -165,8 +165,6 @@ theorem extension_isCompleteNoetherianLocal [IsCNL A] [Nontrivial U] : IsCNL (Sq
   exact isCNL_of_surjective_of_nontrivial (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
 
 variable (O : Type) [CommRing O] [Algebra O A] [Algebra O U]
-example : Algebra O (SquareZeroExtensionRing u hl) := inferInstance
-
 def ρₐ (hπ : ∀ r : O, π (algebraMap O _ r) = algebraMap O U r) : SquareZeroExtensionRing u hl →ₐ[O] U :=
   ⟨ρ u hl, fun r => by
     change ρ u hl (Ideal.Quotient.mk _ (algebraMap O (DualNumber (PS n A)) r)) = _

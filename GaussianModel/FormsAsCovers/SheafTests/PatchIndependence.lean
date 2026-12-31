@@ -120,16 +120,5 @@ theorem cycle (h : f ∈ A.smooth) (core : f.support ⊆ A.core i) (al : A.Alone
     simp [null (test.mono on) n, zero a χ t (test.mono fun _ m => m.mono (by simp)) far N (on N m) (n.mono fun p _ => min_le_right ..)]
   · simpa [far.cycle (on N m) (m.mono fun p _ => min_le_right ..)] using same r' s' (test.mono on) m
 
-theorem isFar {S} (h : f ∈ A.smooth) (x : f.support ⊆ A.core i) (y : f.support ⊆ A.core j) (z : f.support ⊆ S) (b : A.Admits S B c) :
-    ∀ᶠ T in Y.rich, ∀ a χ t, T.IsTest (T.LiesOn B) a χ → (A.patch i).IsFar T (A.weight i f) B χ t → (A.patch j).IsFar T (A.weight j f) B χ t := by
-  obtain ⟨n, hn⟩ := exists_nat_ge c
-  filter_upwards [eventually_all.2 fun r => eventually_all.2 (cycle h x (alone_of_core y) b.div r),
-    (A.patch i).vanishes (w := A.weight i f) b.div ((A.patch j).part_div b.div n none) b.pos.le fun p _ q ne => by
-      have := (b.patch h x z).le p q ne
-      rw [weight_eq h q] at ne
-      have := (A.le q (y ne)).1; dsimp [Patch.part]; nlinarith [b.pos]] with T cyc zero a χ t test far
-  exact ⟨far.1, fun u v => cyc _ _ a χ t test far _ u v, n, fun M m => zero a χ t (test.mono fun _ m => m.mono (by simp)) far M
-    (m.mono fun p _ => sub_le_self _ (mul_nonneg n.cast_nonneg ((A.patch j).isLabel.nonneg p))) m⟩
-
 end Atlas
 end FormsAsCovers.Tests

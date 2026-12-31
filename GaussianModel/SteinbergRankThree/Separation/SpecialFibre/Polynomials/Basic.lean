@@ -45,9 +45,6 @@ variable (𝒥 : Jets K)
 
 theorem sub_of_nonpos (c) (l : t ≤ 0) : 𝒥.sub c t = ⊥ := le_bot_iff.1 (𝒥.sub_zero c ▸ 𝒥.sub_mono le_rfl l)
 
-theorem sub_biUnion (F : Finset P) (c : P → Set Addr) (t) : 𝒥.sub (⋃ p ∈ F, c p) t = F.sup fun p => 𝒥.sub (c p) t := by
-  classical induction F using Finset.induction <;> simp_all [sub_empty, sub_union]
-
 variable {𝒥}
 
 theorem isPoly_const (h : (On 𝒥.sitesᶜ).HasMap M) : 𝒥.IsPoly 0 M :=
@@ -104,19 +101,7 @@ theorem commute (h : 𝒥.IsPoly w M) (k : 𝒥.IsPoly w' N) (i : IndepOver 𝒥
   simp only [Hom.map_graph, Lin.Map.graph_injective.eq_iff] at a b
   exact (perm g').onMap_injective (by simpa only [Hom.onMap_mul, a, b] using c.eq)
 
-theorem excess_image_null_le (h : 𝒥.IsPoly w M) (p : 0 < w') (X) : exc (M.image X) (𝒥.null w') ≤ exc X (𝒥.null (w' + w)) :=
-  (excess_mono₃ le_rfl (Lin.Map.image_le_iff.2 fun _ m => Lin.Map.mem_preimage.2 (h.null p m))).trans (M.excess_image_le₄ ..)
-
 end IsPoly
-
-theorem takes_of_le (h : ∀ {c t x}, x ∈ 𝒥.sub c t → M x ∈ 𝒥.sub c t) (o : On 𝒥.sitesᶜ Y)
-    (k : ∀ t, ∀ x ∈ X, x ∈ 𝒥.sub c t → M x ∈ Y ⊔ 𝒥.sub c (t - s)) : 𝒥.Takes M c s X Y := by
-  intro c' l t x m j
-  have e := inf_sup_pow (On.indep_compl (𝒥.on_sub c (t - s)) o) (On.indep_compl (𝒥.on_sub c' t) o)
-  simp only [pow_unit] at e
-  obtain ⟨a, ha, b, hb, e⟩ := mem_sup.1 (e.ge ⟨sup_comm Y _ ▸ k t x m (𝒥.sub_mono l le_rfl j), le_sup_left (b := Y) (h j)⟩)
-  refine Lin.Sub.mem_sup.2 ⟨b, ⟨hb, (add_mem_cancel_left (mem_inf.1 ha).2).1 (e ▸ h j)⟩, a, ?_, by rwa [add_comm]⟩
-  exact 𝒥.sub_mono Set.inter_subset_right (min_le_left ..) (𝒥.sub_inf .. ▸ ha)
 
 theorem IsPoly.takes (h : 𝒥.IsPoly w M) (k : ∀ x ∈ X, M x ∈ Y) : 𝒥.Takes M c s X Y :=
   fun _ _ _ x m j => le_sup_left (α := K.Sub Unit) ⟨k x m, h.sub j⟩

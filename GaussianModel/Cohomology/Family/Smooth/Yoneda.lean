@@ -1,4 +1,3 @@
-import GaussianModel.Cohomology.Family.Smooth.Defs
 import GaussianModel.Cohomology.Classes.Sheaf.ExactSequences
 import GaussianModel.Cohomology.Complexes.Abelian
 
@@ -17,11 +16,5 @@ instance projective_freeOn (V : Type) [AddCommGroup V] [Module k V] [Module Λ V
   obtain ⟨f, h⟩ := Module.projective_lifting_property (p.part g) (u.part g ∘ₗ i) (part_surjective ((GaussianCohomology.Cut.epi_rep _).1 e) g)
   refine ⟨E.fromFree f, hom_ext fun x => x.inductionOn (fun (a : X.A) v => ?_) fun _ _ a b => by simp only [map_add, a, b]⟩
   exact ((p.hom.map_smul a (f v).1).trans congr(a • ($h v).1)).trans ((u.hom.map_smul ..).symm.trans (congrArg _ (TensorProduct.tmul_eq_smul_one_tmul a v).symm))
-
-theorem sheafExact_iff {u : E ⟶ F} {v : F ⟶ G} : SheafExact u v ↔ (∀ m, v (u m) = 0) ∧ ∀ (x : X.Point) n, v n = 0 → ∃ a ∉ x.ideal, ∃ m, u m = a • n :=
-  ⟨fun h => ⟨h.zero, fun x => (exactOn_iff h.zero).1 h.exact x trivial⟩, fun h => ⟨h.1, (exactOn_iff h.1).2 fun x _ => h.2 x⟩⟩
-
-theorem SheafExact.exists {u : E ⟶ F} {v : F ⟶ G} (h : SheafExact u v) (x : X.Point) {n} (z : v n = 0) : ∃ a ∉ x.ideal, ∃ m, u m = a • n :=
-  (sheafExact_iff.1 h).2 x n z
 
 end RamanujanBound.Variety.Rep

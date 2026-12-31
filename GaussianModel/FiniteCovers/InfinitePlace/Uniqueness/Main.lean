@@ -67,9 +67,6 @@ theorem Completes.of_frobenius [Integers.Large L] (h : Completes ι Fr) (f : ∀
 theorem IsInfinite.completes [Integers.Large L] (h : IsInfinite N ι) (f : ∀ᶠ p in cofinite, LanglandsGroupTheory.IsFrobenius N p (Fr p)) : Completes ι Fr :=
   h.elim fun _ h => h.2.of_frobenius (.of_forall h.1) f
 
-theorem Completes.isInfinite [Integers.Large L] (h : Completes ι Fr) (f : ∀ᶠ p in cofinite, LanglandsGroupTheory.IsFrobenius N p (Fr p)) : IsInfinite N ι :=
-  ⟨_, LanglandsGroupTheory.isFrobenius_frob N, h.of_frobenius f (.of_forall (LanglandsGroupTheory.isFrobenius_frob N))⟩
-
 theorem IsInfinite.exists_conj [Integers.Large L] (h : IsInfinite N ι) (h' : IsInfinite N ι') :
     ∃ g, ∀ u, ι' (toWeil u) = g * ι (toWeil u) * g⁻¹ := h.elim fun _ h => h.2.exists_conj (h'.completes (.of_forall h.1))
 

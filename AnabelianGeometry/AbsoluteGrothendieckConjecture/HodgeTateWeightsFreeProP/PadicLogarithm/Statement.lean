@@ -15,8 +15,6 @@ def padicLogNormEq : Prop :=
 def padicLogMul : Prop :=
   ∀ u v : ℂ_[p], ‖u - 1‖ < 1 → ‖v - 1‖ < 1 → padicLogSeries p (u * v) = padicLogSeries p u + padicLogSeries p v
 
-example : NormedSpace ℚ_[p] (ℚ_[p] × ℂ_[p]) := inferInstance
-
 end
 
 end AbsoluteGrothendieck.FreeProPHodgeTateWeights

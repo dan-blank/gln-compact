@@ -60,25 +60,6 @@ theorem fibreImageRankLeak_value_of_tendsto (r : (K.scaled u).Rational X)
   linear_combination h₁ + h₂ + h₃ + exc N A * (a + b + excess_mono₃ p.part_le (le_refl p.kernel) + exc p.source p.kernel * small +
     ε * b.trans (O.fibreImageRankLeak_le_exc_of_const B _ p.moving_part p.part_mem))
 
-theorem serves_of_le (T : MovingFatPoint O B u) (r : (K.scaled u).Rational X)
-    (hull : Tendsto (fun n => (sys (T.probe n).source (T.probe n).kernel * X n).hull K.S.V.const (T.probe n).price / (T.probe n).price) (hyperfilter ℕ) (𝓝 0))
-    (h : ∀ ε > 0, ∀ᶠ n in hyperfilter ℕ, (T.jets X n).rank ≤ (1 + ε) * (T.mass n * (X n).rank)) : T.Serves X := by
-  refine ⟨r, hull, (nhds_basis_Icc_pos _).tendsto_right_iff.2 fun ε e => ?_⟩
-  have d : 0 < ε / 4 := by positivity
-  filter_upwards [r.over, h ε e, T.fibreImageRankLeak_value_of_tendsto r hull d, T.schwarz r d] with n o hi leak sch
-  have p := mul_pos (T.mass_pos n) o.pos
-  refine ⟨(le_div_iff₀ p).2 ?_, (div_le_iff₀ p).2 hi⟩
-  obtain ⟨N, A, S, -, d, a, b, s⟩ := (X n).exists_off (T.probe n).countable
-  replace a := On.compl a d
-  replace b := On.compl b d
-  have c := (Sys.over_sys.1 (s ▸ o)).1
-  have k := sch N A N ⊥ _ s a b a (Class.bot _) c (Class.bot _) (Probe.value_mem _ c A) le_rfl (Probe.value_le _ c A)
-  rw [sup_bot_eq, sup_bot_eq, excess_inf_self₂] at k
-  rw [jets, ← s, Probe.jets_sys _ c a b, Sys.rank_sys, Sys.rank_sys]
-  have := T.small.weight_pos
-  have := T.frame.isPad.unit_pos n
-  linear_combination (norm := (unfold mass; linarith only)) k + 3 * (O.weight B * T.frame.κ n) * leak N A s a b
-
 namespace Serves
 variable (x : T.Serves X)
 include x
@@ -131,34 +112,6 @@ theorem eventually_excess_value₂ (e : 0 < ε) : ∀ᶠ n in hyperfilter ℕ, l
   filter_upwards [x.rational.over, x.corank d, x.fibreImageRankLeak_value d, T.eventually_abs_excess_le₂ x.rational d] with n o cor leak k N A C s on oa oc c l
   have kn := (Sys.over_sys.1 (s ▸ o)).1
   exact (k N A C _ _ s on oa oc c (Probe.value_mem _ kn A) l (Probe.value_le _ kn A) (leak N A s on oa) (cor N A s on oa).2).trans_eq (by ring)
-
-theorem fibreImageRankLeak_value_mul (p : (K.scaled u).Over P) (v : O.variation B u P < ε) : ∀ᶠ n in hyperfilter ℕ, letI p := T.probe n; ∀ (S : Set Site) (N A M D),
-    sys N A = X n → sys M D = P n → Disjoint p.sites S → On S N → On S A → On (p.sites ∪ S)ᶜ M → On (p.sites ∪ S)ᶜ D →
-      O.fibreImageRankLeak B (u n) (p.part ⊓ (N ⊓ M) ⊓ (p.value N A ⊔ D)) (p.part ⊓ (N ⊓ M)) (p.kernel ⊔ (A ⊔ D)) ≤ ε * (exc p.part p.kernel * (exc N A * exc M D)) := by
-  obtain ⟨θ, lo, hi⟩ := exists_between v
-  filter_upwards [x.rational.over, p, x.fibreImageRankLeak_value (sub_pos.2 hi), O.eventually_fibreImageRankLeak_inf_le B p lo] with n o o' leak var S N A M D s s' d on oa om od
-  generalize T.probe n = p at *
-  have ⟨c, f, r⟩ := Sys.over_sys.1 (s ▸ o)
-  have ⟨c', f', r'⟩ := Sys.over_sys.1 (s' ▸ o')
-  have k := O.fibreImageRankLeak_inf_sup_le_add₂ B (u n) (p.moving_value c f) c' f' (p.on_value on oa) (by sites [p.on_part]) (by sites [p.on_kernel]) om od
-  rw [inf_assoc p.part, sup_assoc, excess_inf_sup_of_on_compl₂ p.on_part p.on_kernel (On.compl on d) (On.compl oa d)] at k
-  have := p.pos
-  linear_combination k + exc M D * leak N A s (On.compl on d) (On.compl oa d) + exc p.part p.kernel * exc N A * var M D s'
-
-theorem eventually_excess_value_mul (p : (K.scaled u).Rational P) (v : O.variation B u P < ε) : ∀ᶠ n in hyperfilter ℕ, letI p := T.probe n; ∀ (S : Set Site) (N A M D C),
-    sys N A = X n → sys M D = P n → Disjoint p.sites S → On S N → On S A → On (p.sites ∪ S)ᶜ M → On (p.sites ∪ S)ᶜ D → On p.sitesᶜ C → K.S.V.const C → C ≤ N ⊓ M →
-      |exc (p.part ⊓ C) (p.value N A ⊔ D) - T.mass n * exc C (A ⊔ D)| ≤ 3 * ε * (T.mass n * (exc N A * exc M D)) := by
-  obtain ⟨θ, lo, hi⟩ := exists_between v
-  have e : 0 < 3 / 2 * (ε - θ) := by linarith
-  filter_upwards [x.rational.over, p.over, x.corank e, x.fibreImageRankLeak_value_mul p.over lo, T.eventually_abs_excess_le₂ (x.rational.mul p) e] with n o o' cor leak k S N A M D C s s' d on oa om od oc c l
-  have ⟨kn, _⟩ := Sys.over_sys.1 (s ▸ o)
-  have ⟨km, fd, r⟩ := Sys.over_sys.1 (s' ▸ o')
-  have rank := excess_inf_sup_of_on_compl₂ (N' := M) (A' := D) on oa (by sites) (by sites)
-  have := k (N ⊓ M) (A ⊔ D) C _ _ (by rw [← sys_mul on oa (by sites) (by sites), s, s']; rfl) (by sites) (by sites) oc c (Probe.value_mul_mem _ kn km fd) l inf_le_left
-    (rank ▸ leak S N A M D s s' d on oa om od) (by
-      rw [Probe.corank_mul _ on oa om od, rank]; linear_combination exc M D * (cor N A s (On.compl on d) (On.compl oa d)).2)
-  rw [excess_inf_right_of_le₂ (inf_le_inf_left _ l), rank] at this
-  exact this.trans_eq (by ring)
 
 end Serves
 

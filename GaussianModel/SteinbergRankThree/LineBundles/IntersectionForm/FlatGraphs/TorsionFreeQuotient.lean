@@ -33,21 +33,6 @@ theorem Map.Slide.exists_isFn (m : b.Slide) {𝕜} {f : P → Cl} (h : IsFn 𝕜
   ((Coef.eventually_has z).and (eventually_ge_atTop 𝕜)).exists.imp fun _ k =>
     (h.mono k.2).comp ((m.isFn.mono bot_le).comp ((isFn_point k.1).prodMk isFn_id))
 
-theorem IsTrop.radial {f : P → ℝ} (h : IsTrop f) (m : b.Slide) : m.Radial f := fun z y l => by
-  obtain ⟨R, r⟩ := exists_region (z, m.toFun z y)
-  obtain ⟨φ, k, e⟩ := h R
-  rw [e (mem_region_prod.1 r).1, e (mem_region_prod.1 r).2]; clear e
-  induction k with
-  | unit k =>
-    obtain ⟨u, k, rfl⟩ := k
-    obtain ⟨_, c⟩ := m.exists_isFn k.1 z
-    simpa [m.self, lg] using congrArg (fun r : ℝ≥0 => Real.logb ℓ r) (nnnorm_eq_of_logGap c (fun _ => k.3 _) l).symm
-  | sub _ _ x y => exact congrArg₂ (· - ·) x y
-  | sup _ _ x y => exact congrArg₂ (· ⊔ ·) x y
-
-theorem Line.radial (ν : Line P Δ H) (m : b.Slide) (w) (i : σ) (g) : m.Radial (ν.weight w i g) :=
-  ((ν.trop g).radial m).map fun t => ((ℓ : ℝ≥0) ^ t) ^ expo w i
-
 theorem IsLogEdge.schwarz (h : IsLogEdge ψ) (m : b.Slide) (e : m.Radial a.leaf) {𝕜} {f : P → Cl} (c : IsFn 𝕜 f) {i : σ} {g z B B'}
     (k : ∀ y, logGap (b.leaf z) y < 1 → ‖f (m.toFun z y)‖₊ ≤ B ⊓ B' * logWeight a b ψ i g (m.toFun z y)) : ‖f z‖₊ ≤ B * logWeight a b ψ i g z := by
   by_cases t : (g, z) ∈ graphTube a b (support ψ); swap

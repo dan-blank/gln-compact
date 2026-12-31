@@ -55,7 +55,4 @@ theorem unipotentCharacter_symplecticSemilocalEquiv (ψ : GlobalAddCharacter F S
   simp only [symplecticSemilocalEquiv_fst, symplecticSemilocalEquiv_snd, h1, h2]
   have : genericCharacterArg (toFiniteAdelesAway F S0 2⁻¹) (1 : FiniteAdelicSymplecticGroup F S0 n) = 0 := by simpa using genericCharacterArg_siegelUnipotent (n := n) (toFiniteAdelesAway F S0 2⁻¹) 0
   rw [this]; simp; rfl
-example : NormedCommRing (RR F S0) := inferInstance
-example : CompleteSpace (RR F S0) := inferInstance
-example : IsOpen (Cell n (RR F S0)) := Cell_open
 end SymplecticTransfer.E5

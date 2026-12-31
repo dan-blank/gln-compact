@@ -89,16 +89,6 @@ theorem Γ.cocompact : ∃ (C : Set G) (C' : Set LocalSL), IsCompact C ∧ IsCom
 
 theorem finite_addr {C C'} (h : IsCompact C) (h' : IsCompact C') : {a | addr a ∈ C ∧ (matL · a) ∈ C'}.Finite := removedL.finite h h'
 
-theorem exists_compact_addr {V : Set (Fin 2 → Mat ℚ_[ℓ])} (h : V ∈ 𝓝 0) : ∃ C, IsCompact C ∧ ∀ u s, ∃ a, addr a + u ∈ C ∧ (matL · a) + s ∈ V :=
-  removedL.exists_compact_addr h
-
 theorem denseRange_matL : DenseRange fun a i => matL i a := removedL.denseRange_mat
-
-theorem cocompact_units : ∃ (C : Set Addrˣ) (C' : Set LocalGL₂), IsCompact C ∧ IsCompact C' ∧
-    ∀ h (s : LocalGL₂), modulus h * ∏ i, ‖(flipGL s i).1.det‖ = 1 → ∃ δ, unitAddr δ * h ∈ C ∧ unitMat δ * s ∈ C' := by
-  obtain ⟨C, c, k⟩ := Full.cocompact_units (B := D')
-  refine ⟨_, _, c.image (map_continuous removedL.units).fst, c.image (continuous_flipGL.comp (map_continuous removedL.units).snd), fun h s e => ?_⟩
-  obtain ⟨x, q⟩ := removedL.units.surjective (h, flipGL s)
-  refine (k x (by rwa [removedL.modulus_eq, q])).imp fun δ m => ⟨⟨_, m, ?_⟩, _, m, ?_⟩ <;> simp only [comp_apply, map_mul, q, Removed.units_unitOf, Prod.snd_mul, flipGL_involutive s] <;> rfl
 
 end SteinbergForms

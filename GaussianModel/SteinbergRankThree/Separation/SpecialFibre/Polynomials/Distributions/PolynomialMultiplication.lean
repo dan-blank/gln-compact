@@ -51,14 +51,6 @@ theorem mulMat_one [DecidableEq α] : T.mulMat z (i := i) (1 : Matrix α α _) =
   · by_cases a = b <;> by_cases n ≤ k <;> simp [*, mulMat, one_apply, coeff_one, eq_comm (a := (0 : Fin 3 →₀ ℕ)), tsub_eq_zero_iff_le, le_antisymm_iff (a := n)]
   · simp [mulMat, h]
 
-theorem proj_mulMat [DecidableEq α] (f : Matrix α α (Pol F)) (c t) :
-    (1 : Matrix α α F) ⊗ₖ T.projMat g c t i * (T.mulMat z f * (1 : Matrix α α F) ⊗ₖ T.projMat g c t i) =
-      T.mulMat z f * (1 : Matrix α α F) ⊗ₖ T.projMat g c t i := by
-  ext p q
-  simp only [projMat, ← diagonal_one, diagonal_kronecker_diagonal, diagonal_mul, mul_diagonal, one_mul, mulMat, of_apply]
-  split_ifs with a b d _ b d <;> simp only [one_mul, zero_mul, mul_zero]
-  exact (a ⟨b.1 ▸ d.1, (Nat.cast_le.2 (Finsupp.degree_mono b.2)).trans_lt d.2⟩).elim
-
 theorem bounded_projMat (c t) : Bounded (T.projMat g c t) := .of_le_one fun i u v => by
   simp only [projMat, diagonal_apply]; split_ifs <;> simp
 
@@ -80,29 +72,5 @@ theorem bounded_mulMat (h : IsPolyMatrix z w f) : Bounded fun i => T.mulMat z (i
   · refine size_one_le_iff.1 ((e z b _ (d _ _)).trans ?_) _ q.2.2.1 _
     grw [size_zero_le_iff.2 (c _ _), add_mul _ C, Real.exp_add]
   · simp [Real.exp_nonneg]
-
-theorem exists_pairing [∀ i, DecidableEq (ι i)] (h : IsPolyMatrix z w f) (w') :
-    ∃ b : ∀ i, Matrix (ι i × Idx (stdLevel σ) w' i) (ι i × Idx (stdLevel σ) (w' + w) i) F, Bounded b ∧ ∀ᶠ i in σ.𝒰,
-    (1 : Matrix (ι i) (ι i) F) ⊗ₖ T.pairing z w' i * T.mulMat z (i := i) (f i) = b i * (1 : Matrix (ι i) (ι i) F) ⊗ₖ T.pairing z (w' + w) i := by
-  obtain ⟨B, b⟩ := exists_hasBoundedDistortion hz
-  obtain ⟨C, c⟩ := h.values
-  refine ⟨fun i => .of fun p q => polyInverse z (stdLevel σ) (w' + w) i (poly z i (Pi.single p.2 1) * f i p.1 q.1) q.2, ⟨1 + (1 + C), ?_⟩, ?_⟩
-  · filter_upwards [c, eventually_norm_polyInverse_le F (isLevel_stdLevel σ).poly B (w' + w) one_pos,
-      eventually_size_poly_le F (w := w') (B := B) (δ := 1) (isLevel_stdLevel σ).poly le_rfl (by simp)] with i c d e p q
-    have := e z b (Pi.single p.2 1)
-    rw [Pi.norm_single, norm_one, mul_one] at this
-    refine (norm_le_pi_norm _ q.2).trans ((d z b _).trans ?_)
-    simp only [add_mul, Real.exp_add]
-    gcongr
-    exact size_mul_le.trans (mul_le_mul this (size_zero_le_iff.2 (c _ _)) Coordinates.size_nonneg (Real.exp_nonneg _))
-  · filter_upwards [h.degree] with i d
-    ext p q
-    have a := jetRows_mulVec (z := z) (ζ := 0) (fun i => jetsOf (stdLevel σ i) (σ.N i) T.thick) i
-      (polyInverse z (stdLevel σ) (w' + w) i (poly z i (Pi.single p.2 1) * f i p.1 q.1)) q.2
-    rw [b.poly_polyInverse (by rw [add_mul]; exact mul_mem_below (poly_mem_below _) (d _ _)), map_mul (shifted _), add_zero,
-      ← T.sum_scalar z fun a => shifted (site z (matL a)) (poly z i (Pi.single p.2 1))] at a
-    simp only [mul_apply, Fintype.sum_prod_type_right, kroneckerMap_apply, one_apply, ite_mul, mul_ite, one_mul, zero_mul, mul_zero,
-      Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true, of_apply, mulMat_apply, transpose_apply]
-    refine .trans (by simp [jetRows, poly]) (a.symm.trans (Finset.sum_congr rfl fun _ _ => mul_comm ..))
 
 end SteinbergRankThree.Separation.JetDual

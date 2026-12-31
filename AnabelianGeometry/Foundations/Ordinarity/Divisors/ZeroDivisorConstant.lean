@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Ordinarity.TraceFormula.Statements
+import AnabelianGeometry.Foundations.Ordinarity.Frobenius.ModelPowers
+import AnabelianGeometry.Foundations.OrdinaryCovers.CartierOperator.Statements
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.BasicProperties
 import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.RiemannRochSpaces
 

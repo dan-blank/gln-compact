@@ -39,11 +39,6 @@ end IC
 variable {k k' : Fld} [NumberField k] [NumberField k'] {n : ℕ}
 end ShintaniLocalBaseChange
 open ShintaniLocalBaseChange
-def U4 (𝕜 : Type) [RCLike 𝕜] : Prop := ∀ (n : ℕ) (β : SymplecticTransfer.Blocks n) (d : Fin β.r → Md 𝕜)
-  (o : ∀ i, Fin (d i).1 ≃o β.B i) (D : ∀ i, SD 𝕜 (d i).1) (E : SD 𝕜 n) L, β.r = 2 →
-  (∀ i, IsIrreducibleAdmissibleLieKModule (d i).2 ∧ Maps (MonoidHom.id _) (D i).lam (d i).2) →
-  (∃ e : Fin E.β.r ≃ Σ i, Fin (D i).β.r, ∀ j, Eqv (E.d j) ((D (e j).1).d (e j).2)) →
-  IsIrreducibleAdmissibleLieKModule L → Maps (MonoidHom.id _) E.lam L → ∃ Q ≤ ind β d o, IsGK Q ∧ Maps (MonoidHom.id _) Q L
 end AutomorphicRepresentationsGL
 end
 end

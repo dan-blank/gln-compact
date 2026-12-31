@@ -27,11 +27,6 @@ theorem _root_.GaussianFoundations.Code.Lipschitz.extend {c : Code L π} (h : c.
 
 end
 
-class ClassFields : Prop where
-  out (F : Type) [Field F] [NumberField F] (S : Subgroup (Ideles.Class F)) : IsOpen (S : Set (Ideles.Class F)) →
-    ∃ (H : Type) (_ : Field H) (_ : NumberField H) (_ : Algebra F H), IsAbelianGalois F H ∧ finrank F H = S.index ∧
-      ∀ᶠ 𝔓 : Place H in cofinite, primeClass (𝔓.under (𝓞 F)) ∈ S ↔ pnorm 𝔓 = pnorm (𝔓.under (𝓞 F))
-
 namespace Datum
 variable (D : Datum)
 

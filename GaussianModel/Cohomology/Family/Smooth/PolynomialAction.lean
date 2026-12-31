@@ -112,84 +112,9 @@ theorem Lives.mem (h : Lives E S) (g : Graded α β A) {v} (m : IsHomogeneousVec
   | add _ _ p q => simpa using add_mem p q
   | single c e => rw [rmul_single]; exact monomial_smul_mem_deg (h.spect_mem _ (m s)) (by omega)
 
-omit [Fintype κ] in
-theorem Keeps.vm {u : E ⟶ F} (h : Keeps S u) (v : ι → E) (t) : u (vm E j A v t) = vm F j A (fun s => u (v s)) t := by
-  simp only [vecMulAction_apply, map_sum]
-  refine sum_congr rfl fun s _ => (A s t).induction_linear (by simp) (by simp +contextual) fun m c => ?_
-  rw [rmul_single, rmul_single, map_smul]; exact congrArg _ (h _ _)
-
-variable (j N) in
-def ExactAt {E F G : Obj n} (A : Mat R J E F) (B : Mat R J F G) : Prop := ∀ v, IsHomogeneousVector N F.tw v → vm N j B.1 v = 0 → ∃ u, IsHomogeneousVector N E.tw u ∧ vm N j A.1 u = v
-
 omit [Fintype ι] in
 theorem IsHomogeneousVector.lift {u : E ⟶ F} {v} (h : IsHomogeneousVector F α v) (r : ∀ s, ∃ x, u x = v s) : ∃ x, IsHomogeneousVector E α x ∧ (fun s => u (x s)) = v := by
   choose x m e using fun s => Mod.exists_preimage u.mod (h s) (r s)
   exact ⟨x, m, funext e⟩
-
-variable (L n) in
-structure FreeAt : Prop where
-  gen (a : ℤ) : ∀ x ∈ L.deg a, ∃ w : Mono J (a - n) → L, (∀ m, w m ∈ L.deg n) ∧ ∑ m, xm k m.1 • w m = x
-  coef (m : J →₀ ℕ) : ∃ c : L →+ L, ∀ v ∈ L.deg n, c (xm k m • v) = v ∧ ∀ l ≠ m, c (xm k l • v) = 0
-
-theorem FreeAt.factor (free : FreeAt L n) (h : Lives L S) {x : ι → L} (m : IsHomogeneousVector L (fun _ => a) x) (z : vm L j A x = 0) :
-    ∃ (μ : Type) (_ : Fintype μ) (u : μ → L) (B : Matrix μ ι (Pol R J)), IsHomogeneousVector L (fun _ => n) u ∧ Graded (fun _ => n) (fun _ => a) B ∧ vm L j B u = x ∧ B * A = 0 := by
-  classical
-  obtain ⟨μ, _, u, B, mu, g, rfl⟩ : ∃ (μ : Type) (_ : Fintype μ) (u : μ → L) (B : _), IsHomogeneousVector L (fun _ => n) u ∧ Graded (fun _ => n) (fun _ => a) B ∧ vm L j B u = x := by
-    choose w m e using fun s => free.gen a _ (m s)
-    refine ⟨ι × Mono J (a - n), inferInstance, fun p => w p.1 p.2, .of fun p s => single p.2.1 (if p.1 = s then 1 else 0), fun _ => m ..,
-      fun p _ => .single _ p.2.2, funext fun s => ?_⟩
-    rw [vecMulAction_apply, Fintype.sum_prod_type, sum_eq_single s] <;> simp +contextual [h.countableDualBasis.one, e]
-  rw [h.mul] at z
-  let T := univ.biUnion fun p : μ × κ => ((B * A) p.1 p.2).coeff.support
-  let C : R →+* Pol R J := AddMonoidAlgebra.singleZeroRingHom
-  let Q : Matrix μ (κ × T) R := .of fun s p => ((B * A) s p.1).coeff p.2
-  have o : vm L j (Q.map C) u = 0 := funext fun p => by
-    obtain ⟨c, e⟩ := free.coef p.2.1
-    refine .trans (.symm ((map_sum ..).trans (sum_congr rfl fun s _ => ?_))) (congr(c ($z p.1)).trans c.map_zero)
-    change _ = rmul L j (single 0 (((B * A) s p.1).coeff p.2)) _
-    refine ((B * A) s p.1).induction_linear (by simp) (fun _ _ a b => by simp [a, b]) fun l r => ?_
-    have := e _ (h.spect_mem (j r) (mu s))
-    obtain rfl | n := eq_or_ne l p.2.1
-    · simp [this.1]
-    · simp [this.2 l n, n]
-  obtain ⟨Q', e⟩ := exists_quasi_matrix Q
-  have zero : (1 - Q * Q') * Q = 0 := by simp [Matrix.sub_mul, e]
-  refine ⟨μ, inferInstance, u, (1 - Q * Q').map C * B, mu, .mul (β := fun _ => n) (fun _ _ => .single _ (by simp)) g, ?_, ?_⟩
-  · rw [← h.mul, Matrix.map_sub _ C.map_sub, Matrix.map_mul, Matrix.map_one _ C.map_zero C.map_one, map_sub]; simp [← h.mul, o, h.one]
-  generalize 1 - Q * Q' = P at zero
-  rw [Matrix.mul_assoc]; ext s t l
-  suffices ∑ i, P s i * ((B * A) i t).coeff l = 0 by rw [Matrix.mul_apply]; simpa [C, AddMonoidAlgebra.coeff_single_zero_mul] using this
-  by_cases d : l ∈ T
-  · exact congr($zero s (t, ⟨l, d⟩))
-  · simp only [T, mem_biUnion, mem_univ, true_and, Finsupp.mem_support_iff, not_exists, not_not, Prod.forall] at d; simp [d]
-
-variable (K j) in
-def Refines (P : ∀ {E F G : Obj n}, Mat R J E F → Mat R J F G → Prop) : Prop := ∀ {E F G : Obj n} (A : Mat R J E F) (B : Mat R J F G), A.1 * B.1 = 0 →
-  ∃ (E' F' G' H : Obj n) (A' : Mat R J E' F') (B' : Mat R J F' G') (C : Mat R J G' H) (e : Mat R J E' E) (f : Mat R J F' F),
-    A'.1 * B'.1 = 0 ∧ A'.1 * f.1 = e.1 * A.1 ∧ (∃ g : Matrix G'.ι G.ι (Pol R J), B'.1 * g = f.1 * B.1) ∧ Tail P B' C ∧
-      ∀ u, IsHomogeneousVector K E.tw u → vm K j A.1 u = 0 → ∃ u', IsHomogeneousVector K E'.tw u' ∧ vm K j A'.1 u' = 0 ∧ vm K j e.1 u' = u
-
-theorem Refines.pure {P : ∀ {E F G : Obj n}, Mat R J E F → Mat R J F G → Prop} (h : Refines K j P)
-    (pos : ∀ {E F G : Obj n} (A : Mat R J E F) (B : Mat R J F G), Tail P A B → ExactAt N j A B) {i : N ⟶ E} {d : E ⟶ L} {q : L ⟶ K}
-    (inj : Injective i.hom) (id : Exact i.hom d.hom) (dq : Exact d.hom q.hom) (onto : ∀ a ≥ n, ∀ v ∈ K.deg a, ∃ x, q x = v) (free : FreeAt L n)
-    (lN : Lives N S) (lE : Lives E S) (lL : Lives L S) (ki : Keeps S i) (kd : Keeps S d) (kq : Keeps S q) (na : n ≤ a) (nb : n ≤ b)
-    {B : Matrix ι κ (Pol R J)} (gB : Graded (fun _ => a) (fun _ => b) B) {x} (mx : IsHomogeneousVector E (fun _ => a) x) (z : ∀ t, d (vm E j B x t) = 0) :
-    ∃ y, IsHomogeneousVector N (fun _ => a) y ∧ ∀ t, i (vm N j B y t) = vm E j B x t := by
-  obtain ⟨μ, _, u, A, mu, gA, uA, AB⟩ := free.factor (j := j) (A := B) lL (fun s => d.mod.map_mem (mx s)) (funext fun t => (kd.vm ..).symm.trans (z t))
-  obtain ⟨E', F', G', H, A', B', C, e, f, AB', sq, ⟨g, sq'⟩, tail, cyc⟩ :=
-    h (E := ⟨μ, _, fun _ => le_rfl⟩) (F := ⟨ι, _, fun _ => na⟩) (G := ⟨κ, _, fun _ => nb⟩) ⟨A, gA⟩ ⟨B, gB⟩ AB
-  obtain ⟨e, ge⟩ := e; obtain ⟨f, gf⟩ := f; dsimp only at e f g ge gf sq sq' cyc
-  obtain ⟨l, mk, lA, le⟩ := cyc _ (fun s => q.mod.map_mem (mu s)) (funext fun t => by rw [← kq.vm, uA]; exact dq.apply_apply_eq_zero _)
-  obtain ⟨l, ml, rfl⟩ := mk.lift fun s => onto _ (E'.le s) _ (mk s)
-  obtain ⟨x', mx', dx'⟩ := (lL.mem (j := j) A'.2 ml).lift (u := d) fun s => (dq _).1 ((kq.vm ..).trans congr($lA s))
-  obtain ⟨w, mw, iw⟩ := (lE.mem (j := j) B'.2 mx').lift (u := i) fun s => (id _).1 ((kd.vm ..).trans (by simp [dx', lL.mul, AB']))
-  obtain ⟨y', my', rfl⟩ := pos _ _ tail w mw (funext fun t => inj ((ki.vm ..).trans (by simp [iw, lE.mul, tail.zero])))
-  obtain ⟨x₂, m₂, d₂⟩ := IsHomogeneousVector.lift (u := d) (v := u - vm L j e l) (fun s => sub_mem (mu s) (lL.mem ge ml s)) fun s => (dq _).1 <|
-    (map_sub ..).trans (sub_eq_zero.2 ((kq.vm ..).trans congr($le s)).symm)
-  obtain ⟨y, my, iy⟩ := IsHomogeneousVector.lift (u := i) (v := x - vm E j A x₂ - vm E j f x') (fun s => sub_mem (sub_mem (mx s) (lE.mem gA m₂ s)) (lE.mem gf mx' s))
-    fun s => (id _).1 (by simp [kd.vm, d₂, dx', lL.mul, sq, uA])
-  refine ⟨y + vm N j f y', fun s => add_mem (my s) (lN.mem gf my' s), fun t => ?_⟩
-  rw [map_add, lN.mul, ← sq', ← lN.mul, Pi.add_apply, map_add, ki.vm, ki.vm, iy, iw]
-  simp [lE.mul, AB, sq']
 
 end GaussianCohomology.Family.Smooth

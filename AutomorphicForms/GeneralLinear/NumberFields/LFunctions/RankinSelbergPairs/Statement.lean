@@ -62,6 +62,4 @@ def Correspondence (R : Family) : Prop := ∀ (n : ℕ) hn φ φ' hφ hφ' (v : 
   IsComponent (⟨n, hn, φ, hφ⟩ : Form K) π i → IsComponent (⟨n, hn, φ', hφ'⟩ : Form K) π' i' → PlaceOf t v →
   ((∀ g ∈ CompletionLanglandsSubgroup t, R t (FunctorialLifts₂.sat ⟨n, hn, φ, hφ⟩) g = R t (FunctorialLifts₂.sat ⟨n, hn, φ', hφ'⟩) g) ↔ Nonempty (π.Equiv π'))
 def Result : Prop := ∀ (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties K], Factors K ∧ ∀ R : Family, IsRec R → LiftsRec K R → Correspondence K R
-def Final : Prop := (∃ R : Family, IsRec R) ∧ ∀ (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties K], Factors K ∧ ∀ R : Family, IsRec R → Correspondence K R
-
 end GeneralLinearForms.Pairs

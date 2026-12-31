@@ -43,10 +43,6 @@ theorem SubquotientModule₂.Covers.thick {R : Type} [Sections R] {𝓡 : Graded
 
 abbrev SubquotientModule₂.shift (N : SubquotientModule₂ 𝔻 R Λ) (a : 𝔻) : SubquotientModule₂ 𝔻 R Λ := N.along (· - a) id
 
-structure IsPowers (θ : 𝔻 → R) : Prop where
-  add (a b : 𝔻) : θ (a + b) = θ a * θ b
-  comm (a : 𝔻) (s : R) : Commute (θ a) s
-
 abbrev SubquotientModule₂.times (N : SubquotientModule₂ 𝔻 R Λ) (θ : 𝔻 → R) (a : 𝔻) : 𝔻 → Submodule Λ N.V := N.ideal {(a, θ a)} N.top
 
 variable {k : ℕ} {J : Fin k → 𝔻 → Submodule Λ N.V}

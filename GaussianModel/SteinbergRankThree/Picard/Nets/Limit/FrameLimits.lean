@@ -1,6 +1,5 @@
 import GaussianModel.SteinbergRankThree.Picard.Nets.Limit.Basic
 import GaussianModel.SteinbergRankThree.Picard.Nets.Stars.Factors.RootExistence
-import GaussianModel.SteinbergRankThree.Lamination.Cells.Connected
 
 noncomputable section
 
@@ -25,30 +24,6 @@ theorem Lam.Label.exists_scaled (L : Label K Hs Γ G) (B : ℝ) : ∃ u > 0, ∀
   obtain ⟨M, a, b, h⟩ := L.exists_unit (u := (L.cellUnit ⊓ (1 + (rate * B) ^ 2)⁻¹) / t ^ 2) (by positivity) (by grw [l]; simp)
   refine ⟨M, a, by rw [b]; field_simp, fun w ⟨p, q⟩ => h _ (by positivity) ?_⟩
   grw [inf_le_right, q]; field_simp; linarith
-
-theorem Lam.exists_limit (𝒰 : Ultrafilter ℕ) (L : Label K Hs Γ G) {S : Surface K 𝔾 Point} (e : S.frames = frames K) (b : S.Boxed) {t : ℕ → ℝ}
-    (l : ∀ n, 1 ≤ t n) : ∃ S' : Surface (FieldUltrapower 𝒰 K) 𝔾 (ℕ → Point), S'.bound = S.bound ∧ S'.nhd = S.nhd ∧
-      S'.frames = {U | ∃ T, (∀ i, T i ∈ S.frames) ∧ Frame.IsLim t T U} := by
-  have := (S.exists_frame one_pos).nonempty
-  have p (n : ℕ) := one_pos.trans_le (l n)
-  set s : Set (Frame (FieldUltrapower 𝒰 K) 𝔾 (ℕ → Point)) := {U | ∃ T, (∀ i, T i ∈ S.frames) ∧ Frame.IsLim t T U}
-  choose! T m h using fun U (m : U ∈ s) => m
-  refine Surface.Limits.exists_surface ⟨s, T, m _, h _, fun f f' d => b.D_eq (h _ f.mem) (h _ f'.mem) d
-    (fun i => (h _ f.mem).fits (m _ f.mem i) f.small f.wide) fun i => (h _ f'.mem).fits (m _ f'.mem i) f'.small f'.wide⟩ (fun n => ?_)
-    (fun ⟨_, m, h⟩ g => ⟨_, fun i => S.translate_mem (m i) g, h.translate g⟩) fun ⟨_, m, h⟩ g => ⟨_, fun i => S.move_mem (m i) g, h.move g⟩
-  obtain ⟨c, z⟩ := exists_cellKer_eq_bot K L.isOpen_window L.nonempty n
-  refine ⟨c / rate, fun w q => ?_⟩
-  have r := rate_pos
-  obtain ⟨u, u0, h⟩ := L.exists_scaled (w / rate)
-  choose M a k h using fun n => h _ (l n)
-  let F (n) : Framing K := ⟨M n, _, mul_pos (p n) (div_pos q r), (h n _ ⟨div_pos q r, le_rfl⟩).some⟩
-  have o (n : ℕ) : (F n).frame.width = t n * w := by simp only [Framing.frame_width, F]; field_simp
-  obtain ⟨U, h, rfl, -⟩ := Frame.exists_isLim 𝒰 q o (countable_iUnion fun n => (F n).frame.countable) (subset_iUnion fun n => (F n).frame.sites)
-    (r := u * w ^ 2) (by positivity) (.of_forall fun n => by rw [Frame.rk_space, o, ← k n, mul_pow, mul_assoc]; rfl)
-  refine ⟨U, ⟨_, fun n => e ▸ (F n).frame_mem, h⟩, rfl, fun x => ?_⟩
-  rw [h.K]; refine (congrArg _ (funext fun n => ?_)).trans (show ulim 𝒰 (fun _ => (⊥ : K.Sub Unit)) = ⊥ by simp)
-  rw [Divisor.scale_scale (p n).le, Framing.frame_K, ← (F n).source.sub_sections_inf, show t n * (c / rate * U.width) = c * (F n).w by simp only [F]; ring,
-    z _ (a n) _ (F n).pos, (F n).source.sub_bot]
 
 namespace Picard.RescaledFrameLimit
 
@@ -89,9 +64,6 @@ theorem exists_window [Countable D] {w : D → ι → ℝ} {B : ℝ} (l : ∀ d 
 namespace Window
 
 variable {τ} {w : D → ι → ℝ} (𝒲 : τ.Window w)
-
-theorem width_eq (d a) : (𝒲.frame d a).width = rate * w d a := mul_left_cancel₀ (τ.pos 0).ne' <| by
-  rw [← (𝒲.lim d a).width, mul_left_comm, ← 𝒲.w_eq]; rfl
 
 theorem countable (a) : (𝒲.sites a).Countable := 𝒲.roots_sites 0 ▸ (𝒲.roots 0).countable a
 

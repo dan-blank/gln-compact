@@ -27,26 +27,9 @@ theorem polars_true {Φ : Sheaves P → Prop} (k : ∀ᶠ T in theories P d, Φ 
 
 abbrev sized (am : IsAmple (Y.all.rich H) h) : Sheaves P := resize Y.Cᵐᵒᵖ (Y.all.cox H) (Y.all.regular H) rfl am
 
-variable (X) in
-theorem polars_sized {Φ : Sheaves P → Prop} (k : ∀ᶠ T in (whole P).rich, Φ T) : ∀ᶠ H in polars P, ∀ {Y : X.Over} {h} (am : IsAmple (Y.all.rich H) h), Φ (sized am) :=
-  (eventually_polars_of_eventually_rich k).mono fun _ k _ _ _ => k _ fun g c => ⟨g, c, rfl⟩
-
 theorem sized_dom (am : IsAmple (Y.all.rich H) h) {g} (k : Dom (Y.all.rich H) (r • h) g) : (sized am).Dom r g.1 := ⟨⟨_, k.1, rfl⟩, _, k.2, rfl⟩
 
-theorem sized_euler (am : IsAmple (Y.all.rich H) h) : (sized am).IsTest (fun _ => True) 1 euler :=
-  ⟨((Y.all.cox H).isTest_chi (R := Y.Cᵐᵒᵖ) (Y.all.regular H) _).1, zero_le_one, fun _ => (Frame.abs_chi_le_row ..).trans ((row_le_size h _).trans (one_mul _).ge)⟩
-
 def points (N : ℕ) (L : List (P → ℝ)) : Tests.Poly P := (L.map fun υ => .X ((N : ℝ) • (υ ⊔ 0))).prod
-
-variable (H d) in
-def polyTest (ξ : Tests.Poly P) (L : List (P → ℝ)) (N : ℕ) : Test H := (N : ℝ) • (.proj 0 ∘ₗ derive H (Cox.const d 0) (ξ * points N L))
-
-theorem value_poly {ξ} (E : Y.Cx H) : value (polyTest d H ξ L N) E = N * (theory H Y).op ξ ((theory H Y).op (points N L) euler) (ob E) := by
-  rw [value, chi_eq_euler, ← op_mul]
-  exact congrArg (_ * ·) ((congrFun (derive_eq (div_theory H Y) _ euler (ob E)) 0).trans (congrArg _ ((theory H Y).twist_zero _)))
-
-theorem killed_liesOn {g : Deg H} {E : Y.Cx H} (p : 0 ≤ g.1) (k : Killed g E) : (theory H Y).LiesOn g.1 (ob E) :=
-  Objects.Kills.liesOn (T := theory H Y) (((Y.all.cox H).killed_ord p).2 k)
 
 def slow (u υ : P → ℝ) (L : List (P → ℝ)) : P → ℝ := |u| + ((υ :: L).map abs).sum + u ⊔ (υ ⊔ 0)
 
@@ -54,25 +37,4 @@ variable (X H) in
 def IsPencil (A f : P → ℝ) : Prop := ∀ ⦃a b : Deg H⦄, a.1 = A → b.1 = f → ∀ᶠ q : ℕ in atTop, ∃ g : ℕ → ℕ, Tendsto (fun N => (g N / N : ℝ)) atTop (𝓝[>] 0) ∧
   ArePolar X (H := fun _ => H) atTop (fun N => polar H + N • a + q • g N • b) (g · • b)
 
-namespace Class
-variable (c : Class Z) (node : IsNode Ω Z)
-
-variable (d) in
-def PolynomialsVanishOn (F : P → ℝ) : Prop := ∀ᶠ T in theories P d, ∀ ⦃a χ⦄, T.IsTest (T.LiesOn Z) a χ → ∃ t, c.Gives T χ t ∧ ∀ M, T.LiesOn Z M → T.LiesOn F M → t M = 0
-
-include node
-
-variable (X) in
-theorem exists_norm : ∀ᶠ H in polars P, ∀ r > (0 : ℝ), ∃ b > 0, ∀ {Y : X.Over} {h} (am : IsAmple (Y.all.rich H) h), h - r • polar H ∈ nefs H → ∀ ⦃a χ t⦄,
-    (sized am).IsTest ((sized am).LiesOn Z) a χ → c.Gives (theory H Y) χ t → (sized am).IsTest ((sized am).LiesOn Z) (b * a) t := by
-  filter_upwards [polars_sized X (c.isTest node)] with H k r r0
-  choose! R dom pos using fun u (m : u ∈ Deg H) => (((IsAmple.polar (A := X.self.all.rich H)).smul r0).eventually ⟨u, m⟩ |>.and (eventually_ge_atTop 0)).exists
-  choose E e using fun x => exists_norm_op (c.ζ x) (Cox.const d 0) R
-  obtain ⟨b, l, p⟩ := ((eventually_all.2 fun x => eventually_ge_atTop (E x)).and (eventually_gt_atTop 0)).exists
-  refine ⟨b * ((2 * 1) ^ Cox.const d 0) ^ 2, by positivity, fun {Y h} am n a χ t x g => (k am p.le (fun x => (e x _ rfl fun u m => ?_).mono (l x)) x g).of_le
-    (mul_right_comm ..).le⟩
-  replace m := (div_theory H Y).le m
-  exact sized_dom (g := ⟨u, m⟩) am (((dom u m).add (.zero ((nefs H).smul_mem (pos u m) n))).congr (by change _ • r • polar H + _ = _; module))
-
-end Class
 end FormsAsCovers.Summit.Hecke

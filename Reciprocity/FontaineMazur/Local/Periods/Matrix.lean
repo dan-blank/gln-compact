@@ -137,8 +137,6 @@ theorem IsPeriod.linearIndependent {ρ : GalK ℚ_[ℓ] → Matrix n n ℤ_[ℓ]
 
 def Constants.c (k : Constants ℓ) : k.K →ₐ[ℚ_[ℓ]] (Bmax ℓ)[X] := CAlgHom.comp k.j
 
-theorem Constants.c_apply (k : Constants ℓ) (x) : k.c x = C (k.j x) := rfl
-
 set_option maxHeartbeats 400000 in
 set_option synthInstance.maxHeartbeats 100000 in
 theorem exists_left_inverse {R : Gal(Ω/ℚ) →* Matrix n n ℤ_[ℓ]} (cont : Continuous R) (dR : DeRham.Kummer.HasPeriodsIn (ℓ := ℓ) ⊤ R)

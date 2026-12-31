@@ -46,23 +46,6 @@ structure AreDense [Divisors Q] (j : Q → P) (w : P → ℝ) : Prop where
   convex_iff (u : Q → ℝ) : IsConvex u ↔ ∃ v, IsConvex v ∧ v ∘ j = u
   approach (p : P) : ∃ s : ℕ → Q, Approaches w (j ∘ s) p
 
-theorem Finer.areDense [Nonempty Q] (h : ∀ p, ∃ s : ℕ → Q, Approaches w (j ∘ s) p) : letI := induced j; AreDense j w := by
-  refine @AreDense.mk _ _ _ (induced j) _ _ (fun _ => rfl) (fun _ => .rfl) (fun u => ⟨fun c => ?_, ?_⟩) h
-  swap
-  · rintro ⟨v, c, rfl⟩ ε z; exact ⟨v, c, fun q => by simpa using (mul_pos z (majorant_pos (j q))).le⟩
-  choose! v c l using show ∀ ε > 0, ∃ v : P → ℝ, IsConvex v ∧ ∀ q, |u q - v (j q)| ≤ ε * majorant (j q) from c
-  have this (p) : ∃ x, ∀ ε > 0, |x - v ε p| ≤ ε * majorant p := by
-    obtain ⟨s, t, -⟩ := h p
-    obtain ⟨x, a, b⟩ := exists_between_of_forall_le ((Set.nonempty_Ioi (a := (0 : ℝ))).image fun ε => v ε p - ε * majorant p)
-      ((Set.nonempty_Ioi (a := (0 : ℝ))).image fun ε => v ε p + ε * majorant p) <| Set.forall_mem_image.2 fun ε a => Set.forall_mem_image.2 fun δ b =>
-        le_of_tendsto_of_tendsto' ((t (c ε a)).sub ((t Divisors.majorant_mem).const_mul ε)) ((t (c δ b)).add ((t Divisors.majorant_mem).const_mul δ))
-          fun k => by simp only [Function.comp_apply]; linarith [(abs_le.1 (l ε a (s k))).1, (abs_le.1 (l δ b (s k))).2]
-    exact ⟨x, fun ε z => abs_le.2 ⟨by linarith [a ⟨ε, z, rfl⟩], by linarith [b ⟨ε, z, rfl⟩]⟩⟩
-  choose U k using this
-  refine ⟨U, Divisors.limit_mem fun ε z => ⟨_, c ε z, (k · ε z)⟩, funext fun q => eq_of_forall_dist_le fun ε z => ?_⟩
-  obtain ⟨δ, o, small⟩ := exists_pos_mul_lt z (2 * majorant (j q))
-  exact (dist_triangle_right _ _ (v δ (j q))).trans ((add_le_add (k (j q) δ o) (l δ o q)).trans (by linarith))
-
 variable [Divisors Q] [Divisors Q₀]
 
 namespace AreDense

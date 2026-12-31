@@ -69,8 +69,6 @@ theorem CorankTendsto.congr (h : g.CorankTendsto X c) (l : g.LeUpToNegligibleRan
   rw [add_zero, sub_zero] at this
   exact this.congr fun s => by rw [excess_swap₂ (X s) (Y s)]; simp only [excess_of_ge₂ le_top]; ring
 
-theorem CorankTendsto.above (h : g.CorankTendsto X c) : g.Above X c := fun _ p => Tendsto.eventually_const_le (sub_lt_self c p) h
-
 theorem CorankTendsto.below (h : g.CorankTendsto X c) {ε} (p : 0 < ε) : ∀ᶠ s in g.l, g.w s * exc ⊤ (X s) ≤ c + ε := Tendsto.eventually_le_const (lt_add_of_pos_right c p) h
 
 theorem Above.anti (h : g.Above Y c) (l : g.LeUpToNegligibleRank X Y) : g.Above X c := fun ε p => by

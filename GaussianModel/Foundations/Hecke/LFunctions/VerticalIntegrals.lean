@@ -23,11 +23,6 @@ theorem vert_add (h : Integrable fun t : ℝ => f (σ + t * I)) (k : Integrable 
     vert (fun s => f s + g s) σ y = vert f σ y + vert g σ y := by
   simp only [vert, mul_add, integral_add (integrable_vert h y) (integrable_vert k y), add_div]
 
-theorem norm_vert_le (f σ) : ∃ C, ∀ y, ‖vert f σ y‖ ≤ C * Real.exp (σ * y) := by
-  refine ⟨(∫ t : ℝ, ‖f (σ + t * I)‖) / ‖(2 * π : ℂ)‖, fun y => ?_⟩
-  rw [vert, norm_div, div_mul_eq_mul_div, ← integral_mul_const]; gcongr
-  exact (norm_integral_le_integral_norm _).trans_eq (by simp [norm_exp, mul_comm])
-
 theorem vert_lap {f : ℝ → ℂ} (c : Continuous f) (i : Integrable fun y : ℝ => exp (σ * y) * f y)
     (j : Integrable fun t : ℝ => lap f (σ + t * I)) (y) : vert (lap f) σ y = f (-y) := by
   have e : 𝓕 (fun y : ℝ => exp (σ * y) * f y) = fun t => lap f (σ + (-(2 * π) * t : ℝ) * I) := by
@@ -136,31 +131,5 @@ theorem Mild.thin (h : Mild f) (a b : ℝ) : Thin (fun s => cexp (s ^ 2) * f s) 
   obtain ⟨C, k⟩ := (h.mul (id.mul id)).gauss_le a b 0
   refine .of_sq (.mul (by fun_prop) h.1.differentiableOn) 0 0 (C := |C|) fun s m => ?_
   exact le_trans (by simpa [mul_assoc] using k s m) ((le_abs_self C).trans (le_mul_of_one_le_right (abs_nonneg _) (by simp)))
-
-theorem Mild.residue (h : Mild f) {ρ : ℂ} (lt : ρ.re < 2) :
-    ∃ C, ∀ y ≥ (0 : ℝ), ‖(ρ + 1) * (vert (fun s => cexp (s ^ 2) * f s / (s - ρ)) 2 y - cexp (ρ ^ 2) * f ρ * cexp (ρ * y))‖ ≤ C := by
-  let Q (s) := cexp (s ^ 2) * (f s * (s - -1))
-  obtain ⟨B, k⟩ := (h.mul (id.sub (const (-1)))).gauss_le 0 2 0
-  have ne {s : ℂ} (h : 0 ≤ s.re) : s - -1 ≠ 0 := ne_zero_of_re_pos (by simp; linarith)
-  have := h.1
-  have T : Thin (fun s => _root_.dslope Q ρ s / (s - -1)) 0 2 :=
-    .of_sq ((entire_dslope (by fun_prop) ρ).differentiableOn.div (by fun_prop) fun s m => ne m.1) ρ (-1) (C := |B + ‖Q ρ‖|) fun s m => by
-      rw [mul_left_comm, div_mul_cancel₀ _ (ne m.1), ← smul_eq_mul, sub_smul_dslope]
-      exact (norm_sub_le_of_le ((k s m).trans_eq (by simp)) le_rfl).trans
-        ((le_abs_self (B + _)).trans (le_mul_of_one_le_right (abs_nonneg _) (by simp)))
-  obtain ⟨C, l⟩ := norm_vert_le (fun s => _root_.dslope Q ρ s / (s - -1)) 0
-  have m : (-1 : ℂ).re < 2 := by norm_num
-  refine ⟨‖ρ + 1‖ * C + ‖Q ρ‖ * 1, fun y hy => ?_⟩
-  have p := vert_poles lt m y
-  rw [max_eq_left hy] at p
-  rw [vert_congr (g := fun s => _root_.dslope Q ρ s / (s - -1) + Q ρ * ((s - ρ) * (s - -1))⁻¹) fun s e => ?_,
-    vert_add (T.integrable (by simp)) (((thin_poles lt m).integrable (by simp)).const_mul _), vert_mul, ← T.shift zero_le_two]
-  · refine .trans (le_of_eq (congrArg _ ?_)) (norm_sub_le_of_le (norm_mul_le_of_le le_rfl ((l y).trans_eq (by simp)))
-      (norm_mul_le_of_le le_rfl (by simpa [norm_exp] : ‖cexp (-1 * y)‖ ≤ 1)))
-    linear_combination Q ρ * p
-  have n : s ≠ ρ := by grind
-  have := sub_ne_zero.2 n
-  have := ne (s := s) (by simp [e])
-  rw [dslope_of_ne _ n, slope_def_field]; simp only [Q]; field_simp; ring
 
 end GaussianFoundations.HeckeCharacters₂

@@ -32,8 +32,6 @@ scoped instance instIsCentralScalar (U : P.Opens) : IsCentralScalar Γ(P, U) (F.
 
 abbrev T (U : P.Opens) : Type u := TrivSqZeroExt Γ(P, U) (F.obj U)
 
-example (U : P.Opens) : CommRing (T F U) := inferInstance
-
 def ρ {U V : P.Opens} (h : V ≤ U) : T F U →+* T F V where
   toFun x := (AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO h x.fst, F.res h x.snd)
   map_one' := by

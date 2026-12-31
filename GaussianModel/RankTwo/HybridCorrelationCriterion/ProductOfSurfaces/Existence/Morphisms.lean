@@ -95,19 +95,5 @@ theorem morphism_init (n) [NeZero n] : Morphism (A.var n) (A.var (n + 1)) _root_
   induction j using Fin.lastCases
   exacts [tilt_others i (others_init ((A.var_field n).le y)), (e (_, i) rfl).elim]
 
-theorem dense {Y : (MultiSurfaceFunctions n A.k).Sub ι} (y : A.field n Y) : Y ∈ closure {X | subsheaf (A.var n) X} := by
-  let V := A.var n
-  let N : SubField (MultiSurfaceFunctions n A.k) := ⟨(subsheaf V).closure, Class.closed_closure _, fun g _ h =>
-    map_mem_closure (perm g).continuous h fun X h => ⟨V.field.perm_mem g h.1, fun i => (V.height i).emb.map_perm g h.1 ▸ (subbundle_perm_iff g).2 (h.2 i)⟩⟩
-  have c : V.const ≤ N := fun _ _ _ c => Class.le_closure _ ⟨V.le c, fun i => ((V.height i).neutral c).1⟩
-  refine field_le (F := N) (fun _ _ X => c ((A.var_const n).ge (SitedFieldEmbedding.range_self _ X))) (fun j => ?_) y
-  have h := A.morphism_value j
-  refine RankTwoForms.Values.le_of_unit (F' := N.preimage (Fun.value A.k j)) (A.S j).V.packings (A.S j).V.le (fun _ _ _ x => c (h.const x)) fun Y y =>
-    map_mem_closure (Fun.value A.k j).continuous ((A.S j).dense y) fun X x => ⟨h.field x.1, fun i => ?_⟩
-  by_cases! e : ∃ a, (j, a) = i
-  · obtain ⟨a, rfl⟩ := e
-    exact (Change.ht_le_iff.2 fun Λ => (h.tilt a x.1 Λ.cast_nonneg).trans_le (Change.ht_le_iff.1 ⟨x.2 a, le_rfl⟩ Λ)).1
-  · exact (Change.ht_le_iff.2 fun Λ => (h.other e x.1 Λ.cast_nonneg).le).1
-
 end Multi
 end RankTwoForms.Hybrid

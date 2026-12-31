@@ -25,9 +25,6 @@ def Keeps {n : ℕ} (π : E →* G) (c : Fin n → π.ker) : Prop :=
 
 variable {K : Type} [Field K]
 
-def nrm (u : ValuationSubring (HE.Cl K)) : ℕ :=
-  Nat.card (IsLocalRing.ResidueField (HE.below u))
-
 end GenusZeroNumberField
 
 end G

@@ -28,30 +28,6 @@ theorem agree_tri [Preadditive C] [Preadditive D] [HasZeroObject C] [HasZeroObje
 
 end
 
-section
-
-variable {A A' : Type*} [Category A] [Abelian A] [HasDerivedCategory A] [Category A'] [Abelian A'] {X Y Z : DerivedCategory A} {m n : ℤ}
-
-def Sees (Φ : DerivedCategory A ⥤ A') (m n : ℤ) : Prop :=
-  Φ.IsHomological ∧ ∀ X, (∀ k, m ≤ k → k ≤ n → IsZero ((homologyFunctor A k).obj X)) → IsZero (Φ.obj X)
-
-def homologyShift (X : DerivedCategory A) (n k : ℤ) : (homologyFunctor A k).obj (X⟦n⟧) ≅ (homologyFunctor A (n + k)).obj X :=
-  ((homologyFunctor A 0).shiftIso n k _ rfl).app X
-
-variable {Φ : DerivedCategory A ⥤ A'} {T : Triangle (DerivedCategory A)}
-
-theorem Sees.left (s : Sees Φ m n) (t : T ∈ distTriang _) (h : ∀ k, m - 1 ≤ k → k ≤ n → IsZero ((homologyFunctor A k).obj T.obj₃)) : IsIso (Φ.map T.mor₁) := by
-  have := s.1
-  have : Epi (Φ.map T.mor₁) := (Φ.map_distinguished_exact _ t).epi_f ((s.2 _ fun k _ => h k (by omega)).eq_of_tgt ..)
-  have : Mono (Φ.map T.mor₁) := (Φ.map_distinguished_exact _ (inv_rot_of_distTriang _ t)).mono_g
-    ((s.2 _ fun k _ _ => (h _ (by omega) (by omega)).of_iso (homologyShift T.obj₃ (-1) k)).eq_of_src ..)
-  exact isIso_of_mono_of_epi _
-
-theorem Sees.right (s : Sees Φ m n) (t : T ∈ distTriang _) (h : ∀ k, m ≤ k → k ≤ n + 1 → IsZero ((homologyFunctor A k).obj T.obj₁)) : IsIso (Φ.map T.mor₂) :=
-  s.left (rot_of_distTriang _ t) fun k _ _ => (h _ (by omega) (by omega)).of_iso (homologyShift T.obj₁ 1 k)
-
-end
-
 attribute [local instance] HasDerivedCategory.standard
 
 variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜]

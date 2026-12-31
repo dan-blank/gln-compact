@@ -16,25 +16,6 @@ structure IsWild (t : M → ℝ) (L : ℝ) : Prop where
   sum (X Y : M) : t (X ⊞ Y) = t X + t Y
   near {X Y : M} (f : X ⟶ Y) : |t X - t Y| ≤ L * isoError f
 
-def Separated {R : Type*} [Ring R] (n : ℕ) (Λ : Bool → R) : Prop :=
-  ∃ (N : ℤ) (k : ℕ → ℤ), N ≠ 0 ∧ ∀ s, ∑ j ∈ .range (n + 1), k j • Λ s ^ j = cond s (N : R) 0
-
-structure Chain {G : M} (b : ι → (G ⟶ G)) (ξ : ι) (S : Set ι) (θ : ℝ) (V : M) where
-  n : ℕ
-  (Y layer : ℕ → M)
-  j (l) : Y l ⟶ G
-  (x y : ∀ l, Y (l + 1) ⟶ Y l)
-  p (l) : Y l ⟶ layer l
-  mono (l) : Mono (j l)
-  x_j (l) : x l ≫ j l = j (l + 1)
-  y_j (l) : y l ≫ j l = j (l + 1) ≫ b ξ
-  exact (l) : ∃ w, (ShortComplex.mk (x l) (p l) w).ShortExact
-  iso : V ≅ sumTo layer n
-  last : len (Y n) ≤ θ
-  spans : ∑ l ∈ .range n, (len (layer l) - RamanujanBound.rank (y l ≫ p l)) ≤ θ
-  scalars (T : Finset ι) : ↑T ⊆ S → ∃ (X : ℕ → M) (k : ∀ l, X l ⟶ Y (l + 1)), ∑ l ∈ .range n, (len (Y (l + 1)) - RamanujanBound.rank (k l)) ≤ θ ∧
-    ∀ l, ∀ f ∈ T, ∃ g, g ≫ j l = k l ≫ j (l + 1) ≫ b f
-
 variable (K : D ⥤ M) (Φ : M ⥤ M') (F : D)
 
 def HasShare (ρ : M' → ℝ) {Z : M'} (z : Z ⟶ Φ.obj (K.obj F)) (μ : ℝ) : Prop :=

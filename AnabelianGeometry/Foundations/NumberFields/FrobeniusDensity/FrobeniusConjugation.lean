@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.NumberFields.FrobeniusDensity.SplittingRamificationStatement
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 
 noncomputable section
 

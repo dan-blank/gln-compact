@@ -1,6 +1,8 @@
 import GaussianModel.RationalPoints.Isotropic.Powers.Naturality
 import GaussianModel.RationalPoints.Isotropic.SymmetryBreaking
-import GaussianModel.RationalPoints.Construction.Reading.Main
+import GaussianModel.RationalPoints.Construction.Reading.Product
+import GaussianModel.RationalPoints.Construction.Reading.LabelledGrading
+import GaussianModel.RationalPoints.Construction.Reading.CoordinateCombinations
 import GaussianModel.RationalPoints.Construction.FlatSheaf.Main
 
 noncomputable section

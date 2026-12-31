@@ -110,14 +110,4 @@ macro_rules
       usr hits_or_avoids_graph, usr OpSites.op_zero, usr OpSites.op_one, usr OpSites.op_add, usr OpSites.op_sub, usr OpSites.op_mul, usr OpSites.op_neg,
       usr OpSites.op_pow, usr OpSites.op_sum, usr op_perm, usr op_power, usr op_lattice, usr op_ord, usr op_scalar]))
 
-example (h : a.On S) (d m) : (a * ordOp K (R.tens R' d) m ^ 2 - 1).On (R'.sites ∪ S ∪ R.sites) := by sites
-
-example (h : a.On S) (d : Disjoint S R.sites) (m) : (g • a).On (↑(R.move g).sites)ᶜ ∧ Lies Sᶜ (ordOp K R m).lattice := by constructor <;> sites
-
-example {a : ℕ → Bop K} (h : ∀ n, (a n).On S) (s c) : (∑ n ∈ s, scalarOp K c * a n * a (n + 1)).On S := by sites
-
-example (R'' : Chart ι) (d) (e : Disjoint R.sites R''.sites) (f : Disjoint (S ∪ R''.sites) R'.sites) : Disjoint (R.tens R' d).sites R''.sites := by sites
-
-example (d : Disjoint R.sites R'.sites) (m n) : Indep (ordMap K R m * ordMap K R m + 1).range (ordMap K R' n).graph := by sites
-
 end SteinbergRankThree.OpSites

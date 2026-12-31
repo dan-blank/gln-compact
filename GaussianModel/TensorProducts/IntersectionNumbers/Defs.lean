@@ -29,8 +29,6 @@ theorem mono (l : GaussianTensorProducts.Under R B B') : Applies 𝒯 F ρ α a 
 
 theorem congr (e : ∀ i, ∀ p ∈ 𝒯.good i, W i p = W' i p) (k : ∀ i, y i = y' i) : Applies 𝒯 F ρ α a B W' y' := h.imp fun _ => .imp_right (·.congr (fun _ => rfl) e k)
 
-theorem const_mul (b : Bounded R c) : Applies 𝒯 F ρ α a B (fun i p => c i * W i p) fun i => (c i : ℂ) • y i := h.imp fun _ => .imp_right (·.const_mul b)
-
 end Applies
 
 variable [Nonempty I]

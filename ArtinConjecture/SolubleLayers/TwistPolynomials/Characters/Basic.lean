@@ -79,10 +79,6 @@ theorem IsChar.mul (h : C.IsChar L χ) (h' : C.IsChar L χ') : C.IsChar L (χ * 
   obtain ⟨ψ', a', e'⟩ := h'.mono le_rfl (Set.subset_union_right (s := S))
   exact isChar_iff.2 ⟨_, hS.union hS', ψ * ψ', a.mul a', fun g hg => congrArg₂ (· * ·) (e g hg) (e' g hg)⟩
 
-theorem IsChar.zpow (h : C.IsChar L χ) (n : ℤ) : C.IsChar L (χ ^ n) := by
-  obtain ⟨S, hS, ψ, a, e⟩ := isChar_iff.1 h
-  exact isChar_iff.2 ⟨S, hS, ψ ^ n, a.zpow n, fun g hg => congrArg (· ^ n) (e g hg)⟩
-
 theorem IsChar.mono (h : C.IsChar L χ) (le : L' ≤ L) : C.IsChar L' χ :=
   isChar_iff.2 ((isChar_iff.1 h).imp fun _ h => ⟨h.1.mono le, h.2.mono le le_rfl⟩)
 
@@ -167,24 +163,6 @@ theorem _root_.ArtinSoluble.G.Char.eps_torsion (hL : L ≤ D.K) {g : L.toSubgrou
     · refine not_dvd_geom_sum₂ PadicInt.prime_p (h1 g) h4 (n := q) ?_ (h0 ▸ dvd_zero _)
       rwa [← PadicInt.norm_lt_one_iff_dvd, PadicInt.norm_natCast_lt_one_iff, Nat.prime_dvd_prime_iff_eq hp.out hq]
 
-theorem cyc_spec (hL : IsFld D L) : C.IsTwist L C.cyc ∧ C.IsFin L C.cyc ∧ C.IsReal L C.cyc ∧ (∀ v ∉ pPlaces p, C.Unr L C.cyc v) ∧
-    ∀ g ∈ D.K, eps p g = 1 → C.cyc g = 1 := by
-  have le := le_K hL.reached
-  obtain ⟨k, hk⟩ := C.cyc_ker
-  have h1 : ∀ g ∈ D.K, eps p g = 1 → C.cyc g = 1 := fun g hg e => (hk g hg).2.2 (by simp [e])
-  have h2 : ∀ v ∉ pPlaces p, C.Unr L C.cyc v := fun v hv g hg hL => h1 g (le hL) (Place.eps_eq_one_of_mem_I hv hg)
-  have h3 : ∀ g, C.cyc g ^ p ^ 1 = 1 := fun g => by simpa using congrFun C.cyc_pow g
-  have h4 : ∀ g : L.toSubgroup, IsOfFinOrder (toCl _ (pPlaces p) g) → C.cyc g = 1 := fun g h => h1 g (le g.2) (eps_torsion le h)
-  have h5 : C.IsChar L C.cyc := isChar_iff.2 ⟨_, (isLevel_pPlaces _).1,
-    QuotientGroup.lift _ (hom (C := C) fun g hg x hx => C.cyc_mul g (le hg) x (le hx)) fun g hg =>
-      h4 g (by rw [show toCl _ (pPlaces p) g = 1 from (QuotientGroup.eq_one_iff g).2 hg]; exact .one),
-    .of_pow (k := 1) ((toCl_surjective _ _).forall.2 fun g => h3 g), fun g hg => by rw [cl_of_mem hg]; rfl⟩
-  refine ⟨⟨h5, ⟨_, isLevel_pPlaces _, fun g hg e => h4 ⟨g, hg⟩ (by rwa [← cl_of_mem])⟩, fun w ⟨g, hg, e⟩ =>
-    h2 w fun h => D.c_notMem_prime_of_mem_pPlaces h ⟨g, le hg, e⟩⟩,
-    ⟨.inl h5, 1, fun g _ => by rw [pow_mul', h3, one_pow]⟩, fun g hg => ?_, h2, h1⟩
-  have m := le (mul_mem (inv_mem hg) (hL.conj_mem g hg))
-  simpa [h1 _ m (by simp)] using C.cyc_mul g (le hg) _ m
-
 theorem IsPoint.exists_level {b S f} (h : C.IsPoint L b S χ f) {S'} (hS : IsLevel L S') (hR : D.R ⊆ S') (u : ∀ v ∉ S', C.Unr L χ v) :
     ∃ f', C.IsPoint L b S' χ f' := by
   refine ((Lev.of_point h).of_unr h.level.1 hS.1 ?_).exists_point hS hR h.branch
@@ -223,14 +201,9 @@ theorem IsTwist.mul (h : C.IsTwist L χ) (h' : C.IsTwist L χ') : C.IsTwist L (�
   refine ⟨h.1.mul h'.1, ⟨_, hS.union hS'.1, fun g hg e => ?_⟩, fun w hw g hg hL => by simp [h.unr w hw g hg hL, h'.unr w hw g hg hL]⟩
   simp [a g hg (torsion_map le_rfl Set.subset_union_left hg e), b g hg (torsion_map le_rfl Set.subset_union_right hg e)]
 
-theorem IsTwist.zpow (h : C.IsTwist L χ) (n : ℤ) : C.IsTwist L (χ ^ n) :=
-  ⟨h.1.zpow n, h.torus.imp fun _ a => ⟨a.1, fun g hg e => by simp [a.2 g hg e]⟩, fun w hw g hg hL => by simp [h.unr w hw g hg hL]⟩
-
 theorem IsTwist.mono (h : C.IsTwist L χ) (le : L' ≤ L) : C.IsTwist L' χ :=
   ⟨h.1.mono le, h.torus.imp fun _ a => ⟨a.1.mono le, fun g hg e => a.2 g (le hg) (torsion_map le le_rfl hg e)⟩,
     fun w ⟨x, hx, e⟩ g hg hL => h.unr w ⟨x, le hx, e⟩ g hg (le hL)⟩
-
-theorem oneUnit_of_pow {u : C.O} {k : ℕ} (h : u ^ p ^ k = 1) : C.OneUnit u := Char.oneUnit_of_pow h
 
 end Ctx
 

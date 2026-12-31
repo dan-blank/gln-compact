@@ -138,17 +138,4 @@ theorem exists_limit : ∃ (L : Lin) (_ : Ranked L) (_ : Complete L) (_ : Degree
       ext; simp [restrictGate_apply g l, e, resPerm_apply h l]) fun x => ξ x
     simp [e', resPerm_apply h l]
 
-variable (K) in
-theorem exists_first (seed : Seed.Claim) : ∃ (L : Lin) (_ : Ranked L) (_ : Complete L) (_ : Degrees L), Nonempty (WideFirst K L) := by
-  classical
-  obtain ⟨C, D, hD, h⟩ := hasVolumes (Cost.nonempty_complexityMeasureFamily K seed).some (hyperfilter ℕ) Nat.factorial
-  have h (T : Finset Site) (S : Finset (HeightOneSpectrum (𝓞 K))) (l : ∃ l : ℕ, T.card = 4 ^ l) : Nonempty (WideStage T S C D) := by
-    obtain ⟨G⟩ := h _ (coeffs T S) T _ (places S) rfl rfl (covers S) (by simpa using l)
-    exact nonempty_wideStage (G.fibre (covers S) hD).some hD
-  choose T l e using fun J : Finset Site => Infinite.exists_superset_card_eq J (4 ^ J.card) (Nat.lt_pow_self (by simp)).le
-  let I := Finset Site × Finset (HeightOneSpectrum (𝓞 K))
-  have : Unbounded (atTop ×ˢ atTop : Filter I) := ⟨_, tendsto_card_atTop_atTop.comp tendsto_fst⟩
-  exact exists_limit (𝒰 := .of (atTop ×ˢ atTop : Filter I)) (T := fun i => T i.1) (S := Prod.snd) (fun i => (h _ _ ⟨_, e _⟩).some) hD
-    (fun J => Ultrafilter.of_le _ ((tendsto_fst.eventually_ge_atTop J).mono fun i m => m.trans (l _))) (tendsto_snd.mono_left (Ultrafilter.of_le _))
-
 end Maass.First

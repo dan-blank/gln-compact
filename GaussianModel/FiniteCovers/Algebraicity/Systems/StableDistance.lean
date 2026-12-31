@@ -104,8 +104,6 @@ theorem Tends.dist (h : M.Tends x y) (k : M.Tends x' y') : Tendsto (fun n => dis
   tendsto_iff_dist_tendsto_zero.2 <| squeeze_zero (fun _ => dist_nonneg)
     (fun n => M.dist_lift (fst : Lens Ω (Ω × P n)) y y' ▸ dist_dist_dist_le ..) (h.add k)
 
-theorem Tends.unique (h : M.Tends x y) (k : M.Tends x y') : y = y' := by simpa using h.dist k
-
 theorem isCauchy_of_le {e : ℕ → ℝ} (h : Tendsto e atTop (𝓝 0)) (le : ∀ᶠ k in atTop, ∀ᶠ n in atTop, M.far (x n) (x k) ≤ e n + e k) :
     M.IsCauchy x := fun ε p => by
   have small := h.eventually_lt_const (half_pos p)

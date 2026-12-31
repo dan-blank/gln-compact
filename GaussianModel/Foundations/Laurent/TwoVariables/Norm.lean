@@ -13,14 +13,6 @@ def ValAt (r a : ℝ) : AddSubgroup (Ser (Ser F)) where
 
 theorem mem_valAt : X ∈ ValAt r a ↔ X ∈ Val 0 ∧ ∀ n : ℤ, coeff n X ∈ Val (a - r * n) := .rfl
 
-theorem isClosed_mem_val (x : Ser F) : IsClosed {a | x ∈ Val a} := by
-  simp only [mem_val, imp_iff_not_or, not_lt, ofPred_and, ofPred_forall, ofPred_or]
-  exact isClosed_const.inter (isClosed_iInter fun _ => isClosed_Iic.union isClosed_const)
-
-theorem isClosed_mem_valAt (X : Ser (Ser F)) : IsClosed {p : ℝ × ℝ | X ∈ ValAt p.1 p.2} := by
-  simp only [mem_valAt, ofPred_and, ofPred_forall]
-  exact isClosed_const.inter (isClosed_iInter fun n => (isClosed_mem_val _).preimage (f := fun p : ℝ × ℝ => p.2 - p.1 * n) (by fun_prop))
-
 namespace ValAt
 
 theorem integral (h : X ∈ ValAt r a) : X ∈ Val 0 := h.1
@@ -32,8 +24,6 @@ theorem mono_radius (h : X ∈ ValAt r a) (l : r ≤ s) : X ∈ ValAt s a := by 
 
 protected theorem C (h : x ∈ Val a) : C x ∈ ValAt r a := ⟨Val.C, fun n => by by_cases n = 0 <;> simp [*]⟩
 @[simp] protected theorem one : (1 : Ser (Ser F)) ∈ ValAt r 0 := by simpa using ValAt.C (r := r) (Val.one (F := F))
-theorem var : algebraMap _ _ (t (Ser F)) ∈ ValAt (F := F) r r := ⟨by val, fun n => by by_cases n = 1 <;> simp [*]⟩
-
 protected theorem mul (h : X ∈ ValAt r a) (k : Y ∈ ValAt r b) : X * Y ∈ ValAt r (a + b) := ⟨Val.mul_left h.1 k.1, fun n => by
   rw [coeff_mul (m := 0) (n := 0) (by simpa using h.1) (by simpa using k.1)]
   exact sum_mem fun i _ => Val.mul_le (h.2 _) (k.2 _) (by push_cast; linarith)⟩
@@ -65,9 +55,6 @@ protected theorem subst {u} (h : X ∈ ValAt r a) (p : 0 < ord u) (k : algebraMa
   lift n to ℕ using l
   rw [zpow_natCast, Algebra.smul_def, map_pow]
   exact mul_le (ValAt.pow k n) (ValAt.C (h.2 n)) (by push_cast; linarith)
-
-theorem of_gt (h : ∀ s > r, X ∈ ValAt s a) : X ∈ ValAt r a :=
-  ((isClosed_mem_valAt X).preimage (f := (·, a)) (by fun_prop)).closure_subset_iff.2 (show Ioi r ⊆ _ from h) (by simp : r ∈ closure (Ioi r))
 
 end ValAt
 

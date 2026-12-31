@@ -62,9 +62,6 @@ def T3G : Prop := ∀ (k : Fld) [NumberField k], IsIterationField k → ∀ X Z 
 def ExactTensorProductOnClass : Prop := ∀ (k : Fld) [NumberField k], IsIterationField k → TPx k
 def ExactCyclicLiftOnClass : Prop := Cyc fun k k' _ _ _ _ _ _ C => IsIterationField k → ∀ (A : Isob k) (A' : Isob k'), AutomorphicTensorProduct.Unit A → AutomorphicTensorProduct.Unit A' →
   (WBC C.le A A' → IsExactBaseChange₂ k' A A') ∧ (IsWeakAutomorphicInduction C.le A' A → IsExactInduction k A' A)
-def DelG : Prop := ∀ (k : Fld) [NumberField k], IsIterationField k → ∀ π : CF k, π.f.Unitary →
-  (∃ v, ∀ c ∈ LocalHarmonicAnalysis.LinkedSegments.supp (localComponentClass π.f v), Ex c 0) → CMBaseChange.IsTemperedAlmostEverywhere₃ {π}
-def LowRankTemperedOnClass : Prop := ∀ (k : Fld) [NumberField k], IsIterationField k → ∀ π : CF k, π.f.Unitary → π.rk ≤ 3 → CMBaseChange.IsTemperedAlmostEverywhere₃ {π}
 def TowerBaseChangeReduction : Prop := ACa → InfAForAllFields → TowerBaseChange
 def CyclicStepReduction : Prop := ACa → CyclicSolubleTranslatesAreSteps
 def TStep1G : Prop := StrongMultiplicityOneCoprime → Step1G
@@ -73,5 +70,4 @@ def AdmissibleInClassReduction : Prop := SolubleRationalExtensionFacts → Admis
 def FieldClassAscentReduction : Prop := CyclicSolubleTranslatesAreSteps → TensorProductAscent → Up IsIterationField
 def WeakTensorProductReduction : Prop := SolubleRationalExtensionFacts → WeakTensorProductOnClass
 def ExactLiftsOfWeakTensor : Prop := ACa → Up IsIterationField → WeakTensorProductOnClass → SolubleArtinOnClass → LocalSpanOnClass ∧ RealizationComparisonOnClass ∧ T3G ∧ ExactTensorProductOnClass ∧ ExactCyclicLiftOnClass
-def TDelG : Prop := SolubleRationalExtensionFacts → T3G → DelG
 end AdmissibleClasses.Q

@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.BaseChange.WeilRepresentations
-import Functoriality.Statements.AutomorphicForms.LocalGlobal.Part06
+import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.InductionAndRestriction
 set_option autoImplicit false
 open scoped Classical
 noncomputable section

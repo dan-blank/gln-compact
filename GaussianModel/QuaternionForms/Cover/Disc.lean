@@ -1,7 +1,7 @@
 import GaussianModel.QuaternionForms.Cover.Kernels
 import GaussianModel.QuaternionForms.Cover.Quotient
 import GaussianModel.QuaternionForms.Cover.Group
-import GaussianModel.QuaternionForms.Cover.Refinement.Theorems
+import GaussianModel.QuaternionForms.Cover.Refinement.SymmetryBinomial
 
 noncomputable section
 namespace QuaternionForms.Covering

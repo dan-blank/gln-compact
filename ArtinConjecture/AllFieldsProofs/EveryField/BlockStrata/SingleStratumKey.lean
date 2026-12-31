@@ -1,4 +1,6 @@
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.SingleStratumStatementsKey
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Unipotent.ParabolicElement
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Shapiro
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Unipotent.Main
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Basic
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

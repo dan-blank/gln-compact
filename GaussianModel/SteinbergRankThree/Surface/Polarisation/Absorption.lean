@@ -131,8 +131,4 @@ theorem star_absorbs : ∃ W, ∀ {ι : Type} [Fintype ι] {T L} {α : ι → Pr
   linarith [mul_le_mul_of_nonneg_left lo c, mul_le_mul_of_nonneg_left hi (show 0 ≤ 1 + C by positivity), mul_le_mul_of_nonneg_left t2 l,
     mul_le_mul_of_nonneg_left small (sq_nonneg w), mul_le_mul_of_nonneg_left (t1.trans (one_le_pow₀ (n := 2) w1)) (show 0 ≤ 1 + 2 * C by positivity)]
 
-theorem absorbs : ∃ W, ∀ T ∈ v.frames, W ≤ T.width → ∀ᶠ β : Profile G in U.thin, ∀ Λ ≥ 0,
-    β.area * (X * v.pad T β).hull v.const (Λ / β.area) ≤ (1 + ε) * T.width ^ 2 + ε * Λ := (v.star_absorbs u o e).imp fun W h T m w => by
-  simpa using h (ι := Empty) (L := nofun) (α := nofun) ⟨u, m, nofun, nofun, nofun, nofun, by simp [T.width_pos]⟩ rfl (by simpa)
-
 end SteinbergRankThree.Surface.Var

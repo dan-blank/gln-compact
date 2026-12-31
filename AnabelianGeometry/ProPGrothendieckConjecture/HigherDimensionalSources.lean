@@ -1,12 +1,8 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.ExtensionVarietyStatement
+import AnabelianGeometry.ProPGrothendieckConjecture.FreeGroupStatement
 
 noncomputable section
 namespace ProPGrothendieck.HigherDimensionalSources
 open IntermediateField Polynomial
-def PencilMembersRelativelyClosed : Prop := ∀ (k N : Type) [Field k] [CharZero k] [IsAlgClosed k] [Field N] [Algebra k N] (x y : N), (⊤ : IntermediateField k N).FG →
-  AlgebraicIndependent k ![x, y] → {c : k | algebraicClosure k⟮x + c • y⟯ N ≠ ⊥}.Finite
-def BertiniNoether₂ : Prop := ∀ (k k' σ : Type) [Field k] [IsAlgClosed k] [Field k'] [IsAlgClosed k'] [Finite σ] (u : k[X] →+* k') (f : MvPolynomial σ k[X]),
-  Function.Injective u → Irreducible (f.map u) → {a : k | ¬ Irreducible (f.map (evalRingHom a))}.Finite
 section
 variable {K Ω Ω0 : Type} [Field K] [Field Ω] [Algebra K Ω] [Field Ω0] [Algebra K Ω0]
 def IsResidueData (L : IntermediateField K Ω) (V : ValuationSubring Ω) (r : V →+* Ω0) (L0 : IntermediateField K Ω0) : Prop := Function.Surjective r ∧
@@ -26,7 +22,4 @@ def HasVarietySource {K k E : Type} [Field K] [Field k] [Algebra K k] [Group E] 
     (e : algebraicClosure K Ω ≃ₐ[K] k) (φ : (Ω ≃ₐ[L] Ω) →* E), L = adjoin K (A : Set Ω) ∧ Algebra.trdeg K L = n ∧ Continuous φ ∧ φ.range = R ∧
     (∀ (s : Ω ≃ₐ[L] Ω) (x y : algebraicClosure K Ω), (y : Ω) = s x → e y = π (φ s) (e x)) ∧
     ∀ V : ValuationSubring Ω, (∀ c, algebraMap K Ω c ∈ V) → (A : Set Ω) ⊆ V → ∀ s : Ω ≃ₐ[L] Ω, (∀ x ∈ V, V.valuation (s x - x) < 1) → φ s = 1
-def FrattiniOfOpenIsOpen : Prop := ∀ (p : ℕ) [Fact p.Prime] (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q]
-  (s : Finset Q) (D : Subgroup Q), (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) → (Subgroup.closure (s : Set Q)).topologicalClosure = ⊤ →
-  IsOpen (D : Set Q) → ∃ H ∈ nhds (1 : Q), ∀ Z ≤ D, IsClosed (Z : Set Q) → (∀ g ∈ D, ∃ z ∈ Z, z⁻¹ * g ∈ H) → D ≤ Z
 end ProPGrothendieck.HigherDimensionalSources

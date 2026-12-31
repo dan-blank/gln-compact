@@ -18,8 +18,6 @@ def graphWeight (a b : ι) (ψ : Gt → ℝ) (i : σ) (g : ι → G) (z : ι →
 
 def graphGap (a b : ι) (S : Set Gt) (g : ι → G) (z : ι → Hs) : ℝ≥0 := ∏ᶠ δ ∈ shift (g a) (g b) ⁻¹' S, gap (unitMat δ • z a) (z b)
 
-def inside (ε : ℝ) (ψ : Profile 𝔾) : Gt → ℝ := below ε (ψ.lower ε)
-
 def graphCostWidth : ℕ := nef_graphs.choose
 
 def graphSpread : ℝ≥0 := nef_graphs.choose_spec.choose ⊔ (exists_spread_le_of_gap.choose + 2)

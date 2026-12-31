@@ -53,9 +53,6 @@ def mul (a b : X.G) (f : τ → X.A) := B.op a b fun i => B.frame.mat _ _ (f i)
 theorem mul_mul (h : (adm τ X).deg (b - a) f) (k : Admissible g) : B.mul a b f * B.mul b c g = B.mul a c (f * g) :=
   (B.ρ.mat_mul _ _ _ (B.frame.entries_mat h.1) (B.frame.entries_mat k)).trans (B.ρ.mat_congr _ _ (h.2.mono fun _ m => B.frame.mat_mul (by simpa [smul_sub] using m) _))
 
-theorem mul_add (h : Admissible f) (k : Admissible g) : B.mul a b (f + g) = B.mul a b f + B.mul a b g :=
-  (B.ρ.mat_congr _ _ (.of_forall fun _ => map_add ..)).trans (B.ρ.mat_add _ _ (B.frame.entries_mat h) (B.frame.entries_mat k))
-
 theorem one_mem (a : X.G) : (adm τ X).deg (a - a) 1 := (sub_self a).symm ▸ (adm τ X).one
 
 def top (a : X.G) : Submodule K (B.κ a → Q) := LinearMap.eqLocus (Q.mat (B.mul a a 1)) .id
@@ -67,9 +64,6 @@ structure Free (N : (adm τ X).single.Mod K) where
   injective : ∀ a, Injective (app a)
   range : ∀ a, (app a).range = B.top Q a
   comm : ∀ {a b f}, (adm τ X).deg (b - a) f → ∀ m, app b (N.act a b f m) = Q.mat (B.mul a b f) (app a m)
-
-def free : (adm τ X).single.Mod K := .of (B.top Q ·) (fun a b f h => (Q.mat (B.mul a b f)).restrict fun m _ => B.mul_mem Q h m) (fun _ _ m => Subtype.ext m.2)
-  (fun _ _ _ _ h k _ => Subtype.ext (by simp [B.mul_add h.1 k.1])) fun _ _ _ _ _ h k _ _ => Subtype.ext (by simp [Q.mat_mat, B.mul_mul h k.1])
 
 end Sections
 end Digit

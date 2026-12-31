@@ -72,20 +72,6 @@ def IwahoriSiegelSatakeCompatibility : Prop := ∀ [IwahoriModel.Rank] (F : Fld)
   ∃ o : IwahoriUnitaryHeckeRing p IwahoriModel.Rank.r S v → MonoidAlgebra (Ol p) (IwahoriModel.VH.siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)),
     (∀ t, A.op t - MonoidAlgebra.mapDomain (IwahoriModel.VH.siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)).subtype (o t) ∈ (AutomorphicCohomology.unitaryLevelAwayFrom (Ol p) S (unitaryIwahoriLevel v)).ideal) ∧
     ∀ t, B.op (twistedIwahoriSiegelSatake p IwahoriModel.Rank.r S v 0 t) - MonoidAlgebra.mapDomain pr (o t) ∈ (iwahoriPairLevel p IwahoriModel.Rank.r S v).ideal
-def IwahoriGaloisPointLift [IwahoriModel.Rank] : Prop := AutomorphicCohomology.ForAllAdmissibleData fun N₁ E _ _ p _ S₀ S J ℓ => S₀ = S → ∀ (v : Pl E), v ∉ S → cP v ≠ v → v ∉ UnitaryTraceFormula.ovP E p →
-  (∀ w ∉ S, J w = unitaryIwahoriLevel v w) → ∀ (ι : Ql p ≃+* ℂ) (E₀ : Fld) (k r₀ : ℕ) (w₀ : Pl E)
-  (lam : J w₀ →* Multiplicative (ZMod (p ^ k))) X (lam' : AutomorphicCohomology.unitaryCongruenceSubgroup₂ S₀ J →* Multiplicative (ZMod (p ^ k)))
-  (ρ : Representation (Ol p) (AutomorphicCohomology.unitaryCongruenceSubgroup₂ S₀ J) (ArithmeticGroupCohomology.GeometricSumRing (Ol p) (p ^ k))) (a : (AutomorphicCohomology.unitaryLevelAwayFrom (Ol p) S₀ J).Act (IwahoriUnitaryHeckeRing p IwahoriModel.Rank.r S v)),
-  UnitarySimilitudeShimura.Base E E₀ → UnitarySimilitudeShimura.SplitE E₀ v → w₀ ∈ UnitaryTraceFormula.ovP E p → AutomorphicCohomology.IsCuspidalType p k r₀ (J w₀) lam X →
-  (∀ x ∈ J w₀, ∀ j, IwahoriModel.VH.IsLocalUnitaryEmbedding w₀ j → IwahoriModel.VH.unitaryLocalComponent (cP w₀) (j x) ∈ J (cP w₀)) →
-  (∀ γ h, lam' γ = lam ⟨IwahoriModel.VH.unitaryLocalComponent w₀ (IwahoriModel.VH.rationalToAdelicUnitary₂ E γ.1), h⟩) → IsARep p k lam' ρ → IsHeckeActionUnitaryIwahori p S v a →
-  ∃ (m : ℕ) (x : Fin m → IwahoriRefinedGaloisPoint p ι E₀ IwahoriModel.Rank.r S v),
-    (∀ Q ∈ iwahoriFamilyVanishingIdeal p ι x, ∀ y : AutomorphicCohomology.coefficientCohomology a ρ (AutomorphicCohomology.ιU S₀ J) (AutomorphicCohomology.middleDegree E),
-      (IwahoriInteriorStatements.genI p IwahoriModel.Rank.r S v ℓ * Q) • y ∈ IntegralDuality.powerTorsionSubmodule (algebraMap (Ol p) (IwahoriUnitaryHeckeRing p IwahoriModel.Rank.r S v) p) (AutomorphicCohomology.coefficientCohomology a ρ (AutomorphicCohomology.ιU S₀ J) (AutomorphicCohomology.middleDegree E))) ∧
-    ∀ y ∈ IntegralDuality.powerTorsionSubmodule (algebraMap (Ol p) (IwahoriUnitaryHeckeRing p IwahoriModel.Rank.r S v) p) (AutomorphicCohomology.coefficientCohomology a ρ (AutomorphicCohomology.ιU S₀ J) (AutomorphicCohomology.middleDegree E)),
-      IwahoriInteriorStatements.genI p IwahoriModel.Rank.r S v ℓ ^ N₁ • y = 0
-def IwahoriLowDegreeReduction : Prop := InteriorDegreeStatements.IntLoG → IwahoriSiegelSatakeCompatibility → (∀ [IwahoriModel.Rank], IwahoriGaloisPointLift) → UnitaryIwahoriActionExists → SiegelProjectionExists → NeatInteriorStatements.DeepAtPLevelNeat →
-  NeatInteriorStatements.InteriorAnnihilationCongruence → ∀ n, 0 < n → IwahoriInteriorStatements.IntLoI n
 end WeightedShifting.UnitaryIwahoriStatements
 end
 end

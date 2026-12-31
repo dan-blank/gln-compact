@@ -19,32 +19,7 @@ variable {C : Type*} [Category C] [Abelian C] [SemiLength C] {T U V W : C} (f : 
 
 def blockMatrixRank : ℝ := rank (biproduct.matrix f)
 
-theorem blockMatrixRank_comp (g : V ⟶ W) : blockMatrixRank (f · · ≫ g) = rank (biproduct.matrix f ≫ biproduct.map fun _ => g) := congrArg rank (by ext; simp)
-
-theorem comp_blockMatrixRank (g : T ⟶ U) : blockMatrixRank (g ≫ f · ·) = rank (biproduct.map (fun _ => g) ≫ biproduct.matrix f) := congrArg rank (by ext; simp)
-
-theorem blockMatrixRank_comp_le (g : V ⟶ W) : blockMatrixRank (f · · ≫ g) ≤ blockMatrixRank f := (blockMatrixRank_comp ..).trans_le (rank_comp_le_left ..)
-
-theorem rank_copies (g : U ⟶ V) : rank (biproduct.map fun _ : α => g) = Fintype.card α * rank g := by simp [rank_biproduct_map]
-
 variable {f}
-
-theorem blockMatrixRank_le_of_fix {i : T ⟶ U} {e : U ⟶ U} (a : i ≫ e = i) (b : ∀ i j, e ≫ f i j = f i j) : blockMatrixRank f ≤ blockMatrixRank (i ≫ f · ·) + Fintype.card α * (rank e - rank i) := by
-  have := rank_frobenius (biproduct.map fun _ => i) (biproduct.map fun _ => e) (biproduct.matrix f)
-  rw [← Category.assoc, show biproduct.map (fun _ : α => i) ≫ _ = biproduct.map fun _ => i by ext; simp [a], ← comp_blockMatrixRank, ← comp_blockMatrixRank, rank_copies, rank_copies] at this
-  simp only [b] at this; linarith
-
-theorem rank_sum_le_card {g : α → (U ⟶ V)} (l : ∀ i, rank (g i) ≤ x) : rank (∑ i, g i) ≤ Fintype.card α * x := by grw [rank_sum_le, sum_le_sum fun i _ => l i]; simp
-
-theorem blockMatrixRank_le_add {g : α → β → (U ⟶ V)} (l : ∀ i j, rank (g i j - f i j) ≤ x) : blockMatrixRank f ≤ blockMatrixRank g + Fintype.card α * (Fintype.card β * x) := by
-  classical
-  have : biproduct.matrix f = biproduct.matrix g - ∑ i, ∑ j, biproduct.π _ i ≫ (g i j - f i j) ≫ biproduct.ι (fun _ => V) j := by
-    ext; simp [Preadditive.sum_comp, Preadditive.comp_sum, biproduct.ι_π_assoc, biproduct.ι_π, ite_comp, comp_ite]
-  grw [blockMatrixRank, this, rank_sub_le]
-  exact add_le_add le_rfl (rank_sum_le_card fun i => rank_sum_le_card fun j => by grw [rank_comp_le_right, rank_comp_le_left, l])
-
-theorem blockMatrixRank_unit (g : U ⟶ V) : blockMatrixRank (fun _ _ : Unit => g) = rank g := by
-  rw [blockMatrixRank, show biproduct.matrix (fun _ _ : Unit => g) = (biproductUniqueIso _).hom ≫ g ≫ (biproductUniqueIso fun _ => V).inv by ext; simp, rank_epi_comp, rank_comp_mono]
 
 end
 

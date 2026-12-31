@@ -23,8 +23,6 @@ structure BmaxPeriodRing.PeriodLimitHypotheses (θ : R →+* ℂ_[l]) (X : R) (u
   ga : ∀ σ, IsIsometryFixingField k σ → D.ac σ X = u σ * X ∧ ∀ y, θ (D.ac σ y) = σ (θ y) ∧ ‖D.ac σ y‖ ≤ ‖y‖ ∧ D.Φ (D.ac σ y) = D.ac σ (D.Φ y)
   tw : (∀ ε > (0 : ℝ), HoldsOnOpenSubgroup₂ fun σ => ‖θ (u σ) - 1‖ ≤ ε) ∧ ∃ m > 0, ∃ b ≠ (0 : ℂ_[l]), ∀ σ, IsIsometryFixingField k σ → θ (u σ) ^ m * σ b = chi σ * b
   pp : ∀ (i : ℕ) y w, ‖y‖ ≤ 1 → ‖D.Φ y - X ^ (2 * i) * w‖ ≤ ‖(ϖ : ℂ_[l])‖ ^ (2 * i) → ‖D.Φ y‖ ≤ ‖(ϖ : ℂ_[l])‖ ^ i
-def Cv {n P : Type} (Q : P → Prop) (U : ℕ → P → Matrix n n ℂ_[l]) (U₀ : P → Matrix n n ℂ_[l]) : Prop :=
-  ∀ ε > (0 : ℝ), ∀ᶠ i in atTop, ∀ p, Q p → EntriesNormLe₁₆ (U i p - U₀ p) ε
 end D
 def U0 : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l), IsClosed (k.1 : Set ℂ_[l]) ∧ IsCompact {c | c ∈ k.1 ∧ ‖c‖ ≤ 1} ∧
   ∃ ϖ q, IsUniformizerWithResiduePower k ϖ q ∧ (∀ a ∈ k.1, a ≠ 0 → ∃ i : ℤ, ‖a‖ = ‖(ϖ : ℂ_[l])‖ ^ i) ∧ ∃ ζ ∈ k.1, ζ ^ q = ζ ∧ ∀ a ∈ k.1, ‖a‖ = 1 → ∃ i : ℕ, ‖a - ζ ^ i‖ < 1

@@ -10,8 +10,6 @@ variable {k k' : Lin} [Tensor k] [Complete k] [IsRich k] [Tensor k'] [Complete k
 
 theorem Off.mono (h : Off B u) (l : A ≤ B) : Off A u := Eventually.mono h fun _ e => ((l _).trans e.le).antisymm (A.nonneg _)
 theorem Off.add (h : Off A u) (h' : Off B u) : Off (A + B) u := by filter_upwards [h, h'] with g a b; simp [a, b]
-theorem off_zero : Off (0 : Divisor G P) u := .of_forall fun _ => rfl
-
 theorem Off.thin (h : Off A u) : ∀ᶠ β in thin G, Disjoint (β.about u) A := (thin_support h).mono fun β s => Divisor.disjoint_def.2 fun x =>
   ((β.about u).nonneg x).eq_or_lt'.imp_right fun p => by obtain ⟨g, q, rfl⟩ := Divisor.about_pos.1 p; exact s (subset_tsupport _ q.ne')
 

@@ -22,22 +22,6 @@ def mk (p : ℕ) (x : K) : FrV K p := x
 
 @[simp] theorem unwrap_mk (x : K) : un (mk p x) = x := rfl
 @[simp] theorem mk_unwrap (x : FrV K p) : mk p (un x) = x := rfl
-theorem unwrap_add (x y : FrV K p) : un (x + y) = un x + un y := rfl
-theorem unwrap_smul (a : K) (x : FrV K p) : un (a • x) = a ^ p * un x := by
-  show frobenius K p a * un x = _
-  rw [frobenius_def]
-
-theorem unwrap_injective : Function.Injective (un (K := K) (p := p)) := fun _ _ h => h
-
-def lin (e : Fin p → K) : (Fin p → K) →ₗ[K] FrV K p where
-  toFun a := mk p (∑ i, a i ^ p * e i)
-  map_add' a b := by
-    apply unwrap_injective
-    simp only [unwrap_add, unwrap_mk, Pi.add_apply, add_pow_char, add_mul, Finset.sum_add_distrib]
-  map_smul' c a := by
-    apply unwrap_injective
-    simp only [unwrap_smul, unwrap_mk, Pi.smul_apply, smul_eq_mul, mul_pow, RingHom.id_apply, Finset.mul_sum, mul_assoc]
-
 end FrobeniusVectorSpace
 end G
 end PadicSections

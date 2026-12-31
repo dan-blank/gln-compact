@@ -15,15 +15,6 @@ theorem sq : IsYoung (· ^ 2) := by simpa using rpow one_le_two
 theorem exp : IsYoung fun x => Real.exp x - 1 - x :=
   ⟨(convexOn_exp.sub (concaveOn_const 1 convex_univ)).sub (concaveOn_id convex_univ), by simp, fun x => by linarith [x.add_one_le_exp]⟩
 
-theorem of_convex (h : ConvexOn ℝ univ φ) : ∃ a, IsYoung fun x => φ x - φ 0 - a * x := by
-  refine ⟨derivWithin φ (Ioi 0) 0, (h.sub (concaveOn_const _ convex_univ)).sub ((LinearMap.mul ℝ ℝ _).concaveOn convex_univ), by simp, fun x => ?_⟩
-  obtain l | rfl | l := lt_trichotomy x 0
-  · have := (h.slope_le_leftDeriv_of_mem_interior trivial (by simp) l).trans (h.leftDeriv_le_rightDeriv_of_mem_interior (by simp))
-    rw [slope_def_field, div_le_iff₀ (by linarith)] at this; linarith
-  · simp
-  · have := h.rightDeriv_le_slope_of_mem_interior (by simp) trivial l
-    rw [slope_def_field, le_div_iff₀ (by linarith)] at this; linarith
-
 variable (h : IsYoung φ)
 include h
 

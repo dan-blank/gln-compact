@@ -23,9 +23,6 @@ def Letter.rename : Letter F σ γ α → Letter F σ γ' α'
 
 noncomputable def Word.rename : Word F σ γ α →+* Word F σ γ' α' := FreeRing.map (Letter.rename c a)
 
-noncomputable def Recipe.rename (R : Recipe F m σ γ α) : Recipe F m σ γ' α' :=
-  { I := R.I, J := R.J, test := R.test.map (Word.rename c a), out := R.out.map (Word.rename c a) }
-
 @[simps] def Env.comap (e : Env F γ' α') : Env F γ α := ⟨e.conj, e.cut ∘ c, e.const ∘ a⟩
 
 variable (e : Env F γ' α') (M : ℕ)

@@ -1,4 +1,6 @@
-import GaussianModel.RationalPoints.Height.Main
+import GaussianModel.RationalPoints.Height.Lattice
+import GaussianModel.RationalPoints.Height.HilbertSpace
+import GaussianModel.RationalPoints.Height.TightExactPoints
 import GaussianModel.RationalPoints.Elliptic.CommutingPairs.Defs
 import GaussianModel.Foundations.Galois.Label.Basic
 

@@ -79,8 +79,6 @@ theorem has_iff (am : IsAmple (C i).A h) : (kind (Z i)).Has h E ↔ Stout (C i).
   ⟨fun k => ⟨Stout.change k.1 am (C i).ample.nef, fun y m => kills_id.2 (congrArg (·.hom) (k.2 y m))⟩,
     fun k => ⟨k.1.change (C i).ample am.nef, fun y m => ObjectProperty.hom_ext _ (kills_id.1 (k.2 y m)), nofun⟩⟩
 
-theorem member_iff (am : IsAmple (C i).A h) : (kind (Z i)).Has h E ↔ Member C Z i E := (has_iff am).trans (has_iff (C i).ample).symm
-
 namespace Member
 variable (m : Member C Z i E)
 include m
@@ -120,8 +118,6 @@ end
 variable {h α : ∀ i, Deg (C i).H} {t : ∀ i, (C i).Cx → ℝ} {Q : ∀ i, (C i).Cx} {k m ξ : ℝ}
 
 irreducible_def turnCostConst (d : ℕ) : ℝ := 8 * 2 ^ (d + 1) * (cost d (2 * d + 3) + 1) * 2
-
-theorem turnCostConst_pos (d) : 0 < turnCostConst d := by have := cost_twist_constant_pos d (2 * d + 3); rw [turnCostConst_def]; positivity
 
 theorem IsTest.twist (test : IsTest 𝒰 C Z h t) (deep : HasDeepSizeBound 𝒰 h Q) (pos : 0 < ξ) (one : ξ ≤ 1) (m1 : 1 ≤ m)
     (l : ∀ᶠ i in 𝒰, Member C Z i (Q i) ∧ size (h i) (Q i) ≤ m ∧ h i ∈ (C i).A.nef ∧ Dom (C i).A (ξ • h i) (α i)) :

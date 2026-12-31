@@ -39,12 +39,7 @@ def Rat.move (y : B.Rat) (g : H) : B.Rat :=
 
 variable (l : Filter B.Rat) (A : F.Sub Unit) (δ : ℝ)
 
-def Steady : Prop := ∀ t, ∀ ε > 0, ∀ᶠ y in l, ∀ z z' : B.Pt, z.gap y A ≤ δ → z.type ≤ z'.type → z'.type t ≤ z.type t + ε
-
 def Single (O : Set H) : Prop := ∀ (s : Finset (F.Sub Unit)), ∀ ε > 0, ∀ᶠ y in l, ∀ z : B.Pt, z.gap y A ≤ δ →
   ∃ u ∈ O, ∀ C ∈ s, z.gap (y.move ρ u) C ≤ ε
-
-def IsGauss (U : Set H) (ζ : B.Pt) : Prop := ∀ z : B.Pt, z.type = ζ.type → ∀ (w : z.fibre.Pt) (w' : B.Pt), w.gap z.rat A ≤ δ →
-  (z.down w).type ≤ w'.type → ∃ u ∈ U, w'.type = (ζ.move ρ u).type
 
 end SteinbergRankThree.Gauss.Fibre

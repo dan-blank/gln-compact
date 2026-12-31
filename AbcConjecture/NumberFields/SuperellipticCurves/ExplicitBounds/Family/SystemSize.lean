@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.SuperellipticCurves.ExplicitBounds.Family.Statements.System
+public import AbcConjecture.NumberFields.SuperellipticCurves.ExplicitBounds.Statements.Family
 
 @[expose] public section
 

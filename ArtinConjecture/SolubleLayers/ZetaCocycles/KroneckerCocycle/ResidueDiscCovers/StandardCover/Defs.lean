@@ -22,10 +22,6 @@ structure Fld where
   eq : ∀ (τ : Emb p K) x, τ (j x) = padicEmb ι (σ τ) x
 attribute [instance] Fld.fin
 
-structure Lists (F : J → Fld k ι) (Q : Set (Pl k)) : Prop where
-  inj : Injective fun j => (F j).w
-  range : Set.range (fun j => (F j).w) = Q
-
 variable (k ι) in
 def IsRoots (z : P.Roots p) : Prop := ∀ (F : Fld k ι) x, C.Rec.psi z (F.j x) = ι (psi k (idem {F.w} * x))
 

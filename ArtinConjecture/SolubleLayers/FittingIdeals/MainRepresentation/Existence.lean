@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.OfComplexe
 import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.Hypotheses
 import ArtinConjecture.SolubleLayers.FittingIdeals.Complexes.Main
 import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.Main
-import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.StalkQuasiIsomorphism
 import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.StalkSheaf
 import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.Main
 import ArtinConjecture.SolubleLayers.FittingIdeals.Complexes.CohenMacaulayCoefficients

@@ -174,8 +174,6 @@ theorem IsCond.comp (h : IsCond P) {a : ∀ i, Matrix (ι i) (κ i) E} (b : Boun
   let ⟨_, c, e⟩ := h
   (isCond_kills (c.mul b)).congr fun x m => by simp [e _ (b.moderate m), Kills]
 
-theorem IsCond.of_null (h : IsCond P) {x} (n : Null x) : P x := let ⟨_, b, e⟩ := h; (e x n.moderate).2 (b.null n)
-
 theorem IsCond.add (h : IsCond P) {x y} (m : Moderate x) (m' : Moderate y) (p : P x) (p' : P y) : P fun i => x i + y i :=
   let ⟨_, _, e⟩ := h
   (e _ (m.add m')).2 (by simpa only [Kills, mulVec_add] using Null.add ((e x m).1 p) ((e y m').1 p'))

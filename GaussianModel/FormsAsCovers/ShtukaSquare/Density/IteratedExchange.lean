@@ -69,9 +69,6 @@ structure NearCongruenceData (θ ε : ℝ) where
 
 variable {𝓩} [Countable I]
 
-variable (X) in
-def products (S : Set Site) (B : Set F) (d : ℝ) : AddSubgroup (I → F) := .closure {x | ∃ b ∈ B, ∃ s ∈ X.sec d, Lies Sᶜ s ∧ (fun _ => b) * s = x}
-
 variable (𝒯 : 𝓩.NearCongruenceData θ tolerance) (θ0 : 0 < θ) (poles : 64 * 𝓩.h ≤ θ)
 include 𝒯 θ0 poles
 

@@ -318,6 +318,4 @@ theorem exists_wt_eq [IsAlgClosed C] (w : Emb p K → C) : ∃ χ : Chars Kˣ C,
     (U.isOpen_of_mem_nhds hU).isOpenMap_subtype_val ψ fun u h => by rw [show u = 1 from Subtype.ext h, map_one]
   exact ⟨χ, wt_eq_of_eventually_alog_eq χ (hU.mono fun u h => by rw [algebraLog_eq_padicLog]; exact (hψ ⟨u, h⟩).2)⟩
 
-example (K : PField p) [FiniteDimensional ℚ_[p] K] (χ : Chars Kˣ ℂ_[p]) (ψ : Chars Kˣ (PadicAlgCl p)) (σ : Emb p K) :
-    wt ⇑χ⁻¹ σ = -wt χ σ ∧ wt ⇑ψ⁻¹ σ = -wt ψ σ := by rw [wt_inv, wt_inv]; simp
 end ArtinSoluble.L

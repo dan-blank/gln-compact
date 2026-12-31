@@ -23,8 +23,4 @@ inductive Vanishes (v : S.Var) : Cell F → Profile G → Prop
   | smul {Γ ψ} (t : ℝ≥0) : Vanishes v Γ ψ → Vanishes v (.smul t Γ) ((t : ℝ) • ψ)
   | mono {Γ ψ φ} : Vanishes v Γ ψ → φ ≤ ψ → Vanishes v Γ φ
 
-theorem vanishes_K {v : S.Var} {T : Frame F G P} {α φ ψ : Profile G} (m : T ∈ v.frames) (e : S.Fits T ψ) (f : S.Fits T α) (i : Margin α φ ψ) (r : ℝ) :
-    Vanishes v (.piece T.space (T.K v.pt α) (T.K v.pt ψ) r) (r • φ) := by
-  simpa using Vanishes.piece (N := T.space) (A := T.K v.pt α) (r := r) (v.vanishes_K m e f i)
-
 end SteinbergRankThree.Gauss.Cell

@@ -11,8 +11,6 @@ open FormsAsCovers.Summit.Diagonal.PartialClassEmbedding (groundMap)
 
 variable {P R : Type} [Divisors P] [Ring R] [Algebra ℚ R] [BigLength R] {d : ℕ} [NeZero d] {X : Summit.Model P d} {Y : X.Over} {H : (convex P).Convex} {z W h c : Deg H} {η v e : ℝ}
 
-def Bounds.times {G : Type} (β : Bounds G) (x : ℝ) : Bounds G := ⟨(x * β.ω ·), by simpa using β.lim.const_mul x, β.size⟩
-
 set_option maxHeartbeats 1600000 in
 theorem rounds_ground {V : GrMod (Y.all.deg H) (ModuleCat.{0} R)} {M} {E : (Y.all.axes H).Mod R} (pz : 0 ≤ z.1) (pW : 0 ≤ W.1) (am : IsAmple (Y.all.rich H) h) :
     Casts (V.twist c) ((Transport.Frame.rowModuleFunctor _ _).obj M) (kind Y z W) h (reach d) η → Generic.IsNear (kind Y z W) h (reach d) M E η →

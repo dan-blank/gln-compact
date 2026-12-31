@@ -168,9 +168,6 @@ protected theorem _root_.FiniteCoverTheory.Flags.InCap.sup (h : y ∈ Set.Icc (G
 protected theorem _root_.FiniteCoverTheory.Flags.InCap.inf (h : y ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b)) (k : z ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b)) : (y ⊓ z) ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b) := by
   rw [mem_Icc, le_inf_iff]
   exact ⟨⟨h.1, k.1⟩, inf_le_right.trans k.2⟩
-protected theorem _root_.FiniteCoverTheory.Flags.Capped.dil (h : Capped y) (t : ℝ) : Capped ((t : ℝ) • y) := by
-  obtain ⟨a, b, m⟩ := h
-  exact y.smul_max t ▸ InCap.capped (InCap.dil m (le_max_right t 0))
 variable {κ κ' : Type*} [Fintype κ] [Nonempty κ] [Fintype κ'] [Nonempty κ']
 theorem bar_dist (x y : κ → GaussianFoundations.Flag L) : dist (bar x) (bar y) ≤ 𝔼 j, dist (x j) (y j) := by
   rw [Fintype.expect_eq_sum_div_card]

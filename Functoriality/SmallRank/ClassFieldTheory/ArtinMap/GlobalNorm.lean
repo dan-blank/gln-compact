@@ -208,10 +208,6 @@ end
 end
 section
 namespace WeilDeligneTheory
-example (h : CFT) (hW : T.Weil) : T.Rec := rec' h hW
-example : T.Psi := psi'
-example (h : CFT) (hW : T.Weil) : T.Hecke := hecke' h hW
-example : T.TrGood := trGood
 theorem reciprocity_and_hecke_of_classFieldTheory (h : CFT) : T.Rec ∧ T.Psi ∧ T.Hecke ∧ T.TrGood := ⟨rec' h weil, psi', hecke' h weil, trGood⟩
 end WeilDeligneTheory
 end

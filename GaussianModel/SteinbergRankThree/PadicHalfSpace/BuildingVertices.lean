@@ -1,3 +1,1 @@
 import GaussianModel.SteinbergRankThree.PadicHalfSpace.Simplices.HarmonicCochains
-import GaussianModel.SteinbergRankThree.PadicHalfSpace.Simplices.Galleries
-import GaussianModel.SteinbergRankThree.PadicHalfSpace.Simplices.PanelRelation

@@ -15,8 +15,4 @@ theorem Pattern.isSlow_value {ζ : P → Fin 3 → Cl} (hZ : IsFn 𝕜 Z) (hζ :
   obtain ⟨F, d, -, -, l, -⟩ := h 0 T t
   exact ⟨F, d, by simpa using l⟩
 
-theorem Pattern.isSlow : IsSlow fun y : Hs × (Fin 3 → Cl) => p.value y.1 y.2 := p.isSlow_value (𝕜 := ⊥) isFn_fst isFn_snd
-
-theorem Pattern.isSlow_coord (g) : IsSlow (p.coord g) := (p.translate g).isSlow_value (𝕜 := ⊥) isFn_id (isFn_pi fun _ => isFn_zero)
-
 end SteinbergRankThree.Coordinates

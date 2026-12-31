@@ -1,4 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.OrderFiniteIdele
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.SubmoduleFiniteAdeleBox
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.Order
 
 set_option autoImplicit false
 

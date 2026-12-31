@@ -117,12 +117,6 @@ theorem Adm.tendsto_ht (h : S.Adm y) :
   obtain ⟨C, hC⟩ := abs_div_le S h.height
   have lim := tendsto_ultralimit_of_bounded R.U hC
   exact ⟨lim, ge_of_tendsto lim ((scale_pos S).mono fun i hi => div_nonneg (S.d.D_nonneg (h.fin i)) hi.le)⟩
-theorem Adm.exists_rep (h : S.Adm y) (hb : ∃ C, ∀ᶠ i in (R.U : Filter ℕ), HCone.nrm (y i) ≤ C * S.lam i) :
-    ∃ x, S.Rep y x := by
-  obtain ⟨C, hC⟩ := hb
-  refine ⟨_, h, ⟨C, ?_⟩, rfl⟩
-  filter_upwards [hC, one_le_lam S] with i hi h₁
-  rwa [abs_one_div_mul, div_le_iff₀ (by linarith)]
 theorem Rep.of_near (h : S.Rep y x) (h' : S.Adm y')
     (e : Tendsto (fun i => dist (y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0)) : S.Rep y' x := by
   obtain ⟨-, b, rfl⟩ := h
@@ -269,21 +263,6 @@ private theorem Bdd.mv {a} (h : x ∈ S.Bdd a) (g : GroupSeq) : S.ultralimitSMul
 private theorem Rep.ultralimitClip_mem_bounded_of_rep (h : S.Rep y x) (a : ℝ≥0) : S.ultralimitClip a x ∈ S.Bdd (2 * a) := by
   obtain ⟨y', rep, -, -, lab⟩ := h.clip a
   exact ⟨y', rep, .of_forall lab⟩
-theorem Rep.tame (h : S.Rep y x)
-    (ht : ∀ ε > 0, ∃ a : ℝ≥0, ∀ᶠ i in (R.U : Filter ℕ), dist (y i) ((y i).clip (a * S.lam i)) ≤ ε * S.lam i) :
-    x ∈ S.Tame := by
-  refine ⟨⟨y, h⟩, Metric.mem_closure_iff.2 fun ε hε => ?_⟩
-  obtain ⟨a, ha⟩ := ht (ε / 2) (half_pos hε)
-  refine ⟨S.ultralimitClip a x, Set.mem_iUnion.2 ⟨_, h.ultralimitClip_mem_bounded_of_rep a⟩, lt_of_le_of_lt ?_ (half_lt_self hε)⟩
-  have bound := h.tendsto_nrm.2.2.add_const (ε / 2)
-  obtain ⟨-, b, rfl⟩ := h
-  rw [S.ultralimitClip_mk a ⟨y, b⟩, ← zero_add (ε / 2)]
-  refine le_of_tendsto_of_tendsto (Pre.tendsto_dist _ _) bound ?_
-  filter_upwards [ha, one_le_lam S] with i hi h₁
-  have tri := dist_triangle (y i) (y i).ctr ((y i).clip (a * S.lam i)).ctr
-  have short := Fil.dist_centered_le₂ (mass_one S.A) (y i) ((y i).clip (a * S.lam i))
-  rw [div_add' _ _ _ (by positivity)]
-  exact div_le_div_of_nonneg_right (tri.trans (by linarith)) (Nat.cast_nonneg _)
 private theorem tame_map {f : S.SetupConeUltralimit → S.SetupConeUltralimit} (hf : Continuous f) (rep : ∀ y x, S.Rep y x → ∃ y', S.Rep y' (f x))
     (bdd : ∀ a, ∀ x ∈ S.Bdd a, ∃ a', f x ∈ S.Bdd a') : ∀ x ∈ S.Tame, f x ∈ S.Tame := by
   rintro x ⟨⟨y, hy⟩, hx⟩
@@ -313,19 +292,6 @@ theorem ultralimitSMul_mul (g h : GroupSeq) (x : S.SetupConeUltralimit) : S.ultr
   obtain ⟨p, rfl⟩ := MetricUltralimit₂.mk_surjective x
   rw [S.ultralimitSMul_mk, S.ultralimitSMul_mk, S.ultralimitSMul_mk]
   exact MetricUltralimit₂.mk_congr (.of_forall fun i => mul_smul (g i) (h i) (p.val i))
-theorem ultralimitSMul_box (g : GroupSeq) (x z : S.SetupConeUltralimit) : S.ultralimitSMul g (x ⊞₂ z) = S.ultralimitSMul g x ⊞₂ S.ultralimitSMul g z := by
-  obtain ⟨p, rfl⟩ := MetricUltralimit₂.mk_surjective x
-  obtain ⟨q, rfl⟩ := MetricUltralimit₂.mk_surjective z
-  obtain ⟨w, hw, sum⟩ := MetricUltralimit₂.box_mk p q
-  obtain ⟨w', hw', sum'⟩ := MetricUltralimit₂.box_mk (Pre.mv g p) (Pre.mv g q)
-  rw [sum, S.ultralimitSMul_mk, S.ultralimitSMul_mk, S.ultralimitSMul_mk, sum']
-  refine MetricUltralimit₂.mk_congr (.of_forall fun i => ?_)
-  rw [hw']
-  exact (congrArg (g i • ·) (hw i)).trans (S.A.toLeveledPartitionPartyModel.mv_box (g i) _ _)
-theorem ultralimitSMul_smul (g : GroupSeq) (t : ℝ≥0) (x : S.SetupConeUltralimit) : S.ultralimitSMul g (t • x) = t • S.ultralimitSMul g x := by
-  obtain ⟨p, rfl⟩ := MetricUltralimit₂.mk_surjective x
-  rw [MetricUltralimit₂.smul_mk, S.ultralimitSMul_mk, S.ultralimitSMul_mk, MetricUltralimit₂.smul_mk]
-  exact MetricUltralimit₂.mk_congr (.of_forall fun i => S.A.toLeveledPartitionPartyModel.mv_smul (g i) t (p.val i))
 theorem inner_ultralimitSMul (g : GroupSeq) (x z : S.SetupConeUltralimit) : HCone.ip (S.ultralimitSMul g x) (S.ultralimitSMul g z) = HCone.ip x z := by
   obtain ⟨p, rfl⟩ := MetricUltralimit₂.mk_surjective x
   obtain ⟨q, rfl⟩ := MetricUltralimit₂.mk_surjective z

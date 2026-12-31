@@ -65,15 +65,6 @@ abbrev total : AdditiveSheafSize := region .univ 1
 
 variable {μ μ' ν : AdditiveSheafSize}
 
-def Adds (μ μ' ν : AdditiveSheafSize) : Prop := ∀ {ι : Type} [Finite ι] (F G : L.Sheaf ι), ν.of F G = μ.of F G + μ'.of F G
-
-def image (μ : AdditiveSheafSize) (P : Submodule Arrows M) (X : L.Sheaf ι) (x : M) : ℝ≥0∞ := ⨅ (G) (_ : Colon P X x G), μ.of X G
-
-theorem image_le (c : Colon P X x G) : μ.image P X x ≤ μ.of X G := iInf₂_le G c
-theorem Adds.image (a : Adds μ μ' ν) : ν.image P X x = μ.image P X x + μ'.image P X x :=
-  le_antisymm (ENNReal.le_iInf₂_add_iInf₂ fun _ c _ d => (image_le (c.sup d)).trans ((a X _).trans_le (add_le_add (μ.anti le_sup_left) (μ'.anti le_sup_right))))
-    (le_iInf₂ fun _ c => (add_le_add (image_le c) (image_le c)).trans (a X _).ge)
-
 end AdditiveSheafSize
 
 open AdditiveSheafSize

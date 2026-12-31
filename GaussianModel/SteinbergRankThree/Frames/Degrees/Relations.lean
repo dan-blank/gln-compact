@@ -46,26 +46,6 @@ open Hodge
 variable [IsRich Ω] {G : HaarGroup} {P : Type} [MulAction G P] {S : Surface Ω G P} {v : S.Var}
   {X Y : Sys Ω} {N A B : Ω.Sub Unit} {T : Frame Ω G P} {d d' δ : ℝ}
 
-theorem DegLe.exists_relations (x : v.DegLe (sys N A) d) (l : A ≤ N) (z : A ≠ ⊥) (p : 0 < δ) : ∃ W, ∀ T ∈ v.frames, W ≤ T.width →
-    On T.sitesᶜ N → On T.sitesᶜ A → ∀ᶠ α : Profile G in thin G, ∃ C, v.const C ∧ (∀ R, On R N → On R A → On (T.sites ∪ R) C) ∧ C ≤ T.space ⊓ N ∧
-      0 < exc C (T.K v.pt α) ∧ dist (C ⊔ T.K v.pt α) (T.mark v.pt α A) ≤ δ * (T.unit * α.area) ∧
-        exc C (T.K v.pt α) * (T.width - v.rad α T.width (sys C (T.K v.pt α))) ≤ (d * exc N A + δ) * (T.unit * α.area) := by
-  obtain ⟨ε, e, s⟩ := exists_between (lt_min p ((rk_nonneg A).lt_of_ne' (by simpa)))
-  obtain ⟨D, pos, W, h⟩ := relations_of_wide x.over d e
-  obtain ⟨W', w⟩ := x.wide (div_pos e four_pos) pos
-  refine ⟨max W W', fun T m big n a => ?_⟩
-  filter_upwards [h T m (le_of_max_le_left big) N A n a rfl, w T m (le_of_max_le_right big), eventually_tower_fits m] with α h w f
-  obtain ⟨C, c, o, le, near, rad⟩ := h w
-  have u := mul_pos T.unit_pos (Divisor.area_pos.2 f.ne_zero)
-  have s₁ := mul_lt_mul_of_pos_right (lt_min_iff.1 s).1 u
-  have s₂ := mul_lt_mul_of_pos_right (lt_min_iff.1 s).2 u
-  rw [excess_of_ge₂ l] at near
-  refine ⟨C, c, o, le, by linarith [exc_nonneg C (T.K v.pt α ⊔ A)], ?_, by linarith⟩
-  have one (K : Ω.Sub Unit) : K.pow Unit = K := by ext; simp
-  rw [dist_eq_two_mul_excess, S.rk_mark f.fits _ a, T.excess_mark_right _ _ (by rw [one]; exact sup_le (le.trans inf_le_left) (T.K_le ..)), one, sup_comm A]
-  linarith [excess_sup_le₂ C (T.K v.pt α) (T.K v.pt α ⊔ A), excess_eq_zero₂.2 (le_sup_left (a := T.K v.pt α) (b := A)),
-    show exc C (T.K v.pt α) = rk (C ⊔ T.K v.pt α) - rk (T.K v.pt α) from rfl]
-
 variable [v.Pointed]
 
 theorem eventually_rank_mul_rad_le (y : v.variety.Finite Y) (m : T ∈ v.frames) (p : 0 < δ) : ∀ᶠ α : Profile G in thin G, ∀ Z : Sys Ω,

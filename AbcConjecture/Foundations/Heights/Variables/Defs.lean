@@ -43,8 +43,6 @@ variable (R : Regime)
 noncomputable def lim (f : ℕ → ℝ) : ℝ := limUnder (R.U : Filter ℕ) f
 def IsNegligible₂ (δ : ℕ → ℝ) : Prop := δ =O[(R.U : Filter ℕ)] fun i => 1 / R.J i
 def AlmostEqual (Z Z' : IntVariableSeq) : Prop := R.IsNegligible₂ fun i => UniformNameMeasure.real {ω | Z i ω ≠ Z' i ω}
-def SameLaw {σ : Type} [Fintype σ] (Z Z' : σ → IntVariableSeq) : Prop :=
-  R.IsNegligible₂ fun i => tv (UniformNameMeasure.map fun ω α => Z α i ω) (UniformNameMeasure.map fun ω α => Z' α i ω)
 noncomputable def sz (z : ℕ → ℝ) : ℝ := R.lim fun i => z i / R.J i
 def IsSize (z : ℕ → ℝ) : Prop :=
   (∀ᶠ i in (R.U : Filter ℕ), R.LogScaleSq i ≤ z i) ∧ ∃ c < 2, ∀ᶠ i in (R.U : Filter ℕ), z i ≤ c * R.J i
@@ -56,8 +54,6 @@ def UnifRes {σ : Type} [Fintype σ] (Z : σ → IntVariableSeq) (Q : σ → ℕ
   R.IsNegligible₂ fun i => tv (UniformNameMeasure.map fun ω α => Z α i ω % Q α i)
     (Measure.pi fun α => ProbabilityTheory.uniformOn (Set.Ico (0 : ℤ) (Q α i)))
 def Exp (u : IntegerSeq) : Prop := ∃ C : ℝ, ∀ᶠ i in (R.U : Filter ℕ), (|u i| : ℝ) ≤ Real.exp (C * R.J i)
-def Below (Y : IntVariableSeq) (N : ℕ → ℝ) : Prop := R.IsNegligible₂ fun i => UniformNameMeasure.real {ω | N i < |(Y i ω : ℝ)|}
-
 noncomputable def win (i : ℕ) : Finset ℕ := (Finset.Icc (R.P₀ i) ⌊2 * R.J i ^ 10⌋₊).filter Nat.Prime
 noncomputable def share (A : Set (ℕ × ℕ)) (i : ℕ) : ℝ :=
   (({P | P ∈ R.win i ∧ (i, P) ∉ A} : Set ℕ).ncard : ℝ) / (R.win i).card
@@ -92,8 +88,6 @@ def IndepRes {σ : Type} [Fintype σ] (Z : σ → IntVariableSeq) : Prop :=
     (Measure.pi fun _ => ProbabilityTheory.uniformOn (Set.Ico (0 : ℤ) ((p.2 : ℤ) ^ R.n)))) =O[R.most]
     fun p => 1 / R.J p.1
 
-def NearlyIndependent {τ : Type} [Fintype τ] (Z : IntVariableSeq) (V : τ → IntVariableSeq) : Prop :=
-  R.IsNegligible₂ fun i => tv (UniformNameMeasure.map fun ω => (Z i ω, fun β => V β i ω)) ((UniformNameMeasure.map (Z i)).prod (UniformNameMeasure.map fun ω β => V β i ω))
 def Hat {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → IntVariableSeq)
     (E : ∀ p : ℕ × Nat.Primes, σ → NameSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)) : Prop :=
   (∀ᶠ p in R.mostP, Unif fun ω α => E p α ω) ∧

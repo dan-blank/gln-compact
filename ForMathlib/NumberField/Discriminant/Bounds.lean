@@ -24,42 +24,6 @@ variable (K L) in
   simp only [Place.hasFiniteSupport_iff_comp_finite, Place.valueGroupStep_under, ← sub_one_mul]
   exact (hasFiniteSupport_ramificationIdx_sub_one K L).mul_left _
 
-variable (K L) in
-theorem logRootDiscr_le_add_primeAverage : logRootDiscr L ≤ logRootDiscr K +
-    primeAverage (fun w : HeightOneSpectrum (𝓞 L) ↦ (w.asIdeal.ramificationIdx (𝓞 K) : ℝ) - 1) +
-      6 * finrank K L := by
-  let m := (finrank K L).lcmUpto
-  have hensel (w : HeightOneSpectrum (𝓞 L)) :
-      (w.differentExponent K : ℝ) ≤ w.asIdeal.ramificationIdx (𝓞 K) - 1 + w.ord (m : L) := by
-    rw [sub_add_eq_add_sub, le_sub_iff_add_le]
-    exact_mod_cast Int.add_one_le_iff.2 w.differentExponent_lt_add_ord_lcmUpto
-  have chebyshev : log m ≤ 6 * finrank K L := by
-    grw [← Chebyshev.psi_eq_log_lcmUpto, Chebyshev.psi_le_const_mul_self (Nat.cast_nonneg _)]
-    gcongr
-    linarith [log_four_eq, log_two_lt_d9]
-  grw [logRootDiscr_eq_add_primeAverage K L, primeAverage_mono hensel, primeAverage_add,
-    primeAverage_ord_natCast, chebyshev, add_assoc]
-
-theorem logRootDiscr_le_of_unramified_of_not_dvd {S : Set (HeightOneSpectrum (𝓞 K))}
-    (hS : S.Finite) {N : ℕ} (hN : N ≠ 0)
-    (unramified : ∀ w : HeightOneSpectrum (𝓞 L), w.under (𝓞 K) ∉ S → ¬w.residueChar ∣ N →
-      w.asIdeal.ramificationIdx (𝓞 K) = 1) :
-    logRootDiscr L ≤ logRootDiscr K + truncatedCount S + log N + 6 * finrank K L := by
-  let T := {v : HeightOneSpectrum (𝓞 K) | v.residueChar ∣ N}
-  have finite : ((S ∪ T).indicator fun _ ↦ (1 : ℝ)).HasFiniteSupport :=
-    (hS.union (finite_setOf_residueChar_dvd hN)).subset Set.support_indicator_subset
-  have tame_le : primeAverage (fun w : HeightOneSpectrum (𝓞 L) ↦
-      (w.asIdeal.ramificationIdx (𝓞 K) : ℝ) - 1) ≤ truncatedCount (S ∪ T) := by
-    rw [truncatedCount_eq_primeAverage, ← primeAverage_under L finite]
-    refine primeAverage_mono (fun w ↦ ?_) (hb := .fun_mul_right _ (finite_preimage_under L finite))
-    by_cases mem : w.under (𝓞 K) ∈ S ∪ T
-    · simp [mem]
-    · simp [mem, unramified w (mt .inl mem) fun dvd ↦ mem (.inr (by simpa [T]))]
-  have count_le : truncatedCount T ≤ log N :=
-    truncatedCount_le_log_of_residueChar_dvd hN fun _ dvd ↦ dvd
-  grw [logRootDiscr_le_add_primeAverage K L, tame_le, truncatedCount_union_le,
-    count_le, ← add_assoc]
-
 end Relative
 
 variable (K) in
@@ -95,12 +59,5 @@ theorem differentExponent_le_ramificationIdx_int_mul (v : HeightOneSpectrum (�
   rw [v.ramificationIdx_ringOfIntegers_rat, v.ord_natCast,
     Nat.factorization_lcmUpto _ v.residueChar_prime] at hensel
   linarith
-
-theorem IsUnramifiedOutside.logRootDiscr_le (h : IsUnramifiedOutside K N) (hN : N ≠ 0) :
-    logRootDiscr K ≤ log N + 6 * finrank ℚ K := by
-  have unramified (v : HeightOneSpectrum (𝓞 K)) (not_dvd : ¬v.residueChar ∣ N) :
-      v.asIdeal.ramificationIdx (𝓞 ℚ) = 1 :=
-    v.ramificationIdx_ringOfIntegers_rat.trans (isUnramifiedOutside_iff.1 h v not_dvd)
-  simpa using logRootDiscr_le_of_unramified_of_not_dvd Set.finite_empty hN fun v _ ↦ unramified v
 
 end NumberField

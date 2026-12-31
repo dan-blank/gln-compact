@@ -2,12 +2,13 @@ import ArtinConjecture.AllFields.Lifts.Patterns.LiftDefs
 import ArtinConjecture.AllFields.Lifts.Deformations.Defs
 import ArtinConjecture.AllFields.EisensteinDivisor.Statement
 import ArtinConjecture.AllFields.Lifts.WordAlgebra.Defs
-import ArtinConjecture.AllFields.Lifts.DirectSummands.WordForms
+import ArtinConjecture.AllFields.Lifts.WordAlgebra.Algebra
 import ArtinConjecture.AllFields.PatchedComplexes.Measures.Word
 import ArtinConjecture.AllFields.Assembly.AnnihilationWithParameters
 import ArtinConjecture.AllFields.Lifts.LiftingRing.TorusMap
 import ArtinConjecture.AllFields.PatchedComplexes.MovedPoints.Stalk
-import ArtinConjecture.AllFields.Lifts.TwistRings.GoodDefs
+import ArtinConjecture.AllFields.Assembly.OrdinaryHomologyTameLevel
+import ArtinConjecture.AllFields.Lifts.TwistRings.IwasawaSubstitution
 import ArtinConjecture.AllFields.Lifts.LiftingRing.Restriction.Retractions
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 noncomputable section

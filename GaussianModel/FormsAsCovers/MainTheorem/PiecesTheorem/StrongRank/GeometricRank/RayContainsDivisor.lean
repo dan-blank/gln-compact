@@ -62,53 +62,8 @@ theorem hasBeams {good} (belts : Summit.Cover.HasUnitProfiles (C.pr · |>.det) �
 
 end
 
-def further (C : Choices G) (π : P → C.T.P) : Submodule ℚ (P → ℝ) := .span ℚ (.range fun i p => extra (C.T.place (π p)).2 (.single i 1))
-
-theorem exists_small (pulls : Summit.Exact.Pulls π) (cv : Cvx u) (pos : 0 < θ) : ∃ δ > 0, ∀ p, δ * |u (π p)| ≤ θ * majorant p := by
-  obtain ⟨m, size⟩ := Divisors.exists_le (pulls cv)
-  exact (exists_pos_mul_lt pos m).imp fun δ k => ⟨k.1, fun p => by nlinarith only [show |u (π p)| ≤ _ from size p, k.1, k.2, Grand.Limit.majorant_pos p]⟩
-
-theorem exists_rational (pulls : Summit.Exact.Pulls π) (χ) : ∀ θ > 0, ∃ v ∈ Grand.Limit.units C.T.P, v ∘ π ∈ further C π ∧ ∀ p, |extra (C.T.place (π p)).2 χ - v (π p)| ≤ θ * majorant p := by
-  induction χ using Finsupp.induction_linear with intro θ pos
-  | zero => exact ⟨0, zero_mem _, (further C π).zero_mem, fun p => by simpa using (mul_pos pos (Grand.Limit.majorant_pos p)).le⟩
-  | add _ _ a b =>
-    obtain ⟨⟨u, a, x, k⟩, v, b, y, l⟩ := And.intro (a _ (half_pos pos)) (b _ (half_pos pos))
-    exact ⟨_, add_mem a b, (further C π).add_mem x y, fun p => by grw [map_add, Pi.add_apply, add_sub_add_comm, abs_add_le]; linarith only [k p, l p]⟩
-  | single i t =>
-    have unit := (extra_mem C (.single i 1)).1
-    obtain ⟨δ, δ0, small⟩ := exists_small pulls (.of_unit unit) pos
-    obtain ⟨q, near⟩ := exists_rat_near t δ0
-    refine ⟨_, Submodule.smul_of_tower_mem _ q unit, (further C π).smul_mem q (Submodule.subset_span ⟨i, rfl⟩), fun p => ?_⟩
-    grw [show extra (C.T.place (π p)).2 (.single i t) = t * extra (C.T.place (π p)).2 (.single i 1) by simp [extra], Pi.smul_apply, Rat.smul_def, ← sub_mul, abs_mul, near]; exact small p
-
 variable (C u) in
 def IsMixed : Prop := ∀ θ > 0, ∃ Δ, Grand.IsPolytope Δ ∧ ∀ p, |u p - Δ (C.base.val p)| ≤ θ * majorant p
-
-theorem IsMixed.fits (k : IsMixed C u) (theta_unit_approx : ApproximatesThetaUnit C s) (pulls : Summit.Exact.Pulls π) {K : Set C.T.P}
-    (zone : ∀ p ∈ K, Cancel.IsPlain (C.pr p).det ∧ ∃ σ, |σ - -s| ≤ 1 / 10 ∧ graph (C.pr p).det σ ≠ 0) (j : ℕ) : Cancel.Fits π K (further C π) ((j : ℝ) • u ∘ π) := by
-  have diff {u} (k : u ∈ Grand.Limit.units C.T.P) := Cancel.isDiff_of (.of_unit k)
-  refine Cancel.fits_of_max C.family.dets pulls zone (fun θ pos => ?_) fun θ pos => ?_
-  · have unit : Cancel.positiveProfileUnit (C.pr · |>.det) ∈ Grand.Limit.units C.T.P := C.family.dets.unit _
-    obtain ⟨δ, δ0, small⟩ := exists_small pulls (.of_unit unit) (half_pos pos)
-    obtain ⟨χ, near⟩ := theta_unit_approx δ δ0
-    obtain ⟨v, mem, own, close⟩ := exists_rational pulls χ _ (half_pos pos)
-    have gap := sub_mem (extra_mem C χ).1 mem
-    refine ⟨v, mem, own, _, ((diff gap).sup (diff (neg_mem gap))).sub (diff (neg_mem (Submodule.smul_mem _ δ unit))), fun p => ?_, fun p m => ?_⟩ <;> rw [sub_neg_eq_add]
-    · exact (add_le_add (close p) ((mul_le_mul_of_nonneg_left (le_abs_self _) δ0.le).trans (small p))).trans_eq (by ring)
-    obtain ⟨plain, σ, l, on⟩ := zone p m
-    exact (abs_sub_le ..).trans (add_le_add (abs_sub_comm ..).le (near p σ plain l on))
-  obtain ⟨δ, δ0, small⟩ := exists_small pulls (Grand.Limit.IsConvex.const_mul Divisors.majorant_mem j.cast_nonneg) (half_pos pos)
-  obtain ⟨_, ⟨t, ne, rfl⟩, near⟩ := k δ δ0
-  have := ne.to_subtype
-  choose φ χ eq using fun i : t => C.T.exists_lowExp C.target.square.full (j • i.1)
-  choose v mem own close using fun i => exists_rational pulls (χ i) _ (half_pos pos)
-  obtain ⟨Q, -, top⟩ := Cancel.isHull_sup fun i => Robustness.Polytopes.IsHull.of_unit (add_mem (C.family.dets.unit (φ i).1) (mem i))
-  refine ⟨Q, ⟨t, inferInstance, _, fun i => ⟨(φ i).1, v i, mem i, own i, rfl⟩, top⟩, fun p => (abs_sub_le _ (j * t.sup' ne (C.base.val (π p))) _).trans
-    ((add_le_add (le_trans ?_ (small p)) (Cancel.abs_top_le (u := fun i : t => j * C.base.val (π p) i) (e := θ / 2 * majorant p) ?_ (top _) fun i => ?_)).trans_eq (by ring))⟩
-  · grw [Pi.smul_apply, smul_eq_mul, ← mul_sub, abs_mul, Function.comp_apply, near, abs_mul, ← le_abs_self (majorant (π p)), mul_left_comm]
-  · exact ⟨(t.exists_mem_eq_sup' ne _).elim fun i k => ⟨⟨i, k.1⟩, congrArg (_ * ·) k.2.symm⟩, Set.forall_mem_range.2 fun i => mul_le_mul_of_nonneg_left (t.le_sup' _ i.2) j.cast_nonneg⟩
-  rw [← nsmul_eq_mul, ← map_nsmul, show C.base.val (π p) (j • i.1) = _ from eq i _]
-  exact (congrArg abs (add_sub_add_left_eq_sub ..)).trans_le (close i p)
 
 variable [NeZero d]
 

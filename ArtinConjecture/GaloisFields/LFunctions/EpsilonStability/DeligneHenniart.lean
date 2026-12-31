@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.EpsilonStability.RamifiedTwist
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.HomSpaces
-import Functoriality.Statements.Assembly.LocalLanglands.Part03
 set_option autoImplicit false
 open scoped Classical
 noncomputable section

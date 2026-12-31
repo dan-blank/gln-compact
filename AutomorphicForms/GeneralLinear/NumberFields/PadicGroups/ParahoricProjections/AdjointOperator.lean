@@ -125,49 +125,4 @@ lemma near_continuous_compactSupport_biInvariant {h : n + 1 < m} {ε κ} (K : D.
     simp only [near, logNormDet_mul_add, z, zero_add, add_zero, K.good.2.2.1 y g e, and_self]
 end Op
 
-open Op in
-theorem s_op (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (hb : St_braid k) (hn : St_norm k) (hA : St_supA k) (hB : St_supB k) : St_op k := by
-  intro n n1 m h D ε κ η c σ he hm H K sm cs c0
-  have B v := hb v m he hm
-  have m2 : 2 ≤ m := by omega
-  obtain ⟨M₀, hM₀, lev⟩ := ex_lev D m2 B
-  obtain ⟨a, a0, ha⟩ := hA n n1 m h D ε κ η K sm cs
-  obtain ⟨b, b0, hb'⟩ := hB n n1 m h D ε κ η M₀ c (2 * σ + (1 - m) / 2) H K sm cs hM₀ c0
-  refine ⟨a * (D.L.card * (2 * m)) + √(b * a), fun x x0 τ t φ τ1 τ2 au fin cen rt un od => ?_⟩
-  have τ0 : τ ≠ 0 := by
-    rintro rfl
-    rw [norm_zero, zero_pow (by omega)] at τ2
-    exact (Real.exp_pos _).not_ge τ2
-  obtain ⟨M, hM, deep⟩ := ex_deep (m := m) (by omega) τ0 M₀
-  have ob {ψ} (q : Q0 D τ ψ) (l : Lev (↑D.S)ᶜ M ψ) : MatrixCoefficientCondition M (Ann D.S (Q0 D τ)) ψ := ⟨deep ψ (lev τ ψ q.2) l, fun μ e => e.2 ψ q⟩
-  obtain ⟨w, hw⟩ := ex_rep au fin
-  have hH := isCuspidalLevelRelationVector_of_rep hw (mem_cusp hw (JacquetLanglandsSteinberg.isCusp au.1.1 au.1.2 (converseParameterLists_cu_holds k m D.u₀ D.δ D.ϖ φ D.typ.1 D.typ.2 au.1.1 (fun γ g _ => au.2 γ g) rt.1)))
-    (ob ⟨cen, rt⟩ ((adelicAnalysis_aux_three_holds k m).lev _ M φ au.1.1 fun v hv y g e => fix_on {v} φ ⟨inf_one e, by simpa using e.2.1⟩
-      (fun u hu g => by rw [Finset.mem_singleton.1 hu]; exact un v hv _ (e.2.2 v).1 g) g))
-  obtain ⟨bc, y, z, rp, hy, hz, kill, ny, nz⟩ := ex_lim he hm hb D (fun ψ o v hv => ⟨(q0_of m2 o.2).2.2.1 v hv, fun i =>
-    (parahoricMean_preserves_condition_and_level (B v) hv i (q0_of m2 o.2) fun y g e => o.1 y g ⟨e.1, fun _ c => (c trivial).elim, e.2.2⟩).elim ob⟩) hw hH au.1 od t
-  obtain ⟨k1, k2, k3⟩ := near_continuous_compactSupport_biInvariant K sm.continuous cs x
-  obtain ⟨T, hT, bd⟩ := hn m (by omega) D.S _ k1 k2 k3 fun y e => (K.supp y (right_ne_zero_of_mul e)).2.2.1
-  have p : 0 < a * Real.exp ((1 - m) / 2 * x) := by positivity
-  have b1 := bd M _ _ _ hM (fun μ e => e.1) p p (fun α ψ f l => ha x x0 α ψ f.1 (fun v => unr hM f.2.1) l) z hz
-  have b2 := bd M (Ann D.S (Q1 D τ)) (b * Real.exp (-(2 * σ + (1 - m) / 2) * x)) _ hM (fun μ e => e.1) (by positivity) p
-    (fun α ψ f l => ⟨?_, (ha x x0 α ψ f.1 (fun v => unr hM f.2.1) l).2⟩) y
-    (isCuspidalLevelRelationVector_iff.2 ⟨hy.1, fun u => ⟨((isCuspidalLevelRelationVector_iff.1 hy).2 u).1, fun μ e => e.2 _ ⟨q0_of m2 ((isCuspidalLevelRelationVector_iff.1 hy).2 u).2, kill u⟩⟩⟩)
-  · rw [Real.sqrt_mul_self p.le] at b1
-    have e : √(b * Real.exp (-(2 * σ + (1 - m) / 2) * x) * (a * Real.exp ((1 - m) / 2 * x))) = √(b * a) * Real.exp (-σ * x) := by
-      rw [mul_mul_mul_comm, Real.sqrt_mul (by positivity), ← Real.exp_add, ← Real.exp_half]; congr 2; ring
-    rw [e] at b2
-    rw [Arcs.n2, Arcs.n2, (hT _ _ bc rp).enorm, hw.enorm, ← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (by positivity)]
-    refine ENNReal.ofReal_le_ofReal ?_
-    rw [map_add]
-    refine (norm_add_le_of_le (b2.trans (mul_le_mul_of_nonneg_left ny (by positivity))) (b1.trans (mul_le_mul_of_nonneg_left nz p.le))).trans ?_
-    have : 0 ≤ (a * (D.L.card * (2 * m)) * Real.exp (-σ * x) + √(b * a) * (Real.exp ((1 - m) / 2 * x) * (D.ℓ : ℝ) ^ (-t / 4 : ℝ))) * ‖w‖ := by positivity
-    linarith
-  · by_cases e : ψ = 0
-    · intro g; simp only [e, opD, cv, Pi.zero_apply, mul_zero, integral_zero, norm_zero]; positivity
-    have q := q1_of m2 B f.2.2
-    exact hb' x x0 τ α ψ τ1 τ2 ⟨ψ, f.1, e, fun z c g => q.1.1 z g c,
-      ⟨D.u₀, D.δ, D.ϖ, fun c => (Finset.mem_sdiff.1 D.sets.2.1).2 ((D.big.2.2.1 _).2 c), D.typ.1, D.typ.2, q.1.2.1⟩,
-      fun v c => ⟨q.1.2.2.1 v ((D.big.2.2.1 v).2 c), q.2 v ((D.big.2.2.1 v).2 c)⟩⟩ f.1 (lev τ ψ q.1.2) l
-
 end GeneralLinearForms.Steinberg

@@ -96,14 +96,6 @@ theorem Thick.of_mul (o : IsOpen 𝒜) (h : ∀ g ∈ L, ∀ U ≤ L, ∃ x ∈ 
   obtain ⟨x, m, e, n⟩ := h g a.1 (L ⊓ U.toOpenSubgroup) inf_le_left
   exact ⟨g * x, mul_mem a ⟨m.1, e⟩, hU m.2, n⟩⟩
 
-theorem Thick.conj (h : Thick L 𝒜) (n : ∀ x, g * x * g⁻¹ ∈ L ↔ x ∈ L) : Thick L ((g⁻¹ * · * g) ⁻¹' 𝒜) := by
-  have n' : ∀ x, g * x * g⁻¹ ∈ L.toSubgroup ⊓ epsKer p ↔ x ∈ L.toSubgroup ⊓ epsKer p := fun x =>
-    and_congr (n x) (show eps p (g * x * g⁻¹) = 1 ↔ eps p x = 1 by simp)
-  refine ⟨h.1.preimage (by fun_prop), fun O hO y a b => ?_⟩
-  obtain ⟨y, rfl⟩ := (MulAut.conj g).surjective y
-  obtain ⟨x, a, b, d⟩ := h.2 ((g * · * g⁻¹) ⁻¹' O) (hO.preimage (by fun_prop)) y ((n' y).1 a) b
-  exact ⟨_, (n' x).2 a, b, by simpa [mul_assoc] using d⟩
-
 theorem isOpen_wt (h : C.IsChar' L χ) (j) : IsOpen {g | g ∈ L ⊓ D.K1 ∧ wt χ j g ≠ 1} := by
   obtain ⟨S, hS, ψ, ⟨R, s, a⟩, e⟩ := isChar_iff.1 (res' (L' := L ⊓ D.K1) h inf_le_left (inf_le_right.trans D.K1_le_Kω))
   have := zpFinite hS

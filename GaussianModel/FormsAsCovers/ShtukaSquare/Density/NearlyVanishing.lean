@@ -60,9 +60,6 @@ def HasBoundedCard (A : I → Set F) : Prop := ∃ k : ℕ, ∀ q, (A q).encard 
 
 omit [OpField F] in
 theorem HasBoundedCard.finite (h : HasBoundedCard A) (q) : (A q).Finite := finite_of_encard_le_coe (h.choose_spec q)
-omit [OpField F] in
-theorem HasBoundedCard.union : HasBoundedCard A → HasBoundedCard B → HasBoundedCard (A ⊔ B)
-  | ⟨k, a⟩, ⟨l, b⟩ => ⟨k + l, fun q => (encard_union_le ..).trans (add_le_add (a q) (b q))⟩
 theorem HasBoundedCard.mul : HasBoundedCard A → HasBoundedCard B → HasBoundedCard (A * B)
   | ⟨k, a⟩, ⟨l, b⟩ => ⟨k * l, fun q => by
     rw [Pi.mul_apply, ← image_mul_prod, Nat.cast_mul]; exact (encard_image_le ..).trans (encard_prod.trans_le (mul_le_mul' (a q) (b q)))⟩
@@ -70,7 +67,6 @@ theorem HasBoundedCard.mul : HasBoundedCard A → HasBoundedCard B → HasBounde
 def Stays (S : Set Site) (A : I → Set F) : Prop := ∀ q, ∀ a ∈ A q, Lies S a
 
 theorem Stays.mono (h : Stays S A) (l : S ⊆ S') : Stays S' A := fun q a m => (h q a m).mono l
-theorem Stays.union (h : Stays S A) (k : Stays S B) : Stays S (A ⊔ B) := fun q a m => m.elim (h q a) (k q a)
 theorem Stays.mul (h : Stays S A) (k : Stays S B) : Stays S (A * B) := by rintro q _ ⟨a, m, b, n, rfl⟩; exact lies_mul (h q a m) (k q b n)
 
 theorem mul_comm_of_lies {A B : Set F} (h : ∀ a ∈ A, Lies S a) (k : ∀ b ∈ B, Lies Sᶜ b) : A * B = B * A :=
@@ -89,8 +85,6 @@ namespace Inside
 variable {l : Filter I} {κ : I → ℝ}
 
 theorem of_span (h : ∀ q, A q ⊆ span Kᵐᵒᵖ (B q)) : Inside K l κ A B := fun _ _ _ p => .of_forall fun q => (excess_eq_zero (h q)).trans_le p.le
-theorem of_le (h : A ≤ B) : Inside K l κ A B := of_span fun q => (h q).trans subset_span
-
 theorem trans (h : Inside K l κ A B) (k : Inside K l κ B C) : Inside K l κ A C := fun Λ z ε p => by
   filter_upwards [h Λ z _ (half_pos p), k Λ z _ (half_pos p)] with q a b using (excess_triangle _ (B q) _).trans (by linarith)
 
@@ -148,9 +142,6 @@ theorem mono (h : 𝓩.Faint θ ε A) (l : θ' ≤ θ) (k : ε ≤ ε') (s : B �
 
 theorem low (h : 𝓩.Faint θ ε A) (m : ∀ q, s q ∈ A q) : 𝓩.Low θ ε s := fun δ d => (h δ d).mono fun _ => Thin.rks_le (mem_image_of_mem _ (m _))
 
-theorem union (h : 𝓩.Faint θ ε A) (k : 𝓩.Faint θ ε' B) : 𝓩.Faint θ (ε + ε') (A ⊔ B) := fun δ d => by
-  filter_upwards [h _ (half_pos d), k _ (half_pos d)] with p a b using (a.union b).mono (by linarith) (by linarith) (image_union ..).le
-
 theorem mul_card {n : ℕ} (h : 𝓩.Faint θ ε A) (k : 𝓩.Faint θ' ε' B) (c : ∀ q, (A q).encard ≤ n) : 𝓩.Faint (θ + θ') (ε + n * ε') (A * B) := fun δ d => by
   obtain ⟨γ, z, lt⟩ := exists_pos_mul_lt d (n + 2)
   filter_upwards [h γ z, k γ z] with p a b
@@ -174,8 +165,6 @@ theorem mul (h : 𝓩.Low θ ε s) (k : 𝓩.Low θ' ε' t) : 𝓩.Low (θ + θ'
 theorem add (h : 𝓩.Low θ ε s) (k : 𝓩.Low θ ε' t) : 𝓩.Low θ (ε + ε') (s + t) := fun δ d => by
   filter_upwards [h _ (half_pos d), k _ (half_pos d)] with p a b
   grw [Pi.add_apply, map_add, show θ - δ ≤ θ - δ / 2 by linarith, rks_add_le]; linarith
-
-theorem copy (h : 𝓩.Low θ ε s) (g : 𝔖) : 𝓩.Low θ ε (g • s) := by simpa [Low] using h
 
 end Low
 

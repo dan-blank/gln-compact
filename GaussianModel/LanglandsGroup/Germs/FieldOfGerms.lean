@@ -1,5 +1,6 @@
 import GaussianModel.LanglandsGroup.Germs.Statement
-import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Covers
+import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Covers.GroupSurjective
+import GaussianModel.SteinbergRankThree.ConstantExtension.Covers.GroupSurjective
 
 namespace LanglandsGroupTheory.Germs
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers Maass Filter Topology SteinbergRankThree.Constants.Small

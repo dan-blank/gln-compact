@@ -149,7 +149,6 @@ theorem exists_cl : ∃ (f : V.Cl →L[ℝ] V'.Cl) (c : ℝ), 0 < c ∧ (∀ a b
 @[irreducible] def scale : ℝ := φ.exists_cl.choose_spec.choose
 
 theorem scale_pos : 0 < φ.scale := by unfold scale; exact φ.exists_cl.choose_spec.choose_spec.1
-theorem scale_nonneg : 0 ≤ φ.scale := φ.scale_pos.le
 @[simp] theorem cl_dot (a b : V.Cl) : φ.cl a ⬝ φ.cl b = φ.scale * (a ⬝ b) := by unfold scale cl; exact φ.exists_cl.choose_spec.choose_spec.2.1 a b
 theorem finite (x : V.Finite X) : V'.Finite (X.map φ.emb.toPPoint) := φ.toPreHom.finite x
 theorem cl_cls (x : V.Finite X) : φ.cl (V.cls X) = V'.cls (X.map φ.emb.toPPoint) := by unfold cl; exact φ.exists_cl.choose_spec.choose_spec.2.2 X x
@@ -159,9 +158,6 @@ theorem nef (n : Nef ξ) : Nef (φ.cl ξ) :=
 
 theorem timelike (t : Timelike h) : Timelike (φ.cl h) := ((φ.nef nef_axis).timelike (by simpa using φ.scale_pos)).of_pos
   (φ.cl_dot h h ▸ mul_pos φ.scale_pos t.pos) (φ.cl_dot axis h ▸ (mul_pos φ.scale_pos t.forward).le)
-
-theorem cl_injective : Function.Injective φ.cl := (injective_iff_map_eq_zero _).2 fun a z =>
-  eq_zero_of_dot fun b => by simpa [z, φ.scale_pos.ne'] using (φ.cl_dot a b).symm
 
 theorem scale_eq : φ.scale = φ.cl axis ⬝ φ.cl axis := by simp
 

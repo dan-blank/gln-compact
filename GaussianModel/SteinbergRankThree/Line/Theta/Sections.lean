@@ -79,64 +79,11 @@ theorem K_eq (r : SteinbergRankThree.Legs.Reduces (FieldUltraproduct.ultra 𝒱 
 
 include E
 
-theorem tendsto_unit (r : SteinbergRankThree.Legs.Reduces (FieldUltraproduct.ultra 𝒱 _) hat j P T) (p : 0 < T.width) {f : ℕ → ℝ}
-    (t : Tendsto (fun m : ℕ => f m / (pnorm 𝔩 : ℝ) ^ (m + j)) 𝒱 (𝓝 c)) : Tendsto (fun m => (P m).unit * f m) 𝒱 (𝓝 (T.unit * c)) := by
-  have h := tendsto_rk_red hat fun m => (P m).K 0
-  rw [← show T.K 0 = red hat _ from r.K (d := fun _ => 0) (by simp), Maass.Line.rk_space T p.le] at h
-  convert (h.div r.width p.ne').mul t using 2 with m
-  · have := zpow_pos (pnorm_pos 𝔩) (m + j); simp only [Polys.unit, Pi.div_apply]; field_simp
-  · field_simp
-
-omit E in
-structure IsTheta (C : Curve k (Shift 𝔩) (Away 𝔩)) (emb : PartialFieldEmb (Integers.constants L) k) (μ : Away 𝔩 → L.Sub Unit) (M s c : ℝ) (R : Set Site) (O : ℝ → Set (Away 𝔩))
-    (B : Set (Away 𝔩)) (A : Away 𝔩 → k.Sub Unit) : Prop where
-  countable : R.Countable
-  nhds : ∀ ε > 0, O ε ∈ 𝓝 0
-  far : B ∈ cocompact _
-  on_mark (v) : On R (μ v)
-  on : ∀ v ∈ B, On R (A v)
-  rk_eq : ∀ v ∈ B, rk (A v) = 1 / 2
-  sections : ∀ w > s * M, ∃ T ∈ C.frames, T.width = w ∧ Disjoint R T.sites ∧ ∃ S ≤ T.K 0, T.unit * (w / 2 - s * M * (1 / 4 - c ^ 2)) ≤ rk S ∧
-    (∀ (D : Div 𝔩), ∀ Y ∈ Set.range μ, (∀ v, D v ≤ s ∧ (D v ≠ 0 → μ v = Y)) → S ≤ T.K D ⊔ emb Y) ∧
-    ∀ ε > 0, ∀ α : Profile (Shift 𝔩), (∀ x, α (shift x) ≠ 0 → x ∈ O ε ∧ α (shift x) ≤ ε * s) → ∀ v ∈ B,
-      exc S (T.K (α.about v) ⊔ A v) ≤ 9 * ε * (T.unit * α.mass)
-
 variable {emb : PartialFieldEmb (Integers.constants L) k} (le : (𝒱 : Filter ℕ) ≤ atTop) (br : SteinbergRankThree.Legs.Bridge (FieldUltraproduct.ultra 𝒱 _) hat 𝓜 C) (const : ∀ Y, (red hat fun _ => Y) = emb Y)
   (h : Marking μ M δ) (b : AreBoxes μ j X) (s0 : 0 < s) (o : ∀ v, On R (μ v)) (cR : R.Countable)
   (big : ∀ᶠ m in atTop, c * (s * #(X m).support) ≤ count 𝓜 (X m) s (s * #(X m).support / 2))
 include const b o
 
-theorem red_le (r : SteinbergRankThree.Legs.Reduces (FieldUltraproduct.ultra 𝒱 _) hat j P T) (d : Disjoint R T.sites) : let S := red hat fun m => (P m).sols (X m) s
-    S ≤ T.K 0 ∧ ∀ (D : Div 𝔩), ∀ Y ∈ Set.range μ, (∀ v, D v ≤ s ∧ (D v ≠ 0 → μ v = Y)) → S ≤ T.K D ⊔ emb Y := by
-  refine ⟨(red_mono (.of_forall fun _ => inf_le_left)).trans (r.K (d := fun _ => 0) (by simp)).ge, ?_⟩
-  rintro D _ ⟨v, rfl⟩ l
-  rw [K_eq r, ← const]
-  refine red_sols_le hat E r.sites (fun _ => sample_nonneg _ _) (On.compl (o v) d.symm) fun m x n => ?_
-  obtain ⟨i, -, n⟩ := of_sample n
-  simpa [b m, i, n] using l (addr 𝔩 x)
-
 include le br h s0 cR big
-
-theorem isTheta (u : Dial L) (ru : Disjoint R u.sites) (c0 : 0 ≤ c) {O : ℝ → Set (Away 𝔩)} {B} {V : Away 𝔩 → ℕ → L.Sub Unit} (n : ∀ ε > 0, O ε ∈ 𝓝 0)
-    (f : B ∈ cocompact _) (ov : ∀ v ∈ B, ∀ m, On (R ∪ u.sites) (V v m)) (half : ∀ v ∈ B, ∀ᶠ m in atTop, rk (V v m) = 1 / 2)
-    (near : ∀ ε > 0, ∀ v ∈ B, ∀ᶠ m : ℕ in atTop, ∀ a ∈ disc 𝔩 (m + j), addr 𝔩 a - v ∈ O ε → μ (addr 𝔩 a) = ⊤ ∧ exc (value 𝓜 u (X m) s a) (V v m) ≤ ε) :
-    IsTheta C emb μ M s c (R ∪ u.sites) O B fun v => red hat (V v) := by
-  refine ⟨cR.union u.countable, n, f, fun v => On.inl (o v), fun v m => on_red (.of_forall (ov v m)),
-    fun v m => tendsto_nhds_unique (tendsto_rk_red ..) (tendsto_nhds_of_eventually_eq (le (half v m))), fun w l => ?_⟩
-  have p := (mul_pos s0 h.pos).trans l
-  obtain ⟨T, m, rfl, d, P, r⟩ := br j _ (cR.union u.countable) w p
-  obtain ⟨S, sub, -, rank, follows⟩ := exists_sections hat E r.sites u s0 c0 (X := X)
-    (fun m => fun a => by rw [b]; split; exacts [o _, Class.top _]) ru d (tendsto_unit E r p r.width)
-    (tendsto_unit E r p (c := s * M) (by simpa only [mul_div_assoc] using ((h.tendsto_card b).mono_left le).const_mul s))
-    (mul_lt_mul_of_pos_left l T.unit_pos) (le ((h.eventually_mean b).and big))
-  obtain ⟨l₀, l₁⟩ := red_le (s := s) E const b o r (d.mono_left Set.subset_union_left)
-  refine ⟨T, m, rfl, d, S, sub.trans l₀, by linarith, fun D Y y q => sub.trans (l₁ D Y y q), fun ε q α thin v i => ?_⟩
-  rw [K_eq r]
-  refine (follows (η := ε) (ε := ε) (fun _ => sample_nonneg _ _) (tendsto_unit E r p ((tendsto_sample j _).mono_left le))
-    (fun m => On.compl (ov v i m) d.symm) (le ((near ε q v i).mono fun m near x n => ?_))).trans (by rw [Divisor.mass_about]; linarith)
-  obtain ⟨i, q, n⟩ := of_sample n
-  rw [about_apply] at q n
-  obtain ⟨t, l⟩ := near x i (thin _ n).1
-  exact ⟨q ▸ (thin _ n).2, by simp [b m, t], l⟩
 
 end SteinbergRankThree.Line.Theta

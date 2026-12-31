@@ -34,8 +34,6 @@ theorem of (o : On U X ∧ On U Y) (p : On U φ.graph ∧ On U ψ.graph) (maps :
 variable (h : CloseOn U ε φ ψ X Y)
 include h
 
-theorem close : Close ε φ ψ X Y := let ⟨A, B, _, k⟩ := h; ⟨A, B, k⟩
-
 end CloseOn
 
 namespace Frames

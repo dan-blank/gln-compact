@@ -11,11 +11,7 @@ open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial NumberF
 abbrev FinitePrime₂ (L : Type) [Field L] [NumberField L] := HeightOneSpectrum (𝓞 L)
 section
 variable {L : Type} [Field L] [NumberField L]
-def ord (w : FinitePrime₂ L) (y : L) : ℤ := -WithZero.log (w.valuation L y)
 def Over (w : FinitePrime₂ L) (q : ℕ) : Prop := q.Prime ∧ (q : 𝓞 L) ∈ w.asIdeal
-def normalisedOrderAt (w : FinitePrime₂ L) (q : ℕ) (y : L) : ℝ := (ord w y : ℝ) / (ord w (q : L) : ℝ)
-def Inert (w : FinitePrime₂ L) (g : L ≃ₐ[ℚ] L) : Prop := ∀ y : L, w.valuation L y ≤ 1 → w.valuation L (g y - y) < 1
-def Unr (w : FinitePrime₂ L) (y : L) : Prop := ∀ g, Inert w g → g y = y
 end
 
 def evB {γ ι S : Type} [CommRing S] (c : γ → ℤ) (x : ι → S) : MvPolynomial (γ ⊕ ι) ℤ →+* S :=
@@ -23,20 +19,6 @@ def evB {γ ι S : Type} [CommRing S] (c : γ → ℤ) (x : ι → S) : MvPolyno
 def evP {γ ι S : Type} [CommRing S] (c : γ → ℤ) (x : ι → S) (Θ : S) (a : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)) : S :=
   a.eval₂ (evB c x) Θ
 def Eqn {p : ℕ} {S : Type} (n : ℕ) (a b : WittVector p S) : Prop := ∀ j < n, a.coeff j = b.coeff j
-def Rel {σ : Type} (κ m : ℕ) (J : ℝ) (t : σ → ℚ) : Prop :=
-  ∃ H : MvPolynomial σ ℤ, H ≠ 0 ∧ Slow κ m J H ∧ aeval t H = 0
-
-structure Alg (γ ι η ζ φ : Type) where
-  D : MvPolynomial (γ ⊕ ι) ℤ
-  W : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)
-  y : φ → η → Polynomial (MvPolynomial (γ ⊕ ι) ℤ)
-  be : φ → Polynomial (MvPolynomial (γ ⊕ ι) ℤ)
-  th : φ → ζ → Polynomial (MvPolynomial (γ ⊕ ι) ℤ)
-  mz : φ → ζ → Polynomial (MvPolynomial (γ ⊕ ι) ℤ)
-  zz : φ → ζ → Polynomial (MvPolynomial (γ ⊕ ι) ℤ)
-  isCoarse₂ : φ → Bool
-  inf : φ
-  monic : W.Monic ∧ ∀ f i, (mz f i).Monic
 structure Model (γ : Type) (s : ℕ) (Φ B : Type) where
   dl : MvPolynomial (γ ⊕ Fin s) ℤ
   W : Polynomial (MvPolynomial (γ ⊕ Fin s) ℤ)
@@ -59,31 +41,10 @@ structure Model (γ : Type) (s : ℕ) (Φ B : Type) where
 namespace Model
 variable {γ Φ B : Type} {s : ℕ} (𝓜 : Model γ s Φ B) (c : γ → ℤ)
 def arg {S : Type} (v : Φ → S) (β : B) : Option (Fin s) → S := fun o => o.elim (v (𝓜.fr (𝓜.par β) (𝓜.pos β))) fun i => v (𝓜.fr β i)
-def Holds : Prop := ∀ (S : Type) [CommRing S] (T : Fin s → S) (Θ : S) (v : Φ → S), IsUnit (evB c T 𝓜.dl) →
-  evP c T Θ 𝓜.W = 0 → (∀ f, evB c T 𝓜.dl * v f = evP c T Θ (𝓜.el f)) →
-  IsUnit (evP c T Θ (Polynomial.derivative 𝓜.W)) ∧
-  (∀ f, v f * v (𝓜.inv f) = 1 ∧ evP c T (evP c T Θ (𝓜.el f)) (𝓜.mp f) = 0) ∧
-  (∀ i, v (𝓜.fr 𝓜.root i) = T i) ∧ v (𝓜.ph 𝓜.root) = ∏ i, T i ∧
-  ∀ β ≠ 𝓜.root, evB c (𝓜.arg v β) (𝓜.P β) = 0 ∧ v (𝓜.u β) * evB c (𝓜.arg v β) (pderiv (.inr none) (𝓜.P β)) = 1 ∧
-    v (𝓜.u' β) * evB c (𝓜.arg v β) (pderiv (.inr (some (𝓜.pos β))) (𝓜.P β)) = 1 ∧
-    v (𝓜.ph β) * v (𝓜.fr (𝓜.par β) (𝓜.pos β)) * v (𝓜.u' β) = -(v (𝓜.ph (𝓜.par β)) * v (𝓜.fr β (𝓜.pos β)) * v (𝓜.u β))
 variable {L : Type} [Field L] [NumberField L]
 def val (t : Fin s → ℚ) (ϑ : L) (f : Φ) : L :=
   evP c (fun i => (t i : L)) ϑ (𝓜.el f) / evB c (fun i => (t i : L)) 𝓜.dl
 open Classical in
 def eps (t : Fin s → ℚ) (ϑ : L) (w : FinitePrime₂ L) (β : B) : ℝ := if ∀ i, w.valuation L (𝓜.val c t ϑ (𝓜.fr β i)) = 1 then 0 else 1
 end Model
-def FrameInequality : Prop :=
-  ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ] [Fintype B] (s : ℕ) (𝓜 : Model γ s Φ B) (k : ℕ), 0 < s → 0 < k →
-    ∃ κ, ∀ m, ∃ J₀ Q : ℕ, ∀ (J : ℝ) (c : γ → ℤ) (t : Fin s → ℚ) (E : ℤ), J₀ ≤ J → (∀ g, Q * lp (c g) ≤ J) → 𝓜.Holds c →
-      (∀ i, Height.logHeight₁ (t i) ≤ k * J) → evB c t 𝓜.dl ≠ 0 → (∀ f, ((𝓜.mp f).map (evB c t)).Separable) →
-      E ≠ 0 → Q * lp E ≤ J →
-      ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (ϑ : L) (w : Nat.Primes → FinitePrime₂ L) (β : Nat.Primes → B)
-        (τ : L →+* ℂ) (βi : B), Nat.card (L ≃ₐ[ℚ] L) ≤ k → (𝓜.W.map (evB c fun i => (t i : L))).Splits →
-        (∀ f, ((𝓜.mp f).map (evB c fun i => (t i : L))).Splits) → evP c (fun i => (t i : L)) ϑ 𝓜.W = 0 →
-        (∀ q : Nat.Primes, Over (w q) q ∧ (¬ ((q : ℕ) : ℤ) ∣ E → ∀ i, Unr (w q) (𝓜.val c t ϑ (𝓜.fr (β q) i)))) →
-        J / k ≤ (∑ᶠ q : Nat.Primes, (normalisedOrderAt (w q) q (𝓜.val c t ϑ (𝓜.ph (β q))) - 𝓜.eps c t ϑ (w q) (β q)) * Real.log (q : ℕ)) -
-          Real.log ‖τ (𝓜.val c t ϑ (𝓜.ph βi))‖ →
-        Rel κ m J t
-
 end AbcNumberFields.SharpDiscriminant.Core

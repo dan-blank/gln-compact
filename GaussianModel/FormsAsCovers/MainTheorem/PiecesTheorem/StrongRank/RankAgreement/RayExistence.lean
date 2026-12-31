@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankAgreement.WeakModules
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.EventualPolarisation
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.DeepUnits
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Matrices.ConcreteModel.GenericRegularity
 

@@ -1,5 +1,5 @@
 import AbcConjecture.NumberFields.LiouvilleRule.Defs
-import AbcConjecture.Foundations.WittJets.LiouvillePoints.BlockFrames.Basic
+import AbcConjecture.Foundations.WittJets.LiouvillePoints.Locality
 
 open Filter Topology
 open scoped NNReal BigOperators

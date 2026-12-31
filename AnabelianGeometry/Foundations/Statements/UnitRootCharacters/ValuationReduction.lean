@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.Reciprocity
 import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.Part06
 
 noncomputable section

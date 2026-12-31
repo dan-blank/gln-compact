@@ -101,10 +101,6 @@ theorem xi_pow_dvd_of_deRhamComponent {m : ℕ} {y} (h : ∀ γ, Z.tD p ^ m ∣ 
   choose v hv using this
   obtain ⟨w, hw⟩ := deRhamProj_bijective.2 v
   exact ⟨w, deRhamProj_ext fun σ => by rw [map_mul, map_pow, deRhamProj_xi, hv]; exact congrArg _ (congrFun hw σ).symm⟩
-theorem t_pow_dvd_deRhamComponent_of_xi_pow_dvd {m : ℕ} {y} (h : xiD p (OE F) ^ m ∣ y) (γ) : Z.tD p ^ m ∣ cD F γ y := by
-  rw [cD_eq_piD]
-  refine σ_dvd _ (associated_tBdRPlus_xi.pow_pow.dvd.trans ?_)
-  simpa only [map_pow, deRhamProj_xi] using map_dvd (piD _) h
 omit [FiniteDimensional ℚ_[p] F] in
 variable (F) in
 theorem ex_l (c : ℕ) : ∃ l : BdRPlus p →ₗ[F] F, l (Z.tD p ^ c) = 1 ∧ ∀ b, Z.tD p ^ (c + 1) ∣ b → l b = 0 :=

@@ -94,10 +94,4 @@ structure Budget where
   (A c e : ℕ)
   U : (convex P).Convex
 
-variable {w s} in
-def Rig.Bounds (ρ : Rig w s) (mid : P → P) (β : Budget P) (c : Pick w) (W : P → ℝ) (D : Set (P → ℝ)) (a : ℝ) : Prop :=
-  ∀ L : (convex P).Convex, ∃ L' : (convex P).Convex, ∃ B ∈ X.lows (pencils w), ∀ ν > (0 : ℝ), ∃ H Z : (convex P).Convex, L.1 ∈ Deg H ∧ X.IsBig H.1 ∧ 0 ≤ Z.1 ∧
-    IsConvex ((β.A : ℝ) • (β.U.1 + (ρ.b.U + ρ.b.U ∘ mid)) + B + ν • L'.1 - H.1) ∧ IsConvex ((β.A : ℝ) • ρ.b.Z + ν • B - Z.1) ∧
-      ∃ x > (0 : ℝ), ∀ E : Sequence X H.1 Z.1 (x • W⁺) D β.K, ∀ ε > 0, ∃ i, |E.value (ρ.lineTestList c) β.o i| ≤ a + ε
-
 end FormsAsCovers.Summit.Far.Short

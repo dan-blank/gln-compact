@@ -16,12 +16,6 @@ variable {F Ω : Type} [Field F] [Field Ω]
 
 instance (A : AbVar F) : IsCommMonObj A.X := isCommMonObj_of_isProper_of_geometricallyIntegral A.X
 
-abbrev AbVar.Pts (A : AbVar F) (i : F →+* Ω) : Type :=
-  Over.mk (Spec.map (CommRingCat.ofHom i)) ⟶ A.X
-
-def Moves {A : AbVar F} {i : F →+* Ω} (ψ : RingAut Ω) (P Q : A.Pts i) : Prop :=
-  Spec.map (CommRingCat.ofHom (ψ : Ω →+* Ω)) ≫ P.left = Q.left
-
 end
 
 end Five

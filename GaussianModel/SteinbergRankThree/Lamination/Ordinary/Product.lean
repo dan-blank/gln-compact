@@ -68,9 +68,6 @@ end Cocycle
 theorem Polarisation.cocycle_pi (p : ∀ a, Polarisation (P a) (Γ a)) (t) : (pi p).cocycle (σ := σ) t = .pi fun a => (p a).cocycle t := by
   ext; simp [Finset.prod_pow]
 
-theorem Polarisation.weight_pi (p : ∀ a, Polarisation (P a) (Γ a)) (t) : (pi p).weight (σ := σ) t = piWeight (H := H) fun a => (p a).weight t := by
-  funext _ _ _; simp [weight, piWeight, Finset.prod_pow]
-
 section
 
 variable [∀ a, TopologicalSpace (H a)] [∀ a, MeasurableSpace (H a)]

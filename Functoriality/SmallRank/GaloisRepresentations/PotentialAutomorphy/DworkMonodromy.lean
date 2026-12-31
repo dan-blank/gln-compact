@@ -1,6 +1,9 @@
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.DworkMonodromyLemmas
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.TraceIdentity
-import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.Main
+import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.MonodromyElements
+import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.Goursat
+import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.ChebotarevDegreeOne
+import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.KummerCovers
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.DicksonUnipotent
 section
 set_option linter.unusedSectionVars false

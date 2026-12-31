@@ -126,11 +126,6 @@ namespace Removed
 
 variable {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] (Λ : Removed B S p ι)
 
-theorem modulus_unitOf (δ : Bˣ) : modulus (Alg.unitOf (Away S) δ) = (∏ i, ‖((Λ.prime i).mat δ).det‖)⁻¹ := by
-  have h := Λ.modulus_eq (Alg.unitOf _ δ)
-  rw [Λ.units_unitOf, Full.modulus_unitOf] at h
-  exact eq_inv_of_mul_eq_one_left h.symm
-
 theorem finite {C C'} (h : IsCompact C) (h' : IsCompact C') : {a : B | Alg.of (Away S) a ∈ C ∧ (fun i => (Λ.prime i).mat a) ∈ C'}.Finite :=
   (Full.finite (Λ.equiv.toHomeomorph.isCompact_preimage.2 (h.prod h'))).subset fun a m => show Λ.equiv _ ∈ C ×ˢ C' by simpa using m
 

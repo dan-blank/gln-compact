@@ -47,11 +47,6 @@ namespace Digit
 variable (τ X) in
 abbrev adm : Forms τ X.A X.G := forms X (.ofUnit τ.N .refl)
 
-theorem adm_pow {f} (h : f ∈ X.deg a) : (adm τ X).deg a fun i => f ^ τ.N i := ⟨(Digits.power f .refl).admissible .refl, .of_forall fun _ => X.pow_mem h _⟩
-
-variable (τ) in
-abbrev axes (x : X.System (Fin (r + 1))) (cone : AddSubmonoid X.G := ⊤) (h : x.deg ∈ cone := by trivial) : (adm τ X).Axes r := ⟨cone, x.deg, h, _, fun j => adm_pow (x.mem j)⟩
-
 variable {x : X.System σ} {y : (adm τ X).Axes r}
 
 variable (x y) in
@@ -76,8 +71,6 @@ theorem Arrow.Fits.rows {f : Arrow X} {T n} (h : f.Fits x T c n) : Arakelov.Fits
 theorem Arrow.Fits.cols {f : Arrow X} {T n} (h : f.Fits x T c n) : Arakelov.Fits (f.W <| τ.unit ·) n := h.card_le.imp fun _ h => .of_forall fun _ => le_add_self.trans (h _)
 
 variable (T : (adm τ X).graded.Mod K) (μ : Gauge K)
-
-def count (n : ℕ) (f : Arrow X) : ℝ := (T.rank μ n f.a f.b (f.mat <| τ.unit ·)).toReal
 
 variable {T μ}
 

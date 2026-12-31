@@ -40,12 +40,6 @@ variable {v}
 theorem Reads.rationalField {k₀ : Lin} [Tensor k₀] [Complete k₀] {j : SitedFieldEmbedding k₀ Ω} {b} (h : Reads v j x A b) : rationalField v j.range x A :=
   ⟨h.field, fun _ p => (h.tendsto.eventually_le_const p).mono fun _ d => ⟨_, j.range_self _, d⟩⟩
 
-theorem tendsto_mul_farAt' (u : G) (x : P) : Tendsto (u * ·) (farAt G x) (farAt G x) :=
-  tendsto_comap_iff.2 (((tendsto_smul_far u).comp tendsto_comap).congr fun g => (mul_smul u g x).symm)
-
-theorem rationalField_tr (h : rationalField v k x A) (u : G) : rationalField v k x (v.tr u A) :=
-  ⟨v.field_tr u h.1, fun ε p => by simpa only [v.val_tr _ _ h.1, mul_smul] using (tendsto_mul_farAt' u x).eventually (h.2 ε p)⟩
-
 theorem rational_sections (h : rationalField v k x A) (m : T ∈ v.frames) (o : On T.sitesᶜ A) (r : T.Over k x) : k (v.Γ T A) := by
   classical
   refine mem_of_near fun ε p => ?_

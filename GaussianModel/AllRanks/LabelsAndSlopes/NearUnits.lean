@@ -26,9 +26,6 @@ omit [Divisors P] in
 theorem Lip.const (c : ℝ) : Lip g S fun _ => c := ⟨|c|, fun _ _ => ⟨le_rfl, fun _ _ => by rw [sub_self, abs_zero]; positivity⟩⟩
 
 omit [Divisors P] in
-theorem Lip.neg (h : Lip g S w) : Lip g S fun p => -w p := by simpa only [Lip, LipschitzBound, ← neg_sub', abs_neg] using h
-
-omit [Divisors P] in
 theorem Lip.inv (h : Lip g S w) (hB : 0 < B) (l : ∀ p ∈ S, B ≤ w p) : Lip g S fun p => (w p)⁻¹ := by
   obtain ⟨C, h⟩ := h
   refine ⟨max B⁻¹ (C / (B * B)), fun p hp => ?_⟩

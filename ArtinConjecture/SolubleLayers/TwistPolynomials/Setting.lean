@@ -42,9 +42,6 @@ structure Over (L L' : LimitField p) (w : ι → Place p) (w' : ι' → Place p)
   mem : ∀ a, w' a ∈ (w (π a)).prime L
   surj : ∀ i, ∀ v ∈ (w i).prime L, ∃ a, v ∈ (w' a).prime L'
 
-def Invariant {A : Type} (L L' : LimitField p) (w' : ι' → Place p) (G : Matrix ι' ι' A) : Prop :=
-  ∀ g ∈ L, ∀ a b a' b', g • w' a ∈ (w' a').prime L' → g • w' b ∈ (w' b').prime L' → G a' b' = G a b
-
 variable {D}
 
 structure Frame (X : Slice D) (V : Values X.toSliceRing) where
@@ -110,8 +107,6 @@ structure IsTwist (χ : C.UnitValuedFunctions) : Prop where
 
 def Anti (χ : C.UnitValuedFunctions) : Prop := ∀ g ∈ L, χ (D.c * g * D.c⁻¹) = (χ g)⁻¹
 
-def IsReal (χ : C.UnitValuedFunctions) : Prop := ∀ g ∈ L, χ (D.c * g * D.c⁻¹) = χ g
-
 def IsGood (χ : C.UnitValuedFunctions) : Prop := ∀ w ∉ pPlaces p, ¬ D.Good w → C.Unr L χ w
 
 def xi (j : ZMod p) (g : 𝔾 p) : C.κ := C.bar (C.X.axis₀ (D.θ₀ (D.ξ j g)))
@@ -156,50 +151,6 @@ def A (χ : C.UnitValuedFunctions) (w : ι → Place p) (e : Bool) (J : Finset �
 
 def P {B : Type} [CommRing B] (j : C.O →+* B) (χ : C.UnitValuedFunctions) (w : ι → Place p) (e : Bool) (J : Finset ι) : B := j (C.A L χ w e J)
 
-structure Dominates (W : Set (Place p)) (χ χ' : C.UnitValuedFunctions) : Prop where
-  agree : ∀ w ∈ W, ∀ g ∈ w.D, g ∈ L → χ g = χ' g
-  moves : ∀ w, C.Moves L χ' w → C.Moves L χ w
-  reg : ∀ L' ≤ L, ∀ η, C.IsFin L' η → C.Reg L' (χ' * η) → C.Reg L' (χ * η)
-  dom : ∀ (σ : Type) (L' : σ → LimitField p) (η : σ → C.UnitValuedFunctions) (e : σ → Bool) (J : σ → Set (Place p)),
-    (∀ s, L' s ≤ L ∧ C.IsFin (L' s) (η s) ∧ C.Reg (L' s) (χ' * η s) ∧ (J s).Finite ∧ ∀ w ∈ J s, w ∈ W ∧ C.Through (L' s) (χ' * η s) w) →
-    Dom (fun s => C.coef (L' s) (χ * η s) (e s) (J s)) fun s => C.coef (L' s) (χ' * η s) (e s) (J s)
-
-structure SlopeHypotheses (W Z : Set (Place p)) (χ η : C.UnitValuedFunctions) (w : ι → Place p) : Prop where
-  le : L' ≤ L
-  fin : C.IsFin L' η
-  reg : C.Reg L' (χ * η)
-  unr : ∀ z ∈ Z, z.I ≤ L' ∧ C.Unr L' η z
-  distinct : Distinct L' w
-  mem : ∀ i, w i ∈ W ∪ Z
-  through : ∀ i, C.Through L' (χ * η) (w i)
-  all : ∀ z ∈ Z, C.Through L' (χ * η) z → ∃ i, z ∈ (w i).prime L'
-
-variable (D) in
-structure _root_.ArtinSoluble.G.Slopes {B : Type} [CommRing B] (anti : Prop) (Z : Set (Place p)) (t : Place p → B) : Prop where
-  zero : ∀ w ∉ Z, t w = 0
-  smul : ∀ g ∈ L, ∀ w, t (g • w) = t w
-  conj : anti → ∀ w, t (D.c • w) = -t w
-
-structure Unfolds (anti : Prop) (W Z : Set (Place p)) (χ' χ : C.UnitValuedFunctions) : Prop where
-  dominates : C.Dominates L W χ' χ
-  spec : ∀ t : Place p → C.Ω, Slopes D L anti Z t → ∀ (σ : Type) (L' : σ → LimitField p) (η : σ → C.UnitValuedFunctions) (e : σ → Bool)
-    (ι : σ → Type) [∀ s, Fintype (ι s)] [∀ s, DecidableEq (ι s)] (w : ∀ s, ι s → Place p) (J : ∀ s, Finset (ι s)),
-    (∀ s, C.SlopeHypotheses L (L' s) W Z χ (η s) (w s)) → (∀ s, ∀ i ∈ J s, w s i ∈ W) →
-    (∀ s, ev (C.P (L' s) C.inc (χ * η s) (w s) (e s)) (fun i => t (w s i) / deg L (L' s) (w s i)) ≠ 0) →
-    Spec (fun s => C.P (L' s) C.inc (χ' * η s) (w s) (e s) (J s))
-      fun s => slope (C.P (L' s) C.inc (χ * η s) (w s) (e s)) (fun i => t (w s i) / deg L (L' s) (w s i)) (J s)
-  dom : ∀ t : Place p → C.O, Slopes D L anti Z t → ∀ L' : LimitField p, IsGaloisExt L.toSubgroup L' → IsFld D L' →
-    ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (w : ι → Place p) (σ : Type) (η : σ → C.UnitValuedFunctions) (e : σ → Bool) (J : σ → Finset ι),
-    (∀ s, C.SlopeHypotheses L L' W Z χ (η s) w) → (∀ z ∈ Z, ∃ i, z ∈ (w i).prime L') → (∀ s, ∀ i ∈ J s, w i ∈ W) →
-    (∀ s, IsUnit (ev (C.A L' (χ * η s) w (e s)) (t ∘ w))) →
-    Dom (fun s => C.A L' (χ' * η s) w (e s) (J s)) fun s => slope (C.A L' (χ * η s) w (e s)) (t ∘ w) (J s)
-  dom' : ∀ t : Place p → C.O, Slopes D L anti Z t → ∀ L' : LimitField p, IsGaloisExt L.toSubgroup L' → IsFld D L' →
-    ∀ (σ : Type) (η : σ → C.UnitValuedFunctions) (e : σ → Bool) (ι : σ → Type) [∀ s, Fintype (ι s)] [∀ s, DecidableEq (ι s)] (w : ∀ s, ι s → Place p) (J : ∀ s, Finset (ι s)),
-    (∀ s, C.SlopeHypotheses L L' W Z χ (η s) (w s)) → (∀ s, ∀ z ∈ Z, ∃ i, z ∈ (w s i).prime L') → (∀ s, ∀ i ∈ J s, w s i ∈ W) →
-    (∀ s, IsUnit (ev (C.A L' (χ * η s) (w s) (e s)) (t ∘ w s))) →
-    Dom (fun o : Option σ => o.elim (C.ζ : C.O) fun s => C.A L' (χ' * η s) (w s) (e s) (J s))
-      fun o => o.elim (C.ζ : C.O) fun s => slope (C.A L' (χ * η s) (w s) (e s)) (t ∘ w s) (J s)
-
 structure Passes (χ : C.UnitValuedFunctions) (w : ι → Place p) : Prop where
   twist : C.IsTwist L χ
   reg : C.Reg L χ
@@ -218,17 +169,6 @@ structure Gauss {T : Type} [CommGroup T] [TopologicalSpace T] (R : Subalgebra C.
   eq : ∀ t, j (of R t) = θ t
   small : ∃ R', C.Small R' ∧ ∀ x, j x ∈ R'
   gauss : ∀ (I : Ideal C.O) x, j x ∈ I → mapCoeff T ((Ideal.Quotient.mk I).comp R.val.toRingHom) x = 0
-
-def GenericOver {T : Type} [CommGroup T] [TopologicalSpace T] (R : Subalgebra C.X.Λ C.O) (θ : T → C.O) : Prop :=
-  ∀ s : Finset C.O, (∀ z ∈ s, IsIntegral C.X.Λ z) → ∃ R₁ j, R ≤ R₁ ∧ (∀ z ∈ s, z ∈ R₁) ∧ C.Gauss R₁ θ j
-
-structure IsTaut {T : Type} [CommGroup T] [TopologicalSpace T] (γ : L.toSubgroup →ₜ* T) (j : Iwasawa C.X.Λ T →ₐ[C.X.Λ] C.O) (χ : C.UnitValuedFunctions) : Prop where
-  small : ∃ R, C.Small R ∧ ∀ x, j x ∈ R
-  injective : Function.Injective j
-  red_eq_zero : ∀ x, C.red (j x) = 0 ↔ x ∈ C.X.gaussPrime T
-  dvd : ∀ f : Iwasawa C.X.Λ T →ₐ[C.X.Λ] C.O, ∀ x, j x ∣ f x
-  generic : C.GenericOver ⊥ fun t => j (of _ t)
-  eq : ∀ g : L.toSubgroup, (χ g : C.O) = j (of _ (γ g))
 
 end Ctx
 end ArtinSoluble.G

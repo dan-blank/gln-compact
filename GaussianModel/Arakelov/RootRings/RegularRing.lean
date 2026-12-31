@@ -1,5 +1,5 @@
 import GaussianModel.Arakelov.RootRings.ToricVarieties
-import GaussianModel.Arakelov.ThetaMultipliers.KanExtension.NarrowPresentations
+import GaussianModel.Arakelov.ThetaMultipliers.KanExtension.ToricExtension
 import GaussianModel.Arakelov.GradedModules.SegreProducts
 
 set_option backward.isDefEq.respectTransparency false
@@ -60,8 +60,6 @@ variable {𝓧} {a b : 𝓧.G} {k : Block 𝓧} {m m' : Var 𝓧 → ℚ≥0} {f
 abbrev var (s : Var 𝓧) := t.standard.reduce (.X s)
 abbrev hyper (k : Block 𝓧) := t.standard.degree.symm (Pi.single k 1)
 
-theorem var_mem (s : Var 𝓧) : var s ∈ 𝓧.X.deg (hyper (t.standard.block s)) := Standard.reduce_mem (e := t.standard) (MvPolynomial.isWeightedHomogeneous_X ..)
-
 def weight : (Var 𝓧 → ℚ≥0) →+ Block 𝓧 → ℚ := .mk' (fun m k => ∑ s with t.standard.block s = k, m s) fun _ _ => by ext; simp [sum_add_distrib]
 
 @[simp] theorem weight_single (s : Var 𝓧) : weight (Pi.single s ε) = Pi.single (t.standard.block s) (ε : ℚ) := by
@@ -93,24 +91,8 @@ def forms (a : 𝓧.G) : AddSubgroup (Roots 𝓧) where
 
 theorem single_mem (h : f ∈ piece a m) : single m f ∈ forms a := fun n => by by_cases e : m = n <;> simp_all
 
-@[elab_as_elim] theorem forms_induction {p : Roots 𝓧 → Prop} {c} (h : c ∈ forms a) (zero : p 0) (add : ∀ c d, p c → p d → p (c + d))
-    (single : ∀ m g, Fits a m g → ∀ f ∈ 𝓧.X.deg g, p (single m f)) : p c :=
-  sum_coeff_single c ▸ sum_induction _ p add zero fun m _ => (mem_piece (h m)).elim (by simp +contextual [zero]) fun ⟨g, h, k⟩ => single m g h _ k
-
-variable (𝓧) in
-def graded : Graded 𝓧.G (Roots 𝓧) := ⟨forms, single_mem ((Fits.piece (g := 0) ⟨by simp, by simp, by simp⟩).ge 𝓧.X.one_mem), fun h k =>
-  forms_induction h (by simp) (by simp +contextual [add_mul, add_mem]) fun m g p f i => forms_induction k (by simp) (by simp +contextual [mul_add, add_mem]) fun m' g' q f' j =>
-    single_mul_single m m' f f' ▸ single_mem ((Fits.piece (g := g + g') ⟨by simp +contextual [p.1, q.1], by simp +contextual [p.2, q.2],
-      by simp [← p.3, ← q.3, add_add_add_comm]⟩).ge (𝓧.X.mul_mem i j rfl))⟩
-
 theorem eventually_floor (q : ℚ≥0) : ∀ᶠ i in τ.𝒰, (⌊(q * τ.N i : ℚ)⌋₊ : ℚ) = q * τ.N i := (dvd ⟨q.den, q.den_pos⟩).mono fun i ⟨n, e⟩ => by
   rw [show (q * τ.N i : ℚ) = (q.num * n : ℕ) by simp [e, ← mul_assoc, show (q * q.den : ℚ) = q.num from mod_cast q.mul_den_eq_num], Nat.floor_natCast]
-
-omit t in
-theorem short_floor (q : ℚ≥0) : Short τ.N fun i => ⌊(q * τ.N i : ℚ)⌋₊ :=
-  (Short.times ⌈(q : ℚ)⌉₊).mono fun _ => Nat.floor_le_of_le (by push_cast; gcongr; exact Nat.le_ceil _)
-
-def power (m : Var 𝓧 → ℚ≥0) (i : τ) : 𝓧.X.A := ∏ s, var s ^ ⌊(m s * τ.N i : ℚ)⌋₊
 
 theorem Fits.val {g} (h : Fits a m g) : ∀ᶠ i in τ.𝒰, g + ∑ s, ⌊(m s * τ.N i : ℚ)⌋₊ • hyper (t.standard.block s) = 𝓧.D.val a i := by
   filter_upwards [eventually_all.2 (t.val a), eventually_all.2 (eventually_floor <| m ·)] with i p q
@@ -118,10 +100,6 @@ theorem Fits.val {g} (h : Fits a m g) : ∀ᶠ i in τ.𝒰, g + ∑ s, ⌊(m s 
   · simp [Pi.single_apply, q, weight, sum_filter, sum_mul, eq_comm]
   rw [p, ← h.3]; cases e : t.moving k
   exacts [by simp [show weight m k = 0 from weight_apply.trans <| sum_eq_zero fun s i => by simp [h.1 s ((mem_filter.1 i).2 ▸ e)]], by simp [h.2 k e]]
-
-theorem Fits.mem {g} (h : Fits a m g) (k : f ∈ 𝓧.X.deg g) : 𝓧.C.deg a (f * power m ·) :=
-  ⟨((Digits.const f).mul (.finset_prod fun s _ => .power _ (short_floor _))).admissible .refl,
-    h.val.mono fun _ e => 𝓧.X.mul_mem k (SetLike.prod_mem_graded _ _ _ fun s _ => SetLike.pow_mem_graded _ (var_mem s)) e⟩
 
 def root (k : Block 𝓧) (ε : ℚ≥0) (s : Var 𝓧) : Roots 𝓧 := bif t.moving k then single (Pi.single s ε) 1 else single 0 (var s)
 
@@ -132,11 +110,6 @@ structure IsStep (k : Block 𝓧) (ε : ℚ≥0) (u : 𝓧.G) : Prop where
 namespace IsStep
 variable {u : 𝓧.G} (h : IsStep k ε u)
 include h
-
-theorem mem {s} (e : t.standard.block s = k) : root k ε s ∈ (graded 𝓧).deg u := by
-  cases m : t.moving k <;> simp only [root, m, cond]
-  · exact single_mem ((Fits.piece (g := hyper k) ⟨by simp, by simp; grind, by simp [h.1, h.2 m, Pi.single_apply]⟩).ge (e ▸ var_mem s))
-  exact single_mem ((Fits.piece (g := 0) ⟨by grind, by simp, by simp [h.1, e]⟩).ge 𝓧.X.one_mem)
 
 theorem val : ∀ᶠ i in τ.𝒰, 𝓧.D.val u i = ⌊(ε * (bif t.moving k then τ.N i else 1 : ℕ) : ℚ)⌋₊ • hyper k := by
   filter_upwards [eventually_all.2 (t.val u), eventually_floor ε] with i p q

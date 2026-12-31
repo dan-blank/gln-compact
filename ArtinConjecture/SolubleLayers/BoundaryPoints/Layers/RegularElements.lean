@@ -21,23 +21,6 @@ theorem N_θ (n : h ∈ Y.N) : D.g₀ * h * D.g₀⁻¹ ∈ Y.N := by
   refine (mem_N ⟨_, k⟩).2 ⟨(toAbsoluteGalois p).toMonoidHom.normal_ker.conj_mem h n.1 _, Y.isUnit_pol.mul_left_cancel ?_⟩
   simpa [((mem_N ⟨h, N_K n⟩).1 n).2] using Y.pol_eq ⟨h, N_K n⟩ ⟨_, k⟩ rfl
 
-variable (Y) in
-theorem N_mem : (Y.N : Set (𝔾 p)) ∈ nd 1 := by
-  have : Countable Qb := Set.countable_univ_iff.1
-    ((Algebraic.countable ℚ Qb).mono fun x _ => Algebra.IsAlgebraic.isAlgebraic x)
-  have a : ∀ᶠ y in nd (1 : 𝔾 p), ∀ x : Qb, toAbsoluteGalois p y ∈ MulAction.stabilizer GQ x := eventually_countable_forall.2 fun x =>
-    countableNhds_le_nhds _ (((stabilizer_isOpen_of_isIntegral (K := ℚ) x).preimage (toAbsoluteGalois p).continuous).mem_nhds (by simp))
-  have c : ContinuousAt (inK D.K.toSubgroup) 1 := Topology.IsInducing.subtypeVal.continuousAt_iff.2
-    (continuousAt_id.congr (eventually_of_mem D.K.mem_nhds_one fun x hx => (congrArg Subtype.val (inK_of_mem hx)).symm))
-  filter_upwards [a, countableNhds_le_nhds _ D.K.mem_nhds_one, (tendsto_countableNhds c).eventually (eventually_all.2 fun i =>
-    eventually_all.2 fun j => eventually_eq_of_isCont (Y.isRep.cont i j) _)] with y a k b
-  rw [inK_of_mem k, inK_of_mem (one_mem _)] at b
-  exact (mem_N ⟨y, k⟩).2 ⟨AlgEquiv.ext a, (Matrix.ext b).trans (map_one Y.ρ)⟩
-
-variable (Y) in
-theorem eventually_N (g : 𝔾 p) : ∀ᶠ y in nd g, y * g⁻¹ ∈ Y.N :=
-  tendsto_countableNhds (f := (· * g⁻¹)) (x := g) (by fun_prop) (by simpa using N_mem Y : (Y.N : Set (𝔾 p)) ∈ nd (g * g⁻¹))
-
 theorem regular_Ω (r : Y.Regular y) : y ∈ D.Ω := by
   obtain ⟨γ, k, h, n, rfl⟩ := r
   exact D.Ω_galois.conj_mem γ (D.K_le_F k) _ (mul_mem (N_Ω n) D.g₀_mem)
@@ -61,63 +44,5 @@ theorem exists_sq_eq_of_isProbe (h : Y.IsTestPrime q) : ∃ y ∈ q.w.D, y * D.g
   simp [eps_eq_one_of_toGQ_eq_one n.1, D.eps_g₀]
 
 variable {R : Type} [CommRing R] {f : Y.𝕋 →+* R}
-
-theorem rep_apply (hf : Y.Extends f) (g : L.G) : Y.rep L f g = Y.ρ.map (IsLocalization.lift hf) ⟨g, g.2.1⟩ := by
-  rw [Fam.rep, dif_pos hf]; rfl
-
-theorem ρ_N (j : Y.Loc →+* R) {h : D.GK} (n : ↑h ∈ Y.N) : Y.ρ.map j h = 1 := by simp [((mem_N h).1 n).2]
-
-theorem rep_N (hf : Y.Extends f) {h : L.G} (n : ↑h ∈ Y.N) : Y.rep L f h = 1 := (rep_apply L hf h).trans (ρ_N _ n)
-
-theorem rep_span (hf : Y.Extends f) (S : Submodule R (Matrix (ZMod p) (ZMod p) R))
-    (h : ∀ g : L.G, ↑g ∈ D.Ω → Y.rep L f g ∈ S) (A) : A ∈ S := by
-  have k : ∀ B : Matrix _ _ Y.Loc, B.map (IsLocalization.lift hf) ∈ S := fun B => by
-    induction (Y.span.ge trivial : B ∈ _) using Submodule.span_induction with
-    | mem B e => obtain ⟨g, hg, rfl⟩ := e; simpa [rep_apply L hf] using h ⟨g, mem_K L g.2 hg⟩ hg
-    | zero => simp
-    | add _ _ _ _ a b => rw [Matrix.map_add _ (map_add _)]; exact add_mem a b
-    | smul r _ _ a => convert S.smul_mem (IsLocalization.lift hf r) a; ext; simp
-  induction A using Matrix.induction_on with
-  | h_add _ _ a b => exact add_mem a b
-  | h_std_basis i j x => simpa using S.smul_mem x (k (single i j 1))
-
-theorem rep_line (hf : Y.Extends f) {φ : L.G} (e : ∃ γ ∈ D.K, ∃ h ∈ Y.N, φ = γ * (h * (D.g₀ * D.g₀)) * γ⁻¹) :
-    ↑φ ∈ D.Ω ∧ ∃ ℓ, IsLineMat 1 (Y.rep L f φ) ℓ 0 0 := by
-  obtain ⟨γ, k, h, n, e⟩ := e
-  refine ⟨e ▸ D.Ω_galois.conj_mem γ (D.K_le_F k) _ (mul_mem (N_Ω n) (mul_mem D.g₀_mem D.g₀_mem)), ?_⟩
-  obtain ⟨ℓ, l⟩ := Y.line
-  rw [inK_of_mem (isConj D).sq] at l
-  have l := (l.conj (P := Y.ρ ⟨γ, k⟩) (P' := Y.ρ ⟨γ, k⟩⁻¹) (by rw [← map_mul, inv_mul_cancel, map_one])).map
-    (IsLocalization.lift hf)
-  rw [mul_one, ← map_mul, mul_inv_cancel, map_one, Matrix.map_one _ (map_zero _) (map_one _), map_zero] at l
-  rw [rep_apply L hf, show (⟨φ, φ.2.1⟩ : D.GK) = ⟨γ, k⟩ * (⟨h, N_K n⟩ * ⟨_, (isConj D).sq⟩) * ⟨γ, k⟩⁻¹ from Subtype.ext e,
-    MatRep.map_apply, map_mul, map_mul, map_mul, ((mem_N ⟨h, N_K n⟩).1 n).2, one_mul]
-  exact ⟨_, l⟩
-
-open Polynomial in
-theorem line_root {ν : Type} [Fintype ν] [DecidableEq ν] {φ : Matrix ν ν R} {ℓ} (h : IsLineMat 1 φ ℓ 0 0) :
-    φ.charpolyRev.eval 1 = 0 ∧ IsUnit (φ.charpolyRev.derivative.eval 1) := by
-  obtain ⟨e, e1, e2⟩ := h.exists_fixed
-  have u := h.isUnit e1
-  have a : φ * vecMulVec e ℓ = vecMulVec e ℓ := by rw [mul_vecMulVec, e2]
-  have b : vecMulVec e ℓ * φ = vecMulVec e ℓ := by simp [vecMulVec_mul, h.vecMul_φ]
-  have c : vecMulVec e ℓ * vecMulVec e ℓ = vecMulVec e ℓ := by simp [vecMulVec_mul_vecMulVec, e1]
-  have d : (vecMulVec e ℓ).charpolyRev = 1 - X := by
-    rw [charpolyRev, vecMulVec_eq Unit, Matrix.map_mul, ← Matrix.smul_mul, det_one_sub_mul_comm, Matrix.mul_smul,
-      ← Matrix.map_mul, det_unique]
-    simp [-Matrix.map_mul, e1]
-  generalize vecMulVec e ℓ = P at *
-  have k : φ.charpolyRev = (1 - X) * (φ - P).charpolyRev := by
-    have z : P.map C * (φ - P).map C = 0 := by rw [← Matrix.map_mul, mul_sub, b, c]; simp
-    rw [← d, charpolyRev, charpolyRev, charpolyRev, ← det_mul]
-    simp only [mul_sub, sub_mul, mul_one, one_mul, smul_mul_smul_comm, z]
-    simp [Matrix.map_sub, smul_sub]
-  have v : (φ - P).charpolyRev.eval 1 = (1 - (φ - P)).det := by
-    rw [charpolyRev, ← coe_evalRingHom, RingHom.map_det, map_sub, map_one]
-    congr; ext; simp
-  have w : φ - 1 + (1 + 0 : R) • P = (1 - (φ - P)) * (P + P - 1) := by simp [mul_sub, sub_mul, mul_add, a, c]; abel
-  rw [w, isUnit_iff_isUnit_det, det_mul] at u
-  rw [k]
-  simpa [v] using isUnit_of_mul_isUnit_left u
 
 end ArtinSoluble.D.LayerAuxiliary

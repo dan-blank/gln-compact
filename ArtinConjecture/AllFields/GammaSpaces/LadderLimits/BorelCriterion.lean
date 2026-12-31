@@ -77,16 +77,4 @@ theorem borel_colim {F G : ℕ ⥤ ChainComplex (ModuleCat.{0} R) ℕ} {a : ∀ 
 
 variable {ι : Type} {U : Filter ι} {F G : ι → ChainComplex (ModuleCat.{0} R) ℕ}
 
-structure IsRed (U : Filter ι) (F : ι → ChainComplex (ModuleCat.{0} R) ℕ) (q : ∀ i, (∀ c, (F c).X i) →ₗ[R] K.X i) : Prop where
-  surj (i) : Function.Surjective (q i)
-  eq (i x y) : q i x = q i y ↔ ∀ᶠ c in U, x c = y c
-  d (i x) : K.d (i + 1) i (q _ x) = q i fun c => (F c).d (i + 1) i (x c)
-
-lemma IsRed.all {q} (h : IsRed (K := K) U F q) (N : ℕ) (x y : ∀ i c, (F c).X i) :
-    (∀ i ≤ N, q i (x i) = q i (y i)) ↔ ∀ᶠ c in U, ∀ i ≤ N, x i c = y i c := by
-  simp only [h.eq]; exact (Set.finite_Iic N).eventually_all.symm
-
-lemma IsRed.zero {q} (h : IsRed (K := K) U F q) (N : ℕ) (x : ∀ i c, (F c).X i) :
-    (∀ i ≤ N, q i (x i) = 0) ↔ ∀ᶠ c in U, ∀ i ≤ N, x i c = 0 := by simpa only [Pi.zero_apply, map_zero] using h.all N x 0
-
 end ArtinAllFields.GammaSpaceModel.Lim

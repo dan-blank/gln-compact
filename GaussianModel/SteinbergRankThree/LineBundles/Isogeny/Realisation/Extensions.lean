@@ -62,29 +62,6 @@ theorem Over.nonempty_limit [World L] [World L'] {𝒰 e} (Λ : ModelUltralimit 
 open Maass RankTwoForms ValuedField
 variable [Datum] {O : Origin} {S : O.Stretch} {𝒱 : Ultrafilter ℕ} (𝔊 : Ground S 𝒱)
 
-def toGround : PartialFieldEmb (constants S.L) 𝔊.K :=
-  (((𝔊.deep.hat.toPPoint ⊤).after (udiag 𝒱 S.L) fun _ _ _ => trivial).toPPoint _).toPartialFieldEmb fun _ _ _ _ x y =>
-    ((Emb.rk_eq ..).symm.trans ((𝔊.deep.hat.rk_eq _).symm.trans (congrArg rk (𝔊.deep.hat_sup x y)))).le
-
-def groundConstants : SubField 𝔊.K := (toGround 𝔊).toSitedFieldEmbedding.range
-
-theorem Over.nonempty_ground (W : Over (Neutral : Class O.L) t) : Nonempty (Over (groundConstants 𝔊).toClass t) :=
-  ⟨((W.nonempty_limit S.Λ).some.nonempty_lin (k := constants S.L)).some.map (toGround 𝔊).toSitedFieldEmbedding fun X _ => (SitedFieldEmbedding.range_apply _).2 ⟨X, rfl⟩⟩
-
 variable {𝔊}
-
-theorem test_groundConstants {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) {X θ} (h : groundConstants 𝔊 X) (p : 0 < θ) : test θ f X = rk (X.map f) := by
-  obtain ⟨X, rfl⟩ := (SitedFieldEmbedding.range_apply _).1 h
-  rw [← Hom.map_map, Emb.rk_eq]; exact 𝔊.test_neutral f ((constants S.L).incl_mem X) p
-
-theorem divisible_groundConstants {g : 𝔊.K.Map Unit Unit} (h : groundConstants 𝔊 g.graph) : Divisible 0 g := .of_forall_lt fun s n => by
-  have e {θ} (p : 0 < θ) : len ((lat g.graph).map .fst) (ball θ) = θ := by simpa [test, div_eq_one_iff_eq p.ne'] using test_groundConstants .fst h p
-  have l := (slope_len_ball ((lat g.graph).map .fst) (half_lt_self (neg_pos.2 n))).2
-  rw [e (by linarith), e (by linarith), div_self (by linarith)] at l
-  have x : ball (-s) ≤ (lat g.graph).map .fst := lead_eq_top.1 (eq_of_le_of_rk_le le_top (by simpa using l))
-  suffices g.act (ball (-s)) ≤ ball 0 by simpa [Divisible, ← act_twist] using (twist s).mono this
-  refine act_le_iff.2 fun _ n => (mem_preact _).2 ?_
-  obtain ⟨z, m, rfl⟩ := Lin.Sub.mem_map.1 (x n)
-  exact map_ball_le (f := .snd) _ (Lin.Sub.mem_map.2 ⟨z, m.2, .symm (by simpa [Lin.Map.mem_graph, Hom.map_graph] using m.1)⟩)
 
 end SteinbergRankThree.Isogeny

@@ -87,12 +87,6 @@ theorem h0_tr (g : G) (a : v.field A) : v.h0 (v.tr g A) = v.h0 A := Values.h0_tr
 theorem ht_tr (g : G) (a : v.field A) : v.ht (v.tr g A) = v.ht A := by unfold ht; rw [v.h0_tr g a, (v.tr g).rk_eq a]
 theorem subbundle_translate (g : G) (a : v.Subbundle₃ A) : v.Subbundle₃ (v.tr g A) := ⟨v.field_tr g a.1, by rw [v.h0_tr g a.1, (v.tr g).rk_eq a.1]; exact a.2⟩
 
-theorem exists_of_family {l : Filter P} [l.NeBot] (le : l ≤ far G P) {A : P → Ω.Sub ι} {R : Set Site} {r h : ℝ} (c : R.Countable)
-    (a : ∀ᶠ y in l, On R (A y) ∧ rk (A y) = r)
-    (s : ∃ᶠ w in atTop, ∀ η > 0, ∃ T ∈ v.frames, ∃ S, T.width = w ∧ Disjoint T.sites R ∧ v.const S ∧ S ≤ (T.K 0).pow ι ∧
-      w * r - h - η ≤ rk S / T.unit ∧ ∃ᶠ β in thin G, ∀ᶠ y in l, T.jets (β.about y) S (A y) ≤ η * β.mass) :
-    ∃ B, v.Subbundle₃ B ∧ v.ht B ≤ h ∧ On R B ∧ Tendsto (fun y => dist (v.val y B) (A y)) l (𝓝 0) := Values.exists_of_family v le c a s
-
 end Var
 
 variable [IsRich Ω]

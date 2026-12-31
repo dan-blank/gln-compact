@@ -176,29 +176,6 @@ theorem LeafAt.nonempty_maps (a : F.LeafAt l pt x) {g : F.coords} {t G} (lim : T
   · refine (norm_add_le_of_le ((size ..).2 (p.mono short_subset)).1 (norm_add_le_of_le ((size ..).2 (q.mono short_subset)).2
       (((norm_smul t _).trans_le (mul_le_of_le_one_left (norm_nonneg _) ht)).trans ((size (m + 2) ..).1 (r.mono short_subset))))).trans_eq (by ring)
 
-theorem Maps.computes {g K} {u : Fin m → P → ℝ} {k : Fin m → Fn n} (M : F.Maps l pt x g K) (h : ∀ i, F.Reads l pt (u i) (k i)) :
-    M.Φ (hessProd k x) = F.cls l (∏ i, X (u i)) := by simpa using M.even 1 h
-
-variable (F l pt) in
-inductive Length (x : Point n) (m : ℕ) : ExteriorFockSpace (Idx n) → ℝ → Prop
-  | zero : Length x m 0 0
-  | prod {u : Fin m → P → ℝ} {k : Fin m → Fn n} (a : ℝ) : (∀ i, F.Reads l pt (u i) (k i)) → (∀ i, F.Above l 1 (u i) ∧ F.Above l 1 (-u i)) →
-    Length x m (a • hessProd k x) |a|
-  | add {v w a b c} : Length x m v a → Length x m w b → a + b ≤ c → Length x m (v + w) c
-
-theorem Length.norm_le {g K w c} (h : F.Length l pt x (m + 1) w c) (M : F.Maps l pt x g K) : ‖M.Φ w‖ ≤ c * F.K ^ (m + 1) := by
-  induction h with
-  | zero => simp
-  | prod a r d =>
-    rw [map_smul, M.computes r, norm_smul, map_prod]
-    refine mul_le_mul_of_nonneg_left ((Finset.norm_prod_le' _ Finset.univ_nonempty _).trans ?_) (abs_nonneg a)
-    rw [← Fin.prod_const]
-    gcongr with i
-    simpa using norm_X_le (r i).1 one_pos (d i).1 (d i).2
-  | add _ _ le p q =>
-    rw [map_add]
-    exact (norm_add_le_of_le p q).trans (by rw [← add_mul]; exact mul_le_mul_of_nonneg_right le (pow_pos F.K_pos _).le)
-
 end Setup
 
 end FormsAsCovers.Infinity.Norm

@@ -42,8 +42,6 @@ def Bound (g M : ℕ) (C : ℕ → ℕ → ℕ) (κ : ℕ) : Prop :=
     ∀ δ D e K, 0 < e → IsFiniteOverPurelyTranscendental D K → CutBy K M δ V →
       OptimalSubvarietiesBounded Γ K M (C δ e * (D : ℝ) ^ (1 / (e : ℝ))) ((C δ 1 * D : ℝ) ^ κ) V
 
-def Uniform : Prop := ∀ g, Lev fun M => ∃ C κ, Bound g M C κ
-
 def lev (g : ℕ) : ℕ := (ack 5 (g + 99)).factorial
 def kap (M : ℕ) : ℕ := ack 5 (M + 999)
 def SiegelTowerBound (g M δ e : ℕ) : ℕ := powerTower (16 * g ^ 4 + 40) (δ + e + kap M)

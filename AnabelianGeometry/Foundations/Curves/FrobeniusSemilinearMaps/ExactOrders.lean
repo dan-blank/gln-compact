@@ -6,7 +6,9 @@ import AnabelianGeometry.Foundations.LFunctions.GeometricTower.PlaceFibres
 import AnabelianGeometry.Foundations.Curves.WeightPushforward.FrobeniusOnConstants
 import AnabelianGeometry.Foundations.GaloisRepresentations.GeometricTower.GeometricSubgroup
 import AnabelianGeometry.Foundations.LFunctions.GeometricTower.FrobeniusExistence
-import AnabelianGeometry.Foundations.Valuations.FrobeniusBasis.Coordinates
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.PsiOperator
+import AnabelianGeometry.Foundations.Valuations.FrobeniusBasis.FrobeniusSpace
+import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 
 noncomputable section
 

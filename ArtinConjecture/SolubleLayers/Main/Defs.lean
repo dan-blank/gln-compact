@@ -163,11 +163,6 @@ def Model.Crystalline (P : Ideal AlgebraicIntegers₃) : Prop :=
     (∀ s (h : ofAbsGaloisRat B.p s ∈ M.S.K) (i j : Fin B.p), (r' s).val i j = r ⟨_, h⟩ (i : ℕ) (j : ℕ)) →
     ArtinGalois.Loc.CrysAAt c.Ep A G.D.K P r'
 
-structure Model.Reciprocity : Prop where
-  imports : R.Imports M.Y
-  r01 : R.Statement M.Y
-  measures : M.X.HasMeasures
-
 end Ground
 
 variable (B) in

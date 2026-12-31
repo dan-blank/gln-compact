@@ -201,8 +201,6 @@ theorem Rep.congruent {p : ℕ} (hx : Rep x ξ) (hy : Rep y η)
     (hz.tendsto_pair (hy.smul _) _) ((same P eq).mono fun i h => ?_)
   simp only [← smul_comm (ram P) (i.N : ℝ≥0), h]
 
-theorem IsCentredLimit.zero : IsCentredLimit (0 : Cone X) := ⟨_, .zero, fun _ => inferInstance⟩
-
 theorem IsCentredLimit.smul (c : ℝ≥0) : IsCentredLimit ξ → IsCentredLimit (c • ξ)
   | ⟨_, hx, _⟩ => ⟨_, hx.smul c, fun _ => inferInstance⟩
 

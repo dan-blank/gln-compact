@@ -46,9 +46,6 @@ theorem val_mul_le {c d} (hx : ∀ i j, Valued.v ((x i j).2 v) ≤ c) (hy : ∀ 
 theorem val_mul_le_left {c} (hx : ∀ i j, Divides v 0 (x i j)) (hy : ∀ i j, Valued.v ((y i j).2 v) ≤ c) (i j) :
     Valued.v (((x * y) i j).2 v) ≤ c := (val_mul_le hx hy i j).trans_eq (by simp)
 
-theorem val_mul_le_right {c} (hx : ∀ i j, Valued.v ((x i j).2 v) ≤ c) (hy : ∀ i j, Divides v 0 (y i j)) (i j) :
-    Valued.v (((x * y) i j).2 v) ≤ c := (val_mul_le hx hy i j).trans_eq (by simp)
-
 theorem val_det_inv_mul (a : G k n) (v : Place k) : Valued.v (a⁻¹.1.det.2 v) * Valued.v (a.1.det.2 v) = 1 := by
   rw [← map_mul, ← fin_mul_apply, ← Prod.snd_mul, det_inv_mul]
   simp
@@ -91,9 +88,6 @@ theorem norm_det_of_mem_maximalCompact (h : κ ∈ Kmax k n) : ‖κ.1.det.1‖ 
   rw [show κ.1.det.1 = (infPart κ).1.det from (RingHom.fst _ _).map_det κ.1]
   exact CStarRing.norm_of_mem_unitary (Matrix.det_of_mem_unitary h.1)
 
-theorem atInfinity_mem_maximalCompact_iff {a : GL (Fin n) ℂ} : atInfinity a ∈ Kmax k n ↔ a.1 ∈ Matrix.unitaryGroup (Fin n) ℂ :=
-  ⟨And.left, fun h => ⟨h, fun v => (hasOrder_one v).of_agree (atInfinity_mem_At a _ (by simp))⟩⟩
-
 namespace Grp
 
 variable (n) in
@@ -109,11 +103,6 @@ def near (v : Place k) (c : WithZero (Multiplicative ℤ)) : Subgroup (G k n) wh
 
 theorem near_of_agree {c} (ha : a ∈ near n v c) (h : Agree b a (some v)) : b ∈ near n v c :=
   ⟨ha.1.of_agree h, fun i j => by simpa [h i j] using ha.2 i j⟩
-
-theorem conj_mem_near {c} (hκ : HasOrder κ v 0) (h : g ∈ near n v c) : κ * g * κ⁻¹ ∈ near n v c := by
-  refine ⟨(hκ.mul h.1).mul hκ.inv, ?_⟩
-  rw [show (κ * g * κ⁻¹).1 - 1 = κ.1 * (g.1 - 1) * κ⁻¹.1 by rw [mul_sub, sub_mul, mul_one, Units.mul_inv]; rfl]
-  exact val_mul_le_right (val_mul_le_left hκ.1 h.2) hκ.inv.1
 
 theorem near_mono {c d} (h : c ≤ d) : near n v c ≤ near n v d := fun _ hg => ⟨hg.1, fun i j => (hg.2 i j).trans h⟩
 
@@ -139,8 +128,6 @@ theorem Grp.mem_Cong {S e} :
   · exact h.2 v hv
   · exact near_of_agree (one_mem _) (h.1 _ (by simpa using hv))
 
-theorem coe_Cong (S e) : (Cong k n S e : Set (G k n)) = congruence n S e := rfl
-
 theorem Cong_mono {S S' e e'} (h : S ⊆ S') (he : ∀ v ∈ S, e' v ≤ e v) : Cong k n S e ≤ Cong k n S' e' := by
   refine fun g hg => ⟨At_mono (Set.image_mono h) hg.1, fun v => ?_⟩
   by_cases hv : v ∈ S
@@ -154,21 +141,11 @@ theorem mem_Cong_zero {S} : g ∈ Cong k n S 0 ↔ g ∈ SubgroupAtPlaces k n (s
   Grp.mem_Cong.trans (and_congr_right' (forall₂_congr fun _ _ => ⟨And.left, fun h => near_mono (by simp) (mem_near_one h)⟩))
 
 theorem mem_Cong_single : g ∈ Cong k n {v} 0 ↔ g ∈ SubgroupAtPlaces k n {some v} ∧ HasOrder g v 0 := by simp [mem_Cong_zero]
-theorem principalCongruence_le_maximalCompact (q) : PrincipalCongruenceAdelic k n q ≤ Kmax k n := fun g h => ⟨by simp [h.1], h.2.1⟩
-
 theorem principalCongruenceAdelic_mono {q q'} (h : q ∣ q') : PrincipalCongruenceAdelic k n q' ≤ PrincipalCongruenceAdelic k n q := fun _ hg =>
   ⟨hg.1, hg.2.1, fun i j => (hg.2.2 i j).of_dvd h⟩
 
-theorem conj_mem_principalCongruenceAdelic {q} (hκ : ∀ v, HasOrder κ v 0) (h : g ∈ PrincipalCongruenceAdelic k n q) : κ * g * κ⁻¹ ∈ PrincipalCongruenceAdelic k n q :=
-  Grp.mem_principalCongruenceAdelic.2 ⟨by simp [h.1], fun v => conj_mem_near (hκ v) ((Grp.mem_principalCongruenceAdelic.1 h).2 v)⟩
-
 theorem Grp.mem_At_some : g ∈ SubgroupAtPlaces k n (some '' .univ) ↔ infPart g = 1 := by
   rw [← mem_At_finite_iff, show some '' (.univ : Set (Place k)) = {none}ᶜ by ext (_ | _) <;> simp]
-
-theorem principalCongruenceAdelic_eq_Cong {q : ℕ} {e : Place k → ℕ} (h : ∀ v, Valued.v ((q : Adele k).2 v) = WithZero.exp (-e v : ℤ)) :
-    PrincipalCongruenceAdelic k n q = Cong k n .univ e := by
-  ext g
-  simp only [Grp.mem_principalCongruenceAdelic, Grp.mem_Cong, mem_At_some, h, Set.mem_univ, true_imp_iff]
 
 theorem Cong_le_principalCongruenceAdelic {S e} {q : ℕ} (h : ∀ v ∈ S, ¬below v ∣ q) : Cong k n S e ≤ PrincipalCongruenceAdelic k n q := by
   refine fun g hg => Grp.mem_principalCongruenceAdelic.2 ⟨infPart_of_mem_Cong hg, fun v => ?_⟩

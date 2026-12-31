@@ -44,10 +44,6 @@ structure IsTateRepresentation (ϑ : (n ⊕ n → ℚ_[p]) → AlgebraicClosure 
   tendsto : Tendsto ρ (𝓝 1) (𝓝 1)
   apply : ∀ᶠ σ in 𝓝 1, ∀ y, (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (ϑ y) = ϑ (act (ρ σ) y)
 
-def TateRepresentation : Prop :=
-  ∀ (ι : AlgebraicClosure ℚ →+* ℂ) (ψ : ℚ_[p] → ℂ) (ϑ : (n ⊕ n → ℚ_[p]) → AlgebraicClosure ℚ),
-    IsThetaNull ψ (ι ∘ ϑ) → ∃ ρ, IsTateRepresentation ϑ ρ
-
 def Faltings : Prop :=
   ∀ (ι : AlgebraicClosure ℚ →+* ℂ) (ψ ψ' : ℚ_[p] → ℂ) (ϑ : (n ⊕ n → ℚ_[p]) → AlgebraicClosure ℚ)
     (ϑ' : (n' ⊕ n' → ℚ_[p]) → AlgebraicClosure ℚ) τ u τ' u' ρ ρ' (φ : Matrix (n' ⊕ n') (n ⊕ n) ℤ_[p]),

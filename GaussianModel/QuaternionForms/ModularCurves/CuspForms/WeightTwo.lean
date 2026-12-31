@@ -66,20 +66,6 @@ def cusp (N : ℕ) : Submodule ℂ (ℍ → ℂ) where
   add_mem' h k := ⟨add_mem h.1 k.1, fun γ hγ => by rw [map_add, h.2 γ hγ, k.2 γ hγ]⟩
   smul_mem' c _ h := ⟨tame.smul_mem c h.1, fun γ hγ => by rw [map_smul, h.2 γ hγ]⟩
 
-def toCuspForm [NeZero N] (hf : f ∈ cusp N) : CuspForm (Gamma0 N) 2 where
-  toFun := f
-  slash_action_eq' := by
-    rintro _ ⟨γ, h, rfl⟩
-    rw [← gl_coe, ← sl_eq (by simp), hf.2 _ (.of_det γ.2 ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 (Gamma0_mem.1 h)))]
-  holo' := hf.1.1
-  zero_at_cusps' hc := by
-    rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z] at hc
-    refine (OnePoint.isZeroAt_iff_forall_SL2Z hc).2 fun γ _ => ?_
-    have := tame_zero (sl_tame hf.1 (A := γ.1) (by simp))
-    rwa [sl_eq (by simp), gl_coe] at this
-
-def hecke (N q : ℕ) : Module.End ℂ (ℍ → ℂ) := ∑ i ∈ cosets N q, sl (heckeMatrix q i)
-
 abbrev up (p : ℕ) := sl (heckeMatrix p none)
 
 theorem IsAtkinLehnerMatrix.mul (hA : IsAtkinLehnerMatrix (M * p) M A) (hB : IsAtkinLehnerMatrix (M * p) p B) : IsAtkinLehnerMatrix (M * p) (M * p) (A * B) := by

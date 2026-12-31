@@ -50,10 +50,6 @@ theorem tendsto_proj_iUnion {ι : Type*} [SemilatticeSup ι] [Nonempty ι] {K : 
     (hK : Monotone K) (x : X) : IsClosedConvexNonempty (closure (⋃ n, K n)) ∧
       Tendsto (fun n => proj (K n) x) atTop (𝓝 (proj (closure (⋃ n, K n)) x)) :=
   ⟨Barycenters.cconv_closure_iUnion h hK, Barycenters.tendsto_proj_iUnion h hK x⟩
-theorem exists_fixed_mem {G : Type*} [Group G] [MulAction G X] [IsIsometricSMul G X] {K : Set X} (hK : IsClosedConvexNonempty K)
-    (x : X) (r : ℝ) (hx : ∀ g : G, g • x ∈ K) (h : ∀ g : G, dist (g • x) x ≤ r) :
-    ∃ p ∈ K, (∀ g : G, g • p = p) ∧ dist p x ≤ r :=
-  Barycenters.exists_fixed_mem hK x r hx h
 section Bary
 variable [Nonempty X] {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x : ι → X) (h0 : ∀ i ∈ s, 0 ≤ w i)
   (h1 : ∑ i ∈ s, w i = 1)

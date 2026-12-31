@@ -28,10 +28,6 @@ structure Base (K : Type) [Field K] [NumberField K] (p : ℕ) where
 section Form
 variable (X : CMConjugation K) {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
 def h (x y : Fin n → K) : K := ∑ i, ∑ j, x i * A i j * X.c (y j)
-structure Positive : Prop where
-  herm : ∀ i j, X.c (A j i) = A i j
-  nondeg : A.det ≠ 0
-  pos : ∀ τ, OverReal X τ → ∀ x, x ≠ 0 → 0 < (τ (h X A x x)).re
 def U : Subgroup (GL (Fin n) K) where
   carrier := {g | ∀ x y, h X A (g.1 *ᵥ x) (g.1 *ᵥ y) = h X A x y}
   one_mem' := by simp

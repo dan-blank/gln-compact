@@ -159,28 +159,6 @@ include h hk
 theorem apply_conj {γ : D.GK} (hγ : γ ∈ InducedSubgroupH D) (g : D.GK) (i : I) : k i (g * γ * g⁻¹) = ρ i g *ᵥ k i γ :=
   Density.cocycle_conj (ρ := (ρ i).lin) (cocycle_mul (hk i)) (LinearMap.ext (by simp [(h i).H γ hγ])) g
 
-theorem mul_mem_values (g : D.GK) {j} {x : I → B} (hx : x ∈ values C k j) :
-    (fun i => (ν g : B) * algebraMap C.κ B (D.branch C.κ (b i) g)) * x ∈ values C k j := by
-  refine (span_le (p := (values C k j).comap (LinearMap.mulLeft C.κ _))).mpr ?_ hx
-  rintro _ ⟨γ, rfl⟩
-  let Φ : Matrix (ZMod p) (ZMod p) C.κ →ₗ[C.κ] I → B := ∑ a, (entryLinearMap C.κ C.κ j a ∘ₗ LinearMap.mulLeft C.κ (P.U false g)).smulRight
-    fun i => ν g * algebraMap C.κ B (D.branch C.κ (b i) g) * k i γ a
-  have e : ∀ y i, Φ (P.U false y) i = ∑ a, P.U false (g * y) j a • (ν g * algebraMap C.κ B (D.branch C.κ (b i) g) * k i γ a) := by simp [Φ]
-  have : ⊤ ≤ (values C k j).comap Φ := by
-    rw [← P.span_U false, span_le]
-    rintro _ ⟨y, rfl⟩
-    refine subset_span ⟨⟨g * y * γ * (g * y)⁻¹, conj_mem_commutatorKernelV (g * y).2 γ.2⟩, funext fun i => ?_⟩
-    simp only []
-    rw [e, apply_conj h hk γ.2, (h i).eq, U_eq, U_eq, map_mul ν, (h i).triv y y.2.1, map_mul (D.branch _ (b i)), D.branch_Kω _ y.2.2]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    simp only [Matrix.smul_apply, Matrix.map_apply]
-    simp [Algebra.smul_def]; ring
-  have := this (mem_top (x := P.U false g⁻¹))
-  rw [SetLike.mem_coe, mem_comap] at *
-  convert this using 1
-  ext i
-  rw [e, mul_inv_cancel]; simp [one_apply]
-
 theorem exists_bilinear {M : Type} [AddCommGroup M] [Module C.κ M] [FiniteDimensional C.κ M] (β : (I → B) →ₗ[C.κ] (I → B) →ₗ[C.κ] M)
     (hT : IsPrimeSet D.K T) (hF : Bdd F) : ∃ (n : ℕ) (z : Fin n → Place p), P.Tests F z ∧
       ∀ x y, (∀ j, x ∈ values C k j) → (∀ j, y ∈ values C k j) →
@@ -208,23 +186,6 @@ theorem exists_bilinear {M : Type} [AddCommGroup M] [Module C.κ M] [FiniteDimen
 end
 
 variable (P)
-
-theorem exists_detect (hF : Bdd F) : ∃ (σ : Type) (_ : Fintype σ) (z : σ → Place p), P.Tests F z ∧
-    ∀ b d : Bool, (cond d ((P.U b).tate P.A) (P.U b)).Detects P.A P.S (marks C z) (rows C C.κ z) := by
-  let ρ := fun x : Bool × Bool => cond x.2 ((P.U x.1).tate P.A) (P.U x.1)
-  have hs : ∀ x, Density.SahLemmaHypotheses (ρ x).lin (InducedSubgroupH D) := by rintro ⟨b, _ | _⟩; exacts [(P.sah_lin_and_sah_tate_lin b).1, (P.sah_lin_and_sah_tate_lin b).2]
-  have : ∀ x, FiniteDimensional C.κ ((ρ x).cocycles P.A P.S) := fun x =>
-    Bundle.finiteDim D.K_le_E P.level (by obtain ⟨b, _ | _⟩ := x; exacts [P.isRep b, (P.isRep b).tate P.level.pPlaces_subset]) le_rfl
-  choose n γ hγ using fun x => exists_finite_span (κ := C.κ) (M := Module.Dual C.κ ((ρ x).cocycles P.A P.S))
-    fun γ : InducedSubgroupH D => (⟨⟨fun k => k.1 γ (idx C P.z₀), fun _ _ => rfl⟩, fun _ _ => rfl⟩ + (fz C P.z₀).domRestrict _)
-  obtain ⟨z, hz, e⟩ := P.exists_test_lines C.κ (fun s : Σ x, Fin (n x) => γ s.1 s.2) P.level.toIsPrimeSet hF
-  refine ⟨_, inferInstance, z, hz, fun b d k hk h0 => by_contra fun hn => ?_⟩
-  replace e := e (ρ (b, d)) (fun γ h => ext_of_mulVec_single fun i => by rw [one_mulVec]; exact LinearMap.congr_fun ((hs _).trivial γ h) _) k hk
-  have key : ∀ γ : InducedSubgroupH D, k γ (idx C P.z₀) + fz C P.z₀ k = 0 := fun δ =>
-    (span_le (p := LinearMap.ker (Module.Dual.eval C.κ ((ρ (b, d)).cocycles P.A P.S) ⟨k, hk⟩))).mpr
-      (by rintro _ ⟨s, rfl⟩; exact (e ⟨_, s⟩).1.symm.trans (by simpa [fz_apply] using h0 ⟨_, s⟩)) (hγ (b, d) δ)
-  obtain ⟨δ, hδ, h⟩ := (hs (b, d)).exists_ne_zero (cocycle_mul hk) hn (ℓ := LinearMap.proj (idx C P.z₀)) fun e => one_ne_zero (LinearMap.congr_fun e 1)
-  exact h (by simpa [show k 1 = 0 by simpa using cocycle_mul hk 1 1] using (key ⟨δ, hδ⟩).trans (key 1).symm)
 
 theorem exists_probe_ne_zero {k} (hk : k ∈ (P.U b).cocycles P.A P.S) (h0 : k ∉ LinearMap.range (cobd (P.U b).lin)) (hF : Bdd F) :
     ∃ q : D.Probe, New F q.w ∧ P.PassesThroughLine b q.w ∧ fz C q.w k ≠ 0 := by

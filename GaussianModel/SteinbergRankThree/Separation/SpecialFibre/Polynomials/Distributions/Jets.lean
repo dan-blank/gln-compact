@@ -49,7 +49,4 @@ theorem one_sub_rk_null (p : 0 < w) : 1 - rk (T.null z w) ≤ (mass T.thick)⁻�
     refine T.act_comm hz R d _ _ (Finset.disjoint_right.2 (Finset.forall_mem_image.2 fun s a b => ?_)) k k'
     exact Finset.disjoint_left.1 d' a (n s (l (by simp [a])) (l (by simp [b])))
 
-theorem isPoly_act (h : IsPolyMatrix z w f) (_ : 0 < w) : (T.jets hz g).IsPoly w (T.act z R d f) :=
-  ⟨Subring.subset_closure (.inl ⟨ι, ‹_›, R, d, f, w, h, rfl⟩), T.act_mem_proj hz g R d h, fun _ => T.act_mem_null hz R d h⟩
-
 end SteinbergRankThree.Separation.JetDual

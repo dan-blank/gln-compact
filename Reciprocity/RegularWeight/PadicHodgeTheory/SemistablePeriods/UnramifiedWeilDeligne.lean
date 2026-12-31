@@ -378,7 +378,6 @@ theorem jordan_rkLe_iff_and_rank_map_pow_eq_rkJ : ∀ (F : Type) [Field F] [Char
       ∀ i, ((J.map (Int.castRingHom F)) ^ i).rank = rkJ J i :=
   NilpotentIntegralJordanForm.rkLe_iff_rank_pow_le_and_rank_map_pow
 
-example (x : T.WeilDeligneLaws p) : T.WeilDeligneLaws p := ⟨x.ex, x.uq, x.conj, x.str, x.sst, wd_tens, wd_sum, wd_dual, jordan_rkLe_iff_and_rank_map_pow_eq_rkJ⟩
 end
 end SemistableCompatibility
 end

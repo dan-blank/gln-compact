@@ -1,6 +1,7 @@
 import GaussianModel.RationalPoints.Construction.Family.Grids
 import GaussianModel.RationalPoints.Construction.Family.Twist
-import GaussianModel.RationalPoints.Construction.Family.Probes
+import GaussianModel.RationalPoints.Construction.Family.Probe.Degree
+import GaussianModel.RationalPoints.Construction.Family.Probe.Grid
 import GaussianModel.RationalPoints.Construction.Peeling.SectionDegrees
 
 noncomputable section

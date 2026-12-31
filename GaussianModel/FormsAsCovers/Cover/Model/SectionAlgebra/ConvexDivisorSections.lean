@@ -97,13 +97,6 @@ instance : Nonempty (𝒜.Seq o) := (exists_seq o 𝒜 (Classical.arbitrary _)).
 
 instance : IsDirectedOrder (𝒜.Seq o) := ⟨fun A B => let ⟨X, a, b⟩ := exists_ge_ge A.1 B.1; (exists_seq o 𝒜 X).imp fun _ l => ⟨a.trans l, b.trans l⟩⟩
 
-theorem eventually_has {t : Set (P → ℝ)} (c : t.Countable) (sub : t ⊆ units P) : ∀ᶠ X : 𝒜.Seq o in atTop, ∀ u ∈ t, ∀ᶠ n in late, (stages o X.1 n).Has u :=
-  let ⟨A, h⟩ := exists_has o 𝒜 c sub; let ⟨B, l⟩ := exists_seq o 𝒜 A
-  (eventually_ge_atTop B).mono fun X k => h X (.of_forall (l.trans k))
-
-theorem eventually_near (c : IsConvex D) : ∀ᶠ X : 𝒜.Seq o in atTop, ∃ Q, Stage.Near (stages o X.1) D Q :=
-  let ⟨_, sub, count, near⟩ := exists_near (K := K) c; (eventually_has o 𝒜 count sub).mono fun _ => near _
-
 variable {o 𝒜}
 
 abbrev Seq.tower (X : 𝒜.Seq o) : Tower K (d + 1) P := Stage.tower _ X.2

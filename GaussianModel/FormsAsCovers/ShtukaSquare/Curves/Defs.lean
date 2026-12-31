@@ -50,8 +50,6 @@ def share₂ (Λ : E) (a b : V n) : ℝ := length η (J.K a ⊔ J'.K b) Λ / (J.
 def Sound (ν : Measure (V n)) : Prop :=
   ∀ Z Λ, On J.frame.sitesᶜ Z → IsLattice (J.N ⊓ Z) Λ → length η ⊥ Λ / rk J.N - δ * rk Z ≤ ∫ a, J.share η Λ a ∂ν
 
-def Even : Prop := ∀ Z Λ, On J.frame.sitesᶜ Z → IsLattice (J.N ⊓ Z) Λ → ∃ m, TranslateVolumeLe B M {a | δ * rk Z < |J.share η Λ a - m|}
-
 def Even₂ : Prop := ∀ Z Λ, On (J.frame.sites ∪ J'.frame.sites)ᶜ Z → IsLattice (J.N ⊓ J'.N ⊓ Z) Λ → ∀ d,
   ∃ m, TranslateVolumeLe B M {a | δ * rk Z < |J.share₂ J' η Λ a (a + d) - m|}
 

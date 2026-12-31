@@ -1,4 +1,6 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Birational.FractionMapStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.Birational.FieldTowers
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.BigImage.TowerDefs
+import AnabelianGeometry.ProPGrothendieckConjecture.Birational.SubnormalStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaFreeGroups.NumberFieldCase
 
 noncomputable section

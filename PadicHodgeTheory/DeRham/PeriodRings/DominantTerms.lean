@@ -27,8 +27,6 @@ def Sim (a b : K) : Prop := ‖a - b‖ < ‖b‖
 
 theorem Sim.ne_zero {a b : K} (h : Sim a b) : b ≠ 0 := norm_pos_iff.1 ((norm_nonneg _).trans_lt h)
 
-theorem Sim.refl {a : K} (h : a ≠ 0) : Sim a a := by simpa [Sim] using h
-
 theorem Sim.mul_left {a b c : K} (h : Sim a b) (hc : c ≠ 0) : Sim (c * a) (c * b) := by
   unfold Sim at *
   rw [← mul_sub, norm_mul, norm_mul]

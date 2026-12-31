@@ -1,7 +1,8 @@
 import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Ideals.LocalProportions
 import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.NumericalClasses.DiskantInequality
 import GaussianModel.RankTwo.Multipliers.Nagata.HammingIdeal
-import GaussianModel.RankTwo.Multipliers.Balls.Main
+import GaussianModel.RankTwo.Multipliers.Balls.Generic.Main
+import GaussianModel.RankTwo.Multipliers.Balls.Gauss.Main
 
 namespace RankTwoForms.Hybrid
 open GaussianFoundations GaussianFoundations.Galois Maass Filter Topology SubsystemClass

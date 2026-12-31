@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ThickLeaves.WeightStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ThickLeaves.Statements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.BlocksAndHolonomy.DifferentialModuleDefs
 
 namespace AbsoluteGrothendieck.HolonomyTower

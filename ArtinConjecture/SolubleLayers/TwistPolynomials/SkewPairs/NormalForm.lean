@@ -137,17 +137,6 @@ theorem exists_psi (h2 : (2 : K) ≠ 0) (hc : Involutive c) {r} (n : ℕ) (hr : 
   · ext; simp [hP]; ring
   · simp
 
-theorem represents (h2 : (2 : K) ≠ 0) {M : Matrix κ κ K} {N : Matrix ι ι K} (hM : Mᵀ = -M) (hN : Nᵀ = -N)
-    (h : N.rank ≤ M.rank) : ∃ Q : Matrix ι κ K, Q * M * Qᵀ = N := by
-  obtain ⟨n, hn⟩ := rank_even h2 (fun _ => rfl) (alt_iff.2 hM)
-  obtain ⟨P', rfl⟩ := normal h2 n hN (by omega)
-  obtain ⟨P, rfl⟩ := normal h2 n hM (by omega)
-  obtain ⟨L, hL⟩ := left_inv (P := P) <| by
-    simpa [two_mul] using hn.ge.trans ((rank_mul_le_left _ _).trans (rank_mul_le_left _ _))
-  refine ⟨P' * L, ?_⟩
-  calc _ = P' * (L * P) * J (Fin n) K * (P' * (L * P))ᵀ := by simp [Matrix.mul_assoc]
-    _ = _ := by rw [hL, Matrix.mul_one]
-
 def extendMatrixByZero (f : κ → ι) (M : Matrix κ κ K) : Matrix ι ι K :=
   (1 : Matrix ι ι K).submatrix id f * M * ((1 : Matrix ι ι K).submatrix id f)ᵀ
 

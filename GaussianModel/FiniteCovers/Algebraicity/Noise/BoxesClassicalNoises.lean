@@ -137,9 +137,6 @@ theorem Receives.pull {f : A.Hom B} {Z : φ.State B} (h : Y.Receives s) (k : Z.R
   rw [e, Flag.mor_inl] at this
   simpa using this
 
-theorem Receives.inf (h : Y.Receives s) (k : Z.Receives s) : (Y ⊓ Z).Receives s := by
-  simpa using h.pull (f := .id A) (by simpa using k)
-
 theorem Receives.sum {J : I → Type} [∀ i, Nonempty (J i)] {T : ∀ i, Finset (J i)} (few : I.Tame fun i => (T i).card)
     {s : ∀ i, J i → Set (A i)} (h : ∀ j : ∀ i, J i, (∀ᶠ i in I.𝒰, j i ∈ T i) → Y.Receives fun i => s i (j i)) :
     Y.Receives fun i => ∑ j ∈ T i, s i j := fun Ω f m => by

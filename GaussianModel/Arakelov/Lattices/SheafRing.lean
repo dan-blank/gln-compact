@@ -170,10 +170,4 @@ theorem add : Colon N X x G → Colon N X x' G → Colon N X (x + x') G
 
 end Colon
 
-namespace AdditiveSheafSize
-variable (μ : AdditiveSheafSize) {r : ℝ≥0∞}
-
-def size (N P : Submodule Arrows M) : ℝ≥0∞ := ⨆ (ι : Type) (_ : Finite ι) (X : L.Sheaf ι) (x ∈ N), ⨅ (G) (_ : Colon P X x G), μ.of X G
-
-end AdditiveSheafSize
 end Arakelov.Lattice

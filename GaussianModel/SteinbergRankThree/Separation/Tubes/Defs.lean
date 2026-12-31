@@ -29,8 +29,5 @@ structure Tubes (B : 𝓜.Fn.Sub Unit) (a : ℝ) (O : Set G) : Prop where
       (∀ X ∈ 𝓜.v.regular, red (x (𝓜.act φ X)) = red (x (𝓜.v.act (G.toGt γ) X))) →
       (∀ X ∈ 𝓜.v.regular, red (y (𝓜.act φ X)) = red (y (𝓜.v.act (G.toGt γ') X))) → IsConj (G.realPart γ) (G.realPart γ')
 
-def HasTubes : Prop := ∃ V ∈ 𝓝 (1 : 𝔾), ∀ N ≠ 0, ∀ ψ : Profile 𝔾, ψ ≠ 0 → tsupport ψ ⊆ V → (∀ u ∈ G.level N, ∀ g : 𝔾, ψ (g * G.toGt u) = ψ g) →
-  (∀ g ∈ tsupport ψ, ∃ r, ∃ u ∈ G.level N, G.toGt (G.real r * u) = g) → ∃ w, ∀ T ∈ 𝓜.S.frames, w ≤ T.width → ∃ O ∈ 𝓝ˢ (G.level N : Set G), 𝓜.Tubes (T.K 𝓜.v.pt ψ) (T.unit * ψ.area) O
-
 end Model
 end SteinbergRankThree

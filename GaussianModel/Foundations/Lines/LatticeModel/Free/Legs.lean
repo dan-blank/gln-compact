@@ -1,5 +1,5 @@
 import GaussianModel.Foundations.Lines.LatticeModel.Free.Coordinates
-import GaussianModel.Foundations.Lines.LatticeModel.Span.MainResults
+import GaussianModel.Foundations.Lines.LatticeModel.Span.Main
 import GaussianModel.Foundations.Lines.LatticeModel.Defs
 
 noncomputable section

@@ -1,7 +1,0 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModuliPoint
-
-set_option autoImplicit false
-
-namespace ModularCurve
-
-end ModularCurve

@@ -7,8 +7,6 @@ open DworkFamily.St ArtinGalois.Data
 noncomputable section
 namespace ArtinGaloisProofs.b1_omega
 
-example : IsGalois ℚ Qb := inferInstance
-
 theorem pow_fin_mem {A B : Fld} (hAB : A ≤ B) [FiniteDimensional ℚ B] (hS : Stab A B) :
     ∀ g ∈ Gal A, g ^ Module.finrank A (IntermediateField.extendScalars hAB) ∈ Gal B := by
   intro g hg

@@ -115,7 +115,6 @@ theorem within_one (h : finiteGL γ ∈ integralGL κ) : Within 1 γ := ⟨one_n
 
 namespace Within
 
-theorem inv (h : Within D γ) : Within D γ⁻¹ := ⟨h.1, h.3, h.2⟩
 theorem mono (h : Within D γ) (d : D ∣ D') (n : D' ≠ 0) : Within D' γ := ⟨n, fun i j => multiples_inv_le d n (h.2 i j), fun i j => multiples_inv_le d n (h.3 i j)⟩
 theorem congr (h : Within D γ) (e : finiteGL γ = finiteGL γ') : Within D γ' := ⟨h.1, e ▸ h.2, e ▸ h.3⟩
 

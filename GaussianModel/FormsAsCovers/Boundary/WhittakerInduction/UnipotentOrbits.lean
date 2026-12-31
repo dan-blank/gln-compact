@@ -139,20 +139,12 @@ theorem IsWeight.average (h : IsWeight K w) (m : HasCompactSupport μ) : IsWeigh
 theorem integrable_slide (m : HasCompactSupport μ) (c : Continuous w) (Λ) : Integrable fun x : Fin j → Fin n → 𝔸 => (∏ i, μ (x i)) * w (slide x Λ) :=
   Continuous.integrable_of_hasCompactSupport (by fun_prop) (.intro (isCompact_univ_pi fun _ => m) fun _ => not_imp_comm.1 mem_of_prod)
 
-theorem average_sub (m : HasCompactSupport μ) (c : Continuous w) (c' : Continuous w') (Λ) : average μ (w - w') Λ = average μ w Λ - average μ w' Λ := by
-  simpa only [average, Pi.sub_apply, mul_sub] using integral_sub (integrable_slide m c Λ) (integrable_slide m c' Λ)
-
 theorem average_sum {I : Type} [Fintype I] {w : I → Frame n (j + 1) → ℂ} (m : HasCompactSupport μ) (c : ∀ i, Continuous (w i)) :
     (fun Λ => (average μ (∑ i, w i) Λ).re) = ∑ i, fun Λ => (average μ (w i) Λ).re := by
   ext Λ
   simp only [average, Finset.sum_apply, Finset.mul_sum, integral_finsetSum _ fun i _ => integrable_slide m (c i) Λ, Complex.re_sum]
 
 theorem average_smul (c : ℂ) (Λ) : average μ (c • w) Λ = c * average μ w Λ := by simp [average, ← integral_const_mul, mul_left_comm]
-
-theorem norm_average_le {B : ℝ} (h : ∀ Λ, ‖w Λ‖ ≤ B) (Λ) : ‖average μ w Λ‖ ≤ B * (∫ x, ‖μ x‖) ^ j := by
-  refine (norm_integral_le_of_norm_le ((Integrable.fintype_prod fun _ : Fin j => μ.integrable.norm).const_mul B)
-    (.of_forall fun x => by grw [norm_mul, h, norm_prod, mul_comm])).trans_eq ?_
-  rw [integral_const_mul, integral_fintype_prod_eq_pow (fun x => ‖μ x‖), Fintype.card_fin]
 
 theorem average_cons (g : AdelicVector n → ℂ) (w : Frame n (j + 1) → ℂ) (Λ : Frame n (j + 2)) :
     average μ (fun Λ => g (Λ 0) * w (Fin.tail Λ)) Λ = (∫ x, g (Λ 0 + comb x (Fin.tail Λ)) * μ x) * average μ w (Fin.tail Λ) := by

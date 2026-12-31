@@ -116,9 +116,6 @@ def twist (φ : R ≃+* R) (h : (all 𝒮).map φ ⊆ all 𝒮) : Space₂ 𝒮 
 theorem ideal_twist (h X 𝔞 D) : (N.twist φ h).ideal X 𝔞 D = N.ideal X (𝔞.map φ) D := (iSup_image (f := Prod.map id φ)
   (g := fun p : (ℝ × ℝ) × R => Submodule.map (DistribSMul.toLinearMap N.Λ N.Amb p.2) (X (D - p.1)))).symm
 
-theorem image_twist (h Z 𝔞 𝔟 𝔠 D) : (N.twist φ h).image Z 𝔞 𝔟 𝔠 D = N.image Z (𝔞.map φ) (𝔟.map φ) (𝔠.map φ) D := by
-  rw [image, ideal_twist, ideal_twist, ideal_twist]; rfl
-
 def gap (𝔞 : Gens R) (𝔞' 𝔫' : ι → Gens R) (D : ℝ × ℝ) : ℝ≥0∞ :=
   N.G (.pi .univ fun i => N.ideal N.Γ (𝔞' i) D) ((N.ideal N.Γ 𝔞 D).map (.pi fun _ => .id) ⊔ .pi .univ fun i => N.ideal N.Γ (𝔫' i) D)
 

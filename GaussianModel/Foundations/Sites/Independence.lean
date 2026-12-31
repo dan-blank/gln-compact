@@ -13,8 +13,6 @@ theorem comap_inf_pow (X : L.Sub ι) (Q : L.Sub Unit) (f : Mat κ ι) : X.comap 
   rw [comap_inf, inf_assoc, inf_eq_right.2 (pow_le_comap Q f)]
 theorem comap_tens (X : L.Sub ι) (Y : L.Sub κ) (f : Mat μ ι) : (X.comap f).tens Y = (X.tens Y).comap (f.left κ) ⊓ Y.right μ := by
   rw [tens, tens, comap_inf, inf_assoc, inf_eq_right.2 (right_le_comap Y f), left_comap]
-theorem tens_comap (X : L.Sub ι) (Y : L.Sub κ) (f : Mat μ κ) : X.tens (Y.comap f) = X.left μ ⊓ (X.tens Y).comap (f.right ι) := by
-  rw [tens, tens, comap_inf, ← inf_assoc, inf_eq_left.2 (left_le_comap X f), right_comap]
 theorem tens_inf_ker_left (X : L.Sub ι) (Y : L.Sub κ) (f : Mat ι μ) : X.tens Y ⊓ ker (f.left κ) = (X ⊓ ker f).tens Y := by
   simp only [tens, left_inf, left_comap, left_bot]; exact inf_right_comm ..
 theorem tens_inf_ker_right (X : L.Sub ι) (Y : L.Sub κ) (f : Mat κ μ) : X.tens Y ⊓ ker (f.right ι) = X.tens (Y ⊓ ker f) := by
@@ -204,8 +202,5 @@ theorem layer_pow_comap (h : Indep X Q') (l : Q' ≤ Q) (f : Mat κ ι) :
     (Q'.pow ι ⊔ X ⊓ Q.pow ι).comap f ⊓ Q.pow κ = Q'.pow κ ⊔ X.comap f ⊓ Q.pow κ := by
   rw [← sup_inf_assoc_of_le _ (Lin.Sub.pow_mono l), ← sup_inf_assoc_of_le _ (Lin.Sub.pow_mono l), ← comap_inf_pow, sup_comm,
     comap_sup_pow h, sup_comm]
-
-example (f : Mat κ ι) (Z : ℕ → L.Sub ι) (h : On S X) (hZ : ∀ n, On S (Z n)) (k : On T Y) (q : On Sᶜ Q) (d : Disjoint S T) :
-    Indep (Y.map f ⊓ Q.pow ι) (X ⊔ Z 3) ∧ Indep (X ⊔ Z 3) (Y.map f ⊓ Q.pow ι) := by constructor <;> indep
 
 end GaussianFoundations

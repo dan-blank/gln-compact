@@ -1,5 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.DivisorConvolution
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectCoefficientOne
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefect
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 
 set_option autoImplicit false
 

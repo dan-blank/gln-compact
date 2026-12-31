@@ -62,13 +62,4 @@ def euler (T : ℝ → FormOperator n) (R : ℝ) : FormOperator n := if h : 0 < 
 
 def project (Q : ℂ[X][X]) (T : ℝ → FormOperator n) (R : ℝ) : FormOperator n := Q.sum fun j q => aeval casimir q * euler^[j] T R
 
-def rightD (e : Bool) : Matrix (Fin n) (Fin n) (FormOperator n) := traceless fun a b => (weyl e).R b a
-
-structure IsSource (σ : ℝ) (μ : Bool → Fin (k + 2) → ℂ) (N : ℕ) (W : κ → Forms (k + 2)) : Prop where
-  slides (i) : Capelli.Slides (W i)
-  degree (i) : IsDegree (2 * k + 2) (W i)
-  within : ∃ r, ∀ i, W i ∈ within _ r
-  char (i e) : HasParameters (rightD e) (μ e) (W i)
-  tame (L : List (Bool × Fin (k + 2) × Fin (k + 2))) : L.length ≤ N → (fun i => (L.map fun q => rightD q.1 q.2.1 q.2.2).prod (W i)) ∈ tame (harish σ ·.1) κ
-
 end FormsAsCovers.Summit.Tempered

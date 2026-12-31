@@ -50,20 +50,6 @@ structure Mat (E F : Obj n) where
   val : Matrix E.ι F.ι (Pol R J)
   graded : Graded E.tw F.tw val
 
-inductive Tail (P : ∀ {E F G : Obj n}, Mat R J E F → Mat R J F G → Prop) : ∀ {E F G : Obj n}, Mat R J E F → Mat R J F G → Prop
-  | nil {E F G} {A : Mat R J E F} {B : Mat R J F G} : IsEmpty F.ι → Tail P A B
-  | cons {E F G H} {A : Mat R J E F} {B : Mat R J F G} {C : Mat R J G H} : A.1 * B.1 = 0 → P A B → Tail P B C → Tail P A B
-
 variable {P Q : ∀ {E F G : Obj n}, Mat R J E F → Mat R J F G → Prop} {E F G : Obj n} {A : Mat R J E F} {B : Mat R J F G}
-
-theorem Tail.zero (h : Tail P A B) : A.1 * B.1 = 0 := by
-  cases h with
-  | nil => exact Matrix.ext fun _ _ => Finset.sum_of_isEmpty _
-  | cons z => exact z
-
-theorem Tail.mono (h : Tail P A B) (l : ∀ {E F G : Obj n} (A : Mat R J E F) (B : Mat R J F G), A.1 * B.1 = 0 → P A B → Q A B) : Tail Q A B := by
-  induction h with
-  | nil e => exact nil e
-  | cons z p _ ih => exact cons z (l _ _ z p) ih
 
 end GaussianCohomology.Family.Smooth

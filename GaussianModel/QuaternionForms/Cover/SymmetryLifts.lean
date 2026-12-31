@@ -1,5 +1,6 @@
 import GaussianModel.QuaternionForms.Cover.Defs
-import GaussianModel.QuaternionForms.Cover.ValuationExtension.ValuationTheorems
+import GaussianModel.QuaternionForms.Cover.ValuationExtension.Hensel
+import GaussianModel.QuaternionForms.Cover.ValuationExtension.Main
 import GaussianModel.QuaternionForms.Galois.Correspondence
 import GaussianModel.QuaternionForms.ValuedFieldLimits.Theorems
 

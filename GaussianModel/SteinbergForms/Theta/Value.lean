@@ -18,10 +18,6 @@ theorem config_push (e : A → A') (x : Family K A') (t ν) : (p.push e).config 
 variable {p} in
 theorem In.mono {P Q : Class K} (h : p.In P) (l : P ≤ Q) : p.In Q := ⟨fun a => l (h.mark a), fun V => l (h.label V)⟩
 
-variable {p} in
-theorem In.map_congr {P : Class K} (h : p.In P) {j j' : SitedFieldEmbedding K K'} (e : ∀ X : K.Sub Unit, P X → j X = j' X) : p.map j = p.map j' := by
-  simp only [map, Label.image, e _ (h.mark _), e _ (h.label _)]
-
 theorem exists_on : ∃ S : Set Site, S.Countable ∧ p.In (On S) :=
   let ⟨_, _, s, t, _, a, b⟩ := p.apart; ⟨_, s.union t, fun i => On.inl (a i), fun V => On.inr (b V)⟩
 

@@ -66,10 +66,6 @@ theorem HasInt.sum {G : ι → Z → X → Y → A} {s : ι → A} (h : ∀ i, H
   exact ⟨Σ i, J i, inferInstance, fun i => r i.1 i.2, _, _, _, fun i => w i.1 i.2, fun i => u i.1 i.2, fun i => u' i.1 i.2,
     by simp [Fintype.sum_sigma, e], by simp [Fintype.sum_sigma, e']⟩
 
-theorem HasInt.congr (h : HasInt O O' κ μ ν G s) (a : ∀ U, IsTest O U → μ' U = μ U) (b : ∀ U, IsTest O' U → ν' U = ν U) : HasInt O O' κ μ' ν' G s := by
-  obtain ⟨J, _, r, W, U, U', w, u, u', e, e'⟩ := h
-  exact ⟨J, _, r, W, U, U', w, u, u', e, by simp only [e', a _ (u _), b _ (u' _)]⟩
-
 theorem HasInt.eq (h : HasInt O O' κ μ ν G s) {I I₁ I₂} (a : Lin .univ I κ) (b : Lin O I₁ μ) (c : Lin O' I₂ ν) :
     (I fun z => I₁ fun x => I₂ fun y => G z x y) = s := by
   obtain ⟨J, _, r, W, U, U', w, u, u', e, rfl⟩ := h

@@ -56,14 +56,6 @@ theorem Sheaf.exists_terms {ρ : I → ℝ} {t : Fin 2 → ℝ → ℝ} {d : Fin
   obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
   all_goals linarith
 
-theorem Subsheaf.exists_terms (y : 𝓕.Subsheaf Y) : ∃ X, 𝓕.Subsheaf X ∧ 𝓕.gap X Y = 0 ∧ (∀ n, (𝓕.term n).family.Subsheaf fun _ => X n) ∧
-    ∀ i, Tendsto (fun n => letI 𝓖 := (𝓕.term n).family; 𝓖.degree i (𝓖.chern fun _ => X n) / 𝓕.unit n) 𝓕.𝒰 (𝓝 (𝓕.degree i (𝓕.chern Y))) := by
-  obtain ⟨X, -, x, zero, t⟩ := Sheaf.exists_terms (𝓕 := 𝓕) (N := ⊤) (ρ := 1) (y.field.mono fun n y => ⟨Class.top _, y, one_pos, (excess_le_rk₂ ..).trans (rk_le_one _)⟩)
-    (fun i Λ l => ⟨y.tilt_le i l, by simpa only [Pi.top_apply, top_inf_eq, Pi.one_apply, div_one] using tendsto_tiltHt_quot y.field i l⟩) y.tendsto_tilt
-  have g : 𝓕.gap X Y = 0 := 𝓕.lim_eq (by simpa using zero)
-  have s (n) := subsheaf_family_iff.2 (x n)
-  exact ⟨X, y.of_gap (.of_forall (x · |>.1)) g, g, s, fun i => (t i).congr fun n => by rw [(s n).degree_family, Pi.one_apply, div_one]⟩
-
 theorem Rational.exists_converges (x : 𝓕.Rational fun n => sys (N n) (A n)) : ∃ B ≤ N,
     Tendsto (fun n => dist (B n) (N n ⊓ A n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 0) ∧ 𝓕.Converges fun n => sys (N n) (B n) := by
   have o := Eventually.mono x.over fun _ => Sys.over_sys.1

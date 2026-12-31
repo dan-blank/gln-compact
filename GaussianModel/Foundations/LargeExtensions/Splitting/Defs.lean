@@ -51,8 +51,6 @@ theorem All.abs_sub_le {ε : ℝ} (h : t.All fun Z => |f Z - g Z| ≤ ε) : |t.s
   simp only [abs_sub_le_iff, sub_le_iff_le_add, ← sum_const, ← sum_add] at *
   exact ⟨(h.imp fun _ h => h.1).sum_le, (h.imp fun _ h => h.2).sum_le⟩
 
-theorem weight_nonneg (t : Tilt α) : 0 ≤ t.weight := by simpa using (t.all fun _ => zero_le_one).sum_le
-
 end
 
 variable {L : Lin} {ι κ : Type} [Finite ι] [Finite κ] (t : Tilt (L.Sub ι)) (t' : Tilt (L.Sub κ))

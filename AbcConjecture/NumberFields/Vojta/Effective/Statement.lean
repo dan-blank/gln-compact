@@ -17,13 +17,6 @@ def Tangent {σ ν F : Type} [Fintype σ] [DecidableEq σ] [Fintype ν] [Decidab
 def tangentJac {σ ι F : Type} [Fintype σ] [DecidableEq σ] [Field F] (x : ι → F) (v : σ → ι → F) (I : σ → ι) : F :=
   (Matrix.of fun s t => v s (I t) / x (I t)).det
 
-def HypersurfaceWith (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
-  ∀ (g n N : ℕ) (Φ : MvPolynomial (Option (Fin n)) ℤ), n + 1 < N → Φ.IsHomogeneous N → Bounded g Φ →
-    (∀ x : Option (Fin n) → AlgebraicClosure ℚ, (∀ i, aeval x (pderiv i Φ) = 0) → x = 0) →
-    ∀ (F : Type) [Field F] [NumberField F] (x : Option (Fin n) → F), aeval x Φ = 0 → aeval x (pderiv none Φ) ≠ 0 →
-      (∃ (H : MvPolynomial (Fin n) ℤ) (k : ℕ), H ≠ 0 ∧ H.IsHomogeneous k ∧ Bounded (e g) H ∧ aeval (x ∘ some) H = 0) ∨
-        logHeight x ≤ C g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
-
 def PairBounded (g : ℕ) (P : Pair) (T : Fin P.n → Fin (P.M + 1)) : Prop :=
   P.M + P.r ≤ g ∧ AlgebraicIndependent ℚ (P.x ∘ T) ∧ (∀ b, AlgOfSize g (P.x ∘ T) (P.x b)) ∧ ∀ j, Bounded g (P.g j)
 

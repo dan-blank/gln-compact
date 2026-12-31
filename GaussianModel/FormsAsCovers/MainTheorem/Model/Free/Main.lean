@@ -77,9 +77,6 @@ structure IsLike (F : Y'.Sheaf H) (E : Y.Sheaf H) : Prop where
   kills {D} : 0 ≤ D → Kills E.M D → Kills F.M D
   kernels {a v : Deg H} {r δ : ℝ} : IsConvex a.1 → IsConvex v.1 → 0 < δ → Kernels E.M a (v + δ • (convex P).polar H) r → Kernels F.M a v r
 
-theorem IsLike.hilbert [NeZero d] {F : Y'.Sheaf H} {E : Y.Sheaf H} (k : F.IsLike E) : F.hilbert = E.hilbert :=
-  polyFun_ext fun _ c => by rw [F.hilbert_eq c, E.hilbert_eq c, k.size c]
-
 variable {E : Y.Sheaf H} {f : E.M ⟶ N} (t : E.IsTidy f) (L : Flat fun _ => N) (big : X.IsBig H)
 
 include t in
@@ -93,27 +90,6 @@ theorem IsTidy.isLike : (t.flat L big).spread.IsLike E where
   kills p k := (L.kills p fun a b l => by simp [reach, show N.act a b _ = 0 from t.kills k a b l]).spread p
   kernels {a _ _ _} x y p k := (L.kernels big (fun _ => (t.steady x).plain.isOver a) p y (.of_forall fun _ =>
     k.of_iso f (t.iso a x) (t.iso _ (Divisors.add_mem x (Divisors.add_mem y (Divisors.smul_mem p.le H.2)))))).spread
-
-include t big in
-theorem IsTidy.exists_cover (x : IsConvex h.1) (c : IsConvex v.1) (vol : 0 < X.vol v) (pos : 0 < r) :
-    ∃ φ : Free.module Y pos H ⟶ (Over.spread L.mod).twist h, (Rk ⊤ (φ.app v).hom.range).toReal ≤ Over.thin E.M h v + E.size h * E.size (h + v) / (r * X.vol v) := by
-  have y := t.iso (h + v) (Divisors.add_mem x c)
-  have thin : Kernels E.M h v (Over.thin E.M h v + dim E.M h - dim E.M (h + v)) := fun s m u => by
-    linarith [loss_eq (s := s) (E.finite h) (E.finite (h + v)), loss_le_thin (E.finite h) (E.finite _) m u, reach_le_left (b := h + v) (s := s) (E.finite h)]
-  refine (Free.exists_large_hom L big (t.steady x) c vol pos (thin.of_iso f (t.iso h x) y)).imp fun φ l => ?_
-  have e : (Rk ⊤ (φ.app v).hom.range).toReal + (Rk (φ.app v).hom.range ⊥).toReal = dim E.M (v + h) :=
-    (Rk.real_add_of_le le_top bot_le ((t.flat L big).spread.finite (v + h))).trans ((t.isLike L big).size (g := v + h) (Divisors.add_mem c x))
-  rw [dim_of_iso f (t.iso h x), dim_of_iso f y] at l
-  change _ ≤ _ + dim E.M h * dim E.M (h + v) / _
-  rw [mul_div_assoc]
-  linarith [congrArg (dim E.M) (add_comm v h)]
-
-include big in
-theorem exists_cover (E : Y.Sheaf H) : ∃ F : Y.flat.Sheaf H, F.IsLike E ∧ ∀ h v : Deg H, IsConvex h.1 → IsConvex v.1 → 0 < X.vol v → ∀ r (pos : 0 < r),
-    ∃ φ : (Free.sheaf Y pos H).M ⟶ F.M.twist h, (Rk ⊤ (φ.app v).hom.range).toReal ≤ Over.thin E.M h v + E.size h * E.size (h + v) / (r * X.vol v) := by
-  obtain ⟨N, f, t⟩ := E.exists_tidy
-  obtain ⟨L⟩ := nonempty_flat big (fun a => (ENNReal.exists_nat_gt ((t.steady (h := (convex P).polar H) H.2).plain.isOver a).finite).imp fun _ l _ => l.le) t.thick
-  exact ⟨_, t.isLike L big, fun _ _ x c vol _ => t.exists_cover L big x c vol⟩
 
 end Model.Over.Sheaf
 end FormsAsCovers.Summit

@@ -31,7 +31,5 @@ theorem Fixed.map [NeZero n] {X : Sys (MultiSurfaceFunctions n A.k)} (x : A.Fixe
 
 theorem fixed_value {j : Fin n} {X} (x : (A.S j).Fixed X) : A.Fixed ((Fun.value A.k j).sysMap X) := (A.morphism_value j).fixed x
 
-theorem Fixed.init [NeZero n] {X : Sys (MultiSurfaceFunctions n A.k)} (x : A.Fixed X) : A.Fixed ((MultiSurfaceFunctions.init n A.k).sysMap X) := (A.morphism_init n).fixed x
-
 end Multi
 end RankTwoForms.Hybrid

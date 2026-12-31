@@ -12,9 +12,6 @@ theorem Sparse.add (h : Sparse n) (h' : Sparse n') : Sparse fun γ => n γ + n' 
   ⟨fun T => ((h.finite T).union (h'.finite T)).subset (by grind),
     (h.summable.add h'.summable).of_nonneg_of_le (fun _ => by positivity) fun γ => by grw [norm_add_le, add_div]⟩
 
-theorem Sparse.smul (h : Sparse n) (c : ℂ) : Sparse fun γ => c * n γ :=
-  ⟨fun T => (h.finite T).subset (by grind), by simpa only [norm_mul, mul_div_assoc] using h.summable.mul_left ‖c‖⟩
-
 theorem Sparse.shift (h : Sparse n) (τ : ℝ) : Sparse fun γ => n (γ - τ) := by
   refine ⟨fun T => ((h.finite (T + |τ|)).preimage (sub_left_injective (b := τ)).injOn).subset fun γ hγ =>
     ⟨by grw [abs_sub, hγ.1], hγ.2⟩, ?_⟩

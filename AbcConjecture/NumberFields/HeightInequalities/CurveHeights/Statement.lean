@@ -1,14 +1,10 @@
-import AbcConjecture.NumberFields.PlaneModel.Statements
+import AbcConjecture.NumberFields.CurveHeightBound.Statement
 import AbcConjecture.NumberFields.AllDegrees.BalancedDenominator
-import AbcConjecture.NumberFields.CurveHeightBound.Lemmas.ResultantHomogeneous
-import AbcConjecture.NumberFields.CurveHeightBound.Lemmas.RuppertSylvesterSizes
-import AbcConjecture.NumberFields.AlgebraAtPrime.KoszulMembership
-import AbcConjecture.NumberFields.AlgebraAtPrime.FirstStage
-import AbcConjecture.Foundations.WittJets.WittPolynomials.DiagonalLocus.BinaryForms
+import AbcConjecture.NumberFields.CurveHeightBound.IntermediateStatements
+import AbcConjecture.Foundations.WittJets.WittPolynomials.PowerLocus.MonomialFactors
 import AbcConjecture.NumberFields.FieldSide.HouseCalculus
 import AbcConjecture.NumberFields.FieldSide.FractionHeight
 import AbcConjecture.NumberFields.FieldSide.ApproximateUnit
-import AbcConjecture.NumberFields.FieldSide.LetterMap
 import AbcConjecture.NumberFields.IntegralCoordinates.WittHensel
 import AbcConjecture.NumberFields.Calculus.RelativeDimensionLowerBound
 import AbcConjecture.NumberFields.Calculus.GridVanishing
@@ -18,7 +14,9 @@ import AbcConjecture.NumberFields.Calculus.TaylorExpansionModuloGrid
 import AbcConjecture.NumberFields.Calculus.LastStageVanishing
 import AbcConjecture.NumberFields.LiouvilleRule.Model
 import AbcConjecture.NumberFields.LiouvilleRule.WordsAndMirrors
-import AbcConjecture.NumberFields.LiouvilleRule.LimitOfTowers
+import AbcConjecture.NumberFields.LiouvilleRule.FrameBasic
+import AbcConjecture.Foundations.WittJets.LiouvillePoints.Frame
+import AbcConjecture.Foundations.WittJets.LiouvillePoints.LimitStructure
 import AbcConjecture.NumberFields.Effective.TowerBound
 import AbcConjecture.NumberFields.Effective.Scale.Assembly
 import AbcConjecture.NumberFields.Effective.Scale.Lemmas
@@ -46,8 +44,7 @@ import AbcConjecture.NumberFields.Effective.Correspondence.Parameters
 import AbcConjecture.NumberFields.Effective.Correspondence.Core
 import AbcConjecture.NumberFields.Effective.Correspondence.ConstantsArithmetic
 import AbcConjecture.NumberFields.Effective.Correspondence.NumericalBounds
-import AbcConjecture.NumberFields.CurveHeightBound.Lemmas.WeightLaws
-import AbcConjecture.NumberFields.CurveHeightBound.Lemmas.WittCarry
+import AbcConjecture.NumberFields.CurveHeightBound.WittAlgebraStatements
 
 namespace AbcNumberFields.Extra.CurveHeights
 

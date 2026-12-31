@@ -1,5 +1,4 @@
 import Functoriality.AdmissibleClasses.IteratedClass.Defs
-import Functoriality.Statements.AutomorphicForms.IsobaricSums.Statement
 import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 import Functoriality.Statements.AutomorphicForms.Parameters.LocalComponent
 import Functoriality.Statements.Statements.AutomorphicRepresentations.CuspidalTransfers

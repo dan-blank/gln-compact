@@ -1,9 +1,24 @@
-import GaussianModel.SteinbergRankThree.Descent.AlgebraicClasses.Closure
-import GaussianModel.SteinbergRankThree.Descent.AlgebraicClasses.Representation.Main
-import GaussianModel.SteinbergRankThree.Descent.BaseChange.ModelExtension
-import GaussianModel.SteinbergRankThree.Descent.RuledSurface.RealFlow
+import GaussianModel.SteinbergRankThree.Descent.AlgebraicClasses.BoundedMultiplicity
+import GaussianModel.RankTwo.Algebraicity.Blinding.Main
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Defs
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Packings.CellClass.Main
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Packings.Nagata.ExpectedVolume
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Identification
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Boxes.FineLineBundles
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Heights.Degrees.ConstantFactor
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Heights.Degrees.NefHeight
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Heights.SubsheafSections.Kernel
+import GaussianModel.SteinbergRankThree.HodgeIndex.Untwisting.KernelProduct
+import GaussianModel.SteinbergRankThree.HodgeIndex.DimensionCount.Bogomolov
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Ruling
+import GaussianModel.RankTwo.GenericSurface.FunctionField.UltraproductTypes
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Comparison.Main
+import GaussianModel.SteinbergRankThree.Descent.AlgebraicClasses.Representation.HilbertSpace
+import GaussianModel.SteinbergRankThree.Picard.Defs
+import GaussianModel.SteinbergRankThree.Picard.AdicFieldExtensions
+import GaussianModel.SteinbergRankThree.Frames.BaseChange
+import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Packings.GenericPoints.SpecialPoints
 import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Defs
-import GaussianModel.SteinbergRankThree.Picard.ClassTypes
 
 namespace SteinbergRankThree
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Nullstellensatz GaussianFoundations.Integers Maass Descent MeasureTheory
@@ -41,31 +56,6 @@ structure Model.Descended (𝓜 : Model W σ) (f : SteinbergForm) where
 namespace Model
 
 attribute [instance] Descended.world Descended.sheaves Descended.places Descended.large Descended.tensor Descended.complete Descended.rich
-
-theorem descended_of_flat (𝓜 : Model W σ) {f : SteinbergForm} {v : 𝔾 → Lp ℝ 2 Γ.prob} (o : Representation.Occurs f v) {τ : Galois.Action Z K}
-    (j : SitedFieldEmbedding k K) (act : ∀ {ι : Type} [Finite ι] (z) (X : k.Sub ι), τ z (j X) = j (σ z X)) (lifts : Constants.Small.Lifts τ W (W.artin embE))
-    (bounded : (𝓜.base.kind v).Bounded (𝓜.base.extend j)) {N : 𝓜.base.Over} (i : (𝓜.base.extend j).Hom N) (flat : FlatExt i.emb)
-    (ne : (𝓜.base.kind v).space N ≠ ⊥) : Nonempty (𝓜.Descended f) := by
-  obtain ⟨M, _, _, _, m, closure, ⟨fl, same⟩, closed⟩ := Descent.exists_closure K
-  obtain ⟨Φ, pointed⟩ := 𝓜.exists_flow
-  let c := (𝓜.base.extend j).toMap m
-  replace bounded := bounded.flat c fl
-  obtain ⟨y, t, n⟩ := (Submodule.ne_bot_iff _).1 (bounded.closed pointed closed c i flat ne)
-  obtain ⟨s, count, comes⟩ := Base.Over.exists_countable y
-  obtain ⟨L, _, _, _, _, Θ, Z', N', 𝓛, div, part, arithmetic, euler⟩ := lifts closure count
-  have le : m.range ≤ 𝓛.part := m.range_le.2 fun _ _ X => (congrArg _ (fEmb_congr 𝓛.incl_base X)).mp (𝓛.part.range_incl.le (SitedFieldEmbedding.range_self ..))
-  have := (show 𝓛.part.Rich from ⟨fun ι _ _ => (m.rich_range.packings ι).imp fun _ h => ⟨h.1, le h.2⟩,
-    fun g R c r _ _ X _ ε e => (same g R c r (X := X) trivial ε e).imp fun _ h => ⟨le h.1, h.2⟩⟩).isRich_lin
-  have moves {ι : Type} [Finite ι] (z) (X : k.Sub ι) := (𝓛.act_base z (j X)).trans (congrArg _ (act ..))
-  obtain ⟨𝓜', e, -⟩ := 𝓜.exists_over (𝓛.base.comp j) 𝓛.hom 𝓛.onto 𝓛.pos 𝓛.act moves
-  let g : e.toOver.Hom ((𝓜.base.extend j).map m) := ⟨𝓛.part.incl, congrArg (·.comp j) 𝓛.incl_base⟩
-  obtain ⟨y, rfl⟩ := comes _ g fun X x => 𝓛.part.range_incl.ge (part X x)
-  have := bounded.finite
-  have fin : FiniteDimensional ℝ ((𝓜.base.kind v).space e.toOver) :=
-    .of_injective (g.cl.toLinearMap.restrict fun _ => (𝓜.base.kind v).cl_mem g) fun _ _ h => Subtype.ext (g.injective (congrArg Subtype.val h))
-  obtain ⟨a⟩ := @Model.nonempty_algebraic _ _ _ _ _ _ _ _ 𝓜' f v o ((𝓜.base.kind v).space e.toOver) fin
-    ((Submodule.ne_bot_iff _).2 ⟨y, g.proj_cl y ▸ (𝓜.base.kind v).proj_mem g t, (map_ne_zero_iff _ g.injective).1 n⟩) .rfl
-  exact ⟨⟨L, 𝓛.part.lin, Θ, Z', N', 𝓛.hom, 𝓛.onto, 𝓛.pos, div, arithmetic, euler, 𝓛.act, 𝓛.emb, 𝓛.mem, 𝓛.act_emb, 𝓛.base.comp j, moves, 𝓜', e, a⟩⟩
 
 end Model
 end SteinbergRankThree

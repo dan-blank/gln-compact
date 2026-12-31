@@ -32,45 +32,6 @@ variable {K P P' : Type} [OpField K] {d : ℕ} {T : Tower K d P} {U V : P → �
 
 theorem vol_nonneg (u : T.Near U Q) : 0 ≤ T.vol U := ge_of_tendsto' (T.tendsto u) fun _ => ENNReal.toReal_nonneg
 
-theorem exists_of_fg {ι : P' → P} {D} {Z : Submodule (Coeff K) T.AmbientModule₃} (g : Z.FG) (l : Z ≤ T.Γ ι D) : Z = ⊥ ∨ ∃ U Q, T.Near U Q ∧ U ∘ ι ≤ D ∧ Z ≤ T.limΓ Q := by
-  induction Z, g using Submodule.fg_induction with
-  | singleton v => simp only [Submodule.span_singleton_eq_bot, Submodule.span_singleton_le_iff_mem] at l ⊢; exact l
-  | sup A B _ _ a b =>
-    obtain rfl | ⟨U, Q, h, p, m⟩ := a (le_sup_left.trans l)
-    · rw [bot_sup_eq] at l ⊢; exact b l
-    obtain rfl | ⟨V, L, k, q, n⟩ := b (le_sup_right.trans l)
-    exacts [.inr ⟨U, Q, h, p, sup_le m bot_le⟩,
-      .inr ⟨_, _, T.sup h k, sup_le p q, sup_le (m.trans (limΓ_le h (T.sup h k) le_sup_left)) (n.trans (limΓ_le k (T.sup h k) le_sup_right))⟩]
-
-namespace IsFibre
-variable {S : Set P} {z : P → ℝ} {Z : T.Deg} {X : Subring.center T.Ring} (h : T.IsFibre S z Z X) {D : S → ℝ}
-include h
-
-theorem Rk_ne_top (u : T.Near U Q) (l : ∀ p, D p ≤ U p) : Rk (T.Γ (↑) D) ((T.Γ (↑) D).map (DistribSMul.toLinearMap _ _ X.1)) ≠ ∞ := by
-  let f (D : S → ℝ) := Rk (T.Γ (↑) D) ((T.Γ (↑) D).map (DistribSMul.toLinearMap _ _ X.1))
-  have fin {U Q} (u : T.Near U Q) : f (U ·) ≠ ∞ := (ENNReal.add_ne_top.1 ((h.Rk_Γ u).trans_ne ENNReal.ofReal_ne_top)).1
-  have line {U Q} (u : T.Near U Q) (k : ℕ) : T.vol (k • z + U) = k * (f (U ·)).toReal + T.vol U := by
-    induction k generalizing U Q with
-    | zero => simp
-    | succ k ih =>
-      have := congrArg ENNReal.toReal (h.Rk_Γ u)
-      rw [ENNReal.toReal_add (fin u) ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal (vol_nonneg u), ENNReal.toReal_ofReal (vol_nonneg (T.add h.near u))] at this
-      rw [succ_nsmul, add_assoc, ih (T.add h.near u), h.add_fibre, ← this]; push_cast; ring
-  refine ne_top_of_le_ne_top (fin u) (Rk.le_of_fg fun A m g => ?_)
-  obtain rfl | ⟨V, L, v, p, m⟩ := exists_of_fg g m
-  · simp
-  refine le_trans (b := f (V ·)) (Rk.mono (m.trans (le_Γ v le_rfl)) (Submodule.map_mono fun _ => Or.imp_right fun ⟨U, Q, a, b, c⟩ => ⟨U, Q, a, b.trans p, c⟩)) ?_
-  refine (ENNReal.toReal_le_toReal (fin v) (fin u)).1 (le_of_not_gt fun lt => ?_)
-  obtain ⟨k, big⟩ := exists_lt_nsmul (sub_pos.2 lt) (T.vol (V ⊔ U))
-  have w := T.sup v u
-  have n {U Q} (u : T.Near U Q) := T.add (near_nsmul h.near k) u
-  have := Rk.mono_left (Y := ⊥) (limΓ_le (n v) (n w) (add_le_add le_rfl le_sup_left))
-  rw [Rk_limΓ (n v), Rk_limΓ (n w), ENNReal.ofReal_le_ofReal_iff (vol_nonneg (n w)), line v, line w,
-    show (fun p : S => (V ⊔ U) p) = fun p : S => U p from funext fun x => sup_of_le_right ((p x).trans (l x))] at this
-  rw [nsmul_eq_mul] at big; linarith [vol_nonneg v]
-
-end IsFibre
-
 theorem exists_complex [Algebra ℚ K] (H : T.space.Convex) (top : ∀ g : Space.under H, ∃ U ∈ T.space.Convex, g ≤ U) :
     ∃ (R : Type) (_ : _root_.Ring R) (_ : Algebra ℚ R) (_ : BigLength R) (O : (T.whole.axes H).Mod R), ∀ g : Space.under H, g.1 ∈ T.space.Convex → O.obj.chi g = T.vol g := by
   have z (N : Submodule (Coeff K) T.AmbientModule₃) : N.map (DistribSMul.toLinearMap _ _ T.whole.X.1) = ⊥ :=

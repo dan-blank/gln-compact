@@ -19,13 +19,6 @@ def Tower : Prop :=
   ∀ (F : Fld) [NumberField F] (m : ℕ) (t : ℕ → Fld) [NumberField (t m)] (h : F ≤ t m), IsTotallyComplexField F →
     Cyc F m t → ∀ Sd : RamanujanSelberg.RealIsobaricSum F, (∀ j, Sph (Sd.f j).φ) → ∃ S : RamanujanSelberg.RealIsobaricSum (t m), IsBaseChangeOfSum h Sd S
 
-def Same : Prop :=
-  ∀ (K : Fld) [NumberField K] (S S' : RamanujanSelberg.RealIsobaricSum K) (x x' : ℝ), Shift S x → Shift S' x' → (∀ j, Sph (S.f j).φ) →
-    (∀ j, Sph (S'.f j).φ) → (∀ᶠ v in Filter.cofinite, ∀ a, IsobaricHasSatakeParameter S v a ↔ IsobaricHasSatakeParameter S' v a) →
-    S.r = S'.r ∧ (∀ (r : LocalCorrespondence.Rec) (v : RamanujanSelberg.Pl K) (k : ℕ) (V : LocalCorrespondence.WD (LocalCorrespondence.lf v) k), IsobaricHasFiniteParameter r v S V ↔ IsobaricHasFiniteParameter r v S' V) ∧
-    (∀ (w : InfinitePlace K) (hw : w.IsComplex) (P : Multiset (ℤ × ℂ)), IsobaricHasComplexParameter w hw S P ↔ IsobaricHasComplexParameter w hw S' P) ∧
-    ∀ v : RamanujanSelberg.Pl K, (∀ j, NoMon v (S.f j).φ) ↔ (∀ j, NoMon v (S'.f j).φ)
-
 def One : Prop :=
   ∀ {p : ℕ} [Fact p.Prime] {n : ℕ} (ι : Ql p ≃+* ℂ) (F : Fld) [NumberField F] (S0 : Finset ℕ) (ρ : Rep p n)
     (P : InfinitePlace F → Multiset (ℤ × ℂ)) (Sd : RamanujanSelberg.RealIsobaricSum F) (m : ℕ) (t : ℕ → Fld),

@@ -2,7 +2,9 @@ import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.KernelFormula.Defs
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.KernelFormula.LargeSubrings
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.Models.Main
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.Modules
-import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.ShtukaSquare
+import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.MatrixLowerBound
+import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.CoveringDimension
+import GaussianModel.FormsAsCovers.ShtukaSquare.ThickDiagonal.Orders
 
 noncomputable section
 namespace FormsAsCovers.Blur.ModuleRanks

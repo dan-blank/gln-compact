@@ -179,42 +179,5 @@ theorem levelFourierExpansion_holds : LevelFourierExpansion p := by
 theorem d_norm_p_C : ‖(p : ℂ_[p])‖ = (p : ℝ)⁻¹ := by
   rw [← map_natCast (algebraMap ℚ_[p] ℂ_[p]), norm_algebraMap', Padic.norm_p]
 
-theorem fourierBoundCellRestriction_holds : FourierBoundCellRestriction p := by
-  intro ι _ μ B N a g hg hμ ψ hψ0 hψ
-  classical
-  obtain ⟨e, he⟩ := d_D1_thm (p := p)
-  have hB : 0 ≤ B := by
-    have := hμ 1 rfl (fun x y => (mul_one 1).symm)
-    exact (norm_nonneg _).trans this
-  choose χ hχ using fun δ : ι → ZMod (p ^ N) => existsLevelCharacters_holds (p := p) e he ι N δ
-  have hgN : Lev p g N := d_ind_cell_lev hg
-  rw [base_res_apply]
-  conv_lhs => rw [d_fourier_fun he N g hgN χ (fun δ => (hχ δ).1)]
-  rw [Finset.sum_mul, map_sum]
-  have hpR : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
-  apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity)
-  intro δ _
-  rw [smul_mul_assoc, map_smul, smul_eq_mul, norm_mul, norm_mul]
-  have h1 : ‖(((p : ℂ_[p]) ^ (Fintype.card ι * N))⁻¹)‖ = (p : ℝ) ^ (Fintype.card ι * N) := by
-    rw [norm_inv, norm_pow, d_norm_p_C, inv_pow, inv_inv]
-  have h2 : ‖∑ y : ι → ZMod (p ^ N), g (fun i => (((y i).val : ℕ) : ℤ_[p])) *
-      e (-(∑ i, (((δ i).val : ℕ) : ℚ_[p]) * (((y i).val : ℕ) : ℚ_[p])) / (p : ℚ_[p]) ^ N)‖ ≤ 1 := by
-    apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one
-    intro y _
-    rw [norm_mul, d_e_norm he, mul_one]
-    exact d_ind_norm_le hg _
-  have h3 : ‖μ (χ δ * ψ)‖ ≤ B := by
-    apply hμ
-    · rw [LocallyConstant.mul_apply, (hχ δ).2.1, hψ0, one_mul]
-    · intro x y
-      rw [LocallyConstant.mul_apply, LocallyConstant.mul_apply, LocallyConstant.mul_apply,
-        (hχ δ).2.2, hψ]
-      ring
-  rw [h1]
-  calc (p : ℝ) ^ (Fintype.card ι * N) * _ * ‖μ (χ δ * ψ)‖ ≤
-        (p : ℝ) ^ (Fintype.card ι * N) * 1 * B := by
-        gcongr
-    _ = _ := by ring
-
 end
 end AbsoluteGrothendieck.SecondMomentDistributions.D

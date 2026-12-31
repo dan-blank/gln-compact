@@ -1,7 +1,8 @@
 import PadicHodgeTheory.DeRham.LocalIdentity.Statement
 import PadicHodgeTheory.DeRham.LocallyAnalytic.FrobeniusTransport
 import PadicHodgeTheory.DeRham.SenTheory.Pade
-import PadicHodgeTheory.DeRham.SenTheory.FirstPole
+import PadicHodgeTheory.DeRham.PeriodRings.Descent
+import PadicHodgeTheory.DeRham.LocallyAnalytic.CocycleExpansion
 import PadicHodgeTheory.DeRham.SenTheory.SenPolynomial
 
 noncomputable section

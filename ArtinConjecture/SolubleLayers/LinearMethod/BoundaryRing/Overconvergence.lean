@@ -324,11 +324,6 @@ theorem eq_zero_of_forall_over [Regular I T] [IsAdicComplete (Ideal.span {T}) R]
       (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self T) j) Submodule.mem_top
   simpa using (Submodule.sub_mem_iff_left _ (term_mem_iff.2 h2)).1 (ha 0)
 
-theorem Tends.unique [Regular I T] [IsAdicComplete (Ideal.span {T}) R] {l : Filter α} [l.NeBot] {z : α → Bdry I T}
-    (h : Tends c z l x) (k : Tends c' z l y) : x = y := by
-  refine sub_eq_zero.1 (eq_zero_of_forall_over (c := max c c') fun j => ?_)
-  obtain ⟨i, a, b⟩ := ((h j).and (k j)).exists
-  convert (b.mono (le_max_right c c') le_rfl).sub (a.mono (le_max_left c c') le_rfl) using 1; ring
 end
 
 structure Extends (F : Bdry I T →+* Bdry I' T') (f : R →+* R') : Prop where

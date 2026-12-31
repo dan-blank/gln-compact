@@ -17,8 +17,6 @@ def Nodes (S : Finset k) : Prop := ∀ a ∈ S, a ∈ integralScalars k E ∧ �
 
 theorem Nodes.mono {S T : Finset k} (h : Nodes E S) (l : T ⊆ S) : Nodes E T := fun a m => ⟨(h a (l m)).1, fun b n => (h a (l m)).2 b (l n)⟩
 
-def defect (s : ℝ) (a : E) : ℝ := 1 - rks s a
-
 variable (k E) in
 class Roomy : Prop where
   out (n : ℕ) : ∃ S : Finset k, Nodes E S ∧ #S = n

@@ -177,23 +177,4 @@ theorem aGK_of_openCurveProPFree (pkf : OpenCurveProPFree) : ProSigmaFreeGroups.
   ⟨fun ⟨_, a, b⟩ => max_of_ker_eq_unramifiedKernel pkf hF ⟨hC.1, hC.2.1, hC.2.2.1, hC.2.2.2.1, a⟩ hc hs b.ge hι hT b,
     fun o H => let ⟨D, a, b⟩ := exists_ker_eq_unramifiedKernel_of_max pkf hF hC hc hs hk hι hT o H; ⟨D, hC.2.2.2.2.subset a, b⟩⟩
 
-example (p : ℕ) [Fact p.Prime] (P : Set ℕ) (G : Type) [Group G] [TopologicalSpace G] (r : ℕ) :
-    (∀ (Ω K : Type) [Field Ω] [IsAlgClosed Ω] [Field K] [CharZero K] [Algebra K Ω] [IsAlgClosed (algebraicClosure K Ω)] [CharZero (algebraicClosure K Ω)]
-      (_ : algebraicClosure K Ω →+* Qb p) (L : IntermediateField K Ω) (h : Ge L →* G) (T : BranchedGaloisCover (algebraicClosure K Ω) G) e (a : Fin r → G), Rep L h T e →
-      Continuous h → (∀ d, ∃ s, h s = d) → (∃ C, Cv L C ∧ ∀ s ∈ NuS L C P, h s = 1) → p ≠ 2 → p ∈ P → 2 ≤ r → FeP P a →
-      (∀ q, q.Prime → (∃ U : OpenNormalSubgroup G, q ∣ U.toSubgroup.index) → q ∈ P) →
-      (∀ D : Finset (ValuationSubring L), (∀ s, h s = 1 ↔ s ∈ NuS L D P) → Max T r) ∧
-        (Max T r → (∀ s, h s = 1 → ∀ u, ∃ t, h t = 1 ∧ t.1 = u * s.1 * u⁻¹) →
-          ∃ D : Finset (ValuationSubring L), ∀ s, h s = 1 ↔ s ∈ NuS L D P)) ↔ ProSigmaFreeGroups.ProSigmaFreeQuotientCusps p P G r := by
-  refine ⟨fun H ⟨a1, a2, ⟨a, a3, a4⟩, a5⟩ K Ω _ _ _ _ _ _ _ L C h b c1 c2 c3 ⟨ι⟩ T e d => ?_,
-    fun H Ω K _ _ _ _ _ _ _ ι L h T e a d c1 c2 ⟨C, b, c3⟩ a1 a2 a3 a4 a5 => ?_⟩
-  · obtain ⟨u, v⟩ := H Ω K ι L h T e a d c1 c2 ⟨C, b, c3⟩ a1 a2 a3 a4 fun q x ⟨U, y⟩ => a5 U q x y
-    refine ⟨fun ⟨D, f, o⟩ => ?_, fun n m => let ⟨D, o⟩ := v m fun s x => n.conj_mem _ ⟨s, x, rfl⟩; ⟨D, D.finite_toSet, Subgroup.ext o⟩⟩
-    obtain ⟨D, rfl⟩ := f.exists_finset_coe
-    exact u D (SetLike.ext_iff.1 o)
-  · have u := H ⟨a1, a2, ⟨a, a3, a4⟩, fun U q x y => a5 q x ⟨U, y⟩⟩ K Ω L C h b c1 c2 c3 ⟨ι⟩ T e d
-    refine ⟨fun D o => u.1 ⟨D, D.finite_toSet, Subgroup.ext o⟩, fun m n => ?_⟩
-    obtain ⟨D, f, o⟩ := u.2 ⟨fun _ ⟨s, x, y⟩ => y ▸ n s x⟩ m
-    obtain ⟨D, rfl⟩ := f.exists_finset_coe
-    exact ⟨D, SetLike.ext_iff.1 o⟩
 end ProPGrothendieck.ProSigmaFreeGroups

@@ -1,6 +1,6 @@
 import GaussianModel.QuaternionForms.Completion.PeriodicPoints.Lemmas
 import GaussianModel.QuaternionForms.Spectral.Main
-import GaussianModel.QuaternionForms.Disc.Theorems
+import GaussianModel.QuaternionForms.Disc.ChangeOfGroup.Theorems
 
 noncomputable section
 namespace QuaternionForms.Half

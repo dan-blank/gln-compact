@@ -25,16 +25,6 @@ theorem exists_takes {w} (g : Q.IsGeneric w) (z : Z.Over (var S (legEmb S f s)).
   rw [Sys.rank_mul, r] at e
   simpa [Surf.const_eq, x.pos.ne', z.pos.ne'] using e
 
-variable (𝓢) in
-structure Shows (W : Sys Ω) (X : Frame K Q.P) : Prop where
-  valid : X.Valid
-  ground : W.Over S.const ⊤
-  lattice : ∀ v ∈ ({𝓢.w, 𝓢.g} : Set _), Q.IsLattice v (sysOver S f W) X.toSample₂
-
-theorem Shows.smul (x : Shows 𝓢 W X) (t : Shows 𝓢 W' T) (d : Disjoint X.sites T.sites) : Shows 𝓢 (W * W') (X.toSpace • T) :=
-  ⟨t.valid.smul x.valid.1 d, x.ground.mul t.ground, fun v m => by
-    rw [sysOver_mul]; exact Space.toSample_mul x.valid.1 t.valid.1 d ▸ (x.lattice v m).mul (t.lattice v m)⟩
-
 end
 
 variable {E : Lin} [Tensor E] [GaussianFoundations.Complete E] [IsRich E] {j : SitedFieldEmbedding S.const.lin E} {ℋ : Huge S j} {𝓢 : Component.Surface ℋ.K ℋ.Q.toSample.P} (F : ℋ.Fits 𝓢)

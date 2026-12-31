@@ -2,7 +2,7 @@ import GaussianModel.Foundations.Assembly.RiemannHypothesis
 import GaussianModel.Foundations.Assembly.CriticalLine
 import GaussianModel.Foundations.Assembly.GatesAndCharges
 import GaussianModel.Foundations.Categories.LimitCategory.Main
-import GaussianModel.Foundations.Categories.FirstLimit.Main
+import GaussianModel.Foundations.Categories.FirstLimit.VaryingDiagonalArgument
 import GaussianModel.Foundations.Categories.Completion.Main
 import GaussianModel.Foundations.Categories.StrictConstants.Main
 import GaussianModel.Foundations.Categories.Frames.Existence

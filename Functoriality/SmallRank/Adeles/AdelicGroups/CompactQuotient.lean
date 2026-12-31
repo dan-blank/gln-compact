@@ -473,39 +473,6 @@ def semilocalMatrixHom : (InfinitePlace F → GL (Fin n) ℝ) × ((v : S0) → G
     ext i j <;> by_cases h : i = j <;> simp [one_apply, h]
   map_mul' p q := by
     ext i j <;> simp [mul_apply, Prod.fst_sum, Prod.snd_sum]
-theorem semilocalGL_haar_isMulRightInvariant (μ : Measure (GL (Fin n) (RR F S0))) (_ : μ.IsHaarMeasure) : μ.IsMulRightInvariant := by
-  classical
-  refine right_of_mod μ fun g => ?_
-  let χ := (modularCharacter (G := GL (Fin n) (RR F S0))).comp (semilocalMatrixHom (F := F) (S0 := S0) (n := n)).toHomUnits
-  have cen : ∀ p, (∃ c : RR F S0, semilocalMatrixHom p = c • (1 : Matrix (Fin n) (Fin n) _)) → χ p = 1 := by
-    rintro p ⟨c, hc⟩
-    exact mod_central fun g => Units.ext (by simp [hc])
-  have h1 : χ.comp (MonoidHom.inl _ _) = 1 := MonoidHom.pi_ext fun w x =>
-    char_GL ((χ.comp (MonoidHom.inl _ _)).comp (MonoidHom.mulSingle (fun _ => GL (Fin n) ℝ) w))
-      (fun c => cen _ ⟨(Pi.mulSingle w c.val, 1), by
-        ext i j w' <;> by_cases h : i = j
-        all_goals first
-          | (by_cases hw : w' = w <;> simp [semilocalMatrixHom, diagonalGL_val, one_apply, h, hw, diagonal_apply]; done)
-          | simp [semilocalMatrixHom, one_apply, h]⟩) x
-  have h2 : χ.comp (MonoidHom.inr _ _) = 1 := MonoidHom.pi_ext fun w x =>
-    char_GL ((χ.comp (MonoidHom.inr _ _)).comp (MonoidHom.mulSingle (fun v : S0 => GL (Fin n) (Fv F v.1)) w))
-      (fun c => cen _ ⟨(1, Pi.mulSingle w c.val), by
-        ext i j w' <;> by_cases h : i = j
-        all_goals first
-          | (simp [semilocalMatrixHom, one_apply, h]; done)
-          | (by_cases hw : w' = w
-             · subst hw; simp [semilocalMatrixHom, diagonalGL_val, one_apply, h, diagonal_apply]
-             · simp [semilocalMatrixHom, one_apply, h, hw])⟩) x
-  let a := fun w => GeneralLinearGroup.map (evR (S0 := S0) w) g
-  let b := fun v : S0 => GeneralLinearGroup.map (evS v) g
-  have e : g = semilocalMatrixHom.toHomUnits (a, b) := Units.ext (by ext i j <;> rfl)
-  rw [e]
-  change χ (a, b) = 1
-  rw [← Prod.fst_mul_snd (a, b), map_mul]
-  exact (congrArg₂ (· * ·) (DFunLike.congr_fun h1 a) (DFunLike.congr_fun h2 b)).trans (by simp)
-theorem inSpecL_of (l : LeviMeasureData F S0 n) (h : InSpecL' l) : InSpecL l :=
-  have := l.m.haar
-  ⟨right_of_lattice l.m.μ l.m.fd h.1, h.1, fun v => by unfold localHaarGL; infer_instance, semilocalGL_haar_isMulRightInvariant, h.2⟩
 end WhittakerFunctionals
 end
 end

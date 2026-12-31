@@ -48,7 +48,4 @@ structure Raw.Mov {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} (Φ : Raw K₀ 
   heat : ∀ ν i, ∃ (α : Fin g × Fin g → Φ.Reg) (c : Φ.Reg), ∀ y ∈ Φ.T, ∀ x, partialDerivAt ν (fun ξ => Φ.Ψ i x (Φ.sec y ξ) 0) 0 =
     c.1 y * Φ.Ψ i x y 0 + ∑ s, (α s).1 y * pd s.1 (pd s.2 (Φ.Ψ i x y)) 0
 def SigmaFibreStatement : Prop := ∀ (F : SigFam) (l : ℕ), l.Prime → Odd l → (F.raw l).Mov → (F.raw l).Fam l
-def LegendreThetaStatement : Prop := ∃ (F : SigFam) (z : Fin 1 → ℂ), F.P z 1 = I * F.P z 0 ∧
-  ∀ l ≠ 0, (F.raw l).Mov ∧ ((F.raw l).Fam l → Leg l (F.raw l) z)
-
 end MumfordTateTateForms.LG

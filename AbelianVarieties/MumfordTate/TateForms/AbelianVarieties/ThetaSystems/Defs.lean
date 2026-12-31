@@ -1,4 +1,4 @@
-import AbelianVarieties.MumfordTate.TateForms.AbelianVarieties.Torsion.Torsion
+import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.TorsionCongruence.Torsion
 
 open Complex Matrix
 

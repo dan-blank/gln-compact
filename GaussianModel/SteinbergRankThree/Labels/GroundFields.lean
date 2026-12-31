@@ -84,8 +84,4 @@ structure Ground {O : Origin} (S : O.Stretch) (𝒱 : Ultrafilter ℕ) where
 
 attribute [instance] Ground.tensor Ground.valued Ground.adicField
 
-def Origin.HasLabels (O : Origin) : Prop := ∀ (S : O.Stretch) {𝒱 : Ultrafilter ℕ}, (𝒱 : Filter ℕ) ≤ atTop →
-  ∀ {J : Type} [Countable J] {ι κ : J → Type} [∀ j, Finite (ι j)] [∀ j, Finite (κ j)] (f : ∀ j, Mat (ι j) (κ j)) (X : ∀ j, S.L.Sub (ι j)),
-    ∃ 𝔊 : Ground S 𝒱, ∀ j, rk ((X j).map (f j)) ≤ rk ((𝔊.deep.hat (udiag 𝒱 _ (X j))).map (f j))
-
 end SteinbergRankThree

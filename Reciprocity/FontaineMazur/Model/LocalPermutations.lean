@@ -67,9 +67,6 @@ def localPermsOff (I : Finset Site) : Subgroup LocalPerm where
     mul_mem (localPermsOn_mono (by simp) hg) (localPermsOn_mono (by simp) hg')⟩
   inv_mem' := fun ⟨J, hJ, hg⟩ => ⟨J, hJ, inv_mem hg⟩
 
-theorem localPermsOff_anti (le : I ⊆ J) : localPermsOff J ≤ localPermsOff I :=
-  fun _ ⟨D, hD, hg⟩ => ⟨D, hD.mono_left le, hg⟩
-
 theorem smul_pattern_of_off (hg : g ∈ localPermsOff I) : g • pattern I = pattern I :=
   hg.elim fun _ h => smul_eq_self_of_disjoint (dependsOn_pattern I) h.1.symm h.2
 
@@ -111,11 +108,5 @@ theorem smul_profile_of_off {ξ : Site →₀ ℝ} (hk : k ∈ localPermsOn I) (
   rw [smul_ofCoeffs_iff hk inside, smul_ofCoeffs_iff hk inside, off, off, ← write, ← write,
     g.1.symm.injective.eq_iff, show (k • pattern I) (g.1.symm ω) = _ from congrFun read ω,
     show (k • pattern I) (g.1.symm ω') = _ from congrFun read ω']
-
-def IsOn {α : Type*} [SMul (ℕ → LocalPerm) α] (I : Finset Site) (x : α) : Prop :=
-  ∀ g : ℕ → LocalPerm, (∀ k, g k ∈ localPermsOff I) → g • x = x
-
-theorem IsOn.mono {α : Type*} [SMul (ℕ → LocalPerm) α] {x : α} (h : IsOn I x) (le : I ⊆ J) :
-    IsOn J x := fun g hg => h g fun k => localPermsOff_anti le (hg k)
 
 end FontaineMazurTheory.Release

@@ -8,99 +8,9 @@ open Filter Topology
 noncomputable section
 namespace RankinSelbergTheory
 open SymplecticTransfer (iSym)
-def SymmetricSquareLowerBound₂ {ι : Type} {n : ℕ} (q : ι → ℝ) (y : ι → Fin n → ℂ) : Prop := ∀ δ > (0 : ℝ), ∃ᶠ s : ℝ in 𝓝[>] 1,
-  s - 1 ≤ δ * ‖∏' v, (iSym (y v) ((q v : ℂ) ^ (-(s : ℂ))))⁻¹‖
-abbrev SymmetricIndexPair (n : ℕ) := (i : Fin n) × {j : Fin n // j ∈ Finset.Ici i}
-theorem iSym_eq_prod_symmetricIndexPair {n} (y : Fin n → ℂ) (x : ℂ) : iSym y x = ∏ p : SymmetricIndexPair n, (1 - y p.1 * y p.2.1 * x) := by
-  rw [iSym, Fintype.prod_sigma]
-  exact Finset.prod_congr rfl fun i _ => (Finset.prod_coe_sort (Finset.Ici i) fun j => 1 - y i * y j * x).symm
-theorem iSym_sq {n} (y : Fin n → ℂ) (x : ℂ) : iSym y x ^ 2 =
-    (∏ i, ∏ j, (1 - y i * y j * x)) * ∏ i, (1 - y i * y i * x) := by
-  have a : iSym y x = ∏ i, ∏ j ∈ Finset.Iic i, (1 - y i * y j * x) := by
-    rw [iSym, Finset.prod_comm' (t' := Finset.univ) (s' := fun j => Finset.Iic j) (by simp)]
-    simp only [mul_comm (y _) (y _)]
-  rw [sq]
-  nth_rewrite 1 [a]
-  rw [iSym, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [← Finset.prod_union_inter, show Finset.Iic i ∪ Finset.Ici i = Finset.univ by ext j; simpa using le_total j i,
-    show Finset.Iic i ∩ Finset.Ici i = {i} by ext j; simpa using le_antisymm_iff.symm, Finset.prod_singleton]
-theorem iSym_norm {n} {y y' : Fin n → ℂ} (h : Finset.univ.val.map y = Finset.univ.val.map y') (x : ℂ) :
-    ‖iSym y x‖ = ‖iSym y' x‖ := by
-  have k : ∀ y : Fin n → ℂ, iSym y x ^ 2 = ((Finset.univ.val.map y).map fun a => ((Finset.univ.val.map y).map
-      fun b => 1 - a * b * x).prod).prod * ((Finset.univ.val.map y).map fun a => 1 - a * a * x).prod := fun y => by
-    simp only [iSym_sq, Multiset.map_map]; rfl
-  have := congrArg norm ((k y).trans (h ▸ (k y').symm))
-  rwa [norm_pow, norm_pow, pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero] at this
 theorem x_le {q s : ℝ} (hq : 2 ≤ q) (hs : 1 < s) : q ^ (-s) ≤ 1 / 2 := by
   refine (Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith : -s ≤ -1)).trans ?_
   rw [Real.rpow_neg_one, one_div]; exact inv_anti₀ two_pos hq
-theorem iSym_bd {n} {y : Fin n → ℂ} (hy : ∀ i, ‖y i‖ = 1) {x : ℂ} (hx : ‖x‖ ≤ 1 / 2) :
-    (2 ^ Fintype.card (SymmetricIndexPair n))⁻¹ ≤ ‖(iSym y x)⁻¹‖ ∧ ‖(iSym y x)⁻¹‖ ≤ 2 ^ Fintype.card (SymmetricIndexPair n) := by
-  have b : ∀ p : SymmetricIndexPair n, 2⁻¹ ≤ ‖1 - y p.1 * y p.2.1 * x‖ ∧ ‖1 - y p.1 * y p.2.1 * x‖ ≤ 2 := fun p => by
-    have e : ‖y p.1 * y p.2.1 * x‖ = ‖x‖ := by simp [hy]
-    have := norm_sub_norm_le 1 (y p.1 * y p.2.1 * x)
-    have := norm_sub_le 1 (y p.1 * y p.2.1 * x)
-    simp only [norm_one, e] at *
-    constructor <;> linarith
-  have l := Finset.prod_le_prod₀ (s := Finset.univ) (fun _ _ => by norm_num) fun p _ => (b p).1
-  have u := Finset.prod_le_prod₀ (s := Finset.univ) (fun _ _ => norm_nonneg _) fun p _ => (b p).2
-  simp only [Finset.prod_const, Finset.card_univ] at l u
-  rw [norm_inv, iSym_eq_prod_symmetricIndexPair, norm_prod]
-  refine ⟨inv_anti₀ (lt_of_lt_of_le (by positivity) l) u, (inv_anti₀ (by positivity) l).trans_eq (by simp)⟩
-theorem nq {q : ℝ} (hq : 2 ≤ q) (s : ℝ) : ‖(q : ℂ) ^ (-(s : ℂ))‖ = q ^ (-s) := by
-  rw [Complex.norm_cpow_eq_rpow_re_of_pos (by linarith)]; simp
-theorem multipliable_inv_iSym {ι : Type} {n} {q : ι → ℝ} {y : ι → Fin n → ℂ} (hq : ∀ v, 2 ≤ q v) (hy : ∀ v i, ‖y v i‖ = 1) {s : ℝ}
-    (h : 1 < s) (hs : Summable fun v => q v ^ (-s)) :
-    Multipliable fun v => (iSym (y v) ((q v : ℂ) ^ (-(s : ℂ))))⁻¹ := by
-  simp only [iSym_eq_prod_symmetricIndexPair, ← Finset.prod_inv_distrib]
-  refine multipliable_prod fun p _ => ?_
-  have := multipliable_one_add_of_summable ((hs.mul_left 2).of_nonneg_of_le (fun _ => norm_nonneg _)
-    fun v => (neg_log_norm_one_sub_bounds (a := y v p.1 * y v p.2.1 * (q v : ℂ) ^ (-(s : ℂ))) (by simp [hy, nq (hq v)]) (x_le (hq v) h)).2.2.2)
-  simpa using this
-theorem SymmetricSquareLowerBound₂.trans {ι ι' : Type} {n} {q : ι → ℝ} {y : ι → Fin n → ℂ} {y' : ι' → Fin n → ℂ} (hq : ∀ v, 2 ≤ q v)
-    (hs : ∀ s : ℝ, 1 < s → Summable fun v => q v ^ (-s)) (hy : ∀ v i, ‖y v i‖ = 1) (hy' : ∀ v i, ‖y' v i‖ = 1)
-    {j : ι' → ι} (ji : Function.Injective j) (jr : (Set.range j)ᶜ.Finite)
-    (e : ∀ᶠ v in cofinite, Finset.univ.val.map (y' v) = Finset.univ.val.map (y (j v))) (h : SymmetricSquareLowerBound₂ q y) :
-    SymmetricSquareLowerBound₂ (q ∘ j) y' := by
-  classical
-  intro δ d0
-  let V := (jr.union (Set.Finite.image j e)).toFinset
-  set M : ℝ := 2 ^ Fintype.card (SymmetricIndexPair n)
-  have M1 : 1 ≤ M := one_le_pow₀ one_le_two
-  refine ((h (δ / (M * M) ^ V.card) (by positivity)).and_eventually self_mem_nhdsWithin).mono fun s ⟨a, s1⟩ => ?_
-  refine a.trans ?_
-  rw [div_mul_eq_mul_div, mul_div_assoc]
-  gcongr
-  rw [div_le_iff₀ (by positivity)]
-  have xb : ∀ v, ‖(q v : ℂ) ^ (-(s : ℂ))‖ ≤ 1 / 2 := fun v => nq (hq v) s ▸ x_le (hq v) s1
-  have p := (multipliable_inv_iSym hq hy s1 (hs s s1)).hasProd.norm
-  have p' := (multipliable_inv_iSym (q := q ∘ j) (fun v => hq _) hy' s1 ((hs s s1).comp_injective ji)).hasProd.norm
-  set a := fun v => ‖(iSym (y v) ((q v : ℂ) ^ (-(s : ℂ))))⁻¹‖
-  set a' := fun v => ‖(iSym (y' v) (((q ∘ j) v : ℂ) ^ (-(s : ℂ))))⁻¹‖
-  have b : ∀ v, M⁻¹ ≤ Function.extend j a' 1 v := fun v => by
-    by_cases c : ∃ w, j w = v
-    · obtain ⟨w, rfl⟩ := c
-      rw [ji.extend_apply]; exact (iSym_bd (hy' w) (xb _)).1
-    · rw [Function.extend_apply' _ _ _ c]; exact inv_le_one_of_one_le₀ M1
-  have b0 : ∀ v, 0 < Function.extend j a' 1 v := fun v => lt_of_lt_of_le (by positivity) (b v)
-  have r : HasProd (fun v => a v / Function.extend j a' 1 v) (∏ v ∈ V, a v / Function.extend j a' 1 v) :=
-    hasProd_prod_of_ne_finset_one fun v hv => by
-      simp only [V, Set.Finite.mem_toFinset, Set.mem_union, not_or, Set.mem_compl_iff, not_not] at hv
-      obtain ⟨⟨w, rfl⟩, c⟩ := hv
-      rw [div_eq_one_iff_eq (b0 _).ne', ji.extend_apply]
-      simp only [a, a', norm_inv]
-      rw [iSym_norm (not_not.1 fun k => c ⟨w, k, rfl⟩).symm]; rfl
-  have t := ((hasProd_extend_one ji).2 p').mul r
-  simp only [fun v => mul_div_cancel₀ (a v) (b0 v).ne'] at t
-  rw [p.unique t]
-  gcongr
-  refine (Finset.prod_le_prod₀ (g := fun _ => M * M) (fun v _ => div_nonneg (norm_nonneg _) (b0 v).le)
-    fun v _ => ?_).trans_eq (by simp)
-  rw [div_le_iff₀ (b0 v)]
-  calc a v ≤ M := (iSym_bd (hy v) (xb v)).2
-    _ = M * M * M⁻¹ := by field_simp
-    _ ≤ _ := by gcongr; exact b v
 open SymmetricPowerDeduction SymmetricPowerDeduction.AutomorphicData SymmetricPowerDeduction.FamiliesAndTraces in
 theorem first {K : TotallyRealSubfield} {c : TotallyRealFieldFinitePlace K → ℕ → ℂ} {w : TotallyRealFieldFinitePlace K → ℂ} (hw : ∀ v, ‖w v‖ ≤ 1) (S : Finset (SymmetricPowerDeduction.Pl K))
     (hc : ∀ v, Sum.inl v ∉ S → (∀ k, ‖c v k‖ ≤ 1) ∧ c v 1 = w v) : ∃ C, ∀ s : ℝ, 1 < s → ∀ L, HasPartialEulerProduct c S s L →

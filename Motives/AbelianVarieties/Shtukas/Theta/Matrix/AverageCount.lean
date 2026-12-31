@@ -26,10 +26,4 @@ theorem average {G : Germs A} {g : Grid} {H s δ ε q t : ℝ} (w : Weight) (P :
     (cost_equation_loss_le_of_isSectionHeightBound M I ok tall).2 hs hδ hε ht lt lc hX small fun ω b p => ?_
   rwa [Set.mem_setOf_eq, not_lt, loc_eq d ok (mul_pos hs p), loc_eq d ok (mul_pos hs p)] at b
 
-noncomputable example (K : Counts 𝒲 A Ω) (e : K.loc = loc M I) : Counts 𝒲 A Ω :=
-  { K with
-    gen := gen M I, gen_le := gen_le d, gen_map := gen_map d, gen_le_loc := by rw [e]; exact gen_le_loc d
-    liouville := by rw [e]; exact liouville d
-    average := by rw [e]; exact average d }
-
 end ShtukaTheory.Theta.Mx.Global

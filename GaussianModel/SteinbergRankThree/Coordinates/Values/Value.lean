@@ -21,9 +21,6 @@ theorem exists_columns (z : Hs) (ζ : Fin 3 → Cl) : ∃ (𝕜 : Coef) (z' ζ' 
 theorem indep_of_coe {z : Hs} {z' : Fin 3 → 𝕜.field} (e : ∀ j, (z' j : Cl) = z.vec j) : LinearIndependent ℚ_[ℓ] z' :=
   .of_comp 𝕜.field.val.toLinearMap (by convert z.indep; exact funext e)
 
-private theorem vec_mem {z : Hs} (h : 𝕜.Has z) : ∀ j, z.vec j ∈ 𝕜
-  | 0 => h 0 | 1 => h 1 | 2 => z.vec_two ▸ one_mem 𝕜
-
 variable (p : Pattern K)
 
 omit [IsRich K] in
@@ -41,17 +38,11 @@ theorem value_eq {z : Hs} {ζ} {z' ζ' : Fin 3 → 𝕜.field} (e : ∀ j, (z' j
   have h := coefOf_spec z ζ
   exact (congrArg p.label.integral (p.stepAt_coef (indep_of_coe e) (by simp [e, lower, h.1]) (by simp [e', lower, h.2]))).symm
 
-theorem value_eq_lower {z : Hs} {ζ} (h : 𝕜.Has z) (k : ∀ j, ζ j ∈ 𝕜) : p.value z ζ = p.valueOver (adic K 𝕜) (lower 𝕜 z.vec) (lower 𝕜 ζ) :=
-  p.value_eq (by simp [lower, vec_mem h]) (by simp [lower, k])
-
 theorem on_value (o : p.In (On S)) (z ζ) : On S (p.value z ζ) := by
   obtain ⟨𝕜, z', ζ', e, e'⟩ := exists_columns z ζ
   rw [p.value_eq e e']; exact p.on_valueOver _ (indep_of_coe e) _ o
 
 theorem on_coord (o : p.In (On S)) (g z) : On S (p.coord g z) := on_value _ (o.translate g) z 0
-
-theorem map_value (j : SitedFieldEmbedding K K') (e : ∀ 𝕜, (adic K 𝕜).map j = adic K' 𝕜) (z ζ) : j (p.value z ζ) = (p.map j).value z ζ := by
-  unfold value; rw [p.map_valueOver _ (indep_of_coe (z := z) (by simp [lower, (coefOf_spec z ζ).1])), e]
 
 theorem value_rename (g : Addrˣ) (u) (a : D) (z : Hs) (ζ) : (p.pull g (u + addr a * g)).value z (ζ + site z.vec (matL a)) = (p.pull g u).value z ζ := by
   obtain ⟨𝕜, z', ζ', e, e'⟩ := exists_columns z ζ

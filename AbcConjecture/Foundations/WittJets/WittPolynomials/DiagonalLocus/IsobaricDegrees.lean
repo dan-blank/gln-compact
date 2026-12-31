@@ -1,6 +1,7 @@
 module
 public import AbcConjecture.Foundations.WittJets.WittPolynomials.Elimination
-public import AbcConjecture.Foundations.WittJets.WittPolynomials.PowerLocus.Points
+public import AbcConjecture.Foundations.WittJets.WittPolynomials.PolynomialClass
+public import AbcConjecture.Foundations.WittJets.WittPolynomials.PowerLocus.MonomialFactors
 
 @[expose] public section
 

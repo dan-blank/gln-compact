@@ -21,8 +21,6 @@ theorem dualElement_zero_eq_map (a : MatrixVectorAlgebra n R) : MatrixVectorAlge
 
 variable (a : G → MatrixVectorAlgebra n R) (c : G → MatrixVectorAlgebra n R)
 
-def lift (g : G) : MatrixVectorAlgebra n (DualNumber R) := MatrixVectorAlgebra.du (a g) (c g * a g)
-
 variable {a c} (hone : a 1 = 1) (hmul : ∀ g h, a (g * h) = a g * a h)
   (hc : ∀ g h, c (g * h) = c g + a g * c h * Ring.inverse (a g))
 include hone hc

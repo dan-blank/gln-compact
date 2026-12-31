@@ -148,8 +148,6 @@ private def _root_.AlgebraicGeometry.Scheme.IdealSheafData.toModuleι : toModule
      naturality := fun i => by ext s; rfl }⟩
 
 p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "toModuleι"
-example : (SheafOfModules.unit X.ringCatSheaf : X.Modules) = 𝟙_ X.Modules := rfl
-
 scoped instance (U : (X.Opens)ᵒᵖ) : Mono ((toModuleι I).val.app U) :=
   (ModuleCat.mono_iff_injective _).2 (fun s t h => by apply Subtype.ext; exact h)
 

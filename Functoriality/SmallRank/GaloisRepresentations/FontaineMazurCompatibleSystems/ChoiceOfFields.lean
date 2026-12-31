@@ -219,38 +219,6 @@ open PolarisedDeformation
 lemma nat_mem {t : ℕ} {g : G} {P : Ideal Zb} : (t : Zb) ∈ g • P ↔ (t : Zb) ∈ P := by
   rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_nat]
 
-section
-variable {n e : ℕ} {F E : Fld} [NumberField F] [IsCMField F] {φ₀ : Qb →+* ℂ}
-  {r : ∀ (l : ℕ) [Fact l.Prime], (Ql l ≃+* ℂ) → Rep n (Ol l)} {H : Ideal Zb → Qb[X]} {Bad : Finset ℕ}
-  {P₁ P₂ : Ideal Zb}
-
-lemma nums (h : FontaineMazurCompatibleSystemHypotheses n e F E φ₀ r H Bad P₁ P₂) : e.Prime ∧ PrimeOrderBound n < e ∧ n + 1 ≤ e ∧ 3 ≤ e ∧ ¬ n ∣ e ∧ P₁.IsMaximal ∧
-    P₂.IsMaximal ∧ e.Coprime (GaloisComparison.qq F P₁) ∧ e.Coprime (GaloisComparison.qq F P₂) ∧ orderOf (GaloisComparison.qq F P₁ : ZMod e) = n ∧
-    orderOf (GaloisComparison.qq F P₂ : ZMod e) = n := by
-  obtain ⟨Cty, hty⟩ := h.ty
-  obtain ⟨l₀, hl₀, lp⟩ := Nat.exists_infinite_primes (Cty + 1)
-  have : Fact l₀.Prime := ⟨lp⟩
-  obtain ⟨ι₀⟩ : Nonempty (Ql l₀ ≃+* ℂ) := CellEstimates.HeckeCongruences.exists_iota l₀
-  obtain ⟨⟨ep, hJ, -, m₁, -, -, -, c₁, o₁, -⟩, ⟨-, -, -, m₂, -, -, -, c₂, o₂, -⟩⟩ := hty l₀ ι₀ (by omega)
-  have np := h.np
-  have : Fact e.Prime := ⟨ep⟩
-  have y0 : ((GaloisComparison.qq F P₁ : ℕ) : ZMod e) ≠ 0 := fun h0 =>
-    (Nat.Prime.coprime_iff_not_dvd ep).1 c₁ ((ZMod.natCast_eq_zero_iff _ _).1 h0)
-  have d := orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one y0)
-  rw [o₁] at d
-  have e1 := Nat.le_of_dvd (Nat.sub_pos_of_lt ep.one_lt) d
-  have e2 := ep.one_lt
-  have hn := np.two_le
-  have e3 : 23 ≤ PrimeOrderBound n := by
-    have a : 23 ^ n ^ 2 ≤ PrimeOrderBound n := le_max_right _ _
-    have b : 23 ≤ 23 ^ n ^ 2 := Nat.le_self_pow (by positivity) 23
-    omega
-  refine ⟨ep, hJ, by omega, by omega, fun dn => ?_, m₁, m₂, c₁, c₂, o₁, o₂⟩
-  have := Nat.le_of_dvd ep.pos dn
-  rcases (Nat.dvd_prime ep).1 dn with a | a <;> omega
-
-end
-
 end InitialDataFieldChoice
 end DworkFamily
 end

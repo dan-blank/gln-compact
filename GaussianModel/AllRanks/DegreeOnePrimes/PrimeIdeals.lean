@@ -95,9 +95,6 @@ theorem eventually_place : ∀ᶠ v : Place F in cofinite, (pnorm v).Prime → �
     have := Fact.mk P
     simpa using pow_sub_one_dvd_differentIdeal ℤ (p := .span {(pnorm w : ℤ)}) w.asIdeal 2 (by simp [P.ne_zero]) (by simpa [Ideal.map_span, Ideal.dvd_span_singleton] using m)
 
-theorem norm_le_of_res (h : 𝔭.res a = 0) : ‖𝔭.hom a‖ ≤ ((𝔭.p : ℕ) : ℝ)⁻¹ := by
-  simpa using (𝔭.resPow_eq_zero (k := 1) (a := a)).1 (𝔭.mem_place_pow.1 (by rwa [pow_one]))
-
 end FPrime
 
 namespace SplitsIn

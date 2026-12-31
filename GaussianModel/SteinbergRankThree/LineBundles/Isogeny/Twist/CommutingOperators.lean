@@ -129,7 +129,6 @@ def zC (j : J) (k : Fin 2) : Centre (D.commutant L y) := segreC y o j 0 k + tC y
 
 @[simp] theorem val_centreElement (j k) : Centre.val (zC y o j k) = D.z L.toJets (y ·) j k := by rw [zC, map_add, map_mul, val_segreC, val_segreC]; rfl
 
-theorem commutes_segre (j k l) : D.Commutes L y (D.segre L.toJets (y ·) j k l) := by rw [← val_segreC y o]; exact (segreC y o j k l).val_mem
 theorem commutes_z (j k) : D.Commutes L y (D.z L.toJets (y ·) j k) := by rw [← val_centreElement y o]; exact (zC y o j k).val_mem
 
 theorem left_param (b f) : leftOn L.toJets (off_chart o (.inl b)) (bif f then 0 else constOn K _ Tate.t) = L.left (algebraMap Cl _ (param f)) := by
@@ -142,14 +141,5 @@ theorem sq_eq (b) : (D.point L.toJets (y ·) b false).η ^ 2 = (finePoint L.toJe
   have := lies y o b false
   rw [left_const _ (y b)] at this
   exact this.trans (gaussPoint_lies.map (L.fineHom (y b).isFn)).symm
-
-theorem segre_mul_adj (j) : D.segre L.toJets (y ·) j * adj (D.segre L.toJets (y ·) j) = 0 ∧ adj (D.segre L.toJets (y ·) j) * D.segre L.toJets (y ·) j = 0 := by
-  have l (b f) : (pointC y o b f).Lies (D.scalarC L y (constOn K _ (param f))) := Centre.lies (lies y o b f)
-  have ⟨p, q⟩ := D.ringHom_integralOperators_equations (D.scalarC L y) j
-  have {A E : Type} [CommRing A] [Ring E] (f : A →+* E) {m : Matrix (Fin 2) (Fin 2) A} (e : m.det = 0) {M} (k : ∀ i j, f (m i j) = M i j) :
-      M * adj M = 0 ∧ adj M * M = 0 := by
-    rw [Matrix.det_fin_two, sub_eq_zero] at e
-    simp [← Matrix.ext_iff, Matrix.mul_apply, adj, ← k, -map_mul, ← map_mul, mul_comm, e, -Matrix.cons_mul]
-  exact this _ ((l _ _).det_segre ((l _ _).turn p q)) (val_segreC y o j)
 
 end SteinbergRankThree.Isogeny.TwistData₂

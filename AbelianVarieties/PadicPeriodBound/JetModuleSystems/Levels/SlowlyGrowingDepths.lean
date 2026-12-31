@@ -25,7 +25,6 @@ namespace Cx
 variable (c : Cx A T x)
 instance (X) : CountableInterFilter (c.mo X) := by unfold mo; infer_instance
 theorem rank (j) : Module.finrank ℚ (c.F.L j) = 2 := MumfordTateTateForms.VJ.rank_two (c.gi j)
-abbrev hb (H : ℕ → ℕ) (j : ℕ) : ℝ := max (c.b.H₀ j ^ 2) (H j)
 variable {c} {H H' X : ℕ → ℕ}
 theorem eventually_log_logScale_bounds (c : Cx A T x) : ∀ᶠ j in c.UU, 0 < Real.log (c.lg j) ∧ Real.log (c.lg j) ≤ c.τ j := by
   filter_upwards [c.tau_le_log_and_log_lt_tau_add_one, c.tendsto_logScale_atTop₂.eventually_gt_atTop 1] with j h p using ⟨Real.log_pos p, by linarith [Real.log_le_sub_one_of_pos (one_pos.trans p), h.2]⟩

@@ -103,21 +103,4 @@ theorem exists_mean (h : IsChar d f) : ∃ m e : ℕ, Mean f m ∧ IsChar e fun 
 theorem exists_rep (h : IsChar d f) : ∃ ρ : G →* Matrix (Fin d) (Fin d) ℂ, (∀ g, ρ g⁻¹ = (ρ g)ᴴ) ∧ ∀ g, (ρ g).trace = f g :=
   h.imp fun ρ ⟨_, u, e⟩ => ⟨fun g => left_inv_eq_right_inv (by simp [← map_mul]) (u g).2, e⟩
 
-theorem reducible (h : IsChar N φ) (k : IsChar d f) (lt : d < N) (n : ¬Mean (φ * f) 0) : ∃ e, IsChar e (φ * star φ - 2) := by
-  obtain ⟨ρ, u, e⟩ := exists_rep h
-  obtain ⟨σ, w, e'⟩ := exists_rep k.star
-  obtain ⟨V, mem, a⟩ := mean_mul u w
-  obtain ⟨U, mem', b⟩ := mean_mul u u
-  simp only [e, e', Pi.star_apply, starRingEnd_apply, star_star] at a b
-  obtain ⟨M, m, z⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (p := V) (by rintro rfl; exact n (by simpa using! a))
-  obtain ⟨r, _, b', c⟩ := exists_mean (h.mul h.star)
-  obtain rfl : finrank ℂ U = r := mod_cast b.unique b'
-  suffices 2 ≤ finrank ℂ U from ⟨_, (c.add (isChar_const (finrank ℂ U - 2))).of_eq rfl fun g => by simp [this]⟩
-  by_contra! le
-  have : NeZero N := ⟨by omega⟩
-  have one : ℂ ∙ 1 = U := Submodule.eq_of_le_of_finrank_le (by simp [mem', ← map_mul]) (by rw [finrank_span_singleton one_ne_zero]; omega)
-  obtain ⟨c, e⟩ := exists_scalar u w (fun A c => (Submodule.mem_span_singleton.1 <| one.ge <| (mem' A).2 fun g => by
-    simp [← (c g).eq, mul_assoc, ← map_mul]).imp fun _ => .symm) z ((mem M).1 m)
-  exact lt.not_ge (by simpa only [e, rank_one, Fintype.card_fin] using (rank_mul_le_left (c • M) Mᴴ).trans (rank_le_width _))
-
 end SteinbergRankThree.Full.Input

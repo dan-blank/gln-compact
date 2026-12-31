@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GammaSpaces.FibrantReplacement.FreeGroup
 import ArtinConjecture.AllFields.GammaSpaces.MooreTheory.Devissage
 import ArtinConjecture.AllFields.GammaSpaces.MooreTheory.SmashMapAdjunction
-import ArtinConjecture.AllFields.GammaSpaces.MooreTheory.ReducedProduct
 open CategoryTheory Limits Simplicial Opposite AlgebraicTopology MonoidalCategory
 noncomputable section
 namespace ArtinAllFields.GammaSpaceModel

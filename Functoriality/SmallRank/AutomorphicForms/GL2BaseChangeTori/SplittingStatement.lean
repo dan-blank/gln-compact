@@ -58,7 +58,6 @@ scoped instance mGv (v : Pl K) : MeasurableSpace (GLv (Fin n) v) := borel _
 scoped instance hasCompactOpenSubgroupBasis_local (v : Pl K) : LG (GLv (Fin n) v) := SimpleTraceFormula.Soft.locallyCompactGroup_localGL v
 scoped instance lgA : LG (G K n) := SimpleTraceFormula.Soft.locallyCompactGroup_adelicGL
 abbrev G1 (n : ℕ) (S : Finset (Pl K)) := ∀ v : S, GLv (Fin n) v.1
-example (S : Finset (Pl K)) : LG (G1 n S) := inferInstance
 def IsSplittingAt {S : Finset (Pl K)} (s : Spl (G K n) (G1 n S)) : Prop :=
   (∀ x v, s.p x v = cp v.1 x.2) ∧ ∀ a, (s.j a).1 = 1 ∧ ∀ w ∉ S, cp w (s.j a).2 = 1
 def γG (γ : SquareMatrix₅ K n) (h : γ.det ≠ 0) : G K n := rationalToAdelicGL₄ K _ (GeneralLinearGroup.mkOfDetNeZero γ h)

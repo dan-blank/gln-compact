@@ -1,4 +1,7 @@
-import ForMathlib.NumberTheory.SphericalFunctions.Theorems
+import ForMathlib.NumberTheory.SphericalFunctions.Symmetrize
+import ForMathlib.NumberTheory.SphericalFunctions.Satake
+import ForMathlib.Topology.SolomonTits.Defs
+import ForMathlib.NumberTheory.SphericalFunctions.Whittaker
 
 noncomputable section
 

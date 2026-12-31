@@ -106,9 +106,6 @@ theorem finiteHeight_of_const₂ (a : V.const A) : V.FiniteHeight₂ A := (V.bdl
 
 @[simp] theorem finiteHeight_perm (g) : V.FiniteHeight₂ (perm g A) ↔ V.FiniteHeight₂ A := by simp only [finiteHeight_iff₂, SubField.perm_iff, Curve.Var.subbundle_perm]
 
-theorem finiteHeight_kernel (m : T ∈ V.frames i) (ψ : Profile _) : V.FiniteHeight₂ (T.K (ψ.about (V.pt i))) :=
-  (V.bdl_iff_forall_var_of_fieldOn (V.fieldOn_K m (Set.mem_singleton i) ψ)).2 (by rintro _ rfl; exact (V.var _).subbundle_kernel (V.frames_subset _ m) ψ)
-
 theorem degree_of_notMem (x : X.Over V.const (V.fieldOn R)) (h : i ∉ R) : (V.var i).degree X = 0 :=
   div_eq_zero_iff.2 (.inl (V.ht_eq_zero (Class.inf _ (V.const_le_fieldOn R x.1) x.2) h))
 
@@ -120,8 +117,6 @@ theorem IsSubproduct.of_const {V : Product Ω κ} {W : Product Ω ι} {e : κ �
   ⟨h, l.trans (W.const_le_fieldOn _)⟩
 
 theorem restrict_le (e : κ ↪ ι) : (V.restrict e).IsSubproduct V e := .of_const (fun _ => rfl) le_rfl
-
-theorem fibre_le (e : κ ↪ ι) : (V.fibre e).IsSubproduct V e := ⟨fun _ => rfl, le_rfl⟩
 
 @[simp] theorem restrict_refl : V.restrict (.refl ι) = V := rfl
 
@@ -197,7 +192,6 @@ theorem toProduct_eq : S.toProduct = V.restrict h.idx := Product.ext (h.const.tr
 include h
 
 theorem const_eq : S.const = V.const := h.const.trans V.fieldOn_empty
-theorem field_eq : S.field = V.fieldOn {i, j} := by simpa using h.field
 theorem fixed_iff : S.Fixed X ↔ X.Over V.const (V.fieldOn {i, j}) ∧ V.Fixed X := by rw [Surface.Fixed, h.toProduct_eq, V.restrict_fixed, range_idx]
 theorem fixed (x : S.Fixed X) : V.Fixed X := (h.fixed_iff.1 x).2
 

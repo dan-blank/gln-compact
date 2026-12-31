@@ -105,9 +105,6 @@ variable (M) in
 theorem good_neutral (n : Neutral X) : M.Good X :=
   ⟨n.1, N.act.constants_le n, (exists_on_compl (Set.countable_range M.frame) X).imp fun _ o => ⟨o, fun _ => ⟨_, .of_neutral (by simpa)⟩⟩⟩
 
-theorem Good.inter {X : κ → Λ.Sub ι} (h : ∀ a, M.Good (X a)) : M.Good (Lin.Sub.inter X) :=
-  Finset.inf_induction (M.good_neutral Neutral.top) (fun _ a _ => a.inf) fun a _ => h a
-
 theorem Mild.isBundle_curve_kernel (m : M.Mild P) (k) : Bdl (M.curve.K k P) := by
   obtain ⟨f, e, -⟩ := GaussianFoundations.Rules.exists_frame M.curve k.succ_pos Set.countable_empty
   rw [← M.curve.comap_widen_K (by omega : k ≤ f.k)]

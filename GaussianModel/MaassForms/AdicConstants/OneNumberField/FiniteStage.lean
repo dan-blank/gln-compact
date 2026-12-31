@@ -21,20 +21,6 @@ theorem small_part {a : Cube.Adm s S} {E} (h : Small a.1 E) (p) : (coeffs s S).S
   rw [mul_assoc, Real.exp_nat_mul] at h
   exact (norm_embedding_le_house _ τ).trans (le_of_pow_le_pow_left₀ pos.ne' (Real.exp_nonneg _) h)
 
-theorem nonempty_wideStage (F : Fibre s (coeffs s S) (places S) C D) (hD : 0 < D) : Nonempty (WideStage s S C D) := by
-  obtain ⟨p, deg, const, graph⟩ := F.lengths.exists_pre F.top_mem (𝒟 := finsuppDivisors K) (fun q => (part S q).comp (finsuppDivisors K).group.subtype) (by
-    rintro (_ | _) E E'; exacts [mul_min_of_nonneg _ _ (by positivity), rfl])
-  refine ⟨⟨F, p, fun E h => (deg _).trans ((sum_part S h).trans (degree_divisor E).symm),
-    F.q_mem hD ?_ fun j => (const j).imp_right le_of_eq, fun r => (graph r).imp fun G h => ⟨h.1, h.2.1, ?_⟩⟩,
-    fun g a => (graph _).imp fun G h => ⟨h.1, h.2.1, fun E l => h.2.2 _ fun q => Subring.subset_closure ⟨a, g, _, small_part l q, rfl⟩⟩⟩
-  · refine ⟨⟨by simp, by simpa [p.ht_top, Lin.Sub.ker] using (p.ht_le (p.Def.top (ι := Unit)) (1 : Mat Unit Unit)).1⟩, ⟨by simp, p.ht_top.le⟩,
-      fun h h' => ⟨p.Def.inf h.1 h'.1, ?_⟩, fun h h' => ⟨p.Def.sup h.1 h'.1, ?_⟩⟩
-    all_goals have d := p.Def.prod h.1 h'.1; have l := (p.ht_prod h.1 h'.1).trans_le (add_nonpos h.2 h'.2)
-    · rw [inf_eq_ker]; exact (p.ht_le (by in_class) _).2.trans ((p.ht_le d _).1.trans l)
-    · rw [Lin.Sub.sup_eq_map]; exact (p.ht_le d _).2.trans l
-  rintro g a E rfl l
-  exact h.2.2 _ fun q => Subring.subset_closure ⟨a, g, _, small S l q, rfl⟩
-
 namespace WideStage
 variable (W : WideStage s S C D)
 

@@ -72,7 +72,6 @@ theorem IsCharacterSumWithValue.add (h : IsCharacterSumWithValue x u c θ) (h' :
   obtain ⟨φ, a, rfl⟩ := h
   obtain ⟨ψ, b, rfl⟩ := h'
   exact ⟨_, a.add b, parameterCharacter_add _ _⟩
-theorem IsCharacterSumWithValue.zero : IsCharacterSumWithValue x u c 0 := ⟨0, fun a ha => absurd ha (by simp), by simp [chP]⟩
 theorem IsCharacterSumWithValue.one (h : IsSmoothCharacterBounded True x.k x.P 1 θ) : IsCharacterSumWithValue x u (θ u) θ := by
   refine ⟨{((⟨θ, h.isIrr⟩, 0), 0)}, fun a ha => ?_, ?_⟩
   · rw [Multiset.mem_singleton.1 ha]

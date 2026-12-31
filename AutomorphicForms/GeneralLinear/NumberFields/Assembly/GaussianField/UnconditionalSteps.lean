@@ -29,28 +29,8 @@ variable {k : Type} [Field k] [NumberField k] (K : Type) [Field K] [NumberField 
 def Splits (v : Pl k) : Prop := ∀ w : Pl K, w.under (𝓞 k) = v → w.asIdeal.ramificationIdx (𝓞 k) = 1 ∧ w.asIdeal.inertiaDeg (𝓞 k) = 1
 def Eta (u : Pl k) : Prop := ∃ η : (Ad k)ˣ →* ℂ, IsChar η ∧ IsUnramifiedWithValueAt η u 1 ∧ ∀ᶠ v in cofinite, ∃ e, IsUnramifiedWithValueAt η v e ∧
   ∑ i ∈ Finset.range (Module.finrank k K), e ^ i = if Splits K v then (Module.finrank k K : ℂ) else 0
-def TestAt (m ℓ : ℕ) (u : Pl k) (α : Pl k → Fin m → ℂ) : Prop := ∃ φ : G k m → ℂ, Arcs.InClass α φ ∧ φ ≠ 0 ∧ (∀ z g, φ (blockScalarDiagonal m z * g) = φ g) ∧
-  (∃ δ ϖ : (u.adicCompletion k)ˣ, (ℓ : 𝓞 k) ∉ u.asIdeal ∧ HasAddCharConductorMaximalIdeal u δ ∧ Unif u ϖ ∧ Eqv u δ ϖ φ) ∧
-  ∀ v : Pl k, (ℓ : 𝓞 k) ∈ v.asIdeal → Fix v (finitePlaceEmbedding v) (iwahoriSet₅ v m) φ ∧ ∀ i, eP v (finitePlaceEmbedding v) i φ = 0
 end
-def St_twisted : Prop := ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] [IsGalois k K] [IsCyclic Gal(K/k)] [IsTotallyComplex K],
-  IsTotallyReal k ∨ IsTotallyComplex k → ∀ m ≥ 2, ∀ ℓ (u : Pl k) α, TestAt m ℓ u α → Splits K u → (∀ v : Pl k, (ℓ : 𝓞 k) ∈ v.asIdeal → Splits K v) → Eta K u →
-  ∃ (u' : Pl K) (α' : _), u'.under (𝓞 k) = u ∧ TestAt m ℓ u' α' ∧ ∀ᶠ w : Pl K in cofinite, Splits K (w.under (𝓞 k)) → α' w = α (w.under (𝓞 k))
-
 def sysOf {k : Type} [Field k] [NumberField k] {m : ℕ} (α : Pl k → Fin m → ℂ) : Sys k := fun v => Finset.univ.val.map (α v)
 def AutomorphyOverRat : Prop := ∀ (L : GaussianFoundations.Lin) [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] (Θ : GaussianFoundations.Integers.Theta L), LanglandsGroupTheory.Equipped L →
   ∀ γ : Sys ℚ, LanglandsGroupTheory.Represents Θ γ → IsWeaklyAutomorphic γ
-def TestFormsTheorem : Prop := ∀ m ≥ 3, {ℓ : ℕ | ℓ.Prime ∧ ℓ % 4 = 1 ∧
-  (∀ α : Pl ℚ → Fin m → ℂ, JacquetLanglandsSteinberg.TestOn {z | ln z = 0} m ℓ α → SteinbergForms.Statement.IsIrreducibleCover (sysOf α) ∧ HasMeanInnerProduct (tr (res GaussianRationalField (sysOf α))) (tr (res GaussianRationalField (sysOf α))) 1) ∧
-  ∀ α : Pl GaussianRationalField → Fin m → ℂ, JacquetLanglandsSteinberg.TestOn {z | ln z = 0} m ℓ α → ∃ Y : RealIsobaricSum ℚ, Local.Has Y (inductionToRat (sysOf α)) ∧ ∀ i, m ≤ (Y.f i).n}.Infinite
-def St_rank : Prop := ∀ (K : Type) [Field K] [NumberField K] (R : Sys K → Prop) (_ : Level K R) (ρ : Sys K) (x : Pl K → ℂ) (m : ℕ) (N : ℝ),
-  (∀ α β, R α → R β → ∃ n : ℕ, HasMeanInnerProduct (tr α) (tr β) n) → R ρ → HasMeanInnerProduct (tr ρ) (tr ρ) 1 → (∀ᶠ v in cofinite, (ρ v).card = m ∧ ‖x v‖ ≤ N) →
-  (∀ α, R α → ∃ n : ℕ, HasMeanInnerProduct x (tr α) n) → ¬ HasMeanInnerProduct x (tr ρ) 0 → m ≤ N
-
-def Mirrored (P : Multiset CharacterEntry) : Prop := P.map (fun x => (x.1, -conj x.2)) = P ∧ ∀ x ∈ P, |x.2.re| ≤ 1 / 2
-def St_count : Prop := ∀ (P Q : Multiset CharacterEntry) (x : CharacterEntry), Mirrored P → Mirrored Q → P.map (rA ℂ) = Q.map (rA ℂ) → 0 < x.2.re → x.2.re < 1 / 2 → P.count x = Q.count x
-def St_moves : Prop := WeakBaseChange ℚ GaussianRationalField ∧ WeakInduction ℚ GaussianRationalField ∧ WPr ℚ
-def St_inf : Prop := AutomorphyOverRat → St_moves → HalfIntegralAtInfinity ℚ ∧ HalfIntegralAtInfinity GaussianRationalField
-def St_core : Prop := AutomorphyOverRat → St_moves → HalfIntegralAtInfinity GaussianRationalField → Link.A.Geo → Descent.Core
-
 end GeneralLinearForms.NoTransfers

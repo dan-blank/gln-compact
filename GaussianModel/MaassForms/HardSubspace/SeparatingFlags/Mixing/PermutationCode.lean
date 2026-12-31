@@ -33,6 +33,4 @@ theorem exists_perms {r n : ℕ} (l : 3 ≤ n) (e : Fintype.card Λ = 2 ^ (4 * n
 
 variable {h : ℕ} [NeZero h]
 
-noncomputable def centred (ω : ι → Fin h) (i : ι) : ℝ := (if ω i = 0 then 1 else 0) - 1 / h
-
 end Maass.HardSubspace₂.SeparatingFlags₂.Mixing

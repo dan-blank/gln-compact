@@ -16,17 +16,6 @@ theorem IsRayCharacter.exists_injective_galoisCharacter (m : Ideal (𝓞 K)) (hm
   have hu := isUnramifiedIn_of_matchesCofinitely m hm χ hχ ψ hi h v hv
   exact ⟨hu, fun σ hσ => MatchesCofinitely.apply_eq_of_isRayCharacter m hm χ hχ ψ h v hv hu σ hσ⟩
 
-theorem exists_galoisCharacter_of_isRayCharacter (K : Type) [Field K] [NumberField K] (m : Ideal (𝓞 K))
-    (χ : NonzeroPrime K → ℂˣ) : m ≠ ⊥ → IsRayCharacter m χ →
-    ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L) (_ : IsGalois K L)
-      (ψ : Gal(L/K) →* ℂˣ), ∀ v : NonzeroPrime K, ¬ v.asIdeal ∣ m →
-        Algebra.IsUnramifiedIn (𝓞 L) v.asIdeal ∧ ∀ σ : Gal(L/K), IsFrobeniusAbove v σ → ψ σ = χ v := by
-  intro hm hχ
-  obtain ⟨M, _, _, _, _, ψ, -, h⟩ := IsRayCharacter.exists_injective_galoisCharacter m hm χ hχ
-  exact ⟨M, inferInstance, inferInstance, inferInstance, inferInstance, ψ, h⟩
-
-example : HeckeToGaloisStatement := exists_galoisCharacter_of_isRayCharacter
-
 theorem existence_theorem (K : Type) [Field K] [NumberField K] (m : Ideal (𝓞 K)) (H : Subgroup (IdealGroup K)) :
     m ≠ ⊥ → rayIdeals m ≤ H → H ≤ coprimeIdeals m →
     ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L) (_ : IsAbelianGalois K L),
@@ -83,7 +72,5 @@ theorem existence_theorem (K : Type) [Field K] [NumberField K] (m : Ideal (𝓞 
   rintro _ ⟨d, hd, rfl⟩
   rw [← hker]
   exact ⟨map_idealNorm_le_ker_artinMap m hr ⟨d, hd, rfl⟩, idealNorm_mem_coprimeIdeals m d hd⟩
-
-example : ExistenceStatement := existence_theorem
 
 end ClassFieldTheory

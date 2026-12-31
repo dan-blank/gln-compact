@@ -174,14 +174,4 @@ theorem Variety.IsSharp.of_pads (sharp : V.IsSharp) {P : Sys Ω × ℝ → Prop}
     (h : ∀ᶠ p in (single sharp).pads (η * (single sharp).unit ·), ∀ᶠ n in (single sharp).𝒰, P (p n)) : ∀ᶠ p in V.pads η, P p := by
   simpa using (eventually_of_pads (P := fun _ => P) h).exists
 
-theorem Variety.IsSharp.eventually_hull_le [Complete Ω] (sharp : V.IsSharp) (tame : V.IsTame) {X : Sys Ω} (x : X.Over V.const V.field) (w : 0 < η)
-    (t : 0 < θ) (l : 0 ≤ Λ) (e : 0 < ε) : ∀ᶠ p in V.pads η, ∀ᶠ q in V.pads θ,
-      (p.1 * X).hull V.const (p.2 * Λ) / p.2 ≤ (q.1 * (p.1 * X)).hull V.const (q.2 * Λ) / q.2 + ε := sharp.of_pads <| by
-  filter_upwards [(single sharp).eventually_isPad w, hullIn_eq_const tame x w] with p pad h
-  have o := (pad.rational.isTame.mul (isTame_const _ tame x)).over
-  filter_upwards [(tendsto_hullIn o pad.pos l).eventually_le_const (lt_add_of_pos_right _ (half_pos e)),
-    eventually_lt_term o.sourced t l (sub_lt_self _ (half_pos e))] with n a b
-  simp only [term, single_unit, one_pow, mul_one, h Λ l] at a b
-  exact b.mono fun q b => by linarith
-
 end SteinbergRankThree.Hodge

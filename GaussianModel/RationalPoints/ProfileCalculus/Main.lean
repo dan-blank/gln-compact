@@ -1,2 +1,0 @@
-import GaussianModel.RationalPoints.ProfileCalculus.ThinLayers
-import GaussianModel.RationalPoints.ProfileCalculus.Cutting

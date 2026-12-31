@@ -53,11 +53,6 @@ theorem Monic.divide (h : E.Monic γ m) (T n) : E.G (E.row T (n + m)) (E.row T m
   | zero => simp [Gauge.eq_zero]
   | succ n k => exact Nat.add_right_comm .. ▸ E.G.zero_trans (h.lead T n) (null_sup (E.G.eq_zero le_sup_right) (null_mono k (sup_le_sup_left (map_mono (E.mono le_rfl n.le_succ)) _)))
 
-theorem Monic.congr (h : E.Monic γ (m + 1)) (comm : ∀ a, Commute γ' (E.φ a)) (low : ∀ T n, (E.row T n).map (γ' - γ) ≤ E.row T (n + m)) : E.Monic γ' (m + 1) := by
-  refine ⟨comm, fun T n => ?_, fun T n => null_mono (h.lead T n) (sup_le ?_ le_sup_right)⟩ <;> rintro _ ⟨v, k, rfl⟩
-  · simpa using add_mem (E.mono le_rfl (show n + m ≤ n + (m + 1) by omega) (low T n ⟨v, k, rfl⟩)) (h.le T n ⟨v, k, rfl⟩)
-  · simpa using sub_mem_sup (mem_map_of_mem (f := γ') k) (E.mono le_rfl (show n + 1 + m ≤ n + (m + 1) by omega) (low T _ ⟨v, k, rfl⟩))
-
 theorem word_ne (E : Free Γ) (h : Γ.IsTame A) (t s Y) : E.G (E.mul A (E.row t s)) Y ≠ ∞ := let ⟨_, l⟩ := h.2 2 (by simp)
   ne_top_of_le_ne_top (ENNReal.mul_ne_top (by simp) (E.ne_top (times_le.2 fun _ m _ => E.keeps m) _)) ((E.G.anti_right bot_le).trans (l ..))
 
@@ -139,10 +134,6 @@ theorem map_le (h : B.Lat Z) (m : a ∈ 𝔹.ring) : Z.map (B.φ a) ≤ Z := (Sp
 theorem finite (h : B.Lat Z) (k : B.Lat Z') : B.G Z Z' ≠ ∞ := let ⟨b, e, l⟩ := k.lo; ne_top_of_le_ne_top ENNReal.ofReal_ne_top ((B.G.mono h.le l).trans (B.length_le b e))
 
 theorem sup (h : B.Lat Z) (k : B.Lat Z') : B.Lat (Z ⊔ Z') := ⟨Space.mul_sup.trans_le (sup_le_sup h.1 k.1), sup_le h.2 k.2, h.3.imp fun _ => .imp fun _ => le_sup_of_le_left⟩
-
-theorem inf (h : B.Lat Z) (k : B.Lat Z') : B.Lat (Z ⊓ Z') := let ⟨b, e, p⟩ := h.lo; let ⟨c, f, q⟩ := k.lo
-  ⟨((gc _).monotone_l.map_inf_le ..).trans (inf_le_inf h.1 k.1), inf_le_of_left_le h.2, b + c, e + f,
-    le_inf ((B.lo_anti (by simp) (by simp)).trans p) ((B.lo_anti (by simp) (by simp)).trans q)⟩
 
 theorem spans (h : B.Lat Z) {b e} (l : B.lo b e ≤ Z) : B.G (B.mul A Z) (B.mul A (Z ⊓ B.row (𝔹.reach * b) (e * B.m)) ⊔ B.mul A (B.lo b e)) = 0 := by
   rw [← Space.mul_sup, inf_sup_assoc_of_le _ l]; exact mul_null ((B.G.self_inf ..).trans (B.G.zero_trans (B.G.eq_zero h.le) (B.spans b e))) _

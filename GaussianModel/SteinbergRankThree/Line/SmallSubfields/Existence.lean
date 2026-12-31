@@ -109,8 +109,6 @@ instance : CountableInterFilter (atTop : Filter (SmallField N)) := ⟨fun S c m 
   choose 𝔽 h using fun s : S => mem_atTop_sets.1 (m s s.2)
   exact mem_atTop_sets.2 ((exists_bound 𝔽).imp fun _ l _ k s m => h ⟨s, m⟩ _ ((l _).trans k))⟩
 
-example : (atTop : Filter (SmallField N)).NeBot := inferInstance
-
 theorem eventually_ge (p : IsPart F) (l : F ≤ N.field) : ∀ᶠ 𝔽 : SmallField N in atTop, F ≤ 𝔽.field :=
   eventually_atTop.2 ((exists_ge p l).imp fun _ h _ => h.trans)
 

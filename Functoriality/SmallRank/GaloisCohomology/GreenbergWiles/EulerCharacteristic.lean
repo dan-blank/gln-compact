@@ -1290,17 +1290,6 @@ theorem f_euler {l : ℕ} (E : Dat l) (O : Obj E)
       ∑ i, h (ModuleCat.of _ (PermutationModule₂ ((E.D i).map E.p))) := Finset.sum_congr rfl fun i _ => by rw [hstab]
   omega
 
-example {l : ℕ} (E : Dat l) (O : Obj E) (hF : O.IsClassFieldData) : Module.Finite (IntegralGroupRing₂ E.Γ) (O.U.comap O.κ) := hF.fgE
-example {l : ℕ} (E : Dat l) (O : Obj E) (hF : O.IsClassFieldData) :
-    ∀ h, Add (Γ := E.Γ) h → h (ModuleCat.of _ (O.U.comap O.κ)) +
-      h (ModuleCat.of _ (PermutationModule₂ (⊤ : Subgroup E.Γ))) =
-      ∑ i, h (ModuleCat.of _ (PermutationModule₂ ((E.D i).map E.p))) +
-        ∑ j, h (ModuleCat.of _ (PermutationModule₂ (Subgroup.zpowers (E.p (E.c j))))) := hF.euler
-example {l : ℕ} (E : Dat l) (O : Obj E) (hF : O.IsClassFieldData) :
-    ∀ i, MulAction.stabilizer E.Γ (E.y i) = (E.D i).map E.p := hF.stab
-example {l : ℕ} (E : Dat l) (O : Obj E) (hF : O.IsClassFieldData) :
-    ∀ i i' (γ : E.Γ), γ • E.y i = E.y i' → i = i' := hF.y_inj
-
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end

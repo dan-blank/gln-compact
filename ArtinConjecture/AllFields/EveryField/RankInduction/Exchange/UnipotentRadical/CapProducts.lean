@@ -20,7 +20,6 @@ theorem CochainHomotopic.of {h : Cochain X Y m} (e : δ m n h = x - y) : Cochain
   · exact ⟨h, e⟩
   · exact ⟨0, by rw [← e, δ_zero, δ_shape _ _ (by omega)]⟩
 
-theorem CochainHomotopic.refl (x : Cochain X Y n) : CochainHomotopic x x := ⟨0, by simp⟩
 theorem CochainHomotopic.symm : CochainHomotopic x y → CochainHomotopic y x := fun ⟨h, e⟩ => ⟨-h, by simp [e]⟩
 theorem CochainHomotopic.trans : CochainHomotopic x y → CochainHomotopic y z → CochainHomotopic x z := fun ⟨h, e⟩ ⟨k, f⟩ => ⟨h + k, by simp [e, f]⟩
 theorem CochainHomotopic.smul (r : R) : CochainHomotopic x y → CochainHomotopic (r • x) (r • y) := fun ⟨h, e⟩ => ⟨r • h, by simp [e, smul_sub]⟩

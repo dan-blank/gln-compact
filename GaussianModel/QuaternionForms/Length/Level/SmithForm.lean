@@ -58,27 +58,6 @@ theorem exists_lower [IsLat (𝒪 E) M] (g : Y.FG) (p : 0 ≤ s) :
 
 end Levels
 
-section
-variable [IsLat (𝒪 E) M]
-
-theorem exists_saturated_mulϖ_le (g : Y.FG) (s : ℝ) : ∃ Z, Saturated Z ∧ mulϖ s Z ≤ Y ∧ Rk ⊤ Z = share (mulϖ s ⊤) Y :=
-  (exists_lower g (le_max_right s 0)).imp fun _ => by simp +contextual [mulϖ_max]
-
-end
-
 variable [Module.FinitePresentation (𝒪 E)ᵐᵒᵖ (M ⧸ Y)]
-
-theorem Levels.exists_saturated_le [IsLat (𝒪 E) N] (f : N →ₗ[(𝒪 E)ᵐᵒᵖ] M) : ∃ Z, Saturated Z ∧ Z ≤ Y.comap f ∧ Rk ⊤ Z = share (.map f ⊤) Y := by
-  rw [share_map_left]; simpa [LinearMap.ker_comp] using exists_saturated_mulϖ_le (fg_comap (Y.mkQ ∘ₗ f) fg_bot) 0
-
-theorem exists_cover (g : X.FG) : ∃ (P : Type) (_ : AddCommGroup P) (_ : Module (𝒪 E)ᵐᵒᵖ P) (_ : IsLat (𝒪 E) P) (f : P →ₗ[(𝒪 E)ᵐᵒᵖ] M),
-    f.range ≤ X ∧ X ≤ f.range ⊔ Y ∧ Rk (⊤ : Submodule (𝒪 E)ᵐᵒᵖ P) ⊥ = share X Y := by
-  obtain ⟨n, f, rfl⟩ := exists_onto g
-  obtain ⟨Z, sat, l, r⟩ := exists_saturated_le (Y := Y) f
-  obtain ⟨C, c, i⟩ := sat.exists_isCompl
-  refine ⟨C, _, _, i, f ∘ₗ C.subtype, ?_, ?_, ?_⟩
-  · simpa using LinearMap.range_comp_le_range ..
-  · grw [LinearMap.range_comp, range_subtype, Submodule.map_le_iff_le_comap, comap_map_sup, ← l, c.sup_eq_top]
-  · rw [Rk.top_bot_subtype, ← r, ← c.sup_eq_top, ← c.inf_eq_bot, Rk.sup_self, Rk.self_inf]
 
 end QuaternionForms

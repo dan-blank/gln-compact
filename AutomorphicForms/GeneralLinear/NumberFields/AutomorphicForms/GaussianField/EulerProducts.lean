@@ -25,7 +25,6 @@ theorem IsCuspidalSystemOfRank.lr (h : IsCuspidalSystemOfRank S n α) : ∀ v �
   obtain ⟨f, -, p⟩ := h
   have s : ∀ v ∉ S, RealIsobaricSum.HasIsobaricSatakeParameters ⟨1, fun _ => f, 0⟩ v (α v) := fun v hv => (LocalInverseRoots.sat_iff fun _ => rfl).2 ⟨fun _ => α v, fun _ => p v hv, by simp⟩
   exact ((s_lr k (unr k)).sat _ α ⟨fun _ => rfl, (ev_notMem S).mono s⟩).2 v _ (s v hv)
-theorem Flat.mono (h : Flat S n α) (s : S ⊆ T) (l : n ≤ N) : Flat T N α := fun v hv => ⟨(h v fun c => hv (s c)).1.trans l, (h v fun c => hv (s c)).2⟩
 theorem card_tensorMultiset (a b : Multiset ℂ) : (ten a b).card = a.card * b.card := by simp [ten, Multiset.card_bind]
 theorem norm_eq_one_of_mem_ten {a b : Multiset ℂ} (h : ∀ z ∈ a, ‖z‖ = 1) (h' : ∀ z ∈ b, ‖z‖ = 1) : ∀ z ∈ ten a b, ‖z‖ = 1 := fun z hz => by
   obtain ⟨x, hx, hz⟩ := Multiset.mem_bind.1 hz
@@ -52,8 +51,6 @@ theorem Fam.card (h : Fam S γ c d) : ∀ v ∉ S, (γ v).card = ∑ i, d i ∧ 
   exact ((h.1 i).card v hv).2 z hz
 theorem Fam.mono (h : Fam S γ c d) (s : S ⊆ T) : Fam T γ c d := ⟨fun i => (h.1 i).mono s, fun v hv => h.2 v fun x => hv (s x)⟩
 theorem Fam.congr (h : Fam S γ c d) (e : ∀ v ∉ S, γ v = β v) : Fam S β c d := ⟨h.1, fun v hv => e v hv ▸ h.2 v hv⟩
-theorem Fam.wa (h : Fam S γ c d) : IsWeaklyAutomorphic γ :=
-  (IsWeaklyAutomorphic.sum Finset.univ c fun i _ => (h.1 i).cuspCondition₂.wa).congr ((ev_notMem S).mono fun v hv => by rw [h.2 v hv, Finset.sum_apply])
 end
 theorem fam_of (h : IsWeaklyAutomorphic γ) : ∃ (S : _) (r : ℕ) (c : Fin r → Sys k) (d : _), Fam S γ c d := by
   obtain ⟨S, r, c, hc, e⟩ := h.fam
@@ -73,19 +70,7 @@ theorem weaklyAutomorphic_conj (h : IsWeaklyAutomorphic γ) : IsWeaklyAutomorphi
     rw [RCLike.norm_conj, h1 v hv y hy]
   · simp only [Finset.sum_apply, cj, e _ hv]
     exact (map_sum (Multiset.mapAddMonoidHom _) _ _).symm
-theorem wa_tn_of_members (h : IsWeaklyAutomorphic γ) (m : ∀ S c, IsUnimodularCuspidalOff S c → (∃ δ, IsWeaklyAutomorphic δ ∧ γ =ᶠ[cofinite] c + δ) → IsWeaklyAutomorphic (tn c β)) : IsWeaklyAutomorphic (tn γ β) := by
-  obtain ⟨S, r, c, hc, e⟩ := h.fam
-  refine (IsWeaklyAutomorphic.sum Finset.univ (fun i => tn (c i) β) fun i _ => m S _ (hc i) ⟨∑ j ∈ Finset.univ.erase i, c j, IsWeaklyAutomorphic.sum _ _ fun j _ => (hc j).wa,
-    (ev_notMem S).mono fun v hv => ?_⟩).congr ((ev_notMem S).mono fun v hv => ?_)
-  · rw [Finset.add_sum_erase _ _ (Finset.mem_univ i), e v hv, Finset.sum_apply]
-  · simp only [Finset.sum_apply, tn, e _ hv, finsetSum_tensorMultiset]
 theorem tensorSystem_comm (α β : Sys k) : tn α β = tn β α := funext fun _ => tensor_comm₃ _ _
-theorem weaklyAutomorphic_tensorSystem (w : WPr k) (h : IsWeaklyAutomorphic γ) (h' : IsWeaklyAutomorphic β) : IsWeaklyAutomorphic (tn γ β) := wa_tn_of_members h fun S c ⟨⟨f, hf⟩, f1⟩ _ => tensorSystem_comm β c ▸ wa_tn_of_members h' fun T d ⟨⟨g, hg⟩, g1⟩ _ => by
-  have o := (ev_notMem S).and (ev_notMem T)
-  obtain ⟨W, hW⟩ := w g f (o.mono fun v h => ⟨_, hg v h.2⟩) (o.mono fun v h => ⟨_, hf v h.1⟩)
-  refine (was k).ofI (fl k) W _ ((o.and hW).mono fun v ⟨h, a, b, ha, hb, s⟩ => ?_) (((degs k).inf.and_eventually o).mono fun v h => norm_eq_one_of_mem_ten (g1 v h.2.2) (f1 v h.2.1))
-  rwa [tn, ← FunctorialLifts₂.sat_eq (hg v h.2), ← FunctorialLifts₂.sat_eq (hf v h.1), FunctorialLifts₂.sat_eq ha, FunctorialLifts₂.sat_eq hb]
-
 theorem euler_congr (e : ∀ v ∉ S, α v = β v) : HasSamePartialLFunction S α S β := fun Λ => by
   have : ∀ s, (fun v : {v // v ∉ S} => (eulerFactorPolynomial (α v) (qs v.1 s))⁻¹) = fun v : {v // v ∉ S} => (eulerFactorPolynomial (β v) (qs v.1 s))⁻¹ := fun s => funext fun v => by rw [e v v.2]
   simp only [IsEuler, this]
@@ -103,52 +88,8 @@ theorem IsEntirePartialLFunction₃.prod {ι : Type} (t : Finset ι) {c : ι →
 theorem IsEntirePartialLFunction₃.uniq (h : IsEntirePartialLFunction₃ S γ Λ) (h' : IsEntirePartialLFunction₃ S γ Λ') : Λ = Λ' :=
   AnalyticOnNhd.eq_of_eventuallyEq (z₀ := 3) (analyticOnNhd_univ_iff_differentiable.2 h.1) (analyticOnNhd_univ_iff_differentiable.2 h'.1)
     (mem_of_superset ((isOpen_lt continuous_const continuous_re).mem_nhds (show (2 : ℝ) < (3 : ℂ).re by norm_num)) fun s hs => (h.2 s hs).unique (h'.2 s hs))
-theorem IsEntirePartialLFunction₃.mer (h : IsEntirePartialLFunction₃ S γ Λ) (f : Flat S N γ) : HasMeromorphicFactorization S γ Λ 0 := ⟨⟨N, f⟩, h.1.differentiableOn, by simpa using h.2⟩
-theorem HasMeromorphicFactorization.prod {ι : Type} (t : Finset ι) {c : ι → Sys k} {H : ι → ℂ → ℂ} {U : ι → Multiset ℝ} (h : ∀ i, HasMeromorphicFactorization S (c i) (H i) (U i)) (f : Flat S N γ)
-    (e : ∀ v ∉ S, γ v = ∑ i ∈ t, c i v) : HasMeromorphicFactorization S γ (fun s => ∏ i ∈ t, H i s) (∑ i ∈ t, U i) := by
-  refine ⟨⟨N, f⟩, .fun_finsetProd fun i _ => (h i).2.1, ?_⟩
-  convert euler_prod t (fun i => (h i).2.2) e using 2 with s
-  rw [Finset.prod_div_distrib, ← Multiset.coe_mapAddMonoidHom, map_sum, Multiset.prod_sum]
-
 theorem s_euler : St_euler := fun K _ _ P S N α o f Λ => forall₂_congr fun s hs => ⟨up o, fun h => by
   have p := (conv (fun v hv => ⟨(f v hv).1, fun z hz => ((f v hv).2 z hz).le⟩) (show 1 < s.re by linarith)).hasProd
   rwa [(up o p).unique h] at p⟩
-
-theorem ordersIndependentOmittedPlaces_holds : OrdersIndependentOmittedPlaces := by
-  rintro k _ _ S S' γ γ' H H' U U' ⟨⟨N, f⟩, d, e⟩ ⟨⟨N', f'⟩, d', e'⟩ ae s hs
-  obtain ⟨T, a, a', hT⟩ : ∃ T, S ⊆ T ∧ S' ⊆ T ∧ ∀ v ∉ T, γ v = γ' v := ⟨S ∪ S' ∪ (eventually_cofinite.1 ae).toFinset, fun v h => by simp [h], fun v h => by simp [h],
-    fun v h => by simp at h; exact h.2.2⟩
-  have n {S : Finset (Pl k)} {N γ} (f : Flat S N γ) {s : ℂ} (hs : 0 < s.re) : ∏ v ∈ T \ S, eulerFactorPolynomial (γ v) (qs v s) ≠ 0 :=
-    prod_eulerFactor_ne_zero (fun v hv z hz => ((f v (Finset.mem_sdiff.1 hv).2).2 z hz).le) hs
-  let A := fun s => pol U' s * ∏ v ∈ T \ S, eulerFactorPolynomial (γ v) (qs v s)
-  let A' := fun s => pol U s * ∏ v ∈ T \ S', eulerFactorPolynomial (γ' v) (qs v s)
-  have dA : Differentiable ℂ A := (pol_diff _).mul (differentiable_prod_eulerFactor _ _)
-  have dA' : Differentiable ℂ A' := (pol_diff _).mul (differentiable_prod_eulerFactor _ _)
-  have key : ∀ s : ℂ, 0 < s.re → (H * A) s = (H' * A') s := fun s => idt (d.mul dA.differentiableOn) (d'.mul dA'.differentiableOn) fun s hs => by
-    have p := (conv (S := T) (a := γ) (fun v hv => ⟨(f.mono a le_rfl v hv).1, fun z hz => ((f.mono a le_rfl v hv).2 z hz).le⟩) (show 1 < s.re by linarith)).hasProd
-    have x := (e s hs).unique (less (g := fun v => (eulerFactorPolynomial (γ v) (qs v s))⁻¹) a p)
-    have y := (e' s hs).unique (less (g := fun v => (eulerFactorPolynomial (γ' v) (qs v s))⁻¹) a' (by convert p using 4 with v; exact (hT v v.2).symm))
-    have s0 : 0 < s.re := by linarith
-    have s1 : s.re ≠ 1 := by linarith
-    rw [Finset.prod_inv_distrib, div_eq_iff (pol_ne _ s1)] at x y
-    have := n f s0
-    have := n f' s0
-    simp only [Pi.mul_apply, A, A', x, y]
-    field_simp
-  have o : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const continuous_re
-  refine ⟨fun s1 => ?_, fun u h z => ?_⟩
-  · have := analyticOrderAt_congr (f := H * A) (g := H' * A') (mem_of_superset (o.mem_nhds hs) key)
-    rwa [analyticOrderAt_mul (d.analyticAt (o.mem_nhds hs)) (dA.analyticAt s), analyticOrderAt_mul (d'.analyticAt (o.mem_nhds hs)) (dA'.analyticAt s),
-      (dA.analyticAt s).analyticOrderAt_eq_zero.2 (mul_ne_zero (pol_ne _ s1.ne) (n f hs)),
-      (dA'.analyticAt s).analyticOrderAt_eq_zero.2 (mul_ne_zero (pol_ne _ s1.ne) (n f' hs)), add_zero, add_zero] at this
-  · have := key s hs
-    simp [A', u, z, h, n f' hs] at this
-
-theorem riemannHypothesisIsobaric_holds : RiemannHypothesisIsobaric := fun γ h => by
-  obtain ⟨S, r, c, d, f⟩ := fam_of h
-  choose g _ hg using f.1
-  choose U H _ a b e using fun i => Link.H.right FormsOfAllRanks.Main.riemannHypothesis FormsOfAllRanks.Main.rankOne (unr ℚ) (g i) S _ (hg i)
-  exact ⟨S, _, _, HasMeromorphicFactorization.prod Finset.univ (fun i => ⟨⟨_, (f.1 i).flat⟩, a i, fun s hs => e i s (by linarith)⟩) (fun v hv => ⟨(f.card v hv).1.le, (f.card v hv).2⟩) f.2,
-    fun s hs => Finset.prod_ne_zero_iff.2 fun i _ => b i s hs⟩
 
 end GeneralLinearForms.NoTransfers

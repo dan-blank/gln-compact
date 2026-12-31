@@ -5,18 +5,6 @@ namespace SiegelZilberPink.SiegelHeightBound.OneClassEstimate
 open Matrix Complex
 open SiegelZilberPink.ScaleAuxiliaryFunction (AZ IntegralClosureRat K0 val intPolyEval Model Sep Sat HasPolyHouseBound PS)
 
-def PowerBounded₂ (f : ℕ → ℕ) : Prop := ∃ c : ℕ, ∀ X : ℕ, 2 ≤ X → f X ≤ X ^ c
-namespace PowerBounded₂
-variable {f f' : ℕ → ℕ}
-theorem mul (h : PowerBounded₂ f) (h' : PowerBounded₂ f') : PowerBounded₂ fun X => f X * f' X := by
-  obtain ⟨c, h⟩ := h
-  obtain ⟨c', h'⟩ := h'
-  exact ⟨c + c', fun X hX => by rw [pow_add]; exact Nat.mul_le_mul (h X hX) (h' X hX)⟩
-theorem pow (h : PowerBounded₂ f) (n : ℕ) : PowerBounded₂ fun X => f X ^ n := by
-  obtain ⟨c, h⟩ := h
-  exact ⟨c * n, fun X hX => by rw [pow_mul]; exact Nat.pow_le_pow_left (h X hX) n⟩
-end PowerBounded₂
-
 theorem small_mono {g : ℕ} {τ : Pt g} {Y Y' : ℝ} (h : Small τ Y) (hY : Y ≤ Y') : Small τ Y' := by
   obtain ⟨n, N, a, b, c, d, e⟩ := h
   exact ⟨n, N, a, b, c, d, e.trans hY⟩

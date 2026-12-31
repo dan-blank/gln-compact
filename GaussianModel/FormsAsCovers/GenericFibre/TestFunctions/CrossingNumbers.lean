@@ -43,8 +43,6 @@ def count : Ordinary 𝒜 → (ℤ → ℕ) → ℤ → ℕ
   | [], n => n
   | x :: V, n => count V fun j => n (j + 1) * Fintype.card x.left.ι + n j * Fintype.card x.right.ι
 
-def euler (V : Ordinary 𝒜) (o : ℤ) : ℝ := (-1) ^ o * altSum fun j => count V (Pi.single 0 1) j
-
 theorem finite_count (V : Ordinary 𝒜) {n : ℤ → ℕ} (h : n.support.Finite) : (count V n).support.Finite := by
   induction V generalizing n with
   | nil => exact h

@@ -29,16 +29,6 @@ def inverseIdeleClass : Q.ideles →ₜ* Classes ℓ F := ⟨.mk' (fun t => (toC
 
 theorem inverseIdeleClass_apply (t) : D.inverseIdeleClass t = (toClasses ℓ (D.idele t : Cl F))⁻¹ := rfl
 
-theorem surjective_inverseIdeleClass : Function.Surjective D.inverseIdeleClass := fun c => by
-  obtain ⟨c, rfl⟩ : ∃ x, toClasses ℓ x = c := QuotientGroup.mk_surjective c
-  obtain ⟨t, u, m, rfl⟩ := D.exists_idele c
-  exact ⟨t⁻¹, by rw [map_inv, inverseIdeleClass_apply, inv_inv, map_mul, toClasses_eq_one.2 m, mul_one]⟩
-
-theorem isOpenMap_inverseIdeleClass : IsOpenMap D.inverseIdeleClass := by
-  have : SigmaCompactSpace Q.ideles := IsClosed.sigmaCompactSpace (s := {t : GL (Fin 2) (𝔸 ℓ) | t.1 * Q.matrix _ = Q.matrix _ * t.1})
-    (isClosed_eq (by fun_prop) (by fun_prop))
-  exact D.inverseIdeleClass.toMonoidHom.isOpenMap_of_sigmaCompact D.surjective_inverseIdeleClass D.inverseIdeleClass.continuous
-
 theorem inverseIdeleClass_eq_one : D.inverseIdeleClass t = 1 ↔ ∃ γ ∈ RationalGLUnitDet ℓ, t.1 = rationalAdelicGL γ := by
   have z {u} (h : u ∈ unitsAt F ℓ) : Ideles.pos u = 0 := Ideles.pos_of_U (Frobenius.units_le h)
   rw [inverseIdeleClass_apply, inv_eq_one, toClasses_eq_one]
@@ -71,14 +61,6 @@ theorem ofScalar_eq_one : D.ofScalar a = 1 ↔ ∃ q : ℚ, ‖(q : ℚ_[ℓ])�
     exact ⟨_, h, k⟩
   · refine ⟨_, (RationalGLUnitDet.mk (ℓ := ℓ) (q • 1) (by simp [h])).2, Units.ext ?_⟩
     rw [coe_scalar, coe_rationalAdelicGL, RationalGLUnitDet.coe_mk, e, smul_one_eq_diagonal, smul_one_eq_diagonal, diagonal_map (map_zero _)]
-
-theorem exists_norm : ∃ n : Classes ℓ F →ₜ* Classes ℓ F, ∀ t, n (D.inverseIdeleClass t) = D.ofScalar t.1.det := by
-  have e := D.inverseIdeleClass.toMonoidHom.liftOfRightInverse_comp_apply _ (Function.rightInverse_surjInv D.surjective_inverseIdeleClass)
-    ⟨D.ofScalar.toMonoidHom.comp (GeneralLinearGroup.det.comp Q.ideles.subtype), fun t h => by
-      obtain ⟨γ, h, e⟩ := D.inverseIdeleClass_eq_one.1 h
-      exact D.ofScalar_eq_one.2 ⟨_, h, by rw [RingHom.map_det]; exact congrArg (·.1.det) e⟩⟩
-  refine ⟨⟨_, (D.isOpenMap_inverseIdeleClass.isQuotientMap D.inverseIdeleClass.continuous D.surjective_inverseIdeleClass).continuous_iff.2 ?_⟩, e⟩
-  exact (D.ofScalar.continuous.comp (GeneralLinearGroup.continuous_det.comp continuous_subtype_val)).congr fun t => (e t).symm
 
 variable (ℓ) in
 def unitGroup : Subgroup (Af ℓ)ˣ where

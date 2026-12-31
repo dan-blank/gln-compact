@@ -12,9 +12,6 @@ variable {K L : Type} [Field K] [Field L] {M Q n p : ℕ} {u c : 𝓞 K}
 
 def evens (u : 𝓞 K) : Ideal (𝓞 K) := .span {b | IsSquare (u * b : K)}
 
-theorem evens_map (j : K →+* L) : (evens u).map (RingOfIntegers.mapRingHom j) ≤ evens (RingOfIntegers.mapRingHom j u) :=
-  Ideal.map_le_iff_le_comap.2 (Ideal.span_le.2 fun b h => Ideal.subset_span (by simpa using IsSquare.map j h))
-
 theorem exists_root {x : L} {b : 𝓞 L} (e : x ^ 2 = b) : ∃ y : 𝓞 L, y = x := ⟨⟨x, IsIntegral.of_pow two_pos (e ▸ b.2)⟩, rfl⟩
 
 variable [NumberField K] [NumberField L]
@@ -121,30 +118,6 @@ theorem adjoin (T : Tower M Q) {u : 𝓞 T.E} (dvd : (4 * M : 𝓞 T.E) ∣ u - 
   have : (θ : L) ^ 2 = θ + algebraMap T.E L c := congrArg RingOfIntegers.val eq
   simp only [map_add, map_one, map_mul, map_ofNat]; linear_combination -4 * this
 
-theorem adjoin_all (T : Tower M Q) (s : Finset (𝓞 T.E)) (h : ∀ u ∈ s, (4 * M : 𝓞 T.E) ∣ u - 1 ∧ evens u = ⊤) :
-    ∃ (U : Tower M Q) (j : T.E →+* U.E), ∀ u ∈ s, IsSquare (j u) := by
-  induction s using Finset.cons_induction with
-  | empty => exact ⟨T, .id _, by simp⟩
-  | cons u s _ i =>
-    simp only [Finset.forall_mem_cons] at h ⊢
-    obtain ⟨U, j, old⟩ := i h.2
-    obtain ⟨V, k, new⟩ := U.adjoin (u := RingOfIntegers.mapRingHom j u) (by simpa [map_ofNat] using _root_.map_dvd (RingOfIntegers.mapRingHom j) h.1.1) one_ne_zero
-      (evens_map j (by simp [h.1.2, Ideal.map_top]))
-    exact ⟨V.weaken dvd_rfl (by simp), k.comp j, new, fun u m => (old u m).map k⟩
-
 end Tower
-
-theorem card_le_finrank (j : K →+* L) {ι : Type} [Fintype ι] (u : ι → K) (ne : ∀ i, u i ≠ 0) (apart : Pairwise fun i k => ¬IsSquare (u i * u k))
-    (sq : ∀ i, IsSquare (j (u i))) : Fintype.card ι ≤ finrank ℚ L := by
-  let _ := j.toAlgebra
-  choose x e using show ∀ i, IsSquare (algebraMap K L (u i)) from sq
-  refine (LinearMap.BilinForm.linearIndependent_of_iIsOrtho (B := Algebra.traceForm K L) (v := x) (fun i k d => ?_) fun i => ?_).fintype_card_le_finrank.trans
-    (finrank_top_le_finrank_of_isScalarTower ℚ K L)
-  · have := minpoly.eq_of_irreducible_of_monic (x := x i * x k) (X_pow_sub_C_irreducible_of_prime (a := u i * u k) Nat.prime_two fun b e => apart d (e ▸ .sq b))
-      (by simp [e]; ring) (by monicity!)
-    change Algebra.trace K L (x i * x k) = 0
-    simp [trace_eq_finrank_mul_minpoly_nextCoeff, ← this, nextCoeff, -map_mul]
-  change Algebra.trace K L (x i * x i) ≠ 0
-  simp [← e, ne, finrank_pos.ne']
 
 end FormsAsCovers.Summit.Tempered.Quarter

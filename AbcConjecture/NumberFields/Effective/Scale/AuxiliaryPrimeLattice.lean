@@ -87,10 +87,6 @@ def GainLaw (zF : BlockVariableName dep → ℝ) : Prop := ∀ (N : ℕ) (s t : 
   N * (K.hgt zF (G.wt dep s t) - K.er 9 * K.lam * K.J) ≤ Real.log (q : ℕ) * (A.pl q).b y Λ
 def SmallLaw : Prop := ∀ z, SmallN K q Mx z →
   ∃ h : GG, Real.log (q : ℕ) * dist (h • Λ) Λ ≤ K.er 10 * K.J ∧ Off (mvF h F) (G.fr dep z F) K.π
-def OnAuxiliaryCutRay (ω : ι → ℝ≥0) (p : A.X q) : Prop := ∀ x : A.M.F,
-  K.IsEffectiveStandardRep F (G.wt dep 0 fun β => ω (G.Blk.l β)) x (K.er 50) 10 (K.Q ^ 10) →
-  Real.log (q : ℕ) * dist p Λ ≤ K.J * (nrm x.ctr + K.er 10) ∧ ∀ v : A.M.F,
-    Real.log (q : ℕ) * (A.pl q).b v Λ + K.J * ip v.ctr x.ctr - K.er 10 * K.J * nrm v.ctr ≤ Real.log (q : ℕ) * (A.pl q).b v p
 end Laws
 
 structure Anchor (K : Ctx d n) (dep : ι → ℕ) (τ : ι → ℝ≥0) where
@@ -113,21 +109,11 @@ structure Anchor (K : Ctx d n) (dep : ι → ℕ) (τ : ι → ℝ≥0) where
   gain : GainLaw K q Λ F zF
   small : SmallLaw K q Mx Λ F
 
-def auxiliaryPrimeFrame {dep : ι → ℕ} {N : ℕ} (q : ℕ) (Mx : ι → ℕ) (z : ι → ℤ) (E : BlockVariableName dep → NameSampleSpace → ZMod N) : BlockVariableName dep → NameSampleSpace → ZMod N
-  | (β, false) => fun ω => E (β, false) ω + (z (G.Blk.l β) : ZMod N) * E (β, true) ω
-  | (β, true) => fun ω => (q : ZMod N) ^ Mx (G.Blk.l β) * E (β, true) ω
-abbrev UniformFamilySubobject₂ (A : Arith) (n : ℕ) (σ : Type) := ∀ P : Nat.Primes, (σ → NameSampleSpace → ZMod ((P : ℕ) ^ n)) → (A.res P).M.Sub Unit
 def AdmissibleWeights {dep : ι → ℕ} (s t : Blk dep → ℝ≥0) : Prop := (∀ β, s β ≤ 1 ∧ t β ≤ 1) ∧ ∃ β, 1 / 2 ≤ s β ∨ 1 / 2 ≤ t β
 
 namespace Anchor
 variable {K : Ctx d n} {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : Anchor K dep τ)
 abbrev Adm (z : ι → ℤ) : Prop := AdmissibleNumerators₂ K a.q a.Mx z
-def HasNearlyFixedCutPoint (ω : ι → ℝ≥0) : Prop := ∃ p : A.X a.q, (A.pl a.q).vol p = 0 ∧ OnAuxiliaryCutRay K a.q a.Λ a.F ω p ∧
-  ∀ z, a.Adm z → (∀ l, ω l ≠ τ l → z l = 0) → Real.log (a.q : ℕ) * dist (a.mv z • p) p ≤ K.er 10 * K.J
-def IsAdmissibleAtomAuxPrime (x : G.Atom dep (ι → ℤ)) : Prop := a.Adm x.y ∧ AdmissibleWeights x.s x.t
-def Ψ (z : ι → ℤ) (T : A.M.Sub Unit) : ℝ := Phi d a.q (a.mv z • a.Λ) T
-def stp (z : ι → ℤ) (s t : Blk dep → ℝ≥0) (b : ℝ) : UniformFamilySubobject₂ A n (BlockVariableName dep) :=
-  fun P E => (K.S.ζ' P (auxiliaryPrimeFrame a.q a.Mx z E) (G.wt dep s t)).step b
 structure Vals where
   x : (Blk dep → ℝ≥0) → (Blk dep → ℝ≥0) → A.M.F
   lev : (Blk dep → ℝ≥0) → (Blk dep → ℝ≥0) → ℝ → ℤ

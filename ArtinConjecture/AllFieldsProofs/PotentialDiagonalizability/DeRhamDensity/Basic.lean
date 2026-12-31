@@ -13,7 +13,6 @@ def IsNearZeroDeRham (κ N : ℕ) (z : BdRPlus p) : Prop :=
 def Bd (κ c : ℕ) (z : BdRPlus p) : Prop :=
   ∃ (r : Ainf p) (d : BdRPlus p), (p : BdRPlus p) ^ c * z = aD p r + xiBdRPlus p ^ κ * d
 
-theorem IsNearZeroDeRham.zero {κ N : ℕ} : IsNearZeroDeRham (p := p) κ N 0 := ⟨0, 0, by simp⟩
 theorem IsNearZeroDeRham.add {κ N : ℕ} {z w : BdRPlus p} (hz : IsNearZeroDeRham κ N z) (hw : IsNearZeroDeRham κ N w) : IsNearZeroDeRham κ N (z + w) := by
   obtain ⟨r, d, rfl⟩ := hz
   obtain ⟨r', d', rfl⟩ := hw

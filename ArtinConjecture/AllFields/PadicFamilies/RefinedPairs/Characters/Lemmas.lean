@@ -34,9 +34,6 @@ theorem Der.square (h : Der f a θ) (h' : Der f' a' θ') : (fun g => (f g - a) *
 theorem Der.mul (h : Der f a θ) (h' : Der f' a' θ') : Der (fun g => f g * f' g) (a * a') (a * θ' + θ * a') :=
   (((h.square h').add (IsLittleO.const_mul_left h a')).add (IsLittleO.const_mul_left h' a)).congr_left fun _ => by ring
 
-protected theorem near (h : Tendsto f (𝓝 1) (𝓝 1)) : ∀ᶠ g in 𝓝 1, Nr (io (f g)) :=
-  (ClassFieldsTheory.LA.tend_nr h ClassFieldsTheory.LA.p_pos).mono fun _ => (ClassFieldsTheory.LA.norm_padicComplexEmbedding_sub_one _).trans_lt
-
 theorem der_iff {V : Γ p → Matrix (Fin n) (Fin n) (Qp p)} {Θ : Matrix (Fin n) (Fin n) (Qp p)} :
     (∀ ε : ℝ, 0 < ε → ∃ U : Subgroup (Γ p), IsOpen (U : Set (Γ p)) ∧ ∀ g ∈ U, ∀ i j,
       ‖(V g - 1 - ((epsL g : Qp p) - 1) • Θ) i j‖ ≤ ε * ‖(epsL g : Qp p) - 1‖) ↔ ∀ i j, Der (V · i j) ((1 : Matrix _ _ _) i j) (Θ i j) :=

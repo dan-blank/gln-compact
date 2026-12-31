@@ -26,7 +26,6 @@ theorem inv_mid {K : Type} [Field K] {N : ℕ} (X₁ X₂ P₁ P₂ s : Matrix (
     (X₁ * P₁)⁻¹ * s * (X₂ * P₂) = P₁⁻¹ * (X₁⁻¹ * s * X₂) * P₂ := by
   rw [Matrix.mul_inv_rev]; simp only [Matrix.mul_assoc]
 
-example {G : Glob F k} (Q : QS G) : ProperSpace Q.x.K := inferInstance
 theorem sigmaFinite_ofReal_smul {α : Type} [MeasurableSpace α] (a : ℝ) (μ : Measure α) [SigmaFinite μ] :
     SigmaFinite (ENNReal.ofReal a • μ) := by
   have : ENNReal.ofReal a • μ = a.toNNReal • μ := by

@@ -146,12 +146,6 @@ def HasPadicLogarithm (x L : K) : Prop := (∃ N : ℕ, ‖x ^ (N !) - 1‖ < 1 
 theorem HasPadicLogarithm.eq {x L : K} (h : HasPadicLogarithm x L) : padicLogarithm x = L :=
   h.2.limUnder_eq
 
-theorem HasPadicLogarithm.norm_eq {x L : K} (h : HasPadicLogarithm x L) {N : ℕ} (hN : ‖x ^ (N !) - 1‖ < 1 / 2) :
-    ‖L‖ = ‖app x N‖ ∧ ‖L - app x N‖ ≤ 2 * ‖app x N‖ * ‖x ^ (N !) - 1‖ :=
-  ⟨tendsto_nhds_unique h.2.norm (tendsto_const_nhds.congr' ((eventually_ge_atTop N).mono fun n hn =>
-      (stable p hN hn).1.symm)),
-    le_of_tendsto (h.2.sub_const (app x N)).norm ((eventually_ge_atTop N).mono fun _ hn => (stable p hN hn).2.2)⟩
-
 theorem HasPadicLogarithm.mul {x y L M : K} (hx : HasPadicLogarithm x L) (hy : HasPadicLogarithm y M) : HasPadicLogarithm (x * y) (L + M) := by
   obtain ⟨⟨N, hN⟩, tx⟩ := hx
   obtain ⟨⟨N', hN'⟩, ty⟩ := hy
@@ -174,13 +168,6 @@ theorem HasPadicLogarithm.mul {x y L M : K} (hx : HasPadicLogarithm x L) (hy : H
     simp only [app, mul_pow]
     field_simp [fac_ne p n]
     ring
-
-theorem HasPadicLogarithm.zero {x : K} (h : HasPadicLogarithm x 0) : ∃ n, 0 < n ∧ x ^ n = 1 := by
-  obtain ⟨N, hN⟩ := h.1
-  refine ⟨N !, N.factorial_pos, sub_eq_zero.1 ?_⟩
-  have := (h.norm_eq p hN).1.symm
-  rw [norm_zero, norm_eq_zero, app, div_eq_zero_iff] at this
-  exact this.resolve_right (fac_ne p N)
 
 end gen
 

@@ -27,11 +27,6 @@ theorem separablyClosed (h : IsClosure (⊤ : SubField K) ⊤) : SeparablyClosed
 
 variable [IsRich E]
 
-theorem exists_over (j : SitedFieldEmbedding E Ω) : ∃ (M : Over E) (σ : SitedFieldEmbedding M.Ω Ω), σ.comp M.j = j ∧ σ.range = old j.range :=
-  let ⟨M, σ, e, r, s⟩ := exists_extension_hasNoNewConstants IsRich.out j
-  have : IsRich M.Ω := ⟨s.rich IsRich.out⟩
-  ⟨⟨M.Ω, M.j⟩, σ, e, r⟩
-
 omit [IsRich E] in
 theorem range_le_exchangeable_of_sameConstants (s : HasNoNewConstants f) {τ : SitedFieldEmbedding F Ω} {j : SitedFieldEmbedding E Ω} {e : SitedFieldEmbedding K E} (h : τ.comp f = j.comp e) : τ.range ≤ old j.range :=
   (s.range_le_of_hasNoNewConstants τ).trans (auxiliary_comparison (h ▸ (SitedFieldEmbedding.range_le _).2 fun _ _ X => le_baseConstantPart (j.range_self (e X))))

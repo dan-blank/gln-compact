@@ -117,13 +117,6 @@ theorem plain_sys (n : k N) : plain e (sys N A) = latticeSystemMk N A (lat (e N)
 
 @[simp] theorem plain_one : plain e (1 : Sys F) = 1 := by simp [Sys.one_def, plain_sys e k.top, one_def]
 
-theorem plain_mul {X Y : Sys F} (x : X.Over k ⊤) (y : Y.Over k ⊤) : plain e (X * Y) = plain e X * plain e Y := by
-  obtain ⟨N, A, N', A', S, -, n, a, n', a', rfl, rfl⟩ := Sys.exists_pair X Y
-  have x := Sys.source_mem_sys.1 x.source; have y := Sys.source_mem_sys.1 y.source
-  have m := e.on x n; have m' := e.on y n'
-  rw [sys_mul n a n' a', plain_sys e x, plain_sys e y, plain_sys e (k.inf x y), latticeSystemMk_mul n a (lies_lat.2 m) n' a' (lies_lat.2 m'), lat_mul_lat,
-    e.map_inf_of_indep x y (by sites)]
-
 def Good (X : LatticeSystem F E) : Prop := ∃ N A M, latticeSystemMk N A M = X ∧ (sys N A).Over k ⊤ ∧ M ≤ lat (e N) ∧ lat (e N) ≲ M
 
 variable {e}
@@ -152,7 +145,5 @@ theorem Good.pow {X : LatticeSystem F E} (x : Good e X) (m : ℕ) : Good e (X ^ 
   | succ m h => exact pow_succ X m ▸ h.mul x
 
 end LatticeSystem
-
-def cutLat (θ : ℝ) (N I : E.Sub Unit) : E.Mod Unit := lat I ⊔ twist θ (lat N)
 
 end SteinbergRankThree.Gauss

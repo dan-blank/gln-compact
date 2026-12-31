@@ -1,4 +1,3 @@
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Hecke.PencilTransport
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Hecke.StrictTransformNode
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Hecke.VanishingOperators
 import GaussianModel.FormsAsCovers.MainTheorem.Transport.Main
@@ -24,12 +23,5 @@ structure Stage : Prop where
   lines : ∀ v ∈ υ :: L, v ∈ units P ∧ |v| ∈ Deg B ∧ v ⊔ 0 ∈ Deg B
   fibre : f ∈ Deg B ∧ IsConvex f ∧ f ⊓ Z = 0
   spare : IsSpare X
-
-theorem Stage.inf (s : Stage X B V Z υ f L) (a : u ∈ V) (b : v ∈ V) : u ⊓ v ∈ V := by simpa [neg_sup] using neg_mem (s.sup (neg_mem a) (neg_mem b))
-
-variable (X B V Z U υ f L) in
-def Nears : Prop := ∃ W ∈ Deg B, 0 ≤ W ∧ ∃ k : ℕ, ∀ n : ℕ, ∃ (s : Finset (P → ℝ)) (G : P → ℝ),
-  (∀ u ∈ s, u ∈ units P ∧ u ∈ V ∧ (∀ p, 0 < Z p → u p ≤ U p) ∧ ∀ᶠ H in polars P, X.IsBig H.1 → IsPencil X H (slow u υ L) f) ∧ 0 ≤ G ∧
-    (convex P).Dominates ((2 ^ (n + k) : ℝ) • B.1) G ∧ G ≤ ∑ u ∈ s, (u - υ ⊔ 0) ⊔ 0 ∧ Z - υ ⊔ 0 ≤ ((n.factorial : ℝ) ^ 2)⁻¹ • W + G
 
 end FormsAsCovers.Summit.Hecke

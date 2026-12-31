@@ -22,18 +22,6 @@ theorem liftingCondition (M : Model) : AsaiModelHypotheses M := by
     rw [w K φ γ hφ]
     exact (((n K).2 p t).2 v hv).2 φ γ hφ
 
-theorem frame (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) (hI : FormsAsCovers.Summit.Tempered.KnownAtInfinity)
-    (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms) (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hC : FormsAsCovers.Statement.Complete Q)
-    (hB : FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ)) : Nonempty Frame4 := by
-  have : AutomorphicGLn.Statement.IsImaginaryQuadratic (CyclotomicField 4 ℚ) := FormsAsCovers.Close.isImaginaryQuadratic
-  have c := (H hI).2 Q F hK hC hB
-  have g := (H hI).1 _ (F (CyclotomicField 4 ℚ)) (hK.2 _).1
-  obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.Main.equipped_exists
-  obtain ⟨Z, N, hA⟩ := (LanglandsGroupTheory.Main.theorem4 L Θ).2
-  obtain ⟨ι, hι⟩ := FiniteCoverTheory.Main.setting.infinite N hE
-  have Λ (E : Type) [Field E] [NumberField E] : LanglandsGroupTheory.Labels N E := (FiniteCoverTheory.Main.setting.labels hE hA hι E).1.some
-  exact ⟨Link.I.frame4 Link.R.real hI hK hC hB c g hE hA Λ hι.choose_spec.1 hι.choose_spec.2⟩
-
 theorem functorial_of (l1 : WreathRulesAndCycleRepresentatives) (l3 : St_dec) (l4 : St_par) (l5 : St_cls) (l6 : St_sat) (l7 : St_fac) (l8 : St_inf) (F : Frame4) (M : Model) : Functorial M.fam :=
   have h := liftingCondition M
   have gl := l4 l1 M h

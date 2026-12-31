@@ -30,8 +30,4 @@ def IsCut (k : SubField Ω) (δ : ℝ) (m : ℕ) (W X S : Sys Ω) : Prop :=
     (∀ j, On (T j) (N j) ∧ On (T j) (A j) ∧ C ≤ N j) ∧ sys (N none) (A none) = X ∧ (∀ i, sys (N (some i)) (A (some i)) = W) ∧
       k C ∧ sys C (A none) = S ∧ ∀ i, exc C (A none ⊔ A (some i)) ≤ δ * (X.rank * W.rank ^ m)
 
-def MapsInto (k : SubField Ω) (ε : ℝ) (X Y : Sys Ω) : Prop :=
-  ∃ (Q Q' N A N' A' : _) (f : Ω.Map Unit Unit), k Q ∧ k Q' ∧ Q ≠ ⊥ ∧ Q' ≠ ⊥ ∧ sys N A = X * sys Q ⊥ ∧ sys N' A' = Y * sys Q' ⊥ ∧
-    k f.graph ∧ f.image N ≤ N' ∧ exc N A = exc N' A' ∧ dist (N ⊓ A) (N ⊓ f.preimage A') ≤ ε * exc N A
-
 end SteinbergRankThree.Hodge

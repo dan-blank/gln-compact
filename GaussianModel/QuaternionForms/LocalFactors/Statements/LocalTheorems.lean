@@ -1,7 +1,7 @@
 import GaussianModel.QuaternionForms.Statement.Places
 import GaussianModel.QuaternionForms.LocalFactors.ExplicitFormulaFields
 import GaussianModel.QuaternionForms.LocalFactors.MotiveExtensions
-import GaussianModel.QuaternionForms.Threefold.Main
+import GaussianModel.QuaternionForms.Zeros.Series.Fibre
 import GaussianModel.QuaternionForms.Complements.Places.UnitQuaternionRepresentations.Complex
 
 noncomputable section

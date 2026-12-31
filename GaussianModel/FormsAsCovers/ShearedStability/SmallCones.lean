@@ -43,9 +43,4 @@ theorem Slight.turns (h : Slight σ F.obj κ) (l : β ∈ Icc 0 π) (p : κ ∈ 
         σ.mass_hi_le (θ - β) (K⟦(-1 : ℤ)⟧), σ.mass_shift K (-1)]
     · simp [← F.map_comp, eg]
 
-theorem Slight.gentle (h : Slight σ F.obj (1 / 32)) : σ.Turns σ.toSlicing F.obj (π / 6) := by
-  refine h.turns ⟨by angles, by angles⟩ (by norm_num) ?_
-  have : √3 < 7 / 4 := (sqrt_lt' (by norm_num)).2 (by norm_num)
-  rw [cos_pi_div_six]; linarith
-
 end FormsAsCovers.Shear

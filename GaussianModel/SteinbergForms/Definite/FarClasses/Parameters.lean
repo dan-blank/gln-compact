@@ -47,22 +47,6 @@ structure Setup where
 
 attribute [instance] Setup.tensor Setup.complete Setup.rich Setup.smooth
 
-theorem nonempty_setup (test : IsTest N e) (zero : ∫ u, e u = 0) (abs : LanglandsGroupTheory.IsAbsolute C.N) (fin : ∀ t, RankTwoForms.finitary (O.codes.Θ.A t)) : Nonempty (Setup C N e) := by
-  obtain ⟨E, _, _, _, 𝔰, hasSpecialPoints, part, countable, separates, finitary, -⟩ := C.exists_hasSpecialPoints 
-    ⟨Empty, inferInstance, fun _ => Unit, inferInstance, nofun, nofun, rfl⟩ Set.countable_empty nofun
-  obtain ⟨S⟩ : Nonempty O.Stretch := inferInstance
-  obtain ⟨𝔊, X, 𝓜, join, kept, -, generates, apt, ⟨modelIsLimit⟩⟩ := 𝔰.exists_model (T := S) part countable separates Nat.hyperfilter_le_atTop (S.countable_stretchRankTests C.N)
-    (Q := fun 𝔊 F => ∀ X : SteinbergForms.Variety 𝔊.K 𝔾 Lam.Point, X.toFrames = F → 𝔊.AbsoluteConstantsInExtension → SteinbergRankThree.KeepsRanks (fun A => 𝔊.point A) (S.stretchRankTests C.N) → Minors.IsApt C X)
-    (Minors.eventually_isApt (C := C))
-  replace apt := apt X rfl join kept
-  have := Variety.Smooth.of_scalars apt.scalars
-  have := modelIsLimit.like.smooth
-  have rank := flatRankLe modelIsLimit apt test.isFinite test.symm zero
-  rw [show e ∘ realFactor.extend modelIsLimit.α = e from funext (test.twist · modelIsLimit.keeps)] at rank
-  obtain ⟨B, small, ⟨cut⟩⟩ := Fibres.exists_cut abs fin test.isFinite.integrable test.symm ⟨_, rank⟩ part (eventually_conj_mem (U := N) 𝓜.S.nhd_mem)
-  refine ⟨{ E, 𝔰, hasSpecialPoints, part, countable, separates, finitary, 𝓜, modelIsLimit, apt, generates, B, cut, small, count := ?_ }⟩
-  exact le_of_minors B.det_ne fun u v => rank B.toTower (SteinbergRankThree.Descent.flatExt_udiag _ B.𝒰) (B.y <| u ·) (B.y <| v ·) _ (fun _ => B.isBundle _) fun _ => B.isBundle _
-
 open Set in
 theorem Setup.exists_base (s : Setup C N e) : ∃ (Fn : Lin) (_ : Tensor Fn) (_ : Complete Fn) (_ : IsRich Fn) (𝓕 : Functions 𝔾c s.𝔰.Sym s.cut.field.lin Fn) (𝓜 : 𝓕.Framed)
     (X : Canonical.Base s.𝓜 𝓜 s.B.toTower) (U : Set Site), (∀ g : s.𝔰.Sym, g.1.1.1 = 1 → X.spread.Lifts g g) ∧ U.Countable ∧

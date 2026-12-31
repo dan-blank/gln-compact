@@ -33,6 +33,4 @@ variable {F : Type} [Field F] [Fintype F] (X₀ : Variety F)
 
 instance : X₀.qPowerFrobenius.Linear := ⟨(FiniteField.frobeniusAlgHom F X₀.A).commutes⟩
 
-abbrev frob (k : Type) [CommRing k] [Algebra F k] : Map (X₀.extend k) (X₀.extend k) := X₀.qPowerFrobenius.baseChange k
-
 end RamanujanBound.Variety

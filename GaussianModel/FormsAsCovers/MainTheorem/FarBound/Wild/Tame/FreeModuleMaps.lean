@@ -48,12 +48,6 @@ theorem total (v) (m : v ∈ rows 𝕋.base pos U) : ∃ w, (v, w) ∈ t.rel σ 
   obtain rfl : _ = z := funext e
   exact ⟨_, T.comb_mem fresh k⟩
 
-theorem large {x} (l : ∀ᶠ q in tripleUltrafilter, x ≤ extent (T.col t q)) : ∃ w : Fin (n b) → _, x ≤ extent w ∧ ∀ j, ∃ v ∈ rows 𝕋.base pos U, (v, w j) ∈ t.rel σ b := by
-  choose W img using fun q => Mx.exists_eq_img (Submodule.fg_span (R := 𝕋.base.Cᵐᵒᵖ) (finite_range (T.col t q)))
-  refine ⟨fun j i => limitMatrix₂ W i j, extent_eq (fun j i => limitMatrix₂ W i j) ▸ ge_of_tendsto (tendsto_rank_limitMatrix W) (l.mono fun q l => by rwa [extent, img] at l), fun j => ?_⟩
-  choose k e using fun q => (Free.range_comb _).ge ((img q).ge ⟨Pi.single j 1, mulVec_single_one (W q) j⟩)
-  exact ⟨_, (Free.rows_eq T.near).ge ⟨_, fun q => (EvenSiteBaseChange.span_pad T.Q q).ge ⟨k q, rfl⟩, rfl⟩, by simpa only [e] using! T.comb_mem fresh k⟩
-
 end Terms
 
 variable (R pos h u o) in

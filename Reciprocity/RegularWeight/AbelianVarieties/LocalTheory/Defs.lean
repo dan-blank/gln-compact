@@ -80,8 +80,6 @@ structure FrobeniusTwistData₃ (n : ℕ) (X X' : AbelianSchemeWithAction O R g)
 def FrobeniusTwistData₃.Map {L : SplitPlaceIdempotents O W} {n : ℕ} {X X' Y Y' : AbelianSchemeWithAction O R g} (τ : L.FrobeniusTwistData₃ n X X') (τ' : L.FrobeniusTwistData₃ n Y Y') (f : Hom X.X Y.X)
     (f' : Hom X'.X Y'.X) : Prop := Hom.m f' ≫ τ'.gA = τ.gA ≫ Hom.m f
 def HasHeightAndDimension (X : AbelianSchemeWithAction O R g) : Prop := ∀ w, L.HasKernelDegreeAtPlace w (L.mul X 1) (2 * Rank.r) ∧ ∀ X' (τ : L.FrobeniusTwistData₃ 1 X X'), L.HasKernelDegreeAtPlace w τ.F Rank.r
-def IsFrobeniusType (w : W) {X Y : AbelianSchemeWithAction O R g} (c : Cl.Pic X.X.A) (c' : Cl.Pic Y.X.A) (f : Hom X.X Y.X) : Prop :=
-  L.IsIsogenyOfHeckeType w Rank.r c c' f ∧ ∀ X' (τ : L.FrobeniusTwistData₃ 1 X X'), L.Eqv w f τ.F
 section field
 variable {κ : Type} [Field κ]
 def IsOrdinaryAtPlace₂ (w : W) (X : AbelianSchemeWithAction O κ g) : Prop := Nat.card {x : X.X.P κ // L.KernelAtPlace w (L.mul X 1) κ x} = L.l ^ Rank.r
@@ -90,8 +88,6 @@ def LieAlgebraPart (w : W) (X : AbelianSchemeWithAction O κ g) (d : X.X.Lie) : 
   ⨆ (D : d.V →ₗ[κ] d.V) (_ : Lie.IsDifferentialOf d d (End.h (X.i (L.e w))) D), LinearMap.range D
 def TangentKernelAt (w : W) (X : AbelianSchemeWithAction O κ g) (d : X.X.Lie) {Y : AbS κ g} (h : Hom X.X Y) : Submodule κ d.V :=
   L.LieAlgebraPart w X d ⊓ ⨅ (d' : Y.Lie) (D : d.V →ₗ[κ] d'.V) (_ : Lie.IsDifferentialOf d d' h D), LinearMap.ker D
-def IsLine (w : W) {X Y : AbelianSchemeWithAction O κ g} (d : X.X.Lie) (f : Hom X.X Y.X) (ℓ₀ : Submodule κ d.V) : Prop :=
-  ∃ (b : O) (f₀ : Hom X.X Y.X), L.IsUnitAtPlace (L.c w) b ∧ Hom.comp f (End.h (X.i b)) = L.l • f₀ ∧ ℓ₀ = L.TangentKernelAt (L.c w) X d f₀
 end field
 end SplitPlaceIdempotents
 def IsoBy {X Y₁ Y₂ : AbelianSchemeWithAction O R g} (c₁ : Cl.Pic Y₁.X.A) (c₂ : Cl.Pic Y₂.X.A) (f₁ : Hom X.X Y₁.X) (f₂ : Hom X.X Y₂.X) : Prop :=

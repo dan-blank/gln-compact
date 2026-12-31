@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.SuperellipticCurves.ShapeHeight.Statements
+public import AbcConjecture.NumberFields.Vojta.WeakDiscriminant.Statement
 
 @[expose] public section
 
@@ -20,9 +20,5 @@ def LogHeightBaseChange : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Fi
   {ι : Type} [Finite ι] (x : ι → F), logHeight (fun i => algebraMap F L (x i)) = finrank F L * logHeight x
 
 def LogHeightBaseChangeOf : Prop := ArchBaseChange → FiniteBaseChange → LogHeightBaseChange
-
-def ShapeHeightMap : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L],
-  (∀ g : F[X], shapeHeight (g.map (algebraMap F L)) = finrank F L * shapeHeight g) ∧
-    ∀ (f : F[X]) (t : F), pointHeight (f.map (algebraMap F L)) (algebraMap F L t) = finrank F L * pointHeight f t
 
 end AbcNumberFields.CurveCount.Frame.Heights

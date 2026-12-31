@@ -20,7 +20,6 @@ def IsSchwartzBruhatWithBounds (L m N : ℕ) (M : ℝ) (Φ : AdelicRowVector K �
   (∀ a b (c : ι → FiniteAdeles₄ K), (∀ i, c i ∈ IntegralFiniteAdeles₃ K) → Φ (jn a fun i => b i + L * c i) = Φ (jn a b)) ∧
   (∀ b, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) fun a => Φ (jn a b)) ∧
   ∀ i ≤ m, ∀ a b, ‖iteratedFDeriv ℝ i (fun a => Φ (jn a b)) a‖ ≤ M * (1 + ‖a‖) ^ (-(N : ℝ))
-def HasRegularSupport (Φ : X (AdeleRingProduct K) j → ℂ) : Prop := ∀ p, Φ p ≠ 0 → d1 p ≠ 0 ∧ d2 p ≠ 0
 instance (priority := high) measurableSpace_localGL (n : ℕ) : MeasurableSpace (GLv (Fin n) v) := borel _
 instance borelSpace_localGL (n : ℕ) : BorelSpace (GLv (Fin n) v) := ⟨rfl⟩
 def redL (C : UnitaryIdeleCharacterPair K) (F : YL v k → ℂ) (p : X (Fv K v) k) : ℂ := if h : (mt p).det ≠ 0 then

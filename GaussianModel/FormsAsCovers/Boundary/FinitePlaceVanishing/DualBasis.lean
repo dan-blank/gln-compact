@@ -24,15 +24,6 @@ instance instCompactSpaceGeneralLinearGroupFinSubtype𝔸fMemSubringZhat : Compa
   have : CompactSpace (Matrix (Fin n) (Fin n) Zhat) := inferInstanceAs (CompactSpace (_ → _ → _))
   inferInstance
 
-theorem exists_tame {K : Set (GL (Fin n) 𝔸)} (k : IsCompact K) : ∃ D ≠ 0, ∃ R > 0, ∀ a ∈ K, Tame D R a := by
-  obtain ⟨D, z, int⟩ := (divisible_ne_zero.and (eventually_subset_lattice ((k.prod (isCompact_box (ι := Fin n) 0 1)).image
-    (f := fun p => finite (p.1.1 *ᵥ p.2)) (by fun_prop)))).exists
-  obtain ⟨R, p, le⟩ := (k.image (f := fun a => realMap a.1) (continuous_clm_apply.2 fun u => by
-    simpa [real_mulVec] using (by fun_prop : Continuous fun a : GL (Fin n) 𝔸 => real (a.1 *ᵥ 𝔸.vec u 0)))).isBounded.exists_pos_norm_le
-  refine ⟨D, z, R, p, fun a m => ⟨fun {x} i => ?_, fun x => real_mulVec a.1 x ▸ ContinuousLinearMap.le_of_opNorm_le _ (le _ ⟨a, m, rfl⟩) _⟩⟩
-  have := smul_mem_lattice D (int (finite (a.1 *ᵥ x)) ⟨(a, 𝔸.vec 0 (finite x)), ⟨m, by simp, by simpa⟩, by simp [finite_mulVec]⟩)
-  rwa [mul_inv_cancel₀ (by simpa), Nat.cast_smul_eq_nsmul, ← map_nsmul] at this
-
 theorem real_transpose : real ((adelic x).1ᵀ *ᵥ u) = WithLp.toLp 2 (x.1.1ᵀ *ᵥ real u) := real_mulVec ..
 
 theorem finite_transpose (h : finite u ∈ lattice (Fin n) 1) : finite ((adelic x).1ᵀ *ᵥ u) ∈ lattice (Fin n) 1 := by
@@ -107,12 +98,6 @@ def Narrow (w : ℝ) (Y : Set (GL (Fin n) ℝ)) : Prop :=
   ∃ D : ℕ, D ≠ 0 ∧ ∃ R > 0, D * (R * w) < 1 ∧ ∀ y : Global.Frame n, y.1 ∈ Y → Tame D R (turn y) ∧ Tame D R (turn y)⁻¹
 
 variable {Y : Set (GL (Fin n) ℝ)}
-
-theorem eventually_narrow (k : IsCompact Y) : ∀ᶠ w in 𝓝 0, Narrow w Y := by
-  have k := (k.prod isCompact_univ).image continuous_turn
-  obtain ⟨D, z, R, p, h⟩ := exists_tame (k.union k.inv)
-  filter_upwards [(by fun_prop : Continuous fun w : ℝ => D * (R * w)).continuousAt.eventually_lt continuousAt_const (by simp : D * (R * 0) < 1)] with w l
-  exact ⟨D, z, R, p, l, fun y m => ⟨h _ (.inl ⟨y, ⟨m, trivial⟩, rfl⟩), h _ (.inr ⟨y, ⟨m, trivial⟩, rfl⟩)⟩⟩
 
 variable (hw : 0 < w) (nar : Narrow w Y)
 include hw nar

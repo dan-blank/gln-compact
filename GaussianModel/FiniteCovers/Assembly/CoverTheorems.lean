@@ -35,10 +35,6 @@ theorem exists_moved (h : Equipped L) (abs : IsAbsolute N) (i : IsInfinite N ι)
   obtain ⟨g, c, onto, eq, same⟩ := exists_relabel m Λ Λ'
   exact ⟨L', _, _, _, this, S, Λ', n, i.map (symm_id m), symm_id m, c, onto, hasWeight_comp onto eq, same⟩
 
-theorem components [FiniteCovers] : Covers.Components := fun _ _ _ _ _ _ _ h abs _ =>
-  have ⟨_, _, _, _, S, _, m, _⟩ := exists_stage h abs
-  ⟨_, S.T.surjective, galois_eq_one_iff (FiniteCovers.out S), fun _ => eventually_galois m⟩
-
 theorem artin [FiniteCovers] : Covers.Artin := fun _ _ _ _ _ _ _ h abs i F _ _ Λ _ ρ _ eigen fin => by
   obtain ⟨k, _, ⟨e⟩⟩ := exists_subfield F
   obtain ⟨_, _, _, _, _, S, _, n, -, -, c, -, -, same⟩ := exists_moved h abs i Λ e

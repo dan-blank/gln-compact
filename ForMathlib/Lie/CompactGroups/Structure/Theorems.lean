@@ -1,5 +1,7 @@
-import ForMathlib.Lie.CompactGroups.Structure.Proof.Bound
-import ForMathlib.Lie.CompactGroups.Structure.Proof.Conjugacy
+import ForMathlib.Lie.CompactGroups.Proof.Basic
+import ForMathlib.Lie.MatrixGroups.Theorems
+import ForMathlib.Operators.QuantumControl.UnitaryGroups
+import ForMathlib.Lie.CompactGroups.Structure.Proof.LieAlgebra
 import ForMathlib.Lie.MatrixGroups.Defs
 
 open NormedSpace Filter Topology

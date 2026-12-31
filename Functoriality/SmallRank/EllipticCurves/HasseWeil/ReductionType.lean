@@ -1,6 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.Statements.EllipticCurves.HasseWeil
-import Functoriality.SmallRank.Statements.EllipticCurves.AnalyticContinuation
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTransport
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.IntermediateStatements
 import Functoriality.SmallRank.EllipticCurves.TateModule.TorsionFields

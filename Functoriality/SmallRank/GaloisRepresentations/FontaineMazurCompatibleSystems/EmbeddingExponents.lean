@@ -19,40 +19,6 @@ variable {N : ℕ}
 def tC (N : ℕ) (φ₀ f : Qb →+* ℂ) : ZMod N :=
   if h : ∃ t : ZMod N, ∀ z : Qb, z ^ N = 1 → φ₀ z = f z ^ t.val then h.choose else 0
 
-theorem ex_t {K : Type} [Field K] (hN : N.Prime) (f f₀ : Qb →+* K) :
-    ∃ t : ZMod N, t ≠ 0 ∧ ∀ z : Qb, z ^ N = 1 → f₀ z = f z ^ t.val := by
-  have : NeZero N := ⟨hN.ne_zero⟩
-  obtain ⟨ζ, hζ⟩ := SolubleExtensionTower.ex_prim hN
-  have h1 := hζ.map_of_injective f.injective
-  have h0 := hζ.map_of_injective f₀.injective
-  obtain ⟨i, hi, e⟩ := h1.eq_pow_of_pow_eq_one h0.pow_eq_one
-  refine ⟨(i : ZMod N), fun c => ?_, fun z hz => ?_⟩
-  · rw [ZMod.natCast_eq_zero_iff] at c
-    have : i = 0 := Nat.eq_zero_of_dvd_of_lt c hi
-    subst this
-    exact h0.ne_one hN.one_lt (by rw [← e, pow_zero])
-  · obtain ⟨k, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one hz
-    rw [ZMod.val_natCast, Nat.mod_eq_of_lt hi, map_pow, map_pow, ← e, ← pow_mul, ← pow_mul, mul_comm]
-
-theorem uniq_t {K : Type} [Field K] (hN : N.Prime) (f f₀ : Qb →+* K) {t t' : ZMod N}
-    (h : ∀ z : Qb, z ^ N = 1 → f₀ z = f z ^ t.val) (h' : ∀ z : Qb, z ^ N = 1 → f₀ z = f z ^ t'.val) : t = t' := by
-  have : NeZero N := ⟨hN.ne_zero⟩
-  obtain ⟨ζ, hζ⟩ := SolubleExtensionTower.ex_prim hN
-  have h1 := hζ.map_of_injective f.injective
-  have e := (h ζ hζ.pow_eq_one).symm.trans (h' ζ hζ.pow_eq_one)
-  exact ZMod.val_injective N (h1.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) e)
-
-theorem embeddingExponent_spec_of_prime (hN : N.Prime) (φ₀ f : Qb →+* ℂ) {z : Qb} (hz : z ^ N = 1) :
-    φ₀ z = f z ^ (tC N φ₀ f).val := by
-  obtain ⟨t, -, ht⟩ := ex_t hN f φ₀
-  have h : ∃ t : ZMod N, ∀ z : Qb, z ^ N = 1 → φ₀ z = f z ^ t.val := ⟨t, ht⟩
-  rw [tC, dif_pos h]
-  exact h.choose_spec z hz
-
-theorem embeddingExponent_eq_of_prime (hN : N.Prime) (φ₀ f : Qb →+* ℂ) {t : ZMod N}
-    (h : ∀ z : Qb, z ^ N = 1 → φ₀ z = f z ^ t.val) : tC N φ₀ f = t :=
-  uniq_t hN f φ₀ (fun _ hz => embeddingExponent_spec_of_prime hN φ₀ f hz) h
-
 theorem fix_prime {F : Type} [Field F] {l : ℕ} (hl : l.Prime) [CharP F l] {x : F} (xl : x ^ l = x) :
     ∃ k : ℕ, x = (k : F) := by
   have : Fact l.Prime := ⟨hl⟩

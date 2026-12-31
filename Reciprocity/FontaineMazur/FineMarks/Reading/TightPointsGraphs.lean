@@ -39,13 +39,6 @@ theorem mass [S.Moderate A] : S.Small fun i => |(P i).mass (Z i) + log (Nat.card
   have short : S.Short fun i => dist (Z i ∔ (P i).info (f i)) 0 := h.short
   simpa [mass_info_of_surjective _ (h.onto _)] using short.small_mass
 
-theorem near (k : S.Short fun i => dist (Z i) (Z' i)) : S.IsTightFor f Z' :=
-  ⟨h.onto, (h.isCrudeSubgroup.near k).self, (h.short.add k).mono (fun _ => EuclideanCone.norm_nonneg _) fun i => by
-    have a := dist_triangle_left (Z' i ∔ (P i).info (f i)) 0 (Z i ∔ (P i).info (f i))
-    have b := dist_coneAdd_coneAdd_le (Z i) ((P i).info (f i)) (Z' i) ((P i).info (f i))
-    simp only [← EuclideanCone.norm_def, dist_self] at a b
-    linarith⟩
-
 theorem pull {T : Scale J} {p : J → I} (hp : S.Pulls T p) : T.IsTightFor (fun j => f (p j)) fun j => Z (p j) :=
   ⟨fun _ => h.onto _, h.self.pull p hp, hp h.short⟩
 

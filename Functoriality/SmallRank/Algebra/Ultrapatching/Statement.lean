@@ -62,9 +62,4 @@ structure Patched (b q g s : ℕ) where
 
 attribute [instance] Level.ring Level.alg Level.grp Level.mod Patched.grp Patched.mod
 
-structure IsCNL (A : Type u) [CommRing A] [IsLocalRing A] : Prop where
-  noeth : IsNoetherianRing A
-  complete : IsAdicComplete (maximalIdeal A) A
-  finite : Finite (ResidueField A)
-
 end Ultrapatching

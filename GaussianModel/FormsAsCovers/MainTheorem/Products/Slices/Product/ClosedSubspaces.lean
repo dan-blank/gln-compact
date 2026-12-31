@@ -1,5 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Product.Defs
-import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.RankMonotonicity
+import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.RegularStepBound
 import GaussianModel.FormsAsCovers.MainTheorem.Products.SaturatedChains.ChainHulls
 import GaussianModel.FormsAsCovers.MainTheorem.Products.DefinableSubspaces.Defs
 
@@ -44,22 +45,6 @@ theorem near (h : 𝒟.Lasts i μ g I J e) (z : 0 ≤ μ) (a : 𝒟.Def g I) (b 
 theorem congr (h : 𝒟.Lasts i μ g I ⊤ e) (z : 0 ≤ μ) (a : 𝒟.Def g I) (k : gap g I I' = 0) : 𝒟.Lasts i μ g I' ⊤ e := by
   obtain ⟨x, y⟩ := gap_eq_zero.1 k
   simpa only [x.eq, (y.spans 𝒟 _).eq, excess_self₂, add_zero, mul_zero] using h.near z a (.top a.has) le_top I' ⊤
-
-theorem twist (h : 𝒟.Lasts i μ g I ⊤ e) (fine : 𝒟.IsFine) (z : 0 ≤ μ) (a : 𝒟.Def g I) (b : 𝒟.Def g J) (x : W.Scalar o) (flat : o .slow = 0) (I' J')
-    (l : x.endo.map I ≤ I') : 𝒟.Lasts i μ (g + o) I' J' (e + μ * exc (g + o) J' (x.endo.map J ⊔ I') +
-      exc (g + i.by 1) (𝒟.span (i.by 1) J ⊓ x.endo.comap (𝒟.span (i.by 1) I')) (𝒟.span (i.by 1) I)) := fun N n p y => by
-  have first : exc (g + o) N I' ≤ exc g (J ⊓ x.endo.comap N) I + exc (g + o) J' (x.endo.map J ⊔ I') := by
-    have u := excess_sup_left₂ (g + o) (x.endo.map J) N I'
-    rw [sup_comm, excess_sup_left₂, sup_of_le_left p, x.scalar_excess_map_eq_comap, x.scalar_excess_map_eq_comap] at u
-    linarith [excess_inf_right₂ g J (x.endo.comap N) I, excess_mono₂ (le_refl J) (inf_le_of_right_le (a := x.endo.comap N) (x.endo.gc.le_u l)) g,
-      excess_mono₂ y (le_refl (x.endo.map J ⊔ I')) (g + o)]
-  have main := h.le a le_top (b.inf (.comap flat (fine.scalar x) a.has n)) le_top
-  have u := excess_mono₂ (fine.map_span_le (fine.scalar x) (x.endo.gc.l_le (inf_le_right (a := J) (b := x.endo.comap N))) (i.by 1)) (le_refl (𝒟.span (i.by 1) I')) (g + i.by 1 + o)
-  have v := 𝒟.span_mono (i.by 1) (inf_le_left (a := J) (b := x.endo.comap N))
-  rw [x.scalar_excess_map_eq_comap, add_right_comm] at u
-  generalize 𝒟.span (i.by 1) (J ⊓ x.endo.comap N) = S, x.endo.comap (𝒟.span (i.by 1) I') = K at main u v ⊢
-  linarith [mul_le_mul_of_nonneg_left first z, excess_inf_right₂ (g + i.by 1) S K (𝒟.span (i.by 1) I), excess_mono₂ (le_refl S) (inf_le_right (a := K) (b := 𝒟.span (i.by 1) I)) (g + i.by 1),
-    excess_mono₂ (inf_le_inf_right K v) (le_refl (𝒟.span (i.by 1) I)) (g + i.by 1)]
 
 end Lasts
 

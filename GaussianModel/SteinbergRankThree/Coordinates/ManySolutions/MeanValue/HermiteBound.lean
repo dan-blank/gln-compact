@@ -19,7 +19,6 @@ theorem Flat.pow (h : Flat a ρ f) (n : ℕ) : Flat a ρ (f ^ n) := fun b e => h
 theorem Flat.prod {s : Finset ι} {f : ι → F[X]} (h : ∀ i ∈ s, Flat a ρ (f i)) : Flat a ρ (∏ i ∈ s, f i) :=
   prod_induction _ _ (fun _ _ => .mul) (fun _ => by simp) h
 theorem flat_X_sub_C : Flat a ρ (X - C b) ↔ ρ < ‖a - b‖ := by simp [Flat, sub_eq_zero]
-theorem flat_X : Flat a ρ X ↔ ρ < ‖a‖ := by simp [Flat]
 theorem Flat.ne_zero (h : Flat a ρ f) (p : 0 < ρ) : f.eval a ≠ 0 := fun e => p.not_gt (by simpa using h a e)
 
 theorem Jet.mono (h : Jet a ρ n c f) (l : c ≤ c') : Jet a ρ n c' f := fun d k => (h d k).trans l
@@ -41,10 +40,6 @@ theorem jet_of_dvd (p : 0 ≤ c) (h : (X - C a) ^ n ∣ f) : Jet a ρ n c f := f
 variable [IsUltrametricDist F]
 
 theorem add_le (h : ‖a‖ ≤ c) (k : ‖b‖ ≤ c) : ‖a + b‖ ≤ c := (IsUltrametricDist.norm_add_le_max a b).trans (max_le h k)
-theorem sub_le (h : ‖a‖ ≤ c) (k : ‖b‖ ≤ c) : ‖a - b‖ ≤ c := sub_eq_add_neg a b ▸ add_le h (by simpa)
-theorem norm_eq_of_lt (h : ‖a - b‖ < ‖b‖) : ‖a‖ = ‖b‖ := by
-  simpa [h.le] using IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h.ne
-
 theorem add_mul_le (p : 0 < r) (h : ‖a‖ * r ≤ c) (k : ‖b‖ * r ≤ c) : ‖a + b‖ * r ≤ c := by
   rw [← le_div_iff₀ p] at *; exact add_le h k
 
@@ -83,16 +78,6 @@ theorem Flat.jet_mul (h : Flat a ρ g) (p : 0 < ρ) : Jet a ρ n (c * ‖g.eval 
   | step g b i =>
     rw [eval_mul, norm_mul, ← mul_assoc, ← mul_assoc, eval_sub, eval_X, eval_C,
       jet_mul_X_sub_C p (flat_X_sub_C.1 (h.of_dvd (dvd_mul_left ..))), i (h.of_dvd (dvd_mul_right ..))]
-
-theorem Flat.jet (h : Flat a ρ g) (p : 0 < ρ) : Jet a ρ n ‖g.eval a‖ g := by simpa using (h.jet_mul p).2 (jet_C (n := n) 1)
-
-theorem Flat.norm_eval (h : Flat a ρ g) (l : ‖b‖ ≤ ρ) : ‖g.eval (b + a)‖ = ‖g.eval a‖ := by
-  induction g using root_induction with
-  | const b => simp
-  | step g x i =>
-    simp only [eval_mul, norm_mul, i (h.of_dvd (dvd_mul_right ..))]
-    refine congrArg _ (norm_eq_of_lt ?_)
-    simpa using l.trans_lt (h x (by simp))
 
 theorem hermite [Fintype ι] [DecidableEq ι] {t : ι → F} (p : 0 < ρ) (q : 0 ≤ c) (sep : Pairwise fun i j => ρ < ‖t i - t j‖)
     (far : ∀ i, ρ < ‖t i‖) (le : ∀ i, ‖t i‖ ≤ r) (deg : f.natDegree < n * Fintype.card ι)

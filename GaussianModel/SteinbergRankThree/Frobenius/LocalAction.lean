@@ -60,34 +60,13 @@ def pair : x.unif.group →* W.pairs := .mk' (fun g => ⟨_, x.pair_mem g⟩) fu
 
 theorem val_pair (g) : (x.pair g).1 = (x.θ ^ x.order g, x.s.gl g) := rfl
 
-theorem val_pair_of_mem {g} (h : g ∈ x.unif.K) : (x.pair g).1 = (1, x.s.gl g) := by
-  rw [val_pair, x.order_eq (j := 0) (by simpa using Unif.det_of_mem h), zpow_zero]
-
-theorem pair_S : x.pair x.unif.S = x.S⁻¹ := Subtype.ext <| by
-  rw [val_pair, x.order_eq (j := -1) (by simp [Unif.S, det_firstGL, unif])]; simp [S, Unif.S, unif]
-
 theorem scale_eq (g) : x.unif.scale g = ((x.p : ℝ) ^ x.order g)⁻¹ := by
   show ‖g.1.det.1‖ = _
   rw [← zpow_order, Units.val_zpow_eq_zpow_val, norm_zpow, x.norm_ϖ, _root_.inv_zpow]
 
-theorem exp_zpow (j : ℤ) : Z.exp (x.θ ^ j) = (x.p : ℝ) ^ j := by
-  rw [← x.exp_θ]
-  exact map_zpow' (⟨⟨Z.exp, by simp⟩, by simp⟩ : Z →* ℝ) (by simp) _ _
-
 def toG {g} (h : g ∈ x.unif.K) : G := x.s.sl ⟨g.1, congrArg Units.val (Unif.det_of_mem h)⟩
 
 theorem val_toG {g} (h : g ∈ x.unif.K) : (x.toG h).1 = x.s.gl g := congrArg x.s.gl (Units.ext rfl)
-
-theorem pair_of_mem {g} (h : g ∈ x.unif.K) : x.pair g = ofG W (x.toG h) := Subtype.ext (by rw [x.val_pair_of_mem h, val_ofG, val_toG])
-
-theorem eventually_level {n : ℕ} (n0 : n ≠ 0) : ∀ᶠ g : x.unif.group in 𝓝 1, x.s.gl g ∈ level n := by
-  have a : ∀ᶠ g : x.unif.group in 𝓝 1, (x.s.gl g).1 - 1 ∈ Addr.lattice n := by
-    simp only [Split.val_gl, add_sub_cancel_left, x.integral n, eventually_all]
-    intro i j
-    have c : Continuous fun g : x.unif.group => ‖(g.1.1 - 1 : Matrix _ _ _) i j‖ := (Continuous.matrix_elem (by fun_prop) i j).norm
-    exact (c.tendsto 1).eventually_le_const (by simpa)
-  filter_upwards [a, (continuous_inv.tendsto' 1 1 inv_one).eventually a] with g a b
-  exact ⟨a, by simpa using b⟩
 
 end Prime
 
@@ -108,17 +87,6 @@ theorem LocalActionSystems.val_smul (g : x.unif.group) (X : LocalActionSystems �
 
 theorem LocalActionSystems.good (X : LocalActionSystems 𝒞 x) : 𝒞.Good X.1 := X.2
 
-theorem exists_move_eq (h : 𝒞.Good X) : ∃ n ≠ 0, ∀ g ∈ G.level n, 𝓕.move (ofG W g) X = X := by
-  obtain ⟨n, n0, l⟩ := h.level
-  obtain ⟨N, -, e⟩ : 𝓕.const.range X.source := 𝒞.const_eq ▸ h.finite.over.source
-  refine ⟨n, n0, fun g m => ?_⟩
-  show sys _ _ = _
-  rw [l g m _ rfl, ← e, 𝓕.act_const, val_ofG, Action.one_apply, e]; simp
-
-theorem inForwardCone_cls (X) : InForwardCone (𝒞.V.cls X) := by
-  obtain ⟨Y, t, p, e⟩ := 𝒞.V.axis_eq
-  exact inForwardCone_iff_axis.2 ⟨Variety.cls_dot_nonneg .., by rw [e, smul_dot]; exact mul_nonneg p.le (Variety.cls_dot_nonneg ..)⟩
-
 theorem InForwardCone.act {a} (h : InForwardCone a) (φ) : InForwardCone (𝒞.act φ a) := by
   rw [inForwardCone_iff 𝒞.timelike] at h ⊢
   have p : 0 < Z.exp φ.1.1 := Real.exp_pos _
@@ -126,27 +94,6 @@ theorem InForwardCone.act {a} (h : InForwardCone a) (φ) : InForwardCone (𝒞.a
   rw [← smul_dot, ← 𝒞.act_H, 𝒞.dot_act]; exact mul_nonneg (sq_nonneg _) h.2
 
 variable (𝒞 x)
-
-def graded : Graded x.unif (LocalActionSystems 𝒞 x) (C := Cone 𝒞.V.Cl) 𝒞.H where
-  isOpen X := Subgroup.isOpen_of_mem_nhds _ (g := 1) <| by
-    obtain ⟨n, n0, l⟩ := exists_move_eq X.good
-    filter_upwards [x.eventually_level n0, Unif.isOpen_K.mem_nhds (one_mem _)] with g a k
-    refine Subtype.ext ?_
-    rw [LocalActionSystems.val_smul, x.pair_of_mem k, ← map_inv]
-    exact l _ (inv_mem (show (x.toG k).1 ∈ level n by rwa [x.val_toG]))
-  cls X := 𝒞.V.cls X.1
-  cls_mul X Y := Variety.cls_mul X.good.finite Y.good.finite
-  nonneg X := Cone.nonneg_iff.2 (inForwardCone_cls (𝒞 := 𝒞) X.1)
-  act g := 𝒞.act (x.pair g)⁻¹
-  mono g (a b : 𝒞.V.Cl) l := show InForwardCone (𝒞.act _ b - 𝒞.act _ a) from map_sub (𝒞.act _) b a ▸ InForwardCone.act (𝒞 := 𝒞) l (x.pair g)⁻¹
-  cls_smul _ X := (𝒞.act_cls _ X.good.finite).symm
-  act_H g := (𝒞.act_H _).trans (congrArg (fun t : ℝ => t • 𝒞.H) (by rw [x.scale_eq, ← x.exp_zpow]; simp [x.val_pair]))
-  interior := (eventually_timelike 𝒞.timelike).mono fun _ t => (Cone.nonneg_iff (E := 𝒞.V.Cl)).2 (inForwardCone_of_timelike t)
-  normal := Cone.normal _
-  nef := by
-    refine closure_mono ?_ 𝒞.nef
-    rintro _ ⟨X, l, t, p, rfl⟩
-    exact ⟨⟨X, l⟩, t, p, rfl⟩
 
 end Frobenius
 end

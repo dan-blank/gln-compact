@@ -1,5 +1,7 @@
 import ArtinConjecture.AllFields.Lifts.TameLevel.OrdinaryHomologyDefs
-import ArtinConjecture.AllFields.Lifts.LiftingRing.Duality.OverField
+import ArtinConjecture.AllFields.Selmer.Obstruction.Main
+import ArtinConjecture.AllFields.GaloisPoints.GeneratorsRelations.Cohomology
+import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.TopologicalGenerators
 noncomputable section
 open CategoryTheory MonoidalCategory NumberField IsLocalRing
 open scoped Classical
@@ -59,7 +61,6 @@ def torusHeckeAction : c.ind M := (c.opT M T).hom f
 
 theorem torusHeckeAction_eq : torusHeckeAction T f = ((exists_torusHecke_algHom c M).choose T).hom f := by rw [torusHeckeAction, Chr.opT, dif_pos (exists_torusHecke_algHom c M)]
 theorem torusHeckeAction_mul : torusHeckeAction (T * T') f = torusHeckeAction T (torusHeckeAction T' f) := by simp only [torusHeckeAction_eq, map_mul]; rfl
-theorem torusHeckeAction_C (a : Λ) : torusHeckeAction (.C a) f = a • f := by rw [torusHeckeAction_eq, MvPolynomial.algHom_C]; rfl
 end
 
 end ArtinAllFields.Top.InductionDescent₂

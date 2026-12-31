@@ -1,5 +1,4 @@
 import GaussianModel.SteinbergRankThree.Frames.ThickPoints.Rotations.PlateauLimit
-import GaussianModel.SteinbergRankThree.Frames.ThickPoints.Rotations.Defs
 
 noncomputable section
 
@@ -36,9 +35,6 @@ def sizeAt (t : ℝ) (p : JetPiece Ω) : ℝ := v.weight t (p.src ⊔ p.rel) p.k
 @[simps] def framed (T T' : Frame Ω G P) (β : Profile G) (Y Z : Ω.Sub Unit) : JetPiece Ω := ⟨Y, Z ⊔ T.space ⊓ T'.K v.pt β, T.K v.pt β⟩
 
 variable {p : JetPiece Ω} {E : Profile G} {t : ℝ} {R : Set Site}
-
-theorem tendsto_sizeOn (h : 0 < t) (f : p.In v.field.toClass) : Tendsto (v.sizeOn · p) (plateau G t) (𝓝 (v.sizeAt t p)) :=
-  (v.tendsto_weight h (Class.sup _ f.src f.rel) f.ker).sub (v.tendsto_weight h f.rel f.ker)
 
 def Deep (q : JetPiece Ω) (a τ d : ℝ) : Prop :=
   q.src = ⊤ ∧ d ≤ τ ^ 2 * v.sizeAt τ q - a ^ 2 * v.sizeAt a q ∨ q.rel = ⊥ ∧ ∃ t > 0, t + a < τ ∧ d ≤ t ^ 2 * v.sizeAt t q

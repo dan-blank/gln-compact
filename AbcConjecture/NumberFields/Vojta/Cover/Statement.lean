@@ -28,12 +28,6 @@ def SpanLaws : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP 
     ∀ (η' : Type) (y : η' → WittVector p S) (c : ℕ) (k : ℝ), (∀ l, InSpan p K n x c (y l)) →
       jetSpan p K n y k ≤ jetSpan p K n x (c * k)
 
-def RootJets : Prop := ∀ G c n : ℕ, ∃ c' : ℕ, ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (η S : Type)
-  [CommRing S] [Algebra K S] (x : η → WittVector p S) (g : (WittVector p S)[X]) (θ : WittVector p S) (u : S),
-    g.natDegree ≤ G → (∀ k, InSpan p K n x c (g.coeff k)) → g.eval θ = 0 → u * ((derivative g).eval θ).coeff 0 = 1 →
-    InSpan p K n x c (WittVector.teichmuller p (θ.coeff 0)) → InSpan p K n x c (WittVector.teichmuller p u) →
-    InSpan p K n x c' θ
-
 def ClearInverse : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (n : ℕ) (η S : Type) [CommRing S]
   [Algebra K S] (x : η → WittVector p S) (v u : S) (c k : ℕ), 0 < n → v * u = 1 →
     InSpan p K n x c (WittVector.teichmuller p v) →
@@ -49,13 +43,6 @@ def PowerSums : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP
 def weight {S : Type} [CommRing S] {N : ℕ} (ε : Fin N → S) (i : Fin N) : S :=
   (derivative (∏ j, (X - C (ε j)))).eval (ε i) * ε i
 
-def TraceForm : Prop := ∀ N M n k : ℕ, 0 < n → ∃ E k' : ℕ, 0 < E ∧ ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K]
-  [CharP K p] (η ζ Ω : Type) [Field Ω] [Algebra K Ω] (x : η → WittVector p Ω) (ε : Fin N → WittVector p Ω)
-  (Z : Fin N → ζ → WittVector p Ω) (a : ζ → Fin (M + 1) → η) (R : O K fun _ : ζ => n) (y : Ω),
-    (∀ i, (weight ε i).coeff 0 ≠ 0) → (∀ j < N, ∃ l, (∏ i, (X - C (ε i))).coeff j = x l) →
-    (∀ i w, ε i ^ M * Z i w = ∑ j, x (a w j) * ε i ^ (M - j)) → R ∈ weightedDegreeLE p _ K 1 k → (∀ i, y = ev K _ (Z i) R) →
-    (∑ i, weight ε i ^ E).coeff 0 ^ p ^ (n - 1) * y ∈ jetSpan p K n x k'
-
 def Expansion : Prop := ∀ (S : Type) [CommRing S] [IsDomain S] (N : ℕ) (Θ : Fin N → S) (ϑ u : S),
   let W := ∏ i, (X - C (Θ i))
   let η := W.eval ϑ * u
@@ -68,16 +55,6 @@ def Expansion : Prop := ∀ (S : Type) [CommRing S] [IsDomain S] (N : ℕ) (Θ :
 def WittRoots : Prop := ∀ (p : ℕ) [Fact p.Prime] (Ω : Type) [Field Ω] [CharP Ω p] [IsAlgClosed Ω]
   (W : (WittVector p Ω)[X]), W.Monic → (W.map WittVector.constantCoeff).Separable →
     ∃ Θ : Fin W.natDegree → WittVector p Ω, W = ∏ i, (X - C (Θ i)) ∧ Function.Injective fun i => (Θ i).coeff 0
-
-def GenericPoint : Prop := ∀ (γ σ ν ζ φ : Type) (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (p : ℕ) [Fact p.Prime] (n : ℕ)
-  (c : γ → WittVector p (JetTheory.Kb p)) (f : φ) (Q₀ : O (JetTheory.Kb p) fun _ : σ => n) (k : ℝ), 0 < n → 𝒜.W = X →
-    (∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] [Algebra (JetTheory.Kb p) Ω] (x : Pt p (σ ⊕ ν) Ω) (β : WittVector p Ω)
-      (Z : Pt p ζ Ω), let c' := fun g => WittVector.map (algebraMap (JetTheory.Kb p) Ω) (c g)
-      Function.Injective (ev (JetTheory.Kb p) (fun _ : σ ⊕ ν => n) x) → (evalAt c' x 𝒜.D).coeff 0 ≠ 0 →
-      (∀ i, evalAt c' x 𝒜.D * Z i = evalRoot c' x 0 (𝒜.z f i)) → evalAt c' x 𝒜.D * β = evalRoot c' x 0 (𝒜.β f) →
-      ∃ y ∈ jetSpan p (JetTheory.Kb p) n Z k,
-        ev (JetTheory.Kb p) _ (fun l => x (.inl l)) Q₀ = β.coeff 0 ^ p ^ (n - 1) * y) →
-    ∃ R ∈ weightedDegreeLE p _ (JetTheory.Kb p) 1 k, 𝒜.Form p n c f Q₀ R
 
 abbrev Base (N M : ℕ) (ζ : Type) : Type := Fin N ⊕ Option ζ × Fin (M + 1) ⊕ Unit
 

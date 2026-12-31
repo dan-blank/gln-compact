@@ -69,29 +69,7 @@ theorem far : S.B ∈ cocompact _ := by
 theorem unmarked (b : v ∈ S.B) : S.P.mark (adele v) = ⊤ :=
   (S.mark_lift v).trans (b v (sub_self v ▸ mem_of_mem_nhds (exists_compact_mem_nhds _).choose_spec.2))
 
-theorem small_mem {δ : ℝ} (p : 0 < δ) : ∀ᶠ v in 𝓝 0, ‖arch (adele v)‖ ≤ δ ∧ v ∈ Line.integral 𝔩 :=
-  .and ((Continuous.tendsto (f := fun v : Away 𝔩 => ‖arch (adele v)‖) (by fun_prop) 0).eventually_le_const (by simpa)) (isOpen_integral.mem_nhds (zero_mem _))
-
-theorem mem_small {x : Adele F} {δ} : x ∈ Ideles.small F 1 δ ↔ ‖arch x‖ ≤ δ ∧ x ∈ Ideles.integral F := by simp [Ideles.small, Ideles.multiples, Ideles.integral]
-
-theorem on_V (b : v ∈ S.B) (p : 0 < s) (c) : On (S.R ∪ S.dial.sites) (S.V v c s) :=
-  (ExactLines.out 𝓦).on_value _ p (by simpa [site] using S.unmarked b) (fun _ => S.P.class_mark S.off _) fun _ => S.P.class_mark (fun _ => S.spec.2.2 _) _
-
-theorem V_unit (b : v ∈ S.B) (p : 0 < s) {x : (𝔩.adicCompletion F)ˣ} (m : ‖x.1‖ = 1) (c) : S.V v (c * atFin 𝔩 x) s = S.V v c s := by
-  refine S.P.box_unit' (ExactLines.out 𝓦) _ (S.unmarked b) p ⟨by simp, fun w => ?_⟩ (fun w => ?_) c <;> obtain rfl | n := eq_or_ne w 𝔩
-  · simpa [m] using Ideles.norm_sub_le_max x.1 1
-  · simp [Ideles.fin_ne n]
-  · simp
-  · simp [Ideles.fin_ne n]
-
 variable [Boxes]
-
-theorem exists_dense : ∃ I : Set S.B, I.Countable ∧ ∀ v : S.B, ∀ ε > 0, ∃ w : I, ∀ᶠ c in fine F, ∀ s > 0, dist (S.V v c s) (S.V w c s) ≤ ε := by
-  obtain ⟨I, c, d⟩ := TopologicalSpace.exists_countable_dense S.B
-  refine ⟨I, c, fun v ε e => ?_⟩
-  obtain ⟨δ, p, near⟩ := Boxes.near 𝓦 S.dial S.P S.off ε e
-  obtain ⟨w, i, h⟩ := d.inter_nhds_nonempty (Continuous.tendsto' (f := fun w : S.B => w.1 - v) (by fun_prop) v 0 (sub_self _) (small_mem p))
-  exact ⟨⟨w, i⟩, near.mono fun c n => n _ _ (S.unmarked v.2) (S.unmarked w.2) (by rw [← map_sub, mem_small]; exact h)⟩
 
 theorem eventually_dist_le (b : v ∈ S.B) (e : 0 < ε) (c : Cl F) : ∀ᶠ d in 𝓝 c, ∀ᶠ m : ℕ in atTop,
     dist (S.V v (d⁻¹ * primeClass 𝔩 ^ m) (.exp (Ideles.pos d))) (S.V v (c⁻¹ * primeClass 𝔩 ^ m) (.exp (Ideles.pos c))) ≤ ε := by

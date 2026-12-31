@@ -151,8 +151,6 @@ instance (wt) : (normalizedHaar (unitaryUnipotentRadical (OddFormMatrix n (Semil
   (normalizedHaar_subgroup_spec (isClosed_unitaryUnipotentRadical wt) isCompact_oddIntegralSubgroup isOpen_oddIntegralSubgroup).1
 instance (wt) : (normalizedHaar (unitaryUnipotentRadical (EvenFormMatrix n (SemilocalCompletion v)) wt) {x | x.1 ∈ EvenUnitaryIntegralPoints n v}).IsHaarMeasure :=
   (normalizedHaar_subgroup_spec (isClosed_unitaryUnipotentRadical wt) isCompact_evenIntegralSubgroup isOpen_evenIntegralSubgroup).1
-example : IsProbabilityMeasure (normalizedHaar (OddUnitaryIntegralPoints n v) Set.univ) := inferInstance
-example : (normalizedHaar (EvenUnitaryIntegralPoints n v) Set.univ).IsMulRightInvariant := inferInstance
 theorem skew_ball_open {r : ℝ} (hr : 0 < r) : IsOpen {b : Skew n (SemilocalCompletion v) | ∀ i j, ‖b.1 i j‖ ≤ r} :=
   (isOpen_semilocal_matrix_closedBall hr).preimage continuous_subtype_val
 theorem skew_ball_compact (r : ℝ) : IsCompact {b : Skew n (SemilocalCompletion v) | ∀ i j, ‖b.1 i j‖ ≤ r} :=

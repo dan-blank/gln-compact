@@ -300,7 +300,5 @@ section
 namespace SimpleTraceFormula
 theorem globalJacquetLanglandsTransfer_of (h : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (gl : BaseChangeAndInduction.Glob) : GlobalJacquetLanglandsTransfer := globalJacquetLanglandsTransfer_of_local (strongMultiplicityOne_of_isobaric₄ h gl) soft smoothedCuspFormsBounded₂_holds cuspidalModelComparison_holds divisionIdeleGroupProperties_holds div emb supercuspidalCoefficients_holds
   conjugation_charts_hold finiteMultiplicityAwayFromS_holds (jacquetLanglandsComponentIdentity_of_smo (strongMultiplicityOne_of_isobaric₄ h gl)) (localJacquetLanglandsTransfer_of h gl)
-theorem main (h : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (px : BaseChangeAndInduction.PoleOrderAtOneComparison) (gl : BaseChangeAndInduction.Glob) (ex : BaseChangeAndInduction.LocalExponentBounds) : I1 ∧ LocalJacquetLanglandsTransfer ∧ GlobalJacquetLanglandsTransfer :=
-  ⟨I1_of h px gl ex, localJacquetLanglandsTransfer_of h gl, globalJacquetLanglandsTransfer_of h gl⟩
 end SimpleTraceFormula
 end

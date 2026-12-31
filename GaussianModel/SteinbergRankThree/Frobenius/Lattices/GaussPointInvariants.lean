@@ -45,8 +45,6 @@ variable {η} (X Y : η.Metric)
 
 def rank : ℝ := (base X).1.rank
 
-theorem rank_pos : 0 < X.rank := (base X).good.finite.over.pos
-
 @[simp] theorem rank_mul : (X * Y).rank = X.rank * Y.rank := by rw [rank, map_mul]; exact Sys.rank_mul ..
 
 variable {X} in
@@ -63,17 +61,6 @@ theorem exists_weight : ∃ w, ∀ N A Λ, X.IsRepresentedBy₃ N A Λ → w = e
   rw [← expMean_move u]; congr 1 <;> simp
 
 @[irreducible] def weight : ℝ := X.exists_weight.choose
-
-variable {X} in
-theorem IsRepresentedBy₃.weight_eq {N A Λ} (h : X.IsRepresentedBy₃ N A Λ) : X.weight = expMean (lat (η.incl (η.old N)) ⊔ sub (η.emb A)) (η.scales.mod Λ ⊔ sub (η.emb A)) := by
-  unfold weight; exact X.exists_weight.choose_spec _ _ _ h
-
-def Wide (κ δ : ℝ) (X : η.Metric) : Prop := ∃ N A Λ, X.IsRepresentedBy₃ N A Λ ∧
-  ∀ Y ≤ Λ, κ * gens (η.scales.mod Λ) (η.scales.mod Y ⊔ sub (η.emb A)) ≤ gens Λ Y + δ * κ * X.rank
-
-def Maps (c δ : ℝ) (X Y : η.Metric) : Prop := Y.rank = X.rank ∧ ∃ (N A Λ N' A' Λ' : _) (R : η.L.Mod (Unit ⊕ Unit)), X.IsRepresentedBy₃ N A Λ ∧ Y.IsRepresentedBy₃ N' A' Λ' ∧
-  gens Λ (R.relPreimage Λ') ≤ c * X.rank ∧ ∀ᶠ t in 𝓝[>] 0,
-    lack ((η.scales.mod R).relPreimage (twist t (η.scales.mod Λ') ⊔ sub (η.emb A'))) (twist t (η.scales.mod Λ) ⊔ sub (η.emb A)) ≤ δ * X.rank
 
 def IsRed (V : Sys η.Ω.Res) : Prop := ∃ (N A Λ A' : _) (E : η.L.Sub Unit) (b : Basis Λ E), X.IsRepresentedBy₃ N A Λ ∧ sys (red (η.incl E)) A' = V ∧
   red (η.incl E) ⊓ A' = red ((η.incl b.rel).relPreimage (η.emb A))

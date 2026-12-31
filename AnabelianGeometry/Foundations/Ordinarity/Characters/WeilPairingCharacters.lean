@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Ordinarity.Frobenius.Model
 import AnabelianGeometry.Foundations.CurvesGoodReduction.WeilPairing.Statements
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.TorsionWeilPairing
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.AutomorphismsPreserveDegree
 
 universe u
 

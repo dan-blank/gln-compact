@@ -82,11 +82,6 @@ namespace AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {n l : ℕ} [Fact l.Prime]
 def Gd (π : FC n) : Prop := π.Pol ∨ ∃ e, π.RegularAlgebraicEssSelfDual e
-def AutW (k : Fld) (ι : Ql l ≃+* ℂ) (R : Rep n (Ql l)) : Prop :=
-  ∃ π : FC n, π.k = k ∧ π.π.IsRegularAlgebraic ∧ HasFr k ι R π.sat
-theorem AutW.elim {k : Fld} [NumberField k] {ι : Ql l ≃+* ℂ} {R : Rep n (Ql l)} (h : AutW k ι R) :
-    ∃ π : Cusp k (Fin n), π.IsRegularAlgebraic ∧ HasFr k ι R (FC.sat ⟨k, inferInstance, π⟩) := by
-  obtain ⟨⟨_, _, π⟩, rfl, h⟩ := h; exact ⟨π, h⟩
 section
 variable {F : Type} [Field F] [NumberField F]
 theorem tw_tw (π : Cusp F (Fin n)) (a b : Hecke F) : (π.tw a).tw b = π.tw (a.mul b) := Subtype.ext (by
@@ -110,11 +105,6 @@ theorem isArtinCharacter_zpow {k N : Fld} [NumberField k] {χ : Gal k →* ℂˣ
   rw [a, F.hecke_spec (cont_fin fN h) x g e, F.hecke_spec (cont_fin fN fun g hg => by simp [h g hg]) x g e]; simp
 variable (X : SolubleAutomorphy)
 include X
-theorem fr_tw {k N : Fld} [NumberField k] (fN : FiniteDimensional ℚ N) {ι : Ql l ≃+* ℂ} {R : Rep n (Ql l)}
-    {χ : Gal k →* ℂˣ} {η} (h : ∀ g : Gal k, (g : G) ∈ Gal N → χ g = 1) (a : IsArt χ η) (hR : IsRepQ (Gal k) R)
-    {π : Cusp k (Fin n)} (f : HasFr k ι R (FC.sat ⟨k, inferInstance, π⟩)) :
-    HasFr k ι (twF ι R χ) (FC.sat ⟨k, inferInstance, π.tw η⟩) :=
-  (characterTwist_spec fN ι h hR).2.2.2 _ _ f ((X.K.satOps n k inferInstance π).2.2.2.1 χ η N fN h a)
 end AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers
 end
 end

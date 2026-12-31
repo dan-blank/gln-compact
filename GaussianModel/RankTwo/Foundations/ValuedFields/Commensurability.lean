@@ -213,12 +213,4 @@ macro_rules
         usr Reach.to_right, usr Reach.pows, usr Reach.of_pow, usr Reach.to_pow, usr Reach.relImages, usr Reach.relPreimages]
     | fail "within could not prove this goal"))
 
-example (h : Y ≤ ball 0) (h' : ball 3 ≲ Z) : twist t (Y ⊔ lat A) ≲ Z ⊓ ball s ⊔ X := by within
-example (f : Mat ι κ) (B : K.Sub κ) : (lat A).map f ≲ sub B ⊔ ball t := by within
-example {Y : ℕ → K.Mod ι} (h : ∀ n, Y n ∈ Set.Icc Z X) (w : X ≲ Z) (m n) : Y m ⊔ Y n ≲ Y m ⊓ Y n := by within
-example {Y : ℕ → K.Mod ι} (h : ∀ n, Y n ≤ ball 0) (m n) : Y m ⊔ move g (Y n) ≲ ball t := by within
-example {Y : ℕ → K.Mod ι} (h : ∀ n, Y n ≲ ball 0) (h' : ∀ n, ball 0 ≲ Y n) (m n) : Y m ≲ Y n := by within
-example (h : Y ≲ ball 0) (h' : Y' ≲ ball 1) (f : Mat (ι ⊕ κ) κ) : (Y.prod Y').map f ≲ ball t := by within
-example (h : Y ≲ Z) (f : Mat ι κ) : (Y ⊓ X).map f ≲ (Z ⊓ X).map f := by within
-
 end RankTwoForms.ValuedField

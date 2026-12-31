@@ -919,33 +919,6 @@ open SymplecticTransfer AdelicSymplecticBasics
 section abs
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure] (σ : URep G)
-theorem cs_sq {X : Type} [MeasurableSpace X] (m : Measure X) {φ : X → ℝ≥0∞} (h : Measurable φ) :
-    (∫⁻ x, φ x ∂m) ^ 2 ≤ m univ * ∫⁻ x, φ x ^ 2 ∂m := by
-  have := ENNReal.lintegral_mul_le_Lp_mul_Lq m Real.HolderConjugate.two_two (f := fun _ => 1) (g := φ)
-    aemeasurable_const h.aemeasurable
-  simp only [Pi.mul_apply, one_mul, ENNReal.one_rpow, lintegral_const] at this
-  refine (pow_le_pow_left' this 2).trans (le_of_eq ?_)
-  simp only [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
-theorem avg {α : G → ℂ} (c : Continuous α) (s : HasCompactSupport α) : ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ u w : σ.E,
-    ∫ g, α g • σ.ρ g u ∂μ = u → ∀ g, ‖σ.co u w g‖ₑ ^ 2 ≤ C * ∫⁻ x in tsupport α, ‖σ.co u w (g * x)‖ₑ ^ 2 ∂μ := by
-  obtain ⟨M, hM⟩ := c.bounded_above_of_compact_support s
-  refine ⟨ENNReal.ofReal M ^ 2 * μ (tsupport α), ENNReal.mul_ne_top (by simp) s.measure_lt_top.ne, fun u w h g => ?_⟩
-  have i : Integrable (fun x => α x • σ.ρ x u) μ := (c.smul (σ.cont u)).integrable_of_hasCompactSupport s.smul_right
-  have e : σ.co u w g = ∫ x, α x * σ.co u w (g * x) ∂μ := by
-    rw [URep.co, ← inv_inv g, ← WhittakerFunctionals.rho_adj]
-    conv_lhs => rw [← h, ← integral_inner i]
-    simp only [inner_smul_right, WhittakerFunctionals.rho_adj, inv_inv, URep.co, map_mul]; rfl
-  have m : Measurable fun x => ‖σ.co u w (g * x)‖ₑ := ((WhittakerFunctionals.co_cont σ u w).comp (continuous_const_mul g)).measurable.enorm
-  have b : ‖σ.co u w g‖ₑ ≤ ENNReal.ofReal M * ∫⁻ x in tsupport α, ‖σ.co u w (g * x)‖ₑ ∂μ := by
-    rw [e, ← lintegral_const_mul _ m, ← lintegral_indicator (isClosed_tsupport α).measurableSet]
-    refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun x => ?_)
-    by_cases hx : x ∈ tsupport α
-    · rw [indicator_of_mem hx, enorm_mul]; gcongr
-      rw [← ofReal_norm]; exact ENNReal.ofReal_le_ofReal (hM x)
-    · simp [image_eq_zero_of_notMem_tsupport hx]
-  refine (pow_le_pow_left' b 2).trans ?_
-  rw [mul_pow, mul_assoc]; gcongr
-  simpa using cs_sq (μ.restrict (tsupport α)) m
 theorem tail {F : G → ℝ≥0∞} (mF : Measurable F) (fin : ∫⁻ g, F g ∂μ ≠ ∞) {S : Set G} (cS : IsCompact S) {a : ℝ → G}
     (h : Tendsto a atTop (cocompact G)) : Tendsto (fun t => ∫⁻ g in S * {a t} * S, F g ∂μ) atTop (𝓝 0) := by
   have c := fun t => ((cS.mul (isCompact_singleton (x := a t))).mul cS).measurableSet

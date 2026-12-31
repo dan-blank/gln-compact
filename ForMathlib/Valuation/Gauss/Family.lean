@@ -103,10 +103,6 @@ local instance instFaithfulSMul_forMathlib {k l : Type*} [Field k] [Field l] [Al
 
 variable [Algebra K E] [Algebra E L] [IsScalarTower K E L] {S : τ → E}
 
-variable (K) in
-theorem IsGaussFamily.restrictScalars (h : v.IsGaussFamily E T) : v.IsGaussFamily K T :=
-  IsGaussFamily.comap (j := .id L) (IsScalarTower.algebraMap_eq K E L) h
-
 instance instHasExtensionComapAlgebraMap : (v.comap (algebraMap K L)).HasExtension (v.comap (algebraMap E L)) :=
   ⟨IsScalarTower.algebraMap_eq K E L ▸ .refl⟩
 

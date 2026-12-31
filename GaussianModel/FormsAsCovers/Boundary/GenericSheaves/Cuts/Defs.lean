@@ -39,20 +39,4 @@ def space (Y : Space P) : Space P where
 
 variable (T : ι → Sheaves P)
 
-def defect (T : Sheaves P) (m b : ℕ) (M : T.Ob) : ℝ := T.mass (T.cone W.τ M) + T.mass (T.cone (b • W.z m) M)
-
-def OnLong (κ D : P → ℝ) (t : ∀ i, (T i).Ob → ℝ) : Prop := ∀ ε > 0, ∃ C ≥ 0, ∃ m, ∀ i (b : ℕ) M, (T i).Kills (b • W.τ) M → (T i).mass ((T i).cone κ M) = 0 →
-  (T i).Kills D M → |t i M| ≤ ε * (T i).mass M + C * W.defect (T i) m b M
-
-variable {W T} in
-theorem OnLong.mono {κ D D' t} (h : W.OnLong T κ D t) (l : ∀ p, 0 < D' p → D' p ≤ D p) : W.OnLong T κ D' t := fun ε p =>
-  have ⟨C, q, m, le⟩ := h ε p
-  ⟨C, q, m, fun i b M x y k => le i b M x y ((T i).kills_mono k l)⟩
-
-structure IsStrict (T : Sheaves P) (β κ : P → ℝ) : Prop extends W.IsFlat T.Nef where
-  eff : T.Eff β
-  nef : κ ∈ T.Nef
-  nonneg : 0 ≤ κ
-  le : W.τ ≤ 2 • β + κ
-
 end FormsAsCovers.Boundary.Long.Ground

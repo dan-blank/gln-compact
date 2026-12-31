@@ -1,4 +1,6 @@
-import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Interior.RemainderRank
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Interior.DeepRounding
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Interior.InteriorDecomposition
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Interior.AlmostRegularComplex
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -14,9 +16,6 @@ variable {P ι : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {𝒰 : Ult
 
 theorem Within.abs₀ (w : Within 𝒰 C B (-x) x D) : Slight 𝒰 C fun i => |(D i).1 - (B i).1| - x • (C i).e.1 := by
   simpa using Within.abs (a := 0) (x := x) (B := B) (D := D) (𝒰 := 𝒰) (by simpa)
-
-theorem IsNearby.based : IsNearby 𝒰 C x h → ∃ B, Based 𝒰 C x 1 2 B h
-  | ⟨_, B, m, w⟩ => ⟨B, based_of_slight m w.1 zero_le_one one_le_two (by simpa using w.abs₀)⟩
 
 theorem Based.twist (b : Based 𝒰 C x 1 2 B h) (one : ξ ≤ 1) (dom : ∀ᶠ i in 𝒰, Dom (C i).A (ξ • h i) (α i) ∧ Dom (C i).A ((2⁻¹ : ℝ) • (C i).q) (α₀ i))
     (s : Slight 𝒰 C fun i => |(α i).1 - (α₀ i).1| - x • (C i).e.1) {n : ℕ} (l : (1 : ℝ) ≤ n) : Based 𝒰 C x 2⁻¹ (n * 2 + 1) (n • B + α₀) (n • h + α) := by
@@ -71,92 +70,5 @@ theorem IsInner.rank_twist {K N : ℕ} {η a : ℝ} {Z : ∀ i, Set (Form ((C i)
   constructor <;> linarith only [two, three]
 
 variable (X) [NeZero d]
-
-set_option maxHeartbeats 400000 in
-theorem exists_common (N : ℕ) : ∀ᶠ K : ℕ in atTop, ∃ Λ > 0, ∃ s ≥ 1, ∃ m, ∀ {ι : Type} {𝒰 : Ultrafilter ι} {C : ι → Cover X} {Z t} {η a x : ℝ} {h h' : ∀ i, Deg (C i).H},
-    IsInner K η a 𝒰 C → IsTestCompatible 𝒰 C Z K η t → 0 ≤ x → 4 * (K * x) ≤ a → IsNearby 𝒰 C x h → IsNearby 𝒰 C x h' → (∀ i, h i ∈ (C i).A.nef) → (∀ i, h' i ∈ (C i).A.nef) →
-    ∃ (Q : ∀ i, (C i).Cx) (S : ∀ i, Set (Deg (C i).H)), (∀ᶠ i in 𝒰, Member C Z i (Q i) ∧ (C i).Spans ((C i).quot a) (Q i) (S i) (Λ * η)) ∧
-      (∀ i, ∀ D ∈ S i, len (((C i).quot a).obj D) ≤ m) ∧ ∀ g ∈ [fun i => (C i).p, h, h'], HasDeepSizeBound 𝒰 g Q ∧ (∀ᶠ i in 𝒰, size (g i) (Q i) ≤ s) ∧
-        ∀ ⦃B D⦄, Based 𝒰 C x 2⁻¹ (N * 2 + 1) B D → (∀ᶠ i in 𝒰, Dom (C i).A ((N + 1 : ℝ) • g i) (D i)) → ∀ᶠ i in 𝒰, D i ∈ S i := by
-  obtain ⟨k, big⟩ := exists_gt (N + d)
-  obtain ⟨n₀, _, sheaf⟩ := exists_sheaf X k
-  filter_upwards [eventually_ge_atTop (5 * k + n₀ * 5 + room d 5)] with K large
-  obtain ⟨Λ, _, m, _, quot⟩ := exists_quot K X 5
-  have c0 := cost_twist_constant_pos d 1
-  obtain ⟨s, s1, bound⟩ := exists_ge_ge 1 (cost d 1 * (cost d 1 * ((d + 1) * (m + n₀ * (Λ * 1)))))
-  refine ⟨n₀ * Λ, by positivity, s, s1, m, fun {_ 𝒰 C Z t η a x h h'} inner test x0 narrow nh nh' cv nef => ?_⟩
-  have fits : (5 * k + n₀ * 5 + room d 5 : ℝ) ≤ K := mod_cast large
-  have wide : (N + 1 : ℝ) ≤ k := mod_cast (by omega)
-  have η1 : η ≤ 1 := by linarith [inner.small]
-  obtain ⟨⟨B, b⟩, B', b'⟩ := And.intro nh.based nh'.based
-  obtain ⟨⟨c, fixed⟩, c', fixed'⟩ := And.intro nh.1 nh'.1
-  have all i : IsAmple (C i).A ((C i).p + (h i + h' i)) := (C i).ample.add (add_mem (cv i) (nef i))
-  have near : Based 𝒰 C x 1 (5 : ℕ) (fun i => (C i).p + (B i + B' i)) fun i => (C i).p + (h i + h' i) := (Based.polar.add (b.add b')).mono (by norm_num) (by norm_num)
-  have serve {B D} (e : Based 𝒰 C x 2⁻¹ (5 * k) B D) (top : ∀ᶠ i in 𝒰, Dom (C i).A ((k : ℝ) • ((C i).p + (h i + h' i))) (D i)) :
-      ∀ᶠ i in 𝒰, D i ∈ (C i).served (all i) k n₀ ((C i).quot a) m (Λ * η) := by
-    filter_upwards [e.2, top, (finite_Iic n₀).eventually_all.2 fun n (l : n ≤ n₀) =>
-      quot all inner x0 narrow near.mono (e.step near n) (by positivity) (by grw [l]; push_cast; linarith)] with i u v w
-    exact ⟨u, by simpa only [Nat.cast_smul_eq_nsmul] using v.2, w⟩
-  obtain ⟨Q, deep, spans⟩ := sheaf (c := 1 + (c + c')) (m := m) (ε := Λ * η) all (fun i => shift (C i).Rel (a • (C i).e) ⊔ (C i).Rel) test (by omega) (fun _ => le_sup_right) <| by
-    have ray : ∀ᶠ i in 𝒰, ∀ n ∈ Iic d, (n + 1) • ((C i).p + (h i + h' i)) ∈ (C i).served (all i) k n₀ ((C i).quot a) m (Λ * η) := (finite_Iic d).eventually_all.2 fun n (l : n ≤ d) => by
-      obtain ⟨u, v⟩ : (1 : ℝ) ≤ (n + 1 : ℕ) ∧ ((n + 1 : ℕ) : ℝ) ≤ k := mod_cast (by omega)
-      exact serve ((near.nsmul (n + 1)).mono (by linarith) (by rw [Nat.cast_ofNat]; linarith)) (.of_forall fun i =>
-        (((Dom.refl (all i).nef).smul (n + 1).cast_nonneg).of_le (all i).nef v).congr rfl (Nat.cast_smul_eq_nsmul ..))
-    filter_upwards [fixed, fixed', ray] with i u v s
-    exact ⟨by simpa using add_mem (cv i) (nef i), ((Dom.refl (C i).ample.nef).add (u.add v)).congr, s⟩
-  refine ⟨Q, fun i => (C i).served (all i) k n₀ ((C i).quot a) m (Λ * η), spans.mono fun i s => ⟨s.1, by rw [mul_assoc]; exact s.2.2⟩, fun _ _ => Cover.served_len, fun g mem => ?_⟩
-  have part i : Dom (C i).A ((C i).p + (h i + h' i)) (g i) := by
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at mem
-    obtain rfl | rfl | rfl := mem
-    exacts [.of_nef (C i).ample.nef (by simpa using add_mem (cv i) (nef i)), .of_nef (cv i) (by convert add_mem (C i).ample.nef (nef i) using 1; abel),
-      .of_nef (nef i) (by convert add_mem (C i).ample.nef (cv i) using 1; abel)]
-  refine ⟨deep.change one_pos (.of_forall fun i => ⟨(all i).nef, (part i).congr⟩), spans.mono fun i q => ?_, fun B D b top => ?_⟩
-  · grw [size_le (all i).nef (K := 1) (part i).congr, q.2.1, η1, bound]
-  exact serve (b.mono le_rfl (by linarith [N.cast_nonneg (α := ℝ)])) (top.mono fun i e => (((part i).smul (by positivity)).trans e).of_le (all i).nef wide)
-
-set_option maxHeartbeats 400000 in
-theorem exists_test (N : ℕ) : ∀ᶠ K : ℕ in atTop, ∃ Λ > 0, ∀ {ι : Type} {𝒰 : Ultrafilter ι} {C : ι → Cover X} {Z t t'} {δ a x : ℝ} {h h' α α₀ : ∀ i, Deg (C i).H}
-    (am : ∀ i, IsAmple (C i).A (h i)) {σ₀ σ} {A R : ∀ i, Sub ((C i).Y.all.deg (C i).H) (C i).φ},
-    IsCover 𝒰 C K δ → IsTestCompatible 𝒰 C Z K δ t → 0 ≤ x → 4 * (K * x) ≤ a → a ≤ δ → K * δ ≤ 1 → (∀ᶠ i in 𝒰, (C i).IsFlat K (a / 2) (3 * a) δ) →
-    IsNearby 𝒰 C x h → IsNearby 𝒰 C x h' → (∀ i, h' i ∈ (C i).A.nef) → IsTest 𝒰 C Z h t' → HasNorm 𝒰 h' (Member C Z) (t - t') δ →
-    Ranks.Extends 𝒰 (L := fun i => (C i).stage (Z i) (C i).ample) N t σ₀ → Ranks.Extends 𝒰 (L := fun i => (C i).stage (Z i) (am i)) N t' σ →
-    (∀ᶠ i in 𝒰, Dom (C i).A (δ • h i) (α i) ∧ Dom (C i).A ((2⁻¹ : ℝ) • (C i).q) (α₀ i)) →
-    Slight 𝒰 C (fun i => |(α i).1 - (α₀ i).1| - x • (C i).e.1) → (∀ i, (A i).IsFinite) →
-    (∀ n ∈ Finset.Icc 1 N, ∃ S T, Within 𝒰 C (n • h + α) (-x) x S ∧ Within 𝒰 C (n • h + α) (a - x) (a + x) T ∧
-      ∀ᶠ i in 𝒰, (A i).row (n • h i) = (C i).Γ.row (S i) ∧ (R i).row (n • h i) = (C i).Rel.row (T i)) →
-    |σ (fun i => (A i).sp (R i)) - σ₀ fun i => (C i).Γ.sp (C i).Rel| ≤ Λ * δ := by
-  filter_upwards [eventually_ge_atTop (N * 2 + 8), exists_same X N, exists_common X N] with K large ⟨Λ₀, _, same⟩ ⟨Λ, _, s, s1, m, common⟩
-  have := lipschitzCostConstant_pos d K; have := turnCostConst_pos d
-  refine ⟨Λ₀ + 2 * ((3 * N ^ 2 + 1) * Λ) + (s + 1) + turnCostConst d * s + N * (N * (12 + 16 * (17 + 5 * lipschitzCostConstant d K))), by positivity,
-    fun {_ 𝒰 C Z t t' η a x h h' α α₀} am {σ₀ σ A R} cover test x0 narrow le small flat nh nh' nef test' diff r₀ r dom slight fin rows => ?_⟩
-  have η0 := cover.pos; have N0 := N.cast_nonneg (α := ℝ)
-  have fits : (N * 2 + 8 : ℝ) ≤ K := mod_cast large
-  have inner : IsInner K η a 𝒰 C := ⟨cover, le_trans (by positivity) narrow, le, by nlinarith only [small, η0, fits, N0], flat⟩
-  have η1 : η ≤ 1 := by linarith [inner.small]
-  obtain ⟨Q, S, spans, short, k⟩ := common inner test x0 narrow nh nh' (fun i => (am i).nef) nef
-  simp only [List.forall_mem_cons] at k
-  obtain ⟨⟨d₀, -, s₀⟩, ⟨d₁, z₁, s₁⟩, ⟨d₂, z₂, -⟩, -⟩ := k
-  obtain ⟨B, b⟩ := nh.based
-  have range {n : ℕ} (m : n ∈ Finset.Icc 1 N) : (1 : ℝ) ≤ n ∧ (n : ℝ) ≤ N := mod_cast Finset.mem_Icc.1 m
-  have based {n : ℕ} (m : n ∈ Finset.Icc 1 N) : Based 𝒰 C x 2⁻¹ (N * 2 + 1) (n • B + α₀) (n • h + α) := (b.twist η1 dom slight (range m).1).mono le_rfl (by linarith [range m])
-  have ray₀ : ∀ᶠ i in 𝒰, ∀ n ∈ Finset.Icc 1 N, n • (C i).p ∈ S i := (Finset.eventually_all _).2 fun n m => by
-    obtain ⟨_, _⟩ := range m
-    have e := (Based.polar (𝒰 := 𝒰) (C := C) (x := x)).nsmul n
-    exact s₀ e.mono (e.1.mono fun _ w => (w.mono (w' := 0)).dom)
-  have ray : ∀ᶠ i in 𝒰, ∀ n ∈ Finset.Icc 1 N, n • h i + α i ∈ S i := (Finset.eventually_all _).2 fun n m => s₁ (based m) <| dom.mono fun i e =>
-    Dom.of_le (x := n + η) (am i).nef ((((Dom.refl (am i).nef).smul n.cast_nonneg).add e.1).congr (add_smul ..).symm (by rw [Nat.cast_smul_eq_nsmul])) (by linarith [range m])
-  have b₀ : Bounded N 𝒰 (fun i => (C i).p) fun i => (C i).quot a := ⟨m, ray₀.mono fun i s n m => short i _ (s n m)⟩
-  have b₁ : Bounded N 𝒰 h fun i => ((C i).quot a).twist (α i) := ⟨m, ray.mono fun i s n m => short i _ (s n m)⟩
-  have one := same inner (by grw [le, small]) test r₀ b₀
-  have two := inner.rank_twist x0 narrow r.1 fin b₁ (fun _ m => ⟨_, (based m).mono⟩) rows
-  have ε0 : 0 < Λ * η := by positivity
-  have three := rank_spans (S := S) r₀ d₀ b₀ ε0 ((spans.and ray₀).mono fun _ k => ⟨k.1.1, k.1.2, k.2⟩)
-  have four := rank_spans (S := fun i => {c | c + α i ∈ S i}) r (deeply_twist (α := α) d₁ (dom.mono fun i e => ⟨(am i).nef, e.1⟩)) b₁ ε0
-    ((spans.and ray).mono fun i k => ⟨Member.twist k.1.1 _, k.1.2.twist (α i), k.2⟩)
-  have five := test'.twist (α := α) d₁ η0 η1 s1 ((spans.and (z₁.and dom)).mono fun i k => ⟨k.1.1, k.2.1, (am i).nef, k.2.2.1⟩)
-  obtain ⟨i, three, four, five, six, z⟩ := (three.and (four.and (five.and ((diff d₂ (spans.mono fun _ s => s.1) η η0).and z₂)))).exists
-  replace six : |t i (Q i) - t' i (Q i)| ≤ η * s + η := six.trans (by gcongr)
-  rw [abs_le] at one two three four five six ⊢
-  constructor <;> linarith only [one, two, three, four, five, six]
 
 end FormsAsCovers.Summit.Robustness.Inner

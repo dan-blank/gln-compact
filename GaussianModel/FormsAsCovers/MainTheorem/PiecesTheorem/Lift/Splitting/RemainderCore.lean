@@ -65,14 +65,4 @@ theorem error_compl {A B : GradedSubmodules M} (l : U ≤ A) (n : U ≤ B) (p : 
   rw [ex_of_le le_top, ex_of_le le_top, ex_of_le le_top, ex_of_le (le_refl A)]
   linarith only [p, q, ex_eq A B, ex_eq' A B]
 
-def Links (κ : Kind (Y.all.deg H)) {V W : GrMod (Y.all.deg H) (Spaces Kᵐᵒᵖ)} (f : V ⟶ W) (a : Deg H) (m η : ℝ) : Prop :=
-  len (V.obj a) ≤ m ∧ κ.Inverts V a ∧ κ.Inverts W a ∧ isoError (f.app a) ≤ η
-
-section
-variable {V W : GrMod (Y.all.deg H) (Spaces Kᵐᵒᵖ)}
-
-theorem Links.twist {f : V ⟶ W} (k : Links κ f (a + c) m η) : Links κ (twistMap c f) a m η := ⟨k.1, inverts_twist k.2.1, inverts_twist k.2.2.1, k.2.2.2⟩
-
-end
-
 end FormsAsCovers.Summit.Prime.Split

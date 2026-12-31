@@ -1,5 +1,5 @@
 import Reciprocity.LocalLanglands.Compatibility.Statement
-import Reciprocity.LocalLanglands.GodementJacquet.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.GodementJacquetRankinSelberg.Statement
 
 open NumberField Filter Matrix MeasureTheory
 open scoped Classical

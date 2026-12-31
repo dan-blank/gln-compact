@@ -1,16 +1,11 @@
 import GaussianModel.Foundations.Categories.Completion.Basic
 import GaussianModel.Foundations.Categories.RescaledCodes.Twists
-import GaussianModel.Foundations.Categories.RescaledCodes.PrimeIntervals
+import GaussianModel.Foundations.CodesAndCurves.CodesAnyClasses
 
 noncomputable section
 namespace GaussianFoundations.Cat
 open CategoryTheory Filter Topology Statement Bridge LimitCategory
 variable {P Q : Type} {V : Q → ℕ → DivisorGroup P}
-
-theorem Scattered.eventually (h : Scattered V) {good : P → Prop} (most : ∀ᶠ p in cofinite, good p) (q) :
-    ∀ᶠ n in hyperfilter ℕ, ∀ p, 0 < (V q n).1 p → good p := hyperfilter_le_cofinite <| eventually_cofinite.2 <|
-  ((eventually_cofinite.1 most).biUnion fun p _ => Set.Subsingleton.finite (s := {n | 0 < (V q n).1 p}) fun _ a _ b => (h.once a b).2).subset
-    fun n => by simp +contextual [and_comm]
 
 variable {C : ℕ → Type} [∀ n, SmallCategory (C n)] [∀ n, Abelian (C n)] [∀ n, MonoidalCategory (C n)] [∀ n, SymmetricCategory (C n)]
   [∀ n, Numbers (C n)] [∀ n, Statement.Rules (C n)] {ξ : ℕ → ℝ} (Λ : LimitCategory C ξ) (τ : ∀ n, Twists (C n) P)

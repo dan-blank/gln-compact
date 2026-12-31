@@ -1,8 +1,8 @@
 import Functoriality.SmallRank.Statements.EllipticCurves.ConductorFunctionalEquation
 import ForMathlib.Compatibility.MemLp
-import Functoriality.SmallRank.Statements.EllipticCurves.ConductorAndLevel
+import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.ModularitySatoTateStatement
 import Functoriality.SmallRank.EllipticCurves.HasseWeil.ReductionType
-import Functoriality.SmallRank.GaloisRepresentations.ModularityWeightTwo.OpenLevel
+import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.StatementComparison
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTransport
 import Functoriality.SmallRank.Assembly.RamanujanSelbergGL2.Main
 import Functoriality.SmallRank.EllipticCurves.BadReduction.VariableChange

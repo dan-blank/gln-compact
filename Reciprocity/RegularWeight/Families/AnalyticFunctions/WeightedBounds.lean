@@ -320,9 +320,6 @@ theorem Cong.mul_left {k : ℕ} {f f' : MvPowerSeries σ A} (h : Cong I k f f') 
     Cong I k (g * f) (g * f') := by
   rw [mul_comm g, mul_comm g]; exact h.mul_right g
 
-theorem Cong.refl (k : ℕ) (f : MvPowerSeries σ A) : Cong I k f f := fun j => by
-  rw [sub_self]; exact zero_mem _
-
 theorem isRes_aeval {y : σ → MvPowerSeries ι A} (hy : ∀ i, IsRes I (y i)) (p : MvPolynomial σ A) :
     IsRes I (MvPolynomial.aeval y p) := by
   induction p using MvPolynomial.induction_on with

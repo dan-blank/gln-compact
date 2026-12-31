@@ -90,11 +90,6 @@ theorem isFrame_of_equiv (e : Ω ≃ A × B) : IsFrame (fun x => (e x).1) fun x 
 
 theorem isFrame_fst_snd : IsFrame (Prod.fst : A × B → A) Prod.snd := isFrame_of_equiv (.refl _)
 
-theorem IsFrame.comp_equiv (h : IsFrame Z W) (e : Ω' ≃ Ω) :
-    IsFrame (fun x => Z (e x)) fun x => W (e x) :=
-  ⟨fun x y => e.surjective.exists.1 (h.exists_pair (e x) (e y)),
-    fun _ _ a b => e.injective (h.eq _ _ a b)⟩
-
 theorem IsFrame.exists_equiv (h : IsFrame Z W) :
     ∃ e : range Z × range W ≃ Ω, (∀ x, Z (e x) = x.1) ∧ ∀ x, W (e x) = x.2 := by
   have bij : Bijective fun x => (rangeFactorization Z x, rangeFactorization W x) := by

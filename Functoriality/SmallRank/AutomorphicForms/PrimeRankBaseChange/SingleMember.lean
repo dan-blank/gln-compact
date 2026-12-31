@@ -1134,7 +1134,6 @@ theorem singleMember_aux_statement : EGc := egcOf CyclicBaseChange.T.op.aiW (pai
 theorem eg : ModularOfPotentiallyModular := fun F _ _ good s h l _ ι R i p =>
   singleMember_aux_statement F good s h (potentialModularityCMOfInputs_holds chebotarevDegreeOne_holds CyclicBaseChange.totallyRealGaloisClosure_holds bcX (cuspCMOf chebotarevDegreeOne_holds) F good s h l ι R i p)
 theorem modF (S : Setup) (L : Lift2) : ModularityTotallyRealSubfields := modFOf gm S (chain L) eg
-theorem modT (S : Setup) (L : Lift2) : ModularityTotallyRealFields := modTOf RamanujanSelberg.tr RamanujanSelberg.mod gm goodModelTransport_holds weightTwoIffInfinitesimalCharacter_holds (modF S L)
 end TotallyRealModularity
 end
 section

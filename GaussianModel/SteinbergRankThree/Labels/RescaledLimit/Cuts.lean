@@ -10,11 +10,6 @@ variable {H : Type} [MeasurableSpace H] {μ : Measure H} [IsZeroOrProbabilityMea
 section
 variable {K : Lin} [Tensor K] [ValuedField K] {e : Set H → Bop K} {Y Z : Set H}
 
-theorem rank_cut_sub_le (h : IsCut Bop.rank μ e) (y : MeasurableSet Y) (z : MeasurableSet Z) : (e Y - e Z).rank ≤ μ.real (Y ∆ Z) := by
-  have k {Y Z} (y : MeasurableSet Y) (z : MeasurableSet Z) : e Y = e (Y \ Z) + e (Y ∩ Z) := by
-    rw [← h.union (y.diff z) (y.inter z) Set.disjoint_sdiff_inter]; simp
-  grw [k y z, k z y, Set.inter_comm, add_sub_add_right_eq_sub, Bop.rank_sub_le, h.rank_eq (y.diff z), h.rank_eq (z.diff y), measureReal_symmDiff_eq y z]
-
 variable [CountablyGenerated H]
 
 variable (H) in
@@ -23,18 +18,6 @@ def basicSets : Set (Set H) := generateSetAlgebra (countableGeneratingSet H)
 instance : Countable (basicSets H) := countable_generateSetAlgebra countable_countableGeneratingSet
 
 instance : Inhabited (basicSets H) := ⟨∅, isSetAlgebra_generateSetAlgebra.empty_mem⟩
-
-theorem mul_cut_of_basic (h : IsCut Bop.rank μ e) {f : H → H} (m : Measurable f) {c : Bop K}
-    (k : ∀ Z : basicSets H, MeasurableSet Z.1 → c * e Z = e (f ⁻¹' Z) * c) (z : MeasurableSet Z) : c * e Z = e (f ⁻¹' Z) * c := by
-  have d : (μ + μ.map f).MeasureDense (basicSets H) := .of_generateFrom_isSetAlgebra_finite _ isSetAlgebra_generateSetAlgebra
-    (by rw [basicSets, generateFrom_generateSetAlgebra_eq, generateFrom_countableGeneratingSet])
-  refine sub_eq_zero.1 <| Bop.rank_eq_zero.1 <| (Bop.rank_nonneg _).antisymm' <| le_of_forall_gt_imp_ge_of_dense fun ε p => ?_
-  obtain ⟨Y, b, l⟩ := d.approx Z z (measure_ne_top _ _) ε p
-  have y := d.measurable Y b
-  have l : (μ + μ.map f).real (Z ∆ Y) ≤ ε := ENNReal.toReal_le_of_le_ofReal p.le l.le
-  grw [Bop.rank_triangle _ (c * e Y), ← mul_sub, k ⟨Y, b⟩ y, ← sub_mul, Bop.rank_mul_le_right, Bop.rank_mul_le_left, rank_cut_sub_le h z y,
-    rank_cut_sub_le h (m y) (m z), ← l, measureReal_add_apply, map_measureReal_apply m (z.symmDiff y), symmDiff_comm (f ⁻¹' Y)]
-  rfl
 
 end
 

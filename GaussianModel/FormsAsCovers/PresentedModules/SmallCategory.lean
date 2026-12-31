@@ -34,29 +34,4 @@ instance : EssentiallySmall.{0} (Spaces R) := by
 
 variable [Algebra ℚ R]
 
-theorem exists_lenCat : ∃ (C : LenCat ℚ) (J : Spaces R ⥤ C), J.IsEquivalence ∧ J.Additive ∧ Scales J 1 := by
-  obtain ⟨C, _, ⟨e⟩⟩ := EssentiallySmall.equiv_smallCategory.{0} (C := Spaces R)
-  let := Localization.linear ℚ (toQuot R) (BigLength.null R).isoModSerre
-  let := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
-  have := e.fullyFaithfulInverse.additive_ofFullyFaithful
-  have : HasFiniteProducts C := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.inverse⟩
-  let := abelianOfEquivalence e.inverse
-  let : Length C := { SemiLength.comap e.inverse with isZero_of_len h := .of_full_of_faithful_of_isZero e.inverse _ (isZero_of_len h) }
-  let smul (X Y : C) : SMul ℚ (X ⟶ Y) := ⟨fun q f => e.inverse.preimage (q • e.inverse.map f)⟩
-  have map {X Y : C} (q : ℚ) (f : X ⟶ Y) : e.inverse.map (q • f) = q • e.inverse.map f := e.inverse.map_preimage _
-  let : Linear ℚ C :=
-    { homModule _ _ := Function.Injective.module ℚ e.inverse.mapAddHom e.inverse.map_injective map
-      smul_comp _ _ _ _ _ _ := e.inverse.map_injective (by simp [map])
-      comp_smul _ _ _ _ _ _ := e.inverse.map_injective (by simp [map]) }
-  exact ⟨.of C, e.functor, e.isEquivalence_functor, Functor.additive_of_preserves_binary_products _,
-    ⟨fun X => (len_congr (e.unitIso.app X)).symm.trans (one_mul _).symm⟩⟩
-
-theorem exists_embedding {K : Type*} [Category K] [Abelian K] [SemiLength K] {R : Type} [Ring R] [BigLength R] [Algebra ℚ R] (U : K ⥤ Spaces R) [U.Additive]
-    [PreservesFiniteLimits U] [PreservesFiniteColimits U] [Scales U 1] : ∃ (R' : Type) (_ : Ring R') (_ : BigLength R') (E : K ⥤ ModuleCat.{0} R') (_ : E.Additive)
-      (_ : PreservesFiniteLimits E) (_ : PreservesFiniteColimits E), ∀ X, elen (E.obj X) = .ofReal (len X) := by
-  obtain ⟨C, J, _, _, _⟩ := exists_lenCat R
-  have := comp_preservesFiniteLimits J C.enlarge.F; have := comp_preservesFiniteColimits J C.enlarge.F
-  exact ⟨_, _, _, U ⋙ J ⋙ C.enlarge.F, inferInstance, comp_preservesFiniteLimits .., comp_preservesFiniteColimits .., fun X =>
-    (C.enlarge.elen_obj _).trans (by simp [len_obj J, len_obj U])⟩
-
 end FormsAsCovers.Language

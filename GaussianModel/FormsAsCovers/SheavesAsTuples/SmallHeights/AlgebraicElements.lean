@@ -33,9 +33,6 @@ namespace AlgClosedIn
 theorem trans (h : AlgClosedIn k F) (h' : AlgClosedIn F N) (r : k.Rich) (l : k ≤ F) : AlgClosedIn k N :=
   fun _ _ _ m a => h (h' m (a.mono r l)) a
 
-theorem inf (h : AlgClosedIn k F) (h' : AlgClosedIn k' F) (r : (k ⊓ k').Rich) : AlgClosedIn (k ⊓ k') F :=
-  fun _ _ _ m a => ⟨h m (a.mono r inf_le_left), h' m (a.mono r inf_le_right)⟩
-
 theorem iInf {A : Sort*} {k : A → SubField Ω} (h : ∀ a, AlgClosedIn (k a) F) (r : (⨅ a, k a).Rich) : AlgClosedIn (⨅ a, k a) F :=
   fun _ _ _ m x => SubField.iInf_apply.2 fun a => h a m (x.mono r (iInf_le k a))
 

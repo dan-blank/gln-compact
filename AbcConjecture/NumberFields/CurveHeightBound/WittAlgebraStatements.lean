@@ -1,4 +1,4 @@
-import AbcConjecture.NumberFields.CurveHeightBound.RepresentativeStatements
+import AbcConjecture.NumberFields.CurveHeightBound.IntermediateStatements
 
 noncomputable section
 namespace AbcNumberFields.D
@@ -19,15 +19,6 @@ def pj {B : Type} [CommRing B] (nab : B → B) (g u : B) : ℕ → B
 def proj (p : ℕ) {K B : Type} [Field K] [CommRing B] [Algebra K B] (nab : Derivation K B B) (g w0 u : B) : B :=
   g ^ (2 * p) * u + ∑ j ∈ Finset.Ico 1 p,
     (-w0) ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * pj nab g u j
-def WittCarry : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (a e : ℕ)
-  (f : MvPolynomial (Fin 3) (WittVector p K)), f.IsWeightedHomogeneous (w3 a) e →
-  ∃ C0 : MvPolynomial (Fin 3) K, C0.IsWeightedHomogeneous (w3 a) (p * e) ∧
-    (MvPolynomial.eval₂ (WittVector.map MvPolynomial.C) (u3 p K) f).coeff 0 = lv0 K (MvPolynomial.map wittReduction f) ∧
-    (MvPolynomial.eval₂ (WittVector.map MvPolynomial.C) (u3 p K) f).coeff 1 =
-      ∑ j, lv0 K (MvPolynomial.pderiv j (MvPolynomial.map wittReduction f) ^ p) * MvPolynomial.X (j, 1) + lv0 K C0 ∧
-    ∀ j, MvPolynomial.pderiv j C0 = MvPolynomial.pderiv j (MvPolynomial.map wittReduction f) ^ p * MvPolynomial.X j ^ (p - 1) -
-      MvPolynomial.map wittReduction f ^ (p - 1) * MvPolynomial.pderiv j (MvPolynomial.map wittReduction f)
-
 structure Lift (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (a N : ℕ) (Gw : (MvPolynomial (Fin 2) (WittVector p K))[X])
     (C0 : MvPolynomial (Fin 3) K) : Prop where
   form : IsMonicWeightedForm a N Gw

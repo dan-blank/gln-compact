@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.KuhnCycle.ThetaDecay
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.ConeIntegrals
+import ForMathlib.Compatibility.Lemmas
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.HeckeSeries
 
 noncomputable section

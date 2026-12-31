@@ -22,8 +22,6 @@ theorem setInt_eq {ν : Measure (Dat k × ℂ)} {u : Set (Dat k × ℂ)} (hu : M
   rw [← integral_indicator hu]
   congr 1; funext p; unfold Set.indicator; split_ifs <;> simp
 
-example : CountablyGenerated (Dat k × ℂ) := inferInstance
-
 variable [IsCMField k]
 
 theorem hecke_ae_eq_truncatedHeckeEigenvalue_mul (hSp2 : BilinearSpectralMeasure) (hU : Unimod) (Z : Fix k r) (hr : 0 < r) {Sg : Finset (RamanujanSelberg.Pl k)} {n : ℕ}

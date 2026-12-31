@@ -74,12 +74,6 @@ structure IsFat (x : P) (A : σ → (P → Cl) → P → Cl) : Prop extends IsRe
   mem : x ∈ region P 0
   le : ∃ n, IsCount n ∧ ∀ᶠ 𝕜 in atTop, ∀ i B, ∀ f ∈ Sec 𝕜 (core x) fun _ => B, ∀ z, ‖A i f z‖₊ ≤ B * (ℓ ^ 2 * height z) ^ n i
 
-theorem isReduction_taylorPoly (t) (x : P) : IsReduction fun i : σ => taylorPoly (expo t i) x :=
-  ⟨isOper_taylorPoly (.expo t) x, .of_forall fun _ _ _ _ a b => taylorPoly_mul a b _ _⟩
-
-theorem isFat_taylorPoly (m : x ∈ region P 0) (t) : IsFat x fun i : σ => taylorPoly (expo t i) x :=
-  ⟨isReduction_taylorPoly t x, m, _, .expo t, .of_forall fun _ _ _ _ b => taylorPoly_le_of_core m b.1 b.2 _⟩
-
 variable {ι : Type} [Fintype ι] {y : Hs}
 
 theorem height_apply_le (z : ι → Hs) (a) : height (z a) ≤ height z := (height_pi_le.1 le_rfl).2 a
@@ -87,22 +81,5 @@ theorem height_apply_le (z : ι → Hs) (a) : height (z a) ≤ height z := (heig
 theorem IsGraph.isReduction [DecidableEq ι] {a} {φ : (ι → Hs) → Hs} (h : IsGraph 𝕜 a φ) (t) :
     IsReduction fun i : σ => taylorAlong (expo t i) a φ :=
   ⟨isOper_taylorAlong (.expo t) h.isFn, .of_forall fun _ _ _ _ a b => taylorAlong_mul h.indep a b _⟩
-
-theorem isFat_box (m : y ∈ region Hs 0) (t u) : IsFat (fun _ : Fin 2 => y) fun (i : σ) f =>
-    taylorAlong (expo t i) 0 (fun _ : Fin 2 → Hs => y) (taylorAlong (expo u i) 1 (fun _ : Fin 2 → Hs => y) f) where
-  isOper := (isOper_point 0 y t).comp (isOper_point 1 y u)
-  mul := (Coef.eventually_has y).mono fun 𝕜 k i f g a b => by
-    have R := isGraph_const k (0 : Fin 2); have Q := isGraph_const k (1 : Fin 2)
-    have h (f g) (c d) : R.tay c (Q.tay d (f * R.tay c (Q.tay d g))) = R.tay c (Q.tay d (f * g)) := by
-      rw [eq_comm, ← sub_eq_zero, ← map_sub, ← map_sub, ← mul_sub, ← sub_add_sub_cancel' (Q.tay d g)]
-      exact R.tay_tay_eq_zero (by simp) Q (Ideal.mul_mem_left _ _ (Submodule.add_mem_sup (R.sub_tay_mem _ _) (Q.sub_tay_mem _ _)))
-    exact congrArg Subtype.val (h ⟨f, mem_Fn.2 a⟩ ⟨g, mem_Fn.2 b⟩ _ _)
-  mem := by simpa
-  le := ⟨_, (IsCount.expo u).add (.expo t), (Coef.eventually_has y).mono fun 𝕜 k i B f b z => by
-    obtain ⟨_, s⟩ := (IsGraph.eventually_slice ((isGraph_const k 1).tay (expo u i) ⟨f, mem_Fn.2 b.1⟩) z 0).exists
-    refine (taylorPoly_le_of_core (B := B * (ℓ ^ 2 * height (z 1)) ^ expo u i) m s (fun x c => ?_) _ _).trans ?_
-    · obtain ⟨_, s⟩ := (IsGraph.eventually_slice ⟨f, mem_Fn.2 b.1⟩ (update z 0 x) 1).exists
-      exact taylorPoly_le_of_core m s (fun x' d => b.2 _ (Sigma.forall.2 (Fin.forall_fin_two.2 ⟨c, d⟩))) _ _
-    · grw [height_apply_le z 0, height_apply_le z 1, mul_assoc, ← pow_add]⟩
 
 end SteinbergRankThree.Lam

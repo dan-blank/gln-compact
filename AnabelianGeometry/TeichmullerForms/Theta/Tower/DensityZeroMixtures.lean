@@ -1,5 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Tower.Measures
-import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.Theorems
+import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.HankelArray
 
 set_option autoImplicit false
 

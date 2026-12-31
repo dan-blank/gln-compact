@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Finite.Main
-import GaussianModel.FormsAsCovers.SheafTests.CrossingNumbers.SatakePowerSums
+import GaussianModel.FormsAsCovers.SheafTests.CrossingNumbers.BandFormula
 
 noncomputable section
 

@@ -1,13 +1,14 @@
-import ForMathlib.NumberTheory.HeckeLFunction.FunctionalEquation
+import ForMathlib.NumberTheory.NumberField.Ideals
+import ForMathlib.NumberTheory.NumberField.InfinitePlaces
+import ForMathlib.Algebra.RealProducts
+import ForMathlib.Analysis.Fourier.CubeUnfolding
+import ForMathlib.NumberTheory.HeckeLFunction.Theta.Unfolding
 import Mathlib.NumberTheory.LSeries.Basic
 import Mathlib.Analysis.Calculus.DSlope
 import ForMathlib.BasicLemmas
-import ForMathlib.NumberTheory.HeckeCharacters.Defs
-import ForMathlib.Analysis.Complex.ExpLowerBound
 import ForMathlib.NumberTheory.RayClassFields.Ideals
 import ForMathlib.NumberTheory.ClassFieldTheory.Existence.ExistenceTheorem
 import ForMathlib.NumberTheory.ClassFieldTheory.Reciprocity.ArtinReciprocity
-import ForMathlib.NumberTheory.HeckeLFunction.EulerProduct
 import ForMathlib.NumberTheory.ZeroFreeRegion.Basic
 import ForMathlib.LogDerivLemmas
 import Mathlib.Analysis.Complex.HasPrimitives
@@ -38,12 +39,11 @@ import Mathlib.RingTheory.Artinian.Module
 import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCone
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.RingTheory.DedekindDomain.Factorization
-import ForMathlib.NumberTheory.HeckeCharacters.InfinityChar
 import Mathlib.Algebra.IsPrimePow
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.NumberTheory.NumberField.Basic
 
-open NumberField ClassFieldTheory AlgebraicNumberTheory HeckeCharacter HeckeLFunction Filter
+open NumberField ClassFieldTheory AlgebraicNumberTheory HeckeLFunction Filter
 open scoped Topology
 
 namespace Science.RayClassFields

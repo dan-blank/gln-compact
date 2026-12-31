@@ -153,12 +153,6 @@ theorem of_copy (hX : On (S ∪ T) X) (hg : ∀ s ∈ S, g s = s) (hd : Disjoint
   have := inter hX (e ▸ copy hX hg)
   rwa [← union_inter_distrib_left, hd.inter_eq, union_empty] at this
 
-theorem of_copies (hX : On (S ∪ T) X) (hg : ∀ s ∈ S, g s = s) (hh : ∀ s ∈ S, h s = s) (hd : Disjoint (g '' T) (h '' T))
-    (e : perm g X = perm h X) : On S X := by
-  have := inter (copy hX hg) (e ▸ copy hX hh)
-  rw [← union_inter_distrib_left, hd.inter_eq, union_empty] at this
-  rwa [(perm g).eq_iff.1 (fixed this hg)] at this
-
 theorem closed (S : Set Site) : (On (L := L) S).Closed := fun ι _ => IsSeqClosed.isClosed fun X Y hX lim => by
   obtain ⟨T, hT, c, h⟩ := exists_countable_family (X := X) hX
   refine ⟨T, hT, c, fun g hg => tendsto_nhds_unique (((perm g).continuous.tendsto _).comp lim) ?_⟩

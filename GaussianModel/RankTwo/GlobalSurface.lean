@@ -5,7 +5,7 @@ import GaussianModel.RankTwo.Points.Consequences
 import GaussianModel.RankTwo.Descent.Main
 import GaussianModel.RankTwo.Multipliers.Main
 import GaussianModel.RankTwo.BaseField.OverIntegers
-import GaussianModel.RankTwo.Lattices.Main
+import GaussianModel.RankTwo.Lattices.HorocycleMeans
 import GaussianModel.RankTwo.Congruence.Defs
 import GaussianModel.RankTwo.SecondReduction.TwoPrimes.GenericPlaces.GenericSurface
 

@@ -146,13 +146,6 @@ def Mod.extends_pull (M : X.Mod) : (X.extendMap K).Extends M ((X.extendMap K).pu
 
 variable [Module.Flat k K] (i : ℕ)
 
-variable (X) in
-def extendH (M : Type) [AddCommGroup M] [Module X.A M] : K ⊗[k] X.H i M ≃ₗ[K] (X.extend K).H i ((X.extendMap K).Pull M) :=
-  .ofBijective ((X.extendMap K).scalars ((X.extendMap K).mapH i ((X.extendMap K).toPull M))) <|
-    letI := Module.compHom M (algebraMap k X.A)
-    have : IsScalarTower k X.A M := .of_algebraMap_smul fun _ _ => rfl
-    Map.scalars_mapH_bijective _ _ Ideal.le_radical (scalars_toPull K M) i
-
 namespace Mod
 variable (M : X.Mod) (g : X.G)
 

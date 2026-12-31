@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurRegularWeights.CyclotomicData
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CyclotomicTower
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurRegularWeights.Hypotheses
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.Statement
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.AttachedBaseChange
 

@@ -23,8 +23,6 @@ namespace GaloisDescentBrauerData
 variable (b : GaloisDescentBrauerData l n L Lp ι r μ)
 
 def Φ (i : b.I) : G → ℂ := th ι (hf n) r * subgroupExtendByZero₃ fun g : Gal (b.E i) => ((b.c i g : ℂˣ) : ℂ)
-def Ψ (i : b.I) : G → ℂ := induceCharacter (Gal L) (Gal (b.E i)) (restrictConjCharacter (Gal (b.E i)) 1 (b.Φ i))
-
 end GaloisDescentBrauerData
 end DworkFamily.X.AttachedPairOverSubgroup
 end

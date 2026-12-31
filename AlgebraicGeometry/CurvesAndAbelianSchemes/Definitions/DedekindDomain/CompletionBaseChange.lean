@@ -303,31 +303,6 @@ variable (A K L B : Type*) [CommRing A] [CommRing B] [Algebra A B] [Field K] [Fi
     [Algebra A K] [IsFractionRing A K] [Algebra B L] [IsDedekindDomain A]
     [Algebra K L] [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
 
-section assumptions
-
-variable [IsIntegralClosure B A L] [FiniteDimensional K L]
-
-example : IsDomain B := by
-  have foo : Function.Injective (algebraMap B L) := IsIntegralClosure.algebraMap_injective B A _
-  have bar : IsDomain L := inferInstance
-  exact Function.Injective.isDomain _ foo
-
-example : Algebra.IsIntegral A B := IsIntegralClosure.isIntegral_algebra A L
-
-example [IsDomain B] [Algebra.IsSeparable K L] : IsDedekindDomain B :=
-  IsIntegralClosure.isDedekindDomain A K L B
-
-example [IsDedekindDomain B] : IsFractionRing B L :=
-  IsIntegralClosure.isFractionRing_of_finite_extension A K L B
-
-example [Algebra.IsSeparable K L] : Module.Finite A B :=
-  have := IsIntegralClosure.isNoetherian A K L B
-  Module.IsNoetherian.finite A B
-
-example : FaithfulSMul A B := FaithfulSMul.of_field_isFractionRing A B K L
-
-end assumptions
-
 variable [Algebra.IsIntegral A B] [IsFractionRing B L] [IsDedekindDomain B]
 
 namespace IsDedekindDomain.HeightOneSpectrum
@@ -1022,20 +997,6 @@ lemma finrank_tensorProduct_adicCompletion_eq_finrank_pi_adicCompletion :
         Finset.sum_congr rfl fun w _ ↦ ramificationIdx_mul_inertiaDeg_eq_finrank K L w
     _ = Module.finrank (adicCompletion K v) ((w : Extension B v) → adicCompletion L w.val) := by
         rw [Module.finrank_pi_fintype (adicCompletion K v)]
-
-attribute [local instance 9999] Algebra.toModule in
-open scoped TensorProduct.RightActions in
-
-theorem baseChange_bijective : Function.Bijective (baseChange K L B v) := by
-  change Function.Bijective (baseChangeRight K L B v)
-  have hsurj := baseChangeRight_surjective K L B v
-  refine ⟨?_, hsurj⟩
-  have hrank := finrank_tensorProduct_adicCompletion_eq_finrank_pi_adicCompletion K L B v
-  rwa [← AlgHom.coe_toLinearMap, LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank]
-
-noncomputable def baseChangeAlgEquiv :
-    L ⊗[K] v.adicCompletion K ≃ₐ[L] Π w : v.Extension B, w.1.adicCompletion L :=
-  AlgEquiv.ofBijective (baseChange K L B v) <| baseChange_bijective K L B v
 
 end adicCompletion
 

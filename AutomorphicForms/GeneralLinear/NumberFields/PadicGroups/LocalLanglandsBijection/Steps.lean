@@ -134,7 +134,4 @@ structure Built : Prop where
   global : IsGlobal R par
   slopes n (π : Irr v n) x : (π.Pure L x ↔ Slopes (par π) {x}) ∧ (π.Above L x ↔ Slopes (par π) (Set.Ioi x))
 def St_bijection : Prop := ∃ par : Map v t, Built L R par
-def St_soluble : Prop := ∀ (p : Nat.Primes) (F : IntermediateField ℚ_[p] (PadicAlgCl p)), FiniteDimensional ℚ_[p] F → Group.IsSolvable Gal(F/ℚ_[p])
-def St_everyField : Prop := EveryField
-
 end GeneralLinearForms.LocalBijection

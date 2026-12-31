@@ -38,22 +38,8 @@ variable {k : Fld} [NumberField k] [IsCMField k]
   {B : Type} [DivisionRing B] [Algebra k B] [StarRing B] [StarModule k B] [FiniteDimensional k B] {n : ℕ}
   {C : AdConj k} {S : Finset (Pl k)} {l : ℕ} [Fact l.Prime] (Z : Setup n B C S) (ι : Ql l ≃+* ℂ)
 
-structure LT (u : Pl k) where
-  d : ℕ
-  ρ : FiniteAdelicUnitaryGroup₄ B C →* Mat d (Ol l)
-  i₀ : Fin d
-  loc : ∀ g, prG C u g = 1 → ρ g = 1
-  opn : IsOpen {g | ρ g = 1}
-  irr : WeilDeligneTheory.Irred ((RingHom.mapMatrix (algebraMap (Ol l) (Ql l))).toMonoidHom.comp ρ)
-  dg : ∀ x ∈ Z.F.K, ∀ a b, a ≠ b → ρ x a b = 0
-  mo : ∀ i, ∃ g ∈ LocalUnitarySubgroup₂ B C u, ∀ b, ρ g i₀ b = if b = i then 1 else 0
-
 theorem irred_one {H K : Type} [Group H] [Field K] (ρ : H →* Mat 1 K) : WeilDeligneTheory.Irred ρ :=
   ⟨one_pos, fun V _ => (isSimpleModule_iff_finrank_eq_one.2 (by simp)).eq_bot_or_eq_top V⟩
-
-noncomputable def LT.one (u : Pl k) : LT (l := l) Z u :=
-  ⟨1, 1, 0, fun _ _ => rfl, by simp, irred_one _, fun _ _ a b h => (h (Subsingleton.elim a b)).elim,
-    fun i => ⟨1, one_mem _, fun b => by simp [Subsingleton.elim b i, Subsingleton.elim 0 i]⟩⟩
 
 theorem isHighestWeightRep_one : IsHighestWeightRep (n := n) (d := 1) 0 1 :=
   ⟨⟨0, fun _ _ => 1, fun g i j => by simp [Subsingleton.elim i j]⟩, irred_one _, 1, by simp,

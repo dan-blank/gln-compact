@@ -1,4 +1,4 @@
-import ForMathlib.CommutativeAlgebra.Localization.Specialization
+import ForMathlib.Polynomial.Multivariate.Descent
 import ForMathlib.Field.Transcendence.Dimension
 import ForMathlib.Field.Embedding
 import ForMathlib.Polynomial.Divisibility.Relations

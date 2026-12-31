@@ -180,8 +180,6 @@ def OrdSymC : Prop := ∀ (c : Cy) (w : c.D.I) (x : c.A.Pts) (u : NaiveModuliObj
 def PtClosed {κ : Type} [Field κ] {X : SmallScheme₄} {f : X ⟶ Sp κ} (P : Set (RationalPointOver f)) : Prop :=
   ∀ y : RationalPointOver f, y ∉ P → ∃ U : X.Opens, y.pt ∈ U ∧ ∀ x : RationalPointOver f, x.pt ∈ U → x ∉ P
 def StrEq : Prop := ∀ (c : Cy) (w : c.D.I), PtClosed (c.NonOrdinaryStratum w) ∧ True ∧ True ∧ True
-abbrev FTy (c : Cx) (w : c.D.I) {T : Type} [CommRing T] (u u' : NaiveModuliObject c.i T) (φ : Hom u.X u'.X) : Prop :=
-  c.L.IsFrobeniusType w (X := toAbelianSchemeWithAction u) (Y := toAbelianSchemeWithAction u') (pcl u) (pcl u') φ
 def IsBaseChangeHeckeCorr {c : Cy} {w : c.D.I} {j : ℕ} (J : HeckeCorrespondenceScheme c.toCx w j) (T : GenericallyEtaleCorrespondence c.A) : Prop :=
   ∃ b : T.C ⟶ J.C, IsPullback b T.c₂ J.c₂ c.a ∧ T.c₁ ≫ c.a = b ≫ J.c₁
 def HeckeCorrIntegralPoints : Prop := ∀ (c : Cy) (w : c.D.I) (j : ℕ) (J : HeckeCorrespondenceScheme c.toCx w j) (E : Type) [Field E] [NumberField E] (v : AutomorphyLiftingStatement.Pl E)
@@ -264,12 +262,6 @@ def GoodReductionTowerPoints.sys {c : Cy} {w : c.D.I} {lw : PELLocalDataAtPlace 
   isog p δ r h := (R.isog p δ r h).imp fun _ h => h.1
 def ReductionSystemExists : Prop := ∀ (c : Cy) (w : c.D.I) (E : Type) [Field E] [NumberField E] (v : AutomorphyLiftingStatement.Pl E) (lw : PELLocalDataAtPlace c.D c.L w v),
   Nonempty (GoodReductionTowerPoints c w lw)
-structure GD₀ (c : Cy) (w : c.D.I) (v : AutomorphyLiftingStatement.Pl E) where
-  lw : PELLocalDataAtPlace c.D c.L w v
-  J : ∀ j, 1 ≤ j → j ≤ 2 * Rank.r → HeckeCorrespondenceScheme c.toCx w j
-  T : ℕ → GenericallyEtaleCorrespondence c.A
-  hT : ∀ j h₁ h₂, IsBaseChangeHeckeCorr (J j h₁ h₂) (T j)
-  R : GoodReductionTowerPoints c w lw
 def StrMem : Prop := ∀ (c : Cy) (w : c.D.I),
   (∀ x : c.A.Pts, ∃ u, c.AtK x u) ∧ True ∧ True ∧
   ∀ (x : c.A.Pts) u, c.AtK x u → IsPol (toAbelianSchemeWithAction u) (pcl u) c.i.t ∧ c.L.HasHeightAndDimension (toAbelianSchemeWithAction u) ∧

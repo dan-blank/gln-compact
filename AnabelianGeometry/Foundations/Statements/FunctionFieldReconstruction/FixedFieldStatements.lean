@@ -10,7 +10,7 @@ namespace PadicSections
 namespace G
 namespace TwoAdicTraceWeights
 
-open TwoAdicTowerPoints UnramifiedTowerFamily B HR GenusZeroSpecialisation Fin0
+open TwoAdicTowerPoints UnramifiedTowerFamily B HR
 open Classical
 
 def IsOpenContainingConjugations (W : Subgroup (HE.GK ℚ)) : Prop := IsOpen (W : Set (HE.GK ℚ)) ∧ ∀ c, IsComplexConjugation₇ c → c ∈ W

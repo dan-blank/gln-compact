@@ -60,8 +60,6 @@ theorem Dg.Contains.bounds (h : D.Contains ρ U) (o : D.LiesOn U) (c : C ∈ adm
   grw [Dg.rank, excess_triangle₄ _ ((D.hom C).image (σ.range ⊔ .pi D.bot)), a, Lin.Map.image_sup, excess_sup_le₂, eq, b, tot, Dg.total_eq, exc]
   linarith
 
-theorem Dg.Contains.le_rank (h : D.Contains ρ U) (o : D.LiesOn U) (c : C ∈ adm U) : ‖value ρ.f C‖ ≤ D.rank C := (h.bounds o c).1
-
 theorem Dg.Contains.rank_le (h : D.Contains ρ U) (o : D.LiesOn U) (c : C ∈ adm U) : D.rank C ≤ ‖value ρ.f C‖ + (D.total - ρ.total) := (h.bounds o c).2
 
 open Classical in

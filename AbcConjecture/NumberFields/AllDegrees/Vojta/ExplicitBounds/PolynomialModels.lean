@@ -29,17 +29,6 @@ def ProductFormulaWith (q : ℕ → Prop) : Prop :=
     𝒜.HasForms I n k e → n + k + e + card γ + card σ + card ν + card ζ + card φ ≤ g → EffectiveHeightInequalities.Gate.CoverSize g 𝒜 →
     1 ≤ g * δ → C ≤ g → 1 ≤ g * r → ∃ ρ : ℝ, 1 ≤ G g * ρ ∧ ConclusionAt 𝒜 I e (G g) δ C r ρ
 
-def StagesWith : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype β] [Fintype σ] (den : MvPolynomial (γ ⊕ α) ℤ)
-  (num : β → MvPolynomial (γ ⊕ α) ℤ) (e : σ → α) (u : α) (n k a a' κ E g : ℕ) (r : ℝ), 0 < n →
-  n + k + a + a' + κ + E + card γ + card α + card β + card σ ≤ g → Bounded g den → (∀ l, Bounded g (num l)) →
-  1 ≤ g * r → ∃ ρ : ℝ, 1 ≤ G g * ρ ∧
-  ∀ (F : Type) [Field F] [NumberField F] (J γ' : ℝ) (c : γ → 𝓞 F) z τ M,
-    SystemPoint den num k (G g) ρ J c z τ M → 0 ≤ γ' → (γ' + 1) * J ≤ a * logNorm (z (.inl u)) →
-    (∀ (p : ℕ) [Fact p.Prime] (s : 𝓞 F →+* Witt p), k < p → IsUnit (s M) →
-      denBar p _ n (β := β) (specialize (s ∘ c) den) ≠ 0 →
-      Killable p _ n (specialize (s ∘ c) den) (fun l => specialize (s ∘ c) (num l)) e u τ γ' a a' κ E k) →
-    HasForm κ (r * J) fun i => z (.inl (e i))
-
 def MasterWith : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype β] [Fintype σ]
   (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → MvPolynomial (γ ⊕ α) ℤ) (e : σ → α) (u : α) (n k κ g : ℕ) (r : ℝ),
   0 < n → 0 < k → n + k + κ + card γ + card α + card β + card σ ≤ g → Bounded g den → (∀ l, Bounded g (num l)) →
@@ -86,8 +75,6 @@ def ConclusionAtLifts : Prop := ∀ (γ σ ν ζ φ : Type) (𝒜 : Cover γ (σ
     ConclusionAt ℬ I e B δ C r ρ → ConclusionAt 𝒜 I e B δ C r ρ
 
 def StagesAlgebraWithOf : Prop := RationalSystemLocalFacts → ∀ G G', EffectiveHeightInequalities.Lift G G' → StagesAlgebraWith G'
-def MasterWithOf : Prop := ScaleLossLaws → ∀ G G', EffectiveHeightInequalities.Lift G G' → EffectiveHeightInequalities.Gate.FamilyRetractionWith G →
-  EffectiveHeightInequalities.Gate.SpecializeBoundWith G → StagesWith G → MasterWith G'
 def MergeWithOf : Prop := Denominators → DominantSum → CommonPlace → ∀ G G', EffectiveHeightInequalities.Lift G G' → MergeWith G'
 def BoundedAssemblyReduction : Prop := ScaleLossLaws → BalancedDenominator → ∀ G G', EffectiveHeightInequalities.Lift G G' → MasterWith G → MergeWith G →
   EffectiveHeightInequalities.Gate.SystemExistsWith G → EffectiveHeightInequalities.Gate.InputExistsWith G → QuotHeight G → ProductFormulaWith G' (· = 1)

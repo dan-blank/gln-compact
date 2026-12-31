@@ -53,8 +53,4 @@ structure Heart where
   slopes (F : 𝔸.Mod R) : (∀ᶠ a in atTop, ∀ j ≠ 0, F.obj.hl (d.deg a) j = 0) →
     ∀ᶠ a in atTop, Slopes τ (fun X => Shear.rank τ ((tw 𝔸 R (d.deg unit)).obj X)) (1 / 2) 2 ((tw 𝔸 R (d.deg a)).obj F)
 
-example [Algebra ℚ B] {C : Type*} [Category C] [Abelian C] [SemiLength C] (Γ W : Sheaf.Free 𝒜 ⥤ C) [Γ.Additive] [W.Additive] [Sheaf.Alike Γ W 1]
-    (H : Heart ((small_family_free 𝒜).generators Γ).some.R d A) {J : Type} [Fintype J] (g : J → ℝ) (mem) {first last} (zero : g first = 0) (one : g last = 1) {t t' L} :=
-  H.E.setting (g · • d.deg H.unit) (H.fits.twists g mem zero one) (fun _ => rfl) (Sheaf.Values.eval _ Γ W) H.complete (t := t) (t' := t') (L := L)
-
 end FormsAsCovers.GenericFibreTheory.Rational

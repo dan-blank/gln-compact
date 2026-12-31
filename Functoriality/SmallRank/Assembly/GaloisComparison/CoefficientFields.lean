@@ -62,43 +62,4 @@ theorem flag_one {H' : Subgroup G} {ρ : Rep m (Ol l)} {χ : G → (Ql l)ˣ} (hF
   obtain ⟨-, X, hX⟩ := hF
   exact ⟨fun _ _ _ _ => by simp, X, fun g hg => by simpa [h1 g hg] using hX g (hH hg)⟩
 
-theorem prop72_triv {W : World m} (h : TrivialResidualLiftGeometry W) (k : Fld) (P : Ideal Zb) (ρ ρ' : Rep m (Ol l))
-    (a1 : FiniteDimensional ℚ k) (a2 : P.IsMaximal) (a3 : AutomorphyLiftingStatement.loc k P ≤ Gal (cyc l))
-    (a4 : IsRep (AutomorphyLiftingStatement.loc k P) ρ) (a5 : IsRep (AutomorphyLiftingStatement.loc k P) ρ')
-    (a6 : ∀ g ∈ AutomorphyLiftingStatement.loc k P, red ρ g = 1) (a7 : ∀ g ∈ AutomorphyLiftingStatement.loc k P, red ρ' g = 1)
-    (a8 : Flag (AutomorphyLiftingStatement.loc k P) ρ 1) (a9 : Flag (AutomorphyLiftingStatement.loc k P) ρ' 1) : W.sim l k P ρ ρ' := by
-  obtain ⟨E, T, _, _, x₁, x₂, hE, hs⟩ := h l k P ρ ρ' a1 a2 a3 a4 a5 a6 a7 a8 a9
-  refine hs (LiftingRingComputation.prop72Bar E (Ql l) T x₁ x₂ fun E' hE' => ?_)
-  obtain ⟨O, _, _, _, j, ε, Z, _, _, S, _, π, f, z₁, z₂, -, -, b1, b2, b3, b4, b5, b6, b7, b8⟩ :=
-    hE E' hE'
-  obtain ⟨-, -, 𝔭, p1, p2, p3⟩ :=
-    LiftingRingComputation.prop72 (AutomorphyLiftingStatement.loc k P) O m (l : O) ε Z S (RingHom.ker π) f b1 b2 b3 b4 b6
-  exact ⟨𝔭.map π, Ideal.map_isPrime_of_surjective b5 p2, Ideal.map_le_iff_le_comap.2 (b7 ▸ p3 z₁),
-    Ideal.map_le_iff_le_comap.2 (b8 ▸ p3 z₂)⟩
-
-theorem prop72_of {m : ℕ} {W : World m} {Q : ℕ → ℕ} (hm : 1 ≤ m) (L : Local' W Q) :
-    ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ ρ' χ χ', FiniteDimensional ℚ k →
-    P.IsMaximal → IsRep (AutomorphyLiftingStatement.loc k P) ρ → IsRep (AutomorphyLiftingStatement.loc k P) ρ' →
-    Iso (AutomorphyLiftingStatement.loc k P) (red ρ) (red ρ') → Flag (AutomorphyLiftingStatement.loc k P) ρ χ → Flag (AutomorphyLiftingStatement.loc k P) ρ' χ' →
-    (∃ n : ℕ, 0 < n ∧ ∀ g ∈ AutomorphyLiftingStatement.loc k P, χ g ^ n = 1) →
-    (∃ n : ℕ, 0 < n ∧ ∀ g ∈ AutomorphyLiftingStatement.loc k P, χ' g ^ n = 1) → W.sim l k P ρ ρ' := by
-  intro l _ k P ρ ρ' χ χ' hk hP r r' e F F' n n'
-  obtain ⟨N₁, f₁, h₁⟩ := loc_ker r
-  obtain ⟨N₂, f₂, h₂⟩ := loc_ker r'
-  obtain ⟨N₃, f₃, h₃⟩ := flag_ker hm r F n
-  obtain ⟨N₄, f₄, h₄⟩ := flag_ker hm r' F' n'
-  have fc := fd_cyc (Fact.out : l.Prime).pos
-  let k' : Fld := k ⊔ (cyc l ⊔ (N₁ ⊔ (N₂ ⊔ (N₃ ⊔ N₄))))
-  have fk : FiniteDimensional ℚ k' := fd_sup hk (fd_sup fc (fd_sup f₁ (fd_sup f₂ (fd_sup f₃ f₄))))
-  have hle : AutomorphyLiftingStatement.loc k' P ≤ AutomorphyLiftingStatement.loc k P := loc_mono le_sup_left
-  have hg : ∀ g ∈ AutomorphyLiftingStatement.loc k' P, g ∈ Gal (cyc l) ∧ g ∈ Gal N₁ ∧ g ∈ Gal N₂ ∧ g ∈ Gal N₃ ∧
-      g ∈ Gal N₄ := fun g hg => by
-    have := loc_le hg
-    simp only [k', mem_Gal_sup] at this
-    exact this.2
-  exact L.sim_down l k k' P ρ ρ' le_sup_left fk r r' e (prop72_triv L.geom72 k' P ρ ρ' fk hP
-    (fun g a => (hg g a).1) (r.mono hle) (r'.mono hle) (fun g a => h₁ g (hle a) (hg g a).2.1)
-    (fun g a => h₂ g (hle a) (hg g a).2.2.1) (flag_one F hle fun g a => h₃ g (hle a) (hg g a).2.2.2.1)
-    (flag_one F' hle fun g a => h₄ g (hle a) (hg g a).2.2.2.2))
-
 end GaloisComparison

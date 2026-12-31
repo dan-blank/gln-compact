@@ -45,10 +45,8 @@ def zc (k : Type) [Field k] (B : σ → Prop) : Submodule k (σ → k) := Linear
 theorem mem_zeroCoordinates_iff {B : σ → Prop} {x : σ → k} : x ∈ zc k B ↔ ∀ a, B a → x a = 0 := ⟨fun h a b => congrFun h ⟨a, b⟩, fun h => funext fun a => h a a.2⟩
 theorem codim_zeroCoordinates_le_card (B : σ → Prop) : cod (zc k B) ≤ card {a // B a} := by
   rw [zc, cod_ker, ← finrank_fintype_fun_eq_card k]; exact Nat.cast_le.2 (Submodule.finrank_le _)
-def IsSmallSubspace (w : ℝ) (W : Submodule K E) : Prop := W.FG ∧ finrank K W ≤ w
 variable {w w' : ℝ} {W W' : Submodule K E}
 end
 variable {V k : Type} [Field k]
 variable [Fintype V] {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ] {s : Option V → ℕ} {n : ℕ}
-def bv (s : Option V → ℕ) : ℝ := (∏ v, s (some v) : ℕ)
 end JetModuleSystems.S

@@ -1,6 +1,6 @@
 import PadicHodgeTheory.DeRham.LocalToGlobal.Statement
 import PadicHodgeTheory.DeRham.LocalIdentity.Main
-import PadicHodgeTheory.DeRham.PeriodRings.WeightsNontrivial
+import PadicHodgeTheory.DeRham.PeriodRings.TateVanishing
 import PadicHodgeTheory.DeRham.LocalToGlobal.DeRhamEndomorphisms
 import PadicHodgeTheory.DeRham.LocalToGlobal.ThinElements
 

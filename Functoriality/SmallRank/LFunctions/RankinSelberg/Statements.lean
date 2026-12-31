@@ -93,7 +93,6 @@ def LocalFactorsHaveNoPoles₂ : Prop := ∀ (k : CharactersWithLocalConditions.
   π.Unitary → π'.Unitary → AreFiniteLocalFactors π π' P Pd ε → ∀ v (s : ℂ), 1 ≤ s.re → (P v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)) ≠ 0
 def Sha : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)) (v : Pl K) (ψ : AddChar (AdelicSymplecticBasics.Fv K v) Circle), 0 < n → Continuous ψ → ψ ≠ 1 →
   (π.loc v).Good ∧ Generic (π.loc v) ψ
-example (K : SymmetricPowerDeduction.TotallyRealSubfield) {n m} (π : Cusp K.K (Fin n)) (π' : Cusp K.K (Fin m)) P Pd ε : AreFiniteLocalFactors π π' P Pd ε ↔ AutomorphicRepresentationsGL.AreRankinSelbergLocalFactors π π' P Pd ε := Iff.rfl
 end RankinSelbergTheory
 end
 end

@@ -14,12 +14,6 @@ variable {K : Type} [Field K] [NumberField K] {ι : Type} [Fintype ι]
 
 instance t2Inf : T2Space (InfiniteAdeleRing K) := inferInstanceAs (T2Space (∀ w : InfinitePlace K, w.Completion))
 
-example (T : Finset (RamanujanSelberg.Pl K)) : BorelSpace (PartialAdelicVectors K ι T) := inferInstance
-example (T : Finset (RamanujanSelberg.Pl K)) : LocallyCompactSpace (PartialAdelicVectors K ι T) := inferInstance
-example (T : Finset (RamanujanSelberg.Pl K)) : SecondCountableTopology (PartialAdelicVectors K ι T) := inferInstance
-example (T : Finset (RamanujanSelberg.Pl K)) : IsTopologicalAddGroup (PartialAdelicVectors K ι T) := inferInstance
-example : T2Space (ι → InfiniteAdeleRing K) := inferInstance
-
 theorem measurable_pr (T : Finset (RamanujanSelberg.Pl K)) : Measurable (pr T : (ι → RamanujanSelberg.Ad K) → PartialAdelicVectors K ι T) := (continuous_pr₅ T).measurable
 
 def nu (T : Finset (RamanujanSelberg.Pl K)) (μ : Measure (ι → RamanujanSelberg.Ad K)) : Measure (PartialAdelicVectors K ι T) := (μ.restrict (IntegralOffFinset T)).map (pr T)

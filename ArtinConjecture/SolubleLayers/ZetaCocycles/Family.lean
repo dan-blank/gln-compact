@@ -64,11 +64,6 @@ structure Family (B : Base p) (L : LimitField p) (A : Type) [CommRing A] where
 
 def Inert (L : Subgroup (𝔾 p)) (c : 𝔾 p) (w : Place p) : Prop := c • w ∈ w.prime L
 
-structure IsCentral {L : Subgroup (𝔾 p)} (c : 𝔾 p) (η : L →ₜ* ℤ_[p]ˣ) : Prop where
-  sq : ∀ g, η g ^ 2 = eps p g
-  unr : UnrOut (pPlaces p) η
-  transfer : ∀ g h : L, (h : 𝔾 p) = c * g * (c * g) → η h = -eps p (c * g)
-
 namespace Family
 
 variable {B : Base p} {L L₁ : LimitField p} {A G : Type} [CommRing A] [CommGroup G] [TopologicalSpace G]

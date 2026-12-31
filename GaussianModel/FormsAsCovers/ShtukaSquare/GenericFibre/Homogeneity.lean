@@ -34,15 +34,4 @@ theorem uniform_at (ne : v ≠ v') (good : (latticeDenominator n : 𝓞 (Fld n))
     exact ⟨s, by simpa only [e] using h⟩
   exact link.uniform
 
-variable (L n) in
-theorem uniform : ∃ T' : Set (GL (Fin n) 𝔸), T'.Countable ∧ T' ⊆ special n ∧ ∀ 𝓖 : Setting L n, ∃ T : Set (Test (Fin n) ℝ), T.Countable ∧
-    ∀ {𝓔 𝔾 V stable A} (M : HodgeModel 𝓔 𝓖 𝔾 V stable A) [Countable 𝔾], 𝔾 ≤ linearGL n → (∀ g ∈ 𝔾, 𝔸.absDet g = 1) → Suits 𝓖 𝔾 → T ⊆ V → T' ⊆ 𝔾 →
-      M.X.geometry.Uniform (ℕ → 𝔾) ((frank n * frank n : ℕ) + 2) := by
-  have := RamanujanBound.Cusp.infinite_places (Fld n)
-  obtain ⟨v, good, v', good', ne⟩ : {v : Place (Fld n) | (latticeDenominator n : 𝓞 (Fld n)) ∉ v.asIdeal}.Nontrivial :=
-    ((Ideal.finite_factors (I := .span {(latticeDenominator n : 𝓞 (Fld n))}) (by simpa using latticeDenominator_ne_zero n)).subset fun _ => Ideal.dvd_span_singleton.2).infinite_compl.nontrivial
-  obtain ⟨T', c, sub, h⟩ := uniform_at L ne good good'
-  exact ⟨T', c, fun _ m => (Periods.mem_group.1 (sub m)).imp fun _ h => ⟨h.1.1, h.2⟩, fun 𝓖 => (h 𝓖).imp fun _ =>
-    And.imp_right fun h _ _ _ _ _ M _ lin det suits l l' => h M lin det suits l l' id (fun _ => rfl) fun g _ => ⟨g, rfl⟩⟩
-
 end FormsAsCovers.Blur.Bridge

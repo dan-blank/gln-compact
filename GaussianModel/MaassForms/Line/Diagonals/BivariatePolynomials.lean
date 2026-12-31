@@ -75,11 +75,6 @@ theorem total_mul_mem_sub (a : p ∈ total E x y n) (b : q ∈ tens x y (multipl
   iterate 2 obtain rfl : q = 0 := (by simpa [l, tens] using b); simp
   simpa only [l] using total_mul_mem a b
 
-theorem total_mul_aeval_mem (a : p ∈ total E x y n) (b : h ∈ multiples H m) (l : n < d) (l' : m + n ≤ d') :
-    p * aeval y h ∈ tens x y (degreeLT E d) (multiples H d') := by
-  simpa using tens_mono (multiples_mono (d' := d) dvd_rfl (by omega)) (multiples_mono dvd_rfl l')
-    (total_mul_mem a (mem_tens (g := 1) (Y := multiples 1 1) (by simp [mem_degreeLT]) b))
-
 theorem tens_le_total : tens x y (multiples H d) (multiples H' d') ≤ total E x y (d + d') := tens_le.2 fun g a h b =>
   total_mono (add_le_add (natDegree_le_of_degree_le (mem_multiples.1 a).1.le) (natDegree_le_of_degree_le (mem_multiples.1 b).1.le))
     (mul_mem_total (aeval_mem_total left_mem_total g) (aeval_mem_total right_mem_total h))
@@ -173,26 +168,6 @@ theorem divide_form (f : E) (u : P.Monic) (v : H.Monic) (m : p ∈ total E x y n
     (l : ∀ g h : E[X], g.natDegree < P.natDegree → H ∣ h → g.natDegree + h.natDegree ≤ n → aeval (x - f • y) g * aeval y h ∈ M) :
     ∃ q ∈ M, aeval (x - f • y) P ∣ p - q :=
   (o.shear f).divide u v (total_le (by simpa using form_mem_total (x := x - f • y) (y := y) (-f)) right_mem_total m) i l
-
-theorem bezout {f f' : E} (z : f ≠ f') (u : P.Monic) (v : P'.Monic) (m : p ∈ total E x y n)
-    (i : p ∈ Ideal.span {aeval (x - f • y) P, aeval (x - f' • y) P'}) :
-    ∃ q ∈ tens x y (degreeLT E (P.natDegree + P'.natDegree)) (degreeLT E (n + 1 + P'.natDegree)),
-      aeval (x - f' • y) P' ∣ q ∧ aeval (x - f • y) P ∣ p - q := by
-  have t : y ∈ total E (x - f • y) (x - f' • y) 1 :=
-    (Submodule.smul_mem_iff _ (sub_ne_zero.2 z)).1 (by convert sub_mem (right_mem_total (E := E) (x := x - f • y) (y := x - f' • y)) left_mem_total using 1; module)
-  obtain ⟨_, ⟨q, t, rfl⟩, a⟩ := (o.cross z).divide (M := (total E x y n).map (.mulLeft E (aeval (x - f' • y) P'))) u v
-    (total_le (by simpa using add_mem left_mem_total (Submodule.smul_mem _ f t)) t m) i (by
-      rintro g _ - ⟨h, rfl⟩ l
-      obtain rfl | z := eq_or_ne h 0
-      · simp
-      exact ⟨_, total_mono (by rw [v.natDegree_mul' z] at l; omega)
-        (mul_mem_total (aeval_mem_total (form_mem_total f) g) (aeval_mem_total (form_mem_total f') h)), by simp [mul_left_comm]⟩)
-  obtain ⟨r, m, b⟩ := o.divide_form (M := tens x y (degreeLT E P.natDegree) (multiples 1 (n + 1))) f u monic_one t
-    (Ideal.mem_span_pair.2 ⟨0, q, by simp⟩) fun g h l v l' => total_mul_aeval_mem (m := h.natDegree + 1) (aeval_mem_total (form_mem_total f) g)
-      (mem_multiples.2 ⟨degree_le_natDegree.trans_lt (mod_cast Nat.lt_succ_self _), v⟩) l (by omega)
-  rw [← multiples_one] at m
-  refine ⟨_ * r, by simpa using total_mul_mem (aeval_mem_total (form_mem_total f') P') m, dvd_mul_right .., ?_⟩
-  convert a.add (b.mul_left (aeval (x - f' • y) P')) using 1; simp [mul_sub]
 
 end IsAxes
 

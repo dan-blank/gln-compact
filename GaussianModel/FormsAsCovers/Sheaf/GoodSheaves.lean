@@ -40,7 +40,4 @@ variable {𝒜 S}
 abbrev FreeIn.val (𝔸 : Axes 𝒯 r) (M : GrMod 𝒜 (GrMod 𝒯 (ModuleCat.{0} R))) [IsFinite 𝔸 M] : FreeIn 𝒜 S ⥤ 𝔸.Mod R :=
   (isFin _).lift ((isIn 𝒜 S).ι ⋙ Free.val M ⋙ 𝔸.of R) fun V => FreeComplex₂.isFin_val 𝔸 M V.obj
 
-example (𝔸 : Axes 𝒯 r) (M : GrMod 𝒜 (GrMod 𝒯 (ModuleCat.{0} R))) [IsFinite 𝔸 M] (s : Stability (𝔸.Mod R)) :
-    PreservesFiniteLimits (Good.val (FreeIn.val (S := S) 𝔸 M) s) := inferInstance
-
 end FormsAsCovers.Sheaf

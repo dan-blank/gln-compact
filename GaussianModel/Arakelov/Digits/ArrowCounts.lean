@@ -192,23 +192,5 @@ theorem Split.times [∀ i, DecidableEq (Z i)] (h : S.Split n a b f) (k : S.Spli
   rw [vf m u sA sB, vg m u (up sA) (up sB)]
   exact w.is.times (Z <| p ·) (ff u sA sB) (fg u (up sA) (up sB)) lim
 
-theorem Split.bounded (h : S.Split n a b f) : ∀ᶠ w in S.windows, ∃ C, ∀ r p (t : ℝ), Path w.l n p → (∀ᶠ m : ℕ+ in w.l, card (V (p m)) + card (W (p m)) ≤ t * m ^ r) →
-    |w.at a b r p f| ≤ C * t := by
-  filter_upwards [h.fits, h.value, wide (h.2.isSplit h.1 S.irr)] with w fits value split
-  by_contra! bad
-  choose r p t path le lt using fun j : ℕ => bad j
-  have small (j) (V : ℕ+ → Type) [∀ m, Fintype (V m)] (h : ∀ᶠ m : ℕ+ in w.l, card (V m) ≤ t j * m ^ r j) :=
-    @Small.copy w.l (r j) V _ ⟨⌈t j⌉₊, h.mono fun m l => mod_cast l.trans (mul_le_mul_of_nonneg_right (Nat.le_ceil _) (by positivity))⟩
-  choose G mem unit A B le using fun j => (path j).exists ((small j (V <| p j ·) ((le j).mono fun _ => le_trans (by simp))).and
-    ((small j (W <| p j ·) ((le j).mono fun _ => le_trans (by simp))).and (eventually_smallSets_forall.2 (le j))))
-  choose A sA using A; choose B sB using B
-  obtain ⟨C, bound⟩ := w.is.bounded (Copy.isSplit (G := {i : ℕ × ℕ+ | i.2 ∈ G i.1}) (u := (·.2)) (p := fun i => p i.1 i.2) (fun i => unit i.1 i.2)
-    ⟨fun i => (A i.1).T i.2, (A _).good, (A _).equiv⟩ ⟨fun i => (B i.1).T i.2, (B _).good, (B _).equiv⟩ split)
-  obtain ⟨j, l⟩ := exists_nat_ge C
-  obtain ⟨m, g⟩ := w.l.nonempty_of_mem (mem j)
-  refine (lt j).not_ge ((congrArg _ (value (mem j) (unit j) (sA j) (sB j))).trans_le ((bound j (r j) (t j) (fits (unit j) (sA j) (sB j)) (mem_of_superset (mem j) fun m g => ?_)).trans
-    (mul_le_mul_of_nonneg_right l (nonneg_of_mul_nonneg_left (le_trans (by positivity) (le j m g)) (by have := m.pos; positivity)))))
-  simpa only [← Fintype.card_congr ((A j).equiv g), ← Fintype.card_congr ((B j).equiv g)] using! le j m g
-
 end Setup
 end Arakelov.Digit

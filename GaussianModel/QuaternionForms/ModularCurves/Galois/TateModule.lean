@@ -39,7 +39,5 @@ variable (B : Frame N r) {x y : Fin r → ℤ_[ℓ]}
 
 def char (n : ℕ) (x : Fin r → ℤ_[ℓ]) : Gamma0 N → ℂ := B.torus (padicAdditiveCharacter n ∘ x)
 
-def hecke (t : Gamma0 N → Option (Fin p) → Gamma0 N) : Matrix (Fin r) (Fin r) ℤ := .of fun k j => ∑ i, B.coord (t (B.loop k) i) j
-
 end Frame
 end QuaternionForms.Modular

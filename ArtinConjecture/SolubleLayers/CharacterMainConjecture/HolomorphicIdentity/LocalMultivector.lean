@@ -1,8 +1,10 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.IwasawaFunctions
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Periods.UnramifiedPeriods
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Induced
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.CriticalTwists.AlgebraicSequences
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.CuspForms
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.MixedTypes.GaloisFormGerms
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Shapiro.Local
+import ArtinConjecture.SolubleLayers.PadicPeriods.ExponentialFunctoriality
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Shapiro.Embeddings
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.TwistLogarithm
 noncomputable section
 namespace ArtinSoluble.C.Mix.HolomorphicIdentity.IwasawaFunctions₂
@@ -29,16 +31,6 @@ structure Germ where
   zero : ∀ a, (∀ χ, val χ a = 0) → a = 0
   lift : ∀ y ∈ nice T F.mix (hyper T F τ ψ), ∀ q, y ψ = emb q → ∃ a, x a = q ∧ ∀ χ, val χ a = y χ
   isNice : ∀ a, ∃ y : nice T F.mix (hyper T F τ ψ), ∀ χ : hyper T F τ ψ, atPt χ.1 y = val χ a
-
-variable (T ψ fr) in
-structure CritPt where
-  χ : hyper T F τ ψ
-  k : GQ → ℤ
-  S : ℕ → Set QPlace
-  X : ℕ → GQ → ℂ_[p]
-  crit : (Typ.flip F τ).Crit k
-  seq : IsAlgSeq B T χ.1 k S X
-  bk : fr.BK .univ χ 0
 
 variable (G : Germ T F τ ψ O) (D : Pres T fr i)
 

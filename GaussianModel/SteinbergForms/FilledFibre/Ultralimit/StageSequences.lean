@@ -55,9 +55,6 @@ theorem exists_common_unit (two : 2 ≤ m) {A : Set G} (s : A ⊆ L.window) (o :
   exact ⟨X, ⟨⟨x, l fun j x m => y ⟨mem_smul_set_iff_inv_smul_mem.1 ((h j).1 m.1).2, by simpa [dist_eq_norm'] using ((h j).2 _ m.2).2⟩⟩, z mov⟩, e,
     fun j _ m => ((h j).1 m).1, fun j z m => ((h j).2 z m).1⟩
 
-theorem exists_common (two : 2 ≤ m) {A : Set G} (s : A ⊆ L.window) (o : IsOpen A) (n : A.Nonempty) : ∃ C : Common L, C.leaves = A ∧ C.Full :=
-  (exists_common_unit two s o n).imp fun _ => And.right
-
 theorem Common.Full.exists_filter (F : C.Full) {c d : ℝ≥0} (p : 0 < c) (l : d < 1) : ∃ R : Norm m → ℝ, (∀ v, R v < 1) ∧ ∀ P : Outline,
     ‖P.area.centre‖₊ ∈ Icc c d → ∃ (T : Type) (f : Filter T) (N : T → Level C P), f.NeBot ∧ (∀ p, Level.Eventually C P p → ∀ᶠ t in f, p (N t)) ∧
       ∀ t v j, ∀ z ∈ ((N t).list v).piece j, ‖z.entry‖ ≤ R v := by

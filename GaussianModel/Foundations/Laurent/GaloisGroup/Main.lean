@@ -3,4 +3,3 @@ import GaussianModel.Foundations.Laurent.GaloisGroup.HaarInequality
 import GaussianModel.Foundations.Laurent.GaloisGroup.PairOfCovers
 import GaussianModel.Foundations.Laurent.GaloisGroup.Reduction
 import GaussianModel.Foundations.Laurent.GaloisGroup.Scalars
-import GaussianModel.Foundations.Laurent.GaloisGroup.SplittingField

@@ -63,8 +63,6 @@ abbrev scripted : Line.Scalars R.along.toProduct (reached A) (s.frame R.le_enlar
 
 abbrev blank : Line.Scalars (V := Unit) (Φ := Wild.Base.Fn S.upon.base) R.along.toProduct (reached A) 0 := S.upon.scalarsOf _ fun _ _ _ _ _ => (zero_mul _).symm
 
-example {H'} : (S.scripted p s k).value (H' := H') Λ = S.blank.value Λ := rfl
-
 theorem blank_orders (φ) : IsConvex (-(torusOf A).ord φ) ∧ (S.blank.χ φ).1 ∈ Wild.Base.sec S.upon.base (-(torusOf A).ord φ) :=
   ⟨((torusOf A).isMonomial S.upon.base φ).convex, ((torusOf A).isMonomial S.upon.base φ).mem⟩
 

@@ -9,14 +9,6 @@ abbrev WdP (p : ℕ) (E : Type) := List E →₀ ZMod p
 
 def wordWeight {E : Type} (wt : E → ℕ) (l : List E) : ℕ := (l.map wt).sum
 
-def Fil {E : Type} (p : ℕ) (wt : E → ℕ) (n : ℕ) : AddSubgroup (WordCombination₃ E) where
-  carrier := {f | ∀ l, (p : ℤ) ^ (n - wordWeight wt l) ∣ f l}
-  zero_mem' := fun l => by simp
-  add_mem' := fun {a b} ha hb l => by
-    rw [Finsupp.add_apply]; exact dvd_add (ha l) (hb l)
-  neg_mem' := fun {a} ha l => by
-    rw [Finsupp.neg_apply]; exact (dvd_neg).2 (ha l)
-
 def Homog {E : Type} {R : Type} [Zero R] (d : ℕ) (f : List E →₀ R) : Prop :=
   ∀ l ∈ f.support, l.length = d
 
@@ -62,22 +54,6 @@ structure WeightedWordData (p : ℕ) (w₁ : ℕ) where
     (3 ≤ d → θ = 0)
 
 attribute [instance] WeightedWordData.fin WeightedWordData.dec
-
-structure WordSymbolFiltration {p w₁ : ℕ} (Λ : WeightedWordData p w₁) (r : ℕ) (F : Type) [Group F] where
-  S : ℕ → Subgroup F
-  anti : Antitone S
-  top : S w₁ = ⊤
-  comm : ∀ m, ⁅(⊤ : Subgroup F), S m⁆ ≤ S (m + r)
-  sg : ℕ → F → WordCombination₃ Λ.E
-  symbol_mem_P : ∀ m, w₁ ≤ m → ∀ f ∈ S m, sg m f ∈ Λ.P
-  auxElement_mem : ∀ m, w₁ ≤ m → ∀ f ∈ S m, sg m f ∈ Fil p Λ.wt m
-  symbolMul : ∀ m, w₁ ≤ m → ∀ f ∈ S m, ∀ f' ∈ S m,
-    sg m (f * f') - (sg m f + sg m f') ∈ Fil p Λ.wt (m + r)
-  auxiliary_compat : ∀ m m', w₁ ≤ m → m ≤ m' → m' ≤ m + r → ∀ f ∈ S m,
-    (sg m f ∈ Fil p Λ.wt m' ↔ f ∈ S m')
-  succ_relation : ∀ m, w₁ ≤ m → ∀ f ∈ S (m + 1), sg m f - sg (m + 1) f ∈ Fil p Λ.wt (m + r)
-  pow : ∀ u : Fin 3 → ℤ, ∀ m, w₁ ≤ m → ∀ μ : ℤ, (p : ℤ) ^ (m - w₁) ∣ μ →
-    ∃ f ∈ S m, sg m f - μ • vec Λ.x u ∈ Fil p Λ.wt (m + r)
 
 end B
 end PadicSections

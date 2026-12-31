@@ -1,6 +1,6 @@
 import AbcConjecture.NumberFields.Effective.Representatives.Defs
 import AbcConjecture.Foundations.Heights.FiberClasses.Reduction
-import AbcConjecture.Foundations.Heights.GoodPrimes.FiberContact
+import AbcConjecture.Foundations.Heights.Transfer.FiberBounds
 
 open scoped NNReal BigOperators
 noncomputable section

@@ -102,10 +102,6 @@ theorem add (F : Finitary f) (e : f.FactorsThrough k) : VariesOn N k fun ω => x
 theorem comp (δ : Gate Digit (Fin ℓ)) : VariesOn N (fun ω => k (δ.1 ω)) fun ω => x (δ.1 ω) :=
   let ⟨γ, e⟩ := h.3; ⟨h.1, h.2.gate δ, δ⁻¹ * γ * δ, by simp [e]⟩
 
-theorem neg : VariesOn N k fun ω => -x ω := by
-  obtain ⟨γ, e⟩ := h.3
-  exact ⟨h.1, h.2.map _, γ⁻¹, γ.1.surjective.forall.2 (by simp [e])⟩
-
 variable [Fact (1 < ℓ)]
 
 theorem exists_gate (j : ZMod (ℓ ^ N)) : ∃ γ : Gate Digit (Fin ℓ), ∀ ω, k (γ.1 ω) = k ω ∧ x (γ.1 ω) = x ω + j.toAddCircle := by

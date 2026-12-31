@@ -4,7 +4,8 @@ import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetLines.JetsOnLine
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetLines.LinesToModules
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetSums.Laws
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetLines.Values
-import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetHull.Basic
+import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetHull.CurveLimit
+import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetHull.VariableSums
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetInduction.Main
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.GhostLifts.Main
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.ShortVariables.Main

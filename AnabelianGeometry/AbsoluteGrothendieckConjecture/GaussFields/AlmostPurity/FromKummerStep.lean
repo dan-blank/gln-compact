@@ -1,7 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.AlmostPurity.Unramified.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.AlmostPurity.Tower
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.AlmostPurity.TowerIdentity
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.AlmostPurity.Structure.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.AlmostPurity.Structure.Values
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.AlmostPurity.Structure.UnramifiedGenerator
 
 namespace AbsoluteGrothendieck.GaussFields.AlmostPurity₂
 

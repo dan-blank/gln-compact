@@ -42,8 +42,6 @@ theorem eventually_general (T : Legs.Tower C.N) (q : Crossing.Fibres.Quot C) (S 
   unfold Local.Choice.fixed
   exact h t off fun X => ((t.fst (C.N.act.constants_le (mem X))).trans (congrArg _ (𝔊.leg_neutral _ (mem X)))).symm
 
-example {S : O.Stretch} {𝒱} (𝔊 : GroundField S 𝒱) : Nonempty (Leaves c.𝔭 𝔊.K) := inferInstance
-
 variable {Λ : Leaves c.𝔭 K} {S : Shared Λ.setting}
 
 theorem rational (γ) : ∃ δ, c.𝔭.unitAddr δ = (Λ.setting.toG γ).1 ∧ (Local.contra.comp c.𝔭.unitMat δ).1 = (Λ.setting.toSL γ).1 :=

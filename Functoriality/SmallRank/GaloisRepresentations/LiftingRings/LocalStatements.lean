@@ -82,10 +82,6 @@ def TameGal : Prop := ∀ (l n : ℕ) [Fact l.Prime] (E : Cf l) (k : Fld) (P : I
       (∀ i j, Φ i j - algebraMap _ _ (Φ₀ i j) ∈ maximalIdeal A.R) →
       (∀ i j, (σ - 1) i j ∈ maximalIdeal A.R) →
       ∃ ρ, IsLift E (loc k P) ρb (maximalIdeal A.R) ρ ∧ (ρ φ).val = Φ ∧ (ρ τ).val = σ
-def Min : Prop := ∀ (l n e : ℕ) [Fact l.Prime] (E : Cf l) (k : Fld) (P : Ideal Zb) (ρb : Rep n (kl l))
-  (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep n R.R), Away l k P → FiniteDimensional ℚ_[l] E → ¬ l ∣ e →
-  IsUniv E (loc k P) ρb R ρ → (∀ g ∈ Ine P ⊓ Gal k, ρb g ^ e = 1) →
-  IsPowerSeriesRing E (R.R ⧸ Ideal.span {r | ∃ g ∈ Ine P ⊓ Gal k, ∃ i j, r = ((ρ g ^ e).val - 1) i j}) (n ^ 2)
 def InducedCharacterLiftingRing : Prop := ∀ (l n : ℕ) [Fact l.Prime] (E : Cf l) (k k' : Fld) (P : Ideal Zb) (ρb : Rep n (kl l))
   (X : GL (Fin n) (kl l)) (ψ : Fin n → G → (kl l)ˣ) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep n R.R), Away l k P →
   FiniteDimensional ℚ_[l] E → k ≤ k' → FiniteDimensional ℚ k' → 0 < n →

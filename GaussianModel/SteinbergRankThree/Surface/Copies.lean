@@ -13,9 +13,6 @@ theorem IsCopy.excess_div_unit_eq_of_isCopy₂ (h : T.IsCopy U) (s : Same (fun _
 
 theorem IsCopy.excess_kernel_eq_of_isCopy₂ (h : T.IsCopy U) (x ψ) : exc U.space (U.K x ψ) / U.unit = exc T.space (T.K x ψ) / T.unit := h.excess_div_unit_eq_of_isCopy₂ (.K ⟨(), rfl, rfl⟩ ..)
 
-theorem IsCopy.K_eq_bot (h : T.IsCopy U) {x} (e : T.K x ψ = ⊥) : U.K x ψ = ⊥ :=
-  bot_unique (h.single.le (.K ⟨(), rfl, rfl⟩ ..) .bot (by simp [joint]) e.le)
-
 omit [Complete Ω] [IsRich Ω] in
 @[simp] theorem joint_pair : joint ![T, T'] = T.space ⊓ T'.space := by ext; simp [Fin.forall_fin_two]
 

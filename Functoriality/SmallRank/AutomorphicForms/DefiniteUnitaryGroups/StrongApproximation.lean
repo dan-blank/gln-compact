@@ -29,11 +29,6 @@ variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
   {C : AdConj E} {S : Finset (Pl E)} (Z : Setup n B C S)
 noncomputable def Setup.G1 (T : Set (Pl E)) : Subgroup (FiniteAdelicUnitaryGroup₄ B C) := TrivialComponentsSubgroup B C Tᶜ ⊓ Z.Nrd.ker
-def OpenAt : Prop := ∀ (T : Finset (Pl E)) (H Δ : Subgroup (FiniteAdelicUnitaryGroup₄ B C)), (∀ w ∈ T, w ∉ S ∧ conjPlace E w ∈ T) →
-  H ≤ Z.G1 T → IsClosed (H : Set (FiniteAdelicUnitaryGroup₄ B C)) → (TrivialComponentsSubgroup B C (T : Set (Pl E))ᶜ : Set (FiniteAdelicUnitaryGroup₄ B C)) ⊆ closure Δ →
-  (∀ δ ∈ Δ, ∃ N : ℕ, 0 < N ∧ ∀ h ∈ H, δ * h ^ N * δ⁻¹ ∈ H) →
-  (∀ w ∈ T, (prG (B := B) C w '' {h | h ∈ H ∧ h ∈ Z.F.K}).Infinite) →
-  (∃ X : Finset (FiniteAdelicUnitaryGroup₄ B C), ∀ x ∈ Z.G1 T, ∃ h ∈ H, ∃ a ∈ X, ∃ k ∈ Z.F.K, x = h * a * k) → Z.G1 T ≤ H
 end
 
 end DefiniteUnitaryGroup
@@ -295,16 +290,6 @@ theorem IsConjugationStablePlaceSet.union {T T' : Set (Pl E)} (h : IsConjugation
 theorem IsConjugationStablePlaceSet.pair (w : Pl E) : IsConjugationStablePlaceSet {w, conjPlace E w} := by rintro u (rfl | rfl) <;> simp [cPl_cPl]
 
 variable {T : Set (Pl E)}
-include Z in
-theorem exists_componentProjection (h : IsConjugationStablePlaceSet T) : ∃ p : FiniteAdelicUnitaryGroup₄ B C →* FiniteAdelicUnitaryGroup₄ B C, ∀ g w,
-    prG C w (p g) = if w ∈ T then prG C w g else 1 := by
-  choose p h1 h2 using Z.H.dec T h
-  have e : ∀ g w, prG C w (p g) = if w ∈ T then prG C w g else 1 := fun g w => by
-    split_ifs with a; exacts [h1 g w a, h2 g w a]
-  exact ⟨MonoidHom.mk' p fun a b => Z.H.ext_unitaryComponent fun w => by
-    rw [map_mul, e, e, e]; split_ifs <;> simp, e⟩
-
-noncomputable def pj (h : IsConjugationStablePlaceSet T) : FiniteAdelicUnitaryGroup₄ B C →* FiniteAdelicUnitaryGroup₄ B C := (exists_componentProjection Z h).choose
 theorem localComponent_one_add_sum_single (T : Finset (Pl E)) (y : ∀ u, LocalAlgebraAt B u) (w : Pl E) :
     pr B w (1 + ∑ u ∈ T, singleAdelicAlgebra u (y u - 1)) = if w ∈ T then y w else 1 := by
   rw [map_add, map_one, map_sum]

@@ -44,10 +44,6 @@ theorem of_smooth {χ : ℝ → ℝ} (d : ContDiff ℝ (⊤ : ℕ∞) χ) (s : H
   obtain ⟨M, m⟩ := d.continuous.bounded_above_of_compact_support s
   exact ⟨_, .const (max M K), fun _ σ => ⟨(m σ).trans (le_max_left ..), fun s => (k.dist_le_mul s σ).trans (mul_le_mul_of_nonneg_right (le_max_right ..) (abs_nonneg _))⟩⟩
 
-theorem lip_oscillatingProfile (h : Bounded R c) (θ : ι → ℝ) : Lip R fun i => Zeros.oscillatingProfile (c i) (θ i) := ⟨_, h.big, fun i σ =>
-  have m := Zeros.wave_mem_Icc (c i) (θ i) σ
-  ⟨(abs_le.2 ⟨by linarith [m.1], m.2⟩).trans (one_le_big _), fun s => by grw [Zeros.abs_wave_sub_wave_le, abs_le_big (c i)]⟩⟩
-
 theorem exists_exp (h : Bounded R fun i => exp |α i|) (r : ℝ) : ∃ a, Lip R a ∧ ∀ i σ, |σ - α i| ≤ 1 → a i σ = exp (r * σ) := by
   let χ : ContDiffBump (0 : ℝ) := ⟨1, 2, one_pos, one_lt_two⟩
   have b : Bounded R fun i => exp (r * α i) := bounded_exp h |r| 0 fun i => by simpa using le_abs_self (r * α i)

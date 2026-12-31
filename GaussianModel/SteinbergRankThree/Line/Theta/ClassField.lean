@@ -39,8 +39,4 @@ instance : IsRich (part R 𝔽).lin :=
 def act (a : (z, u) ∈ R) : SitedFieldEmbedding (part R 𝔽).lin (part R 𝔽).lin :=
   ((part R 𝔽).toLin.comp ((N.act z).restrict (show part R 𝔽 ≤ _ from inf_le_left.trans 𝔽.le)) fun _ _ _ h => ⟨𝔽.act_mem z h.1, idelic_act h.2 a⟩).toSitedFieldEmbedding
 
-theorem incl_act (a : (z, u) ∈ R) (X : (part R 𝔽).lin.Sub ι) : (part R 𝔽).incl (act 𝔽 a X) = N.act z ((part R 𝔽).incl X) :=
-  have h := (part R 𝔽).incl_mem X
-  (part R 𝔽).incl_retract ⟨𝔽.act_mem z h.1, idelic_act h.2 a⟩
-
 end SteinbergRankThree.Line.Theta

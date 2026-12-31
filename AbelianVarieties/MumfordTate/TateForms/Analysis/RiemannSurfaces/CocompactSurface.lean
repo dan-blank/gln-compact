@@ -1,4 +1,5 @@
-import AbelianVarieties.MumfordTate.TateForms.GroupTheory.NilpotentLattices.Defs
+import AbelianVarieties.MumfordTate.TateForms.FundamentalGroups.PointedCurves.Statement
+import AbelianVarieties.MumfordTate.TateForms.Heights.SmallAlgebraicIntegers.FiniteFamilies
 
 open Matrix Topology Filter Metric PowerSeries
 open scoped Pointwise ContDiff

@@ -13,37 +13,6 @@ variable [Datum] {σ : Scale} {U : σ → Type} [∀ i, Fintype (U i)] [∀ i, D
 
 namespace IsTame
 
-theorem of_passes (one : ordOp K R (fun _ => 1) = 1) (o : ∀ z, (c z).On (S ∪ R.sites))
-    (h : ∀ {U : σ → Type} [∀ i, Fintype (U i)] [∀ i, DecidableEq (U i)] (R' : Chart U) (d : Disjoint R.sites R'.sites) {ρ n : ℕ} (z : Fin n → P) (q s),
-      Disjoint S R'.sites → (∀ a, z a ∈ region P ρ) → Passes ρ z q s →
-        ‖∑ a, ordOp K (R.tens R' d) (q a) * c (z a) * ordOp K (R.tens R' d) (s a)‖ ≤ 1) : IsTame R S c := by
-  refine ⟨o, fun R' d α z ρ₀ Λ s d' l k A q oq t => ?_⟩
-  replace oq (a : A) := oq a a.2
-  obtain ⟨ρ, big, m⟩ := ((eventually_ge_atTop ρ₀).and (eventually_all.2 fun a : A => (exists_region (z a)).elim fun ρ m =>
-    (eventually_ge_atTop ρ).mono fun _ l => region_mono l m)).exists
-  obtain ⟨𝕜, f⟩ := (eventually_all.2 fun a => (oq a).eventually_coef.and (Coef.eventually_has (z a))).exists
-  obtain ⟨C, b⟩ := (eventually_all.2 fun a => (oq a).1.eventually).exists
-  obtain ⟨D, b'⟩ := IsOrder.exists_pow_le (o := σ.N) (ρ + 1)
-  obtain ⟨y, x, oy, n, e, p⟩ := k.exists_eq A 𝕜 (C + D)
-  replace e (a : A) : ordOp K (R.tens R' d) (q a) * (c (z a) * s a) = ∑ b, ordOp K (R.tens R' d) (q a) * c (z a) * ordOp K (R.tens R' d) (y a b) * x b := by
-    have : Commute (c (z a)) (ordOp K (R.tens R' d) fun _ => 1) := by
-      simp only [← one_kronecker_one]; rw [ordOp_kronecker R R' d, one, one_mul]; exact (o _).commute_ordOp R' (by sites) _
-    simp only [mul_assoc, ← Finset.mul_sum, ← e]; rw [this.left_comm, ← mul_assoc _ (ordOp ..), ordOp_mul_one]
-  rw [← A.sum_coe_sort, Fintype.sum_congr _ _ e, Finset.sum_comm]
-  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun j _ => ?_
-  let E := A.equivFin.symm
-  grw [← Finset.sum_mul, norm_mul_le, n, mul_one, ← E.sum_comp]
-  refine h R' d _ _ _ d' (fun _ => m _) ⟨fun _ => oq _, fun _ => oy _ _, ?_⟩
-  filter_upwards [p, t, l, eventually_all.2 (f · |>.1), eventually_all.2 b, b'] with i p t l k b b' g int u w
-  have := p (fun a => (q a i * jetMul (σ.N i) (z a) g ⊗ₖ 1 : Matrix _ _ Cl) u) (fun a v => ⟨?_, ?_⟩) (fun v m => ?_) j w
-  · rwa [Matrix.sum_apply, ← E.sum_comp] at *
-  · exact Entries.mul (k a) (fun _ _ => mul_mem (jetMul_mem (int.1.mono bot_le) (f a).2 ..) (Entries.one ..)) ..
-  · rw [add_mul, Real.exp_add]
-    refine Adic.norm_dotProduct_le (Real.exp_nonneg _) (Real.exp_nonneg _) (b a u) fun x => ?_
-    grw [kroneckerMap_apply, norm_mul, norm_jetMul_integral int (m a), Entries.norm_le (𝕜 := 𝕜) .one, mul_one, b']
-  · have := (norm_le_pi_norm _ u).trans (t _ (l g (Integral_anti (region_mono big) int) v m))
-    simp only [mulVec_mulVec] at this; rwa [Finset.sum_apply, ← A.sum_coe_sort] at this
-
 theorem const {x : Bop K} (d : Disjoint S R.sites) (o : x.On S) (n : ‖x‖ ≤ 1) : IsTame R S fun _ => x :=
   ⟨by sites, fun _ _ _ _ _ _ _ _ _ k => k.mul_left n (by sites)⟩
 

@@ -12,8 +12,6 @@ variable [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 namespace Ctx
 theorem A_comp (f : ι' → ι) (e) : C.A L χ (w ∘ f) e = part f (C.A L χ w e) := by
   funext J; simp only [A, part, Finset.coe_image, Set.image_comp]
-theorem P_comp (j : C.O →+* B) (f : ι' → ι) (e) : C.P L j χ (w ∘ f) e = part f (C.P L j χ w e) := by
-  funext J; simp only [P, A_comp, part]
 theorem Reg.conj (r : C.Reg L χ) (hχ : C.IsChar L χ) {g} (hg : g ∈ D.K) (n : ∀ x ∈ L, g * x * g⁻¹ ∈ L) (h : ∀ x ∈ L, χ' (g * x * g⁻¹) = χ x)
     (t : ∀ i, C.Through L χ (w i)) : C.Reg L χ' ∧ (∀ i, C.Through L χ' (g • w i)) ∧ C.A L χ' (fun i => g • w i) = C.A L χ w := by
   have y : Calc.Sym D L g 1 := ⟨r.1, fun x => ⟨fun k => by
@@ -42,26 +40,5 @@ theorem Reg.conj (r : C.Reg L χ) (hχ : C.IsChar L χ) {g} (hg : g ∈ D.K) (n 
   rw [eq g y.nm, (key m z (fun i j ⟨g, a, b⟩ => rep.inj i j g a b) fun i =>
     let ⟨x, hx, e⟩ := ha i; e ▸ (t _).smul r.1.le_K (.inl hχ) hx).2]
   simpa using (eq 1 (fun _ => by simp) χ).symm
-theorem Passes.fe (r : C.Passes L χ w) (hL : IsFld D L) (hw : Lines D L w c) (h : ∀ x ∈ L, χ' (D.c * x * D.c⁻¹) = (χ x)⁻¹) :
-    C.Passes L χ' w ∧ ∀ e (J : Finset ι), C.A L χ' w e (J.image c) = (-1) ^ J.card * C.A L χ w e J := by
-  have y := Calc.sym_c hL
-  have k : ∀ x ∈ L, χ' (D.c * x * D.c⁻¹) = χ x ^ (-1 : ℤ) := by simpa using h
-  obtain ⟨r', key⟩ := y.transport k r.reg r.twist.isChar (fun T hT hR dp => Calc.exists_inv hL r.twist.isChar r.reg.2 hT hR fun v a n =>
-    (em (v ∈ D.R)).elim (fun h => (D.R_deep v h).mono hL.1.le_K) fun h => (r.twist.deep n).elim (dp v a (·.elim n h)) id) hw.distinct r.through
-  obtain ⟨S, f, pt⟩ := r.twist.isChar
-  obtain ⟨_, _, t⟩ := y.exists_tr' S
-  replace pt := y.point k t pt
-  obtain ⟨T, hT, tor⟩ := r.twist.torus
-  obtain ⟨T', ψ, t⟩ := y.exists_tr' T
-  refine ⟨⟨⟨⟨_, _, pt⟩, ⟨T', y.level t hT, y.all fun x hx fin => ?_⟩, fun v i => ?_⟩, r', (hw.invol hL).surjective.forall.2 fun i => ?_⟩, fun e J => ?_⟩
-  · have : IsOfFinOrder (ψ _) := ψ.toMonoidHom.isOfFinOrder fin
-    rw [h x hx, tor x hx (by simpa [t.eq x hx] using this), inv_one]
-  · have ⟨x, hx, e⟩ := i
-    exact by_contra fun n => (Calc.ram pt).stable x hx v n (e ▸ y.unr k (r.twist.unr v i))
-  · obtain ⟨x, hx, e⟩ := Fld.sy (hw.conj i)
-    exact e ▸ (y.through k (r.through i)).smul hL.1.le_K r'.isChar' hx
-  · have := key e J
-    rw [A_congr_prime (w := w ∘ c) hw.conj, A_comp] at this
-    simpa [part] using this
 end Ctx
 end ArtinSoluble.G

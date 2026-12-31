@@ -14,8 +14,6 @@ variable {w : ∀ n, Om n → ℝ} {p : ∀ n, Om n → UnitAddTorus (Fin t)}
 instance probUnitAddCircle : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   ⟨by simp [AddCircle.measure_univ]⟩
 
-example : IsProbabilityMeasure (volume : Measure (UnitAddTorus (Fin t))) := inferInstance
-
 end WeylCriterionTorus
 end G
 end PadicSections

@@ -79,8 +79,6 @@ def 𝓡 : Graded ℚ c.R := M.𝓐.comap (.id _) ev
 
 def size : ℝ≥0∞ := .ofReal M.ν * M.G (⊤ : Submodule M.Λ M.P.W) ⊥
 
-def IsFine (Z : Set c.𝔾) (b : ℚ) (δ : ℝ) : Prop := (∀ r, M.P.deg r ∈ Set.Icc 0 b) ∧ ∃ g ∈ Z, M.P.IsFixed (.range c.Q.pair.fam) (c.act g <| c.Θ ·) δ
-
 theorem le : M.𝓡 ≤ sections c.R := fun a s m => by
   obtain ⟨g, e⟩ := QuaternionForms.exists_move_eq TestsBoundedBy.even s
   exact Set.mem_of_eq_of_mem (eq_inv_smul_iff.2 e.symm) (Image.copy_mem g⁻¹ (M.model.le a m))
@@ -115,9 +113,6 @@ abbrev cut {k : ℚ} (m : c.Θ k ∈ M.𝓡.sec k) : c.Sheaf :=
     Fin.cases (fun _ => Set.mem_of_eq_of_mem ((c.Θ_scalar k).odd_eq_self.trans (c.Θ_scalar k).ev_eq.symm) m) fun r => Fin.cases (by simp) (M.mem r)⟩
 
 end Sheaf
-
-def usual (Z : Set c.𝔾) (b : ℚ) : Filter c.Sheaf := (sections c.R).large.comap Sheaf.𝓡 ⊓ atTop.comap Sheaf.τ ⊓
-  ⨆ (m : ℝ≥0) (k), (𝓝[>] 0).bind fun δ => 𝓟 {M | M.size ≤ m ∧ M.k = k ∧ M.IsFine Z b δ}
 
 variable {c} {Z Z' : Set c.𝔾} {b b' : ℚ} {p : c.Sheaf → Prop}
 

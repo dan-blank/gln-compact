@@ -165,8 +165,6 @@ theorem add_comp (T T' : Twist τ ν') (φ : Affine ν ν') : (T + T').comp φ =
 namespace Has
 variable {T T' : Twist τ ν} {g g' : Point ν → ℂ}
 
-theorem cast (h : T.Has g) (e : T = T') : T'.Has g := e ▸ h
-
 theorem line (h : T.Has g) (f s x) : (fun y => g (x + ray f s y)) ∈ Sec (τ f) (T.deg f s) (T.par f s x) := ⟨h.1.comp (by fun_prop), h.2 f s x⟩
 
 theorem zero : T.Has fun _ => 0 := ⟨differentiable_const _, fun _ _ _ => .zero⟩

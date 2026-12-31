@@ -79,7 +79,6 @@ theorem gap_inf : r.gap Y (Z ⊓ Z') = r.gap Y Z + r.gap (Y ⊓ Z) Z' := by simp
 theorem gap_sup_le : r.gap (Y ⊔ Y') Z ≤ r.gap Y Z + r.gap Y' Z := by rw [gap_sup]; gcongr; exact le_sup_right
 theorem gap_inf_le : r.gap Y (Z ⊓ Z') ≤ r.gap Y Z + r.gap Y Z' := by rw [gap_inf]; gcongr; exact inf_le_left
 theorem gap_sup_sup : r.gap (Y ⊔ Y') (Z ⊔ Z') ≤ r.gap Y Z + r.gap Y' Z' := (r.gap_sup_le ..).trans (by gcongr <;> simp)
-theorem gap_inf_inf : r.gap (Y ⊓ Y') (Z ⊓ Z') ≤ r.gap Y Z + r.gap Y' Z' := (r.gap_inf_le ..).trans (by gcongr <;> simp)
 theorem gap_map_le : r.gap (Y.map f) (Z.map f) ≤ r.gap Y Z := by
   rw [gap_map_eq, gap_eq]; gcongr; exact le_pull_iff.2 ⟨inf_le_left, map_mono inf_le_right⟩
 theorem gap_smul_le (N : I.Z) : r.gap (N • Y) (N • Z) ≤ r.gap Y Z := r.gap_map_le ..
@@ -142,8 +141,6 @@ theorem gap_eq (h : r.Same Y Y') (k : r.Same Z Z') : r.gap Y Z = r.gap Y' Z' := 
   linarith [r.gap_triangle Y Y' Z, r.gap_triangle Y' Z' Z, r.gap_triangle Y' Y Z', r.gap_triangle Y Z Z', h.1, h.2, k.1, k.2]
 protected theorem sup (h : r.Same Y Y') (k : r.Same Z Z') : r.Same (Y ⊔ Z) (Y' ⊔ Z') :=
   of_le (by linarith [r.gap_sup_sup Y Z Y' Z', h.1, k.1]) (by linarith [r.gap_sup_sup Y' Z' Y Z, h.2, k.2])
-protected theorem inf (h : r.Same Y Y') (k : r.Same Z Z') : r.Same (Y ⊓ Z) (Y' ⊓ Z') :=
-  of_le (by linarith [r.gap_inf_inf Y Z Y' Z', h.1, k.1]) (by linarith [r.gap_inf_inf Y' Z' Y Z, h.2, k.2])
 protected theorem map (h : r.Same Y Y') (f : A.Hom B) : r.Same (Y.map f) (Y'.map f) :=
   of_le (h.1 ▸ r.gap_map_le ..) (h.2 ▸ r.gap_map_le ..)
 protected theorem smul (h : r.Same Y Y') (N : I.Z) : r.Same (N • Y) (N • Y') := h.map _

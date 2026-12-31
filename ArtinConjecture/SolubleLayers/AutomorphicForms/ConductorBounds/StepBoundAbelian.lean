@@ -29,8 +29,6 @@ structure ConductorBoundInputs : Prop where
 
 variable {x y : LocalCorrespondence.LF} {n m : ℕ} {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : LocalCorrespondence.Rec} {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
 
-def Pure (V : WD x n) : Prop := ∀ t : ℝ, 0 < t → mult V (normQuasiCharacter (t : ℂ)) = 0
-
 variable (I : ConductorBoundInputs)
 include I
 

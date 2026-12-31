@@ -1,4 +1,4 @@
-import Functoriality.Statements.AutomorphicForms.SolubleTransfers.Part02
+import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.SmallParameters
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Filter Complex

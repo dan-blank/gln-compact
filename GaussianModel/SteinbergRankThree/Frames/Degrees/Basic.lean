@@ -14,16 +14,6 @@ namespace DegLe
 
 theorem mono (x : v.DegLe X d) (l : d ≤ d') : v.DegLe X d' := ⟨x.over, fun m r e => (x.rad_le m r e).mono fun _ h => by linarith⟩
 
-theorem of_forall_covers (x : X.Over v.const v.field) (h : ∀ ε > 0, ∃ Y, v.DegLe Y (d + ε) ∧ Sys.Covers v.const ε Y X) : v.DegLe X d := by
-  refine ⟨x, fun {T r ε} m p e => ?_⟩
-  obtain ⟨δ, z, s⟩ := exists_pos_mul_lt e (2 + r)
-  obtain ⟨Y, y, c⟩ := h δ z
-  filter_upwards [y.rad_le m p z, eventually_tower_fits m] with α h f
-  linarith [(c.mul_left f.over).rad_le (one_div_pos.2 (Divisor.area_pos.2 f.ne_zero)) p.le]
-
-theorem of_covers (x : v.DegLe X d) (y : Y.Over v.const v.field) (c : Sys.Covers v.const 0 X Y) : v.DegLe Y d :=
-  of_forall_covers y fun _ e => ⟨X, x.mono (by linarith), c.mono e.le⟩
-
 end DegLe
 
 variable [v.Pointed]

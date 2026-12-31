@@ -65,27 +65,5 @@ theorem hom {G : Type} [CommGroup G] [TopologicalSpace G] [T1Space G] [IsMulTors
     refine injective_pow_iff_not_isOfFinOrder.2 (not_isOfFinOrder_of_isMulTorsionFree h) ?_
     simpa using (not_not.1 hn).trans (not_not.1 hm).symm
 
-theorem det {A R κ ν : Type} [CommRing A] [IsNoetherianRing A] [CommRing R] [Algebra A R] [CommRing κ] [IsDomain κ] [Fintype ν]
-    [DecidableEq ν] {U : MatRep K.toSubgroup ν R} (hU : U.IsRep A S) (hS : IsPrimeSet K S) (f : R →+* κ) {σ : K.toSubgroup}
-    (hσ : eps p σ = 1) {ζ : κˣ} (h : (U σ).map f = ζ.1 • 1) (hζ : ¬ IsOfFinOrder ζ) :
-    Thick K fun x => ∀ m : ℕ, m ≠ 0 → (1 - (U x).map f ^ m).det ≠ 0 := by
-  change Thick K fun x => ∀ m : ℕ, m ≠ 0 → (1 - U.map f x ^ m).det ≠ 0
-  refine ⟨fun k x e m hm => ?_, ⟨S, hS, fun x r hr => by simp [hU.ramKer hS.stable hr]⟩,
-    eventually_countable_forall.2 fun m => eventually_imp_distrib_left.2 fun hm =>
-      residual_of (P := fun x => (1 - U.map f x ^ m).det ≠ 0) ?_ hσ fun x => ?_⟩
-  · rw [← map_pow, conj_pow, map_mul, Matrix.det_one_sub_mul_comm, ← map_mul, inv_mul_cancel_left, map_pow]; exact e m hm
-  · have hc : IsCont A fun x => (1 - U (x ^ m)).det := IsCont.det fun i j => (IsCont.const _).sub ((hU.cont i j).comp (continuous_pow m))
-    have e x : (1 - U.map f x ^ m).det = f (1 - U (x ^ m)).det := by rw [f.map_det, map_sub, map_one, ← map_pow]; rfl
-    simp only [e]
-    exact (hc.isClosed_mem ((RingHom.ker f).restrictScalars A)).isOpen_compl
-  · have h0 : (U.map f x ^ m).charpolyRev ≠ 0 := fun e => by simpa using congrArg (Polynomial.eval 0) e
-    have hi : Function.Injective fun n : ℕ => (ζ ^ (n * m)).1 :=
-      Units.val_injective.comp ((injective_pow_iff_not_isOfFinOrder.2 hζ).comp (mul_left_injective₀ hm))
-    refine ((Polynomial.finite_setOf_isRoot h0).preimage hi.injOn).subset fun n hn => Eq.trans ?_ (not_not.1 hn)
-    rw [map_mul, map_pow, show U.map f σ = _ from h, smul_pow, one_pow, mul_smul_one, smul_pow, Matrix.charpolyRev,
-      ← Polynomial.coe_evalRingHom, RingHom.map_det, map_sub, map_one]
-    generalize U.map f x ^ m = M
-    congr 2; ext i j; simp [pow_mul]; ring
-
 end Thick
 end ArtinSoluble.D

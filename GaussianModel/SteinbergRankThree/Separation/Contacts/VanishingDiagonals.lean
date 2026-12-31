@@ -65,11 +65,6 @@ theorem not_le_box : ∀ᶠ q in v.twoCells, ¬red (p.x (q.1.1.D q.2.1 0)) ≤ r
       (y.on b.regular (On.compl (d.1.on_K ..) o)), x.excess_kernel_of_isValue a.mem a.fits, y.excess_kernel_of_isValue b.mem b.fits]
   exact (mul_pos (mul_pos c.1.unit_pos (area_pos.2 a.ne)) (mul_pos d.1.unit_pos (area_pos.2 b.ne))).ne'
 
-theorem vanishes_diag (e : 0 < ε 1) (s : tsupport ε ⊆ S.nhd) : p.diag.Vanishes ε θ :=
-  let ⟨_, t, i⟩ := exists_inGraphs e
-  eventually_two _ Set.countable_empty t t fun _ _ a b o x y => le_sup_of_le_left <| lat_le_sub_iff.2 <|
-    p.left.D_le (v.const_D a.mem b.mem o (a.fits_of s le_rfl) (b.fits_of s le_rfl)) a.regular b.regular o (i x y)
-
 theorem cross (e : 0 < ε 1) (w : ℝ) : ∀ᶠ q in v.twoCells, ∀ᶠ r in v.twoCells, Frame.Apart S.frames w [q.1.1, q.2.1, r.1.1, r.2.1] ∧
     Disjoint (q.1.1.sites ∪ q.2.1.sites) (r.1.1.sites ∪ r.2.1.sites) ∧ ∀ {X Y Z}, X ⊓ Y ≤ Z ⊔ (q.1.1.D r.1.1 ε ⊔ q.2.1.D r.2.1 ε) →
       v.const X → v.const Y → v.const Z → lat (p.x X) ⊓ lat (p.x Y) ≤ lat (p.x Z) ⊔ (sub (p.box q) ⊔ sub (p.box r)) := by
@@ -95,8 +90,6 @@ theorem cross (e : 0 < ε 1) (w : ℝ) : ∀ᶠ q in v.twoCells, ∀ᶠ r in v.t
 namespace Vanishes
 variable {p} (h : p.Vanishes χ θ)
 include h
-
-theorem anti (l : θ' ≤ θ) : p.Vanishes χ θ' := Eventually.mono h fun _ k => k.trans (by gcongr)
 
 theorem mono (l : χ ≤ ψ) (s : tsupport ψ ⊆ S.nhd) : p.Vanishes ψ θ := by
   filter_upwards [h, two_const s, two_const ((tsupport_subset l).trans s)] with q k a b
@@ -138,21 +131,6 @@ theorem translate [IsRich Ω] (g u : G) (s : tsupport ((u • χ).about g⁻¹) 
   simpa [box, Frame.D_translate, v.act_const g c, v.act_K g m.1, v.act_K u m.2, Frame.K_smul] using h
 
 end Vanishes
-
-variable (v) in
-theorem exists_square {O : Set G} (o : IsOpen O) (s : tsupport ψ ⊆ O) (l : O ⊆ R.V) :
-    ∃ χ : Profile G, tsupport χ ⊆ O ∧ ∀ (p : v.Pair) (θ), p.Vanishes ψ θ → p.Vanishes χ (θ + θ) := by
-  obtain ⟨χ, ε, w, t, e, -, rule⟩ := R.ideals.le_mul o s (l.trans R.inner)
-  replace l := l.trans R.subset
-  refine ⟨χ, t, fun p θ h => ?_⟩
-  filter_upwards [h, p.cross e w, p.on_box, two_const (s.trans l), two_const (t.trans l)] with q h₀ k o a c
-  refine (eventually_const (f := v.twoCells)).1 ?_
-  filter_upwards [h, k, p.on_box, p.not_le_box, two_const (s.trans l), two_const ((tsupport_subset zero_le).trans (s.trans l))] with r h₁ ⟨ap, d, k⟩ o' n b z
-  refine lat_cancel (p.left.on (.inl z) (Frame.on_D ..)) o' (p.left.on (.inl c) (On.compl (Frame.on_D ..) d.symm)) (On.compl o d.symm) n ?_
-  rw [inf_comm, sup_left_comm]
-  refine (k (Frame.D_zero r.1.1 r.2.1 ▸ rule _ _ _ _ ap) c z (v.const.inf a b)).trans (sup_le ?_ (sup_le_sup_left le_sup_left _))
-  rw [p.isExact.map_inf a b, lat_inf]
-  exact lat_inf_le (p.left.on (.inl a) (Frame.on_D ..)) o (p.left.on (.inl b) (On.compl (Frame.on_D ..) d)) (On.compl o' d) h₀ h₁
 
 theorem vanishes_of_share {h : ℝ} (m : T ∈ v.frames) (w : 9 * R.C * h ≤ T.width) (sa : tsupport A ⊆ R.V) (sb : tsupport B ⊆ R.V) (s : tsupport χ ⊆ R.V)
     (pa : A.peak ≤ h) (pb : B.peak ≤ h) (n : B ≠ 0) (l : ∀ u ∈ (tsupport B)⁻¹ * tsupport A, 4 * h < χ u) (t : 0 < θ)

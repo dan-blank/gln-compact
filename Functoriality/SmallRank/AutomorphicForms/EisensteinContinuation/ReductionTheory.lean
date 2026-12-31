@@ -147,6 +147,4 @@ theorem symplecticReductionTheory_of_siegel_godement (e2 : E2Siegel F S0) (hG : 
     · obtain rfl : i = n := by simp only at h; omega
       simp only [τx, dif_pos (show i - 1 < i by omega)]
       exact (min_le_right _ _).trans last
-theorem inS (e2 : E2Siegel F S0) (l : LeviMeasureData F S0 n) (hs : InSpecL l) : SiegelSetExists (F := F) S0 n := fun hn =>
-  siegelSets_of_symplecticReductionTheory (symplecticReductionTheory_of_siegel_godement e2 (inGod hn l hs WhittakerFunctionals.qU)) hn
 end EisensteinContinuation.C

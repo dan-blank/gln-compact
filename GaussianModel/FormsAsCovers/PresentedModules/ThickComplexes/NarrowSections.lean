@@ -7,58 +7,8 @@ noncomputable section
 namespace FormsAsCovers.Language.Thick
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes Filter Topology FormsAsCovers.Tests FormsAsCovers.Labels.Koszul Grand Grand.GradedComplexes
 
-section
-variable {G B S : Type} [AddCommGroup G] [Module ℝ G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {r : ℕ}
-  {𝔸 : Axes 𝒜 r} {R : Type} [Ring R] [BigLength R]
-
-theorem Narrow.isThickCx_of_mono (N : Narrow 𝒜 𝔸.h) (A : Ample 𝔸) {X : 𝔸.Mod R} {M} (i : X.obj ≅ (𝔸.of R).obj M) (good : ∀ g ∈ A.nef, 𝔸.Good M g)
-    (mono : ∀ δ > 0, ∀ s ∈ N.sec δ, ∀ a, Mono (M.act a (a + δ • 𝔸.h) s)) : N.IsThickComplex X := N.of_small A fun g m _ j => .of_forall fun t p => by
-  replace m := add_mem m (A.nef.smul_mem p.1.le A.mem)
-  generalize g + t • 𝔸.h = a at *
-  refine sub_eq_zero.2 ((N.injectiveAt_iff ..).1 fun ε p => eventually_mem_nhdsWithin.mono fun δ d s k => le_add_of_le_of_nonneg ?_ p.le).symm
-  rw [len_coh, Large.cohomologyLength_congr₂ i, Large.cohomologyLength_of_good₂ (good a m)]
-  split_ifs with e
-  · have := mono δ d s k a
-    rw [e, rank_model i (good a m) (good _ (add_mem m (A.nef.smul_mem (le_of_lt d) A.mem))),
-      erank_act (HomologicalComplex.singleObjHomologySelfIso (.up ℤ) 0 M), imageLength_of_mono]
-  · exact rank_nonneg _
-
-def Narrow.HasFree (N : Narrow 𝒜 𝔸.h) (U : Set G) (f : G → ℝ) : Prop := ∃ (R : Type) (_ : Ring R) (_ : Algebra ℚ R) (_ : BigLength R)
-  (M : GrMod 𝒜 (ModuleCat.{0} R)), (∀ δ, ∀ s ∈ N.sec δ, ∀ a, Mono (M.act a (a + δ • 𝔸.h) s)) ∧ ∀ g ∈ U, 𝔸.Good M g ∧ elen (M.obj g) = .ofReal (f g)
-
-def Narrow.HasThickComplex (N : Narrow 𝒜 𝔸.h) (U : Set G) (f : G → ℝ) : Prop := ∃ (R : Type) (_ : Ring R) (_ : Algebra ℚ R) (_ : BigLength R) (O : 𝔸.Mod R),
-  N.IsThickComplex O ∧ ∀ g ∈ U, ∀ j, O.obj.hl g j = if j = 0 then .ofReal (f g) else 0
-
-theorem Narrow.HasFree.thick {N : Narrow 𝒜 𝔸.h} (A : Ample 𝔸) {f} : N.HasFree A.nef f → N.HasThickComplex A.nef f := fun ⟨R, _, a, _, M, mono, k⟩ =>
-  have m (n : ℕ) := k _ (add_mem (zero_mem A.nef) (nsmul_mem A.mem n))
-  ⟨R, _, a, _, ⟨(𝔸.of R).obj M, fin_of_good fun n => ⟨(m n).1, (m n).2.trans_ne ENNReal.ofReal_ne_top⟩⟩,
-    N.isThickCx_of_mono A (.refl _) (fun g m => (k g m).1) fun δ _ => mono δ, fun g m j => (k g m).2 ▸ Large.cohomologyLength_of_good₂ (k g m).1 j⟩
-
-theorem Narrow.HasFree.limit {N : Narrow 𝒜 𝔸.h} {I : Type} {U : Set G} {f : I → G → ℝ} {l : G → ℝ} (h : ∀ i, N.HasFree U (f i))
-    (up : ∀ g ∈ U, ∀ n : ℕ, g + n • 𝔸.h ∈ U) {𝒰 : Ultrafilter I} {w : I → ℝ} (pos : ∀ i, 0 ≤ w i)
-    (lim : ∀ g ∈ U, Tendsto (fun i => w i * f i g) 𝒰 (𝓝 (l g))) : N.HasFree U l := by
-  choose R _ _ _ M mono h using h
-  obtain ⟨S, _, a, _, Φ, _, _, len⟩ := FormsAsCovers.Near.Inverse.exists_values R 𝒰 fun i => (w i).toNNReal
-  have := Φ.preservesFiniteLimits_of_preservesHomology; have := Φ.preservesFiniteColimits_of_preservesHomology
-  refine ⟨S, _, a, ‹_›, (famMod M).map Φ, fun δ s m a => ?_,
-    fun g m => ⟨?_, len _ _ ENNReal.ofReal_ne_top ((ENNReal.tendsto_ofReal (lim g m)).congr fun i => ?_)⟩⟩
-  · have : Mono ((famMod M).act a (a + δ • 𝔸.h) s) := ⟨fun _ _ e => funext fun i => (mono i δ s m a).1 _ _ (congrFun e i)⟩
-    exact Φ.map_mono _
-  · simpa only [zero_smul, add_zero] using good_of_joint (M := famMod M) (Tests.Limit.ev R) (fun _ => funext) (fun i n => (h i _ (up g m n)).1) Φ 0
-  · exact (ENNReal.ofReal_mul (pos i)).trans (congrArg _ (h i g m).2.symm)
-end
-
 open GaussianFoundations GaussianFoundations.Laurent
 variable {P A : Type} [Ring A] {Y : Tests.Space P} {d : ℕ} (F : Filtration Y d A) (H : Y.Convex)
-
-theorem factors : Factors (F.axes H).h (F.axes H) := by
-  filter_upwards [Ioo_mem_nhdsGT (Nat.one_div_pos_of_nat (α := ℝ) (n := d))] with δ ⟨p, l⟩
-  rw [lt_div_iff₀ d.cast_add_one_pos] at l
-  obtain ⟨x, m, -, k⟩ := F.exists_params (g' := δ • Y.polar H) (Y.Convex.smul_mem p.le H.2)
-  refine ⟨_, x, m, fun j => mem_span_of_koszul (N := fun n => F.deg H ((1 - δ * (d + 1)) • Y.polar H + n • δ • Y.polar H)) ?_
-    (k _ (Y.Convex.smul_mem (sub_nonneg.2 l.le) H.2))⟩
-  convert (F.axes H).mem j using 2
-  change _ = Y.polar H; module
 
 variable {F} [MulSemiringAction Laurent.Sym A] [Nominal A] (swaps : HasSwaps F) (comm : ∀ {S} {a b : A}, Lies S a → Lies Sᶜ b → Commute a b)
 include comm in
@@ -92,12 +42,6 @@ def narrow (unit : ∀ {U}, U ∈ Y.Convex → ∃ s ∈ F.sec U, IsUnit s) : Na
       fun x i => q ▸ k x _ _ (swaps.copy γ m) (l.mono (Set.compl_subset_compl.2 (Set.subset_biUnion_of_mem (u := S) i)))⟩
 
 variable {K : Type} [OpField K] [Algebra ℚ K] (T : Tower K d P) (H : T.space.Convex)
-
-omit [Algebra ℚ K] in
-theorem exists_unit {U} : U ∈ T.space.Convex → ∃ s ∈ T.sec U, IsUnit s := fun ⟨Q, q⟩ => by
-  have this (n : ℕ) : ∃ φ, ∀ v : Val (T.E n), v φ ≤ Q n v := let ⟨_, ⟨φ, m⟩, e⟩ := T.polytope q n; ⟨φ, fun v => e ▸ Finset.le_sup' v m⟩
-  choose φ l using this
-  exact ⟨fun n => (T.X n).unit (φ n), (Tower.mem_sec q).2 (.of_mem fun n => (T.X n).unit_mem (l n)), Pi.isUnit_iff.2 fun _ => AddChar.val_isUnit ..⟩
 
 omit [Algebra ℚ K] in
 theorem commute_tower {S} {a b : T.Ring} (p : Lies S a) (q : Lies Sᶜ b) : Commute a b :=

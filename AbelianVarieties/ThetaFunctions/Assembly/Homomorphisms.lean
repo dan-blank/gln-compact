@@ -1,5 +1,0 @@
-import AbelianVarieties.ThetaFunctions.GeometricPoints.AlgebraicMapDefs
-import AbelianVarieties.ThetaFunctions.GeometricPoints.BaseChangeMorphism
-import AbelianVarieties.ThetaFunctions.Parts.Part01
-import AbelianVarieties.ThetaFunctions.Uniformization.EquivariantDescent
-import AbelianVarieties.ThetaFunctions.Exponential.Morphisms

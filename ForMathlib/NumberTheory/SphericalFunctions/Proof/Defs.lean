@@ -33,9 +33,6 @@ def staircase : Fin n →₀ ℕ :=
 def blockKernel (t : A) (l : Fin n → ℕ) : MvPolynomial (Fin n) A :=
   ∏ i, ∏ j ∈ Ioi i, (X i - C (if l i = l j then 0 else t) * X j)
 
-def IsGradedSeries {σ : Type*} (w : σ → ℕ) (F : PowerSeries (MvPolynomial σ A)) : Prop :=
-  ∀ d, IsWeightedHomogeneous w (PowerSeries.coeff d F) d
-
 def laurentX (n : ℕ) (i : Fin n) : (AddMonoidAlgebra ℂ (Fin n → ℤ))ˣ :=
   ⟨.single (Pi.single i 1) 1, .single (-Pi.single i 1) 1,
     by simp [AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.one_def],

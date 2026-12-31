@@ -127,21 +127,6 @@ theorem Lift.skew (h : General r H) (l : Lift K r H f b P) {c : ι → ι} (hc :
   have := uq _ ⟨dag m, fun t i j => by simp [dagger, e, hc _, mul_comm]⟩
   exact ⟨M, m, fun t i j => neg_eq_iff_eq_neg.1 (congrFun₃ this t i j)⟩
 
-theorem Lift.invariant [CharZero K'] (h : General r H) (l : Lift K r H f b P) : ∃ M, Lift K r H f b M ∧
-    ∀ δ : Equiv.Perm ι, (∀ e J, b (e, J.image δ) = b (e, J)) → (∀ e i j, H e (δ i) (δ j) = H e i j) → ∀ e, (M e).submatrix δ δ = M e := by
-  classical
-  let Δ : Submonoid (Equiv.Perm ι) :=
-    { carrier := {δ | ∀ P, Lift K r H f b P → Lift K r H f b fun e => (P e).submatrix δ δ}
-      one_mem' := fun _ => id
-      mul_mem' := fun x y P l => y _ (x P l) }
-  obtain ⟨M, ⟨m, e⟩, uq⟩ := l.mean h (Δ := Δ) (Nat.cast_ne_zero.2 Fintype.card_ne_zero) fun δ => δ.2 P l
-  refine ⟨M, m, fun δ hb hH => ?_⟩
-  have hδ : δ ∈ Δ := fun P l => ⟨by simp [l.red, hH], funext fun x => by
-    rw [ArtinSoluble.G.polys, ← part_pminor_eq_pminor_submatrix δ.injective]; exact (congrFun l.polys (x.1, _)).trans (hb _ _),
-    rank_scale l.rank δ δ 1 1 (by simp [diff])⟩
-  refine congrFun (uq _ ⟨hδ M m, fun t i j => (e t _ _).trans ?_⟩)
-  exact Fintype.prod_bijective (· * (⟨δ, hδ⟩ : Δ)) (Finite.injective_iff_bijective.1 (mul_left_injective _)) _ _ fun _ => rfl
-
 end Valuation
 
 theorem exists_pair₀ [IsAlgClosed K] (h : General r H) (hC : InC r a) (s : Spec a (polys H)) :

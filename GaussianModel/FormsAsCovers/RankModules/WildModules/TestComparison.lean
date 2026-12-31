@@ -15,15 +15,6 @@ theorem Kron.IsPiece.moved {X Z Z' : N.Sub Unit} (f : ∀ s ∈ M.sites ∪ M.sp
     M.IsPiece X Z Z' → M.IsPiece (perm g X) (perm g Z) (perm g Z') := fun ⟨l, S, s, x, z, z'⟩ =>
   ⟨by simpa, g '' S, Site.image_of_fix f ▸ Set.image_mono s, On.image x g, g.image_compl S ▸ On.image z g, g.image_compl S ▸ On.image z' g⟩
 
-theorem Kron.HasStableTests.moved (h : M.HasStableTests j d t γ η α) (l : Lies (M.sites ∪ M.spare) d) (f : ∀ s ∈ M.sites ∪ M.spare, g s = s) :
-    M.HasStableTests j d (fun A B => t (perm g A) (perm g B)) γ η α := by
-  have e {a : Op k} (l : Lies (M.sites ∪ M.spare) a) : (a.map j.toHom).map (perm g).toHom = a.map j.toHom := (smul_map j g a).trans (by rw [l.fixed f])
-  have r := e l ▸ irregularity_map (perm g) (d.map j.toHom)
-  refine ⟨fun w p => by simpa using h.bound (w.moved f) (p.moved f), fun x y z u v => h.add (x.moved f) (y.moved f) (z.moved f) (by simpa) (by simpa),
-    fun p m m' w w' s s' i i' rel => ?_⟩
-  exact h.robust p (fun _ _ l => (perm g).mono (m l)) (fun _ _ l => (perm g).mono (m' l)) (w · |>.moved f) (w' · |>.moved f) (by simpa using s) (by simpa using s')
-    (by simpa only [r]) (by simpa only [r]) (by simpa only [e (M.letter_lies _)] using rel.map (perm g))
-
 namespace Degeneration
 variable (Δ : Degeneration j R b)
 

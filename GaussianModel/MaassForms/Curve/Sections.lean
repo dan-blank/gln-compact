@@ -142,8 +142,6 @@ theorem subbundle_step (a : v.field A) (w) : v.Subbundle₃ (v.step A w) := by
 theorem on_step {R : Set Site} (a : v.field A) (o : On R A) (w) : On R (v.step A w) := Roch.stepm_empty v A ▸ Roch.on_stepm v marking_empty a o (by simp) w
 theorem step_mono (a : v.field A) (b : v.field B) (l : A ≤ B) (h : w ≤ w') : v.step A w ≤ v.step B w' := by
   simpa only [Roch.stepm_empty] using Roch.stepm_mono v marking_empty a b le_rfl l h
-theorem step_step (a : v.field A) (w w') : v.step (v.step A w) w' = v.step A (min w w') := by
-  simpa only [Roch.stepm_empty] using Roch.stepm_stepm v marking_empty a w w'
 theorem h0_step_of_le (a : v.field A) (l : w ≤ w') : v.h0 (v.step A w') w = v.h0 A w := by
   simpa only [Roch.stepm_empty, Roch.h0m_empty] using Roch.h0m_stepm_of_le v marking_empty a l
 theorem h0_step_of_ge (a : v.field A) (l : w ≤ w') : v.h0 (v.step A w) w' = w' * rk (v.step A w) - v.ht (v.step A w) := by

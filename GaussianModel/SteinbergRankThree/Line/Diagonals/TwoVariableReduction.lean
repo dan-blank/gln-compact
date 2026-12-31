@@ -39,9 +39,6 @@ theorem const (t : Tendsto r σ.𝒰 atTop) (n : ℕ) : HasMass v r (fun _ => n)
 theorem orders (t : Tendsto r σ.𝒰 atTop) (g : σ → Shift v) (D : Div v) : HasMass v r (fun i => (orders (r i) (σ.N i) (g i • D)).degree) D.mass :=
   tendsto_degree_orders_smul t g D
 
-theorem eventually_le (h : HasMass v r d w) (l : w < w') : ∀ᶠ i in σ.𝒰, d i ≤ w' * vol v r i :=
-  (Tendsto.eventually_le_const l h).mono fun i => (div_le_iff₀ (vol_pos i)).1
-
 variable (v) in
 theorem «exists» (t : Tendsto r σ.𝒰 atTop) (p : 0 ≤ w) : ∃ d, HasMass v r d w :=
   let ⟨α, e, _⟩ := Divisor.exists_disjoint (0 : Div v) 0 p

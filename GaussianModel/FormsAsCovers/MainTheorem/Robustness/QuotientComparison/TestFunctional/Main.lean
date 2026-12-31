@@ -32,14 +32,6 @@ theorem has_tw {p} {E : (Y.all.axes H).Mod R} (am : IsAmple (Y.all.rich H) p) (k
 
 variable {Y' : X'.Over} {H' : (convex P').Convex} (e : Proper Y Y' ρ) (m : H.1 ∘ ρ ∈ Deg H') (κ : Ranks.Kind (Y'.all.deg H')) (h : Deg H) (p a : Deg H')
 
-variable (η) in
-structure Proper.Rounds (M : GrMod (Y'.all.deg H') (Spaces R)) (Q : (Y'.all.axes H').Mod R) : Prop where
-  ample : IsAmple (Y'.all.rich H') p
-  base : Dom (Y'.all.rich H') p (e.deg m h)
-  twist : Dom (Y'.all.rich H') p a
-  near : ∃ (Z : _) (u : Z ⟶ M) (v : Z ⟶ coh 0 Q), ∀ n ∈ Icc 1 (Generic.reach d), letI c := e.deg m (n • h) + a
-    (κ.Inverts Z c ∧ κ.Inverts M c) ∧ isoError (u.app c) + isoError (v.app c) + Frame.irreg Q c ≤ η
-
 end
 
 section

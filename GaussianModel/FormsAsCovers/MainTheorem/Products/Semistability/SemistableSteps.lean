@@ -57,11 +57,6 @@ theorem total (w : Weight) : V.val w R - V.val w 0 ≤ w.val (V.upper R) - w.val
   rw [← sum_range_sub, w.val_pi, w.val_pi, kernel, sum_range, sum_range, mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
   exact sum_le_sum fun n _ => by simp only [val, upper, lower]; linarith [(V.x n).sub_le w (V.le n) (V.base n)]
 
-structure Spans (S : ∀ n, L n → L' n) : Prop where
-  span (n) : IsSpan (S n)
-  lower (n) : S (n + 1) ((V.x n).map (V.Z n) ⊔ V.A (n + 1)) = (V'.x n).map (V'.Z n) ⊔ V'.A (n + 1)
-  upper (n) : S n (V.Z n) = V'.Z n
-
 structure Good (θ : Weight) (κ γ m : ℝ) : Prop where
   low : ∃ τ, R * τ ≤ γ * m ∧ ∀ n ≤ R, Low (θ.both (κ + γ)) (V.A n) (V.Z n) τ
   kernel : (|θ.l| + κ + 1) * V.kernel R ≤ γ * m
@@ -69,8 +64,6 @@ structure Good (θ : Weight) (κ γ m : ℝ) : Prop where
   mean : V.val θ 0 ≤ V.val θ R + γ * m
 
 variable {V V' R} {θ : Weight} {κ γ m C : ℝ} {S : ∀ n, L n → L' n}
-
-abbrev spans (S : ∀ n, L n → L' n) (R : ℕ) (N : ∀ n : Fin R, L (n.1 + 1)) (n : Fin R) := S _ (N n)
 
 namespace Good
 

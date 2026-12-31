@@ -19,9 +19,6 @@ theorem IsFinite.exists_finset_lawSupportedIn (h : y.IsFinite) : ∃ S : Finset 
     exact ⟨_, nhdsWithin_le_nhds (Ico_mem_nhds l (Classical.not_imp.1 m).1), null k⟩
   · exact ⟨Ico x q, mem_of_superset self_mem_nhdsWithin fun s k => ⟨not_lt.1 fun l => e ⟨s, l, k⟩, (Classical.not_imp.1 k).1⟩, null m⟩
 
-theorem IsFinite.eventually_eq (h : y.IsFinite) (t : ℝ) : ∀ᶠ s in 𝓝[<] t, y s = y t :=
-  ((y.tendsto_lt t).eventually ((Set.Finite.sdiff h (t := {y t})).isClosed.compl_mem_nhds (by simp))).mono fun s k => by_contra fun n => k ⟨⟨s, rfl⟩, n⟩
-
 theorem IsFinite.in_of_ae (h : y.IsFinite) {P : α → Prop} (e : ∀ᵐ t, P (y t)) : y.In P := fun t =>
   (y.in_of_ae (P := fun a => a ∈ range y ∧ P a) (Set.Finite.inter_of_left h _).isClosed (by simpa using e) t).2
 

@@ -24,13 +24,4 @@ variable [Fintype σ] (ℓ : σ → ℚ_[p])
 
 variable [CommRing T] [CA.IsCNL T] {O : Over T B}
 
-theorem Over.Pt.norm_app (x : O.Pt) (u) : ‖x.app u‖ ≤ 1 :=
-  (Over.IsCoeff.content (g := u.1) ⟨fun _ => u, by simp, fun _ => tendsto_const_nhds⟩).le_one x
-
-variable (O) in
-def Over.graph : Subring (MvPowerSeries σ T × MvPowerSeries σ O.tens) :=
-  have := B.complete
-  ⨅ (x : O.Pt) (χ : Chars p σ), (takes B le_rfl).toSubring.comap (((evHom x.app x.norm_app χ).comp (.snd _ _)).prod
-    (RingHom.pi fun n => (evHom x.hom x.norm_le (B.θ ℓ n * χ)).comp (.fst _ _)))
-
 end ArtinSoluble.D.BoundaryPointRing

@@ -178,18 +178,6 @@ theorem SmallElementCondition.mul (h : SmallElementCondition R x) (h' : SmallEle
 end
 
 section
-open Polynomial
-variable {K : Type} [Field K] {R : ℕ} {z : K}
-theorem SmallElementCondition.inv (h : SmallElementCondition R z) : SmallElementCondition R z⁻¹ := by
-  by_cases z0 : z = 0
-  · rwa [z0, inv_zero, ← z0]
-  obtain ⟨P, a, b, c, d⟩ := h
-  let _ := invertibleOfNonzero z0
-  exact ⟨P.reverse, mt reverse_eq_zero.1 a, P.reverse_natDegree_le.trans b, fun i => (coeff_reverse P i).symm ▸ c _,
-    (eval₂_reverse_eq_zero_iff _ z P).2 d⟩
-end
-
-section
 open MvPolynomial
 variable {K σ τ α : Type} [CommRing K] {R R' : ℕ} {P Q : MvPolynomial σ K}
 theorem SmallMvPolynomialCondition.mono (h : SmallMvPolynomialCondition R P) (l : R ≤ R') : SmallMvPolynomialCondition R' P := ⟨h.1.trans l, fun m => (h.2 m).mono l⟩

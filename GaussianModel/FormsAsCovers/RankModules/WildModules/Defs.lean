@@ -30,14 +30,5 @@ def IsWild (X : N.Sub Unit) : Prop := ∃ T : Set Site, T.Countable ∧ Disjoint
 
 def IsPiece (X Z Z' : N.Sub Unit) : Prop := Z ≤ Z' ∧ ∃ S, M.sites ∪ M.spare ⊆ S ∧ On S X ∧ On Sᶜ Z ∧ On Sᶜ Z'
 
-structure HasStableTests (d : Op k) (t : N.Sub Unit → N.Sub Unit → ℝ) (γ η α : ℝ) : Prop where
-  bound {X Z Z'} : M.IsWild j X → M.IsPiece X Z Z' → |t (X ⊓ Z) (X ⊓ Z')| ≤ γ * (rk Z' - rk Z)
-  add {A B C} : M.IsWild j A → M.IsWild j B → M.IsWild j C → A ≤ B → B ≤ C → t A B + t B C ≤ t A C
-  robust {n : ℕ} {X X' : ℕ → N.Sub Unit} {R : N.Sub (Fin n ⊕ Fin n)} {m : ℝ} : 0 < m → Monotone X → Monotone X' → (∀ l, M.IsWild j (X l)) →
-    (∀ l, M.IsWild j (X' l)) → rk (X n) - rk (X 0) ≤ m → rk (X' n) - rk (X' 0) ≤ m →
-    ∑ l ∈ .range n, irregularity (d.map j.toHom) (X l) (X (l + 1)) ≤ η * m →
-    ∑ l ∈ .range n, irregularity (d.map j.toHom) (X' l) (X' (l + 1)) ≤ η * m →
-    Relates (fun i => (M.letter i).map j.toHom) (η * m) X X' R → t (X' 0) (X' n) ≤ t (X 0) (X n) + α * m
-
 end Kron
 end FormsAsCovers.Labels

@@ -80,13 +80,6 @@ theorem coeff_series (p : ℤ[X]) (n) : PowerSeries.coeff n (series k (of p)) = 
 
 end Free
 
-theorem map_aeval (φ : R →ᵣ D) (t : R) (p : ℤ[X]) : φ (p.aeval t) = p.aeval (φ t) := (p.aeval_algHom_apply φ.toRingHom.toIntAlgHom t).symm
-
-theorem germ_scalars {β : B →ᵣ R} (t : σ → R) (s : ∀ i (g : 𝔖), g • t i = t i) (gen : ∀ Q : Subring R, (∀ c, β c ∈ Q) → (∀ i, t i ∈ Q) → ∀ a, a ∈ Q)
-    {ρ τ : Act R D} [ρ.Unital] [τ.Unital] (b : (germ ρ).comap β = (germ τ).comap β) (e : ∀ i, ρ (t i) = τ (t i)) : germ ρ = germ τ :=
-  Spans.ext (f := fun i => Free.lift (t i) (s i)) (fun Q p q => gen Q.toSubring p fun i => by simpa using q i .gen) b fun i =>
-    Free.germ_ext (by simpa using e i)
-
 open PowerSeries
 
 theorem corank_pow (m : ℕ) : Rk.along (C (R := k)) ⊤ (img (X ^ m : k⟦X⟧)) = m := by

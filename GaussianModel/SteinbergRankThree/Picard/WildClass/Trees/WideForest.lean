@@ -132,10 +132,6 @@ theorem segment_inr (j) (m : MeasurableSet S) : T.segment (.inr j) S = T.curveEd
   exact congrArg (· ⊓ _) ((edge_of_copy ((X.leaf _).isCopy_self fun _ _ => rfl) (T.isCopy j) _).trans
     (by simp [curveEdgePart, TestTree.profile, Set.indicator_indicator, Set.inter_comm]))
 
-theorem coprime (e) (m : MeasurableSet S) : T.top ≤ T.segment e S ⊔ T.segment e Sᶜ := by
-  rw [← space_eq, ← T.woods.test_top, ThickGraphForest.test_single, segment, segment, ← Label.Source.sub_sup _ (by exact inf_le_left)]
-  exact Label.Source.sub_mono _ ((T.isLogEdge e).coprime (T.le_bound e) (T.bound_pos e) m _ (T.atEnds_lt h e))
-
 abbrev cut (𝒮 : Finset {S : Set Gt // MeasurableSet S}) := T.woods.split (Option.some_injective _) (fun u (S : 𝒮) => u ∈ S.1.1)
   fun _ => measurable_pi_iff.2 (fun S : 𝒮 => S.1.2.mem) (.singleton _)
 

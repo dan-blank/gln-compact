@@ -60,12 +60,4 @@ structure IsTrue (D : ι → Set (P → ℝ)) (N : ℕ) (m : ℝ) (Q : ∀ i, (�
   size : ∀ᶠ i in 𝒰, size (h i) (Q i) ≤ N * m
   bound ⦃t : ∀ i, Test (H i)⦄ ⦃a ε : ℝ⦄ : Deep X 𝒰 t D h a → 0 ≤ a → 0 < ε → ∀ᶠ i in 𝒰, |value (t i) (Q i)| ≤ N * a * Transport.size (h i) (Q i) + ε
 
-variable (d) in
-def HasRanks (N : ℕ) : Prop := ∀ ⦃P ι : Type⦄ [Divisors P] ⦃X : Summit.Model P d⦄ ⦃Y : X.Over⦄ (𝒰 : Ultrafilter ι) ⦃H : ι → (convex P).Convex⦄ (𝕋 : ι → EvenSiteBaseChange Y)
-  ⦃h : ∀ i, Deg (H i)⦄ (am : ∀ i, IsAmple (Y.all.rich (H i)) (h i)) (κ : ∀ i, Ranks.Kind (Y.all.deg (H i))) ⦃D : ι → Set (P → ℝ)⦄, (∀ i, X.IsBig (H i)) →
-  (∀ᶠ i in 𝒰, (∃ δ > (0 : ℝ), δ • (H i).1 ≤ (h i).1) ∧ AreSmall Y (D i) ((N : ℝ)⁻¹ • h i)) →
-  ∃ σ : (∀ i, Test (H i)) → (∀ i, (stage (𝕋 i) (am i) (κ i)).Mod) → ℝ, (∀ t, Deep X 𝒰 t D h 1 → Ranks.IsRank 𝒰 N (σ t)) ∧
-    ∀ ⦃M : ∀ i, (stage (𝕋 i) (am i) (κ i)).Mod⦄ ⦃Γ D' η m⦄, 0 < η → IsUniform 𝒰 h N Γ → (∀ᶠ i in 𝒰, D i ⊆ D' i ∧ Covers (Γ i) (D' i) (h i) N η (M i) ∧ ∀ n ∈ Icc 1 N, RamanujanBound.len ((M i).obj (n • h i)) + η ≤ m) →
-      ∃ Q, IsTrue 𝒰 (𝕋 := 𝕋) h D' N m Q ∧ ∀ t, Deep X 𝒰 t D h 1 → ∀ᶠ i in 𝒰, |σ t M - value (t i) (Q i)| ≤ N * η
-
 end FormsAsCovers.Summit.Robustness.Values

@@ -82,9 +82,6 @@ def extend (j : SitedFieldEmbedding Ω Ω') (x : c.Valued Ω) : c.Valued Ω' :=
 
 def embed (σ : PartialFieldEmb c.field Ω) : c.Valued Ω := .ofPEmb σ.toPartialRankEmbedding (fun _ _ _ => c.alg_of_const) σ.map_perm
 
-def SamePoint (x : c.Valued Ω) (y : c.Valued Ω') : Prop :=
-  ∃ (F : SubField Ω) (j : PartialFieldEmb F Ω'), ∀ {ι : Type} [Finite ι] {X : L.Sub ι}, c.field X → F (x X) ∧ j (x X) = y X
-
 def Keeps (x : c.Valued Ω) {k : ℕ} (C : L.Sub (Fin k × ι)) : Prop :=
   ∀ φ, IsProfile φ → rk (x C ⊓ (x (c.K k φ)).left ι) = rk (C ⊓ (c.K k φ).left ι)
 

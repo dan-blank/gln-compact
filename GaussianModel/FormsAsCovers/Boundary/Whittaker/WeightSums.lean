@@ -18,13 +18,6 @@ theorem summable_global (c : HasCompactSupport w) (g) : Summable fun γ => w (gl
 theorem per_global {γ} (p : γ ∈ pinned n E m) (g) : per m w (global γ * g) = per m w g :=
   .trans (by simp [per, mul_assoc]) ((Equiv.mulRight (⟨γ, p⟩ : pinned n E m)).tsum_eq _)
 
-theorem continuous_per (c : Continuous w) (s : HasCompactSupport w) : Continuous (per m w) := continuous_iff_continuousAt.2 fun g => by
-  obtain ⟨K, l, o⟩ := exists_compact_mem_nhds g
-  have f := (finite_moves l s).preimage (pinned n E m).subtype_injective.injOn
-  refine (continuous_finsetSum f.toFinset fun γ _ => c.comp' (continuous_const_mul (global γ.1))).continuousAt.congr ?_
-  filter_upwards [o] with x p
-  exact (tsum_eq_sum' fun γ ne => f.mem_toFinset.2 ⟨x, p, subset_tsupport _ ne⟩).symm
-
 theorem per_step [CompleteSpace V] (e : l.1 + 1 = k) (c : HasCompactSupport w) (g) : per k w g = ∑' ξ, per l w (global (rep e ξ) * g) := by
   refine ((cosets E e).tsum_eq _).symm.trans (((cosets E e).summable_iff.2 ((summable_global c g).subtype _)).tsum_prod.trans ?_)
   simp [per, cosets, mul_assoc]
@@ -57,31 +50,5 @@ theorem exists_cutoff (m : ℕ) (c : IsCompact C) : ∃ (θ : GA n E → ℂ) (C
     fun g p => congrArg Complex.ofReal (one ⟨_, Set.inv_mem_inv.2 p, rfl⟩), fun g => by simpa [abs_of_nonneg (b _).1] using (b _).2, fun g ne => ?_⟩
   obtain ⟨x, p, e⟩ := not_not.1 fun h => ne (congrArg Complex.ofReal (zero h))
   exact ⟨_, QuotientGroup.eq.1 e.symm, _, Set.inv_mem_inv.2 (interior_subset p), by simp⟩
-
-theorem exists_weight {a} {W : GA n E → ℂ} (cw : Continuous W) (left : ∀ y g, W (upper y * g) = adeleClassCharacter a (simple y) * W g) (c : IsCompact C) :
-    ∃ w, IsWhittaker a w ∧ ∀ γ ∈ pinned n _ 0, ∀ c ∈ C, per 0 w (γ * c) = W (γ * c) := by
-  obtain ⟨θ, C', c', ct, inv, one, -, s⟩ := exists_cutoff 0 c
-  obtain ⟨K, k, t⟩ := Series.exists_tile_subset n E
-  obtain ⟨β, e, -, cb, b⟩ := exists_continuous_one_zero_of_isCompact ((k.image continuous_upper).mul c') isClosed_empty (Set.disjoint_empty _)
-  let w := (fun g => θ g * W g / (max (per 0 β g) 1 : ℝ)) * fun g => (β g : ℂ)
-  have p (g) : per 0 w g = θ g * W g := by
-    rw [per_mul fun γ p g => by
-      rw [per_global p, inv _ (map_mem_pinned _ p)]
-      obtain ⟨y, rfl⟩ := exists_upper p
-      rw [global_upper, left, simple_rat, addChar_algebraMap_eq_one, one_mul]]
-    by_cases z : θ g = 0
-    · simp [z]
-    have : 1 ≤ per 0 β g := by
-      obtain ⟨_, p, c, m, rfl⟩ := s g z
-      obtain ⟨y, rfl⟩ := exists_upper p
-      obtain ⟨δ, d, -⟩ := existsUnique_cell_left y
-      exact (e ⟨_, ⟨_, t d, rfl⟩, c, m, by simp [upper_unipotentMul, global_upper, mul_assoc]⟩).ge.trans
-        (((summable_global cb _).subtype _).le_tsum (⟨upper δ, upper_mem_pinned δ⟩ : pinned n E 0) fun _ _ => (b _).1)
-    rw [max_eq_left this, show per 0 (fun g => (β g : ℂ)) g = per 0 β g from (Complex.ofReal_tsum _).symm,
-      div_mul_cancel₀ _ (Complex.ofReal_ne_zero.2 (by positivity))]
-  refine ⟨w, ⟨?_, (cb.comp_left Complex.ofReal_zero).mul_left, fun y g => ?_⟩, fun γ q c m => by rw [p, inv γ q, one c m, one_mul]⟩
-  · exact ((ct.mul cw).div (Complex.continuous_ofReal.comp ((continuous_per β.2 cb).max continuous_const))
-      fun _ => Complex.ofReal_ne_zero.2 (by positivity)).mul (Complex.continuous_ofReal.comp β.2)
-  · rw [unipotentSum_eq, p, p, left, inv _ (upper_mem_pinned y), mul_left_comm]
 
 end FormsAsCovers.Boundary.Whittaker

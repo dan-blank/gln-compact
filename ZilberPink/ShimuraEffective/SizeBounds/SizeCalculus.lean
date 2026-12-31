@@ -14,7 +14,6 @@ structure Sc where
   big : Big R
 def sk (m : ℕ) {R : ℕ} (b : Big R) : Sc := ⟨ack (m + 4), R, ack_mono_right _, fun _ b => (iterate_pw_le_ack_four (two b)).trans (ack_le_ack (by omega) le_rfl), b⟩
 def sA {R : ℕ} (b : Big R) : Sc := sk 2 b
-def sG {F : ℕ → ℕ} (g : IsGrowthScale F) {R : ℕ} (b : Big R) : Sc := ⟨F, R, g.mono, fun x b => ((big_A b).trans (le_A 8 _)).trans (g.le x), b⟩
 namespace Sc
 variable (s : Sc) {i j : ℕ}
 def lv (j : ℕ) : ℕ := s.F^[j] s.R
@@ -28,12 +27,8 @@ class NatSizeBound (s : Sc) (n : ℕ) (j : outParam ℕ) : Prop where le : n ≤
 variable {s : Sc} {i j k l m n : ℕ} {K α β γ σ τ υ ι E : Type}
 theorem nb (s : Sc) (n k : ℕ) {j : ℕ} [h : NatSizeBound s n j] (l : j ≤ k := by first | decide | omega) : n ≤ s.lv k := h.le.trans (s.up l)
 namespace NatSizeBound
-class BoolIsTrue (b : Bool) : Prop where h : b = true
-instance : BoolIsTrue (no_index true) := ⟨rfl⟩
-instance (priority := 10) lit [h : BoolIsTrue (Nat.ble n 65536)] : NatSizeBound s (no_index (OfNat.ofNat n)) 0 := ⟨two s.big (Nat.le_of_ble_eq_true h.h)⟩
 instance lv : NatSizeBound s (s.lv j) j := ⟨le_rfl⟩
 instance baseA {R : ℕ} {b : Big R} : NatSizeBound (sA b) R 0 := ⟨le_rfl⟩
-instance baseG {F R} {g : IsGrowthScale F} {b : Big R} : NatSizeBound (sG g b) R 0 := ⟨le_rfl⟩
 instance instNbSkBase {R : ℕ} {b : Big R} : NatSizeBound (sk k b) R 0 := ⟨le_rfl⟩
 section
 variable [a : NatSizeBound s m i] [b : NatSizeBound s n j]
@@ -75,7 +70,6 @@ instance cdm : NatSizeBound s (cd K (Matrix σ τ α)) (max k (max l i + 1) + 1)
 end NatSizeBound
 
 variable [Field K] [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] [FiniteCoordinates₂ K γ] [FiniteCoordinates₂ K E]
-class PolynomialMapSize (K : Type) [Field K] (s : Sc) {β : Type} [FiniteCoordinates₂ K β] (b : β) (j : outParam ℕ) : Prop where al : Als K (s.lv j) b
 variable (K β) in
 class Lin [AddCommGroup β] : Prop where add : ∀ x y : β, FiniteCoordinates₂.e (K := K) (x + y) = FiniteCoordinates₂.e x + FiniteCoordinates₂.e y
 variable (K E) in
@@ -100,23 +94,6 @@ variable [AddCommGroup α] [AddCommGroup β] [u : Lin K α] [v : Lin K β] [Fint
 instance : Lin K (α × β) := ⟨fun x y => funext (Sum.rec (congrFun (u.add x.1 y.1)) (congrFun (v.add x.2 y.2)))⟩
 instance : Lin K (σ → α) := ⟨fun x y => funext fun j => congrFun (u.add (x j.1) (y j.1)) j.2⟩
 instance : Lin K (Matrix σ τ α) := inferInstanceAs (Lin K (σ → τ → α))
-instance PolynomialMapSize.zero : PolynomialMapSize K s (0 : β) 0 := ⟨fun j => (congrFun (AddMonoidHom.mk' _ v.add).map_zero j).symm ▸ algebraicSize_zero (two s.big)⟩
 end
-namespace PolynomialMapSize
-theorem up {b : β} (h : PolynomialMapSize K s b i) (l : i ≤ j := by omega) : Als K (s.lv j) b := fun x => algebraicSize_mono (h.al x) (s.up l)
-instance mk' {a : α} {b : β} [h : PolynomialMapSize K s a i] [h' : PolynomialMapSize K s b j] : PolynomialMapSize K s (a, b) (max i j) := ⟨Sum.rec h.up h'.up⟩
-instance (priority := 100) app [Fintype σ] {b : σ → β} {x : σ} [h : PolynomialMapSize K s b i] : PolynomialMapSize K s (b x) i := ⟨fun y => h.al (x, y)⟩
-instance (priority := 100) row [Fintype σ] [Fintype τ] {b : Matrix σ τ β} {x : σ} [h : PolynomialMapSize K s b i] : PolynomialMapSize K s (b x : τ → β) i :=
-  ⟨fun y => h.al (x, y)⟩
-instance inv [Field E] [r : Rg K E] {z : E} [h : PolynomialMapSize K s z i] : PolynomialMapSize K s z⁻¹ (i + 1) :=
-  ⟨fun y => algebraicSize_mono (r.al ((s.bg i).trans (self_le_iterate_pw 8 _)) (algebraicSize_inv (r.la (s.bg i) h.al)) y) (s.st i 16)⟩
-variable [CommRing E] [r : Rg K E]
-theorem of {z : E} (h : IsSmallAlgebraicNumber (s.lv i) z) : PolynomialMapSize K s z (i + 1) := ⟨fun y => algebraicSize_mono (r.al (s.bg i) h y) (s.st i 8)⟩
-instance int {c : ℤ} [h : NatSizeBound s c.natAbs i] : PolynomialMapSize K s (c : E) (i + 1) := of (algebraicSize_intCast ((Int.natCast_natAbs c).ge.trans (Int.ofNat_le.2 h.le)) (two (s.bg i)))
-instance nat [h : NatSizeBound s n i] : PolynomialMapSize K s (n : E) (i + 1) := Int.cast_natCast (R := E) n ▸ int (c := n) (h := h)
-instance one : PolynomialMapSize K s (1 : E) 1 := Nat.cast_one (R := E) ▸ nat (h := ⟨two s.big⟩)
-instance lit [n.AtLeastTwo] [NatSizeBound.BoolIsTrue (Nat.ble n 65536)] : PolynomialMapSize K s (no_index (OfNat.ofNat n) : E) 1 := nat (h := .lit)
-instance im [FiniteCoordinates₂ K ℂ] [Rg K ℂ] : PolynomialMapSize K s Complex.I 1 := of (Al_of_mul_pow_four_eq_one (s.bg 0) 1 (by omega) (by simp))
-end PolynomialMapSize
 
 end ShimuraEffective.K

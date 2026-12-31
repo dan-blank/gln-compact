@@ -13,11 +13,6 @@ class PureIntegers : Prop where
   out {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} {S : Stage L Z} {ι} {R : Rep Z} :
     IsInfinite S.E.toCover ι → R.IsAlgebraic (ι.comp toWeil) → WeilOn S.E.toCover R
 
-class EveryPrime : Prop where
-  out {L : Lin} [World L] [Sheaves L] [Places L] {Z Z' : Flow} [Linear Z'] {S : Stage L Z} {ι} {q : Z.Hom Z'} {Λ : Local Z'} {R : Rep Z'} :
-    IsInfinite S.E.toCover ι → TrueClasses S Λ q → Λ.ι = q.1.comp (ι.comp toWeil) → R.IsAlgebraic Λ.ι →
-      ∃ E : Subfield ℂ, NumberField E ∧ ∀ p ∈ Λ.good, ∀ z, Λ.IsPower p z → WeilAt R E z
-
 class HasInfinite : Prop where
   out {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} (S : Stage L Z) : ∃ ι, IsInfinite S.E.toCover ι
 

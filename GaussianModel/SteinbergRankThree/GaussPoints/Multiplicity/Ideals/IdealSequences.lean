@@ -47,9 +47,6 @@ def words (m j : ℕ) : Marked k S :=
     q.l.countable.union (Set.countable_iUnion fun _ => Set.countable_iUnion fun _ => q.l.countable'.image _), h.1, h.2.1, o.1, o.2.2,
     Poly.poly_parametrisedWords (by simpa using Poly.var (k := k) (S := S) (T := q.T) 1 p (by simpa using q.subset)) _ q.const (Sys.over_sys.1 q.over).1 q.on_N m j⟩
 
-theorem sys_words (m j) : (q.words m j).sys = asSystem k (Maass.sys N A) ^ m :=
-  Subtype.ext ((layout_spec q.l q.on_N q.on_A m).2.2.trans (by rw [asSystem_eq q.over, one_mul]; rfl))
-
 theorem words_I {B : Fibre k} {y : P → B.κ.Sub Unit} (o : On (S p) (y p)) (l : y p ≤ B.c N) (m j) : (q.words m j).I B y = q.l.words m B N (y p) j :=
   q.l.specialised_ideal_words_eq_words (I := fun _ y => y p) q.const (Sys.over_sys.1 q.over).1 q.on_N (On.mono o q.subset) l m j
 
@@ -65,8 +62,6 @@ inductive Term
   | scale (c : ℝ≥0) (pos : 0 < c) (d : ℝ) (t : Term)
 
 namespace Term
-
-def smul (c : ℝ≥0) (t : Term F P) : Term F P := if h : 0 < c then scale c h 0 t else zero
 
 def order (B : Fibre k) (y : P → B.κ.Sub Unit) : Term F P → B.Arc → ℝ≥0∞
   | zero => 0
@@ -92,10 +87,6 @@ def ideal (δ : ℝ) : Term F P → ℝ → Marked k S
 
 variable {B : Fibre k} {y : P → B.κ.Sub Unit} {t u : Term F P} {a b : Letters F} {r : ℝ}
 
-theorem order_smul (c) : (t.smul c).order B y = c • t.order B y := by unfold smul; split_ifs <;> simp_all [order]
-
-theorem Valid.smul (v : t.Valid B y) (c) : (t.smul c).Valid B y := by unfold Term.smul; split_ifs <;> trivial
-
 theorem Valid.inside (v : t.Valid B y) (o : ∀ p, On (S p) (y p)) (δ s) : (t.ideal k S δ s).Inside y := by
   induction t generalizing s with
   | zero => exact Marked.inside_whole ..
@@ -106,11 +97,6 @@ theorem Valid.inside (v : t.Valid B y) (o : ∀ p, On (S p) (y p)) (δ s) : (t.i
 
 variable (k) in
 def Uses (t : Term F P) (a : Letters F) : Prop := ∀ S δ s, (t.ideal k S δ s).sys ∣ a.power k s
-
-theorem uses_zero : (zero : Term F P).Uses k a := fun _ _ _ => by simp [ideal, Marked.sys_whole]
-
-theorem uses_piece : (piece N A p r).Uses k (.single (sys N A) (exc N A).toNNReal) := fun _ _ _ => by
-  rw [ideal]; split_ifs <;> simp [Marked.sys_whole, Marked.WordSiteData.sys_words]
 
 namespace Uses
 variable (h : t.Uses k a)
@@ -123,53 +109,7 @@ theorem add (g : u.Uses k b) : (t.add u).Uses k (a + b) := fun S δ s => by
 
 theorem inf (g : u.Uses k a) : (t.inf a u).Uses k a := fun S δ s => (Marked.sys_join (h S δ s) (g S δ s)).dvd
 
-theorem smul (c) : (t.smul c).Uses k (c • a) := by
-  unfold Term.smul; split_ifs
-  exacts [fun S δ s => by rw [ideal, sub_zero, Letters.power_smul]; apply h, uses_zero]
-
 end Uses
 end Term
-
-def Cell.term (π : F.Sub Unit → P) : Cell F → Term F P
-  | piece N A C r => .piece N A (π C) r
-  | add Γ Δ => .add (Γ.term π) (Δ.term π)
-  | inf Γ Δ => .inf (Γ.letters + Δ.letters) (Γ.term π) (Δ.term π)
-  | smul c Γ => (Γ.term π).smul c
-
-theorem Cell.uses (π : F.Sub Unit → P) : ∀ Γ : Cell F, (Γ.term π).Uses k Γ.letters
-  | piece .. => Term.uses_piece
-  | add Γ Δ => (Γ.uses π).add (Δ.uses π)
-  | inf Γ Δ => ((Γ.uses π).mono le_self_add).inf ((Δ.uses π).mono le_add_self)
-  | smul c Γ => (Γ.uses π).smul c
-
-theorem Cell.Valid.term {V : Hodge.Polarised F} {Γ : Cell F} (v : Γ.Valid V) {B : Fibre V.const} {x : B.Rat} {π} {y : P → B.κ.Sub Unit}
-    (e : ∀ C ∈ Γ.params, y (π C) = x.x C) : (Γ.term π).Valid B y ∧ (Γ.term π).order B y = Γ.order x := by
-  induction Γ with
-  | piece _ _ C => exact ⟨⟨v.1, e C rfl ▸ x.const v.1 ▸ x.x.mono v.2.2.1, v.2.2.2.1⟩, by simp [Cell.term, Term.order, order, e C rfl, v.2.1]⟩
-  | add _ _ a b | inf _ _ a b => simp [Cell.term, Term.order, Term.Valid, order, a v.1 fun C m => e C (.inl m), b v.2 fun C m => e C (.inr m)]
-  | smul c _ a => exact (a v e).imp (·.smul c) fun e => by rw [Cell.term, Term.order_smul, e, order]
-
-theorem Fibre.Order.exists_term {B : Fibre k} {a h} (o : B.Order a h) (π : B.κ.Sub Unit → P) : ∃ t : Term F P, t.Uses k a ∧
-    ∀ (B' : Fibre k) (y : P → B'.κ.Sub Unit) (f : B'.Arc → B.Arc), (∀ N Y, k N → Y ≤ B.c N → y (π Y) ≤ B'.c N) →
-      (∀ (w : B'.Arc) r A Y, w.ord r A (y (π Y)) = (f w).ord r A Y) → t.Valid B' y ∧ t.order B' y = h ∘ f := by
-  induction o with
-  | zero => exact ⟨.zero, Term.uses_zero, fun _ _ _ _ _ => ⟨trivial, rfl⟩⟩
-  | @sub N A Y r n i le => exact ⟨.piece N A (π Y) r, Term.uses_piece, fun _ _ _ l e => ⟨⟨n, l N Y n i, le⟩, funext fun w => e w ..⟩⟩
-  | add _ _ x z =>
-    obtain ⟨t, a, x⟩ := x; obtain ⟨u, b, z⟩ := z
-    exact ⟨_, a.add b, fun B y f l e => ⟨⟨(x B y f l e).1, (z B y f l e).1⟩, congrArg₂ (· + ·) (x B y f l e).2 (z B y f l e).2⟩⟩
-  | inf _ _ x z =>
-    obtain ⟨t, a, x⟩ := x; obtain ⟨u, b, z⟩ := z
-    exact ⟨_, a.inf b, fun B y f l e => ⟨⟨(x B y f l e).1, (z B y f l e).1⟩, congrArg₂ (· ⊓ ·) (x B y f l e).2 (z B y f l e).2⟩⟩
-  | smul c _ x =>
-    obtain ⟨t, a, x⟩ := x
-    exact ⟨_, a.smul c, fun B y f l e => (x B y f l e).imp (·.smul c) fun e => by rw [Term.order_smul, e]; rfl⟩
-  | mono _ l x => exact x.imp fun _ => .imp_left (·.mono l)
-  | @split _ _ _ c _ p q _ x =>
-    obtain rfl | n := eq_or_ne c 0
-    · simpa using x
-    obtain ⟨t, a, x⟩ := x
-    exact ⟨.scale 1 one_pos (c : ℝ)⁻¹ t, fun S δ s => by simpa [Term.ideal] using (a S δ _).trans (Letters.power_split p q n),
-      by simpa only [Term.order, one_smul] using! x⟩
 
 end SteinbergRankThree.Gauss

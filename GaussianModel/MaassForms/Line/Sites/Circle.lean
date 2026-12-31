@@ -20,16 +20,12 @@ theorem commute_of_commute {s t : Matrix (Fin 2) (Fin 2) R} (h : Commute s (F.ma
   obtain ⟨b, rfl⟩ := F.commute_matrix_iff.1 k
   ext i j; fin_cases i <;> fin_cases j <;> simp [times] <;> ring
 
-theorem commute_times (a : Fin 2 → R) : Commute (F.times a) (F.matrix R) := F.commute_matrix_iff.2 ⟨a, rfl⟩
 @[simp] theorem times_mulVec_one (a : Fin 2 → R) : F.times a *ᵥ ![1, 0] = a := by ext i; fin_cases i <;> simp [times]
 theorem map_matrix {S : Type*} [CommRing S] (φ : R →+* S) : (F.matrix R).map φ = F.matrix S := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [matrix]
 
 theorem pos_times [CharZero E] (a b) : F.pos (F.times a *ᵥ b) = F.pos a * F.pos b := by
   simp [pos_apply, times, mulVec, dotProduct]; linear_combination (-a 1 * b 1 : E) * F.root
-
-theorem isUnit_times [CharZero E] {a : Fin 2 → ℚ} (h : a ≠ 0) : IsUnit (F.times a) :=
-  mulVec_injective_iff_isUnit.1 fun b c e => F.pos_injective (mul_left_cancel₀ (F.pos_eq_zero.not.2 h) (by rw [← pos_times, e, pos_times]))
 
 theorem commute_ideles {s t} (h : s ∈ F.ideles) (k : t ∈ F.ideles) : Commute s t := Units.ext (F.commute_of_commute h k)
 
@@ -99,54 +95,7 @@ theorem pos_smul (a) : F.pos (f • a) = f.mult * F.pos a := by rw [smul_site, c
   have := (this f).antisymm (by simpa using this f⁻¹)
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 (by rw [sq]; nth_rw 1 [← this]; rw [← norm_mul, ← map_mul]; simp)
 
-theorem mult_injective : Function.Injective (mult (F := F)) := fun _ _ h => ext (F.pos_injective h)
 @[simp] theorem smul_mem_disc : f • a ∈ disc ℓ r ↔ a ∈ disc ℓ r := by simp [← F.norm_pos_le, pos_smul]
-
-variable {f} in
-theorem exists_crossing (h : f ≠ 1) : ∃ (γ : GL (Fin 2) ℚ) (e : ℕ), ‖1 - f.mult‖ = (ℓ : ℝ) ^ (-e : ℤ) ∧ (∀ a, γ.1 *ᵥ a - f • γ.1 *ᵥ a = a) ∧
-    (∀ a, γ.1 *ᵥ (a - f • a) = a) ∧ (∀ u : Plane ℓ, rationalAdelicGL (ℓ := ℓ) γ • (u - f • u) = u) ∧ ∀ r a, γ.1 *ᵥ a ∈ disc ℓ (r + e) ↔ a ∈ disc ℓ r := by
-  set b : Fin 2 → ℚ := ![1, 0] - f • ![1, 0]
-  have p : F.pos b = 1 - f.mult := by rw [map_sub]; exact congrArg (· - _) (by simp [pos_apply])
-  have z : b ≠ 0 := fun e => h (ext (by rw [one_smul]; exact (sub_eq_zero.1 e).symm))
-  have d : ![1, 0] ∈ disc ℓ 0 := by simp [mem_disc]
-  obtain ⟨j, n⟩ := F.exists_norm_pos z
-  obtain ⟨e, rfl⟩ := Int.exists_eq_neg_ofNat ((zpow_le_zpow_iff_right₀ one_lt_prime).1 (n ▸ F.norm_pos_le.2 (sub_mem d (f.smul_mem_disc.2 d))))
-  obtain ⟨γ, g⟩ := F.isUnit_times z
-  have k a : a - f • a = γ.1 *ᵥ a := F.pos_injective (by rw [g, pos_times, p, map_sub, pos_smul]; ring)
-  have m : (rationalAdelicGL (ℓ := ℓ) γ).1 = 1 - f.idele.1 := by
-    rw [coe_rationalAdelicGL, show γ.1 = 1 - f.rat.1 from mulVec_injective (funext fun a => by rw [← k, sub_mulVec, one_mulVec]; rfl)]
-    rw [Matrix.map_sub _ (map_sub _), Matrix.map_one _ (map_zero _) (map_one _)]; rfl
-  have i a : γ.1 *ᵥ γ⁻¹.1 *ᵥ a = a := smul_inv_smul γ a
-  refine ⟨γ⁻¹, e, p ▸ n, fun a => by rw [k, i], fun a => k a ▸ inv_smul_smul γ a, fun u => ?_, fun r a => ?_⟩
-  · rw [map_inv, inv_smul_eq_iff, matrix_smul, m, sub_mulVec, one_mulVec]; rfl
-  · conv_rhs => rw [← i a, ← F.norm_pos_le, g, pos_times, norm_mul, n, _root_.zpow_neg, inv_mul_le_iff₀' (zpow_pos prime_pos _)]
-    rw [← zpow_add₀ prime_pos.ne', norm_pos_le]
-
-variable (F) in
-theorem exists_infinite_order : ∃ f : F.Circle, ¬IsOfFinOrder f := by
-  obtain ⟨d, e⟩ : ∃ d, d = 9 * (F.tr ^ 2 - 4 * F.nm) - 1 := ⟨_, rfl⟩
-  have n : F.tr ^ 2 - 4 * F.nm ≠ 0 := fun h => by
-    have : (F.tr ^ 2 - 4 * F.nm : E) = 0 := mod_cast h
-    have : F.pos ![F.tr, 2] ^ 2 = 0 := by simp only [pos_apply]; simp [-pow_eq_zero_iff, -pow_eq_zero_iff']; linear_combination this + 4 * F.root
-    simp at this
-  have z : (d : ℚ) ≠ 0 := mod_cast (by omega : d ≠ 0)
-  have e : (d : ℚ) = 9 * (F.tr ^ 2 - 4 * F.nm) - 1 := mod_cast e
-  obtain ⟨x, y, det, tr⟩ : ∃ x y : ℚ, x * (x - F.tr * y) + F.nm * y * y = 1 ∧ 2 * x - F.tr * y = 2 + 4 / d :=
-    ⟨(d + 2 + 6 * F.tr) / d, 12 / d, by field_simp; linear_combination 4 * e, by field_simp; ring⟩
-  have det' : (F.times ![x, y]).det = 1 := by simpa [times] using det
-  let f : F.Circle := ⟨.mkOfDetNeZero _ (det'.trans_ne one_ne_zero), F.commute_times _, Units.ext det'⟩
-  have m : f.mult = x - F.z * y := congrArg F.pos (F.times_mulVec_one _)
-  refine ⟨f, fun h => ?_⟩
-  have i {f : F.Circle} (h : IsOfFinOrder f) : IsIntegral ℤ f.mult :=
-    let ⟨n, p, e⟩ := (mult.isOfFinOrder h).exists_pow_eq_one; .of_pow p (e ▸ isIntegral_one)
-  have s : f.mult + f⁻¹.mult = algebraMap ℚ E (2 + 4 / d) := by
-    have : (x * (x - F.tr * y) + F.nm * y * y : E) = 1 := mod_cast det
-    rw [map_inv, ← eq_sub_iff_add_eq', ← tr, m, eq_ratCast]; refine inv_eq_of_mul_eq_one_right ?_
-    push_cast; linear_combination this - y ^ 2 * F.root
-  obtain ⟨k, (s : (k : ℚ) = _)⟩ := IsIntegrallyClosed.isIntegral_iff.1 ((isIntegral_algebraMap_iff (A := ℚ)).1 (s ▸ (i h).add (i h.inv)))
-  have s : 4 = d * (k - 2) := Int.cast_injective (α := ℚ) (by push_cast; rw [s]; field_simp; ring)
-  have := Int.natAbs_le_of_dvd_ne_zero ⟨_, s⟩ (by simp)
-  omega
 
 end Circle
 end Maass.Line.Quadratic

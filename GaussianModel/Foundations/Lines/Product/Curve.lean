@@ -1,5 +1,5 @@
 import GaussianModel.Foundations.Lines.Product.Powers
-import GaussianModel.Foundations.Lines.SpecialClasses.MainResults
+import GaussianModel.Foundations.Lines.SpecialClasses.Main
 
 namespace GaussianFoundations.Lines.Product
 open ENNReal Special

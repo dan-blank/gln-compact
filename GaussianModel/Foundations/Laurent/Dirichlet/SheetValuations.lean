@@ -106,17 +106,6 @@ variable {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G
 def Square (l m' n m : Label (Ser F) G) : Prop :=
   ∃ P : Label (Ser F) (G × G × G), P.map (·.1) = l ∧ P.map (·.2.1) = m' ∧ P.map (·.2.2) = n ∧ P.map (fun p => p.1 * p.2.1 * p.2.2) = m
 
-theorem square_of_comp {l m n p q k : Link (Ser F) G} (h₁ : l.Comp m p) (h₂ : m.Comp n q) (h₃ : p.Comp n k) {a b a' b' : Frame} (ab : a ⫫ b)
-    (ab' : a' ⫫ b') (h : (a, b) ⫫ (a', b')) : Square (l a a') (m a' b') (n b' b) (k a b) := by
-  simp only [prod_apart, apart_prod] at h
-  obtain ⟨⟨i, j⟩, u, v⟩ := h
-  obtain ⟨P, x, y, z⟩ := exists_triple (h₁ i u ab').commute (Apart.labels (v := n b' b) (by apart)) (h₂ ab' j.symm v.symm).commute
-  refine ⟨P, x, y, z, ?_⟩
-  rw [← (h₃ u ab v.symm).eq, ← (h₁ i u ab').eq, ← x, ← y, ← z]; simp
-
-theorem square_of_iso {Y Y' : Cover (Ser F) G} {m} (i : Y.IsIso Y' m) {a b a' b' : Frame} (ab : a ⫫ b) (ab' : a' ⫫ b') (h : (a, b) ⫫ (a', b')) :
-    Square (Y a a') (m a' b') (Y' b' b) (m a b) := square_of_comp i.left i.right i.right ab ab' h
-
 namespace Square
 variable (q : Square l m' n m)
 include q
@@ -134,10 +123,6 @@ theorem above {f f' k : G → ℝ} {d₁ d₂ d₃} (h : Above s m X f e) (h' : 
     simp (disch := measurability) only [map_apply, s.eq_mul (P.commute_apply ..), P.mul]; rfl
   rw [← s.assoc]; rw [this] at v ⊢
   exact h.glue h' c c'.measurable u y a v fun p i => by linarith [b _ i.1, w _ i.2.1 _ i.2.2 p.2.1]
-
-theorem commute : Commute (l A) (m B) ∧ Commute (l A) (m' B') ∧ Commute (n A') (m B) ∧ Commute (n A') (m' B') ∧ Commute (m B) (m' B') := by
-  obtain ⟨P, rfl, rfl, rfl, rfl⟩ := q
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> apply commute_map
 
 end Square
 end GaussianFoundations.Laurent.Dirichlet

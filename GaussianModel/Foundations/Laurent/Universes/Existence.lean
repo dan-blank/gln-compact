@@ -1,5 +1,6 @@
 import GaussianModel.Foundations.Statement.Universes
-import GaussianModel.Foundations.Laurent.Examples.PerfectScalars
+import GaussianModel.Foundations.Laurent.Examples.Matrices
+import GaussianModel.Foundations.Laurent.RichFields.UltrapowerClosureEnvelope
 import GaussianModel.Foundations.Laurent.GaloisGroup.Scalars
 
 noncomputable section

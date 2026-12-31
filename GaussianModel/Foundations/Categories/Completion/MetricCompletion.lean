@@ -26,12 +26,6 @@ theorem exists_near {Y : L'.Sub ι} (h : Λ.closure Y) (p : 0 < ε) : ∃ X, Bdl
   obtain ⟨Z, b, e⟩ := (Degrees.dense (L := L)).exists_dist_lt X (half_pos p)
   exact ⟨Z, b, by linarith [dist_triangle Y (Λ.emb X) (Λ.emb Z), Λ.emb.dist_eq X Z]⟩
 
-theorem exists_low {Y : L'.Sub ι} (h : Λ.closure Y) (b : Bdl Y) (p : 0 < ε) : ∃ X, Bdl X ∧ dist (Λ.emb X) Y < ε ∧ ht X < ht Y + ε := by
-  obtain ⟨Z, -, d⟩ := Λ.exists_near h (half_pos p)
-  obtain ⟨X, x⟩ := Λ.exists_best b
-  obtain ⟨n, e, l⟩ := (((x.lim.tendsto_dist (Λ.to_emb Z)).eventually_lt_const d).and (x.tendsto_ht.eventually_lt_const (lt_add_of_pos_right _ p))).exists
-  exact ⟨X n, x.bdl n, by linarith [dist_triangle_right (Λ.emb (X n)) Y (Λ.emb Z), Λ.emb.dist_eq (X n) Z], by simpa using l⟩
-
 def move (g : Equiv.Perm Site) : Emb Λ.closure.lin Λ.closure.lin :=
   Λ.closure.retractEmb.compEmb ((perm g).comp Λ.closure.emb) fun _ _ X => Λ.closure_perm g (Class.incl_mem _ X)
 

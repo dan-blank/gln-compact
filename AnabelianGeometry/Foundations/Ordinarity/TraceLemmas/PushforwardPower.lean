@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Ordinarity.TraceFormula.Statements
+import AnabelianGeometry.Foundations.Ordinarity.Frobenius.ModelPowers
+import AnabelianGeometry.Foundations.OrdinaryCovers.CartierOperator.Statements
 
 universe u
 

@@ -7,9 +7,6 @@ open MvPolynomial
 
 def Big (R : ℕ) : Prop := 65536 ≤ R
 def A (k R : ℕ) : ℕ := (ack 6)^[k] R
-structure IsGrowthScale (F : ℕ → ℕ) : Prop where
-  mono : Monotone F
-  le : ∀ R, A 9 R ≤ F R
 def IsSmallAlgebraicNumber {K : Type} [CommRing K] (R : ℕ) (z : K) : Prop :=
   ∃ P : Polynomial ℤ, P ≠ 0 ∧ P.natDegree ≤ R ∧ (∀ i, |P.coeff i| ≤ R) ∧ Polynomial.aeval z P = 0
 def IsSmallPolynomial {σ K : Type} [CommRing K] (R : ℕ) (P : MvPolynomial σ K) : Prop := P.totalDegree ≤ R ∧ ∀ m, IsSmallAlgebraicNumber R (P.coeff m)

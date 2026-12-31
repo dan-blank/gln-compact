@@ -748,7 +748,6 @@ def RationalCentraliserBlockEquiv (h : IsCoprime γ.charpoly δ.charpoly) : Rati
 theorem adelicCentraliser_isClosed (γ : SquareMatrix₅ K n) : IsClosed (AdelicCentraliser γ : Set (G K n)) :=
   isClosed_eq (continuous_vG.mul continuous_const) (continuous_const.mul continuous_vG)
 instance (γ : SquareMatrix₅ K n) : LocallyCompactSpace (AdelicCentraliser γ) := (adelicCentraliser_isClosed γ).isClosedEmbedding_subtypeVal.locallyCompactSpace
-example (γ : SquareMatrix₅ K n) : (Measure.haar : Measure (AdelicCentraliser γ)).IsHaarMeasure := inferInstance
 instance (γ : SquareMatrix₅ K n) : Countable (RationalCentraliser γ) := by
   have : Countable K := inferInstance
   have : Countable (Matrix (Fin n) (Fin n) K) := inferInstanceAs (Countable (Fin n → Fin n → K))

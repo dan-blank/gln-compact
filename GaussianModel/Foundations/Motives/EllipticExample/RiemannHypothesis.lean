@@ -42,11 +42,4 @@ theorem hasse_good : Hasse p (1 - C ((p : ℤ) - count (W.map (Int.castRingHom (
   rw [a, b, C_add, C_mul]; ring
 end
 
-theorem values : frobeniusTrace ⟨0, -1, 1, 0, 0⟩ 7 = -2 ∧ frobeniusTrace ⟨0, -1, 1, 0, 0⟩ 13 = 4 := by
-  have := Fact.mk Nat.prime_seven
-  have : Fact (Nat.Prime 13) := ⟨by norm_num⟩
-  rw [trace_eq _ (by decide), trace_eq _ (by decide)]
-  simp only [count, WeierstrassCurve.Affine.equation_iff, Nat.card_eq_fintype_card]
-  decide +kernel
-
 end GaussianFoundations.Motives.Series

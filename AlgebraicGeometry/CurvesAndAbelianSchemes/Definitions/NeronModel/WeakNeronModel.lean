@@ -114,13 +114,6 @@ def ModelFamily.trivial : ModelFamily R K (𝟙 (Spec (CommRingCat.of K))) where
   chart := fun _ => ⟨pullback.snd (𝟙 _) (specGenericFibreInclusion R K), Category.comp_id _⟩
   isOpenImmersion_chart := fun _ => inferInstance
 
-def ModelFamily.empty {AK : Scheme.{u}} (gK : AK ⟶ Spec (CommRingCat.of K)) : ModelFamily R K gK where
-  ι := PEmpty
-  X := fun i => i.elim
-  str := fun i => i.elim
-  chart := fun i => i.elim
-  isOpenImmersion_chart := fun i => i.elim
-
 end Gates
 
 end NeronModelInfra

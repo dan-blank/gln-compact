@@ -1,6 +1,5 @@
 import GaussianModel.AllRanks.Weight.FatPoints.LongWordFatPoint
 import GaussianModel.QuaternionForms.ValuedFieldLimits.Ultraproduct.Theorems
-import GaussianModel.QuaternionForms.ValuedFieldLimits.Basic.Theorems
 
 noncomputable section
 

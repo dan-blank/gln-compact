@@ -133,10 +133,6 @@ theorem isCompact_adelicMaximalCompact₄ : IsCompact (StandardMaximalCompactAde
   convert ((isCompact_univ_pi fun _ : RP K => isCompact_unitaryMaximalCompact (𝕜 := ℝ) (ι := Fin n)).prod
     (isCompact_univ_pi fun _ : CP K => isCompact_unitaryMaximalCompact (𝕜 := ℂ) (ι := Fin n))).prod (Kf_compact (K := K) (ι := Fin n))
   ext g; simp [mem_adelicMaximalCompact, and_assoc]
-example : LocallyCompactSpace (GA K ι) := inferInstance
-example : SecondCountableTopology (GA K ι) := inferInstance
-example : IsTopologicalGroup (GA K ι) := inferInstance
-example : T2Space (GA K ι) := inferInstance
 end AutomorphicRepresentationsGL.Loc
 end
 end

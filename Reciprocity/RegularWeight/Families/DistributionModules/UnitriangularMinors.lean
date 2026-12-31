@@ -582,11 +582,5 @@ section
 
 namespace PhiModuleTheory.D
 theorem conK : MatrixCocycleKernels := conK_of_cosetActions iwahoriCosetAnalyticAction_holds torAn
-example : KapAlg := kapAlg
-example : ClLow := clLow
-example : ClSt := clSt
-example : ClassicalQuotientSmallSlope := classicalQuotientSmallSlope_holds
-example : FinitenessPassesToQuotient := finitenessPassesToQuotient_holds
-example : QuotientFiber := quotientFiber_holds
 end PhiModuleTheory.D
 end

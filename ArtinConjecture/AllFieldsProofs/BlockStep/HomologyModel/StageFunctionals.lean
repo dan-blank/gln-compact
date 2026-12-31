@@ -18,20 +18,4 @@ def stMu (𝔯 : Rings p W) (δ : Fin n → C.S.H →* (StageRingProduct 𝔯.R)
   classical exact
     if i ∈ G then (s (((opSt C 𝔯 𝔫 δ (C.D.katz n C.S (C.D.kr C.th) T (onSt C 𝔯 i a))).f j).hom (t (Pi.single w 1))) u i) else 0
 
-section checks
-variable (𝔯 : Rings p W) (δ : Fin n → C.S.H →* (StageRingProduct 𝔯.R)ˣ) (j : ℤ) (T : F.Lev) (la : ∀ i : StageIndex₂, (Af C.D.K)ˣ → 𝔯.R i.1)
-
-example (v : (stageComplex C 𝔯 𝔫 δ).X j) (i : StageIndex₂) : (stageComplex₂ C 𝔫 𝔯 δ i).X j := v i
-
-example (v : (stageComplex C 𝔯 𝔫 δ).X j) (i : StageIndex₂) :
-    ((opSt C 𝔯 𝔫 δ (C.D.katz n C.S (C.D.kr C.th) T la)).f j).hom v i = ((stKatz C 𝔫 𝔯 δ T la i).f j).hom (v i) := rfl
-
-example {l : ClassGroupModTorsion T → 𝔯.Λ} : C.katz 𝔯 n l = C.D.katz n C.S (C.D.kr C.th) T (Classical.epsilon (C.D.Approx 𝔯.x (l ∘ ClassGroupModTorsion.mk T))) := rfl
-
-example (la' : ∀ i : StageIndex₂, (Af C.D.K)ˣ → 𝔯.R i.1) (i : StageIndex₂) (e : la i = la' i) : stKatz C 𝔫 𝔯 δ T la i = stKatz C 𝔫 𝔯 δ T la' i := by
-  unfold stKatz Num.katz; rw [e]
-
-example (v : (stageComplex C 𝔯 𝔫 δ).X j) (i : StageIndex₂) : ((stageComplex C 𝔯 𝔫 δ).d j (j + 1)).hom v i = ((stageComplex₂ C 𝔫 𝔯 δ i).d j (j + 1)).hom (v i) := rfl
-end checks
-
 end ArtinAllFieldsProofs.StageRingChange

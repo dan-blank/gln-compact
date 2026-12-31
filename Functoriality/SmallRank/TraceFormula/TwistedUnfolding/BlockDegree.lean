@@ -399,7 +399,6 @@ instance : SecondCountableTopology (RelativeUnipotentSubgroup (N := N) ℂ I I')
 def nuF (N : ℕ) (I I' : Finset ℕ) : Measure (FiniteAdelicRelativeUnipotent E N I I') := Measure.haar
 instance : (nuF E N I I').IsHaarMeasure := by unfold nuF; infer_instance
 end fin
-example : T2Space (FiniteAdelicRelativeUnipotent E N I I') := inferInstance
 abbrev XX (E : Type) [Field E] [NumberField E] (N : ℕ) (I I' : Finset ℕ) := (AutomorphicRepresentationsGL.CP E → RelativeUnipotentSubgroup (N := N) ℂ I I') × FiniteAdelicRelativeUnipotent E N I I'
 variable (E) in
 def NAs (I : Finset ℕ) : Subgroup (AdelicGeneralLinear E N) where

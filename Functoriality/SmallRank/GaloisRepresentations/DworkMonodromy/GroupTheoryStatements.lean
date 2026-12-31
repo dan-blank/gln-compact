@@ -20,17 +20,6 @@ def HasFrobeniusFixedEntries (q : ℕ) (g : GL (Fin n) k) : Prop := ∀ i j, g.v
 def IsDiagonalGL (g : GL (Fin n) k) : Prop := ∀ i j, i ≠ j → g.val i j = 0
 end groups
 
-def BigImageGroupCriterion : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∀ (p t u : ℕ) (k : Type) [Field k] [IsAlgClosed k]
-  [CharP k p] (Γ Γg T : Subgroup (GL (Fin n) k)) (x φ : GL (Fin n) k) (ζ : k), p.Prime →
-  (∀ c : kˣ, IsOfFinOrder c) → Finite Γ → Γg ≤ Γ → (∀ g ∈ Γ, ∀ h ∈ Γg, g * h * g⁻¹ ∈ Γg) → T ≤ Γ →
-  Group.IsSolvable T → Γ ≤ Γg ⊔ T → t.Prime → LarsenPinkRootElements.J n < t → 23 ^ n ^ 2 < t → orderOf (u : ZMod t) = n →
-  p ≡ 1 [MOD t] → IsPrimitiveRoot ζ t → x.val = Matrix.diagonal (fun j => ζ ^ u ^ j.val) → x ∈ Γ →
-  φ ∈ Γ → φ * x * φ⁻¹ = x ^ u → (∀ g ∈ Γ, g.val.trace ^ p = g.val.trace) →
-  (∀ g ∈ Γg, IsDiagonalGL g) ∨
-  ((∀ g ∈ Γg, ∃ τ, LarsenPink.Mono g τ) ∧ ∀ i j : Fin n, ∃ g ∈ Γg, ∃ τ, LarsenPink.Mono g τ ∧ τ i = j) ∨
-  ∃ X : GL (Fin n) k, (∀ g : GL (Fin n) k, HasFrobeniusFixedEntries p g → g.val.det = 1 → X⁻¹ * g * X ∈ Γg) ∧
-    ∀ g ∈ Γ, ∃ c : kˣ, HasFrobeniusFixedEntries p (c • (X * g * X⁻¹))
-
 def GoursatSimpleFactor : Prop := ∀ (G₁ G₂ : Type) [Group G₁] [Group G₂] (H : Subgroup (G₁ × G₂)),
   (∀ a, ∃ b, (a, b) ∈ H) → (∀ b, ∃ a, (a, b) ∈ H) → IsSimpleGroup G₁ → (∃ a b : G₁, a * b ≠ b * a) →
   (¬ ∃ f : G₂ →* G₁, Function.Surjective f) → ∀ a, (a, (1 : G₂)) ∈ H

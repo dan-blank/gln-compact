@@ -1,7 +1,7 @@
 import GaussianModel.QuaternionForms.Cone.Covers
 import GaussianModel.QuaternionForms.Cone.Compositum
 import GaussianModel.QuaternionForms.Cone.CrossingMeasureHypothesis
-import GaussianModel.QuaternionForms.WeilGroup.Theorems
+import GaussianModel.QuaternionForms.WeilGroup.Main
 
 noncomputable section
 namespace QuaternionForms.Translations

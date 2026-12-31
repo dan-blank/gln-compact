@@ -638,13 +638,6 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ProductRepNaturality
-variable {Γ S Λ : Type} [Group Γ] [MulAction Γ S] [CommRing Λ]
-  {V W : Type} [AddCommGroup V] [Module Λ V] [AddCommGroup W] [Module Λ W]
-variable {ρ : Representation Λ Γ V} {ρ' : Representation Λ Γ W}
-def IsEquivariantFamily (ρ : Representation Λ Γ V) (ρ' : Representation Λ Γ W) (d : S → V →ₗ[Λ] W) : Prop :=
-  ∀ (γ : Γ) σ v, d (γ • σ) (ρ γ v) = ρ' γ (d σ v)
-end ProductRepNaturality
-namespace ProductRepNaturality
 open ProductRepNaturality
 variable {Γ Y Λ : Type} [Group Γ] [MulAction Γ Y] [CommRing Λ]
 section cls

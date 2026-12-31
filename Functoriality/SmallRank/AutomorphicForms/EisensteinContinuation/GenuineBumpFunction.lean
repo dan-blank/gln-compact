@@ -432,38 +432,6 @@ theorem approx (hn : 1 ≤ n) {du} (hf : Sec C M ρ du f) {ι : Type} (t : Finse
     refine mul_le_mul_of_nonneg_right ?_ I0
     rw [← mul_div_assoc, div_le_iff₀ A0, mul_comm δ, hA]
     exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hδ.le
-omit [NeZero n] in
-theorem inApprox (hd : AutomorphicSpaceFiniteDimensional m l ε) : InApprox m l ε := by
-  intro ρ hρ du f hf S s₀
-  have : NeZero n := ⟨by have := S.hn; omega⟩
-  have := hd ρ hρ du f hf S
-  set d := dataOf m l ε ρ f S
-  let L : ℂ → (AdelicMetaplecticGroup C M → ℂ) →ₗ[ℂ] (AdelicMetaplecticGroup C M → ℂ) := fun s => ⟨⟨d.flatSection s, Data.flatSection_add s⟩, Data.flatSection_smul s⟩
-  let V := d.𝒲.map (L s₀) ⊔ d.𝒲.map (L (-s₀))
-  have WG : ∀ s, d.𝒲.map (L s) ≤ 𝒢 f := fun s => by
-    rintro _ ⟨w, hw, rfl⟩
-    exact mul_heightFunction_mem_ambientSpace (b := fun t => Complex.exp (s * t)) (by fun_prop)
-      (W_ind (P := (· ∈ 𝒢 f)) (fun _ _ => W_G) (fun _ _ => add_mem) hw)
-  have VG : V ≤ 𝒢 f := sup_le (WG _) (WG _)
-  obtain ⟨t, δ, hδ, ht⟩ := inj_of_close V
-  obtain ⟨h, I, hh, I0, hI⟩ := approx (m := m) S.hn hf t (fun p => p.1.1) (fun p => p.2) (fun p => VG p.1.2) hδ
-  have I1 : (I : ℂ) ≠ 0 := by exact_mod_cast I0.ne'
-  have inj := ht ⟨⟨fun φ => (I : ℂ)⁻¹ • Rop m.μ h φ.1, fun a b => by
-    rw [Submodule.coe_add, R_add hh (VG a.2).1 (VG b.2).1, smul_add]⟩, fun c a => by
-    simp only [Submodule.coe_smul, R_smul, RingHom.id_apply]; rw [smul_comm]⟩ fun p hp => by
-      have := hI p hp
-      change ‖(I : ℂ)⁻¹ * Rop m.μ h p.1.1 p.2 - p.1.1 p.2‖ ≤ δ
-      rw [← inv_mul_cancel_left₀ I1 (p.1.1 p.2), ← mul_sub, norm_mul, norm_inv, Complex.norm_real,
-        Real.norm_of_nonneg I0.le, inv_mul_le_iff₀ I0, mul_comm I δ]
-      exact this
-  have fin : ∀ s w, L s w ∈ V → Rop m.μ h (d.flatSection s w) = 0 → w = 0 := fun s w hw h0 => by
-    have := congrArg (fun v : V => d.flatSection (-s) v.1) (inj ⟨_, hw⟩ (by
-      change (I : ℂ)⁻¹ • Rop m.μ h (d.flatSection s w) = 0
-      rw [h0, smul_zero]))
-    change d.flatSection (-s) (d.flatSection s w) = L (-s) 0 at this
-    rwa [Data.flatSection_flatSection, neg_add_cancel, Data.flatSection_zero, map_zero] at this
-  exact ⟨⟨h, hh⟩, fun w hw h0 => h0.elim (fin _ w (Submodule.mem_sup_left ⟨w, hw, rfl⟩))
-    (fin _ w (Submodule.mem_sup_right ⟨w, hw, rfl⟩))⟩
 end EisensteinContinuation.D
 end
 end

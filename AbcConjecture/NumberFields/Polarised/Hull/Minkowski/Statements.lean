@@ -13,10 +13,6 @@ open scoped nonZeroDivisors Classical
 def placeNorm {K : Type} [Field K] [NumberField K] (w : FinitePlace K) : ℝ :=
   (Ideal.absNorm w.maximalIdeal.asIdeal : ℝ)
 
-def Approximation : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : Finset (FinitePlace K))
-  (t : FinitePlace K → K), ∀ ε > (0 : ℝ), ∃ a : K, (∀ w ∈ S, size (.inr w) (a - t w) ≤ ε) ∧
-    ∀ w ∉ S, size (.inr w) a ≤ 1
-
 def IdealOfExponents : Prop := ∀ (K : Type) [Field K] [NumberField K] (e : FinitePlace K → ℤ),
   (Function.support e).Finite → ∃ I : (FractionalIdeal (𝓞 K)⁰ K)ˣ,
     (∀ a : K, a ∈ (I : FractionalIdeal (𝓞 K)⁰ K) ↔ ∀ w, size (.inr w) a ≤ placeNorm w ^ (-e w)) ∧

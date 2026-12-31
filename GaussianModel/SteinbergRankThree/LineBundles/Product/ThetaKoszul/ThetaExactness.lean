@@ -169,16 +169,5 @@ theorem exact [LinearOrder ι] (h : IsGood p j ρ) :
 
 variable {L} {s : L.Fun}
 
-theorem onto (h : IsGood p j ρ) {n : ℕ} (l : Fintype.card ι ≤ n + 1) (m : s ∈ L.lat (j * u.cocycle d ^ (n + 1)) (ρ * u.weight d ^ (n + 1))) :
-    ∃ x : ι → L.Fun, (∀ a, x a ∈ L.lat (j * u.cocycle d ^ n) (ρ * u.weight d ^ n)) ∧ ∑ a, L.fineMul u (f a) (x a) = s := by
-  let _ := IsWellOrder.linearOrder (WellOrderingRel (α := ι))
-  obtain ⟨k, e⟩ := Nat.exists_eq_add_of_le' l
-  have := y.exact L u (h.mul ((u.isFair_character d).pow k))
-  simp only [mul_assoc, ← pow_add] at this
-  refine (this.top (x := s) (by rwa [Finset.card_univ, ← e])).imp fun x h => ⟨fun a => ?_, h.2⟩
-  have := Finset.card_erase_add_one (Finset.mem_univ a)
-  rw [Finset.card_univ] at this
-  exact (by omega : k + (Finset.univ.erase a).card = n) ▸ h.1 a
-
 end IsSystem
 end SteinbergRankThree.Bundles

@@ -42,21 +42,7 @@ variable {K}
 
 theorem Acts.add : Acts K u → Acts K v → Acts K (u + v) | ⟨g, p, e⟩, ⟨h, q, f⟩ => ⟨g + h, by simpa using add_nonneg p q, by simp [e, f]⟩
 
-theorem Acts.dvd : Acts K u → Acts K v → u ≤ v → eqn K u ∣ eqn K v := by
-  rintro ⟨g, p, rfl⟩ ⟨h, -, rfl⟩ l; exact ⟨_, by simpa using (K.form_sub p l).symm⟩
-
 variable [NeZero r] {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀)
-
-include reg in
-theorem Nearly.dvd {t} {y z z' : Form 𝒜} {ε} {Q : ∀ {R : Type} [Ring R] [BigLength R], 𝔸.Large R → Prop} (h : Nearly y t z ε Q) (f : Level K z) (f' : Level K z')
-    (d : z ∣ z') : Nearly y t z' ε Q := by
-  obtain ⟨s, ex⟩ := exists_scale K reg 0
-  have := s.one_le_C
-  refine h.imp fun _ => .imp_right fun h n => ?_
-  obtain ⟨C, p, h⟩ := h n
-  refine ⟨C * s.C * s.C, by positivity, fun R _ _ _ X k q => ?_⟩
-  obtain ⟨σ, st, -, -, flat⟩ := ex R
-  grw [h R X k q, st.norm_le (res z X), mass_res_mono (flat f) (flat f') d, st.mass_le]; linarith
 
 variable {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {M : 𝔸.Large R} {g b : G} (pos : 0 ≤ K.ord g) (fin : isFin _ (on (K.form g) M))
 

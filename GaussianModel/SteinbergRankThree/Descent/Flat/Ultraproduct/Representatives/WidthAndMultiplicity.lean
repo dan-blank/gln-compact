@@ -6,12 +6,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Hodge Filter Topology 
 
 variable {G : HaarGroup} {B F : Base G} {𝓕 : Family F.V} (σ : Terms B F 𝓕) {X : Sys B.Ω} {w m c η η' δ ε Λ : ℝ}
 
-theorem vol_le_of_width {X : ℕ → Sys F.Ω} (x : ∀ᶠ n in 𝓕.𝒰, F.V.Width (X n) (w * 𝓕.unit n)) : 𝓕.vol X ≤ w ^ 2 := by
-  obtain ⟨C, c⟩ := F.V.exists_norm_cls_le
-  refine le_of_forall_pos_le_add fun ε e => ?_
-  obtain ⟨n, h, k⟩ := (x.and (Family.vol_le_cls (.of_width x) (x.mono fun n h => ⟨.of_width h, (c _ _ h).trans (mul_assoc ..).ge⟩) e)).exists
-  exact sub_le_iff_le_add.1 (le_of_mul_le_mul_right (k.trans ((F.v.tower.volume_le h).trans (mul_pow ..).le)) (𝓕.sq_unit_pos n))
-
 theorem level_pad (P : Sys B.Ω) (a : ℝ) : level B.V X m Λ (P, 1 / a) = a * (P * X).hull B.v.const (m ^ 2 * Λ / a) / m ^ 2 := by
   simp only [level, one_mul, div_mul_eq_mul_div, div_div_eq_mul_div, mul_comm a]; rfl
 

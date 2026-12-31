@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Projector.CasimirCapelli
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Defs
 
 noncomputable section
 

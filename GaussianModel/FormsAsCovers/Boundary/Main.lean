@@ -1,7 +1,8 @@
-import GaussianModel.FormsAsCovers.Boundary.Whittaker.ShrinkingWidth
+import GaussianModel.FormsAsCovers.Boundary.Whittaker.AdelicMeasure
 import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.Main
 import GaussianModel.FormsAsCovers.Boundary.UnitHalves.FrameMeasures
-import GaussianModel.FormsAsCovers.Boundary.LowerBound.Main
+import GaussianModel.FormsAsCovers.Boundary.LowerBound.FramePlaces
+import GaussianModel.FormsAsCovers.Boundary.LowerBound.InfinitePlaces
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

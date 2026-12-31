@@ -56,12 +56,6 @@ def AbstractGroupExtensionLemma : Prop := R10_2 → ∀ (G n R : Type) [Group G]
 def FiniteOrderMatrixSum : Prop := ∀ (n L : Type) [Fintype n] [DecidableEq n] [Field L] [CharZero L] (f : ℕ) (x : Matrix n n L),
   0 < f → x ^ f = 1 → (∑ i ∈ Finset.range f, x ^ i).det = if x = 1 then (f : L) ^ Fintype.card n else 0
 
-section bar
-variable {𝒪 ι Υ : Type} [CommRing 𝒪] [IsLocalRing 𝒪] [CommGroup Υ]
-def groupRingAugmentation₄ {R : Type} [CommRing R] : MonoidAlgebra R Υ →ₐ[R] R := MonoidAlgebra.lift R R Υ 1
-def bar (x : MonoidAlgebra (MvPowerSeries ι 𝒪) Υ) : MvPowerSeries ι (ResidueField 𝒪) :=
-  MvPowerSeries.map (residue 𝒪) (groupRingAugmentation₄ x)
-end bar
 def hz {𝒪 ι : Type} [CommRing 𝒪] (z : ι) (u : 𝒪) : MvPowerSeries ι 𝒪 := 1 - (1 - MvPowerSeries.X z) * MvPowerSeries.C u
 class IsO (p : outParam ℕ) [Fact p.Prime] (O : Type) [CommRing O] extends Algebra ℤ_[p] O where
   [dom : IsDomain O]

@@ -104,32 +104,5 @@ theorem low_sup [Fintype ι] (i) : Low (V.var i) (Finset.univ.sup A) (t i) := by
   rw [← Finset.insert_compl_self i, Finset.sup_insert, ← add_zero (t i)]
   exact (h.low i).sup (.of_const (const_sup h.mem (by simp))) (indep_sup h.indep (by simp))
 
-theorem sectionRankOn_le (p : 0 ≤ a) (n : V.const N) (d : ∀ i ∈ s, Indep (A i) N) (y : V.field B) :
-    V.sectionRankOn s B a ≤ V.sectionRankOn s (B ⊓ (N ⊔ s.sup A)) a + (∏ i ∈ s, (a i + t i)) * exc B (N ⊔ s.sup A) := by
-  classical
-  induction s using Finset.induction generalizing N B with
-  | empty => simp [excess_eq_rank_sub_rank_inf₂]
-  | insert i s k ih =>
-    rw [Finset.forall_mem_insert] at d
-    obtain ⟨R, -, c, r⟩ := On.exists_countable_family (X := Sum.elim ![A i, N, B] fun j : s => A j) fun _ => on_univ _
-    obtain ⟨T, m, w, off⟩ := V.exists_frame i (a i) c
-    replace r j := On.compl (r j) off
-    obtain ⟨o, _, o'⟩ : (On T.sitesᶜ (A i) ∧ On T.sitesᶜ N) ∧ On T.sitesᶜ B ∧ ∀ j ∈ s, On T.sitesᶜ (A j) :=
-      ⟨⟨r (.inl 0), r (.inl 1)⟩, r (.inl 2), fun j m => r (.inr ⟨j, m⟩)⟩
-    clear r
-    have : On T.sitesᶜ (s.sup A) := Class.finsetSup _ o'
-    have := indep_sup h.indep k; have := h.field s; have x := h.mem i; have := d.1; have := o.1; have := o.2; have := T.unit_pos
-    have e : (V.var i).Γ T B ⊓ ((V.var i).Γ T (A i) ⊔ N ⊔ s.sup A) = (V.var i).Γ T (B ⊓ (A i ⊔ (N ⊔ s.sup A))) := by
-      rw [Γ_inf m y (by inside) ‹_› (by in_class), Γ_sup_const m (by inside) (Class.sup _ (Hull.fieldOn_of_const n) (const_sup h.mem k)) (Indep.sup_right ‹_› ‹_›) o.1 (by in_class),
-        ← inf_assoc, inf_of_le_left (b := T.K 0) (by simpa using (V.var i).Γ_le T B), sup_assoc]
-    have low := (h.low i).sup (.of_const (Class.sup _ (V.const_le_var i n) (const_sup h.mem k))) (Indep.sup_right ‹_› ‹_›)
-    have : 0 ≤ ∏ i ∈ s, (a i + t i) := Finset.prod_nonneg fun i _ => add_nonneg (p i) (h.low i).nonneg
-    rw [Finset.sup_insert, sup_left_comm, sectionRankOn_insert k m w y ‹_›, sectionRankOn_insert k m w (by inside) (by in_class), Finset.prod_insert k]
-    grw [ih (N := (V.var i).Γ T (A i) ⊔ N) (Class.sup _ (by simpa using V.fieldOn_Γ m x o.1) n) (fun j q => by
-      have := o' j q; have := d.2 j q; have : Indep (A j) (A i) := h.indep (by grind)
-      clear ih o' d; apart) (V.field_Γ T B), excess_eq_rank_sub_rank_inf₂, e, (V.var i).rk_Γ (V.frames_subset i m) (dom y ‹_›),
-      (V.var i).rk_Γ (V.frames_subset i m) (dom (by inside) (by in_class)), w, low.h0_le (X := B) (by simpa) (p i)]
-    field_simp; linarith
-
 end Split
 end Maass.Product.Hull

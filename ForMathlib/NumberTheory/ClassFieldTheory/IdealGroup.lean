@@ -43,9 +43,6 @@ def ordHom (v : NonzeroPrime K) : IdealGroup K →* Multiplicative ℤ :=
 
 theorem ordHom_apply (v : NonzeroPrime K) (d : IdealGroup K) : ordHom v d = Multiplicative.ofAdd (ord v d) := rfl
 
-example {v w : NonzeroPrime K} (h : v ≠ w) : ord v (ofPrime v ^ 2 * (ofPrime w)⁻¹) = 2 := by
-  simp [ord_mul, ord_pow, ord_inv, ord_ofPrime, h]
-
 theorem ofAdd_single_eq_ofPrime_zpow (v : NonzeroPrime K) (n : ℤ) :
     (Multiplicative.ofAdd (Finsupp.single v n) : IdealGroup K) = ofPrime v ^ n := by
   apply Multiplicative.toAdd.injective
@@ -90,8 +87,6 @@ def principalIdeal (x : K) : IdealGroup K :=
 theorem ord_principalIdeal (v : NonzeroPrime K) (x : K) : ord v (principalIdeal x) = -WithZero.log (v.valuation K x) := by
   rw [principalIdeal, dif_pos (finite_setOf_log_valuation_ne_zero x)]
   rfl
-
-example : principalIdeal (0 : K) = (1 : IdealGroup K) := idealGroup_ext fun v => by simp [ord_principalIdeal, ord_one]
 
 theorem valuation_eq_exp_neg_ord_principalIdeal (v : NonzeroPrime K) (x : K) (hx : x ≠ 0) :
     v.valuation K x = WithZero.exp (-ord v (principalIdeal x)) := by

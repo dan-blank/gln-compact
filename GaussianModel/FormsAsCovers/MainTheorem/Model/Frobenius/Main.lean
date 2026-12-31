@@ -57,8 +57,4 @@ def groundIso : (F.self.map dom).res M.ground ≅ (M.restrict F.hom dom).ground 
 
 end Product.Frobenius
 
-example {r : ℚ} (ne : r ≠ 0) : X.line.line.Hom X.line.line (· ∘ fun p => ((p.1.1, r * p.1.2), r * p.2)) := ((Product.refl X).line.line.frobenius ne).hom
-
-example : (Product.refl X).line.line.line.line.IsPerfect := inferInstance
-
 end FormsAsCovers.Summit.Far.Line

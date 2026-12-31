@@ -1,3 +1,4 @@
 import GaussianModel.QuaternionForms.Disc.PowerSeries.SeveralVariables.Tower
 import GaussianModel.QuaternionForms.Disc.PowerSeries.SeveralVariables.Continuity
-import GaussianModel.QuaternionForms.Disc.PowerSeries.Measure.Theorems
+import GaussianModel.QuaternionForms.Disc.PowerSeries.Measure.Lattice
+import GaussianModel.QuaternionForms.Disc.PowerSeries.Measure.KernelField

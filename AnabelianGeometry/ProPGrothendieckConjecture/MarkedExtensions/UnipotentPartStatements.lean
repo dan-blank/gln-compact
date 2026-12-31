@@ -25,8 +25,6 @@ structure ProfiniteLayer where
   ker : ∀ x, l x = 1 ↔ IsInUnipotentPart W κ x
   four : 4 ≤ d
 attribute [instance] ProfiniteLayer.o1 ProfiniteLayer.o2 ProfiniteLayer.o3
-def IsIntegersOfFiniteExtension (o : Subring (PadicAlgCl p)) : Prop := ∃ L : IntermediateField ℚ_[p] (PadicAlgCl p), FiniteDimensional ℚ_[p] L ∧ ∀ x, x ∈ o ↔ x ∈ L ∧ ‖x‖ ≤ 1
-def IsTorsionPointEvaluation {o : Subring (PadicAlgCl p)} {σ : Type} (a : MvPowerSeries σ o →+* (PadicAlgCl p)) : Prop := Continuous a ∧ (∀ x, a (C x) = x) ∧ ∃ n, ∀ i, a (1 + X i) ^ p ^ n = 1
 end
 section
 variable {O R K M : Type} [Group O] [TopologicalSpace O] [CommRing R] [TopologicalSpace R] [CommRing K] (θ : O →* R) (a : R →+* K)
@@ -38,18 +36,10 @@ section
 variable {p : ℕ} [Fact p.Prime] {E : Type} [Group E] [TopologicalSpace E] {W : FrobeniusGroupData₂ p E} (L : ProfiniteLayer W)
 def ProfiniteLayer.k (N : Subgroup E) : N → L.O → L.O := fun u => L.κ u
 def ProfiniteLayer.P1 (ψ : L.O →* (PadicAlgCl p)) : Prop := ∀ x q z α, (x, q) ∈ W.Ph → ψ ∘ L.κ x = ψ → IsContinuousCocycle₃ ψ z → z ∉ CoboundarySpan ψ (RingHom.id _) → z ∘ L.κ x - α • z ∈ CoboundarySpan ψ (RingHom.id _) → ‖W.ι α‖ ^ 2 = q
-structure UniversalCharacter₂ (o : Subring (PadicAlgCl p)) where
-  θ : L.O →* MvPowerSeries (Fin L.d) o
-  γ : E →* (MvPowerSeries (Fin L.d) o ≃ₐ[o] MvPowerSeries (Fin L.d) o)
-  oi : IsIntegersOfFiniteExtension o
-  ct : Continuous θ ∧ Continuous fun z : E × MvPowerSeries (Fin L.d) o => γ z.1 z.2
-  val : ∀ x, (L.l x = 1 → θ x = 1) ∧ ∀ i, L.l x = ofAdd (Pi.single i 1) → θ x = 1 + X i
-  eqv : ∀ e x, γ e (θ x) = θ (L.κ e x)
 variable {L} {o : Subring (PadicAlgCl p)}
 end
 section
 variable {p : ℕ} [Fact p.Prime] {E : Type} [Group E] [TopologicalSpace E] {W : FrobeniusGroupData₂ p E} (L : ProfiniteLayer W)
-def ProfiniteLayer.z : Fin (L.h + 2) ⊕ Fin (L.h + 2) → L.O := Sum.elim L.S.a L.S.b
 def mu {A : Type} [CommRing A] {g : ℕ} (x y : Fin g ⊕ Fin g → A) : A := ∑ i, (x (.inl i) * y (.inr i) - x (.inr i) * y (.inl i))
 end
 def BU : Prop := ∀ (K M D : Type) [Field K] [Monoid M] [Finite D] (V : D → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module K (V i)] [∀ i, Module.Finite K (V i)]

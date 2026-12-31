@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Global
 import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Defs
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.CocharacterExponents
 import Functoriality.SmallRank.PadicGroups.JacquetModules.Admissibility
-import Functoriality.SmallRank.Assembly.SymplecticTransfer.ReducedHypotheses02
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.FlagCoordinates
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LPolynomialDegree

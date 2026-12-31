@@ -69,7 +69,4 @@ theorem prod_split {ι : Type} [Fintype ι] {K : Type} [Field K] (a : ι → K) 
     rw [← zpow_natCast, hm i, zpow_add₀ (ha i), zpow_natCast]
   rw [Finset.prod_congr rfl fun i _ => e i, Finset.prod_mul_distrib, Finset.prod_pow, mul_comm]
 
-example : AutomorphyLiftingStatement.Ql p = PadicHodge.Qp p := rfl
-example : DworkFamily.St.Ql p = PadicHodge.Qp p := rfl
-
 end ArtinGaloisProofs.TameCrystallineCharacter

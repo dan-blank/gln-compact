@@ -54,7 +54,4 @@ theorem psi_adelicLinearForm₂ (z) : psi (adelicLinearForm₂ n z) = Tate.psi (
   rw [e, map_add, mul_add, AddChar.map_add_eq_mul, AddChar.map_add_eq_mul, ← map_mul (algebraMap (Fld n) _), adelicLinearForm₂_algebraMap, psi_algebraMap, Tate.psi_algebraMap,
     psi_of_mem (by simp [adelicLinearForm₂_adeleInclusion_mul]), Tate.psi_integral fun w => by simp [o], real_adelicLinearForm₂, map_mul arch (algebraMap _ _ _), GaussianFoundations.Ideles.arch_algebraMap]
 
-theorem psi_adelicCoordinates (x y) : psi (adelicCoordinates n x ⬝ᵥ (twist n).1 *ᵥ adelicCoordinates n y) = Tate.psi (algebraMap (Fld n) _ (fdiff n) * (x ⬝ᵥ y)) := by
-  rw [← adelicLinearForm₂_dot, psi_adelicLinearForm₂]
-
 end Grand

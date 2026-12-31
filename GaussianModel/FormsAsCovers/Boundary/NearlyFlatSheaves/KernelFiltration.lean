@@ -34,8 +34,6 @@ theorem IsFlat.mass (h : IsFlat σ g) (X) : σ.mass ((tw g).obj X) = σ.mass X :
     (Slicing.Cuts.loIso ⟨(σ.isExt a X).map (tw g), h.below (σ.below_lo ..), h.above (σ.above_hi ..)⟩)).trans (h.proj ..)
   exact mul_left_cancel₀ two_ne_zero (by simp only [← σ.integral_rk, σ.rk_eq_sub, e])
 
-theorem tri_res (y : Form 𝒜) (X : 𝔸.Mod R) : IsTri (mulBy y X) (ObjectProperty.homMk (toCone _) : _ ⟶ res y X) := FinPart.isTri_iff.2 (tri_cone _)
-
 @[reassoc] theorem comp_mulBy (f : M ⟶ N) : f ≫ mulBy y N = mulBy y M ≫ (tw y.g).map f := ObjectProperty.hom_ext _ (comp_times _)
 
 variable (σ y θ M N) in
@@ -65,9 +63,5 @@ theorem layer : σ.Between θ (θ + π / 2) (fib h.p) := ⟨(tri_fib _).isExt.ab
 end Image
 
 variable {N : ℕ → 𝔸.Mod R} (h : ∀ k, Image σ y θ (N k) (N (k + 1)))
-
-def power : ∀ k, N 0 ⟶ N (k + 1)
-  | 0 => (h 0).p
-  | k + 1 => power k ≫ (h (k + 1)).p
 
 end FormsAsCovers.Boundary.Flat

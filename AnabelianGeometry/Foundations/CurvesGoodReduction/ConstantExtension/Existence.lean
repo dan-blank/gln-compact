@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.TorsionWeilPairing
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.GaloisAction
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.AutomorphismsPreserveDegree
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Tower.Defs
 
 noncomputable section

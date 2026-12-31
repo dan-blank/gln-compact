@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.JointEndomorphismFamilies
-import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.FiniteMonoidFamilies
 
 noncomputable section
 
@@ -7,7 +6,7 @@ namespace PadicSections
 namespace G
 namespace Hzk
 
-open HE KummerReductionSourceData TruncatedWittModel IdempotentCornerMaps
+open HE KummerReductionSourceData TruncatedWittModel
 
 section
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {X : Src K} {om : TeichmullerMapData X.k p}

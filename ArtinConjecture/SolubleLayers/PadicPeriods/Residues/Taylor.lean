@@ -51,21 +51,6 @@ theorem norm_type_le_iff {j h : ℕ} {a : 𝕠} : ‖B.type L.τ₀ j a‖ ≤ (
   · rintro ⟨c, rfl⟩
     rw [map_mul]; exact nmul' (by simp [B.norm_prime_eq_inv₈]) (norm_type_le _ _)
 
-theorem charZero (_ : Boundary p C) : CharZero C := charZero_of_injective_algebraMap (algebraMap (PadicAlgCl p) C).injective
-
-theorem type_inj {j s s' : ℕ} (h : s < f) (h' : s' < f) (e : ∀ a, B.type L.τ₀ (j + s) a = B.type L.τ₀ (j + s') a) : s = s' := by
-  have := charZero B
-  have inj : Function.Injective B.j := (injective_iff_map_eq_zero _).2 fun a e => by_contra fun h0 => by
-    obtain ⟨m, u, rfl⟩ := a.exists_eq_pow_p_mul' h0
-    simp [hp.1.ne_zero, (u.isUnit.map B.j).ne_zero] at e
-  have k (x : κ) : x ^ p ^ s = x ^ p ^ s' := (iterateFrobenius κ p j).injective <| L.τ₀.injective <| by
-    have := congrArg (·.coeff 0) (inj (e (WittVector.teichmuller p x)))
-    simp only [WittVector.map_coeff, WittVector.teichmuller_coeff_zero, RingHom.comp_apply, iterateFrobenius_add_apply] at this
-    exact this
-  have := Polynomial.eq_of_natDegree_lt_card_of_eval_eq (.X ^ p ^ s) (.X ^ p ^ s') (Function.injective_id (α := κ))
-    (by simpa) (by simp [L.card, Nat.pow_lt_pow_iff_right hp.1.one_lt, h, h'])
-  exact Nat.pow_right_injective hp.1.two_le (by simpa using congrArg Polynomial.natDegree this)
-
 variable (L n) in
 def movingEmbeddings : (d → 𝕠) →+ d × Fin (f - 1) → C := .mk' (fun a s => B.type L.τ₀ (n + 1 + s.2) (a s.1)) fun _ _ => by ext; simp
 
@@ -75,25 +60,7 @@ theorem norm_zz_le_iff_dvd {a : d → 𝕠} {h : ℕ} : ‖movingEmbeddings L n 
   have : Nonempty (Fin (f - 1)) := ⟨0, by have := L.two_le; omega⟩
   simp only [pi_norm_le_iff_of_nonneg (ppos h).le, zz_apply_eq_type, norm_type_le_iff, Prod.forall, forall_const]
 
-theorem span_range_zz : Submodule.span C (.range (movingEmbeddings L n (d := d))) = ⊤ := by
-  refine (span_flip_eq_top_iff_linearIndependent (f := fun s a => movingEmbeddings L n a s)).2 (Fintype.linearIndependent_iff.2 fun c e ⟨i, s⟩ => ?_)
-  refine Fintype.linearIndependent_iff.1 ((linearIndependent_monoidHom 𝕠 C).comp
-    (fun s : Fin (f - 1) => (B.type L.τ₀ (n + 1 + s)).toMonoidHom)
-    fun s s' e => Fin.ext (type_inj (L := L) (j := n + 1) (by omega) (by omega) fun a => congrArg (fun φ : 𝕠 →* C => φ a) e))
-    (fun s => c (i, s)) (funext fun a => ?_) s
-  simpa [zz_apply_eq_type, Fintype.sum_prod_type, Pi.single_apply, apply_ite] using congrFun e (Pi.single i a)
-
 variable {Ψ Ψ' : (d × Fin (f - 1) → C) → C} {Φ : (d → WittVector p κ) → C}
-
-theorem Ser.eq {h : ℕ} (H : Ser ((p : ℝ)⁻¹ ^ h) Ψ) (H' : Ser ((p : ℝ)⁻¹ ^ h) Ψ')
-    (e : ∀ a : d → 𝕠, (∀ i, (p : 𝕠) ^ h ∣ a i) → Ψ (movingEmbeddings L n a) = Ψ' (movingEmbeddings L n a)) {z} (hz : ‖z‖ ≤ (p : ℝ)⁻¹ ^ h) : Ψ z = Ψ' z := by
-  have := charZero B
-  obtain ⟨a, ha, ea⟩ := H; obtain ⟨b, hb, eb⟩ := H'
-  rw [ea z hz, eb z hz, series_eq (movingEmbeddings L n) span_range_zz (π := p) (by simp [hp.1.ne_zero]) (B.norm_prime_eq_inv₈ ▸ inv_prime_lt_one₆) (ppos h) ha hb]
-  intro x j
-  rw [← Nat.cast_pow, Nat.cast_smul_eq_nsmul, ← map_nsmul]
-  intro k
-  rw [← ea _ k, ← eb _ k, e _ (norm_zz_le_iff_dvd.1 k)]
 
 variable (L n Ψ) in
 def Ana : Prop := ∀ᶠ h : ℕ in atTop, ∀ b, Ser ((p : ℝ)⁻¹ ^ h) fun z => Ψ (movingEmbeddings L n b + z)

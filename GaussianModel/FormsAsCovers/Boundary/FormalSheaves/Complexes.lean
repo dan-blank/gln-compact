@@ -145,18 +145,4 @@ def cones : Cones (K.sheaves reg R) (K.ord t) where
 
 variable {K M reg}
 
-theorem IsKilledBy.cancel {D} (p : 0 ≤ K.ord g) (a : Avoids (K.form g) M) (e : (K.sheaves reg R).Eff D) (h : IsKilledBy K M reg (D + K.ord g) l) : IsKilledBy K M reg D l := by
-  have (l : Multiset _) (h : ∀ u ∈ l, (K.sheaves reg R).Eff u) : Avoids (K.form g) (iter K M l) := by
-    induction l using Multiset.induction with
-    | empty => exact (avoidsClass _).iso (iterZero K M).symm a
-    | cons u l ih =>
-      obtain ⟨e, k⟩ := Multiset.forall_mem_cons.1 h
-      obtain ⟨g, -, rfl⟩ := K.of_eff e
-      exact (avoidsClass _).iso (iterCons ..).symm ((avoidsClass _).ext₃ (ext_cone _) (ih k) ((ih k).twist _))
-  refine ⟨e, h.2, ?_⟩
-  obtain ⟨d, q, rfl⟩ := K.of_eff e
-  have k := h.kills
-  rw [map_add, deg_ord, deg_ord, K.form_add q p, kills_mul] at k
-  rw [deg_ord]; exact (this l h.2).eq_zero k
-
 end FormsAsCovers.Boundary.Big

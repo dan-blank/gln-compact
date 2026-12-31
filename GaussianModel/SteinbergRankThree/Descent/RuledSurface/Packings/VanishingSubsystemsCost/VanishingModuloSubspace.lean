@@ -18,16 +18,6 @@ theorem field_value (a : o.var.field M) : o.centre.field (o.value M) :=
   Map.field (v := o.var) (v' := o.centre) (τ := 1) ⟨o.value, le_rfl, fun c => (o.value_const c).symm ▸ c,
     fun m => ⟨_, m, (one_mul _).symm, fun ψ => by rw [Scaling.one_app]; exact o.value_K m ψ⟩⟩ a
 
-theorem excess_value_eq (c : o.old.const C) (a : o.var.field A) : exc C (o.value A) = exc C A := by
-  have := o.value.map_sup (o.var.const_le c) a
-  rw [o.value_const c] at this
-  rw [exc, ← this, o.value.rk_eq (Class.sup _ (o.var.const_le c) a), o.value.rk_eq a, exc]
-
-theorem exists_minimiser (n : o.old.const N) (a : o.var.field A) (l : 0 ≤ Λ) : ∃ M, o.old.const M ∧ IsMinimiser v.const Λ N A M :=
-  have h := isMinimiser n l A
-  ⟨_, h.mem, isMinimiser_of_le (o.le.const n) l (o.le.const h.mem) h.le <|
-    (le_rawHull fun _ => h.cost_minimiser_excess_add_le).trans (o.var.rawHull_eq o.le v.generic n a l).ge⟩
-
 theorem vanishes_mod_of_const_of_le (c : o.old.const B) (l : C ≤ B) : o.VanishesOnCellModulo E C B := by
   have b := o.centre.const_le c
   refine ⟨o.var.const_le c, ?_⟩

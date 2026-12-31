@@ -1,6 +1,9 @@
 import GaussianModel.Foundations.Motives.Readings.SampleSpaces
 import GaussianModel.Foundations.Motives.Readings.RegisterFlags
-import GaussianModel.Foundations.Motives.Limits.Main
+import GaussianModel.Foundations.Motives.Limits.RampConvergenceInLaw
+import GaussianModel.Foundations.Motives.Limits.FrobeniusLaw
+import GaussianModel.Foundations.Motives.Limits.TameSequences
+import GaussianModel.Foundations.Motives.Limits.Extensions
 
 noncomputable section
 namespace GaussianFoundations.Motives
@@ -28,30 +31,12 @@ end SubspaceLimitRule
 namespace GaussianModel
 variable (G : GaussianModel L ℓ I) {A T : Finset I}
 
-def chart (T : Finset I) (γ : Gate I (Fin ℓ)) (c : I →₀ ℝ) : L.SubspaceFlag := G.gate T γ • G.q T c
-
-def Fits (T : Finset I) (γ : Gate I (Fin ℓ)) (c : I →₀ ℝ) : Prop := GateOn T γ.1 ∧ c.support ⊆ T
-
-structure Glued where
-  T : ℕ → Finset I
-  top : Tendsto T atTop atTop
-  fits (γ : Gate I (Fin ℓ)) (c) : ∀ᶠ n in atTop, Fits (T n) γ c
-  Φ : ℕ → Aut L
-  on (n) : Φ n ∈ Aut.on (range G.site)
-  Y : Gate I (Fin ℓ) → (I →₀ ℝ) → L.SubspaceFlag
-  eq {n γ c} : Fits (T n) γ c → Y γ c = Φ n • G.chart (T n) γ c
-
 variable [Countable I]
 
 instance [Fact (1 < ℓ)] : Countable (Gate I (Fin ℓ)) := by
   classical
   exact Function.Surjective.countable (f := fun a : Σ T : Finset I, Equiv.Perm (T → Fin ℓ) => Gate.ofPerm a.1 a.2)
     fun γ => let ⟨T, g⟩ := Gate.exists_finset γ; let ⟨σ, e⟩ := g.exists_perm; ⟨⟨T, σ⟩, e⟩
-
-omit [Countable I] in
-theorem Fits.inter {γ : Gate I (Fin ℓ)} {c S} (f : Fits T γ c) (g : GateOn S γ.1) (s : ↑c.support ⊆ S) (l : ∀ i ∈ T, i ∈ S → i ∈ A) : Fits A γ c :=
-  ⟨.mono (S := ↑T ∩ S) ⟨fun x i m => (not_and_or.1 m).elim (f.1.writes x i) (g.writes x i), fun e i m =>
-    dependsOn_inter (k := (γ.1 · i)) (S := T) (T := S) (fun _ _ e => f.1.reads e m.1) (fun _ _ e => g.reads e m.2) e⟩ fun i m => l i m.1 m.2, fun i m => l i (f.2 m) (s m)⟩
 
 end GaussianModel
 

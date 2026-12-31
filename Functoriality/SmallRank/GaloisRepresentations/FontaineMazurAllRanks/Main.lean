@@ -17,7 +17,9 @@ import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurAllRanks.Cyclo
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CyclotomicTower
 import Functoriality.SmallRank.GaloisRepresentations.DeterminantClasses.ActionOnRootsOfUnity
 import Functoriality.SmallRank.EtaleCohomology.DworkFamily.Main
-import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.Main
+import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.Goursat
+import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.ChebotarevDegreeOne
+import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.DworkSumClosedForm
 import Functoriality.SmallRank.GaloisRepresentations.ResidualMatchingAllRanks.Hypotheses
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromyAllRanks.Main
 import Functoriality.SmallRank.GaloisRepresentations.DeterminantClassesAllRanks.GaussSums
@@ -306,8 +308,6 @@ namespace BrauerDataAnyRank
 variable (b : BrauerDataAnyRank l n L Lp ι r μ)
 
 def Φ (i : b.I) : G → ℂ := th ι (AutomorphyLifting.E.hf n) r * subgroupExtendByZero₃ fun g : Gal (b.E i) => ((b.c i g : ℂˣ) : ℂ)
-def Ψ (i : b.I) : G → ℂ := induceCharacter (Gal L) (Gal (b.E i)) (restrictConjCharacter (Gal (b.E i)) 1 (b.Φ i))
-
 end BrauerDataAnyRank
 end DworkFamily.FontaineMazurAllRanks.ConjugateSelfDualDescent
 end

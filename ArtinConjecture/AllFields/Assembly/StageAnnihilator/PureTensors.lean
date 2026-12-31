@@ -17,21 +17,10 @@ theorem exists_factor {a : V →ₗ[Λ] V'} (ha : Surjective a) (b : V →ₗ[Λ
   ⟨(LinearMap.ker a).liftQ b h ∘ₗ (a.quotKerEquivOfSurjective ha).symm.toLinearMap, fun x => by
     rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.quotKerEquivOfSurjective_symm_apply]; rfl⟩
 
-structure IsSch {M : Type} [Zero M] (H : Set G) (φ : G → M) : Prop where
-  lc : IsLocallyConstant φ
-  right : ∀ h ∈ H, ∀ g, φ (g * h) = φ g
-  supp : ∃ C, IsCompact C ∧ ∀ g, φ g ≠ 0 → ∃ h ∈ H, g * h ∈ C
-
 theorem finite_image {M : Type} {φ : G → M} (h : IsLocallyConstant φ) {C : Set G} (hC : IsCompact C) : (φ '' C).Finite := by
   let _ : TopologicalSpace M := ⊥
   have := discreteTopology_bot M
   exact (hC.image h.continuous).finite_of_discrete
-
-theorem IsSch.finite {M : Type} [Zero M] {H : Set G} {φ : G → M} (h : IsSch H φ) : (Set.range φ).Finite := by
-  obtain ⟨C, hC, d⟩ := h.supp
-  refine ((finite_image h.lc hC).insert 0).subset (Set.range_subset_iff.2 fun g => or_iff_not_imp_left.2 fun e => ?_)
-  obtain ⟨x, hx, m⟩ := d g e
-  exact ⟨_, m, h.right x hx g⟩
 
 variable (G) in
 structure Factors (Y : J → Type) [∀ j, Group (Y j)] [∀ j, TopologicalSpace (Y j)] where

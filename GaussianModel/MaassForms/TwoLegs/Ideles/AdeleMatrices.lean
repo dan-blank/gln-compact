@@ -32,9 +32,6 @@ theorem toGL_eq_iff {x} : D.toGL x = t ↔ D.proj x.1 = t.1.1 *ᵥ ![1, 0] :=
 theorem toGL_eq_toGL {x y} : D.toGL x = D.toGL y ↔ arch x.1 = arch y.1 ∧ ∀ v ≠ D.place, Ideles.ev v x.1 = Ideles.ev v y.1 := by
   rw [toGL_eq_iff, coe_toGL, times_first, proj_eq_iff]
 
-theorem idele_ext {x y} (h : D.toGL x = D.toGL y) (k : Ideles.ev D.place x.1 = Ideles.ev D.place y.1) : x = y :=
-  Units.ext (D.adele_ext (D.proj_eq_iff.2 (D.toGL_eq_toGL.1 h)) k)
-
 @[simp] theorem proj_away : D.proj D.away = D.proj 1 := by simpa using D.proj_away_mul 1
 
 def idele : Q.ideles →* Idele F := MonoidHom.toHomUnits
@@ -136,14 +133,6 @@ theorem rational_iff : (∃ γ, t.1 = rationalAdelicGL γ) ↔ ∃ f, t = D.toGL
     · ext1 i; fin_cases i <;> simp [h, mulVec, vecHead, vecTail]
   · rintro ⟨f, rfl⟩
     exact ⟨.mkOfDetNeZero _ (det_pos D.imaginary (a := D.num.symm f) (by simp)).ne', Units.ext (D.toGL_diag (by simp))⟩
-
-theorem exists_idele (c : Cl F) : ∃ t, ∃ u ∈ unitsAt F ℓ, c = D.idele t * u := by
-  induction c using QuotientGroup.induction_on with | H x
-  obtain ⟨m, h⟩ := D.exists_norm_eq x
-  obtain ⟨u, a, b⟩ := D.class_eq (x := x * Ideles.diag (.mk0 (ℓ : F) (NeZero.ne _)) ^ (-m)) (m := 0) (by
-    rw [Units.val_mul, map_mul, Ideles.ev_zpow]; simp [← h, (Ideles.norm_ev_pos _ x).ne'])
-  rw [QuotientGroup.mk_mul, QuotientGroup.mk_zpow, class_diag, _root_.one_zpow, mul_one, zpow_zero, mul_one] at b
-  exact ⟨_, u, a, b⟩
 
 theorem class_eq_iff : (∃ m : ℤ, ∃ u ∈ unitsAt F ℓ, (D.idele t : Cl F) = (D.π : Cl F) ^ m * u) ↔ ∃ γ, t.1 = rationalAdelicGL γ := by
   rw [D.rational_iff]; constructor

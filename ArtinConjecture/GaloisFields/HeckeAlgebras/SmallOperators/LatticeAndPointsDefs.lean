@@ -32,8 +32,6 @@ def ev (x : Pt K) : ℂ := ∑ᶠ μ : h.S → Fin N → ℤ, (h.δh μ : ℂ) *
   ∏ w, ∏ i : Fin N, ((x w.1).toList.getD (i : ℕ) 1) ^ μ w i
 end SphericalHeckeElement
 
-abbrev MvLaurentPolynomial₂ (d : ℕ) : Type := (Fin d → ℤ) →₀ ℂ
-def MvLaurentPolynomial₂.ev {d : ℕ} (p : MvLaurentPolynomial₂ d) (z : Fin d → ℂ) : ℂ := p.sum fun e c => c * ∏ i, z i ^ e i
 end hecke
 
 end ArtinGalois.SmallHeckeOperators

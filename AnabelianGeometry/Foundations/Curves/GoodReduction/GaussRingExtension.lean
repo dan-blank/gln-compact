@@ -7,7 +7,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.Adjustment
 import AnabelianGeometry.Foundations.Valuations.GaloisTransitivity.Main
 import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
 import AnabelianGeometry.Foundations.Statements.DigitWordLemma.Defs
-import AnabelianGeometry.Foundations.Combinatorics.DigitWords.Statements
 import AnabelianGeometry.Foundations.Curves.FunctionFieldTransport.RiemannRochGenus
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Main
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.AllClosedFields

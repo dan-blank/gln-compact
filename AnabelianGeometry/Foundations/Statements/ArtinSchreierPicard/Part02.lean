@@ -1,12 +1,17 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.ArtinSchreierPicard.Part01
+import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Tripod
+import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.OrbitSums
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
+import AnabelianGeometry.Foundations.Curves.TowerPoints.ArithmeticAtTwo
+import AnabelianGeometry.Foundations.FundamentalGroups.UnramifiedTowers.PlacesOffS
 import AnabelianGeometry.Foundations.AbelianVarieties.ThetaStatements.Constants
 import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.RealCyclicChains
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionPerfectnessResidues
 noncomputable section
 open Classical Matrix Filter
 namespace PadicSections.G.ArtinSchreierPicard
-open PadicSections.B PadicSections.G.SectionDatumSenTheory PadicSections.G.ProLSectionsOverRationals
+open PadicSections.B PadicSections.G.SectionDatumSenTheory
 abbrev M2 (l : ℕ) [Fact l.Prime] := Matrix (Fin 2) (Fin 2) ℂ_[l]
 structure PicardTorsionBasis (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [Field F] [Algebra k F] where
   w : ℕ
@@ -55,12 +60,6 @@ def IsTwistedFamilyMember (τ : Au l → ConstantPreservingAut₃ Ω F) (a : Pic
   if y = 0 then a = Pic.push ζ + Pic.push ζ' ∧ θ = θ₀ + θ₀⁻¹ else a = Pic.push ζ ∧ θ = θ₀
 def ColumnsSpanEigenspace (T : PicardTorsionBasis l Ω F) (a : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) {d : ℕ} (B : Fin d → PicardTorsionPairMatrix T) : Prop :=
   (∀ i, T.mt a * B i = θ • B i) ∧ (∀ v, (T.mt a - θ • 1) ^ 2 *ᵥ v = 0 → T.mt a *ᵥ v = θ • v) ∧ ∀ v, T.mt a *ᵥ v = θ • v → ∃ c : Fin d → Fin 2 → ℂ_[l], v = ∑ i, B i *ᵥ c i
-def rc {W : Subgroup AbsoluteGaloisGroupRat₃} (r : W →* GL (Fin 2) (PadicAlgCl l)) (g : AbsoluteGaloisGroupRat₃) : M2 l :=
-  if h : g ∈ W then (r ⟨g, h⟩).1.map (algebraMap (PadicAlgCl l) ℂ_[l]) else 1
-def Gd (W : Subgroup AbsoluteGaloisGroupRat₃) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) (PadicAlgCl l)) (θ : ℂ_[l]) : Prop :=
-  PadicProModularity.IsEisensteinTraceRep l W S r ∧ (∀ g : W, (r g).1.det = PadicProModularity.cy l g.1) ∧
-  (∀ W' ≤ W, IsOpen (W' : Set AbsoluteGaloisGroupRat₃) → ∀ v ≠ 0, ∃ g ∈ W', ∀ c : ℂ_[l], rc r g *ᵥ v ≠ c • v) ∧
-  ∀ (p f : ℕ) (g : AbsoluteGaloisGroupRat₃) u, g ∈ W → p.Prime → UnramifiedTowerFamily.Off S u → HE.Fr p g u f → ∃ Q : Polynomial ℚ, (rc r g).trace = Polynomial.aeval θ Q
 end D
 def LocalMapsFromCorrespondences : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω F X : Type) [Field Ω] [Field F] [Field X] [Algebra Ω F] [Algebra Ω X] (j : Ω →+* ℂ_[l]) (k : FinitePadicSubfield l)
     τ τ' (T : PicardTorsionBasis l Ω F) (T' : PicardTorsionBasis l Ω X) a a' (θ : ℂ_[l]) (N d : ℕ) (A : PicardTorsionPairMatrix T) (B : Fin d → PicardTorsionPairMatrix T') (ρ : Au l → M2 l), l ≠ 2 →

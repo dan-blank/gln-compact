@@ -1,4 +1,4 @@
-import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.LengthBasic
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.LengthDefs
 import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.StatementNamedBounds
 
 noncomputable section

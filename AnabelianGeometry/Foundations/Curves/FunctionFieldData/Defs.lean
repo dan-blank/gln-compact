@@ -37,30 +37,7 @@ variable (X : FrobeniusLevelData)
 
 abbrev k : Type := IsLocalRing.ResidueField X.Wk
 abbrev q : ℕ := Nat.card X.k
-abbrev K0 : IntermediateField X.k X.K := IntermediateField.adjoin X.k {X.red X.Dt.y}
-abbrev LevelGaloisGroup : Type := X.K ≃ₐ[X.K0] X.K
-def pA : Ideal X.A := Ideal.span {algebraMap X.Wk X.A X.pk}
-def yD : X.K := X.red X.Dt.y * X.red ((X.D0.map (algebraMap X.Wk X.A)).eval X.Dt.y)
 def H (i : Fin X.t) : X.A := (X.h i : X.A) ^ (X.q ^ (X.κ - 1))
-def IsFrobeniusLevelData : Prop :=
-  1 ≤ X.κ ∧ IsLocalRing.maximalIdeal X.Wk = Ideal.span {X.pk} ∧ X.pk ^ X.κ = 0 ∧ Finite X.k ∧
-  CharP X.k X.p ∧ X.p.Prime ∧
-  (∀ (i : ℕ) (a : X.A), X.pk ^ i • a = 0 → ∃ c : X.A, a = X.pk ^ (X.κ - i) • c) ∧
-  IsUnit X.Dt.y ∧ (∀ c : X.Wk, X.Dt.si (algebraMap X.Wk X.A c) = algebraMap X.Wk X.A c) ∧
-  X.Dt.si X.Dt.y = X.Dt.y ^ X.q ∧ (∀ a, X.Dt.si a - a ^ X.q ∈ X.pA) ∧
-  (∀ c : X.Wk, X.red (algebraMap X.Wk X.A c) =
-    algebraMap X.k X.K (IsLocalRing.residue X.Wk c)) ∧
-  RingHom.ker X.red = X.pA ∧ FiniteDimensional X.K0 X.K ∧ IsGalois X.K0 X.K ∧
-  B.IsFunField X.k X.K ∧ X.D0.Monic ∧ IsUnit (X.D0.coeff 0) ∧
-  Set.range X.red = {z | ∃ o ∈ integralClosure (Algebra.adjoin X.k {X.red X.Dt.y}) X.K, ∃ m : ℕ,
-    z = (o : X.K) / X.yD ^ m} ∧
-  (∀ de : X.LevelGaloisGroup, X.act de X.Dt.y = X.Dt.y ∧ (∀ a, X.act de (X.Dt.si a) = X.Dt.si (X.act de a)) ∧
-    ∀ a, X.red (X.act de a) = de (X.red a)) ∧
-  (X.h X.ist : X.A) = X.Dt.y ^ (X.p ^ X.b) ∧
-  ∀ v : ValuationSubring X.K, v ≠ ⊤ → X.red X.Dt.y ∈ v →
-    v.valuation (X.red ((X.D0.map (algebraMap X.Wk X.A)).eval X.Dt.y)) < 1 →
-    Nat.card (IsLocalRing.ResidueField v) = X.q
-
 end FrobeniusLevelData
 end Hzk
 end G

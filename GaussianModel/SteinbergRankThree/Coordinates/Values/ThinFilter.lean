@@ -58,14 +58,6 @@ theorem eventually_isThin (e : 0 < ε) : ∀ᶠ β in thinThicknessFilter, p.IsT
     eventually_thin_mul_le 4 (mul_pos e p.height_pos), eventually_thin_mem n] with β a b c d
   exact ⟨a, b, c, fun a u v v' q q' => k v (d v q) v' (d v' q') a u⟩
 
-variable (p B) in
-theorem eventually_isThin_pull (e : 0 < ε) {C : Set Addrˣ} (c : IsCompact C) :
-    ∀ᶠ β in thinThicknessFilter, ∀ g ∈ C, ∀ u s, ((p.pull g u).scale s s).IsThin B ε fun x => Real.exp s * β (x * g) := by
-  have n : ∀ᶠ x in 𝓝 (0 : Addr), ∀ g ∈ C, x * g⁻¹.1 ∈ Addr.small 1 1 := c.eventually_forall_of_forall_eventually fun g _ =>
-    (continuous_fst.mul Units.continuous_coe_inv.snd').tendsto' (0, g) (0 : Addr) (zero_mul _) (Addr.small_mem_nhds one_ne_zero one_pos)
-  filter_upwards [p.eventually_isThin B e, eventually_thin_mem n] with β h k g m u s
-  exact (h.pull g u fun x q => by simpa using k _ q g m).scale s
-
 end Pattern
 
 theorem tendsto_thinThicknessFilter (g : Addrˣ) {c : ℝ} (p : 0 < c) : Tendsto (fun (β : Addr → ℝ) x => c * β (x * g)) thinThicknessFilter thinThicknessFilter :=

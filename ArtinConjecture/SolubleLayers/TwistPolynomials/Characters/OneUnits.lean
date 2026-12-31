@@ -50,7 +50,6 @@ theorem mul (h : HasSmallOneUnitValues u) (h' : HasSmallOneUnitValues v) : HasSm
   obtain ⟨R', b, h'⟩ := h'
   obtain ⟨R'', c, l, l'⟩ := V.directed a b
   exact ⟨_, c, fun t => mul_mem (ones_mono a c l (h t)) (ones_mono b c l' (h' t))⟩
-theorem zpow (h : HasSmallOneUnitValues u) (n : ℤ) : HasSmallOneUnitValues fun t => u t ^ n := h.imp fun _ h => h.imp fun _ h _ => zpow_mem (h _) n
 theorem prod {u : T' → T → V.Oˣ} (h : ∀ i, HasSmallOneUnitValues (u i)) (s : Finset T') : HasSmallOneUnitValues fun t => ∏ i ∈ s, u i t := by
   induction s using Finset.cons_induction with
   | empty => exact one
@@ -164,23 +163,5 @@ theorem algHom_ext {f f' : Iwasawa A.Λ G →ₐ[A.Λ] V.O} (h : ∃ R, V.Small 
   have := ringHom_ext' (p := p) (maximalIdeal R) (F := (f.codRestrict R fun x => l (h x)).toRingHom)
     (F' := (f'.codRestrict R fun x => l' (h' x)).toRingHom) (p_nonunit c) (of_sub_one c _) (by simp) fun g => Subtype.ext (e g)
   exact AlgHom.ext fun x => congrArg Subtype.val (DFunLike.congr_fun this x)
-
-theorem exists_pow {u : V.Oˣ} (h : V.OneUnit u) : ∃ ψ : Multiplicative ℤ_[p] →* V.Oˣ, HasSmallOneUnitValues ψ ∧ ψ (.ofAdd 1) = u := by
-  obtain ⟨R, hR, x, hx, e⟩ := h
-  have := V.cnl hR
-  obtain ⟨φ, h1, h2⟩ := exists_char_padicInt (maximalIdeal R) (p_nonunit hR) (b := 1 + x) (by simpa using hx)
-  exact ⟨(Units.map R.val.toMonoidHom).comp φ, ⟨R, hR, fun t => ⟨_, h1 t, by simp⟩⟩, Units.ext (by simp [h2, e])⟩
-
-theorem HasSmallOneUnitValues.mk_eq_one {ψ : Multiplicative ℤ_[p] →* V.Oˣ} (h : HasSmallOneUnitValues ψ) {I : Ideal V.O} (e : Ideal.Quotient.mk I (ψ (.ofAdd 1)) = 1)
-    (t : ℤ_[p]) : Ideal.Quotient.mk I (ψ (.ofAdd t)) = 1 :=
-  PadicInt.denseRange_natCast.induction_on t ((h.isClosed I).preimage continuous_ofAdd) fun n => by
-    rw [← nsmul_one n, ofAdd_nsmul]; simp [e]
-
-theorem HasSmallOneUnitValues.pow_ext {ψ ψ' : Multiplicative ℤ_[p] →* V.Oˣ} (h : HasSmallOneUnitValues ψ) (h' : HasSmallOneUnitValues ψ') (n : ℤ) (e : ψ (.ofAdd 1) = ψ' (.ofAdd 1) ^ n)
-    (t : ℤ_[p]) : ψ (.ofAdd t) = ψ' (.ofAdd t) ^ n := by
-  have := HasSmallOneUnitValues.mk_eq_one (ψ := ψ * ψ' ^ (-n)) (h.mul (h'.zpow (-n))) (I := ⊥)
-  simp only [Ideal.Quotient.mk_eq_one_iff_sub_mem, Ideal.mem_bot, sub_eq_zero, Units.val_eq_one, MonoidHom.mul_apply, zpow_neg,
-    MonoidHom.inv_apply, mul_inv_eq_one] at this
-  exact this e t
 
 end ArtinSoluble.G.Char

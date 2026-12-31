@@ -32,9 +32,6 @@ class Twists : Prop where
 
 variable [v.Pointed]
 
-def HasPadDegrees (κ : ℝ) : Prop :=
-  ∀ {T ψ}, T ∈ v.frames → S.Fits T ψ → ψ ≠ 0 → v.H ⬝ v.variety.cls (v.pad T ψ) ≤ T.width + κ * ψ.peak
-
 def Bogomolov : Prop := ∀ {X}, v.variety.Finite X → v.DegLe X (v.H ⬝ v.variety.cls X)
 
 def RadiiAdd : Prop := ∀ {X Y : Sys Ω} {T T₁ T₂ r₁ r₂ ε}, X.Over v.const v.field → Y.Over v.const v.field → T ∈ v.frames → T₁ ∈ v.frames →

@@ -6,14 +6,6 @@ variable {f g : ℝ → ℝ} {c d T : ℝ}
 
 def HasMean (f : ℝ → ℝ) (c : ℝ) : Prop := ∃ P : ℝ → ℝ, (∀ x, HasDerivAt P (f x) x) ∧ ∃ B, ∀ x, |P x - c * x| ≤ B
 
-theorem hasMean_of_periodic (k : Continuous f) (p : Periodic f T) (z : T ≠ 0) : HasMean f ((∫ x in 0..T, f x) / T) := by
-  have d x := (k.integral_hasStrictDerivAt 0 x).hasDerivAt
-  have q : Periodic (fun t => (∫ x in 0..t, f x) - (∫ x in 0..T, f x) / T * t) T := fun t => by
-    simp only [p.intervalIntegral_add_eq_add 0 t k.intervalIntegrable, zero_add]; field_simp; ring
-  obtain ⟨B, b⟩ := (q.isBounded_of_continuous z
-    ((continuous_iff_continuousAt.2 fun x => (d x).continuousAt).sub (by fun_prop))).exists_norm_le
-  exact ⟨_, d, B, fun x => b _ ⟨x, rfl⟩⟩
-
 namespace HasMean
 
 theorem abs_le (h : HasMean f c) {C} (b : ∀ x, |f x| ≤ C) : |c| ≤ C := by

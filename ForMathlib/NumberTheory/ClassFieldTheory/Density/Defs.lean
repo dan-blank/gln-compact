@@ -11,8 +11,6 @@ def primeSum (f : NonzeroPrime K → ℂ) (s : ℝ) : ℂ := ∑' v : NonzeroPri
 
 def logPole (s : ℝ) : ℝ := Real.log (1 / (s - 1))
 
-example : logPole (3 / 2) = Real.log 2 := by norm_num [logPole]
-
 def BoundedNearOne (f : ℝ → ℂ) : Prop := ∃ C : ℝ, ∀ᶠ s in 𝓝[>] (1 : ℝ), ‖f s‖ ≤ C
 
 def primeIndicator (p : NonzeroPrime K → Prop) (v : NonzeroPrime K) : ℂ := {v | p v}.indicator 1 v

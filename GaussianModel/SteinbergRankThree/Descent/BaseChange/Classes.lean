@@ -53,12 +53,6 @@ theorem fn_comp {X : B.Ω.Sub ι} (x : B.v.field X) : (g.comp f).fn.emb X = g.fn
 
 theorem fn_id {X : B.Ω.Sub ι} (x : B.v.field X) : B.id.fn.emb X = X := emb_ext _ (.refl _) B.id.fn_const (fun _ => B.id.fn_K) x
 
-theorem fn_act {X : B.Ω.Sub ι} (x : B.v.field X) (g : G) : f.fn.emb (B.v.act g X) = C.v.act g (f.fn.emb X) := by
-  refine emb_ext ((Surface.Var.Map.act B.v g).towerHom.compEmb f.fn.towerHom) (f.fn.towerHom.compEmb (Surface.Var.Map.act C.v g).towerHom)
-    (fun X => ?_) (fun T m ψ => ?_) x <;> change f.fn.emb (B.v.act g _) = C.v.act g (f.fn.emb _)
-  · rw [B.v.act_const g (B.const_eq.ge (B.const.range_self X)), fn_const, C.v.act_const g (C.const_eq.ge (C.const.range_self _))]
-  · rw [B.v.act_K g (B.ground.mem m), Frame.K_smul, f.fn_K m, f.fn_K m, C.v.act_K g (C.ground.mem m), Frame.K_smul]
-
 def cl : B.SurfaceClass →L[ℝ] C.SurfaceClass := f.fn.towerHom.cl
 
 theorem finite {X} (x : B.V.Finite X) : C.V.Finite (f.sys X) := f.fn.towerHom.finite x
@@ -73,28 +67,12 @@ theorem nef {ξ : B.SurfaceClass} (n : Nef ξ) : Nef (f.cl ξ) := f.fn.towerHom.
 @[simp] theorem cl_id (y : B.SurfaceClass) : B.id.cl y = y := by
   rw [cl, Variety.Hom.cl_congr (φ' := .id _) fun _ => fn_id, Variety.Hom.cl_id]; rfl
 
-theorem cl_act (g : G) (y : B.SurfaceClass) : f.cl (B.act g y) = C.act g (f.cl y) := by
-  have := Variety.Hom.cl_congr (φ := f.fn.towerHom.comp (Surface.Var.Map.act B.v g).towerHom)
-    (φ' := (Surface.Var.Map.act C.v g).towerHom.comp f.fn.towerHom) fun _ x => f.fn_act x g
-  rw [Variety.Hom.cl_comp, Variety.Hom.cl_comp] at this
-  exact congr($this y)
-
-theorem isTrue {y : B.SurfaceClass} (t : B.IsTrue y) : C.IsTrue (f.cl y) := t.map _ f.cl_H (by rw [← f.cl_H, dot_cl]) f.nef
-
 theorem exists_proj : ∃ p : C.SurfaceClass →L[ℝ] B.SurfaceClass, ∀ y a, p y ⬝ a = y ⬝ f.cl a := f.fn.towerHom.exists_adjoint
 
 def proj : C.SurfaceClass →L[ℝ] B.SurfaceClass := f.exists_proj.choose
 
 theorem proj_dot (y a) : f.proj y ⬝ a = y ⬝ f.cl a := f.exists_proj.choose_spec y a
 @[simp] theorem proj_cl (y : B.SurfaceClass) : f.proj (f.cl y) = y := ext_dot fun _ => by rw [proj_dot, dot_cl]
-
-theorem proj_act (g : G) (y : C.SurfaceClass) : f.proj (C.act g y) = B.act g (f.proj y) := ext_dot fun X => by
-  rw [← act_one (B.V.cls X), ← inv_mul_cancel g, act_mul, dot_act, proj_dot, proj_dot, cl_act, dot_act]
-
-theorem nef_proj {ξ : C.SurfaceClass} (n : Nef ξ) : Nef (f.proj ξ) := f.fn.towerHom.nef_of_adjoint n (f.proj_dot ξ)
-
-theorem isTrue_proj {y : C.SurfaceClass} (t : C.IsTrue y) : B.IsTrue (f.proj y) :=
-  t.map _ (by rw [← f.cl_H, proj_cl]) (by rw [dot_comm, proj_dot, cl_H, dot_comm]) f.nef_proj
 
 end Over.Hom
 end SteinbergRankThree.Descent.Base

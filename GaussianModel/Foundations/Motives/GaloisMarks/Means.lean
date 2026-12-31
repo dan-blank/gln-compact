@@ -43,9 +43,6 @@ theorem integral_le (h : MeanLE μ a f) (i : Integrable f μ) : ∫ ω, f ω ∂
 
 end MeanLE
 
-theorem expect_mul_right [Fintype I] [Group I] (f : I → ℝ) (x : I) : 𝔼 g, f (g * x) = 𝔼 g, f g :=
-  Fintype.expect_equiv (.mulRight x) _ _ fun _ => rfl
-
 end
 
 variable {L : Lin} [World L] [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes} {ℓ P H c h ξ : ℝ} {f : PrimePlace L → ℝ} {p : Nat.Primes}
@@ -131,22 +128,6 @@ variable {A} {w : ℕ} {ω : PrimePlace L} {a d ξ' ℓ' h' : ℝ}
 variable (A) in
 structure Fine (ω : PrimePlace L) : Prop extends LiesOver D ω.1 ω.2 where
   crosses : A.Crosses ω
-
-omit [Fintype G] in
-theorem Fine.iterate [Locals L] (o : A.Fine ω) (f : Fits w ℓ h) (p : 0 < d) (l : 2 * d < h) (ξ g) (k : ℕ) :
-    ReductionLE ω.2 (D.thick d (ξ - A.t) ω) (A.K w ξ ℓ h g) (A.K w (ξ + k * log ω.1) ℓ (h - 2 * d + 2 * (d / 2 ^ k)) (g * A.F ω ^ k)) := by
-  have pos := thick_pos o.1 p (ξ - A.t)
-  induction k with
-  | zero => simp [o.regular.reductionLE_iff_redAt_le pos]
-  | succ k ih =>
-    have a : 0 < d / 2 ^ k := by positivity
-    have b : d / 2 ^ k ≤ d := div_le_self p.le (one_le_pow₀ one_le_two)
-    rw [pow_succ, pow_succ, ← div_div, ← mul_assoc]
-    refine ih.trans ((o.crosses _ ⟨f.pos, f.le, by linarith, by linarith [f.thin]⟩ (by linarith) a (by linarith) (by push_cast; linarith)
-      (by push_cast; linarith)).mono ?_) pos
-    have := o.pos; have := log_prime_pos ω.1
-    unfold PrimeDivisors.thick
-    rw [add_sub_right_comm, exp_add, exp_nat_mul, exp_log (prime_pos _)]; field_simp; gcongr; exact_mod_cast ω.1.2.two_le
 
 end Strips
 end GaussianFoundations.Motives.Marks

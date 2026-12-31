@@ -955,8 +955,6 @@ theorem iharaAvoidanceSystems_of_iwahoriBlockCharacter (hUD : T.DefiniteUnitaryD
 end
 end HeckeEigensystems
 
-theorem sys1 (hUD : T.DefiniteUnitaryDatumExists) (hAO : T.AutOf) (hST : T.TaylorWilesSystemsExist) (hF : T.FinIdx) (hAt : PolarisedDeformation.K.At) (hLo : PolarisedDeformation.K.Lo)
-    (hG : BaseChangeAndInduction.Glob) : PolarisedDeformation.MinimalTaylorWilesSystem := HeckeEigensystems.sys1 hUD hAO hST hF hAt hLo hG
 theorem iharaAvoidanceSystems_of_heckeEigensystems (hUD : T.DefiniteUnitaryDatumExists) (hAO : T.AutOf) (hST : T.TaylorWilesSystemsExist) (hF : T.FinIdx) (hU : T.IwahoriUOperatorsCommute) (hJ : T.Jac)
     (hPs : T.Psi) (hL : T.PrincipalSeriesOfTraces) (hGW : T.GaloisWeilCompatibility) (hLo : PolarisedDeformation.K.Lo) (hAt : PolarisedDeformation.K.At) (hG : BaseChangeAndInduction.Glob) (hSg : AutomorphicTensorProduct.UnitaryCuspSmallCentres)
     (hFm : T.FormsFiniteFreeBaseChange) (hH1 : T.H1) (hBlk : ParahoricCharacters.IwahoriBlockCharacter) (hG4 : HeckeEigensystems.G4') : PolarisedDeformation.IharaAvoidanceSystems :=

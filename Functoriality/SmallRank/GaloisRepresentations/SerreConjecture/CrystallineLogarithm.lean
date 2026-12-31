@@ -129,30 +129,6 @@ theorem lam_eq {ε e : Fl p} (h1 : ε.untilt = 1) (a : ℤ_[p]) (h : ∀ k : ℕ
     sub_eq_iff_eq_add'.1 hc]
   exact ⟨lam (rt k (e * u ^ n)) - iC p (algebraMap _ _ c) * lam ε, by
     simp only [map_add, map_mul, map_pow, map_natCast]; push_cast; ring⟩
-theorem exists_pow_levelCoprimality {x : Fl p} (hx : nF x = 1) : ∃ M, 0 < M ∧ IsOneModPFlat₂ (x ^ M) := by
-  obtain ⟨r, ⟨n, hn, e⟩, hr⟩ := exists_residue_rep_tiltNorm_sub_lt_one x
-  have hp := (Fact.out : p.Prime)
-  have q1 : 1 < p ^ n := Nat.one_lt_pow hn.ne' hp.one_lt
-  have r0 : r ≠ 0 := fun z => by simp [z, hx] at hr
-  have r1 : r ^ (p ^ n - 1) = 1 := mul_right_cancel₀ r0 (by rw [← pow_succ, Nat.sub_add_cancel q1.le, e, one_mul])
-  obtain ⟨N, hN⟩ := exists_pb_dvd_pow_of_nF_lt_one hr
-  refine ⟨(p ^ n - 1) * p ^ N, Nat.mul_pos (by omega) (pow_pos hp.pos _), hN.trans ?_⟩
-  have : x ^ ((p ^ n - 1) * p ^ N) - 1 = (x ^ (p ^ n - 1) - r ^ (p ^ n - 1)) ^ p ^ N := by
-    rw [sub_pow_char_pow, r1, one_pow, pow_mul]
-  rw [this]
-  exact (pow_dvd_pow _ (self_le_prime_pow N)).trans (pow_dvd_pow_of_dvd (sub_dvd_pow_sub_pow _ _ _) _)
-theorem per {ε x : Fl p} (h1 : ε.untilt = 1) (hx : nF x = 1) : ∃ (M : ℕ) (L : Acris p), 0 < M ∧
-    ∀ (g : Γ p) (a : ℤ_[p]), (∀ k, σO g (rt k x).untilt =
-      (rt k ε).untilt ^ (PadicInt.toZModPow k a).val * (rt k x).untilt) →
-    extA (good_σ g) L = L + M * (iC p (algebraMap _ _ a) * lam ε) := by
-  obtain ⟨M, hM, s⟩ := exists_pow_levelCoprimality hx
-  obtain ⟨u, hu⟩ := ((integerTilt_isUnit_iff_tiltNorm_eq_one x).2 hx).exists_right_inv
-  refine ⟨M, lam (x ^ M), hM, fun g a h => ?_⟩
-  have h2 : ∀ k, (rt k (σF g x * u)).untilt = (rt k ε).untilt ^ (PadicInt.toZModPow k a).val := fun k => by
-    rw [map_mul, map_mul, rt_galois_comm, untilt_σF, h, mul_assoc, ← map_mul, ← map_mul, hu]; simp
-  have h3 : IsOneModPFlat₂ (σF g x * u) := levelCoprimality_of_untilt_eq_one (by simpa [tiltRoot_zero, h1] using h2 0)
-  rw [lam_σ s, map_pow, show σF g x = x * (σF g x * u) by rw [mul_left_comm, hu, mul_one], mul_pow,
-    lam_mul s (h3.pow M), lam_pow h3, lam_eq h1 a h2]
 end TotallyRealModularity.H.k
 end
 end

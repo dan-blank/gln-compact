@@ -63,21 +63,4 @@ theorem exists_mem_whittakerModel_one_ne_zero {𝔣 : Fam n v} (h : InJac 𝔣 �
   let ⟨Λ, h⟩ := h
   let ⟨a, ⟨ξ, b, c⟩, _⟩ := h.1 z
   ⟨_, Submodule.subset_span ⟨Λ z, a, ξ, b, rfl⟩, by simpa using c⟩
-theorem inKir (K : KirillovRestrictionOnto n ψ) (𝔣 : Fam n v) : KirillovModelInduced 𝔣 ψ := by
-  intro Λ h du z J ho hK hJ
-  obtain ⟨W0, m0, n0⟩ := exists_mem_whittakerModel_one_ne_zero ⟨Λ, h⟩ z
-  cases du
-  · obtain ⟨W, hW, H⟩ := K (𝔣.FamilyWhittakerModel ψ z) (fun e => n0 (by rw [e] at m0; rw [m0]; rfl)) (𝔣.rInv_whittakerModel z)
-      (fun _ => Fam.fSmooth_of_mem_whittakerModel) (fun _ => Fam.isWhittakerFunctionGL_of_mem_WM) J ho hK hJ
-    obtain ⟨ξ, a, rfl⟩ := exists_eq_jacquet_of_mem_whittakerModel h hW
-    exact ⟨ξ, a, H⟩
-  · obtain ⟨W, hW, H⟩ := K (dualP (𝔣.FamilyWhittakerModel ψ z)) (fun e => n0 (by
-        have : dualWhittaker₂ W0 ∈ dualP (𝔣.FamilyWhittakerModel ψ z) := mem_dualWhittakerSpace.2 ⟨_, m0, rfl⟩
-        rw [e] at this
-        simpa [dualWhittaker₂, starGL_inv] using congrFun this (starGL (dSign n _)⁻¹))) (𝔣.rInv_whittakerModel z).dualP
-      (fun _ h => let ⟨_, a, b⟩ := mem_dualWhittakerSpace.1 h; b ▸ (Fam.fSmooth_of_mem_whittakerModel a).smooth_dualWhittaker)
-      (fun _ h => let ⟨_, a, b⟩ := mem_dualWhittakerSpace.1 h; b ▸ (Fam.isWhittakerFunctionGL_of_mem_WM a).isWhittakerFunctionGL_dualWhittaker) J ho hK hJ
-    obtain ⟨W, hW', rfl⟩ := mem_dualWhittakerSpace.1 hW
-    obtain ⟨ξ, a, rfl⟩ := exists_eq_jacquet_of_mem_whittakerModel h hW'
-    exact ⟨ξ, a, H⟩
 end WhittakerFunctionals

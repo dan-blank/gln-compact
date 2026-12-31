@@ -202,9 +202,6 @@ protected def Dominates (A : ℕ → ℕ → Set (I → F)) (b : I → F) : Prop
 variable {Φ}
 
 omit [GaussianFoundations.Unbounded (𝒰 : Filter I)] in
-theorem value_eq {s} (e : lim c = Φ.j.hom s) (x) : Φ.value x c = special x.1 s := by rw [value, e, Function.leftInverse_invFun Φ.j.hom.injective]
-
-omit [GaussianFoundations.Unbounded (𝒰 : Filter I)] in
 theorem Moderate.finite {μ} (h : Φ.Moderate μ) (a : Φ.L) : ∀ᵐ y ∂μ.fst, a ∈ (special y).finite := ae_finite_of_closure <| Metric.mem_closure_iff.2 fun ε p => by
   obtain ⟨β, σ, ⟨q, m⟩, ⟨r, n⟩, u, d⟩ := Φ.dense a _ (half_pos p)
   exact ⟨β * Ring.inverse σ, (((height_mul_le ..).trans (add_le_add (h _ _ m).1 ((h _ _ n).2 u))).trans_lt (by finiteness)).ne,

@@ -207,10 +207,6 @@ namespace UnitaryWhittaker
 theorem nonVan0S' (h58 : Lemma58S) (hE : TEnt) (hUL : UnitaryBaseChange.ULiftK) (hDS : ExistsGenericUnitaryRepLargeStepTwoConst) (hG : EndGlob) (hP : UnitaryLift.StandardAdditiveCharacterExists)
     (hUE : UnitaryLift.UnramifiedCMComparison) (hF : UnitaryLift.UnitaryCuspFamilyBoundExists) (hLF : UnitaryLift.RankinSelbergLocalFactorProperties) (hLi : UnitaryLift.LocalFactorsLiftProperties) (hS : RankinSelbergTheory.Sha) : NonVan0S :=
   nonVan0S h58 hE hUL hDS hG hP hUE hF hLF hLi hS fun k _ _ => infSplit k
-example : UnitaryConverseTheorem.UnitaryZetaEquation → TPackS → UnitaryConverseTheorem.UnitarySeriesHypotheses → UnitaryConverseTheorem.AveragingDataFromIdentity → UnitaryConverseTheorem.NonvanishingFromIdentity → Lemma58S := lemma58S
-example : Lemma58S → TEnt → UnitaryBaseChange.ULiftK → ExistsGenericUnitaryRepLargeStepTwoConst → EndGlob → UnitaryLift.StandardAdditiveCharacterExists → UnitaryLift.UnramifiedCMComparison → UnitaryLift.UnitaryCuspFamilyBoundExists → UnitaryLift.RankinSelbergLocalFactorProperties → UnitaryLift.LocalFactorsLiftProperties → RankinSelbergTheory.Sha →
-    (∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [NumberField.IsCMField k], InfSplit k) → NonVan0S := nonVan0S
-example : AutomorphicTensorProduct.In → AutomorphicTensorProduct.Fl → UnitaryLift.UnramifiedCMComparison → AutomorphicTensorProduct.NonVan → NonVan0S → NonVanS := nonVanS
 end UnitaryWhittaker
 end
 section

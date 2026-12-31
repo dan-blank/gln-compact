@@ -2,36 +2,6 @@ import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.IdentityTheorem
 section
 
-noncomputable section
-namespace PhiModuleTheory.D
-open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries
-
-def FinitenessPassesToQuotient : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (p h e : ℕ) (ϖ : A) (𝔪 : Ideal A) (B : Type) [CommRing B]
-  [Algebra A B] (J : Type) (deg : J → ℕ) (K : Δ → J → J → B) (M : ProfiniteCoefficientModule A Δ) (ε : M.X ≃ₗ[A] (J → B))
-  (N : Submodule A M.X) (hN : IsStableSubmodule₅ M N),
-  Ker A Δ ϖ 𝔪 B J deg K → IsDistributionModule ϖ 𝔪 deg K M ε → IsNoetherianRing A → Module.Finite A B →
-  (∀ b : B, algebraMap A B ϖ * b = 0 → b = 0) → (∃ v : Aˣ, u = ϖ ^ h * v) → 0 < e →
-  (∃ w : Aˣ, ((p : ℕ) : A) = ϖ ^ e * w) →
-  ∀ t₀ : Δ, DcH 𝔇 t t₀ → (∀ j l, K t₀ j l ∈ Ideal.span {algebraMap A B ϖ ^ deg l}) →
-  (∀ x, ϖ • x ∈ N → x ∈ N) → FinDat 𝔇 t u p (stableQuotientFiltered M N hN)
-def QuotientFiber : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (ϖ : A) (𝔪 : Ideal A) (B B' : Type) [CommRing B]
-  [Algebra A B] [CommRing B'] [Algebra A B'] (φ : B →ₐ[A] B') (x : A) (J : Type) (deg : J → ℕ)
-  (K : Δ → J → J → B) (M M' : ProfiniteCoefficientModule A Δ) (ε : M.X ≃ₗ[A] (J → B)) (ε' : M'.X ≃ₗ[A] (J → B'))
-  (N : Submodule A M.X) (N' : Submodule A M'.X) (hN : IsStableSubmodule₅ M N) (hN' : IsStableSubmodule₅ M' N'),
-  Ker A Δ ϖ 𝔪 B J deg K → IsNoetherianRing B → Function.Surjective φ →
-  (∀ b, φ b = 0 ↔ algebraMap A B x ∣ b) → (∀ b : B, algebraMap A B x * b = 0 → b = 0) →
-  IsAdicComplete (Ideal.span {algebraMap A B' ϖ}) B' →
-  IsDistributionModule ϖ 𝔪 deg K M ε → IsDistributionModule ϖ 𝔪 deg (fun δ j l => φ (K δ j l)) M' ε' →
-  (∀ y ∈ N, ε'.symm (fun j => φ (ε y j)) ∈ N') → (∀ y' ∈ N', ∃ y ∈ N, ε'.symm (fun j => φ (ε y j)) = y') →
-  (∀ y, x • y ∈ N → y ∈ N) → (∀ i, ∃ k, ∀ y, x • y ∈ N ⊔ M.F k → y ∈ N ⊔ M.F i) →
-  ProfiniteCoefficientModule.IsCokernelOfSmul x (stableQuotientFiltered M N hN) (stableQuotientFiltered M' N' hN')
-
-end PhiModuleTheory.D
-end
-end
-section
-
 namespace PhiModuleTheory.D.NullSectionSums
 open ChangeOfWeight.TateRestrictedSeries
 

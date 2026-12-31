@@ -26,11 +26,5 @@ def ground : 𝓜.v.toGround.Hom 𝓜'.v.toGround :=
 @[simp] theorem ground_emb (X : 𝓜.Fn.Sub ι) : e.ground.emb X = e.emb X := rfl
 @[simp] theorem ground_frame : e.ground.frame = e.frame := rfl
 
-theorem ground_frames : 𝓜'.v.frames = e.ground.frame '' 𝓜.v.frames := by rw [𝓜'.frames_eq, 𝓜.frames_eq, e.frames_eq]; rfl
-
-theorem emb_K (m : T ∈ 𝓜.S.frames) (ψ) : e.emb (T.K 𝓜.v.pt ψ) = (e.frame T).K 𝓜'.v.pt ψ := by rw [← e.pt_generic, e.K_eq m]
-
-theorem emb_cm (m : T ∈ 𝓜.S.frames) (y ψ) : e.emb (T.K (𝓜.cm y) ψ) = (e.frame T).K (𝓜'.cm y) ψ := by rw [← e.pt_cm, e.K_eq m]
-
 end Extends
 end SteinbergRankThree.Model

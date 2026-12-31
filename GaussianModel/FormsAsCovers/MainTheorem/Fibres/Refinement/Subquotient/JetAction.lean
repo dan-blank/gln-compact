@@ -17,12 +17,6 @@ theorem commutes (ι : F →ₒ Y₀.Fn) : ∀ y ∈ jetRing ι S.σ S.R, ∃ z,
   rintro _ ⟨_, ⟨p, ⟨u, h⟩, rfl⟩, rfl⟩
   exact ⟨_, rfl, (eventually_ge_atTop u).mono fun _ l => (h.mono l).commutes S.big S.thick S.even _⟩
 
-theorem isUnit {x : Subring.center Y.Ring} {u z} (h : S.σ.HasJets S.R u x z) (inv : IsUnit x.1) : IsUnit z := by
-  obtain ⟨n, l⟩ := (tendsto_square.eventually_ge_atTop u).exists
-  replace h := h.mono l
-  have j := ((Second.hasJets_central x h.1).1 h).standard S.even (Model.Over.steady_mem h.1) (left_central T.free x ▸ (lies_left T.free _).mono T.off_free.subset_compl_right)
-  exact isUnit_iff_rank.2 ((Laurent.rank_le_one _).antisymm ((isUnit_iff_rank.1 (inv.map Y.steady)).ge.trans (j.le_norm n.cast_nonneg)))
-
 end Stage
 
 theorem FibreRefinement.Subquotient.exists_crosses {H} {E : Y₀.Sheaf H} {L : Model.Over.Flat fun _ => E.M} {J near} (Q : Subquotient L J near) {g h w : Deg H} {k : ℕ} {n φ y a} (pos : 0 < k)

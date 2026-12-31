@@ -47,7 +47,4 @@ end Leg
 def pair {ι R : Type} [Fintype ι] [NormedField R] [Algebra ℂ_[p] R] {m : ι → ℕ} (μ : (∀ i, Rec.Pole p (Fin (m i))) → R)
     (α : ∀ i, M p (Fin (m i))) : R := ∑' a, (∏ i, α i (a i)) • μ a
 
-def IsFlip {B : Base p} (t : Typ B) (star : Bool) : Prop :=
-  B.IsStd ∧ ∃ (F : Z.Flip B) (τ : GQ), F.IsStd ∧ F.Induces τ ∧ t = if star then (Typ.flip F τ).bar else .flip F τ
-
 end ArtinSoluble.C.Zeta.Flip

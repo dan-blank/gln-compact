@@ -41,8 +41,6 @@ theorem adele_ext {x y : Adele k} (h : x.1 = y.1) (h' : ∀ v, x.2 v = y.2 v) : 
   Prod.ext h (DFunLike.ext _ _ h')
 
 @[simp] theorem principal_fst (a : k) : (principal k a).1 = emb k a := rfl
-theorem principal_snd (a : k) (v : Place k) : (principal k a).2 v = algebraMap k (v.adicCompletion k) a := rfl
-
 def mkAdele (z : ℂ) (x : ∀ v : Place k, v.adicCompletion k) (h : ∀ᶠ v in cofinite, Valued.v (x v) ≤ 1) : Adele k :=
   (z, ⟨x, h⟩)
 

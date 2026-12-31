@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Nullstellensatz.Imaginaries.SeparablyClosed
-import GaussianModel.Foundations.Nullstellensatz.Imaginaries.TransitiveAction
 import GaussianModel.Foundations.Nullstellensatz.Flat.Main
 
 noncomputable section
@@ -39,13 +38,6 @@ theorem FlatType.pair (rich : Rich K) (h : FlatType τ) (h' : FlatType τ') :
   exact ⟨E, B.image σ, B'.image σ', f, by simp [← a], by simp [← b]⟩
 
 variable (C : Closure K)
-
-def Above (τ : TypeOverField K V) (θ : TypeOverField C.Ω V) : Prop := ∃ (E : Extension C.Ω) (B : _), typeOver (E.j.comp C.j) B = τ ∧ typeOver E.j B = θ
-
-omit [Complete Ω] in
-variable {C} in
-theorem Above.down {θ} (a : Above C τ θ) {j : SitedFieldEmbedding C.Ω Ω} {B} (e : typeOver j B = θ) : typeOver (j.comp C.j) B = τ := by
-  obtain ⟨E, A, t, rfl⟩ := a; simpa [t] using congrArg (TermValueList.restrict C.j fun _ => id) e
 
 omit [Complete Ω] in
 @[simp] theorem twist_comp (j : SitedFieldEmbedding C.Ω Ω) (g) : (j.comp (C.ρ g)).comp C.j = j.comp C.j :=

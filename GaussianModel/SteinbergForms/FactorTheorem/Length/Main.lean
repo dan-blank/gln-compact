@@ -1,6 +1,0 @@
-import GaussianModel.SteinbergForms.FactorTheorem.Length.GenericSlopesCost
-import GaussianModel.SteinbergForms.FactorTheorem.Length.SchwarzLemma
-import GaussianModel.SteinbergForms.FactorTheorem.Length.MixedJets
-import GaussianModel.SteinbergForms.Lamination.Cells.Frames
-import GaussianModel.SteinbergForms.Variety.Limit
-import GaussianModel.SteinbergForms.Variety.GroundFields

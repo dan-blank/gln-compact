@@ -76,8 +76,6 @@ theorem IsRepresentedBy₃.exists_perm (h : X.IsRepresentedBy₃ N A Λ) (k : X.
 theorem IsRepresentedBy₃.copy (h : X.IsRepresentedBy₃ N A Λ) (g) : X.IsRepresentedBy₃ (perm g N) (perm g A) (move g Λ) :=
   ⟨by simpa using h.good, by simpa [-move_within_iff] using And.intro (h.comm.1.move g) (h.comm.2.move g), .trans (Quotient.sound ⟨g⁻¹, by simp⟩) h.eq⟩
 
-theorem IsRepresentedBy₃.span_eq (h : X.IsRepresentedBy₃ N A Λ) : span Λ = η.old N := by simpa using Comm.span_eq h.comm
-
 theorem exists_sites (N : K.Sub Unit) (A : 𝓕.Fn.Sub Unit) (Λ : η.L.Mod Unit) : ∃ S : Set Site, S.Countable ∧ On S N ∧ On S A ∧ Lies S Λ :=
   Site.exists_large ((eventually_on N).and ((eventually_on A).and (eventually_lies Λ)))
 

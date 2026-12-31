@@ -203,9 +203,6 @@ variable {k : Type} [Field k] [NumberField k] {r : ℕ}
 
 instance cPl : Countable (RamanujanSelberg.Pl k) := SymplecticTransfer.countPl
 
-example : BorelSpace (Dat k) := inferInstance
-example : TopologicalSpace.PseudoMetrizableSpace (Dat k) := inferInstance
-
 variable {Sg : Finset (RamanujanSelberg.Pl k)} {n : ℕ} {c : Fin n → ℂ} {ν : Fin n → Measure (Dat k)} {d : Fin n → Dat k → ℂ}
 
 theorem measurableSet_spectralCarrier : MeasurableSet (SpectralCarrier Sg r) := (isCompact_spectralCarrier Sg).isClosed.measurableSet

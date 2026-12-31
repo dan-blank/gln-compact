@@ -451,23 +451,6 @@ noncomputable def fromOrient (f : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] 
 theorem fromOrient_apply (f : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q) (y : A' ⊗[k] P) :
     fromOrient f y = orient k Γ A' Q (f ((orient k Γ A' P).symm y)) := rfl
 
-noncomputable def toOrient (f : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q) (hf : Intertwines (_root_.id : Γ → Γ) f) :
-    (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q where
-  toFun x := (orient k Γ A' Q).symm (f (orient k Γ A' P x))
-  map_add' x x' := by simp
-  map_smul' b x := by
-    rw [RingHom.id_apply]
-    induction b using TensorProduct.induction_on with
-    | zero => simp
-    | tmul γ a =>
-      rw [orient_smul, map_smul, hf, LinearEquiv.symm_apply_eq, orient_smul, LinearEquiv.apply_symm_apply]
-      rfl
-    | add b b' hb hb' => simp only [add_smul, map_add, hb, hb']
-
-theorem toOrient_apply (f : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q) (hf : Intertwines (_root_.id : Γ → Γ) f)
-    (x : (Γ ⊗[k] A') ⊗[Γ] P) :
-    toOrient f hf x = (orient k Γ A' Q).symm (f (orient k Γ A' P x)) := rfl
-
 noncomputable def fromOrientEquiv (e : (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q) :
     A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q :=
   LinearEquiv.ofLinearMap (fromOrient (e : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q))
@@ -481,19 +464,6 @@ noncomputable def fromOrientEquiv (e : (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k]
 
 theorem fromOrientEquiv_apply (e : (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q) (y : A' ⊗[k] P) :
     fromOrientEquiv e y = orient k Γ A' Q (e ((orient k Γ A' P).symm y)) := rfl
-
-noncomputable def toOrientEquiv (e : A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q)
-    (he : Intertwines (_root_.id : Γ → Γ) (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q)) :
-    (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q :=
-  LinearEquiv.ofLinearMap (toOrient (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q) he)
-    (toOrient (e.symm : A' ⊗[k] Q →ₗ[A'] A' ⊗[k] P)
-      (by simpa using (Intertwines.symm (σ := Equiv.refl Γ) he)))
-    (by refine LinearMap.ext fun y => ?_; simp [toOrient_apply])
-    (by refine LinearMap.ext fun y => ?_; simp [toOrient_apply])
-
-theorem toOrientEquiv_apply (e : A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q)
-    (he : Intertwines (_root_.id : Γ → Γ) (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q)) (x : (Γ ⊗[k] A') ⊗[Γ] P) :
-    toOrientEquiv e he x = (orient k Γ A' Q).symm (e (orient k Γ A' P x)) := rfl
 
 end Orient
 

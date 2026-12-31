@@ -19,10 +19,4 @@ theorem crit' {D : PH} (L : Laws D) (K : CrystallineQuotientRingExists D) : T.Cr
 theorem latticesConnectOverExtension_of_laws {D : PH} (L : Laws D) (K : CrystallineQuotientRingExists D) : T.LatticesConnectOverExtension D := latticesConnectOverExtension_of_laws₂ A.alg goodLoc L (liftingRingHypotheses_of_laws L K).si
 theorem prop72 (h : GaloisComparison.Kummer) : T.LiftsConnectAwayFromEll := p72 h (curve (funFam A.alg)) (regAlg A.alg)
 
-open MaassForm in
-theorem final {D : PH} (L : Laws D) (K : CrystallineQuotientRingExists D) (X : TensorProductLifting.Model)
-    (I : ∀ m h h2, HasConcreteFields D (X.W9 m h h2) (X.X m h h2)) (P : LiteratureHypotheses X)
-    (A : SelbergRamanujanHypotheses.Assembled X.toModel) (O : AuxiliaryHypotheses X) :
-    (Selberg ∧ Ramanujan) ∧ SelbergMod ∧ RamanujanMod :=
-  final_of (liftingRingHypotheses_of_laws L K) (latticesConnectOverExtension_of_laws L K) (prop72 P.nt.kummer) X I P A O
 end LocalLiftingRing

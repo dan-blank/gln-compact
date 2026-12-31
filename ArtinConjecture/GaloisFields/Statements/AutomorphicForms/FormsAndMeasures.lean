@@ -46,10 +46,6 @@ def IsPsi (ψ : ∀ w : RamanujanSelberg.Pl K, AddChar (lf w).K Circle) : Prop :
 variable (K) in
 def psi : ∀ w : RamanujanSelberg.Pl K, AddChar (lf w).K Circle := Classical.epsilon IsPsi
 
-def rayRel (S : Finset (RamanujanSelberg.Pl K)) : Subgroup (FiniteAdeles₇ K)ˣ :=
-  ((Units.map (algebraMap K (FiniteAdeles₇ K)).toMonoidHom).range ⊔
-    Subgroup.closure {z | ∃ w ∉ S, ∃ y : (w.adicCompletion K)ˣ, Valued.v y.val = 1 ∧ z = finId w y}).topologicalClosure
-abbrev Ray (S : Finset (RamanujanSelberg.Pl K)) : Type := (FiniteAdeles₇ K)ˣ ⧸ rayRel S
 end ideles
 
 section forms

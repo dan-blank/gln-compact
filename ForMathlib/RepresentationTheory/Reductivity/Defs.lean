@@ -1,7 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Star.BigOperators
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
-import ForMathlib.Algebra.Kronecker.Defs
 import ForMathlib.Complements
 
 noncomputable section

@@ -1,6 +1,5 @@
 import Functoriality.AdmissibleClasses.CuspidalityCriteria.Basic
 import Functoriality.AdmissibleClasses.CuspidalityCriteria.FiniteOrder
-import Functoriality.Statements.AutomorphicForms.IsobaricSums.Statement
 import Functoriality.Statements.GaloisRepresentations.ArtinFamilies.InductionMatching
 import Functoriality.Statements.Statements.AutomorphicRepresentations.ParameterExistence
 import Functoriality.Statements.ArchimedeanParameters.CuspFormStatement

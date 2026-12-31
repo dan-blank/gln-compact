@@ -2,7 +2,7 @@ import Mathlib
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.Curves.DivisorLifting.PlaceLifting
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PrincipalDegreeZero
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.TorsionWeilPairing
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.AutomorphismsPreserveDegree
 
 noncomputable section
 

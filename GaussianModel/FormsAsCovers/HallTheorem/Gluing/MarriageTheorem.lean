@@ -17,17 +17,6 @@ def Forbids (p q : R) : Prop := ∃ (ι κ : Type) (_ : Fintype ι) (_ : Fintype
 
 variable {α β}
 
-theorem Forbids.tendsto {p q : R} (h : Forbids α β p q) {I : Type*} {F : Filter I} {ψ : I → R}
-    (t : ∀ b, Tendsto (fun n => ψ n * α b - β b * ψ n) F (𝓝 0)) : Tendsto (fun n => q * ψ n * p) F (𝓝 0) := by
-  obtain ⟨ι, κ, _, _, a, b, k, l, rfl, z, e⟩ := h
-  have := (tendsto_finsetSum .univ fun i _ => ((t (a i)).const_mul q).mul_const (k i)).sub
-    (tendsto_finsetSum .univ fun j _ => tendsto_finsetSum .univ fun i _ => ((t (b j i)).const_mul (l j)).mul_const (k i))
-  simp only [mul_zero, zero_mul, Finset.sum_const_zero, sub_self] at this
-  refine this.congr fun n => ?_
-  have z (j) : ∑ i, l j * ψ n * α (b j i) * k i = 0 := by simp [mul_assoc, ← Finset.mul_sum, z]
-  simp only [mul_sub, sub_mul, Finset.sum_sub_distrib, ← mul_assoc, e, z, Finset.sum_mul, Finset.mul_sum]
-  rw [Finset.sum_comm]; simp
-
 namespace Glue
 
 variable {C : Type*} [Category C] [Abelian C] [SemiLength C] [IsSplit C] {X : C}

@@ -55,13 +55,6 @@ variable {p : ℕ} [Fact p.Prime] {ι : Type} [DecidableEq ι]
 
 def br (f g : NoncommPadicPowerSeries p ι) : NoncommPadicPowerSeries p ι := add (mul f g) (neg (mul g f))
 
-inductive Lie : ℕ → NoncommPadicPowerSeries p ι → Prop
-  | var (c : ι) : Lie 1 (var c)
-  | br {j : ℕ} (c : ι) {y : NoncommPadicPowerSeries p ι} : Lie j y → Lie (j + 1) (br (var c) y)
-  | zero (j : ℕ) : Lie j (fun _ => 0)
-  | add {j : ℕ} {f g : NoncommPadicPowerSeries p ι} : Lie j f → Lie j g → Lie j (add f g)
-  | smul {j : ℕ} (a : ℤ_[p]) {f : NoncommPadicPowerSeries p ι} : Lie j f → Lie j (smul a f)
-
 end NoncommPadicPowerSeries
 
 end

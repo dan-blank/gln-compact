@@ -130,19 +130,6 @@ theorem eq_zero_of_locally {good : ℝ → ∀ T : Sheaves P, T.Ob → Prop} (d 
   simpa using ge_of_tendsto' ((tendsto_one_div_add_atTop_nhds_zero_nat.mul_const b).mul_const _) fun j =>
     (r j n R M (by linarith) dom kill).abs_le (thick_liesOn Z) (fun _ => And.left) add (by positivity) fun N g => le _ N g.2
 
-theorem Concave.isTest (h : F.Concave Z) {good : ℝ → ∀ T : Sheaves P, T.Ob → Prop} (k : ∀ ε > 0, F.Locally Z (good ε)) :
-    ∀ᶠ T in F.theories, ∀ t a b, 0 ≤ a → 0 ≤ b → T.Additive (T.LiesOn Z) t →
-      (∀ ε N, good ε T N → |t N| ≤ (a + ε) * b * T.mass N) → T.IsTest (T.LiesOn Z) (a * b * 4 ^ F.C) t := by
-  have one (ε) (e : 0 < ε) : ∀ᶠ T in F.theories, ∀ t a, 0 ≤ a → T.Additive (T.LiesOn Z) t →
-      (∀ N, good ε T N → |t N| ≤ a * T.mass N) → T.IsTest (T.LiesOn Z) (a * T.cost 1 ^ 2) t := by
-    obtain ⟨ι, _, E, d, cov, g⟩ := (k ε e).exists_cover h.div h.le
-    filter_upwards [g, F.rich (Space.eventually_isTest E d h.div h.nonneg h.on 1 (by simpa using cov) le_rfl)] with T g r t a p add le
-    exact r t a p add fun i N m => le N (g i N m)
-  filter_upwards [F.fits, eventually_countable_forall.2 fun n : ℕ => one (1 / (n + 1)) Nat.one_div_pos_of_nat] with T f r t a b p q add le
-  refine ⟨add, by positivity, fun {M} m => ge_of_tendsto' (x := atTop) ?_ fun n => (r n t _ (by positivity) add (le _)).le m⟩
-  convert (((tendsto_one_div_add_atTop_nhds_zero_nat.const_add a).mul_const b).mul_const (T.cost 1 ^ 2)).mul_const (T.mass M) using 3
-  rw [Objects.cost, pow_right_comm, f.dim]; norm_num
-
 structure Series (F : Setup Y) (Z : P → ℝ) (ζ : J → Poly P) (c : J → ℝ) : Prop where
   le : Z ≤ F.z
   mem (j) : ζ j ∈ F.polys
@@ -189,11 +176,6 @@ theorem Series.locally (s : F.Series Z ζ c) (h : W ≤ Z) (k : F.LocalLE W ζ a
   let ⟨S, m, r⟩ := s.near sum (lt_add_of_le_of_pos le e)
   ⟨S, m, fun D d le => r D d fun p m => (le p m).imp_left (·.trans (h p))⟩
 
-theorem Series.norm_le (s : F.Series Z ζ c) (h : F.Concave W) (le : W ≤ Z) (p : 0 ≤ a) (k : F.LocalLE W ζ a) :
-    ∀ᶠ T in F.theories, ∀ b χ, T.IsTest (T.LiesOn Z) b χ → T.IsTest (T.LiesOn W) (a * b * 4 ^ F.C) (series T ζ χ) := by
-  filter_upwards [h.isTest (s.locally le k), s.isTest] with T r add b χ t
-  exact r _ a b p t.2 ((add b χ t).2.1.mono fun _ m => m.mono fun p _ => le p) fun ε N g => g b χ t
-
 theorem Series.eq_zero (s : F.Series Z ζ c) (d : W ∈ Y.Div) (pos : 0 ≤ W) (le : W ≤ Z) (k : F.LocalLE W ζ 0) :
     ∀ᶠ T in F.theories, ∀ b χ, T.IsTest (T.LiesOn Z) b χ → ∀ M, T.LiesOn W M → series T ζ χ M = 0 := by
   filter_upwards [eq_zero_of_locally d pos (le.trans s.le) (s.locally le k), s.isTest] with T r add b χ t
@@ -206,12 +188,6 @@ theorem bound_of_local {ζ} (m : ζ ∈ F.polys) (k : ∀ Z (U : Ultrafilter P),
   filter_upwards [s.eq_zero d le_sup_right le_rfl fun U _ => ⟨_, hasSum_unique _, by simp [k]⟩] with T r b χ t
   rw [liesOn_sup_zero] at r
   exact ⟨(thick_liesOn D).additive_op t.1 ζ, by simp, fun m => by simpa using r b χ t _ m⟩
-
-theorem Concave.norm_le (h : F.Concave Z) {ζ} (m : ζ ∈ F.polys) (p : 0 ≤ a)
-    (k : ∀ U : Ultrafilter P, (∀ᶠ p in U, 0 < Z p) → ‖F.cls (F.near Z U) ζ‖ ≤ a) :
-    ∀ᶠ T in F.theories, ∀ b χ, T.IsTest (T.LiesOn Z) b χ → T.IsTest (T.LiesOn Z) (a * b * 4 ^ F.C) (T.op ζ χ) := by
-  obtain ⟨c, s⟩ := exists_series m h.div h.le
-  simpa using s.norm_le h le_rfl p fun U u => ⟨_, hasSum_unique _, k U u⟩
 
 end Setup
 

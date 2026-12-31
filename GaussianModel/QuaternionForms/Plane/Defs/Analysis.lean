@@ -10,19 +10,6 @@ variable {E : Type} [VField E]
 
 def Tail (C κ : ℝ) (a : E) : Prop := ∀ s, 0 ≤ s → rks (-s) a ≤ C * Real.exp (-κ * s)
 
-def Moderate (A : Set E) : Prop := ∃ C κ, 0 < C ∧ 0 < κ ∧ ∀ a ∈ A, Tail C κ a
-
-section
-variable {X : Type*} [TopologicalSpace X]
-
-structure IsFun (U : Set X) (a : X → E) : Prop where
-  cont : ∀ y ∈ U, TendstoM a (𝓝[U] y) (a y)
-  moderate : ∀ K ⊆ U, IsCompact K → Moderate (a '' K)
-
-def LocBounded (U : Set X) (a : X → E) : Prop := ∀ K ⊆ U, IsCompact K → ∃ C : ℝ, ∀ y ∈ K, C ≤ v (a y)
-
-end
-
 section
 variable {T ι : Type*} [MeasurableSpace T]
 

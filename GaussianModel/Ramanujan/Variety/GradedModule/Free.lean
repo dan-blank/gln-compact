@@ -51,24 +51,4 @@ theorem exists_finite_free (M : X.Mod) [h : Module.Finite X.A M] : ∃ (n : ℕ)
   obtain ⟨n, d, v, hv, e⟩ := M.exists_generators h.fg_top
   exact ⟨n, -d, M.freeDesc _ v (by simpa), LinearMap.range_eq_top.1 ((Finsupp.range_linearCombination _).trans e)⟩
 
-theorem exists_exact_free (u : M ⟶ N) (h : u.hom.ker.FG) : ∃ (n : ℕ) (d : Fin n → X.G) (v : X.free d ⟶ M), Exact v.hom u.hom := by
-  obtain ⟨n, d, v, hv, e⟩ := M.exists_generators h
-  exact ⟨n, -d, M.freeDesc _ v (by simpa), LinearMap.exact_iff.2 ((Finsupp.range_linearCombination _).trans e).symm⟩
-
-structure Resolution (M : X.Mod) where
-  rank : ℕ → ℕ
-  twist (n : ℕ) : Fin (rank n) → X.G
-  d (n : ℕ) : X.free (twist (n + 1)) ⟶ X.free (twist n)
-  ε : X.free (twist 0) ⟶ M
-  surjective : Surjective ε.hom
-  exact_zero : Exact (d 0).hom ε.hom
-  exact (n : ℕ) : Exact (d (n + 1)).hom (d n).hom
-
-instance [IsNoetherianRing X.A] [Module.Finite X.A M] : Nonempty M.Resolution := by
-  obtain ⟨n, d, u, s⟩ := M.exists_finite_free
-  let T := Σ (N : X.Mod) (n : ℕ) (d : Fin n → X.G), X.free d ⟶ N
-  choose r t v e using fun x : T => exists_exact_free x.2.2.2 (IsNoetherian.noetherian _)
-  let x (i : ℕ) : T := i.rec ⟨M, n, d, u⟩ fun _ x => ⟨_, r x, t x, v x⟩
-  exact ⟨fun i => (x i).2.1, fun i => (x i).2.2.1, fun i => v (x i), u, s, e (x 0), fun i => e (x (i + 1))⟩
-
 end RamanujanBound.Variety.Mod

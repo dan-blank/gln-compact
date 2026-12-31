@@ -74,9 +74,6 @@ theorem pieces_map (h : IsChar H f) (Φ : (G → ℂ) → G → ℂ) (a : ∀ x 
 theorem pieces_twist (h : IsChar H f) (χ : G →* ℂ) : pieces H (⇑χ * f) = (pieces H f).map (⇑χ * ·) := h.pieces_map _ (mul_add _) fun _ i => i.twist χ
 theorem pieces_dual (h : IsChar H f) : pieces H (dual f) = (pieces H f).map dual := h.pieces_map _ (fun _ _ => rfl) fun _ => .dual
 
-theorem pieces_conjugate (h : IsChar H f) (e : ∀ σ, σ ∈ H' ↔ g⁻¹ * σ * g ∈ H) : pieces H' (conjugate g f) = (pieces H f).map (conjugate g) :=
-  h.pieces_map _ (fun _ _ => rfl) fun _ i => i.conjugate e
-
 theorem mult_dual (h : IsChar H f) : mult H (dual f) (dual u) = mult H f u := by
   rw [mult, h.pieces_dual, Multiset.count_map_eq_count' _ _ (Function.Involutive.injective dual_dual), mult]
 

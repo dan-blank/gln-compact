@@ -40,9 +40,6 @@ def ε (v : B.A) : ℤ := B.b.repr v B.o
 def ip (v w : B.A) : ℤ := B.ε (v * B.s w)
 def IsPt (φ : B.A →+* PointCoefficients) (α : Fin n → Circle) : Prop := φ B.x = ms α ∧ (∀ a, φ (B.s a) = ad (-1) (φ a)) ∧ (∀ u c, 0 ≤ (φ (B.b u)).coeff c) ∧ ∀ a, tr (ad 0 (φ a)) = B.d a
 def IsGenericMap₂ (Φ : B.A →+* WeightLaurentPolynomials n) : Prop := Φ B.x = es n 1 ∧ (∀ a, Φ (B.s a) = bar (Φ a)) ∧ (∀ u η, 0 ≤ (Φ (B.b u)).coeff η) ∧ ∀ a, ev 1 (Φ a) = B.d a
-def Lev (a : (gl n).R0 →+* B.A) (l : ℕ∞) : Prop := (∀ f, f.1 = es n 1 → a f = B.x) ∧ (∀ f g : (gl n).R0, g.1 = bar f.1 → a g = B.s (a f)) ∧ (∀ f, ev 1 f.1 = B.d (a f)) ∧
-  (∀ η, ∑ i, η i ≠ 0 → B.ε (a ((gl n).tr (tm η))) = 0) ∧
-  ∀ f : (gl n).R0, (∀ ν, f.1.coeff ν ≠ 0 → ∀ i, ((ν i).natAbs : ℕ∞) ≤ l) → n.factorial * B.ε (a f) = (van n * bar (van n) * f.1).coeff 0
 def IsBasisLatticeIndexing (Φ : B.A →+* WeightLaurentPolynomials n) (io : WeightLattice n → B.E) : Prop := ∀ᶠ a in deep n, (Φ (B.b (io a))).coeff a = 1 ∧ (∀ ν, (Φ (B.b (io a))).coeff ν ≠ 0 → toLex ν ≤ toLex a) ∧
   B.x * B.b (io a) = ∑ i, B.b (io (a + e1 i)) ∧ B.s B.x * B.b (io a) = ∑ i, B.b (io (a - e1 i))
 def IsShiftCompatible (Ψ : B.A →+* WeightLaurentPolynomials n) (io : WeightLattice n → B.E) : Prop := (∃ Ω ∈ deep n, Set.InjOn io Ω) ∧ ∀ r, ∀ᶠ a in deep n, r * B.b (io a) = sh (Ψ r) (fun a => B.b (io a)) a

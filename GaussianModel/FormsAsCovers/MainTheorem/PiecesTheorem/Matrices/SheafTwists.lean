@@ -44,10 +44,6 @@ def raise (z : Y.flat.Fn) (m n : ℝ) : T.Twist o L deg m →ₗ[Y.flat.Cᵐᵒ�
 
 variable {T L o}
 
-variable (T L) in
-def Doubles (a : ρ → Deg H) : Prop := ∀ n : ℕ, 0 < n → ∃ x : Fin 2 × Fin 2 → Subring.center Y.Ring, (∀ j, (x j).1 ∈ Y.all.sec (T.deg (n, n))) ∧
-  ∀ i, ⨆ j, (act L (a i + T.deg (n, n)) (a i + T.deg (↑(2 * n), ↑(2 * n))) (Y.steady (x j))).range = ⊤
-
 end NearSectionPair
 
 namespace Sites

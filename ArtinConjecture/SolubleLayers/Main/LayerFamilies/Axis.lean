@@ -1,7 +1,9 @@
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.ExtensionOfScalars
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.HeckeCharacters
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.InducedEulerFactor
-import ArtinConjecture.SolubleLayers.Main.BoundaryPoints.Places
+import ArtinConjecture.SolubleLayers.Main.BoundaryPoints.Crystalline
+import ArtinConjecture.SolubleLayers.BoundaryPoints.PolarisedDeterminants
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Statement
 import ArtinConjecture.SolubleLayers.Lagrangians.KatzSeries.Reciprocity
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
@@ -70,11 +72,6 @@ theorem hasLog_baseChange {D : R.Setting B.p} (fits : G.Fits D) (hB : Bz.Fits) (
     exact coe_ind le _ (t_mem G' (pow_mem ((frob_mem hφ hI' _).2 dvd_rfl) n) b b)
 
 variable {Y : ArtinSoluble.D.Data D} (k : Link G Y.toFam)
-
-structure Link.Axis : Prop where
-  origin : ∀ t, Y.origin (k.e t) = k.eO (CrystallineBoundaryPoints.origin G t)
-  pt : ∀ (f : Iwasawa Y.O D.W →ₐ[Y.O] Qp B.p) (n : ℕ), (∀ g, f (Iwasawa.of _ g) ^ B.p ^ n = 1) → ∃ η e, G.A.EvI (c := c) η e ∧ (∀ g, η g ^ B.p ^ n = 1) ∧
-    (∀ t, e (G.axis.α t) = f (Y.axis (k.e t))) ∧ ∀ g, f (Y.ind g 0 0) = if toAbsoluteGalois B.p g ∈ grpM G then psiEta η (toAbsoluteGalois B.p g) else 0
 
 open Iwasawa
 

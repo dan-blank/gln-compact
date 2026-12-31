@@ -41,18 +41,6 @@ variable {G H : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup
 
 instance isClosed_diagSub : IsClosed (diagSub G : Set (G × G)) := isClosed_eq continuous_fst continuous_snd
 
-theorem exists_representatives (K : Subgroup G) [IsClosed (K : Set G)] : ∃ r : G ⧸ K → G, Measurable r ∧ ∀ t, ↑(r t) = t := by
-  obtain ⟨f, c, s⟩ : ∃ f : cantorSet → G, Continuous f ∧ Surjective f :=
-    let _ := TopologicalSpace.metrizableSpaceMetric G
-    let ⟨_, c, s⟩ := exists_nat_bool_continuous_surjective_of_compact G
-    ⟨_, c.comp cantorSetHomeomorphNatToBool.continuous, s.comp (Homeomorph.surjective _)⟩
-  have := isCompact_iff_compactSpace.1 isCompact_cantorSet
-  have k : Continuous fun x => (f x : G ⧸ K) := continuous_quot_mk.comp c
-  choose r m l using fun t => ((isClosed_singleton (x := t)).preimage k).isCompact.exists_isLeast (QuotientGroup.mk_surjective.comp s t)
-  refine ⟨f ∘ r, c.measurable.comp (Measurable.subtype_mk (f := fun t => (r t).1) (measurable_of_Iic fun x => ?_)), m⟩
-  convert (((isClosed_Iic (a := x)).preimage continuous_subtype_val).isCompact.image k).measurableSet
-  exact Set.ext fun t => ⟨fun h => ⟨r t, h, m t⟩, fun ⟨y, h, e⟩ => le_trans (α := ℝ) (l t e) h⟩
-
 variable {μ : Measure G} [IsProbabilityMeasure μ]
 
 theorem eq_haarLaw_of_left (μ : Measure G) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] : μ = haarLaw G := by

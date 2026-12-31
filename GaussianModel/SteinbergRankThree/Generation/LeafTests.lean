@@ -30,8 +30,6 @@ variable (𝕜) in
 
 def pull (φ : X → P) : Submodule 𝕜.int (P → Cl) →+* Submodule 𝕜.int (X → Cl) := Submodule.mapHom (pullHom 𝕜 φ)
 
-theorem mem_pull {φ : X → P} {M : Submodule 𝕜.int (P → Cl)} {f} : f ∈ pull φ M ↔ ∃ g ∈ M, g ∘ φ = f := .rfl
-
 @[gcongr] theorem pull_mono (φ : X → P) {M N : Submodule 𝕜.int (P → Cl)} (h : M ≤ N) : pull φ M ≤ pull φ N := Submodule.map_mono h
 
 variable (𝕜) in
@@ -72,8 +70,6 @@ def Solves (t : Fin 2 → Plot) (R₀ b : ℕ) (K : ℝ≥0) : Prop := ∃ c : �
         pull x (Sec 𝕜 (region Hs R₀) 1) * (S 0 R * V 1 R ⊔ V 0 R * S 1 R) ⊔
           Bd 𝕜 {a | x a ∈ region Hs R₀ ∧ ∀ k, y k a ∈ region _ R} fun a =>
             (∏ k, canon₂ (y k a) ^ ((t k).width * n)) * (ε ⊔ (N 0 (u 0 a) (x a) (y 0 a) ⊔ N 1 (u 1 a) (x a) (y 1 a)) ^ (7 * n))
-
-abbrev Grid (j : ℕ) : Type := Fin 2 × Fin 2 → Fin (ℓ ^ j)
 
 abbrev Factor (m : ℕ) : Type := Option (Fin m ⊕ Fin m)
 

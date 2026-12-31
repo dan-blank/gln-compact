@@ -413,11 +413,6 @@ def fX (p : X A j) : X B j := fun i => f (p i)
 theorem mt_fX_eq_map (p : X A j) : mt (fX f p) = (mt p).map f := rfl
 theorem row_mapPoint (p : X A j) : rw (fX f p) = f ∘ rw p := rfl
 theorem column_mapPoint (p : X A j) : cl (fX f p) = f ∘ cl p := rfl
-theorem d2_mapPoint (p : X A j) : d2 (fX f p) = f (d2 p) := by
-  rw [d2, d2, row_mapPoint, column_mapPoint, RingHom.map_dotProduct]
-theorem d1_mapPoint (p : X A j) : d1 (fX f p) = f (d1 p) := by
-  rw [d1, d1, row_mapPoint, column_mapPoint, mt_fX_eq_map, RingHom.map_dotProduct]
-  congr 1; funext i; exact (RingHom.map_mulVec f _ _ i).symm
 theorem fX_act_eq_act_map (x : GL (Fin j) A) (p : X A j) : fX f (act x p) = act (GeneralLinearGroup.map f x) (fX f p) := by
   refine x_ext ?_ ?_ ?_
   · simp only [act, matrixPart_mk, mt_fX_eq_map, ← map_inv]

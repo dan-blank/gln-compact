@@ -11,9 +11,6 @@ open scoped Nat
 variable [Ground] [Plain] {J Λ ν γ α : Type} [Fintype J] [Fintype Λ] [DecidableEq Λ] [Fintype ν] [DecidableEq ν] [Fintype γ] [DecidableEq γ] [Fintype α]
   {S S' : Set Site} {ε : ℝ} {U : Ruler} {𝔖 : Scene J Λ U} (𝒟 : 𝔖.Descent ν S) (s : γ ↪ Site)
 
-theorem IsSub.bind {κ : J → Type} [∀ j, Fintype (κ j)] [∀ j, DecidableEq (κ j)] {ℱ : ℕ → Filter (∀ j, F →+* Matrix (κ j) (κ j) Ops)} {Y} (h : ∀ n, IsSub (ℱ n) Y) : IsSub (atTop.bind ℱ) Y :=
-  fun ε p => eventually_bind.2 (.of_forall (h · ε p))
-
 theorem exists_stride : ∃ n : τ → ℕ, ∀ q > 0, ∀ᶠ i in τ.𝒰, q ∣ n i ∧ n i * q ∣ τ.N i :=
   ⟨fun i => (Nat.findGreatest (fun m => m ! * m ! ∣ τ.N i) (τ.N i))!, fun q p => ((dvd ⟨q ! * q !, by positivity⟩).and (τ.tendsto_N.eventually_ge_atTop q)).mono fun i h =>
     have d := Nat.dvd_factorial p (Nat.le_findGreatest (P := fun m => m ! * m ! ∣ τ.N i) h.2 h.1)
@@ -79,12 +76,5 @@ theorem exists_tower {Q : ℕ} (pos : 0 < Q) (H : ℕ) : ∃ p : (γ → Fin (H 
   refine ⟨step, (le_div_iff₀' (by positivity)).2 ?_⟩
   have := Finset.card_nsmul_le_sum .univ (‖q ·‖) ‖q 0‖ fun c _ => le_trans (by simpa using le (.last H)) (Fin.antitone_iff_succ_le (f := (‖q ·‖)).2 (by simpa using le ·.castSucc) c.le_last)
   rw [Finset.sum_congr rfl fun _ _ => sum _, Finset.sum_fiberwise, ← sum, all.complete] at this; simpa using this
-
-namespace Scene.Light
-variable {x : (𝔖.M ν)ˣ}
-
-theorem mono (h : 𝔖.Light S ε x) (l : S ⊆ S') : 𝔖.Light S' ε x := h.rec (fun p h => .of p (h · · · |>.imp_left (·.mono l))) (fun _ => inv) (fun _ _ => mul) fun _ l h => h.le l
-
-end Scene.Light
 
 end Arakelov.Eigen

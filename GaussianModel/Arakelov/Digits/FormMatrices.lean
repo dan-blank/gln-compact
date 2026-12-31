@@ -58,12 +58,6 @@ theorem push_box (f) (g : Y.A) : F.push a b ((X.snd Y).ring g * (X.fst Y).ring f
   rw [mul_left_comm, ← map_mul, evalFst_mul]
   simp [mat_apply, Algebra.smul_def, mul_comm]
 
-theorem push_mul {e : Y.G} {f} (h : f ∈ (X.prod Y).deg (b - a, e)) (g) : F.push a b f * F.push b c g = F.push a c (f * g) := by
-  refine box_deg_induction h (fun f h y _ => ?_) fun _ _ p q => by simp only [map_add, add_mul, Matrix.add_mul, p, q]
-  refine box_induction (fun g z => ?_) (fun _ _ p q => by simp only [map_add, mul_add, Matrix.mul_add, p, q]) g
-  rw [mul_mul_mul_comm, ← map_mul, ← map_mul]
-  simp only [push_box, ← F.mat_mul h, Matrix.map_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_comm z]
-
 variable {a b : I → X.G} (p : ∀ i, F.V (a i)) (q : ∀ i, F.V (b i))
 
 theorem mat_digits {f} (ha : ShortDeg u a) (hb : ShortDeg u b) (h : Digits u f) : Digits u fun i => F.mat _ _ (f i) (p i) (q i) :=

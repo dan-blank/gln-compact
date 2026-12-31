@@ -38,15 +38,6 @@ theorem eq_of_pow_eq_one_of_valuation_sub_lt_one₃ {Ω : Type} [Field Ω] (V : 
     rw [show b / a - 1 = (b - a) / a by field_simp, map_div₀, hv, div_one]; exact h)
   exact (div_eq_one_iff_eq a0).1 this
 
-def TM' : Prop := ∀ (Ω : Type) [Field Ω] (V : ValuationSubring Ω) (n : ℕ) (g σ : Ω ≃+* Ω), V.valuation (n : Ω) = 1 →
-  (∀ x ∈ V, V.valuation (g x - x) < 1) → (∀ x, V.valuation (σ x) = V.valuation x) →
-  (∀ a : Ω, a ^ n = 1 → g a = a) ∧
-  ∀ r a b : Ω, r ≠ 0 → a ^ n = 1 → b ^ n = 1 → g r = a * r → (σ.symm.trans (g.trans σ)) r = b * r → b = σ a
-
-example : TM' ↔ TM :=
-  ⟨fun h Ω _ V g σ n r a b h1 h2 h3 => ⟨(h Ω V n g σ h1 h2 h3).1 a, (h Ω V n g σ h1 h2 h3).2 r a b⟩,
-   fun h Ω _ V n g σ h1 h2 h3 => ⟨fun a => (h Ω V g σ n 0 a 0 h1 h2 h3).1, fun r a b => (h Ω V g σ n r a b h1 h2 h3).2⟩⟩
-
 theorem tm : TM := by
   intro Ω _ V g σ n r a b hn hg hσ
   refine ⟨fun ha => eq_of_pow_eq_one_of_valuation_sub_lt_one₃ V hn ha (by rw [← map_pow, ha, map_one]) (hg a ((V.valuation_le_one_iff a).1 (valuation_eq_one_of_pow_eq_one₁₅ V hn ha).le)), ?_⟩

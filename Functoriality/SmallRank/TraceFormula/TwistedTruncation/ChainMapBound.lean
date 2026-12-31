@@ -17,51 +17,6 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
-namespace LevelDataPolygons
-variable {N : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E] [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)]
-theorem cl_all (hIB : LeviIntegrationByParts) (hU : LeviUnfolding) (hC : ConstantTermStep) (hW : MeasurableIwasawaPartExists) (hF : LeviHaarAndWeightsExist) (d1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (dd : DegreeDuality) (fa : PolygonSymmetryOfKernelSupport) (cp : MahlerCompactness)
-    (hLL : LocLem' (N := N)) (h0 : ConstantTermIsLevelData (N := N)) (hcmp : ConstantTermsCompose (N := N))
-    {J : Subgroup (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))} (hJo : IsOpen (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))))
-    (hJc : IsCompact (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))))
-    {δ : AutomorphicRepresentationsGL.CP E → Type} [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] {w : ∀ i, (SymmetricComplexGL N).CoefficientSystem (δ i)} (p : ℕ) :
-    ∀ (B : Finset (Fin (N / 2))) (U : Finset (AutomorphicRepresentationsGL.CP E)), B.Nonempty → N / 2 ≤ B.card + p → N / 2 + 1 ≤ U.card + B.card →
-      Cl h2 B U J δ w := by
-  classical
-  induction p with
-  | zero =>
-    intro B U hB hp hc
-    have hBc : B.card ≤ N / 2 := by simpa using Finset.card_le_univ B
-    obtain ⟨w0, hw0⟩ : U.Nonempty := Finset.card_pos.1 (by omega)
-    refine step hIB hU hC hW hF d1 h2 dd fa cp hLL h0 hcmp hB hw0 hJo hJc fun i hi => ?_
-    have : B = Finset.univ := Finset.eq_univ_of_card B (by simp; omega)
-    exact (hi (this ▸ Finset.mem_univ i)).elim
-  | succ p ih =>
-    intro B U hB hp hc
-    have hBc : B.card ≤ N / 2 := by simpa using Finset.card_le_univ B
-    obtain ⟨w0, hw0⟩ : U.Nonempty := Finset.card_pos.1 (by omega)
-    refine step hIB hU hC hW hF d1 h2 dd fa cp hLL h0 hcmp hB hw0 hJo hJc fun i hi => ?_
-    have e1 := Finset.card_insert_of_notMem hi
-    have e2 := Finset.card_erase_of_mem hw0
-    have e3 : 0 < U.card := Finset.card_pos.2 ⟨w0, hw0⟩
-    exact ih _ _ (Finset.insert_nonempty _ _) (by omega) (by omega)
-end LevelDataPolygons
-theorem rec (hIB : LeviIntegrationByParts) (hU : LeviUnfolding) (hC : ConstantTermStep) (hW : MeasurableIwasawaPartExists) (hF : LeviHaarAndWeightsExist) : LeviBreakInduction := by
-  intro d1 h2 dd fa cp E _ _ _ N _ _ hLL h0 hcmp B U J δ _ _ w μ α hB hc hJo hJc hμ hα
-  obtain ⟨r0, h⟩ := LevelDataPolygons.cl_all hIB hU hC hW hF d1 h2 dd fa cp hLL h0 hcmp hJo hJc (w := w) (N / 2) B U hB (by omega) hc μ α hμ hα
-  obtain ⟨r', C, C', T1, hfin⟩ := h r0 le_rfl
-  exact ⟨r0, r', C, C', T1, hfin⟩
-end C
-end TwistedTraceFormula
-end
-end
-section
-open NumberField Matrix Module MeasureTheory Filter Topology
-open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace TwistedTraceFormula
-namespace C
 namespace BreakInductionStep
 open LevelDataPolygons
 variable {N : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E] [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)]

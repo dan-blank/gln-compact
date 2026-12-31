@@ -1,7 +1,0 @@
-import AbelianVarieties.UniformBounds.RelativeStatements
-import AbelianVarieties.UniformBounds.LatticeMarkingStatements
-import ZilberPink.SiegelEffective.OptimalSubvarieties.FormalTheorem
-set_option autoImplicit false
-
-open SiegelZilberPink SiegelEffective
-attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra

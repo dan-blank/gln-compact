@@ -106,6 +106,4 @@ theorem _root_.ReciprocityAllWeights.WeightMonodromy₂.weightMonodromy : Recipr
     simp only [matrixOf_tateTwist, map_mul, Matrix.smul_apply, Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, smul_eq_mul]
     ring
 
-example (x : WeilDeligneTheory.Pt) : ∃ Φ : x.W, WeilDeligneTheory.deg x.k x.P Φ = -1 := ⟨⟨_, (WeilDeligneTheory.weil.phi x).1⟩, (WeilDeligneTheory.weil.phi x).2.1⟩
-
 end FontaineMazurTheory.Automorphy.CMFields

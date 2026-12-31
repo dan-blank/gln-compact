@@ -1,5 +1,5 @@
 import ForMathlib.CommutativeAlgebra.Localization.HomOn
-import ForMathlib.CommutativeAlgebra.Localization.Specialization
+import ForMathlib.Polynomial.Multivariate.Descent
 import ForMathlib.Valuation.Polynomial.Basic
 
 namespace FunctionField
@@ -55,24 +55,7 @@ theorem toSpecialization_of_mem (ha : a ∈ φ.ring) :
     φ.toSpecialization (algebraMap k K c) = algebraMap k S c := by
   rw [φ.toSpecialization_of_mem (φ.algebraMap_mem c), φ.hom_algebraMap]
 
-theorem toSpecialization_eq_zero_iff (ha : a ∈ φ.ring) :
-    φ.toSpecialization a = 0 ↔ φ.ring.valuation a < 1 := by
-  rw [φ.toSpecialization_of_mem ha, φ.hom_eq_zero]
-
-theorem valuation_eq_one_iff_toSpecialization_ne_zero (ha : a ∈ φ.ring) :
-    φ.ring.valuation a = 1 ↔ φ.toSpecialization a ≠ 0 := by
-  rw [Ne, φ.toSpecialization_eq_zero_iff ha, not_lt]
-  exact (φ.ring.valuation_le_one ⟨a, ha⟩).ge_iff_eq.symm
-
 variable {φ}
-
-theorem mem_of_toSpecialization_ne_zero (ha : φ.toSpecialization a ≠ 0) : a ∈ φ.ring :=
-  of_not_not fun pole ↦ ha (dif_neg pole)
-
-theorem inv_mem (ha : φ.toSpecialization a ≠ 0) : a⁻¹ ∈ φ.ring := by
-  have unit :=
-    (φ.valuation_eq_one_iff_toSpecialization_ne_zero (mem_of_toSpecialization_ne_zero ha)).2 ha
-  simp [← φ.ring.valuation_le_one_iff, unit]
 
 variable {R ι : Type*} [CommRing R] [Algebra R k] [Algebra R K] [IsScalarTower R k K] {x : ι → K}
 

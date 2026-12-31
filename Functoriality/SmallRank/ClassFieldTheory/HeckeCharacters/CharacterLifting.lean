@@ -323,28 +323,6 @@ theorem hecke_eventually_eq_one_of_potentially_unramified (h : IsChr (Gal k) ν)
     · obtain ⟨d, hd⟩ : m v ∣ 2 * (c * ∏ v ∈ R.PlacesOverPrime₅ k l, m v) := ((Finset.dvd_prod_of_mem m hl).mul_left _).mul_left _
       rw [hd, pow_mul, hm v hl _ hv, one_pow]
     · rw [mul_left_comm, pow_mul, e v (mt R.mem_Sl.2 hl) _ hv, one_pow]
-theorem par_of {η : Hecke k} (r : IsGaloisCharacterOfHecke ι η ν) {z : ℤ} (u : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P →
-    ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal k, g ∈ Gal N → ν g = eps l g ^ z) : HasParallelWeight (fc η) := by
-  have q := rc_mul r (rc_inv (Gal.rc_abs z))
-  have e := hecke_eventually_eq_one_of_potentially_unramified q.1 fun P hP hl => (u P hP hl).imp fun N h => ⟨h.1, fun g a b => by
-    rw [h.2 g a b, mul_inv_cancel₀ (zpow_ne_zero _ (AutomorphicRepresentationsGL.eps_ne _))]⟩
-  have sp := (hecke' ClassFieldsTheory.classFieldTheory_of_reciprocity weil).spec k _ _ (continuous_uH q.1)
-  let θ : IdeleGroup₄ k →* ℂˣ := (Units.map ι.toRingHom.toMonoidHom).comp (hecke k (uH q.1))
-  let η0 : Hecke k := ⟨θ, F.cont_of_ker θ e fun x hx => (congrArg (Units.map _) hx).trans (map_one _),
-    fun u => (congrArg (Units.map _) (sp.2.1 u)).trans (map_one _)⟩
-  have r0 : IsGaloisCharacterOfHecke ι η0 _ := ⟨q.1, fun P hP _ w => by
-    rw [loc_eq_chi_atF]
-    show _ = ι (hecke k _ _ : (Ql l)ˣ)
-    rw [show hecke k _ (R.atF _ (weilReciprocityMap (ptk k P hP) w)) = _ from R.loc_rec ClassFieldsTheory.classFieldTheory_of_reciprocity (continuous_uH _) _ P hP _ w,
-      R.ext1_mem _ ((weil.le (ptk k P hP)).2 w.2).2]; rfl⟩
-  have e0 : η = η0.mul (Hecke.abs k z) := rc_inj r (rc_mul r0 (Gal.rc_abs z)) fun g _ => by
-    rw [inv_mul_cancel_right₀ (zpow_ne_zero _ (AutomorphicRepresentationsGL.eps_ne _))]
-  rw [e0]
-  refine ⟨fun _ => -z, wt_of (a := fun _ => -z) fun ⟨x, y⟩ h1 h2 => ?_⟩
-  obtain rfl : y = 1 := h1
-  show θ _ * _ = _
-  rw [Gal.alg_norm k z (x, 1) rfl h2, show θ (x, 1) = 1 from (congrArg (Units.map _)
-    (sp.2.2.1 _ 1 ((Gal.phi_inf ClassFieldsTheory.classFieldTheory_of_reciprocity h2).trans F.toAb_one.symm))).trans (by simp), one_mul]
 end LocalCoefficients.Lift
 end
 end

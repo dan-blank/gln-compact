@@ -8,12 +8,6 @@ open Finset
 variable {C M M' : Type*} [CommRing C] [Algebra ℚ C] [AddCommGroup M] [Module C M] [Module ℚ M] [IsScalarTower ℚ C M]
   [AddCommGroup M'] [Module C M'] [Module ℚ M'] [IsScalarTower ℚ C M']
 
-structure Pencil (x y : C) (V : ℕ → Submodule ℚ M) : Prop where
-  left {n v} : v ∈ V n → x • v ∈ V (n + 1)
-  right {n v} : v ∈ V n → y • v ∈ V (n + 1)
-  onto {n v} : v ∈ V (n + 2) → ∃ a ∈ V (n + 1), ∃ b ∈ V (n + 1), x • a + y • b = v
-  exact {n a b} : a ∈ V (n + 1) → b ∈ V (n + 1) → x • a = y • b → ∃ c ∈ V n, y • c = a ∧ x • c = b
-
 variable {x y : C} {V : ℕ → Submodule ℚ M} {V' : ℕ → Submodule ℚ M'} {n k : ℕ} {v : M}
 
 def point (x y : C) (j : ℕ) : C := y - j * x

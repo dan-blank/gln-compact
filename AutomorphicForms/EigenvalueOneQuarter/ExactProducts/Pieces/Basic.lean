@@ -1,2 +1,0 @@
-import AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Pieces.PairDegree
-import AutomorphicForms.EigenvalueOneQuarter.ExactProducts.Pieces.ProductLaws

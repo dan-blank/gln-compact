@@ -16,11 +16,6 @@ theorem art_eq_toClasses (h : (z, c) ∈ A.rel) : art A z = toClasses ℓ c := b
   rw [art, dite_eq_left ⟨c, h⟩, ← div_eq_one, ← map_div, toClasses_eq_one]
   exact Frobenius.div_mem_units A (Exists.choose_spec (p := fun c => (z, c) ∈ A.rel) _) h
 
-theorem mem_rel : (z, c) ∈ A.rel ↔ z ∈ A.group ∧ art A z = toClasses ℓ c := ⟨fun h => ⟨A.mem_group.2 ⟨c, h⟩, art_eq_toClasses A h⟩, fun ⟨m, e⟩ => by
-  obtain ⟨d, h⟩ := A.mem_group.1 m
-  rw [art_eq_toClasses A h, eq_comm, ← div_eq_one, ← map_div, toClasses_eq_one] at e
-  simpa using mul_mem (A.ker.2 e) h⟩
-
 theorem artinMap_mul_of_mem_group (h : z ∈ A.group) (k : w ∈ A.group) : art A (z * w) = art A z * art A w := by
   obtain ⟨c, h⟩ := A.mem_group.1 h
   obtain ⟨d, k⟩ := A.mem_group.1 k
@@ -126,18 +121,6 @@ theorem tendsto_transfer_div_ofPrime : Tendsto (fun x => ver A x.2 / D.ofPrime x
   obtain ⟨u', m', e'⟩ := h.class_eq D
   simpa [e, e', mul_assoc] using l _ (small p.2.1 m') _ (sub m)
 
-theorem tendsto_norm {f : AutomorphicFormDictionary.Classes ℓ F →ₜ* AutomorphicFormDictionary.Classes ℓ F} (h : ∀ t, f (D.inverseIdeleClass t) = D.ofScalar t.1.det) :
-    Tendsto (fun x => f (art A x.2) / D.ofPrime x.1) (frobeniusFilter ℓ N A.group) (𝓝 1) := fun W w => by
-  obtain ⟨V, v, l⟩ := exists_nhds_one_split w
-  obtain ⟨M, n, sub⟩ := Ideles.exists_U_subset ((map_continuous (f.comp (toClasses ℓ))).tendsto' 1 1 (map_one _) v)
-  refine eventually_frobs.2 ?_
-  filter_upwards [frob_cases A s D.finrank n, eventually_unitsAt ((map_continuous (toClasses ℓ)).tendsto' 1 1 (map_one _) v)]
-  rintro _ cases small p z rfl mem fr
-  obtain ⟨𝔭, _, -, ⟨_, -, a, -, -, u, m, r⟩ | ⟨n, -⟩⟩ := cases z fr
-  · obtain ⟨u', m', e⟩ := D.norm_prime h a
-    simpa [art_eq_toClasses A r, e, mul_assoc] using l _ (small p.2.1 m') _ (sub m)
-  · contradiction
-
 variable [Integers.Large L]
 
 omit [Fact ℓ.Prime] in
@@ -162,16 +145,6 @@ theorem exists_factor {G U : Type} [CommGroup G] [TopologicalSpace G] [IsTopolog
   choose χ e using this
   exact ⟨⟨.mk' χ fun a b => emb.injective (by rw [map_mul, e, e, e, mul]), emb.continuous_iff.2 (c.congr fun z => (e z).symm)⟩,
     fun z => div_eq_iff_eq_mul'.1 (e z).symm⟩
-
-theorem transfer_eq_norm {t} (m : z ∈ A.group) (e : art A z = D.inverseIdeleClass t) : ver A z = D.ofScalar t.1.det := by
-  obtain ⟨f, h⟩ := D.exists_norm
-  have := (tendsto_transfer_div_ofPrime A D s).div' (tendsto_norm A D s h)
-  simp only [div_div_div_cancel_right, div_one] at this
-  rw [← h, ← e, ← div_eq_one]
-  refine eq_one_of_frob N s (f := fun z => ver A z / f (art A z)) (isClopen_group A).isOpen (real_mem_group A)
-    (fun a h b k => by simp only [artinMap_mul_of_mem_group A h k, map_mul, mul_div_mul_comm])
-    (fun a h => (map_continuousAt ..).div' ((map_continuousAt f _).comp (continuousAt_artinMap A h))) (fun V v => ?_) m
-  filter_upwards [eventually_frobs.1 (this v), eventually_ne_atTop ℓ] with p h n z m fr using h ⟨p, fr.prime, n⟩ z rfl m fr
 
 def Gives (χ : Z →ₜ* unitGroup ℓ) : Prop := ∀ z, ver A z = D.ofScalar (ofPos ℓ Z z * ofUnit ℓ (χ z))
 

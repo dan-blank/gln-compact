@@ -42,7 +42,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.AbsoluteProL.DivisorOfFun
 import AnabelianGeometry.Foundations.Curves.FrameExistence.FunctionFieldAlgebra
 import AnabelianGeometry.Foundations.Curves.CoordinateReduction.CoefficientLinearity
 import AnabelianGeometry.Foundations.Curves.CoefficientDeterminant.Statement
-import AnabelianGeometry.Foundations.AbelianVarieties.MorphismConstruction.ChartData
 
 noncomputable section
 

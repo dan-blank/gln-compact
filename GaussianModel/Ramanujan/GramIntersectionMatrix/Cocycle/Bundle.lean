@@ -18,7 +18,6 @@ structure Coords (E : X.Mod) where
 
 variable {U ρ} {E : X.Mod} {g : X.G} {w₀ : Φ} {c : Φ → ι → k}
 
-theorem IsVector.zero : U.IsVector ρ g fun _ => 0 := ⟨fun _ => R.zero_mem, by simp⟩
 theorem IsVector.add {c'} (h : U.IsVector ρ g c) (h' : U.IsVector ρ g c') : U.IsVector ρ g fun w => c w + c' w :=
   ⟨fun i => R.add_mem (h.regular i) (h'.regular i), fun e => by simp [h.move e, h'.move e, add_vecMul]⟩
 theorem IsVector.smul {a l} (h : U.IsVector ρ g c) (d : a ∈ X.deg l) : U.IsVector ρ (l + g) fun w => U.val w a • c w :=

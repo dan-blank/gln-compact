@@ -17,8 +17,6 @@ variable (v : S.Var)
 
 def Completes (T : Frame Ω G P) (ψ : Profile G) (Y : Ω.Sub Unit) : Prop := ∃ Q, v.const Q ∧ IsCompl T.space Q ∧ T.K v.pt ψ ⊔ Q = Y
 
-def Member (Y : Ω.Sub Unit) : Prop := ∃ T ∈ v.frames, ∃ ψ, S.Fits T ψ ∧ ψ ≠ 0 ∧ ψ.Lipschitz ∧ v.Completes T ψ Y
-
 def Ample (s : Set (Ω.Sub Unit)) : Prop := ∀ V ∈ 𝓝 (1 : G), ∃ ψ : Profile G, ψ 1 = 1 ∧ ψ.peak = 1 ∧ tsupport ψ ⊆ V ∧
   ∀ t w : ℚ, 0 < t → S.bound * t ≤ w → ∃ T ∈ v.frames, T.width = w ∧ ∃ Y ∈ s, v.Completes T ((t : ℝ) • ψ) Y
 

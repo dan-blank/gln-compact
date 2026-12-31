@@ -12,11 +12,6 @@ open GaussianFoundations.Theta.Marks (HasCharges)
 namespace AllFields
 variable {L : Lin} [World L]
 
-theorem hasRoots {τ : Scale} (𝔸 : AllFields τ L) : Adic.HasRoots 𝔸.rat := fun q =>
-  let ⟨x, h⟩ := IsAlgClosed.exists_eq_mul_self (q : Qbar)
-  let ⟨n, m⟩ := exists_mem_layer x
-  ⟨layer n, _, _, _, 𝔸.extends_rat (algebraMap _ Qbar) _, ⟨x, m⟩, Subtype.ext h⟩
-
 theorem exists_theta (𝔸 : AllFields .factorial L) (swaps : (Neutral : Class L).HasSwaps) (charges : ∃ C, HasCharges L C) [HasReadings L] :
     ∃ b : ℕ → ℕ+, ∀ {e : ℕ → ℕ+} {𝒰} {L₀ : Lin} [World L₀] (Λ : ModelUltralimit 𝒰 (fun _ => L) (fun n => e n) L₀), (∀ n, b n ∣ e n) →
       ∃ Θ : Integers.Theta L₀, (stretch Λ fun _ => 𝔸).splitting.toPrimeDivisors = Θ.primes ∧

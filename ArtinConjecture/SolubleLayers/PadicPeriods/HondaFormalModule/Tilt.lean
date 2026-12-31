@@ -13,7 +13,6 @@ def SharpCongruentModP (x : B.T) (u : C) : Prop := ‖x‖ ≤ 1 ∧ ‖B.sharp 
 
 namespace SharpCongruentModP
 theorem self (h : ‖x‖ ≤ 1) : SharpCongruentModP x (B.sharp x) := ⟨h, by simp⟩
-theorem zero : SharpCongruentModP (0 : B.T) 0 := by simp [SharpCongruentModP]
 theorem one : SharpCongruentModP (1 : B.T) 1 := by simp [SharpCongruentModP]
 theorem le_iff (h : SharpCongruentModP x u) (hr : ‖(p : C)‖ ≤ r) : ‖x‖ ≤ r ↔ ‖u‖ ≤ r := by
   rw [← B.norm_sharp]; exact ⟨nle (norm_sub_rev _ u ▸ h.2.trans hr), nle (h.2.trans hr)⟩

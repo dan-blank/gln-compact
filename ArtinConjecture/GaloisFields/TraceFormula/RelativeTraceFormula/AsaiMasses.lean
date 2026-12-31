@@ -16,8 +16,5 @@ def FamilyMassTheoremWith (P : ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L
         c * Tw.T i.1 ^ (-((Tw.N * (Tw.N - 1) : ℕ) / 4 : ℝ) - ε) ≤ D.mass i t) ∧ P k k' L K hS T Tw n gc D
 def FamilyMassTheoremExplicit : Prop := FamilyMassTheoremWith fun k _ _ _ _ _ _ _ _ T Tw n gc D =>
   (∀ e₀, ∃ i : Fam Tw, e₀ ≤ i.1) → Mass T gc (⟨fun i τ => D.mass i τ, fun _ _ _ => 0⟩ : GeometricSideData Tw n)
-def FamilyMassCauchySchwarz : Prop := FamilyMassTheoremWith fun k _ _ _ _ _ _ _ _ T Tw n gc D => ∃ (c : ℝ) (e₀ : ℕ), 0 < c ∧ ∀ i : Fam Tw, e₀ ≤ i.1 →
-  ∀ G : Set (Mem Tw i), c * (G.ncard * Tw.T i.1 ^ (-((Tw.N * (Tw.N - 1) : ℕ) / 4 : ℝ))) ^ 2 ≤ ∑ᶠ τ ∈ G, D.mass i τ
 def ExplicitMassTheoremOfBounds : Prop := Ana → (∀ R r, r ≤ R → P8 R r) → FamilyMassTheoremExplicit
-def FamilyMassCauchySchwarzOfBounds : Prop := Ana → (∀ r, AsaiGrowthBoundOfRank r) → FamilyMassTheoremExplicit → FamilyMassCauchySchwarz
 end ArtinGalois.AsaiFamilyMasses

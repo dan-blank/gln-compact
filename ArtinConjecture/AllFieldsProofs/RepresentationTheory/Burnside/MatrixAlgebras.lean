@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Reductions
+import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Defs
 import Mathlib.RepresentationTheory.AlgebraRepresentation.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 

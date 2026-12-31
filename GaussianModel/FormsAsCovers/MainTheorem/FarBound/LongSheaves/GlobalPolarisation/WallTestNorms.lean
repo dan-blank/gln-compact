@@ -114,8 +114,6 @@ theorem eventually_low [f.IsPerfect] (R0 : 0 < R) : ∀ᶠ B in atTop, ∀ n : �
 
 def fixed (M : ℝ) : P → ℝ := W.S ∘ middle f + M • tips f
 
-def poles : P → ℝ := b.z + ((W.Z ∘ middle f)⁺ + (-b.V)⁺)
-
 theorem convex_fixed {M} (M0 : 0 ≤ M) : IsConvex (W.fixed M) := (convex_middle f W.nef.1).add ((convex_tips f).const_mul M0)
 
 end FormsAsCovers.Summit.Far.Global.Walls

@@ -11,23 +11,6 @@ open Filter Topology GaussianFoundations GaussianFoundations.Galois Maass Maass.
 variable [Datum] {F : Type} [NontriviallyNormedField F] [NormedAlgebra ℚ_[ℓ] F] [IsUltrametricDist F] {σ : Scale} {K : Lin} [Tensor K] [Complete K]
   (𝒜 : Adic σ F K) {z ζ : Fin 3 → F} {m : σ → ℕ} {w w' : ℝ} {A B : Addr → ℝ} {M N L : Set (Mark F K)} {μ ν : Mark F K} {Y Y' : K.Sub Unit}
 
-theorem countAt_shift (hz : LinearIndependent ℚ_[ℓ] z) (hm : σ.Poly fun i => ℓ ^ m i) (hw : 0 < w) (hM : IsProblem M) (v : Fin 3 → F) :
-    countAt 𝒜 z m w ((fun μ => ⟨μ.shift + v, μ.thick, μ.sub⟩) '' M) = countAt 𝒜 z m w M := by
-  obtain ⟨B, d⟩ := exists_hasBoundedDistortion hz
-  have le (u v : Fin 3 → F) : countAt 𝒜 z m w ((fun μ => ⟨μ.shift + u, μ.thick, μ.sub⟩) '' M) ≤
-      countAt 𝒜 z m w ((fun μ => ⟨μ.shift + v, μ.thick, μ.sub⟩) '' M) := by
-    simp only [countAt_eq_portion, portion_image]
-    refine (portion_le_of_reflects 𝒜 (hasSize_idx hm hw.le) (hasSize_idx hm hw.le) hM.finite
-      (fun μ _ => Mark.isCond ⟨μ.shift + v, μ.thick, μ.sub⟩ hz hm) (fun μ _ => Mark.isCond _ hz hm)
-      (fun i => polyInverse z m w i ∘ₗ (shifted (v - u)).toLinearMap ∘ₗ poly z i) (fun x k => ?_) fun μ _ x _ k => ?_).trans (by simp)
-    · exact d.moderate_polyInverse hm (d.tame_shifted hm (v := fun _ => v - u) (ofDegree_poly z x) ((d.tame_poly hm).2 k) (.of_forall fun _ => le_rfl)) w
-    · have := vanishes_shifted.1 (Vanishes.congr k (.of_forall fun i => d.poly_polyInverse (shifted_mem_below (poly_mem_below (x i)) (v - u))))
-      rwa [add_add_sub_cancel] at this
-  simpa using (le v 0).antisymm (le 0 v)
-
-theorem count_shift (hz : LinearIndependent ℚ_[ℓ] z) (hw : 0 < w) (hM : IsProblem M) (v : Fin 3 → F) :
-    count 𝒜 z w ((fun μ => ⟨μ.shift + v, μ.thick, μ.sub⟩) '' M) = count 𝒜 z w M := countAt_shift 𝒜 hz (isLevel_stdLevel σ).poly hw hM v
-
 open Polynomial in
 theorem jetRows_smul {c : F} (hc : c ≠ 0) (s i p k) : jetRows (c • z) (c • ζ) m w s i p k = c⁻¹ ^ p.1.2.degree * jetRows z ζ m w s i p k := by
   have b (m k v) : (binom (c • z) m k).taylor (c * v) = ((binom z m k).taylor v).comp (C c⁻¹ * X) := by
@@ -62,12 +45,5 @@ theorem count_rename {J : Type*} (μ : J → Mark F K) (a : J → D) (s : Set J)
 
 theorem count_perm (g : Equiv.Perm Site) : count 𝒜 z w ((fun μ => ⟨μ.shift, μ.thick, perm g μ.sub⟩) '' M) = count 𝒜 z w M := by
   simp only [count, countAt_eq_portion, portion_image]; exact congrArg _ (portion_perm 𝒜 g)
-
-theorem countAt_map {K' : Lin} [Tensor K'] [Complete K'] (j : SitedFieldEmbedding K K') :
-    countAt (𝒜.map j) z m w ((fun μ => ⟨μ.shift, μ.thick, j μ.sub⟩) '' M) = countAt 𝒜 z m w M := by
-  simp only [countAt_eq_portion, portion_image]; exact congrArg _ (portion_map 𝒜 j)
-
-theorem count_map {K' : Lin} [Tensor K'] [Complete K'] (j : SitedFieldEmbedding K K') :
-    count (𝒜.map j) z w ((fun μ => ⟨μ.shift, μ.thick, j μ.sub⟩) '' M) = count 𝒜 z w M := countAt_map 𝒜 j
 
 end SteinbergRankThree.Coordinates

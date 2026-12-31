@@ -36,17 +36,4 @@ theorem dim_columns_le_of_tendsto {Φ : X →ₗ[(Bop K)ᵐᵒᵖ] κ → Bop K}
 
 variable [AdicField σ K] {J : Jets K P} {Φ : X →ₗ[(Bop K)ᵐᵒᵖ] J.Fun} {Ψ : ℕ → X →ₗ[(Bop K)ᵐᵒᵖ] J.Fun}
 
-theorem dim_le_of_tendsto (t : ∀ s ∈ M, ∀ z, Tendsto (Ψ · s z) atTop (𝓝 (Φ s z))) (h : ∀ n, dim (M.map (Ψ n)) ≤ d) : dim (M.map Φ) ≤ d := by
-  rw [dim_eq_iSup_map J.jetAt fun _ _ h => Jets.Fun.ext h]
-  refine iSup_le fun S => ?_
-  rw [← Submodule.map_comp]
-  exact dim_columns_le_of_tendsto (Ψ := fun n => (LinearMap.pi fun z : S => J.jetAt z) ∘ₗ Ψ n) (fun s m z => t s m z) fun n => by
-    grw [Submodule.map_comp, dim_map_le, h]
-
-theorem dim_quot_le_of_tendsto {N : J.Sub} (f : dim N ≠ ⊤) (t : ∀ s ∈ M, ∀ z, Tendsto (Ψ · s z) atTop (𝓝 (Φ s z)))
-    (h : ∀ n, dim ((M.map (Ψ n)).map N.mkQ) ≤ d) : dim ((M.map Φ).map N.mkQ) ≤ d := by
-  have e (Φ : X →ₗ[(Bop K)ᵐᵒᵖ] J.Fun) : dim ((M.map Φ).map N.mkQ) ≤ d ↔ dim ((M.prod N).map (Φ.coprod .id)) ≤ d + dim N := by
-    rw [LinearMap.coprod_map_prod, Submodule.map_id, ← dim_quot_add_eq_sup, ENNReal.add_le_add_iff_right f]
-  exact (e Φ).2 (dim_le_of_tendsto (fun s m z => (t s.1 m.1 z).add_const (s.2 z)) fun n => (e _).1 (h n))
-
 end SteinbergRankThree.Lam

@@ -70,8 +70,4 @@ def LeftSideIntegrable : Prop := Ana → ∀ R r, r < R → P8 R r → Fr R fun 
   ∀ M (Ω : ConfigurationMeasure k), M₀ < M → M < 2 * M₀ → EpsilonIntegralIdentity T gc G R (r + 1) η C O M Ω → ∀ (c : Cf (base T) (r + 1)) (x : Fin c.1 → ℂ),
     Integrable (fun t => LeftSideIntegrand T Tw n gc c.2.1 M x t * Ω.d c.2.1 t) (Ω.ν c.2.1)
 
-def XMeanTest : Prop := ArtinGalois.SliceCentralCharacter.Coef → MeanTest
-def XResExp : Prop := ResExp
-def TermEqResidueOfMean : Prop := ArtinGalois.BaseChangeLemmaOfInputs.MeanOne → ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialLengthBound → MeanTest → ResExp → TermEqMatchedResidues
-def J : Prop := XMeanTest → XResExp → TermEqResidueOfMean → ArtinGalois.AutomorphicHeckeAnalysis.TestPolynomialLengthBound → ArtinGalois.BaseChangeLemmaOfInputs.MeanOne → ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialMainTerm
 end ArtinGalois.AutomorphicHeckeAnalysis.MatchedResidues

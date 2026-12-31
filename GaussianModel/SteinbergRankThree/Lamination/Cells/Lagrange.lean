@@ -101,34 +101,4 @@ theorem separates_grid [Finite ι] {y : ι → Hs} (m : ∀ k, y k ∈ region Hs
     conv_rhs => arg 1; rw [← min_self N, ← taylorPoly_taylorPoly]
     rw [← lin.add (lin.isFn hf.1) (near k).1]; simp [sub_mul]
 
-theorem exists_unit_near (z : Hs) (a : Fin 2 → ℚ_[ℓ]) {r : ℝ≥0} (p : 0 < r) :
-    ∃ δ : Dˣ, ∀ i, ‖coord (unitMat δ • z) i - (coord z i + algebraMap _ _ (a i))‖₊ ≤ r := by
-  let m : M3 ℚ_[ℓ] := !![1, 0, a 0; 0, 1, a 1; 0, 0, 1]
-  have c (i) : ContinuousAt (fun m : M3 ℚ_[ℓ] => z.form (m i)) m := (z.form.continuous_of_finiteDimensional.comp (continuous_apply i)).continuousAt
-  have n : z.form (m 2) ≠ 0 := by simp [m, Hs.form_apply, Fin.sum_univ_three]
-  obtain ⟨δ, o, h⟩ := denseRange_matL.mem_nhds (((c 2).eventually_ne n).and <| eventually_all.2 fun i : Fin 2 =>
-    (((c 2).inv₀ n).mul (c i.castSucc)).eventually (Metric.closedBall_mem_nhds _ (NNReal.coe_pos.2 p)))
-  refine ⟨.mk0 δ (by rintro rfl; exact o (by simp [Hs.form_apply])), fun i => le_of_eq_of_le ?_ ((nndist_eq_nnnorm ..).ge.trans (dist_le_coe.1 (h i)))⟩
-  congr 2
-  · exact Hs.vec_smul ..
-  · fin_cases i <;> simp [m, Hs.form_apply, Fin.sum_univ_three, Hs.coord_eq, Algebra.algebraMap_eq_smul_one]
-
-theorem exists_grid {z : Hs} (m : z ∈ region Hs R) (j : ℕ) : ∃ (δ : Fin ((ℓ ^ j) ^ 2) → Dˣ) (Y : _ → Set Hs),
-    (∀ k, Y k ⊆ region Hs R ∧ ∃ r > 0, r * height (unitMat (δ k) • z) < 1 ∧ disc (unitMat (δ k) • z) r = Y k) ∧
-      Separates (fun k => unitMat (δ k) • z) Y (18 * (R + 1) * ℓ ^ j) := by
-  have p := ell_pos; have o := one_lt_ell; have n := (Fact.out : ℓ.Prime).ne_zero
-  let b (k : Fin ((ℓ ^ j) ^ 2)) (i) : ℤ := finFunctionFinEquiv.symm k i
-  choose δ h using fun k => exists_unit_near z (fun i => ℓ ^ (R + 1) * b k i) (r := (ℓ : ℝ≥0)⁻¹ ^ j * (ℓ : ℝ≥0)⁻¹ ^ (R + 1)) (by positivity)
-  simp only [map_mul, map_pow, map_natCast, map_intCast] at h
-  refine ⟨δ, separates_grid (fun k => ?_) b (fun k k' d => finFunctionFinEquiv.symm.injective (funext fun i => Fin.ext ?_)) fun k k' i => ?_⟩
-  · rw [mem_region_iff_height] at m ⊢
-    refine (height_eq_of_mem_disc (r := (ℓ : ℝ≥0)⁻¹ ^ (R + 1)) (by grw [m]; simpa [pow_succ', n] using inv_lt_one_of_one_lt₀ o) fun i => ?_).trans_le m
-    grw [← sub_add_cancel (_ - _) ((ℓ : Cl) ^ (R + 1) * b k i), IsUltrametricDist.nnnorm_add_le_max, sub_sub, h, nnnorm_mul,
-      IsUltrametricDist.nnnorm_intCast_le_one Cl, pow_le_one₀ (n := j) zero_le (inv_le_one_of_one_le₀ o.le)]
-    simp
-  · exact ((Nat.modEq_iff_dvd.2 ((Nat.cast_pow ℓ j).dvd.trans (d i))).eq_of_lt_of_lt (Fin.is_lt _) (Fin.is_lt _)).symm
-  · have := (IsUltrametricDist.nnnorm_add_le_max ..).trans (max_le (h k' i) ((nnnorm_neg _).trans_le (h k i)))
-    rw [← div_le_iff₀ (by positivity), ← nnnorm_ell, ← nnnorm_pow, ← nnnorm_div, nnnorm_ell] at this
-    convert this using 2; push_cast; field_simp; ring
-
 end SteinbergRankThree.Lam

@@ -1,3 +1,0 @@
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.EvaluationAtOne
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.CongruenceStructure
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.RadicalOrbits

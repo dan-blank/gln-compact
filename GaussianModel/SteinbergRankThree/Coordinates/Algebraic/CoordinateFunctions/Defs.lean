@@ -54,13 +54,6 @@ def coord (z : Hs) : K.Sub Unit := (q.translate g).value z 0
 
 end
 
-structure IsSubpatternWithLabel (p : Pattern K) (l : Label K ℝ) : Prop where
-  sub (a) : ∃ b, p.sub b = q.sub a
-  label : q.label = l
-
-variable {q} in
-theorem IsSubpatternWithLabel.mem {p l} (o : q.IsSubpatternWithLabel p l) (a : ∀ b, P (p.sub b)) (b : l.In P) : q.In P := ⟨fun i => (o.sub i).elim fun _ e => e ▸ a _, o.label ▸ b⟩
-
 theorem ext {q r : Reader K} (p : q.toPattern = r.toPattern) (b : ∀ x, q.probe x = r.probe x) : q = r := by cases q; cases r; congr; exact funext b
 
 @[simp] theorem pull_toPattern : (q.pull g u).toPattern = q.toPattern.pull g u := rfl
@@ -98,9 +91,6 @@ theorem translate_eq_pull {h} (e : modulus h = 1) : q.translate h = q.pull h 0 :
 theorem map_pull : (q.pull g u).map j = (q.map j).pull g u := rfl
 theorem map_scale : (q.scale s t).map j = (q.map j).scale s t := rfl
 theorem map_map (k : SitedFieldEmbedding K' K'') : (q.map j).map k = q.map (k.comp j) := rfl
-
-theorem map_congr {q : Reader K} (h : q.In P) {j k : SitedFieldEmbedding K K'} (e : ∀ X : K.Sub Unit, P X → j X = k X) : q.map j = q.map k :=
-  ext (Pattern.map_congr h e) fun _ => rfl
 
 theorem map_eq_self {q : Reader K} (h : q.In P) {j : SitedFieldEmbedding K K} (e : ∀ X : K.Sub Unit, P X → j X = X) : q.map j = q :=
   ext (Pattern.map_eq_self h e) fun _ => rfl

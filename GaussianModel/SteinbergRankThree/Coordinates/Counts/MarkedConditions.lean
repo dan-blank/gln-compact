@@ -81,9 +81,6 @@ theorem exists_chart_off (h : σ.Poly fun i => card (ι i)) (n : ∀ᶠ i in σ.
 
 theorem portion_nonneg : 0 ≤ portion 𝒜 P Y s := Real.sSup_nonneg fun _ ⟨_, _, e⟩ => e ▸ div_nonneg (rk_nonneg _) (rk_nonneg _)
 
-theorem portion_le_one : portion 𝒜 P Y s ≤ 1 :=
-  Real.sSup_le (fun _ ⟨_, _, e⟩ => e ▸ div_le_one_of_le₀ (rk_mono inf_le_left) (rk_nonneg _)) zero_le_one
-
 theorem portion_of_empty (h : ¬∀ᶠ i in σ.𝒰, Nonempty (ι i)) : portion 𝒜 P Y s = 0 := by
   refine (portion_nonneg 𝒜).antisymm' (Real.sSup_nonpos fun _ ⟨R, _, e⟩ => ?_)
   have : rk (𝒜.top R) = 0 := tendsto_nhds_unique (𝒜.tendsto_top R) (tendsto_const_nhds.congr' ((Ultrafilter.eventually_not.2 h).mono fun i n => by
@@ -101,12 +98,6 @@ theorem on_solve {S : Set Site} (h : ↑R.sites ⊆ S) (o : ∀ a ∈ s, On S (Y
 
 theorem perm_solve (g : Equiv.Perm Site) : perm g (solve 𝒜 R P Y s) = solve 𝒜 (R.move g) P (fun a => perm g (Y a)) s := by
   simp [solve, (perm g).map_iInf, perm_top, perm_ker]
-
-theorem map_solve (j : SitedFieldEmbedding K K') : j (solve 𝒜 R P Y s) = solve (𝒜.map j) R P (fun a => j (Y a)) s := by
-  simp [solve, j.toEmb.map_iInf, Adic.map_top, map_ker']
-
-theorem portion_map (j : SitedFieldEmbedding K K') : portion (𝒜.map j) P (fun a => j (Y a)) s = portion 𝒜 P Y s := by
-  simp [portion, ← map_solve, ← Adic.map_top]
 
 theorem portion_perm (g : Equiv.Perm Site) : portion 𝒜 P (fun a => perm g (Y a)) s = portion 𝒜 P Y s := by
   have k (g : Equiv.Perm Site) (Y : J → K.Sub Unit) (r) :

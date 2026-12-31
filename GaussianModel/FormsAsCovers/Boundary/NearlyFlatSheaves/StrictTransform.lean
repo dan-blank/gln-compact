@@ -23,8 +23,4 @@ end
 
 variable [NeZero r] [Module ℝ G] {P : Type} {K : Cox 𝔸 P} {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀) {t : ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], 𝔸.Mod R → ℝ} {N ε : ℝ}
 
-theorem Nearly.mono {Q Q' : ∀ {R : Type} [Ring R] [BigLength R], 𝔸.Large R → Prop} (h : Nearly y t z ε Q)
-    (le : ∀ {R : Type} [Ring R] [BigLength R] {X : 𝔸.Large R}, Q' X → Q X) : Nearly y t z ε Q' :=
-  h.imp fun _ => .imp_right fun h n => (h n).imp fun _ => .imp_right fun h R _ _ _ X k q => h R X k (le q)
-
 end FormsAsCovers.Boundary.Flat

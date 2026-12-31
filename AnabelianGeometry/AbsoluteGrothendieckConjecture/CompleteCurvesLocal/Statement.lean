@@ -46,11 +46,6 @@ def LocalTheoremConverse : Prop := p ≠ 2 → ∀ (G1 : Subgroup (padicAbsGaloi
     2 ≤ g → CurveSurfaceGroup.Act p ρ1 ρ → IsCurve1 p ρ1 (nil F) g → GalHypS p H0 F ρ ∧ OnlyWeightsZeroOne p ρ ∧ HasHodgeTateHomology ρ1 ∧ HasHodgeTateSection₂ p ρ1 ∧
     (∃ a b : Fin g → (⊤ : Subgroup F), SurfSys p ⊤ g a b) ∧
     ∀ a b : Fin g → (⊤ : Subgroup F), SurfSys p ⊤ g a b → H2G p ρ1 a b
-def ExistsCompleteCurveInstance : Prop := p ≠ 2 → ∀ g : ℕ, 2 ≤ g →
-    ∃ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) (_ : Group F) (_ : TopologicalSpace F)
-      (_ : IsTopologicalGroup F) (_ : CompactSpace F) (_ : T2Space F) (_ : TotallyDisconnectedSpace F)
-      (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) (a b : Fin g → (⊤ : Subgroup F)), GalHypS p H0 F ρ ∧
-      SurfSys p ⊤ g a b ∧ CurveSurfaceGroup.Act p ρ1 ρ ∧ H2G p ρ1 a b ∧ OnlyWeightsZeroOne p ρ ∧ UniformWeights.HasHodgeTateMetabelianJets p ρ ∧ IsCurve1 p ρ1 (nil F) g
 def CliffordGenusBound : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M] [Algebra (RatFunc k) M] [FiniteDimensional (RatFunc k) M]
     [Algebra k M] [IsScalarTower k (RatFunc k) M] (m : ℕ) (f : Fin m → M),
     2 ≤ m → LinearIndependent k f → (∀ i : Fin m, f i ∈ FunctionFieldAdelesRiemannRoch.WW (0 : FunctionFieldAdelesRiemannRoch.Dv k M)) →
@@ -97,7 +92,5 @@ def RiemannHurwitzFormula : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre A) (
     (FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M V) : ℤ) - 1 = (T.D ⊓ V).relIndex T.D * ((FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤) : ℤ) - 1)
 def FullTowerIsCurveTower : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre A) [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)],
     T.E = ⊤ → FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤) ≤ X.g → IsCurve1 p A.ρ1 (nil X.F) X.g
-def ChangeOfSection : Prop := ∀ (X X' : Base p) (A : Arith X) (A' : Arith X') (φ : X.F ≃* X'.F), Continuous φ →
-    ProPCurveIsomorphisms.IsOpenOuterEquivariant p 1 A.ρ1 A'.ρ1 φ → (ExistsOpenTower A → ExistsOpenTower A') ∧ (Pts A → Pts A')
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers

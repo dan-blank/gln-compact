@@ -11,13 +11,6 @@ noncomputable section
 namespace DworkFamily
 def Geo (g : GK) : Prop := Over g 1 ∧ g tt = tt
 
-def DworkBigMonodromy : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∃ C : ℕ, ∀ (N u e p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p)
-  (J : Jac p j) (F : Fam N n u p j J), Par N n u → e.Prime → e ∣ N → orderOf (u : ZMod e) = n → PolarisedDeformation.PrimeOrderBound n < e →
-  ¬ n ∣ N → p ≡ 1 [MOD N] → C < p →
-  ∃ X : GL (Fin n) (kl p), (∀ h : GL (Fin n) (kl p), M.HasFrobeniusFixedEntries p h → h.val.det = 1 →
-      ∃ g, Geo g ∧ F.rhob g = X⁻¹ * h * X) ∧
-    ∀ g, ScalesParameterByRootOfUnity N n u g → ∃ c : (kl p)ˣ, M.HasFrobeniusFixedEntries p (c • (X * F.rhob g * X⁻¹))
-
 end DworkFamily
 end
 end
@@ -35,15 +28,6 @@ def IsAdaptedBasisAtZero {N n u p : ℕ} [Fact p.Prime] {j : Qb →+* Ql p} {J :
     (X0 : GL (Fin n) (kl p)) : Prop :=
   ∀ g (σ : G) (z : Qb), ScalesParameterByRootOfUnity N n u g → MoretBaillyTheory.DecOn p0 g Set.univ σ → g tt = kc z * tt →
     F.rhob g = X0 * rd (F.V0 σ z) * X0⁻¹
-
-def CaseI : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j) (F : Fam N n u p j J)
-  (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (X0 : GL (Fin n) (kl p)), Par N n u → ¬ p ∣ 2 * N → 8 * n + 8 < p → IsAdaptedBasisAtZero F p0 X0 →
-  (∀ g, Geo g → IsDiagonalGL (X0⁻¹ * F.rhob g * X0)) → False
-
-def CaseII : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j) (F : Fam N n u p j J)
-  (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (X0 : GL (Fin n) (kl p)), Par N n u → ¬ p ∣ N → ¬ n ∣ N → IsAdaptedBasisAtZero F p0 X0 →
-  (∀ g, Geo g → ∃ τ, LarsenPink.Mono (X0⁻¹ * F.rhob g * X0) τ) →
-  (∀ i k : Fin n, ∃ g, Geo g ∧ ∃ τ, LarsenPink.Mono (X0⁻¹ * F.rhob g * X0) τ ∧ τ i = k) → False
 
 def Kill : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j)
   (θ : Fin n → G → (kl p)ˣ) (e : Fin n → ZMod N) (b : Fin n → ZMod (2 * N)) (B : Finset ℕ),

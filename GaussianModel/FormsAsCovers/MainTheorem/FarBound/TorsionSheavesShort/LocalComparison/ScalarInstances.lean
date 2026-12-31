@@ -67,8 +67,6 @@ variable (π : Pencils S.upon.base)
 
 variable [NeZero d] [DecidableEq ι]
 
-example : Countable (reached A) := inferInstance
-
 end Stands
 
 end Seeded

@@ -34,9 +34,6 @@ theorem inv : Triangular γ⁻¹ π⁻¹ := by
 
 theorem apply_single (l : q.2 ≤ p.2) : γ (single p 1) (π q) = single p (1 : R) q := h.diag _ _ fun r m => single_eq_of_ne (by grind)
 
-theorem fixes (w : Within S γ) (p : Pt) (n : p.1 ∉ S) : π p = p := by
-  simpa [w.2 (single p 1) fun r m => single_eq_of_ne (by grind), single_apply, eq_comm] using h.apply_single (le_refl p.2)
-
 theorem exists_part {α β : Aut R} (a : Within S α) (b : Within Sᶜ β) (e : γ = α * β) : ∃ σ, Triangular α σ := by
   classical
   have keep {S} {α β : Aut R} (a : Within S α) (b : Within Sᶜ β) (e : γ = α * β) (p) (m : (π p).1 ∈ S) : p.1 ∈ S := by
@@ -61,26 +58,7 @@ def tri : Subgroup (Big R) where
   mul_mem' := fun ⟨_, h, e⟩ ⟨_, k, f⟩ => ⟨_, h.mul k, by simp [e, f, permute_mul]⟩
   inv_mem' := fun ⟨_, h, e⟩ => ⟨_, h.inv, by simp [e, permute_inv]⟩
 
-theorem tri_eq_one (m : a ∈ tri R) (o : a.1 = 1) : a = 1 := by
-  obtain ⟨π, h, e⟩ := m
-  exact Prod.ext o (by simp [e, show π = 1 from Equiv.ext fun p => h.fixes (S := ∅) (by simp [o]) p id])
-
 open Classical in
 def plain (a : Big R) : ℂ := if a.1 = 1 then 1 else 0
-
-variable (R) in
-def twisted : Subgroup (Big R) where
-  carrier := {a | Signed a.2.1 ∧ ∃ (π : Perm Pt) (s : ℤˣ), HasDet (a.1 * permute π).toLinearMap (Int.cast (s : ℤ)) ∧ HasDet (a.2.1 * permute π).toLinearMap (Int.cast (s * a.2.2).val)}
-  one_mem' := ⟨by simpa using signed_permute 1, 1, 1, by simpa using HasDet.one, by simpa using HasDet.one⟩
-  mul_mem' := fun ⟨s, π, c, h, h'⟩ ⟨t, σ, d, k, k'⟩ => by
-    have e {R : Type} [Field R] {γ δ : Aut R} {c d : ℤˣ} (h : HasDet (γ * permute π).toLinearMap (Int.cast (c : ℤ))) (k : HasDet (δ * permute σ).toLinearMap (Int.cast (d : ℤ))) :
-        HasDet (γ * δ * permute (σ * π)).toLinearMap (Int.cast (d * c).val) := by
-      convert (k.conj γ).mul h using 1; exacts [LinearMap.ext (by simp [permute_mul]), by simp]
-    exact ⟨s.mul t, _, _, e h k, by convert e h' k' using 3; simp only [Prod.snd_mul]; ac_rfl⟩
-  inv_mem' := fun ⟨s, π, c, h, h'⟩ => by
-    have e {R : Type} [Field R] {γ : Aut R} {c : ℤˣ} (h : HasDet (γ * permute π).toLinearMap (Int.cast (c : ℤ))) : HasDet (γ⁻¹ * permute π⁻¹).toLinearMap (Int.cast (c : ℤ)) := by
-      convert h.inv.conj γ⁻¹ using 1
-      exacts [congrArg LinearEquiv.toLinearMap (show _ = γ⁻¹ * (γ * permute π)⁻¹ * γ by simp [permute_inv, mul_assoc]), by obtain rfl | rfl := Int.units_eq_one_or c <;> simp]
-    exact ⟨s.inv.1, _, _, e h, by simpa using e h'⟩
 
 end GaussianFoundations.Nullstellensatz.Gates

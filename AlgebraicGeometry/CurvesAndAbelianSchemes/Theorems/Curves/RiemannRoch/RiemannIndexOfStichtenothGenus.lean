@@ -212,30 +212,6 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-structure PoleDivisorPackage (K F : Type*) [Field K] [Field F] [Algebra K F] where
-
-  x : F
-
-  B : Divisor K F
-
-  divisor_effective : 0 ≤ B
-
-  hx_mem : x ∈ LSpace B
-
-  n : ℕ
-
-  hn_pos : 0 < n
-
-  degB_eq : Divisor.degree B = n
-
-  c : ℕ
-
-  u : Fin n → F
-
-  hu_mem : ∀ i, u i ∈ LSpace (c • B)
-
-  lin_indep : LinearIndependent K (fun p : ℕ × Fin n => x ^ p.1 * u p.2)
-
 end AlgebraicCurve
 
 end

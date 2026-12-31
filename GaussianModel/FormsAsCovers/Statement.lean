@@ -17,9 +17,6 @@ def IsCover (f : Eigenform n E) : Prop :=
       (∀ᶠ v in cofinite, (∃ u, Λ.IsFrob v u) ∧ ∀ u, Λ.IsFrob v u → (ρ u).1.charpoly.roots = params f v) ∧
       ∀ V : Submodule ℂ (Fin n → ℂ), (∀ g, ∀ x ∈ V, (ρ g).1.mulVec x ∈ V) → V = ⊥ ∨ V = ⊤
 
-def Gaussian : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsCyclotomicExtension {4} ℚ k] (F : Forms k), F.SatisfiesClassicalTheorems →
-  ∀ n ≥ 1, ∀ f : Eigenform n k, IsCover f
-
 def Complete (Q : RationalCuspForms) : Prop := ∀ n ≥ 1, ∀ f : Eigenform n ℚ, ∃ π, ∀ᶠ p in cofinite, Q.α π (ResidueFieldSize p) = params f p
 
 variable (E) in

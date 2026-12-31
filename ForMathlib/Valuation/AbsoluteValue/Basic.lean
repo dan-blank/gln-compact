@@ -72,18 +72,9 @@ theorem valuation_lt_valuation_iff {a b : K} :
 theorem valuation_lt_one_iff {a : K} : (v.valuationSubring hv).valuation a < 1 ↔ v a < 1 := by
   simpa using valuation_lt_valuation_iff (hv := hv) (a := a) (b := 1)
 
-theorem _root_.IsNonarchimedean.abs_add_lt (hv : IsNonarchimedean v) {a b : K} {B : ℝ}
-    (ha : v a < B) (hb : v b < B) : v (a + b) < B :=
-  (hv a b).trans_lt (max_lt ha hb)
-
 theorem _root_.IsNonarchimedean.abs_add_le (hv : IsNonarchimedean v) {a b : K} {B : ℝ}
     (ha : v a ≤ B) (hb : v b ≤ B) : v (a + b) ≤ B :=
   (hv a b).trans (max_le ha hb)
-
-theorem _root_.IsNonarchimedean.abs_sub_lt (hv : IsNonarchimedean v) {a b : K} {B : ℝ}
-    (ha : v a < B) (hb : v b < B) : v (a - b) < B := by
-  rw [sub_eq_add_neg]
-  exact hv.abs_add_lt ha (by rwa [v.map_neg])
 
 theorem _root_.IsNonarchimedean.absoluteValue_comp {F : Type*} [Field F] (hv : IsNonarchimedean v)
     (f : F →+* K) : IsNonarchimedean (v.comp f.injective) :=

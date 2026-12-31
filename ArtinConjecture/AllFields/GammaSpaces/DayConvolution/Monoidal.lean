@@ -142,8 +142,5 @@ def hom {A B : FlatGammaDiagram I} (f : ι.obj A ⟶ ι.obj B) : A ⟶ B where
   app i := ⟨fun n => ⟨(f.app i).app n⟩, fun _ _ θ => FlatGammaSet.Hom.ext ((f.app i).naturality θ)⟩
   naturality _ _ φ := NatTrans.ext (funext fun n => FlatGammaSet.Hom.ext (congr_app (f.naturality φ) n))
 
-example (A : I ⥤ GSp) (h) : ι.obj (of A h) = A := rfl
-example : SymmetricCategory (FlatGammaDiagram I) := inferInstance
-
 end FlatGammaDiagram
 end ArtinAllFields.GammaSpaceModel

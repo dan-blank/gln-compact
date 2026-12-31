@@ -1,4 +1,5 @@
-import AbelianVarieties.IsogenyEstimate.Core
+import AbelianVarieties.IsogenyEstimate.Statement
+import AbelianVarieties.IsogenyEstimate.Defs
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -19,16 +20,6 @@ structure Frame (W : WeierstrassCurve K) where
   root : ∀ i, aeval (e i) W.twoTorsionPolynomial.toPoly = 0
   inj : Function.Injective e
   sq : s ^ 2 = e 1 - e 0
-
-namespace Frame
-
-variable (fr : Frame W)
-
-def lam : AlgebraicClosure K := (fr.e 2 - fr.e 0) / (fr.e 1 - fr.e 0)
-
-def H : ℝ := hgt fr.lam + 1
-
-end Frame
 
 def TwoTorsionField (W : WeierstrassCurve K) : IntermediateField K (AlgebraicClosure K) :=
   IntermediateField.adjoin K (W.twoTorsionPolynomial.toPoly.rootSet (AlgebraicClosure K))

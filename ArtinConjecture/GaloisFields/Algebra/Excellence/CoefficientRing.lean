@@ -72,6 +72,4 @@ theorem C_facts (hu : ¬ IsUnit (uC O σ hϖ)) : ∃ _ : IsLocalRing (CompletedC
   exact mem_nonZeroDivisors_iff.2 ⟨fun x hx => (red O σ hϖ).eq_zero_of_uO_mul_eq_zero (y0 O σ) x hx,
     fun x hx => (red O σ hϖ).eq_zero_of_uO_mul_eq_zero (y0 O σ) x (by rw [mul_comm]; exact hx)⟩
 
-example [Finite σ] : IsNoetherianRing (CompletedCoefficientRing O σ hϖ) ∧ IsIntegrallyClosed (CompletedCoefficientRing O σ hϖ) := ⟨inferInstance, inferInstance⟩
-
 end ArtinGaloisProofs.NormalRetract

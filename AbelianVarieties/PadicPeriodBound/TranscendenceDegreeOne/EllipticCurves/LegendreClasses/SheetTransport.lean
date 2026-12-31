@@ -1,5 +1,4 @@
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Statements.LegendreFamily.IsogeniesTransportFrobenius
-import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.GaloisRepresentations.DeckOrbit.DeckInGalois
 import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.TorsionTower.GaloisFromTowers
 import AbelianVarieties.MumfordTate.TateForms.Families.TorsionTower.Generic
 

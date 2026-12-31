@@ -1,4 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 section
@@ -48,13 +49,6 @@ def presheafPullbackSection (P : Y.PresheafOfModules) (V : Y.Opens) (s : P.obj (
 def shUnit {Z : Scheme.{u}} (A : Z.PresheafOfModules) (W : Z.Opens) (a : A.obj (op W)) :
     Γ((Modules.sheafify Z).obj A, W) :=
   ((adj Z).unit.app A).app (op W) a
-
-example : pullback₀ f = PresheafOfModules.pullback f.toRingCatSheafHom.hom := rfl
-example : adj₀ f = PresheafOfModules.pullbackPushforwardAdjunction f.toRingCatSheafHom.hom := rfl
-example : e f =
-    Localization.Lifting.iso (Modules.sheafify Y)
-      (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj)
-      (pullback₀ f ⋙ Modules.sheafify X) (Modules.pullback f) := rfl
 
 lemma sheafify_map_app_shUnit {Z : Scheme.{u}} {A A' : Z.PresheafOfModules} (g : A ⟶ A') (W : Z.Opens)
     (z : A.obj (op W)) :

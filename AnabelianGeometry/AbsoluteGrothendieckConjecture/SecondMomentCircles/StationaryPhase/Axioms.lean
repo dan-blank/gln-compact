@@ -1,2 +1,0 @@
-import ForMathlib.Compatibility.MemLp
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.Defs

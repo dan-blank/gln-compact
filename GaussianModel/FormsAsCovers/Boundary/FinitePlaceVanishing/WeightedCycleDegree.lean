@@ -49,9 +49,6 @@ theorem ofWeight_mem (w) : ofWeight π w ∈ labelled π := by
   refine ⟨⟨|B|, fun p => ?_⟩, w, by simp +contextual [ofWeight]⟩
   unfold ofWeight; split_ifs with h; exacts [(b _ (m p h)).trans (le_abs_self B), by simp]
 
-theorem weigh_eq (w) (b : Below u π.e) : weigh π.label w u = ofWeight π w * u := funext fun p => by
-  by_cases h : 0 < π.e p <;> simp [weigh, ofWeight, h, below_zero π b]
-
 variable (S) in
 structure IsBoundedDivisor (u : P → ℝ) : Prop where
   div : S.IsDiv u
@@ -157,17 +154,10 @@ include V
 theorem theta_add (a : IsBoundedDivisor S π u) (b : IsBoundedDivisor S π v) (x) : theta I π (u + v) x = theta I π u x + theta I π v x := by
   simp only [theta, I.add (a.proper V div_monomial) (b.proper V div_monomial), smul_add, sum_add_distrib]
 
-theorem theta_small (a : IsBoundedDivisor S π u) (s : Small S.chain (v - u)) (x) : theta I π v x = theta I π u x := by
-  simp only [theta, deg_small I (a.proper V div_monomial) s]
-
 def cycleMap : tame S π →ₗ[ℝ] E where
   toFun g := cycle I π g
   map_add' a b := by simp only [cycle, Submodule.coe_add, add_mul, theta_add I V (a.2 _) (b.2 _), sum_add_distrib]
   map_smul' r a := by simp [cycle, theta, I.smul r ((a.2 _).proper V div_monomial), smul_sum, smul_comm r]
-
-theorem cycle_congr (h : u ∈ tame S π) (s : Small S.chain ((v - u) * π.e)) : cycle I π v = cycle I π u :=
-  sum_congr rfl fun x _ => theta_small I V (h x) (s.of_le fun p => by
-    rw [← sub_mul]; simp only [Pi.mul_apply, abs_mul]; gcongr; exacts [part_nonneg x p, (part_le x p).trans inf_le_left]) x
 
 theorem deg_slide (a : IsBoundedDivisor S π u) (b : IsBoundedDivisor S π v) (o : 0 ≤ v) (w : g ∈ labelled π) (d : ∀ v ∈ l, S.IsDiv v) :
     I.deg (u ::ₘ (g * v) ::ₘ l) = I.deg ((g * u) ::ₘ v ::ₘ l) := by

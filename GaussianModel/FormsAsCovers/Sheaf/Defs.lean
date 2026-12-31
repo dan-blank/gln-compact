@@ -49,9 +49,6 @@ theorem isFin_val (V : Free 𝒜) : isFin _ ((𝔸.of R).obj ((Free.val M).obj V
 abbrev val : FreeComplex₂ 𝒜 ⥤ 𝔸.Mod R := (isFin _).lift ((bounded _).ι ⋙ large 𝔸 M) fun P =>
   bounded_le ((isFin _).inverseImage (large 𝔸 M)) (fun V => (isFin_val 𝔸 M V).of_iso (largeSingle 𝔸 M V).symm) _ P.2
 
-example : (val 𝔸 M).IsTriangulated := inferInstance
-example (g) : (twist 𝒜 g).IsTriangulated := inferInstance
-
 end FreeComplex₂
 
 variable {P D : Type*} [Category P] [Preadditive P] [HasFiniteBiproducts P] [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
@@ -62,8 +59,5 @@ abbrev Heart (s : Stability D) := s.Heart (-(π / 2))
 abbrev coh (Φ : P ⥤ D) (s : Stability D) : P ⥤ Heart s := Φ ⋙ Hall.cohomology s.toSlicing _
 
 abbrev Good.val (Φ : P ⥤ D) [Φ.Additive] (s : Stability D) : Formula P ⥤ Heart s := Formula.lift (coh Φ s)
-
-example (𝔸 : Axes 𝒯 r) (M : GrMod 𝒜 (GrMod 𝒯 (ModuleCat.{0} R))) [IsFinite 𝔸 M] (s : Stability (𝔸.Mod R)) :
-    PreservesFiniteLimits (Good.val (FreeComplex₂.val 𝔸 M) s) := inferInstance
 
 end FormsAsCovers.Sheaf

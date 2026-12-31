@@ -14,11 +14,4 @@ structure Interpolates (l : Filter P) (A : P → k.Sub Unit) (a δ : ℝ) (S : k
   le_rk : (a - δ) * (T.unit * T.width) ≤ rk S
   follows : ∀ᶠ x in l, On T.sitesᶜ (A x) ∧ rk (A x) = a ∧ exc S (T.K (α.about x) ⊔ A x) ≤ δ * (T.unit * α.mass)
 
-def pairKernel {I : Type} [Fintype I] (p : I → P × P') : k.Sub Unit :=
-  T.K 0 ⊓ T'.K 0 ⊓ univ.inf fun i => T.K (α.about (p i).1) ⊔ T'.K (α'.about (p i).2)
-
-def Semicontinuous (𝒩 : P → Filter P) (𝒩' : P' → Filter P') : Prop :=
-  ∀ (I : Type) [Fintype I] (p : I → P × P'), ∀ ε > 0, ∀ᶠ q in Filter.pi fun i => 𝒩 (p i).1 ×ˢ 𝒩' (p i).2,
-    rk (T.pairKernel T' α α' q) ≤ rk (T.pairKernel T' α α' p) + ε
-
 end Maass.Frame

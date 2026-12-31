@@ -9,6 +9,4 @@ structure IsProperSurface (A : Over (Spec (.of ℚ))) [GrpObj A] : Prop where
   connected : GeometricallyConnected A.hom
 def EndRealNeInt (A : Over (Spec (.of ℚ))) [GrpObj A] : Prop :=
   ∃ u : A ⨯ pt ℝ ⟶ A, prod.lift 1 (𝟙 _) ≫ u = 1 ∧ ∀ n : ℤ, u ≠ prod.fst ^ n
-def Main : Prop := ∀ (A : Over (Spec (.of ℚ))) [GrpObj A], IsProperSurface A →
-  PotentiallyAbelian A ∨ EndRealNeInt A → Modular A
 end AbelianSurfaceModularity

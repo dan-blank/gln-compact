@@ -122,9 +122,6 @@ theorem Extends.dist_le (h : P.Extends φ) (s : P.Spans F X e) : dist (F P) (φ 
 variable (all : ∀ ⦃ι : Type⦄ [Finite ι] (X : Ω.Sub ι), ∀ e > 0, ∃ F, P.Spans F X e)
 include all
 
-theorem Extends.unique (h : P.Extends φ) (k : P.Extends ψ) (X : Ω.Sub ι) : φ X = ψ X := eq_of_forall_dist_le fun e p =>
-  (all X (e / 10) (by linarith)).elim fun F s => by linarith [h.dist_le s, k.dist_le s, dist_triangle_left (φ X) (ψ X) (F P)]
-
 theorem IsSpecial.exists_extends [Complete Ω] (h : P.IsSpecial) : ∃ φ, P.Extends φ := by
   have t := tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   have this {ι : Type} [Finite ι] (X : Ω.Sub ι) : ∃ Y, rk Y = rk X ∧ (∀ {F e}, Flat F e → exc (F P) Y ≤ exc (F E.generic) X + e) ∧

@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Assembly.CuspForms.Main
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
-import ArtinConjecture.GaloisFields.LFunctions.IsobaricSums.DirichletSeriesPole
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.SphericalWhittaker
 import Functoriality.SmallRank.EllipticCurves.RealJInvariant.QuadraticCharacter
 set_option autoImplicit false

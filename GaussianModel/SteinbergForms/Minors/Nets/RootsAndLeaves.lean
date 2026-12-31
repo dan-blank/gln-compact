@@ -73,7 +73,6 @@ abbrev frame (a : ℕ) (i : κ) : Frame K 𝔾 Lam.Point := (B.A a).frame i
 
 abbrev sites : Set Site := ⋃ i, B.R.sites i
 
-theorem frame_mem (a i) : B.frame a i ∈ frames K := SteinbergForms.Lam.Framing.frame_mem _
 theorem countable : B.sites.Countable := Set.countable_iUnion B.R.countable
 theorem unit_eq (a i) : (B.frame a i).unit = (B.frame 0 i).unit := rfl
 theorem width_eq (l : a ≤ B.length) (i j) : (B.frame a i).width j = (B.frame 0 i).width j + a * ρ i j * (rate * B.w) := by

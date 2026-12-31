@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.TwistedMeans
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.AlmostOrthonormalBases
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Periods.ExponentialComparison
 noncomputable section
 namespace ArtinSoluble.C.Deep
@@ -10,8 +9,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {k c c' : ℕ} {x y t : BdRPlus p} {r r' 
 open Rec.ReciprocityPeriods (U U_mul U_mono pow_mem_U aD_mem_U_zero)
 
 def Bd (k c : ℕ) : AddSubgroup (BdRPlus p) := (U k 0).comap (.mulLeft ((p : BdRPlus p) ^ c))
-
-theorem theta_fD_eq_toCp (a : Qp p) : thD p (fD p a) = P.toPadicComplex₂ a := thetaBdR_algClosureToBdRPlus a
 
 def ex {R : Type} [CommRing R] (ι : Qp p →+* R) (t : R) (k : ℕ) (a : Qp p) : R := ∑ i ∈ .range k, ι (a ^ i / i !) * t ^ i
 

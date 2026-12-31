@@ -73,29 +73,7 @@ theorem Expands.re_eq (h : Expands G t) (h' : Expands G' t') (e : Agree t t') (h
   obtain ⟨-, C, h0, hC⟩ := h.compare h' e
   rwa [← hC s hs, sub_re, sub_eq_zero] at h0
 
-theorem skew_logDeriv {ε : ℂ} (h : Meromorphic Λ) (n : ε ≠ 0) (e : Λ =ᶠ[codiscrete ℂ] fun s => ε * conj (Λ (1 - conj s))) : Skew (logDeriv Λ) := by
-  refine ⟨h.logDeriv, (logDeriv_congr_nhdsNE (nhdsNE_le_codiscrete _ e)).trans (.of_forall fun s => ?_)⟩
-  refine (logDeriv_const_mul (f := mirror Λ) s ε n).trans ?_
-  simp [logDeriv_apply, deriv_mirror, mirror, neg_div]
-
 def Fits (t : ℕ → ℕ → ℂ) (m : ℤ) (x : ℝ) : Prop := ∃ G, Expands G t ∧ Tendsto (fun s => (s - 1) * G s) (𝓝[≠] 1) (𝓝 m) ∧ (G 10).re = x
-
-theorem Expands.fits (h : Expands (logDeriv Λ) t) (k : Meromorphic Λ) : Fits t (meromorphicOrderAt Λ 1).untop₀ (logDeriv Λ 10).re := by
-  refine ⟨_, h, ?_, rfl⟩
-  cases o : meromorphicOrderAt Λ 1 with
-  | top => exact tendsto_nhds_of_eventually_eq ((logDeriv_congr_nhdsNE (meromorphicOrderAt_eq_top_iff.1 o)).mono fun s e => by simp [e])
-  | coe n =>
-    obtain ⟨g, hg, g0, eq⟩ := (meromorphicOrderAt_eq_int_iff (k 1)).1 o
-    have c : ContinuousAt (logDeriv g) 1 := hg.deriv.continuousAt.div hg.continuousAt g0
-    have c : ContinuousAt (fun s => (s - 1) * logDeriv g s + n) 1 := by fun_prop
-    refine ((c.tendsto.mono_left nhdsWithin_le_nhds).mono_right (by simp)).congr' ?_
-    filter_upwards [logDeriv_congr_nhdsNE eq, nhdsWithin_le_nhds (hg.eventually_analyticAt.and (hg.continuousAt.eventually_ne g0)),
-      self_mem_nhdsWithin] with s e a ne
-    replace ne : s - 1 ≠ 0 := sub_ne_zero.2 ne
-    simp only [e, smul_eq_mul]
-    rw [logDeriv_fun_mul (f := fun s => (s - 1) ^ n) s (zpow_ne_zero _ ne) a.2 (.zpow (by fun_prop) (.inl ne)) a.1.differentiableAt, logDeriv_fun_zpow (by fun_prop),
-      show logDeriv (· - 1) s = (s - 1)⁻¹ by simp [logDeriv_apply]]
-    field_simp; ring
 
 theorem Fits.sub : Fits t m x → Fits t' m' x' → Fits (t - t') (m - m') (x - x') := fun ⟨_, h, l, e⟩ ⟨_, h', l', e'⟩ =>
   ⟨_, h.sub h', by simpa [mul_sub] using l.sub l', by simp [e, e']⟩

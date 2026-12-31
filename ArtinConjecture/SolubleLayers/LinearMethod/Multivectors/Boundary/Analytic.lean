@@ -107,11 +107,6 @@ theorem NearHol.holNear {f : Chars G C → A} (h : NearHol E f) : E.HolNear f :=
   have : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] ℂ_[p] C
   h.imp fun c h => Edge.HolAt.mono (c := c) h c.le_succ
 
-theorem NearBdd.eq_zero {f : Chars G C → A} (h : NearBdd E f) (δ : Chars G C)
-    (e : ∀ ξ, IsOfFinOrder ξ → ∃ᶠ n in atTop, ∀ ζ : Roots p C, f (E.θ ζ n * (δ * ξ)) = 0) : ∀ᶠ χ in E.near C, f χ = 0 := 
-  have : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] ℂ_[p] C
-  Edge.OverFun.eq_zero_of_θ ⟨h.1.holNear, h.2⟩ δ e
-
 theorem NearHol.eq_zero {f : Chars G C → A} (h : NearHol E f) (full : Blk.Full loc) (k : ℕ) (ζ : Roots p ℂ_[p])
     (e : E.Far fun n δ => (∀ v, High k ((E.θ ζ n * δ).comp (loc v))) → f (up C (E.θ ζ n * δ)) = 0) : ∀ᶠ χ in E.near C, f χ = 0 := by
   have : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] ℂ_[p] C

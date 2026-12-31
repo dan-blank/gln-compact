@@ -135,7 +135,4 @@ macro "is_test" : tactic => `(tactic| repeat' first
     | apply IsClosedTest.le_comap | apply IsClosedTest.sub_le | apply IsClosedTest.sub_eq | apply IsClosedTest.le | apply IsClosedTest.eq
   | positivity)
 
-example (Y : K.Sub κ) (m : Mat (κ ⊕ κ) κ) (g) : IsClosedTest fun B : ℕ → K.Sub κ => (∀ n : ℕ, 0 < n → B n ≤ B (n + 1) ∧ distMod n (B n) Y ≤ 1 / n) ∧
-    ((B 0).prod (perm g (B 1))).map m ≤ Y ∧ rk (B 2) = 2 * test 1 m ((B 0).prod Y) ∧ 1 ≤ exc (red (B 0)) (red Y) := by is_test
-
 end RankTwoForms.ValuedField

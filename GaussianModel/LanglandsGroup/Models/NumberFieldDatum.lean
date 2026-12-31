@@ -58,8 +58,6 @@ open GaussianFoundations.Ideles hiding Class
 open scoped IsMulCommutative
 variable {F : Type} [Field F] [NumberField F] {N : Ideal (𝓞 F)} {Y : Flow}
 
-instance instClassFields_gaussianModel : ClassFields := ⟨fun _ _ _ _ => Takagi.exists_classField⟩
-
 private def logs (q : Onto F Y) (n : ℕ) {C : Type} [AddCommGroup C] (ray : AddChar C Y) : AddSubmonoid (ArchOf F × C × Additive (Ideal (𝓞 F))) where
   carrier := {z | ∃ y, (y, z.2.2.toMul) ∈ spans F n ∧ q.map (expIdele F z.1) * ray z.2.1 = q.map y}
   zero_mem' := ⟨1, one_mem _, by simp⟩

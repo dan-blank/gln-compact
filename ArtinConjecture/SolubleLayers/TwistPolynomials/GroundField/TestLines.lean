@@ -40,24 +40,6 @@ theorem exists_mem_smul_eq_conj_smul (q : D.Probe) : ∃ n ∈ D.N, n • q.w = 
   obtain ⟨n, hn, e⟩ := q.c_fixes
   exact ⟨D.c * D.c * n, mul_mem D.c_sq hn, by rw [mul_assoc, mul_smul, Place.mem_D.mp e]⟩
 
-theorem exists_norm (h : Lines D D.K w c) : ∃ u : ι → Place p, Norm D u c ∧ ∀ i, w i ∈ (u i).prime D.K := by
-  classical
-  let _ : LinearOrder ι := IsWellOrder.linearOrder WellOrderingRel
-  have hc := h.invol (isFld_K D)
-  choose q hq using fun i hi => (h.line i).exists_probe_mem_prime_of_inert (isFld_K D) ((h.inert_iff i).mpr hi)
-  let u := fun i => if e : c i = i then (q i e).w else if i < c i then w i else D.c • w (c i)
-  have hu : ∀ i, u i ∈ (w i).prime D.K := fun i => by
-    simp only [u]; split_ifs
-    exacts [hq _ _, Place.mem_prime_self _ _, by simpa [hc i] using h.conj (c i)]
-  have hw : ∀ i, w i ∈ (u i).prime D.K := fun i => prime_eq (hu i) ▸ Place.mem_prime_self _ _
-  refine ⟨u, ⟨fun i => ?_, fun i j e => h.distinct i j (by rw [← prime_eq (hu i), ← prime_eq e]; exact hw j), fun i => ?_⟩, hw⟩
-  · obtain ⟨g, hg, e⟩ := hu i
-    exact e ▸ (h.line i).smul (D.setting_le_conjugationFixedField hg)
-  · rcases lt_trichotomy (c i) i with e | e | e
-    · exact ⟨_, D.c_sq, by simp [u, hc i, e, e.ne, e.ne', e.not_gt, mul_smul]⟩
-    · rw [e]; simpa [u, e] using exists_mem_smul_eq_conj_smul (q i e)
-    · exact ⟨1, one_mem _, by simp [u, hc i, e, e.ne, e.ne', e.not_gt]⟩
-
 variable (D) in
 def pairs (z : σ → Place p) : σ ⊕ σ → Place p := Sum.elim z fun s => D.c • z s
 
@@ -111,33 +93,6 @@ structure Test (z₀ : Place p) : Prop where
   K1 : C.φ z₀ ∈ D.K1
   inj : Function.Injective (D.ξ · (C.φ z₀))
   prod : ∀ k, ∏ j, D.ξ j (C.φ z₀) ≠ D.ξ k (C.φ z₀) ^ p
-
-theorem exists_test (hF : Bdd F) : ∃ z₀, Test C z₀ ∧ New F z₀ := by
-  obtain ⟨x, hx, h⟩ := Nine.exists_ξ_eq_pow D
-  have hp : p.Prime := Fact.out
-  have inj := injective_pow_iff_not_isOfFinOrder.mpr (not_isOfFinOrder_of_isMulTorsionFree hx)
-  obtain ⟨g, h1, he, hξ⟩ := h fun j => p * j.val + if j = 0 then 1 else 0
-  have a : ∀ i j, i ≠ j → D.ξ i g / D.ξ j g ≠ 1 := fun i j n e => n (ZMod.val_injective p (by
-    rw [div_eq_one, hξ, hξ] at e
-    have := congrArg (· / p) (inj e)
-    simpa only [Nat.mul_add_div hp.pos, apply_ite (· / p), Nat.div_eq_of_lt hp.one_lt, Nat.zero_div, ite_self, add_zero] using this))
-  have b : ∀ k, (∏ j, D.ξ j g) / D.ξ k g ^ p ≠ 1 := fun k e => by
-    simp only [div_eq_one, hξ, Finset.prod_pow_eq_pow_sum, ← pow_mul] at e
-    simpa using congrArg (Nat.cast : ℕ → ZMod p) (inj e)
-  obtain ⟨t, ht⟩ := exists_ne (1 : D.Γ)
-  obtain ⟨y, y1, ye, rfl⟩ := D.exists_toΓ_eq t
-  obtain ⟨n, n1, n2, n3⟩ := ((Nine.eventually_ne (g := D.toΓ g) (.inr ht)).and
-    ((Filter.eventually_all.mpr fun i => Filter.eventually_all.mpr fun j => Filter.eventually_all.mpr fun n =>
-      Nine.eventually_ne (z := D.ξ i y / D.ξ j y) (.inl (a i j n))).and
-    (Filter.eventually_all.mpr fun k => Nine.eventually_ne (z := (∏ j, D.ξ j y) / D.ξ k y ^ p) (.inl (b k))))).exists
-  have e : ∀ j, D.ξ j (g * y ^ n : D.GK) = D.ξ j g * D.ξ j y ^ n := fun j =>
-    (D.ξ_mul_K1 g.2 (pow_mem y1 n) j).trans (congrArg _ (congrArg Prod.fst (wt_pow j y1 n)))
-  simp only [div_pow, div_mul_div_comm, div_ne_one] at n2 n3
-  have hi : Function.Injective (D.ξ · (g * y ^ n : D.GK)) := fun i j h => by_contra fun n => n2 i j n (by simpa only [e] using h)
-  obtain ⟨z, l, hz, hn, z1, zξ, -⟩ := exists_line C (g := (g * y ^ n : D.GK)) (mul_mem h1 (pow_mem y1 n)) (by simp [he, ye])
-    ⟨(g * y ^ n).2, by rwa [← map_pow, ← map_mul] at n1⟩ hi hF
-  refine ⟨z, ⟨l, hz, z1, by simpa only [zξ], fun k => ?_⟩, hn⟩
-  simpa only [zξ, e, Finset.prod_mul_distrib, Finset.prod_pow, mul_pow, pow_right_comm _ n p] using n3 k
 
 structure Near (T : Set (Place p)) (γ : 𝔾 p) (v z : Place p) : Prop where
   line : Line D z

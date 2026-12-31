@@ -17,8 +17,6 @@ variable (h : r ≤ n) (hrj : r ≤ j) (h2 : 2 * r < n) (hjn : j < n)
 
 abbrev OrbitalBlockMatrix (n r : ℕ) := Matrix (Fin r ⊕ Fin (n - r)) (Fin r ⊕ Fin (n - r)) Q.x.K
 
-example : ProperSpace Q.x.K := inferInstance
-
 theorem c21 {A : Type} [TopologicalSpace A] (f : A → OrbitalBlockMatrix Q n r) (hf : Continuous f) (a : Fin (n - r)) (c : Fin r) :
     Continuous fun x => (f x).toBlocks₂₁ a c :=
   show Continuous fun x => f x (Sum.inr a) (Sum.inl c) from hf.matrix_elem _ _

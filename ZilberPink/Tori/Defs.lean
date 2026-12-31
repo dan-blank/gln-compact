@@ -1,5 +1,4 @@
 import Mathlib
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import ZilberPink.Modular.Reduction.Statement
 import ZilberPink.Modular.ModularTorusCounting.Statement
 
@@ -21,25 +20,11 @@ def HasNonzeroCoords {F ι : Type} [Field F] (x : ι → F) : Prop := ∀ i, x i
 def td (C : Type) {F ι : Type} [Field C] [Field F] [Algebra C F] (x : ι → F) : ℕ :=
   (ZilberPinkModular.rk C (Set.range x)).toNat
 
-def st {F ι : Type} (x : ℕ → ι → F) : ι → ZilberPinkModular.Z.Star F := fun i => Germ.ofFun fun m => x m i
-
 instance charZeroStar (F : Type) [Field F] [CharZero F] : CharZero (ZilberPinkModular.Z.Star F) :=
   charZero_of_injective_ringHom
     (RingHom.injective ((Germ.coeRingHom hyp).comp (Pi.constRingHom ℕ F) : F →+* ZilberPinkModular.Z.Star F))
 
-abbrev algS (C F : Type) [Field C] [Field F] [Algebra C F] : Algebra (ZilberPinkModular.Z.Star C) (ZilberPinkModular.Z.Star F) :=
-  (starHom (algebraMap C F)).toAlgebra
-
-def tdS (C : Type) {F ι : Type} [Field C] [Field F] [Algebra C F] (x : ℕ → ι → F) : ℕ :=
-  letI := algS C F
-  td (ZilberPinkModular.Z.Star C) (st x)
-
-def hS {F ι : Type} [Field F] [CharZero F] [Fintype ι] (x : ι → F) : ℝ := ∑ i, hgt (x i)
-
 def cj {F ι : Type} [Field F] [Algebra ℚ F] (σ : F ≃ₐ[ℚ] F) (x : ι → F) : ι → F := fun i => σ (x i)
-
-def dg {F ι : Type} [Field F] [Algebra ℚ F] (x : ι → F) : ℕ :=
-  Module.finrank ℚ (IntermediateField.adjoin ℚ (Set.range x))
 
 def B4 : Prop :=
   (∀ (C E E' ι : Type) [Field C] [Field E] [Field E'] [Algebra C E] [Algebra C E'] [Fintype ι]
@@ -76,17 +61,6 @@ def P3 : Prop :=
         ∃ σ ∈ H, σ ∈ Ideal.inertia (Om ≃ₐ[ℚ] Om) w.asIdeal ∧ cj σ (up u) ≠ up u) →
       ∑ v ∈ T, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤
         (Module.finrank ℚ F : ℝ) * (θ + 2 * (μ : ℝ) ^ 2 * (θ + 1))
-
-def P5 : Prop :=
-  ∀ (Om : Type) [Field Om] [NumberField Om] [IsGalois ℚ Om] (K : IntermediateField ℚ Om) (n μ : ℕ)
-    (s : Fin n → K) (θ : ℝ) (H : Subgroup (Om ≃ₐ[ℚ] Om)) (Ps : Finset ℕ), HasNonzeroCoords s → 0 ≤ θ → NuLe K s θ →
-    TameConjugateCondition (up s) θ → IntermediateField.adjoin ℚ (Set.range (up s)) = K → K.fixingSubgroup ≤ H →
-    ((fun σ => cj σ (up s)) '' (H : Set (Om ≃ₐ[ℚ] Om))).ncard ≤ μ →
-    (∀ p : ℕ, p.Prime → p ∉ Ps → Module.finrank ℚ K < p ∧ ∀ w : HeightOneSpectrum (𝓞 Om),
-      (p : 𝓞 Om) ∈ w.asIdeal → Ideal.inertia (Om ≃ₐ[ℚ] Om) w.asIdeal ≤ H) →
-    ∃ K1 : IntermediateField ℚ K, Module.finrank K1 K ≤ μ ∧
-      logRootDiscriminant K1 ≤ (Module.finrank ℚ K : ℝ) * ∑ p ∈ Ps, Real.log p ∧
-      logRootDiscriminant K ≤ (Module.finrank ℚ K : ℝ) * ∑ p ∈ Ps, Real.log p + μ * (θ + 2 * (μ : ℝ) ^ 2 * (θ + 1))
 
 def R2 : Prop :=
   ∀ (A B L : Type) [CommRing A] [CommRing B] [IsDomain B] [Field L] [IsAlgClosed L] [Algebra A B]

@@ -111,23 +111,5 @@ theorem push [DecidableEq ι] (x : V.Linear X t) (m : T ∈ V.frames i) : V.Line
     Γ_sup_const m (Hull.field_of_fieldOn (h.mem i)) (const_sup h.mem (by simp)) (indep_sup h.indep (by simp)) (a i) (by in_class), Lin.Sub.pow_unit] at e
   rw [← Finset.insert_compl_self i, Finset.sup_insert, update_self, Finset.sup_congr (g := A) rfl (by simp +contextual)]; order
 
-theorem hilbertOn_le (x : V.Linear (sys K B) t) (p : 0 ≤ a) {B'} (b : V.field B') :
-    V.hilbertOn .univ K B a ≤ V.hilbertOn .univ K B' a + (∏ i, (a i + t i)) * exc (K ⊓ B') B := by
-  obtain ⟨k, y, A, h, e⟩ := linear_iff.1 x
-  have := h.sectionRankOn_le (s := .univ) (N := ⊥) (B := K ⊓ B') p (Class.bot _) (by simp) (by inside)
-  rw [bot_sup_eq, excess_eq_rank_sub_rank_inf₂, inf_right_comm, ← e, inf_right_comm, ← excess_eq_rank_sub_rank_inf₂] at this
-  grw [sectionRankOn_mono (A := K ⊓ B' ⊓ B) (B := K ⊓ B) (by inside) (by inside) (by order)] at this
-  unfold hilbertOn; linarith
-
-theorem prod_nonneg (x : V.Linear X t) (p : 0 ≤ a) : 0 ≤ ∏ i, (a i + t i) := Finset.prod_nonneg fun i _ => add_nonneg (p i) (x.nonneg i)
-
-theorem hull_eq (x : V.Linear X t) (p : 0 ≤ a) (l : ∏ i, (a i + t i) ≤ Λ) : V.hull X a Λ = V.hilbert X a := by
-  obtain ⟨K, B, rfl⟩ := X.exists_rep
-  obtain ⟨k, y, -⟩ := linear_iff.1 x
-  have q := (x.prod_nonneg p).trans l
-  rw [hull_sys k y q, hilbert_sys k y]; congr 1
-  refine (hullOn_le_hilbertOn k q (by simpa)).antisymm (le_hullOn fun B' b => (x.hilbertOn_le p (Hull.field_of_fieldOn b)).trans ?_)
-  gcongr <;> simp
-
 end Linear
 end Maass.Product

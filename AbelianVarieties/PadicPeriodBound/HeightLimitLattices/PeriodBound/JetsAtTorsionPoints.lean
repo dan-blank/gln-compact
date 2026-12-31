@@ -71,21 +71,4 @@ structure Big (Δ : PolarisedTorusThetaData K g) {J : Type} [Fintype J] {j : J �
   dat : ∀ i, PDat Δ (S.L i) C c (ν i) (dp i) (S.H i) (S.N i) (S.T i) (m i)
 attribute [instance] Big.fin
 
-namespace Big
-open Setup Arena
-variable {Δ : PolarisedTorusThetaData K g} {J : Type} [Fintype J] {j : J → ℕ} {Cr : Carrier (g + g) j} {s : ℕ} {gap : ℝ} (E : Big Δ Cr s gap)
-structure Eye where
-  V : E.S.reg.tower.Sight
-  et : ∀ i, E.S.H₀ i ≤ V.s.et i
-  γ : ∀ i, V.P i → (ℂ ≃ₐ[K] ℂ)
-  σ_eq : ∀ i p x, V.σ i p x = γ i p ((E.dat i).ι x)
-  k : ∀ i, V.P i → E.S.G i
-  k_eq : ∀ i p, (k i p).1 = Aff.lin (Cr.θ _ (Δ.rho (E.S.N i) (γ i p))ᵀ)
-  a : (Matrix Cr.R Cr.R ℂ)ˣ
-  a_det : a.1.det = 1
-  a_eq : ∃ z : ℂ, a.1 = Cr.θ ℂ (Om' Δ) * diagonal (Function.update 1 (Cr.sp 0) z)
-variable {E}
-variable (E)
-end Big
-
 end HeightLimitLattices

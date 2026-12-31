@@ -197,10 +197,6 @@ theorem Pairs.mono (h : A.Pairs z) (p : B.pts ⊆ A.pts) (r : A.ring ≤ B.ring)
 theorem Pairs.closed (h : A.Pairs z) (P Q : Lat F.O F.K n) : A.Closed {s | (z s).Between P Q} :=
   ((spanned_const _).closed_le h.1 fun s => (z s).level_lower).inter (h.2.closed_le (spanned_const _) fun _ => rfl)
 
-theorem Pairs.closed_eq {w : S → Pair F k n} (h : A.Pairs z) (h' : A.Pairs w) : A.Closed {s | z s = w s} :=
-  ((h.1.closed_le h'.1 fun s => (w s).level_lower).inter (h.2.closed_le h'.2 fun s => (w s).level_upper)).congr fun _ _ =>
-    ⟨fun ⟨a, b⟩ => Pair.ext (Lat.eq_of_level_le a (by simp)) (Lat.eq_of_level_le b (by simp)), fun e => ⟨congr(($e).lower).le, congr(($e).upper).le⟩⟩
-
 theorem Pairs.finite (h : A.Pairs z) : ∃ I : Finset (Lat F.O F.K n), ∀ s ∈ A.pts, ∀ Q, (z s).LiesOnComponent₂ Q → Q ∈ I := by
   obtain ⟨M, a⟩ := h.1.bounded fun s => (z s).level_lower
   obtain ⟨P, b⟩ := (M.scale (-1)).exists_le_extend

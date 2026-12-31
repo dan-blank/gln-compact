@@ -38,13 +38,4 @@ structure Phi (v : AbsoluteValue ℂ ℝ) (q C : ℕ) where
     (.of fun a _ => (G Δ ^ (C * q * j) : ℂ[X]) * powerSeriesTransform Δ (Δ.f a))
 def Crys (p : ∀ {v q C}, Phi Δ v q C → Prop) : Prop := ∃ C, ∀ q v, C < q → Over q v → ∃ φ : Phi Δ v q C, p φ
 
-structure Fil (K : IntermediateField ℚ ℂ) (n : ℕ) where
-  β : Matrix (Fin n) (Fin n) ℂ
-  mem : ∀ a b, β a b ∈ K
-  unit : IsUnit β
-  h : Fin n → ℕ
-variable {Δ} in
-def Fil.Div (F : Fil K n) {v q C} (φ : Phi Δ v q C) : Prop := ∀ σ, Frob q v σ → ∀ j, ∑ b, F.h b < j →
-  (∀ a b, v ((φ.φ.top j * F.β.map σ) a b) ≤ (q : ℝ)⁻¹ ^ F.h b) ∧ v (φ.φ.top j).det = (q : ℝ)⁻¹ ^ ∑ b, F.h b
-
 end MumfordTateTateForms.T

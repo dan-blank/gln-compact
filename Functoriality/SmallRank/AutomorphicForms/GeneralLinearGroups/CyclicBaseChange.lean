@@ -1,6 +1,7 @@
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.ClassificationAndLFunctions
 import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.StrongMultiplicityOne
-import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.SymmetricSquare
+import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.SymmetricSquareIsobaric
+import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.Parameters
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.HeckeCharacter
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalNonvanishing
 open NumberField Filter Topology
@@ -45,24 +46,6 @@ theorem CycExt.cyclicExtensionNormCharacter_of_cycExt (gr : GlobRec) {k k' : Fld
     have cm (x y : Gal k) : ((x * y * x⁻¹ * y⁻¹ : Gal k) : G) ∈ Gal k' := (hξ _).1 (by
       rw [map_mul, map_mul, map_mul, map_inv, map_inv, mul_inv_cancel_comm, mul_inv_cancel])
     simpa only [Subgroup.coe_mul, Subgroup.coe_inv] using cm ⟨a, ha⟩ ⟨b, hb⟩
-open Lc Lt SymmetricPowerDeduction.Loc in
-theorem LiftInd.h (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (F : FlathTheorem) (B : T.LocalComponentsAdmissible) {k k' : Fld} [NumberField k] [NumberField k']
-    {n m r : ℕ} {π : Cusp k (Fin n)} {Pi : Fin r → Cusp k' (Fin m)} (H : LiftInd π Pi) : WLiftH π Pi := by
-  obtain ⟨β, rfl, o, B0, H⟩ := H
-  obtain ⟨B2, h2⟩ := GaloisRepresentationBasics.cof_ae (k := k') inferInstance (eventually_all.2 fun j => (F _ _ (Pi j)).unr)
-  refine ⟨B0 ∪ B2, fun Q hQ f => ?_⟩
-  obtain ⟨t, t', τ, ⟨g, q⟩, a, b, c⟩ := H Q hQ fun p hp => f p (by simp [hp])
-  have l := fun j => (B k' m (Pi j) (ptk k' Q hQ).v).1
-  have s := fun j => h2 Q hQ (fun p hp => f p (by simp [hp])) hQ j _ (l j)
-  choose y y1 _ y3 using fun j => hecke_ex W P (x := ptk k' Q hQ) (l j).1 (s j)
-  refine ⟨t, _, a, y1, c.trans ?_⟩
-  have u := hecke_sat W P (x := ptk k' Q hQ) g b
-  have e : ∑ i, rec' (ptk k' Q hQ) _ ((reidx (o i).symm.toEquiv ((Pi i).loc (ptk k' Q hQ).v)).tw 0) =
-      ∑ i, rec' (ptk k' Q hQ) _ ((Pi i).loc (ptk k' Q hQ).v) :=
-    Finset.sum_congr rfl fun i _ => (congrArg _ (AutomorphicComparison.tw_zero _)).trans (rec_reidx P _ (l i).1)
-  rw [← u.2, ← sup_unr u.1, (supp W P (x := ptk k' Q hQ) _ _ _ τ (fun i => good_reidx _ (l i).1) g q).trans
-    (congrArg sup e), sup_unr (AutomorphicComparison.unr_sum.2 fun i => (P.cas _ _ _ (l i).1).1 (s i))]
-  exact (map_sum (Multiset.mapAddMonoidHom _) _ _).trans (Finset.sum_congr rfl fun j _ => y3 j)
 variable (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (F : FlathTheorem) (B : T.LocalComponentsAdmissible) (gr : GlobRec)
 include W P F B gr
 end AutomorphicRepresentationsGL

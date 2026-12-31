@@ -52,10 +52,3 @@ end BaseChangeAndInduction
 
 end
 end
-section
-namespace BaseChangeAndInduction
-example : GammaComparisonOverExtensions → Glob → WeakLiftFormalProperties → P1 → AutomorphicTensorProduct.Places → WeakLiftNonSplitProperties := locN
-example : GammaComparisonOverExtensions → Glob → WeakLiftFormalProperties → P1 → AutomorphicTensorProduct.Places → SupercuspidalGlobalisation → BCw → AIw → LocBC2 := locBC2
-example : GammaComparisonOverExtensions → Glob → WeakLiftFormalProperties → P1 → AutomorphicTensorProduct.Places → SupercuspidalGlobalisation → BCw → AIw → LocalBaseChangeOfSupports := localBaseChange_of_gammaComparison
-end BaseChangeAndInduction
-end

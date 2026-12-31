@@ -108,10 +108,6 @@ private theorem sub_one {m : Mat K} {i j} : ‖(m - 1) i j‖ ≤ 1 ↔ ‖m i j
 theorem norm_le_one {h} (l : h ∈ Adelic.level B S N) (i j) : ‖s.mat h.1 i j‖ ≤ 1 :=
   sub_one.1 ((a.norm_sub_one_le l i j).trans (IsUltrametricDist.norm_natCast_le_one K N))
 
-theorem norm_det {h} (l : h ∈ Adelic.level B S N) : ‖(s.mat h.1).det‖ = 1 := (det_le (a.norm_le_one l)).antisymm <| by
-  have := mul_le_of_le_one_right (norm_nonneg (s.mat h.1).det) (det_le (a.norm_le_one (inv_mem l)))
-  rwa [← norm_mul, ← Matrix.det_mul, ← map_mul, h.mul_inv, map_one, Matrix.det_one, norm_one] at this
-
 theorem gl_mem_level {m : GL (Fin n) K} (h : ∀ i j, ‖m.1 i j‖ ≤ 1) (d : ‖m.1.det‖ = 1) (n : ‖(N : K)‖ = 1) : s.gl m ∈ Adelic.level B S N := by
   simp only [a.gl_mem_level_iff, n, sub_one]
   refine ⟨h, fun i j => ?_⟩

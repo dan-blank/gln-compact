@@ -3,26 +3,6 @@ import Mathlib
 section
 
 namespace Ultrapatching
-open IsLocalRing Filter
-
-variable (U : Ultrafilter ℕ)
-
-def IsLim {A : Type*} [CommRing A] (I : Ideal A) (a : ℕ → A) (x : A) : Prop :=
-  ∀ n, ∀ᶠ j in (U : Filter ℕ), x - a j ∈ I ^ n
-
-theorem IsLim.unique {A : Type*} [CommRing A] {I : Ideal A} [IsHausdorff I A] {a : ℕ → A}
-    {x y : A} (hx : IsLim U I a x) (hy : IsLim U I a y) : x = y := by
-  rw [← sub_eq_zero]
-  refine IsHausdorff.haus (I := I) inferInstance _ fun n => ?_
-  rw [SModEq.zero, smul_eq_mul, Ideal.mul_top]
-  obtain ⟨j, h2, h3⟩ := ((hx n).and (hy n)).exists
-  simpa using sub_mem h2 h3
-
-end Ultrapatching
-end
-section
-
-namespace Ultrapatching
 open MvPowerSeries IsLocalRing
 
 variable {σ A : Type*} [CommRing A] [Finite σ]
@@ -328,20 +308,4 @@ theorem Patched.finite (P : Patched O Rloc RS M b q g s) : Module.Finite (Patche
   exact ⟨fun i => P.ψ (c i), hc⟩
 
 end Ultrapatching
-end
-section
-
-universe u
-namespace Ultrapatching
-open IsLocalRing MvPowerSeries Matrix
-
-theorem IsCNL.ps {A : Type u} [CommRing A] [IsLocalRing A] (h : IsCNL A) {σ : Type} [Finite σ] :
-    IsCNL (MvPowerSeries σ A) :=
-  have := h.noeth
-  have := h.complete
-  have := h.finite
-  ⟨inferInstance, complete_ps, finite_residue_ps⟩
-
-end Ultrapatching
-
 end

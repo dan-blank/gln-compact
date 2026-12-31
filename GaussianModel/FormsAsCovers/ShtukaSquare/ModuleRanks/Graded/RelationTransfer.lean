@@ -1,7 +1,9 @@
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.Graded.Defs
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.Graded.ApproximateGeneratorBounds
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.Graded.SingleTranslates
-import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.ShtukaSquare
+import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.MatrixLowerBound
+import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.CoveringDimension
+import GaussianModel.FormsAsCovers.ShtukaSquare.ThickDiagonal.Orders
 
 noncomputable section
 namespace FormsAsCovers.Blur.ModuleRanks.Layer

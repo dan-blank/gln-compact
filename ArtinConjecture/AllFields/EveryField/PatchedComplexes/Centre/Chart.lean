@@ -27,8 +27,6 @@ theorem exists_isNorm (η : Polynomial R) (s : Fin N → R) : ∃ c, IsNorm η s
 theorem IsNorm.map {η} {s : Fin N → R} {c} (f : R →+* R') : IsNorm η s c → IsNorm (η.map f) (f ∘ s) (f c) := fun ⟨P, e, h⟩ =>
   ⟨P.map f, by rw [← e, MvPolynomial.map_eval], fun B _ g x => by simp only [MvPolynomial.eval₂_map, Polynomial.eval₂_map, h]⟩
 
-theorem IsNorm.eq {η} {x : Fin N → R} {c} : IsNorm η (esym x) c → c = ∏ i, (1 + η.eval (x i - 1)) := fun ⟨_, e, h⟩ => e.symm.trans (h R (.id R) x)
-
 theorem hk_eq_lmapDomain_of_central (J : Subgroup G) {z : G} (h : ∀ a, z * a = a * z) : Loc.hk R J J z = Finsupp.lmapDomain R R (z • ·) :=
   Finsupp.lhom_ext' <| QuotientGroup.mk_surjective.forall.2 fun x => LinearMap.ext_ring <| by simp [Loc.hecke_single₂, orbit_central J h, h]
 

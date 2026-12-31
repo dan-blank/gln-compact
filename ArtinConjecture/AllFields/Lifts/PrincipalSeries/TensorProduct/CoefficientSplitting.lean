@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFields.Lifts.PrincipalSeries.TensorProduct.CompactInduction
+import ArtinConjecture.AllFields.Lifts.PrincipalSeries.Defs
 noncomputable section
 namespace ArtinAllFields.GaloisLifts.Fn.TensorCompactInduction
 open ArtinAllFields.Cx Ch Topology

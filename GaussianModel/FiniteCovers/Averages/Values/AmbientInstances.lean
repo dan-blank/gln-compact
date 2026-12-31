@@ -13,6 +13,4 @@ instance : HasLieCurves S.T := S.hasLieCurves fun Z' _ q => by
   have := r.hasInfinity ⟨q.hom.comp ι, funext r.cls ▸ completes_cls i (P.eventually_good.mono fun p => (r.good_iff p).1), e⟩
   exact ⟨P.ι, r.energy ▸ P.noDiffusion⟩
 
-example : LieValues S.T ∧ LieThickStripFlagValues S.T := ⟨inferInstance, inferInstance⟩
-
 end FiniteCoverTheory.Stage

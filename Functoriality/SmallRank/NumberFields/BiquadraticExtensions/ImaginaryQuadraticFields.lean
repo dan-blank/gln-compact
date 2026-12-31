@@ -6,9 +6,6 @@ import Functoriality.SmallRank.ClassFieldTheory.LubinTate.IntegerRing
 import Functoriality.SmallRank.LocalFields.WeilGroup.ChangeOfField
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.ResidueDegrees
 section
-example : TotallyRealFunctoriality.V4 := TotallyRealFunctoriality.v4
-end
-section
 open NumberField Filter
 open scoped Classical Pointwise
 set_option linter.unusedVariables false

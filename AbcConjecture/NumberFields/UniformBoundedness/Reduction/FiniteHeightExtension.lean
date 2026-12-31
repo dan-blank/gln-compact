@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.UniformBoundedness.Reduction.Statements.RestrictionToSubfield
+public import AbcConjecture.NumberFields.UniformBoundedness.Defs
 
 @[expose] public section
 

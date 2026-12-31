@@ -1,5 +1,4 @@
 import ForMathlib.Field.Automorphism.Complex
-import ForMathlib.LinearAlgebra.MatrixPolynomial
 import ForMathlib.LinearAlgebra.Rank.Basic
 
 namespace Matrix

@@ -147,7 +147,6 @@ def Inv (v : Ω) : Prop := ∀ t, H.S t v = v
 
 def proj (L : Submodule F V) : End R Ω := ∑ x : L, H.ρ x
 lemma proj_apply (φ : Ω) : H.proj L φ = ∑ x : L, H.ρ x φ := by simp [proj]
-def Fixed (L : Submodule F V) (φ : Ω) : Prop := ∀ x ∈ L, H.ρ x φ = φ
 end Heis
 
 end ArtinSoluble.T.Weil

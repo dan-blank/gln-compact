@@ -11,19 +11,6 @@ variable {p N M : ℕ} [Fact p.Prime] {E : ArtinSoluble.ImagQuad p} {F : Fld E} 
   {R : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, Algebra ℤ_[p] (R j)]
   {n : ℕ} {Λ : Type} [CommRing Λ] [ArtinSoluble.CA.IsCNL Λ] [Algebra ℤ_[p] Λ] {P : GPt F n Λ} {e : Eig (n + 1) S Λ} {𝔭 𝔰 : Ideal Λ}
 
-variable (P e 𝔭 𝔰) in
-structure OnSheet : Prop where
-  f1 : F.F1
-  deep : S.IsDeep
-  large : S.Large
-  rep : IsRep S P
-  of : e.BelongsTo₂ P
-  seed : IsSeedAt S P 𝔰
-  prime : 𝔭.IsPrime
-  le : 𝔭 ≤ 𝔰
-  p_not : (p : Λ) ∉ 𝔭
-  ind : ∀ j, ∃ 𝔯 : Ideal Λ, 𝔯.IsPrime ∧ 𝔭 ≤ 𝔯 ∧ 𝔯 ≤ 𝔰 ∧ ∀ i, P.t i ∈ 𝔯 ↔ i ≠ j
-
 variable [IsLocalRing A] [IsNoetherianRing A] (x : StageRingProduct R →+* A) (φ : A →+* Λ)
 
 namespace Num

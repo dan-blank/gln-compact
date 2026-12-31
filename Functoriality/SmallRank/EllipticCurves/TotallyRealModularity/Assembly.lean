@@ -14,7 +14,6 @@ namespace TotallyRealModularity
 theorem setup : Setup := EllipticTateModule.setup_coh LocalLanglandsCorrespondence.Top.coh
 variable (L : Lift2)
 include L
-theorem main_of : Main := final ⟨setup, L⟩
 end TotallyRealModularity
 end
 section

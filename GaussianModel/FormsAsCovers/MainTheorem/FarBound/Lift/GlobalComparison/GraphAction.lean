@@ -77,8 +77,6 @@ namespace End
 variable (E : b.End e X)
 
 abbrev fst := E.near.fst ≫ b.cross (r + 1) E.F.1
-abbrev snd := E.near.snd ≫ b.cross (numbers r).b E.F.1
-
 abbrev comap (x : X' ⟶ X) (l : isoError x.f ≤ e) : b.End (2 * e) X' := by
   have e0 := E.near.nonneg; have : 0 ≤ graphActionConstant r := sq_nonneg _
   have l := (isoError_eq _).ge.trans l

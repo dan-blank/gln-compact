@@ -20,9 +20,6 @@ def push {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (μ : Dist p X) 
     Dist p Y :=
   μ ∘ₗ LocallyConstant.comapₗ ℂ_[p] T
 
-def BddInd {X : Type} [TopologicalSpace X] (ν : Dist p X) (R : ℝ) : Prop :=
-  ∀ f S, IsInd p f S → ‖ν f‖ ≤ R
-
 @[simp] theorem base_res_apply {X : Type} [TopologicalSpace X] (μ : Dist p X)
     (g f : LocallyConstant X ℂ_[p]) : res p μ g f = μ (g * f) := rfl
 

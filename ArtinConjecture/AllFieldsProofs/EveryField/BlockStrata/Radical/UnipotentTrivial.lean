@@ -1,5 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Induction.Main
-import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.Main
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.EvaluationAtOne
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.CongruenceStructure
+import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.RadicalOrbits
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Degree.Devissage
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Radical.CellAnnihilation
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Radical.Dilation

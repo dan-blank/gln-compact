@@ -19,7 +19,6 @@ structure ClassHypotheses : Prop where
   uex : ClosedSurfaceGroupGalois.Up.L0.MarkedGroupDataExist p
   upper_classesOfPoint : ClosedSurfaceGroupGalois.Up.L0.ClassesOfPoint p
 
-def R1_Of : Prop := ClassHypotheses p → NoUniversalUnramifiedNorm p → LevelEtaRankOne p
 def Pt_Of : Prop := ClassHypotheses p → SectionGivesBlock p
 
 end

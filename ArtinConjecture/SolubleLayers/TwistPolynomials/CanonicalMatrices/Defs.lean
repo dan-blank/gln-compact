@@ -32,9 +32,6 @@ def Rational (F : Set A) (G : Ker D A) (L : D.Layer) (Q : Finset D.Probe) : Prop
 
 variable (C : Ctx D)
 
-def big : Filter C.UnitValuedFunctions := .generate {U | ∃ (χ₀ : C.UnitValuedFunctions) (P : Finset D.Probe), C.Nice D.K χ₀ (fun q : D.Probe => q.w) ∧
-  U = {χ | C.Nice D.K χ (fun q : D.Probe => q.w) ∧ C.Dominates D.K (Setting.primesUnderProbes P) χ χ₀}}
-
 abbrev layerTwistPolynomial (χ : C.UnitValuedFunctions) (L : D.Layer) (Q : Finset D.Probe) : Bool → Finset (L.Places Q) → C.Ω :=
   C.P L.U C.inc χ fun z : L.Places Q => (L.marked z.1 z.2).w
 
@@ -43,11 +40,6 @@ abbrev groundTwistPolynomial (χ : C.UnitValuedFunctions) (Q : Finset D.Probe) :
 structure Solves (χ : C.UnitValuedFunctions) (G : Ker D C.Ω) (L : D.Layer) (Q : Finset D.Probe) : Prop extends Shape G L Q where
   poly : ∀ t, pminor (L.on Q (G t L)) = layerTwistPolynomial C χ L Q t
   base : ∀ t, pminor (L.block Q (G t L) 1) = groundTwistPolynomial C χ Q t
-
-def HasExp (χ : C.UnitValuedFunctions) (m : ℕ) (G : Ker D C.Ω) (L : D.Layer) (Q : Finset D.Probe) : Prop :=
-  L.Abelian → ∀ t b (η : L.Gal →* C.Oˣ) (k : ℕ), (∀ g, η g ^ p ^ k = 1) →
-    ∀ ν : C.UnitValuedFunctions, (∀ g : D.GK, ν g = η (L.toGal g) ^ m * D.branch C.O b g) →
-    pminor (L.block Q (G t L) fun g => C.inc (η g) * (L.branchGal b g : ℤ)) = groundTwistPolynomial C (χ * ν) Q t
 
 variable (X : Slice D) (S₀ : Set (Place p)) [IsFiniteZpModule p (D.T S₀)]
 

@@ -10,7 +10,6 @@ theorem scale_scale (p : 0 ≤ t) (s : ℝ) (ψ : Profile G) : t • s • ψ = 
 theorem scale_zero (t : ℝ) : t • (0 : Profile G) = 0 := by ext; simp
 theorem scale_sup (t : ℝ) (ψ φ : Profile G) : t • (ψ ⊔ φ) = t • ψ ⊔ t • φ := by ext; simp [mul_max_of_nonneg]
 theorem scale_about (t : ℝ) (ψ : Profile G) (g : G) : t • ψ.about g = (t • ψ).about g := by ext; simp
-theorem scale_translate (t : ℝ) (ψ : Profile G) (g : G) : t • g • ψ = g • t • ψ := rfl
 theorem scale_mono (t : ℝ) {ψ φ : Profile G} (l : ψ ≤ φ) : t • ψ ≤ t • φ := by rw [← sup_eq_right, ← scale_sup, sup_eq_right.2 l]
 
 end Maass.Divisor

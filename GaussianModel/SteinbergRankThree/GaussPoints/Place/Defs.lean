@@ -31,12 +31,6 @@ structure Place extends Frobenius.Prime W where
 
 attribute [instance] Place.tensor Place.valued
 
-theorem Place.red_θ (x : Place W σ) {ι : Type} [Finite ι] (X : K.Sub ι) : red (x.old (σ x.θ X)) = red (x.old X) := x.red_H x.θ_mem X
-
-variable (W σ) in
-def sound : Filter (Place W σ) := comap (·.p) atTop ⊓ ⨅ (X : K.Sub Unit) (Y : K.Sub Unit) (ε > (0 : ℝ)),
-  𝓟 {x | ∀ z, exc X Y ≤ exc (red (x.old (σ z X))) (red (x.old (σ z Y))) + ε}
-
 def Place.pairs (x : Place W σ) : Subgroup (Z × Addrˣ) := W.pairs ⊓ (Subgroup.zpowers x.θ).comap (.fst _ _)
 
 variable (𝓜 : Model W σ) (x : Place W σ)
@@ -102,8 +96,6 @@ abbrev B : Fibre 𝓢.V.const := { κ := 𝓢.M.Res, c := (Galois.Point.comp red
 def cm (y : CMPoint) : 𝓢.B.Rat where
   x := Galois.Point.comp red (𝓢.val y)
   const c := by obtain ⟨X, rfl⟩ := 𝓢.exists_const c; rw [c_const]; exact congrArg (fun X => red X) (𝓢.val_const _ X)
-
-theorem cm_apply {ι : Type} [Finite ι] (y) (A : 𝓢.F.Sub ι) : (𝓢.cm y).x A = red (𝓢.val y A) := rfl
 
 theorem _root_.SteinbergRankThree.Gauss.Place.frob_zero (x : Place W σ) {ι : Type} [Finite ι] (X : x.L.Sub ι) : x.frob 0 X = X :=
   (x.frob 0).toEmb.isometry.injective (x.frob_add 0 0 X).symm

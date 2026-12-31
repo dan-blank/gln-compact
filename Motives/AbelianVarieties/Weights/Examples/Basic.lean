@@ -48,12 +48,4 @@ end
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {d w : ℕ}
 
-structure IsExample (w : ℕ) (Q : ℕ → ℤ[X]) (ρ : AbsoluteGaloisGroupOfRationals →* Matrix (Fin d) (Fin d) ℚ_[ℓ]) : Prop where
-  continuous : Continuous ρ
-  unramified : ∀ᶠ p : ℕ in atTop, p.Prime → ∀ σ, IsInertia p σ → ρ σ = 1
-  charpoly : ∀ᶠ p : ℕ in atTop, p.Prime → ∀ σ, IsFrobenius p σ → (ρ σ).charpoly = (Q p).map (Int.castRingHom _)
-  monic (p) : (Q p).Monic
-  degree (p) : (Q p).natDegree = d
-  pure : ∀ᶠ p : ℕ in atTop, p.Prime → ∀ z ∈ ((Q p).map (Int.castRingHom ℂ)).roots, ‖z‖ = (p : ℝ) ^ (w / 2 : ℝ)
-
 end Weights.Examples

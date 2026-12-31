@@ -68,9 +68,6 @@ structure Absent (θ : Pl K × Fin N → Λ) (k : ℕ) : Prop where
     ∀ (M : Type) [AddCommGroup M] [Module Λ M] [Finite M], c.Kills M T k
 end Chr
 
-def CompactOpen (S : Finset (Pl K)) (A : ∀ v : Pl K, Subgroup (Fv K v)ˣ) : Prop :=
-  ∀ v ∈ S, IsCompact (A v : Set (Fv K v)ˣ) ∧ IsOpen (A v : Set (Fv K v)ˣ)
-
 variable (K N Λ) in
 abbrev Chars : Type := ∀ v : Pl K, Fin N → (Fv K v)ˣ →* Λ
 

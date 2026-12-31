@@ -19,7 +19,6 @@ structure Tr : Prop where
 variable (C L g s T) in
 def Inv : Prop := ∀ T' ψ, Tr L g s T T' ψ → ∀ e, Associated (C.I.Θ e false L T) (push _ ψ (C.I.Θ e false L T'))
 
-theorem sym_c (h : IsFld D L) : Sym D L D.c (-1) := ⟨h.1, Fld.nm_c_of_isFld h, .inr ⟨rfl, rfl⟩⟩
 namespace Sym
 variable (y : Sym D L g s)
 include y
@@ -164,43 +163,6 @@ end Sym
 
 section
 open Polynomial hiding C
-theorem of_roots {H : Polynomial C.X.Λ} {α : ZMod p → C.O} (h : H.map (algebraMap _ C.O) = ∏ i, (1 - Polynomial.C (α i) * X)) :
-    H.natDegree ≤ p ∧ H.coeff 0 = 1 ∧ algebraMap _ C.O (H.coeff p) = ∏ i, -α i ∧ ∀ β : ZMod p → C.O, (∀ i, α i * β i = 1) →
-      (H.reflect p).map (algebraMap _ C.O) = Polynomial.C (algebraMap _ C.O (H.coeff p)) * ∏ i, (1 - Polynomial.C (β i) * X) := by
-  have : ∀ J : Finset (ZMod p), (∏ i ∈ J, (1 - Polynomial.C (α i) * X)).natDegree ≤ J.card ∧
-      (∏ i ∈ J, (1 - Polynomial.C (α i) * X)).reflect J.card = ∏ i ∈ J, (X - Polynomial.C (α i)) := fun J => by
-    induction J using Finset.cons_induction with
-    | empty => simp
-    | cons i J _ ih =>
-      have d : (1 - Polynomial.C (α i) * X).natDegree ≤ 1 := by compute_degree
-      rw [Finset.prod_cons, Finset.prod_cons, Finset.card_cons, add_comm, reflect_mul _ _ d ih.1, ih.2]
-      exact ⟨natDegree_mul_le_of_le d ih.1, by simp⟩
-  specialize this .univ
-  rw [← h, Finset.card_univ, ZMod.card, natDegree_map_eq_of_injective C.injective, reflect_map] at this
-  have e : algebraMap _ C.O (H.coeff p) = ∏ i, -α i := by simpa [coeff_zero_prod] using congrArg (·.coeff 0) this.2
-  refine ⟨this.1, C.injective (by simpa [coeff_zero_prod] using congrArg (·.coeff 0) h), e, fun β k => ?_⟩
-  rw [this.2, e, map_prod, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [mul_sub, ← mul_assoc, ← map_mul, neg_mul, k]; simp; ring
-
-theorem H_c (hL : Reached D L) (nm : Fld.NormalisesLimitField L D.c) (hv : v ∉ D.pR) (hv' : D.c • v ∉ D.pR) {B : Type} [CommRing B] [Algebra C.X.Λ B] {a b : B} (ab : a * b = 1) :
-    Associated (aeval a (C.I.H L v)) (aeval b (C.I.H L (D.c • v))) := by
-  have unit : ∀ {H H' : Polynomial C.X.Λ}, H.coeff 0 = 1 → H.reflect p = Polynomial.C (H.coeff p) * H' → IsUnit (H.coeff p) := fun {H H'} h e =>
-    .of_mul_eq_one (H'.coeff p) (by simpa [h] using congrArg (·.coeff p) e.symm)
-  obtain ⟨α, hα⟩ := exists_roots' C hv
-  obtain ⟨-, h0, h1, h2⟩ := of_roots hα
-  have u := (unit h0 (C.I.laws.H_c v hv)).map (algebraMap _ C.O)
-  choose β hβ using fun i => ((IsUnit.neg_iff (α i)).1 ((IsUnit.prod_univ_iff (f := fun i => -α i)).1 (h1 ▸ u) i)).exists_right_inv
-  specialize h2 β hβ
-  rw [C.I.laws.H_c v hv, Polynomial.map_mul, map_C, (u.map Polynomial.C).mul_right_inj] at h2
-  obtain ⟨d, k0, -, k2⟩ := of_roots (roots hL hv hα)
-  have e : (C.I.H L v).reflect p = Polynomial.C ((C.I.H L v).coeff p) * C.I.H L (D.c • v) := Polynomial.map_injective _ C.injective (by
-    rw [Polynomial.map_mul, map_C, roots hL hv' h2, Place.Aux.resDeg_conj nm, Place.Aux.resDeg_conj (Fld.nm_of_mem_Kc₂ D.conjugation_mem_conjugationFixedField)]
-    exact k2 _ fun i => by rw [← mul_pow, hβ, one_pow])
-  let _ : Invertible a := ⟨b, by rwa [mul_comm], ab⟩
-  rw [aeval_def, ← eval₂_reflect_mul_pow _ a p _ d, e, eval₂_mul, eval₂_C]
-  exact (associated_mul_unit_left _ _ ((isUnit_of_invertible a).pow p)).trans (associated_unit_mul_left _ _ ((unit k0 e).map _))
-
 theorem aeval_ne_zero {A G : Type} [CommRing A] [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] {a : G} (h : ¬ IsOfFinOrder a)
     {P : A[X]} (h0 : P.coeff 0 ≠ 0) : aeval (of A a) P ≠ 0 := fun e => by
   choose U hU using fun n : ℕ => not_forall.1 fun k : ∀ O : OpenSubgroup G, a ^ (n + 1) ∈ O =>
@@ -212,68 +174,7 @@ theorem aeval_ne_zero {A G : Type} [CommRing A] [CommGroup G] [TopologicalSpace 
   rw [Finset.sum_eq_zero fun n hn => by simp [hV n hn], zero_add] at this
   exact h0 this
 
-theorem Inv.remove (hL : IsFld D L) (hT : IsLevel L T) (hR : D.R ⊆ T) (hv : v ∉ T) (dp : v.IsDeep L) (fr : v.IsFrob L x)
-    (inf : ¬ IsOfFinOrder (cl L.toSubgroup T x)) (h : Inv C L D.c (-1) (T ∪ v.prime L)) : Inv C L D.c (-1) T := fun T' ψ t e => by
-  have y := sym_c hL
-  have := System.zpFinite hT
-  obtain ⟨Ψ, t'⟩ := y.exists_tr (T := T ∪ v.prime L) (T' := T' ∪ (D.c • v).prime L) fun u => or_congr (t.mem u)
-    ⟨fun h => Fld.tr (Fld.sy (Fld.cc hL u)) (Fld.tr (y.nm.prime h) (Fld.cc hL v)), y.nm.prime⟩
-  have low : ∀ {T v x}, IsLevel L T → D.R ⊆ T → v ∉ T → v.IsDeep L → v.IsFrob L x → v ∉ D.pR ∧
-      System.lower L.toSubgroup C.X.Λ Set.subset_union_left (C.I.Θ e false L (T ∪ v.prime L)) = aeval (of C.X.Λ (cl L.toSubgroup T x)) (C.I.H L v) * C.I.Θ e false L T := by
-    intro T v x hT hR hv dp fr
-    have sub := Set.union_subset hT.2 hR
-    refine ⟨fun k => hv (sub k), ((C.I.normRel e L hL.1.le_K hL.1).lower_eq T hT sub v hv x fr).trans (congrArg (· * _) ?_)⟩
-    simp [System.euler, sys_H _ dp.1.not_mem_pPlaces fr, Setting.eulerPoly, Setting.branch, D.sqrtEps_eq_one (g := ⟨x, hL.1.le_K fr.1⟩) (dp.2 ⟨fr.mem_D, fr.1⟩)]
-  obtain ⟨n, l⟩ := low hT hR hv dp fr
-  obtain ⟨n', l'⟩ := low (y.level t hT) (y.R_sub t hR) (mt (t.mem v).1 hv) (dp.conj y.nm) (fr.conj y.nm)
-  have sq : (Cl.map le_rfl Set.subset_union_left).comp Ψ = ψ.comp (Cl.map le_rfl Set.subset_union_left) :=
-    y.ext fun x hx => by simp [t.eq x hx, t'.eq x hx]
-  have a := (h _ _ t' e).map (System.lower L.toSubgroup C.X.Λ Set.subset_union_left)
-  rw [l, push_push, sq, ← push_push, l', map_mul, ← aeval_algHom_apply, push_of, t.eq x fr.1] at a
-  obtain ⟨u, hu⟩ := a.trans ((H_c (a := of C.X.Λ (cl L.toSubgroup T x)) hL.1 y.nm n n' (by rw [← map_mul]; simp)).symm.mul_right _)
-  rw [mul_assoc] at hu
-  refine ⟨u, (mul_cancel_left_mem_nonZeroDivisors (Iwasawa.IsPrimitive.mem_nonZeroDivisors ?_)).1 hu⟩
-  rintro ⟨m, hm⟩
-  refine aeval_ne_zero (p := p) inf (P := (C.I.H L v).map (IsLocalRing.residue _) ^ m) ?_ ?_
-  · rw [← constantCoeff_apply, map_pow]; simp [(of_roots (roots hL.1 n (exists_roots' C n).choose_spec)).2.1]
-  · rw [← hm, map_pow, map_aeval_eq_aeval_map (φ := IsLocalRing.residue C.X.Λ) (RingHom.ext fun _ => by simp)]; simp
 end
 
-theorem exists_inv (hL : IsFld D L) (hχ : C.IsChar L χ) (nd : C.Nondeg L χ) (hT : IsLevel L T) (hR : D.R ⊆ T)
-    (dp : ∀ v ∈ T, v ∉ pPlaces p → v.IsDeep L) : ∃ Q, IsPrimeSet L Q ∧ (∀ v ∈ Q, C.Moves L χ v) ∧ Inv C L D.c (-1) (T ∪ Q) := by
-  have y := sym_c hL
-  obtain ⟨U, hU, le, dp⟩ : ∃ U, IsCStablePrimeSet D L U ∧ T ⊆ U ∧ ∀ v ∈ U, v ∉ pPlaces p → v.IsDeep L :=
-    ⟨_, CharacterDominance.cSet_sym hL hT.1, fun _ => .inl, fun v a n => a.elim (dp v · n) fun a => by
-      simpa [mul_smul] using ((dp _ a (by simpa using n)).conj y.nm).smul (inv_mem (CharacterDominance.cc hL))⟩
-  obtain ⟨F, hF, sub, -⟩ := Fld.exists_level hU.finite
-  obtain ⟨Q, hQ, o, k⟩ := CharacterDominance.exists_aux hL (χ := fun _ : Unit => χ) (fun _ => ⟨hχ, nd⟩) hF
-  have hV := CharacterDominance.cSet_union hU hQ
-  have hW := hT.union hQ.1
-  refine ⟨Q, hQ.1, fun v h => (k v h).2.2.2 (), System.prime_induction (hV.1.diff hW.stable)
-    (P := fun Y => Inv C L D.c (-1) (T ∪ Q ∪ Y) → Inv C L D.c (-1) (T ∪ Q)) (by simp) (fun Y _ hY v hv nY ih h => ih ?_) ?_⟩
-  · have vU : v ∈ U := hv.1.resolve_right (hv.2 ∘ .inr)
-    obtain ⟨x, fr⟩ := v.exists_isFrob L
-    rw [← Set.union_assoc] at h
-    refine h.remove hL (hW.union hY) (fun _ h => .inl (.inl (hR h))) (·.elim hv.2 nY) (dp v vU fun h => hv.2 (hW.2 h)) fr fun fin => ?_
-    obtain ⟨f, f0, f1⟩ := v.exists_unramChar L
-    obtain ⟨a, ha, e⟩ := CharacterDominance.extend o (sub vU) f
-    obtain ⟨G, hG⟩ := Cl.exists_lift (S := T ∪ Q ∪ Y) (fun z n => by
-      obtain ⟨O, h⟩ := not_forall.1 (mt (Setting.Aux.eq_one_of_forall_mem (p := p)) n)
-      exact ⟨O, h, IsFiniteZpModule.exists_pow_mem O⟩) ha.hom fun u n z hz => show a z = 0 by
-        by_cases m : u ∈ v.prime L
-        · obtain ⟨g, hg, rfl⟩ := m
-          rw [Place.mem_I_smul] at hz
-          rw [← ha.conj (inv_mem hg) z.2, inv_inv, e _ ⟨v.I_le_D hz, L.toSubgroup.mul_mem (mul_mem (inv_mem hg) z.2) hg⟩]; exact f0 _ hz
-        · exact ha.unr u (·.elim m fun h => n (.inl (.inr h))) z hz z.2
-    have : G (cl L.toSubgroup _ x) = 1 := (G.toMonoidHom.isOfFinOrder fin).eq_one'
-    rw [cl_of_mem fr.1, hG] at this
-    exact one_ne_zero (α := ℤ_[p]) (((e x ⟨fr.mem_D, fr.1⟩).trans (f1 _ fr)).symm.trans this)
-  rw [Set.union_diff_cancel (Set.union_subset_union_left _ le)]
-  intro T' ψ t e
-  obtain rfl : T' = U ∪ Q := Set.ext ((MulAction.surjective D.c).forall.2 fun v => (t.mem v).trans (CharacterDominance.c_mem_iff hL hV).symm)
-  refine (C.I.fe e L hL _ (fun _ => (CharacterDominance.c_mem_iff hL hV).1) ⟨⟨hV.1, fun _ h => .inl (le (hT.2 h))⟩, fun _ h => .inl (le (hR h)), hV.2,
-    fun v a n => a.elim (dp v · n) fun a => (k v a).2.1⟩).trans (.of_eq (congrArg (push _ · _) (y.ext fun x hx => ?_)))
-  rw [t.eq x hx, zpow_neg_one, ← System.cl_conj (K := L.toSubgroup) (CharacterDominance.cc hL) x]
-  exact congrArg (·⁻¹) ((Cl.conj_cl _ _ ((y.nm x).2 hx)).trans (by simp [mul_assoc]))
 end Calc
 end ArtinSoluble.G

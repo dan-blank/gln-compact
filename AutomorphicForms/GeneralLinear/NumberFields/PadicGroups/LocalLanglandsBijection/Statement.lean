@@ -78,8 +78,4 @@ structure IsGlobal (R : Family) (par : Map v t) : Prop where
 
 def Result : Prop := ∀ (K : Type) [Field K] [NumberField K] (R : Family), GoodFieldModel.GoodField K → GoodFieldModel.IsRecAt K R →
   ∀ (p : Nat.Primes) (t : K →+* PadicAlgCl p) v, PlaceOf t v → ∃ par : Map v t, IsBijection par ∧ IsGlobal R par
-def EveryField : Prop := ∀ (p : Nat.Primes) (F : IntermediateField ℚ_[p] (PadicAlgCl p)), FiniteDimensional ℚ_[p] F →
-  ∃ (K : Type) (_ : Field K) (_ : NumberField K) (v : Pl K) (ι : kv v →+* PadicAlgCl p), Topology.IsEmbedding ι ∧ Set.range ι = F ∧ PlaceOf (ι.comp (algebraMap K (kv v))) v ∧
-    ∃ (N : Type) (_ : Field N) (_ : NumberField N) (_ : Algebra K N), IsGalois ℚ N ∧ Group.IsSolvable Gal(N/ℚ)
-
 end GeneralLinearForms.LocalBijection

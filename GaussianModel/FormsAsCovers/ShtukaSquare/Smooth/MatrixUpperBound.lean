@@ -54,20 +54,6 @@ theorem Space.Uniform.generate {Y : Space R} (hom : Y.Uniform 𝔾 C) (sym : Y.S
 variable (sym : Y.Symmetric 𝔾) (strong : Y.Strong 𝔾) (hom : Y.Uniform 𝔾 C) (M : Y.Quotient)
 include sym strong hom
 
-theorem exists_generators (ample : Y.Ample) (pa : 0 < a) (p : 0 < t) (q : 0 < ε) :
-    ∃ S : Finset (sec R a), ∀ g : 𝔾, M.G (M.Γ (a + t)) (⨆ σ : S, M.im (g • σ.1.1) t) ≤ .ofReal ε := by
-  obtain ⟨η, pη, small⟩ := exists_pos_mul_lt q |M.mult|
-  obtain ⟨S, l⟩ := exists_finset_near Y.G (Y.finite _) ((hom.generate sym ample pa p).trans_lt (ENNReal.ofReal_pos.2 pη))
-  suffices ∀ (ι : Type) [Fintype ι] (s : ι → R), (∀ i, s i ∈ sec R a) → (Y.G (Y.Γ (a + t)) (⨆ i, Y.im (s i) t)).toReal < η →
-      ∀ g : 𝔾, M.G (M.Γ (a + t)) (⨆ i, M.im (g • s i) t) ≤ .ofReal ε from ⟨S, this S (fun σ => σ.1.1) (fun σ => σ.1.2) (ENNReal.toReal_lt_of_lt_ofReal l)⟩
-  intro ι _ s m l g
-  have z := (Y.G (Y.Γ (a + t)) (⨆ i, Y.im (s i) t)).toReal_nonneg
-  rw [Y.len_quot (iSup_le fun i => Y.im_le (m i) t)] at l z
-  have x := M.len_eq (s := (g • s ·)) (w := fun _ => a) (a + t) fun i => sym.sec g (m i)
-  rw [strong.len g (w := fun _ => a) _ m, add_sub_cancel_left] at x
-  rw [ENNReal.le_ofReal_iff_toReal_le (M.ne_top le_rfl) q.le, M.len_quot (iSup_le fun i => M.im_le (sym.sec g (m i)) t), M.len_Γ, x, ← mul_sub]
-  exact (mul_le_mul (le_abs_self _) l.le z (abs_nonneg _)).trans small.le
-
 theorem mean_upper_family {m : γ → Ω → R} {f : κ → Ω → R} {v : κ → ℝ} (gen : ∀ k ω, m k ω ∈ sec R w) (rel : ∀ k ω, f k ω ∈ sec R (v k)) (pos : 0 < t) (le : C * t ≤ T)
     (count : Y.G (⨆ k, (Y.Γ t).map (column _ _ (m k))) (⨆ k, (Y.Γ (w + t - v k)).map (column _ _ (f k))) < .ofReal (r * Y.len (Y.Γ t))) (pε : 0 < ε) :
     InMean (fun g : 𝔾 => M.G (⨆ k, (M.Γ T).map (column _ _ (g • m k)))
@@ -99,18 +85,5 @@ theorem mean_upper_family {m : γ → Ω → R} {f : κ → Ω → R} {v : κ �
   refine (h.mul _).mono (fun g => (eq M.toSpace g T fun i j _ => M.const (const i j)).le) ?_
   rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul pI.le]
   exact le_of_eq (congrArg _ (by field_simp))
-
-theorem exists_upper_span {m : γ → R} (gen : ∀ k, m k ∈ sec R w) (pos : 0 < t) (le : C * t ≤ T) (count : Y.len (⨆ k, Y.im (m k) t) < r * Y.len (Y.Γ t)) (pε : 0 < ε) :
-    ∃ g : 𝔾, M.G (⨆ k, M.im (g • m k) T) (M.Z (w + T)) ≤ .ofReal (r * M.size T + ε) := by
-  have eq (Y : Space R) (m : γ → R) (X Z) : Y.G (⨆ k, Submodule.map (column _ _ fun _ : Unit => m k) X) (⨆ k, Submodule.map (column _ _ fun _ : Unit => m k) Z) =
-      Y.G (⨆ k, Y.times (m k) X) (⨆ k, Y.times (m k) Z) := by
-    rw [← Y.G.map_eq (f := LinearMap.pi fun _ : Unit => .id) (fun _ _ h => congrFun h ()) (⨆ k, Y.times _ X)]
-    simp only [Submodule.map_iSup, Space.times, ← Submodule.map_comp]; rfl
-  obtain ⟨g, h⟩ := InMean.exists_le <| mean_upper_family sym strong hom M (m := fun k (_ : Unit) => m k) (f := Empty.elim) (v := 0) (r := r) (fun k _ => gen k) (·.elim) pos le (by
-    have := eq Y.toSpace m (Y.Γ t) ⊥
-    simp only [Space.times.eq_1 _ _ ⊥, Submodule.map_bot, iSup_bot] at this
-    rwa [iSup_of_empty (ι := Empty), this, ENNReal.lt_ofReal_iff_toReal_lt (Y.ne_top (iSup_le fun k => Y.im_le (gen k) t))]) pε
-  rw [iSup_of_empty (ι := Empty), bot_sup_eq] at h
-  exact ⟨g, (M.G.anti_right (iSup_le fun k => M.times_le.2 fun _ => M.stable (sym.sec g (gen k)))).trans ((eq M.toSpace (g • m ·) ..).ge.trans h)⟩
 
 end FormsAsCovers.Blur

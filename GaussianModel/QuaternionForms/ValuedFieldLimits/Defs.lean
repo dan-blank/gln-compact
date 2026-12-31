@@ -44,8 +44,6 @@ namespace Family
 variable {κ : Type*} {α : κ → Type*} [∀ i, MulAction 𝔖 (α i)] {x : ∀ i, α i} {S : Set Site} {γ : Type*} [MulAction 𝔖 γ] {z : γ}
 
 theorem lies_apply (l : Lies S x) (i) : Lies S (x i) := l.of fun _ e => congrFun e i
-theorem apply_apart (h : x ⫫ z) (i) : x i ⫫ z := h.of fun _ e => congrFun e i
-
 theorem lies_of_countable (c : S.Countable) (l : ∀ i, Lies S (x i)) : Lies S x :=
   ⟨S, subset_rfl, c, fun _ f => funext fun i => (l i).fixed f⟩
 

@@ -316,41 +316,4 @@ theorem Standard.bar_of {I J} (h : Standard c) (p : Paired c I J) (z : 0 ≤ ρ)
       exacts [h.survives_of_survives_succ_of_cubeUpto_lt (j := ⟨m, lt⟩) (ih (by omega)) (by linarith [hi _ ⟨_, ⟨j, le⟩, rfl⟩]), p.alive j (ih (by omega))]
   exact ⟨a, b, strictMono_cubeUpto.le_iff_le.1 (by linarith), B _ le_rfl, A k k.2.le le_rfl, by linarith⟩
 
-theorem Standard.period (h : Standard c) (s) : cubeUpto c (c.fwd.scale 2⁻¹ s) = cubeUpto c s + c.anomaly 2 := by
-  have half (x : 𝔸) : ((2⁻¹ : ℚ) • x).2 ∈ Zhat ↔ x.2 ∈ multiples 2 := (mem_multiples_iff two_ne_zero).symm
-  have odd (x : 𝔸) : x.2 ∈ Zhat → ((1 + x).2 ∈ multiples 2 ↔ x.2 ∉ multiples 2) := fun i => by
-    obtain ⟨m, a⟩ := exists_int_sub_mem (mem_multiples_one.2 i) two_ne_zero
-    have e (k : ℤ) : k + x.2 ∈ multiples 2 ↔ 2 ∣ k + m := by
-      rw [← add_mem_cancel_right (neg_mem (show _ ∈ multiples 2 from by simpa using a : x.2 - m ∈ _)),
-        show k + x.2 + -(x.2 - m) = algebraMap ℚ 𝔸f (k + m : ℤ) by simp, algebraMap_mem_multiples]
-      exact exists_congr fun _ => by rw [eq_comm]; norm_cast
-    have := e 0; have := e 1; simp_all; omega
-  have lev {S} (c : Continuous S) : Level fun x : 𝔸 => lift S ((2⁻¹ : ℚ) • x) := by
-    refine ⟨(level_lift c).1.comp (continuous_const_smul _), fun a => by_contra fun z => a (int_of_even ((half _).1 (lift_ne_zero.1 z).1)), fun {x y} a => ?_⟩
-    classical exact if_congr (by simpa only [half, Prod.snd_sub, sub_add_cancel] using add_mem_cancel_left (y := y.2) (mem_null.1 a).2) (by simp [sub_eq_zero.1 (mem_null.1 a).1]) rfl
-  have L := lev Real.smoothTransition.continuous
-  have L' := L.shift (y := 1) (one_mem _)
-  have T : Tile fun x => lift chi ((2⁻¹ : ℚ) • x) := by
-    refine ⟨fun x => lift Real.smoothTransition ((2⁻¹ : ℚ) • x) + lift Real.smoothTransition ((2⁻¹ : ℚ) • (1 + x)),
-      ⟨⟨L.1.add L'.1, fun a => by rw [L.int a, L'.int a, add_zero], fun a => by rw [L.congr a, L'.congr a]⟩, 2, fun x i => ?_⟩, funext fun x => ?_⟩
-    · have a := half x; have b := (half _).trans (odd x i)
-      by_cases e : x.2 ∈ multiples 2 <;> simp only [e, not_true, not_false_iff, iff_true, iff_false] at a b <;> simp only [lift, a, b, ↓reduceIte] <;>
-        constructor <;> intro l <;> simp [Rat.smul_def, Real.smoothTransition.zero_iff_nonpos] <;> linarith
-    dsimp only
-    rw [show (2⁻¹ : ℚ) • (1 + (1 + x)) = 1 + (2⁻¹ : ℚ) • x by module, add_comm, add_sub_add_right_eq_sub]
-    generalize (2⁻¹ : ℚ) • x = x
-    by_cases i : x.2 ∈ Zhat <;> simp [lift, i, chi, add_mem_cancel_left (one_mem Zhat)]
-  have := h.upto_eq (s := s) (k := n) (φ := shrink 2⁻¹ (cube n)) (F := fun _ x => lift chi ((2⁻¹ : ℚ) • x)) (fun x => by rw [shrink_apply (by simp), cube_apply]; rfl)
-    (fun _ m => ?_) ⟨fun _ => T.nice, fun _ => T⟩ (hasIntegerLeadingCoords_of_le le_rfl)
-  · rw [← this, c.upto_shrink (by simp), anomaly_inv]; simp [cubeUpto]
-  split_ifs with e
-  · simp [e, lift]
-  by_contra z
-  obtain ⟨a, b⟩ := lift_ne_zero.1 z
-  obtain ⟨k, f⟩ := algebraMap_mem_multiples (r := m).1 (by simpa using (half _).1 a)
-  obtain rfl : 2 * k = m := mod_cast f
-  have := isEvenBump_chi.lt b
-  simp [Rat.smul_def] at this
-  exact e (by rw [Int.abs_lt_one_iff.1 (mod_cast this : |k| < 1)]; rfl)
-
 end FormsAsCovers.Boundary.Lower

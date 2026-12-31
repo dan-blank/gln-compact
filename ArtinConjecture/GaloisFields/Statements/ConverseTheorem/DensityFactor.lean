@@ -14,18 +14,6 @@ def E7 {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [N
   (∏ a, eps Tw i (c.2.1 a) (line M t a)) * ContinuedMean (W0 T Tw n gc) (th R) i (mon T Tw n gc i μ) c.2.1 (line M t)
 
 
-section hyb
-variable {k : Fld} [NumberField k] [IsCMField k]
-structure FreeLocalData (g : GlobalChoices k) (n : ℕ) where
-  Φs : ∀ v h, Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qs v h).x.K → ℂ
-  Φi : ∀ v h, Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qi v h).x.K → ℂ
-variable {g : GlobalChoices k} {n : ℕ}
-def FreeLocalData.Φ (D : FreeLocalData g n) (s : RamanujanSelberg.G k (2 * n + 1)) : ℂ := ∏ᶠ v, if h : (places k).split v then D.Φs v h (cpt (g.Qs v h).w s).val
-  else D.Φi v h (cpt (g.Qi v h).w s).val
-def FreeLocalData.mix (P : Finset (places k).V) (D D' : FreeLocalData g n) : FreeLocalData g n :=
-  ⟨fun v h => if v ∈ P then D.Φs v h else D'.Φs v h, fun v h => if v ∈ P then D.Φi v h else D'.Φi v h⟩
-end hyb
-
 section conc
 variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
 

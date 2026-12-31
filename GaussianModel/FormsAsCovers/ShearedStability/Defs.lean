@@ -69,6 +69,4 @@ def Descends (σ : Stability D) (M : D) (a b : ℝ) : Prop :=
 
 end Point
 
-def Faint (σ : Stability D) {A B : D} (f : A ⟶ B) (η : ℝ) : Prop := ∃ (K : D) (a : A ⟶ K) (b : K ⟶ B), a ≫ b = f ∧ σ.mass K ≤ η
-
 end FormsAsCovers.Shear

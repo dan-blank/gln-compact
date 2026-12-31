@@ -128,8 +128,6 @@ theorem hullOn_le' (y : V.fieldOn s B) : V.hullOn s N A a Λ ≤ V.hilbertOn s N
 theorem le_hullOn' (h : ∀ B, V.fieldOn s B → B ≤ N → r ≤ V.hilbertOn s N B a + Λ * exc B A) : r ≤ V.hullOn s N A a Λ :=
   le_hullOn fun B y => (h (N ⊓ B) (by inside) inf_le_left).trans (add_le_add (by simp [hilbertOn]) (by gcongr; simp))
 
-theorem hullOn_nonneg : 0 ≤ V.hullOn s N A a Λ := le_hullOn fun _ y => add_nonneg (hilbertOn_nonneg n (by inside)) (mul_nonneg l (exc_nonneg ..))
-
 theorem price_hullOn_le_mul_excess : V.hullOn s N A a Λ ≤ Λ * exc N A := by simpa [hilbertOn] using hullOn_le (s := s) (a := a) (A := A) n l (Hull.fieldOn_of_const n)
 
 theorem hullOn_le_hilbertOn (x : V.fieldOn s A) : V.hullOn s N A a Λ ≤ V.hilbertOn s N A a := by simpa using hullOn_le (a := a) (A := A) n l x

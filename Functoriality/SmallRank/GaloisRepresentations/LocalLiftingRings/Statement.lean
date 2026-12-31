@@ -815,18 +815,5 @@ structure CompatibilityLocalInputs : Prop where
 end
 
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData AutomorphicComparison SymplecticTransfer WhittakerFunctionals MaassForm
-structure LiteratureHypotheses (X : TensorProductLifting.Model) : Prop where
-  nt : GaloisComparison.NumberTheoryFacts
-  lf : LocalFacts X.W
-  af : AutFacts X.W
-  gf : GalFacts X.W
-  serre : GaloisComparison.Serre X.W
-  A : ∀ K n lam v₀ h1 h2 h3, TensorProductLifting.AnalyticHypotheses (X.D.glob K n lam v₀ h1 h2 h3)
-  nine : ∀ m h h2, CompatibilityLocalInputs (X.W9 m h h2)
-  nineT : ∀ m h h2, AutomorphyLiftingInputs (X.W9 m h h2) (X.X m h h2)
-  gl2 : (∀ v₀, GL2QuotientFiniteVolume RatAsTotallyRealField.K {v₀}) ∧ (∀ v₀, FlathGL2 RatAsTotallyRealField.K {v₀}) ∧ SquareIntegrableParameterBounded X.D.R
-structure AuxiliaryHypotheses (X : TensorProductLifting.Model) : Prop where
-  l11 : GaloisComparison.TransferAutomorphicProperties X.W
-  nine : ∀ m h h2, PotentialDiagonalizabilityInputs (X.W9 m h h2) (X.X m h h2) (X.J m)
 end LocalLiftingRing
 end

@@ -32,35 +32,11 @@ theorem var_finiteHeight_emb_iff (i) (a : V.field A) : (V'.var (e i)).Subbundle�
   simp only [Curve.Var.subbundle_iff₂, var_field, a, f.field a, true_and]
   rw [s.exists]; refine exists_congr fun h => ?_
   rw [s.forall]; simp only [f.defect i a, mul_le_mul_iff_right₀ (f.pos i)]
-theorem ht_eq (i) (a : V.field A) : V'.ht (e i) (f.emb A) = c i * V.ht i A := by
-  rw [ht, ht, Curve.Var.ht, Curve.Var.ht, Real.mul_iSup_of_nonneg (f.pos i).le, ← (mul_left_surjective₀ (f.pos i).ne').iSup_comp]
-  simp only [f.defect i a]
-theorem ht_eq_zero {j} (h : j ∉ Set.range e) (a : V.field A) : V'.ht j (f.emb A) = 0 := V'.ht_eq_zero (f.fieldOn a) (by simpa using h)
 theorem finiteHeight_emb_iff (a : V.field A) : V'.FiniteHeight₂ (f.emb A) ↔ V.FiniteHeight₂ A := by
   rw [V'.bdl_iff_forall_var_of_fieldOn (f.fieldOn a), V.finiteHeight_iff₂]; simp [a, f.var_finiteHeight_emb_iff]
 theorem sys_sys {N A : Ω.Sub Unit} (n : V.field N) (a : V.field A) : f.sys (Maass.sys N A) = Maass.sys (f.emb N) (f.emb A) := Sys.map_sys _ n a
 
 @[simp] theorem sys_one : f.sys 1 = 1 := by rw [Sys.one_def, f.sys_sys (Class.top _) (Class.bot _)]; simp [Sys.one_def]
-theorem sys_mul (x : X.Over V.const V.field) (y : Y.Over V.const V.field) : f.sys (X * Y) = f.sys X * f.sys Y := by
-  obtain ⟨N, A, N', A', S, -, n, a, n', a', rfl, rfl⟩ := Sys.exists_pair X Y
-  obtain ⟨x₁, x₂, -⟩ := Sys.over_sys.1 (x.mono V.const_le le_rfl)
-  obtain ⟨y₁, y₂, -⟩ := Sys.over_sys.1 (y.mono V.const_le le_rfl)
-  rw [Maass.sys_mul n a n' a', f.sys_sys x₁ x₂, f.sys_sys y₁ y₂, f.sys_sys (Class.inf _ x₁ y₁) (Class.sup _ x₂ y₂), f.emb.map_inf x₁ y₁, f.emb.map_sup x₂ y₂]
-  let p := f.emb.toPPoint
-  exact (Maass.sys_mul (p.on x₁ n) (p.on x₂ a) (p.on y₁ n') (p.on y₂ a')).symm
-theorem sys_pow (x : X.Over V.const V.field) (n : ℕ) : f.sys (X ^ n) = f.sys X ^ n := by
-  induction n with
-  | zero => simp
-  | succ n h => rw [pow_succ, f.sys_mul (x.pow n) x, h, pow_succ]
-
-theorem sys_prod {α : Type*} {s : Finset α} {X : α → Sys Ω} (x : ∀ a ∈ s, (X a).Over V.const V.field) :
-    f.sys (∏ a ∈ s, X a) = ∏ a ∈ s, f.sys (X a) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s _ h => rw [Finset.forall_mem_cons] at x; rw [Finset.prod_cons, Finset.prod_cons, f.sys_mul x.1 (.prod x.2), h x.2]
-
-theorem rank_sys (x : X.Over V.const V.field) : (f.sys X).rank = X.rank := (Sys.rank_sys ..).trans (f.emb.exc_apply_apply (V.const_le x.1) x.2)
-theorem size_sys (x : X.Over V.const V.field) : (f.sys X).size = X.size := (Sys.size_sys ..).trans (f.emb.rk_eq (V.const_le x.1))
 theorem overOn (x : X.Over V.const (V.fieldOn R)) : (f.sys X).Over V'.const (V'.fieldOn (e '' R)) :=
   Sys.over_sys.2 ⟨f.const x.1, f.fieldOn x.2, x.3.trans_eq (f.emb.exc_apply_apply (V.const_le x.1) (V.fieldOn_le _ x.2)).symm⟩
 theorem over_sys (x : X.Over V.const V.field) : (f.sys X).Over V'.const V'.field := (f.overOn x).mono le_rfl (V'.fieldOn_le _)

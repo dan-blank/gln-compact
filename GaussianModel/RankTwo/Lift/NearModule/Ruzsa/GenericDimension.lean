@@ -17,8 +17,6 @@ variable {S j}
 
 namespace Precise
 
-theorem nonneg : Precise S j δ a X → 0 ≤ δ | ⟨_, _, _, p, _⟩ => p.nonneg
-
 theorem «over» : Precise S j δ a X → X.Over (surface S j).const (surface S j).field | ⟨_, s, d, _, e⟩ => e ▸ d.over.mul (over_prod S j s)
 
 theorem mono (h : Precise S j δ a X) (l : δ ≤ δ') : Precise S j δ' a X :=

@@ -79,10 +79,6 @@ theorem Hull.exists_rep {F : SubField Ω} (x : X.Over V.const F) : ∃ N A, sys 
 theorem hilbert_one (p : 0 ≤ a) : V.hilbert 1 a = ∏ i, a i := by
   simp [Sys.one_def, hilbert_sys (Class.top _) (Class.bot _), hilbertOn_eq (Class.top _) (Class.bot _), room_eq p]
 
-theorem hull_nonneg (x : X.Over V.const V.field) (l : 0 ≤ Λ) : 0 ≤ V.hull X a Λ := by
-  obtain ⟨N, A, rfl, n, x, q⟩ := exists_rep x
-  rw [hull_sys n x l]; exact div_nonneg (hullOn_nonneg n l) q.le
-
 theorem price_hull_le_parameter (x : X.Over V.const V.field) (l : 0 ≤ Λ) : V.hull X a Λ ≤ Λ := by
   obtain ⟨N, A, rfl, n, x, q⟩ := exists_rep x
   rw [hull_sys n x l, div_le_iff₀ q]; exact price_hullOn_le_mul_excess n l
@@ -90,11 +86,6 @@ theorem price_hull_le_parameter (x : X.Over V.const V.field) (l : 0 ≤ Λ) : V.
 theorem hull_le_hilbert (x : X.Over V.const V.field) (l : 0 ≤ Λ) : V.hull X a Λ ≤ V.hilbert X a := by
   obtain ⟨N, A, rfl, n, x, q⟩ := exists_rep x
   grw [hull_sys n x l, hilbert_sys n x, hullOn_le_hilbertOn n l (by simpa)]
-
-theorem hull_eq_zero (x : X.Over V.const V.field) (l : 0 ≤ Λ) (z : a i ≤ 0) : V.hull X a Λ = 0 := by
-  refine ((hull_le_hilbert x l).trans ?_).antisymm (hull_nonneg x l)
-  obtain ⟨N, A, rfl, n, x, q⟩ := exists_rep x
-  rw [hilbert_sys n x, hilbertOn_eq n x, room, Finset.prod_eq_zero (Finset.mem_univ i) (max_eq_right z), div_le_iff₀ q]; simp [sectionRankOn_nonneg]
 
 theorem hull_one (p : 0 ≤ a) (l : 0 ≤ Λ) : V.hull 1 a Λ = min (∏ i, a i) Λ := by
   refine (le_min ((hull_le_hilbert .one l).trans (hilbert_one p).le) (price_hull_le_parameter .one l)).antisymm ?_

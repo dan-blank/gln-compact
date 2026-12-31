@@ -49,24 +49,6 @@ theorem strict (M V : ProfiniteCoefficientModule A Δ) (g : ProfiniteCoefficient
 
 end StableRangeStrictLift
 
-theorem imK : ImK := by
-  intro A Δ _ _ Tp _ U 𝔇 t u ϖ 𝔪 p h e c M V g hN hA hV hVF hMF hu he hp hc
-  have hR := StableRangeStrictLift.isStableSubmodule_range M V g
-  refine ⟨stableQuotientFiltered V _ hR, ⟨StableRangeStrictLift.liftH M V g hN, SmallSlopeQuotientStep.prH V _ hR, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
-  · exact LinearMap.ker_eq_bot.1 (Submodule.ker_liftQ_eq_bot _ _ _ le_rfl)
-  · exact Submodule.mkQ_surjective _
-  · show LinearMap.range ((LinearMap.ker g.1).liftQ g.1 le_rfl) = LinearMap.ker (LinearMap.range g.1).mkQ
-    rw [Submodule.range_liftQ, Submodule.ker_mkQ]
-  · exact StableRangeStrictLift.strict M V g hN 𝔪 hVF hMF
-  · intro i
-    refine ⟨i, ?_⟩
-    rintro _ ⟨v, hv, rfl⟩
-    exact ⟨v, hv, rfl⟩
-  · refine Or.inr ⟨ϖ, c, h, e, Or.inr he, hu, hp, fun δ x hδ => ?_⟩
-    obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-    change Submodule.Quotient.mk (((p : ℕ) : A) ^ c • V.act δ y) = (0 : V.X ⧸ LinearMap.range g.1)
-    exact (Submodule.Quotient.mk_eq_zero _).2 (hc _)
-
 end PhiModuleTheory.D
 end
 end

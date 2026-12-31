@@ -307,9 +307,6 @@ protected theorem smul_smul (h : 0 ≤ a) : a • b • Y = (a * b) • Y := by
   · exact ((Y.is_out.smul (b.is_abs k)).smul (a.is_abs h)).eq (Y.is_out.smul ((a.is_abs h).mul (b.is_abs k)))
       fun _ => GaussianFoundations.Flag.smul_smul _ (abs_nonneg _) (abs_nonneg _)
 
-protected theorem smul_add : a • (Y + Z) = a • Y + a • Z :=
-  ((Y.is_out.add Z.is_out).smul a.is_out).eq ((Y.is_out.smul a.is_out).add (Z.is_out.smul a.is_out)) fun _ => flag_smul_add ..
-
 protected theorem add_smul (h : 0 ≤ a) (k : 0 ≤ b) : (a + b) • Y = a • Y + b • Y :=
   (Y.is_out.smul ((a.is_abs h).add (b.is_abs k))).eq ((Y.is_out.smul (a.is_abs h)).add (Y.is_out.smul (b.is_abs k)))
     fun _ => GaussianFoundations.Flag.add_smul _ (abs_nonneg _) (abs_nonneg _)

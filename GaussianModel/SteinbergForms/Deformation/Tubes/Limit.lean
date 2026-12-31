@@ -189,11 +189,6 @@ theorem near_of_close (L : Z.IsLimit K x g h z p) (L' : Z.IsLimit K x g h' z' p'
     ((S.eventually_ready (L'.frame.move γ)).and (A.eventually_deg (L.frame.move γ)))))).exists
   exact ((a.trans (Z.near_stage r r' L.mem L'.mem t (.of_forall fun 𝕜 l l' n => H 𝕜 l l' n (Z.degree_le r (L.frame.move γ) L.mem l (d z L.mem))))).trans b.symm).mono (by linarith)
 
-theorem unique (L : Z.IsLimit K x g h z p) (L' : Z.IsLimit K x g h z p') (θ) : p.Near K p' θ 0 := .of_forall fun e q => by
-  obtain ⟨γ, a, b⟩ := ((L.near θ _ (half_pos q)).and (L'.near θ _ (half_pos q))).exists
-  obtain ⟨k, a, b⟩ := (a.and b).exists
-  exact (a.trans b.symm).mono (by simp)
-
 theorem near_of_moves {u : G} (L : Z.IsLimit K x (g * u) h z p) (L' : Z.IsLimit K x' g h z p') (A : S.Above x 𝕜₀) (A' : S.Above x' 𝕜₁) (t : 0 ≤ θ) (n : 0 ≤ ε)
     (M : ∃ᶠ γ in comap Γ.toG (𝓝 u), ∀ᶠ 𝕜 in atTop, S.Moves x x' 𝕜 γ ε) : p.Near K p' θ (4 * (ε * θ * Z.Λ)) := .of_forall fun e l => by
   have q : 0 < (e - 4 * (ε * θ * Z.Λ)) / 14 := by linarith

@@ -17,9 +17,6 @@ def Fre {r : ℕ} (b : Fin r → F) : Prop := ProP l F ∧
     ∃! t : F →* P, IsLocallyConstant t ∧ ∀ i : Fin r, t (b i) = a i
 def A1 {n : ℕ} (x : Fin n → F) (a : MulAut F) : Prop := Continuous a ∧ ∀ c : Fin n, IsConj (a (x c)) (x c)
 variable {G : Type} [Group G] [TopologicalSpace G]
-def Cov (χ : G →* ℤ_[l]ˣ) (G' : Subgroup G) (𝒟 : Set (Subgroup G)) : Prop :=
-  G'.Normal ∧ (G' : Set G) ⊆ closure {σ : G | ∃ D ∈ 𝒟, ∃ τ : G, ∃ δ ∈ D, σ = τ * δ * τ⁻¹} ∧
-  ∀ D ∈ 𝒟, ∃ σ ∈ D, σ ∈ G' ∧ ¬ IsOfFinOrder (χ σ)
 end Gp
 
 section Ex

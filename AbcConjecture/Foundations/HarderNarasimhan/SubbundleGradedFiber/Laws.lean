@@ -62,20 +62,6 @@ theorem gradedFiber_congr_range (hg : g.det ≠ 0) (𝔟 : Subbundle₂ M) {c c'
     𝔟.subbundleGradedFiber g c' = 𝔟.subbundleGradedFiber g c :=
   gradedFiber_shift (m := 0) (by simp [hz]) (by simp [hz']) hg 𝔟
 
-theorem gradedFiber_zero (hg : g.det ≠ 0) (𝔟 : Subbundle₂ M) {c : Cells M} (hz : c.z = 0) : 𝔟.subbundleGradedFiber g c = 𝔟.fib (zeroPt g) := by
-  have hp : zeroPt g ≠ 0 := fun h => hg (by
-    have h₀ : g 0 0 = 0 := congrArg Prod.snd h
-    have h₁ : g 0 1 = 0 := neg_eq_zero.1 (congrArg Prod.fst h)
-    simp [Matrix.det_fin_two, h₀, h₁])
-  refine FiniteLengthSystem.eq_of_le_of_length_le₂ ?_ (by rw [length_gradedFiber hg, 𝔟.length_fiber_eq_rank hp])
-  let c₀ : Cells M := ⟨c.z, c.z', 0, c.opp, hz ▸ IsIntegerLabel.zero⟩
-  rw [← gradedFiber_congr_range hg 𝔟 (c := c) (c' := c₀) rfl rfl, gradedFiber_eq_iSup, ← 𝔟.jet_one hg]
-  refine iSup_le fun j => inf_le_left.trans (le_of_elements_subset₂ fun w hw => ?_)
-  obtain ⟨x, hx, -, h⟩ := mem_cell.1 hw
-  obtain rfl : j = 0 := Subsingleton.elim (α := Fin 1) _ _
-  rw [st_eq_bot c₀.int (by simp), mem_elements_bot₂, sub_eq_zero] at h
-  exact mem_elements_map.2 ⟨x, hx, (act_coord (0 : Fin 1) x).trans h.symm⟩
-
 section Triangular
 variable {e : ℕ} {T : Matrix (Fin e) (Fin e) K} (hT : ∀ i k, i < k → T i k = 0) {y : Fin e → M.W}
   {U : Submodule K M.W} {i : Fin e}

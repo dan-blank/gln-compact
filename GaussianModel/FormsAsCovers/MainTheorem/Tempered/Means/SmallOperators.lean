@@ -27,8 +27,6 @@ namespace Small
 
 variable {S S' : ℂ → ℝ → ℝ → Prop} {B B' : ℂ → ℝ → ℝ → ℝ} {D E : Module.End ℂ (Weights (k + 2))}
 
-theorem zero : Small σ μ S B 0 := ⟨0, fun _ _ _ _ _ => ⟨0, by simp⟩⟩
-
 variable (h : Small σ μ S B D)
 include h
 
@@ -55,11 +53,5 @@ theorem mono (le : ∀ s t l, S' s t l → S s t l ∧ B s t l ≤ B' s t l) : S
 end Small
 
 variable {A : Type*} [CommRing A] [Algebra ℂ A] {ρ : A →ₐ[ℂ] Module.End ℂ (Weights (k + 2))}
-
-def small (fin : ∀ a, ρ a ∈ finiteOrder σ μ) (S : ℂ → ℝ → ℝ → Prop) (B : ℂ → ℝ → ℝ → ℝ) : Ideal A where
-  carrier := {a | Small σ μ S B (ρ a)}
-  zero_mem' := by simpa using .zero
-  add_mem' x y := by simpa using Small.add x y
-  smul_mem' a _ x := by simpa [mul_comm a] using Small.mul x (fin a)
 
 end FormsAsCovers.Summit.Tempered.Mean

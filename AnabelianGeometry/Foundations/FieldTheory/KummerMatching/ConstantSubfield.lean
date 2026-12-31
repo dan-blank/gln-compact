@@ -1,7 +1,8 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.FrobeniusCharacters.FrobeniusOnConstants
 import AnabelianGeometry.Foundations.GaloisCohomology.KummerDatum.Main
-import AnabelianGeometry.Foundations.Statements.FrobeniusCorrespondence.Conclusions
+import AnabelianGeometry.Foundations.FieldTheory.RationalFunctionField.ClosureGaloisGroup
+import AnabelianGeometry.Foundations.ProfiniteGroups.ClosedRelations.Defs
 
 noncomputable section
 

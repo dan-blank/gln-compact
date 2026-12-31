@@ -181,14 +181,6 @@ theorem exists_square_ring (h : c.Serves) (b : Matrix ι κ R) : ∃ γ : Matrix
   have l : Div c b _ := Div.refl.const γ
   exact ⟨γ, fun x p => (l.lat x p).antisymm (k.lat x p), fun x => (l.img x).antisymm (k.img x)⟩
 
-theorem exists_rows [Countable α] (a : α → Matrix ι ι E) (b : α → Matrix ι κ E) :
-    ∃ γ : Matrix κ ι E, (∀ i j, γ i j ∈ consts E) ∧ ∀ n, lat (a n + b n * γ) = lat (a n) ⊔ lat (b n) :=
-  let ⟨γ, k⟩ := exists_div (CField.serves E) a b
-  ⟨γ.map (Const.incl E).toNHom, fun i j => (γ i j).mem, fun n => ((k n).same.valued (.id E) fun θ => v_const_nonneg θ.mem).trans lat_fromCols⟩
-
-theorem exists_row (a : Matrix ι ι E) (b : Matrix ι κ E) : ∃ γ : Matrix κ ι E, (∀ i j, γ i j ∈ consts E) ∧ lat (a + b * γ) = lat a ⊔ lat b := by
-  simpa using exists_rows (fun _ : Unit => a) fun _ => b
-
 theorem v_const {ι κ : Type} {γ : Matrix ι κ E} (h : ∀ i j, γ i j ∈ consts E) : 0 ≤ Mx.v γ := le_v.2 fun i j => v_const_nonneg (h i j)
 
 theorem exists_column (a : Matrix ι ι E) (b : Matrix κ ι E) : ∃ γ : Matrix ι κ E, (∀ i j, γ i j ∈ consts E) ∧

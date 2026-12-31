@@ -93,6 +93,4 @@ structure Boxes.Facts (M : Lead R) (S : System ℓ r) (F : Frobenii D) (ι : ℝ
 class Boxes (F : Frobenii D) (S : System ℓ r) : Prop where
   out {R : Readings L ℓ Boxes.Digit} (M : Lead R) {ι : ℝ} : ι ∈ Ioc 0 (1 / 2) → Boxes.Facts M S F ι
 
-theorem Boxes.facts {F : Frobenii D} (M : Lead R) (S : System ℓ r) [Boxes F S] {ι : ℝ} (h : ι ∈ Ioc 0 (1 / 2)) : Boxes.Facts M S F ι := Boxes.out M h
-
 end GaussianFoundations.Motives

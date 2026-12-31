@@ -92,12 +92,6 @@ def RowsNearlyInterchanged (V : Set Site) (U : β → ∀ q, Submodule (R q) (N 
 namespace RowsNearlyInterchanged
 variable {T 𝒯} {U U' : β → ∀ q, Submodule (R q) (N q)}
 
-omit [∀ q, SMulCommClass (S q.1).Φ (R q) (N q)] in
-theorem sep {p : Prop} (h : p → RowsNearlyInterchanged T 𝒯 V U) : RowsNearlyInterchanged T (fun a b q => {φ ∈ 𝒯 a b q | p}) V U := by
-  by_cases k : p
-  · simpa [k] using h k
-  · simp [RowsNearlyInterchanged, k]
-
 variable (h : RowsNearlyInterchanged T 𝒯 V U)
 include h
 omit [∀ q, SMulCommClass (S q.1).Φ (R q) (N q)] [∀ q, SMulCommClass (S q.1).Φ (R q) (N' q)]

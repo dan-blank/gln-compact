@@ -97,12 +97,6 @@ open Hull
 
 @[simp] theorem sectionRankOn_empty (A : Ω.Sub κ) (a) : V.sectionRankOn ∅ A a = rk A := by simp [sectionRankOn, h0List]
 
-theorem sectionRankOn_nonneg : 0 ≤ V.sectionRankOn s A a := by
-  rw [sectionRankOn]
-  induction s.toList generalizing A with
-  | nil => exact rk_nonneg _
-  | cons i l ih => exact div_nonneg ih (Frame.unit_pos _).le
-
 theorem sectionRankOn_insert [DecidableEq ι] (h : i ∉ s) (m : T ∈ V.frames i) (w : T.width = a i) (x : V.field A) (o : On T.sitesᶜ A) :
     V.sectionRankOn (insert i s) A a = V.sectionRankOn s ((V.var i).Γ T A) a / T.unit := by
   rw [sectionRankOn, sectionRankOn, h0List_perm (Finset.toList_insert h) (Finset.nodup_toList _) x, h0List_cons (by simp [h, Finset.nodup_toList]) m w x o]

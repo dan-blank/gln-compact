@@ -16,10 +16,4 @@ theorem Unramified.mono {𝔭} {U V : Subgroup (flow Λ)} : Unramified 𝔭 U �
 
 variable [Integers.Large L]
 
-theorem eventually_inf (ρ : flow Λ →ₜ* Y) (lie : Y.Lie) : ∀ᶠ 𝔭 in cofinite, ∀ U, Unramified 𝔭 U → Unramified 𝔭 (U ⊓ ρ.ker) := by
-  obtain ⟨_, π, l, t, -⟩ := exists_through Λ.isOpen ρ Λ.cls lie lie_ideleClasses
-  refine eventually_primesAbove.1 ((LanglandsGroupTheory.eventually_unramified N π l).mono fun q un 𝔭 b U ⟨p, _, _, x, a, l, f, h⟩ => ?_)
-  obtain rfl := eq_of_primesAbove a b
-  exact ⟨p, _, _, x, a, l, f, fun w m z => ⟨h w m z, (t 1 _ ((map_one π).trans (un x l _ m z).symm)).2.trans (map_one ρ)⟩⟩
-
 end FormsAsCovers.Close.Hermite

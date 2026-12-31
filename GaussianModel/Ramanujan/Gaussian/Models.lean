@@ -105,9 +105,4 @@ variable {L L' : Lin}
 
 theorem IsGaussian.map [Sited L] [Sited L'] [h : IsGaussian L] (φ : SitedFieldEmbedding L L') : IsGaussian L' := ⟨fun Ω _ _ => (h.product Ω).map (·.map φ)⟩
 
-theorem HasGaussModels.map [Ranked L] [Ranked L'] [h : HasGaussModels L] (φ : Emb L L') : HasGaussModels L' := ⟨fun Ω _ _ => (h.model Ω).map (·.map φ)⟩
-
-instance IsGaussian.hasGaussModels [Sited L] [h : IsGaussian L] : HasGaussModels L :=
-  ⟨fun Ω _ _ => (h.product fun _ : Unit => Ω).map (·.toModel.push (Entropy.uniform_equiv (.funUnique ..)))⟩
-
 end RamanujanBound

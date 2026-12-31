@@ -259,39 +259,6 @@ end TotallyRealModularity.H.x
 end
 end
 section
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.B TameTaylorWilesSystems.TameRingComponents IsLocalRing TotallyRealModularity.Kb
-open EllipticTateModule (IsOpenKernelHom)
-open TotallyRealModularity.G (ek)
-open TotallyRealModularity.H.r (zk natCast_val_eq_zmodEmbedding)
-noncomputable section
-namespace TotallyRealModularity.H.x
-variable {l : ℕ} [Fact l.Prime] {F : Fld} {P : Ideal Zb}
-
-variable {s : Rep 2 (kl l)}
-
-def StK (F : Fld) (P : Ideal Zb) (s : Rep 2 (kl l)) : Prop := ∃ X : GL (Fin 2) (kl l),
-  (∀ g ∈ loc F P, (X * s g * X⁻¹).val 1 0 = 0 ∧ ek l g * (X * s g * X⁻¹).val 1 1 = (X * s g * X⁻¹).val 0 0) ∧
-  ∃ g ∈ Ine P ⊓ Gal F, (X * s g * X⁻¹).val 0 0 = 1 ∧ (X * s g * X⁻¹).val 0 1 ≠ 0
-
-end TotallyRealModularity.H.x
-end
-end
-section
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A LocalLiftingRing.B TameTaylorWilesSystems.TameRingComponents IsLocalRing Matrix.GeneralLinearGroup TotallyRealModularity.Kb
-open EllipticTateModule (IsOpenKernelHom)
-open TotallyRealModularity.G (ek)
-open TotallyRealModularity.H.r (zk natCast_val_eq_zmodEmbedding)
-noncomputable section
-namespace TotallyRealModularity.H.x
-variable {l : ℕ} [Fact l.Prime] {E : Cf l} {F : Fld} {P : Ideal Zb} {s : Rep 2 (kl l)} {φ τ : G}
-
-lemma ek_eq_one_of_Away_of_mem_Ine (K : TameTaylorWilesSystems.Away l F P) {g : G} (h : g ∈ Ine P ⊓ Gal F) : ek l g = 1 := by
-  rw [ek, natCast_val_eq_zmodEmbedding, eb_eq_one_of_Away_of_mem_Ine K h, map_one]
-
-end TotallyRealModularity.H.x
-end
-end
-section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A LocalLiftingRing.B TameTaylorWilesSystems.TameRingComponents IsLocalRing Matrix.GeneralLinearGroup TotallyRealModularity.Kb
 open EllipticTateModule (IsOpenKernelHom)
 open TotallyRealModularity.NebentypusAwayFromL (sc sc_comm sc_map)

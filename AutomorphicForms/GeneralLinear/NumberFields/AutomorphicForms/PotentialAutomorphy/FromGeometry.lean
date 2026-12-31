@@ -10,7 +10,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAut
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAutomorphy.RankinSelbergResidues
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAutomorphy.EigenformParameters
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAutomorphy.Preliminaries
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAutomorphy.ImaginaryQuadraticFields
 
 namespace GeneralLinearForms.Descent
 

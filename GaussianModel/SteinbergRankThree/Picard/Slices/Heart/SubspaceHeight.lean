@@ -1,4 +1,5 @@
-import GaussianModel.SteinbergRankThree.Picard.Slices.Heart.Ranks.Main
+import GaussianModel.SteinbergRankThree.Picard.Slices.Heart.Ranks.LinearAlgebraOfRank
+import GaussianModel.SteinbergRankThree.Picard.Slices.Heart.Ranks.RankRatio
 import GaussianModel.SteinbergRankThree.Picard.Slices.Heart.Heights.Defs
 
 noncomputable section

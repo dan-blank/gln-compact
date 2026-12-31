@@ -59,18 +59,6 @@ def Cliff : Prop := ∀ (l n c : ℕ) [Fact l.Prime] (L M : Fld) (R₁ R₂ : Re
 def Dg' (l m : ℕ) (K : Fld) (D : Set (Ideal Zb)) : Prop :=
   IsSplitPlaceSetAwayFromEll l K D ∧ Two D ∅ ∧ ∀ P ∈ D, GaloisComparison.qq K P ≡ 1 [MOD 4 * m]
 
-def HsG : Prop := ∀ (l m k : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ)
-  (πb : Cusp K (Fin m)) (ra rb : Rep m (Ol l)) (D : Set (Ideal Zb)), Pk m k → Dg' l m K D →
-  (∀ P ∈ D, (k : Zb) ∉ P) → Fd K →
-  IsRep (Gal K) ra → Pol (kp K) K (eps l) (gen ra) → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen ra) →
-  (∀ P : Ideal Zb, P.IsMaximal → P ∉ D → (l : Zb) ∉ P → Unram K P ra) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Spl K P ∧ PadicHodge.D.cris m l K P ra ∧ PadicHodge.D.dR m l K P ra (hodgeTateArithProgression l m 1)) →
-  (∀ P ∈ D, ∃ e, TyG ι K P ra e) →
-  IsTypedIwahoriForm πb (m * k) l D ∅ → IsAttachedIntegerExponent πb ι (hf m) rb → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen rb) → Iso (Gal K) (red ra) (red rb) →
-  CyclotomicImageCondition (2 * (m * k)) K ra →
-  ∃ (L : Fld) (_ : NumberField L) (A : Cusp L (Fin m)), FieldTower₃ K L ∧ (∀ P ∈ D, loc K P ≤ Gal L) ∧
-    Rg A ∧ W0 A ∧ IsAttachedIntegerExponent A ι (hf m) ra ∧ (∀ P ∈ D, IsSupercuspidalAt₂ A P) ∧ ∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Sph A P
-
 end T
 end DworkFamily
 end

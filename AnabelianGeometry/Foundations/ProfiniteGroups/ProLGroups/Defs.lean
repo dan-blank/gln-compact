@@ -17,8 +17,5 @@ def CgFreeOn (l : ℕ) {G : Type} [Group G] [TopologicalSpace G] {d : ℕ} (x : 
     ∀ (P : Type) [Group P] [Finite P], IsPGroup l P → ∀ f : Fin d → P,
       ∃ φ : G →* P, IsOpen ((φ.ker : Subgroup G) : Set G) ∧ ∀ i, φ (x i) = f i
 
-def CgFree (l : ℕ) (G : Type) [Group G] [TopologicalSpace G] (d : ℕ) : Prop :=
-  ∃ x : Fin d → G, CgFreeOn l x
-
 end G
 end PadicSections

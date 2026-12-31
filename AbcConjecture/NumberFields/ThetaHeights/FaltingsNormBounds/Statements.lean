@@ -1,6 +1,5 @@
 module
-public import AbcConjecture.NumberFields.ThetaHeights.Statements.FaltingsHeight
-public import AbcConjecture.NumberFields.ThetaHeights.FaltingsHeight.Defs
+public import AbcConjecture.NumberFields.ThetaHeights.Statements.Basic
 
 @[expose] public section
 

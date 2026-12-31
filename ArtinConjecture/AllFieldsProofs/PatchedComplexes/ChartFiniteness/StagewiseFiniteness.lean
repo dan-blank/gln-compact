@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartFiniteness
-import ArtinConjecture.AllFieldsProofs.Finiteness.FiniteLevelForms.Basic
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section

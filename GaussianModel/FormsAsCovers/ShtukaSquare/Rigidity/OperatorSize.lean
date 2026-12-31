@@ -70,11 +70,6 @@ def size : Size R := .sum (range A.m) fun l => .quot G (A.stable l) (A.stable (l
 def both : Size R := .sum (range A.m) fun l => .sum (range B.m) fun k =>
   .quot G ((A.stable l).inf (B.stable k)) (((A.stable (l + 1)).inf (B.stable k)).sup ((A.stable l).inf (B.stable (k + 1))))
 
-theorem size_le : A.size G a ≤ Size.image G M a := by
-  have := G.sum_chain (X := fun l => a • A.V l) (fun _ _ l => Submodule.map_mono (A.anti l)) A.m
-  simp only [A.top, A.bot, Submodule.smul_bot'] at this
-  exact (sum_le_sum fun l _ => G.anti_right (A.stable _ a)).trans_eq this
-
 variable {G} (fin : G (⊤ : Submodule Λ M) ⊥ ≠ ∞)
 include fin
 

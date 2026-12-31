@@ -15,14 +15,6 @@ variable {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω]
 
 local notation "𝕜" => PadicAlgCl ℓ
 
-def Constants.calculus (k : Constants ℓ) : Calculus ℚ_[ℓ] k.K (Bmax ℓ)[X] where
-  c := k.c
-  φ := frX ℓ k.degree
-  d := (derivative (R := Bmax ℓ)).restrictScalars ℚ_[ℓ]
-  leibniz _ _ := derivative_mul
-  φ_c x := by rw [k.c_apply, polynomialFrobenius_C₂, k.fr_eq]
-  d_c _ := derivative_C
-
 variable {k : Constants ℓ} {A A' : Matrix n n (Bmax ℓ)[X]} {Φ N : Matrix n n k.K} (ι : k.K →ₐ[ℚ_[ℓ]] PadicAlgCl ℓ)
   {v : n → PadicAlgCl ℓ} {α : PadicAlgCl ℓ}
 

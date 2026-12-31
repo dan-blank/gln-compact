@@ -18,41 +18,8 @@ def onH [IsCNL R] (x : A →+* R) (Y : OperatorCalculus.Cx A) : End Y →+* ∀ 
 def Mod.of [IsCNL R] (x : A →+* R) {Y : OperatorCalculus.Cx A} (Z : α → End Y) (T : β → End Y) : Mod R α β :=
   ⟨fun i => (coh x i).obj Y, fun a => onH x Y (Z a), fun b => onH x Y (T b)⟩
 
-variable (S) in
-abbrev HeckeCoefficientIndex₂ : Type := {w : Place p // w ∉ S} × ℕ
-
-section
-variable (δ : S.Tor N →ₜ* Γ)
-
-abbrev hk (𝒮 : Set (S.Fam N)) (t : HeckeCoefficientIndex₂ S) : End ((Pa.ch δ).Y 𝒮) := (Pa.ch δ).hecke 𝒮 (F.prime t.1.1) t.2
-
-variable (T) in
-def HeckeCohomologyModule [IsCNL B] (x : Pt O Γ B) : Mod B (Letter T O Γ) (HeckeCoefficientIndex₂ S) := .of x (levelZetaOperators Pa δ T) (hk Pa δ .univ)
-
-variable (p) in
-structure IsCharacterCompletedLocalRing [IsCNL R] (x : Pt O Γ R) : Prop where
-  etale : PEtale p x
-  ff : FFinite p R
-  mem : (p : R) ∈ maximalIdeal R
-
-variable (T) in
-structure StandingHypotheses₃ [IsCNL B] (x : Pt O Γ B) : Prop where
-  imports : Pa.Imports
-  tame : Tame Pa
-  ample : S.Ample
-  le : S ≤ T
-  par : IsPar δ
-  st : IsCharacterCompletedLocalRing p x
-  chart : InChart δ (x.map (residue B))
-end
-
 variable (S) (δ : T.Tor N →ₜ* Γ) (x : Pt O Γ R)
 
 variable {S}
-
-open Classical in
-def IsLift (le : S ≤ T) (l : S.LevelClassGroup → Iwasawa O Γ) (l' : T.LevelClassGroup → Iwasawa O Γ) : Prop :=
-  ∃ (fr : F.Prime → F.G) (k : S.LevelClassGroup → Iwasawa O Γ), (∀ v ∈ T.primes \ S.primes, v.place.IsFrob F.G (fr v)) ∧ IsLetter k ∧ l' = k ∘ lower le ∧
-    l = conv (∏ v ∈ T.primes \ S.primes, ∏ i, (1 - dl O δ v.place (fr v) i • of (Iwasawa O Γ) (S.toCl (fr v)))) k
 
 end ArtinAllFields.GaloisLifts.WordAlgebraLifts

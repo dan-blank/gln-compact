@@ -52,24 +52,7 @@ structure Good (x : P) : Prop where
   distinguishes : ∀ y ≠ x, (y ∈ MulAction.orbit G x ∨ ∃ f : G, ¬IsOfFinOrder f ∧ f • x = x ∧ f • y = y) →
     ∃ i, ¬Tendsto (fun g => dist (B.value i (g • y)) (B.value i (g • x))) (farAt G y ⊓ farAt G x) (𝓝 0)
 
-structure Symmetry (σ : SitedFieldEmbedding k₀ k₀) (e : G ≃ₜ* G) (x x' : P) (l : ℝ) : Prop where
-  comm (n) (X : k₀.Sub Unit) : σ (B.φ.pow n X) = B.φ.pow n (σ X)
-  orbit : x' ∈ MulAction.orbit G x
-  fix_iff (g) : g • x' = x' ↔ e g • x = x
-  permutes : ∃ π : I ≃ I, ∀ i, B.bound (π i) = l * B.bound i ∧ ∃ u : G, ∀ᶠ g in farAt G x', B.value (π i) (u • g • x') = σ (B.value i (e g • x))
-
 end Coordinates
 end
-
-class ForFamilies : Prop where
-  frames {k k₀ : Lin} [Tensor k] [Complete k] [IsRich k] [Tensor k₀] [Complete k₀] [IsRich k₀] {G : HaarGroup} {P I : Type} [MulAction G P] [Points G P]
-    {C : Curve k G P} {j : SitedFieldEmbedding k₀ k} {B : Coordinates C j I} {x : P} {w : ℝ} : C.IsFull → B.Good x → 0 < w →
-      ∃ T ∈ C.frames, T.width = w ∧ T.Over j.range x
-  orbits {k k₀ : Lin} [Tensor k] [Complete k] [IsRich k] [Tensor k₀] [Complete k₀] [IsRich k₀] {G : HaarGroup} {P I : Type} [MulAction G P] [Points G P]
-    {C : Curve k G P} {j : SitedFieldEmbedding k₀ k} {B : Coordinates C j I} {x y : P} {T} : C.IsFull → B.Good x → B.Good y → T ∈ C.frames →
-      T.Over j.range x → T.Over j.range y
-  symmetry {k k₀ : Lin} [Tensor k] [Complete k] [IsRich k] [Tensor k₀] [Complete k₀] [IsRich k₀] {G : HaarGroup} {P I : Type} [MulAction G P] [Points G P]
-    {C : Curve k G P} {j : SitedFieldEmbedding k₀ k} {B : Coordinates C j I} {σ e x x' l} : C.IsFull → B.Good x → B.Symmetry σ e x x' l →
-      ∃ (t : ℝ) (p : 0 < t), (Level.ofEquiv e t p).scale = l ∧ TakesFrames C j x C (j.comp σ) x' (.ofEquiv e t p)
 
 end Maass.Descent

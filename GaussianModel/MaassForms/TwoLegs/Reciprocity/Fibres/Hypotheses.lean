@@ -1,4 +1,5 @@
-import GaussianModel.MaassForms.TwoLegs.Reciprocity.Fibres.Constancy
+import GaussianModel.MaassForms.TwoLegs.Reciprocity.Fibres.Sections
+import GaussianModel.MaassForms.TwoLegs.FixedLeg.ConstantOnOrbits
 import GaussianModel.MaassForms.RichFields.AmbientField
 import GaussianModel.Foundations.Motives.Conductors.Main
 import GaussianModel.Foundations.Motives.Arithmetic.FrobeniusInertia

@@ -143,8 +143,6 @@ theorem nnnorm_eq_of_spread (h : IsFn 𝕜 f) (n : ∀ z, f z ≠ 0) (l : spread
   have v := (nnnorm_add_le_max 1 (-s)).trans (max_le (by simpa using b) le_rfl)
   exact le_antisymm (by simpa [← sub_eq_add_neg] using u) (by simpa [sub_eq_add_neg] using v)
 
-theorem nnnorm_eq_of_logGap (h : IsFn 𝕜 f) (n : ∀ z, f z ≠ 0) (l : logGap x z < 1) : ‖f x‖₊ = ‖f z‖₊ := nnnorm_eq_of_spread h n (spread_of_logGap l)
-
 theorem exists_nnnorm_between {a b : ℝ≥0} (l : a < b) : ∃ s : Cl, a < ‖s‖₊ ∧ ‖s‖₊ < b := by
   obtain ⟨c, u, v⟩ := exists_between l
   have p := zero_le.trans_lt u

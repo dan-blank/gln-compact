@@ -53,8 +53,6 @@ theorem isSmooth_of_fixed {e} (level : HasLevel e φ) (h : ∀ g a, φ (g * atIn
   rw [← h g (infPart (g⁻¹ * x)), ← part_none, ← fix _ hx, mul_assoc, part_mul_part_compl, mul_inv_cancel_left]
 
 theorem isSmooth_const (c : ℂ) : IsSmooth fun _ : G k n => c := isSmooth_of_fixed (e := 0) (fun _ _ _ => rfl) fun _ _ => rfl
-theorem isSmooth_zero : IsSmooth (0 : G k n → ℂ) := isSmooth_const 0
-
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.hasDerivAt (h : IsSmooth φ) (X g) (t : ℝ) :
     HasDerivAt (fun t => φ (g * flow X t)) (derivs [X] φ (g * flow X t)) t := by
   have := der_zero h [] X (g * flow X t)
@@ -71,8 +69,6 @@ theorem Calculus.add (h : IsSmooth φ) (h' : IsSmooth φ') :
     (fun L => (h.continuous L).add (h'.continuous L)) fun L X g => (der_zero h L X g).add (der_zero h' L X g)
 
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.add (h : IsSmooth φ) (h' : IsSmooth φ') : IsSmooth (φ + φ') := (Calculus.add h h').1
-theorem derivs_add (h : IsSmooth φ) (h' : IsSmooth φ') (L) : derivs L (φ + φ') = derivs L φ + derivs L φ' := (Calculus.add h h').2 L
-
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.mul (h : IsSmooth φ) (h' : IsSmooth φ') : IsSmooth (φ * φ') := by
   let S := AddSubsemigroup.closure (Set.image2 (· * ·) {φ : G k n → ℂ | IsSmooth φ} {φ | IsSmooth φ})
   have mem {φ φ' : G k n → ℂ} (h : IsSmooth φ) (h' : IsSmooth φ') : φ * φ' ∈ S :=
@@ -89,29 +85,10 @@ theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.mul (h : IsSmooth φ) (h
     obtain ⟨b, hb, db⟩ := ih'.2 X
     exact ⟨a + b, add_mem ha hb, fun g => (da g).add (db g)⟩
 
-theorem derivs_mul (h : IsSmooth φ) (h' : IsSmooth φ') (X) : derivs [X] (φ * φ') = derivs [X] φ * φ' + φ * derivs [X] φ' := by
-  ext g
-  refine ((der_zero h [] X g).fun_mul (der_zero h' [] X g)).deriv.trans ?_
-  simp
-
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.smul (h : IsSmooth φ) (c : ℂ) : IsSmooth (c • φ) := (isSmooth_const c).mul h
 
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.sub (h : IsSmooth φ) (h' : IsSmooth φ') : IsSmooth (φ - φ') := by
   simpa [sub_eq_add_neg] using h.add (h'.smul (-1))
-
-theorem derivs_sub (h : IsSmooth φ) (h' : IsSmooth φ') (L) : derivs L (φ - φ') = derivs L φ - derivs L φ' := by
-  rw [eq_sub_iff_add_eq, ← derivs_add (h.sub h') h', sub_add_cancel]
-
-theorem isSmooth_sum {s : Finset ι} {f : ι → G k n → ℂ} (h : ∀ i ∈ s, IsSmooth (f i)) : IsSmooth (∑ i ∈ s, f i) :=
-  Finset.sum_induction _ _ (fun _ _ => .add) isSmooth_zero h
-
-theorem derivs_sum {s : Finset ι} {f : ι → G k n → ℂ} (h : ∀ i ∈ s, IsSmooth (f i)) (L) :
-    derivs L (∑ i ∈ s, f i) = ∑ i ∈ s, derivs L (f i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s hi ih =>
-    rw [Finset.forall_mem_cons] at h
-    rw [Finset.sum_cons, Finset.sum_cons, derivs_add h.1 (isSmooth_sum h.2), ih h.2]
 
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.star (h : IsSmooth φ) : IsSmooth fun g => conj (φ g) :=
   (isSmooth_of_hasDerivAt (fun L g => conj (Adelic.derivs L φ g)) (level₂ h h fun z _ => conj z)
@@ -132,57 +109,5 @@ theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.right (h : IsSmooth φ) 
   obtain ⟨q, hq, fix⟩ := exists_hasLevel_iff.1 h.level
   obtain ⟨q', hq', le⟩ := exists_conj_principalCongruenceAdelic a hq
   exact exists_hasLevel_iff.2 ⟨q', hq', fun b hb g => by simpa [mul_assoc] using fix _ (le b hb) (g * a)⟩
-
-theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.diffOp (h : IsSmooth φ) (Z) : IsSmooth (diffOp Z φ) :=
-  isSmooth_sum fun L _ => (h.derivs L).smul _
-
-theorem isSmooth_tsum {f : ι → G k n → ℂ} {e} (h : ∀ i, IsSmooth (f i)) (level : ∀ i, HasLevel e (f i))
-    (fin : LocallyFinite fun i => Function.support (f i)) :
-    IsSmooth (fun g => ∑' i, f i g) ∧ ∀ L, derivs L (fun g => ∑' i, f i g) = fun g => ∑' i, derivs L (f i) g := by
-  have loc (g) : ∃ s : Finset ι, ∀ L, (fun g => ∑' i, derivs L (f i) g) =ᶠ[𝓝 g] fun g => ∑ i ∈ s, derivs L (f i) g := by
-    obtain ⟨U, hU, hs⟩ := fin.closure g
-    refine ⟨hs.toFinset, fun L => mem_of_superset hU fun x hx => tsum_eq_sum' fun i hi => hs.mem_toFinset.2 ?_⟩
-    exact ⟨x, support_derivs_subset isClosed_closure subset_closure L hi, hx⟩
-  refine isSmooth_of_hasDerivAt (fun L g => ∑' i, derivs L (f i) g) ⟨e, fun a ha g => tsum_congr fun i => level i a ha g⟩
-    (fun L => continuous_iff_continuousAt.2 fun g => ?_) fun L X g => ?_ <;> obtain ⟨s, hs⟩ := loc g
-  · exact (continuous_finsetSum s fun i _ => (h i).continuous L).continuousAt.congr (hs L).symm
-  · exact ((HasDerivAt.fun_sum fun i _ => der_zero (h i) L X g).congr_deriv (hs _).eq_of_nhds.symm).congr_of_eventuallyEq
-      ((hs L).comp_tendsto (((continuous_flow X).const_mul g).tendsto' 0 g (by simp)))
-
-theorem isSmooth_integral [MeasurableSpace ι] {μ : Measure ι} {f : ι → G k n → ℂ} {e} (h : ∀ x, IsSmooth (f x))
-    (level : ∀ x, HasLevel e (f x)) (meas : ∀ L g, AEStronglyMeasurable (fun x => derivs L (f x) g) μ)
-    (dom : ∀ L g₀, ∃ b, Integrable b μ ∧ ∃ U ∈ 𝓝 g₀, ∀ᵐ x ∂μ, ∀ g ∈ U, ‖derivs L (f x) g‖ ≤ b x) :
-    IsSmooth (fun g => ∫ x, f x g ∂μ) ∧ ∀ L, derivs L (fun g => ∫ x, f x g ∂μ) = fun g => ∫ x, derivs L (f x) g ∂μ := by
-  refine isSmooth_of_hasDerivAt (fun L g => ∫ x, derivs L (f x) g ∂μ)
-    ⟨e, fun a ha g => congrArg _ (funext fun x => level x a ha g)⟩ (fun L => continuous_iff_continuousAt.2 fun g => ?_)
-    fun L X g => ?_ <;> obtain ⟨b, hb, U, hU, le⟩ := dom L g
-  · exact continuousAt_of_dominated (.of_forall (meas L)) (mem_of_superset hU fun g hg => le.mono fun x hx => hx g hg) hb
-      (.of_forall fun x => ((h x).continuous L).continuousAt)
-  obtain ⟨b', hb', U', hU', le'⟩ := dom (X :: L) g
-  have := hasDerivAt_integral_of_dominated_loc_of_deriv_le (F := fun t x => derivs L (f x) (g * flow X t))
-    (F' := fun t x => derivs (X :: L) (f x) (g * flow X t)) (((continuous_flow X).const_mul g).tendsto' 0 g (by simp) hU')
-    (.of_forall fun t => meas _ _) (hb.mono' (meas _ _) (le.mono fun x hx => hx _ (by simpa using mem_of_mem_nhds hU)))
-    (meas _ _) (le'.mono fun x hx t ht => hx _ ht) hb' (.of_forall fun x t _ => ((h x).derivs L).hasDerivAt X g t)
-  simpa using this.2
-
-theorem isSmooth_integral_left [MeasurableSpace ι] {μ : Measure ι} (h : IsSmooth φ) {a : ι → G k n} (ha : Measurable a)
-    {w : ι → ℂ} (hw : Integrable w μ) (bdd : (∀ L, ∃ A, ∀ g, ‖derivs L φ g‖ ≤ A) ∨ ∃ C, IsCompact C ∧ ∀ᵐ x ∂μ, a x ∈ C) :
-    IsSmooth (fun g => ∫ x, φ (a x * g) * w x ∂μ) ∧
-      ∀ L, derivs L (fun g => ∫ x, φ (a x * g) * w x ∂μ) = fun g => ∫ x, derivs L φ (a x * g) * w x ∂μ := by
-  obtain ⟨e, he⟩ := h.level
-  have der (L x) : derivs L (fun g => φ (a x * g) * w x) = fun g => derivs L φ (a x * g) * w x := by
-    simp only [mul_comm _ (w x)]
-    exact (derivs_smul L (w x) fun g => φ (a x * g)).trans (congrArg _ (derivs_left L _ φ))
-  simp only [← fun L x => congrFun (der L x)]
-  refine isSmooth_integral (f := fun x g => φ (a x * g) * w x) (e := e) (fun x => (h.left _).mul (isSmooth_const _))
-    (fun x b hb g => by simp only [← mul_assoc, he b hb]) (fun L g => ?_) fun L g₀ => ?_ <;> simp only [der]
-  · exact (((h.continuous L).comp (continuous_mul_const g)).measurable.comp ha).aestronglyMeasurable.mul hw.1
-  obtain ⟨A, U, hU, le⟩ : ∃ A, ∃ U ∈ 𝓝 g₀, ∀ᵐ x ∂μ, ∀ g ∈ U, ‖derivs L φ (a x * g)‖ ≤ A := by
-    obtain bdd | ⟨C, hC, mem⟩ := bdd
-    · exact (bdd L).imp fun A hA => ⟨_, univ_mem, .of_forall fun _ _ _ => hA _⟩
-    obtain ⟨U, cU, hU⟩ := exists_compact_mem_nhds g₀
-    exact ((hC.mul cU).exists_bound_of_continuousOn (h.continuous L).continuousOn).imp fun A hA =>
-      ⟨U, hU, mem.mono fun x hx g hg => hA _ (Set.mul_mem_mul hx hg)⟩
-  exact ⟨_, hw.norm.const_mul A, U, hU, le.mono fun x hx g hg => norm_mul_le_of_le (hx g hg) le_rfl⟩
 
 end AutomorphicGLn.Family

@@ -188,32 +188,4 @@ macro_rules
     | (apply Short.easy; first | easy_hyp $[| apply $ts]* | easy_short)
     | (apply Test.fixed; easy_fixed))
 
-section Example
-
-private structure Par where
-  (h n w : ℕ)
-  odd : ℕ → ℕ → Prop
-  hn : 2 ≤ n
-  hw : w ≤ h ^ 5
-
-private def entry (w a j : ℕ) : ℕ := a / 2 ^ (w * j) % 2 ^ w
-
-open Classical in
-private noncomputable def tot (p : Par) (a b : ℕ) : ℕ :=
-  ∑ i ∈ Finset.range p.h, 2 ^ (p.w * i) * ((Finset.range p.w).filter fun j =>
-    p.odd i j ∧ a.testBit j = false ∧ ∀ k < j, k ≠ b → entry p.w a k > entry p.w b i).card
-
-private lemma easy_entry (hc : Easy c) (ha : Easy a) (hb : Easy b) : Easy fun ω => entry (c ω) (a ω) (b ω) := by
-  unfold entry; easy
-
-private lemma easy_tot {P : Ω → Par} (hP : IsPar Par.h Par.n P) (ha : Easy a) (hb : Easy b) :
-    Easy fun ω => tot (P ω) (a ω) (b ω) := by
-  have := hP.short Par.w 5 Par.hw
-  unfold tot; easy [easy_entry]
-
-example : ∀ᶠ K in atTop, ∀ p : Par, Fast p.h p.n K fun a b _ => ∑ j ∈ Finset.range p.h, tot p (a + j) b :=
-  eventually_fast Par.h Par.n Par.hn _ fun Ω _ P a b c hP ha hb hc => by easy [easy_tot]
-
-end Example
-
 end GaussianFoundations.Seed.Circ

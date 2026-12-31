@@ -153,13 +153,6 @@ theorem sum_congr [F.Separated] {f : I.N → A.Hom C} {g : I.N → B.Hom C} {x :
     (hf : Internal f := by fun_prop) (hg : Internal g := by fun_prop) : sum n f x = sum n g y := by
   simp only [sum, comp_app]
   exact congrArg _ (pow_ext fun j lt => by rw [eval_pi lt x, eval_pi lt y, h j lt])
-theorem sum_add {f g : I.N → A.Hom B} (x : F.E A) (hf : Internal f := by fun_prop) (hg : Internal g := by fun_prop) :
-    sum n (fun j => f j + g j) x = sum n f x + sum n g x := by
-  have : Internal fun j => f j + g j := (hf.indexedHom.map₂ hg.indexedHom fun _ => (· + ·)).internalHom fun _ => .of_forall fun _ => rfl
-  refine (app_eq_of_points (fun α => ?_) x).trans (add_app _ _ x)
-  simp only [sum, comp_app, add_app, ← app_add]
-  exact congrArg _ (pow_ext fun j lt => by rw [app_add, eval_pi lt α, eval_pi lt α, eval_pi lt α, add_app])
-
 end Carrier.Hom
 
 theorem Carrier.exists_frame (A : Carrier I) : ∃ (n : I.N) (c : I.N → ∀ i, Option (A.J i)) (f : A.Hom ((int I).pow n))

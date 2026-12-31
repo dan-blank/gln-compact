@@ -50,14 +50,6 @@ theorem keeps (x : Cv Λ M) : Fil.KeepsSub c.z c.z' (F x) := by
   rw [hF.gen]
   exact kept.resolve_left (by exact_mod_cast pow_ne i)
 
-theorem zero (hz : c.z = 0) (x : Cv Λ M) : F x = x.1 s := by
-  refine ext_above j F.mono (Cv.ev s).mono hF.val (Cv.val_ev s) (fun i 𝔟 h => ?_) x
-  rw [hF.gen, gradedFiberAt, 𝔟.subbundleGradedFiber_zero (det_ne _) _ (by rw [smul_z, hz, HCone.smul_zero])]
-  change _ = 𝔟.fib (pt (Λ.root (j + i) s))
-  rcases zeroPt_nodeMat (Λ.root (j + i) s) with e | e
-  · rw [e]
-  · rw [e, ← neg_one_smul K, 𝔟.fib_smul _ (neg_ne_zero.2 one_ne_zero)]
-
 theorem succ : IsGradedEval (j + 1) s (c.smul Λ.q) F := by
   refine ⟨hF.val, fun i 𝔟 h => ?_⟩
   rw [Nat.add_assoc, hF.gen]

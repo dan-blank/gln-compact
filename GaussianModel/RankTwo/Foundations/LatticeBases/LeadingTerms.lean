@@ -22,9 +22,6 @@ theorem Basis.lead_le (b : Basis M E) (t : ℝ) (Y : K.Mod ι) : lead t (b.down 
 @[simp] theorem rkLead_twist (s t : ℝ) (M Y : K.Mod ι) : rkLead M t (twist s Y) = rkLead M (t - s) Y := by
   rw [rkLead, rkLead, ← gens_twist s _ Y, twist_twist, add_sub_cancel]
 
-theorem rkLead_lat (A : K.Sub ι) (t : ℝ) (Y : K.Mod ι) : rkLead (lat A) t Y = rk (lead t (Y ⊓ sub A)) := by
-  rw [← neg_neg t, ← zero_sub (-t), ← rkLead_twist]; simp [rkLead, gens_lat, lead]
-
 @[simp] theorem rkLead_nonneg (M : K.Mod ι) (t Y) : 0 ≤ rkLead M t Y := by obtain ⟨E, -, ⟨b⟩⟩ := exists_basis M; exact b.rk_lead t Y ▸ rk_nonneg _
 
 @[gcongr] theorem rkLead_mono (M : K.Mod ι) (h : s ≤ t) (l : Y ≤ Z) : rkLead M s Y ≤ rkLead M t Z := by

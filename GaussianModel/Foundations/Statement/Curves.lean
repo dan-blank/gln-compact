@@ -29,36 +29,4 @@ structure HasGraphs (π : Primes Z) (σ : Sections C A) (K : ∀ k : ℕ, (Z →
 
 open MeasureTheory Places Filter
 
-structure AreGraphs [Places L] (X : Curve L Z) (K : ∀ k : ℕ, (Z → ℝ) → L.Sub (Fin k)) (unit : X.Point → L.Place → ℝ) : Prop where
-  generic : X.generic.NeBot
-  unit_nonneg (y v) : 0 ≤ unit y v
-  normal : ∀ᶠ y in X.generic, (∀ᵐ v, 0 < unit y v ↔ ∃ σ, y.Pure v σ) ∧
-    MeasurePreserving y.offset (volume.withDensity fun v => .ofReal (unit y v)) volume
-  orders : ∀ᶠ y in X.generic, ∀ v v' u, 0 < unit y v → 0 < unit y v' → y.offset v = u * y.offset v' →
-    ∀ (ι : Type) [Finite ι] (f : Mat ι Unit) (Y : L.Sub ι), X.Expr Y → ∀ a,
-      tail ((sheaf (X.tr u Y)).map f) v' (unit y v' * (Z.exp u * a)) = tail ((sheaf Y).map f) v (unit y v * a)
-  sections {ψ} : IsProfile ψ → ∃ I : ℕ → X.Point → L.Sheaf Unit, (∀ n, X.Moving (I n)) ∧ ∀ᶠ y in X.generic,
-    (∀ n, X.σ.Dom (I n y)) ∧ TendsTo (I · y) (fun v => unit y v * ψ (y.offset v)) ∧
-      ∀ k, y.Dom (K k ψ) ∧ Tendsto (fun n => X.σ.Γ k (I n y)) atTop (𝓝 ((y (K k ψ)).left Unit))
-
-structure GoodBump (π : Primes Z) (σ : Sections C A) (K : ∀ k : ℕ, (Z → ℝ) → L.Sub (Fin k)) (C₀ : ℝ) (ψ : Z → ℝ) : Prop extends IsProfile ψ where
-  continuous : Continuous ψ
-  pos : 0 < ψ 1
-  symm (z) : ψ z⁻¹ = Z.exp z * ψ z
-  ht_le : ∀ h > 0, ∀ (u : Z) (k : ℕ), ∀ w ∈ Set.Icc (0 : ℝ) k, let Y := K k (fun z => h * ψ (z * u⁻¹)) ⊓ σ.T k w
-    Bdl Y ∧ ht Y ≤ h * Z.exp u * ((∫ z, ψ z) * w + 450 * C₀ ^ 2 * h)
-  weil : π.Weil ψ
-
-def HasBumps [Places L] (π : Primes Z) (X : Curve L Z) (K : ∀ k : ℕ, (Z → ℝ) → L.Sub (Fin k)) (unit : X.Point → L.Place → ℝ) : Prop :=
-  ∃ (B : L.Sub Unit) (C₀ t₁ : ℝ) (s : Z → ℝ → ℝ), X.Expr B ∧ (∀ z, ht (X.tr z B) ≤ C₀ * Z.exp z) ∧
-    (∀ᶠ y : X.Point in X.generic, ∀ v, 0 < unit y v → ∀ h, tail (sheaf B ⊔ sheaf (y B)) v (unit y v * h) = s (y.offset v) h) ∧
-    let bump (t : ℝ) (σ : Z) := ∫ h in Set.Ioi 0, max (s σ h - t) 0
-    (∀ t ∈ Set.Ioo t₁ (1 - rk B), GoodBump π X.σ K C₀ (bump t)) ∧ ∀ V ∈ 𝓝 1, ∃ t ∈ Set.Ioo t₁ (1 - rk B), tsupport (bump t) ⊆ V
-
-def TheoremB : Prop := ∀ (Z : Flow) [IsMulCommutative Z] (π : Primes Z) (L : Lin) [World L] (c : Code L π),
-  Z.Lie → π.Independent → c.Lipschitz → c.Faithful →
-    ∃ (G : Family.Solution ⟨L, c.A⟩) (c' : Code G.L π) (_ : Sheaves G.L) (_ : Places G.L) (X : Curve G.L Z),
-      c'.A = G.A ∧ c'.Lipschitz ∧ c'.Faithful ∧ X.A = G.A ∧ X.C = G.Λ.constants ∧ RiemannRochSectionProperties X.σ ∧
-        ∃ K unit, HasGraphs π X.σ K ∧ AreGraphs X K unit ∧ HasBumps π X K unit
-
 end GaussianFoundations.Statement

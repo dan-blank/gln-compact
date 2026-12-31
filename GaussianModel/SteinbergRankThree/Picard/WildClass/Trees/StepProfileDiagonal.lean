@@ -20,14 +20,6 @@ theorem edge_eq (ψ) : edge F F' ψ = (two d).source.sub ((two d).label.graphKer
 theorem space_two : (two d).source.space = F.source.space ⊓ F'.source.space :=
   (two d).space_eq.trans (eq_of_forall_le_iff fun _ => le_iInf_iff.trans (Fin.forall_fin_two.trans le_inf_iff.symm))
 
-include d in
-theorem tendsto_edge (ψ : Profile 𝔾) : Tendsto (fun ε => edge F F' (inside ε ψ)) (𝓝[>] 0) (𝓝 (F.frame.D F'.frame ψ)) := by
-  rw [← inf_eq_right.2 ((le_inf (F.frame.D_le_left F'.frame ψ) (F.frame.D_le_right ..)).trans (space_two d).ge)]
-  simp only [edge_eq d]
-  refine (two d).tendsto_sub_graphKer zero_ne_one ψ (eventually_nhdsWithin_of_forall fun ε p => ⟨ε, p, inside_le_lower p ψ⟩) fun δ q => ?_
-  filter_upwards [Ioo_mem_nhdsGT (half_pos q)] with ε ⟨p, l⟩ u
-  exact (Divisor.lower_le_lower le_rfl (by linarith) u).trans (lower_le_inside p ψ u)
-
 end
 
 theorem edge_of_copy {g} {U U' : Framing K} (a : F.IsCopy g U) (b : F'.IsCopy g U') (ψ) : edge U U' ψ = perm g (edge F F' ψ) := by
@@ -48,29 +40,6 @@ theorem edge_of_copy {g} {U U' : Framing K} (a : F.IsCopy g U) (b : F'.IsCopy g 
   · simp [space_two, a.space, b.space]
 
 variable (F F')
-
-theorem edge_le (ψ) : edge F F' ψ ≤ F.source.space ⊓ F'.source.space := by
-  rw [edge]; split
-  exacts [(Label.Source.sub_le ..).trans (space_two _).le, bot_le]
-
-theorem edge_anti (l : ψ ≤ φ) : edge F F' φ ≤ edge F F' ψ := by
-  rw [edge, edge]; split
-  exacts [Label.Source.sub_mono _ (graphKer_anti l), le_rfl]
-
-theorem edge_sup (a : Measurable ψ) (_ : Measurable φ) : edge F F' (ψ ⊔ φ) = edge F F' ψ ⊓ edge F F' φ := by
-  refine le_antisymm (le_inf (edge_anti _ _ le_sup_left) (edge_anti _ _ le_sup_right)) ?_
-  simp only [edge]; split; swap
-  · simp
-  rw [← Label.Source.sub_inf]
-  refine Label.Source.sub_mono _ fun s h => mem_graphKer.2 fun δ t Z m l => ?_
-  have n := measurableSet_le (measurable_const (a := t)) (a.comp (Lam.measurable_shift (0 : Fin 2) 1 δ))
-  have x := mem_graphKer.1 h.1 δ t _ (m.inter n) fun _ k => k.2
-  have y := mem_graphKer.1 h.2 δ t _ (m.diff n) fun g k => (le_sup_iff.1 (l g k.1)).resolve_left k.2
-  rw [graphJets, ← Set.inter_union_sdiff Z, only_union (m.inter n) (m.diff n) Set.disjoint_sdiff_inter.symm, add_mul]
-  exact congr($x + $y).trans (add_zero _)
-
-theorem on_edge (ψ) : On (F.source.sites ∪ F'.source.sites) (edge F F' ψ) := (on_iff (F.source.countable.union F'.source.countable)).2 fun _ e =>
-  (edge_of_copy (F.isCopy_self fun s m => e s (.inl m)) (F'.isCopy_self fun s m => e s (.inr m)) ψ).symm
 
 theorem perm_edge {g a b a' b' : Equiv.Perm Site} (h : ∀ s ∈ F.source.sites, g (a s) = a' s) (k : ∀ s ∈ F'.source.sites, g (b s) = b' s) (ψ) :
     perm g (edge (F.copy a) (F'.copy b) ψ) = edge (F.copy a') (F'.copy b') ψ := (edge_of_copy (F.isCopy_copy h) (F'.isCopy_copy k) ψ).symm

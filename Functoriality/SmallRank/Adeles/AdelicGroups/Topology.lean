@@ -167,15 +167,6 @@ theorem F_discrete {K : Set (RR F S0 × Af F S0)} (hK : IsCompact K) :
       exact (norm_le_pi_norm _ (⟨u, hu⟩ : T)).trans h.2
   · rw [Finset.mem_union, not_or] at hv
     exact hT ⟨_, hx, rfl⟩ ⟨v, hv.1⟩ fun h' => hv.2 (Finset.mem_image.2 ⟨_, h', rfl⟩)
-example : IsTopologicalRing (RR F S0) := inferInstance
-example : T2Space (RR F S0) := inferInstance
-example : LocallyCompactSpace (RR F S0) := inferInstance
-example : SecondCountableTopology (RR F S0) := inferInstance
-example : BorelSpace (RR F S0) := inferInstance
-example (v : Pl F) : IsTopologicalRing (Fv F v) := inferInstance
-example (v : Pl F) : SecondCountableTopology (Fv F v) := inferInstance
-example (v : Pl F) (n : ℕ) : BorelSpace (Fin n → Fv F v) := inferInstance
-example : Countable (Pf F S0) := inferInstance
 end SymplecticTransfer
 end
 end
@@ -241,8 +232,6 @@ instance isTopologicalGroup_symplectic : IsTopologicalGroup (Sp n A) :=
     continuous_inv := Continuous.subtype_mk
       ((continuous_const.matrix_mul continuous_subtype_val.matrix_transpose).matrix_mul
         continuous_const) _ }
-example : IsTopologicalGroup (GL ι A) := inferInstance
-example : IsTopologicalAddGroup (Sym n A) := inferInstance
 theorem gl_det_cont : Continuous fun g : GL ι A => g.val.det := Units.continuous_val.matrix_det
 theorem continuous_generalLinearGroup_det : Continuous (GeneralLinearGroup.det : GL ι A → Aˣ) :=
   Units.continuous_iff.2 ⟨gl_det_cont, Units.continuous_coe_inv.matrix_det⟩
@@ -278,12 +267,9 @@ theorem unipotentRadicalSp_closed (wt) : IsClosed (unipotentRadicalSp (n := n) w
 theorem isClosed_unipotentRadicalGL (wt : ι → ℤ) : IsClosed (unipotentRadicalGL wt A : Set (GL ι A)) := by
   convert (rad_closed (A := A) wt).preimage Units.continuous_val using 1
   ext g; exact mem_unipotentRadicalGL
-example : T2Space (Sp n A) := inferInstance
-example : T2Space (GL ι A) := inferInstance
 variable [LocallyCompactSpace A]
 instance locallyCompactSpace_symplectic : LocallyCompactSpace (Sp n A) := isClosedEmbedding_symplectic_val.locallyCompactSpace
 instance locallyCompactSpace_symmetricMatrix : LocallyCompactSpace (Sym n A) := sym_closedEmb.locallyCompactSpace
-example : LocallyCompactSpace (GL ι A) := inferInstance
 theorem isClosed_unitriangularGroup {ι : Type} [Fintype ι] [LinearOrder ι] : IsClosed (unitriangularSubgroup ι A : Set (GL ι A)) := by
   have : (unitriangularSubgroup ι A : Set (GL ι A)) = ⋂ i, ⋂ j, ⋂ (_ : j ≤ i), {u | u.val i j = (1 : Matrix ι ι A) i j} := by
     ext u; simp only [Set.mem_iInter]; rfl
@@ -324,21 +310,6 @@ instance locallyCompactSpace_adelicRadicalGL (wt : ι → ℤ) : LocallyCompactS
 instance locallyCompactSpace_normOne_subgroup : LocallyCompactSpace (G1 F S0 ι) := locallyCompactSpace_closed_subgroup isClosed_normOneAdelicGL
 instance locallyCompactSpace_radical_subgroupOf_normOne (wt : ι → ℤ) : LocallyCompactSpace ((adelicUnipotentRadicalGL F S0 ι wt).subgroupOf (G1 F S0 ι)) :=
   locallyCompactSpace_closed_subgroup ((isClosed_adelicRadicalGL wt).preimage continuous_subtype_val)
-abbrev IsLocallyCompactBorelGroup (H : Type) [Group H] [TopologicalSpace H] [MeasurableSpace H] : Prop :=
-  IsTopologicalGroup H ∧ T2Space H ∧ LocallyCompactSpace H ∧ SecondCountableTopology H ∧ BorelSpace H
-example : IsLocallyCompactBorelGroup (GS F S0 n) := ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-example : IsLocallyCompactBorelGroup (SAdicSymplecticGroup F S0 n) := ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-example : IsLocallyCompactBorelGroup (GA F S0 n) := ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-example : IsLocallyCompactBorelGroup (AdelicGL F S0 ι) := ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-example : IsLocallyCompactBorelGroup (G1 F S0 ι) := ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-example (wt) : IsLocallyCompactBorelGroup (adelicUnipotentRadicalSp (n := n) S0 wt) :=
-  ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-example (wt : ι → ℤ) : IsLocallyCompactBorelGroup ((adelicUnipotentRadicalGL F S0 ι wt).subgroupOf (G1 F S0 ι)) :=
-  ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-example (wt) : IsLocallyCompactBorelGroup (unipotentRadicalSp (n := n) wt ℝ) :=
-  ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-example (v : Pl F) (wt : ι → ℤ) : IsLocallyCompactBorelGroup (unipotentRadicalGL wt (Fv F v)) :=
-  ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
 end glob
 end SymplecticTransfer
 end

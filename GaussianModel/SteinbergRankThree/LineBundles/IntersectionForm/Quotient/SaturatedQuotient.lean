@@ -6,10 +6,6 @@ noncomputable section
 namespace SteinbergRankThree.Bundles
 open GaussianFoundations Maass RankTwoForms Lam Curves Filter Function
 
-theorem Curves.Weights.ext_nef {M : Weights} {n} {f g : MultilinearMap ℤ (fun _ : Fin n => M.Λ) ℝ} (h : ∀ μ : Fin n → M.nef, f (μ ·) = g (μ ·)) : f = g :=
-  MultilinearMap.ext_of_span_eq_top (g := fun _ (a : M.nef) => a.1) (fun _ => eq_top_iff.2 fun μ _ => let ⟨a, x, y⟩ := M.exists_nef μ
-    add_sub_cancel_right μ a ▸ sub_mem (Submodule.subset_span ⟨⟨_, y⟩, rfl⟩) (Submodule.subset_span ⟨⟨_, x⟩, rfl⟩)) h
-
 namespace Pieces
 
 variable [Datum] {K : Lin} [Tensor K] [ValuedField K] {M : Weights} {V : Type} [AddCommGroup V] [Module (UnitBallSubring₆ K) V]
@@ -22,9 +18,6 @@ structure Saturates : Prop where
   exact : B.Exact
   le : B.obj ≤ A.obj
   inf_le {a b : M.nef} {δ} : 0 ≤ δ → b - a = M.wt δ → A.obj a ⊓ B.obj b ≤ B.obj a
-
-variable (A B δ) in
-def Misses : Prop := ∃ c, ∀ a b : M.nef, b - a = M.wt δ → A.obj (c + b) ≤ A.obj (c + a) ⊔ B.obj (c + b)
 
 theorem length_modulo (p : 0 ≤ δ) (w : b - a = M.wt δ) (c) :
     ((A.modulo B).quot a b).length c = relLength (A.obj (b + c)) (A.obj (a + c) ⊔ B.obj (b + c)) := by
@@ -71,11 +64,5 @@ theorem length_add (p : 0 ≤ δ) (w : b - a = M.wt δ) (c) :
     sup_eq_left.2 (h.le _)]
 
 end Saturates
-
-theorem Misses.eq_zero (h : A.Misses B δ) (p : 0 ≤ δ) (t : (A.modulo B).IsTop Φ) : Φ δ = 0 := Weights.ext_nef fun μ => by
-  obtain ⟨⟨c, h⟩, a, x, y⟩ := And.intro h (M.exists_nef (M.wt δ))
-  have w : ((c + ⟨_, y⟩ : M.nef) - (c + ⟨_, x⟩ : M.nef) : M.Λ) = M.wt δ := by simp
-  refine (t.eq p w μ).trans (Finset.sum_eq_zero fun I _ => ?_)
-  rw [length_modulo p w, add_assoc, add_assoc, relLength_of_le (h _ _ (by simp))]; simp
 
 end SteinbergRankThree.Bundles.Pieces

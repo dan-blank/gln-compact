@@ -185,70 +185,9 @@ lemma hom_one {H : Subgroup G} {Q : Type} [Group Q] {f : G → Q} (h : IsHom H f
   rw [mul_one] at this
   exact left_eq_mul.1 this
 
-lemma det_eq {F : Fld} {A : CompleteNoetherianLocalAlgebra E} {r : Rep 2 A.R} (h : IsHom (Gal F) r) (d : Det E (Gal F) r) {g : G} (hg : g ∈ Gal F) :
-    (r g).val.det = algebraMap _ A.R (PolarisedDeformation.integralCyclotomicChar E g⁻¹) := by
-  have a := d g⁻¹ (inv_mem hg)
-  have b : (r g⁻¹).val.det * (r g).val.det = 1 := by
-    rw [← Matrix.det_mul, ← Units.val_mul, ← h _ (inv_mem hg) _ hg, inv_mul_cancel, hom_one h]
-    simp
-  calc (r g).val.det = (algebraMap _ A.R (PolarisedDeformation.integralCyclotomicChar E g⁻¹) * (r g⁻¹).val.det) * (r g).val.det := by rw [a, one_mul]
-    _ = _ := by rw [mul_assoc, b, mul_one]
-
 lemma lift_mono {H H' : Subgroup G} {ρb : Rep 2 (kl l)} {A : CompleteNoetherianLocalAlgebra E} {r : Rep 2 A.R} (h : IsLift E H ρb (maximalIdeal A.R) r)
     (le : H' ≤ H) : IsLift E H' ρb (maximalIdeal A.R) r :=
   ⟨h.hom.mono le, TameTaylorWilesSystems.TameRingComponents.rep_continuous_mono h.cont le, fun g hg => h.red g (le hg)⟩
-
-theorem fin_F {F K L : Fld} {T : Finset (Ideal Zb)} {U : Set (Ideal Zb)} {s : Rep 2 (ZMod l)} {ρb : Rep 2 (kl l)}
-    (fd : FiniteDimensional ℚ_[l] E) (fK : FiniteDimensional ℚ K) (fL : FiniteDimensional ℚ L) (hFK : F ≤ K)
-    (hs : IsHom (Gal F) s) (hb : IsHom (Gal F) ρb) (hX : ∀ g ∈ Gal F, ∃ X : GL (Fin 2) (OE E), map (rs E) X = ρb g)
-    (h1 : ∀ g ∈ Gal F, s g = 1 → ρb g = 1) (mT : ∀ P ∈ T, P.IsMaximal) (mU : ∀ P ∈ U, P.IsMaximal) (lU : ∀ P ∈ U, (l : Zb) ∉ P)
-    (cov : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ¬ PolarisedDeformation.GreenbergWilesCohomology.Out F T P)
-    (cov2 : ∀ P : Ideal Zb, P.IsMaximal → P ∉ U → (l : Zb) ∉ P → PolarisedDeformation.GreenbergWilesCohomology.Out F T P)
-    (triv : ∀ P ∈ U, ∀ g ∈ loc K P, s g = 1) {Rv : T → CompleteNoetherianLocalAlgebra E} {ρv : ∀ P, Rep 2 (Rv P).R} {Z : ∀ P, Set (Pt (Rv P))}
-    (lo : AreUniversalLocalLifts F ρb Rv ρv)
-    (bx : ∀ P : T, (l : Zb) ∈ P.1 → ∀ y ∈ Z P, ∀ σ, IsPt (loc F P.1) (ρv P) (y : (Rv P).R →+* Ql l) σ → TameTaylorWilesSystems.Box 2 1 F P.1 σ)
-    (un : ∀ P : T, (l : Zb) ∉ P.1 → ∀ y ∈ Z P, ∀ g ∈ Ine P.1 ⊓ Gal F, s g = 1 → ((ρv P g).val.map y - 1) ^ 2 = 0)
-    (fu : ∀ (A : CompleteNoetherianLocalAlgebra E) (r : Rep 2 A.R), IsDomain A.R → (l : A.R) = 0 → IsLift E (Gal K) ρb (maximalIdeal A.R) r →
-      Det E (Gal K) r → (∀ P : Ideal Zb, P.IsMaximal → P ∉ U → (l : Zb) ∉ P → Unram K P r) →
-      (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Lim (loc K P) ρb A r (TameTaylorWilesSystems.Box 2 1 K P)) →
-      (∀ P ∈ U, Lim (loc K P) ρb A r (Uni K P)) → ∀ g ∈ Gal L, IsIntegral (OE E) (r g).val.trace) :
-    ∀ (A : CompleteNoetherianLocalAlgebra E) (r : Rep 2 A.R) (γ : T → GL (Fin 2) A.R) f, IsDomain A.R → (l : A.R) = 0 → FixedDeterminantLift F T ρb A r →
-      (∀ P, One A (γ P)) → Cls F ρv r γ f → (∀ P, van _ (Z P) ≤ RingHom.ker (f P)) →
-      ∀ g ∈ Gal F, IsIntegral (OE E) (r g).val.trace := by
-  intro A r γ f dom l0 gl one cl kf g hg
-  have le := Gal_anti hFK
-  have tr : ∀ (P' : Ideal Zb) (S : Rep 2 (Ol l) → Prop), ¬ PolarisedDeformation.GreenbergWilesCohomology.Out F T P' →
-      (∀ (P₀ : T) (x : G), x ∈ Gal F → P' = x • P₀.1 → ∀ X : GL (Fin 2) (OE E), ∀ y ∈ Z P₀, ∀ σ',
-        IsPt (loc K P') (cj (map (aM (Rv P₀).R) X) (cs x (ρv P₀))) (y : (Rv P₀).R →+* Ql l) σ' → S σ') →
-      Lim (loc K P') ρb A r S := fun P' S hO h => by
-    simp only [PolarisedDeformation.GreenbergWilesCohomology.Out, not_forall, not_not] at hO
-    obtain ⟨P₀, a, x, hx, rfl⟩ := hO
-    obtain ⟨X, eX⟩ := hX x hx
-    exact lim_tr hFK hx hb eX (lo ⟨P₀, a⟩).1 gl.lift (f ⟨P₀, a⟩) (γ ⟨P₀, a⟩) (one _) (cl ⟨P₀, a⟩) (kf ⟨P₀, a⟩)
-      (h ⟨P₀, a⟩ x hx rfl X)
-  have key : ∀ g ∈ Gal L, IsIntegral (OE E) (r g).val.trace := fu A r dom l0 (lift_mono gl.lift le)
-    (fun x hx => gl.det x (le hx)) (fun P m nU nl x hx => gl.unr P m (cov2 P m nU nl) x ⟨hx.1, le hx.2⟩)
-    (fun P m lP => tr P _ (cov P m lP) fun P₀ x hx e X y hy σ' hp => by
-      subst e
-      have lP₀ : (l : Zb) ∈ P₀.1 := (EllipticTateModule.TeichmullerQuadraticTwisting.nat_smul_mem _ _).1 lP
-      have hc : ∀ z ∈ loc K (x • P₀.1), x⁻¹ * z * x ∈ loc F P₀.1 := fun z hz => conj_mem hFK hx hz
-      obtain ⟨⟨σ₀, h₀⟩, -⟩ := (LocalLiftingRing.ptInt l E (Rv P₀) y fd).2.2 2 _ ρb (ρv P₀) (lo P₀).1
-      exact box_tr fK (mT _ P₀.2) lP₀ hc (bx P₀ lP₀ y hy σ₀ h₀) (pt_tr hc hp h₀))
-    fun P hU => by
-      by_cases hO : PolarisedDeformation.GreenbergWilesCohomology.Out F T P
-      · exact lim_unr ⟨fK, mU P hU, lU P hU⟩ fd (fun x hx => h1 x (le hx.2) (triv P hU x hx))
-          (lift_mono gl.lift (inf_le_right.trans le)) fun x hx => gl.unr P (mU P hU) hO x ⟨hx.1, le hx.2⟩
-      · refine tr P _ hO fun P₀ x hx e X y hy σ' hp => uni_tr hp fun z hz => ?_
-        subst e
-        have lP₀ : (l : Zb) ∉ P₀.1 := fun h => lU _ hU ((EllipticTateModule.TeichmullerQuadraticTwisting.nat_smul_mem _ _).2 h)
-        have zF := le hz.2
-        refine un P₀ lP₀ y hy _ (conj_mem_inertia₇ hFK hx hz) ?_
-        rw [hs _ (mul_mem (inv_mem hx) zF) _ hx, hs _ (inv_mem hx) _ zF, triv _ hU z (mem_local_of_mem_inertia hz), mul_one, AutomorphyLiftingStatement.IsHom.inv hs hx,
-          inv_mul_cancel]
-  obtain ⟨m, hm, hgm⟩ := power_mem_aux fL g
-  refine tr_int _ _ (det_eq gl.lift.hom gl.det hg) hm ?_
-  have := key _ hgm
-  rwa [hom_pow gl.lift.hom (hom_one gl.lift.hom) hg, Units.val_pow_eq_pow_val] at this
 
 lemma exists_map_residue_eq_map (fd : FiniteDimensional ℚ_[l] E) (i : ZMod l →+* kl l) (z : GL (Fin 2) (ZMod l)) :
     ∃ X : GL (Fin 2) (OE E), map (rs E) X = map i z := by

@@ -82,9 +82,6 @@ macro_rules
     | (with_reducible refine WithinAll.move ?_ _); within_all
     | fail "within_all could not prove this goal")
 
-example {M Y Z : K.Mod ι} {B C : P → K.Mod ι} {A : P → K.Sub ι} {m : P → ℝ} (b : Bdd m) (h : M ≲ᵤ B) (l : Y ≤ M) :
-    Y ⊓ Z ≲ᵤ fun z => C z ⊔ B z ⊓ twist (m z + 1) M ⊓ vanish M A (fun _ => 2) z := by within_all
-
 end ValuedField
 
 namespace Weight

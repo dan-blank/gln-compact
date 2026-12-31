@@ -59,9 +59,6 @@ def HasDeep (a : ℝ) : Prop := ∀ ⦃ι : Type⦄ ⦃𝒰 : Filter ι⦄ ⦃s 
 
 variable {X l p Z t}
 
-theorem HasFull.deep (h : HasFull X l p t a) (Z) : HasDeep X l p Z t a := fun _ _ _ lim _ _ _ _ _ _ mem _ z =>
-  ((lim.eventually h).and mem).mono fun _ k => le_add_of_le_of_nonneg (k.1 k.2.along) z.le
-
 theorem HasDeep.on {W} (h : HasDeep X l p (fun i => insert W (Z i)) t Δ) {ι : Type} {𝒰 : Filter ι} {s : ι → I} (lim : Tendsto s 𝒰 l) (R : ι → Type) [∀ i, Ring (R i)]
     [∀ i, Algebra ℚ (R i)] [∀ i, BigLength (R i)] :
     HasNorm (Y := fun _ => X.self) (R := R) 𝒰 (fun i => p (s i)) (KilledByDivisor (fun i => Belongs (Z (s i))) W) (fun i E => t (s i) E.obj.chi) Δ := fun _ deep mem =>

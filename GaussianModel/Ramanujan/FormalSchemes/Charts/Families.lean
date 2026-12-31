@@ -18,15 +18,10 @@ namespace IsFamily
 
 variable {𝔛}
 
-theorem zero : 𝔛.IsFamily n 0 := ⟨fun _ => zero_mem _, by simp⟩
-
 theorem one : 𝔛.IsFamily 0 1 := ⟨fun _ => SetLike.one_mem_graded _, by simp⟩
 
 theorem add (f : 𝔛.IsFamily n a) (g : 𝔛.IsFamily n b) : 𝔛.IsFamily n (a + b) :=
   ⟨fun c => add_mem (f.mem c) (g.mem c), fun l c c' => by simpa [add_sub_add_comm] using add_mem (f.res l c c') (g.res l c c')⟩
-
-theorem smul (f : 𝔛.IsFamily n a) (s : k) : 𝔛.IsFamily n (s • a) :=
-  ⟨fun c => Submodule.smul_mem _ s (f.mem c), fun l c c' => by simpa [smul_sub] using Submodule.smul_of_tower_mem _ s (f.res l c c')⟩
 
 theorem mul (f : 𝔛.IsFamily e a) (g : 𝔛.IsFamily n b) : 𝔛.IsFamily (e + n) (a * b) :=
   ⟨fun c => Chart.mul_mem (f.mem c) (g.mem c), fun l c c' => by simpa using Ideal.mul_sub_mul_mem _ (f.res l c c') (g.res l c c')⟩

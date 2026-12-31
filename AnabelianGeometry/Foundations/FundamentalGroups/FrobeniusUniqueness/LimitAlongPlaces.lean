@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.GoodReduction.Statements
 import AnabelianGeometry.Foundations.Curves.FixedFieldModel.LevelData
-import AnabelianGeometry.Foundations.FundamentalGroups.Specialization.GoodReductionData
+import AnabelianGeometry.Foundations.Curves.PicardTorsion.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.Defs
 
 noncomputable section

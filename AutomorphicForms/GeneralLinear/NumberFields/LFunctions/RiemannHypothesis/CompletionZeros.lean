@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.CompletionZerosStatement
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.GrandRiemannHypothesis
-import AutomorphicForms.GeneralLinear.AllFields.DegreeOneField
 import AutomorphicForms.GeneralLinear.EveryPlace.Theorem
 
 open NumberField Filter Complex RamanujanSelberg Topology

@@ -13,9 +13,4 @@ theorem ringKrullDim_iwasawa [Fact p.Prime] [IsLocalRing A] [IsNoetherianRing A]
   classical
   rw [ringKrullDim_eq_of_ringEquiv (Iwasawa.coords A e).toRingEquiv, CA.ringKrullDim_mvPowerSeries]
 
-example [IsFiniteZpModule p Γ] [IsMulTorsionFree Γ] (k : Type) [Field k] [CharP k p] : IsRegularRing (Iwasawa k Γ) := inferInstance
-
-example [IsFiniteZpModule p Γ] [IsMulTorsionFree Γ] [IsDomain A] [IsDiscreteValuationRing A] [PComplete p A] :
-    IsRegularRing (Iwasawa A Γ) := inferInstance
-
 end ArtinAllFields.BaseChange₃

@@ -103,20 +103,4 @@ structure Big (A : Arith) (Δ : Cusped K n) (Cr : Carrier n j) (s : ℕ) extends
   nw_eq : ∀ᶠ i in (S.U : Filter ℕ), nw i = Ar.nb i
   dat : ∀ i, Dat X (S.C i) (Fin (S.J i)) (Sp i) (S.T i) (τ i) (m i) (nw i) (Ar.X.μ i) (Ar.X.deg i)
 
-namespace Big
-variable {A : Arith} {Δ : Cusped K n} {Cr : Carrier n j} {s : ℕ} (E : Big A Δ Cr s)
-structure Eye where
-  V : E.Ar.Sight
-  fine : Fine V E.Ar.n E.Ar.X.H₁
-  et : ∀ i, E.Ar.X.H₁ i ≤ V.s.et i ∧ (E.m i : ℝ) ≤ V.s.et i
-  γ : ∀ i, V.P i → (ℂ ≃ₐ[K] ℂ)
-  σ_eq : ∀ i p x, V.σ i p x = γ i p ((E.Sp i).ι x)
-  k : ∀ i, V.P i → E.S.G i
-  k_eq : ∀ i p, (k i p).1 = Aff.lin (Cr.θ _ (Δ.r (E.S.N i) (γ i p)⁻¹))
-  a : (Matrix Cr.R Cr.R ℂ)ˣ
-  a_eq : a.1 = hat Cr ℂ Δ.Ω
-variable {E}
-variable (E)
-end Big
-
 end PeriodBoundGradedLattices

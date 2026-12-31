@@ -50,10 +50,6 @@ theorem inner_FZ_eq_entropy_of_funOf {Z : NameSampleSpace → Γ} {Z' : NameSamp
   obtain ⟨I, hI⟩ := h.exists_on
   have chain := LeveledPartitionParty.oneChain_F hI (ker_le_of_funOf h')
   rw [FZ, FZ, W.inner_eq_entropyInner_of_oneChain chain.1, chain.2, ent_ker (hI.trans (ker_le_of_funOf h'))]
-theorem dist_sq_varFiltration_of_funOf {Z : NameSampleSpace → Γ} {Z' : NameSampleSpace → Δ} (h : Loc Z) (h' : FunOf Z' Z) :
-    dist (FZ W Z) (FZ W Z') ^ 2 = H Z - H Z' := by
-  rw [dist_sq_eq, norm_sq_varFiltration h, norm_sq_varFiltration (h.funOf h'), inner_FZ_eq_entropy_of_funOf h h']
-  ring
 theorem dist_varFiltration_le {Z : NameSampleSpace → Γ} {Z' : NameSampleSpace → Δ} (h : Loc Z) (h' : Loc Z') :
     dist (FZ W Z) (FZ W Z') ≤ √(H (pair Z Z') - H Z') + √(H (pair Z Z') - H Z) := by
   obtain ⟨I, hI⟩ := (h.pair h').exists_on

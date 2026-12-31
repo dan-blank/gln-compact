@@ -20,9 +20,6 @@ theorem ev_adeleMap_eq_iff {w : Place F} {x y} : ev w (adeleMap₃ f x) = ev w (
   obtain ⟨e, n, (h : ∀ x, _ = ‖ev (primeUnder f w) x‖ ^ e)⟩ := exists_norm_ev_adeleMap_eq_pow f w
   simpa [n, sub_eq_zero] using congrArg (· = 0) (h (x - y))
 
-theorem arch_adeleMap_eq_zero {x} (h : arch x = 0) : arch (adeleMap₃ f x) = 0 :=
-  (Maass.Legs.ReciprocityClassField.ClassField.arch_adeleMap₃ f (h.trans (map_zero _).symm)).trans (map_zero _)
-
 theorem exists_adeleLinear (l : F →ₗ[ℚ] K) : ∃ Φ : Adele F → Adele K, Continuous Φ ∧ ∀ a, Φ (both F a) = both K (l a.1, l a.2) := by
   classical
   obtain ⟨d, n, h⟩ := exists_integral_multiples ℤ ℚ (Finset.univ.image fun k => l (integralBasis F k))

@@ -1,6 +1,9 @@
 import GaussianModel.AllRanks.CuspForms.Operations
 import GaussianModel.Ramanujan.Automorphic.Spectrum.CongruenceSubgroups
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.SpectralSide.CuspidalSpace
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.SpectralSide.Defs
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.AdelicGroup
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Smooth
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -33,8 +36,6 @@ def adeles : GaussianFoundations.Ideles.Adele k ≃+* Adele k := RingEquiv.prodC
 
 theorem continuous_adeles : Continuous (adeles k) := (exists_complex k).choose_spec.1.prodMap continuous_id
 theorem continuous_adeles_symm : Continuous (adeles k).symm := (exists_complex k).choose_spec.2.1.prodMap continuous_id
-theorem adeles_algebraMap (a : k) : adeles k (algebraMap k _ a) = Adelic.principal k a := Prod.ext ((exists_complex k).choose_spec.2.2 a) rfl
-
 theorem adeles_fst {x} : (adeles k x).1 = 0 ↔ GaussianFoundations.Ideles.arch x = 0 :=
   (exists_complex k).choose.map_eq_zero_iff.trans (InfiniteAdeleRing.ringEquiv_mixedSpace k).map_eq_zero_iff.symm
 
@@ -54,30 +55,5 @@ theorem toG_sub_one (g : GA n k) (i j) : ((toG g).1 - 1) i j = adeles k ((g.1 - 
 theorem infPart_toG {g : GA n k} : infPart (toG g) = 1 ↔ RamanujanBound.Cusp.compArch g = 1 := by
   rw [RamanujanBound.Cusp.Spectrum.compArch_eq_one, ← infPart.map_one (M := G k n), ← agree_none_iff]
   exact forall₂_congr fun i j => by rw [← adeles_fst, ← toG_sub_one]; exact sub_eq_zero.symm
-
-theorem exists_global {g : G k n} : g ∈ global k n → ∃ γ, toG (RamanujanBound.Cusp.global γ) = g := by
-  rintro ⟨γ, rfl⟩
-  exact ⟨γ, Units.ext (Matrix.ext fun _ _ => adeles_algebraMap _)⟩
-
-theorem constant_term {f : GA n k → ℂ} (c : Grand.Cusp.IsCusp f) {r} (h : r ∈ Set.Ioo 0 n) (g : G k n) :
-    ∫ u, f (ofG (u * g)) ∂quot (global k n ∩ radical k n r) (radical k n r) = 0 := by
-  have q := (unimodular_radical k n r).1.isQuot_global
-  generalize quot (global k n ∩ radical k n r) (radical k n r) = μ at *
-  obtain ⟨C, -, compact, cover⟩ := exists_compact_Rad (k := k) (n := n) r
-  have : IsFiniteMeasure μ := ⟨q.measure_lt_top compact fun u _ m => cover u m⟩
-  have mem (x) : toG (RamanujanBound.Statement.unipotent r x) ∈ radical k n r := fun i j o => by
-    rw [toG_apply, RamanujanBound.Cusp.unipotent_apply, ite_eq_right o]; simp [Matrix.one_apply]
-  have cont : Continuous fun u => f (ofG (u * g)) := c.1.comp (continuous_ofG.comp (continuous_mul_const g))
-  have same (x) := q.integral_mul_right (unimodular_radical k n r) (mem x) cont.measurable fun γ m u => by
-    obtain ⟨γ, rfl⟩ := exists_global m.1
-    simp only [map_mul, ofG_toG, mul_assoc, c.left]
-  obtain ⟨B, bound⟩ := c.bounded
-  have := integral_integral_swap (μ := RamanujanBound.Cusp.box n k) (ν := μ) (f := fun x u => f (ofG (u * toG (RamanujanBound.Statement.unipotent r x) * g)))
-    (.of_bound (cont.measurable.comp (measurable_snd.mul ((continuous_toG.comp RamanujanBound.Cusp.continuous_unipotent).measurable.comp measurable_fst))).aestronglyMeasurable
-      B (.of_forall fun _ => bound _))
-  simp only [same, integral_const, probReal_univ, one_smul] at this
-  refine this.trans (integral_eq_zero_of_ae (q.ae_mem.mono fun u m => ?_))
-  simp only [fun x => (commute_of_mem_Rad m (mem x)).eq, map_mul, ofG_toG, mul_assoc]
-  exact c.cuspidal r h.1 h.2 _
 
 end FormsAsCovers.Close.Spectrum

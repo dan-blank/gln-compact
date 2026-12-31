@@ -64,8 +64,6 @@ theorem move_congr {g h : Equiv.Perm Site} (e : ∀ s ∈ T.sites, g s = h s) : 
 
 theorem move_eq_self {g : Equiv.Perm Site} (e : ∀ s ∈ T.sites, g s = s) : T.move g = T := (T.move_congr (h := 1) e).trans T.move_one
 
-theorem move_translate (g h) : (T.translate g).move h = (T.move h).translate g := rfl
-
 theorem map_translate (j : SitedFieldEmbedding Ω Ω') (g) : (T.translate g).map j = (T.map j).translate g := rfl
 
 theorem map_move (j : SitedFieldEmbedding Ω Ω') (g) : (T.move g).map j = (T.map j).move g := by simp [move, map]
@@ -101,10 +99,6 @@ theorem excess_layer_box (d : Disjoint T.sites T'.sites) (x) (l : A ≤ C) (y B)
   rw [excess_of_ge₂ (sup_le (inf_le_inf_right _ a) (inf_le_inf_left _ b)), excess_of_ge₂ a, excess_of_ge₂ b, sup_comm, (i A).rk_inf,
     isProduct_inf.rk_sup (i C) (indep_K d ..) (indep_K d ..) a b]
   ring
-
-theorem excess_box₃ (d : Disjoint T.sites T'.sites) (x A B) :
-    exc (T.space ⊓ T'.space) (T.box T' x A B) = exc T.space (T.K x A) * exc T'.space (T'.K x B) := by
-  simpa [T.K_zero, box] using excess_layer_box d x (bot_le (a := A)) x B
 
 theorem box_sup_left (d : Disjoint T.sites T'.sites) (x A C B) : T.box T' x (A ⊔ C) B = T.box T' x A B ⊓ T.box T' x C B := by
   have i (A) := On.indep (T.on_K x A) T'.on_space d

@@ -94,27 +94,6 @@ theorem linearIndependent_translates_of_distinct_characters (hv : v ≠ 0) (he :
   rw [Submodule.mem_bot, smul_eq_zero] at this
   exact this.resolve_right (app_ne hv _)
 
-theorem irr_of_basis (hv : v ≠ 0) (he : ∀ a ∈ I, ρ a v = ψ a • v)
-    (hd : ∀ w ∉ H, ∃ a ∈ I, ψ a ≠ ψ (w * a * w⁻¹)) (b : Module.Basis (G ⧸ H) C V)
-    (hb : ∀ q, b q = tr ρ H v q) : ρ.IsIrreducible := by
-  rw [irr_iff]
-  refine ⟨⟨v, hv⟩, fun U hU => ?_⟩
-  by_cases h : U = ⊥
-  · exact Or.inl h
-  right
-  obtain ⟨w, hw, hw0⟩ := (Submodule.ne_bot_iff U).1 h
-  have h1 : ∑ q ∈ (b.repr w).support, b.repr w q • tr ρ H v q = w := by
-    conv_rhs => rw [← b.linearCombination_repr w, Finsupp.linearCombination_apply, Finsupp.sum]
-    simp [hb]
-  obtain ⟨q, hq⟩ : (b.repr w).support.Nonempty := by simpa using hw0
-  have h2 := tr_mem he hd U (fun a _ => hU a) _ _ (h1.symm ▸ hw) q hq
-  have h3 := hU q.out⁻¹ _ ((U.smul_mem_iff (Finsupp.mem_support_iff.1 hq)).1 h2)
-  have h4 : v ∈ U := by simpa [tr] using h3
-  rw [eq_top_iff, ← b.span_eq, Submodule.span_le]
-  rintro _ ⟨q, rfl⟩
-  rw [hb]
-  exact hU _ _ h4
-
 theorem exists_basis (hv : v ≠ 0) (he : ∀ a ∈ I, ρ a v = ψ a • v)
     (hd : ∀ w ∉ H, ∃ a ∈ I, ψ a ≠ ψ (w * a * w⁻¹)) (h0 : H.index ≠ 0)
     (hV : Module.finrank C V = H.index) :
@@ -153,16 +132,6 @@ theorem mem_ind (f : G → C) : f ∈ coindV H.subtype (characterRep θ) ↔
 
 theorem ind_apply (g : G) (f : coindV H.subtype (characterRep θ)) (x : G) :
     (Ind H θ g f).1 x = f.1 (x * g) := rfl
-
-noncomputable def f0 : coindV H.subtype (characterRep θ) := ⟨subgroupCharacterZeroExt θ, (mem_ind θ _).2 (subgroupCharacterZeroExt_mul_left θ)⟩
-
-theorem f0_ne : f0 θ ≠ 0 := fun h => by
-  have : subgroupCharacterZeroExt θ (1 : H) = 0 := congrFun (congrArg Subtype.val h) _
-  rw [subgroupCharacterZeroExt_coe] at this
-  exact (θ 1).ne_zero this
-
-theorem f0_eig (h : H) : Ind H θ h (f0 θ) = (θ h : C) • f0 θ :=
-  Subtype.ext (funext fun x => subgroupCharacterZeroExt_mul_right θ h x)
 
 theorem ind_dim (h0 : H.index ≠ 0) : Module.Finite C (coindV H.subtype (characterRep θ)) ∧
     Module.finrank C (coindV H.subtype (characterRep θ)) ≤ H.index := by
@@ -232,135 +201,6 @@ section
 
 namespace LiftingRingComputation
 
-open Representation
-
-universe u
-
-variable {C G V : Type u} [Field C] [Group G] [AddCommGroup V] [Module C V]
-
-theorem twist_apply (ρ : Representation C G V) (χ : G →* Cˣ) (g : G) (v : V) :
-    twist ρ χ g v = (χ g : C) • ρ g v := rfl
-
-theorem subgroupCharacterZeroExt_mul_ne_conj_of_distinct {I H : Subgroup G} {θ : H →* Cˣ} (hd : Distinct I H θ) (χ : G →* Cˣ) :
-    ∀ w ∉ H, ∃ a ∈ I, subgroupCharacterZeroExt θ a * χ a ≠ subgroupCharacterZeroExt θ (w * a * w⁻¹) * χ (w * a * w⁻¹) := by
-  intro w hw
-  obtain ⟨a, b, ha, hb, hne⟩ := hd w hw
-  refine ⟨a, ha, fun h => hne ?_⟩
-  have : χ (w * a * w⁻¹) = χ a := by simp [mul_comm]
-  rw [this, ← hb, subgroupCharacterZeroExt_coe, subgroupCharacterZeroExt_coe] at h
-  exact Units.ext (mul_right_cancel₀ (χ a).ne_zero h)
-
-theorem rigid_basis {I H : Subgroup G} [I.Normal] {θ : H →* Cˣ} (hIH : I ≤ H)
-    (hd : Distinct I H θ) (h0 : H.index ≠ 0) (ρ : Representation C G V) (v : V) (χ : G →* Cˣ)
-    (hV : Module.finrank C V = H.index) (hv : v ≠ 0)
-    (he : ∀ h : H, (h : G) ∈ I → ρ h v = ((θ h : C) * (χ h : C)) • v) :
-    ρ.IsIrreducible ∧ ∃ b : Module.Basis (G ⧸ H) C V, ∀ q, b q = tr ρ H v q := by
-  have he' : ∀ a ∈ I, ρ a v = (fun a => subgroupCharacterZeroExt θ a * χ a) a • v := fun a ha => by
-    have := he ⟨a, hIH ha⟩ ha
-    rwa [← subgroupCharacterZeroExt_coe] at this
-  obtain ⟨b, hb⟩ := exists_basis hv he' (subgroupCharacterZeroExt_mul_ne_conj_of_distinct hd χ) h0 hV
-  exact ⟨irr_of_basis hv he' (subgroupCharacterZeroExt_mul_ne_conj_of_distinct hd χ) b hb, b, hb⟩
-
-theorem move {H : Subgroup G} {θ : H →* Cˣ} {ρ : Representation C G V} {v : V}
-    (he : ∀ h : H, ρ h v = (θ h : C) • v) (g : G) (q : G ⧸ H) :
-    ∃ h : H, ρ g (tr ρ H v q) = (θ h : C) • tr ρ H v (g • q) := by
-  have : (g • q).out⁻¹ * (g * q.out) ∈ H := by
-    rw [← QuotientGroup.eq, QuotientGroup.out_eq']
-    conv_lhs => rw [← q.out_eq']
-    rfl
-  refine ⟨⟨_, this⟩, ?_⟩
-  rw [tr, tr, ← map_smul, ← he, ← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul,
-    ← map_mul]
-  congr 2
-  simp
-
-theorem mackey : Mackey.{u} := by
-  intro C G _ _ m I H _ _ θ hm hH hIH hθ hd
-  classical
-  subst hH
-  have h0 : H.index ≠ 0 := hm.pos.ne'
-  have : H.FiniteIndex := ⟨h0⟩
-  have := Fintype.ofFinite (G ⧸ H)
-  have hsq : ∀ h, (θ h : C) * θ h = 1 := fun h => by
-    have := DFunLike.congr_fun hθ h
-    rw [← Units.val_mul, ← sq]; exact congrArg Units.val this
-  have heI : ∀ a ∈ I, Ind H θ a (f0 θ) = (fun a => subgroupCharacterZeroExt θ a * (1 : G →* Cˣ) a) a • f0 θ :=
-    fun a ha => by simpa [subgroupCharacterZeroExt, hIH ha] using f0_eig θ ⟨a, hIH ha⟩
-  obtain ⟨hfin, hle⟩ := ind_dim θ h0
-  have hdim : Module.finrank C (coindV H.subtype (characterRep θ)) = H.index := by
-    have := (linearIndependent_translates_of_distinct_characters (f0_ne θ) heI (subgroupCharacterZeroExt_mul_ne_conj_of_distinct hd 1)).fintype_card_le_finrank
-    rw [← Nat.card_eq_fintype_card] at this
-    exact le_antisymm hle this
-  obtain ⟨b, hb⟩ := exists_basis (f0_ne θ) heI (subgroupCharacterZeroExt_mul_ne_conj_of_distinct hd 1) h0 hdim
-  let B := Matrix.toBilin b (1 : Matrix (G ⧸ H) (G ⧸ H) C)
-  have hB : ∀ q q', B (b q) (b q') = if q = q' then 1 else 0 := fun q q' => by
-    have : LinearMap.BilinForm.toMatrix b B = 1 := by simp [B]
-    rw [← LinearMap.BilinForm.toMatrix_apply b, this, Matrix.one_apply]
-  have hBi : IsInvariantForm (Ind H θ) B := by
-    intro g
-    have : B.compl₁₂ (Ind H θ g) (Ind H θ g) = B := LinearMap.BilinForm.ext_basis b fun q q' => by
-      obtain ⟨h, hh⟩ := move (f0_eig θ) g q
-      obtain ⟨h', hh'⟩ := move (f0_eig θ) g q'
-      rw [← hb, ← hb] at hh hh'
-      by_cases e : q = q'
-      · subst e
-        simp [hh, hB, hsq]
-      · simp [hh, hh', hB, e]
-    exact fun x y => congr($this x y)
-  have hdet : ∀ g, LinearMap.det (Ind H θ g) ^ 2 = 1 := fun g => by
-    have h1 : B.comp (Ind H θ g) (Ind H θ g) = B := by ext x y; exact hBi g x y
-    have h2 := congrArg (fun X => (LinearMap.BilinForm.toMatrix b X).det) h1
-    simp only [LinearMap.BilinForm.toMatrix_comp b b, B, LinearMap.BilinForm.toMatrix_toBilin,
-      Matrix.mul_one, Matrix.det_mul, Matrix.det_transpose, Matrix.det_one,
-      LinearMap.det_toMatrix] at h2
-    rw [sq, h2]
-  have hdc : ∀ g, (detChar (Ind H θ) g : C) = LinearMap.det (Ind H θ g) := fun g => rfl
-  have hiff : ∀ B', IsInvariantForm (Ind H θ) B' ↔ IsInvariantForm (inducedTwistDet H θ) B' := fun B' => by
-    refine forall₃_congr fun g x y => ?_
-    simp only [inducedTwistDet, twist_apply, map_smul, LinearMap.smul_apply, smul_eq_mul, hdc]
-    rw [← mul_assoc, ← sq, hdet, one_mul]
-  refine ⟨hdim, ?_, ⟨B, (hiff B).1 hBi, ?_, ?_, fun B' hB' => ?_, hiff⟩, fun g => ?_, ?_, ?_⟩
-  · refine (rigid_basis hIH hd h0 _ (f0 θ) (detChar (Ind H θ)) hdim (f0_ne θ) fun h _ => ?_).1
-    rw [inducedTwistDet, twist_apply, f0_eig, smul_smul, mul_comm]
-  · refine ⟨fun x y => ?_⟩
-    simp [B, Matrix.toBilin_apply, Matrix.one_apply, mul_comm]
-  · exact LinearMap.BilinForm.nondegenerate_of_det_ne_zero _ b (by simp [B])
-  · have hi := (hiff B').2 hB'
-    refine ⟨B' (f0 θ) (f0 θ), LinearMap.BilinForm.ext_basis b fun q q' => ?_⟩
-    by_cases e : q = q'
-    · subst e
-      simp only [LinearMap.smul_apply, hB, if_true, smul_eq_mul, mul_one]
-      rw [hb]; exact hi _ _ _
-    · obtain ⟨a, ha⟩ := eig_dist (subgroupCharacterZeroExt_mul_ne_conj_of_distinct hd 1) q q' e
-      have h1 := hi a (b q) (b q')
-      have hm : ∀ w : G, w⁻¹ * a * w ∈ H := fun w =>
-        hIH (Subgroup.Normal.conj_mem' inferInstance _ a.2 w)
-      rw [hb, hb, tr, tr, eig_tr heI, eig_tr heI] at h1
-      simp only [MonoidHom.one_apply, Units.val_one, mul_one, subgroupCharacterZeroExt, hm, dif_pos, map_smul,
-        LinearMap.smul_apply, smul_eq_mul] at h1 ha
-      simp only [LinearMap.smul_apply, hB, e, if_false, smul_eq_mul, mul_zero]
-      rw [hb, hb, tr, tr]
-      by_contra hne
-      rw [← mul_assoc, mul_eq_right₀ hne] at h1
-      apply ha
-      have := hsq ⟨_, hm q'.out⟩
-      exact mul_left_cancel₀ (Units.ne_zero _) (h1.trans this.symm)
-  · have : inducedTwistDet H θ g = (detChar (Ind H θ) g : C) • Ind H θ g := rfl
-    obtain ⟨k, hk⟩ := hm
-    rw [this, LinearMap.det_smul, hdim, hdc, hk, ← pow_succ, show 2 * k + 1 + 1 = 2 * (k + 1) by
-      ring, pow_mul, hdet, one_pow]
-  · intro V _ _ ρ v hV hv he
-    obtain ⟨hirr, b, hb⟩ := rigid_basis hIH hd h0 ρ v 1 hV hv (fun h _ => by simpa using he h)
-    exact equiv_ind θ hirr he b hb h0
-  · intro V _ _ ρ v χ hV hv he
-    exact (rigid_basis hIH hd h0 ρ v χ hV hv he).1
-
-end LiftingRingComputation
-end
-section
-
-namespace LiftingRingComputation
-
 open Module
 
 universe u
@@ -383,161 +223,13 @@ theorem val_lt (σ : Ω ≃ₐ[F] Ω) {a : Ω} (ha : D.𝒪.valuation a < 1) :
     inv_le_one₀ (zero_lt_iff.2 (by simpa using h0))] at h2
   exact absurd ha (not_lt.2 h2)
 
-theorem mul_lt {a b : Ω} (ha : D.𝒪.valuation a < 1) (hb : b ∈ D.𝒪) :
-    D.𝒪.valuation (a * b) < 1 := by
-  rw [map_mul]
-  exact lt_of_le_of_lt (mul_le_of_le_one_right' ((D.𝒪.valuation_le_one_iff b).2 hb)) ha
-
-theorem unit_sq {β y : Ω} (hβ : β ∈ D.L) (hy : y ∈ D.𝒪) (h : β ^ 2 = 1 + algebraMap F Ω D.ϖ * y) :
-    D.𝒪.valuation y < 1 := by
-  have h1 := D.mul_lt D.ϖ_lt hy
-  have hβO : β ∈ D.𝒪 := by
-    rw [← ValuationSubring.valuation_le_one_iff, ← pow_le_one_iff (two_ne_zero), ← map_pow, h]
-    exact Valuation.map_add_le _ (by simp) h1.le
-  have h2 : D.𝒪.valuation (β - 1) < 1 := by
-    rw [← pow_lt_one_iff (two_ne_zero), ← map_pow,
-      show (β - 1) ^ 2 = algebraMap F Ω D.ϖ * y + 2 * (1 - β) by linear_combination h]
-    exact Valuation.map_add_lt _ h1 (D.mul_lt D.two (sub_mem (one_mem _) hβO))
-  have h3 := D.unif _ (sub_mem hβ (one_mem _)) h2
-  have h4 : D.𝒪.valuation (β + 1) < 1 := by
-    rw [show β + 1 = β - 1 + 2 by ring]
-    exact Valuation.map_add_lt _ h2 D.two
-  have h5 : algebraMap F Ω D.ϖ * y = (β - 1) * (β + 1) := by linear_combination -h
-  have h6 := congrArg D.𝒪.valuation h5
-  rw [map_mul, map_mul] at h6
-  have hp : 0 < D.𝒪.valuation (algebraMap F Ω D.ϖ) := zero_lt_iff.2 (by simpa using D.ϖ_ne)
-  have h7 : D.𝒪.valuation (algebraMap F Ω D.ϖ) * D.𝒪.valuation y ≤
-      D.𝒪.valuation (algebraMap F Ω D.ϖ) * D.𝒪.valuation (β + 1) := by
-    rw [h6]; gcongr
-  exact lt_of_le_of_lt (le_of_mul_le_mul_left h7 hp) h4
-
-theorem α_ne : D.α ≠ 0 := fun h => by
-  have h1 := D.mul_lt D.ϖ_lt D.xO
-  have h2 : algebraMap F Ω D.ϖ * D.x = -1 := by
-    have := D.sq
-    rw [h] at this
-    linear_combination -this
-  simp [h2] at h1
-
 theorem pm {σ : Ω ≃ₐ[F] Ω} (h : σ ∈ D.K.fixingSubgroup) : σ D.α = D.α ∨ σ D.α = -D.α := by
   rw [← sq_eq_sq_iff_eq_or_eq_neg, ← map_pow, D.sq, map_add, map_one, map_mul, AlgEquiv.commutes,
     (IntermediateField.mem_fixingSubgroup_iff _ _).1 h _ D.xK]
 
 variable [CharZero F] [IsGalois F Ω]
 
-theorem index_K : D.K.fixingSubgroup.index = m :=
-  (IntermediateField.finrank_eq_fixingSubgroup_index _ D.K).symm.trans D.deg
-
-theorem res_ne (hm : m.Prime) (ho : Odd m) {σ : Ω ≃ₐ[F] Ω} (hσ : σ ∉ D.K.fixingSubgroup) :
-    ¬ D.𝒪.valuation (σ D.x - D.x) < 1 := by
-  intro h
-  let S : Subgroup (Ω ≃ₐ[F] Ω) :=
-    { carrier := {τ | D.𝒪.valuation (τ D.x - D.x) < 1}
-      one_mem' := by simp
-      mul_mem' := fun {a b} ha hb => by
-        have := Valuation.map_add_lt _ (D.val_lt a hb) ha
-        simpa using this
-      inv_mem' := fun {a} ha => by
-        have := D.val_lt a⁻¹ ha
-        change D.𝒪.valuation _ < 1
-        rw [Valuation.map_sub_swap]
-        simpa using this }
-  have hle : D.K.fixingSubgroup ≤ S := fun τ hτ => by
-    change D.𝒪.valuation (τ D.x - D.x) < 1
-    simp [(IntermediateField.mem_fixingSubgroup_iff _ _).1 hτ _ D.xK]
-  have hS : S = ⊤ := by
-    rcases (Nat.dvd_prime hm).1 (D.index_K ▸ Subgroup.index_dvd_of_le hle) with h1 | h1
-    · exact Subgroup.index_eq_one.1 h1
-    · have h2 := Subgroup.relIndex_mul_index hle
-      rw [h1, D.index_K, mul_eq_right₀ hm.ne_zero, Subgroup.relIndex_eq_one] at h2
-      exact absurd (h2 h) hσ
-  have := D.normalK
-  have : FiniteDimensional F D.K := Module.finite_of_finrank_pos (by rw [D.deg]; exact hm.pos)
-  have : IsGalois F D.K := ⟨⟩
-  have h1 := congrArg (algebraMap D.K Ω) (trace_eq_sum_automorphisms (K := F) (⟨D.x, D.xK⟩ : D.K))
-  rw [← IsScalarTower.algebraMap_apply, map_sum] at h1
-  have h2 : D.𝒪.valuation (∑ g : D.K ≃ₐ[F] D.K,
-      (algebraMap D.K Ω (g ⟨D.x, D.xK⟩) - D.x)) < 1 := by
-    refine Valuation.map_sum_lt _ one_ne_zero fun g _ => ?_
-    rw [← AlgEquiv.liftNormal_commutes g Ω]
-    exact (show g.liftNormal Ω ∈ S from hS ▸ trivial)
-  obtain ⟨k, hk⟩ := ho
-  rw [Finset.sum_sub_distrib, ← h1, Finset.sum_const, Finset.card_univ,
-    ← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank, D.deg.trans hk] at h2
-  have h3 := Valuation.map_add_lt _ h2 (D.mul_lt D.two (mul_mem (natCast_mem D.𝒪 k) D.xO))
-  refine D.xk (Algebra.trace F D.K ⟨D.x, D.xK⟩) ?_
-  rw [Valuation.map_sub_swap]
-  convert h3 using 2
-  simp only [nsmul_eq_mul]
-  push_cast
-  ring
-
 end Dyadic
-
-theorem lemma11 : InducedTwistIrreducibleOrthogonal.{u} := by
-  intro F Ω W C _ _ _ _ _ _ _ m D hm ho h2
-  classical
-  have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap F Ω).injective
-  have hα : -D.α ≠ D.α := fun h => D.α_ne (by linear_combination -h / 2)
-  have hK : D.K.fixingSubgroup.Normal := by
-    have := D.normalK
-    exact (InfiniteGalois.normal_iff_isGalois _).2 ⟨⟩
-  have hL : D.L.fixingSubgroup.Normal := by
-    have := D.normalL
-    exact (InfiniteGalois.normal_iff_isGalois _).2 ⟨⟩
-  have hLK : D.L.fixingSubgroup ≤ D.K.fixingSubgroup := IntermediateField.fixingSubgroup_le D.le
-  let θ : (D.K.fixingSubgroup.comap D.ι) →* Cˣ :=
-    { toFun := fun h => if D.ι h D.α = D.α then 1 else -1
-      map_one' := by simp
-      map_mul' := fun a b => by
-        rcases D.pm a.2 with ha | ha <;> rcases D.pm b.2 with hb | hb <;> simp [ha, hb, hα] }
-  have hθ : ∀ h : D.K.fixingSubgroup.comap D.ι,
-      (D.ι h D.α = D.α ∧ θ h = 1) ∨ (D.ι h D.α = -D.α ∧ θ h = -1) := fun h => by
-    rcases D.pm h.2 with ha | ha <;> simp [θ, ha, hα]
-  have hne : (1 : Cˣ) ≠ -1 := fun h => h2 (by
-    have := congrArg Units.val h
-    simp only [Units.val_one, Units.val_neg] at this
-    linear_combination this)
-  have hidx : (D.K.fixingSubgroup.comap D.ι).index = m := by
-    rw [Subgroup.index_comap]
-    have hdv := Subgroup.relIndex_dvd_index_of_normal D.K.fixingSubgroup D.ι.range
-    rw [D.index_K] at hdv
-    refine ((Nat.dvd_prime hm).1 hdv).resolve_left fun h => ?_
-    obtain ⟨w, hw⟩ := D.frob
-    exact hw (Subgroup.relIndex_eq_one.1 h ⟨w, rfl⟩)
-  have hd : Distinct (D.L.fixingSubgroup.comap D.ι) _ θ := by
-    intro w hw
-    by_contra hc
-    push Not at hc
-    have hmem : D.α * (D.ι w)⁻¹ D.α ∈ D.L := by
-      rw [← InfiniteGalois.fixedField_fixingSubgroup D.L, IntermediateField.mem_fixedField_iff]
-      intro τ hτ
-      obtain ⟨a, rfl⟩ := D.inertia hτ
-      have ha : a ∈ D.K.fixingSubgroup.comap D.ι := hLK hτ
-      have hb : w * a * w⁻¹ ∈ D.K.fixingSubgroup.comap D.ι :=
-        Subgroup.Normal.conj_mem inferInstance _ ha w
-      have he := hc ⟨a, ha⟩ ⟨_, hb⟩ hτ rfl
-      have hw' : D.ι a ((D.ι w)⁻¹ D.α) = (D.ι w)⁻¹ (D.ι (w * a * w⁻¹) D.α) := by simp
-      rw [map_mul, hw']
-      rcases hθ ⟨a, ha⟩ with ⟨h1, h3⟩ | ⟨h1, h3⟩ <;>
-        rcases hθ ⟨_, hb⟩ with ⟨h4, h5⟩ | ⟨h4, h5⟩
-      · rw [h1, h4]
-      · exact absurd (h3.symm.trans (he.trans h5)) hne
-      · exact absurd (h5.symm.trans (he.symm.trans h3)) hne
-      · rw [h1, h4]; simp
-    have hx' := D.stable (D.ι w)⁻¹ _ D.xO
-    have hϖ := (D.𝒪.valuation_le_one_iff _).1 D.ϖ_lt.le
-    have h3 := D.unit_sq (y := D.x + (D.ι w)⁻¹ D.x + algebraMap F Ω D.ϖ * (D.x * (D.ι w)⁻¹ D.x))
-      hmem (add_mem (add_mem D.xO hx') (mul_mem hϖ (mul_mem D.xO hx'))) (by
-        rw [mul_pow, ← map_pow, D.sq, map_add, map_one, map_mul, AlgEquiv.commutes]; ring)
-    refine D.res_ne hm ho (σ := (D.ι w)⁻¹) (fun h => hw (by simpa using h)) ?_
-    have h4 := Valuation.map_sub_lt _ (Valuation.map_sub_lt _ h3
-      (D.mul_lt D.ϖ_lt (mul_mem D.xO hx'))) (D.mul_lt D.two D.xO)
-    convert h4 using 2
-    ring
-  refine ⟨θ, hθ, hidx, hd, mackey C W m _ _ θ ho hidx (Subgroup.comap_mono hLK) ?_ hd⟩
-  ext h
-  rcases hθ h with ⟨-, h1⟩ | ⟨-, h1⟩ <;> simp [h1]
 
 end LiftingRingComputation
 end

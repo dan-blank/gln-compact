@@ -9,26 +9,12 @@ open GaussianFoundations.Ideles (Place)
 variable {L : Lin} [World L] [Sheaves L] [Places L] [Integers.Large L] {Θ : Integers.Theta L} {Z Z' : Flow} {N : Cover Θ Z} {F : Type} [Field F]
   [NumberField F] {div : Place F → L.Div} {A : Artin Z F}
 
-theorem eventually_arithmetic (factors : Legs.Factors Θ.primes div) (fields : RayClassTheory.HasNumberFields Θ) (codes : ∀ n ≠ 0, Nonempty (RayClassTheory.IdeleCode div n)) :
-    ∀ᶠ N in Legs.covers Θ, ∀ A : Artin N.1 F, A.IsTrue N.2 div → Arithmetic N.2 A div := by
-  obtain ⟨M, t⟩ := fields
-  have (n : ℕ) : ∀ᶠ N in Legs.covers Θ, n ≠ 0 → ∃ C : RayClassTheory.IdeleCode div n, ∀ d, N.2.field (C.A d) := eventually_imp_distrib_left.2 fun z => by
-    obtain ⟨C⟩ := codes n z
-    obtain ⟨Y, q, B, l, e⟩ := C.exists_lieCode
-    obtain ⟨θ, -, c⟩ := l.exists_isCode factors
-    exact (Legs.eventually_fieldOf_le c).mono fun N h => ⟨C, fun d => e d ▸ h (fieldOf_self _ _)⟩
-  filter_upwards [eventually_countable_forall.2 this, Legs.eventually_le_covers M] with N h le A true
-  exact ⟨factors, ⟨M, t, le⟩, fun z => (h _ z).imp fun C m d => ⟨m d, fun _ _ r => true.theta C.isThetaCode m r d⟩⟩
-
 namespace Arithmetic
 variable (h : Arithmetic N A div)
 include h
 
 omit [Integers.Large L] in
 theorem hasNumberFields : RayClassTheory.HasNumberFields Θ := h.fields.imp fun _ => And.left
-
-omit [Integers.Large L] in
-theorem nonempty_code (n) (z : n ≠ 0) : Nonempty (RayClassTheory.IdeleCode div n) := (h.codes z).nonempty
 
 theorem isTrue (index : A.group.index = Module.finrank ℚ F) : A.IsTrue N div := by
   have H : Weil.HasCodes div N := fun _ z => (h.codes z).imp fun _ m d => (m d).1

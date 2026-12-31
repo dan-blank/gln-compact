@@ -85,12 +85,6 @@ theorem mul_pow (o : g.Off R) (n : ∀ n, On (R n) (N n)) (a : ∀ n, On (R n) (
   obtain ⟨c, h⟩ := (m.out (t.modest_packed x z)).le
   exact ⟨𝓕.shareOf κ N A * c, fun Y w y Λ l => by grw [t.hullOf_packed (m.over.mul (.of_width y)) l x, ← mul_assoc X, h Y w y Λ l, mul_assoc]⟩
 
-theorem dimOf_congr (e : 𝓕.Equivalent Y Y') : 𝓕.dimOf κ N A Y = 𝓕.dimOf κ N A Y' := by
-  obtain ⟨X, x⟩ := t.exists_packed
-  rw [t.dimOf_packed e.left x, t.dimOf_packed e.right x]
-  obtain z | z := t.shareOf_nonneg.eq_or_lt
-  exacts [by simp [← z], congrArg _ (iSup_congr fun Λ => e.hull_eq (t.modest_packed x z) Λ.cast_nonneg)]
-
 variable (y : 𝓕.Mild Y)
 include y
 
@@ -104,14 +98,6 @@ theorem tendsto_hullOf : Tendsto (fun Λ : ℕ => 𝓕.hullOf κ N A Y Λ) atTop
 
 theorem dimOf_mono (c : ∀ n, V.const (N' n)) (l : N' ≤ N) : 𝓕.dimOf κ N' A Y ≤ 𝓕.dimOf κ N A Y :=
   le_of_tendsto_of_tendsto' ((t.mono c l).tendsto_hullOf y) (t.tendsto_hullOf y) fun Λ => t.hullOf_mono y.over Λ.cast_nonneg c l
-
-theorem dimOf_le_mul (l : 𝓕.Mild L) : 𝓕.dimOf κ N A Y ≤ 𝓕.dimOf κ N A (Y * L) := by
-  obtain ⟨X, x⟩ := t.exists_packed
-  rw [t.dimOf_packed y.over x, t.dimOf_packed (y.mul l).over x, ← mul_assoc X]
-  obtain z | z := t.shareOf_nonneg.eq_or_lt
-  · simp [← z]
-  have m := y.out (t.modest_packed x z)
-  grw [(covers_mul m.over l.over).dim_le (l.out m).over m.over (l.out m).finiteDim]
 
 theorem dimOf_submodular (t' : 𝓕.Tempered κ N' A) : 𝓕.dimOf κ (N ⊔ N') A Y + 𝓕.dimOf κ (N ⊓ N') A Y ≤ 𝓕.dimOf κ N A Y + 𝓕.dimOf κ N' A Y :=
   le_of_tendsto_of_tendsto' (((t.sup t').tendsto_hullOf y).add ((t.mono (t.inf t'.toSized).source inf_le_left).tendsto_hullOf y))
@@ -154,22 +140,6 @@ theorem dimOf_image_sup (t' : 𝓕.Tempered κ P B) (c : ∀ n, V.const (f n).gr
   · obtain ⟨_, a, z, b, rfl⟩ := Lin.Sub.mem_sup.1 h
     obtain ⟨x, i, rfl⟩ := Lin.Map.mem_image.1 a
     exact Lin.Map.mem_image.2 ⟨Sum.elim x z, by simp [i, b], by simp [d]⟩
-
-theorem fill (c : ∀ n, V.const (N' n)) (l : N' ≤ N) (h : ∀ η > 0, ∃ q, 𝓕.IsProductOfWidth η q ∧ 𝓕.dimOf κ N A (Y * q) ≤ 𝓕.dimOf κ N' A (Y * q)) (m : 𝓕.Mild L) :
-    𝓕.dimOf κ N A (Y * L) ≤ 𝓕.dimOf κ N' A (Y * L) := by
-  choose X' X x' x s using fun n => exists_packed V.polarised_const_rich V.le (c n) (t.source n) (t.kernel n) (l n)
-  have t' := t.mono c l; have o := (y.mul m).over
-  obtain z | z := t.shareOf_nonneg.eq_or_lt
-  · simpa [t.dimOf_packed o x, ← z] using t'.dimOf_nonneg o
-  obtain ⟨σ, s⟩ := exists_hasShare (𝓕 := 𝓕) (.of_forall s)
-  have d := t.modest_packed x z
-  have e : 𝓕.shareOf κ N' A = 𝓕.shareOf κ N A * σ := tendsto_nhds_unique_of_eventuallyEq t'.tendsto_shareOf (t.tendsto_shareOf.mul s.share) <|
-    d.over.mono fun n o => by have := o.pos; simp only [(x n).rank, (x' n).rank]; field_simp
-  refine le_of_tendsto_of_tendsto' (t.tendsto_hullOf (y.mul m)) (t'.tendsto_hullOf (y.mul m)) fun Λ => ?_
-  rw [t.hullOf_packed o Λ.cast_nonneg x, t'.hullOf_packed o Λ.cast_nonneg x', e, mul_assoc, mul_le_mul_iff_right₀ z, ← mul_assoc X, ← mul_assoc X']
-  refine (s.mul_right y.over).fill (y.out d) (fun η p => (h η p).imp fun q ⟨w, h⟩ => ⟨w, ?_⟩) (m.modest_of d) Λ.cast_nonneg
-  have o := y.over.mul (.of_width w.width)
-  rwa [t.dimOf_packed o x, t'.dimOf_packed o x', e, mul_assoc, mul_le_mul_iff_right₀ z, ← mul_assoc X, ← mul_assoc X'] at h
 
 omit t y in
 theorem mul {f : Copy V} (t : 𝓕.Tempered κ f.source f.kernel) (o : g.Off f.sites) (m : 𝓕.Mild g.sys) :

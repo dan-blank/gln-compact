@@ -383,37 +383,6 @@ noncomputable section
 namespace ArithmeticGroupCohomology
 namespace AdicCompletenessTelescope
 
-section cpl
-variable {M M' : Type} [AddCommGroup M] [AddCommGroup M']
-
-def IsCompleteForIterates (u : M →+ M) : Prop :=
-  (∀ x, (∀ n, ∃ y, x = u^[n] y) → x = 0) ∧
-  ∀ f : ℕ → M, (∀ n, ∃ y, f n - f (n + 1) = u^[n] y) → ∃ L, ∀ n, ∃ y, f n - L = u^[n] y
-
-def piMap (ι : Type) (u : M →+ M) : (ι → M) →+ (ι → M) where
-  toFun x i := u (x i)
-  map_zero' := by funext i; simp
-  map_add' x y := by funext i; simp
-
-theorem piMap_iter (ι : Type) (u : M →+ M) (n : ℕ) (x : ι → M) (i : ι) : (piMap ι u)^[n] x i = u^[n] (x i) := by
-  induction n generalizing x with
-  | zero => rfl
-  | succ n ih => rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ih]; rfl
-
-theorem IsCompleteForIterates.pi {u : M →+ M} (hc : IsCompleteForIterates u) (ι : Type) : IsCompleteForIterates (piMap ι u) := by
-  refine ⟨fun x hx => funext fun i => hc.1 _ fun n => ?_, fun f hf => ?_⟩
-  · obtain ⟨y, hy⟩ := hx n
-    exact ⟨y i, by rw [hy, piMap_iter]⟩
-  · have h1 : ∀ i, ∃ L, ∀ n, ∃ y, f n i - L = u^[n] y := fun i => hc.2 (fun n => f n i) fun n => by
-      obtain ⟨y, hy⟩ := hf n
-      exact ⟨y i, by rw [← piMap_iter, ← hy]; rfl⟩
-    choose L hL using h1
-    refine ⟨L, fun n => ?_⟩
-    choose y hy using fun i => hL i n
-    exact ⟨y, funext fun i => by rw [piMap_iter, ← hy]; rfl⟩
-
-end cpl
-
 theorem finite_adic {O M : Type} [CommRing O] [IsNoetherianRing O] (I : Ideal O) [IsAdicComplete I O]
     [AddCommGroup M] [Module O M] [Module.Finite O M] : IsAdicComplete I M := by
   rw [← AdicCompletion.of_bijective_iff]

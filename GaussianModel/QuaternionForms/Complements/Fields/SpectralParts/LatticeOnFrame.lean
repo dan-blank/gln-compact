@@ -1,5 +1,5 @@
 import GaussianModel.Foundations.Ultralimits.SiteAction
-import GaussianModel.QuaternionForms.Complements.Fields.SpectralParts.Growth
+import GaussianModel.QuaternionForms.Complements.Fields.SpectralParts.LatticeSummands
 
 noncomputable section
 namespace QuaternionForms.Text.Parts

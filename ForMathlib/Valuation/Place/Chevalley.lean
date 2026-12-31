@@ -1,5 +1,5 @@
 import ForMathlib.CommutativeAlgebra.Affine.Nullstellensatz
-import ForMathlib.CommutativeAlgebra.Localization.Specialization
+import ForMathlib.Polynomial.Multivariate.Descent
 import ForMathlib.Field.Embedding
 import ForMathlib.Valuation.Place.Composite
 import ForMathlib.Valuation.IntegralClosure.Basic

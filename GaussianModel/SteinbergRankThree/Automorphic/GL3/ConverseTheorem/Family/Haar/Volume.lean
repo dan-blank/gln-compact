@@ -92,32 +92,4 @@ instance isFiniteMeasure_autMeasure_real : IsFiniteMeasure (autMeasure k n (real
   have e : (Volume.Pts k n True : Set (G k n)) = real k n := Set.ext fun _ => true_imp_iff
   exact e ▸ Volume.isFiniteMeasure_Pts one_pos (.inr ⟨e, rfl⟩)
 
-theorem IsQuot.exists_measure_le (h : IsQuot (global k n ∩ H) H μ) (hH : H = .univ ∨ H = real k n) :
-    ∃ C : ℝ, 0 < C ∧ ∀ y : ℝ, 1 ≤ y → μ {g | Real.exp (-y) ≤ absDet g ∧ absDet g ≤ Real.exp y} ≤ .ofReal (C * y) := by
-  suffices ∃ C < ∞, ∀ y : ℝ, 1 ≤ y → μ (.univ ∩ Volume.logDet ⁻¹' .Icc (-y) y) ≤ C * .ofReal y by
-    obtain ⟨C, hC, le⟩ := this
-    refine ⟨C.toReal + 1, by positivity, fun y hy => ((measure_mono fun g hg => ?_).trans (le y hy)).trans ?_⟩
-    · exact ⟨trivial, (Real.le_log_iff_exp_le (absDet_pos g)).2 hg.1, (Real.log_le_iff_le_exp (absDet_pos g)).2 hg.2⟩
-    · rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_add (by positivity) zero_le_one, ENNReal.ofReal_toReal hC.ne]
-      gcongr
-      exact le_self_add
-  obtain rfl | hn := n.eq_zero_or_pos
-  · exact ⟨μ .univ, h.measure_lt_top Set.subsingleton_univ.isCompact fun _ _ _ => ⟨1, h.small.one_mem, trivial⟩,
-      fun y hy => (measure_mono (Set.subset_univ _)).trans (le_mul_of_one_le_right' (ENNReal.one_le_ofReal.2 hy))⟩
-  have : IsFiniteMeasure (autMeasure k n H) := by rcases hH with rfl | rfl <;> infer_instance
-  obtain ⟨c, -, same⟩ := h.unique (isQuot_autMeasure hn h.large fun z hz => by
-    obtain ⟨x, rfl⟩ := mem_scalars_iff.1 hz
-    rcases hH with rfl | rfl
-    exacts [trivial, torus_realUnit_mem_real _ _])
-  refine ⟨c * autMeasure k n H .univ, by finiteness, fun y hy => ?_⟩
-  rw [same _ (.inter .univ (Volume.continuous_logDet.measurable measurableSet_Icc))
-    fun γ hγ g => by simp only [Set.univ_inter, Set.mem_preimage, Volume.logDet_global hγ.1], Measure.coe_nnreal_smul_apply,
-    mul_assoc, mul_comm _ (ENNReal.ofReal y)]
-  gcongr
-  refine (Volume.scalar_mconv_inter_logDet_Icc hn _ .univ (by simp) _ _).trans_le ?_
-  have : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  gcongr
-  rw [div_le_iff₀ (by positivity)]
-  nlinarith
-
 end AutomorphicGLn.Family

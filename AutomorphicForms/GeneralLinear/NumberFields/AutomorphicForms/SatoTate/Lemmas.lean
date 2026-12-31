@@ -128,9 +128,6 @@ instance compactSpaceSpecialUnitaryGroup : CompactSpace (specialUnitaryGroup (Fi
     (isClosed_unitary.inter (isClosed_eq (f := Matrix.det) (g := fun _ => 1) (by fun_prop) continuous_const)) fun _ h => h.1
 instance isTopologicalGroupSpecialUnitaryGroup : IsTopologicalGroup (specialUnitaryGroup (Fin d) ℂ) where
   continuous_inv := continuous_subtype_val.star.subtype_mk _
-example : IsTopologicalGroup (unitaryGroup (Fin d) ℂ) := inferInstance
-example {J : Type} [Fintype J] (n : J → ℕ) (G : Subgroup (UnitaryGroupProduct₂ n)) : MetrizableSpace G := inferInstance
-example {J : Type} [Fintype J] (n : J → ℕ) : SecondCountableTopology (SpecialUnitaryProduct n) := inferInstance
 end
 
 section

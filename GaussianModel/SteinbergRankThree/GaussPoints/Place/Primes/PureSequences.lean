@@ -9,16 +9,12 @@ open Maass.Reduction.ValuationRanks.Valuations
 
 variable {L : Lin} {ι κ : Type} [Finite ι] [Finite κ]
 
-def divide (τ : Aut L) (f : Mat ι κ) (X : L.Sub ι) : L.Sub (ι ⊕ κ) := X.comap .fst ⊓ ((diag κ τ⁻¹.1).comp (.ofMat f)).graph
-
 variable [World L] [Sheaves L] [Places L] [HasCopies L] {v : L.Place} {a b s t : ℝ} {F : SubField L}
 
 variable (v) in
 abbrev low (a : ℝ) (τ : Aut L) : ℝ := rkAt v a .snd τ.1.graph
 
 theorem low_le (τ : Aut L) : low v a τ ≤ 1 := (rkAt_le_card ..).trans (by simp)
-
-theorem rk_poles_le (R : L.Sub (ι ⊕ κ)) : rk (poles (val v) R) ≤ rk ((val v R).map .snd) := rk_mono fun _ m => mem_map_snd.2 ⟨0, mem_poles.1 m⟩
 
 theorem exists_bounded_on_dist_lt {S} {X : L.Sub ι} (o : On S X) {ε : ℝ} (e : 0 < ε) : ∃ B, Bdl B ∧ On S B ∧ dist X B < ε := by
   obtain ⟨B, b, d⟩ := Degrees.dense.exists_dist_lt X e
@@ -96,16 +92,6 @@ theorem low_mul (q : 0 ≤ b) (i : Indep τ.1.graph σ.1.graph) :
   have l := rkAt_comp_le (v := v) (a := a + b) .snd both
   rw [Lin.Map.rk_graph, Nat.card_unique, Nat.cast_one] at k
   constructor <;> linarith [h.1, h.2, small a first, small b second]
-
-theorem le_divide (f : Mat ι κ) (X b) : rkAt v a f X ≤ rkAt v b .snd (divide τ f X) + Nat.card κ * low v a τ := by
-  grw [rkAt_le_poles r p τ f X, rk_poles_le, rk_val_le_rkAt v b]; rfl
-
-theorem divide_le (f : Mat ι κ) (X) (q : 0 ≤ b) :
-    rkAt v b .snd (divide τ f X) ≤ rkAt v a f X + Nat.card κ * (1 - low v a (τ * σ)) + Nat.card κ * low v b σ := by
-  refine (rkAt_le_poles r q σ _ _).trans (add_le_add_left ((rk_poles_le _).trans (le_trans (rk_mono fun w m => ?_) (le_rkAt_add r p (τ * σ) f X))) _)
-  obtain ⟨u, m⟩ := mem_map_snd.1 m
-  refine mem_map_snd.2 ⟨fun i => u (.inl i), ?_⟩
-  simpa [divide] using rel_mat m (divide (τ * σ) f X) (Mat.fst.comp .fst) .snd (by simp +contextual [divide, Lin.Sub.Rel, Lin.Map.mem_graph])
 
 end
 

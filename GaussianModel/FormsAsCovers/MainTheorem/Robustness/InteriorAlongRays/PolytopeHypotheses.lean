@@ -27,10 +27,6 @@ variable {χ Θ π 𝒰 C j} {u v : P₀ → ℝ} {W : P → ℝ} {term idx : ι
 
 include f
 
-theorem IsRay.sup (a : IsRay χ Θ π 𝒰 C j x D) (b : IsRay χ Θ π 𝒰 C j x D') : IsRay χ Θ π 𝒰 C j x (D ⊔ D') :=
-  ⟨fun i => (a.1 i).max (b.1 i), (a.2.sup b.2).le fun i p => by
-    obtain ⟨_, e⟩ | e := f.isPull.apply p <;> simp only [e, Pi.sup_apply, Pi.sub_apply, Pi.abs_apply] <;> clear * - <;> grind⟩
-
 namespace IsPolar
 variable (s : IsPolar χ Θ π 𝒰 C j u W term idx)
 include s
@@ -54,11 +50,6 @@ theorem flat (parts : Parts C Q r) (i) (t : ℝ) : IsConvex (t • ((Q i).1 - π
     change t * ((Q i).1 p - (C i).e.1 p) + _ = _
     rw [s.e, Θ.div_eq χ j]
     obtain ⟨_, e⟩ | e := f.isPull.apply p <;> simp only [e, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] <;> ring
-
-theorem close (parts : Parts C Q r) (a : IsRay χ Θ π 𝒰 C j x D) (val : ∀ i, (ω i).1 = π (D i) + ((Q i).1 - π (Θ.Q χ j))) : Close 𝒰 C x Q ω := by
-  refine ⟨.of_forall fun i => val i ▸ Divisors.add_mem (f.isPull.convex (a.1 i)) (by simpa only [one_smul] using! s.flat h f parts i 1), ?_, ?_⟩ <;>
-    refine a.2.le fun i p => ?_ <;> obtain ⟨_, e⟩ | e := f.isPull.apply p <;>
-    simp only [val, e, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.abs_apply, smul_eq_mul] <;> clear * - <;> grind
 
 end IsPolar
 

@@ -1,5 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.LatticePresentations.LatticeTestExistence
-import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.Sheaves.LatticeCover
+import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.Sheaves.LatticeQuotientLimit
+import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.Sheaves.LatticePresentation
 import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.Sheaves.ThickRelations
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Covers.FineSheafDeepModule
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Covers.ModuleComplexSpans

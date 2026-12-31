@@ -1,4 +1,3 @@
-import PCurvature.Hull.Words.Scales
 import PCurvature.Hull.Boxes.Parts.One
 import PCurvature.Hull.Boxes.Parts.Three
 

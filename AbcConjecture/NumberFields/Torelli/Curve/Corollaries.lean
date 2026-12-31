@@ -1,5 +1,5 @@
 import AbcConjecture.NumberFields.Torelli.Curve.StatementGroups
-import AbcConjecture.NumberFields.Torelli.Curve.Integral
+import AbcConjecture.NumberFields.Torelli.Curve.Integral.LocalIntegrability
 import AbcConjecture.NumberFields.Torelli.Curve.Plane.CauchyTransform
 
 set_option linter.unusedVariables false

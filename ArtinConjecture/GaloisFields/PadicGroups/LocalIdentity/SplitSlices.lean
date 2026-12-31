@@ -88,28 +88,6 @@ structure SplitWhittakerFamily {G : Glob F k} (Q : QS G) (m : ℕ) (Φ : Matrix 
     Measurable (fun o => rankinSelbergGamma Q.D (τ₁ o) σ₁ s * rankinSelbergGamma Q.Dm (τ₂ o) σ₂ s)
 attribute [instance] SplitWhittakerFamily.top SplitWhittakerFamily.cpt SplitWhittakerFamily.ms
 
-def SplitLocalIdentity (G : Glob F k) (m r' : ℕ) (c : Fin 3 → kˣ) (M₀ : ℝ) : Prop :=
-  ∀ (Q : QS G) (a : LocalCorrespondence.ArtinMapFamily) (εf : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a εf rr → IsCompactMeasureNormalized Q.D → IsCompactMeasureNormalized Q.Dy →
-    ∀ (ω : Q.x.Kˣ →* ℂˣ) (Φ : Matrix (Fin (m + 1)) (Fin (m + 1)) Q.x.K → ℂ) (E : SplitWhittakerFamily Q m Φ), Q.Test ω Φ →
-    ∀ (σ₁ σ₂ : LocalCorrespondence.Irr Q.x (r' + 1)) (ω₁ ω₂ : Q.x.Kˣ →* ℂˣ), σ₁.Generic → σ₂.Generic → HasExponentsBelowHalf σ₁ → HasExponentsBelowHalf σ₂ →
-      σ₁.IsCentralCharacter ω₁ → σ₂.IsCentralCharacter ω₂ →
-    ∀ V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) Q.x.K), V ∈ 𝓝 1 → IsCompact V → (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) →
-      (∀ (a₁ a₂ p₁ p₂ : Q.x.G (r' + 1)), p₁.val ∈ V → p₂.val ∈ V →
-        (∀ j, p₁.val (Fin.last r') j = if j = Fin.last r' then 1 else 0) →
-        (∀ j, p₂.val (Fin.last r') j = if j = Fin.last r' then 1 else 0) →
-        Q.SplitSliceIntegral (m + 1) (r' + 1) Φ (a₁ * p₁) (a₂ * p₂) = Q.SplitSliceIntegral (m + 1) (r' + 1) Φ a₁ a₂) →
-    ∀ pa pb : Polynomial ℂ, GamFlatS G Q σ₁ σ₂ pa pb →
-    ∀ W₁ ∈ σ₁.Wh Q.D.ψ⁻¹, ∀ W₂ ∈ σ₂.Wh Q.D.ψ, SpecialD Q.D V W₁ → SpecialD Q.D V W₂ →
-      ∃ ha hb : Polynomial ℂ, hb ≠ 0 ∧
-        (∃ C : ℝ, ∀ s : ℂ, s.re < C → (∫ o, E.f o * (rankinSelbergGamma Q.D (E.τ₁ o) σ₁ (1 / 2 + s) *
-            rankinSelbergGamma Q.Dm (E.τ₂ o) σ₂ (1 / 2 + s)) ∂E.μ) * hb.eval ((Q.x.q : ℂ) ^ (-s)) = ha.eval ((Q.x.q : ℂ) ^ (-s))) ∧
-        ∀ s : ℂ, M₀ ≤ s.re → ∃ J, HasSum (fun t : ℤ => Q.slice (m + 1) (r' + 1) Φ t W₁ W₂ s) J ∧
-          pa.eval ((Q.y.q : ℂ) ^ (-(2 * s))) * J * hb.eval ((Q.x.q : ℂ) ^ (-s)) =
-            Q.splitProportionalityFactor c ω₁ ω₂ s * ha.eval ((Q.x.q : ℂ) ^ (-s)) * pb.eval ((Q.y.q : ℂ) ^ (-(2 * s)))
-
-def LocalIdentityAllFinitePlaces : Prop := ∀ (G : Glob F k) (m r' : ℕ), Odd (m + 1) → 2 * (r' + 1) < m + 1 →
-  ∃ (c : Fin 3 → kˣ) (j : ℤ) (M₀ : ℝ), InertLocalIdentity G m r' c j M₀ ∧ SplitLocalIdentity G m r' c M₀
-
 def SplitUnramifiedWhittakerClaim : Prop := SplitUnramifiedWhittakerValue (F := F) (k := k)
 def L5S : Prop := SplitFlickerGammaFactorExists (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

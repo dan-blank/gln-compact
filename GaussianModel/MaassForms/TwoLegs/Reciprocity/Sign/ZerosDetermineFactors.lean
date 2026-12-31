@@ -7,10 +7,6 @@ open GaussianFoundations Complex Filter Topology Set MeasureTheory GaussianFound
 open GaussianFoundations.Motives.Conductors (Completes logLocalFactorProduct ae_zero_of_real)
 variable {a b w : ℝ → ℂ} {d : ℝ} {s c : ℂ} {r r' : ℕ} {f g Λ Λ' : ℂ → ℂ}
 
-structure Completed (a : ℝ → ℂ) (r : ℕ) (Λ : ℂ → ℂ) : Prop extends Completes a r Λ where
-  order : IsEntireOfOrderOne Λ
-  riemann (s : ℂ) : Λ s = 0 → s.re = 1 / 2
-
 open Classical in
 def polar (ξ : ℝ) : ℂ := if ξ ∈ range fun n : ℕ => Real.log n then 0 else (1 - Real.exp (-2 * ξ) : ℝ) * (1 + exp (1 * ξ))
 

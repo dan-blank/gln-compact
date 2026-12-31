@@ -1,4 +1,5 @@
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.Statement.RationalField
+import GaussianModel.FormsAsCovers.Statement
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.ExponentBound.Hypotheses
 import AutomorphicForms.GeneralLinear.Assembly.Statements.UnitaryProductLifts
 
 open NumberField Complex RamanujanSelberg

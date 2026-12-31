@@ -1,12 +1,11 @@
 import ZilberPink.Shimura.GaloisOrbits.Statements
-import ZilberPink.Shimura.HermitianDomains.KillingForm
 import ZilberPink.Shimura.Finiteness.GroupAction
 import ZilberPink.MumfordTateComplexity.RationalMatrixSpaces
 
 set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.GaloisOrbits.RationalSubspaceSize
-open Matrix ShimuraZilberPink.L ShimuraZilberPink.LieLatticeDatum
+open Matrix ShimuraZilberPink.LieLatticeDatum
 open ShimuraZilberPink.SubvarietyGenericStructure (intCast_mulVec₂)
 open MumfordTateComplexity (zq)
 variable {n : ℕ} {U V W : RationalSubspace₃ n} {X Y : ℕ}

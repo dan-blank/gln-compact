@@ -42,19 +42,4 @@ theorem exists_onto (e' : On Sᶜ E') (e : On Sᶜ E) (x : On Sᶜ X) (l : rk X 
   refine ⟨(perm g).onMap N, by simpa [Class.HasMap] using o (), fun v m => ?_, by simpa [h₂, h₃] using congr(perm g $im.symm)⟩
   simpa using (perm g).mono z (h₁.ge m)
 
-theorem exists_le_off (o : On Sᶜ B) {r : ℝ} (p : 0 ≤ r) (l : r ≤ rk B) : ∃ X ≤ B, On Sᶜ X ∧ rk X = r := by
-  obtain ⟨X, -, -, a, b⟩ := rich_top.exists_between (N' := ⊥) (N := B) trivial trivial bot_le (by simpa) l
-  obtain ⟨g, e, k⟩ := exists_perm_off c o X
-  exact ⟨_, e ▸ (perm g).mono a, k, by simpa⟩
-
-theorem exists_source (x : On Sᶜ X) (b : On Sᶜ B) : ∃ X' ≤ X, ∃ θ ψ : K.Map Unit Unit, On Sᶜ X' ∧ (On Sᶜ).HasMap θ ∧ (On Sᶜ).HasMap ψ ∧
-    rk X' = min (rk X) (rk B) ∧ ψ.range = X' ∧ ∀ v ∈ X', θ v ∈ B ∧ ψ (θ v) = v := by
-  obtain ⟨X', l, o, r⟩ := exists_le_off c x (le_min (rk_nonneg X) (rk_nonneg B)) (min_le_left ..)
-  obtain ⟨N, n, -, e⟩ := exists_onto c (Class.bot _) b o (by simp [r])
-  obtain ⟨θ, t, k⟩ := exists_lift c n b
-  obtain ⟨C, -, a, i⟩ := rich_top.exists_isCompl_off auxiliaryOperator_top c o
-  have k : ∀ v ∈ X', θ v ∈ B ∧ (projAlong i).comp N (θ v) = v := fun v m => by simpa [k v (e ▸ m)]
-  refine ⟨X', l, θ, _, o, t, (hasMap_projAlong i o a).comp n, r, le_antisymm (Lin.Map.image_le_iff.2 fun _ _ => by simp) fun v m => ?_, k⟩
-  exact Lin.Map.mem_image.2 ⟨_, mem_top, (k v m).2⟩
-
 end SteinbergRankThree.Separation

@@ -1,5 +1,12 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.GoodReduction.Statement
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.AllGenera
+import AnabelianGeometry.Foundations.RepresentationTheory.ElementarySubgroups.Main
+import AnabelianGeometry.Foundations.RepresentationTheory.BrauerInduction.Descent
+import AnabelianGeometry.Foundations.RepresentationTheory.BrauerInduction.Lattice
+import AnabelianGeometry.Foundations.RepresentationTheory.InducedCharacters.Main
+import AnabelianGeometry.Foundations.RepresentationTheory.CliffordTheory.MatrixRepresentation
+import AnabelianGeometry.Foundations.FundamentalGroups.VirtualCurves.TowerArbitraryGenus
+import AnabelianGeometry.Foundations.Curves.PicardTorsion.Statement
 
 noncomputable section
 

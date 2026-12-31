@@ -43,16 +43,4 @@ theorem norm_root (h : ∀ a, ‖l a‖ = 1) {z : ℂ} (e : ∑ j ∈ range (cou
   compact := compact
   ne_zero := ne
 
-theorem sum_coef_eq_zero (pos : 0 < q) {a} (ne : l a ≠ 0) {s : ℝ} (hs : s = 1 / 2 ∨ s = -1 / 2) :
-    ∑ j ∈ range (count Λ), coef q l j * ((exp (s * log q) : ℝ) / l a) ^ j = 0 := by
-  have z : (0 : ℝ) < q := by positivity
-  have e : √(q : ℝ) = exp (log q / 2) := by rw [exp_half, exp_log z]
-  have key {r r' : ℝ} (h : r + r' = 0) : 1 - (exp r : ℝ) * l a * ((exp r' : ℝ) / l a) = 0 := by
-    rw [mul_assoc, mul_div_cancel₀ _ ne, ← Complex.ofReal_mul, ← exp_add, h]; simp
-  rw [sum_coef]
-  refine prod_eq_zero (mem_univ a) ?_
-  obtain rfl | rfl := hs
-  · rw [e, ← exp_neg]; exact mul_eq_zero_of_right _ (key (by ring))
-  · rw [e]; exact mul_eq_zero_of_left (key (by ring)) _
-
 end GaussianTensorProducts.Number

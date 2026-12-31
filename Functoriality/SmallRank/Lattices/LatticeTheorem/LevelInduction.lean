@@ -2,7 +2,7 @@ import Functoriality.SmallRank.Statements.SatoTate.Defs
 import ForMathlib.Compatibility.Statements
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.MassAndWeights
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.LeadingTermUnits
-import Functoriality.SmallRank.RepresentationTheory.BasedRings.GradedRingOfWords
+import Functoriality.SmallRank.Statements.SatoTate.SatakeClasses
 section
 open Filter Finset
 open scoped Classical ENNReal
@@ -55,26 +55,5 @@ theorem ind (h1 : IndStep) (h2 : EdgeAtBaseLevel) (h3 : EdgeAtIntermediateLevel)
     exact key (m - l) l (by omega)
 
 end SchurFunctorLifts.LL
-end
-end
-section
-open Equiv
-open scoped Classical
-noncomputable section
-namespace SchurFunctorLifts
-namespace BlockAlternantProduct
-variable {n : ℕ} {blk : Fin n → ℕ}
-
-def Y (blk : Fin n → ℕ) (s : Perm (Fin n)) : Prop := ∀ i, blk (s i) = blk i
-
-theorem Y.mul {s t : Perm (Fin n)} (hs : Y blk s) (ht : Y blk t) : Y blk (s * t) := fun i => by
-  rw [Perm.mul_apply, hs, ht]
-
-theorem Y.inv {s : Perm (Fin n)} (hs : Y blk s) : Y blk s⁻¹ := fun i => by
-  have := hs (s⁻¹ i)
-  simpa using this.symm
-
-end BlockAlternantProduct
-end SchurFunctorLifts
 end
 end

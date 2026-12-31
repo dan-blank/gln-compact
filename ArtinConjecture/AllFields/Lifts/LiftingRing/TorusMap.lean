@@ -1,4 +1,11 @@
-import ArtinConjecture.AllFields.Lifts.LiftingRing.LocalLifts
+import ArtinConjecture.AllFields.Lifts.LiftingRing.LocalLifts.DecompositionGroup
+import ArtinConjecture.AllFields.Lifts.LiftingRing.LocalLifts.ProPSubgroup
+import ArtinConjecture.AllFields.GaloisPoints.FreePoints
+import ArtinConjecture.SolubleLayers.Algebra.Determinants.NewtonIdentities
+import ArtinConjecture.AllFields.Selmer.Obstruction.Main
+import ArtinConjecture.AllFields.GaloisPoints.GeneratorsRelations.Cohomology
+import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.TopologicalGenerators
+import ArtinConjecture.SolubleLayers.LinearMethod.KuriharaNumbers.FiniteExtension
 import ArtinConjecture.AllFields.Lifts.LiftingRing.TorusMap.LocalCharacters
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 noncomputable section
@@ -14,10 +21,4 @@ instance pComplete_closure [Nontrivial R] : PComplete p (𝒴 n b S ⧸ RingHom.
   have := IsLocalHom.of_surjective _ (Ideal.Quotient.mk_surjective (I := RingHom.ker f))
   .of_mem (maximalIdeal _) ((isLocLift_universalLift n b S).map (Ideal.Quotient.mk (RingHom.ker f))).2
 
-theorem Under.map (h : Under f x) (g : R →+* R') : Under (g.comp f) (x.map g) := by
-  refine ⟨fun v m => have c := (h.1 v m).ch.map g; ⟨c.wild, c.roots⟩, ?_⟩
-  let _ := f.toAlgebra
-  let _ := (g.comp f).toAlgebra
-  have := h.2.map (AlgHom.toLinearMap (⟨g, fun _ => rfl⟩ : R →ₐ[𝒴 n b S] R'))
-  rwa [Submodule.map_span, ← Set.range_comp] at this
 end ArtinAllFields.GaloisLifts.LiftingRing

@@ -17,7 +17,4 @@ theorem emb : IsOpenEmbedding (e : GL (Fin n) K → Mx n K) := by
 
 instance instSecondCountableTopologyGeneralLinearGroupFin_automorphicForms : SecondCountableTopology (GL (Fin n) K) := emb.isEmbedding.secondCountableTopology
 instance instLocallyCompactSpaceGeneralLinearGroupFin : LocallyCompactSpace (GL (Fin n) K) := emb.locallyCompactSpace
-example : IsTopologicalGroup (GL (Fin n) K) := inferInstance
-example : T2Space (GL (Fin n) K) := inferInstance
-
 end GeneralLinearForms.GodementJacquet.MatrixIwasawaIntegration

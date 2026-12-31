@@ -1,4 +1,6 @@
-import Functoriality.SmallRank.Statements.MaassForms.Main
+import Functoriality.SmallRank.Statements.MaassForms.HypothesisBundles
+import Functoriality.SmallRank.Statements.MaassForms.RealPlace
+import Functoriality.SmallRank.Statements.SymplecticTransfer.ReducedHypotheses02
 
 open scoped NumberField Pointwise Matrix Kronecker
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World GaloisComparison

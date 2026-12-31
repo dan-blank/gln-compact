@@ -1,4 +1,5 @@
-import GaussianModel.LanglandsGroup.AutomorphicForms.Defs
+import GaussianModel.LanglandsGroup.PrimeLabels.Defs
+import GaussianModel.LanglandsGroup.AutomorphicForms.Statement
 import GaussianModel.LanglandsGroup.Models.Defs
 
 namespace LanglandsGroupTheory.Statement

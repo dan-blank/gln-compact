@@ -13,22 +13,6 @@ open CategoryTheory Limits RamanujanBound Filter Topology
 
 variable {P C D I : Type*} [Category P] [Preadditive P] [HasFiniteBiproducts P] [Category C] [Abelian C] [SemiLength C] [Category D] [Abelian D]
 
-theorem exists_kernels (A : Formula P) : ∃ f : Fin 3 → Arrow P, ∀ ν : Formula P → ℝ, IsAdditive ν →
-    ν A = ∑ j, (-1) ^ j.1 * ν (kernel ((Formula.of P).map (f j).hom)) := by
-  obtain ⟨_, _, _, i, d, p, a, b, ⟨_, _, f₂, ⟨e₂⟩⟩, ⟨_, _, f₁, ⟨e₁⟩⟩, ⟨_, _, f₀, ⟨e₀⟩⟩, m, x, y, e⟩ := Formula.exists_resolution A
-  refine ⟨![f₀, f₁, f₂], fun ν h => ?_⟩
-  have u := h.congr ((kernelIsKernel d).conePointUniqueUpToIso x.fIsKernel)
-  have v := h.congr ((cokernelIsCokernel d).coconePointUniqueUpToIso y.gIsCokernel)
-  change ν (kernel d) = _ at u
-  change ν (cokernel d) = ν A at v
-  rw [Fin.sum_univ_three]
-  change _ = _ * ν (kernel ((Formula.of P).map f₀)) + _ * ν (kernel ((Formula.of P).map f₁)) + _ * ν (kernel ((Formula.of P).map f₂))
-  rw [← h.congr e₀, ← h.congr e₁, ← h.congr e₂]
-  have := h.kernel d
-  have := h.cokernel d
-  simp at u ⊢
-  linarith
-
 theorem isAdditive_lift (W : P ⥤ C) [W.Additive] : IsAdditive fun A => len ((Formula.lift W).obj A) :=
   fun _ h => len_add _ (h.map_of_exact (Formula.lift W))
 
@@ -41,19 +25,6 @@ theorem isAdditive_lift (W : P ⥤ C) [W.Additive] : IsAdditive fun A => len ((F
 theorem len_lift_kernel (W : P ⥤ C) [W.Additive] {U V : P} (f : U ⟶ V) :
     len ((Formula.lift W).obj (kernel ((Formula.of P).map f))) = rank (W.map (𝟙 U)) - rank (W.map f) := by
   rw [len_congr (PreservesKernel.iso (Formula.lift W) _), len_kernel]; simp
-
-theorem tendsto_len_lift {l : Filter I} {E : I → Type*} [∀ i, Category (E i)] [∀ i, Abelian (E i)] [∀ i, SemiLength (E i)] {W : ∀ i, P ⥤ E i}
-    [∀ i, (W i).Additive] {Γ : P ⥤ C} [Γ.Additive] {c : I → ℝ}
-    (h : ∀ ⦃U V : P⦄ (f : U ⟶ V), Tendsto (fun i => c i * rank ((W i).map f)) l (𝓝 (rank (Γ.map f)))) (A : Formula P) :
-    Tendsto (fun i => c i * len ((Formula.lift (W i)).obj A)) l (𝓝 (len ((Formula.lift Γ).obj A))) := by
-  obtain ⟨f, e⟩ := exists_kernels A
-  simp only [fun i => e _ (isAdditive_lift (W i)), e _ (isAdditive_lift Γ), len_lift_kernel, Finset.mul_sum]
-  exact tendsto_finsetSum _ fun j _ => (((h _).sub (h _)).const_mul _).congr fun i => by ring
-
-theorem len_lift_eq [SemiLength D] {W : P ⥤ D} {Γ : P ⥤ C} [W.Additive] [Γ.Additive] {c : ℝ}
-    (h : ∀ ⦃U V : P⦄ (f : U ⟶ V), rank (W.map f) = c * rank (Γ.map f)) (A : Formula P) :
-    len ((Formula.lift W).obj A) = c * len ((Formula.lift Γ).obj A) :=
-  tendsto_nhds_unique (tendsto_len_lift (l := pure ()) (W := fun _ => Γ) (c := fun _ => c) (fun _ _ f => h f ▸ tendsto_const_nhds) A) tendsto_const_nhds
 
 section
 variable {W W' W'' : P ⥤ D} [W.Additive] [W'.Additive] [W''.Additive]
@@ -112,14 +83,6 @@ variable [SemiLength D] (W : P ⥤ D) [W.Additive]
 class Dominates : Prop where
   out : ∃ c ≥ 0, ∀ A, len ((Formula.lift W).obj A) ≤ c * len ((Formula.lift Γ).obj A)
 
-class Alike (c : outParam ℝ) : Prop where
-  out ⦃U V : P⦄ (f : U ⟶ V) : rank (W.map f) = c * rank (Γ.map f)
-
-instance : Alike Γ Γ 1 := ⟨by simp⟩
-
-instance {c} [h : Alike Γ W c] : Dominates Γ W :=
-  ⟨|c|, abs_nonneg c, fun A => (len_lift_eq h.out A).trans_le (mul_le_mul_of_nonneg_right (le_abs_self c) (len_nonneg _))⟩
-
 variable {Γ W} in
 theorem Dominates.trans {E : Type*} [Category E] [Abelian E] [SemiLength E] {W' : P ⥤ E} [W'.Additive] :
     Dominates Γ W → Dominates W W' → Dominates Γ W' :=
@@ -145,13 +108,6 @@ theorem tendsto_terms (X) : Tendsto (fun i => len ((Formula.lift W).obj (X.obj i
 abbrev eval : Values 𝒰 Γ ⥤ Ultra 𝒰 fun _ => D := NullSerreQuotient.lift (terms 𝒰 Γ W) fun X z => isZero_of_len <| le_antisymm (by
   obtain ⟨c, -, h⟩ := Dominates.out (Γ := Γ) (W := W)
   exact (le_of_tendsto_of_tendsto' (tendsto_terms 𝒰 Γ W X) (X.tendsto_len.const_mul c) fun _ => h _).trans (by simp [z])) (len_nonneg _)
-
-example : PreservesFiniteLimits (eval 𝒰 Γ W) := inferInstance
-
-instance {c} [h : Alike Γ W c] : Scales (terms 𝒰 Γ W) c :=
-  ⟨fun X => tendsto_nhds_unique (tendsto_terms 𝒰 Γ W X) ((X.tendsto_len.const_mul c).congr fun _ => (len_lift_eq h.out _).symm)⟩
-
-example {c} [Alike Γ W c] : Scales (eval 𝒰 Γ W) c := inferInstance
 
 variable {W} {W' W'' : P ⥤ D} [W'.Additive] [W''.Additive] [Dominates Γ W'] [Dominates Γ W'']
 

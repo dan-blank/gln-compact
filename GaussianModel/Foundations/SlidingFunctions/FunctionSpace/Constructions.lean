@@ -26,8 +26,6 @@ theorem zero : RealShift (0 : Z → Controls ℓ → ℝ) := ⟨fun _ => measura
 theorem add (h : RealShift δ) (k : RealShift δ') : RealShift (δ + δ') :=
   of_finitary (fun x => (h.1 x).add (k.1 x)) ((h.finitary'.pair k.finitary').map fun a => a.1 + a.2)
 
-theorem neg (h : RealShift δ) : RealShift (-δ) := of_finitary (fun x => (h.1 x).neg) (h.finitary'.map fun a => -a)
-
 theorem smul (h : RealShift δ) (a : ℝ) : RealShift (a • δ) := of_finitary (fun x => (h.1 x).const_mul a) (h.finitary'.map (a • ·))
 
 theorem comp (h : RealShift δ) {f : Z → Z} (m : Measurable f) : RealShift fun ζ => δ (f ζ) :=

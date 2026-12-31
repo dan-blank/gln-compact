@@ -1,4 +1,6 @@
-import Functoriality.SmallRank.Statements.SatoTate.GaloisData
+import Functoriality.SmallRank.Statements.SatoTate.Defs
+import ForMathlib.Compatibility.ShortNames
+import Functoriality.SmallRank.Algebra.LaurentPolynomials.DeepSets
 import ForMathlib.Compatibility.ShortNames
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.MassAndWeights
 import Functoriality.SmallRank.HarmonicAnalysis.TorusMeasures.MaximumPrinciple
@@ -126,27 +128,6 @@ namespace SchurFunctorLifts
 namespace TopCoefficientRelation
 variable {n : ℕ} {R B : Type} [CommRing R] {b : Module.Basis B ℤ R} {v : W n → B}
 
-def Sup (S : Finset (W n)) (g : IntLaurentPolynomialRing n) : Prop := ∀ w, w ∉ S → g.coeff w = 0
-
-theorem Sup.sub {S : Finset (W n)} {f g : IntLaurentPolynomialRing n} (hf : Sup S f) (hg : Sup S g) : Sup S (f - g) := by
-  intro w hw
-  have h1 := hf w hw
-  have h2 := hg w hw
-  rw [sub_eq_add_neg, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, h1, h2]
-  simp
-
-end TopCoefficientRelation
-end SchurFunctorLifts
-end
-end
-section
-open Filter Equiv
-open scoped Classical
-noncomputable section
-namespace SchurFunctorLifts
-namespace TopCoefficientRelation
-variable {n : ℕ} {R B : Type} [CommRing R] {b : Module.Basis B ℤ R} {v : W n → B}
-
 def Pos (b : Module.Basis B ℤ R) (y : R) : Prop := ∀ e, 0 ≤ b.repr y e
 
 theorem expand (b : Module.Basis B ℤ R) (y : R) : y = ∑ a ∈ (b.repr y).support, b.repr y a • b a := by
@@ -184,31 +165,12 @@ theorem Pos.pow (hb : ∀ a c e, 0 ≤ b.repr (b a * b c) e) {o : B} (ho : b o =
   | zero => rw [pow_zero, ← ho]; exact pos_b o
   | succ i ih => rw [pow_succ]; exact ih.mul hb hy
 
-theorem Sup.support {S : Finset (W n)} {g : IntLaurentPolynomialRing n} (h : Sup S g) : g.coeff.support ⊆ S := fun u hu => by
-  by_contra hc
-  exact (Finsupp.mem_support_iff.1 hu) (h u hc)
-
 theorem Rep.pow {x : R} {f : IntLaurentPolynomialRing n} (h : Rep b v x f) (i : ℕ) : Rep b v (x ^ i) (f ^ i) := by
   induction i with
   | zero => simpa using rep_one
   | succ i ih => rw [pow_succ, pow_succ]; exact ih.mul h
 
 end TopCoefficientRelation
-end SchurFunctorLifts
-end
-end
-section
-open Filter Cardinal
-open scoped Classical
-noncomputable section
-namespace SchurFunctorLifts
-namespace LeadingTermTranscendence
-variable {n : ℕ}
-
-def L (M : W n) (d : Fin n →₀ ℕ) : W n := ∑ r, d r • (M + er r)
-
-end LeadingTermTranscendence
-
 end SchurFunctorLifts
 end
 end

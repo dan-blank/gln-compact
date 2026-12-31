@@ -232,7 +232,6 @@ theorem bdd (h : Supp R B x) : Bdd R x := by
   | sum_finset b _ ih => exact .sum_finset b ih
 protected theorem congr (h : Supp R B x) (e : ∀ i, x i = y i) : Supp R B y := funext e ▸ h
 protected theorem zero : Supp R B fun _ => (0 : Cls P) := .negl .zero
-theorem of_eq (e : ∀ i, x i = 0) : Supp R B x := Supp.zero.congr fun i => (e i).symm
 theorem mul_left (h : Supp R B x) (k : Bdd R y) : Supp R B fun i => y i * x i := (h.mul k).congr fun _ => mul_comm ..
 protected theorem smul (h : Supp R B x) (b : Bounded R c) : Supp R B fun i => c i • x i := (h.mul_left (.const b)).congr fun _ => (Algebra.smul_def ..).symm
 protected theorem neg (h : Supp R B x) : Supp R B fun i => -x i := (h.smul (.const (-1))).congr (by simp)
@@ -268,14 +267,6 @@ protected theorem flow (b : Bounded R fun i => Real.exp |t i|) (h : Supp R B x) 
 end Supp
 
 namespace Err
-theorem bdd (h : Err R G B x) : Bdd R x := by
-  induction h with
-  | negl h => exact h.bdd
-  | idle h => exact .cl h
-  | flat h _ f => exact (Bdd.cl h).mul (.cl f.actual.normed)
-  | add _ _ a b => exact a.add b
-  | mul _ k a => exact a.mul k
-  | sum_finset b _ ih => exact .sum_finset b ih
 protected theorem congr (h : Err R G B x) (e : ∀ i, x i = y i) : Err R G B y := funext e ▸ h
 protected theorem zero : Err R G B fun _ => (0 : Cls P) := .negl .zero
 theorem of_eq (e : ∀ i, x i = 0) : Err R G B x := Err.zero.congr fun i => (e i).symm

@@ -135,14 +135,6 @@ theorem exists_imitation (a : v.field A) (c : U.Countable) (e : 0 < ε) : ∃ (R
   rw [abs_le]; constructor <;> linarith [a.1, a.2, b.1, b.2, excess_eq_rank_sub_rank_inf₂ (Q.relImage B) X, excess_eq_rank_sub_rank_inf₂ (Q.relImage K) X, excess_triangle₄ A (Q.relImage K) X,
     excess_triangle₄ (Q.relImage K) A X, exc_nonneg A (Q.relImage K), exc_nonneg (Q.relImage K) A]
 
-theorem const_of_field (a : v.field A) (c : F.const A) : v.const A := (v.const.closed ι).closure_subset <| Metric.mem_closure_iff.2 fun ε e => by
-  obtain ⟨U, u, o⟩ := exists_on A
-  obtain ⟨R, B, -, d, b, h⟩ := v.exists_imitation l g a u (ε := ε / 4) (by positivity)
-  have x := abs_le.1 (h A c (On.compl o d))
-  have y := abs_le.1 (h ⊥ F.const.toClass.bot (Class.bot _))
-  simp only [excess_self₃, excess_bot₂] at x y
-  exact ⟨B, b, by rw [dist_comm, dist_eq_two_mul_excess]; linarith [x.2, y.1]⟩
-
 theorem rawHull_eq {N} (n : v.const N) (a : v.field A) {Λ : ℝ} (p : 0 ≤ Λ) : rawHull F.const Λ N A = rawHull v.const Λ N A := by
   have le {k : SubField Ω} {K} (c : k K) : rawHull k Λ N A ≤ exc N K + Λ * exc K A :=
     ciInf_le (f := fun K : {K : Ω.Sub ι // k K} => exc N K.1 + Λ * exc K.1 A)

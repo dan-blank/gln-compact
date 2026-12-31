@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.Automorphic.RayCharacter
-import AnabelianGeometry.Foundations.PadicHodgeTheory.HodgeTate.RepresentationFromTrace
+import AnabelianGeometry.Foundations.PadicHodgeTheory.PeriodRing.Statements
 import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.SplitPlaces
 import AnabelianGeometry.Foundations.Statements.ArtinSchreierPicard.PicardMap
 noncomputable section

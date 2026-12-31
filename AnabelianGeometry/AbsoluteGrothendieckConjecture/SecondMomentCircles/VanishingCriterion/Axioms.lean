@@ -1,1 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.VanishingCriterion.TriangularExample

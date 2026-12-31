@@ -1,7 +1,7 @@
 import Functoriality.SmallRank.HarmonicAnalysis.TorusMeasures.FourierCoefficients
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.MassAndWeights
-import Functoriality.SmallRank.NumberFields.RootsOfUnity.MannTheorem
-import Functoriality.SmallRank.Statements.SatoTate.GaloisData
+import ForMathlib.Compatibility.ShortNames
+import Functoriality.SmallRank.Algebra.LaurentPolynomials.DeepSets
 import Functoriality.SmallRank.Statements.SatoTate.MeasureClassification
 import Functoriality.SmallRank.Statements.SatoTate.Defs
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.DeepSets
@@ -255,12 +255,6 @@ theorem ae_evalComplexTorus_ne_zero {f : LC n} (hf : f ≠ 0) : ∀ᵐ t ∂dz n
 theorem ev_ne_zero_ae {f : IntLaurentPolynomialRing n} (hf : f ≠ 0) : ∀ᵐ t ∂dz n, ev t f ≠ 0 := by
   simpa only [evalTorus_eq_evalComplexTorus] using ae_evalComplexTorus_ne_zero (toComplex_ne_zero hf)
 
-theorem ev_ae_injective {f g : IntLaurentPolynomialRing n} (h : (fun t => ev t f) =ᵐ[dz n] fun t => ev t g) : f = g := by
-  ext w
-  have := torusFourierCoeff_congr_ae h w
-  rw [fourierCoeff_eval_eq_coeff, fourierCoeff_eval_eq_coeff] at this
-  exact_mod_cast this
-
 end SchurFunctorLifts
 end
 end
@@ -296,153 +290,10 @@ theorem Good.pow {f : IntLaurentPolynomialRing n} (hf : Good f) (K : ℕ) : Good
   | zero => simpa using good_one
   | succ K ih => rw [pow_succ]; exact ih.mul hf
 
-theorem good_del (hD : RootDvdOfSquareIntegrable) : Good (Del n) :=
-  Finset.prod_induction _ Good (fun _ _ => Good.mul) good_one fun p hp =>
-    have hij := (Finset.mem_offDiag.1 hp).2.2
-    ⟨monomial_basisWeight_sub_ne_zero hij, fun P hP => hD n p.1 p.2 P hij hP⟩
-
-theorem lc_one : lc (1 : IntLaurentPolynomialRing n) = 1 := by
-  have h := lc_mul (1 : IntLaurentPolynomialRing n) 1
-  rw [mul_one] at h
-  exact mul_left_cancel₀ (lc_ne_zero (one_ne_zero : (1 : IntLaurentPolynomialRing n) ≠ 0)) (by rw [mul_one]; exact h.symm)
-
-theorem isUnit_lc_sub {i j : Fin n} (hij : i ≠ j) : IsUnit (lc (laurentMonomial₃ (er i) - laurentMonomial₃ (er j))) := by
-  have h0 := monomial_basisWeight_sub_ne_zero hij
-  have hne := lc_ne_zero h0
-  have hv : er i ≠ er j := fun h => hij (basisWeight_injective h)
-  rw [lc_eq h0] at hne ⊢
-  generalize ofLex (ld (laurentMonomial₃ (er i) - laurentMonomial₃ (er j))) = w at hne ⊢
-  rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_laurentMonomial, coeff_laurentMonomial] at hne ⊢
-  rw [Int.isUnit_iff]
-  split_ifs at hne ⊢ with h1 h2
-  · exact absurd (h1.trans h2.symm) hv
-  · simp
-  · simp
-  · simp at hne
-
-theorem isUnit_lc_del : IsUnit (lc (Del n)) :=
-  Finset.prod_induction _ (fun f : IntLaurentPolynomialRing n => IsUnit (lc f))
-    (fun a b ha hb => by rw [lc_mul]; exact ha.mul hb) (by rw [lc_one]; exact isUnit_one)
-    fun p hp => isUnit_lc_sub (Finset.mem_offDiag.1 hp).2.2
-
-theorem isUnit_lc_pow {f : IntLaurentPolynomialRing n} (hf : IsUnit (lc f)) (m : ℕ) : IsUnit (lc (f ^ m)) := by
-  induction m with
-  | zero => rw [pow_zero, lc_one]; exact isUnit_one
-  | succ m ih => rw [pow_succ, lc_mul]; exact ih.mul hf
-
-theorem coeff_nat_mul (p : ℕ) (x : IntLaurentPolynomialRing n) (w : W n) : ((p : IntLaurentPolynomialRing n) * x).coeff w = p * x.coeff w := by
-  rw [← nsmul_eq_mul, AddMonoidAlgebra.coeff_smul_apply]
-  simp
-
-theorem not_isUnit_lc {p : ℕ} (hp : 2 ≤ p) (x : IntLaurentPolynomialRing n) : ¬ IsUnit (lc ((p : IntLaurentPolynomialRing n) * x)) := by
-  intro hu
-  have hf : (p : IntLaurentPolynomialRing n) * x ≠ 0 := fun h => by
-    rw [h] at hu
-    exact hu.ne_zero (lc_eq_zero.2 rfl)
-  rw [lc_eq hf, coeff_nat_mul] at hu
-  have := isUnit_of_dvd_unit (Dvd.intro _ rfl) hu
-  rcases Int.isUnit_iff.1 this with h | h <;> omega
-
-def red (p : ℕ) : IntLaurentPolynomialRing n →+* AddMonoidAlgebra (ZMod p) (W n) :=
-  AddMonoidAlgebra.mapRingHom (W n) (Int.castRingHom (ZMod p))
-
-theorem dvd_of_red {p : ℕ} {x : IntLaurentPolynomialRing n} (h : red p x = 0) : (p : IntLaurentPolynomialRing n) ∣ x := by
-  rw [eq_sum_smul_laurentMonomial x]
-  refine Finset.dvd_sum fun w _ => ?_
-  have h1 : ((x.coeff w : ℤ) : ZMod p) = 0 := by
-    have := congrArg (fun y => y.coeff w) h
-    simpa [red, AddMonoidAlgebra.coeff_mapRingHom] using this
-  obtain ⟨d, hd⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).1 h1
-  rw [hd]
-  exact ⟨d • laurentMonomial₃ w, by
-    show (↑p * d) • laurentMonomial₃ w = _
-    rw [mul_smul, natCast_zsmul, nsmul_eq_mul]⟩
-
-theorem red_self (p : ℕ) : red p (p : IntLaurentPolynomialRing n) = 0 := by
-  rw [map_natCast, ← map_natCast (algebraMap (ZMod p) (AddMonoidAlgebra (ZMod p) (W n))) p,
-    ZMod.natCast_self, map_zero]
-
-theorem prime_dvd {p : ℕ} (hp : p.Prime) {a b : IntLaurentPolynomialRing n} (hd : (p : IntLaurentPolynomialRing n) ∣ a * b)
-    (hb : ¬ (p : IntLaurentPolynomialRing n) ∣ b) : (p : IntLaurentPolynomialRing n) ∣ a := by
-  have := Fact.mk hp
-  have h : red p a * red p b = 0 := by
-    obtain ⟨c, hc⟩ := hd
-    rw [← map_mul, hc, map_mul, red_self, zero_mul]
-  rcases mul_eq_zero.1 h with h | h
-  · exact dvd_of_red h
-  · exact absurd (dvd_of_red h) hb
-
-theorem cancel_N {h : IntLaurentPolynomialRing n} (hh : ∀ p : ℕ, p.Prime → ¬ (p : IntLaurentPolynomialRing n) ∣ h) (N : ℕ) :
-    0 < N → ∀ a' F : IntLaurentPolynomialRing n, (N : IntLaurentPolynomialRing n) * F = a' * h → ∃ a, a * h = F := by
-  induction N using Nat.strong_induction_on with
-  | _ N ih =>
-    intro hN a' F e
-    by_cases h1 : N = 1
-    · subst h1
-      exact ⟨a', by simpa using e.symm⟩
-    have hp := Nat.minFac_prime h1
-    obtain ⟨N', hN'⟩ := Nat.minFac_dvd N
-    set p := N.minFac
-    have hN0 : 0 < N' := Nat.pos_of_ne_zero fun h => by simp [h] at hN'; omega
-    have hlt : N' < N := by
-      rw [hN']
-      exact lt_mul_of_one_lt_left hN0 hp.one_lt
-    have hd : (p : IntLaurentPolynomialRing n) ∣ a' * h := ⟨N' * F, by
-      rw [← e]
-      conv_lhs => rw [hN']
-      push_cast
-      ring⟩
-    obtain ⟨b, rfl⟩ := prime_dvd hp hd (hh p hp)
-    refine ih N' hlt hN0 b F (mul_left_cancel₀ (?_ : (p : IntLaurentPolynomialRing n) ≠ 0) ?_)
-    · intro h0
-      have := congrArg massHom h0
-      rw [map_natCast, map_zero] at this
-      exact hp.ne_zero (by exact_mod_cast this)
-    · rw [← mul_assoc, ← Nat.cast_mul, ← hN', e, mul_assoc]
-
 variable {R B : Type} [CommRing R] {D : Dat R B}
-
-theorem not_dvd_h (g : Gal D n) {p : ℕ} (hp : p.Prime) : ¬ (p : IntLaurentPolynomialRing n) ∣ g.h := by
-  rintro ⟨y, hy⟩
-  obtain ⟨M, hl, hv⟩ := (g.lead.and g.vΦ).exists
-  rw [hv] at hl
-  have hd : (p : IntLaurentPolynomialRing n) ∣ Del n ^ g.m * g.Φ M := by
-    rw [g.hΦ M]
-    refine Finset.dvd_sum fun s _ => ?_
-    rw [hy]
-    exact ⟨act s (y * laurentMonomial₃ M), by simp [map_mul, mul_assoc]⟩
-  obtain ⟨x, hx⟩ := hd
-  have hu : IsUnit (lc (Del n ^ g.m * g.Φ M)) := by
-    rw [lc_mul, ((lead_iff _ _).1 hl).2, mul_one]
-    exact isUnit_lc_pow isUnit_lc_del _
-  rw [hx] at hu
-  exact not_isUnit_lc hp.two_le x hu
 
 end LaurentPoleCancellation
 open LaurentPoleCancellation
-
-theorem pol : Pol := by
-  intro hD R B _ D n g hn hu _ ⟨N, K, P, hN, hP⟩
-  have hG := (good_del hD (n := n)).pow K
-  have h1 : MemLp (fun t => ev t P / ev t (Del n ^ K)) 2 (dz n) := by
-    refine MemLp.ae_eq ?_ (hu.const_mul (N : ℂ))
-    filter_upwards [hP, ev_ne_zero_ae hG.1] with t h1 h2
-    rw [← h1]
-    field_simp
-  obtain ⟨a', rfl⟩ := hG.2 P h1
-  have hm : Del n ^ g.m ≠ 0 := pow_ne_zero _ Del_ne_zero
-  have e : (N : IntLaurentPolynomialRing n) * Del n ^ g.m = a' * g.h := by
-    apply ev_ae_injective
-    filter_upwards [hP, ev_ne_zero_ae hG.1, ev_ne_zero_ae g.h0] with t h1 h2 h3
-    rw [map_mul, map_mul, map_natCast]
-    rw [map_mul (ev t) (Del n ^ K) a', Gal.u, mul_assoc] at h1
-    apply mul_left_cancel₀ h2
-    have h4 : ev t (Del n ^ K) * ((N : ℂ) * ev t (Del n ^ g.m)) =
-        (N : ℂ) * (ev t (Del n ^ K) * (ev t (Del n ^ g.m) / ev t g.h)) * ev t g.h := by
-      field_simp
-    rw [h4, h1]
-    ring
-  exact cancel_N (fun p hp => not_dvd_h g hp) N hN a' _ e
 
 end SchurFunctorLifts
 end

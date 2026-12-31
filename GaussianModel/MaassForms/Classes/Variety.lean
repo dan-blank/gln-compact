@@ -42,8 +42,6 @@ variable [∀ n, Complete (Ω n)] [Fintype ι]
 
 @[simps] def out : Varieties Ω ι := { 𝓥 with term n := (𝓥.term n).variety }
 
-theorem out_scale (k) : (𝓥.scale k).out = 𝓥.out.scale k := rfl
-
 structure Tight (X : ∀ n, Sys (Ω n)) : Prop where
   rational : 𝓥.out.Rational X
   fixed : ∀ᶠ n in 𝓥.𝒰, (𝓥.term n).Fixed (X n)
@@ -64,8 +62,6 @@ variable {Ω : Lin} [Tensor Ω] [Complete Ω] {ι : Type} [Fintype ι] (V : Prod
 abbrev family : Varieties (fun _ : ℕ => Ω) ι := V.products.out
 
 abbrev cls (X : Sys Ω) : V.family.Cl := V.family.cls fun _ => X
-
-def vol (X : Sys Ω) (a : ι → ℝ) : ℝ := V.family.vol (V.cls X + ∑ i, a i • V.family.ruling i)
 
 end Product
 end Maass

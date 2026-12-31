@@ -12,9 +12,6 @@ variable (F : Type) [Field F] [NumberField F] (ℓ : ℕ) [hℓ : Fact ℓ.Prime
 noncomputable def chi : Gal(AlgebraicClosure F/F) →* ℤ_[ℓ]ˣ :=
   (cyclotomicCharacter (AlgebraicClosure F) ℓ).comp (MulSemiringAction.toRingAut _ _)
 
-noncomputable def tate (k : ℕ) : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ) :=
-  (Units.map (ArtinExamples.toMatrix ℓ).toMonoidHom).comp (chi F ℓ ^ k)⁻¹
-
 variable {F ℓ} in
 theorem chi_frob {𝔭 : HeightOneSpectrum (𝓞 F)} (h𝔭 : (ℓ : 𝓞 F) ∉ 𝔭.asIdeal)
     {𝔓 : Ideal (𝓞 (AlgebraicClosure F))} [h𝔓 : 𝔓.IsPrime] [hover : 𝔓.LiesOver 𝔭.asIdeal]

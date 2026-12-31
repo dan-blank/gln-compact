@@ -83,41 +83,9 @@ theorem cone_inner_smul_right (t : ℝ≥0) (x y : X) : ip x (t • y) = t * ip 
 theorem cone_inner_eq_polarization (x y : X) : ip x y = (nrm x ^ 2 + nrm y ^ 2 - dist x y ^ 2) / 2 := by
   rw [nrm_sq, nrm_sq, dist_sq]
   ring
-theorem abs_cone_inner_le (x y : X) : |ip x y| ≤ nrm x * nrm y := by
-  have h₁ : dist x y ≤ nrm x + nrm y := dist_triangle_right x y 0
-  have h₂ : |nrm x - nrm y| ≤ dist x y := abs_dist_sub_le x y 0
-  have h₃ := pow_le_pow_left₀ dist_nonneg h₁ 2
-  have h₄ := pow_le_pow_left₀ (abs_nonneg _) h₂ 2
-  rw [sq_abs] at h₄
-  rw [cone_inner_eq_polarization, abs_le]
-  constructor <;> linarith
-theorem dist_smul (t : ℝ≥0) (x y : X) : dist (t • x) (t • y) = t * dist x y := by
-  rw [← sq_eq_sq₀ dist_nonneg (by positivity), mul_pow, dist_sq, dist_sq]
-  simp only [ip_smul, cone_inner_smul_right]
-  ring
-theorem nrm_smul (t : ℝ≥0) (x : X) : nrm (t • x) = t * nrm x := by
-  rw [nrm, nrm, ← dist_smul, smul_zero']
-theorem dist_smul_smul (s t : ℝ≥0) (x : X) : dist (s • x) (t • x) = |(s : ℝ) - t| * nrm x := by
-  rw [← sq_eq_sq₀ dist_nonneg (by positivity), mul_pow, sq_abs, dist_sq, nrm_sq]
-  simp only [ip_smul, cone_inner_smul_right]
-  ring
-theorem box_lip₂ (x x' y y' : X) : dist (x ⊞ y) (x' ⊞ y') ≤ dist x x' + dist y y' := by
-  refine (dist_triangle _ (x' ⊞ y) _).trans (add_le_add ?_ (box_lip x' y y'))
-  rw [box_comm x y, box_comm x' y]
-  exact box_lip y x x'
 theorem continuous_cone_inner : Continuous fun p : X × X => ip p.1 p.2 := by
   simp only [cone_inner_eq_polarization]
   fun_prop
-theorem continuous_box : Continuous fun p : X × X => p.1 ⊞ p.2 := by
-  refine continuous_iff_continuousAt.2 fun p => tendsto_iff_dist_tendsto_zero.2 ?_
-  refine squeeze_zero (fun _ => dist_nonneg) (fun q => box_lip₂ q.1 p.1 q.2 p.2) ?_
-  exact (by fun_prop : Continuous fun q : X × X => dist q.1 p.1 + dist q.2 p.2).tendsto' p 0 (by simp)
-theorem continuous_smul' : Continuous fun p : ℝ≥0 × X => p.1 • p.2 := by
-  refine continuous_iff_continuousAt.2 fun p => tendsto_iff_dist_tendsto_zero.2 ?_
-  refine squeeze_zero (fun _ => dist_nonneg) (fun q => dist_triangle _ (q.1 • p.2) _) ?_
-  simp only [dist_smul, dist_smul_smul]
-  exact (by fun_prop : Continuous fun q : ℝ≥0 × X =>
-    q.1 * dist q.2 p.2 + |(q.1 : ℝ) - p.1| * nrm p.2).tendsto' p 0 (by simp)
 end BoxCone
 
 structure FlatChart (X : Type*) [BoxCone X] (ι : Type*) [Fintype ι] (Γ : ι → ι → ℝ) where
@@ -125,24 +93,5 @@ structure FlatChart (X : Type*) [BoxCone X] (ι : Type*) [Fintype ι] (Γ : ι �
   comb_add : ∀ a b, comb (a + b) = comb a ⊞ comb b
   comb_smul : ∀ (t : ℝ≥0) a, comb (t • a) = t • comb a
   innerComb : ∀ a b, ip (comb a) (comb b) = ∑ i, ∑ j, (a i : ℝ) * Γ i j * b j
-
-namespace FlatChart
-variable {X : Type*} [BoxCone X] {ι : Type*} [Fintype ι] {Γ : ι → ι → ℝ} (c : FlatChart X ι Γ)
-theorem dist_comb_sq (a b : ι → ℝ≥0) :
-    dist (c.comb a) (c.comb b) ^ 2 = ∑ i, ∑ j, ((a i : ℝ) - b i) * Γ i j * (a j - b j) := by
-  rw [BoxCone.dist_sq, two_mul]
-  nth_rw 2 [BoxCone.ip_comm (c.comb a) (c.comb b)]
-  simp only [c.innerComb, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-theorem continuous_comb : Continuous c.comb := by
-  refine continuous_iff_continuousAt.2 fun b => tendsto_iff_dist_tendsto_zero.2 ?_
-  have h : (fun a => dist (c.comb a) (c.comb b)) =
-      fun a => √(∑ i, ∑ j, ((a i : ℝ) - b i) * Γ i j * (a j - b j)) := by
-    funext a
-    rw [← c.dist_comb_sq, Real.sqrt_sq dist_nonneg]
-  rw [h]
-  exact (by fun_prop : Continuous fun a : ι → ℝ≥0 =>
-    √(∑ i, ∑ j, ((a i : ℝ) - b i) * Γ i j * (a j - b j))).tendsto' b 0 (by simp)
-end FlatChart
 
 end AbcFoundations.Heights

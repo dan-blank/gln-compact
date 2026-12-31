@@ -1,4 +1,3 @@
-import ForMathlib.Projective.Cone.Proportional
 import ForMathlib.Valuation.AbsoluteValue.Basic
 import ForMathlib.Valuation.Polynomial.Basic
 import ForMathlib.Compatibility02.LemmasPart03

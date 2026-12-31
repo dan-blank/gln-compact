@@ -129,7 +129,3 @@ theorem fldX_of_fl (_ : PolarisedDeformation.K.Fl) : ExistsCMBaseField := by
 end LocalLanglandsCorrespondence
 end
 end
-section
-example : LocalLanglandsCorrespondence.GaloisWeilCharacterProperties → LocalLanglandsCorrespondence.ExistsRegularChar := LocalLanglandsCorrespondence.regCh
-example : PolarisedDeformation.K.Fl → LocalLanglandsCorrespondence.ExistsCMBaseField := LocalLanglandsCorrespondence.fldX_of_fl
-end

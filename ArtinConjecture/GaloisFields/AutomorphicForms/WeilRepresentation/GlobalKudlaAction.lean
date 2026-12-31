@@ -12,6 +12,4 @@ local instance measurableSpace_adelic_vector (m : ℕ) : MeasurableSpace (Fin m 
 
 end Four
 
-@[reducible] def borelQuadAdelic (d : Kp) (M : ℕ) : MeasurableSpace (Fin M → AKd d) := borel _
-
 end ArtinGalois.GlobalKudlaAction

@@ -62,8 +62,6 @@ def IsModularWeightTwo {F : Fld} [NumberField F] (ι : Ql l ≃+* ℂ) (R : Rep 
   ∃ B : Finset ℕ, ∀ P hP, Off B P → Sph π P ∧ UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)
 def FontaineMazurRankTwo₂ : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l))
   (r : Rep 2 (ZMod l)), TR F → C < l → UnramIn l F → CrystallineLiftDatum F R r → IsPotentiallyPeuRamifiee F r → IsModularWeightTwo (F := F) ι R
-def LiftF : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (r : Rep 2 (ZMod l)), TR F → C < l → SplC l F →
-  IsBigResidualCyclotomicDet F r → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → IsOrdinaryDistinguished F P r) → ∃ R, CrystallineLiftDatum F R r
 def OrdBox : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) (R : Rep 2 (Ol l)), C < l →
   FiniteDimensional ℚ F → P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal F → IsRep (loc F P) R →
   (∀ g ∈ loc F P, eps l g * (gen R g).val.det = 1) →
@@ -215,7 +213,6 @@ def RelationCountBound : Prop := All fun l _ E F T ρb => ∀ (D : Ad E F F ρb)
   RingHom.ker π ≤ maximalIdeal R.R ^ 2 ⊔ lam R ⊔ loI f' (fun _ => maximalIdeal _) →
   ∃ (n : ℕ) (b : Fin n → R.R), RingHom.ker π = loI f' (fun P => dI (loc F P.1) (Rv P) (ρv P)) ⊔ Ideal.span (Set.range b) ∧
     n + 3 ≤ finrank D.k (Submodule.span D.k (PolarisedDeformation.GreenbergWilesCohomology.FramedCocycles F a T ∅ fun _ => 0)) + finrank ℚ F
-def RelationCountBoundImplication : Prop := PolarisedDeformation.GreenbergWilesCohomology.LiftingObstructions → RelationCountBound
 def KhareWintenbergerFixedDet₂ : Prop := All fun l _ E F T ρb => ∀ (Rv : T → CompleteNoetherianLocalAlgebra E) (ρv : ∀ P, Rep 2 (Rv P).R) (Z : ∀ P, Set (Pt (Rv P))) (e : T → ℕ),
   AreUniversalLocalLifts F ρb Rv ρv → (∀ P, IsGeometricallyIrreducibleSet _ (Z P) ∧ (e P + 1 : ℕ) ≤ quotientKrullDim _ (van _ (Z P)) ∧ dI (loc F P.1) (Rv P) (ρv P) ≤ van _ (Z P)) →
   3 * T.card + finrank ℚ F ≤ ∑ P, e P →
@@ -239,26 +236,15 @@ def Loc (p : ∀ (l : ℕ) [Fact l.Prime], Fld → Ideal Zb → Rep 2 (ZMod l) �
   ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (F : Fld) (P : Ideal Zb) (i : ZMod l →+* kl l) (s : Rep 2 (ZMod l)) (R : CompleteNoetherianLocalAlgebra E)
     (ρ : Rep 2 R.R), 5 ≤ l → TameTaylorWilesSystems.Away l F P → FiniteDimensional ℚ_[l] E → IsOpenKernelHom (loc F P) s →
     (∀ g ∈ loc F P, eb l g * (s g).val.det = 1) → IsUniv E (loc F P) (push i s) R ρ → p l F P s → Fam F P s R ρ
-def PrimeToLInertiaFamily : Prop := Loc fun l _ F P s => ∃ e : ℕ, ¬ l ∣ e ∧ ∀ g ∈ Ine P ⊓ Gal F, s g ^ e = 1
-def LocAOf : Prop := TameTaylorWilesSystems.T.Min → Retr → PrimeToLInertiaFamily
 def StSh {l : ℕ} [Fact l.Prime] (F : Fld) (P : Ideal Zb) (s : Rep 2 (ZMod l)) : Prop :=
   ∃ (X : GL (Fin 2) (ZMod l)) (δ : G → ℤˣ), IsOpenKernelHom (loc F P) δ ∧ (∀ g ∈ loc F P, (X * s g * X⁻¹).val 1 0 = 0 ∧
     (X * s g * X⁻¹).val 0 0 = ((δ g : ℤ) : ZMod l)) ∧ ∃ g ∈ Ine P ⊓ Gal F, (X * s g * X⁻¹).val 0 1 ≠ 0
 def SteinbergLocalFamily : Prop := Loc fun _ _ F P s => StSh F P s
-def LocalResidualDichotomy : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) (s : Rep 2 (ZMod l)), 5 ≤ l → TameTaylorWilesSystems.Away l F P →
-  IsOpenKernelHom (loc F P) s → (∀ g ∈ loc F P, eb l g * (s g).val.det = 1) →
-  (∃ e : ℕ, ¬ l ∣ e ∧ ∀ g ∈ Ine P ⊓ Gal F, s g ^ e = 1) ∨ StSh F P s
 def LocalCrystallineLift : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) (i : ZMod l →+* kl l) (r : Rep 2 (ZMod l)),
   C < l → FiniteDimensional ℚ F → P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal F → IsOpenKernelHom (loc F P) r →
   (∀ g ∈ loc F P, (r g).val.det = eb l g) → IsOrdinaryDistinguished F P r →
   (∃ σ ∈ Lifts (loc F P) (dl i r), PadicHodge.D.cris 2 l F P σ ∧ PadicHodge.D.dR 2 l F P σ (PolarisedDeformation.eta l 2)) ∧
   ∀ σ ∈ Lifts (loc F P) (dl i r), TameTaylorWilesSystems.Box 2 1 F P σ → ∀ g ∈ Ine P, eps l g * (gen σ g).val.det = 1
-def ResidualPrimeLocalFamily : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (F : Fld) (P : Ideal Zb) (i : ZMod l →+* kl l)
-  (r : Rep 2 (ZMod l)) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep 2 R.R), C < l → FiniteDimensional ℚ F → P.IsMaximal → (l : Zb) ∈ P →
-  Dec P ≤ Gal F → FiniteDimensional ℚ_[l] E → Large E F P → IsOpenKernelHom (loc F P) r → (∀ g ∈ loc F P, (r g).val.det = eb l g) →
-  IsOrdinaryDistinguished F P r → IsUniv E (loc F P) (dl i r) R ρ → ∃ Z : Set (Pt R), IsGeometricallyIrreducibleSet R Z ∧ (5 : ℕ) ≤ quotientKrullDim R (van R Z) ∧
-    dI (loc F P) R ρ ≤ van R Z ∧ ∀ y ∈ V R (van R Z), ∀ σ, IsPt (loc F P) ρ (y : R.R →+* Ql l) σ → TameTaylorWilesSystems.Box 2 1 F P σ
-def LocLOf : Prop := TameTaylorWilesSystems.T.FontaineLaffailleIrreducible → PerfectRingCohomology.T.BoxCrystallineQuotientExists → PerfectRingCohomology.T.BoxEta → PerfectRingCohomology.T.DimEq → Retr → LocalCrystallineLift → ResidualPrimeLocalFamily
 def FinitenessInCharacteristicL : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K E₀ : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (U : Set (Ideal Zb))
   (π : Cusp K (Fin 2)) (ρb : Rep 2 (kl l)), IsAdmissibleBasePair K E₀ → C < l → UnramIn l K → SplC l E₀ → IsAuxiliaryLevelSet l K E₀ U → Lev U π →
   HeckeCongruentAlmostEverywhere ι π ρb → IsHom (Gal K) ρb → Big (K ⊔ E₀) ρb → (∃ g ∈ Gal (K ⊔ E₀), ‖eps l g + 1‖ < 1 ∧ (ρb g).val.trace = 0) →
@@ -267,7 +253,6 @@ def FinitenessInCharacteristicL : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Pri
       Det E (Gal K) r → (∀ P : Ideal Zb, P.IsMaximal → P ∉ U → (l : Zb) ∉ P → Unram K P r) →
       (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Lim (loc K P) ρb A r (TameTaylorWilesSystems.Box 2 1 K P)) →
       (∀ P ∈ U, Lim (loc K P) ρb A r (Uni K P)) → ∀ g ∈ Gal (K ⊔ E₀), IsIntegral (OE E) (r g).val.trace
-def LiftOf : Prop := ResidualPotentialModularityTotallyReal → UnramifiedExtensionKeepsSLTwo → AdequacyOfBigResidualImage → KhareWintenbergerFixedDet₂ → PrimeToLInertiaFamily → SteinbergLocalFamily → LocalResidualDichotomy → ResidualPrimeLocalFamily → FinitenessInCharacteristicL → LiftF
 end T
 end TotallyRealModularity.KhareWintenbergerLifts
 end
@@ -380,39 +365,11 @@ def eU (E : Cf l) (g : G) : (OE E)ˣ where
 theorem eU_map_mul (a b : G) : eU E (a * b) = eU E a * eU E b :=
   Units.ext (Subtype.ext (LocalLiftingRing.B.eps_mul a b))
 
-def du {R : CompleteNoetherianLocalAlgebra E} (ρ : Rep 2 R.R) (g : G) : R.Rˣ :=
-  Units.map (algebraMap (OE E) R.R : OE E →* R.R) (eU E g) * Matrix.GeneralLinearGroup.det (ρ g)
-
-theorem coe_cyclotomicMulDet {R : CompleteNoetherianLocalAlgebra E} (ρ : Rep 2 R.R) (g : G) :
-    (du ρ g : R.R) = algebraMap _ R.R (integralCyclotomicChar E g) * (ρ g).val.det := rfl
-
-theorem isHom_cyclotomicMulDet {R : CompleteNoetherianLocalAlgebra E} {ρ : Rep 2 R.R} {H : Subgroup G} (hρ : IsHom H ρ) : IsHom H (du ρ) := fun a ha b hb => by
-  simp only [du, eU_map_mul, hρ a ha b hb, map_mul]
-  exact mul_mul_mul_comm _ _ _ _
-
-def ps {R : CompleteNoetherianLocalAlgebra E} (ρ : Rep 2 R.R) (g : G) : R.Rˣ :=
-  (unit_of R (principalSqrt_sub_one_mem R (((du ρ g)⁻¹ : R.Rˣ) : R.R))).unit
-
-theorem ps_val {R : CompleteNoetherianLocalAlgebra E} (ρ : Rep 2 R.R) (g : G) : (ps ρ g : R.R) = rt R (((du ρ g)⁻¹ : R.Rˣ) : R.R) := rfl
-
 theorem inv_sub {R : CompleteNoetherianLocalAlgebra E} (u : R.Rˣ) {I : Ideal R.R} (h : (u : R.R) - 1 ∈ I) : ((u⁻¹ : R.Rˣ) : R.R) - 1 ∈ I := by
   have : ((u⁻¹ : R.Rˣ) : R.R) - 1 = -((u : R.R) - 1) * ((u⁻¹ : R.Rˣ) : R.R) := by
     rw [neg_mul, sub_mul, Units.mul_inv]; ring
   rw [this]
   exact Ideal.mul_mem_right _ _ (neg_mem h)
-
-theorem ps_cong (h2 : l ≠ 2) {R : CompleteNoetherianLocalAlgebra E} {ρ : Rep 2 R.R} {g : G} (hm : (du ρ g : R.R) - 1 ∈ maximalIdeal R.R)
-    {I : Ideal R.R} (hI : (du ρ g : R.R) - 1 ∈ I) : (ps ρ g : R.R) - 1 ∈ I :=
-  rt_sub_one_mem_ideal h2 R (inv_sub _ hm) (inv_sub _ hI)
-
-theorem ps_sq (h2 : l ≠ 2) {R : CompleteNoetherianLocalAlgebra E} {ρ : Rep 2 R.R} {g : G} (hm : (du ρ g : R.R) - 1 ∈ maximalIdeal R.R) :
-    (ps ρ g : R.R) * ps ρ g * du ρ g = 1 := by
-  rw [ps_val, principalSqrt_mul_self h2 R (inv_sub _ hm), Units.inv_mul]
-
-theorem ps_hom (h2 : l ≠ 2) {R : CompleteNoetherianLocalAlgebra E} {ρ : Rep 2 R.R} {H : Subgroup G} (hρ : IsHom H ρ)
-    (hm : ∀ g ∈ H, (du ρ g : R.R) - 1 ∈ maximalIdeal R.R) : IsHom H (ps ρ) := fun a ha b hb => Units.ext (by
-  rw [Units.val_mul, ps_val, ps_val, ps_val, isHom_cyclotomicMulDet hρ a ha b hb, mul_inv, Units.val_mul,
-    principalSqrt_mul h2 R (inv_sub _ (hm a ha)) (inv_sub _ (hm b hb))])
 
 theorem tw_val {A : Type} [CommRing A] {n : ℕ} (r : Rep n A) (θ : G → Aˣ) (g : G) :
     (TensorProductLifting.tw r θ g).val = ((θ g : Aˣ) : A) • (r g).val := by
@@ -473,40 +430,6 @@ open PolarisedDeformation (integralCyclotomicChar V van IsGeometricallyIrreducib
 noncomputable section
 namespace TotallyRealModularity.OrdinaryLocalFamily
 variable {l : ℕ} [Fact l.Prime] {E : Cf l}
-
-theorem du_sub_one_mem_maximalIdeal {R : CompleteNoetherianLocalAlgebra E} {H : Subgroup G} {ρb : Rep 2 (kl l)} {ρ : Rep 2 R.R}
-    (hρ : IsLift E H ρb (maximalIdeal R.R) ρ) (hres : ∀ g ∈ H, rs E (integralCyclotomicChar E g) * (ρb g).val.det = 1) :
-    ∀ g ∈ H, (du ρ g : R.R) - 1 ∈ maximalIdeal R.R := fun g hg => by
-  have h1 : (rr R).mapMatrix (ρ g).val = (ρb g).val := by
-    ext i j
-    obtain ⟨o, a, b⟩ := hρ.red g hg i j
-    rw [RingHom.mapMatrix_apply, Matrix.map_apply, ← b]
-    exact (residueMap_eq_iff_sub_mem_maximalIdeal R).2 a
-  rw [← ker_residueMap, RingHom.mem_ker, map_sub, coe_cyclotomicMulDet, map_mul, residueMap_algebraMap₃, RingHom.map_det, h1, hres g hg, map_one, sub_self]
-
-theorem cyclotomicMulDet_sub_one_mem_pow_near_one (fd : FiniteDimensional ℚ_[l] E) {R : CompleteNoetherianLocalAlgebra E} {H : Subgroup G} {ρ : Rep 2 R.R}
-    (hc : Cont H (maximalIdeal R.R) ρ) (N : ℕ) : ∃ U ∈ nhds (1 : G), ∀ g ∈ U, g ∈ H →
-      (du ρ g : R.R) - 1 ∈ maximalIdeal R.R ^ N := by
-  obtain ⟨U, hU, h1⟩ := hc N
-  obtain ⟨U', hU', h2⟩ := eps_cong R fd N
-  refine ⟨U ∩ U', Filter.inter_mem hU hU', fun g hg hH => ?_⟩
-  have e := h1 g hg.1 hH
-  have hdet : (ρ g).val.det - 1 ∈ maximalIdeal R.R ^ N := by
-    have a := e 0 0
-    have b := e 0 1
-    have c := e 1 0
-    have d := e 1 1
-    simp only [Matrix.sub_apply, Matrix.one_apply_eq, ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true,
-      Matrix.one_apply_ne, sub_zero] at a b c d
-    rw [Matrix.det_fin_two]
-    have : (ρ g).val 0 0 * (ρ g).val 1 1 - (ρ g).val 0 1 * (ρ g).val 1 0 - 1 =
-      ((ρ g).val 0 0 - 1) * (ρ g).val 1 1 + ((ρ g).val 1 1 - 1) - (ρ g).val 0 1 * (ρ g).val 1 0 := by ring
-    rw [this]
-    exact sub_mem (add_mem (Ideal.mul_mem_right _ _ a) d) (Ideal.mul_mem_right _ _ b)
-  have : (du ρ g : R.R) - 1 = (algebraMap _ R.R (integralCyclotomicChar E g) - 1) * (ρ g).val.det + ((ρ g).val.det - 1) := by
-    rw [coe_cyclotomicMulDet]; ring
-  rw [this]
-  exact add_mem (Ideal.mul_mem_right _ _ (h2 g hg.2)) hdet
 
 theorem mem_of_all {R : CompleteNoetherianLocalAlgebra E} {J : Ideal R.R} (hJ : J ≤ maximalIdeal R.R) {r : R.R}
     (h : ∀ N : ℕ, r ∈ J ⊔ maximalIdeal R.R ^ N) : r ∈ J := by
@@ -591,9 +514,6 @@ theorem gIrr_image {R : CompleteNoetherianLocalAlgebra E} {Z : Set (Pt R)} (hZ :
   · rintro k _ ⟨z, hz, rfl⟩
     rw [← hd z (z.comp τ) fun _ => rfl]; exact k z hz
 
-theorem du_sub_one_mem_dI {H : Subgroup G} {R : CompleteNoetherianLocalAlgebra E} {ρ : Rep 2 R.R} {g : G} (hg : g ∈ H) :
-    (du ρ g : R.R) - 1 ∈ KhareWintenbergerLifts.dI H R ρ := Ideal.subset_span ⟨g, hg, rfl⟩
-
 theorem van_le_max {R : CompleteNoetherianLocalAlgebra E} {Z : Set (Pt R)} (hZ : Z.Nonempty) : van R Z ≤ maximalIdeal R.R := by
   obtain ⟨y, hy⟩ := hZ
   refine le_maximalIdeal fun h => ?_
@@ -603,108 +523,6 @@ theorem van_le_max {R : CompleteNoetherianLocalAlgebra E} {Z : Set (Pt R)} (hZ :
 
 theorem mem_van {R : CompleteNoetherianLocalAlgebra E} {Z : Set (Pt R)} {r : R.R} : r ∈ van R Z ↔ ∀ y ∈ Z, y r = 0 := by
   simp [van, Ideal.mem_iInf, RingHom.mem_ker]
-
-end TotallyRealModularity.OrdinaryLocalFamily
-end
-end
-section
-open scoped Matrix Pointwise Classical TensorProduct
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing NumberField
-open PolarisedDeformation (integralCyclotomicChar V van IsGeometricallyIrreducibleSet quotientKrullDim Pt)
-noncomputable section
-namespace TotallyRealModularity.OrdinaryLocalFamily
-
-theorem retr : KhareWintenbergerLifts.T.Retr := by
-  intro l _ E F P ρb R ρ Z e h2 fdF hP fd hU hres hZ hk hI
-  have hF : NumberField F := { to_charZero := inferInstance, to_finiteDimensional := fdF }
-  have hL := hU.1
-  have hdm := du_sub_one_mem_maximalIdeal hL hres
-  have hdc := cyclotomicMulDet_sub_one_mem_pow_near_one fd hL.cont
-  have hpm : ∀ g, (ps ρ g : R.R) - 1 ∈ maximalIdeal R.R := fun g => principalSqrt_sub_one_mem R _
-  have hph : IsHom (loc F P) (ps ρ) := ps_hom h2 hL.hom hdm
-  have hp1 : ps ρ 1 = 1 := by
-    have := hph 1 (loc F P).one_mem 1 (loc F P).one_mem
-    rw [mul_one] at this
-    exact left_eq_mul.1 this
-  have hpc : ∀ N : ℕ, ∃ U ∈ nhds (1 : G), ∀ g ∈ U, g ∈ loc F P → (ps ρ g : R.R) - 1 ∈ maximalIdeal R.R ^ N := fun N => by
-    obtain ⟨U, hU, h⟩ := hdc N
-    exact ⟨U, hU, fun g hg hgH => ps_cong h2 (hdm g hgH) (h g hg hgH)⟩
-  obtain ⟨τ, hτ, -⟩ := hU.2 R (TensorProductLifting.tw ρ (ps ρ)) (tw_lift hL hph hpc hpm)
-  have hτm : ∀ g ∈ loc F P, ∀ i j, τ ((ρ g).val i j) = (ps ρ g : R.R) * (ρ g).val i j := fun g hg i j => by
-    have h1 := congrArg (fun u : GL (Fin 2) R.R => u.val i j) (hτ g hg)
-    simp only [push_val, tw_val, Matrix.smul_apply, smul_eq_mul] at h1
-    exact h1
-  have := hP
-  obtain ⟨φ, hφ⟩ := exists_frob F P
-  have hφH : φ ∈ loc F P := LocalLiftingRing.B.frob_loc fdF hP hφ
-  have hJ : van R Z ⊔ Ideal.span (Set.range fun _ : Unit => (ps ρ φ : R.R) - 1) ≤ maximalIdeal R.R :=
-    sup_le (van_le_max hZ.1) (Ideal.span_le.2 (by rintro _ ⟨_, rfl⟩; exact hpm φ))
-  set J := van R Z ⊔ Ideal.span (Set.range fun _ : Unit => (ps ρ φ : R.R) - 1) with hJd
-  have hIH : ∀ σ ∈ Ine P ⊓ Gal F, σ ∈ loc F P := fun σ hσ => ⟨Ideal.inertia_le_stabilizer P hσ.1, hσ.2⟩
-  have hine : ∀ σ ∈ Ine P ⊓ Gal F, (ps ρ σ : R.R) - 1 ∈ van R Z := fun σ hσ =>
-    ps_cong h2 (hdm σ (hIH σ hσ)) (hI (du_sub_one_mem_dI hσ))
-  have hpJ : ∀ g ∈ loc F P, (ps ρ g : R.R) - 1 ∈ J := fun g hg => mem_of_all hJ fun N => by
-    obtain ⟨U, hU, h⟩ := hpc N
-    obtain ⟨K, fK, hK⟩ := nhds_Gal hU
-    obtain ⟨a, σ, u, hσ, hu, huK, rfl⟩ := (LocalLiftingRing.unr F P φ fdF hP hφ).1 K fK g hg
-    have hσH := hIH σ hσ
-    have h1 : (ps ρ σ : R.R) - 1 ∈ J ⊔ maximalIdeal R.R ^ N := Ideal.mem_sup_left (Ideal.mem_sup_left (hine σ hσ))
-    have h3 : (ps ρ φ : R.R) - 1 ∈ J ⊔ maximalIdeal R.R ^ N :=
-      Ideal.mem_sup_left (Ideal.mem_sup_right (Ideal.subset_span ⟨(), rfl⟩))
-    have h4 : (ps ρ u : R.R) - 1 ∈ J ⊔ maximalIdeal R.R ^ N := Ideal.mem_sup_right (h u (hK huK) hu)
-    rw [hph _ ((loc F P).mul_mem hσH ((loc F P).pow_mem hφH a)) _ hu, hph _ hσH _ ((loc F P).pow_mem hφH a),
-      hom_pow hph hp1 hφH a, Units.val_mul, Units.val_mul, Units.val_pow_eq_pow_val]
-    exact one_mul_mem (one_mul_mem h1 (one_pow_mem h3 a)) h4
-  let π : R.R →ₐ[OE E] (quotientCompleteLocal R J hJ).R := Ideal.Quotient.mkₐ (OE E) J
-  have hπ : ∀ g ∈ loc F P, π (ps ρ g : R.R) = 1 := fun g hg => by
-    have : π ((ps ρ g : R.R) - 1) = 0 := Ideal.Quotient.eq_zero_iff_mem.2 (hpJ g hg)
-    rwa [map_sub, map_one, sub_eq_zero] at this
-  have hu := (hU.2 (quotientCompleteLocal R J hJ) (push (π : R.R →+* _) ρ) (lift_push (𝔠 := maximalIdeal (quotientCompleteLocal R J hJ).R) hU.1 π fun r hr => map_max π hr)).unique
-    (y₁ := π.comp τ) (y₂ := π) (fun g hg => Units.ext (by
-      ext i j
-      simp only [push_val]
-      show π (τ _) = _
-      rw [hτm g hg, map_mul, hπ g hg, one_mul]; rfl)) (fun _ _ => rfl)
-  have hker : ∀ x, τ x - x ∈ J := fun x => Ideal.Quotient.eq.1 (DFunLike.congr_fun hu x)
-  have hvan : van R ((fun y : Pt R => y.comp τ) '' Z) ≤ J := fun x hx => by
-    have h1 : τ x ∈ van R Z := mem_van.2 fun y hy => mem_van.1 hx _ ⟨y, hy, rfl⟩
-    have h5 : τ x - (τ x - x) = x := by ring
-    rw [← h5]
-    exact sub_mem (Ideal.mem_sup_left h1 : τ x ∈ J) (hker x)
-  refine ⟨_, gIrr_image hZ τ, ?_, ?_, ?_⟩
-  · have h3 := PolarisedDeformation.ca1.kd_le_kd_sup_span_add_card (I := van R Z) (fun _ : Unit => (ps ρ φ : R.R) - 1) (fun _ => hpm φ)
-    obtain ⟨n, hn⟩ := PolarisedDeformation.ca1.exists_nat_eq_kd_of_ne_top (A := R) (I := J) (ne_top_of_le_ne_top (maximalIdeal.isMaximal _).ne_top hJ)
-    rw [← hJd, hn] at h3
-    refine le_trans ?_ (PolarisedDeformation.ca1.quotientKrullDim_antitone hvan)
-    rw [hn]
-    have h4 : ((e + 2 : ℕ) : WithBot ℕ∞) ≤ ((n + 1 : ℕ) : WithBot ℕ∞) := by
-      simpa using hk.trans h3
-    have h5 : e + 2 ≤ n + 1 := by exact_mod_cast h4
-    exact_mod_cast (by omega : e + 1 ≤ n)
-  · refine Ideal.span_le.2 ?_
-    rintro _ ⟨g, hg, rfl⟩
-    refine mem_van.2 ?_
-    rintro _ ⟨y, hy, rfl⟩
-    have h1 : (ρ g).val.map τ = (ps ρ g : R.R) • (ρ g).val := by
-      ext i j; exact hτm g hg i j
-    have h3 : τ (ρ g).val.det = ((ρ g).val.map τ).det := (τ : R.R →+* R.R).map_det _
-    have h4 : τ (algebraMap _ R.R (integralCyclotomicChar E g) * (ρ g).val.det - 1) = 0 := by
-      rw [map_sub, map_mul, AlgHom.commutes, map_one, h3, h1, Matrix.det_smul, Fintype.card_fin, pow_two, sub_eq_zero]
-      have := ps_sq h2 (hdm g hg)
-      rw [coe_cyclotomicMulDet] at this
-      linear_combination this
-    show y (τ _) = 0
-    rw [h4, map_zero]
-  · rintro _ ⟨y, hy, rfl⟩
-    obtain ⟨ψ, hψ, hv⟩ := pt_char fd y hph hpc hpm
-    refine ⟨y, hy, ψ, hψ, fun g hg => Units.ext (Subtype.ext ?_), fun g hg => ?_⟩
-    · have h1 := mem_van.1 (hine g hg) y hy
-      rw [map_sub, map_one, sub_eq_zero] at h1
-      rw [hv g (hIH g hg), h1]; rfl
-    · ext i j
-      simp only [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul]
-      show y (τ _) = _
-      rw [hτm g hg, map_mul, hv g hg]
 
 end TotallyRealModularity.OrdinaryLocalFamily
 end

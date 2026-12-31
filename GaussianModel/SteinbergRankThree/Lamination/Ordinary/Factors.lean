@@ -165,12 +165,6 @@ theorem onFactor_outer {a : ι} {A : σ → (P a → Cl) → P a → Cl} (h : Is
     ∀ᶠ i in σ.𝒰, ∀ 𝕜 (f : ∀ a, P a → Cl), IsFn 𝕜 (f a) → onFactor a (A i) (outer f) = outer (update f a (A i (f a))) :=
   h.linear.elim fun _ h => h.mono fun _ h _ _ => Lam.onFactor_outer h
 
-theorem onFactor_comm {a b : ι} {A : σ → (P a → Cl) → P a → Cl} {B : σ → (P b → Cl) → P b → Cl} (h : IsOper A) (k : IsOper B) (n : a ≠ b) :
-    ∀ᶠ i in σ.𝒰, ∀ 𝕜 (f : (∀ a, P a) → Cl), IsFn 𝕜 f → onFactor a (A i) (onFactor b (B i) f) = onFactor b (B i) (onFactor a (A i) f) := by
-  refine (h.onFactor.comp k.onFactor).ext_outer (k.onFactor.comp h.onFactor) ?_
-  filter_upwards [h.onFactor_outer, k.onFactor_outer] with i h k f u
-  rw [k ⊥ f (u b), h ⊥ f (u a), h ⊥ _ (by simp [n, u]), k ⊥ _ (by simp [n.symm, u]), update_of_ne n, update_of_ne n.symm, update_comm n]
-
 variable {A B : ∀ a, σ → (P a → Cl) → P a → Cl}
 
 protected theorem onFactors (h : ∀ a, IsOper (A a)) : IsOper fun i => onFactors (A · i) := by

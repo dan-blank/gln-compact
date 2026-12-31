@@ -1,6 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.CurveGroupHomomorphisms.Assembly.Part03
 import AnabelianGeometry.ProPGrothendieckConjecture.CurveGroupHomomorphisms.DoubleCover
-import AnabelianGeometry.ProPGrothendieckConjecture.CurveGroupHomomorphisms.DoubleCoverCyclotomicAction
+import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.SmallLifts
 import AnabelianGeometry.ProPGrothendieckConjecture.CurveGroupHomomorphisms.FiniteConstants
 import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.Assembly.Part01
 import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.Descent.Main
@@ -14,6 +14,5 @@ theorem padicConstantsStatements_of_form_statements (h : ∀ (p : ℕ) [Fact p.P
     fun p _ Q _ _ _ _ _ _ _ a b => let ⟨u, v, w, x, y⟩ := h p; (localTheorem_and_solutionUnique_of_forms p (PadicAlgCl p) Q a b u v w x y).1,
     fun p _ Q _ _ _ _ _ _ _ a b => iso_holds_surface p Q a b,
     fun p _ k _ _ _ Q _ _ _ _ _ _ _ a b => let ⟨u, v, w, x, y⟩ := h p; (localTheorem_and_solutionUnique_of_forms p k Q a b u v w x y).2⟩
-theorem cm_IM : SurfaceQuotientExamples := im_of inF pk geometricGroup_comparison prp_holds restrictionToConstantsOpenSurjective_holds curveWithDoubleCoverExists_holds
 theorem threePuncturedLineNonabelianQuotient_holds : ThreePuncturedLineNonabelianQuotient := threePuncturedLineNonabelianQuotient_of_quotientType inH pk geometricGroup_comparison restrictionToConstantsOpenSurjective_holds
 end ProPGrothendieck

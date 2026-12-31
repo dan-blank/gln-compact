@@ -67,7 +67,6 @@ theorem im_mul_le (x y : N) : im (x * y) ≤ im x := by simp [im_le, ← mul_ass
 @[simp] theorem projection_bot : pr (⊥ : Sp N) = 0 := by rw [← im_zero, projection_im_eq_supp, supp_zero]
 @[simp] theorem projection_top : pr (⊤ : Sp N) = 1 := by rw [← im_one, projection_im_eq_supp, supp_one]
 @[simp] theorem im_eq_bot : im x = ⊥ ↔ x = 0 := by rw [← rk_eq_zero, rk_im, rank_eq_zero]
-theorem im_eq_top : im x = ⊤ ↔ rank x = 1 := ⟨fun h => by simp [← rk_im, h], fun h => eq_of_le_of_rk_le le_top (by simp [h])⟩
 theorem im_add_le (x y : N) : im (x + y) ≤ im x ⊔ im y := by rw [im_le, mul_add, im_le.1 le_sup_left, im_le.1 le_sup_right]
 instance : MulAction N (Sp N) where
   smul x A := im (x * pr A)

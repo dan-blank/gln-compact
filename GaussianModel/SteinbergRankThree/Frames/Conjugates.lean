@@ -9,15 +9,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Filter Topolog
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} {P : Type} [MulAction G P] {S : Surface Ω G P} {v : S.Var}
   {Φ : Type} [Group Φ] [TopologicalSpace Φ] {E α : Profile G} {N A : Ω.Sub Unit} {X Y : Sys Ω} {ε δ w w' : ℝ} {t : Finset Φ}
 
-theorem Has.narrow (h : v.Has ε w' α X) (c : v.Corrects) (p : 0 < w) (f : S.bound * α.peak ≤ w) (l : w ≤ w') : v.Has ε w α X := by
-  obtain rfl | l := l.eq_or_lt
-  · exact h
-  refine ⟨h.over, h.ne_zero, fun δ d => ?_⟩
-  obtain ⟨T', m', rfl, f', i⟩ := h.into ((ε + δ) / 2) (by linarith)
-  obtain ⟨T, m, rfl⟩ := v.exists_frame p
-  have f : S.Fits T α := ⟨v.subset m, f'.small, f⟩
-  exact ⟨T, m, rfl, f, ((c.widen m m' f h.ne_zero l ((δ - ε) / 2) (by linarith)).trans i).mono (by linarith)⟩
-
 namespace Symmetries
 variable (R : v.Symmetries Φ) (φ χ : Φ)
 

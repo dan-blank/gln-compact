@@ -12,9 +12,6 @@ open MatrixLaw MeasureTheory
 variable {A E E' ι κ μ ι' κ' σ : Type} [Ring A] [VField E] [VField E'] [Fintype ι] [Fintype κ] [Fintype μ] [Fintype ι'] [Fintype κ'] [Fintype σ]
   {β α : Type*} [MulAction 𝔖 β] {z : β} {a a' : Matrix ι κ E} {b : Matrix κ μ E} {q : Matrix κ ι E} {c e : E} {s s' r r' ε : ℝ} {t : EReal}
 
-theorem poleAt_le_of_rks {d : Matrix ι' κ' E'} (h : ∀ r < s, Mx.rks r d ≤ Mx.rks r a) : Mx.poleAt s d ≤ Mx.poleAt s a :=
-  setLIntegral_mono' measurableSet_Iio fun r l => ENNReal.ofReal_le_ofReal (h r l)
-
 @[simp] theorem poleAt_zero : Mx.poleAt s (0 : Matrix ι κ E) = 0 := by simp [Mx.poleAt]
 @[simp] theorem poleAt_neg : Mx.poleAt s (-a) = Mx.poleAt s a := by simp [Mx.poleAt]
 @[simp] theorem poleAt_copy (g : 𝔖) : Mx.poleAt s (g • a) = Mx.poleAt s a := by simp [Mx.poleAt]
@@ -38,18 +35,6 @@ theorem pole_mul_le (a : Matrix ι κ E) (b : Matrix κ μ E) : Mx.pole (a * b) 
 @[simp] theorem poleAt_fromBlocks (d : Matrix ι' κ' E) : Mx.poleAt s (fromBlocks a 0 0 d) = Mx.poleAt s a + Mx.poleAt s d := by
   simp only [Mx.poleAt, rks_fromBlocks, ENNReal.ofReal_add, rks_nonneg]
   exact lintegral_add_left (by fun_prop) _
-
-theorem poleAt_entry_le (s : ℝ) (a : Matrix ι κ E) (i j) : poleAt s (a i j) ≤ Mx.poleAt s a :=
-  lintegral_mono fun _ => ENNReal.ofReal_le_ofReal (rks_entry_le ..)
-
-theorem poleAt_le_sum (s : ℝ) (a : Matrix ι κ E) : Mx.poleAt s a ≤ ∑ i, ∑ j, poleAt s (a i j) := by
-  classical
-  exact (poleAt_le_of_rks (a := diagonal fun p : ι × κ => a p.1 p.2) fun r _ => by simpa [Fintype.sum_prod_type] using rks_le_sum r a).trans
-    (by simp [Fintype.sum_prod_type])
-
-theorem poleAt_ne_top : Mx.poleAt s a ≠ ∞ ↔ ∀ i j, pole (a i j) ≠ ∞ :=
-  ⟨fun h i j => QuaternionForms.poleAt_ne_top.1 (ne_top_of_le_ne_top h (poleAt_entry_le ..)), fun h => ne_top_of_le_ne_top
-    (ENNReal.sum_ne_top.2 fun i _ => ENNReal.sum_ne_top.2 fun j _ => QuaternionForms.poleAt_ne_top.2 (h i j)) (poleAt_le_sum s a)⟩
 
 @[simp] theorem poleAt_submatrix (f : ι' ≃ ι) (g : κ' ≃ κ) : Mx.poleAt s (a.submatrix f g) = Mx.poleAt s a := by simp [Mx.poleAt]
 
@@ -98,15 +83,6 @@ theorem lenTo_le (p : 0 ≤ s) (a : Matrix ι κ E) : Mx.lenTo s a ≤ s * card 
 theorem concaveOn_lenTo (a : Matrix ι κ E) : ConcaveOn ℝ (Set.Ici 0) (Mx.lenTo · a) := by
   obtain ⟨c, h, -⟩ := exists_like a
   simp only [h.lenTo]; exact (QuaternionForms.concaveOn_lenTo c).smul (Nat.cast_nonneg _)
-
-theorem abs_lenTo_sub_le (p : 0 ≤ s) (a a' : Matrix ι κ E) : |Mx.lenTo s a - Mx.lenTo s a'| ≤ s * Mx.rks s (a - a') := by
-  rw [Mx.lenTo, Mx.lenTo, ← integral_sub (integrable (monotone_rks _) _) (integrable (monotone_rks _) _), ← Real.norm_eq_abs]
-  refine (norm_setIntegral_le_of_norm_le_const (C := Mx.rks s (a - a')) (by simp) fun r l => ?_).trans (by simp [p, mul_comm])
-  simpa [abs_sub_comm] using (abs_rks_sub_le r a a').trans (rks_mono _ l.2)
-
-theorem lenTo_le_len (s : ℝ) (a : Matrix ι κ E) : .ofReal (Mx.lenTo s a) ≤ Mx.len a := by
-  obtain ⟨c, h, -⟩ := exists_like a
-  grw [h.lenTo, h.len, ← QuaternionForms.lenTo_le_len s]; simp
 
 theorem tendsto_lenTo (a : Matrix ι κ E) : Tendsto (fun s => ENNReal.ofReal (Mx.lenTo s a)) atTop (𝓝 (Mx.len a)) := by
   obtain ⟨c, h, -⟩ := exists_like a

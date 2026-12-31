@@ -77,19 +77,6 @@ namespace Cuts
 
 variable {L : Cuts K Hs G} {s : L.Fun}
 
-theorem Le.mem_cellKer {ρ} (l : L.Le s fun i g z => ρ i g z * cellWeight x ψ i g z) (w : IsWeight ρ) (h : IsSimple ψ) : s ∈ L.cellKer x ψ := by
-  refine (mem_cellKer_iff_thickness h).2 fun y t Z m k => ?_
-  have o := isOper_taylorPoly (σ := σ) (.expo t) y
-  rw [jetsOn_apply, only_app Z o]
-  refine Le.eq_zero <| (l.only m fun R => ?_).app (w.mul ((IsWeight.of_bounded fun _ => ⟨1, fun z _ => gap_le_one y z⟩).power (.expo t))) o
-    (.of_forall fun 𝕜 _ _ _ => ?_)
-  · filter_upwards [(h.finite.insert 0).eventually_all.2 fun r _ => eventually_imp_distrib_left.2 (scaledExponent_mono (σ := σ) (s := t) (t := r))] with i e g p z _
-    grw [h.cellWeight_le x i g y, pow_le_pow_right_of_le_one' (gap_le_one ..) (e _ (h.thickness_mem ..) (k g p.1))]
-  obtain ⟨R, r⟩ := exists_region y
-  obtain ⟨c, l⟩ := (w.eventually_le R L.bounded).exists
-  refine ⟨R, l.mono fun i l g p f q z _ => ?_⟩
-  simp [taylorPoly_eq_zero_of_gap r (Sec_mono le_rfl (fun z m => mul_le_mul_left (l g (subset_closure p) z m) _) q)]
-
 theorem exists_le_cellWeight (e : L.only .univ s = s) (m : s ∈ L.cellKer x ψ) (h : IsSimple ψ) :
     ∃ c, L.Le s fun i g z => stair c i g z * cellWeight x ψ i g z := by
   obtain ⟨B, l⟩ := exists_le e
@@ -128,16 +115,5 @@ theorem exists_le_cellWeight (e : L.only .univ s = s) (m : s ∈ L.cellKer x ψ)
   rw [t₂ y ((F R).mem_toFinset.1 this), jet y this]
 
 end Cuts
-
-theorem Label.T_cellWeight (L : Label K Hs Γ G) (_ : 0 ≤ w) (h : IsSimple ψ) (x) :
-    L.T (canonical w) (metric w * cellWeight x ψ) = L.sections (canonical w) ⊓ L.cellKer x ψ := by
-  have m := isMetric_metric (σ := σ) w
-  have e := (h.isSchwarz x).mul_left m
-  refine le_antisymm (fun s p => ?_) fun s ⟨p, q⟩ => ?_
-  · obtain ⟨p, t, l⟩ := (mem_T e.1).1 p
-    simp only [Pi.mul_apply, ← mul_assoc] at l
-    exact ⟨p, l.mem_cellKer ((IsMetric.size t).mul m).1 h⟩
-  obtain ⟨c, l⟩ := Cuts.exists_le_cellWeight (mem_sections.1 p).1 q h
-  exact mem_T_of_schwarz p e (keeps_cellWeight w x ψ) ((isMetric_stair c).div m) (l.trans fun i g z => by simp [← mul_assoc, (metric_pos ..).ne'])
 
 end SteinbergRankThree.Lam

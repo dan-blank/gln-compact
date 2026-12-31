@@ -172,9 +172,6 @@ theorem algebraMap_ring_eq_zero {g : X.G} (ha : a ∈ X.deg g) : algebraMap X.A 
   obtain ⟨l, h⟩ := not_forall.1 (mt (X.O.mem_of_proj_mem (S := x.ideal)) c.2)
   exact ⟨⟨l, _, X.O.proj_mem l c.1⟩, h, by simpa [e] using (X.O.proj_smul_right ha (l + g) c.1).symm⟩
 
-theorem frac_eq_zero (hb : b.val ∉ x.ideal) (ha : a ∈ X.deg b.deg) : x.frac b a = 0 ↔ ∃ c : X.Form, c.val ∉ x.ideal ∧ c.val * a = 0 := by
-  rw [← x.algebraMap_ring_eq_zero ha, ← x.frac_spec hb ha, (x.isUnit_ring_iff.2 hb).mul_left_eq_zero, ZeroMemClass.coe_eq_zero]
-
 instance : IsLocalRing x.Local := (algebraMap x.Local x.Ring).domain_isLocalRing
 
 abbrev germ (h : s.val ∉ x.ideal) : s.Chart →ₐ[k] x.Local := s.chartTo (x.isUnit_ring_iff.2 h)

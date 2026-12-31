@@ -88,9 +88,4 @@ theorem nearly {g n v M} (k : N.whole.Nearly (Cover.along (P.values X) g) n v M)
 end Has
 end Chart.Leaves
 
-class _root_.RankTwoForms.Integers.HasLeaves : Prop where
-  out {τ : Scale} {L : Lin} [World L] {W : AllFields τ L} [Sheaves L] [Places L] {F : Far W} [F.Principal] [Countable F.I] {P : F.Polys} {J : Type} [Countable J]
-    {A : J → F.Pt → F.K.Sub Unit} {k : SubField F.K.Res} : P.Ground A k → P.Witnessed A k → ∀ᶠ c in F.general, ∀ (u) (E : SubField F.K.Res), k ≤ E →
-      (∀ j m g, E ((Chart.mk P c u).jets (A j) m g)) → Nonempty (Chart.Leaves ⟨P, c, u⟩ A E)
-
 end RankTwoForms.Points.Far

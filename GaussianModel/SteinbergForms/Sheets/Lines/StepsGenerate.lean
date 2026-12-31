@@ -2,7 +2,9 @@ import GaussianModel.SteinbergForms.Sheets.Lines.NonconstantLine
 import GaussianModel.SteinbergForms.ConstantLabels.GroundFields
 import GaussianModel.SteinbergRankThree.Line.Dilation.Main
 import GaussianModel.SteinbergRankThree.Line.Box.Main
-import GaussianModel.MaassForms.TwoLegs.Main
+import GaussianModel.MaassForms.TwoLegs.Flow.Main
+import GaussianModel.MaassForms.TwoLegs.Square.Main
+import GaussianModel.MaassForms.TwoLegs.FixedLeg.Main
 import GaussianModel.Foundations.Integers.Main
 
 noncomputable section

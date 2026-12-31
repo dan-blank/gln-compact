@@ -15,15 +15,6 @@ def groupRingPowerMap (j : ℕ) : UnitsGroupRing₂ →+* UnitsGroupRing₂ := M
 
 def groupRingSumHom : UnitsGroupRing₂ →+* Qb := (MonoidAlgebra.lift ℤ Qb Qbˣ (Units.coeHom Qb)).toRingHom
 
-def oneAdd (x : Qbˣ) : (PowerSeries UnitsGroupRing₂)ˣ :=
-  (PowerSeries.isUnit_iff_constantCoeff.2 (by simp) :
-    IsUnit (1 + PowerSeries.C (MonoidAlgebra.single x (1 : ℤ)) * PowerSeries.X)).unit
-
-def laT (e : UnitsGroupRing₂) : PowerSeries UnitsGroupRing₂ := ((Finsupp.prod e.coeff fun x n => oneAdd x ^ n : (PowerSeries UnitsGroupRing₂)ˣ) : PowerSeries UnitsGroupRing₂)
-
-def groupRingLambdaCoeff (i : ℕ) (e : UnitsGroupRing₂) : UnitsGroupRing₂ := PowerSeries.coeff i (laT e)
-
-
 def unitResidue₂ (PP : ValuationSubring Qb) (x : Qbˣ) (h : PP.valuation (x : Qb) = 1) :
     (IsLocalRing.ResidueField PP)ˣ :=
   Units.map (IsLocalRing.residue PP).toMonoidHom (PP.unitGroupMulEquiv ⟨x, (PP.mem_unitGroup_iff x).2 h⟩)
@@ -44,12 +35,8 @@ structure PlaceCalculusFamily (K : Type) [Field K] where
 
 variable {K : Type} [Field K]
 
-def ab (p l b : ℕ) : ℕ := orderOf ((p : ZMod (l ^ b)))
-
 def IsIntegralOverPadicInt (l : ℕ) [Fact l.Prime] {N : Type} [Field N] [Algebra ℚ_[l] N] (x : N) : Prop :=
   ∃ f : Polynomial ℤ_[l], f.Monic ∧ (f.map ((algebraMap ℚ_[l] N).comp PadicInt.Coe.ringHom)).eval x = 0
-
-def ofUnitsMultiset (A : Multiset Qbˣ) : UnitsGroupRing₂ := (A.map fun a => MonoidAlgebra.single a (1 : ℤ)).sum
 
 end HR
 end G

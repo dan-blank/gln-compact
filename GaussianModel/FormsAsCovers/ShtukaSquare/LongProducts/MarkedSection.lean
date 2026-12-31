@@ -33,8 +33,6 @@ namespace Flag
 variable (f : Flag z c q p S)
 include f
 
-theorem rep : Rep k (sys (ι q).range z.ker) S := ⟨_, p, f.ne, ⟨z, q, rfl, rfl⟩, f.apart, f.hi⟩
-
 theorem copy (g : 𝔖) : Flag (g • z) (g • c) (g • q) (g • p) (g • S) :=
   ⟨(smul_ne_zero_iff_ne g).2 f.ne, Finset.mem_smul_finset.2 ⟨1, f.one, smul_one g⟩, map_dvd (MulSemiringAction.toRingHom 𝔖 K g) f.dvd, by simpa using f.apart.copy g,
     by simpa only [one_mul, Finset.smul_finset_singleton, map_smul, smul_mul'] using hull_smul_congr f.lo g,

@@ -73,51 +73,5 @@ inductive Tate (π : R) : WeierstrassCurve R → Kodaira → ℕ → Prop
 
 end Tate
 
-section Selmer
-variable {K : Type*} [Field K] (W : WeierstrassCurve K)
-
-def LocallyTrivial (F : Type*) [Field F] [Algebra K F]
-    (c : Gal(AlgebraicClosure K/K) → Pt W (AlgebraicClosure K)) : Prop :=
-  ∀ ι : AlgebraicClosure K →ₐ[K] AlgebraicClosure F, ∃ P : Pt W (AlgebraicClosure F),
-    ∀ (τ : Gal(AlgebraicClosure F/F)) (σ : Gal(AlgebraicClosure K/K)),
-      (∀ x, ι (σ x) = τ (ι x)) →
-        ptMap W ι (c σ) = ptMap W (τ.restrictScalars K : _ →ₐ[K] _) P - P
-
-def locallyTrivial (F : Type*) [Field F] [Algebra K F] :
-    AddSubgroup (Gal(AlgebraicClosure K/K) → Pt W (AlgebraicClosure K)) where
-  carrier := {c | LocallyTrivial W F c}
-  zero_mem' := fun _ => ⟨0, by simp⟩
-  add_mem' := fun h h' ι => by
-    obtain ⟨P, hP⟩ := h ι
-    obtain ⟨Q, hQ⟩ := h' ι
-    exact ⟨P + Q, fun τ σ e => by simp only [Pi.add_apply, map_add, hP τ σ e, hQ τ σ e]; abel⟩
-  neg_mem' := fun h ι => by
-    obtain ⟨P, hP⟩ := h ι
-    exact ⟨-P, fun τ σ e => by simp only [Pi.neg_apply, map_neg, hP τ σ e]; abel⟩
-
-def cocycles (M : AddSubgroup (Pt W (AlgebraicClosure K))) :
-    AddSubgroup (Gal(AlgebraicClosure K/K) → Pt W (AlgebraicClosure K)) where
-  carrier := {c | IsLocallyConstant c ∧ (∀ σ, c σ ∈ M) ∧
-    ∀ σ τ, c (σ * τ) = c σ + ptMap W (σ : _ →ₐ[K] _) (c τ)}
-  zero_mem' := ⟨IsLocallyConstant.const 0, fun _ => M.zero_mem, by simp⟩
-  add_mem' := fun h h' => ⟨h.1.add h'.1, fun σ => M.add_mem (h.2.1 σ) (h'.2.1 σ), fun σ τ => by
-    simp only [Pi.add_apply, map_add, h.2.2 σ τ, h'.2.2 σ τ]; abel⟩
-  neg_mem' := fun h => ⟨h.1.neg, fun σ => M.neg_mem (h.2.1 σ), fun σ τ => by
-    simp only [Pi.neg_apply, map_neg, h.2.2 σ τ]; abel⟩
-
-def coboundaries (M : AddSubgroup (Pt W (AlgebraicClosure K))) :
-    AddSubgroup (Gal(AlgebraicClosure K/K) → Pt W (AlgebraicClosure K)) :=
-  M.map (AddMonoidHom.pi fun σ => ptMap W (σ : _ →ₐ[K] _) - AddMonoidHom.id _)
-
-open NumberField IsDedekindDomain in
-def selmerCocycles [NumberField K] (M : AddSubgroup (Pt W (AlgebraicClosure K))) :=
-  cocycles W M ⊓ (⨅ v : HeightOneSpectrum (𝓞 K), locallyTrivial W (v.adicCompletion K)) ⊓
-    ⨅ v : InfinitePlace K, locallyTrivial W v.Completion
-
-abbrev Selmer [NumberField K] (M : AddSubgroup (Pt W (AlgebraicClosure K))) :=
-  selmerCocycles W M ⧸ (coboundaries W M).addSubgroupOf (selmerCocycles W M)
-
-end Selmer
-
 end
 end Map

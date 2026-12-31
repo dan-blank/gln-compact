@@ -5,28 +5,6 @@ namespace ProPGrothendieck
 namespace FinitelyGeneratedFields
 open IntermediateField
 
-def closureEmbeddingProperty (p : ℕ) [Fact p.Prime] (F Ω : Type) [Field F] [Field Ω] [Algebra F Ω] : Prop :=
-  ∀ ψ : (Ω ≃ₐ[F] Ω) →* ℤ_[p]ˣ, Continuous ψ →
-    (∀ (ι : Ω →+* PadicAlgCl p) (s : Ω ≃ₐ[F] Ω) (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p),
-      (∀ z, ‖z‖ ≤ 1 → ‖σ z - z‖ < 1) → (∀ x, ι (s x) = σ (ι x)) → ψ s ^ (p - 1) = 1) →
-    ∀ s, ψ s ^ (p - 1) = 1
-
-theorem characterFiniteOfFiniteOnInertia_iff_closureEmbedding (F : Type) [Field F] : CharacterFiniteOfFiniteOnInertia F ↔ ∀ (p : ℕ) [Fact p.Prime] (Ω : Type) [Field Ω]
-    [Algebra F Ω] [IsAlgClosure F Ω], p ≠ 2 → closureEmbeddingProperty p F Ω := by
-  constructor
-  · intro h p _ Ω _ _ _ hp ψ hψ H
-    refine h p Ω ψ hp hψ ?_
-    rintro ι s ⟨σ, h1, h2⟩
-    have hm : ∀ x : Ω, (RingHom.id Ω) x ∈ algebraicClosure F Ω := fun x =>
-      mem_algebraicClosure_iff.2 (Algebra.IsAlgebraic.isAlgebraic x)
-    exact H (ι.comp ((RingHom.id Ω).codRestrict (algebraicClosure F Ω) hm)) s σ h1
-      fun x => h2 ⟨x, hm x⟩ ⟨s x, hm _⟩ rfl
-  · intro h p _ Ω _ _ _ ψ hp hψ H
-    refine h p Ω hp ψ hψ fun ι s σ h1 h2 => ?_
-    refine H (ι.comp (algebraicClosure F Ω).val.toRingHom) s ⟨σ, h1, fun x y hy => ?_⟩
-    change ι y = σ (ι x)
-    rw [hy, h2]
-
 theorem continuous_monoidHom_galois_of_eventually_fixes {G E Ω : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Field E]
     [Field Ω] [Algebra E Ω] (φ : G →* (Ω ≃ₐ[E] Ω)) (h : ∀ x, ∀ᶠ g in nhds (1 : G), φ g x = x) :
     Continuous φ := by
@@ -45,40 +23,6 @@ theorem continuous_monoidHom_galois_of_eventually_fixes {G E Ω : Type} [Group G
 theorem eventually_nhds_one_algEquiv_apply_eq {E Ω : Type} [Field E] [Field Ω] [Algebra E Ω] [Algebra.IsAlgebraic E Ω] (x : Ω) :
     ∀ᶠ g in nhds (1 : Ω ≃ₐ[E] Ω), g x = x :=
   (stabilizer_isOpen_of_isIntegral (K := E) x).mem_nhds (MulAction.stabilizer _ x).one_mem
-
-def galoisHomOfBaseChange {E E' Ω : Type} [Field E] [Field E'] [Field Ω] [Algebra E Ω] [Algebra E' Ω]
-    (h : ∀ a, ∃ b, algebraMap E Ω b = algebraMap E' Ω a) : (Ω ≃ₐ[E] Ω) →* (Ω ≃ₐ[E'] Ω) where
-  toFun s := { s.toRingEquiv with
-    commutes' := fun a => by
-      obtain ⟨b, hb⟩ := h a
-      rw [← hb]; exact s.commutes b }
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
-theorem closureEmbeddingProperty_of_range_algebraMap_eq (p : ℕ) [Fact p.Prime] {E E' Ω : Type} [Field E] [Field E'] [Field Ω] [Algebra E Ω]
-    [Algebra E' Ω] [Algebra.IsAlgebraic E Ω]
-    (h : ∀ a, ∃ b, algebraMap E Ω b = algebraMap E' Ω a)
-    (h' : ∀ a, ∃ b, algebraMap E' Ω b = algebraMap E Ω a) (H : closureEmbeddingProperty p E Ω) : closureEmbeddingProperty p E' Ω := by
-  intro ψ hψ hI s
-  exact H (ψ.comp (galoisHomOfBaseChange h)) (hψ.comp (continuous_monoidHom_galois_of_eventually_fixes _ fun x => eventually_nhds_one_algEquiv_apply_eq x))
-    (fun ι t σ h1 h2 => hI ι (galoisHomOfBaseChange h t) σ h1 h2) (galoisHomOfBaseChange h' s)
-
-theorem isAlgebraic_of_algebraMap_comp_eq {E Ω : Type} (E' : Type) [Field E] [Field E'] [Field Ω] [Algebra E Ω] [Algebra E' Ω]
-    [Algebra.IsAlgebraic E Ω] (f : E →+* E') (h : ∀ a, algebraMap E' Ω (f a) = algebraMap E Ω a) :
-    Algebra.IsAlgebraic E' Ω :=
-  ⟨fun x => (IsIntegral.map_of_comp_eq f (RingHom.id Ω) (RingHom.ext h)
-    (Algebra.IsAlgebraic.isAlgebraic (R := E) x).isIntegral).isAlgebraic⟩
-
-theorem characterFiniteOfFiniteOnInertia_of_ringEquiv {F F' : Type} [Field F] [Field F'] (e : F ≃+* F') (h : CharacterFiniteOfFiniteOnInertia F) : CharacterFiniteOfFiniteOnInertia F' := by
-  rw [characterFiniteOfFiniteOnInertia_iff_closureEmbedding] at h ⊢
-  intro p _ Ω _ _ _ hp
-  let : Algebra F Ω := ((algebraMap F' Ω).comp e.toRingHom).toAlgebra
-  have he : ∀ a, algebraMap F Ω (e.symm a) = algebraMap F' Ω a := fun a =>
-    congrArg (algebraMap F' Ω) (e.apply_symm_apply a)
-  have : Algebra.IsAlgebraic F Ω := isAlgebraic_of_algebraMap_comp_eq F e.symm.toRingHom he
-  have : IsAlgClosed Ω := IsAlgClosure.isAlgClosed F'
-  have : IsAlgClosure F Ω := ⟨inferInstance, inferInstance⟩
-  exact closureEmbeddingProperty_of_range_algebraMap_eq p (fun a => ⟨_, he a⟩) (fun a => ⟨e a, rfl⟩) (h p Ω hp)
 
 theorem exists_algEquiv_comp_eq_of_eq_on_base {E Ω C : Type} [Field E] [Field Ω] [Field C] [Algebra E Ω] [Normal E Ω]
     (ι ι' : Ω →+* C) (h : ∀ a, ι' (algebraMap E Ω a) = ι (algebraMap E Ω a)) :

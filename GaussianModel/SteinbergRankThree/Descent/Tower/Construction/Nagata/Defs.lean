@@ -25,8 +25,4 @@ structure Copy (z : Centre K L) (B : Ball) (n : ℕ) where
   disjoint : Disjoint trivial kernel
   generate : source ≤ trivial ⊔ kernel
 
-variable {O} in
-def Copy.vanishing {z : Centre K L} {B n} (b : O.Copy z B n) (N J : (Fun L.k).Sub Unit) : (Fun L.k).Sub Unit :=
-  N ⊓ Fun.map z.emb b.trivial ⊓ (N ⊓ b.ham ⊔ J)
-
 end RankTwoForms.Origin₃

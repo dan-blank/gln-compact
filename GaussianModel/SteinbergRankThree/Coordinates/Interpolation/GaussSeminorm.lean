@@ -160,6 +160,4 @@ theorem Inside.mul_mem (h : Inside γ m' m) (c : a ∈ matricesWithRowsInSubgrou
 theorem Inside.size_le (h : Inside γ m' m) : size (site z γ) m' ρ f ≤ size z m ρ f :=
   size_le_iff_gauss.2 fun _ c => site_site z .. ▸ gauss_le_size (h.mul_mem c)
 
-theorem size_le_size (l : m' ≤ m) : size z m' ρ f ≤ size z m ρ f := by simpa using (Inside.one l).size_le (z := z)
-
 end SteinbergRankThree.Coordinates

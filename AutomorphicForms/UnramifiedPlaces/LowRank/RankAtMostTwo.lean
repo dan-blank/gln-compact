@@ -88,28 +88,4 @@ theorem count (wp : IsWeaklyAutomorphic p) {a : ℕ} (ha : HasMeanInnerProduct (
   simp
 end
 
-theorem exists_high {S T : Finset (Pl K)} {c s : Sys K} {f : Form K} {m N r : ℕ} {d : Fin r → Sys K} {g : Fin r → Form K} (hc : IsUnimodularCuspidalOff S c) (hf : Par f S c)
-    (h3 : f.n < 3) (ws : IsWeaklyAutomorphic s) (hs : HasMeanInnerProduct (tr s) (tr s) N) (hm : ∀ᶠ v in cofinite, (s v).card = m) (lt : 4 * N < m) (wp : IsWeaklyAutomorphic (tn c s))
-    (hd : ∀ i, IsUnimodularCuspidalOff T (d i)) (e : ∀ v ∉ T, tn c s v = ∑ i, d i v) (hg : ∀ i, Par (g i) T (d i)) : ∃ i, 3 ≤ (g i).n := by
-  by_contra! h
-  obtain ⟨a, ha⟩ := (waP K _ _ wp wp).1
-  have h1 := count hd e wp ha
-  have h2 : a ≤ f.n ^ 2 * N := inner_le_mul_inner_of_eventually (bt wp) (bt wp) (bt ws) ha hs ((ev_notMem S).mono fun v hv => by
-    have l := norm_sum_le_card (hc.2 v hv)
-    rw [(hf v hv).1] at l
-    refine ⟨‖tr c v‖ ^ 2, ?_, ?_⟩
-    · rw [Nat.cast_pow]
-      exact pow_le_pow_left₀ (norm_nonneg _) l 2
-    · rw [tr_mul, map_mul, ofReal_pow, ← mul_conj']
-      ring)
-  obtain ⟨v, -, v1, v2, v3⟩ := ((degs K).inf.and_eventually ((ev_notMem S).and ((ev_notMem T).and hm))).exists
-  have k := congrArg Multiset.card (e v v2)
-  rw [tn, card_tensor₄, (hf v v1).1, v3, Multiset.card_sum] at k
-  have k' : ∑ i, (d i v).card ≤ r * 2 := by
-    simpa using Finset.sum_le_card_nsmul Finset.univ (fun i => (d i v).card) 2 fun i _ => (hg i v v2).1.trans_le (Nat.le_of_lt_succ (h i))
-  have p := f.pos
-  rw [← k] at k'
-  obtain q | q : f.n = 1 ∨ f.n = 2 := by omega
-  all_goals rw [q] at k' h2; omega
-
 end UnramifiedPlaces.Rank

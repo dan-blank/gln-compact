@@ -18,13 +18,6 @@ structure AuxSet (P : K.toSubgroup → Prop) (T Q : Set (Place p)) : Prop where
   onto : ∃ T', IsLevel ⊤ T' ∧ T ⊆ T' ∧ Aux.Onto K ℤ_[p] T' Q
   uniform : ∀ q : Marked p, q.IsDeep K → q.w ∉ Q → ∃ l ∈ Homs K (Q ∪ q.w.prime K), l (inK _ q.τ) = 1
 
-namespace Tori
-theorem conj_iff (c : IsConj K g) (hZ : IsStable K Z) (h : ∀ w ∈ Z, g • w ∈ Z) (w) : g • w ∈ Z ↔ w ∈ Z :=
-  ⟨fun e => (hZ.smul_mem_iff c.sq).1 (by rw [mul_smul]; exact h _ e), h w⟩
-
-end Tori
-open Tori
-
 theorem IsConj.Anti.bar {c : IsConj K g} (h : c.Anti l) (hl : l ∈ Homs K S) (hq : q.IsDeep K) :
     l (inK _ (bar g q).τ) = l (inK _ q.τ) ∧ l (inK _ (bar g q).φ) = -l (inK _ q.φ) := by
   rw [inK_of_mem hq.isTau.1.2, inK_of_mem hq.isFrob.1, ← h, ← neg_neg (l ⟨q.τ, _⟩), ← Homs.inv hl, ← h]

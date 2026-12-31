@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.Bounds.Base.Transversality
-import GaussianModel.FormsAsCovers.Bounds.Base.GenericPoint
+import GaussianModel.FormsAsCovers.Bounds.Base.ModuleDifference
 import GaussianModel.Foundations.Places.Values
 
 noncomputable section
@@ -34,15 +34,6 @@ theorem exists_const (m : F x.graph) : ∃ q : Op L, k q.graph ∧ ∃ z ∈ loc
     congrFun ((t (.generic k)).le (x := Sum.elim (fun _ => v ()) fun _ => x (v ()))
       ⟨mem_graph.2 rfl, mem_graph.2 (sub_eq_zero.1 (Op.mem_ker.1 m))⟩) (.inl ())
   exact ⟨q, c, ↑u.unit⁻¹, mem_localRing.2 ⟨inv_mem ((opsOf F.toClass).sub_mem (le c) m), fun p _ => inverse_mem (p.has c) u.mul_val_inv (t p)⟩, u.mul_val_inv⟩
-
-theorem isLocal {y : localRing F E} (central : ∀ a, Commute y a) (unit : IsUnit y.1) : IsLocal y := by
-  have u {d e : localRing F E} {n} (h : d * e = y ^ n) : IsUnit d.1 := isUnit_of_mul (y := e.1) (by rw [← Subring.coe_mul, h]; exact unit.pow n)
-  refine ⟨central, fun a b h => Subtype.ext (unit.mul_left_cancel (congrArg Subtype.val h)), fun {d e n} h => Subtype.ext ((u h).mul_left_cancel
-    (congrArg Subtype.val (show d * (e * d) = d * y ^ n by rw [← mul_assoc, h, (central d).pow_left n]))), fun {f n} ⟨_, h⟩ a => ?_⟩
-  obtain ⟨q, c, z, m, e⟩ := exists_const (E := E) (x := -(↑(u h.symm).unit⁻¹ * a.1)) rich le s
-    ((opsOf F.toClass).neg_mem ((opsOf F.toClass).mul_mem (inv_mem f.2.1) a.2.1))
-  refine ⟨⟨q, const_mem le c⟩, ⟨z, m⟩, Subtype.ext ?_⟩
-  simpa [← mul_assoc, mul_add, add_comm] using congrArg (f.1 * ·) e.symm
 
 end
 

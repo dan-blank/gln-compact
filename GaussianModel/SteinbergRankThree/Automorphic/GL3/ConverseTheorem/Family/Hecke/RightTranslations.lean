@@ -163,45 +163,13 @@ open HeckeAction
 
 variable (B B' : Poly k) (F F' : G k n → ℂ) (c : ℂ)
 
-theorem act_add : act (B + B') F = act B F + act B' F := by simp [act_eq_actLinearMap]
-theorem act_smul : act (c • B) F = c • act B F := by simp [act_eq_actLinearMap]
 @[simp] theorem act_zero : act 0 F = 0 := by simp [act_eq_actLinearMap]
 @[simp] theorem act_C : act (C c) F = c • F := by rw [C_apply, act_monomial]; simp [mono]
 @[simp] theorem act_one : act 1 F = F := by simpa using act_C F 1
-theorem act_X (x : Power k) : act (X x) F = heckeX x.1 x.2 F := by rw [X, act_monomial]; simp [mono]
-theorem act_sum {ι : Type*} (s : Finset ι) (B : ι → Poly k) : act (∑ i ∈ s, B i) F = ∑ i ∈ s, act (B i) F := by
-  simp [act_eq_actLinearMap]
-
-variable (n) in
-theorem act_eq_sum : ∃ (S : Finset (G k n)) (c : G k n → ℂ), (∀ F g, act B F g = ∑ a ∈ S, c a * F (g * a⁻¹)) ∧
-    (∀ a ∈ S, a ∈ atPlaces n {w | ∃ x ∈ B.vars, w = some x.1} ∧ ∀ i j, IsInt (a i j)) ∧
-    ∀ y, HasDegreeLE y B → ∑ a ∈ S, ‖c a‖ ≤ mass B * Real.exp ((2 * n + 1) * y) ∧ ∀ a ∈ S, absDet a ∈ Set.Icc (Real.exp (-y)) 1 := by
-  classical
-  obtain rfl | hB := eq_or_ne B 0
-  · exact ⟨∅, 0, by simp, by simp, by simp [mass]⟩
-  obtain ⟨m, hm, top⟩ := B.support.exists_max_image monomialDegree (support_nonempty.2 hB)
-  obtain ⟨ι, _, a, c, e, le, h⟩ := comb_act (n := n) top
-  have into : ∀ i ∈ Finset.univ, a i ∈ Finset.univ.image a := by simp
-  refine ⟨Finset.univ.image a, fun b => ∑ i with a i = b, c i, fun F g => ?_,
-    Finset.forall_mem_image.2 fun i _ => ⟨(h i).1, (h i).2.1⟩, fun y hy => ⟨?_, Finset.forall_mem_image.2 fun i _ => ?_⟩⟩
-  · rw [e, ← Finset.sum_fiberwise_of_maps_to into]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    rw [Finset.sum_mul]
-    exact Finset.sum_congr rfl fun i hi => by rw [(Finset.mem_filter.1 hi).2]
-  · refine (Finset.sum_le_sum fun b _ => norm_sum_le _ _).trans ?_
-    rw [Finset.sum_fiberwise_of_maps_to into]
-    have : 0 ≤ mass B := by unfold mass; positivity
-    refine le.trans ?_
-    gcongr; exact hy m hm
-  · exact ⟨(Real.exp_le_exp.2 (neg_le_neg (hy m hm))).trans (h i).2.2.1, (h i).2.2.2⟩
-
 theorem HeckeAction.Comb.isLinearMap {S y M} {T : (G k n → ℂ) → G k n → ℂ} (h : Comb S y M T) : IsLinearMap ℂ T := by
   obtain ⟨ι, _, a, c, e, -⟩ := h
   exact ⟨fun F F' => funext fun g => by simp [e, mul_add, Finset.sum_add_distrib],
     fun z F => funext fun g => by simp [e, Finset.mul_sum, mul_left_comm]⟩
-
-theorem isLinearMap_heckeT (v : Place k) (j : ℕ) : IsLinearMap ℂ (heckeT (n := n) v j) := (comb_heckeT v j).isLinearMap
-theorem isLinearMap_heckeX (v : Place k) (j : ℕ) : IsLinearMap ℂ (heckeX (n := n) v j) := (comb_heckeX v j).isLinearMap
 
 theorem isLinearMap_act : IsLinearMap ℂ (act (n := n) B) :=
   (comb_act (y := ∑ a ∈ B.support, monomialDegree a) fun _ h => Finset.single_le_sum (fun a _ => monomialDegree_nonneg a) h).isLinearMap
@@ -209,21 +177,4 @@ theorem isLinearMap_act : IsLinearMap ℂ (act (n := n) B) :=
 theorem act_add_right : act B (F + F') = act B F + act B F' := (isLinearMap_act B).map_add _ _
 theorem act_smul_right : act B (c • F) = c • act B F := (isLinearMap_act B).map_smul _ _
 @[simp] theorem act_zero_right : act B (0 : G k n → ℂ) = 0 := (isLinearMap_act B).map_zero
-theorem act_sum_right {ι : Type*} (s : Finset ι) (F : ι → G k n → ℂ) : act B (∑ i ∈ s, F i) = ∑ i ∈ s, act B (F i) :=
-  map_sum ((isLinearMap_act (n := n) B).mk' _) F s
-
-theorem act_left (γ g : G k n) : act B (fun g => F (γ * g)) g = act B F (γ * g) := by
-  obtain ⟨S, c, e, -⟩ := act_eq_sum n B
-  simp [e, mul_assoc]
-
-theorem act_right {a : G k n} (ha : ∀ x ∈ B.vars, Agree a 1 (some x.1)) : act B (right a F) = right a (act B F) := by
-  obtain ⟨S, c, e, h, -⟩ := act_eq_sum n B
-  funext g
-  simp only [e, right]
-  refine Finset.sum_congr rfl fun b hb => ?_
-  have : a ∈ SubgroupAtPlaces k n {w | ∃ x ∈ B.vars, w = some x.1}ᶜ := fun w hw => by
-    obtain ⟨x, hx, rfl⟩ := not_not.1 hw
-    exact ha x hx
-  rw [mul_assoc, mul_assoc, (commute_of_At disjoint_compl_right (h b hb).1 this).inv_left.eq]
-
 end AutomorphicGLn.Family

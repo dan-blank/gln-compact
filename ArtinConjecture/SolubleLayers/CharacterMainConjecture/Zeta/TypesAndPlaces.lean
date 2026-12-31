@@ -98,25 +98,6 @@ theorem mixed_katz (B : Base p) (star : Bool) : (katz B star).mixed = ∅ := by
   obtain ⟨s, rfl⟩ := (B.inducedPlace_eq_iff _ _).1 e
   exact n (((good_katz B star).mul_mem _ _ (B.split _ (B.char_inducedPlace g) ((B.mem_D_inducedPlace g).2 ⟨s, rfl⟩))).2 hg)
 
-theorem good_flip (F : Flip B) {τ : GQ} (h : F.Induces τ) : (flip F τ).Good := by
-  have hτ : τ ∈ B.E := by
-    obtain ⟨g, hg, e⟩ := h
-    have e' := F.v_mem
-    simp only [B.placesOf_eq, Set.image_singleton, Set.mem_singleton_iff] at e e'
-    rw [e', ← inv_inv g, ← B.inducedPlace_mul] at e
-    obtain ⟨s, rfl⟩ := (B.inducedPlace_eq_iff _ _).1 e.symm
-    exact mul_mem (mul_mem F.τ₀_mem (F.le_E (inv_mem hg))) (B.split _ (B.char_inducedPlace _) ((B.mem_D_inducedPlace _).2 ⟨s, rfl⟩))
-  refine ⟨F.le_E, F.cm, F.unr, fun g h (m : h ∈ F.k) => ?_, fun g => ?_,
-    fun g _ m => congrArg (F.Ω τ) (QuotientGroup.mk_mul_of_mem g m), fun _ => F.Ω_ne _ _⟩
-  · simp [flip, Flip.type, Flip.embeddingsOver₂, Base.type, ← mul_assoc, mul_mem_cancel_right m, mul_mem_cancel_right (F.le_E m)]
-  · have a : ∀ g, τ⁻¹ * g ∈ F.k → g ∈ B.E := fun g m => (mul_mem_cancel_left (inv_mem hτ)).1 (F.le_E m)
-    have b : Qb.conj⁻¹ = Qb.conj := inv_eq_of_mul_eq_one_right (conj_conj 1)
-    have c := a (Qb.conj * g)
-    specialize a g
-    simp only [flip, Flip.type, Flip.embeddingsOver₂, Base.type, Set.mem_union, Set.mem_diff, Set.mem_setOf_eq, conj_mem_E, mul_inv_rev, mul_assoc,
-      b, conj_conj] at c ⊢
-    tauto
-
 theorem Good.bar (h : t.Good) : t.bar.Good := ⟨h.le_E, h.cm, h.unr, fun g a m => (h.mul_mem g a m).not, fun g => (h.conj_mem g).not,
   fun g => h.Ω_mul (Qb.conj * g), fun _ => h.Ω_ne _⟩
 

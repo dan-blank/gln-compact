@@ -14,14 +14,9 @@ structure Lifted (g : Gap c.fwd.1) (k : ℕ) extends Bars.Flag n k where
 namespace Lifted
 variable (F : Lifted g k)
 
-def take (l : m ≤ k) : Lifted g m :=
-  ⟨⟨F.t, (F.int <| ·.trans_le l), (F.abs_le <| ·.trans_le l), (F.high <| ·.trans_le l), (F.residue <| ·.trans_le l)⟩, F.τ, (F.mem <| ·.trans_le l), F.pt_eq⟩
-
 def cr : Euc (Fin g.ℓ ⊕ Fin n) →ₗ[ℝ] Fin n → ℝ := F.equiv.symm.1 ∘ₗ (WithLp.linearEquiv 2 ℝ _).1 ∘ₗ part .inr
 
 theorem cr_real_eq_co_pt (x) : F.cr (real x) = F.co (pt x) := rfl
-
-theorem coordinate_eq_of_infinitePart (w) : F.cr w = F.co (vec (part .inr w) 0) := rfl
 
 def Loose (κ : ℝ) : Prop := ∀ w ∈ realPart g.H, ∑ i : {i : Fin n // i < k}, |F.cr w i| * ‖arg (F.τ i)‖ ≤ κ * ‖part .inl w‖
 
@@ -129,146 +124,6 @@ theorem Loose.weak {F : Lifted g n} (h : F.Loose κ) (le : κ ≤ 2⁻¹) (zκ :
   grw [← nw, ← mul_pow, ← show ‖part .inl v‖ ≤ 2 * κ * ‖part .inl w‖ by linarith [mul_le_mul_of_nonneg_right le (norm_nonneg (part .inl v))], pyth]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
-theorem loose (zκ : 0 ≤ κ) (le : κ ≤ 2⁻¹)
-    (h : ∀ i : Fin n, i < k → ∃ r, Disjoint (points c (g.ρ r)) (triangularExceptionalSet n i) ∧ n * (3 * (4 * (n + 1)) ^ n) * ‖arg (F.τ i)‖ ≤ κ * exp r) : F.Loose κ := by
-  induction k using Nat.strong_induction_on with | _ k ih
-  intro w m
-  have zn : (0 : ℝ) < n := mod_cast c.dim_ne_zero.bot_lt
-  refine (Finset.sum_le_card_nsmul _ _ (κ * ‖part .inl w‖ / n) ?_).trans
-    (by grw [Finset.card_univ, nsmul_eq_mul, Fintype.card_subtype_le, Fintype.card_fin, mul_div_cancel₀ _ zn.ne'])
-  rintro ⟨i, l⟩ -
-  obtain ⟨r, no, small⟩ := h i l
-  have high {j} := (ih i l (F := F.take l.le) fun j a => h j (a.trans l)).high (j := j) le no m
-  have e := (F.take l.le).real_eq (vec (part .inr w) 0)
-  simp only [← coordinate_eq_of_infinitePart] at e
-  generalize (F.take l.le).cr w = a at e high
-  have := F.coef_le (a := fun j => F.cr w j - if j < i then a j else 0) (R := ‖part .inl w‖ / exp r) (fun j => by
-    have : ∑ s, (F.cr w s - if s < i then a s else 0) * F.mat s j = ∑ s, if j = s then if s < i then 0 else a s else 0 := by
-      simp only [sub_mul, Finset.sum_sub_distrib, coordinate_eq_of_infinitePart, ← F.real_eq, e]
-      rw [← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun s _ => ?_
-      by_cases a : s < i
-      exacts [by simp [Flag.mat, take, a, Nat.lt_trans a l], by simp [Flag.mat, a]]
-    rw [this, Fintype.sum_ite_eq, le_div_iff₀ (exp_pos _)]
-    split_ifs with a; exacts [by simp, high (not_lt.1 a)]) i
-  simp only [lt_self_iff_false, ite_false, sub_zero] at this
-  grw [this, (le_div_iff₀' (by positivity)).2 small]; exact le_of_eq (by field_simp)
-
 end Lifted
-
-theorem tendsto_first (z : 0 < c.z) : Tendsto (fun s => Bars.bumpMass c (c.fwd.scale 2 s) - Bars.bumpMass c s) atBot (𝓝 (c.z * log 2)) := by
-  have := c.anomaly_nat two_ne_zero
-  rw [(mul_eq_zero.1 (c.z_mul_fibreWeight 2)).resolve_left z.ne', Nat.cast_ofNat] at this
-  convert (c.tendsto_upto_atBot (φ := Chain.shrink 2 (standardBump n) - standardBump n) (by simp [Chain.shrink_apply])).add_const (c.z * log 2) using 2
-  · simp only [map_sub, c.upto_shrink two_ne_zero, isPositiveDefiniteBump_box_one.zero, Bars.bumpMass, this]; ring_nf
-  · simp
-
-theorem exists_first (w : Whole c) (z : 0 < c.z) : ∃ g : Gap c.fwd.1, g.m ≤ n + 2 ∧ g.First ∧ g.Thin ∧ Covered c.fwd.1 := by
-  obtain ⟨s, l⟩ := eventually_atBot.1 ((tendsto_first z).eventually_const_lt (mul_pos z (log_pos one_lt_two)))
-  have no (a) (le : a ≤ s) (h : IsBall c.fwd.1 a) := (sub_pos.1 (l a le)).not_ge (bumpMass_mono c (scale_le_of_ball h Nat.prime_two))
-  obtain ⟨g, dim, r, rfl⟩ := (w.fwd s).resolve_left (no s le_rfl)
-  have free (c : Chain n) {u} (h : ∀ s, u ∈ c.fwd.stab s) : u = 0 := by_contra fun ne =>
-    have ⟨s, d⟩ := (c.eventually_disjoint_stab (isCompact_singleton (x := u)) (Ne.symm ne)).exists; d u (h s) rfl
-  have cov : Covered c.fwd.1 := ⟨fun s => (w.fwd s).imp_right (.imp fun _ => And.right), fun s t => ⟨_, c.isTransform s t⟩, free c,
-    fun h => free c.mirror fun _ a b _ => (c.mirror.isTransform a b).map_add_iff.2 (h _ _)⟩
-  have inj (x) (m : x ∈ g.H) (e : arg x = 0) : x = 0 := by
-    have k := pair_arg (g.waste_eq m)
-    rw [← k, e] at m ⊢
-    suffices pt x = 0 by rw [this]; exact map_zero pair
-    refine cov.free fun s => (le_total (g.ρ r) s).elim (c.stab_mono · (g.mem_stab m r)) fun l => by_contra fun out => ?_
-    obtain ⟨b, -, ball, -, lt⟩ := exists_bot g (fun ⟨t, e⟩ => out (e ▸ g.mem_stab m t)) l
-    exact no b (lt r).le ball
-  have thin : g.Thin := g.haar.eq_zero_of_prime g.modulus Nat.prime_two fun y _ m => by rw [show y = 0 from congrArg finite (inj _ m rfl)]; exact zero_mem _
-  exact ⟨g, dim, ⟨thin.1, inj⟩, thin, cov⟩
-
-variable (n) in
-theorem long_blurred : ∃ C > 0, ∀ {c : Chain n} {ε ρ}, Whole c → 0 < c.z → ε ≤ slack n → Long c ε 2 ρ → C * c.z ≤ ρ →
-    c.z ≤ C * c.mirror.z ∧ c.mirror.z ≤ C * c.z ∧ ∃ (b : BlurredBall n n) (E : ℝ), c.IsSmoothedChain b ∧ Weak b (exp (-E)) ∧ ρ ≤ C * (c.z * E) := by
-  obtain ⟨A, zA, grow⟩ := exists_gap_le n
-  obtain ⟨L, zL, near⟩ := exists_graph_point (Chain.box_mem_nhds (ι := Fin n) (Bars.slack_pos n) two_ne_zero)
-  obtain ⟨D, zD, box⟩ := exists_real_le' (Chain.isCompact_box (ι := Fin n) 1 1)
-  obtain ⟨K, zK, ball⟩ := exists_ball_le (isCompact_cube (n := n) (2 * n))
-  obtain ⟨M, zM, mir⟩ := exists_mirror_le n
-  obtain ⟨I, big⟩ := pow_unbounded_of_one_lt (2 * (n * (3 * (4 * (n + 1)) ^ n) * L)) one_lt_two
-  have l2 := log_pos one_lt_two
-  obtain ⟨P, zP, eP⟩ : ∃ P > 0, P = (A + 1) ^ n * (A * log 2) := ⟨_, by positivity, rfl⟩
-  obtain ⟨C, zC, c1, c2, c3, c4⟩ := ((eventually_gt_atTop (0 : ℝ)).and <| (eventually_ge_atTop ((2 * I + 1) * (D * P))).and <| (eventually_ge_atTop (2 * (D * P) / log 2)).and <|
-    (eventually_ge_atTop (M * P / log 2)).and (eventually_ge_atTop (exp ((n + 2) * log 2) * K * M * log 2))).exists
-  refine ⟨C, zC, fun {c ε ρ} w z le ⟨t, y, d, h, long⟩ deep => ?_⟩
-  obtain ⟨g, dim, first, thin, cov⟩ := exists_first w z
-  obtain ⟨m, b, _, B⟩ := exists_forms first
-  obtain ⟨rfl, a, blurred⟩ := B.isBlurred thin cov
-  have std (i) := (h.std i).mono le dvd_rfl
-  have lower {s r} (l : s ≤ g.ρ r) : s ∈ range g.ρ := not_not.1 fun m => have ⟨_, _, x, y⟩ := thin.above m; (g.mono (lt_add_one r)).not_ge ((y _).trans (x.trans l))
-  have short (k) (kn : k ≤ n) (r) (l : ∀ i : Fin n, i = k → g.ρ r ≤ d i) : period c 2 (g.ρ r) ≤ (A + 1) ^ k * (A * log 2) * c.z := by
-    have no {k r} (l : ∀ i : Fin n, i.1 = k → g.ρ r ≤ d i) : Disjoint (points c (g.ρ r)) (triangularExceptionalSet n k) := disjoint_right.2 fun x m =>
-      have ⟨j, a, _⟩ := m.2.2; mt (points_mono c (l ⟨k, by omega⟩ rfl) ·) ((h.clean _).notMem_of_mem_right m)
-    induction k generalizing r with
-    | zero =>
-      refine (ge_of_tendsto ((((tendsto_first z).comp (g.mono.monotone.tendsto_atBot_atBot (thin.exists_lt · |>.imp fun _ => le_of_lt))).abs).const_mul A)
-        ((eventually_le_atBot r).mono fun s a => grow (t := t) dim (by simp) (by simp) a (no l))).trans_eq ?_
-      rw [abs_of_pos (by positivity)]; ring
-    | succ k ih =>
-      replace ih {r} (l : g.ρ r ≤ d ⟨k, kn⟩) := ih (by omega) r (by rintro i rfl; exact l)
-      obtain a | a := le_total (g.ρ r) (d ⟨k, kn⟩)
-      · grw [ih a]; gcongr <;> simp [zA.le]
-      obtain ⟨s, e⟩ := lower ((h.lt _).le.trans a)
-      have := e ▸ (h.lt ⟨k, kn⟩).le
-      grw [grow dim (fun i _ => std i) (fun i l => e ▸ points_mono c (h.mono (Nat.le_of_lt_succ l)) (h.born i)) (g.mono.le_iff_le.1 (this.trans a)) (no l), ih this, pow_succ']
-      simp only [mul_assoc]; gcongr; simp
-  replace short (r) : period c 2 (g.ρ r) ≤ P * c.z := eP ▸ short n le_rfl r (by omega)
-  obtain ⟨J, IJ, lo, hi⟩ : ∃ J : ℕ, 2 * I + 1 ≤ J ∧ J * (D * P * c.z) ≤ ρ ∧ ρ < (J + 1) * (D * P * c.z) := by
-    have p : 0 < D * P * c.z := by positivity
-    have := (mul_pos zC z).trans_le deep
-    exact ⟨_, Nat.le_floor ((le_div_iff₀ p).2 (by grw [← deep, ← c1]; simp [mul_assoc])), (le_div_iff₀ p).1 (Nat.floor_le (by positivity)), (div_lt_iff₀ p).1 (Nat.lt_floor_add_one _)⟩
-  obtain ⟨N, rfl⟩ := Nat.exists_eq_add_of_le (by omega : I ≤ J)
-  have half : (2 ^ N : ℝ)⁻¹ / 2 ≤ 2⁻¹ := by grw [← one_le_pow₀ (one_le_two (α := ℝ)) (n := N)]; simp
-  have flag (k : ℕ) (m : ∀ i : Fin n, i < k → y i ∈ range g.ρ) : ∃ F : Lifted g k, F.Loose ((2 ^ N)⁻¹ / 2) := by
-    choose! r e using m
-    choose! τ mem small close using fun i l => near dim ((e i l).symm ▸ h.born i)
-    refine ⟨⟨.near (pt <| τ ·) (fun i _ => std i) close, τ, mem _, fun _ => rfl⟩, Lifted.loose (by positivity) half fun i l =>
-      ⟨r i + (I + N : ℕ) * log 2, (h.clean i).mono_left (points_mono c ((strictMono_reparam c).le_iff_le.1 ?_)), ?_⟩⟩
-    · have (J : ℕ) : Bars.bumpMass c (g.ρ (r i + J * log 2)) - Bars.bumpMass c (y i) ≤ J * (P * c.z) := by
-        induction J with
-        | zero => simp [e i l]
-        | succ J ih => rw [Nat.cast_succ, add_one_mul, ← add_assoc]; linarith [period_gap g _ ▸ short (r i + J * log 2)]
-      exact le_of_mul_le_mul_left (by linarith [long i, box c (h.lt i).le, mul_le_mul_of_nonneg_left (this (I + N)) zD.le]) zD
-    dsimp only
-    grw [small i l, exp_add, exp_nat_mul, exp_log two_pos, pow_add, ← big]; exact le_of_eq (by field_simp)
-  have mass {k} {F : Lifted g k} (l : F.Loose ((2 ^ N)⁻¹ / 2)) (zero : ∀ w ∈ realPart g.H, ∀ j : Fin n, k ≤ j → F.cr w j = 0) (r) :
-      c.z ≤ exp ((n + 2) * log 2) * K * period c 2 (g.ρ r) := by
-    have p := period_nonneg c 2 (g.ρ r)
-    have := (l.mass half first B zero (r - log 2)).trans (by simpa using ball dim r 0 : _ ≤ ENNReal.ofReal (K * period c 2 (g.ρ r)))
-    rw [ENNReal.ofReal_le_ofReal_iff (by positivity), exp_neg, inv_mul_le_iff₀ (exp_pos _)] at this
-    grw [← dim, mul_assoc, ← this]
-  have all (s) : s ∈ range g.ρ := by
-    by_contra out
-    obtain ⟨k, lo, hi⟩ : ∃ k : ℕ, (∀ i : Fin n, i < k → y i ∈ range g.ρ) ∧ (k < n → ∀ r, Disjoint (points c (g.ρ r)) (triangularExceptionalSet n k)) := by
-      by_cases all : ∀ i, y i ∈ range g.ρ
-      · exact ⟨n, fun i _ => all i, by simp⟩
-      obtain ⟨k, out, least⟩ := wellFounded_lt.has_min {i | y i ∉ range g.ρ} (not_forall.1 all)
-      exact ⟨k, fun i l => not_not.1 (least i · l), fun _ r => (h.clean k).mono_left (points_mono c ((le_of_not_ge (mt lower out)).trans (h.lt k).le))⟩
-    obtain ⟨F, l⟩ := flag k lo
-    obtain ⟨e, -, -, lim, -⟩ := exists_top g out (le_of_not_ge (mt (lower (r := 0)) out))
-    replace lim := ((continuous_bumpMass c).tendsto e).comp lim
-    refine z.not_ge ((ge_of_tendsto' (((lim.comp (tendsto_atTop_add_const_right _ (log 2) tendsto_id)).sub lim).const_mul _) fun r =>
-      (mass l (fun w m j a => by_contra fun ne => ?_) r).trans_eq (congrArg _ (period_gap g r))).trans (by simp))
-    obtain ⟨r, big⟩ := ((tendsto_exp_atTop.const_mul_atTop (abs_pos.2 ne)).eventually_gt_atTop ‖part .inl w‖).exists
-    exact big.not_ge (l.high half (hi (by omega) r) m a)
-  obtain ⟨F, l⟩ := flag n fun _ _ => all _
-  obtain ⟨rfl, weak⟩ := l.weak half (by positivity) first B
-  have e (r) : c.mirror.fwd.scale 2 (-g.ρ (r + log 2)) = -g.ρ r := by rw [scale_mirror c two_ne_zero, ← scale_two, scale_comm c (by simp) (by simp), scale_inv c two_ne_zero]
-  have far := tendsto_neg_atTop_atBot.comp ((g.mono.monotone.tendsto_atTop_atTop (all · |>.imp fun _ => Eq.ge)).comp (tendsto_atTop_add_const_right _ (log 2) tendsto_id))
-  have z' : 0 < c.mirror.z := c.mirror.z_nonneg.lt_of_ne' fun o => by
-    obtain ⟨r, A⟩ := (far.eventually_le_atBot _).exists.imp fun _ => c.mirror.exists_atomic.choose_spec.mono
-    exact ((c.mirror.beginsSharp o).scale_le A two_ne_zero).not_gt ((neg_lt_neg (g.mono (lt_add_of_pos_right r l2))).trans_eq (e r).symm)
-  have lim := ((tendsto_first z').comp far).abs
-  simp only [Function.comp_def, id, e, abs_of_pos (mul_pos z' l2)] at lim
-  refine ⟨?_, ?_, _, N * log 2, blurred, by simpa [exp_neg, exp_nat_mul, exp_log, mul_div_cancel₀] using weak.flow a, ?_⟩
-  · refine (ge_of_tendsto' ((lim.const_mul M).const_mul (exp ((m + 2) * log 2) * K)) fun r => (mass l (by omega) r).trans ?_).trans (by grw [← c4]; exact le_of_eq (by ring))
-    gcongr; simpa [period, scale_two] using mir c.mirror (-g.ρ (r + log 2)) (-g.ρ r)
-  · grw [← c3, div_mul_eq_mul_div, le_div_iff₀ l2]
-    exact le_of_tendsto' lim fun r => by grw [mir, mul_assoc, ← short r, period, scale_two]
-  grw [hi, ← c2, show ((I + N : ℕ) + 1 : ℝ) ≤ 2 * N by norm_cast; omega]; exact le_of_eq (by field_simp)
 
 end FormsAsCovers.Boundary.Lower

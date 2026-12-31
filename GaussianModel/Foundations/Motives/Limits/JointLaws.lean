@@ -101,12 +101,6 @@ theorem sum {I : Type*} {s : Finset I} {h : I → ℕ → Ω → ℝ} {h' : I �
 theorem of_tendsto {a : ℕ → ℝ} {c : ℝ} (t : Tendsto a 𝒰 (𝓝 c)) : J.Law (fun n _ => a n) fun _ => c := of_near fun ε p =>
   ⟨_, _, J.law_const c, (Metric.tendsto_nhds.1 t ε p).mono fun _ d => .of_forall fun _ => (abs_sub_comm ..).trans_le d.le, by simp [p.le]⟩
 
-theorem select [CompactSpace E] (l : J.Law g g') {T : Type*} {τ : E → T} (c : IsLocallyConstant τ) (h : T → ℕ → Ω → ℝ) (h' : T → Ω' → ℝ)
-    (H : ∀ σ, J.Law (h (τ σ)) (h' (τ σ))) : J.Law (fun n v => h (τ (g n v)) n v) fun v => h' (τ (g' v)) v := by
-  classical
-  simpa using sum (s := c.range_finite.toFinset) fun t m => (l.comp (c.comp fun s => if s = t then (1 : ℝ) else 0).continuous).mul
-    (k := h t) (k' := h' t) (by obtain ⟨σ, rfl⟩ := c.range_finite.mem_toFinset.1 m; exact H σ)
-
 theorem exists_compact (l : J.Law g g') : ∃ K, IsCompact K ∧ (∀ᶠ n in 𝒰, ∀ᵐ v ∂μ, g n v ∈ K) ∧ ∀ᵐ v ∂μ', g' v ∈ K :=
   l.compact.imp fun _ k => ⟨k.1, by simpa using eventually_most.1 k.2⟩
 

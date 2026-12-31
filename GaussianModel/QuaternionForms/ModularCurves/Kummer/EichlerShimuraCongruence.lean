@@ -110,12 +110,6 @@ theorem Has.exists_red (h : Has χ w) : ∃ f G, Has χ f ∧ (∀ α, IsAlgebra
   exact ⟨g, ⟨G, (ex g).isPWO_support.mono fun β n z => n ((r β).eq_zero.2 (by simp [show (ex g).coeff β = 0 from z]))⟩, k,
     fun β => c β ▸ (alg α).inv.mul (alg β), r, ne_zero_of_coeff_ne_zero (g := α) (mt (r α).eq_zero.1 (by simp [c, n]))⟩
 
-theorem Conj.inertia (c : Conj σ χ χ₁) (hσ : ∀ z, IsAlgebraic ℚ z → v z ≤ 1 → v (σ z - z) < 1) : χ = χ₁ := by
-  have ⟨_, _, h, _⟩ := c
-  obtain ⟨w, G, h, a, r, n⟩ := h.exists_red u e
-  obtain ⟨w₁, h₁, k⟩ := c.exists_has h
-  exact h.eq_of_red u e h₁ ((c.pow m).eq_one e) r (fun α => k ▸ (r α).near (hσ _ (a α) (r α).le)) n
-
 theorem Conj.frobenius (c : Conj σ χ χ₁) (c₁ : Conj σ χ₁ χ₂) (hp : p.Prime) (vp : v p < 1)
     (hσ : ∀ z, IsAlgebraic ℚ z → v z ≤ 1 → v (σ z - z ^ p) < 1) (s : χ (shift N) = 1) {t : Gamma0 N → Option (Fin p) → Gamma0 N} (ht : IsHecke t) :
     χ ^ p * χ₂ = fun γ => ∏ i, χ₁ (t γ i) := by

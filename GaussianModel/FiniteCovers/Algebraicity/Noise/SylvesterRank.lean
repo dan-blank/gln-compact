@@ -335,8 +335,6 @@ theorem Probe.image_pull {P Q : S.Probe} (a : P.A.Hom A) (f : A.Hom B) (b : Q.A.
 theorem Def.pull (h : S.Def X) (f : A.Hom B) (k : S.Def V) : S.Def (X ⊓ V.comap (S.elements.hom f)) :=
   let ⟨_, a, e⟩ := def_iff.1 h; let ⟨_, b, e'⟩ := def_iff.1 k; def_iff.2 ⟨_, _, e ▸ e' ▸ image_pull a f b⟩
 
-theorem Def.inf (h : S.Def X) (k : S.Def X') : S.Def (X ⊓ X') := by convert h.pull (.id A) k; ext; simp
-
 theorem dim_ker (k) (Y : S.Obj A) (f : A.Hom B) :
     S.dim k (S.sub Y ⊓ (S.elements.hom f).ker) = S.null k Y fun i => (f i).ker := by
   rw [sub, ← set_ker (P := ⟨Y, _⟩), dim_set k (.ker ⟨Y, _⟩ f)]; simp

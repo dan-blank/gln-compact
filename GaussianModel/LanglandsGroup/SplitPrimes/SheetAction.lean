@@ -1,5 +1,6 @@
 import GaussianModel.LanglandsGroup.Lattice.Main
-import GaussianModel.LanglandsGroup.LowPoint.Main
+import GaussianModel.LanglandsGroup.LowPoint.Existence
+import GaussianModel.LanglandsGroup.LowPoint.DivisorsOverCover
 
 namespace LanglandsGroupTheory.Split
 open GaussianFoundations GaussianFoundations.Integers GaussianFoundations.Rules Filter Topology MeasureTheory

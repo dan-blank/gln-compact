@@ -12,11 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜]
 
 instance instSecondCountableTopologyUnits : SecondCountableTopology 𝕜ˣ := Units.isEmbedding_val₀.secondCountableTopology
 instance instMetrizableSpaceUnits : TopologicalSpace.MetrizableSpace 𝕜ˣ := Units.isEmbedding_val₀.metrizableSpace
-example : LocallyCompactSpace 𝕜ˣ := inferInstance
-example : IsTopologicalGroup 𝕜ˣ := inferInstance
-example [MeasurableSpace 𝕜] [BorelSpace 𝕜ˣ] (ν : Measure 𝕜ˣ) [ν.IsHaarMeasure] : ν.IsInvInvariant := inferInstance
-example [MeasurableSpace 𝕜] [BorelSpace 𝕜ˣ] (ν : Measure 𝕜ˣ) [ν.IsHaarMeasure] : SFinite ν := inferInstance
-
 theorem meas_ext [MeasurableSpace 𝕜] [BorelSpace 𝕜] {k : 𝕜ˣ → ℂ} (hk : Continuous k) :
     Measurable (fun t : 𝕜 => if h : t = 0 then (0 : ℂ) else k (Units.mk0 t h)) := by
   refine Measurable.dite (s := {t : 𝕜 | t = 0}) (f := fun _ => (0 : ℂ)) (g := fun x => k (Units.mk0 x.1 x.2))

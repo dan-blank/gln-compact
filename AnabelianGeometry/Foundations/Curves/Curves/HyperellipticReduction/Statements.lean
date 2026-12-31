@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.Curves.Hyperelliptic.Defs
-import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticReduction.Defs
 
 noncomputable section
 

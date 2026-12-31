@@ -16,11 +16,6 @@ variable {P Γ H P₁ Γ₁ H₁ I : Type} [Leaf P] [TopologicalSpace H] [Measur
   {ρ₁ : σ → H₁ → P₁ → ℝ≥0} (C : X.Coding X₁ j ρ j₁ ρ₁) {N N₁ N₂ : twists σ P Γ H → Submodule (UnitBallSubring₆ K) L.Fun}
   {A A₁ A₂ : Pieces (M := weights I) ((restrictScalarsIntegral K _).comp X.act)} (h : X.IsTest j ρ N A) (h₁ : X.IsTest j ρ N₁ A₁) (h₂ : X.IsTest j ρ N₂ A₂)
 
-theorem pieces_bot (e : A = ⊥) : C.pieces h = ⊥ := by subst e; exact Pieces.ext (funext fun _ => Submodule.map_bot C.code)
-theorem pieces_sup (e : A = A₁ ⊔ A₂) : C.pieces h = C.pieces h₁ ⊔ C.pieces h₂ := by subst e; exact Pieces.ext (funext fun _ => Submodule.map_sup _ _ C.code)
-theorem pieces_inf (e : A = A₁ ⊓ A₂) : C.pieces h = C.pieces h₁ ⊓ C.pieces h₂ := by subst e; ext; simp only [Pieces.obj_inf, Submodule.mem_inf, mem_pieces]
-theorem pieces_mono (l : A₁.obj ≤ A₂.obj) : C.pieces h₁ ≤ C.pieces h₂ := fun a => Submodule.map_mono (l a)
-
 theorem inf_span {p} {g : IsGood p j ρ} (e : A = X.pieces g) : C.pieces h ⊓ (C.pieces h₁).span ≤ C.pieces h₁ := by
   subst e; exact fun a _ m => C.saturated h₁ a ⟨(C.mem_pieces h).1 m.1, m.2⟩
 
@@ -127,7 +122,6 @@ theorem exists_coding : ∃ C : (D.row d).toOver.Coding Z.toOver (Sheaf.cocycle 
 
 @[irreducible] def coding := (D.exists_coding d).choose
 
-theorem spread_eq : (D.coding d).spread = (D.isProduct d).tens D.idle.source.sec := by rw [coding]; exact (D.exists_coding d).choose_spec.1
 theorem code_eq (x) : (D.coding d).code x = (D.isProduct d).encode D.idle.source x := by rw [coding]; exact (D.exists_coding d).choose_spec.2 x
 
 variable (𝔉 𝔊 : Finset (Finset D.κ))
@@ -137,11 +131,6 @@ abbrev pieces : Pieces Z.act := (D.coding d).pieces ((D.row d).isTest D.wide �
 theorem lattices : (D.pieces d 𝔉).Lattices := (D.coding d).lattices _
 
 theorem rank_pieces {e} (ρ : Curves.State _ _ e) : (D.pieces d 𝔉).rank ρ = ((D.row d).sum D.wide 𝔉).rank ρ := (D.coding d).rank_pieces _ ρ
-
-theorem pieces_empty : D.pieces d ∅ = ⊥ := (D.coding d).pieces_bot _ ((D.row d).sum_empty D.wide)
-theorem pieces_union : D.pieces d (𝔉 ∪ 𝔊) = D.pieces d 𝔉 ⊔ D.pieces d 𝔊 := (D.coding d).pieces_sup _ _ _ ((D.row d).sum_union D.wide 𝔉 𝔊)
-theorem pieces_sups : D.pieces d (𝔉 ⊻ 𝔊) = D.pieces d 𝔉 ⊓ D.pieces d 𝔊 := (D.coding d).pieces_inf _ _ _ ((D.row d).sum_sups D.wide 𝔉 𝔊)
-theorem pieces_le : D.pieces d 𝔉 ≤ D.pieces d {∅} := (D.coding d).pieces_mono _ _ ((D.row d).saturates D.wide 𝔉).le
 
 theorem saturated : D.pieces d {∅} ⊓ (D.pieces d 𝔉).span ≤ D.pieces d 𝔉 := (D.coding d).inf_span _ _ ((D.row d).sum_singleton D.wide ∅)
 

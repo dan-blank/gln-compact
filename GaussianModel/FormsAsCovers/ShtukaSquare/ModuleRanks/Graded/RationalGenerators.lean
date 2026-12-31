@@ -1,6 +1,9 @@
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.Graded.SubsequentialLimits
 import GaussianModel.FormsAsCovers.ShtukaSquare.ModuleRanks.PresentedSheaves
-import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.ShtukaSquare
+import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.MatrixLowerBound
+import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.CoveringDimension
+import GaussianModel.FormsAsCovers.ShtukaSquare.Smooth.Shtukas
+import GaussianModel.FormsAsCovers.ShtukaSquare.ThickDiagonal.Orders
 import GaussianModel.FormsAsCovers.ShtukaSquare.StableIdeals.Equations
 
 noncomputable section

@@ -1,4 +1,6 @@
-import AbcConjecture.NumberFields.Torelli.Curve.Plane
+import AbcConjecture.NumberFields.Torelli.Curve.Plane.ResidueTheorem
+import AbcConjecture.NumberFields.Torelli.Curve.Plane.InjectiveGerm
+import AbcConjecture.NumberFields.Torelli.Curve.Plane.StokesPole
 
 noncomputable section
 namespace AbcNumberFields.Torelli

@@ -1,7 +1,7 @@
 import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.CanonicalBasis
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Basic
 import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
-import AnabelianGeometry.Foundations.FundamentalGroups.Specialization.GoodReductionData
+import AnabelianGeometry.Foundations.Curves.PicardTorsion.Statement
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.AllGenera
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
 

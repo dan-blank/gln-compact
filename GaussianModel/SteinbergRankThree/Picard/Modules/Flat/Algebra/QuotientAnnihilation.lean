@@ -77,39 +77,6 @@ theorem Obeys.cut {M W} (r : Obeys o c M W k₀) (b s) : Obeys o c (M · |>.cut 
 
 variable [Tensor Ω] [Complete Ω] [IsRich Ω]
 
-theorem mem_bots_finsetSup_iff {μ} {p : ℕ → α → Ω.Map Unit Unit} {Y : ℕ → α → Ω.Sub Unit} {Z : ℕ → Ω.Sub Unit} {x} (s : Finset α) :
-    x ∈ (nearlyInSubgroup μ fun n => (s.sup fun a => (p n a).image (Y n a)) ⊔ Z n) ↔
-      ∃ y : α → UltrafilterGermRing Ω, (∀ a, y a ∈ exactlyInSubgroup (Y · a)) ∧ x - ∑ a ∈ s, el (p · a) * y a ∈ nearlyInSubgroup μ Z := by
-  classical
-  induction s using Finset.cons_induction generalizing x with
-  | empty => simpa using fun _ => ⟨0, by simp⟩
-  | cons a s n ih =>
-    simp only [sup_cons, sup_assoc, bots_image_sup_eq, mem_cut, ih, sum_cons, sub_sub]
-    refine ⟨fun ⟨w, i, y, j, z⟩ => ⟨Function.update y a w, by grind, ?_⟩, fun ⟨y, j, z⟩ => ⟨_, j a, y, j, z⟩⟩
-    rwa [Function.update_self, sum_congr rfl fun b m => by rw [Function.update_of_ne (ne_of_mem_of_not_mem m n)]]
-
-theorem Follows.obeys {X μ W ν} (r : Follows o X μ W ν) (pos : ∀ m, ∀ᶠ n in hyperfilter ℕ, 0 < μ m n) (c) :
-    Obeys o c (fun m => graded (μ m) (X m)) (graded ν W) 0 where
-  kills {ι κ α _ _ _ e e₁ e₀ g p} s f f₁ f₀ std wg wp x m z := by
-    choose g' wg eg using wg
-    choose p' wp ep using wp
-    obtain rfl := funext₂ eg
-    obtain rfl := funext₂ ep
-    choose y t k using fun j => (tiny_kernelImageRank (t := fun n => (o n).leaf c 0 j)).1 ((almost_iff r.pos).1 (r.kills (g := fun n k i => g' k i n)
-      (p := fun n i a => p' i a n) j (f · |>.1) (f₁ · |>.1) (f₀ · |>.1) (fun n k i => wg k i n trivial) (fun n i a => wp i a n trivial)
-      fun m => (almost_iff (pos m)).2 ((tiny_kernelImageRank (t := 1)).2 (std m)))) x m z
-    refine ⟨fun a => ∑ j : Fin l, scalar (s · ^ j.1) * y j a, fun a => sum_mem fun j _ => el_mul_mem_tops (.of_forall fun _ => image_intCast ..) (t j a),
-      fun i => ?_⟩
-    have (j : Fin l) : scalar (s · ^ j.1) * _ ∈ (graded ν W).B ((e i).up c) := el_mul_mem_bots (.of_forall fun _ => image_intCast ..) (k j i)
-    convert sum_mem (t := univ) fun j _ => this j using 1
-    simp only [comb_eq, sum_mul, mul_sub, mul_sum, sum_sub_distrib, mul_assoc]
-    exact congrArg _ (sum_comm.trans (sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => (scalar_comm ..).symm.left_comm _))
-  generate {α _ e e₀ p} f f₀ wp std x m := by
-    choose p' wp ep using wp
-    obtain rfl := funext ep
-    exact (mem_bots_finsetSup_iff _).1 (tiny_iff_le.1 ((almost_iff r.pos).1 (r.generate (p := fun n a => p' a n) f.1 (f₀ · |>.1) (fun n a => wp a n trivial)
-      fun m => (almost_iff (pos m)).2 (tiny_iff_le.2 fun x t => (mem_bots_finsetSup_iff _).2 (std m x t)))) m)
-
 end
 
 end SteinbergRankThree.Picard.Modules.Flat

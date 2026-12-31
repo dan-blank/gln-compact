@@ -1,6 +1,9 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.Places
 import ArtinConjecture.SolubleLayers.LinearMethod.GroundFieldData
-import ArtinConjecture.SolubleLayers.Main.BoundaryPoints.Places
+import ArtinConjecture.SolubleLayers.Main.BoundaryPoints.Family
+import ArtinConjecture.SolubleLayers.BoundaryPoints.PolarisedDeterminants
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Statement
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Transfer
 import ArtinConjecture.SolubleLayers.Main.BoundaryData.CentralCharacter
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.LayerLemmas
 set_option maxHeartbeats 800000

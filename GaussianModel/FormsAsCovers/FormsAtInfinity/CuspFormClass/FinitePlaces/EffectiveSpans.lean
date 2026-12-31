@@ -79,35 +79,6 @@ def ample : Filter (Sheaves X) where
     filter_upwards [h, h', (whole X).eventually_nef c, (whole X).eventually_nef c'] with T h h' c c' n
     exact ⟨h (by convert add_mem n c' using 1; abel), h' (by convert add_mem n c using 1; abel)⟩⟩
 
-def ForFinite (P : ∀ S : Sheaves X, (S.Ob → Prop) → ℕ → Prop) : Prop :=
-  ∃ t ⊆ ((whole X).Div : Set (X → ℝ)), t.Countable ∧ ∀ᶠ S in ample X, ∀ ⦃Y : Tests.Space X⦄ ⦃Q C⦄, t ⊆ Y.Div → IsFinite Y S Ω Q C → P S Q C
-
 variable {Ω}
-
-theorem ForFinite.mp {P P'} (h : ForFinite Ω P) (k : ∀ᶠ S in ample X, ∀ Q C, P S Q C → (P' S Q C : Prop)) : ForFinite Ω P' :=
-  let ⟨t, d, c, h⟩ := h; ⟨t, d, c, (h.and k).mono fun _ h _ _ _ m f => h.2 _ _ (h.1 m f)⟩
-
-theorem exists_inside {P : Sheaves Ω → Prop} (h : ∀ᶠ T in (space Ω).rich, P T) {s : Set (X → ℝ)} (count : s.Countable) (d : s ⊆ (whole X).Div) {H}
-    (cH : H ∈ (space Ω).Convex) : ForFinite Ω fun S Q C =>
-      ∃ (V : Submodule ℝ (X → ℝ)) (T : Sheaves Ω) (ι : T.Ob → S.Ob), Inside Q V ι ∧ s ⊆ V ∧ T.C = C ∧ T.H - H ∈ T.Nef ∧ P T := by
-  obtain ⟨t, sub, few, h⟩ := Tests.Space.exists_countable_of_eventually_rich h
-  choose! f cf ef using fun v (m : v ∈ t) => sub m
-  obtain ⟨H, cH, rfl⟩ := cH
-  obtain ⟨G, cG, dom⟩ := Tests.exists_dominates (few.image f) (Set.forall_mem_image.2 cf)
-  choose! c pos dom using dom
-  let A := insert G (insert H (f '' t))
-  have cA : A.Countable := ((few.image f).insert _).insert _
-  have all : ∀ v ∈ A, IsConvex v := Set.forall_mem_insert.2 ⟨cG, Set.forall_mem_insert.2 ⟨cH, Set.forall_mem_image.2 cf⟩⟩
-  obtain ⟨W, div, cW, le, tame⟩ := exists_tame Ω (count.union cA) (Set.union_subset d fun v m => Tests.Space.mem_div (all v m))
-  have mem {v} (m : v ∈ A) : v ∈ Submodule.span ℝ W := Submodule.subset_span (le (.inr m))
-  refine ⟨W, div, cW, G + H, Divisors.add_mem cG cH, ?_⟩
-  filter_upwards [(eventually_countable_ball cW).2 fun _ m => Tests.Space.eventually_div (div m), (eventually_countable_ball cA).2 fun v m => (whole X).eventually_nef (all v m),
-    (eventually_countable_ball (few.image f)).2 fun v m => (whole X).eventually_nef (dom v m)] with S inS nef dom below Y Q C div fin
-  have nG := nef G (.inl rfl); have nH := nef H (.inr (.inl rfl))
-  let s : Small Y S Ω Q C := ⟨_, G + H, fin, Submodule.span_le.2 div, tame, Submodule.span_le.2 inS, add_mem (mem (.inl rfl)) (mem (.inr (.inl rfl))), add_mem nG nH, below⟩
-  refine ⟨_, s.sheaves, _, s.inside, fun _ m => Submodule.subset_span (le (.inl m)), rfl,
-    ⟨G, ⟨mem (.inl rfl), nG, 1, by simpa [s]⟩, (congrArg (on Ω) (add_sub_cancel_right G H)).symm⟩, h _ fun v m => ?_⟩
-  have i := Set.mem_image_of_mem f m
-  exact ⟨f v, ⟨mem (.inr (.inr i)), nef _ (.inr (.inr i)), c (f v), by convert add_mem (dom _ i) (S.Nef.smul_mem (pos _ i).le nH) using 1; simp only [s]; module⟩, (ef v m).symm⟩
 
 end FormsAsCovers.Infinity.True.Finite

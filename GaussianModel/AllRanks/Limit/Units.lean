@@ -31,9 +31,6 @@ theorem tame [Module ℝ V] {u : P → V} (h : IsSymmetry f) (t : Tame u) : Tame
 theorem boundedTame [Module ℝ V] {u : ι → P → V} (h : IsSymmetry f) (t : BoundedTame R u) : BoundedTame R fun i p => u i (f p) := fun l k =>
   let ⟨C, _, a⟩ := h.tameLE; let ⟨_, b, c⟩ := t l k; ⟨_, (Bounded.const C).mul b, fun i => a (c i)⟩
 
-theorem boundedSize {u : ι → P → V} (h : IsSymmetry f) (t : BoundedSize R u) : BoundedSize R fun i p => u i (f p) :=
-  let ⟨C, _, a⟩ := h.exists_le; let ⟨_, b, c⟩ := t; ⟨_, (Bounded.const C).mul b, fun i => (c i).comp a⟩
-
 end IsSymmetry
 
 section Places

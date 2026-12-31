@@ -17,8 +17,6 @@ def blocks : Subring A where
   add_mem' h k := (Eventually.and h k).mono fun _ l => (lies_prod.2 l).of (by simp +contextual)
   mul_mem' h k := (Eventually.and h k).mono fun _ l => (lies_prod.2 l).of (by simp +contextual [smul_mul'])
 
-theorem lies_blocks (x : blocks A e) : Lies (.range e) x.1 := (Eventually.exists x.2).elim fun _ l => l.mono (Set.image_subset_range ..)
-
 variable [Nominal A]
 
 theorem exists_room {ι κ : Type} [Finite ι] [Finite κ] (c : ι → blocks A e) (b : κ → A) :
@@ -71,23 +69,5 @@ theorem exists_hom : ∃ ψ : (small e swaps).Alg H →+* F.Alg H, ∀ (g : Y.un
   have eq g a (m : a ∈ (small e swaps).part H g) : φ (Rees.of _ g a m) = Rees.of (F.part H) g a.1 m := by simp [h g _ (Rees.of_mem ..)]
   refine ⟨Ideal.quotientMap _ φ (Ideal.span_le.2 (Set.singleton_subset_iff.2 (Ideal.subset_span (eq ..)))), fun g a m => ?_⟩
   rw [Filtration.of_eq m, Filtration.of_eq (F := F) (a := a) m, ← eq g a m]; rfl
-
-theorem exists_small (comm : ∀ {S} {a b : A}, Lies S a → Lies Sᶜ b → Commute a b) (g : Y.under H) : ∃ ψ : (small e swaps).Alg H →+* F.Alg H,
-    (∀ g, ∀ x ∈ (small e swaps).deg H g, ψ x ∈ F.deg H g) ∧ (∀ x a, ∀ y ∈ freshOff F g (.range e) a, Commute (ψ x) y) ∧
-      ∀ a, ∀ y ∈ scalars F g a, ∃ z : Subring.center _, z.1 ∈ (small e swaps).deg H (a • g) ∧ ψ z = y := by
-  obtain ⟨ψ, h⟩ := exists_hom e swaps H
-  refine ⟨ψ, fun g x m => ?_, ?_, ?_⟩
-  · obtain ⟨a, k, rfl⟩ := Filtration.exists_of m
-    exact h g a k ▸ Filtration.of_mem ..
-  · rintro x a _ ⟨s, ⟨m, l⟩, rfl⟩
-    induction x using DirectSum.Decomposition.inductionOn ((small e swaps).deg H) with
-    | zero => rw [map_zero]; exact .zero_left _
-    | add _ _ p q => rw [map_add]; exact p.add_left q
-    | @homogeneous i x =>
-      obtain ⟨b, n, q⟩ := Filtration.exists_of x.2
-      rw [← q, h _ b n, commute_iff_eq, ← Filtration.of_mul (F := F) (a := b) n m rfl, ← Filtration.of_mul (b := b.1) m n (add_comm ..),
-        (comm (lies_blocks e b) l).eq]
-  · rintro a _ ⟨s, ⟨m, c⟩, rfl⟩
-    exact ⟨(small e swaps).cen (a • g) (inBlocks e swaps ⟨s, c⟩), Filtration.of_mem .., h _ _ m⟩
 
 end FormsAsCovers.Labels.Koszul

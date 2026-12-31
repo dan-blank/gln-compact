@@ -101,8 +101,6 @@ class KeepsFin (F : D ⥤ D') : Prop where
 
 abbrev FinPart.map (F : D ⥤ D') [KeepsFin F] : FinPart D ⥤ FinPart D' := (isFin D').lift ((isFin D).ι ⋙ F) fun E => KeepsFin.fin (F := F) E.property
 
-example (F : D ⥤ D') [KeepsFin F] [F.CommShift ℤ] [F.IsTriangulated] : (FinPart.map F).IsTriangulated := inferInstance
-
 def Slicing.Upper (σ : Slicing (FinPart D)) (θ : ℝ) (X : D) : Prop := ∀ A, σ.below θ A → Perp A.obj X
 
 inductive Generated (S : D → Prop) : D → Prop

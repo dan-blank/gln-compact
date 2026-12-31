@@ -15,7 +15,7 @@ import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.CyclicTranslation
 import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.UnramifiedFactors
 import Functoriality.SmallRank.AutomorphicForms.MaassRamanujan.SatakeParameters
 import Functoriality.SmallRank.Statements.SerreFontaineMazur.OddDeterminant
-import Functoriality.SmallRank.GaloisRepresentations.ModularityWeightTwo.OpenLevel
+import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.StatementComparison
 import Functoriality.SmallRank.Statements.SerreConjecture.AlgebraicClosureLargePrimes
 import Functoriality.SmallRank.Statements.FontaineMazur.ParallelEvenWeight
 section

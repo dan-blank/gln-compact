@@ -27,8 +27,4 @@ theorem tendsto_sum {ℓ : ℝ} (l : 0 ≤ ℓ) : Tendsto (fun P => ∑ p ∈ pr
 theorem tendsto_window {ℓ : ℝ} (l : 0 ≤ ℓ) : Tendsto (fun P => window D ℓ P univ) atTop (𝓝 (.ofReal ℓ)) := by
   simpa only [window_univ] using ENNReal.tendsto_ofReal (tendsto_sum l)
 
-theorem neBot_most : (most D).NeBot := ⟨fun e => by
-  have := most_iff.2 (eventually_false_iff_eq_bot.2 e) 1
-  simpa using tendsto_nhds_unique (tendsto_window D zero_le_one) (b := 0) (by simpa using this)⟩
-
 end GaussianFoundations.Motives.PrimeWeights

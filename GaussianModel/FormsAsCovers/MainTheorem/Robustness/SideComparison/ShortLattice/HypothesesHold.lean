@@ -158,10 +158,5 @@ theorem clears (pos : 0 < k) (long : k + 2 * D.footed.e + 3 ≤ R) (lt : R < N) 
       (((p.cQ.add (cvx p.ample)).smul (sub_nonneg.2 p.mem.1.2.le)).add (.of (a := (p.κ : ℝ) • p.ϑ q.1.1) (D.flat_unit ..))).congr
   exact show Cvx (S.N q • p.Z + W.z i q) from ((W.small i q).2.1.add ((p.cZ.smul (zero_le_two.trans (S.two q))).smul (sub_nonneg.2 b.mem.2))).congr
 
-example {h : Level → Deg H} {r ν θ K Λ t} : letI := D.hosts.consts; ∀ {F : ((W.setting B U Z).input freeCoverPerm).Sheet} {𝓑 M x}, F.IsSlim (W.toOver B U Z) 𝓑 M x ν h r θ K Λ →
-    ∃ a, ∀ᶠ q in levels, (F.side (W.toOver B U Z) 𝓑 M x ν q).HasFreeCover (Values.slowCopier (W.copier q) D.slower) (h q) a t := by
-  intro F 𝓑 M x slim
-  exact ⟨_, Net.eventually_hasBed (R := p.net S) (B := D.hosts) (𝕋 := W.copier) (C := D.slower) (sub := D.fn_mem) t slim (⟨W.isOdd B U Z ·⟩)⟩
-
 end Covering
 end FormsAsCovers.Summit.Robustness.Whole

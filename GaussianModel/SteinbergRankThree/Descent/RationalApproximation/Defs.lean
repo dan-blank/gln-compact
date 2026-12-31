@@ -1,6 +1,10 @@
 import GaussianModel.RankTwo.BaseChange.GroundField
 import GaussianModel.RankTwo.TameSystems.Defs
-import GaussianModel.MaassForms.Variety.Main
+import GaussianModel.MaassForms.Variety.Limit.VolumeSemicontinuity
+import GaussianModel.MaassForms.Variety.RiemannRoch.CutDegree
+import GaussianModel.MaassForms.Variety.RiemannRoch.GrowthBound
+import GaussianModel.MaassForms.Variety.Roof.Basic
+import GaussianModel.MaassForms.Variety.Roof.Main
 
 noncomputable section
 
@@ -14,17 +18,6 @@ structure Full (X : ∀ n, Sys (Ω n)) : Prop where
   rational : 𝓕.Rational X
   pos : 0 < 𝓕.vol (𝓕.cls X)
   hull {Λ : ℝ} : 0 ≤ Λ → 𝓕.hull X Λ = min (𝓕.vol (𝓕.cls X)) Λ
-
-structure BoxLike (Z : ∀ n, Sys (Ω n)) : Prop extends Full 𝓕 Z where
-  vol : 𝓕.vol (𝓕.cls Z) = 𝓕.deg Z 0 * 𝓕.deg Z 1
-
-structure Inverse (X Y Z : ∀ n, Sys (Ω n)) : Prop where
-  left : 𝓕.Rational X
-  right : 𝓕.Rational Y
-  box : BoxLike 𝓕 Z
-  sub : ∀ᶠ n in 𝓕.𝒰, (X n * Y n).IsSub (𝓕.const n) (Z n)
-  share : Tendsto (fun n => (X n * Y n).rank / (Z n).rank) 𝓕.𝒰 (𝓝 1)
-  le : 𝓕.cls Z ≼ 𝓕.cls X + 𝓕.cls Y
 
 end
 

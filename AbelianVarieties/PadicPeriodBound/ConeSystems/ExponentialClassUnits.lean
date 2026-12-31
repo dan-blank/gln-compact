@@ -1,7 +1,7 @@
 import AbelianVarieties.PadicPeriodBound.ConeSystems.IndexEmbeddings
 import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.Partitions.ShiftedSumNorm
 import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.UniformVariables.Laws
-import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.LawsAtPrimes.LimitLaws
+import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.LawsAtPrimes.TightnessAndFlats
 
 open Filter Topology Matrix Fintype NumberField
 open scoped NNReal Kronecker

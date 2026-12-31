@@ -45,11 +45,7 @@ theorem norm_le_one {N : ℕ} (hN : 1 ≤ N) {x : PadicAlgCl l} (hx : x ∈ Padi
       rw [norm_root l hN hy]
   exact this hx
 
-example : Algebra ℤ_[l] (PadicAlgCl l) := inferInstance
-
 theorem algebraMap_eq (a : ℤ_[l]) : algebraMap ℤ_[l] (PadicAlgCl l) a = iK l a := rfl
-
-example : IsScalarTower ℤ_[l] ℚ_[l] (PadicAlgCl l) := inferInstance
 
 theorem isIntegral {N : ℕ} (hN : 1 ≤ N) {x : PadicAlgCl l} (hx : x ∈ PadicCyclotomicIntegers l N) :
     IsIntegral ℤ_[l] x := by

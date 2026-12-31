@@ -31,11 +31,6 @@ theorem Sys.par_congr {z z' : ∀ j, ι.ι j → (W j).M.F} (t : Tight W z) (h :
     S.par z = S.par z' := dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (tendsto_nhds_unique (S.par_dist _ _ t (t.congr h))
   (tendsto_const_nhds.congr' (h.mono fun j a => by simp [a]))))
 end
-structure Emb (ι κ : ExponentialSizeIndexSets b) where
-  ν : ExponentialSizeIndexSets b
-  e : ∀ j, ι.ι j × ν.ι j → κ.ι j
-  inj : ∀ᶠ j in (b.U : Filter ℕ), Function.Injective (e j)
-  sim : (ι.mul ν).Sim κ
 variable {A : Arith} {F : Fld}
 theorem Par.tight {z : ∀ j, ι.ι j → A.M.F} (h : Par b z) : Tight (fun _ => A.toLeveledPartitionPartyModel) z := fun ε e =>
   let ⟨C, h⟩ := h; (uniform_variable_laws.2.2 C ε e).imp fun _ k => h.mono fun j a s => by

@@ -1,4 +1,5 @@
-import AbcConjecture.NumberFields.AllDegrees.Laws.CurveFibres.SectionDegreeStatement
+import AbcConjecture.NumberFields.AllDegrees.Laws.CurveFibres.HeightStatement
+import AbcConjecture.NumberFields.AllDegrees.Laws.FibreInequalities.TorsionStatement
 
 open scoped BigOperators
 noncomputable section

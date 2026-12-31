@@ -99,9 +99,6 @@ theorem IsEquiv.exists_inv {f : M →ₗ[R] N} (h : IsEquiv R e f) :
     ∃ g : N →ₗ[R] M, IsEquiv R (-e) g ∧ Htpy R 0 (g ∘ f) id ∧ Htpy R 0 (f ∘ g) id :=
   let ⟨g, k, a, b⟩ := h.inv; ⟨g, ⟨k, f, h.toIsHom.cast (by simp), b, a⟩, a, b⟩
 
-theorem IsEquiv.htpy {f f' : M → N} (h : IsEquiv R e f) (k : Htpy R e f f') (h' : IsHom e f') : IsEquiv R e f' :=
-  let ⟨g, u, a, b⟩ := h.inv; ⟨h', g, u, ((k.symm.left u).cast (by simp)).trans a, ((k.symm.right u).cast (by simp)).trans b⟩
-
 section
 variable {f : M →ₗ[R] N} {g : N →ₗ[R] P}
 

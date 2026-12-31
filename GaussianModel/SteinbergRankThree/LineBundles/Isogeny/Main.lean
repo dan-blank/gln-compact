@@ -4,7 +4,10 @@ import GaussianModel.SteinbergRankThree.LineBundles.Isogeny.FlatSheaves.Main
 import GaussianModel.SteinbergRankThree.LineBundles.Isogeny.Realisation.Main
 import GaussianModel.SteinbergRankThree.LineBundles.Isogeny.TateCurve.RationalUniformisation
 import GaussianModel.SteinbergRankThree.LineBundles.Isogeny.Twist.Lemmas
-import GaussianModel.SteinbergRankThree.LineBundles.Isogeny.LeadingTerm.StandardTwistTori
+import GaussianModel.SteinbergRankThree.LineBundles.Isogeny.LeadingTerm.Defs
+import GaussianModel.SteinbergRankThree.LineBundles.Isogeny.LeadingTerm.AdditionLaw
+import GaussianModel.SteinbergRankThree.LineBundles.Isogeny.LeadingTerm.LatticeDimension
+import GaussianModel.SteinbergRankThree.LineBundles.Product.Odometer.DimensionMonomial
 namespace SteinbergRankThree.Isogeny
 open GaussianFoundations GaussianFoundations.Laurent Maass
 
@@ -18,9 +21,3 @@ theorem givesCopies {K : Lin} [Tensor K] [Complete K] [IsRich K] (z : ∀ (n : �
 
 theorem exists_origin [Datum] [Tate] : ∃ O : Origin, Nonempty (Over (Neutral : Class O.L) Tate.t) :=
   exists_origin_over fun _ _ _ _ z h => givesCopies z h Tate.parameter_eq
-
-theorem exists_twist [Datum] [Tate] : ∃ O : Origin, ∀ {S : O.Stretch} {𝒱} (𝔊 : Ground S 𝒱), ∃ τ : Bundles.Twist 𝔊.K, τ.Regular ∧ τ.Exact ∧ τ.Leading := by
-  obtain ⟨O, ⟨W⟩⟩ := exists_origin
-  refine ⟨O, fun 𝔊 => ?_⟩
-  obtain ⟨D, h⟩ := (W.nonempty_ground 𝔊).some.exists_standard fun _ => divisible_groundConstants
-  exact ⟨_, D.regular, D.exact, h.leading⟩

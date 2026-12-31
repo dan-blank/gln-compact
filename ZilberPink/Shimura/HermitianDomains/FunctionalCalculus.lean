@@ -6,17 +6,6 @@ namespace ShimuraZilberPink.L
 open Matrix Finset
 variable {n : ℕ} {Q T : Matrix (Fin n) (Fin n) ℝ}
 
-structure SymmetricFunctionalCalculus (Q T : Matrix (Fin n) (Fin n) ℝ) where
-  F : (ℝ → ℝ) →ₐ[ℝ] Matrix (Fin n) (Fin n) ℝ
-  s : Finset ℝ
-  id : F id = T
-  ext : ∀ f g, (∀ a ∈ s, f a = g a) → F f = F g
-  eig : ∀ a ∈ s, ∃ v, v ≠ 0 ∧ T *ᵥ v = a • v
-  pos : ∀ f, (∀ a ∈ s, 0 < f a) → (Q * F f).PosDef
-  sym : ∀ f, (F f)ᵀ * Q = Q * F f
-  exp : ∀ f, NormedSpace.exp (F f) = F (Real.exp ∘ f)
-  tr : ∀ f, (∀ a ∈ s, 0 ≤ f a) → 0 ≤ (F f).trace
-
 open scoped MatrixOrder in
 theorem diag_ex (h : Q.PosDef) (s : Tᵀ * Q = Q * T) :
     ∃ (P P' : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ), P * P' = 1 ∧ Q = P'ᵀ * P' ∧ T = P * diagonal d * P' := by

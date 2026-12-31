@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.SupercuspidalParameters
-import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.Segments
+import Functoriality.SmallRank.PadicGroups.SquareIntegrable.Segments
 import Functoriality.SmallRank.LFunctions.LandauLemma.ConjugateParameter
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal

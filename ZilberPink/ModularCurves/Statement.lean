@@ -20,9 +20,6 @@ def ModRel (N : ℕ) (x y : ℂ) : Prop :=
 def IsCMValue (x : ℂ) : Prop :=
   ∃ (τ : ℍ) (a b c : ℤ), a ≠ 0 ∧ (a : ℂ) * (τ : ℂ) ^ 2 + (b : ℂ) * (τ : ℂ) + (c : ℂ) = 0 ∧ x = modularJ τ
 
-def ZeroLocusPoints {K : Type} [Field K] {n : ℕ} (p : Ideal (MvPolynomial (Fin n) K)) : Set (Fin n → K) :=
-  {x | ∀ F ∈ p, MvPolynomial.eval x F = 0}
-
 def ComplexZeroSet {K : Type} [Field K] [Algebra K ℂ] {n : ℕ} (p : Ideal (MvPolynomial (Fin n) K)) :
     Set (Fin n → ℂ) :=
   {x | ∀ F ∈ p, MvPolynomial.aeval x F = 0}

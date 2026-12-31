@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.ExponentOne.FrobeniusDegree
-import AnabelianGeometry.Foundations.FundamentalGroups.ProjectiveLineHomomorphism.PointCounts
 import AnabelianGeometry.Foundations.Valuations.PlacesAboveCount.Conjugacy
 import AnabelianGeometry.Foundations.Valuations.PlacesAboveCount.InertiaFixesConstants
 import AnabelianGeometry.Foundations.GaloisRepresentations.FrobeniusCharacters.FrobeniusOnConstants

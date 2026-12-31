@@ -129,10 +129,6 @@ theorem dim_iSup_of_indep [Fintype α] {A : α → Submodule (Bop K)ᵐᵒᵖ M}
   | empty => simp
   | cons a s n e => rw [Finset.sup_cons, Finset.sum_cons, dim_sup_of_disjoint (h.supIndep' .univ s.subset_univ (Finset.mem_univ a) n), e]
 
-theorem dim_prod (A : Submodule (Bop K)ᵐᵒᵖ M) (B : Submodule (Bop K)ᵐᵒᵖ N) : dim (A.prod B) = dim A + dim B := by
-  rw [LinearMap.prod_eq_sup_map, dim_sup_of_disjoint (LinearMap.disjoint_inl_inr.mono LinearMap.map_le_range LinearMap.map_le_range),
-    dim_map_eq (by simp), dim_map_eq (by simp)]
-
 theorem dim_pi [Fintype α] {M : α → Type*} [∀ a, AddCommGroup (M a)] [∀ a, Module (Bop K)ᵐᵒᵖ (M a)] (A : ∀ a, Submodule (Bop K)ᵐᵒᵖ (M a)) :
     dim (Submodule.pi .univ A) = ∑ a, dim (A a) := by
   classical

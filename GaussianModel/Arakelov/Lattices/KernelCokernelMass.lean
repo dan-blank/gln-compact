@@ -9,7 +9,6 @@ variable [Ground] {J J' : Type} {U U' U'' X : Submodule Tame (J →₀ Tame)} {V
 
 theorem within_const (c : R) : (Tame.ofConst c).Within 0 := Lin.Map.mor_zero_iff.2 (neutral_const c)
 theorem _root_.Arakelov.Tame.Within.mono (h : x.Within D) (l : D ≤ D') : x.Within D' := Lin.Map.Mor.mono h (fun _ => le_rfl) fun _ => l
-theorem _root_.Arakelov.Tame.Within.add (h : x.Within D) (k : y.Within D) : (x + y).Within D := Lin.Map.Mor.add h k
 @[simp] theorem within_zero : (0 : Tame).Within D := Lin.Map.Mor.zero
 @[simp] theorem within_one : (1 : Tame).Within 0 := by simpa using within_const 1
 

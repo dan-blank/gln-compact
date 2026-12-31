@@ -54,25 +54,6 @@ theorem D_restrict (f : S.Fits T ψ) (f' : S.Fits T' ψ) (d : Disjoint T.sites T
   exact tendsto_nhds_unique_of_frequently_eq t tendsto_const_nhds
     (q.mono fun x m => excess_eq_zero₂.2 ((T.restrict Q).D_le_box (T'.restrict Q) ⟨x, m⟩ i)) ▸ t
 
-theorem restrict_injOn : S.frames.InjOn (·.restrict Q) := fun T m T' m' (e : T.restrict Q = T'.restrict Q) => by
-  obtain ⟨(a : T.space = T'.space), -, w, u, (s : T.sites = T'.sites)⟩ := Frame.ext_iff.1 e
-  refine Frame.ext a (funext₂ fun x ψ => ?_) w u s
-  have tiny (x) {ψ : Profile G} (small : tsupport ψ ⊆ S.nhd) (g) : (T.translate g).K x ψ = (T'.translate g).K x ψ := by
-    obtain ⟨W, f, -, d⟩ := S.exists_fits_off T.countable small 0
-    obtain ⟨c, k, -⟩ := exists_copies (ℕ × ℕ) T.countable W.countable Set.countable_empty d.symm
-    have n := S.translate_mem m g; have n' := S.translate_mem m' g
-    refine eq_of_forall_dist_le fun ε p => ?_
-    obtain ⟨α, ⟨h, h'⟩, i, i', j⟩ := (((Generation.dist_core n f k (half_pos p)).and
-      (Generation.dist_core n' f (g := c) (by rwa [s] at k) (half_pos p))).and ((S.thin_fits n).and ((S.thin_fits n').and (S.thin_fits f.mem)))).exists
-    obtain ⟨n, h, h'⟩ := (h.and h').exists
-    have D : (T.translate g).D W α = (T'.translate g).D W α := by
-      rw [← D_restrict q i j d.symm, ← D_restrict q i' j (s ▸ d.symm : Disjoint T'.sites _)]
-      exact congr((($e).translate g).D (W.restrict Q) α)
-    rw [D, Frame.translate_space, a] at h
-    exact (dist_triangle_right ..).trans ((add_lt_add (h x) (h' x)).le.trans (add_halves ε).le)
-  exact Generation.profile_induction (U := ⊥) (V := S.nhd) (p := fun ψ => T.K x ψ = T'.K x ψ) (nhdsSet_singleton.le S.nhd_mem)
-    (fun _ _ a b => by simp only [Frame.K_sup, a, b]) (fun g _ _ s _ => tiny x s g) Level.bot_fixes
-
 theorem Ground.exists_restrict (F : S.Ground) (c : IsConnected F.frames) (g : S.HasGrids ((↑) : Q → P)) :
     ∃ S₀ : Surface Ω G Q, S₀.bound = S.bound ∧ S₀.nhd = S.nhd ∧ S₀.frames = (·.restrict Q) '' F.frames := by
   let R : Frames Ω G Q := ⟨(·.restrict Q) '' F.frames, S.bound, S.nhd⟩

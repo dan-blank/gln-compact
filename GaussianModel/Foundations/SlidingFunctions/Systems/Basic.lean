@@ -157,9 +157,6 @@ variable [Links S]
 
 theorem Good.isGood (h : S.Good p) (ι : ℚ_[ℓ] →+* ℂ) : IsGood ℓ (S.char ι) p := (Links.good_iff.1 h).2.comp ι
 
-theorem isGood_iff (r : 0 < S.r) : IsGood ℓ (S.char ι) p ↔ S.Good p :=
-  ⟨fun h => Links.good_iff.2 ⟨h.3.trans ((S.isChar ι).kernel_le (by simpa [← (S.isChar ι).cast_dim] using r.ne')), h.1, h.2, by simpa using h.3⟩, (·.isGood ι)⟩
-
 variable (S) in
 theorem eventually_goodAt [Ideals k] : ∀ᶠ 𝔭 in cofinite, S.GoodAt 𝔭 :=
   (tendsto_primeOf.eventually Links.eventually_good).mono fun 𝔭 h => goodAt_iff.2 (h (Ideals.prime_primeOf 𝔭))
@@ -188,7 +185,6 @@ theorem eventually_good (h : IsSystem ι H f) : ∀ᶠ p : ℕ in atTop, p.Prime
 theorem add (h : IsSystem ι H f) (k : IsSystem ι H f') : IsSystem ι H (f + f') := Operations.add h k
 theorem mul (h : IsSystem ι H f) (k : IsSystem ι H f') : IsSystem ι H (f * f') := Operations.mul h k
 theorem restrict (h : IsSystem ι H' f) (l : H ≤ H') (o : IsOpen (H : Set GalQ)) : IsSystem ι H (unit H * f) := Operations.restrict h l o
-protected theorem conjugate (h : IsSystem ι H f) (e : ∀ σ, σ ∈ H' ↔ g⁻¹ * σ * g ∈ H) : IsSystem ι H' (conjugate g f) := Operations.conjugate h g e
 protected theorem induce (h : IsSystem ι H f) (l : H ≤ H') : IsSystem ι H' (induce H H' f) := Operations.induce h l
 protected theorem unit (o : IsOpen (H : Set GalQ)) : IsSystem ι H (unit H) := by simpa using (Operations.one (ι := ι)).restrict le_top o
 
@@ -234,9 +230,6 @@ protected theorem unit (o : IsOpen (H : Set GalQ)) : IsMotive ι H (unit H) := �
 
 theorem twist (h : IsMotive ι H u) (j : ℕ) : IsMotive ι H (⇑(cycloPow ι j) * u) :=
   let ⟨_, s, m⟩ := h; ⟨_, s.twist j, s.isChar.pieces_twist _ ▸ Multiset.mem_map_of_mem _ m⟩
-
-protected theorem conjugate (h : IsMotive ι H u) (e : ∀ σ, σ ∈ H' ↔ g⁻¹ * σ * g ∈ H) : IsMotive ι H' (conjugate g u) :=
-  let ⟨_, s, m⟩ := h; ⟨_, s.conjugate e, s.isChar.pieces_conjugate e ▸ Multiset.mem_map_of_mem _ m⟩
 
 theorem of_mul (h : IsMotive ι H u) (k : IsMotive ι H v) (i : w ∈ pieces H (u * v)) : IsMotive ι H w :=
   let ⟨_, s, m⟩ := h; let ⟨_, t, n⟩ := k

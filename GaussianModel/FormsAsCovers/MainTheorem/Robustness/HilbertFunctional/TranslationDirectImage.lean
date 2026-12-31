@@ -86,12 +86,4 @@ include e
 theorem full (m : ∀ i, SameDegrees (H i) (H i) ρ) (h : HasFull X₀ l p t a) : HasFull X l (relabel ρ <| p ·) (ExactTestTheory.moved ρ <| t ·) a :=
   Eventually.mono h fun i k R _ _ _ E along => by simpa only [ExactTestTheory.moved, e.relabel_eq (m i), chi_directImage, size_directImage] using! k (e.isAlong_cx (m i) along)
 
-theorem deep (m : ∀ i, SameDegrees (H i) (H i) ρ) (maps : ∀ i, ∀ z ∈ Z i, 0 ≤ z ∧ z ∘ ρ ∈ Z' i) (h : HasDeep X₀ l p Z t a) :
-    HasDeep X l (relabel ρ <| p ·) Z' (ExactTestTheory.moved ρ <| t ·) a := fun ι 𝒰 s lim R _ _ _ E deep mem ε z => by
-  simp only [e.relabel_eq (m _)] at deep
-  refine (h lim R (E := fun i => (e.cx (m _)).obj (E i)) (fun δ y => (deep δ y).mono fun θ k => k.mono fun i => le_trans ?_)
-    (mem.mono fun i k => e.belongs_directImage _ k (maps _)) ε z).mono fun i k => ?_
-  · rw [gaugeOf, size_directImage]; exact add_le_add (e.thinOf_cx_le ..) le_rfl
-  · simpa only [ExactTestTheory.moved, e.relabel_eq (m _), chi_directImage, size_directImage] using! k
-
 end FormsAsCovers.Summit.Model.Shift

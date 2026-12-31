@@ -114,9 +114,5 @@ variable {p} {d : Type} [Fintype d] {R : Type} [NormedCommRing R]
 def Teich.Conv {V : Type} [Norm V] (τ : Teich p T R) (ρ : d → T) (t : Idx p d → V) : Prop :=
   Tendsto (fun β : Idx p d => ‖t β‖ * ‖τ.tm (mon ρ (-β.1))‖) cofinite (𝓝 0)
 
-def Teich.Decay (τ : Teich p T R) (f : ℕ) (ρ : d → T) (t : Idx p d → R) : Prop :=
-  ∃ M, ∀ (k : ℕ) (β : Idx p d), (¬ ∀ i, ∃ m : ℤ, (β.1 i : ℚ) * p ^ (f * k) = m) →
-    ‖t β‖ * ‖τ.tm (mon ρ (-β.1))‖ ≤ M * τ.ε ^ k
-
 end
 end ArtinSoluble.P.Phase

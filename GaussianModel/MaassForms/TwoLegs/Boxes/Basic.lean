@@ -43,31 +43,6 @@ theorem box_unit (H : ExactLine 𝓜) (u : Dial L) (m : P.mark z = ⊤) (p : 0 <
   induction c using QuotientGroup.induction_on with | H x
   rw [← QuotientGroup.mk_mul, P.box_mk H u m p, P.box_mk H u m p, P.line_unit h i]
 
-theorem box_unit' (H : ExactLine 𝓜) (u : Dial L) (m : P.mark z = ⊤) (p : 0 < s) (h : w ∈ level F 1) (i : ∀ v, fin v w = 1 ∨ ‖ev v z‖ ≤ 1)
-    (c : Cl F) : P.box 𝓜 u z (c * w) s = P.box 𝓜 u z c s := P.box_unit H u m p h (fun v => by
-  rw [map_mul, map_sub, map_one, norm_mul]
-  obtain e | e := i v
-  · simp [← fin_eq_ev, e]
-  · exact (mul_le_of_le_one_right (norm_nonneg _) e).trans (by simpa using ((mem_level.1 h).2 v).2)) c
-
-theorem box_unitsAt (H : ExactLine 𝓜) (u : Dial L) (m : P.mark z = ⊤) (p : 0 < s) {ℓ : ℕ} {w} (h : w ∈ unitsAt F ℓ)
-    (i : ∀ v : Place F, (ℓ : 𝓞 F) ∈ v.asIdeal → ‖ev v z‖ ≤ 1) (c : Cl F) : P.box 𝓜 u z (c * w) s = P.box 𝓜 u z c s := by
-  obtain ⟨w, ⟨h, e⟩, rfl⟩ := h
-  exact P.box_unit' H u m p h (fun v => (em' _).imp (e v) (i v)) c
-
-theorem countable_line : (Set.range fun p : Idele F × Adele F => P.line p.1 p.2).Countable := by
-  have := Ideles.countable F
-  refine Set.MapsTo.countable_of_injOn (f := fun X : Marked F L => (fun a => (a, X a)) '' {a | X a ≠ ⊤}) ?_ (fun X _ Y _ e => ?_)
-    (Set.countable_ofPred_finite_subset (Set.countable_univ.prod P.finite.countable))
-  · rintro _ ⟨p, rfl⟩
-    refine ⟨(Marked.finite _).image _, Set.image_subset_iff.2 fun a h => ⟨trivial, arch (site p.1 p.2 a), ?_⟩⟩
-    simp [mark, (P.mark_ne_top.1 h).2]
-  · have k {X Y : Marked F L} (e : (fun a => (a, X a)) '' {a | X a ≠ ⊤} = (fun a => (a, Y a)) '' {a | Y a ≠ ⊤}) (a) (n : X a ≠ ⊤) : Y a = X a := by
-      obtain ⟨b, -, h⟩ := e.subset ⟨a, n, rfl⟩
-      grind
-    refine Marked.ext (funext fun a => ?_)
-    have := k e a; have := k e.symm a; grind
-
 def jumps : Set (mixedSpace F) := {y | ∀ᶠ y' in 𝓝 y, P y' = P y}ᶜ
 
 theorem null_jumps : volume P.jumps = 0 := P.steady

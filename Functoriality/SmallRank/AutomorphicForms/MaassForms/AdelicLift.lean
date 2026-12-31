@@ -542,15 +542,6 @@ theorem lev_one (hN : N ≠ 0) : Lev (Gamma1 N) {1} N := by
   rw [det_fin_two] at e
   push_cast at e
   exact ⟨by simpa [c, d] using e, d, c⟩
-theorem selOf_of (ar : StArith) : SelOf := by
-  intro W D disc rd R Γ lam f hΓ hf
-  obtain ⟨N, hL⟩ := lev_cong hΓ
-  obtain ⟨v₀, -⟩ := (ar.2 _ ar.1).2.2 2 Nat.prime_two
-  obtain ⟨w⟩ : Nonempty (InfinitePlace RatAsTotallyRealField.K) := inferInstance
-  have c := cb2 (S0 := {v₀}) (w := w) ar stCuspQ ar.1 hL hf
-  obtain ⟨ρ, hρ⟩ := disc v₀ _ c (ad_ne ar ar.1 hL hf)
-  obtain ⟨ε, ε', s₁, s₂, hp, rfl⟩ := rd v₀ ρ _ lam w c (isWeightZeroEigenfunction_adelicLift ar ar.1 hL hf) hρ
-  exact (R RatAsTotallyRealField _ (by simpa using (D.cusp RatAsTotallyRealField v₀).rank ρ 0 inferInstance)).2 w ε ε' s₁ s₂ hp
 end MaassForm
 end
 end
@@ -815,7 +806,6 @@ theorem ad_hecke (hF : IsRat F) (h0 : N ≠ 0) {χ} (hf : IsMaassCuspFormGamma0 
     obtain ⟨β, hβ⟩ := bwd hp hv ho hN c d hF (g := γ * G) (by rwa [mul_assoc])
     exact ⟨rationalToAdelicGL₃ β * γ, mul_mem (mem_ΓL.2 ⟨_, rfl⟩) hγ, by rwa [mul_assoc]⟩
 end hecke
-theorem selOf : SelOf := selOf_of stArith
 end MaassForm
 end
 end

@@ -80,9 +80,5 @@ instance : P.M.Sharp := SlidingFunctions.Curves.sharp_quotient (c := P.c) ⟨.id
 
 @[simp] theorem pos_θ (x) : Z.pos (P.θ x) = Real.log x.1 := P.M.pos_frob x
 
-example : LocalCrossings P.c ∧ GraphHeights P.c ∧ PurePlaces P.c ∧ P.c.square.Wide ∧ P.c.square.Flat ∧ P.c.square.Subadditive ∧
-    P.c.square.OneWidth ∧ P.c.square.Sharp := ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-  inferInstance, inferInstance⟩
-
 end Plane
 end FiniteCoverTheory

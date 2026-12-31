@@ -1,5 +1,8 @@
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.Frame.Existence
-import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.Main
+import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.LiftExistence
+import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.TwistInvariance
+import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.ModelComplexes
+import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FirstMoment.Support
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.FarTests.TwoPositions
 
 set_option backward.isDefEq.respectTransparency false

@@ -20,8 +20,6 @@ instance rk : (Valued.v : Valuation (LaurentSeries F) ℤᵐ⁰).RankOne :=
 
 instance nontriviallyNormedFieldStructure : NontriviallyNormedField (LaurentSeries F) := Valued.toNontriviallyNormedField (LaurentSeries F) ℤᵐ⁰
 
-example : CompleteSpace (LaurentSeries F) := inferInstance
-
 instance um : IsUltrametricDist (LaurentSeries F) :=
   IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm
     (Valued.isNonarchimedean_norm (LaurentSeries F) ℤᵐ⁰)

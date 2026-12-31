@@ -33,12 +33,6 @@ theorem hull_sys (x : X.Over B.v.const B.v.field) (l : 0 ≤ Λ) : (f.sys X).hul
   rw [(var f).hull_eq (ground_le f) C.v.generic (x.map _ B.v.const_le (fun K k => (onto _).2 ⟨K, k, rfl⟩) fun _ => field_var f) l,
     Sys.hull_map _ B.v.const_le onto x]
 
-theorem exists_imitation (k : B.v.field K) {U : Set Site} (c : U.Countable) (e : 0 < ε) :
-    ∃ D, ∀ X, On U X → |exc (f.emb D) X - exc (f.fn.emb K) (C.const X)| ≤ ε := by
-  obtain ⟨R, _, -, d, m, h⟩ := (var f).exists_imitation (ground_le f) C.v.generic (field_var f k) c e
-  obtain ⟨D, rfl⟩ := (SitedFieldEmbedding.range_apply _).1 m
-  exact ⟨D, fun X o => by simpa using h _ (const_mem X) (C.const.on (On.mono o d.subset_compl_left))⟩
-
 theorem sys_pad {T} (m : T ∈ A.v.frames) (α) : f.sys (B.v.pad (B.ground.frame T) α) = C.v.pad (C.ground.frame T) α := by
   have z := f.fn_K m 0
   simp only [Frame.K_zero] at z

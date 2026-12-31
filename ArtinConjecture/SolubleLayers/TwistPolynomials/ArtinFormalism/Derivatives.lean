@@ -78,17 +78,6 @@ theorem pd (k) {J : Finset ι'} (hJ : ∀ z ∈ J, k ≠ z ∧ ∀ l, π l = π 
 variable (u : IsUnit (ev (fun J => j (a' J)) fun k => t (π k)))
 include u
 
-theorem deriv (k) : Nat.card {l // π l = π k} * G.slope (fun J => j (a' J)) (fun k => t (π k)) {k} =
-    ∑ s, G.slope (fun J => j (a s J)) (fun i => d s i * t i) {π k} * d s (π k) := by
-  classical
-  have := congrArg (eval₂Hom j t) (h.pd k (J := ∅) (by simp))
-  simp only [h.gen_eq, der_prod, pderiv_gen_id _ _ (notMem_empty _), map_sum, map_mul, map_prod, map_natCast, map_gen, shift_nil, Pi.one_apply,
-    Nat.cast_one, one_mul, id, insert_empty_eq] at this
-  rw [G.slope, mul_left_comm, ← this, mul_sum]
-  refine sum_congr rfl fun s hs => ?_
-  rw [h.map, ← prod_erase_mul _ _ hs] at u ⊢
-  rw [Ring.mul_inverse_rev, mul_assoc, Ring.inverse_mul_cancel_left _ _ (isUnit_of_mul_isUnit_left u), G.slope, mul_assoc]
-
 theorem hub {k z o} (ne : k ≠ z) (hz : Nat.card {l // π l = π z} = 1) (h0 : ∀ s ≠ o, d s (π z) = 0) (h1 : d o (π k) = 1)
     (hm : d o (π z) = Nat.card {l // π l = π k}) : br (G.slope (fun J => j (a' J)) fun k => t (π k)) z k =
       br (G.slope (fun J => j (a o J)) fun i => d o i * t i) (π z) (π k) := by

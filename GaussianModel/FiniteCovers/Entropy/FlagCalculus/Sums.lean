@@ -84,9 +84,6 @@ theorem along (a : M.Parallel y) : Along (M.total 1) (M.total (-1)) y := ⟨M.to
 theorem add (a : M.Parallel y) (b : M.Parallel z) : M.Parallel (y + z) := (a.along.add b.along).2
 theorem smul (a : M.Parallel y) (c : ℝ) : M.Parallel (c • y) := (a.along.smul c).2
 
-theorem gate (a : M.Parallel y) (γ) : M.Parallel (M.gate γ • y) := by
-  rwa [Parallel, ← M.gate_smul_total γ 1, ← M.gate_smul_total γ (-1), pair_aut, pair_aut]
-
 theorem pair_total (a : M.Parallel y) (t) : pair y (M.total t) = t * pair y (M.total 1) := by
   simpa only [← total_eq_line] using a.along.pair_line t
 

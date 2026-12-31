@@ -2,7 +2,6 @@ import AnabelianGeometry.Foundations.Curves.HurwitzInequality.Main
 import AnabelianGeometry.Foundations.Curves.FrobeniusTwists.FiniteExtension
 import AnabelianGeometry.Foundations.Curves.PicardPTorsion.AbelianizedLayer
 import AnabelianGeometry.Foundations.Statements.FermatCovers.Systems
-import AnabelianGeometry.Foundations.FundamentalGroups.MarkedLines.Defs
 
 noncomputable section
 open scoped Classical

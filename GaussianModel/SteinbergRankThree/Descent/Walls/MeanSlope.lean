@@ -21,28 +21,10 @@ theorem exists_perm (σ) (f : Ω.Map Unit Unit) : ∃ g : Ω.Map Unit Unit, g.gr
 
 theorem rk_image (d : Disjoint Q f.ker) (l : N ≤ Q) : rk (f.image N) = rk N := by rw [Lin.Map.rk_image, excess_eq_rank_sub_rank_inf₂, (d.mono_left l).eq_bot]; simp
 
-theorem excess_sup_finset_inf_le_sum {α : Type} {J : α → Ω.Sub Unit} (i : ∀ a, Indep M (J a)) (s : Finset α) : exc N (M ⊔ s.inf J) ≤ ∑ a ∈ s, exc N (M ⊔ J a) := by
-  induction s using Finset.cons_induction with
-  | empty => simp [exc]
-  | cons a s _ h =>
-    have e := inf_sup_pow (i a).symm (show Indep (s.inf J) M by sites)
-    simp only [Maass.Cut.pow_unit, sup_comm _ M] at e
-    grw [Finset.inf_cons, Finset.sum_cons, e, GaussianFoundations.excess_inf_le₂, h]
-
 end
 
 variable {K F : RankTwoForms.Ground} {e : K.Hom F} {A B : (Fun K.k).Sub Unit} {l : Multiset (Piece K)} {R T : Set Site} {J J' Q N Y Y' : (Fun F.k).Sub Unit}
   {g : (Fun F.k).Map Unit Unit} {t m m' m₂ m₂' : ℝ}
-
-theorem chern_image (q : F.S.V.const Q) (c : F.S.V.const g.graph) (d : Disjoint Q g.ker) (le : Y ≤ Q) : F.S.chern (g.image Y) = F.S.chern Y := by
-  simp only [← poles_eq_chern]
-  have rel x y : (g.graph ⊓ Q.comap .fst).Rel x y ↔ g x = y ∧ x ∈ Q := and_congr Lin.Map.rel_graph (by simp)
-  refine (poles_congr (R := g.graph ⊓ Q.comap .fst) (by in_class) ?_ ?_).symm <;> ext x
-  · simp only [Lin.Sub.mem_relImage, rel, Lin.Map.mem_image]; exact exists_congr fun _ => and_congr_right fun m => and_iff_left (le m)
-  · have e : g.preimage (g.image Y) ⊓ Q = Y := by rw [Lin.Map.preimage_image, sup_inf_assoc_of_le _ le, d.symm.eq_bot, sup_bot_eq]
-    conv_rhs => rw [← e]
-    simp only [Lin.Sub.mem_relPreimage, rel]
-    exact ⟨by rintro ⟨_, m, rfl, q⟩; exact ⟨Lin.Map.mem_preimage.2 m, q⟩, fun ⟨m, q⟩ => ⟨_, Lin.Map.mem_preimage.1 m, rfl, q⟩⟩
 
 theorem lie_mono (h : Lie R l) (s : R ⊆ T) : Lie T l := fun p m => ⟨On.mono (h p m).1 s, On.mono (h p m).2 s⟩
 
@@ -131,110 +113,8 @@ theorem Edge.mul (d : Edge e J t m m₂) (d' : Edge e J' t m' m₂') (i : Indep 
   · rw [Lin.Map.graph_comp]; exact Class.relComp _ a.graph b.graph
   · rw [image_mul g g' q (by sites), Indep.rk_inf (by sites), rq, rk_image a.inj le_rfl, rk_image b.inj le_rfl]
 
-theorem edge_top : Nonempty (Edge e ⊤ t 1 1) :=
-  ⟨⊤, .ofMat 1, _, Class.top _, by simp, by simp, by rw [Lin.Map.graph_ofMat]; exact Class.relOfMat .., disjoint_of_rk (by simp),
-    .single ⟨⊥, ⊤, 0, Class.bot _, Class.top _, le_top, fun Y _ _ _ => by linarith [Slopes.height_nonneg (S := K.S) Y, show dot (1, 0) (K.S.chern ⊥) = 0 by simp]⟩,
-    by simp [Piece.part], by simp [Piece.part]⟩
-
-theorem edge_knife {V} {α : Type} {J : α → _} (b : Blade e V t m m₂) (k : Knife F.S.V.const V J) (s : Finset α) :
-    Nonempty (Edge e (s.inf J) t (m ^ s.card) (m₂ ^ s.card)) := by
-  obtain ⟨I, Q, g, l, v, q, p, i, c, d, f, one, two⟩ := b
-  induction s using Finset.cons_induction with
-  | empty => simpa using edge_top
-  | cons a s n h =>
-    obtain ⟨σ, -, eq⟩ := sys_eq_iff.1 (v.trans (k.copy a).symm)
-    obtain ⟨c, -⟩ := Edge.perm ⟨Q, g, l, q, (rk_nonneg Q).lt_of_ne' (by simpa using p), i, c, d, f, one, two⟩ eq
-    rw [Finset.inf_cons, Finset.card_cons, pow_succ', pow_succ']
-    exact c.mul h.some (Indep.of_apart (Class.finsetInf _ fun b m => (k.indep b a (by grind)).apart)).symm
-
-theorem total_sub_le (h : Y ≤ Y') (f : ℝ → ℝ) :
-    total e Y' l f - total e Y l f ≤ √((total e Y' l (fun _ => 1) - total e Y l fun _ => 1) * total e Y' l (f · ^ 2)) := by
-  have d := discrim_le_zero (a := total e Y' l (f · ^ 2)) (b := 2 * (total e Y' l f - total e Y l f)) (c := total e Y' l (fun _ => 1) - total e Y l fun _ => 1) fun x => by
-    have := total_mono (e := e) (l := l) h (f := fun y => x ^ 2 * f y ^ 2 + 2 * x * f y + 1) fun y => by linarith [sq_nonneg (x * f y + 1)]
-    simp only [total_add, total_mul] at this
-    linarith [mul_nonneg (sq_nonneg x) (total_nonneg (e := e) (Y := Y) (l := l) fun y => sq_nonneg (f y))]
-  exact le_sqrt_of_sq_le (by unfold discrim at d; linarith)
-
-theorem total_id_le {w μ} (p : 0 < t) (w0 : 0 < w) (one : total e Y l (fun _ => 1) = w) (h : (total e Y l fun x => exp (t * x)) ≤ exp (t * μ) * m * w) :
-    total e Y l id ≤ (μ + log m / t) * w := by
-  obtain ⟨a, mean⟩ : ∃ a, total e Y l id = a * w := ⟨_, (div_mul_cancel₀ _ w0.ne').symm⟩
-  have j := total_le (e := e) (Y := Y) (l := l) (f := fun x => exp (t * a) * t * id x + exp (t * a) * (1 - t * a) * 1) (g := fun x => exp (t * x)) fun q _ => by
-    have := mul_le_mul_of_nonneg_left (add_one_le_exp (t * q.slope - t * a)) (exp_nonneg (t * a))
-    rw [← exp_add, add_sub_cancel] at this; dsimp only [id]; linarith
-  rw [total_add, total_mul, total_mul, one, mean] at j
-  have le : exp (t * a - t * μ) ≤ m := by rw [exp_sub, div_le_iff₀' (exp_pos _)]; exact le_of_mul_le_mul_right (by linarith) w0
-  grw [mean, ← (le_log_iff_exp_le ((exp_pos _).trans_le le)).2 le]
-  exact le_of_eq (by field_simp; ring)
-
-theorem Edge.meanWall (d : Edge e J t m m₂) {C μ η} (p : 0 < t) (a : K.S.V.Subsheaf A) (b : K.S.SlopeBound (1, 0) A ⊤ μ) (c : F.S.V.const C) (le : C ≤ N)
-    (i : Indep N J) (i' : Indep (Fun.map e.emb A) J) (pos : 0 < exc C (Fun.map e.emb A)) (small : exc C (Fun.map e.emb A ⊔ J) ≤ η * exc N (Fun.map e.emb A)) :
-    ∃ Y, F.S.cls Y = F.S.cls (sys C (Fun.map e.emb A)) ∧
-      MeanWall e (μ + log ((m + √(η * m₂)) * exc N (Fun.map e.emb A) / exc C (Fun.map e.emb A)) / t) Y := by
-  generalize eb : Fun.map e.emb A = B at *
-  obtain ⟨R, r, n, ob, j⟩ : ∃ R : Set Site, R.Countable ∧ On R N ∧ On R B ∧ On Rᶜ J := by
-    obtain ⟨R, _, r, -, _, _, _⟩ := i.exists_countable; obtain ⟨S, _, s, -, _, _, _⟩ := i'.exists_countable
-    exact ⟨_, r.union s, by sites, by sites, by sites⟩
-  obtain ⟨T, ct, oc⟩ := exists_on C
-  obtain ⟨⟨Q, g, l, q, q0, jq, cg, inj, f, one, two⟩, oq, og, ol⟩ := d.off r ct j
-  dsimp only at oq og ol
-  obtain ⟨L, f, -, -, mul⟩ := (Filters.single ⟨A, ⊤, μ, a, Class.top _, le_top, b⟩).mul f (lie_single.2 ⟨(Fun.map e.emb).on_iff.1 (eb ▸ ob), Class.top _⟩) ol
-  simp only [sup_bot_eq] at f
-  have prod {Y} (t) (y : On Rᶜ Y) : total e (N ⊓ Y) L (fun x => exp (t * x)) = exc N B * exp (t * μ) * total e Y l fun x => exp (t * x) := by
-    rw [mul e _ n y, total_exp]; simp [Piece.part, eb, excess_eq_rank_sub_rank_inf₂]
-  have rank {Y} (y : Indep Y Q) : rk (g.image (Y ⊓ Q)) = rk Y * rk Q := (rk_image inj inf_le_right).trans y.rk_inf
-  have old {Y} (y : On R Y) : g.image (Y ⊓ Q) = Y ⊓ g.image Q := by rw [inf_comm, image_inf (by sites) (by sites), inf_comm]
-  have meet : g.image (C ⊓ Q) ⊓ B = g.image (C ⊓ B ⊓ Q) := calc
-    _ = g.image (C ⊓ Q) ⊓ g.image (B ⊓ Q) := by have := g.image_mono (inf_le_right : C ⊓ Q ≤ Q); rw [old ob]; order
-    _ = _ := by rw [← Lin.Map.image_inf_preimage, Lin.Map.preimage_image, inf_assoc, inf_comm Q, sup_inf_assoc_of_le _ inf_le_right, inj.symm.eq_bot, sup_bot_eq, inf_assoc]
-  have share : exc (g.image (C ⊓ Q)) B = exc C B * rk Q := by rw [excess_eq_rank_sub_rank_inf₂, meet, rank (by sites), rank (by sites), excess_eq_rank_sub_rank_inf₂, sub_mul]
-  have const : F.S.V.const (g.image (C ⊓ Q)) := Class.relImage _ cg (Class.inf _ c q)
-  have sb := eb ▸ subsheaf_change e a
-  refine ⟨_, ?_, _, A, L, const, f, ?_, by rw [eb, share]; positivity, rfl⟩ <;> rw [eb]
-  · apply smul_right_injective _ (mul_pos pos q0).ne'
-    conv_lhs => rw [← share]
-    dsimp only
-    rw [← Chern.kernel const sb.1, meet, chern_image q cg inj inf_le_right, Chern.inf_const (Class.inf _ (subsheaf_const c) sb) q (by sites), Chern.kernel c sb.1,
-      smul_smul, mul_comm]
-  have all Y : total e Y L (fun _ => 1) = exc Y B := by simp [f.total_one, eb, excess_eq_rank_sub_rank_inf₂]
-  refine total_id_le p (by rw [share]; positivity) (all _) ?_
-  have source : g.image (C ⊓ Q) ≤ N ⊓ g.image Q := by grw [← old n, le]
-  have good : g.image (C ⊓ (B ⊔ J) ⊓ Q) ≤ B ⊔ N ⊓ g.image (J ⊓ Q) := by
-    grw [le, inf_right_comm, kernel_inf_sup n ob (by sites) j, Lin.Map.image_sup, old (by sites), inf_comm N (_ ⊓ _), image_inf (by sites) (by sites), inf_comm Q]
-    order
-  have sub : g.image (C ⊓ (B ⊔ J) ⊓ Q) ≤ g.image (C ⊓ Q) := g.image_mono (by order)
-  have gap : exc (g.image (C ⊓ Q)) B - exc (g.image (C ⊓ (B ⊔ J) ⊓ Q)) B ≤ η * exc N B * rk Q := by
-    grw [← small, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, rank (by sites), rank (by sites)]; linarith [rk_mono (inf_le_inf_right B sub)]
-  have n0 := exc_nonneg N B
-  have first := total_mono (e := e) (l := L) good fun x => exp_nonneg (t * x)
-  have second := total_mono (e := e) (l := L) source fun x => exp_nonneg (2 * t * x)
-  grw [f.total_sup eb.ge, prod t (by sites), one] at first
-  grw [prod _ (by sites), two] at second
-  have sq x : exp (t * x) ^ 2 = exp (2 * t * x) := by rw [← exp_nat_mul]; simp [mul_assoc]
-  have cs := total_sub_le (e := e) (l := L) sub fun x => exp (t * x)
-  simp only [all, sq] at cs
-  replace cs := cs.trans (sqrt_le_sqrt (mul_le_mul gap second (total_nonneg fun _ => exp_nonneg _) (mul_nonneg ((exc_nonneg ..).trans small) q0.le)))
-  rw [show η * exc N B * rk Q * (exc N B * exp (2 * t * μ) * (m₂ * rk Q)) = (exc N B * rk Q * exp (t * μ)) ^ 2 * (η * m₂) by rw [← sq]; ring,
-    sqrt_mul (sq_nonneg _), sqrt_sq (by positivity)] at cs
-  calc _ ≤ exp (t * μ) * (m + √(η * m₂)) * exc N B * rk Q := by linarith
-    _ = _ := by rw [share]; field_simp
-
 end Transport
 
 variable {K F : RankTwoForms.Ground} {e : K.Hom F}
-
-theorem Blade.meanWall {V X C} {t m m₂ μ η : ℝ} {j : ℕ} (b : Blade e V t m m₂) (p : 0 < t) (w : Wall e μ X) (c : Sys.IsCut F.S.V.const V j η C X)
-    (r : 0 < C.rank) : F.S.Fixed C ∧ ∃ Y, F.S.cls Y = F.S.cls C ∧ MeanWall e (μ + Real.log ((m ^ j + √(η * m₂ ^ j)) * X.rank / C.rank) / t) Y := by
-  obtain ⟨J, C, N, B, k, c, rfl, rfl⟩ := c
-  obtain ⟨_, A, -, a, s, -, eq⟩ := w
-  obtain ⟨σ, -, eq⟩ := sys_eq_iff.1 eq
-  obtain rfl : Fun.map e.emb (perm σ A) = B := by simpa using eq
-  replace a : K.S.V.Subsheaf (perm σ A) := by simpa
-  have sb := subsheaf_change e a
-  obtain ⟨d⟩ := Transport.edge_knife b k .univ
-  simp only [Sys.rank_sys, Finset.card_fin] at r d ⊢
-  obtain ⟨R, -, le, -, small⟩ := c.rel
-  refine ⟨fixed_sys.2 ⟨c.const, sb.1, r, Class.inf _ (subsheaf_const c.const) sb⟩, d.meanWall p a (fun Y y l _ => ?_) c.const c.le (by sites [c.source])
-    (by sites [c.kernel]) r ((Transport.excess_sup_finset_inf_le_sum c.kernel _).trans (le_trans (by gcongr; exact le _) small))⟩
-  simpa [← poles_eq_chern] using s (Y := perm σ⁻¹ Y) (by simpa) (by simpa using (perm σ⁻¹).mono l) le_top
 
 end SteinbergRankThree.Descent.Walls

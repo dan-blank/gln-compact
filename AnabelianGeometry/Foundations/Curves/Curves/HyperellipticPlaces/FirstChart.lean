@@ -14,21 +14,6 @@ universe u
 
 variable {K F : Type u} [Field K] [Field F] [Algebra K F]
 
-theorem const_eq (V : PadicSections.B.HPlace K F) {c : K} (h : V.1.valuation (algebraMap K F c) < 1) :
-    c = 0 := by
-  by_contra hc
-  rw [cval V c hc] at h
-  exact lt_irrefl _ h
-
-theorem sq_sub (V : PadicSections.B.HPlace K F) {z : F} {w : K}
-    (h : V.1.valuation (z - algebraMap K F w) < 1) :
-    V.1.valuation (z ^ 2 - algebraMap K F (w ^ 2)) < 1 := by
-  have hz : V.1.valuation z ≤ 1 := le_of_lt_sub V h
-  have e : z ^ 2 - algebraMap K F (w ^ 2) = (z - algebraMap K F w) * (z + algebraMap K F w) := by
-    rw [map_pow]; ring
-  rw [e]
-  exact mul_lt V h ((V.1.valuation.map_add _ _).trans (max_le hz (cle V w)))
-
 theorem triv [IsAlgClosed K] (V : PadicSections.B.HPlace K F) {s : F} (hs : V.1.valuation s ≤ 1)
     (H : ∀ c : K, 1 ≤ V.1.valuation (s - algebraMap K F c)) :
     ∀ l ∈ IntermediateField.adjoin K ({s} : Set F), V.1.valuation l ≤ 1 := by

@@ -12,11 +12,6 @@ namespace Small
 variable (h : O.Small B) (z : Centre K L) (t : Tendsto u (hyperfilter ℕ) atTop)
 include h t
 
-theorem abs_error_sub_le (m : B'.members = B.members) (l : B'.radius ≤ B.radius) (x : z.Based u X) :
-    |O.error z B u X - O.error z B' u X| ≤ 4 * √(1 - O.weight B' / O.weight B) := by
-  obtain ⟨Y, a, y⟩ := exists_tied t x
-  simpa only [a.error_eq₃] using h.abs_error_sub_le' z t m l y
-
 theorem error_hamming (l : B' ≤ B) {m : ℕ} (p : 0 < m) : O.error z B u (fun n => O.ham z B' (m * u n)) = 0 := by
   have o {v : ℕ → ℕ} : L.OverSub fun n => O.ham z B' (v n) := .of_forall fun _ => (O.fixed_hamming ..).1
   induction m, p using Nat.le_induction with

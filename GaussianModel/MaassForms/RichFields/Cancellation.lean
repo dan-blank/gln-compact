@@ -113,9 +113,6 @@ theorem excess_down (x : On c.newᶜ X) (y : On c.newᶜ Y) : exc (c.down X) (c.
     show X ⊓ E.pow κ ⊓ (Y ⊔ E'.pow κ) ⊓ E'.pow κ = X ⊓ E.pow κ ⊓ E'.pow κ by order]
   ring
 
-theorem down_le_iff (x : On c.newᶜ X) (y : On c.newᶜ Y) : c.down X ≤ c.down Y ↔ X ⊓ E.pow κ ≤ Y ⊔ E'.pow κ := by
-  rw [← excess_eq_zero₂, c.excess_down x y]; simp [c.pos.ne']
-
 theorem excess_down_eq_div (x : On c.newᶜ X) (y : On c.newᶜ Y) :
     exc (c.down X) (c.down Y) = exc (X ⊓ E.pow κ ⊔ E'.pow κ) (Y ⊓ E.pow κ ⊔ E'.pow κ) / (rk E - rk E') := by
   have : exc (X ⊓ E.pow κ ⊔ E'.pow κ) (Y ⊓ E.pow κ ⊔ E'.pow κ) = exc (X ⊓ E.pow κ) (Y ⊓ E.pow κ ⊔ E'.pow κ) := by
@@ -235,9 +232,6 @@ def copy (g : Perm Site) (s : g '' S = T) (f' : perm g E' = F') (f : perm g E = 
   c.transport ((perm g : Emb Ω Ω).toPHom ⊤) g ⟨trivial, trivial⟩ trivial trivial (by simp) s f' f
 
 @[simp] theorem copy_new (g) (s : _ = T) (f' : _ = F') (f : _ = F) : (c.copy g s f' f).new = g '' c.new := rfl
-theorem copy_down (g) (s : _ = T) (f' : _ = F') (f : _ = F) (X : Ω.Sub κ) : (c.copy g s f' f).down (perm g X) = perm g (c.down X) :=
-  c.transport_down ((perm g : Emb Ω Ω).toPHom ⊤) _ _ _ _ _ _ _ _ (X := X) trivial
-
 theorem In.copy {c : Cancel S E' E} {k : SubField Ω} (h : c.In k.toClass) (g) (s : _ = T) (f' : _ = F') (f : _ = F) : (c.copy g s f' f).In k.toClass :=
   ⟨show k ((perm g : Emb Ω Ω).onMap c.ψ).graph by rw [← Hom.map_graph]; exact k.perm_mem g h.1, k.perm_mem g h.2⟩
 

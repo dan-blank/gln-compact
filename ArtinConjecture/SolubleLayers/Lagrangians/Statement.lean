@@ -56,8 +56,6 @@ def down (J : Finset ι) : X.Tor J →ₜ* X.Tor ∅ :=
 def modulus (J : Finset ι) : Set (Place p) := X.S ∪ ⋃ i ∈ J, (X.q i).w.prime X.K
 variable (A) in
 abbrev Series : Type := ∀ J : Finset ι, Iwasawa A (X.Tor J)
-def IsLead (Θ : X.Series A) (D : Finset ι → Iwasawa A (X.Tor ∅)) : Prop :=
-  ∀ J, ∃ Θ', Θ J = Θ' * ∏ i ∈ J, (Iwasawa.of A (X.τ i : X.Tor J) - 1) ∧ Iwasawa.push A (X.down J) Θ' = D J
 structure IsForms (π : ℕ → Form) : Prop where
   field : IsFieldSeq X.K.toSubgroup fun n => (π n).G
   rank : ∀ᶠ n in NatHyperfilter, (π n).N = p
@@ -79,16 +77,6 @@ def HasClassical {A : Type} [CommRing A] (pts : Set (A →+* UltrapowerIntegers 
 namespace Setting
 variable {B : Base p} {ι Γ : Type} [CommGroup Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
   (X : Setting B ι Γ) (F : Flip B) (τ : GQ)
-
-structure Flipped : Prop where
-  fixed : IsFixedField X.K.toSubgroup
-  le_k : ∀ g ∈ X.K, toAbsoluteGalois p g ∈ F.k
-  real : ∃ σ, OverReal X.K X.c σ
-  conj_k : Qb.conj⁻¹ * toAbsoluteGalois p X.c ∈ F.k
-  induces : F.Induces τ
-  deep : ∀ w ∈ X.S, w ∉ pPlaces p → w.IsDeep X.K
-  basis : X.ker ∅ = ⊤
-  trivialOnDecomposition : ∀ w ∈ pPlaces p, ∀ g : X.K.toSubgroup, ↑g ∈ w.D → X.γ g = 1
 
 def d : ℕ := p * (X.K.toSubgroup.index / F.k.toSubgroup.index)
 
@@ -113,9 +101,5 @@ variable {X F τ} (Y : X.Pair F τ) (θ : X.K.toSubgroup →ₜ* ℂ_[p])
 def twist (g : X.K.toSubgroup) : Ultra ℂ_[p] := Y.η g * algebraMap ℂ_[p] _ (θ g)
 end Pair
 end Setting
-
-variable (p) in
-def Steps (k₀ : ℕ) (k : GQ → Finset ℤ) : Prop :=
-  ∃ κ : ℕ, k₀ ≤ κ ∧ ∀ g, ∃ a : ℤ, k g = (Finset.range p).image fun i : ℕ => a + κ * i
 
 end ArtinSoluble.T

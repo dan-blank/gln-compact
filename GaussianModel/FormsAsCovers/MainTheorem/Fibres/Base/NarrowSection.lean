@@ -142,23 +142,4 @@ theorem narrow (k : HasNumbers fast slow a b G) (z : 0 ≤ a) : ∃ s ∈ Set.Ic
 end ArePencils
 end Cover
 
-open Grand.Limit in
-def Transport.Polar.move {P : Type} [Divisors P] {d n e : ℕ} {X : Model P d} {H : (Summit.convex P).Convex} {w : ℝ} {h h' f Z : Deg H} (p : Polar X n e w h f Z) (small : w ≤ 1)
-    (pos : 0 ≤ h'.1) (dom : Dom (X.self.all.rich H) (2 • h' + 3 • f) p.h₀) (le : h.1 ≤ 2 • h'.1 + f.1)
-    (near : X.Effective (h.1 - h'.1 + (w • h'.1 + f.1)) ∧ X.Effective (h'.1 - h.1 + (w • h'.1 + f.1))) : Polar X n e (3 * w) h' (3 • f) Z :=
-  have f0 (y) : 0 ≤ f.1 y := (le_max_left ..).trans_eq (p.fibre y).symm
-  have w0 := p.nonneg.2.2.2
-  have more (y) : w * h.1 y ≤ 2 * (w * h'.1 y) + f.1 y := by have := le y; simp at this; nlinarith [f0 y]
-  { p with
-    φ := 3 • p.φ
-    fibre y := by simp [p.fibre, mul_max_of_nonneg]
-    wide := by
-      have q : IsConvex p.Q := funext p.polytope ▸ .sup' p.nonempty (f := fun φ y => X.val n y φ) fun φ _ => Divisors.unit_mem (X.unit n φ)
-      have c : f.1 ∈ (Summit.convex P).Convex := funext p.fibre ▸ Divisors.sup_mem (Divisors.unit_mem (zero_mem _)) (Divisors.unit_mem (X.unit n p.φ))
-      exact p.wide.trans (Free.vol_mono (X := X) (q.add c) (q.add (nsmul_mem c 3)) fun y => by simp; linarith [f0 y])
-    dom := dom
-    nonneg := ⟨pos, p.nonneg.2.1, p.nonneg.2.2.1, by positivity⟩
-    denominator := p.denominator.mono fun y => by simp; linarith [more y, f0 y, mul_nonneg w0 (pos y)]
-    compare := ⟨(p.compare.1.add near.1).mono fun y => by simp; linarith [more y], (p.compare.2.add near.2).mono fun y => by simp; linarith [more y]⟩ }
-
 end FormsAsCovers.Summit

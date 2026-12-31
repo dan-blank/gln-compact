@@ -155,17 +155,6 @@ def wt (χ : L.toSubgroup →ₜ* Aˣ) (g : 𝔾 p) : A := ArtinSoluble.L.wt (B.
 def PosOn (W : Basic) (t : Bool) (χ : L.toSubgroup →ₜ* Aˣ) (w : 𝔾 p → ℤ) : Prop :=
   ∀ g, B.side g = t → B.wt χ g = w g ∧ W.top < w g
 
-structure IsHecke (χ : L.toSubgroup →ₜ* Aˣ) (k : Bool → ℤ) : Prop where
-  wt_eq : ∀ g, B.wt χ g = k (B.side g)
-  pow : ∃ n : ℕ, 0 < n ∧ ∃ ψ : B.E₀.toSubgroup →ₜ* Aˣ, (∀ x : B.E₀.toSubgroup, toAbsoluteGalois p x = 1 → ψ x = 1) ∧
-    ∀ (x : L.toSubgroup) (h : x.1 ∈ B.E₀), χ x ^ n = ψ ⟨x, h⟩
-
-structure Critical (W : Basic) (t : Bool) (χ : L.toSubgroup →ₜ* Aˣ) (k : Bool → ℤ) : Prop extends B.IsHecke χ k where
-  pos : W.top < k t
-  nonpos : k (!t) ≤ -W.top
-
-def poly (W : Basic) (χ : L.toSubgroup →ₜ* Aˣ) : A := ∏ v : B.PrimesAboveP L, W.P p (B.comp v.emb χ)
-
 open Filter Topology in
 structure IsEll (l : B.LimitFieldOfE.toSubgroup →ₜ* Multiplicative ℚ_[p]) : Prop where
   unr : ∀ w ∉ pPlaces p, ∀ x : B.LimitFieldOfE.toSubgroup, x.1 ∈ w.I → l x = 1

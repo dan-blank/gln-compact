@@ -89,9 +89,6 @@ theorem bump_decay (l : ‖c‖₊ ≤ 1) (n : c ≠ 0) (z : Hs m) : ‖bump c z
     · grw [le_inv_mul_iff₀ (by positivity), ← logForm_mul_le z a i, ← o, down i, mul_right_comm, mul_assoc]
   grw [H, e]; exact le_of_eq (by field_simp)
 
-theorem _root_.SteinbergForms.Hs.le_mul_rpow {t w K : ℝ≥0} {n : ℕ} (p : n ≠ 0) (q : 0 < w) (h : (t / w) ^ n ≤ K) : t ≤ w * K ^ (n : ℝ)⁻¹ := by
-  rwa [← div_le_iff₀' q, NNReal.le_rpow_inv_iff (by positivity), NNReal.rpow_natCast]
-
 @[fun_prop] theorem isFn_peak : IsFn 𝕜 (peak (m := m)) := isFn_bump
 @[fun_prop] theorem isFn_spike : IsFn 𝕜 (standardVertexPeak (m := m)) := isFn_bump
 @[fun_prop] theorem isInv_peak : IsInv 𝕜 (peak (m := m)) := isInv_bump
@@ -148,27 +145,5 @@ theorem ample_canon : Ample (canon ^ peakDeg m : Hs m → ℝ≥0) := by
   obtain ⟨γ, c⟩ := exists_smul_mem_chamber z
   obtain ⟨δ, M, l⟩ := h γ.toGL z r
   exact ⟨_, ⟨δ, M, rfl⟩, (slash_peak_le δ z).antisymm (by simpa [nnnorm_slash γ.toGL, ← sl_smul, nnnorm_peak c] using l)⟩
-
-theorem exists_centre : ∃ c > (0 : ℝ), ∃ K : ℝ≥0, ∀ (n) (γ : Fin n → GL (Fin (m + 1)) ℚ_[ℓ]), ∃ x, ∀ z,
-    ∏ i, ‖slash (peakDeg m) (γ i) peak z‖₊ ≤ (canon z ^ peakDeg m * (1 ⊓ K / spread x z) ^ c) ^ n := by
-  refine ⟨(4 : ℕ)⁻¹, by simp, 2 ^ 2 * ℓ ^ 4, fun n γ => ?_⟩
-  obtain rfl | p := eq_or_ne n 0
-  · simp
-  obtain ⟨F, e⟩ : ∃ F : Hs m → ℝ≥0, ∀ z, F z ^ n = ∏ i, ‖slash (peakDeg m) (γ i) peak z‖₊ / canon z ^ peakDeg m := ⟨_, fun _ => NNReal.rpow_inv_natCast_pow _ p⟩
-  have o (z) : F z ≤ 1 := (pow_le_one_iff p).1 (e z ▸ Finset.prod_le_one fun i _ => div_le_one_of_le₀ (slash_peak_le ..) zero_le)
-  have s (x z) : (F x * F z) ^ 2 * spread x z ≤ ℓ ^ 4 := by
-    refine le_of_pow_le_pow_left₀ p zero_le ?_
-    rw [mul_pow, pow_right_comm, mul_pow, e, e]
-    simpa only [Finset.prod_mul_distrib, Finset.prod_pow, Fin.prod_const, pow_right_comm _ n] using
-      Finset.prod_le_prod (s := .univ) fun i _ => peak_pow_mul_spread (γ i) x z
-  have b := le_ciSup ⟨1, forall_mem_range.2 o⟩
-  obtain ⟨x, h⟩ : ∃ x, ⨆ z, F z ≤ 2 * F x := by
-    obtain q | q := eq_or_ne (⨆ z, F z) 0
-    · simp only [q, zero_le, exists_const]
-    · exact (exists_lt_of_lt_ciSup (NNReal.half_lt_self q)).imp fun _ h => (div_le_iff₀' two_pos).1 h.le
-  refine ⟨x, fun z => le_of_eq_of_le (b := (F z * canon z ^ peakDeg m) ^ n) (by simp [mul_pow, e]) (pow_le_pow_left' (le_mul_rpow (by simp) (by simp) ?_) n)⟩
-  rw [mul_div_cancel_right₀ _ (by simp)]
-  refine le_inf (pow_le_one' (o z) _) ?_
-  grw [le_div_iff₀ (spread_pos x z), ← s x z, ← mul_assoc, ← mul_pow, ← mul_assoc, ← h, ← b z]; exact le_of_eq (by ring)
 
 end SteinbergForms.Lam

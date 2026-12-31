@@ -1,12 +1,16 @@
 import GaussianModel.FormsAsCovers.MainTheorem.MainTheorem.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Projector.Main
-import GaussianModel.FormsAsCovers.MainTheorem.Tempered.NewtonSeries.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.ExponentBound.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.Tempered.ExponentBound.Main
-import GaussianModel.FormsAsCovers.MainTheorem.Tempered.MatrixCoefficients.Main
-import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Means.Diagonal
-import GaussianModel.FormsAsCovers.NearClass.CycleDegrees.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.MatrixCoefficients.FirstBlock
+import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.LocalCohomology
+import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.FormalSheaf
+import GaussianModel.FormsAsCovers.NearClass.CycleDegrees.Cycles
 import GaussianModel.FormsAsCovers.SheafTests.Complexes.TestsCommute
-import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.Main
+import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.HeckeRecurrence
+import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.SheafNorms
+import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.ClippedTests
+import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.CuspFormWeights
 import GaussianModel.FormsAsCovers.Correspondence.Main
 
 namespace FormsAsCovers.Summit.Main

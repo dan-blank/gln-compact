@@ -68,9 +68,6 @@ theorem sieve_injOn (ι : Type) : ∃ C > 0, ∀ Q ≥ (1 : ℝ), ∀ (s : Finse
   grw [← le_max_left]
   simpa only [x, y] using h S Q l c 0
 
-theorem card_le : ∃ C > 0, ∀ Q ≥ (1 : ℝ), #(chars S B Q) ≤ C * Q ^ 2 := (sieve_injOn S B Unit).imp fun C h => ⟨h.1, fun Q l => by
-  simpa [-Ideal.one_eq_top] using h.2 Q l univ (fun _ => 1) 1 (by simp) fun _ _ => mem_ideals.2 ⟨one_ne_zero, by simpa only [map_one, Nat.cast_one] using one_le_pow₀ l⟩⟩
-
 theorem Small.tail (h : Small c) (A : ℝ) {τ : ℝ} (p : 0 < τ) : ∀ᶠ n : ℕ in atTop, ∀ Q, Real.exp (2 ^ n) ≤ Q → Q ≤ Real.exp (A * 2 ^ n) →
     ∀ d : Place F → ℕ → ℂ, (∀ w k, ‖d w k‖ ≤ ‖c w k‖) → ∑ ψ ∈ chars S B Q, ((full d (Q ^ 2) ψ).im - head d n ψ) ^ 2 ≤ τ * Q ^ 2 := by
   obtain ⟨r, ρ, m, le, t⟩ := h

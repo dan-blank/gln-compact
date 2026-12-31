@@ -75,11 +75,6 @@ theorem isTyped_building (k : ZMod 3) : building.IsTyped fun v => (k + type v).v
 
 def Vertex.picking (k : ZMod 3) : Picking Hs Γ Vertex := (isTyped_building k).picking
 
-theorem Vertex.pick_smul (γ : GL (Fin 3) ℚ_[ℓ]) (k z) {t} (m : t ∈ Ico 0 1) : (picking k).pick (γ • z) t = γ • (picking (k + γ.1.det.valuation)).pick z t := by
-  have := ((picking (k + γ.1.det.valuation)).mem _ z t).2 ⟨m, rfl⟩
-  generalize (picking (k + γ.1.det.valuation)).pick z t = v at this ⊢
-  exact (((picking k).mem ..).1 (by simpa [picking, Mesh.IsTyped.picking, Mesh.below, affine_smul, type_smul, add_assoc] using this)).2
-
 namespace Torus
 
 theorem val_mem_unitLogs : val ∈ unitLogs Clˣ := neg_mem (IsUnitFn.mem ⟨isFn_val, isFn_inv, Units.ne_zero⟩)

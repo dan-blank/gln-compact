@@ -37,10 +37,6 @@ theorem fontaineMazurCompatibleSystem₂_div_ord [IsAlgClosed k] (hF : IsFunFiel
     (hD : IsDivOf k F f D) (V : HPlace k F) : D V = AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.ord V f :=
   (PadicSections.K.ord_eq_of_isDivOf₂ hF hD V).symm
 
-theorem fontaineMazurCompatibleSystem₂_div_uniq [IsAlgClosed k] (hF : IsFunField k F) {f : F} {D D' : HDiv k F}
-    (hD : IsDivOf k F f D) (hD' : IsDivOf k F f D') : D = D' :=
-  Finsupp.ext fun V => by rw [fontaineMazurCompatibleSystem₂_div_ord hF hD, fontaineMazurCompatibleSystem₂_div_ord hF hD']
-
 theorem fontaineMazurCompatibleSystem₂_places [IsAlgClosed k] (hF : IsFunField k F) : Infinite (HPlace k F) := by
   let _ := PadicSections.K.RatFuncAlgebra k F hF
   have _ := PadicSections.K.ratFuncAlgebra_finiteDimensional₂ k F hF
@@ -77,30 +73,6 @@ theorem fontaineMazurCompatibleSystem₂_lt_iff [IsAlgClosed k] (hF : IsFunField
   rw [fontaineMazurCompatibleSystem₂_div_ord hF hD]
   have h := AbsoluteGrothendieck.ClassGroupPTorsion.C.val_lt_one_iff (V : AbsoluteGrothendieck.ResiduesAndForms.C.Res.Place k F) f
   rw [h, or_iff_right (fontaineMazurCompatibleSystem₂_ne_zero hF hD)]
-
-theorem fontaineMazurCompatibleSystem₂_const [IsAlgClosed k] (hF : IsFunField k F) {x : F} (hx : IsDivOf k F x 0) :
-    ∃ c : k, x = algebraMap k F c := PadicSections.K.RC0LowA_const hF hx
-
-theorem fontaineMazurCompatibleSystem₂_zero [IsAlgClosed k] (hF : IsFunField k F) {h : F}
-    (hn : h ∉ Set.range (algebraMap k F)) : ∃ V : HPlace k F, V.1.valuation h < 1 := by
-  let _ := PadicSections.K.RatFuncAlgebra k F hF
-  have _ := PadicSections.K.ratFuncAlgebra_finiteDimensional₂ k F hF
-  have _ := PadicSections.K.ratFuncAlgebra_isScalarTower₂ k F hF
-  have ht : Transcendental k h := fun ha => hn (hF.2.2 h ha)
-  obtain ⟨V, hV⟩ := AbsoluteGrothendieck.ClassGroupPTorsion.C.exists_zero (k := k) (F := F) ht
-  exact ⟨V, hV⟩
-
-theorem fontaineMazurCompatibleSystem₂_interp [IsAlgClosed k] (hF : IsFunField k F) (S : Finset (HPlace k F))
-    (c : HPlace k F → k) : ∃ f : F, ∀ V ∈ S, V.1.valuation (f - algebraMap k F (c V)) < 1 := by
-  let _ := PadicSections.K.RatFuncAlgebra k F hF
-  have _ := PadicSections.K.ratFuncAlgebra_finiteDimensional₂ k F hF
-  have _ := PadicSections.K.ratFuncAlgebra_isScalarTower₂ k F hF
-  obtain ⟨f, hf⟩ := AbsoluteGrothendieck.ClassGroupPTorsion.C.approx (k := k) (F := F) S (fun V => algebraMap k F (c V))
-    (fun _ => 1)
-  refine ⟨f, fun V hV => ?_⟩
-  obtain ⟨-, h2⟩ := hf V hV
-  rw [AbsoluteGrothendieck.ClassGroupPTorsion.C.val_lt_one_iff (V : AbsoluteGrothendieck.ResiduesAndForms.C.Res.Place k F)]
-  exact Or.inr h2.ge
 
 end G
 end PadicSections

@@ -2,7 +2,9 @@ import GaussianModel.SteinbergForms.FilledFibre.GenericFibre.LatticeInverseTrans
 import GaussianModel.SteinbergForms.FilledFibre.Restriction.Main
 import GaussianModel.SteinbergForms.FilledFibre.Ergodic.Main
 import GaussianModel.SteinbergForms.HodgeMetric.GaussUnits.Potential.Main
-import GaussianModel.SteinbergForms.HodgeMetric.Flags.Main
+import GaussianModel.SteinbergForms.HodgeMetric.Flags.Annulus
+import GaussianModel.SteinbergForms.HodgeMetric.Flags.Lelong
+import GaussianModel.SteinbergForms.HodgeMetric.Flags.RemezMeans
 import GaussianModel.SteinbergForms.ArithmeticGroups.SpectralGap
 import GaussianModel.SteinbergForms.Sheets.CircleGenericPoint
 

@@ -12,9 +12,6 @@ variable {p : ℕ} [Fact p.Prime] {r : ℕ} {P : Type} [Group P] [TopologicalSpa
 def CuspidalInertiaGroups : Set (Set P) := insert {1} {H | ∃ i q, H = Set.range fun t => q * S.c i t * q⁻¹}
 def InertiaImage (V : ValuationSubring F) : Set P := h '' {s | ∀ x ∈ V, V.valuation (s.1 x - x) < 1}
 variable {S} (u : Subgroup P → Cusp₂ S → k) (w : Subgroup P → F)
-def IsLayerCoordinate (O : Subgroup P) (x : F) (v : Cusp₂ S → k) : Prop := M ≤ k⟮x⟯ ∧ (∀ s, h s ∈ O ↔ s.1 x = x) ∧ ∀ V a, IsPlaceTrivialOnConstants k V → InertiaImage h V = Set.range a.1 → V.valuation (x - algebraMap k F (v a)) < 1
-def Og (γ : RingAut F) (g : k → k) : Prop := ∀ c, γ (algebraMap k F c) = algebraMap k F (g c)
-def ActsByCuspidalAut (γ : RingAut F) (κ : CuspidalAut S) : Prop := (∀ z, γ z ∈ M ↔ z ∈ M) ∧ ∀ s s' : Ge M, (∀ z, s'.1 (γ z) = γ (s.1 z)) → h s' = κ.1.1 (h s)
 end
 def ForAllGenusZeroCurves (T : ∀ (p : ℕ) [Fact p.Prime] (r : ℕ) (P F : Type) [Group P] [TopologicalSpace P] [Field F] [Algebra (PadicAlgCl p) F] (M : IntermediateField (PadicAlgCl p) F), CuspidalExtension.ProPSurfaceGroup p 0 r P → (Ge M →* P) → Prop) : Prop :=
   ForAllGenusZeroSurfaceGroups fun p _ r P _ _ S => ∀ (F : Type) [Field F] [Algebra (PadicAlgCl p) F] [IsAlgClosed F] (M : IntermediateField (PadicAlgCl p) F) C h, p ≠ 2 → IsHyperbolicCurveProGroup p {p} (CuspidalInertiaGroups S) M C h → T p r P F M S h

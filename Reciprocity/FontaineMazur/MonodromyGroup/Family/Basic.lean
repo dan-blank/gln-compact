@@ -300,9 +300,6 @@ theorem of_approx [IsRange l] (h : ∀ ε > (0 : ℝ), ∃ B : ℝ → E.Sub, Al
   have ⟨_, h, near⟩ := h ε pos
   ⟨_, h.fine, .of_forall fun _ => near⟩
 
-theorem congr [IsRange l] (h : Algebraic P l 𝓠 A) (eq : A =ᶠ[l] B) : Algebraic P l 𝓠 B :=
-  of_approx fun _ pos => ⟨A, h, eq.mono fun _ eq => by simpa [eq] using pos.le⟩
-
 theorem const (h : S.DegGE 0) : Algebraic P l 𝓠 fun _ => S := fun ε pos =>
   ⟨univ, univ_mem, .of_bounds (k := 0) (N := 0) one_pos one_pos (.of_forall fun _ =>
     ⟨by simp [pos.le], .of_degGE (by simpa) pos.le, by simp [pos.le]⟩)⟩

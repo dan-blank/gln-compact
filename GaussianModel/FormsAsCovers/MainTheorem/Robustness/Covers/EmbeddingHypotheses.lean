@@ -39,18 +39,4 @@ variable {P₀ : Type} [Divisors P₀] {d₀ : ℕ} [NeZero d] {X₀ : Summit.Mo
   (R : Robustness.Whole.Rays half Q H) (B : half.AveragingModelData 𝔠.M.X Q) {F : Robustness.Whole.Level → Type} [∀ q, OpField (F q)] [∀ q, Algebra ℚ (F q)] {U : Set (X.self.all.Alg H)}
   {Z : Robustness.Whole.Level → Set (RamanujanBound.Axes.Form (X.self.all.deg H))} {pos : 0 < N} {𝓑 : Finset ℕ} {mem : ∀ t ∈ Finset.Icc 1 N, t * R.k ∈ 𝓑}
 
-set_option maxHeartbeats 800000 in
-def isOdd : letI := B.consts; ∀ (A : Setting (R.scene B F U Z N pos 𝓑 mem) H c T k 𝓣 ε), (∀ i φ, A.coeff.hom i φ = φ) → ∀ t q,
-    Robustness.Whole.IsOdd (Diagonal.flatGroundFieldEmbedding (A.Y' q)) (B.nearlyExactPairing q.1.1) (Robustness.Whole.parts (A.input freeCoverPerm) t q) := fun A same t q =>
-  letI := B.consts
-  let j : UltraPower X.F tripleUltrafilter →ₒ (A.Y' q).flat.Fn := ⟨up _, fun g => (UltraPower.mk_surjective tripleUltrafilter).forall.2 fun f => by
-    rw [UltraPower.smul_mk, up_mk, up_mk]; exact (congrArg mk₃ (funext fun x => map_smul (Transport.ground (A.Y' q)) g (f x))).trans (smul_mk₃ ..).symm, norm_hom _⟩
-  { j := j
-    ρ := A.all freeCoverPerm q
-    eq φ ξ := congrArg (fun φ => A.all freeCoverPerm q (up _ φ) ξ) (same q.1 φ).symm
-    same := up_raise _
-    closed := A.closed _ q
-    injects _ _ _ _ _ _ _ _ _ := (B.weaves q.1.1).pure.isInjects (j := j) (up_mk _)
-    spans b := A.odd freeCoverPerm q freeCoverPerm_smul b t }
-
 end FormsAsCovers.Summit.Robustness.Covers

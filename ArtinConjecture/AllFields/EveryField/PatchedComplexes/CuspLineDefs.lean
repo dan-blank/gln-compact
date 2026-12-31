@@ -22,12 +22,6 @@ def Eig.IsIrr (e : Eig N S Λ) : Prop := ∃ r : ArtinSoluble.MatRep F.G (Fin N)
 def ActsBy {Y : ArtinAllFields.OperatorCalculus.Cx L} {k : ℤ} (V : Submodule L (Y.homology k)) (T : Y ⟶ Y) (θ : L) : Prop :=
   ∀ c ∈ V, (HomologicalComplex.homologyMap T k).hom c = θ • c
 
-structure Datum.Versal (y : Datum N A S) (f : A →+* L) : Prop where
-  regular : IsRegularLocalRing A
-  perfect : ∀ a : A, ∃ b, ¬ IsUnit (a - b ^ p)
-  lift : ∃ u, f u ≠ 0 ∧ ∀ (ι : ℤ_[p] →+* A) (l : Fin N → S.H →* Multiplicative ℤ_[p]) (η s : Tame S → Fin N → A), ∃ d : Derivation ℤ A A,
-    (∀ i h, S.part {v | Gal.Wild v.1} h = h → d (y.δ i h) = u * ι (l i h).toAdd * y.δ i h) ∧ ∀ v i, d (y.η v i) = u * η v i ∧ d (y.s v i) = u * s v i
-
 variable (F) in
 def fixedPrimes : Set F.Prime := Set.range fun P => F.prime (.ofQ p P)
 

@@ -1,4 +1,5 @@
-import GaussianModel.SteinbergForms.Legs.Main
+import GaussianModel.SteinbergForms.Legs.FarPoints.CoordinateSymmetries
+import GaussianModel.SteinbergForms.Legs.Heights.Points.Main
 import GaussianModel.SteinbergForms.Legs.Points.Basic
 import GaussianModel.SteinbergForms.Model.CartanDecomposition
 

@@ -54,20 +54,6 @@ theorem mS_mem_unipotentRadicalSp_iff_rad {l : Fin n → ℤ} {a : GL (Fin n) A}
   · simp [siegelLevi_val]
   · have := h' j i (by simp only [wl, Sum.elim_inr] at e; omega)
     simp only [siegelLevi_val, fromBlocks_apply₂₂, transpose_apply, this, one_apply, Sum.inr.injEq, eq_comm]
-theorem nS_mem_unipotentRadicalSp_wl_iff {l : Fin n → ℤ} {b : Sym n A} : nS b ∈ unipotentRadicalSp (wl l) A ↔ ∀ i j, l i ≤ -l j → b.1 i j = 0 := by
-  rw [mem_unipotentRadicalSp]
-  refine ⟨fun h i j e => by simpa [siegelUnipotent_val] using h (.inl i) (.inr j) e, fun h => ?_⟩
-  rintro (i | i) (j | j) e
-  · simp [siegelUnipotent_val, one_apply]
-  · simpa [siegelUnipotent_val] using h i j e
-  · simp [siegelUnipotent_val]
-  · simp [siegelUnipotent_val, one_apply]
-theorem cols (g : Sp n A) (x y) : ∑ i, g.val (.inl i) x * g.val (.inr i) y - ∑ i, g.val (.inr i) x * g.val (.inl i) y
-    = -Matrix.J (Fin n) A x y := by
-  have := congrFun₂ (SymplecticGroup.mem_iff'.1 g.2) x y
-  rw [← this]
-  simp [mul_apply, Matrix.J, Fintype.sum_sum_type, one_apply]
-  abel
 end ring
 variable {K : Type} [Field K] {n : ℕ}
 theorem ginv {X : Type} [Fintype X] [DecidableEq X] (C : Matrix (Fin n) X K) :
@@ -147,83 +133,4 @@ theorem adapted {U₁ U₃ : Submodule K (Fin n → K)} (h : U₁ ≤ U₃) : �
     simp only [hl0, ← hB] at hi
     split_ifs at hi with h1 h2
     exacts [h (b1 h1), b2 h2, by simp at hi]
-theorem J_zero {l : Fin n → ℤ} (h : ∀ i, 0 ≤ l i ∧ l i ≤ 1) {x y} (hx : wl l x = 1) (hy : 0 ≤ wl l y) :
-    Matrix.J (Fin n) K x y = 0 := by
-  rcases x with x | x <;> rcases y with y | y <;> simp only [wl, Sum.elim_inl, Sum.elim_inr] at hx hy
-  · simp [Matrix.J]
-  · have : x ≠ y := by rintro rfl; omega
-    simp [Matrix.J, this]
-  · have := h x; omega
-  · simp [Matrix.J]
-theorem exists_std (q : Fin n → ℤ) (hq : ∀ i, 0 ≤ q i ∧ q i ≤ 1) (γ : Sp n K) : ∃ a b, ∃ l : Fin n → ℤ,
-    Antitone l ∧ (∀ i, l i = 1 ∨ l i = 0 ∨ l i = -1) ∧ Fil (wl l) (wl q) (mS a * nS b * γ).val := by
-  classical
-  let X := {x // wl q x = 1}
-  let Y := {x // 0 ≤ wl q x}
-  let TX : Sp n K → Matrix (Fin n) X K := fun g => of fun i x => g.val (.inl i) x.1
-  let TY : Sp n K → Matrix (Fin n) Y K := fun g => of fun i x => g.val (.inl i) x.1
-  let BX : Sp n K → Matrix (Fin n) X K := fun g => of fun i x => g.val (.inr i) x.1
-  let BY : Sp n K → Matrix (Fin n) Y K := fun g => of fun i x => g.val (.inr i) x.1
-  have rel : ∀ g : Sp n K, (TX g)ᵀ * BY g = (BX g)ᵀ * TY g := fun g => by
-    ext x y
-    have := cols g x.1 y.1
-    rw [J_zero hq x.2 y.2, neg_zero, sub_eq_zero] at this
-    exact this
-  have relX : (TX γ)ᵀ * BX γ = (BX γ)ᵀ * TX γ := by
-    ext x y
-    exact congrFun₂ (rel γ) x ⟨y.1, by rw [y.2]; simp⟩
-  set A : Matrix _ X K := TX γ
-  set C : Matrix _ X K := BX γ
-  obtain ⟨G, g1, g2⟩ := ginv C
-  let b : Sym n K := ⟨-(A * G + Gᵀ * Aᵀ - Gᵀ * (Aᵀ * C) * G), by
-    change _ᵀ = _
-    simp only [transpose_neg, transpose_sub, transpose_add, transpose_mul, transpose_transpose, relX,
-      Matrix.mul_assoc, add_comm]⟩
-  set g := nS b * γ with hg
-  have gv : g.val = fromBlocks 1 b.1 0 1 * γ.val := rfl
-  have eB : ∀ i x, g.val (.inr i) x = γ.val (.inr i) x := fun i x => by
-    simp [gv, mul_apply, Fintype.sum_sum_type, one_apply]
-  have eT : (TX g) = A + b.1 * C := by
-    ext i x; simp [TX, A, C, BX, gv, mul_apply, Fintype.sum_sum_type, one_apply]
-  have eC : (BX g) = C := by ext i x; exact eB _ _
-  have k1 : (TX g) * G = 0 := by
-    have h1 : G * (C * G) = G := by rw [← Matrix.mul_assoc, g2]
-    simp only [eT, b, Matrix.add_mul, Matrix.neg_mul, Matrix.sub_mul, Matrix.mul_assoc, h1]
-    abel
-  have k2 : (TX g)ᵀ * (BY g) = 0 := by
-    have h1 : TX g = TX g * (1 - G * C) := by
-      rw [Matrix.mul_sub, ← Matrix.mul_assoc, k1]; simp
-    have h2 : C * (1 - G * C) = 0 := by rw [Matrix.mul_sub, ← Matrix.mul_assoc, g1]; simp
-    rw [h1, transpose_mul, Matrix.mul_assoc, rel, eC, ← Matrix.mul_assoc, ← transpose_mul, h2]; simp
-  have k3 : Cᵀ * (TY g) = 0 := by rw [← eC, ← rel, k2]
-  obtain ⟨a, l, h1, h2, h3, h4, h5, h6⟩ := adapted (U₁ := Submodule.span K (Set.range (TX g)ᵀ))
-    (U₃ := LinearMap.ker (Matrix.toLin' Cᵀ)) (Submodule.span_le.2 (by
-      rintro _ ⟨x, rfl⟩
-      exact funext fun z => congrFun₂ k3 z ⟨x.1, by rw [x.2]; simp⟩))
-  refine ⟨a, b, l, h1, h2, fun x y hxy => ?_⟩
-  rw [mul_assoc, ← hg]
-  have hy : wl q y = 1 ∨ wl q y = 0 ∨ wl q y = -1 := by
-    rcases y with y | y <;> simp only [wl, Sum.elim_inl, Sum.elim_inr] <;> have := hq y <;> omega
-  have mv : (mS a * g).val = fromBlocks a.val 0 0 (a⁻¹).valᵀ * g.val := rfl
-  rcases x with i | i <;> simp only [wl, Sum.elim_inl, Sum.elim_inr] at hxy <;> have := h2 i
-  · have e : (mS a * g).val (.inl i) y = (a.val *ᵥ fun k => g.val (.inl k) y) i := by
-      simp [mv, mul_apply, Fintype.sum_sum_type, mulVec, dotProduct]
-    rw [e]
-    rcases hy with hy | hy | hy
-    · exact h3 _ (Submodule.subset_span ⟨⟨y, hy⟩, rfl⟩) i (hy ▸ hxy)
-    · exact h4 _ (funext fun z => congrFun₂ k3 z ⟨y, hy.ge⟩) i (hy ▸ hxy)
-    · change _ < wl q y at hxy; omega
-  · have e : (mS a * g).val (.inr i) y = ∑ k, (a⁻¹).val k i * g.val (.inr k) y := by
-      simp [mv, mul_apply, Fintype.sum_sum_type]
-    rw [e]
-    change _ < wl q y at hxy
-    rcases hy with hy | hy | hy
-    · have := congrFun (h6 i (by omega)) ⟨y, hy⟩
-      simpa [mulVec, dotProduct, C, BX, eB, mul_comm] using this
-    · have m := h5 i (by omega)
-      refine Submodule.span_induction (p := fun v _ => ∑ k, v k * g.val (.inr k) y = 0) ?_ (by simp) ?_ ?_ m
-      · rintro _ ⟨x, rfl⟩; exact congrFun₂ k2 x ⟨y, hy.ge⟩
-      · intro u v _ _ p p'; simp [add_mul, Finset.sum_add_distrib, p, p']
-      · intro c v _ p; simp [mul_assoc, ← Finset.mul_sum, p]
-    · omega
 end EisensteinContinuation.L

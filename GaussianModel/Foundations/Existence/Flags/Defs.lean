@@ -83,12 +83,6 @@ structure Gain (P : α → Prop) (θ : α → ℝ) (a b : ℝ) : Prop where
   le {A} : P A → θ A ≤ b * rk A
   ge {A} : P A → a * (rk (⊤ : α) - rk A) ≤ θ ⊤ - θ A
 
-structure IsHeight (H : α → ℝ≥0∞) : Prop where
-  bot : H ⊥ = 0
-  top : H ⊤ = 0
-  add_le (A B) : H (A ⊔ B) + H (A ⊓ B) ≤ H A + H B
-  lower : LowerSemicontinuous H
-
 def layer (H : α → ℝ≥0∞) (y : Flag α) : ℝ≥0∞ := ∫⁻ s in Ioi 0, H (y s)
 
 variable [MeasurableSpace Ω]

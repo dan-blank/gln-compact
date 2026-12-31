@@ -5,9 +5,22 @@ import Functoriality.SmallRank.Statements.MaassForms.HypothesesAndModel
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.AdelicLift
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.GreenFormula
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.LaplacianCalculus
-import Functoriality.SmallRank.Statements.MaassForms.Main
+import Functoriality.SmallRank.Statements.SymplecticTransfer.ReducedHypotheses02
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.SphericalVectors
-import Functoriality.SmallRank.Assembly.SymplecticTransfer.ReducedHypotheses02
+import Functoriality.SmallRank.PadicGroups.Decompositions.IwasawaIntegration
+import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.KirillovModel
+import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.CompactCoefficientsCuspidal
+import Functoriality.SmallRank.PadicGroups.Decompositions.SymplecticCartan
+import Functoriality.SmallRank.RealGroups.Symplectic.WhittakerFunctions
+import Functoriality.SmallRank.PadicGroups.Decompositions.GindikinKarpelevichPositivity
+import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.DualityAndBounds
+import Functoriality.SmallRank.HarmonicAnalysis.UnitaryRepresentations.PeterWeyl
+import Functoriality.SmallRank.HarmonicAnalysis.UnitaryRepresentations.SchurOrthogonality
+import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SeparationLemma
+import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.PrincipalSeries
+import Functoriality.SmallRank.RealGroups.Symplectic.HarishChandraXi
+import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.HoweDuality
+import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.ConstantTerms
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.ModerateGrowthDecay
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.ResidualImage
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Main02
@@ -25,25 +38,6 @@ import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.Adequa
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.CongruenceSubgroupCharacter
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.TypeAndThorneRelation
-section
-namespace MaassForm.SelbergRamanujanHypotheses
-open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData AutomorphicComparison
-variable {W : AutomorphicData} {R : LLC W} {K n lam v₀} {G : Glob R K n lam v₀}
-theorem five (P : PrintedTransferHypotheses G) (A : AuxiliaryAutomorphicHypotheses G) : WhittakerFunctionals.SymplecticTransferHypotheses G.ψ G.m G.σ0 G.ℒ G.M G.C G.l G.ε :=
-  have ⟨r1, r2, r3, _⟩ := P.real
-  have ⟨g1, g2, g3, g4, g5, g6, g7, g8⟩ := P.glob
-  have ⟨l1, l2, l4, l5⟩ := P.loc
-  have ⟨f1, f2, f3, f4⟩ := A.flath
-  { xi := r1, kFiniteness := r2, hccusp := r3, vol := g1, bdd := A.bdd.1, spec := g2, flath := f1, e2 := g3
-    e4 := f2, e5 := g4, e6 := l1, e7 := l2, ck := A.ck.1, auxiliaryFact := A.ck.2, whD := l4
-    loc := fun v => have ⟨a, b, c, e⟩ := l5 v; ⟨a, b, c, (A.bern v).1, (A.bern v).2, e⟩
-    lbasic := P.fac.1, eps := g7, gam := P.fac.2, specL := g5, four := g6, flath_levi := f3
-    bddL := A.bdd.2, whU := A.wh.1, flath_semilocal := f4, whR := A.wh.2, rs := A.rs, admL := g8 }
-theorem inputsA (hn : 1 ≤ n) (P : PrintedTransferHypotheses G) (A : AuxiliaryAutomorphicHypotheses G) : G.Inputs :=
-  have I := five P A
-  ⟨I.ab, I.ext, I.localInputs_of_symplecticTransferHypotheses, I.lbasic, I.eis hn, A.sym, P.real.2.2.2⟩
-end MaassForm.SelbergRamanujanHypotheses
-end
 section
 
 open scoped NumberField Pointwise Matrix
@@ -1687,28 +1681,6 @@ theorem thmB_of_automorphyLiftingInputs (l41 : T.LatticesConnectOverExtension D)
   exact (TensorProductLifting.thmB_of_goodnessAlongCongruences (W := W1 W) H hm h2 (p93 (W := W1 W) H hm h2
     (LocalLiftingRing.propT_of_localLiftsConnect (W := W) hm h2 nt Pb T' O (localLiftsConnectAwayFromResidueChar_of Q I p) :) T.tho12) : (W1 W).SelfDualTotallyRealBaseChange)
 end
-
-open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData AutomorphicComparison MaassForm in
-theorem final_of {D : PH} (Q : LiftingRingHypotheses D) (l41 : T.LatticesConnectOverExtension D) (p : T.LiftsConnectAwayFromEll) (X : TensorProductLifting.Model)
-    (I : ∀ m h h2, HasConcreteFields D (X.W9 m h h2) (X.X m h h2)) (P : LiteratureHypotheses X)
-    (A : SelbergRamanujanHypotheses.Assembled X.toModel) (O : AuxiliaryHypotheses X) :
-    (Selberg ∧ Ramanujan) ∧ SelbergMod ∧ RamanujanMod :=
-  have l11 := GaloisComparison.link11 X.W P.lf P.af O.l11
-  have a := AutomorphicComparison.linkA X.W X.D (fun K n lam v₀ h1 h2 h3 => SelbergRamanujanHypotheses.inputsA (by have := h1.two_le; omega)
-    (have p := P.A K n lam v₀ h1 h2 h3
-      have ⟨g1, g2, g3, g4, g5, g6, g7⟩ := p.glob
-      ⟨p.real, ⟨g1, g2, g3, g4, g5, g6, g7, EisensteinContinuation.N.inAdmL (by have := h1.two_le; omega)
-        (WhittakerFunctionals.inSpecL_of _ g5) (A.A K n lam v₀ h1 h2 h3).bdd.2⟩, p.loc, p.fac⟩)
-    (A.A K n lam v₀ h1 h2 h3)) P.lf P.af P.gf l11
-  have B : SymmetricPowerDeduction.SelfDualPrimeRankBaseChange X.W := GaloisComparison.galoisComparisonImplication_holds X.W fun m hm h2 => ⟨X.W9 m hm h2, ⟨X.C9 m hm h2⟩,
-    thmB_of_automorphyLiftingInputs Q (I m hm h2) l41 p hm h2 P.nt (P.nine m hm h2) (P.nineT m hm h2) (O.nine m hm h2)
-      (GaloisComparison.lem12Nine X.W m _ hm h2 (X.C9 m hm h2) (GaloisComparison.galoisComparisonOfSerre_holds X.W P.gf P.serre))⟩
-  have H : SymmetricPowerDeduction.Hyp X.W := ⟨SymmetricPowerDeduction.main_FieldFacts, P.nt.brauer, P.lf, P.af, P.gf, a.2.1, B, l11,
-    GaloisComparison.galoisComparisonOfSerre_holds X.W P.gf P.serre, a.2.2.2⟩
-  have h : Selberg ∧ Ramanujan :=
-    ⟨selOf X.W X.D A.gl2.2.1 (realDictionaryOfVector_holds X.W X.D P.gl2.1 A.gl2.2.2) (SymmetricPowerDeduction.main_ramanujanSelbergRankTwo H),
-      ramOf' A.gl2.1 P.gl2.2.1 (AutomorphicComparison.ramConc X.D P.gl2.2.2 (SymmetricPowerDeduction.main_C3 H))⟩
-  ⟨h, selbergMod h.1, ramanujanMod h.2⟩
 
 end LocalLiftingRing
 end

@@ -46,10 +46,6 @@ theorem acts_sum_le (oY' : On Zᶜ Y') : v.acts E (Y ⊔ Y') (A ⊔ A') ≤ v.ac
   rw [← v.acts_sup_right e a a' oY oA oA', ← v.acts_sup_right e a' a oY' oA' (by rwa [compl_compl]), sup_comm A']
   exact v.acts_sup_le e (Class.sup _ a a') ..
 
-theorem leaves_sum_le (Y') : v.leaves E (Y ⊔ Y') (A ⊔ A') ≤ v.leaves E Y A * exc ⊤ A' := by
-  rw [leaves, leaves, sub_mul, excess_top_sum_eq_mul oA oA', ← v.acts_sup_right e a a' oY oA oA']
-  exact sub_le_sub_left (v.acts_mono e (Class.sup _ a a') (Class.sup _ a a') le_sup_left le_rfl) _
-
 end
 
 structure IsVariation (p : Ω.Sub Unit → ℝ) : Prop where

@@ -31,16 +31,7 @@ structure Gen (E : Y → α → N → k) (V : Y → β → N → k) (d : κ → 
   cover : ∀ y, ∃ c, φ y (d c) ≠ 0
   hartogs : Hartogs tw d
 
-def IsCombinationOffZero (d : Λ) (Z : Y → ι → k) (f : Y → k) : Prop := ∃ M : ι → Λ, ∀ y, φ y d ≠ 0 → f y = ∑ l, φ y (M l) * Z y l
-
 variable {φ} {d : κ → Λ} {tw : Λ →+* 𝔽}
-
-theorem IsCombinationOffZero.trans {T : Type} [Fintype T] {d} {Z : Y → ι → k} {f} (g : Y → T → k) (a : IsCombinationOffZero φ d g f) (b : ∀ s, IsCombinationOffZero φ d Z (g · s)) : IsCombinationOffZero φ d Z f := by
-  choose F a using a
-  choose M b using b
-  refine ⟨fun l => ∑ s, F s * M s l, fun y n => ?_⟩
-  dsimp only at b
-  simp only [a y n, b _ y n, map_sum, map_mul, mul_sum, sum_mul, mul_assoc]; exact sum_comm
 
 variable {b r : N → Λ} {E : Y → α → N → k} {V : Y → β → N → k} {γ ρ : Y → k} {e : Option α ⊕ Option β ≃ N} [CharZero k] {t w : κ → N → Λ} {n : ℕ} {C : k}
   (hd : ∀ y c, φ y (d c) = φ y (b ⬝ᵥ t c) * φ y (r ⬝ᵥ w c))

@@ -1,4 +1,6 @@
-import AutomorphicForms.UnramifiedPlaces.LocalGroups.GammaFactors
+import AutomorphicForms.UnramifiedPlaces.LocalGroups.LocalLanglandsGroups
+import GaussianModel.FiniteCovers.InfinitePlace.Uniqueness.Main
+import GaussianModel.FiniteCovers.InfinitePlace.LocalGroup
 import AutomorphicForms.UnramifiedPlaces.LocalGroups.OpenSubgroups
 import AutomorphicForms.UnramifiedPlaces.LocalGroups.WeightOne
 

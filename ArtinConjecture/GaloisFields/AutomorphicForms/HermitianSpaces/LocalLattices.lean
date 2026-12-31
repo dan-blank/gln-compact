@@ -34,7 +34,4 @@ def IsRegFn (𝔞 𝔞' : LL w m) (f : (m → w.adicCompletion k) → ℂ) : Pro
 def Stage (𝔞 𝔞' : LL w m) : Set ((m → w.adicCompletion k) → ℂ) :=
   {φ | ∃ c : ℂ, ‖X.ι c‖ = latticeVolumeNorm X w m 𝔞' ∧ IsRegFn X w m 𝔞 𝔞' fun y => φ y / c}
 
-def move (γ : GL m (w.adicCompletion k)) (𝔞 : LL w m) : LL w m :=
-  𝔞.map ((Matrix.toLin' γ.1).restrictScalars (w.adicCompletionIntegers k))
-
 end ArtinGalois.T.Loc

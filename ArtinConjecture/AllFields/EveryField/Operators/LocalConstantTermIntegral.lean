@@ -1,6 +1,9 @@
 import ArtinConjecture.AllFields.EveryField.Operators.ClassicalVectors
 import ArtinConjecture.AllFields.EveryField.Operators.EisensteinDifferentials
-import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelAssembly.Main
+import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.Assembly
+import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelSeparation.Separation
+import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelExtension.Extension
+import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelRetraction.Retraction
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

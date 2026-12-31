@@ -205,9 +205,6 @@ theorem exists_hilbertCompletionVector_weightZero (V : GL2QuotientFiniteVolume F
     simp only [mul_inv_cancel_right] at this
     refine this.symm.trans ?_
     simp only [fy, val _ _ _ hy, hν]
-theorem realDictionaryOfVector_holds : RealDictionaryOfVector := fun _ _ V R v₀ ρ _ lam w hb h0 hn =>
-  let ⟨x, h1, h2⟩ := exists_hilbertCompletionVector_weightZero (V v₀) hb h0 hn
-  R v₀ ρ x lam w h1 h2
 end MaassForm
 end
 end

@@ -18,14 +18,6 @@ theorem Over.carries {L : Lin} [Tensor L] [Complete L] {j : SitedFieldEmbedding 
     obtain ⟨T, m, rfl⟩ := m
     exact ⟨T, 𝓜.frames_eq.ge m, rfl, (one_mul _).symm, by simp [𝓞.pt_eq]⟩
 
-omit [Tensor K] [Complete K] in
-theorem aut_central {φ : Z × Addrˣ} (c : ∀ h, Commute φ.2 h) : (scaling φ).aut = .refl _ :=
-  ContinuousMulEquiv.ext fun g => Subtype.ext <| (Gt.val_conj ..).trans (c _).inv_left.mul_inv_cancel
-
-theorem app_central {φ : Z × Addrˣ} (c : ∀ h, Commute φ.2 h) (ψ) : (scaling φ).app ψ = Z.exp φ.1 • ψ := by
-  ext g
-  rw [Scaling.app_apply, aut_central c, Divisor.smul_apply, max_eq_left (a := Z.exp _) (Real.exp_pos _).le]; rfl
-
 theorem Setting.carries (𝓢 : Setting 𝓜 x) (φ : x.pairs) : Cell.Carries (𝓢.act φ) 𝓢.v 𝓢.v (scaling φ.1) := by
   obtain ⟨g, -, l⟩ := 𝓢.exists_sym φ⁻¹
   have one : (scaling φ.1).scale * (scaling φ⁻¹.1).scale = 1 := by simp [Flow.exp, ← Real.exp_add]

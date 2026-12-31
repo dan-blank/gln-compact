@@ -30,12 +30,6 @@ theorem plateau_peak : ∀ᶠ ψ : Profile G in plateau G t, ψ.peak = t := by
   obtain ⟨g, h⟩ := nonempty_of_measureReal_ne_zero (div_ne_zero_iff.1 n).1
   exact (Divisor.peak_le.2 b.2).antisymm (h.ge.trans (ψ.le_peak g))
 
-theorem tendsto_area_plateau : Tendsto (fun ψ : Profile G => ψ.area / volume.real (tsupport ψ)) (plateau G t) (𝓝 (t ^ 2)) := by
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' (by simpa using tendsto_share_plateau.const_mul (t ^ 2)) tendsto_const_nhds ?_ ?_ <;>
-    filter_upwards [plateau_peak] with ψ h
-  · grw [← mul_div_assoc, ψ.le_area (V := {g | ψ g = t}) (h ▸ ψ.peak_nonneg) fun _ h => h.ge]
-  · exact div_le_of_le_mul₀ measureReal_nonneg (sq_nonneg _) (h ▸ ψ.area_le)
-
 theorem Scaling.tendsto_app_plateau (τ : Scaling G) : Tendsto τ.app (plateau G t) (plateau G (τ.scale * t)) := by
   refine tendsto_plateau (fun V n => ?_) (plateau_bounds.mono fun ψ h g => mul_le_mul_of_nonneg_left (h.2 _) τ.scale_pos.le)
     (tendsto_share_plateau.congr fun ψ => ?_)

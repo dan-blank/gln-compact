@@ -5,7 +5,7 @@ noncomputable section
 open Classical
 
 namespace PadicSections.G.WeilPairingPart01
-open PadicSections.B PadicSections.G.ProLSectionsOverRationals PadicSections.G.ArtinSchreierPicard PadicSections.G.WeilPairingTateCoordinates Matrix
+open PadicSections.B PadicSections.G.ArtinSchreierPicard PadicSections.G.WeilPairingTateCoordinates Matrix
 
 variable {l : ℕ} [hl : Fact l.Prime] {K F : Type} [Field K] [Field F] [Algebra K F]
 variable (hDeg : PadicSections.V.PrincipalDivisorDegreeZero₄.{0}) [IsAlgClosed K] (hF : IsFunField K F) (T : PicardTorsionBasis l K F)

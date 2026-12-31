@@ -1,4 +1,4 @@
-import GaussianModel.QuaternionForms.Threefold.MooreDeterminant
+import Mathlib
 
 noncomputable section
 namespace QuaternionForms.Walls.Circles

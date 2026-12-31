@@ -28,8 +28,6 @@ variable [IsRich Ω]
 
 abbrev moved (g : G) (X : Sys Ω) : Sys Ω := X.map (Surface.Var.Map.act v g).emb.toPPoint
 
-abbrev shifted [v.Pointed] (g : G) : v.variety.Cl →L[ℝ] v.variety.Cl := (Surface.Var.Map.act v g).towerHom.cl
-
 end
 
 end SteinbergRankThree.Picard.Modules

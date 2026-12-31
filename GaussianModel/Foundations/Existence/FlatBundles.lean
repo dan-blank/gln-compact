@@ -44,7 +44,5 @@ theorem self : ∀ᶠ x in cofinite, ρ x x = 1 := ρ.flat.mono fun _ h => by si
 
 def Iso (σ : Flat X G) : Prop := ∃ g, ∀ᶠ x in cofinite, ∀ᶠ y in 𝓝 x, ρ.gauge g x y = σ x y
 
-def Reduces (A : Subgroup G) : Prop := ∃ g, ∀ᶠ x in cofinite, ∀ᶠ y in 𝓝 x, ρ.gauge g x y ∈ A
-
 end Flat
 end GaussianFoundations.Existence

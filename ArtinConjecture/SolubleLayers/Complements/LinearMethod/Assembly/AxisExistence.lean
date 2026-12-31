@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.Part03
+import ArtinConjecture.SolubleLayers.Core.Chain
+import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.DataPropertiesAssembly
 import ArtinConjecture.SolubleLayers.Complements.Main.FamilyHypotheses
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

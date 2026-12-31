@@ -18,10 +18,6 @@ instance (V : Type) (T : ℕ) : Nonempty (Mon V T) := ⟨⟨0, by simp⟩⟩
 instance (V : Type) [Finite V] (T : ℕ) : Group (Mon V T) :=
   haveI : NeZero (card (Mon V T)) := ⟨card_ne_zero⟩
   ((equivFin _).trans ((ZMod.finEquiv (card (Mon V T))).toEquiv.trans Multiplicative.ofAdd)).group
-def evM {V S : Type} [CommRing S] (T : ℕ) (x : Mon V T → V → S) : Matrix (Mon V T) (Mon V T) S :=
-  fun s e => e.1.prod fun v k => x s v ^ k
-def ptM {V : Type} (S : Type) [CommRing S] {T : ℕ} (s : Mon V T) (v : V) : S := (s.1 v : S)
-
 @[ext] structure Aff (R C S : Type) where
   a : Matrix R R S
   b : Matrix R C S
@@ -58,33 +54,6 @@ def tau (C' : Type) (T : ℕ) (h : Aff R C S) : Matrix (Mon (R × (C ⊕ C')) T)
   (e.1.prod fun v k => (∑ r, MvPolynomial.C (h.a v.1 r) * MvPolynomial.X (r, v.2) +
     MvPolynomial.C (Sum.elim (h.b v.1) 0 v.2)) ^ k : MvPolynomial _ S).coeff d.1
 end Aff
-def shift {V S : Type} [CommRing S] (T : ℕ) (b : V → S) : Matrix (Mon V T) (Mon V T) S := fun d e =>
-  (e.1.prod fun v k => (MvPolynomial.X v + MvPolynomial.C (b v)) ^ k : MvPolynomial _ S).coeff d.1
-
-open Aff in
-structure TauProperties (R C C' : Type) [Fintype R] [DecidableEq R] [Fintype C] [Fintype C'] (T : ℕ) : Prop where
-  one : ∀ S [CommRing S], tau C' T (1 : Aff R C S) = 1
-  mul : ∀ {S} [CommRing S] (h k : Aff R C S), tau C' T (h * k) = tau C' T k * tau C' T h
-  map : ∀ {S S'} [CommRing S] [CommRing S'] (f : S →+* S') (h : Aff R C S), tau C' T (Aff.map f h) = (tau C' T h).map f
-  bd : ∀ (h : Aff R C ℂ) (m : ℝ), 1 ≤ m → (∀ r r', ‖h.a r r'‖ ≤ m) → (∀ r c, ‖h.b r c‖ ≤ m) → ∀ d e,
-    ‖tau C' T h d e‖ ≤ ((card R + 1) * m) ^ T
-  ev : ∀ {S} [CommRing S] (h : Aff R C S) (x : Mon (R × (C ⊕ C')) T → R × (C ⊕ C') → S), evM T x * tau C' T h =
-    evM T fun s v => ∑ r, h.a v.1 r * x s (r, v.2) + Sum.elim (h.b v.1) 0 v.2
-  jet : ∀ (n : ℕ) (a : Fin n → Matrix R R ℤ), (∀ i k, a i * a k = 0) → (∀ i r r', |a i r r'| ≤ 1) →
-    ∃ X : (Fin n →₀ ℕ) → Matrix (Mon (R × (C ⊕ C')) T) (Mon (R × (C ⊕ C')) T) ℤ, X 0 = 1 ∧ (∀ d e, X (d + e) = X d * X e) ∧
-      (∀ d, T < d.degree → X d = 0) ∧ (∀ d s s', |X d s s'| ≤ ((n * card R + 1) * (T + 1) : ℕ) ^ T) ∧
-      ∀ α : Fin n → ℂ, tau C' T (lin (1 + ∑ i, α i • intCastMatrix₂ ℂ (a i)) : Aff R C ℂ) =
-        ∑ d : Mon (Fin n) T, (∏ i, α i ^ d.1 i / ((d.1 i).factorial : ℂ)) • intCastMatrix₂ ℂ (X d.1)
-structure ShiftProperties (V : Type) [Fintype V] (T : ℕ) : Prop where
-  card_le : card (Mon V T) ≤ (T + 1) ^ card V ∧ (T + 1) ^ card V ≤ (card V).factorial * card (Mon V T)
-  add : ∀ {S} [CommRing S] (b b' : V → S), shift T (b + b') = shift T b * shift T b' ∧ shift T (0 : V → S) = 1
-  map : ∀ {S S'} [CommRing S] [CommRing S'] (f : S →+* S') (b : V → S), shift T (f ∘ b) = (shift T b).map f
-  bd : ∀ (b : V → ℤ) (m : ℕ), (∀ v, |b v| ≤ m) → ∀ d e, |shift T b d e| ≤ (m + 1) ^ T
-  ev : ∀ {S} [CommRing S] (b : V → S) x, evM T x * shift T b = evM T fun s => x s + b
-  unit : ∀ F [Field F], (∀ k : ℕ, 0 < k → k ≤ T → (k : F) ≠ 0) → IsUnit (evM T (ptM (V := V) F))
-def MonomialMatrixTauStatement : Prop := (∀ (R C C' : Type) [Fintype R] [DecidableEq R] [Fintype C] [Fintype C'] T, TauProperties R C C' T) ∧
-  ∀ V [Fintype V] T, ShiftProperties V T
-
 open Classical in
 def IsNearUniform {Ω Γ : Type} [Fintype Ω] [Fintype Γ] (ε : ℝ) (f : Ω → Γ) : Prop :=
   ∑ a, |((Finset.univ.filter fun ω => f ω = a).card : ℝ) / card Ω - 1 / card Γ| ≤ ε

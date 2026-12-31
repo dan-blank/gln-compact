@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.TowerPoints.ResiduePoints
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.NumberFieldInstance
 
 noncomputable section
 
@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace UnramifiedTowerFamily
 
-open TwoAdicTowerPoints B HR GenusZeroSpecialisation Fin0
+open B HR
 
 def Off {K : Type} [Field K] (S : Set (ValuationSubring K)) (u : ValuationSubring (HE.Cl K)) : Prop :=
   u ≠ ⊤ ∧ HE.below u ∉ S

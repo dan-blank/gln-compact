@@ -22,10 +22,6 @@ structure IsTestOn : Prop extends IsTriClass Q where
 
 variable [IsTriangulated D] [Linear ℚ D] {P : Type*} [Category P] [Preadditive P] [Linear ℚ P] [EssentiallySmall.{0} P]
 
-variable (σ c β) in
-def Realises (F : P ⥤ D) : Prop := ∃ (C : LenCat ℚ) (Φ : P ⥤ C) (_ : Φ.Additive), (∀ i, len (Φ.obj i) = 2 * c * (σ.Z (F.obj i)).re + β (F.obj i)) ∧
-  (∀ {i j} (f : i ⟶ j), σ.Between (-(π / 4)) (π / 4) (cone (F.map f)) → Mono (Φ.map f)) ∧ ∀ W : ShortComplex P, IsTri (F.map W.f) (F.map W.g) → (W.map Φ).ShortExact
-
 end
 
 variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜]

@@ -109,12 +109,6 @@ include built
 theorem IsShort.hasSize {M a w τ δ x} (h : S.IsShort M ν a w τ δ K x) (one : 1 ∈ Icc w τ) : ∃ κ ≤ K, S.HasSize x.src ν κ :=
   h.out.imp fun _ => .imp_right fun k b => by simpa [built.len_lat] using (k.2.2 b 1 one).1
 
-theorem IsBuilt.free : Formed E.S (range D.row) _ (S.U · none) ∧ ∃ κ, S.HasSize none 1 κ := by
-  have sound : S.IsSound := by obtain ⟨B⟩ := built; exact B.isSound
-  refine ⟨by obtain ⟨B⟩ := built; exact B.free, S.k * (c.Y.G (c.Y.Γ S.ω) ⊥).toNNReal, fun b => ?_⟩
-  rw [ENNReal.coe_mul, ENNReal.coe_toNNReal (c.Y.finite _)]
-  simpa [built.len_lat, mul_assoc, mul_comm (D.rank b : ℝ≥0∞)] using sound.len 1 b
-
 variable (has : S.HasSize s ν κ)
 include has
 

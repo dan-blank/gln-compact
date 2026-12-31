@@ -69,13 +69,4 @@ theorem Γ.Periodic.integral_mul_right (h : Periodic f) (a) : ∫ x, f (x * a) �
   rintro ⟨_, γ, rfl⟩ x
   exact (congrArg f (mul_assoc ..)).trans (h γ _)
 
-theorem Γ.lintegral_tsum {f : AllPlacesGroup₂ → ENNReal} (h : Measurable f) : ∫⁻ x, ∑' γ, f (diag γ * x) ∂prob = (volume domain)⁻¹ * ∫⁻ x, f x := by
-  have i : Function.Injective diag := fun a b e => Subtype.ext (Units.ext (matL.injective (congrArg (·.2.1) e)))
-  rw [prob, lintegral_smul_measure, isFundamentalDomain.lintegral_eq_tsum'', ← (MonoidHom.ofInjective i).toEquiv.tsum_eq,
-    MeasureTheory.lintegral_tsum (f := fun γ x => f (diag γ * x)) fun γ => (h.comp (measurable_const_mul _)).aemeasurable]
-  rfl
-
-def Mixing (l : Filter AllPlacesGroup₂) : Prop := ∀ f ψ : AllPlacesGroup₂ → ℝ, Γ.Periodic f → Measurable f → (∃ C, ∀ x, |f x| ≤ C) → Integrable ψ →
-  Tendsto (fun a => ∫ x, f (x * a) * ψ x) l (𝓝 ((∫ x, f x ∂Γ.prob) * ∫ x, ψ x))
-
 end SteinbergRankThree

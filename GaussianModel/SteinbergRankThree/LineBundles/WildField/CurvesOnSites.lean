@@ -89,13 +89,6 @@ structure Stage where
   off {s} (e b) : s ∈ keys → (h s e).emb b ∉ S
   has : 𝒯.HasModels
 
-theorem HasModels.exists_stage (h : 𝒯.HasModels) (A : Finset Site) (c : U.Countable) : ∃ T : 𝒯.Stage, T.keys = A ∧ T.S = U := by
-  have := 𝒯.countable.to_subtype
-  obtain ⟨u, i, o⟩ := Site.exists_new (Option A × ℤˣ × 𝒯.B) c
-  let f (s e) : Curve 𝒯.B := ⟨⟨fun b => u (if m : s ∈ A then some ⟨s, m⟩ else none, e, b), fun _ _ e => by simpa using i e⟩, e⟩
-  have inj {s t e d a b} (m : s ∈ A) (n : t ∈ A) (q : (f s e).emb a = (f t d).emb b) : s = t ∧ e = d := by have := i q; simp_all
-  exact ⟨⟨A, U, c, f, fun _ _ => rfl, inj, fun _ _ _ => o _, h⟩, rfl, rfl⟩
-
 namespace Stage
 
 variable (T : 𝒯.Stage)
@@ -206,9 +199,6 @@ theorem hide_extend (l : J ⊆ I) (o : On U P) (p : On (sites (I \ J))ᶜ P) : T
   rw [this, f.hide_eq m h o, hide_eq (I := J) (k := k) ⟨f.1.mono l, fun c n => f.2 c (l n), Set.inter_subset_left.trans f.3⟩ m
     ⟨fun c n => h.1 c (l n), fun s n => h.2 s ⟨n.1.1, ?_⟩⟩ (On.inter o p)]
   rw [← Finset.union_sdiff_of_subset l, sites_union]; exact not_or.2 ⟨n.2, n.1.2⟩
-
-theorem hide_const (o : On U P) (p : On (sites I)ᶜ P) : T.hide I (P ⊓ I.inf 𝒯.V) π = P ⊓ T.curves.inf 𝒯.V := by
-  rw [f.hide_extend m I.empty_subset o (by simpa), hide_eq (k := 1) ⟨f.1.mono I.empty_subset, by simp, f.3⟩ m (by simp [Hides]) o, perm_one]
 
 theorem image_hide {θ e : Bop K} {ρ} (f' : T.Fits (g • I) (g '' U)) (r : ρ ∈ T.group) (q : ∀ c ∈ I, π (𝒯.key c) = ρ (g (𝒯.key c)))
     (x : Exchanges θ g e (sites I) (U \ sites I)) (t : θ.On T.S) (o : On U (Bop.val e).range) :

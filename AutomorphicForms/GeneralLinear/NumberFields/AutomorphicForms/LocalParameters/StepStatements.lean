@@ -95,8 +95,6 @@ def St_usual : Prop := ∀ (L : Lin) [World L] [Sheaves L] [Places L] [Large L] 
 def St_mean : Prop := ∀ (p : Nat.Primes) (X : Slices (LG p)), (∀ (χ : C(LG p, ℂ)) (M : ℂ → ℂ), FactorOf (WeilGroup.Basic p) χ M → ∃ A B : Multiset ℂ, (∀ z ∈ A + B, z ≠ 0 ∧ ‖z‖ ≤ 1) ∧
     (∀ s : ℂ, 0 < s.re → M s = eulerFactorPolynomial B (((p : ℕ) : ℂ) ^ (-s)) / eulerFactorPolynomial A (((p : ℕ) : ℂ) ^ (-s))) ∧ ∀ k : ℕ+, X.E k χ = FunctorialLifts₂.ps k A - FunctorialLifts₂.ps k B) →
   ∀ (F : C(LG p, ℂ)) d β, IsChar d F → 0 ∉ β → (∀ k : ℕ+, X.E k F = FunctorialLifts₂.ps k β) → Means F β
-def St_model : Prop := St_usual → St_mean → AllWeakTransfers → (∀ (K : Type) [Field K] [NumberField K], Main.Everywhere K ∧
-  ∀ (L : Lin) [World L] [Large L] (Θ : Theta L), Equipped L → ∀ α : Sys K, LanglandsGroupTheory.Represents Θ α ↔ IsWeaklyAutomorphic α) → Nonempty Model
 def St_rules : Prop := ∀ M : Model, M.Rules
 def PlaceMatchingStatement : Prop := ∀ M : Model, M.Rules → M.EmbeddingsMatchPlaces₄
 def ParameterListMatch : Prop := ∀ M : Model, M.Rules → M.EmbeddingsMatchPlaces₄ → M.PlacesHaveEmbeddings

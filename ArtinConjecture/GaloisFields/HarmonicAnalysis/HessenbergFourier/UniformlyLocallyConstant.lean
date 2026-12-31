@@ -14,10 +14,6 @@ variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 instance bK (x : LocalCorrespondence.LF) : BorelSpace x.K := ⟨rfl⟩
 
-example : SecondCountableTopology x.K := inferInstance
-example (S : Type) [Fintype S] : BorelSpace (S → x.K) := inferInstance
-example (S : Type) [Fintype S] : BorelSpace (S → S → x.K) := inferInstance
-
 abbrev muM (D : LocalCorrespondence.Ms x) (n : ℕ) : Measure (Fin n → Fin n → x.K) :=
   Measure.pi fun _ => Measure.pi fun _ => D.dx
 

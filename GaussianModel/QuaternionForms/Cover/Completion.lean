@@ -10,8 +10,6 @@ variable {F L M N E : Type} [VField F] [VField L] [VField M] [VField N] [VField 
 
 def ValuedFieldHom.Spans (j : L →ᵥ N) : Prop := ∀ (x : N) (s : ℝ), ∃ a ∈ ConstSubfield.adjoin (range j), s ≤ v (x - a)
 
-theorem ValuedFieldHom.Dense.spans {j : L →ᵥ N} (h : j.Dense) : j.Spans := fun x s => let ⟨a, l⟩ := h x s; ⟨_, ConstSubfield.subset_adjoin ⟨a, rfl⟩, l⟩
-
 instance Covering.small_adjoin (j : L →ᵥ N) : (ConstSubfield.adjoin (range j)).Small := .of_hom j fun a => ConstSubfield.subset_adjoin ⟨a, rfl⟩
 
 namespace ValuedFieldHom.Spans

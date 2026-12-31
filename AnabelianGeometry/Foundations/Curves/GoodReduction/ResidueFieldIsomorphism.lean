@@ -6,7 +6,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.Adjustment
 import AnabelianGeometry.Foundations.Valuations.GaloisTransitivity.Main
 import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
 import AnabelianGeometry.Foundations.Statements.DigitWordLemma.Defs
-import AnabelianGeometry.Foundations.Combinatorics.DigitWords.Statements
 import AnabelianGeometry.Foundations.Curves.FunctionFieldTransport.RiemannRochGenus
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Main
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.AllClosedFields
@@ -38,7 +37,6 @@ import AnabelianGeometry.Foundations.OrdinaryCovers.KummerCover.ValuationRingExt
 import AnabelianGeometry.Foundations.Valuations.ConstantExtensionPlaces.ExtensionComparison
 import AnabelianGeometry.Foundations.Curves.GoodReduction.Lemmas
 import AnabelianGeometry.Foundations.Curves.PlaceTransport.BaseFieldPlaces
-import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Towers
 import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.FiniteResidueField
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerInstance.AutomorphismDegree
 import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.ConstantField

@@ -78,9 +78,6 @@ namespace IsPBasis
 theorem eq_zero (h : IsPBasis p y) {c : (Fin d → Fin p) → R} (e : ∑ α, c α ^ p * ∏ i, y i ^ (α i : ℕ) = 0) : c = 0 :=
   h.1 (e.trans (by simp [hp.out.ne_zero]))
 
-theorem isReduced (h : IsPBasis p y) : IsReduced R := (isReduced_iff_pow_one_lt p hp.out.one_lt).2 fun a e =>
-  congrFun (h.eq_zero (c := fun _ => a) (by simp [e])) 0
-
 theorem map (h : IsPBasis p y) (e : R ≃+* S) : IsPBasis p fun i => e (y i) := by
   simpa [IsPBasis, Function.comp_def] using e.bijective.comp (h.comp e.symm.bijective.comp_left)
 

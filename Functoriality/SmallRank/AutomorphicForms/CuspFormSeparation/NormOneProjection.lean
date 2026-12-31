@@ -59,8 +59,6 @@ theorem continuous_normOneProjection₂ : Continuous (pj : AdelicGL F S0 (Fin n)
   have : Subtype.val ∘ (pj : AdelicGL F S0 (Fin n) → NormOneAdelicGL F S0 n) = fun a => zA S0 n (-tA a) * a := funext normOneProjection_val
   rw [this]
   exact (continuous_splitCenter.comp continuous_tA.neg).mul continuous_id
-theorem normOneProjection_splitCentre (t : ℝ) : pj (zA (F := F) S0 n t) = 1 := Subtype.ext (by
-  rw [normOneProjection_val, tA_splitCentre, ← splitCenter_add, neg_add_cancel, splitCenter_zero]; rfl)
 theorem ex_coe (φ : NormOneAdelicGL F S0 n → ℂ) (g : NormOneAdelicGL F S0 n) : ex φ g.1 = φ g := by rw [ex, normOneProjection_coe]
 theorem extend_rightTranslate_normOneProjection (φ : NormOneAdelicGL F S0 n → ℂ) (a : AdelicGL F S0 (Fin n)) : ex (rt (pj a) φ) = rt a (ex φ) :=
   funext fun b => by simp [ex, normOneProjection_mul]

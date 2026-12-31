@@ -128,17 +128,12 @@ end
 namespace Lipschitz
 variable {C D : ℝ} {φ : Lat → ℝ} (h : Lipschitz C φ)
 include h
-theorem nonneg : 0 ≤ C := (abs_nonneg _).trans (h.abs_le (1 : G))
 theorem mono (l : C ≤ D) : Lipschitz D φ := ⟨fun Λ => (h.abs_le Λ).trans l, fun g Λ => (h.sub_le g Λ).trans (mul_le_mul_of_nonneg_right l (move_nonneg g))⟩
 theorem continuous : Continuous φ := (QuotientGroup.isQuotientMap_mk Γ).continuous_iff.2 (continuous_iff_continuousAt.2 fun g =>
   tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (g := fun k => C * move (k * g⁻¹)) (fun _ => norm_nonneg _)
     (fun k => by simpa using h.sub_le (k * g⁻¹) g) (Continuous.tendsto' (by fun_prop) _ _ (by simp))))
 theorem memLp (q) : MemLp φ q := .of_bound h.continuous.aestronglyMeasurable C (.of_forall h.abs_le)
 theorem integrable : Integrable φ := memLp_one_iff_integrable.1 (h.memLp 1)
-theorem smul (g : G) : Lipschitz (C * size g ^ 2) (φ <| g • ·) :=
-  ⟨fun Λ => (h.abs_le _).trans (le_mul_of_one_le_right h.nonneg (by nlinarith [two_le_size g])), fun k Λ => by
-    have := (h.sub_le (g * k * g⁻¹) (g • Λ)).trans (mul_le_mul_of_nonneg_left (move_conj_le g k) h.nonneg)
-    simpa [mul_smul, mul_assoc] using this⟩
 end Lipschitz
 
 @[fun_prop] theorem Form.continuous (F : Form) : Continuous F.f := F.lipschitz.choose_spec.continuous

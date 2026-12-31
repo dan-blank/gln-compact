@@ -1,7 +1,8 @@
 import GaussianModel.FormsAsCovers.Cover.ClassField.FiniteDimension
 import GaussianModel.FormsAsCovers.FibrePowers.Points.Fibration
 import GaussianModel.AllRanks.AmbientModel.Existence
-import GaussianModel.MaassForms.TwoLegs.Reciprocity.ClassField.Main
+import GaussianModel.MaassForms.TwoLegs.Reciprocity.ClassField.Conjugation
+import GaussianModel.MaassForms.TwoLegs.Reciprocity.ClassField.ExactFrobenius
 
 noncomputable section
 namespace FormsAsCovers.Cover.ClassField

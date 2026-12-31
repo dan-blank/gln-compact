@@ -44,22 +44,6 @@ theorem Sparse.subsingleton (h : Sparse graphSpread S) (g g' y z) : {δ | Lam.sh
   rw [graphSpread] at l
   simpa using (le_sup_right.trans l).trans this
 
-theorem isSimple_inside (p : 0 < ε) (ψ) : IsSimple (inside ε ψ) := isSimple_below p _
-
-theorem inside_le_lower (p : 0 < ε) (ψ u) : inside ε ψ u ≤ ψ.lower ε u := below_le p _ u
-
-theorem inside_le (p : 0 < ε) (ψ u) : inside ε ψ u ≤ ψ u := (inside_le_lower p ψ u).trans (by simp)
-
-theorem lower_le_inside (p : 0 < ε) (ψ : Profile 𝔾) (u) : ψ.lower (2 * ε) u ≤ inside ε ψ u := by
-  have : max (ψ u - max ε 0) 0 < inside ε ψ u + ε := lt_below_add p (ψ.lower ε) u
-  exact max_le (by grind) ((isSimple_inside p ψ).nonneg u)
-
-theorem support_inside (ε ψ) : support (inside ε ψ) ⊆ support ψ :=
-  support_below.trans fun u h z => h (by simp [z])
-
-theorem isEdge_inside (p : 0 < ε) {ψ : Profile 𝔾} (s : Sparse graphSpread (support ψ)) : IsEdge (inside ε ψ) :=
-  ⟨isSimple_inside p ψ, s.mono le_rfl (support_inside ε ψ)⟩
-
 theorem exists_region_of_gap (R) : ∃ R' ≥ R, ∀ y, ∀ z ∈ region Hs R, gap y z ≠ 1 → y ∈ region Hs R' := by
   obtain ⟨B, h⟩ := exists_spread_le_of_gap
   obtain ⟨n, l⟩ := pow_unbounded_of_one_lt B one_lt_ell

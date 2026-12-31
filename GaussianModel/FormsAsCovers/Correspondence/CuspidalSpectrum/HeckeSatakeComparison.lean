@@ -41,19 +41,4 @@ theorem fixed (u : RamanujanBound.Statement.IsUnramified v fun g => φ (toG g)) 
   have m := mem_congruence.1 m
   simpa only [map_mul, toG_locPart m.1, toG_ofG] using u _ m.2 (ofG g)
 
-theorem hecke_eq (u : Fixed (congruence n {v} 0) φ) : hecke v j φ g = ∑ A ∈ subs j (std _ _ n : LatAt n v), φ (g * toG (matrixAt v A.rep)) := by
-  have same (a b : GL (Fin n) (v.adicCompletion k)) : toG (matrixAt v a) • congruence n {v} 0 = toG (matrixAt v b) • congruence n {v} 0 ↔ a • (std _ _ n : LatAt n v) = b • std _ _ n := by
-    refine (leftCoset_eq_iff (Cong k n {v} 0)).trans (mem_congruence.trans ?_)
-    rw [and_iff_right (mul_mem (inv_mem (mem_At a)) (mem_At b)), RamanujanBound.Cusp.smul_std_eq_iff, QuotientGroup.eq]; simp
-  rw [← finsum_mem_coe_finset, hecke, cosetSum]
-  refine .symm (finsum_mem_eq_of_bijOn (fun A : LatAt n v => toG (matrixAt v A.rep) • congruence n {v} 0)
-    ⟨fun A m => ⟨toG (matrixAt v A.rep), And.intro (mem_At _) (?_ : HasOrder _ v j), rfl⟩, fun A _ B _ e => ?_, ?_⟩ fun A _ => ?_)
-  · rwa [hasOrder_iff, locPart_toG, RamanujanBound.Cusp.comp_matrixAt, RamanujanBound.Lat.rep_smul]
-  · simpa only [RamanujanBound.Lat.rep_smul] using (same ..).1 e
-  · rintro _ ⟨a, m, rfl⟩
-    exact ⟨_, hasOrder_iff.1 m.2, ((same ..).2 RamanujanBound.Lat.rep_smul).trans (by rw [toG_locPart m.1])⟩
-  · generalize toG (matrixAt v A.rep) = a
-    obtain ⟨b, m, e⟩ := Classical.epsilon_spec (p := (· ∈ a • congruence n {v} 0)) ⟨a * 1, 1, (Cong k n _ _).one_mem, rfl⟩
-    exact (u b m _).symm.trans (congrArg φ ((mul_assoc ..).trans (congrArg _ e)))
-
 end FormsAsCovers.Close.Spectrum

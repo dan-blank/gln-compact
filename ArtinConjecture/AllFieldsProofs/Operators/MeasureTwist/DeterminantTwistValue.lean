@@ -1,5 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.IsotypicSum
-import ArtinConjecture.AllFieldsProofs.Operators.DeterminantTwistValue.Basic
+import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.EigenfunctionValue
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section

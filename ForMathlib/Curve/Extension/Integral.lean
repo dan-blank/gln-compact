@@ -1,5 +1,4 @@
 import ForMathlib.Curve.Place
-import ForMathlib.Field.LinearDisjointness.Basic
 import ForMathlib.Valuation.Extension.Basic
 import ForMathlib.Valuation.Basic
 import ForMathlib.Valuation.LocalAt

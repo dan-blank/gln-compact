@@ -27,15 +27,4 @@ theorem exists_var_connected {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G
   exact mem_iInf_of_mem k <| mem_iInf_of_mem T <| mem_iInf_of_mem ψ <| mem_iInf_of_mem (fun i => (e.fits_iff (m i)).1 (f i).2) <|
     mem_iInf_of_mem X <| mem_iInf_of_mem ε <| mem_iInf_of_mem p fun _ h => h _
 
-theorem hasConnectedFamily [Datum] {σ : Scale} {K : Lin} [Tensor K] [ValuedField K] [AdicField σ K] (S : Surface K 𝔾 Lam.Point)
-    (lam : S.frames = Lam.frames K) : HasConnectedFamily S.frames := by
-  obtain ⟨_, ⟨F, -⟩, -⟩ := lam ▸ S.exists_frame one_pos
-  have := Nonempty.intro F
-  choose! T a b using fun w (p : 0 < w) => F.label.exists_framing (div_pos p Lam.rate_pos)
-  refine ⟨fun w => (T w).frame, fun w p => ⟨lam ▸ (T w).frame_mem, by rw [(T w).frame_width, a w p, mul_div_cancel₀ _ Lam.rate_pos.ne']⟩, fun n => ?_⟩
-  obtain ⟨s, h⟩ := Lam.exists_cellKer_eq_bot K F.label.isOpen_window F.label.nonempty n
-  refine ⟨s / Lam.rate, fun w p x => ?_⟩
-  rw [(T w).frame_K, ← (T w).source.sub_sections_inf, show s / Lam.rate * w = s * (T w).w by rw [a w p]; ring, h _ (b w p) _ (T w).pos,
-    (T w).source.sub_bot]
-
 end SteinbergRankThree.Surface

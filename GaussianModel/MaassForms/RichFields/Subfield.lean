@@ -34,9 +34,6 @@ theorem adjoin_le_adjoin (h : ∀ g, k.adjoin B (A g)) : k.adjoin A ≤ k.adjoin
 end
 
 theorem adjoin_comp_le (e : H → G) : (k.adjoin fun h => A (e h)) ≤ k.adjoin A := adjoin_le_adjoin fun _ => k.adjoin_self A _
-theorem adjoin_comp {e : H → G} (o : e.Surjective) : (k.adjoin fun h => A (e h)) = k.adjoin A :=
-  (adjoin_comp_le e).antisymm (adjoin_le_adjoin (o.forall.2 (k.adjoin_self fun h => A (e h))))
-
 theorem adjoin_dense [TopologicalSpace G] {e : H → G} {A : G → Ω.Sub ι} (d : DenseRange e) (c : Continuous A) :
     (k.adjoin fun h => A (e h)) = k.adjoin A :=
   (adjoin_comp_le (A := A) e).antisymm

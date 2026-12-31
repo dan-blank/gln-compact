@@ -14,8 +14,6 @@ theorem Piece.part_eq (p : Piece K) (Y) : p.part e Y = exc (Y ⊓ Fun.map e.emb 
 
 theorem Piece.part_nonneg (p : Piece K) (Y) : 0 ≤ p.part e Y := p.part_eq Y ▸ exc_nonneg ..
 
-theorem Piece.part_mono (p : Piece K) (h : Y ≤ Y') : p.part e Y ≤ p.part e Y' := by rw [part_eq, part_eq]; gcongr
-
 @[simp] theorem total_single : total e Y {p} f = p.part e Y * f p.slope := by simp [total]
 
 @[simp] theorem total_append : total e Y (l + m) f = total e Y l f + total e Y m f := by simp [total]
@@ -29,25 +27,10 @@ theorem total_le (h : ∀ p ∈ l, f p.slope ≤ g p.slope) : total e Y l f ≤ 
 
 theorem total_nonneg (h : ∀ x, 0 ≤ f x) : 0 ≤ total e Y l f := le_of_eq_of_le (by simp [total]) (total_le (f := 0) fun _ _ => h _)
 
-theorem total_mono (h : Y ≤ Y') (z : ∀ x, 0 ≤ f x) : total e Y l f ≤ total e Y' l f :=
-  Multiset.sum_map_le_sum_map _ _ fun p _ => mul_le_mul_of_nonneg_right (p.part_mono h) (z _)
-
 theorem Filters.subsheaf (h : Filters A B l) : K.S.V.Subsheaf A ∧ K.S.V.Subsheaf B ∧ A ≤ B := by
   induction h with
   | single p => exact ⟨p.lower_mem, p.upper_mem, p.le⟩
   | add _ _ a b => exact ⟨a.1, b.2.1, a.2.2.trans b.2.2⟩
-
-theorem Filters.total_one (h : Filters A B l) (Y) : total e Y l (fun _ => 1) = rk (Y ⊓ Fun.map e.emb B) - rk (Y ⊓ Fun.map e.emb A) := by
-  induction h with
-  | single p => simp [Piece.part]
-  | add _ _ a b => rw [total_append, a, b]; ring
-
-theorem Filters.total_sup (h : Filters A B l) (le : Y' ≤ Fun.map e.emb A) : total e (Y' ⊔ Y) l f = total e Y l f := by
-  induction h with
-  | single p =>
-    simp only [total_single, p.part_eq, exc]
-    rw [sup_inf_assoc_of_le _ (le.trans ((Fun.map e.emb).mono p.le)), sup_right_comm, sup_eq_right.2 le, sup_comm]
-  | add h _ a b => rw [total_append, total_append, a le, b (le.trans ((Fun.map e.emb).mono h.subsheaf.2.2))]
 
 def Lie (R : Set Site) (l : Multiset (Piece K)) : Prop := ∀ p ∈ l, On R p.lower ∧ On R p.upper
 
@@ -127,26 +110,5 @@ theorem Filters.mul (h : Filters A ⊤ l) (h' : Filters A' ⊤ l') (o : Lie R l)
       exact ⟨_, f.add g, a.add_left b⟩
   obtain ⟨m, f, i⟩ := all h o
   exact ⟨m, by simpa using f, i.slope, fun S a b => i.lie S (h'.on b).1 a b, i.total⟩
-
-theorem subsheaf_change (e : K.Hom F) (a : K.S.V.Subsheaf A) : F.S.V.Subsheaf (Fun.map e.emb A) :=
-  e.change.toChange_apply A ▸ ⟨e.change.toChange.field a.1, fun i => (e.change.toChange.bdl i a.1).2 (a.2 i)⟩
-
-theorem Filters.degree_le (h : Filters A B l) (y : F.S.V.Subsheaf Y) :
-    dot (1, 0) (F.S.chern (Y ⊓ Fun.map e.emb A)) - dot (1, 0) (F.S.chern (Y ⊓ Fun.map e.emb B)) ≤ total e Y l id := by
-  induction h with
-  | single p =>
-    have a := subsheaf_change e p.lower_mem; have b := Class.inf _ y (subsheaf_change e p.upper_mem); have le := (Fun.map e.emb).mono p.le
-    have s := Slopes.submodular Slopes.nef_one b a
-    rw [inf_assoc, inf_eq_right.2 le] at s
-    rw [total_single, p.part_eq, exc, id]
-    linarith [safe_one e p.lower_mem p.upper_mem p.le p.bound (Class.sup _ b a) le_sup_right (sup_le inf_le_right le)]
-  | add _ _ a b => rw [total_append]; linarith
-
-theorem MeanWall.degree_le {μ X} (h : MeanWall e μ X) : F.S.Fixed X ∧ dot (1, 0) (F.S.cls X) ≤ μ := by
-  obtain ⟨N, A, l, n, f, t, p, rfl⟩ := h
-  have a := subsheaf_change e f.subsheaf.1
-  have d := f.degree_le (e := e) (subsheaf_const n)
-  rw [show Fun.map e.emb (⊤ : (Fun K.k).Sub Unit) = ⊤ by simp, inf_top_eq, Chern.const n, Chern.kernel n a.1, dot_smul_right, dot_zero_right] at d
-  exact ⟨fixed_sys.2 ⟨n, a.1, p, Class.inf _ (subsheaf_const n) a⟩, le_of_mul_le_mul_left (by linarith) p⟩
 
 end SteinbergRankThree.Descent.Walls

@@ -1,8 +1,9 @@
 import Mathlib
 import ZilberPink.ModularCurvesEffective.Statement
-import ZilberPink.ModularCurves.LocalCount.Statements
-import ZilberPink.ModularCurves.AxSchanuel.Statements
-import ZilberPink.ModularCurves.GeneralField.ReductionStatements
+import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfCyclicSubgroup
+import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
+import AbelianVarieties.IsogenyEstimate.Velu.Part02
+import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -14,7 +15,6 @@ open Metric Polynomial ZilberPinkModularCurves
 noncomputable section
 
 def Big (M : ℕ) : Prop := 65536 ≤ M
-def dC (z : ℂ) : ℂ := ModularForm.discriminant (UpperHalfPlane.ofComplex z)
 end
 
 end ModularCurvesEffective

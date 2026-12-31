@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.Definitions.ArchimedeanPlaces
-import Functoriality.Statements.AutomorphicForms.IsobaricSums.Statement
+import Functoriality.Statements.Statements.AutomorphicRepresentations.Defs
 import Functoriality.Statements.Assembly.AdmissibleFields.Clauses
 import Functoriality.Statements.Assembly.AdmissibleFields.Main
 import Functoriality.Statements.Assembly.LocalGlobal.RegularParameters

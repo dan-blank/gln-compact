@@ -117,21 +117,4 @@ theorem eventually_faithful : ∀ᶠ g : GL (Fin n) 𝔸 in 𝓝 1, g ∈ linear
   obtain ⟨M, m, sub⟩ := (mem_nhds_induced ..).1 m
   exact mem_of_superset m fun g i lin t => congrArg Subtype.val (h ⟨g, lin⟩ t (.inl (sub i)))
 
-theorem Trivial.eq_one (t : Trivial L g) (m : g ∈ linearGL n) {u} (ne : u ≠ 0) (fix : g.1 *ᵥ u = u) : g = 1 :=
-  congrArg Subtype.val ((exists_eq_one (L := L)).choose_spec.2 ⟨g, m⟩ t (.inr ⟨u, ne, fix⟩))
-
-theorem Trivial.commute (t : Trivial L g) (m : g ∈ linearGL n) {k} (l : k ∈ linearGL n) : Commute g k := by
-  have key {k} (l : k ∈ linearGL n) (c : 𝔸) (ne : c ≠ 0) (fix : c • k.1 = c • 1) : Commute g k := by
-    refine commutatorElement_eq_one_iff_commute.1 (Trivial.eq_one (L := L) (g := g * k * g⁻¹ * k⁻¹) (fun X => ?_) (by bound) (u := c • 1)
-      (fun z => ne (by simpa using congrFun z 0)) ?_)
-    · rw [← Sht.act_act _ (mul_mem (mul_mem m l) (inv_mem m)) (inv_mem l), ← Sht.act_act _ (mul_mem m l) (inv_mem m), ← Sht.act_act _ m l, t,
-        ← t (Sht.act _ g⁻¹ _)]; simp
-    · have : c • (g * k * g⁻¹ * k⁻¹).1 = c • (k * k⁻¹).1 := by
-        simp only [Units.val_mul, ← smul_mul_assoc]; rw [smul_mul_assoc, ← mul_smul_comm, fix]; simp
-      rw [mulVec_smul, ← smul_mulVec, this]; simp [smul_mulVec]
-  rw [← joinGL_parts k, joinGL_mem_linearGL] at l
-  rw [← joinGL_parts k, show joinGL (realGL k) (finiteGL k) = joinGL (realGL k) 1 * joinGL 1 (finiteGL k) by rw [← joinGL_parts (_ * _)]; simp]
-  refine (key (joinGL_mem_linearGL.2 ⟨l.1, one_mem _⟩) (0, 1) (by simp) ?_).mul_right (key (joinGL_mem_linearGL.2 ⟨one_mem _, l.2⟩) (1, 0) (by simp) ?_) <;>
-    ext i j : 1 <;> by_cases q : i = j <;> simp [joinGL, q, one_apply]
-
 end FormsAsCovers.Blur.Contact

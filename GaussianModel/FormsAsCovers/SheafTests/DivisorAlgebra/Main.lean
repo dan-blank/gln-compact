@@ -124,20 +124,5 @@ theorem exists_polar {s : Set (P → ℝ)} (c : s.Countable) (h : ∀ u ∈ s, I
   replace near u m := near u m S fun v n => k v (Set.mem_biUnion m n)
   exact ⟨⟨U, (near U (.inr (.inl m))).imp fun _ h => ⟨h, pos⟩⟩, near H (.inl rfl), fun u m => ⟨near u (.inr (.inl m)), a u, p u m, near _ (.inr (.inr ⟨u, m, rfl⟩))⟩⟩
 
-theorem exists_algebra_convex_divisors_act {A : Set P} {Y : Space A} (lift : ∀ v ∈ Y.Convex, ∃ u : P → ℝ, IsConvex u ∧ v = u ∘ (↑)) {Q : Sheaves A → Prop} (h : ∀ᶠ T in Y.rich, Q T)
-    (cv : IsConvex U) (pos : 0 < volume (U ⊔ 0)) :
-    ∃ (H : P → ℝ) (t : Set (P → ℝ)), t.Countable ∧ t ⊆ units P ∧ ∀ S : ℕ → Stage K P, (∀ u ∈ t, ∀ᶠ n in late, (S n).Has u) →
-      ∃ big, H ∈ (tower S big).space.Convex ∧ ∀ H' : ((tower S big).space.onSet A).Convex, H'.1 - H ∘ (↑) ∈ ((tower S big).space.onSet A).Convex →
-        ∀ {B : Type} [Ring B] (F : Filtration _ (d + 1) B) (R : Type) [Ring R] [Algebra ℚ R] [RamanujanBound.BigLength R], Q (F.sheaves H' R) := by
-  obtain ⟨s, l, c, q⟩ := Space.exists_countable_of_eventually_rich h
-  choose! f a e using fun v (m : v ∈ s) => lift v (l m)
-  obtain ⟨H, t, c, l, k⟩ := exists_polar (K := K) ((c.image f).insert U) (by grind) (.inl rfl) pos
-  refine ⟨H, t, c, l, fun S m => (k S m).imp fun big => And.imp_right fun k H' b _ _ F R _ _ _ => q _ fun v m => ?_⟩
-  obtain ⟨n, c, p, k⟩ := k _ (.inr ⟨v, m, rfl⟩)
-  rw [e v m]
-  refine F.nef_of_dom R p.le ⟨_, n, rfl⟩ ?_
-  convert add_mem (PointedCone.smul_mem _ p.le b) ⟨_, k, rfl⟩ using 1
-  ext; simp; ring
-
 end Stage
 end FormsAsCovers.Tests

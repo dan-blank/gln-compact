@@ -19,9 +19,4 @@ def Holds : Prop := ∃ (γ : Germs F R) (σ : Z →* Qbar ≃+* Qbar) (T : Equi
 
 end
 
-def Varieties : Prop := (∀ X Y, ∃ (P : Factor) (p : Morphism P X) (q : Morphism P Y), IsProduct p q) ∧
-  ∀ (d c : ℕ) (S : Set (MvPolynomial (Fin (d + c + 1)) ℚ)), GaussianCohomology.Weil.SmoothEquations S c →
-    ∃ (X : Factor) (g : Matrix (Fin (d + c + 1)) X.Var ℤ), X.d = d ∧
-      Set.BijOn (g.map (↑)).mulVec {x : X.Var → Qbar | x ≠ 0 ∧ ∀ f ∈ X.eqs, aeval x f = 0} {x | x ≠ 0 ∧ ∀ f ∈ S, aeval x f = 0}
-
 end GaussianVarieties.Statement

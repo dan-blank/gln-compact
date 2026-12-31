@@ -154,7 +154,6 @@ theorem taylor_mul (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (f * g) = 
 theorem taylor_sub (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (f - g) = taylor z f - taylor z g := ((a.hasTaylor z).sub (b.hasTaylor z)).eq
 theorem taylor_neg (a : IsFn 𝕜 f) (z) : taylor z (-f) = -taylor z f := (a.hasTaylor z).neg.eq
 theorem taylor_smul (a : IsFn 𝕜 f) (c : Cl) (z) : taylor z (c • f) = c • taylor z f := ((a.hasTaylor z).smul c).eq
-theorem taylor_pow (a : IsFn 𝕜 f) (n : ℕ) (z) : taylor z (f ^ n) = taylor z f ^ n := ((a.hasTaylor z).pow n).eq
 theorem taylor_inv (a : IsFn 𝕜 f) (h : f z ≠ 0) : taylor z (fun y => (f y)⁻¹) = (taylor z f)⁻¹ := ((a.hasTaylor z).inv h).eq
 
 theorem taylor_fun_add (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y + g y) = taylor z f + taylor z g := a.taylor_add b z

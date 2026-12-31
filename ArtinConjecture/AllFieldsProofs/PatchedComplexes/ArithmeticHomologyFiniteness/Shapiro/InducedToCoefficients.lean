@@ -57,8 +57,6 @@ def ρV (g : GA K N) : Representation R (lvl X S J H g) (V p S J W g) where
 
 abbrev LevelCoefficientRep₂ (g : GA K N) : Rep.{0} R (lvl X S J H g) := Rep.of (ρV X W H g)
 
-example [IsNoetherianRing R] [Module.Finite R W] (g : GA K N) : Module.Finite R (V p S J W g) := inferInstance
-
 variable (p S J) in
 def fv (g : GA K N) (v : W) : GA K N → W := fun a =>
   if hx : g⁻¹ * a ∈ LevelMulCongruenceOff p S J then W.ρ ⟨part S (g⁻¹ * a), hx.1⟩⁻¹ v else 0

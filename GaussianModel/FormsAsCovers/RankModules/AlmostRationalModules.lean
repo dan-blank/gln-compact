@@ -8,12 +8,6 @@ open FormsAsCovers.Tuples.Stable (exc_img_img_le)
 
 variable {k V : Lin} [Ranked V] {θ : ℝ} {ℓ : k.Sub Unit → V.Sub Unit}
 
-structure NearMap [Ranked k] (ℓ : k.Sub Unit → V.Sub Unit) (θ : ℝ) : Prop where
-  rank (X) : |rk (ℓ X) - rk X| ≤ θ
-  excessMapLeAdd (X Y) : exc (ℓ X) (ℓ Y) ≤ exc X Y + θ
-  sup (X Y) : dist (ℓ (X ⊔ Y)) (ℓ X ⊔ ℓ Y) ≤ θ
-  inf (X Y) : dist (ℓ (X ⊓ Y)) (ℓ X ⊓ ℓ Y) ≤ θ
-
 namespace NearMap
 
 variable [Tensor k] [Complete k] [Products k] {ι : Type} {K : Kron k ι} {Y : k.Sub Unit}

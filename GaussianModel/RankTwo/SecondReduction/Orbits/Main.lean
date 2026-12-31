@@ -3,15 +3,6 @@ import GaussianModel.RankTwo.SecondReduction.Orbits.Galois.ExtensionOfValuations
 import GaussianModel.RankTwo.SecondReduction.Orbits.LargePrime.AngleSeparation.Main
 import GaussianModel.RankTwo.Points.RandomPoints.Sequences
 
-namespace RankTwoForms.Integers
-
-instance : HasLeaves := ⟨fun h w => h.exists_galois.mono fun c e u E l jets =>
-  have ⟨N, g, p, v⟩ := e u E l jets
-  have j i m x := g.le (jets i m x)
-  ⟨N, g, p, h.steps.mono (l.trans g.le), j, v, w c u N (l.trans g.le) j v⟩⟩
-
-end RankTwoForms.Integers
-
 namespace RankTwoForms.Points.Far
 open GaussianFoundations GaussianFoundations.Galois Maass Planes
 

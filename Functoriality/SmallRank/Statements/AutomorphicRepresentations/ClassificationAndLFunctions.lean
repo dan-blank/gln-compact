@@ -41,14 +41,6 @@ structure CyclicExtensionNormCharacter (k k' : Fld) [NumberField k] [NumberField
   fix : ∀ a : k', σ a = a ↔ (a : Qb) ∈ k
   ord : orderOf σ = d
   ker : ∀ a, η.χ a = 1 ↔ ∃ u, ∃ b ∈ NmI k k', a = WeilDeligneTheory.principalIdele₄ k u * b
-def IsLocalConstituentOfInduced {K : Type} [Field K] [NumberField K] {n m : ℕ} (β : SymplecticTransfer.Blocks n) (o : ∀ i, Fin m ≃o β.B i)
-    (Pi : Fin β.r → Cusp K (Fin m)) (w : AdelicSymplecticBasics.Pl K) (τ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin n) w)) : Prop :=
-  τ.Good ∧ AutomorphicComparison.IsSubquotientRep (AutomorphicComparison.ParabolicInducedSpace β (fun i => reidx (o i).symm.toEquiv ((Pi i).loc w)) 0) τ
-def LiftInd {k k' : Fld} [NumberField k] [NumberField k'] {n m r : ℕ} (π : Cusp k (Fin n))
-    (Pi : Fin r → Cusp k' (Fin m)) : Prop := ∃ (β : SymplecticTransfer.Blocks n) (h : β.r = r) (o : ∀ i, Fin m ≃o β.B i)
-  (B : Finset ℕ), ∀ P hP, Off B P → ∃ (t t' : Fin n → ℂ) (τ : _),
-    IsLocalConstituentOfInduced β o (fun i => Pi (i.cast h)) (ptk k' P hP).v τ ∧
-    HeckeM (π.loc (ptk k P hP).v) t ∧ HeckeM τ t' ∧ (ms t).map (· ^ relativeResidueDegree₂ k k' P) = ms t'
 end AutomorphicRepresentationsGL
 end
 end

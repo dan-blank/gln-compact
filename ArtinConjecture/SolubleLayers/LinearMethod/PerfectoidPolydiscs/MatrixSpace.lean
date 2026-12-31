@@ -40,6 +40,5 @@ def vec (w : Emb p K → ℤ) (φ : AlexanderSpanierDeRhamCochain p (Hol (Matrix
   Classical.epsilon fun α => ∀ᶠ ε in 𝓝[>] 0, polar (MatrixDisc F N) (AlexanderSpanierDeRhamCochain.var (tensorMatrixCoeff F 𝒱 u v) * AlexanderSpanierDeRhamCochain.inv ε (denom F 𝒱 w) * φ) = α
 
 def AllPos (m : ℤ) (χ : Kˣ →ₜ* ℂ_[p]ˣ) : Prop := IsAlg χ ∧ ∀ σ, 1 ≤ m + integerWeights χ σ
-def prime (χ : Kˣ →ₜ* ℂ_[p]ˣ) : Kˣ →ₜ* ℂ_[p]ˣ := χ * algHom fun _ => high 𝒱
 def weightFactorial (s : Bool) (χ : Kˣ →ₜ* ℂ_[p]ˣ) : ℕ := ∏ i, 𝒱.fact (integerWeights χ (F.emb (s, i)))
 end ArtinSoluble.L.BerkovichSpaces

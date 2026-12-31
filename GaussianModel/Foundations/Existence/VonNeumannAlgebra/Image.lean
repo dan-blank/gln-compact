@@ -81,8 +81,6 @@ theorem push_push (g : Matrix μ κ N) (f : Matrix κ ι N) (A) : push g (push f
 @[simp] theorem push_top (f : Matrix ι κ N) : push f ⊤ = image f := by classical simp [push]
 theorem map_eq_push (m : Mat ι κ) (A : (k N).Sub ι) : A.map m = push (m.over N) A := eq_of_forall_ge_iff fun _ => Constants.map_le_iff.trans image_le.symm
 theorem map_image (m : Mat ι μ) (f : Matrix ι κ N) : (image f).map m = image (m.over N * f) := by rw [map_eq_push, push_image]
-theorem image_le_comap {m : Mat ι μ} {A} : image f ≤ A.comap m ↔ image (m.over N * f) ≤ (A : (k N).Sub μ) := by rw [← Lin.Sub.map_le_iff, map_image]
-
 theorem image_le_kernel {g : Matrix μ ι N} : image f ≤ kernel g ↔ g * f = 0 := by
   classical simp [image_le, kernel, proj_image, matrixRangeProjection_proj (isProj_matrixRangeProjection gᴴ).one_sub, Matrix.sub_mul, matrixRangeProjection_mul_eq_zero]
 

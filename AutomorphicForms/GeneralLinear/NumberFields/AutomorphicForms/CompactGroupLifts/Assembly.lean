@@ -1,6 +1,7 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.SliceStatements
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.Statement
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Main
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Induction
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.LiftStatement
 import AutomorphicForms.GeneralLinear.Assembly.Theorems.AllNumberFields
 

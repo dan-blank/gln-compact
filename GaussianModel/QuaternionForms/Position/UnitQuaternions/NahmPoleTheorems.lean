@@ -1,2 +1,0 @@
-import GaussianModel.QuaternionForms.Position.UnitQuaternions.NahmPole
-import GaussianModel.QuaternionForms.Position.UnitQuaternions.Casimir

@@ -128,12 +128,6 @@ theorem range_le : (Bop.val (A.op B f)).range ≤ B.source.space := by rw [← h
 theorem image_sub {N} (l : N ≤ R.pi.sections A.cocycle) : (Bop.val (A.op B f)).image (A.source.sub N) = B.source.sub (N.map (R.pi.times f)) :=
   (A.source.sub_map _ (h.mem A.source.sec_mem) l).symm
 
-theorem image_sub_le (w : IsWeight ρ) (l : ∀ R g, ∀ᶠ i in σ.𝒰, ∀ z ∈ region _ R, ‖f i g z‖₊ * ρ i g z ≤ τ i g z) :
-    (Bop.val (A.op B f)).image (A.sub ρ) ≤ B.sub τ := by
-  refine (h.image_sub inf_le_left).le.trans (B.source.sub_mono (Submodule.map_le_iff_le_comap.2 fun s m => ⟨h.mem m.1, ?_⟩))
-  exact (Submodule.span_le (p := .comap (R.pi.times f) (.span _ {s | R.pi.Le s τ}))).2
-    (fun s (b : R.pi.Le s ρ) => Submodule.mem_span_of_mem (s := {s | R.pi.Le s τ}) (h.le_times b w l)) m.2
-
 theorem image_le (X a) : (Bop.val (A.op B f)).image X ≤ (B.frame a).space := (Lin.Map.image_mono _ le_top).trans (h.range_le.trans (B.space_le a))
 
 theorem image_K_le (a x ψ) : (Bop.val (A.op B f)).image ((A.frame a).K x ψ) ≤ (B.frame a).K x ψ := by

@@ -105,36 +105,4 @@ theorem s_testOf : St_testOf := by
   obtain ⟨β, -, s⟩ := archimedean_converse_aux_one k v ⟨m, hm, φ, h⟩
   exact FunctorialLifts₂.HasSatakeParameterAt.sat ⟨β, s φ (Arcs.LocalZetaIntegralTheory.cl_of hm c h c e) (u v hv)⟩
 
-theorem sep_at [IsGalois ℚ K] {α β : Sys K} {v : Pl K} (h0 : 0 ∉ α v + β v)
-    (h : ∀ e, Chr e → inductionToRat (tw α e) (v.under (𝓞 ℚ)) = inductionToRat (tw β e) (v.under (𝓞 ℚ))) : α v = β v := by
-  obtain ⟨r, μ, hμ, sep⟩ := s_fam s_fg K
-  have gal := Main.Top.separating_hecke_characters_galois_statement ℚ K
-  have up := (Main.Top.numberFieldPlaces_aux_holds ℚ K).2.2
-  have mon : ∀ l : List (Fin r), Chr fun v => (l.map (μ · v)).prod := fun l => by
-    induction l with
-    | nil => exact (allFieldsUnramifiedCharacterRules_holds K).one
-    | cons i l ih => exact (allFieldsUnramifiedCharacterRules_holds K).mul _ _ (hμ i) ih
-  refine vandermonde_moment_uniqueness.2 _ _ h0 fun j hj => ?_
-  obtain ⟨T, hd, hT⟩ := (degs K).fib (v.under (𝓞 ℚ))
-  have hf : ∀ y ∈ T, y.asIdeal.inertiaDeg (𝓞 ℚ) = v.asIdeal.inertiaDeg (𝓞 ℚ) := fun y hy => by
-    obtain ⟨σ, rfl⟩ := gal.trans v y ((hT y).1 hy).symm
-    exact (gal.under σ v).2.1
-  refine sub_eq_zero.1 (Sp.weights T _ hd (fun i y => μ i y ^ j) (fun y => ((α y).map (· ^ j)).sum - ((β y).map (· ^ j)).sum)
-    (fun y hy z hz ne => ?_) (fun l hl => ?_) v ((hT v).2 rfl))
-  · obtain ⟨i, hi⟩ := sep y z ne (by rw [(up y).2, (up z).2, hf y hy, hf z hz, (hT y).1 hy, (hT z).1 hz])
-    refine ⟨i, fun e => hi (isOfFinOrder_iff_pow_eq_one.2 ⟨j, hj, ?_⟩)⟩
-    rw [div_pow, div_eq_one_iff_eq (pow_ne_zero _ (norm_ne_zero_iff.1 (by rw [(allFieldsUnramifiedCharacterRules_holds K).norm _ (hμ i)]; exact one_ne_zero)))]
-    exact e
-  · have e := congrArg (fun c : Multiset ℂ => (c.map (· ^ (v.asIdeal.inertiaDeg (𝓞 ℚ) * j))).sum) (h _ (mon l))
-    simp only [Sp.power _ _ _ T hT _ j (up v).1 hj hf] at e
-    replace e := sub_eq_zero.2 (mul_left_cancel₀ (Nat.cast_ne_zero.2 (up v).1.ne') e)
-    rw [← Finset.sum_sub_distrib] at e
-    refine (Finset.sum_congr rfl fun y _ => ?_).trans e
-    have : (l.map (μ · y ^ j)).prod = (l.map (μ · y)).prod ^ j := by
-      clear hl e
-      induction l with
-      | nil => simp
-      | cons i l ih => simp only [List.map_cons, List.prod_cons, mul_pow, ih]
-    rw [this, sub_mul]
-
 end GeneralLinearForms.NoTransfers

@@ -31,13 +31,6 @@ structure Spot : Prop where
 
 theorem Spot.mono (h : Spot F τ W C L U) (le : C ≤ V) : Spot F τ W V L U := { h with on := h.on.mono fun p l => l.trans_le (le p) }
 
-variable (F Z τ W C L ξ a) in
-structure Tends : Prop where
-  mem (i : ℕ) : ξ i ∈ F.polys
-  slim : ∀ ε > 0, ∀ᶠ i in atTop, ∀ U, Spot F τ W C L U → HasScaleNormBound F Z U (ξ i) a ε
-
-theorem norm_co_le (h : Sized g R) (l) : ‖F.co l g‖ ≤ R * F.K := norm_X_le g.2.one h.pos ⟨_, univ_mem, on_of_mem h.one.1⟩ ⟨_, univ_mem, on_of_mem h.one.2⟩
-
 noncomputable def roots (b : ℂ) : Finset ℂ := Polynomial.nthRootsFinset 4 (b ^ 4)
 
 @[simp] theorem mem_roots {c} : c ∈ roots b ↔ c ^ 4 = b ^ 4 := by simp [roots]
@@ -66,36 +59,7 @@ structure Charted : Prop where
 
 noncomputable def sector (b : ℂ) (V : P → ℝ) : P → ℝ := {p | ∀ k, ∀ x ∈ (A k).Ω, (A k).At p x → ∃ c ∈ roots b, ‖detAt x - c‖ ≤ ‖b‖ / 8}.indicator V
 
-def Lives (b : ℂ) (Γ : P → ℝ) : Prop := ∀ k p, ∀ x ∈ (A k).Ω, (A k).At p x → Γ p ≠ 0 → ∃ c, c ^ 4 = b ^ 4 ∧ ‖detAt x - c‖ ≤ ‖b‖ / 16
-
-variable (Z τ V₀ W ω Δ b G) in
-structure IsSeries : Prop where
-  bound {g : F.coords} {R : ℝ} : OnBase Z g R → Lives A b (F.z * g.1) → ∃ B ≥ 0, ∀ L, Tends F Z τ W V₀ L (poly g <| G ·) B
-  frozen (L : ℕ) : ∀ ε > 0, ∀ᶠ i in atTop, ∀ U, Spot F τ W V₀ L U → ((∀ k, (A k).Escapes F.z U) → ∀ g, F.cls (F.near F.z U) (poly g (G i)) = 0) ∧
-    ∀ k, ∀ x ∈ (A k).Ω, (A k).Converges U x → ∃ Θ v, HasForm (A k) x (m + 1) Θ v ∧
-      (∀ c, c ^ 4 = b ^ 4 → ‖detAt x - c‖ < ‖b‖ / 8 → Size ((A k).short x) (2 * (m + 1)) (v - (ω k x + Δ k c x).1) ε) ∧
-      ∀ {g R}, Sized g R → Lives A b (F.z * g.1) ∨ (∀ᶠ p in U, 0 < sector A b V₀ p) →
-        ‖F.cls (F.near F.z U) (poly g (G i)) - F.co (F.near F.z U) g * F.cls (F.near F.z U) Θ‖ ≤ ε * (R * linearApproxConst m F)
-
 variable {A}
-
-theorem IsSeries.factor (h : IsSeries Z τ V₀ W b A ω Δ G) (L) {ε} (p : 0 < ε) : ∀ᶠ i in atTop, ∀ U, Spot F τ W V₀ L U → ∃ Θ, ∀ {g R}, Sized g R →
-    Lives A b (F.z * g.1) ∨ (∀ᶠ p in U, 0 < sector A b V₀ p) → ‖F.cls (F.near F.z U) (poly g (G i)) - F.co (F.near F.z U) g * Θ‖ ≤ ε * (R * linearApproxConst m F) := by
-  filter_upwards [h.frozen L ε p] with i h U spot
-  by_cases! conv : ∃ k, ∃ x ∈ (A k).Ω, (A k).Converges U x
-  · obtain ⟨k, x, mem, conv⟩ := conv
-    obtain ⟨_, _, -, -, le⟩ := (h U spot).2 k x mem conv
-    exact ⟨_, le⟩
-  exact ⟨0, fun s _ => by have := s.pos; have := linearApproxConst_pos (F := F) (m := m); rw [(h U spot).1 (⟨spot.fin.1, conv ·⟩), mul_zero, sub_zero, norm_zero]; positivity⟩
-
-theorem IsSeries.cross (h : IsSeries Z τ V₀ W b A ω Δ G) (s : Sized g R) (s' : Sized g' R') (lives : Lives A b (F.z * g.1)) (L) {ε} (p : 0 < ε) : ∀ᶠ i in atTop, ∀ U,
-    Spot F τ W V₀ L U → Lives A b (F.z * g'.1) ∨ (∀ᶠ p in U, 0 < sector A b V₀ p) →
-      ‖F.cls (F.near F.z U) (X (F.z * g'.1) * poly g (G i) - X (F.z * g.1) * poly g' (G i))‖ ≤ ε * (2 * R * R' * F.K * linearApproxConst m F) := by
-  filter_upwards [h.factor L p] with i h U spot on
-  obtain ⟨Θ, le⟩ := h U spot
-  convert norm_sub_le_of_le (norm_mul_le_of_le (norm_co_le s' _) (le s (.inl lives))) (norm_mul_le_of_le (norm_co_le s _) (le s' on)) using 1
-  · simp only [map_sub, map_mul, co_apply]; congr 1; ring
-  ring
 
 end Single
 

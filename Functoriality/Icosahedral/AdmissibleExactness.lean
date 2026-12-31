@@ -1,5 +1,7 @@
 import Functoriality.Icosahedral.ProjectiveImageA5
-import Functoriality.Icosahedral.TotallyComplexTemperedness
+import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeTori.GlobalStatement
+import Functoriality.SmallRank.TraceFormula.GL2BaseChangeSpectral.SelfDualFourierStatement
+import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 import Functoriality.SmallRank.Statements.Ramanujan.SatoTate
 import Functoriality.SmallRank.Statements.EllipticCurves.ComplexMultiplicationModularity
 open NumberField Filter MeasureTheory

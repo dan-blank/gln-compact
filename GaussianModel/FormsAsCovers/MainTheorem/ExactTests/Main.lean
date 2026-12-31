@@ -185,12 +185,4 @@ def place (L : ℝ) (p : P) : Positions P k := (L, p)
 
 theorem pulls_place (L : ℝ) : Pulls (place k (P := P) L) := fun _ c => c.2 L
 
-namespace Suite
-variable [NeZero N] {A : TubeFamily N (moved k pr) ε} {V : Positions P k → ℝ} {F : J → _} (S : Suite A V F o κ) (L : ℝ)
-
-omit [IsGauss (Fld n)]
-
-theorem exists_size : ∃ M, ∀ L p υ, |S.H (place k L p, υ)| ≤ M * (Real.exp |L| ^ k * majorant p + |υ|) := (Divisors.exists_le S.convex).imp fun _ h _ _ _ => h _
-
-end Suite
 end FormsAsCovers.Summit.Exact

@@ -1,4 +1,14 @@
-import Reciprocity.AllWeights.Assembly.MainTheorems.AllTheorems
+import Reciprocity.AllWeights.Assembly.MainTheorems.PeriodRingsAndGalois
+import Reciprocity.AllWeights.Assembly.MainTheorems.AllTransferTheorems
+import Functoriality.AdmissibleClasses.StrongArtin.Statement
+import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.Main
+import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.Main
+import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.ExtendedMatrices
+import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.InducedFrame
+import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.PeriodFlag
+import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.GradedPeriods
+import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.PureExtension
+import Reciprocity.LocalLanglands.Compatibility.ExistenceOfDatum
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.SemistablePlaces
 import Results.Fronts.TransfersAndConsequences
 import Reciprocity.FontaineMazur.Conclusions.Parameters

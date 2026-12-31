@@ -1,5 +1,6 @@
 import ArtinConjecture.SolubleLayers.Lagrangians.Statement
-import ArtinConjecture.SolubleLayers.Lagrangians.CentredCoordinates
+import ArtinConjecture.SolubleLayers.Lagrangians.LimitRings
+import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 noncomputable section
 namespace ArtinSoluble.T
 open Filter Ultra Z Iwasawa IsLocalRing
@@ -15,12 +16,7 @@ namespace Setting
 variable (X : Setting B ι Γ)
 instance (J : Finset ι) : IsFiniteZpModule p (X.Tor J) :=
   have := X.zpFinite; have : IsClosed (X.ker J : Set Γ) := Subgroup.isClosed_topologicalClosure _; IsFiniteZpModule.quotient _
-lemma ker_le {H : Type} [CommGroup H] [TopologicalSpace H] [T1Space H] (π : Γ →ₜ* H) {J : Finset ι} (h : ∀ i ∉ J, π (X.τ i) = 1) :
-    X.ker J ≤ π.toMonoidHom.ker :=
-  Subgroup.topologicalClosure_minimal _ ((Subgroup.closure_le _).2 (Set.image_subset_iff.2 h)) (isClosed_singleton.preimage π.continuous)
 variable {X} {Θ : X.Series A} {D D' : Finset ι → Iwasawa A (X.Tor ∅)}
-lemma IsLead.map (h : X.IsLead Θ D) (f : A →+* A') : X.IsLead (fun J => mapCoeff _ f (Θ J)) fun J => mapCoeff _ f (D J) := fun J =>
-  let ⟨a, e, h⟩ := h J; ⟨mapCoeff _ f a, by simp [e], by rw [push_mapCoeff, h]⟩
 end Setting
 
 end ArtinSoluble.T

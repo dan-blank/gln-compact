@@ -251,11 +251,6 @@ theorem generates (diffuse : B.IsDiffuse tripleUltrafilter m (c.ρ m)) (g : ampl
   linarith [Mx.rk_sylvester (Q.map (c.ρ m)) (Z.map (conjugate (θ.map (c.ρ m).toMonoidHom))), Weak.Action.rk_map (conjugate (θ.map (c.ρ m).toMonoidHom)) Z,
     R.le_rk h c m j cv (fun q => sub_le_iff_le_add'.2 (fn q ▸ big q)) k]
 
-theorem fits (diffuse : B.IsDiffuse tripleUltrafilter m (c.ρ m)) {Z : X.Over} [Consts Z.C (Op (c.Λ m).L)] (U : Weak.Under (Op (c.Λ m).L) Z Y) (C : Weak.Conversion Z (Op (c.Λ m).L)) :
-    C.Fits ((action h thick based plain).restrict U) := ⟨fun {a ε} g p => Eventually.frequently <| by
-  filter_upwards [thick.eventually h c a (half_pos p), (ample H).down g, self_mem_nhdsWithin] with θ k low z
-  exact ((generates h thick based plain diffuse low (v := θ • 𝐡) (Divisors.smul_mem (le_of_lt z) H.2) (half_lt_self p) ((k _ low (.inr (sub_add_cancel ..))).2 m) p.le).restrict U).map _⟩
-
 theorem cut (V : c.Cover) (plain : V.cell.IsEven f m) : Weak.Cut (action h thick based plain) ((V.piece m).map od) (moveHom inward) (R.rows h c m) := by
   obtain ⟨lies, top, bot⟩ := V.lies m
   obtain ⟨back, rest⟩ := (exists_back (R.site.trans even)).choose_spec

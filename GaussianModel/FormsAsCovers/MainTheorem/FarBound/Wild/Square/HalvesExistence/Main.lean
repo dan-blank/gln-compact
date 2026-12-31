@@ -88,56 +88,6 @@ theorem exists_wider (good : IsGood P H C A) (S' : Split H' C' B) (Y : B.Places 
   have rat (q) : f.change.hom (Line.rat W.K W.F q) = Line.rat W'.K W'.F q := RingHom.congr_fun (Subsingleton.elim (f.change.hom.toRingHom.comp _) _) q
   rintro (a | ψ) <;> simp [old, new, S.old, S.new, b.left, rat]
 
-variable (Q C) in
-include b in
-set_option maxHeartbeats 800000 in
-theorem eventually_core : ∀ᶠ B in W'.models, ∀ A₀ : W.Atlas, ∀ᶠ A in W.models, ∀ (good : IsGood P H C A) (S C') (good' : IsGood Q H' C' B) (S') (Y : B.Places Q) (π : Q → P)
-    (g : A₀.model.Hom Y.model (· ∘ π)), g.change = f.change → (∀ p ψ, Y.val p (f.exp ψ) = W.val (π p) ψ) → (∃ C > 0, ∀ p, ∃ x, π x = p ∧ Y.weak x ≤ C * Graph.weak p) →
-      (∃ D, IsConvex D ∧ ∃ E ∈ (Halves.rest Y (H'.index i)).cone, majorant ≤ D ∘ π + E) →
-        ∃ c : Core (good.fibred A.places S) (good'.fibred Y S') i π (Halves.rest Y (H'.index i)), c.change = f.change := by
-  obtain ⟨s, span⟩ := (Module.Finite.iff_fg.1 C.chart.finite).map (f.after H.hom).exp.toRatLinearMap
-  filter_upwards [eventually_products Q (H'.index i) f b.rest ((H'.eq i).symm.subst (motive := fun x : Σ 𝓕 : Factor, SitedFieldEmbedding 𝓕.F W'.Ω =>
-      ∀ δ > 0, ∀ R, Variety.Cover.Tiny x.1.H (δ / 2) R → ∃ N, W.𝓚.smallness.TinySet δ N ∧ ofFEmb f.emb '' N = ofFEmb x.2 '' R)
-      fun δ p R h => ⟨_, H.tiny p.le () R h, by rw [← b.factor, ofFEmb_comp, image_image]; rfl⟩),
-    eventually_other Q (H'.index i), eventually_isStable, Counted.eventually_models_pairwise_piece fun _ => C.eventually_base (f.after H.hom), s.eventually_all.2 fun ψ _ => W'.eventually_mem ψ]
-    with B products quot stable base mem A₀
-  obtain ⟨m, pos, mem⟩ := ((eventually_gt_atTop 0).and (s.eventually_all.2 mem)).exists
-  replace mem (ψ : C.V) : f.exp (H.hom.exp ψ) ∈ (B.piece m).V := (span.ge.trans (Submodule.span_le.2 mem)) ⟨ψ, ψ.2, rfl⟩
-  filter_upwards [products, eventually_countable_forall.2 fun m => eventually_countable_forall.2 fun ψ : (A₀.piece m).V => W.eventually_mem ψ]
-    with A products units good S C' good' S' Y π g same val back covers
-  obtain ⟨⟨_, onto, Λ, le, top, apart, Δ, fixed, point⟩, rfl, e : range (emb Λ Y.model.F) = _⟩ := b.exists_wider S good S' Y
-  have gen {a} (m : a ∈ b.gens S) := e.ge (subset_field _ m)
-  have low {a} (m : a ∈ others W'.toSource (H'.index i)) : emb _ W'.F a ∈ range (emb Λ Y.model.F) := e.ge <| map_mem_field _ (fun _ m => subset_field _ <| by
-    obtain ⟨j, h, a, rfl⟩ := mem_iUnion₂.1 m
-    obtain ⟨j, rfl⟩ | o := em (j ∈ range H'.index)
-    · exact .inr (mem_iUnion₂.2 ⟨j, mt (congrArg _) h,
-        (H'.eq j).symm.subst (motive := fun x : Σ 𝓕 : Factor, SitedFieldEmbedding 𝓕.F W'.Ω => ∀ a, emb _ W'.F (ofFEmb x.2 a) ∈ range (H'.f j)) (⟨·, rfl⟩) _⟩)
-    exact .inl (.inl ⟨_, H'.le (H'.lower j o ((range_graph_iff _).2 ⟨_, rfl⟩)), rfl⟩)) m
-  have small : ∀ a, emb (C.Field (f.after H.hom)) W'.F a = f.change.hom (emb (C.Field H.hom) W.F a) :=
-    DFunLike.congr_fun (g := f.change.hom.comp (emb (C.Field H.hom) W.F)) <| Laurent.Generates.ext C.𝒮.generates fun
-      | .inl a => (C.emb_compatibility _ a).trans (.trans (by rw [Source.Hom.after, ofFEmb_comp]; rfl) ((congrArg _ (C.emb_compatibility H.hom a)).trans (f.change_emb _)).symm)
-      | .inr ψ => (C.emb_x _ ψ).trans ((congrArg _ (C.emb_x H.hom ψ)).trans (f.change_x _)).symm
-  refine ⟨⟨⟨f.change, onto, Λ, le, top, apart, Δ, fixed, point⟩, b.change_f, good'.flows Y S' stable, fun {t} p => flow_mem e.le ?_, fun {t} p m φ => ?_, ?_, fun U u ε p => ?_,
-    fun c => Kind.pull_mem g (fun n ψ _ => (units n ψ).mono fun m i => ⟨⟨ψ, i⟩, ?_, rfl⟩) (Kind.mem_all c), back, ?_,
-    ⟨m, ((f.after H.hom).exp.comp C.V.subtype.toAddMonoidHom).codRestrict _ mem, ⟨fun φ => (small _).symm.trans ((congrArg (emb (C.Field (f.after H.hom)) W'.F) (C.x φ)).trans
-      ((C.emb_x _ φ).trans ((B.piece m).x ⟨_, mem φ⟩).symm)), (base 0 m pos mem).congr fun _ => image_congr fun a _ => small a⟩, fun _ _ => val ..⟩, covers⟩, rfl⟩
-  · rintro _ ((⟨a, m, rfl⟩ | ⟨ψ, e : _ = _, rfl⟩) | m) <;> apply gen
-    exacts [.inl (.inl ⟨_, by simpa using H'.stable (t := t) (mod_cast p) _ m, (W'.flow_emb p a).symm⟩), .inl (.inr ⟨_, by simp [map_rat_smul, e], (W'.flow_x p ψ).symm⟩),
-      let ⟨j, h, a, e⟩ := mem_iUnion₂.1 m; .inr (mem_iUnion₂.2 ⟨j, h, _, e ▸ ((good'.flows Y S' stable).factor p j a).symm⟩)]
-  · show W'.flow t (f.change.hom ((A.piece m).chart.x φ)) = f.change.hom ((A.piece m).chart.x (t • φ))
-    simp [(A.piece m).x, W'.flow_x p, map_rat_smul]
-  · rintro _ _ ⟨ψ, z, m, rfl⟩ ε p
-    replace z : (-ψ) (H'.index i) = 0 := by simpa
-    obtain ⟨⟨k, m⟩, u, -, l, r⟩ := And.intro m.exists (W'.monos.inv (other_spec z).1)
-    obtain ⟨j, sys⟩ := ((Model.tendsto_systems (X := Y.model)).1 (quot Y k _ (neg_mem m) z) ε p).exists
-    exact ⟨((W'.x.val_isUnit _).mul (IsUnit.map (emb _ W'.F) ⟨⟨_, _, congrFun l j, congrFun r j⟩, rfl⟩)).unit, sys,
-      by simpa [← mul_assoc, ← AddChar.map_add_eq_mul] using low ((other_spec z).2 j)⟩
-  · exact (products Y _ (tens_range (X := Y.model) (L := Λ)) (fun a m => ⟨low m, fun ψ => (emb Λ Y.model.F).toRingHom.range.mul_mem
-      (gen (.inl (.inr ⟨_, by simp [b.left], rfl⟩))) (low m)⟩) _ u ε p).mono fun _ ⟨_, m, h⟩ => ⟨_, m, h⟩
-  · rw [same]; exact congrArg _ (((A.piece m).x _).trans ((A₀.piece n).x ψ).symm)
-  convert Submodule.sum_mem _ (t := .univ) fun j _ => Kind.sup_mem (val_mem_rest Y (mem ((good.fibred A.places S).box j)) (b.base _)) (zero_mem _) using 1
-  ext p; simp only [Finset.sum_apply, Pi.sup_apply, val]; rfl
-
 end Beside
 
 end FormsAsCovers.Summit.Far.Halves

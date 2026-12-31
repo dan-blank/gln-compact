@@ -20,9 +20,6 @@ structure Ab (M : Fld) (e : Qb →+* ℂ) (ε : ℚ → Qb) (n : Type) [Fintype 
   av : AlgebraicThetaWithGaloisLaw ε θ Φ
   md : ComplexPlaceModel e Ω c ε θ
 
-omit [Fintype n] [DecidableEq n] in
-theorem re_smul (t : ℚ) (a : RationalVectorPair n) : re (t • a) = (t : ℝ) • re a := by ext <;> simp [re]
-
 end ThetaUniformization
 
 end

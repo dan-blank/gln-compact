@@ -44,16 +44,6 @@ variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
 def FixesLineCoordinate (l : ℕ) {n : ℕ} (a : Fin n → Option k') (ph : MarkedLineTower l a ≃+* MarkedLineTower l a) : Prop :=
   ph (tM l a) = tM l a
 
-section Law
-
-variable {K : Type} [Field K]
-
-def InertiaInnerOutside {E : Type} [Group E] (π : E →* HE.GK K) (S : Set (ValuationSubring K)) : Prop :=
-  ∀ s : ValuationSubring (HE.Cl K), s ≠ ⊤ → HE.below s ∉ S → ∀ e : E, HE.InertAt (π e) s →
-    ∃ f ∈ π.ker, ∀ x ∈ π.ker, e * x * e⁻¹ = f * x * f⁻¹
-
-end Law
-
 end HR
 end G
 end PadicSections

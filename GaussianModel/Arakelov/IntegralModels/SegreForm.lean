@@ -32,7 +32,4 @@ structure Segre where
 
 attribute [instance] Segre.linear
 
-variable {𝒳} in
-abbrev Segre.model (S : 𝒳.Segre) : Model S.Z := 𝒳.comap S.inv ⟨_, S.right⟩
-
 end Arakelov.Statement.Model

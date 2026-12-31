@@ -16,40 +16,10 @@ def twist (ρ : Representation C G V) (χ : G →* Cˣ) : Representation C G V w
 
 def characterRep (θ : G →* Cˣ) : Representation C G C := twist (Representation.trivial C G C) θ
 
-noncomputable def detChar (ρ : Representation C G V) : G →* Cˣ :=
-  (LinearMap.det.comp ρ).toHomUnits
-
 def Ind (H : Subgroup G) (θ : H →* Cˣ) : Representation C G (coindV H.subtype (characterRep θ)) :=
   coind H.subtype (characterRep θ)
 
-noncomputable def inducedTwistDet (H : Subgroup G) (θ : H →* Cˣ) :
-    Representation C G (coindV H.subtype (characterRep θ)) := twist (Ind H θ) (detChar (Ind H θ))
-
-def IsInvariantForm (ρ : Representation C G V) (B : LinearMap.BilinForm C V) : Prop :=
-  ∀ g a b, B (ρ g a) (ρ g b) = B a b
-
-def Distinct (I H : Subgroup G) (θ : H →* Cˣ) : Prop :=
-  ∀ w : G, w ∉ H → ∃ a b : H, (a : G) ∈ I ∧ (b : G) = w * a * w⁻¹ ∧ θ a ≠ θ b
-
-def InducedDetTwistProperties (m : ℕ) (I H : Subgroup G) (θ : H →* Cˣ) : Prop :=
-  Module.finrank C (coindV H.subtype (characterRep θ)) = m ∧
-  (inducedTwistDet H θ).IsIrreducible ∧
-  (∃ B, IsInvariantForm (inducedTwistDet H θ) B ∧ B.IsSymm ∧ B.Nondegenerate ∧
-    (∀ B', IsInvariantForm (inducedTwistDet H θ) B' → ∃ c : C, B' = c • B) ∧
-    (∀ B', IsInvariantForm (Ind H θ) B' ↔ IsInvariantForm (inducedTwistDet H θ) B')) ∧
-  (∀ g, LinearMap.det (inducedTwistDet H θ g) = 1) ∧
-  (∀ (V : Type u) [AddCommGroup V] [Module C V] (ρ : Representation C G V) (v : V),
-    Module.finrank C V = m → v ≠ 0 → (∀ h : H, ρ h v = (θ h : C) • v) →
-    Nonempty (ρ.Equiv (Ind H θ))) ∧
-  (∀ (V : Type u) [AddCommGroup V] [Module C V] (ρ : Representation C G V) (v : V)
-    (χ : G →* Cˣ), Module.finrank C V = m → v ≠ 0 →
-    (∀ h : H, (h : G) ∈ I → ρ h v = ((θ h : C) * (χ h : C)) • v) → ρ.IsIrreducible)
-
 end Defs
-
-def Mackey : Prop :=
-  ∀ (C G : Type u) [Field C] [Group G] (m : ℕ) (I H : Subgroup G) [I.Normal] [H.Normal]
-    (θ : H →* Cˣ), Odd m → H.index = m → I ≤ H → θ ^ 2 = 1 → Distinct I H θ → InducedDetTwistProperties m I H θ
 
 structure Dyadic (F Ω W : Type u) [Field F] [Field Ω] [Algebra F Ω] [Group W] (m : ℕ) where
   𝒪 : ValuationSubring Ω
@@ -74,14 +44,5 @@ structure Dyadic (F Ω W : Type u) [Field F] [Field Ω] [Algebra F Ω] [Group W]
   sq : α ^ 2 = 1 + algebraMap F Ω ϖ * x
   inertia : L.fixingSubgroup ≤ ι.range
   frob : ∃ w, ι w ∉ K.fixingSubgroup
-
-def InducedTwistIrreducibleOrthogonal : Prop :=
-  ∀ (F Ω W C : Type u) [Field F] [CharZero F] [Field Ω] [Algebra F Ω] [IsGalois F Ω] [Group W]
-    [Field C] (m : ℕ) (D : Dyadic F Ω W m), m.Prime → Odd m → (2 : C) ≠ 0 →
-    ∃ θ : (D.K.fixingSubgroup.comap D.ι) →* Cˣ,
-      (∀ h : D.K.fixingSubgroup.comap D.ι, (D.ι h D.α = D.α ∧ θ h = 1) ∨ (D.ι h D.α = -D.α ∧ θ h = -1)) ∧
-      (D.K.fixingSubgroup.comap D.ι).index = m ∧
-      Distinct (D.L.fixingSubgroup.comap D.ι) _ θ ∧
-      InducedDetTwistProperties m (D.L.fixingSubgroup.comap D.ι) _ θ
 
 end LiftingRingComputation

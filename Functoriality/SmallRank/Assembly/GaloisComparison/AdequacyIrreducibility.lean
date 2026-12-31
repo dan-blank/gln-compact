@@ -1281,32 +1281,5 @@ theorem irr_of_span {k : Type} [Field k] {m : ℕ} (H : Subgroup (GL (Fin m) k))
   ext a
   simp [Matrix.mulVec, dotProduct, hi]
 
-theorem link92 : AdequacyOfLargeImage := by
-  intro m W J hm h D F K Kt a1 a2 a3 a4 a5 a6 a7 π hπ l _ ι
-  obtain ⟨f, N₀, H, X, hq, hN, hH, hle, hind⟩ := h D F K Kt a1 a2 a3 a4 a5 a6 a7 π hπ l ι
-  have S : ResidualImage.Setting l f m (kl l) := by
-    let _ : Algebra (ZMod l) (kl l) := ZMod.algebra _ _
-    exact ⟨hm, hq, ⟨(IsAlgClosed.lift : GaloisField l (2 * f) →ₐ[ZMod l] kl l).toRingHom⟩⟩
-  have hfN : Finite N₀ := by
-    rcases hN with rfl | rfl
-    · exact S.finite false
-    · obtain ⟨Q, hQ⟩ := S.twistedSpecialUnitaryGroup_one_eq_map_conj
-      have : Finite (ResidualImage.TwistedSpecialUnitaryGroup (iterateFrobenius (kl l) l f) (ResidualImage.antidiagonalOnes m (kl l))) := S.finite true
-      rw [hQ]
-      exact Finite.of_surjective _ (MonoidHom.subgroupMap_surjective _ _)
-  have hfM : Finite (N₀.map (MulAut.conj X).toMonoidHom) :=
-    Finite.of_surjective _ (MonoidHom.subgroupMap_surjective _ _)
-  have hfH : Finite H := by
-    refine (Subgroup.finite_iff_finite_and_finiteIndex
-      ((N₀.map (MulAut.conj X).toMonoidHom).subgroupOf H)).2 ⟨?_, ⟨fun e => hind ?_⟩⟩
-    · exact Finite.of_equiv _ (Subgroup.subgroupOfEquivOfLe hle).symm.toEquiv
-    · rw [Subgroup.relIndex, e]; exact dvd_zero _
-  obtain ⟨h1, h2⟩ := ResidualImage.lemma82 l f m (kl l) S N₀ (hN.imp_right .inl) X H hfH hle hind
-  refine ⟨fun V hV => irr_of_span H h2 V fun g hg v hv => ?_, hH ▸ adequate_of H h1⟩
-  have : g ∈ (H : Set (GL (Fin m) (kl l))) := hg
-  rw [hH] at this
-  obtain ⟨x, hx, rfl⟩ := this
-  exact hV x hx v hv
-
 end GaloisComparison
 end

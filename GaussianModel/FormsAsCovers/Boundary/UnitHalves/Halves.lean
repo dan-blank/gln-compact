@@ -81,7 +81,4 @@ theorem isDiv (φ : Test (Fin n) ℝ) : S.IsDiv (halves c w φ) := by
 
 end Leg
 
-theorem isDiv_earlyHalf (h : HasUnits S.chain) (f : ∀ p, (S.chain p).IsFixed) (hw : 0 < w) (φ) : S.IsDiv (earlyHalf S.chain w φ) :=
-  eq_sub_of_add_eq (earlyHalf_add_mirrorHalf (c := S.chain) (w := w) φ) ▸ .sub (.of_divisor (.of_unit (h.unit φ))) ((Leg.second h f hw).isDiv _)
-
 end FormsAsCovers.Boundary

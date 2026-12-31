@@ -38,9 +38,6 @@ theorem eventually_narrow (h : D ∈ Y.bounded) (p : 0 < t) : ∀ᶠ n : ℕ in 
   (tendsto_natCast_atTop_atTop.eventually_ge_atTop (s / t)).mono fun n l =>
     ball_mono (ball_smul h (by positivity)) (inv_mul_le_of_le_mul₀ n.cast_nonneg p.le ((div_le_iff₀ p).1 l))
 
-theorem Positive.congr (h : Y.Positive D) (e : D.1 = E.1) (k : ∀ v : Y.sphere, D.2 v = E.2 v) : Y.Positive E := ⟨e ▸ h.nonneg, fun ε p =>
-  let ⟨m, a, _, f, _, h⟩ := h.base ε p; ⟨m, a, _, f, _, (h.near (E := m • E) (e' := 0) (by simp [e]) fun v => by simp [k v]).mono (by simp)⟩⟩
-
 def Same (v w : Y.sphere) : Prop := ∃ t : ι → ℂ, (∀ i, ‖t i‖ = 1) ∧ w.1 = t ∘ Y.block * v
 
 variable {v w x : Y.sphere}

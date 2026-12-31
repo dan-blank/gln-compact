@@ -2,7 +2,8 @@ import GaussianModel.SteinbergRankThree.HodgeIndex.FixedSystems.Embeddings
 import GaussianModel.SteinbergRankThree.HodgeIndex.FixedSystems.Mixtures
 import GaussianModel.SteinbergRankThree.HodgeIndex.FixedSystems.Semicontinuity
 import GaussianModel.SteinbergRankThree.HodgeIndex.Volume.BogomolovSubsystems
-import GaussianModel.SteinbergRankThree.HodgeIndex.RiemannTheorem.Main
+import GaussianModel.SteinbergRankThree.HodgeIndex.RiemannTheorem.ExactRoofExistence
+import GaussianModel.SteinbergRankThree.HodgeIndex.RiemannTheorem.MapsFromRoofs
 
 namespace SteinbergRankThree.Hodge.Variety
 open GaussianFoundations Filter Topology

@@ -7,8 +7,6 @@ set_option linter.unusedSectionVars false
 variable {K Q H ι : Type} [Field K] [Fintype Q] [DecidableEq Q] [Fintype ι] [DecidableEq ι] [Fintype H] [DecidableEq H]
   [Group H] {g : Matrix Q Q K} {G : Matrix (Q × H) (Q × H) K}
 
-def IsNotDiagonallySymmetrizable (M : Matrix ι ι K) : Prop := ∀ d : ι → K, (∀ a b, M a b * d b = d a * M b a) → ∀ a, d a = 0
-
 theorem Base.transpose (h : Base g) : Base gᵀ :=
   ⟨fun a b n => h.ne b a n.symm, fun a a' b b' ha hb k => h.minor b b' a a' hb ha (k.trans (mul_comm _ _)),
     fun a b c i j k => (h.cycle a b c i j k).symm⟩

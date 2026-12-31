@@ -35,9 +35,4 @@ variable (A : Set P) {F : Type} [Field F] [Algebra (Qb p) F] {M : IntermediateFi
 variable (X ι) [Pf P]
 def TripodAuxCondition : Prop := ∃ κ : E → P → P, (∀ e q, ActionSendsTo X e q (κ e q)) ∧ SurfaceGroupOuterActions.K.HasWeightsZeroOneAlong p (κ ·.1) Prod.snd (PairsOverPlace X.π.toMonoidHom ι)
 end
-def IsTripodField {p : ℕ} [Fact p.Prime] {g n : ℕ} {K Ω P E : Type} [Field K] [Field Ω] [Algebra K Ω] [Group P] [TopologicalSpace P] [Group E] [TopologicalSpace E] {X : Mx (cy p K Ω) g n P E} {ι} (Y : LocalTripod X ι)
-    {F : Type} [Field F] [Algebra (Qb p) F] (u : F) (r : Ge (IntermediateField.adjoin (Qb p) {u}) →* Y.D) : Prop := (∃ C, SurfaceActionLimitTower.IsHyperbolicCurveProGroup p {p} (CuspGroups₄ Y.T) _ C r) ∧
-  (∃ ζ : ℕ → Qb p, ∀ m, IsPrimitiveRoot (ζ m) (p ^ m) ∧ ∀ (k : Fin 2) y (t : Y.D →* Multiplicative (ZMod (p ^ m))), y ^ p ^ m = u - (k : ℕ) → IsLocallyConstant t → (∀ j : Fin 2, t (Y.c j.castSucc) = ofAdd (if j = k then 1 else 0)) →
-    ∀ s, s.1 y = ζ m ^ (t (r s)).toAdd.val • y) ∧ (∃ (k : IntermediateField ℚ_[p] (Qb p)) (f : AbsoluteGenusZero.N.GaloisGroupOverLine k u →* E), FiniteDimensional ℚ_[p] k ∧ Continuous f ∧ ∀ γ, CurveTowers.ExtendsImageOnConstants ι X.π.toMonoidHom γ.toRingEquiv (f γ) ∧
-      CurveTowers.ActsByRelation r γ.toRingEquiv fun d d' => ActionSendsTo X (f γ) (Y.i d) (Y.i d')) ∧ ∀ (γ : RingAut F) (σ : RingAut (Qb p)), γ u = u → AbsoluteGenusZero.Og γ σ → ∃ κ : AbsoluteGenusZero.CuspidalAut Y.T, AbsoluteGenusZero.ActsByCuspidalAut r γ κ ∧ AbsoluteGenusZero.CuspidalAut.PreservesLayerAndCuspClasses κ ⊤ ∧ κ.1.2.1 = cyclotomicCharacter _ p σ
 end ProPGrothendieck.MotivicMarkedExtensions.G

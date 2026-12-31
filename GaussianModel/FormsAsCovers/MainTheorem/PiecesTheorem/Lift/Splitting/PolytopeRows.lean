@@ -15,12 +15,6 @@ open Transport (Same IsAmple)
 variable {P K : Type} [Divisors P] [OpField K] {d k : ℕ} {X : Summit.Model P d} {Y : X.Over} {H : (convex P).Convex}
   {M : GrMod (Y.all.deg H) (ModuleCat.{0} Kᵐᵒᵖ)} [HasLengths M] {U : GradedSubmodules M} {a b c e h u x z w : Deg H} {δ η : ℝ} {s t : Y.Ring}
 
-variable (M) in
-abbrev mulBy (a b : Deg H) (s : Y.Ring) : M.obj a →ₗ[Kᵐᵒᵖ] M.obj b := (M.act a b (Y.all.of (b - a) s)).hom
-
-variable (M) in
-def IsFirm : Prop := ∀ a, ∀ ε > 0, ∃ e : Deg H, IsConvex e.1 ∧ ∀ s ∈ Y.all.sec e, IsUnit s → dm (mulBy M a (a + e) s).ker ≤ ε
-
 def IsLinear (u : Deg H) : Prop := IsConvex u.1 ∧ IsConvex (-u).1
 
 theorem IsLinear.smul (l : IsLinear u) (r : ℝ) : IsLinear (r • u) := (le_total 0 r).elim (fun p => ⟨convex_smul l.1 p, convex_of (convex_smul l.2 p)⟩)

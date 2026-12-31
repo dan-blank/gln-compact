@@ -84,9 +84,6 @@ theorem eventually_descends {Ω L : Type} [OpField Ω] [OpField L] [Consts Ω X.
   grw [norm_add_le, rank_mul_le_right, norm_le_of_dvd k, show ‖emb Ω X.F (1 - v)‖ = _ from norm_hom (emb Ω X.F).toRingHom _]
   linarith [norm_zero (E := X.F), norm_sub_norm_le 1 u, show ‖(1 : Ω)‖ = 1 by simp]
 
-theorem eventually_small (B : Diagonal.Fibration X) {D} {ε : ℝ} (c : IsConvex D) (z : 0 ≤ D) (p : 0 < ε) :
-    ∀ᶠ f in nearIn (.range (emb B.L X.F)) D, ∃ a ∈ Set.range (emb B.Ω X.F), ‖f - a‖ ≤ ε := eventually_descends c z p (B.descends c)
-
 theorem alike_near {Y : X.Over} {H} {p Q Z : Deg H} {J 𝓣 𝓑 ε} {M : Bool → Y.Mod H} {R} (close : ∀ {D} {ε : ℝ}, IsConvex D → 0 ≤ D → 0 < ε → ∀ᶠ f in nearIn 𝓐' D, ∃ a ∈ 𝓐, ‖f - a‖ ≤ ε)
     (cp : Cvx p) (cZ : Cvx Z) (z : 0 ≤ Z.1)
     (h : Alike p Q Z (fun e => nearIn 𝓐 (e • Z.1)) J 𝓣 𝓑 ε M R) : Alike p Q Z (fun e => nearIn 𝓐' (e • Z.1)) J 𝓣 𝓑 ε M R :=

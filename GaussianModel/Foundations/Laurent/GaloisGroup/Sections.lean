@@ -32,8 +32,6 @@ theorem const_act (x : G) : (const R x).act s = s.map (x • ·) := by simpa [ma
 @[simp] theorem one_act : (1 : Label R G).act s = s := by simp [one_def, const_act]
 theorem act_apart [StandardBorelSpace T] (h : c ⫫ z) (k : s ⫫ z) : c.act s ⫫ z := h.of₂ k (by simp +contextual)
 theorem Commute.act_right (h : P.Commute c) (k : P.Commute s) : P.Commute (c.act s) := (h.pair_right k).map_right
-theorem in_act {S : AddSubgroup R} (cl : IsClosed (S : Set R)) (h : ∀ A B, c A * s B ∈ S) : (c.act s).In S := (in_pair cl h).map
-
 macro_rules | `(tactic| apart_step) => `(tactic| with_reducible apply Label.act_apart)
 
 theorem isAct_iff : c.IsAct s s' ↔ c.Commute s ∧ c.act s = s' := ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩

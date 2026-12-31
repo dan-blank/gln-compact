@@ -21,14 +21,6 @@ def NormalisesGroupAndCusps (g : X.Au) : Prop := (∀ s, g * s * g⁻¹ ∈ A.J 
 def HasEulerRank (r : ℕ) : Prop := ∀ q : ℕ, q.Prime → ∀ k A₁, A.IsCoveringWithSameCusps A₁ → {l : X.Au → ZMod (q ^ k) | A₁.IsHomExtendedByZero (pure 0) l}.ncard = q ^ (k * (r * A₁.J.relIndex A.J + 1))
 def IsHyperbolic₂ : Prop := ∀ q : ℕ, q.Prime → ∃ H, A.IsCoveringGroup H ∧ (H.subgroupOf A.J).Normal ∧ (∃ e, H.relIndex A.J = q ^ e) ∧ ∃ a ∈ A.J, ∃ b ∈ A.J, a * b * a⁻¹ * b⁻¹ ∉ H
 def C4 : Prop := ∃ V : Fin 4 → X.ValuationRings, ∀ i, V i ∈ A.C ∧ ∀ j, ∀ s ∈ A.J, s • V i = V j → i = j
-structure IsHalfIsomorphismGraph (n : ℕ) (R : Subgroup (X.Au × X'.Au)) : Prop where
-  hy : A.IsHyperbolic₂
-  nm : ∀ g ∈ R, A.NormalisesGroupAndCusps g.1 ∧ (X.res g.1 = 1 → g.1 ∈ A.J ∧ g.2 ∈ A'.J)
-  k : ∀ s, (s, 1) ∈ R ↔ s ∈ A.K
-  su : ∀ s ∈ A.J, ∃ s', (s, s') ∈ R
-  sn : Birational₂.IsSubnormalUpToFiniteIndex n (R.map (X.res.comp (MonoidHom.fst _ _)))
-  nr : HyperbolicCurves.HoldsNearIdentity₃ X fun s => (∃ g ∈ R, X.res g.1 = X.res s) → ∃ s', (s, s') ∈ R
-  ct : ∀ y, (∀ k ∈ A'.K, k y = y) → HyperbolicCurves.HoldsNearIdentity₃ X fun s => ∀ s', (s, s') ∈ R → s' y = y
 variable (t : X.Ω) (V : X.ValuationRings) (ρ : Qb p) (b : X.Ω)
 def IsDiscSheet₂ : Prop := Transcendental (Qb p) t ∧ A.J ≤ X.PointwiseFixingSubgroup {t} ∧ X.ev V t = 0 ∧ PadicSimpsonCocycles.IsSheetOverDisc X t ∅ A.J V ρ b ∧ ∀ W ∈ PadicSimpsonCocycles.SheetPlacesOverDisc X t V ρ b, W ∈ A.C → X.ev W t = 0
 def IsKummerClassOnSheet {r : ℕ} [Fact r.Prime] (ζ : ℕ → Qb p) (l : X.Au → ℤ_[r]) (c : ℤ_[r]) (R : ℕ → Qb p → Qb p → Prop) : Prop := A.IsDiscSheet₂ t V ρ b ∧ A.IsPadicClass r l ∧ ∀ m, ∃ y f : X.Ω, y ^ r ^ m = t ^ c.appr m * f ∧ X.ev V f = 1 ∧

@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Refinement.Subquotient.ScaleLevels
+import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Refinement.Subquotient.CellDensity
+import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Refinement.DivisorCondition
 
 set_option backward.isDefEq.respectTransparency false
 

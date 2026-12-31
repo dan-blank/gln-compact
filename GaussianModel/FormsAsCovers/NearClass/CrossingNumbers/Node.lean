@@ -87,35 +87,4 @@ theorem signed_deep (three : 3 ≤ k) (d : z ∈ Y.Div) (n : 0 ≤ z) (big : Bel
   refine sum_congr rfl fun x _ => (move x F f a χ (test.mono fun _ m => m.mono fun p _ => le p)).trans ?_
   congr 2; ext; simp [weigh]
 
-theorem formally_of_deep (dA : A ∈ Y.Div) (nA : 0 ≤ A) (d : z ∈ Y.Div) (n : 0 ≤ z) {B'} (b : B ∈ Y.small .univ Ω) (b' : B' ∈ Y.small .univ Ω)
-    (flat : X B ∈ Y.null (A ⊓ z)) (flat' : X B' ∈ Y.null (A ⊓ z)) : Y.Formally z Ω A fun T F => ∀ a a' t t', T.IsTest (T.LiesOn (A ⊓ z)) a t →
-      T.IsTest (T.LiesOn (A ⊓ z)) a' t' → (∀ F : T.Formal Ω, F.In (T.LiesOn ((A - z) ⊓ z)) → F.signed B t = F.signed B' t') → F.signed B t = F.signed B' t' := by
-  let G (x : Bool) := cond x (A ⊓ z) (A - A ⊓ z)
-  refine ⟨{⟨Bool, inferInstance, G⟩}, Set.countable_singleton _, forall_eq.2 ⟨Bool.forall_bool.2 ⟨⟨sub_mem dA (inf_div dA d), sub_nonneg.2 inf_le_left⟩,
-    inf_div dA d, le_inf nA n⟩, (Fintype.sum_bool G).trans (add_sub_cancel ..)⟩, ?_⟩
-  filter_upwards [eventually_inf dA d, eventually_inf (sub_mem dA d) d, eventually_small b, eventually_small b', eventually_null flat (inf_div dA d),
-    eventually_null flat' (inf_div dA d)] with T inf inf' b b' flat flat' F split a a' t t' test test' deep
-  have q := thick_liesOn (T := T) (A ⊓ z)
-  suffices F.In (T.LiesOn (A ⊓ z)) ∧ F.signed B t = F.signed B' t' from this.2
-  replace split : Formal.Splits z G F := split _ rfl
-  induction split with
-  | @of F x f fz honest =>
-    cases x
-    · have le (p) (q : 0 < G false p) : G false p ≤ (A - z) p := by simp only [G, cond, Pi.sub_apply, Pi.inf_apply] at q ⊢; grind
-      exact ⟨fun _ e b => inf _ ((f e b).mono fun p q => (le p q).trans (sub_le_self _ (n p))) (fz e b), deep F fun _ e b => inf' _ ((f e b).mono le) (fz e b)⟩
-    obtain ⟨M, m, e⟩ := honest (.of_le (le_inf nA n) inf_le_right)
-    have zero {B a t} (b : T.Small Ω B) (flat : T.Null (A ⊓ z) (X B)) (test : T.IsTest (T.LiesOn (A ⊓ z)) a t) : F.signed B t = 0 := by
-      simp only [Formal.signed, LinearMap.sub_apply, Formal.res_apply, e _ b.pos.1 b.pos.2, e _ b.neg.1 b.neg.2, ← res_apply]
-      have := q.op_X_add test.additive m b.div b.neg.1.1
-      rw [add_sub_cancel, flat test m, zero_add] at this
-      rw [q.res_eq_op b.pos.1 test.additive m, q.res_eq_op b.neg.1 test.additive m, this, sub_self]
-    exact ⟨f, (zero b flat test).trans (zero b' flat' test').symm⟩
-  | @ext E F H x _ _ e h =>
-    have on : F.In (T.LiesOn (A ⊓ z)) := fun D d b => q.ext₂ (x D d b) (e.1 d b) (h.1 d b)
-    have add {B a t} (b : T.Small Ω B) (test : T.IsTest (T.LiesOn (A ⊓ z)) a t) : F.signed B t = E.signed B t + H.signed B t := by
-      have {D} (d : T.Eff D ∧ Below D Ω) := q.additive_act test.additive (T.todd D) (x D d.1 d.2) (e.1 d.1 d.2) (on d.1 d.2) (h.1 d.1 d.2)
-      simp only [Formal.signed, LinearMap.sub_apply, Formal.res_apply]
-      linear_combination this b.pos - this b.neg
-    exact ⟨on, by rw [add b test, add b' test', e.2, h.2]⟩
-
 end FormsAsCovers.Near.Cross

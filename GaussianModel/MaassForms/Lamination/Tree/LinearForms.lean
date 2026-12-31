@@ -13,8 +13,6 @@ theorem lin_nonneg : 0 ≤ lin p γ a b := le_max_of_le_right (norm_nonneg _)
 theorem lin_mul : lin p (γ * δ) a b = lin p δ (a * (γ.1 0 0 : ℚ) + b * (γ.1 1 0 : ℚ)) (a * (γ.1 0 1 : ℚ) + b * (γ.1 1 1 : ℚ)) := by
   simp [lin, Matrix.mul_apply]; ring_nf
 
-theorem lin_const_mul (c) : lin p γ (c * a) (c * b) = ‖c‖ * lin p γ a b := by simp [lin, mul_assoc, ← mul_add, mul_max_of_nonneg]
-
 theorem lin_pos_iff : 0 < lin p γ a b ↔ a ≠ 0 ∨ b ≠ 0 := by
   have k {γ : RationalGLUnitDet ℓ} {a b} (h : 0 < lin p γ a b) : a ≠ 0 ∨ b ≠ 0 := by contrapose! h; simp [lin, h]
   have o {a b : ℂ_[ℓ]} (h : a ≠ 0 ∨ b ≠ 0) : 0 < lin p 1 a b := by simpa [lin_one, pow_pos (ell_pos (ℓ := ℓ))]
@@ -23,15 +21,6 @@ theorem lin_pos_iff : 0 < lin p γ a b ↔ a ≠ 0 ∨ b ≠ 0 := by
   exact o (k (γ := γ⁻¹) (by simpa only [← lin_mul, mul_inv_cancel] using o h))
 
 theorem lin_pos (p γ) (h : a ≠ 0 ∨ b ≠ 0) : 0 < lin p γ a b := lin_pos_iff.2 h
-
-theorem lin_mul_of_mem (h : δ ∈ K ℓ p) : lin p (γ * δ) a b = lin p γ a b := by
-  have k (γ) {δ} (h : δ ∈ K ℓ p) : lin p (γ * δ) a b ≤ lin p γ a b := by
-    obtain ⟨A, B, C, D⟩ := mem_K.1 h
-    rw [lin_mul, lin, lin]
-    generalize a * (γ.1 0 0 : ℚ) + _ = u, a * (γ.1 0 1 : ℚ) + _ = v
-    grw [norm_add_le_max (u * _), norm_add_le_max (u * _), max_mul_of_nonneg _ _ (by positivity), norm_mul, norm_mul, norm_mul, norm_mul, mul_assoc ‖v‖, A, B, C, D]
-    simp
-  exact (k γ h).antisymm (by simpa using k (γ * δ) (inv_mem h))
 
 theorem norm_denom_eq_lin (h : z ∈ above ℓ p) : ‖denom γ z‖ = lin p γ 0 1 := by simp [denom, norm_above h, lin]
 
@@ -191,66 +180,4 @@ theorem share_eq (x : ℂ_[ℓ]) (p γ) : share x p γ = logb ℓ (max 1 (ℓ * 
   simp [area]
 
 theorem share_nonneg (x : ℂ_[ℓ]) (p γ) : 0 ≤ share x p γ := share_eq x p γ ▸ logb_nonneg one_lt_ell (le_max_left ..)
-theorem share_of_notMem (h : x ∉ 𝔥 ℓ) : share x p γ = 0 := by simp [share_eq, im_eq_zero h]
-theorem share_mul (h : δ ∈ K ℓ p) : share x p (γ * δ) = share x p γ := by simp only [share_eq, lin_mul_of_mem h]
-
-theorem share_smul_mul : share (γ • x) p (γ * δ) = share x p δ := by
-  by_cases h : x ∈ 𝔥 ℓ
-  swap; · simp [share_of_notMem, h]
-  have n := denom_ne_zero γ h
-  have : ‖denom γ x‖ * lin p (γ * δ) 1 (-(γ • x)) = lin p δ 1 (-x) := by
-    rw [← one_mul (lin p δ ..), ← det_unit γ, lin_mul, ← lin_const_mul, ← lin_const_mul, smul_def h]
-    congr 1 <;> field_simp <;> unfold num denom <;> ring
-  rw [share_eq, share_eq, ← this, im_smul]; ring_nf
-
-open Classical in
-theorem share_edge (e : ‖x‖ = im x) (h : ‖x‖ ∈ Icc (1 : ℝ) ℓ) (p γ) :
-    share x p γ = if γ ∈ K ℓ p then bif p then logb ℓ ‖x‖ else 1 - logb ℓ ‖x‖ else 0 := by
-  have l := one_lt_ell (ℓ := ℓ)
-  obtain ⟨h, h'⟩ := h
-  have n : ‖x‖ ≠ 0 := by positivity
-  split_ifs with m
-  · rw [← one_mul γ, share_mul m, share_eq, lin_one, ← e]
-    cases p
-    · simp [h, sq, mul_div_mul_right _ _ n, one_le_div (one_pos.trans_le h), h', logb_div ell_pos.ne' n, logb_self_eq_one l]
-    · simp [h', h, ← mul_assoc, sq, NeZero.ne ℓ]
-  rw [share_eq, max_eq_left (div_le_one_of_le₀ ?_ (sq_nonneg _)), logb_one]
-  have k (a b : ℚ) : ‖1 * a + -x * b‖ = max (‖(b : ℂ_[ℓ])‖ * ‖x‖) ‖(a : ℂ_[ℓ])‖ := by simpa [add_comm, mul_comm] using norm_linear e (-b) a
-  have L := le_refl (lin p γ 1 (-x))
-  nth_rw 1 [lin] at L
-  simp only [k, max_mul_of_nonneg _ _ (pow_pos (ell_pos (ℓ := ℓ)) _).le, max_le_iff] at L
-  obtain ⟨⟨C, A⟩, D, B⟩ := L
-  have r : (1 : ℝ) ≤ ℓ ^ p.toNat := one_le_pow₀ l.le
-  have R : (ℓ : ℝ) ^ p.toNat ≤ ℓ * ‖x‖ := by grw [← h]; cases p <;> simp [l.le]
-  have X : ‖x‖ ≤ ℓ * ℓ ^ p.toNat := by grw [← r, mul_one, h']
-  simp only [mem_K, not_and_or, not_le] at m
-  rw [← e]
-  obtain m | m | m | m := m
-  · grw [← A, ← ell_le m, X]; linarith
-  · have : ℓ * ℓ ^ p.toNat ≤ ‖(γ.1 0 1 : ℂ_[ℓ])‖ := by
-      simpa [norm_ell] using discrete (ℓ := ℓ) (a := (ℓ ^ p.toNat : ℚ)⁻¹) (b := γ.1 0 1) (by simpa [norm_ell])
-    grw [← B, ← this, X]; linarith
-  · have : ℓ ≤ ‖(γ.1 1 0 : ℂ_[ℓ])‖ * ℓ ^ p.toNat := by simpa [norm_ell] using ell_le (ℓ := ℓ) (q := γ.1 1 0 / ℓ ^ p.toNat) (by simpa [norm_ell])
-    grw [mul_right_comm, ← this] at C
-    grw [← C, R]; linarith
-  · grw [← D, ← ell_le m, R]; linarith
-
-theorem exists_smul_edge (h : x ∈ 𝔥 ℓ) : ∃ γ : RationalGLUnitDet ℓ, ‖γ • x‖ = im (γ • x) ∧ ‖γ • x‖ ∈ Icc (1 : ℝ) ℓ := by
-  have l := one_lt_ell (ℓ := ℓ)
-  obtain ⟨n, a, b⟩ := exists_mem_Ico_zpow (mem_𝔥.1 h) (one_lt_pow₀ l two_ne_zero)
-  obtain ⟨γ, -, e, k⟩ := exists_axis h n
-  rw [← one_le_div (by positivity), ← k] at a
-  rw [zpow_add_one₀ (by positivity), ← div_lt_iff₀' (by positivity), ← k] at b
-  obtain c | c := le_total (im (γ • x)) ℓ
-  · exact ⟨γ, e, e ▸ ⟨a, c⟩⟩
-  obtain ⟨e, k⟩ := weyl_smul (by simpa) e true
-  refine ⟨weyl ℓ true * γ, by rwa [mul_smul], ?_⟩
-  rw [mul_smul, e, k, mem_Icc, one_le_div (by positivity), div_le_iff₀ (by positivity), Bool.toNat_true, pow_one]
-  exact ⟨b.le, by nlinarith⟩
-
-open Classical in
-theorem exists_share (h : x ∈ 𝔥 ℓ) : ∃ δ, ∑ p, share x p δ = 1 ∧ ∀ p γ, share x p γ = if δ⁻¹ * γ ∈ K ℓ p then share x p δ else 0 := by
-  obtain ⟨δ, e, m⟩ := exists_smul_edge h
-  exact ⟨δ⁻¹, by simp [← share_smul_mul (γ := δ) (x := x), share_edge e m]⟩
-
 end Maass.Lamination

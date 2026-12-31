@@ -2,7 +2,8 @@ import Mathlib
 import AnabelianGeometry.Foundations.FieldTheory.KummerMatching.ConstantSubfield
 import AnabelianGeometry.Foundations.FundamentalGroups.ProLTower.Clauses
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
-import AnabelianGeometry.Foundations.LFunctions.CharacterSums.RootsModuloLevel
+import AnabelianGeometry.Foundations.Assembly.KummerReduction.Reduction
+import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 import AnabelianGeometry.Foundations.Valuations.TowerPlaces.ValuationExtension
 
 noncomputable section

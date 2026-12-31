@@ -59,7 +59,6 @@ def split (H H' : ∀ w : Pl K, Subgroup (GL (Fin N) (Fv K w))) : Subgroup (GLa 
 def lev (w : Pl K) : Subgroup (GL (Fin N) (Fv K w)) := if w ∈ S then principalCongruenceSubgroup₁₁ N b w else SymplecticTransfer.IntegralGLSubgroup w (Fin N)
 def Lev : Subgroup (GLa K N) := ArithmeticGroupCohomology.prodGL (lev N b S)
 def Up : Subgroup (GLa K N) := split N P (fun _ => upU) fun _ => ⊥
-def Off : Subgroup (GLa K N) := split N P (fun _ => ⊥) (lev N b S)
 end
 
 theorem mem_split {H H'} : g ∈ split N P H H' ↔ ∀ w, (P w → localComponentGL w g ∈ H w) ∧ (¬ P w → localComponentGL w g ∈ H' w) :=
@@ -77,16 +76,5 @@ theorem isLev : ArithmeticGroupCohomology.IsLev (lev N b S) := by
     simp only [mem_principalCongruenceSubgroup_iff₃, IsCongruentOneModPrimePower, ball_iff, Set.setOf_forall]
     exact isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j => (open_ball _).preimage (Units.continuous_val.matrix_elem i j)
   · exact ⟨SymplecticTransfer.integralGLSubgroup_open, le_rfl⟩
-
-theorem closed_Up : IsClosed (Up N P : Set (GLa K N)) := by
-  rw [Up, split, ArithmeticGroupCohomology.prodGL, Subgroup.coe_iInf]
-  refine isClosed_iInter fun w => IsClosed.preimage (continuous_cmp w) ?_
-  split_ifs
-  · change IsClosed {x : GL (Fin N) (Fv K w) | x ∈ upU}
-    simp only [mem_upperUnipotent_iff₂, Matrix.BlockTriangular, Set.setOf_and, Set.setOf_forall]
-    have c (i j a) : IsClosed {x : GL (Fin N) (Fv K w) | x.1 i j = a} := isClosed_eq (Units.continuous_val.matrix_elem i j) continuous_const
-    exact (isClosed_iInter fun _ => isClosed_iInter fun _ => isClosed_iInter fun _ => c ..).inter (isClosed_iInter fun _ => c ..)
-  · have : T2Space (GL (Fin N) (Fv K w)) := Units.instT2Space
-    exact isCompact_singleton.isClosed
 
 end ArtinAllFields.GaloisLifts.Classicality₂.ClassicalControl

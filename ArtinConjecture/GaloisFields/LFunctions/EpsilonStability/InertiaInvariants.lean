@@ -1,4 +1,4 @@
-import Functoriality.Statements.Statements.LocalLanglands.Statement
+import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Statement
 set_option autoImplicit false
 open scoped Classical
 noncomputable section

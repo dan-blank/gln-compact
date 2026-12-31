@@ -99,15 +99,6 @@ abbrev ω : Type := W.Z W.index ⧸ (W.B W.index).comap (W.Z W.index).subtype
 
 def rho (x : n → k) : ((n × X.Φ → ℂ) → ℂ) →ₗ[ℂ] (n × X.Φ → ℂ) → ℂ := shift W.H (-(emb X.Φ x))
 
-def transChart (x : n → k) (i : TChart n X) : TChart n X where
-  Λ := i.Λ.map ((((sInf {N : ℕ | 0 < N ∧ ∀ l ∈ i.Λ, ∃ m : ℤ,
-    (N : ℝ) * (ArtinSoluble.Z.K.herm i.H₀ (emb X.Φ l) (emb X.Φ x)).im = m} : ℕ) : 𝓞 k)) • LinearMap.id)
-  H₀ := i.H₀
-  θ := shift i.H₀ (emb X.Φ x) i.θ
-
-def rhoOnCochains (x : n → k) : Coch n X →ₗ[complexPadicIntegers X.ι] Coch n X :=
-  LinearMap.pi fun s => ((W.rho x).restrictScalars (complexPadicIntegers X.ι)).comp (LinearMap.proj (s.map (transChart x)))
-
 def gInf (g : W.U) : GL (n × X.Φ) ℂ := X.gl g.1
 
 def moveChart (g : W.U) (i : TChart n X) : TChart n X where

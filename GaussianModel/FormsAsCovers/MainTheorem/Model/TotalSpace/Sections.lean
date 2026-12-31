@@ -36,8 +36,6 @@ variable {A : W.Atlas} (Y : A.model.Over)
 
 def lim : (ℕ → W.F) →+* Y.Ring := (Pi.constRingHom ..).comp ((UltraPower.map late Y.change.hom).toRingHom.comp (UltraPower.mk late))
 
-def matrix (a : ℕ → Op W.Ω) : Y.Ring := lim Y (emb _ _ ∘ a)
-
 end Atlas
 
 end Counted

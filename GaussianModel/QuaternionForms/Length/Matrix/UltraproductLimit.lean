@@ -75,22 +75,12 @@ namespace Tight
 variable (h : Mx.Tight U a)
 include h
 
-theorem rks_le (p : s < s') (k : ∀ᶠ n in U, Mx.rks s' (a n) ≤ r) : Mx.rks s (lim Λ a) ≤ r := by
-  obtain ⟨c, t, e, f⟩ := h.exists_like Λ
-  simp only [f.rks, (e _).1.rks] at k ⊢
-  obtain z | z := (Nat.cast_nonneg (α := ℝ) (card ι)).eq_or_lt
-  · simpa [← z] using k
-  · simp only [← le_div_iff₀' z] at k ⊢; exact (Λ.lawTo t).rks_le p k
-
 theorem le_rks (k : ∀ᶠ n in U, r ≤ Mx.rks s (a n)) : r ≤ Mx.rks s (lim Λ a) := by
   obtain ⟨c, t, e, f⟩ := h.exists_like Λ
   simp only [f.rks, (e _).1.rks] at k ⊢
   obtain z | z := (Nat.cast_nonneg (α := ℝ) (card ι)).eq_or_lt
   · simpa [← z] using k
   · simp only [← div_le_iff₀' z] at k ⊢; exact (Λ.lawTo t).le_rks k
-
-theorem rk_le (k : ∀ᶠ n in U, rk (a n) ≤ r) : rk (lim Λ a) ≤ r :=
-  le_of_tendsto' (tendsto_rks_atTop _) fun s => h.rks_le Λ (lt_add_one s) (k.mono fun _ => (rks_le_rk ..).trans)
 
 theorem tendsto_lenTo (s : ℝ) : Tendsto (fun n => Mx.lenTo s (a n)) U (𝓝 (Mx.lenTo s (lim Λ a))) := by
   obtain ⟨c, t, e, f⟩ := h.exists_like Λ

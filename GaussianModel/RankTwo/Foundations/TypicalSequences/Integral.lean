@@ -24,31 +24,4 @@ end
 variable {I α : Type*} {P : I → Type*} [∀ i, MeasurableSpace (P i)] {l : Filter I} {μ : ∀ i, Measure (P i)} [∀ i, IsProbabilityMeasure (μ i)]
   {f g : ∀ i, P i → ℝ} {a b M : ℝ}
 
-def SmallTails (l : Filter I) (μ : ∀ i, Measure (P i)) (f : ∀ i, P i → ℝ) : Prop :=
-  ∀ ε > 0, ∃ M, ∀ᶠ i in l, Integrable (f i) (μ i) ∧ ∫ z, max (f i z - M) 0 ∂μ i ≤ ε
-
-omit [∀ i, IsProbabilityMeasure (μ i)] in
-theorem SmallTails.of_le (int : ∀ᶠ i in l, Integrable (f i) (μ i)) (h : ∀ᶠ i in l, ∀ z, f i z ≤ M) : SmallTails l μ f := fun ε e =>
-  ⟨M, by filter_upwards [int, h] with i int h using ⟨int, by simp [h, e.le]⟩⟩
-
-theorem SmallTails.mono (t : SmallTails l μ g) (int : ∀ᶠ i in l, Integrable (f i) (μ i)) (h : ∀ᶠ i in l, ∀ z, f i z ≤ g i z + a) : SmallTails l μ f := by
-  intro ε e
-  obtain ⟨M, t⟩ := t ε e
-  use M + a
-  filter_upwards [t, int, h] with i t int h
-  exact ⟨int, (integral_mono_of_nonneg (.of_forall fun _ => le_max_right ..) (t.1.sub (integrable_const M)).pos_part
-    (.of_forall fun z => max_le_max_right _ (by dsimp; linarith [h z]))).trans t.2⟩
-
-theorem SmallTails.integral_le (t : SmallTails l μ f) (h : ∀ᶠ x in typical l μ, ∀ ε > 0, ∀ᶠ i in l, f i (x i) ≤ a + ε) :
-    ∀ ε > 0, ∀ᶠ i in l, ∫ z, f i z ∂μ i ≤ a + ε := fun ε e => by
-  have e' : 0 < ε / 3 := by positivity
-  obtain ⟨M, t⟩ := t _ e'
-  have h := ((typical_iff_tendsto_real (p := fun i z => f i z ≤ a + ε / 3)).1 (h.mono fun _ h => h _ e')).const_mul |M - a|
-  rw [mul_zero] at h
-  filter_upwards [t, h.eventually_le_const e'] with i ⟨int, t⟩ h
-  have j : Integrable (fun z => max (f i z - M) 0) (μ i) := (int.sub (integrable_const M)).pos_part
-  have := integral_le_add_mul (s := {z | ¬f i z ≤ a + ε / 3}) (t := a + ε / 3) (int.sub j) (abs_nonneg (M - a))
-    (fun z n => (sub_le_self _ (le_max_right ..)).trans (not_not.1 n)) fun z => by dsimp; linarith [le_max_left (f i z - M) 0, le_abs_self (M - a)]
-  rw [integral_sub' int j] at this; linarith
-
 end RankTwoForms

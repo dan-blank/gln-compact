@@ -44,13 +44,6 @@ theorem _root_.Maass.Varieties.Swallows.soaks (h : 𝓕.Swallows X κ) (x : 𝓕
     w.mono (by gcongr; nlinarith) le_rfl⟩, by rwa [eq, mul_div_right_comm]⟩
   field_simp; linarith
 
-theorem _root_.Maass.Varieties.Fits.soaks (h : 𝓕.Fits B X κ) (b : 𝓕.Box B 1) (x : 𝓕.Over X) (p : ∀ i, 0 < κ i) : IsAbsorbedByBox 𝓕 X κ := fun ε e => by
-  obtain ⟨m, m0, h⟩ := ((eventually_gt_atTop 0).and (h (ε / (1 + ε)) (by positivity))).exists
-  replace b := Stable.box_pow b m
-  have lt : (1 + ε / (1 + ε)) * m ^ 2 < (1 + ε) * m ^ 2 := by gcongr; exact div_lt_self e (by simpa)
-  filter_upwards [b.lasts (by simp) e, Stable.eventually_hull_le (x.mul b.even.over) p (by positivity) (h.trans_lt lt)] with i ⟨W, w, eq⟩ h
-  exact ⟨W, m, by positivity, by simpa using w, by rw [eq, ← Pi.mul_apply X]; convert h using 1; exacts [congrArg _ (by field_simp), by ring]⟩
-
 end
 
 theorem _root_.RankTwoForms.Surf.IsChange.toChange_sysMap {E k : Lin} [Tensor E] [Tensor k] [Complete E] [Complete k] {S : Surf E} {T : Surf k} {f} (h : S.IsChange T f) (X) :

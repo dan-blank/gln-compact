@@ -25,7 +25,6 @@ theorem Beta.sum {α : Type} (s : Finset α) {x : α → X.X (j - g)} {a : α �
     Beta Φ v l 𝔟 (∑ c ∈ s, x c) (∑ c ∈ s, a c) := Finset.sum_hom_rel (r := Beta Φ v l 𝔟) .zero fun c _ _ => (h c).add
 theorem Beta.mono (le : 𝔟 ≤ 𝔠) : Beta Φ v l 𝔟 x a → Beta Φ v l 𝔠 x a :=
   fun ⟨w, h, t, h1, h2⟩ => ⟨w, cyc_mono le h, t, cl_mono le h1, cl_smul_mono le h2⟩
-theorem Beta.congr (e : cl 𝔟 y = cl 𝔟 x) : Beta Φ v l 𝔟 x a → Beta Φ v l 𝔟 y a := fun ⟨w, h, t, h1, h2⟩ => ⟨w, h, t, e.trans h1, h2⟩
 theorem Beta.change (G : Gen 𝔟 v 𝔠) (e : a - b ∈ 𝔠 ⊔ span {l}) : Beta Φ v l 𝔟 x a → Beta Φ v l 𝔟 x b := fun ⟨w, h, t, h1, h2⟩ =>
   let ⟨s, hs⟩ := mem_sup_span.1 e
   ⟨w, h, t + s, h1, h2.trans (G.eq.2 (mem_of_eq hs))⟩

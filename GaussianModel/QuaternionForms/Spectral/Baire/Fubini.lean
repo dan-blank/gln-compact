@@ -135,24 +135,7 @@ theorem ae_mix_of_isClosed (k : IsKernel κ) {V : Set Y} (c : IsClosed V) (h : �
 
 end
 
-protected theorem mix (k : IsKernel κ) (e : IsKernel η) : IsKernel fun x => mix (κ x) η := by
-  have ⟨_, ⟨C, h⟩, _⟩ := k
-  have ⟨D, l⟩ := e.bounded
-  refine ⟨inferInstance, ⟨D * C, fun x => ?_⟩, fun c => ?_⟩
-  · grw [e.mix_apply _ .univ, lintegral_mono l, lintegral_const, h x]; rfl
-  · simp only [e.integral_mix _ c, integral_eq_lintegral_pos_part_sub_lintegral_neg_part (e.integrable (κ _) c)]
-    exact Measurable.sub (ENNReal.measurable_toReal.comp (k.baire_lintegral (ENNReal.measurable_ofReal.comp (e.baire c))))
-      (ENNReal.measurable_toReal.comp (k.baire_lintegral (ENNReal.measurable_ofReal.comp (measurable_neg.comp (e.baire c)))))
-
 variable [MeasurableSpace X] [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
-
-theorem mix_map (e : IsKernel η) {f : X → Y} (m : Measurable f) : mix (μ.map f) η = mix μ fun x => η (f x) := by
-  have i (u : Z → ℝ) (c : Continuous u) : ∫ z, u z ∂mix (μ.map f) η = ∫ x, ∫ z, u z ∂η (f x) ∂μ := by
-    rw [e.integral_mix _ c, integral_map m.aemeasurable (e.baire c).borel.aestronglyMeasurable]
-  refine measure_ext_of_continuous fun u c => ?_
-  rw [i u c, mix]; split
-  · next h => exact (h.choose_spec.2 u c).symm
-  · next h => exact (h ⟨_, inferInstance, i⟩).elim
 
 end IsKernel
 end QuaternionForms

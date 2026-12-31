@@ -36,11 +36,6 @@ theorem of_core (q : 0 < j.patch.e p) (m : j.point p ∈ i.core) :
   obtain ⟨x, y⟩ := i.isChart.core l s a (by linarith [j.isChart.le q])
   exact ⟨by linarith, by rw [← e, point, move, x]⟩
 
-theorem point_eq (q : 0 < i.patch.e p) (q' : 0 < j.patch.e p) (d : |spot (i.point p) - spot (j.point p)| < Real.log 2) :
-    i.point p = j.point p :=
-  span_unique (i.isChart.stays q) (j.isChart.stays q') (i.isChart.accurate q) (j.isChart.accurate q')
-    (by simpa [← view_toGL] using q.trans_le (i.isChart.le q)) d
-
 variable [NeZero n]
 
 theorem side_null {side t t'} {u v : Ω → ℝ} (h : IsSide P side) (z : t ≠ 0) (z' : t' ≠ 0) (du : u ∈ (space Ω).Div) (dv : v ∈ (space Ω).Div)

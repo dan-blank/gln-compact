@@ -1,4 +1,4 @@
-import AbcConjecture.NumberFields.Torelli.Curve.Tensors
+import AbcConjecture.NumberFields.Torelli.Curve.Tensors.PartitionOfUnity
 
 noncomputable section
 namespace AbcNumberFields.Torelli

@@ -85,17 +85,6 @@ theorem Par.near (h : Par a) (h1 : ε < 1) (e : ∀ i, IsEventuallyNormLE ε (a 
   have : ‖(b i).1 x‖ = 1 := (norm_eq_one_of_norm_sub_lt_one ((h.2 i).trans_lt h1)).1 hi
   exact ⟨⟨i, this⟩, i, by simp [hi, this]⟩
 
-structure Res (ν : A hZ → (Fin (dim k n) → A hZ) → ℂ_[p]) : Prop where
-  add : ∀ {a}, Par a → ∀ F G, ν (F + G) a = ν F a + ν G a
-  smul : ∀ {a}, Par a → ∀ {G : A hZ} {c}, G.1 = (fun _ => c) → ∀ F, ν (G * F) a = c * ν F a
-  bound : ∀ {a F ε}, Par a → 0 ≤ ε → IsEventuallyNormLE ε F → ‖ν F a‖ ≤ ε
-  ideal : ∀ {a}, Par a → ∀ F i, ν (F * a i) a = 0
-  det : ∀ {a b} {C : Matrix _ _ (A hZ)}, Par a → Par b → C *ᵥ a = b → ∀ F, ν (F * C.det) b = ν F a
-  witt : ∀ {a F}, Par a → (∀ i, (a i).1 ∈ X.stalk (Witt p) Z) → F.1 ∈ X.stalk (Witt p) Z → ν F a ∈ Witt p
-
-theorem Res.mul (h : Res ν) (P : Par a) (Q : Par (b * a)) (F) : ν (F * ∏ i, b i) (b * a) = ν F a := by
-  rw [← Matrix.det_diagonal]; exact h.det P Q (funext (Matrix.mulVec_diagonal b a)) F
-
 def Full (a : Fin (dim k n) → A hZ) : Prop := ∀ i, ∀ y ∈ Z ∩ zeroAt X.conn, ‖(a i).1 y‖ ≠ 1
 
 structure Ch (c : Chart X.ι L) (av : c.ring →+* A hZ) : Prop where

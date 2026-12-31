@@ -252,7 +252,6 @@ variable (p : ℕ) [Fact p.Prime]
 abbrev Bmax : Type := W.BmaxInvertT p ℤ_[p]
 variable {p}
 def σM (g : Γ p) : Bmax p →ₐ[ℤ_[p]] Bmax p := W.σT ℤ_[p] g
-example : Bmax p = Localization.Away (tB p ℤ_[p]) := rfl
 theorem σM_alg (g : Γ p) (y : BmaxPlusWithCoefficients p ℤ_[p]) :
     σM g (algebraMap _ _ y) = algebraMap _ _ ((mσ ℤ_[p] g).B y) := W.σT_b g y
 end

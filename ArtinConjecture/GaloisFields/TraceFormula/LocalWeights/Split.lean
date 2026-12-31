@@ -24,8 +24,6 @@ def BvC (m : ℕ) (C : ℝ) : Prop := ∀ (F k : Type) [Field F] [NumberField F]
       (∃ σ₂ : LocalCorrespondence.Irr Q.x (m + 1), σ₁.IsDual σ₂) ∧ ∀ σ₂ : LocalCorrespondence.Irr Q.x (m + 1), σ₁.IsDual σ₂ →
         ∃ ρ : ℝ, C⁻¹ ≤ ρ ∧ ρ ≤ C ∧ Q.Bv Φ σ₁ σ₂ (c * a₀ * ρ) ∧ ∀ b : ℂ, Q.Bv Φ σ₁ σ₂ b → b = c * a₀ * ρ
 
-example (h : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedSplitDistribution.SplitDistributionUnramified) (m : ℕ) : ∃ C : ℝ, 0 < C ∧ BvC m C := h m
-
 section loc
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k} (Q : QS G)
 

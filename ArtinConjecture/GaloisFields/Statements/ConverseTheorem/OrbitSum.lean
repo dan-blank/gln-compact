@@ -35,12 +35,4 @@ def One : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ
 def RankOrbitContribution : Prop := ArtinGalois.KA.RelevantOrbitClassification → ArtinGalois.KA.RelevantOrbitMinorIndex → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k,
   Tw.N = 2 * n + 1 → ∀ (S : Sys T Tw n gc g κ O) i μ, IsSupportedOffS T Tw n gc μ → ∀ r ∈ Finset.Icc 1 n,
     partI g (S.Φ i μ) (rankOrbitPart g _ r) = GeometricRankTerm g _ r (S.Φ i μ)
-def Loc : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ (S : Sys T Tw n gc g κ O) i μ, IsSupportedOffS T Tw n gc μ →
-    g.H _ 0 (S.Φ i μ) ab 1 = ∫ x, mon T Tw n gc i μ x ∂(W0 T Tw n gc).μK
-def OrbitSumConvergenceInput : Prop := Conv
-def XRk : Prop := Conv → RankOrbitContribution
-def LocalOrbitPartOfConvergence : Prop := Conv → Loc
-def BadOrbitPartOfConvergence : Prop := Conv → Bad
-def J : Prop := OrbitSumConvergenceInput → XRk → LocalOrbitPartOfConvergence → BadOrbitPartOfConvergence → ArtinGalois.BaseChangeLemmaOfInputs.OrbitSumOfRelevantOrbits
 end ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces

@@ -51,10 +51,6 @@ namespace Target
 
 variable {W : Ops G V}
 
-def scaled (X : Target A 𝔹 k n T u d f W) {r : ℝ} (p : 0 ≤ r) : Target A 𝔹 k n T (r * u) d f (scaled W r) := ⟨X.ev, X.add, X.act, X.kill, X.const, fun {_ _ Φ} a b c e => by
-  rw [(like_scaled W p).len, show (Tiles.scaled W r).space.dim Φ = r * W.space.dim Φ from ENNReal.toReal_ofReal_mul _ _ p]
-  linarith [mul_le_mul_of_nonneg_left (X.hall (Φ := Φ) a b c e) p]⟩
-
 variable [Serves K F] [Algebra ℚ F] {E : Free 𝔹.toGrid} [Algebra ℚ E.R] [RamanujanBound.BigLength E.R] (X : Target A 𝔹 k (n + 1) T (n * E.u) d f W) (eq : length E.values = E.G) {𝓜}
   (h : E.HasModels 𝓜) (pos : 0 < n) {P Q : Pair E.N E.values}
 

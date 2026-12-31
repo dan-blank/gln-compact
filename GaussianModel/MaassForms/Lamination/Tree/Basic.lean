@@ -194,6 +194,4 @@ theorem K_sup : K ℓ false ⊔ K ℓ true = ⊤ := eq_top_iff.2 fun γ _ => by
   rw [smul_smul, smul_mem_above h] at k
   exact (Subgroup.mul_mem_cancel_left _ m).1 (Subgroup.mem_sup_left k.2)
 
-theorem Tree.turn_zero (p) : turn p (some 0) = (1 : RationalGLUnitDet ℓ) := by cases p <;> simp [turn, adjacentEdgeMatrix]
-
 end Maass.Lamination

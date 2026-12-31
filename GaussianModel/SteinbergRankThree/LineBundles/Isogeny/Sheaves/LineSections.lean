@@ -62,11 +62,6 @@ theorem eq_zero_of_generic (h : φ ∈ allSections K τ d c) (z : ∃ᶠ y in ge
 theorem eq_zero_of_mul (h : φ ∈ allSections K τ d c) (k : Differentiable ℂ g) (n : g ≠ 0) (z : (fun y => g y • φ y) = 0) : φ = 0 :=
   eq_zero_of_generic h ((generic_ne_zero k n).mono fun y => (smul_eq_zero.1 (congrFun z y)).resolve_left).frequently
 
-theorem exists_eval (ap : Apart τ y) (l : ∀ i, Fintype.card α < d i) (w : α → ι → K.M) : ∃ φ ∈ allSections K τ d c, ∀ j, φ (y j) = w j := by
-  classical
-  choose g m e using fun i (a : α) => Sec.exists_eval ap (l i) (c i) fun b => if a = b then 1 else 0
-  exact ⟨_, sum_mem_tensor (E := fun i => Sec τ (d i) (c i)) m fun i a => w a i, by simp [e]⟩
-
 variable [Ranked K]
 
 theorem dim_eq : dim (allSections K τ d c) = ∑ i, (Module.finrank ℂ (Sec τ (d i) (c i)) : ℝ) := dim_tensor (E := fun i => Sec τ (d i) (c i))

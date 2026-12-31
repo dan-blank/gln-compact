@@ -1,4 +1,4 @@
-import GaussianModel.QuaternionForms.Walls.Concave.Main
+import GaussianModel.QuaternionForms.Walls.Concave.Curves
 import GaussianModel.QuaternionForms.Walls.Product.Overdetermined
 
 noncomputable section

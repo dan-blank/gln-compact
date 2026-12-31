@@ -90,8 +90,4 @@ theorem vol_le : ∀ᶠ i in l, ∀ᶠ N : ℝ in atTop, ∀ q, IsConvex q → X
 
 end ExcessTendstoZero
 
-theorem AtMost.vol_le (h : X.AtMost Z A B) (a : IsConvex A) (b : IsConvex B) (z : IsConvex Z) (big : X.IsBig U) (pos : 0 < θ) :
-    ∀ᶠ N : ℝ in atTop, ∀ q, IsConvex q → X.vol (A ⊔ B + q) ≤ X.vol (B + q) + θ * X.vol (B + q + (U + N • Z)) :=
-  (h.late (pure ())).vol_le (fun _ => a) (fun _ => b) z big pos
-
 end FormsAsCovers.Summit.Model

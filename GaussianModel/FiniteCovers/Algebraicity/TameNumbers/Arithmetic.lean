@@ -369,9 +369,6 @@ theorem pow (h : a.Large) {n : ℕ} (hn : n ≠ 0) : (a ^ n).Large := h.mono (le
 theorem of_pow {n : ℕ} (h : (a ^ n).Large) (ha : 0 ≤ a) : a.Large := fun m =>
   (lt_of_pow_lt_pow_left₀ n ha (lt_of_lt_of_le (by simp) (h (m ^ n + 1)))).le
 
-theorem div (h : a.Large) {n : ℕ} (hn : n ≠ 0) : (a / n).Large := fun m =>
-  (le_div_iff₀ (by positivity)).2 (by simpa using h (m * n))
-
 theorem log (h : a.Large) : a.log.Large := a.is_log.large_iff.2 (Real.tendsto_log_atTop.comp h.tendsto)
 
 theorem mul_pow_le (h : a.Large) (C : ℕ) {m n : ℕ} (lt : m < n) : C * a ^ m ≤ a ^ n :=

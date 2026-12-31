@@ -235,13 +235,6 @@ end IsLower
 
 namespace IsUpper
 
-theorem near (h : m.IsUpper Z K) (s : S.Short fun i => dist (Z i) (Z' i)) : m.IsUpper Z' K :=
-  h.imp fun _ h => ⟨s.dist_symm.dist_trans h.1, h.2⟩
-
-theorem congr (h : m.IsUpper Z K) (le : ∀ c : m.Choice, S.Maps (fun _ a => a) (fun i => K i _ (c.v i)) fun i => K' i _ (c.v i))
-    (ge : ∀ c : m.Choice, S.Maps (fun _ a => a) (fun i => K' i _ (c.v i)) fun i => K i _ (c.v i)) : m.IsUpper Z K' :=
-  h.imp fun _ h => ⟨h.1, fun c => (h.2 c).congr (le c) (ge c)⟩
-
 theorem short : m.IsUpper Z K → m.IsUpper Z' K → S.Short fun i => dist (Z i) (Z' i)
   | ⟨x, s, h⟩, ⟨x', s', h'⟩ => (s.dist_trans (by
     simpa using m.short_centre (x := x) (x' := x') fun c => by simpa using (h c).short (h' c))).dist_trans s'.dist_symm

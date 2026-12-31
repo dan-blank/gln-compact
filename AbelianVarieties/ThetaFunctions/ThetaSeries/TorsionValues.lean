@@ -59,8 +59,6 @@ section
 omit [Fintype n] [DecidableEq n]
 variable {a b : V n}
 
-theorem rat_lat (l : (n → ℤ) × (n → ℤ)) : IsRat (lat l) := ⟨1, l, one_ne_zero, by simp⟩
-
 def up (b : ThetaIndex n m) : (n → ℤ) × (n → ℤ) := (fun i => (b.1 i : ℕ), fun i => (b.2 i : ℕ))
 
 theorem pt_eq (b : ThetaIndex n m) : pt b = (m : ℝ)⁻¹ • lat (up b) := by

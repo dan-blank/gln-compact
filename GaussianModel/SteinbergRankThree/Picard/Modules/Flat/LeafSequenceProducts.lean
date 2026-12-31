@@ -95,8 +95,6 @@ def leafSequenceProduct (B : Fin J → LeafSequence 𝓕 𝓛) (k : Fin J → �
 
 variable {B : Fin J → LeafSequence 𝓕 𝓛} (k : Fin J → ℕ)
 
-theorem leafProduct_cons (C : LeafSequence 𝓕 𝓛) (a) : leafSequenceProduct φ (Fin.cons C B) (Fin.cons a k) = (C.copy φ a).mul (leafSequenceProduct φ B k) := Fin.prod_univ_succ _
-
 theorem leafProduct_source (n) : (leafSequenceProduct φ B k).source n = Stars.spaces fun j => (B j).frame (k j) n := Copy.prod_source ..
 
 theorem leafProduct_kernel (n) : (leafSequenceProduct φ B k).kernel n = Stars.kernels (fun j => (B j).frame (k j) n) (fun _ => φ n) v.pt := Copy.prod_kernel ..

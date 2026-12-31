@@ -46,23 +46,4 @@ def Transfer : Prop := ∀ (n : ℕ) (f : CuspForm n) (ℓ : HeightOneSpectrum (
 
 variable (Q : RationalCuspForms)
 
-def parameters (π : Q.Form) (v : HeightOneSpectrum (𝓞 ℚ)) : Multiset ℂ := Q.α π v.asIdeal.absNorm
-
-def HasSteinbergPrime (π : Q.Form) : Prop := ∃ n ≥ 3, ∃ (f : CuspForm n) (ℓ : _), f.Steinberg ℓ ∧ parameters Q π =ᶠ[cofinite] f.satake
-
-inductive IsMixed : (HeightOneSpectrum (𝓞 ℚ) → Multiset ℂ) → Prop
-  | form {π} : HasSteinbergPrime Q π → IsMixed (parameters Q π)
-  | object {α} : LanglandsGroupTheory.Statement.IsObject α → IsMixed α
-  | tensor {α β} : IsMixed α → IsMixed β → IsMixed fun v => tensor (α v) (β v)
-  | symmetric {α} (m : ℕ) : IsMixed α → IsMixed fun v => symmetric m (α v)
-  | exterior {α} (m : ℕ) : IsMixed α → IsMixed fun v => exterior m (α v)
-  | sum {α β} : IsMixed α → IsMixed β → IsMixed fun v => α v + β v
-  | dual {α} : IsMixed α → IsMixed fun v => (α v).map (·⁻¹)
-
-structure OverRationals : Prop where
-  riemann {π} : HasSteinbergPrime Q π → ∀ s, 0 ≤ meromorphicOrderAt (Q.Λ π) s ∧ (0 < meromorphicOrderAt (Q.Λ π) s → s.re = 1 / 2)
-  tensors {α} : IsMixed Q α → LanglandsGroupTheory.Statement.Riemann α
-  galois {π} (w : ℕ) : HasSteinbergPrime Q π → (∀ m ∈ Q.μ π, ∃ k : ℤ, m = w / 2 + k) →
-    ∃ a, FiniteCoverTheory.Statement.IsWeil (parameters Q π) a ∧ FiniteCoverTheory.Statement.IsCompatible (parameters Q π) (Q.rank π) a
-
 end SteinbergForms.Statement

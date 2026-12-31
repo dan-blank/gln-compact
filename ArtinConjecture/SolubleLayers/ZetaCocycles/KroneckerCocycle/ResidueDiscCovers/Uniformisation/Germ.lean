@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.Uniformisation.ExpansionProperties
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.Uniformisation.FourierTaylorExpansion
 noncomputable section
 open NumberField Filter Topology
 open scoped Matrix

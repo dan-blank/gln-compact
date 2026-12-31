@@ -149,7 +149,6 @@ theorem exists_line : ∃ C : Maass.Curve k (Steps S) S, C.IsAdditive ∧ C.IsFu
 def line : Maass.Curve k (Steps S) S := Λ.exists_line.choose
 
 instance : Λ.line.IsAdditive := Λ.exists_line.choose_spec.1
-theorem isFull : Λ.line.IsFull := Λ.exists_line.choose_spec.2.1
 theorem frame_mem : Λ.frame F p ∈ Λ.line.frames := (Λ.exists_line.choose_spec.2.2 F p).1
 end Ordinary.Sites
 end Grand
