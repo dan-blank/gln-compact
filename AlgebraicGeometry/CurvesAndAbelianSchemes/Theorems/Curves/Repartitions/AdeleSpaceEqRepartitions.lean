@@ -22,9 +22,6 @@ theorem mem_repartitions_of_mem_adeleSpace {α : Place K F → F} (hα : α ∈ 
   obtain ⟨D, hD⟩ := mem_adeleSpace_iff.mp hα
   exact mem_repartitions_of_mem_adeleBdd hD
 
-theorem diagonalHom_eq_coe_algebraMap (f : F) :
-    diagonalHom K F f = ((algebraMap F ↥(repartitions K F) f : ↥(repartitions K F)) : Place K F → F) := rfl
-
 noncomputable def boundedFamilies [HasPrincipalDivisors K F] : Subalgebra F (Place K F → F) where
   carrier := {α | ∃ D : Divisor K F, ∀ v : Place K F, v.adicValuation (α v) ≤ exp (D v)}
   mul_mem' := by

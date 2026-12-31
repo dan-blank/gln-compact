@@ -30,13 +30,6 @@ private theorem baseChangeSeq_structMap_eq_fst_aux {X X' : Scheme.{u}} (s : Blow
     rw [← hb, ih, BlowupSeq.baseChangeSeq_blowupMap]
     exact BlowupSeq.pullbackMap_comp_fst s φ _
 
-theorem BlowupSeq.baseChangeSeq_structMap_eq_fst {X X' : Scheme.{u}} (s : BlowupSeq X)
-    (φ : X' ⟶ X) [AlgebraicGeometry.Flat φ] (i : ℕ) :
-    (s.baseChangeSeq φ).structMap i
-      = eqToHom (s.baseChangeSeq_obj φ i) ≫ pullback.fst φ (s.structMap i) := by
-  rw [baseChangeSeq_structMap_eq_fst_aux]
-  exact (Category.id_comp _).symm
-
 structure BlowupSeqDescentDatum {W Y : Scheme.{u}} (g : W ⟶ Y) (t : BlowupSeq W) where
   iso : ∀ i : ℕ, i ≤ t.length → (pullbackFstStage g t i ≅ pullbackSndStage g t i)
   comp_fst : ∀ (i : ℕ) (hi : i ≤ t.length),

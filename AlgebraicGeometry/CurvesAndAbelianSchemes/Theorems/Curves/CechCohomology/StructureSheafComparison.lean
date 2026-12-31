@@ -2,7 +2,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoA
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.ValuationSubringAdicValuation
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaces
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.AffineSectionsIntersection
 section
 namespace FermatProofs.S_AlgebraicCurve_nonempty_linearEquiv_cechH0_and_cechH1
@@ -63,7 +63,7 @@ theorem cokerMap_bijective_of_bijective (dK : K0 →ₗ[R] K1) (d : C0 →ₗ[R]
 end TwoChartCech
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor H1 baseToFunctionField lSpaceOn mem_lSpaceOn_iff cechDiff coe_cechDiff_apply cechH0 cechH1 placesOf placesOf_mono eq_of_range_stalk_eq Place.mem_iff_adicValuation_le_one range_algebraMap_functionField_eq_iInf_of_isAffineOpen"
+p2m_export "AlgebraicCurve" "Place Divisor H1 baseToFunctionField lSpaceOn mem_lSpaceOn_iff cechDiff coe_cechDiff_apply cechH0 cechH1 placesOf placesOf_mono eq_of_range_stalk_eq range_algebraMap_functionField_eq_iInf_of_isAffineOpen"
 p2m_open "AlgebraicCurve"
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
 
@@ -148,15 +148,6 @@ noncomputable def germEquiv (U : C.Opens) [Nonempty U]
       have : f ∈ Set.range (germLinear c U) := by rw [range_germ_eq_lSpaceOn c U hsec]; exact hf
       obtain ⟨s, rfl⟩ := this
       exact ⟨s, rfl⟩⟩
-
-theorem coe_germEquiv_apply (U : C.Opens) [Nonempty U]
-    (hsec : letI := (baseToFunctionField c).toAlgebra
-      (C.germToFunctionField U).hom.range = ⨅ v ∈ placesOf c U, v.toValuationSubring.toSubring)
-    (s : Γ(C, U)) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    letI := (baseToFunctionField c).toAlgebra
-    ((germEquiv c U hsec s : ↥(lSpaceOn (placesOf c U) (0 : Divisor K C.functionField))) : C.functionField)
-      = (C.germToFunctionField U).hom s := rfl
 
 theorem nonempty_linearEquiv_cechH0_and_cechH1' [IsSeparated c] [SmoothOfRelativeDimension 1 c]
     (𝒱 : C.TwoAffineOpenCover) (h0 : Nonempty 𝒱.U0) (h1 : Nonempty 𝒱.U1) :

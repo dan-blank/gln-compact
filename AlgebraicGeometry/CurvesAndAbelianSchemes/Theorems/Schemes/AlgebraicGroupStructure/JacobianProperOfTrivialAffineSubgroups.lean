@@ -295,23 +295,6 @@ p2m_open "GoodReductionJacobian.PartialAction"
 
 namespace IsotropyB3
 
-section Points
-
-variable {B T'' T' T A : Scheme.{u}} {t : T ⟶ B} {t' : T' ⟶ B} {t'' : T'' ⟶ B} {g : A ⟶ B}
-
-theorem comp_comp (ψ' : T'' ⟶ T') (hψ' : ψ' ≫ t' = t'') (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t g) :
-    schemeHomOverComp ψ' hψ' (schemeHomOverComp ψ hψ x) =
-      schemeHomOverComp (ψ' ≫ ψ) (by rw [Category.assoc, hψ, hψ']) x :=
-  Subtype.ext (Category.assoc _ _ _).symm
-
-theorem comp_congr {ψ₁ ψ₂ : T' ⟶ T} (e : ψ₁ = ψ₂) (h₁ : ψ₁ ≫ t = t') (h₂ : ψ₂ ≫ t = t')
-    (x : SchemeHomOver t g) :
-    schemeHomOverComp ψ₁ h₁ x = schemeHomOverComp ψ₂ h₂ x := by
-  subst e; rfl
-
-end Points
-
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)}
   {P : Scheme.{u}} {p : P ⟶ Spec (CommRingCat.of k)}
 

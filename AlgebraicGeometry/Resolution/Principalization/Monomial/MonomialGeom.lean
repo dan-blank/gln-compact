@@ -29,17 +29,9 @@ def pullbackGen (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
   mult := T.mult
   boundary := T.boundary.map fun D => D.comap h
 
-theorem pullbackGen_base (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
-    (q : Y ⟶ Spec (CommRingCat.of k')) (h : Y ⟶ T.scheme) :
-    (T.pullbackGen Y k' q h).base = k' := rfl
-
 @[simp] theorem pullbackGen_scheme (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
     (q : Y ⟶ Spec (CommRingCat.of k')) (h : Y ⟶ T.scheme) :
     (T.pullbackGen Y k' q h).scheme = Y := rfl
-
-theorem pullbackGen_structMap (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
-    (q : Y ⟶ Spec (CommRingCat.of k')) (h : Y ⟶ T.scheme) :
-    (T.pullbackGen Y k' q h).structMap = q := rfl
 
 @[simp] theorem pullbackGen_ideal (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
     (q : Y ⟶ Spec (CommRingCat.of k')) (h : Y ⟶ T.scheme) :

@@ -47,22 +47,6 @@ theorem const_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) :
     const t (LN.one pt) = LN.one t :=
   LN.one_natural pt t t (Category.comp_id t)
 
-theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
-    (t' : T' ⟶ Spec (CommRingCat.of k)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t gN) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) =
-      LN.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  let := LN.pointGroup t'
-  have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) *
-      GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
-    show LN.mul t' _ _ = LN.one t'
-    rw [← LN.mul_natural t t' ψ hψ, LN.inv_mul_cancel, LN.one_natural]
-  exact eq_inv_of_mul_eq_one_left h
-
-theorem const_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (s : SchemeHomOver pt gN) :
-    const t (LN.inv pt s) = LN.inv t (const t s) :=
-  inv_natural LN pt t t (Category.comp_id t) s
-
 def transl (s : SchemeHomOver pt gN) : N ⟶ N :=
   (LN.mul gN (const gN s) RelativeGroupLaw.idPoint).1
 

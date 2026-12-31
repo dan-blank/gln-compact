@@ -92,6 +92,3 @@ theorem headNoeth : HeadChowNoeth.{u} := by
   exact headFin S X f NoetherianSpace.finite_irreducibleComponents
 
 end FlatteningTheory.Chow
-
-theorem FlatteningTheory.chow : FlatteningTheory.TopChow.{u} :=
-  ⟨FlatteningTheory.Chow.headNoeth, FlatteningTheory.Chow.headFin, FlatteningTheory.Chow.headAll⟩

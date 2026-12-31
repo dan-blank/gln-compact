@@ -171,10 +171,6 @@ theorem coe_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
 abbrev kerι (n : ℕ) : L.schemeKer n ⟶ A :=
   pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of S)))).1
 
-def kerLift {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (n : ℕ) (P : SchemeHomOver t f)
-    (hP : nsmulPt L t n P = L.one t) : T ⟶ L.schemeKer n :=
-  pullback.lift P.1 t (by rw [← coe_nsmulPt, hP, coe_one])
-
 end Kernel
 
 section Level

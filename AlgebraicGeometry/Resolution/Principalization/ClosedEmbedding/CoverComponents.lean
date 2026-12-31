@@ -166,11 +166,6 @@ theorem smooth_hypStructMap (C : CoverDatum p τ I c) :
   ((isSmoothDivisor_iff (C.proj ≫ p) C.toCoverData.glueIdeal).mp
     C.isSmoothDivisor_glueIdeal).2
 
-theorem closedEmbedding_lemma3 (C : CoverDatum p τ I c) :
-    CoordinatesDef2 C.hypStructMap ([] : List C.hypScheme.IdealSheafData) := by
-  have : AlgebraicGeometry.Smooth C.hypStructMap := C.smooth_hypStructMap
-  exact coordinates_lemma29 C.hypStructMap
-
 theorem isAffine_hypScheme (C : CoverDatum p τ I c) : IsAffine C.hypScheme := by
   have : IsAffine C.toCoverData.total := C.isAffine_total
   exact isAffine_of_isAffineHom C.toCoverData.glueIdeal.subschemeι

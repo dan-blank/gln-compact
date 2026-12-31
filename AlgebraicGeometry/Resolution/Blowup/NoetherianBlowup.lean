@@ -39,11 +39,6 @@ theorem isNoetherian_of_isBlowup {X X' : Scheme.{u}} [AlgebraicGeometry.IsNoethe
   have : AlgebraicGeometry.QuasiCompact π := inferInstance
   exact isNoetherian_of_locallyOfFiniteType π
 
-theorem IsBlowup.isNoetherian {X X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
-    {π : X' ⟶ X} {I : X.IdealSheafData} (h : IsBlowup π I) :
-    AlgebraicGeometry.IsNoetherian X' :=
-  isNoetherian_of_isBlowup h
-
 instance instIsNoetherianAffineSpaceIdx (k : Type u) [Field k] (n : Type u) [Finite n] :
     AlgebraicGeometry.IsNoetherian (affineSpaceIdx k n) := by
   have : IsNoetherianRing ↑(CommRingCat.of (MvPolynomial n k)) :=

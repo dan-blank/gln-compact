@@ -181,9 +181,6 @@ variable {k : Type*} [Field k] (K : Type*) [Field K] [Algebra k K] {L : Type*} [
 noncomputable def toEAlgHom : ↥(IntermediateField.adjoin k (Set.range x)) →ₐ[k] FractionRing (MvPolynomial ι K) :=
   (fracToE k K ι).comp (hx.aevalEquivField.symm : ↥(IntermediateField.adjoin k (Set.range x)) →ₐ[k] _)
 
-noncomputable def toE : ↥(IntermediateField.adjoin k (Set.range x)) →+* FractionRing (MvPolynomial ι K) :=
-  (toEAlgHom K x hx).toRingHom
-
 theorem injective_liftToE :
     Function.Injective (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom k K (FractionRing (MvPolynomial ι K)))
       (toEAlgHom K x hx) (fun _ _ => Commute.all _ _)) := by

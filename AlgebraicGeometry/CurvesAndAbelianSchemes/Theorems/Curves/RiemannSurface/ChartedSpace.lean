@@ -591,13 +591,6 @@ theorem isRational_of_isCurveOver [IsAlgClosed K] [IsCurveOver K F] (v : Place K
   have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
 
-theorem evalAt_algebraMap (v : Place K F) (c : K) : v.evalAt (algebraMap K F c) = c := by
-  rw [v.evalAt_of_mem (v.algebraMap_mem' c)]
-  have : (⟨algebraMap K F c, v.algebraMap_mem' c⟩ : v.toValuationSubring)
-      = algebraMap K v.toValuationSubring c := Subtype.ext (v.coe_algebraMap c).symm
-  rw [this]
-  exact v.residueInv_algebraMap c
-
 theorem residue_algebraMap (v : Place K F) (c : K) :
     IsLocalRing.residue v.toValuationSubring ⟨algebraMap K F c, v.algebraMap_mem' c⟩
       = algebraMap K v.ResidueField c := by
@@ -722,7 +715,6 @@ def chart (v : Place ℂ F) : PartialEquiv (Place ℂ F) ℂ where
 
 @[scoped simp] theorem chart_apply (v w : Place ℂ F) : P.chart v w = w.evalAt (P.t v) := rfl
 @[scoped simp] theorem chart_symm_apply (v : Place ℂ F) (z : ℂ) : (P.chart v).symm z = P.γ v z := rfl
-theorem chart_source (v : Place ℂ F) : (P.chart v).source = P.γ v '' ball (0 : ℂ) (P.ρ v) := rfl
 @[scoped simp] theorem chart_target (v : Place ℂ F) : (P.chart v).target = ball (0 : ℂ) (P.ρ v) := rfl
 
 theorem mem_chart_source (v : Place ℂ F) : v ∈ (P.chart v).source :=

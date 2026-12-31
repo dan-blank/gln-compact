@@ -49,12 +49,6 @@ theorem FilTot_antitone (n : ℕ) : Antitone (fun p => FilTot D p n) := by
 theorem FilTot_zero (n : ℕ) : FilTot D 0 n = ⊤ := by
   simp only [FilTot, Nat.not_lt_zero, iInf_false, iInf_top]
 
-theorem FilTot_top (n : ℕ) : FilTot D (n + 1) n = ⊥ := by
-  refine le_antisymm (fun c hc => ?_) bot_le
-  rw [mem_FilTot] at hc
-  refine Submodule.mem_bot R |>.mpr (funext fun i => hc i ?_)
-  have h := i.2; omega
-
 theorem dTot_FilTot_le (p n : ℕ) :
     (FilTot D p n).map (dTot D n)
       ≤ FilTot D p (n + 1) := by
@@ -246,9 +240,6 @@ theorem A_mono (p : ℕ) : Monotone fun r => A D r p := by
   intro r r' hrr'
   exact inf_le_inf_right _ (FilTot_antitone D p (by omega))
 
-theorem A_zero (p : ℕ) : A D 0 p = ⊥ := by
-  rw [A, Nat.sub_zero, FilTot_top, bot_inf_eq]
-
 def zigOut (p : ℕ) : Tot D p →ₗ[R] D.C (p + 1) 0 :=
   LinearMap.proj (R := R)
       (φ := fun j : Diag (p + 1) => D.C j.1.1 j.1.2)
@@ -286,10 +277,6 @@ def B (r p : ℕ) : Submodule R (E₂I D (p + 1) 0) :=
 
 theorem B_mono (p : ℕ) : Monotone fun r => B D r p := fun _ _ h =>
   Submodule.map_mono (Submodule.comap_mono (A_mono D p h))
-
-theorem B_zero (p : ℕ) : B D 0 p = ⊥ := by
-  rw [B, A_zero, Submodule.comap_bot, Submodule.ker_subtype,
-    Submodule.map_bot]
 
 theorem dV_eq_zero_of_mem_filtration_of_mem_zigTarget (p a q : ℕ) (haq : a + q = p) (ha : a ≤ p - q)
     (b : Tot D p) (hbF : b ∈ FilTot D a p)

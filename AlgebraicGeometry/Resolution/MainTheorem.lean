@@ -76,11 +76,4 @@ theorem strongResolutionOfSingularitiesCharZeroRelDim_holds :
     twoEmbeddingsComparable
     isStrongResolution_kollarAffineRule
 
-theorem weakResolutionOfSingularitiesCharZero_holds :
-    WeakResolutionOfSingularitiesCharZero.{u} := by
-  obtain ⟨R, hR, _, _⟩ := strongResolutionOfSingularitiesCharZeroRelDim_holds.{u}
-  intro k _ _ X f _ _ _
-  exact ⟨(R k X f).top, (R k X f).topMap, (hR k X f).1, (hR k X f).2.1,
-    (hR k X f).2.2.1, (hR k X f).2.2.2.1⟩
-
 end Hironaka

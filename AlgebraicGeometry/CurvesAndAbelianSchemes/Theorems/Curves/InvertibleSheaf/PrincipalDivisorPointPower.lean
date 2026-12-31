@@ -133,15 +133,6 @@ theorem structureRes_injective {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W 
     Function.Injective (rO (X := X) h) :=
   _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.structureRes_injective h
 
-omit M in
-theorem alg_one (U : X.Opens) [Nonempty U] : alg U (1 : Γ(X, U)) = 1 := map_one _
-
-omit M in
-theorem alg_zero (U : X.Opens) [Nonempty U] : alg U (0 : Γ(X, U)) = 0 := map_zero _
-
-omit M in
-theorem alg_add (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a + b) = alg U a + alg U b := map_add _ _ _
-
 end Integral
 
 section Places
@@ -174,21 +165,6 @@ p2m_open "AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme Algeb
 p2m_open "CategoryTheory.MonoidalCategory AlgebraicGeometry.Scheme.Modules~restrict_smul_eq FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec AlgebraicCurve WithZero"
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
-
-noncomputable def fn (U : X.Opens) (m : Γ(I.module, U)) : Γ(X, U) :=
-  ofUnitSection U (I.moduleι.app U m)
-
-theorem fn_add (U : X.Opens) (m m' : Γ(I.module, U)) : fn I U (m + m') = fn I U m + fn I U m' := by
-  simp only [fn, map_add]; rfl
-
-theorem fn_zero (U : X.Opens) : fn I U (0 : Γ(I.module, U)) = 0 := by
-  simp only [fn, map_zero]; rfl
-
-theorem fn_sub (U : X.Opens) (m m' : Γ(I.module, U)) : fn I U (m - m') = fn I U m - fn I U m' := by
-  simp only [fn, map_sub]; rfl
-
-theorem fn_smul (U : X.Opens) (a : Γ(X, U)) (m : Γ(I.module, U)) : fn I U (a • m) = a * fn I U m := by
-  simp only [fn, Scheme.Modules.Hom.app_smul]; rfl
 
 section Curve
 
@@ -482,15 +458,6 @@ namespace RatSec
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}} (M : X.Modules)
-
-section Integral
-
-variable [IsIntegral X]
-
-omit M in
-theorem alg_one (U : X.Opens) [Nonempty U] : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (1 : Γ(X, U)) = 1 := map_one _
-
-end Integral
 
 section Places
 
@@ -804,110 +771,6 @@ namespace RatSec
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}} (M : X.Modules)
-
-noncomputable abbrev rM {V W : X.Opens} (h : V ≤ W) : Γ(M, W) → Γ(M, V) := fun y => M.presheaf.map (homOfLE h).op y
-
-noncomputable abbrev rO {V W : X.Opens} (h : V ≤ W) : Γ(X, W) → Γ(X, V) := fun g => X.presheaf.map (homOfLE h).op g
-
-theorem moduleRes_moduleRes {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (y : Γ(M, V₁)) :
-    rM M h₃₂ (rM M h₂₁ y) = rM M (h₃₂.trans h₂₁) y := by
-  show (M.presheaf.map (homOfLE h₂₁).op ≫ M.presheaf.map (homOfLE h₃₂).op) y = _
-  rw [← Functor.map_comp]; rfl
-
-omit M in
-theorem restrictionMap_restrictionMap {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (g : Γ(X, V₁)) :
-    rO h₃₂ (rO h₂₁ g) = rO (h₃₂.trans h₂₁) g := by
-  show (X.presheaf.map (homOfLE h₂₁).op ≫ X.presheaf.map (homOfLE h₃₂).op).hom g = _
-  rw [← Functor.map_comp]; rfl
-
-omit M in
-theorem structureRes_self {V : X.Opens} (h : V ≤ V) (g : Γ(X, V)) : rO h g = g := by
-  show (X.presheaf.map (homOfLE h).op).hom g = g
-  rw [Subsingleton.elim (homOfLE h) (𝟙 V), op_id, X.presheaf.map_id]; rfl
-
-theorem rM_smul {V W : X.Opens} (h : V ≤ W) (g : Γ(X, W)) (y : Γ(M, W)) :
-    rM M h (g • y) = rO h g • rM M h y := M.map_smul _ _ _
-
-section Transport
-
-variable (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)
-
-theorem hat_eq {W : X.Opens} (hWV : W ≤ V) : V.ι ''ᵁ V.ι ⁻¹ᵁ W = W := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right.mpr hWV]
-
-theorem le_hat {W : X.Opens} (hWV : W ≤ V) : W ≤ V.ι ''ᵁ V.ι ⁻¹ᵁ W := (hat_eq V hWV).ge
-theorem hat_le {W : X.Opens} (hWV : W ≤ V) : V.ι ''ᵁ V.ι ⁻¹ᵁ W ≤ W := (hat_eq V hWV).le
-
-noncomputable def eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
-  (e.hom.app (V.ι ⁻¹ᵁ W)).hom m
-
-noncomputable def eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
-  (e.inv.app (V.ι ⁻¹ᵁ W)).hom a
-
-theorem eApp_smul (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    eApp M V e W (a • m) = a * eApp M V e W m := by
-  have hinv : (Scheme.Hom.appIso V.ι (V.ι ⁻¹ᵁ W)).inv a = a := by
-    rw [Scheme.Opens.ι_appIso]; rfl
-  have h := Hom.app_smul e.hom (U := V.ι ⁻¹ᵁ W) a m
-  have hl := FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv.restrict_smul_eq M V (V.ι ⁻¹ᵁ W) a m
-  rw [hinv] at hl
-  unfold eApp
-  rw [← hl]
-  exact h.trans rfl
-
-theorem eApp_res {W₁ W₂ : X.Opens} (h : W₂ ≤ W₁) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W₁)) :
-    eApp M V e W₂ (rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) m)
-      = rO (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (eApp M V e W₁ m) := by
-  have hnat := e.hom.mapPresheaf.naturality (homOfLE (Scheme.Hom.preimage_mono V.ι h)).op
-  have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
-  have e1 : (Scheme.Hom.opensFunctor V.ι).map (homOfLE (Scheme.Hom.preimage_mono V.ι h))
-      = homOfLE (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) := Subsingleton.elim _ _
-  rw [restrict_map, e1] at hx
-  exact hx
-
-noncomputable def ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : Γ(X, W) :=
-  rO (le_hat V hWV) (eApp M V e W (rM M (hat_le V hWV) m))
-
-noncomputable def ψinv {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : Γ(M, W) :=
-  rM M (le_hat V hWV) (eInv M V e W (rO (hat_le V hWV) a))
-
-omit M e in
-theorem structureRes_leHat_hatLe {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : rO (le_hat V hWV) (rO (hat_le V hWV) a) = a := by
-  rw [restrictionMap_restrictionMap, structureRes_self]
-theorem ψ_smul {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) (m : Γ(M, W)) :
-    ψ M V e hWV (a • m) = a * ψ M V e hWV m := by
-  simp only [ψ]
-  rw [rM_smul, eApp_smul]
-  show (X.presheaf.map _).hom (_ * _) = a * _
-  rw [map_mul]
-  congr 1
-  exact structureRes_leHat_hatLe V hWV a
-
-theorem ψ_res {W₁ W₂ : X.Opens} (h₁ : W₁ ≤ V) (h : W₂ ≤ W₁) (m : Γ(M, W₁)) :
-    ψ M V e (h.trans h₁) (rM M h m) = rO h (ψ M V e h₁ m) := by
-  simp only [ψ]
-  have lhs : rM M (hat_le V (h.trans h₁)) (rM M h m)
-      = rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (rM M (hat_le V h₁) m) := by
-    rw [moduleRes_moduleRes, moduleRes_moduleRes]
-  rw [lhs, eApp_res M V e h, restrictionMap_restrictionMap, restrictionMap_restrictionMap]
-
-noncomputable def frame : Γ(M, V) := ψinv M V e le_rfl 1
-
-end Transport
-
-section Integral
-
-variable [IsIntegral X]
-
-omit M in
-theorem alg_injective (U : X.Opens) [Nonempty U] : Function.Injective (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg (X := X) U) :=
-  Scheme.germToFunctionField_injective X U
-
-omit M in
-theorem alg_one (U : X.Opens) [Nonempty U] : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (1 : Γ(X, U)) = 1 := map_one _
-
-end Integral
 
 end AlgebraicGeometry.Scheme.Modules.RatSec
 

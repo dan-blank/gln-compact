@@ -344,13 +344,6 @@ section Points
 
 variable (L : RelativeGroupLaw K f)
 
-theorem pull_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
-    {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t f) (β : SchemeHomOver f f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (x ⊚ β) =
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) ⊚ β :=
-  Subtype.ext (Category.assoc _ _ _).symm
-
 theorem pull_one {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
     {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) = L.one t' :=
@@ -379,38 +372,9 @@ variable (L : RelativeGroupLaw K f) {β : SchemeHomOver f f} (hβ : IsHom L β)
 include hβ
 
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (t₀ t₁ Ψ Ψ_snd)
-theorem Ψ_t₀ : Ψ L hβ t ξ ≫ t₀ L t (β := β) = t₁ t ξ (β := β) := by
-  rw [← Category.assoc, Ψ_snd]
-
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (c_fst k₀ q₁ x₁ Ψ_fst)
-theorem Ψ_pull_k₀ :
-    GoodReductionJacobian.schemeHomOverComp (Ψ L hβ t ξ) (Ψ_t₀ L hβ t ξ) (k₀ L t) =
-      L.mul _ (q₁ t ξ) (L.inv _ (x₁ t ξ)) := by
-  apply Subtype.ext
-  change Ψ L hβ t ξ ≫ (pullback.fst (L.endKerStr β) t ≫ L.endKerι β) = _
-  rw [← Category.assoc, Ψ_fst, c_fst]
-
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (x₀)
-theorem Ψ_pull_x₀ :
-    GoodReductionJacobian.schemeHomOverComp (Ψ L hβ t ξ) (Ψ_t₀ L hβ t ξ) (x₀ L t ξ) = x₁ t ξ := by
-  apply Subtype.ext
-  change Ψ L hβ t ξ ≫ (pullback.snd (L.endKerStr β) t ≫ ξ.1) = pullback.snd β.1 (ξ.1 ≫ β.1) ≫ ξ.1
-  rw [← Category.assoc, Ψ_snd]
-
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (Φ Φ_fst Φ_snd)
-theorem Ψ_Φ : Ψ L hβ t ξ ≫ Φ L hβ t ξ = 𝟙 _ := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, Φ_fst, Category.id_comp]
-    have h := L.mul_natural _ _ (Ψ L hβ t ξ) (Ψ_t₀ L hβ t ξ) (k₀ L t) (x₀ L t ξ)
-    have h' := congrArg Subtype.val h
-    change Ψ L hβ t ξ ≫ (L.mul _ (k₀ L t) (x₀ L t ξ)).1 = _ at h'
-    rw [h', Ψ_pull_k₀, Ψ_pull_x₀]
-    let := L.pointGroup (t₁ t ξ (β := β))
-    change ((q₁ t ξ (β := β)) * (x₁ t ξ (β := β))⁻¹ * (x₁ t ξ (β := β))).1 = _
-    rw [inv_mul_cancel_right]
-    rfl
-  · rw [Category.assoc, Φ_snd, Ψ_snd, Category.id_comp]
-
 theorem Φ_t₁ : Φ L hβ t ξ ≫ t₁ t ξ (β := β) = t₀ L t (β := β) := by
   rw [← Category.assoc, Φ_snd]
 

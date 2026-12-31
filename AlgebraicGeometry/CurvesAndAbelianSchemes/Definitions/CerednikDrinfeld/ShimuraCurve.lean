@@ -12,12 +12,6 @@ noncomputable section
 open scoped Quaternion TensorProduct MatrixGroups
 open IsDedekindDomain NumberField AlgebraicCurve
 
-namespace QuaternionAlgebra
-
-variable (a b : ℚ)
-
-end QuaternionAlgebra
-
 namespace CerednikDrinfeld
 
 open QuaternionAlgebra ModularCurve
@@ -184,9 +178,6 @@ def galJ (M : ShimuraCurveModel R ι 𝒮) : (AlgebraicClosure ℚ ≃ₐ[ℚ] A
 
 @[simp] theorem galJ_apply (M : ShimuraCurveModel R ι 𝒮) (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (c : M.J) :
     M.galJ σ c = M.gal σ • c := rfl
-
-def signTwist (ε : Nat.Primes → ℤˣ) : HeckeAlg →+* HeckeAlg :=
-  (MvPolynomial.aeval fun ℓ => ((ε ℓ : ℤ) : HeckeAlg) * MvPolynomial.X ℓ).toRingHom
 
 abbrev Tors (M : ShimuraCurveModel R ι 𝒮) (p : ℕ) : Type := ↥(Pic0.torsion (AlgebraicClosure ℚ) M.Fbar p)
 

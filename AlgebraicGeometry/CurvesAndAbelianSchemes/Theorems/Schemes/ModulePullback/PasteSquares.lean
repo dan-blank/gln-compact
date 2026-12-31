@@ -123,30 +123,6 @@ theorem route (M : X.Modules) :
 
 end Route
 
-section Head
-
-variable {X X₀' X₁' X₂' Y Y₀ Y₁ Y₂ : Scheme.{u}}
-  (a₁ : X₀' ⟶ X₁') (b₁ : X₁' ⟶ X) (a₂ : X₀' ⟶ X₂') (b₂ : X₂' ⟶ X) (d : X₀' ⟶ X)
-  (e₁ : a₁ ≫ b₁ = d) (e₂ : a₂ ≫ b₂ = d)
-  (s₀ : Y₀ ⟶ X₀') (s₁ : Y₁ ⟶ X₁') (s₂ : Y₂ ⟶ X₂') (s : Y ⟶ X)
-  (r₁ : Y₀ ⟶ Y₁) (p₁ : Y₁ ⟶ Y) (r₂ : Y₀ ⟶ Y₂) (p₂ : Y₂ ⟶ Y) (m : Y₀ ⟶ Y)
-  (G₁ : r₁ ≫ p₁ = m) (G₂ : r₂ ≫ p₂ = m)
-  (E₁ : s₀ ≫ a₁ = r₁ ≫ s₁) (F₁ : s₁ ≫ b₁ = p₁ ≫ s) (E₂ : s₀ ≫ a₂ = r₂ ≫ s₂) (F₂ : s₂ ≫ b₂ = p₂ ≫ s)
-
-theorem head (M : X.Modules) :
-    (pullback s₀).map ((τ a₁ b₁ d e₁).hom.app M ≫ (τ a₂ b₂ d e₂).inv.app M) ≫
-      (sqIso E₂).hom.app ((pullback b₂).obj M) ≫ (pullback r₂).map ((sqIso F₂).hom.app M) ≫
-        (τ r₂ p₂ m G₂).hom.app ((pullback s).obj M) =
-      (sqIso E₁).hom.app ((pullback b₁).obj M) ≫ (pullback r₁).map ((sqIso F₁).hom.app M) ≫
-        (τ r₁ p₁ m G₁).hom.app ((pullback s).obj M) := by
-  have h₁ := route a₁ b₁ d e₁ s₀ s₁ s r₁ p₁ m G₁ E₁ F₁ M
-  have h₂ := route a₂ b₂ d e₂ s₀ s₂ s r₂ p₂ m G₂ E₂ F₂ M
-  have h₂' := (Iso.inv_comp_eq ((pullback s₀).mapIso ((τ a₂ b₂ d e₂).app M))).mpr h₂
-  simp only [Functor.map_comp, Category.assoc]
-  exact (congrArg (fun k => (pullback s₀).map ((τ a₁ b₁ d e₁).hom.app M) ≫ k) h₂').trans h₁.symm
-
-end Head
-
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry

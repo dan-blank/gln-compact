@@ -6,7 +6,7 @@ import AlgebraicGeometry.Resolution.Coordinates.AffineSpaceCoordinates
 import AlgebraicGeometry.Resolution.Descent.ChartLocality
 import AlgebraicGeometry.Resolution.Descent.EmbeddedAlgorithm
 import AlgebraicGeometry.Resolution.Descent.GluingExistence
-import AlgebraicGeometry.Resolution.Descent.SmoothChartBaseChange
+import AlgebraicGeometry.Resolution.Descent.LiftStandardSmooth
 import AlgebraicGeometry.Resolution.Isolation.ChartInputs
 import AlgebraicGeometry.Resolution.Isolation.ChartIsolationStep
 import AlgebraicGeometry.Resolution.Isolation.Step

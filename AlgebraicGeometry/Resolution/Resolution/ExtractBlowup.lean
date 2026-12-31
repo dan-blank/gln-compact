@@ -193,13 +193,6 @@ theorem noetherianSpace_aliveScheme (j : ℕ)
 def frozenOpen (i : ℕ) (h : IsOpen (S.frozenLocus i)) : (S.resolutionDef17 i).Opens :=
   ⟨S.frozenLocus i, h⟩
 
-theorem frozenOpen_coe (i : ℕ) (h : IsOpen (S.frozenLocus i)) :
-    ((S.frozenOpen i h : (S.resolutionDef17 i).Opens) : Set ↥(S.resolutionDef17 i)) =
-      S.frozenLocus i := rfl
-
-theorem mem_frozenOpen (i : ℕ) (h : IsOpen (S.frozenLocus i)) (x : ↥(S.resolutionDef17 i)) :
-    x ∈ S.frozenOpen i h ↔ x ∈ S.frozenLocus i := Iff.rfl
-
 theorem image_frozenLocus_subset_support (i : ℕ) :
     ⇑(S.resolutionDef21 i).base '' (S.frozenLocus i) ⊆
       ((S.ambientCenter i).support : Set ↥(S.level i)) := by

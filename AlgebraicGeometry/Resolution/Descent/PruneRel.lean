@@ -119,10 +119,6 @@ theorem prune_equiv_self {X : Scheme.{u}} (t : BlowupSeq X)
   unfold BlowupSeq.Equiv
   exact ⟨hplen, fun i _ => eqToIso (congrArg t.obj (hret i)), h1, h2, h3⟩
 
-theorem prune_prune_equiv {X : Scheme.{u}} (t : BlowupSeq X) :
-    t.prune.prune.Equiv t.prune :=
-  t.prune.prune_equiv_self (fun _ hi => t.prune_center_ne_top hi)
-
 end BlowupSeq
 
 private theorem isPullback_eqToHom_right {P Y X Z X' Z' : Scheme.{u}}

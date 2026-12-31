@@ -446,23 +446,6 @@ theorem isMarked_toBlowupData_ofMarkedSeq_phaseTwo (hG : GeomInputs.{u}) {T : Ma
         (ctrlTransform_eq_toBlowupData_ctrlIdeal t T.ideal T.mult i)
     exact (mem_coSupport_iff _ _ _).2 (he ▸ h1)
 
-theorem parts_ctrlTransform_final_phaseTwo (hG : GeomInputs.{u}) {T : MarkedTriple.{u}}
-    (hT : T.Valid) {M N : T.scheme.IdealSheafData}
-    (hsplit : IsMonomialSplitting T.boundary T.ideal M N)
-    {s : ℕ} (hs : 1 ≤ s)
-    (hord : ∀ x ∈ coSupport T.ideal T.mult, orderAt N x ≤ (s : ℕ∞))
-    (t : MarkedBlowupSeq T.structMap (N ^ T.mult ⊔ T.ideal ^ s) (T.mult * s) T.boundary)
-    (hTop : (T.subst (t.obj t.length) (t.stageMap t.length)
-      (MarkedBlowupSeq.ctrlTransform t T.ideal T.mult t.length) (t.boundary t.length)).Valid) :
-    nonMonomialPart (t.boundary t.length)
-        (MarkedBlowupSeq.ctrlTransform t T.ideal T.mult t.length) =
-        MarkedBlowupSeq.ctrlNonMon t N s t.length ∧
-      monomialPart (t.boundary t.length)
-        (MarkedBlowupSeq.ctrlTransform t T.ideal T.mult t.length) =
-        MarkedBlowupSeq.ctrlMon t M T.mult s t.length := by
-  have hspl := (phaseTwoSplitting_level hG hT hsplit hs hord t t.length le_rfl).2.1
-  exact ⟨hG.nonMonomialPart_eq _ hTop _ _ hspl, hG.monomialPart_eq _ hTop _ _ hspl⟩
-
 theorem orderAt_ctrlNonMon_final_lt (hG : GeomInputs.{u}) {T : MarkedTriple.{u}} (hT : T.Valid)
     {M N : T.scheme.IdealSheafData} (hsplit : IsMonomialSplitting T.boundary T.ideal M N)
     {s : ℕ} (hs : 1 ≤ s)

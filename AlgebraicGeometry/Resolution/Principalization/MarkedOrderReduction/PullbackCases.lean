@@ -650,52 +650,6 @@ theorem exists_lift_of_forall_comap_eq_top {X Y : Scheme.{u}} (g : Y ⟶ X) (t :
         exists_lift_succ_of_comap_center_eq_top g t i hi' u hu (h i hi' u hu)
       exact ⟨v, hv⟩
 
-theorem exists_lift_of_dead {X Y : Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
-    (t : BlowupData X)
-    (hdead : ∀ i : ℕ, i < t.length → ∀ z : ↥(t.obj i), z ∈ (t.center i).support →
-      ∀ y : ↥Y, g.base y ≠ (t.proj i).base z) :
-    ∀ i : ℕ, i ≤ t.length → ∃ u : Y ⟶ t.obj i, IsPullback u (𝟙 Y) (t.proj i) g := by
-  intro i hi
-  exact ⟨(markedOrderReductionDef1 g t hdead i hi).1, (markedOrderReductionDef1 g t hdead i hi).2⟩
-
-theorem dead_of_comap_eq_top {X Y T : Scheme.{u}} (g : Y ⟶ X) (π : T ⟶ X)
-    (I : T.IdealSheafData) (u : Y ⟶ T) (hu : IsPullback u (𝟙 Y) π g)
-    (htop : I.comap u = ⊤) :
-    ∀ z : ↥T, z ∈ I.support → ∀ y : ↥Y, g.base y ≠ π.base z := by
-  intro z hz y hy
-  obtain ⟨w, hw1, -⟩ := Scheme.Pullback.exists_preimage_pullback z y hy.symm
-  have h5 : (hu.isoPullback.inv ≫ u).base w = (pullback.fst π g).base w :=
-    congrArg (fun f : pullback π g ⟶ T => f.base w) hu.isoPullback_inv_fst
-  have h4 : u.base (hu.isoPullback.inv.base w) = z :=
-    ((base_comp_apply hu.isoPullback.inv u w).symm.trans h5).trans hw1
-  have hmem : hu.isoPullback.inv.base w ∈ (I.comap u).support :=
-    Scheme.IdealSheafData.mem_support_comap.mpr (by rw [h4]; exact hz)
-  have hsupp : (I.comap u).support = ⊥ :=
-    (Scheme.IdealSheafData.support_eq_bot_iff _).mpr htop
-  rw [hsupp] at hmem
-  have hmem' : hu.isoPullback.inv.base w ∈ ((⊥ : TopologicalSpace.Closeds ↥Y) : Set ↥Y) := hmem
-  rw [TopologicalSpace.Closeds.coe_bot] at hmem'
-  simp at hmem'
-
-theorem dead_of_exists_lift_comap_eq_top {X Y : Scheme.{u}} (g : Y ⟶ X) (t : BlowupData X)
-    (h : ∀ i : ℕ, i < t.length → ∃ u : Y ⟶ t.obj i, IsPullback u (𝟙 Y) (t.proj i) g ∧
-      (t.center i).comap u = ⊤) :
-    ∀ i : ℕ, i < t.length → ∀ z : ↥(t.obj i), z ∈ (t.center i).support →
-      ∀ y : ↥Y, g.base y ≠ (t.proj i).base z := by
-  intro i hi
-  obtain ⟨u, hu, htop⟩ := h i hi
-  exact dead_of_comap_eq_top g (t.proj i) (t.center i) u hu htop
-
-theorem dead_of_forall_comap_eq_top {X Y : Scheme.{u}} (g : Y ⟶ X) (t : BlowupData X)
-    (h : ∀ i : ℕ, i < t.length → ∀ u : Y ⟶ t.obj i, IsPullback u (𝟙 Y) (t.proj i) g →
-      (t.center i).comap u = ⊤) :
-    ∀ i : ℕ, i < t.length → ∀ z : ↥(t.obj i), z ∈ (t.center i).support →
-      ∀ y : ↥Y, g.base y ≠ (t.proj i).base z := by
-  refine dead_of_exists_lift_comap_eq_top g t ?_
-  intro i hi
-  obtain ⟨u, hu⟩ := exists_lift_of_forall_comap_eq_top g t h i (le_of_lt hi)
-  exact ⟨u, hu, h i hi u hu⟩
-
 end Lifts
 
 section Skip
@@ -860,15 +814,6 @@ theorem nonempty_concatSkip {X X' : Scheme.{u}} (φ : X' ⟶ X) (s' : BlowupData
     markedOrderReductionDef8 c.topMap n hdead (emptyBlowupData (s'.obj s'.length)) hE
   exact ⟨ofConcatEmpty φ s' (s.concat n).toSeq (emptyBlowupData (s'.obj s'.length)) hE
     (PullbackComparison.concat s n s' (emptyBlowupData (s'.obj s'.length)) c e₀)⟩
-
-noncomputable def concatSkip {X X' : Scheme.{u}} (φ : X' ⟶ X) (s' : BlowupData X')
-    (s : BlowupData X) (n : BlowupData (s.obj s.length))
-    (c : PullbackComparison φ s'.toSeq s.toSeq)
-    (hmiss : ∀ i : ℕ, s.length ≤ i → i < s.length + n.length →
-      ∀ z : ↥((s.concat n).obj i), z ∈ ((s.concat n).center i).support →
-        ∀ x' : ↥X', φ.base x' ≠ ((s.concat n).proj i).base z) :
-    PullbackComparison φ s'.toSeq (s.concat n).toSeq :=
-  (nonempty_concatSkip φ s' s n c hmiss).some
 
 end Skip
 

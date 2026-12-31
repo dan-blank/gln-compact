@@ -86,14 +86,6 @@ theorem card_le_ringKrullDim_stalk (hU : IsAffineOpen U) (c : EtaleChart p U m)
     rw [Finset.card_univ, Fintype.card_fin] at hcard
     exact_mod_cast hcard
 
-theorem card_le_ringKrullDim_stalk_of_germ_mem_maximalIdeal (hU : IsAffineOpen U)
-    (c : EtaleChart p U m) (x : X) (hx : x ∈ U) (J : Finset (Fin m))
-    (hJ : ∀ j ∈ J, X.presheaf.germ U x hx (c.coord j) ∈
-      IsLocalRing.maximalIdeal (X.presheaf.stalk x)) :
-    (J.card : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x) :=
-  card_le_ringKrullDim_stalk hU c x hx J
-    (fun j hj => (germ_mem_maximalIdeal_iff hU x hx (c.coord j)).mp (hJ j hj))
-
 theorem chartCoord_mem_primeIdealOf_of_restrictIdeal_eq_coordIdeal_singleton
     (hU : IsAffineOpen U) (c : EtaleChart p U m)
     (j : Fin m) (D : X.IdealSheafData) (hD : restrictIdeal D U = c.coordIdeal {j})

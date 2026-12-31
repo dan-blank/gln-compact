@@ -67,11 +67,6 @@ theorem phaseTwoTriple_valid (hG : GeomInputs.{u}) {T : MarkedTriple.{u}} (hT : 
     orderAt_topNonMonomial_le_phaseTwoInv hG hT s
   exact (valid_withNonMonomial_pow_sup_pow h1 hv hord).1
 
-theorem orderAt_comap_eqToHom {A B : Scheme.{u}} (h : A = B) (J : B.IdealSheafData) (x : ↥A) :
-    orderAt (J.comap (eqToHom h)) x = orderAt J ((eqToHom h).base x) := by
-  subst h
-  simp
-
 end AuxTriple
 
 section Round

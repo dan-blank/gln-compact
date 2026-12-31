@@ -196,9 +196,6 @@ noncomputable def antipodeQ : (A ⧸ I) →ₐ[F] (A ⧸ I) :=
     (fun a ha => by
       simpa [antipodeAlgHom_apply] using (Ideal.Quotient.eq_zero_iff_mem).mpr (hanti a ha))
 
-lemma antipodeQ_mk (a : A) :
-    antipodeQ I hanti (Ideal.Quotient.mk I a) = Ideal.Quotient.mk I (HopfAlgebraStruct.antipode (R := F) a) := rfl
-
 omit hcomul hcounit hanti in
 lemma algMap_apply {B C B' C' : Type*} [CommRing B] [CommRing C] [CommRing B'] [CommRing C']
     [Algebra F B] [Algebra F C] [Algebra F B'] [Algebra F C'] (f : B →ₐ[F] B') (g : C →ₐ[F] C')
@@ -743,8 +740,6 @@ noncomputable def g : H →ₐ[↥K] C K :=
       show θ K (Coalgebra.comul (R := k) (a : H)) = algebraMap (↥K) (C K) a
       rw [θ_comul_of_mem K hΔ a.2]
       rfl }
-
-theorem g_apply (h : H) : g K hΔ h = θ K (Coalgebra.comul (R := k) h) := rfl
 
 noncomputable def β : H ⊗[↥K] H →ₐ[H] C K :=
   Algebra.TensorProduct.lift (Algebra.ofId H (C K)) (g K hΔ) (fun _ _ => Commute.all _ _)
@@ -1507,10 +1502,6 @@ set_option autoImplicit false
 open scoped TensorProduct
 
 universe u v
-
-namespace FaithfullyFlatCodescent
-
-end FaithfullyFlatCodescent
 
 namespace SubalgebraBaseChangeFlatness
 

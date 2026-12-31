@@ -45,10 +45,6 @@ theorem pow_smul_apply_add_eq (x : TateModule p M) (n k : ℕ) :
 @[simp] theorem coe_neg (x : TateModule p M) : ((-x : TateModule p M) : ℕ → M) = -x := rfl
 @[simp] theorem coe_sub (x y : TateModule p M) : ((x - y : TateModule p M) : ℕ → M) = x - y := rfl
 
-theorem apply_zero (x : TateModule p M) : (x : ℕ → M) 0 = 0 := by
-  have h := torsion x 0
-  rwa [pow_zero, Nat.cast_one, one_smul] at h
-
 theorem natCast_smul_eq_mod {n c : ℕ} {m : M} (hm : ((p ^ n : ℕ) : ℤ) • m = 0) :
     (c : ℤ) • m = ((c % p ^ n : ℕ) : ℤ) • m := by
   conv_lhs => rw [← Nat.div_add_mod c (p ^ n)]
@@ -704,14 +700,6 @@ noncomputable def tateModuleRepOfBasis
     (b : Module.Basis (Fin 2) ℤ_[p] (TateModule p (W⁄(AlgebraicClosure ℚ)).Point)) :
     (W.tateModuleRepOfBasis p hcard b).V = TateModule p (W⁄(AlgebraicClosure ℚ)).Point := rfl
 
-theorem tateModuleRepOfBasis_ρ
-    (hcard : ∀ n : ℕ, Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ))
-      = (p ^ n) ^ 2)
-    (b : Module.Basis (Fin 2) ℤ_[p] (TateModule p (W⁄(AlgebraicClosure ℚ)).Point)) :
-    (W.tateModuleRepOfBasis p hcard b).ρ
-      = TateModule.rep p (W⁄(AlgebraicClosure ℚ)).Point (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :=
-  rfl
-
 @[simp] theorem tateModuleRepOfBasis_ρ_apply
     (hcard : ∀ n : ℕ, Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ))
       = (p ^ n) ^ 2)
@@ -760,13 +748,6 @@ noncomputable def tateModuleRep (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Pri
       Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) :
     (W.tateModuleRep p hcard).V = TateModule p (W⁄(AlgebraicClosure ℚ)).Point := rfl
 
-theorem tateModuleRep_ρ (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
-    (hcard : ∀ n : ℕ,
-      Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) :
-    (W.tateModuleRep p hcard).ρ
-      = TateModule.rep p (W⁄(AlgebraicClosure ℚ)).Point (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :=
-  rfl
-
 @[simp] theorem tateModuleRep_ρ_apply (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
     (hcard : ∀ n : ℕ,
       Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2)
@@ -774,11 +755,5 @@ theorem tateModuleRep_ρ (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
     (n : ℕ) :
     ((show TateModule p (W⁄(AlgebraicClosure ℚ)).Point from (W.tateModuleRep p hcard).ρ σ x) : ℕ → _) n
       = σ • (x : ℕ → (W⁄(AlgebraicClosure ℚ)).Point) n := rfl
-
-theorem tateModuleRepOfBasis_eq_tateModuleRep (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
-    (hcard : ∀ n : ℕ,
-      Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2)
-    (b : Module.Basis (Fin 2) ℤ_[p] (TateModule p (W⁄(AlgebraicClosure ℚ)).Point)) :
-    W.tateModuleRepOfBasis p hcard b = W.tateModuleRep p hcard := rfl
 
 end WeierstrassCurve

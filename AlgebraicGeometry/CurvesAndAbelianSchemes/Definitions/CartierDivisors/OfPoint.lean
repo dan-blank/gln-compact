@@ -14,9 +14,6 @@ variable {𝒞 S : Scheme.{u}} (f : 𝒞 ⟶ S) {T : Scheme.{u}} {g : T ⟶ S}
 noncomputable def graphOver (a : T ⟶ 𝒞) (ha : a ≫ f = g) : T ⟶ pullback f g :=
   pullback.lift a (𝟙 T) (ha.trans (Category.id_comp g).symm)
 
-lemma graphOver_eq_lift (a : T ⟶ 𝒞) (ha : a ≫ f = g) :
-    graphOver f a ha = pullback.lift a (𝟙 T) (ha.trans (Category.id_comp g).symm) := rfl
-
 @[reassoc (attr := simp)]
 lemma graphOver_fst (a : T ⟶ 𝒞) (ha : a ≫ f = g) :
     graphOver f a ha ≫ pullback.fst f g = a :=

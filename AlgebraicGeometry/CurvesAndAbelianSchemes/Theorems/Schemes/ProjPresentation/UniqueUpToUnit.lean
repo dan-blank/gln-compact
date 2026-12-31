@@ -76,28 +76,12 @@ theorem iSup_U : ⨆ i, U 𝔓 i = ⊤ := by
   rw [Proj.opensRange_awayι] at h2
   exact TopologicalSpace.Opens.mem_iSup.2 ⟨j, h2⟩
 
-noncomputable def coeff (i : Fin (N + 1)) (W : X.Opens) (hW : W ≤ U 𝔓 i) :
-    Γ(M, W) →ₗ[Γ(X, W)] Γ(X, W) :=
-  (LinearEquiv.ofBijective (LinearMap.toSpanSingleton Γ(X, W) _ (a 𝔓 i W)) (bijective_smul_a 𝔓 i W hW)).symm.toLinearMap
-
-theorem coeff_smul (i : Fin (N + 1)) (W : X.Opens) (hW : W ≤ U 𝔓 i) (g : Γ(X, W)) :
-    coeff 𝔓 i W hW (g • a 𝔓 i W) = g := by
-  unfold coeff
-  apply (bijective_smul_a 𝔓 i W hW).1
-  change (LinearMap.toSpanSingleton Γ(X, W) _ (a 𝔓 i W))
-    ((LinearEquiv.ofBijective (LinearMap.toSpanSingleton Γ(X, W) _ (a 𝔓 i W)) (bijective_smul_a 𝔓 i W hW)).symm
-      (g • a 𝔓 i W)) = g • a 𝔓 i W
-  rw [← LinearEquiv.ofBijective_apply (hf := bijective_smul_a 𝔓 i W hW), LinearEquiv.apply_symm_apply]
-
 variable {M' : X.Modules} (𝔔 : Scheme.Modules.ProjPresentation M' f N) (h : 𝔓.toProj = 𝔔.toProj)
 
 include h in
 theorem U_eq (i : Fin (N + 1)) : U 𝔓 i = U 𝔔 i := by
   change 𝔓.toProj ⁻¹ᵁ D R N i = 𝔔.toProj ⁻¹ᵁ D R N i
   rw [h]
-
-noncomputable def floc (W : X.Opens) (hW : ∃ i, W ≤ U 𝔓 i) : Γ(M, W) →ₗ[Γ(X, W)] Γ(M', W) :=
-  (LinearMap.toSpanSingleton Γ(X, W) _ (a 𝔔 hW.choose W)).comp (coeff 𝔓 hW.choose W hW.choose_spec)
 
 end TwoPresSol
 

@@ -510,8 +510,6 @@ noncomputable def gluePresheafHom : L₁.presheaf ⟶ L₂.presheaf where
 noncomputable def glueHom : L₁ ⟶ L₂ :=
   ⟨PresheafOfModules.homMk (gluePresheafHom ψ hψ hf) (fun W r m => glue_smul ψ hψ hf W.unop r m)⟩
 
-theorem glueHom_app (W : Y.Opens) (s : Γ(L₁, W)) : (glueHom ψ hψ hf).app W s = glue ψ hψ hf W s := rfl
-
 include hψ in
 
 theorem glue_image (i : ι) (V : (X i).Opens) (m : Γ(L₁, (f i) ''ᵁ V)) :

@@ -133,8 +133,6 @@ section dictionary
 
 variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 
-theorem Mod_map_obj (L : Y.Modules) : (MOD.map f.op.toLoc).toFunctor.obj L = (pullback f).obj L := rfl
-
 theorem Mod_map_map {L L' : Y.Modules} (a : L ⟶ L') :
     (MOD.map f.op.toLoc).toFunctor.map a = (pullback f).map a := rfl
 

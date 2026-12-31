@@ -143,18 +143,4 @@ structure IsPrincAlg (A : PrincAlg.{u}) : Prop where
         (A k X' p' (I.comap φ) hI' (E.map fun D => D.comap φ) hE').toBlowupSeq
         (A k X p I hI E hE).toBlowupSeq
 
-namespace IsPrincAlg
-
-theorem resolves {A : PrincAlg.{u}} (h : IsPrincAlg A)
-    (k : Type u) [Field k] [CharZero k] (X : Scheme.{u})
-    (p : X ⟶ Spec (CommRingCat.of k))
-    [AlgebraicGeometry.Smooth p] [AlgebraicGeometry.LocallyOfFiniteType p]
-    [AlgebraicGeometry.QuasiCompact p]
-    (I : X.IdealSheafData) (hI : NonzeroOnComponents I)
-    (E : List X.IdealSheafData) (hE : CoordinatesDef2 p E) :
-    (A k X p I hI E hE).Resolves :=
-  (MarkedSeq.resolves_iff _).mpr (h.final_eq_top k X p I hI E hE)
-
-end IsPrincAlg
-
 end Hironaka

@@ -51,17 +51,6 @@ theorem isPullbackSeq_of_coSupport_comap_eq_empty
     exact hfy
   exact hy2.elim
 
-theorem isPullbackSeq_of_coSupport_comap_eq_empty_of_facts
-    (hinv : IsoInvariance.{u}) (P : ℕ → Prop) (A : ℕ → Principalization.{u})
-    (B : Principalization.{u})
-    (_hstar : StarFacts hinv P A) (_hdesc : DescentFacts hinv P A B)
-    (T : MarkedTriple.{u}) (h : Hyp P T)
-    (Y : Scheme.{u}) (φ : Y ⟶ T.scheme) [AlgebraicGeometry.Smooth φ]
-    (n : BlowupSeq Y) (hn : n.length = 0)
-    (hempty : coSupport (T.ideal.comap φ) T.mult = (∅ : Set ↥Y)) :
-    IsPullbackSeq φ n (mainFunctor hinv A T).toBlowupSeq :=
-  isPullbackSeq_of_coSupport_comap_eq_empty hinv P A T h Y φ n hn hempty
-
 end MaxContactFunctor
 
 end Hironaka

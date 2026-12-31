@@ -118,10 +118,6 @@ def ofIsPushforwardSeq (hemb : S.emb ≫ f = S'.emb)
   ambientCenter_eq := fun i hi => ofSeq_ambientCenter S S' f h i hi
   ker_levelMap_succ := fun i hi => ofSeq_ker S S' f h i hi
 
-theorem ofIsPushforwardSeq_ambientMap (hemb : S.emb ≫ f = S'.emb)
-    (h : IsPushforwardSeq f S.ambientSeq S'.ambientSeq) :
-    (ofIsPushforwardSeq S S' f hemb h).ambientMap = f := rfl
-
 end OfSeq
 
 section Alive

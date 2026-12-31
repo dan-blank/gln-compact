@@ -397,10 +397,6 @@ theorem minLevel_eq_zero_iff {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
     · intro hr
       exact ((Set.mem_empty_iff_false r).mp hr).elim
 
-theorem one_le_minLevel_of_ne_zero {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
-    (L : List Y.IdealSheafData) (h : minLevel I m L ≠ 0) : 1 ≤ minLevel I m L :=
-  Nat.pos_of_ne_zero h
-
 theorem exists_isCandidate_minLevel {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
     (L : List Y.IdealSheafData) (h : minLevel I m L ≠ 0) :
     ∃ (J : Finset (Fin L.length)) (C : Set ↥Y), IsCandidate I m L (minLevel I m L) J C := by
@@ -913,12 +909,6 @@ theorem finite_maxCandidatePairs (hGeom : MonomialGeomInputs.{u}) {T : MarkedTri
   refine (finite_candidatePairs hGeom hT).subset ?_
   rintro ⟨J, C⟩ ⟨hcand, -⟩
   exact ⟨minLevel T.ideal T.mult T.boundary, hcand⟩
-
-theorem finite_optimalComponents (hGeom : MonomialGeomInputs.{u}) {T : MarkedTriple.{u}}
-    (hT : MonomialStep.IsLocallyMonomialTriple T) :
-    (optimalComponents T.ideal T.mult T.boundary).Finite :=
-  (hGeom.components_finite T hT.valid (chosenIndices T.ideal T.mult T.boundary)).subset
-    (optimalComponents_subset_components T.ideal T.mult T.boundary)
 
 end Hironaka
 

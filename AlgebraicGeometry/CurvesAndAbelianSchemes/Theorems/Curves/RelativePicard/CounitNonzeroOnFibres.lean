@@ -418,8 +418,6 @@ variable (A' : Type u) [CommRing A'] [Algebra A A']
 
 noncomputable abbrev φA : CommRingCat.of A ⟶ CommRingCat.of A' := CommRingCat.ofHom (algebraMap A A')
 
-lemma specMap_eq : Scheme.TwoAffineOpenCover.specMap A A' = Spec.map (φA (A := A) A') := rfl
-
 theorem exists_linearEquiv_tensor_ΓMod_pullback (N : (Spec (CommRingCat.of A)).Modules)
     (hN : IsIso (Scheme.Modules.fromTildeΓ (R := .of A) N)) :
     ∃ σ : A' ⊗[A] (ΓMod N) ≃ₗ[A']

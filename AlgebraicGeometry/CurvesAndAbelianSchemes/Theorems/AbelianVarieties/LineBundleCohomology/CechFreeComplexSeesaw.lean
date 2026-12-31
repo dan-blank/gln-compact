@@ -414,14 +414,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 
 namespace SeesawMain
 
-end SeesawMain
-
-namespace SeesawMain
-
-end SeesawMain
-
-namespace SeesawMain
-
 theorem bijective_sections_quotient (K : Type) [Field K] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of K))
     (hA : AbelianSchemePropertyBundle K f) (R : Type) [CommRing R] (bR : Spec (CommRingCat.of R) ⟶ A) (I : Ideal R) :
     Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of (R ⧸ I))).inv ≫
@@ -867,20 +859,6 @@ theorem comp_congr_hom_app_pullbackLocalSection {X Y Z : Scheme.{0}} (f : X ⟶ 
   rw [hc]
   simp only [Iso.refl_hom, NatTrans.id_app, Scheme.Modules.Hom.id_app]
   exact (map_endo_eq ((Scheme.Modules.pullback (f ≫ g)).obj L) _ _).symm
-
-theorem rho_res {X Y Z : Scheme.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) (g' : X ⟶ Z) (h : f ≫ g = g')
-    (L : Z.Modules) (W : Z.Opens) (AY : Y.Opens) (AX : X.Opens) (hY : AY ≤ g ⁻¹ᵁ W) (hX : AX ≤ g' ⁻¹ᵁ W)
-    (eX : AX = f ⁻¹ᵁ AY) (y : Γ(L, W)) :
-    ((Scheme.Modules.pullback g').obj L).presheaf.map (eqToHom eX).op
-      ((((Scheme.Modules.pullbackComp f g).app L ≪≫ (Scheme.Modules.pullbackCongr h).app L :
-          (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj L) ≅ (Scheme.Modules.pullback g').obj L)).hom.app
-        (f ⁻¹ᵁ AY)
-        (Scheme.Modules.pullbackLocalSection f
-          (((Scheme.Modules.pullback g).obj L).presheaf.map (homOfLE hY).op (Scheme.Modules.pullbackLocalSection g y)))) =
-      ((Scheme.Modules.pullback g').obj L).presheaf.map (homOfLE hX).op (Scheme.Modules.pullbackLocalSection g' y) := by
-  have hle : f ⁻¹ᵁ AY ≤ g' ⁻¹ᵁ W := by rw [← h]; exact fun _ hx => hY hx
-  rw [← Scheme.Modules.map_homOfLE_pullbackLocalSection, ← app_map', comp_congr_hom_app_pullbackLocalSection f g g' h]
-  rw [map_map_eq _ _ _ (homOfLE hle).op, map_map_eq _ _ _ (homOfLE hX).op]
 
 end SliceTransitionMaps
 

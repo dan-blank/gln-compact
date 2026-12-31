@@ -87,9 +87,6 @@ namespace NumberField
 p2m_export "NumberField" "mk"
 p2m_open "NumberField"
 end NumberField
-namespace Pointwise
-p2m_open "Pointwise"
-end Pointwise
 namespace Polynomial
 p2m_export "Polynomial" "coe_one algebraMap_eq unique ext_iff toSubring map comp coe_mul coe_sub coe_smul algebraMap_apply ext ring"
 p2m_open "Polynomial"
@@ -98,9 +95,6 @@ namespace Submodule
 p2m_export "Submodule" "quotEquivOfEq inclusion mem_sup_right coe_smul smul_mem' mk smul_mem coe_mem Quotient.mk span restrictScalars projectionOnto_apply_left restrictScalars_top mem_closure_iff Quotient.restrictScalarsEquiv mem_comap mem_top Quotient.equiv mem_span_singleton mkQ map_mono map_smul' equivMapOfInjective zero quotientQuotientEquivQuotient coe_eq_zero range_subtype Quotient.mk_surjective restrictScalars_mono map coe_mk exists_isCompl projectionOnto finiteDimensional_of_le smul_def restrictScalarsEquiv ext ker_mkQ comap finiteDimensional_sup liftQ mem_sup_left smul restrictScalars_mem"
 p2m_open "Submodule"
 end Submodule
-namespace Topology
-p2m_open "Topology"
-end Topology
 namespace WithZero
 p2m_export "WithZero" "coe_one map coe_mul exp_eq_coe_ofAdd coe exp_ne_zero exp exp_zero exp_le_exp"
 p2m_open "WithZero"
@@ -183,7 +177,7 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk dCoord DCoordGenerates differentialCoeff differentialCoeff_smul_dCoord uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict adicCompletion adicCompletionIntegers"
 p2m_open "AlgebraicCurve.Place"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateChainRule.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 variable (σ : F ≃ₐ[K] F)
@@ -196,7 +190,7 @@ namespace Divisor
 p2m_export "AlgebraicCurve.Divisor" "smul_def smul_apply"
 p2m_open "AlgebraicCurve.Divisor"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateChainRule.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 
@@ -206,7 +200,7 @@ namespace Pic0
 p2m_export "AlgebraicCurve.Pic0" "mk mk_surjective"
 p2m_open "AlgebraicCurve.Pic0"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateChainRule.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 
@@ -247,36 +241,6 @@ section SinglePlace
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
-p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
-private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-
-p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
-private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
-
-p2m_export "AlgebraicCurve.Place" "mem_iff_ord_nonneg"
 theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   refine ⟨(π : F), ?_, ?_⟩
@@ -285,20 +249,6 @@ theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
     exact one_pos
 
 end SinglePlace
-
-section Restrict
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F']
-  [Algebra K F'] [Algebra F F']
-
-private theorem algebraMap_ne_zero {f : F} (hf : f ≠ 0) : algebraMap F F' f ≠ 0 := by
-  simpa using hf
-
-variable (w : Place K F')
-
-variable [Algebra.IsIntegral F F']
-
-end Restrict
 
 end Place
 
@@ -317,34 +267,6 @@ section
 variable {F : Type*} [Field F]
 
 namespace ValuationSubring p2m_export "ValuationSubring" "comap subtype mem_comap toSubring algebraMap_apply ext zero_mem mk mem_top mul_mem add_mem valuation inclusion" end ValuationSubring
-p2m_open_scoped "ValuationSubring" in
-theorem ValuationSubring.valued_eq_one_of_isUnit {K : Type*} [Field K] {Γ₀ : Type*}
-    [LinearOrderedCommGroupWithZero Γ₀] [hv : Valued K Γ₀] (x : hv.v.valuationSubring)
-    (hx : IsUnit x) : Valued.v x.val = 1 := by
-  obtain ⟨u, hu⟩ := hx
-  apply le_antisymm ((hv.v.mem_valuationSubring_iff _).1 x.2)
-  rw [← Valued.v.map_one (R := K), ← Submonoid.coe_one, ← u.mul_inv, hu,
-    Submonoid.coe_mul, Valued.v.map_mul]
-  nth_rw 2 [← mul_one (Valued.v x.val)]
-  exact mul_le_mul_right ((hv.v.mem_valuationSubring_iff _).1 (u⁻¹.val.property)) _
-
-p2m_open_scoped "ValuationSubring" in
-theorem ValuationSubring.isUnit_of_valued_eq_one {K : Type*} [Field K] {Γ₀ : Type*}
-    [LinearOrderedCommGroupWithZero Γ₀] [hv : Valued K Γ₀] (x : hv.v.valuationSubring)
-    (hx : Valued.v x.val = 1) : IsUnit x := by
-  have : IsUnit x.val := by rw [isUnit_iff_ne_zero, ne_eq, ← map_eq_zero hv.v, hx]; aesop
-  obtain ⟨u, hu⟩ := this
-  have exists_unit_solvesRepEquation_near_one_le : Valued.v u⁻¹.val ≤ 1 := by
-    rw [← one_mul (Valued.v _), ← hx, ← hu, ← Valued.v.map_mul, u.mul_inv, hu, hx, Valued.v.map_one]
-  rw [isUnit_iff_exists]
-  exact ⟨⟨u⁻¹.val, exists_unit_solvesRepEquation_near_one_le⟩,  ⟨by aesop, by aesop⟩⟩
-
-p2m_open_scoped "ValuationSubring" in
-theorem ValuationSubring.isUnit_iff_valued_eq_one {K : Type*} [Field K] {Γ₀ : Type*}
-    [LinearOrderedCommGroupWithZero Γ₀] [hv : Valued K Γ₀] (x : hv.v.valuationSubring) :
-    IsUnit x ↔ Valued.v x.val = 1 :=
-  ⟨valued_eq_one_of_isUnit x, isUnit_of_valued_eq_one x⟩
-
 end
 
 end
@@ -452,19 +374,6 @@ p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_tateChainRule.IsDedekin
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalDivisor HasCanonicalLocalResidueKStar algebraMap_mem_adicCompletionIntegers_iff kaehlerPullback"
 p2m_open "AlgebraicCurve"
-
-section ResidueObstruction
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-namespace FiberKaehlerLocalDatum
-
-end FiberKaehlerLocalDatum
-
-end ResidueObstruction
 
 section CompletedLocalResidue
 
@@ -691,7 +600,7 @@ section
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 1600000
 
-p2m_open_scoped "WithZero FermatProofs.S_AlgebraicCurve_tateChainRule.WithZero Multiplicative FermatProofs.S_AlgebraicCurve_tateChainRule.Multiplicative Topology FermatProofs.S_AlgebraicCurve_tateChainRule.Topology"
+p2m_open_scoped "WithZero FermatProofs.S_AlgebraicCurve_tateChainRule.WithZero Multiplicative FermatProofs.S_AlgebraicCurve_tateChainRule.Multiplicative Topology"
 p2m_open "Filter FermatProofs.S_AlgebraicCurve_tateChainRule.Filter"
 
 namespace IsDedekindDomain

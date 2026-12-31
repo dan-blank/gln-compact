@@ -17,14 +17,6 @@ section MaxOrderOverall
 
 variable {X : Scheme.{u}}
 
-theorem mem_upperBounds_orderSet (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) :
-    B ∈ upperBounds {n : ℕ | ∃ x : ↥X, (n : ℕ∞) ≤ orderAt N x} := by
-  intro n hn
-  obtain ⟨x, hx⟩ := hn
-  have h : (n : ℕ∞) ≤ (B : ℕ∞) := le_trans hx (hB x)
-  exact_mod_cast h
-
 theorem bddAbove_orderSet (N : X.IdealSheafData) {B : ℕ}
     (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) :
     BddAbove {n : ℕ | ∃ x : ↥X, (n : ℕ∞) ≤ orderAt N x} := by
@@ -48,12 +40,6 @@ theorem orderAt_le_maxOrderNat (N : X.IdealSheafData) {B : ℕ}
   have hle : m ≤ maxOrderNat N := le_csSup (bddAbove_orderSet N hB) hmem
   rw [← hm]
   exact_mod_cast hle
-
-theorem maxOrderNat_le_of_bound (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) :
-    maxOrderNat N ≤ B := by
-  show sSup {n : ℕ | ∃ x : ↥X, (n : ℕ∞) ≤ orderAt N x} ≤ B
-  exact csSup_le' (mem_upperBounds_orderSet N hB)
 
 theorem exists_orderAt_eq_maxOrderNat [Nonempty ↥X] (N : X.IdealSheafData) {B : ℕ}
     (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) :
@@ -85,32 +71,12 @@ theorem coSupport_maxOrderNat_nonempty [Nonempty ↥X] (N : X.IdealSheafData) {B
   obtain ⟨x, hx⟩ := exists_orderAt_eq_maxOrderNat N hB
   exact ⟨x, (mem_coSupport_iff N (maxOrderNat N) x).mpr hx.ge⟩
 
-theorem maxOrderNat_eq_zero_of_isEmpty [IsEmpty ↥X] (N : X.IdealSheafData) :
-    maxOrderNat N = 0 := by
-  have h : {n : ℕ | ∃ x : ↥X, (n : ℕ∞) ≤ orderAt N x} = (∅ : Set ℕ) := by
-    ext n
-    simp
-  have h0 : sSup (∅ : Set ℕ) = 0 := csSup_empty
-  show sSup {n : ℕ | ∃ x : ↥X, (n : ℕ∞) ≤ orderAt N x} = 0
-  rw [h, h0]
-
 theorem orderAt_lt_of_maxOrderNat_lt (N : X.IdealSheafData) {B : ℕ}
     (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) {c : ℕ} (hc : maxOrderNat N < c) (x : ↥X) :
     orderAt N x < (c : ℕ∞) := by
   have h1 : orderAt N x ≤ ((maxOrderNat N : ℕ) : ℕ∞) := orderAt_le_maxOrderNat N hB x
   have h2 : ((maxOrderNat N : ℕ) : ℕ∞) < (c : ℕ∞) := by exact_mod_cast hc
   exact lt_of_le_of_lt h1 h2
-
-theorem coSupport_eq_empty_of_maxOrderNat_lt (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) {c : ℕ} (hc : maxOrderNat N < c) :
-    coSupport N c = ∅ := by
-  ext x
-  constructor
-  · intro hx
-    have h1 : (c : ℕ∞) ≤ orderAt N x := (mem_coSupport_iff N c x).mp hx
-    exact absurd h1 (not_le.mpr (orderAt_lt_of_maxOrderNat_lt N hB hc x))
-  · intro hx
-    exact hx.elim
 
 theorem maxOrderNat_lt_of_coSupport_eq_empty (N : X.IdealSheafData) {B : ℕ}
     (_hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) {c : ℕ} (hc : 1 ≤ c)
@@ -140,14 +106,6 @@ section MaxOrderOn
 
 variable {X : Scheme.{u}}
 
-theorem mem_upperBounds_orderSetOn (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) (S : Set ↥X) :
-    B ∈ upperBounds {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x} := by
-  intro n hn
-  obtain ⟨x, _, hx⟩ := hn
-  have h : (n : ℕ∞) ≤ (B : ℕ∞) := le_trans hx (hB x)
-  exact_mod_cast h
-
 theorem bddAbove_orderSetOn (N : X.IdealSheafData) {B : ℕ}
     (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) (S : Set ↥X) :
     BddAbove {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x} := by
@@ -171,44 +129,6 @@ theorem orderAt_le_maxOrderOnNat (N : X.IdealSheafData) {B : ℕ}
   rw [← hm]
   exact_mod_cast hle
 
-theorem maxOrderOnNat_le_of_bound (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) (S : Set ↥X) :
-    maxOrderOnNat N S ≤ B := by
-  show sSup {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x} ≤ B
-  exact csSup_le' (mem_upperBounds_orderSetOn N hB S)
-
-theorem exists_mem_orderAt_eq_maxOrderOnNat (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) {S : Set ↥X} (hS : S.Nonempty) :
-    ∃ x ∈ S, orderAt N x = ((maxOrderOnNat N S : ℕ) : ℕ∞) := by
-  have hbdd : BddAbove {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x} := bddAbove_orderSetOn N hB S
-  have hnonempty : {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x}.Nonempty := by
-    obtain ⟨x₀, hx₀⟩ := hS
-    exact ⟨0, x₀, hx₀, by simp⟩
-  obtain ⟨x, hxS, hx⟩ := Nat.sSup_mem hnonempty hbdd
-  have hdef : maxOrderOnNat N S = sSup {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x} := rfl
-  refine ⟨x, hxS, ?_⟩
-  rw [hdef]
-  refine le_antisymm ?_ hx
-  have hBx : orderAt N x ≤ (B : ℕ∞) := hB x
-  have hne_top : orderAt N x ≠ ⊤ := by
-    intro h
-    rw [h] at hBx
-    simp at hBx
-  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hne_top
-  have hmemn : n ∈ {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x} := ⟨x, hxS, le_of_eq hn⟩
-  have hle : n ≤ sSup {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x} := le_csSup hbdd hmemn
-  calc orderAt N x = (n : ℕ∞) := hn.symm
-    _ ≤ ((sSup {n : ℕ | ∃ x ∈ S, (n : ℕ∞) ≤ orderAt N x} : ℕ) : ℕ∞) := by exact_mod_cast hle
-
-theorem maxOrderOnNat_empty (N : X.IdealSheafData) :
-    maxOrderOnNat N (∅ : Set ↥X) = 0 := by
-  have h : {n : ℕ | ∃ x ∈ (∅ : Set ↥X), (n : ℕ∞) ≤ orderAt N x} = (∅ : Set ℕ) := by
-    ext n
-    simp
-  have h0 : sSup (∅ : Set ℕ) = 0 := csSup_empty
-  show sSup {n : ℕ | ∃ x ∈ (∅ : Set ↥X), (n : ℕ∞) ≤ orderAt N x} = 0
-  rw [h, h0]
-
 theorem maxOrderOnNat_lt_of_forall_lt (N : X.IdealSheafData) {B : ℕ}
     (_hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) (S : Set ↥X) {c : ℕ} (hc : 1 ≤ c)
     (h : ∀ x ∈ S, orderAt N x < (c : ℕ∞)) :
@@ -222,15 +142,6 @@ theorem maxOrderOnNat_lt_of_forall_lt (N : X.IdealSheafData) {B : ℕ}
     have hnc : n < c := by exact_mod_cast hlt
     omega
   omega
-
-theorem orderAt_lt_of_maxOrderOnNat_lt (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) (S : Set ↥X) {c : ℕ}
-    (hc : maxOrderOnNat N S < c) {x : ↥X} (hx : x ∈ S) :
-    orderAt N x < (c : ℕ∞) := by
-  have h1 : orderAt N x ≤ ((maxOrderOnNat N S : ℕ) : ℕ∞) :=
-    orderAt_le_maxOrderOnNat N hB S hx
-  have h2 : ((maxOrderOnNat N S : ℕ) : ℕ∞) < (c : ℕ∞) := by exact_mod_cast hc
-  exact lt_of_le_of_lt h1 h2
 
 theorem maxOrderOnNat_eq_zero_iff (N : X.IdealSheafData) {B : ℕ}
     (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) (S : Set ↥X) :
@@ -324,71 +235,12 @@ section SmoothPullback
 
 variable {X Y : Scheme.{u}}
 
-theorem orderAt_comap_le_of_bound (k : Type u) [Field k] [CharZero k]
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (h : Y ⟶ X) [AlgebraicGeometry.Smooth h] (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) (y : ↥Y) :
-    orderAt (N.comap h) y ≤ (B : ℕ∞) := by
-  rw [orderAt_comap k p h N y]
-  exact hB _
-
-theorem maxOrderNat_comap_le (k : Type u) [Field k] [CharZero k]
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (h : Y ⟶ X) [AlgebraicGeometry.Smooth h] (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) :
-    maxOrderNat (N.comap h) ≤ maxOrderNat N := by
-  show sSup {n : ℕ | ∃ y : ↥Y, (n : ℕ∞) ≤ orderAt (N.comap h) y} ≤ maxOrderNat N
-  refine csSup_le' ?_
-  intro n hn
-  obtain ⟨y, hy⟩ := hn
-  rw [orderAt_comap k p h N y] at hy
-  exact le_csSup (bddAbove_orderSet N hB) ⟨h.base y, hy⟩
-
-theorem maxOrderOnNat_comap_le (k : Type u) [Field k] [CharZero k]
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (h : Y ⟶ X) [AlgebraicGeometry.Smooth h] (N I : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) (m : ℕ) :
-    maxOrderOnNat (N.comap h) (coSupport (I.comap h) m)
-      ≤ maxOrderOnNat N (coSupport I m) := by
-  show sSup {n : ℕ | ∃ y ∈ coSupport (I.comap h) m, (n : ℕ∞) ≤ orderAt (N.comap h) y}
-      ≤ maxOrderOnNat N (coSupport I m)
-  refine csSup_le' ?_
-  intro n hn
-  obtain ⟨y, hy, hny⟩ := hn
-  have hcs : coSupport (I.comap h) m = ⇑h.base ⁻¹' coSupport I m := coSupport_comap k p h I m
-  have hx : h.base y ∈ coSupport I m := by
-    rw [hcs] at hy
-    exact hy
-  have hord : orderAt (N.comap h) y = orderAt N (h.base y) := orderAt_comap k p h N y
-  rw [hord] at hny
-  have hmem : n ∈ {n : ℕ | ∃ x ∈ coSupport I m, (n : ℕ∞) ≤ orderAt N x} :=
-    ⟨h.base y, hx, hny⟩
-  exact le_csSup (bddAbove_orderSetOn N hB (coSupport I m)) hmem
-
 theorem image_coSupport_comap_subset (k : Type u) [Field k] [CharZero k]
     (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
     (h : Y ⟶ X) [AlgebraicGeometry.Smooth h] (N : X.IdealSheafData) (c : ℕ) :
     ⇑h.base '' coSupport (N.comap h) c ⊆ coSupport N c := by
   rw [coSupport_comap k p h N c]
   exact Set.image_preimage_subset _ _
-
-theorem not_mem_coSupport_of_maxOrderNat_comap_lt (k : Type u) [Field k] [CharZero k]
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (h : Y ⟶ X) [AlgebraicGeometry.Smooth h] (N : X.IdealSheafData) {B : ℕ}
-    (hB : ∀ x : ↥X, orderAt N x ≤ (B : ℕ∞)) {c : ℕ}
-    (hc : maxOrderNat (N.comap h) < c) (y : ↥Y) :
-    h.base y ∉ coSupport N c := by
-  intro hmem
-  have hB' : ∀ z : ↥Y, orderAt (N.comap h) z ≤ (B : ℕ∞) := fun z =>
-    orderAt_comap_le_of_bound k p h N hB z
-  have h1 : (c : ℕ∞) ≤ orderAt N (h.base y) := (mem_coSupport_iff N c (h.base y)).mp hmem
-  have h2 : (c : ℕ∞) ≤ orderAt (N.comap h) y := by
-    rw [orderAt_comap k p h N y]
-    exact h1
-  have h3 : c ≤ maxOrderNat (N.comap h) := by
-    show c ≤ sSup {n : ℕ | ∃ z : ↥Y, (n : ℕ∞) ≤ orderAt (N.comap h) z}
-    exact le_csSup (bddAbove_orderSet (N.comap h) hB') ⟨y, h2⟩
-  exact absurd hc (not_lt.mpr h3)
 
 end SmoothPullback
 

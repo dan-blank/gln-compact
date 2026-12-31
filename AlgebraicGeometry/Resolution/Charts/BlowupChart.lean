@@ -158,28 +158,6 @@ theorem exists_mem_stdBlowupChart {X X₁ : Scheme.{u}} {k : Type u} [Field k]
     ∃ (s : Fin m) (hs : s ∈ S), x ∈ (stdBlowupChart π c S hπ hZ s hs).domain :=
   (exists_blowupChartFamily π c S Z hπ hZ).choose_spec.2 x hx
 
-theorem BlowupChart.isAffine_domain {X X₁ : Scheme.{u}} {k : Type u} [Field k]
-    {p : X ⟶ Spec (CommRingCat.of k)} {π : X₁ ⟶ X} {U : X.Opens} {m : ℕ}
-    {c : EtaleChart p U m} {S : Finset (Fin m)} {s : Fin m}
-    (B : BlowupChart π c S s) [IsAffine U.toScheme]
-    (hB : IsPullback B.chart.map (π.resLE U B.domain B.domain_le) (substMap k m S s) c.map) :
-    IsAffine B.domain.toScheme := by
-  have : IsAffine (affineSpaceOver k m) :=
-    AlgebraicGeometry.IsAffine.of_isIso (affineSpaceSpecIso k m).hom
-  exact AlgebraicGeometry.IsAffine.of_isPullback hB
-
-theorem BlowupChart.isPushout_appTop {X X₁ : Scheme.{u}} {k : Type u} [Field k]
-    {p : X ⟶ Spec (CommRingCat.of k)} {π : X₁ ⟶ X} {U : X.Opens} {m : ℕ}
-    {c : EtaleChart p U m} {S : Finset (Fin m)} {s : Fin m}
-    (B : BlowupChart π c S s) [IsAffine U.toScheme]
-    (hB : IsPullback B.chart.map (π.resLE U B.domain B.domain_le) (substMap k m S s) c.map) :
-    IsPushout (Scheme.Hom.appTop (substMap k m S s)) (Scheme.Hom.appTop c.map)
-      (Scheme.Hom.appTop B.chart.map)
-      (Scheme.Hom.appTop (π.resLE U B.domain B.domain_le)) := by
-  have : IsAffine (affineSpaceOver k m) :=
-    AlgebraicGeometry.IsAffine.of_isIso (affineSpaceSpecIso k m).hom
-  exact AlgebraicGeometry.isPushout_appTop_of_isPullback hB
-
 end Hironaka
 
 end

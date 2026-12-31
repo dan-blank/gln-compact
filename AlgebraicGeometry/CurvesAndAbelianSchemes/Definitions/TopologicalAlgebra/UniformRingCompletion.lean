@@ -22,10 +22,4 @@ noncomputable def mapSemialgHom {α : Type*} [CommRing α] [UniformSpace α]
     congr
     exact extensionHom_coe _ _ m
 
-theorem mapSemialgHom_apply {α : Type*} [CommRing α] [UniformSpace α]
-    [IsTopologicalRing α] [IsUniformAddGroup α] {β : Type*} [UniformSpace β] [CommRing β]
-    [IsUniformAddGroup β] [IsTopologicalRing β] (f : α →+* β) (hf : Continuous f)
-    (x : UniformSpace.Completion α) :
-    mapSemialgHom f hf x = UniformSpace.Completion.map f x := rfl
-
 end UniformSpace.Completion

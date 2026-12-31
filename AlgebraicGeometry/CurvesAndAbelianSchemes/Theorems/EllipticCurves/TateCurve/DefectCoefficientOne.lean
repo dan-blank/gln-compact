@@ -1,4 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurveEquation.DefectCoefficientOne
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefect
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 
 open TateCurve
 open scoped NNReal

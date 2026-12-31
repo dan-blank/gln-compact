@@ -117,9 +117,6 @@ def restrOpen (F : OModulePresheaf π) (W₀ : V.Opens) : OModulePresheaf π whe
   res_comp h h' := F.res_comp (inf_le_inf_right W₀ h) (inf_le_inf_right W₀ h')
 
 @[simp] theorem restrOpen_obj (F : OModulePresheaf π) (W₀ U : V.Opens) : (F.restrOpen W₀).obj U = F.obj (U ⊓ W₀) := rfl
-theorem restrOpen_res (F : OModulePresheaf π) (W₀ : V.Opens) {U U' : V.Opens} (h : U ≤ U') :
-    (F.restrOpen W₀).res h = F.res (inf_le_inf_right W₀ h) := rfl
-
 section KerImCoker
 
 variable {F G : OModulePresheaf π} (φ : Hom F G)
@@ -189,15 +186,8 @@ def coker : OModulePresheaf π where
 @[simp] theorem ker_obj (U : V.Opens) : (ker φ).obj U = LinearMap.ker (φ.app U) := rfl
 @[simp] theorem im_obj (U : V.Opens) : (im φ).obj U = LinearMap.range (φ.app U) := rfl
 @[simp] theorem coker_obj (U : V.Opens) : (coker φ).obj U = (G.obj U ⧸ LinearMap.range (φ.app U)) := rfl
-theorem ker_res_coe {U U' : V.Opens} (h : U ≤ U') (x : (ker φ).obj U') : ((ker φ).res h x).1 = F.res h x.1 := rfl
-theorem im_res_coe {U U' : V.Opens} (h : U ≤ U') (x : (im φ).obj U') : ((im φ).res h x).1 = G.res h x.1 := rfl
 theorem coker_res_mk {U U' : V.Opens} (h : U ≤ U') (x : G.obj U') :
     (coker φ).res h (Submodule.Quotient.mk x) = Submodule.Quotient.mk (G.res h x) := rfl
-theorem ker_smul_coe (U : V.Opens) (a : Γ(V, U)) (x : (ker φ).obj U) : (a • x).1 = a • x.1 := rfl
-theorem im_smul_coe (U : V.Opens) (a : Γ(V, U)) (x : (im φ).obj U) : (a • x).1 = a • x.1 := rfl
-theorem coker_smul_mk (U : V.Opens) (a : Γ(V, U)) (x : G.obj U) :
-    (a • (show (coker φ).obj U from Submodule.Quotient.mk x)) = (show (coker φ).obj U from Submodule.Quotient.mk (a • x)) := rfl
-
 def kerImSES : SES (ker φ) F (im φ) where
   inc := { app := fun U => (LinearMap.ker (φ.app U)).subtype, app_smul := fun _ _ _ => rfl, naturality := fun _ => rfl }
   proj := { app := fun U => (φ.app U).rangeRestrict
@@ -213,11 +203,6 @@ def imCokerSES : SES (im φ) G (coker φ) where
   injective _ := Subtype.val_injective
   surjective _ := Submodule.Quotient.mk_surjective _
   exact _ := (Submodule.range_subtype _).trans (Submodule.ker_mkQ _).symm
-
-theorem kerImSES_inc_app (U : V.Opens) (x : (ker φ).obj U) : (kerImSES φ).inc.app U x = x.1 := rfl
-theorem kerImSES_proj_app (U : V.Opens) (x : F.obj U) : ((kerImSES φ).proj.app U x).1 = φ.app U x := rfl
-theorem imCokerSES_inc_app (U : V.Opens) (x : (im φ).obj U) : (imCokerSES φ).inc.app U x = x.1 := rfl
-theorem imCokerSES_proj_app (U : V.Opens) (x : G.obj U) : (imCokerSES φ).proj.app U x = (show (coker φ).obj U from Submodule.Quotient.mk x) := rfl
 
 end KerImCoker
 
@@ -257,9 +242,6 @@ def pushforward (H : OModulePresheaf (i ≫ π)) : OModulePresheaf π where
 @[simp] theorem pushforward_obj (H : OModulePresheaf (i ≫ π)) (U : V.Opens) : (pushforward π i H).obj U = H.obj (i ⁻¹ᵁ U) := rfl
 theorem pushforward_res (H : OModulePresheaf (i ≫ π)) {U U' : V.Opens} (h : U ≤ U') :
     (pushforward π i H).res h = H.res ((Opens.map i.base).monotone h) := rfl
-theorem pushforward_smul (H : OModulePresheaf (i ≫ π)) (U : V.Opens) (a : Γ(V, U)) (x : H.obj (i ⁻¹ᵁ U)) :
-    (a • (show (pushforward π i H).obj U from x)) = (show (pushforward π i H).obj U from (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom a • x) := rfl
-
 variable (π) in
 
 abbrev pushforwardUnit : OModulePresheaf π := pushforward π i (unit (i ≫ π))

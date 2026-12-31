@@ -18,10 +18,6 @@ p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
   (G : RelativeGroupLaw R f)
 
-theorem schemeHomOverComp_mk {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (ψ : T' ⟶ T) (x : SchemeHomOver t f) :
-    (schemeHomOverComp ψ rfl x).1 = ψ ≫ x.1 := rfl
-
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (schemeHomOverComp ψ hψ x) := by
@@ -81,14 +77,7 @@ noncomputable abbrev ptSnd : SchemeHomOver (pullbackSelfToBase (f := f)) f := �
 private noncomputable def _root_.GoodReductionJacobian.RelativeGroupLaw.mulHom : pullback f f ⟶ A := (G.mul pullbackSelfToBase ptFst ptSnd).1
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mulHom"
-private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.mulHom_comp : G.mulHom ≫ f = pullbackSelfToBase := (G.mul pullbackSelfToBase ptFst ptSnd).2
 
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mulHom_comp"
-
-private noncomputable def _root_.GoodReductionJacobian.RelativeGroupLaw.shear : pullback f f ⟶ pullback f f :=
-  pullback.lift G.mulHom (pullback.snd f f) (by rw [G.mulHom_comp]; exact pullback.condition)
-
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "shear"
 
 end Shear
 

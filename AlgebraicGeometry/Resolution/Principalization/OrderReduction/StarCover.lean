@@ -90,12 +90,6 @@ def starIso (T : MarkedTriple.{u}) (hv : T.Valid)
     coverPiece T hv i ≅ starPiece T hv i :=
   IsOpenImmersion.isoOfRangeEq (starι T hv i) (starOpen T hv i).ι (range_starι T hv i)
 
-theorem starIso_hom_ι (T : MarkedTriple.{u}) (hv : T.Valid)
-    (i : (MaxContactStep.coverData T hv).idx) :
-    (starIso T hv i).hom ≫ (starOpen T hv i).ι = starι T hv i :=
-  IsOpenImmersion.lift_fac (starOpen T hv i).ι (starι T hv i)
-    (le_of_eq (range_starι T hv i))
-
 theorem exists_mem_starOpen (T : MarkedTriple.{u}) (hv : T.Valid)
     (x : ↥(MaxContactStep.coverTriple T hv).scheme) :
     ∃ i : (MaxContactStep.coverData T hv).idx, x ∈ starOpen T hv i := by
@@ -342,22 +336,6 @@ theorem quasiCompact_coverMap_comp (T : MarkedTriple.{u}) (hv : T.Valid)
     subst hUu
     rw [Set.preimage_univ]
     exact isCompact_univ
-
-theorem valid_coverTriple (ci : OrderRed.CorrectnessInputs.{u}) (T : MarkedTriple.{u})
-    (hv : T.Valid)
-    (hgood : MaxContactBody.IsGoodCover T (MaxContactStep.coverData T hv) hv.locallyOfFiniteType
-      (MaxContactStep.tunedIdeal T hv) (MaxContactStep.tuneMult T))
-    (hnz : NonzeroOnComponents (MaxContactStep.tunedIdeal T hv)) :
-    (MaxContactStep.coverTriple T hv).Valid := by
-  have hsm : AlgebraicGeometry.Smooth (MaxContactStep.coverMap T hv) :=
-    MaxContactStep.smooth_coverMap_of_valid T hv
-  have hqc : AlgebraicGeometry.QuasiCompact (MaxContactStep.coverMap T hv ≫ T.structMap) :=
-    quasiCompact_coverMap_comp T hv hgood
-  have key :=
-    @OrderRed.CorrectnessInputs.valid_pullbackAlong ci (tunedTriple T hv)
-      (valid_tunedTriple T hv hnz) (MaxContactStep.coverData T hv).total
-      (MaxContactStep.coverMap T hv ≫ T.structMap) (MaxContactStep.coverMap T hv) hsm hqc rfl
-  exact key
 
 private theorem isEmpty_irreducibleCloseds {C : Type u} [TopologicalSpace C] (h : IsEmpty C) :
     IsEmpty (TopologicalSpace.IrreducibleCloseds C) :=

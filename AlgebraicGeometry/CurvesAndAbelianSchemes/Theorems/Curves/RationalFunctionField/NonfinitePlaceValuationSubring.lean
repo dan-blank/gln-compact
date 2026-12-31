@@ -1,16 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Places.AdicValuationSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaces
 import Mathlib.NumberTheory.RatFunc.Ostrowski
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.AdicValuationDiscrete
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.AdicValuationTrivialOnConstants
 import Mathlib.FieldTheory.RatFunc.Valuation
-section
-
-open AlgebraicCurve
-theorem FermatLemmas.Dup.AlgebraicCurve.Place.adicValuation_valuationSubring {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) :
-    v.adicValuation.valuationSubring = v.toValuationSubring := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_adicValuation_valuationSubring.solution
-#p2m_type_eq_warn FermatLemmas.Dup.AlgebraicCurve.Place.adicValuation_valuationSubring AlgebraicCurve.Place.adicValuation_valuationSubring
-end
 section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_toValuationSubring_eq_of_forall_ne_ofHeightOneSpectrum
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation

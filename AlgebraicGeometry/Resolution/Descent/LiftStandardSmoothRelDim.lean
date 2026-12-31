@@ -30,12 +30,6 @@ theorem liftSubmersive_dimension :
   rw [h1, h2]
   omega
 
-theorem exists_submersivePresentation_liftAlgebra_dimension
-    [Algebra S B] [IsScalarTower S R B] :
-    ∃ Q : Algebra.SubmersivePresentation S (LiftAlgebra hsurj P) (Unit ⊕ ι) (Unit ⊕ σ),
-      Q.dimension = P.dimension :=
-  ⟨liftSubmersive hsurj P, liftSubmersive_dimension hsurj P⟩
-
 end Dimension
 
 end LiftStandardSmooth

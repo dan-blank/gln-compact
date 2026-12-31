@@ -20,8 +20,4 @@ instance (priority := low) [TopologicalSpace M] [DiscreteTopology M]
   [ContinuousSMulDiscrete G M] : ContinuousSMul G M := by
   rwa [← continuousSMulDiscrete_iff]
 
-lemma ContinuousSMulDiscrete.isOpen_stabilizer (G : Type*) {M : Type*} [TopologicalSpace G]
-    [Group G] [MulAction G M] [ContinuousSMulDiscrete G M] (x : M) :
-      IsOpen (MulAction.stabilizer G x : Set G) := ContinuousSMulDiscrete.isOpen_smul_eq _ _ _
-
 end

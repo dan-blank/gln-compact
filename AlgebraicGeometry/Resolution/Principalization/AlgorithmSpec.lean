@@ -87,9 +87,6 @@ def baseChange (T : MarkedTriple.{u}) (L : Type u) [Field L] (f : T.base →+* L
 @[simp] theorem baseChange_mult (T : MarkedTriple.{u}) (L : Type u) [Field L]
     (f : T.base →+* L) : (T.baseChange L f).mult = T.mult := rfl
 
-theorem baseChange_scheme (T : MarkedTriple.{u}) (L : Type u) [Field L] (f : T.base →+* L) :
-    (T.baseChange L f).scheme = pullback T.structMap (specMapField T.base L f) := rfl
-
 theorem baseChange_structMap (T : MarkedTriple.{u}) (L : Type u) [Field L] (f : T.base →+* L) :
     (T.baseChange L f).structMap = pullback.snd T.structMap (specMapField T.base L f) := rfl
 
@@ -131,10 +128,6 @@ theorem subst_structMap (T : MarkedTriple.{u}) (Y : Scheme.{u})
 theorem subst_ideal (T : MarkedTriple.{u}) (Y : Scheme.{u})
     (q : Y ⟶ Spec (CommRingCat.of T.base)) (J : Y.IdealSheafData)
     (E : List Y.IdealSheafData) : (T.subst Y q J E).ideal = J := rfl
-
-theorem subst_boundary (T : MarkedTriple.{u}) (Y : Scheme.{u})
-    (q : Y ⟶ Spec (CommRingCat.of T.base)) (J : Y.IdealSheafData)
-    (E : List Y.IdealSheafData) : (T.subst Y q J E).boundary = E := rfl
 
 def withBoundary (T : MarkedTriple.{u}) (E : List T.scheme.IdealSheafData) :
     MarkedTriple.{u} where
@@ -272,23 +265,6 @@ theorem mem_boundaryLocus_iff (s : MarkedBlowupSeq p I m E) (t : ℕ)
       Set.mem_iUnion₂.mpr ⟨D, hD, hxD⟩
     exact hx'
 
-theorem mem_boundaryLocus_iff_get (s : MarkedBlowupSeq p I m E) (t : ℕ)
-    (x : ↥(s.toBlowupSeq.obj t)) :
-    x ∈ s.boundaryLocus t ↔
-      ∃ i : Fin (s.boundary t).length,
-        x ∈ (((s.boundary t).get i).support : Set ↥(s.toBlowupSeq.obj t)) := by
-  rw [mem_boundaryLocus_iff]
-  constructor
-  · rintro ⟨D, hD, hx⟩
-    obtain ⟨i, hi⟩ := List.mem_iff_get.mp hD
-    refine ⟨i, ?_⟩
-    rw [hi]
-    exact hx
-  · rintro ⟨i, hx⟩
-    refine ⟨(s.boundary t).get i, ?_, hx⟩
-    rw [List.get_eq_getElem]
-    exact List.getElem_mem i.2
-
 def otherBoundaryLocus (s : MarkedBlowupSeq p I m E) (j t : ℕ) :
     Set ↥(s.toBlowupSeq.obj t) :=
   ⋃ (i : Fin (s.boundary t).length) (_ : (i : ℕ) ≠ j),
@@ -310,12 +286,6 @@ theorem mem_otherBoundaryLocus_iff (s : MarkedBlowupSeq p I m E) (j t : ℕ)
         (((s.boundary t).get i).support : Set ↥(s.toBlowupSeq.obj t)) :=
       Set.mem_iUnion₂.mpr ⟨i, hi, hxi⟩
     exact hx'
-
-theorem otherBoundaryLocus_subset_boundaryLocus (s : MarkedBlowupSeq p I m E) (j t : ℕ) :
-    s.otherBoundaryLocus j t ⊆ s.boundaryLocus t := by
-  intro x hx
-  obtain ⟨i, _, hxi⟩ := (mem_otherBoundaryLocus_iff s j t x).mp hx
-  exact (mem_boundaryLocus_iff_get s t x).mpr ⟨i, hxi⟩
 
 end MarkedBlowupSeq
 
@@ -431,33 +401,6 @@ theorem IsMaxOrderRedSpec.strictPullback_of_baseChange {P : ℕ → Prop}
   exact hs.base_change_strict T hV hP L f (T.baseChange L f).boundary
     (MarkedTriple.BoundaryEquiv.refl _) hV' hP'
 
-structure IsMaxOrderRedCertSpec (P : ℕ → Prop) (A B : Principalization.{u}) : Prop
-    extends IsMaxOrderRedSpec P A B where
-  final_coSupport_empty : ∀ T : MarkedTriple.{u}, T.Valid → P T.dim →
-    coSupport ((A T).ideal (A T).toBlowupSeq.length) T.mult = ∅
-  principalizationField1 : ∀ T : MarkedTriple.{u}, T.Valid → P T.dim →
-    ∀ t, t < (A T).toBlowupSeq.length →
-      ∃ J : ((A T).toBlowupSeq.obj t).IdealSheafData,
-        NonzeroOnComponents J ∧
-        (∀ x : ↥((A T).toBlowupSeq.obj t), x ∉ (A T).boundaryLocus t →
-          ∃ V : ((A T).toBlowupSeq.obj t).Opens, x ∈ V ∧
-            J.comap V.ι = ((A T).ideal t).comap V.ι) ∧
-        PrincCert ((A T).toBlowupSeq.obj t) ((A T).stageMap t) J T.mult
-          ((A T).boundaryLocus t) ((A T).toBlowupSeq.center t)
-
-theorem isMaxOrderRedCertSpec_of_empty (P : ℕ → Prop) (hP : ∀ n, ¬ P n)
-    (A B : Principalization.{u}) : IsMaxOrderRedCertSpec P A B :=
-  ⟨isMaxOrderRedSpec_of_empty P hP A B,
-    fun T _ hd => absurd hd (hP T.dim),
-    fun T _ hd => absurd hd (hP T.dim)⟩
-
-theorem IsMaxOrderRedCertSpec.mono {P : ℕ → Prop} {A B : Principalization.{u}}
-    (hs : IsMaxOrderRedCertSpec P A B) (Q : ℕ → Prop) (hQP : ∀ n, Q n → P n) :
-    IsMaxOrderRedCertSpec Q A B :=
-  ⟨hs.toIsMaxOrderRedSpec.mono Q hQP,
-    fun T hV hQ => hs.final_coSupport_empty T hV (hQP _ hQ),
-    fun T hV hQ => hs.principalizationField1 T hV (hQP _ hQ)⟩
-
 structure IsOrderRedSpec (P : ℕ → Prop) (A B : Principalization.{u}) : Prop where
   cert : ∀ T : MarkedTriple.{u}, T.Valid → P T.dim → T.OrderBounded →
     ∀ i, i < (A T).toBlowupSeq.length →
@@ -521,76 +464,6 @@ structure IsOrderRedSpec (P : ℕ → Prop) (A B : Principalization.{u}) : Prop 
         (A T).toBlowupSeq
   trivial_of_coSupport_empty : ∀ T : MarkedTriple.{u}, T.Valid → P T.dim → T.OrderBounded →
     coSupport T.ideal T.mult = ∅ → (A T).toBlowupSeq.length = 0
-
-theorem isOrderRedSpec_of_empty (P : ℕ → Prop) (hP : ∀ n, ¬ P n)
-    (A B : Principalization.{u}) : IsOrderRedSpec P A B := by
-  constructor <;> exact fun T _ hd => absurd hd (hP T.dim)
-
-theorem IsOrderRedSpec.mono {P : ℕ → Prop} {A B : Principalization.{u}}
-    (hs : IsOrderRedSpec P A B) (Q : ℕ → Prop) (hQP : ∀ n, Q n → P n) :
-    IsOrderRedSpec Q A B := by
-  constructor
-  · intro T hV hQ hO
-    exact hs.cert T hV (hQP _ hQ) hO
-  · intro T hV hQ hO L _ _ f E' hBE hV' hQ' hO'
-    exact hs.base_change T hV (hQP _ hQ) hO L f E' hBE hV' (hQP _ hQ') hO'
-  · intro T hV hQ hO L _ _ f E' hBE hV' hQ' hO'
-    exact hs.base_change_strict T hV (hQP _ hQ) hO L f E' hBE hV' (hQP _ hQ') hO'
-  · intro T hV hQ hO hb hm Y q e _ hq hsd J hV' hdim hid
-    exact hs.pushforward T hV (hQP _ hQ) hO hb hm Y q e hq hsd J hV' hdim hid
-  · intro T hV hQ hO
-    exact hs.order_le T hV (hQP _ hQ) hO
-  · intro T hV hQ hO
-    exact hs.center_nonempty T hV (hQP _ hQ) hO
-  · intro T hV hQ hO
-    exact hs.resolves T hV (hQP _ hQ) hO
-  · intro T hV hQ hO Y q h _ hq E' hBE hV' hQ' hO'
-    exact hs.smooth_pullback T hV (hQP _ hQ) hO Y q h hq E' hBE hV' (hQP _ hQ') hO'
-  · intro T hV hQ hO Y q h _ _ hq E' hBE hV' hQ' hO'
-    exact hs.smooth_pullback_strict T hV (hQP _ hQ) hO Y q h hq E' hBE hV' (hQP _ hQ') hO'
-  · intro T hV hQ hO
-    exact hs.trivial_of_coSupport_empty T hV (hQP _ hQ) hO
-
-theorem IsOrderRedSpec.pullback_of_smooth {P : ℕ → Prop} {A B : Principalization.{u}}
-    (hs : IsOrderRedSpec P A B) (T : MarkedTriple.{u}) (hV : T.Valid) (hP : P T.dim)
-    (hO : T.OrderBounded) (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base))
-    (h : Y ⟶ T.scheme) [AlgebraicGeometry.Smooth h] (hq : h ≫ T.structMap = q)
-    (hV' : (T.pullbackAlong Y q h).Valid) (hP' : P (T.pullbackAlong Y q h).dim)
-    (hO' : (T.pullbackAlong Y q h).OrderBounded) :
-    IsPullbackSeq h (A (T.pullbackAlong Y q h)).toBlowupSeq (A T).toBlowupSeq := by
-  exact hs.smooth_pullback T hV hP hO Y q h hq (T.pullbackAlong Y q h).boundary
-    (MarkedTriple.BoundaryEquiv.refl _) hV' hP' hO'
-
-theorem IsOrderRedSpec.strictPullback_of_smooth {P : ℕ → Prop} {A B : Principalization.{u}}
-    (hs : IsOrderRedSpec P A B) (T : MarkedTriple.{u}) (hV : T.Valid) (hP : P T.dim)
-    (hO : T.OrderBounded) (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base))
-    (h : Y ⟶ T.scheme) [AlgebraicGeometry.Smooth h] [AlgebraicGeometry.Surjective h]
-    (hq : h ≫ T.structMap = q)
-    (hV' : (T.pullbackAlong Y q h).Valid) (hP' : P (T.pullbackAlong Y q h).dim)
-    (hO' : (T.pullbackAlong Y q h).OrderBounded) :
-    IsStrictPullbackSeq h (A (T.pullbackAlong Y q h)).toBlowupSeq (A T).toBlowupSeq := by
-  exact hs.smooth_pullback_strict T hV hP hO Y q h hq (T.pullbackAlong Y q h).boundary
-    (MarkedTriple.BoundaryEquiv.refl _) hV' hP' hO'
-
-theorem IsOrderRedSpec.pullback_of_baseChange {P : ℕ → Prop} {A B : Principalization.{u}}
-    (hs : IsOrderRedSpec P A B) (T : MarkedTriple.{u}) (hV : T.Valid) (hP : P T.dim)
-    (hO : T.OrderBounded) (L : Type u) [Field L] [CharZero L] (f : T.base →+* L)
-    (hV' : (T.baseChange L f).Valid) (hP' : P (T.baseChange L f).dim)
-    (hO' : (T.baseChange L f).OrderBounded) :
-    IsPullbackSeq (pullback.fst T.structMap (specMapField T.base L f))
-      (A (T.baseChange L f)).toBlowupSeq (A T).toBlowupSeq := by
-  exact hs.base_change T hV hP hO L f (T.baseChange L f).boundary
-    (MarkedTriple.BoundaryEquiv.refl _) hV' hP' hO'
-
-theorem IsOrderRedSpec.strictPullback_of_baseChange {P : ℕ → Prop} {A B : Principalization.{u}}
-    (hs : IsOrderRedSpec P A B) (T : MarkedTriple.{u}) (hV : T.Valid) (hP : P T.dim)
-    (hO : T.OrderBounded) (L : Type u) [Field L] [CharZero L] (f : T.base →+* L)
-    (hV' : (T.baseChange L f).Valid) (hP' : P (T.baseChange L f).dim)
-    (hO' : (T.baseChange L f).OrderBounded) :
-    IsStrictPullbackSeq (pullback.fst T.structMap (specMapField T.base L f))
-      (A (T.baseChange L f)).toBlowupSeq (A T).toBlowupSeq := by
-  exact hs.base_change_strict T hV hP hO L f (T.baseChange L f).boundary
-    (MarkedTriple.BoundaryEquiv.refl _) hV' hP' hO'
 
 structure IsDivisorRedSpec (P : ℕ → Prop) (j : ℕ) (A B : Principalization.{u}) : Prop where
   base_change : ∀ (T : MarkedTriple.{u}) (hV : T.Valid), P T.dim → T.OrderBounded →
@@ -706,36 +579,6 @@ structure IsDivisorRedSpec (P : ℕ → Prop) (j : ℕ) (A B : Principalization.
     T.OrderBounded → T.DBalanced hV.locallyOfFiniteType → j < T.boundary.length →
     coSupport T.ideal T.mult = ∅ → (A T).toBlowupSeq.length = 0
 
-theorem isDivisorRedSpec_of_empty (P : ℕ → Prop) (hP : ∀ n, ¬ P n) (j : ℕ)
-    (A B : Principalization.{u}) : IsDivisorRedSpec P j A B := by
-  constructor <;> exact fun T _ hd => absurd hd (hP T.dim)
-
-theorem IsDivisorRedSpec.mono {P : ℕ → Prop} {j : ℕ} {A B : Principalization.{u}}
-    (hs : IsDivisorRedSpec P j A B) (Q : ℕ → Prop) (hQP : ∀ n, Q n → P n) :
-    IsDivisorRedSpec Q j A B := by
-  constructor
-  · intro T hV hQ hO hD hj L _ _ f E' hBE hTake hV' hQ' hO' hD' hj'
-    exact hs.base_change T hV (hQP _ hQ) hO hD hj L f E' hBE hTake hV' (hQP _ hQ') hO' hD' hj'
-  · intro T hV hQ hO hD hj L _ _ f E' hBE hTake hV' hQ' hO' hD' hj'
-    exact hs.base_change_strict T hV (hQP _ hQ) hO hD hj L f E' hBE hTake hV' (hQP _ hQ') hO'
-      hD' hj'
-  · intro T hV hQ hO hD hj
-    exact hs.order_le T hV (hQP _ hQ) hO hD hj
-  · intro T hV hQ hO hD hj
-    exact hs.center_nonempty T hV (hQP _ hQ) hO hD hj
-  · intro T hV hQ hO hD hj hm J hV' hdim hid
-    exact hs.pushforward T hV (hQP _ hQ) hO hD hj hm J hV' hdim hid
-  · intro T hV hQ hO hD hj
-    exact hs.shape T hV (hQP _ hQ) hO hD hj
-  · intro T hV hQ hO hD hj Y q h _ hq E' hBE hTake hV' hQ' hO' hD' hj'
-    exact hs.smooth_pullback T hV (hQP _ hQ) hO hD hj Y q h hq E' hBE hTake hV' (hQP _ hQ')
-      hO' hD' hj'
-  · intro T hV hQ hO hD hj Y q h _ _ hq E' hBE hTake hV' hQ' hO' hD' hj'
-    exact hs.smooth_pullback_strict T hV (hQP _ hQ) hO hD hj Y q h hq E' hBE hTake hV'
-      (hQP _ hQ') hO' hD' hj'
-  · intro T hV hQ hO hD hj hcs
-    exact hs.trivial_of_coSupport_empty T hV (hQP _ hQ) hO hD hj hcs
-
 theorem IsDivisorRedSpec.pullback_of_smooth {P : ℕ → Prop} {j : ℕ}
     {A B : Principalization.{u}} (hs : IsDivisorRedSpec P j A B) (T : MarkedTriple.{u})
     (hV : T.Valid) (hP : P T.dim) (hO : T.OrderBounded)
@@ -764,20 +607,6 @@ theorem IsDivisorRedSpec.strictPullback_of_smooth {P : ℕ → Prop} {j : ℕ}
   exact hs.smooth_pullback_strict T hV hP hO hD hj Y q h hq (T.pullbackAlong Y q h).boundary
     (MarkedTriple.BoundaryEquiv.refl _) rfl hV' hP' hO' hD' hj'
 
-theorem IsDivisorRedSpec.pullback_of_baseChange {P : ℕ → Prop} {j : ℕ}
-    {A B : Principalization.{u}} (hs : IsDivisorRedSpec P j A B) (T : MarkedTriple.{u})
-    (hV : T.Valid) (hP : P T.dim) (hO : T.OrderBounded)
-    (hD : T.DBalanced hV.locallyOfFiniteType) (hj : j < T.boundary.length)
-    (L : Type u) [Field L] [CharZero L] (f : T.base →+* L)
-    (hV' : (T.baseChange L f).Valid) (hP' : P (T.baseChange L f).dim)
-    (hO' : (T.baseChange L f).OrderBounded)
-    (hD' : (T.baseChange L f).DBalanced hV'.locallyOfFiniteType)
-    (hj' : j < (T.baseChange L f).boundary.length) :
-    IsPullbackSeq (pullback.fst T.structMap (specMapField T.base L f))
-      (A (T.baseChange L f)).toBlowupSeq (A T).toBlowupSeq := by
-  exact hs.base_change T hV hP hO hD hj L f (T.baseChange L f).boundary
-    (MarkedTriple.BoundaryEquiv.refl _) rfl hV' hP' hO' hD' hj'
-
 theorem IsDivisorRedSpec.strictPullback_of_baseChange {P : ℕ → Prop} {j : ℕ}
     {A B : Principalization.{u}} (hs : IsDivisorRedSpec P j A B) (T : MarkedTriple.{u})
     (hV : T.Valid) (hP : P T.dim) (hO : T.OrderBounded)
@@ -801,55 +630,5 @@ structure IsDivisorShiftSpec (P : ℕ → Prop) (A : ℕ → Principalization.{u
       (T.withBoundary (E₁' ++ D :: E₂')).Valid →
       ((A E₁.length) (T.withBoundary (E₁ ++ D :: E₂))).toBlowupSeq.Equiv
         ((A E₁'.length) (T.withBoundary (E₁' ++ D :: E₂'))).toBlowupSeq
-
-theorem isDivisorShiftSpec_of_empty (P : ℕ → Prop) (hP : ∀ n, ¬ P n)
-    (A : ℕ → Principalization.{u}) : IsDivisorShiftSpec P A := by
-  constructor
-  exact fun T hd => absurd hd (hP T.dim)
-
-theorem IsDivisorShiftSpec.mono {P : ℕ → Prop} {A : ℕ → Principalization.{u}}
-    (hs : IsDivisorShiftSpec P A) (Q : ℕ → Prop) (hQP : ∀ n, Q n → P n) :
-    IsDivisorShiftSpec Q A := by
-  refine ⟨?_⟩
-  intro T hQd hO hft hD E₁ E₂ E₁' E₂' D hBE1 hBE2 hV hV'
-  exact hs.shift T (hQP _ hQd) hO hft hD E₁ E₂ E₁' E₂' D hBE1 hBE2 hV hV'
-
-def HasPrincCert (k : Type u) [Field k] (W : Scheme.{u}) (I : W.IdealSheafData) (m : ℕ)
-    (Mem : Set ↥W) (Z : W.IdealSheafData) : Prop :=
-  ∃ q : W ⟶ Spec (CommRingCat.of k), PrincCert W q I m Mem Z
-
-theorem hasPrincCert_iff (k : Type u) [Field k] (W : Scheme.{u}) (I : W.IdealSheafData)
-    (m : ℕ) (Mem : Set ↥W) (Z : W.IdealSheafData) :
-    HasPrincCert k W I m Mem Z ↔
-      ∃ q : W ⟶ Spec (CommRingCat.of k), PrincCert W q I m Mem Z := Iff.rfl
-
-theorem hasPrincCert_of_princCert {k : Type u} [Field k] {W : Scheme.{u}}
-    (q : W ⟶ Spec (CommRingCat.of k)) {I : W.IdealSheafData} {m : ℕ} {Mem : Set ↥W}
-    {Z : W.IdealSheafData} (h : PrincCert W q I m Mem Z) : HasPrincCert k W I m Mem Z :=
-  ⟨q, h⟩
-
-theorem hasPrincCert_of_support_subset_memory {k : Type u} [Field k] {W : Scheme.{u}}
-    (q : W ⟶ Spec (CommRingCat.of k)) (I : W.IdealSheafData) (m : ℕ) (Mem : Set ↥W)
-    (Z : W.IdealSheafData) (h : (Z.support : Set ↥W) ⊆ Mem) :
-    HasPrincCert k W I m Mem Z :=
-  ⟨q, PrincCert.memory h⟩
-
-theorem hasPrincCert_of_two_le {k : Type u} [Field k] {W : Scheme.{u}}
-    (q : W ⟶ Spec (CommRingCat.of k)) (I : W.IdealSheafData) (m : ℕ) (Mem : Set ↥W)
-    (Z : W.IdealSheafData) (hm : 2 ≤ m) : HasPrincCert k W I m Mem Z :=
-  ⟨q, PrincCert.large hm⟩
-
-theorem hasPrincCert_mono_memory {k : Type u} [Field k] {W : Scheme.{u}}
-    {I : W.IdealSheafData} {m : ℕ} {Mem Mem' : Set ↥W} {Z : W.IdealSheafData}
-    (h : HasPrincCert k W I m Mem Z) (hsub : Mem ⊆ Mem') : HasPrincCert k W I m Mem' Z := by
-  obtain ⟨q, hq⟩ := h
-  exact ⟨q, princCert_mono_memory hsub hq⟩
-
-theorem IsMaxOrderRedSpec.hasPrincCert {P : ℕ → Prop} {A B : Principalization.{u}}
-    (hs : IsMaxOrderRedSpec P A B) (T : MarkedTriple.{u}) (hV : T.Valid) (hP : P T.dim)
-    (t : ℕ) (ht : t < (A T).toBlowupSeq.length) :
-    HasPrincCert T.base ((A T).toBlowupSeq.obj t) ((A T).ideal t) T.mult
-      ((A T).boundaryLocus t) ((A T).toBlowupSeq.center t) :=
-  ⟨(A T).stageMap t, hs.cert T hV hP t ht⟩
 
 end Hironaka

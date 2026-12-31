@@ -26,8 +26,6 @@ variable {X : Scheme.{u}} {M : X.Modules} (s : 𝟙_ X.Modules ⟶ M) (U : X.Ope
 def sAt (V : (U : Scheme.{u}).Opens) : Γ(M, U.ι ''ᵁ V) :=
   s.app (U.ι ''ᵁ V) (toUnitSection (U.ι ''ᵁ V) 1)
 
-lemma sAt_top : sAt s U ⊤ = restrictSection s U := rfl
-
 lemma map_sAt {V V' : (U : Scheme.{u}).Opens} (i : V' ⟶ V) :
     M.presheaf.map (U.ι.opensFunctor.map i).op (sAt s U V) = sAt s U V' :=
   _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal_monoidalV2.ZeroSchemeLoc.map_sAt s U i

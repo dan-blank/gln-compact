@@ -151,15 +151,6 @@ def LerayDoubleComplex : DoubleComplex.Bounded R :=
     N := max (Fintype.card K.ι) (Fintype.card K'.ι)
     hBound := bicomplexTerm_subsingleton p πZ K K' }
 
-theorem lerayDoubleComplex_C (a b : ℕ) : (LerayDoubleComplex p πZ K K').C a b = bicomplexTerm p πZ K K' a b := rfl
-theorem lerayDoubleComplex_N : (LerayDoubleComplex p πZ K K').N = max (Fintype.card K.ι) (Fintype.card K'.ι) := rfl
-theorem lerayDoubleComplex_horizontalDiff (a b : ℕ) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    (LerayDoubleComplex p πZ K K').dH a b = dH p πZ K K' a b := rfl
-theorem lerayDoubleComplex_verticalDiff (a b : ℕ) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    (LerayDoubleComplex p πZ K K').dV a b = dV p πZ K K' a b := rfl
-
 def biAug (b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     (OModulePresheaf.unit (p ≫ πZ)).cochain K' b →ₗ[R] bicomplexTerm p πZ K K' 0 b :=
@@ -207,9 +198,6 @@ def rowCoverOf {q : ℕ} (τ : K'.Idx q) : V'.OrderedAffineCoverOf (K'.inter τ)
   iSup_eq := le_antisymm (iSup_le fun _ => inf_le_left) fun x hx =>
     let ⟨i, hi⟩ := Opens.mem_iSup.mp (show p.base x ∈ ⨆ i, K.U i from K.iSup_eq_top.symm ▸ trivial)
     Opens.mem_iSup.mpr ⟨i, hx, hi⟩
-
-theorem rowCoverOf_U {q : ℕ} (τ : K'.Idx q) (i : K.ι) :
-    (rowCoverOf p πZ K K' τ).U i = K'.inter τ ⊓ (Opens.map p.base).obj (K.U i) := rfl
 
 theorem inter_rowCoverOf {a b : ℕ} (τ : K'.Idx b) (σ : (rowCoverOf p πZ K K' τ).Idx a) :
     (rowCoverOf p πZ K K' τ).inter σ = biOpen p K K' a b σ τ := by

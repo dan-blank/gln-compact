@@ -286,12 +286,6 @@ theorem maxContactTransport : MaxContactTransport.{u} := by
       (H (e.hom.base z') (hsupp z' hz')) Jz
       (hJtrans (e.hom.base z') (hsupp z' hz') Jz hJz)
 
-theorem PrincCert.iso_transport {k : Type u} [Field k] {W W' : Scheme.{u}}
-    {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}
-    {Mem : Set ↥W} {Z : W.IdealSheafData} (e : W' ≅ W) (h : PrincCert W p I m Mem Z) :
-    PrincCert W' (e.hom ≫ p) (I.comap e.hom) m (⇑e.hom.base ⁻¹' Mem) (Z.comap e.hom) :=
-  PrincCert.comap_iso maxContactTransport e h
-
 theorem OrderCert.iso_transport {k : Type u} [Field k] {W W' : Scheme.{u}}
     {p : W ⟶ Spec (CommRingCat.of k)} {N : W.IdealSheafData} {μ : ℕ}
     {Mem : Set ↥W} {Z : W.IdealSheafData} (e : W' ≅ W) (h : OrderCert W p N μ Mem Z) :

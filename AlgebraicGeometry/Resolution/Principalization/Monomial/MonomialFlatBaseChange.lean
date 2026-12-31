@@ -22,19 +22,6 @@ noncomputable section
 
 namespace Hironaka
 
-theorem comap_iSup_finset {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type u} (s : Finset ι)
-    (F : ι → Y.IdealSheafData) :
-    (⨆ i ∈ s, F i).comap f = ⨆ i ∈ s, (F i).comap f := by
-  classical
-  refine Finset.induction_on s ?_ ?_
-  · have h1 : (⨆ i ∈ (∅ : Finset ι), F i) = ⊥ := by simp
-    have h2 : (⨆ i ∈ (∅ : Finset ι), (F i).comap f) = ⊥ := by simp
-    rw [h1, h2]
-    rw [Scheme.IdealSheafData.comap_bot]
-  · intro a t _ ih
-    rw [Finset.iSup_insert, Finset.iSup_insert,
-      AlgebraicGeometry.Scheme.IdealSheafData.comap_sup, ih]
-
 private theorem comap_iSup_finset_fin {X Y : Scheme.{u}} (f : X ⟶ Y) {n : ℕ}
     (s : Finset (Fin n)) (F : Fin n → Y.IdealSheafData) :
     (⨆ i ∈ s, F i).comap f = ⨆ i ∈ s, (F i).comap f :=
@@ -92,15 +79,6 @@ theorem mem_components_pullbackGen_iff (T : MarkedTriple.{u}) (Y : Scheme.{u}) (
       (J.image (pullbackGenIndex T Y k' q g)) C'
   rw [support_interIdeal_pullbackGen T Y k' q g J] at h1
   exact h1
-
-theorem IsComponentOf.isClosed {Y : Scheme.{u}} {C S : Set ↥Y} (h : IsComponentOf C S)
-    (hS : IsClosed S) : IsClosed C := by
-  have h' : IsIrreducible C ∧ C ⊆ S ∧
-      ∀ C' : Set ↥Y, IsIrreducible C' → C ⊆ C' → C' ⊆ S → C' = C := h
-  obtain ⟨hirr, hCS, hmax⟩ := h'
-  have hcl : closure C = C :=
-    hmax (closure C) hirr.closure subset_closure (hS.closure_subset_iff.mpr hCS)
-  exact closure_eq_iff_isClosed.mp hcl
 
 theorem IsComponentOf.exists_isGenericPoint {Y : Scheme.{u}} {C S : Set ↥Y}
     (h : IsComponentOf C S) (hS : IsClosed S) :
@@ -464,20 +442,6 @@ theorem flat_comap_center (T : MarkedTriple.{u}) (hT : T.Valid)
         (J.image (pullbackGenIndex T Y k' q g)) ∧ ∃ C ∈ 𝒞, Set.MapsTo (⇑g) C' C})
     hU hop hqc
   exact ⟨h', hker⟩
-
-def HasLocalMonomialForm (T : MarkedTriple.{u}) : Prop :=
-  ∀ x ∈ coSupport T.ideal T.mult, ∃ U : T.scheme.Opens, x ∈ U ∧
-    ∃ a : Fin T.boundary.length → ℕ,
-      T.ideal.comap U.ι =
-        (List.ofFn fun i => (T.boundary.get i).comap U.ι ^ a i).foldr (· * ·) ⊤
-
-theorem hasLocalMonomialForm_iff (T : MarkedTriple.{u}) :
-    HasLocalMonomialForm T ↔
-      ∀ x ∈ coSupport T.ideal T.mult, ∃ U : T.scheme.Opens, x ∈ U ∧
-        ∃ a : Fin T.boundary.length → ℕ,
-          T.ideal.comap U.ι =
-            (List.ofFn fun i => (T.boundary.get i).comap U.ι ^ a i).foldr (· * ·) ⊤ :=
-  Iff.rfl
 
 end Hironaka
 

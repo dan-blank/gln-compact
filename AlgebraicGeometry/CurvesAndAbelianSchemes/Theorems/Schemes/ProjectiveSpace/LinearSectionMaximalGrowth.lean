@@ -282,12 +282,6 @@ attribute [local simp] FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_
 attribute [local simp] FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.degree_var
 
 open FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth (shift)
-theorem shift_mono (j : ℕ) {B B' : Finset (Fin (n + 1) →₀ ℕ)} (hB : B ⊆ B') :
-    shift n j B ⊆ shift n j B' := by
-  unfold shift; split_ifs
-  · exact Finset.map_subset_map.mpr hB
-  · exact Finset.Subset.refl _
-
 open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction (macaulayPow_one)
 open FermatProofs.S_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow.GotzNum (choose_top_le le_top_of_choose_le lt_choose_top_succ macaulayPow_lt_choose macaulayPow_succ rem rem_add_choose top)
 theorem macaulayPow_lt_succ : ∀ (d a : ℕ), Nat.macaulayPow (d + 1) a < Nat.macaulayPow (d + 1) (a + 1)
@@ -357,9 +351,6 @@ noncomputable def sat (J : Ideal (MvPolynomial (Fin (n + 1)) K)) : Ideal (MvPoly
   smul_mem' := fun c {a} ha i => by
     obtain ⟨N, hN⟩ := ha i
     exact ⟨N, by rw [smul_eq_mul, mul_left_comm]; exact J.mul_mem_left _ hN⟩
-
-theorem mem_sat {J : Ideal (MvPolynomial (Fin (n + 1)) K)} {G : MvPolynomial (Fin (n + 1)) K} :
-    G ∈ sat n K J ↔ ∀ i : Fin (n + 1), ∃ N : ℕ, X i ^ N * G ∈ J := Iff.rfl
 
 theorem le_sat (J : Ideal (MvPolynomial (Fin (n + 1)) K)) : J ≤ sat n K J :=
   fun G hG i => ⟨0, by rw [pow_zero, one_mul]; exact hG⟩
@@ -553,17 +544,6 @@ variable {A : Type} [CommRing A] {n : ℕ}
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
 
 open FermatProofs.S_AlgebraicGeometry_ProjSpace_awayToSection_mk_mem_span_iff_exists_X_pow_mul_mem.ChartIdealSaturation (frac xpow)
-theorem frac_mul (i : Fin (n + 1)) (e d : ℕ) (G : ↥(homogeneousSubmodule (Fin (n + 1)) A e))
-    (F : ↥(homogeneousSubmodule (Fin (n + 1)) A d)) :
-    frac i (e + d) ⟨(G : MvPolynomial (Fin (n + 1)) A) * (F : MvPolynomial (Fin (n + 1)) A),
-      SetLike.mul_mem_graded G.2 F.2⟩ = frac i e G * frac i d F := by
-  apply HomogeneousLocalization.val_injective
-  simp only [frac, HomogeneousLocalization.val_mk, HomogeneousLocalization.val_mul]
-  rw [Localization.mk_mul]
-  congr 1
-  ext
-  simp [xpow, pow_add]
-
 end ChartIdeal
 
 section Alg

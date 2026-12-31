@@ -46,18 +46,6 @@ theorem orderAt_eq_zero_or_le_orderAt_of_isDBalanced
     exact hmem
   exact (mem_coSupport_iff I m x).mp hx
 
-theorem coSupport_eq_coSupport_one_of_isDBalanced
-    (h : IsDBalanced k p I m) (hm : 1 ≤ m) :
-    coSupport I m = coSupport I 1 := by
-  apply Set.Subset.antisymm
-  · exact coSupport_subset_coSupport_of_le I hm
-  · intro x hx
-    rw [mem_coSupport_iff] at hx ⊢
-    rcases orderAt_eq_zero_or_le_orderAt_of_isDBalanced k p I m h x with h0 | h0
-    · rw [h0] at hx
-      simp at hx
-    · exact h0
-
 theorem coSupport_eq_support_of_isDBalanced
     (h : IsDBalanced k p I m) (hm : 1 ≤ m) :
     coSupport I m = (I.support : Set X) := by
@@ -74,22 +62,5 @@ theorem coSupport_eq_support_of_isDBalanced
     rcases orderAt_eq_zero_or_le_orderAt_of_isDBalanced k p I m h x with h0 | h0
     · exact absurd h0 hne
     · exact h0
-
-theorem le_orderAt_of_isDBalanced_of_mem_support
-    (h : IsDBalanced k p I m) {x : X} (hx : x ∈ I.support) :
-    (m : ℕ∞) ≤ orderAt I x := by
-  rcases orderAt_eq_zero_or_le_orderAt_of_isDBalanced k p I m h x with h0 | h0
-  · exact absurd ((orderAt_eq_zero_iff_not_mem_support I x).mp h0) (by exact fun hc => hc hx)
-  · exact h0
-
-theorem mem_coSupport_of_isDBalanced_of_mem_support
-    (h : IsDBalanced k p I m) {x : X} (hx : x ∈ I.support) :
-    x ∈ coSupport I m :=
-  (mem_coSupport_iff I m x).mpr (le_orderAt_of_isDBalanced_of_mem_support k p I m h hx)
-
-theorem support_subset_coSupport_of_isDBalanced
-    (h : IsDBalanced k p I m) :
-    (I.support : Set X) ⊆ coSupport I m :=
-  fun _ hx => mem_coSupport_of_isDBalanced_of_mem_support k p I m h hx
 
 end Hironaka

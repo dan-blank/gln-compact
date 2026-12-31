@@ -21,26 +21,6 @@ noncomputable def unitEndApp (W : Y.Opens)
     (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : (W : Scheme.{u}).presheaf.obj (op ⊤) :=
   (e.hom.val.app (op ⊤)).hom x
 
-theorem unitAutSection_eq (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W e = W.topIso.hom.hom (unitEndApp W e 1) := rfl
-
-theorem unitEndApp_mul (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-    (x y : (W : Scheme.{u}).presheaf.obj (op ⊤)) : unitEndApp W e (x * y) = x * unitEndApp W e y :=
-  ((e.hom.val.app (op ⊤)).hom).map_smul (show ((W : Scheme.{u}).ringCatSheaf.val.obj (op ⊤)) from x) y
-
-theorem unitEndApp_trans (W : Y.Opens)
-    (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-    (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : unitEndApp W (e ≪≫ e') x = unitEndApp W e' (unitEndApp W e x) := by
-  simp only [unitEndApp, Iso.trans_hom, SheafOfModules.comp_val, PresheafOfModules.comp_app]
-  rfl
-
-theorem unitAutSection_trans (W : Y.Opens)
-    (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W (e ≪≫ e') = unitAutSection W e * unitAutSection W e' := by
-  rw [unitAutSection_eq, unitAutSection_eq, unitAutSection_eq, ← map_mul, unitEndApp_trans, ← unitEndApp_mul, mul_one]
-
 end TrivialTransitionGluing.UA
 
 open TrivialTransitionGluing.UA
@@ -97,11 +77,6 @@ lemma congr_unit {f f' : T' ⟶ T} (H : f = f') :
       (pullbackUnitIso f).hom := by
   subst H; simp [pullbackCongr]
 
-lemma congr_nat {f f' : T' ⟶ T} (H : f = f') {M N : T.Modules} (φ : M ⟶ N) :
-    (pullbackCongr H).hom.app M ≫ (Scheme.Modules.pullback f').map φ =
-      (Scheme.Modules.pullback f).map φ ≫ (pullbackCongr H).hom.app N := by
-  subst H; simp [pullbackCongr]
-
 end coh
 
 end TrivialTransitionGluing
@@ -144,8 +119,6 @@ section UnitAutSectionModules
 variable (W : Y.Opens)
   (E E' : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
     (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf))
-
-theorem unitIsoSection_trans : unitIsoSection W (E ≪≫ E') = unitIsoSection W E * unitIsoSection W E' := unitAutSection_trans W E E'
 
 theorem unitIsoSection_eq : unitIsoSection W E = W.topIso.hom.hom (unitEndApp W E 1) := rfl
 
@@ -231,10 +204,6 @@ lemma conj_symm_trans_conj {M : C} {N U : D} {I : C} (κ : F.obj M ≅ N) (ε : 
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     Category.assoc, Iso.hom_inv_id_assoc, Functor.map_comp]
 
-lemma symm_trans_trans_symm_trans {M I : C} (Ra Rb Rc : M ≅ I) :
-    (Ra.symm ≪≫ Rb) ≪≫ (Rb.symm ≪≫ Rc) = Ra.symm ≪≫ Rc := by
-  simp
-
 end isoAlgebra
 
 variable {Y : Scheme.{u}}
@@ -266,17 +235,6 @@ theorem transition_eq_θ (s : 𝒱.Idx 1) :
 theorem θ_res {W W' : Y.Opens} (h' : W' ≤ W) (a b : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb : W ≤ 𝒱.U b) :
     (Y.presheaf.map (homOfLE h').op).hom (θ τ W a b ha hb) = θ τ W' a b (h'.trans ha) (h'.trans hb) := by
   rw [θ, θ, restrict_trans τ ha h', restrict_trans τ hb h', conj_symm_trans_conj, unitAutSection_conj]
-
-theorem θ_mul (W : Y.Opens) (a b c : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb hb' : W ≤ 𝒱.U b) (hc : W ≤ 𝒱.U c) :
-    θ τ W a b ha hb * θ τ W b c hb' hc = θ τ W a c ha hc := by
-  rw [θ, θ, θ, show τ.restrict hb' = τ.restrict hb from rfl, ← unitIsoSection_trans, symm_trans_trans_symm_trans]
-
-theorem cocycle (r : 𝒱.Idx 2) :
-    (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 2)).op).hom (τ.transition (𝒱.face r 2)) *
-        (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 0)).op).hom (τ.transition (𝒱.face r 0)) =
-      (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 1)).op).hom (τ.transition (𝒱.face r 1)) := by
-  rw [transition_eq_θ, transition_eq_θ, transition_eq_θ, θ_res, θ_res, θ_res]
-  exact θ_mul τ (𝒱.inter r) (r.1 0) (r.1 1) (r.1 2) _ _ _ _
 
 end TrivialTransitionGluing
 

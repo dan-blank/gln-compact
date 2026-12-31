@@ -134,11 +134,6 @@ noncomputable instance instGradedAlgebraReesGrading (I : Ideal R) :
   left_inv := reesDecompose_left_inv I
   right_inv := reesDecompose_right_inv I
 
-theorem algebraMap_mem_reesGrading_zero (I : Ideal R) (r : R) :
-    algebraMap R ↥(reesAlgebra I) r ∈ reesGrading I 0 := by
-  rw [Algebra.algebraMap_eq_smul_one]
-  exact Submodule.smul_mem _ r (reesGrading_one_mem I)
-
 noncomputable def reesMonomialElt (I : Ideal R) (n : ℕ) (r : R) (hr : r ∈ I ^ n) :
     ↥(reesAlgebra I) :=
   ⟨Polynomial.monomial n r, reesAlgebra.monomial_mem.mpr hr⟩
@@ -277,106 +272,6 @@ theorem reesGrading_irrelevant_le_span (I : Ideal R) :
     exact mem_span_reesGen_of_eq_monomial_succ I k ((p : R[X]).coeff (k + 1))
       (coeff_mem_pow I p (k + 1)) (reesComponent I p (k + 1))
       (reesComponent_coe I p (k + 1))
-
-private theorem exists_mem_adjoin_reesGen_eq_monomial (I : Ideal R) :
-    ∀ (n : ℕ) (r : R), r ∈ I ^ n →
-      ∃ x : ↥(reesAlgebra I), x ∈ Algebra.adjoin R (Set.range (reesGen I)) ∧
-        (x : R[X]) = Polynomial.monomial n r := by
-  intro n
-  induction n with
-  | zero =>
-    intro r _
-    refine ⟨algebraMap R ↥(reesAlgebra I) r, Subalgebra.algebraMap_mem _ r, ?_⟩
-    rw [Polynomial.monomial_zero_left, Polynomial.C_eq_algebraMap]
-    rfl
-  | succ n ih =>
-    intro r hr
-    rw [pow_succ] at hr
-    refine Submodule.mul_induction_on hr ?_ ?_
-    · intro a ha b hb
-      obtain ⟨x, hx, hxv⟩ := ih a ha
-      refine ⟨x * reesGen I ⟨b, hb⟩,
-        mul_mem hx (Algebra.subset_adjoin ⟨⟨b, hb⟩, rfl⟩), ?_⟩
-      have hcoe : ((x * reesGen I ⟨b, hb⟩ : ↥(reesAlgebra I)) : R[X])
-          = (x : R[X]) * ((reesGen I ⟨b, hb⟩ : ↥(reesAlgebra I)) : R[X]) := rfl
-      have hg : ((reesGen I ⟨b, hb⟩ : ↥(reesAlgebra I)) : R[X]) = Polynomial.monomial 1 b := rfl
-      rw [hcoe, hxv, hg, Polynomial.monomial_mul_monomial]
-    · rintro u v ⟨x, hx, hxv⟩ ⟨y, hy, hyv⟩
-      refine ⟨x + y, add_mem hx hy, ?_⟩
-      have hcoe2 : ((x + y : ↥(reesAlgebra I)) : R[X]) = (x : R[X]) + (y : R[X]) := rfl
-      rw [hcoe2, hxv, hyv, map_add]
-
-theorem reesGen_adjoin_eq_top (I : Ideal R) :
-    Algebra.adjoin R (Set.range (reesGen I)) = ⊤ := by
-  refine Algebra.eq_top_iff.2 fun p => ?_
-  have hval : ∀ x y : ↥(reesAlgebra I),
-      (reesAlgebra I).val x = (reesAlgebra I).val y → x = y := fun _ _ h => Subtype.ext h
-  have hsum : p = ∑ i ∈ (p : R[X]).support,
-      (⟨Polynomial.monomial i ((p : R[X]).coeff i),
-        reesAlgebra.monomial_mem.mpr (coeff_mem_pow I p i)⟩ : ↥(reesAlgebra I)) :=
-    hval _ _ (by rw [map_sum]; exact Polynomial.as_sum_support _)
-  rw [hsum]
-  refine sum_mem fun i _ => ?_
-  obtain ⟨x, hx, hxv⟩ :=
-    exists_mem_adjoin_reesGen_eq_monomial I i ((p : R[X]).coeff i)
-      (coeff_mem_pow I p i)
-  have hxe : x = (⟨Polynomial.monomial i ((p : R[X]).coeff i),
-      reesAlgebra.monomial_mem.mpr (coeff_mem_pow I p i)⟩ : ↥(reesAlgebra I)) :=
-    Subtype.ext hxv
-  subst hxe
-  exact hx
-
-private theorem exists_mem_span_reesGen_eq_monomial_succ (I : Ideal R) (m : ℕ) (r : R)
-    (hr : r ∈ I ^ (m + 1)) :
-    ∃ q ∈ Ideal.span (Set.range (reesGen I)), (q : R[X]) = Polynomial.monomial (m + 1) r := by
-  rw [pow_succ] at hr
-  refine Submodule.mul_induction_on hr ?_ ?_
-  · intro x hx a ha
-    refine ⟨reesMonomialElt I m x hx * reesGen I ⟨a, ha⟩,
-      Ideal.mul_mem_left _ _ (Ideal.subset_span (Set.mem_range_self _)), ?_⟩
-    show ((reesMonomialElt I m x hx : ↥(reesAlgebra I)) : R[X])
-        * ((reesGen I ⟨a, ha⟩ : ↥(reesAlgebra I)) : R[X])
-        = Polynomial.monomial (m + 1) (x * ((⟨a, ha⟩ : ↥I) : R))
-    rw [reesMonomialElt_coe, reesGen_coe, Polynomial.monomial_mul_monomial]
-  · rintro x y ⟨qx, hqx, hx⟩ ⟨qy, hqy, hy⟩
-    refine ⟨qx + qy, Ideal.add_mem _ hqx hqy, ?_⟩
-    show ((qx : ↥(reesAlgebra I)) : R[X]) + ((qy : ↥(reesAlgebra I)) : R[X])
-        = Polynomial.monomial (m + 1) (x + y)
-    rw [hx, hy, map_add]
-
-theorem reesMonomialElt_mem_span_reesGen (I : Ideal R) {n : ℕ} (hn : 0 < n) {r : R}
-    (hr : r ∈ I ^ n) :
-    reesMonomialElt I n r hr ∈ Ideal.span (Set.range (reesGen I)) := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
-  obtain ⟨q, hq, hcoe⟩ := exists_mem_span_reesGen_eq_monomial_succ I m r hr
-  have hqe : reesMonomialElt I (m + 1) r hr = q :=
-    Subtype.ext (by
-      show Polynomial.monomial (m + 1) r = (q : R[X])
-      exact hcoe.symm)
-  rw [hqe]
-  exact hq
-
-noncomputable def reesGenMem (I : Ideal R) (a : ↥I) : ↥(reesGrading I 1) :=
-  ⟨reesGen I a, reesGen_mem_reesGrading I a⟩
-
-private theorem reesGenMem_add (I : Ideal R) (a b : ↥I) :
-    reesGenMem I (a + b) = reesGenMem I a + reesGenMem I b := by
-  refine Subtype.ext (Subtype.ext ?_)
-  show (Polynomial.monomial 1 ((a : R) + (b : R)) : R[X])
-      = Polynomial.monomial 1 (a : R) + Polynomial.monomial 1 (b : R)
-  rw [map_add]
-
-private theorem reesGenMem_smul (I : Ideal R) (r : R) (a : ↥I) :
-    reesGenMem I (r • a) = r • reesGenMem I a := by
-  have key : (Polynomial.monomial 1 ((r • a : ↥I) : R) : R[X])
-      = r • (Polynomial.monomial 1 ((a : ↥I) : R) : R[X]) := by
-    simp [Polynomial.smul_monomial]
-  exact Subtype.ext (Subtype.ext key)
-
-noncomputable def reesDegOneLinearMap (I : Ideal R) : ↥I →ₗ[R] ↥(reesGrading I 1) where
-  toFun := reesGenMem I
-  map_add' := reesGenMem_add I
-  map_smul' := fun r a => reesGenMem_smul I r a
 
 noncomputable def reesDegZeroElt (I : Ideal R) (r : R) : ↥(reesGrading I 0) :=
   ⟨reesMonomialElt I 0 r (mem_pow_zero I r),

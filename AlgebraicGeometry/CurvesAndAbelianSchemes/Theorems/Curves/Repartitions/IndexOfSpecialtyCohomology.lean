@@ -22,9 +22,6 @@ theorem mem_repartitions_of_mem_adeleSpace {α : Place K F → F} (hα : α ∈ 
   obtain ⟨D, hD⟩ := mem_adeleSpace_iff.mp hα
   exact mem_repartitions_of_mem_adeleBdd hD
 
-theorem diagonalHom_eq_coe_algebraMap (f : F) :
-    diagonalHom K F f = ((algebraMap F ↥(repartitions K F) f : ↥(repartitions K F)) : Place K F → F) := rfl
-
 theorem mem_principalRepartitions_iff_coe_mem_globalSub {α : ↥(repartitions K F)} :
     α ∈ principalRepartitions K F ↔ (α : Place K F → F) ∈ globalSub K F := by
   rw [mem_principalRepartitions_iff]

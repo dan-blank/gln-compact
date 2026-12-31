@@ -30,10 +30,6 @@ structure IsLocallyMonomialTriple (T : MarkedTriple.{u}) : Prop where
   valid : T.Valid
   monomialNear : ∀ x ∈ coSupport T.ideal T.mult, IsMonomialNear T.boundary T.ideal x
 
-theorem IsLocallyMonomialTriple.of_isMonomialTriple {T : MarkedTriple.{u}}
-    (h : IsMonomialTriple T) : IsLocallyMonomialTriple T :=
-  ⟨h.valid, fun x _ => h.monomial x⟩
-
 structure IsMonomialSpecLocal (P : ℕ → Prop) (F : Principalization.{u}) : Prop where
   center_subset_boundaryLocus :
     ∀ (T : MarkedTriple.{u}), IsLocallyMonomialTriple T → P T.dim →
@@ -110,33 +106,6 @@ structure IsMonomialSpecLocal (P : ℕ → Prop) (F : Principalization.{u}) : Pr
   trivial_of_coSupport_empty :
     ∀ (T : MarkedTriple.{u}), IsLocallyMonomialTriple T → P T.dim →
       coSupport T.ideal T.mult = ∅ → (F T).length = 0
-
-def KeyUnderSmoothLocal : Prop :=
-  ∀ (T : MarkedTriple.{u}), IsLocallyMonomialTriple T →
-    ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base)) (h : Y ⟶ T.scheme)
-      [AlgebraicGeometry.Smooth h], h ≫ T.structMap = q →
-      IsLocallyMonomialTriple (T.pullbackAlong Y q h) →
-      ((minLevel (T.ideal.comap h) T.mult (T.boundary.map fun D => D.comap h) = 0 ∨
-          (key T.ideal T.mult T.boundary).Le
-            (key (T.ideal.comap h) T.mult (T.boundary.map fun D => D.comap h))) ∧
-        (((key T.ideal T.mult T.boundary).rank =
-              (key (T.ideal.comap h) T.mult (T.boundary.map fun D => D.comap h)).rank ∧
-            (key T.ideal T.mult T.boundary).value =
-              (key (T.ideal.comap h) T.mult (T.boundary.map fun D => D.comap h)).value ∧
-            (key T.ideal T.mult T.boundary).sortedPositions =
-              (key (T.ideal.comap h) T.mult
-                (T.boundary.map fun D => D.comap h)).sortedPositions) →
-          centerIdeal (T.ideal.comap h) T.mult (T.boundary.map fun D => D.comap h) =
-            (centerIdeal T.ideal T.mult T.boundary).comap h) ∧
-        ((centerIdeal T.ideal T.mult T.boundary).comap h = ⊤ →
-          (key T.ideal T.mult T.boundary).Lt
-              (key (T.ideal.comap h) T.mult (T.boundary.map fun D => D.comap h)) ∨
-            minLevel (T.ideal.comap h) T.mult (T.boundary.map fun D => D.comap h) = 0))
-
-theorem keyUnderSmooth_of_local (H : KeyUnderSmoothLocal.{u}) : KeyUnderSmooth.{u} := by
-  intro T hT Y q h _ hq hT'
-  exact H T (IsLocallyMonomialTriple.of_isMonomialTriple hT) Y q h hq
-    (IsLocallyMonomialTriple.of_isMonomialTriple hT')
 
 end MonomialStep
 

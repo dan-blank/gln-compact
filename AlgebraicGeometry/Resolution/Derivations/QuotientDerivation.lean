@@ -99,26 +99,4 @@ theorem inducedDerivation_apply (f : S →ₐ[k] T) (hf : Function.Surjective f)
     inducedDerivation f hf D hD (f s) = f (D s) :=
   inducedDerivFun_map f hf D hD s
 
-theorem inducedDerivation_unique (f : S →ₐ[k] T) (hf : Function.Surjective f)
-    (D : Derivation k S S)
-    (hD : ∀ s ∈ RingHom.ker f.toRingHom, D s ∈ RingHom.ker f.toRingHom)
-    (E : Derivation k T T) (hE : ∀ s : S, E (f s) = f (D s)) :
-    E = inducedDerivation f hf D hD := by
-  ext t
-  obtain ⟨x, rfl⟩ := hf t
-  rw [hE x, inducedDerivation_apply]
-
-theorem map_span_deriv_le (f : S →ₐ[k] T) (hf : Function.Surjective f) (J : Ideal S) :
-    Ideal.map f.toRingHom
-        (Ideal.span {x : S | ∃ D : Derivation k S S,
-          (∀ s ∈ RingHom.ker f.toRingHom, D s ∈ RingHom.ker f.toRingHom) ∧
-            ∃ g ∈ J, x = D g})
-      ≤ Ideal.span {y : T | ∃ D' : Derivation k T T,
-          ∃ g' ∈ Ideal.map f.toRingHom J, y = D' g'} := by
-  rw [Ideal.map_span, Ideal.span_le]
-  rintro y ⟨x, ⟨D, hD, g, hg, rfl⟩, rfl⟩
-  refine Ideal.subset_span ⟨inducedDerivation f hf D hD, f.toRingHom g,
-    Ideal.mem_map_of_mem _ hg, ?_⟩
-  simp
-
 end Hironaka

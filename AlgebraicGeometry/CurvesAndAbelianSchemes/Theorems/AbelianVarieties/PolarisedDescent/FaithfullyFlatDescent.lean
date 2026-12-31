@@ -180,10 +180,6 @@ end
 
 noncomputable section
 
-namespace RigidifiedPolarisedComparison
-
-end RigidifiedPolarisedComparison
-
 open FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_pullback_addMorProd_iso_tensor_of_birigidified.BirigidifiedAdditivity (pbComp)
 open FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_iso_of_iso_of_isPullback_of_faithfullyFlat_of_three_le_of_rigidified.RigidifiedPolarisedComparison (unit_g)
 open RigidifiedPolarisedComparison in
@@ -319,32 +315,8 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
-namespace PullbackTrivializationConj
-
-variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-
-section coh2
-
-p2m_open "AlgebraicGeometry.Scheme.Modules"
-
-variable {T' T A' : Scheme.{u}}
-
-lemma map_congr (lam : T' ⟶ T) {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
-    (Scheme.Modules.pullback lam).map ((pullbackCongr H).hom.app N) =
-      (pullbackComp lam q).hom.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp lam q').inv.app N := by
-  subst H
-  simp only [pullbackCongr, eqToIso_refl, eqToHom_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp,
-    CategoryTheory.Functor.map_id]
-  first
-    | exact ((pullbackComp lam q).hom_inv_id_app N).symm
-    | (erw [CategoryTheory.Functor.map_id]; exact ((pullbackComp lam q).hom_inv_id_app N).symm)
-
-end coh2
-
-end PullbackTrivializationConj
-
 open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullback_map_conj_eq_trivialization_of_pullback_map_eq_trivialization.TrivializationConjugation (core mapIso_congr_nat mapIso_mapIso)
-open PullbackTrivializationConj _root_.AlgebraicGeometry.Scheme.Modules in
+open _root_.AlgebraicGeometry.Scheme.Modules in
 theorem _root_.AlgebraicGeometry.Scheme.Modules.pullback_map_conj_eq_trivialization_pair_of_pullback_map_eq
     {B A Y Y₂ T T₂ : Scheme.{u}} (e : B ⟶ A) (ι κ : Y ⟶ A) (ι₂ κ₂ : Y₂ ⟶ A)
     (ε : T ⟶ Y) (p q : T ⟶ B) (hp : ε ≫ ι = p ≫ e) (hq : ε ≫ κ = q ≫ e)

@@ -287,8 +287,6 @@ theorem totalIsoZero_spec :
 def totalTower : ℕᵒᵖ ⥤ Scheme.{u} :=
   (Functor.ofSequence (fun i => (T.transition i).op)).leftOp
 
-theorem totalTower_obj (i : ℕ) : T.totalTower.obj (Opposite.op i) = T.totalSpace i := rfl
-
 theorem totalTower_map_succ (i : ℕ) :
     T.totalTower.map (homOfLE (Nat.le_succ i)).op = T.transition i := by
   show ((Functor.ofSequence (fun j => (T.transition j).op)).map
@@ -309,8 +307,6 @@ def rawSeq (h : T.IsExtractionBlowup) : BlowupSeq Y where
 @[simp] theorem rawSeq_length (h : T.IsExtractionBlowup) : (T.rawSeq h).length = T.len := rfl
 
 @[simp] theorem rawSeq_tower (h : T.IsExtractionBlowup) : (T.rawSeq h).tower = T.totalTower := rfl
-
-theorem rawSeq_isoZero (h : T.IsExtractionBlowup) : (T.rawSeq h).isoZero = T.totalIsoZero := rfl
 
 @[simp] theorem rawSeq_center (h : T.IsExtractionBlowup) (i : ℕ) :
     (T.rawSeq h).center i = T.totalCenter i := rfl
@@ -346,20 +342,8 @@ def toChartSetup (S : ExtractSetup k Y pY) : ChartSetup k Y pY where
   emb_comp := S.emb_comp
   ambientSeq := S.ambientSeq
 
-theorem toChartSetup_ambient (S : ExtractSetup k Y pY) :
-    S.toChartSetup.ambient = S.ambient := rfl
-
-theorem toChartSetup_emb (S : ExtractSetup k Y pY) :
-    S.toChartSetup.emb = S.emb := rfl
-
-theorem toChartSetup_ambientSeq (S : ExtractSetup k Y pY) :
-    S.toChartSetup.ambientSeq = S.ambientSeq := rfl
-
 theorem toChartSetup_level (S : ExtractSetup k Y pY) (i : ℕ) :
     S.toChartSetup.level i = S.level i := rfl
-
-theorem toChartSetup_aliveIdeal (S : ExtractSetup k Y pY) (i : ℕ) :
-    S.toChartSetup.resolutionDef11 i = S.resolutionDef11 i := rfl
 
 theorem toChartSetup_isExtractionBlowup (S : ExtractSetup k Y pY) :
     S.toChartSetup.IsExtractionBlowup ↔ S.IsExtractionBlowup := Iff.rfl
@@ -393,12 +377,6 @@ def toChartSetup (D : EmbeddingDatum k Y pY) (A : PrincAlg.{u}) : ChartSetup k Y
   ambientSeq :=
     (A k D.ambient D.ambientStruct (Scheme.Hom.ker D.emb) D.nonzeroOnComponents_ker
       ([] : List D.ambient.IdealSheafData) D.sncEmpty).toBlowupSeq
-
-theorem toChartSetup_ambient (D : EmbeddingDatum k Y pY) (A : PrincAlg.{u}) :
-    (D.toChartSetup A).ambient = D.ambient := rfl
-
-theorem toChartSetup_emb (D : EmbeddingDatum k Y pY) (A : PrincAlg.{u}) :
-    (D.toChartSetup A).emb = D.emb := rfl
 
 theorem toChartSetup_ambientSeq (D : EmbeddingDatum k Y pY) (A : PrincAlg.{u}) :
     (D.toChartSetup A).ambientSeq =

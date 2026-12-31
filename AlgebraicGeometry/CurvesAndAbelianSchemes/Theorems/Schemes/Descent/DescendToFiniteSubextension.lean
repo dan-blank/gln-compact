@@ -171,11 +171,6 @@ noncomputable def bot' : FiniteIntermediateField₂ k K := ⟨⊥, inferInstance
 noncomputable def conePhi (s : Cone (D k K X fX)) (L : FiniteIntermediateField₂ k K) : L.1 →+* Γ(s.pt, ⊤) :=
   (ringOf (s.π.app (op L) ≫ pullback.snd fX (gF k K L))).hom
 
-theorem ringOf_π_snd (s : Cone (D k K X fX)) (L : FiniteIntermediateField₂ k K) :
-    ringOf (s.π.app (op L) ≫ pullback.snd fX (gF k K L)) = CommRingCat.ofHom (conePhi s L) := rfl
-
-theorem D_obj (i : (FiniteIntermediateField₂ k K)ᵒᵖ) : (D k K X fX).obj i = pullback fX (gF k K i.unop) := rfl
-
 theorem D_map_fst {i j : (FiniteIntermediateField₂ k K)ᵒᵖ} (f : i ⟶ j) :
     (D k K X fX).map f ≫ pullback.fst fX (gF k K j.unop) = pullback.fst fX (gF k K i.unop) :=
   (pullback.lift_fst _ _ _).trans (Category.comp_id _)

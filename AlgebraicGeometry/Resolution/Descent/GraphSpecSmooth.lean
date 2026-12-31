@@ -23,15 +23,6 @@ theorem smooth_specMap_algebraMap_graphAway [Fintype σ]
   rw [h]
   refine ⟨?_, ?_⟩ <;> infer_instance
 
-theorem smoothOfRelativeDimension_specMap_algebraMap_graphAway [Fintype σ]
-    (f : τ → MvPolynomial σ R) (v : τ → σ) (hv : Function.Injective v) (n : ℕ)
-    (hn : Nat.card σ = n + Nat.card τ) :
-    SmoothOfRelativeDimension n
-      (Spec.map (CommRingCat.ofHom (algebraMap (MvPolynomial τ R) (GraphAway f v)))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension n)]
-  exact RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _
-    (isStandardSmoothOfRelativeDimension_algebraMap_graphAway f v hv n hn)
-
 theorem isOpenImmersion_specMap_algebraMap_graphAway
     (f : τ → MvPolynomial σ R) (v : τ → σ) :
     IsOpenImmersion
@@ -53,14 +44,6 @@ theorem range_specMap_algebraMap_graphAway
   have h := PrimeSpectrum.localization_away_comap_range (R := GraphAlgebra f)
     (GraphAway f v) (graphMinorDet f v)
   exact h
-
-theorem opensRange_specMap_algebraMap_graphAway
-    (f : τ → MvPolynomial σ R) (v : τ → σ) :
-    (Spec.map
-        (CommRingCat.ofHom (algebraMap (GraphAlgebra f) (GraphAway f v)))).opensRange =
-      PrimeSpectrum.basicOpen (graphMinorDet f v) := by
-  apply TopologicalSpace.Opens.ext
-  exact range_specMap_algebraMap_graphAway f v
 
 theorem algebraMap_graphAway_eq_comp
     (f : τ → MvPolynomial σ R) (v : τ → σ) :

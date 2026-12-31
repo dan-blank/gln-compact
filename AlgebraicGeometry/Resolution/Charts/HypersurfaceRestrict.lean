@@ -296,11 +296,6 @@ theorem isBlowup_hypersurfaceLift {X X₁ : Scheme.{u}} [IsLocallyNoetherian X�
     (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι H) hπ
     (hypersurfaceLift π Z H) (hypersurfaceLift_comp π Z H)
 
-theorem exists_iso_subscheme_of_eq {Y : Scheme.{u}} {A B : Y.IdealSheafData} (h : A = B) :
-    ∃ e : A.subscheme ≅ B.subscheme, e.hom ≫ B.subschemeι = A.subschemeι := by
-  subst h
-  exact ⟨Iso.refl _, by rw [Iso.refl_hom, Category.id_comp]⟩
-
 private theorem mem_support_of_subschemeι_base {X : Scheme.{u}} (I : X.IdealSheafData)
     (x : I.subscheme) : I.subschemeι.base x ∈ (I.support : Set X) := by
   rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]

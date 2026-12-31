@@ -252,11 +252,4 @@ theorem isRadical_span_singleton_prod_etaleChartCoord (k : Type u) [Field k] (m 
   have : Q.IsPrime := hQ
   exact isRadical_map_span_singleton_prod_etaleChartCoord k m S Q (Localization.AtPrime Q) T
 
-theorem isReduced_quotient_span_singleton_prod_etaleChartCoord (k : Type u) [Field k] (m : ℕ)
-    (S : Type u) [CommRing S] [Algebra (EtaleChartPolyRing k m) S]
-    [Algebra.Etale (EtaleChartPolyRing k m) S] (T : Finset (Fin m)) :
-    IsReduced (S ⧸ Ideal.span ({∏ j ∈ T, etaleChartCoord k m S j} : Set S)) :=
-  (Ideal.isRadical_iff_quotient_reduced _).mp
-    (isRadical_span_singleton_prod_etaleChartCoord k m S T)
-
 end Hironaka

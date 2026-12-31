@@ -35,20 +35,6 @@ def BlowupSeq.Equiv {X : Scheme.{u}} (B B' : BlowupSeq X) : Prop :=
 theorem BlowupSeq.equiv_refl {X : Scheme.{u}} (B : BlowupSeq X) : B.Equiv B := by
   refine ⟨rfl, fun i _ => Iso.refl _, ?_, ?_, ?_⟩ <;> simp
 
-def IsRestrictionSeq {S X : Scheme.{u}} (j : S ⟶ X) [IsClosedImmersion j]
-    (B : BlowupSeq X) (BS : BlowupSeq S) : Prop :=
-  BS.length = B.length ∧
-    ∃ σ : ∀ i : ℕ, i ≤ BS.length → (BS.obj i ⟶ B.obj i),
-      (∀ i : ℕ, ∀ hi : i ≤ BS.length, IsClosedImmersion (σ i hi)) ∧
-      (σ 0 (Nat.zero_le _) ≫ B.isoZero.hom = BS.isoZero.hom ≫ j) ∧
-      (∀ i : ℕ, ∀ hi : i < BS.length,
-        σ (i + 1) hi ≫ B.blowupMap i = BS.blowupMap i ≫ σ i hi.le) ∧
-      (∀ i : ℕ, ∀ hi : i < BS.length,
-        BS.center i = (B.center i).comap (σ i hi.le)) ∧
-      (∀ i : ℕ, ∀ hi : i < BS.length,
-        (σ (i + 1) hi).ker =
-          strictTransform (B.blowupMap i) (B.center i) (σ i hi.le).ker)
-
 def IsPushforwardSeq {S X : Scheme.{u}} (j : S ⟶ X) [IsClosedImmersion j]
     (BS : BlowupSeq S) (B : BlowupSeq X) : Prop :=
   BS.length = B.length ∧
@@ -62,10 +48,6 @@ def IsPushforwardSeq {S X : Scheme.{u}} (j : S ⟶ X) [IsClosedImmersion j]
       (∀ i : ℕ, ∀ hi : i < BS.length,
         (σ (i + 1) hi).ker =
           strictTransform (B.blowupMap i) (B.center i) (σ i hi.le).ker)
-
-theorem IsPushforwardSeq.length_eq {S X : Scheme.{u}} {j : S ⟶ X} [IsClosedImmersion j]
-    {BS : BlowupSeq S} {B : BlowupSeq X} (h : IsPushforwardSeq j BS B) :
-    BS.length = B.length := h.1
 
 def IsStrictPullbackSeq {X' X : Scheme.{u}} (φ : X' ⟶ X)
     (B' : BlowupSeq X') (B : BlowupSeq X) : Prop :=

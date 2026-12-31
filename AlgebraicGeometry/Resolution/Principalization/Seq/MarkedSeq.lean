@@ -31,21 +31,11 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} {p : X ⟶ Spec (CommRingCat.of
 
 def structMap (s : SmoothStep p I E) : s.obj ⟶ Spec (CommRingCat.of k) := s.map ≫ p
 
-theorem structMap_eq (s : SmoothStep p I E) : s.structMap = s.map ≫ p := rfl
-
 def exceptional (s : SmoothStep p I E) : s.obj.IdealSheafData :=
   exceptionalIdeal s.map s.center
 
-theorem exceptional_eq (s : SmoothStep p I E) : s.exceptional = s.center.comap s.map := rfl
-
 def boundary (s : SmoothStep p I E) : List s.obj.IdealSheafData :=
   E.map (strictTransform s.map s.center) ++ [s.exceptional]
-
-theorem boundary_eq (s : SmoothStep p I E) :
-    s.boundary = E.map (strictTransform s.map s.center) ++ [s.exceptional] := rfl
-
-theorem isControlledTransform (s : SmoothStep p I E) :
-    IsControlledTransform s.map s.center I s.idealUp := s.transform_rule
 
 end SmoothStep
 
@@ -97,12 +87,6 @@ def exceptional (s : MarkedSeq p I E) (i : ℕ) : (s.toBlowupSeq.obj (i + 1)).Id
 theorem exceptional_eq (s : MarkedSeq p I E) (i : ℕ) :
     s.exceptional i = (s.toBlowupSeq.center i).comap (s.toBlowupSeq.blowupMap i) := rfl
 
-theorem isControlledTransform_ideal (s : MarkedSeq p I E) (i : ℕ)
-    (h : i < s.toBlowupSeq.length) :
-    IsControlledTransform (s.toBlowupSeq.blowupMap i) (s.toBlowupSeq.center i)
-      (s.ideal i) (s.ideal (i + 1)) :=
-  s.ideal_succ i h
-
 theorem boundary_succ_eq (s : MarkedSeq p I E) (i : ℕ) (h : i < s.toBlowupSeq.length) :
     s.boundary (i + 1) =
       (s.boundary i).map
@@ -116,17 +100,6 @@ def finalIdeal (s : MarkedSeq p I E) :
 
 theorem finalIdeal_eq (s : MarkedSeq p I E) :
     s.finalIdeal = s.ideal s.toBlowupSeq.length := rfl
-
-def finalBoundary (s : MarkedSeq p I E) :
-    List (s.toBlowupSeq.obj s.toBlowupSeq.length).IdealSheafData :=
-  s.boundary s.toBlowupSeq.length
-
-theorem finalBoundary_eq (s : MarkedSeq p I E) :
-    s.finalBoundary = s.boundary s.toBlowupSeq.length := rfl
-
-def Resolves (s : MarkedSeq p I E) : Prop := s.finalIdeal = ⊤
-
-theorem resolves_iff (s : MarkedSeq p I E) : s.Resolves ↔ s.finalIdeal = ⊤ := Iff.rfl
 
 end MarkedSeq
 

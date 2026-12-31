@@ -158,67 +158,6 @@ theorem det_eq_det_submatrix_of_col_eq_single (e : ι ≃ Fin (n + 1)) (M : Matr
 
 end Determinants
 
-section Jacobians
-
-variable {k : Type*} [CommRing k] {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-theorem det_deriv_mul_sub_mem {B : Type*} [CommRing B] [Algebra k B]
-    (δ : ι → Derivation k B B) (v x : ι → B) (m : Ideal B) (hx : ∀ b : ι, x b ∈ m) :
-    (Matrix.of fun a b : ι => δ a (v b * x b)).det
-        - (Matrix.of fun a b : ι => δ a (x b)).det * ∏ b : ι, v b ∈ m := by
-  have h1 : (Matrix.of fun a b : ι => δ a (v b * x b)).map (Ideal.Quotient.mk m)
-      = ((Matrix.of fun a b : ι => δ a (x b)).map (Ideal.Quotient.mk m))
-          * Matrix.diagonal (fun b : ι => (Ideal.Quotient.mk m) (v b)) := by
-    ext a b
-    rw [Matrix.mul_diagonal]
-    simp only [Matrix.map_apply, Matrix.of_apply]
-    have hl : δ a (v b * x b) = v b * δ a (x b) + x b * δ a (v b) := by
-      rw [Derivation.leibniz]
-      simp [smul_eq_mul]
-    rw [hl, map_add, map_mul, map_mul, Ideal.Quotient.eq_zero_iff_mem.mpr (hx b),
-      zero_mul, add_zero]
-    ring
-  have key : (Ideal.Quotient.mk m) ((Matrix.of fun a b : ι => δ a (v b * x b)).det
-      - (Matrix.of fun a b : ι => δ a (x b)).det * ∏ b : ι, v b) = 0 := by
-    rw [map_sub, map_mul, map_prod, RingHom.map_det, RingHom.map_det,
-      RingHom.mapMatrix_apply, RingHom.mapMatrix_apply, h1, Matrix.det_mul,
-      Matrix.det_diagonal]
-    ring
-  exact Ideal.Quotient.eq_zero_iff_mem.mp key
-
-theorem det_deriv_notMem_comap {R S : Type*} [CommRing R] [CommRing S] [Algebra k R] [Algebra k S]
-    (q : R →+* S) (δ : ι → Derivation k R R) (δ' : ι → Derivation k S S)
-    (hcompat : ∀ (a : ι) (r : R), q (δ a r) = δ' a (q r))
-    (f : ι → R) (v : ι → Sˣ) (x : ι → S) (hf : ∀ b : ι, q (f b) = (v b : S) * x b)
-    (m : Ideal S) (hm : m ≠ ⊤) (hx : ∀ b : ι, x b ∈ m)
-    (hdet : IsUnit (Matrix.of fun a b : ι => δ' a (x b)).det) :
-    (Matrix.of fun a b : ι => δ a (f b)).det ∉ Ideal.comap q m := by
-  intro hmem
-  have hq : q (Matrix.of fun a b : ι => δ a (f b)).det ∈ m := Ideal.mem_comap.mp hmem
-  have h1 : q (Matrix.of fun a b : ι => δ a (f b)).det
-      = (Matrix.of fun a b : ι => δ' a ((v b : S) * x b)).det := by
-    rw [RingHom.map_det, RingHom.mapMatrix_apply]
-    refine congrArg Matrix.det ?_
-    ext a b
-    simp only [Matrix.map_apply, Matrix.of_apply]
-    rw [hcompat a (f b), hf b]
-  rw [h1] at hq
-  have h2 : ((Matrix.of fun a b : ι => δ' a ((v b : S) * x b)).det
-      - (Matrix.of fun a b : ι => δ' a (x b)).det * ∏ b : ι, (v b : S)) ∈ m :=
-    det_deriv_mul_sub_mem δ' (fun b : ι => (v b : S)) x m hx
-  have h3 : ((Matrix.of fun a b : ι => δ' a (x b)).det * ∏ b : ι, (v b : S)) ∈ m := by
-    have h4 := m.sub_mem hq h2
-    simpa using h4
-  have hpu : IsUnit (∏ b : ι, (v b : S)) := by
-    refine Finset.prod_induction _ IsUnit (fun a b ha hb => ha.mul hb) isUnit_one ?_
-    intro b _
-    exact (v b).isUnit
-  obtain ⟨w, hw⟩ := hdet.mul hpu
-  have hwm : (w : S) ∈ m := by rw [hw]; exact h3
-  exact hm (Ideal.eq_top_of_isUnit_mem m hwm w.isUnit)
-
-end Jacobians
-
 section ChartUnits
 
 variable {X : Scheme.{u}} {k : Type u} [Field k]

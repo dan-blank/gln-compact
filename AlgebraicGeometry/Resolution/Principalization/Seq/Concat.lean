@@ -848,12 +848,6 @@ theorem concat_obj_gt (hinv : IsoInvariance.{u}) {i : ℕ} (h : s.toBlowupData.l
       t.toBlowupData.obj (i - s.toBlowupData.length) :=
   concatData_obj_gt s t h
 
-theorem concat_obj_top (hinv : IsoInvariance.{u}) (h : 0 < t.toBlowupData.length) :
-    (s.concat t hinv).toBlowupData.obj
-        (s.toBlowupData.length + t.toBlowupData.length) =
-      t.toBlowupData.obj t.toBlowupData.length :=
-  concatData_obj_top s t h
-
 theorem concat_ideal_top (hinv : IsoInvariance.{u}) (h : 0 < t.toBlowupData.length) :
     (s.concat t hinv).ideal (s.toBlowupData.length + t.toBlowupData.length) =
       (t.ideal t.toBlowupData.length).comap (eqToHom (concatData_obj_top s t h)) := by

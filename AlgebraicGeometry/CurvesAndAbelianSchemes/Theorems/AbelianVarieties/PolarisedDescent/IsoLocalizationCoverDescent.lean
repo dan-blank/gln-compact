@@ -330,22 +330,6 @@ noncomputable section
 
 namespace RigidifiedPolarisedComparison
 
-section Cartesian
-
-variable {R R' : Type} [CommRing R] [CommRing R'] {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)}
-  {f' : A' ⟶ Spec (CommRingCat.of R')} (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R' f')
-  (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)) (g : A' ⟶ A) (hg : IsPullback g f' f ι)
-  (hmul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t' f'),
-    (L'.mul t' P Q).1 ≫ g =
-      (L.mul (t' ≫ ι) ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩
-        ⟨Q.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, Q.2]⟩).1)
-
-def pushAlong {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' f') :
-    SchemeHomOver (t' ≫ ι) f :=
-  ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩
-
-end Cartesian
-
 section Descent
 
 variable {g d n : ℕ} {S S' : Type} [CommRing S] [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']

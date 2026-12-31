@@ -926,8 +926,6 @@ def step : Fam k f L where
 
 theorem B_subset_step : F.B ⊆ (F.step D).B := fun _ hb => F.mem_step D hb
 
-theorem step_B : (F.step D).B = Set.range (F.σ' D).1.base := rfl
-
 end Fam
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_smoothProperCurves_sum_surjective_of_isAlgClosed.K2.Fam"
 

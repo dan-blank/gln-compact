@@ -224,16 +224,6 @@ private theorem subset_othLocList_append_right {Y : Scheme.{u}} (L : List Y.Idea
   have h3 : (L ++ [e])[L.length]'h1 = e := by simp
   rwa [h3] at h2
 
-private theorem pushed_isoZero (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
-    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j < T.boundary.length)
-    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
-    (s : (lowerTriple T j hj I₀ E₀).Seq)
-    (hpr : (MarkedBlowupData.ofMarkedSeq s).toBlowupData.ProperCenters) :
-    (pushed hres hno T j hj I₀ E₀ s hpr).isoZero = Iso.refl T.scheme :=
-  ambientTower_isoZero (T.boundary.get ⟨j, hj⟩).subschemeι
-    (MarkedBlowupData.ofMarkedSeq s).toBlowupData hres hno hpr
-
 private theorem pushedEmb_zero_comp_isoZero (hres : BlowupRestrictsToClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
     [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j < T.boundary.length)

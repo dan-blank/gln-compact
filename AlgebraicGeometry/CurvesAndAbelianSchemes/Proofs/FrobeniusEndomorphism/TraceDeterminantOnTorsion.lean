@@ -57,10 +57,6 @@ variable {R : Type*} {S : Type*} {K : Type*} [CommRing R] [CommRing S] [Field K]
   [Algebra R S] [Algebra R K] [Algebra S K] [IsScalarTower R S K]
   (W : WeierstrassCurve R) (σ : K ≃ₐ[S] K) (p : ℕ)
 
-lemma coe_galois_smul_torsionBy (x : Submodule.torsionBy ℤ (W⁄K).Point p) :
-    ((σ • x : Submodule.torsionBy ℤ (W⁄K).Point p) : (W⁄K).Point) = σ • (x : (W⁄K).Point) :=
-  rfl
-
 lemma frobPencilEnd_natCast_one (m : ℕ) :
     frobPencilEnd W σ p (m : ℤ) 1
       = (m : ZMod p) • (1 : Module.End (ZMod p) (Submodule.torsionBy ℤ (W⁄K).Point p))

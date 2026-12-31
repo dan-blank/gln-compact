@@ -247,11 +247,4 @@ theorem restrictIdeal_eq_of_stalkIdeal_eq {X : Scheme.{u}} (I J : X.IdealSheafDa
       (restrictIdeal J U).ideal V ≤ (restrictIdeal I U).ideal V := fun V => le_of_eq (key V).symm
   exact le_antisymm h1 h2
 
-theorem exists_opens_stalkIdeal_eq_and_restrictIdeal_eq {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I J : X.IdealSheafData) (x : X) (h : stalkIdeal I x = stalkIdeal J x) :
-    ∃ W : X.Opens, x ∈ W ∧ (∀ y : X, y ∈ W → stalkIdeal I y = stalkIdeal J y) ∧
-      restrictIdeal I W = restrictIdeal J W := by
-  obtain ⟨W, hxW, hW⟩ := exists_opens_stalkIdeal_eq I J x h
-  exact ⟨W, hxW, hW, restrictIdeal_eq_of_stalkIdeal_eq I J W hW⟩
-
 end Hironaka

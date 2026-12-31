@@ -1179,8 +1179,6 @@ lemma preimage_chart (x : X) :
 
 noncomputable def ιY (x : X) : LocalQuotientScheme s t W hinv loc x ⟶ (D loc).glued := (D loc).ι x
 
-lemma ιY_def (x : X) : ιY loc x = (D loc).ι x := rfl
-
 scoped instance isOpenImmersion_ιY (x : X) : IsOpenImmersion (ιY loc x) :=
   Scheme.GlueData.ι_isOpenImmersion (D loc) (show (core loc).J from x)
 

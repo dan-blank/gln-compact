@@ -128,13 +128,4 @@ theorem comap_logDerivIdealSheafIter_le_derivIdealSheafIter_comap
       ≤ derivIdealSheafIter k (ι ≫ p) r (A.comap ι) :=
   logDerivIdealSheafIter_comap_le_derivIdealSheafIter k p ι A r
 
-theorem comap_logDerivIdealSheaf_le_derivIdealSheaf_comap
-    (k : Type u) [CommRing k] [IsNoetherianRing k] {X S : Scheme.{u}}
-    (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
-    (ι : S ⟶ X) [IsClosedImmersion ι] [LocallyOfFiniteType (ι ≫ p)]
-    (A : X.IdealSheafData) :
-    (logDerivIdealSheaf k p ι.ker A).comap ι ≤ derivIdealSheaf k (ι ≫ p) (A.comap ι) := by
-  have h := comap_logDerivIdealSheafIter_le_derivIdealSheafIter_comap k p ι A 1
-  rwa [logDerivIdealSheafIter_one, derivIdealSheafIter_one] at h
-
 end Hironaka

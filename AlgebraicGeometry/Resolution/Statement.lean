@@ -161,16 +161,6 @@ def StrongResolutionOfSingularitiesCharZeroRelDim : Prop :=
   ∃ R : ResolutionRule.{u},
     IsResolutionRule R ∧ IsSmoothOfRelDimFunctorial R ∧ IsFieldFunctorial R
 
-def WeakResolutionOfSingularitiesCharZero : Prop :=
-  ∀ (k : Type u) [Field k] [CharZero k] (X : Scheme.{u})
-    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
-    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsReduced X],
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X),
-      AlgebraicGeometry.Smooth (π ≫ f) ∧
-      AlgebraicGeometry.IsProper π ∧
-      CategoryTheory.IsIso (AlgebraicGeometry.morphismRestrict π f.smoothLocus) ∧
-      Dense (π.base ⁻¹' (f.smoothLocus : Set X))
-
 end Hironaka
 
 end

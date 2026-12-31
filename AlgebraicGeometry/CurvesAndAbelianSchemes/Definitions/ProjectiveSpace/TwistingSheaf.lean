@@ -255,8 +255,6 @@ def twist (π : X ⟶ Spec (.of A)) (φ : X ⟶ Proj (MvPolynomial.homogeneousSu
     show restrictFun _ (g.val i) = restrictFun _ (restrictFun _ (g.val i))
     rw [restrictFun_restrictFun]
 
-theorem twist_obj (π : X ⟶ Spec (.of A)) (φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)) (m : ℕ) (U : X.Opens) : (twist π φ m).obj U = twistObj π φ m U := rfl
-
 end ProjSpace
 end AlgebraicGeometry
 
@@ -358,12 +356,6 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 @[simp] theorem twist_smul_val {π : X ⟶ Spec (.of A)} {φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)} {m : ℕ}
     {U : X.Opens} (a : Γ(X, U)) (g : (twist π φ m).obj U) (i : Fin (N + 1)) :
     (a • g : twistObj π φ m U).val i = restrictFun inf_le_left a * (g : twistObj π φ m U).val i := rfl
-
-theorem twist_algebraMap_smul_val {π : X ⟶ Spec (.of A)} {φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)} {m : ℕ}
-    {U : X.Opens} (r : A) (g : (twist π φ m).obj U) (i : Fin (N + 1)) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-    (r • g : twistObj π φ m U).val i = restrictFun inf_le_left (algebraMap A (Γ(X, U) : Type u) r) * (g : twistObj π φ m U).val i :=
-  rfl
 
 end AlgebraicGeometry.ProjSpace
 
@@ -499,10 +491,6 @@ def twistGradedModule (π : X ⟶ Spec (.of A)) : ProjSpaceCech.GradedModule A N
   xMul_mem_grade j d f hf := twistXMul_mem φ π j d f hf
   xMul_comm j k := twistXMul_comm φ π j k
 
-theorem twistGradedModule_M (π : X ⟶ Spec (.of A)) : (twistGradedModule φ π).M = twistFam π φ := rfl
-theorem twistGradedModule_grade (π : X ⟶ Spec (.of A)) (d : ℤ) : (twistGradedModule φ π).grade d = twistGrade φ π d := rfl
-theorem twistGradedModule_xMul (π : X ⟶ Spec (.of A)) (j : Fin (N + 1)) : (twistGradedModule φ π).xMul j = twistXMul φ π j := rfl
-
 def twistGradeToObj (π : X ⟶ Spec (.of A)) {d : ℤ} (hd : 0 ≤ d) (f : twistFam π φ) (hf : f ∈ twistGrade φ π d) : twistObj π φ d.toNat ⊤ :=
   ⟨f d, hf.2.2 hd⟩
 
@@ -528,9 +516,6 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 theorem isUnit_restrictFun_frameUnit (i i' : Fin (N + 1)) :
     IsUnit (restrictFun (pullbackOverlap_le_left φ i i') (frameUnit φ i i')) :=
   ⟨⟨_, _, frameUnit_mul_swap φ i i', by rw [mul_comm]; exact frameUnit_mul_swap φ i i'⟩, rfl⟩
-
-theorem pullbackChart_eq_stdCoverPullback_U [IsAffineHom φ] (i : Fin (N + 1)) :
-    pullbackChart φ i = (ProjSpace.stdCoverPullback φ).U ⟨i⟩ := rfl
 
 theorem isAffineOpen_pullbackChart [IsAffineHom φ] (i : Fin (N + 1)) : IsAffineOpen (pullbackChart φ i) :=
   ((ProjSpace.stdCover A N).isAffineOpen ⟨i⟩).preimage φ

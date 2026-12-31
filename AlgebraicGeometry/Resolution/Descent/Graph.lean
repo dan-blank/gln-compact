@@ -75,12 +75,6 @@ theorem graphEval_graphRel (f : τ → MvPolynomial σ R) (i : τ) :
     graphEval f (graphRel f i) = 0 := by
   simp only [graphRel, map_sub, graphEval_C, graphEval_map_C, MvPolynomial.aeval_X, sub_self]
 
-theorem graphEval_surjective (f : τ → MvPolynomial σ R) :
-    Function.Surjective (graphEval f) := by
-  intro x
-  refine ⟨MvPolynomial.map (MvPolynomial.C : R →+* MvPolynomial τ R) ((graphEquiv f).symm x), ?_⟩
-  rw [graphEval_map_C, AlgEquiv.apply_symm_apply]
-
 private theorem graph_aeval_val_section (f : τ → MvPolynomial σ R) (x : GraphAlgebra f) :
     graphEval f (MvPolynomial.map (MvPolynomial.C : R →+* MvPolynomial τ R)
       ((graphEquiv f).symm x)) = x := by
@@ -259,17 +253,6 @@ theorem graphPreSubmersivePresentation_jacobian [Fintype τ] [DecidableEq τ]
     map_neg, map_one]
   congr 1
   exact graphEval_map_C f _
-
-theorem isUnit_graphPreSubmersivePresentation_jacobian_iff [Fintype τ] [DecidableEq τ]
-    (f : τ → MvPolynomial σ R) (v : τ → σ) (hv : Function.Injective v) :
-    IsUnit (graphPreSubmersivePresentation f v hv).jacobian ↔ IsUnit (minorMatrix f v).det := by
-  rw [graphPreSubmersivePresentation_jacobian]
-  constructor
-  · intro h
-    have h2 := (isUnit_of_mul_isUnit_right h).map (graphEquiv f).symm
-    simpa using h2
-  · intro h
-    exact (isUnit_one.neg.pow (Fintype.card τ)).mul (h.map (graphEquiv f))
 
 end
 

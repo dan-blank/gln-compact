@@ -60,8 +60,6 @@ def frobenius : X ⟶ X where
 @[simp]
 theorem frobenius_base : (X.frobenius p n hp hX).base = 𝟙 _ := rfl
 
-theorem frobenius_apply (x : X) : (X.frobenius p n hp hX) x = x := rfl
-
 @[simp]
 theorem frobenius_preimage (U : X.Opens) : (X.frobenius p n hp hX) ⁻¹ᵁ U = U := rfl
 

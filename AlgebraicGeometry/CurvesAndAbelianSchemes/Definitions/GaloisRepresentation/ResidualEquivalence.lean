@@ -13,9 +13,6 @@ structure Equiv (ρ₁ ρ₂ : ResidualGaloisRep k) where
   map_apply : ∀ (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : ρ₁.V),
     toLinearEquiv (ρ₁.ρ σ x) = ρ₂.ρ σ (toLinearEquiv x)
 
-def IsEquiv (ρ₁ ρ₂ : ResidualGaloisRep k) : Prop :=
-  Nonempty (Equiv ρ₁ ρ₂)
-
 namespace Equiv
 
 def refl (ρ : ResidualGaloisRep k) : Equiv ρ ρ where

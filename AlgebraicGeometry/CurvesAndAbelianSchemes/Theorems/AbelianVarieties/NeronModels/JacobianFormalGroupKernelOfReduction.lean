@@ -489,9 +489,6 @@ theorem self_eq_algebraMap_add_proj (a : A) : a = algebraMap R A (e a) + proj e 
 theorem proj_add (a b : A) : proj e (a + b) = proj e a + proj e b := by
   simp only [proj, map_add]; ring
 
-theorem proj_smul (r : R) (a : A) : proj e (r • a) = r • proj e a := by
-  simp only [proj, Algebra.smul_def, map_mul, AlgHom.commutes, Algebra.algebraMap_self_apply]; ring
-
 theorem proj_algebraMap (r : R) : proj e (algebraMap R A r) = 0 := by
   simp [proj]
 
@@ -561,15 +558,6 @@ theorem coord_add (a b : A) : coord hx hgen (a + b) = coord hx hgen a + coord hx
     ring
   rw [hrw]
   exact add_mem (coord_spec hx hgen a) (coord_spec hx hgen b)
-
-include hind in
-theorem coord_smul (r : R) (a : A) : coord hx hgen (r • a) = r • coord hx hgen a := by
-  apply coord_eq hx hgen hind
-  have hrw : proj e (r • a) - ∑ i, (r • coord hx hgen a) i • x i =
-      r • (proj e a - ∑ i, coord hx hgen a i • x i) := by
-    simp only [proj_smul, Pi.smul_apply, smul_eq_mul, mul_smul, smul_sub, Finset.smul_sum]
-  rw [hrw]
-  exact Submodule.smul_of_tower_mem _ r (coord_spec hx hgen a)
 
 include hind in
 theorem coord_algebraMap (r : R) : coord hx hgen (algebraMap R A r) = 0 := by
@@ -819,18 +807,7 @@ variable {R : Type u} [CommRing R] {C : Type v} [CommRing C] [Algebra R C] {σ :
 
 end MvFormalGroup.NilAdicEval
 
-namespace NilYoneda
-
-end NilYoneda
-
-namespace NilYoneda
-
-variable {R : Type u} [CommRing R] {σ : Type} [Fintype σ] [DecidableEq σ]
-
-end NilYoneda
-
 open FermatProofs.S_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_of_natural_of_isNilpotent.NilYoneda (TestRing apply_eq_adicEval_series eq_series_of_forall_variableClass isNilpotent_testIdeal series testIdeal variableClass_mem_testIdeal xbar)
-open NilYoneda in
 theorem _root_.MvPowerSeries.existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
     {R : Type u} [CommRing R] {σ : Type} [Finite σ]
     (t : ∀ (C : Type u) [CommRing C] [Algebra R C], Ideal C → (σ → C) → C)

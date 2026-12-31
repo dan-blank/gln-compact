@@ -178,9 +178,6 @@ noncomputable def resFam {T T' : X.Opens} (h : T' ≤ T) : families c T →+ fam
   map_zero' := by apply Subtype.ext; funext i; simp
   map_add' x y := by apply Subtype.ext; funext i; simp
 
-theorem resFam_val {T T' : X.Opens} (h : T' ≤ T) (x : families c T) (i : ι) :
-    (resFam c h x).1 i = rO (inf_le_inf_right (U i) h) (x.1 i) := rfl
-
 noncomputable def preGlue : (Opens X)ᵒᵖ ⥤ Ab where
   obj T := AddCommGrpCat.of (families c T.unop)
   map {T T'} f := AddCommGrpCat.ofHom (resFam c f.unop.le)
@@ -260,24 +257,10 @@ variable {U : ι → X.Opens}
 noncomputable def glueOfCocycle (c : UnitCocycle U) : X.Modules :=
   ⟨GlueOfCocycle.preGlueMod c, GlueOfCocycle.preGlue_isSheaf c⟩
 
-theorem glueOfCocycle_sections_eq (c : UnitCocycle U) (T : X.Opens) :
-    (Γ(glueOfCocycle c, T) : Type u) = GlueOfCocycle.families c T := rfl
-
-theorem glue_map_val (c : UnitCocycle U) {T T' : X.Opens} (h : T' ≤ T) (p : Γ(glueOfCocycle c, T)) (i : ι) :
-    (((glueOfCocycle c).presheaf.map (homOfLE h).op p : Γ(glueOfCocycle c, T')) : GlueOfCocycle.families c T').1 i =
-      rO (inf_le_inf_right (U i) h) ((p : GlueOfCocycle.families c T).1 i) := rfl
-
-theorem glue_smul_val (c : UnitCocycle U) {T : X.Opens} (g : Γ(X, T)) (p : Γ(glueOfCocycle c, T)) (i : ι) :
-    ((g • p : Γ(glueOfCocycle c, T)) : GlueOfCocycle.families c T).1 i =
-      rO inf_le_left g * (p : GlueOfCocycle.families c T).1 i := rfl
-
 noncomputable def glueComponent (c : UnitCocycle U) (T : X.Opens) (i : ι) : Γ(glueOfCocycle c, T) →+ Γ(X, T ⊓ U i) where
   toFun p := (p : GlueOfCocycle.families c T).1 i
   map_zero' := rfl
   map_add' _ _ := rfl
-
-theorem glueComponent_apply (c : UnitCocycle U) (T : X.Opens) (i : ι) (p : Γ(glueOfCocycle c, T)) :
-    glueComponent c T i p = (p : GlueOfCocycle.families c T).1 i := rfl
 
 theorem glue_ext (c : UnitCocycle U) {T : X.Opens} {p q : Γ(glueOfCocycle c, T)}
     (h : ∀ i, glueComponent c T i p = glueComponent c T i q) : p = q :=

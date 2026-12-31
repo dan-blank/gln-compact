@@ -45,17 +45,7 @@ def ClosedImmersionBySections (M : X.Modules) (f : X ⟶ Spec (.of R)) : Prop :=
 
 end Scheme.Modules
 
-namespace ProjSpace
-
 variable (R : Type u) [CommRing R]
-
-end ProjSpace
-
-variable (R : Type u) [CommRing R]
-
-def Scheme.Modules.unitOne (X : Scheme.{u}) :
-    Γ((SheafOfModules.unit X.ringCatSheaf : X.Modules), (⊤ : X.Opens)) :=
-  (show Γ(X, ⊤) from 1)
 
 end AlgebraicGeometry
 

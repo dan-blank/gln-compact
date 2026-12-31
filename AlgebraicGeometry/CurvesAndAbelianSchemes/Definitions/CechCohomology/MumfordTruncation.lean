@@ -32,8 +32,6 @@ def ι1 : P →ₗ[R] C1 := -g
 @[simp] theorem dK_apply (z : K0 d g) : dK d g z = (z : C0 × P).2 := rfl
 @[simp] theorem ι0_apply (z : K0 d g) : ι0 d g z = (z : C0 × P).1 := rfl
 @[simp] theorem ι1_apply (p : P) : ι1 g p = -g p := rfl
-theorem ι1_eq : ι1 g = -g := rfl
-
 theorem comm : d ∘ₗ ι0 d g = ι1 g ∘ₗ dK d g := by
   ext z
   have hz : d (z : C0 × P).1 + g (z : C0 × P).2 = 0 := (mem_K0_iff d g _).mp z.2

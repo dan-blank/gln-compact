@@ -40,18 +40,6 @@ noncomputable section
 
 namespace Hironaka
 
-theorem comap_hom_iso_eq_top_iff {X Y : Scheme.{u}} (e : X ≅ Y) (J : Y.IdealSheafData) :
-    J.comap e.hom = ⊤ ↔ J = ⊤ := by
-  constructor
-  · intro h
-    have h2 : J.comap (e.inv ≫ e.hom) = (J.comap e.hom).comap e.inv := by
-      rw [Scheme.IdealSheafData.comap_comp]
-    rw [e.inv_hom_id, Scheme.IdealSheafData.comap_id, h,
-      Scheme.IdealSheafData.comap_top] at h2
-    exact h2
-  · rintro rfl
-    exact Scheme.IdealSheafData.comap_top ..
-
 private theorem nonUnitPart_cons_of_eq_top {X : Scheme.{u}} {D : X.IdealSheafData}
     (h : D = ⊤) (E : List X.IdealSheafData) :
     nonUnitPart (D :: E) = nonUnitPart E := by
@@ -62,21 +50,6 @@ private theorem nonUnitPart_cons_of_ne_top {X : Scheme.{u}} {D : X.IdealSheafDat
     (h : D ≠ ⊤) (E : List X.IdealSheafData) :
     nonUnitPart (D :: E) = D :: nonUnitPart E := by
   simp [nonUnitPart, h]
-
-theorem nonUnitPart_map_comap_hom_iso {X Y : Scheme.{u}} (e : X ≅ Y)
-    (E : List Y.IdealSheafData) :
-    nonUnitPart (List.map (fun D => D.comap e.hom) E) =
-      List.map (fun D => D.comap e.hom) (nonUnitPart E) := by
-  induction E with
-  | nil => simp [nonUnitPart]
-  | cons D E ih =>
-    by_cases h : D = ⊤
-    · have h' : D.comap e.hom = ⊤ := (comap_hom_iso_eq_top_iff e D).mpr h
-      simp only [List.map_cons, nonUnitPart_cons_of_eq_top h,
-        nonUnitPart_cons_of_eq_top h', ih]
-    · have h' : D.comap e.hom ≠ ⊤ := fun hc => h ((comap_hom_iso_eq_top_iff e D).mp hc)
-      simp only [List.map_cons, nonUnitPart_cons_of_ne_top h,
-        nonUnitPart_cons_of_ne_top h', ih]
 
 private theorem nonUnitPart_append {Y : Scheme.{u}} (A B : List Y.IdealSheafData) :
     nonUnitPart (A ++ B) = nonUnitPart A ++ nonUnitPart B := by

@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.Resolution.Statement
-import AlgebraicGeometry.Resolution.Statement.Unrestricted
 
 universe u
 

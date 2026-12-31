@@ -27,23 +27,6 @@ def graphHom (k : Type u) [Field k] (M n q : ℕ)
         (fun j : Fin q => (ConcreteCategory.hom (Scheme.Hom.appTop D.ι)) (F j))
         i.down)
 
-theorem graphHom_eq (k : Type u) [Field k] (M n q : ℕ)
-    (F : Fin q →
-      ↑((affineSpaceIdx k (ULift.{u, 0} (Fin M ⊕ Fin n))).presheaf.obj (Opposite.op ⊤)))
-    (D : (affineSpaceIdx k (ULift.{u, 0} (Fin M ⊕ Fin n))).Opens) :
-    graphHom k M n q F D =
-      AffineSpace.homOfVector
-        (D.ι ≫ affineSpaceIdxStruct k (ULift.{u, 0} (Fin M ⊕ Fin n)))
-        (fun i =>
-          Sum.elim
-            (fun a : Fin M =>
-              (ConcreteCategory.hom (Scheme.Hom.appTop D.ι))
-                (AffineSpace.coord (Spec (CommRingCat.of k))
-                  (ULift.up (Sum.inl a) : ULift.{u, 0} (Fin M ⊕ Fin n))))
-            (fun j : Fin q => (ConcreteCategory.hom (Scheme.Hom.appTop D.ι)) (F j))
-            i.down) :=
-  rfl
-
 theorem graphHom_over (k : Type u) [Field k] (M n q : ℕ)
     (F : Fin q →
       ↑((affineSpaceIdx k (ULift.{u, 0} (Fin M ⊕ Fin n))).presheaf.obj (Opposite.op ⊤)))

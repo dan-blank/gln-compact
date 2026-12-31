@@ -35,10 +35,6 @@ namespace TateCurve
 p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
-theorem Fz_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {v : K} (a : ℤ),
-      Fz v⁻¹ a = Fz v a :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.2.2.2.1
-
 end TateCurve
 
 namespace TateCurve
@@ -2189,29 +2185,6 @@ variable {q u v : K}
 section RegionSwap
 
 namespace ExpansionRegion p2m_export "TateCurve.ExpansionRegion" "div_hi params v_hi u_hi norm_q_lt_one div_lo mul_lo mul_hi u_lo v_lo" end ExpansionRegion
-namespace ExpansionRegion
-p2m_open_scoped "TateCurve.ExpansionRegion" in
-
-private lemma _root_.TateCurve.ExpansionRegion.swap (h : ExpansionRegion q u v) : ExpansionRegion q v u := by
-  have hu0 : u ≠ 0 := h.params.u_ne_zero
-  have hv0 : v ≠ 0 := h.params.v_ne_zero
-  have hd0 : u * v⁻¹ ≠ 0 := mul_ne_zero hu0 (inv_ne_zero hv0)
-  have hdpos : (0 : ℝ) < ‖u * v⁻¹‖ := norm_pos_iff.mpr hd0
-
-  have hinv_norm : ‖v * u⁻¹‖ = ‖u * v⁻¹‖⁻¹ := by
-    rw [show v * u⁻¹ = (u * v⁻¹)⁻¹ by rw [mul_inv_rev, inv_inv], norm_inv]
-  refine ⟨h.params.swap, h.norm_q_lt_one, h.v_lo, h.v_hi, h.u_lo, h.u_hi, ?_, ?_, ?_, ?_⟩
-  · rw [mul_comm v u]; exact h.mul_lo
-  · rw [mul_comm v u]; exact h.mul_hi
-  ·
-    rw [hinv_norm, ← one_div, lt_div_iff₀ hdpos]
-    exact h.div_hi
-  ·
-    rw [hinv_norm, ← div_eq_mul_inv, div_lt_one hdpos]
-    exact h.div_lo
-
-end ExpansionRegion
-p2m_export "TateCurve" "ExpansionRegion.swap"
 end RegionSwap
 
 section SpectatorPairs

@@ -57,10 +57,6 @@ open AlgebraicGeometry Scheme.IdealSheafData
 
 variable {k : Type u} [Field k] {C : Scheme.{u}} {c : C ⟶ Spec (.of k)}
 
-def RelEffDivisor.IsCartier {d : ℕ} {T : Scheme.{u}} {t : T ⟶ Spec (.of k)}
-    (Z : RelEffDivisor C c d T t) : Prop :=
-  Z.I.IsInvertible
-
 noncomputable def RelEffDivisor.const {r : ℕ}
     (D : RelEffDivisor C c r (Spec (.of k)) (𝟙 _)) {T : Scheme.{u}} (t : T ⟶ Spec (.of k)) :
     RelEffDivisor C c r T t :=

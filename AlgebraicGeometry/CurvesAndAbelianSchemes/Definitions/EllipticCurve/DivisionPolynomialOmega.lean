@@ -81,21 +81,10 @@ end Universal
 def ω (n : ℤ) : R[X][Y] :=
   (Universal.halve (Universal.curve.twoω n)).map (mapRingHom (Universal.specialize W))
 
-lemma ψDbl_one : W.ψDbl 1 = W.ψ₂ :=
-  complEDS₂_one ..
-
-lemma twoω_one : W.twoω 1 = 2 * Y := by
-  rw [twoω, ψDbl_one, ψ_one, φ_one, ψ₂, Affine.polynomialY]
-  simp only [map_add, map_mul, map_ofNat]
-  ring
-
 lemma ω_eq_map_of_twoω_eq {n : ℤ} {q : Universal.Poly[X][Y]}
     (hq : Universal.curve.twoω n = 2 * q) :
     W.ω n = q.map (mapRingHom (Universal.specialize W)) := by
   rw [ω, hq, Universal.halve_two_mul]
-
-lemma ω_one : W.ω 1 = Y := by
-  rw [ω, twoω_one, Universal.halve_two_mul, Polynomial.map_X]
 
 end WeierstrassCurve
 

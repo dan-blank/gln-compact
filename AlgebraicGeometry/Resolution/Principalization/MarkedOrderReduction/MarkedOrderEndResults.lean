@@ -31,14 +31,6 @@ theorem geomInputs_complete : GeomInputs.{u} :=
         (BlowupMonomialResidual.strictTransformResidualCoreInputs
           BlowupMonomialResidual.inputs_unconditional)))
 
-theorem isMaxOrderRedSpec_kollarRules_of_orderRed
-    (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (n : ℕ) (A B : Principalization.{u})
-    (hspec : IsOrderRedSpec (fun d => d ≤ n) A B) :
-    IsMaxOrderRedSpec (fun d => d ≤ n) ((kollarRules hres).maxOrderFamily A) A :=
-  BlowupMonomialResidual.isMaxOrderRedSpec_kollarRules
-    BlowupMonomialResidual.inputs_unconditional hres n A B hspec
-
 end Hironaka
 
 end

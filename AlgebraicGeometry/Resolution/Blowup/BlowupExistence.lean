@@ -145,17 +145,6 @@ theorem reesLift_algebraMap (I : Ideal R) (φ : R →+* S) (s : S)
   rw [hcoe]
   simp [awayEvalHom]
 
-theorem reesLift_reesDegOneElt (I : Ideal R) (φ : R →+* S) (s : S)
-    (hI : Ideal.map φ I = Ideal.span {s}) (hs : s ∈ nonZeroDivisors S)
-    (b : R) (hb : b ∈ I) (hbs : φ b = s) :
-    reesLift I φ s hI hs (reesDegOneElt I b hb) = 1 := by
-  have hinj : Function.Injective (algebraMap S (Localization.Away s)) :=
-    IsLocalization.injective (Localization.Away s) (Submonoid.powers_le.mpr hs)
-  apply hinj
-  rw [reesLift_apply, reesLiftFun_spec I φ s hI hs, map_one, reesDegOneElt_coe,
-    awayEvalHom_monomial, hbs, pow_one]
-  exact algebraMap_mul_invSelf s
-
 theorem reesLift_reesGen (I : Ideal R) (φ : R →+* S) (s : S)
     (hI : Ideal.map φ I = Ideal.span {s}) (hs : s ∈ nonZeroDivisors S)
     (a : ↥I) (ha : φ (a : R) = s) :

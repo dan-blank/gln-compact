@@ -374,11 +374,6 @@ def relResKer {U U' : Z.Opens} (h : U ≤ U') (b : ℕ) :
   (relRes p πZ K' h b).restrict fun f hf => LinearMap.mem_ker.mpr <| by
     rw [← LinearMap.comp_apply, ← relRes_comm, LinearMap.comp_apply, LinearMap.mem_ker.mp hf, map_zero]
 
-theorem relResKer_coe {U U' : Z.Opens} (h : U ≤ U') (b : ℕ)
-    (x : letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ); ↥(LinearMap.ker (relAltCechDifferential p πZ K' U' b))) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    (relResKer p πZ K' h b x : relAltC p πZ K' U b) = relRes p πZ K' h b x := rfl
-
 theorem relAltCechCoboundaries_res_le {U U' : Z.Opens} (h : U ≤ U') (b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     relAltCechCoboundaries p πZ K' U' b

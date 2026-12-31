@@ -172,18 +172,6 @@ def jacobianMinorSection (k : Type u) [Field k] (M n q : ℕ)
     ↑((affineSpaceIdx k (ULift.{u, 0} (Fin M ⊕ Fin n))).presheaf.obj (Opposite.op ⊤)) :=
   mvPolyGamma k (ULift.{u, 0} (Fin M ⊕ Fin n)) (jacobianMatrix k M n q F s).det
 
-theorem jacobianMinorSection_eq_graphMinorDet (k : Type u) [Field k] (M n q : ℕ)
-    (F : Fin q →
-      ↑((affineSpaceIdx k (ULift.{u, 0} (Fin M ⊕ Fin n))).presheaf.obj (Opposite.op ⊤)))
-    (s : Fin q → Fin n) :
-    jacobianMinorSection k M n q F s =
-      mvPolyGamma k (ULift.{u, 0} (Fin M ⊕ Fin n))
-        ((graphEquiv (graphTuple k M n q F)).symm
-          (graphMinorDet (graphTuple k M n q F) (selVar.{u} M n q s))) := by
-  have h := graphMinorDet_graphTuple k M n q F s
-  unfold jacobianMinorSection
-  rw [h, AlgEquiv.symm_apply_apply]
-
 def graphAwaySpecHom (k : Type u) [Field k] (M n q : ℕ)
     (F : Fin q →
       ↑((affineSpaceIdx k (ULift.{u, 0} (Fin M ⊕ Fin n))).presheaf.obj (Opposite.op ⊤)))

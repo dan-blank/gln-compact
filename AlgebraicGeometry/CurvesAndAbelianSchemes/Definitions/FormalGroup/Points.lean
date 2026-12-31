@@ -338,22 +338,6 @@ protected theorem add_comm [IsComm F] (x y : Points F S J) : x + y = y + x := by
 instance instAddCommGroup [IsComm F] : AddCommGroup (Points F S J) :=
   { Points.instAddGroup with add_comm := Points.add_comm }
 
-theorem val_nsmul (n : ℕ) (x : Points F S J) :
-    (n • x).val = fun i => adicEval J x.val (F.nthSeries n i) := by
-  induction n with
-  | zero =>
-    funext i
-    rw [zero_nsmul]
-    show (0 : S) = adicEval J x.val (0 : MvPowerSeries (Fin g) R)
-    rw [← coe_adicEvalAlgHom J x.mem_radical, map_zero]
-  | succ n ih =>
-    funext i
-    rw [succ_nsmul]
-    show adicEval J (Sum.elim (n • x).val x.val) (F.toPowerSeries i)
-        = adicEval J x.val (subst (Sum.elim (F.nthSeries n) fun j => X j) (F.toPowerSeries i))
-    rw [adicEval_subst_elim F J x.mem_radical (constantCoeff_nthSeries F n)
-      (fun j => constantCoeff_X j), ih, adicEval_X_eq]
-
 end Points
 
 namespace Hom
@@ -430,17 +414,6 @@ def map (φ : S →ₐ[R] S') (hJ : J.FG) (hφ : ∀ s ∈ J, φ s ∈ J'.radica
         rcases s with j | j <;> rfl
       rw [map_adicEval J J' φ hJ hφ (forall_sumElim x.mem_radical y.mem_radical), hfam])
 
-theorem val_map (φ : S →ₐ[R] S') (hJ : J.FG) (hφ : ∀ s ∈ J, φ s ∈ J'.radical)
-    (x : Points F S J) (i : Fin g) : (map φ hJ hφ x).val i = φ (x.val i) := rfl
-
 end Points
-
-namespace Hom
-
-variable {F : MvFormalGroup g R} {G : MvFormalGroup h R}
-  {S : Type*} [CommRing S] [Algebra R S] {J : Ideal S} [IsAdicComplete J S]
-  {S' : Type*} [CommRing S'] [Algebra R S'] {J' : Ideal S'} [IsAdicComplete J' S']
-
-end Hom
 
 end MvFormalGroup

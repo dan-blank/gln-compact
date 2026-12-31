@@ -32,31 +32,6 @@ def productionPinsOf (F : Type) [Field F] [NumberField F]
   nS := adeleBorel (𝓞 F) F
   ν := @ProbabilityTheory.cond _ (adeleBorel (𝓞 F) F) (adelicAddHaar (𝓞 F) F) B
 
-theorem measureDataOf_measurableSpace_eq_glBorel (F : Type) [Field F] [NumberField F] (D U gen B) :
-    (productionPinsOf F D U gen B).mS = glBorel (Fin 2) (𝓞 F) F := rfl
-
-theorem productionPinsOf_μ (F : Type) [Field F] [NumberField F] (D U gen B) :
-    (productionPinsOf F D U gen B).μ = adelicGLHaar (Fin 2) (𝓞 F) F := rfl
-
-theorem productionPinsOf_Z (F : Type) [Field F] [NumberField F] (D U gen B) :
-    (productionPinsOf F D U gen B).Z = ⊤ := rfl
-
-theorem measureDataOf_measurableSpace_eq_adeleBorel (F : Type) [Field F] [NumberField F] (D U gen B) :
-    (productionPinsOf F D U gen B).nS = adeleBorel (𝓞 F) F := rfl
-
-theorem productionPinsOf_D (F : Type) [Field F] [NumberField F] (D U gen B) :
-    (productionPinsOf F D U gen B).D = D := rfl
-
-theorem productionPinsOf_U (F : Type) [Field F] [NumberField F] (D U gen B) :
-    (productionPinsOf F D U gen B).U = U := rfl
-
-theorem productionPinsOf_gen (F : Type) [Field F] [NumberField F] (D U gen B) :
-    (productionPinsOf F D U gen B).gen = gen := rfl
-
-theorem productionPinsOf_ν (F : Type) [Field F] [NumberField F] (D U gen B) :
-    (productionPinsOf F D U gen B).ν
-      = @ProbabilityTheory.cond _ (adeleBorel (𝓞 F) F) (adelicAddHaar (𝓞 F) F) B := rfl
-
 end AutomorphicForm
 
 end

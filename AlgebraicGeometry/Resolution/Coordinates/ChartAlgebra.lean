@@ -19,10 +19,6 @@ noncomputable def chartHom (_hW : IsAffineOpen W) (g : V.toScheme ⟶ AffineSpac
     MvPolynomial n Γ(X, W) →+* Γ(Y, V) :=
   MvPolynomial.eval₂Hom (chartConstHom g) (chartVar g)
 
-theorem chartHom_X (hW : IsAffineOpen W) (g : V.toScheme ⟶ AffineSpace n W.toScheme) (j : n) :
-    chartHom hW g (MvPolynomial.X j) = chartVar g j := by
-  simp [chartHom]
-
 private theorem resLE_appTop_eq {X' Y' : Scheme.{u}} (h : Y' ⟶ X') (W' : X'.Opens)
     (V' : Y'.Opens) (e : V' ≤ h ⁻¹ᵁ W') :
     (h.resLE W' V' e).appTop = W'.topIso.hom ≫ h.appLE W' V' e ≫ V'.topIso.inv := by

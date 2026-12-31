@@ -32,12 +32,6 @@ private theorem presheaf_map_eq {X : Scheme.{u}} {A B : (X.Opens)ᵒᵖ} (f g : 
   have h : f = g := Quiver.Hom.unop_inj (Subsingleton.elim f.unop g.unop)
   rw [h]
 
-private theorem comp_presheaf_assoc {X : Scheme.{u}} {R : CommRingCat.{u}}
-    {A B C D : (X.Opens)ᵒᵖ} (f : R ⟶ X.presheaf.obj A)
-    (g : A ⟶ B) (g' : B ⟶ D) (e : A ⟶ C) (e' : C ⟶ D) :
-    (f ≫ X.presheaf.map g) ≫ X.presheaf.map g' = f ≫ X.presheaf.map e ≫ X.presheaf.map e' := by
-  rw [Category.assoc, ← Functor.map_comp, ← Functor.map_comp, presheaf_map_eq (g ≫ g') (e ≫ e')]
-
 private theorem idealSheafData_mul_le_mul {Y : Scheme.{u}} {A B C D : Y.IdealSheafData}
     (h1 : A ≤ B) (h2 : C ≤ D) : A * C ≤ B * D := by
   refine Scheme.IdealSheafData.le_def.mpr fun U => ?_

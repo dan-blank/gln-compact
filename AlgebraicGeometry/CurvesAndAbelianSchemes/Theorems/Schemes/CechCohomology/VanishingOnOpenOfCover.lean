@@ -187,12 +187,6 @@ def secondCoverIdx {q : ℕ} (t : 𝔘.Idx q) : 𝔛'.Idx q := ⟨eU ∘ t.1, eU
 theorem firstCoverIdx_val {p : ℕ} (s : 𝔙.Idx p) (j : Fin (p + 1)) : (firstCoverIdx 𝔙 𝔛' eV s).1 j = eV (s.1 j) := rfl
 theorem secondCoverIdx_val {q : ℕ} (t : 𝔘.Idx q) (j : Fin (q + 1)) : (secondCoverIdx 𝔘 𝔛' eU t).1 j = eU (t.1 j) := rfl
 
-theorem face_firstCoverIdx {p : ℕ} (s : 𝔙.Idx (p + 1)) (j : Fin (p + 2)) :
-    𝔛'.face (firstCoverIdx 𝔙 𝔛' eV s) j = firstCoverIdx 𝔙 𝔛' eV (𝔙.face s j) := rfl
-
-theorem face_secondCoverIdx {q : ℕ} (t : 𝔘.Idx (q + 1)) (j : Fin (q + 2)) :
-    𝔛'.face (secondCoverIdx 𝔘 𝔛' eU t) j = secondCoverIdx 𝔘 𝔛' eU (𝔘.face t j) := rfl
-
 theorem firstCoverIdx_injective {p : ℕ} : Function.Injective (firstCoverIdx 𝔙 𝔛' eV (p := p)) := by
   intro s s' h
   apply Subtype.ext

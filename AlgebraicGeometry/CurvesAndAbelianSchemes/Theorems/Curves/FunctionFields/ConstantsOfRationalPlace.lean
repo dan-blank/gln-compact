@@ -16,7 +16,7 @@ p2m_export "AlgebraicCurve" "mem_lSpace_iff_ord algebraMap_mem_lSpace_zero Const
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg ord algebraMap_mem' toValuationSubring IsRational evalAt algebraMap_evalAt mem_of_ord_nonneg ord_nonneg_of_mem evalAt_ne_zero"
+p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg ord algebraMap_mem' toValuationSubring IsRational evalAt algebraMap_evalAt evalAt_ne_zero"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)

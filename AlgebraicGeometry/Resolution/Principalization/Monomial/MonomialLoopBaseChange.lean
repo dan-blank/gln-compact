@@ -33,18 +33,6 @@ noncomputable section
 
 namespace Hironaka
 
-def PullbackComparison.congrData {k k' : Type u} [Field k] [Field k'] {X Y : Scheme.{u}}
-    {p : X ⟶ Spec (CommRingCat.of k)} {q : Y ⟶ Spec (CommRingCat.of k')} (g : Y ⟶ X)
-    {I : X.IdealSheafData} {m : ℕ} {E : List X.IdealSheafData}
-    {I' : Y.IdealSheafData} {m' : ℕ} {E' : List Y.IdealSheafData}
-    {s₁ s₂ : MarkedBlowupData q I' m' E'} {t₁ t₂ : MarkedBlowupData p I m E}
-    (hs : s₁ = s₂) (ht : t₁ = t₂)
-    (c : PullbackComparison g s₁.toMarkedSeq.toBlowupSeq t₁.toMarkedSeq.toBlowupSeq) :
-    PullbackComparison g s₂.toMarkedSeq.toBlowupSeq t₂.toMarkedSeq.toBlowupSeq := by
-  subst hs
-  subst ht
-  exact c
-
 noncomputable abbrev MarkedTriple.pullbackGenWith (T : MarkedTriple.{u}) (Y : Scheme.{u})
     (k' : Type u) [Field k'] (q : Y ⟶ Spec (CommRingCat.of k')) (g : Y ⟶ T.scheme)
     (E' : List Y.IdealSheafData) : MarkedTriple.{u} :=

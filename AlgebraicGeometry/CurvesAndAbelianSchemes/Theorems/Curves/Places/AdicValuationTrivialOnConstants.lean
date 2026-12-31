@@ -28,13 +28,11 @@ private theorem _root_.AlgebraicCurve.Place.adicValuation_valuationSubring :
   · intro hx
     exact v.heightOneSpectrum.valuation_le_one (⟨x, hx⟩ : v.toValuationSubring)
 
-p2m_export "AlgebraicCurve.Place" "adicValuation_valuationSubring"
 private theorem _root_.AlgebraicCurve.Place.mem_iff_adicValuation_le_one {f : F} :
     f ∈ v.toValuationSubring ↔ v.adicValuation f ≤ 1 := by
   rw [← v.adicValuation_valuationSubring]
   exact Valuation.mem_valuationSubring_iff _ _
 
-p2m_export "AlgebraicCurve.Place" "mem_iff_adicValuation_le_one"
 private theorem rowMain : v.adicValuation.IsTrivialOn K :=
   Valuation.IsTrivialOn.of_le_one v.adicValuation fun a =>
     v.mem_iff_adicValuation_le_one.mp (v.algebraMap_mem' a)

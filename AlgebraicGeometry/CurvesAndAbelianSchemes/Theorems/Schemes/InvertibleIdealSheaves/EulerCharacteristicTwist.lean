@@ -509,9 +509,6 @@ abbrev modK (M : Z.Modules) (W : Z.Opens) (ψ : k →+* Γ(Z, W)) : Module k Γ(
 def resHom (ψ₀ : k →+* Γ(Z, ⊤)) (W : Z.Opens) : k →+* Γ(Z, W) :=
   (Z.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op).hom.comp ψ₀
 
-theorem resHom_apply (ψ₀ : k →+* Γ(Z, ⊤)) (W : Z.Opens) (r : k) :
-    resHom ψ₀ W r = (Z.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op).hom (ψ₀ r) := rfl
-
 def restrictₖ (M : Z.Modules) (ψ₀ : k →+* Γ(Z, ⊤)) (W : Z.Opens) :
     letI := modK M ⊤ ψ₀; letI := modK M W (resHom ψ₀ W)
     Γ(M, ⊤) →ₗ[k] Γ(M, W) :=
@@ -523,9 +520,6 @@ def restrictₖ (M : Z.Modules) (ψ₀ : k →+* Γ(Z, ⊤)) (W : Z.Opens) :
         = resHom ψ₀ W r • M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op s
       rw [Scheme.Modules.map_smul]
       rfl }
-
-theorem restrictₖ_apply (M : Z.Modules) (ψ₀ : k →+* Γ(Z, ⊤)) (W : Z.Opens) (s : Γ(M, ⊤)) :
-    restrictₖ M ψ₀ W s = M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op s := rfl
 
 def piEquiv (M : Z.Modules) (ψ₀ : k →+* Γ(Z, ⊤)) {ι : Type u} (U : ι → Z.Opens)
     (hcov : (⊤ : Z.Opens) ≤ iSup U) (hdisj : ∀ a b, a ≠ b → U a ⊓ U b = ⊥) :
@@ -925,8 +919,6 @@ def cover : (U : Scheme.{u}).OrderedAffineCover where
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcov hy)
     exact Opens.mem_iSup.mpr ⟨⟨i⟩, hi⟩
 
-theorem cover_U (i : ULift.{u} (Fin n)) : (cover U hU f hcov).U i = U.ι ⁻¹ᵁ D U f i.down := rfl
-
 abbrev F : OModulePresheaf (U : Scheme.{u}).toSpecΓ :=
   OModulePresheaf.ofModules (U : Scheme.{u}).toSpecΓ ((Scheme.Modules.pullback U.ι).obj S.X₁)
 
@@ -974,9 +966,6 @@ theorem res_u'_eq (τ : (cover U hU f hcov).Idx 2) (j : Fin 3) (a b : Fin n)
   subst e0; subst e1
   rw [F_res_apply, u', ← map_pull]
   simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
-
-theorem face_val (τ : (cover U hU f hcov).Idx 2) (j : Fin 3) (k : Fin 2) :
-    ((cover U hU f hcov).face τ j).1 k = τ.1 (j.succAbove k) := rfl
 
 theorem d_u' (hcoc : ∀ i j k : Fin n,
       S.X₁.presheaf.map (homOfLE (le_inf (tripleOverlap_le_mid U f i j k) (tripleOverlap_le_right U f i j k))).op (u j k)
@@ -1254,13 +1243,6 @@ noncomputable def appChartOne {M N : X.Modules} (φ : M ⟶ N) : (𝒱.sectionsO
 
 noncomputable def appOverlap {M N : X.Modules} (φ : M ⟶ N) : (𝒱.sectionsOf x M).M01 →ₗ[k] (𝒱.sectionsOf x N).M01 :=
   appₗ x φ (𝒱.U0 ⊓ 𝒱.U1)
-
-theorem appChartZero_apply {M N : X.Modules} (φ : M ⟶ N) (m : Γ(M, 𝒱.U0)) :
-    app0 x 𝒱 φ (show (𝒱.sectionsOf x M).M0 from m) = φ.app 𝒱.U0 m := rfl
-theorem appChartOne_apply {M N : X.Modules} (φ : M ⟶ N) (m : Γ(M, 𝒱.U1)) :
-    appChartOne x 𝒱 φ (show (𝒱.sectionsOf x M).M1 from m) = φ.app 𝒱.U1 m := rfl
-theorem appOverlap_apply {M N : X.Modules} (φ : M ⟶ N) (m : Γ(M, 𝒱.U0 ⊓ 𝒱.U1)) :
-    appOverlap x 𝒱 φ (show (𝒱.sectionsOf x M).M01 from m) = φ.app (𝒱.U0 ⊓ 𝒱.U1) m := rfl
 
 theorem appOverlap_comp_cechDiff {M N : X.Modules} (φ : M ⟶ N) :
     appOverlap x 𝒱 φ ∘ₗ (𝒱.sectionsOf x M).cechDiff

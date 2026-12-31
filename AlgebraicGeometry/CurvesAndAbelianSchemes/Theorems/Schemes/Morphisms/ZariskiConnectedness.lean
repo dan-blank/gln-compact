@@ -35,11 +35,6 @@ open FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_is
 noncomputable def φ (I : Ideal A) : A ⧸ I →+* Γ(XI p I, ⊤) :=
   ((pI p I).appTop).hom.comp (Scheme.ΓSpecIso (.of (A ⧸ I))).inv.hom
 
-lemma alg_map {U V : X.Opens} (i : V ≤ U) (a : A) :
-    X.presheaf.map (homOfLE i).op (alg p U a) = alg p V a := by
-  simp only [alg, RingHom.coe_comp, Function.comp_apply]
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
-
 lemma appLE_congr_hom {Y Z : Scheme.{u}} {f g : Y ⟶ Z} (h : f = g) (U : Z.Opens) (V : Y.Opens)
     (e : V ≤ f ⁻¹ᵁ U) (e' : V ≤ g ⁻¹ᵁ U) : f.appLE U V e = g.appLE U V e' := by
   subst h; rfl

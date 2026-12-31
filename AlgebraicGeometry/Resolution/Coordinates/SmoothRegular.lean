@@ -243,12 +243,6 @@ theorem isDomain_stalk_of_smooth {X : Scheme.{u}} {k : Type u} [Field k]
     isRegularLocalRing_stalk_of_smooth p x
   exact IsRegularLocalRing.isDomain_res _
 
-theorem isRegularLocalRing_stalk_of_smooth' {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (hp : AlgebraicGeometry.Smooth p) (x : X) :
-    _root_.IsRegularLocalRing (X.presheaf.stalk x) := by
-  have := hp
-  exact isRegularLocalRing_stalk_of_smooth p x
-
 theorem isDomain_stalk_of_smooth' {X : Scheme.{u}} {k : Type u} [Field k]
     (p : X ⟶ Spec (CommRingCat.of k)) (hp : AlgebraicGeometry.Smooth p) (x : X) :
     IsDomain (X.presheaf.stalk x) := by
@@ -269,34 +263,6 @@ theorem isReduced_of_smooth' {X : Scheme.{u}} {k : Type u} [Field k]
     IsReduced X := by
   have := hp
   exact isReduced_of_smooth p
-
-theorem isReduced_stalk_of_smooth {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (hp : AlgebraicGeometry.Smooth p) (x : X) :
-    _root_.IsReduced (X.presheaf.stalk x) := by
-  have := isDomain_stalk_of_smooth' p hp x
-  infer_instance
-
-theorem vanishingIdeal_support_of_smooth {k : Type u} [Field k] [CharZero k] {P : Scheme.{u}}
-    (p : P ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] (Z : P.IdealSheafData)
-    (hZ : AlgebraicGeometry.Smooth (Z.subschemeι ≫ p)) :
-    Scheme.IdealSheafData.vanishingIdeal Z.support = Z := by
-  have := hZ
-  have : AlgebraicGeometry.IsReduced Z.subscheme := isReduced_of_smooth (Z.subschemeι ≫ p)
-  have key : ∀ U : P.affineOpens, (Z.ideal U).radical = Z.ideal U := by
-    intro U
-    have hq : _root_.IsReduced (Γ(P, U.1) ⧸ Z.ideal U) := by
-      have e := (Z.subschemeObjIso U).commRingCatIsoToRingEquiv
-      refine ⟨fun x hx => ?_⟩
-      obtain ⟨n, hn⟩ := hx
-      have h1 : IsNilpotent (e.symm x) := ⟨n, by rw [← map_pow, hn, map_zero]⟩
-      have h2 : e.symm x = 0 := h1.eq_zero
-      have h3 := congrArg e h2
-      simpa using h3
-    have hrad : (Z.ideal U).IsRadical := (Ideal.isRadical_iff_quotient_reduced _).mpr hq
-    exact le_antisymm hrad Ideal.le_radical
-  rw [Scheme.IdealSheafData.vanishingIdeal_support]
-  ext U x
-  rw [Scheme.IdealSheafData.radical_ideal, key U]
 
 private theorem exists_ltSeries_comap_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     (e : R ≃+* S) (N : ℕ) (M : Ideal S)
@@ -552,64 +518,9 @@ theorem height_maximalIdeal_mvPolynomial (k : Type u) [Field k] (n : Type u) [Fi
     exact le_antisymm hup hlow
   exact_mod_cast hfin
 
-theorem ringKrullDim_localization_maximalIdeal_mvPolynomial (k : Type u) [Field k] (n : Type u)
-    [Finite n] (m : Ideal (MvPolynomial n k)) (hm : m.IsPrime)
-    (hmax : m.IsMaximal) :
-    ringKrullDim (@Localization.AtPrime (MvPolynomial n k) _ m hm) = (Nat.card n : WithBot ℕ∞) := by
-  have := hm
-  have h : ringKrullDim (Localization.AtPrime m) = (m.height : WithBot ℕ∞) :=
-    IsLocalization.AtPrime.ringKrullDim_eq_height m (Localization.AtPrime m)
-  rw [height_maximalIdeal_mvPolynomial k n m hmax] at h
-  exact_mod_cast h
-
 private noncomputable def specPt {Y : Scheme.{u}} (R : CommRingCat.{u}) (e : Y ≅ Spec R) (y : Y) :
     PrimeSpectrum ↥R :=
   e.hom.base y
-
-private theorem ringKrullDim_stalk_of_isoSpec {X : Scheme.{u}} (R : CommRingCat.{u})
-    (e : X ≅ Spec R) (x : X) :
-    ringKrullDim (X.presheaf.stalk x) =
-      ringKrullDim (Localization.AtPrime (specPt R e x).asIdeal) := by
-  let y : PrimeSpectrum ↥R := specPt R e x
-  have hp : y.asIdeal.IsPrime := y.isPrime
-  have h2 : IsLocalization.AtPrime ((Spec.structureSheaf ↥R).presheaf.stalk y) y.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk ↥R y
-  have e2 : Localization.AtPrime y.asIdeal ≃+* ((Spec.structureSheaf ↥R).presheaf.stalk y) :=
-    (IsLocalization.algEquiv y.asIdeal.primeCompl (Localization.AtPrime y.asIdeal)
-      ((Spec.structureSheaf ↥R).presheaf.stalk y)).toRingEquiv
-  have h4 : IsIso (e.hom.stalkMap x) := inferInstance
-  have e3 : ((Spec.structureSheaf ↥R).presheaf.stalk y) ≃+* (X.presheaf.stalk x) :=
-    (asIso (e.hom.stalkMap x)).commRingCatIsoToRingEquiv
-  have a := ringKrullDim_eq_of_ringEquiv e2
-  have b := ringKrullDim_eq_of_ringEquiv e3
-  exact (a.trans b).symm
-
-theorem ringKrullDim_stalk_affineSpace_of_isClosed (k : Type u) [Field k] (n : Type u) [Finite n]
-    (x : AffineSpace n (Spec (CommRingCat.of k)))
-    (hx : IsClosed ({x} : Set (AffineSpace n (Spec (CommRingCat.of k))))) :
-    ringKrullDim ((AffineSpace n (Spec (CommRingCat.of k))).presheaf.stalk x)
-      = (Nat.card n : WithBot ℕ∞) := by
-  let e := AffineSpace.SpecIso n (CommRingCat.of k)
-  have hyc : IsClosed ({specPt (CommRingCat.of (MvPolynomial n k)) e x} :
-      Set (PrimeSpectrum ↥(CommRingCat.of (MvPolynomial n k)))) := by
-    have h := (Scheme.homeoOfIso e).isClosedMap {x} hx
-    rw [Set.image_singleton] at h
-    exact h
-  have hmax : (specPt (CommRingCat.of (MvPolynomial n k)) e x).asIdeal.IsMaximal :=
-    (PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mp hyc
-  rw [ringKrullDim_stalk_of_isoSpec (CommRingCat.of (MvPolynomial n k)) e x]
-  exact ringKrullDim_localization_maximalIdeal_mvPolynomial k n
-    (specPt (CommRingCat.of (MvPolynomial n k)) e x).asIdeal
-    (specPt (CommRingCat.of (MvPolynomial n k)) e x).isPrime hmax
-
-theorem ringKrullDim_stalk_affineSpaceOver_of_isClosed (k : Type u) [Field k] (m : ℕ)
-    (x : affineSpaceOver k m)
-    (hx : IsClosed ({x} : Set (affineSpaceOver k m))) :
-    ringKrullDim ((affineSpaceOver k m).presheaf.stalk x) = (m : WithBot ℕ∞) := by
-  have h := ringKrullDim_stalk_affineSpace_of_isClosed k (ULift.{u} (Fin m)) x hx
-  have hc : Nat.card (ULift.{u} (Fin m)) = m := by simp [Nat.card_eq_fintype_card]
-  rw [hc] at h
-  exact h
 
 private theorem eq_closure_of_mem_irreducibleComponents {α : Type*} [TopologicalSpace α]
     {V : Set α} (hVopen : IsOpen V) (hVirr : IsIrreducible V) {T : Set α}
@@ -795,15 +706,6 @@ private theorem exists_isOpen_isIrreducible_of_smooth {X : Scheme.{u}} {k : Type
   exact ⟨U.ι.base '' V, hoe.isOpenMap V hVopen,
     hVirr.image _ hoe.continuous.continuousOn, ⟨(⟨x, hxU⟩ : U), hyV, rfl⟩⟩
 
-theorem unique_irreducibleComponent_of_smooth {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (hp : AlgebraicGeometry.Smooth p)
-    {T T' : Set ↥X} (hT : T ∈ irreducibleComponents ↥X) (hT' : T' ∈ irreducibleComponents ↥X)
-    {x : ↥X} (hx : x ∈ T) (hx' : x ∈ T') : T = T' := by
-  have := hp
-  obtain ⟨V, hVopen, hVirr, hxV⟩ := exists_isOpen_isIrreducible_of_smooth p x
-  rw [eq_closure_of_mem_irreducibleComponents hVopen hVirr hT hxV hx,
-    eq_closure_of_mem_irreducibleComponents hVopen hVirr hT' hxV hx']
-
 theorem isClopen_irreducibleComponent_of_smooth {X : Scheme.{u}} {k : Type u} [Field k]
     (p : X ⟶ Spec (CommRingCat.of k)) (hp : AlgebraicGeometry.Smooth p)
     {T : Set ↥X} (hT : T ∈ irreducibleComponents ↥X) : IsClopen T := by
@@ -817,15 +719,5 @@ theorem isClopen_irreducibleComponent_of_smooth {X : Scheme.{u}} {k : Type u} [F
     rw [eq_closure_of_mem_irreducibleComponents hWopen hWirr hT hzW hzT]
     exact subset_closure
   exact ⟨hclosed, hopen⟩
-
-theorem isClosed_irreducibleComponent_of_smooth {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (hp : AlgebraicGeometry.Smooth p)
-    {T : Set ↥X} (hT : T ∈ irreducibleComponents ↥X) : IsClosed T :=
-  (isClopen_irreducibleComponent_of_smooth p hp hT).isClosed
-
-theorem smoothRegular_isOpen_irreducibleComponent {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (hp : AlgebraicGeometry.Smooth p)
-    {T : Set ↥X} (hT : T ∈ irreducibleComponents ↥X) : IsOpen T :=
-  (isClopen_irreducibleComponent_of_smooth p hp hT).isOpen
 
 end Hironaka

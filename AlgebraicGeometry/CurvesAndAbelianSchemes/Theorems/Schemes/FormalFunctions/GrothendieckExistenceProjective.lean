@@ -344,9 +344,6 @@ noncomputable def theta (m : Fin S.s) (k : ℕ) : AffHom (S.K k) (S.K (k + 1)) w
   app_smul U f x := S.thetaFun_sectionSmul m k U f x
   naturality h := LinearMap.ext fun x => S.thetaFun_res m k h x
 
-theorem theta_app (m : Fin S.s) (k : ℕ) (U : V.affineOpens) (x : (S.K k).obj U.1) :
-    (S.theta m k).app U x = S.thetaFun m k U x := rfl
-
 theorem j_theta (m : Fin S.s) (k : ℕ) (U : V.affineOpens) (x : (S.K k).obj U.1)
     {y : (S.F (k + 1 + 1)).obj U.1} (hy : (S.φ (k + 1)).app U y = (S.j k).app U x) :
     (S.j (k + 1)).app U ((S.theta m k).app U x) = S.g m • y :=
@@ -1263,10 +1260,6 @@ noncomputable def N (U : P.Opens) : Submodule A (G.obj U) where
     rw [Set.mem_setOf_eq] at hx
     rw [map_smul]; exact Submodule.smul_mem _ a (hx W hW)
 
-theorem mem_N {U : P.Opens} {x : G.obj U} :
-    x ∈ N h U ↔ ∀ (W : P.affineOpens) (hW : W.1 ≤ U), G.res hW x ∈ LinearMap.range (h.app W) :=
-  Iff.rfl
-
 theorem range_smul_mem (W : P.affineOpens) (a : Γ(P, W.1)) {y : G.obj W.1}
     (hy : y ∈ LinearMap.range (h.app W)) : a • y ∈ LinearMap.range (h.app W) := by
   obtain ⟨s, rfl⟩ := hy
@@ -1314,22 +1307,10 @@ noncomputable def Q : OModulePresheaf q where
   res_comp {U U' U''} hle hle' := LinearMap.ext fun z => z.inductionOn' fun x =>
     congrArg Submodule.Quotient.mk (LinearMap.congr_fun (G.res_comp hle hle') x)
 
-theorem Q_obj (U : P.Opens) : (Q h).obj U = (G.obj U ⧸ N h U) := rfl
-
-theorem Q_res_mk {U U' : P.Opens} (hle : U ≤ U') (x : G.obj U') :
-    (Q h).res hle (Submodule.Quotient.mk x) = Submodule.Quotient.mk (G.res hle x) := rfl
-
-theorem Q_smul_mk (U : P.Opens) (a : Γ(P, U)) (x : G.obj U) :
-    (a • (show (Q h).obj U from Submodule.Quotient.mk x))
-      = (show (Q h).obj U from Submodule.Quotient.mk (a • x)) := rfl
-
 noncomputable def ρ : AffHom G (Q h) where
   app U := (N h U.1).mkQ
   app_smul _ _ _ := rfl
   naturality _ := rfl
-
-theorem ρ_app (U : P.affineOpens) (x : G.obj U.1) :
-    (ρ h).app U x = (show (Q h).obj U.1 from Submodule.Quotient.mk x) := rfl
 
 theorem ρ_surjective (U : P.affineOpens) : Function.Surjective ((ρ h).app U) :=
   Submodule.mkQ_surjective _
@@ -1583,9 +1564,6 @@ theorem ker_truncπ (k : ℕ) (U : P.affineOpens) :
   Submodule.ker_mkQ _
 
 open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (truncτ)
-theorem truncτ_truncπ (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
-    (truncτ I E k).app U ((truncπ I E (k + 1)).app U x) = (truncπ I E k).app U x := rfl
-
 open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper.HomCompleteAux (affHom_ext)
 theorem truncτ_comp_truncπ (k : ℕ) : (truncτ I E k).comp (truncπ I E (k + 1)) = truncπ I E k :=
   affHom_ext _ _ fun _ _ => rfl

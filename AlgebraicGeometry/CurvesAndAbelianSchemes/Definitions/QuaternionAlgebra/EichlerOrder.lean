@@ -58,32 +58,4 @@ theorem IsOrder.inf {Λ₁ Λ₂ : Submodule ℤ ℍ[ℚ, a, b]} (h₁ : IsOrder
       Module.Finite.of_injective (Submodule.inclusion inf_le_left) (Submodule.inclusion_injective _)
     exact Module.Finite.iff_fg.mp inferInstance
 
-def IsMaximalOrder (Λ : Submodule ℤ ℍ[ℚ, a, b]) : Prop :=
-  IsOrder Λ ∧ ∀ Λ' : Submodule ℤ ℍ[ℚ, a, b], IsOrder Λ' → Λ ≤ Λ' → Λ' = Λ
-
-theorem IsMaximalOrder.isOrder {Λ : Submodule ℤ ℍ[ℚ, a, b]} (h : IsMaximalOrder Λ) : IsOrder Λ :=
-  h.1
-
-def IsEichlerOrder (Λ : Submodule ℤ ℍ[ℚ, a, b]) (N : ℕ) : Prop :=
-  ∃ Λ₁ Λ₂ : Submodule ℤ ℍ[ℚ, a, b], IsMaximalOrder Λ₁ ∧ IsMaximalOrder Λ₂ ∧ Λ = Λ₁ ⊓ Λ₂ ∧
-    Λ.toAddSubgroup.relIndex Λ₁.toAddSubgroup = N
-
-theorem IsEichlerOrder.isOrder {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (h : IsEichlerOrder Λ N) :
-    IsOrder Λ := by
-  obtain ⟨Λ₁, Λ₂, h₁, h₂, rfl, -⟩ := h
-  exact h₁.isOrder.inf h₂.isOrder
-
-variable (a b) in
-
-def IsDefiniteRamifiedExactlyAt (q : ℕ) : Prop :=
-  a < 0 ∧ b < 0 ∧
-    ∀ v : HeightOneSpectrum (𝓞 ℚ),
-      (∀ x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ, x ≠ 0 → IsUnit x) ↔ ((q : 𝓞 ℚ) ∈ v.asIdeal)
-
-theorem IsDefiniteRamifiedExactlyAt.neg_left {q : ℕ} (h : IsDefiniteRamifiedExactlyAt a b q) : a < 0 :=
-  h.1
-
-theorem IsDefiniteRamifiedExactlyAt.neg_right {q : ℕ} (h : IsDefiniteRamifiedExactlyAt a b q) : b < 0 :=
-  h.2.1
-
 end QuaternionAlgebra

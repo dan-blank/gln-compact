@@ -166,9 +166,6 @@ def pullbackModulePairAut (e : A ≅ A) (a : Aut (modulePair (A := B) M)) (h : e
     · exact e.inv_hom_id
     · simp only [Category.assoc, pl_sq, pl_square_assoc, Iso.inv_hom_id, Category.comp_id, Category.id_comp]
 
-theorem pullbackModulePairAut_hom (e : A ≅ A) (a : Aut (modulePair (A := B) M)) (h : e.hom ≫ φ = φ ≫ a.hom.base)
-    (h' : e.inv ≫ φ = φ ≫ a.inv.base) : (pullbackModulePairAut φ M e a h h').hom = pl φ M e.hom a.hom h := rfl
-
 open FermatProofs.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_mulEquiv_pt_eq_and_isScalarElt_iff_of_iso.ThetaGroupIsoTransport (rd)
 theorem rd_congr {X : Scheme.{0}} (N : X.Modules) {u v : modulePair (A := X) N ⟶ modulePair (A := X) N} (e : u = v)
     (h : u.base = 𝟙 X) (h' : v.base = 𝟙 X) : rd N u h = rd N v h' := by
@@ -244,11 +241,6 @@ def psi (p : H f g L hc LB hcB φpt M) : thetaGroup f L hc ((Scheme.Modules.pull
       (base_intertwine f g L hc LB hcB φ hφ hφhom φpt hφpt M p.1.1 p.1.2 p.2)
       (base_intertwine_inv f g L hc LB hcB φ hφ hφhom φpt hφpt M p.1.1 p.1.2 p.2),
     p.1.2), rfl⟩
-
-theorem psi_hom (p : H f g L hc LB hcB φpt M) :
-    (psi f g L hc LB hcB φ hφ hφhom φpt hφpt M p).1.1.hom =
-      pl φ M (translation f L (RelativeGroupLaw.AlgPoints.toPoint (Multiplicative.toAdd p.1.2))) p.1.1.1.1.hom
-        (base_intertwine f g L hc LB hcB φ hφ hφhom φpt hφpt M p.1.1 p.1.2 p.2) := rfl
 
 theorem psi_mul (p q : H f g L hc LB hcB φpt M) :
     psi f g L hc LB hcB φ hφ hφhom φpt hφpt M (p * q) =
@@ -352,11 +344,6 @@ abbrev H (M₁ M₂ : A.Modules) : Subgroup (thetaGroup f L hc M₁ × thetaGrou
     ((thetaGroup.pt f L hc M₁).comp (MonoidHom.fst (thetaGroup f L hc M₁) (thetaGroup f L hc M₂)))
     ((thetaGroup.pt f L hc M₂).comp (MonoidHom.snd (thetaGroup f L hc M₁) (thetaGroup f L hc M₂)))
 
-def Over {G : Type} [Group G] (M : A.Modules) (π : G →* Multiplicative (L.AlgPoints hc k))
-    {C : Type} (S : G → C → Prop) (φ : C → k) : Prop :=
-  ∃ α : G →* thetaGroup f L hc M, (∀ g, thetaGroup.pt f L hc M (α g) = π g) ∧
-    (∀ g c, S g c → thetaGroup.IsScalarElement f L hc M (α g) (φ c))
-
 def pairHom {G : Type} [Group G] (M₁ M₂ : A.Modules) (π : G →* Multiplicative (L.AlgPoints hc k))
     (α : G →* thetaGroup f L hc M₁) (β : G →* thetaGroup f L hc M₂)
     (hα : ∀ g, thetaGroup.pt f L hc M₁ (α g) = π g) (hβ : ∀ g, thetaGroup.pt f L hc M₂ (β g) = π g) :
@@ -369,71 +356,10 @@ theorem pairHom_fst {G : Type} [Group G] (M₁ M₂ : A.Modules) (π : G →* Mu
     (hα : ∀ g, thetaGroup.pt f L hc M₁ (α g) = π g) (hβ : ∀ g, thetaGroup.pt f L hc M₂ (β g) = π g) (g : G) :
     (pairHom f L hc M₁ M₂ π α β hα hβ g).1.1 = α g := rfl
 
-theorem pairHom_snd {G : Type} [Group G] (M₁ M₂ : A.Modules) (π : G →* Multiplicative (L.AlgPoints hc k))
-    (α : G →* thetaGroup f L hc M₁) (β : G →* thetaGroup f L hc M₂)
-    (hα : ∀ g, thetaGroup.pt f L hc M₁ (α g) = π g) (hβ : ∀ g, thetaGroup.pt f L hc M₂ (β g) = π g) (g : G) :
-    (pairHom f L hc M₁ M₂ π α β hα hβ g).1.2 = β g := rfl
-
-theorem tensor_of {G : Type} [Group G] (M₁ M₂ : A.Modules) (π : G →* Multiplicative (L.AlgPoints hc k))
-    {C : Type} (S : G → C → Prop) (φ₁ φ₂ : C → k)
-    (h₁ : Over f L hc M₁ π S φ₁) (h₂ : Over f L hc M₂ π S φ₂) :
-    Over f L hc (M₁ ⊗ M₂) π S (fun c => φ₁ c * φ₂ c) := by
-  obtain ⟨α, hα, hαs⟩ := h₁
-  obtain ⟨β, hβ, hβs⟩ := h₂
-  obtain ⟨τ, τpt, τsc⟩ := thetaGroup.exists_monoidHom_tensor_pt_eq_and_isScalarElement_mul k f L hc M₁ M₂
-  refine ⟨τ.comp (pairHom f L hc M₁ M₂ π α β hα hβ), fun g => ?_, fun g c hg => ?_⟩
-  · rw [MonoidHom.comp_apply, τpt, pairHom_fst, hα]
-  · rw [MonoidHom.comp_apply]
-    exact τsc _ _ _ (hαs g c hg) (hβs g c hg)
-
-theorem transport_of {G : Type} [Group G] (M₁ M₂ : A.Modules) (ι : M₁ ≅ M₂)
-    (π : G →* Multiplicative (L.AlgPoints hc k)) {C : Type} (S : G → C → Prop) (φ : C → k)
-    (h₁ : Over f L hc M₁ π S φ) : Over f L hc M₂ π S φ := by
-  obtain ⟨α, hα, hαs⟩ := h₁
-  obtain ⟨τ, τpt, τsc⟩ := thetaGroup.exists_mulEquiv_pt_eq_and_isScalarElement_iff_of_iso k f L hc M₁ M₂ ι
-  refine ⟨τ.toMonoidHom.comp α, fun g => ?_, fun g c hg => ?_⟩
-  · rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, τpt, hα]
-  · rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
-    exact (τsc _ _).1 (hαs g c hg)
-
-theorem over_congr {G : Type} [Group G] (M : A.Modules) (π : G →* Multiplicative (L.AlgPoints hc k))
-    {C : Type} (S : G → C → Prop) {φ ψ : C → k} (e : ∀ c, φ c = ψ c) (h : Over f L hc M π S φ) :
-    Over f L hc M π S ψ := by
-  obtain ⟨α, hα, hαs⟩ := h
-  exact ⟨α, hα, fun g c hg => (e c) ▸ hαs g c hg⟩
-
-theorem tensorPower_succ_of_over {G : Type} [Group G] (M : A.Modules) (π : G →* Multiplicative (L.AlgPoints hc k))
-    {C : Type} (S : G → C → Prop) (φ : C → k) (h : Over f L hc M π S φ) : ∀ n : ℕ,
-    Over f L hc (Scheme.Modules.moduleTensorPower M (n + 1)) π S (fun c => φ c ^ (n + 1))
-  | 0 => by
-      have h' : Over f L hc (𝟙_ _ ⊗ M) π S φ := transport_of f L hc M (𝟙_ _ ⊗ M) (λ_ M).symm π S φ h
-      exact over_congr f L hc _ π S (fun c => (pow_one (φ c)).symm) h'
-  | n + 1 => by
-      have h' := tensor_of f L hc (Scheme.Modules.moduleTensorPower M (n + 1)) M π S (fun c => φ c ^ (n + 1)) φ
-        (tensorPower_succ_of_over M π S φ h n) h
-      exact over_congr f L hc _ π S (fun c => (pow_succ (φ c) (n + 1)).symm) h'
-
-theorem exists_tensorPower_hom (M : A.Modules) (n : ℕ) (hn : 1 ≤ n) :
-    ∃ ρ : thetaGroup f L hc M →* thetaGroup f L hc (Scheme.Modules.moduleTensorPower M n),
-      (∀ g, thetaGroup.pt f L hc (Scheme.Modules.moduleTensorPower M n) (ρ g) = thetaGroup.pt f L hc M g) ∧
-      (∀ g c, thetaGroup.IsScalarElement f L hc M g c →
-        thetaGroup.IsScalarElement f L hc (Scheme.Modules.moduleTensorPower M n) (ρ g) (c ^ n)) := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  exact tensorPower_succ_of_over f L hc M (thetaGroup.pt f L hc M) (fun g c => thetaGroup.IsScalarElement f L hc M g c) (fun c => c)
-    ⟨MonoidHom.id _, fun _ => rfl, fun _ _ hg => hg⟩ m
-
 end TgTpow
 
 end
 
-theorem solution
-    (k : Type) [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (M : A.Modules) (n : ℕ) (hn : 1 ≤ n) :
-    ∃ ρ : thetaGroup f L hc M →* thetaGroup f L hc (Scheme.Modules.moduleTensorPower M n),
-      (∀ g : thetaGroup f L hc M, thetaGroup.pt f L hc (Scheme.Modules.moduleTensorPower M n) (ρ g) = thetaGroup.pt f L hc M g) ∧
-      (∀ (g : thetaGroup f L hc M) (c : k), thetaGroup.IsScalarElement f L hc M g c →
-        thetaGroup.IsScalarElement f L hc (Scheme.Modules.moduleTensorPower M n) (ρ g) (c ^ n)) :=
-  TgTpow.exists_tensorPower_hom f L hc M n hn
 end RiemannThetaGroupTensorPowerHom
 end FermatProofs
 end
@@ -606,14 +532,7 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
-namespace NsmulNegationOnPoints
-
-variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-
-end NsmulNegationOnPoints
-
 open FermatProofs.S_AlgebraicGeometry_Polarisation_mapPt_negMor_mul.NsmulNegationOnPoints (mapPt_negMor)
-open NsmulNegationOnPoints in
 theorem _root_.AlgebraicGeometry.Polarisation.schemeNsmul_comp_negMor
     {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
     (L : RelativeGroupLaw R f) (hc : L.IsCommutative) (m : ℕ) :

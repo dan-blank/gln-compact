@@ -166,9 +166,9 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.pullback Scheme.Hom QuasiCompact Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme QuasiCompact.compactSpace_of_compactSpace Scheme.Hom.comp_appTop Scheme.Modules.pullbackCongr IsAffineOpen isCompact_iff_finite_and_eq_biUnion_affineOpens Scheme.Modules QuasiSeparated Scheme.Modules.map_smul quasiSeparated_iff_quasiSeparatedSpace Scheme.Modules.pullbackComp Scheme.ΓSpecIso Scheme.Modules.IsInvertible isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen Scheme.Hom.appInf Scheme.Hom.appInf_apply Scheme.Hom.appInf_map_left Scheme.Hom.appInf_map_right"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.pullback Scheme.Hom QuasiCompact Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme QuasiCompact.compactSpace_of_compactSpace Scheme.Hom.comp_appTop Scheme.Modules.pullbackCongr IsAffineOpen isCompact_iff_finite_and_eq_biUnion_affineOpens Scheme.Modules QuasiSeparated Scheme.Modules.map_smul quasiSeparated_iff_quasiSeparatedSpace Scheme.Modules.pullbackComp Scheme.ΓSpecIso Scheme.Modules.IsInvertible isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen Scheme.Hom.appInf Scheme.Hom.appInf_map_left Scheme.Hom.appInf_map_right"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ ΓSpecIso_inv_naturality Hom.comp_appTop affineOpens Hom.comp_app Modules.pullbackCongr isBasis_affineOpens Modules Opens Modules.map_smul Modules.pullbackComp ΓSpecIso Modules.IsInvertible Modules.pullbackLocalSection Hom.appInf Hom.appInf_apply Hom.appInf_map_left Hom.appInf_map_right"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ ΓSpecIso_inv_naturality Hom.comp_appTop affineOpens Hom.comp_app Modules.pullbackCongr isBasis_affineOpens Modules Opens Modules.map_smul Modules.pullbackComp ΓSpecIso Modules.IsInvertible Modules.pullbackLocalSection Hom.appInf Hom.appInf_map_left Hom.appInf_map_right"
 namespace Modules
 p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.mapPresheaf pullback presheaf Hom.comp_app Hom Hom.id_app pullbackCongr map_smul pullbackComp IsInvertible IsFrameOn pullbackLocalSection pullbackLocalSection_smul map_homOfLE_pullbackLocalSection exists_iso_app_eq_of_iSup_eq_top_of_forall_smul_eq exists_isFrameOn_of_pullback_iso_unit"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
@@ -181,10 +181,6 @@ private def _root_.AlgebraicGeometry.Scheme.Hom.appInf {Y : Scheme.{u}} (π : Y 
   π.app (V ⊓ W)
 
 p2m_alias "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_nonempty_iso_pullback_away_of_nonempty_iso_pullback_atPrime.AlgebraicGeometry.Scheme.Hom.appInf" "AlgebraicGeometry.Scheme.Hom.appInf"
-private lemma _root_.AlgebraicGeometry.Scheme.Hom.appInf_apply {Y : Scheme.{u}} (π : Y ⟶ X) (V W : X.Opens) (t : Γ(X, V ⊓ W)) :
-    π.appInf V W t = π.app (V ⊓ W) t := rfl
-
-p2m_alias "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_nonempty_iso_pullback_away_of_nonempty_iso_pullback_atPrime.AlgebraicGeometry.Scheme.Hom.appInf_apply" "AlgebraicGeometry.Scheme.Hom.appInf_apply"
 
 private lemma _root_.AlgebraicGeometry.Scheme.Hom.appInf_map_left {Y : Scheme.{u}} (π : Y ⟶ X) (V W : X.Opens) (y : Γ(X, V)) :
     π.appInf V W (X.presheaf.map (homOfLE inf_le_left).op y) =
@@ -955,17 +951,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules.GlueOfCocycle"
 
 variable {X : Scheme.{u}} {M : X.Modules}
 
-theorem map_smul' {A B : X.Opens} (h : B ≤ A) (r : Γ(X, A)) (m : Γ(M, A)) :
-    M.presheaf.map (homOfLE h).op (r • m) = X.presheaf.map (homOfLE h).op r • M.presheaf.map (homOfLE h).op m :=
-  Scheme.Modules.map_smul M _ r m
-
-theorem map_map {A B C : X.Opens} (hBA : B ≤ A) (hCB : C ≤ B) (m : Γ(M, A)) :
-    M.presheaf.map (homOfLE hCB).op (M.presheaf.map (homOfLE hBA).op m) = M.presheaf.map (homOfLE (hCB.trans hBA)).op m := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp]; rfl
-
-theorem map_refl {A : X.Opens} (m : Γ(M, A)) : M.presheaf.map (homOfLE (le_refl A)).op m = m := by
-  rw [Subsingleton.elim (homOfLE (le_refl A)) (𝟙 A), op_id, M.presheaf.map_id]; rfl
-
 end AlgebraicGeometry.Scheme.Modules.GlueOfCocycleFrame
 
 namespace AlgebraicGeometry
@@ -1467,9 +1452,6 @@ def reindexUnitCocycle (c : UnitCocycle (T W V 𝓛)) : UnitCocycle (T' W V 𝓛
       · rcases k with d | r
         · simp only [restrictedUnitCocycle_inr_inr, restrictedUnitCocycle_inr_inl, restrictionMap_restrictionMap, map_one, one_mul]
         · simp only [restrictedUnitCocycle_inr_inr, map_one, mul_one]
-
-theorem map_irrel {Y : Scheme.{u}} (M : Y.Modules) {A B : Y.Opens} (h h' : B ≤ A) (s : Γ(M, A)) :
-    M.presheaf.map (homOfLE h).op s = M.presheaf.map (homOfLE h').op s := rfl
 
 theorem restrictSection_app_comm (W : X.Opens) {A B : X.Opens} (hBA : B ≤ A) (g : Γ(X, A)) :
     rO (X := (W : Scheme.{u})) (show W.ι ⁻¹ᵁ B ≤ W.ι ⁻¹ᵁ A from fun _ hx => hBA hx) ((W.ι.app A).hom g) =

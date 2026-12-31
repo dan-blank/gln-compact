@@ -169,9 +169,6 @@ theorem isHeckeFun_conv (f₁ f₂ : HeckeAlgebra U R₀) : IsHeckeFun (U := U) 
 instance : Mul (HeckeAlgebra U R₀) :=
   ⟨fun f₁ f₂ => ⟨conv f₁ f₂, isHeckeFun_conv f₁ f₂⟩⟩
 
-theorem coe_mul (f₁ f₂ : HeckeAlgebra U R₀) :
-    ((f₁ * f₂ : HeckeAlgebra U R₀) : G → R₀) = conv f₁ f₂ := rfl
-
 theorem mul_apply (f₁ f₂ : HeckeAlgebra U R₀) (x : G) :
     ((f₁ * f₂ : HeckeAlgebra U R₀) : G → R₀) x = ∑ᶠ c : G ⧸ U, convTerm f₁ f₂ x c := rfl
 
@@ -198,8 +195,6 @@ def heckeOne : HeckeAlgebra U R₀ :=
       exact Set.mem_singleton_iff.mpr (QuotientGroup.eq.mpr (by simpa using inv_mem hyU))⟩
 
 instance : One (HeckeAlgebra U R₀) := ⟨heckeOne U R₀⟩
-
-theorem coe_one : ((1 : HeckeAlgebra U R₀) : G → R₀) = Set.indicator (U : Set G) 1 := rfl
 
 theorem one_apply_of_mem {x : G} (hx : x ∈ U) : ((1 : HeckeAlgebra U R₀) : G → R₀) x = 1 :=
   Set.indicator_of_mem hx 1

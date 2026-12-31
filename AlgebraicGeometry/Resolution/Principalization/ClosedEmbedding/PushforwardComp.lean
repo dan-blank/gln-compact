@@ -109,12 +109,6 @@ theorem of_equiv_source {S X : Scheme.{u}} (j : S ⟶ X) [IsClosedImmersion j]
       rw [h1, imageIdeal_eq_comap_inv, h2]
   exact IsPushforwardSeq.comp_iso (𝟙 S) j j (Category.id_comp j).symm hpb h
 
-theorem of_equiv_both {S X : Scheme.{u}} (j : S ⟶ X) [IsClosedImmersion j]
-    {s s' : BlowupSeq S} {t t' : BlowupSeq X}
-    (hs : s.Equiv s') (ht : t.Equiv t') (h : IsPushforwardSeq j s t) :
-    IsPushforwardSeq j s' t' :=
-  IsPushforwardSeq.of_equiv j (of_equiv_source j hs h) ht
-
 end IsPushforwardSeq
 
 end Hironaka

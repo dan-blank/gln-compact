@@ -89,13 +89,6 @@ instance instLocallyOfFiniteTypeCoverMap (T : MarkedTriple.{u}) (hv : T.Valid) :
     LocallyOfFiniteType (coverMap T hv) :=
   locallyOfFiniteType_coverMap T hv
 
-theorem surjective_coverMap_of_good (T : MarkedTriple.{u}) (hv : T.Valid)
-    (h : MaxContactBody.IsGoodCover T (coverData T hv) hv.locallyOfFiniteType
-      (tunedIdeal T hv) (tuneMult T)) :
-    Surjective (coverMap T hv) := by
-  rw [coverMap_eq]
-  exact surjective_opensCoprodDesc T.scheme (coverData T hv).opens h.covers
-
 @[reducible] noncomputable def coverContact (T : MarkedTriple.{u}) (hv : T.Valid) :
     (coverData T hv).total.IdealSheafData :=
   (coverData T hv).glueIdeal
@@ -130,11 +123,6 @@ noncomputable def coverSeq (T : MarkedTriple.{u}) (hv : T.Valid) (hinv : IsoInva
       (coverTriple T hv).mult (coverTriple T hv).boundary :=
   MaxContactBody.stepTwo hinv T rc (coverTriple T hv) (coverContact T hv)
 
-theorem coverSeq_eq (T : MarkedTriple.{u}) (hv : T.Valid) (hinv : IsoInvariance.{u})
-    (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → ℕ → S.Seq) :
-    coverSeq T hv hinv rc =
-      MaxContactBody.stepTwo hinv T rc (coverTriple T hv) (coverContact T hv) := rfl
-
 theorem isStrictPullbackSeq_of_descend_eq_some {T S : MarkedTriple.{u}} (φ : S.scheme ⟶ T.scheme)
     (s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary) {d : BlowupData T.scheme}
     (hd : MaxContactBody.descend T S φ s = some d) :
@@ -154,22 +142,11 @@ theorem exists_descend_eq_some {T S : MarkedTriple.{u}} (φ : S.scheme ⟶ T.sch
     ∃ d : BlowupData T.scheme, MaxContactBody.descend T S φ s = some d :=
   ⟨h.choose, dif_pos h⟩
 
-theorem descend_eq_none {T S : MarkedTriple.{u}} (φ : S.scheme ⟶ T.scheme)
-    (s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary)
-    (h : ¬ ∃ d : BlowupData T.scheme, IsStrictPullbackSeq φ s.toBlowupData.toSeq d.toSeq) :
-    MaxContactBody.descend T S φ s = none :=
-  dif_neg h
-
 theorem remarkTriple_eq_toMarkedSeq (T : MarkedTriple.{u}) (d : BlowupData T.scheme)
     (h : d.IsMarked T.structMap T.ideal T.mult T.boundary) :
     MaxContactBody.remarkTriple T d =
       (d.toMarkedData T.structMap T.ideal T.mult T.boundary h).toMarkedSeq :=
   dif_pos h
-
-theorem remarkTriple_eq_emptySeq (T : MarkedTriple.{u}) (d : BlowupData T.scheme)
-    (h : ¬ d.IsMarked T.structMap T.ideal T.mult T.boundary) :
-    MaxContactBody.remarkTriple T d = MaxContactBody.emptySeq T :=
-  dif_neg h
 
 theorem remarkTriple_toBlowupSeq (T : MarkedTriple.{u}) (d : BlowupData T.scheme)
     (h : d.IsMarked T.structMap T.ideal T.mult T.boundary) :
@@ -210,26 +187,6 @@ theorem body_eq_toMarkedSeq (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
       (d.toMarkedData T.structMap T.ideal T.mult T.boundary hm).toMarkedSeq := by
   rw [body_eq_remarkTriple hinv T rc hv hne htrim d hd, remarkTriple_eq_toMarkedSeq T d hm]
 
-theorem body_eq_emptySeq (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → ℕ → S.Seq) (hv : T.Valid)
-    (hne : coSupport T.ideal T.mult ≠ ∅)
-    (htrim : (MaxContactBody.trim T).Valid)
-    (hd : MaxContactBody.descend (MaxContactBody.trim T)
-        (coverTriple (MaxContactBody.trim T) htrim)
-        (coverMap (MaxContactBody.trim T) htrim)
-        (coverSeq (MaxContactBody.trim T) htrim hinv rc) = none) :
-    MaxContactBody.body hinv T rc = MaxContactBody.emptySeq T := by
-  have key : MaxContactBody.bodyMain hinv T rc hv = MaxContactBody.emptySeq T := by
-    show (match MaxContactBody.descend (MaxContactBody.trim T)
-            (coverTriple (MaxContactBody.trim T) htrim)
-            (coverMap (MaxContactBody.trim T) htrim)
-            (coverSeq (MaxContactBody.trim T) htrim hinv rc) with
-          | some e => MaxContactBody.remarkTriple T e
-          | none => MaxContactBody.emptySeq T) = MaxContactBody.emptySeq T
-    rw [hd]
-  unfold MaxContactBody.body
-  rw [dif_pos hv, if_neg hne, key]
-
 @[simp] theorem emptySeq_length (T : MarkedTriple.{u}) :
     (MaxContactBody.emptySeq T).length = 0 :=
   emptyMarkedData_toMarkedSeq_length T.structMap T.ideal T.mult T.boundary
@@ -245,11 +202,6 @@ theorem remarkData_eq_some (s : MarkedBlowupData p I m E) (d : BlowupData (s.obj
       some (d.toMarkedData (s.proj s.length ≫ p) (s.ideal s.length) m (s.boundary s.length) h) :=
   dif_pos h
 
-theorem remarkData_eq_none (s : MarkedBlowupData p I m E) (d : BlowupData (s.obj s.length))
-    (h : ¬ d.IsMarked (s.proj s.length ≫ p) (s.ideal s.length) m (s.boundary s.length)) :
-    MaxContactBody.remarkData s d = none :=
-  dif_neg h
-
 theorem appendData_eq_concat (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E)
     (d : BlowupData (s.obj s.length))
     (h : d.IsMarked (s.proj s.length ≫ p) (s.ideal s.length) m (s.boundary s.length)) :
@@ -257,16 +209,6 @@ theorem appendData_eq_concat (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p 
       s.concat (d.toMarkedData (s.proj s.length ≫ p) (s.ideal s.length) m
         (s.boundary s.length) h) hinv := by
   have hr := remarkData_eq_some s d h
-  show (match MaxContactBody.remarkData s d with
-        | some t => s.concat t hinv
-        | none => s) = _
-  rw [hr]
-
-theorem appendData_eq_self (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E)
-    (d : BlowupData (s.obj s.length))
-    (h : ¬ d.IsMarked (s.proj s.length ≫ p) (s.ideal s.length) m (s.boundary s.length)) :
-    MaxContactBody.appendData hinv s d = s := by
-  have hr := remarkData_eq_none s d h
   show (match MaxContactBody.remarkData s d with
         | some t => s.concat t hinv
         | none => s) = _
@@ -325,17 +267,6 @@ theorem callStep_of_not_locallyOfFiniteType (hinv : IsoInvariance.{u}) (T : Mark
     MaxContactBody.callStep hinv T rc S s extra keep callIdx = s := by
   unfold MaxContactBody.callStep
   exact dif_neg hft
-
-theorem callStep_of_not_dim_le (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → ℕ → S.Seq) (S : MarkedTriple.{u})
-    (s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary)
-    (extra : List (s.obj s.length).IdealSheafData) (keep : ℕ) (callIdx : ℕ)
-    (hft : LocallyOfFiniteType (s.proj s.length ≫ S.structMap))
-    (hdim : ¬ (callTriple S s hft extra keep).dim ≤ T.dim) :
-    MaxContactBody.callStep hinv T rc S s extra keep callIdx = s := by
-  unfold MaxContactBody.callStep
-  rw [dif_pos hft]
-  exact dif_neg hdim
 
 @[simp] theorem stepTwoLoop_zero (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
     (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → ℕ → S.Seq) (S : MarkedTriple.{u}) :

@@ -66,12 +66,6 @@ theorem lastTransl_comp_struct (k : Type u) [Field k] (M : ℕ) (a : k) :
       affineSpaceIdxStruct k (ULift.{u, 0} (Fin M ⊕ Fin 1)) :=
   (exists_lastTransl k M a).choose_spec.1
 
-theorem lastTransl_comp_struct_assoc (k : Type u) [Field k] (M : ℕ) (a : k) {Z : Scheme.{u}}
-    (g : Spec (CommRingCat.of k) ⟶ Z) :
-    lastTransl k M a ≫ affineSpaceIdxStruct k (ULift.{u, 0} (Fin M ⊕ Fin 1)) ≫ g =
-      affineSpaceIdxStruct k (ULift.{u, 0} (Fin M ⊕ Fin 1)) ≫ g := by
-  rw [← Category.assoc, lastTransl_comp_struct]
-
 theorem coordPullback_lastTransl_inl (k : Type u) [Field k] (M : ℕ) (a : k) (b : Fin M) :
     coordPullback (lastTransl k M a) (⟨Sum.inl b⟩ : ULift.{u, 0} (Fin M ⊕ Fin 1)) =
       AffineSpace.coord (Spec (CommRingCat.of k))
@@ -232,12 +226,6 @@ theorem heightSlice_comp_struct (k : Type u) [Field k] (M : ℕ) (a : k) :
       affineSpaceIdxStruct k (ULift.{u, 0} (Fin M)) :=
   (exists_heightSlice k M a).choose_spec.1
 
-theorem heightSlice_comp_struct_assoc (k : Type u) [Field k] (M : ℕ) (a : k) {Z : Scheme.{u}}
-    (g : Spec (CommRingCat.of k) ⟶ Z) :
-    heightSlice k M a ≫ affineSpaceIdxStruct k (ULift.{u, 0} (Fin M ⊕ Fin 1)) ≫ g =
-      affineSpaceIdxStruct k (ULift.{u, 0} (Fin M)) ≫ g := by
-  rw [← Category.assoc, heightSlice_comp_struct]
-
 theorem isClosedImmersion_heightSlice (k : Type u) [Field k] (M : ℕ) (a : k) :
     IsClosedImmersion (heightSlice k M a) :=
   (exists_heightSlice k M a).choose_spec.2.1
@@ -271,10 +259,6 @@ def unionSepFun (k : Type u) [Field k] (M : ℕ) {ι : Type u} [Fintype ι] [Dec
 def unionSepOpen (k : Type u) [Field k] (M : ℕ) {ι : Type u} [Fintype ι] [DecidableEq ι]
     (e : ι → k) (i : ι) : (padSpace k M).Opens :=
   (padSpace k M).basicOpen (unionSepFun k M e i)
-
-abbrev unionPiece (k : Type u) [Field k] (M : ℕ) {ι : Type u} (e : ι → k) {A : ι → Scheme.{u}}
-    (ρ : ∀ i, A i ⟶ affineSpaceIdx k (ULift.{u, 0} (Fin M))) (i : ι) : A i ⟶ padSpace k M :=
-  ρ i ≫ heightSlice k M (e i)
 
 def unionEmb (k : Type u) [Field k] (M : ℕ) {ι : Type u} (e : ι → k) (A : ι → Scheme.{u})
     (ρ : ∀ i, A i ⟶ affineSpaceIdx k (ULift.{u, 0} (Fin M))) : (∐ A) ⟶ padSpace k M :=

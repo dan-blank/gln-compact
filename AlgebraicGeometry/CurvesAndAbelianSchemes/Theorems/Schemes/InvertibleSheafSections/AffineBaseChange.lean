@@ -197,10 +197,6 @@ theorem map_eta {V₁ V₂ : X.Opens} (i : V₁ ⟶ V₂) (k : p ⁻¹ᵁ V₁ �
   rw [Subsingleton.elim k ((Opens.map p.base).map i)]
   exact (app_map L (unitHom p L) i s).symm
 
-theorem evalPull_eq (Q : Z.Modules) (F : pb p L ⟶ Q) (V : X.Opens) (s : Γ(L, V)) :
-    F.app (p ⁻¹ᵁ V) (eta p L V s) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction p).homEquiv L Q F).app V s := rfl
-
 theorem evalPull_bijective {V : X.Opens} {s : Γ(L, V)} (hs : Scheme.Modules.IsFrameOn s V) (Q : Z.Modules)
     (hQ : ∀ W : X.Opens, Function.Bijective
       (Q.presheaf.map ((Opens.map p.base).map (homOfLE (inf_le_left : W ⊓ V ≤ W))).op)) :
@@ -222,8 +218,6 @@ def ofFun' (W : Z.Opens) (x : Γ((O : Scheme.{u}), O.ι ⁻¹ᵁ W)) : Γ(OO O, 
 
 theorem toFun'_smul (W : Z.Opens) (g : Γ(Z, W)) (x : Γ(OO O, W)) :
     toFun' O W (g • x) = O.ι.app W g * toFun' O W x := rfl
-
-theorem toFun'_zero (W : Z.Opens) : toFun' O W 0 = 0 := rfl
 
 theorem toFun'_map {W₁ W₂ : Z.Opens} (i : W₁ ⟶ W₂) (x : Γ(OO O, W₂)) :
     toFun' O W₁ ((OO O).presheaf.map i.op x) =
@@ -365,10 +359,6 @@ variable {X Z : Scheme.{u}} (p : Z ⟶ X) (L : X.Modules) (U : X.Opens)
 
 attribute [local instance] algAB pullbackSectionsModule
 
-theorem algebraMap_AB (a : Γ(X, U)) : algebraMap Γ(X, U) Γ(Z, p ⁻¹ᵁ U) a = p.app U a := rfl
-
-theorem smul_pullback_section_eq_app_smul (a : Γ(X, U)) (n : Γ(pb p L, p ⁻¹ᵁ U)) : a • n = p.app U a • n := rfl
-
 scoped instance isScalarTower_pullback_sections : IsScalarTower Γ(X, U) Γ(Z, p ⁻¹ᵁ U) Γ(pb p L, p ⁻¹ᵁ U) :=
   ⟨fun a b n => by
     change (p.app U a * b) • n = p.app U a • (b • n)
@@ -505,12 +495,6 @@ theorem pre_le (r : Γ(X, U)) : p ⁻¹ᵁ X.basicOpen r ≤ p ⁻¹ᵁ U := fun
   pullbackSectionsModuleOfLE p L U (p ⁻¹ᵁ X.basicOpen r) (pre_le p U r)
 
 attribute [local instance] basicOpenPreimageModule modANr moduleOnBasicOpen
-
-theorem smul_eq_appLE_mul_basicOpen (r : Γ(X, U)) (a : Γ(X, U)) (b : Γ(Z, p ⁻¹ᵁ X.basicOpen r)) :
-    a • b = p.appLE U (p ⁻¹ᵁ X.basicOpen r) (pre_le p U r) a * b := rfl
-
-theorem smul_eq_appLE_smul_basicOpen (r : Γ(X, U)) (a : Γ(X, U)) (n : Γ(pb p L, p ⁻¹ᵁ X.basicOpen r)) :
-    a • n = p.appLE U (p ⁻¹ᵁ X.basicOpen r) (pre_le p U r) a • n := rfl
 
 theorem smul_basicOpen_eq_map_smul (r : Γ(X, U)) (a : Γ(X, U)) (m : Γ(L, X.basicOpen r)) :
     a • m = X.presheaf.map (homOfLE (X.basicOpen_le r)).op a • m := rfl

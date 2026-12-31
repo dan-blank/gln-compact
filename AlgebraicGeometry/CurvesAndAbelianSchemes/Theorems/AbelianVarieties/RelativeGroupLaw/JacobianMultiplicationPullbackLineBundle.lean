@@ -26,9 +26,6 @@ namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "IsProper Scheme.Modu
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules" in
 alias AlgebraicGeometry.Scheme.Modules.nonempty_pullback_mul_mul_tensor_iso := AlgebraicGeometry.Scheme.Modules.nonempty_pullback_mul_mul_tensor_iso_monoidalV2
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "IsProper Scheme.Modules.pullback Spec Scheme Smooth Scheme.Modules.pullbackId Scheme.Modules GeometricallyConnected Scheme.Modules.tensorPow_zero Scheme.Modules.tensorPow_succ Scheme.Modules.IsInvertible Scheme.Modules.nonempty_pullback_mul_mul_tensor_iso_monoidalV2 Scheme.Modules.IsInvertible.exists_tensor_inverse_monoidalV2 geometricallyConnected_of_isAlgClosed_of_isProper_of_connectedSpace" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom mk Modules.pullbackId Modules Modules.tensorPow_zero Modules.tensorPow_succ Modules.IsInvertible Modules.nonempty_pullback_mul_mul_tensor_iso_monoidalV2 Modules.IsInvertible.exists_tensor_inverse_monoidalV2" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback Hom pullbackId tensor tensorPow tensorPow_zero tensorPow_succ IsInvertible nonempty_pullback_mul_mul_tensor_iso_monoidalV2 IsInvertible.exists_tensor_inverse_monoidalV2" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "pullback mk exists_tensor_inverse_monoidalV2" end AlgebraicGeometry.Scheme.Modules.IsInvertible
-p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.IsInvertible" in
-alias AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse := AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse_monoidalV2
-
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

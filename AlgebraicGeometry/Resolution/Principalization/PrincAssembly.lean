@@ -58,13 +58,6 @@ def markedTripleOf (k : Type u) [Field k] (X : Scheme.{u})
     (E : List X.IdealSheafData) :
     (markedTripleOf k X p I E).dim = schemeDim X := rfl
 
-theorem markedTripleOf_pullbackAlong (k : Type u) [Field k] (X : Scheme.{u})
-    (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData)
-    (E : List X.IdealSheafData) (Y : Scheme.{u})
-    (q : Y ⟶ Spec (CommRingCat.of k)) (h : Y ⟶ X) :
-    (markedTripleOf k X p I E).pullbackAlong Y q h
-      = markedTripleOf k Y q (I.comap h) (E.map fun D => D.comap h) := rfl
-
 theorem markedTripleOf_valid (k : Type u) [Field k] [CharZero k] (X : Scheme.{u})
     (p : X ⟶ Spec (CommRingCat.of k))
     [AlgebraicGeometry.Smooth p] [AlgebraicGeometry.LocallyOfFiniteType p]
@@ -92,12 +85,6 @@ def bodySeq (B : AlgorithmRules.{u}) (k : Type u) [Field k] (X : Scheme.{u})
     (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData)
     (E : List X.IdealSheafData) : MarkedBlowupSeq p I 1 E :=
   (B.stageOut (schemeDim X)).maxOrderRed (markedTripleOf k X p I E)
-
-theorem bodySeq_eq (B : AlgorithmRules.{u}) (k : Type u) [Field k] (X : Scheme.{u})
-    (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData)
-    (E : List X.IdealSheafData) :
-    B.bodySeq k X p I E
-      = (B.stageOut (schemeDim X)).maxOrderRed (markedTripleOf k X p I E) := rfl
 
 end AlgorithmRules
 

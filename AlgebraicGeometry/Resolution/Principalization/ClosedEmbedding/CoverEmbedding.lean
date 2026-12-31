@@ -178,16 +178,6 @@ def coverHypersurface {X X' : Scheme.{u}} {k : Type u} [Field k]
   | Sum.inl a => (A a).chart.coordIdeal {(A a).coord}
   | Sum.inr _ => ⊤
 
-theorem coverHypersurface_inl {X X' : Scheme.{u}} {k : Type u} [Field k]
-    {p : X' ⟶ Spec (CommRingCat.of k)} {τ : X ⟶ X'} {c : ℕ} {α : Type v} {β : Type w}
-    (A : α → AdaptedChart p τ c) (B : β → FarPiece p τ) (a : α) :
-    coverHypersurface A B (Sum.inl a) = (A a).chart.coordIdeal {(A a).coord} := rfl
-
-theorem coverHypersurface_inr {X X' : Scheme.{u}} {k : Type u} [Field k]
-    {p : X' ⟶ Spec (CommRingCat.of k)} {τ : X ⟶ X'} {c : ℕ} {α : Type v} {β : Type w}
-    (A : α → AdaptedChart p τ c) (B : β → FarPiece p τ) (b : β) :
-    coverHypersurface A B (Sum.inr b) = ⊤ := rfl
-
 structure CoverDatum {X X' : Scheme.{u}} {k : Type u} [Field k]
     (p : X' ⟶ Spec (CommRingCat.of k)) (τ : X ⟶ X') (I : X.IdealSheafData) (c : ℕ) :
     Type (u + 1) where
@@ -265,13 +255,6 @@ theorem nonempty_coverDatum {X X' : Scheme.{u}} {k : Type u} [Field k]
     · exact Or.inr ⟨A.coordCount, A.chart, A.idxSet, A.coord, A.card_idxSet, A.coord_mem,
         A.restrictIdeal_ker, rfl⟩
     · exact Or.inl ⟨rfl, F.not_mem⟩
-
-def chosenCoverDatum {X X' : Scheme.{u}} {k : Type u} [Field k]
-    (p : X' ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.QuasiCompact p]
-    (τ : X ⟶ X') [IsClosedImmersion τ] (I : X.IdealSheafData) (c : ℕ) (hc : 1 ≤ c)
-    (hcodim : HasConstantCodim p τ c) (hcharts : HasLocalEtaleCharts p) :
-    CoverDatum p τ I c :=
-  (nonempty_coverDatum p τ I c hc hcodim hcharts).some
 
 namespace CoverDatum
 

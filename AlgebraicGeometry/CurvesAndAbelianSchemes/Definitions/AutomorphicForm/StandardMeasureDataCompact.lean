@@ -3,7 +3,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.Smo
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open NumberField.AdelicHaar NumberField.AdelicLevel NumberField.AdelicBox
-open AutomorphicForm AutomorphicForm.AdelicSiegelSet NumberField.SiegelVolume
+open AutomorphicForm AutomorphicForm.AdelicSiegelSet
 
 noncomputable section
 
@@ -43,18 +43,6 @@ def productionPinsCompact : CarrierPins F :=
     (productionPinsCompact F).ν =
       @ProbabilityTheory.cond _ (adeleBorel (𝓞 F) F) (adelicAddHaar (𝓞 F) F) (adelicBox F) :=
   rfl
-
-theorem productionPinsCompact_μ_eq_productionPins_μ :
-    (productionPinsCompact F).μ = (productionPins F).μ := rfl
-
-theorem productionPinsCompact_D_eq_productionPins_D :
-    (productionPinsCompact F).D = (productionPins F).D := rfl
-
-theorem productionPinsCompact_ν_eq_productionPins_ν :
-    (productionPinsCompact F).ν = (productionPins F).ν := rfl
-
-theorem productionPinsCompact_U_eq_productionPins_U_inf (N : Ideal (𝓞 F)) :
-    (productionPinsCompact F).U N = (productionPins F).U N ⊓ finiteAdelicGL2Subgroup F := rfl
 
 end AutomorphicForm
 

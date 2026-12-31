@@ -13,41 +13,8 @@ set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry AlgebraicGeometry.RiemannForm"
 
-namespace MonoScalarTensor
-
-theorem isConstScalar_id {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k)) (M : A.Modules) :
-    IsConstScalar f (𝟙 M) 1 := by
-  intro U s
-  simp only [map_one, one_smul, Scheme.Modules.Hom.id_app]
-  rfl
-
-end MonoScalarTensor
-
-open MonoScalarTensor in
-theorem solution
-    (k : Type) [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    {M : A.Modules} (σ : M ⟶ M) (c : k) (h : IsConstScalar f σ c) (K : A.Modules) :
-    IsConstScalar f (σ ▷ K) c ∧ IsConstScalar f (K ◁ σ) c := by
-  constructor
-  · have := AlgebraicGeometry.RiemannForm.isConstScalar_tensorHom k f σ (𝟙 K) c 1 h (isConstScalar_id f K)
-    rwa [mul_one, tensorHom_id] at this
-  · have := AlgebraicGeometry.RiemannForm.isConstScalar_tensorHom k f (𝟙 K) σ 1 c (isConstScalar_id f K) h
-    rwa [one_mul, id_tensorHom] at this
 end S_AlgebraicGeometry_RiemannForm_isConstScalar_whiskerRight_and_whiskerLeft_monoidalV2
 end FermatProofs
-end
-section
-attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal'
-attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
-
-set_option autoImplicit false
-
-open CategoryTheory MonoidalCategory AlgebraicGeometry AlgebraicGeometry.RiemannForm
-
-theorem AlgebraicGeometry.RiemannForm.isConstScalar_whiskerRight_and_whiskerLeft_monoidalV2
-    (k : Type) [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    {M : A.Modules} (σ : M ⟶ M) (c : k) (h : IsConstScalar f σ c) (K : A.Modules) :
-    IsConstScalar f (σ ▷ K) c ∧ IsConstScalar f (K ◁ σ) c := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_RiemannForm_isConstScalar_whiskerRight_and_whiskerLeft_monoidalV2.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_isLevelPairingValue_of_isLevelPairingValue_pushPt_of_iso_pullback
@@ -147,13 +114,6 @@ include hφhom in
 
 theorem nsmul_comm (n : ℕ) : L.schemeNsmul n ≫ φ = φ ≫ LB.schemeNsmul n :=
   schemeNsmul_comp_eq_comp_schemeNsmul L LB φ hφ hφhom n
-
-include hφhom in
-
-theorem translation_comm (P : L.AlgPoints hc k) :
-    translation f L (RelativeGroupLaw.AlgPoints.toPoint P) ≫ φ =
-      φ ≫ translation g LB (CerednikDrinfeld.QM.mapPt φ hφ (RelativeGroupLaw.AlgPoints.toPoint P)) :=
-  translation_comp_eq_comp_translation L LB φ hφ hφhom _
 
 end CardFrame
 
@@ -437,124 +397,10 @@ theorem sig_pullback_hom {B : Scheme.{0}} (ψ : A ⟶ B) {TA nA : A ⟶ A} {TB n
   try simp only [Category.assoc]
   rw [c1, c2 M, c2 M₀, reassoc_of% n3, c3]
 
-theorem isConstScalar_sig_pullback (f : A ⟶ Spec (CommRingCat.of k)) (ψ : A ⟶ A) (hψ : ψ ≫ f = f)
-    {TA nA TB nB : A ⟶ A} (hxA : TA ≫ nA = nA) (hxB : TB ≫ nB = nB) (sN : nA ≫ ψ = ψ ≫ nB) (sT : TA ≫ ψ = ψ ≫ TB)
-    {M M₀ : A.Modules} (β : (Scheme.Modules.pullback nB).obj M ≅ (Scheme.Modules.pullback nB).obj M₀)
-    {c : k} (h : IsConstScalar f (sig hxB β).hom c) :
-    IsConstScalar f (sig hxA ((sq sN).app M ≪≫ (Scheme.Modules.pullback ψ).mapIso β ≪≫ ((sq sN).app M₀).symm)).hom c := by
-  rw [sig_pullback_hom ψ hxA hxB sN sT β]
-  exact isConstScalar_conj f ((sq sN).app M₀) (isConstScalar_pullback f f ψ hψ h)
-
-abbrev dd (F : A ⟶ A) (X Y : A.Modules) := Scheme.Modules.pullbackTensorObjIso F X Y
-
-theorem tr_app_tensor {T F : A ⟶ A} (hx : T ≫ F = F) (X Y : A.Modules) :
-    (tr hx).app (X ⊗ Y) =
-      (Scheme.Modules.pullback T).mapIso (dd F X Y) ≪≫ dd T _ _ ≪≫ ((tr hx).app X ⊗ᵢ (tr hx).app Y) ≪≫ (dd F X Y).symm := by
-  suffices H : ∀ (F' : A ⟶ A) (h : T ≫ F = F'), (D T F F' h).app (X ⊗ Y) =
-      (Scheme.Modules.pullback T).mapIso (dd F X Y) ≪≫ dd T _ _ ≪≫ ((D T F F' h).app X ⊗ᵢ (D T F F' h).app Y) ≪≫
-        (dd F' X Y).symm from H F hx
-  intro F' h
-  subst h
-  have e : D T F (T ≫ F) rfl = Scheme.Modules.pullbackComp T F := by
-    simp [D, Scheme.Modules.pullbackCongr]
-  rw [e]
-  exact Scheme.Modules.pullbackComp_app_tensorObj T F X Y
-
-theorem tr_hom_app_tensor {T F : A ⟶ A} (hx : T ≫ F = F) (X Y : A.Modules) :
-    (tr hx).hom.app (X ⊗ Y) =
-      (Scheme.Modules.pullback T).map (dd F X Y).hom ≫ (dd T _ _).hom ≫ ((tr hx).hom.app X ⊗ₘ (tr hx).hom.app Y) ≫
-        (dd F X Y).inv := by
-  have := congrArg Iso.hom (tr_app_tensor hx X Y)
-  simpa only [Iso.app_hom, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, tensorIso_hom] using this
-
-theorem tr_inv_app_tensor {T F : A ⟶ A} (hx : T ≫ F = F) (X Y : A.Modules) :
-    (tr hx).inv.app (X ⊗ Y) =
-      (dd F X Y).hom ≫ ((tr hx).inv.app X ⊗ₘ (tr hx).inv.app Y) ≫ (dd T _ _).inv ≫
-        (Scheme.Modules.pullback T).map (dd F X Y).inv := by
-  have := congrArg Iso.inv (tr_app_tensor hx X Y)
-  simpa only [Iso.app_inv, Iso.trans_inv, Functor.mapIso_inv, Iso.symm_inv, tensorIso_inv, Category.assoc] using this
-
-def tensorBeta (F : A ⟶ A) {M M₀ : A.Modules}
-    (β : (Scheme.Modules.pullback F).obj M ≅ (Scheme.Modules.pullback F).obj M₀) (K : A.Modules) :
-    (Scheme.Modules.pullback F).obj (M ⊗ K) ≅ (Scheme.Modules.pullback F).obj (M₀ ⊗ K) :=
-  dd F M K ≪≫ (β ⊗ᵢ Iso.refl _) ≪≫ (dd F M₀ K).symm
-
-theorem sig_tensor_hom {T F : A ⟶ A} (hx : T ≫ F = F) {M M₀ : A.Modules}
-    (β : (Scheme.Modules.pullback F).obj M ≅ (Scheme.Modules.pullback F).obj M₀) (K : A.Modules) :
-    (sig hx (tensorBeta F β K)).hom = (dd F M₀ K).hom ≫ ((sig hx β).hom ▷ _) ≫ (dd F M₀ K).inv := by
-  simp only [sig_hom, tensorBeta, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, tensorIso_hom,
-    tensorIso_inv, Iso.refl_hom, Iso.refl_inv, Functor.map_comp, Category.assoc,
-    tr_inv_app_tensor hx M K, tr_hom_app_tensor hx M₀ K]
-  dsimp only [Functor.comp_obj]
-  try simp only [Category.assoc]
-  try simp only [Iso.inv_hom_id_assoc, Iso.map_inv_hom_id_assoc]
-  have nat : (dd T ((Scheme.Modules.pullback F).obj M) ((Scheme.Modules.pullback F).obj K)).inv ≫
-      (Scheme.Modules.pullback T).map (β.hom ⊗ₘ 𝟙 _) ≫
-        (dd T ((Scheme.Modules.pullback F).obj M₀) ((Scheme.Modules.pullback F).obj K)).hom =
-      ((Scheme.Modules.pullback T).map β.hom ⊗ₘ 𝟙 _) := by
-    simp only [dd, Scheme.Modules.pullbackTensorObjIso, Iso.symm_inv, Iso.symm_hom, μIso_hom, μIso_inv]
-    rw [← reassoc_of% (μ_natural (Scheme.Modules.pullback T) β.hom
-      (𝟙 ((Scheme.Modules.pullback F).obj K)))]
-    simp
-  erw [reassoc_of% nat]
-  simp only [← tensorHom_id]
-  simp only [tensorHom_comp_tensorHom_assoc, Category.id_comp]
-  erw [Iso.inv_hom_id_app]
-
-theorem isConstScalar_sig_tensor (f : A ⟶ Spec (CommRingCat.of k)) {T F : A ⟶ A} (hx : T ≫ F = F) {M M₀ : A.Modules}
-    (β : (Scheme.Modules.pullback F).obj M ≅ (Scheme.Modules.pullback F).obj M₀) (K : A.Modules)
-    {c : k} (h : IsConstScalar f (sig hx β).hom c) :
-    IsConstScalar f (sig hx (tensorBeta F β K)).hom c := by
-  rw [sig_tensor_hom]
-  exact isConstScalar_conj f (dd F M₀ K)
-    (AlgebraicGeometry.RiemannForm.isConstScalar_whiskerRight_and_whiskerLeft_monoidalV2 k f _ c h _).1
-
 end LevelAdjoint29
 
 p2m_open "FermatProofs.S_AlgebraicGeometry_RiemannForm_isLevelPairingValue_of_isLevelPairingValue_pushPt_of_iso_pullback.LevelAdjoint29 FermatProofs.S_AlgebraicGeometry_RiemannForm_isLevelPairingValue_of_isLevelPairingValue_pushPt_of_iso_pullback.LevelPairingFunctoriality.Mod CategoryTheory.MonoidalCategory AlgebraicGeometry.Polarisation CerednikDrinfeld.QM"
 
-theorem solution
-    (k : Type) [Field k] [IsAlgClosed k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle k f)
-    (𝓛 : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛)
-    (ψ : A ⟶ A) (hψ : ψ ≫ f = f)
-    (hψhom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t f),
-      pushPt ψ hψ (L.mul t P Q) = L.mul t (pushPt ψ hψ P) (pushPt ψ hψ Q))
-    (n : ℕ) (hn : (n : k) ≠ 0) (P Q Q' : L.AlgPoints hc k) (hP : n • P = 0) (hQ : n • Q = 0) (hQ' : n • Q' = 0)
-    (hiso : Nonempty
-      ((Scheme.Modules.pullback (translation f L (RelativeGroupLaw.AlgPoints.toPoint Q'))).obj 𝓛 ⊗ Scheme.Modules.dual 𝓛 ≅
-        (Scheme.Modules.pullback ψ).obj
-          ((Scheme.Modules.pullback (translation f L (RelativeGroupLaw.AlgPoints.toPoint Q))).obj 𝓛 ⊗ Scheme.Modules.dual 𝓛)))
-    (c : k)
-    (h : IsLevelPairingValue f L 𝓛 n (pushPt ψ hψ (RelativeGroupLaw.AlgPoints.toPoint P)) (RelativeGroupLaw.AlgPoints.toPoint Q) c) :
-    IsLevelPairingValue f L 𝓛 n (RelativeGroupLaw.AlgPoints.toPoint P) (RelativeGroupLaw.AlgPoints.toPoint Q') c := by
-
-  have hxP : translation f L (RelativeGroupLaw.AlgPoints.toPoint P) ≫ L.schemeNsmul n = L.schemeNsmul n :=
-    LevelPairingFunctoriality.Geom.hxA L hc n P hP
-  have sN : L.schemeNsmul n ≫ ψ = ψ ≫ L.schemeNsmul n := LevelPairingFunctoriality.Geom.nsmul_comm L L ψ hψ hψhom n
-  have sP : translation f L (RelativeGroupLaw.AlgPoints.toPoint P) ≫ ψ =
-      ψ ≫ translation f L (pushPt ψ hψ (RelativeGroupLaw.AlgPoints.toPoint P)) :=
-    LevelPairingFunctoriality.Geom.translation_comm L hc L ψ hψ hψhom P
-  obtain ⟨hxB, βB, hσB⟩ := h
-  change IsConstScalar f (sig hxB βB).hom c at hσB
-
-  obtain ⟨e⟩ := (Scheme.Modules.IsInvertible.dual_monoidalV2 h𝓛).2
-  obtain ⟨ι⟩ := hiso
-
-  have h₁ := isConstScalar_sig_tensor f hxB βB (Scheme.Modules.dual 𝓛) hσB
-
-  have h₂ := isConstScalar_sig_conj f hxB (tensorBeta _ βB (Scheme.Modules.dual 𝓛)) (Iso.refl _) e.symm h₁
-
-  have h₃ := isConstScalar_sig_pullback f ψ hψ hxP hxB sN sP _ h₂
-
-  have h₄ := isConstScalar_sig_conj f hxP _ ι (Scheme.Modules.pullbackTensorUnitObjIso ψ).symm h₃
-
-  have h₅ := isConstScalar_sig_tensor f hxP _ 𝓛 h₄
-
-  have h₆ := isConstScalar_sig_conj f hxP _
-    ((ρ_ _).symm ≪≫ whiskerLeftIso _ ((β_ (Scheme.Modules.dual 𝓛) 𝓛) ≪≫ e).symm ≪≫ (α_ _ _ _).symm)
-    (λ_ 𝓛).symm h₅
-  exact ⟨hxP, _, h₆⟩
 end
 end S_AlgebraicGeometry_RiemannForm_isLevelPairingValue_of_isLevelPairingValue_pushPt_of_iso_pullback
 end FermatProofs

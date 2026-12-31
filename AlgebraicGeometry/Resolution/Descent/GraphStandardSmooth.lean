@@ -65,49 +65,6 @@ theorem isStandardSmooth_graphAway [Fintype τ] [DecidableEq τ] [Fintype σ]
   exact ⟨Unit ⊕ Fin (Fintype.card σ), Unit ⊕ Fin (Fintype.card τ), inferInstance, inferInstance,
     ⟨graphAwaySub f v hv⟩⟩
 
-theorem isStandardSmoothOfRelativeDimension_graphAway [Fintype τ] [DecidableEq τ] [Fintype σ]
-    (f : τ → MvPolynomial σ R) (v : τ → σ) (hv : Function.Injective v) (n : ℕ)
-    (hn : Nat.card σ = n + Nat.card τ) :
-    Algebra.IsStandardSmoothOfRelativeDimension n (MvPolynomial τ R) (GraphAway f v) := by
-  constructor
-  refine ⟨Unit ⊕ Fin (Fintype.card σ), Unit ⊕ Fin (Fintype.card τ), inferInstance, inferInstance,
-    graphAwaySub f v hv, ?_⟩
-  rw [Nat.card_eq_fintype_card (α := σ), Nat.card_eq_fintype_card (α := τ)] at hn
-  have h1 : Nat.card (Unit ⊕ Fin (Fintype.card σ)) = 1 + Fintype.card σ := by
-    rw [Nat.card_sum]
-    simp
-  have h2 : Nat.card (Unit ⊕ Fin (Fintype.card τ)) = 1 + Fintype.card τ := by
-    rw [Nat.card_sum]
-    simp
-  show Nat.card (Unit ⊕ Fin (Fintype.card σ)) - Nat.card (Unit ⊕ Fin (Fintype.card τ)) = n
-  rw [h1, h2]
-  omega
-
-theorem isStandardSmooth_algebraMap_graphAway [Fintype τ] [DecidableEq τ] [Fintype σ]
-    (f : τ → MvPolynomial σ R) (v : τ → σ) (hv : Function.Injective v) :
-    RingHom.IsStandardSmooth (algebraMap (MvPolynomial τ R) (GraphAway f v)) := by
-  have h : RingHom.toAlgebra (algebraMap (MvPolynomial τ R) (GraphAway f v))
-      = (inferInstance : Algebra (MvPolynomial τ R) (GraphAway f v)) :=
-    Algebra.algebra_ext _ _ (fun r => rfl)
-  show @Algebra.IsStandardSmooth _ _ _ _
-    (RingHom.toAlgebra (algebraMap (MvPolynomial τ R) (GraphAway f v)))
-  rw [h]
-  exact isStandardSmooth_graphAway f v hv
-
-theorem isStandardSmoothOfRelativeDimension_algebraMap_graphAway
-    [Fintype τ] [DecidableEq τ] [Fintype σ]
-    (f : τ → MvPolynomial σ R) (v : τ → σ) (hv : Function.Injective v) (n : ℕ)
-    (hn : Nat.card σ = n + Nat.card τ) :
-    RingHom.IsStandardSmoothOfRelativeDimension n
-      (algebraMap (MvPolynomial τ R) (GraphAway f v)) := by
-  have h : RingHom.toAlgebra (algebraMap (MvPolynomial τ R) (GraphAway f v))
-      = (inferInstance : Algebra (MvPolynomial τ R) (GraphAway f v)) :=
-    Algebra.algebra_ext _ _ (fun r => rfl)
-  show @Algebra.IsStandardSmoothOfRelativeDimension n _ _ _ _
-    (RingHom.toAlgebra (algebraMap (MvPolynomial τ R) (GraphAway f v)))
-  rw [h]
-  exact isStandardSmoothOfRelativeDimension_graphAway f v hv n hn
-
 end
 
 end Hironaka

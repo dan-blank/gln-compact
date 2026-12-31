@@ -129,20 +129,6 @@ def TunedSheafOrderStatement : Prop :=
     ∀ s : ℕ, 1 ≤ s →
       coSupport (tunedSheaf k p I m s) s = coSupport I m ∧ OrderLE (tunedSheaf k p I m s) s
 
-theorem TunedSheafOrderStatement.apply (h : TunedSheafOrderStatement.{u}) (k : Type u) [Field k]
-    [CharZero k] [IsNoetherianRing k] (X : Scheme.{u}) (p : X ⟶ Spec (CommRingCat.of k))
-    [AlgebraicGeometry.Smooth p] [LocallyOfFiniteType p] (I : X.IdealSheafData) (m : ℕ)
-    (hm : 1 ≤ m) (hmax : MaxOrderEq I m) (s : ℕ) (hs : 1 ≤ s) :
-    coSupport (tunedSheaf k p I m s) s = coSupport I m ∧ OrderLE (tunedSheaf k p I m s) s :=
-  h k X p I m hm hmax s hs
-
-theorem TunedSheafOrderStatement.coSupport_eq (h : TunedSheafOrderStatement.{u}) (k : Type u)
-    [Field k] [CharZero k] [IsNoetherianRing k] (X : Scheme.{u})
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] [LocallyOfFiniteType p]
-    (I : X.IdealSheafData) (m : ℕ) (hm : 1 ≤ m) (hmax : MaxOrderEq I m) (s : ℕ) (hs : 1 ≤ s) :
-    coSupport (tunedSheaf k p I m s) s = coSupport I m :=
-  (h k X p I m hm hmax s hs).1
-
 theorem TunedSheafOrderStatement.orderLE (h : TunedSheafOrderStatement.{u}) (k : Type u) [Field k]
     [CharZero k] [IsNoetherianRing k] (X : Scheme.{u}) (p : X ⟶ Spec (CommRingCat.of k))
     [AlgebraicGeometry.Smooth p] [LocallyOfFiniteType p] (I : X.IdealSheafData) (m : ℕ)

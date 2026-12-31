@@ -17,11 +17,6 @@ def archEntries (g : GL (Fin 2) (InfiniteAdeleRing F)) :
   fun i j => InfiniteAdeleRing.ringEquiv_mixedSpace F
     ((g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j)
 
-theorem archEntries_apply (g : GL (Fin 2) (InfiniteAdeleRing F)) (i j : Fin 2) :
-    archEntries F g i j = InfiniteAdeleRing.ringEquiv_mixedSpace F
-      ((g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j) :=
-  rfl
-
 variable [NumberField F]
 
 def IsArchTestFactor (fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ) : Prop :=

@@ -100,22 +100,6 @@ def kerEquiv (b : ℕ) :
     (LinearMap.ext fun x => Subtype.ext
       ((cochainEquiv p πZ K' hU b).symm_apply_apply x.1))
 
-theorem kerEquiv_apply_coe (b : ℕ)
-    (x : letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ); ↥(LinearMap.ker (relAltCechDifferential p πZ K' U b))) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    ((kerEquiv p πZ K' hU b x : LinearMap.ker ((restrictToPreimage p πZ K' hU).d (p ≫ πZ) b))
-        : (restrictToPreimage p πZ K' hU).cochain b)
-      = cochainEquiv p πZ K' hU b x.1 :=
-  rfl
-
-theorem kerEquiv_symm_apply_coe (b : ℕ)
-    (y : letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-      ↥(LinearMap.ker ((restrictToPreimage p πZ K' hU).d (p ≫ πZ) b))) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    (((kerEquiv p πZ K' hU b).symm y : LinearMap.ker (relAltCechDifferential p πZ K' U b)) : relAltC p πZ K' U b)
-      = (cochainEquiv p πZ K' hU b).symm y.1 :=
-  rfl
-
 def H0Equiv :
     (relHPresheaf p πZ K' 0).obj U ≃ₗ[R] (restrictToPreimage p πZ K' hU).H0 (p ≫ πZ) :=
   letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
@@ -205,17 +189,6 @@ p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "restrictToPreimage relAltH
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 attribute [local instance] MvPolynomial.gradedAlgebra
-
-section Local
-
-variable {R : Type u} [CommRing R]
-
-theorem res_res' {V : Scheme.{u}} {O₁ O₂ O₃ : V.Opens} (h12 : O₁ ≤ O₂) (h23 : O₂ ≤ O₃) (x : Γ(V, O₃)) :
-    (V.presheaf.map (homOfLE h12).op).hom ((V.presheaf.map (homOfLE h23).op).hom x)
-      = (V.presheaf.map (homOfLE (h12.trans h23)).op).hom x := by
-  rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]; rfl
-
-end Local
 
 section RelHPresheafChow
 

@@ -22,9 +22,6 @@ private theorem loc_mk_eq_zero_iff {A : Type u} [CommRing A] {M : Submonoid A} (
 noncomputable def affineBlowup (I : Ideal R) : Scheme.{u} :=
   AlgebraicGeometry.Proj (reesGrading I)
 
-theorem affineBlowup_eq (I : Ideal R) :
-    affineBlowup I = AlgebraicGeometry.Proj (reesGrading I) := rfl
-
 namespace AffineBlowup
 
 noncomputable def toSpec (I : Ideal R) :
@@ -129,11 +126,6 @@ theorem algebraMap_chart_eq (I : Ideal R) (a : ↥I) :
         (AffineBlowup.instAlgebraChart I a) =
       chartRingHom I a := rfl
 
-theorem algebraMap_chart_apply (I : Ideal R) (a : ↥I) (r : R) :
-    @algebraMap R (HomogeneousLocalization.Away (reesGrading I) (reesGen I a)) _ _
-        (AffineBlowup.instAlgebraChart I a) r =
-      chartRingHom I a r := rfl
-
 theorem affineBlowupChart_comp_toSpec (I : Ideal R) (a : ↥I) :
     affineBlowupChart I a ≫ AffineBlowup.toSpec I =
       AlgebraicGeometry.Spec.map
@@ -189,14 +181,6 @@ theorem chartRingHom_coe_eq_chartFrac_mul (I : Ideal R) (a b : ↥I) :
   push_cast [reesGen_coe_C_mul_X, reesDegZeroEquiv_coe_coe]
   ring
 
-theorem algebraMap_coe_eq_chartFrac_mul (I : Ideal R) (a b : ↥I) :
-    @algebraMap R (HomogeneousLocalization.Away (reesGrading I) (reesGen I a)) _ _
-        (AffineBlowup.instAlgebraChart I a) (b : R) =
-      chartFrac I a b *
-        @algebraMap R (HomogeneousLocalization.Away (reesGrading I) (reesGen I a)) _ _
-          (AffineBlowup.instAlgebraChart I a) (a : R) :=
-  chartRingHom_coe_eq_chartFrac_mul I a b
-
 theorem map_ideal_chartRingHom (I : Ideal R) (a : ↥I) :
     Ideal.map (chartRingHom I a) I = Ideal.span {chartRingHom I a (a : R)} := by
   apply le_antisymm
@@ -206,15 +190,6 @@ theorem map_ideal_chartRingHom (I : Ideal R) (a : ↥I) :
     exact ⟨chartFrac I a ⟨x, hx⟩, (chartRingHom_coe_eq_chartFrac_mul I a ⟨x, hx⟩).symm⟩
   · rw [Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mem_map_of_mem _ a.2
-
-theorem map_ideal_algebraMap (I : Ideal R) (a : ↥I) :
-    Ideal.map
-        (@algebraMap R (HomogeneousLocalization.Away (reesGrading I) (reesGen I a)) _ _
-          (AffineBlowup.instAlgebraChart I a)) I =
-      Ideal.span
-        {@algebraMap R (HomogeneousLocalization.Away (reesGrading I) (reesGen I a)) _ _
-          (AffineBlowup.instAlgebraChart I a) (a : R)} :=
-  map_ideal_chartRingHom I a
 
 theorem chartRingHom_mem_nonZeroDivisors (I : Ideal R) (a : ↥I) :
     chartRingHom I a (a : R) ∈
@@ -241,11 +216,5 @@ theorem chartRingHom_mem_nonZeroDivisors (I : Ideal R) (a : ↥I) :
     exact ⟨⟨reesGen I a ^ (m + 1), Submonoid.pow_mem _ (Submonoid.mem_powers _) (m + 1)⟩, hP⟩
   rw [mem_nonZeroDivisors_iff]
   exact ⟨key, fun z hz => key z ((mul_comm (chartRingHom I a (a : R)) z).trans hz)⟩
-
-theorem algebraMap_mem_nonZeroDivisors (I : Ideal R) (a : ↥I) :
-    @algebraMap R (HomogeneousLocalization.Away (reesGrading I) (reesGen I a)) _ _
-        (AffineBlowup.instAlgebraChart I a) (a : R) ∈
-      nonZeroDivisors (HomogeneousLocalization.Away (reesGrading I) (reesGen I a)) :=
-  chartRingHom_mem_nonZeroDivisors I a
 
 end Hironaka

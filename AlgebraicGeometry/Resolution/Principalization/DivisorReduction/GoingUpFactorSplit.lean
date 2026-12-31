@@ -11,38 +11,6 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 namespace Hironaka
 
-private theorem exists_point_primeIdealOf_eq {X : Scheme.{u}} (V : X.affineOpens)
-    (q : PrimeSpectrum Γ(X, V.1)) :
-    ∃ (y : ↥X) (hy : y ∈ V.1), V.2.primeIdealOf ⟨y, hy⟩ = q := by
-  have hV : IsAffineOpen V.1 := V.2
-  have hyV : hV.fromSpec.base q ∈ V.1 := by
-    have hmem : hV.fromSpec.base q ∈ Set.range (hV.fromSpec.base) := Set.mem_range_self q
-    rw [hV.range_fromSpec] at hmem
-    exact hmem
-  refine ⟨_, hyV, ?_⟩
-  exact hV.fromSpec.isOpenEmbedding.injective (hV.fromSpec_primeIdealOf ⟨_, hyV⟩)
-
-theorem ideal_eq_top_of_forall_not_mem_support {X : Scheme.{u}} (Z : X.IdealSheafData)
-    (V : X.affineOpens) (h : ∀ y : ↥X, y ∈ V.1 → y ∉ Z.support) :
-    Z.ideal V = ⊤ := by
-  by_contra hne
-  obtain ⟨m, hm, hJm⟩ := Ideal.exists_le_maximal (Z.ideal V) hne
-  have hmp : m.IsPrime := hm.isPrime
-  obtain ⟨y, hyV, hqeq⟩ := exists_point_primeIdealOf_eq V ⟨m, hmp⟩
-  let _ : Algebra Γ(X, V.1) (X.presheaf.stalk y) :=
-    (X.presheaf.germ V.1 y hyV).hom.toAlgebra
-  have hloc0 := V.2.isLocalization_stalk (⟨y, hyV⟩ : V.1)
-  rw [hqeq] at hloc0
-  have hloc : IsLocalization m.primeCompl (X.presheaf.stalk y) := hloc0
-  refine h _ hyV ?_
-  rw [mem_support_iff_stalkIdeal_le_maximalIdeal, stalkIdeal_eq_map_germ Z y V hyV]
-  refine le_trans (Ideal.map_mono hJm) ?_
-  rw [Ideal.map_le_iff_le_comap]
-  intro f hf
-  rw [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  exact (IsLocalization.AtPrime.isUnit_to_map_iff _ m f).mp hu hf
-
 private theorem exists_affineOpen_ideal_eq_top_of_not_mem_support {X : Scheme.{u}}
     (I : X.IdealSheafData) (y : ↥X) (hy : y ∉ I.support) :
     ∃ V : X.affineOpens, y ∈ V.1 ∧ I.ideal V = ⊤ := by

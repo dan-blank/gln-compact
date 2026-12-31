@@ -179,22 +179,10 @@ variable {S S' : Scheme.{u}} (s : S' ⟶ S) (G : (Over S)ᵒᵖ ⥤ Type (u + 1)
   (hX' : ((Over.map s).op ⋙ G).RepresentableBy (Over.mk x'))
   {X : Scheme.{u}} (f : X ⟶ S) (e : pullback f s ≅ X') (he : e.hom ≫ x' = pullback.snd f s)
 
-noncomputable def cover : (Over.map s).obj (Over.mk (pullback.snd f s)) ⟶ Over.mk f :=
-  Over.homMk (pullback.fst f s) pullback.condition
-
 noncomputable def eOver : Over.mk (pullback.snd f s) ≅ Over.mk x' := Over.isoMk e he
-
-noncomputable def univBC : G.obj (op ((Over.map s).obj (Over.mk (pullback.snd f s)))) :=
-  G.map ((Over.map s).map (eOver s x' f e he).hom).op (univ s G x' hX')
-
-theorem hom_mk_w {T : Over S} (m : T ⟶ Over.mk f) : m.left ≫ f = T.hom := Over.w m
 
 noncomputable def bc {T : Over S} (m : T ⟶ Over.mk f) : (Over.pullback s).obj T ⟶ Over.mk x' :=
   (Over.pullback s).map m ≫ (eOver s x' f e he).hom
-
-theorem left_eq_pullback_lift_comp {T : Over S} (m : T ⟶ Over.mk f) :
-    (bc s x' f e he m).left = pullback.lift (pullback.fst T.hom s ≫ m.left) (pullback.snd T.hom s)
-      (by rw [Category.assoc, hom_mk_w]; exact pullback.condition) ≫ e.hom := rfl
 
 end rep
 

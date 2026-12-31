@@ -403,18 +403,6 @@ theorem boundaryEquiv_lowerBdryTop (T : MarkedTriple.{u}) (j : ℕ) (hj : j < T.
           MarkedTriple.nontrivialPart
             (List.map (fun D : T.scheme.IdealSheafData => D.comap h) l)) hCeq.symm))
 
-theorem preIdeal_withBoundary_comap (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hfacts : DivisorRedStepFacts hres blowupOfNoetherianIsNoetherian) (j : ℕ)
-    (T : MarkedTriple.{u}) (hV : T.Valid) (Y : Scheme.{u})
-    (q : Y ⟶ Spec (CommRingCat.of T.base)) (h : Y ⟶ T.scheme) [AlgebraicGeometry.Smooth h]
-    (hq : h ≫ T.structMap = q) (E' : List Y.IdealSheafData)
-    (htake : List.take (j + 1) E' = List.take (j + 1) (T.pullbackAlong Y q h).boundary)
-    (hV' : (T.pullbackAlong Y q h).Valid) (hj : j < T.boundary.length) (hjE : j < E'.length)
-    (hj' : j < (T.pullbackAlong Y q h).boundary.length) :
-    preIdeal ((T.pullbackAlong Y q h).withBoundary E') j hjE = (preIdeal T j hj).comap h :=
-  (preIdeal_withBoundary T j Y q h E' hjE hj' htake).trans
-    (hfacts.preIdeal_pullbackAlong T hV Y q h hq hV' j hj hj')
-
 theorem isBlowup_id_comap_preIdeal (hres : BlowupRestrictsToClosedSubscheme.{u})
     (hfacts : DivisorRedStepFacts hres blowupOfNoetherianIsNoetherian) (j : ℕ)
     (T : MarkedTriple.{u}) (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base))

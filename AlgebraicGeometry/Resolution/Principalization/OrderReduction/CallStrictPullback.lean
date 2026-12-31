@@ -47,11 +47,6 @@ namespace MarkedBlowupData
 variable {k : Type u} [Field k] {X : Scheme.{u}} {p : X ⟶ Spec (CommRingCat.of k)}
   {I : X.IdealSheafData} {m : ℕ} {E : List X.IdealSheafData}
 
-theorem proj_congr_index (u : MarkedBlowupData p I m E) {i j : ℕ} (h : i = j) :
-    u.proj i = eqToHom (congrArg (fun n => u.obj n) h) ≫ u.proj j := by
-  subst h
-  simp
-
 theorem ideal_congr_index (u : MarkedBlowupData p I m E) {i j : ℕ} (h : i = j) :
     u.ideal i = (u.ideal j).comap (eqToHom (congrArg (fun n => u.obj n) h)) := by
   subst h
@@ -72,13 +67,6 @@ theorem IsStrictPullbackSeq.of_eq {X' X : Scheme.{u}} {φ : X' ⟶ X} {B₁ B₂
   subst h₂
   exact hh
 
-theorem StrictPullbackSeq.nonempty_of_eq {X' X : Scheme.{u}} {g : X' ⟶ X}
-    {t t' : BlowupSeq X'} {s s' : BlowupSeq X} (h₁ : t = t') (h₂ : s = s')
-    (h : Nonempty (StrictPullbackSeq g t s)) : Nonempty (StrictPullbackSeq g t' s') := by
-  subst h₁
-  subst h₂
-  exact h
-
 namespace CallStep
 
 @[reducible] noncomputable def pbTriple (S : MarkedTriple.{u}) {Y : Scheme.{u}}
@@ -90,10 +78,6 @@ variable (S : MarkedTriple.{u}) {Y : Scheme.{u}} (g : Y ⟶ S.scheme)
   (t : MarkedBlowupData (pbTriple S g).structMap (pbTriple S g).ideal (pbTriple S g).mult
       (pbTriple S g).boundary)
   (D : StrictPullbackSeq g t.toMarkedSeq.toBlowupSeq s.toMarkedSeq.toBlowupSeq)
-
-include D in
-theorem pbLength_eq : t.length = s.length :=
-  D.length_eq
 
 noncomputable def pbTopMap : t.obj t.length ⟶ s.obj s.length :=
   D.topMap

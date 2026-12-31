@@ -112,38 +112,4 @@ theorem isRegularLocalRing_localization_atPrime_etale (k : Type u) [Field k] (m 
     IsRegularLocalRing (Localization.AtPrime q) :=
   isRegularLocalRing_of_isLocalization_etale k m S q (Localization.AtPrime q)
 
-theorem ringKrullDim_eq_of_isLocalization_etale (k : Type u) [Field k] (m : ℕ) (S : Type u)
-    [CommRing S] [Algebra (EtaleChartPolyRing k m) S] [Algebra.Etale (EtaleChartPolyRing k m) S]
-    (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A] [Algebra S A]
-    [IsLocalization q.primeCompl A] :
-    ringKrullDim A =
-      ringKrullDim
-        (Localization.AtPrime (q.comap (algebraMap (EtaleChartPolyRing k m) S))) :=
-  (regular_and_dim_of_etale (EtaleChartPolyRing k m) S
-    (by intro p hp; exact isRegularLocalRing_localization_etaleChartPolyRing k m p hp) q A).2
-
-theorem ringKrullDim_localization_atPrime_etale (k : Type u) [Field k] (m : ℕ) (S : Type u)
-    [CommRing S] [Algebra (EtaleChartPolyRing k m) S] [Algebra.Etale (EtaleChartPolyRing k m) S]
-    (q : Ideal S) [q.IsPrime] :
-    ringKrullDim (Localization.AtPrime q) =
-      ringKrullDim
-        (Localization.AtPrime (q.comap (algebraMap (EtaleChartPolyRing k m) S))) :=
-  ringKrullDim_eq_of_isLocalization_etale k m S q (Localization.AtPrime q)
-
-theorem isRegularLocalRing_localization_atPrime_liesOver (k : Type u) [Field k] (m : ℕ)
-    (S : Type u) [CommRing S] [Algebra (EtaleChartPolyRing k m) S]
-    [Algebra.Etale (EtaleChartPolyRing k m) S] (p : Ideal (EtaleChartPolyRing k m))
-    [p.IsPrime] (q : Ideal S) [q.IsPrime] [q.LiesOver p] :
-    IsRegularLocalRing (Localization.AtPrime q) :=
-  isRegularLocalRing_localization_atPrime_etale k m S q
-
-theorem ringKrullDim_localization_atPrime_liesOver (k : Type u) [Field k] (m : ℕ)
-    (S : Type u) [CommRing S] [Algebra (EtaleChartPolyRing k m) S]
-    [Algebra.Etale (EtaleChartPolyRing k m) S] (p : Ideal (EtaleChartPolyRing k m))
-    [p.IsPrime] (q : Ideal S) [q.IsPrime] [q.LiesOver p] :
-    ringKrullDim (Localization.AtPrime q) = ringKrullDim (Localization.AtPrime p) := by
-  have h : p = q.comap (algebraMap (EtaleChartPolyRing k m) S) := ‹q.LiesOver p›.over
-  subst h
-  exact ringKrullDim_localization_atPrime_etale k m S q
-
 end Hironaka

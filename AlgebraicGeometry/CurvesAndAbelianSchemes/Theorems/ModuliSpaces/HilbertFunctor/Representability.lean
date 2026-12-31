@@ -656,9 +656,6 @@ def algHomOfSpec {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R
 @[scoped simp] theorem algHomOfSpec_toRingHom {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (ψ : A →+* B) (h) : (algHomOfSpec (R := R) ψ h).toRingHom = ψ := rfl
 
-theorem algHomOfSpec_apply {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
-    (ψ : A →+* B) (h) (x : A) : algHomOfSpec (R := R) ψ h x = ψ x := rfl
-
 end Generalities
 
 section Setting
@@ -773,10 +770,6 @@ theorem isAffineOpen_specBasicOpen (A : Type) [CommRing A] (a : A) : IsAffineOpe
 
 noncomputable def θ' (A : Type) [CommRing A] (a : A) : CommRingCat.of A ⟶ Γ(Spec (CommRingCat.of A), Da A a) :=
   (Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ (Spec (CommRingCat.of A)).presheaf.map (homOfLE le_top).op
-
-theorem θ'_apply (A : Type) [CommRing A] (a : A) (x : A) :
-    (θ' A a).hom x = ((Spec (CommRingCat.of A)).presheaf.map (homOfLE le_top).op).hom
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom x) := rfl
 
 @[reducible] noncomputable def algL (A : Type) [CommRing A] [Algebra R A] (a : A) :
     Algebra R Γ(Spec (CommRingCat.of A), Da A a) :=
@@ -1085,12 +1078,6 @@ theorem finite_homogeneousSubmodule (R : Type) [CommRing R] (d : ℕ) :
 
 scoped instance finite_formsOfDegree : Module.Finite R₀ (Sm R₀ n m) := finite_homogeneousSubmodule R₀ m
 
-private theorem _root_.HilbertRepresentabilityGotzmann.finite_piece (R : Type) [CommRing R] (J : Ideal (MvPolynomial (Fin (n + 1)) R)) (d : ℕ) :
-    Module.Finite R (piece J d) := by
-  have := finite_homogeneousSubmodule (n := n) R d
-  exact Module.Finite.quotient R _
-
-p2m_export "HilbertRepresentabilityGotzmann" "finite_piece"
 theorem degree_eq_of_mem_support {R : Type} [CommRing R] {p : MvPolynomial (Fin (n + 1)) R} {d : ℕ}
     (hp : p.IsHomogeneous d) {s : Fin (n + 1) →₀ ℕ} (hs : s ∈ p.support) : s.degree = d := by
   have h := hp (mem_support_iff.mp hs)
@@ -1478,10 +1465,6 @@ noncomputable def equivW (hgen : ∀ P : Point A n h, P.I = Ideal.span {p | p �
   right_inv N := by
     apply Subtype.ext
     exact grOf_eq_of_I_eq h A _ _ (hpers N.1 N.2).choose_spec
-
-theorem equivW_apply (hgen : ∀ P : Point A n h, P.I = Ideal.span {p | p ∈ P.I ∧ p.IsHomogeneous m})
-    (hpers : ∀ N : FG R₀ n m h A, W h A N → ∃ P : Point A n h, P.I = idealOf A N.toSubmodule) (P : Point A n h) :
-    (equivW R₀ m h A hgen hpers P).1 = grOf R₀ m h A P := rfl
 
 end Points
 

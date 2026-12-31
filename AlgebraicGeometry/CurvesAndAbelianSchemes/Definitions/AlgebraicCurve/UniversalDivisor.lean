@@ -112,32 +112,6 @@ noncomputable def RelEffDivisor.pullbackAlong {C : Scheme.{u}}
     rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_comap_snd UniversalDivisor.I φ hφ) s]
     exact UniversalDivisor.finrank_eq (φ s)
 
-theorem pullsBack_pullbackAlong {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)}
-    {r : ℕ} {SymmetricPowerScheme : Scheme.{u}} {csym : SymmetricPowerScheme ⟶ Spec (CommRingCat.of k)}
-    (UniversalDivisor : RelEffDivisor C c r SymmetricPowerScheme csym)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (φ : T ⟶ SymmetricPowerScheme)
-    (hφ : φ ≫ csym = t) :
-    PullsBack UniversalDivisor φ hφ (UniversalDivisor.pullbackAlong φ hφ) := rfl
-
-lemma PullsBack.eq_pullbackAlong {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)}
-    {r : ℕ} {SymmetricPowerScheme : Scheme.{u}} {csym : SymmetricPowerScheme ⟶ Spec (CommRingCat.of k)}
-    {UniversalDivisor : RelEffDivisor C c r SymmetricPowerScheme csym}
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {φ : T ⟶ SymmetricPowerScheme}
-    {hφ : φ ≫ csym = t} {D' : RelEffDivisor C c r T t} (h : PullsBack UniversalDivisor φ hφ D') :
-    D' = UniversalDivisor.pullbackAlong φ hφ :=
-  RelEffDivisor.ext h.symm
-
-lemma PullsBack.isPullback {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)} {r : ℕ}
-    {SymmetricPowerScheme : Scheme.{u}} {csym : SymmetricPowerScheme ⟶ Spec (CommRingCat.of k)}
-    {UniversalDivisor : RelEffDivisor C c r SymmetricPowerScheme csym}
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {φ : T ⟶ SymmetricPowerScheme}
-    {hφ : φ ≫ csym = t} {D' : RelEffDivisor C c r T t} (h : PullsBack UniversalDivisor φ hφ D') :
-    ∃ ψ : D'.I.subscheme ⟶ UniversalDivisor.I.subscheme,
-      IsPullback ψ (D'.I.subschemeι ≫ pullback.snd c t)
-        (UniversalDivisor.I.subschemeι ≫ pullback.snd c csym) φ := by
-  obtain rfl := h.eq_pullbackAlong
-  exact ⟨_, isPullback_comap_snd UniversalDivisor.I φ hφ⟩
-
 structure UnivDivisorPack (C : Scheme.{u}) (c : C ⟶ Spec (CommRingCat.of k)) (r : ℕ)
     (SymmetricPowerScheme : Scheme.{u}) (csym : SymmetricPowerScheme ⟶ Spec (CommRingCat.of k)) where
   UniversalDivisor : RelEffDivisor C c r SymmetricPowerScheme csym

@@ -272,12 +272,6 @@ theorem smoothDivisorSmoothPullback : SmoothDivisorSmoothPullback.{u} := by
 theorem smoothAdmissiblePullback : StepTwoBaseChange₂.SmoothAdmissiblePullback.{u} :=
   smoothAdmissiblePullback_of_smoothDivisorPullback smoothDivisorSmoothPullback.{u}
 
-theorem etaleAdmissibleStability : EtaleAdmissibleStability.{u} := by
-  unfold EtaleAdmissibleStability
-  intros
-  apply Hironaka.IsAdmissibleHypersurface.comap_of_etale
-  assumption
-
 private theorem isMaxContactInvariant_tuned (htf : TuningFacts.{u})
     (k : Type u) [Field k] [CharZero k] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
@@ -1030,12 +1024,3 @@ theorem isOrderRedSpec_kollar_of_inputs
     rfl
   rw [heq]
   exact h
-
-theorem isOrderRedSpec_kollar
-    (hres : BlowupRestrictsToClosedSubscheme.{u}) :
-    ∀ (n : ℕ) (A : ℕ → Principalization.{u}) (L L' : Principalization.{u}),
-      IsMaxOrderRedSpec (fun d => d < n) L L' →
-      (∀ j : ℕ, IsDivisorRedSpec (fun d => d ≤ n) j (A j) L) →
-      IsDivisorShiftSpec (fun d => d ≤ n) A →
-      IsOrderRedSpec (fun d => d ≤ n) ((kollarRules hres).orderFamily A) L :=
-  isOrderRedSpec_kollar_of_inputs hres

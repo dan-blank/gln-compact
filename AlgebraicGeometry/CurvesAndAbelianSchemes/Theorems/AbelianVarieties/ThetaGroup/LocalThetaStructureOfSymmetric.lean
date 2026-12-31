@@ -381,31 +381,13 @@ variable (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
         ⟨Q.1 ≫ u, by rw [Category.assoc, hu, ← Category.assoc, Q.2]⟩).1)
 
 open FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux (pushAlong)
-include hom in
-theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.mul t' P Q) = L.mul (t' ≫ ψ) (pushAlong ψ u hu t' P) (pushAlong ψ u hu t' Q) :=
-  Subtype.ext (hom T t' P Q)
-
 open FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux (pushHom)
-include hom in
-theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := by
-  let := L'.pointGroup t'
-  let := L.pointGroup (t' ≫ ψ)
-  exact map_one (pushHom L L' ψ u hu hom t')
-
 include hom in
 theorem pushAlong_inv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') :
     pushAlong ψ u hu t' (L'.inv t' P) = L.inv (t' ≫ ψ) (pushAlong ψ u hu t' P) := by
   let := L'.pointGroup t'
   let := L.pointGroup (t' ≫ ψ)
   exact map_inv (pushHom L L' ψ u hu hom t') P
-
-include hom in
-
-theorem one_val_comp {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    (L'.one t').1 ≫ u = (L.one (t' ≫ ψ)).1 :=
-  congrArg Subtype.val (pushAlong_one L L' ψ u hu hom t')
 
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing.SmoothDimOverLocalRing (inv_natural)
 include hom in
@@ -419,22 +401,6 @@ theorem negMor_comp : negMor f' L' ≫ u = u ≫ negMor f L := by
     rw [inv_natural]
   rw [h1, h2]
   exact inv_val_congr L hu.symm _ _ (by simp [idPt])
-
-include hom in
-
-theorem mul_self_eq_one_iff (hP : IsPullback u f' f ψ) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S'))
-    (x' : SchemeHomOver t' f') :
-    L'.mul t' x' x' = L'.one t' ↔
-      L.mul (t' ≫ ψ) (pushAlong ψ u hu t' x') (pushAlong ψ u hu t' x') = L.one (t' ≫ ψ) := by
-  constructor
-  · intro h
-    rw [← pushAlong_mul L L' ψ u hu hom, h, pushAlong_one L L' ψ u hu hom]
-  · intro h
-    apply Subtype.ext
-    apply hP.hom_ext
-    · rw [one_val_comp L L' ψ u hu hom t']
-      exact (hom T t' x' x').trans (congrArg Subtype.val h)
-    · rw [(L'.mul t' x' x').2, (L'.one t').2]
 
 open FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux (locIsoOnBase_of_iso)
 include hom in
@@ -507,32 +473,11 @@ variable (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
 
 open FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux (pushAlong)
 include hom in
-theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.mul t' P Q) = L.mul (t' ≫ ψ) (pushAlong ψ u hu t' P) (pushAlong ψ u hu t' Q) :=
-  Subtype.ext (hom T t' P Q)
-
-include hom in
 theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) :=
   _root_.FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_nonempty_iso_of_pullback_iso_of_sliceAt_one_of_isPullback_of_ker_mul_self_of_isNoetherianRing.SymmetricBundlePullbackTransport.pushAlong_one L L' ψ u hu hom t'
 
 open FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux (one_val_comp)
-include hom in
-
-theorem mul_self_eq_one_iff (hP : IsPullback u f' f ψ) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S'))
-    (x' : SchemeHomOver t' f') :
-    L'.mul t' x' x' = L'.one t' ↔
-      L.mul (t' ≫ ψ) (pushAlong ψ u hu t' x') (pushAlong ψ u hu t' x') = L.one (t' ≫ ψ) := by
-  constructor
-  · intro h
-    rw [← pushAlong_mul L L' ψ u hu hom, h, pushAlong_one L L' ψ u hu hom]
-  · intro h
-    apply Subtype.ext
-    apply hP.hom_ext
-    · rw [one_val_comp L L' ψ u hu hom t']
-      exact (hom T t' x' x').trans (congrArg Subtype.val h)
-    · rw [(L'.mul t' x' x').2, (L'.one t').2]
-
 end Hom
 
 end MumfordBundleBaseChange
@@ -688,11 +633,6 @@ variable (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
 
 open FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux (pushAlong)
 include hom in
-theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.mul t' P Q) = L.mul (t' ≫ ψ) (pushAlong ψ u hu t' P) (pushAlong ψ u hu t' Q) :=
-  Subtype.ext (hom T t' P Q)
-
-include hom in
 
 theorem locIso_sliceAt_iff (hP : IsPullback u f' f ψ) (𝓛 : A.Modules) (hinv : Scheme.Modules.IsInvertible 𝓛)
     {R : Type u} [CommRing R] (t' : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S')) (x' : SchemeHomOver t' f') :
@@ -706,22 +646,6 @@ theorem locIso_sliceAt_iff (hP : IsPullback u f' f ψ) (𝓛 : A.Modules) (hinv 
 
 open FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux (one_val_comp)
 open FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_isOfType_of_isPullback.MumfordBundleBaseChange (pushAlong_one)
-include hom in
-
-theorem mul_self_eq_one_iff (hP : IsPullback u f' f ψ) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S'))
-    (x' : SchemeHomOver t' f') :
-    L'.mul t' x' x' = L'.one t' ↔
-      L.mul (t' ≫ ψ) (pushAlong ψ u hu t' x') (pushAlong ψ u hu t' x') = L.one (t' ≫ ψ) := by
-  constructor
-  · intro h
-    rw [← pushAlong_mul L L' ψ u hu hom, h, pushAlong_one L L' ψ u hu hom]
-  · intro h
-    apply Subtype.ext
-    apply hP.hom_ext
-    · rw [one_val_comp L L' ψ u hu hom t']
-      exact (hom T t' x' x').trans (congrArg Subtype.val h)
-    · rw [(L'.mul t' x' x').2, (L'.one t').2]
-
 end Hom
 
 end MumfordBundleBaseChange

@@ -186,15 +186,6 @@ theorem map_derivIdeal [Fintype ι] (φ : S →ₐ[k] S')
     (map_derivIdeal_le (k := k) (L := L) (ι := ι) (S := S) (S' := S') φ hφ J)
     (derivIdeal_map_le (k := k) (L := L) (ι := ι) (S := S) (S' := S') φ hφ J)
 
-theorem map_derivIdealIter [Fintype ι] (φ : S →ₐ[k] S')
-    (hφ : ∀ i : ι, φ (coord k ι S i) = coord L ι S' i) (r : ℕ) (J : Ideal S) :
-    Ideal.map φ (derivIdealIter k r J) = derivIdealIter L r (Ideal.map φ J) := by
-  induction r with
-  | zero => rfl
-  | succ r ih =>
-      rw [derivIdealIter_succ, derivIdealIter_succ, ← ih,
-        BaseChangeCoord.map_derivIdeal (k := k) (L := L) (ι := ι) (S := S) (S' := S') φ hφ]
-
 end
 
 end BaseChangeCoord

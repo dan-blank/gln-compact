@@ -30,17 +30,9 @@ def orderFamily (B : AlgorithmRules.{u}) (D : ℕ → Principalization.{u}) :
     Principalization.{u} :=
   fun T => B.orderRed T (fun S _ j => D j S)
 
-theorem orderFamily_apply (B : AlgorithmRules.{u}) (D : ℕ → Principalization.{u})
-    (T : MarkedTriple.{u}) :
-    B.orderFamily D T = B.orderRed T (fun S _ j => D j S) := rfl
-
 def maxOrderFamily (B : AlgorithmRules.{u}) (A : Principalization.{u}) :
     Principalization.{u} :=
   fun T => B.maxOrderRed T (fun S _ => A S)
-
-theorem maxOrderFamily_apply (B : AlgorithmRules.{u}) (A : Principalization.{u})
-    (T : MarkedTriple.{u}) :
-    B.maxOrderFamily A T = B.maxOrderRed T (fun S _ => A S) := rfl
 
 def step (B : AlgorithmRules.{u}) (L : LevelData.{u}) : LevelData.{u} where
   maxOrderRed := B.maxOrderFamily (B.orderFamily (fun j => B.divisorFamily L.maxOrderRed j))
@@ -62,20 +54,8 @@ def stageOut (B : AlgorithmRules.{u}) (n : ℕ) : LevelData.{u} := B.step (B.sta
 @[simp] theorem stageIn_zero (B : AlgorithmRules.{u}) :
     B.stageIn 0 = trivialLevelData.{u} := rfl
 
-theorem stageOut_eq (B : AlgorithmRules.{u}) (n : ℕ) :
-    B.stageOut n = B.step (B.stageIn n) := rfl
-
 @[simp] theorem stageIn_succ (B : AlgorithmRules.{u}) (n : ℕ) :
     B.stageIn (n + 1) = B.stageOut n := rfl
-
-def stageDivisor (B : AlgorithmRules.{u}) (n : ℕ) (j : ℕ) : Principalization.{u} :=
-  B.divisorFamily (B.stageIn n).maxOrderRed j
-
-theorem stageOut_orderRed_eq (B : AlgorithmRules.{u}) (n : ℕ) :
-    (B.stageOut n).orderRed = B.orderFamily (fun j => B.stageDivisor n j) := rfl
-
-theorem stageOut_maxOrderRed_eq (B : AlgorithmRules.{u}) (n : ℕ) :
-    (B.stageOut n).maxOrderRed = B.maxOrderFamily (B.stageOut n).orderRed := rfl
 
 structure Correct (B : AlgorithmRules.{u}) : Prop where
   divisorSpec : ∀ (n : ℕ) (L O : Principalization.{u}),
@@ -194,17 +174,6 @@ theorem stageOut_maxOrderRed_eq_dim (B : AlgorithmRules.{u}) (T : MarkedTriple.{
     (hT : T.dim ≤ N) :
     (B.stageOut N).maxOrderRed T = (B.stageOut T.dim).maxOrderRed T :=
   stageOut_maxOrderRed_stable B hT T le_rfl
-
-theorem stageOut_orderRed_stable (B : AlgorithmRules.{u}) {n N : ℕ} (hnN : n ≤ N)
-    (T : MarkedTriple.{u}) (hT : T.dim ≤ n) :
-    (B.stageOut N).orderRed T = (B.stageOut n).orderRed T :=
-  (stageIn_stable B n T hT (n + 1) (N + 1) (Nat.lt_succ_self n)
-    (Nat.succ_le_succ hnN)).2.symm
-
-theorem stageOut_orderRed_eq_dim (B : AlgorithmRules.{u}) (T : MarkedTriple.{u}) {N : ℕ}
-    (hT : T.dim ≤ N) :
-    (B.stageOut N).orderRed T = (B.stageOut T.dim).orderRed T :=
-  stageOut_orderRed_stable B hT T le_rfl
 
 end AlgorithmRules
 

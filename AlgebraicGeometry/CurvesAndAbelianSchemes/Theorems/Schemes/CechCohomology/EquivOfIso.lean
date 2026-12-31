@@ -57,9 +57,6 @@ def H0Equiv : F.H0 K ≃ₗ[R] G.H0 K :=
 def kerEquiv (i : ℕ) : LinearMap.ker (F.d K (i + 1)) ≃ₗ[R] LinearMap.ker (G.d K (i + 1)) :=
   (cochainEquiv φ K (i + 1)).ofSubmodules _ _ (map_ker φ K (i + 1))
 
-theorem kerEquiv_apply_coe (i : ℕ) (x : LinearMap.ker (F.d K (i + 1))) :
-    ((kerEquiv φ K i x : LinearMap.ker (G.d K (i + 1))) : G.cochain K (i + 1)) = cochainEquiv φ K (i + 1) x := rfl
-
 theorem map_boundaries (i : ℕ) :
     Submodule.map (kerEquiv φ K i).toLinearMap
         ((LinearMap.range (F.d K i)).comap (LinearMap.ker (F.d K (i + 1))).subtype)

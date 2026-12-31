@@ -301,12 +301,6 @@ lemma exteriorRes_exteriorProduct {W W' : X.Opens} (h : W' ≤ W) (m : Fin d →
   PresheafOfModules.exteriorPower_map_ιMulti d f.kaehlerPresheaf (homOfLE h).op m
 
 open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen.TopDifferentialsSectionsAffine (preK)
-lemma extendedMap_comp {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂)
-    (s : ⋀[Γ(X, W₁)]^d (f.kaehlerPresheaf.obj (op W₁))) :
-    emap f d h₃₂ (emap f d h₂₁ s) = emap f d (h₃₂.trans h₂₁) s := by
-  change _ = (preK f d).map ((homOfLE h₂₁).op ≫ (homOfLE h₃₂).op) (show (preK f d).obj (op W₁) from s)
-  rw [PresheafOfModules.map_comp_apply]
-
 open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq.OmegaPull.T0 (Λ)
 set_option maxHeartbeats 6400000 in
 
@@ -314,39 +308,9 @@ lemma preMap_Λ {W W' : X.Opens} (h : W' ≤ W) (s : ⋀[Γ(X, W)]^d (f.kaehlerP
     preMap f d h (Λ f d W s) = Λ f d W' (emap f d h s) :=
   _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq.OmegaPull.T0.preMap_Λ f d h s
 
-lemma pmap_d {W W' : X.Opens} (h : W' ≤ W) (x : X.presheaf.obj (op W)) :
-    pmap f h (CommRingCat.KaehlerDifferential.d x) =
-      CommRingCat.KaehlerDifferential.d (X.presheaf.map (homOfLE h).op x) :=
-  PresheafOfModules.DifferentialsConstruction.relativeDifferentials'_map_d f.constToPresheaf (homOfLE h).op x
-
 section restr
 
 variable {W W' : X.Opens} (h : W' ≤ W)
-
-lemma pmap_eq_map :
-    letI := f.sectionsAlgebra W; letI := f.sectionsAlgebra W'
-    letI : Algebra (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
-    ∀ [IsScalarTower A (X.presheaf.obj (op W)) (X.presheaf.obj (op W'))]
-      (w : Ω[(X.presheaf.obj (op W))⁄A]),
-      pmap f h w = KaehlerDifferential.map A A (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) w := by
-  intro _ w
-  let := f.sectionsAlgebra W; let := f.sectionsAlgebra W'
-  let : Algebra (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
-  have hw : w ∈ Submodule.span (X.presheaf.obj (op W)) (Set.range (KaehlerDifferential.D A (X.presheaf.obj (op W)))) := by
-    rw [KaehlerDifferential.span_range_derivation]; trivial
-  induction hw using Submodule.span_induction with
-  | mem y hy =>
-      obtain ⟨x, rfl⟩ := hy
-      rw [KaehlerDifferential.map_D]
-      exact pmap_d f h x
-  | zero =>
-      rw [map_zero]; exact map_zero (f.kaehlerPresheaf.map (homOfLE h).op).hom
-  | add y z _ _ hy hz =>
-      rw [map_add, ← hy, ← hz]; exact map_add (f.kaehlerPresheaf.map (homOfLE h).op).hom _ _
-  | smul r y _ hy =>
-      rw [LinearMap.map_smul, ← hy,
-        ← algebraMap_smul (A := X.presheaf.obj (op W')) (M := Ω[(X.presheaf.obj (op W'))⁄A]) r (pmap f h y)]
-      exact (f.kaehlerPresheaf).map_smul (homOfLE h).op r y
 
 open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen.TopDifferentialsSectionsAffine (emap_add exteriorRes_smul)
 set_option maxHeartbeats 3200000 in

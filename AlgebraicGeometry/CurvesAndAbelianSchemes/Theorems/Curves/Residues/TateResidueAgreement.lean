@@ -29,7 +29,7 @@ end AlgebraicCurve.FiberKaehlerLocalDatum
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.FiniteResidue Place.ord Divisor HasPrincipalDivisors Pic0 Place.FiniteResidue.finite IsCurveOver HasCanonicalLocalResidueKStar algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers localResidueOnCompletion completionSection_nonempty_generic localResidue_eq_resStar"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer ord_uniformizer uniformizer_ne_zero localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 end AlgebraicCurve.Place
 namespace AlgebraicCurve
@@ -46,9 +46,6 @@ p2m_export "AlgebraicGeometry" "Surjective IsIntegral"
 namespace SmoothIrreducibleRelDimConstant
 p2m_open "AlgebraicGeometry"
 end AlgebraicGeometry.SmoothIrreducibleRelDimConstant
-namespace BigOperators
-p2m_open "BigOperators"
-end BigOperators
 namespace CategoryTheory
 p2m_export "CategoryTheory" "inclusion Quotient Injective exp Quotient.equiv comp_apply id_apply sum Quotient.mk"
 p2m_open "CategoryTheory"
@@ -63,9 +60,6 @@ namespace Classical
 p2m_export "Classical" "choose_spec em choose"
 p2m_open "Classical"
 end Classical
-namespace CongruenceSubgroup
-p2m_open "CongruenceSubgroup"
-end CongruenceSubgroup
 namespace Deformation
 namespace DieudonneModP
 end Deformation.DieudonneModP
@@ -79,11 +73,6 @@ namespace Filter
 p2m_export "Filter" "mem_bot ker eventually_atTop mk mem_comap map_top atTop mem_ker mem_sup mem_top comap unique map_mono map"
 p2m_open "Filter"
 end Filter
-namespace FunctionField
-p2m_open "FunctionField"
-end FunctionField
-namespace GoodReductionJacobian
-end GoodReductionJacobian
 namespace IntermediateField
 p2m_export "IntermediateField" "mk val lift inclusion ext algebraMap_apply smul_def mem_inf finiteDimensional_sup comap mem_top restrictScalars restrictScalars_top mem_bot map_mono restrict map"
 p2m_open "IntermediateField"
@@ -106,14 +95,6 @@ namespace KaehlerDifferential
 p2m_export "KaehlerDifferential" "finite D map"
 p2m_open "KaehlerDifferential"
 end KaehlerDifferential
-namespace CohenDefectCorrection
-end CohenDefectCorrection
-namespace CohenDefectKernel
-end CohenDefectKernel
-namespace CorrectedResidueChoice
-end CorrectedResidueChoice
-namespace ResidueAuxiliary
-end ResidueAuxiliary
 namespace LinearMap
 p2m_export "LinearMap" "mulLeft_apply mem_range range sub_apply ker_eq_bot id range_comp codRestrict inr mulLeft ker_comp trace_comp_comm' mk coe_coe id_apply finiteDimensional_range ext comp trace quotKerEquivRange finiteDimensional range_comp_le_range single lsum restrictScalars ker mem_ker comp_apply trace_conj' mem_range_self restrict"
 p2m_open "LinearMap"
@@ -275,12 +256,6 @@ namespace MonoidWithZeroHom
 p2m_export "MonoidWithZeroHom" "id_apply id ext mk ValueGroup₀ coe_coe comp_apply ValueGroup₀.embedding ValueGroup₀.embedding_strictMono comp inr"
 p2m_open "MonoidWithZeroHom"
 end MonoidWithZeroHom
-namespace AlgebraicCurveBasic
-p2m_open "AlgebraicCurveBasic"
-end AlgebraicCurveBasic
-namespace AlgebraicCurveNotions
-p2m_open "AlgebraicCurveNotions"
-end AlgebraicCurveNotions
 namespace AlgebraicCurveConstructions
 p2m_export "AlgebraicCurveConstructions" "t2_taylor_coeff_eq_zero_of_depth"
 p2m_open "AlgebraicCurveConstructions"
@@ -289,10 +264,6 @@ namespace Multiplicative
 p2m_export "Multiplicative" "ext"
 p2m_open "Multiplicative"
 end Multiplicative
-namespace NeronModelInfra
-end NeronModelInfra
-namespace NeronOggShafarevich
-end NeronOggShafarevich
 namespace NumberField
 p2m_export "NumberField" "mk"
 p2m_open "NumberField"
@@ -305,15 +276,10 @@ namespace PadicInt
 p2m_export "PadicInt" "lift valuation coe_sub ext algebraMap_apply"
 p2m_open "PadicInt"
 end PadicInt
-namespace Pointwise
-p2m_open "Pointwise"
-end Pointwise
 namespace Polynomial
 p2m_export "Polynomial" "C support algebraMap_eq unique lsum ext_iff map comp sum coe_sub mem_support_iff notMem_support_iff erase algebraMap_apply ext ring"
 p2m_open "Polynomial"
 end Polynomial
-namespace RationalFunctionField
-end RationalFunctionField
 namespace Submodule
 p2m_export "Submodule" "quotEquivOfEq inclusion mem_sup_right map_top smul_mem' mk mem_bot coe_mem Quotient.mk span restrictScalars projectionOnto_apply_left restrictScalars_top mem_closure_iff Quotient.restrictScalarsEquiv mem_comap injective_subtype mem_top Quotient.equiv mem_span_singleton mkQ map_mono map_smul' equivMapOfInjective zero map_add_le quotientQuotientEquivQuotient range_subtype disjoint_def Quotient.mk_surjective restrictScalars_mono map mem_inf inclusion_apply mem_sup Quotient.mk_eq_zero exists_isCompl projectionOnto finiteDimensional_of_le smul_def mk_eq_zero restrictScalarsEquiv mkQ_apply ext factor_mk subtype_apply ker_mkQ comap factorPow finiteDimensional_sup projectionOnto_apply_right liftQ mem_sup_left restrictScalars_mem"
 p2m_open "Submodule"
@@ -322,9 +288,6 @@ namespace TensorProduct
 p2m_export "TensorProduct" "congr lift mk ext map Algebra.smul_def mk_surjective"
 p2m_open "TensorProduct"
 end TensorProduct
-namespace Topology
-p2m_open "Topology"
-end Topology
 namespace WithZero
 p2m_export "WithZero" "map exp_lt_exp exp_eq_coe_ofAdd exp_neg coe exp_ne_zero exp exp_zero exp_add lift le exp_nsmul exp_le_exp exp_log"
 p2m_open "WithZero"
@@ -368,7 +331,7 @@ p2m_open "AlgebraicCurve"
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer ord_uniformizer uniformizer_ne_zero localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F}
@@ -394,10 +357,10 @@ variable {K F}
 end Pic0
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer ord_uniformizer uniformizer_ne_zero localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
 p2m_open "AlgebraicCurve.Place"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateAgreement.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 variable (σ : F ≃ₐ[K] F)
@@ -410,7 +373,7 @@ namespace Divisor
 p2m_export "AlgebraicCurve.Divisor" "smul_def"
 p2m_open "AlgebraicCurve.Divisor"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateAgreement.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 
@@ -420,14 +383,14 @@ namespace Pic0
 p2m_export "AlgebraicCurve.Pic0" "mk mk_surjective"
 p2m_open "AlgebraicCurve.Pic0"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateAgreement.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 
 end Pic0
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer ord_uniformizer uniformizer_ne_zero localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F}
@@ -454,7 +417,7 @@ p2m_export "AlgebraicCurve" "Place Place.FiniteResidue Place.ord Divisor HasPrin
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer ord_uniformizer uniformizer_ne_zero localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
 p2m_open "AlgebraicCurve.Place"
 
 section SinglePlace
@@ -464,16 +427,13 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
   _root_.AlgebraicCurve.Place.ord_nonneg_of_mem₂ v hf
 
-p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
 private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
     f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg₂ v hf h
 
-p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
 private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
     f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
   ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
 
-p2m_export "AlgebraicCurve.Place" "mem_iff_ord_nonneg"
 end SinglePlace
 
 end Place
@@ -636,7 +596,7 @@ p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_tateAgreement.IsDedekin
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.FiniteResidue Place.ord Divisor HasPrincipalDivisors Pic0 Place.FiniteResidue.finite IsCurveOver HasCanonicalLocalResidueKStar algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers localResidueOnCompletion completionSection_nonempty_generic localResidue_eq_resStar"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer ord_uniformizer uniformizer_ne_zero localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion"
@@ -734,9 +694,9 @@ namespace AlgebraicCurveConstructions
 p2m_export "AlgebraicCurveConstructions" "t2_taylor_coeff_eq_zero_of_depth"
 p2m_open "AlgebraicCurveConstructions"
 
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.RationalFunctionField AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.RationalFunctionField"
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.RationalFunctionField"
 p2m_open "ModularCurve.PlaceCompletion₃ FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CompletionEvaluation"
-p2m_open "AlgebraicCurveNotions FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurveNotions"
+p2m_open "AlgebraicCurveNotions"
 
 section Calculus
 
@@ -955,7 +915,7 @@ section
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 1600000
 
-p2m_open_scoped "WithZero FermatProofs.S_AlgebraicCurve_tateAgreement.WithZero Multiplicative FermatProofs.S_AlgebraicCurve_tateAgreement.Multiplicative Topology FermatProofs.S_AlgebraicCurve_tateAgreement.Topology"
+p2m_open_scoped "WithZero FermatProofs.S_AlgebraicCurve_tateAgreement.WithZero Multiplicative FermatProofs.S_AlgebraicCurve_tateAgreement.Multiplicative Topology"
 p2m_open "Filter FermatProofs.S_AlgebraicCurve_tateAgreement.Filter"
 
 namespace IsDedekindDomain
@@ -2322,7 +2282,7 @@ set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
 set_option linter.unusedSectionVars false
 
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FunctionField FermatProofs.S_AlgebraicCurve_tateAgreement.FunctionField KaehlerDifferential FermatProofs.S_AlgebraicCurve_tateAgreement.KaehlerDifferential"
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FunctionField KaehlerDifferential FermatProofs.S_AlgebraicCurve_tateAgreement.KaehlerDifferential"
 open ModularCurve.FiberLocalizedPolarApprox
 p2m_open "ModularCurve.ResidueTraceCompletion FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.ResidueTraceCompletion FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CompletionResidueAuxiliary"
 
@@ -2837,13 +2797,12 @@ section
 section
 
 p2m_open_scoped "PadicInt FermatProofs.S_AlgebraicCurve_tateAgreement.PadicInt AlgebraicGeometry FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicGeometry"
-p2m_open "BigOperators FermatProofs.S_AlgebraicCurve_tateAgreement.BigOperators CategoryTheory FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve"
-p2m_open "CategoryTheory FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory CategoryTheory.Limits FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicGeometry FermatProofs.S_AlgebraicCurve_tateAgreement.NeronModelInfra"
-p2m_open "ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CohenCoefficientIdentities Order FermatProofs.S_AlgebraicCurve_tateAgreement.Order Topology FermatProofs.S_AlgebraicCurve_tateAgreement.Topology"
-open FLT.HopfSpec GoodReductionJacobian
+p2m_open "BigOperators CategoryTheory FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve"
+p2m_open "CategoryTheory FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory CategoryTheory.Limits FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicGeometry"
+p2m_open "ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CohenCoefficientIdentities Order FermatProofs.S_AlgebraicCurve_tateAgreement.Order Topology"
+open FLT.HopfSpec
 open Deformation.PDivisible Deformation.DieudonneModP
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve Module FermatProofs.S_AlgebraicCurve_tateAgreement.Module CongruenceSubgroup FermatProofs.S_AlgebraicCurve_tateAgreement.CongruenceSubgroup"
-open NeronOggShafarevich
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve Module FermatProofs.S_AlgebraicCurve_tateAgreement.Module CongruenceSubgroup"
 open AlgebraicGeometry.SmoothIrreducibleRelDimConstant
 p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.RationalFunctionField"
 p2m_open_scoped "TensorProduct FermatProofs.S_AlgebraicCurve_tateAgreement.TensorProduct"
@@ -2853,12 +2812,8 @@ open ModularCurve.CompletionSectionAuxiliary
 open ModularCurve.CompletionExpansionAuxiliary
 open ModularCurve.FiberLocalizedPolarApprox
 open ModularCurve.CohenCoefficientField
-open ResidueAuxiliary
 open Modularity.TraceSemilinearity
-open CohenDefectKernel
-open CohenDefectCorrection
 open ModularCurve.PlaceExtension₂
-open CorrectedResidueChoice
 open Modularity.CorrectedResidueRange
 open ModularCurve.CotraceResidueComparison
 open ModularCurve.CohenCoefficientField
@@ -2871,7 +2826,7 @@ open ModularCurve.CompletionCoefficientsAuxiliary
 p2m_open "AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 p2m_open "ModularCurve.CanonicalLocalResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CanonicalLocalResidue"
 open ModularCurve.CompletionTaylorCoefficients
-p2m_open "ModularCurve.PlaceCompletion₃ FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CompletionEvaluation AlgebraicCurveConstructions FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurveConstructions AlgebraicCurveBasic FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurveBasic"
+p2m_open "ModularCurve.PlaceCompletion₃ FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CompletionEvaluation AlgebraicCurveConstructions FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurveConstructions AlgebraicCurveBasic"
 p2m_open "ModularCurve.ResidueFieldSection FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.ResidueFieldSection"
 p2m_open "IsLocalRing FermatProofs.S_AlgebraicCurve_tateAgreement.IsLocalRing Module.IsLocalRing"
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_tateAgreement.Polynomial AlgebraicGeometry.Polynomial"
@@ -2978,13 +2933,12 @@ section
 section
 
 p2m_open_scoped "PadicInt FermatProofs.S_AlgebraicCurve_tateAgreement.PadicInt AlgebraicGeometry FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicGeometry"
-p2m_open "BigOperators FermatProofs.S_AlgebraicCurve_tateAgreement.BigOperators CategoryTheory FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve"
-p2m_open "CategoryTheory FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory CategoryTheory.Limits FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicGeometry FermatProofs.S_AlgebraicCurve_tateAgreement.NeronModelInfra"
-p2m_open "ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CohenCoefficientIdentities Order FermatProofs.S_AlgebraicCurve_tateAgreement.Order Topology FermatProofs.S_AlgebraicCurve_tateAgreement.Topology"
-open FLT.HopfSpec GoodReductionJacobian
+p2m_open "BigOperators CategoryTheory FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve"
+p2m_open "CategoryTheory FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory CategoryTheory.Limits FermatProofs.S_AlgebraicCurve_tateAgreement.CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicGeometry"
+p2m_open "ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CohenCoefficientIdentities Order FermatProofs.S_AlgebraicCurve_tateAgreement.Order Topology"
+open FLT.HopfSpec
 open Deformation.PDivisible Deformation.DieudonneModP
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve Module FermatProofs.S_AlgebraicCurve_tateAgreement.Module CongruenceSubgroup FermatProofs.S_AlgebraicCurve_tateAgreement.CongruenceSubgroup"
-open NeronOggShafarevich
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve Module FermatProofs.S_AlgebraicCurve_tateAgreement.Module CongruenceSubgroup"
 open AlgebraicGeometry.SmoothIrreducibleRelDimConstant
 p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.RationalFunctionField"
 p2m_open_scoped "TensorProduct FermatProofs.S_AlgebraicCurve_tateAgreement.TensorProduct"
@@ -2994,12 +2948,8 @@ open ModularCurve.CompletionSectionAuxiliary
 open ModularCurve.CompletionExpansionAuxiliary
 open ModularCurve.FiberLocalizedPolarApprox
 open ModularCurve.CohenCoefficientField
-open ResidueAuxiliary
 open Modularity.TraceSemilinearity
-open CohenDefectKernel
-open CohenDefectCorrection
 open ModularCurve.PlaceExtension₂
-open CorrectedResidueChoice
 open Modularity.CorrectedResidueRange
 open ModularCurve.CotraceResidueComparison
 open ModularCurve.CohenCoefficientField
@@ -3012,7 +2962,7 @@ open ModularCurve.CompletionCoefficientsAuxiliary
 p2m_open "AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 p2m_open "ModularCurve.CanonicalLocalResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CanonicalLocalResidue"
 open ModularCurve.CompletionTaylorCoefficients
-p2m_open "ModularCurve.PlaceCompletion₃ FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CompletionEvaluation AlgebraicCurveConstructions FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurveConstructions AlgebraicCurveBasic FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurveBasic"
+p2m_open "ModularCurve.PlaceCompletion₃ FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CompletionEvaluation AlgebraicCurveConstructions FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurveConstructions AlgebraicCurveBasic"
 p2m_open "ModularCurve.ResidueFieldSection FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.ResidueFieldSection"
 p2m_open "IsLocalRing FermatProofs.S_AlgebraicCurve_tateAgreement.IsLocalRing Module.IsLocalRing"
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_tateAgreement.Polynomial AlgebraicGeometry.Polynomial"

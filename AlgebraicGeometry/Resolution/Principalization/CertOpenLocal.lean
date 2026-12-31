@@ -438,13 +438,6 @@ theorem OrderCert.comap_of_isOpenImmersion {k : Type u} [Field k]
     OrderCert V (f ≫ p) (N.comap f) μ (f.base ⁻¹' Mem) (Z.comap f) :=
   orderCert_comap_main hin h V f inferInstance
 
-theorem PrincCert.restrict {k : Type u} [Field k] {W : Scheme.{u}}
-    {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}
-    {Mem : Set ↥W} {Z : W.IdealSheafData} (h : PrincCert W p I m Mem Z)
-    (hin : OpenImmersionInputs k) (U : W.Opens) :
-    PrincCert U.toScheme (U.ι ≫ p) (I.comap U.ι) m (U.ι.base ⁻¹' Mem) (Z.comap U.ι) :=
-  h.comap_of_isOpenImmersion hin U.ι
-
 theorem OrderCert.restrict {k : Type u} [Field k] {W : Scheme.{u}}
     {p : W ⟶ Spec (CommRingCat.of k)} {N : W.IdealSheafData} {μ : ℕ}
     {Mem : Set ↥W} {Z : W.IdealSheafData} (h : OrderCert W p N μ Mem Z)

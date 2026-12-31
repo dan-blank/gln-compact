@@ -21,12 +21,6 @@ universe u v w
 
 namespace SubalgebraBaseChangeFlatness
 
-universe u₁ u₂ u₃
-
-end SubalgebraBaseChangeFlatness
-
-namespace SubalgebraBaseChangeFlatness
-
 section Plumbing
 
 variable {k : Type u} [Field k] {H : Type v} [CommRing H] [Algebra k H] (K : Subalgebra k H)
@@ -716,9 +710,6 @@ variable {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
 def spanTmul (A B : Submodule k H) : Submodule k (H ⊗[k] H) :=
   Submodule.span k {t : H ⊗[k] H | ∃ a ∈ A, ∃ b ∈ B, t = a ⊗ₜ[k] b}
 
-theorem spanTmul_def (A B : Submodule k H) :
-    spanTmul A B = Submodule.span k {t : H ⊗[k] H | ∃ a ∈ A, ∃ b ∈ B, t = a ⊗ₜ[k] b} := rfl
-
 theorem spanTmul_mono {A A' B B' : Submodule k H} (hA : A ≤ A') (hB : B ≤ B') : spanTmul A B ≤ spanTmul A' B' :=
   Submodule.span_mono fun s ⟨a, ha, b, hb, hs⟩ => ⟨a, hA ha, b, hB hb, hs⟩
 
@@ -938,8 +929,6 @@ noncomputable def antipodeAlgHom : K →ₐ[k] K :=
   AlgHom.ofLinearMap (HopfAlgebra.antipode k (A := K)) HopfAlgebra.antipode_one
     (fun a b => by rw [HopfAlgebra.antipode_mul_antidistrib, mul_comm])
 
-theorem antipodeAlgHom_apply (a : K) : antipodeAlgHom (k := k) K a = HopfAlgebra.antipode k a := rfl
-
 noncomputable def transl (g : K →ₐ[k] k) : K →ₐ[k] K :=
   (Algebra.TensorProduct.lid k K).toAlgHom.comp
     ((Algebra.TensorProduct.map g (AlgHom.id k K)).comp (Bialgebra.comulAlgHom k K))
@@ -1134,8 +1123,6 @@ theorem map_injective_of_injective {M N P Q : Type*} [AddCommGroup M] [AddCommGr
 
 theorem ι₂_injective : Function.Injective (ι₂ K) :=
   map_injective_of_injective _ _ (ι_injective K) (ι_injective K)
-
-theorem ι₂_tmul (a b : ↥K) : ι₂ K (a ⊗ₜ[k] b) = (a : H) ⊗ₜ[k] (b : H) := rfl
 
 theorem span_le_range_ι₂ :
     Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b} ≤ LinearMap.range (ι₂ K) := by
@@ -1354,12 +1341,6 @@ theorem val_comul (x : ↥K) :
 theorem val_counit (x : ↥K) :
     letI := hopfAlgebra K hΔ hS
     Coalgebra.counit (R := k) (x : H) = Coalgebra.counit (R := k) x := rfl
-
-theorem val_antipode (x : ↥K) :
-    letI := hopfAlgebra K hΔ hS
-    ((HopfAlgebra.antipode k x : ↥K) : H) = HopfAlgebra.antipode k (x : H) := rfl
-
-theorem algebraMap_injective : Function.Injective (algebraMap ↥K H) := Subtype.val_injective
 
 end structures2
 
@@ -1937,10 +1918,6 @@ variable {k H}
 
 theorem isGroupLikeElem_gl (m : CharLat k H) : IsGroupLikeElem k (gl m) :=
   (Additive.toMul m : GroupLike k H).2
-
-theorem gl_add (m n : CharLat k H) : gl (m + n) = gl m * gl n := rfl
-
-theorem gl_zero : gl (0 : CharLat k H) = 1 := rfl
 
 theorem gl_neg (m : CharLat k H) : gl (-m) = HopfAlgebra.antipode k (gl m) := rfl
 

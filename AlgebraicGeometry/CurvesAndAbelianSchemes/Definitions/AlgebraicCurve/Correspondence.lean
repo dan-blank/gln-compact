@@ -137,10 +137,6 @@ variable (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRi
 def correspondence : Divisor K F →+ Divisor K F :=
   (pushforwardAlong ψ hψ).comp (pullbackAlong φ hφ)
 
-theorem correspondence_apply (D : Divisor K F) :
-    correspondence φ ψ hφ hψ D = pushforwardAlong ψ hψ (pullbackAlong φ hφ D) :=
-  rfl
-
 theorem correspondence_mem_degZero (hFI : FundamentalIdentityAlong K φ hφ) {D : Divisor K F}
     (hD : D ∈ degZero (K := K) (F := F)) :
     correspondence φ ψ hφ hψ D ∈ degZero (K := K) (F := F) :=
@@ -181,11 +177,6 @@ def correspondence : Pic0 K F →+ Pic0 K F :=
     rintro ⟨D, hD0⟩ hD
     simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
     exact Divisor.correspondence_mem_principal φ ψ hφ hψ hfin hN hD)
-
-theorem correspondence_mk (D : Divisor.degZero (K := K) (F := F)) :
-    correspondence φ ψ hφ hψ hFI hfin hN (mk D) =
-      mk (degZeroCorrespondence φ ψ hφ hψ hFI D) :=
-  rfl
 
 end Pic0
 
@@ -256,10 +247,6 @@ theorem mem_fiberAlong {u : F₁ →ₐ[K] Z} {hu : u.toRingHom.IsIntegral} {w�
 end Fiber
 
 end Place
-
-end AlgebraicCurve
-
-namespace AlgebraicCurve
 
 end AlgebraicCurve
 

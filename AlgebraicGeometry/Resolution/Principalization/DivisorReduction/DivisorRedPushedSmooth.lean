@@ -110,11 +110,6 @@ private theorem pow_preIdeal_mul_lowerIdealPre (T : MarkedTriple.{u}) (hV : T.Va
   rw [hex, hA]
   exact h2
 
-theorem support_pushforward_eq_image_support {S X : Scheme.{u}} (ι : S ⟶ X)
-    [AlgebraicGeometry.IsClosedImmersion ι] (Z : S.IdealSheafData) :
-    (↑(imageIdeal ι Z).support : Set ↥X) = ⇑ι '' (↑Z.support : Set ↥S) :=
-  support_imageIdeal_eq_image_support ι Z
-
 namespace TransportedDivisor
 
 theorem support_transported {X : Scheme.{u}} (d : BlowupData X) (B : (d.obj 0).IdealSheafData)

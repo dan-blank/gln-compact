@@ -16,12 +16,6 @@ def affineOpenRestriction {U V : X.affineOpens} (h : V ≤ U) : Γ(X, U) →+* �
 def restrictGlobalSections (U : X.affineOpens) : Γ(X, ⊤) →+* Γ(X, U) :=
   (X.presheaf.map (homOfLE (le_top : (U : X.Opens) ≤ ⊤)).op).hom
 
-lemma sectionRestrict_apply {U V : X.affineOpens} (h : V ≤ U) (s : Γ(X, U)) :
-    affineOpenRestriction h s = (X.presheaf.map (homOfLE (show (V : X.Opens) ≤ U from h)).op).hom s := rfl
-
-lemma restrictGlobalSections_apply (U : X.affineOpens) (s : Γ(X, ⊤)) :
-    restrictGlobalSections U s = (X.presheaf.map (homOfLE (le_top : (U : X.Opens) ≤ ⊤)).op).hom s := rfl
-
 @[simp] lemma sectionRestrict_restrictGlobalSections {U V : X.affineOpens} (h : V ≤ U) (s : Γ(X, ⊤)) :
     affineOpenRestriction h (restrictGlobalSections U s) = restrictGlobalSections V s := by
   show (X.presheaf.map _ ≫ X.presheaf.map _).hom s = _
@@ -173,9 +167,6 @@ def range (φ : IdealHom I J) : X.IdealSheafData where
 
 @[simp] lemma ideal_range (φ : IdealHom I J) (U : X.affineOpens) :
     φ.range.ideal U = LinearMap.range ((J.ideal U).subtype ∘ₗ φ.app U) := rfl
-
-lemma range_le (φ : IdealHom I J) : φ.range ≤ J := fun U => by
-  rintro _ ⟨x, rfl⟩; exact (φ.app U x).2
 
 end IdealHom
 

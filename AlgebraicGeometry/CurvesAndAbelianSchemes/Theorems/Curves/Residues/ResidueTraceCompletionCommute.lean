@@ -71,16 +71,10 @@ namespace NumberField
 p2m_export "NumberField" "mk"
 p2m_open "NumberField"
 end NumberField
-namespace Pointwise
-p2m_open "Pointwise"
-end Pointwise
 namespace Submodule
 p2m_export "Submodule" "quotEquivOfEq inclusion mem_sup_right smul_mem' mk mem_bot coe_mem Quotient.mk span restrictScalars projectionOnto_apply_left restrictScalars_top mem_closure_iff comapSubtypeEquivOfLe Quotient.restrictScalarsEquiv mem_comap Quotient.equiv mem_span_singleton mkQ map_smul' zero quotientQuotientEquivQuotient Quotient.mk_surjective restrictScalars_mono map mem_inf inclusion_apply Quotient.mk_eq_zero exists_isCompl projectionOnto finiteDimensional_of_le smul_def mk_eq_zero restrictScalarsEquiv mkQ_apply ext subtype_apply ker_mkQ comap finiteDimensional_sup mem_sup_left restrictScalars_mem"
 p2m_open "Submodule"
 end Submodule
-namespace Topology
-p2m_open "Topology"
-end Topology
 namespace WithZero
 p2m_export "WithZero" "coe_one map coe_mul exp_eq_coe_ofAdd exp_ne_zero exp exp_zero exp_le_exp"
 p2m_open "WithZero"
@@ -157,7 +151,7 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk restrict adicCompletion adicCompletionIntegers"
 p2m_open "AlgebraicCurve.Place"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateCommFinite.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 variable (σ : F ≃ₐ[K] F)
@@ -170,7 +164,7 @@ namespace Divisor
 p2m_export "AlgebraicCurve.Divisor" "smul_def"
 p2m_open "AlgebraicCurve.Divisor"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateCommFinite.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 
@@ -180,7 +174,7 @@ namespace Pic0
 p2m_export "AlgebraicCurve.Pic0" "mk mk_surjective"
 p2m_open "AlgebraicCurve.Pic0"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_tateCommFinite.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 
@@ -246,34 +240,6 @@ section
 variable {F : Type*} [Field F]
 
 namespace ValuationSubring p2m_export "ValuationSubring" "comap subtype mem_comap subtype_apply algebraMap_apply ext zero_mem mk mul_mem add_mem valuation inclusion" end ValuationSubring
-p2m_open_scoped "ValuationSubring" in
-theorem ValuationSubring.valued_eq_one_of_isUnit {K : Type*} [Field K] {Γ₀ : Type*}
-    [LinearOrderedCommGroupWithZero Γ₀] [hv : Valued K Γ₀] (x : hv.v.valuationSubring)
-    (hx : IsUnit x) : Valued.v x.val = 1 := by
-  obtain ⟨u, hu⟩ := hx
-  apply le_antisymm ((hv.v.mem_valuationSubring_iff _).1 x.2)
-  rw [← Valued.v.map_one (R := K), ← Submonoid.coe_one, ← u.mul_inv, hu,
-    Submonoid.coe_mul, Valued.v.map_mul]
-  nth_rw 2 [← mul_one (Valued.v x.val)]
-  exact mul_le_mul_right ((hv.v.mem_valuationSubring_iff _).1 (u⁻¹.val.property)) _
-
-p2m_open_scoped "ValuationSubring" in
-theorem ValuationSubring.isUnit_of_valued_eq_one {K : Type*} [Field K] {Γ₀ : Type*}
-    [LinearOrderedCommGroupWithZero Γ₀] [hv : Valued K Γ₀] (x : hv.v.valuationSubring)
-    (hx : Valued.v x.val = 1) : IsUnit x := by
-  have : IsUnit x.val := by rw [isUnit_iff_ne_zero, ne_eq, ← map_eq_zero hv.v, hx]; aesop
-  obtain ⟨u, hu⟩ := this
-  have exists_unit_solvesRepEquation_near_one_le : Valued.v u⁻¹.val ≤ 1 := by
-    rw [← one_mul (Valued.v _), ← hx, ← hu, ← Valued.v.map_mul, u.mul_inv, hu, hx, Valued.v.map_one]
-  rw [isUnit_iff_exists]
-  exact ⟨⟨u⁻¹.val, exists_unit_solvesRepEquation_near_one_le⟩,  ⟨by aesop, by aesop⟩⟩
-
-p2m_open_scoped "ValuationSubring" in
-theorem ValuationSubring.isUnit_iff_valued_eq_one {K : Type*} [Field K] {Γ₀ : Type*}
-    [LinearOrderedCommGroupWithZero Γ₀] [hv : Valued K Γ₀] (x : hv.v.valuationSubring) :
-    IsUnit x ↔ Valued.v x.val = 1 :=
-  ⟨valued_eq_one_of_isUnit x, isUnit_of_valued_eq_one x⟩
-
 end
 
 end
@@ -491,7 +457,7 @@ section
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 1600000
 
-p2m_open_scoped "WithZero FermatProofs.S_AlgebraicCurve_tateCommFinite.WithZero Multiplicative FermatProofs.S_AlgebraicCurve_tateCommFinite.Multiplicative Topology FermatProofs.S_AlgebraicCurve_tateCommFinite.Topology"
+p2m_open_scoped "WithZero FermatProofs.S_AlgebraicCurve_tateCommFinite.WithZero Multiplicative FermatProofs.S_AlgebraicCurve_tateCommFinite.Multiplicative Topology"
 p2m_open "Filter FermatProofs.S_AlgebraicCurve_tateCommFinite.Filter"
 
 namespace IsDedekindDomain
@@ -735,9 +701,6 @@ namespace HeightOneSpectrum
 p2m_export "IsDedekindDomain.HeightOneSpectrum" "comap adicCompletion adicCompletionIntegers"
 p2m_open "IsDedekindDomain.HeightOneSpectrum IsDedekindDomain"
 end IsDedekindDomain.HeightOneSpectrum
-namespace IsLocalRing
-p2m_open "IsLocalRing"
-end IsLocalRing
 namespace KaehlerDifferential
 p2m_export "KaehlerDifferential" "D"
 p2m_open "KaehlerDifferential"
@@ -763,9 +726,6 @@ p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite ResidueTraceCompleti
 namespace FiberLocalizedPolarApprox
 p2m_open "ModularCurve"
 end ModularCurve.FiberLocalizedPolarApprox
-namespace Module
-p2m_open "Module"
-end Module
 namespace MonoidWithZeroHom
 p2m_export "MonoidWithZeroHom" "ext inr"
 p2m_open "MonoidWithZeroHom"
@@ -774,9 +734,6 @@ namespace NNReal
 p2m_export "NNReal" "coe_eq_zero"
 p2m_open "NNReal"
 end NNReal
-namespace Pointwise
-p2m_open "Pointwise"
-end Pointwise
 namespace Polynomial
 p2m_export "Polynomial" "ext_iff toSubring ext ring"
 p2m_open "Polynomial"
@@ -794,12 +751,6 @@ namespace Valued
 p2m_export "Valued" "v"
 p2m_open "Valued"
 end Valued
-namespace WithZero
-p2m_open "WithZero"
-end WithZero
-namespace WithZeroMulInt
-p2m_open "WithZeroMulInt"
-end WithZeroMulInt
 
 section
 section
@@ -830,7 +781,7 @@ section
 
 noncomputable section
 
-p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.WithZero IsLocalRing FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsLocalRing"
+p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain WithZero IsLocalRing"
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver diagonalHom_apply HasCanonicalLocalResidueKStar kaehlerResidueTerm algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback localResidueOnCompletion completionTraceAtPlace tateCommFinite tateResidueTraceCompatible_of_isSeparable tateAgreement tateChainRule"
@@ -848,25 +799,11 @@ variable (v : Place K F)
 
 end Place
 
-namespace Divisor
-p2m_open "AlgebraicCurve.Divisor"
-
-variable {K F}
-
-end Divisor
-
-namespace Pic0
-p2m_open "AlgebraicCurve.Pic0"
-
-variable {K F}
-
-end Pic0
-
 namespace Place
 p2m_export "AlgebraicCurve.Place" "ext FiniteResidue ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' toValuationSubring dCoord DCoordGenerates differentialCoeff uniformizer localResidue localResidue_eq_zero_of_ord_nonneg ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap adicCompletion adicCompletionIntegers"
 p2m_open "AlgebraicCurve.Place"
 
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.Pointwise"
+p2m_open_scoped "Pointwise"
 
 variable {K F}
 variable (σ : F ≃ₐ[K] F)
@@ -874,24 +811,6 @@ variable (σ : F ≃ₐ[K] F)
 variable (v : Place K F)
 
 end Place
-
-namespace Divisor
-p2m_open "AlgebraicCurve.Divisor"
-
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.Pointwise"
-
-variable {K F}
-
-end Divisor
-
-namespace Pic0
-p2m_open "AlgebraicCurve.Pic0"
-
-p2m_open_scoped "Pointwise FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.Pointwise"
-
-variable {K F}
-
-end Pic0
 
 namespace Place
 p2m_export "AlgebraicCurve.Place" "ext FiniteResidue ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' toValuationSubring dCoord DCoordGenerates differentialCoeff uniformizer localResidue localResidue_eq_zero_of_ord_nonneg ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap adicCompletion adicCompletionIntegers"
@@ -914,7 +833,7 @@ section
 
 noncomputable section
 
-p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.WithZero IsLocalRing FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsLocalRing"
+p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain WithZero IsLocalRing"
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver diagonalHom_apply HasCanonicalLocalResidueKStar kaehlerResidueTerm algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback localResidueOnCompletion completionTraceAtPlace tateCommFinite tateResidueTraceCompatible_of_isSeparable tateAgreement tateChainRule"
@@ -931,16 +850,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
   _root_.AlgebraicCurve.Place.ord_nonneg_of_mem₂ v hf
 
-p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
-private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg₂ v hf h
-
-p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
-private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
-
-p2m_export "AlgebraicCurve.Place" "mem_iff_ord_nonneg"
 theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   refine ⟨(π : F), ?_, ?_⟩
@@ -949,20 +858,6 @@ theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
     exact one_pos
 
 end SinglePlace
-
-section Restrict
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F']
-  [Algebra K F'] [Algebra F F']
-
-private theorem algebraMap_ne_zero {f : F} (hf : f ≠ 0) : algebraMap F F' f ≠ 0 := by
-  simpa using hf
-
-variable (w : Place K F')
-
-variable [Algebra.IsIntegral F F']
-
-end Restrict
 
 end Place
 
@@ -992,16 +887,6 @@ p2m_open "AlgebraicCurve.Place"
 
 end Place
 
-namespace Divisor
-p2m_open "AlgebraicCurve.Divisor"
-
-end Divisor
-
-namespace Divisor
-p2m_open "AlgebraicCurve.Divisor"
-
-end Divisor
-
 end AlgebraicCurve
 
 end
@@ -1017,7 +902,7 @@ set_option maxHeartbeats 6400000
 
 noncomputable section
 
-p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain.HeightOneSpectrum IsLocalRing FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsLocalRing WithZero FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.WithZero MonoidWithZeroHom FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.MonoidWithZeroHom"
+p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain.HeightOneSpectrum IsLocalRing WithZero MonoidWithZeroHom FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.MonoidWithZeroHom"
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver diagonalHom_apply HasCanonicalLocalResidueKStar kaehlerResidueTerm algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback localResidueOnCompletion completionTraceAtPlace tateCommFinite tateResidueTraceCompatible_of_isSeparable tateAgreement tateChainRule"
@@ -1040,7 +925,7 @@ set_option maxHeartbeats 6400000
 
 noncomputable section
 
-p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.Polynomial IsLocalRing FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsLocalRing IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain"
+p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.Polynomial IsLocalRing IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain"
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver diagonalHom_apply HasCanonicalLocalResidueKStar kaehlerResidueTerm algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback localResidueOnCompletion completionTraceAtPlace tateCommFinite tateResidueTraceCompatible_of_isSeparable tateAgreement tateChainRule"
@@ -1063,9 +948,9 @@ set_option maxHeartbeats 6400000
 
 noncomputable section
 
-p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain.HeightOneSpectrum IsLocalRing FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsLocalRing WithZero FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.WithZero"
+p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain.HeightOneSpectrum IsLocalRing WithZero"
 
-p2m_open_scoped "Valued FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.Valued WithZero FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.WithZero"
+p2m_open_scoped "Valued FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.Valued WithZero"
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver diagonalHom_apply HasCanonicalLocalResidueKStar kaehlerResidueTerm algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback localResidueOnCompletion completionTraceAtPlace tateCommFinite tateResidueTraceCompatible_of_isSeparable tateAgreement tateChainRule"
@@ -1092,13 +977,6 @@ p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver
 p2m_open "AlgebraicCurve"
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-
-namespace IsCurveOver
-p2m_open "AlgebraicCurve.IsCurveOver"
-
-variable {K F}
-
-end IsCurveOver
 
 namespace Place
 p2m_export "AlgebraicCurve.Place" "ext FiniteResidue ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' toValuationSubring dCoord DCoordGenerates differentialCoeff uniformizer localResidue localResidue_eq_zero_of_ord_nonneg ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap adicCompletion adicCompletionIntegers"
@@ -1147,7 +1025,7 @@ section
 
 noncomputable section
 
-p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.WithZero"
+p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain WithZero"
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver diagonalHom_apply HasCanonicalLocalResidueKStar kaehlerResidueTerm algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback localResidueOnCompletion completionTraceAtPlace tateCommFinite tateResidueTraceCompatible_of_isSeparable tateAgreement tateChainRule"
@@ -1177,24 +1055,11 @@ set_option maxHeartbeats 6400000
 
 noncomputable section
 
-p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.WithZero Module FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.Module IsLocalRing FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsLocalRing Module.IsLocalRing"
+p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTraceCompletionCommute.IsDedekindDomain WithZero Module IsLocalRing Module.IsLocalRing"
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver diagonalHom_apply HasCanonicalLocalResidueKStar kaehlerResidueTerm algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback localResidueOnCompletion completionTraceAtPlace tateCommFinite tateResidueTraceCompatible_of_isSeparable tateAgreement tateChainRule"
 p2m_open "AlgebraicCurve"
-
-section ResidueObstruction
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-namespace FiberKaehlerLocalDatum
-
-end FiberKaehlerLocalDatum
-
-end ResidueObstruction
 
 end AlgebraicCurve
 

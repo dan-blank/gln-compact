@@ -38,11 +38,6 @@ theorem mem_support_restrictIdeal_iff {Y : Scheme.{u}} (K : Y.IdealSheafData) (V
     support_comap_eq V.ι K
   exact Set.ext_iff.mp h v
 
-theorem notMem_support_restrictIdeal_iff {Y : Scheme.{u}} (K : Y.IdealSheafData) (V : Y.Opens)
-    (v : ↥V.toScheme) :
-    v ∉ (restrictIdeal K V).support ↔ V.ι v ∉ K.support :=
-  not_congr (mem_support_restrictIdeal_iff K V v)
-
 theorem exists_opens_totalTransform_eq_of_notMem_support {X X₁ : Scheme.{u}}
     [IsLocallyNoetherian X₁] (π : X₁ ⟶ X) (Z D : X.IdealSheafData) (x₁ : ↥X₁)
     (hx₁ : π x₁ ∉ Z.support) :

@@ -162,17 +162,6 @@ p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRing
 p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndInertia.PowerSeries"
 
 open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos)
-theorem IsLocalRing.IsCohenMacaulayOfDim.exists_isSMulRegular_and_isSMulRegular
-    {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {d : ℕ}
-    (hCM : IsCohenMacaulayOfDim R d)
-    (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (hd : 0 < d) (hM : 0 < Module.depth R M) :
-    ∃ x ∈ maximalIdeal R,
-      x ∉ (maximalIdeal R) ^ 2 ∧ IsSMulRegular R x ∧ IsSMulRegular M x := by
-  refine Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos R M ?_ hM
-  rw [hCM.depth_eq]
-  exact_mod_cast hd
-
 open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_isDiscreteValuationRing)
 example (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
     ∃ x ∈ maximalIdeal 𝓞,
@@ -185,26 +174,6 @@ p2m_open "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndIn
 
 noncomputable section
 
-namespace Module
-open Module
-
-universe u
-
-variable {R : Type*} [CommRing R] [IsLocalRing R]
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndInertia.PowerSeries"
-
-end Module
 p2m_reactivate "FermatProofs.S_Module_depth_quotSMulTop_succ_eq.DepthRegularRingsAndInertia.PowerSeries"
 
 section DepthExamples

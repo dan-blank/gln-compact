@@ -163,9 +163,6 @@ def tensAut (a : Aut (modulePair (A := A) M)) (a' : Aut (modulePair (A := A) N))
       tens_congr M N (show a.inv.base ≫ a.hom.base = 𝟙 A from (baseIso M a).inv_hom_id) a.inv_hom_id a'.inv_hom_id _ _ rfl rfl]
     exact tens_id M N
 
-theorem tensAut_hom (a : Aut (modulePair (A := A) M)) (a' : Aut (modulePair (A := A) N)) (h : a'.hom.base = a.hom.base) :
-    (tensAut M N a a' h).hom = tens M N a.hom.base a.hom a'.hom rfl h := rfl
-
 theorem tensAut_mul (a₁ a₂ : Aut (modulePair (A := A) M)) (b₁ b₂ : Aut (modulePair (A := A) N))
     (h₁ : b₁.hom.base = a₁.hom.base) (h₂ : b₂.hom.base = a₂.hom.base) (h₁₂ : (b₁ * b₂).hom.base = (a₁ * a₂).hom.base) :
     tensAut M N (a₁ * a₂) (b₁ * b₂) h₁₂ = tensAut M N a₁ b₁ h₁ * tensAut M N a₂ b₂ h₂ :=

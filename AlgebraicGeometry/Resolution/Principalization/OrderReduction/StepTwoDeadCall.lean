@@ -209,30 +209,6 @@ theorem nonempty_deadCallPullback
   rw [heq]
   exact main _ (Hironaka.BlowupData.toMarkedData_toBlowupData _ _ _ _ _ _)
 
-def orderReductionDef1
-    (P : ℕ → Prop) (Aop : ℕ → Principalization.{u}) (Bop : Principalization.{u}) (j₁ : ℕ)
-    (S : MarkedTriple.{u}) {X' : Scheme.{u}} (q : X' ⟶ S.scheme) [AlgebraicGeometry.Smooth q]
-    (s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary)
-    (s' : MarkedBlowupData (StepTwoTrim.trimTriple S q).structMap
-      (StepTwoTrim.trimTriple S q).ideal (StepTwoTrim.trimTriple S q).mult
-      (StepTwoTrim.trimTriple S q).boundary)
-    (D : PullbackComparison q s'.toMarkedSeq.toBlowupSeq s.toMarkedSeq.toBlowupSeq)
-    (hft : AlgebraicGeometry.LocallyOfFiniteType (s.proj s.length ≫ S.structMap))
-    (hstar : StarFacts.{u}) (hspec : IsDivisorRedSpec P j₁ (Aop j₁) Bop)
-    (hV : S.Valid) (hm : 1 ≤ S.mult)
-    (hO : ∀ x : S.scheme, orderAt S.ideal x ≤ (S.mult : ℕ∞))
-    (hP : P (MaxContactStep.callTriple S s hft [] 0).dim)
-    (hVc : (MaxContactStep.callTriple S s hft [] 0).Valid)
-    (hj : j₁ < (s.boundary s.length).length)
-    (hdead : ((s.boundary s.length).get ⟨j₁, hj⟩).comap D.topMap = ⊤)
-    (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (hdim : (MaxContactStep.callTriple S s hft [] 0).dim ≤ T.dim) :
-    PullbackComparison q s'.toMarkedSeq.toBlowupSeq
-      (MaxContactBody.callStep hinv T (fun S' _ i => Aop i S') S s [] 0
-        j₁).toMarkedSeq.toBlowupSeq :=
-  (nonempty_deadCallPullback P Aop Bop j₁ S q s s' D hft hstar hspec hV hm hO hP hVc hj hdead
-    hinv T hdim).some
-
 end OrderReductionPart1
 
 end Hironaka

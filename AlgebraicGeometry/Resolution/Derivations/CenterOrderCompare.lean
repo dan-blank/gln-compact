@@ -331,11 +331,4 @@ theorem derivations_lemma2 {X : Scheme.{u}} {k : Type u} [Field k] [CharZero k]
   obtain ⟨U, hxU, n, c, _, S, _, _, _, hZ⟩ := hE x hx
   exact ⟨U, hxU, n, c, S, hZ⟩
 
-theorem le_pow_iff_support_subset_coSupport {X : Scheme.{u}} {k : Type u} [Field k] [CharZero k]
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] (Z I : X.IdealSheafData)
-    (E : List X.IdealSheafData) (hE : CoordinatesDef1 p Z E) (m : ℕ) :
-    I ≤ Z ^ m ↔ (Z.support : Set X) ⊆ coSupport I m :=
-  ⟨fun h => support_subset_coSupport_of_le_pow Z I m h,
-   fun h => derivations_lemma2 p Z I E hE m h⟩
-
 end Hironaka

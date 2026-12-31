@@ -34,15 +34,6 @@ private theorem mem_frobeniusSubfield_iff {M : Type*} [Field M] (p : ℕ) [ExpCh
 private theorem pow_mem_frobeniusSubfield {M : Type*} [Field M] (p : ℕ) [ExpChar M p] (a : M) :
     a ^ p ∈ frobeniusSubfield M p := (mem_frobeniusSubfield_iff p).mpr ⟨a, rfl⟩
 
-private def frobeniusRingEquivRange (M : Type*) [Field M] (p : ℕ) [ExpChar M p] :
-    M ≃+* frobeniusSubfield M p :=
-  RingEquiv.ofBijective (frobenius M p).rangeRestrict
-    ⟨fun _ _ h ↦ (frobenius M p).injective (Subtype.ext_iff.mp h),
-      (frobenius M p).rangeRestrict_surjective⟩
-
-private theorem frobeniusRingEquivRange_apply (M : Type*) [Field M] (p : ℕ) [ExpChar M p]
-    (a : M) : ((frobeniusRingEquivRange M p a : frobeniusSubfield M p) : M) = a ^ p := rfl
-
 section Transport
 
 variable {E M : Type*} [Field E] [Field M] [Algebra E M] (p : ℕ) [ExpChar E p] [ExpChar M p]

@@ -199,10 +199,6 @@ noncomputable def kerEquiv (a : M0 →ₗ[R] M1) (b : N0 →ₗ[R] N1) (Φ0 : M0
           exact LinearMap.mem_ker.mp y.2
         exact ⟨⟨x, hxk⟩, Subtype.ext hx⟩)
 
-theorem kerEquiv_apply_val (a : M0 →ₗ[R] M1) (b : N0 →ₗ[R] N1) (Φ0 : M0 →ₗ[R] N0) (Φ1 : M1 →ₗ[R] N1)
-    (hcomm : Φ1 ∘ₗ a = b ∘ₗ Φ0) (h0 : Function.Bijective Φ0) (h1 : Function.Injective Φ1)
-    (x : LinearMap.ker a) : (kerEquiv a b Φ0 Φ1 hcomm h0 h1 x).1 = Φ0 x.1 := rfl
-
 abbrev HQ (a0 : M0 →ₗ[R] M1) (a1 : M1 →ₗ[R] M2) : Type _ :=
   LinearMap.ker a1 ⧸ (LinearMap.range a0).comap (LinearMap.ker a1).subtype
 
@@ -250,16 +246,6 @@ noncomputable def HomologyQuotientEquiv (a0 : M0 →ₗ[R] M1) (a1 : M1 →ₗ[R
     rw [Submodule.mapQ_apply]
     congr 1
     exact Subtype.ext hx
-
-theorem homologyQuotientEquiv_mk (a0 : M0 →ₗ[R] M1) (a1 : M1 →ₗ[R] M2) (b0 : N0 →ₗ[R] N1) (b1 : N1 →ₗ[R] N2)
-    (Φ0 : M0 →ₗ[R] N0) (Φ1 : M1 →ₗ[R] N1) (Φ2 : M2 →ₗ[R] N2)
-    (hc0 : Φ1 ∘ₗ a0 = b0 ∘ₗ Φ0) (hc1 : Φ2 ∘ₗ a1 = b1 ∘ₗ Φ1)
-    (h0 : Function.Surjective Φ0) (h1 : Function.Bijective Φ1) (h2 : Function.Injective Φ2)
-    (x : LinearMap.ker a1) :
-    HomologyQuotientEquiv a0 a1 b0 b1 Φ0 Φ1 Φ2 hc0 hc1 h0 h1 h2 (Submodule.Quotient.mk x)
-      = Submodule.Quotient.mk ⟨Φ1 x.1, by
-          rw [LinearMap.mem_ker, ← LinearMap.comp_apply, ← hc1, LinearMap.comp_apply, LinearMap.mem_ker.mp x.2,
-            map_zero]⟩ := rfl
 
 end Generic
 
@@ -375,8 +361,6 @@ variable {n : ℕ} {k : Type u} [CommRing k] {Zk Z' : Scheme.{u}}
   (ιk : Zk ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) (j : Z' ⟶ Zk)
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
-
-theorem pullbackChart_comp (i : Fin (n + 1)) : pullbackChart (j ≫ ιk) i = j ⁻¹ᵁ pullbackChart ιk i := rfl
 
 theorem frameUnit_comp (i l : Fin (n + 1)) :
     frameUnit (j ≫ ιk) i l = (j.app (pullbackChart ιk i)).hom (frameUnit ιk i l) := rfl
@@ -826,9 +810,6 @@ noncomputable def eS (i : ℕ) : (Q).HSucc (K) i ≃ₗ[k] (F').HSucc (K') i :=
     (Φ_comm ιk j d μ resJ resJ_res resJ_μ i) (Φ_comm ιk j d μ resJ resJ_res resJ_μ (i + 1))
     (Φ_bijective ιk j d μ resJ resJ_μ hsurj hker i).2 (Φ_bijective ιk j d μ resJ resJ_μ hsurj hker (i + 1))
     (Φ_bijective ιk j d μ resJ resJ_μ hsurj hker (i + 2)).1
-
-theorem e₀_val (c : (Q).H0 (K)) (s : (K').Idx 0) :
-    (e₀ ιk j d μ resJ resJ_res resJ_μ hsurj hker c).1 s = T ιk j d μ resJ resJ_μ s (c.1 s) := rfl
 
 theorem e₀_proj_val (c : (F).cochain (K) 0) (hc : c ∈ (F).H0 (K)) (s : (K').Idx 0) (i : Fin (n + 1))
     (h : (K').inter s ⊓ pullbackChart (j ≫ ιk) i ≤ j ⁻¹ᵁ ((K).inter s) ⊓ pullbackChart (j ≫ ιk) i) :
@@ -1719,14 +1700,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 noncomputable section
 
-namespace RegCohAdapter
-
-variable {n : ℕ}
-
-end RegCohAdapter
-
 open FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_forall_mem_of_forall_X_pow_mul_mem_hilbertFunctionOf_field.SatHighField (finrank_piece_eq homogeneous_of_span)
-open RegCohAdapter in
 theorem _root_.AlgebraicGeometry.HilbertFunctor.exists_forall_subsingleton_HSucc_twist_and_forall_H0_exists_of_point_hilbertFunctionOf
     (n : ℕ) (P : Polynomial ℚ)
     (hP : ∃ (K : Type) (_ : Field K) (I : Ideal (MvPolynomial (Fin (n + 1)) K)),

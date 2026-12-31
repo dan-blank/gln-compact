@@ -267,12 +267,6 @@ theorem geomInputs_of_residual (hR : OrderRedResidualInputs.{u}) : GeomInputs.{u
   strictTransform_components := hR.strictTransform_components
   monomialInputs := monomialGeomInputs_of_residual hR.monomial
 
-theorem isMaxOrderRedSpec_kollarRules_of_residual (hR : OrderRedResidualInputs.{u})
-    (hres : BlowupRestrictsToClosedSubscheme.{u}) (n : ℕ) (A B : Principalization.{u})
-    (hspec : IsOrderRedSpec (fun d => d ≤ n) A B) :
-    IsMaxOrderRedSpec (fun d => d ≤ n) ((kollarRules hres).maxOrderFamily A) A :=
-  MaxOrderRed.isMaxOrderRedSpec_kollarRules (geomInputs_of_residual hR) hres n A B hspec
-
 end Hironaka
 
 end

@@ -119,14 +119,6 @@ theorem lift_of (Hg : ∀ i j hij x, g₂ j (f i j hij x) = g₂ i x) {i} (x) :
   dsimp [lift, IsDirectLimit.lift_of]
   exact IsDirectLimit.lift_of (f · · ·) (g₁ · ·) (g₂ · ·) Hg x
 
-theorem lift_unique (F : P₁ →ₗ[R] P₂) (x) : F x = (Module.lift f g₁ (fun i ↦ F.comp <| g₁ i)
-    (fun i j hij x ↦ by
-      simp only [LinearMap.coe_comp, Function.comp_apply]
-      exact LinearMap.congr_arg (IsDirectLimit.compatibility (f := (f · · ·))
-      (g := (g₁ · ·)) i j hij x))) x := by
-  simp only [lift, IsDirectLimit.lift,
-    LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_mk, AddHom.coe_mk, image_preimage]
-
 variable [h₂ : IsDirectLimit (f · · ·) (g₂ · ·)]
 
 noncomputable def linearEquiv : P₁ ≃ₗ[R] P₂ :=

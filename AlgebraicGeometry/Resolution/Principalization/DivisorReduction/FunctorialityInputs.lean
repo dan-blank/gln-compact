@@ -32,14 +32,6 @@ theorem comap_comap_idealSheafData :
   intro X Y Z f g I
   simp
 
-theorem smooth_of_isPullback_square :
-    ∀ (X Y S S' : Scheme.{u}) (σ : S ⟶ X) (σ' : S' ⟶ Y) (φ : Y ⟶ X) (ψ : S' ⟶ S),
-      CategoryTheory.IsPullback σ' ψ φ σ → AlgebraicGeometry.Smooth φ →
-        AlgebraicGeometry.Smooth ψ := by
-  intro X Y S S' σ σ' φ ψ hpb hφ
-  have : AlgebraicGeometry.Smooth φ := hφ
-  exact MorphismProperty.of_isPullback hpb hφ
-
 theorem comap_ne_top_of_surjective_hom :
     ∀ (X Y : Scheme.{u}) (h : Y ⟶ X) [AlgebraicGeometry.Surjective h] (Z : X.IdealSheafData),
       Z ≠ ⊤ → Z.comap h ≠ ⊤ := by

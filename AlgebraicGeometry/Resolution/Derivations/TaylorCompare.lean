@@ -8,15 +8,6 @@ section Stability
 
 variable {k S : Type*} [CommRing k] [CommRing S] [Algebra k S]
 
-theorem iterate_deriv_mem_derivIdealIter (k : Type*) [CommRing k] {S : Type*} [CommRing S]
-    [Algebra k S] (D : Derivation k S S) (J : Ideal S) {g : S} (hg : g ∈ J) (j : ℕ) :
-    (⇑D)^[j] g ∈ derivIdealIter k j J := by
-  induction j with
-  | zero => exact hg
-  | succ j ih =>
-      rw [Function.iterate_succ_apply', derivIdealIter_succ]
-      exact derivation_apply_mem_derivIdeal k (derivIdealIter k j J) D ih
-
 private theorem exists_mul_deriv_pow_eq_pow_mul {k : Type*} [CommRing k] {S : Type*}
     [CommRing S] [Algebra k S] (Δ : Derivation k S S) (b : S) (n : ℕ) :
     ∃ c : S, b * Δ (b ^ n) = b ^ n * c := by
@@ -159,12 +150,6 @@ theorem taylorReproduces_mvPolynomial {k : Type*} [CommRing k] {ι : Type*}
   have h := RingHom.congr_fun key x
   simp only [RingHom.coe_comp, Function.comp_apply, Taylor.truncTaylorHom_apply] at h
   exact Ideal.Quotient.eq.1 h
-
-theorem sub_mem_maximalIdeal_comm {R B : Type*} [CommRing R] [CommRing B] [IsLocalRing B]
-    (φ φ' : R →+* B) (h : ∀ f : R, φ f - φ' f ∈ maximalIdeal B) :
-    ∀ f : R, φ' f - φ f ∈ maximalIdeal B := by
-  intro f
-  simpa [neg_sub] using Submodule.neg_mem (maximalIdeal B) (h f)
 
 private theorem derivation_apply_eq_zero_of_formallyUnramified {P R : Type*} [CommRing P]
     [CommRing R] [Algebra P R] [Algebra.FormallyUnramified P R] {M : Type*} [AddCommGroup M]

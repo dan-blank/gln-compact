@@ -60,10 +60,6 @@ noncomputable def permAct : Equiv.Perm (Fin r) →* Aut (finFibrePow c r) :=
     change permHom c r (σ * τ) = (permAut c r τ).hom ≫ (permAut c r σ).hom
     exact permHom_mul c r σ τ)
 
-theorem permAct_hom (σ : Equiv.Perm (Fin r)) : (permAct c r σ).hom = permHom c r σ := rfl
-
-theorem permAct_inv (σ : Equiv.Perm (Fin r)) : (permAct c r σ).inv = permHom c r σ⁻¹ := rfl
-
 end finFibrePow
 
 theorem le_preimage_of_comp_eq {X Y : Scheme.{u}} (g : X ⟶ X) (q : X ⟶ Y) (h : g ≫ q = q)

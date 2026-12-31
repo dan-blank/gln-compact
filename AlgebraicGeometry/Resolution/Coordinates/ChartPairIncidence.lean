@@ -93,10 +93,6 @@ instance instEtaleChartPairSnd (c₁ c₂ : EtaleChart q V n) :
     AlgebraicGeometry.Etale (chartPairSnd c₁ c₂) :=
   etale_chartPairSnd c₁ c₂
 
-theorem chartPair_condition (c₁ c₂ : EtaleChart q V n) :
-    pullback.fst c₁.map c₂.map ≫ c₁.map = pullback.snd c₁.map c₂.map ≫ c₂.map :=
-  pullback.condition
-
 private theorem comp_appTop_apply {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
     (x : C.presheaf.obj (op ⊤)) :
     (f ≫ g).appTop.hom x = f.appTop.hom (g.appTop.hom x) := rfl
@@ -202,18 +198,6 @@ theorem chartPairSnd_chartPairPt (c₁ c₂ : EtaleChart q V n) (p : ↥P) (hp :
     rw [key]
   exact hA.symm.trans (h3.trans (hB.trans ((congrArg (fun z => V.ι.base z) e1).trans e2)))
 
-theorem exists_spec_field_chartPair (c₁ c₂ : EtaleChart q V n) (p : ↥P) (hp : p ∈ V)
-    (h : ChartsAgreeAt c₁ c₂ p hp) :
-    ∃ (K : CommRingCat.{u}), IsField K ∧
-      ∃ (f : Spec K ⟶ chartPair c₁ c₂) (y : ↥(Spec K)),
-        f.base y = chartPairPt c₁ c₂ p hp h ∧
-          f ≫ chartPairFst c₁ c₂ = f ≫ chartPairSnd c₁ c₂ := by
-  refine ⟨V.toScheme.residueField (openPoint V p hp), Field.toIsField _,
-    chartPairLift c₁ c₂ p hp h, specResidueFieldPt (openPoint V p hp), rfl, ?_⟩
-  show chartPairLift c₁ c₂ p hp h ≫ (pullback.fst c₁.map c₂.map ≫ V.ι) =
-      chartPairLift c₁ c₂ p hp h ≫ (pullback.snd c₁.map c₂.map ≫ V.ι)
-  rw [chartPairLift_fst_assoc, chartPairLift_snd_assoc]
-
 private theorem affineSpace_hom_ext {K : Type u} [Field K] {m : ℕ} {Z : Scheme.{u}}
     (f g : Z ⟶ affineSpaceOver K m)
     (h₁ : f ≫ affineSpaceStruct K m = g ≫ affineSpaceStruct K m)
@@ -297,25 +281,6 @@ theorem chartsAgreeAt_of_germ_sub_mem_maximalIdeal (c₁ c₂ : EtaleChart q V n
 
 end Pair
 
-theorem ideal_map_le_of_sub_mem {R S : Type*} [CommRing R] [CommRing S]
-    (φ ψ : R →+* S) (J : Ideal R)
-    (hsub : ∀ a ∈ J, φ a - ψ a ∈ Ideal.map ψ J) :
-    Ideal.map φ J ≤ Ideal.map ψ J := by
-  rw [Ideal.map_le_iff_le_comap]
-  intro a ha
-  rw [Ideal.mem_comap]
-  have h1 : φ a - ψ a ∈ Ideal.map ψ J := hsub a ha
-  have h2 : ψ a ∈ Ideal.map ψ J := Ideal.mem_map_of_mem ψ ha
-  have h3 : (φ a - ψ a) + ψ a ∈ Ideal.map ψ J := Ideal.add_mem _ h1 h2
-  simpa using h3
-
-theorem ideal_map_eq_of_sub_mem {R S : Type*} [CommRing R] [CommRing S]
-    (φ ψ : R →+* S) (J : Ideal R)
-    (h₁ : ∀ a ∈ J, φ a - ψ a ∈ Ideal.map ψ J)
-    (h₂ : ∀ a ∈ J, ψ a - φ a ∈ Ideal.map φ J) :
-    Ideal.map φ J = Ideal.map ψ J :=
-  le_antisymm (ideal_map_le_of_sub_mem φ ψ J h₁) (ideal_map_le_of_sub_mem ψ φ J h₂)
-
 section PairStalk
 
 variable {P : Scheme.{u}} {k : Type u} [Field k] {q : P ⟶ Spec (CommRingCat.of k)}
@@ -348,34 +313,6 @@ theorem chartPairSndStalkHom_eq (c₁ c₂ : EtaleChart q V n) (p : ↥P) (hp : 
       eqToHom (congrArg (fun y : ↥P => P.presheaf.stalk y)
           (chartPairSnd_chartPairPt c₁ c₂ p hp h).symm) ≫
         (chartPairSnd c₁ c₂).stalkMap (chartPairPt c₁ c₂ p hp h) := rfl
-
-theorem chartPair_stalkHom_ideal_map_eq (c₁ c₂ : EtaleChart q V n) (p : ↥P) (hp : p ∈ V)
-    (h : ChartsAgreeAt c₁ c₂ p hp) (J : Ideal ↥(P.presheaf.stalk p))
-    (h₁ : ∀ a ∈ J, (chartPairFstStalkHom c₁ c₂ p hp h).hom a
-        - (chartPairSndStalkHom c₁ c₂ p hp h).hom a
-        ∈ Ideal.map (chartPairSndStalkHom c₁ c₂ p hp h).hom J)
-    (h₂ : ∀ a ∈ J, (chartPairSndStalkHom c₁ c₂ p hp h).hom a
-        - (chartPairFstStalkHom c₁ c₂ p hp h).hom a
-        ∈ Ideal.map (chartPairFstStalkHom c₁ c₂ p hp h).hom J) :
-    Ideal.map (chartPairFstStalkHom c₁ c₂ p hp h).hom J
-      = Ideal.map (chartPairSndStalkHom c₁ c₂ p hp h).hom J :=
-  ideal_map_eq_of_sub_mem _ _ J h₁ h₂
-
-theorem chartPair_stalkHom_ideal_map_eq_of_congr (c₁ c₂ : EtaleChart q V n) (p : ↥P)
-    (hp : p ∈ V) (h : ChartsAgreeAt c₁ c₂ p hp) (J : Ideal ↥(P.presheaf.stalk p))
-    (M : Ideal ↥((chartPair c₁ c₂).presheaf.stalk (chartPairPt c₁ c₂ p hp h)))
-    (hM : ∀ a : ↥(P.presheaf.stalk p), (chartPairFstStalkHom c₁ c₂ p hp h).hom a
-        - (chartPairSndStalkHom c₁ c₂ p hp h).hom a ∈ M)
-    (hM₁ : M ≤ Ideal.map (chartPairSndStalkHom c₁ c₂ p hp h).hom J)
-    (hM₂ : M ≤ Ideal.map (chartPairFstStalkHom c₁ c₂ p hp h).hom J) :
-    Ideal.map (chartPairFstStalkHom c₁ c₂ p hp h).hom J
-      = Ideal.map (chartPairSndStalkHom c₁ c₂ p hp h).hom J := by
-  refine chartPair_stalkHom_ideal_map_eq c₁ c₂ p hp h J (fun a _ => hM₁ (hM a))
-    (fun a _ => ?_)
-  have hneg : -((chartPairFstStalkHom c₁ c₂ p hp h).hom a
-      - (chartPairSndStalkHom c₁ c₂ p hp h).hom a) ∈ M := Submodule.neg_mem M (hM a)
-  rw [neg_sub] at hneg
-  exact hM₂ hneg
 
 end PairStalk
 

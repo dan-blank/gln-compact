@@ -82,22 +82,6 @@ theorem maximalIdeal_stalk_ne_bot_of_specializes
   · exact hcq hcc
   · exact haq haa
 
-theorem stalkIdeal_vanishingIdeal_of_isGenericPoint
-    (X : Scheme.{u}) (S : Closeds ↥X) (x : ↥X)
-    (hx : IsGenericPoint x (S : Set ↥X)) :
-    Hironaka.stalkIdeal (Scheme.IdealSheafData.vanishingIdeal S) x
-      = IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x) := by
-  have hx' : closure ({x} : Set ↥X) = (S : Set ↥X) := hx
-  have hSirr : IsIrreducible (S : Set ↥X) := by
-    rw [← hx']
-    exact isIrreducible_singleton.closure
-  have hMax : Maximal (fun s : Set ↥X => IsIrreducible s ∧ s ⊆ (S : Set ↥X)) (S : Set ↥X) := by
-    constructor
-    · exact ⟨hSirr, subset_rfl⟩
-    · intro b hb _
-      exact hb.2
-  exact _root_.Hironaka.stalkIdeal_vanishingIdeal_of_isGenericPoint S x (S : Set ↥X) hMax hx
-
 theorem orderAt_vanishingIdeal_eq_one_of_not_mem_irreducibleComponents
     (X : Scheme.{u}) [IsLocallyNoetherian X] (S : Closeds ↥X) (x : ↥X)
     (hx : IsGenericPoint x (S : Set ↥X))

@@ -392,17 +392,4 @@ theorem chartEquiv_symm_comp_chartSubst (R : Type u) [CommRing R] {σ : Type v} 
       = chartRingHom (coordIdeal R S) (coordGen R S s hs) :=
   (exists_chartEquiv R S s hs).choose_spec
 
-theorem chartEquiv_chartRingHom (R : Type u) [CommRing R] {σ : Type v} [DecidableEq σ]
-    (S : Finset σ) (s : σ) (hs : s ∈ S) (f : MvPolynomial σ R) :
-    chartEquiv R S s hs (chartRingHom (coordIdeal R S) (coordGen R S s hs) f)
-      = chartSubst R S s f := by
-  have h := congrArg (fun g : MvPolynomial σ R →+*
-      HomogeneousLocalization.Away (reesGrading (coordIdeal R S))
-        (reesGen (coordIdeal R S) (coordGen R S s hs)) => g f)
-    (chartEquiv_symm_comp_chartSubst R S s hs)
-  simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    RingEquiv.toRingHom_eq_coe] at h
-  rw [← h]
-  exact (chartEquiv R S s hs).apply_symm_apply _
-
 end Hironaka

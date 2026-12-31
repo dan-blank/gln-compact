@@ -90,12 +90,6 @@ private theorem orderAt_le_one_aux {V : X.Opens} (hV : IsAffineOpen V) {n : ℕ}
   · rw [(orderAt_eq_zero_iff_not_mem_support D y).mpr hys]
     exact zero_le_one
 
-theorem orderAt_le_one_of_restrictIdeal_eq_coordIdeal_singleton {V : X.Opens}
-    (hV : IsAffineOpen V) {n : ℕ} (c : EtaleChart p V n) (j : Fin n) (D : X.IdealSheafData)
-    (hD : restrictIdeal D V = c.coordIdeal {j}) (y : X) (hy : y ∈ V) :
-    orderAt D y ≤ 1 :=
-  orderAt_le_one_aux p hV c {j} j (Finset.mem_singleton_self j) D hD y hy
-
 theorem orderAt_eq_one_of_restrictIdeal_eq_coordIdeal_singleton {V : X.Opens}
     (hV : IsAffineOpen V) {n : ℕ} (c : EtaleChart p V n) (j : Fin n) (D : X.IdealSheafData)
     (hD : restrictIdeal D V = c.coordIdeal {j}) (y : X) (hy : y ∈ V) (hys : y ∈ D.support) :

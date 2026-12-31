@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CupProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
 
 set_option autoImplicit false
@@ -19,8 +18,6 @@ abbrev OrderedCochainIndex (n : ℕ) : Type u := Fin (n + 1) → K.ι
 
 def orderedInter {n : ℕ} (t : K.OrderedCochainIndex n) : V.Opens := ⨅ j, K.U (t j)
 
-theorem inter_eq_orderedInter {n : ℕ} (s : K.Idx n) : K.inter s = K.orderedInter s.1 := rfl
-
 def orderedFace {n : ℕ} (t : K.OrderedCochainIndex (n + 1)) (j : Fin (n + 2)) : K.OrderedCochainIndex n := t ∘ Fin.succAbove j
 
 theorem orderedFace_apply {n : ℕ} (t : K.OrderedCochainIndex (n + 1)) (j : Fin (n + 2)) (k : Fin (n + 1)) :
@@ -29,30 +26,6 @@ theorem orderedFace_apply {n : ℕ} (t : K.OrderedCochainIndex (n + 1)) (j : Fin
 theorem orderedInter_le_orderedInter_orderedFace {n : ℕ} (t : K.OrderedCochainIndex (n + 1)) (j : Fin (n + 2)) :
     K.orderedInter t ≤ K.orderedInter (K.orderedFace t j) :=
   le_iInf fun k => iInf_le _ (j.succAbove k)
-
-def orderedFrontFace (a b n : ℕ) (h : a + b = n) (t : K.OrderedCochainIndex n) : K.OrderedCochainIndex a := fun j => t ⟨j.1, by omega⟩
-
-def orderedBackFace (a b n : ℕ) (h : a + b = n) (t : K.OrderedCochainIndex n) : K.OrderedCochainIndex b := fun j => t ⟨a + j.1, by omega⟩
-
-theorem orderedFrontFace_apply (a b n : ℕ) (h : a + b = n) (t : K.OrderedCochainIndex n) (j : Fin (a + 1)) :
-    K.orderedFrontFace a b n h t j = t ⟨j.1, by omega⟩ := rfl
-
-theorem orderedBackFace_apply (a b n : ℕ) (h : a + b = n) (t : K.OrderedCochainIndex n) (j : Fin (b + 1)) :
-    K.orderedBackFace a b n h t j = t ⟨a + j.1, by omega⟩ := rfl
-
-theorem frontFace_val (a b n : ℕ) (h : a + b = n) (s : K.Idx n) :
-    (K.frontFace a b n h s).1 = K.orderedFrontFace a b n h s.1 := rfl
-
-theorem backFace_val (a b n : ℕ) (h : a + b = n) (s : K.Idx n) :
-    (K.backFace a b n h s).1 = K.orderedBackFace a b n h s.1 := rfl
-
-theorem orderedInter_le_orderedInter_orderedFrontFace (a b n : ℕ) (h : a + b = n) (t : K.OrderedCochainIndex n) :
-    K.orderedInter t ≤ K.orderedInter (K.orderedFrontFace a b n h t) :=
-  le_iInf fun _ => iInf_le _ _
-
-theorem orderedInter_le_orderedInter_orderedBackFace (a b n : ℕ) (h : a + b = n) (t : K.OrderedCochainIndex n) :
-    K.orderedInter t ≤ K.orderedInter (K.orderedBackFace a b n h t) :=
-  le_iInf fun _ => iInf_le _ _
 
 def orderedSort {n : ℕ} (t : K.OrderedCochainIndex n) (hinj : Function.Injective t) : K.Idx n :=
   ⟨t ∘ Tuple.sort t, (Tuple.monotone_sort t).strictMono_of_injective (hinj.comp (Tuple.sort t).injective)⟩
@@ -88,16 +61,6 @@ theorem orderedCochainDiff_apply (n : ℕ) (c : F.orderedCochain K n) (t : K.Ord
     F.od K n c t = ∑ j : Fin (n + 2), ((-1 : ℤ) ^ (j : ℕ)) • F.res (K.orderedInter_le_orderedInter_orderedFace t j) (c (K.orderedFace t j)) := by
   simp only [od, LinearMap.pi_apply, LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.comp_apply,
     LinearMap.proj_apply]
-
-def orderedCup (a b n : ℕ) (h : a + b = n) (α : (unit π).orderedCochain K a) (β : F.orderedCochain K b) : F.orderedCochain K n :=
-  fun t => (V.presheaf.map (homOfLE (K.orderedInter_le_orderedInter_orderedFrontFace a b n h t)).op).hom (α (K.orderedFrontFace a b n h t))
-    • F.res (K.orderedInter_le_orderedInter_orderedBackFace a b n h t) (β (K.orderedBackFace a b n h t))
-
-theorem orderedCup_apply (a b n : ℕ) (h : a + b = n) (α : (unit π).orderedCochain K a) (β : F.orderedCochain K b) (t : K.OrderedCochainIndex n) :
-    F.orderedCup K a b n h α β t =
-      (V.presheaf.map (homOfLE (K.orderedInter_le_orderedInter_orderedFrontFace a b n h t)).op).hom (α (K.orderedFrontFace a b n h t))
-        • F.res (K.orderedInter_le_orderedInter_orderedBackFace a b n h t) (β (K.orderedBackFace a b n h t)) :=
-  rfl
 
 def orderedCochainRestriction (n : ℕ) : F.orderedCochain K n →ₗ[R] F.cochain K n :=
   LinearMap.pi fun s => LinearMap.proj (R := R) (φ := fun t : K.OrderedCochainIndex n => F.obj (K.orderedInter t)) s.1

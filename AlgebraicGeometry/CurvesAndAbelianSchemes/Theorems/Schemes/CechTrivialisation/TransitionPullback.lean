@@ -25,10 +25,6 @@ noncomputable def unitEndApp (W : Y.Opens)
     (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : (W : Scheme.{u}).presheaf.obj (op ⊤) :=
   (e.hom.val.app (op ⊤)).hom x
 
-theorem unitAutSection_eq (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W e = W.topIso.hom.hom (unitEndApp W e 1) := rfl
-
 end AlgebraicGeometry.Scheme.Modules
 
 namespace UnitAutSectionTransition
@@ -109,11 +105,6 @@ lemma comp_congr_right (f : T' ⟶ T) {g g' : T ⟶ A'} (H : g = g') (N : A'.Mod
     (pullbackComp f g).inv.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp f g').hom.app N =
       eqToHom (by rw [H]) := by
   subst H; simp
-
-lemma congr_nat {f f' : T' ⟶ T} (H : f = f') {M N : T.Modules} (φ : M ⟶ N) :
-    (pullbackCongr H).hom.app M ≫ (Scheme.Modules.pullback f').map φ =
-      (Scheme.Modules.pullback f).map φ ≫ (pullbackCongr H).hom.app N := by
-  subst H; simp [pullbackCongr]
 
 end coh
 

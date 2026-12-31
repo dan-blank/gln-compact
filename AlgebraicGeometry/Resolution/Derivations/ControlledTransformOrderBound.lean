@@ -104,15 +104,6 @@ theorem orderAt_controlledTransform_le_of_not_le (k : Type u) [Field k] [CharZer
   orderAt_controlledTransform_le k p π Z E hZ hπ I m hI z
     ((orderAt_le_iff_notMem_coSupport I m z).2 hz) x₁ hx₁
 
-theorem orderAt_controlledTransform_le_of_eventually (k : Type u) [Field k] [CharZero k]
-    {X X₁ : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (π : X₁ ⟶ X) [IsLocallyNoetherian X₁] (Z : X.IdealSheafData) (E : List X.IdealSheafData)
-    (hZ : CoordinatesDef1 p Z E) (hπ : IsBlowup π Z) (I : X.IdealSheafData) (m : ℕ)
-    (hI : I ≤ Z ^ m) (z : X) (hz : ∀ᶠ y in nhds z, orderAt I y ≤ (m : ℕ∞)) (x₁ : X₁)
-    (hx₁ : π.base x₁ = z) :
-    orderAt (controlledTransform π Z I m hπ hI) x₁ ≤ (m : ℕ∞) :=
-  orderAt_controlledTransform_le k p π Z E hZ hπ I m hI z hz.self_of_nhds x₁ hx₁
-
 theorem orderAt_controlledTransform_le_of_forall (k : Type u) [Field k] [CharZero k]
     {X X₁ : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
     (π : X₁ ⟶ X) [IsLocallyNoetherian X₁] (Z : X.IdealSheafData) (E : List X.IdealSheafData)
@@ -137,17 +128,5 @@ theorem coSupport_controlledTransform_subset_preimage (k : Type u) [Field k] [Ch
   have hle : ((m + 1 : ℕ) : ℕ∞) ≤ (m : ℕ∞) := le_trans hx₁ h
   have hcontra : m + 1 ≤ m := by exact_mod_cast hle
   omega
-
-theorem coSupport_controlledTransform_eq_empty (k : Type u) [Field k] [CharZero k]
-    {X X₁ : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (π : X₁ ⟶ X) [IsLocallyNoetherian X₁] (Z : X.IdealSheafData) (E : List X.IdealSheafData)
-    (hZ : CoordinatesDef1 p Z E) (hπ : IsBlowup π Z) (I : X.IdealSheafData) (m : ℕ)
-    (hI : I ≤ Z ^ m) (h : coSupport I (m + 1) = (∅ : Set X)) :
-    coSupport (controlledTransform π Z I m hπ hI) (m + 1) = (∅ : Set X₁) := by
-  apply Set.eq_empty_of_subset_empty
-  intro x₁ hx₁
-  have hx' := coSupport_controlledTransform_subset_preimage k p π Z E hZ hπ I m hI hx₁
-  rw [h, Set.preimage_empty] at hx'
-  exact hx'
 
 end Hironaka

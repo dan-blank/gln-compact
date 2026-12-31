@@ -284,12 +284,6 @@ theorem comap_vanishingIdeal_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
         Scheme.IdealSheafData.vanishingIdeal_support.symm
     _ = Scheme.IdealSheafData.vanishingIdeal S := by rw [hsupp]
 
-theorem comap_self_subschemeι (X : Scheme.{u}) (I : X.IdealSheafData) :
-    I.comap I.subschemeι = ⊥ := by
-  refine le_antisymm ?_ bot_le
-  have h := Scheme.IdealSheafData.comap_map_le (⊥ : (I.subscheme).IdealSheafData) I.subschemeι
-  rwa [Scheme.IdealSheafData.map_bot, Scheme.IdealSheafData.ker_subschemeι] at h
-
 theorem vanishingComapHypersurface : VanishingComapHypersurface.{u} := by
   intro W N U H T S x hS hTH hN
   simp only [vanishingRule_apply] at hN ⊢

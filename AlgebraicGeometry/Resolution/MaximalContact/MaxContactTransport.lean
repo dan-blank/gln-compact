@@ -48,11 +48,6 @@ def LocalAdmissibleAt (A₁ : P₁.IdealSheafData) (m : ℕ) (H₁ : P₁.IdealS
       (∃ (n : ℕ) (c : EtaleChart q U n) (j : Fin n),
         restrictIdeal H₁ U = c.coordIdeal {j} ∧ IsMaxContactCoord k q A₁ m c j))
 
-theorem isAdmissibleHypersurface_iff_forall_localAdmissibleAt (A₁ : P₁.IdealSheafData) (m : ℕ)
-    (H₁ : P₁.IdealSheafData) :
-    IsAdmissibleHypersurface k q A₁ m H₁ ↔ ∀ x : P₁, LocalAdmissibleAt k q A₁ m H₁ x :=
-  Iff.rfl
-
 end LocalForm
 
 section Transport

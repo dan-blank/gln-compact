@@ -48,11 +48,6 @@ theorem prodKerGraph_succ (a : Fin (r + 1) → (T ⟶ 𝒞)) (ha : ∀ i, a i �
       (graphOver f (a 0) (ha 0)).ker * prodKerGraph f (fun i => a i.succ) (fun i => ha i.succ) := by
   simp [prodKerGraph, Fin.prod_univ_succ]
 
-theorem prodKerGraph_comp_equiv (σ : Equiv.Perm (Fin r)) (a : Fin r → (T ⟶ 𝒞))
-    (ha : ∀ i, a i ≫ f = g) :
-    prodKerGraph f (fun i => a (σ i)) (fun i => ha (σ i)) = prodKerGraph f a ha :=
-  Equiv.prod_comp σ (fun i => (graphOver f (a i) (ha i)).ker)
-
 def SameDivisor (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) (b : Fin r → (T ⟶ 𝒞))
     (hb : ∀ i, b i ≫ f = g) : Prop :=
   prodKerGraph f a ha = prodKerGraph f b hb
@@ -60,11 +55,6 @@ def SameDivisor (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) (b : Fi
 namespace SameDivisor
 
 variable {f}
-
-theorem iff {a : Fin r → (T ⟶ 𝒞)} {ha : ∀ i, a i ≫ f = g} {b : Fin r → (T ⟶ 𝒞)}
-    {hb : ∀ i, b i ≫ f = g} :
-    SameDivisor f a ha b hb ↔ prodKerGraph f a ha = prodKerGraph f b hb :=
-  Iff.rfl
 
 theorem refl (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) : SameDivisor f a ha a ha :=
   Eq.refl _
@@ -80,10 +70,6 @@ theorem trans {a : Fin r → (T ⟶ 𝒞)} {ha : ∀ i, a i ≫ f = g} {b : Fin 
     {hb : ∀ i, b i ≫ f = g} {c : Fin r → (T ⟶ 𝒞)} {hc : ∀ i, c i ≫ f = g}
     (h₁ : SameDivisor f a ha b hb) (h₂ : SameDivisor f b hb c hc) : SameDivisor f a ha c hc :=
   Eq.trans h₁ h₂
-
-theorem comp_equiv (σ : Equiv.Perm (Fin r)) (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) :
-    SameDivisor f (fun i => a (σ i)) (fun i => ha (σ i)) a ha :=
-  prodKerGraph_comp_equiv f σ a ha
 
 end SameDivisor
 
@@ -144,24 +130,5 @@ noncomputable abbrev tautIdeal : (pullback f (toBase f r)).IdealSheafData :=
   prodKerGraph f (proj f r) (proj_comp f r)
 
 end fibrePowOver
-
-section FieldComparison
-
-variable {k : Type u} [Field k] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of k)) (r : ℕ)
-
-theorem fibrePowOver_eq_finFibrePow : fibrePowOver c r = finFibrePow c r := rfl
-
-theorem fibrePowOver.proj_eq_finFibrePow_proj (i : Fin r) :
-    fibrePowOver.proj c r i = finFibrePow.proj c r i := rfl
-
-theorem fibrePowOver.toBase_eq_finFibrePow_toBase :
-    fibrePowOver.toBase c r = finFibrePow.toBase c r := rfl
-
-theorem fibrePowOver.tautIdeal_eq_prod_ker_lift :
-    fibrePowOver.tautIdeal c r = ∏ i : Fin r,
-      (pullback.lift (WidePullback.π (fun _ : Fin r => c) i) (𝟙 (finFibrePow c r))
-        (by rw [Category.id_comp]; exact WidePullback.π_arrow _ i)).ker := rfl
-
-end FieldComparison
 
 end AlgebraicGeometry

@@ -161,14 +161,6 @@ theorem not_derivIdeal_le_pow (k : Type*) [CommRing k] {R : Type*} [CommRing R] 
   exact mem_pow_succ_of_deriv_mem_pow k x D hD hr (h1 hf)
     (fun i => h (derivation_apply_mem_derivIdeal k I (D i) hf))
 
-theorem isUnit_natCast_of_one_le (R : Type*) [CommRing R] [Algebra ℚ R] {n : ℕ} (hn : 1 ≤ n) :
-    IsUnit ((n : ℕ) : R) := by
-  have hn0 : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  have h : ((n : ℕ) : R) = algebraMap ℚ R ((n : ℕ) : ℚ) := (map_natCast (algebraMap ℚ R) n).symm
-  refine ⟨⟨((n : ℕ) : R), algebraMap ℚ R ((n : ℚ)⁻¹), ?_, ?_⟩, rfl⟩
-  · rw [h, ← map_mul, mul_inv_cancel₀ hn0, map_one]
-  · rw [h, ← map_mul, inv_mul_cancel₀ hn0, map_one]
-
 private theorem enat_eq_of_le_of_not_le (n : ℕ) (a : ℕ∞) (h1 : (n : ℕ∞) ≤ a)
     (h2 : ¬ ((n + 1 : ℕ) : ℕ∞) ≤ a) : a = (n : ℕ∞) := by
   rcases eq_top_or_lt_top a with rfl | hlt
@@ -234,23 +226,5 @@ theorem idealOrder_derivIdealIter (k : Type*) [CommRing k] {R : Type*} [CommRing
       rw [derivIdealIter_succ]
       have heq : r - j - 1 = r - (j + 1) := by omega
       rwa [heq] at h
-
-theorem idealOrder_derivIdeal_rat (k : Type*) [CommRing k] {R : Type*} [CommRing R]
-    [IsLocalRing R] [Algebra k R] [Algebra ℚ R] {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (x : ι → R) (D : ι → Derivation k R R)
-    (hD : ∀ i j, D i (x j) = if i = j then 1 else 0)
-    (hx : Ideal.span (Set.range x) = IsLocalRing.maximalIdeal R)
-    {I : Ideal R} {r : ℕ} (hr : 1 ≤ r) (hI : idealOrder I = (r : ℕ∞)) :
-    idealOrder (derivIdeal k I) = ((r - 1 : ℕ) : ℕ∞) :=
-  idealOrder_derivIdeal k x D hD hx (fun _ hn => isUnit_natCast_of_one_le R hn) hr hI
-
-theorem idealOrder_derivIdealIter_rat (k : Type*) [CommRing k] {R : Type*} [CommRing R]
-    [IsLocalRing R] [Algebra k R] [Algebra ℚ R] {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (x : ι → R) (D : ι → Derivation k R R)
-    (hD : ∀ i j, D i (x j) = if i = j then 1 else 0)
-    (hx : Ideal.span (Set.range x) = IsLocalRing.maximalIdeal R)
-    {I : Ideal R} {r : ℕ} (hI : idealOrder I = (r : ℕ∞)) {j : ℕ} (hj : j ≤ r) :
-    idealOrder (derivIdealIter k j I) = ((r - j : ℕ) : ℕ∞) :=
-  idealOrder_derivIdealIter k x D hD hx (fun _ hn => isUnit_natCast_of_one_le R hn) hI hj
 
 end Hironaka

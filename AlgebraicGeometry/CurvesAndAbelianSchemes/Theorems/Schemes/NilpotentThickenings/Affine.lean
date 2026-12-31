@@ -27,12 +27,6 @@ theorem res_res (X : Scheme.{u}) {U V W : X.Opens} (h : V ≤ U) (h' : W ≤ V) 
   rw [← X.presheaf.map_comp]
   rfl
 
-theorem res_self (X : Scheme.{u}) {U : X.Opens} (h : U ≤ U) (s : Γ(X, U)) : res X h s = s := by
-  change (X.presheaf.map (homOfLE h).op).hom s = s
-  have : (homOfLE h).op = 𝟙 (op U) := Subsingleton.elim _ _
-  rw [this, X.presheaf.map_id]
-  rfl
-
 def K (U : X.Opens) : Ideal Γ(X, U) := RingHom.ker (i.app U).hom
 
 theorem mem_K_iff {U : X.Opens} (z : Γ(X, U)) : z ∈ K i U ↔ (i.app U).hom z = 0 := Iff.rfl

@@ -374,13 +374,6 @@ theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
     f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
   ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
 
-theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  refine ⟨(π : F), ?_, ?_⟩
-  · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-  · rw [v.ord_coe_irreducible hπ]
-    exact one_pos
-
 end SinglePlace
 
 section PlaceRestriction
@@ -1224,18 +1217,6 @@ def heckeFibreGeomLevelPic0OfIsCurveOver :
   heckeFibreGeomLevelPic0 K N data hKr (perfect_of_isAlgClosed K)
     (deg_eq_one_modularFunctionFieldC K N)
 
-theorem frobeniusPushforwardGeomLevelPic0OfIsCurveOver_eq :
-    frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr
-      = frobeniusPushforwardGeomLevelPic0 K N data hKr (perfect_of_isAlgClosed K)
-          (deg_eq_one_modularFunctionFieldC K N) :=
-  rfl
-
-theorem heckeFibreGeomLevelPic0OfIsCurveOver_eq :
-    heckeFibreGeomLevelPic0OfIsCurveOver K N data hKr
-      = heckeFibreGeomLevelPic0 K N data hKr (perfect_of_isAlgClosed K)
-          (deg_eq_one_modularFunctionFieldC K N) :=
-  rfl
-
 @[simp]
 theorem frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk
     (D : Divisor.degZero (K := K) (F := modularFunctionFieldC K N)) :
@@ -1260,8 +1241,4 @@ theorem heckeFibreGeomLevelPic0OfIsCurveOver_mk
           (deg_eq_one_modularFunctionFieldC K N) D) :=
   rfl
 
-end ModularCurve
-
-namespace ModularCurve
-open AlgebraicCurve
 end ModularCurve

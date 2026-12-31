@@ -29,11 +29,6 @@ section RestrictionLemmas
 
 variable {V : Scheme.{u}}
 
-theorem res_refl {O : V.Opens} (h : O ≤ O) (x : Γ(V, O)) :
-    (V.presheaf.map (homOfLE h).op).hom x = x := by
-  have : (homOfLE h : O ⟶ O) = 𝟙 O := rfl
-  rw [this, op_id, V.presheaf.map_id]; rfl
-
 theorem res_res {O₁ O₂ O₃ : V.Opens} (h12 : O₁ ≤ O₂) (h23 : O₂ ≤ O₃)
     (x : Γ(V, O₃)) :
     (V.presheaf.map (homOfLE h12).op).hom ((V.presheaf.map (homOfLE h23).op).hom x)

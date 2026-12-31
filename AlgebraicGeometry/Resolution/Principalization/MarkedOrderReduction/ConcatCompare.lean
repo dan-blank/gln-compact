@@ -70,14 +70,6 @@ def empty (X : Scheme.{u}) : BlowupData X := emptyBlowupData X
 theorem empty_length (X : Scheme.{u}) : (empty X).length = 0 :=
   emptyBlowupData_length X
 
-@[simp]
-theorem empty_obj (X : Scheme.{u}) (i : ℕ) : (empty X).obj i = X :=
-  emptyBlowupData_obj X i
-
-@[simp]
-theorem empty_isoZero (X : Scheme.{u}) : (empty X).isoZero = Iso.refl X :=
-  emptyBlowupData_isoZero X
-
 theorem concat_obj_eq_splice {X : Scheme.{u}} (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) {j : ℕ} (h : j = s.length) :
     (s.concat t).obj j = s.obj s.length := by
@@ -96,14 +88,6 @@ def concatUpperIso {X : Scheme.{u}} (s : BlowupData X) (t : BlowupData (s.obj s.
   else
     eqToIso (concat_obj_eq_splice s t (by omega)) ≪≫ t.isoZero.symm ≪≫
       eqToIso (congrArg (fun n => t.obj n) (show (0 : ℕ) = i by omega))
-
-theorem concatUpperIso_splice {X : Scheme.{u}} (s : BlowupData X)
-    (t : BlowupData (s.obj s.length)) :
-    (s.concatUpperIso t 0 s.length (Nat.add_zero s.length).symm).hom ≫ t.isoZero.hom =
-      eqToHom (concat_obj_eq_splice s t rfl) := by
-  unfold concatUpperIso
-  rw [dif_neg (Nat.lt_irrefl 0)]
-  simp
 
 private theorem concatUpperIso_hom_of_pos {X : Scheme.{u}} (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) (i j : ℕ) (hi : 0 < i) (h : j = s.length + i) :

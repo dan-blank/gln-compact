@@ -28,8 +28,6 @@ def eqRes {U U' : Y.Opens} (h : U = U') : G.obj U' ≃ₗ[R] G.obj U :=
     (by rw [← G.res_comp h.le h.ge]; exact G.res_refl U)
     (by rw [← G.res_comp h.ge h.le]; exact G.res_refl U')
 
-theorem eqRes_apply {U U' : Y.Opens} (h : U = U') (x : G.obj U') : eqRes G h x = G.res h.le x := rfl
-
 end EqRes
 
 section Affine

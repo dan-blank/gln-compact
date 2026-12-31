@@ -375,10 +375,6 @@ theorem key_identity (i j k : Fin (N + 1)) (W : X.Opens)
     exact h.symm
   rw [e1, e2, e2, ← map_mul, ← map_mul, awayMap_ellRatio_mul]
 
-theorem preimage_comp_linMap (i : Fin (N + 1)) :
-    (𝔓.toProj ≫ ProjSpace.linMap R N U hU) ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X i) =
-      𝔓.toProj ⁻¹ᵁ Proj.basicOpen 𝒜 (ell U i) := rfl
-
 theorem app_ratio_smul_σ' (i j : Fin (N + 1)) :
     ((𝔓.toProj ≫ ProjSpace.linMap R N U hU).app (Proj.basicOpen 𝒜 (MvPolynomial.X i))
         (Proj.awayToSection _ (MvPolynomial.X i) (ProjSpace.ratio R N i j))) •

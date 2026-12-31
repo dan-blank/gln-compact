@@ -85,11 +85,6 @@ scoped instance : IsAffineHom (fst' I q) := MorphismProperty.pullback_fst _ _ in
 def alg (U : P.Opens) : A →+* Γ(P, U) :=
   ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ q.appLE ⊤ U le_top).hom
 
-lemma alg_res {U V : P.Opens} (h : V ≤ U) (a : A) :
-    P.presheaf.map (homOfLE h).op (alg q U a) = alg q V a := by
-  simp only [alg, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
-
 def T (W : (P₁ I q).Opens) : Γ(P₁ I q, W) :=
   ((snd₁ I q).appLE ⊤ W le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of A[X])).inv.hom X)
 
@@ -273,9 +268,6 @@ def φg : OModulePresheaf.Hom (OModulePresheaf.unit (π' I q))
   naturality {W W'} h := by
     refine LinearMap.ext fun x => ?_
     exact (g_appLE_res I q h x).symm
-
-lemma φg_app (W' : (P' I q).Opens) (x : Γ(P' I q, W')) :
-    (φg I q).app W' x = ((g I q).appLE W' (g I q ⁻¹ᵁ W') le_rfl).hom x := rfl
 
 abbrev F' : OModulePresheaf (π' I q) := OModulePresheaf.im (φg I q)
 

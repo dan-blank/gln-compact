@@ -409,9 +409,6 @@ theorem inv_mul_res (h : D.invMulL = D.unitC) : (D.res b₂ u hu).invMulL = (D.r
 theorem Laws.res (hD : D.Laws) : (D.res b₂ u hu).Laws :=
   ⟨D.assoc_res b₂ u hu hD.assoc, D.one_mul_res b₂ u hu hD.one_mul, D.inv_mul_res b₂ u hu hD.inv_mul⟩
 
-theorem comm_res (hD : D.commL = D.m) : (D.res b₂ u hu).commL = (D.res b₂ u hu).m :=
-  eq_of_baseChangeTransition_of_baseChangeStructure b₂ u hu (by rw [res_commL_comp_baseChangeTransition, mul_comp_baseChangeTransition, hD]) (by rw [commL_comp_baseChangeStructure, (D.res b₂ u hu).hm])
-
 end Dat
 
 end Data

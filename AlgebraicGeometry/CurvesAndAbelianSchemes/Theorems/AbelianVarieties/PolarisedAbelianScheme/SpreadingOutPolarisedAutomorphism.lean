@@ -65,24 +65,7 @@ end Comparison
 
 end NoetherianApproxBaseChange
 
-namespace SpreadingOutBaseChange
-
-open NoetherianApproxBaseChange
-
-theorem nonempty_pullback_iso {X P P' : Scheme.{u}} (e : X ≅ P) (cX : P ⟶ P') (gA : X ⟶ P')
-    (hgA : gA = e.hom ≫ cX) (M' : P'.Modules) (N : X.Modules)
-    (h : Nonempty ((Scheme.Modules.pullback cX).obj M' ≅ (Scheme.Modules.pullback e.inv).obj N)) :
-    Nonempty ((Scheme.Modules.pullback gA).obj M' ≅ N) := by
-  obtain ⟨e₁⟩ := h
-  exact ⟨(Scheme.Modules.pullbackCongr hgA).app M' ≪≫ ((Scheme.Modules.pullbackComp e.hom cX).app M').symm ≪≫
-    (Scheme.Modules.pullback e.hom).mapIso e₁ ≪≫ (Scheme.Modules.pullbackComp e.hom e.inv).app N ≪≫
-    (Scheme.Modules.pullbackCongr e.hom_inv_id).app N ≪≫ (Scheme.Modules.pullbackId X).app N⟩
-
-end SpreadingOutBaseChange
-p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.SpreadingOutBaseChange"
-
 end NoetherianBaseChangeLemmas
-p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.SpreadingOutBaseChange"
 
 namespace FinitelyGeneratedStages
 
@@ -110,7 +93,7 @@ theorem isDirectLimit (hB : B.FG) : IsDirectLimit (fun i j h => ⇑(φ B i j h))
   compatibility _ _ _ _ := rfl
 
 end FinitelyGeneratedStages
-p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.SpreadingOutBaseChange FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.FinitelyGeneratedStages"
+p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.FinitelyGeneratedStages"
 
 namespace PolarisationPullbackSpread
 
@@ -155,7 +138,7 @@ def fieldPoint (k : Type u) [Field k] : ↥(Spec (CommRingCat.of k)) :=
   (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum k)
 
 end PolarisationPullbackSpread
-p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.SpreadingOutBaseChange FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.FinitelyGeneratedStages FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.PolarisationPullbackSpread"
+p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.FinitelyGeneratedStages FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso_of_pullback_pol_iso.PolarisationPullbackSpread"
 
 open scoped TensorProduct
 open AlgebraicGeometry.PolarisedAbelianScheme GoodReductionJacobian.RelativeGroupLaw PolarisationPullbackSpread

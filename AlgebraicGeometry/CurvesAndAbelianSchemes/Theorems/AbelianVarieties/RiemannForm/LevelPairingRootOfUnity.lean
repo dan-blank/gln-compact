@@ -50,16 +50,6 @@ theorem isConstScalar_id {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (
   intro U s
   simp [map_one, one_smul]
 
-theorem isConstScalar_conj {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    {M N : A.Modules} (e : N ≅ M) {σ : M ⟶ M} {c : k} (hσ : IsConstScalar f σ c) :
-    IsConstScalar f (e.hom ≫ σ ≫ e.inv) c := by
-  intro U s
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply]
-  rw [hσ U, Scheme.Modules.Hom.app_smul]
-  congr 1
-  rw [← CategoryTheory.comp_apply, ← Scheme.Modules.Hom.comp_app, e.hom_inv_id, Scheme.Modules.Hom.id_app]
-  rfl
-
 end Law4Root
 
 open Law4Root in

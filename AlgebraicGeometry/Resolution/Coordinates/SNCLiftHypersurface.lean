@@ -44,32 +44,6 @@ private theorem appLE_preimage_naturality {Y Q : Scheme.{u}} (f : Y ⟶ Q) {A B 
 
 end ChartRestrict
 
-section PrimeIdealRestrict
-
-variable {X : Scheme.{u}}
-
-theorem mem_primeIdealOf_restrict_iff {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (hVU : V ≤ U) {x : X} (hx : x ∈ V) (f : Γ(X, U)) :
-    (X.presheaf.map (homOfLE hVU).op).hom f ∈ (hV.primeIdealOf ⟨x, hx⟩).asIdeal ↔
-      f ∈ (hU.primeIdealOf ⟨x, hVU hx⟩).asIdeal := by
-  have hbo : X.basicOpen ((X.presheaf.map (homOfLE hVU).op).hom f) = V ⊓ X.basicOpen f := by
-    simp
-  constructor
-  · intro hmem
-    by_contra hf
-    have hxb : x ∈ X.basicOpen f := mem_basicOpen_of_notMem_primeIdealOf hU (hVU hx) f hf
-    refine notMem_basicOpen_of_mem_primeIdealOf hV hx _ hmem ?_
-    rw [hbo]
-    exact ⟨hx, hxb⟩
-  · intro hmem
-    by_contra hf
-    have hxb : x ∈ X.basicOpen ((X.presheaf.map (homOfLE hVU).op).hom f) :=
-      mem_basicOpen_of_notMem_primeIdealOf hV hx _ hf
-    rw [hbo] at hxb
-    exact notMem_basicOpen_of_mem_primeIdealOf hU (hVU hx) f hmem hxb.2
-
-end PrimeIdealRestrict
-
 section JacobianAlgebra
 
 variable {k : Type*} [CommRing k] {ι : Type*} [Fintype ι] [DecidableEq ι]

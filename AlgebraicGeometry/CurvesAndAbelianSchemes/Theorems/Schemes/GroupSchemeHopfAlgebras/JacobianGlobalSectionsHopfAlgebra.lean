@@ -54,9 +54,6 @@ noncomputable scoped instance hopfAlgebraUnop (A : (CommAlgCat.{u} R)ᵒᵖ) [Gr
     rw [comul_unop_def, counit_unop_def, LinearMap.lTensor_def, ← LinearMap.comp_assoc]
     exact h
 
-lemma antipode_unop_def (A : (CommAlgCat.{u} R)ᵒᵖ) [GrpObj A] :
-    HopfAlgebra.antipode R (A := A.unop) = ι[A].unop.hom.toLinearMap := rfl
-
 scoped instance isCocommUnop (A : (CommAlgCat.{u} R)ᵒᵖ) [MonObj A] [IsCommMonObj A] :
     Coalgebra.IsCocomm R A.unop where
   comm_comp_comul := by
@@ -109,15 +106,6 @@ lemma isCommMonObj_of_fullyFaithful [BraidedCategory C] [BraidedCategory D] [Mon
   refine ⟨hF.map_injective ?_⟩
   simp only [Functor.map_comp, FullyFaithful.monObj_mul, FullyFaithful.map_preimage]
   rw [map_braiding_hom_comp_δ_assoc, IsCommMonObj.mul_comm]
-
-noncomputable def homMulEquivOfFullyFaithful [MonObj (F.obj X)] (Y : C) :
-    letI := hF.monObj X; (Y ⟶ X) ≃* (F.obj Y ⟶ F.obj X) :=
-  letI := hF.monObj X
-  { hF.homEquiv with
-    map_mul' := map_hom_mul F (map_mul_monObj F hF X) }
-
-lemma homMulEquivOfFullyFaithful_apply [MonObj (F.obj X)] {Y : C} (f : Y ⟶ X) :
-    homMulEquivOfFullyFaithful F hF X Y f = F.map f := rfl
 
 lemma map_mul_of_fullyFaithful [MonObj (F.obj X)] {Y : C} (f g : Y ⟶ X) :
     letI := hF.monObj X; F.map (f * g) = F.map f * F.map g :=
@@ -294,10 +282,6 @@ attribute [local instance] secAlgebra
 noncomputable scoped instance : (specOver R).OplaxMonoidal := .ofChosenFiniteProducts _
 
 noncomputable abbrev ΓOp : (CommAlgCat.{u} R)ᵒᵖ := op (CommAlgCat.of R Γ(G.left, ⊤))
-
-lemma specOver_obj_ΓOp :
-    (specOver R).obj (ΓOp G) =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R Γ(G.left, ⊤)))) := rfl
 
 variable [GrpObj G] [IsAffine G.left]
 

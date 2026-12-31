@@ -210,9 +210,6 @@ def principal : AddSubgroup (Divisor K F) where
     exact ⟨f⁻¹, inv_ne_zero hf, fun v => by
       rw [Finsupp.neg_apply, hD v, v.ord_inv]⟩
 
-theorem mem_principal {D : Divisor K F} :
-    D ∈ principal (K := K) (F := F) ↔ IsPrincipal D := Iff.rfl
-
 end Divisor
 
 class HasPrincipalDivisors : Prop where
@@ -249,9 +246,6 @@ theorem mem_torsion {n : ℕ} {x : Pic0 K F} : x ∈ torsion K F n ↔ (n : ℤ)
   Submodule.mem_torsionBy_iff _ _
 
 end Pic0
-
-def AbelJacobiCard (p : ℕ) (g : ℕ) : Prop :=
-  ∀ n : ℕ, Nat.card (Pic0.torsion K F (p ^ n)) = p ^ (2 * g * n)
 
 namespace Place
 

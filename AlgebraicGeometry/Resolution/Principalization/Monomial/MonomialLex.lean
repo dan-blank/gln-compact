@@ -64,44 +64,6 @@ theorem lex_sortedPositions_image_iff {n n' : ℕ} [DecidableEq (Fin n')]
     sortedPositions_def, sortedPositions_def]
   exact h1.trans h2.symm
 
-theorem lexInvariantUnderRelabel : LexInvariantUnderRelabel :=
-  fun _ _ f hf J J' _ => (lex_sortedPositions_image_iff f hf J J').symm
-
-theorem exists_min_sdiff_iff {α : Type*} [LinearOrder α] [DecidableEq α] (s t : Finset α) :
-    (∃ a ∈ s, a ∉ t ∧ ∀ b ∈ t, b ∉ s → a < b) ↔
-      (∃ a ∈ s, a ∉ t ∧ ∀ b, b < a → (b ∈ s ↔ b ∈ t)) := by
-  constructor
-  · rintro ⟨a, has, hat, hmin⟩
-    have haD : a ∈ (s \ t) ∪ (t \ s) :=
-      Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨has, hat⟩)
-    have hne : ((s \ t) ∪ (t \ s)).Nonempty := ⟨a, haD⟩
-    have hcmem : ((s \ t) ∪ (t \ s)).min' hne ∈ (s \ t) ∪ (t \ s) :=
-      Finset.min'_mem _ hne
-    have hkey : ((s \ t) ∪ (t \ s)).min' hne ∈ s ∧ ((s \ t) ∪ (t \ s)).min' hne ∉ t := by
-      rcases Finset.mem_union.mp hcmem with h | h
-      · exact ⟨(Finset.mem_sdiff.mp h).1, (Finset.mem_sdiff.mp h).2⟩
-      · obtain ⟨h1, h2⟩ := Finset.mem_sdiff.mp h
-        exact absurd (Finset.min'_le ((s \ t) ∪ (t \ s)) a haD)
-          (not_le.mpr (hmin _ h1 h2))
-    refine ⟨((s \ t) ∪ (t \ s)).min' hne, hkey.1, hkey.2, ?_⟩
-    intro b hb
-    have hbD : b ∉ (s \ t) ∪ (t \ s) := fun h =>
-      absurd (Finset.min'_le ((s \ t) ∪ (t \ s)) b h) (not_le.mpr hb)
-    constructor
-    · intro h
-      by_contra h'
-      exact hbD (Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨h, h'⟩))
-    · intro h
-      by_contra h'
-      exact hbD (Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨h, h'⟩))
-  · rintro ⟨a, has, hat, hmin⟩
-    refine ⟨a, has, hat, ?_⟩
-    intro b hbt hbs
-    rcases lt_trichotomy a b with h | rfl | h
-    · exact h
-    · exact absurd hbt hat
-    · exact absurd ((hmin b h).mpr hbt) hbs
-
 def revPos (n : ℕ) (j : Fin n) : ℕ := n - 1 - (j : ℕ)
 
 theorem revPos_lt_revPos_iff {n : ℕ} (j j' : Fin n) :

@@ -40,11 +40,6 @@ attribute [local instance] FermatProofs.S_AlgebraicGeometry_RelPicard_Rigidified
 scoped instance : IsDirected (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.Idx B) (· ≤ ·) :=
   ⟨fun i j => ⟨RigidifiedDescentAux.FGStages.sup B i j, (le_sup_left : i.1 ≤ i.1 ⊔ j.1), (le_sup_right : j.1 ≤ i.1 ⊔ j.1)⟩⟩
 
-private theorem _root_.CubeDescentAux.FGStages.isNoetherianRing [IsNoetherianRing A₀] (i : FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.Idx B) : IsNoetherianRing (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.G B i) := by
-  have := (Subalgebra.fg_iff_finiteType i.1).mp i.2.1
-  exact Algebra.FiniteType.isNoetherianRing A₀ ↥i.1
-
-p2m_export "CubeDescentAux.FGStages" "isNoetherianRing"
 end FGStages
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_fg_subalgebra_isPullback_prodStr_model.CubeDescentAux.FGStages"
 
@@ -1091,8 +1086,6 @@ variable {A₀ : Type} [CommRing A₀] {A : Type} [CommRing A] [Algebra A₀ A] 
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.φ_apply
 
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.g_apply
-
-theorem g_comp_φ (i j : FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.Idx B) (h : i ≤ j) : (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.g B j).comp (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.φ B i j h) = FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.g B i := rfl
 
 attribute [local instance] FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_pullback_iso_comp_eq_comp_of_isIso.FinitelyGeneratedStages.instDirectedSystemIdxGCoeRingHomφ
 

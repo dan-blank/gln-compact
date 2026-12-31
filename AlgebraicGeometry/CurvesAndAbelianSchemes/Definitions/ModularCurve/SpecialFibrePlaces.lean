@@ -8,14 +8,6 @@ set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 
-namespace AlgebraicCurve.Place
-
-open IsDedekindDomain WithZero IsLocalRing
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-end AlgebraicCurve.Place
-
 noncomputable section
 
 open AlgebraicCurve Polynomial
@@ -112,11 +104,6 @@ theorem IsCentreOf.eq {c' : K × K} (h : IsCentreOf K N c w) (h' : IsCentreOf K 
   have h1 : c.1 = c'.1 := by rw [← h.evalAt_jGeomGen, h'.evalAt_jGeomGen]
   have h2 : c.2 = c'.2 := by rw [← h.evalAt_jNGeomGen, h'.evalAt_jNGeomGen]
   exact Prod.ext h1 h2
-
-theorem IsCentreOf.ne_of_ne {c' : K × K} {w' : Place K (modularFunctionFieldC K N)}
-    (h : IsCentreOf K N c w) (h' : IsCentreOf K N c' w') (hcc : c ≠ c') : w ≠ w' := by
-  rintro rfl
-  exact hcc (h.eq h')
 
 end Centre
 

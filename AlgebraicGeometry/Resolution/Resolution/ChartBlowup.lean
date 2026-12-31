@@ -107,22 +107,6 @@ theorem union_frozenOpen_frozenCompl (i : ℕ) (h : IsOpen (S.frozenLocus i))
   rw [S.frozenOpen_coe i h, S.frozenCompl_coe i, S.frozenClosed_coe i]
   exact Set.union_compl_self _
 
-theorem isCompl_frozenOpen_frozenCompl (i : ℕ) (h : IsOpen (S.frozenLocus i))
-    (hn : TopologicalSpace.NoetherianSpace ↥(S.resolutionDef17 i)) :
-    IsCompl (S.frozenOpen i h) (S.frozenCompl i) := by
-  have hd := S.disjoint_frozenOpen_frozenCompl i h hn
-  have hu := S.union_frozenOpen_frozenCompl i h hn
-  refine ⟨?_, ?_⟩
-  · rw [disjoint_iff]
-    refine TopologicalSpace.Opens.ext ?_
-    rw [TopologicalSpace.Opens.coe_inf, TopologicalSpace.Opens.coe_bot,
-      ← Set.disjoint_iff_inter_eq_empty]
-    exact hd
-  · rw [codisjoint_iff]
-    refine TopologicalSpace.Opens.ext ?_
-    rw [TopologicalSpace.Opens.coe_sup, TopologicalSpace.Opens.coe_top]
-    exact hu
-
 theorem coe_frozenCompl (i : ℕ) :
     ((S.frozenCompl i : (S.resolutionDef17 i).Opens) : Set ↥(S.resolutionDef17 i)) =
       ((S.frozenClosed i : TopologicalSpace.Closeds ↥(S.resolutionDef17 i)) :
@@ -595,26 +579,6 @@ theorem chartExtractionWorks_of_chartIsolation (A : PrincAlg.{u}) (h : ChartIsol
   intro k _ _ Y pY _ _ _ _ D
   exact isExtractionBlowup_of_isolated (D.toChartSetup A) (h k Y pY D)
     (chartSetupNoetherian_toChartSetup A k Y pY D)
-
-def chartImageIdeal {X Z : Scheme.{u}} (f : Z ⟶ X) (C : Set ↥Z) : X.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal
-    (⟨closure (⇑f.base '' C), isClosed_closure⟩ : TopologicalSpace.Closeds ↥X)
-
-theorem chartImageIdeal_eq {X Z : Scheme.{u}} (f : Z ⟶ X) (C : Set ↥Z) :
-    chartImageIdeal f C =
-      Scheme.IdealSheafData.vanishingIdeal
-        (⟨closure (⇑f.base '' C), isClosed_closure⟩ : TopologicalSpace.Closeds ↥X) := rfl
-
-theorem support_chartImageIdeal {X Z : Scheme.{u}} (f : Z ⟶ X) (C : Set ↥Z) :
-    ((chartImageIdeal f C).support : Set ↥X) = closure (⇑f.base '' C) := by
-  rw [chartImageIdeal_eq]
-  exact Scheme.IdealSheafData.coe_support_vanishingIdeal
-    (⟨closure (⇑f.base '' C), isClosed_closure⟩ : TopologicalSpace.Closeds ↥X)
-
-theorem support_chartImageIdeal_of_isClosed {X Z : Scheme.{u}} (f : Z ⟶ X) (C : Set ↥Z)
-    (hC : IsClosed (⇑f.base '' C)) :
-    ((chartImageIdeal f C).support : Set ↥X) = ⇑f.base '' C := by
-  rw [support_chartImageIdeal f C, hC.closure_eq]
 
 theorem isClopen_of_mem_irreducibleComponents_smooth {k : Type u} [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]

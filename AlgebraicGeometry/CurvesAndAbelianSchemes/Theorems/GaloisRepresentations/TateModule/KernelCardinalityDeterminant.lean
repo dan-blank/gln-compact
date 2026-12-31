@@ -144,9 +144,6 @@ def projTors (n : ℕ) : TateModule p M →+ torsionBy ℤ M ((p ^ n : ℕ) : �
   map_zero' := Subtype.ext (map_zero _)
   map_add' x y := Subtype.ext (map_add _ x y)
 
-omit [Fact p.Prime] in
-theorem projTors_coe (n : ℕ) (x : TateModule p M) : (projTors n x : M) = proj p M n x := rfl
-
 include hcard in
 theorem projTors_surjective (b : Module.Basis (Fin r) ℤ_[p] (TateModule p M)) (n : ℕ) :
     Function.Surjective (projTors (p := p) (M := M) n) := by

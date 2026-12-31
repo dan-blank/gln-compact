@@ -41,17 +41,6 @@ class IsBiscalar (R S : Type*) {A B : Type*} [Semiring R] [Semiring S] [AddCommM
 
 section algebra
 
-@[simps! apply symm_apply]
-def AlgEquiv.extendScalars {A C D : Type*} (B : Type*) [CommSemiring A] [CommSemiring C]
-    [CommSemiring D] [Algebra A C] [Algebra A D] [CommSemiring B] [Algebra A B] [Algebra B C]
-    [IsScalarTower A B C] (f : C ≃ₐ[A] D) :
-    letI := (f.toAlgHom.domRestrict B).toRingHom.toAlgebra
-    C ≃ₐ[B] D where
-  __ := (f.toAlgHom.domRestrict B).toRingHom.toAlgebra
-  __ := f
-  invFun := f.symm
-  commutes' := fun _ => rfl
-
 theorem IsBiscalar.commutes {S : Type*} (S' : Type*) {A B : Type*} [CommSemiring S']
     [CommSemiring S] [Semiring A] [Semiring B] [Algebra S' A] [Algebra S' B] [Algebra S A]
     [Algebra S B] (f : A →ₐ[S] B) [IsBiscalar S S' f] (s : S') :
@@ -147,12 +136,6 @@ theorem continuous_mul : Continuous (fun ab ↦ ab.1 * ab.2 : D × D → D) := b
   convert continuous_bilinear_of_finite_left <| (LinearMap.mul R D : D →ₗ[R] D →ₗ[R] D)
   exact (LinearMap.mul_apply' _ _).symm
 
-include R in
-lemma Module.topologicalRing : IsTopologicalRing D where
-  continuous_add := (toContinuousAdd R D).1
-  continuous_mul := continuous_mul R D
-  continuous_neg := continuous_neg R D
-
 end ring_algebra
 
 section trans
@@ -211,24 +194,6 @@ lemma trans [IsTopologicalRing R] [Module.Finite R S] [IsModuleTopology R S]
   simp [iff R M, iff S M, moduleTopology.trans R S]
 
 end trans
-
-section quotientMap
-
-variable {R M : Type*} [Ring R] [TopologicalSpace R]
-  [AddCommGroup M] [Module R M] [TopologicalSpace M]
-  (N : Type*) [AddCommGroup N] [Module R N] [TopologicalSpace N] [IsModuleTopology R N]
-
-theorem of_isQuotientMap (f : N →ₗ[R] M) (h : Topology.IsQuotientMap f) : IsModuleTopology R M := by
-  rw [iff, eq_coinduced_of_surjective h.surjective, h.eq_coinduced]
-
-variable [ContinuousAdd M] [ContinuousSMul R M]
-
-theorem of_inverse (f : N →ₗ[R] M) (g : M → N) (hc : Continuous g) (hi : Function.LeftInverse f g)
-    : IsModuleTopology R M := by
-  apply of_isQuotientMap N f
-  exact Topology.IsQuotientMap.of_inverse hc (continuous_of_linearMap f) hi
-
-end quotientMap
 
 @[simps!]
 def continuousLinearEquiv {A B R : Type*} [TopologicalSpace A]
@@ -296,23 +261,6 @@ theorem t2Space' {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     [ContinuousAdd K] [ContinuousMul K] [mt : IsModuleTopology K V]
     : T2Space V := by
   apply t2Space (R := K)
-
-section ModuleFinite
-
-@[simps!]
-noncomputable
-def Module.Basis.equivFun_homeo (K R : Type*) [Field K] [Ring R] [Module K R]
-    [Module.Finite K R] [TopologicalSpace K] [TopologicalSpace R] [IsTopologicalRing R]
-    [IsTopologicalRing K] [IsModuleTopology K R] : R ≃L[K] (Fin (Module.finrank K R) → K) where
-  __ := Module.Basis.equivFun (Module.finBasisOfFinrankEq K R (rfl))
-  continuous_toFun :=
-    IsModuleTopology.continuous_of_linearMap
-      (Module.Basis.equivFun (Module.finBasisOfFinrankEq K R (rfl))).toLinearMap
-  continuous_invFun :=
-    IsModuleTopology.continuous_of_linearMap
-      (Module.Basis.equivFun (Module.finBasisOfFinrankEq K R (rfl))).symm.toLinearMap
-
-end ModuleFinite
 
 end IsModuleTopology
 

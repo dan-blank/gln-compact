@@ -60,10 +60,6 @@ abbrev endKerStr (G : RelativeGroupLaw R f) (β : SchemeHomOver f f) :
 abbrev endKerι (G : RelativeGroupLaw R f) (β : SchemeHomOver f f) : G.endKer β ⟶ A :=
   pullback.fst β.1 (G.one (𝟙 (Spec (CommRingCat.of R)))).1
 
-theorem endKer_nsmul_idPoint (G : RelativeGroupLaw R f) (n : ℕ) :
-    G.endKer (G.nsmul f n idPoint) = G.schemeKer n :=
-  rfl
-
 theorem endKerι_comp (G : RelativeGroupLaw R f) (β : SchemeHomOver f f) :
     G.endKerι β ≫ β.1 = G.endKerStr β ≫ (G.one (𝟙 (Spec (CommRingCat.of R)))).1 :=
   pullback.condition

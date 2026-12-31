@@ -33,16 +33,8 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 noncomputable section
 
-namespace HilbertPointClosedSubscheme
-
-attribute [local instance] FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_closedImmersion_flat_lfp_forall_mem_iff_of_point_hilbertFunctionOf.HilbertPointClosedSubscheme.instClosed
-
-end HilbertPointClosedSubscheme
-p2m_reactivate "FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_closedImmersion_flat_lfp_forall_mem_iff_ker_ideal_eq_of_point_hilbertFunctionOf.HilbertPointClosedSubscheme"
-
 attribute [local instance] FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_closedImmersion_flat_lfp_forall_mem_iff_of_point_hilbertFunctionOf.HilbertPointClosedSubscheme.instClosed
 open FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_closedImmersion_flat_lfp_forall_mem_iff_of_point_hilbertFunctionOf.HilbertPointClosedSubscheme (Phi eq_zero_of_mem_span_of_lt le_of_forall_isHomogeneous sheafOf sheafOf_spec)
-open HilbertPointClosedSubscheme in
 theorem _root_.AlgebraicGeometry.HilbertFunctor.exists_closedImmersion_flat_lfp_forall_mem_iff_ker_ideal_eq_of_point_hilbertFunctionOf
     (n : ℕ) (P : Polynomial ℚ)
     (hP : ∃ (K : Type) (_ : Field K) (I : Ideal (MvPolynomial (Fin (n + 1)) K)),
@@ -698,10 +690,6 @@ def hilbertSchemePointEquiv (A : Type) [CommRing A] (ψ : S →+* A) :
 theorem hilbertSchemePointEquiv_fst (A : Type) [CommRing A] (ψ : S →+* A) (p : Point A n h) :
     (hilbertSchemePointEquiv H pH ptH hoverH S A ψ p).1 ≫ pullback.fst _ _ = ptH A p :=
   pullback.lift_fst _ _ _
-
-theorem hilbertSchemePointEquiv_symm_apply (A : Type) [CommRing A] (ψ : S →+* A)
-    (v : SchemeHomOver (Spec.map (CommRingCat.ofHom ψ)) (πHS H pH S)) :
-    (hilbertSchemePointEquiv H pH ptH hoverH S A ψ).symm v = (ptH A).symm (v.1 ≫ pullback.fst _ _) := rfl
 
 include hoverH in
 theorem hilbertSchemePointEquiv_naturality

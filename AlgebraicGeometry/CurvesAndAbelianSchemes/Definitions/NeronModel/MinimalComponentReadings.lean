@@ -158,17 +158,6 @@ def MinimalComponentData.IsOmegaMinimal (D : MinimalComponentData R K gK d ω) :
 
 end Minimal
 
-section Gates
-
-variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
-  {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)} {d : ℕ} {ω : Γ(gK.topDifferentials d, ⊤)}
-
-theorem MinimalComponentData.IsOmegaMinimal.n_eq (D : MinimalComponentData R K gK d ω)
-    (hD : D.IsOmegaMinimal) (c c' : D.ι) : (D.C c).n = (D.C c').n :=
-  le_antisymm (hD.1 c (D.C c')) (hD.1 c' (D.C c))
-
-end Gates
-
 end NeronModelInfra
 
 end

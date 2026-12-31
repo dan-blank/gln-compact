@@ -80,39 +80,6 @@ theorem patchIso_inv_comp_assoc (γ : A ⟶ B) (W : A.Opens) (h : IsOpenImmersio
     simp only [Category.assoc]
   rw [hassoc, key]
 
-theorem isOpenImmersionAtSource_of_isOpenImmersion (γ : A ⟶ B) [IsOpenImmersion γ] :
-    MaxContactFunctor.IsOpenImmersionAtSource γ := by
-  intro x
-  refine ⟨⊤, ?_, ?_⟩
-  · trivial
-  · infer_instance
-
-theorem isOpenImmersionAtSource_iso_comp {A' : Scheme.{u}} (e : A' ≅ A) (γ : A ⟶ B)
-    (h : MaxContactFunctor.IsOpenImmersionAtSource γ) :
-    MaxContactFunctor.IsOpenImmersionAtSource (e.hom ≫ γ) := by
-  intro x
-  obtain ⟨U, hxU, hU⟩ := h (e.hom.base x)
-  have hUγ : IsOpenImmersion (U.ι ≫ γ) := hU
-  have hoi : IsOpenImmersion (U.ι ≫ e.inv) := inferInstance
-  refine ⟨patchImage e.inv U hoi, ?_, ?_⟩
-  · have hmem : e.hom.base x ∈ Set.range ⇑U.ι.base := by
-      rw [Scheme.Opens.range_ι]
-      exact hxU
-    obtain ⟨u, hu⟩ := hmem
-    refine (mem_patchImage_iff e.inv U hoi x).mpr ⟨u, ?_⟩
-    have hc : (U.ι ≫ e.inv).base u = e.inv.base (U.ι.base u) := by simp
-    have h1 : (e.hom ≫ e.inv).base x = e.inv.base (e.hom.base x) := by simp
-    have h2 : (𝟙 A' : A' ⟶ A').base x = x := by simp
-    have h0 : (e.hom ≫ e.inv).base x = (𝟙 A' : A' ⟶ A').base x := by rw [e.hom_inv_id]
-    rw [hc, hu, ← h1, h0, h2]
-  · have hkey : (patchImage e.inv U hoi).ι ≫ e.hom ≫ γ
-        = (patchIso e.inv U hoi).inv ≫ U.ι ≫ γ := by
-      rw [← patchIso_inv_comp e.inv U hoi]
-      simp
-    rw [hkey]
-    have : IsOpenImmersion (patchIso e.inv U hoi).inv := inferInstance
-    infer_instance
-
 theorem exists_patchImage_mem (γ : A ⟶ B)
     (hγ : MaxContactFunctor.IsOpenImmersionAtSource γ) [AlgebraicGeometry.Surjective γ]
     (b : ↥B) :

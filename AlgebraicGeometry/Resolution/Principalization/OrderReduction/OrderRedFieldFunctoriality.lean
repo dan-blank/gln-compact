@@ -894,59 +894,6 @@ theorem mainFunctor_baseChange_strictPullback
       (hbcV (MaxContactBody.trim T) L (trimBaseHom T L f) (htv T hV))
       (hHypothesisAtTeichmuellerMaps.trimValid htv) hHypBC hdimChart hqc hQdim d e hd he
 
-theorem mainFunctor_baseChange_strictPullback_of_descentFacts
-    (hstar : _root_.Hironaka.StarFacts.{u}) (hin : OrderRed.CorrectnessInputs.{u})
-    (hMC : StepTwoBaseChange₂.TunedMaxContactInvariant.{u}) (hAdm : StepTwoBaseChange₂.SmoothAdmissiblePullback.{u})
-    (hderiv : IsDerivBaseChange.{u})
-    (hbcV : BaseChangeValid.{u}) (hbcO : BaseChangeOrder.{u}) (hbcA : BaseChangeAdmissible.{u})
-    (hinv : IsoInvariance.{u}) (P : ℕ → Prop) (hmono : ∀ a b : ℕ, a ≤ b → P b → P a)
-    (Fam : ℕ → Principalization.{u}) (B : Principalization.{u})
-    (hspec : ∀ j : ℕ, IsDivisorRedSpec P j (Fam j) B)
-    (hinherit : IsBaseChangeInherited.{u} P)
-    (hsf : MaxContactFunctor.StarFacts hinv P Fam)
-    (hdf : MaxContactFunctor.DescentFacts hinv P Fam B)
-    (T : MarkedTriple.{u}) (hV : T.Valid) (hP : P T.dim)
-    (hO : ∀ x : ↥T.scheme, orderAt T.ideal x ≤ (T.mult : ℕ∞))
-    (L : Type u) [Field L] [CharZero L] (f : T.base →+* L)
-    [AlgebraicGeometry.Flat (pullback.fst T.structMap (specMapField T.base L f))]
-    (E' : List (T.baseChange L f).scheme.IdealSheafData)
-    (hE : MarkedTriple.BoundaryEquiv (T.baseChange L f).boundary E')
-    (hV' : ((T.baseChange L f).withBoundary E').Valid)
-    (hP' : P ((T.baseChange L f).withBoundary E').dim)
-    (hdimChart :
-      ((MaxContactStep.coverTriple (MaxContactBody.trim T)
-            (MaxContactFunctor.trimValid_of_descentFacts hdf T hV)).baseChange L
-          (coverBaseHom (MaxContactBody.trim T)
-            (MaxContactFunctor.trimValid_of_descentFacts hdf T hV) L (trimBaseHom T L f))).dim
-        ≤ (T.baseChange L f).dim)
-    (hqc : AlgebraicGeometry.QuasiCompact
-      (pullback.snd
-          (MaxContactStep.coverMap ((MaxContactBody.trim T).baseChange L (trimBaseHom T L f))
-            (hbcV (MaxContactBody.trim T) L (trimBaseHom T L f)
-              (MaxContactFunctor.trimValid_of_descentFacts hdf T hV)))
-          (coverComparison (MaxContactBody.trim T)
-            (MaxContactFunctor.trimValid_of_descentFacts hdf T hV) L (trimBaseHom T L f))
-        ≫ ((MaxContactStep.coverTriple (MaxContactBody.trim T)
-              (MaxContactFunctor.trimValid_of_descentFacts hdf T hV)).baseChange L
-            (coverBaseHom (MaxContactBody.trim T)
-              (MaxContactFunctor.trimValid_of_descentFacts hdf T hV) L
-              (trimBaseHom T L f))).structMap))
-    (hQdim : schemeDim
-        (chartFiber (MaxContactBody.trim T)
-          (MaxContactFunctor.trimValid_of_descentFacts hdf T hV) L (trimBaseHom T L f)
-          (hbcV (MaxContactBody.trim T) L (trimBaseHom T L f)
-            (MaxContactFunctor.trimValid_of_descentFacts hdf T hV)))
-      ≤ (T.baseChange L f).dim) :
-    IsStrictPullbackSeq (pullback.fst T.structMap (specMapField T.base L f))
-      (MaxContactFunctor.mainFunctor hinv Fam ((T.baseChange L f).withBoundary E')).toBlowupSeq
-      (MaxContactFunctor.mainFunctor hinv Fam T).toBlowupSeq := by
-  exact mainFunctor_baseChange_strictPullback hstar hin hMC hAdm hderiv hbcV hbcO hbcA hinv P hmono
-    Fam B hspec hinherit hsf (MaxContactFunctor.markingDescends_of_descentFacts hdf)
-    (MaxContactFunctor.coverFaithfullyFlat_of_descentFacts hdf)
-    (MaxContactFunctor.trimValid_of_descentFacts hdf)
-    (MaxContactFunctor.trimMarkingStable_of_descentFacts hdf)
-    T hV hP hO L f E' hE hV' hP' hdimChart hqc hQdim
-
 end AdmissibleFieldBaseChange₂
 
 end Hironaka

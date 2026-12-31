@@ -84,19 +84,6 @@ theorem idealOrder_bot : idealOrder (⊥ : Ideal R) = ⊤ := by
   intro n
   exact bot_le
 
-theorem idealOrder_eq_top_iff_eq_bot [IsNoetherianRing R] (I : Ideal R) :
-    idealOrder I = ⊤ ↔ I = ⊥ := by
-  rw [idealOrder_eq_top_iff]
-  constructor
-  · intro h
-    have hle : I ≤ ⨅ n : ℕ, (IsLocalRing.maximalIdeal R) ^ n := le_iInf h
-    have hbot : (⨅ n : ℕ, (IsLocalRing.maximalIdeal R) ^ n) = ⊥ :=
-      Ideal.iInf_pow_eq_bot_of_isLocalRing _ (IsLocalRing.maximalIdeal.isMaximal R).ne_top
-    rw [hbot] at hle
-    exact le_bot_iff.mp hle
-  · rintro rfl n
-    exact bot_le
-
 theorem idealOrder_ne_top_of_ne_bot [IsNoetherianRing R] {I : Ideal R} (hI : I ≠ ⊥) :
     idealOrder I ≠ ⊤ := by
   intro h
@@ -133,10 +120,6 @@ theorem idealOrder_le_of_le {I J : Ideal R} (h : I ≤ J) : idealOrder J ≤ ide
   rintro x ⟨n, hn, rfl⟩
   have hn' : I ≤ IsLocalRing.maximalIdeal R ^ n := le_trans h hn
   exact le_sSup ⟨n, hn', rfl⟩
-
-theorem idealOrder_antitone : Antitone (fun I : Ideal R => idealOrder I) := by
-  intro I J h
-  exact idealOrder_le_of_le h
 
 theorem idealOrder_sup (I J : Ideal R) :
     idealOrder (I ⊔ J) = min (idealOrder I) (idealOrder J) := by
@@ -222,76 +205,5 @@ theorem idealOrder_le_idealOrder_map (f : R →+* S)
   refine ENat.forall_natCast_le_iff_le.mp (fun n hn => ?_)
   rw [le_idealOrder_iff] at hn ⊢
   exact le_trans (Ideal.map_mono hn) (map_maximalIdeal_pow_le_pow f hf n)
-
-noncomputable def elemOrder (x : R) : ℕ∞ :=
-  sSup ((fun n : ℕ => (n : ℕ∞)) '' {n : ℕ | x ∈ IsLocalRing.maximalIdeal R ^ n})
-
-theorem le_elemOrder_iff (x : R) (n : ℕ) :
-    (n : ℕ∞) ≤ elemOrder x ↔ x ∈ IsLocalRing.maximalIdeal R ^ n := by
-  have hdef : elemOrder x
-      = sSup ((fun k : ℕ => (k : ℕ∞)) '' {k : ℕ | x ∈ IsLocalRing.maximalIdeal R ^ k}) := rfl
-  constructor
-  · intro h
-    by_contra hx
-    rw [hdef] at h
-    have hn : n ≠ 0 := by
-      rintro rfl
-      apply hx
-      rw [pow_zero, Ideal.one_eq_top]
-      exact Submodule.mem_top
-    have hsup : sSup ((fun k : ℕ => (k : ℕ∞)) '' {k : ℕ | x ∈ IsLocalRing.maximalIdeal R ^ k})
-        ≤ ((n - 1 : ℕ) : ℕ∞) := by
-      apply sSup_le
-      rintro y ⟨k, hk, rfl⟩
-      have hk' : x ∈ IsLocalRing.maximalIdeal R ^ k := hk
-      have hkn : k < n := by
-        by_contra hkn
-        push Not at hkn
-        exact hx ((Ideal.pow_le_pow_right hkn) hk')
-      have hk2 : k ≤ n - 1 := by omega
-      show (k : ℕ∞) ≤ ((n - 1 : ℕ) : ℕ∞)
-      exact_mod_cast hk2
-    have hcon : n ≤ n - 1 := by exact_mod_cast h.trans hsup
-    omega
-  · intro h
-    rw [hdef]
-    exact le_sSup ⟨n, h, rfl⟩
-
-theorem elemOrder_zero : elemOrder (0 : R) = ⊤ := by
-  have hdef : elemOrder (0 : R)
-      = sSup ((fun n : ℕ => (n : ℕ∞)) ''
-        {n : ℕ | (0 : R) ∈ IsLocalRing.maximalIdeal R ^ n}) := rfl
-  rw [ENat.eq_top_iff_forall_ge]
-  intro n
-  have hmem : n ∈ {k : ℕ | (0 : R) ∈ IsLocalRing.maximalIdeal R ^ k} := by
-    simp only [Set.mem_ofPred_eq]
-    exact Submodule.zero_mem _
-  rw [hdef]
-  exact le_sSup ⟨n, hmem, rfl⟩
-
-theorem elemOrder_one : elemOrder (1 : R) = 0 := by
-  have h := le_elemOrder_iff (1 : R) 1
-  rw [Nat.cast_one, pow_one] at h
-  have hx : (1 : R) ∉ IsLocalRing.maximalIdeal R := by
-    intro hmem
-    exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top
-      ((Ideal.eq_top_iff_one (IsLocalRing.maximalIdeal R)).mpr hmem)
-  have hnot : ¬ ((1 : ℕ∞) ≤ elemOrder (1 : R)) := fun hle => hx (h.mp hle)
-  exact Order.lt_one_iff.mp (not_le.mp hnot)
-
-theorem idealOrder_eq_iInf_elemOrder (I : Ideal R) :
-    idealOrder I = ⨅ x : I, elemOrder (x : R) := by
-  apply le_antisymm
-  · refine le_iInf (fun x => ?_)
-    refine ENat.forall_natCast_le_iff_le.mp (fun n hn => ?_)
-    rw [le_idealOrder_iff] at hn
-    rw [le_elemOrder_iff]
-    exact hn x.2
-  · refine ENat.forall_natCast_le_iff_le.mp (fun n hn => ?_)
-    rw [le_idealOrder_iff]
-    intro y hy
-    have h : (n : ℕ∞) ≤ elemOrder ((⟨y, hy⟩ : I) : R) :=
-      hn.trans (iInf_le (fun x : I => elemOrder (x : R)) ⟨y, hy⟩)
-    exact (le_elemOrder_iff y n).mp h
 
 end Hironaka

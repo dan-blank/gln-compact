@@ -400,8 +400,6 @@ def overFixed (σ : Ω ≃ₐ[L] Ω) : Ω ≃ₐ[absFixed L Ω] Ω :=
 
 @[scoped simp] lemma overFixed_apply (σ : Ω ≃ₐ[L] Ω) (x : Ω) : overFixed σ x = σ x := rfl
 
-lemma overFixed_symm_apply (σ : Ω ≃ₐ[L] Ω) (x : Ω) : (overFixed σ).symm x = σ.symm x := rfl
-
 lemma perfectField_absFixed [IsAlgClosed Ω] : PerfectField (absFixed L Ω) := by
   obtain ⟨p, hp⟩ := ExpChar.exists Ω
   have : ExpChar (absFixed L Ω) p :=

@@ -340,10 +340,6 @@ namespace Pres
 
 variable {M : Type*} [AddCommGroup M] {n : ℕ} {V : Type*} [AddCommGroup V]
 
-theorem exists_eq (P : Pres M n V) {x : M} (hx : n • x = 0) : ∃ v, P.ι v = x := by
-  obtain ⟨v, hv⟩ := (P.hιr x).2 (by rwa [natCast_zsmul])
-  exact ⟨v, hv⟩
-
 theorem mem_torsionBy (P : Pres M n V) (v : V) : P.ι v ∈ torsionBy ℤ M ((n : ℕ) : ℤ) :=
   (mem_torsionBy_iff _ _).2 ((P.hιr _).1 ⟨v, rfl⟩)
 

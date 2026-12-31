@@ -383,18 +383,4 @@ theorem prune_isPullbackSeq {X X' : Scheme.{u}} {φ : X' ⟶ X} {s' : BlowupSeq 
 
 end IsWeakPullbackSeq
 
-namespace IsPullbackSeq
-
-theorem isWeakPullbackSeq {X X' : Scheme.{u}} {φ : X' ⟶ X} {s' : BlowupSeq X'}
-    {s : BlowupSeq X} (h : IsPullbackSeq φ s' s) :
-    IsWeakPullbackSeq φ s' s := by
-  unfold IsPullbackSeq at h
-  obtain ⟨r, e, h1, h2, h3, h4, h5, h6, h7⟩ := h
-  unfold IsWeakPullbackSeq
-  refine ⟨r, e, h1, h2, h3, ?_, h5, h6, h7⟩
-  intro i hi hno hex
-  exact hno ((h4 i hi).mp hex)
-
-end IsPullbackSeq
-
 end Hironaka

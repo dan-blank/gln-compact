@@ -98,26 +98,6 @@ def IsPullback {S S' : Type u} [CommRing S] [CommRing S'] (φ : S →+* S')
     (∀ i, (u'.P i).1 ≫ gA = Spec.map (CommRingCat.ofHom φ) ≫ (u.P i).1) ∧
     Nonempty ((Scheme.Modules.pullback gA).obj u.pol ≅ u'.pol)
 
-structure IsFineModuli (g d n : ℕ) {B : Type} [CommRing B]
-    (M : Scheme.{0}) (πM : M ⟶ Spec (CommRingCat.of B))
-    (pt : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of B)),
-      PolarisedAbelianScheme g d n S → SchemeHomOver s πM) : Prop where
-
-  pt_iso : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of B))
-    (u u' : PolarisedAbelianScheme g d n S), Iso u u' → pt S s u = pt S s u'
-
-  pt_pullback : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-    (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of B)) (s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of B)),
-    Spec.map (CommRingCat.ofHom φ) ≫ s = s' →
-    ∀ (u : PolarisedAbelianScheme g d n S) (u' : PolarisedAbelianScheme g d n S'),
-    IsPullback φ u u' → (pt S' s' u').1 = Spec.map (CommRingCat.ofHom φ) ≫ (pt S s u).1
-
-  pt_surjective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of B)) (x : SchemeHomOver s πM),
-    ∃ u : PolarisedAbelianScheme g d n S, pt S s u = x
-
-  pt_injective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of B))
-    (u u' : PolarisedAbelianScheme g d n S), pt S s u = pt S s u' → Iso u u'
-
 end PolarisedAbelianScheme
 
 end AlgebraicGeometry

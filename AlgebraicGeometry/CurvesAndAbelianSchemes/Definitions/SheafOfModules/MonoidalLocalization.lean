@@ -39,26 +39,6 @@ private abbrev appAt {X : Cᵒᵖ} (s : (presheafHom F.presheaf N.presheaf).obj 
     (x : F.obj (Opposite.op Y.unop.left)) :
     appAt (toPresheafHom F N X φ) Y x = φ.1 Y.unop.hom.op x := rfl
 
-private noncomputable def linearSub : Subfunctor (presheafHom F.presheaf N.presheaf) where
-  obj X := { s | ∀ (Y : (Over X.unop)ᵒᵖ) (r : R.obj (Opposite.op Y.unop.left))
-    (x : F.obj (Opposite.op Y.unop.left)), appAt s Y (r • x) = r • appAt s Y x }
-  map h _ hs Y r x := hs (Opposite.op ((Over.map h.unop).obj Y.unop)) r x
-
-private noncomputable def ofPresheafHom (X : Cᵒᵖ) (s : (linearSub F N).obj X) : naturalFamilies F N X :=
-  ⟨fun Y f =>
-    { toFun := fun x => appAt s.1 (Opposite.op (Over.mk f.unop)) x
-      map_add' := fun x x' => (s.1.app _).hom.map_add _ _
-      map_smul' := fun r x => s.2 (Opposite.op (Over.mk f.unop)) r x }, by
-    intro Y Z f g x
-    change N.map g (appAt s.1 (Opposite.op (Over.mk f.unop)) x) =
-      appAt s.1 (Opposite.op (Over.mk (g.unop ≫ f.unop))) (F.map g x)
-    have := s.1.naturality (Over.homMk g.unop rfl : Over.mk (g.unop ≫ f.unop) ⟶ Over.mk f.unop).op
-    exact (ConcreteCategory.congr_hom this x).symm⟩
-
-private lemma ofPresheafHom_app (X : Cᵒᵖ) (s : (linearSub F N).obj X) {Y : Cᵒᵖ} (f : X ⟶ Y)
-    (x : F.obj Y) :
-    (ofPresheafHom F N X s).1 f x = appAt s.1 (Opposite.op (Over.mk f.unop)) x := rfl
-
 variable {F N}
 
 end InternalHom
@@ -103,9 +83,6 @@ private abbrev adj : auxiliaryTransform 𝒪 R α ⊣ inc 𝒪 R α := PresheafO
 private local instance : (inc 𝒪 R α).Faithful := (adj 𝒪 R α).fullyFaithfulROfIsIsoCounit.faithful
 private local instance : (inc 𝒪 R α).Full := (adj 𝒪 R α).fullyFaithfulROfIsIsoCounit.full
 
-private lemma W_eq : W (J := J) 𝒪 = (MorphismProperty.isomorphisms _).inverseImage (auxiliaryTransform 𝒪 R α) :=
-  PresheafOfModules.inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms α
-
 end PresheafOfModules.IsMonoidalW
 
 end
@@ -119,25 +96,3 @@ set_option autoImplicit false
 universe u
 
 open CategoryTheory MonoidalCategory Limits
-
-noncomputable section
-
-namespace SheafOfModules
-
-variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
-  (𝒪 : Cᵒᵖ ⥤ CommRingCat.{u}) (h𝒪 : Presheaf.IsSheaf J (𝒪 ⋙ forget₂ CommRingCat RingCat))
-  [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
-
-variable [J.HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u})]
-
-end SheafOfModules
-
-namespace AlgebraicGeometry
-
-variable (X : Scheme.{u})
-
-variable {X}
-
-end AlgebraicGeometry
-
-end

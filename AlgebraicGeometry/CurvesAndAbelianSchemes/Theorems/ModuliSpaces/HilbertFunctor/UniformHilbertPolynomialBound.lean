@@ -296,10 +296,6 @@ local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem hc_eq (p : MvPolynomial (Fin (n + 1)) K) (k : ℕ) :
-    homogeneousComponent k p = (DirectSum.decompose 𝒜 p k : MvPolynomial (Fin (n + 1)) K) := by
-  rw [← DirectSum.Decomposition.decompose'_eq, MvPolynomial.decomposition.decompose'_apply]
-
 theorem homogeneousComponent_mem_of_span (d : ℕ)
     (J : Ideal (MvPolynomial (Fin (n + 1)) K))
     (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) K), (∀ p ∈ s, p.IsHomogeneous d) ∧ J = Ideal.span s) :

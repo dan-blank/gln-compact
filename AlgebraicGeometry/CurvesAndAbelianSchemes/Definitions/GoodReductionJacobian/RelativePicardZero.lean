@@ -80,30 +80,4 @@ structure JacobianSchemeData (A : Type*) [AddCommGroup A]
 
   hDim : Prop
 
-def JacobianSchemeData.ofCore (A : Type*) [AddCommGroup A]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of k)) (g : ℕ)
-    {J : Scheme.{u}} (f : J ⟶ Spec (CommRingCat.of k))
-    (L : RelativeGroupLaw k f)
-    (pts : A ≃ SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f)
-    (pts_add : ∀ x y : A, pts (x + y) = L.mul (𝟙 (Spec (CommRingCat.of k))) (pts x) (pts y))
-    (hsmooth : Smooth f) (hproper : IsProper f)
-    (hconn : ∀ s : Spec (CommRingCat.of k), _root_.IsConnected (f.base ⁻¹' {s})) :
-    JacobianSchemeData A c g (𝟙 (Spec (CommRingCat.of k))) where
-  D :=
-    { P := J
-      toBase := f
-      zeroSection := (pts 0).1
-      zeroSection_toBase := (pts 0).2 }
-  L := L
-  bridge :=
-    { pts := pts
-      pts_add := pts_add
-      pts_zero := (Category.id_comp _).symm }
-  hAbel :=
-    { smooth := hsmooth
-      proper := hproper
-      connectedFibres := hconn
-      hasGroupLaw := ⟨L⟩ }
-  hDim := True
-
 end JacobianVarietyScheme

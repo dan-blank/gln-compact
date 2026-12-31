@@ -393,12 +393,6 @@ variable {X' : Scheme.{u}}
 def pullbackGlobalSection₂ (F : X' ⟶ X) (τ : Γ(M, ⊤)) : Γ((Scheme.Modules.pullback F).obj M, ⊤) :=
   Scheme.Modules.pullbackLocalSection F τ
 
-theorem pullbackGlobalSection_def (F : X' ⟶ X) (τ : Γ(M, ⊤)) :
-    pullbackGlobalSection₂ F τ = ((Scheme.Modules.pullbackPushforwardAdjunction F).unit.app M).app ⊤ τ := rfl
-
-theorem pullbackGlobalSection_eq_pullbackLocalSection (F : X' ⟶ X) (τ : Γ(M, ⊤)) :
-    pullbackGlobalSection₂ F τ = Scheme.Modules.pullbackLocalSection F τ := rfl
-
 theorem pullbackUnitIso_inv_app_one (F : X' ⟶ X) :
     (Scheme.Modules.pullbackUnitIso F).inv.app (F ⁻¹ᵁ ⊤) (Scheme.Modules.toUnitSection (F ⁻¹ᵁ ⊤) 1) =
       Scheme.Modules.pullbackLocalSection F (Scheme.Modules.toUnitSection ⊤ 1) := by

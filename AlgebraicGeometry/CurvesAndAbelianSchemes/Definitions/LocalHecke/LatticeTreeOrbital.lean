@@ -925,9 +925,6 @@ theorem galVec_smul_field (σ : IntegralAut R K) (c : K) (v : Fin 2 → K) :
   rw [galVec_apply, Pi.smul_apply, Pi.smul_apply, galVec_apply, smul_eq_mul, smul_eq_mul,
     map_mul]
 
-theorem galVec_galVec (σ τ : IntegralAut R K) (v : Fin 2 → K) :
-    galVec σ (galVec τ v) = galVec (σ.comp τ) v := rfl
-
 @[simp] theorem galVec_refl (v : Fin 2 → K) : galVec (IntegralAut.refl R K) v = v := rfl
 
 theorem galVec_symm_galVec (σ : IntegralAut R K) (v : Fin 2 → K) :

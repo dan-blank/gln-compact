@@ -54,20 +54,6 @@ def StepTwoLoopInvariant (S : MarkedTriple.{u}) (H : S.scheme.IdealSheafData)
   TopSep S s n ∧ (∀ i < s.length, s.center i ≠ ⊤) ∧
     CoordinatesDef2 (s.proj 0 ≫ S.structMap) [MaxContactBody.trackedIdeal s H 0]
 
-theorem StepTwoLoopInvariant.topSep {S : MarkedTriple.{u}} {H : S.scheme.IdealSheafData}
-    {s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary} {n : ℕ}
-    (h : StepTwoLoopInvariant S H s n) : TopSep S s n := h.1
-
-theorem StepTwoLoopInvariant.center_ne_top {S : MarkedTriple.{u}} {H : S.scheme.IdealSheafData}
-    {s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary} {n : ℕ}
-    (h : StepTwoLoopInvariant S H s n) : ∀ i < s.length, s.center i ≠ ⊤ := h.2.1
-
-theorem StepTwoLoopInvariant.orderReduction_lemma16 {S : MarkedTriple.{u}}
-    {H : S.scheme.IdealSheafData}
-    {s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary} {n : ℕ}
-    (h : StepTwoLoopInvariant S H s n) :
-    CoordinatesDef2 (s.proj 0 ≫ S.structMap) [MaxContactBody.trackedIdeal s H 0] := h.2.2
-
 private theorem ne_top_of_support_nonempty {X : Scheme.{u}} {J : X.IdealSheafData}
     (h : ((J.support : Set ↥X)).Nonempty) : J ≠ ⊤ := by
   intro hc

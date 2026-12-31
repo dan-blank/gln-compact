@@ -90,10 +90,6 @@ theorem bijective_map_of_eq (M : Y.Modules) {U V : Y.Opens} (h : U = V) (i : op 
   have : (M.presheaf.map i : Γ(M, U) → Γ(M, U)) = id := funext fun x => map_endo M i x
   rw [this]; exact Function.bijective_id
 
-theorem pushforward_map_apply {Z : Scheme.{u}} (f : Y ⟶ Z) (M : Y.Modules) {U V : Z.Opens} (i : op U ⟶ op V)
-    (x : Γ((pushforward f).obj M, U)) :
-    ((pushforward f).obj M).presheaf.map i x = M.presheaf.map ((Opens.map f.base).map i.unop).op x := rfl
-
 end Generic
 
 section Lift
@@ -212,19 +208,10 @@ def resHom (hle : ∀ W : X.Opens, q ''ᵁ (q ⁻¹ᵁ W) ≤ p ''ᵁ (p ⁻¹�
       rw [hp, hq, ring_map_map]
       rfl)⟩
 
-theorem resHom_apply (hle : ∀ W : X.Opens, q ''ᵁ (q ⁻¹ᵁ W) ≤ p ''ᵁ (p ⁻¹ᵁ W)) (N : X.Modules) (W : X.Opens)
-    (s : Γ((pushforward p).obj (N.restrict p), W)) :
-    (resHom p q hle N).app W s = N.presheaf.map (homOfLE (hle W)).op s := rfl
-
 theorem bijective_resHom_app (hle : ∀ W : X.Opens, q ''ᵁ (q ⁻¹ᵁ W) ≤ p ''ᵁ (p ⁻¹ᵁ W)) (N : X.Modules)
     {W : X.Opens} (h : q ''ᵁ (q ⁻¹ᵁ W) = p ''ᵁ (p ⁻¹ᵁ W)) :
     Function.Bijective ((resHom p q hle N).app W) :=
   bijective_map_of_eq N h.symm _
-
-omit [IsOpenImmersion q] in
-
-theorem unit_apply (N : X.Modules) (W : X.Opens) (s : Γ(N, W)) :
-    ((restrictAdjunction p).unit.app N).app W s = N.presheaf.map (homOfLE (p.image_preimage_le W)).op s := rfl
 
 omit [IsOpenImmersion q] in
 theorem bijective_unit_app (N : X.Modules) {W : X.Opens} (hW : W ≤ p.opensRange) :
@@ -233,10 +220,6 @@ theorem bijective_unit_app (N : X.Modules) {W : X.Opens} (hW : W ≤ p.opensRang
   refine bijective_map_of_eq N ?_ _
   rw [Scheme.Hom.image_preimage_eq_opensRange_inf]
   exact (inf_eq_right.mpr hW).symm
-
-omit [IsOpenImmersion p] [IsOpenImmersion q] in
-theorem pushforward_app_apply {M N : A.Modules} (φ : M ⟶ N) (W : X.Opens) (x : Γ((pushforward p).obj M, W)) :
-    ((pushforward p).map φ).app W x = φ.app (p ⁻¹ᵁ W) x := rfl
 
 omit [IsOpenImmersion q] in
 theorem restrict_map_apply (M : X.Modules) {U V : A.Opens} (i : op U ⟶ op V) (x : Γ(M.restrict p, U)) :
@@ -261,30 +244,6 @@ theorem opensRange_eq_of_eq {p' q' : A ⟶ X} [IsOpenImmersion p'] [IsOpenImmers
 
 omit [IsOpenImmersion p] [IsOpenImmersion q] in
 theorem preimage_eq_of_eq {p' q' : A ⟶ X} (h : p' = q') (W : X.Opens) : p' ⁻¹ᵁ W = q' ⁻¹ᵁ W := by subst h; rfl
-
-omit [IsOpenImmersion q] in
-theorem restrictComp_hom_apply {C : Scheme.{u}} (g : C ⟶ A) [IsOpenImmersion g] (M : X.Modules) (V : C.Opens)
-    (t : Γ(M.restrict (g ≫ p), V)) :
-    (((restrictFunctorComp g p).hom.app M).app V t : Γ(M, p ''ᵁ (g ''ᵁ V))) =
-      M.presheaf.map (eqToHom (image_comp_eq g p V).symm).op (show Γ(M, (g ≫ p) ''ᵁ V) from t) := rfl
-
-omit [IsOpenImmersion q] in
-theorem restrictComp_inv_apply {C : Scheme.{u}} (g : C ⟶ A) [IsOpenImmersion g] (M : X.Modules) (V : C.Opens)
-    (t : Γ((M.restrict p).restrict g, V)) :
-    (((restrictFunctorComp g p).inv.app M).app V t : Γ(M, (g ≫ p) ''ᵁ V)) =
-      M.presheaf.map (eqToHom (image_comp_eq g p V)).op (show Γ(M, p ''ᵁ (g ''ᵁ V)) from t) := rfl
-
-omit [IsOpenImmersion p] [IsOpenImmersion q] in
-theorem restrictCongr_hom_apply {p' q' : A ⟶ X} [IsOpenImmersion p'] [IsOpenImmersion q'] (h : p' = q')
-    (M : X.Modules) (V : A.Opens) (t : Γ(M.restrict p', V)) :
-    (((restrictFunctorCongr h).hom.app M).app V t : Γ(M, q' ''ᵁ V)) =
-      M.presheaf.map (eqToHom (image_eq_of_eq h V).symm).op (show Γ(M, p' ''ᵁ V) from t) := rfl
-
-omit [IsOpenImmersion p] [IsOpenImmersion q] in
-theorem restrictCongr_inv_apply {p' q' : A ⟶ X} [IsOpenImmersion p'] [IsOpenImmersion q'] (h : p' = q')
-    (M : X.Modules) (V : A.Opens) (t : Γ(M.restrict q', V)) :
-    (((restrictFunctorCongr h).inv.app M).app V t : Γ(M, p' ''ᵁ V)) =
-      M.presheaf.map (eqToHom (image_eq_of_eq h V)).op (show Γ(M, q' ''ᵁ V) from t) := rfl
 
 omit [IsOpenImmersion p] in
 theorem restrict_app_apply {M N : X.Modules} (φ : M ⟶ N) (V : B.Opens) (x : Γ(M.restrict q, V)) :
@@ -734,7 +693,6 @@ section RSec
 variable {X A : Scheme.{u}} (p : A ⟶ X) [IsOpenImmersion p] (M : X.Modules) (V : A.Opens)
 
 theorem restrictSectionToImage_imageSectionToRestrict (x : Γ(M, p ''ᵁ V)) : restrictSectionToImage p M V (imageSectionToRestrict p M V x) = x := rfl
-theorem imageSectionToRestrict_restrictSectionToImage (x : Γ(M.restrict p, V)) : imageSectionToRestrict p M V (restrictSectionToImage p M V x) = x := rfl
 theorem restrictSectionToImage_injective : Function.Injective (restrictSectionToImage p M V) := fun _ _ h => h
 theorem restrictSectionToImage_add (x y : Γ(M.restrict p, V)) : restrictSectionToImage p M V (x + y) = restrictSectionToImage p M V x + restrictSectionToImage p M V y := rfl
 theorem imageSectionToRestrict_add (x y : Γ(M, p ''ᵁ V)) : imageSectionToRestrict p M V (x + y) = imageSectionToRestrict p M V x + imageSectionToRestrict p M V y := rfl
@@ -831,13 +789,8 @@ abbrev ΓR : ModuleCat (X.presheaf.obj (op U)) :=
 def toΓ : ΓR U hU L → Γ(L, hU.fromSpec ''ᵁ ⊤) := fun s => s
 def ofΓ : Γ(L, hU.fromSpec ''ᵁ ⊤) → ΓR U hU L := fun s => s
 
-theorem toΓ_ofΓ (x : Γ(L, hU.fromSpec ''ᵁ ⊤)) : toΓ U hU L (ofΓ U hU L x) = x := rfl
-theorem ofΓ_toΓ (s : ΓR U hU L) : ofΓ U hU L (toΓ U hU L s) = s := rfl
 theorem toΓ_add (s t : ΓR U hU L) : toΓ U hU L (s + t) = toΓ U hU L s + toΓ U hU L t := rfl
-theorem ofΓ_add (s t : Γ(L, hU.fromSpec ''ᵁ ⊤)) : ofΓ U hU L (s + t) = ofΓ U hU L s + ofΓ U hU L t := rfl
 theorem toΓ_injective : Function.Injective (toΓ U hU L) := fun _ _ h => h
-
-theorem toΓ_eq (s : ΓR U hU L) : (show Γ(RL U hU L, ⊤) from s) = toΓ U hU L s := rfl
 
 theorem toΓ_smul (r : X.presheaf.obj (op U)) (s : ΓR U hU L) :
     toΓ U hU L (r • s) = (X.presheaf.map (ιd U hU) r) • toΓ U hU L s := by
@@ -999,10 +952,6 @@ theorem image_eq_of_eq {A : Scheme.{u}} {p q : A ⟶ X} [IsOpenImmersion p] [IsO
 
 theorem opensRange_eq_of_eq {A : Scheme.{u}} {p q : A ⟶ X} [IsOpenImmersion p] [IsOpenImmersion q] (h : p = q) :
     p.opensRange = q.opensRange := by subst h; rfl
-
-theorem restrict_app_apply {A : Scheme.{u}} (p : A ⟶ X) [IsOpenImmersion p] {M N : X.Modules} (φ : M ⟶ N)
-    (V : A.Opens) (x : Γ(M.restrict p, V)) :
-    ((Scheme.Modules.restrictFunctor p).map φ).app V x = φ.app (p ''ᵁ V) x := rfl
 
 theorem bijective_app_of_iso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N) (U : Y.Opens) :
     Function.Bijective (e.hom.app U) := by

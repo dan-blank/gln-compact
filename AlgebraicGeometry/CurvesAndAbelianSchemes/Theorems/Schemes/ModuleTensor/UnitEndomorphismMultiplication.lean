@@ -9,20 +9,6 @@ universe u
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry"
 
-namespace UnitModuleSections
-
-variable {X : Scheme.{u}}
-
-theorem smul_unit_eq_mul (U : X.Opens) (r : Γ(X, U)) (x : Γ(𝟙_ X.Modules, U)) :
-    (show Γ(X, U) from r • x) = r * (show Γ(X, U) from x) := rfl
-
-theorem unit_map_eq (U V : X.Opens) (i : V ≤ U) (x : Γ(𝟙_ X.Modules, U)) :
-    (show Γ(X, V) from (𝟙_ X.Modules).presheaf.map (homOfLE i).op x) =
-      X.presheaf.map (homOfLE i).op (show Γ(X, U) from x) := rfl
-
-end UnitModuleSections
-
-open UnitModuleSections in
 theorem solution
     {X : Scheme.{u}} (c : 𝟙_ X.Modules ⟶ 𝟙_ X.Modules) (U : X.Opens) (m : Γ(𝟙_ X.Modules, U)) :
     (show Γ(X, U) from c.app U m) =

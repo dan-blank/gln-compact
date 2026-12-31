@@ -602,13 +602,6 @@ theorem chow_lemma_birational : ∃ (X' P : Scheme.{u}) (π : X' ⟶ X) (j : X' 
     inferInstance, inferInstance, by rw [← Category.assoc, Scheme.Hom.toImage_imageι, π_comp_f],
     inferInstance, inferInstance, D.Uo, D.openSubset_ne_bot, D.isIso_projection_morphismRestrict_open⟩
 
-include D in
-
-theorem chow : ∃ (X' P : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ P) (q : P ⟶ Spec (CommRingCat.of A)),
-    IsProper π ∧ Surjective π ∧ IsOpenImmersion j ∧ IsProper q ∧ j ≫ q = π ≫ f :=
-  ⟨D.X', D.ιι.image, D.π, D.ιι.toImage, D.ιι.imageι ≫ D.prπ, inferInstance, inferInstance,
-    inferInstance, inferInstance, by rw [← Category.assoc, Scheme.Hom.toImage_imageι, π_comp_f]⟩
-
 end ChartData
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral.SolCHint.ChartData"
 

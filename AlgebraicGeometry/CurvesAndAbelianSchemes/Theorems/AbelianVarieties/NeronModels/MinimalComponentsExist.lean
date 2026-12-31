@@ -1219,10 +1219,6 @@ def ec : SchemeHomOver (pullback.snd (fc K M hM c) (specGenericFibreInclusion R 
 
 def yc : ↥(Yc K M hM c) := ⟨c.2.1, mem_V K M hM c⟩
 
-theorem incl_base_yc_eq : ((V K M hM c).ι).base (yc K M hM c) = c.2.1 := rfl
-
-theorem fc_base (y' : ↥(Yc K M hM c)) : (fc K M hM c).base y' = (fp K M hM c).base y'.1 := rfl
-
 theorem componentPoint_maps_to_closedPoint : (fc K M hM c).base (yc K M hM c) = IsLocalRing.closedPoint R := c.2.2.1
 
 theorem eq_of_specializes_componentPoint (y' : ↥(Yc K M hM c)) (h : y' ⤳ yc K M hM c)
@@ -1290,11 +1286,6 @@ scoped instance : IsIso (ec K M hM c).1 := by
 
 @[reducible] def Tc : ComponentReading R K gK d ω :=
   componentReadingOfPoint K hω (fc K M hM c) (ec K M hM c) (yc K M hM c) (componentPoint_maps_to_closedPoint K M hM c) (eq_of_specializes_componentPoint K M hM c)
-
-theorem Tc_Y_eq_Yc : (Tc K M hM hω c).Y = Yc K M hM c := rfl
-theorem Tc_f_eq_fc : (Tc K M hM hω c).f = fc K M hM c := rfl
-theorem Tc_e_eq_ec : (Tc K M hM hω c).e = ec K M hM c := rfl
-theorem Tc_point_eq_yc : (Tc K M hM hω c).y = yc K M hM c := rfl
 
 end Members2
 

@@ -61,10 +61,6 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     rw [← LN.mul_natural t t' ψ hψ, LN.inv_mul_cancel, LN.one_natural]
   exact eq_inv_of_mul_eq_one_left h
 
-theorem const_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (s : SchemeHomOver pt gN) :
-    const t (LN.inv pt s) = LN.inv t (const t s) :=
-  inv_natural LN pt t t (Category.comp_id t) s
-
 def transl (s : SchemeHomOver pt gN) : N ⟶ N :=
   (LN.mul gN (const gN s) RelativeGroupLaw.idPoint).1
 

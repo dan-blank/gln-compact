@@ -196,11 +196,6 @@ noncomputable def bcTopMap
     t.obj t.length ⟶ s.obj s.length :=
   D.topMap
 
-theorem bcTopMap_eq
-    (D : StrictPullbackSeq (pullback.fst S.structMap (specMapField S.base L f))
-      t.toMarkedSeq.toBlowupSeq s.toMarkedSeq.toBlowupSeq) :
-    bcTopMap S L f s t D = D.topMap := rfl
-
 @[reducible] noncomputable def bcExtra
     (D : StrictPullbackSeq (pullback.fst S.structMap (specMapField S.base L f))
       t.toMarkedSeq.toBlowupSeq s.toMarkedSeq.toBlowupSeq)

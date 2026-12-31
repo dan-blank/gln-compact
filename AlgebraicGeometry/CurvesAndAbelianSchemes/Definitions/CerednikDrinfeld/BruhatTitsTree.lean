@@ -29,8 +29,6 @@ instance instMulActionGLVertex : MulAction (GL (Fin 2) K) (Vertex R K) where
   one_smul := Vertex.act_one
   mul_smul := Vertex.act_mul
 
-theorem gl_smul_def (g : GL (Fin 2) K) (v : Vertex R K) : g • v = Vertex.act g v := rfl
-
 @[simp] theorem gl_smul_mk (g : GL (Fin 2) K) (L : Submodule R (Fin 2 → K)) (hL : IsFullLattice L) :
     g • Vertex.mk R K L hL = Vertex.mk R K (latticeMap g L) (hL.map g) := rfl
 

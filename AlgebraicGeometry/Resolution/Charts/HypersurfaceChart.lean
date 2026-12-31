@@ -65,9 +65,6 @@ def BlowupChart.shrink (B : BlowupChart π c S s) (V : X₁.Opens) (hV : V ≤ B
 @[simp] theorem BlowupChart.shrink_domain (B : BlowupChart π c S s) (V : X₁.Opens)
     (hV : V ≤ B.domain) : (B.shrink V hV).domain = V := rfl
 
-theorem BlowupChart.shrink_chart (B : BlowupChart π c S s) (V : X₁.Opens)
-    (hV : V ≤ B.domain) : (B.shrink V hV).chart = B.chart.restrict hV := rfl
-
 theorem BlowupChart.exists_isAffineOpen_mem_le_domain (B : BlowupChart π c S s) (x : X₁)
     (hx : x ∈ B.domain) :
     ∃ V : X₁.Opens, V ≤ B.domain ∧ IsAffineOpen V ∧ x ∈ V := by

@@ -365,23 +365,6 @@ private theorem formallyEtale_away_of_isUnit_det (k : Type*) [CommRing k] (ι : 
 
 end LocalNormalFormAux
 
-section Criterion
-
-theorem eq_span_of_residue_span (k : Type*) [CommRing k] (A : Type*) [CommRing A] [Algebra k A]
-    [IsLocalRing A] [Algebra.FormallySmooth k A] (n : Type*) [Fintype n]
-    (b : Module.Basis n A (KaehlerDifferential k A)) (J : Ideal A) (hJfg : J.FG)
-    (hJmax : J ≤ IsLocalRing.maximalIdeal A) [Algebra.FormallySmooth k (A ⧸ J)] (r : ℕ)
-    (x : Fin r → A) (hxJ : ∀ i : Fin r, x i ∈ J)
-    (hspan : ∀ y ∈ J,
-      (1 : IsLocalRing.ResidueField A) ⊗ₜ[A] KaehlerDifferential.D k A y ∈
-        Submodule.span (IsLocalRing.ResidueField A)
-          (Set.range fun i : Fin r =>
-            (1 : IsLocalRing.ResidueField A) ⊗ₜ[A] KaehlerDifferential.D k A (x i))) :
-    J = Ideal.span (Set.range x) :=
-  ideal_eq_span_of_residue_span k A b J hJfg hJmax r x hxJ hspan
-
-end Criterion
-
 section NormalForm
 
 variable (k : Type*) [CommRing k] (ι : Type*) [Fintype ι] [DecidableEq ι]

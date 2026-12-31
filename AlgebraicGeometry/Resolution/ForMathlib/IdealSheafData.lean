@@ -168,24 +168,11 @@ theorem comap_ideal_eq_map_appLE (I : Y.IdealSheafData) (f : X ⟶ Y)
   exact le_antisymm (ker_pullbackFst_le_map_appLE I f U V e)
     (map_appLE_le_ker_pullbackFst I f U V e)
 
-theorem comap_ideal_le_map_appLE (I : Y.IdealSheafData) (f : X ⟶ Y)
-    (U : Y.affineOpens) (V : X.affineOpens)
-    (e : (V : X.Opens) ≤ f ⁻¹ᵁ (U : Y.Opens)) :
-    (I.comap f).ideal V ≤ (I.ideal U).map (f.appLE (U : Y.Opens) (V : X.Opens) e).hom :=
-  le_of_eq (comap_ideal_eq_map_appLE I f U V e)
-
 theorem map_appLE_le_comap_ideal (I : Y.IdealSheafData) (f : X ⟶ Y)
     (U : Y.affineOpens) (V : X.affineOpens)
     (e : (V : X.Opens) ≤ f ⁻¹ᵁ (U : Y.Opens)) :
     (I.ideal U).map (f.appLE (U : Y.Opens) (V : X.Opens) e).hom ≤ (I.comap f).ideal V :=
   ge_of_eq (comap_ideal_eq_map_appLE I f U V e)
-
-theorem mem_comap_ideal_iff (I : Y.IdealSheafData) (f : X ⟶ Y)
-    (U : Y.affineOpens) (V : X.affineOpens)
-    (e : (V : X.Opens) ≤ f ⁻¹ᵁ (U : Y.Opens)) (x : Γ(X, (V : X.Opens))) :
-    x ∈ (I.comap f).ideal V ↔
-      x ∈ (I.ideal U).map (f.appLE (U : Y.Opens) (V : X.Opens) e).hom := by
-  rw [comap_ideal_eq_map_appLE I f U V e]
 
 theorem comap_ideal_top_eq_map_appTop [IsAffine X] [IsAffine Y]
     (I : Y.IdealSheafData) (f : X ⟶ Y) :
@@ -218,21 +205,6 @@ theorem comap_ideal_eq_span_image (I : Y.IdealSheafData) (f : X ⟶ Y)
     (I.comap f).ideal V
       = Ideal.span ((f.appLE (U : Y.Opens) (V : X.Opens) e).hom '' s) := by
   rw [comap_ideal_eq_map_appLE I f U V e, hs, Ideal.map_span]
-
-theorem comap_ideal_eq_map_appLE_of_eq (I : Y.IdealSheafData) (f : X ⟶ Y)
-    (U : Y.affineOpens) (V : X.affineOpens)
-    (e : (V : X.Opens) ≤ f ⁻¹ᵁ (U : Y.Opens)) {J : Ideal Γ(Y, (U : Y.Opens))}
-    (hJ : I.ideal U = J) :
-    (I.comap f).ideal V = J.map (f.appLE (U : Y.Opens) (V : X.Opens) e).hom := by
-  rw [comap_ideal_eq_map_appLE I f U V e, hJ]
-
-theorem comap_hom_comap_inv {X Y : Scheme.{u}} (e : X ≅ Y) (I : Y.IdealSheafData) :
-    (I.comap e.hom).comap e.inv = I := by
-  rw [← comap_comp, e.inv_hom_id, comap_id]
-
-theorem comap_inv_comap_hom {X Y : Scheme.{u}} (e : X ≅ Y) (I : X.IdealSheafData) :
-    (I.comap e.inv).comap e.hom = I := by
-  rw [← comap_comp, e.hom_inv_id, comap_id]
 
 theorem comap_iSup {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Sort*} (I : ι → Y.IdealSheafData) :
     (⨆ i, I i).comap f = ⨆ i, (I i).comap f :=
@@ -306,16 +278,6 @@ theorem comap_pow (I : Y.IdealSheafData) (f : X ⟶ Y) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, comap_mul_res, ih]
 
-protected theorem mul_le_right {X : Scheme.{u}} (I J : X.IdealSheafData) : I * J ≤ I := by
-  refine Scheme.IdealSheafData.le_def.mpr fun U => ?_
-  rw [Scheme.IdealSheafData.ideal_mul]
-  exact Ideal.mul_le_inf.trans inf_le_left
-
-protected theorem mul_le_left {X : Scheme.{u}} (I J : X.IdealSheafData) : I * J ≤ J := by
-  refine Scheme.IdealSheafData.le_def.mpr fun U => ?_
-  rw [Scheme.IdealSheafData.ideal_mul]
-  exact Ideal.mul_le_inf.trans inf_le_right
-
 theorem mem_support_comap {f : X ⟶ Y} {I : Y.IdealSheafData} {x : X} :
     x ∈ (I.comap f).support ↔ f.base x ∈ I.support := by
   constructor
@@ -359,41 +321,6 @@ theorem notMem_support_of_comap_ι_eq_top (I : Y.IdealSheafData) {U : Y.Opens}
   have h2 : (⟨x, hxU⟩ : ↥U) ∈ ((⊥ : TopologicalSpace.Closeds ↥U) : Set ↥U) := h1
   simp at h2
 
-private theorem mem_basicOpen_iff_notMem_primeIdealOf {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (g : Γ(X, U)) :
-    x ∈ X.basicOpen g ↔ g ∉ (hU.primeIdealOf ⟨x, hx⟩).asIdeal := by
-  have h1 : hU.fromSpec.base (hU.primeIdealOf ⟨x, hx⟩) = x := hU.fromSpec_primeIdealOf ⟨x, hx⟩
-  have h2 : hU.fromSpec ⁻¹ᵁ (X.basicOpen g) = PrimeSpectrum.basicOpen g :=
-    hU.fromSpec_preimage_basicOpen g
-  constructor
-  · intro h
-    rw [← h1] at h
-    have h3 : hU.primeIdealOf ⟨x, hx⟩ ∈ hU.fromSpec ⁻¹ᵁ (X.basicOpen g) := h
-    rw [h2] at h3
-    exact (PrimeSpectrum.mem_basicOpen g _).mp h3
-  · intro h
-    have h3 : hU.primeIdealOf ⟨x, hx⟩ ∈ PrimeSpectrum.basicOpen g :=
-      (PrimeSpectrum.mem_basicOpen g _).mpr h
-    rw [← h2] at h3
-    have h4 : hU.fromSpec.base (hU.primeIdealOf ⟨x, hx⟩) ∈ X.basicOpen g := h3
-    rwa [h1] at h4
-
-theorem mem_support_iff_ideal_le_primeIdealOf {X : Scheme.{u}} (I : X.IdealSheafData)
-    {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) :
-    x ∈ I.support ↔ I.ideal ⟨U, hU⟩ ≤ (hU.primeIdealOf ⟨x, hx⟩).asIdeal := by
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem (I := I) (U := ⟨U, hU⟩) hx,
-    Scheme.mem_zeroLocus_iff]
-  constructor
-  · intro h
-    rw [SetLike.le_def]
-    intro f hf
-    have hb := h f hf
-    rw [mem_basicOpen_iff_notMem_primeIdealOf hU hx f] at hb
-    exact not_not.mp hb
-  · intro h f hf
-    rw [mem_basicOpen_iff_notMem_primeIdealOf hU hx f]
-    exact not_not.mpr (h hf)
-
 theorem comap_ι_comp_eq_of_comap_ι_eq (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens)
     (hle : U ≤ f ⁻¹ᵁ V) (I J : Y.IdealSheafData)
     (h : I.comap V.ι = J.comap V.ι) : I.comap (U.ι ≫ f) = J.comap (U.ι ≫ f) := by
@@ -414,16 +341,6 @@ theorem comap_listProd {X Y : Scheme.{u}} (f : X ⟶ Y) (L : List Y.IdealSheafDa
     simp only [List.map_nil, List.prod_nil]
     exact comap_top f
   | cons D E ih => simp only [List.map_cons, List.prod_cons, comap_mul_res, ih]
-
-theorem comap_finset_prod {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*} (s : Finset ι)
-    (F : ι → Y.IdealSheafData) :
-    (∏ i ∈ s, F i).comap f = ∏ i ∈ s, (F i).comap f := by
-  classical
-  refine Finset.induction_on s ?_ ?_
-  · simp only [Finset.prod_empty]
-    exact comap_top f
-  · intro a t ha ih
-    simp only [Finset.prod_insert ha, comap_mul_res, ih]
 
 private theorem isReduced_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B]
     (e : A ≃+* B) (h : _root_.IsReduced B) : _root_.IsReduced A := by
@@ -468,38 +385,7 @@ theorem isReduced_subscheme_vanishingIdeal
     exact PrimeSpectrum.isRadical_vanishingIdeal _
   exact isReduced_of_isReduced_stalk _
 
-theorem comap_subschemeι_self {X : Scheme.{u}} (I : X.IdealSheafData) :
-    I.comap I.subschemeι = ⊥ := by
-  refine le_antisymm ?_ bot_le
-  have h := comap_map_le (⊥ : I.subscheme.IdealSheafData) I.subschemeι
-  rwa [map_bot, ker_subschemeι] at h
-
 end AlgebraicGeometry.Scheme.IdealSheafData
-
-namespace AlgebraicGeometry.Scheme.Hom
-
-theorem radical_ker {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced X] :
-    f.ker.radical = f.ker := by
-  refine le_antisymm ?_ (Scheme.IdealSheafData.le_radical _)
-  show f.ker.radical ≤
-    Scheme.IdealSheafData.ofIdeals (fun U : Y.affineOpens => RingHom.ker (f.app U.1).hom)
-  rw [Scheme.IdealSheafData.le_ofIdeals_iff]
-  intro U
-  refine le_trans (Ideal.radical_mono (Scheme.IdealSheafData.ideal_ofIdeals_le _ U)) ?_
-  intro x hx
-  obtain ⟨n, hn⟩ := hx
-  rw [RingHom.mem_ker] at hn ⊢
-  exact IsNilpotent.eq_zero ⟨n, by rw [← map_pow]; exact hn⟩
-
-theorem appLE_top_top {X Y : Scheme.{u}} (f : X ⟶ Y) (e : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : Y.Opens)) :
-    f.appLE ⊤ ⊤ e = f.appTop := by
-  have h1 : X.presheaf.map (homOfLE e).op = 𝟙 Γ(X, ⊤) := X.presheaf.map_id (op (⊤ : X.Opens))
-  calc f.appLE (⊤ : Y.Opens) (⊤ : X.Opens) e
-      = f.app (⊤ : Y.Opens) ≫ X.presheaf.map (homOfLE e).op := rfl
-    _ = f.app (⊤ : Y.Opens) ≫ 𝟙 Γ(X, ⊤) := by rw [h1]
-    _ = f.appTop := Category.comp_id _
-
-end AlgebraicGeometry.Scheme.Hom
 
 namespace Hironaka
 
@@ -522,21 +408,6 @@ theorem idealSheafData_prod_nil (X : Scheme.{u}) :
 theorem idealSheafData_prod_cons (X : Scheme.{u}) (D : X.IdealSheafData)
     (E : List X.IdealSheafData) : (D :: E).prod = D * E.prod :=
   List.prod_cons
-
-theorem idealSheafData_foldr_mul_ofFn {X : Scheme.{u}} {n : ℕ} (f : Fin n → X.IdealSheafData) :
-    (List.ofFn f).foldr (· * ·) ⊤ = ∏ i, f i := by
-  have h : ∀ L : List X.IdealSheafData, L.foldr (· * ·) ⊤ = L.prod := by
-    intro L
-    induction L with
-    | nil => exact (idealSheafData_prod_nil X).symm
-    | cons D E ih => rw [List.foldr_cons, ih, List.prod_cons]
-  rw [h, List.prod_ofFn]
-
-theorem idealSheafData_map_comap_id (X : Scheme.{u}) (E : List X.IdealSheafData) :
-    E.map (fun D => D.comap (𝟙 X)) = E := by
-  induction E with
-  | nil => rfl
-  | cons D E ih => rw [List.map_cons, ih, Scheme.IdealSheafData.comap_id]
 
 theorem comap_ker_comp_of_isOpenImmersion {A B C : Scheme.{u}} (j : A ⟶ B) (f : B ⟶ C)
     [IsOpenImmersion f] [QuasiCompact j] [QuasiCompact (j ≫ f)] :

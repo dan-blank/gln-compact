@@ -170,21 +170,6 @@ def prodSnd : SchemeHomOver (prodStr g h) h :=
 
 @[simp] theorem prodSnd_coe : (prodSnd (g := g) (h := h)).1 = pullback.snd g h := rfl
 
-section MapsOnPoints
-
-variable (GB : RelativeGroupLaw R g) (GC : RelativeGroupLaw R h)
-variable {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-
-theorem schemeHomOverComp_prodFst (z : SchemeHomOver t (prodStr g h)) :
-    NeronModelInfra.schemeHomOverComp z (prodFst (g := g) (h := h)) = prodFstPt z :=
-  rfl
-
-theorem schemeHomOverComp_prodSnd (z : SchemeHomOver t (prodStr g h)) :
-    NeronModelInfra.schemeHomOverComp z (prodSnd (g := g) (h := h)) = prodSndPt z :=
-  rfl
-
-end MapsOnPoints
-
 end Product
 
 end GoodReductionJacobian

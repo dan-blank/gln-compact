@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.SupersingularNodePlaces
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.JInvariantWidth
 set_option Elab.async false
 set_option autoImplicit false
 

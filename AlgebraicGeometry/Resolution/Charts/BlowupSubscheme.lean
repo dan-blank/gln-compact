@@ -313,50 +313,6 @@ theorem blowupRestrictsToClosedSubscheme : BlowupRestrictsToClosedSubscheme.{u} 
   exact ⟨strictTransformLift j π Z, strictTransformLift_comp j π Z,
     isBlowup_strictTransformLift j π Z hπ⟩
 
-theorem isBlowup_of_ker_eq_strictTransform {X X₁ S T : Scheme.{u}} (j : S ⟶ X)
-    [AlgebraicGeometry.IsClosedImmersion j] [AlgebraicGeometry.IsLocallyNoetherian X₁]
-    (π : X₁ ⟶ X) (Z : X.IdealSheafData) (hπ : IsBlowup π Z)
-    (ι : T ⟶ X₁) [AlgebraicGeometry.IsClosedImmersion ι]
-    (hι : ι.ker = strictTransform π Z j.ker) (ψ : T ⟶ S)
-    (hψ : ψ ≫ j = ι ≫ π) :
-    IsBlowup ψ (Z.comap j) := by
-  have hkerι : Scheme.Hom.ker (strictTransform π Z j.ker).subschemeι = Scheme.Hom.ker ι := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, hι]
-  have hu : AlgebraicGeometry.IsClosedImmersion.lift
-      (strictTransform π Z j.ker).subschemeι ι (le_of_eq hkerι)
-      ≫ (strictTransform π Z j.ker).subschemeι = ι :=
-    AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
-  have hv : AlgebraicGeometry.IsClosedImmersion.lift ι
-      (strictTransform π Z j.ker).subschemeι (le_of_eq hkerι.symm) ≫ ι
-      = (strictTransform π Z j.ker).subschemeι :=
-    AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
-  have : CategoryTheory.IsIso (AlgebraicGeometry.IsClosedImmersion.lift
-      (strictTransform π Z j.ker).subschemeι ι (le_of_eq hkerι)) := by
-    refine ⟨AlgebraicGeometry.IsClosedImmersion.lift ι
-      (strictTransform π Z j.ker).subschemeι (le_of_eq hkerι.symm), ?_, ?_⟩
-    · refine (cancel_mono ι).mp ?_
-      rw [Category.assoc, hv, hu, Category.id_comp]
-    · refine (cancel_mono (strictTransform π Z j.ker).subschemeι).mp ?_
-      rw [Category.assoc, hu, hv, Category.id_comp]
-  refine isBlowup_of_isIso_factor ψ (strictTransformLift j π Z)
-    (AlgebraicGeometry.IsClosedImmersion.lift
-      (strictTransform π Z j.ker).subschemeι ι (le_of_eq hkerι)) ?_ (Z.comap j)
-    (isBlowup_strictTransformLift j π Z hπ)
-  refine (cancel_mono j).mp ?_
-  rw [Category.assoc, strictTransformLift_comp, ← Category.assoc, hu, hψ]
-
-theorem isBlowup_id_of_eq_top {W : Scheme.{u}} (J : W.IdealSheafData) (hJ : J = ⊤) :
-    IsBlowup (𝟙 W) J := by
-  subst hJ
-  refine ⟨?_, ?_⟩
-  · rw [Scheme.IdealSheafData.comap_id]
-    exact isEffectiveCartier_top W
-  · intro V g hg
-    refine ⟨g, Category.comp_id g, ?_⟩
-    intro y hy
-    rw [Category.comp_id] at hy
-    exact hy
-
 end Hironaka
 
 end

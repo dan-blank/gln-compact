@@ -7,7 +7,6 @@ set_option autoImplicit false
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open NumberField.AdelicHaar NumberField.AdelicLevel NumberField.AdelicBox
 open AutomorphicForm AutomorphicForm.AdelicSiegelSet AutomorphicForm.SiegelCovering
-open NumberField.SiegelVolume
 
 noncomputable section
 
@@ -129,11 +128,6 @@ noncomputable def contentHomFin : (FiniteAdeleRing (𝓞 F) F)ˣ →* ClassGroup
     congr 1
     exact Units.ext (by simpa using finAssocFracIdeal_mul F δ₁ δ₂)
 
-open scoped nonZeroDivisors in
-theorem contentHomFin_apply (δ : (FiniteAdeleRing (𝓞 F) F)ˣ) :
-    contentHomFin F δ =
-      ClassGroup.mk F (Units.mk0 (finAssocFracIdeal F δ) (finAssocFracIdeal_ne_zero F δ)) := rfl
-
 open scoped nonZeroDivisors Classical in
 
 theorem contentHomFin_surjective : Function.Surjective (contentHomFin F) := by
@@ -222,9 +216,6 @@ noncomputable def classRepEmbedding :
     (injective_finIdeleDiag F).comp (Function.LeftInverse.injective
       (g := fun δ => QuotientGroup.mk' (classSq F).range (contentHomFin F δ))
       (classRepFinIdele_spec F))⟩
-
-theorem classRepEmbedding_apply (C : ClassGroup (𝓞 F) ⧸ (classSq F).range) :
-    classRepEmbedding F C = finIdeleDiag F (classRepFinIdele F C) := rfl
 
 noncomputable def classRepTranslates : Finset (AdelicGL2 (𝓞 F) F) :=
   haveI := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)

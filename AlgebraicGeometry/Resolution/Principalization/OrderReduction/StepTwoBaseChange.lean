@@ -58,55 +58,6 @@ theorem maxContactIdeal_comap (k : Type u) [Field k] {P Y : Scheme.{u}}
   unfold maxContactIdeal
   exact derivIdealSheafIter_comap k p g (μ - 1) A
 
-private theorem restrictIdeal_comap_of_le {P Y : Scheme.{u}} (g : Y ⟶ P) (J : P.IdealSheafData)
-    (U : P.Opens) (V : Y.Opens) (hVU : V ≤ (TopologicalSpace.Opens.map g.base).obj U) :
-    restrictIdeal (J.comap g) V =
-      (restrictIdeal J U).comap (Y.homOfLE hVU ≫ morphismRestrict g U) := by
-  have key : V.ι ≫ g = (Y.homOfLE hVU ≫ morphismRestrict g U) ≫ U.ι := by
-    rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc,
-      AlgebraicGeometry.Scheme.homOfLE_ι]
-  unfold Hironaka.restrictIdeal
-  rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
-    ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, key]
-
-private theorem coordIdeal_comapEtale_restrict {k : Type u} [Field k] {P Y : Scheme.{u}}
-    {p : P ⟶ Spec (CommRingCat.of k)} (g : Y ⟶ P) [AlgebraicGeometry.Etale g]
-    {U : P.Opens} {V : Y.Opens} (hVU : V ≤ (TopologicalSpace.Opens.map g.base).obj U) {n : ℕ}
-    (c : EtaleChart p U n) (j : Fin n) :
-    ((EtaleChart.comapEtale g c).restrict hVU).coordIdeal {j} =
-      (c.coordIdeal {j}).comap (Y.homOfLE hVU ≫ morphismRestrict g U) := by
-  unfold Hironaka.EtaleChart.coordIdeal
-  simp [EtaleChart.restrict_map, EtaleChart.comapEtale_map]
-
-theorem IsAdmissibleHypersurface.comap_of_etale (k : Type u) [Field k] [CharZero k]
-    {P Y : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    [AlgebraicGeometry.LocallyOfFiniteType p]
-    (g : Y ⟶ P) [AlgebraicGeometry.Etale g]
-    [AlgebraicGeometry.LocallyOfFiniteType (g ≫ p)]
-    (A H : P.IdealSheafData) (μ : ℕ)
-    (h : IsAdmissibleHypersurface k p A μ H) :
-    IsAdmissibleHypersurface k (g ≫ p) (A.comap g) μ (H.comap g) := by
-  rw [isAdmissibleHypersurface_iff] at h ⊢
-  intro y
-  obtain ⟨U, hUaff, hyU, hcase⟩ := h (g.base y)
-  have hyU2 : y ∈ (TopologicalSpace.Opens.map g.base).obj U := hyU
-  obtain ⟨V, hVaff, hyV, hVU⟩ := exists_isAffineOpen_mem_and_subset hyU2
-  refine ⟨V, hVaff, hyV, ?_⟩
-  rcases hcase with ⟨hdisj, htop⟩ | ⟨n, c, j, hcoord, hmc⟩
-  · refine Or.inl ⟨?_, ?_⟩
-    · rw [coSupport_comap k p g A μ, Set.disjoint_left]
-      intro a ha haV
-      have ha' : g.base a ∈ coSupport A μ := ha
-      exact Set.disjoint_left.mp hdisj ha' (hVU haV)
-    · rw [restrictIdeal_comap_of_le g H U V hVU, htop, Scheme.IdealSheafData.comap_top]
-  · refine Or.inr ⟨n, (EtaleChart.comapEtale g c).restrict hVU, j, ?_, ?_⟩
-    · rw [restrictIdeal_comap_of_le g H U V hVU, hcoord, coordIdeal_comapEtale_restrict g hVU c j]
-    · refine (isMaxContactCoord_iff _ _ _ _ _ j).mpr ?_
-      rw [maxContactIdeal_comap k p g A μ,
-        restrictIdeal_comap_of_le g (maxContactIdeal k p A μ) U V hVU,
-        coordIdeal_comapEtale_restrict g hVU c j]
-      exact Scheme.IdealSheafData.comap_mono _ ((isMaxContactCoord_iff _ _ _ _ c j).mp hmc)
-
 namespace StepTwoBaseChange₂
 
 def TunedMaxContactInvariant : Prop :=

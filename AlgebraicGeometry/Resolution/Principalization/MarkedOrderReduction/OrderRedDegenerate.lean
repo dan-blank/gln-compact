@@ -58,13 +58,6 @@ theorem BlowupSeq.equiv_of_length_eq_zero {X : Scheme.{u}} (B B' : BlowupSeq X)
       exact absurd hi (by rw [hl]; exact Nat.not_lt_zero i)
   exact ((BlowupData.ofSeq_toSeq_equiv B).symm.trans key).trans (BlowupData.ofSeq_toSeq_equiv B')
 
-theorem MarkedBlowupData.toMarkedSeq_equiv_of_eq {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)
-    (E : List X.IdealSheafData) (d d' : MarkedBlowupData p I m E) (h : d = d') :
-    d.toMarkedSeq.toBlowupSeq.Equiv d'.toMarkedSeq.toBlowupSeq := by
-  subst h
-  exact BlowupSeq.equiv_refl _
-
 theorem principalization_equiv_of_subst (f : Principalization.{u}) (T : MarkedTriple.{u})
     (p : T.scheme ⟶ Spec (CommRingCat.of T.base)) (I : T.scheme.IdealSheafData) (m : ℕ)
     (E : List T.scheme.IdealSheafData) (hp : p = T.structMap) (hI : I = T.ideal)
@@ -76,18 +69,6 @@ theorem principalization_equiv_of_subst (f : Principalization.{u}) (T : MarkedTr
   subst hm
   subst hE
   exact BlowupSeq.equiv_refl _
-
-theorem MarkedBlowupSeq.monFactor_top_eq_top {k : Type u} [Field k] {X : Scheme.{u}}
-    {p : X ⟶ Spec (CommRingCat.of k)} {N : X.IdealSheafData} {μ : ℕ}
-    {E : List X.IdealSheafData} (s : MarkedBlowupSeq p N μ E) (i : ℕ) :
-    s.monFactor ⊤ μ i = ⊤ := by
-  induction i with
-  | zero =>
-      rw [MarkedBlowupSeq.monFactor_zero]
-      simp
-  | succ n ih =>
-      rw [MarkedBlowupSeq.monFactor_succ, ih, Nat.sub_self, pow_zero, mul_one]
-      simp
 
 private theorem coSupport_concat_top_eq_empty {k : Type u} [Field k] {X : Scheme.{u}}
     {p : X ⟶ Spec (CommRingCat.of k)} {I : X.IdealSheafData} {m : ℕ} {E : List X.IdealSheafData}

@@ -148,11 +148,6 @@ theorem isUnit_algebraMap_of_le (U : V.affineOpens) {g g₂ : Γ(V, U.1)}
 variable (F : OModulePresheaf π)
 
 open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (moduleOnBasicOpen)
-theorem basicOpenModule_smul_def (U : V.Opens) (f : Γ(V, U)) (a : Γ(V, U)) (x : F.obj (V.basicOpen f)) :
-    letI := moduleOnBasicOpen F U f
-    a • x = algebraMap Γ(V, U) Γ(V, V.basicOpen f) a • x :=
-  rfl
-
 noncomputable def resL (U : V.Opens) {g g₂ : Γ(V, U)} (hle : V.basicOpen g₂ ≤ V.basicOpen g) :
     letI := moduleOnBasicOpen F U g; letI := moduleOnBasicOpen F U g₂
     F.obj (V.basicOpen g) →ₗ[Γ(V, U)] F.obj (V.basicOpen g₂) :=
@@ -163,11 +158,6 @@ noncomputable def resL (U : V.Opens) {g g₂ : Γ(V, U)} (hle : V.basicOpen g₂
       show F.res hle (algebraMap Γ(V, U) Γ(V, V.basicOpen g) a • x) =
         algebraMap Γ(V, U) Γ(V, V.basicOpen g₂) a • F.res hle x
       rw [F.res_smul, algebraMap_res_apply hle] }
-
-theorem resL_apply (U : V.Opens) {g g₂ : Γ(V, U)} (hle : V.basicOpen g₂ ≤ V.basicOpen g)
-    (x : F.obj (V.basicOpen g)) :
-    letI := moduleOnBasicOpen F U g; letI := moduleOnBasicOpen F U g₂
-    resL F U hle x = F.res hle x := rfl
 
 theorem map_units_of_le (U : V.affineOpens) {g g₂ : Γ(V, U.1)} (hle : V.basicOpen g₂ ≤ V.basicOpen g) :
     letI := moduleOnBasicOpen F U.1 g₂
@@ -435,16 +425,10 @@ noncomputable def glueLin (W : AffBelow U.1) : F.obj W.1.1 →ₗ[R] G.obj W.1.1
     rw [RingHom.id_apply, hx, hz]
     exact glueFun_eq hF hG U f₀ (isGlued_smul hF hG U f₀ _ (isGlued_glueFun hF hG U f₀ W x))
 
-theorem glueLin_apply (W : AffBelow U.1) (x : F.obj W.1.1) :
-    glueLin hF hG U f₀ W x = glueFun hF hG U f₀ W x := rfl
-
 noncomputable def glueFamily : (internalHom F G).obj U.1 :=
   ⟨fun W => glueLin hF hG U f₀ W,
     ⟨fun W a x => glueFun_eq hF hG U f₀ (isGlued_smul hF hG U f₀ a (isGlued_glueFun hF hG U f₀ W x)),
       fun _ W' h x => glueFun_eq hF hG U f₀ (isGlued_res hF hG U f₀ h (isGlued_glueFun hF hG U f₀ W' x))⟩⟩
-
-theorem glueFamily_apply (W : AffBelow U.1) (x : F.obj W.1.1) :
-    (glueFamily hF hG U f₀).1 W x = glueFun hF hG U f₀ W x := rfl
 
 include hF hG in
 
@@ -502,9 +486,6 @@ noncomputable def evalU (U : V.affineOpens) :
     show (V.presheaf.map (homOfLE (le_refl U.1)).op).hom a • φ.1 ⟨U, le_rfl⟩ x = a • φ.1 ⟨U, le_rfl⟩ x
     rw [sections_map_refl_apply]
 
-theorem evalU_apply (U : V.affineOpens) (φ : (internalHom F G).obj U.1) (x : F.obj U.1) :
-    evalU U φ x = φ.1 ⟨U, le_rfl⟩ x := rfl
-
 theorem evalU_injective (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens) :
     Function.Injective (evalU (F := F) (G := G) U) := by
   intro φ ψ h
@@ -550,10 +531,6 @@ noncomputable def evalD :
           φ.1 ⟨BasicAffineOpen U f, le_rfl⟩ x =
         algebraMap Γ(V, U.1) Γ(V, V.basicOpen f) a • φ.1 ⟨BasicAffineOpen U f, le_rfl⟩ x
       rw [sections_map_refl_apply] }
-
-theorem evalD_apply (φ : (internalHom F G).obj (V.basicOpen f)) (x : F.obj (V.basicOpen f)) :
-    letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f; letI := moduleOnBasicOpen (internalHom F G) U.1 f
-    evalD U f φ x = φ.1 ⟨BasicAffineOpen U f, le_rfl⟩ x := rfl
 
 open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (isScalarTower_moduleOnBasicOpen)
 include hFq hGq in
@@ -1672,14 +1649,8 @@ def pushFam (n : ℕ) {U : X.Opens} (h : S.H.obj U) : (internalHom S.F (S.Gn n))
       change (S.ρ n).app W.1 (h.1 W (S.F.res hW x)) = (S.Gn n).res hW ((S.ρ n).app W'.1 (h.1 W' x))
       rw [h.2.2 W W' hW x, (S.ρ n).naturality_apply (U := W.1) (U' := W'.1) hW]⟩⟩
 
-theorem pushFam_apply (n : ℕ) {U : X.Opens} (h : S.H.obj U) (W : AffBelow U) (x : S.F.obj W.1.1) :
-    (S.pushFam n h).1 W x = (S.ρ n).app W.1 (h.1 W x) := rfl
-
 def psiFam (n : ℕ) (U : X.Opens) : (internalHom S.F (S.Gn n)).obj U :=
   (internalHom S.F (S.Gn n)).res (le_top : U ≤ ⊤) (internalHom.ofAffHom S.F (S.Gn n) (S.ψ n))
-
-theorem psiFam_apply (n : ℕ) (U : X.Opens) (W : AffBelow U) (x : S.F.obj W.1.1) :
-    (S.psiFam n U).1 W x = (S.ψ n).app W.1 x := rfl
 
 theorem alpha_below (n : ℕ) (U : X.affineOpens) (h : S.H.obj U.1)
     (halpha : ∀ x : S.F.obj U.1, (S.ρ n).app U (h.1 ⟨U, le_rfl⟩ x) = (S.ψ n).app U x)

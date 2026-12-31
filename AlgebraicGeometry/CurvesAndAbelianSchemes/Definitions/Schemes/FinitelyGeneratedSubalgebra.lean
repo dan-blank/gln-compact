@@ -47,11 +47,6 @@ lemma diagram_map {A₀ A₁ : FGSubalgebra R A} (h : A₀ ⟶ A₁) :
     (diagram R A).map h =
       CommRingCat.ofHom (Subalgebra.inclusion (R := R) (show A₀.1 ≤ A₁.1 from h.le)).toRingHom := rfl
 
-lemma cocone_pt : (cocone R A).pt = CommRingCat.of A := rfl
-
-lemma cocone_ι_app (A₀ : FGSubalgebra R A) :
-    (cocone R A).ι.app A₀ = CommRingCat.ofHom A₀.1.val.toRingHom := rfl
-
 @[simp] lemma cocone_ι_app_apply (A₀ : FGSubalgebra R A) (x : A₀.1) :
     (cocone R A).ι.app A₀ x = (x : A) := rfl
 
@@ -85,9 +80,6 @@ lemma specCone_pt : (specCone R A).pt = Spec (CommRingCat.of A) := rfl
 
 lemma specCone_π_app (A₀ : FGSubalgebra R A) :
     (specCone R A).π.app (op A₀) = Spec.map (CommRingCat.ofHom A₀.1.val.toRingHom) := rfl
-
-lemma specOver_app (A₀ : FGSubalgebra R A) :
-    (specOver R A).app (op A₀) = Spec.map (CommRingCat.ofHom (algebraMap R A₀.1)) := rfl
 
 lemma specCone_π_comp_specOver :
     (specCone R A).π ≫ specOver R A =

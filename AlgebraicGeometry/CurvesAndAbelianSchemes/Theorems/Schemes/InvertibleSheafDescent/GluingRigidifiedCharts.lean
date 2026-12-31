@@ -959,8 +959,6 @@ noncomputable def smulHom : L ⟶ L :=
     obtain ⟨U⟩ := U
     exact @smul_comm Γ(A, U) Γ(A, U) Γ(L, U) _ _ (smulCommClass_self _ _) (res w U) r m)⟩
 
-theorem smulHom_app (U : A.Opens) (x : Γ(L, U)) : (smulHom L w).app U x = res w U • x := rfl
-
 end R1Aux
 
 theorem solution
@@ -1441,10 +1439,6 @@ theorem cg_trans {X Y : Scheme.{u}} {a b c : X ⟶ Y} (h : a = b) (h' : b = c) (
     (Scheme.Modules.pullbackCongr h).hom.app N ≫ (Scheme.Modules.pullbackCongr h').hom.app N =
       (Scheme.Modules.pullbackCongr (h.trans h')).hom.app N := by
   subst h' h; simp [Scheme.Modules.pullbackCongr]
-
-theorem cg_inv {X Y : Scheme.{u}} {a b : X ⟶ Y} (h : a = b) (N : Y.Modules) :
-    (Scheme.Modules.pullbackCongr h).inv.app N = (Scheme.Modules.pullbackCongr h.symm).hom.app N := by
-  subst h; simp [Scheme.Modules.pullbackCongr]
 
 theorem map_pullbackCongr_pullbackComp {W X Y : Scheme.{u}} (a : W ⟶ X) {b b' : X ⟶ Y} (h : b = b') (N : Y.Modules) :
     (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackCongr h).hom.app N) ≫

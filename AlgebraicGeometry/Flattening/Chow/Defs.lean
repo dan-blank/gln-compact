@@ -46,7 +46,4 @@ def HeadChowAll : Prop :=
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f],
     ∃ (X' : Scheme.{u}) (π : X' ⟶ X), IsChowCover f π
 
-def TopChow : Prop :=
-  HeadChowNoeth.{u} ∧ HeadChowFin.{u} ∧ HeadChowAll.{u}
-
 end FlatteningTheory

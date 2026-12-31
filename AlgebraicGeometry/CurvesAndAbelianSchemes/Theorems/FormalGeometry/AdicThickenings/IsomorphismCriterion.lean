@@ -134,14 +134,6 @@ theorem subsingleton_preimage_singleton
   have e2 := (adicThickeningι f I 0).isClosedEmbedding.injective e
   rw [hinj e2]
 
-theorem finite_preimage_singleton
-    {R : Type u} [CommRing R] (I : Ideal R) {Γ X : Scheme.{u}}
-    (γ : Γ ⟶ Spec (CommRingCat.of R)) (f : X ⟶ Spec (CommRingCat.of R)) (ψ : Γ ⟶ X) (hψ : ψ ≫ f = γ)
-    (ψ0 : adicThickening γ I 0 ⟶ adicThickening f I 0)
-    (hψ0 : ψ0 ≫ adicThickeningι f I 0 = adicThickeningι γ I 0 ≫ ψ) (hiso : IsIso ψ0)
-    (x : X) (hx : I ≤ (f x).asIdeal) : (ψ.base ⁻¹' {x}).Finite :=
-  (subsingleton_preimage_singleton I γ f ψ hψ ψ0 hψ0 (Scheme.Hom.homeomorph ψ0).injective x hx).finite
-
 end FISO
 
 namespace AdicThickeningSections

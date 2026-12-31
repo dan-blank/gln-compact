@@ -167,9 +167,4 @@ theorem eq_of_comap_eq (g : W ⟶ Y) [AlgebraicGeometry.Flat g]
     (h : I.comap g = J.comap g) : I = J :=
   le_antisymm (le_of_comap_le g I J (le_of_eq h)) (le_of_comap_le g J I (le_of_eq h.symm))
 
-theorem comap_injective (g : W ⟶ Y) [AlgebraicGeometry.Flat g]
-    [AlgebraicGeometry.Surjective g] :
-    Function.Injective (fun I : Y.IdealSheafData => I.comap g) :=
-  fun I J h => eq_of_comap_eq g I J h
-
 end Hironaka.FlatDescent

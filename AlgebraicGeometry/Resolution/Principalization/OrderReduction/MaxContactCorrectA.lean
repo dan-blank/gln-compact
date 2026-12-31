@@ -39,13 +39,6 @@ theorem coSupport_eq_empty_of_comap_eq_empty {A B : Scheme.{u}} (f : A ⟶ B)
   rw [h] at hmem
   simp at hmem
 
-theorem ne_top_of_comap_ne_top {A B : Scheme.{u}} (f : A ⟶ B) (J : B.IdealSheafData)
-    (h : J.comap f ≠ ⊤) : J ≠ ⊤ := by
-  intro hJ
-  apply h
-  subst hJ
-  simp
-
 namespace MaxContactFunctor
 
 theorem Hyp.trim {P : ℕ → Prop} {T : MarkedTriple.{u}} (h : Hyp P T)

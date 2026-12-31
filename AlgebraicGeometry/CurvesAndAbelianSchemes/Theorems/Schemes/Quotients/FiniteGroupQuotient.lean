@@ -118,9 +118,6 @@ noncomputable def πL : X.toLocallyRingedSpace ⟶ QL ρ := (cofork ρ).π
 
 lemma cofork_π : (cofork ρ).π = πL ρ := rfl
 
-lemma πL_toShHom :
-    (πL ρ).toShHom = coequalizer.π (fL ρ).toShHom (gL ρ).toShHom := rfl
-
 private lemma _root_.FiniteGroupActionQuotient.condition : fL ρ ≫ πL ρ = gL ρ ≫ πL ρ := (cofork ρ).condition
 
 p2m_export "FiniteGroupActionQuotient" "condition"
@@ -1118,8 +1115,6 @@ noncomputable def Q : Scheme.{u} where
     exact ⟨⟨imOpen ρ U hGU, hy⟩, _, ⟨@asIso _ _ _ _ (Zr (imOpen ρ U hGU)).toΓSpec hiso⟩⟩
 
 noncomputable def πQ : X ⟶ Q ρ hadm := ⟨πL ρ⟩
-
-lemma πQ_toLRSHom : (πQ ρ hadm).toLRSHom = πL ρ := rfl
 
 lemma act_comp_πQ (g : G) : (ρ g).hom ≫ πQ ρ hadm = πQ ρ hadm :=
   Scheme.Hom.ext' (act_comp_πL ρ g)

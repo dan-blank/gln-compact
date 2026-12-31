@@ -178,17 +178,6 @@ p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.Depth
 p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries"
 
 open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos)
-theorem IsLocalRing.IsCohenMacaulayOfDim.exists_isSMulRegular_and_isSMulRegular
-    {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {d : ℕ}
-    (hCM : IsCohenMacaulayOfDim R d)
-    (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (hd : 0 < d) (hM : 0 < Module.depth R M) :
-    ∃ x ∈ maximalIdeal R,
-      x ∉ (maximalIdeal R) ^ 2 ∧ IsSMulRegular R x ∧ IsSMulRegular M x := by
-  refine Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos R M ?_ hM
-  rw [hCM.depth_eq]
-  exact_mod_cast hd
-
 open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_isDiscreteValuationRing)
 example (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
     ∃ x ∈ maximalIdeal 𝓞,
@@ -466,82 +455,10 @@ p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.Depth
 end
 p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
 
-section
-p2m_open "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.RingTheory"
-open scoped Pointwise
-
-namespace No4PatchingCore
-open No4PatchingCore
-
-section QuotientInfrastructure
-
-variable {R : Type u} [CommRing R]
-
-
-theorem nontrivial_quotSMulTop_of_mem_maximalIdeal [IsLocalRing R] {M : Type v}
-    [AddCommGroup M] [Module R M] [Module.Finite R M] [Nontrivial M] {x : R}
-    (hx : x ∈ maximalIdeal R) : Nontrivial (QuotSMulTop x M) := by
-  apply Submodule.Quotient.nontrivial_iff.2
-  rw [← Submodule.ideal_span_singleton_smul, ne_comm]
-  apply Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
-  refine le_trans ?_ (maximalIdeal_le_jacobson _)
-  rw [Ideal.span_le, Set.singleton_subset_iff]
-  exact hx
-
-end QuotientInfrastructure
 p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
 
 p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
 
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-end No4PatchingCore
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-end
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-section
-p2m_open "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.RingTheory"
-
-namespace No4PatchingCore
-open No4PatchingCore
-
-end No4PatchingCore
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-end
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-section
-p2m_open "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.RingTheory"
-open scoped Pointwise
-
-namespace No4PatchingCore
-open No4PatchingCore
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-end No4PatchingCore
-p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
-
-end
 p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.QuotSMulTop"
 
 section

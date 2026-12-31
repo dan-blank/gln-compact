@@ -19,11 +19,6 @@ theorem chartCoordIdeal_eq (k : Type u) [Field k] (m : ℕ) (S : Type u) [CommRi
     chartCoordIdeal k m S J = Ideal.span (etaleChartCoord k m S '' (J : Set (Fin m))) :=
   rfl
 
-theorem etaleChartCoord_mem_chartCoordIdeal (k : Type u) [Field k] (m : ℕ) (S : Type u)
-    [CommRing S] [Algebra (EtaleChartPolyRing k m) S] (J : Finset (Fin m)) {j : Fin m}
-    (hj : j ∈ J) : etaleChartCoord k m S j ∈ chartCoordIdeal k m S J :=
-  Ideal.subset_span ⟨j, Finset.mem_coe.mpr hj, rfl⟩
-
 theorem chartCoordIdeal_le (k : Type u) [Field k] (m : ℕ) (S : Type u) [CommRing S]
     [Algebra (EtaleChartPolyRing k m) S] (J : Finset (Fin m)) (I : Ideal S)
     (hI : ∀ j ∈ J, etaleChartCoord k m S j ∈ I) : chartCoordIdeal k m S J ≤ I := by

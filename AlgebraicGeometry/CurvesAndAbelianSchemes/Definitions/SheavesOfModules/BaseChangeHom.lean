@@ -25,9 +25,6 @@ def baseChangeHom (h : g' ≫ π = π' ≫ ψ) (F : X.Modules) :
     (pullback ψ).obj ((pushforward π).obj F) ⟶ (pushforward π').obj ((pullback g').obj F) :=
   (baseChangeNatTrans h).natTrans.app F
 
-theorem baseChangeNatTrans_app (h : g' ≫ π = π' ≫ ψ) (F : X.Modules) :
-    (baseChangeNatTrans h).natTrans.app F = baseChangeHom h F := rfl
-
 theorem baseChangeHom_counit (h : g' ≫ π = π' ≫ ψ) (F : X.Modules) :
     (pullback π').map (baseChangeHom h F) ≫
         (pullbackPushforwardAdjunction π').counit.app ((pullback g').obj F) =

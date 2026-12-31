@@ -101,21 +101,6 @@ theorem centerNonempty_comap_of_range {X X' : Scheme.{u}} (φ : X' ⟶ X) (s : B
   rw [Scheme.IdealSheafData.support_comap]
   exact hmem
 
-theorem IsPullbackSeq.length_eq {X X' : Scheme.{u}} {φ : X' ⟶ X} {s' : BlowupSeq X'}
-    {s : BlowupSeq X} (h : IsPullbackSeq φ s' s)
-    (hhit : ∀ i : ℕ, i < s.length →
-      ((((s.center i).comap (pullback.snd φ (s.structMap i))).support :
-        Set ↥(pullback φ (s.structMap i)))).Nonempty) :
-    s'.length = s.length := by
-  obtain ⟨r, _, h1, h2, h3, h4, _, _, _⟩ := h
-  have hsurj : ∀ i, i < s.length → ∃ j, j < s'.length ∧ r j = i := by
-    intro i hi
-    obtain ⟨x, hx⟩ := hhit i hi
-    exact (h4 i hi).mp ⟨x, hx⟩
-  have hid := index_eq_self s.length s'.length r h1 h2 h3 hsurj
-  have hfin := hid s'.length le_rfl
-  omega
-
 theorem IsPullbackSeq.isStrictPullbackSeq {X X' : Scheme.{u}} {φ : X' ⟶ X} {s' : BlowupSeq X'}
     {s : BlowupSeq X} (h : IsPullbackSeq φ s' s)
     (hhit : ∀ i : ℕ, i < s.length →
@@ -158,16 +143,6 @@ theorem IsPullbackSeq.isStrictPullbackSeq {X X' : Scheme.{u}} {φ : X' ⟶ X} {s
     rw [h7 i hi]
     exact center_comap_comp_down s (le_of_eq (hid i hile).symm) (hid i hile) (e i hile).hom
       (pullback.snd φ (s.structMap (r i)))
-
-theorem IsPullbackSeq.length_eq_of_surjective {X X' : Scheme.{u}} {φ : X' ⟶ X}
-    [AlgebraicGeometry.Surjective φ] {s' : BlowupSeq X'} {s : BlowupSeq X}
-    (h : IsPullbackSeq φ s' s) (hc : ∀ i : ℕ, i < s.length → s.center i ≠ ⊤) :
-    s'.length = s.length := by
-  refine h.length_eq ?_
-  refine centerNonempty_comap_of_range φ s
-    (fun i hi => support_nonempty_of_ne_top (s.center i) (hc i hi)) ?_
-  intro i _ x _
-  exact φ.surjective _
 
 theorem IsPullbackSeq.isStrictPullbackSeq_of_surjective {X X' : Scheme.{u}} {φ : X' ⟶ X}
     [AlgebraicGeometry.Surjective φ] {s' : BlowupSeq X'} {s : BlowupSeq X}

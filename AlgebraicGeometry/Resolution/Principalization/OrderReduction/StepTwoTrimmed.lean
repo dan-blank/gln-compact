@@ -80,11 +80,6 @@ theorem boundaryEquiv_cancel_left {L₁ L₂ L₁' L₂' : List Y.IdealSheafData
   rw [MarkedTriple.nontrivialPart_append, MarkedTriple.nontrivialPart_append, h₁] at h
   exact List.append_cancel_left h
 
-theorem boundaryEquiv_top_singleton :
-    MarkedTriple.BoundaryEquiv [(⊤ : Y.IdealSheafData)] ([] : List Y.IdealSheafData) := by
-  rw [MarkedTriple.boundaryEquiv_iff]
-  simp [MarkedTriple.nontrivialPart]
-
 private theorem nontrivialPart_top_singleton {Z : Scheme.{u}} :
     MarkedTriple.nontrivialPart [(⊤ : Z.IdealSheafData)] = [] := by
   simp [MarkedTriple.nontrivialPart]
@@ -131,20 +126,6 @@ theorem topBoundary_getElem (R : MarkedTriple.{u})
     simpa using hi
   have h := topBoundary_eq_append R t
   rw [List.getElem_of_eq h, List.getElem_append_left hmap, List.getElem_map]
-
-theorem topBoundary_drop (R : MarkedTriple.{u})
-    (t : MarkedBlowupData R.structMap R.ideal R.mult R.boundary) :
-    (t.boundary t.length).drop R.boundary.length =
-      t.bdry ([] : List R.scheme.IdealSheafData) t.length := by
-  rw [topBoundary_eq_append R t]
-  exact List.drop_left' (by simp)
-
-theorem topBoundary_take (R : MarkedTriple.{u})
-    (t : MarkedBlowupData R.structMap R.ideal R.mult R.boundary) :
-    (t.boundary t.length).take R.boundary.length =
-      R.boundary.map (t.transport t.length) := by
-  rw [topBoundary_eq_append R t]
-  simp
 
 end Splitting
 

@@ -198,17 +198,6 @@ theorem RepresentsRelSubPic.homEquiv_one {P : SubPicGroupCondition c ε} {D : Re
   change ((relSubPicCommGrpPresheaf c ε P).map (CartesianMonoidalCategory.toUnit T).op).hom 1 = 1
   exact map_one _
 
-theorem RepresentsRelSubPic.isCommMonObj {P : SubPicGroupCondition c ε} {D : RelativePic0Candidate R c}
-    (h : RepresentsRelSubPic c ε P.toSubPicCondition D) :
-    letI := h.grpObj
-    IsCommMonObj (Over.mk D.toBase) := by
-  let := h.grpObj
-  rw [isCommMonObj_iff_isMulCommutative]
-  intro T
-  let := P.commGroupObj (Opposite.op T)
-  refine ⟨⟨fun a b => h.representableBy.homEquiv.injective ?_⟩⟩
-  rw [h.homEquiv_mul, h.homEquiv_mul, mul_comm]
-
 end AlgebraicGeometry.RelPicard
 
 end

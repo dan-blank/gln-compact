@@ -31,13 +31,6 @@ theorem laurentMap_coeff (f : R →+* S) (x : LaurentSeries R) (k : ℤ) :
 
 end LaurentMap
 
-section IntegralJ
-
-def jExpansionInt : LaurentSeries ℤ :=
-  HahnSeries.single (-1 : ℤ) 1 * HahnSeries.ofPowerSeries ℤ ℤ jNum
-
-end IntegralJ
-
 section BivariateReductionMod
 
 def reduceBivariateMod (ℓ : ℕ) :
@@ -50,15 +43,5 @@ def KroneckerCongruence (ℓ : ℕ) [NeZero ℓ] (data : ModularPolynomialData �
   reduceBivariateMod ℓ data.Φ =
     (Polynomial.C Polynomial.X ^ ℓ - Polynomial.X) *
       (Polynomial.C Polynomial.X - Polynomial.X ^ ℓ)
-
-section ModEquation
-
-variable (ℓ : ℕ)
-
-def jExpansionZMod : LaurentSeries (ZMod ℓ) := laurentMap (Int.castRingHom (ZMod ℓ)) jExpansionInt
-
-theorem coeff_jExpansionZMod (k : ℤ) : (jExpansionZMod ℓ).coeff k = (jExpansionInt.coeff k : ZMod ℓ) := rfl
-
-end ModEquation
 
 end ModularCurve

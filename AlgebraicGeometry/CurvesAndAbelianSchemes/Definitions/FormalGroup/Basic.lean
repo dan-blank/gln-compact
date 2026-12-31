@@ -353,14 +353,8 @@ def nthSeries (F : MvFormalGroup g R) : ℕ → Fin g → MvPowerSeries (Fin g) 
 @[simp]
 theorem nthSeries_zero (F : MvFormalGroup g R) : F.nthSeries 0 = fun _ => 0 := rfl
 
-theorem nthSeries_succ (F : MvFormalGroup g R) (n : ℕ) : F.nthSeries (n + 1) = fun i =>
-    subst (Sum.elim (F.nthSeries n) fun j => X j) (F.toPowerSeries i) := rfl
-
 def linearPart (φ : Fin h → MvPowerSeries (Fin g) R) : Matrix (Fin h) (Fin g) R :=
   Matrix.of fun i j => (φ i).coeff (Finsupp.single j 1)
-
-def FiniteHeight (p : ℕ) {K : Type*} [Field K] [CharP K p] (F : MvFormalGroup g K) : Prop :=
-  FiniteDimensional K (MvPowerSeries (Fin g) K ⧸ Ideal.span (Set.range (F.nthSeries p)))
 
 def addMv (g : ℕ) (R : Type*) [CommRing R] : MvFormalGroup g R where
   toPowerSeries := fun i => X (Sum.inl i) + X (Sum.inr i)

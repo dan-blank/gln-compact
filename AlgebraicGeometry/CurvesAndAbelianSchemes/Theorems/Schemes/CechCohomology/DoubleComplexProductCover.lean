@@ -41,35 +41,6 @@ theorem altImg_deg0 (σ : K.Idx 0) :
 
 end AltImg
 
-section AffineAcyclic
-
-variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R))
-variable [IsSeparated π] (F : OModulePresheaf π) {W : V.Opens} (K : Scheme.OrderedAffineCoverOf W)
-include π
-
-open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_ker_d_succ_le_range_d_of_isQuasicoherent.AlgebraicGeometry.OModulePresheaf.AffineAcyclicF (cochainOf dOf dOf_apply moduleW_altC resΓ_resΓ smulW_apply)
-theorem alternatingDifferential_smul_section (i : ℕ) (a : Γ(V, W)) (x : cochainOf F K i) :
-    letI := moduleW_altC π F K i
-    letI := moduleW_altC π F K (i + 1)
-    dOf F K i (a • x) = a • dOf F K i x := by
-  funext τ
-  rw [dOf_apply, smulW_apply, dOf_apply, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [smulW_apply, F.res_smul, resΓ_resΓ, smul_comm]
-
-noncomputable def rangeW (p : ℕ) :
-    letI := moduleW_altC π F K (p + 1)
-    Submodule (V.presheaf.obj (Opposite.op W)) (cochainOf F K (p + 1)) :=
-  letI := moduleW_altC π F K (p + 1)
-  letI := moduleW_altC π F K p
-  { carrier := Set.range (dOf F K p)
-    add_mem' := fun ⟨w₁, h₁⟩ ⟨w₂, h₂⟩ => ⟨w₁ + w₂, by rw [map_add, h₁, h₂]⟩
-    zero_mem' := ⟨0, map_zero _⟩
-    smul_mem' := fun a _ ⟨w, hw⟩ =>
-      ⟨a • w, (alternatingDifferential_smul_section π F K p a w).trans (congrArg (a • ·) hw)⟩ }
-
-end AffineAcyclic
-
 section DegreeZero
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} (F : OModulePresheaf π)
@@ -358,9 +329,6 @@ def sliceCover [IsSeparated π] (O : Z.Opens) (hO : IsAffineOpen O) : (O : Schem
     have hx : (O.ι.base x) ∈ (⨆ k, ℭ.U k) := by rw [ℭ.iSup_eq_top]; trivial
     obtain ⟨k, hk⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨k, ⟨x.2, hk⟩⟩
-
-theorem sliceCover_U [IsSeparated π] (O : Z.Opens) (hO : IsAffineOpen O) (k : ℭ.ι) :
-    (sliceCover π ℭ O hO).U k = O.ι ⁻¹ᵁ (O ⊓ ℭ.U k) := rfl
 
 theorem image_inter_sliceCover_le [IsSeparated π] (O : Z.Opens) (hO : IsAffineOpen O) {r : ℕ} (K : ℭ.Idx r) :
     O.ι ''ᵁ (sliceCover π ℭ O hO).inter (show (sliceCover π ℭ O hO).Idx r from K) ≤ O ⊓ ℭ.toOpenFamily.inter K := by

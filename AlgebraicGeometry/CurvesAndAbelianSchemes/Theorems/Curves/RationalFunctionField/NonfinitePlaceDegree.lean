@@ -1,8 +1,6 @@
 import Mathlib.FieldTheory.RatFunc.Degree
 import Mathlib.FieldTheory.RatFunc.Valuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceValuationSubring
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.EquivalentAdicValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.MaximalIdealAdicValuation
 import Mathlib.FieldTheory.RatFunc.Basic
 section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_deg_eq_one_of_forall_ne_ofHeightOneSpectrum

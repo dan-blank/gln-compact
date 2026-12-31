@@ -28,7 +28,6 @@ private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f �
     exact h
   rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
   exact Int.natCast_nonneg n
-p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
 private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
     f ∈ v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
@@ -36,7 +35,6 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f �
   rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
     zpow_natCast]
   exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
 theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
     f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
   ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
@@ -48,37 +46,7 @@ p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Divisor Divisor.degree D
 p2m_open "AlgebraicCurve"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 namespace Divisor p2m_export "AlgebraicCurve.Divisor" "degree degree_single principal smul_def" end Divisor
-p2m_open_scoped "AlgebraicCurve.Divisor" in
-theorem Divisor.degree_eq_sum_support (D : Divisor K F) :
-    Divisor.degree D = ∑ v ∈ D.support, D v * (v.deg : ℤ) := by
-  rw [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum]
-  rfl
 variable {D : Divisor K F}
-p2m_open_scoped "AlgebraicCurve.Divisor" in
-
-theorem Divisor.degree_nonneg_of_nonneg [IsCurveOver K F]
-    {D : Divisor K F} (hD : ∀ v, 0 ≤ D v) : 0 ≤ Divisor.degree D := by
-  rw [Divisor.degree_eq_sum_support]
-  exact Finset.sum_nonneg fun v _ => mul_nonneg (hD v) (Int.natCast_nonneg _)
-theorem lSpace_eq_bot_of_degree_neg [IsCurveOver K F]
-    (hD : Divisor.degree D < 0) : LSpace D = ⊥ := by
-  rw [eq_bot_iff]
-  intro f hf
-  rw [Submodule.mem_bot]
-  by_contra hf0
-  obtain ⟨P, hPord, hPdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
-  have heff : ∀ v : Place K F, 0 ≤ (P + D) v := by
-    intro v
-    rw [Finsupp.add_apply, hPord]
-    rcases mem_lSpace_iff_ord.mp hf with rfl | h
-    · exact absurd rfl hf0
-    · linarith [h v]
-  have hdegPD : 0 ≤ Divisor.degree (P + D) := Divisor.degree_nonneg_of_nonneg heff
-  rw [map_add, hPdeg, zero_add] at hdegPD
-  exact absurd hdegPD (not_le.mpr hD)
-theorem ell_eq_zero_of_degree_neg [IsCurveOver K F] (hD : Divisor.degree D < 0) :
-    ell D = 0 := by
-  rw [ell, lSpace_eq_bot_of_degree_neg hD, finrank_bot]
 end AlgebraicCurve
 
 set_option autoImplicit false
@@ -128,10 +96,6 @@ private theorem _root_.AlgebraicCurve.Place.mk_mem_maximalIdeal_iff₂ {f : F} (
 
 p2m_export "AlgebraicCurve.Place" "mk_mem_maximalIdeal_iff₂"
 end Place
-
-theorem one_le_deg [IsCurveOver K F] (P : Place K F) : 1 ≤ P.deg := by
-  have : Module.Finite K P.ResidueField := IsCurveOver.finite_residueField P
-  exact Module.finrank_pos
 
 end AlgebraicCurve
 

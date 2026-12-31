@@ -57,20 +57,6 @@ theorem fibreRestrictAlong_coe_comp_snd (c : C ⟶ B) (f : X ⟶ B) (g : Y ⟶ B
 
 end FibreRestrictAlong
 
-section GenericFibreComparison
-
-variable (R K : Type u) [CommRing R] [Field K] [Algebra R K]
-variable {X Y Z : Scheme.{u}}
-
-theorem fibreRestrictAlong_specGenericFibreInclusion
-    (f : X ⟶ Spec (CommRingCat.of R)) (g : Y ⟶ Spec (CommRingCat.of R))
-    (φ : SchemeHomOver g f) :
-    fibreRestrictAlong (specGenericFibreInclusion R K) f g φ =
-      genericFibreRestrict R K f g φ :=
-  rfl
-
-end GenericFibreComparison
-
 section SpecialFibre
 
 variable (R : Type u) [CommRing R] (m : Ideal R)
@@ -82,19 +68,6 @@ def specClosedFibreInclusion : Spec (CommRingCat.of (R ⧸ m)) ⟶ Spec (CommRin
 @[simp]
 theorem specClosedFibreInclusion_eq :
     specClosedFibreInclusion R m = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m)) :=
-  rfl
-
-def specialFibreRestrict (f : X ⟶ Spec (CommRingCat.of R)) (g : Y ⟶ Spec (CommRingCat.of R))
-    (φ : SchemeHomOver g f) :
-    SchemeHomOver (pullback.snd g (specClosedFibreInclusion R m))
-      (pullback.snd f (specClosedFibreInclusion R m)) :=
-  fibreRestrictAlong (specClosedFibreInclusion R m) f g φ
-
-theorem specialFibreRestrict_eq_fibreRestrictAlong
-    (f : X ⟶ Spec (CommRingCat.of R)) (g : Y ⟶ Spec (CommRingCat.of R))
-    (φ : SchemeHomOver g f) :
-    specialFibreRestrict R m f g φ =
-      fibreRestrictAlong (specClosedFibreInclusion R m) f g φ :=
   rfl
 
 end SpecialFibre

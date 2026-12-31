@@ -723,7 +723,6 @@ open Finset
 namespace TateCurve
 
 open FLT.DivisorConvolution FLT.DivisorConvolution.BesgeCertificateIdentityProof
-  FLT.DivisorConvolution.Weight6Certificate
 
 section TentClosedForm
 

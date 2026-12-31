@@ -308,14 +308,6 @@ noncomputable section
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.RiemannForm"
 
-namespace TranslationComparison
-
-theorem translation_eq_translate {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    (L : RelativeGroupLaw k f) (x : Pt f) : translation f L x = L.translate (toUnitPt f x) := rfl
-
-end TranslationComparison
-
-open TranslationComparison in
 theorem solution
     (k : Type) [Field k] [IsAlgClosed k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
     (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle k f)

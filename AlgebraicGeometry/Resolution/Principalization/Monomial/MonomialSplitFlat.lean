@@ -156,14 +156,4 @@ theorem isMonomialSplitting_comap_of_smooth (h : Y ⟶ X) [AlgebraicGeometry.Smo
   have : AlgebraicGeometry.Flat h := inferInstance
   exact isMonomialSplitting_comap_of_flat h hs
 
-namespace IsMonomialSplitting
-
-theorem comap_smooth {E : List X.IdealSheafData} {I M N : X.IdealSheafData}
-    (hs : IsMonomialSplitting E I M N) (h : Y ⟶ X) [AlgebraicGeometry.Smooth h] :
-    IsMonomialSplitting (E.map (fun D : X.IdealSheafData => D.comap h)) (I.comap h) (M.comap h)
-      (N.comap h) :=
-  isMonomialSplitting_comap_of_smooth h hs
-
-end IsMonomialSplitting
-
 end Hironaka

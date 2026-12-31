@@ -51,22 +51,6 @@ structure NeronModelPropertyBundle [IsDomain R] [IsDedekindDomain R] [IsFraction
 
   neronMapping : NeronUniqueExtension R K f
 
-section ComparisonHooks
-
-variable {R K}
-variable [IsDomain R] [IsDedekindDomain R] [IsFractionRing R K]
-variable {f : X ⟶ Spec (CommRingCat.of R)}
-
-theorem NeronModelPropertyBundle.existsUnique_extension
-    (h : NeronModelPropertyBundle R K f) {T : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of R)} (ht : Smooth t)
-    (v : SchemeHomOver (pullback.snd t (specGenericFibreInclusion R K))
-      (pullback.snd f (specGenericFibreInclusion R K))) :
-    ∃! φ : SchemeHomOver t f, genericFibreRestrict R K f t φ = v :=
-  (h.neronMapping T t ht).existsUnique v
-
-end ComparisonHooks
-
 section RestrictHooks
 
 variable {R K}

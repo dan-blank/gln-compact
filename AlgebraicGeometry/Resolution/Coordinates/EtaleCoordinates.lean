@@ -42,18 +42,6 @@ noncomputable def basisKaehler : Module.Basis ι S (KaehlerDifferential k S) :=
     basisKaehler k ι S i = KaehlerDifferential.D k S (coord k ι S i) :=
   (exists_basisKaehler k ι S).choose_spec i
 
-theorem free_kaehlerDifferential : Module.Free S (KaehlerDifferential k S) :=
-  Module.Free.of_basis (basisKaehler k ι S)
-
-theorem finite_kaehlerDifferential [Finite ι] : Module.Finite S (KaehlerDifferential k S) :=
-  Module.Finite.of_basis (basisKaehler k ι S)
-
-theorem finitePresentation_kaehlerDifferential [Finite ι] :
-    Module.FinitePresentation S (KaehlerDifferential k S) := by
-  have : Module.Free S (KaehlerDifferential k S) := free_kaehlerDifferential k ι S
-  have : Module.Finite S (KaehlerDifferential k S) := finite_kaehlerDifferential k ι S
-  apply Module.finitePresentation_of_projective
-
 private noncomputable def partialFun (i : ι) (s : S) : S :=
   (basisKaehler k ι S).repr (KaehlerDifferential.D k S s) i
 
@@ -199,16 +187,6 @@ noncomputable def basisDerivation [Fintype ι] [DecidableEq ι] :
 @[simp] theorem basisDerivation_apply [Fintype ι] [DecidableEq ι] (i : ι) :
     basisDerivation k ι S i = partialDeriv k ι S i :=
   (exists_basisDerivation k ι S).choose_spec i
-
-theorem basisDerivation_repr [Fintype ι] [DecidableEq ι] (D : Derivation k S S) (i : ι) :
-    (basisDerivation k ι S).repr D i = D (coord k ι S i) := by
-  have hD : D = ∑ j : ι, D (coord k ι S j) • basisDerivation k ι S j := by
-    simp only [basisDerivation_apply]
-    exact eq_sum_smul_partialDeriv k ι S D
-  conv_lhs => rw [hD]
-  simp only [map_sum, map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul,
-    mul_one, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
 end Main
 

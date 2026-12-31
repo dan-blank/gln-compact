@@ -26,25 +26,10 @@ noncomputable section
 
 namespace Hironaka
 
-theorem sub_mem_maximalIdeal_of_apply_eq {R K : Type*} [CommRing R] [IsLocalRing R] [CommRing K]
-    (f : R →+* K) (hK : IsField K) [IsLocalHom f] {a b : R} (h : f a = f b) :
-    a - b ∈ IsLocalRing.maximalIdeal R := by
-  have : Nontrivial K := ⟨hK.exists_pair_ne⟩
-  have h0 : f (a - b) = 0 := by rw [map_sub, h, sub_self]
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  have hu' : IsUnit (f (a - b)) := hu.map f
-  rw [h0] at hu'
-  exact zero_ne_one (isUnit_zero_iff.mp hu')
-
 section Charts
 
 variable {X : Scheme.{u}} {k : Type u} [Field k] {p : X ⟶ Spec (CommRingCat.of k)}
   {U : X.Opens} {m : ℕ}
-
-theorem coordFun_topIso_eq_coord (c : EtaleChart p U m) (j : Fin m) :
-    U.topIso.hom.hom (c.coordFun j) = c.coord j :=
-  rfl
 
 private theorem ι_appLE_top_eq_topIso_inv {X₁ : Scheme.{u}} (V : X₁.Opens)
     (e : (⊤ : (V.toScheme).Opens) ≤ V.ι ⁻¹ᵁ V) :

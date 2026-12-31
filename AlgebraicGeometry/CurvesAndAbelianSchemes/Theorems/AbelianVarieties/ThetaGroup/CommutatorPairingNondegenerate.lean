@@ -221,17 +221,7 @@ set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation"
 
-namespace HomCommutesWithNeg
-
-universe u
-
-variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-  (G : RelativeGroupLaw R f)
-
-end HomCommutesWithNeg
-
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing.SmoothDimOverLocalRing (inv_natural)
-open HomCommutesWithNeg in
 theorem _root_.GoodReductionJacobian.RelativeGroupLaw.comp_negMor_eq_negMor_comp_of_hom
     {S₁ S₂ : Type} [CommRing S₁] [CommRing S₂] (φ : S₁ →+* S₂)
     {A₁ A₂ : Scheme.{0}} {f₁ : A₁ ⟶ Spec (CommRingCat.of S₁)} {f₂ : A₂ ⟶ Spec (CommRingCat.of S₂)}
@@ -854,13 +844,6 @@ variable (hL' : Compat f L t L')
 
 theorem Φ_fst (θ : ThetaPt f L 𝓛 t) : (Φ f L 𝓛 t L' hc' hL' θ).1.1 = ThetaPt.toAut θ := rfl
 
-theorem Φ_snd (θ : ThetaPt f L 𝓛 t) :
-    (Φ f L 𝓛 t L' hc' hL' θ).1.2 = Multiplicative.ofAdd (RelativeGroupLaw.AlgPoints.ofPoint (ptK f t θ.pt)) := rfl
-
-theorem pt_Φ (θ : ThetaPt f L 𝓛 t) :
-    RiemannForm.thetaGroup.pt (pullback.snd f t) L' hc' _ (Φ f L 𝓛 t L' hc' hL' θ) =
-      Multiplicative.ofAdd (RelativeGroupLaw.AlgPoints.ofPoint (ptK f t θ.pt)) := rfl
-
 theorem clause_pt (θ : ThetaPt f L 𝓛 t) :
     (RelativeGroupLaw.AlgPoints.toPoint (Multiplicative.toAdd
       (RiemannForm.thetaGroup.pt (pullback.snd f t) L' hc' _ (Φ f L 𝓛 t L' hc' hL' θ)))).1 ≫
@@ -947,9 +930,6 @@ theorem Φ_surjective : Function.Surjective (Φ f L 𝓛 t L' hc' hL') := by
   · show Multiplicative.ofAdd (RelativeGroupLaw.AlgPoints.ofPoint (L := L') (hc := hc') (ptK f t (ofBaseChangePoint f t P))) = m
     rw [baseChangePoint_ofBaseChangePoint]
     rfl
-
-theorem baseScalar_eq (c : K) :
-    baseScalar f t c = (pullback.snd f t).appTop ((Scheme.ΓSpecIso (CommRingCat.of K)).inv c) := rfl
 
 theorem eq_smul_act_of_isScalarElement (κ : ThetaPt f L 𝓛 t) (c : K)
     (h : RiemannForm.thetaGroup.IsScalarElement (pullback.snd f t) L' hc' _ (Φ f L 𝓛 t L' hc' hL' κ) c)

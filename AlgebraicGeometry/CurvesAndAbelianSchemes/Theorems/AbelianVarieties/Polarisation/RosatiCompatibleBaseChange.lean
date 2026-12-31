@@ -51,32 +51,6 @@ variable (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
         ⟨P.1 ≫ u, by rw [Category.assoc, hu, ← Category.assoc, P.2]⟩
         ⟨Q.1 ≫ u, by rw [Category.assoc, hu, ← Category.assoc, Q.2]⟩).1)
 
-def pushHom {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    letI := L'.pointGroup t'
-    letI := L.pointGroup (t' ≫ ψ)
-    SchemeHomOver t' f' →* SchemeHomOver (t' ≫ ψ) f :=
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
-  MonoidHom.mk' (fun P => pushAlong ψ u hu t' P) (fun P Q => Subtype.ext (hom T t' P Q))
-
-include hom in
-theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.mul t' P Q) = L.mul (t' ≫ ψ) (pushAlong ψ u hu t' P) (pushAlong ψ u hu t' Q) :=
-  Subtype.ext (hom T t' P Q)
-
-include hom in
-theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := by
-  let := L'.pointGroup t'
-  let := L.pointGroup (t' ≫ ψ)
-  exact map_one (pushHom L L' ψ u hu hom t')
-
-include hom in
-
-theorem one_val_comp {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    (L'.one t').1 ≫ u = (L.one (t' ≫ ψ)).1 :=
-  congrArg Subtype.val (pushAlong_one L L' ψ u hu hom t')
-
 include hom in
 
 theorem addMor_comp :
@@ -118,22 +92,6 @@ theorem nonempty_mumfordBundleIso (𝓛 : A.Modules) (hinv : Scheme.Modules.IsIn
   exact ⟨(J1 ⊗ᵢ (J2 ⊗ᵢ J3)) ≪≫
     whiskerLeftIso _ (Scheme.Modules.pullbackTensorObjIso pp _ _).symm ≪≫
       (Scheme.Modules.pullbackTensorObjIso pp _ _).symm⟩
-
-include hom in
-
-theorem mul_self_eq_one_iff (hP : IsPullback u f' f ψ) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S'))
-    (x' : SchemeHomOver t' f') :
-    L'.mul t' x' x' = L'.one t' ↔
-      L.mul (t' ≫ ψ) (pushAlong ψ u hu t' x') (pushAlong ψ u hu t' x') = L.one (t' ≫ ψ) := by
-  constructor
-  · intro h
-    rw [← pushAlong_mul L L' ψ u hu hom, h, pushAlong_one L L' ψ u hu hom]
-  · intro h
-    apply Subtype.ext
-    apply hP.hom_ext
-    · rw [one_val_comp L L' ψ u hu hom t']
-      exact (hom T t' x' x').trans (congrArg Subtype.val h)
-    · rw [(L'.mul t' x' x').2, (L'.one t').2]
 
 include hom in
 theorem rosatiCompatible_of_comm {I : Type v} (act : I → (A ⟶ A)) (act_over : ∀ b : I, act b ≫ f = f)

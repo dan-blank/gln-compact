@@ -55,23 +55,4 @@ theorem evalAt_one : v.evalAt (1 : F) = 1 := by
 
 end Place
 
-namespace Divisor
-
-def evalFun (f : F) (D : Divisor K F) : K :=
-  D.prod fun v n => v.evalAt f ^ n
-
-theorem evalFun_def (f : F) (D : Divisor K F) :
-    evalFun f D = ∏ v ∈ D.support, v.evalAt f ^ D v := rfl
-
-end Divisor
-
-variable (K F) in
-
-def WeilReciprocity : Prop :=
-  ∀ (f g : F) (Df Dg : Divisor K F), f ≠ 0 → g ≠ 0 →
-    (∀ v : Place K F, Df v = v.ord f) → (∀ v : Place K F, Dg v = v.ord g) →
-    (∀ v : Place K F, v.ord f = 0 ∨ v.ord g = 0) →
-    (∀ v ∈ Df.support, Place.IsRational v) → (∀ v ∈ Dg.support, Place.IsRational v) →
-    Divisor.evalFun f Dg = Divisor.evalFun g Df
-
 end AlgebraicCurve

@@ -93,23 +93,11 @@ inductive OrderCert {k : Type u} [Field k] :
 
 end
 
-theorem PrincCert.of_support_subset_memory {k : Type u} [Field k] (W : Scheme.{u})
-    (p : W ⟶ Spec (CommRingCat.of k)) (I : W.IdealSheafData) (m : ℕ) (Mem : Set ↥W)
-    (Z : W.IdealSheafData) (h : (Z.support : Set ↥W) ⊆ Mem) :
-    PrincCert W p I m Mem Z :=
-  PrincCert.memory h
-
 theorem PrincCert.of_two_le {k : Type u} [Field k] (W : Scheme.{u})
     (p : W ⟶ Spec (CommRingCat.of k)) (I : W.IdealSheafData) (m : ℕ) (Mem : Set ↥W)
     (Z : W.IdealSheafData) (hm : 2 ≤ m) :
     PrincCert W p I m Mem Z :=
   PrincCert.large hm
-
-theorem OrderCert.of_support_subset_memory {k : Type u} [Field k] (W : Scheme.{u})
-    (p : W ⟶ Spec (CommRingCat.of k)) (N : W.IdealSheafData) (μ : ℕ) (Mem : Set ↥W)
-    (Z : W.IdealSheafData) (h : (Z.support : Set ↥W) ⊆ Mem) :
-    OrderCert W p N μ Mem Z :=
-  OrderCert.memory h
 
 theorem OrderCert.of_two_le {k : Type u} [Field k] (W : Scheme.{u})
     (p : W ⟶ Spec (CommRingCat.of k)) (N : W.IdealSheafData) (μ : ℕ) (Mem : Set ↥W)

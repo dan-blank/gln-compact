@@ -131,34 +131,8 @@ private theorem coordPullback_comp_eq_appTop {k : Type u} [Field k] {T Y : Schem
     {n : Type u} (a : T ⟶ Y) (g : Y ⟶ affineSpaceIdx k n) (i : n) :
     coordPullback (a ≫ g) i = a.appTop (coordPullback g i) := rfl
 
-theorem comp_projFst_linEmbLeft (k : Type u) [Field k] (M p : ℕ) {T : Scheme.{u}}
-    (a : T ⟶ affineSpaceIdx k (ULift.{u, 0} (Fin M ⊕ Fin p)))
-    (ha : ∀ j : Fin p, coordPullback a ⟨Sum.inr j⟩ = 0) :
-    a ≫ projFst k M p ≫ linEmbLeft k M p = a := by
-  have hover : (a ≫ projFst k M p ≫ linEmbLeft k M p) ≫
-      affineSpaceIdxStruct k (ULift.{u, 0} (Fin M ⊕ Fin p)) =
-      a ≫ affineSpaceIdxStruct k (ULift.{u, 0} (Fin M ⊕ Fin p)) := by
-    simp only [Category.assoc, linEmbLeft_comp_struct, projFst_over]
-  have hcoord : ∀ i : ULift.{u, 0} (Fin M ⊕ Fin p),
-      coordPullback (a ≫ projFst k M p ≫ linEmbLeft k M p) i = coordPullback a i := by
-    rintro ⟨i | j⟩
-    · rw [coordPullback_comp_eq_appTop, coordPullback_comp_eq_appTop,
-        coordPullback_linEmbLeft_inl, projFst_appTop_coord, coordPullback_def]
-    · rw [coordPullback_comp_eq_appTop, coordPullback_comp_eq_appTop,
-        coordPullback_linEmbLeft_inr, ha j]
-      simp
-  exact AffineSpace.hom_ext hover hcoord
-
 def padEquiv (c p : ℕ) : ULift.{u, 0} (Fin c ⊕ Fin p) ≃ ULift.{u, 0} (Fin (c + p)) :=
   Equiv.ulift.trans (finSumFinEquiv.trans Equiv.ulift.symm)
-
-theorem padEquiv_inl (c p : ℕ) (i : Fin c) :
-    padEquiv.{u} c p ⟨Sum.inl i⟩ = ⟨Fin.castAdd p i⟩ :=
-  rfl
-
-theorem padEquiv_inr (c p : ℕ) (j : Fin p) :
-    padEquiv.{u} c p ⟨Sum.inr j⟩ = ⟨Fin.natAdd c j⟩ :=
-  rfl
 
 private theorem coordPullback_affineSpaceReindexIso_hom (k : Type u) [Field k] {n m : Type u}
     (e : n ≃ m) (i : m) :
@@ -186,21 +160,6 @@ theorem affineSpaceOrigin_comp_linEmbLeft_reindex (k : Type u) [Field k] (c p : 
       exact affineSpaceOrigin_appTop_coord k c (ULift.up a)
     · rw [coordPullback_linEmbLeft_inr]
       simp
-
-theorem ker_affineSpaceOrigin_comp_linEmbLeft (k : Type u) [Field k] (c p : ℕ) :
-    Scheme.Hom.ker (affineSpaceOrigin k c ≫ linEmbLeft k c p) =
-      (coordSubspaceIdeal k (c + p) Finset.univ).comap
-        (affineSpaceReindexIso (padEquiv.{u} c p) (Spec (CommRingCat.of k))).hom := by
-  have hsq : IsPullback (𝟙 (Spec (CommRingCat.of k)))
-      (affineSpaceOrigin k c ≫ linEmbLeft k c p) (affineSpaceOrigin k (c + p))
-      (affineSpaceReindexIso (padEquiv.{u} c p) (Spec (CommRingCat.of k))).hom :=
-    IsPullback.of_horiz_isIso
-      ⟨by
-        rw [Category.id_comp, Category.assoc,
-          affineSpaceOrigin_comp_linEmbLeft_reindex k c p]⟩
-  have h1 := ker_eq_comap_ker_of_isPullback hsq
-  rw [ker_affineSpaceOrigin] at h1
-  exact h1
 
 namespace LocallyConstCodim
 

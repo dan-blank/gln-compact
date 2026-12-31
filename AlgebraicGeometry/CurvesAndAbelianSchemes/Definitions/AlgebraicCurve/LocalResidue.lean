@@ -91,13 +91,6 @@ variable [HasCanonicalLocalResidueKStar K F]
 def kaehlerResidueTerm (ω : Ω[F⁄K]) (α : Place K F → F) (v : Place K F) : K :=
   Algebra.trace K v.ResidueField (v.localResidue (α v * v.differentialCoeff ω))
 
-theorem kaehlerResidueTerm_eq_zero_of_ord_nonneg {ω : Ω[F⁄K]} {α : Place K F → F}
-    {v : Place K F} (h : α v * v.differentialCoeff ω = 0 ∨
-      0 ≤ v.ord (α v * v.differentialCoeff ω)) :
-    kaehlerResidueTerm ω α v = 0 := by
-  unfold kaehlerResidueTerm
-  rw [v.localResidue_eq_zero_of_ord_nonneg h, map_zero]
-
 omit [HasCanonicalLocalResidueKStar K F] in
 
 theorem Place.differentialCoeff_ne_zero (v : Place K F) [v.DCoordGenerates]

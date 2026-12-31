@@ -159,43 +159,4 @@ theorem StarFacts.orderReduction_lemma4 (hf : StarFacts.{u}) {T : MarkedTriple.{
     exact s.center_smooth i hi
   exact hf.orderReductionField4 T.base (s.stageMap i) (s.toBlowupSeq.center i) H N hsm hsnc hZN hHZ
 
-theorem le_of_support_subset_of_smoothCenter {k : Type u} [Field k] [CharZero k]
-    {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (Z J : P.IdealSheafData)
-    (hZ : AlgebraicGeometry.Smooth (Z.subschemeι ≫ p))
-    (hsupp : (Z.support : Set ↥P) ⊆ (J.support : Set ↥P)) :
-    J ≤ Z := by
-  have hZ' : Scheme.IdealSheafData.vanishingIdeal Z.support = Z :=
-    vanishingIdeal_support_of_smooth p Z hZ
-  have hle : Z.support ≤ J.support := SetLike.coe_subset_coe.mp hsupp
-  have hgc := Scheme.IdealSheafData.gc (X := P) J Z.support
-  have h2 : J ≤ Scheme.IdealSheafData.vanishingIdeal Z.support := hgc.mp hle
-  rw [hZ'] at h2
-  exact h2
-
-theorem StarFacts.le_center_of_support_subset (hf : StarFacts.{u}) {T : MarkedTriple.{u}}
-    (hv : T.Valid) (s : T.Seq) (i : ℕ) (hi : i < s.toBlowupSeq.length)
-    (J : (s.toBlowupSeq.obj i).IdealSheafData)
-    (hsupp : ((s.toBlowupSeq.center i).support : Set ↥(s.toBlowupSeq.obj i))
-      ⊆ (J.support : Set ↥(s.toBlowupSeq.obj i))) :
-    J ≤ s.toBlowupSeq.center i := by
-  have : CharZero T.base := hv.charZero
-  have hsm : AlgebraicGeometry.Smooth (s.stageMap i) :=
-    (hf.valid_level T hv s i (le_of_lt hi)).smooth
-  have hc : AlgebraicGeometry.Smooth
-      ((s.toBlowupSeq.center i).subschemeι ≫ s.stageMap i) := by
-    rw [MarkedBlowupSeq.stageMap_eq]
-    exact s.center_smooth i hi
-  exact le_of_support_subset_of_smoothCenter (s.stageMap i) (s.toBlowupSeq.center i) J hc hsupp
-
-theorem StarFacts.radicalCenters (hf : StarFacts.{u}) {T : MarkedTriple.{u}}
-    (hv : T.Valid) (s : T.Seq) : RadicalCenters s := by
-  intro i hi
-  exact fun J hsupp => hf.le_center_of_support_subset hv s i hi J hsupp
-
-theorem StarFacts.radicalCenters_markedData (hf : StarFacts.{u}) {S : MarkedTriple.{u}}
-    (hv : S.Valid) (u : MarkedBlowupData S.structMap S.ideal S.mult S.boundary) :
-    RadicalCenters u.toMarkedSeq :=
-  hf.radicalCenters hv u.toMarkedSeq
-
 end Hironaka

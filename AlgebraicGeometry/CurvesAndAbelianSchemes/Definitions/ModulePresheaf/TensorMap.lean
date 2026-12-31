@@ -46,14 +46,6 @@ def tensorMap (φ : Hom F F') (ψ : Hom G G') : Hom (F.tensor G) (F'.tensor G') 
         ψ.naturality_apply]
     | add s t hs ht => rw [map_add, map_add, hs, ht, ← map_add, ← map_add]
 
-theorem tensorMap_app_tmul (φ : Hom F F') (ψ : Hom G G') (U : V.Opens) (x : F.obj U) (y : G.obj U) :
-    (tensorMap φ ψ).app U (show (F.tensor G).obj U from x ⊗ₜ y)
-      = (show (F'.tensor G').obj U from φ.app U x ⊗ₜ ψ.app U y) := rfl
-
-theorem tensorMap_app_apply (φ : Hom F F') (ψ : Hom G G') (U : V.Opens) (t : F.obj U ⊗[Γ(V, U)] G.obj U) :
-    (tensorMap φ ψ).app U (show (F.tensor G).obj U from t)
-      = (show (F'.tensor G').obj U from TensorProduct.map (φ.appSections U) (ψ.appSections U) t) := rfl
-
 end Hom
 
 namespace AffHom
@@ -91,11 +83,6 @@ theorem tensorMap_app_tmul (φ : AffHom F F') (ψ : AffHom G G') (U : V.affineOp
     (tensorMap φ ψ).app U (show (F.tensor G).obj U.1 from x ⊗ₜ y)
       = (show (F'.tensor G').obj U.1 from φ.app U x ⊗ₜ ψ.app U y) := rfl
 
-theorem tensorMap_app_apply (φ : AffHom F F') (ψ : AffHom G G') (U : V.affineOpens)
-    (t : F.obj U.1 ⊗[Γ(V, U.1)] G.obj U.1) :
-    (tensorMap φ ψ).app U (show (F.tensor G).obj U.1 from t)
-      = (show (F'.tensor G').obj U.1 from TensorProduct.map (φ.appSections U) (ψ.appSections U) t) := rfl
-
 theorem ext_app {φ ψ : AffHom F G} (h : ∀ U, φ.app U = ψ.app U) : φ = ψ := by
   obtain ⟨a, _, _⟩ := φ
   obtain ⟨b, _, _⟩ := ψ
@@ -103,9 +90,6 @@ theorem ext_app {φ ψ : AffHom F G} (h : ∀ U, φ.app U = ψ.app U) : φ = ψ 
   rfl
 
 end AffHom
-
-theorem Hom.toAffHom_tensorMap (φ : Hom F F') (ψ : Hom G G') :
-    (Hom.tensorMap φ ψ).toAffHom = AffHom.tensorMap φ.toAffHom ψ.toAffHom := rfl
 
 end AlgebraicGeometry.OModulePresheaf
 

@@ -62,17 +62,6 @@ theorem nsmulConst_def (U : A.Opens) (r : R) :
     L.nsmulConst n U r = ((L.schemeNsmul n ≫ f).appLE ⊤ ((L.schemeNsmul n) ⁻¹ᵁ U) le_top).hom
       ((Scheme.ΓSpecIso (.of R)).inv.hom r) := rfl
 
-theorem pushforwardUnit_smul_eq (U : A.Opens) (r : R)
-    (s : (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).obj U) :
-    r • s = (show (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).obj U from
-      L.nsmulConst n U r * (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from s)) := rfl
-
-theorem pushforwardUnit_sections_smul_eq (U : A.Opens) (a : Γ(A, U))
-    (s : (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).obj U) :
-    a • s = (show (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).obj U from
-      ((L.schemeNsmul n).appLE U ((L.schemeNsmul n) ⁻¹ᵁ U) le_rfl).hom a *
-        (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from s)) := rfl
-
 theorem map_nsmulConst {U U' : A.Opens} (h : U ≤ U') (r : R) :
     (A.presheaf.map (homOfLE ((Opens.map (L.schemeNsmul n).base).monotone h)).op).hom (L.nsmulConst n U' r) =
       L.nsmulConst n U r :=
@@ -167,12 +156,6 @@ def eigenSubpresheaf : OModulePresheaf f where
 @[simp] theorem eigenSubpresheaf_obj (U : A.Opens) :
     (L.eigenSubpresheaf n hG χ).obj U = L.eigenSubmodule n hG χ U := rfl
 
-theorem eigenSubpresheaf_res_coe {U U' : A.Opens} (h : U ≤ U') (s : (L.eigenSubpresheaf n hG χ).obj U') :
-    ((L.eigenSubpresheaf n hG χ).res h s).1 = (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).res h s.1 := rfl
-
-theorem eigenSubpresheaf_smul_coe (U : A.Opens) (a : Γ(A, U)) (s : (L.eigenSubpresheaf n hG χ).obj U) :
-    (a • s).1 = a • s.1 := rfl
-
 def eigenInclusion :
     OModulePresheaf.Hom (L.eigenSubpresheaf n hG χ) (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)) where
   app U := (L.eigenSubmodule n hG χ U).subtype
@@ -210,16 +193,8 @@ def eigenMul {χ ψ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R} {U
   ⟨(show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from s.1) * (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from t.1),
     IsEigensection.mul L n hG s.2 t.2⟩
 
-theorem eigenMul_coe {χ ψ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R} {U : A.Opens}
-    (s : (L.eigenSubpresheaf n hG χ).obj U) (t : (L.eigenSubpresheaf n hG ψ).obj U) :
-    (L.eigenMul n hG s t).1 = (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from s.1) *
-      (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from t.1) := rfl
-
 def eigenOne (U : A.Opens) : (L.eigenSubpresheaf n hG 1).obj U :=
   ⟨(1 : Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U)), L.isEigensection_one_one n hG U⟩
-
-theorem eigenOne_coe (U : A.Opens) :
-    (L.eigenOne n hG U).1 = (1 : Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U)) := rfl
 
 end Eigen
 

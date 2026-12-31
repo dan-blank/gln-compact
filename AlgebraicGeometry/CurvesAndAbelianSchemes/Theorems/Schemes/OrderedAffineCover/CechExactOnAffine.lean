@@ -131,22 +131,6 @@ theorem htpy_rel (i : ℕ) :
           (ge_of_eq (altOpen_altInsert K i₀ hi₀ _ hjp))),
       hparity, pow_succ, mul_neg_one, neg_smul, add_neg_cancel]
 
-omit hi₀ in
-
-def idx0 : K.Idx 0 :=
-  ⟨fun _ => i₀, fun a b h => absurd (Subsingleton.elim (α := Fin 1) a b) (ne_of_lt h)⟩
-
-theorem altOpen_idx0 :
-    K.inter (idx0 K i₀) = W := by
-  refine le_antisymm ((iInf_le _ 0).trans (le_of_eq hi₀)) (le_iInf fun j => ge_of_eq hi₀)
-
-def hAug :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections π
-    K.cochain 0 →ₗ[R] Γ(V, W) :=
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
-  (Scheme.OrderedAffineCoverOf.res π (altOpen_idx0 K i₀ hi₀).ge).comp
-    (LinearMap.proj (idx0 K i₀))
-
 theorem wholeSpace_exact (i : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections π
     LinearMap.ker (K.d π (i + 1))

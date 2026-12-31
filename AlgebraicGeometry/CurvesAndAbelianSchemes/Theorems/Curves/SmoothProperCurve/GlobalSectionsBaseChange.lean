@@ -970,15 +970,6 @@ variable {X : Scheme.{u}}
 
 abbrev res {U W : X.Opens} (h : W ≤ U) : Γ(X, U) → Γ(X, W) := fun x => (X.presheaf.map (homOfLE h).op).hom x
 
-theorem res_res' {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (x : Γ(X, V₁)) :
-    res h₃₂ (res h₂₁ x) = res (h₃₂.trans h₂₁) x := by
-  show (X.presheaf.map (homOfLE h₃₂).op).hom ((X.presheaf.map (homOfLE h₂₁).op).hom x) = _
-  rw [← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp]; rfl
-
-theorem res_self {V : X.Opens} (h : V ≤ V) (x : Γ(X, V)) : res h x = x := by
-  show (X.presheaf.map (homOfLE h).op).hom x = x
-  rw [Subsingleton.elim (homOfLE h) (𝟙 V), op_id, X.presheaf.map_id]; rfl
-
 theorem exists_pow_mul_eq_res {U W : X.Opens} (hU : IsAffineOpen U) (f : Γ(X, U)) (hW : W = X.basicOpen f)
     (m : Γ(X, W)) :
     ∃ (x : Γ(X, U)) (n : ℕ), res (hW.le.trans (X.basicOpen_le f)) f ^ n * m

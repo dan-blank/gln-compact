@@ -20,9 +20,6 @@ variable {B A : Type u} [CommRing B] [CommRing A]
 
 def congrSet (f g : B →+* A) (J : Ideal A) : Set B := {b | f b - g b ∈ J}
 
-theorem mem_congrSet_iff (f g : B →+* A) (J : Ideal A) (b : B) :
-    b ∈ congrSet f g J ↔ f b - g b ∈ J := Iff.rfl
-
 private theorem congrSet_one_mem (f g : B →+* A) (J : Ideal A) :
     (1 : B) ∈ congrSet f g J := by
   show f 1 - g 1 ∈ J

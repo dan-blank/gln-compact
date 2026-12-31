@@ -171,21 +171,4 @@ theorem divisorRedInputs_kollarRules (hres : BlowupRestrictsToClosedSubscheme.{u
   exact DivisorRedEmpty.divisorFamily_trivial_of_coSupport_empty hres L j T hV hj Y q h hq E' hV'
     hne hempty B' hB'
 
-theorem divisorRedStepFacts_kollarRules (hres : BlowupRestrictsToClosedSubscheme.{u}) :
-    DivisorRedStepFacts hres blowupOfNoetherianIsNoetherian :=
-  (divisorRedInputs_kollarRules hres).toFacts
-
-theorem isDivisorRedSpec_kollarDivisorFamily (hres : BlowupRestrictsToClosedSubscheme.{u}) :
-    ∀ (n : ℕ) (L O : Principalization.{u}),
-      IsMaxOrderRedSpec (fun d => d < n) L O →
-      ∀ (j : ℕ),
-        IsDivisorRedSpec (fun d => d ≤ n) j ((kollarRules hres).divisorFamily L j) L :=
-  isDivisorRedSpec_divisorFamily_kollarRules hres (divisorRedInputs_kollarRules hres)
-
-theorem isDivisorShiftSpec_kollarDivisorFamily (hres : BlowupRestrictsToClosedSubscheme.{u}) :
-    ∀ (n : ℕ) (L O : Principalization.{u}),
-      IsMaxOrderRedSpec (fun d => d < n) L O →
-      IsDivisorShiftSpec (fun d => d ≤ n) fun j => (kollarRules hres).divisorFamily L j :=
-  isDivisorShiftSpec_divisorFamily_kollarRules hres (divisorRedInputs_kollarRules hres)
-
 end Hironaka

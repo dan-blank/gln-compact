@@ -465,12 +465,6 @@ namespace PCong
 
 variable {p : ℕ}
 
-theorem zero_right (D : Module.End R M) : PCong p D 0 :=
-  fun x => ⟨D x, by rw [pow_zero, one_smul]⟩
-
-theorem zero_left (k : ℕ) : PCong p (0 : Module.End R M) k :=
-  fun _ => ⟨0, by rw [LinearMap.zero_apply, smul_zero]⟩
-
 theorem mono {D : Module.End R M} {k j : ℕ} (h : PCong p D k) (hjk : j ≤ k) : PCong p D j := by
   intro x
   obtain ⟨y, hy⟩ := h x
@@ -994,8 +988,6 @@ theorem add_val (x y : TateSeq L p) (j : ℕ) : (x + y).1 j = L.mul _ (x.1 j) (y
 
 omit [IsComm L] in
 theorem zero_val (j : ℕ) : (0 : TateSeq L p).1 j = L.one _ := rfl
-
-theorem neg_val (x : TateSeq L p) (j : ℕ) : (-x).1 j = L.inv _ (x.1 j) := rfl
 
 theorem sub_val (x y : TateSeq L p) (j : ℕ) : (x - y).1 j = L.mul _ (x.1 j) (L.inv _ (y.1 j)) := rfl
 

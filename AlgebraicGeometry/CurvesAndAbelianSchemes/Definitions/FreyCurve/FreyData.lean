@@ -36,11 +36,3 @@ structure FreyPackage where
   ha4 : (a : ZMod 4) = 3
 
   hb2 : (b : ZMod 2) = 0
-
-namespace FreyPackage
-
-lemma hppos (P : FreyPackage) : 0 < P.p := lt_of_lt_of_le (by omega) P.hp5
-
-lemma hp0 (P : FreyPackage) : P.p ≠ 0 := P.hppos.ne'
-
-end FreyPackage

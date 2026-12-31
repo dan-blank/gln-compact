@@ -75,19 +75,6 @@ theorem hom_inv (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
   let := LH.pointGroup t
   exact (pointHom LG LH u hu t).map_inv x
 
-theorem hom_nsmul (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
-    (u : SchemeHomOver gG gH)
-    (hu : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t gG),
-      NeronModelInfra.schemeHomOverComp (LG.mul t x y) u =
-        LH.mul t (NeronModelInfra.schemeHomOverComp x u)
-          (NeronModelInfra.schemeHomOverComp y u))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t gG) :
-    NeronModelInfra.schemeHomOverComp (LG.nsmul t n x) u =
-      LH.nsmul t n (NeronModelInfra.schemeHomOverComp x u) := by
-  induction n with
-  | zero => exact hom_one LG LH u hu t
-  | succ n ih => rw [LG.nsmul_succ, LH.nsmul_succ, hu, ih]
-
 end Hom
 
 section Kernel

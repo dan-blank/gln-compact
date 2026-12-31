@@ -515,11 +515,6 @@ def pullbackSingleHom (v : Place K F) : ℤ →+ Divisor K F' where
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun w _ => by rw [add_mul, Finsupp.single_add]
 
-theorem pullbackSingleHom_apply (v : Place K F) (n : ℤ) :
-    pullbackSingleHom F' v n
-      = ∑ w ∈ v.fiber F', Finsupp.single w (n * w.ramificationIndex F) :=
-  rfl
-
 variable (F') in
 
 def pullback : Divisor K F →+ Divisor K F' :=
@@ -569,10 +564,6 @@ theorem isPrincipal_pullback {D : Divisor K F} (hD : D.IsPrincipal) :
     (pullback F' D).IsPrincipal := by
   obtain ⟨f, hf, hDf⟩ := hD
   exact ⟨algebraMap F F' f, by simpa using hf, fun w => pullback_apply_eq_ord hDf w⟩
-
-theorem pullback_mem_principal {D : Divisor K F} (hD : D ∈ principal (K := K) (F := F)) :
-    pullback F' D ∈ principal (K := K) (F := F') :=
-  isPrincipal_pullback hD
 
 end Divisor
 
@@ -662,18 +653,6 @@ theorem coe_pullbackDegZeroHom [FundamentalIdentity K F F']
     (D : Divisor.degZero (K := K) (F := F)) :
     (pullbackDegZeroHom F' D : Divisor K F') = Divisor.pullback F' (D : Divisor K F) := rfl
 
-variable (F') in
-
-def pullbackHom [FundamentalIdentity K F F'] : Pic0 K F →+ Pic0 K F' :=
-  QuotientAddGroup.map _ _ (pullbackDegZeroHom F') (by
-    rintro ⟨D, hD0⟩ hD
-    simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
-    exact Divisor.pullback_mem_principal hD)
-
-theorem pullbackHom_mk [FundamentalIdentity K F F']
-    (D : Divisor.degZero (K := K) (F := F)) :
-    pullbackHom F' (mk D) = mk (pullbackDegZeroHom F' D) := rfl
-
 variable (F) in
 
 def pushforwardDegZeroHom :
@@ -685,20 +664,6 @@ omit [HasPrincipalDivisors K F'] in
 @[simp]
 theorem coe_pushforwardDegZeroHom (D : Divisor.degZero (K := K) (F := F')) :
     (pushforwardDegZeroHom F D : Divisor K F) = Divisor.pushforward F (D : Divisor K F') := rfl
-
-variable (K F F') in
-
-def pushforwardHom [Module.Finite F F'] (H : Divisor.PushforwardNormFormula K F F') :
-    Pic0 K F' →+ Pic0 K F :=
-  QuotientAddGroup.map _ _ (pushforwardDegZeroHom F) (by
-    rintro ⟨D, hD0⟩ hD
-    simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
-    exact Divisor.isPrincipal_pushforward_of_normFormula H hD)
-
-omit [HasPrincipalDivisors K F'] in
-theorem pushforwardHom_mk [Module.Finite F F'] (H : Divisor.PushforwardNormFormula K F F')
-    (D : Divisor.degZero (K := K) (F := F')) :
-    pushforwardHom K F F' H (mk D) = mk (pushforwardDegZeroHom F D) := rfl
 
 end Pic0
 

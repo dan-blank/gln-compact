@@ -24,10 +24,6 @@ theorem IsBlowup.of_isIso {X X' : Scheme.{u}} (f : X' ⟶ X) [IsIso f] :
 theorem isBlowup_id (X : Scheme.{u}) : IsBlowup (𝟙 X) (⊤ : X.IdealSheafData) :=
   IsBlowup.of_isIso (𝟙 X)
 
-theorem isBlowup_iso_hom {X X' : Scheme.{u}} (e : X' ≅ X) :
-    IsBlowup e.hom (⊤ : X.IdealSheafData) :=
-  IsBlowup.of_isIso e.hom
-
 theorem comap_eq_top_of_notMem_support {X X' : Scheme.{u}} (f : X' ⟶ X)
     (I : X.IdealSheafData) (h : ∀ x : X', f.base x ∉ I.support) :
     I.comap f = ⊤ := by
@@ -37,38 +33,6 @@ theorem comap_eq_top_of_notMem_support {X X' : Scheme.{u}} (f : X' ⟶ X)
     · exact absurd (show f.base x ∈ I.support from hx) (h x)
     · exact (show False from hx).elim
   exact (Scheme.IdealSheafData.support_eq_bot_iff _).mp hs
-
-private theorem support_ker_coprod_inl (X Y : Scheme.{u}) :
-    ((coprod.inl : X ⟶ X ⨿ Y).ker.support : Set ↥(X ⨿ Y))
-      = Set.range ⇑(coprod.inl : X ⟶ X ⨿ Y).base := by
-  rw [Scheme.Hom.support_ker]
-  exact (isClosed_range_coprod_inl X Y).closure_eq
-
-theorem ker_coprod_inl_comap_inr (X Y : Scheme.{u}) :
-    (coprod.inl : X ⟶ X ⨿ Y).ker.comap (coprod.inr : Y ⟶ X ⨿ Y) = ⊤ := by
-  refine comap_eq_top_of_notMem_support (coprod.inr : Y ⟶ X ⨿ Y)
-    ((coprod.inl : X ⟶ X ⨿ Y).ker) ?_
-  intro y hy
-  have hy' : (coprod.inr : Y ⟶ X ⨿ Y).base y ∈
-      ((coprod.inl : X ⟶ X ⨿ Y).ker.support : Set ↥(X ⨿ Y)) := hy
-  rw [support_ker_coprod_inl X Y] at hy'
-  have h2 : (coprod.inr : Y ⟶ X ⨿ Y).base y ∈ Set.range ⇑(coprod.inr : Y ⟶ X ⨿ Y).base :=
-    Set.mem_range_self y
-  rw [range_coprod_inr_eq_compl X Y] at h2
-  exact h2 hy'
-
-theorem ker_coprod_inr_comap_inl (X Y : Scheme.{u}) :
-    (coprod.inr : Y ⟶ X ⨿ Y).ker.comap (coprod.inl : X ⟶ X ⨿ Y) = ⊤ := by
-  refine comap_eq_top_of_notMem_support (coprod.inl : X ⟶ X ⨿ Y)
-    (coprod.inr : Y ⟶ X ⨿ Y).ker ?_
-  intro x hmem
-  have h := Scheme.Hom.support_ker (coprod.inr : Y ⟶ X ⨿ Y)
-  rw [(isClosed_range_coprod_inr X Y).closure_eq, range_coprod_inr_eq_compl X Y] at h
-  have hx : (coprod.inl : X ⟶ X ⨿ Y).base x ∈ (Set.range ⇑(coprod.inl : X ⟶ X ⨿ Y).base)ᶜ := by
-    rw [← h]
-    exact hmem
-  simp only [Set.mem_compl_iff] at hx
-  exact hx (Set.mem_range_self x)
 
 private theorem range_comp_coprod_inl_subset {X Y Z : Scheme.{u}} (f : Z ⟶ X) :
     Set.range ⇑(f ≫ (coprod.inl : X ⟶ X ⨿ Y)).base
@@ -92,24 +56,6 @@ theorem ker_comp_coprod_inl_comap_inr {X Y Z : Scheme.{u}} (f : Z ⟶ X)
     Set.mem_range_self y
   rw [range_coprod_inr_eq_compl X Y] at h2
   exact h2 (hsub hy')
-
-theorem ker_comp_coprod_inr_comap_inl {X Y Z : Scheme.{u}} (f : Z ⟶ Y)
-    [QuasiCompact (f ≫ (coprod.inr : Y ⟶ X ⨿ Y))] :
-    (f ≫ (coprod.inr : Y ⟶ X ⨿ Y)).ker.comap (coprod.inl : X ⟶ X ⨿ Y) = ⊤ := by
-  refine comap_eq_top_of_notMem_support (coprod.inl : X ⟶ X ⨿ Y)
-    ((f ≫ (coprod.inr : Y ⟶ X ⨿ Y)).ker) ?_
-  intro x hmem
-  have hmem2 : (coprod.inl : X ⟶ X ⨿ Y).base x ∈
-      ((f ≫ (coprod.inr : Y ⟶ X ⨿ Y)).ker.support : Set ↥(X ⨿ Y)) := hmem
-  rw [Scheme.Hom.support_ker (f ≫ (coprod.inr : Y ⟶ X ⨿ Y))] at hmem2
-  have hsub : Set.range ⇑(f ≫ (coprod.inr : Y ⟶ X ⨿ Y)).base
-      ⊆ Set.range ⇑(coprod.inr : Y ⟶ X ⨿ Y).base := by
-    rintro w ⟨z, rfl⟩
-    exact ⟨f.base z, by simp⟩
-  have h2 : (coprod.inl : X ⟶ X ⨿ Y).base x ∈ Set.range ⇑(coprod.inr : Y ⟶ X ⨿ Y).base :=
-    (IsClosed.closure_subset_iff (isClosed_range_coprod_inr X Y)).mpr hsub hmem2
-  rw [range_coprod_inr_eq_compl X Y] at h2
-  exact h2 (Set.mem_range_self x)
 
 private theorem map_ker_comp_of_surjective {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
     (φ : A →+* B) (ψ : B →+* C) (hφ : Function.Surjective φ) :
@@ -180,11 +126,6 @@ theorem ker_comp_coprod_inl_comap_inl {X Y Z : Scheme.{u}} (f : Z ⟶ X)
     [QuasiCompact f] [QuasiCompact (f ≫ (coprod.inl : X ⟶ X ⨿ Y))] :
     (f ≫ (coprod.inl : X ⟶ X ⨿ Y)).ker.comap (coprod.inl : X ⟶ X ⨿ Y) = f.ker :=
   ker_comap_of_isOpenImmersion f (coprod.inl : X ⟶ X ⨿ Y)
-
-theorem ker_comp_coprod_inr_comap_inr {X Y Z : Scheme.{u}} (f : Z ⟶ Y)
-    [QuasiCompact f] [QuasiCompact (f ≫ (coprod.inr : Y ⟶ X ⨿ Y))] :
-    (f ≫ (coprod.inr : Y ⟶ X ⨿ Y)).ker.comap (coprod.inr : Y ⟶ X ⨿ Y) = f.ker :=
-  ker_comap_of_isOpenImmersion f (coprod.inr : Y ⟶ X ⨿ Y)
 
 private theorem ideal_eq_of_map_eq_of_bijective {A B : Type u} [CommRing A] [CommRing B]
     (φ : A →+* B) (hφ : Function.Bijective φ) {K L : Ideal A}
@@ -440,191 +381,6 @@ theorem IsBlowup.coprod {X₁ X₂ X₁' X₂' : Scheme.{u}} {π₁ : X₁' ⟶ 
     · exact hb₂
     · exact hb₁
 
-private theorem mem_range_inl_or_inr {A B : Scheme.{u}} (z : ↥(A ⨿ B)) :
-    (∃ x, (coprod.inl : A ⟶ A ⨿ B).base x = z) ∨
-      (∃ y, (coprod.inr : B ⟶ A ⨿ B).base y = z) := by
-  by_cases hz : z ∈ Set.range ⇑(coprod.inl : A ⟶ A ⨿ B).base
-  · exact Or.inl (Set.mem_range.mp hz)
-  · refine Or.inr (Set.mem_range.mp ?_)
-    rw [range_coprod_inr_eq_compl A B]
-    exact hz
-
-private theorem desc_base_inl {X A B : Scheme.{u}} (a : A ⟶ X) (b : B ⟶ X) (x : ↥A) :
-    (coprod.desc a b).base ((coprod.inl : A ⟶ A ⨿ B).base x) = a.base x := by
-  rw [← comp_base_apply, coprod.inl_desc]
-
-private theorem desc_base_inr {X A B : Scheme.{u}} (a : A ⟶ X) (b : B ⟶ X) (y : ↥B) :
-    (coprod.desc a b).base ((coprod.inr : B ⟶ A ⨿ B).base y) = b.base y := by
-  rw [← comp_base_apply, coprod.inr_desc]
-
-private theorem preimage_desc_base {X A B : Scheme.{u}} (a : A ⟶ X) (b : B ⟶ X) (W : Set ↥X) :
-    ⇑(coprod.desc a b).base ⁻¹' W
-      = ⇑(coprod.inl : A ⟶ A ⨿ B).base '' (⇑a.base ⁻¹' W)
-        ∪ ⇑(coprod.inr : B ⟶ A ⨿ B).base '' (⇑b.base ⁻¹' W) := by
-  ext z
-  constructor
-  · intro hz
-    have hz' : (coprod.desc a b).base z ∈ W := hz
-    rcases mem_range_inl_or_inr z with ⟨x, hx⟩ | ⟨y, hy⟩
-    · subst hx
-      refine Or.inl ⟨x, ?_, rfl⟩
-      refine Set.mem_preimage.mpr ?_
-      rw [← desc_base_inl a b x]
-      exact hz'
-    · subst hy
-      refine Or.inr ⟨y, ?_, rfl⟩
-      refine Set.mem_preimage.mpr ?_
-      rw [← desc_base_inr a b y]
-      exact hz'
-  · rintro (⟨x, hx, rfl⟩ | ⟨y, hy, rfl⟩)
-    · refine Set.mem_preimage.mpr ?_
-      rw [desc_base_inl]
-      exact Set.mem_preimage.mp hx
-    · refine Set.mem_preimage.mpr ?_
-      rw [desc_base_inr]
-      exact Set.mem_preimage.mp hy
-
-private theorem image_desc_base {X A B : Scheme.{u}} (a : A ⟶ X) (b : B ⟶ X)
-    (W : Set ↥(A ⨿ B)) :
-    ⇑(coprod.desc a b).base '' W
-      = ⇑a.base '' (⇑(coprod.inl : A ⟶ A ⨿ B).base ⁻¹' W)
-        ∪ ⇑b.base '' (⇑(coprod.inr : B ⟶ A ⨿ B).base ⁻¹' W) := by
-  ext p
-  constructor
-  · rintro ⟨z, hzW, rfl⟩
-    rcases mem_range_inl_or_inr z with ⟨x, hx⟩ | ⟨y, hy⟩
-    · subst hx
-      exact Or.inl ⟨x, Set.mem_preimage.mpr hzW, (desc_base_inl a b x).symm⟩
-    · subst hy
-      exact Or.inr ⟨y, Set.mem_preimage.mpr hzW, (desc_base_inr a b y).symm⟩
-  · rintro (⟨x, hx, rfl⟩ | ⟨y, hy, rfl⟩)
-    · exact ⟨(coprod.inl : A ⟶ A ⨿ B).base x, Set.mem_preimage.mp hx, desc_base_inl a b x⟩
-    · exact ⟨(coprod.inr : B ⟶ A ⨿ B).base y, Set.mem_preimage.mp hy, desc_base_inr a b y⟩
-
-private theorem isOpenEmbedding_desc_base {X A B : Scheme.{u}} (a : A ⟶ X) (b : B ⟶ X)
-    [IsOpenImmersion a] [IsOpenImmersion b]
-    (hd : ∀ (x : ↥A) (y : ↥B), a.base x ≠ b.base y) :
-    Topology.IsOpenEmbedding ⇑(coprod.desc a b).base := by
-  have hcont : Continuous ⇑(coprod.desc a b).base := by
-    rw [continuous_def]
-    intro W hW
-    rw [preimage_desc_base a b W]
-    exact ((coprod.inl : A ⟶ A ⨿ B).isOpenEmbedding.isOpenMap _
-        (hW.preimage a.isOpenEmbedding.continuous)).union
-      ((coprod.inr : B ⟶ A ⨿ B).isOpenEmbedding.isOpenMap _
-        (hW.preimage b.isOpenEmbedding.continuous))
-  have hopen : IsOpenMap ⇑(coprod.desc a b).base := by
-    intro W hW
-    rw [image_desc_base a b W]
-    exact (a.isOpenEmbedding.isOpenMap _
-        (hW.preimage (coprod.inl : A ⟶ A ⨿ B).isOpenEmbedding.continuous)).union
-      (b.isOpenEmbedding.isOpenMap _
-        (hW.preimage (coprod.inr : B ⟶ A ⨿ B).isOpenEmbedding.continuous))
-  have hinj : Function.Injective ⇑(coprod.desc a b).base := by
-    intro z z' hzz
-    rcases mem_range_inl_or_inr z with ⟨x, rfl⟩ | ⟨x, rfl⟩ <;>
-      rcases mem_range_inl_or_inr z' with ⟨y, rfl⟩ | ⟨y, rfl⟩
-    · rw [desc_base_inl, desc_base_inl] at hzz
-      rw [a.isOpenEmbedding.injective hzz]
-    · rw [desc_base_inl, desc_base_inr] at hzz
-      exact absurd hzz (hd x y)
-    · rw [desc_base_inr, desc_base_inl] at hzz
-      exact absurd hzz.symm (hd y x)
-    · rw [desc_base_inr, desc_base_inr] at hzz
-      rw [b.isOpenEmbedding.injective hzz]
-  exact Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hinj hopen
-
-private theorem stalkMap_comp_eq {P Q R : Scheme.{u}} (f : P ⟶ Q) (g : Q ⟶ R) (p : ↥P) :
-    (f ≫ g).stalkMap p = g.stalkMap (f.base p) ≫ f.stalkMap p :=
-  Scheme.Hom.stalkMap_comp f g p
-
-private theorem isIso_of_isIso_comp_right {P Q R : CommRingCat.{u}} (φ : P ⟶ Q) (ψ : Q ⟶ R)
-    (hψ : IsIso ψ) (hc : IsIso (φ ≫ ψ)) : IsIso φ := by
-  have := hψ
-  have := hc
-  refine ⟨⟨ψ ≫ inv (φ ≫ ψ), ?_, ?_⟩⟩
-  · rw [← Category.assoc, IsIso.hom_inv_id]
-  · have hmono : ((ψ ≫ inv (φ ≫ ψ)) ≫ φ) ≫ ψ = 𝟙 Q ≫ ψ := by
-      simp
-    exact (cancel_mono ψ).mp hmono
-
-private theorem isIso_stalkMap_desc {X A B : Scheme.{u}} (a : A ⟶ X) (b : B ⟶ X)
-    [IsOpenImmersion a] [IsOpenImmersion b] (z : ↥(A ⨿ B)) :
-    IsIso ((coprod.desc a b).stalkMap z) := by
-  rcases mem_range_inl_or_inr z with ⟨x, rfl⟩ | ⟨y, rfl⟩
-  · have h0 : IsIso (((coprod.inl : A ⟶ A ⨿ B) ≫ coprod.desc a b).stalkMap x) := by
-      rw [coprod.inl_desc]
-      infer_instance
-    rw [stalkMap_comp_eq] at h0
-    exact isIso_of_isIso_comp_right
-      ((coprod.desc a b).stalkMap ((coprod.inl : A ⟶ A ⨿ B).base x))
-      ((coprod.inl : A ⟶ A ⨿ B).stalkMap x) inferInstance h0
-  · have h0 : IsIso (((coprod.inr : B ⟶ A ⨿ B) ≫ coprod.desc a b).stalkMap y) := by
-      rw [coprod.inr_desc]
-      infer_instance
-    rw [stalkMap_comp_eq] at h0
-    exact isIso_of_isIso_comp_right
-      ((coprod.desc a b).stalkMap ((coprod.inr : B ⟶ A ⨿ B).base y))
-      ((coprod.inr : B ⟶ A ⨿ B).stalkMap y) inferInstance h0
-
-private theorem isOpenImmersion_desc {X A B : Scheme.{u}} (a : A ⟶ X) (b : B ⟶ X)
-    [IsOpenImmersion a] [IsOpenImmersion b]
-    (hd : ∀ (x : ↥A) (y : ↥B), a.base x ≠ b.base y) :
-    IsOpenImmersion (coprod.desc a b) := by
-  rw [IsOpenImmersion.iff_isIso_stalkMap]
-  exact ⟨isOpenEmbedding_desc_base a b hd, isIso_stalkMap_desc a b⟩
-
-private theorem isIso_desc {X A B : Scheme.{u}} (a : A ⟶ X) (b : B ⟶ X)
-    [IsOpenImmersion a] [IsOpenImmersion b]
-    (hd : ∀ (x : ↥A) (y : ↥B), a.base x ≠ b.base y)
-    (hc : ∀ z : ↥X, (∃ x, a.base x = z) ∨ (∃ y, b.base y = z)) :
-    IsIso (coprod.desc a b) := by
-  have hoi : IsOpenImmersion (coprod.desc a b) := isOpenImmersion_desc a b hd
-  have hsurj : ∀ p : ↥X, p ∈ Set.range ⇑(coprod.desc a b).base := by
-    intro p
-    rcases hc p with ⟨x, rfl⟩ | ⟨y, rfl⟩
-    · exact ⟨(coprod.inl : A ⟶ A ⨿ B).base x, desc_base_inl a b x⟩
-    · exact ⟨(coprod.inr : B ⟶ A ⨿ B).base y, desc_base_inr a b y⟩
-  obtain ⟨g, hg⟩ : ∃ g : X ⟶ A ⨿ B, g ≫ coprod.desc a b = 𝟙 X := by
-    refine ⟨IsOpenImmersion.lift (coprod.desc a b) (𝟙 X) ?_, ?_⟩
-    · intro p _
-      exact hsurj p
-    · exact IsOpenImmersion.lift_fac _ _ _
-  refine ⟨⟨g, ?_, hg⟩⟩
-  refine (cancel_mono (coprod.desc a b)).mp ?_
-  rw [Category.assoc, hg, Category.comp_id, Category.id_comp]
-
-theorem isIso_coprod_desc_opensι {X : Scheme.{u}} (U V : X.Opens) (h : IsCompl U V) :
-    IsIso (coprod.desc U.ι V.ι) := by
-  have hrU : Set.range ⇑U.ι.base = (U : Set ↥X) := by simp
-  have hrV : Set.range ⇑V.ι.base = (V : Set ↥X) := by simp
-  refine isIso_desc U.ι V.ι ?_ ?_
-  · intro x y hxy
-    have hxU : U.ι.base x ∈ (U : Set ↥X) := by
-      rw [← hrU]
-      exact Set.mem_range_self x
-    have hyV : V.ι.base y ∈ (V : Set ↥X) := by
-      rw [← hrV]
-      exact Set.mem_range_self y
-    rw [hxy] at hxU
-    have hmem : V.ι.base y ∈ (U : Set ↥X) ∩ (V : Set ↥X) := ⟨hxU, hyV⟩
-    have hmem2 : V.ι.base y ∈ ((U ⊓ V : X.Opens) : Set ↥X) := by simpa using hmem
-    rw [h.inf_eq_bot] at hmem2
-    simp at hmem2
-  · intro z
-    have hz2 : z ∈ (U : Set ↥X) ∪ (V : Set ↥X) := by
-      have hz : z ∈ ((U ⊔ V : X.Opens) : Set ↥X) := by
-        rw [h.sup_eq_top]
-        simp
-      simpa using hz
-    rcases hz2 with hzU | hzV
-    · refine Or.inl ?_
-      rw [← hrU] at hzU
-      exact Set.mem_range.mp hzU
-    · refine Or.inr ?_
-      rw [← hrV] at hzV
-      exact Set.mem_range.mp hzV
-
 private theorem range_ι_disjoint {X : Scheme.{u}} {U V : X.Opens} (h : IsCompl U V)
     (x : ↥X) (hU : x ∈ Set.range ⇑U.ι.base) (hV : x ∈ Set.range ⇑V.ι.base) : False := by
   rw [Scheme.Opens.range_ι] at hU
@@ -806,25 +562,6 @@ theorem exists_iso_pullback_coprod_desc_right {X A F : Scheme.{u}} (f : A ⟶ X)
   · rw [Iso.symm_inv]
     exact hpb.isoPullback_hom_fst
 
-theorem IsBlowup.comp_isIso {X X' X'' : Scheme.{u}} {π : X'' ⟶ X'} {e : X' ⟶ X} [IsIso e]
-    {I : X.IdealSheafData} (h : IsBlowup π (I.comap e)) : IsBlowup (π ≫ e) I := by
-  refine ⟨?_, ?_⟩
-  · rw [Scheme.IdealSheafData.comap_comp]
-    exact h.1
-  · intro W g hg
-    have key : (I.comap e).comap (g ≫ inv e) = I.comap g := by
-      rw [← Scheme.IdealSheafData.comap_comp, Category.assoc, IsIso.inv_hom_id,
-        Category.comp_id]
-    obtain ⟨k, hk, hk'⟩ := h.2 W (g ≫ inv e) (by rw [key]; exact hg)
-    refine ⟨k, ?_, ?_⟩
-    · show k ≫ π ≫ e = g
-      rw [← Category.assoc, hk, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
-    · intro m hm
-      have hm' : m ≫ π ≫ e = g := hm
-      refine hk' m ?_
-      show m ≫ π = g ≫ inv e
-      rw [← hm', Category.assoc, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
-
 private theorem isZariskiLocalAtSource_smooth : IsZariskiLocalAtSource (@Smooth.{u}) :=
   @HasRingHomProperty.instIsZariskiLocalAtSource (@Smooth.{u}) RingHom.Smooth inferInstance
 
@@ -841,42 +578,6 @@ theorem smooth_coprod_desc {X A B : Scheme.{u}} (f : A ⟶ X) (g : B ⟶ X)
       show Smooth ((coprod.inr : B ⟶ A ⨿ B) ≫ coprod.desc f g)
       rw [coprod.inr_desc]
       exact hg
-
-theorem isProper_coprod_desc {X A B : Scheme.{u}} (f : A ⟶ X) (g : B ⟶ X)
-    [IsProper f] [IsProper g] : IsProper (coprod.desc f g) := by
-  have hmap : IsProper (coprod.map f g) := by
-    refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-      (K := Scheme.zariskiPrecoverage)
-      (R := (coprodOpenCover.{u, u} X X).presieve₀)
-      ((coprodOpenCover.{u, u} X X).mem₀) ?_
-    intro _ _ _ hq
-    obtain ⟨i⟩ := hq
-    cases i with
-    | inl _ =>
-        have hsq := isPullback_coprod_inl_map f g
-        have hfac : hsq.isoPullback.symm.hom ≫ f
-            = pullback.snd (coprod.map f g) (coprod.inl : X ⟶ X ⨿ X) := by
-          rw [Iso.symm_hom, Iso.inv_comp_eq]
-          exact hsq.isoPullback_hom_snd.symm
-        have hP : IsProper (hsq.isoPullback.symm.hom ≫ f) := inferInstance
-        rw [hfac] at hP
-        exact hP
-    | inr _ =>
-        have hsq := isPullback_coprod_inr_map f g
-        have hfac : hsq.isoPullback.symm.hom ≫ g
-            = pullback.snd (coprod.map f g) (coprod.inr : X ⟶ X ⨿ X) := by
-          rw [Iso.symm_hom, Iso.inv_comp_eq]
-          exact hsq.isoPullback_hom_snd.symm
-        have hP : IsProper (hsq.isoPullback.symm.hom ≫ g) := inferInstance
-        rw [hfac] at hP
-        exact hP
-  have hfin : AlgebraicGeometry.IsFinite (coprod.desc (𝟙 X) (𝟙 X)) := inferInstance
-  have hnab : IsProper (coprod.desc (𝟙 X) (𝟙 X)) := by
-    constructor
-  have h : coprod.desc f g = coprod.map f g ≫ coprod.desc (𝟙 X) (𝟙 X) := by
-    refine coprod.hom_ext ?_ ?_ <;> simp
-  rw [h]
-  infer_instance
 
 private theorem subsingleton_presheaf_of_isEmpty {X : Scheme.{u}} [IsEmpty ↥X] {V : X.Opens}
     (hV : IsAffineOpen V) : Subsingleton ↥(X.presheaf.obj (Opposite.op V)) := by
@@ -904,114 +605,5 @@ theorem smooth_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] : Smoo
   intro U _ V hV e
   exact ringHom_smooth_of_subsingleton (subsingleton_presheaf_of_isEmpty hV)
     (CommRingCat.Hom.hom (Scheme.Hom.appLE f U V e))
-
-private theorem isClosedEmbedding_of_isEmpty {A B : Type u} [TopologicalSpace A]
-    [TopologicalSpace B] [IsEmpty A] (g : A → B) : Topology.IsClosedEmbedding g := by
-  have hcont : Continuous g := by
-    rw [continuous_def]
-    intro s _
-    rw [Set.eq_empty_of_isEmpty (g ⁻¹' s)]
-    exact isOpen_empty
-  have hopen : IsOpenMap g := by
-    intro s _
-    rw [Set.image_eq_empty.mpr (Set.eq_empty_of_isEmpty s)]
-    exact isOpen_empty
-  have hinj : Function.Injective g := fun a _ _ => isEmptyElim a
-  have hrange : Set.range g = ∅ := by
-    rw [← Set.image_univ]
-    exact Set.image_eq_empty.mpr (Set.eq_empty_of_isEmpty _)
-  refine ⟨(Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hinj
-    hopen).toIsEmbedding, ?_⟩
-  rw [hrange]
-  exact isClosed_empty
-
-private theorem surjectiveOnStalks_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] :
-    SurjectiveOnStalks f := by
-  constructor
-  intro x
-  exact isEmptyElim x
-
-private theorem isPreimmersion_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] :
-    IsPreimmersion f := by
-  have := surjectiveOnStalks_of_isEmpty f
-  constructor
-  exact (isClosedEmbedding_of_isEmpty ⇑f.base).toIsEmbedding
-
-private theorem isClosedImmersion_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] :
-    IsClosedImmersion f := by
-  have := surjectiveOnStalks_of_isEmpty f
-  have := isPreimmersion_of_isEmpty f
-  constructor
-  exact isClosedEmbedding_of_isEmpty ⇑f.base
-
-private theorem isSeparated_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] :
-    IsSeparated f := by
-  constructor
-  exact isClosedImmersion_of_isEmpty (pullback.diagonal f)
-
-private theorem quasiCompact_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] :
-    QuasiCompact f := by
-  have hc : ∀ s : Set ↥X, IsCompact s := by
-    intro s
-    rw [Set.eq_empty_of_isEmpty s]
-    exact isCompact_empty
-  constructor
-  intro _ _ _
-  exact hc _
-
-private theorem universallyClosed_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] :
-    UniversallyClosed f := by
-  constructor
-  intro X' _ i₁ _ f' _ s _
-  have : IsEmpty ↥X' := Function.isEmpty ⇑i₁.base
-  have h : ⇑f'.base '' s = ∅ := Set.image_eq_empty.mpr (Set.eq_empty_of_isEmpty s)
-  rw [h]
-  exact isClosed_empty
-
-private theorem algebra_finiteType_of_subsingleton (R S : Type u) [CommRing R] [CommRing S]
-    [Algebra R S] [Subsingleton S] : Algebra.FiniteType R S := by
-  refine ⟨⟨∅, le_antisymm le_top (SetLike.le_def.mpr fun x _ => ?_)⟩⟩
-  rw [show x = 0 from Subsingleton.elim x 0]
-  exact zero_mem _
-
-private theorem ringHom_finiteType_of_subsingleton {R S : Type u} [CommRing R] [CommRing S]
-    (hS : Subsingleton S) (φ : R →+* S) : RingHom.FiniteType φ :=
-  @algebra_finiteType_of_subsingleton R S _ _ φ.toAlgebra hS
-
-private theorem locallyOfFiniteType_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] :
-    LocallyOfFiniteType f := by
-  constructor
-  intro U _ V hV e
-  exact ringHom_finiteType_of_subsingleton (subsingleton_presheaf_of_isEmpty hV)
-    (CommRingCat.Hom.hom (Scheme.Hom.appLE f U V e))
-
-theorem isProper_of_isEmpty {X Y : Scheme.{u}} (f : X ⟶ Y) [IsEmpty ↥X] : IsProper f := by
-  have := isClosedImmersion_of_isEmpty f
-  have := quasiCompact_of_isEmpty f
-  have := isSeparated_of_isEmpty f
-  have := universallyClosed_of_isEmpty f
-  have := locallyOfFiniteType_of_isEmpty f
-  have := smooth_of_isEmpty f
-  constructor
-
-theorem smooth_of_subscheme_top {X Y : Scheme.{u}}
-    (f : (⊤ : X.IdealSheafData).subscheme ⟶ Y) : Smooth f := by
-  have : IsEmpty ↥((⊤ : X.IdealSheafData).subscheme) := inferInstance
-  exact smooth_of_isEmpty f
-
-theorem isProper_of_subscheme_top {X Y : Scheme.{u}}
-    (f : (⊤ : X.IdealSheafData).subscheme ⟶ Y) : IsProper f := by
-  have : IsEmpty ↥((⊤ : X.IdealSheafData).subscheme) := inferInstance
-  exact isProper_of_isEmpty f
-
-theorem coprod_desc_inl_comp_inr_comp {A B Z : Scheme.{u}} (f : A ⨿ B ⟶ Z) :
-    coprod.desc ((coprod.inl : A ⟶ A ⨿ B) ≫ f) ((coprod.inr : B ⟶ A ⨿ B) ≫ f) = f :=
-  coprod.hom_ext (coprod.inl_desc _ _) (coprod.inr_desc _ _)
-
-theorem smooth_of_coprod {A B Z : Scheme.{u}} (f : A ⨿ B ⟶ Z)
-    (h₁ : Smooth ((coprod.inl : A ⟶ A ⨿ B) ≫ f))
-    (h₂ : Smooth ((coprod.inr : B ⟶ A ⨿ B) ≫ f)) : Smooth f := by
-  have h := smooth_coprod_desc _ _ h₁ h₂
-  rwa [coprod_desc_inl_comp_inr_comp] at h
 
 end Hironaka

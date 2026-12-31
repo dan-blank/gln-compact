@@ -326,8 +326,6 @@ def φlin (U : X.Opens) [Nonempty U] : Γ(M, U) →ₗ[Γ(X, U)] (X.functionFiel
   map_add' := map_add (φ U)
   map_smul' a m := by rw [RingHom.id_apply, Algebra.smul_def]; exact hφ₂ U a m
 
-theorem φlin_apply (U : X.Opens) [Nonempty U] (m : Γ(M, U)) : φlin M φ hφ₂ U m = φ U m := rfl
-
 open Classical in
 
 def idealI (U : X.affineOpens) : Ideal Γ(X, U) :=

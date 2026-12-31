@@ -26,11 +26,6 @@ variable {R : Type u} [CommRing R]
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "one_coe_eq_comp_one"
-theorem pow_eq_nsmul₂ (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
-    (letI := G.pointGroup t; x ^ n) = G.nsmul t n x :=
-  _root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.GoodReductionJacobian.RelativeGroupLaw.pow_eq_nsmul₂ G t n x
-
 end RelativeGroupLaw
 end GoodReductionJacobian
 

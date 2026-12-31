@@ -98,11 +98,6 @@ theorem polyKill_X_complEmb (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin m)
     (complEmb m S).injective (Classical.choose_spec (exists_complEmb m S hnot))
   rw [h1, h2, h3]
 
-theorem polyKill_C (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin m)) (a : k) :
-    polyKill k m S (MvPolynomial.C a) = MvPolynomial.C a := by
-  show MvPolynomial.aeval (killFun k m S) (MvPolynomial.C a) = MvPolynomial.C a
-  simp
-
 theorem polyKill_eq_zero_of_mem (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin m))
     {q : MvPolynomial (ULift.{u} (Fin m)) k} (hq : q ∈ polyCoordIdeal k m S) :
     polyKill k m S q = 0 := by
@@ -262,74 +257,6 @@ theorem polyEmb_quotient_etale (k : Type u) [Field k] (m : ℕ) (S : Finset (Fin
   · apply RingHom.Etale.of_bijective
     exact bijective_quotientMk_comp_polyEmb k m S
   · exact etale_quotientMap hf (polyCoordIdeal k m S)
-
-private theorem map_derivation_eq_of_formallyEtale {k : Type u} [Field k] {n : ℕ}
-    {A B : Type u} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
-    (f : MvPolynomial (ULift.{u} (Fin n)) k →+* A)
-    (hfe : @Algebra.FormallyEtale (MvPolynomial (ULift.{u} (Fin n)) k) A _ _ f.toAlgebra)
-    (ρ : A →+* B) (D : Derivation k A A) (D' : Derivation k B B)
-    (hC : ∀ a : k, f (MvPolynomial.C a) = algebraMap k A a)
-    (hρC : ∀ a : k, ρ (algebraMap k A a) = algebraMap k B a)
-    (hX : ∀ j : ULift.{u} (Fin n),
-      ρ (D (f (MvPolynomial.X j))) = D' (ρ (f (MvPolynomial.X j))))
-    (x : A) : ρ (D x) = D' (ρ x) := by
-  let instPA : Algebra (MvPolynomial (ULift.{u} (Fin n)) k) A := f.toAlgebra
-  let instAB : Algebra A B := ρ.toAlgebra
-  let instPB : Algebra (MvPolynomial (ULift.{u} (Fin n)) k) B := (ρ.comp f).toAlgebra
-  have hst : IsScalarTower (MvPolynomial (ULift.{u} (Fin n)) k) A B :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have hfe' : Algebra.FormallyEtale (MvPolynomial (ULift.{u} (Fin n)) k) A := hfe
-  have hfu : Algebra.FormallyUnramified (MvPolynomial (ULift.{u} (Fin n)) k) A := inferInstance
-  have hsub : Subsingleton (KaehlerDifferential (MvPolynomial (ULift.{u} (Fin n)) k) A) :=
-    Algebra.FormallyUnramified.subsingleton_kaehlerDifferential ..
-  have key : ∀ a y : A, ρ (D (a * y)) - D' (ρ (a * y))
-      = ρ a * (ρ (D y) - D' (ρ y)) + ρ y * (ρ (D a) - D' (ρ a)) := by
-    intro a y
-    simp only [Derivation.leibniz, map_mul, map_add, smul_eq_mul]
-    ring
-  have hP : ∀ q : MvPolynomial (ULift.{u} (Fin n)) k, ρ (D (f q)) = D' (ρ (f q)) := by
-    intro q
-    induction q using MvPolynomial.induction_on with
-    | C a => simp [hC a, hρC a]
-    | add q₁ q₂ h₁ h₂ => simp [map_add, h₁, h₂]
-    | mul_X q j hq =>
-        have hk := key (f q) (f (MvPolynomial.X j))
-        rw [hq, hX j, sub_self, sub_self, mul_zero, mul_zero, add_zero, ← map_mul f] at hk
-        exact sub_eq_zero.mp hk
-  let G : Derivation (MvPolynomial (ULift.{u} (Fin n)) k) A B :=
-    { toFun := fun y => ρ (D y) - D' (ρ y)
-      map_add' := by
-        intro a b
-        show ρ (D (a + b)) - D' (ρ (a + b))
-            = (ρ (D a) - D' (ρ a)) + (ρ (D b) - D' (ρ b))
-        simp only [map_add]
-        ring
-      map_smul' := by
-        intro r y
-        show ρ (D (r • y)) - D' (ρ (r • y)) = r • (ρ (D y) - D' (ρ y))
-        have hsA : r • y = f r * y := rfl
-        have hsB : ∀ b : B, r • b = ρ (f r) * b := fun _ => rfl
-        rw [hsA, hsB, key, hP r]
-        ring
-      map_one_eq_zero' := by
-        show ρ (D 1) - D' (ρ 1) = 0
-        simp
-      leibniz' := by
-        intro a b
-        show ρ (D (a * b)) - D' (ρ (a * b))
-            = a • (ρ (D b) - D' (ρ b)) + b • (ρ (D a) - D' (ρ a))
-        have hsA : ∀ (a : A) (b : B), a • b = ρ a * b := fun _ _ => rfl
-        rw [hsA, hsA]
-        exact key a b }
-  have hfin : ρ (D x) - D' (ρ x) = 0 := by
-    have hzeroD : (KaehlerDifferential.D (MvPolynomial (ULift.{u} (Fin n)) k) A) x = 0 :=
-      Subsingleton.elim _ _
-    have h2 : G.liftKaehlerDifferential
-        ((KaehlerDifferential.D (MvPolynomial (ULift.{u} (Fin n)) k) A) x) = G x :=
-      Derivation.liftKaehlerDifferential_comp_D G x
-    rw [hzeroD, map_zero] at h2
-    exact h2.symm
-  exact sub_eq_zero.mp hfin
 
 theorem EtaleChart.coord_restrict {X : Scheme.{u}} {k : Type u} [Field k]
     {p : X ⟶ Spec (CommRingCat.of k)} {U V : X.Opens} {m : ℕ} (c : EtaleChart p U m)
@@ -609,23 +536,6 @@ theorem EtaleChart.restrictToSubscheme_coord (c : EtaleChart p U m) (hU : IsAffi
   rw [EtaleChart.coord_def (c.restrictToSubscheme hU Z S h) i, hcoord]
   exact commRingCatIso_hom_inv_apply _ _
 
-private theorem chartRingHom_restrictToSubscheme (c : EtaleChart p U m) (hU : IsAffineOpen U)
-    (Z : X.IdealSheafData) (S : Finset (Fin m)) (h : restrictIdeal Z U = c.coordIdeal S)
-    (x : MvPolynomial (ULift.{u} (Fin (m - S.card))) k) :
-    (c.restrictToSubscheme hU Z S h).chartRingHom x
-      = (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom
-          (c.chartRingHom (polyEmb k m S x)) := by
-  have hmapeq : (c.restrictToSubscheme hU Z S h).map =
-      AffineSpace.homOfVector ((Z.subschemeι ⁻¹ᵁ U).ι ≫ (Z.subschemeι ≫ p))
-        (c.restrictToSubschemeCoords Z S) :=
-    EtaleChart.ofCoords_map (Z.subschemeι ≫ p) (Z.subschemeι ⁻¹ᵁ U)
-      (c.restrictToSubschemeCoords Z S) (c.etale_homOfVector_restrictToSubscheme hU Z S h)
-  have hψ := DFunLike.congr_fun (appTop_homOfVector_restrictToSubscheme_eq c hU Z S) x
-  simp only [RingHom.comp_apply] at hψ
-  rw [chartRingHom_apply_eq (c.restrictToSubscheme hU Z S h) x, hmapeq, ← specIso_appTop_apply, hψ,
-    commRingCatIso_hom_inv_apply]
-  exact (subschemeι_appLE_apply Z U hU _).symm
-
 private theorem presheaf_map_comp_eq {W : Scheme.{u}} {A B C : (Opens ↥W)ᵒᵖ}
     (α : A ⟶ B) (β : B ⟶ C) (γ : A ⟶ C) :
     W.presheaf.map α ≫ W.presheaf.map β = W.presheaf.map γ :=
@@ -697,100 +607,5 @@ theorem restrictIdeal_comap_subschemeι_eq_top {X : Scheme.{u}} (Z : X.IdealShea
   rw [restrictIdeal_eq, ← Scheme.IdealSheafData.comap_comp,
     ← morphismRestrict_ι Z.subschemeι U, Scheme.IdealSheafData.comap_comp, hE,
     Scheme.IdealSheafData.comap_top]
-
-theorem surjective_appLE_subschemeι {X : Scheme.{u}} (Z : X.IdealSheafData) {U : X.Opens}
-    (hU : IsAffineOpen U) :
-    Function.Surjective (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom := by
-  intro y
-  obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective (I := Z.ideal ⟨U, hU⟩)
-    ((Z.subschemeObjIso ⟨U, hU⟩).hom.hom y)
-  refine ⟨z, ?_⟩
-  rw [subschemeι_appLE_apply Z U hU, hz]
-  exact commRingCatIso_inv_hom_apply _ y
-
-theorem EtaleChart.exists_derivation_basis [Algebra k Γ(X, U)]
-    (halg : (algebraMap k Γ(X, U)) = sectionsAlgebraMap k p U)
-    (c : EtaleChart p U m) (hU : IsAffineOpen U) :
-    ∃ B : Module.Basis (Fin m) Γ(X, U) (Derivation k Γ(X, U) Γ(X, U)),
-      ∀ i j : Fin m, B i (c.coord j) = if j = i then 1 else 0 := by
-  classical
-  let instPoly : Algebra (MvPolynomial (ULift.{u} (Fin m)) k) Γ(X, U) := c.algebra
-  have hst : IsScalarTower k (MvPolynomial (ULift.{u} (Fin m)) k) Γ(X, U) := by
-    refine IsScalarTower.of_algebraMap_eq fun x => ?_
-    rw [halg, MvPolynomial.algebraMap_eq]
-    exact (EtaleChart.chartRingHom_C c x).symm
-  have hfe : Algebra.FormallyEtale (MvPolynomial (ULift.{u} (Fin m)) k) Γ(X, U) :=
-    c.algebra_formallyEtale hU
-  refine ⟨(EtaleCoordinates.basisDerivation k (ULift.{u} (Fin m)) Γ(X, U)).reindex
-      (Equiv.ulift), fun i j => ?_⟩
-  have hB : ((EtaleCoordinates.basisDerivation k (ULift.{u} (Fin m)) Γ(X, U)).reindex
-        (Equiv.ulift)) i
-      = EtaleCoordinates.partialDeriv k (ULift.{u} (Fin m)) Γ(X, U) (ULift.up i) := by
-    rw [Module.Basis.reindex_apply, EtaleCoordinates.basisDerivation_apply]
-    rfl
-  have hcoord : c.coord j
-      = EtaleCoordinates.coord k (ULift.{u} (Fin m)) Γ(X, U) (ULift.up j) :=
-    (EtaleChart.coordinates_coord c j).symm
-  rw [hB, hcoord, EtaleCoordinates.partialDeriv_coord]
-  by_cases hij : j = i
-  · subst hij
-    simp
-  · rw [if_neg (fun hh : (ULift.up i : ULift.{u} (Fin m)) = ULift.up j =>
-      hij (congrArg ULift.down hh).symm), if_neg hij]
-
-theorem EtaleChart.restrictToSubscheme_derivation_descend (c : EtaleChart p U m)
-    (hU : IsAffineOpen U) (Z : X.IdealSheafData) (S : Finset (Fin m))
-    (h : restrictIdeal Z U = c.coordIdeal S) [Algebra k Γ(X, U)]
-    [Algebra k Γ(Z.subscheme, Z.subschemeι ⁻¹ᵁ U)]
-    (halg : (algebraMap k Γ(X, U)) = sectionsAlgebraMap k p U)
-    (halg' : (algebraMap k Γ(Z.subscheme, Z.subschemeι ⁻¹ᵁ U)) =
-      sectionsAlgebraMap k (Z.subschemeι ≫ p) (Z.subschemeι ⁻¹ᵁ U))
-    (i : Fin (m - S.card))
-    (D : Derivation k Γ(X, U) Γ(X, U))
-    (D' : Derivation k Γ(Z.subscheme, Z.subschemeι ⁻¹ᵁ U)
-      Γ(Z.subscheme, Z.subschemeι ⁻¹ᵁ U))
-    (hD : ∀ j : Fin m, D (c.coord j) = if j = complEmb m S i then 1 else 0)
-    (hD' : ∀ j : Fin (m - S.card),
-      D' ((c.restrictToSubscheme hU Z S h).coord j) = if j = i then 1 else 0)
-    (x : Γ(X, U)) :
-    (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom (D x) =
-      D' ((Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom x) := by
-  classical
-  have hcoord : ∀ j : Fin m,
-      (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom (D (c.coord j))
-        = D' ((Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom (c.coord j)) := by
-    intro j
-    by_cases hj : j ∈ S
-    · have hmemI : c.coord j ∈ Z.ideal ⟨U, hU⟩ := by
-        rw [c.ideal_eq_span_coord hU Z S h]
-        exact Ideal.subset_span ⟨j, Finset.mem_coe.mpr hj, rfl⟩
-      have hzero : (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom (c.coord j) = 0 := by
-        rw [subschemeι_appLE_apply Z U hU, Ideal.Quotient.eq_zero_iff_mem.mpr hmemI, map_zero]
-      have hne : j ≠ complEmb m S i := fun hh => complEmb_notMem m S i (hh ▸ hj)
-      rw [hD j, if_neg hne, hzero]
-      simp
-    · obtain ⟨l, rfl⟩ := exists_complEmb m S hj
-      have hcl : (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom
-          (c.coord (complEmb m S l)) = (c.restrictToSubscheme hU Z S h).coord l :=
-        (EtaleChart.restrictToSubscheme_coord c hU Z S h l).symm
-      rw [hD (complEmb m S l), hcl, hD' l]
-      by_cases hli : l = i
-      · subst hli
-        simp
-      · rw [if_neg hli, if_neg (fun hh : complEmb m S l = complEmb m S i =>
-          hli ((complEmb m S).injective hh))]
-        exact map_zero _
-  refine map_derivation_eq_of_formallyEtale c.chartRingHom (c.algebra_formallyEtale hU)
-    (Z.subschemeι.appLE U (Z.subschemeι ⁻¹ᵁ U) le_rfl).hom D D' ?_ ?_ ?_ x
-  · intro a
-    rw [halg]
-    exact c.chartRingHom_C a
-  · intro a
-    rw [halg, halg', ← EtaleChart.chartRingHom_C c a,
-      ← EtaleChart.chartRingHom_C (c.restrictToSubscheme hU Z S h) a,
-      chartRingHom_restrictToSubscheme c hU Z S h, polyEmb_C]
-  · rintro ⟨j⟩
-    rw [EtaleChart.chartRingHom_X]
-    exact hcoord j
 
 end Hironaka

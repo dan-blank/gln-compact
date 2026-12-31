@@ -150,10 +150,6 @@ theorem IsCommutative.baseChange {G : RelativeGroupLaw R f} (hG : G.IsCommutativ
     (G.baseChange ι).IsCommutative := fun t' x y => by
   rw [baseChange_mul, baseChange_mul, hG.mul_comm]
 
-theorem fibre_eq_baseChange (G : RelativeGroupLaw R f) (s : (Spec (CommRingCat.of R) : Scheme.{u})) :
-    G.fibre s = G.baseChange (basePointInclusion s) :=
-  rfl
-
 end BaseChange
 
 section GenericFibre

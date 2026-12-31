@@ -108,12 +108,6 @@ noncomputable def liftSubmersive :
         (liftPreSubmersive hsurj P).jacobian) (liftPreSubmersive hsurj P)
   jacobian_isUnit := liftSubmersive_jacobian_isUnit hsurj P
 
-theorem isStandardSmooth_liftAlgebra [Finite ι] :
-    Algebra.IsStandardSmooth S (LiftAlgebra hsurj P) := by
-  let _ : Fintype ι := Fintype.ofFinite ι
-  let _ : Fintype σ := Fintype.ofFinite σ
-  exact ⟨Unit ⊕ ι, Unit ⊕ σ, inferInstance, inferInstance, ⟨liftSubmersive hsurj P⟩⟩
-
 noncomputable def toBaseChange :
     MvPolynomial ι R →ₐ[R] R ⊗[S] LiftAlgebra hsurj P :=
   MvPolynomial.aeval fun i : ι =>
@@ -476,25 +470,6 @@ theorem baseChangeEquiv_one_tmul (b' : LiftAlgebra hsurj P) :
 end Tower
 
 end Data
-
-section Statement
-
-variable (S R B : Type u) [CommRing S] [CommRing R] [CommRing B]
-  [Algebra S R] [Algebra R B] [Algebra S B] [IsScalarTower S R B]
-
-theorem exists_lift_of_isStandardSmooth [Algebra.IsStandardSmooth R B]
-    (hsurj : Function.Surjective (algebraMap S R)) :
-    ∃ (B' : Type u) (_ : CommRing B') (_ : Algebra S B') (f : B' →ₐ[S] B),
-      Algebra.IsStandardSmooth S B' ∧ Function.Surjective f ∧
-        ∃ e : (R ⊗[S] B') ≃ₐ[R] B, ∀ b' : B', e (1 ⊗ₜ[S] b') = f b' := by
-  obtain ⟨ι, σ, hι, hσ, ⟨P⟩⟩ := ‹Algebra.IsStandardSmooth R B›
-  have : Finite ι := hσ
-  have : Finite σ := hι
-  exact ⟨LiftAlgebra hsurj P, inferInstance, inferInstance, liftChart hsurj P,
-    isStandardSmooth_liftAlgebra hsurj P, liftChart_surjective hsurj P,
-    baseChangeEquiv hsurj P, baseChangeEquiv_one_tmul hsurj P⟩
-
-end Statement
 
 end LiftStandardSmooth
 end Hironaka

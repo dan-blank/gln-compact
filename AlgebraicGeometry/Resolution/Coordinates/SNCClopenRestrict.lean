@@ -76,13 +76,6 @@ private theorem etaleChartCoord_eq_coord {X : Scheme.{u}} {k : Type u} [Field k]
     @etaleChartCoord k _ m Γ(X, V) _ c.algebra j = c.coord j := by
   rw [etaleChartCoord_def, c.algebraMap_algebra, c.chartRingHom_X]
 
-private theorem appTop_comp_topIso_hom_eq {X : Scheme.{u}} {V V' : X.Opens} (h : V' ≤ V) :
-    Scheme.Hom.appTop (X.homOfLE h) ≫ V'.topIso.hom =
-      V.topIso.hom ≫ X.presheaf.map (homOfLE h).op := by
-  simp
-  exact (X.presheaf.map_comp _ _).symm.trans
-    ((AlgebraicGeometry.Scheme.presheaf_map_eq_of_parallel _ _ _).trans (X.presheaf.map_comp _ _))
-
 private theorem presheaf_map_mem_primeIdealOf {X : Scheme.{u}} {V V' : X.Opens}
     (hV : IsAffineOpen V) (hV' : IsAffineOpen V') (hle : V' ≤ V) (x : ↥X)
     (hxV : x ∈ V) (hxV' : x ∈ V') (s : Γ(X, V))

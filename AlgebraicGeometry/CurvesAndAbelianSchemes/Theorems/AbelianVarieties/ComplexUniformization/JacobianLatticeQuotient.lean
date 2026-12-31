@@ -878,10 +878,6 @@ def evalAlgHom (P : Spec (CommRingCat.of K) ⟶ X) (hP1 : P ≫ f = 𝟙 _) (hP 
       rw [← Category.assoc (f.appLE ⊤ U le_top), h1]
       simp }
 
-theorem evalAlgHom_apply (P : Spec (CommRingCat.of K) ⟶ X) (hP1 : P ≫ f = 𝟙 _) (hP : ⊤ ≤ P ⁻¹ᵁ U)
-    (s : Γ(X, U)) :
-    evalAlgHom f U P hP1 hP s = (Scheme.ΓSpecIso (CommRingCat.of K)).hom ((P.appLE U ⊤ hP) s) := rfl
-
 end Points
 
 end AffEtaleN
@@ -2107,8 +2103,6 @@ def expAdd : (Fin g → ℂ) →+ Additive (PtGrp L hc) := MonoidHom.toAdditiveR
 theorem expAdd_apply (v : Fin g → ℂ) : expAdd L hc E v = Additive.ofMul (ex L hc E v) := rfl
 
 def Λ : Submodule ℤ (Fin g → ℂ) := (expAdd L hc E).ker.toIntSubmodule
-
-theorem Λ_toAddSubgroup : (Λ L hc E).toAddSubgroup = (expAdd L hc E).ker := rfl
 
 theorem mem_Λ_iff (v : Fin g → ℂ) : v ∈ Λ L hc E ↔ ex L hc E v = L.one (𝟙 _) := by
   show v ∈ (expAdd L hc E).ker ↔ _

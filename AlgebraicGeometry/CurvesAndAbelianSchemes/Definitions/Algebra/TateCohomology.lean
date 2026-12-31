@@ -71,10 +71,6 @@ omit [Fintype G] in
 noncomputable abbrev coinvariantsMap : A.ρ.Coinvariants →ₗ[k] B.ρ.Coinvariants :=
   ((Rep.coinvariantsFunctor k G).map φ).hom
 
-omit [Fintype G] in
-lemma coinvariantsMap_mk (a : A) :
-    coinvariantsMap φ (Representation.Coinvariants.mk A.ρ a) = Representation.Coinvariants.mk B.ρ (φ.hom a) := rfl
-
 lemma hom_norm_apply (a : A) : φ.hom (A.ρ.norm a) = B.ρ.norm (φ.hom a) := by
   simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply, map_sum]
   exact Finset.sum_congr rfl fun g _ => Rep.hom_comm_apply φ g a
@@ -107,23 +103,5 @@ noncomputable def tateHNegOneMap : A.tateCohomologyNegOne →ₗ[k] B.tateCohomo
 end maps
 
 end lowDegrees
-
-section graded
-
-variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
-
-noncomputable def tateCohomology (A : Rep.{u} k G) : ℤ → ModuleCat.{u} k
-  | (Int.ofNat (n + 1)) => groupCohomology A (n + 1)
-  | (Int.ofNat 0) => ModuleCat.of k A.tateH0
-  | (Int.negSucc 0) => ModuleCat.of k A.tateCohomologyNegOne
-  | (Int.negSucc (n + 1)) => groupHomology A (n + 1)
-
-lemma tateCohomology_ofNat_succ (A : Rep.{u} k G) (n : ℕ) : A.tateCohomology (n + 1 : ℕ) = groupCohomology A (n + 1) := rfl
-lemma tateCohomology_zero (A : Rep.{u} k G) : A.tateCohomology 0 = ModuleCat.of k A.tateH0 := rfl
-lemma tateCohomology_neg_one (A : Rep.{u} k G) : A.tateCohomology (-1) = ModuleCat.of k A.tateCohomologyNegOne := rfl
-lemma tateCohomology_negSucc_succ (A : Rep.{u} k G) (n : ℕ) :
-    A.tateCohomology (Int.negSucc (n + 1)) = groupHomology A (n + 1) := rfl
-
-end graded
 
 end Rep

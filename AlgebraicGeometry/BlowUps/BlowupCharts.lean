@@ -24,11 +24,4 @@ theorem blowup : HeadBlowup.{u} := by
   have : RowProper.{u} := by apply rowProper <;> assumption
   apply headBlowup <;> assumption
 
-theorem cover (hC : HeadChowNoeth.{u}) {k : Type u} [Field k] {W : Scheme.{u}} [IsIntegral W]
-    (g : W ⟶ Spec (.of k)) [IsProper g] :
-    ∃ (W' : Scheme.{u}) (c : W' ⟶ W) (U : W.Opens), IsIntegral W' ∧ IsProper c ∧ IsHProjective (c ≫ g) ∧
-      (U : Set W).Nonempty ∧ IsIso (c ∣_ U) ∧ Dense ((⇑c) ⁻¹' (U : Set W)) := by
-  obtain ⟨W', c, ⟨-, h2, -, -, h5⟩, ⟨U, hU, hd, hi⟩, -, -, hint⟩ := hC _ W g
-  exact ⟨W', c, U, hint inferInstance, h2, h5 inferInstance, hU.nonempty, hi, hd⟩
-
 end BlowUps

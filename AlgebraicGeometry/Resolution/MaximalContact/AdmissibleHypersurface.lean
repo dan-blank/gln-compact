@@ -68,21 +68,4 @@ theorem IsAdmissibleHypersurface.coSupport_subset_support {A : X.IdealSheafData}
 
 end Containment
 
-section Center
-
-theorem center_le_of_admissible (k : Type u) [Field k] [CharZero k] {P : Scheme.{u}}
-    (p : P ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] [LocallyOfFiniteType p]
-    (Z A H : P.IdealSheafData) (μ : ℕ) (hμ : 1 ≤ μ)
-    (hZsm : AlgebraicGeometry.Smooth (Z.subschemeι ≫ p))
-    (hZA : (Z.support : Set ↥P) ⊆ coSupport A μ)
-    (hH : IsAdmissibleHypersurface k p A μ H) :
-    H ≤ Z := by
-  have hsupp : Z.support ≤ H.support := fun x hx =>
-    (hZA.trans (hH.coSupport_subset_support hμ)) hx
-  have h3 : H ≤ Scheme.IdealSheafData.vanishingIdeal Z.support :=
-    (Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal).mp hsupp
-  rwa [vanishingIdeal_support_of_smooth p Z hZsm] at h3
-
-end Center
-
 end Hironaka

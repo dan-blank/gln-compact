@@ -33,18 +33,6 @@ theorem overHomEquivSchemeHomOver_symm_apply_left {R : Type u} [CommRing R] {A :
     (x : SchemeHomOver T.hom f) : ((overHomEquivSchemeHomOver T f).symm x).left = x.1 :=
   rfl
 
-theorem overHomEquivSchemeHomOver_mk_apply {R : Type u} [CommRing R] {A : Scheme.{u}}
-    {f : A ⟶ Spec (CommRingCat.of R)} {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (h : Over.mk t ⟶ Over.mk f) :
-    overHomEquivSchemeHomOver (Over.mk t) f h = overHomToSchemeHomOver h :=
-  rfl
-
-theorem overHomEquivSchemeHomOver_mk_symm_apply {R : Type u} [CommRing R] {A : Scheme.{u}}
-    {f : A ⟶ Spec (CommRingCat.of R)} {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) :
-    (overHomEquivSchemeHomOver (Over.mk t) f).symm x = schemeHomOverToOverHom x :=
-  rfl
-
 theorem overHomToSchemeHomOver_injective {R : Type u} [CommRing R] {A : Scheme.{u}}
     {f : A ⟶ Spec (CommRingCat.of R)} {T : Scheme.{u}}
     {t : T ⟶ Spec (CommRingCat.of R)} :

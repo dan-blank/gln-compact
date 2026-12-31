@@ -68,9 +68,6 @@ abbrev cechH0 (S₀ S₁ : Set (Place K F)) (D : Divisor K F) :
     Submodule K (lSpaceOn S₀ D × lSpaceOn S₁ D) :=
   LinearMap.ker (cechDiff S₀ S₁ D)
 
-theorem cechH0_eq (S₀ S₁ : Set (Place K F)) (D : Divisor K F) :
-    cechH0 S₀ S₁ D = (cechSections S₀ S₁ D).H0 := rfl
-
 theorem mem_cechH0_iff {S₀ S₁ : Set (Place K F)} {D : Divisor K F}
     (p : lSpaceOn S₀ D × lSpaceOn S₁ D) :
     p ∈ cechH0 S₀ S₁ D ↔ (p.1 : F) = p.2 :=
@@ -78,9 +75,6 @@ theorem mem_cechH0_iff {S₀ S₁ : Set (Place K F)} {D : Divisor K F}
 
 abbrev cechH1 (S₀ S₁ : Set (Place K F)) (D : Divisor K F) : Type _ :=
   lSpaceOn (S₀ ∩ S₁) D ⧸ LinearMap.range (cechDiff S₀ S₁ D)
-
-theorem cechH1_eq (S₀ S₁ : Set (Place K F)) (D : Divisor K F) :
-    cechH1 S₀ S₁ D = (cechSections S₀ S₁ D).H1 := rfl
 
 theorem map_subtype_range_cechDiff (S₀ S₁ : Set (Place K F)) (D : Divisor K F) :
     (LinearMap.range (cechDiff S₀ S₁ D)).map (lSpaceOn (S₀ ∩ S₁) D).subtype

@@ -31,23 +31,6 @@ section Compare
 variable {k : Type u} [Field k] [CharZero k] {X : Scheme.{u}}
   {p : X ⟶ Spec (CommRingCat.of k)} [LocallyOfFiniteType p] [AlgebraicGeometry.Smooth p]
 
-private theorem presheaf_map_congr (X : Scheme.{u}) {A B : (X.Opens)ᵒᵖ} (g₁ g₂ : A ⟶ B) :
-    X.presheaf.map g₁ = X.presheaf.map g₂ :=
-  congrArg X.presheaf.map (Quiver.Hom.unop_inj (Subsingleton.elim _ _))
-
-private theorem topIso_hom_appTop_homOfLE {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U)
-    (w : Γ(U.toScheme, ⊤)) :
-    V.topIso.hom.hom ((X.homOfLE h).appTop.hom w)
-      = (X.presheaf.map (homOfLE h).op).hom (U.topIso.hom.hom w) := by
-  have key : (X.homOfLE h).appTop ≫ V.topIso.hom
-      = U.topIso.hom ≫ X.presheaf.map (homOfLE h).op := by
-    simp
-    exact Eq.trans (X.presheaf.map_comp _ _).symm
-      (Eq.trans (presheaf_map_congr X _ _) (X.presheaf.map_comp _ _))
-  have h2 := congrArg (fun f : Γ(U.toScheme, ⊤) ⟶ Γ(X, V) => CommRingCat.Hom.hom f w) key
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
-  exact h2
-
 private theorem map_mem_ideal_of_le (k : Type u) [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p] (D : X.IdealSheafData)
     {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (h : V ≤ U)

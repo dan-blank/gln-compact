@@ -24,9 +24,6 @@ abbrev IsMixedExtension :=
 
 namespace IsMixedExtension
 
-theorem isExtension (h : IsMixedExtension f g) :
-    IsExtension f g := h.1
-
 theorem isReal (h : IsMixedExtension f g) :
     ComplexEmbedding.IsReal f := h.2.1
 
@@ -46,12 +43,6 @@ variable (L) in
 
 abbrev Extension (v : InfinitePlace K) := { w : InfinitePlace L // w.comap (algebraMap K L) = v }
 
-variable (K) in
-
-abbrev toExtension : (w.comap (algebraMap K L)).Extension L := ⟨w, rfl⟩
-
-theorem coe_toExtension (w : InfinitePlace L) : (toExtension K w).1 = w := rfl
-
 namespace Extension
 
 variable {v : InfinitePlace K} (w : v.Extension L)
@@ -65,15 +56,6 @@ variable (v : InfinitePlace K) (w : v.Extension L)
 
 class IsLift where
   isExtension' : IsExtension v.embedding w.1.embedding
-
-theorem IsLift.isExtension [w.IsLift L v] : IsExtension v.embedding w.1.embedding :=
-  IsLift.isExtension'
-
-class IsConjugateLift where
-  isExtension' : IsExtension v.embedding (conjugate w.1.embedding)
-
-theorem IsConjugateLift.isExtension [w.IsConjugateLift L v] :
-    IsExtension v.embedding (conjugate w.1.embedding) := IsConjugateLift.isExtension'
 
 end Extension
 

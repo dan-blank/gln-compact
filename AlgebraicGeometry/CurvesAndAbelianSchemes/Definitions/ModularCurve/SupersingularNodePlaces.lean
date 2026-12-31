@@ -78,18 +78,10 @@ def widthOfPlaces (g : SemilinearAut K F) (W : Finset (Place K F)) (e : Place K 
     ↥(nodePairsOfPlaces g W) → ℕ :=
   fun s => e (s : Place K F × Place K F).1
 
-theorem widthOfPlaces_apply (g : SemilinearAut K F) (W : Finset (Place K F))
-    (e : Place K F → ℕ) (s : ↥(nodePairsOfPlaces g W)) :
-    widthOfPlaces g W e s = e (s : Place K F × Place K F).1 := rfl
-
 @[simp] theorem widthOfPlaces_mk (g : SemilinearAut K F) {W : Finset (Place K F)}
     (e : Place K F → ℕ) {w : Place K F} (hw : w ∈ W) :
     widthOfPlaces g W e ⟨smulNodePair g w, smulNodePair_mem_nodePairsOfPlaces g hw⟩ = e w :=
   rfl
-
-theorem widthOfPlaces_nodeEquiv (g : SemilinearAut K F) (W : Finset (Place K F))
-    (e : Place K F → ℕ) (w : ↥W) :
-    widthOfPlaces g W e (nodeEquivOfPlaces g W w) = e (w : Place K F) := rfl
 
 end Pairs
 

@@ -782,8 +782,6 @@ variable {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.o
 noncomputable def baseRingHomGlobalSections : R →+* Γ(pullback f t, ⊤) :=
   (pullback.snd f t).appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
 
-theorem baseRingHomGlobalSections_apply (r : R) : baseRingHomGlobalSections f t r = baseScalar f t r := rfl
-
 @[reducible] noncomputable def modSec : Module R Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤) :=
   Module.compHom _ (baseRingHomGlobalSections f t)
 
@@ -800,9 +798,6 @@ theorem towerAlg (R' : Type) [CommRing R'] [Algebra R R'] :
   IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
 attribute [local instance] towerAlg
-
-theorem smul_def (r : R) (s : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
-    r • s = baseScalar f t r • s := rfl
 
 noncomputable def actLin (θ : ThetaPt f L 𝓛 t) :
     Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤) →ₗ[R]
@@ -831,16 +826,6 @@ noncomputable def ell (R' : Type) [CommRing R'] [Algebra R R']
       (Scheme.Modules.pullbackLocalSection b s' :
       Γ((Scheme.Modules.pullback b).obj ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛), ⊤))
   map_smul' r s := app_pullbackLocalSection_smul f 𝓛 t _ (algebraMap R R') b hb₂ c r s
-
-theorem ell_apply (R' : Type) [CommRing R'] [Algebra R R']
-    (b : pullback f (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ t) ⟶ pullback f t)
-    (hb₂ : b ≫ pullback.snd f t = pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ t) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R R')))
-    (c : (Scheme.Modules.pullback b).obj ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛) ≅
-      (Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ t))).obj 𝓛)
-    (s : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
-    ell f 𝓛 t R' b hb₂ c s = c.hom.app ⊤ (Scheme.Modules.pullbackLocalSection b s :
-      Γ((Scheme.Modules.pullback b).obj ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛), ⊤)) := rfl
 
 end Lin
 

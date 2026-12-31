@@ -25,21 +25,6 @@ private theorem foldr_ofFn_top {Z : Scheme.{u}} {n : ℕ} (f : Fin n → Z.Ideal
   rw [← Scheme.IdealSheafData.one_eq_top]
   exact List.prod_ofFn
 
-private theorem comap_mem_closure {Y Z : Scheme.{u}} (φ : Y ⟶ Z)
-    (s : Set Z.IdealSheafData) (t : Set Y.IdealSheafData)
-    (hst : ∀ A ∈ s, A.comap φ ∈ t) {w : Z.IdealSheafData}
-    (hw : w ∈ Submonoid.closure s) : w.comap φ ∈ Submonoid.closure t := by
-  induction hw using Submonoid.closure_induction with
-  | mem A hA => exact Submonoid.subset_closure (hst A hA)
-  | one =>
-      have hone : (1 : Z.IdealSheafData).comap φ = 1 := by
-        simp [Scheme.IdealSheafData.one_eq_top]
-      rw [hone]
-      exact one_mem _
-  | mul a b _ _ iha ihb =>
-      rw [Scheme.IdealSheafData.comap_mul_res]
-      exact mul_mem iha ihb
-
 private theorem image_comap_setOf (E : List X.IdealSheafData) (U : X.Opens) :
     (fun D : X.IdealSheafData => D.comap U.ι) '' {D | D ∈ E} =
       Set.range (fun i : Fin E.length => (E.get i).comap U.ι) := by
@@ -105,11 +90,6 @@ theorem IsMonomialNear.congr_boundaryEquiv {E E' : List X.IdealSheafData}
     IsMonomialNear E' M x :=
   hM.congr_setOf h.setOf_mem_ne_top_eq
 
-theorem isMonomialNear_congr {E E' : List X.IdealSheafData}
-    (h : MarkedTriple.BoundaryEquiv E E') (M : X.IdealSheafData) (x : ↥X) :
-    IsMonomialNear E M x ↔ IsMonomialNear E' M x :=
-  ⟨fun hM => hM.congr_boundaryEquiv h, fun hM => hM.congr_boundaryEquiv h.symm⟩
-
 theorem isLocallyMonomialTriple_withBoundary (hG : MonomialGeomInputs.{u})
     (T : MarkedTriple.{u}) (hT : IsLocallyMonomialTriple T)
     (E' : List T.scheme.IdealSheafData)
@@ -117,27 +97,6 @@ theorem isLocallyMonomialTriple_withBoundary (hG : MonomialGeomInputs.{u})
     IsLocallyMonomialTriple (T.withBoundary E') :=
   { valid := hG.withBoundary_valid T hT.valid E' hE
     monomialNear := fun x hx => (hT.monomialNear x hx).congr_boundaryEquiv hE }
-
-theorem IsMonomialNear.comap {Y : Scheme.{u}} (g : Y ⟶ X) (E : List X.IdealSheafData)
-    (I : X.IdealSheafData) (y : ↥Y)
-    (h : IsMonomialNear E I (g y)) :
-    IsMonomialNear (E.map fun D => D.comap g) (I.comap g) y := by
-  obtain ⟨U, hxU, hmem⟩ := (isMonomialNear_iff_mem_closure E I (g y)).mp h
-  refine (isMonomialNear_iff_mem_closure (E.map fun D => D.comap g) (I.comap g) y).mpr
-    ⟨g ⁻¹ᵁ U, hxU, ?_⟩
-  have hcomp : ∀ (Z W : Scheme.{u}) (a : Z ⟶ W) (b : W ⟶ X) (A : X.IdealSheafData),
-      (A.comap b).comap a = A.comap (a ≫ b) := by
-    intro Z W a b A
-    simp [Scheme.IdealSheafData.comap_comp]
-  have key : ∀ A : X.IdealSheafData,
-      (A.comap g).comap (g ⁻¹ᵁ U).ι = (A.comap U.ι).comap (morphismRestrict g U) := by
-    intro A
-    simp only [hcomp]
-    simp [morphismRestrict_ι]
-  rw [key]
-  refine comap_mem_closure (morphismRestrict g U) _ _ ?_ hmem
-  rintro A ⟨D, hD, rfl⟩
-  exact ⟨D.comap g, List.mem_map.mpr ⟨D, hD, rfl⟩, key D⟩
 
 end MonomialStep
 

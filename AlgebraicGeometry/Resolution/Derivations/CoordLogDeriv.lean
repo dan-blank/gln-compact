@@ -75,21 +75,6 @@ theorem dirDerivIdeal_mono (h : ι) : Monotone (dirDerivIdeal k ι S h) := by
   refine ⟨hIJ.trans (le_dirDerivIdeal k ι S h J), fun g hg => ?_⟩
   exact partialDeriv_mem_dirDerivIdeal k ι S h J (hIJ hg)
 
-theorem dirDerivIdeal_le_dirDerivIdeal (h : ι) {I J : Ideal S} (hIJ : I ≤ J) :
-    dirDerivIdeal k ι S h I ≤ dirDerivIdeal k ι S h J :=
-  dirDerivIdeal_mono k ι S h hIJ
-
-theorem dirDerivIdeal_le_derivIdeal (h : ι) (J : Ideal S) :
-    dirDerivIdeal k ι S h J ≤ derivIdeal k J := by
-  rw [dirDerivIdeal_le_iff]
-  refine ⟨le_derivIdeal k J, fun g hg => ?_⟩
-  exact derivation_apply_mem_derivIdeal k J (partialDeriv k ι S h) hg
-
-theorem partialDeriv_mem_of_span_le (h : ι) {G : Set S} {T : Ideal S}
-    (hGT : Ideal.span G ≤ T) (hG : ∀ g ∈ G, partialDeriv k ι S h g ∈ T)
-    {g : S} (hg : g ∈ Ideal.span G) : partialDeriv k ι S h g ∈ T :=
-  deriv_mem_of_mem_span (partialDeriv k ι S h) hGT hG hg
-
 def dirDerivIdealIter (h : ι) : ℕ → Ideal S → Ideal S
   | 0, J => J
   | l + 1, J => dirDerivIdeal k ι S h (dirDerivIdealIter h l J)
@@ -100,55 +85,6 @@ theorem dirDerivIdealIter_zero (h : ι) (J : Ideal S) :
 theorem dirDerivIdealIter_succ (h : ι) (l : ℕ) (J : Ideal S) :
     dirDerivIdealIter k ι S h (l + 1) J =
       dirDerivIdeal k ι S h (dirDerivIdealIter k ι S h l J) := rfl
-
-theorem dirDerivIdealIter_one (h : ι) (J : Ideal S) :
-    dirDerivIdealIter k ι S h 1 J = dirDerivIdeal k ι S h J := rfl
-
-theorem le_dirDerivIdealIter (h : ι) (l : ℕ) (J : Ideal S) :
-    J ≤ dirDerivIdealIter k ι S h l J := by
-  induction l with
-  | zero => exact le_rfl
-  | succ l ih =>
-      rw [dirDerivIdealIter_succ]
-      exact ih.trans (le_dirDerivIdeal k ι S h _)
-
-theorem dirDerivIdealIter_mono (h : ι) (l : ℕ) :
-    Monotone (dirDerivIdealIter k ι S h l) := by
-  induction l with
-  | zero =>
-      intro I J hIJ
-      exact hIJ
-  | succ l ih =>
-      intro I J hIJ
-      rw [dirDerivIdealIter_succ, dirDerivIdealIter_succ]
-      exact dirDerivIdeal_mono k ι S h (ih hIJ)
-
-theorem dirDerivIdealIter_le_succ (h : ι) (l : ℕ) (J : Ideal S) :
-    dirDerivIdealIter k ι S h l J ≤ dirDerivIdealIter k ι S h (l + 1) J := by
-  rw [dirDerivIdealIter_succ]
-  exact le_dirDerivIdeal k ι S h _
-
-theorem dirDerivIdealIter_add (h : ι) (l m : ℕ) (J : Ideal S) :
-    dirDerivIdealIter k ι S h (l + m) J =
-      dirDerivIdealIter k ι S h l (dirDerivIdealIter k ι S h m J) := by
-  induction l with
-  | zero => rw [Nat.zero_add, dirDerivIdealIter_zero]
-  | succ l ih =>
-      rw [Nat.succ_add, dirDerivIdealIter_succ, dirDerivIdealIter_succ, ih]
-
-theorem dirDerivIdealIter_le_of_le (h : ι) {l l' : ℕ} (hl : l ≤ l') (J : Ideal S) :
-    dirDerivIdealIter k ι S h l J ≤ dirDerivIdealIter k ι S h l' J := by
-  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hl
-  rw [Nat.add_comm l d, dirDerivIdealIter_add]
-  exact le_dirDerivIdealIter k ι S h d _
-
-theorem dirDerivIdealIter_le_derivIdealIter (h : ι) (l : ℕ) (J : Ideal S) :
-    dirDerivIdealIter k ι S h l J ≤ derivIdealIter k l J := by
-  induction l with
-  | zero => rw [dirDerivIdealIter_zero, derivIdealIter_zero]
-  | succ l ih =>
-      rw [dirDerivIdealIter_succ, derivIdealIter_succ]
-      exact (dirDerivIdeal_le_derivIdeal k ι S h _).trans (derivIdeal_mono k ih)
 
 private def derivEvalAddHom (g : S) : Derivation k S S →+ S where
   toFun D := D g
@@ -309,98 +245,6 @@ theorem derivIdealIter_le_iSup_logDerivIdealIter_dirDerivIdealIter [Fintype ι] 
         exact le_iSup₂ (f := fun m (_ : m ≤ n + 1) =>
           logDerivIdealIter k (Ideal.span ({coord k ι S h} : Set S)) (n + 1 - m)
             (dirDerivIdealIter k ι S h m J)) (l + 1) (by omega)
-
-theorem tangentDerivations_span_singleton_coord [Fintype ι] (h : ι) :
-    tangentDerivations k (Ideal.span ({coord k ι S h} : Set S)) =
-      Submodule.span S
-        (insert (coord k ι S h • partialDeriv k ι S h)
-          ((fun i => partialDeriv k ι S i) '' {i : ι | i ≠ h})) := by
-  refine le_antisymm ?_ ?_
-  · intro D hD
-    rw [mem_tangentDerivations_span_singleton] at hD
-    obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hD
-    rw [eq_sum_smul_partialDeriv k ι S D]
-    refine Submodule.sum_mem _ ?_
-    intro i _
-    by_cases hi : i = h
-    · rw [hi, ← hc, mul_smul]
-      exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_insert _ _))
-    · exact Submodule.smul_mem _ _
-        (Submodule.subset_span (Set.mem_insert_of_mem _ ⟨i, hi, rfl⟩))
-  · rw [Submodule.span_le]
-    rintro D (rfl | ⟨i, hi, rfl⟩)
-    · exact coord_smul_partialDeriv_mem_tangentDerivations k ι S h
-    · exact partialDeriv_mem_tangentDerivations_of_ne k ι S hi
-
-theorem logDerivIdeal_coord_le_iff [Fintype ι] (h : ι) (J K : Ideal S) :
-    logDerivIdeal k (Ideal.span ({coord k ι S h} : Set S)) J ≤ K ↔
-      J ≤ K ∧ (∀ g ∈ J, coord k ι S h * partialDeriv k ι S h g ∈ K) ∧
-        ∀ i : ι, i ≠ h → ∀ g ∈ J, partialDeriv k ι S i g ∈ K := by
-  constructor
-  · intro hle
-    refine ⟨(le_logDerivIdeal k (Ideal.span ({coord k ι S h} : Set S)) J).trans hle, ?_, ?_⟩
-    · intro g hg
-      exact hle (coord_mul_partialDeriv_mem_logDerivIdeal k ι S h J hg)
-    · intro i hi g hg
-      exact hle (partialDeriv_mem_logDerivIdeal_of_ne k ι S hi J hg)
-  · rintro ⟨h1, h2, h3⟩
-    rw [logDerivIdeal_le_iff]
-    refine ⟨h1, ?_⟩
-    intro D hD g hg
-    rw [mem_tangentDerivations_span_singleton] at hD
-    obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hD
-    rw [derivation_apply_eq_sum_partialDeriv k ι S D g]
-    refine Ideal.sum_mem _ ?_
-    intro i _
-    by_cases hi : i = h
-    · rw [hi, ← hc, mul_assoc]
-      exact Ideal.mul_mem_left _ _ (h2 g hg)
-    · exact Ideal.mul_mem_left _ _ (h3 i hi g hg)
-
-theorem logDerivIdeal_coord_eq [Fintype ι] (h : ι) (J : Ideal S) :
-    logDerivIdeal k (Ideal.span ({coord k ι S h} : Set S)) J =
-      J ⊔ Ideal.span {x : S | ∃ g ∈ J, coord k ι S h * partialDeriv k ι S h g = x} ⊔
-        ⨆ i : {i : ι // i ≠ h}, Ideal.span {x : S | ∃ g ∈ J, partialDeriv k ι S i.1 g = x} := by
-  refine le_antisymm ?_ ?_
-  · rw [logDerivIdeal_coord_le_iff]
-    refine ⟨?_, ?_, ?_⟩
-    · exact le_sup_of_le_left le_sup_left
-    · intro g hg
-      exact Submodule.mem_sup_left (Submodule.mem_sup_right (Ideal.subset_span ⟨g, hg, rfl⟩))
-    · intro i hi g hg
-      refine Submodule.mem_sup_right ?_
-      exact le_iSup (fun j : {j : ι // j ≠ h} =>
-          Ideal.span {x : S | ∃ g ∈ J, partialDeriv k ι S j.1 g = x}) ⟨i, hi⟩
-        (Ideal.subset_span ⟨g, hg, rfl⟩)
-  · refine sup_le (sup_le (le_logDerivIdeal k _ J) ?_) ?_
-    · rw [Ideal.span_le]
-      rintro x ⟨g, hg, rfl⟩
-      exact coord_mul_partialDeriv_mem_logDerivIdeal k ι S h J hg
-    · refine iSup_le ?_
-      rintro ⟨i, hi⟩
-      rw [Ideal.span_le]
-      rintro x ⟨g, hg, rfl⟩
-      exact partialDeriv_mem_logDerivIdeal_of_ne k ι S hi J hg
-
-theorem logDerivIdeal_coord_eq_span [Fintype ι] (h : ι) (J : Ideal S) :
-    logDerivIdeal k (Ideal.span ({coord k ι S h} : Set S)) J =
-      Ideal.span ((J : Set S) ∪
-        {x : S | ∃ g ∈ J, coord k ι S h * partialDeriv k ι S h g = x} ∪
-        {x : S | ∃ i : ι, i ≠ h ∧ ∃ g ∈ J, partialDeriv k ι S i g = x}) := by
-  refine le_antisymm ?_ ?_
-  · rw [logDerivIdeal_coord_le_iff]
-    refine ⟨?_, ?_, ?_⟩
-    · intro g hg
-      exact Ideal.subset_span (Or.inl (Or.inl hg))
-    · intro g hg
-      exact Ideal.subset_span (Or.inl (Or.inr ⟨g, hg, rfl⟩))
-    · intro i hi g hg
-      exact Ideal.subset_span (Or.inr ⟨i, hi, g, hg, rfl⟩)
-  · rw [Ideal.span_le]
-    rintro x ((hx | ⟨g, hg, rfl⟩) | ⟨i, hi, g, hg, rfl⟩)
-    · exact le_logDerivIdeal k (Ideal.span ({coord k ι S h} : Set S)) J hx
-    · exact coord_mul_partialDeriv_mem_logDerivIdeal k ι S h J hg
-    · exact partialDeriv_mem_logDerivIdeal_of_ne k ι S hi J hg
 
 end EtaleCoordinates
 

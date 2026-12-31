@@ -32,8 +32,6 @@ theorem sub_le_choose (d : ℕ) : ∀ k : ℕ, k - d ≤ k.choose (d + 1)
 theorem choose_top_le (d a : ℕ) : (top d a).choose (d + 1) ≤ a :=
   Nat.findGreatest_spec (P := fun k => k.choose (d + 1) ≤ a) (Nat.zero_le _) (by simp)
 
-theorem top_le (d a : ℕ) : top d a ≤ a + d + 1 := Nat.findGreatest_le _
-
 theorem lt_choose_of_top_lt (d a : ℕ) {k : ℕ} (hk : top d a < k) : a < k.choose (d + 1) := by
   rcases le_or_gt k (a + d + 1) with h | h
   · have := Nat.findGreatest_is_greatest (P := fun k => k.choose (d + 1) ≤ a) hk h

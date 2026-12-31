@@ -26,11 +26,6 @@ variable {k K : Type u} [Field k] [Field K] {φ : CommRingCat.of k ⟶ CommRingC
   {X Y : Scheme.{u}} {p : X ⟶ Spec (CommRingCat.of k)} {q : Y ⟶ Spec (CommRingCat.of K)}
   {f : Y ⟶ X}
 
-theorem isAffineHom_of_isPullback_field (hsq : IsPullback q f (Spec.map φ) p) :
-    AlgebraicGeometry.IsAffineHom f := by
-  have hφ : AlgebraicGeometry.IsAffineHom (Spec.map φ) := inferInstance
-  exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsAffineHom) hsq hφ
-
 theorem smooth_of_isPullback_field [AlgebraicGeometry.Smooth p]
     (hsq : IsPullback q f (Spec.map φ) p) :
     AlgebraicGeometry.Smooth q := by
@@ -158,49 +153,6 @@ theorem EtaleChart.fieldBaseChange_map {U : X.Opens} {m : ℕ} (c : EtaleChart p
   EtaleChart.ofCoords_map q (f ⁻¹ᵁ U) (fieldBaseChangeCoords f c)
     (etale_homOfVector_fieldBaseChange hsq c)
 
-private theorem topIso_inv_comp_resLE_appTop {A B : Scheme.{u}} (g : B ⟶ A) {U : A.Opens}
-    {V : B.Opens} (hgU : V ≤ g ⁻¹ᵁ U) :
-    U.topIso.inv ≫ (g.resLE U V hgU).appTop = g.appLE U V hgU ≫ V.topIso.inv := by
-  rw [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, Iso.inv_hom_id_assoc]
-
-private theorem resLE_appTop_topIso_inv_apply {A B : Scheme.{u}} (g : B ⟶ A) {U : A.Opens}
-    {V : B.Opens} (hgU : V ≤ g ⁻¹ᵁ U) (x : Γ(A, U)) :
-    (g.resLE U V hgU).appTop.hom (U.topIso.inv.hom x)
-      = V.topIso.inv.hom ((g.appLE U V hgU).hom x) := by
-  have h := congrArg (fun u : Γ(A, U) ⟶ Γ(V.toScheme, ⊤) => CommRingCat.Hom.hom u x)
-    (topIso_inv_comp_resLE_appTop g hgU)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
-  exact h
-
-theorem EtaleChart.fieldBaseChange_map_comp {U : X.Opens} {m : ℕ} (c : EtaleChart p U m)
-    (hsq : IsPullback q f (Spec.map φ) p) :
-    (c.fieldBaseChange hsq).map ≫ AffineSpace.map (ULift.{u} (Fin m)) (Spec.map φ) =
-      f.resLE U (f ⁻¹ᵁ U) le_rfl ≫ c.map := by
-  rw [EtaleChart.fieldBaseChange_map c hsq]
-  apply AffineSpace.hom_ext
-  · simp [hsq.w, EtaleChart.comp_struct]
-  · intro i
-    have hc : c.map.appTop.hom (AffineSpace.coord (Spec (CommRingCat.of k)) i)
-        = U.topIso.inv.hom (c.coord i.down) := by
-      rw [EtaleChart.coord_def]
-      exact (CommRingCat.inv_hom_apply ..).symm
-    have hL : (AffineSpace.homOfVector ((f ⁻¹ᵁ U).ι ≫ q) (fieldBaseChangeCoords f c) ≫
-          AffineSpace.map (ULift.{u} (Fin m)) (Spec.map φ)).appTop.hom
-            (AffineSpace.coord (Spec (CommRingCat.of k)) i)
-        = fieldBaseChangeCoords f c i := by
-      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
-      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-      rw [AffineSpace.map_appTop_coord]
-      exact AffineSpace.homOfVector_appTop_coord _ _ _
-    have hR : (f.resLE U (f ⁻¹ᵁ U) le_rfl ≫ c.map).appTop.hom
-            (AffineSpace.coord (Spec (CommRingCat.of k)) i)
-        = fieldBaseChangeCoords f c i := by
-      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
-      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-      rw [hc, fieldBaseChangeCoords_def]
-      exact resLE_appTop_topIso_inv_apply f le_rfl (c.coord i.down)
-    exact hL.trans hR.symm
-
 @[simp] theorem EtaleChart.fieldBaseChange_coord {U : X.Opens} {m : ℕ} (c : EtaleChart p U m)
     (hsq : IsPullback q f (Spec.map φ) p) (j : Fin m) :
     (c.fieldBaseChange hsq).coord j = (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom (c.coord j) := by
@@ -209,18 +161,6 @@ theorem EtaleChart.fieldBaseChange_map_comp {U : X.Opens} {m : ℕ} (c : EtaleCh
   rw [EtaleChart.coord_def, EtaleChart.fieldBaseChange_map, h1,
     fieldBaseChangeCoords_def f c (ULift.up j : ULift.{u} (Fin m))]
   exact CommRingCat.hom_inv_apply ..
-
-private theorem presheafMap_presheafMap_apply {Z : Scheme.{u}} {A B C D : (Z.Opens)ᵒᵖ}
-    (g₁ : A ⟶ B) (g₂ : B ⟶ C) (g₃ : A ⟶ D) (g₄ : D ⟶ C) (x : Z.presheaf.obj A) :
-    (Z.presheaf.map g₂).hom ((Z.presheaf.map g₁).hom x)
-      = (Z.presheaf.map g₄).hom ((Z.presheaf.map g₃).hom x) := by
-  have h1 : (Z.presheaf.map g₂).hom ((Z.presheaf.map g₁).hom x)
-      = (Z.presheaf.map (g₁ ≫ g₂)).hom x := by
-    rw [Functor.map_comp]; rfl
-  have h2 : (Z.presheaf.map g₄).hom ((Z.presheaf.map g₃).hom x)
-      = (Z.presheaf.map (g₃ ≫ g₄)).hom x := by
-    rw [Functor.map_comp]; rfl
-  rw [h1, h2, AlgebraicGeometry.Scheme.presheaf_map_eq_of_parallel Z (g₁ ≫ g₂) (g₃ ≫ g₄)]
 
 private theorem appLE_eq_appLE_comp_presheafMap {Z W : Scheme.{u}} (g : Z ⟶ W) (A : W.Opens)
     (B C : Z.Opens) (e : B ≤ g ⁻¹ᵁ A) (hCB : C ≤ B) (hCA : C ≤ g ⁻¹ᵁ A) :
@@ -381,58 +321,6 @@ theorem coordinates_lemma25 [AlgebraicGeometry.Smooth p]
     exact coordinates_lemma18 hsq E y
       (((coordinates_lemma28 p E).1 hE).2 (f.base y))
 
-private theorem restrictIdeal_comap_eq_top {A B : Scheme.{u}} (g : A ⟶ B) {W : B.Opens}
-    (hW : IsAffineOpen W) {V : A.Opens} (hV : IsAffineOpen V) (e : V ≤ g ⁻¹ᵁ W)
-    (D : B.IdealSheafData) (hD : restrictIdeal D W = ⊤) :
-    restrictIdeal (D.comap g) V = ⊤ := by
-  refine restrictIdeal_eq_top_of_ideal_eq_top hV (D.comap g) ?_
-  rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_ideal_eq_map_appLE D g ⟨W, hW⟩ ⟨V, hV⟩ e,
-    ideal_eq_top_of_restrictIdeal_eq_top hW D hD, Ideal.map_top]
-
-private theorem restrictIdeal_comap_eq_coordIdeal {A B : Scheme.{u}} {Fa Fb : Type u} [Field Fa]
-    [Field Fb] {pB : B ⟶ Spec (CommRingCat.of Fa)} {pA : A ⟶ Spec (CommRingCat.of Fb)}
-    (g : A ⟶ B) {W : B.Opens} (hW : IsAffineOpen W) {V : A.Opens} (hV : IsAffineOpen V)
-    (e : V ≤ g ⁻¹ᵁ W) {n : ℕ} (cW : EtaleChart pB W n) (cV : EtaleChart pA V n)
-    (hcoord : ∀ j : Fin n, cV.coord j = (g.appLE W V e).hom (cW.coord j))
-    (D : B.IdealSheafData) (T : Finset (Fin n)) (hD : restrictIdeal D W = cW.coordIdeal T) :
-    restrictIdeal (D.comap g) V = cV.coordIdeal T := by
-  have hspan : D.ideal ⟨W, hW⟩ = Ideal.span (cW.coord '' (T : Set (Fin n))) :=
-    EtaleChart.ideal_eq_span_coord cW hW D T hD
-  refine restrictIdeal_eq_coordIdeal_of_ideal_eq_span hV cV (D.comap g) T ?_
-  rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_ideal_eq_map_appLE D g ⟨W, hW⟩ ⟨V, hV⟩ e,
-    hspan, Ideal.map_span, Set.image_image]
-  exact congrArg Ideal.span (Set.image_congr fun j _ => (hcoord j).symm)
-
-theorem coordinates_lemma5 (hsq : IsPullback q f (Spec.map φ) p)
-    (Z : X.IdealSheafData) (E : List X.IdealSheafData) (hZ : CoordinatesDef1 p Z E) :
-    CoordinatesDef1 q (Z.comap f) (E.map fun D => D.comap f) := by
-  refine coordinates_lemma14 ?_
-  intro y hy
-  have hx : f.base y ∈ Z.support := by
-    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hy
-    exact hy
-  obtain ⟨U, hxU, m, c, a, S, hinj, hnone, hsome, hZU⟩ := hZ.exists_chart hx
-  obtain ⟨W, hWaff, hxW, hWU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hxU
-  obtain ⟨V, hVle, c', hVaff, hyV, hcoord⟩ :=
-    exists_etaleChart_of_isPullback_field hsq (c.restrict hWU) y hxW
-  refine ⟨V, hyV, m, c', a, S, ?_, ?_, ?_, ?_⟩
-  · intro i hi j hj t h1 h2
-    exact hinj i (by simpa using hi) j (by simpa using hj) t h1 h2
-  · intro i hi hai
-    have hi' : i < E.length := by simpa using hi
-    have hgi : (E.map fun D => D.comap f)[i]'hi = (E[i]'hi').comap f := by simp
-    rw [hgi]
-    exact restrictIdeal_comap_eq_top f hWaff hVaff hVle _
-      (restrictIdeal_eq_top_of_le _ hWU (hnone i hi' hai))
-  · intro i hi t hai
-    have hi' : i < E.length := by simpa using hi
-    have hgi : (E.map fun D => D.comap f)[i]'hi = (E[i]'hi').comap f := by simp
-    rw [hgi]
-    exact restrictIdeal_comap_eq_coordIdeal f hWaff hVaff hVle (c.restrict hWU) c' hcoord _ {t}
-      (restrictIdeal_coordIdeal_of_le hWU c _ {t} (hsome i hi' t hai))
-  · exact restrictIdeal_comap_eq_coordIdeal f hWaff hVaff hVle (c.restrict hWU) c' hcoord Z S
-      (restrictIdeal_coordIdeal_of_le hWU c Z S hZU)
-
 end General
 
 section Chosen
@@ -459,14 +347,6 @@ theorem exists_etaleChart_specMapPullback {k K : Type u} [Field k] [Field K] {X 
           c'.coord j = ((pullback.fst p (Spec.map φ)).appLE U V hV).hom (c.coord j) :=
   exists_etaleChart_of_isPullback_field (isPullback_specMapPullback p φ) c y hy
 
-theorem coordinates_lemma19 {k K : Type u} [Field k] [Field K] {X : Scheme.{u}}
-    (p : X ⟶ Spec (CommRingCat.of k)) (φ : CommRingCat.of k ⟶ CommRingCat.of K)
-    (E : List X.IdealSheafData) (y : ↥(pullback p (Spec.map φ)))
-    (hy : CoordinatesDef3 p E ((pullback.fst p (Spec.map φ)).base y)) :
-    CoordinatesDef3 (pullback.snd p (Spec.map φ))
-      (E.map fun D => D.comap (pullback.fst p (Spec.map φ))) y :=
-  coordinates_lemma18 (isPullback_specMapPullback p φ) E y hy
-
 theorem coordinates_lemma27 {k K : Type u} [Field k] [Field K] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
     (φ : CommRingCat.of k ⟶ CommRingCat.of K)
@@ -474,20 +354,6 @@ theorem coordinates_lemma27 {k K : Type u} [Field k] [Field K] {X : Scheme.{u}}
     CoordinatesDef2 (pullback.snd p (Spec.map φ))
       (E.map fun D => D.comap (pullback.fst p (Spec.map φ))) :=
   coordinates_lemma25 (isPullback_specMapPullback p φ) E hE
-
-theorem isSmoothDivisor_comap_specMapPullback {k K : Type u} [Field k] [Field K] {X : Scheme.{u}}
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (φ : CommRingCat.of k ⟶ CommRingCat.of K)
-    (E : List X.IdealSheafData) (hE : CoordinatesDef2 p E) (D : X.IdealSheafData) (hD : D ∈ E) :
-    IsSmoothDivisor (pullback.snd p (Spec.map φ)) (D.comap (pullback.fst p (Spec.map φ))) :=
-  isSmoothDivisor_comap_of_isPullback_field (isPullback_specMapPullback p φ) E hE D hD
-
-theorem coordinates_lemma6 {k K : Type u} [Field k] [Field K] {X : Scheme.{u}}
-    (p : X ⟶ Spec (CommRingCat.of k)) (φ : CommRingCat.of k ⟶ CommRingCat.of K)
-    (Z : X.IdealSheafData) (E : List X.IdealSheafData) (hZ : CoordinatesDef1 p Z E) :
-    CoordinatesDef1 (pullback.snd p (Spec.map φ)) (Z.comap (pullback.fst p (Spec.map φ)))
-      (E.map fun D => D.comap (pullback.fst p (Spec.map φ))) :=
-  coordinates_lemma5 (isPullback_specMapPullback p φ) Z E hZ
 
 end Chosen
 

@@ -124,15 +124,6 @@ lemma PullsBackOver.eq_pullbackAlong {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} {r :
     D' = D.pullbackAlong φ hφ :=
   RelEffCartierDiv.ext h.symm
 
-lemma PullsBackOver.isPullback {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} {r : ℕ}
-    {T' : Scheme.{u}} {g' : T' ⟶ S} {D : RelEffCartierDiv f r g'}
-    {T : Scheme.{u}} {g : T ⟶ S} {φ : T ⟶ T'} {hφ : φ ≫ g' = g}
-    {D' : RelEffCartierDiv f r g} (h : PullsBackOver D φ hφ D') :
-    ∃ ψ : D'.I.subscheme ⟶ D.I.subscheme,
-      IsPullback ψ (D'.I.subschemeι ≫ pullback.snd f g) (D.I.subschemeι ≫ pullback.snd f g') φ := by
-  obtain rfl := h.eq_pullbackAlong
-  exact ⟨_, isPullback_comap_snd_over D.I φ hφ⟩
-
 lemma RelEffCartierDiv.pullbackAlong_comp {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} {r : ℕ}
     {T'' : Scheme.{u}} {g'' : T'' ⟶ S} (D : RelEffCartierDiv f r g'')
     {T' : Scheme.{u}} {g' : T' ⟶ S} (φ : T' ⟶ T'') (hφ : φ ≫ g'' = g')

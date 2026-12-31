@@ -495,9 +495,6 @@ noncomputable def gluedAb : (Opens Y)ᵒᵖ ⥤ Ab where
     apply AddCommGrpCat.ext; intro s; apply Subtype.ext; funext i
     simp
 
-theorem gluedAb_map_apply_coe {W W' : (Opens Y)ᵒᵖ} (h : W ⟶ W') (s : compatible U D W.unop) (i : ι) :
-    ((gluedAb U D).map h s).1 i = (P U D i).presheaf.map h (s.1 i) := rfl
-
 noncomputable def gluedPresheaf : Y.PresheafOfModules :=
   @PresheafOfModules.ofPresheaf _ _ _ (gluedAb U D)
     (fun W => show Module Γ(Y, W.unop) (compatible U D W.unop) from inferInstance)
@@ -535,8 +532,6 @@ theorem isSheaf_gluedPresheaf :
 
 noncomputable def glued : Y.Modules := ⟨gluedPresheaf U D, isSheaf_gluedPresheaf U D⟩
 
-theorem glued_presheaf_obj (W : Y.Opens) : ((glued U D).presheaf.obj (op W) : Type u) = compatible U D W := rfl
-
 noncomputable def projAb (k : ι) : gluedAb U D ⟶ (P U D k).presheaf where
   app W := AddCommGrpCat.ofHom
     { toFun := fun s => s.1 k, map_zero' := rfl, map_add' := fun _ _ => rfl }
@@ -544,9 +539,6 @@ noncomputable def projAb (k : ι) : gluedAb U D ⟶ (P U D k).presheaf where
 
 noncomputable def proj (k : ι) : glued U D ⟶ P U D k :=
   ⟨PresheafOfModules.homMk (M₁ := (glued U D).val) (M₂ := (P U D k).val) (projAb U D k) (fun W r s => rfl)⟩
-
-theorem proj_app (k : ι) (W : Y.Opens) (s : compatible U D W) :
-    (proj U D k).app W (show Γ(glued U D, W) from s) = s.1 k := rfl
 
 theorem presheaf_map_congr {X : Scheme.{u}} (M : X.Modules) {V V' : X.Opens} (f g : V' ⟶ V) (x : Γ(M, V)) :
     M.presheaf.map f.op x = M.presheaf.map g.op x := by rw [Subsingleton.elim f g]
@@ -611,9 +603,6 @@ theorem α_app (i j : ι) (W : Y.Opens) (x : Γ(P U D i, W)) :
     (α U D i j).app W x =
       (ρ U D i j).hom.app ((U i ⊓ U j).ι ⁻¹ᵁ W) ((DescentObj U D i).presheaf.map (homOfLE (α_le U i j W)).op x) :=
   ConcreteCategory.congr_hom (α_app_hom U D i j W) x
-
-theorem restrictFunctor_map_app {X : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] {M N : Y.Modules} (t : M ⟶ N)
-    (V : X.Opens) : ((restrictFunctor f).map t).app V = t.app (f ''ᵁ V) := rfl
 
 theorem presheaf_map_injective_of_eq {X : Scheme.{u}} (M : X.Modules) {V V' : X.Opens} (e : V' = V) (h : V' ≤ V) :
     Function.Injective (M.presheaf.map (homOfLE h).op) := by

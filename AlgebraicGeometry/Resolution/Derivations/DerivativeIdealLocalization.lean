@@ -70,27 +70,10 @@ theorem map_derivIdeal [CommRing k] [CommRing S] [CommRing S'] [Algebra k S] [Al
     Ideal.map (algebraMap S S') (derivIdeal k J) = derivIdeal k (Ideal.map (algebraMap S S') J) :=
   le_antisymm (map_derivIdeal_le M J) (derivIdeal_map_le M J)
 
-theorem map_derivIdealIter [CommRing k] [CommRing S] [CommRing S'] [Algebra k S] [Algebra S S']
-    [Algebra k S'] [IsScalarTower k S S'] (M : Submonoid S) [IsLocalization M S']
-    [Module.FinitePresentation S (KaehlerDifferential k S)] (r : ℕ) (J : Ideal S) :
-    Ideal.map (algebraMap S S') (derivIdealIter k r J) =
-      derivIdealIter k r (Ideal.map (algebraMap S S') J) := by
-  induction r with
-  | zero => rw [derivIdealIter_zero, derivIdealIter_zero]
-  | succ r ih =>
-      rw [derivIdealIter_succ, derivIdealIter_succ, ← ih, map_derivIdeal M]
-
 theorem map_derivIdeal_away [CommRing k] [CommRing S] [CommRing S'] [Algebra k S] [Algebra S S']
     [Algebra k S'] [IsScalarTower k S S'] (g : S) [IsLocalization.Away g S']
     [Module.FinitePresentation S (KaehlerDifferential k S)] (J : Ideal S) :
     Ideal.map (algebraMap S S') (derivIdeal k J) = derivIdeal k (Ideal.map (algebraMap S S') J) :=
   map_derivIdeal (Submonoid.powers g) J
-
-theorem map_derivIdealIter_away [CommRing k] [CommRing S] [CommRing S'] [Algebra k S]
-    [Algebra S S'] [Algebra k S'] [IsScalarTower k S S'] (g : S) [IsLocalization.Away g S']
-    [Module.FinitePresentation S (KaehlerDifferential k S)] (r : ℕ) (J : Ideal S) :
-    Ideal.map (algebraMap S S') (derivIdealIter k r J) =
-      derivIdealIter k r (Ideal.map (algebraMap S S') J) :=
-  map_derivIdealIter (Submonoid.powers g) r J
 
 end Hironaka

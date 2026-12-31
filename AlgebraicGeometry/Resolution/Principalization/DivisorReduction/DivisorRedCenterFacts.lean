@@ -222,35 +222,6 @@ theorem exists_mul_pow_preIdeal_eq_ideal (T : MarkedTriple.{u}) (hV : T.Valid) (
   exact IsEffectiveCartier.exists_mul_eq
     ((isEffectiveCartier_preIdeal T hV j hj).pow T.mult) hle
 
-theorem preIdeal_center_order :
-    ∀ (T : MarkedTriple.{u}) (_ : T.Valid) (j : ℕ) (hj : j < T.boundary.length),
-      (((DivisorRedStep.preIdeal T j hj).support : Set ↥T.scheme)) ⊆
-        coSupport T.ideal T.mult :=
-  fun T hV j hj => support_preIdeal_subset_coSupport T hV j hj
-
-theorem preIdeal_center_blowup :
-    ∀ (T : MarkedTriple.{u}) (_ : T.Valid) (j : ℕ) (hj : j < T.boundary.length),
-      IsBlowup (𝟙 T.scheme) (DivisorRedStep.preIdeal T j hj) :=
-  fun T hV j hj => isBlowup_id_preIdeal T hV j hj
-
-theorem preIdeal_center_smooth :
-    ∀ (T : MarkedTriple.{u}) (_ : T.Valid) (j : ℕ) (hj : j < T.boundary.length),
-      Smooth ((DivisorRedStep.preIdeal T j hj).subschemeι ≫ T.structMap) :=
-  fun T hV j hj => smooth_subschemeι_preIdeal_comp T hV j hj
-
-theorem divisorReduction_lemma23 :
-    ∀ (T : MarkedTriple.{u}) (_ : T.Valid) (j : ℕ) (hj : j < T.boundary.length),
-      CoordinatesDef1 T.structMap (DivisorRedStep.preIdeal T j hj) T.boundary :=
-  fun T hV j hj => divisorReduction_lemma14 T hV j hj
-
-theorem preIdeal_center_twist :
-    ∀ (T : MarkedTriple.{u}) (_ : T.Valid)
-      (_ : ∀ x : ↥T.scheme, orderAt T.ideal x ≤ (T.mult : ℕ∞)) (j : ℕ)
-      (hj : j < T.boundary.length),
-      ∃ J : T.scheme.IdealSheafData,
-        DivisorRedStep.preIdeal T j hj ^ T.mult * J = T.ideal :=
-  fun T hV _ j hj => exists_mul_pow_preIdeal_eq_ideal T hV j hj
-
 end Hironaka
 
 end

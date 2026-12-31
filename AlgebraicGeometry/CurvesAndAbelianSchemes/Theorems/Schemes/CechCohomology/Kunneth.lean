@@ -41,9 +41,6 @@ theorem sec_secInv (V : X.Opens) (y : Γ((Scheme.Modules.pullback i).obj N, V)) 
   rw [← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id_app, Scheme.Modules.Hom.id_app]
   rfl
 
-theorem sec_add (V : X.Opens) (x x' : Γ(N, i ''ᵁ V)) : sec i N V (x + x') = sec i N V x + sec i N V x' :=
-  map_add (((Scheme.Modules.restrictFunctorIsoPullback i).hom.app N).app V).hom x x'
-
 theorem secInv_add (V : X.Opens) (y y' : Γ((Scheme.Modules.pullback i).obj N, V)) :
     secInv i N V (y + y') = secInv i N V y + secInv i N V y' :=
   map_add (((Scheme.Modules.restrictFunctorIsoPullback i).inv.app N).app V).hom y y'
@@ -738,9 +735,6 @@ noncomputable def resEquiv {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V �
     {U U' : V.Opens} (h : U = U') : F.obj U' ≃ₗ[R] F.obj U :=
   LinearEquiv.ofLinear (F.res h.le) (F.res h.ge) (by rw [← F.res_comp]; exact F.res_refl U)
     (by rw [← F.res_comp]; exact F.res_refl U')
-
-theorem resEquiv_apply {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} (F : OModulePresheaf π)
-    {U U' : V.Opens} (h : U = U') (x : F.obj U') : resEquiv F h x = F.res h.le x := rfl
 
 end L4Strip
 

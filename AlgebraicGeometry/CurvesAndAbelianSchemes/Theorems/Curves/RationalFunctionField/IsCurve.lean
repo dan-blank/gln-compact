@@ -187,7 +187,7 @@ theorem le_exp_neg_one_of_lt_one {x : ℤᵐ⁰} (hx : x < 1) : x ≤ exp (-1 : 
     omega
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_mul exists_unit_mul_zpow ofHeightOneSpectrum FiniteResidue.finite toValuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff"
+p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_mul exists_unit_mul_zpow ofHeightOneSpectrum FiniteResidue.finite toValuationSubring mem_maximalIdeal_iff_adicValuation_lt_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
@@ -446,7 +446,7 @@ p2m_export "AlgebraicCurve" "IsCurveOver Place Place.deg Divisor Divisor.degree 
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_mul exists_unit_mul_zpow ofHeightOneSpectrum FiniteResidue.finite toValuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff"
+p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_mul exists_unit_mul_zpow ofHeightOneSpectrum FiniteResidue.finite toValuationSubring mem_maximalIdeal_iff_adicValuation_lt_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff"
 p2m_open "AlgebraicCurve.Place"
 
 section DegPos
@@ -456,14 +456,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 theorem finiteResidue_of_deg_pos (h : 0 < v.deg) : v.FiniteResidue :=
   ⟨Module.finite_of_finrank_pos h⟩
 
-private theorem _root_.AlgebraicCurve.Place.deg_pos [v.FiniteResidue] : 0 < v.deg := by
-  have : Module.Finite K v.ResidueField := FiniteResidue.finite
-  exact Module.finrank_pos
-
-p2m_export "AlgebraicCurve.Place" "deg_pos"
-
-theorem deg_ne_zero [v.FiniteResidue] : v.deg ≠ 0 :=
-  v.deg_pos.ne'
 
 end DegPos
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve"

@@ -30,8 +30,6 @@ theorem moduleRes_moduleRes (M : X.Modules) {W₁ W₂ W₃ : X.Opens} (h₁ : W
     FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback.res M h₁ (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback.res M h₂ x) = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback.res M (h₁.trans h₂) x :=
   _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj_monoidalV2.S1Sketch.moduleRes_moduleRes M h₁ h₂ x
 
-theorem moduleRes_proof_irrel (M : X.Modules) {W₁ W₂ : X.Opens} (h h' : W₁ ≤ W₂) (x : Γ(M, W₂)) : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback.res M h x = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback.res M h' x := rfl
-
 theorem moduleRes_refl (M : X.Modules) {W : X.Opens} (h : W ≤ W) (x : Γ(M, W)) : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback.res M h x = x :=
   _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj_monoidalV2.S1Sketch.moduleRes_refl M h x
 
@@ -46,14 +44,6 @@ theorem rM_add (M : X.Modules) {W W' : X.Opens} (h : W ≤ W') (x y : Γ(M, W'))
 theorem moduleRes_bijective_of_ge (M : X.Modules) {W W' : X.Opens} (h : W ≤ W') (h' : W' ≤ W) :
     Function.Bijective (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback.res M h) :=
   _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj_monoidalV2.S1Sketch.moduleRes_bijective_of_ge M h h'
-
-theorem restrictionMap_restrictionMap {W₁ W₂ W₃ : X.Opens} (h₁ : W₁ ≤ W₂) (h₂ : W₂ ≤ W₃) (a : Γ(X, W₃)) :
-    rO h₁ (rO h₂ a) = rO (h₁.trans h₂) a := by
-  show (X.presheaf.map _ ≫ X.presheaf.map _) a = _
-  rw [← X.presheaf.map_comp]
-  rfl
-
-theorem restrictionMap_irrel {W₁ W₂ : X.Opens} (h h' : W₁ ≤ W₂) (a : Γ(X, W₂)) : rO h a = rO h' a := rfl
 
 open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj_monoidalV2.S1Sketch (coef)
 theorem coef_smul {U V : X.Opens} {s : Γ(M, U)} (hs : IsFrameOn s V) {W : X.Opens} (hWU : W ≤ U) (hWV : W ≤ V)

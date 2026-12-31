@@ -71,21 +71,6 @@ theorem aliveDown_aliveι {a b : ℕ} (h : a ≤ b) :
       rw [e1, e2, Category.assoc, ih, ← Category.assoc, e3]
       simp only [Category.assoc]
 
-theorem aliveDown_succ {a b : ℕ} (h : a ≤ b) :
-    S.resolutionDef10 (h.trans (Nat.le_succ b)) = S.resolutionDef14 b ≫ S.resolutionDef10 h := by
-  simp [resolutionDef10, Nat.leRec_succ, h]
-
-theorem aliveDown_trans {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
-    S.resolutionDef10 hbc ≫ S.resolutionDef10 hab = S.resolutionDef10 (hab.trans hbc) := by
-  induction c, hbc using Nat.le_induction with
-  | base =>
-      exact (congrArg
-        (fun f : S.resolutionDef17 b ⟶ S.resolutionDef17 b => f ≫ S.resolutionDef10 hab)
-        (S.aliveDown_self b)).trans (Category.id_comp _)
-  | succ n hbn ih =>
-      rw [aliveDown_succ_of_le S hbn, aliveDown_succ_of_le S (hab.trans hbn),
-        Category.assoc, ih]
-
 private theorem exists_iso_coprod_of_isInitial {A B : Scheme.{u}} (hB : IsInitial B) :
     ∃ u : A ≅ A ⨿ B, u.hom = (coprod.inl : A ⟶ A ⨿ B) := by
   refine ⟨⟨(coprod.inl : A ⟶ A ⨿ B), coprod.desc (𝟙 A) (hB.to A),
@@ -142,12 +127,6 @@ theorem aliveIsoZero_hom_emb :
     S.resolutionDef12.hom ≫ S.emb = S.resolutionDef21 0 ≫ S.ambientSeq.isoZero.hom :=
   S.exists_aliveIsoZero.choose_spec
 
-theorem aliveIsoZero_inv_aliveι :
-    S.resolutionDef12.inv ≫ S.resolutionDef21 0 = S.emb ≫ S.ambientSeq.isoZero.inv := by
-  have h : S.resolutionDef12.hom ≫ S.emb = S.resolutionDef21 0 ≫ S.ambientSeq.isoZero.hom :=
-    S.aliveIsoZero_hom_emb
-  rw [Iso.inv_comp_eq, ← Category.assoc, h, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-
 theorem totalIsoZero_inv_eq :
     S.totalIsoZero.inv =
       S.resolutionDef12.inv ≫ (coprod.inl : S.resolutionDef17 0 ⟶ S.totalSpace 0) := by
@@ -181,35 +160,8 @@ theorem aliveStruct_emb (i : ℕ) :
   rw [h1, Category.assoc, S.aliveIsoZero_hom_emb, ← Category.assoc,
     S.aliveDown_aliveι (Nat.zero_le i), Category.assoc, h2]
 
-theorem aliveStruct_zero : S.resolutionDef19 0 = S.resolutionDef12.hom := by
-  have h : S.resolutionDef10 (Nat.zero_le 0) = 𝟙 (S.resolutionDef17 0) := S.aliveDown_self 0
-  show S.resolutionDef10 (Nat.zero_le 0) ≫ S.resolutionDef12.hom = S.resolutionDef12.hom
-  rw [h, Category.id_comp]
-
-theorem aliveStruct_succ (i : ℕ) :
-    S.resolutionDef19 (i + 1) = S.resolutionDef14 i ≫ S.resolutionDef19 i := by
-  have h : S.resolutionDef10 (Nat.zero_le (i + 1)) = S.resolutionDef14 i ≫ S.resolutionDef10 (Nat.zero_le i) :=
-    aliveDown_succ_of_le S (Nat.zero_le i)
-  show S.resolutionDef10 (Nat.zero_le (i + 1)) ≫ S.resolutionDef12.hom
-      = S.resolutionDef14 i ≫ (S.resolutionDef10 (Nat.zero_le i) ≫ S.resolutionDef12.hom)
-  rw [h, Category.assoc]
-
-theorem aliveDown_aliveStruct {a b : ℕ} (h : a ≤ b) :
-    S.resolutionDef10 h ≫ S.resolutionDef19 a = S.resolutionDef19 b := by
-  calc S.resolutionDef10 h ≫ S.resolutionDef19 a
-      = (S.resolutionDef10 h ≫ S.resolutionDef10 (Nat.zero_le a)) ≫ S.resolutionDef12.hom :=
-        (Category.assoc _ _ _).symm
-    _ = S.resolutionDef10 (Nat.zero_le b) ≫ S.resolutionDef12.hom :=
-        congrArg (fun t : S.resolutionDef17 b ⟶ S.resolutionDef17 0 => t ≫ S.resolutionDef12.hom)
-          (S.aliveDown_trans (Nat.zero_le a) h)
-    _ = S.resolutionDef19 b := rfl
-
 def frozenTotalInl (i : ℕ) : S.frozenTotal i ⟶ S.frozenTotal (i + 1) :=
   (coprod.inl : S.frozenTotal i ⟶ S.frozenTotal i ⨿ S.frozenScheme i)
-
-theorem frozenTotalInl_eq (i : ℕ) :
-    S.frozenTotalInl i = (coprod.inl : S.frozenTotal i ⟶ S.frozenTotal i ⨿ S.frozenScheme i) :=
-  rfl
 
 theorem frozenTotalInl_inr_transition (i : ℕ) :
     S.frozenTotalInl i ≫ (coprod.inr : S.frozenTotal (i + 1) ⟶ S.totalSpace (i + 1)) ≫
@@ -330,17 +282,6 @@ private theorem totalDown_succ_of_le (T : ChartSetup k Y pY) {a b : ℕ} (h : a 
     {h' : a ≤ b + 1} :
     T.totalDown h' = T.transition b ≫ T.totalDown h := by
   exact Nat.leRec_succ ..
-
-theorem totalDown_trans {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
-    S.totalDown hbc ≫ S.totalDown hab = S.totalDown (hab.trans hbc) := by
-  induction c, hbc using Nat.le_induction with
-  | base =>
-      exact (congrArg
-        (fun f : S.totalSpace b ⟶ S.totalSpace b => f ≫ S.totalDown hab)
-        (S.totalDown_self b)).trans (Category.id_comp _)
-  | succ n hbn ih =>
-      rw [totalDown_succ_of_le S hbn, totalDown_succ_of_le S (hab.trans hbn),
-        Category.assoc, ih]
 
 theorem inl_totalDown {a b : ℕ} (h : a ≤ b) :
     (coprod.inl : S.resolutionDef17 b ⟶ S.totalSpace b) ≫ S.totalDown h =

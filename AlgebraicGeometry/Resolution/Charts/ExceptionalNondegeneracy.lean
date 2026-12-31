@@ -21,12 +21,6 @@ noncomputable section
 
 namespace Hironaka
 
-theorem closure_eq_of_maximal_irreducible {X : Scheme.{u}} {C S : Set X}
-    (hC : IsIrreducible C) (hCS : C ⊆ S)
-    (hmax : ∀ T : Set X, IsIrreducible T → T ⊆ S → C ⊆ T → T = C)
-    (hS : IsClosed S) : closure C = C :=
-  hmax (closure C) hC.closure (hS.closure_subset_iff.mpr hCS) subset_closure
-
 theorem isClosed_of_maximal_irreducible {X : Scheme.{u}} {C S : Set X}
     (hC : IsIrreducible C) (hCS : C ⊆ S)
     (hmax : ∀ T : Set X, IsIrreducible T → T ⊆ S → C ⊆ T → T = C)

@@ -271,8 +271,6 @@ section Main
 variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (t : X ⟶ Spec (CommRingCat.of k))
     [GrpObj (Over.mk t)] [IsCommMonObj (Over.mk t)] (L : X.Modules)
 
-abbrev A : Over (Spec (CommRingCat.of k)) := Over.mk t
-
 open FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_pullback_mul_mul_tensor_iso_tensor_pullback_one_of_commRing.TheoremOfCubeClasses (pullbackClass₂)
 noncomputable abbrev Λ {T : Over (Spec (CommRingCat.of k))} (g : T ⟶ Over.mk t) : Skeleton T.left.Modules :=
   pullbackClass₂ g.left L

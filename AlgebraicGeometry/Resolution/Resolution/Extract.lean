@@ -250,8 +250,6 @@ theorem totalIsoZero_spec :
 def totalTower : ℕᵒᵖ ⥤ Scheme.{u} :=
   (Functor.ofSequence (fun i => (S.transition i).op)).leftOp
 
-theorem totalTower_obj (i : ℕ) : S.totalTower.obj (Opposite.op i) = S.totalSpace i := rfl
-
 theorem totalTower_map_succ (i : ℕ) :
     S.totalTower.map (homOfLE (Nat.le_succ i)).op = S.transition i := by
   show ((Functor.ofSequence fun j => (S.transition j).op).map (homOfLE (Nat.le_succ i))).unop
@@ -272,8 +270,6 @@ def rawSeq (h : S.IsExtractionBlowup) : BlowupSeq Y where
 @[simp] theorem rawSeq_length (h : S.IsExtractionBlowup) : (S.rawSeq h).length = S.len := rfl
 
 @[simp] theorem rawSeq_tower (h : S.IsExtractionBlowup) : (S.rawSeq h).tower = S.totalTower := rfl
-
-theorem rawSeq_isoZero (h : S.IsExtractionBlowup) : (S.rawSeq h).isoZero = S.totalIsoZero := rfl
 
 @[simp] theorem rawSeq_center (h : S.IsExtractionBlowup) (i : ℕ) :
     (S.rawSeq h).center i = S.totalCenter i := rfl

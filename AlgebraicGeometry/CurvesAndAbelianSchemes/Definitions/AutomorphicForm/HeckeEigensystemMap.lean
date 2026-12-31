@@ -29,14 +29,6 @@ theorem map_id (Φ : HeckeEigensystem F R) : Φ.map (RingHom.id R) = Φ := rfl
 theorem map_map {T : Type*} [CommRing T] (ι : R →+* S) (κ : S →+* T)
     (Φ : HeckeEigensystem F R) : (Φ.map ι).map κ = Φ.map (κ.comp ι) := rfl
 
-theorem map_twist (ι : R →+* S) (Φ : HeckeEigensystem F R)
-    (χ : HeightOneSpectrum (𝓞 F) → R) :
-    (Φ.twist χ).map ι = (Φ.map ι).twist fun v => ι (χ v) := by
-  simp only [map, twist]
-  congr 1 <;> funext v
-  · exact map_mul ι (χ v) (Φ.a v)
-  · rw [map_mul, map_pow]
-
 theorem AgreesAwayFromFinite.map {Φ Φ' : HeckeEigensystem F R}
     (h : AgreesAwayFromFinite Φ Φ') (ι : R →+* S) :
     AgreesAwayFromFinite (Φ.map ι) (Φ'.map ι) := by

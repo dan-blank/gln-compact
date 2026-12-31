@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.WeakApproximationFinset
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.StrictUltrametricEquality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.Negation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.RiemannStrongApproximation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
@@ -27,7 +26,7 @@ p2m_export "AlgebraicCurve" "Place Place.adicValuation_le_exp_iff Place.exists_f
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "adicValuation ord ord_zero ord_one ord_mul ord_inv ord_zpow adicValuation_le_exp_iff exists_forall_ord_eq_finset ord_add_eq_of_lt min_ord_le_ord_add ord_neg"
+p2m_export "AlgebraicCurve.Place" "adicValuation ord ord_zero ord_one ord_mul ord_inv ord_zpow adicValuation_le_exp_iff exists_forall_ord_eq_finset ord_add_eq_of_lt min_ord_le_ord_add"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)

@@ -17,9 +17,9 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom QuasiCompact Spec Spec.map Scheme QuasiCompact.compactSpace_of_compactSpace Scheme.Modules.pullbackCongr IsAffineOpen isCompact_iff_finite_and_eq_biUnion_affineOpens Scheme.Modules QuasiSeparated Scheme.Modules.map_smul quasiSeparated_iff_quasiSeparatedSpace Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom Scheme.TwoAffineOpenCover.restrictAlgHom exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen Scheme.Hom.appInf Scheme.Hom.appInf_apply Scheme.Hom.preimage_mono_inf"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom QuasiCompact Spec Spec.map Scheme QuasiCompact.compactSpace_of_compactSpace Scheme.Modules.pullbackCongr IsAffineOpen isCompact_iff_finite_and_eq_biUnion_affineOpens Scheme.Modules QuasiSeparated Scheme.Modules.map_smul quasiSeparated_iff_quasiSeparatedSpace Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom Scheme.TwoAffineOpenCover.restrictAlgHom exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen Scheme.Hom.appInf Scheme.Hom.preimage_mono_inf"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ affineOpens Hom.comp_app Modules.pullbackCongr isBasis_affineOpens Modules Opens Modules.map_smul restrict Modules.pullbackComp Modules.IsInvertible Modules.pullbackLocalSection TwoAffineOpenCover TwoAffineOpenCover.algebraOfHom TwoAffineOpenCover.restrictAlgHom Hom.appInf Hom.appInf_apply Hom.preimage_mono_inf"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ affineOpens Hom.comp_app Modules.pullbackCongr isBasis_affineOpens Modules Opens Modules.map_smul restrict Modules.pullbackComp Modules.IsInvertible Modules.pullbackLocalSection TwoAffineOpenCover TwoAffineOpenCover.algebraOfHom TwoAffineOpenCover.restrictAlgHom Hom.appInf Hom.preimage_mono_inf"
 namespace Modules
 p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul Hom.mapPresheaf pullback presheaf Hom.comp_app Hom Hom.id_app pullbackCongr restrict map_smul pullbackComp IsInvertible IsFrameOn tensor pullbackLocalSection pullbackLocalSection_smul map_homOfLE_pullbackLocalSection exists_iso_app_eq_of_iSup_eq_top_of_forall_smul_eq exists_isFrameOn_of_pullback_iso_unit"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
@@ -39,10 +39,6 @@ private def _root_.AlgebraicGeometry.Scheme.Hom.appInf {Y : Scheme.{u}} (π : Y 
   π.app (V ⊓ W)
 
 p2m_alias "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_nonempty_iso_pullback_of_nonempty_iso_pullback_of_isDirectLimit.AlgebraicGeometry.Scheme.Hom.appInf" "AlgebraicGeometry.Scheme.Hom.appInf"
-private lemma _root_.AlgebraicGeometry.Scheme.Hom.appInf_apply {Y : Scheme.{u}} (π : Y ⟶ X) (V W : X.Opens) (t : Γ(X, V ⊓ W)) :
-    π.appInf V W t = π.app (V ⊓ W) t := rfl
-
-p2m_alias "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_nonempty_iso_pullback_of_nonempty_iso_pullback_of_isDirectLimit.AlgebraicGeometry.Scheme.Hom.appInf_apply" "AlgebraicGeometry.Scheme.Hom.appInf_apply"
 
 
 namespace IsFrameOn p2m_export "AlgebraicGeometry.Scheme.Modules.IsFrameOn" "mono map existsUnique pullbackLocalSection" end IsFrameOn

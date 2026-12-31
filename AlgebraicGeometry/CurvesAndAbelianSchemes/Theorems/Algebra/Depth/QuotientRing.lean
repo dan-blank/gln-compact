@@ -20,11 +20,6 @@ noncomputable section
 scoped instance instSubsingletonQuotientOfSubsingleton [Subsingleton M] (N : Submodule R M) : Subsingleton (M ⧸ N) :=
   Function.Surjective.subsingleton N.mkQ_surjective
 
-@[stacks 00LK]
-lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
-    .some (Module.depth R M) ≤ Order.krullDim (Module.support R M) :=
-  _root_.FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.Module.depth_le_krullDim_support R M
-
 end
 
 p2m_open "IsLocalRing Module.IsLocalRing PowerSeries FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.RingTheory"
@@ -62,8 +57,6 @@ namespace IsCohenMacaulayOfDim
 open IsCohenMacaulayOfDim
 
 variable {R} {d : ℕ}
-
-lemma ringKrullDim_eq (h : IsCohenMacaulayOfDim R d) : ringKrullDim R = d := h.1
 
 lemma depth_eq (h : IsCohenMacaulayOfDim R d) : Module.depth R R = d := h.2
 
@@ -127,15 +120,6 @@ p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsA
 
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
-theorem IsLocalRing.IsCohenMacaulayOfDim.exists_isSMulRegular_and_isSMulRegular
-    {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {d : ℕ}
-    (hCM : IsCohenMacaulayOfDim R d)
-    (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (hd : 0 < d) (hM : 0 < Module.depth R M) :
-    ∃ x ∈ maximalIdeal R,
-      x ∉ (maximalIdeal R) ^ 2 ∧ IsSMulRegular R x ∧ IsSMulRegular M x :=
-  _root_.FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.IsLocalRing.IsCohenMacaulayOfDim.exists_isSMulRegular_and_isSMulRegular hCM M hd hM
-
 open FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia (IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_isDiscreteValuationRing)
 example (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
     ∃ x ∈ maximalIdeal 𝓞,
@@ -148,26 +132,6 @@ p2m_open "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndIner
 
 noncomputable section
 
-namespace Module
-open Module
-
-universe u
-
-variable {R : Type*} [CommRing R] [IsLocalRing R]
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-end Module
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 section DepthExamples
@@ -241,12 +205,6 @@ p2m_open "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndIner
 
 namespace IsCohenMacaulayOfDim
 open IsCohenMacaulayOfDim
-
-theorem ringKrullDim_quotient_eq_of_mem_associatedPrimes {d : ℕ}
-    (hCM : IsCohenMacaulayOfDim R d) {p : Ideal R}
-    (hp : p ∈ associatedPrimes R R) :
-    ringKrullDim (R ⧸ p) = ringKrullDim R :=
-  _root_.FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.IsLocalRing.IsCohenMacaulayOfDim.ringKrullDim_quotient_eq_of_mem_associatedPrimes hCM hp
 
 theorem mem_minimalPrimes_of_mem_associatedPrimes {d : ℕ}
     (hCM : IsCohenMacaulayOfDim R d) {p : Ideal R}

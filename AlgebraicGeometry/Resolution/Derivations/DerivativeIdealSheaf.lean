@@ -249,16 +249,4 @@ theorem le_derivIdealSheafIter (k : Type u) [CommRing k] [IsNoetherianRing k] {X
     rw [derivIdealSheafIter_succ]
     exact le_trans ih (le_derivIdealSheaf k p (derivIdealSheafIter k p n I))
 
-theorem derivIdealSheafIter_mono (k : Type u) [CommRing k] [IsNoetherianRing k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p] (r : ℕ) :
-    Monotone (derivIdealSheafIter k p r) := by
-  induction r with
-  | zero =>
-    intro I J h
-    exact h
-  | succ n ih =>
-    intro I J h
-    rw [derivIdealSheafIter_succ, derivIdealSheafIter_succ]
-    exact derivIdealSheaf_mono k p (ih h)
-
 end Hironaka

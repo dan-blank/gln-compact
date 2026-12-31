@@ -1229,9 +1229,6 @@ open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite
 def ActionImageOpen [UniversallyOpen (amap L i j)] : G.Opens :=
   (amap L i j).isOpenMap.functor.obj (NV (f := f) i j V)
 
-theorem coe_actionImageOpen [UniversallyOpen (amap L i j)] :
-    (ActionImageOpen L i j V : Set ↥G) = (amap L i j).base '' ((pullback.snd (i ≫ f) (j ≫ f)).base ⁻¹' (V : Set ↥S)) := rfl
-
 theorem le_preimage_actionImageOpen [UniversallyOpen (amap L i j)] : NV (f := f) i j V ≤ amap L i j ⁻¹ᵁ ActionImageOpen L i j V :=
   fun x hx => Set.mem_image_of_mem _ hx
 

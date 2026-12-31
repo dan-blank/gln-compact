@@ -80,10 +80,6 @@ theorem map_coef' (h : IsFrameOn M s V) (ι : W ⟶ V) (m : Γ(M, V)) :
   symm
   rw [coef_eq_iff, ← resTop_map' ι, ← Modules.map_smul, coef_smul]
 
-theorem map_coef (h : IsFrameOn M s V) (hWV : W ≤ V) (m : Γ(M, V)) :
-    X.presheaf.map (homOfLE hWV).op (h.coef m) = (h.mono hWV).coef (M.presheaf.map (homOfLE hWV).op m) :=
-  h.map_coef' (homOfLE hWV) m
-
 theorem of_eq_unit_smul (hs : IsFrameOn M s V) (u : Γ(X, V)) (hu : IsUnit u)
     (ht : resTop M t V = u • resTop M s V) : IsFrameOn M t V := by
   intro V' hV'

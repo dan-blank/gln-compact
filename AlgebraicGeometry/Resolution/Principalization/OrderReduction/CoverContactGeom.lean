@@ -97,10 +97,6 @@ instance instIsClosedImmersionStarι (i : (MaxContactStep.coverData T hv).idx) :
   Hironaka.isClosedImmersion_sigmaι
     (fun j : (MaxContactStep.coverData T hv).idx => StarCover.coverPiece T hv j) i
 
-theorem isClosedImmersion_starι (i : (MaxContactStep.coverData T hv).idx) :
-    IsClosedImmersion (StarCover.starι T hv i) :=
-  instIsClosedImmersionStarι T hv i
-
 theorem quasiCompact_starι (i : (MaxContactStep.coverData T hv).idx) :
     QuasiCompact (StarCover.starι T hv i) :=
   Hironaka.quasiCompact_sigmaι
@@ -143,16 +139,6 @@ theorem comap_coverContact_starι (i : (MaxContactStep.coverData T hv).idx) :
     · rw [ker_starι_comap_other T hv h.symm]
       exact le_top
   exact key
-
-theorem restrictIdeal_coverContact_starOpen (i : (MaxContactStep.coverData T hv).idx) :
-    restrictIdeal (X := (MaxContactStep.coverTriple T hv).scheme)
-        (MaxContactStep.coverContact T hv) (StarCover.starOpen T hv i) =
-      ((MaxContactStep.coverData T hv).localIdeal i).comap (StarCover.starIso T hv i).inv := by
-  rw [StarCover.restrictIdeal_starOpen T hv i (MaxContactStep.coverContact T hv)]
-  exact congrArg
-    (fun J : (StarCover.coverPiece T hv i).IdealSheafData =>
-      J.comap (StarCover.starIso T hv i).inv)
-    (comap_coverContact_starι T hv i)
 
 theorem coverContact_isAdmissible
     [AlgebraicGeometry.LocallyOfFiniteType (MaxContactStep.coverTriple T hv).structMap]

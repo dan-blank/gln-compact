@@ -128,20 +128,6 @@ theorem polyKaehlerBasis_mapBaseChange (i : ι) :
   have h2 : coord k ι S i = algebraMap (MvPolynomial ι k) S (MvPolynomial.X i) := rfl
   rw [h, KaehlerDifferential.mapBaseChange_tmul, one_smul, KaehlerDifferential.map_D, h2]
 
-theorem mapBaseChange_surjective
-    (h : Submodule.span S
-        (Set.range fun i : ι => KaehlerDifferential.D k S (coord k ι S i)) = ⊤) :
-    Function.Surjective (KaehlerDifferential.mapBaseChange k (MvPolynomial ι k) S) := by
-  have hrange :
-      LinearMap.range (KaehlerDifferential.mapBaseChange k (MvPolynomial ι k) S) = ⊤ := by
-    rw [eq_top_iff, ← h, Submodule.span_le]
-    rintro _ ⟨i, rfl⟩
-    refine SetLike.mem_coe.mpr (LinearMap.mem_range.mpr
-      ⟨(1 : S) ⊗ₜ[MvPolynomial ι k]
-          KaehlerDifferential.D k (MvPolynomial ι k) (MvPolynomial.X i), ?_⟩)
-    simp [coord, KaehlerDifferential.mapBaseChange_tmul, KaehlerDifferential.map_D]
-  exact LinearMap.range_eq_top.mp hrange
-
 theorem formallyUnramified_of_mapBaseChange_surjective
     (h : Function.Surjective (KaehlerDifferential.mapBaseChange k (MvPolynomial ι k) S)) :
     Algebra.FormallyUnramified (MvPolynomial ι k) S := by
@@ -166,12 +152,6 @@ theorem formallyUnramified_of_mapBaseChange_surjective
     | add a b _ _ ha hb => rw [ha, hb, add_zero]
     | smul c a _ ha => rw [ha, smul_zero]
   exact Algebra.FormallyUnramified.mk ⟨fun a b => by rw [key a, key b]⟩
-
-theorem formallyUnramified_of_span_eq_top
-    (h : Submodule.span S
-        (Set.range fun i : ι => KaehlerDifferential.D k S (coord k ι S i)) = ⊤) :
-    Algebra.FormallyUnramified (MvPolynomial ι k) S :=
-  formallyUnramified_of_mapBaseChange_surjective k ι S (mapBaseChange_surjective k ι S h)
 
 theorem mapBaseChange_bijective_of_basis
     (b : Module.Basis ι S (KaehlerDifferential k S))
@@ -221,22 +201,6 @@ theorem formallyEtale_of_basis [Algebra.FormallySmooth k S]
   · infer_instance
   · infer_instance
 
-theorem etale_of_basis [Finite ι] [Algebra.Smooth k S]
-    (b : Module.Basis ι S (KaehlerDifferential k S))
-    (hb : ∀ i : ι, b i = KaehlerDifferential.D k S (coord k ι S i)) :
-    Algebra.Etale (MvPolynomial ι k) S := by
-  obtain ⟨hfs, hfp⟩ := (inferInstance : Algebra.Smooth k S)
-  have hfs' : Algebra.FormallySmooth k S := hfs
-  have hfp' : Algebra.FinitePresentation k S := hfp
-  have hft : Algebra.FiniteType k (MvPolynomial ι k) := by
-    have := Fintype.ofFinite ι
-    infer_instance
-  have hfe : Algebra.FormallyEtale (MvPolynomial ι k) S :=
-    formallyEtale_of_basis k ι S b hb
-  have hfpS : Algebra.FinitePresentation (MvPolynomial ι k) S := by
-    apply Algebra.FinitePresentation.of_restrict_scalars_finitePresentation (R := k)
-  exact ⟨hfe, hfpS⟩
-
 end Poly
 
 section Det
@@ -278,13 +242,6 @@ theorem formallyEtale_of_isUnit_det [Algebra.FormallySmooth k S]
     (h : IsUnit (b.det fun i : ι => KaehlerDifferential.D k S (coord k ι S i))) :
     Algebra.FormallyEtale (MvPolynomial ι k) S :=
   formallyEtale_of_basis k ι S (coordBasis k ι S b h) (coordBasis_apply k ι S b h)
-
-theorem etale_of_isUnit_det [Algebra.Smooth k S]
-    (b : Module.Basis ι S (KaehlerDifferential k S))
-    (h : IsUnit (b.det fun i : ι => KaehlerDifferential.D k S (coord k ι S i))) :
-    Algebra.Etale (MvPolynomial ι k) S := by
-  have hfin : Finite ι := inferInstance
-  exact etale_of_basis k ι S (coordBasis k ι S b h) (coordBasis_apply k ι S b h)
 
 end Det
 

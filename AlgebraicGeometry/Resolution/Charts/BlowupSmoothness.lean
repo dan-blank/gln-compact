@@ -85,14 +85,4 @@ theorem smooth_comp_of_isBlowup [Smooth p] (hZ : CoordinatesDef1 p Z E) (hπ : I
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨x, hU x⟩
   exact smooth_of_iSup_eq_top (π ≫ p) U hUtop hsm
 
-theorem isSmoothDivisor_exceptionalIdeal_nil
-    (hZ : CoordinatesDef1 p Z ([] : List X.IdealSheafData)) (hπ : IsBlowup π Z) :
-    IsSmoothDivisor (π ≫ p) (exceptionalIdeal π Z) :=
-  isSmoothDivisor_exceptionalIdeal hZ hπ
-
-theorem smooth_comp_of_isBlowup_nil [Smooth p]
-    (hZ : CoordinatesDef1 p Z ([] : List X.IdealSheafData)) (hπ : IsBlowup π Z) :
-    Smooth (π ≫ p) :=
-  smooth_comp_of_isBlowup hZ hπ
-
 end Hironaka

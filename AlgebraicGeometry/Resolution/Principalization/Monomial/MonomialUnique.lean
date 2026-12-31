@@ -69,13 +69,6 @@ def IsMonomialOnOpen (E : List X.IdealSheafData) (M : X.IdealSheafData) (U : X.O
   restrictIdeal M U =
     ((List.finRange E.length).map (fun j => restrictIdeal (E.get j) U ^ a j)).prod
 
-theorem isMonomialOnOpen_iff (E : List X.IdealSheafData) (M : X.IdealSheafData) (U : X.Opens)
-    (a : Fin E.length → ℕ) :
-    IsMonomialOnOpen E M U a ↔
-      restrictIdeal M U =
-        ((List.finRange E.length).map (fun j => restrictIdeal (E.get j) U ^ a j)).prod :=
-  Iff.rfl
-
 private theorem ideal_map_listProd_eq {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (L : List (Ideal R)) :
     Ideal.map f L.prod = (L.map (fun I => Ideal.map f I)).prod :=
@@ -246,78 +239,6 @@ private theorem ideal_listProd_le_pow_add {R : Type*} [CommRing R] (m : Ideal R)
   refine le_trans (ideal_listProd_le_mul_of_ne L i j hi hj hij) ?_
   rw [pow_add]
   exact Ideal.mul_mono hbi hcj
-
-theorem orderAlongComponent_eq_zero_of_genericPoint_mem {k : Type u} [Field k]
-    [TopologicalSpace.NoetherianSpace ↥X] [IsLocallyNoetherian X]
-    (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
-    (E : List X.IdealSheafData) (hE : CoordinatesDef2 p E) {I : X.IdealSheafData}
-    (hI : NonzeroOnComponents I) {D D' : X.IdealSheafData} (hD : D ∈ E) (hD' : D' ∈ E)
-    (hne : D ≠ D') {C C' : Set X} (hC : IsDivisorComponent D C)
-    (hC' : IsDivisorComponent D' C') (hmem : hC.isIrreducible.genericPoint ∈ C') :
-    orderAlongComponent I hC'.isIrreducible = 0 := by
-  have hlocD : IsLocalCoordDivisor p D := monomial_lemma3 p E hE D hD
-  have hlocD' : IsLocalCoordDivisor p D' := monomial_lemma3 p E hE D' hD'
-  have hmemD : stalkIdeal (memberPart I D) hC.isIrreducible.genericPoint =
-      stalkIdeal D hC.isIrreducible.genericPoint ^ orderAlongComponent I hC.isIrreducible :=
-    stalkIdeal_memberPart_of_mem p I hlocD hC hC.genericPoint_mem
-  have hmemD' : stalkIdeal (memberPart I D') hC.isIrreducible.genericPoint =
-      stalkIdeal D' hC.isIrreducible.genericPoint ^ orderAlongComponent I hC'.isIrreducible :=
-    stalkIdeal_memberPart_of_mem p I hlocD' hC' hmem
-  have hDle : stalkIdeal D hC.isIrreducible.genericPoint ≤
-      IsLocalRing.maximalIdeal (X.presheaf.stalk hC.isIrreducible.genericPoint) :=
-    (mem_support_iff_stalkIdeal_le_maximalIdeal D hC.isIrreducible.genericPoint).mp
-      hC.genericPoint_mem_support
-  have hD'le : stalkIdeal D' hC.isIrreducible.genericPoint ≤
-      IsLocalRing.maximalIdeal (X.presheaf.stalk hC.isIrreducible.genericPoint) :=
-    (mem_support_iff_stalkIdeal_le_maximalIdeal D' hC.isIrreducible.genericPoint).mp
-      (hC'.subset_support hmem)
-  have hbD : stalkIdeal (memberPart I D) hC.isIrreducible.genericPoint ≤
-      IsLocalRing.maximalIdeal (X.presheaf.stalk hC.isIrreducible.genericPoint) ^
-        orderAlongComponent I hC.isIrreducible := by
-    rw [hmemD]
-    exact Ideal.pow_right_mono hDle _
-  have hbD' : stalkIdeal (memberPart I D') hC.isIrreducible.genericPoint ≤
-      IsLocalRing.maximalIdeal (X.presheaf.stalk hC.isIrreducible.genericPoint) ^
-        orderAlongComponent I hC'.isIrreducible := by
-    rw [hmemD']
-    exact Ideal.pow_right_mono hD'le _
-  obtain ⟨i, hi, hEi⟩ := List.mem_iff_getElem.mp hD
-  obtain ⟨j, hj, hEj⟩ := List.mem_iff_getElem.mp hD'
-  have hij : i ≠ j := by
-    intro h
-    apply hne
-    subst h
-    exact hEi.symm.trans hEj
-  have hilen : i < (E.map (fun Dd => stalkIdeal (memberPart I Dd)
-      hC.isIrreducible.genericPoint)).length := by simpa using hi
-  have hjlen : j < (E.map (fun Dd => stalkIdeal (memberPart I Dd)
-      hC.isIrreducible.genericPoint)).length := by simpa using hj
-  have hgi : (E.map (fun Dd => stalkIdeal (memberPart I Dd)
-      hC.isIrreducible.genericPoint))[i]'hilen =
-      stalkIdeal (memberPart I D) hC.isIrreducible.genericPoint := by
-    simp [hEi]
-  have hgj : (E.map (fun Dd => stalkIdeal (memberPart I Dd)
-      hC.isIrreducible.genericPoint))[j]'hjlen =
-      stalkIdeal (memberPart I D') hC.isIrreducible.genericPoint := by
-    simp [hEj]
-  have hPle : stalkIdeal (monomialIdealPart E I) hC.isIrreducible.genericPoint ≤
-      IsLocalRing.maximalIdeal (X.presheaf.stalk hC.isIrreducible.genericPoint) ^
-        (orderAlongComponent I hC.isIrreducible + orderAlongComponent I hC'.isIrreducible) := by
-    rw [stalkIdeal_monomialIdealPart E I hC.isIrreducible.genericPoint]
-    refine ideal_listProd_le_pow_add _ _ i j hilen hjlen hij _ _ ?_ ?_
-    · rw [hgi]
-      exact hbD
-    · rw [hgj]
-      exact hbD'
-  have hord : ((orderAlongComponent I hC.isIrreducible +
-        orderAlongComponent I hC'.isIrreducible : ℕ) : ℕ∞) ≤
-      orderAt (monomialIdealPart E I) hC.isIrreducible.genericPoint :=
-    (le_orderAt_iff (monomialIdealPart E I) hC.isIrreducible.genericPoint
-      (orderAlongComponent I hC.isIrreducible + orderAlongComponent I hC'.isIrreducible)).mpr hPle
-  rw [orderAt_monomialIdealPart_genericPoint p E I hE hI hD hC] at hord
-  have hnat : orderAlongComponent I hC.isIrreducible + orderAlongComponent I hC'.isIrreducible ≤
-      orderAlongComponent I hC.isIrreducible := by exact_mod_cast hord
-  omega
 
 private theorem ideal_listProd_finRange_eq_single {R : Type*} [CommRing R] {n : ℕ}
     (f : Fin n → Ideal R) (j : Fin n) (h : ∀ l : Fin n, l ≠ j → f l = ⊤) :
@@ -516,16 +437,6 @@ theorem eq_monomialIdealPart {k : Type u} [Field k] [CharZero k]
   · exact (idealSheafData_le_iff_stalkIdeal_le (monomialIdealPart E I) M).mpr
       (fun x => le_of_eq (hstalk x).symm)
 
-theorem isEffectiveCartier_of_isMonomialSplitting {k : Type u} [Field k] [CharZero k]
-    [TopologicalSpace.NoetherianSpace ↥X] [IsLocallyNoetherian X]
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] [LocallyOfFiniteType p]
-    (E : List X.IdealSheafData) (hE : CoordinatesDef2 p E) {I M N : X.IdealSheafData}
-    (hI : NonzeroOnComponents I) (hsplit : IsMonomialSplitting E I M N) :
-    IsEffectiveCartier M := by
-  have h : M = monomialIdealPart E I := eq_monomialIdealPart p E hE hI hsplit
-  rw [h]
-  exact isEffectiveCartier_monomialIdealPart p E I hE
-
 theorem eq_nonMonomialIdealPart {k : Type u} [Field k] [CharZero k]
     [TopologicalSpace.NoetherianSpace ↥X] [IsLocallyNoetherian X]
     (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] [LocallyOfFiniteType p]
@@ -557,19 +468,6 @@ theorem isMonomialSplitting_unique {k : Type u} [Field k] [CharZero k]
       (eq_monomialIdealPart p E hE hI hsplit').symm,
     (eq_nonMonomialIdealPart p E hE hI hsplit).trans
       (eq_nonMonomialIdealPart p E hE hI hsplit').symm⟩
-
-theorem isMonomialSplitting_unique_prod {k : Type u} [Field k] [CharZero k]
-    [TopologicalSpace.NoetherianSpace ↥X] [IsLocallyNoetherian X]
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] [LocallyOfFiniteType p]
-    (E : List X.IdealSheafData) (hE : CoordinatesDef2 p E) {I M N M' N' : X.IdealSheafData}
-    (hI : NonzeroOnComponents I) (hsplit : IsMonomialSplitting E I M N)
-    (hsplit' : IsMonomialSplitting E I M' N') :
-    ((M, N) : X.IdealSheafData × X.IdealSheafData) = (M', N') := by
-  have hM : M = monomialIdealPart E I := eq_monomialIdealPart p E hE hI hsplit
-  have hM' : M' = monomialIdealPart E I := eq_monomialIdealPart p E hE hI hsplit'
-  have hN : N = nonMonomialIdealPart E I := eq_nonMonomialIdealPart p E hE hI hsplit
-  have hN' : N' = nonMonomialIdealPart E I := eq_nonMonomialIdealPart p E hE hI hsplit'
-  rw [hM, hM', hN, hN']
 
 end Hironaka
 

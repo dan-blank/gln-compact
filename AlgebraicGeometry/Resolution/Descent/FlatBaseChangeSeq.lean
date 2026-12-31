@@ -24,14 +24,6 @@ theorem down_refl_eq_id (s : BlowupSeq X) {i : ℕ} (h : i ≤ i) :
     s.down h = 𝟙 (s.obj i) := by
   rw [s.down_def, show ((homOfLE h).op : op i ⟶ op i) = 𝟙 (op i) from rfl, s.tower.map_id]
 
-theorem isoZero_inv_comp_structMap_zero (s : BlowupSeq X) :
-    s.isoZero.inv ≫ s.structMap 0 = 𝟙 X := by
-  rw [s.structMap_zero, s.isoZero.inv_hom_id]
-
-theorem structMap_zero_comp_isoZero_inv (s : BlowupSeq X) :
-    s.structMap 0 ≫ s.isoZero.inv = 𝟙 (s.obj 0) := by
-  rw [s.structMap_zero, s.isoZero.hom_inv_id]
-
 instance instIsIsoStructMapZero (s : BlowupSeq X) : IsIso (s.structMap 0) := by
   rw [s.structMap_zero]
   infer_instance

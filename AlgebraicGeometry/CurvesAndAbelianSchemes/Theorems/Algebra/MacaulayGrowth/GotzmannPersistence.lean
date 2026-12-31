@@ -22,12 +22,6 @@ attribute [local simp] FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_
 attribute [local simp] FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.degree_var
 
 open FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth (shift)
-theorem shift_mono (j : ℕ) {B B' : Finset (Fin (n + 1) →₀ ℕ)} (hB : B ⊆ B') :
-    shift n j B ⊆ shift n j B' := by
-  unfold shift; split_ifs
-  · exact Finset.map_subset_map.mpr hB
-  · exact Finset.Subset.refl _
-
 theorem MonW_succ {j : ℕ} (h : j < n + 1) (e : ℕ) :
     MonW n (j + 1) (e + 1) = MonW n j (e + 1) ∪ shift n j (MonW n (j + 1) e) :=
   _root_.FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.MonW_succ n h e

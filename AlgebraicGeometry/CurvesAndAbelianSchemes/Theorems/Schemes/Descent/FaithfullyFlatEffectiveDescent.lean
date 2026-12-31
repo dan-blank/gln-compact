@@ -160,34 +160,6 @@ end Main
 
 end FaithfullyFlatModuleDescent
 
-namespace CanonicalDescentDatum
-
-universe u v w
-
-variable {A : Type u} [CommRing A] (B : Type v) [CommRing B] [Algebra A B]
-
-structure IsDescentDatum {N : Type w} [AddCommGroup N] [Module B N] [Module A N]
-    [IsScalarTower A B N] (φ : N ⊗[A] B ≃ₗ[A] B ⊗[A] N) : Prop where
-  left : ∀ (b : B) (x : N ⊗[A] B), φ (b • x) = b • φ x
-  right : ∀ (b : B) (x : N ⊗[A] B),
-    φ ((LinearMap.mulLeft A b).lTensor N x) = (DistribSMul.toLinearMap A N b).lTensor B (φ x)
-  cocycle :
-    (φ : N ⊗[A] B →ₗ[A] B ⊗[A] N).lTensor B ∘ₗ (TensorProduct.assoc A B N B).toLinearMap ∘ₗ
-        (φ : N ⊗[A] B →ₗ[A] B ⊗[A] N).rTensor B =
-      (TensorProduct.comm A N B).toLinearMap.lTensor B ∘ₗ (TensorProduct.assoc A B N B).toLinearMap ∘ₗ
-        (φ : N ⊗[A] B →ₗ[A] B ⊗[A] N).rTensor B ∘ₗ (TensorProduct.assoc A N B B).symm.toLinearMap ∘ₗ
-        (TensorProduct.comm A B B).toLinearMap.lTensor N ∘ₗ (TensorProduct.assoc A N B B).toLinearMap
-
-variable (M₀ : Type w) [AddCommGroup M₀] [Module A M₀]
-
-noncomputable def canonical : (B ⊗[A] M₀) ⊗[A] B ≃ₗ[A] B ⊗[A] (B ⊗[A] M₀) :=
-  TensorProduct.assoc A B M₀ B ≪≫ₗ (TensorProduct.comm A M₀ B).lTensor B
-
-theorem canonical_tmul (b b' : B) (m : M₀) :
-    canonical (A := A) B M₀ ((b ⊗ₜ m) ⊗ₜ b') = b ⊗ₜ (b' ⊗ₜ m) := rfl
-
-end CanonicalDescentDatum
-
 universe u v w
 
 theorem _root_.Module.FaithfullyFlat.isBaseChange_eqLocus_of_descentDatum

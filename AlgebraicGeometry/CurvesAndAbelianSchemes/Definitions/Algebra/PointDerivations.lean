@@ -25,9 +25,6 @@ namespace PointDerivations
 variable {k : Type u} {A : Type v} [Field k] [CommRing A] [Algebra k A] {ev : A →+* k}
   {M : Type w} [AddCommGroup M] [Module k M] {M' : Type w'} [AddCommGroup M'] [Module k M']
 
-theorem mem_iff (D : A →ₗ[k] M) : D ∈ PointDerivations k A ev M ↔ ∀ a b : A, D (a * b) = ev a • D b + ev b • D a :=
-  Iff.rfl
-
 theorem apply_mul {D : A →ₗ[k] M} (hD : D ∈ PointDerivations k A ev M) (a b : A) :
     D (a * b) = ev a • D b + ev b • D a := hD a b
 
@@ -37,9 +34,6 @@ theorem apply_one {D : A →ₗ[k] M} (hD : D ∈ PointDerivations k A ev M) : D
 
   have h2 : D 1 + D 1 = D 1 + 0 := by rw [add_zero]; exact h.symm
   exact add_left_cancel h2
-
-theorem ev_smul (hev : ev.comp (algebraMap k A) = RingHom.id k) (c : k) (a : A) : ev (c • a) = c * ev a := by
-  rw [Algebra.smul_def, map_mul, ← RingHom.comp_apply, hev, RingHom.id_apply]
 
 def map (ev : A →+* k) (φ : M →ₗ[k] M') : ↥(PointDerivations k A ev M) →ₗ[k] ↥(PointDerivations k A ev M') where
   toFun D := ⟨φ.comp D.1, fun a b => by simp only [LinearMap.comp_apply, D.2 a b, map_add, map_smul]⟩

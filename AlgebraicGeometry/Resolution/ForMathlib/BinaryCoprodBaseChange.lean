@@ -77,18 +77,6 @@ private noncomputable def coprodInitialIsoRight (P : Scheme.{u}) : P ≅ P ⨿ (
 private theorem coprodInitialIsoRight_hom (P : Scheme.{u}) :
     (coprodInitialIsoRight P).hom = (coprod.inl : P ⟶ P ⨿ (⊥_ Scheme.{u})) := rfl
 
-private noncomputable def coprodInitialIsoLeft (P : Scheme.{u}) : P ≅ (⊥_ Scheme.{u}) ⨿ P where
-  hom := coprod.inr
-  inv := coprod.desc (initial.to P) (𝟙 P)
-  hom_inv_id := coprod.inr_desc (initial.to P) (𝟙 P)
-  inv_hom_id := by
-    apply coprod.hom_ext
-    · exact initial.hom_ext _ _
-    · rw [← Category.assoc, coprod.inr_desc, Category.id_comp, Category.comp_id]
-
-private theorem coprodInitialIsoLeft_hom (P : Scheme.{u}) :
-    (coprodInitialIsoLeft P).hom = (coprod.inr : P ⟶ (⊥_ Scheme.{u}) ⨿ P) := rfl
-
 private noncomputable def isInitialOfEmpty {X : Scheme.{u}} (h : IsEmpty X) : IsInitial X := by
   haveI := h
   exact isInitialOfIsEmpty
@@ -146,13 +134,6 @@ theorem isPullback_coprodMap_coprodDesc {X₁ X₂ P₁ P₂ Y Y' : Scheme.{u}}
     · rw [coprod.inr_desc_assoc, pairInr_comp_desc, coprod.inr_desc]
   exact isPullback_transport key (pairCoprodIso P₁ P₂) (pairCoprodIso X₁ X₂) E1 E2 E3
 
-theorem isPullback_coprodDesc_coprodMap {X₁ X₂ P₁ P₂ Y Y' : Scheme.{u}}
-    (a₁ : P₁ ⟶ X₁) (a₂ : P₂ ⟶ X₂) (b₁ : P₁ ⟶ Y') (b₂ : P₂ ⟶ Y')
-    (f₁ : X₁ ⟶ Y) (f₂ : X₂ ⟶ Y) (u : Y' ⟶ Y)
-    (h₁ : IsPullback a₁ b₁ f₁ u) (h₂ : IsPullback a₂ b₂ f₂ u) :
-    IsPullback (coprod.desc b₁ b₂) (coprod.map a₁ a₂) u (coprod.desc f₁ f₂) :=
-  (isPullback_coprodMap_coprodDesc a₁ a₂ b₁ b₂ f₁ f₂ u h₁ h₂).flip
-
 theorem isPullback_initial_of_isEmpty {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (u : Y' ⟶ Y)
     (h : ∀ (P : Scheme.{u}) (a : P ⟶ X) (b : P ⟶ Y'), a ≫ f = b ≫ u → IsEmpty P) :
     IsPullback (initial.to X) (initial.to Y') f u := by
@@ -179,22 +160,5 @@ theorem isPullback_comp_inl_coprodDesc {P X Y Y' F : Scheme.{u}}
   have E3 : (coprodInitialIsoRight P).hom ≫ coprod.desc b (initial.to Y') = b := by
     rw [coprodInitialIsoRight_hom, coprod.inl_desc]
   exact isPullback_transport key (coprodInitialIsoRight P) (Iso.refl (X ⨿ F)) E1 E2 E3
-
-theorem isPullback_comp_inr_coprodDesc {P X Y Y' F : Scheme.{u}}
-    (a : P ⟶ X) (b : P ⟶ Y') (q : X ⟶ Y) (u : Y' ⟶ Y) (r : F ⟶ Y)
-    (hsq : IsPullback a b q u)
-    (hF : ∀ (Q : Scheme.{u}) (c : Q ⟶ F) (d : Q ⟶ Y'), c ≫ r = d ≫ u → IsEmpty Q) :
-    IsPullback (a ≫ coprod.inr) b (coprod.desc r q) u := by
-  have hFpb : IsPullback (initial.to F) (initial.to Y') r u :=
-    isPullback_initial_of_isEmpty r u hF
-  have key := isPullback_coprodMap_coprodDesc (initial.to F) a (initial.to Y') b r q u hFpb hsq
-  have E1 : (a ≫ coprod.inr) ≫ (Iso.refl (F ⨿ X)).hom
-      = (coprodInitialIsoLeft P).hom ≫ coprod.map (initial.to F) a := by
-    rw [Iso.refl_hom, Category.comp_id, coprodInitialIsoLeft_hom, coprod.inr_map]
-  have E2 : (Iso.refl (F ⨿ X)).hom ≫ coprod.desc r q = coprod.desc r q := by
-    rw [Iso.refl_hom, Category.id_comp]
-  have E3 : (coprodInitialIsoLeft P).hom ≫ coprod.desc (initial.to Y') b = b := by
-    rw [coprodInitialIsoLeft_hom, coprod.inr_desc]
-  exact isPullback_transport key (coprodInitialIsoLeft P) (Iso.refl (F ⨿ X)) E1 E2 E3
 
 end Hironaka

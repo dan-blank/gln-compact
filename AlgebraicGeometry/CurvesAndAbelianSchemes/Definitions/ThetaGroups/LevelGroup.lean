@@ -106,12 +106,6 @@ def cen (a : ZMod (2 * d)) : Heis δ d := ⟨a, 0, 0⟩
 @[simp] theorem cen_h (a : ZMod (2 * d)) : (cen a : Heis δ d).h = 0 := rfl
 @[simp] theorem cen_k (a : ZMod (2 * d)) : (cen a : Heis δ d).k = 0 := rfl
 
-theorem cen_mul (a : ZMod (2 * d)) (z : Heis δ d) : cen a * z = ⟨a + z.a, z.h, z.k⟩ := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [cen, pair_zero_left]
-
-theorem mul_cen (a : ZMod (2 * d)) (z : Heis δ d) : z * cen a = ⟨z.a + a, z.h, z.k⟩ := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [cen, pair_zero_right]
-
 def theta (h : LevelGroupAuxType δ) : Heis δ d := ⟨0, h, 0⟩
 
 def eta (k : LevelGroupAuxType δ) : Heis δ d := ⟨0, 0, k⟩

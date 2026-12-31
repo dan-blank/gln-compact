@@ -30,11 +30,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct Opposite
 
-namespace FlatAffineSections
-
-end FlatAffineSections
-
-open FlatAffineSections in
 theorem _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover.bijective_kerBaseChangeHom_and_surjective_unit_app_of_subsingleton_H1
     {R : Type u} [CommRing R] [IsNoetherianRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover)
     (c : X ⟶ Spec (.of R)) [IsProper c] [Flat c] (M : X.Modules)
@@ -251,35 +246,19 @@ set_option maxHeartbeats 6400000
 
 universe u
 
-p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_epi_unit_app_tensor_invModule_pow_and_exists_shortExact.AlgebraicGeometry Opposite TopologicalSpace"
+p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry Opposite TopologicalSpace"
 p2m_open "CategoryTheory.Functor.LaxMonoidal CategoryTheory.Functor.OplaxMonoidal"
 
 noncomputable section
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Modules.presheaf Scheme.Modules.Hom Scheme Scheme.Modules.Hom.app IsClosedImmersion Scheme.Modules.pullbackPushforwardAdjunction Scheme.isBasis_affineOpens isClosedImmersion_iff_isAffineHom Scheme.Modules Scheme.IdealSheafData Scheme.Modules.IsLocallyFreeOfRank Scheme.Modules.pullbackTensorUnitObjIso Scheme.Modules.projectionMorphism Scheme.Modules.projectionMorphism_def Scheme.Modules.projectionMorphismMate_def Scheme.Modules.pullbackLocalSection Scheme.Modules.pullbackLocalSection_smul Scheme.Modules.homEquiv_symm_app_pullbackLocalSection Scheme.Modules.pullback_hom_ext Scheme.Modules.Hom.epi_iff_locallySurjective Scheme.Modules.isIso_projectionMorphism_of_iso_free Scheme.Modules.isIso_pullback_map_projectionMorphism_iff Scheme.Modules.Hom.isIso_of_forall_exists_isIso_pullback_map Scheme.Modules.pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection Scheme.Modules.unitSection Scheme.Modules.smul_unitSection Scheme.Modules.IsInvertible Scheme.Modules.isLocallyFreeOfRank_one_iff_isInvertible" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul ringCatSheaf Modules.pushforward Modules.pullback Hom mk Modules.presheaf Γ Hom.app Modules.Hom Modules.Hom.app Modules.pullbackPushforwardAdjunction isBasis_affineOpens Modules Opens IdealSheafData evaluation Modules.IsLocallyFreeOfRank Modules.pullbackTensorUnitObjIso Modules.projectionMorphism Modules.projectionMorphism_def Modules.projectionMorphismMate_def Modules.pullbackLocalSection Modules.pullbackLocalSection_smul Modules.homEquiv_symm_app_pullbackLocalSection Modules.pullback_hom_ext Modules.Hom.epi_iff_locallySurjective Modules.isIso_projectionMorphism_of_iso_free Modules.isIso_pullback_map_projectionMorphism_iff Modules.Hom.isIso_of_forall_exists_isIso_pullback_map Modules.pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection Modules.unitSection Modules.smul_unitSection Modules.IsInvertible Modules.isLocallyFreeOfRank_one_iff_isInvertible" namespace IdealSheafData p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "mk map subscheme map_id ideal map_comp inclusion subschemeι module moduleι invModule mono_whiskerLeft_moduleIota IsInvertible" end AlgebraicGeometry.Scheme.IdealSheafData
-namespace AlgebraicGeometry.Scheme.IdealSheafData
-end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.uMod"
-namespace AlgebraicGeometry.Scheme.IdealSheafData
-end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.moduleι_comp_uMod"
-namespace AlgebraicGeometry.Scheme.IdealSheafData
-end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.mono_moduleι'"
-namespace AlgebraicGeometry.Scheme.IdealSheafData
-end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.epi_uMod"
-namespace AlgebraicGeometry.Scheme.IdealSheafData
-end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.unitSeq"
-namespace AlgebraicGeometry.Scheme.IdealSheafData
-end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.shortExact_unitSeq"
-namespace AlgebraicGeometry.Scheme.IdealSheafData
-end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.tensorSeq"
-namespace AlgebraicGeometry.Scheme.IdealSheafData
-end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.shortExact_tensorSeq"
 namespace InvertibleIdealShortExact
 
@@ -466,9 +445,6 @@ noncomputable def appTopLinear {M N : X.Modules} (φ : M ⟶ N) :
       let := Scheme.TwoAffineOpenCover.algebraOfHom x (⊤ : X.Opens)
       show φ.app ⊤ ((algebraMap K Γ(X, ⊤) k) • v) = (algebraMap K Γ(X, ⊤) k) • φ.app ⊤ v
       exact Scheme.Modules.Hom.app_smul φ _ v }
-
-theorem appTopLinear_apply {M N : X.Modules} (φ : M ⟶ N) (v : Γ(M, ⊤)) :
-    appTopLinear x φ v = φ.app ⊤ v := rfl
 
 noncomputable def isoSections {M N : X.Modules} (e : M ≅ N) :
     letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M ⊤

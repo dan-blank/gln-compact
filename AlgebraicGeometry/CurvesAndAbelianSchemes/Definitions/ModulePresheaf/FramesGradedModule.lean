@@ -228,11 +228,6 @@ def ySucc (m : Fin s) (f : FamilyFrames ι G) (e : ℤ) :
   | 0, _ => 0
   | k + 1, j => (θ m k).app (framesChart ι j) (f e k j)
 
-theorem ySucc_zero (m : Fin s) (f : FamilyFrames ι G) (e : ℤ) (j : Fin (r + 1)) : ySucc ι G θ m f e 0 j = 0 := rfl
-
-theorem ySucc_succ (m : Fin s) (f : FamilyFrames ι G) (e : ℤ) (k : ℕ) (j : Fin (r + 1)) :
-    ySucc ι G θ m f e (k + 1) j = (θ m k).app (framesChart ι j) (f e k j) := rfl
-
 def yEnd (m : Fin s) : FamilyFrames ι G →ₗ[A] FamilyFrames ι G where
   toFun f := fun e => ySucc ι G θ m f e
   map_add' f g := by
@@ -299,9 +294,6 @@ theorem polyEnd_C (hθ : YComm G θ) (a : A) (f : FamilyFrames ι G) : polyEnd �
 @[reducible] def polyModule (hθ : YComm G θ) : Module (MvPolynomial (Fin s) A) (FamilyFrames ι G) :=
   Module.compHom (FamilyFrames ι G) (polyEnd ι G θ hθ).toRingHom
 
-theorem polyModule_smul_def (hθ : YComm G θ) (p : MvPolynomial (Fin s) A) (f : FamilyFrames ι G) :
-    (letI := polyModule ι G θ hθ; p • f) = polyEnd ι G θ hθ p f := rfl
-
 theorem xEnd_polyEnd (hθ : YComm G θ) (l : Fin (r + 1)) (p : MvPolynomial (Fin s) A) (f : FamilyFrames ι G) :
     xEnd ι G l (polyEnd ι G θ hθ p f) = polyEnd ι G θ hθ p (xEnd ι G l f) := by
   induction p using MvPolynomial.induction_on generalizing f with
@@ -367,15 +359,10 @@ def familyFramesGradedModule (hθ : YComm G θ) : ProjSpaceCech.GradedModule (Mv
     xMul_mem_grade := fun l _ _ hf => IsHomogeneousElem.xEnd hf l
     xMul_comm := fun l l' => LinearMap.ext fun f => LinearMap.congr_fun (xEnd_comm ι G l l') f }
 
-theorem familyFramesGradedModule_M (hθ : YComm G θ) : (familyFramesGradedModule ι G θ hθ).M = FamilyFrames ι G := rfl
-
 instance familyFramesGradedModule.moduleBase (hθ : YComm G θ) : Module A (familyFramesGradedModule ι G θ hθ).M :=
   FamilyFrames.module ι G
 
 variable {ι G θ}
-
-theorem xMul_apply (hθ : YComm G θ) (l : Fin (r + 1)) (f : (familyFramesGradedModule ι G θ hθ).M) :
-    (familyFramesGradedModule ι G θ hθ).xMul l f = xEnd ι G l f := rfl
 
 theorem xMul_apply_apply (hθ : YComm G θ) (l : Fin (r + 1)) (f : (familyFramesGradedModule ι G θ hθ).M)
     (e : ℤ) (k : ℕ) (j : Fin (r + 1)) :
@@ -392,9 +379,6 @@ theorem X_smul (hθ : YComm G θ) (m : Fin s) (f : (familyFramesGradedModule ι 
 theorem C_smul (hθ : YComm G θ) (a : A) (f : (familyFramesGradedModule ι G θ hθ).M) :
     (MvPolynomial.C a : MvPolynomial (Fin s) A) • f = a • f := by
   rw [smul_def, polyEnd_C]; rfl
-
-theorem base_smul_apply (hθ : YComm G θ) (a : A) (f : (familyFramesGradedModule ι G θ hθ).M) (e : ℤ) (k : ℕ) (j : Fin (r + 1)) :
-    (a • f) e k j = a • f e k j := rfl
 
 theorem xMul_pow_apply (hθ : YComm G θ) (l : Fin (r + 1)) (n : ℕ) (f : (familyFramesGradedModule ι G θ hθ).M)
     (e : ℤ) (k : ℕ) (j : Fin (r + 1)) :

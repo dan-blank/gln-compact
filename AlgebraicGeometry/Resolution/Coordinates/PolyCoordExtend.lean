@@ -17,11 +17,6 @@ variable (k : Type*) [CommRing k] (ι κ : Type*)
 
 attribute [local instance] sumAlgebraLeft
 
-theorem sumAlgebraLeft_isScalarTower :
-    IsScalarTower k (MvPolynomial ι k) (MvPolynomial (ι ⊕ κ) k) :=
-  IsScalarTower.of_algebraMap_eq fun x => by
-    simp [RingHom.algebraMap_toAlgebra, MvPolynomial.algebraMap_eq]
-
 noncomputable def sumEvalIter :
     MvPolynomial (ι ⊕ κ) k →ₐ[k] MvPolynomial κ (MvPolynomial ι k) :=
   aeval (Sum.elim (fun i : ι => (C (X i) : MvPolynomial κ (MvPolynomial ι k)))
@@ -193,12 +188,6 @@ theorem algebraMap_coordAlgebra_apply (p : MvPolynomial (ι ⊕ κ) k) :
     coord k (ι ⊕ κ) (MvPolynomial κ S) (Sum.inl i) = C (coord k ι S i) :=
   (coord_def k (ι ⊕ κ) (MvPolynomial κ S) (Sum.inl i)).trans (algebraMap_X_inl k ι κ S i)
 
-theorem coord_inl_eq_algebraMap (i : ι) :
-    coord k (ι ⊕ κ) (MvPolynomial κ S) (Sum.inl i)
-      = algebraMap S (MvPolynomial κ S) (coord k ι S i) := by
-  rw [MvPolynomial.algebraMap_eq]
-  exact coord_inl k ι κ S i
-
 @[simp] theorem coord_inr (j : κ) :
     coord k (ι ⊕ κ) (MvPolynomial κ S) (Sum.inr j) = (X j : MvPolynomial κ S) :=
   (coord_def k (ι ⊕ κ) (MvPolynomial κ S) (Sum.inr j)).trans (algebraMap_X_inr k ι κ S j)
@@ -242,16 +231,6 @@ theorem formallyEtale_mvPolynomial [IsScalarTower k (MvPolynomial ι k) S]
     (MvPolynomial κ S)
 
 variable (T : Type*) [CommRing T]
-
-theorem algebraMap_coord_eq_coord_inl [Algebra S T] [Algebra (MvPolynomial κ S) T]
-    [IsScalarTower S (MvPolynomial κ S) T] [Algebra (MvPolynomial (ι ⊕ κ) k) T]
-    [IsScalarTower (MvPolynomial (ι ⊕ κ) k) (MvPolynomial κ S) T] (i : ι) :
-    algebraMap S T (coord k ι S i) = coord k (ι ⊕ κ) T (Sum.inl i) := by
-  rw [coord_def k (ι ⊕ κ) T (Sum.inl i),
-    IsScalarTower.algebraMap_apply (MvPolynomial (ι ⊕ κ) k) (MvPolynomial κ S) T,
-    ← coord_def k (ι ⊕ κ) (MvPolynomial κ S) (Sum.inl i),
-    coord_inl_eq_algebraMap k ι κ S i,
-    ← IsScalarTower.algebraMap_apply S (MvPolynomial κ S) T]
 
 theorem formallyEtale_trans [IsScalarTower k (MvPolynomial ι k) S]
     [Algebra (MvPolynomial κ S) T] [Algebra (MvPolynomial (ι ⊕ κ) k) T]

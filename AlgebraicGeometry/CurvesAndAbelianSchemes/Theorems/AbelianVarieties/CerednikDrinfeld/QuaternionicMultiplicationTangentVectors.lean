@@ -254,9 +254,6 @@ theorem pointOf_surjective : Function.Surjective (pointOf halg hπ (V := V)) := 
 def pointEquiv : ((RingHom.ker (πₐ hπ)).Cotangent →ₗ[K] V) ≃ TangentPoints x pt V :=
   Equiv.ofBijective (pointOf halg hπ) ⟨pointOf_injective halg hπ, pointOf_surjective halg hπ⟩
 
-theorem pointEquiv_apply (f : (RingHom.ker (πₐ hπ)).Cotangent →ₗ[K] V) :
-    pointEquiv halg hπ f = pointOf halg hπ f := rfl
-
 end Tangent
 
 end
@@ -363,8 +360,6 @@ theorem toBase_comp_geomPoint (V : Type) [AddCommGroup V] [Module k V] [Module k
 theorem toBase_comp_geomPoint_eq_tangentBase :
     SquareZero.toBase k k ≫ geomPoint k sk = tangentBase k sk :=
   toBase_comp_geomPoint k sk k
-
-theorem tangentZero_eq_basePoint : tangentZero k = SquareZero.basePoint k k := rfl
 
 theorem tangentScale_eq_specMap (c : k) :
     tangentScale k c = SquareZero.specMap k (c • (LinearMap.id : k →ₗ[k] k)) := rfl

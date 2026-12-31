@@ -141,9 +141,6 @@ noncomputable def extendAlong : RelEffCartierDiv f r g :=
 @[simp] lemma extendAlong_I :
     (extendAlong f r V U hUV gV g hg D').I = (D'.I.subschemeι ≫ resProdMap f V U hUV gV g hg).ker := rfl
 
-lemma extendAlong_I_eq_map :
-    (extendAlong f r V U hUV gV g hg D').I = D'.I.map (resProdMap f V U hUV gV g hg) := rfl
-
 lemma extendAlong_supportedIn : (extendAlong f r V U hUV gV g hg D').SupportedIn U := by
   intro z hz
   rw [extendAlong_I, Scheme.Hom.support_ker, IsClosed.closure_eq

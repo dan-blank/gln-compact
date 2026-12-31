@@ -112,16 +112,6 @@ def Isolated (V : VanishingAssignment.{u}) {k : Type u} [Field k] (W : Scheme.{u
     AgreeNear I (V W ⟨C.S1, C.closed1⟩) C.xi1 → orderAt I C.xi1 = 1 →
     C.xi2 ∈ (I.support : Set ↥W) → False
 
-def IsolatedOrder (V : VanishingAssignment.{u}) {k : Type u} [Field k] (W : Scheme.{u})
-    (p : W ⟶ Spec (CommRingCat.of k)) (N : W.IdealSheafData) (μ : ℕ) (Mem : Set ↥W)
-    (Z : W.IdealSheafData) : Prop :=
-  Isolated V W p N μ Mem Z
-
-theorem isolatedOrder_iff (V : VanishingAssignment.{u}) {k : Type u} [Field k]
-    (W : Scheme.{u}) (p : W ⟶ Spec (CommRingCat.of k)) (N : W.IdealSheafData) (μ : ℕ)
-    (Mem : Set ↥W) (Z : W.IdealSheafData) :
-    IsolatedOrder V W p N μ Mem Z ↔ Isolated V W p N μ Mem Z := Iff.rfl
-
 theorem isInducing_subschemeι_comp_ι {V : VanishingAssignment.{u}} (hV : GeomInput V)
     (W : Scheme.{u}) (U : W.Opens) (D : (U.toScheme).IdealSheafData) :
     Topology.IsInducing ⇑(D.subschemeι ≫ U.ι).base := by
@@ -542,32 +532,6 @@ theorem isolated_of_princCert {V : VanishingAssignment.{u}} (hV : GeomInput V)
     {I : W.IdealSheafData} {m : ℕ} {Mem : Set ↥W} {Z : W.IdealSheafData}
     (h : PrincCert W p I m Mem Z) : Isolated V W p I m Mem Z := by
   refine PrincCert.rec
-    (motive_1 := fun W' p' I' m' Mem' Z' _ => Isolated V W' p' I' m' Mem' Z')
-    (motive_2 := fun W' p' N' μ' Mem' Z' _ => Isolated V W' p' N' μ' Mem' Z')
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ h
-  · intro W' p' I' m' Mem' Z' hmem
-    exact isolated_memory I' m' hmem
-  · intro W' p' I' m' Mem' Z' hm
-    exact isolated_large I' m' hm
-  · intro W' p' I' m' Mem' Z' M' N' μ' hI' hM' hmu' hZ' hcert' ihc
-    exact isolated_toOrder hV M' N' μ' hI' hM' hmu' hZ' ihc
-  · intro W' p' I' m' Mem' Z' U' hU' hcert' ihc
-    exact isolated_localize hV U' hU' ihc
-  · intro W' p' N' μ' Mem' Z' hmem
-    exact isolated_memory N' μ' hmem
-  · intro W' p' N' μ' Mem' Z' hmu
-    exact isolated_large N' μ' hmu
-  · intro W' p' N' μ' Mem' Z' U' hU' hcert' ihc
-    exact isolated_localize hV U' hU' ihc
-  · intro W' p' N' μ' Mem' Z' U' hU' H' hH' hNH' hZH' J' hJnone' hJcomp' hJloc' hJcert' ihc
-    exact isolated_descend hV U' hU' H' hH' hNH' hZH' J' hJnone' hJcomp' hJloc' ihc
-
-theorem isolatedOrder_of_orderCert {V : VanishingAssignment.{u}} (hV : GeomInput V)
-    {k : Type u} [Field k] {W : Scheme.{u}} {p : W ⟶ Spec (CommRingCat.of k)}
-    {N : W.IdealSheafData} {μ : ℕ} {Mem : Set ↥W} {Z : W.IdealSheafData}
-    (h : OrderCert W p N μ Mem Z) : IsolatedOrder V W p N μ Mem Z := by
-  show Isolated V W p N μ Mem Z
-  refine OrderCert.rec
     (motive_1 := fun W' p' I' m' Mem' Z' _ => Isolated V W' p' I' m' Mem' Z')
     (motive_2 := fun W' p' N' μ' Mem' Z' _ => Isolated V W' p' N' μ' Mem' Z')
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ h

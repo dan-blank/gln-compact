@@ -439,14 +439,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
 universe u
 
-namespace StripUniqueness
-
-variable {P : Scheme.{u}}
-
-end StripUniqueness
-
 open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_box_zigzag_of_d_eq_zero_of_isAffineOpen.BoxZigzagExistence (isAffineOpen_strip isSeparated_fst)
-open StripUniqueness in
 theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_strip_res_sub_eq_sum_of_box_zigzag_of_le
     {k : Type u} [Field k] {X Y P : Scheme.{u}}
     (fX : X ⟶ Spec (CommRingCat.of k)) (fY : Y ⟶ Spec (CommRingCat.of k))
@@ -721,13 +714,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
 universe u
 
-namespace AffineFamilyConstant
-
-variable {P : Scheme.{u}}
-
-end AffineFamilyConstant
-
-open AffineFamilyConstant in
 theorem _root_.AlgebraicGeometry.Scheme.exists_forall_eq_appLE_of_forall_map_eq_of_bijective
     {R : Type u} [CommRing R] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of R))
     [QuasiCompact fX] [IsSeparated fX]
@@ -935,11 +921,6 @@ section Generic
 
 variable {P X : Scheme.{u}} (p₁ : P ⟶ X)
 
-theorem res_res {U V W : P.Opens} (h₁ : W ≤ V) (h₂ : V ≤ U) (x : Γ(P, U)) :
-    (P.presheaf.map (homOfLE h₁).op).hom ((P.presheaf.map (homOfLE h₂).op).hom x)
-      = (P.presheaf.map (homOfLE (h₁.trans h₂)).op).hom x := by
-  rw [← CommRingCat.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
-
 theorem res_any {U W : P.Opens} (i : op U ⟶ op W) (h : W ≤ U) (x : Γ(P, U)) :
     (P.presheaf.map i).hom x = (P.presheaf.map (homOfLE h).op).hom x := by
   rw [Subsingleton.elim i (homOfLE h).op]
@@ -997,9 +978,6 @@ noncomputable def strip (hw : p₁ ≫ fX = p₂ ≫ fY) (U : X.Opens) : OModule
   res_comp h h' := (OModulePresheaf.unit (p₁ ≫ fX)).res_comp _ _
 
 variable (hw : p₁ ≫ fX = p₂ ≫ fY)
-
-theorem strip_obj (U : X.Opens) (V : Y.Opens) :
-    (strip fX fY p₁ p₂ hw U).obj V = Γ(P, p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V) := rfl
 
 theorem strip_res_apply (U : X.Opens) {V V' : Y.Opens} (h : V ≤ V') (x : Γ(P, p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V')) :
     (strip fX fY p₁ p₂ hw U).res h (show (strip fX fY p₁ p₂ hw U).obj V' from x)

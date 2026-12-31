@@ -262,14 +262,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_f
     (Pts.mk G P).val = P := rfl
 
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.GroupLawEndoBaseChange.Endo FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.GroupLawEndoBaseChange.Pts"
-theorem Endo.mul_val (u v : Endo G) : (u * v).val = G.mul f u.val v.val := rfl
-theorem Endo.one_val : (1 : Endo G).val = G.one f := rfl
-theorem Endo.inv_val (u : Endo G) : (u⁻¹).val = G.inv f u.val := rfl
-theorem Pts.mul_val {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P Q : Pts G t) :
-    (P * Q).val = G.mul t P.val Q.val := rfl
-theorem Pts.one_val {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} : (1 : Pts G t).val = G.one t := rfl
-theorem Pts.inv_val {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : Pts G t) : (P⁻¹).val = G.inv t P.val := rfl
-
 theorem Endo.ext {u v : Endo G} (h : u.val.1 = v.val.1) : u = v := Subtype.ext h
 theorem Pts.ext {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {P Q : Pts G t} (h : P.val.1 = Q.val.1) : P = Q :=
   Subtype.ext h
@@ -297,9 +289,6 @@ def ev {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t
     map_one' := Pts.ext (congrArg Subtype.val (pushPt_one_coe (G := G) P))
     map_mul' := fun u v => Pts.ext (congrArg Subtype.val (pushPt_mul_coe (G := G) u.val v.val P)) }
 
-theorem ev_apply_val {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) (u : Endo G) :
-    (ev P u).val = pushPt u.val.1 u.val.2 P := rfl
-
 structure IsHom (u : Endo G) : Prop where
   out : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
     pushPt u.val.1 u.val.2 (G.mul t P Q) = G.mul t (pushPt u.val.1 u.val.2 P) (pushPt u.val.1 u.val.2 Q)
@@ -314,38 +303,6 @@ theorem IsHom.ev_one {u : Endo G} (hu : IsHom u) {T : Scheme.{u}} (t : T ⟶ Spe
   rw [mul_one] at h
   have h2 : ev (1 : Pts G t).val u * ev (1 : Pts G t).val u = ev (1 : Pts G t).val u * 1 := by rw [mul_one]; exact h.symm
   exact mul_left_cancel h2
-
-theorem IsHom.ev_inv [IsComm G] {u : Endo G} (hu : IsHom u) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (P : Pts G t) : ev (P⁻¹).val u = (ev P.val u)⁻¹ := by
-  apply eq_inv_of_mul_eq_one_left
-  rw [← hu.ev_mul, inv_mul_cancel]; exact hu.ev_one t
-
-theorem isHom_one : IsHom (1 : Endo G) := by
-  refine ⟨fun t P Q => ?_⟩
-  show pushPt (G.one f).1 (G.one f).2 _ = G.mul t (pushPt (G.one f).1 (G.one f).2 P) (pushPt (G.one f).1 (G.one f).2 Q)
-  rw [pushPt_one_coe, pushPt_one_coe, pushPt_one_coe, G.one_mul]
-
-theorem isHom_mul [IsComm G] {u v : Endo G} (hu : IsHom u) (hv : IsHom v) : IsHom (u * v) := by
-  refine ⟨fun t P Q => ?_⟩
-  have key : ev (Pts.mk G P * Pts.mk G Q).val (u * v) = ev P (u * v) * ev Q (u * v) := by
-    rw [map_mul, map_mul, map_mul, hu.ev_mul, hv.ev_mul]
-    simp only [Pts.val_mk]
-    rw [mul_mul_mul_comm]
-  exact congrArg Pts.val key
-
-theorem isHom_inv [IsComm G] {u : Endo G} (hu : IsHom u) : IsHom u⁻¹ := by
-  refine ⟨fun t P Q => ?_⟩
-  have key : ev (Pts.mk G P * Pts.mk G Q).val u⁻¹ = ev P u⁻¹ * ev Q u⁻¹ := by
-    rw [map_inv, map_inv, map_inv, hu.ev_mul, mul_inv]; rfl
-  exact congrArg Pts.val key
-
-def homSubgroup [IsComm G] : Subgroup (Endo G) :=
-  { carrier := {u | IsHom u}
-    one_mem' := isHom_one
-    mul_mem' := fun hu hv => isHom_mul hu hv
-    inv_mem' := fun hu => isHom_inv hu }
-
-theorem mem_homSubgroup [IsComm G] {u : Endo G} : u ∈ homSubgroup ↔ IsHom u := Iff.rfl
 
 def compE (u v : Endo G) : Endo G := Endo.mk G ⟨u.val.1 ≫ v.val.1, by rw [Category.assoc, v.val.2, u.val.2]⟩
 
@@ -381,35 +338,6 @@ def compRight (w : Endo G) (hw : IsHom w) : Endo G →* Endo G :=
 
 @[scoped simp] theorem compRight_apply (w : Endo G) (hw : IsHom w) (u : Endo G) : compRight w hw u = compE u w := rfl
 
-section Lin
-
-variable {ι : Type} [Fintype ι] {M : Type*} [CommGroup M]
-
-def lin (Ψ : ι → M) (c : ι → ℤ) : M := ∏ i, Ψ i ^ c i
-
-theorem lin_add (Ψ : ι → M) (c d : ι → ℤ) : lin Ψ (c + d) = lin Ψ c * lin Ψ d := by
-  simp only [lin, Pi.add_apply, zpow_add, Finset.prod_mul_distrib]
-
-theorem lin_zero (Ψ : ι → M) : lin Ψ 0 = 1 := by
-  simp only [lin, Pi.zero_apply, zpow_zero, Finset.prod_const_one]
-
-theorem lin_sum (Ψ : ι → M) {κ : Type} (s : Finset κ) (c : κ → ι → ℤ) :
-    lin Ψ (∑ k ∈ s, c k) = ∏ k ∈ s, lin Ψ (c k) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.prod_empty, lin_zero]
-  | insert k s hk ih => rw [Finset.sum_insert hk, Finset.prod_insert hk, lin_add, ih]
-
-theorem map_lin {H : Type*} [CommGroup H] (φ : M →* H) (Ψ : ι → M) (c : ι → ℤ) :
-    φ (lin Ψ c) = lin (fun i => φ (Ψ i)) c := by
-  simp only [lin, map_prod, map_zpow]
-
-variable [IsComm G]
-theorem isHom_lin {Ψ : ι → Endo G} (hΨ : ∀ i, IsHom (Ψ i)) (c : ι → ℤ) : IsHom (lin Ψ c) := by
-  show lin Ψ c ∈ homSubgroup
-  exact Subgroup.prod_mem _ fun i _ => Subgroup.zpow_mem _ (mem_homSubgroup.2 (hΨ i)) _
-
-end Lin
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.GroupLawEndoBaseChange.Endo FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.GroupLawEndoBaseChange.Pts FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.GroupLawEndoBaseChange"
 
 end GroupLawEndoBaseChange
@@ -600,9 +528,6 @@ def pushGHom (hmul : GroupLawCompatible GX G j g hg) {T : Scheme.{u}} (t : T ⟶
   { toFun := fun P => Pts.mk G (pushG hg P.val)
     map_one' := Pts.ext (congrArg Subtype.val (pushG_one hg hmul t))
     map_mul' := fun P Q => Pts.ext (congrArg Subtype.val (pushG_mul hg hmul P.val Q.val)) }
-
-theorem pushGHom_val (hmul : GroupLawCompatible GX G j g hg) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : Pts GX t) :
-    (pushGHom hg hmul t P).val = pushG hg P.val := rfl
 
 def gPt : SchemeHomOver (p ≫ j) f := ⟨g, hg.w⟩
 

@@ -336,22 +336,4 @@ theorem comap_logDerivIdealSheafIter_le_exceptionalIdeal_pow_mul (k : Type u) [F
         logDerivIdealSheafIter_ideal, logDerivIdealSheafIter_ideal, hSTV, hCTV]
     exact ⟨V, hyV, le_of_eq (heq.trans hfinal.symm)⟩
 
-theorem controlledTransform_logDerivIdealSheafIter_le (k : Type u) [Field k] [CharZero k]
-    {X X₁ : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    (π : X₁ ⟶ X) [IsLocallyNoetherian X₁] (Z H : X.IdealSheafData) (E : List X.IdealSheafData)
-    [QuasiCompact (strictTransformMorphism π Z H)]
-    (hsnc : CoordinatesDef1 p Z (H :: E)) (hHZ : H ≤ Z) (hπ : IsBlowup π Z)
-    (K : X.IdealSheafData) (c : ℕ) (hK : K ≤ Z ^ c) (a : ℕ) (ha : a ≤ c)
-    (hLZ : logDerivIdealSheafIter k p H a K ≤ Z ^ (c - a)) :
-    haveI : AlgebraicGeometry.Smooth (π ≫ p) := smooth_comp_of_isBlowup hsnc hπ
-    controlledTransform π Z (logDerivIdealSheafIter k p H a K) (c - a) hπ hLZ ≤
-      logDerivIdealSheafIter k (π ≫ p) (strictTransform π Z H) a
-        (controlledTransform π Z K c hπ hK) := by
-  have hsm : AlgebraicGeometry.Smooth (π ≫ p) := smooth_comp_of_isBlowup hsnc hπ
-  have hEC : IsEffectiveCartier (exceptionalIdeal π Z) := hπ.1
-  refine (hEC.pow (c - a)).le_of_mul_le_mul ?_
-  rw [controlledTransform_spec π Z (logDerivIdealSheafIter k p H a K) (c - a) hπ hLZ]
-  exact comap_logDerivIdealSheafIter_le_exceptionalIdeal_pow_mul k p π Z H E hsnc hHZ hπ K c hK
-    a ha
-
 end Hironaka

@@ -1018,9 +1018,6 @@ def castR (A : U.toScheme.Opens) (m : Γ(M, U.ι ''ᵁ A)) : Γ(M.restrict U.ι,
 theorem ofRestrictSection_add (A : U.toScheme.Opens) (a b : Γ(M.restrict U.ι, A)) : castM U M A (a + b) = castM U M A a + castM U M A b := rfl
 theorem toRestrictSection_add (A : U.toScheme.Opens) (a b : Γ(M, U.ι ''ᵁ A)) : castR U M A (a + b) = castR U M A a + castR U M A b := rfl
 
-theorem castM_smul (A : U.toScheme.Opens) (s : Γ(U.toScheme, A)) (m : Γ(M.restrict U.ι, A)) :
-    castM U M A (s • m) = (U.ι.appIso A).inv s • castM U M A m := rfl
-
 variable (φ : M.restrict U.ι ⟶ N.restrict U.ι)
 
 theorem cast_app_map {A B : U.toScheme.Opens} (k : A ⟶ B) (m : Γ(M, U.ι ''ᵁ B)) :
@@ -1512,61 +1509,6 @@ variable {S : Type u} [CommRing S] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat
 variable {S' : Type u} [CommRing S'] {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of S')}
 
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux.pushAlong_val
-
-section Hom
-
-variable (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
-  (ψ : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (u : A' ⟶ A) (hu : u ≫ f = f' ≫ ψ)
-  (hom : ∀ (T : Scheme.{u}) (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),
-    (L'.mul t' P Q).1 ≫ u =
-      (L.mul (t' ≫ ψ)
-        ⟨P.1 ≫ u, by rw [Category.assoc, hu, ← Category.assoc, P.2]⟩
-        ⟨Q.1 ≫ u, by rw [Category.assoc, hu, ← Category.assoc, Q.2]⟩).1)
-
-open FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial.AlgebraicGeometry.Polarisation.KernelBaseChangeAux (pushAlong)
-def pushHom {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    letI := L'.pointGroup t'
-    letI := L.pointGroup (t' ≫ ψ)
-    SchemeHomOver t' f' →* SchemeHomOver (t' ≫ ψ) f :=
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
-  MonoidHom.mk' (fun P => pushAlong ψ u hu t' P) (fun P Q => Subtype.ext (hom T t' P Q))
-
-include hom in
-theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.mul t' P Q) = L.mul (t' ≫ ψ) (pushAlong ψ u hu t' P) (pushAlong ψ u hu t' Q) :=
-  Subtype.ext (hom T t' P Q)
-
-include hom in
-theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := by
-  let := L'.pointGroup t'
-  let := L.pointGroup (t' ≫ ψ)
-  exact map_one (pushHom L L' ψ u hu hom t')
-
-include hom in
-
-theorem one_val_comp {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    (L'.one t').1 ≫ u = (L.one (t' ≫ ψ)).1 :=
-  congrArg Subtype.val (pushAlong_one L L' ψ u hu hom t')
-
-include hom in
-
-theorem mul_self_eq_one_iff (hP : IsPullback u f' f ψ) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S'))
-    (x' : SchemeHomOver t' f') :
-    L'.mul t' x' x' = L'.one t' ↔
-      L.mul (t' ≫ ψ) (pushAlong ψ u hu t' x') (pushAlong ψ u hu t' x') = L.one (t' ≫ ψ) := by
-  constructor
-  · intro h
-    rw [← pushAlong_mul L L' ψ u hu hom, h, pushAlong_one L L' ψ u hu hom]
-  · intro h
-    apply Subtype.ext
-    apply hP.hom_ext
-    · rw [one_val_comp L L' ψ u hu hom t']
-      exact (hom T t' x' x').trans (congrArg Subtype.val h)
-    · rw [(L'.mul t' x' x').2, (L'.one t').2]
-
-end Hom
 
 end CanonicalPolarisationBaseChange
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_rosatiCompatible_of_rosatiCompatible_generic_of_isDiscreteValuationRing.CanonicalPolarisationBaseChange"

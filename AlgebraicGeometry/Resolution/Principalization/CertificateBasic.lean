@@ -8,67 +8,6 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 namespace Hironaka
 
-theorem princCert_inversion {k : Type u} [Field k] {W : Scheme.{u}}
-    {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}
-    {Mem : Set ↥W} {Z : W.IdealSheafData} (h : PrincCert W p I m Mem Z) :
-    ((Z.support : Set ↥W) ⊆ Mem) ∨ 2 ≤ m ∨
-      (∃ M N : W.IdealSheafData, ∃ μ : ℕ, I = M * N ∧ ((M.support : Set ↥W) ⊆ Mem) ∧ m ≤ μ ∧
-        ((Z.support : Set ↥W) ⊆ coSupport N μ) ∧ OrderCert W p N μ Mem Z) ∨
-      (∃ U : ∀ z : ↥W, z ∈ Z.support → W.Opens,
-        (∀ (z : ↥W) (hz : z ∈ Z.support), z ∈ U z hz) ∧
-        ∀ (z : ↥W) (hz : z ∈ Z.support),
-          PrincCert (U z hz).toScheme ((U z hz).ι ≫ p) (I.comap (U z hz).ι) m
-            ((U z hz).ι.base ⁻¹' Mem) (Z.comap (U z hz).ι)) := by
-  cases h with
-  | memory h => exact Or.inl h
-  | large hm => exact Or.inr (Or.inl hm)
-  | toOrder M N μ hI hM hmu hZ hcert =>
-      exact Or.inr (Or.inr (Or.inl ⟨M, N, μ, hI, hM, hmu, hZ, hcert⟩))
-  | localize U hU hcert => exact Or.inr (Or.inr (Or.inr ⟨U, hU, hcert⟩))
-
-theorem princCert_of_cases {k : Type u} [Field k] {W : Scheme.{u}}
-    {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}
-    {Mem : Set ↥W} {Z : W.IdealSheafData}
-    (h : ((Z.support : Set ↥W) ⊆ Mem) ∨ 2 ≤ m ∨
-      (∃ M N : W.IdealSheafData, ∃ μ : ℕ, I = M * N ∧ ((M.support : Set ↥W) ⊆ Mem) ∧ m ≤ μ ∧
-        ((Z.support : Set ↥W) ⊆ coSupport N μ) ∧ OrderCert W p N μ Mem Z) ∨
-      (∃ U : ∀ z : ↥W, z ∈ Z.support → W.Opens,
-        (∀ (z : ↥W) (hz : z ∈ Z.support), z ∈ U z hz) ∧
-        ∀ (z : ↥W) (hz : z ∈ Z.support),
-          PrincCert (U z hz).toScheme ((U z hz).ι ≫ p) (I.comap (U z hz).ι) m
-            ((U z hz).ι.base ⁻¹' Mem) (Z.comap (U z hz).ι))) :
-    PrincCert W p I m Mem Z := by
-  rcases h with h | h | ⟨M, N, μ, hI, hM, hmu, hZ, hcert⟩ | ⟨U, hU, hcert⟩
-  · exact PrincCert.memory h
-  · exact PrincCert.large h
-  · exact PrincCert.toOrder M N μ hI hM hmu hZ hcert
-  · exact PrincCert.localize U hU hcert
-
-theorem princCert_iff {k : Type u} [Field k] {W : Scheme.{u}}
-    {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}
-    {Mem : Set ↥W} {Z : W.IdealSheafData} :
-    PrincCert W p I m Mem Z ↔
-      (((Z.support : Set ↥W) ⊆ Mem) ∨ 2 ≤ m ∨
-        (∃ M N : W.IdealSheafData, ∃ μ : ℕ, I = M * N ∧ ((M.support : Set ↥W) ⊆ Mem) ∧ m ≤ μ ∧
-          ((Z.support : Set ↥W) ⊆ coSupport N μ) ∧ OrderCert W p N μ Mem Z) ∨
-        (∃ U : ∀ z : ↥W, z ∈ Z.support → W.Opens,
-          (∀ (z : ↥W) (hz : z ∈ Z.support), z ∈ U z hz) ∧
-          ∀ (z : ↥W) (hz : z ∈ Z.support),
-            PrincCert (U z hz).toScheme ((U z hz).ι ≫ p) (I.comap (U z hz).ι) m
-              ((U z hz).ι.base ⁻¹' Mem) (Z.comap (U z hz).ι))) :=
-  ⟨princCert_inversion, princCert_of_cases⟩
-
-theorem princCert_of_empty_support_factor {k : Type u} [Field k] {W : Scheme.{u}}
-    {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}
-    {Mem : Set ↥W} {Z : W.IdealSheafData} (M N : W.IdealSheafData) (μ : ℕ)
-    (hI : I = M * N) (hM : (M.support : Set ↥W) = ∅) (hmu : m ≤ μ)
-    (hZ : (Z.support : Set ↥W) ⊆ coSupport N μ)
-    (hcert : OrderCert W p N μ Mem Z) :
-    PrincCert W p I m Mem Z := by
-  refine PrincCert.toOrder M N μ hI ?_ hmu hZ hcert
-  rw [hM]
-  exact Set.empty_subset Mem
-
 private theorem princCert_forall_mono_memory {k : Type u} [Field k]
     {W : Scheme.{u}} {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}
     {Mem : Set ↥W} {Z : W.IdealSheafData} (h : PrincCert W p I m Mem Z) :

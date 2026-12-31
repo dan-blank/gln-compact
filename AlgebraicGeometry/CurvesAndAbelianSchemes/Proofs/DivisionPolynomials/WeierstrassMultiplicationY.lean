@@ -57,11 +57,6 @@ theorem zsmul_some_eq_some_jac {F : Type*} [Field F] [DecidableEq F] (V : Weiers
         rw [hQeq, Jacobian.Point.toAffineAddEquiv_apply]
         exact Jacobian.Point.toAffineLift_of_Z_ne_zero hVz
 
-theorem some_congr {F : Type*} [CommRing F] {V : Affine F} {x₁ x₂ y₁ y₂ : F} (ex : x₁ = x₂)
-    (ey : y₁ = y₂) (h₁ : V.Nonsingular x₁ y₁) :
-    ∃ h₂ : V.Nonsingular x₂ y₂, Point.some x₁ y₁ h₁ = Point.some x₂ y₂ h₂ := by
-  subst ex ey; exact ⟨h₁, rfl⟩
-
 end DivisionPolynomialMultiple
 
 end MultipleCoordinates

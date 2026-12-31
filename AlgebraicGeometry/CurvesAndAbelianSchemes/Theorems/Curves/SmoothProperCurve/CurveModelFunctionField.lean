@@ -258,9 +258,6 @@ def equivOfIso (e : X ≅ Y) : Y.functionField ≃+* X.functionField :=
 theorem equivOfIso_apply (e : X ≅ Y) (a : Y.functionField) :
     equivOfIso e a = pull e.hom (specializes_of_iso e) a := rfl
 
-theorem equivOfIso_symm_apply (e : X ≅ Y) (a : X.functionField) :
-    (equivOfIso e).symm a = pull e.inv (specializes_of_iso_inv e) a := rfl
-
 theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     (h : f.base (genericPoint X) ⤳ genericPoint Y)
     (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K)) (hf : f ≫ cY = cX)

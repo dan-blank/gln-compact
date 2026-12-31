@@ -15,21 +15,6 @@ theorem shrink {x : S} {W : S.Opens} (h : x ∈ W) : ∃ V : S.affineOpens, x �
 theorem mapI (K : S.IdealSheafData) {U V : S.affineOpens} (h : U.1 ≤ V.1) :
     (K.ideal V).map (S.presheaf.map (homOfLE h).op).hom = K.ideal U := K.map_ideal h
 
-theorem le_of_loc (K P : S.IdealSheafData) (V : S.affineOpens)
-    (h : ∀ x ∈ V.1, ∃ V' : S.affineOpens, x ∈ V'.1 ∧ K.ideal V' ≤ P.ideal V') :
-    K.ideal V ≤ P.ideal V := by
-  rw [V.2.ideal_le_iff]
-  intro x hx
-  obtain ⟨V', hx', hle⟩ := h x hx
-  obtain ⟨T, hxT, hT⟩ := shrink (W := V.1 ⊓ V'.1) ⟨hx, hx'⟩
-  have h1 : T.1 ≤ V.1 := hT.trans inf_le_left
-  have h2 : T.1 ≤ V'.1 := hT.trans inf_le_right
-  rw [← S.presheaf.germ_res (homOfLE h1) x hxT, CommRingCat.hom_comp, ← Ideal.map_map,
-    ← Ideal.map_map]
-  refine Ideal.map_mono ?_
-  rw [mapI K h1, mapI P h1, ← mapI K h2, ← mapI P h2]
-  exact Ideal.map_mono hle
-
 theorem push [QuasiSeparatedSpace S] (V : S.affineOpens) (J : Ideal Γ(S, V.1)) :
     ∃ P : S.IdealSheafData, P.ideal V = J ∧ ∀ (K : S.IdealSheafData) (V' : S.affineOpens),
       (∀ x ∈ V'.1, x ∈ V.1 → ∃ T : S.affineOpens, x ∈ T.1 ∧ K.ideal T ≤ P.ideal T) →

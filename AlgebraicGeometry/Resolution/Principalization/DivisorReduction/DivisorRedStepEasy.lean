@@ -90,12 +90,6 @@ theorem isOpen_setOf_connectedComponent_subset {X : Type u} [TopologicalSpace X]
   rw [← connectedComponent_eq hy]
   exact hx
 
-theorem isOpen_setOf_connectedComponent_subset_preimage_subschemeι (X : Scheme.{u})
-    [AlgebraicGeometry.IsNoetherian X] (D : X.IdealSheafData) (P : Set ↥X) :
-    IsOpen {x : ↥D.subscheme | connectedComponent x ⊆ ⇑D.subschemeι ⁻¹' P} := by
-  have := Hironaka.noetherianSpace_subscheme D
-  exact isOpen_setOf_connectedComponent_subset _
-
 theorem properCenters_of_valid (T : MarkedTriple.{u}) (hV : T.Valid) (_hm : 1 ≤ T.mult)
     (s : T.Seq) : (MarkedBlowupData.ofMarkedSeq s).toBlowupData.ProperCenters :=
   MarkedBlowupSeq.properCenters_ofMarkedSeq effectiveCartierNoComponent hV s
@@ -111,14 +105,6 @@ theorem isOpen_preLocus (T : MarkedTriple.{u}) (hV : T.Valid) (j : ℕ)
   have : NoetherianSpace ↥(T.boundary.get ⟨j, hj⟩).subscheme :=
     noetherianSpace_of_surjective _ e.symm.continuous e.symm.surjective
   exact isOpen_setOf_connectedComponent_subset _
-
-theorem isOpen_preLocus_of_isNoetherian (T : MarkedTriple.{u})
-    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j < T.boundary.length) :
-    IsOpen {x : ↥(T.boundary.get ⟨j, hj⟩).subscheme |
-      connectedComponent x ⊆
-        ⇑(T.boundary.get ⟨j, hj⟩).subschemeι ⁻¹' coSupport T.ideal T.mult} :=
-  isOpen_setOf_connectedComponent_subset_preimage_subschemeι T.scheme
-    (T.boundary.get ⟨j, hj⟩) (coSupport T.ideal T.mult)
 
 private theorem get_mem_boundary (T : MarkedTriple.{u}) (j : ℕ) (hj : j < T.boundary.length) :
     T.boundary.get ⟨j, hj⟩ ∈ T.boundary := by

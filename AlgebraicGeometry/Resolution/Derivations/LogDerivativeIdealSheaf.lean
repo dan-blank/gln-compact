@@ -47,12 +47,6 @@ noncomputable def logDerivIdealSheaf (k : Type u) [CommRing k] [IsNoetherianRing
       @logDerivIdeal k _ _ _ (sectionsAlgebra k p U.1) (P.ideal U) (I.ideal U) :=
   rfl
 
-theorem le_logDerivIdealSheaf (k : Type u) [CommRing k] [IsNoetherianRing k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p] (P I : X.IdealSheafData) :
-    I ≤ logDerivIdealSheaf k p P I := by
-  intro U
-  exact @le_logDerivIdeal k _ _ _ (sectionsAlgebra k p U.1) (P.ideal U) (I.ideal U)
-
 theorem logDerivIdealSheaf_mono (k : Type u) [CommRing k] [IsNoetherianRing k] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p] (P : X.IdealSheafData) :
     Monotone (logDerivIdealSheaf k p P) := by
@@ -85,12 +79,6 @@ theorem logDerivIdealSheafIter_succ (k : Type u) [CommRing k] [IsNoetherianRing 
       logDerivIdealSheaf k p P (logDerivIdealSheafIter k p P r I) :=
   rfl
 
-theorem logDerivIdealSheafIter_one (k : Type u) [CommRing k] [IsNoetherianRing k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
-    (P I : X.IdealSheafData) :
-    logDerivIdealSheafIter k p P 1 I = logDerivIdealSheaf k p P I :=
-  rfl
-
 theorem logDerivIdealSheafIter_add (k : Type u) [CommRing k] [IsNoetherianRing k]
     {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
     (P : X.IdealSheafData) (r s : ℕ) (I : X.IdealSheafData) :
@@ -116,16 +104,6 @@ theorem logDerivIdealSheafIter_add (k : Type u) [CommRing k] [IsNoetherianRing k
       rw [logDerivIdealSheafIter_succ, logDerivIdealSheaf_ideal, ih,
         @logDerivIdealIter_succ k _ _ _ (sectionsAlgebra k p U.1) (P.ideal U) r (I.ideal U)]
 
-theorem le_logDerivIdealSheafIter (k : Type u) [CommRing k] [IsNoetherianRing k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
-    (P : X.IdealSheafData) (r : ℕ) (I : X.IdealSheafData) :
-    I ≤ logDerivIdealSheafIter k p P r I := by
-  induction r with
-  | zero => exact le_of_eq (logDerivIdealSheafIter_zero k p P I).symm
-  | succ r ih =>
-      rw [logDerivIdealSheafIter_succ]
-      exact le_trans ih (le_logDerivIdealSheaf k p P (logDerivIdealSheafIter k p P r I))
-
 theorem logDerivIdealSheafIter_mono (k : Type u) [CommRing k] [IsNoetherianRing k]
     {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
     (P : X.IdealSheafData) (r : ℕ) :
@@ -139,14 +117,6 @@ theorem logDerivIdealSheafIter_mono (k : Type u) [CommRing k] [IsNoetherianRing 
       intro I J h
       rw [logDerivIdealSheafIter_succ, logDerivIdealSheafIter_succ]
       exact logDerivIdealSheaf_mono k p P (ih h)
-
-theorem logDerivIdealSheafIter_le_of_le (k : Type u) [CommRing k] [IsNoetherianRing k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
-    (P : X.IdealSheafData) {r r' : ℕ} (h : r ≤ r') (I : X.IdealSheafData) :
-    logDerivIdealSheafIter k p P r I ≤ logDerivIdealSheafIter k p P r' I := by
-  obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le h
-  rw [logDerivIdealSheafIter_add k p P r s I]
-  exact logDerivIdealSheafIter_mono k p P r (le_logDerivIdealSheafIter k p P s I)
 
 theorem logDerivIdealSheafIter_le_derivIdealSheafIter (k : Type u) [CommRing k] [IsNoetherianRing k]
     {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]

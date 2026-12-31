@@ -239,9 +239,6 @@ variable (B : Type u) [CommRing B] [Algebra R B]
 
 def pair (v : ι0 G → R) (x : ι0 G → B) : B := ∑ i, algebraMap R B (v i) * x i
 
-theorem pair_add_left (v v' : ι0 G → R) (x : ι0 G → B) : pair G B (v + v') x = pair G B v x + pair G B v' x := by
-  simp [pair, add_mul, Finset.sum_add_distrib]
-
 theorem pair_smul_left (r : R) (v : ι0 G → R) (x : ι0 G → B) :
     pair G B (r • v) x = algebraMap R B r * pair G B v x := by
   simp [pair, Finset.mul_sum, mul_assoc]
@@ -484,8 +481,6 @@ variable (R) (M : Type u) [AddCommGroup M] [Module R M]
 @[reducible] def opModule : Module Rᵐᵒᵖ M := Module.compHom M ((RingHom.id R).fromOpposite mul_comm)
 
 attribute [local instance] opModule
-
-theorem op_smul_eq (r : R) (m : M) : (MulOpposite.op r) • m = r • m := rfl
 
 scoped instance isCentralScalar : IsCentralScalar R M := ⟨fun _ _ => rfl⟩
 
@@ -860,11 +855,6 @@ end Notation
 section ModuleLemmas
 
 variable {Y : Scheme.{u}}
-
-lemma app_map {N N' : Y.Modules} (φ : N ⟶ N') {W W' : Y.Opens} (i : W' ⟶ W) (n : Γ(N, W)) :
-    φ.app W' (N.presheaf.map i.op n) = N'.presheaf.map i.op (φ.app W n) := by
-  have h := φ.mapPresheaf.naturality i.op
-  exact ConcreteCategory.congr_hom h n
 
 lemma inv_app_hom_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N, W)) :
     e.inv.app W (e.hom.app W n) = n := by
@@ -1700,11 +1690,6 @@ section ModuleLemmas
 
 variable {Y : Scheme.{u}}
 
-lemma app_map {N N' : Y.Modules} (φ : N ⟶ N') {W W' : Y.Opens} (i : W' ⟶ W) (n : Γ(N, W)) :
-    φ.app W' (N.presheaf.map i.op n) = N'.presheaf.map i.op (φ.app W n) := by
-  have h := φ.mapPresheaf.naturality i.op
-  exact ConcreteCategory.congr_hom h n
-
 def isoUnitOfFac {Y' Y'' : Scheme.{u}} (l : Y'' ⟶ Y') (ι : Y' ⟶ Y) (g : Y'' ⟶ Y) (h : l ≫ ι = g)
     (M : Y.Modules) (e : (Scheme.Modules.pullback ι).obj M ≅ SheafOfModules.unit Y'.ringCatSheaf) :
     (Scheme.Modules.pullback g).obj M ≅ SheafOfModules.unit Y''.ringCatSheaf :=
@@ -1740,8 +1725,6 @@ theorem θ_hom_snd : (θ c B C).hom ≫ sB c C = Limits.pullback.snd _ _ := by
     (pullback.congrHom rfl (specMap_comp B C)).hom) ≫ pullback.snd _ _ = _
   rw [Category.assoc, pullback.congrHom_hom, pullback.lift_snd, Category.comp_id,
     pullbackLeftPullbackSndIso_hom_snd]
-
-theorem snd_eq : Limits.pullback.snd (sB c B) (specMap B C) = (θ c B C).hom ≫ sB c C := (θ_hom_snd c B C).symm
 
 def μ (N : X.Modules) :
     (Scheme.Modules.pullback (Limits.pullback.fst (sB c B) (specMap B C))).obj (NB c N B) ≅

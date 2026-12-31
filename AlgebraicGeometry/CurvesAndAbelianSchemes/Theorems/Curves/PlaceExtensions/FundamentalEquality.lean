@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Places.ExistsPositiveOrder
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Places.OrderZeroIff
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.Algebra.Polynomial.Lifts
@@ -8,20 +7,6 @@ import Mathlib.NumberTheory.RamificationInertia.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.NonnegativeOfMem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.MemOfNonnegative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.MemIffNonnegative
-section
-
-open AlgebraicCurve
-theorem FermatLemmas.Dup.AlgebraicCurve.Place.exists_ord_pos {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) :
-    ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_exists_ord_pos.solution
-#p2m_type_eq_warn FermatLemmas.Dup.AlgebraicCurve.Place.exists_ord_pos AlgebraicCurve.Place.exists_ord_pos
-end
-section
-
-open AlgebraicCurve
-theorem FermatLemmas.Dup.AlgebraicCurve.Place.ord_eq_zero_iff_adicValuation_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {f : F} (hf : f ≠ 0) :
-    v.ord f = 0 ↔ v.adicValuation f = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_ord_eq_zero_iff_adicValuation_eq_one.solution
-#p2m_type_eq_warn FermatLemmas.Dup.AlgebraicCurve.Place.ord_eq_zero_iff_adicValuation_eq_one AlgebraicCurve.Place.ord_eq_zero_iff_adicValuation_eq_one
-end
 section
 namespace FermatProofs.S_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
@@ -43,17 +28,13 @@ p2m_export "AlgebraicCurve" "Place.restrict_fiber_finite Place.mem_fiber Fundame
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ramificationIndex ramificationIndex_pos restrict restrict_toValuationSubring ord_restrict restrict_fiber_finite restrictInclusion restrictResidueMap inertiaDeg fiber mem_fiber ext ResidueField deg adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow isPrincipalIdealRing_valuationSubring ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk ord_nonneg_of_mem mem_of_ord_nonneg mem_iff_ord_nonneg exists_ord_pos ord_eq_zero_iff_adicValuation_eq_one"
+p2m_export "AlgebraicCurve.Place" "ramificationIndex ramificationIndex_pos restrict restrict_toValuationSubring ord_restrict restrict_fiber_finite restrictInclusion restrictResidueMap inertiaDeg fiber mem_fiber ext ResidueField deg adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow isPrincipalIdealRing_valuationSubring ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk"
 p2m_open "AlgebraicCurve.Place"
 
 section IntegrallyClosed
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.ord_neg (f : F) : w.ord (-f) = w.ord f := by
-  simp only [ord, Valuation.map_neg]
-
-p2m_export "AlgebraicCurve.Place" "ord_neg"
 
 private theorem _root_.AlgebraicCurve.Place.mem_of_eval_monic_eq_zero {P : Polynomial F} (hP : P.Monic)
     (hcoeff : ∀ i, P.coeff i ∈ w.toValuationSubring) {x : F} (hx : P.eval x = 0) :
@@ -85,26 +66,6 @@ private theorem _root_.AlgebraicCurve.Place.mem_maximalIdeal_iff_ord_pos {x : F}
 
 p2m_export "AlgebraicCurve.Place" "mem_maximalIdeal_iff_ord_pos"
 end IntegrallyClosed
-
-section SupportTransfer
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F'] [Algebra F F']
-  [FiniteDimensional F F']
-
-variable (w : Place K F')
-
-omit [FiniteDimensional F F'] in
-
-private theorem _root_.AlgebraicCurve.Place.aeval_mem {Q : Polynomial F} {x : F'}
-    (hcoeff : ∀ i, algebraMap F F' (Q.coeff i) ∈ w.toValuationSubring)
-    (hx : x ∈ w.toValuationSubring) :
-    Polynomial.aeval x Q ∈ w.toValuationSubring := by
-  rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum_range]
-  exact sum_mem fun i _ => mul_mem (hcoeff i) (pow_mem hx i)
-
-p2m_export "AlgebraicCurve.Place" "aeval_mem"
-
-end SupportTransfer
 
 section Chart
 
@@ -223,7 +184,7 @@ p2m_export "AlgebraicCurve" "Place.restrict_fiber_finite Place.mem_fiber Fundame
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ramificationIndex ramificationIndex_pos restrict restrict_toValuationSubring ord_restrict restrict_fiber_finite restrictInclusion restrictResidueMap inertiaDeg fiber mem_fiber ext ResidueField deg adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow isPrincipalIdealRing_valuationSubring ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk ord_nonneg_of_mem mem_of_ord_nonneg mem_iff_ord_nonneg exists_ord_pos ord_eq_zero_iff_adicValuation_eq_one"
+p2m_export "AlgebraicCurve.Place" "ramificationIndex ramificationIndex_pos restrict restrict_toValuationSubring ord_restrict restrict_fiber_finite restrictInclusion restrictResidueMap inertiaDeg fiber mem_fiber ext ResidueField deg adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow isPrincipalIdealRing_valuationSubring ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk"
 p2m_open "AlgebraicCurve.Place"
 
 section Uniqueness

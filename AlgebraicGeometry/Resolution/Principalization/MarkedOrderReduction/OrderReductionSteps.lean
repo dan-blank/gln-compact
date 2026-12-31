@@ -235,15 +235,6 @@ theorem callStep_eq_appendCall (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
   unfold callStep callSeq
   rw [dif_pos hd]
 
-theorem callStep_eq_self_of_not_dim (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → S.Seq)
-    (s : MarkedBlowupData T.structMap T.ideal T.mult T.boundary)
-    (J : (s.obj s.length).IdealSheafData) (μ : ℕ)
-    (hd : ¬ (topTriple T s J μ).dim ≤ T.dim) :
-    callStep hinv T rc s J μ = s := by
-  unfold callStep
-  rw [dif_neg hd]
-
 theorem callStep_eq_concat (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
     (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → S.Seq)
     (s : MarkedBlowupData T.structMap T.ideal T.mult T.boundary)
@@ -306,14 +297,6 @@ theorem phaseOneLoop_eq_of_not_cont (f : ℕ) (h : ¬ PhaseOneCont T (phaseOneLo
     rw [phaseOneLoop_succ_of_not_cont hinv T rc n hn']
     exact ih
 
-theorem phaseOneLoop_eq_of_exists_stop (F : ℕ)
-    (h : ∃ f ≤ F, ¬ PhaseOneCont T (phaseOneLoop hinv T rc f)) :
-    ∀ g, F ≤ g → phaseOneLoop hinv T rc g = phaseOneLoop hinv T rc F := by
-  obtain ⟨f, hfF, hf⟩ := h
-  intro g hg
-  have key := phaseOneLoop_eq_of_not_cont hinv T rc f hf
-  rw [key g (hfF.trans hg), key F hfF]
-
 theorem phaseOne_eq :
     phaseOne hinv T rc =
       phaseOneLoop hinv T rc (maxOrderNat (nonMonomialPart T.boundary T.ideal) + 1) :=
@@ -350,15 +333,6 @@ theorem phaseTwoLoop_eq_of_not_cont
       exact h
     rw [phaseTwoLoop_succ_of_not_cont hinv T rc s₀ n hn']
     exact ih
-
-theorem phaseTwoLoop_eq_of_exists_stop
-    (s₀ : MarkedBlowupData T.structMap T.ideal T.mult T.boundary) (F : ℕ)
-    (h : ∃ f ≤ F, ¬ PhaseTwoCont T (phaseTwoLoop hinv T rc s₀ f)) :
-    ∀ g, F ≤ g → phaseTwoLoop hinv T rc s₀ g = phaseTwoLoop hinv T rc s₀ F := by
-  obtain ⟨f, hfF, hf⟩ := h
-  intro g hg
-  have key := phaseTwoLoop_eq_of_not_cont hinv T rc s₀ f hf
-  rw [key g (hfF.trans hg), key F hfF]
 
 theorem phaseTwo_eq :
     phaseTwo hinv T rc =

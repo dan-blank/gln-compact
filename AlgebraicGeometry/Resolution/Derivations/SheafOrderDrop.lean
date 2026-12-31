@@ -92,16 +92,6 @@ theorem stalkIdeal_derivIdealSheafIter (k : Type u) [CommRing k] [IsNoetherianRi
       have h := stalkIdeal_derivIdealSheaf k p (derivIdealSheafIter k p r I) x
       rw [derivIdealSheafIter_succ, h, ih, derivIdealIter_succ]
 
-theorem le_orderAt_derivIdealSheaf (k : Type u) [CommRing k] [IsNoetherianRing k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
-    (I : X.IdealSheafData) (x : X) (n : ℕ) (h : ((n + 1 : ℕ) : ℕ∞) ≤ orderAt I x) :
-    (n : ℕ∞) ≤ orderAt (derivIdealSheaf k p I) x := by
-  rw [le_orderAt_iff] at h ⊢
-  rw [stalkIdeal_derivIdealSheaf k p I x]
-  have key := @derivIdeal_le_pow_of_le_pow k _ _ _ (stalkAlgebra k p x)
-    (stalkIdeal I x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (n + 1) h
-  rwa [Nat.add_sub_cancel] at key
-
 theorem le_orderAt_derivIdealSheafIter (k : Type u) [CommRing k] [IsNoetherianRing k]
     {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
     (I : X.IdealSheafData) (x : X) (n r : ℕ) (h : ((n + r : ℕ) : ℕ∞) ≤ orderAt I x) :

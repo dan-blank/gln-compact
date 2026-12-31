@@ -144,13 +144,6 @@ abbrev CallSeq (S : MarkedTriple.{u})
   MarkedBlowupSeq (s.proj s.length ≫ S.structMap) (tunedTop S s hft) (tuneExp S.mult)
     (extra ++ (s.boundary s.length).drop keep)
 
-private theorem callSeq_eq_callTriple_seq (S : MarkedTriple.{u})
-    (s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary)
-    (hft : AlgebraicGeometry.LocallyOfFiniteType (s.proj s.length ≫ S.structMap))
-    (extra : List (s.obj s.length).IdealSheafData) (keep : ℕ) :
-    CallSeq S s hft extra keep = (MaxContactStep.callTriple S s hft extra keep).Seq :=
-  rfl
-
 theorem structMap_callTriple (S : MarkedTriple.{u})
     (s : MarkedBlowupData S.structMap S.ideal S.mult S.boundary)
     (hft : AlgebraicGeometry.LocallyOfFiniteType (s.proj s.length ≫ S.structMap))

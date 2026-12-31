@@ -48,12 +48,6 @@ theorem IsStrictPullbackSeq.congr_upper {X' X : Scheme.{u}} {g : X' ⟶ X}
   subst ht
   exact h
 
-theorem IsStrictPullbackSeq.congr_lower {X' X : Scheme.{u}} {g : X' ⟶ X}
-    {t : BlowupSeq X'} {s s' : BlowupSeq X} (h : IsStrictPullbackSeq g t s) (hs : s = s') :
-    IsStrictPullbackSeq g t s' := by
-  subst hs
-  exact h
-
 theorem IsStrictPullbackSeq.cancelBaseChange {Q Y X : Scheme.{u}} {φ : Q ⟶ Y} {h : Y ⟶ X}
     [AlgebraicGeometry.Flat φ] [AlgebraicGeometry.Flat h]
     {u : BlowupSeq Q} {s : BlowupSeq X}
@@ -215,32 +209,6 @@ def TrimMarkingStable : Prop :=
     d.IsMarked T.structMap T.ideal T.mult (MaxContactBody.trim T).boundary →
       d.IsMarked T.structMap T.ideal T.mult T.boundary
 
-theorem markingDescends_of_descentFacts {hinv : IsoInvariance.{u}} {P : ℕ → Prop}
-    {A : ℕ → Principalization.{u}} {B : Principalization.{u}}
-    (hd : DescentFacts hinv P A B) : MarkingDescends hinv P A := by
-  intro T h d hpb
-  have hm : d.IsMarked T.structMap (MaxContactStep.tunedIdeal T h.valid)
-      (MaxContactStep.tuneMult T) T.boundary := hd.isMarked T h d hpb
-  exact ((tuning_compare hinv P A B hd T h d).1).mpr hm
-
-theorem coverFaithfullyFlat_of_descentFacts {hinv : IsoInvariance.{u}} {P : ℕ → Prop}
-    {A : ℕ → Principalization.{u}} {B : Principalization.{u}}
-    (hd : DescentFacts hinv P A B) : CoverFaithfullyFlat.{u} P := by
-  intro T h
-  exact ⟨hd.surjective_coverMap T h, hd.flat_coverMap T h⟩
-
-theorem trimValid_of_descentFacts {hinv : IsoInvariance.{u}} {P : ℕ → Prop}
-    {A : ℕ → Principalization.{u}} {B : Principalization.{u}}
-    (hd : DescentFacts hinv P A B) : TrimValid.{u} := by
-  intro T hT
-  exact hd.valid_trim T hT
-
-theorem trimMarkingStable_of_descentFacts {hinv : IsoInvariance.{u}} {P : ℕ → Prop}
-    {A : ℕ → Principalization.{u}} {B : Principalization.{u}}
-    (hd : DescentFacts hinv P A B) : TrimMarkingStable.{u} := by
-  intro T hv d hm
-  exact hd.isMarked_of_trim T hv d T.ideal T.mult hm
-
 theorem Hyp.trimValid {P : ℕ → Prop} {T : MarkedTriple.{u}} (h : Hyp P T)
     (htv : TrimValid.{u}) : Hyp P (MaxContactBody.trim T) := by
   refine ⟨?_, ?_, ?_, htv T h.valid⟩
@@ -281,22 +249,6 @@ theorem exists_blowupData_coverSeq_trim {hinv : IsoInvariance.{u}} {P : ℕ → 
     MaxContactStep.body_eq_remarkTriple hinv T (lowerFamily A T) h.valid h.coSupport_ne_empty
       (h.trimValid htv).valid d hdsome]
   exact MaxContactStep.remarkTriple_toBlowupSeq T d hm
-
-theorem isStrictPullbackSeq_of_eq_triple (hinv : IsoInvariance.{u})
-    (A : ℕ → Principalization.{u}) {T₁ T₂ : MarkedTriple.{u}} (hT : T₁ = T₂)
-    (hv₁ : T₁.Valid) (hv₂ : T₂.Valid) (d : BlowupData T₁.scheme) {Z : Scheme.{u}}
-    (ψ : T₂.scheme ⟶ Z) (w : BlowupSeq Z)
-    (hcrit : ∀ e : BlowupData T₂.scheme,
-      IsStrictPullbackSeq (MaxContactStep.coverMap T₂ hv₂)
-          (MaxContactStep.coverSeq T₂ hv₂ hinv (lowerFamily A T₂)).toSeq e.toSeq →
-        IsStrictPullbackSeq ψ e.toSeq w)
-    (hd : IsStrictPullbackSeq (MaxContactStep.coverMap T₁ hv₁)
-      (MaxContactStep.coverSeq T₁ hv₁ hinv (lowerFamily A T₁)).toSeq d.toSeq) :
-    IsStrictPullbackSeq (eqToHom (congrArg MarkedTriple.scheme hT) ≫ ψ) d.toSeq w := by
-  cases hT
-  have h : IsStrictPullbackSeq ψ d.toSeq w := hcrit d hd
-  refine h.congr_hom ?_
-  simp
 
 end MaxContactFunctor
 

@@ -379,22 +379,6 @@ theorem restrictIdeal_saturation {Y : Scheme.{u}} (F T : Y.IdealSheafData)
   obtain ⟨b, hb⟩ := exists_comp_saturationMorphism_eq_morphismRestrict F T V
   exact ker_eq_ker_of_factorizations _ _ inferInstance hqcR b a hb ha
 
-private theorem mem_basicOpen_iff_notMem_primeIdealOf {Y : Scheme.{u}} (V : Y.affineOpens)
-    (t : Γ(Y, V.1)) {x : ↥Y} (hx : x ∈ V.1) :
-    x ∈ Y.basicOpen t ↔ t ∉ (V.2.primeIdealOf ⟨x, hx⟩).asIdeal := by
-  have h1 : V.2.fromSpec.base (V.2.primeIdealOf ⟨x, hx⟩) = x := V.2.fromSpec_primeIdealOf ⟨x, hx⟩
-  have h2 : (V.2.primeIdealOf ⟨x, hx⟩) ∈ V.2.fromSpec ⁻¹ᵁ Y.basicOpen t ↔ x ∈ Y.basicOpen t := by
-    constructor
-    · intro h
-      rw [← h1]
-      exact h
-    · intro h
-      show V.2.fromSpec.base (V.2.primeIdealOf ⟨x, hx⟩) ∈ Y.basicOpen t
-      rw [h1]
-      exact h
-  rw [← h2, V.2.fromSpec_preimage_basicOpen]
-  exact PrimeSpectrum.mem_basicOpen t _
-
 private theorem support_compl_inf_eq_basicOpen {Y : Scheme.{u}} (F : Y.IdealSheafData)
     (V : Y.affineOpens) (t : Γ(Y, V.1)) (ht : F.ideal V = Ideal.span {t}) :
     F.support.compl ⊓ V.1 = Y.basicOpen t := by
@@ -627,29 +611,6 @@ theorem strictTransform_ideal_eq_comap_of_isUnit {X X₁ : Scheme.{u}} (π : X�
     (inferInstance : QuasiCompact (strictTransformMorphism π Z D))
   rw [strictTransform_eq_saturation π Z D]
   exact saturation_ideal_eq_of_isUnit (Z.comap π) (D.comap π) V t ht hu
-
-theorem strictTransform_ideal_eq_of_eq_mul {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
-    (Z D : X.IdealSheafData) [QuasiCompact (strictTransformMorphism π Z D)]
-    (V : X₁.affineOpens) (t : Γ(X₁, V.1))
-    (ht : (Z.comap π).ideal V = Ideal.span {t}) (J : Ideal Γ(X₁, V.1))
-    (hDJ : (D.comap π).ideal V = Ideal.span {t} * J)
-    (hJ : ∀ g : Γ(X₁, V.1), t * g ∈ J → g ∈ J) :
-    (strictTransform π Z D).ideal V = J := by
-  have hqc : QuasiCompact (saturationMorphism (Z.comap π) (D.comap π)) :=
-    (inferInstance : QuasiCompact (strictTransformMorphism π Z D))
-  rw [strictTransform_eq_saturation π Z D]
-  exact saturation_ideal_eq_of_eq_mul (Z.comap π) (D.comap π) V t ht J hDJ hJ
-
-theorem strictTransform_ideal_eq_top {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
-    (Z D : X.IdealSheafData) [QuasiCompact (strictTransformMorphism π Z D)]
-    (V : X₁.affineOpens) (t : Γ(X₁, V.1))
-    (ht : (Z.comap π).ideal V = Ideal.span {t}) (m : ℕ)
-    (hm : Ideal.span {t ^ m} ≤ (D.comap π).ideal V) :
-    (strictTransform π Z D).ideal V = ⊤ := by
-  have hqc : QuasiCompact (saturationMorphism (Z.comap π) (D.comap π)) :=
-    (inferInstance : QuasiCompact (strictTransformMorphism π Z D))
-  rw [strictTransform_eq_saturation π Z D]
-  exact saturation_ideal_eq_top (Z.comap π) (D.comap π) V t ht m hm
 
 theorem quasiCompact_strictTransformMorphism_of_noetherianSpace {X X₁ : Scheme.{u}}
     [NoetherianSpace X₁] (π : X₁ ⟶ X) (Z D : X.IdealSheafData) :

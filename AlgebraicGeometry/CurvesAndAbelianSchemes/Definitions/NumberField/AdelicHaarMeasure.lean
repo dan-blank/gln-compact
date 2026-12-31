@@ -192,13 +192,6 @@ def adelicGLHaar : @Measure (Matrix.GeneralLinearGroup n (AdeleRing R K)) (glBor
   haveI := borelSpace_glBorel n R K
   exact Measure.haar
 
-theorem isHaarMeasure_adelicGLHaar :
-    @Measure.IsHaarMeasure (Matrix.GeneralLinearGroup n (AdeleRing R K)) _ _ (glBorel n R K)
-      (adelicGLHaar n R K) := by
-  let := glBorel n R K
-  have := borelSpace_glBorel n R K
-  exact Measure.isHaarMeasure_haarMeasure _
-
 end GeneralLinear
 
 end NumberField.AdelicHaar

@@ -267,33 +267,6 @@ theorem minLevel_monomialTopTriple_monomialApprox_stop_eq_zero (hGeom : Monomial
     (isLocallyMonomialTriple_monomialTopTriple_monomialApprox hGeom hinv T hT
       (monomialStop hinv T)) hne)
 
-theorem not_stepOK_monomialApprox_monomialStop (hGeom : MonomialGeomInputs.{u})
-    (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (hT : MonomialStep.IsLocallyMonomialTriple T) :
-    ¬ MarkedBlowupData.MonomialDef1 (monomialApprox hinv T (monomialStop hinv T)) := by
-  intro h
-  have h0 : minLevel (monomialTopTriple T (monomialApprox hinv T (monomialStop hinv T))).ideal
-      (monomialTopTriple T (monomialApprox hinv T (monomialStop hinv T))).mult
-      (monomialTopTriple T (monomialApprox hinv T (monomialStop hinv T))).boundary = 0 :=
-    minLevel_monomialTopTriple_monomialApprox_stop_eq_zero hGeom hinv T hT
-  exact minLevel_monomialTopTriple_ne_zero_of_stepOK T
-    (monomialApprox hinv T (monomialStop hinv T)) h h0
-
-theorem stalls_monomialApprox_monomialStop (hGeom : MonomialGeomInputs.{u})
-    (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (hT : MonomialStep.IsLocallyMonomialTriple T) :
-    MarkedBlowupData.Stalls hinv
-      (emptyMarkedData T.structMap T.ideal T.mult T.boundary) (monomialStop hinv T) := by
-  refine (MarkedBlowupData.monomial_lemma12 hinv
-      (emptyMarkedData T.structMap T.ideal T.mult T.boundary) (monomialStop hinv T)).mpr ?_
-  exact not_stepOK_monomialApprox_monomialStop hGeom hinv T hT
-
-theorem exists_stalls_monomialLoop (hGeom : MonomialGeomInputs.{u}) (hinv : IsoInvariance.{u})
-    (T : MarkedTriple.{u}) (hT : MonomialStep.IsLocallyMonomialTriple T) :
-    ∃ n : ℕ, MarkedBlowupData.Stalls hinv
-      (emptyMarkedData T.structMap T.ideal T.mult T.boundary) n :=
-  ⟨monomialStop hinv T, stalls_monomialApprox_monomialStop hGeom hinv T hT⟩
-
 theorem monomialPrincipalization_length (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u}) :
     (monomialPrincipalization hinv T).length = monomialStop hinv T := by
   rw [monomialPrincipalization_apply, MarkedBlowupData.toMarkedSeq_length, monomialSeq_length]

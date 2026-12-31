@@ -36,10 +36,6 @@ scoped instance instTranscendental [PerfectField K] [IsCurveOver K F] :
     Algebra.Transcendental K F :=
   Algebra.transcendental_iff_not_isAlgebraic.mpr not_isAlgebraic
 
-theorem exists_transcendental [PerfectField K] [IsCurveOver K F] :
-    ∃ t : F, Transcendental K t :=
-  Algebra.Transcendental.transcendental
-
 theorem trdeg_pos [PerfectField K] [IsCurveOver K F] :
     0 < Algebra.trdeg K F :=
   _root_.trdeg_pos K F

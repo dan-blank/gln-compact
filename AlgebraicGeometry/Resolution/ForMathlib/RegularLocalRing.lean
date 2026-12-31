@@ -449,18 +449,6 @@ theorem notMem_span_singleton {R : Type*} [CommRing R] [IsRegularLocalRing R] {�
     exact toCotangent_mul_eq_smul r (x i) (hx i) hmem2
   exact false_of_eq_smul_of_linearIndependent hli hij _ key
 
-theorem span_singleton_prod_eq_iInf {R : Type*} [CommRing R] [IsRegularLocalRing R] {ι : Type*}
-    [Fintype ι] (x : ι → R) (hx : ∀ i, x i ∈ IsLocalRing.maximalIdeal R)
-    (hli : LinearIndependent (IsLocalRing.ResidueField R)
-      (fun i => (IsLocalRing.maximalIdeal R).toCotangent ⟨x i, hx i⟩ :
-        ι → IsLocalRing.CotangentSpace R)) :
-    Ideal.span ({∏ i, x i} : Set R) = ⨅ i, Ideal.span ({x i} : Set R) := by
-  classical
-  rw [Hironaka.span_singleton_prod_eq_biInf x Finset.univ
-      (fun i _ => isPrime_span_singleton x hx hli i)
-      (fun i _ j _ hij => notMem_span_singleton x hx hli hij)]
-  exact iInf_congr fun i => iInf_pos (Finset.mem_univ i)
-
 theorem isRadical_span_singleton_prod {R : Type*} [CommRing R] [IsRegularLocalRing R] {ι : Type*}
     [Fintype ι] (x : ι → R) (hx : ∀ i, x i ∈ IsLocalRing.maximalIdeal R)
     (hli : LinearIndependent (IsLocalRing.ResidueField R)
@@ -471,14 +459,5 @@ theorem isRadical_span_singleton_prod {R : Type*} [CommRing R] [IsRegularLocalRi
   exact Hironaka.isRadical_span_singleton_prod_finset x Finset.univ
     (fun i _ => isPrime_span_singleton x hx hli i)
     (fun i _ j _ hij => notMem_span_singleton x hx hli hij)
-
-theorem isReduced_quotient_span_singleton_prod {R : Type*} [CommRing R] [IsRegularLocalRing R]
-    {ι : Type*} [Fintype ι] (x : ι → R) (hx : ∀ i, x i ∈ IsLocalRing.maximalIdeal R)
-    (hli : LinearIndependent (IsLocalRing.ResidueField R)
-      (fun i => (IsLocalRing.maximalIdeal R).toCotangent ⟨x i, hx i⟩ :
-        ι → IsLocalRing.CotangentSpace R)) :
-    IsReduced (R ⧸ Ideal.span ({∏ i, x i} : Set R)) := by
-  rw [← Ideal.isRadical_iff_quotient_reduced]
-  exact isRadical_span_singleton_prod x hx hli
 
 end IsRegularLocalRing

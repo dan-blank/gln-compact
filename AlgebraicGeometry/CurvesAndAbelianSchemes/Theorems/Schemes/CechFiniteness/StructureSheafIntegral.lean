@@ -1926,11 +1926,6 @@ def columnCohomologyEquivCochain (a b : ℕ) :
   (Submodule.Quotient.equiv _ _ (kerVerticalDiffEquiv p πZ K K' a b) (colB_eq_pi p πZ K K' a b)).trans
     (Submodule.quotientPi (fun σ => relAltCechCoboundaries p πZ K' (K.inter σ) b))
 
-theorem columnCohomologyEquivCochain_mk (a b : ℕ) (x : LinearMap.ker ((D).dV a b)) (σ : K.Idx a) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    columnCohomologyEquivCochain p πZ K K' a b (Submodule.Quotient.mk x) σ = Submodule.Quotient.mk (kerVerticalDiffEquiv p πZ K K' a b x σ) :=
-  rfl
-
 theorem columnCohomologyEquivCochain_comp_diff (a b : ℕ) :
     (columnCohomologyEquivCochain p πZ K K' (a + 1) b).toLinearMap ∘ₗ DoubleComplex.columnCohomologyDiff (D) a b
       = (relHPresheaf p πZ K' b).d K a ∘ₗ (columnCohomologyEquivCochain p πZ K K' a b).toLinearMap := by

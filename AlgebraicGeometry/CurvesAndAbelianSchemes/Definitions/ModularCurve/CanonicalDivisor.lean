@@ -18,14 +18,6 @@ variable (v : Place K F)
 private def uniformizer : F :=
   ((IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose : F)
 
-private theorem ord_uniformizer : v.ord v.uniformizer = 1 := by
-  have hirr := (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose_spec
-  simpa [uniformizer] using v.ord_coe_irreducible hirr
-
-private theorem uniformizer_ne_zero : v.uniformizer ≠ 0 := by
-  intro h
-  simpa [h, v.ord_zero] using v.ord_uniformizer
-
 def dCoord : Ω[F⁄K] := KaehlerDifferential.D K F v.uniformizer
 
 class DCoordGenerates : Prop where

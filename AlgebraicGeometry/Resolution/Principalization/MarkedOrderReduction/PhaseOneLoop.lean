@@ -285,36 +285,6 @@ theorem phaseOneStep_eq_concat (hG : GeomInputs.{u}) (hinv : IsoInvariance.{u}) 
     (isMarked_phaseOneCall hG hspec hT hdim s hcont)
   exact h
 
-private theorem nonMonomialPart_comap_eqToHom {A B : Scheme.{u}} (hAB : A = B)
-    (F : List B.IdealSheafData) (J : B.IdealSheafData) :
-    nonMonomialPart (List.map (fun D : B.IdealSheafData => D.comap (eqToHom hAB)) F)
-        (J.comap (eqToHom hAB)) = (nonMonomialPart F J).comap (eqToHom hAB) := by
-  subst hAB
-  simp only [eqToHom_refl]
-  rw [list_map_comap_id]
-  simp
-
-theorem topNonMonomial_concat (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (s : MarkedBlowupData T.structMap T.ideal T.mult T.boundary)
-    (t : MarkedBlowupData (s.proj s.length ≫ T.structMap) (s.ideal s.length) T.mult
-      (s.boundary s.length))
-    (ht : 0 < t.length)
-    (h : (s.concat t hinv).obj (s.concat t hinv).length = t.obj t.length) :
-    topNonMonomial T (s.concat t hinv) =
-      (nonMonomialPart (t.boundary t.length) (t.ideal t.length)).comap (eqToHom h) := by
-  have key : ∀ D : StageData.{u} T.base,
-      D = (s.concat t hinv).stage (s.concat t hinv).length →
-      ∀ hh : D.amb = t.obj t.length,
-        nonMonomialPart D.boundary D.ideal =
-          (nonMonomialPart (t.boundary t.length) (t.ideal t.length)).comap (eqToHom hh) := by
-    intro D hD
-    subst hD
-    rw [MarkedBlowupData.concat_stage_top s t hinv ht]
-    intro hh
-    simp only [StageData.transport_ideal, StageData.transport_boundary]
-    exact nonMonomialPart_comap_eqToHom hh (t.boundary t.length) (t.ideal t.length)
-  exact key ((s.concat t hinv).stage (s.concat t hinv).length) rfl h
-
 private def stageNonMonomialOrder {k : Type u} [Field k] (D : StageData.{u} k) : ℕ :=
   maxOrderNat (nonMonomialPart D.boundary D.ideal)
 
@@ -483,24 +453,6 @@ private theorem phaseOneInv_phaseOneLoop_add_le_of_forall (hG : GeomInputs.{u})
       have hih := ih hf'
       rw [hstep]
       omega
-
-theorem phaseOneCont_of_phaseOneCont_phaseOneLoop (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (rc : (S : MarkedTriple.{u}) → S.dim ≤ T.dim → S.Seq) {f g : ℕ} (hgf : g ≤ f)
-    (h : PhaseOneCont T (phaseOneLoop hinv T rc f)) :
-    PhaseOneCont T (phaseOneLoop hinv T rc g) := by
-  by_contra hn
-  have he := phaseOneLoop_eq_of_not_cont hinv T rc g hn f hgf
-  rw [he] at h
-  exact hn h
-
-theorem phaseOneInv_phaseOneLoop_add_le (hG : GeomInputs.{u}) (hinv : IsoInvariance.{u}) {n : ℕ}
-    {A B : Principalization.{u}} (hspec : IsOrderRedSpec (fun d => d ≤ n) A B)
-    {T : MarkedTriple.{u}} (hT : T.Valid) (hdim : T.dim ≤ n) (f : ℕ)
-    (hcont : PhaseOneCont T (phaseOneLoop hinv T (recCall T A) f)) :
-    phaseOneInv T (phaseOneLoop hinv T (recCall T A) f) + f ≤
-      maxOrderNat (nonMonomialPart T.boundary T.ideal) :=
-  phaseOneInv_phaseOneLoop_add_le_of_forall hG hinv hspec hT hdim f
-    (fun _g hg => phaseOneCont_of_phaseOneCont_phaseOneLoop hinv T (recCall T A) hg hcont) f le_rfl
 
 theorem not_phaseOneCont_phaseOne (hG : GeomInputs.{u}) (hinv : IsoInvariance.{u}) {n : ℕ}
     {A B : Principalization.{u}} (hspec : IsOrderRedSpec (fun d => d ≤ n) A B)

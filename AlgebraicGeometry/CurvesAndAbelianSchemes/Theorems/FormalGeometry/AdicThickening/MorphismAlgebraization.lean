@@ -80,10 +80,6 @@ noncomputable def tauLin (U : V.Opens) : (pushforwardUnit π ι₁).obj U →ₗ
     congr 2
     exact appLE_congr_hom (by rw [← Category.assoc, hy]) ⊤ _ _ le_top
 
-theorem tauLin_apply (U : V.Opens) (x : (pushforwardUnit π ι₁).obj U) :
-    tauLin π ι₁ ι₀ y hy U x =
-      (show Γ(Z₀, ι₀ ⁻¹ᵁ U) from y.appLE (ι₁ ⁻¹ᵁ U) (ι₀ ⁻¹ᵁ U) (preimage_le ι₁ ι₀ y hy U) x) := rfl
-
 noncomputable def tau : AffHom (pushforwardUnit π ι₁) (pushforwardUnit π ι₀) where
   app U := tauLin π ι₁ ι₀ y hy U.1
   app_smul U a x := by
@@ -534,8 +530,6 @@ def N (U : X.affineOpens) : Submodule (A U) (G.obj U.1) where
     rintro a _ ⟨x, rfl⟩
     exact ⟨a • x, φ.app_smul U a x⟩
 
-theorem mem_N {U : X.affineOpens} {g : G.obj U.1} : g ∈ N φ U ↔ ∃ x, φ.app U x = g := Iff.rfl
-
 theorem exists_sub_one_mem (I : Ideal R) (W : X.affineOpens) [Module.Finite (A W) (G.obj W.1)]
     (h : LinearMap.range (φ.app W) ⊔ I • (⊤ : Submodule R (G.obj W.1)) = ⊤) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f W.1
@@ -566,9 +560,6 @@ theorem exists_sub_one_mem (I : Ideal R) (W : X.affineOpens) [Module.Finite (A W
   have := hs0 (Submodule.Quotient.mk g) Submodule.mem_top
   rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero] at this
   exact this
-
-theorem algebraMap_basicOpen (U : X.affineOpens) (t : A U) :
-    algebraMap (A U) Γ(X, X.basicOpen t) = (X.presheaf.map (homOfLE (X.basicOpen_le t)).op).hom := rfl
 
 theorem surj_basicOpen_of_smul_mem (hGq : G.IsQuasicoherent) (W : X.affineOpens) (s : A W)
     (hs : ∀ g : G.obj W.1, ∃ x, φ.app W x = s • g) :
@@ -828,9 +819,6 @@ def u (n : ℕ) : AffHom (unit f) (S.B n) :=
       change S.structureApp n U.1 ((X.presheaf.map (homOfLE hU).op).hom a) =
         (S.B n).res hU (show (S.B n).obj U'.1 from S.structureApp n U'.1 a)
       rw [B_res, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE, Scheme.Hom.appLE_map])
-
-theorem u_app (n : ℕ) (U : X.affineOpens) (a : A U) :
-    ((S.u n).app U (show (unit f).obj U.1 from a) : S.BΓ n U.1) = S.structureApp n U.1 a := rfl
 
 theorem transitionApp_structureApp (n : ℕ) (U : X.Opens) (a : Γ(X, U)) : S.transitionApp n U (S.structureApp (n + 1) U a) = S.structureApp n U a := by
   change ((S.h (n + 1)).appLE U _ le_rfl ≫ (S.yn n).appLE _ _ (S.pre_le n U)).hom a = _

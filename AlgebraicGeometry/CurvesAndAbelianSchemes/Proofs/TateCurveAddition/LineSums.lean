@@ -11,10 +11,6 @@ namespace TateCurve
 p2m_export "TateCurve" "cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz xDivTerm_eq_mul_Fz tent Fz_natAbs add_le_of_mem_Sols sum_mul_Fz_eq_sum_lines_nat sum_mul_Fz_eq_sum_lines_int cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm b a₄ curve xDivTerm xCoeff addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex tate_series_identities_part_two tate_series_identities_part_four"
 p2m_open "TateCurve"
 
-theorem Fz_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {v : K} (a : ℤ),
-      Fz v⁻¹ a = Fz v a :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.2.2.2.1
-
 theorem xCoeff_mul_add_xCoeff_mul_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) (n : ℕ),
       xCoeff (u * v) n + xCoeff (u * v⁻¹) n = ∑ d ∈ n.divisors, (d : K) * (Fz u (d : ℤ) * Fz v (d : ℤ) + 2 * Fz u (d : ℤ) + 2 * Fz v (d : ℤ)) :=
   TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.1

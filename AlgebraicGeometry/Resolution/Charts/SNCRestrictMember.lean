@@ -191,24 +191,6 @@ theorem charts_lemma5 {X : Scheme.{u}} {k : Type u} [Field k]
     ((E.eraseIdx j).map fun D => D.comap (E[j]'hj).subschemeι)
     (exists_chart_comap_subschemeι_eraseIdx p E hE j hj)
 
-theorem charts_lemma10 {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (E : List X.IdealSheafData) (hE : CoordinatesDef2 p E)
-    (n : ℕ) : CoordinatesDef2 p (E.take n) := by
-  obtain ⟨hsm, hpos⟩ := (coordinates_lemma28 p E).mp hE
-  have hlen : (E.take n).length ≤ E.length := List.length_take_le' ..
-  refine (coordinates_lemma28 p (E.take n)).mpr
-    ⟨fun D hD => hsm D (List.mem_of_mem_take hD), fun x => ?_⟩
-  obtain ⟨U, hxU, m, c, a, h1, h2, h3⟩ := (hpos x).exists_chart
-  refine coordinates_lemma21 ⟨U, hxU, m, c, a, ?_, ?_, ?_⟩
-  · intro i hi i' hi' t hai hai'
-    exact h1 i (lt_of_lt_of_le hi hlen) i' (lt_of_lt_of_le hi' hlen) t hai hai'
-  · intro i hi hn
-    rw [List.getElem_take]
-    exact h2 i _ hn
-  · intro i hi t hai
-    rw [List.getElem_take]
-    exact h3 i _ t hai
-
 theorem charts_lemma6 {X : Scheme.{u}} {k : Type u} [Field k]
     (p : X ⟶ Spec (CommRingCat.of k)) (E : List X.IdealSheafData) (hE : CoordinatesDef2 p E)
     (j : ℕ) (hj : j < E.length) (D : X.IdealSheafData) (hD : E[j]'hj = D) :
@@ -216,13 +198,6 @@ theorem charts_lemma6 {X : Scheme.{u}} {k : Type u} [Field k]
       ((E.eraseIdx j).map fun F => F.comap D.subschemeι) := by
   subst hD
   exact charts_lemma5 p E hE j hj
-
-theorem charts_lemma11 {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (E : List X.IdealSheafData) (hE : CoordinatesDef2 p E)
-    (j : ℕ) (hj : j < E.length) (n : ℕ) :
-    CoordinatesDef2 ((E[j]'hj).subschemeι ≫ p)
-      (((E.eraseIdx j).map fun D => D.comap (E[j]'hj).subschemeι).take n) :=
-  charts_lemma10 _ _ (charts_lemma5 p E hE j hj) n
 
 end Hironaka
 

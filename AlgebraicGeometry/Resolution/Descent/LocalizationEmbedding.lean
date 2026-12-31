@@ -275,11 +275,6 @@ theorem appTop_liftSection (k : Type u) [Field k] (M : ℕ) {A : Scheme.{u}}
     (ConcreteCategory.hom (Scheme.Hom.appTop ρ)) (liftSection k M ρ F) = F :=
   (exists_liftSection k M ρ F).choose_spec
 
-abbrev padEmb (k : Type u) [Field k] (M : ℕ) {A : Scheme.{u}}
-    (ρ : A ⟶ affineSpaceIdx k (ULift.{u, 0} (Fin M))) [IsClosedImmersion ρ] :
-    A ⟶ padSpace k M :=
-  ρ ≫ linEmbLeft k M 1
-
 private theorem padPullback_def (k : Type u) [Field k] (M : ℕ)
     (G : ↑((affineSpaceIdx k (ULift.{u, 0} (Fin M))).presheaf.obj (Opposite.op ⊤))) :
     padPullback k M G = (ConcreteCategory.hom (Scheme.Hom.appTop (projFst k M 1))) G :=

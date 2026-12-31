@@ -469,11 +469,6 @@ private theorem pow_mul_ctrlTransform_succ (s : MarkedBlowupSeq p N μ E)
       (ctrlTransform_eq_ctrlIdeal s I m (i + 1))).trans
     (hd.trans (comap_ctrlTransform_eq_comap_ctrlIdeal s I m i).symm)
 
-private theorem bdry_ofMarkedSeq (s : MarkedBlowupSeq p N μ E) (i : ℕ) (hi : i ≤ s.length) :
-    ((MarkedBlowupData.ofMarkedSeq s).toBlowupData).bdry E i = s.boundary i :=
-  (MarkedBlowupData.bdry_eq_boundary (MarkedBlowupData.ofMarkedSeq s) i hi).trans
-    (MarkedBlowupData.ofMarkedSeq_boundary s i)
-
 private theorem center_orderAt_eq (s : MarkedBlowupSeq p N μ E)
     (hord : ∀ i ≤ s.length, ∀ x : ↥(s.obj i), orderAt (s.ideal i) x ≤ (μ : ℕ∞))
     (i : ℕ) (hi : i < s.length) (x : ↥(s.obj i)) (hx : x ∈ (s.center i).support) :
@@ -657,21 +652,6 @@ theorem princCert_ctrlTransform (hG : GeomInputs.{u}) {T : MarkedTriple.{u}} (hT
     exact (MarkedBlowupSeq.mem_boundaryLocus_iff s i x).2 ⟨D, hD, hxD⟩
   exact PrincCert.toOrder (MarkedBlowupSeq.monFactor s M T.mult i) (s.ideal i) μ hsp.eq_mul
     hMsub hμ (s.center_order i hi) (hcert i hi)
-
-theorem nonMonomialPart_monomialPart_ctrlTransform_final (hG : GeomInputs.{u})
-    {T : MarkedTriple.{u}} (hT : T.Valid) {M N : T.scheme.IdealSheafData}
-    (hsplit : IsMonomialSplitting T.boundary T.ideal M N)
-    {μ : ℕ} (hμ : T.mult ≤ μ) (s : MarkedBlowupSeq T.structMap N μ T.boundary)
-    (hord : ∀ i ≤ s.length, ∀ x : ↥(s.obj i), orderAt (s.ideal i) x ≤ (μ : ℕ∞))
-    (hTop : (T.subst (s.obj s.length) (s.stageMap s.length)
-      (MarkedBlowupSeq.ctrlTransform s T.ideal T.mult s.length) (s.boundary s.length)).Valid) :
-    nonMonomialPart (s.boundary s.length)
-        (MarkedBlowupSeq.ctrlTransform s T.ideal T.mult s.length) = s.ideal s.length ∧
-      monomialPart (s.boundary s.length)
-        (MarkedBlowupSeq.ctrlTransform s T.ideal T.mult s.length) =
-          MarkedBlowupSeq.monFactor s M T.mult s.length := by
-  have hspl := (phaseOneSplitting hG hT hsplit hμ s hord s.length le_rfl).1
-  exact ⟨hG.nonMonomialPart_eq _ hTop _ _ hspl, hG.monomialPart_eq _ hTop _ _ hspl⟩
 
 theorem maxOrderNat_final_lt {k : Type u} [Field k] {X : Scheme.{u}}
     {p : X ⟶ Spec (CommRingCat.of k)} {N : X.IdealSheafData} {μ : ℕ}

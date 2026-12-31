@@ -41,34 +41,6 @@ private theorem ker_comp_iso {X Y Z : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersi
     (f ≫ φ.hom).ker = f.ker.comap φ.inv :=
   ker_of_isPullback (p := 𝟙 X) (IsPullback.of_horiz_isIso ⟨by simp⟩)
 
-theorem smoothBaseChange {X X' X'' X₂ : Scheme.{u}}
-    {s : X' ⟶ Spec (CommRingCat.of k)} {τ : X ⟶ X'} [IsClosedImmersion τ]
-    {g : X'' ⟶ X'} [AlgebraicGeometry.Smooth g] {τ'' : X₂ ⟶ X''} {p : X₂ ⟶ X}
-    {c : ℕ} (H : IsPullback p τ'' τ g) (h : LocallyConstCodim s τ c) :
-    LocallyConstCodim (g ≫ s) τ'' c := by
-  intro x
-  obtain ⟨U, hU, q, hq, hqs, hker⟩ := h (p.base x)
-  have : AlgebraicGeometry.Smooth q := hq
-  have : AlgebraicGeometry.Smooth (g.resLE U (g ⁻¹ᵁ U) le_rfl) := smooth_resLE g U
-  have hw : τ.base (p.base x) = g.base (τ''.base x) :=
-    congrArg (fun m : X₂ ⟶ X' => m.base x) H.w
-  refine ⟨g ⁻¹ᵁ U, ?_, g.resLE U (g ⁻¹ᵁ U) le_rfl ≫ q, inferInstance, ?_, ?_⟩
-  · show g.base (τ''.base x) ∈ U
-    rw [← hw]
-    exact hU
-  · rw [Category.assoc, hqs, ← Category.assoc, resLE_comp_ι g U, Category.assoc]
-  · calc restrictIdeal τ''.ker (g ⁻¹ᵁ U)
-        = (τ.ker.comap g).comap (g ⁻¹ᵁ U).ι := by
-          rw [restrictIdeal_eq, ker_of_isPullback H]
-      _ = τ.ker.comap ((g ⁻¹ᵁ U).ι ≫ g) := by rw [Scheme.IdealSheafData.comap_comp]
-      _ = τ.ker.comap (g.resLE U (g ⁻¹ᵁ U) le_rfl ≫ U.ι) := by rw [resLE_comp_ι g U]
-      _ = (τ.ker.comap U.ι).comap (g.resLE U (g ⁻¹ᵁ U) le_rfl) := by
-          rw [Scheme.IdealSheafData.comap_comp]
-      _ = ((coordSubspaceIdeal k c Finset.univ).comap q).comap
-            (g.resLE U (g ⁻¹ᵁ U) le_rfl) := by rw [← restrictIdeal_eq, hker]
-      _ = (coordSubspaceIdeal k c Finset.univ).comap
-            (g.resLE U (g ⁻¹ᵁ U) le_rfl ≫ q) := by rw [Scheme.IdealSheafData.comap_comp]
-
 theorem resOpen {X X' : Scheme.{u}}
     {s : X' ⟶ Spec (CommRingCat.of k)} {τ : X ⟶ X'} [IsClosedImmersion τ] {c : ℕ}
     (h : LocallyConstCodim s τ c) (O : X'.Opens) :

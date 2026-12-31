@@ -65,22 +65,10 @@ theorem restrictIdeal_comap_eq_comap_resLE_restrictIdeal {X Y : Scheme.{u}} (f :
   show (I.comap f).comap V.ι = (I.comap U.ι).comap (f.resLE U V h)
   rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, hcomp]
 
-abbrev cosupport {X : Scheme.{u}} (I : X.IdealSheafData) : TopologicalSpace.Closeds X :=
-  I.support
-
-theorem cosupport_eq {X : Scheme.{u}} (I : X.IdealSheafData) :
-    cosupport I = I.support := rfl
-
 def VanishesAlong {X : Scheme.{u}} (I J : X.IdealSheafData) : Prop := I ≤ J
 
 theorem vanishesAlong_iff {X : Scheme.{u}} (I J : X.IdealSheafData) :
     VanishesAlong I J ↔ I ≤ J := Iff.rfl
-
-theorem vanishesAlong_refl {X : Scheme.{u}} (I : X.IdealSheafData) : VanishesAlong I I :=
-  le_refl I
-
-theorem vanishesAlong_top {X : Scheme.{u}} (I : X.IdealSheafData) : VanishesAlong I ⊤ :=
-  le_top
 
 def NonzeroOnComponents {X : Scheme.{u}} (I : X.IdealSheafData) : Prop :=
   ∀ T ∈ irreducibleComponents (↥X), ¬ T ⊆ (I.support : Set ↥X)
@@ -192,26 +180,6 @@ theorem CoordinatesDef1.exists_chart {X : Scheme.{u}} {k : Type u} [Field k]
       restrictIdeal Z U = c.coordIdeal S :=
   h x hx
 
-theorem coordinates_lemma9 {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (Z : X.IdealSheafData)
-    (E : List X.IdealSheafData) :
-    CoordinatesDef1 p Z E ↔
-      ∀ x ∈ Z.support,
-        ∃ (U : X.Opens) (_ : x ∈ U) (m : ℕ) (c : EtaleChart p U m) (S : Finset (Fin m)),
-          restrictIdeal Z U = c.coordIdeal S ∧
-          ∃ a : ℕ → Option (Fin m),
-            (∀ i < E.length, ∀ j < E.length, ∀ t : Fin m, a i = some t → a j = some t → i = j) ∧
-            (∀ i, ∀ h : i < E.length, a i = none → restrictIdeal (E[i]'h) U = ⊤) ∧
-            (∀ i, ∀ h : i < E.length, ∀ t : Fin m, a i = some t →
-              restrictIdeal (E[i]'h) U = c.coordIdeal {t}) := by
-  constructor
-  · intro h x hx
-    obtain ⟨U, hU, m, c, a, S, h1, h2, h3, h4⟩ := h x hx
-    exact ⟨U, hU, m, c, S, h4, a, h1, h2, h3⟩
-  · intro h x hx
-    obtain ⟨U, hU, m, c, S, h4, a, h1, h2, h3⟩ := h x hx
-    exact ⟨U, hU, m, c, a, S, h1, h2, h3, h4⟩
-
 theorem coordinates_lemma14 {X : Scheme.{u}} {k : Type u} [Field k]
     {p : X ⟶ Spec (CommRingCat.of k)} {Z : X.IdealSheafData}
     {E : List X.IdealSheafData}
@@ -291,36 +259,5 @@ theorem CoordinatesDef1.exists_chart_cons {X : Scheme.{u}} {k : Type u} [Field k
       simp only [List.length_cons]; omega
     have := h1 (i + 1) hi' (j + 1) hj' t hti htj
     omega
-
-theorem CoordinatesDef3.head {X : Scheme.{u}} {k : Type u} [Field k]
-    {p : X ⟶ Spec (CommRingCat.of k)} {D : X.IdealSheafData} {L : List X.IdealSheafData}
-    {x : X} (h : CoordinatesDef3 p (D :: L) x) : CoordinatesDef3 p [D] x := by
-  obtain ⟨U, hU, m, c, a, h1, h2, h3⟩ := h
-  have hzero : 0 < (D :: L).length := by simp
-  refine ⟨U, hU, m, c, a, ?_, ?_, ?_⟩
-  · intro i hi j hj t hti htj
-    simp only [List.length_singleton] at hi hj
-    omega
-  · intro i hi hni
-    simp only [List.length_singleton] at hi
-    have hi0 : i = 0 := by omega
-    subst hi0
-    have := h2 0 hzero hni
-    simpa using this
-  · intro i hi t ht
-    simp only [List.length_singleton] at hi
-    have hi0 : i = 0 := by omega
-    subst hi0
-    have := h3 0 hzero t ht
-    simpa using this
-
-theorem CoordinatesDef2.head {X : Scheme.{u}} {k : Type u} [Field k]
-    {p : X ⟶ Spec (CommRingCat.of k)} {D : X.IdealSheafData} {L : List X.IdealSheafData}
-    (h : CoordinatesDef2 p (D :: L)) : CoordinatesDef2 p [D] := by
-  refine ⟨?_, fun x => (h.2 x).head⟩
-  intro D' hD'
-  simp only [List.mem_singleton] at hD'
-  subst hD'
-  exact h.1 D' (by simp)
 
 end Hironaka

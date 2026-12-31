@@ -116,13 +116,6 @@ def toIdx {i : ℕ} (s : (𝔘 ι).Idx i) : ProjSpaceCech.Idx r i := ⟨c s, fun
 
 def ofIdx {i : ℕ} (σ : ProjSpaceCech.Idx r i) : (𝔘 ι).Idx i := ⟨fun v => ULift.up (σ.1 v), fun _ _ h => σ.2 h⟩
 
-theorem toIdx_ofIdx {i : ℕ} (σ : ProjSpaceCech.Idx r i) : toIdx (ofIdx (ι := ι) σ) = σ := rfl
-theorem ofIdx_toIdx {i : ℕ} (s : (𝔘 ι).Idx i) : ofIdx (toIdx s) = s := rfl
-theorem toIdx_face {i : ℕ} (s : (𝔘 ι).Idx (i + 1)) (t : Fin (i + 2)) :
-    toIdx ((𝔘 ι).face s t) = ProjSpaceCech.Idx.face r (toIdx s) t := rfl
-theorem ofIdx_face {i : ℕ} (σ : ProjSpaceCech.Idx r (i + 1)) (t : Fin (i + 2)) :
-    ofIdx (ι := ι) (ProjSpaceCech.Idx.face r σ t) = (𝔘 ι).face (ofIdx σ) t := rfl
-
 abbrev I {i : ℕ} (s : (𝔘 ι).Idx i) : Finset (Fin (r + 1)) := ProjSpaceCech.Idx.img r (toIdx s)
 
 theorem mem_I_iff {i : ℕ} (s : (𝔘 ι).Idx i) (l : Fin (r + 1)) : l ∈ I s ↔ ∃ v, c s v = l := by
@@ -135,8 +128,6 @@ theorem chosenIndex_mem {i : ℕ} (s : (𝔘 ι).Idx i) : ch s ∈ I s := c_mem_
 theorem card_I {i : ℕ} (s : (𝔘 ι).Idx i) : (I s).card = i + 1 := ProjSpaceCech.Idx.card_img r (toIdx s)
 
 abbrev W {i : ℕ} (s : (𝔘 ι).Idx i) : P.Opens := ⨅ v, pullbackChart ι (c s v)
-
-theorem inter_eq {i : ℕ} (s : (𝔘 ι).Idx i) : (𝔘 ι).inter s = W s := rfl
 
 theorem W_le {i : ℕ} (s : (𝔘 ι).Idx i) (v : Fin (i + 1)) : W s ≤ pullbackChart ι (c s v) := iInf_le _ v
 
@@ -421,16 +412,10 @@ def β {i : ℕ} (s : (𝔘 ι).Idx i) : GradedModule.sec (Md ι hθ d) (I s) �
     rintro ⟨x⟩ ⟨y⟩
     exact fracToSection_add s x y)
 
-theorem β_mk {i : ℕ} (s : (𝔘 ι).Idx i) (x : GradedModule.Frac (Md ι hθ d) (I s)) :
-    β hθ d k s (GradedModule.sec.mk _ _ x) = fracToSection hθ d k s x := rfl
-
 theorem uPow_smul_β_mk {i : ℕ} (s : (𝔘 ι).Idx i) (a : Fin (r + 1) → ℕ) (ha : ∀ l ∉ I s, a l = 0)
     (f : (Md ι hθ d).M) (hf : f ∈ (Md ι hθ d).grade (∑ l, (a l : ℤ))) :
     uPow s a ⨳ β hθ d k s (GradedModule.sec.mk _ _ ⟨a, ha, f, hf⟩) = (G k).res (W_le_pullbackChart s) (f (degInt d a) k (ch s)) :=
   uPow_smul_fracToSection s ⟨a, ha, f, hf⟩
-
-theorem c_face {i : ℕ} (s : (𝔘 ι).Idx (i + 1)) (t : Fin (i + 2)) (v : Fin (i + 1)) :
-    c ((𝔘 ι).face s t) v = c s (t.succAbove v) := rfl
 
 theorem I_face_subset {i : ℕ} (s : (𝔘 ι).Idx (i + 1)) (t : Fin (i + 2)) : I ((𝔘 ι).face s t) ⊆ I s :=
   ProjSpaceCech.Idx.img_face_subset r (toIdx s) t

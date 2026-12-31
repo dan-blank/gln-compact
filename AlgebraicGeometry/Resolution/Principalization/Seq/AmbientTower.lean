@@ -269,14 +269,6 @@ theorem ambientTower_length {S X : Scheme.{u}} (ι : S ⟶ X)
         ¬ T ⊆ ((s.center i).support : Set ↥(s.obj i))) :
     (ambientTower ι s hres hno descentField1).length = s.length := rfl
 
-theorem ambientTower_obj_zero {S X : Scheme.{u}} (ι : S ⟶ X)
-    [AlgebraicGeometry.IsClosedImmersion ι] [AlgebraicGeometry.IsNoetherian X]
-    (s : BlowupData S) (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u})
-    (descentField1 : ∀ i, i < s.length → ∀ T ∈ irreducibleComponents ↥(s.obj i),
-        ¬ T ⊆ ((s.center i).support : Set ↥(s.obj i))) :
-    (ambientTower ι s hres hno descentField1).obj 0 = X := rfl
-
 theorem ambientTower_isoZero {S X : Scheme.{u}} (ι : S ⟶ X)
     [AlgebraicGeometry.IsClosedImmersion ι] [AlgebraicGeometry.IsNoetherian X]
     (s : BlowupData S) (hres : BlowupRestrictsToClosedSubscheme.{u})

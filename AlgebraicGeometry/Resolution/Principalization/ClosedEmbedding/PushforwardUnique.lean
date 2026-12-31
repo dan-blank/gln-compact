@@ -24,10 +24,6 @@ structure PushforwardData {S X : Scheme.{u}} (j : S ⟶ X) (BS : BlowupSeq S) (B
   center : ∀ (i : ℕ) (hi : i < B.length),
     B.center i = imageIdeal (σ i hi.le) (BS.center i)
 
-private theorem ker_comp_eq_imageIdeal_ker {W A B : Scheme.{u}} (g : W ⟶ A) (w : A ⟶ B) :
-    (g ≫ w).ker = imageIdeal w g.ker :=
-  Scheme.Hom.ker_comp g w
-
 private theorem comap_imageIdeal_of_isIso {A B : Scheme.{u}} (f : A ⟶ B) [IsIso f]
     (J : A.IdealSheafData) :
     (imageIdeal f J).comap f = J := by

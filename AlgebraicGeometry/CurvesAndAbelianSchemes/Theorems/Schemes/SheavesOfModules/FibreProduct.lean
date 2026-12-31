@@ -34,9 +34,6 @@ noncomputable scoped instance (U : X.Opens) :
     PreservesLimitsOfShape WalkingCospan (sectionsFunctorAt (X := X) U) := by
   unfold sectionsFunctorAt; infer_instance
 
-theorem sectionsFunctorAt_map {M N : X.Modules} (φ : M ⟶ N) (U : X.Opens) (x : Γ(M, U)) :
-    (sectionsFunctorAt U).map φ x = φ.app U x := rfl
-
 end AlgebraicGeometry.Scheme.Modules.FibreProductSections
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective.AlgebraicGeometry.Scheme FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective.AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective.AlgebraicGeometry.Scheme.Modules.FibreProductSections"
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective.AlgebraicGeometry.Scheme FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective.AlgebraicGeometry.Scheme.Modules"

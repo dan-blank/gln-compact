@@ -27,9 +27,6 @@ noncomputable section
 
 namespace Hironaka
 
-noncomputable abbrev ambientSumSpace (k : Type u) [Field k] (M n : ℕ) : Scheme.{u} :=
-  affineSpaceIdx k (ULift.{u, 0} (Fin M ⊕ Fin n))
-
 private theorem appTop_comp_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (s : ↑(Z.presheaf.obj (Opposite.op ⊤))) :
     (ConcreteCategory.hom (Scheme.Hom.appTop (f ≫ g))) s

@@ -130,11 +130,6 @@ theorem isBlowup_id_of_isEffectiveCartier {X : Scheme.{u}} (I : X.IdealSheafData
     intro y hy
     rw [← hy, Category.comp_id]
 
-theorem IsBlowup.hom_ext_of_isBlowup {X X₁ X₂ : Scheme.{u}} {π₁ : X₁ ⟶ X} {π₂ : X₂ ⟶ X}
-    {I : X.IdealSheafData} (h₁ : IsBlowup π₁ I) (h₂ : IsBlowup π₂ I)
-    {a b : X₁ ⟶ X₂} (ha : a ≫ π₂ = π₁) (hb : b ≫ π₂ = π₁) : a = b :=
-  h₂.hom_ext h₁.1 ha hb
-
 theorem IsBlowup.exists_iso {X X₁ X₂ : Scheme.{u}} {π₁ : X₁ ⟶ X} {π₂ : X₂ ⟶ X}
     {I : X.IdealSheafData} (h₁ : IsBlowup π₁ I) (h₂ : IsBlowup π₂ I) :
     ∃ e : X₁ ≅ X₂, e.hom ≫ π₂ = π₁ := by

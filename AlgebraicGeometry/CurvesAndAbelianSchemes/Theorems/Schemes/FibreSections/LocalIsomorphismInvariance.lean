@@ -18,10 +18,6 @@ namespace R2LocIso
 
 variable {S : Type u} [CommRing S]
 
-noncomputable def dualIso {X : Scheme.{u}} {M M' : X.Modules} (e : M ≅ M') :
-    Scheme.Modules.dual M ≅ Scheme.Modules.dual M' :=
-  ((MonoidalClosed.internalHom (C := X.Modules)).mapIso e.op.symm).app (𝟙_ X.Modules)
-
 theorem geomFibreH0Finrank_eq_of_locIsoOnBase {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of S)) {𝓛 𝓛' : A.Modules}
     (h : LocIsoOnBase f 𝓛 𝓛') (k : Type u) [Field k] (sk : S →+* k) :
     Scheme.Modules.geomFibreH0Finrank f 𝓛 k sk = Scheme.Modules.geomFibreH0Finrank f 𝓛' k sk := by

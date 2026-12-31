@@ -37,11 +37,6 @@ private theorem smooth_of_isPullback {A B C D : Scheme.{u}} {f : A ⟶ B} {g : A
     AlgebraicGeometry.Smooth f :=
   MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth) sq.flip inferInstance
 
-private theorem flat_of_isPullback {A B C D : Scheme.{u}} {f : A ⟶ B} {g : A ⟶ C}
-    {h : B ⟶ D} {k : C ⟶ D} (sq : IsPullback f g h k) [AlgebraicGeometry.Flat k] :
-    AlgebraicGeometry.Flat f :=
-  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) sq.flip inferInstance
-
 private theorem isPullback_of_unique {P A C B : Scheme.{u}} (e : P ⟶ A) [IsIso e]
     (ψ : A ⟶ C) (h : C ⟶ B) (φ : A ⟶ B) (hψ : ψ ≫ h = φ)
     (huniq : ∀ (T : Scheme.{u}) (v : T ⟶ A) (u : T ⟶ C), u ≫ h = v ≫ φ → u = v ≫ ψ) :
@@ -208,18 +203,9 @@ section Bare
 
 variable {X X' : Scheme.{u}} {φ : X' ⟶ X}
 
-theorem smooth_map {s' : BlowupSeq X'} {s : BlowupSeq X} (c : PullbackComparison φ s' s)
-    [AlgebraicGeometry.Smooth φ] (j : ℕ) (hj : j ≤ s'.length) :
-    AlgebraicGeometry.Smooth (c.map j hj) :=
-  smooth_of_isPullback (c.isPullback j hj)
-
 theorem smooth_topMap {s' : BlowupSeq X'} {s : BlowupSeq X} (c : PullbackComparison φ s' s)
     [AlgebraicGeometry.Smooth φ] : AlgebraicGeometry.Smooth c.topMap :=
   smooth_of_isPullback c.topMap_isPullback
-
-theorem flat_topMap {s' : BlowupSeq X'} {s : BlowupSeq X} (c : PullbackComparison φ s' s)
-    [AlgebraicGeometry.Flat φ] : AlgebraicGeometry.Flat c.topMap :=
-  flat_of_isPullback c.topMap_isPullback
 
 end Bare
 
@@ -231,12 +217,6 @@ variable {p : X ⟶ Spec (CommRingCat.of k)} {q : Y ⟶ Spec (CommRingCat.of k')
 variable {g : Y ⟶ X}
 variable {I : X.IdealSheafData} {I' : Y.IdealSheafData} {m : ℕ}
 variable {E : List X.IdealSheafData} {E' : List Y.IdealSheafData}
-
-abbrev ComapAt {S : MarkedBlowupSeq p I m E} {S' : MarkedBlowupSeq q I' m E'}
-    (c : PullbackComparison g S'.toBlowupSeq S.toBlowupSeq)
-    (K : ∀ i : ℕ, (S.obj i).IdealSheafData) (K' : ∀ j : ℕ, (S'.obj j).IdealSheafData)
-    (j : ℕ) (hj : j ≤ S'.length) (i : ℕ) (hi : i ≤ c.idx j) : Prop :=
-  K' j = (K i).comap (c.mapTo j hj i hi)
 
 theorem topTransport_family {s : MarkedBlowupData p I m E} {s' : MarkedBlowupData q I' m E'}
     (d : PullbackComparison g s'.toMarkedSeq.toBlowupSeq s.toMarkedSeq.toBlowupSeq)
@@ -319,34 +299,5 @@ theorem isPullbackSeq_of_length_zero_of_centers_invisible {A B : Scheme.{u}} (φ
       exact (one_le_orderAt_iff_mem_support _ _).2 hz
     rw [htop, orderAt_top] at key
     simp at key
-
-namespace MaxContactBody
-
-theorem finalTracked_comap_topMap {k : Type u} [Field k] {X Y : Scheme.{u}}
-    {p : X ⟶ Spec (CommRingCat.of k)} {q : Y ⟶ Spec (CommRingCat.of k)} {g : Y ⟶ X}
-    [AlgebraicGeometry.Flat g]
-    {I : X.IdealSheafData} {I' : Y.IdealSheafData} {m : ℕ}
-    {E : List X.IdealSheafData} {E' : List Y.IdealSheafData}
-    (s : MarkedBlowupData p I m E) (s' : MarkedBlowupData q I' m E')
-    (d : PullbackComparison g s'.toMarkedSeq.toBlowupSeq s.toMarkedSeq.toBlowupSeq)
-    (H : X.IdealSheafData)
-    (hN : ∀ i : ℕ, i ≤ s.length → AlgebraicGeometry.IsNoetherian (s.obj i))
-    (hN' : ∀ j : ℕ, j ≤ s'.length → AlgebraicGeometry.IsNoetherian (s'.obj j))
-    (hzero : trackedIdeal s' (H.comap g) 0 =
-      (trackedIdeal s H 0).comap (d.mapTo 0 (Nat.zero_le _) 0 (Nat.zero_le _)))
-    (hrec : ∀ i : ℕ, i < s.length →
-      trackedIdeal s H (i + 1) =
-        strictTransform (s.map i) (s.center i) (trackedIdeal s H i))
-    (hrec' : ∀ j : ℕ, j < s'.length →
-      trackedIdeal s' (H.comap g) (j + 1) =
-        strictTransform (s'.map j) (s'.center j) (trackedIdeal s' (H.comap g) j))
-    (htop : finalTracked s H = trackedIdeal s H s.length)
-    (htop' : finalTracked s' (H.comap g) = trackedIdeal s' (H.comap g) s'.length) :
-    finalTracked s' (H.comap g) = (finalTracked s H).comap d.topMap := by
-  rw [htop, htop']
-  exact PullbackComparison.topTransport_family d (trackedIdeal s H)
-    (trackedIdeal s' (H.comap g)) hN hN' hzero hrec hrec'
-
-end MaxContactBody
 
 end Hironaka

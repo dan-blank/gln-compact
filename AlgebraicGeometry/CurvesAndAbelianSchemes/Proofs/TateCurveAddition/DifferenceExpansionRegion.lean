@@ -18,10 +18,6 @@ namespace TateCurve
 p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum symProdNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm cauchyMulInt sum_Ico_divisorSum_mul_eq_sum_Sols Fz Gz zpowSubInv_neg symmPowerSum_mul_antisymmPowerSum xDivTerm_eq_mul_Fz tent tent_one cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
-theorem Fz_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {v : K} (a : ℤ),
-      Fz v⁻¹ a = Fz v a :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.2.2.2.1
-
 end TateCurve
 
 set_option autoImplicit false

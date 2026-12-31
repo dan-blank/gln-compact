@@ -29,10 +29,6 @@ namespace TateCurve
 p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
-theorem Fz_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {v : K} (a : ℤ),
-      Fz v⁻¹ a = Fz v a :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.2.2.2.1
-
 theorem cauchyMulInt_psiCoeffFull_eq_rows : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (u v : K) (M : ℕ),
       cauchyMulInt (psiCoeffFull u) (psiCoeffFull v) M = ∑ i ∈ Finset.Ico 1 M, ∑ d ∈ i.divisors, ∑ e ∈ (M - i).divisors, (d : K) ^ 2 * (e : K) ^ 2 * (Gz u (d : ℤ) * Gz v (e : ℤ)) :=
   TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
@@ -457,20 +453,6 @@ theorem neg (hf : HasCanonicalTable K f) : HasCanonicalTable K fun u v M => -(f 
 theorem sub (hf : HasCanonicalTable K f) (hg : HasCanonicalTable K g) :
     HasCanonicalTable K fun u v M => f u v M - g u v M :=
   (hf.add hg.neg).congr fun _ _ _ _ _ _ _ _ _ _ => by ring
-
-theorem const_mul (c : K) (hc : ‖c‖ ≤ 1) (hf : HasCanonicalTable K f) :
-    HasCanonicalTable K fun u v M => c * f u v M := by
-  obtain ⟨w, hw, hrow⟩ := hf
-  refine ⟨fun M k j => c * w M k j, fun M k j => by
-    calc ‖c * w M k j‖ = ‖c‖ * ‖w M k j‖ := norm_mul _ _
-      _ ≤ 1 * 1 := mul_le_mul hc (hw M k j) (norm_nonneg _) zero_le_one
-      _ = 1 := by norm_num, ?_⟩
-  intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
-  rw [hrow u v hu hv hu1 hv1 hm hd M hM, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => by ring
 
 end HasCanonicalTable
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"

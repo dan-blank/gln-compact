@@ -63,6 +63,4 @@ theorem rows : (RowComap.{u} ∧ CartierLocalCriterion.{u} ∧ RowExt.{u} ∧ Ro
   have : AdmissibleBlowupDomination.{u} := by apply headDominate <;> assumption
   exact ⟨⟨‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›⟩, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›⟩
 
-theorem top : Top.{u} := rows.2
-
 end FlatteningTheory

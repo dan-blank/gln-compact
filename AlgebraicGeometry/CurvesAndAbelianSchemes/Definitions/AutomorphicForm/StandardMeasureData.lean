@@ -1,9 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.AdelicBox
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.SiegelVolume
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.CentreCutSiegelSet
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.SiegelCoordinates
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open NumberField.AdelicHaar NumberField.AdelicLevel NumberField.AdelicBox
-open AutomorphicForm AutomorphicForm.AdelicSiegelSet NumberField.SiegelVolume
+open AutomorphicForm AutomorphicForm.AdelicSiegelSet
 
 noncomputable section
 

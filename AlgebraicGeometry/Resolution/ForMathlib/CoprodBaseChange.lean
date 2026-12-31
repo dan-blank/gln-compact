@@ -71,10 +71,4 @@ theorem isPullback_sigmaMap_sigmaDesc {ι : Type u} [Finite ι] {A Y : Scheme.{u
     intro a
     simp [husnd a]
 
-theorem isPullback_sigmaDesc_sigmaMap {ι : Type u} [Finite ι] {A Y : Scheme.{u}} (i : Y ⟶ A)
-    (B C : ι → Scheme.{u}) (j : ∀ a, C a ⟶ B a) (q : ∀ a, C a ⟶ Y) (h : ∀ a, B a ⟶ A)
-    (hsq : ∀ a, IsPullback (j a) (q a) (h a) i) :
-    IsPullback (Limits.Sigma.desc q) (Limits.Sigma.map j) i (Limits.Sigma.desc h) :=
-  (isPullback_sigmaMap_sigmaDesc i B C j q h hsq).flip
-
 end Hironaka

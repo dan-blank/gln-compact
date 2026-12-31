@@ -102,8 +102,6 @@ lemma net_add_sub_iff (m n : ℤ) :
   rw [net]; conv_rhs => rw [← sub_eq_zero]
   ring_nf
 
-lemma addMulSub_three_one : addMulSub W 3 1 = W 2 * W 1 := rfl
-
 lemma addMulSub_even (m n : ℤ) : addMulSub W (2 * m) (2 * n) = W (m + n) * W (m - n) := by
   simp_rw [addMulSub, ← left_distrib, ← mul_sub_left_distrib, Int.mul_tdiv_cancel_left _ two_ne_zero]
 
@@ -488,11 +486,6 @@ lemma oddRec (m : ℤ) : OddRec W m := (rel₃_iff_oddRec W m).mp (ell _ _ _)
 include ell in
 lemma evenRec (m : ℤ) : EvenRec W m := (rel₃_iff_evenRec W m).mp (ell _ _ _)
 
-include ell in
-lemma zero' [IsReduced R] : W 0 = 0 := by
-  have := ell 0 0 0
-  simp_rw [add_zero, sub_self, mul_assoc, ← pow_succ'] at this
-  exact IsReduced.eq_zero _ ⟨_, this⟩
 include ell in
 
 lemma zero (m : ℤ) (mem : W (2 * m) ∈ R⁰) : W 0 = 0 := by
@@ -1027,8 +1020,6 @@ abbrev curveRing : WeierstrassCurve Univ.Ring :=
 abbrev curveField : WeierstrassCurve Univ.Field :=
   WeierstrassCurve.baseChange curve Univ.Field
 
-lemma curveField_eq : curveField = pointedCurve := rfl
-
 end Univ
 
 def cusp : Affine ℤ := { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := 0 }
@@ -1469,8 +1460,6 @@ lemma zsmul_point_ne_zero (h0 : n ≠ 0) : n • Jacobian.point ≠ 0 := by
 lemma zsmul_point_ne (h : m ≠ n) : m • Jacobian.point ≠ n • Jacobian.point := by
   rw [← sub_ne_zero, sub_eq_add_neg, ← sub_zsmul]
   exact zsmul_point_ne_zero (sub_ne_zero.mpr h)
-
-lemma point_point : Jacobian.point.point = ⟦![polyToField (C X), polyToField Y, 1]⟧ := rfl
 
 abbrev smulPoly (n : ℤ) : Fin 3 → Poly := ![curve.φ n, curve.ωe n, curve.ψ n]
 

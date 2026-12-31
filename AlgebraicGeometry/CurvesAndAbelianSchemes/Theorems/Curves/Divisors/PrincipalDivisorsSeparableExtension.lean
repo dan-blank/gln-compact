@@ -21,7 +21,7 @@ p2m_export "AlgebraicCurve" "Place.finite_setOf_restrict_eq Place RationalFuncti
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ord_neg mem_of_eval_monic_eq_zero finite_setOf_restrict_eq restrict ord_restrict ord ord_mul toValuationSubring ord_nonneg_of_mem mem_of_ord_nonneg"
+p2m_export "AlgebraicCurve.Place" "mem_of_eval_monic_eq_zero finite_setOf_restrict_eq restrict ord_restrict ord ord_mul toValuationSubring"
 p2m_open "AlgebraicCurve.Place~ord_eq_zero_iff_adicValuation_eq_one~exists_ord_pos"
 
 section SupportTransfer
@@ -42,7 +42,6 @@ private theorem _root_.AlgebraicCurve.Place.aeval_mem {Q : Polynomial F} {x : F'
   rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum_range]
   exact sum_mem fun i _ => mul_mem (hcoeff i) (pow_mem hx i)
 
-p2m_export "AlgebraicCurve.Place" "aeval_mem"
 
 private theorem _root_.AlgebraicCurve.Place.exists_coeff_ord_ne_zero {f : F'} (hf : f ≠ 0) (hford : w.ord f ≠ 0) :
     ∃ i < (minpoly F f).natDegree, (minpoly F f).coeff i ≠ 0 ∧

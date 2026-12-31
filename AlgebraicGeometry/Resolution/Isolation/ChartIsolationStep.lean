@@ -35,13 +35,6 @@ abbrev chartPrincSeq (k : Type u) [Field k] [CharZero k] (Y : Scheme.{u})
   A k D.ambient D.ambientStruct (AlgebraicGeometry.Scheme.Hom.ker D.emb)
     D.nonzeroOnComponents_ker [] D.sncEmpty
 
-theorem toChartSetup_ambientSeq_eq (k : Type u) [Field k] [CharZero k] (Y : Scheme.{u})
-    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsReduced Y]
-    (pY : Y ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType pY]
-    [AlgebraicGeometry.QuasiCompact pY] (D : EmbeddingDatum k Y pY) (A : PrincAlg.{u}) :
-    (D.toChartSetup A).ambientSeq = (chartPrincSeq k Y pY D A).toBlowupSeq :=
-  D.toChartSetup_ambientSeq A
-
 structure ChartIsolationInputs (V : VanishingAssignment.{u}) (A : PrincAlg.{u}) : Prop where
   isolationField2 : ∀ (k : Type u) [Field k] [CharZero k] (Y : Scheme.{u})
       [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsReduced Y]
@@ -137,29 +130,6 @@ theorem disjoint_frozenComponent_of_princCert
       him1, him2, hirr1, hirr2, hg1, hg2, ⟨x, hx1, rfl⟩, ⟨x, hx2, rfl⟩⟩
     rfl hC₁sub hnotcenter (hmem C₁ hC₁comp ξ₁ hξ₁) (hmem C₂ h₂ ξ₂ hξ₂) hag1 hord1
     ((one_le_orderAt_iff_mem_support I ((S.resolutionDef21 i).base ξ₂)).1 (le_of_eq hord2.symm))
-
-theorem isOpen_frozenLocus_of_princCert
-    {V : VanishingAssignment.{u}} (hV : GeomInput V)
-    {k : Type u} [Field k] [CharZero k] {Y : Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
-    {pY : Y ⟶ Spec (CommRingCat.of k)} [AlgebraicGeometry.LocallyOfFiniteType pY]
-    (S : ChartSetup k Y pY) (i : ℕ)
-    [TopologicalSpace.NoetherianSpace ↥(S.resolutionDef17 i)]
-    (I : (S.level i).IdealSheafData) (Mem : Set ↥(S.level i))
-    (hcl : Topology.IsClosedEmbedding ⇑(S.resolutionDef21 i).base)
-    (hmem : ∀ C ∈ irreducibleComponents ↥(S.resolutionDef17 i),
-      ∀ ξ : ↥(S.resolutionDef17 i), IsGenericPoint ξ C → ((S.resolutionDef21 i).base ξ) ∉ Mem)
-    (hagree : ∀ C ∈ irreducibleComponents ↥(S.resolutionDef17 i),
-      ∀ ξ : ↥(S.resolutionDef17 i), IsGenericPoint ξ C →
-      ∀ hC : IsClosed (⇑(S.resolutionDef21 i).base '' C),
-        AgreeNear I (V (S.level i) ⟨⇑(S.resolutionDef21 i).base '' C, hC⟩) ((S.resolutionDef21 i).base ξ) ∧
-          orderAt I ((S.resolutionDef21 i).base ξ) = 1)
-    (hcert : ∃ q : S.level i ⟶ Spec (CommRingCat.of k),
-      PrincCert (S.level i) q I 1 Mem (S.ambientCenter i)) :
-    IsOpen (S.frozenLocus i) := by
-  rw [ChartSetup.frozenLocus_eq]
-  exact isOpen_sUnion_of_irreducibleComponents _
-    (fun C₁ hC₁ C₂ hC₂ hC₂' =>
-      disjoint_frozenComponent_of_princCert hV S i I Mem hcl hmem hagree hcert hC₁ hC₂ hC₂')
 
 theorem disjoint_frozenComponent_chart
     {V : VanishingAssignment.{u}} (hV : GeomInput V)

@@ -124,19 +124,6 @@ theorem seq_lemma7 (hcart : EffectiveCartierNoComponent.{u}) {T : MarkedTriple.{
     CoordinatesDef2 (s.stageMap i) (s.boundary i) :=
   (seq_lemma13 hcart hT s i hi).2
 
-theorem smooth_structMap_comp (hcart : EffectiveCartierNoComponent.{u}) {T : MarkedTriple.{u}}
-    (hT : T.Valid) (s : T.Seq) (i : ℕ) (hi : i ≤ s.toBlowupSeq.length) :
-    AlgebraicGeometry.Smooth (s.toBlowupSeq.structMap i ≫ T.structMap) := by
-  rw [← MarkedBlowupSeq.stageMap_eq]
-  exact smooth_stageMap hcart hT s i hi
-
-theorem seq_lemma8 (hcart : EffectiveCartierNoComponent.{u})
-    {T : MarkedTriple.{u}} (hT : T.Valid) (s : T.Seq) (i : ℕ)
-    (hi : i ≤ s.toBlowupSeq.length) :
-    CoordinatesDef2 (s.toBlowupSeq.structMap i ≫ T.structMap) (s.boundary i) := by
-  rw [← MarkedBlowupSeq.stageMap_eq]
-  exact seq_lemma7 hcart hT s i hi
-
 end MarkedBlowupSeq
 
 def SeqDimBound : Prop :=

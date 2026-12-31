@@ -89,11 +89,6 @@ end BlowupData
 
 namespace DivisorRedStep
 
-def preLocus (T : MarkedTriple.{u}) (j : ℕ) (hj : j < T.boundary.length) :
-    Set ↥(T.boundary.get ⟨j, hj⟩).subscheme :=
-  {x | connectedComponent x ⊆
-    ⇑(T.boundary.get ⟨j, hj⟩).subschemeι ⁻¹' coSupport T.ideal T.mult}
-
 noncomputable def preIdeal (T : MarkedTriple.{u}) (j : ℕ) (hj : j < T.boundary.length) :
     T.scheme.IdealSheafData :=
   if h : IsOpen {x : ↥(T.boundary.get ⟨j, hj⟩).subscheme |
@@ -174,54 +169,6 @@ theorem descend_eq_toMarkedSeq (hres : BlowupRestrictsToClosedSubscheme.{u})
       AlgebraicGeometry.IsNoetherian T.scheme := ⟨hdim, inferInstance⟩
   exact (dif_pos h1).trans ((dif_pos hpr).trans (dif_pos hmk))
 
-theorem descend_eq_empty_of_not_dim (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
-    (alg : ∀ S : MarkedTriple.{u}, S.dim < T.dim → S.Seq) (j : ℕ) (hj : j < T.boundary.length)
-    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
-    (pre : BlowupData T.scheme → BlowupData T.scheme)
-    (h : ¬ ((lowerTriple T j hj I₀ E₀).dim < T.dim ∧
-      AlgebraicGeometry.IsNoetherian T.scheme)) :
-    descend hres hno T alg j hj I₀ E₀ pre =
-      emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
-  unfold descend
-  exact dif_neg h
-
-theorem descend_eq_empty_of_not_properCenters (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
-    (alg : ∀ S : MarkedTriple.{u}, S.dim < T.dim → S.Seq) (j : ℕ) (hj : j < T.boundary.length)
-    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
-    (pre : BlowupData T.scheme → BlowupData T.scheme)
-    [AlgebraicGeometry.IsNoetherian T.scheme]
-    (hdim : (lowerTriple T j hj I₀ E₀).dim < T.dim)
-    (hpr : ¬ (MarkedBlowupData.ofMarkedSeq
-      (alg (lowerTriple T j hj I₀ E₀) hdim)).toBlowupData.ProperCenters) :
-    descend hres hno T alg j hj I₀ E₀ pre =
-      emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
-  have hdn : (lowerTriple T j hj I₀ E₀).dim < T.dim ∧
-      AlgebraicGeometry.IsNoetherian T.scheme := ⟨hdim, inferInstance⟩
-  have hpr' : ¬ (MarkedBlowupData.ofMarkedSeq
-      (alg (lowerTriple T j hj I₀ E₀) hdn.1)).toBlowupData.ProperCenters := hpr
-  unfold descend
-  rw [dif_pos hdn, dif_neg hpr']
-
-theorem descend_eq_empty_of_not_isMarked (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
-    (alg : ∀ S : MarkedTriple.{u}, S.dim < T.dim → S.Seq) (j : ℕ) (hj : j < T.boundary.length)
-    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
-    (pre : BlowupData T.scheme → BlowupData T.scheme)
-    [AlgebraicGeometry.IsNoetherian T.scheme]
-    (hdim : (lowerTriple T j hj I₀ E₀).dim < T.dim)
-    (hpr : (MarkedBlowupData.ofMarkedSeq
-      (alg (lowerTriple T j hj I₀ E₀) hdim)).toBlowupData.ProperCenters)
-    (hmk : ¬ (pre (ambientTower (T.boundary.get ⟨j, hj⟩).subschemeι
-        (MarkedBlowupData.ofMarkedSeq (alg (lowerTriple T j hj I₀ E₀) hdim)).toBlowupData
-        hres hno hpr)).IsMarked T.structMap T.ideal T.mult T.boundary) :
-    descend hres hno T alg j hj I₀ E₀ pre =
-      emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
-  have h1 : (lowerTriple T j hj I₀ E₀).dim < T.dim ∧
-      AlgebraicGeometry.IsNoetherian T.scheme := ⟨hdim, inferInstance⟩
-  exact (dif_pos h1).trans ((dif_pos hpr).trans (dif_neg hmk))
-
 noncomputable def step (hres : BlowupRestrictsToClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
     (alg : ∀ S : MarkedTriple.{u}, S.dim < T.dim → S.Seq) (j : ℕ) : T.Seq :=
@@ -243,14 +190,6 @@ noncomputable def step (hres : BlowupRestrictsToClosedSubscheme.{u})
             (BlowupData.prepend (preIdeal T j hj) hb)
         else emptyMarkedSeq T.structMap T.ideal T.mult T.boundary
   else emptyMarkedSeq T.structMap T.ideal T.mult T.boundary
-
-theorem step_eq_empty_of_le (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
-    (alg : ∀ S : MarkedTriple.{u}, S.dim < T.dim → S.Seq) (j : ℕ)
-    (hj : ¬ j < T.boundary.length) :
-    step hres hno T alg j = emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
-  unfold step
-  exact dif_neg hj
 
 theorem step_eq_empty_of_coSupport_empty (hres : BlowupRestrictsToClosedSubscheme.{u})
     (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
@@ -286,25 +225,6 @@ theorem step_eq_descend_of_isBlowup (hres : BlowupRestrictsToClosedSubscheme.{u}
         (BlowupData.prepend (preIdeal T j hj) hb) := by
   unfold step
   rw [dif_pos hj, if_neg hcs, if_neg hZ, dif_pos hb]
-
-theorem step_eq_empty_of_not_isBlowup (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
-    (alg : ∀ S : MarkedTriple.{u}, S.dim < T.dim → S.Seq) (j : ℕ)
-    (hj : j < T.boundary.length) (hcs : coSupport T.ideal T.mult ≠ (∅ : Set ↥T.scheme))
-    (hZ : preIdeal T j hj ≠ ⊤) (hb : ¬ IsBlowup (𝟙 T.scheme) (preIdeal T j hj)) :
-    step hres hno T alg j = emptyMarkedSeq T.structMap T.ideal T.mult T.boundary := by
-  unfold step
-  rw [dif_pos hj, if_neg hcs, if_neg hZ, dif_neg hb]
-
-noncomputable def stepBody (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
-    (alg : ∀ S : MarkedTriple.{u}, S.dim < T.dim → S.Seq) (j : ℕ) : T.Seq :=
-  step hres hno T alg j
-
-theorem stepBody_eq (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (hno : BlowupOfNoetherianIsNoetherian.{u}) (T : MarkedTriple.{u})
-    (alg : ∀ S : MarkedTriple.{u}, S.dim < T.dim → S.Seq) (j : ℕ) :
-    stepBody hres hno T alg j = step hres hno T alg j := rfl
 
 end DivisorRedStep
 

@@ -68,52 +68,6 @@ theorem maximalIdeal_pow_eq_ker_evalₐ (n : ℕ) :
     maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n = RingHom.ker (evalₐ (maximalIdeal A) n) := by
   rw [maximalIdeal_eq_map, ← Ideal.map_pow, ker_evalₐ_eq_map_pow _ maximalIdeal_fg]
 
-theorem maximalIdeal_eq_ker_evalₐ_one :
-    maximalIdeal (AdicCompletion (maximalIdeal A) A) = RingHom.ker (evalₐ (maximalIdeal A) 1) := by
-  rw [← maximalIdeal_pow_eq_ker_evalₐ, pow_one]
-
-theorem mem_maximalIdeal_iff (x : AdicCompletion (maximalIdeal A) A) :
-    x ∈ maximalIdeal (AdicCompletion (maximalIdeal A) A) ↔ evalₐ (maximalIdeal A) 1 x = 0 := by
-  rw [maximalIdeal_eq_ker_evalₐ_one, RingHom.mem_ker]
-
-section Scalars
-
-variable (k : Type*) [CommRing k] [Algebra k A]
-
-noncomputable def quotientMaximalIdealPowAlgHom (n : ℕ) :
-    (AdicCompletion (maximalIdeal A) A ⧸ maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n)
-      →ₐ[k] A ⧸ maximalIdeal A ^ n :=
-  Ideal.Quotient.liftₐ _ ((evalₐ (maximalIdeal A) n).restrictScalars k) fun x hx => by
-    rwa [maximalIdeal_pow_eq_ker_evalₐ, RingHom.mem_ker] at hx
-
-theorem quotientMaximalIdealPowAlgHom_mk (n : ℕ) (x : AdicCompletion (maximalIdeal A) A) :
-    quotientMaximalIdealPowAlgHom k n (Ideal.Quotient.mk _ x) = evalₐ (maximalIdeal A) n x :=
-  rfl
-
-theorem quotientMaximalIdealPowAlgHom_bijective (n : ℕ) :
-    Function.Bijective (quotientMaximalIdealPowAlgHom (A := A) k n) := by
-  constructor
-  · intro x y hxy
-    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
-    rw [quotientMaximalIdealPowAlgHom_mk, quotientMaximalIdealPowAlgHom_mk] at hxy
-    refine Ideal.Quotient.eq.mpr ?_
-    rw [maximalIdeal_pow_eq_ker_evalₐ, RingHom.mem_ker, map_sub, hxy, sub_self]
-  · intro z
-    obtain ⟨x, rfl⟩ := surjective_evalₐ (maximalIdeal A) n z
-    exact ⟨Ideal.Quotient.mk _ x, rfl⟩
-
-noncomputable def quotientMaximalIdealPowAlgEquiv (n : ℕ) :
-    (AdicCompletion (maximalIdeal A) A ⧸ maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n)
-      ≃ₐ[k] A ⧸ maximalIdeal A ^ n :=
-  AlgEquiv.ofBijective _ (quotientMaximalIdealPowAlgHom_bijective k n)
-
-theorem quotientMaximalIdealPowAlgEquiv_mk (n : ℕ) (x : AdicCompletion (maximalIdeal A) A) :
-    quotientMaximalIdealPowAlgEquiv k n (Ideal.Quotient.mk _ x) = evalₐ (maximalIdeal A) n x :=
-  rfl
-
-end Scalars
-
 end Local
 
 end AdicCompletion

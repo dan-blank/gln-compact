@@ -64,13 +64,7 @@ theorem toPoint_zero : toPoint (0 : L.AlgPoints hc T) = L.one _ := rfl
 
 theorem toPoint_neg (x : L.AlgPoints hc T) : toPoint (-x) = L.inv _ (toPoint x) := rfl
 
-theorem ofPoint_mul (x y : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) :
-    (ofPoint (L.mul _ x y) : L.AlgPoints hc T) = ofPoint x + ofPoint y := rfl
-
 theorem ofPoint_one : (ofPoint (L.one _) : L.AlgPoints hc T) = 0 := rfl
-
-theorem ofPoint_inv (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) :
-    (ofPoint (L.inv _ x) : L.AlgPoints hc T) = -ofPoint x := rfl
 
 theorem toPoint_nsmul (n : ℕ) (x : L.AlgPoints hc T) :
     toPoint (n • x) = L.nsmul _ n (toPoint x) := by
@@ -151,15 +145,8 @@ def map (a : T →ₐ[R] T') : L.AlgPoints hc T →+ L.AlgPoints hc T' :=
     rw [toPoint_add]
     exact mapPoint_mul a _ _
 
-theorem toPoint_map (a : T →ₐ[R] T') (x : L.AlgPoints hc T) :
-    toPoint (map a x) = mapPoint a (toPoint x) := rfl
-
 @[simp] theorem toPoint_map_coe (a : T →ₐ[R] T') (x : L.AlgPoints hc T) :
     (toPoint (map a x)).1 = Spec.map (CommRingCat.ofHom a.toRingHom) ≫ (toPoint x).1 := rfl
-
-theorem map_ofPoint (a : T →ₐ[R] T')
-    (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) :
-    map a (ofPoint x : L.AlgPoints hc T) = ofPoint (mapPoint a x) := rfl
 
 theorem map_id : map (AlgHom.id R T) = AddMonoidHom.id (L.AlgPoints hc T) := by
   refine AddMonoidHom.ext fun x => toPoint_injective (Subtype.ext ?_)
@@ -197,10 +184,6 @@ theorem smul_def (σ : T ≃ₐ[R] T) (x : L.AlgPoints hc T) : σ • x = map (�
 @[simp] theorem toPoint_smul_coe (σ : T ≃ₐ[R] T) (x : L.AlgPoints hc T) :
     (toPoint (σ • x)).1 = Spec.map (CommRingCat.ofHom (σ : T →ₐ[R] T).toRingHom) ≫ (toPoint x).1 :=
   rfl
-
-theorem smul_ofPoint (σ : T ≃ₐ[R] T)
-    (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) :
-    σ • (ofPoint x : L.AlgPoints hc T) = ofPoint (mapPoint (σ : T →ₐ[R] T) x) := rfl
 
 end AlgPoints
 

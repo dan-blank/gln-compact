@@ -180,8 +180,6 @@ def clS (H : Set (SchemeHomOver pt gN)) : Set N := (fun x => underlyingPoint₂ 
 
 def Zcl (H : Set (SchemeHomOver pt gN)) : Closeds N := ⟨closure (clS H), isClosed_closure⟩
 
-theorem coe_Zcl (H : Set (SchemeHomOver pt gN)) : (Zcl H : Set N) = closure (clS H) := rfl
-
 def ClosurePoints (H : Set (SchemeHomOver pt gN)) : Set (SchemeHomOver pt gN) := {x | underlyingPoint₂ x ∈ (Zcl H : Set N)}
 
 theorem mem_closurePoints_iff (H : Set (SchemeHomOver pt gN)) (x : SchemeHomOver pt gN) :
@@ -541,9 +539,6 @@ def zariskiClosureGroupLaw : RelativeGroupLaw k (gZ H) where
     rw [LN.mul_natural t t' ψ hψ, toN_transition, toN_transition]
 
 def ιZ' : SchemeHomOver (gZ H) gN := ⟨ιZ H, rfl⟩
-
-theorem comp_ιZ'_eq_toN {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t (gZ H)) :
-    NeronModelInfra.schemeHomOverComp x (ιZ' H) = toN H x := rfl
 
 theorem inclusion_zariskiClosureGroupLaw_mul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (x y : SchemeHomOver t (gZ H)) :

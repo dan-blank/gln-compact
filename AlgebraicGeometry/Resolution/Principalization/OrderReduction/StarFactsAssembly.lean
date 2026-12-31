@@ -48,10 +48,6 @@ theorem validSmoothPullback_iff :
         h ≫ T.structMap = q → (T.pullbackAlong Y q h).Valid :=
   Iff.rfl
 
-theorem CorrectnessInputs.validSmoothPullback (ci : CorrectnessInputs.{u}) :
-    ValidSmoothPullback.{u} :=
-  ci.valid_pullbackAlong
-
 end OrderRed
 
 namespace MaxContactStep
@@ -207,10 +203,6 @@ theorem starFacts_of_tuningFacts (htf : TuningFacts.{u}) (hdim : SeqDimBound.{u}
   · intro T hv hgood
     exact CoverContactGeom.orderReduction_lemma12 T hv hgood
       (MaxContactStep.isSmoothDivisor_coverContact hpb T hv hgood)
-
-theorem starFacts_of_correctnessInputs (htf : TuningFacts.{u}) (hdim : SeqDimBound.{u})
-    (ci : CorrectnessInputs.{u}) : StarFacts.{u} :=
-  starFacts_of_tuningFacts htf hdim (CorrectnessInputs.validSmoothPullback ci)
 
 end OrderRed
 

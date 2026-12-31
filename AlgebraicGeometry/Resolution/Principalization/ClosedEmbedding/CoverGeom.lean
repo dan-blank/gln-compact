@@ -67,11 +67,6 @@ theorem summandι_comp_totalMap (D : CoverData T) (i : D.idx) :
     D.summandι i ≫ D.totalMap = (D.opens i).ι := by
   exact sigmaι_opensCoprodDesc T.scheme D.opens i
 
-theorem summandι_comp_totalMap_assoc (D : CoverData T) (i : D.idx) {Z : Scheme.{u}}
-    (h : T.scheme ⟶ Z) :
-    D.summandι i ≫ D.totalMap ≫ h = (D.opens i).ι ≫ h := by
-  exact sigmaι_opensCoprodDesc_assoc T.scheme D.opens i h
-
 theorem totalMap_summandι_mem (D : CoverData T) (i : D.idx) (y : D.piece i) :
     D.totalMap.base ((D.summandι i).base y) ∈ D.opens i := by
   have hmem : D.totalMap.base ((D.summandι i).base y) ∈ Set.range (D.opens i).ι.base := by
@@ -173,12 +168,6 @@ abbrev summandIso (D : CoverData T) (i : D.idx) :
     D.piece i ≅ (D.summandOpen i).toScheme :=
   IsOpenImmersion.isoOfRangeEq (D.summandι i) (D.summandOpen i).ι (range_summandι D i)
 
-theorem summandIso_hom_ι (D : CoverData T) (i : D.idx) :
-    (D.summandIso i).hom ≫ (D.summandOpen i).ι = D.summandι i := by
-  show (IsOpenImmersion.isoOfRangeEq (D.summandι i) (D.summandOpen i).ι
-      (range_summandι D i)).hom ≫ (D.summandOpen i).ι = D.summandι i
-  simp
-
 theorem summandOpen_ι_comp_totalMap (D : CoverData T) (i : D.idx) :
     (D.summandOpen i).ι ≫ D.totalMap = (D.summandIso i).inv ≫ (D.opens i).ι := by
   have h : (D.summandIso i).inv ≫ D.summandι i = (D.summandOpen i).ι := by
@@ -219,23 +208,6 @@ theorem restrictIdeal_glueIdeal_summandOpen (D : CoverData T) (i : D.idx) :
     restrictIdeal D.glueIdeal (D.summandOpen i) =
       (D.localIdeal i).comap (D.summandIso i).inv := by
   rw [restrictIdeal_summandOpen D i D.glueIdeal, comap_glueIdeal_summandι D i]
-
-theorem glueIdeal_eq_iInf (D : CoverData T) :
-    D.glueIdeal = ⨅ i : D.idx, imageIdeal (D.summandι i) (D.localIdeal i) :=
-  rfl
-
-theorem glueIdeal_le_imageIdeal_summandι (D : CoverData T) (i : D.idx) :
-    D.glueIdeal ≤ imageIdeal (D.summandι i) (D.localIdeal i) := by
-  rw [glueIdeal_eq_iInf]
-  exact iInf_le _ i
-
-theorem isOpenImmersionAtSource_totalMap (D : CoverData T) :
-    MaxContactFunctor.IsOpenImmersionAtSource D.totalMap := by
-  intro x
-  obtain ⟨i, hi⟩ := D.exists_mem_summandOpen x
-  refine ⟨D.summandOpen i, hi, ?_⟩
-  rw [summandOpen_ι_comp_totalMap D i]
-  infer_instance
 
 theorem restrictIdeal_comap_totalMap_summandOpen (D : CoverData T) (i : D.idx)
     (J : T.scheme.IdealSheafData) :
@@ -508,126 +480,6 @@ theorem isSmoothDivisor_glueIdeal (D : CoverData T)
   · obtain ⟨m, ⟨c⟩⟩ := comp_eq_chart i
     exact ⟨m, c, Or.inl htop⟩
   · exact ⟨n, c, Or.inr ⟨j, hj⟩⟩
-
-private theorem injective_base_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [H : IsOpenImmersion f] : Function.Injective ⇑f.base := H.base_open.injective
-
-private theorem isOpenMap_base_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [H : IsOpenImmersion f] : IsOpenMap ⇑f.base := H.base_open.isOpenMap
-
-private theorem isOpen_range_base_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [H : IsOpenImmersion f] : IsOpen (Set.range ⇑f.base) := H.base_open.isOpen_range
-
-private theorem closure_image_inter_range_subset {α β : Type*} [TopologicalSpace α]
-    [TopologicalSpace β] {f : α → β} (hinj : Function.Injective f) (hopen : IsOpenMap f)
-    {A : Set α} (hA : IsClosed A) : closure (f '' A) ∩ Set.range f ⊆ f '' A := by
-  rintro x ⟨hxc, y, rfl⟩
-  by_contra hx
-  have hyA : y ∈ Aᶜ := fun hy => hx ⟨y, hy, rfl⟩
-  obtain ⟨w, ⟨a, ha, hfa⟩, ⟨b, hb, hfb⟩⟩ :=
-    mem_closure_iff.mp hxc (f '' Aᶜ) (hopen _ hA.isOpen_compl) ⟨y, hyA, rfl⟩
-  have hab : a = b := hinj (hfa.trans hfb.symm)
-  rw [hab] at ha
-  exact ha hb
-
-private theorem image_subset_image_of_closure_subset {α β : Type*} [TopologicalSpace α]
-    [TopologicalSpace β] {f : α → β} (hinj : Function.Injective f) (hopen : IsOpenMap f)
-    {A B : Set α} (hB : IsClosed B) (h : closure (f '' A) ⊆ closure (f '' B)) :
-    f '' A ⊆ f '' B := by
-  rintro p ⟨a, ha, rfl⟩
-  exact closure_image_inter_range_subset hinj hopen hB ⟨h (subset_closure ⟨a, ha, rfl⟩), a, rfl⟩
-
-private theorem eq_of_closure_image_eq {Y X P : Type*} [TopologicalSpace Y] [TopologicalSpace X]
-    [TopologicalSpace P] {g : Y → X} {φ : P → Y} {ψ : P → X}
-    (hcomp : ∀ x, g (φ x) = ψ x) (hφclosed : IsClosed (Set.range φ))
-    (hφopen : IsOpen (Set.range φ)) (hφcont : Continuous φ)
-    (hψinj : Function.Injective ψ) (hψopen : IsOpenMap ψ)
-    {Z Z' : Set Y} (hZ : IsClosed Z) (hZ' : IsClosed Z') (hirr : IsIrreducible Z')
-    {z : Y} (hzZ' : z ∈ Z') (hzP : z ∈ Set.range φ)
-    (hsub : Z ⊆ Z') (heq : closure (g '' Z) = closure (g '' Z')) : Z = Z' := by
-  have hZ'P : Z' ⊆ Set.range φ := by
-    by_contra hcon
-    obtain ⟨w, hwZ', hwP⟩ := Set.not_subset.mp hcon
-    obtain ⟨q, -, hq1, hq2⟩ := hirr.isPreirreducible (Set.range φ) (Set.range φ)ᶜ hφopen
-      hφclosed.isOpen_compl ⟨z, hzZ', hzP⟩ ⟨w, hwZ', hwP⟩
-    exact hq2 hq1
-  have hZP : Z ⊆ Set.range φ := hsub.trans hZ'P
-  have himA : φ '' (φ ⁻¹' Z) = Z := Set.image_preimage_eq_of_subset hZP
-  have himA' : φ '' (φ ⁻¹' Z') = Z' := Set.image_preimage_eq_of_subset hZ'P
-  have himg : ∀ S : Set P, g '' (φ '' S) = ψ '' S := by
-    intro S
-    rw [← Set.image_comp]
-    exact Set.image_congr fun a _ => hcomp a
-  have h1 : closure (ψ '' (φ ⁻¹' Z)) = closure (ψ '' (φ ⁻¹' Z')) := by
-    rw [← himg (φ ⁻¹' Z), ← himg (φ ⁻¹' Z'), himA, himA']
-    exact heq
-  have hkey : ψ '' (φ ⁻¹' Z) = ψ '' (φ ⁻¹' Z') :=
-    Set.Subset.antisymm
-      (image_subset_image_of_closure_subset hψinj hψopen (hZ'.preimage hφcont) h1.le)
-      (image_subset_image_of_closure_subset hψinj hψopen (hZ.preimage hφcont) h1.ge)
-  have hAA' : φ ⁻¹' Z = φ ⁻¹' Z' := Set.image_injective.mpr hψinj hkey
-  rw [← himA, ← himA', hAA']
-
-private theorem dimShift_mono {a b : WithBot ℕ∞} (hab : a ≤ b) (hb : b < ⊤) :
-    dimShift a ≤ dimShift b := by
-  rcases eq_or_ne a ⊥ with ha | ha
-  · rw [ha, dimShift_bot]
-    exact Nat.zero_le _
-  · obtain ⟨n, rfl⟩ := WithBot.ne_bot_iff_exists.mp ha
-    have hbne : b ≠ ⊥ := by
-      intro hb0
-      rw [hb0, le_bot_iff] at hab
-      exact ha hab
-    obtain ⟨m, rfl⟩ := WithBot.ne_bot_iff_exists.mp hbne
-    have hmn : n ≤ m := WithBot.coe_le_coe.mp hab
-    have hmtop : m ≠ ⊤ := by
-      intro hm
-      rw [hm] at hb
-      simp at hb
-    rw [dimShift_coe, dimShift_coe]
-    exact Nat.add_le_add_right (ENat.toNat_le_toNat hmn hmtop) 1
-
-theorem schemeDim_total_le (D : CoverData T) (h : topologicalKrullDim ↥T.scheme < ⊤) :
-    schemeDim D.total ≤ schemeDim T.scheme := by
-  have hkd : topologicalKrullDim ↥D.total ≤ topologicalKrullDim ↥T.scheme := by
-    show Order.krullDim (TopologicalSpace.IrreducibleCloseds ↥D.total) ≤
-      Order.krullDim (TopologicalSpace.IrreducibleCloseds ↥T.scheme)
-    refine Order.krullDim_le_of_strictMono
-      (fun Z => ⟨closure (⇑D.totalMap.base '' (Z : Set ↥D.total)),
-        IsIrreducible.closure
-          (Z.2.image ⇑D.totalMap.base
-            (TopCat.Hom.hom D.totalMap.base).continuous.continuousOn),
-        isClosed_closure⟩) ?_
-    intro Z Z' hlt
-    have hsub : (Z : Set ↥D.total) ⊆ (Z' : Set ↥D.total) := SetLike.coe_subset_coe.mpr hlt.le
-    have himsub : ⇑D.totalMap.base '' (Z : Set ↥D.total) ⊆
-        ⇑D.totalMap.base '' (Z' : Set ↥D.total) := by
-      rintro p ⟨a, ha, rfl⟩
-      exact ⟨a, hsub ha, rfl⟩
-    refine lt_of_le_of_ne (SetLike.coe_subset_coe.mp (closure_mono himsub)) (fun hEq => ?_)
-    have hcl : closure (⇑D.totalMap.base '' (Z : Set ↥D.total))
-        = closure (⇑D.totalMap.base '' (Z' : Set ↥D.total)) :=
-      congrArg (fun W : TopologicalSpace.IrreducibleCloseds ↥T.scheme =>
-        (W : Set ↥T.scheme)) hEq
-    have hirrZ' : IsIrreducible (Z' : Set ↥D.total) := Z'.2
-    obtain ⟨z, hzZ'⟩ := hirrZ'.nonempty
-    obtain ⟨i, y, hy⟩ := D.exists_summandι_base_eq z
-    have hclosed : IsClosed (Set.range ⇑(D.summandι i).base) :=
-      Hironaka.isClosed_range_sigmaι ..
-    have hcomp : ∀ x : ↥(D.piece i),
-        ⇑D.totalMap.base (⇑(D.summandι i).base x) = ⇑(D.opens i).ι.base x := fun x =>
-      congrArg (fun f : D.piece i ⟶ T.scheme => ⇑f.base x) (summandι_comp_totalMap D i)
-    have hZZ' : (Z : Set ↥D.total) = (Z' : Set ↥D.total) :=
-      eq_of_closure_image_eq (g := ⇑D.totalMap.base) (φ := ⇑(D.summandι i).base)
-        (ψ := ⇑(D.opens i).ι.base) hcomp hclosed
-        (isOpen_range_base_of_isOpenImmersion (D.summandι i))
-        (TopCat.Hom.hom (D.summandι i).base).continuous
-        (injective_base_of_isOpenImmersion (D.opens i).ι)
-        (isOpenMap_base_of_isOpenImmersion (D.opens i).ι)
-        Z.3 Z'.3 hirrZ' hzZ' ⟨y, hy⟩ hsub hcl
-    exact hlt.ne (SetLike.coe_injective hZZ')
-  rw [schemeDim_eq, schemeDim_eq]
-  exact dimShift_mono hkd h
 
 end CoverData
 

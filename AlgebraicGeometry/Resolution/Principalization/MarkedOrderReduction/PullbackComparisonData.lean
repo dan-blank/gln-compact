@@ -67,18 +67,6 @@ theorem isPullbackSeq_congr_markedData (F : Principalization.{u})
   subst hE
   exact h
 
-theorem isLocallyMonomialTriple_congr_data {k : Type u} [Field k] {X : Scheme.{u}}
-    (p₁ p₂ : X ⟶ Spec (CommRingCat.of k)) (I₁ I₂ : X.IdealSheafData) (m₁ m₂ : ℕ)
-    (E₁ E₂ : List X.IdealSheafData)
-    (hp : p₁ = p₂) (hI : I₁ = I₂) (hm : m₁ = m₂) (hE : E₁ = E₂)
-    (h : MonomialStep.IsLocallyMonomialTriple (MarkedTriple.mk k X p₁ I₁ m₁ E₁)) :
-    MonomialStep.IsLocallyMonomialTriple (MarkedTriple.mk k X p₂ I₂ m₂ E₂) := by
-  subst hp
-  subst hI
-  subst hm
-  subst hE
-  exact h
-
 theorem BlowupData.ofSeq_toSeq_length {X : Scheme.{u}} (s : BlowupSeq X) :
     (BlowupData.ofSeq s).toSeq.length = s.length := by
   rw [BlowupData.toSeq_length]

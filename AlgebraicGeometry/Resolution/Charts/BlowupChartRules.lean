@@ -227,21 +227,10 @@ theorem appLE_coord (B : BlowupChart π c S s) (i : Fin m) :
       exact B.appLE_coord_self
     · exact B.appLE_coord_of_not_mem i hi
 
-theorem appLE_chartRingHom_X (B : BlowupChart π c S s) (i : Fin m) :
-    (π.appLE U B.domain B.domain_le).hom
-        (c.chartRingHom (MvPolynomial.X (ULift.up i : ULift.{u} (Fin m)))) =
-      if i ∈ S ∧ i ≠ s then B.chart.coord i * B.chart.coord s else B.chart.coord i := by
-  rw [EtaleChart.chartRingHom_X]
-  exact B.appLE_coord i
-
 def presHom (B : BlowupChart π c S s) :
     MvPolynomial (ULift.{u} (Fin m)) Γ(X, U) →+* Γ(X₁, B.domain) :=
   MvPolynomial.eval₂Hom (π.appLE U B.domain B.domain_le).hom
     (fun i : ULift.{u} (Fin m) => B.chart.coord i.down)
-
-theorem presHom_def (B : BlowupChart π c S s) :
-    B.presHom = MvPolynomial.eval₂Hom (π.appLE U B.domain B.domain_le).hom
-      (fun i : ULift.{u} (Fin m) => B.chart.coord i.down) := rfl
 
 theorem presHom_C (B : BlowupChart π c S s) (a : Γ(X, U)) :
     B.presHom (MvPolynomial.C a) = (π.appLE U B.domain B.domain_le).hom a := by
@@ -617,20 +606,6 @@ theorem surjective_presHom (B : BlowupChart π c S s) (hU : IsAffineOpen U)
   obtain ⟨q, hq⟩ := (bijective_presQuotHom_of_isPullback B hU hB).2 y
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective q
   exact ⟨a, hq⟩
-
-theorem ker_presHom (B : BlowupChart π c S s) (hU : IsAffineOpen U)
-    (hB : IsPullback B.chart.map (π.resLE U B.domain B.domain_le) (substMap k m S s) c.map) :
-    RingHom.ker B.presHom = Ideal.span (Set.range B.presRel) := by
-  refine le_antisymm ?_ ?_
-  · intro a ha
-    have h0 : B.presQuotHom (Ideal.Quotient.mk (Ideal.span (Set.range B.presRel)) a) = 0 := by
-      rw [presQuotHom_mk]
-      exact RingHom.mem_ker.mp ha
-    have h1 : Ideal.Quotient.mk (Ideal.span (Set.range B.presRel)) a = 0 :=
-      (bijective_presQuotHom_of_isPullback B hU hB).1 (by rw [h0, map_zero])
-    exact (Ideal.Quotient.eq_zero_iff_mem).mp h1
-  · intro a ha
-    exact RingHom.mem_ker.mpr (B.presHom_eq_zero_of_mem_span a ha)
 
 theorem bijective_presQuotHom (B : BlowupChart π c S s) (hU : IsAffineOpen U)
     (hB : IsPullback B.chart.map (π.resLE U B.domain B.domain_le) (substMap k m S s) c.map) :

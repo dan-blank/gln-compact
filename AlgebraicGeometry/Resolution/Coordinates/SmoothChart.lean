@@ -118,38 +118,6 @@ private theorem exists_affineOpen_etale_chart_le {X Y : Scheme.{u}} (h : Y ⟶ X
   exact ⟨W₀.ι ''ᵁ W', (V₀ ⊓ h ⁻¹ᵁ W₀ : Y.Opens).ι ''ᵁ V', d, e, hWaff, hVaff,
     ⟨⟨y, hy'⟩, hyV', rfl⟩, hWle, hVle, g, hg, hgπ⟩
 
-theorem exists_isAffineOpen_etale_resLE {X Y : Scheme.{u}} (h : Y ⟶ X) [Smooth h] (y : Y) :
-    ∃ (W : X.Opens) (V : Y.Opens) (d : ℕ) (e : V ≤ h ⁻¹ᵁ W),
-      IsAffineOpen W ∧ IsAffineOpen V ∧ y ∈ V ∧
-      ∃ g : V.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) W.toScheme,
-        Etale g ∧
-        g ≫ (AffineSpace (ULift.{u} (Fin d)) W.toScheme ↘ W.toScheme) = h.resLE W V e := by
-  obtain ⟨W, V, d, e, hW, hV, hy, -, -, g, hg, hgπ⟩ :=
-    exists_affineOpen_etale_chart_le h y ⊤ trivial ⊤ trivial
-  exact ⟨W, V, d, e, hW, hV, hy, g, hg, hgπ⟩
-
-theorem exists_isAffineOpen_etale_comp {X Y : Scheme.{u}} (h : Y ⟶ X) [Smooth h] (y : Y) :
-    ∃ (W : X.Opens) (V : Y.Opens) (d : ℕ),
-      IsAffineOpen W ∧ IsAffineOpen V ∧ y ∈ V ∧
-      ∃ g : V.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) W.toScheme,
-        Etale g ∧
-        g ≫ (AffineSpace (ULift.{u} (Fin d)) W.toScheme ↘ W.toScheme) ≫ W.ι = V.ι ≫ h := by
-  obtain ⟨W, V, d, e, hW, hV, hy, -, -, g, hg, hgπ⟩ :=
-    exists_affineOpen_etale_chart_le h y ⊤ trivial ⊤ trivial
-  refine ⟨W, V, d, hW, hV, hy, g, hg, ?_⟩
-  rw [← Category.assoc, hgπ, Scheme.Hom.resLE_comp_ι]
-
-theorem exists_isAffineOpen_etale_resLE_le_source {X Y : Scheme.{u}} (h : Y ⟶ X) [Smooth h]
-    (y : Y) (V₀ : Y.Opens) (hV₀ : y ∈ V₀) :
-    ∃ (W : X.Opens) (V : Y.Opens) (d : ℕ) (e : V ≤ h ⁻¹ᵁ W),
-      IsAffineOpen W ∧ IsAffineOpen V ∧ y ∈ V ∧ V ≤ V₀ ∧
-      ∃ g : V.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) W.toScheme,
-        Etale g ∧
-        g ≫ (AffineSpace (ULift.{u} (Fin d)) W.toScheme ↘ W.toScheme) = h.resLE W V e := by
-  obtain ⟨W, V, d, e, hW, hV, hy, -, hVV, g, hg, hgπ⟩ :=
-    exists_affineOpen_etale_chart_le h y ⊤ trivial V₀ hV₀
-  exact ⟨W, V, d, e, hW, hV, hy, hVV, g, hg, hgπ⟩
-
 theorem exists_isAffineOpen_etale_resLE_le {X Y : Scheme.{u}} (h : Y ⟶ X) [Smooth h]
     (y : Y) (W₀ : X.Opens) (hW₀ : h.base y ∈ W₀) (V₀ : Y.Opens) (hV₀ : y ∈ V₀) :
     ∃ (W : X.Opens) (V : Y.Opens) (d : ℕ) (e : V ≤ h ⁻¹ᵁ W),
@@ -158,18 +126,6 @@ theorem exists_isAffineOpen_etale_resLE_le {X Y : Scheme.{u}} (h : Y ⟶ X) [Smo
         Etale g ∧
         g ≫ (AffineSpace (ULift.{u} (Fin d)) W.toScheme ↘ W.toScheme) = h.resLE W V e :=
   exists_affineOpen_etale_chart_le h y W₀ hW₀ V₀ hV₀
-
-theorem exists_isAffineOpen_etale_comp_le {X Y : Scheme.{u}} (h : Y ⟶ X) [Smooth h]
-    (y : Y) (W₀ : X.Opens) (hW₀ : h.base y ∈ W₀) (V₀ : Y.Opens) (hV₀ : y ∈ V₀) :
-    ∃ (W : X.Opens) (V : Y.Opens) (d : ℕ),
-      IsAffineOpen W ∧ IsAffineOpen V ∧ y ∈ V ∧ W ≤ W₀ ∧ V ≤ V₀ ∧
-      ∃ g : V.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) W.toScheme,
-        Etale g ∧
-        g ≫ (AffineSpace (ULift.{u} (Fin d)) W.toScheme ↘ W.toScheme) ≫ W.ι = V.ι ≫ h := by
-  obtain ⟨W, V, d, e, hW, hV, hy, hWW, hVV, g, hg, hgπ⟩ :=
-    exists_affineOpen_etale_chart_le h y W₀ hW₀ V₀ hV₀
-  refine ⟨W, V, d, hW, hV, hy, hWW, hVV, g, hg, ?_⟩
-  rw [← Category.assoc, hgπ, Scheme.Hom.resLE_comp_ι]
 
 end SmoothChart
 

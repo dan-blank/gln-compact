@@ -475,14 +475,6 @@ abbrev pointCommGroup (L : RelativeGroupLaw k fX) (hc : L.IsCommutative) {T : Sc
     (t : T ⟶ Spec (CommRingCat.of k)) : CommGroup (SchemeHomOver t fX) :=
   { L.pointGroup t with mul_comm := fun x y => hc t x y }
 
-theorem nsmul_eq_pow (L : RelativeGroupLaw k fX) (hc : L.IsCommutative) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t fX) :
-    L.nsmul t n x = @HPow.hPow _ ℕ _ (@instHPow _ ℕ (pointCommGroup L hc t).toMonoid.toPow) x n := by
-  let := pointCommGroup L hc t
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [L.nsmul_succ, pow_succ, ih]; rfl
-
 theorem comp_eq_transition {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
     (x : SchemeHomOver t fX) (P : SchemeHomOver fX fY) :
     NeronModelInfra.schemeHomOverComp x P = GoodReductionJacobian.schemeHomOverComp x.1 x.2 P :=
@@ -548,14 +540,6 @@ theorem inv {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
       (NeronModelInfra.schemeHomOverComp x φ) = LY.one t := by
     rw [← h, LX.inv_mul_cancel, h.one]
   exact (inv_eq_of_mul_eq_one_left h1).symm
-
-theorem nsmul {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t fX) :
-    NeronModelInfra.schemeHomOverComp (LX.nsmul t n x) φ =
-      LY.nsmul t n (NeronModelInfra.schemeHomOverComp x φ) := by
-  induction n with
-  | zero => exact h.one t
-  | succ n ih => rw [LX.nsmul_succ, LY.nsmul_succ, h, ih]
 
 theorem comp {φ : SchemeHomOver fX fY} {ψ : SchemeHomOver fY fZ} (h₁ : IsHom LX LY φ)
     (h₂ : IsHom LY LZ ψ) : IsHom LX LZ (NeronModelInfra.schemeHomOverComp φ ψ) := by

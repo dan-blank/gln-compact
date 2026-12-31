@@ -403,38 +403,6 @@ attribute [local simp] FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_eta
 
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension.φ_apply
 
-section Main
-variable [Fintype G] [DecidableEq G]
-
-attribute [local simp] FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension.trₗ_apply
-
-open FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension (trₗ)
-noncomputable def coord (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : A →ₗ[A₀] (S → A₀) :=
-  LinearMap.pi fun p => (trₗ σ hσ hinj hfix).comp (LinearMap.mulRight A₀ p.1.1)
-
-variable (A₀) in
-noncomputable def cocoordinateMap (S : Finset (A × A)) : (S → A₀) →ₗ[A₀] A :=
-  ∑ p : S, (LinearMap.toSpanSingleton A₀ A p.1.2).comp (LinearMap.proj p)
-
-open FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension (recon tr trₗ_apply)
-theorem cocoordinateMap_coord (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : (cocoordinateMap A₀ S).comp (coord σ hσ S hinj hfix) = LinearMap.id := by
-  ext b
-  simp only [LinearMap.comp_apply, cocoordinateMap, coord, LinearMap.coe_sum, Finset.sum_apply, LinearMap.proj_apply,
-    LinearMap.pi_apply, LinearMap.toSpanSingleton_apply, trₗ_apply, LinearMap.mulRight_apply, LinearMap.id_apply,
-    Algebra.smul_def]
-  conv_rhs => rw [← recon σ S hS hfix b]
-  exact (Finset.sum_coe_sort S (fun p => algebraMap A₀ A (tr σ hfix (b * p.1)) * p.2))
-
-theorem finite (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : Module.Finite A₀ A :=
-  Module.Finite.of_surjective (cocoordinateMap A₀ S) (fun b =>
-    ⟨coord σ hσ S hinj hfix b, by
-      have := congrArg (fun f => f b) (cocoordinateMap_coord σ hσ S hS hinj hfix); simpa using this⟩)
-
-theorem projective (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : Module.Projective A₀ A :=
-  Module.Projective.of_split (coord σ hσ S hinj hfix) (cocoordinateMap A₀ S) (cocoordinateMap_coord σ hσ S hS hinj hfix)
-
-end Main
-
 section Split
 variable [Fintype G] [DecidableEq G]
 

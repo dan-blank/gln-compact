@@ -425,14 +425,6 @@ noncomputable def adicCompletionSemialgHom :
     apply adicCompletion.ext
     simp only [adicCompletion.toCompletion_mul, map_mul]
 
-lemma adicCompletionSemialgHom_apply (x : v.adicCompletion K) :
-    w.adicCompletionSemialgHom K L x =
-      .ofCompletion (adicCompletionSemialgHomCompletion K L w x.toCompletion) := rfl
-
-lemma toCompletion_adicCompletionSemialgHom (x : v.adicCompletion K) :
-    (w.adicCompletionSemialgHom K L x).toCompletion =
-      adicCompletionSemialgHomCompletion K L w x.toCompletion := rfl
-
 lemma adicCompletionSemialgHom_coe (x : WithVal (v.valuation K)) :
     w.adicCompletionSemialgHom K L x = algebraMap K L x.ofVal :=
   (w.adicCompletionSemialgHom K L).commutes _
@@ -1044,43 +1036,6 @@ theorem baseChange_bijective : Function.Bijective (baseChange K L B v) := by
 noncomputable def baseChangeAlgEquiv :
     L ⊗[K] v.adicCompletion K ≃ₐ[L] Π w : v.Extension B, w.1.adicCompletion L :=
   AlgEquiv.ofBijective (baseChange K L B v) <| baseChange_bijective K L B v
-
-open scoped TensorProduct.RightActions in
-
-private lemma rightActions_smul_tmul_right {R S M : Type*} [CommSemiring R]
-    [CommSemiring S] [Algebra R S] [AddCommMonoid M] [Module R M] (s : S) (m : M) (t : S) :
-    s • (m ⊗ₜ[R] t) = m ⊗ₜ[R] (s * t) := by
-  rw [TensorProduct.RightActions.smul_def, TensorProduct.comm_tmul, TensorProduct.smul_tmul',
-    smul_eq_mul, TensorProduct.comm_symm_tmul]
-
-open scoped TensorProduct.RightActions in
-
-private lemma rightActions_smul_eq_one_tmul_mul {R S M : Type*} [CommSemiring R]
-    [CommSemiring S] [Algebra R S] [CommSemiring M] [Algebra R M] (s : S) (x : M ⊗[R] S) :
-    s • x = (1 ⊗ₜ[R] s) * x := by
-  induction x with
-  | zero => simp
-  | add a b ha hb => rw [smul_add, mul_add, ha, hb]
-  | tmul m t => rw [rightActions_smul_tmul_right, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
-
-attribute [local instance 9999] Algebra.toModule in
-open scoped TensorProduct.RightActions in
-
-noncomputable def baseChangeContinuousAlgEquiv :
-    L ⊗[K] v.adicCompletion K ≃A[L] Π w : v.Extension B, w.1.adicCompletion L :=
-
-  have : IsBiscalar L (v.adicCompletion K) (baseChangeAlgEquiv K L B v).toAlgHom :=
-    { map_smul₁ := fun l x => by exact (baseChange K L B v).toLinearMap.map_smul l x
-      map_smul₂ := fun s x => by
-        rw [rightActions_smul_eq_one_tmul_mul, map_mul]
-        funext w
-        rw [Pi.mul_apply, Pi.smul_apply, Algebra.smul_def]
-        congr 1
-
-        show baseChange K L B v (1 ⊗ₜ[K] s) w = algebraMap (adicCompletion K v) (adicCompletion L w.1) s
-        rw [baseChange_tmul_apply, map_one, one_mul] }
-  IsModuleTopology.continuousAlgEquivOfIsBiscalar (v.adicCompletion K)
-    (baseChangeAlgEquiv K L B v)
 
 end adicCompletion
 

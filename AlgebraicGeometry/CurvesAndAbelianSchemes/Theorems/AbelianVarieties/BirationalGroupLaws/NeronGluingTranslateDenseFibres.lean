@@ -245,8 +245,6 @@ scoped instance isClosedImmersion_rightSlice [IsSeparated y] : IsClosedImmersion
   have : IsClosedImmersion (kA y a ha ≫ pullback.fst y y) := by rw [kA_fst]; infer_instance
   exact IsClosedImmersion.of_comp (kA y a ha) (pullback.fst y y)
 
-def Ub : Y.Opens := jA y a ha ⁻¹ᵁ U
-
 def Ua : Y.Opens := kA y a ha ⁻¹ᵁ U
 
 def la : (Ua y U a ha : Scheme.{u}) ⟶ U := kA y a ha ∣_ U
@@ -311,8 +309,6 @@ def U2 : (pullback y y).Opens := (Ya y U a ha).ι ''ᵁ V2 y U m a ha
 def θ : (V2 y U m a ha : Scheme.{u}) ⟶ U := Θ y U m a ha ∣_ U
 
 @[reassoc] theorem θ_ι : θ y U m a ha ≫ U.ι = (V2 y U m a ha).ι ≫ Θ y U m a ha := morphismRestrict_ι _ _
-
-def eV : (V2 y U m a ha : Scheme.{u}) ≅ (U2 y U m a ha : Scheme.{u}) := (Ya y U a ha).ι.isoImage _
 
 end Setup
 

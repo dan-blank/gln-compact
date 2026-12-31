@@ -53,17 +53,6 @@ theorem ker_subschemeι_comp_eq_of_ker_le {U V : Scheme.{u}} (j : U ⟶ V) [IsCl
   rw [hK, hcomap, Scheme.Hom.ker_comp, Scheme.IdealSheafData.ker_subschemeι,
     ← Scheme.Hom.ker_comp, hfac, Scheme.IdealSheafData.ker_subschemeι]
 
-theorem map_comap_of_ker_le {U V : Scheme.{u}} (j : U ⟶ V) [IsClosedImmersion j]
-    (L : V.IdealSheafData) (hL : Scheme.Hom.ker j ≤ L) :
-    (L.comap j).map j = L := by
-  rw [map_eq_ker_subschemeι_comp j (L.comap j),
-    ker_subschemeι_comp_eq_of_ker_le j L hL (L.comap j) rfl]
-
-theorem map_eq_of_comap_eq {U V : Scheme.{u}} (j : U ⟶ V) [IsClosedImmersion j]
-    (L : V.IdealSheafData) (hL : Scheme.Hom.ker j ≤ L) (K : U.IdealSheafData)
-    (hK : K = L.comap j) : K.map j = L := by
-  rw [map_eq_ker_subschemeι_comp j K, ker_subschemeι_comp_eq_of_ker_le j L hL K hK]
-
 theorem strictTransform_eq_ker_offCenterOpens {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
     (Z D : X.IdealSheafData) :
     strictTransform π Z D =

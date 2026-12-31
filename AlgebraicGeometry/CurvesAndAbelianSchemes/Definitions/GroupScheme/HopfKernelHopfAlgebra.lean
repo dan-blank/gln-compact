@@ -472,8 +472,6 @@ noncomputable instance instCoalgebra : Coalgebra R ↥(hopfKer π) where
       valL_apply]
     rw [lTensor_counitK, ι₂_comulK, Coalgebra.lTensor_counit_comul]
 
-theorem comul_def (s : ↥(hopfKer π)) : Coalgebra.comul (R := R) s = comulK π s := rfl
-
 theorem counit_coe (s : ↥(hopfKer π)) : Coalgebra.counit (R := R) s = Coalgebra.counit (R := R) (s : A) := rfl
 
 @[simp] theorem ι₂_comul (s : ↥(hopfKer π)) : ι₂ π (Coalgebra.comul (R := R) s) = Coalgebra.comul (R := R) (s : A) :=

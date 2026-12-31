@@ -815,11 +815,6 @@ def T {A B : Type} [CommRing A] [CommRing B] (iA : Algebra R A) (iB : Algebra R 
     (hg : ∀ r, g (am iA r) = am iB r) : D.F' A iA → D.F' B iB :=
   @Datum.Fmap R _ D A B _ _ iA iB (mkₐ iA iB g hg)
 
-lemma Fmap_eq_T {A B : Type} [CommRing A] [CommRing B] {iA : Algebra R A} {iB : Algebra R B}
-    (f : @AlgHom R A B _ _ _ iA iB) (x : D.F' A iA) :
-    @Datum.Fmap R _ D A B _ _ iA iB f x = D.T iA iB f.toRingHom (@AlgHom.commutes R A B _ _ _ iA iB f) x :=
-  rfl
-
 lemma T_id {A : Type} [CommRing A] (iA : Algebra R A) (hg : ∀ r, RingHom.id A (am iA r) = am iA r)
     (x : D.F' A iA) : D.T iA iA (RingHom.id A) hg x = x :=
   @Datum.Fmap_id R _ D A _ iA x
@@ -1311,9 +1306,6 @@ noncomputable def ev : D.F A ≃ (D.G hD).obj (op (ovr A)) where
     rw [tot_evInv]
     exact (congrArg (D.toH hD) (D.aff_id hD _)).trans (D.toPresheaf_ofPresheaf hD _)
 
-lemma ev_apply_val (s : D.F A) :
-    ((D.ev hD A s).1 : (D.H hD).obj (op (Spec (.of A)))) = D.toH hD (D.tot A s) := rfl
-
 end ev
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.ZariskiSheafExtension.Datum"
 
@@ -1580,10 +1572,6 @@ lemma Q_secOf (i : ι) {A : Type} [CommRing A] [inst : Algebra R A] (s : X.F A) 
   · intro h
     exact ⟨inst, s, h, rfl⟩
 
-lemma Q_iff (i : ι) {A : Type} [CommRing A] [Algebra R A] (b : X.Sec A) (hb : b.1 = strMap R A) :
-    X.Q i b ↔ X.P i A (X.rd b hb) := by
-  rw [← X.Q_secOf, X.secOf_leftInverse_apply]
-
 lemma P_map (i : ι) {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] (φ : A →ₐ[R] B)
     {s : X.F A} (hs : X.P i A s) : X.P i B (X.Fmap A B φ s) := by
   obtain ⟨U, -, hU⟩ := X.isOpen i A s
@@ -1695,9 +1683,6 @@ lemma isOpen_setOf_mem (i : ι) {T : Scheme.{0}} (ξ : X.G.overTotal.obj (op T))
 
 def W (i : ι) {T : Scheme.{0}} (ξ : X.G.overTotal.obj (op T)) : T.Opens :=
   ⟨{x | X.mem i ξ x}, X.isOpen_setOf_mem i ξ⟩
-
-lemma mem_W_iff (i : ι) {T : Scheme.{0}} (ξ : X.G.overTotal.obj (op T)) (x : T) :
-    x ∈ X.W i ξ ↔ X.mem i ξ x := Iff.rfl
 
 noncomputable def u (i : ι) : {s : X.F (S i) // X.P i (S i) s} := (X.chart i (S i)).symm (AlgHom.id R (S i))
 

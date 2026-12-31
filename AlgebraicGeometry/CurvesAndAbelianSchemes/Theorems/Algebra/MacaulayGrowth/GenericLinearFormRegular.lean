@@ -242,9 +242,6 @@ noncomputable def ev {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K) :
     rw [RingHom.id_apply, smul_eq_mul, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by rw [Pi.smul_apply, smul_eq_mul, mul_assoc]
 
-theorem ev_apply {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K) (v : Fin g → MvPolynomial (Fin (n + 1)) K) :
-    ev F v = ∑ i, v i * F i := rfl
-
 theorem ev_eq_zero_of_mem_span {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K)
     {v : Fin g → MvPolynomial (Fin (n + 1)) K}
     (hv : v ∈ Submodule.span (MvPolynomial (Fin (n + 1)) K)

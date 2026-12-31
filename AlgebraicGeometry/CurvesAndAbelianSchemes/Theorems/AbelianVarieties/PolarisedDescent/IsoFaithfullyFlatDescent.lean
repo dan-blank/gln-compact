@@ -124,9 +124,6 @@ theorem ofObj_hom_eq {T T' Y : Scheme.{u}} (p : T' ⟶ T) (X : T.Modules)
   simp only [Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app]
   exact eqToHom_sandwich _ _ _ _
 
-theorem modulesPseudofunctor_map_map {T T' : Scheme.{u}} (p : T' ⟶ T) {L M : T.Modules} (β : L ⟶ M) :
-    (FF.map p.op.toLoc).toFunctor.map β = (Scheme.Modules.pullback p).map β := rfl
-
 theorem toDescentData_map_hom_eq {T T' : Scheme.{u}} (p : T' ⟶ T) {L M : T.Modules} (β : L ⟶ M) :
     ((FF.toDescentData (fun _ : Unit => p)).map β).hom () = (Scheme.Modules.pullback p).map β := rfl
 

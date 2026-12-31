@@ -35,16 +35,6 @@ private theorem formallySmooth_of_etaleChart {X₁ : Scheme.{u}} {k₁ : Type u}
     c.algebra_formallyEtale hU
   exact Algebra.FormallySmooth.comp k₁ (MvPolynomial (ULift.{u} (Fin m₁)) k₁) Γ(X₁, U₁)
 
-private theorem appTop_homOfLE_comp_topIso_hom {Y : Scheme.{u}} {V₁ W₁ : Y.Opens} (h : W₁ ≤ V₁) :
-    Scheme.Hom.appTop (Y.homOfLE h) ≫ W₁.topIso.hom =
-      V₁.topIso.hom ≫ Y.presheaf.map (homOfLE h).op := by
-  have hcongr : ∀ {A B : (Y.Opens)ᵒᵖ} (g₁ g₂ : A ⟶ B),
-      Y.presheaf.map g₁ = Y.presheaf.map g₂ := fun g₁ g₂ =>
-    AlgebraicGeometry.Scheme.presheaf_map_eq_of_parallel ..
-  simp
-  exact (Y.presheaf.map_comp _ _).symm.trans
-    ((hcongr _ _).trans (Y.presheaf.map_comp _ _))
-
 private theorem notMem_support_of_restrictIdeal_eq_top {Y : Scheme.{u}} (I : Y.IdealSheafData)
     {U : Y.Opens} (h : restrictIdeal I U = ⊤) {y : Y} (hyU : y ∈ U) : y ∉ I.support := by
   intro hy
@@ -362,18 +352,6 @@ def chartPartialDeriv (hV : IsAffineOpen V) (c : EtaleChart p V n) (j : Fin n)
   haveI _instFE : Algebra.FormallyEtale (MvPolynomial (ULift.{u} (Fin n)) k) Γ(X, V) :=
     c.algebra_formallyEtale hV
   EtaleCoordinates.partialDeriv k (ULift.{u} (Fin n)) Γ(X, V) (ULift.up j) f
-
-omit [AlgebraicGeometry.Smooth p] in
-theorem chartPartialDeriv_eq (hV : IsAffineOpen V) (c : EtaleChart p V n) (j : Fin n)
-    (f : Γ(X, V)) :
-    letI : Algebra k Γ(X, V) := sectionsAlgebra k p V
-    letI : Algebra (MvPolynomial (ULift.{u} (Fin n)) k) Γ(X, V) := c.algebra
-    haveI : IsScalarTower k (MvPolynomial (ULift.{u} (Fin n)) k) Γ(X, V) := c.isScalarTower
-    haveI : Algebra.FormallyEtale (MvPolynomial (ULift.{u} (Fin n)) k) Γ(X, V) :=
-      c.algebra_formallyEtale hV
-    chartPartialDeriv hV c j f =
-      EtaleCoordinates.partialDeriv k (ULift.{u} (Fin n)) Γ(X, V) (ULift.up j) f :=
-  rfl
 
 private theorem sum_derivation_apply {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
     {ι : Type*} [DecidableEq ι] (s : Finset ι) (D : ι → Derivation R A A) (a : A) :

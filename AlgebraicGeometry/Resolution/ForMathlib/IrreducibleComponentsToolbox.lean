@@ -4,42 +4,6 @@ namespace Hironaka
 
 open Set TopologicalSpace
 
-theorem mem_irreducibleComponents_of_isOpen_subset {X : Type*} [TopologicalSpace X]
-    {T V : Set X} (hT : IsIrreducible T) (hTcl : IsClosed T) (hV : IsOpen V)
-    (hVne : V.Nonempty) (hVT : V ⊆ T) : T ∈ irreducibleComponents X := by
-  refine ⟨hT, ?_⟩
-  intro S hS hTS
-  show S ⊆ T
-  intro s hs
-  have hVS : (S ∩ V).Nonempty := by
-    obtain ⟨w, hw⟩ := hVne
-    exact ⟨w, hTS (hVT hw), hw⟩
-  have hsc : s ∈ closure V := by
-    rw [mem_closure_iff]
-    intro o ho hso
-    obtain ⟨z, _, hz⟩ := hS.2 o V ho hV ⟨s, hs, hso⟩ hVS
-    exact ⟨z, hz⟩
-  have hsub : closure V ⊆ T := by
-    rw [← hTcl.closure_eq]
-    exact closure_mono hVT
-  exact hsub hsc
-
-theorem isIrreducible_preimage_of_isInducing {X W : Type*} [TopologicalSpace X]
-    [TopologicalSpace W] {f : X → W} (hf : Topology.IsInducing f) {T : Set W}
-    (hT : IsIrreducible T) (hTr : T ⊆ Set.range f) : IsIrreducible (f ⁻¹' T) := by
-  obtain ⟨t, ht⟩ := hT.nonempty
-  obtain ⟨x0, hx0⟩ := hTr ht
-  subst hx0
-  refine ⟨⟨x0, ht⟩, ?_⟩
-  intro u v hu hv hu' hv'
-  obtain ⟨U, hU, rfl⟩ := hf.isOpen_iff.mp hu
-  obtain ⟨V, hV, rfl⟩ := hf.isOpen_iff.mp hv
-  obtain ⟨a, ha1, ha2⟩ := hu'
-  obtain ⟨b, hb1, hb2⟩ := hv'
-  obtain ⟨w, hw1, hw2⟩ := hT.2 U V hU hV ⟨f a, ha1, ha2⟩ ⟨f b, hb1, hb2⟩
-  obtain ⟨y, rfl⟩ := hTr hw1
-  exact ⟨y, hw1, hw2⟩
-
 theorem isClosed_sUnion_of_subset_irreducibleComponents {X : Type*} [TopologicalSpace X]
     [NoetherianSpace X] {𝒜 : Set (Set X)} (h𝒜 : ∀ C ∈ 𝒜, C ∈ irreducibleComponents X) :
     IsClosed (⋃₀ 𝒜) := by
@@ -106,13 +70,5 @@ theorem irreducibleComponents_eq_of_stalk_isDomain (X : AlgebraicGeometry.Scheme
   have e₁ : closure (Set.range (X.fromSpecStalk x).base) ⊆ C₁ := h₁.2 hcl hs₁
   have e₂ : closure (Set.range (X.fromSpecStalk x).base) ⊆ C₂ := h₂.2 hcl hs₂
   exact Set.Subset.antisymm (hs₁.trans e₂) (hs₂.trans e₁)
-
-theorem disjoint_irreducibleComponents_of_stalk_isDomain (X : AlgebraicGeometry.Scheme)
-    (hX : ∀ x : X, IsDomain (X.presheaf.stalk x)) {C₁ C₂ : Set X}
-    (h₁ : C₁ ∈ irreducibleComponents X) (h₂ : C₂ ∈ irreducibleComponents X)
-    (hne : C₁ ≠ C₂) : Disjoint C₁ C₂ := by
-  rw [Set.disjoint_left]
-  intro x hx₁ hx₂
-  exact hne (irreducibleComponents_eq_of_stalk_isDomain X hX h₁ h₂ hx₁ hx₂)
 
 end Hironaka

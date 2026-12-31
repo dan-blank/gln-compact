@@ -35,11 +35,6 @@ theorem sumLift_appTop_coord_inr {n₁ n₂ n : Type u} (e : n₁ ⊕ n₂ ≃ n
       g.appTop (AffineSpace.coord S b) := by
   simp [sumLift]
 
-theorem sumLift_over {n₁ n₂ n : Type u} (e : n₁ ⊕ n₂ ≃ n) (S : Scheme.{u})
-    {X : Scheme.{u}} (f : X ⟶ AffineSpace n₁ S) (g : X ⟶ AffineSpace n₂ S) :
-    sumLift e S f g ≫ AffineSpace n S ↘ S = f ≫ AffineSpace n₁ S ↘ S := by
-  simp [sumLift]
-
 private theorem sumLift_reindex_inl {n₁ n₂ n : Type u} (e : n₁ ⊕ n₂ ≃ n) (S : Scheme.{u})
     {X : Scheme.{u}} (f : X ⟶ AffineSpace n₁ S) (g : X ⟶ AffineSpace n₂ S) :
     sumLift e S f g ≫ AffineSpace.reindex (S := S) (fun a : n₁ => e (Sum.inl a)) = f := by
@@ -127,14 +122,6 @@ theorem isPullback_reindex_sum_equiv {n₁ n₂ n : Type u} (e : n₁ ⊕ n₂ �
     · rw [Category.assoc, Limits.pullback.lift_snd, Category.id_comp]
       exact hB
 
-theorem isPullback_reindex_sum (n₁ n₂ : Type u) (S : Scheme.{u}) :
-    IsPullback
-      (AffineSpace.reindex (S := S) (Sum.inl : n₁ → n₁ ⊕ n₂))
-      (AffineSpace.reindex (S := S) (Sum.inr : n₂ → n₁ ⊕ n₂))
-      (AffineSpace n₁ S ↘ S) (AffineSpace n₂ S ↘ S) := by
-  have h := isPullback_reindex_sum_equiv (Equiv.refl (n₁ ⊕ n₂)) S
-  exact h
-
 def uliftSumEquiv (n m : ℕ) :
     (ULift.{u} (Fin n) ⊕ ULift.{u} (Fin m)) ≃ ULift.{u} (Fin n ⊕ Fin m) where
   toFun := Sum.elim (fun a => ULift.up (Sum.inl a.down)) (fun b => ULift.up (Sum.inr b.down))
@@ -216,21 +203,6 @@ theorem smooth_projFst (hs : AffineSpaceIsSmooth.{u}) (k : Type u) [Field k] (n 
       (affineSpaceIdxStruct k (ULift.{u} (Fin m))) :=
     isPullback_reindex_sum_equiv (uliftSumEquiv.{u} n m) (Spec (CommRingCat.of k))
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hsm
-
-theorem smooth_affineSpaceIdxStruct_sum (hs : AffineSpaceIsSmooth.{u}) (k : Type u) [Field k]
-    (n m : ℕ) :
-    AlgebraicGeometry.Smooth (affineSpaceIdxStruct k (ULift.{u} (Fin n ⊕ Fin m))) := by
-  have hn : AlgebraicGeometry.Smooth (affineSpaceIdxStruct k (ULift.{u} (Fin n))) := hs k n
-  have hm : AlgebraicGeometry.Smooth (affineSpaceIdxStruct k (ULift.{u} (Fin m))) := hs k m
-  have hbc : MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.Smooth : MorphismProperty Scheme.{u}) := inferInstance
-  have hfst : AlgebraicGeometry.Smooth (projFst k n m) :=
-    hbc.of_isPullback (isPullback_projFst_projSnd k n m).flip hm
-  have hcomp : AlgebraicGeometry.Smooth
-      (projFst k n m ≫ affineSpaceIdxStruct k (ULift.{u} (Fin n))) :=
-    MorphismProperty.comp_mem (@AlgebraicGeometry.Smooth : MorphismProperty Scheme.{u})
-      _ _ hfst hn
-  rwa [projFst_over] at hcomp
 
 def prodExtend (k : Type u) [Field k] (n m c : ℕ)
     (U : (affineSpaceIdx k (ULift.{u} (Fin n))).Opens)

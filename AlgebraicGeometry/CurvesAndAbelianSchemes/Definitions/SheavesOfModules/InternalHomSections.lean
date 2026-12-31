@@ -54,10 +54,6 @@ noncomputable def ofPresheafHom (X : Cᵒᵖ) (s : (linearSub F N).obj X) : natu
     have := s.1.naturality (Over.homMk g.unop rfl : Over.mk (g.unop ≫ f.unop) ⟶ Over.mk f.unop).op
     exact (ConcreteCategory.congr_hom this x).symm⟩
 
-lemma ofPresheafHom_app (X : Cᵒᵖ) (s : (linearSub F N).obj X) {Y : Cᵒᵖ} (f : X ⟶ Y)
-    (x : F.obj Y) :
-    (ofPresheafHom F N X s).1 f x = appAt s.1 (Opposite.op (Over.mk f.unop)) x := rfl
-
 noncomputable def equivLinearSub (X : Cᵒᵖ) : naturalFamilies F N X ≃ (linearSub F N).obj X where
   toFun φ := ⟨toPresheafHom F N X φ, fun Y r x => (φ.1 Y.unop.hom.op).map_smul r x⟩
   invFun s := ofPresheafHom F N X s
@@ -121,32 +117,6 @@ theorem PresheafOfModules.ihomObj_isSheaf {C : Type u} [Category.{u} C]
   intro X s hs
   exact PresheafOfModules.InternalHom.IsSheafAux.linearSub_local hNsep X s hs
 
-noncomputable section
-
-namespace PresheafOfModules
-
-variable {C : Type u} [Category.{u} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
-  (F : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) {G N N' : PresheafOfModules.{u} (R ⋙ forget₂ _ _)}
-
-lemma ihom_obj_eq_ihomObj (N : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) :
-    (ihom F).obj N = ihomObj F N := rfl
-
-lemma ihom_map_app_val (ψ : N ⟶ N') {X : Cᵒᵖ} (φ : (ihomObj F N).obj X) {Y : Cᵒᵖ}
-    (f : X ⟶ Y) (x : F.obj Y) :
-    (((ihom F).map ψ).app X φ).1 f x = ψ.app Y (φ.1 f x) := rfl
-
-lemma ihom_adjunction_unit_app_val (G : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) {X : Cᵒᵖ}
-    (y : G.obj X) {Y : Cᵒᵖ} (f : X ⟶ Y) (x : F.obj Y) :
-    ((((ihom.adjunction F).unit.app G).app X y) : (ihomObj F (F ⊗ G)).obj X).1 f x =
-      x ⊗ₜ[R.obj Y] G.map f y := rfl
-
-lemma ihom_adjunction_counit_app (N : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) :
-    (ihom.adjunction F).counit.app N = uncurry' F (𝟙 (ihomObj F N)) := rfl
-
-end PresheafOfModules
-
-end
-
 namespace CategoryTheory.MonoidalClosed
 
 variable {C : Type u'} [Category.{v'} C] [MonoidalCategory C] [MonoidalClosed C]
@@ -188,11 +158,6 @@ lemma counit_val_app_unit (N : SheafOfModules.{u} (ringSheaf 𝒪 h𝒪)) (X : C
   have h := (sheafifyAdj 𝒪 h𝒪).right_triangle_components N
   exact (congr($(h).app X y) :)
 
-omit [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}] in
-
-lemma toPMod_obj_map_apply (S : SheafOfModules.{u} (ringSheaf 𝒪 h𝒪)) {X Y : Cᵒᵖ} (f : X ⟶ Y)
-    (x : S.val.obj X) : ((toPMod 𝒪 h𝒪).obj S).map f x = S.val.map f x := rfl
-
 end unit
 
 variable (M N : SheafOfModules.{u} (ringSheaf 𝒪 h𝒪))
@@ -206,8 +171,6 @@ theorem isSheaf_ihomModel : Presheaf.IsSheaf J (ihomModel 𝒪 h𝒪 M N).preshe
   PresheafOfModules.ihomObj_isSheaf _ _ N.isSheaf
 
 variable [J.HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u})]
-
-theorem ihom_obj_eq : (ihom M).obj N = (sheafifyFunctor 𝒪 h𝒪).obj (ihomModel 𝒪 h𝒪 M N) := rfl
 
 def ihomModelToIhom : ihomModel 𝒪 h𝒪 M N ⟶ (toPMod 𝒪 h𝒪).obj ((ihom M).obj N) :=
   (sheafifyAdj 𝒪 h𝒪).unit.app (ihomModel 𝒪 h𝒪 M N)
@@ -231,9 +194,6 @@ variable {M N}
 lemma ihomSectionsEquivFamily_symm_apply (X : Cᵒᵖ)
     (φ : naturalFamilies ((toPMod 𝒪 h𝒪).obj M) ((toPMod 𝒪 h𝒪).obj N) X) :
     (ihomSectionsEquivFamily 𝒪 h𝒪 M N X).symm φ = (ihomModelToIhom 𝒪 h𝒪 M N).app X φ := rfl
-
-lemma ihomSectionsEquivFamily_apply (X : Cᵒᵖ) (t : ((ihom M).obj N).val.obj X) :
-    ihomSectionsEquivFamily 𝒪 h𝒪 M N X t = (inv (ihomModelToIhom 𝒪 h𝒪 M N)).app X t := rfl
 
 @[simp] lemma ihomSectionsEquivFamily_unit (X : Cᵒᵖ)
     (φ : naturalFamilies ((toPMod 𝒪 h𝒪).obj M) ((toPMod 𝒪 h𝒪).obj N) X) :
@@ -333,11 +293,6 @@ def unitIhomNatIso : 𝟭 _ ⋙ (toPMod 𝒪 h𝒪 ⋙ ihom ((toPMod 𝒪 h𝒪)
     (fun _ ↦ (sheafifyAdj 𝒪 h𝒪).unit.naturality _)
 
 lemma unitIhomNatIso_hom_app : (unitIhomNatIso 𝒪 h𝒪 M).hom.app N = ihomModelToIhom 𝒪 h𝒪 M N := rfl
-
-theorem ihom_adjunction_eq : ihom.adjunction M =
-    (((ihom.adjunction ((toPMod 𝒪 h𝒪).obj M)).comp (sheafifyAdj 𝒪 h𝒪)).restrictFullyFaithful
-      (Functor.FullyFaithful.ofFullyFaithful (toPMod 𝒪 h𝒪)) (Functor.FullyFaithful.id _)
-      (sheafifyTensorNatIso 𝒪 h𝒪 M) (unitIhomNatIso 𝒪 h𝒪 M)) := rfl
 
 def tmulSection (X : Cᵒᵖ) (m : M.val.obj X) (p : P.val.obj X) : (M ⊗ P).val.obj X :=
   (sheafifyTensorIso 𝒪 h𝒪 M P).hom.val.app X
@@ -514,9 +469,6 @@ variable (X) in
 abbrev toPMod : X.Modules ⥤ X.PresheafOfModules :=
   SheafOfModules.toPMod X.sheaf.obj X.ringCatSheaf.property
 
-lemma toPMod_obj_map_apply (S : X.Modules) {V V' : (X.Opens)ᵒᵖ} (f : V ⟶ V') (x : S.val.obj V) :
-    ((toPMod X).obj S).map f x = S.val.map f x := rfl
-
 section restrict
 
 set_option maxHeartbeats 400000
@@ -653,10 +605,6 @@ def familyOfRestrictHom (ψ : M.restrict U.ι ⟶ N.restrict U.ι) :
   ⟨fun V f => restrictHomAppLE ψ (V := V.unop) (f.unop.le : V.unop ≤ U),
     fun V V' f g x => map_restrictHomAppLE ψ (V := V.unop) (V' := V'.unop) f.unop.le g.unop x⟩
 
-lemma familyOfRestrictHom_app (ψ : M.restrict U.ι ⟶ N.restrict U.ι) {V : (X.Opens)ᵒᵖ}
-    (f : Opposite.op U ⟶ V) (x : Γ(M, V.unop)) :
-    (familyOfRestrictHom U M N ψ).1 f x = restrictHomAppLE ψ (V := V.unop) f.unop.le x := rfl
-
 def restrictHomEquivFamily :
     (M.restrict U.ι ⟶ N.restrict U.ι) ≃+
       PresheafOfModules.InternalHom.naturalFamilies ((toPMod X).obj M) ((toPMod X).obj N)
@@ -756,11 +704,6 @@ lemma ihomSectionsEquiv_apply (U : X.Opens) (t : Γ((ihom M).obj N, U)) :
     ihomSectionsEquiv M N U t = restrictHomOfFamily U M N
       (SheafOfModules.ihomSectionsEquivFamily X.sheaf.obj X.ringCatSheaf.property M N
         (Opposite.op U) t) := rfl
-
-lemma ihomSectionsEquiv_symm_apply (U : X.Opens) (ψ : M.restrict U.ι ⟶ N.restrict U.ι) :
-    (ihomSectionsEquiv M N U).symm ψ =
-      (SheafOfModules.ihomSectionsEquivFamily X.sheaf.obj X.ringCatSheaf.property M N
-        (Opposite.op U)).symm (familyOfRestrictHom U M N ψ) := rfl
 
 theorem ihomSectionsEquiv_app_apply (U : X.Opens) (t : Γ((ihom M).obj N, U))
     (W : (U : Scheme.{u}).Opens) (m : Γ(M, U.ι ''ᵁ W)) :

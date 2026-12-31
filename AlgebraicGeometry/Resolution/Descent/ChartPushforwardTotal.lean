@@ -65,12 +65,6 @@ def frozenTotalIso (P : ChartPushforward S S') [AlgebraicGeometry.IsReduced Y] (
     (hi : i ≤ S'.len) : S.frozenTotal i ≅ S'.frozenTotal i :=
   P.exists_frozenTotalIsoFamily.choose i hi
 
-theorem frozenTotalIso_zero (P : ChartPushforward S S') [AlgebraicGeometry.IsReduced Y]
-    (h : (0 : ℕ) ≤ S'.len) :
-    (P.frozenTotalIso 0 h).hom =
-      eqToHom (S.frozenTotal_zero.trans S'.frozenTotal_zero.symm) :=
-  P.exists_frozenTotalIsoFamily.choose_spec.1 h
-
 @[reassoc]
 theorem frozenTotalInl_frozenTotalIso_hom (P : ChartPushforward S S')
     [AlgebraicGeometry.IsReduced Y] (i : ℕ) (hi : i < S'.len) :

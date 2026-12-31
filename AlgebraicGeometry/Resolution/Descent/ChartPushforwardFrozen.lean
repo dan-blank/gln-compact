@@ -136,25 +136,6 @@ theorem frozenLocus_eq_image (P : ChartPushforward S S') (i : ℕ) (hi : i < S'.
   exact sUnion_eq_image_sUnion _ hsurj _ _
     (fun C => P.mem_frozenComponents_iff i hi C)
 
-private theorem image_hom_eq_preimage_inv {X Z : Scheme.{u}} (e : X ≅ Z) (A : Set ↥X) :
-    ⇑(e.hom) '' A = ⇑(e.inv) ⁻¹' A := by
-  apply Set.Subset.antisymm
-  · rintro z ⟨x, hx, rfl⟩
-    have h : ⇑(e.inv) (⇑(e.hom) x) = x := Scheme.hom_inv_apply e x
-    simpa only [Set.mem_preimage, h] using hx
-  · intro z hz
-    exact ⟨⇑(e.inv) z, hz, Scheme.inv_hom_apply e z⟩
-
-theorem frozenLocus_eq_preimage_inv (P : ChartPushforward S S') (i : ℕ) (hi : i < S'.len) :
-    S'.frozenLocus i = ⇑((P.descentDef4 i hi.le).inv) ⁻¹' S.frozenLocus i :=
-  (P.frozenLocus_eq_image i hi).trans
-    (image_hom_eq_preimage_inv (P.descentDef4 i hi.le) (S.frozenLocus i))
-
-theorem preimage_frozenLocus (P : ChartPushforward S S') (i : ℕ) (hi : i < S'.len) :
-    ⇑((P.descentDef4 i hi.le).hom) ⁻¹' S'.frozenLocus i = S.frozenLocus i := by
-  rw [P.frozenLocus_eq_image i hi]
-  exact Set.preimage_image_eq _ (Scheme.homeoOfIso (P.descentDef4 i hi.le)).injective
-
 theorem coe_frozenClosed_eq_image (P : ChartPushforward S S') (i : ℕ) (hi : i < S'.len) :
     (↑(S'.frozenClosed i) : Set ↥(S'.resolutionDef17 i)) =
       ⇑((P.descentDef4 i hi.le).hom) '' (↑(S.frozenClosed i) : Set ↥(S.resolutionDef17 i)) := by
@@ -242,19 +223,6 @@ theorem preimage_frozenCompl (P : ChartPushforward S S') (i : ℕ) (hi : i < S'.
       ((↑(S.frozenClosed i) : Set ↥(S.resolutionDef17 i))ᶜ) := by
     rw [Set.preimage_compl, h]
   exact TopologicalSpace.Opens.ext h2
-
-theorem coe_frozenCompl_eq_image (P : ChartPushforward S S') (i : ℕ) (hi : i < S'.len) :
-    (↑(S'.frozenCompl i) : Set ↥(S'.resolutionDef17 i)) =
-      ⇑((P.descentDef4 i hi.le).hom) '' (↑(S.frozenCompl i) : Set ↥(S.resolutionDef17 i)) := by
-  have key : (↑(S'.frozenClosed i) : Set ↥(S'.resolutionDef17 i)) =
-      ⇑((P.descentDef4 i hi.le).inv) ⁻¹' (↑(S.frozenClosed i) : Set ↥(S.resolutionDef17 i)) :=
-    (P.coe_frozenClosed_eq_image i hi).trans
-      (image_hom_eq_preimage_inv (P.descentDef4 i hi.le)
-        (↑(S.frozenClosed i) : Set ↥(S.resolutionDef17 i)))
-  rw [S'.frozenCompl_coe i, S.frozenCompl_coe i, key,
-    image_hom_eq_preimage_inv (P.descentDef4 i hi.le)
-      ((↑(S.frozenClosed i) : Set ↥(S.resolutionDef17 i))ᶜ),
-    Set.preimage_compl]
 
 theorem comap_ambientCenterTrace (P : ChartPushforward S S') (i : ℕ) (hi : i < S'.len) :
     (S'.ambientCenterTrace i).comap (P.descentDef4 i hi.le).hom = S.ambientCenterTrace i := by

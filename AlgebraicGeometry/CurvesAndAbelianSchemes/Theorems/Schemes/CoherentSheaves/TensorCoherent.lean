@@ -67,10 +67,6 @@ noncomputable def restrictToBasicOpen (F : OModulePresheaf π) (U : V.Opens) (f 
     map_add' := fun x y => map_add _ x y
     map_smul' := fun a x => F.res_smul (V.basicOpen_le f) a x }
 
-theorem restrictToBasicOpen_apply (F : OModulePresheaf π) (U : V.Opens) (f : Γ(V, U)) (x : F.obj U) :
-    letI := moduleOnBasicOpen F U f
-    restrictToBasicOpen F U f x = F.res (V.basicOpen_le f) x := rfl
-
 theorem isLocalizedModule_restrictToBasicOpen (F : OModulePresheaf π) (hF : F.IsQuasicoherent) (U : V.affineOpens)
     (f : Γ(V, U.1)) :
     letI := moduleOnBasicOpen F U.1 f

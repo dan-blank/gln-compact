@@ -73,10 +73,6 @@ theorem monomialOneStep_boundary_one (s : MarkedBlowupData p I m E) (h : Monomia
         [exceptionalIdeal (blowup.proj (topCenter s)) (topCenter s)] :=
   oneStep_boundary_one h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2
 
-theorem monomialOneStep_isoZero_hom (s : MarkedBlowupData p I m E) (h : MonomialDef1 s) :
-    (monomialOneStep s h).isoZero.hom = eqToHom (monomialOneStep_obj_zero s h) := by
-  rfl
-
 theorem monomialOneStep_isoZero_inv (s : MarkedBlowupData p I m E) (h : MonomialDef1 s) :
     (monomialOneStep s h).isoZero.inv = eqToHom (monomialOneStep_obj_zero s h).symm :=
   rfl
@@ -711,110 +707,11 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} {p : X ⟶ Spec (CommRingCat.of
 def monomialStopAt (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E) : ℕ :=
   sInf {n : ℕ | Stalls hinv s n}
 
-theorem monomialStopAt_eq (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E) :
-    monomialStopAt hinv s = sInf {n : ℕ | Stalls hinv s n} :=
-  rfl
-
-def monomialRun (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E) :
-    MarkedBlowupData p I m E :=
-  monomialIterate hinv s (monomialStopAt hinv s)
-
-theorem monomialRun_eq (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E) :
-    monomialRun hinv s = monomialIterate hinv s (monomialStopAt hinv s) :=
-  rfl
-
-theorem not_stepOK_of_topCenter_eq_top (s : MarkedBlowupData p I m E)
-    (h : topCenter s = ⊤) : ¬ MonomialDef1 s :=
-  fun hs => hs.1 h
-
 theorem monomialStopAt_eq_zero_of_not_stepOK (hinv : IsoInvariance.{u})
     (s : MarkedBlowupData p I m E) (h : ¬ MonomialDef1 s) : monomialStopAt hinv s = 0 := by
   have h0 : Stalls hinv s 0 := (monomial_lemma12 hinv s 0).mpr h
   show sInf {n : ℕ | Stalls hinv s n} = 0
   exact Nat.le_zero.mp (Nat.sInf_le h0)
-
-theorem monomialRun_eq_self_of_not_stepOK (hinv : IsoInvariance.{u})
-    (s : MarkedBlowupData p I m E) (h : ¬ MonomialDef1 s) : monomialRun hinv s = s := by
-  have h0 : monomialStopAt hinv s = 0 := monomialStopAt_eq_zero_of_not_stepOK hinv s h
-  show monomialIterate hinv s (monomialStopAt hinv s) = s
-  rw [h0, monomialIterate_zero]
-
-theorem monomialRun_eq_self_of_topCenter_eq_top (hinv : IsoInvariance.{u})
-    (s : MarkedBlowupData p I m E) (h : topCenter s = ⊤) : monomialRun hinv s = s :=
-  monomialRun_eq_self_of_not_stepOK hinv s (not_stepOK_of_topCenter_eq_top s h)
-
-private theorem monomialIterate_monomialStep_eq_succ (hinv : IsoInvariance.{u})
-    (s : MarkedBlowupData p I m E) (j : ℕ) :
-    monomialIterate hinv (monomialStep hinv s) j = monomialIterate hinv s (j + 1) := by
-  induction j with
-  | zero =>
-      show monomialStep hinv s = monomialIterate hinv s (0 + 1)
-      rw [monomialIterate_succ, monomialIterate_zero]
-  | succ j ih =>
-      have h1 : monomialIterate hinv (monomialStep hinv s) (j + 1)
-          = monomialStep hinv (monomialIterate hinv (monomialStep hinv s) j) :=
-        monomialIterate_succ hinv (monomialStep hinv s) j
-      have h2 : monomialIterate hinv s (j + 1 + 1)
-          = monomialStep hinv (monomialIterate hinv s (j + 1)) :=
-        monomialIterate_succ hinv s (j + 1)
-      rw [h1, h2, ih]
-
-private theorem stalls_monomialStep_iff_stalls_succ (hinv : IsoInvariance.{u})
-    (s : MarkedBlowupData p I m E) (j : ℕ) :
-    Stalls hinv (monomialStep hinv s) j ↔ Stalls hinv s (j + 1) := by
-  have e1 : monomialIterate hinv (monomialStep hinv s) (j + 1)
-      = monomialIterate hinv s (j + 1 + 1) :=
-    monomialIterate_monomialStep_eq_succ hinv s (j + 1)
-  have e2 : monomialIterate hinv (monomialStep hinv s) j
-      = monomialIterate hinv s (j + 1) := monomialIterate_monomialStep_eq_succ hinv s j
-  show (monomialIterate hinv (monomialStep hinv s) (j + 1)).length
-      = (monomialIterate hinv (monomialStep hinv s) j).length ↔
-    (monomialIterate hinv s (j + 1 + 1)).length = (monomialIterate hinv s (j + 1)).length
-  rw [e1, e2]
-
-theorem monomialRun_eq_run_step (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E)
-    (h : MonomialDef1 s) (hex : ∃ n : ℕ, Stalls hinv s n) :
-    monomialRun hinv s = monomialRun hinv (monomialStep hinv s) := by
-  have hmem : Stalls hinv s (monomialStopAt hinv s) := Nat.sInf_mem hex
-  have hne : monomialStopAt hinv s ≠ 0 := by
-    intro h0
-    have h1 : ¬ MonomialDef1 (monomialIterate hinv s (monomialStopAt hinv s)) :=
-      (monomial_lemma12 hinv s (monomialStopAt hinv s)).mp hmem
-    rw [h0] at h1
-    exact h1 h
-  have hN : monomialStopAt hinv s = (monomialStopAt hinv s - 1) + 1 := by omega
-  have hmem' : Stalls hinv s ((monomialStopAt hinv s - 1) + 1) := by
-    rw [← hN]
-    exact hmem
-  have hst1 : Stalls hinv (monomialStep hinv s) (monomialStopAt hinv s - 1) :=
-    (stalls_monomialStep_iff_stalls_succ hinv s (monomialStopAt hinv s - 1)).mpr hmem'
-  have hle1 : monomialStopAt hinv (monomialStep hinv s) ≤ monomialStopAt hinv s - 1 :=
-    Nat.sInf_le hst1
-  have hex2 : ∃ j : ℕ, Stalls hinv (monomialStep hinv s) j :=
-    ⟨monomialStopAt hinv s - 1, hst1⟩
-  have hmem2 : Stalls hinv (monomialStep hinv s) (monomialStopAt hinv (monomialStep hinv s)) :=
-    Nat.sInf_mem hex2
-  have hst2 : Stalls hinv s (monomialStopAt hinv (monomialStep hinv s) + 1) :=
-    (stalls_monomialStep_iff_stalls_succ hinv s (monomialStopAt hinv (monomialStep hinv s))).mp
-      hmem2
-  have hle2 : monomialStopAt hinv s ≤ monomialStopAt hinv (monomialStep hinv s) + 1 :=
-    Nat.sInf_le hst2
-  have hEq : monomialStopAt hinv (monomialStep hinv s) = monomialStopAt hinv s - 1 := by omega
-  show monomialIterate hinv s (monomialStopAt hinv s)
-      = monomialIterate hinv (monomialStep hinv s) (monomialStopAt hinv (monomialStep hinv s))
-  rw [hEq, monomialIterate_monomialStep_eq_succ hinv s (monomialStopAt hinv s - 1), ← hN]
-
-theorem monomialRun_eq_run_concat (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E)
-    (h : MonomialDef1 s) (hex : ∃ n : ℕ, Stalls hinv s n) :
-    monomialRun hinv s = monomialRun hinv (s.concat (monomialOneStep s h) hinv) := by
-  rw [← monomialStep_eq_concat hinv s h]
-  exact monomialRun_eq_run_step hinv s h hex
-
-theorem isPrefix_monomialRun (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E) :
-    s.IsPrefix (monomialRun hinv s) := by
-  rw [monomialRun_eq]
-  have h := isPrefix_monomialIterate_of_le hinv s (Nat.zero_le (monomialStopAt hinv s))
-  rwa [monomialIterate_zero] at h
 
 end Run
 
@@ -830,41 +727,6 @@ theorem monomialStopIndex_eq_monomialStopAt (hinv : IsoInvariance.{u})
     monomialStopIndex hinv p I m E =
       MarkedBlowupData.monomialStopAt hinv (emptyMarkedData p I m E) :=
   rfl
-
-theorem monomialSeq_eq_monomialRun (hinv : IsoInvariance.{u})
-    (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)
-    (E : List X.IdealSheafData) :
-    monomialSeq hinv p I m E =
-      MarkedBlowupData.monomialRun hinv (emptyMarkedData p I m E) :=
-  rfl
-
-theorem monomialSeq_eq_monomialRun_concat (hinv : IsoInvariance.{u})
-    (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)
-    (E : List X.IdealSheafData)
-    (h : MarkedBlowupData.MonomialDef1 (emptyMarkedData p I m E))
-    (hex : ∃ n : ℕ, MarkedBlowupData.Stalls hinv (emptyMarkedData p I m E) n) :
-    monomialSeq hinv p I m E =
-      MarkedBlowupData.monomialRun hinv
-        ((emptyMarkedData p I m E).concat
-          (MarkedBlowupData.monomialOneStep (emptyMarkedData p I m E) h) hinv) := by
-  rw [monomialSeq_eq_monomialRun]
-  exact MarkedBlowupData.monomialRun_eq_run_concat hinv (emptyMarkedData p I m E) h hex
-
-theorem monomialSeq_eq_self_of_not_stepOK (hinv : IsoInvariance.{u})
-    (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)
-    (E : List X.IdealSheafData)
-    (h : ¬ MarkedBlowupData.MonomialDef1 (emptyMarkedData p I m E)) :
-    monomialSeq hinv p I m E = emptyMarkedData p I m E := by
-  rw [monomialSeq_eq_monomialRun]
-  exact MarkedBlowupData.monomialRun_eq_self_of_not_stepOK hinv (emptyMarkedData p I m E) h
-
-theorem monomialSeq_eq_self_of_topCenter_eq_top (hinv : IsoInvariance.{u})
-    (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)
-    (E : List X.IdealSheafData)
-    (h : MarkedBlowupData.topCenter (emptyMarkedData p I m E) = ⊤) :
-    monomialSeq hinv p I m E = emptyMarkedData p I m E :=
-  monomialSeq_eq_self_of_not_stepOK hinv p I m E
-    (MarkedBlowupData.not_stepOK_of_topCenter_eq_top (emptyMarkedData p I m E) h)
 
 end RunSeq
 

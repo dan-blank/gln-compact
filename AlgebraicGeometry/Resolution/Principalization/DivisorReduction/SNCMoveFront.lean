@@ -125,22 +125,6 @@ theorem mem_of_mem_moveToFront (E : List α) (j : ℕ) (hj : j < E.length) (D : 
     simp
   · exact List.mem_of_mem_eraseIdx h2
 
-private theorem getElem?_eq_some_or_mem_eraseIdx {β : Type*} (l : List β) (j : ℕ) (a : β)
-    (ha : a ∈ l) : l[j]? = some a ∨ a ∈ l.eraseIdx j := by
-  obtain ⟨i, hi⟩ := List.mem_iff_getElem?.1 ha
-  exact (eq_or_ne i j).imp (fun h => by rw [← h]; exact hi)
-    (fun h => List.mem_eraseIdx_iff_getElem?.2 ⟨i, h, hi⟩)
-
-theorem mem_moveToFront_of_mem (E : List α) (j : ℕ) (hj : j < E.length) (D : α)
-    (hD : D ∈ E) : D ∈ moveToFront E j := by
-  rw [moveToFront_eq_cons E j hj]
-  rcases getElem?_eq_some_or_mem_eraseIdx E j D hD with h | h
-  · rw [List.getElem?_eq_getElem hj] at h
-    have hEq : (E[j]'hj) = D := Option.some.inj h
-    rw [hEq]
-    exact List.mem_cons.mpr (Or.inl rfl)
-  · exact List.mem_cons.mpr (Or.inr h)
-
 theorem chartData_reindex {X : Scheme.{u}} {k : Type u} [Field k]
     {p : X ⟶ Spec (CommRingCat.of k)} {U : X.Opens} {m : ℕ}
     (c : EtaleChart p U m) (a : ℕ → Option (Fin m))
@@ -191,48 +175,6 @@ theorem divisorReduction_lemma16 {X : Scheme.{u}} {k : Type u} [Field k]
     obtain ⟨k1, k2, k3⟩ := chartData_reindex c a E (moveToFront E j) (divisorReductionDef3 j)
       (frontIdx_injective j) hlt hEq h1 h2 h3
     exact ⟨U, hxU, m, c, a ∘ divisorReductionDef3 j, k1, k2, k3⟩
-
-theorem divisorReduction_lemma17 {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (E : List X.IdealSheafData) (j : ℕ)
-    (hj : j < E.length) (hE : CoordinatesDef2 p (moveToFront E j)) :
-    CoordinatesDef2 p E := by
-  obtain ⟨hsm, hpt⟩ := hE
-  refine ⟨?_, ?_⟩
-  · intro D hD
-    exact hsm D (mem_moveToFront_of_mem E j hj D hD)
-  · intro x
-    obtain ⟨U, hxU, m, c, a, h1, h2, h3⟩ := hpt x
-    refine ⟨U, hxU, m, c, a ∘ backIdx j, ?_, ?_, ?_⟩
-    · intro i hi i' hi' t hti hti'
-      have hb := h1 (backIdx j i) (backIdx_lt E j hj i hi) (backIdx j i')
-        (backIdx_lt E j hj i' hi') t hti hti'
-      exact backIdx_injective j hb
-    · intro i hi hnone
-      rw [getElem_eq_getElem_moveToFront E j hj i hi]
-      exact h2 (backIdx j i) (backIdx_lt E j hj i hi) hnone
-    · intro i hi t hsome
-      rw [getElem_eq_getElem_moveToFront E j hj i hi]
-      exact h3 (backIdx j i) (backIdx_lt E j hj i hi) t hsome
-
-theorem divisorReduction_lemma11 {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) (Z : X.IdealSheafData)
-    (E : List X.IdealSheafData) (j : ℕ) (hj : j < E.length)
-    (hZ : CoordinatesDef1 p Z E) :
-    CoordinatesDef1 p Z (moveToFront E j) := by
-  intro x hx
-  obtain ⟨U, hxU, m, c, a, S, h1, h2, h3, hZU⟩ := hZ x hx
-  have hlt : ∀ i, i < (moveToFront E j).length → divisorReductionDef3 j i < E.length := by
-    intro i hi
-    rw [length_moveToFront E j hj] at hi
-    exact frontIdx_lt E j hj i hi
-  have hEq : ∀ i, ∀ h : i < (moveToFront E j).length,
-      ((moveToFront E j)[i]'h) = E[divisorReductionDef3 j i]'(hlt i h) := by
-    intro i h
-    exact getElem_moveToFront E j hj i h
-  obtain ⟨q1, q2, q3⟩ :=
-    chartData_reindex c a E (moveToFront E j) (divisorReductionDef3 j) (frontIdx_injective j)
-      hlt hEq h1 h2 h3
-  exact ⟨U, hxU, m, c, a ∘ divisorReductionDef3 j, S, q1, q2, q3, hZU⟩
 
 theorem divisorReduction_lemma12 {X : Scheme.{u}} {k : Type u} [Field k]
     (p : X ⟶ Spec (CommRingCat.of k)) (Z : X.IdealSheafData)

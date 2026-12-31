@@ -33,11 +33,6 @@ theorem ofHom_evalHom {L : Type u} [CommRing L] (a : Spec (CommRingCat.of L) ⟶
     CommRingCat.ofHom (evalHom a V h) = a.appLE V ⊤ h ≫ (Scheme.ΓSpecIso (CommRingCat.of L)).hom :=
   rfl
 
-theorem evalHom_apply {L : Type u} [CommRing L] (a : Spec (CommRingCat.of L) ⟶ X) (V : X.Opens)
-    (h : ⊤ ≤ a ⁻¹ᵁ V) (g : Γ(X, V)) :
-    evalHom a V h g = (Scheme.ΓSpecIso (CommRingCat.of L)).hom (a.appLE V ⊤ h g) :=
-  rfl
-
 theorem evalHom_map {L : Type u} [CommRing L] (a : Spec (CommRingCat.of L) ⟶ X) {V V' : X.Opens}
     (h : ⊤ ≤ a ⁻¹ᵁ V) (h' : ⊤ ≤ a ⁻¹ᵁ V') (i : V' ≤ V) (g : Γ(X, V)) :
     evalHom a V' h' (X.presheaf.map (homOfLE i).op g) = evalHom a V h g := by
@@ -802,9 +797,6 @@ def memberChart (i : ι) :
   ⟨(isPullback_member hs hc i).isoPullback.inv ≫ (hU i).fromSpec, by
     rw [Category.assoc, fromSpec_comp_eq K gK (hU i)]
     exact (isPullback_member hs hc i).isoPullback_inv_snd⟩
-
-omit [IsDomain R] [IsFractionRing R K] in
-theorem coordStr_eq (i : ι) : Spec.map (CommRingCat.ofHom (algK K gK (U i))) = coordStr K gK U i := rfl
 
 scoped instance isOpenImmersion_memberChart (i : ι) : IsOpenImmersion (memberChart hU hs hc i).1 := by
   change IsOpenImmersion ((isPullback_member hs hc i).isoPullback.inv ≫ (hU i).fromSpec)

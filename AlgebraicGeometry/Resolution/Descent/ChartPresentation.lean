@@ -63,21 +63,10 @@ theorem affineSpaceReindexIso_hom_comp_over {n m : Type u} (e : n ≃ m) (S : Sc
     (affineSpaceReindexIso e S).hom ≫ (AffineSpace m S ↘ S) = (AffineSpace n S ↘ S) := by
   simp [affineSpaceReindexIso, AffineSpace.reindex]
 
-theorem affineSpaceReindexIso_hom_comp_over_assoc {n m : Type u} (e : n ≃ m) (S : Scheme.{u})
-    {Z : Scheme.{u}} (g : S ⟶ Z) :
-    (affineSpaceReindexIso e S).hom ≫ (AffineSpace m S ↘ S) ≫ g = (AffineSpace n S ↘ S) ≫ g := by
-  rw [← Category.assoc, affineSpaceReindexIso_hom_comp_over]
-
 theorem affineSpaceReindexIso_hom_comp_struct (k : Type u) [Field k] {n m : Type u} (e : n ≃ m) :
     (affineSpaceReindexIso e (Spec (CommRingCat.of k))).hom ≫ affineSpaceIdxStruct k m =
       affineSpaceIdxStruct k n := by
   exact affineSpaceReindexIso_hom_comp_over e (Spec (CommRingCat.of k))
-
-theorem affineSpaceReindexIso_hom_comp_struct_assoc (k : Type u) [Field k] {n m : Type u}
-    (e : n ≃ m) {Z : Scheme.{u}} (g : Spec (CommRingCat.of k) ⟶ Z) :
-    (affineSpaceReindexIso e (Spec (CommRingCat.of k))).hom ≫ affineSpaceIdxStruct k m ≫ g =
-      affineSpaceIdxStruct k n ≫ g := by
-  rw [← Category.assoc, affineSpaceReindexIso_hom_comp_struct]
 
 def sumOneEquiv (n : ℕ) : ULift.{u, 0} (Fin n ⊕ Fin 1) ≃ ULift.{u, 0} (Fin (n + 1)) :=
   Equiv.ulift.trans (finSumFinEquiv.trans Equiv.ulift.symm)

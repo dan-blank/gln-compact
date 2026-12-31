@@ -22,22 +22,6 @@ theorem mem_degFinset {h r : ℕ} (β : Fin h → ℕ) :
       exact Finset.single_le_sum (f := β) (fun j _ => Nat.zero_le _) (Finset.mem_univ i)
     omega
 
-theorem residue_factorial_ne_zero {R : Type*} [CommRing R] [IsLocalRing R]
-    (hunit : ∀ n : ℕ, 1 ≤ n → IsUnit ((n : ℕ) : R)) (n : ℕ) :
-    ((Nat.factorial n : ℕ) : IsLocalRing.ResidueField R) ≠ 0 := by
-  have hu : IsUnit ((Nat.factorial n : ℕ) : R) :=
-    hunit _ (Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero n))
-  have h2 := hu.map (IsLocalRing.residue R)
-  rw [map_natCast] at h2
-  exact h2.ne_zero
-
-theorem prod_residue_factorial_ne_zero {R : Type*} [CommRing R] [IsLocalRing R]
-    (hunit : ∀ n : ℕ, 1 ≤ n → IsUnit ((n : ℕ) : R)) {h : ℕ} (β : Fin h → ℕ) :
-    (∏ i, ((Nat.factorial (β i) : ℕ) : IsLocalRing.ResidueField R)) ≠ 0 := by
-  rw [Finset.prod_ne_zero_iff]
-  intro i _
-  exact residue_factorial_ne_zero hunit (β i)
-
 private theorem mem_pow_succ_of_multiDeriv {k R : Type*} [CommRing k] [CommRing R]
     [IsLocalRing R] [Algebra k R] {h : ℕ} (x : Fin h → R) (D : Fin h → Derivation k R R)
     (hx : Ideal.span (Set.range x) = IsLocalRing.maximalIdeal R)
@@ -96,29 +80,6 @@ theorem mem_maximalIdeal_pow_succ_iff_multiDeriv {k R : Type*} [CommRing k] [Com
     exact mem_pow_succ_of_multiDeriv x D hx hD hDD hunit r f hf
       (fun β hb => hall β ((mem_degFinset β).mpr hb))
 
-noncomputable def symbol {k R : Type*} [CommRing k] [CommRing R] [IsLocalRing R] [Algebra k R]
-    {h : ℕ} (D : Fin h → Derivation k R R) (r : ℕ) (f : R) :
-    MvPolynomial (Fin h) (IsLocalRing.ResidueField R) :=
-  ∑ β ∈ degFinset h r,
-    MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm β)
-      ((∏ i, ((Nat.factorial (β i) : ℕ) : IsLocalRing.ResidueField R))⁻¹ *
-        IsLocalRing.residue R (multiDeriv D β f))
-
-theorem elemOrder_eq_of_mem_of_notMem {R : Type*} [CommRing R] [IsLocalRing R] {r : ℕ} {f : R}
-    (h1 : f ∈ IsLocalRing.maximalIdeal R ^ r)
-    (h2 : f ∉ IsLocalRing.maximalIdeal R ^ (r + 1)) :
-    elemOrder f = (r : ℕ∞) := by
-  have h3 : (r : ℕ∞) ≤ elemOrder f := (le_elemOrder_iff f r).mpr h1
-  have h4 : ¬ (((r + 1 : ℕ) : ℕ∞) ≤ elemOrder f) := fun hc =>
-    h2 ((le_elemOrder_iff f (r + 1)).mp hc)
-  rw [not_le] at h4
-  obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp (ne_top_of_lt h4)
-  rw [← hm] at h3 h4 ⊢
-  have hle : r ≤ m := by exact_mod_cast h3
-  have hlt : m < r + 1 := by exact_mod_cast h4
-  have hme : m = r := by omega
-  exact_mod_cast hme
-
 private theorem idealOrder_eq_of_le_of_not_le {R : Type*} [CommRing R] [IsLocalRing R] {n : ℕ}
     {I : Ideal R} (h1 : I ≤ IsLocalRing.maximalIdeal R ^ n)
     (h2 : ¬ I ≤ IsLocalRing.maximalIdeal R ^ (n + 1)) : idealOrder I = (n : ℕ∞) := by
@@ -132,22 +93,6 @@ private theorem idealOrder_eq_of_le_of_not_le {R : Type*} [CommRing R] [IsLocalR
   have hlt : m < n + 1 := by exact_mod_cast h4
   have hme : m = n := by omega
   exact_mod_cast hme
-
-private theorem elemOrder_ne_top_of_ne_zero {R : Type*} [CommRing R] [IsLocalRing R]
-    [IsNoetherianRing R] {f : R} (hf : f ≠ 0) : elemOrder f ≠ ⊤ := by
-  intro hfo
-  refine hf ?_
-  have h1 : ∀ n : ℕ, Ideal.span ({f} : Set R) ≤ IsLocalRing.maximalIdeal R ^ n := by
-    intro n
-    rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe]
-    refine (le_elemOrder_iff f n).mp ?_
-    rw [hfo]
-    exact le_top
-  have h2 : Ideal.span ({f} : Set R) = ⊥ :=
-    (idealOrder_eq_top_iff_eq_bot _).mp ((idealOrder_eq_top_iff _).mpr h1)
-  have h3 : f ∈ Ideal.span ({f} : Set R) := Ideal.subset_span rfl
-  rw [h2, Ideal.mem_bot] at h3
-  exact h3
 
 private def baseVal (N : ℕ) {h : ℕ} (β : Fin h → ℕ) : ℕ := ∑ i, β i * N ^ (i : ℕ)
 
@@ -326,45 +271,6 @@ private theorem multiDeriv_mul_notMem {k R : Type*} [CommRing k] [CommRing R]
         by_contra hcon2
         exact absurd (hγ₀min _ hγsum hcon2) (by omega)
       exact Ideal.mul_mem_left _ _ hgmem
-
-theorem elemOrder_mul {k R : Type*} [CommRing k] [CommRing R] [IsLocalRing R]
-    [IsNoetherianRing R] [Algebra k R] {h : ℕ} (x : Fin h → R) (D : Fin h → Derivation k R R)
-    (hx : Ideal.span (Set.range x) = IsLocalRing.maximalIdeal R)
-    (hD : ∀ i j, D i (x j) = if i = j then 1 else 0)
-    (hDD : ∀ i j : Fin h, ∀ a : R, D i (D j a) = D j (D i a))
-    (hunit : ∀ n : ℕ, 1 ≤ n → IsUnit ((n : ℕ) : R)) (f g : R) :
-    elemOrder (f * g) = elemOrder f + elemOrder g := by
-  by_cases hf0 : f = 0
-  · subst hf0
-    rw [zero_mul, elemOrder_zero]
-    exact le_antisymm le_self_add le_top
-  · by_cases hg0 : g = 0
-    · subst hg0
-      rw [mul_zero, elemOrder_zero]
-      exact le_antisymm le_add_self le_top
-    · obtain ⟨r, hr⟩ := ENat.ne_top_iff_exists.mp (elemOrder_ne_top_of_ne_zero hf0)
-      obtain ⟨s, hs⟩ := ENat.ne_top_iff_exists.mp (elemOrder_ne_top_of_ne_zero hg0)
-      have hfr : f ∈ IsLocalRing.maximalIdeal R ^ r := (le_elemOrder_iff f r).mp (le_of_eq hr)
-      have hfn : f ∉ IsLocalRing.maximalIdeal R ^ (r + 1) := by
-        intro hc
-        have hle := (le_elemOrder_iff f (r + 1)).mpr hc
-        rw [← hr] at hle
-        have hnat : r + 1 ≤ r := by exact_mod_cast hle
-        omega
-      have hgs : g ∈ IsLocalRing.maximalIdeal R ^ s := (le_elemOrder_iff g s).mp (le_of_eq hs)
-      have hgn : g ∉ IsLocalRing.maximalIdeal R ^ (s + 1) := by
-        intro hc
-        have hle := (le_elemOrder_iff g (s + 1)).mpr hc
-        rw [← hs] at hle
-        have hnat : s + 1 ≤ s := by exact_mod_cast hle
-        omega
-      have h1 : f * g ∈ IsLocalRing.maximalIdeal R ^ (r + s) := by
-        rw [pow_add]
-        exact Ideal.mul_mem_mul hfr hgs
-      have h2 : f * g ∉ IsLocalRing.maximalIdeal R ^ (r + s + 1) :=
-        multiDeriv_mul_notMem x D hx hD hDD hunit hfr hfn hgs hgn
-      rw [elemOrder_eq_of_mem_of_notMem h1 h2, ← hr, ← hs]
-      exact Nat.cast_add r s
 
 theorem idealOrder_mul {k R : Type*} [CommRing k] [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] [Algebra k R] {h : ℕ} (x : Fin h → R) (D : Fin h → Derivation k R R)

@@ -96,67 +96,9 @@ def collapsePlaces :
     (w : InfinitePlace L) :
     collapsePlaces K L x w = x (w.comap (algebraMap K L)) ⟨w, rfl⟩ := rfl
 
-lemma algebraMap_infiniteAdeleRing_apply (l : L) (w : InfinitePlace L) :
-    algebraMap L (InfiniteAdeleRing L) l w = algebraMap L w.Completion l := rfl
-
 variable {K L}
 
-namespace InfinitePlaceData
-
-variable (D : InfinitePlaceData K L)
-
-section Derived
-
-variable [NumberField K]
-
-def baseChangeRingEquiv :
-    ((InfiniteAdeleRing K) ⊗[K] L) ≃+* InfiniteAdeleRing L :=
-  ((tensorPiAlgEquiv K L).toRingEquiv.trans
-    (RingEquiv.piCongrRight fun v => D.placeEquiv v)).trans (collapsePlaces K L)
-
-lemma baseChangeRingEquiv_apply (z : (InfiniteAdeleRing K) ⊗[K] L) (w : InfinitePlace L) :
-    D.baseChangeRingEquiv z w =
-      D.placeEquiv (w.comap (algebraMap K L))
-        (tensorPiAlgEquiv K L z (w.comap (algebraMap K L))) ⟨w, rfl⟩ := rfl
-
-def conorm : InfiniteAdeleRing K →+* InfiniteAdeleRing L :=
-  D.baseChangeRingEquiv.toRingHom.comp Algebra.TensorProduct.includeLeftRingHom
-
-lemma conorm_apply (x : InfiniteAdeleRing K) :
-    D.conorm x = D.baseChangeRingEquiv (x ⊗ₜ[K] (1 : L)) := rfl
-
-lemma baseChangeRingEquiv_tmul_one (x : InfiniteAdeleRing K) :
-    D.baseChangeRingEquiv (x ⊗ₜ[K] (1 : L)) = D.conorm x := rfl
-
-@[reducible] def adeleAlgebra : Algebra (InfiniteAdeleRing K) (InfiniteAdeleRing L) :=
-  D.conorm.toAlgebra
-
-def baseChangeAlgEquiv :
-    letI := D.adeleAlgebra
-    ((InfiniteAdeleRing K) ⊗[K] L) ≃ₐ[InfiniteAdeleRing K] InfiniteAdeleRing L :=
-  letI := D.adeleAlgebra
-  AlgEquiv.ofRingEquiv (f := D.baseChangeRingEquiv) (fun x => by
-    rw [show algebraMap (InfiniteAdeleRing K) ((InfiniteAdeleRing K) ⊗[K] L) x
-        = x ⊗ₜ[K] (1 : L) from rfl]
-    rw [D.baseChangeRingEquiv_tmul_one]
-    rfl)
-
-lemma baseChangeAlgEquiv_apply (z : (InfiniteAdeleRing K) ⊗[K] L) :
-    D.baseChangeAlgEquiv z = D.baseChangeRingEquiv z := rfl
-
-end Derived
-
-end InfinitePlaceData
-
 variable (K L)
-
-structure BaseChangeData [NumberField K]
-    [Algebra (InfiniteAdeleRing K) (InfiniteAdeleRing L)] where
-
-  tensorEquiv : ((InfiniteAdeleRing K) ⊗[K] L) ≃ₐ[InfiniteAdeleRing K] InfiniteAdeleRing L
-
-  tensorEquiv_one_tmul (l : L) :
-    tensorEquiv ((1 : InfiniteAdeleRing K) ⊗ₜ[K] l) = algebraMap L (InfiniteAdeleRing L) l
 
 variable {K L}
 
@@ -167,18 +109,6 @@ variable (K)
 instance uniqueSelfExtension (v : InfinitePlace K) : Unique (v.Extension K) where
   default := ⟨v, rfl⟩
   uniq w := Subtype.ext w.property
-
-def selfPiEquiv (v : InfinitePlace K) :
-    ((w : v.Extension K) → w.1.Completion) ≃+* v.Completion :=
-  RingEquiv.piUnique fun w : v.Extension K => w.1.Completion
-
-def selfPlaceEquiv (v : InfinitePlace K) :
-    (v.Completion ⊗[K] K) ≃+* ((w : v.Extension K) → w.1.Completion) :=
-  (Algebra.TensorProduct.rid K K v.Completion).toRingEquiv.trans (selfPiEquiv K v).symm
-
-lemma selfPlaceEquiv_apply_default (v : InfinitePlace K) (z : v.Completion ⊗[K] K) :
-    selfPlaceEquiv K v z (default : v.Extension K) =
-      Algebra.TensorProduct.rid K K v.Completion z := rfl
 
 end SelfExtension
 

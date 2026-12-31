@@ -15,11 +15,6 @@ section BlowupSeqAux
 
 variable {X : Scheme.{u}}
 
-theorem BlowupSeq.down_refl (s : BlowupSeq X) (i : ℕ) :
-    s.down (le_refl i) = 𝟙 (s.obj i) := by
-  rw [s.down_def]
-  simp
-
 def BlowupSeq.transportIso (s : BlowupSeq X) {i j : ℕ} (h : i = j) : s.obj i ≅ s.obj j :=
   eqToIso (congrArg s.obj h)
 

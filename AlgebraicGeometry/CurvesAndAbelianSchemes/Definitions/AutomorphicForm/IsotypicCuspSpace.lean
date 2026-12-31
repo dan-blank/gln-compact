@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.StandardMeasureDataGeneral
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.RightConvolution
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.GaloisAdelicAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.ArchimedeanWeightCharacter
 
@@ -27,22 +26,7 @@ structure IsIsotypicCuspFormAt (pins : CarrierPins K) (ξ : pins.Z →* ℂˣ) (
     φ (centralScalar (𝓞 K) K (Matrix.GeneralLinearGroup.det (pins.gen v)) * g)
       = Φ.toRawCentral.b v * φ g
 
-def isotypicCuspSubmodule (pins : CarrierPins K) (ξ : pins.Z →* ℂˣ) (N : Ideal (𝓞 K))
-    (S : Finset (HeightOneSpectrum (𝓞 K))) (Φ : HeckeEigensystem K ℂ) :
-    Submodule ℂ (AdelicGL2 (𝓞 K) K → ℂ) :=
-  Submodule.span ℂ {φ | IsIsotypicCuspFormAt K pins ξ N S Φ φ}
-
 variable {K}
-
-theorem continuous_of_mem_isotypicCuspSubmodule {pins : CarrierPins K} {ξ : pins.Z →* ℂˣ}
-    {N : Ideal (𝓞 K)} {S : Finset (HeightOneSpectrum (𝓞 K))} {Φ : HeckeEigensystem K ℂ}
-    {φ : AdelicGL2 (𝓞 K) K → ℂ} (h : φ ∈ isotypicCuspSubmodule K pins ξ N S Φ) :
-    Continuous φ := by
-  refine Submodule.span_induction (p := fun φ _ => Continuous φ) ?_ ?_ ?_ ?_ h
-  · exact fun φ hφ => hφ.continuous
-  · exact continuous_zero
-  · exact fun _ _ _ _ hu hw => hu.add hw
-  · exact fun c _ _ hu => hu.const_smul c
 
 variable (K)
 
@@ -68,19 +52,6 @@ def IsIsotypicCuspFormAt.toRealization {pins : CarrierPins K} {ξ : pins.Z →* 
   rfl
 
 end Isotypic
-
-section Classes
-
-variable (K : Type) [Field K] [NumberField K]
-
-def cuspClasses (pins : CarrierPins K) (ξ : pins.Z →* ℂˣ) (N : Ideal (𝓞 K))
-    (S : Finset (HeightOneSpectrum (𝓞 K))) : Set (HeckeEigensystem K ℂ) :=
-  {Φ | Φ.level = N ∧ (∀ v ∈ S, Φ.a v = 0 ∧ Φ.b v = 0) ∧
-    isotypicCuspSubmodule K pins ξ N S Φ ≠ ⊥}
-
-variable {K}
-
-end Classes
 
 section Trace
 
@@ -111,131 +82,7 @@ def IsStableLinearOn.toEnd {V : Submodule ℂ M} {T : M → M} (h : IsStableLine
     (h : IsStableLinearOn V T) (u : V) : (h.toEnd u : M) = T u :=
   rfl
 
-def traceOn (V : Submodule ℂ M) (T : M → M) (h : IsStableLinearOn V T) : ℂ :=
-  LinearMap.trace ℂ V h.toEnd
-
-theorem traceOn_eq (V : Submodule ℂ M) (T : M → M) (h : IsStableLinearOn V T) :
-    traceOn V T h = LinearMap.trace ℂ V h.toEnd :=
-  rfl
-
 end Trace
-
-section Operators
-
-variable (K : Type) [Field K] [NumberField K]
-
-theorem rightConv_add_left {u w f : AdelicGL2 (𝓞 K) K → ℂ} (hu : Continuous u)
-    (hw : Continuous w) (hf : Continuous f) (hfc : HasCompactSupport f) :
-    rightConv K (u + w) f = rightConv K u f + rightConv K w f := by
-  let : MeasurableSpace (AdelicGL2 (𝓞 K) K) := AdelicHaar.glBorel (Fin 2) (𝓞 K) K
-  have : BorelSpace (AdelicGL2 (𝓞 K) K) := AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 K) K
-  have : (AdelicHaar.adelicGLHaar (Fin 2) (𝓞 K) K).IsHaarMeasure :=
-    AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 K) K
-  have hint : ∀ {φ : AdelicGL2 (𝓞 K) K → ℂ}, Continuous φ → ∀ g : AdelicGL2 (𝓞 K) K,
-      MeasureTheory.Integrable (fun x => φ (g * x) * f x)
-        (AdelicHaar.adelicGLHaar (Fin 2) (𝓞 K) K) := by
-    intro φ hφ g
-    have hc : Continuous fun x : AdelicGL2 (𝓞 K) K => φ (g * x) * f x :=
-      (hφ.comp (continuous_const.mul continuous_id)).mul hf
-    have hs : HasCompactSupport fun x : AdelicGL2 (𝓞 K) K => φ (g * x) * f x := hfc.mul_left
-    exact hc.integrable_of_hasCompactSupport hs
-  funext g
-  simp only [rightConv_apply, Pi.add_apply, add_mul]
-  exact MeasureTheory.integral_add (hint hu g) (hint hw g)
-
-def convOp (f : AdelicGL2 (𝓞 K) K → ℂ) :
-    (AdelicGL2 (𝓞 K) K → ℂ) → (AdelicGL2 (𝓞 K) K → ℂ) :=
-  fun u => rightConv K u f
-
-theorem convOp_apply (f u : AdelicGL2 (𝓞 K) K → ℂ) : convOp K f u = rightConv K u f :=
-  rfl
-
-theorem convOp_smul (f : AdelicGL2 (𝓞 K) K → ℂ) (c : ℂ) (u : AdelicGL2 (𝓞 K) K → ℂ) :
-    convOp K f (c • u) = c • convOp K f u := by
-  funext g
-  simp only [convOp, rightConv_apply, Pi.smul_apply, smul_eq_mul, mul_assoc]
-  exact MeasureTheory.integral_const_mul c _
-
-theorem convOp_add {f : AdelicGL2 (𝓞 K) K → ℂ} (hf : Continuous f) (hfc : HasCompactSupport f)
-    {u w : AdelicGL2 (𝓞 K) K → ℂ} (hu : Continuous u) (hw : Continuous w) :
-    convOp K f (u + w) = convOp K f u + convOp K f w :=
-  rightConv_add_left K hu hw hf hfc
-
-theorem isStableLinearOn_convOp {V : Submodule ℂ (AdelicGL2 (𝓞 K) K → ℂ)}
-    (hV : ∀ u ∈ V, Continuous u) {f : AdelicGL2 (𝓞 K) K → ℂ} (hf : Continuous f)
-    (hfc : HasCompactSupport f) (hmaps : ∀ u ∈ V, convOp K f u ∈ V) :
-    IsStableLinearOn V (convOp K f) where
-  mapsTo := hmaps
-  map_add u hu w hw := convOp_add K hf hfc (hV u hu) (hV w hw)
-  map_smul c u _ := convOp_smul K f c u
-
-open Classical in
-
-def convTraceOn (V : Submodule ℂ (AdelicGL2 (𝓞 K) K → ℂ)) (hV : ∀ u ∈ V, Continuous u)
-    (f : AdelicGL2 (𝓞 K) K → ℂ) (hf : Continuous f) (hfc : HasCompactSupport f) : ℂ :=
-  if hmaps : ∀ u ∈ V, convOp K f u ∈ V then
-    traceOn V (convOp K f) (isStableLinearOn_convOp K hV hf hfc hmaps) else 0
-
-variable (F L : Type) [Field F] [Field L] [NumberField L] [Algebra F L]
-variable (D : HerbrandQuotientTheory.IdeleGaloisDescent (𝓞 L) F L)
-
-theorem sigmaSectionActOn_add (σ : L ≃ₐ[F] L) (u w : AdelicGL2 (𝓞 L) L → ℂ) :
-    sigmaSectionActOn F L D σ (u + w) = sigmaSectionActOn F L D σ u + sigmaSectionActOn F L D σ w :=
-  rfl
-
-theorem sigmaSectionActOn_smul (σ : L ≃ₐ[F] L) (c : ℂ) (u : AdelicGL2 (𝓞 L) L → ℂ) :
-    sigmaSectionActOn F L D σ (c • u) = c • sigmaSectionActOn F L D σ u :=
-  rfl
-
-theorem continuous_sigmaSectionActOn (σ : L ≃ₐ[F] L) {u : AdelicGL2 (𝓞 L) L → ℂ}
-    (hu : Continuous u) : Continuous (sigmaSectionActOn F L D σ u) :=
-  hu.comp (continuous_sigmaAdelicAct F L D σ)
-
-def twistedConvOp (σ : L ≃ₐ[F] L) (f : AdelicGL2 (𝓞 L) L → ℂ) :
-    (AdelicGL2 (𝓞 L) L → ℂ) → (AdelicGL2 (𝓞 L) L → ℂ) :=
-  fun u => rightConv L (sigmaSectionActOn F L D σ u) f
-
-theorem twistedConvOp_apply (σ : L ≃ₐ[F] L) (f u : AdelicGL2 (𝓞 L) L → ℂ) :
-    twistedConvOp F L D σ f u = rightConv L (sigmaSectionActOn F L D σ u) f :=
-  rfl
-
-theorem twistedConvOp_eq_comp (σ : L ≃ₐ[F] L) (f : AdelicGL2 (𝓞 L) L → ℂ) :
-    twistedConvOp F L D σ f = convOp L f ∘ sigmaSectionActOn F L D σ :=
-  rfl
-
-theorem twistedConvOp_smul (σ : L ≃ₐ[F] L) (f : AdelicGL2 (𝓞 L) L → ℂ) (c : ℂ)
-    (u : AdelicGL2 (𝓞 L) L → ℂ) :
-    twistedConvOp F L D σ f (c • u) = c • twistedConvOp F L D σ f u := by
-  rw [twistedConvOp_apply, sigmaSectionActOn_smul, ← convOp_apply, convOp_smul, convOp_apply,
-    ← twistedConvOp_apply]
-
-theorem twistedConvOp_add (σ : L ≃ₐ[F] L) {f : AdelicGL2 (𝓞 L) L → ℂ} (hf : Continuous f)
-    (hfc : HasCompactSupport f) {u w : AdelicGL2 (𝓞 L) L → ℂ} (hu : Continuous u)
-    (hw : Continuous w) :
-    twistedConvOp F L D σ f (u + w) = twistedConvOp F L D σ f u + twistedConvOp F L D σ f w := by
-  rw [twistedConvOp_apply, sigmaSectionActOn_add]
-  exact rightConv_add_left L (continuous_sigmaSectionActOn F L D σ hu)
-    (continuous_sigmaSectionActOn F L D σ hw) hf hfc
-
-theorem isStableLinearOn_twistedConvOp (σ : L ≃ₐ[F] L)
-    {V : Submodule ℂ (AdelicGL2 (𝓞 L) L → ℂ)} (hV : ∀ u ∈ V, Continuous u)
-    {f : AdelicGL2 (𝓞 L) L → ℂ} (hf : Continuous f) (hfc : HasCompactSupport f)
-    (hmaps : ∀ u ∈ V, twistedConvOp F L D σ f u ∈ V) :
-    IsStableLinearOn V (twistedConvOp F L D σ f) where
-  mapsTo := hmaps
-  map_add u hu w hw := twistedConvOp_add F L D σ hf hfc (hV u hu) (hV w hw)
-  map_smul c u _ := twistedConvOp_smul F L D σ f c u
-
-open Classical in
-
-def twistedConvTraceOn (σ : L ≃ₐ[F] L) (V : Submodule ℂ (AdelicGL2 (𝓞 L) L → ℂ))
-    (hV : ∀ u ∈ V, Continuous u) (f : AdelicGL2 (𝓞 L) L → ℂ) (hf : Continuous f)
-    (hfc : HasCompactSupport f) : ℂ :=
-  if hmaps : ∀ u ∈ V, twistedConvOp F L D σ f u ∈ V then
-    traceOn V (twistedConvOp F L D σ f) (isStableLinearOn_twistedConvOp F L D σ hV hf hfc hmaps)
-  else 0
-
-end Operators
 
 section TypePiece
 
@@ -277,10 +124,6 @@ def ArchRepAt.ofChar {w : InfinitePlace F} (χ : rowIsometrySubgroup₀ w.Comple
 def rowIsometryInclAt₀ (w : InfinitePlace F) :
     rowIsometrySubgroup₀ w.Completion →* AdelicGL2 (𝓞 F) F :=
   (adelicArchGLInclAt F w).comp (rowIsometrySubgroup₀ w.Completion).subtype
-
-theorem rowIsometryInclAt₀_apply (w : InfinitePlace F) (k : rowIsometrySubgroup₀ w.Completion) :
-    rowIsometryInclAt₀ F w k = adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion) :=
-  rfl
 
 def archTypeSubmoduleAt (w : InfinitePlace F) (τ : ArchRepAt F w) :
     Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) :=
@@ -333,50 +176,6 @@ theorem IsArchBiFinite.mono {tys tys' : ArchTypeFamily F} {f : AdelicGL2 (𝓞 F
   ⟨archCutSubmodule_mono F h hf.1, archDualCutSubmodule_mono F h hf.2⟩
 
 end ArchCut
-
-section CutTrace
-
-variable (K : Type) [Field K] [NumberField K]
-
-theorem continuous_of_mem_isotypicCuspSubmodule_inf {pins : CarrierPins K} {ξ : pins.Z →* ℂˣ}
-    {N : Ideal (𝓞 K)} {S : Finset (HeightOneSpectrum (𝓞 K))} {Φ : HeckeEigensystem K ℂ}
-    {W : Submodule ℂ (AdelicGL2 (𝓞 K) K → ℂ)} :
-    ∀ u ∈ isotypicCuspSubmodule K pins ξ N S Φ ⊓ W, Continuous u :=
-  fun _ hu => continuous_of_mem_isotypicCuspSubmodule (Submodule.mem_inf.mp hu).1
-
-def cutTrace (pins : CarrierPins K) (ξ : pins.Z →* ℂˣ) (N : Ideal (𝓞 K))
-    (S : Finset (HeightOneSpectrum (𝓞 K))) (Ψ : HeckeEigensystem K ℂ) (tys : ArchTypeFamily K)
-    (f : AdelicGL2 (𝓞 K) K → ℂ) (hf : Continuous f) (hfc : HasCompactSupport f) : ℂ :=
-  convTraceOn K (isotypicCuspSubmodule K pins ξ N S Ψ ⊓ archCutSubmodule K tys)
-    (continuous_of_mem_isotypicCuspSubmodule_inf K) f hf hfc
-
-theorem cutTrace_eq (pins : CarrierPins K) (ξ : pins.Z →* ℂˣ) (N : Ideal (𝓞 K))
-    (S : Finset (HeightOneSpectrum (𝓞 K))) (Ψ : HeckeEigensystem K ℂ) (tys : ArchTypeFamily K)
-    (f : AdelicGL2 (𝓞 K) K → ℂ) (hf : Continuous f) (hfc : HasCompactSupport f) :
-    cutTrace K pins ξ N S Ψ tys f hf hfc =
-      convTraceOn K (isotypicCuspSubmodule K pins ξ N S Ψ ⊓ archCutSubmodule K tys)
-        (continuous_of_mem_isotypicCuspSubmodule_inf K) f hf hfc :=
-  rfl
-
-variable (F L : Type) [Field F] [Field L] [NumberField L] [Algebra F L]
-variable (D : HerbrandQuotientTheory.IdeleGaloisDescent (𝓞 L) F L)
-
-def twistedCutTrace (σ : L ≃ₐ[F] L) (pins : CarrierPins L) (ξ : pins.Z →* ℂˣ) (N : Ideal (𝓞 L))
-    (S : Finset (HeightOneSpectrum (𝓞 L))) (Ψ : HeckeEigensystem L ℂ) (tys : ArchTypeFamily L)
-    (f : AdelicGL2 (𝓞 L) L → ℂ) (hf : Continuous f) (hfc : HasCompactSupport f) : ℂ :=
-  twistedConvTraceOn F L D σ (isotypicCuspSubmodule L pins ξ N S Ψ ⊓ archCutSubmodule L tys)
-    (continuous_of_mem_isotypicCuspSubmodule_inf L) f hf hfc
-
-theorem twistedCutTrace_eq (σ : L ≃ₐ[F] L) (pins : CarrierPins L) (ξ : pins.Z →* ℂˣ)
-    (N : Ideal (𝓞 L)) (S : Finset (HeightOneSpectrum (𝓞 L))) (Ψ : HeckeEigensystem L ℂ)
-    (tys : ArchTypeFamily L) (f : AdelicGL2 (𝓞 L) L → ℂ) (hf : Continuous f)
-    (hfc : HasCompactSupport f) :
-    twistedCutTrace F L D σ pins ξ N S Ψ tys f hf hfc =
-      twistedConvTraceOn F L D σ (isotypicCuspSubmodule L pins ξ N S Ψ ⊓ archCutSubmodule L tys)
-        (continuous_of_mem_isotypicCuspSubmodule_inf L) f hf hfc :=
-  rfl
-
-end CutTrace
 
 end AutomorphicForm
 

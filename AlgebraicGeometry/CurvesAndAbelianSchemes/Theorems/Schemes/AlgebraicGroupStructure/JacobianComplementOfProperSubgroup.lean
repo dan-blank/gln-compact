@@ -24,28 +24,6 @@ variable {R : Type u} [CommRing R]
       NeronModelInfra.schemeHomOverComp (LB.mul t x y) u =
         L.mul t (NeronModelInfra.schemeHomOverComp x u) (NeronModelInfra.schemeHomOverComp y u))
 
-include hu in
-theorem hom_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    NeronModelInfra.schemeHomOverComp (LB.one t) u = L.one t := by
-
-  set a := NeronModelInfra.schemeHomOverComp (LB.one t) u with ha
-  have haa : L.mul t a a = a := by
-    rw [ha, ← hu, LB.one_mul]
-  calc a = L.mul t (L.one t) a := (L.one_mul t a).symm
-    _ = L.mul t (L.mul t (L.inv t a) a) a := by rw [L.inv_mul_cancel]
-    _ = L.mul t (L.inv t a) (L.mul t a a) := L.mul_assoc t _ _ _
-    _ = L.mul t (L.inv t a) a := by rw [haa]
-    _ = L.one t := L.inv_mul_cancel t a
-
-include hu in
-theorem hom_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (x : SchemeHomOver t g) :
-    NeronModelInfra.schemeHomOverComp (LB.nsmul t n x) u =
-      L.nsmul t n (NeronModelInfra.schemeHomOverComp x u) := by
-  induction n with
-  | zero => simpa using hom_one LB L u hu t
-  | succ n ih => rw [LB.nsmul_succ, L.nsmul_succ, hu, ih]
-
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isPullback_schemeKerStr_of_isPullback.KerBC (one_val)
 omit hu LB in
 theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_schemeHomOver_pullback_unit_equiv_ker :
@@ -347,14 +325,6 @@ theorem inv {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
       (NeronModelInfra.schemeHomOverComp x φ) = LY.one t := by
     rw [← h, LX.inv_mul_cancel, h.one]
   exact (inv_eq_of_mul_eq_one_left h1).symm
-
-theorem nsmul {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t fX) :
-    NeronModelInfra.schemeHomOverComp (LX.nsmul t n x) φ =
-      LY.nsmul t n (NeronModelInfra.schemeHomOverComp x φ) := by
-  induction n with
-  | zero => exact h.one t
-  | succ n ih => rw [LX.nsmul_succ, LY.nsmul_succ, h, ih]
 
 theorem comp {φ : SchemeHomOver fX fY} {ψ : SchemeHomOver fY fZ} (h₁ : IsHom LX LY φ)
     (h₂ : IsHom LY LZ ψ) : IsHom LX LZ (NeronModelInfra.schemeHomOverComp φ ψ) :=

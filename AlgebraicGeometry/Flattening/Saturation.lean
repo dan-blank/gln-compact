@@ -80,10 +80,6 @@ lemma baseChange_baseChange₃ (φ : A →+* O) (ψ : O →+* E) (L : Sub n r A)
   rw [bc.eq_1 φ, baseChange_span₂, Set.image_image]
   simp only [fmap_fmap]; rfl
 
-lemma baseChange_id₂ (L : Sub n r A) : bc (RingHom.id A) L = L := by
-  have : (fmap (RingHom.id A) : Fr n r A → _) = id := by funext w i; simp [MvPolynomial.map_id]
-  rw [bc, this, Set.image_id, Submodule.span_eq]
-
 lemma fg_baseChange (φ : A →+* O) {L : Sub n r A} (h : L.FG) : (bc φ L).FG := by
   obtain ⟨T, hT, rfl⟩ := Submodule.fg_def.1 h
   rw [baseChange_span₂]; exact Submodule.fg_span (hT.image _)
@@ -112,29 +108,5 @@ lemma coefIn_iff (𝔞 : Ideal A) (w : Fr n r A) : CoefIn 𝔞 w ↔
       exact Ideal.mul_mem_right _ _ hp
     · intro x y hx hy
       exact add_mem hx hy
-
-lemma mem_of_smul_mem {L : Sub n r A} (h : FlatQ L) {t : A} (ht : t ∈ A⁰) {w : Fr n r A}
-    (hw : t • w ∈ L) : w ∈ L := by
-  have : Module.Flat A (Fr n r A ⧸ L) := h
-  have hr : IsSMulRegular (Fr n r A ⧸ L) t :=
-    Module.Flat.isSMulRegular_of_nonZeroDivisors ht
-  rw [← Submodule.Quotient.mk_eq_zero] at hw ⊢
-  apply hr
-  simpa using hw
-
-lemma exists_isSat (T : Set A) (L : Sub n r A) : ∃ N, IsSat T L N := by
-  refine ⟨⟨⟨⟨{w | ∀ f ∈ T, ∃ k : ℕ, f ^ k • w ∈ L}, ?_⟩, ?_⟩, ?_⟩, fun _ => Iff.rfl⟩
-  · intro v w hv hw f hf
-    obtain ⟨k, hk⟩ := hv f hf
-    obtain ⟨m, hm⟩ := hw f hf
-    refine ⟨k + m, ?_⟩
-    rw [smul_add]
-    refine add_mem ?_ ?_
-    · rw [add_comm, pow_add, mul_smul]; exact const_smul_mem₂ _ hk
-    · rw [pow_add, mul_smul]; exact const_smul_mem₂ _ hm
-  · intro f _; exact ⟨0, by simp⟩
-  · intro p w hw f hf
-    obtain ⟨k, hk⟩ := hw f hf
-    exact ⟨k, by rw [smul_comm]; exact L.smul_mem _ hk⟩
 
 end FlatteningTheory

@@ -189,8 +189,6 @@ def coverOn : (U : Scheme.{u}).OrderedAffineCover where
     obtain ⟨i, hi⟩ := hx
     exact Opens.mem_iSup.mpr ⟨i, hi⟩
 
-theorem coverOn_U (i : K.ι) : (coverOn π K U hUa).U i = U.ι ⁻¹ᵁ K.U i := rfl
-
 theorem image_inter {n : ℕ} (s : (coverOn π K U hUa).Idx n) :
     U.ι ''ᵁ ((coverOn π K U hUa).inter s) = U ⊓ K.inter ⟨s.1, s.2⟩ := by
   show U.ι ''ᵁ (⨅ j, U.ι ⁻¹ᵁ K.U (s.1 j)) = U ⊓ ⨅ j, K.U (s.1 j)
@@ -246,9 +244,6 @@ variable {V : Scheme.{u}} (K K' : V.OrderedAffineCover) (e : K.ι ↪o K'.ι) (j
   (hj₀ : ∀ j : K'.ι, j = j₀ ∨ j ∈ Set.range e) (hlt : ∀ i, e i < j₀)
 
 def idxE (n : ℕ) (s : K.Idx n) : K'.Idx n := ⟨e ∘ s.1, e.strictMono.comp s.2⟩
-
-theorem idxE_face {n : ℕ} (s : K.Idx (n + 1)) (j : Fin (n + 2)) :
-    idxE K K' e n (K.face s j) = K'.face (idxE K K' e (n + 1) s) j := rfl
 
 theorem idxE_injective (n : ℕ) : Function.Injective (idxE K K' e n) := fun _ _ h =>
   Subtype.ext (funext fun k => e.injective (congrFun (congrArg Subtype.val h) k))
@@ -773,9 +768,6 @@ def idx (i : ℕ) : K.Idx i ≃ K'.Idx i where
   left_inv s := Subtype.ext (funext fun j => e.symm_apply_apply (s.1 j))
   right_inv s' := Subtype.ext (funext fun j => e.apply_symm_apply (s'.1 j))
 
-theorem idx_face {i : ℕ} (s : K.Idx (i + 1)) (j : Fin (i + 2)) :
-    idx K K' e i (K.face s j) = K'.face (idx K K' e (i + 1) s) j := rfl
-
 variable (hU : ∀ i, K'.U (e i) = K.U i)
 
 include hU in
@@ -901,9 +893,6 @@ def idx (i : ℕ) : K.Idx i ≃ K'.Idx i where
     e.symm.strictMono (toDual_lt_toDual.mpr (s'.2 (Fin.rev_lt_rev.mpr h)))⟩
   left_inv s := Subtype.ext (funext fun j => by simp [Fin.rev_rev])
   right_inv s' := Subtype.ext (funext fun j => by simp [Fin.rev_rev])
-
-theorem idx_apply {i : ℕ} (s : K.Idx i) (k : Fin (i + 1)) : (idx K K' e i s).1 k = ofDual (e (s.1 (Fin.rev k))) :=
-  rfl
 
 theorem idx_face {i : ℕ} (s : K.Idx (i + 1)) (j : Fin (i + 2)) :
     idx K K' e i (K.face s j) = K'.face (idx K K' e (i + 1) s) (Fin.rev j) := by
@@ -1087,9 +1076,6 @@ def sub (p : W.ι → Prop) (hcov : ⨆ j : {j // p j}, W.U j.1 = ⊤) : V.Order
   isAffineOpen j := W.isAffineOpen j.1
   iSup_eq_top := hcov
 
-theorem sub_U (p : W.ι → Prop) (hcov : ⨆ j : {j // p j}, W.U j.1 = ⊤) (j : {j // p j}) :
-    (sub W p hcov).U j = W.U j.1 := rfl
-
 def dual : V.OrderedAffineCover where
   ι := (W.ι)ᵒᵈ
   U j := W.U (ofDual j)
@@ -1097,8 +1083,6 @@ def dual : V.OrderedAffineCover where
   iSup_eq_top := by
     rw [← W.iSup_eq_top]
     exact le_antisymm (iSup_le fun j => le_iSup W.U (ofDual j)) (iSup_le fun i => le_iSup (fun j => W.U (ofDual j)) (toDual i))
-
-theorem dual_U (j : (W.ι)ᵒᵈ) : (dual W).U j = W.U (ofDual j) := rfl
 
 end Cover
 
@@ -1113,12 +1097,6 @@ def sumCover (K K' : V.OrderedAffineCover) : V.OrderedAffineCover where
     apply le_antisymm le_top
     rw [← K.iSup_eq_top]
     exact iSup_le fun i => le_iSup (fun j : K.ι ⊕ₗ K'.ι => Sum.elim K.U K'.U (ofLex j)) (toLex (Sum.inl i))
-
-theorem sumCover_U_inl (K K' : V.OrderedAffineCover) (i : K.ι) :
-    (sumCover K K').U (toLex (Sum.inl i)) = K.U i := rfl
-
-theorem sumCover_U_inr (K K' : V.OrderedAffineCover) (i' : K'.ι) :
-    (sumCover K K').U (toLex (Sum.inr i')) = K'.U i' := rfl
 
 section Induction
 

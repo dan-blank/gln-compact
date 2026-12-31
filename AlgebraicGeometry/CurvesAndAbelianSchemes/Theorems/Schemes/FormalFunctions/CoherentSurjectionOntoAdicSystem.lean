@@ -127,9 +127,6 @@ def η : Hom (Src q r m) (Tgt ι q d m) where
   naturality h :=
     LinearMap.ext fun f => funext fun l => funext fun i => funext fun a => (res_ηfun ι q d m h f l i a).symm
 
-theorem η_app_apply (U : P.Opens) (f : Fin m → Fin (r + 1) → Γ(P, U)) (l i a) :
-    (η ι q d m).app U f l i a = f l i • CoordinatePowerSection ι q d a U - f l a • CoordinatePowerSection ι q d i U := rfl
-
 def E : OModulePresheaf q := OModulePresheaf.ker (η ι q d m)
 
 theorem isQuasicoherent_E [IsSeparated q] [IsAffineHom ι] : (E ι q d m).IsQuasicoherent :=
@@ -417,10 +414,6 @@ def homFam (τ : Fin m → (G.tensor (twist q ι d)).cochain (stdCoverPullback �
       haveI : IsScalarTower A Γ(P, W.1.1) (G.obj W.1.1) := G.isScalarTower W.1.1
       exact (θloc q d m G τ s W.1.1 W.2).restrictScalars A,
     ⟨fun W a x => (θloc q d m G τ s W.1.1 W.2).map_smul a x, fun W W' h x => (res_θloc q d m G τ s h W'.2 x).symm⟩⟩
-
-theorem homFam_apply (τ : Fin m → (G.tensor (twist q ι d)).cochain (stdCoverPullback ι) 0)
-    (s : (stdCoverPullback ι).Idx 0) (W : AffBelow ((stdCoverPullback ι).inter s)) (x : (E ι q d m).obj W.1.1) :
-    (homFam q d m G τ s).1 W x = θloc q d m G τ s W.1.1 W.2 x := rfl
 
 theorem res_face_eq (τ : ↥((G.tensor (twist q ι d)).H0 (stdCoverPullback ι))) (s : (stdCoverPullback ι).Idx 1)
     {W : P.Opens} (hW : W ≤ (stdCoverPullback ι).inter s) :

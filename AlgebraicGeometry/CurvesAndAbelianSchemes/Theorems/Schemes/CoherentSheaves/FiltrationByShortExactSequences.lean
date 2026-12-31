@@ -77,9 +77,6 @@ noncomputable def piData (k : ℕ) : OModulePresheaf π where
   res_refl U := LinearMap.ext fun x => funext fun i => LinearMap.congr_fun ((F i).res_refl U) (x i)
   res_comp h h' := LinearMap.ext fun x => funext fun i => LinearMap.congr_fun ((F i).res_comp h h') (x i)
 
-theorem piData_res_apply (k : ℕ) {U U' : V.Opens} (h : U ≤ U') (x : (piData F k).obj U') (i : Fin k) :
-    (piData F k).res h x i = (F i).res h (x i) := rfl
-
 noncomputable def sumHom (k : ℕ) : OModulePresheaf.Hom (piData F k) E where
   app U := ∑ i : Fin k, ((ι i).app U).comp (LinearMap.proj i)
   app_smul U a x := by

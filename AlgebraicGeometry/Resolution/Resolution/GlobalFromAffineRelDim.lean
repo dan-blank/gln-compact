@@ -7,7 +7,6 @@ import AlgebraicGeometry.Resolution.Descent.EmbeddedAlgorithm
 import AlgebraicGeometry.Resolution.Descent.ExtractSmoothLocality
 import AlgebraicGeometry.Resolution.Descent.FlatBaseChangeSeq
 import AlgebraicGeometry.Resolution.Descent.GluingExistence
-import AlgebraicGeometry.Resolution.Descent.GluingUniqueness
 import AlgebraicGeometry.Resolution.Descent.PruneBaseChange
 import AlgebraicGeometry.Resolution.Descent.PullbackSeqEquiv
 import AlgebraicGeometry.Resolution.Descent.RuleFunctorialityTransfer

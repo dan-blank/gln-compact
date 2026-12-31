@@ -22,21 +22,6 @@ structure IsHeckeCosetSystem (U : Subgroup G) (g : G) {ι : Type*} (reps : ι �
 
 variable {U : Subgroup G} {g : G}
 
-theorem mem_smul_coe_iff {y x : G} :
-    x ∈ y • (U : Set G) ↔ (QuotientGroup.mk y : G ⧸ U) = QuotientGroup.mk x := by
-  rw [Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul, SetLike.mem_coe, QuotientGroup.eq]
-
-namespace IsHeckeCosetSystem
-
-variable {ι : Type*} {reps : ι → G}
-
-theorem disjoint (hsys : IsHeckeCosetSystem U g reps) {i j : ι} (hij : i ≠ j) :
-    Disjoint (reps i • (U : Set G)) (reps j • (U : Set G)) := by
-  refine Set.disjoint_left.mpr fun x hxi hxj => hij ?_
-  exact hsys.mk_injective ((mem_smul_coe_iff.mp hxi).trans (mem_smul_coe_iff.mp hxj).symm)
-
-end IsHeckeCosetSystem
-
 end CosetSystem
 
 end HeckeCosetIntegral

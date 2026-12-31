@@ -16,80 +16,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 
 noncomputable section
 
-namespace ZeroSchemeLoc
-
-p2m_open "AlgebraicGeometry AlgebraicGeometry.Scheme.Modules"
-
-variable {X : Scheme.{u}} {M : X.Modules} (s : 𝟙_ X.Modules ⟶ M) (U : X.Opens)
-
-lemma restrict_smul (V : (U : Scheme.{u}).Opens) (r : Γ((U : Scheme.{u}), V))
-    (m : Γ(M.restrict U.ι, V)) :
-    r • m = (id r : Γ(X, U.ι ''ᵁ V)) • (id m : Γ(M, U.ι ''ᵁ V)) := by
-  change ((U.ι.appIso V).inv.hom r) • (id m : Γ(M, U.ι ''ᵁ V)) = _
-  rw [Scheme.Opens.ι_appIso]
-  rfl
-
-variable {U} in
-
-lemma app_smul' {N : (U : Scheme.{u}).Modules} (φ : M.restrict U.ι ⟶ N) (V : (U : Scheme.{u}).Opens)
-    (r : Γ(X, U.ι ''ᵁ V)) (m : Γ(M, U.ι ''ᵁ V)) :
-    φ.app V (r • m) = (id r : Γ((U : Scheme.{u}), V)) • φ.app V m := by
-  have h := Scheme.Modules.Hom.app_smul φ (id r : Γ((U : Scheme.{u}), V))
-    (id m : Γ(M.restrict U.ι, V))
-  rw [restrict_smul] at h
-  exact h
-
-open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq.ZeroSchemeLoc (coord)
-variable {U} in
-
-lemma coord_smul (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens)
-    (r : Γ(X, U.ι ''ᵁ V)) (m : Γ(M, U.ι ''ᵁ V)) :
-    coord φ V (r • m) = r * coord φ V m := by
-  unfold coord
-  rw [app_smul']
-  rfl
-
-variable {U} in
-
-def gen (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens) :
-    Γ(M, U.ι ''ᵁ V) :=
-  τ.inv.app V (toUnitSection V 1)
-
-variable {U}
-
-open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv (hat_eq)
-def resM {W : X.Opens} (hW : W ≤ U) : Γ(M, U.ι ''ᵁ (U.ι ⁻¹ᵁ W)) ⟶ Γ(M, W) :=
-  M.presheaf.map (homOfLE (hat_eq _ hW).ge).op
-
-open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2.ZeroSchemeLoc (resM' resX)
-def tX (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U)
-    (m : Γ(M, W)) : Γ(X, W) :=
-  resX hW (coord φ (U.ι ⁻¹ᵁ W) (resM' hW m))
-
-def eX (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U) : Γ(M, W) :=
-  resM hW (gen τ (U.ι ⁻¹ᵁ W))
-
-end ZeroSchemeLoc
-
-end
-
-noncomputable section
-
-namespace PullSections
-
-p2m_open "AlgebraicGeometry AlgebraicGeometry.Scheme.Modules"
-
-variable {X X' : Scheme.{u}} (F : X' ⟶ X)
-
-end PullSections
-
-end
-
-noncomputable section
-
 namespace ZeroSchemeBC
 
-p2m_open "AlgebraicGeometry AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal.PullSections FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal.ZeroSchemeLoc"
+p2m_open "AlgebraicGeometry AlgebraicGeometry.Scheme.Modules"
 
 variable {X X' : Scheme.{u}} (F : X' ⟶ X) {M : X.Modules} (s : 𝟙_ X.Modules ⟶ M)
 

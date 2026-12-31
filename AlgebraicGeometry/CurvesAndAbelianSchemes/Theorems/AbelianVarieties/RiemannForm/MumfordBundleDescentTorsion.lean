@@ -138,24 +138,6 @@ namespace RigCoh
 
 variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 
-section coh2
-
-p2m_open "AlgebraicGeometry.Scheme.Modules"
-
-variable {T' T A' : Scheme.{u}}
-
-lemma map_congr (lam : T' ⟶ T) {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
-    (Scheme.Modules.pullback lam).map ((pullbackCongr H).hom.app N) =
-      (pullbackComp lam q).hom.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp lam q').inv.app N := by
-  subst H
-  simp only [pullbackCongr, eqToIso_refl, eqToHom_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp,
-    CategoryTheory.Functor.map_id]
-  first
-    | exact ((pullbackComp lam q).hom_inv_id_app N).symm
-    | (erw [CategoryTheory.Functor.map_id]; exact ((pullbackComp lam q).hom_inv_id_app N).symm)
-
-end coh2
-
 section core
 
 p2m_open "AlgebraicGeometry.Scheme.Modules"

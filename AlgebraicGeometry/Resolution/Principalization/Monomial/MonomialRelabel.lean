@@ -65,9 +65,6 @@ theorem mem_transport {Y : Scheme.{u}} {L L' : List Y.IdealSheafData} (h : Relab
   · rintro ⟨a, hai, haJ⟩
     exact Finset.mem_image.2 ⟨a, (h.mem_pullback J a).2 haJ, hai⟩
 
-theorem symm_symm {Y : Scheme.{u}} {L L' : List Y.IdealSheafData} (h : Relabelling L L') :
-    h.symm.symm = h := rfl
-
 end Relabelling
 
 private def relabelRefl {Y : Scheme.{u}} (L : List Y.IdealSheafData) : Relabelling L L where
@@ -235,15 +232,6 @@ theorem nonempty_relabelling {Y : Scheme.{u}} {L L' : List Y.IdealSheafData}
 theorem boundaryEquiv_refl {Y : Scheme.{u}} (L : List Y.IdealSheafData) :
     MarkedTriple.BoundaryEquiv L L :=
   MarkedTriple.BoundaryEquiv.refl L
-
-theorem boundaryEquiv_symm {Y : Scheme.{u}} {L L' : List Y.IdealSheafData}
-    (h : MarkedTriple.BoundaryEquiv L L') : MarkedTriple.BoundaryEquiv L' L :=
-  h.symm
-
-theorem boundaryEquiv_trans {Y : Scheme.{u}} {L L' L'' : List Y.IdealSheafData}
-    (h : MarkedTriple.BoundaryEquiv L L') (h' : MarkedTriple.BoundaryEquiv L' L'') :
-    MarkedTriple.BoundaryEquiv L L'' :=
-  h.trans h'
 
 theorem boundaryEquiv_append {Y : Scheme.{u}} {L₁ L₁' L₂ L₂' : List Y.IdealSheafData}
     (h₁ : MarkedTriple.BoundaryEquiv L₁ L₁') (h₂ : MarkedTriple.BoundaryEquiv L₂ L₂') :
@@ -590,29 +578,11 @@ theorem minLevel_eq_of_boundaryEquiv {Y : Scheme.{u}} (I : Y.IdealSheafData) (m 
   obtain ⟨rel⟩ := nonempty_relabelling h
   exact minLevel_eq_rel rel I m
 
-theorem maxOrder_eq_of_boundaryEquiv {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
-    {L L' : List Y.IdealSheafData} (h : MarkedTriple.BoundaryEquiv L L') :
-    maxOrder I m L = maxOrder I m L' := by
-  obtain ⟨rel⟩ := nonempty_relabelling h
-  exact maxOrder_eq_rel rel I m
-
-theorem centerSet_eq_of_boundaryEquiv {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
-    {L L' : List Y.IdealSheafData} (h : MarkedTriple.BoundaryEquiv L L') :
-    centerSet I m L = centerSet I m L' := by
-  obtain ⟨rel⟩ := nonempty_relabelling h
-  exact centerSet_eq_rel rel I m
-
 theorem centerIdeal_eq_of_boundaryEquiv {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
     {L L' : List Y.IdealSheafData} (h : MarkedTriple.BoundaryEquiv L L') :
     centerIdeal I m L = centerIdeal I m L' := by
   obtain ⟨rel⟩ := nonempty_relabelling h
   exact centerIdeal_eq_rel rel I m
-
-theorem centerIdeal_eq_of_boundaryEquiv_of_finite {Y : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ)
-    {L L' : List Y.IdealSheafData} (h : MarkedTriple.BoundaryEquiv L L')
-    (_hfin : {J : Finset (Fin L.length) | IsBest I m L J}.Finite) :
-    centerIdeal I m L = centerIdeal I m L' :=
-  centerIdeal_eq_of_boundaryEquiv I m h
 
 end MonomialStep
 

@@ -40,49 +40,6 @@ theorem multiDeriv_const_zero {h : ℕ} (D : Fin h → Derivation k R R) (f : R)
     multiDeriv D (fun _ => 0) f = f :=
   multiDeriv_zero D f
 
-private theorem foldr_eq_zero_of_map_zero :
-    ∀ (n : ℕ) (f : Fin n → R → R), (∀ i, f i 0 = 0) → Fin.foldr n f (0 : R) = 0 := by
-  intro n
-  induction n with
-  | zero =>
-      intro f _
-      simp
-  | succ m ih =>
-      intro f hf
-      have key : Fin.foldr (m + 1) f (0 : R) = f 0 (Fin.foldr m (fun i => f i.succ) 0) := by
-        simp only [Fin.foldr_succ]
-      rw [key, ih (fun i => f i.succ) (fun i => hf i.succ)]
-      exact hf 0
-
-theorem multiDeriv_apply_zero {h : ℕ} (D : Fin h → Derivation k R R) (α : Fin h → ℕ) :
-    multiDeriv D α 0 = 0 := by
-  show Fin.foldr h (fun i y => (⇑(D i))^[α i] y) (0 : R) = 0
-  refine foldr_eq_zero_of_map_zero h (fun i y => (⇑(D i))^[α i] y) ?_
-  intro i
-  have hz : (⇑(D i) : R → R) 0 = 0 := by simp
-  exact Function.iterate_fixed hz (α i)
-
-private theorem foldr_add_of_map_add {A : Type*} [AddCommMonoid A] :
-    ∀ (n : ℕ) (F : Fin n → A → A), (∀ (i : Fin n) (x y : A), F i (x + y) = F i x + F i y) →
-      ∀ x y : A, Fin.foldr n F (x + y) = Fin.foldr n F x + Fin.foldr n F y := by
-  intro n
-  induction n with
-  | zero =>
-      intro F _ x y
-      simp [Fin.foldr_zero]
-  | succ n ih =>
-      intro F hF x y
-      simp only [Fin.foldr_succ]
-      rw [ih (fun i => F i.succ) (fun i a b => hF _ a b) x y, hF]
-
-theorem multiDeriv_apply_add {h : ℕ} (D : Fin h → Derivation k R R) (α : Fin h → ℕ) (f g : R) :
-    multiDeriv D α (f + g) = multiDeriv D α f + multiDeriv D α g := by
-  have hstep : ∀ (i : Fin h) (x y : R),
-      (⇑(D i))^[α i] (x + y) = (⇑(D i))^[α i] x + (⇑(D i))^[α i] y := by
-    intro i x y
-    exact iterate_map_add (D i) (α i) x y
-  exact foldr_add_of_map_add h (fun i y => (⇑(D i))^[α i] y) hstep f g
-
 private theorem mul_pow_sub_one_le (J : Ideal R) (n : ℕ) :
     J * J ^ (n - 1) ≤ J ^ n := by
   cases n with
@@ -406,18 +363,6 @@ private theorem foldr_comm_of_comm {A : Type*} (E : A → A) :
       rw [Fin.foldr_succ, Fin.foldr_succ, hF 0,
         ih (fun i => F i.succ) (fun i y => hF i.succ y) x]
 
-theorem multiDeriv_comm {h : ℕ} (D : Fin h → Derivation k R R) (E : R → R)
-    (hE : ∀ i : Fin h, ∀ x : R, E (D i x) = D i (E x)) (α : Fin h → ℕ) (x : R) :
-    E (multiDeriv D α x) = multiDeriv D α (E x) := by
-  have hstep : ∀ (i : Fin h) (y : R),
-      E ((⇑(D i))^[α i] y) = (⇑(D i))^[α i] (E y) := by
-    intro i y
-    have hc : Function.Commute E (⇑(D i) : R → R) := fun z => hE i z
-    exact hc.iterate_right (α i) y
-  show E (Fin.foldr h (fun i y => (⇑(D i))^[α i] y) x)
-      = Fin.foldr h (fun i y => (⇑(D i))^[α i] y) (E x)
-  exact foldr_comm_of_comm E h (fun i y => (⇑(D i))^[α i] y) hstep x
-
 private theorem multiDeriv_add_index_of_comm :
     ∀ (n : ℕ) (D : Fin n → Derivation k R R),
       (∀ i j : Fin n, ∀ x : R, D i (D j x) = D j (D i x)) →
@@ -520,61 +465,6 @@ theorem multiDeriv_unitMultiIndex {h : ℕ} (D : Fin h → Derivation k R R) (i 
     simp [unitMultiIndex, hj]
   · intro y
     simp [unitMultiIndex]
-
-private theorem foldr_eq_apply_of_single_comp {A : Type*} :
-    ∀ (n : ℕ) (G G' : Fin n → A → A) (E : A → A) (i : Fin n),
-      (∀ j : Fin n, j ≠ i → G' j = G j) →
-      (∀ y : A, G' i y = E (G i y)) →
-      (∀ (j : Fin n) (y : A), E (G j y) = G j (E y)) →
-      ∀ x : A, Fin.foldr n G' x = E (Fin.foldr n G x) := by
-  intro n
-  induction n with
-  | zero =>
-      intro G G' E i
-      exact i.elim0
-  | succ m ih =>
-      intro G G' E i
-      induction i using Fin.cases with
-      | zero =>
-          intro hne heq hcomm x
-          have hfun : (fun j : Fin m => G' j.succ) = (fun j : Fin m => G j.succ) := by
-            funext j
-            exact hne j.succ (Fin.succ_ne_zero j)
-          simp only [Fin.foldr_succ]
-          rw [hfun, heq]
-      | succ j =>
-          intro hne heq hcomm x
-          have hinner : Fin.foldr m (fun j' : Fin m => G' j'.succ) x
-              = E (Fin.foldr m (fun j' : Fin m => G j'.succ) x) :=
-            ih (fun j' : Fin m => G j'.succ) (fun j' : Fin m => G' j'.succ) E j
-              (fun j' hj' => hne j'.succ (fun hc => hj' (Fin.succ_injective m hc)))
-              (fun y => heq y) (fun j' y => hcomm j'.succ y) x
-          have h0 : G' 0 = G 0 := hne 0 (Ne.symm (Fin.succ_ne_zero j))
-          simp only [Fin.foldr_succ]
-          rw [hinner, h0, hcomm 0]
-
-theorem multiDeriv_add_unitMultiIndex {h : ℕ} (D : Fin h → Derivation k R R)
-    (hD : ∀ i j : Fin h, ∀ x : R, D i (D j x) = D j (D i x)) (α : Fin h → ℕ) (i : Fin h) (x : R) :
-    multiDeriv D (α + unitMultiIndex i) x = D i (multiDeriv D α x) := by
-  show Fin.foldr h (fun j y => (⇑(D j))^[(α + unitMultiIndex i) j] y) x
-      = (⇑(D i)) (Fin.foldr h (fun j y => (⇑(D j))^[α j] y) x)
-  refine foldr_eq_apply_of_single_comp h (fun j y => (⇑(D j))^[α j] y)
-    (fun j y => (⇑(D j))^[(α + unitMultiIndex i) j] y) (⇑(D i)) i ?_ ?_ ?_ x
-  · intro j hj
-    funext y
-    simp [hj]
-  · intro y
-    have hval : (α + unitMultiIndex i) i = α i + 1 := by simp
-    show (⇑(D i))^[(α + unitMultiIndex i) i] y = (⇑(D i)) ((⇑(D i))^[α i] y)
-    rw [hval, Function.iterate_succ_apply']
-  · intro j y
-    have hc : Function.Commute (⇑(D i) : R → R) (⇑(D j) : R → R) := fun z => hD i j z
-    exact hc.iterate_right (α j) y
-
-theorem multiDeriv_add_unitMultiIndex' {h : ℕ} (D : Fin h → Derivation k R R)
-    (hD : ∀ i j : Fin h, ∀ x : R, D i (D j x) = D j (D i x)) (α : Fin h → ℕ) (i : Fin h) (x : R) :
-    multiDeriv D (fun j => α j + unitMultiIndex i j) x = D i (multiDeriv D α x) :=
-  multiDeriv_add_unitMultiIndex D hD α i x
 
 theorem multiDeriv_add_unitMultiIndex_inner {h : ℕ} (D : Fin h → Derivation k R R)
     (hD : ∀ i j : Fin h, ∀ x : R, D i (D j x) = D j (D i x)) (α : Fin h → ℕ) (i : Fin h) (x : R) :

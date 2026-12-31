@@ -73,11 +73,6 @@ attribute [local instance] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exis
 def alg (U : P.Opens) : A →+* Γ(P, U) :=
   ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ q.appLE ⊤ U le_top).hom
 
-lemma alg_res {U V : P.Opens} (h : V ≤ U) (a : A) :
-    P.presheaf.map (homOfLE h).op (alg q U a) = alg q V a := by
-  simp only [alg, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
-
 def T (W : (P₁ I q).Opens) : Γ(P₁ I q, W) :=
   ((snd₁ I q).appLE ⊤ W le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of A[X])).inv.hom X)
 
@@ -144,9 +139,6 @@ def φg : OModulePresheaf.Hom (OModulePresheaf.unit (π' I q))
     refine LinearMap.ext fun x => ?_
     exact (g_appLE_res I q h x).symm
 
-lemma φg_app (W' : (P' I q).Opens) (x : Γ(P' I q, W')) :
-    (φg I q).app W' x = ((g I q).appLE W' (g I q ⁻¹ᵁ W') le_rfl).hom x := rfl
-
 abbrev F' : OModulePresheaf (π' I q) := OModulePresheaf.im (φg I q)
 
 abbrev F'val {W' : (P' I q).Opens} (y : (F' I q).obj W') : Γ(P₁ I q, g I q ⁻¹ᵁ W') := y.1
@@ -170,9 +162,6 @@ lemma F'_smul_val (W' : (P' I q).Opens) (a : Γ(P' I q, W')) (y : (F' I q).obj W
 
 lemma F'_rsmul_val (W' : (P' I q).Opens) (r : Rr I) (y : (F' I q).obj W') :
     F'val I q (r • y) = algR₁ I q (g I q ⁻¹ᵁ W') r * F'val I q y := rfl
-
-lemma F'_add_val (W' : (P' I q).Opens) (y y' : (F' I q).obj W') :
-    F'val I q (y + y') = F'val I q y + F'val I q y' := rfl
 
 lemma F'_zero_val (W' : (P' I q).Opens) : F'val I q (0 : (F' I q).obj W') = 0 := rfl
 
@@ -433,9 +422,6 @@ attribute [local simp] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero.snd_ρ
 
 open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero (ρ ρ_comp)
-lemma ρ_ρ {U V W : P.Opens} (h : W ≤ V) (h' : V ≤ U) (x : T F U) : ρ F h (ρ F h' x) = ρ F (h.trans h') x :=
-  RingHom.congr_fun (ρ_comp F h h') x
-
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero.Tfun_obj
 
 attribute [local simp] FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero.Tfun_map
@@ -517,9 +503,6 @@ def Q : (OModulePresheaf.unit (p hq ≫ q)).cochain (KY hq K) 0 →ₗ[A] F.coch
     rw [eY_smul_eq_mul, snd_σT_mul]
 
 open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero (Φ)
-lemma Q_apply (v : (OModulePresheaf.unit (p hq ≫ q)).cochain (KY hq K) 0) (s : K.Idx 0) :
-    Q hq K v s = (Φ hq K 0 v s).snd := rfl
-
 lemma Q_L (z : F.cochain K 0) : Q hq K (L hq K z) = z := by
   funext s
   change (eY hq K s ((eY hq K s).symm (inr (z s)))).snd = z s

@@ -18,10 +18,6 @@ p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "comp_app id_app app" end Hom
-p2m_open_scoped "AlgebraicGeometry.Scheme.Modules.Hom" in
-theorem Hom.comp_app_apply {X : Scheme.{0}} {M N K : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ K) (U : X.Opens)
-    (x : Γ(M, U)) : (φ ≫ ψ).app U x = ψ.app U (φ.app U x) := rfl
-
 theorem pullbackId_hom_app_app_pullbackLocalSection {X : Scheme.{0}} (M : X.Modules) (U : X.Opens) (s : Γ(M, U)) :
     ((pullbackId X).hom.app M).app ((𝟙 X) ⁻¹ᵁ U) (pullbackLocalSection (𝟙 X) s) = s := by
   have h := unit_conjugateEquiv (CategoryTheory.Adjunction.id (C := X.Modules)) (pullbackPushforwardAdjunction (𝟙 X))

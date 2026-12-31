@@ -261,16 +261,6 @@ variable {X Y : Scheme.{u}}
 noncomputable abbrev unitModule (X : Scheme.{u}) : X.Modules := SheafOfModules.unit X.ringCatSheaf
 
 namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "app_smul mapPresheaf id_app app" end Hom
-p2m_open_scoped "AlgebraicGeometry.Scheme.Modules.Hom" in
-
-lemma Hom.app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : U ⟶ V) (x : Γ(M, V)) :
-    φ.app U (M.presheaf.map i.op x) = N.presheaf.map i.op (φ.app V x) := by
-  have h := φ.mapPresheaf.naturality i.op
-  simp only [mapPresheaf_app] at h
-  have h' := ConcreteCategory.congr_hom h x
-  simp only [ConcreteCategory.comp_apply] at h'
-  exact h'
-
 noncomputable abbrev resTop (s : Γ(X, ⊤)) (U : X.Opens) : Γ(X, U) :=
   X.presheaf.map (homOfLE le_top : U ⟶ ⊤).op s
 

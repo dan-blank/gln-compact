@@ -148,12 +148,6 @@ theorem MarkedTriple.BoundaryEquiv.setOf_mem_ne_top_eq {E E' : List X.IdealSheaf
     rw [← hE] at hD'
     exact (mem_nontrivialPart_iff E D).1 hD'
 
-theorem isMonomialIn_congr {E E' : List X.IdealSheafData}
-    (h : MarkedTriple.BoundaryEquiv E E') (M : X.IdealSheafData) :
-    IsMonomialIn E M ↔ IsMonomialIn E' M :=
-  ⟨fun hM => isMonomialIn_congr_of_setOf_eq h.setOf_mem_ne_top_eq hM,
-    fun hM => isMonomialIn_congr_of_setOf_eq h.symm.setOf_mem_ne_top_eq hM⟩
-
 theorem isMonomialSplitting_congr {E E' : List X.IdealSheafData}
     (h : MarkedTriple.BoundaryEquiv E E') (I M N : X.IdealSheafData) :
     IsMonomialSplitting E I M N ↔ IsMonomialSplitting E' I M N :=
@@ -188,12 +182,6 @@ theorem le_nonMonomial (h : IsMonomialSplitting E I M N) : I ≤ N := by
   rw [Scheme.IdealSheafData.ideal_mul]
   exact Ideal.mul_le_right
 
-theorem le_monomial (h : IsMonomialSplitting E I M N) : I ≤ M := by
-  rw [h.eq_mul, Scheme.IdealSheafData.le_def]
-  intro U
-  rw [Scheme.IdealSheafData.ideal_mul]
-  exact Ideal.mul_le_left
-
 theorem support_nonMonomial_subset (h : IsMonomialSplitting E I M N) :
     (↑N.support : Set ↥X) ⊆ (↑I.support : Set ↥X) := by
   intro x hx
@@ -208,49 +196,11 @@ theorem support_nonMonomial_subset (h : IsMonomialSplitting E I M N) :
     exact top_le_iff.1 hle
   exact (mem_support_iff_stalkIdeal_ne_top I x).2 h2
 
-theorem support_monomial_subset (h : IsMonomialSplitting E I M N) :
-    (↑M.support : Set ↥X) ⊆ (↑I.support : Set ↥X) := by
-  intro x hx
-  have hxM : x ∈ M.support := hx
-  have hIM : I ≤ M := h.le_monomial
-  have h1 : stalkIdeal M x ≠ ⊤ := (mem_support_iff_stalkIdeal_ne_top M x).1 hxM
-  have h2 : stalkIdeal I x ≠ ⊤ := by
-    intro hI
-    apply h1
-    have hle := stalkIdeal_mono hIM x
-    rw [hI] at hle
-    exact top_le_iff.1 hle
-  exact (mem_support_iff_stalkIdeal_ne_top I x).2 h2
-
 theorem nonzeroOnComponents_nonMonomial (h : IsMonomialSplitting E I M N)
     (hI : NonzeroOnComponents I) : NonzeroOnComponents N := by
   rw [nonzeroOnComponents_iff] at hI ⊢
   intro T hT hTN
   exact hI T hT (hTN.trans h.support_nonMonomial_subset)
-
-theorem nonzeroOnComponents_monomial (h : IsMonomialSplitting E I M N)
-    (hI : NonzeroOnComponents I) : NonzeroOnComponents M := by
-  rw [nonzeroOnComponents_iff] at hI ⊢
-  intro T hT hsub
-  refine hI T hT (fun x hx => ?_)
-  have hxM : x ∈ M.support := hsub hx
-  have hIM : I ≤ M := h.le_monomial
-  have h1 : stalkIdeal M x ≠ ⊤ := (mem_support_iff_stalkIdeal_ne_top M x).1 hxM
-  have h2 : stalkIdeal I x ≠ ⊤ := by
-    intro hIt
-    apply h1
-    have hle := stalkIdeal_mono hIM x
-    rw [hIt] at hle
-    exact top_le_iff.1 hle
-  exact (mem_support_iff_stalkIdeal_ne_top I x).2 h2
-
-theorem coSupport_nonMonomial_subset (h : IsMonomialSplitting E I M N) (c : ℕ) :
-    coSupport N c ⊆ coSupport I c :=
-  coSupport_subset_coSupport_of_le_ideal h.le_nonMonomial c
-
-theorem coSupport_monomial_subset (h : IsMonomialSplitting E I M N) (c : ℕ) :
-    coSupport M c ⊆ coSupport I c :=
-  coSupport_subset_coSupport_of_le_ideal h.le_monomial c
 
 theorem orderAt_eq_add {k : Type u} [Field k] [CharZero k] {Y : Scheme.{u}}
     (p : Y ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
@@ -318,20 +268,10 @@ theorem isMonomialSplitting_parts (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (
   obtain ⟨M, N, h⟩ := hG.splitting_exists T hT
   exact isMonomialSplitting_splitPair T.boundary T.ideal ⟨(M, N), h⟩
 
-theorem monomialPart_eq (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (hT : T.Valid)
-    (M N : T.scheme.IdealSheafData) (h : IsMonomialSplitting T.boundary T.ideal M N) :
-    monomialPart T.boundary T.ideal = M :=
-  (hG.splitting_unique T hT _ _ M N (hG.isMonomialSplitting_parts T hT) h).1
-
 theorem nonMonomialPart_eq (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (hT : T.Valid)
     (M N : T.scheme.IdealSheafData) (h : IsMonomialSplitting T.boundary T.ideal M N) :
     nonMonomialPart T.boundary T.ideal = N :=
   (hG.splitting_unique T hT _ _ M N (hG.isMonomialSplitting_parts T hT) h).2
-
-theorem ideal_eq_monomialPart_mul_nonMonomialPart (hG : GeomInputs.{u}) (T : MarkedTriple.{u})
-    (hT : T.Valid) :
-    T.ideal = monomialPart T.boundary T.ideal * nonMonomialPart T.boundary T.ideal :=
-  (hG.isMonomialSplitting_parts T hT).eq_mul
 
 theorem nonMonomialPart_eq_ideal_of_boundary_eq_nil (hG : GeomInputs.{u}) (T : MarkedTriple.{u})
     (hT : T.Valid) (hE : T.boundary = []) :
@@ -340,14 +280,6 @@ theorem nonMonomialPart_eq_ideal_of_boundary_eq_nil (hG : GeomInputs.{u}) (T : M
     rw [hE]
     exact isMonomialSplitting_nil T.ideal
   exact nonMonomialPart_eq hG T hT ⊤ T.ideal h
-
-theorem monomialPart_eq_top_of_boundary_eq_nil (hG : GeomInputs.{u}) (T : MarkedTriple.{u})
-    (hT : T.Valid) (hE : T.boundary = []) :
-    monomialPart T.boundary T.ideal = ⊤ := by
-  have h : IsMonomialSplitting T.boundary T.ideal ⊤ T.ideal := by
-    rw [hE]
-    exact isMonomialSplitting_nil T.ideal
-  exact hG.monomialPart_eq T hT ⊤ T.ideal h
 
 theorem nonMonomialPart_withBoundary (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (hT : T.Valid)
     (E' : List T.scheme.IdealSheafData) (hE : MarkedTriple.BoundaryEquiv T.boundary E')
@@ -361,53 +293,6 @@ theorem nonMonomialPart_withBoundary (hG : GeomInputs.{u}) (T : MarkedTriple.{u}
     (isMonomialSplitting_congr hE T.ideal (monomialPart E' T.ideal)
       (nonMonomialPart E' T.ideal)).mpr h0
   exact (nonMonomialPart_eq hG T hT _ _ h1).symm
-
-theorem monomialPart_withBoundary (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (hT : T.Valid)
-    (E' : List T.scheme.IdealSheafData) (hE : MarkedTriple.BoundaryEquiv T.boundary E')
-    (hT' : (T.withBoundary E').Valid) :
-    monomialPart E' T.ideal = monomialPart T.boundary T.ideal := by
-  have h := hG.isMonomialSplitting_parts T hT
-  have h' : IsMonomialSplitting E' T.ideal (monomialPart T.boundary T.ideal)
-      (nonMonomialPart T.boundary T.ideal) :=
-    (isMonomialSplitting_congr hE T.ideal (monomialPart T.boundary T.ideal)
-      (nonMonomialPart T.boundary T.ideal)).1 h
-  exact hG.monomialPart_eq (T.withBoundary E') hT'
-    (monomialPart T.boundary T.ideal) (nonMonomialPart T.boundary T.ideal) h'
-
-theorem nonMonomialPart_pullbackAlong (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (hT : T.Valid)
-    (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base)) (h : Y ⟶ T.scheme)
-    [AlgebraicGeometry.Smooth h] (hq : h ≫ T.structMap = q)
-    (hT' : (T.pullbackAlong Y q h).Valid) :
-    nonMonomialPart (T.pullbackAlong Y q h).boundary (T.pullbackAlong Y q h).ideal =
-      (nonMonomialPart T.boundary T.ideal).comap h := by
-  have hsplit : IsMonomialSplitting T.boundary T.ideal (monomialPart T.boundary T.ideal)
-      (nonMonomialPart T.boundary T.ideal) := hG.isMonomialSplitting_parts T hT
-  have hpull : IsMonomialSplitting (T.pullbackAlong Y q h).boundary (T.pullbackAlong Y q h).ideal
-      ((monomialPart T.boundary T.ideal).comap h)
-      ((nonMonomialPart T.boundary T.ideal).comap h) :=
-    hG.splitting_smooth_pullback T hT Y q h hq hT' (monomialPart T.boundary T.ideal)
-      (nonMonomialPart T.boundary T.ideal) hsplit
-  exact nonMonomialPart_eq hG (T.pullbackAlong Y q h) hT'
-    ((monomialPart T.boundary T.ideal).comap h)
-    ((nonMonomialPart T.boundary T.ideal).comap h) hpull
-
-theorem monomialPart_pullbackAlong (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (hT : T.Valid)
-    (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base)) (h : Y ⟶ T.scheme)
-    [AlgebraicGeometry.Smooth h] (hq : h ≫ T.structMap = q)
-    (hT' : (T.pullbackAlong Y q h).Valid) :
-    monomialPart (T.pullbackAlong Y q h).boundary (T.pullbackAlong Y q h).ideal =
-      (monomialPart T.boundary T.ideal).comap h := by
-  have h0 : IsMonomialSplitting T.boundary T.ideal (monomialPart T.boundary T.ideal)
-      (nonMonomialPart T.boundary T.ideal) :=
-    hG.isMonomialSplitting_parts T hT
-  have h1 : IsMonomialSplitting (T.pullbackAlong Y q h).boundary (T.pullbackAlong Y q h).ideal
-      ((monomialPart T.boundary T.ideal).comap h)
-      ((nonMonomialPart T.boundary T.ideal).comap h) :=
-    hG.splitting_smooth_pullback T hT Y q h hq hT'
-      (monomialPart T.boundary T.ideal) (nonMonomialPart T.boundary T.ideal) h0
-  exact hG.monomialPart_eq (T.pullbackAlong Y q h) hT'
-    ((monomialPart T.boundary T.ideal).comap h)
-    ((nonMonomialPart T.boundary T.ideal).comap h) h1
 
 theorem nonMonomialPart_comap_of_boundaryEquiv_smooth (hG : GeomInputs.{u}) (T : MarkedTriple.{u})
     (hT : T.Valid) (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base)) (h : Y ⟶ T.scheme)
@@ -433,79 +318,6 @@ theorem nonMonomialPart_comap_of_boundaryEquiv_smooth (hG : GeomInputs.{u}) (T :
       = nonMonomialPart (T.pullbackAlong Y q h).boundary (T.pullbackAlong Y q h).ideal :=
     nonMonomialPart_withBoundary hG (T.pullbackAlong Y q h) hT' E' hE hT''
   exact h3.trans h2
-
-theorem monomialPart_comap_of_boundaryEquiv_smooth (hG : GeomInputs.{u}) (T : MarkedTriple.{u})
-    (hT : T.Valid) (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base)) (h : Y ⟶ T.scheme)
-    [AlgebraicGeometry.Smooth h] (hq : h ≫ T.structMap = q)
-    (hT' : (T.pullbackAlong Y q h).Valid) (E' : List Y.IdealSheafData)
-    (hE : MarkedTriple.BoundaryEquiv (T.pullbackAlong Y q h).boundary E')
-    (hT'' : ((T.pullbackAlong Y q h).withBoundary E').Valid) :
-    monomialPart E' (T.ideal.comap h) = (monomialPart T.boundary T.ideal).comap h := by
-  have h1 := hG.monomialPart_withBoundary (T.pullbackAlong Y q h) hT' E' hE hT''
-  have h2 := hG.monomialPart_pullbackAlong T hT Y q h hq hT'
-  exact h1.trans h2
-
-theorem nonMonomialPart_baseChange (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (hT : T.Valid)
-    (L : Type u) [Field L] [CharZero L] (f : T.base →+* L)
-    (hT' : (T.baseChange L f).Valid) :
-    nonMonomialPart (T.baseChange L f).boundary (T.baseChange L f).ideal =
-      (nonMonomialPart T.boundary T.ideal).comap
-        (pullback.fst T.structMap (specMapField T.base L f)) := by
-  have hsplit : IsMonomialSplitting T.boundary T.ideal (monomialPart T.boundary T.ideal)
-      (nonMonomialPart T.boundary T.ideal) := hG.isMonomialSplitting_parts T hT
-  have hbc := hG.splitting_baseChange T hT L f hT' (monomialPart T.boundary T.ideal)
-    (nonMonomialPart T.boundary T.ideal) hsplit
-  exact nonMonomialPart_eq hG (T.baseChange L f) hT' _ _ hbc
-
-theorem monomialPart_baseChange (hG : GeomInputs.{u}) (T : MarkedTriple.{u}) (hT : T.Valid)
-    (L : Type u) [Field L] [CharZero L] (f : T.base →+* L)
-    (hT' : (T.baseChange L f).Valid) :
-    monomialPart (T.baseChange L f).boundary (T.baseChange L f).ideal =
-      (monomialPart T.boundary T.ideal).comap
-        (pullback.fst T.structMap (specMapField T.base L f)) := by
-  have h0 : IsMonomialSplitting T.boundary T.ideal (monomialPart T.boundary T.ideal)
-      (nonMonomialPart T.boundary T.ideal) :=
-    hG.isMonomialSplitting_parts T hT
-  have h1 : IsMonomialSplitting (T.baseChange L f).boundary (T.baseChange L f).ideal
-      ((monomialPart T.boundary T.ideal).comap
-        (pullback.fst T.structMap (specMapField T.base L f)))
-      ((nonMonomialPart T.boundary T.ideal).comap
-        (pullback.fst T.structMap (specMapField T.base L f))) :=
-    hG.splitting_baseChange T hT L f hT' (monomialPart T.boundary T.ideal)
-      (nonMonomialPart T.boundary T.ideal) h0
-  exact hG.monomialPart_eq (T.baseChange L f) hT'
-    ((monomialPart T.boundary T.ideal).comap
-      (pullback.fst T.structMap (specMapField T.base L f)))
-    ((nonMonomialPart T.boundary T.ideal).comap
-      (pullback.fst T.structMap (specMapField T.base L f))) h1
-
-theorem nonMonomialPart_baseChange_of_boundaryEquiv (hG : GeomInputs.{u}) (T : MarkedTriple.{u})
-    (hT : T.Valid) (L : Type u) [Field L] [CharZero L] (f : T.base →+* L)
-    (hT' : (T.baseChange L f).Valid)
-    (E' : List (T.baseChange L f).scheme.IdealSheafData)
-    (hE : MarkedTriple.BoundaryEquiv (T.baseChange L f).boundary E')
-    (hT'' : ((T.baseChange L f).withBoundary E').Valid) :
-    nonMonomialPart E'
-        (T.ideal.comap (pullback.fst T.structMap (specMapField T.base L f))) =
-      (nonMonomialPart T.boundary T.ideal).comap
-        (pullback.fst T.structMap (specMapField T.base L f)) := by
-  have h1 := hG.nonMonomialPart_withBoundary (T.baseChange L f) hT' E' hE hT''
-  have h2 := hG.nonMonomialPart_baseChange T hT L f hT'
-  exact h1.trans h2
-
-theorem monomialPart_baseChange_of_boundaryEquiv (hG : GeomInputs.{u}) (T : MarkedTriple.{u})
-    (hT : T.Valid) (L : Type u) [Field L] [CharZero L] (f : T.base →+* L)
-    (hT' : (T.baseChange L f).Valid)
-    (E' : List (T.baseChange L f).scheme.IdealSheafData)
-    (hE : MarkedTriple.BoundaryEquiv (T.baseChange L f).boundary E')
-    (hT'' : ((T.baseChange L f).withBoundary E').Valid) :
-    monomialPart E'
-        (T.ideal.comap (pullback.fst T.structMap (specMapField T.base L f))) =
-      (monomialPart T.boundary T.ideal).comap
-        (pullback.fst T.structMap (specMapField T.base L f)) := by
-  have h1 := hG.monomialPart_withBoundary (T.baseChange L f) hT' E' hE hT''
-  have h2 := hG.monomialPart_baseChange T hT L f hT'
-  exact h1.trans h2
 
 end GeomInputs
 

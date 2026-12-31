@@ -64,8 +64,6 @@ theorem moduleRes_moduleRes (M : X.Modules) {W₁ W₂ W₃ : X.Opens} (h₁ : W
   rw [← M.presheaf.map_comp]
   rfl
 
-theorem moduleRes_proof_irrel (M : X.Modules) {W₁ W₂ : X.Opens} (h h' : W₁ ≤ W₂) (x : Γ(M, W₂)) : rM M h x = rM M h' x := rfl
-
 theorem moduleRes_refl (M : X.Modules) {W : X.Opens} (h : W ≤ W) (x : Γ(M, W)) : rM M h x = x := by
   show (M.presheaf.map (homOfLE h).op) x = x
   rw [Subsingleton.elim (homOfLE h).op (𝟙 (op W)), M.presheaf.map_id]
@@ -85,14 +83,6 @@ theorem moduleRes_bijective_of_ge (M : X.Modules) {W W' : X.Opens} (h : W ≤ W'
     rw [moduleRes_moduleRes, moduleRes_refl]
   · show rM M h (rM M h' x) = x
     rw [moduleRes_moduleRes, moduleRes_refl]
-
-theorem restrictionMap_restrictionMap {W₁ W₂ W₃ : X.Opens} (h₁ : W₁ ≤ W₂) (h₂ : W₂ ≤ W₃) (a : Γ(X, W₃)) :
-    rO h₁ (rO h₂ a) = rO (h₁.trans h₂) a := by
-  show (X.presheaf.map _ ≫ X.presheaf.map _) a = _
-  rw [← X.presheaf.map_comp]
-  rfl
-
-theorem restrictionMap_irrel {W₁ W₂ : X.Opens} (h h' : W₁ ≤ W₂) (a : Γ(X, W₂)) : rO h a = rO h' a := rfl
 
 theorem structureRes_pow {W₁ W₂ : X.Opens} (h : W₁ ≤ W₂) (a : Γ(X, W₂)) (n : ℕ) : rO h (a ^ n) = rO h a ^ n := by
   show (X.presheaf.map (homOfLE h).op) (a ^ n) = ((X.presheaf.map (homOfLE h).op) a) ^ n

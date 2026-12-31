@@ -261,15 +261,6 @@ theorem prune_topMap (s : BlowupSeq X) :
   rw [h1, topMap_eq_structMap]
   exact structMap_eq_eqToHom_comp s s.retained_prunedLength
 
-theorem prune_topMap_eq_structMap (s : BlowupSeq X) :
-    s.prune.topMap = s.structMap (s.retained s.prunedLength) := by
-  rw [topMap_eq_structMap]
-  exact s.prune_structMap_eq _
-
-theorem eqToHom_prune_topMap (s : BlowupSeq X) :
-    eqToHom s.prune_top.symm ≫ s.prune.topMap = s.topMap := by
-  rw [prune_topMap, ← Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp]
-
 theorem prune_centersOver (s : BlowupSeq X) {S : Set X} (h : s.CentersOver S) :
     s.prune.CentersOver S := by
   intro j hj x hx

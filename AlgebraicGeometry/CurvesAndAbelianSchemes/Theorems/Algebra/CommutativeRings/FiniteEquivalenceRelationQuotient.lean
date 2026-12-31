@@ -18,9 +18,6 @@ def Rel (T : Type u) [CommRing T] (x y : A →+* T) : Prop :=
 
 variable {s t}
 
-theorem rel_iff {T : Type u} [CommRing T] (x y : A →+* T) :
-    Rel s t T x y ↔ ∃ φ : B →+* T, φ.comp s = x ∧ φ.comp t = y := Iff.rfl
-
 theorem rel_self : Rel s t B s t := ⟨RingHom.id B, RingHom.id_comp _, RingHom.id_comp _⟩
 
 theorem Rel.map {T T' : Type u} [CommRing T] [CommRing T'] (g : T →+* T') {x y : A →+* T}
@@ -362,9 +359,6 @@ theorem nonempty_envelope [Module.Finite R S] [Module.Projective R S] :
 variable {R S} (𝓔 : Envelope R S)
 
 @[scoped simp] theorem π_ι (y : S) : 𝓔.π (𝓔.ι y) = y := LinearMap.congr_fun 𝓔.πι y
-
-theorem ι_injective : Function.Injective 𝓔.ι :=
-  Function.LeftInverse.injective (π_ι 𝓔)
 
 noncomputable def ψ (b : S) : Module.End R (Fin 𝓔.n → R) :=
   𝓔.ι ∘ₗ LinearMap.mulLeft R b ∘ₗ 𝓔.π + (LinearMap.id - 𝓔.ι ∘ₗ 𝓔.π)

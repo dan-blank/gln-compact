@@ -20,8 +20,6 @@ def jExpansionAtQPowOverField (N : ℕ) [NeZero N] : LaurentSeries K := qExpand 
 @[simp]
 theorem jExpansionAtQPowOverField_one : jExpansionAtQPowOverField K 1 = jExpansionOverField K := qExpand_one_apply _
 
-theorem jExpansionOverField_rat : jExpansionOverField ℚ = jq := rfl
-
 variable {K} in
 
 theorem map_jExpansionOverField {K' : Type*} [CommRing K'] (f : K →+* K') :
@@ -67,9 +65,6 @@ theorem jExpansionOverField_mem (N : ℕ) [NeZero N] : jExpansionOverField K ∈
 
 theorem jExpansionAtQPowOverField_mem (N : ℕ) [NeZero N] : jExpansionAtQPowOverField K N ∈ modularFunctionFieldC K N :=
   IntermediateField.subset_adjoin _ _ (Set.mem_insert_of_mem _ rfl)
-
-theorem modularFunctionFieldC_rat (N : ℕ) [NeZero N] :
-    modularFunctionFieldC ℚ N = modularFunctionField N := rfl
 
 theorem modularFunctionFieldC_one :
     modularFunctionFieldC K 1 = IntermediateField.adjoin K {jExpansionOverField K} := by

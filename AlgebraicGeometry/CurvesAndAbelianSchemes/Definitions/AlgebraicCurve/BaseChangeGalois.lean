@@ -27,10 +27,6 @@ namespace SemilinearAut
 
 variable {K F}
 
-theorem mem_iff {p : RingAut F × RingAut K} :
-    p ∈ SemilinearAut K F ↔ ∀ a : K, p.1 (algebraMap K F a) = algebraMap K F (p.2 a) :=
-  Iff.rfl
-
 def toRingAut (g : SemilinearAut K F) : F ≃+* F := g.val.1
 
 def baseAut (g : SemilinearAut K F) : K ≃+* K := g.val.2
@@ -66,8 +62,6 @@ instance instMulSemiringActionSubtypeProdRingAutMemSubgroup : MulSemiringAction 
 
 @[simp]
 theorem smul_def (g : SemilinearAut K F) (x : F) : g • x = toRingAut g x := rfl
-
-theorem inv_smul_def (g : SemilinearAut K F) (x : F) : g⁻¹ • x = (toRingAut g).symm x := rfl
 
 theorem smul_algebraMap (g : SemilinearAut K F) (a : K) :
     g • algebraMap K F a = algebraMap K F (baseAut g a) :=

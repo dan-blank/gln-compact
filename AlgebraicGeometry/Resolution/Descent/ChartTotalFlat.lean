@@ -62,14 +62,6 @@ variable {k' : Type u} [Field k'] [CharZero k'] {Y' : Scheme.{u}} [AlgebraicGeom
   {pY' : Y' ⟶ Spec (CommRingCat.of k')} [AlgebraicGeometry.LocallyOfFiniteType pY']
   {S : ChartSetup k Y pY} {S' : ChartSetup k' Y' pY'}
 
-theorem flat_baseMap (F : ChartBaseChange S S') : AlgebraicGeometry.Flat F.baseMap := by
-  have hg : AlgebraicGeometry.Flat F.ambientMap := F.flat_ambientMap
-  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback F.isPullback_emb.flip hg
-
-theorem reindex_succ_le (F : ChartBaseChange S S') (j : ℕ) (hj : j < S'.len) :
-    F.reindex j + 1 ≤ F.reindex (j + 1) :=
-  F.reindex_lt_succ j hj
-
 theorem reindex_lt_reindex (F : ChartBaseChange S S') {s j : ℕ} (hsj : s < j)
     (hj : j ≤ S'.len) : F.reindex s < F.reindex j :=
   F.reindex_lt_of_lt hsj hj
@@ -472,17 +464,6 @@ theorem frozenInto_inr_totalCompare (F : ChartBaseChange S S')
           (coprod.inr : S.frozenTotal (F.reindex j) ⟶ S.totalSpace (F.reindex j)) := by
   rw [F.totalCompare_eq j hj, coprod.inr_map, ← Category.assoc,
     F.frozenInto_frozenTotalCompare j hj s hs, Category.assoc]
-
-theorem flat_totalCompare (F : ChartBaseChange S S') [AlgebraicGeometry.IsReduced Y]
-    [AlgebraicGeometry.IsReduced Y'] (h : S.IsExtractionBlowup) (h' : S'.IsExtractionBlowup)
-    (j : ℕ) (hj : j ≤ S'.len) : AlgebraicGeometry.Flat (F.totalCompare j hj) := by
-  have hsq := isPullback_coprodMap_coprodDesc (F.descentDef3 j hj) (F.frozenTotalCompare j hj)
-    (S'.resolutionDef19 j) (S'.frozenStruct h' j) (S.resolutionDef19 (F.reindex j))
-    (S.frozenStruct h (F.reindex j)) F.baseMap (F.isPullback_aliveStruct j hj)
-    (F.isPullback_frozenTotalCompare h h' j hj)
-  have hflat : AlgebraicGeometry.Flat F.baseMap := F.flat_baseMap
-  rw [F.totalCompare_eq j hj]
-  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip hflat
 
 theorem isPullback_totalCompare (F : ChartBaseChange S S') [AlgebraicGeometry.IsReduced Y]
     [AlgebraicGeometry.IsReduced Y'] (h : S.IsExtractionBlowup) (h' : S'.IsExtractionBlowup)

@@ -266,12 +266,6 @@ theorem of_length_eq_zero {S X : Scheme.{u}} (j : S ⟶ X) [IsClosedImmersion j]
   · intro i hi
     exact absurd hi (by omega)
 
-theorem of_equiv_target {S X : Scheme.{u}} (j : S ⟶ X) [IsClosedImmersion j]
-    {BS : BlowupSeq S} {B B' : BlowupSeq X}
-    (he : B.Equiv B') (h : IsPushforwardSeq j BS B) :
-    IsPushforwardSeq j BS B' :=
-  of_equiv j h he
-
 end IsPushforwardSeq
 
 end Hironaka

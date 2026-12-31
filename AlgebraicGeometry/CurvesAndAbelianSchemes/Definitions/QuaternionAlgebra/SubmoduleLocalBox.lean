@@ -39,15 +39,6 @@ def finiteAdeleEvalAt (v : HeightOneSpectrum (𝓞 ℚ)) :
     (a : FiniteAdeleRing (𝓞 ℚ) ℚ) :
     finiteAdeleEvalAt D v (z ⊗ₜ[ℚ] a) = z ⊗ₜ[ℚ] (a v) := rfl
 
-theorem finiteAdeleEvalAlgHom_apply (v : HeightOneSpectrum (𝓞 ℚ)) (a : FiniteAdeleRing (𝓞 ℚ) ℚ) :
-    finiteAdeleEvalAlgHom v a = a v := rfl
-
 end Submodule
-
-namespace QuaternionAlgebra
-
-variable {a b : ℚ}
-
-end QuaternionAlgebra
 
 end

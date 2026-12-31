@@ -98,21 +98,4 @@ theorem blowupIsProper : BlowupIsProper.{u} := by
     (isProper_of_isBlowup_of_isAffine (Z.comap (U : X.Opens).ι)
       (hZ.pullback_snd (U : X.Opens).ι))
 
-theorem isProper_of_isBlowup {X X' : Scheme.{u}}
-    [AlgebraicGeometry.IsLocallyNoetherian X] {π : X' ⟶ X} {I : X.IdealSheafData}
-    (h : IsBlowup π I) : AlgebraicGeometry.IsProper π :=
-  blowupIsProper X X' π I h
-
-theorem locallyOfFiniteType_of_isBlowup {X X' : Scheme.{u}}
-    [AlgebraicGeometry.IsLocallyNoetherian X] {π : X' ⟶ X} {I : X.IdealSheafData}
-    (h : IsBlowup π I) : AlgebraicGeometry.LocallyOfFiniteType π := by
-  have := isProper_of_isBlowup h
-  infer_instance
-
-theorem quasiCompact_of_isBlowup {X X' : Scheme.{u}}
-    [AlgebraicGeometry.IsLocallyNoetherian X] {π : X' ⟶ X} {I : X.IdealSheafData}
-    (h : IsBlowup π I) : AlgebraicGeometry.QuasiCompact π := by
-  have := isProper_of_isBlowup h
-  infer_instance
-
 end Hironaka

@@ -39,15 +39,6 @@ noncomputable section
 
 namespace Hironaka
 
-def EtaleAdmissibleStability : Prop :=
-  ∀ (k : Type u) [Field k] [CharZero k] {P P' : Scheme.{u}}
-    (p : P ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
-    [AlgebraicGeometry.LocallyOfFiniteType p] (q : P' ⟶ P) [AlgebraicGeometry.Etale q]
-    [AlgebraicGeometry.LocallyOfFiniteType (q ≫ p)]
-    (A : P.IdealSheafData) (μ : ℕ) (H : P.IdealSheafData),
-    IsAdmissibleHypersurface k p A μ H →
-      IsAdmissibleHypersurface k (q ≫ p) (A.comap q) μ (H.comap q)
-
 namespace StarDescent
 
 private theorem prop_pullback_fst {X Y : Scheme.{u}} (g : Y ⟶ X) (Q : MorphismProperty Scheme.{u})

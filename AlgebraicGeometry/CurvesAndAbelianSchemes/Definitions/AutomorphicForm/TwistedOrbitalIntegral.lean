@@ -1,6 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.UnitFactorizableTestFunction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.DedekindDomain.CompletionBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.TwistedCentralizer
+import Mathlib.GroupTheory.Subgroup.Centralizer
+import Mathlib.Tactic.Group
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.ArchimedeanSemilocal
 
 set_option autoImplicit false
@@ -12,35 +13,10 @@ noncomputable section
 
 namespace AutomorphicForm
 
-section Borel
-
-variable (R : Type) [CommRing R] [TopologicalSpace R]
-
-@[reducible] def glBorelOf : MeasurableSpace (GL (Fin 2) R) := borel _
-
-@[reducible] def centralizerBorel (γ : GL (Fin 2) R) :
-    MeasurableSpace (Subgroup.centralizer ({γ} : Set (GL (Fin 2) R))) := borel _
-
-end Borel
-
-section Embed
-
-variable (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] [Algebra K A]
-
-def toTensorGL : GL (Fin 2) A →* GL (Fin 2) (L ⊗[K] A) :=
-  Matrix.GeneralLinearGroup.map (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom
-
-end Embed
-
 section SemiLocal
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   (v : HeightOneSpectrum (𝓞 K))
-
-def semiLocalHomeomorph :
-    L ⊗[K] v.adicCompletion K ≃ₜ Π w : v.Extension (𝓞 L), w.1.adicCompletion L :=
-  (HeightOneSpectrum.adicCompletion.baseChangeContinuousAlgEquiv K L (𝓞 L)
-    v).toContinuousLinearEquiv.toHomeomorph
 
 def semiLocalIntegers : Set (L ⊗[K] v.adicCompletion K) :=
   Set.range (HeightOneSpectrum.tensorAdicCompletionIntegersTo K L (𝓞 L) v)
@@ -52,61 +28,6 @@ def semiLocalIntegralSet : Set (GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :=
   integralUnitsSet (semiLocalIntegers K L v)
 
 end SemiLocal
-
-section Twist
-
-variable (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] [Algebra K A]
-  (σ : L ≃ₐ[K] L)
-
-def sigmaTensor : L ⊗[K] A →+* L ⊗[K] A :=
-  (Algebra.TensorProduct.map σ.toAlgHom (AlgHom.id K A)).toRingHom
-
-def sigmaGL : GL (Fin 2) (L ⊗[K] A) →* GL (Fin 2) (L ⊗[K] A) :=
-  Matrix.GeneralLinearGroup.map (sigmaTensor K L A σ)
-
-abbrev twistedCentralizer (δ : GL (Fin 2) (L ⊗[K] A)) : Subgroup (GL (Fin 2) (L ⊗[K] A)) :=
-  sigmaCentralizer (sigmaGL K L A σ) δ
-
-end Twist
-
-section TwistedBorel
-
-variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
-  (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] (σ : L ≃ₐ[K] L)
-
-@[reducible] def twistedCentralizerBorel (δ : GL (Fin 2) (L ⊗[K] A)) :
-    MeasurableSpace (twistedCentralizer K L A σ δ) := borel _
-
-end TwistedBorel
-
-section Twisted
-
-variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
-  (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] (σ : L ≃ₐ[K] L)
-
-def Coupled (γ : GL (Fin 2) A) (δ y : GL (Fin 2) (L ⊗[K] A))
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ))
-    (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ)) : Prop :=
-  letI := glBorelOf (L ⊗[K] A)
-  letI := centralizerBorel A γ
-  letI := twistedCentralizerBorel K L A σ δ
-  Measure.map (fun t : twistedCentralizer K L A σ δ => y⁻¹ * (t : GL (Fin 2) (L ⊗[K] A)) * y) τ' =
-    Measure.map
-      (fun t : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) => toTensorGL K L A (t : GL (Fin 2) A))
-      τ
-
-end Twisted
-
-section Archimedean
-
-variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-  (σ : L ≃ₐ[K] L)
-
-def archIdent : L ⊗[K] InfiniteAdeleRing K →+* InfiniteAdeleRing L :=
-  (HerbrandQuotientTheory.ArchSemilocal.genuineInfinitePlaceData (K := K) (L := L)).baseChangeRingEquiv.toRingHom.comp
-    (Algebra.TensorProduct.comm K L (InfiniteAdeleRing K)).toRingEquiv.toRingHom
-
-end Archimedean
 
 section AboveTier
 

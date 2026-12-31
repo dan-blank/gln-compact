@@ -82,14 +82,6 @@ theorem flat_levelMap (F : ChartBaseChange S S') (j : ℕ) (hj : j ≤ S'.len) :
       (@AlgebraicGeometry.Flat : MorphismProperty Scheme.{u}) := inferInstance
   exact hst.of_isPullback (F.isPullback_level j hj).flip F.flat_ambientMap
 
-theorem smooth_levelMap (F : ChartBaseChange S S') [AlgebraicGeometry.Smooth F.ambientMap]
-    (j : ℕ) (hj : j ≤ S'.len) :
-    AlgebraicGeometry.Smooth (F.levelMap j hj) := by
-  have hsq : IsPullback (F.levelMap j hj) (S'.ambientSeq.structMap j)
-      (S.ambientSeq.structMap (F.reindex j)) F.ambientMap := F.isPullback_level j hj
-  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := @AlgebraicGeometry.Smooth) hsq.flip inferInstance
-
 theorem reindex_ne_of_lt_reindex_zero (F : ChartBaseChange S S') (m : ℕ)
     (hm : m < F.reindex 0) (j : ℕ) (hj : j < S'.len) : F.reindex j ≠ m := by
   have h : F.reindex 0 ≤ F.reindex j := by
@@ -296,13 +288,6 @@ theorem flat_aliveCompare (F : ChartBaseChange S S') (j : ℕ) (hj : j ≤ S'.le
   have hst : MorphismProperty.IsStableUnderBaseChange
       (@AlgebraicGeometry.Flat : MorphismProperty Scheme.{u}) := inferInstance
   exact hst.of_isPullback (F.isPullback_aliveCompare j hj).flip (F.flat_levelMap j hj)
-
-theorem smooth_aliveCompare (F : ChartBaseChange S S') [AlgebraicGeometry.Smooth F.ambientMap]
-    (j : ℕ) (hj : j ≤ S'.len) :
-    AlgebraicGeometry.Smooth (F.descentDef3 j hj) := by
-  have : AlgebraicGeometry.Smooth (F.levelMap j hj) := F.smooth_levelMap j hj
-  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := @AlgebraicGeometry.Smooth) (F.isPullback_aliveCompare j hj).flip inferInstance
 
 end ChartBaseChange
 

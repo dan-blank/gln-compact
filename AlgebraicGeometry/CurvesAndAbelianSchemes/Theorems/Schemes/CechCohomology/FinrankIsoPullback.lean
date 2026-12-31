@@ -67,9 +67,6 @@ theorem sectionsComparisonMap_bijective (U : P'.Opens) : Function.Bijective (eU 
 noncomputable def eEquiv (U : P'.Opens) : Γ(P', U) ≃+* Γ(P, Φ ⁻¹ᵁ U) :=
   RingEquiv.ofBijective (eU Φ U) (sectionsComparisonMap_bijective Φ U)
 
-theorem pf_smul (U : P'.Opens) (a : Γ(P', U)) (b : (OModulePresheaf.pushforwardUnit π' Φ).obj U) :
-    a • b = (show (OModulePresheaf.pushforwardUnit π' Φ).obj U from eU Φ U a * (show Γ(P, Φ ⁻¹ᵁ U) from b)) := rfl
-
 def pushforwardUnitOne (U : P'.Opens) : (OModulePresheaf.pushforwardUnit π' Φ).obj U := (1 : Γ(P, Φ ⁻¹ᵁ U))
 
 theorem eU_mul_pushforwardUnitOne (U : P'.Opens) (a : (P'.presheaf.obj (Opposite.op U))) :

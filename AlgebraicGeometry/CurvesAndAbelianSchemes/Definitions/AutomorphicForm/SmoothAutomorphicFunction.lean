@@ -19,10 +19,6 @@ def IsKfSmooth (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   IsSmoothVector (finiteAdelicGL2Subgroup F)
     (RightTranslationFn.mk φ : RightTranslationFn (AdelicGL2 (𝓞 F) F) ℂ)
 
-def IsSmoothAutomorphicFnAt (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
-  IsAutomorphicFnAt F pins ξ φ ∧ IsKfSmooth F φ
-
 def IsSmoothCuspAutomorphicFnAt (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   IsCuspAutomorphicFnAt F pins ξ φ ∧ IsKfSmooth F φ

@@ -37,13 +37,6 @@ theorem map_logDerivIdealIter_ker_le_derivIdealIter_map (f : S →ₐ[k] T)
       rw [logDerivIdealIter_succ, derivIdealIter_succ]
       exact (map_logDerivIdeal_ker_le_derivIdeal_map k f hf _).trans (derivIdeal_mono k ih)
 
-theorem map_logDerivIdeal_le_derivIdeal_map_of_eq_ker (f : S →ₐ[k] T)
-    (hf : Function.Surjective f) {P : Ideal S} (hP : P = RingHom.ker f.toRingHom)
-    (J : Ideal S) :
-    Ideal.map f.toRingHom (logDerivIdeal k P J) ≤ derivIdeal k (Ideal.map f.toRingHom J) := by
-  subst hP
-  exact map_logDerivIdeal_ker_le_derivIdeal_map k f hf J
-
 theorem map_logDerivIdealIter_le_derivIdealIter_map_of_eq_ker (f : S →ₐ[k] T)
     (hf : Function.Surjective f) {P : Ideal S} (hP : P = RingHom.ker f.toRingHom)
     (r : ℕ) (J : Ideal S) :

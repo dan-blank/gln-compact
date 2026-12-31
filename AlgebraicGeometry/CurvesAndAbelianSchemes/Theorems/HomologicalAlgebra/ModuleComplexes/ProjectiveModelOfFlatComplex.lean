@@ -22,8 +22,6 @@ def W (R : Type u) [CommRing R] (m : ℕ) : Submodule R (ℕ → R) where
     show a * f k = 0
     rw [hf k hk, mul_zero]
 
-theorem mem_W {m : ℕ} {f : ℕ → R} : f ∈ W R m ↔ ∀ k, m ≤ k → f k = 0 := Iff.rfl
-
 def πv (m : ℕ) : (ℕ → R) →ₗ[R] (Fin m → R) := LinearMap.funLeft R R (Fin.val : Fin m → ℕ)
 
 theorem πv_apply (m : ℕ) (f : ℕ → R) (k : Fin m) : πv m f k = f k := rfl

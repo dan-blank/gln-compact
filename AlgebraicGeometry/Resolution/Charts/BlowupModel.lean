@@ -31,10 +31,6 @@ def liftFinset (m : ℕ) (S : Finset (Fin m)) : Finset (ULift.{u} (Fin m)) :=
   · intro h
     exact Finset.mem_map.mpr ⟨x.down, h, rfl⟩
 
-theorem up_mem_liftFinset_iff {m : ℕ} (S : Finset (Fin m)) (j : Fin m) :
-    (ULift.up j : ULift.{u} (Fin m)) ∈ liftFinset.{u} m S ↔ j ∈ S :=
-  mem_liftFinset S _
-
 theorem up_mem_liftFinset {m : ℕ} {S : Finset (Fin m)} {j : Fin m} (hj : j ∈ S) :
     (ULift.up j : ULift.{u} (Fin m)) ∈ liftFinset.{u} m S :=
   (mem_liftFinset S _).mpr hj

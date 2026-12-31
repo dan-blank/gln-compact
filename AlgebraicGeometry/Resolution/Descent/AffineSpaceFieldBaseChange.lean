@@ -40,12 +40,6 @@ theorem baseChangeAffineSpaceIso_hom_comp_struct (k K : Type u) [Field k] [Field
       baseChangeStructMap (affineSpaceIdxStruct k n) K :=
   (exists_baseChangeAffineSpaceIso k K n).choose_spec
 
-theorem baseChangeAffineSpaceIso_hom_comp_struct_assoc (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (n : Type u) {Z : Scheme.{u}} (g : Spec (CommRingCat.of K) ⟶ Z) :
-    (baseChangeAffineSpaceIso k K n).hom ≫ affineSpaceIdxStruct K n ≫ g =
-      baseChangeStructMap (affineSpaceIdxStruct k n) K ≫ g := by
-  rw [← Category.assoc, baseChangeAffineSpaceIso_hom_comp_struct]
-
 private theorem affineSpaceChart_baseChangeDatum_ambient_eq
     (hemb : AffineEmbedsInAffineSpace.{u}) (hsnc : DescentDef1.{u})
     (hsm : AffineSpaceIsSmooth.{u}) (k K : Type u) [Field k] [CharZero k] [Field K] [CharZero K]

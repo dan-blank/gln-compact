@@ -78,8 +78,6 @@ theorem MarkedTriple.mk_eq_mk {k : Type u} [instk : Field k] (X : Scheme.{u}) (m
 
 abbrev MarkedTriple.dim (T : MarkedTriple.{u}) : ℕ := schemeDim T.scheme
 
-theorem MarkedTriple.dim_eq (T : MarkedTriple.{u}) : T.dim = schemeDim T.scheme := rfl
-
 structure MarkedTriple.Valid (T : MarkedTriple.{u}) : Prop where
   charZero : CharZero T.base
   locallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType T.structMap
@@ -88,27 +86,6 @@ structure MarkedTriple.Valid (T : MarkedTriple.{u}) : Prop where
   quasiCompact : AlgebraicGeometry.QuasiCompact T.structMap
   smooth : AlgebraicGeometry.Smooth T.structMap
   snc : CoordinatesDef2 T.structMap T.boundary
-
-theorem MarkedTriple.Valid.charZero_base {T : MarkedTriple.{u}} (h : T.Valid) :
-    CharZero T.base := h.charZero
-
-theorem MarkedTriple.Valid.smooth_structMap {T : MarkedTriple.{u}} (h : T.Valid) :
-    AlgebraicGeometry.Smooth T.structMap := h.smooth
-
-theorem MarkedTriple.Valid.locallyOfFiniteType_structMap {T : MarkedTriple.{u}} (h : T.Valid) :
-    AlgebraicGeometry.LocallyOfFiniteType T.structMap := h.locallyOfFiniteType
-
-theorem MarkedTriple.Valid.quasiCompact_structMap {T : MarkedTriple.{u}} (h : T.Valid) :
-    AlgebraicGeometry.QuasiCompact T.structMap := h.quasiCompact
-
-theorem MarkedTriple.Valid.nonzeroOnComponents_ideal {T : MarkedTriple.{u}} (h : T.Valid) :
-    NonzeroOnComponents T.ideal := h.nonzeroOnComponents
-
-theorem MarkedTriple.Valid.seq_lemma14 {T : MarkedTriple.{u}} (h : T.Valid) :
-    CoordinatesDef2 T.structMap T.boundary := h.snc
-
-theorem MarkedTriple.Valid.one_le_mult' {T : MarkedTriple.{u}} (h : T.Valid) :
-    1 ≤ T.mult := h.one_le_mult
 
 structure MarkedBlowupSeq {k : Type u} [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)
@@ -158,13 +135,6 @@ def finalIdeal (s : MarkedBlowupSeq p I m E) :
 theorem finalIdeal_eq (s : MarkedBlowupSeq p I m E) :
     s.finalIdeal = s.ideal s.toBlowupSeq.length := rfl
 
-def finalBoundary (s : MarkedBlowupSeq p I m E) :
-    List (s.toBlowupSeq.obj s.toBlowupSeq.length).IdealSheafData :=
-  s.boundary s.toBlowupSeq.length
-
-theorem finalBoundary_eq (s : MarkedBlowupSeq p I m E) :
-    s.finalBoundary = s.boundary s.toBlowupSeq.length := rfl
-
 def Resolves (s : MarkedBlowupSeq p I m E) : Prop :=
   coSupport s.finalIdeal m = ∅
 
@@ -179,8 +149,6 @@ def emptyBlowupSeq (X : Scheme.{u}) : BlowupSeq X where
   isoZero := Iso.refl X
   center := fun _ => ⊥
   isBlowup := fun i hi => absurd hi (Nat.not_lt_zero i)
-
-theorem emptyBlowupSeq_length (X : Scheme.{u}) : (emptyBlowupSeq X).length = 0 := rfl
 
 def emptyMarkedSeq {k : Type u} [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)

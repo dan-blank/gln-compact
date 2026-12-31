@@ -36,11 +36,6 @@ theorem app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : U �
   simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at h'
   exact h'.symm
 
-theorem comp_app_apply {M N P : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ P) (U : X.Opens) (m : Γ(M, U)) :
-    (φ ≫ ψ).app U m = ψ.app U (φ.app U m) := rfl
-
-theorem zero_app_apply {M N : X.Modules} (U : X.Opens) (m : Γ(M, U)) : (0 : M ⟶ N).app U m = 0 := rfl
-
 section OpenImmersionFibres
 
 variable {X' : Scheme.{u}} (p : X' ⟶ X) [IsOpenImmersion p] (M : X.Modules)
@@ -56,8 +51,6 @@ theorem pull_smul (V : X.Opens) (c : Γ(X, V)) (m : Γ(M, V)) :
   rfl
 
 theorem pull_sub (V : X.Opens) (m m' : Γ(M, V)) : pull p M V (m - m') = pull p M V m - pull p M V m' := map_sub _ _ _
-theorem pull_zero (V : X.Opens) : pull p M V 0 = 0 := map_zero _
-
 theorem map_pull {U V : X.Opens} (h : U ≤ V) (m : Γ(M, V)) :
     ((Scheme.Modules.pullback p).obj M).presheaf.map (homOfLE ((Opens.map p.base).monotone h)).op (pull p M V m)
       = pull p M U (M.presheaf.map (homOfLE h).op m) := by
@@ -113,8 +106,6 @@ section PFam
 variable {n : ℕ} (P : Fin n → X.Opens)
 
 abbrev P2 (i j : Fin n) : X.Opens := P i ⊓ P j
-abbrev P3 (i j k : Fin n) : X.Opens := P i ⊓ P j ⊓ P k
-
 end PFam
 
 section Transport
@@ -138,8 +129,6 @@ def cover : (U : Scheme.{u}).OrderedAffineCover where
     have hy : U.ι.base y ∈ U := y.2
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcov hy)
     exact Opens.mem_iSup.mpr ⟨⟨i⟩, hi⟩
-
-theorem cover_U (i : ULift.{u} (Fin n)) : (cover U P hPU isAffineOpen_coverInter hcov).U i = U.ι ⁻¹ᵁ P i.down := rfl
 
 abbrev F : OModulePresheaf (U : Scheme.{u}).toSpecΓ :=
   OModulePresheaf.ofModules (U : Scheme.{u}).toSpecΓ ((Scheme.Modules.pullback U.ι).obj N)
@@ -175,9 +164,6 @@ def u' : (F N U).cochain (cover U P hPU isAffineOpen_coverInter hcov) 1 := fun �
 theorem F_res_apply {O O' : (U : Scheme.{u}).Opens} (h : O ≤ O') (x : (F N U).obj O') :
     (F N U).res h x = ((Scheme.Modules.pullback U.ι).obj N).presheaf.map (homOfLE h).op x :=
   OModulePresheaf.ofModules_res_apply _ _ h x
-
-theorem face_val (τ : (cover U P hPU isAffineOpen_coverInter hcov).Idx 2) (j : Fin 3) (k : Fin 2) :
-    ((cover U P hPU isAffineOpen_coverInter hcov).face τ j).1 k = τ.1 (j.succAbove k) := rfl
 
 def idx0 (i : Fin n) : (cover U P hPU isAffineOpen_coverInter hcov).Idx 0 :=
   ⟨fun _ => ⟨i⟩, fun a b h => absurd (Subsingleton.elim (α := Fin 1) a b) (ne_of_lt h)⟩
@@ -401,9 +387,6 @@ variable {R : Type u} [CommRing R] (c : X ⟶ Spec (.of R)) [IsSeparated c] (M :
     Nonempty ((Scheme.Modules.pullback W.ι).obj M ≅ SheafOfModules.unit W.toScheme.ringCatSheaf))
 
 def rs {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) : Γ(M, V) := M.presheaf.map (homOfLE h).op x
-
-omit [IsSeparated c] in
-theorem restrictSection_def {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) : rs M h x = M.presheaf.map (homOfLE h).op x := rfl
 
 omit [IsSeparated c] in
 theorem rs_rs {U V W : X.Opens} (h : V ≤ U) (h' : W ≤ V) (x : Γ(M, U)) : rs M h' (rs M h x) = rs M (h'.trans h) x := by

@@ -235,9 +235,6 @@ theorem image_transIso_hom_range (a : SchemeHomOver (𝟙 (Spec (CommRingCat.of 
       rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
     rw [← apply_transIso_hom M L φ hφ a, hz]
 
-theorem pt_schemeHomOverComp (a : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
-    pt g (NeronModelInfra.schemeHomOverComp a φ) = φ.1 (pt f a) := rfl
-
 end Translations
 
 section Homogeneity

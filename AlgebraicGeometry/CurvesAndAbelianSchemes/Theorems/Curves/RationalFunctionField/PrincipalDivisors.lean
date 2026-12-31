@@ -1,8 +1,5 @@
 import Mathlib.FieldTheory.RatFunc.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Places.ValuationEquivHeightOneSpectrum
 import Mathlib.RingTheory.AdjoinRoot
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.ValuationSubringAdicValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Places.OrderAtHeightOnePrime
 import Mathlib.FieldTheory.RatFunc.Degree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceExistence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceUniqueness
@@ -66,14 +63,6 @@ open AlgebraicCurve
 theorem AlgebraicCurve.RationalFunctionField.ord_ofHeightOneSpectrum_of_span {K : Type*} [Field K] (w : IsDedekindDomain.HeightOneSpectrum (Polynomial K)) {p : Polynomial K} (hp : p ≠ 0) (hw : w.asIdeal = Ideal.span {p}) : (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ord (algebraMap (Polynomial K) (RatFunc K) p) = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_ord_ofHeightOneSpectrum_of_span.solution
 end
 section
-
-open AlgebraicCurve
-theorem FermatLemmas.Dup.AlgebraicCurve.Place.isEquiv_adicValuation_ofHeightOneSpectrum {K F : Type*} [Field K] [Field F] [Algebra K F] {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R F] [IsFractionRing R F]
-    [Algebra K R] [IsScalarTower K R F] (w : IsDedekindDomain.HeightOneSpectrum R) :
-    (w.valuation F).IsEquiv (Place.ofHeightOneSpectrum (K := K) w).adicValuation := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_isEquiv_adicValuation_ofHeightOneSpectrum.solution
-#p2m_type_eq_warn FermatLemmas.Dup.AlgebraicCurve.Place.isEquiv_adicValuation_ofHeightOneSpectrum AlgebraicCurve.Place.isEquiv_adicValuation_ofHeightOneSpectrum
-end
-section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_deg_ofHeightOneSpectrum
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
@@ -87,7 +76,7 @@ open scoped Polynomial
 noncomputable section
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Place.deg Place.ofHeightOneSpectrum Place.mem_iff_adicValuation_le_one Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum"
+p2m_export "AlgebraicCurve" "Place Place.deg Place.ofHeightOneSpectrum Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum"
 namespace RationalFunctionField
 p2m_open "AlgebraicCurve"
 
@@ -108,111 +97,14 @@ def residueOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
       (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).toValuationSubring.toSubring
       (algebraMap_mem_ofHeightOneSpectrum K w))
 
-theorem residueOfHeightOneSpectrum_apply (w : HeightOneSpectrum K[X]) (q : K[X]) :
-    residueOfHeightOneSpectrum K w q = IsLocalRing.residue _
-      ⟨algebraMap K[X] (RatFunc K) q, algebraMap_mem_ofHeightOneSpectrum K w q⟩ := rfl
-
-theorem ker_residueOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
-    RingHom.ker (residueOfHeightOneSpectrum K w) = w.asIdeal := by
-  ext q
-  rw [RingHom.mem_ker, residueOfHeightOneSpectrum_apply, IsLocalRing.residue_eq_zero_iff,
-    Place.mem_maximalIdeal_iff_adicValuation_lt_one,
-    ← (Place.isEquiv_adicValuation_ofHeightOneSpectrum (K := K)
-      (F := RatFunc K) w).lt_one_iff_lt_one]
-  exact HeightOneSpectrum.valuation_lt_one_iff_mem w q
-
-theorem surjective_residueOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
-    Function.Surjective (residueOfHeightOneSpectrum K w) := by
-  intro y
-  obtain ⟨⟨x, hx⟩, rfl⟩ := IsLocalRing.residue_surjective y
-  have hxval : w.valuation (RatFunc K) x ≤ 1 :=
-    (Place.isEquiv_adicValuation_ofHeightOneSpectrum (K := K)
-      (F := RatFunc K) w).le_one_iff_le_one.mpr ((Place.mem_iff_adicValuation_le_one _).mp hx)
-  have hden_ne : algebraMap K[X] (RatFunc K) x.denom ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr x.denom_ne_zero
-  have hmul : x * algebraMap K[X] (RatFunc K) x.denom = algebraMap K[X] (RatFunc K) x.num :=
-    ((div_eq_iff hden_ne).mp x.num_div_denom).symm
-  have hden : x.denom ∉ w.asIdeal := by
-    intro hd
-    have hnum : x.num ∉ w.asIdeal := by
-      intro hn
-      refine w.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr ?_)
-      obtain ⟨a, b, hab⟩ := RatFunc.isCoprime_num_denom x
-      exact hab ▸ Ideal.add_mem _ (Ideal.mul_mem_left _ _ hn) (Ideal.mul_mem_left _ _ hd)
-    have h1 : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) x.num) = 1 :=
-      (HeightOneSpectrum.valuation_eq_one_iff_notMem w).mpr hnum
-    refine absurd h1 (ne_of_lt ?_)
-    calc w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) x.num)
-        = w.valuation (RatFunc K) x
-            * w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) x.denom) := by
-          rw [← map_mul, hmul]
-      _ ≤ w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) x.denom) :=
-          mul_le_of_le_one_left' hxval
-      _ < 1 := (HeightOneSpectrum.valuation_lt_one_iff_mem w x.denom).mpr hd
-  have hmax : w.asIdeal.IsMaximal := IsPrime.to_maximal_ideal w.ne_bot
-  obtain ⟨t, ht⟩ : ∃ t : K[X], x.denom * t - 1 ∈ w.asIdeal := by
-    obtain ⟨b, c, hc, hbc⟩ := hmax.exists_inv hden
-    refine ⟨b, ?_⟩
-    rw [show x.denom * b - 1 = -c by linear_combination hbc]
-    exact neg_mem hc
-  refine ⟨x.num * t, ?_⟩
-  rw [residueOfHeightOneSpectrum_apply, ← sub_eq_zero, ← map_sub,
-    IsLocalRing.residue_eq_zero_iff, Place.mem_maximalIdeal_iff_adicValuation_lt_one]
-  show (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).adicValuation
-    (algebraMap K[X] (RatFunc K) (x.num * t) - x) < 1
-  rw [← (Place.isEquiv_adicValuation_ofHeightOneSpectrum (K := K)
-      (F := RatFunc K) w).lt_one_iff_lt_one]
-  have key : algebraMap K[X] (RatFunc K) (x.num * t) - x
-      = x * algebraMap K[X] (RatFunc K) (x.denom * t - 1) := by
-    rw [map_sub, map_mul, map_mul, map_one, mul_sub, mul_one, ← mul_assoc, hmul]
-  rw [key, map_mul]
-  calc w.valuation (RatFunc K) x
-        * w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) (x.denom * t - 1))
-      ≤ w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) (x.denom * t - 1)) :=
-        mul_le_of_le_one_left' hxval
-    _ < 1 := (HeightOneSpectrum.valuation_lt_one_iff_mem w _).mpr ht
-
-def residueFieldEquivOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
-    (K[X] ⧸ w.asIdeal) ≃ₐ[K]
-      (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ResidueField := by
-  refine AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq
-    (ker_residueOfHeightOneSpectrum K w).symm).trans
-    (RingHom.quotientKerEquivOfSurjective (surjective_residueOfHeightOneSpectrum K w))) ?_
-  intro a
-  rw [show (algebraMap K (K[X] ⧸ w.asIdeal)) a
-      = Ideal.Quotient.mk w.asIdeal (algebraMap K K[X] a) from rfl]
-  rw [RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
-    RingHom.quotientKerEquivOfSurjective_apply_mk, residueOfHeightOneSpectrum_apply]
-  exact congrArg (IsLocalRing.residue _)
-    (Subtype.ext (IsScalarTower.algebraMap_apply K K[X] (RatFunc K) a).symm)
-
 end FinitePlaceResidueField
 
 end AlgebraicCurve.RationalFunctionField
 
 end
 
-theorem solution (K : Type*) [Field K] {w : IsDedekindDomain.HeightOneSpectrum (Polynomial K)} {p : Polynomial K} (hw : w.asIdeal = Ideal.span {p}) : (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).deg = p.natDegree := by
-  rw [Place.deg, ← (AlgebraicCurve.RationalFunctionField.FinitePlaceResidueField.residueFieldEquivOfHeightOneSpectrum K
-    w).toLinearEquiv.finrank_eq, hw]
-  exact finrank_quotient_span_eq_natDegree
 end S_AlgebraicCurve_RationalFunctionField_deg_ofHeightOneSpectrum
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
-attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
-open AlgebraicCurve
-theorem FermatLemmas.Dup.AlgebraicCurve.RationalFunctionField.deg_ofHeightOneSpectrum (K : Type*) [Field K] {w : IsDedekindDomain.HeightOneSpectrum (Polynomial K)} {p : Polynomial K} (hw : w.asIdeal = Ideal.span {p}) : (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).deg = p.natDegree := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_deg_ofHeightOneSpectrum.solution
-#p2m_type_eq_warn FermatLemmas.Dup.AlgebraicCurve.RationalFunctionField.deg_ofHeightOneSpectrum AlgebraicCurve.RationalFunctionField.deg_ofHeightOneSpectrum
-end
-section
-
-open AlgebraicCurve
-theorem FermatLemmas.Dup.AlgebraicCurve.Place.ord_ofHeightOneSpectrum_ne_zero_iff {K F : Type*} [Field K] [Field F] [Algebra K F] {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R F] [IsFractionRing R F]
-    [Algebra K R] [IsScalarTower K R F] (w : IsDedekindDomain.HeightOneSpectrum R) {q : R} (hq : q ≠ 0) :
-    (Place.ofHeightOneSpectrum (K := K) (F := F) w).ord (algebraMap R F q) ≠ 0 ↔ q ∈ w.asIdeal := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_ord_ofHeightOneSpectrum_ne_zero_iff.solution
-#p2m_type_eq_warn FermatLemmas.Dup.AlgebraicCurve.Place.ord_ofHeightOneSpectrum_ne_zero_iff AlgebraicCurve.Place.ord_ofHeightOneSpectrum_ne_zero_iff
 end
 section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_degree_eq_zero_of_forall_eq_ord_algebraMap

@@ -235,9 +235,6 @@ def eEquiv : (↥(integralClosure (↥O) F) ⧸ centerQ O O' hO) ≃ₐ[IsLocalR
       rw [hcompat]
       exact congrArg _ (Subtype.ext (IsScalarTower.algebraMap_apply ↥O E F a).symm))
 
-omit [FiniteDimensional E F] in
-theorem eEquiv_apply (y) : eEquiv O O' hO hcompat y = eLift O O' hO y := rfl
-
 end galois
 
 end center
@@ -978,9 +975,6 @@ theorem mem_nonunits_iff_eq_zero_or_inv_notMem (W : ValuationSubring N) (x : N) 
     have h0 : 0 < W.valuation x := (Valuation.pos_iff _).mpr hx
     rw [inv_le_one₀ h0, not_le]
     simp [hx]
-
-theorem coe_smul_mem (W : ValuationSubring N) (σ : W.decompositionSubgroup K) (w : W) :
-    ((σ • w : W) : N) = (σ : N ≃ₐ[K] N) w := rfl
 
 theorem smul_residue (W : ValuationSubring N) (σ : W.decompositionSubgroup K) (w : W) :
     σ • residue W w = residue W (σ • w) := rfl

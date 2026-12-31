@@ -177,10 +177,6 @@ theorem presheaf_map_eq_of_parallel (X₁ : Scheme.{u}) {A B : (X₁.Opens)ᵒ�
     X₁.presheaf.map g₁ = X₁.presheaf.map g₂ :=
   congrArg X₁.presheaf.map (Quiver.Hom.unop_inj (Subsingleton.elim _ _))
 
-protected theorem isOpen_connectedComponent (X : AlgebraicGeometry.Scheme.{u})
-    [AlgebraicGeometry.IsNoetherian X] (x : X) : IsOpen (connectedComponent x) :=
-  Hironaka.isOpen_connectedComponent_of_noetherianSpace ↥X x
-
 namespace Hom
 
 theorem appLE_congr_hom {A B : Scheme.{u}} {f g : A ⟶ B} (hfg : f = g) (O : B.Opens)

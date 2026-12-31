@@ -368,9 +368,6 @@ def HasKernelOfDegree (φ : Series B) (d : ℕ) : Prop :=
   Module.Finite B (KerAlgebra φ) ∧ Module.Projective B (KerAlgebra φ) ∧
     ∀ (κ : Type u) [Field κ] (f : B →+* κ), Module.finrank κ (KerAlgebra (φ.map f)) = d
 
-def IsIsogenyOfHeight (X Y : FormalODModule p B) (φ : Series B) (h : ℕ) : Prop :=
-  IsODHom X Y φ ∧ HasKernelOfDegree φ (p ^ h)
-
 def HasHeight (X : FormalODModule p B) (h : ℕ) : Prop :=
   HasKernelOfDegree (X.act (p : Zp2 p)) (p ^ h)
 
@@ -400,10 +397,6 @@ def reduceMap {B B' : Type u} [CommRing B] [CommRing B'] (f : B →+* B') :
     B ⧸ pIdeal p B →+* B' ⧸ pIdeal p B' :=
   residueMap f
 
-abbrev structureMap {O : Type v} [CommRing O] {B : Type u} [CommRing B] (ι : Zp2 p →+* O)
-    (ψ : O →+* B) : Zp2 p →+* B :=
-  ψ.comp ι
-
 structure Rigidified (p : ℕ) [Fact p.Prime] {O : Type v} [CommRing O]
     (Φ : FormalODModule p (O ⧸ pIdeal p O)) (B : Type u) [CommRing B] where
 
@@ -420,13 +413,6 @@ variable {B B' B'' : Type u} [CommRing B] [CommRing B'] [CommRing B'']
 
 abbrev ReductionModP (t : Rigidified p Φ B) : FormalODModule p (B ⧸ pIdeal p B) :=
   t.X.map (Ideal.Quotient.mk (pIdeal p B))
-
-abbrev Φbar (ψ : O →+* B) (_t : Rigidified p Φ B) : FormalODModule p (B ⧸ pIdeal p B) :=
-  Φ.map (residueMap ψ)
-
-def IsAdmissible (ι : Zp2 p →+* O) (ψ : O →+* B) (t : Rigidified p Φ B) : Prop :=
-  t.X.IsSpecial (structureMap ι ψ) ∧ t.X.HasHeight 4 ∧
-    FormalODModule.IsIsogenyOfHeight (t.Φbar ψ) t.ReductionModP t.ρ (4 * t.n)
 
 def IsIsomorphic (t t' : Rigidified p Φ B) : Prop :=
   ∃ (u v : Series B) (m : ℕ), FormalODModule.IsODHom t.X t'.X u ∧ FormalODModule.IsODHom t'.X t.X v ∧
@@ -559,12 +545,6 @@ def twist (τ : O →+* O) (M : ModuliPackage.{u, v} p O) : ModuliPackage.{u, v}
 
 @[simp] theorem twist_obj (τ : O →+* O) (M : ModuliPackage.{u, v} p O) (B : Type u) [CommRing B]
     (ψ : O →+* B) (hB : IsNilpotent (p : B)) : (M.twist τ).obj B ψ hB = M.obj B (ψ.comp τ) hB := rfl
-
-theorem twist_map (τ : O →+* O) (M : ModuliPackage.{u, v} p O) {B B' : Type u} [CommRing B]
-    [CommRing B'] {ψ : O →+* B} {ψ' : O →+* B'} (hB : IsNilpotent (p : B))
-    (hB' : IsNilpotent (p : B')) (f : B →+* B') (hf : f.comp ψ = ψ') (x : (M.twist τ).obj B ψ hB) :
-    (M.twist τ).map hB hB' f hf x =
-      M.map (ψ := ψ.comp τ) (ψ' := ψ'.comp τ) hB hB' f (by rw [← RingHom.comp_assoc, hf]) x := rfl
 
 end ModuliPackage
 

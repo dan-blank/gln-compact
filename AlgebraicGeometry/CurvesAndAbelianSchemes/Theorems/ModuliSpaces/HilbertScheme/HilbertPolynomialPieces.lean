@@ -486,8 +486,6 @@ variable {S' : Type} [CommRing S'] (u : Spec (CommRingCat.of S') ⟶ ∐ F.C)
 
 abbrev T (P : Polynomial ℚ) : (Spec (CommRingCat.of S')).Opens := u ⁻¹ᵁ (Sigma.ι F.C P).opensRange
 
-theorem T_def (P : Polynomial ℚ) : F.T u P = u ⁻¹ᵁ (Sigma.ι F.C P).opensRange := rfl
-
 theorem isClosed_T (P : Polynomial ℚ) : IsClosed (F.T u P : Set ↥(Spec (CommRingCat.of S'))) :=
   (AlgebraicGeometry.Scheme.isClopen_preimage_sigmaInj_and_existsUnique_lift_of_hom_sigma F.C u).1 P
 

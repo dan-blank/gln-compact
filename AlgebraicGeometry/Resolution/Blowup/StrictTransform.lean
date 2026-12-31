@@ -35,10 +35,6 @@ theorem strictTransformMorphism_eq {X X₁ : Scheme.{u}} (π : X₁ ⟶ X) (Z D 
     strictTransformMorphism π Z D =
       Scheme.Opens.ι (strictTransformOpenPart π Z D) ≫ (D.comap π).subschemeι := rfl
 
-theorem strictTransformImmersion_eq_morphism {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
-    (Z D : X.IdealSheafData) :
-    strictTransformImmersion π Z D = strictTransformMorphism π Z D := rfl
-
 theorem strictTransform_eq_ker_morphism {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
     (Z D : X.IdealSheafData) :
     strictTransform π Z D = (strictTransformMorphism π Z D).ker := rfl
@@ -52,10 +48,6 @@ private theorem range_comp_base {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
     Set.range ⇑(f ≫ g) = ⇑g '' Set.range ⇑f := by
   ext x
   simp [Set.range_comp]
-
-private theorem ker_le_ker_of_factor {A B T : Scheme.{u}} (f : A ⟶ T) (g : B ⟶ T) (e : A ⟶ B)
-    (h : e ≫ g = f) : g.ker ≤ f.ker := by
-  subst h; exact Scheme.Hom.le_ker_comp e g
 
 theorem ker_eq_of_isIso_factor {A B T : Scheme.{u}} (f : A ⟶ T) (g : B ⟶ T) (e : A ⟶ B)
     [IsIso e] (h : e ≫ g = f) : f.ker = g.ker := by
@@ -155,42 +147,6 @@ theorem support_strictTransform {X X₁ : Scheme.{u}} (π : X₁ ⟶ X) (Z D : X
   simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_preimage, Set.mem_sdiff]
   tauto
 
-theorem range_strictTransformImmersion_eq {X X₁ : Scheme.{u}} (f : X₁ ⟶ X)
-    (Z J : X.IdealSheafData) :
-    Set.range ⇑(strictTransformImmersion f Z J).base =
-      ⇑f.base ⁻¹' ((J.support : Set X) \ (Z.support : Set X)) := by
-  have h1 : (((Z.comap f).support.compl : X₁.Opens) : Set X₁) =
-      (⇑f.base ⁻¹' (Z.support : Set X))ᶜ := by
-    rw [Scheme.IdealSheafData.support_comap]; rfl
-  have h2 : (((J.comap f).support : Closeds X₁) : Set X₁) =
-      ⇑f.base ⁻¹' (J.support : Set X) := by
-    rw [Scheme.IdealSheafData.support_comap]; rfl
-  have hcoe : ((strictTransformOpens f Z J : ((J.comap f).subscheme).Opens) :
-        Set ((J.comap f).subscheme))
-      = ⇑(J.comap f).subschemeι.base ⁻¹' ((Z.comap f).support.compl : Set X₁) := rfl
-  rw [strictTransformImmersion_eq, range_comp_base, Scheme.Opens.range_ι, hcoe,
-    Set.image_preimage_eq_inter_range, Scheme.IdealSheafData.range_subschemeι, h1, h2]
-  ext x
-  simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_preimage, Set.mem_sdiff]
-  tauto
-
-theorem range_strictTransformImmersion_subset_compl_support {X X₁ : Scheme.{u}} (f : X₁ ⟶ X)
-    (Z J : X.IdealSheafData) :
-    Set.range ⇑(strictTransformImmersion f Z J).base ⊆ (((Z.comap f).support : Set X₁))ᶜ := by
-  have h2 : (((Z.comap f).support : Closeds X₁) : Set X₁) =
-      ⇑f.base ⁻¹' (Z.support : Set X) := by
-    rw [Scheme.IdealSheafData.support_comap]; rfl
-  rw [range_strictTransformImmersion_eq, h2]
-  intro x hx
-  exact hx.2
-
-theorem support_strictTransform_subset_closure_range {X X₁ : Scheme.{u}} (f : X₁ ⟶ X)
-    (Z J : X.IdealSheafData) [QuasiCompact (strictTransformMorphism f Z J)] :
-    ((strictTransform f Z J).support : Set X₁) ⊆
-      closure (Set.range ⇑(strictTransformImmersion f Z J).base) := by
-  rw [range_strictTransformImmersion_eq]
-  exact (support_strictTransform f Z J).le
-
 theorem support_strictTransform_comap {X X₁ : Scheme.{u}} (π : X₁ ⟶ X) (Z D : X.IdealSheafData)
     [QuasiCompact (strictTransformMorphism π Z D)] :
     ((strictTransform π Z D).support : Set X₁) =
@@ -202,19 +158,6 @@ theorem support_strictTransform_comap {X X₁ : Scheme.{u}} (π : X₁ ⟶ X) (Z
       ⇑π.base ⁻¹' (D.support : Set X) := by
     rw [Scheme.IdealSheafData.support_comap]; rfl
   rw [support_strictTransform π Z D, h1, h2, Set.preimage_sdiff]
-
-theorem support_strictTransform_subset_closure {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
-    (Z D : X.IdealSheafData) [QuasiCompact (strictTransformMorphism π Z D)] :
-    ((strictTransform π Z D).support : Set X₁) ⊆
-      closure (((D.comap π).support : Set X₁) \ ((Z.comap π).support : Set X₁)) :=
-  (support_strictTransform_comap π Z D).le
-
-theorem range_subschemeι_strictTransform_subset {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
-    (Z D : X.IdealSheafData) [QuasiCompact (strictTransformMorphism π Z D)] :
-    Set.range ⇑(strictTransform π Z D).subschemeι.base ⊆
-      closure (((D.comap π).support : Set X₁) \ ((Z.comap π).support : Set X₁)) := by
-  rw [Scheme.IdealSheafData.range_subschemeι]
-  exact support_strictTransform_subset_closure π Z D
 
 theorem totalTransform_le_strictTransform {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
     (Z D : X.IdealSheafData) :
@@ -351,17 +294,6 @@ theorem isBlowup_of_isIso_factor {X A B : Scheme.{u}} (f : A ⟶ X) (g : B ⟶ X
         exact hy'
       rw [← hye, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
 
-theorem isBlowup_pullback_snd_opens {X X' : Scheme.{u}} {π : X' ⟶ X} {Z : X.IdealSheafData}
-    (h : IsBlowup π Z) (U : X.Opens) :
-    IsBlowup (Limits.pullback.snd π (Scheme.Opens.ι U)) (Z.comap (Scheme.Opens.ι U)) := by
-  have hp := (isPullback_morphismRestrict π U).flip
-  have hsnd : hp.isoPullback.hom ≫ Limits.pullback.snd π (Scheme.Opens.ι U) = π ∣_ U :=
-    hp.isoPullback_hom_snd
-  have hfac : inv hp.isoPullback.hom ≫ (π ∣_ U) = Limits.pullback.snd π (Scheme.Opens.ι U) := by
-    rw [IsIso.inv_comp_eq]
-    exact hsnd.symm
-  exact isBlowup_of_isIso_factor _ (π ∣_ U) (inv hp.isoPullback.hom) hfac _ (h.restrict U)
-
 private theorem isCompact_of_noetherian_subtype {α : Type u} [TopologicalSpace α] (s : Set α)
     [NoetherianSpace s] (t : Set α) (ht : t ⊆ s) : IsCompact t := by
   have h1 : IsCompact ((Subtype.val : s → α) ⁻¹' t) := NoetherianSpace.isCompact _
@@ -405,28 +337,6 @@ private theorem quasiCompact_of_isInducing {A B : Scheme.{u}} [IsLocallyNoetheri
   refine ⟨fun U _ hU' => ?_⟩
   refine hf.isCompact_iff.mpr ?_
   exact isCompact_of_subset_compact_open hU' (Set.image_preimage_subset _ _)
-
-theorem strictTransform_mono {X X₁ : Scheme.{u}} (π : X₁ ⟶ X) (Z : X.IdealSheafData)
-    {D D' : X.IdealSheafData} (h : D ≤ D') :
-    strictTransform π Z D ≤ strictTransform π Z D' := by
-  have hcomap : D.comap π ≤ D'.comap π := Scheme.IdealSheafData.comap_mono π h
-  have hker : (D.comap π).subschemeι.ker ≤ (D'.comap π).subschemeι.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.IdealSheafData.ker_subschemeι]
-    exact hcomap
-  obtain ⟨j, hfac⟩ : ∃ j : (D'.comap π).subscheme ⟶ (D.comap π).subscheme,
-      j ≫ (D.comap π).subschemeι = (D'.comap π).subschemeι :=
-    ⟨IsClosedImmersion.lift (D.comap π).subschemeι (D'.comap π).subschemeι hker,
-      IsClosedImmersion.lift_fac _ _ _⟩
-  have hle : strictTransformOpenPart π Z D' ≤ j ⁻¹ᵁ strictTransformOpenPart π Z D := by
-    refine le_of_eq ?_
-    show (D'.comap π).subschemeι ⁻¹ᵁ (Z.comap π).support.compl
-        = (j ≫ (D.comap π).subschemeι) ⁻¹ᵁ (Z.comap π).support.compl
-    rw [hfac]
-  rw [strictTransform_eq_ker_morphism π Z D, strictTransform_eq_ker_morphism π Z D']
-  refine ker_le_ker_of_factor (strictTransformMorphism π Z D') (strictTransformMorphism π Z D)
-    (j.resLE (strictTransformOpenPart π Z D) (strictTransformOpenPart π Z D') hle) ?_
-  rw [strictTransformMorphism_eq π Z D, strictTransformMorphism_eq π Z D', ← Category.assoc,
-    Scheme.Hom.resLE_comp_ι, Category.assoc, hfac]
 
 theorem quasiCompact_strictTransformMorphism {X X₁ : Scheme.{u}} (π : X₁ ⟶ X)
     (Z D : X.IdealSheafData) [IsLocallyNoetherian X₁] :

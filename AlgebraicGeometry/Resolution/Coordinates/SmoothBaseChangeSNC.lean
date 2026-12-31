@@ -23,20 +23,6 @@ namespace Hironaka
 
 variable {k : Type u} [Field k] {X Y : Scheme.{u}}
 
-private theorem presheaf_map_map_eq {Z : Scheme.{u}} {A B C D : (Z.Opens)ᵒᵖ} (f : A ⟶ B)
-    (g : B ⟶ C) (f' : A ⟶ D) (g' : D ⟶ C) (x : Z.presheaf.obj A) :
-    (Z.presheaf.map g).hom ((Z.presheaf.map f).hom x)
-      = (Z.presheaf.map g').hom ((Z.presheaf.map f').hom x) := by
-  have h1 : (Z.presheaf.map g).hom ((Z.presheaf.map f).hom x)
-      = (Z.presheaf.map (f ≫ g)).hom x := by
-    rw [Functor.map_comp]; rfl
-  have h2 : (Z.presheaf.map g').hom ((Z.presheaf.map f').hom x)
-      = (Z.presheaf.map (f' ≫ g')).hom x := by
-    rw [Functor.map_comp]; rfl
-  have h3 : Z.presheaf.map (f ≫ g) = Z.presheaf.map (f' ≫ g') := by
-    apply Scheme.presheaf_map_eq_of_parallel
-  rw [h1, h2, h3]
-
 private theorem topIso_hom_inv {Z : Scheme.{u}} (V : Z.Opens) (x : Γ(Z, V)) :
     V.topIso.hom.hom (V.topIso.inv.hom x) = x :=
   V.topIso.commRingCatIsoToRingEquiv.right_inv x

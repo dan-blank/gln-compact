@@ -241,11 +241,6 @@ theorem IsEffectiveCartier.comap_opensι {F : Y.IdealSheafData} (hF : IsEffectiv
   · rw [Scheme.IdealSheafData.comap_ideal_eq_map_appLE F U.ι W
       ⟨U.ι ⁻¹ᵁ (Y.basicOpen a), hV₁aff⟩ hleW, hFW, Ideal.map_span, Set.image_singleton]
 
-theorem IsEffectiveCartier.le_of_mul_le_mul_comap_opensι {F : Y.IdealSheafData}
-    (hF : IsEffectiveCartier F) (U : Y.Opens) {J J' : U.toScheme.IdealSheafData}
-    (h : F.comap U.ι * J ≤ F.comap U.ι * J') : J ≤ J' :=
-  (hF.comap_opensι U).le_of_mul_le_mul h
-
 theorem IsEffectiveCartier.eq_of_mul_eq_mul_comap_opensι {F : Y.IdealSheafData}
     (hF : IsEffectiveCartier F) (U : Y.Opens) {J J' : U.toScheme.IdealSheafData}
     (h : F.comap U.ι * J = F.comap U.ι * J') : J = J' :=
@@ -507,23 +502,6 @@ theorem eq_controlledTransform [IsLocallyNoetherian X₁] (π : X₁ ⟶ X)
     J = controlledTransform π Z I n hπ hI :=
   (existsUnique_mul_pow_eq_comap_of_isBlowup π Z I n hπ hI).unique hJ
     (controlledTransform_spec π Z I n hπ hI)
-
-theorem isControlledTransform_controlledTransform [IsLocallyNoetherian X₁] (π : X₁ ⟶ X)
-    (Z I : X.IdealSheafData) (hπ : IsBlowup π Z) (hI : I ≤ Z) :
-    IsControlledTransform π Z I (controlledTransform π Z I 1 hπ (by simpa using hI)) := by
-  have h := controlledTransform_spec π Z I 1 hπ (by simpa using hI)
-  rw [pow_one] at h
-  exact h
-
-theorem existsUnique_isControlledTransform [IsLocallyNoetherian X₁] (π : X₁ ⟶ X)
-    (Z I : X.IdealSheafData) (hπ : IsBlowup π Z) (hI : I ≤ Z) :
-    ∃! J : X₁.IdealSheafData, IsControlledTransform π Z I J := by
-  have hI1 : I ≤ Z ^ 1 := by
-    rw [pow_one]
-    exact hI
-  have h := existsUnique_mul_pow_eq_comap_of_isBlowup π Z I 1 hπ hI1
-  rw [pow_one] at h
-  exact h
 
 end Hironaka
 

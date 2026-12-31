@@ -58,12 +58,6 @@ def adeleFin : AdeleRing R K →+* FiniteAdeleRing R K where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem archEval_apply (w : InfinitePlace K) (a : InfiniteAdeleRing K) : archEval K w a = a w := rfl
-theorem finAdeleEval_apply (v : HeightOneSpectrum R) (a : FiniteAdeleRing R K) :
-    finAdeleEval R K v a = a v := rfl
-theorem adeleArch_apply (a : AdeleRing R K) : adeleArch R K a = a.1 := rfl
-theorem adeleFin_apply (a : AdeleRing R K) : adeleFin R K a = a.2 := rfl
-
 def archComponent (w : InfinitePlace K) : GL (Fin 2) (InfiniteAdeleRing K) →* GL (Fin 2) w.Completion :=
   Matrix.GeneralLinearGroup.map (archEval K w)
 
@@ -76,19 +70,6 @@ def glArch : GL (Fin 2) (AdeleRing R K) →* GL (Fin 2) (InfiniteAdeleRing K) :=
 
 def glFin : GL (Fin 2) (AdeleRing R K) →* GL (Fin 2) (FiniteAdeleRing R K) :=
   Matrix.GeneralLinearGroup.map (adeleFin R K)
-
-theorem archComponent_apply (w : InfinitePlace K) (g : GL (Fin 2) (InfiniteAdeleRing K)) (i j : Fin 2) :
-    (archComponent K w g : Matrix (Fin 2) (Fin 2) w.Completion) i j
-      = (g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) i j w := rfl
-theorem finComponent_apply (v : HeightOneSpectrum R) (g : GL (Fin 2) (FiniteAdeleRing R K))
-    (i j : Fin 2) : (finComponent R K v g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j
-      = (g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) i j v := rfl
-theorem glArch_apply (g : GL (Fin 2) (AdeleRing R K)) (i j : Fin 2) :
-    (glArch R K g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) i j
-      = ((g : Matrix (Fin 2) (Fin 2) (AdeleRing R K)) i j).1 := rfl
-theorem glFin_apply (g : GL (Fin 2) (AdeleRing R K)) (i j : Fin 2) :
-    (glFin R K g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) i j
-      = ((g : Matrix (Fin 2) (Fin 2) (AdeleRing R K)) i j).2 := rfl
 
 end Projections
 
@@ -106,10 +87,7 @@ section Coe
 variable (x y : FiniteAdeleRing R K) (v : HeightOneSpectrum R)
 theorem coe_zero_apply : (0 : FiniteAdeleRing R K) v = 0 := rfl
 theorem coe_one_apply : (1 : FiniteAdeleRing R K) v = 1 := rfl
-theorem coe_add_apply : (x + y) v = x v + y v := rfl
 theorem coe_mul_apply : (x * y) v = x v * y v := rfl
-theorem coe_sub_apply : (x - y) v = x v - y v := rfl
-theorem coe_neg_apply : (-x) v = -x v := rfl
 end Coe
 
 theorem zero_mem_idealBall (N : Ideal R) : (0 : FiniteAdeleRing R K) ∈ idealBall R K N :=
@@ -249,8 +227,6 @@ section Adelic
 
 variable (N : Ideal R)
 
-def levelZero : Subgroup (GL (Fin 2) (AdeleRing R K)) := (finiteLevelZero R K N).comap (glFin R K)
-
 def levelOne : Subgroup (GL (Fin 2) (AdeleRing R K)) := (finiteLevelOne R K N).comap (glFin R K)
 
 variable {R K N}
@@ -278,7 +254,6 @@ def finIncl : FiniteAdeleRing R K →* AdeleRing R K where
   map_one' := rfl
   map_mul' _ _ := Prod.ext (one_mul _).symm rfl
 
-theorem finIncl_apply_fst (x : FiniteAdeleRing R K) : (finIncl R K x).1 = 1 := rfl
 theorem finIncl_apply_snd (x : FiniteAdeleRing R K) : (finIncl R K x).2 = x := rfl
 
 variable (v : HeightOneSpectrum R)

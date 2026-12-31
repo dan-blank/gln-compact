@@ -535,9 +535,6 @@ noncomputable def transEquiv (S : (W⁄K).Point) : (W⁄K).FunctionField ≃ₐ[
 theorem transEquiv_apply (S : (W⁄K).Point) (h : (W⁄K).FunctionField) :
     transEquiv W K S h = transPull W K S h := rfl
 
-theorem coe_transEquiv (S : (W⁄K).Point) :
-    (transEquiv W K S : (W⁄K).FunctionField →ₐ[K] (W⁄K).FunctionField) = transPull W K S := rfl
-
 theorem transEquiv_algebraMap (S : (W⁄K).Point) (h : (W⁄K).CoordinateRing) :
     transEquiv W K S (algebraMap _ _ h) =
       pointHom (genericPoint W K + Point.baseChange K _ S) (genericPoint_add_baseChange_ne_zero W K S) h :=
@@ -639,8 +636,6 @@ theorem negEquiv_genericY :
   rw [negEquiv_apply, genericY, negPull_algebraMap, pointHom_mk_Y]
   simp only [genericPoint, Point.neg_some, Point.yCoord_some]
   rfl
-
-theorem negEquiv_symm : (negEquiv W K).symm = negEquiv W K := rfl
 
 def MulGood (n : ℤ) : Prop :=
   n • genericPoint W K ≠ 0 ∧
@@ -825,11 +820,6 @@ theorem Cong.rfl {a : L} : v.Cong a a := Cong.refl a
 @[symm] theorem Cong.symm {a b : L} (h : v.Cong a b) : v.Cong b a := by
   rw [Cong, ← Valuation.map_neg, neg_sub]; exact h
 
-theorem Cong.trans {a b c : L} (h₁ : v.Cong a b) (h₂ : v.Cong b c) : v.Cong a c := by
-  have : a - c = (a - b) + (b - c) := by ring
-  rw [Cong, this]
-  exact (v.map_add _ _).trans_lt (max_lt h₁ h₂)
-
 theorem Cong.add {a b a' b' : L} (h₁ : v.Cong a a') (h₂ : v.Cong b b') : v.Cong (a + b) (a' + b') := by
   have : a + b - (a' + b') = (a - a') + (b - b') := by ring
   rw [Cong, this]
@@ -872,17 +862,6 @@ theorem Cong.eq_of_eq_one {a a' : L} (h : v.Cong a a') (ha' : v a' = 1) : v a = 
   rw [this, Valuation.map_add_eq_of_lt_left]
   · exact ha'
   · rw [ha']; exact h
-
-theorem Cong.lt_one_iff {a a' : L} (h : v.Cong a a') : v a < 1 ↔ v a' < 1 := by
-  constructor
-  · intro ha
-    have : a' = a - (a - a') := by ring
-    rw [this]
-    exact (v.map_sub _ _).trans_lt (max_lt ha h)
-  · intro ha'
-    have : a = (a - a') + a' := by ring
-    rw [this]
-    exact (v.map_add _ _).trans_lt (max_lt h ha')
 
 theorem cong_zero_iff {a : L} : v.Cong a 0 ↔ v a < 1 := by rw [Cong, sub_zero]
 

@@ -404,10 +404,6 @@ variable {S O V : Type*} [CommRing S] [CommRing O] [AddCommGroup V] [Module O V]
 def Φ (c : ι → S) : V := ∑ i, bs (c i) • σ i
 
 omit [DecidableEq ι] in
-theorem Φ_add (a b : ι → S) : Φ bs σ (a + b) = Φ bs σ a + Φ bs σ b := by
-  simp only [Φ, Pi.add_apply, map_add, add_smul, Finset.sum_add_distrib]
-
-omit [DecidableEq ι] in
 theorem Φ_smul (r : S) (a : ι → S) : Φ bs σ (r • a) = bs r • Φ bs σ a := by
   simp only [Φ, Pi.smul_apply, smul_eq_mul, map_mul, Finset.smul_sum, smul_smul]
 
@@ -1738,45 +1734,11 @@ variable {S O V : Type*} [CommRing S] [CommRing O] [AddCommGroup V] [Module O V]
   (bs : S →+* O) {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : ι → V)
 
 open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (Φ)
-omit [DecidableEq ι] in
-theorem Φ_add (a b : ι → S) : Φ bs σ (a + b) = Φ bs σ a + Φ bs σ b := by
-  simp only [Φ, Pi.add_apply, map_add, add_smul, Finset.sum_add_distrib]
-
 variable (hσ : Function.Bijective (Φ bs σ))
 
 open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (map_Φ mat Φ_mat)
-omit [DecidableEq ι] in
-theorem mat_comp (U U' : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : ∀ (r : S) (v : V), U (bs r • v) = bs r • U v) :
-    mat bs σ hσ (U ∘ U') = mat bs σ hσ U * mat bs σ hσ U' := by
-  funext y x
-  have h1 : Φ bs σ (fun y => mat bs σ hσ (U ∘ U') y x) = U (U' (σ x)) := Φ_mat bs σ hσ (U ∘ U') x
-  have h2 : U (U' (σ x)) = Φ bs σ ((mat bs σ hσ U).mulVec fun z => mat bs σ hσ U' z x) := by
-    rw [← Φ_mat bs σ hσ U' x]
-    exact map_Φ bs σ U hUa hUs (mat bs σ hσ U) (fun z => (Φ_mat bs σ hσ U z).symm) _
-  have := congrFun (hσ.1 (h1.trans h2)) y
-  rw [this]
-  simp only [Matrix.mulVec, dotProduct, Matrix.mul_apply]
-
 open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (Φ_single)
-theorem mat_id : mat bs σ hσ id = 1 := by
-  funext y x
-  have h1 : Φ bs σ (fun y => mat bs σ hσ id y x) = σ x := Φ_mat bs σ hσ id x
-  have h2 : Φ bs σ (fun y => (1 : Matrix ι ι S) y x) = σ x := by
-    simp only [Matrix.one_apply]
-    rw [Φ_single, map_one, one_smul]
-  exact congrFun (hσ.1 (h1.trans h2.symm)) y
-
 open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (Φ_smul)
-omit [DecidableEq ι] in
-
-theorem mat_smul (U : V → V) (c : S) : mat bs σ hσ (fun v => bs c • U v) = c • mat bs σ hσ U := by
-  funext y x
-  have h1 := Φ_mat bs σ hσ (fun v => bs c • U v) x
-  have h2 : Φ bs σ (fun y => (c • mat bs σ hσ U) y x) = bs c • U (σ x) := by
-    rw [← Φ_mat bs σ hσ U x, ← Φ_smul]
-    rfl
-  exact congrFun (hσ.1 (h1.trans h2.symm)) y
-
 omit hσ [DecidableEq ι] in
 
 theorem Φ_mulVec (M : Matrix ι ι S) (c : ι → S) : Φ bs σ (M.mulVec c) = ∑ j, bs (c j) • Φ bs σ (fun i => M i j) := by

@@ -152,10 +152,6 @@ noncomputable def rho : Hom (OZ π Z₀) (IdealSubschemeStructureModule π Z₀ 
     rw [CommRingCat.comp_apply, CommRingCat.comp_apply] at this
     exact this
 
-theorem rho_app (U : V.Opens) (x : Γ(ZZ Z₀, ι Z₀ ⁻¹ᵁ U)) :
-    (rho π Z₀ I).app U (show (OZ π Z₀).obj U from x) =
-      (show (IdealSubschemeStructureModule π Z₀ I).obj U from I.subschemeι.app (ι Z₀ ⁻¹ᵁ U) x) := rfl
-
 noncomputable abbrev KI : OModulePresheaf π := ker (rho π Z₀ I)
 
 noncomputable def sesI : AffSES (KI π Z₀ I) (OZ π Z₀) (IdealSubschemeStructureModule π Z₀ I) where
@@ -187,9 +183,6 @@ noncomputable def kappa (U : V.affineOpens) :
       show (ι Z₀).appLE U.1 (ι Z₀ ⁻¹ᵁ U.1) le_rfl a * (show Γ(ZZ Z₀, ι Z₀ ⁻¹ᵁ U.1) from x.1) =
         (ι Z₀).app U.1 a * (show Γ(ZZ Z₀, ι Z₀ ⁻¹ᵁ U.1) from x.1)
       rw [appLE_rfl_apply] }
-
-theorem kappa_coe (U : V.affineOpens) (x : (KI π Z₀ I).obj U.1) :
-    ((kappa π Z₀ I U x : ↥(I.ideal (W Z₀ U))) : Γ(ZZ Z₀, ι Z₀ ⁻¹ᵁ U.1)) = (show (OZ π Z₀).obj U.1 from x.1) := rfl
 
 theorem kappa_symm_coe (U : V.affineOpens) (y : ↥(I.ideal (W Z₀ U))) :
     (((kappa π Z₀ I U).symm y : (KI π Z₀ I).obj U.1).1 : Γ(ZZ Z₀, ι Z₀ ⁻¹ᵁ U.1)) = y.1 := rfl
@@ -957,9 +950,6 @@ def cmpHom : AffHom ((ofModules π M).twist N) (ofModules π (M ⊗ N)) where
         ((Scheme.TwoAffineOpenCover.algebraOfHom π U.1).algebraMap r) t }
   app_smul U a t := map_smul (cmp M N U.1) a t
   naturality h := LinearMap.ext fun t => cmp_res π M N h t
-
-theorem cmpHom_app (U : V.affineOpens) (t : ((ofModules π M).twist N).obj U.1) :
-    (cmpHom π M N).app U t = cmp M N U.1 t := rfl
 
 theorem cmpHom_bijective (hM : (ofModules π M).IsQuasicoherent) (hN : (ofModules π N).IsQuasicoherent)
     (U : V.affineOpens) : Function.Bijective ((cmpHom π M N).app U) :=

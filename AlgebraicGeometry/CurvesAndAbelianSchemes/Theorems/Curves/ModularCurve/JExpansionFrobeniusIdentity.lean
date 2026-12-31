@@ -35,8 +35,6 @@ def laurentMap (f : R →+* S) : LaurentSeries R →+* LaurentSeries S where
     rw [HahnSeries.coeff_add, HahnSeries.coeff_add, map_add]
     rfl
 
-theorem laurentMap_apply (f : R →+* S) (x : LaurentSeries R) : laurentMap f x = x.map f := rfl
-
 @[scoped simp]
 theorem laurentMap_coeff (f : R →+* S) (x : LaurentSeries R) (k : ℤ) :
     (laurentMap f x).coeff k = f (x.coeff k) := rfl

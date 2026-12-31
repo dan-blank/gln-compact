@@ -78,24 +78,4 @@ theorem exists_sections_isRegularSystemOfParameters_containing_coords (hU : IsAf
       (fun j hj => (germ_mem_maximalIdeal_iff hU x hx (c.coord j)).mpr (hJ₀ j hj))
   exact ⟨d, f, h2, h3, h4⟩
 
-theorem exists_sections_isRegularSystemOfParameters_containing_coords_germ
-    (hU : IsAffineOpen U) (c : EtaleChart p U m) (x : X) (hx : x ∈ U) (J₀ : Finset (Fin m))
-    (hJ₀ : ∀ j ∈ J₀, X.presheaf.germ U x hx (c.coord j) ∈
-      IsLocalRing.maximalIdeal (X.presheaf.stalk x)) :
-    ∃ (n : ℕ) (f : Fin n → Γ(X, U)),
-      (∀ j ∈ J₀, ∃ i, f i = c.coord j) ∧
-      IsRegularSystemOfParameters (X.presheaf.stalk x) n
-        (fun i => X.presheaf.germ U x hx (f i)) :=
-  exists_sections_isRegularSystemOfParameters_containing_coords hU c x hx J₀
-    (fun j hj => (germ_mem_maximalIdeal_iff hU x hx (c.coord j)).mp (hJ₀ j hj))
-
-theorem exists_sections_isRegularSystemOfParameters (hU : IsAffineOpen U)
-    (c : EtaleChart p U m) (x : X) (hx : x ∈ U) :
-    ∃ (n : ℕ) (f : Fin n → Γ(X, U)),
-      IsRegularSystemOfParameters (X.presheaf.stalk x) n
-        (fun i => X.presheaf.germ U x hx (f i)) := by
-  obtain ⟨n, f, -, hf⟩ :=
-    exists_sections_isRegularSystemOfParameters_containing_coords hU c x hx ∅ (by simp)
-  exact ⟨n, f, hf⟩
-
 end Hironaka

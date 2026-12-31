@@ -21,13 +21,8 @@ p2m_open "AlgebraicCurve.Place"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
   _root_.AlgebraicCurve.Place.ord_nonneg_of_mem' v hf
-p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
 private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
     f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg' v hf h
-p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
-theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
 end Place
 end AlgebraicCurve
 
@@ -43,9 +38,6 @@ theorem Divisor.degree_eq_sum_support (D : Divisor K F) :
   rfl
 variable {D : Divisor K F}
 open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (lSpace_eq_bot_of_degree_neg)
-theorem ell_eq_zero_of_degree_neg [IsCurveOver K F] (hD : Divisor.degree D < 0) :
-    ell D = 0 := by
-  rw [ell, lSpace_eq_bot_of_degree_neg hD, finrank_bot]
 end AlgebraicCurve
 
 set_option autoImplicit false
@@ -156,7 +148,6 @@ private theorem _root_.AlgebraicCurve.RiemannGenusReachedAt.eq_of_ge [IsCurveOve
   exact le_antisymm (h.isMax D) (h.eq ▸ hge)
 
 end RiemannGenusReachedAt
-p2m_export "AlgebraicCurve" "RiemannGenusReachedAt.eq_of_ge"
 end AlgebraicCurve
 
 end
@@ -245,12 +236,6 @@ structure PoleDivisorPackage (K F : Type*) [Field K] [Field F] [Algebra K F] whe
 
   lin_indep : LinearIndependent K (fun p : ℕ × Fin n => x ^ p.1 * u p.2)
 
-namespace PoleDivisorPackage
-
-variable (P : PoleDivisorPackage K F)
-
-end PoleDivisorPackage
-
 end AlgebraicCurve
 
 end
@@ -279,9 +264,4 @@ theorem _root_.AlgebraicCurve.exists_genus_riemannIndex_of_stichtenothGenusExist
   AlgebraicCurve.exists_genus_riemannIndex_of_stichtenothGenusExists₂ (K := K) (F := F) (h := h)
 end S_AlgebraicCurve_exists_genus_riemannIndex_of_stichtenothGenusExists
 end FermatProofs
-end
-section
-
-namespace AlgebraicCurve
-end AlgebraicCurve
 end

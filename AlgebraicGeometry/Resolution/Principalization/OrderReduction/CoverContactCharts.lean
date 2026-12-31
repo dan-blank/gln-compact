@@ -55,44 +55,6 @@ def EtaleChart.comapEtale {k : Type u} [Field k] {X Y : Scheme.{u}}
     {U : Y.Opens} {n : ℕ} (c : EtaleChart q U n) :
     (EtaleChart.comapEtale g c).map = morphismRestrict g U ≫ c.map := rfl
 
-def pushIdeal {X Y : Scheme.{u}} (f : X ⟶ Y) (I : X.IdealSheafData) : Y.IdealSheafData :=
-  sSup {J : Y.IdealSheafData | J.comap f ≤ I}
-
-private theorem pushIdeal_eq_imageIdeal {X Y : Scheme.{u}} (f : X ⟶ Y) (I : X.IdealSheafData) :
-    pushIdeal f I = imageIdeal f I :=
-  le_antisymm (sSup_le fun _ hJ => Scheme.IdealSheafData.le_map_iff_comap_le.mpr hJ)
-    (le_sSup (Scheme.IdealSheafData.comap_map_le I f))
-
-theorem coverContact_eq_iInf (T : MarkedTriple.{u}) (hv : T.Valid) :
-    MaxContactStep.coverContact T hv =
-      ⨅ i : (MaxContactStep.coverData T hv).idx,
-        pushIdeal (StarCover.starι T hv i) ((MaxContactStep.coverData T hv).localIdeal i) := by
-  have h : ∀ i : (MaxContactStep.coverData T hv).idx,
-      imageIdeal ((MaxContactStep.coverData T hv).ι i)
-          ((MaxContactStep.coverData T hv).localIdeal i) =
-        pushIdeal (StarCover.starι T hv i)
-          ((MaxContactStep.coverData T hv).localIdeal i) :=
-    fun _ => (pushIdeal_eq_imageIdeal _ _).symm
-  show (MaxContactStep.coverData T hv).glueIdeal = _
-  unfold MaxContactBody.CoverData.glueIdeal
-  exact iInf_congr h
-
-theorem coverContact_le_pushIdeal (T : MarkedTriple.{u}) (hv : T.Valid)
-    (i : (MaxContactStep.coverData T hv).idx) :
-    MaxContactStep.coverContact T hv ≤
-      pushIdeal (StarCover.starι T hv i) ((MaxContactStep.coverData T hv).localIdeal i) := by
-  refine le_trans (le_of_eq (coverContact_eq_iInf T hv)) ?_
-  exact iInf_le (fun j : (MaxContactStep.coverData T hv).idx =>
-    pushIdeal (StarCover.starι T hv j) ((MaxContactStep.coverData T hv).localIdeal j)) i
-
-theorem comap_coverContact_le (T : MarkedTriple.{u}) (hv : T.Valid)
-    (i : (MaxContactStep.coverData T hv).idx) :
-    (MaxContactStep.coverContact T hv).comap (StarCover.starι T hv i) ≤
-      (MaxContactStep.coverData T hv).localIdeal i :=
-  le_trans (Scheme.IdealSheafData.comap_mono _
-      ((coverContact_le_pushIdeal T hv i).trans_eq (pushIdeal_eq_imageIdeal _ _)))
-    (Scheme.IdealSheafData.comap_map_le _ _)
-
 private theorem range_opens_ι_subset {X : Scheme.{u}} (U : X.Opens) :
     Set.range U.ι.base ⊆ (U : Set ↥X) :=
   (Scheme.Opens.range_ι U).subset

@@ -65,9 +65,6 @@ def homogeneousComponentFracHom (i : Fin (n + 1)) (d : ℕ) :
   map_zero' := by simp only [comp_zero, frac_zero]
   map_add' p q := by simp only [comp_add, frac_add]
 
-theorem homogeneousComponentFracHom_apply (i : Fin (n + 1)) (d : ℕ) (p : MvPolynomial (Fin (n + 1)) A) :
-    homogeneousComponentFracHom (A := A) i d p = frac i d (comp d p) := rfl
-
 end ChartIdeal
 
 section Sat
@@ -75,11 +72,6 @@ section Sat
 variable {A : Type} [CommRing A] {n : ℕ}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
-
-theorem frac_congr (i : Fin (n + 1)) {d d' : ℕ} (h : d = d') (F : ↥(𝒜 d)) (F' : ↥(𝒜 d'))
-    (hF : (F : MvPolynomial (Fin (n + 1)) A) = F') : frac i d F = frac i d' F' := by
-  subst h
-  rw [Subtype.ext hF]
 
 theorem frac_X_pow (i : Fin (n + 1)) (N : ℕ) : frac i N (xpow (A := A) i N) = 1 := by
   apply HomogeneousLocalization.val_injective

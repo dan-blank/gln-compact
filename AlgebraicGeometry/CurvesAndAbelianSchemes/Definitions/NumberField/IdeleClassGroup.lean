@@ -8,18 +8,6 @@ namespace HerbrandQuotientTheory
 
 noncomputable section
 
-section Carrier
-
-variable (R F : Type*) [CommRing R] [IsDedekindDomain R] [Field F]
-  [Algebra R F] [IsFractionRing R F]
-
-def principalIdeles : Subgroup (AdeleRing R F)ˣ :=
-  (Units.map (algebraMap F (AdeleRing R F) : F →* AdeleRing R F)).range
-
-abbrev IdeleClassGroup := (AdeleRing R F)ˣ ⧸ principalIdeles R F
-
-end Carrier
-
 section Descent
 
 variable (R E F : Type*) [CommRing R] [IsDedekindDomain R] [Field E] [Field F]

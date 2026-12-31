@@ -123,9 +123,6 @@ theorem BlowupData.toMarkedData_toBlowupData :
 theorem BlowupData.toMarkedData_length :
     (d.toMarkedData p I m E h).length = d.length := rfl
 
-theorem BlowupData.toMarkedData_obj (i : ℕ) :
-    (d.toMarkedData p I m E h).obj i = d.obj i := rfl
-
 @[simp]
 theorem BlowupData.toMarkedData_center (i : ℕ) :
     (d.toMarkedData p I m E h).center i = d.center i := rfl
@@ -247,32 +244,6 @@ theorem BlowupData.eq_of_pow_exceptionalIdeal_mul_eq_mul {X : Scheme.{u}} (d : B
   eq_of_isEffectiveCartier_pow_mul_eq_mul
     (isEffectiveCartier_exceptionalIdeal (d.isBlowup i hi)) m h
 
-theorem exists_pow_mul_eq_mul_pow {Y : Scheme.{u}} (F M N : Y.IdealSheafData) (m s e : ℕ)
-    (hme : m ≤ e + s) (h : F ^ e * M = N) :
-    ∃ C : Y.IdealSheafData, F ^ m * C = N * F ^ s := by
-  refine ⟨M * F ^ (e + s - m), ?_⟩
-  have hexp : m + (e + s - m) = e + s := by omega
-  rw [← mul_assoc, mul_comm (F ^ m) M, mul_assoc, ← pow_add, hexp, pow_add, ← mul_assoc,
-    mul_comm M (F ^ e), h]
-
-theorem exists_pow_mul_eq_comap_mul_pow {X' X : Scheme.{u}} (π : X' ⟶ X)
-    (Z Mon : X.IdealSheafData) (M : X'.IdealSheafData) (m s e : ℕ) (hme : m ≤ e + s)
-    (h : exceptionalIdeal π Z ^ e * M = Mon.comap π) :
-    ∃ C : X'.IdealSheafData,
-      exceptionalIdeal π Z ^ m * C = Mon.comap π * exceptionalIdeal π Z ^ s :=
-  exists_pow_mul_eq_mul_pow (exceptionalIdeal π Z) M (Mon.comap π) m s e hme h
-
-theorem eq_mul_of_pow_mul_eq_of_pow_mul_eq {X' X : Scheme.{u}} (π : X' ⟶ X)
-    (Z Mon A B : X.IdealSheafData) (m s : ℕ) (A' B' C : X'.IdealSheafData)
-    (hF : IsEffectiveCartier (exceptionalIdeal π Z))
-    (hB : B = Mon * A)
-    (hB' : exceptionalIdeal π Z ^ m * B' = B.comap π)
-    (hA' : exceptionalIdeal π Z ^ s * A' = A.comap π)
-    (hC : exceptionalIdeal π Z ^ m * C = Mon.comap π * exceptionalIdeal π Z ^ s) :
-    B' = C * A' := by
-  refine eq_of_isEffectiveCartier_pow_mul_eq_mul hF m ?_
-  rw [hB', hB, Scheme.IdealSheafData.comap_mul_res, ← mul_assoc, hC, mul_assoc, hA']
-
 namespace MarkedBlowupData
 
 theorem proj_eq_toBlowupData_proj {k : Type u} [Field k] {X : Scheme.{u}}
@@ -376,12 +347,6 @@ theorem ofMarkedSeq_bdry {k : Type u} [Field k] {X : Scheme.{u}}
     (i : ℕ) (hi : i ≤ s.toBlowupSeq.length) :
     (MarkedBlowupData.ofMarkedSeq s).toBlowupData.bdry E i = s.boundary i :=
   (MarkedBlowupData.ofMarkedSeq s).bdry_eq_boundary i hi
-
-theorem ofMarkedSeq_isMarked {k : Type u} [Field k] {X : Scheme.{u}}
-    {p : X ⟶ Spec (CommRingCat.of k)} {I : X.IdealSheafData} {m : ℕ}
-    {E : List X.IdealSheafData} (s : MarkedBlowupSeq p I m E) :
-    (MarkedBlowupData.ofMarkedSeq s).toBlowupData.IsMarked p I m E :=
-  (MarkedBlowupData.ofMarkedSeq s).isMarked_self
 
 end MarkedBlowupData
 

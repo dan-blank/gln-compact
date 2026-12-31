@@ -17,10 +17,6 @@ abbrev archMatrixPiEquiv :
       Matrix (Fin 2) (Fin 2) w.Completion :=
   Matrix.piRingEquiv (β := fun w : InfinitePlace F => w.Completion)
 
-theorem archMatrixPiEquiv_apply (m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F))
-    (w : InfinitePlace F) (i j : Fin 2) :
-    archMatrixPiEquiv F m w i j = m i j w := rfl
-
 def archMatrixUpdate (w : InfinitePlace F) (m : Matrix (Fin 2) (Fin 2) w.Completion) :
     Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F) :=
   (archMatrixPiEquiv F).symm (Function.update 1 w m)

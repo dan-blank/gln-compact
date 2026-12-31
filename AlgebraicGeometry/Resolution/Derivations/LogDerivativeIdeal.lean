@@ -43,14 +43,6 @@ theorem mem_tangentDerivations_span_singleton (x : S) (D : Derivation k S S) :
     subst hg
     exact hD
 
-theorem tangentDerivations_top :
-    tangentDerivations k (⊤ : Ideal S) = (⊤ : Submodule S (Derivation k S S)) := by
-  refine eq_top_iff.mpr ?_
-  intro D _
-  rw [mem_tangentDerivations]
-  intro x _
-  exact Submodule.mem_top
-
 def logDerivIdeal (P J : Ideal S) : Ideal S :=
   J ⊔ Ideal.span {x : S | ∃ D ∈ tangentDerivations k P, ∃ y ∈ J, D y = x}
 
@@ -106,31 +98,6 @@ theorem logDerivIdeal_top_base (J : Ideal S) :
   intro y _
   exact Submodule.mem_top
 
-theorem logDerivIdeal_top (P : Ideal S) : logDerivIdeal k P (⊤ : Ideal S) = ⊤ :=
-  eq_top_iff.mpr (le_logDerivIdeal k P ⊤)
-
-theorem logDerivIdeal_bot (P : Ideal S) : logDerivIdeal k P (⊥ : Ideal S) = ⊥ := by
-  refine le_antisymm ?_ bot_le
-  rw [logDerivIdeal_le_iff]
-  refine ⟨le_rfl, fun D _ x hx => ?_⟩
-  rw [Ideal.mem_bot] at hx
-  subst hx
-  simp
-
-theorem logDerivIdeal_sup (P I J : Ideal S) :
-    logDerivIdeal k P (I ⊔ J) = logDerivIdeal k P I ⊔ logDerivIdeal k P J := by
-  refine le_antisymm ?_ ?_
-  · rw [logDerivIdeal_le_iff]
-    refine ⟨sup_le (le_sup_of_le_left (le_logDerivIdeal k P I))
-      (le_sup_of_le_right (le_logDerivIdeal k P J)), ?_⟩
-    intro D hD x hx
-    obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hx
-    have h1 : D a ∈ logDerivIdeal k P I := derivation_apply_mem_logDerivIdeal k P I D hD ha
-    have h2 : D b ∈ logDerivIdeal k P J := derivation_apply_mem_logDerivIdeal k P J D hD hb
-    have h3 := Submodule.add_mem_sup h1 h2
-    simpa using h3
-  · exact sup_le (logDerivIdeal_mono k P le_sup_left) (logDerivIdeal_mono k P le_sup_right)
-
 theorem logDerivIdeal_iSup_le {ι : Sort*} (P : Ideal S) (J : ι → Ideal S) :
     logDerivIdeal k P (⨆ i, J i) ≤ ⨆ i, logDerivIdeal k P (J i) := by
   rw [logDerivIdeal_le_iff]
@@ -145,32 +112,6 @@ theorem logDerivIdeal_iSup_le {ι : Sort*} (P : Ideal S) (J : ι → Ideal S) :
   · intro a b ha hb
     simpa only [map_add] using Submodule.add_mem (⨆ i, logDerivIdeal k P (J i)) ha hb
 
-theorem mul_derivIdeal_le_logDerivIdeal (P J : Ideal S) :
-    P * derivIdeal k J ≤ logDerivIdeal k P J := by
-  refine Ideal.mul_le.mpr ?_
-  intro p hp d hd
-  have hdef : derivIdeal k J
-      = J ⊔ Ideal.span {x : S | ∃ D : Derivation k S S, ∃ y ∈ J, D y = x} := rfl
-  rw [hdef] at hd
-  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hd
-  clear hd hdef
-  rw [mul_add]
-  refine Ideal.add_mem _ (le_logDerivIdeal k P J (Ideal.mul_mem_left J p ha)) ?_
-  clear ha
-  induction hb using Submodule.span_induction with
-  | mem x hx =>
-      obtain ⟨D, y, hy, rfl⟩ := hx
-      have h2 := derivation_apply_mem_logDerivIdeal k P J (p • D)
-        (smul_mem_tangentDerivations k P hp D) hy
-      simpa [smul_eq_mul] using h2
-  | zero => simp
-  | add x y _ _ ihx ihy =>
-      rw [mul_add]
-      exact Ideal.add_mem _ ihx ihy
-  | smul c x _ ihx =>
-      rw [smul_eq_mul, ← mul_assoc, mul_comm p c, mul_assoc]
-      exact Ideal.mul_mem_left _ c ihx
-
 def logDerivIdealIter (P : Ideal S) : ℕ → Ideal S → Ideal S
   | 0, J => J
   | r + 1, J => logDerivIdeal k P (logDerivIdealIter P r J)
@@ -179,9 +120,6 @@ theorem logDerivIdealIter_zero (P J : Ideal S) : logDerivIdealIter k P 0 J = J :
 
 theorem logDerivIdealIter_succ (P : Ideal S) (r : ℕ) (J : Ideal S) :
     logDerivIdealIter k P (r + 1) J = logDerivIdeal k P (logDerivIdealIter k P r J) := rfl
-
-theorem logDerivIdealIter_one (P J : Ideal S) :
-    logDerivIdealIter k P 1 J = logDerivIdeal k P J := rfl
 
 theorem logDerivIdealIter_add (P : Ideal S) (r s : ℕ) (J : Ideal S) :
     logDerivIdealIter k P (r + s) J =
@@ -216,25 +154,12 @@ theorem logDerivIdealIter_le_of_le (P : Ideal S) {r r' : ℕ} (h : r ≤ r') (J 
   rw [Nat.add_comm r d, logDerivIdealIter_add]
   exact le_logDerivIdealIter k P d _
 
-theorem logDerivIdealIter_le_succ (P : Ideal S) (r : ℕ) (J : Ideal S) :
-    logDerivIdealIter k P r J ≤ logDerivIdealIter k P (r + 1) J := by
-  rw [logDerivIdealIter_succ]
-  exact le_logDerivIdeal k P _
-
 theorem logDerivIdealIter_top_base (r : ℕ) (J : Ideal S) :
     logDerivIdealIter k (⊤ : Ideal S) r J = derivIdealIter k r J := by
   induction r with
   | zero => rw [logDerivIdealIter_zero, derivIdealIter_zero]
   | succ r ih =>
       rw [logDerivIdealIter_succ, derivIdealIter_succ, ih, logDerivIdeal_top_base]
-
-theorem logDerivIdealIter_le_derivIdealIter (P : Ideal S) (r : ℕ) (J : Ideal S) :
-    logDerivIdealIter k P r J ≤ derivIdealIter k r J := by
-  induction r with
-  | zero => rw [logDerivIdealIter_zero, derivIdealIter_zero]
-  | succ r ih =>
-      rw [logDerivIdealIter_succ, derivIdealIter_succ]
-      exact (logDerivIdeal_le_derivIdeal k P _).trans (derivIdeal_mono k ih)
 
 theorem logDerivIdealIter_iSup_le {ι : Sort*} (P : Ideal S) (r : ℕ) (J : ι → Ideal S) :
     logDerivIdealIter k P r (⨆ i, J i) ≤ ⨆ i, logDerivIdealIter k P r (J i) := by

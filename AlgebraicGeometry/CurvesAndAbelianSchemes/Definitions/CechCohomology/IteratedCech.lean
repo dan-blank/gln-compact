@@ -18,9 +18,6 @@ def restr (W : Z.Opens) : Z.OrderedOpenFamily where
   ι := 𝔅.ι
   U j := 𝔅.U j ⊓ W
 
-theorem restr_ι (W : Z.Opens) : (𝔅.restr W).ι = 𝔅.ι := rfl
-theorem restr_U (W : Z.Opens) (j : 𝔅.ι) : (𝔅.restr W).U j = 𝔅.U j ⊓ W := rfl
-
 theorem restr_inter_mono {W W' : Z.Opens} (h : W ≤ W') {q : ℕ} (t : 𝔅.Idx q) :
     (𝔅.restr W).inter (show (𝔅.restr W).Idx q from t) ≤ (𝔅.restr W').inter (show (𝔅.restr W').Idx q from t) :=
   le_iInf fun j => (iInf_le _ j).trans (inf_le_inf_left _ h)
@@ -329,11 +326,6 @@ end IterCech
         · have h2 : Fintype.card 𝔅.ι ≤ pq.1.2 := by have := pq.2; omega
           have := (𝔅.restr (ℭ.inter K)).isEmpty_idx_of_card_le (p := pq.1.2) h2; infer_instance
       exact Subsingleton.elim _ _
-
-theorem iterCech_C (r m : ℕ) : (F.iterCech 𝔄 𝔅 ℭ).C r m = IterCech.C F 𝔄 𝔅 ℭ r m := rfl
-theorem iterCech_horizontalDifferential (r m : ℕ) : (F.iterCech 𝔄 𝔅 ℭ).dH r m = IterCech.dH F 𝔄 𝔅 ℭ r m := rfl
-theorem iterCech_verticalDifferential (r m : ℕ) : (F.iterCech 𝔄 𝔅 ℭ).dV r m = IterCech.dV F 𝔄 𝔅 ℭ r m := rfl
-theorem iterCech_N : (F.iterCech 𝔄 𝔅 ℭ).N = Fintype.card 𝔄.ι + Fintype.card 𝔅.ι + Fintype.card ℭ.ι := rfl
 
 end OModulePresheaf
 

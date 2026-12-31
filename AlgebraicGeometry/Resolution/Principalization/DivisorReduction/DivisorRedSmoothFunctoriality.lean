@@ -26,31 +26,6 @@ theorem smooth_of_isPullback (X Y S S' : Scheme.{u}) (σ : S ⟶ X) (σ' : S' �
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := @AlgebraicGeometry.Smooth) hpb hφ
 
-theorem comap_ne_top_of_surjective_morphism (X Y : Scheme.{u}) (h : Y ⟶ X)
-    [AlgebraicGeometry.Surjective h] (Z : X.IdealSheafData) (hZ : Z ≠ ⊤) : Z.comap h ≠ ⊤ := by
-  intro hc
-  have hsupp : ((Z.comap h).support : Set Y) = ∅ :=
-    (AlgebraicGeometry.Scheme.IdealSheafData.eq_top_iff_support_eq_empty (Z.comap h)).1 hc
-  have hne : ((Z.support : Set X)).Nonempty :=
-    Set.nonempty_iff_ne_empty.2 fun he =>
-      hZ ((AlgebraicGeometry.Scheme.IdealSheafData.eq_top_iff_support_eq_empty Z).2 he)
-  obtain ⟨x, hx⟩ := hne
-  obtain ⟨y, rfl⟩ := AlgebraicGeometry.Surjective.surj (f := h) x
-  have hy0 : y ∉ ((Z.comap h).support : Set Y) := by
-    rw [hsupp]
-    simp
-  have hy : Hironaka.stalkIdeal (Z.comap h) y = ⊤ := by
-    by_contra hcon
-    exact hy0 ((Hironaka.mem_support_iff_stalkIdeal_ne_top _ _).2 hcon)
-  rw [Hironaka.stalkIdeal_comap] at hy
-  have hxne : Hironaka.stalkIdeal Z (h.base y) ≠ ⊤ :=
-    (Hironaka.mem_support_iff_stalkIdeal_ne_top _ _).1 hx
-  have hle := IsLocalRing.le_maximalIdeal hxne
-  have hsub := (Ideal.map_mono (f := (h.stalkMap y).hom) hle).trans
-    (IsLocalRing.map_maximalIdeal_le (h.stalkMap y).hom)
-  rw [hy] at hsub
-  exact (IsLocalRing.maximalIdeal.isMaximal _).ne_top (top_le_iff.1 hsub)
-
 theorem coSupport_comap_of_smooth (T : MarkedTriple.{u}) (hV : T.Valid) (Y : Scheme.{u})
     (q : Y ⟶ Spec (CommRingCat.of T.base)) (h : Y ⟶ T.scheme) [AlgebraicGeometry.Smooth h]
     (_hq : h ≫ T.structMap = q) (m : ℕ) :

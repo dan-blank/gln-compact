@@ -145,10 +145,6 @@ noncomputable def IsUniversal.representableBy (hU : Duniv.IsUniversal) :
       ((Duniv.pullbackAlong_heq (φ ≫ ψ) rfl (Category.assoc _ _ _)).trans
         (heq_of_eq (Duniv.pullbackAlong_comp ψ rfl φ rfl).symm))
 
-lemma IsUniversal.representableBy_homEquiv_apply (hU : Duniv.IsUniversal) {T : Scheme.{u}}
-    (φ : T ⟶ Y) :
-    hU.representableBy.homEquiv φ = ⟨φ ≫ y, Duniv.pullbackAlong φ rfl⟩ := rfl
-
 theorem isUniversal_of_representableBy (e : (RelEffCartierDiv.functor f r).RepresentableBy Y) :
     (e.homEquiv (𝟙 Y)).2.IsUniversal := by
   intro T g D

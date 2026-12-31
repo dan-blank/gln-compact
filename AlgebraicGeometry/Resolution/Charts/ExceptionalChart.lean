@@ -313,28 +313,6 @@ theorem excRingEquiv_mk_coord (hU : IsAffineOpen U) (Z : X.IdealSheafData)
   rw [RingEquiv.symm_apply_apply, excRingEquiv_symm_apply]
   exact (excToQuot_X hU Z hZ B hs ⟨i, Finset.mem_erase.mpr ⟨his, hi⟩⟩).symm
 
-theorem excRingEquiv_mk_coord_self (hU : IsAffineOpen U) (Z : X.IdealSheafData)
-    (hZ : restrictIdeal Z U = c.coordIdeal S) (B : BlowupChart π c S s) (hs : s ∈ S)
-    (hB : IsPullback B.chart.map (π.resLE U B.domain B.domain_le) (substMap k m S s) c.map) :
-    excRingEquiv hU Z hZ B hs hB
-        ((Ideal.Quotient.mk (Ideal.span {B.chart.coord s})) (B.chart.coord s)) = 0 := by
-  have h : (Ideal.Quotient.mk (Ideal.span {B.chart.coord s})) (B.chart.coord s) = 0 := by
-    rw [Ideal.Quotient.eq_zero_iff_mem]
-    exact Ideal.mem_span_singleton_self _
-  rw [h, map_zero]
-
-theorem excRingEquiv_mk_coord_of_not_mem (hU : IsAffineOpen U) (Z : X.IdealSheafData)
-    (hZ : restrictIdeal Z U = c.coordIdeal S) (B : BlowupChart π c S s) (hs : s ∈ S)
-    (hB : IsPullback B.chart.map (π.resLE U B.domain B.domain_le) (substMap k m S s) c.map)
-    (i : Fin m) (hi : i ∉ S) :
-    excRingEquiv hU Z hZ B hs hB
-        ((Ideal.Quotient.mk (Ideal.span {B.chart.coord s})) (B.chart.coord i)) =
-      MvPolynomial.C ((Ideal.Quotient.mk (Z.ideal ⟨U, hU⟩)) (c.coord i)) := by
-  have h : B.chart.coord i = (π.appLE U B.domain B.domain_le).hom (c.coord i) :=
-    (BlowupChart.appLE_coord_of_not_mem B i hi).symm
-  rw [h]
-  exact excRingEquiv_mk_appLE hU Z hZ B hs hB (c.coord i)
-
 theorem isAffineOpen_stdBlowupChart_domain (hU : IsAffineOpen U) {Z : X.IdealSheafData}
     (hπ : IsBlowup π Z) (hZ : restrictIdeal Z U = c.coordIdeal S) (hs : s ∈ S) :
     IsAffineOpen (stdBlowupChart π c S hπ hZ s hs).domain :=
@@ -371,26 +349,6 @@ theorem stdExcRingEquiv_mk_coord (hU : IsAffineOpen U) {Z : X.IdealSheafData}
       MvPolynomial.X ⟨i, Finset.mem_erase.mpr ⟨his, hi⟩⟩ :=
   excRingEquiv_mk_coord hU Z hZ (stdBlowupChart π c S hπ hZ s hs) hs
     (isPullback_stdBlowupChart π c S hπ hZ s hs) i hi his
-
-theorem stdExcRingEquiv_mk_coord_self (hU : IsAffineOpen U) {Z : X.IdealSheafData}
-    (hπ : IsBlowup π Z) (hZ : restrictIdeal Z U = c.coordIdeal S) (hs : s ∈ S) :
-    stdExcRingEquiv hU hπ hZ hs
-        ((Ideal.Quotient.mk
-            (Ideal.span {(stdBlowupChart π c S hπ hZ s hs).chart.coord s}))
-          ((stdBlowupChart π c S hπ hZ s hs).chart.coord s)) = 0 :=
-  excRingEquiv_mk_coord_self hU Z hZ (stdBlowupChart π c S hπ hZ s hs) hs
-    (isPullback_stdBlowupChart π c S hπ hZ s hs)
-
-theorem stdExcRingEquiv_mk_coord_of_not_mem (hU : IsAffineOpen U) {Z : X.IdealSheafData}
-    (hπ : IsBlowup π Z) (hZ : restrictIdeal Z U = c.coordIdeal S) (hs : s ∈ S)
-    (i : Fin m) (hi : i ∉ S) :
-    stdExcRingEquiv hU hπ hZ hs
-        ((Ideal.Quotient.mk
-            (Ideal.span {(stdBlowupChart π c S hπ hZ s hs).chart.coord s}))
-          ((stdBlowupChart π c S hπ hZ s hs).chart.coord i)) =
-      MvPolynomial.C ((Ideal.Quotient.mk (Z.ideal ⟨U, hU⟩)) (c.coord i)) :=
-  excRingEquiv_mk_coord_of_not_mem hU Z hZ (stdBlowupChart π c S hπ hZ s hs) hs
-    (isPullback_stdBlowupChart π c S hπ hZ s hs) i hi
 
 theorem exceptionalIdeal_ideal_stdBlowupChart_domain (hU : IsAffineOpen U)
     {Z : X.IdealSheafData} (hπ : IsBlowup π Z)

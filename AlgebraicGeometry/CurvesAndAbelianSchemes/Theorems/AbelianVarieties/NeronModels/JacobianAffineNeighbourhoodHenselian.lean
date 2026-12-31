@@ -361,8 +361,6 @@ lemma ιK_mem_O (x : X) (w : X.presheaf.stalk x) : ιK x w ∈ O x := ⟨w, rfl�
 noncomputable def toK (U : X.Opens) {x : X} (hx : x ∈ U) : Γ(X, U) →+* X.functionField :=
   (X.presheaf.germ U (genericPoint X) (genericPoint_mem hx)).hom
 
-lemma toFunctionField_eq_of_mem (U : X.Opens) {x y : X} (hx : x ∈ U) (hy : y ∈ U) : toK U hx = toK U hy := rfl
-
 lemma ιK_germ (U : X.Opens) {x : X} (hx : x ∈ U) (s : Γ(X, U)) :
     ιK x (X.presheaf.germ U x hx s) = toK U hx s := by
   rw [ιK_apply, ← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]

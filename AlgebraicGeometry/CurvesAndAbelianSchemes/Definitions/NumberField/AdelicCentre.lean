@@ -11,11 +11,6 @@ namespace NumberField.AdelicCentre
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-theorem center_eq_range_scalar :
-    Subgroup.center (GL (Fin 2) (AdeleRing R K))
-      = (Matrix.GeneralLinearGroup.scalar (Fin 2) : (AdeleRing R K)ˣ →* _).range :=
-  Matrix.GeneralLinearGroup.center_eq_range_scalar
-
 abbrev AdelicPGL2 : Type _ :=
   GL (Fin 2) (AdeleRing R K) ⧸ Subgroup.center (GL (Fin 2) (AdeleRing R K))
 

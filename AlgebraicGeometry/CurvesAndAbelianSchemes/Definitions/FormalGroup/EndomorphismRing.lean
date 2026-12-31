@@ -955,18 +955,6 @@ theorem toPowerSeries_add [IsComm F] (φ ψ : End F) :
 
 end End
 
-theorem constantCoeff_nthSeries (F : MvFormalGroup g R) (n : ℕ) :
-    ∀ i, (F.nthSeries n i).constantCoeff = 0 := by
-  induction n with
-  | zero =>
-    intro i
-    rw [nthSeries_zero]
-    exact map_zero _
-  | succ n ih =>
-    intro i
-    rw [nthSeries_succ]
-    exact constantCoeff_subst_elim F ih (fun j => constantCoeff_X j) i
-
 def linearPartHom (F : MvFormalGroup g R) [IsComm F] :
     End F →+* Matrix (Fin g) (Fin g) R where
   toFun φ := linearPart (Hom.toPowerSeries φ)

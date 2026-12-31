@@ -105,8 +105,6 @@ variable (U) in
 
 def unitSection : Γ(𝟙_ X.Modules, U) := (1 : Γ(X, U))
 
-lemma unitSection_def : (unitSection U : Γ(𝟙_ X.Modules, U)) = (1 : Γ(X, U)) := rfl
-
 @[simp] lemma map_unitSection {V : X.Opens} (i : V ⟶ U) :
     (𝟙_ X.Modules).presheaf.map i.op (unitSection U) = unitSection V :=
   (X.presheaf.map i.op).hom.map_one
@@ -127,9 +125,6 @@ def tensorPowSection (s : Γ(L, U)) : (n : ℕ) → Γ(L.tensorPow n, U)
 
 lemma tensorPowSection_succ (s : Γ(L, U)) (n : ℕ) :
     tensorPowSection s (n + 1) = tensorSections (L := L.tensorPow n) (M := L) (tensorPowSection s n) s := rfl
-
-lemma tensorPowSection_one (s : Γ(L, U)) :
-    tensorPowSection s 1 = tensorSections (L := 𝟙_ X.Modules) (M := L) (unitSection U) s := rfl
 
 lemma map_tensorPowSection {V : X.Opens} (i : V ⟶ U) (s : Γ(L, U)) (n : ℕ) :
     (L.tensorPow n).presheaf.map i.op (tensorPowSection s n) =

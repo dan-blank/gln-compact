@@ -230,10 +230,6 @@ theorem body_of_coSupport_eq_empty (hinv : IsoInvariance.{u}) (T : MarkedTriple.
   unfold body
   rw [dif_pos hv, if_pos h]
 
-def bodyFun (hinv : IsoInvariance.{u}) :
-    ∀ T : MarkedTriple.{u}, (∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → ℕ → S.Seq) → T.Seq :=
-  fun T rc => body hinv T rc
-
 end MaxContactBody
 
 end Hironaka

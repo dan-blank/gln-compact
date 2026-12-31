@@ -35,20 +35,6 @@ def idealSaturateByPow {A : Type*} [CommRing A] (J : Ideal A) (a : A) : Ideal A 
 theorem mem_idealSaturateByPow_iff {A : Type*} [CommRing A] (J : Ideal A) (a x : A) :
     x ∈ idealSaturateByPow J a ↔ ∃ n : ℕ, a ^ n * x ∈ J := Iff.rfl
 
-theorem le_idealSaturateByPow {A : Type*} [CommRing A] (J : Ideal A) (a : A) :
-    J ≤ idealSaturateByPow J a := by
-  intro x hx
-  refine ⟨0, ?_⟩
-  simpa using hx
-
-theorem mem_of_mul_mem_idealSaturateByPow {A : Type*} [CommRing A] (J : Ideal A) (a x : A)
-    (h : a * x ∈ idealSaturateByPow J a) : x ∈ idealSaturateByPow J a := by
-  obtain ⟨n, hn⟩ := h
-  refine ⟨n + 1, ?_⟩
-  have e : a ^ (n + 1) * x = a ^ n * (a * x) := by ring
-  rw [e]
-  exact hn
-
 private theorem map_idealSaturateByPow_le {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (J : Ideal A) (a : A) :
     (idealSaturateByPow J a).map (algebraMap A B) ≤

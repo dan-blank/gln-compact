@@ -4,22 +4,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
-namespace AlgebraicGeometry.Scheme.Opens
-
-theorem range_ι_eq_univ_of_forall_range_sigmaι_subset {ι : Type u} (A : ι → Scheme.{u})
-    (W : (∐ A).Opens)
-    (hW : ∀ j : ι, Set.range (Sigma.ι A j).base ⊆ Set.range W.ι.base) :
-    Set.range W.ι.base = Set.univ := by
-  have hsplit :
-      (Sigma.desc fun j => IsOpenImmersion.lift W.ι (Sigma.ι A j) (hW j)) ≫ W.ι = 𝟙 (∐ A) := by
-    refine CategoryTheory.Limits.Sigma.hom_ext _ _ fun j => ?_
-    simp [IsOpenImmersion.lift_fac]
-  refine Set.eq_univ_of_forall fun x => ?_
-  refine ⟨(Sigma.desc fun j => IsOpenImmersion.lift W.ι (Sigma.ι A j) (hW j)).base x, ?_⟩
-  simpa using congrArg (fun f : (∐ A) ⟶ (∐ A) => f.base x) hsplit
-
-end AlgebraicGeometry.Scheme.Opens
-
 namespace Hironaka
 
 theorem range_coprod_inr_eq_compl (X Y : Scheme.{u}) :

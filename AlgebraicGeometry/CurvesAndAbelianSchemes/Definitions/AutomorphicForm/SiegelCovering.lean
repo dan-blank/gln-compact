@@ -1,5 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.CentreCutSiegelSet
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.SiegelReduction
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.SiegelCoordinates
 
 open Matrix NumberField UpperHalfPlane
 open scoped MatrixGroups Modular
@@ -14,7 +14,7 @@ open AdelicSiegelSet SiegelCoordinates
 
 section Adelic
 
-open NumberField.AdelicLevel NumberField.AdelicVolume IsDedekindDomain Set SiegelReduction
+open NumberField.AdelicLevel NumberField.AdelicVolume IsDedekindDomain Set
 
 variable (F : Type) [Field F] [NumberField F]
 

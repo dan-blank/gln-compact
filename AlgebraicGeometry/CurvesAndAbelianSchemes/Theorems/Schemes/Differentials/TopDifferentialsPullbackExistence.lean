@@ -74,12 +74,6 @@ lemma exteriorRes_exteriorProduct {W W' : X.Opens} (h : W' ≤ W) (m : Fin d →
     emap f d h (exteriorPower.ιMulti _ d m) = exteriorPower.ιMulti _ d (fun k => pmap f h (m k)) :=
   PresheafOfModules.exteriorPower_map_ιMulti d f.kaehlerPresheaf (homOfLE h).op m
 
-lemma extendedMap_comp {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂)
-    (s : ⋀[Γ(X, W₁)]^d (f.kaehlerPresheaf.obj (op W₁))) :
-    emap f d h₃₂ (emap f d h₂₁ s) = emap f d (h₃₂.trans h₂₁) s := by
-  change _ = (preK f d).map ((homOfLE h₂₁).op ≫ (homOfLE h₃₂).op) (show (preK f d).obj (op W₁) from s)
-  rw [PresheafOfModules.map_comp_apply]
-
 lemma emap_add {W W' : X.Opens} (h : W' ≤ W) (s s' : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
     emap f d h (s + s') = emap f d h s + emap f d h s' :=
   map_add ((preK f d).map (homOfLE h).op).hom _ _
@@ -256,9 +250,6 @@ def kaehlerPresheafMap (U : Y.Opens) :
 abbrev unit1 (V : X.Opens) : gX.kaehlerPresheaf.obj (op V) ⟶ gX.kaehler.val.obj (op V) :=
   ((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app gX.kaehlerPresheaf).app (op V)
 
-lemma kaehlerUnit_apply (V : X.Opens) (x : gX.kaehlerPresheaf.obj (op V)) :
-    unit1 gX V x = gX.kaehlerToSections V x := rfl
-
 omit hφ in
 
 def dK {C : Type u} [CommRing C] {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of C)) (V : Z.Opens) (b : Γ(Z, V)) :
@@ -343,10 +334,6 @@ lemma map_kaehlerPullbackAddHom {U U' : Y.Opens} (i : op U ⟶ op U') (m : Γ(gY
 abbrev exteriorToTopDifferentials (V : X.Opens) : (⋀[Γ(X, V)]^d Γ(gX.kaehler, V)) →+ Γ(gX.topDifferentials d, V) :=
   (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (T0.pre gX d)).app
       (op V)).hom.toAddMonoidHom
-
-omit hφ in
-lemma exteriorToTopDifferentials_apply (V : X.Opens) (w : ⋀[Γ(X, V)]^d Γ(gX.kaehler, V)) :
-    exteriorToTopDifferentials gX d V w = T0.unitD gX d V w := rfl
 
 def exteriorPullbackAddHom (U : Y.Opens) : (⋀[Γ(Y, U)]^d Γ(gY.kaehler, U)) →+ Γ(gX.topDifferentials d, φ ⁻¹ᵁ U) :=
   (exteriorToTopDifferentials gX d (φ ⁻¹ᵁ U)).comp (EA (f := (φ.app U).hom) d (kaehlerPullbackAddHom gY gX φ hφ U) (kaehlerPullbackAddHom_smul gY gX φ hφ U))

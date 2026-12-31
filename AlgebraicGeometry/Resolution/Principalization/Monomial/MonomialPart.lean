@@ -36,53 +36,6 @@ private theorem mem_span_of_pow_mul_mem_span {R : Type*} [CommRing R] (g h : R)
       rw [hmul]
       exact hz
 
-private theorem mem_span_listProd_pow_of_forall_mem {R : Type*} [CommRing R] {ι : Type*}
-    (f : ι → R) (a : ι → ℕ) :
-    ∀ (L : List ι), L.Nodup →
-      (∀ i ∈ L, ∀ j ∈ L, i ≠ j → ∀ (n : ℕ) (z : R),
-        f j * z ∈ Ideal.span ({f i ^ n} : Set R) → z ∈ Ideal.span ({f i ^ n} : Set R)) →
-      ∀ x : R, (∀ i ∈ L, x ∈ Ideal.span ({f i ^ a i} : Set R)) →
-        x ∈ Ideal.span ({(L.map (fun i => f i ^ a i)).prod} : Set R) := by
-  intro L
-  induction L with
-  | nil =>
-      intro _ _ x _
-      rw [List.map_nil, List.prod_nil]
-      exact Ideal.mem_span_singleton.mpr (one_dvd x)
-  | cons i L ih =>
-      intro hL hcancel x hx
-      have hnotmem : i ∉ L := (List.nodup_cons.mp hL).1
-      have hL' : L.Nodup := (List.nodup_cons.mp hL).2
-      obtain ⟨y, hy⟩ := Ideal.mem_span_singleton.mp (hx i (List.mem_cons.mpr (Or.inl rfl)))
-      have hy' : ∀ j ∈ L, y ∈ Ideal.span ({f j ^ a j} : Set R) := by
-        intro j hj
-        have hji : j ≠ i := by
-          rintro rfl
-          exact hnotmem hj
-        have hxj : x ∈ Ideal.span ({f j ^ a j} : Set R) :=
-          hx j (List.mem_cons.mpr (Or.inr hj))
-        rw [hy] at hxj
-        exact mem_span_of_pow_mul_mem_span (f j) (f i)
-          (hcancel j (List.mem_cons.mpr (Or.inr hj)) i (List.mem_cons.mpr (Or.inl rfl)) hji)
-          (a j) (a i) y hxj
-      have hyprod := ih hL'
-        (fun p hp q hq hpq => hcancel p (List.mem_cons.mpr (Or.inr hp)) q
-          (List.mem_cons.mpr (Or.inr hq)) hpq) y hy'
-      have hdvd : (L.map (fun i => f i ^ a i)).prod ∣ y := Ideal.mem_span_singleton.mp hyprod
-      have hdvd' : f i ^ a i * (L.map (fun i => f i ^ a i)).prod ∣ x := by
-        rw [hy]
-        exact mul_dvd_mul_left _ hdvd
-      simp only [List.map_cons, List.prod_cons]
-      exact Ideal.mem_span_singleton.mpr hdvd'
-
-theorem mem_span_prod_pow_of_forall_mem {R : Type*} [CommRing R] {ι : Type*} (f : ι → R)
-    (a : ι → ℕ) (L : List ι) (hL : L.Nodup)
-    (hcancel : ∀ i ∈ L, ∀ j ∈ L, i ≠ j → ∀ (n : ℕ) (z : R),
-      f j * z ∈ Ideal.span ({f i ^ n} : Set R) → z ∈ Ideal.span ({f i ^ n} : Set R))
-    (x : R) (hx : ∀ i ∈ L, x ∈ Ideal.span ({f i ^ a i} : Set R)) :
-    x ∈ Ideal.span ({(L.map (fun i => f i ^ a i)).prod} : Set R) :=
-  mem_span_listProd_pow_of_forall_mem f a L hL hcancel x hx
-
 variable {X : Scheme.{u}}
 
 theorem stalkIdeal_one (x : X) : stalkIdeal (1 : X.IdealSheafData) x = ⊤ := by

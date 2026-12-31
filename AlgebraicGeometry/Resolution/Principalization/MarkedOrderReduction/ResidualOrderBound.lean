@@ -83,14 +83,6 @@ theorem OrderRedResidualInputs.of_strictTransform (h : StrictTransformResidualIn
   strictTransform_components := h.strictTransform_components
   monomial := h.monomial
 
-theorem isMaxOrderRedSpec_kollarRules_of_strictTransform
-    (h : StrictTransformResidualInputs.{u}) (hres : BlowupRestrictsToClosedSubscheme.{u})
-    (n : ℕ) (A B : Principalization.{u})
-    (hspec : IsOrderRedSpec (fun d => d ≤ n) A B) :
-    IsMaxOrderRedSpec (fun d => d ≤ n) ((kollarRules hres).maxOrderFamily A) A :=
-  isMaxOrderRedSpec_kollarRules_of_residual
-    (OrderRedResidualInputs.of_strictTransform h) hres n A B hspec
-
 end Hironaka
 
 end

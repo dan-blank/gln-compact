@@ -41,14 +41,6 @@ namespace ResidualGaloisRep
 
 variable {k : Type} [Field k]
 
-def IsUnramifiedAt (ρ : ResidualGaloisRep k) (q : ℕ) : Prop :=
-  ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime q →
-    ∀ σ ∈ A.inertiaSubgroupIn ℚ, ρ.ρ σ = 1
-
-def IsOdd (ρ : ResidualGaloisRep k) : Prop :=
-  ∀ c : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, c * c = 1 → c ≠ 1 →
-    LinearMap.det (ρ.ρ c) = -1
-
 def IsIrreducible (ρ : ResidualGaloisRep k) : Prop :=
   ∀ W : Submodule k ρ.V, (∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
     ∀ x ∈ W, ρ.ρ σ x ∈ W) → W = ⊥ ∨ W = ⊤

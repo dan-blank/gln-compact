@@ -12,30 +12,6 @@ import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
-namespace Representation
-
-section MulAction
-
-variable (k : Type*) [Semiring k] (G : Type*) [Monoid G] (H : Type*) [MulAction G H]
-
-noncomputable def ofMulActionFinsupp : Representation k G (H →₀ k) where
-  toFun g := Finsupp.lmapDomain k k (g • ·)
-  map_one' := by
-    ext x y
-    simp
-  map_mul' x y := by
-    ext z w
-    simp [mul_smul]
-
-variable {k G H}
-
-theorem ofMulActionFinsupp_def (g : G) : ofMulActionFinsupp k G H g = Finsupp.lmapDomain k k (g • ·) :=
-  rfl
-
-end MulAction
-
-end Representation
-
 namespace AddAut
 
 section MulActionRepresentation
@@ -61,15 +37,6 @@ theorem coe_one' : ⇑(1 : AddAut A) = id :=
 
 @[simp]
 theorem coe_inv' (e : AddAut A) : ⇑e⁻¹ = e.symm := rfl
-
-theorem mul_def' (e₁ e₂ : AddAut A) : e₁ * e₂ = e₂.trans e₁ :=
-  rfl
-
-theorem one_def' : (1 : AddAut A) = AddEquiv.refl _ :=
-  rfl
-
-theorem inv_def' (e₁ : AddAut A) : e₁⁻¹ = e₁.symm :=
-  rfl
 
 @[simp]
 theorem mul_apply' (e₁ e₂ : AddAut A) (a : A) : (e₁ * e₂) a = e₁ (e₂ a) :=
@@ -102,10 +69,6 @@ def DistribMulAction.toAddAut' (G A : Type*) [Group G] [AddMonoid A] [DistribMul
   toFun := DistribMulAction.toAddEquiv A
   map_one' := AddEquiv.ext (one_smul _)
   map_mul' _ _ := AddEquiv.ext (mul_smul _ _)
-
-@[simps! +simpRhs]
-def AddAut.mulLeft' {R : Type*} [Semiring R] : Rˣ →* AddAut R :=
-  DistribMulAction.toAddAut' _ _
 
 namespace AddAut
 instance applyDistribMulAction' {A : Type*} [AddMonoid A] : DistribMulAction (AddAut A) A where
@@ -158,7 +121,3 @@ end IsEllDivSequence430
 
 
 notation α "^+" M:51 => FixedPoints.addSubgroup M α
-
-namespace Ideal
-
-end Ideal

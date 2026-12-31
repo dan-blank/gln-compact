@@ -38,8 +38,6 @@ private def _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover.idxZeroOne : (K).
     exact h⟩
 
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "idxZeroOne"
-theorem idx0_val (i : ULift.{u} (Fin 2)) (j : Fin 1) : (𝒱.idx0 i).1 j = i := rfl
-
 private theorem _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover.eq_idx0 (s : (K).Idx 0) : s = 𝒱.idx0 (s.1 0) :=
   Subtype.ext (funext fun j => by fin_cases j; rfl)
 
@@ -106,8 +104,6 @@ private def _root_.AlgebraicGeometry.OModulePresheaf.resEq {U U' : X.Opens} (h :
     rw [F.res_res]; exact F.res_refl_apply _ x
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "resEq"
-theorem resEq_apply {U U' : X.Opens} (h : U = U') (x : F.obj U') : F.resEq h x = F.res h.le x := rfl
-
 local notation "K" => 𝒱.toOrderedAffineCover
 
 private def _root_.AlgebraicGeometry.OModulePresheaf.pick (p : F.obj 𝒱.U0 × F.obj 𝒱.U1) : ∀ i : ULift.{u} (Fin 2), F.obj ((K).U i)

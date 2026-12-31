@@ -95,15 +95,6 @@ theorem descentStageZero_compat {g : W ⟶ Y} {t₁ t₂ : BlowupSeq W} {s₁ s�
     rw [h1, h2, ← Category.assoc, h3]
   exact (cancel_mono s₂.isoZero.hom).mp key
 
-def descentStageZero {g : W ⟶ Y} {t₁ t₂ : BlowupSeq W} {s₁ s₂ : BlowupSeq Y} {L : ℕ}
-    {γ₁ : ∀ i : ℕ, i ≤ L → (t₁.obj i ⟶ s₁.obj i)}
-    {γ₂ : ∀ i : ℕ, i ≤ L → (t₂.obj i ⟶ s₂.obj i)}
-    {φ : ∀ i : ℕ, i ≤ L → (t₁.obj i ≅ t₂.obj i)}
-    (hd : DescentData g t₁ t₂ s₁ s₂ L γ₁ γ₂ φ) :
-    DescentStage t₁ t₂ s₁ s₂ L γ₁ γ₂ φ 0 where
-  iso := s₁.isoZero ≪≫ s₂.isoZero.symm
-  compat := descentStageZero_compat hd
-
 theorem DescentStage.center_comap_eq {g : W ⟶ Y} {t₁ t₂ : BlowupSeq W} {s₁ s₂ : BlowupSeq Y}
     {L : ℕ}
     {γ₁ : ∀ i : ℕ, i ≤ L → (t₁.obj i ⟶ s₁.obj i)}

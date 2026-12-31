@@ -220,19 +220,6 @@ theorem jq_mem_modularFunctionField : jq ∈ modularFunctionField N :=
 
 end FunctionField
 
-def jGen : ℚ⟮jq⟯ := ⟨jq, IntermediateField.mem_adjoin_simple_self ℚ jq⟩
-
-def evalAtJGen : Polynomial ℤ →+* ℚ⟮jq⟯ :=
-  Polynomial.eval₂RingHom (Int.castRingHom ℚ⟮jq⟯) jGen
-
-namespace ModularPolynomialData
-
-variable {N : ℕ} [NeZero N] (data : ModularPolynomialData N)
-
-def toAdjoin : Polynomial ℚ⟮jq⟯ := data.Φ.map evalAtJGen
-
-end ModularPolynomialData
-
 section AllDivisors
 
 variable (N : ℕ) [NeZero N]

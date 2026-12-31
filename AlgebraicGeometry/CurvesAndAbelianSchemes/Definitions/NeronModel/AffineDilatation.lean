@@ -47,11 +47,6 @@ theorem algebraMap_mul_divElem (I : Ideal A) (a : A) (g : A) (hg : g ∈ I) :
   exact IsLocalization.mk'_spec (Localization.Away a) g
     (⟨a, Submonoid.mem_powers a⟩ : Submonoid.powers a)
 
-theorem mem_gen_iff (I : Ideal A) (a : A) (x : Localization.Away a) :
-    x ∈ gen I a ↔ ∃ g ∈ I, IsLocalization.mk' (Localization.Away a) g
-      (⟨a, Submonoid.mem_powers a⟩ : Submonoid.powers a) = x :=
-  Iff.rfl
-
 theorem subalgebra_eq_adjoin (I : Ideal A) (a : A) :
     subalgebra I a = Algebra.adjoin A (gen I a) :=
   rfl

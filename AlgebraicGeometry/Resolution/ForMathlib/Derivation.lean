@@ -62,28 +62,6 @@ theorem localizationLift_algebraMap (D : Derivation R S N) (M : Submonoid S)
     (D.localizationLift (S' := S') M) (algebraMap S S' s) = D s :=
   (exists_localizationLift (S' := S') D M).choose_spec s
 
-omit [Algebra R S] [IsScalarTower R S S'] [Module S N] [IsScalarTower R S N] [IsScalarTower S S' N]
-  [IsScalarTower R S' N] in
-theorem localization_ext (M : Submonoid S) [IsLocalization M S']
-    {D₁ D₂ : Derivation R S' N}
-    (h : ∀ s : S, D₁ (algebraMap S S' s) = D₂ (algebraMap S S' s)) : D₁ = D₂ := by
-  refine Derivation.ext fun z => ?_
-  obtain ⟨⟨a, m⟩, hz⟩ := IsLocalization.surj (M := M) z
-  have h1 : D₁ (z * algebraMap S S' (m : S)) = D₂ (z * algebraMap S S' (m : S)) := by
-    rw [hz]; exact h a
-  rw [D₁.leibniz, D₂.leibniz, h (m : S)] at h1
-  have h2 : (algebraMap S S' (m : S)) • D₁ z = (algebraMap S S' (m : S)) • D₂ z :=
-    add_left_cancel h1
-  obtain ⟨u, hu⟩ := IsLocalization.map_units (M := M) S' m
-  have h3 : ((u⁻¹ : S'ˣ) : S') • ((algebraMap S S' (m : S)) • D₁ z)
-      = ((u⁻¹ : S'ˣ) : S') • ((algebraMap S S' (m : S)) • D₂ z) := by rw [h2]
-  rwa [smul_smul, smul_smul, ← hu, u.inv_mul, one_smul, one_smul] at h3
-
-theorem eq_localizationLift (D : Derivation R S N) (M : Submonoid S) [IsLocalization M S']
-    (D' : Derivation R S' N) (h : ∀ s : S, D' (algebraMap S S' s) = D s) :
-    D' = D.localizationLift (S' := S') M :=
-  localization_ext M fun s => by rw [h s, localizationLift_algebraMap]
-
 private theorem exists_localizationMap (D : Derivation R S S) (M : Submonoid S)
     [IsLocalization M S'] :
     ∃ D' : Derivation R S' S', ∀ s : S,

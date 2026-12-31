@@ -385,9 +385,6 @@ theorem pi_monMul_apply {ι : Type} [Fintype ι] (Dk : ι → GradedModule R n) 
       Module.End.mul_apply, Module.End.mul_apply, hpow,
       ih (hc.mono (by simp)) (hc'.mono (by simp))]
 
-theorem shift_monMul (D : GradedModule R n) (d₀ : ℤ) (v : Fin (n + 1) → ℕ) (m : D.M) :
-    GradedModule.monMul (GradedModule.shift D d₀) v m = GradedModule.monMul D v m := rfl
-
 variable {ι : Type} [Fintype ι] (e : ι → ℤ) (d : ℤ)
 
 abbrev Fsh : GradedModule R n :=
@@ -693,20 +690,6 @@ variable {k : Type u} [CommRing k] {n : ℕ}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
 
-theorem frac_add (d : ℕ) (p q : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d (p + q) i = FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d p i + FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d q i := by
-  apply HomogeneousLocalization.val_injective
-  rw [val_add, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, Localization.add_mk_self]
-  rfl
-
-theorem frac_smul (d : ℕ) (c : k) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d (c • p) i = algebraMap k (Away 𝒜 (X i)) c * FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d p i := by
-  apply HomogeneousLocalization.val_injective
-  rw [val_mul, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, ProjSpace.val_algebraMap, ← Localization.mk_one_eq_algebraMap,
-    Localization.mk_mul, one_mul]
-  congr 1
-  rw [Submodule.coe_smul, MvPolynomial.smul_eq_C_mul]
-
 end Frac
 
 section Comp
@@ -1002,10 +985,6 @@ variable {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
   (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A))
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
-
-theorem frac_congr {d₁ d₂ : ℕ} (h : d₁ = d₂) (p : ↥(𝒜 d₁)) (i : Fin (n + 1)) :
-    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d₁ p i = FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d₂ ⟨p.1, h ▸ p.2⟩ i := by
-  subst h; rfl
 
 end Main
 
@@ -1312,11 +1291,6 @@ def globCocycle (x : D.M) (hx : x ∈ D.grade (∑ j : Fin (n + 1), (((0 : Fin (
     rw [secIncl_globSec, secIncl_globSec]
     simp⟩
 
-theorem globCocycle_val (x : D.M) (hx : x ∈ D.grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)))
-    (s : ProjSpaceCech.Idx n 0) :
-    (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d D 0)) from globCocycle D x hx).1 s =
-      globSec D (ProjSpaceCech.Idx.img n s) x hx := rfl
-
 end Glob
 
 section Extract
@@ -1352,12 +1326,6 @@ end Extract
 section HomLemmas
 
 variable {A : Type u} [CommRing A] {n : ℕ} {D₁ D₂ : ProjSpaceCech.GradedModule A n}
-
-theorem HMap_zero_val (h : ProjSpaceCech.GradedModule.Hom D₁ D₂) (c : ProjSpaceCech.GradedModule.H D₁ 0)
-    (s : ProjSpaceCech.Idx n 0) :
-    (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d D₂ 0)) from ProjSpaceCech.GradedModule.Hom.HMap h 0 c).1 s =
-      ProjSpaceCech.GradedModule.Hom.secMap h (ProjSpaceCech.Idx.img n s)
-        ((show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d D₁ 0)) from c).1 s) := rfl
 
 theorem sat_shift {M' M : ProjSpaceCech.GradedModule A n} (ψ : ProjSpaceCech.GradedModule.Hom M' M)
     (hsat : ∀ (j : Fin (n + 1)) (e : ℤ), ∀ x ∈ M.grade e,

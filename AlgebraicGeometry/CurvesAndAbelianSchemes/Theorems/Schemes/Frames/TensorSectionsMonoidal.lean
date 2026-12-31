@@ -150,10 +150,6 @@ def smulSectionHom : SheafOfModules.unit ((W : X.Opens) : Scheme.{u}).ringCatShe
        rw [← N.presheaf.map_comp]
        rfl }⟩
 
-lemma smulSectionHom_app_apply (W' : (((W : X.Opens) : Scheme.{u}).Opens)ᵒᵖ) (a : Γ(W, W'.unop)) :
-    (smulSectionHom N W τ).val.app W' a =
-      secX W W'.unop a • N.presheaf.map (homOfLE (image_le W W'.unop)).op τ := rfl
-
 variable {N W τ}
 
 lemma bijective_smul_map_iff_of_eq {A B : X.Opens} (q : A = B) (τ : Γ(N, B)) :

@@ -32,10 +32,6 @@ theorem isDBalanced_one (I : X.IdealSheafData) : IsDBalanced k p I 1 := by
   have h : derivIdealSheafIter k p 0 I = I := derivIdealSheafIter_zero k p I
   exact le_of_eq (by rw [h, Nat.sub_zero])
 
-theorem isDBalanced_zero (I : X.IdealSheafData) : IsDBalanced k p I 0 := by
-  intro i hi
-  exact absurd hi (Nat.not_lt_zero i)
-
 noncomputable def maxContactIdeal (I : X.IdealSheafData) (m : ℕ) : X.IdealSheafData :=
   derivIdealSheafIter k p (m - 1) I
 
@@ -51,23 +47,8 @@ theorem maxContactIdeal_ideal (I : X.IdealSheafData) (m : ℕ) (U : X.affineOpen
       @derivIdealIter k _ _ _ (sectionsAlgebra k p U.1) (m - 1) (I.ideal U) :=
   derivIdealSheafIter_ideal k p (m - 1) I U
 
-theorem maxContactIdeal_mono {I J : X.IdealSheafData} (m : ℕ) (h : I ≤ J) :
-    maxContactIdeal k p I m ≤ maxContactIdeal k p J m :=
-  derivIdealSheafIter_mono k p (m - 1) h
-
-theorem le_maxContactIdeal (I : X.IdealSheafData) (m : ℕ) : I ≤ maxContactIdeal k p I m :=
-  le_derivIdealSheafIter k p (m - 1) I
-
 def IsMaxContactInvariant (I : X.IdealSheafData) (m : ℕ) : Prop :=
   maxContactIdeal k p I m * derivIdealSheaf k p I ≤ I
-
-theorem isMaxContactInvariant_iff (I : X.IdealSheafData) (m : ℕ) :
-    IsMaxContactInvariant k p I m ↔ maxContactIdeal k p I m * derivIdealSheaf k p I ≤ I :=
-  Iff.rfl
-
-theorem IsMaxContactInvariant.mul_le {I : X.IdealSheafData} {m : ℕ}
-    (h : IsMaxContactInvariant k p I m) : maxContactIdeal k p I m * derivIdealSheaf k p I ≤ I :=
-  h
 
 theorem isMaxContactInvariant_of_mul_le {I : X.IdealSheafData} {m : ℕ}
     (h : maxContactIdeal k p I m * derivIdealSheaf k p I ≤ I) : IsMaxContactInvariant k p I m :=

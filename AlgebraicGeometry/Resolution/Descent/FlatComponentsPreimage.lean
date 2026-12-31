@@ -41,20 +41,6 @@ theorem apply_mem_irreducibleComponent_iff_of_generalizingMap
   · rintro ⟨C', -, hxC', rfl⟩
     exact subset_closure ⟨x, hxC', rfl⟩
 
-theorem preimage_irreducibleComponent_eq_sUnion_of_generalizingMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : GeneralizingMap (fun x : ↥X => f x))
-    {C : Set ↥Y} (hC : C ∈ irreducibleComponents ↥Y) :
-    (fun x : ↥X => f x) ⁻¹' C =
-      ⋃₀ {C' : Set ↥X | C' ∈ irreducibleComponents ↥X ∧
-        closure ((fun x : ↥X => f x) '' C') = C} := by
-  refine Set.ext fun x => ⟨fun hx => ?_, fun hx => ?_⟩
-  · obtain ⟨C', hC', hxC', hcl⟩ :=
-      (apply_mem_irreducibleComponent_iff_of_generalizingMap f hf hC x).1 hx
-    exact ⟨C', ⟨hC', hcl⟩, hxC'⟩
-  · obtain ⟨C', ⟨hC', hcl⟩, hxC'⟩ := hx
-    exact (apply_mem_irreducibleComponent_iff_of_generalizingMap f hf hC x).2
-      ⟨C', hC', hxC', hcl⟩
-
 theorem apply_mem_irreducibleComponent_iff_of_flat
     {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
     {C : Set ↥Y} (hC : C ∈ irreducibleComponents ↥Y) (x : ↥X) :
@@ -64,18 +50,5 @@ theorem apply_mem_irreducibleComponent_iff_of_flat
   have hf : GeneralizingMap (fun x : ↥X => f x) :=
     AlgebraicGeometry.Flat.generalizingMap (f := f)
   exact apply_mem_irreducibleComponent_iff_of_generalizingMap f hf hC x
-
-theorem preimage_irreducibleComponent_eq_sUnion_of_flat
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
-    {C : Set ↥Y} (hC : C ∈ irreducibleComponents ↥Y) :
-    (fun x : ↥X => f x) ⁻¹' C =
-      ⋃₀ {C' : Set ↥X | C' ∈ irreducibleComponents ↥X ∧
-        closure ((fun x : ↥X => f x) '' C') = C} := by
-  refine Set.ext fun x => ⟨fun hx => ?_, fun hx => ?_⟩
-  · obtain ⟨C', hC', hxC', hcl⟩ :=
-      (apply_mem_irreducibleComponent_iff_of_flat f hC x).1 hx
-    exact ⟨C', ⟨hC', hcl⟩, hxC'⟩
-  · obtain ⟨C', ⟨hC', hcl⟩, hxC'⟩ := hx
-    exact (apply_mem_irreducibleComponent_iff_of_flat f hC x).2 ⟨C', hC', hxC', hcl⟩
 
 end Hironaka

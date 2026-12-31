@@ -20,13 +20,8 @@ p2m_open "AlgebraicCurve.Place"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
   _root_.AlgebraicCurve.Place.ord_nonneg_of_mem' v hf
-p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
 private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
     f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg' v hf h
-p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
-theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
 end Place
 end AlgebraicCurve
 
@@ -42,9 +37,6 @@ theorem Divisor.degree_eq_sum_support (D : Divisor K F) :
   rfl
 variable {D : Divisor K F}
 open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (lSpace_eq_bot_of_degree_neg)
-theorem ell_eq_zero_of_degree_neg [IsCurveOver K F] (hD : Divisor.degree D < 0) :
-    ell D = 0 := by
-  rw [ell, lSpace_eq_bot_of_degree_neg hD, finrank_bot]
 end AlgebraicCurve
 
 set_option autoImplicit false
@@ -128,22 +120,6 @@ p2m_open "AlgebraicCurve"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 namespace RiemannGenusReachedAt p2m_export "AlgebraicCurve.RiemannGenusReachedAt" "finite mk eq isMax" end RiemannGenusReachedAt
-namespace RiemannGenusReachedAt
-p2m_open_scoped "AlgebraicCurve.RiemannGenusReachedAt" in
-
-private theorem _root_.AlgebraicCurve.RiemannGenusReachedAt.eq_of_ge [IsCurveOver K F] [Nonempty (Place K F)]
-    [FiniteDimensional K (LSpace (0 : Divisor K F))]
-    {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀)
-    {D : Divisor K F} (hD : D₀ ≤ D) :
-    Divisor.degree D - ell D = γ - 1 := by
-  have := FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.AlgebraicCurve.finiteDimensional_lSpace (K := K) D
-  have hge : Divisor.degree D₀ - (ell D₀ : ℤ) ≤ Divisor.degree D - ell D := by
-    have := ell_sub_ell_le_degree_sub_degree (K := K) hD
-    linarith
-  exact le_antisymm (h.isMax D) (h.eq ▸ hge)
-
-end RiemannGenusReachedAt
-p2m_export "AlgebraicCurve" "RiemannGenusReachedAt.eq_of_ge"
 end AlgebraicCurve
 
 end
@@ -154,9 +130,4 @@ theorem _root_.AlgebraicCurve.finiteDimensional_lSpace {K F : Type*} [Field K] [
   FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.AlgebraicCurve.finiteDimensional_lSpace (K := K) (F := F) (D := D)
 end S_AlgebraicCurve_finiteDimensional_lSpace
 end FermatProofs
-end
-section
-
-namespace AlgebraicCurve
-end AlgebraicCurve
 end

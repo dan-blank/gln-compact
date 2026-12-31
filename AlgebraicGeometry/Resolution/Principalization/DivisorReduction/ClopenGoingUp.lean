@@ -19,52 +19,6 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 namespace Hironaka
 
-private theorem map_inf_of_bijective {R S : Type u} [CommRing R] [CommRing S]
-    (φ : R →+* S) (hφ : Function.Bijective φ) (I J : Ideal R) :
-    Ideal.map φ (I ⊓ J) = Ideal.map φ I ⊓ Ideal.map φ J := by
-  refine le_antisymm ?_ ?_
-  · rw [Ideal.map_le_iff_le_comap]
-    intro x hx
-    rw [Ideal.mem_comap]
-    refine Submodule.mem_inf.mpr ⟨?_, ?_⟩
-    · exact Ideal.mem_map_of_mem φ (Submodule.mem_inf.mp hx).1
-    · exact Ideal.mem_map_of_mem φ (Submodule.mem_inf.mp hx).2
-  · intro y hy
-    obtain ⟨x, rfl⟩ := hφ.2 y
-    obtain ⟨a, ha, hax⟩ :=
-      (Ideal.mem_map_iff_of_surjective φ hφ.2).mp (Submodule.mem_inf.mp hy).1
-    obtain ⟨b, hb, hbx⟩ :=
-      (Ideal.mem_map_iff_of_surjective φ hφ.2).mp (Submodule.mem_inf.mp hy).2
-    have hax' : a = x := hφ.1 hax
-    have hbx' : b = x := hφ.1 hbx
-    refine Ideal.mem_map_of_mem φ (Submodule.mem_inf.mpr ⟨?_, ?_⟩)
-    · rwa [hax'] at ha
-    · rwa [hbx'] at hb
-
-private theorem bijective_appLE_of_isOpenImmersion {A B : Scheme.{u}} (f : A ⟶ B)
-    [IsOpenImmersion f] (S : A.Opens) (e : S ≤ f ⁻¹ᵁ (f ''ᵁ S)) :
-    Function.Bijective (CommRingCat.Hom.hom (Scheme.Hom.appLE f (f ''ᵁ S) S e)) := by
-  have : IsIso (Scheme.Hom.appLE f (f ''ᵁ S) S e) := by
-    rw [← Scheme.Hom.appIso_hom' f S]
-    infer_instance
-  exact ConcreteCategory.bijective_of_isIso _
-
-theorem restrictIdeal_inf {Y : Scheme.{u}} (A B : Y.IdealSheafData) (U : Y.Opens) :
-    restrictIdeal (A ⊓ B) U = restrictIdeal A U ⊓ restrictIdeal B U := by
-  simp only [restrictIdeal_eq]
-  refine Scheme.IdealSheafData.ext ?_
-  funext V
-  have hUaff : IsAffineOpen (U.ι ''ᵁ V.1) := V.2.image_of_isOpenImmersion U.ι
-  have hpre : U.ι ⁻¹ᵁ (U.ι ''ᵁ V.1) = V.1 := U.ι.preimage_image_eq V.1
-  have e : V.1 ≤ U.ι ⁻¹ᵁ (U.ι ''ᵁ V.1) := hpre.ge
-  have hbij := bijective_appLE_of_isOpenImmersion U.ι V.1 e
-  simp only [Scheme.IdealSheafData.ideal_inf, Pi.inf_apply]
-  rw [Scheme.IdealSheafData.comap_ideal_eq_map_appLE (A ⊓ B) U.ι ⟨_, hUaff⟩ V e,
-    Scheme.IdealSheafData.comap_ideal_eq_map_appLE A U.ι ⟨_, hUaff⟩ V e,
-    Scheme.IdealSheafData.comap_ideal_eq_map_appLE B U.ι ⟨_, hUaff⟩ V e]
-  simp only [Scheme.IdealSheafData.ideal_inf, Pi.inf_apply]
-  exact map_inf_of_bijective _ hbij _ _
-
 theorem imageIdeal_restrictIdeal_eq_self {Y : Scheme.{u}} (Z : Y.IdealSheafData)
     (U : Y.Opens) (_hU : IsClosed (U : Set Y))
     (hZ : (Z.support : Set Y) ⊆ (U : Set Y)) :

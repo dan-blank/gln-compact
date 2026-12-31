@@ -222,11 +222,6 @@ noncomputable def secTop (π : R) : Γ(X, ⊤) :=
 noncomputable def sec (π : R) (U : X.Opens) : Γ(X, U) :=
   (X.presheaf.map (homOfLE le_top).op).hom (secTop f π)
 
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-theorem sec_def (π : R) (U : X.Opens) : sec f π U =
-    (X.presheaf.map (homOfLE le_top).op).hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom π)) :=
-  rfl
-
 noncomputable def toSec (U : X.Opens) : R →+* Γ(X, U) :=
   (X.presheaf.map (homOfLE le_top).op).hom.comp
     (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)
@@ -478,9 +473,6 @@ def chart (U : X.AffineZariskiSite) : Spec (CommRingCat.of (objRing f Y hY π U)
 
 scoped instance (U : X.AffineZariskiSite) : IsOpenImmersion (chart f Y hY hπ hYs U) :=
   (glueData f Y hY hπ hYs).cover.map_prop U
-
-theorem chart_def (U : X.AffineZariskiSite) :
-    chart f Y hY hπ hYs U = colimit.ι (glueData f Y hY hπ hYs).functor U := rfl
 
 theorem chart_p (U : X.AffineZariskiSite) :
     chart f Y hY hπ hYs U ≫ p f Y hY hπ hYs =
@@ -913,9 +905,6 @@ def XK : X.Opens :=
 variable (Y : ℕ → Set X) (hY : ∀ i, IsClosed (Y i))
 
 def C (m : ℕ) : X.Opens := ⟨(Y m)ᶜ, (hY m).isOpen_compl⟩
-
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-theorem mem_C {m : ℕ} {x : X} : x ∈ C Y hY m ↔ x ∉ Y m := Iff.rfl
 
 theorem XK_le_C_of_subset_specialFibre (hYs : ∀ m, ∀ y ∈ Y m, f y = IsLocalRing.closedPoint R) (m : ℕ) : XK f ≤ C Y hY m :=
   fun x hx hxY => hx (hYs m x hxY)

@@ -23,11 +23,6 @@ namespace Hironaka
 
 namespace MonomialStep
 
-theorem pullbackGen_boundary_length_eq (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u)
-    [Field k'] (q : Y ⟶ Spec (CommRingCat.of k')) (g : Y ⟶ T.scheme) :
-    (T.pullbackGen Y k' q g).boundary.length = T.boundary.length :=
-  MarkedTriple.pullbackGen_boundary_length T Y k' q g
-
 def genIndex (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
     (q : Y ⟶ Spec (CommRingCat.of k')) (g : Y ⟶ T.scheme) :
     Fin T.boundary.length → Fin (T.pullbackGen Y k' q g).boundary.length :=
@@ -77,42 +72,6 @@ theorem genIndexAlong_val (T : MarkedTriple.{u}) (Y : Scheme.{u})
     ((genIndexAlong T Y q g j : Fin (T.pullbackAlong Y q g).boundary.length) : ℕ) = (j : ℕ) :=
   pullbackAlongIndex_val T Y q g j
 
-theorem exists_monomial_form_of_isLocallyMonomialTriple (T : MarkedTriple.{u})
-    (hT : IsLocallyMonomialTriple T) (x : ↥T.scheme) (hx : x ∈ coSupport T.ideal T.mult) :
-    ∃ U : T.scheme.Opens, x ∈ U ∧ ∃ a : Fin T.boundary.length → ℕ,
-      T.ideal.comap U.ι =
-        (List.ofFn fun i : Fin T.boundary.length =>
-          (T.boundary.get i).comap U.ι ^ a i).foldr (· * ·) ⊤ := by
-  obtain ⟨U, hxU, a, hmon⟩ := hT.monomialNear x hx
-  exact ⟨U, hxU, a, hmon⟩
-
-theorem isLocallyMonomialTriple_of_monomial_form (T : MarkedTriple.{u}) (hV : T.Valid)
-    (h : ∀ x ∈ coSupport T.ideal T.mult,
-      ∃ U : T.scheme.Opens, x ∈ U ∧ ∃ a : Fin T.boundary.length → ℕ,
-        T.ideal.comap U.ι =
-          (List.ofFn fun i : Fin T.boundary.length =>
-            (T.boundary.get i).comap U.ι ^ a i).foldr (· * ·) ⊤) :
-    IsLocallyMonomialTriple T := by
-  refine ⟨hV, ?_⟩
-  intro x hx
-  obtain ⟨U, hxU, a, hmon⟩ := h x hx
-  exact ⟨U, hxU, a, hmon⟩
-
-def ComapCenterCompatible (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
-    (q : Y ⟶ Spec (CommRingCat.of k')) (g : Y ⟶ T.scheme) : Prop :=
-  ∀ (J : Finset (Fin T.boundary.length)) (𝒞 : Set (Set ↥T.scheme)),
-    𝒞 ⊆ components T.boundary J →
-    ∀ hop : IsOpen (⇑(interIdeal T.boundary J).subschemeι ⁻¹' ⋃₀ 𝒞),
-      ∃ hop' : IsOpen (⇑(interIdeal (T.pullbackGen Y k' q g).boundary
-          (Finset.image (genIndex T Y k' q g) J)).subschemeι ⁻¹'
-          ⋃₀ {C' | C' ∈ components (T.pullbackGen Y k' q g).boundary
-              (Finset.image (genIndex T Y k' q g) J) ∧ ∃ C ∈ 𝒞, Set.MapsTo (⇑g) C' C}),
-        (componentsIdeal T.boundary J 𝒞 hop).comap g =
-          componentsIdeal (T.pullbackGen Y k' q g).boundary
-            (Finset.image (genIndex T Y k' q g) J)
-            {C' | C' ∈ components (T.pullbackGen Y k' q g).boundary
-              (Finset.image (genIndex T Y k' q g) J) ∧ ∃ C ∈ 𝒞, Set.MapsTo (⇑g) C' C} hop'
-
 structure TransportPackage (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
     (q : Y ⟶ Spec (CommRingCat.of k')) (g : Y ⟶ T.scheme) : Prop where
   comapCenter : ∀ (J : Finset (Fin T.boundary.length)) (𝒞 : Set (Set ↥T.scheme)),
@@ -137,11 +96,6 @@ structure TransportPackage (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u)
         y ∈ C' ∧
           ∀ (ξ' : ↥Y) (ξ : ↥T.scheme), IsGenericPoint ξ' C' → IsGenericPoint ξ C → g ξ' = ξ
   orderAtComap : ∀ (I : T.scheme.IdealSheafData) (y : ↥Y), orderAt (I.comap g) y = orderAt I (g y)
-
-theorem TransportPackage.comapCenterCompatible {T : MarkedTriple.{u}} {Y : Scheme.{u}}
-    {k' : Type u} [Field k'] {q : Y ⟶ Spec (CommRingCat.of k')} {g : Y ⟶ T.scheme}
-    (hP : TransportPackage T Y k' q g) : ComapCenterCompatible T Y k' q g :=
-  hP.comapCenter
 
 theorem key_le_iff {Y Y' : Scheme.{u}} (I : Y.IdealSheafData) (m : ℕ) (L : List Y.IdealSheafData)
     (I' : Y'.IdealSheafData) (m' : ℕ) (L' : List Y'.IdealSheafData) :
@@ -553,26 +507,6 @@ theorem centerIdeal_pullbackGen_eq_comap (hGeom : MonomialGeomInputs.{u}) (T : M
       centerIdeal_eq_componentsIdeal hGeom hT h0, heq]
     exact componentsIdeal_eq_of_args_eq _ _ _ _ _ hch hSet _ _
 
-theorem centerIdeal_pullbackAlong_eq_comap (hGeom : MonomialGeomInputs.{u}) (T : MarkedTriple.{u})
-    (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base)) (g : Y ⟶ T.scheme)
-    (hT : IsLocallyMonomialTriple T)
-    (hT' : IsLocallyMonomialTriple (T.pullbackAlong Y q g))
-    (hP : TransportPackage T Y T.base q g)
-    (hmin : minLevel (T.pullbackAlong Y q g).ideal (T.pullbackAlong Y q g).mult
-        (T.pullbackAlong Y q g).boundary = minLevel T.ideal T.mult T.boundary)
-    (hmax : maxOrder (T.pullbackAlong Y q g).ideal (T.pullbackAlong Y q g).mult
-        (T.pullbackAlong Y q g).boundary = maxOrder T.ideal T.mult T.boundary)
-    (hch : chosenIndices (T.pullbackAlong Y q g).ideal (T.pullbackAlong Y q g).mult
-        (T.pullbackAlong Y q g).boundary =
-      Finset.image (genIndexAlong T Y q g) (chosenIndices T.ideal T.mult T.boundary)) :
-    centerIdeal (T.pullbackAlong Y q g).ideal (T.pullbackAlong Y q g).mult
-        (T.pullbackAlong Y q g).boundary =
-      (centerIdeal T.ideal T.mult T.boundary).comap g := by
-  have hT2 : IsLocallyMonomialTriple (T.pullbackGen Y T.base q g) := by
-    rw [MarkedTriple.pullbackGen_eq_pullbackAlong T Y q g]
-    exact hT'
-  exact centerIdeal_pullbackGen_eq_comap hGeom T Y T.base q g hT hT2 hP hmin hmax hch
-
 theorem comap_centerIdeal_eq_top (hGeom : MonomialGeomInputs.{u}) (T : MarkedTriple.{u})
     (Y : Scheme.{u}) (k' : Type u) [Field k'] (q : Y ⟶ Spec (CommRingCat.of k'))
     (g : Y ⟶ T.scheme) (hT : IsLocallyMonomialTriple T)
@@ -654,60 +588,6 @@ theorem comap_centerIdeal_eq_top (hGeom : MonomialGeomInputs.{u}) (T : MarkedTri
   have hnot := (chosenIndices_optimal hGeom hT' h0').2 _ hbest
   rw [sortedPositions_image_genIndex T Y k' q g (chosenIndices T.ideal T.mult T.boundary)] at hnot
   exact hnot hlex
-
-theorem key_lt_or_minLevel_eq_zero_of_comap_eq_top (hGeom : MonomialGeomInputs.{u})
-    (T : MarkedTriple.{u}) (Y : Scheme.{u}) (k' : Type u) [Field k']
-    (q : Y ⟶ Spec (CommRingCat.of k')) (g : Y ⟶ T.scheme) (hT : IsLocallyMonomialTriple T)
-    (hT' : IsLocallyMonomialTriple (T.pullbackGen Y k' q g))
-    (hP : TransportPackage T Y k' q g)
-    (htop : (centerIdeal T.ideal T.mult T.boundary).comap g = ⊤) :
-    (key T.ideal T.mult T.boundary).Lt
-        (key (T.pullbackGen Y k' q g).ideal (T.pullbackGen Y k' q g).mult
-          (T.pullbackGen Y k' q g).boundary) ∨
-      minLevel (T.pullbackGen Y k' q g).ideal (T.pullbackGen Y k' q g).mult
-        (T.pullbackGen Y k' q g).boundary = 0 := by
-  by_cases h0' : minLevel (T.pullbackGen Y k' q g).ideal (T.pullbackGen Y k' q g).mult
-      (T.pullbackGen Y k' q g).boundary = 0
-  · exact Or.inr h0'
-  refine Or.inl ?_
-  rcases minLevel_eq_zero_or_key_le hGeom T Y k' q g hT hT' hP with h | hle
-  · exact absurd h h0'
-  rcases (key_le_iff T.ideal T.mult T.boundary (T.pullbackGen Y k' q g).ideal
-      (T.pullbackGen Y k' q g).mult (T.pullbackGen Y k' q g).boundary).mp hle with
-    hlt | ⟨hmin, hmax, hsp⟩
-  · exact hlt
-  exfalso
-  have hch := chosenIndices_pullbackGen_eq_image T Y k' q g hsp
-  have hc := centerIdeal_pullbackGen_eq_comap hGeom T Y k' q g hT hT' hP hmin.symm hmax.symm hch
-  rw [htop] at hc
-  exact centerIdeal_ne_top hGeom hT' h0' hc
-
-theorem keyUnderSmoothLocal_of_transportPackages (hGeom : MonomialGeomInputs.{u})
-    (H : ∀ (T : MarkedTriple.{u}), IsLocallyMonomialTriple T →
-      ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of T.base)) (h : Y ⟶ T.scheme)
-        [AlgebraicGeometry.Smooth h], h ≫ T.structMap = q →
-        IsLocallyMonomialTriple (T.pullbackAlong Y q h) →
-        TransportPackage T Y T.base q h) :
-    KeyUnderSmoothLocal.{u} := by
-  intro T hT Y q h hsm hq hT'
-  have : AlgebraicGeometry.Smooth h := hsm
-  have hT2 : IsLocallyMonomialTriple (T.pullbackGen Y T.base q h) := by
-    rw [MarkedTriple.pullbackGen_eq_pullbackAlong T Y q h]
-    exact hT'
-  have hP : TransportPackage T Y T.base q h := H T hT Y q h hq hT'
-  refine ⟨minLevel_eq_zero_or_key_le hGeom T Y T.base q h hT hT2 hP, ?_, ?_⟩
-  · rintro ⟨hrank, hvalue, hsorted⟩
-    have hmin : minLevel (T.pullbackGen Y T.base q h).ideal (T.pullbackGen Y T.base q h).mult
-        (T.pullbackGen Y T.base q h).boundary = minLevel T.ideal T.mult T.boundary := hrank.symm
-    have hmax : maxOrder (T.pullbackGen Y T.base q h).ideal (T.pullbackGen Y T.base q h).mult
-        (T.pullbackGen Y T.base q h).boundary = maxOrder T.ideal T.mult T.boundary := hvalue.symm
-    have hch : chosenIndices (T.pullbackGen Y T.base q h).ideal
-        (T.pullbackGen Y T.base q h).mult (T.pullbackGen Y T.base q h).boundary =
-        Finset.image (genIndex T Y T.base q h) (chosenIndices T.ideal T.mult T.boundary) :=
-      chosenIndices_pullbackGen_eq_image T Y T.base q h hsorted
-    exact centerIdeal_pullbackGen_eq_comap hGeom T Y T.base q h hT hT2 hP hmin hmax hch
-  · intro htop
-    exact key_lt_or_minLevel_eq_zero_of_comap_eq_top hGeom T Y T.base q h hT hT2 hP htop
 
 end MonomialStep
 

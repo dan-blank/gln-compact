@@ -298,50 +298,6 @@ theorem isPullbackSeq_callStepTwo
   exact isPullbackSeq_concat_marked_two q s _ s' _ hinv Dt
     (inner.nonemptyPullbackComparison.some.toData)
 
-include Dt in
-def callStepTwoComparison
-    (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
-    (hstar : StarFacts.{u})
-    (hspec : IsDivisorRedSpec P 0 (A 0) Bl)
-    (H : S.scheme.IdealSheafData)
-    (hV : S.Valid) (hV' : (StepTwoTrim.trimTriple S q).Valid)
-    (hm : 1 ≤ S.mult)
-    (hO : ∀ x : ↥S.scheme, orderAt S.ideal x ≤ ((S.mult : ℕ) : ℕ∞))
-    (hO' : ∀ x : ↥(StepTwoTrim.trimTriple S q).scheme,
-      orderAt (StepTwoTrim.trimTriple S q).ideal x ≤ ((S.mult : ℕ) : ℕ∞))
-    (hdimU : (MaxContactStep.callTriple S s hftS
-        [MaxContactBody.finalTracked s H] S.boundary.length).dim ≤ T.dim)
-    (hPU : P (MaxContactStep.callTriple S s hftS
-        [MaxContactBody.finalTracked s H] S.boundary.length).dim)
-    (hVU : (MaxContactStep.callTriple S s hftS
-        [MaxContactBody.finalTracked s H] S.boundary.length).Valid)
-    (hdimU' : (MaxContactStep.callTriple (StepTwoTrim.trimTriple S q) s' hftT
-        [MaxContactBody.finalTracked s' (H.comap q)]
-        (StepTwoTrim.trimTriple S q).boundary.length).dim ≤ T.dim)
-    (hPU' : P (MaxContactStep.callTriple (StepTwoTrim.trimTriple S q) s' hftT
-        [MaxContactBody.finalTracked s' (H.comap q)]
-        (StepTwoTrim.trimTriple S q).boundary.length).dim)
-    (hVU' : (MaxContactStep.callTriple (StepTwoTrim.trimTriple S q) s' hftT
-        [MaxContactBody.finalTracked s' (H.comap q)]
-        (StepTwoTrim.trimTriple S q).boundary.length).Valid)
-    (hsep : MaxContactStepTwo.TopSep S s S.boundary.length)
-    (hsep' : MaxContactStepTwo.TopSep (StepTwoTrim.trimTriple S q) s'
-      (StepTwoTrim.trimTriple S q).boundary.length) :
-    PullbackComparison q
-      (MaxContactBody.callStep hinv T (fun S₀ _ i => A i S₀) (StepTwoTrim.trimTriple S q) s'
-        [MaxContactBody.finalTracked s' (H.comap q)]
-        (StepTwoTrim.trimTriple S q).boundary.length 0).toMarkedSeq.toBlowupSeq
-      (MaxContactBody.callStep hinv T (fun S₀ _ i => A i S₀) S s
-        [MaxContactBody.finalTracked s H] S.boundary.length 0).toMarkedSeq.toBlowupSeq :=
-  (IsPullbackSeq.nonemptyPullbackComparison
-    (isPullbackSeq_callStepTwo (P := P) (A := A) (Bl := Bl) (S := S) (q := q)
-      (s := s) (s' := s') (Dt := Dt) (hftS := hftS) (hftT := hftT)
-      (hinv := hinv) (T := T) (hstar := hstar) (hspec := hspec) (H := H)
-      (hV := hV) (hV' := hV') (hm := hm) (hO := hO) (hO' := hO')
-      (hdimU := hdimU) (hPU := hPU) (hVU := hVU)
-      (hdimU' := hdimU') (hPU' := hPU') (hVU' := hVU')
-      (hsep := hsep) (hsep' := hsep'))).some
-
 end StepTwoSecondCall
 
 end Hironaka

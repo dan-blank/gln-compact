@@ -32,19 +32,11 @@ abbrev fB (B : Type u) [CommRing B] [Algebra A B] : XB c B ⟶ X := Limits.pullb
 
 abbrev sB (B : Type u) [CommRing B] [Algebra A B] : XB c B ⟶ Spec (.of B) := Limits.pullback.snd c (specMap A B)
 
-abbrev NB (N : X.Modules) (B : Type u) [CommRing B] [Algebra A B] : (XB c B).Modules :=
-  (Scheme.Modules.pullback (fB c B)).obj N
-
 end Notation
 
 section ModuleLemmas
 
 variable {Y : Scheme.{u}}
-
-lemma app_map {N N' : Y.Modules} (φ : N ⟶ N') {W W' : Y.Opens} (i : W' ⟶ W) (n : Γ(N, W)) :
-    φ.app W' (N.presheaf.map i.op n) = N'.presheaf.map i.op (φ.app W n) := by
-  have h := φ.mapPresheaf.naturality i.op
-  exact ConcreteCategory.congr_hom h n
 
 lemma inv_app_hom_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N, W)) :
     e.inv.app W (e.hom.app W n) = n := by
@@ -86,14 +78,6 @@ theorem θ_hom_snd : (θ c B C).hom ≫ sB c C = Limits.pullback.snd _ _ := by
     (pullback.congrHom rfl (specMap_comp B C)).hom) ≫ pullback.snd _ _ = _
   rw [Category.assoc, pullback.congrHom_hom, pullback.lift_snd, Category.comp_id,
     pullbackLeftPullbackSndIso_hom_snd]
-
-theorem snd_eq : Limits.pullback.snd (sB c B) (specMap B C) = (θ c B C).hom ≫ sB c C := (θ_hom_snd c B C).symm
-
-def μ (N : X.Modules) :
-    (Scheme.Modules.pullback (Limits.pullback.fst (sB c B) (specMap B C))).obj (NB c N B) ≅
-      (Scheme.Modules.pullback (θ c B C).hom).obj (NB c N C) :=
-  (Scheme.Modules.pullbackComp _ _).app N ≪≫ (Scheme.Modules.pullbackCongr (θ_hom_fst c B C).symm).app N ≪≫
-    ((Scheme.Modules.pullbackComp _ _).app N).symm
 
 end Tower
 
