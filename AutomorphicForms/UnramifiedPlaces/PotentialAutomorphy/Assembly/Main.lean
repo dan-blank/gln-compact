@@ -8,7 +8,4 @@ theorem automorphy_second (t : AdelicTransferComparison.Transfers) : NoTransfers
 
 theorem potential_second (t : AdelicTransferComparison.Transfers) : Descent.Potential := potential_of_rigid PotentialAutomorphy.CuspFormRigidity.s_rigid t
 
-theorem existence_second (t : AdelicTransferComparison.Transfers) (F : Type) [Field F] [NumberField F] : ReciprocityAllWeights.GaloisAwayFromEll.AlgebraicFormsHaveRepresentations F :=
-  existence_of_rigid PotentialAutomorphy.CuspFormRigidity.s_rigid t F
-
 end UnramifiedPlaces

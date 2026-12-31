@@ -51,7 +51,6 @@ theorem Iso.sub {R h f W} (m : f ∈ R) (a : P.Iso α f W) : (P.sub α R h).Iso 
   (a i).trans (congrArg _ (pm _ _ (P.p · i)).symm)
 variable {b s σ} (h : P.Bas b s σ)
 include h
-theorem Bas.nn {a} (p : ∀ i, 0 ≤ P.χ i a) : 0 ≤ b.repr a P.o := by exact_mod_cast ge_of_tendsto' (h.mean a) fun _ => integral_nonneg p
 theorem Bas.fib (g : ∀ κ ≠ 0, P.IsNullSet {i | mon (α i) κ = 1}) (k : ∀ u, ∃ f W, P.Iso α f W ∧ u ∈ W) {a : P.A} (a0 : a ≠ 0) : ∃ Φ : P.A →+* WeightLaurentPolynomials n, Φ a ≠ 0 ∧
     (∀ u, P.d u ≠ 0 ∧ ∃ t : Fin (P.d u) → WeightLattice n, Φ (b u) = ∑ j, tm (t j)) ∧ ∀ x f, (∀ i, P.φ i x = pu (α i) f) → Φ x = f := by
   let F : Filter P.I := .comk P.IsNullSet (by simp [IsNullSet]) (fun t x s y => squeeze_zero (fun _ => measureReal_nonneg) (fun _ => measureReal_mono y) x) fun s x t y =>
@@ -74,11 +73,5 @@ theorem Bas.fib (g : ∀ κ ≠ 0, P.IsNullSet {i | mon (α i) κ = 1}) (k : ∀
     t v, i ((c _).trans (e v).symm)⟩, fun x f y => i ((c x).trans (congrArg Germ.ofFun (funext y)))⟩
   obtain ⟨j, x, y⟩ := ((Germ.coe_eq.1 ((c a).symm.trans ((congrArg Θ z).trans (map_zero Θ)))).and (le_principal_iff.1 (le_inf_iff.1 u).2)).exists
   exact y ((congrArg tr x).trans (map_zero tr))
-omit h in
-theorem Iso.cl {F} (h : ∀ f ∈ F, ∃ W, P.Iso α f W) {f} (m : f ∈ Subsemiring.closure F) : ∃ W, P.Iso α f W := Subsemiring.closure_induction h ⟨0, fun _ => map_zero _⟩ ⟨_, .one⟩
-  (fun _ _ _ _ ⟨W, a⟩ ⟨V, b⟩ => ⟨W + V, fun i => by simp [a i, b i]⟩) (fun _ _ _ _ ⟨_, a⟩ ⟨_, b⟩ => ⟨_, a.mul b⟩) m
-theorem Bas.iso {f W} (a : P.Iso α f W) {x} (e : ∀ i, P.φ i x = pu (α i) f) (u) : b.repr x u = W.count u := by
-  rw [show x = (W.map b).sum from Subtype.ext (funext fun i => (e i).trans ((a i).trans (.symm ((map_multiset_sum (P.φ i) _).trans (by simp [h.val, p])))))]
-  exact W.induction_on (by simp) fun v W i => by simp [i, Multiset.count_cons, Finsupp.single_apply, add_comm, eq_comm]
 end Pre
 end UnramifiedPlaces.N.BasedRingsWithPoints.PointedBasedRing

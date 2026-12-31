@@ -92,8 +92,4 @@ def Model.IsFrobeniusPhase (M : Model) {E : Type} [Field E] [NumberField E] (Λ 
 def Model.IsGal (M : Model) (γ : M.Z.ker →ₜ* GalQ) : Prop :=
   Over γ ∧ ∀ U ∈ 𝓝 (1 : GalQ), ∀ᶠ p : Nat.Primes in cofinite, ∀ x, M.Fr p x → ∃ σ, Motives.IsFrobenius p σ ∧ σ⁻¹ * γ x ∈ U
 
-def JoinUnique : Prop := ∀ M M' : Model, (∃ γ, M.IsGal γ) ∧
-  (∀ (E : Type) [Field E] [NumberField E], ModelCorollaries.Statement.Claims E → ∀ (Λ : Labels M.N E) (Λ' : Labels M'.N E), SameClasses (M.IsFrobeniusPhase Λ) (M'.IsFrobeniusPhase Λ')) ∧
-  (ModelCorollaries.Statement.Claims ℚ → ∀ γ γ', M.IsGal γ → M'.IsGal γ' → Same M.Fr M'.Fr γ γ')
-
 end GeneralLinearForms.Unique

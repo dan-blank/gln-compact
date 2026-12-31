@@ -21,7 +21,4 @@ theorem one : One := one_of s_cross (rationalConductorFormulaStep_holds eqnApi s
 theorem conductor (t : AllWeakTransfers) (h : Match) : ∀ R : Family, IsRec R → ∀ (K : Type) [Field K] [NumberField K], Conductor K R :=
   conductor_of one (numberFieldConductorFormulaStep_holds eqnApi s_codim (s_mass s_codim) s_zeta herbrandIntegralFormula_holds) t h
 
-theorem joinCond_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinCond :=
-  fun hI _ _ hK hC hB t => conductor t (match_of H hI hK hC hB t)
-
 end GeneralLinearForms.EpsilonFactors₂

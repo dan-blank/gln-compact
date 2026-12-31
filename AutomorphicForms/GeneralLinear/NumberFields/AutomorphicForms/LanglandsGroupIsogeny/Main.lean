@@ -53,10 +53,5 @@ theorem chevalleySUnitCongruence_holds : ChevalleySUnitCongruence := chevalleySU
 theorem t_crit : St_crit := s_crit chevalleySUnitCongruence_holds
 theorem t_weil : St_weil := s_weil t_crit
 theorem heckeCharacterHilbertNinety_holds : HeckeCharacterHilbertNinety := heckeCharacterHilbertNinety_of_duality t_char t_dual
-theorem heckeCharacterArtinEquiv_holds : HeckeCharacterArtinEquiv := hecke_character_artin_equiv
 theorem t_moves : St_moves := s_moves
-theorem t_feed : St_feed := s_feed t_weil heckeCharacterHilbertNinety_holds heckeCharacterArtinEquiv_holds t_moves
-
-theorem joinIsogeny : JoinIsogeny := isogeny_of joinUnique t_kummer t_generic modelComparisonOverRationals_holds t_lifts t_isog t_feed
-
 end GeneralLinearForms.Unique

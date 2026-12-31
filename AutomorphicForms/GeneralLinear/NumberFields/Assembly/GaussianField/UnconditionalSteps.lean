@@ -1,6 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SteinbergConverse.StatementPart03
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Glue
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SteinbergParameters.Statement
+import GaussianModel.SteinbergForms.TrueCovers.Statement.Covers
 
 open NumberField IsDedekindDomain Filter Topology Complex RamanujanSelberg Matrix
 open scoped Classical ComplexConjugate InnerProductSpace
@@ -17,10 +17,6 @@ def nrm (y : M) : ℕ → M
   | 0 => 1
   | r + 1 => y * σ (nrm y r)
 end
-def MatchAt {G' : Type} [Group G'] (σ : G' →* G') (r : ℕ) (H : Subgroup G') (C : Set G') (a f f' : G' → ℝ) (γ : G') : Prop :=
-  ((∀ x ∈ H, f (x⁻¹ * γ * x) = 0) ∧ ∀ y, IsConj γ (nrm σ y r) → f' y = 0) ∨
-  ∃ p, Commute p γ ∧ nrm σ p r = γ ∧ (∀ x ∈ H, ∀ c ∈ C, f' ((x * c)⁻¹ * p * σ (x * c)) = a c * f (x⁻¹ * γ * x)) ∧
-    ∀ g, f' (g⁻¹ * p * σ g) ≠ 0 → ∃ x ∈ H, ∃ c ∈ C, g = x * c
 def Cyc {R : Type} [CommRing R] (σ : R →+* R) (m r : ℕ) : Prop := 0 < r ∧ σ ^ r = 1 ∧ ∃ (J : ℕ) (θ : R),
   {I : Ideal R | I.IsMaximal}.encard ≤ J ∧ IsUnit ((J * m * r).factorial : R) ∧ ∀ j, 0 < j → j < r → IsUnit (θ - (σ ^ j) θ)
 def MatrixHilbertNinety : Prop := ∀ (R : Type) [CommRing R] (σ : R →+* R) (m r : ℕ) (s : Matrix (Fin m) (Fin m) R), Cyc σ m r → nrm σ.mapMatrix s r = 1 →
@@ -28,11 +24,6 @@ def MatrixHilbertNinety : Prop := ∀ (R : Type) [CommRing R] (σ : R →+* R) (
 def St_units : Prop := ∀ (R : Type) [CommRing R] [Finite R] (σ : R →+* R) (m r : ℕ) (γ : Matrix (Fin m) (Fin m) R), Cyc σ m r → IsUnit γ →
   σ.mapMatrix γ = γ → ∃ p ∈ Algebra.adjoin R {γ}, nrm σ.mapMatrix p r = γ
 def St_root : Prop := ∀ (A : Type) [NormedRing A] (r : ℕ), IsUnit (r : A) → ∃ U ∈ 𝓝 (1 : A), ∀ t ∈ U, ∀ t' ∈ U, ∀ g, t ^ r * g = g * t' ^ r → t * g = g * t'
-def St_contract : Prop := ∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℂ V] (D X : ℕ → Module.End ℂ V) (w : V),
-  (∀ j, (D j).IsSymmetric ∧ (∀ x, ‖D j x‖ ≤ ‖x‖) ∧ ∀ i, Commute (D i) (D j)) → (∀ n, X n = ((List.range n).map D).prod ^ (2 * n)) →
-  CauchySeq (X · w) ∧ (∀ j, Tendsto (fun n => ‖X n w‖ ^ 2 - ‖D j (X n w)‖ ^ 2) atTop (𝓝 0)) ∧
-    ∀ φ n, (∀ j, D j φ = φ) → ‖⟪φ, w⟫_ℂ‖ ^ 2 ≤ ‖φ‖ ^ 2 * (⟪w, X n w⟫_ℂ).re
-
 section
 variable {k : Type} [Field k] [NumberField k] (K : Type) [Field K] [NumberField K] [Algebra k K]
 def Splits (v : Pl k) : Prop := ∀ w : Pl K, w.under (𝓞 k) = v → w.asIdeal.ramificationIdx (𝓞 k) = 1 ∧ w.asIdeal.inertiaDeg (𝓞 k) = 1

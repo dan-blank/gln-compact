@@ -1,7 +1,21 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAutomorphy.Main
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Corollaries.EveryNumberField
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.Main
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.Main
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.WeilGroup
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.Shifts
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.RealPlace
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.Naturality
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.Existence
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.Uniqueness
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.ExactLifts
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.Signs
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.AsaiLifts.TensorPower
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.AsaiLifts.DecompositionGroups
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.AsaiLifts.LocalParameterValues
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.AsaiLifts.SatakeClasses
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.AsaiLifts.InverseRoots
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.AsaiLifts.BaseChangeParameter
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.AsaiLifts.FrobeniusCycles
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ArchimedeanParameters.AsaiPoles
 
 open NumberField RamanujanSelberg
@@ -36,13 +50,6 @@ theorem base (K : Type) [Field K] [NumberField K] : Main.Everywhere K ∧
 theorem model : ∃ M, Nonempty (RealPlace M) :=
   s_real s_usual s_mean (AdelicTransferComparison.toBoth t).2 (base t pot) fun K _ _ _ _ _ _ _ _ _ hE hA hι Λ => (((conclusionsOfTransfersAndPotential₂ t pot).2.2.2 K).2.1.1 hE hA hι Λ).1
 
-theorem endRec : EndRec := (model t pot).elim fun M _ => Local.endRec M
-
-theorem endTwisted : EndTwisted := (model t pot).elim fun M _ => (frame t pot).elim fun G =>
-  glue wreathRulesAndCycleRepresentatives_holds tensorPower_ten_holds s_dec s_par s_cls s_sat Twisted.s_fac Twisted.s_inf s_cyc tensorInductionOfFunctorial_holds s_asai G M (liftingCondition M)
-
-theorem asaiPoles : AsaiPoles := (model t pot).elim fun M _ => s_poles M (liftingCondition M)
-
 theorem corollaries (K : Type) [Field K] [NumberField K] : Link.Corollaries K :=
   have h := ((conclusionsOfTransfersAndPotential₂ t pot).2.2.2 K).1
   AllFieldCorollaries.corollaries h.1 (AllFieldCorollaries.converse h.2.1)
@@ -50,21 +57,5 @@ theorem corollaries (K : Type) [Field K] [NumberField K] : Link.Corollaries K :=
 theorem law (K : Type) [Field K] [NumberField K] : ST.AllRanks K ∧ ST.Exponents K :=
   have e := (conclusionsOfTransfersAndPotential₂ t pot).2.2.2 K
   ⟨ST.allRanks K e.1.1, (ST.steps K).2.2 e.1.1 fun _ _ _ _ _ _ _ h a j Λ => (e.2.1.1 h a j Λ).1⟩
-
-theorem families : ArchUnique ∧ ∃ (M : Model) (A : ArchFamily), (∀ (K : Type) [Field K] [NumberField K], IsArch (A (K := K))) ∧
-    Functorial M.fam ∧ FunctorialInf A ∧ TensorInf M.fam A ∧ AsaiInf M.fam A := by
-  obtain ⟨M, ⟨P⟩⟩ := model t pot
-  obtain ⟨G⟩ := frame t pot
-  have h := liftingCondition M
-  have fu : Functorial M.fam := functorial_of wreathRulesAndCycleRepresentatives_holds s_dec s_par s_cls s_sat Twisted.s_fac Twisted.s_inf G M
-  have n := s_nat s_weil M P h
-  obtain ⟨A, g, a⟩ := s_arch s_shifts (fun K _ _ => ((conclusionsOfTransfersAndPotential₂ t pot).2.2.2 K).2.2.2.1) M P h n
-  have e : FunctorialInf A := s_exInf_of wreathRulesAndCycleRepresentatives_holds s_dec s_cls s_sat M P A h n g
-  exact ⟨archimedeanParameterUniqueness_holds s_weil s_shifts fun K _ _ => (h.rules K).1, M, A, a, fu, e,
-    s_signs_of wreathRulesAndCycleRepresentatives_holds (tensorPower_ten_holds wreathRulesAndCycleRepresentatives_holds) s_cyc (fun k _ _ g => ((M.ev k).1 g).2.2.2.1) M.fam A fu e⟩
-
-theorem endArch : EndArch :=
-  have ⟨u, M, A, h⟩ := families t pot
-  ⟨u, M.fam, A, (liftingCondition M).isRec, h⟩
 
 end GeneralLinearForms.MainTheorems₃

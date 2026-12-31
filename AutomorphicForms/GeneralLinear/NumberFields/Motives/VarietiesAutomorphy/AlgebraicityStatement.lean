@@ -17,9 +17,6 @@ def VarietiesAreAlgebraic : Prop := ∀ (K : Type) [Field K] [NumberField K], Ea
 def IsOfWeight {K : Type} [Field K] [NumberField K] (j : ℕ) (a : Pl K → Multiset ℂ) : Prop :=
   ∃ Y : RealIsobaricSum K, Y.Unitary ∧ (∀ᶠ v in cofinite, Y.HasIsobaricSatakeParameters v (a v)) ∧ ∀ τ, ∃ l, Y.HasIsobaricInfinitesimalCharacter τ l ∧ OfWeight j l
 
-def JoinVarietiesWeight : Prop := AdelicTransferComparison.Transfers → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F → FormsAsCovers.Statement.Complete Q →
-  ∀ (K : Type) [Field K] [NumberField K], EachDegree K IsOfWeight
-
 def JoinVarietiesPotential : Prop := AdelicTransferComparison.Transfers → Descent.Potential → ∀ (K : Type) [Field K] [NumberField K], AllVarietiesAt K IsAutomorphic ∧ EachDegree K IsOfWeight
 
 end GeneralLinearForms.Link

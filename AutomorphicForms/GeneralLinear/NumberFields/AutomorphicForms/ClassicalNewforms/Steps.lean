@@ -54,7 +54,6 @@ def St_hecke : Prop := ∀ f (p : ℕ), IsForm κ χ f → p.Prime → IsForm κ
   (∀ n, √(p : ℝ) * co κ (hecke κ χ f p) n = p * co κ f (p * n) + if (p : ℤ) ∣ n then χ p * co κ f (n / p) else 0) ∧
   (¬p ∣ N → ∀ g, IsForm κ χ g → ip κ g (hecke κ χ f p) = χ p * ip κ (hecke κ χ g p) f) ∧ ∀ a : ℂ, hecke κ χ f p = a • f →
     (¬p ∣ N → hecke κ χ (act κ f (om N * dg (-1) 1)) p = a • act κ f (om N * dg (-1) 1)) ∧ (f ≠ 0 → ∀ z : ℂ, z ^ 2 - a * z + χ p = 0 → ‖z‖ < √(p : ℝ))
-def St_span : Prop := (∀ f, IsForm κ χ f → f ∈ From κ χ fun _ ψ g => Pure κ ψ g) ∧ Oldforms₂ κ χ = From κ χ fun M ψ g => M < N ∧ Pure κ ψ g
 def St_one : Prop := ∀ f, Pure κ χ f → ∃ (x : ℂ), ∃ b e ξ, Normal κ χ (x • f) b e ξ
 def axis (e : ℕ) (c : ℤ → ℂ) (y : ℝ) : ℂ := ∑' n : ℕ, c n * (n * y : ℂ) ^ e * κ.W (n * y)
 def St_axis : Prop := ∀ f b e ξ, Normal κ χ f b e ξ → Rapid (axis κ e (co κ f)) ∧ ∀ y > 0, axis κ e (co κ f) (1 / (N * y)) = sign κ e ξ * conj (axis κ e (co κ f) y)

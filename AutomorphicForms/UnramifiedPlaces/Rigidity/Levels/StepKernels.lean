@@ -66,16 +66,11 @@ theorem self (v : Pl ℚ) : RamanujanBound.Change.SelfDual (RamanujanBound.Chang
 variable {v : Pl ℚ} {m : ℕ}
 theorem one_lt_q (v : Pl ℚ) : 1 < q v := by unfold q; exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm v
 theorem residueCard_pow_pos (v : Pl ℚ) (m : ℕ) : 0 < q v ^ m := pow_pos (one_pos.trans (one_lt_q v)) m
-theorem maximalCompact_eq₃ : KO v n = RamanujanBound.Statement.maximalCompact n v := rfl
 theorem maximalCompact_isOpen : IsOpen (KO v n : Set (AdicGeneralLinear v n)) := RamanujanBound.Cusp.Bounded.isOpen_maximalCompact
 theorem isCompact_maximalCompact₁₁ : IsCompact (KO v n : Set (AdicGeneralLinear v n)) := RamanujanBound.Cusp.Bounded.isCompact_maximalCompact
 theorem norm_entry_le_one_of_mem_maximalCompact₄ : ∀ y ∈ KO v n, ∀ a b, ‖y.val a b‖ ≤ 1 := fun y h a b => (((adelicAnalysis_aux_three_holds ℚ n).ko v y).1 h a b).1
 theorem measure_maximalCompact : muAt n v (KO v n) = 1 := Arcs.LocalHaarMeasure.one
 theorem princ_eq : princ v n m = cong (KO v n) (fun _ _ => True) (q v ^ m) := by ext x; simp [princ, cong]
-theorem lastRowCongruence_eq : lastRowCongruence v n m = cong (KO v n) (fun i _ => i.val + 1 = n) (q v ^ m) := rfl
-theorem lastColumnCongruence_eq : lastColumnCongruence v n m = cong (KO v n) (fun _ j => j.val + 1 = n) (q v ^ m) := rfl
-theorem princ_mono {m' : ℕ} (h : m ≤ m') : princ v n m' ⊆ princ v n m := fun _ hx =>
-  ⟨hx.1, fun i j => (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (one_lt_q v).le h) (norm_nonneg _)).trans (hx.2 i j)⟩
 theorem princ_row : princ v n m ⊆ lastRowCongruence v n m := fun _ hx => ⟨hx.1, fun i j _ => hx.2 i j⟩
 theorem princ_col : princ v n m ⊆ lastColumnCongruence v n m := fun _ hx => ⟨hx.1, fun i j _ => hx.2 i j⟩
 theorem princ_open : IsOpen (princ v n m) := princ_eq ▸ cong_open (residueCard_pow_pos v m) maximalCompact_isOpen _

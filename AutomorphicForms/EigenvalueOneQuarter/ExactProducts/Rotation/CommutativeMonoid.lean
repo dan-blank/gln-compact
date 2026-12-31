@@ -57,9 +57,6 @@ def rotEnd (c : ℝ≥0) : AddMonoid.End M :=
   DistribMulAction.toAddMonoidEnd ℝ≥0 M (c * rotScale c) +
     DistribMulAction.toAddMonoidEnd ℝ≥0 M (rotScale c)
 
-theorem rotEnd_apply (c : ℝ≥0) (m : M) :
-    rotEnd M c m = (c * rotScale c) • m + rotScale c • m := rfl
-
 theorem rotEnd_pow_apply (c : ℝ≥0) (n : ℕ) (m : M) :
     (rotEnd M c ^ n) m = ∑ j ∈ range (n + 1), n.choose j • (c ^ j * rotScale c ^ n) • m := by
   have comm : Commute (DistribMulAction.toAddMonoidEnd ℝ≥0 M (c * rotScale c))

@@ -68,7 +68,4 @@ theorem onto {F} (h : F ∈ tensors L m₁ m₂) : ∃ φ ∈ compacts L (m₁ +
 end ConstantTermBounds
 open ConstantTermBounds
 
-theorem s_constant {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] {v : Pl K} (L : Pairs.Place v) : St_constant L := fun _ _ =>
-  ⟨(Set.image_subset_iff.2 fun _ => constant_mem).antisymm fun _ => onto, fun φ h => ⟨kernel h, fun a b => ⟨integrable h a b, constant_right φ a b⟩⟩⟩
-
 end GeneralLinearForms.Deligne

@@ -178,9 +178,6 @@ def Weight (S : Finset (Pl ℚ)) (𝒜 : Fn r) : Prop := Continuous 𝒜 ∧ �
 def Shape (S : Finset (Pl ℚ)) (𝒜 : Fn r) (φ : Fn (r + 1)) : Prop := SphOff S φ ∧ ∀ h, IsTrivialOff (S : Set (Pl ℚ)) h → whittakerFunction φ (up r.le_succ h) = 𝒜 h * whittakerFunction φ 1
 def St_vec : Prop := ∀ r ≥ (1 : ℕ), ∃ (d : ℕ) (z : Class (r + 1) → Fin d → ℂ), Capelli z ∧ ∀ S, ∃ (𝒜 : Fn r) (C : ℝ), Weight S 𝒜 ∧ ∀ (σ : Class (r + 1)) (m : ℕ), σ.LevelCondition S m →
   ∃ φ D, σ.Has φ ∧ Shape S 𝒜 φ ∧ Tame S D φ ∧ 1 ≤ D * ‖whittakerFunction φ 1‖ ∧ D ≤ Real.exp (C * (1 + m + Real.log (size (z σ))))
-def St_rankin : Prop := ∀ r ≥ (1 : ℕ), ∃ S₁, ∀ S ⊇ S₁, ∀ 𝒜 : Fn r, Weight S 𝒜 → ∃ C : ℝ, ∀ (σ σ' : Class (r + 1)) φ φ', σ.Has φ → σ'.Has φ' → Shape S 𝒜 φ → Shape S 𝒜 φ' →
-  (∀ h, whittakerPair φ φ' h ≠ 0 → lnd h ≤ C) ∧ ∀ s ∈ Set.Ioc (1 : ℝ) 2, Integrable (fun h => whittakerPair φ φ' h * Real.exp ((s - 1) * lnd h)) (qm ℚ r 0) →
-    ‖whittakerFunction φ 1‖ * ‖whittakerFunction φ' 1‖ * Real.exp (pair (fun v : Pl ℚ => q v) s σ.tr σ'.tr) ≤ C * ‖∫ h, whittakerPair φ φ' h * Real.exp ((s - 1) * lnd h) ∂qm ℚ r 0‖
 def St_convex : Prop := ∀ r ≥ (1 : ℕ), ∃ (d : ℕ) (z : Class (r + 1) → Fin d → ℂ), Capelli z ∧ ∀ S, ∃ C : ℝ, ∀ (σ σ' : Class (r + 1)) (m : ℕ), σ ≠ σ' → σ.LevelCondition S m → σ'.LevelCondition S m → ∀ s ∈ Set.Ioc (1 : ℝ) 2,
   pair (fun v : Pl ℚ => q v) s σ.tr σ'.tr ≤ C * (1 + m + Real.log (size (z σ)) + Real.log (size (z σ')))
 

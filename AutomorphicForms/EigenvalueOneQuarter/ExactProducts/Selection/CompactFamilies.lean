@@ -11,16 +11,6 @@ namespace ExactProducts
 
 variable {K : Type} [Field K] [NumberField K] {κ ρ : Type} [Fintype κ] [Fintype ρ]
 
-theorem exists_isConvexDegree_tendsto {O : Type} [CommRing O] {I : Type*} (𝒰 : Ultrafilter I)
-    {F : I → LabelledMatrixFun O ProfileWithHeight} {C : ℝ} (hF : ∀ᶠ i in 𝒰, IsConvexDegree (F i) ∧ Tail C (F i)) :
-    ∃ f : LabelledMatrixFun O ProfileWithHeight, IsConvexDegree f ∧ Tail C f ∧
-      ∀ {ρ κ : Type} [Fintype ρ] [Fintype κ] {v : Matrix ρ κ O}, v.mulVec.Surjective → ∀ p,
-        Tendsto (fun i => F i v p) 𝒰 (𝓝 (f v p)) :=
-  have h := tendstoDegree_ultralimitDegree 𝒰 C (hF.mono fun _ => And.left) (hF.mono fun _ => And.right)
-  ⟨_, h.isConvexDegree (hF.mono fun _ => And.left),
-    fun g a => le_of_tendsto (h.tendsto_pairDegree _ _) (hF.mono fun _ hi => hi.2 g a),
-    fun hv p => h hv p⟩
-
 theorem surjective_mapAlgebraMap {R : Type} (S : Type) [CommRing R] [CommRing S] [Algebra R S]
     {v : Matrix ρ κ R} (hv : v.mulVec.Surjective) : (v.mapAlgebraMap S).mulVec.Surjective := by
   classical

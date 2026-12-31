@@ -31,17 +31,4 @@ theorem splits (d : Module.finrank ℚ k = 2) {p : Pl ℚ} (h : quadChar k (Resi
 
 end Known
 
-theorem s_known : St_known := by
-  intro pre H L _ _ Θ hE γ h
-  refine ⟨2, ∅, fun P _ => ?_⟩
-  obtain ⟨k, _, _, q, hk, -⟩ := AutomorphicGLn.Converse.Rational.exists_field (P.sup fun p => ResidueFieldSize p)
-  refine ⟨k, _, _, q.1.le, fun p hp => Known.splits q.1 (hk _ (Finset.le_sup (f := fun p : Pl ℚ => ResidueFieldSize p) hp) (R.IndP.prime_placeNorm_rat p)).2, ?_⟩
-  obtain ⟨F, hP, V, hV⟩ := H k
-  have known : (R.sub F fun σ => R.Eig (F.α σ)).SatisfiesClassicalTheorems :=
-    ⟨R.sequenceTheoremsPassToClosedSubfamily_holds _ _ _ (R.s_cl _) hP, _, R.adelicHypothesesRestrictToSubfamily_holds _ _ V _ (R.s_vec R.s_cusp R.s_sat _ _ V hP hV) hV⟩
-  obtain ⟨l, -, hl⟩ := FormsAsCovers.Close.exists_forms hE known ((pre L Θ hE).restrict k γ h)
-  exact A.Ind.weakAutomorphic_of_sum ⟨l.map fun σ => F.α σ.1, fun c hc => by
-    obtain ⟨σ, -, rfl⟩ := Multiset.mem_map.1 hc
-    exact σ.2, hl.mono fun v h => by rw [Multiset.bind_map]; exact h⟩
-
 end GeneralLinearForms.Descent

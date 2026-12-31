@@ -22,6 +22,4 @@ theorem resultOf [Footing] : Result := fun K _ _ R good rc p t v hv => by
   obtain ⟨par, h⟩ := s_bijection (L := L v) (R := R) ⟨hv, good, rc, hL v⟩
   exact ⟨par, h.bijection, h.global⟩
 
-theorem result : Result := @resultOf Footing.free
-
 end GeneralLinearForms.LocalBijection

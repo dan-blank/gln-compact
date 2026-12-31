@@ -17,8 +17,6 @@ def out (H m : Subgroup G) [H.Normal] [(m.subgroupOf H).Normal] : normalizer (m 
   map_one' := MulEquiv.ext (QuotientGroup.forall_mk.2 fun x => by simp)
   map_mul' a b := MulEquiv.ext (QuotientGroup.forall_mk.2 fun x => by simp)
 
-theorem out_mk (g : normalizer (m : Set G)) (x : H) : out H m g x = (MulAut.conjNormal g.1 x : H) := rfl
-
 theorem continuous_conj (g : G) : Continuous (MulAut.conjNormal g : H → H) :=
   ((continuous_const.mul continuous_subtype_val).mul continuous_const).subtype_mk _
 

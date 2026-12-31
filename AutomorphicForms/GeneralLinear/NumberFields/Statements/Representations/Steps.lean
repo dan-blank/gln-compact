@@ -2,7 +2,7 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.St
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Statement.EveryNumberField
 import AutomorphicForms.GeneralLinear.NumberFields.HarmonicAnalysis.KunzeStein.Main
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.GodementJacquet.Theorem
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Newforms.FromTransfers
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Newforms.Main
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.Poles.Main
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Cuspidality.Main
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.BettiHodgeNumbers.Main

@@ -181,7 +181,4 @@ theorem main (h8 : ε ≤ 1 / 8) (x) (hx : ∀ i : Fin m, Odd i.val → e i x = 
   linarith
 end Layer
 
-theorem s_layer : St_layer := fun V _ _ m e ε he hm h0 h8 hp hr x hx t => by
-  simpa only [Layer.L_apply] using Layer.main hp he hm h0 hr h8 x hx t
-
 end GeneralLinearForms.Steinberg

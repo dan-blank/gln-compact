@@ -136,7 +136,3 @@ lemma one_step : St_one κ χ := by
   · rw [co_smul _ ((form_iff b.pos).1 b.form)]; simp [n]
 
 end GeneralLinearForms.ClassicalNewforms.Hecke
-
-theorem GeneralLinearForms.ClassicalNewforms.s_one (h1 : ∀ κ, St_space κ) (h3 : ∀ κ, St_four κ) (h4 : ∀ κ, FormSpaceCharacterization₂ κ) (h5 : ∀ κ, PeterssonInnerProductCore κ) (h6 : All St_level) (h7 : All St_main) : All St_one := fun κ _ _ _ =>
-  have : Hecke.H κ := ⟨h1 κ, h3 κ, h4 κ, h5 κ, h6 κ⟩
-  Hecke.one_step (h7 κ)

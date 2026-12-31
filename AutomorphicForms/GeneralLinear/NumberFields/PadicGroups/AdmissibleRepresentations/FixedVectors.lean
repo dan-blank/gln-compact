@@ -44,7 +44,6 @@ theorem comb_sub (ν ν' : H →₀ ℂ) : comb ρ (ν - ν') = comb ρ ν - com
 theorem comb_sum {ι : Type} (s : Finset ι) (ν : ι → H →₀ ℂ) : comb ρ (∑ i ∈ s, ν i) = ∑ i ∈ s, comb ρ (ν i) := map_sum (translationSumLinearMap ρ) ν s
 theorem comb_mapDomain {ι : Type} (j : ι → H) (ν : ι →₀ ℂ) : comb ρ (ν.mapDomain j) = ν.sum fun i c => c • ρ (j i) := Finsupp.sum_mapDomain_index (by simp) (by simp [add_smul])
 theorem comb_left (g : H) (ν : H →₀ ℂ) : comb ρ (ν.mapDomain (g * ·)) = ρ g * comb ρ ν := by simp only [comb_mapDomain, map_mul]; simp [comb, Finsupp.mul_sum]
-theorem comb_right (g : H) (ν : H →₀ ℂ) : comb ρ (ν.mapDomain (· * g)) = comb ρ ν * ρ g := by simp only [comb_mapDomain, map_mul]; simp [comb, Finsupp.sum_mul]
 def conv (ν ν' : H →₀ ℂ) : H →₀ ℂ := ν.sum fun g c => c • ν'.mapDomain (g * ·)
 theorem comb_conv (ν ν' : H →₀ ℂ) : comb ρ (conv ν ν') = comb ρ ν * comb ρ ν' := by
   rw [conv, Finsupp.sum, comb_sum]; simp only [comb_smul, comb_left]; simp [comb, Finsupp.sum, Finset.sum_mul]

@@ -25,12 +25,4 @@ theorem joinTwo : JoinTwo := ⟨halfPlane (steps ℚ).1, fun K _ _ => (steps K).
 
 theorem allRanks (K : Type) [Field K] [NumberField K] (forward : ModelCorollaries.Statement.Forward K) : AllRanks K := (steps K).2.1 forward
 
-theorem joinLaw_of (A : JoinAll) (I : JoinInf) : JoinLaw := fun hI Q F hK hC hB K _ _ i b =>
-  have f := ((A hI Q F hK hC hB K).1 i b).1
-  ⟨allRanks K f, (steps K).2.2 f fun _ _ _ _ _ _ _ h a j Λ => (((I hI Q F hK hC hB K).1 i b).1 h a j Λ).1⟩
-
-theorem bestLaw_of (B : BestEnd) : BestLaw := fun t Q F hK hC K _ _ =>
-  have e := (B t Q F hK hC).2.2.2 K
-  ⟨allRanks K e.1.1, (steps K).2.2 e.1.1 fun _ _ _ _ _ _ _ h a j Λ => (e.2.1.1 h a j Λ).1⟩
-
 end GeneralLinearForms.Link.ST

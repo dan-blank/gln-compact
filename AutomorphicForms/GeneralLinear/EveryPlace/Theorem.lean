@@ -11,10 +11,4 @@ theorem main :
     GeneralLinearForms.Main.EveryPlaceTotallyRealConditional :=
   GeneralLinearForms.Main.bridge RamanujanBound.Main.ramanujan
 
-theorem induction_of_towers : GeneralLinearForms.SatakeSystemBackground.TowerTransfers → GeneralLinearForms.SatakeSystemBackground.PrimeInduction :=
-  fun h k K _ _ _ _ _ _ N S S' r p h0 d d' s s' => (h.step k K N S S' r p ⟨h0, d, s⟩ ⟨h0, d', s'⟩).2
-
-theorem baseChange_of_towers : GeneralLinearForms.SatakeSystemBackground.TowerTransfers → GeneralLinearForms.SatakeSystemBackground.PrimeBaseChange :=
-  fun h k K _ _ _ _ _ _ N S S' r p h0 d d' s s' => (h.step k K N S S' r p ⟨h0, d, s⟩ ⟨h0, d', s'⟩).1
-
 end GeneralLinearForms

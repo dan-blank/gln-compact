@@ -1,7 +1,11 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.Assembly
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.MapsToGaloisGroup
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.InertiaCosetMeans
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.Model
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.LabelledFrobenius
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.SlicesAtOnePrime
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.LocalFactorComparison
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.ReflectedOrders
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.ParameterCharacters
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.InducedCharacterMeans
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.EmbeddingsAndPlaces
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.PlaceOfEmbedding
@@ -17,8 +21,5 @@ import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParamet
 namespace GeneralLinearForms.Local
 
 theorem endRec (M : Model) : EndRec := endRec_of M s_rules embeddings_match_places descentParameterListMatch_holds₂ s_pos s_well s_good s_sph s_base s_uniq s_liftsRec lGroupLifts_exact_at_finite_places
-
-theorem _root_.GeneralLinearForms.Link.joinRec_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : Local.JoinRec :=
-  Local.joinRec_of endRec s_usual s_mean s_model H
 
 end GeneralLinearForms.Local

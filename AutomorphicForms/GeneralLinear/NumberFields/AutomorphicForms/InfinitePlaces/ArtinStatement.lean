@@ -18,11 +18,4 @@ def WeightsMatch : Prop := ∀ (α : Sys K) (d a : ℕ), (∃ ρ : Param Λ.grou
   ∃ Y : RealIsobaricSum K, Y.Unitary ∧ Y.rank = d ∧ (∀ᶠ v in cofinite, Y.HasIsobaricSatakeParameters v (α v)) ∧ ∀ τ, ∃ l, Y.HasIsobaricInfinitesimalCharacter τ l ∧ OfWeight a l
 end
 
-def JoinInf : Prop :=
-  FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-    FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → ∀ (K : Type) [Field K] [NumberField K],
-      (WeakInduction ℚ K → WeakBaseChange ℚ K →
-        (FiniteCoverTheory.Statement.Always fun _ N ι => ∀ Λ : LanglandsGroupTheory.Labels N K, InfinitePlacesLabelled Λ ι ∧ WeightsMatch Λ ι) ∧ LiftsAtInfinity K ∧ ArtinIrreducible K) ∧
-      (AllWeakTransfers → ArtinEverywhere K)
-
 end GeneralLinearForms.Link

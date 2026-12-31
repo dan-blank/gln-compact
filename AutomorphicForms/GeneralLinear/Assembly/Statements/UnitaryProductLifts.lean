@@ -25,8 +25,4 @@ structure Frame3 : Type 1 extends Frame2 where
   repK : ∀ (E : Type) [Field E] [NumberField E] (α : Pl E → Multiset ℂ) (d : ℕ) (ρ : Param (level E).H d),
     (∀ᶠ v in cofinite, ∀ u, (level E).IsFrob v u → (ρ u).val.charpoly.roots = α v) → RepK E α
 
-def EndLift : Prop := (Frame → Lifts ℚ) ∧ (Frame3 → Lifts GaussianRationalField ∧
-  (∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K], WeakInduction ℚ K → WeakBaseChange ℚ K → Lifts K) ∧
-  (PrimeSteps → ∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K], Group.IsSolvable Gal(K/ℚ) → Lifts K))
-
 end GeneralLinearForms.LanglandsGroupStatements

@@ -30,7 +30,6 @@ instance : DirectSum.Decomposition (dg P) := (acts.theorem1.graded P).toDecompos
 theorem ac_mem (z : Z) (j) : ∀ y ∈ dg P j, ac P z y ∈ dg P j := acts.theorem1.act_mem P j z
 theorem ac_mul (y z : Z) : ac P (y * z) = ac P y * ac P z := map_mul (AlgHom.toEnd.comp (acts.act (W := obj P))) y z
 theorem ac_pow (z : Z) (n : ℕ) : ac P (z ^ n) = ac P z ^ n := map_pow (AlgHom.toEnd.comp (acts.act (W := obj P))) z n
-theorem ac_one : ac P 1 = 1 := map_one (AlgHom.toEnd.comp (acts.act (W := obj P)))
 theorem dg_eq_bot_of_two_mul_lt {j} (l : 2 * P.d < j) : dg P j = ⊥ := acts.theorem1.deg_eq_bot P l
 
 theorem norm_eigen {j y} {a : ℂ} (m : y ∈ dg P j) (n : y ≠ 0) (h : ac P z y = a • y) : ‖a‖ ^ 2 = modulus z ^ j := by

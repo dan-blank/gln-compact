@@ -1,5 +1,4 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.ArtinSum
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.SolubleTowers
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
 open NumberField Filter RamanujanSelberg Matrix

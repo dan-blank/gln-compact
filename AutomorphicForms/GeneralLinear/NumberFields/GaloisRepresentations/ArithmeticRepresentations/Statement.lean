@@ -69,14 +69,4 @@ def FromGeometry (r : LAdicRep K ℓ n) : Prop := ∃ (d c : ℕ) (S : Set (MvPo
 def GaloisSide : Prop := ∀ (K : Type) [Field K] [NumberField K], TatePoles K ∧ ∀ (ℓ : ℕ) [Fact ℓ.Prime], Examples K ℓ ∧ ClosedUnder K ℓ ∧ Restricts K ℓ ∧ Zeros K ℓ ∧ SemisimpleCohomologyRepsExist K ℓ ∧
   ∀ (n : ℕ) (r : LAdicRep K ℓ n), FromGeometry r → Arithmetic r ∧ ∃ w, ∀ j, ∃ a, PureOf j r w a
 
-def IsFormOf (w : ℤ) (a : Sys K) : Prop := ∃ (Y : RealIsobaricSum K) (c : Fin Y.r → Sys K) (l : Fin Y.r → (K →+* ℂ) → Multiset ℂ) (n : Fin Y.r → ℕ),
-  Has Y a ∧ IsLAlgebraicWith ⟨Y.r, Y.f, fun _ => -(w : ℝ) / 2⟩ (weighted w a) ∧
-  (∀ k, (∀ᶠ v in cofinite, Sat v (Y.f k).φ (c k v)) ∧ HasIsobaricInfinitesimalCharacter₂ (c k) (l k) ∧ Whole (c k) (∑ τ, l k τ) (Multiset.replicate (n k) 0)) ∧
-  lr a =ᶠ[cofinite] a ∧ lr a = ∑ k, lr (c k) ∧ HasIsobaricInfinitesimalCharacter₂ a (∑ k, l k) ∧ HasPole a (∑ k, n k) ∧ Whole a (∑ τ, ∑ k, l k τ) (Multiset.replicate (∑ k, n k) 0) ∧
-  (∀ l' T, Whole a l' T → T = Multiset.replicate (∑ k, n k) 0) ∧
-  ∀ (ℓ : ℕ) [Fact ℓ.Prime] (j : PadicAlgCl ℓ ≃+* ℂ), ∃ u : ∀ k, LAdicRep K ℓ (Y.f k).n, (∀ k, Irreducible (u k) ∧ Arithmetic (u k) ∧ PureOf j (u k) w (c k) ∧ n k = tateRank (u k) w) ∧
-    ∀ (d : ℕ) (r : LAdicRep K ℓ d), PureOf j r w a → d = Y.rank ∧ (Irreducible r ↔ Y.r = 1) ∧ ∀ σ, (r σ).val.trace = ∑ k, (u k σ).val.trace
-def FormSide : Prop := ∀ (K : Type) [Field K] [NumberField K], (EachDegree K fun i a => IsFormOf (-i) a) ∧
-  ∀ (ℓ : ℕ) [Fact ℓ.Prime] (j : PadicAlgCl ℓ ≃+* ℂ) (d : ℕ) (r : LAdicRep K ℓ d), (∀ w a, Arithmetic r → PureOf j r w a → IsFormOf w a) ∧
-    (FromGeometry r → ∃ w a, PureOf j r w a ∧ IsFormOf w a)
 end GeneralLinearForms.Reciprocity

@@ -39,17 +39,6 @@ theorem hasRoots {k : Type} [Field k] [NumberField k] (api : LocalRootRules k) (
   · have := mt (fun h => e1.1 (s_WhittakerRays_St_half k v f z (a.1 h))) l
     omega
 
-theorem schur {H : Type} [Group H] [TopologicalSpace H] {d : ℕ} (hd : 0 < d) (ρ : Param H d)
-    (h : ∀ V : Submodule ℂ (Fin d → ℂ), (∀ g, ∀ x ∈ V, (ρ g).val *ᵥ x ∈ V) → V = ⊥ ∨ V = ⊤) : Schur ρ := by
-  by_contra n
-  obtain ⟨P, p, p0, p1, c⟩ := exists_proj hd ρ n
-  rcases h (LinearMap.ker P.toLin') fun g x hx => by
-    rw [LinearMap.mem_ker, toLin'_apply] at hx ⊢
-    rw [mulVec_mulVec, (c g).eq, ← mulVec_mulVec, hx, mulVec_zero] with e | e
-  · refine p1 (toLin'.injective (LinearMap.ext fun x => LinearMap.ker_eq_bot.1 e ?_))
-    simp [mulVec_sub, p.isIdempotentElem.eq]
-  · exact p0 (toLin'.injective (by simpa using e))
-
 theorem roots_eq {d : ℕ} (U : unitaryGroup (Fin d) ℂ) {a : Multiset ℂ} (h0 : 0 ∉ a) (h : ∀ j : ℕ+, (U ^ (j : ℕ)).val.trace = ps j a) : U.val.charpoly.roots = a := by
   refine vandermonde_moment_uniqueness.2 _ _ (fun z => (Multiset.mem_add.1 z).elim (fun z => ?_) h0) fun j hj => (uni_pow U j).trans (h ⟨j, hj⟩)
   have := (Polynomial.mem_roots'.1 z).2

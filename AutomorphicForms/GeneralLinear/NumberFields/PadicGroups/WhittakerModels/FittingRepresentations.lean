@@ -23,11 +23,7 @@ variable {π π' : Irr v n} {A B : Space L n} {w : GLv v n → ℂ}
 def functionalCoefficientMap (π : Adm v n) (Λ : Module.Dual ℂ π.V) : π.V →ₗ[ℂ] (GLv v n → ℂ) := LinearMap.pi fun g => Λ ∘ₗ π.ρ g
 theorem coe_functionalCoefficientMap (π : Adm v n) (Λ : Module.Dual ℂ π.V) : ⇑(functionalCoefficientMap π Λ) = π.coef Λ := rfl
 theorem coef_move (π : Adm v n) (Λ : Module.Dual ℂ π.V) (x y g) : π.coef Λ (π.ρ y x) g = π.coef Λ x (g * y) := by simp [Adm.coef]
-theorem coef_comb (π : Adm v n) (Λ : Module.Dual ℂ π.V) (x ν) : π.coef Λ (comb π.ρ ν x) = act ν (π.coef Λ x) := funext fun g => by
-  simp [Adm.coef, comb, act, Finsupp.sum]
 theorem space_ext (h : A.W = B.W) : A = B := by cases A; cases B; congr
-theorem model_ext {M M' : Model t L n} (h : M.W = M'.W) (h' : M.φ = M'.φ) : M = M' := by
-  cases M; cases M'; congr; exact space_ext h
 theorem right_mem (h : w ∈ A.W) (y : GLv v n) : (fun g => w (g * y)) ∈ A.W := by
   simpa [funext (Pairs.act_single y 1 w)] using A.move w h (Finsupp.single y 1)
 theorem exists_level (h : w ∈ A.W) : ∃ e : Level v, IsCongruenceRightInvariant v e.1 w := by
@@ -84,12 +80,6 @@ theorem fits_unique (hA : A.Regular) (h : π.Fits A) (h' : π.Fits B) : B = A :=
   obtain ⟨Λ, b⟩ := h'
   obtain ⟨x, -, rfl⟩ := b.surjOn hw
   exact (model_eq hA h).subset ⟨Λ, x, (whittaker b).2, rfl⟩
-theorem bijOn (hA : A.Regular) (h : π.Fits A) {Λ} (hΛ : π.Whittaker L Λ) (ne : Λ ≠ 0) : Set.BijOn (π.coef Λ) Set.univ A.W := by
-  obtain ⟨Λ₀, b⟩ := h
-  obtain ⟨a, rfl⟩ := (((s_regular L n A hA).2 π Λ₀ b).2.1 Λ).1 hΛ
-  have e : π.coef (a • Λ₀) = π.coef Λ₀ ∘ (a • ·) := by ext x g; simp [Adm.coef]
-  exact e ▸ b.comp (Set.bijOn_univ.2 (MulAction.bijective (Units.mk0 a (left_ne_zero_of_smul ne))))
-
 theorem fits_twist {χ : (kv v)ˣ → ℂ} (h : π.Fits A) (tw : π.Twist π' χ) (hB : ↑B.W = Pairs.twist χ '' (A.W : Set (GLv v n → ℂ))) : π'.Fits B := by
   obtain ⟨Λ, b⟩ := h
   obtain ⟨e, he⟩ := tw

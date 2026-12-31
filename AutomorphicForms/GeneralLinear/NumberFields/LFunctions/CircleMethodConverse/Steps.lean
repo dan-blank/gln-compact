@@ -65,10 +65,6 @@ structure Good (C : ℝ) (k : GA r E → ℂ) : Prop where
 variable (E) in
 def St_ker : Prop := ∀ r ≥ 1, ∀ n ≥ 1, ∀ (φ : RealMat r r E → ℂ) (R : ℝ), Bump φ → r < R → ∃ C, ∀ a ξ, Bdd a →
   (∀ i, Good C (ker (a i) φ R (ξ i))) ∧ ∃ k : GA r E → ℂ, Good C k ∧ ∀ f, Bc f → ∀ w : ℂ, 0 ≤ w.re → ops a φ (R + w) ξ n f = act (fun x => power w x * k x) f
-variable (E) in
-def St_act : Prop := ∀ r (k : GA r E → ℂ), Integrable k .haar → ‖convolutionOperatorL2 k‖ ≤ ∫ x, ‖k x‖ ∂.haar ∧ star (convolutionOperatorL2 k) = convolutionOperatorL2 (fun x => conj (k x⁻¹)) ∧
-  ∀ f, Bc f → Bc (act k f) ∧ ∀ w, Spectral.Rep w f → Spectral.Rep (convolutionOperatorL2 k w) (act k f)
-
 def InClass (α : Place E → Fin r → ℂ) (f : GA r E → ℂ) : Prop :=
   (∃ S, IsForm S α f) ∧ ∃ m ≠ 0, ∀ κ ∈ Spectrum.principal r m E, ∀ g, f (g * κ) = f g
 def pol (β : Multiset ℂ) (X : ℂ) : ℂ := (β.map (1 - · * X)).prod
@@ -252,11 +248,6 @@ def St_dirichlet : Prop := ∀ n ≥ 1, (∃ C : ℝ, ∀ M ≥ (1 : ℝ), volum
     (deep v k * g)⁻¹.1 *ᵥ (y + rat t) ∈ arc (E := E) (C * (pnorm v : ℝ) ^ ((k * n : ℝ) / ((n + 1) * Module.finrank ℚ E)))
 def St_last : Prop := ∀ n (D : Data E n) a (θ : ℝ) v, Bdd a → (n + 1) * θ < n + 2 → Major D a θ → Negligible v (D.rows a n)
 def St_rows : Prop := ∀ n (D : Data E n) a v, Bdd a → ∀ j < n, Negligible v (D.rows a (j + 1)) → Negligible v (D.rows a j)
-def St_pieri : Prop := ∀ n (v : Place E) (c : ℕ → ℂ) (p : ℕ → GL (Fin n) (Loc v) → ℂ), SelfDual (localAdditiveCharacter₂ 1 v) →
-  (∀ y, ∀ κ ∈ maximalCompact n v, p 0 (upper y * κ) = localAdditiveCharacter₂ 1 v (simple y)) → (∀ g, p 0 g ≠ 0 → ∃ y, ∃ κ ∈ maximalCompact n v, g = upper y * κ) →
-  (∀ i g, p (i + 1) g = intAt fun x => if ∀ j l, ‖x j l‖ ≤ 1 then c i ^ (ordAt x.1.det).toNat * p i (g * x⁻¹) else 0) →
-  (∀ i g, p i g ≠ 0 → ∃ y, ∀ j l, ‖(upper y * g : GL (Fin n) (Loc v)) j l‖ ≤ 1) ∧
-  ∀ i ≤ n, ∀ k : ℕ, p i (heckeMatrix (fin v (primeIdele v) ^ k) i) = (∏ j ∈ Finset.range i, (pnorm v : ℂ) ^ j * c j) ^ k
 def St_one : Prop := ∀ n, ∃ D : Data E n, ∀ a, Bdd a → D.rows a 0 1 ≠ 0
 def St_deep : Prop := ∀ n (D : Data E n) a v k g, Bdd a → SelfDual (localAdditiveCharacter₂ 1 v) → comp v g ∈ maximalCompact (n + 1) v →
   D.rows a 0 (deep v k * g) = (∏ j ∈ Finset.range (n + 1), (pnorm v : ℂ) ^ j * a j v / (pnorm v : ℂ) ^ (n + 2)) ^ k * D.rows a 0 g

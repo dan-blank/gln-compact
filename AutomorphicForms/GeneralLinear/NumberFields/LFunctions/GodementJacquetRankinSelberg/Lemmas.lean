@@ -42,8 +42,6 @@ theorem act_apply (ν : Mx n F →₀ ℂ) (W : Mx n F → ℂ) (x : Mx n F) : a
   simp [act, Finsupp.sum, right]
 @[simp] theorem act_single (h : Mx n F) (a : ℂ) (W : Mx n F → ℂ) : act (Finsupp.single h a) W = a • right h W := by
   simp [act]
-theorem act_add (ν ν' : Mx n F →₀ ℂ) (W : Mx n F → ℂ) : act (ν + ν') W = act ν W + act ν' W :=
-  Finsupp.sum_add_index' (fun _ => zero_smul _ _) fun _ _ _ => add_smul _ _ _
 theorem act_mapDomain (f : Mx n F → Mx n F) (ν : Mx n F →₀ ℂ) (W : Mx n F → ℂ) : act (ν.mapDomain f) W = ν.sum fun h a => a • right (f h) W :=
   Finsupp.sum_mapDomain_index (fun _ => zero_smul _ _) fun _ _ _ => add_smul _ _ _
 theorem of_sharp (h : Mx n F) : of (sharp h) = ((of h)⁻¹ᵀ).submatrix (fun i => -i) fun i => -i := rfl

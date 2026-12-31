@@ -1,5 +1,4 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SolubleFields.Statement02
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.SolubleTowers
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CyclicBaseChange.Main
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RationalField.InducedTestForms
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Cuspidality.BaseChangeInductionRules

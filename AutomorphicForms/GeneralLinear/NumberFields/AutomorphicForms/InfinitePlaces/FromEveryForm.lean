@@ -1,5 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.InfinitePlaces.GaloisArtinRepresentationParameters
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Lifts
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Main
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.LiftStatement
 import AutomorphicForms.GeneralLinear.Assembly.Theorems.InfinitePlacesArtin
 import GaussianModel.FiniteCovers.MainTheoremPart03
 import GaussianModel.FiniteCovers.CuspForms.Main
@@ -87,20 +88,5 @@ theorem exists_family (hE : LanglandsGroupTheory.Equipped L) (hA : LanglandsGrou
   exact ⟨fun E a b => M ⟨E, a, b⟩, Function.update_self ..⟩
 
 end I
-
-theorem joinInf_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinInf := by
-  intro hI Q F hK hC hB K _ _
-  have : AutomorphicGLn.Statement.IsImaginaryQuadratic GaussianRationalField := FormsAsCovers.Close.isImaginaryQuadratic
-  have c := (H hI).2 Q F hK hC hB
-  have g := (H hI).1 _ (F GaussianRationalField) (hK.2 _).1
-  obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.Main.equipped_exists
-  obtain ⟨Z, N, hA⟩ := (LanglandsGroupTheory.Main.theorem4 L Θ).2
-  obtain ⟨ι, hι⟩ := FiniteCoverTheory.Main.setting.infinite N hE
-  have Λ (E : Type) [Field E] [NumberField E] : LanglandsGroupTheory.Labels N E := (FiniteCoverTheory.Main.setting.labels hE hA hι E).1.some
-  have e := endInf (I.frame4 R.real hI hK hC hB c g hE hA Λ hι.choose_spec.1 hι.choose_spec.2) K
-  refine ⟨fun i b => ⟨fun L _ _ Θ Z N ι hE hA hι Λ => ?_, (e.1 i b).2.1, (e.1 i b).2.2.2 (I.galois hE hA hι (Λ K))⟩, e.2⟩
-  obtain ⟨M, rfl⟩ := I.exists_family hE hA hι Λ
-  have e := (endInf (I.frame4 R.real hI hK hC hB c g hE hA M hι.choose_spec.1 hι.choose_spec.2) K).1 i b
-  exact ⟨e.1, e.2.2.1⟩
 
 end GeneralLinearForms.Link

@@ -1,6 +1,8 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.RepresentationsGoodField.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.Steps
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.SolubleTowers
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.Theorem
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodFieldLocal.Main
+import AutomorphicForms.GeneralLinear.NumberFields.Assembly.GaussianField.Unconditional
 
 open NumberField Filter RamanujanSelberg
 open GeneralLinearForms.SatakeSystemBackground (Sys ten ch)

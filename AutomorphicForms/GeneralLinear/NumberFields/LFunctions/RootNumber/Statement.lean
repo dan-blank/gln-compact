@@ -29,8 +29,4 @@ end
 
 def JoinEps : Prop := FormsOfAllRanks.Statement.RiemannHypothesis → FormsOfAllRanks.Statement.RankOne → Main.Everywhere ℚ →
   ∀ (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K], Main.Unramified K → WeakInduction ℚ K → Local K ∧ Iwahori K ∧ Product K
-def JoinEqual : Prop := FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-  FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → AllWeakTransfers →
-  ∀ R : Family, IsRec R → ∀ (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K], Local K ∧ Iwahori K ∧ Product K ∧ Equal K R
-
 end GeneralLinearForms.EpsilonFactors₂

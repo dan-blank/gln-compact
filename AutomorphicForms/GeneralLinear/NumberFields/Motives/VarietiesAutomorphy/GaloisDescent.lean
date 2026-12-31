@@ -40,13 +40,6 @@ theorem mem_of_onCoeff {I : Ideal (MvPolynomial σ F)} {g} (h : ∀ l : F →ₗ
     exact Finset.sum_congr rfl fun _ _ => by rw [Algebra.smul_def, mul_comm]; rfl
   · simp [notMem_support_iff.1 z]
 
-theorem mem_of_map_mem {E : Set (MvPolynomial σ k)} {g} (h : map (algebraMap k F) g ∈ Ideal.span (map (algebraMap k F) '' E)) : g ∈ Ideal.span E := by
-  obtain ⟨l, hl⟩ := (Algebra.linearMap k F).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 (algebraMap k F).injective)
-  convert onCoeff_mem l h
-  ext m
-  rw [coeff_onCoeff, coeff_map]
-  exact (LinearMap.congr_fun hl _).symm
-
 end
 
 theorem exists_sum_aut (l : Qbar →ₗ[ℚ] ℚ) (s : Finset Qbar) : ∃ (ι : Type) (_ : Fintype ι) (a : ι → Qbar) (τ : ι → Qbar ≃+* Qbar), ∀ x ∈ s, algebraMap ℚ Qbar (l x) = ∑ i, a i * τ i x := by

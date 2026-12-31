@@ -52,9 +52,6 @@ theorem IsEndomorphismOn.fin (h : IsEndomorphismOn P A) [FiniteDimensional ℂ P
 theorem opD (h3 : St_lie k n) (l : ∀ φ ∈ Q, IsSmoothWithLevel φ) {X} (m : ∀ φ ∈ Q, D X φ ∈ Q) : IsEndomorphismOn Q (D X) :=
   let ⟨_, _, _, _, d, hP, hd, _⟩ := h3
   IsEndomorphismOn.res ⟨d X, hd X⟩ (fun φ h => (hP φ).2 (l φ h)) m
-theorem isEndomorphismOn_laplacian (h3 : St_lie k n) (l : ∀ φ ∈ Q, IsSmoothWithLevel φ) (m : ∀ φ ∈ Q, LieLaplacian e φ ∈ Q) : IsEndomorphismOn Q (LieLaplacian e) :=
-  let ⟨_, _, _, _, d, hP, hd, _⟩ := h3
-  IsEndomorphismOn.res (IsEndomorphismOn.la fun X => ⟨d X, hd X⟩) (fun φ h => (hP φ).2 (l φ h)) m
 theorem D_sum (h3 : St_lie k n) {φ} (h : IsSmoothWithLevel φ) (c : Fin r → ℝ) : D (∑ i, c i • e i) φ = ∑ i, c i • D (e i) φ := by
   obtain ⟨-, -, -, P, d, hP, hd, -⟩ := h3
   have := hd (∑ i, c i • e i) ⟨φ, (hP φ).2 h⟩

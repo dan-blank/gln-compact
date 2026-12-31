@@ -66,23 +66,4 @@ theorem exists_bound (hf : IsConvexDegree f)
 
 end Convex
 
-section Family
-
-variable {K : Type} [Field K] [NumberField K] {J : LabelledMatrixFun K (PartitionProfile × ℝ)}
-  {Δ : HeightOneSpectrum (𝓞 K) → LabelledMatrixFun (𝓞 (AlgebraicClosure K)) (PartitionProfile × ℝ)}
-
-theorem pairDegree_local_le (h : IsLocalDegreeFamily J Δ) (𝔭 : HeightOneSpectrum (𝓞 K))
-    (p q : PartitionProfile × ℝ) : pairDegree (Δ 𝔭) p q ≤ pairDegree J p q := by
-  simpa [pairDegree, fromCols_map] using
-    h.le 𝔭 (1 : Matrix Unit Unit (𝓞 K)).bordered_mulVec_surjective (Sum.elim (fun _ => p) fun _ => q)
-
-theorem tail_global (h : IsLocalDegreeFamily J Δ) :
-    ∀ g a, pairDegree J (frame g a) 0 ≤ laplace a := h.pairDegree_zero_le
-
-theorem tail_local (h : IsLocalDegreeFamily J Δ) (𝔭 : HeightOneSpectrum (𝓞 K)) :
-    ∀ g a, pairDegree (Δ 𝔭) (frame g a) 0 ≤ laplace a :=
-  fun g a => (pairDegree_local_le h 𝔭 _ _).trans (h.pairDegree_zero_le g a)
-
-end Family
-
 end ExactProducts

@@ -108,13 +108,10 @@ theorem projectionToCompletionsAbove_archEmbedding (v : Pl k) (y : GL (Fin m) (E
 variable (X : CyclicTwistData k K)
 theorem CyclicTwistData.mPv_s (v : Pl k) (x : G K m) : mp (ProjectionToCompletionsAbove v) (mp X.s x) = mp (X.sv v) (mp (ProjectionToCompletionsAbove v) x) := mp_congr fun _ _ => X.cmp.2.2.1 v _
 theorem CyclicTwistData.ginf_mp_s (x : G K m) : glInfiniteComponent (mp X.s x) = mp (X.sE : EE K →+* EE K) (glInfiniteComponent x) := mp_congr fun _ _ => X.cmp.2.1 _
-theorem CyclicTwistData.cw_mp_lv_eq_lo {v : Pl k} (w : Ov K v) (x : AdicGeneralLinear v m) : cw w (mp (lv X.toExt v) x) = X.lo w x := rfl
 theorem CyclicTwistData.mp_lv_mem_KV_iff {v : Pl k} {x : AdicGeneralLinear v m} : mp (lv X.toExt v) x ∈ IntegralGLAbove K v m ↔ x ∈ KO v m := by
   rw [mem_integralGLAbove_iff_entries, (adelicAnalysis_aux_three_holds k m).ko]
   exact forall₂_congr fun a b => and_congr (X.int v _) (X.int v _)
 theorem CyclicTwistData.sv_mem_OV {v : Pl k} {x : CompletionsAbove K v} (h : x ∈ IntegersAbove K v) : X.sv v x ∈ IntegersAbove K v := X.cmp.2.2.2 v ⟨x, h⟩ ▸ (X.so v ⟨x, h⟩).2
-theorem CyclicTwistData.mp_sv_mem_KV {v : Pl k} {x : GL (Fin m) (CompletionsAbove K v)} (h : x ∈ IntegralGLAbove K v m) : mp (X.sv v) x ∈ IntegralGLAbove K v m :=
-  mem_integralGLAbove_iff_entries.2 fun a b => ⟨X.sv_mem_OV (mem_integralGLAbove_iff_entries.1 h a b).1, X.sv_mem_OV (mem_integralGLAbove_iff_entries.1 h a b).2⟩
 theorem map_nrm {M M' F : Type} [Monoid M] [Monoid M'] [FunLike F M M'] [MonoidHomClass F M M'] (f : F) {σ : M → M} {σ' : M' → M'}
     (h : ∀ x, f (σ x) = σ' (f x)) (y : M) (r : ℕ) : f (nrm σ y r) = nrm σ' (f y) r := by
   induction r with

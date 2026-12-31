@@ -17,6 +17,4 @@ theorem dictionary : AutomorphicFormDictionary := classicalAdelicEigenformStep_h
 theorem forms : Forms := s_forms (s_one ℚ) dictionary (s_sharp ℚ) (s_const ℚ (s_cos ℚ)) s_tau
 theorem examples : Examples := ⟨dictionary, forms, s_ends forms.discriminant, s_curves⟩
 theorem elliptic_of : MainTheorems₃.Result → MainTheorems₃.Varieties → Elliptic := s_ell fun K _ _ => s_exp K (s_const K (s_cos K))
-theorem elliptic (t : AdelicTransferComparison.Transfers) : Elliptic := elliptic_of (MainTheorems₃.all t).1 (MainTheorems₃.all t).2
-
 end GeneralLinearForms.Examples₂

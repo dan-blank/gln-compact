@@ -46,7 +46,6 @@ theorem test_ball {r : ℝ} (hr : 0 < r) : IsLocallyConstant (fun x : Fin m → 
   rw [sub_add_cancel] at h1 h2
   rw [mem_closedBall_iff_norm] at hy
   exact if_congr ⟨fun a => h2.trans (max_le (norm_sub_rev x y ▸ hy) a), fun a => h1.trans (max_le hy a)⟩ rfl rfl
-theorem test_star (h : IsLocallyConstant Φ) (h' : HasCompactSupport Φ) : IsLocallyConstant (star Φ) ∧ HasCompactSupport (star Φ) := ⟨h.comp star, h'.comp_left (star_zero _)⟩
 theorem star_act (ν : GLv v n →₀ ℂ) (w : GLv v n → ℂ) : star (act ν w) = act (ν.mapRange star (star_zero _)) (star w) := funext fun g => by
   rw [act, Finsupp.sum_mapRange_index (by simp)]; simp [act, Finsupp.sum]
 theorem diagPow_shift (ϖ : (kv v)ˣ) (j : ℤ) (l : Fin n → ℤ) : diagPow ϖ (fun i => j + l i) = blockScalarDiagonal n (ϖ ^ j) * diagPow ϖ l := by
@@ -71,13 +70,10 @@ theorem norm_le_of_ne_zero (h : Left L.ψ w) (t0 : t ≠ 0) (t1 : ‖t‖ < 1) (
 
 theorem left_self (d : Datum v n n) (g) : d.left le_rfl g = d.W g * d.W' g * d.Φ (lastRow₄ g) := by simp [Datum.left, up_self]
 theorem left_of_lt (lt : m < n) (d : Datum v n m) (g) : d.left lt.le g = d.W (up lt.le g) * d.W' g := by simp [Datum.left, lt.ne]
-theorem left_norm_sq (w : GLv v n → ℂ) (φ : (Fin n → kv v) → ℝ) : Datum.left ⟨w, star w, fun x => φ x⟩ le_rfl = fun g => ((‖w g‖ ^ 2 * φ (lastRow₄ g) : ℝ) : ℂ) := funext fun g => by simp [left_self, mul_conj']
 theorem left_ball (w : GLv v n → ℂ) (r : ℝ) : Datum.left ⟨w, star w, fun x => if ‖x‖ ≤ r then 1 else 0⟩ le_rfl = fun g => ((if ‖lastRow₄ g‖ ≤ r then ‖w g‖ ^ 2 else 0 : ℝ) : ℂ) := funext fun g => by
   rw [left_self]; dsimp only; split_ifs <;> simp [mul_conj']
 theorem left_star_eq (le : m ≤ n) (d : Datum v n m) : star (d.left le) = Datum.left ⟨star d.W, star d.W', star d.Φ⟩ le := funext fun g => by
   simp only [Datum.left, Pi.star_apply, star_mul']; split_ifs <;> simp
-def moved (le : m ≤ n) (d : Datum v n m) (y : GLv v m) : Datum v n m := ⟨fun g => d.W (g * up le y), fun g => d.W' (g * y), fun x => d.Φ (x ᵥ* y.val)⟩
-theorem left_moved (le : m ≤ n) (d : Datum v n m) (y : GLv v m) : (moved le d y).left le = fun g => d.left le (g * y) := funext fun g => by simp only [Datum.left, moved, map_mul, lastRow_mul₂]
 theorem zeta_centre (d : Datum v n n) {ω ω'} (h : Central ω d.W) (h' : Central ω' (star d.W')) {z : (kv v)ˣ} {j : ℤ} (hz : ‖z.val‖ = q v ^ (-j)) (s : ℂ) :
     ω z * conj (ω' z) * qs v s ^ (n * j) * zeta L.μ L.ϖ n (Datum.left ⟨d.W, d.W', fun x => d.Φ (z.val • x)⟩ le_rfl) s = zeta L.μ L.ϖ n (d.left le_rfl) s := by
   rw [← Zeta.centre (d.left le_rfl) hz, sub_self, zero_div, sub_zero, mul_comm (_ * conj _), mul_assoc, ← Zeta.smul]
@@ -90,15 +86,6 @@ variable (L) in
 def flipped (d : Datum v n m) : Datum v n m := ⟨star (sharp n d.W), star (sharp m d.W'), star (hat L.μ L.ψ d.Φ)⟩
 theorem right_eq_star (le : m ≤ n) (hn : n ≤ m + 1) (d : Datum v n m) : d.right L.μ L.ψ = star ((flipped L d).left le) := funext fun g => by
   rw [left_star_eq, Datum.right, rowIntegral_of_le _ le hn, sharp_of_le le hn]; simp only [Datum.left, flipped, star_star]
-variable (L) in
-theorem right_eq_star_act (le : m ≤ n) (ht : t ≠ 0) : ∃ ν : GLv v n →₀ ℂ, ∀ d : Datum v n m, Left L.ψ d.W → IsCongruenceRightInvariant v t d.W →
-    d.right L.μ L.ψ = star (Datum.left ⟨act ν (flipped L d).W, (flipped L d).W', (flipped L d).Φ⟩ le) := by
-  obtain ⟨ν, hν⟩ := Series.rowIntegral_act L.inv le ht
-  refine ⟨(ν.mapRange star (star_zero _)).mapDomain (· * weylUnit _ le), fun d h h' => funext fun g => ?_⟩
-  rw [left_star_eq, Datum.right, show rowIntegral L.μ _ g = _ from hν _ (h.sharp le) (smoothOfLevel_sharp le h') g]
-  simp only [Datum.left, flipped, star_star, Pi.star_apply, act_mapDomain]
-  rw [Finsupp.sum_mapRange_index (by simp)]
-  simp only [act, Finsupp.sum, star_sum, star_mul', star_star, sharp_eq_move le, mul_assoc]
 variable (L) in
 theorem left_level (le : m ≤ n) (hm : 0 < m) (ht : t ≠ 0) (h : IsLocallyConstant Φ) (h' : HasCompactSupport Φ) : ∃ t' ≠ (0 : kv v), ∃ C : ℕ, ∀ W W', Left L.ψ W → IsCongruenceRightInvariant v t W → IsCongruenceRightInvariant v t W' →
     IsCongruenceRightInvariant v t' (Datum.left ⟨W, W', Φ⟩ le) ∧ Zeta.Below L C (Datum.left ⟨W, W', Φ⟩ le) := by
@@ -165,12 +152,6 @@ theorem norm_centre (h : w ∈ A.W) (z g) : ‖w (blockScalarDiagonal n z * g)�
   obtain ⟨ω, a, b⟩ := A.centre
   rw [b w h z g, norm_mul, a, one_mul]
 theorem mk_mem {w' : GLv v m → ℂ} (h : w ∈ A.W) (h' : w' ∈ B.W) (k : IsLocallyConstant Φ) (k' : HasCompactSupport Φ) : (⟨w, star w', Φ⟩ : Datum v n m) ∈ A.pairData B := ⟨h, by simpa using h', k, k'⟩
-theorem moved_mem (le : m ≤ n) (h : d ∈ A.pairData B) (y) : moved le d y ∈ A.pairData B := ⟨right_mem h.1 _, right_mem h.2.1 y, Injective.Test.move h.2.2 y⟩
-theorem flipped_mem (h : d ∈ A.pairData B) : flipped L d ∈ A.pairData B := ⟨A.flip _ h.1, by simpa [flipped, sharp_star le_rfl] using B.flip _ h.2.1, test_star (test_hat L h.2.2.1 h.2.2.2).1 (test_hat L h.2.2.1 h.2.2.2).2.1⟩
-theorem exists_right (le : m ≤ n) (h : d ∈ A.pairData B) : ∃ d' ∈ A.pairData B, d'.Φ = star (hat L.μ L.ψ d.Φ) ∧ d.right L.μ L.ψ = star (d'.left le) := by
-  obtain ⟨e, he⟩ := level h.1
-  obtain ⟨ν, H⟩ := right_eq_star_act L le e.2.1
-  exact ⟨⟨act ν _, _, _⟩, ⟨A.move _ (flipped_mem h).1 ν, (flipped_mem h).2⟩, rfl, H d (left h.1) he⟩
 theorem tempered_data (h : d ∈ A.pairData B) : d ∈ rankinSelbergData {W | IsWhittaker L.ψ W ∧ L.Tempered W} {W | IsWhittaker L.ψ⁻¹ W ∧ L.Tempered W} := ⟨A.whittaker _ h.1, star_star d.W' ▸ (B.whittaker _ h.2.1).imp whittaker_star tempered_star, h.2.2⟩
 theorem converges_left (le : m ≤ n) (h : d ∈ A.pairData B) : SmN v (d.left le) ∧ Converges L.μ L.ϖ n (d.left le) := ((s_series K v L n m le B.pos).2 d (tempered_data h) _ (by simp)).imp_right And.left
 theorem converges_right (le : m ≤ n) (h : d ∈ A.pairData B) : SmN v (d.right L.μ L.ψ) ∧ Converges L.μ L.ϖ n (d.right L.μ L.ψ) := ((s_series K v L n m le B.pos).2 d (tempered_data h) _ (by simp)).imp_right And.left
@@ -194,13 +175,10 @@ theorem equation_iff (le : m ≤ n) {β c} {a : ℕ} : A.Equation B le β c a �
   refine FactorsLeaf.has L le _ hβ.small (mul_ne_zero (norm_ne_zero_iff.1 (hc.trans_ne one_ne_zero)) (zpow_ne_zero _ (Equation.residueCardCpow_ne _))) _
     (fun d hd X hX => ((s_series K v L n m le B.pos).2 d (tempered_data hd) X hX).2) (fun d hd s s0 s1 => ?_) (monomials A B le)
   rw [← Zeta.eps_eq, mul_assoc _ (eulerFactorPolynomial _ _), ← H d hd s s0 s1, Laurent.qs_one_sub, EpsilonFactors₂.Loc.eul'_eq]
-theorem Equation.mono {le : m ≤ n} {β c a} (h : A.Equation B le β c a) {A' : Space L n} {B' : Space L m} (hA : A'.W ≤ A.W) (hB : B'.W ≤ B.W) : A'.Equation B' le β c a := (equation_iff le).2 ⟨h.1, h.2.1, fun d hd => ((equation_iff le).1 h).2.2 d ⟨hA hd.1, hB hd.2.1, hd.2.2⟩⟩
 def rep (A : Space L n) : Representation ℂ (GLv v n) A.W where
   toFun y := ⟨⟨fun w => ⟨fun g => w.1 (g * y), right_mem w.2 y⟩, fun _ _ => rfl⟩, fun _ _ => rfl⟩
   map_one' := LinearMap.ext fun w => Subtype.ext (funext fun g => congrArg w.1 (mul_one g))
   map_mul' y y' := LinearMap.ext fun w => Subtype.ext (funext fun g => congrArg w.1 (mul_assoc g y y').symm)
-theorem rep_apply (y g : GLv v n) (w : A.W) : (A.rep y w).1 g = w.1 (g * y) := rfl
-theorem comb_rep (ν) (w : A.W) : (comb A.rep ν w).1 = act ν w.1 := funext fun g => by simp [comb, act, Finsupp.sum, rep_apply]
 theorem fixed_rep (e : Level v) (w : A.W) : Fixed A.rep (e.grp n) w ↔ IsCongruenceRightInvariant v e.1 w.1 := by
   rw [smoothOfLevel_iff]; exact forall₂_congr fun k _ => Subtype.ext_iff.trans funext_iff
 end Space

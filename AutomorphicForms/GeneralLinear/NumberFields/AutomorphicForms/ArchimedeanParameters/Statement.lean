@@ -62,10 +62,4 @@ def AsaiInf (R : Family) (A : ArchFamily) : Prop := ∀ (K E : Type) [Field K] [
 
 def ArchUnique : Prop := ∀ (K : Type) [Field K] [NumberField K] (A A' : (K →+* ℂ) → Sys K → RealWeilGroup → ℂ), IsArch A → IsArch A' → ∀ τ γ, IsWeaklyAutomorphic γ → A τ γ = A' τ γ
 
-def EndArch : Prop := ArchUnique ∧ ∃ (R : Family) (A : ArchFamily), IsRec R ∧ (∀ (K : Type) [Field K] [NumberField K], IsArch (A (K := K))) ∧
-  Functorial R ∧ FunctorialInf A ∧ TensorInf R A ∧ AsaiInf R A
-
-def JoinArch : Prop := FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-  FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → AllWeakTransfers → EndArch
-
 end GeneralLinearForms.Twisted

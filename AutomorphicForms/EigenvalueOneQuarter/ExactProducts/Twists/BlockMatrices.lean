@@ -95,11 +95,6 @@ theorem vol_reindex (h : IsLogVolume vol) {v : Matrix ρ κ O} (hv : v.mulVec.Su
   simpa [Function.comp_assoc] using
     vol_reindex_le h (surjective_submatrix hv e e') e.symm e'.symm (a ∘ e')
 
-theorem vol_mono (h : IsLogVolume vol) {v : Matrix ρ κ O} (hv : v.mulVec.Surjective)
-    {a b : κ → T} (le : ∀ i, a i ≤ b i) : vol v a ≤ vol v b := by
-  classical
-  simpa using h.mul_mul_le 1 (v := v) 1 (a := b) (a' := a) (.one le) rfl hv (by simpa)
-
 theorem vol_le_fromCols (h : IsLogVolume vol) (u : Matrix ρ κ' O) {v : Matrix ρ κ O}
     (hv : v.mulVec.Surjective) (b : κ' → T) (a : κ → T) :
     vol v a ≤ vol (fromCols u v) (Sum.elim b a) := by

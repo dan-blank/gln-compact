@@ -15,11 +15,7 @@ lemma gl_det {g : M2} (h : g.det ≠ 0) : (gl g).det.val = (g.det : ℝ) := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, Matrix.det_fin_two]
   simp only [gl_val h]; push_cast; rfl
 
-lemma act_add (f f' : ℍ → ℂ) (g : M2) : act κ (f + f') g = act κ f g + act κ f' g := by
-  simp [act, SlashAction.add_slash]
 lemma act_zero (g : M2) : act κ 0 g = 0 := by simp [act]
-lemma act_sum {ι} (s : Finset ι) (f : ι → ℍ → ℂ) (g : M2) : act κ (∑ i ∈ s, f i) g = ∑ i ∈ s, act κ (f i) g := by
-  simp [act, Finset.smul_sum]
 lemma act_smul (c : ℂ) (f : ℍ → ℂ) {g : M2} (h : 0 < g.det) : act κ (c • f) g = c • act κ f g := by
   have : (0:ℝ) < (gl g).det.val := by rw [gl_det h.ne']; exact_mod_cast h
   simp only [act, ModularForm.smul_slash, σ, ite_eq_left this]; rw [smul_comm]; rfl

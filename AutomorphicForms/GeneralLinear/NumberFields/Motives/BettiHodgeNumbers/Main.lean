@@ -32,8 +32,6 @@ open GaussianVarieties
 
 theorem BettiHodgeNumbers.hodge (P : Factor) : KahlerHodge.Patched P ∧ KahlerHodge.HodgeTheorem P := BettiHodgeNumbers.hodge_of KahlerHodge.exteriorInnerProductProperties_holds KahlerHodge.s_top KahlerHodge.s_local KahlerHodge.s_ops KahlerHodge.s_volume KahlerHodge.s_adjoint KahlerHodge.s_packets KahlerHodge.s_frame KahlerHodge.s_fredholm KahlerHodge.s_harmonic KahlerHodge.s_hodge KahlerHodge.s_patch KahlerHodge.unitaryFrameReading_holds KahlerHodge.s_kahler KahlerHodge.s_end P
 
-theorem hodgeTheorem (P : Factor) : KahlerHodge.HodgeTheorem P := (BettiHodgeNumbers.hodge P).2
-
 theorem BettiHodgeNumbers.betti : VarietiesBetti ∧ JoinVarietiesHodge :=
   BettiHodgeNumbers.betti_of BettiHodgeNumbers.hodge DeRham.s_forms DeRham.s_dim DeRham.s_slot BettiHodgeNumbers.s_points BettiHodgeNumbers.s_cls BettiHodgeNumbers.s_iso BettiHodgeNumbers.s_comp BettiHodgeNumbers.s_scene BettiHodgeNumbers.s_labels BettiHodgeNumbers.s_rep BettiHodgeNumbers.infinitePlacesMatchGeometry_holds BettiHodgeNumbers.s_end
 

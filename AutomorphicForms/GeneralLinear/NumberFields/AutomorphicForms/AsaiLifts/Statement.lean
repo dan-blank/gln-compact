@@ -91,19 +91,4 @@ def TensorInduction (R : Family) : Prop := ∀ (K E : Type) [Field K] [NumberFie
 
 def pairs (a : Multiset ℂ) : Multiset ℂ := (a.powersetCard 2).map Multiset.prod
 
-def AsaiLiftsExist (R : Family) : Prop := ∀ (K E : Type) [Field K] [NumberField K] [Field E] [NumberField E] [Algebra K E] (c : Gal(E/K)), Module.finrank K E = 2 → c ≠ 1 →
-  ∀ (f : RealIsobaricSum E) (δ : Sys E) (s : ℂ), Has f δ → s = 1 ∨ s = -1 → ∃ (Y : RealIsobaricSum K) (γ : Sys K), Has Y γ ∧ Y.rank = f.rank ^ 2 ∧
-    (∀ (w : Pl E) a, f.HasIsobaricSatakeParameters w a →
-      (∀ (w' : Pl E) a', w' ≠ w → w'.under (𝓞 K) = w.under (𝓞 K) → f.HasIsobaricSatakeParameters w' a' → Y.HasIsobaricSatakeParameters (w.under (𝓞 K)) (ten a a')) ∧
-      (w.asIdeal.inertiaDeg (𝓞 K) = 2 → Y.HasIsobaricSatakeParameters (w.under (𝓞 K)) (a.map (s * ·) + (pairs a).bind (Polynomial.nthRoots 2))) ∧
-      (w.asIdeal.ramificationIdx (𝓞 K) = 2 → lr γ (w.under (𝓞 K)) = pairs a + if s = 1 then a.map (· ^ 2) else 0)) ∧
-    (∀ l l', HasIsobaricInfinitesimalCharacter₂ δ l → HasIsobaricInfinitesimalCharacter₂ γ l' → ∀ τ : E →+* ℂ, l' (τ.comp (algebraMap K E)) = (l τ).bind fun z => (l (τ.comp (c : E →+* E))).map (z + ·)) ∧
-    ∀ (p : Nat.Primes) (t : E →+* PadicAlgCl p), ∀ g ∈ CompletionLanglandsSubgroup (t.comp (algebraMap K E)),
-      R (t.comp (algebraMap K E)) γ g = if g ∈ CompletionLanglandsSubgroup t then R t δ g * R (t.comp (c : E →+* E)) δ g else s * R t δ (g ^ 2)
-
-def EndTwisted : Prop := ∃ R : Family, IsRec R ∧ Functorial R ∧ TensorInduction R ∧ AsaiLiftsExist R
-
-def JoinTwisted : Prop := FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-  FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → AllWeakTransfers → EndTwisted
-
 end GeneralLinearForms.Twisted

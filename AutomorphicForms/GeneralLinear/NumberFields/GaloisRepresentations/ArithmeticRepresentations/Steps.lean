@@ -61,6 +61,4 @@ structure St_pole : Prop where
   whole (a : Sys K) (n : ℕ) (l T) : HasPole a n → lr a =ᶠ[cofinite] a → Whole a l T → T = Multiset.replicate n 0
 def St_inv : Prop := ∀ (d : ℕ) (r : LAdicRep K ℓ d) (m : ℤ) (n : ℕ), n = mult C.H (C.ch j r) (unit C.H * ⇑(cycloPow (emb j) m)) →
   tateRank r (2 * m) ≤ n ∧ (Semisimple r → n = tateRank r (2 * m))
-variable (K) in
-def St_form : Prop := ∀ (d : ℕ) (r : LAdicRep K ℓ d) (w a), Arithmetic r → PureOf j r w a → IsFormOf w a
 end GeneralLinearForms.Reciprocity.ArithmeticRepresentations₂

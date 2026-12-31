@@ -23,8 +23,6 @@ section
 variable {π : Adm v n} {ℓ : π.V →ₗ[ℂ] J}
 theorem eigenmap_comp {k} (H : π.Eigenmap L k c ℓ) (f : J →ₗ[ℂ] J') : π.Eigenmap L k c (f ∘ₗ ℓ) :=
   ⟨H.1, fun x => ⟨fun u hu => congrArg f ((H.2 x).1 u hu), by simpa using congrArg f (H.2 x).2⟩⟩
-theorem eigenmap_pull {k} {σ : Adm v n} (H : π.Eigenmap L k c ℓ) (f : σ.V →ₗ[ℂ] π.V) (hf : ∀ g x, f (σ.ρ g x) = π.ρ g (f x)) : σ.Eigenmap L k c (ℓ ∘ₗ f) :=
-  ⟨H.1, fun x => by simpa only [LinearMap.comp_apply, hf] using H.2 _⟩
 theorem eigenmap_blocks (H : π.Eigenmap L m c ℓ) {g a b} (B : Blocks h g a b) (x) : ℓ (π.ρ g x) = ℓ (π.ρ (bd h (a, b)) x) := by
   rw [← (H.2 (π.ρ (bd h (a, b)) x)).1 _ B.left, ← rep_mul, inv_mul_cancel_right]
 theorem eigenmap_of_jacquet (L : Place v) {τ : Irr v m} {τ' : Irr v m'} {ℓ} (H : π.IsJacquet h τ τ' ℓ) : π.Eigenmap L m (τ.central L.ϖ) ℓ :=

@@ -48,11 +48,4 @@ def ArchimedeanParameterUniqueness : Prop := St_weil → St_shifts → (∀ (K :
 def St_exInf : Prop := ∀ M (P : RealPlace M) (A : ArchFamily), AsaiModelHypotheses M → P.Natural → P.Gives A → FunctorialInf A
 def St_signs : Prop := (∀ (k : Type) [Field k] [NumberField k], Main.Unramified k) → ∀ (R : Family) (A : ArchFamily), Functorial R → FunctorialInf A → TensorInf R A ∧ AsaiInf R A
 
-theorem glueArch (l12 : St_weil) (l13 : St_shifts) (l15 : St_nat) (l16 : St_arch) (l17 : ArchimedeanParameterUniqueness) (l18 : St_exInf) (l19 : St_signs)
-    (ws : ∀ (K : Type) [Field K] [NumberField K], Link.CompletedRiemannHypothesisSystems K) (M : Model) (P : RealPlace M) (h : AsaiModelHypotheses M) (fu : Functorial M.fam) : EndArch :=
-  have n := l15 l12 M P h
-  have ⟨A, g, a⟩ := l16 l13 ws M P h n
-  have e := l18 M P A h n g
-  ⟨l17 l12 l13 fun K _ _ => (h.rules K).1, M.fam, A, h.isRec, a, fu, e, l19 (fun k _ _ g => ((M.ev k).1 g).2.2.2.1) M.fam A fu e⟩
-
 end GeneralLinearForms.Twisted

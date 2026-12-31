@@ -65,54 +65,9 @@ theorem mv_prime (δ : Gal(E/ℚ)) (χ : HCh E) : ∀ᶠ w in cofinite, mv δ χ
   show χ (classNorm δ.toRingEquiv.toRingHom (primeClass w)) = _
   rw [b, pow_one, map_mul, h u a, mul_one]; rfl
 
-theorem dict (h68 : HeckeCharacterArtinEquiv) (h69 : St_moves) (M : Model) (Λ : Labels M.N E) (c : ModelCorollaries.Statement.Claims E)
-    (i : Λ.group.relIndex (normalizer (Λ.group : Set M.Z)) = Nat.card Gal(E/ℚ)) : CharactersAreHeckeCharacters Λ.group E := by
-  obtain ⟨art, a⟩ := h68 M E Λ c
-  obtain ⟨d, s, h⟩ := h69 M E Λ _ mem_nrm i
-  refine ⟨d, art, s, fun g => ⟨(h g).1, fun χ => (a _ _).2 ?_, fun χ k => ?_⟩⟩
-  · filter_upwards [(h g).2, mv_prime (d g) χ, (MovesP.tendsto_back (d g)).eventually ((a χ _).1 rfl)] with w p q r u f
-    rw [q]; exact r _ ((p u f).1 _ rfl)
-  · filter_upwards [(h g).2, (a χ _).1 rfl, Λ.eventually_exists] with w p r ⟨u, f⟩ e
-    rw [← r u f]
-    have : Subgroup.closure (Set.range fun v : Λ.group => (g.1 * v) ^ orderOf (d g)) ≤ (componentMapKernel (art χ)).map Λ.group.subtype := by
-      rw [Subgroup.closure_le]
-      rintro _ ⟨v, rfl⟩
-      let v' : normalizer (Λ.group : Set M.Z) := ⟨v, Subgroup.le_normalizer v.2⟩
-      have : ((g * v') ^ orderOf (d g)).1 ∈ Λ.group := (h _).1.1 (by rw [map_pow, map_mul, (h v').1.2 v.2, mul_one, pow_orderOf_eq_one])
-      exact ⟨⟨_, this⟩, k v _ rfl, rfl⟩
-    obtain ⟨x, m, e⟩ := this ((p u f).2 e)
-    exact Subtype.ext e ▸ m
-
 theorem complex {x : E} (h : x ^ 2 = -1) : IsTotallyComplex E := ⟨fun w => InfinitePlace.not_isReal_iff_isComplex.1 fun r => by
   have := congrArg (InfinitePlace.embedding_of_isReal r) h
   rw [map_pow, map_neg, map_one] at this
   nlinarith [sq_nonneg (InfinitePlace.embedding_of_isReal r x)]⟩
-
-theorem stage (h68 : HeckeCharacterArtinEquiv) (h69 : St_moves) (c : ∀ (E : Type) [Field E] [NumberField E], ModelCorollaries.Statement.Claims E) (M : Model) :
-    ∃ I : Subgroup M.Z, IsOpen (I : Set M.Z) ∧ ∀ H : Subgroup M.Z, IsOpen (H : Set M.Z) → ∃ (E : Type) (_ : Field E) (_ : NumberField E),
-      CharactersAreHeckeCharacters H E ∧ (H.Normal → IsGalois ℚ E) ∧ (H ≤ I → IsTotallyComplex E) := by
-  obtain ⟨L, _, _, _, S, q, -, named⟩ := FiniteCoverTheory.Join.exists_stage M.equipped M.absolute
-  have := S.ground.large
-  let M' : Model := ⟨L, S.Θ, M.Z, S.E.toCover, q, S.absolute⟩
-  let γ : M.Z →ₜ* GalQ := S.T.galois
-  obtain ⟨i, hi⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : Qbar) two_pos
-  refine ⟨pre γ (MulAction.stabilizer _ i), (stabilizer_isOpen_of_isIntegral i).preimage γ.continuous, fun H o => ?_⟩
-  have o' : IsOpen (H.map γ.toMonoidHom : Set GalQ) := γ.1.isOpenMap_of_sigmaCompact S.T.surjective γ.continuous _ o
-  let k := IntermediateField.fixedField (H.map γ.toMonoidHom)
-  have e : k.fixingSubgroup = H.map γ.toMonoidHom := InfiniteGalois.fixingSubgroup_fixedField ⟨_, Subgroup.isClosed_of_isOpen _ o'⟩
-  have fd : FiniteDimensional ℚ k := (InfiniteGalois.isOpen_iff_finite k).1 (by rw [e]; exact o')
-  have : NumberField k := {}
-  obtain ⟨Λ, n⟩ := named k k (.refl _)
-  have e' : H = pre γ k.fixingSubgroup := by
-    rw [e]; exact (Subgroup.comap_map_eq_self fun z m => FiniteCoverTheory.FiniteCovers.out S ⟨H, o⟩ z m).symm
-  have eq : Λ.group = H := by rw [e']; exact Subgroup.ext n.mem_iff
-  refine ⟨k, _, this, (congrArg (CharactersAreHeckeCharacters · k) eq).mp (dict h68 h69 M' Λ (c k) ?_), fun N => (InfiniteGalois.normal_iff_isGalois k).1 (e ▸ N.map _ S.T.surjective),
-    fun l => complex (x := ⟨i, (IntermediateField.mem_fixedField_iff _ _).2 ?_⟩) (Subtype.ext hi)⟩
-  · show Λ.group.relIndex (normalizer (Λ.group : Set M.Z)) = _
-    refine Eq.trans ?_ (count k)
-    rw [eq]
-    generalize k.fixingSubgroup = F at e'
-    rw [e', ← Subgroup.comap_normalizer_eq_of_surjective F S.T.surjective, Subgroup.relIndex_comap, Subgroup.map_comap_eq_self_of_surjective S.T.surjective]
-  · rintro _ ⟨z, m, rfl⟩; exact l m
 
 end GeneralLinearForms.Unique.FeedP

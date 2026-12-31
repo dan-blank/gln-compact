@@ -36,9 +36,6 @@ theorem hasSatakeK_iff {v : Pl E} {φ : G E n → ℂ} {α : Fin n → ℂ} : Ha
 def toRelease (f : EigenformK n E) : FormsOfAllRanks.Statement.Eigenform n E :=
   ⟨f.φ, f.S, f.α, isCuspK_iff.1 f.cusp, fun v hv => hasSatakeK_iff.1 (f.sat v hv)⟩
 
-def ofRelease (f : FormsOfAllRanks.Statement.Eigenform n E) : EigenformK n E :=
-  ⟨f.φ, f.S, f.α, isCuspK_iff.2 f.cusp, fun v hv => hasSatakeK_iff.2 (f.satake v hv)⟩
-
 theorem mem_params (f : EigenformK n E) (v : Pl E) (i : Fin n) : f.α v i ∈ f.params v :=
   Multiset.mem_map_of_mem _ (Finset.mem_univ_val i)
 
@@ -87,47 +84,7 @@ theorem exists_eigenform {v : Pl E} {φ : G E n → ℂ} {α : Fin n → ℂ} (c
   refine ⟨⟨ψ, fin.toFinset, β, isCuspK_iff.2 c, fun u o => hasSatakeK_iff.2 (b2 u o)⟩, fun o => ?_, b1 v rfl⟩
   exact fin.mem_toFinset.1 o ⟨α, s⟩
 
-theorem ramanujan_at (U : ∀ f : Form E, Eigen f → ∀ v a, Sat v f.φ a → ∀ z ∈ a, ‖z‖ = 1) : RamanujanAt E := by
-  intro n v φ α c s i
-  obtain ⟨X, o, rfl⟩ := exists_eigenform c s
-  obtain ⟨f, hf⟩ := (s_eig E).2 n i.pos X
-  exact U f (eigen_of_par hf) v _ (hf v o) _ (mem_params X v i)
-
-theorem ramanujan_at_of_tempered (T : ∀ f : Form E, Eigen f → f.Tempered) : RamanujanAt E :=
-  ramanujan_at fun f hf => (T f hf).2.2.2.1
-
-theorem ramanujan_at_of_unramified (U : GeneralLinearForms.Main.Unramified E) : RamanujanAt E :=
-  ramanujan_at fun f _ => U f
-
-theorem eigenform_of_temperedAE (T : ∀ n, TemperedAlmostEverywhereInRank E n) (f : FormsOfAllRanks.Statement.Eigenform n E) : ∀ᶠ v in cofinite, ∀ i, ‖f.α v i‖ = 1 := by
-  refine eventually_all.2 fun i => ?_
-  obtain ⟨g, hg⟩ := (s_eig E).2 n i.pos (ofRelease f)
-  have t : ∀ᶠ v in cofinite, ∃ a, Sat v g.φ a ∧ ∀ z ∈ a, ‖z‖ = 1 := T _ g rfl (eigen_of_par hg)
-  refine (t.and f.S.eventually_cofinite_notMem).mono ?_
-  rintro v ⟨⟨a, ha, one⟩, o⟩
-  refine one _ ?_
-  rw [satake_uniqueness E g v a _ ha (hg v o)]
-  exact mem_params (ofRelease f) v i
-
 theorem temperedAE_of_induction (h : TemperedOffLevel) (w : WeakInduction ℚ E) : ∀ n, TemperedAlmostEverywhereInRank E n :=
   (unit_moduli_pass_along_extensions ℚ E).1 w (temperedAE_rat h)
-
-theorem ramanujan_at_of_induction (h : TemperedOffLevel) (p : LiftsAndProducts) (x : HalfIntegralExponents) (m : WPr E) (w : WeakInduction ℚ E) :
-    RamanujanAt E :=
-  ramanujan_at_of_tempered fun f _ => (s_TemperedEverywhere_St_EvI p x ℚ E m w).2 (temperedAE_rat h) f
-
-theorem ramanujan_at_of_theoremC [IsTotallyReal E] (hC : RamanujanSelberg.TotallyRealFunctorialityTheorem) (T : ∀ n, TemperedAlmostEverywhereInRank E n) : RamanujanAt E :=
-  ramanujan_at_of_tempered fun f hf =>
-    have := (numberFieldPlaces_residueCard_holds E).2.1
-    (hC E).2.1 f (Or.inl (T _ f rfl hf).exists)
-
-theorem ramanujan_rat_of_theoremC (h : TemperedOffLevel) (hC : RamanujanSelberg.TotallyRealFunctorialityTheorem) : RamanujanAt ℚ :=
-  ramanujan_at_of_theoremC hC (temperedAE_rat h)
-
-theorem ramanujan_of_weakTransfers (h : TemperedOffLevel) (p : LiftsAndProducts) (w : AllWeakTransfers) (n : ℕ) : RamanujanBound.Statement.Ramanujan n :=
-  fun k _ _ => ramanujan_at_of_tempered (fun f _ => ((s_GammaPoleCount_St_W2 p w).2 ℚ (temperedAE_rat h) k).1 f) n
-
-theorem ramanujan_of_transfers (h : TemperedOffLevel) (t : GeneralLinearForms.AdelicTransferComparison.Transfers) (n : ℕ) : RamanujanBound.Statement.Ramanujan n :=
-  ramanujan_of_weakTransfers h (GeneralLinearForms.AdelicTransferComparison.toBoth t).1 (GeneralLinearForms.AdelicTransferComparison.toBoth t).2 n
 
 end UnramifiedPlaces

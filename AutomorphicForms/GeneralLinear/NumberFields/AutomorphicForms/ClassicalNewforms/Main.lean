@@ -26,6 +26,5 @@ theorem converse : Converse := s_base.elim fun B => s_bij B atkinLehner (s_artin
   (s_int B (fun _ _ _ _ _ _ _ => seven B) (s_data B) (s_artin B) s_brauer)
 
 theorem newforms : Newforms := s_base.elim fun B => ⟨atkinLehner, (matching B).1, converse, (s_table B (matching B)).1, (powers B).1, (powers B).2.1⟩
-theorem parameters : ∃ B : Base, B.St_match ∧ St_conv B ∧ St_table B := s_base.elim fun B => ⟨B, matching B, modular B, s_table B (matching B)⟩
 theorem adelic : St_auto := s_base.elim fun B => s_auto B equation (powers B) (s_table B (matching B)).1
 end GeneralLinearForms.ClassicalNewforms

@@ -29,8 +29,6 @@ structure GivesLocalParameters (L : Langlands) (R : Family) (A : Twisted.ArchFam
   fin (ε : F →+* Qbar) (p : Nat.Primes) (g : Local.LG p) : (L.fin p g ∈ L.sub ε ↔ g ∈ CompletionLanglandsSubgroup ((L.padic p).comp ε)) ∧
     ∀ P : Isobaric F, L.χ ε P (L.fin p g) = R ((L.padic p).comp ε) P.roots g
   inf (ε : F →+* Qbar) (P : Isobaric F) (w) : L.χ ε P (L.inf w) = A (L.complex.comp ε) P.roots w
-theorem Scene.compatibility_for_numberField (S : Scene) (F : Type) [Field F] [NumberField F] : GivesLocalParameters S.L S.M.fam S.A F := ⟨(s_group S F).fin, (s_group S F).inf⟩
-
 theorem Langlands.laws_of {L : Langlands} (t : AdelicTransferComparison.Transfers) {F : Type} [Field F] [NumberField F] (h : L.GoodLaws F) : L.Laws F :=
   ⟨h.bijection, h.finite, h.infinite, h.transfers.ring, h.transfers.lift, fun E _ _ _ ε P => h.transfers.restriction E ε P (allGood t E),
     fun E _ _ _ ε P => h.transfers.induction E ε P (allGood t E), h.transfers.artin, fun N _ _ _ _ ε s E _ _ _ P d => h.transfers.scalars N ε s E P d fun _ => allGood t _⟩
@@ -60,15 +58,5 @@ abbrev scene : Scene :=
   ⟨t, s_form, fun K _ _ => (goodFieldProperties_of_transfers t K).level, fun K _ _ => (goodFieldProperties_of_transfers t K).shift, fun K _ _ => (goodFieldProperties_of_transfers t K).sum, W.model t, W.place t,
     (Scene.parametric t (MainTheorems₃.potential t) (W.model t) (W.place t)).choose,
     Cuspidal.characterSystemCorrespondenceAllFields_holds Cuspidal.s_char (Cuspidal.s_mem (W.model t)) _ _ (W.extra' t), h.1, h.2, W.c, W.names, W.act, W.split⟩
-theorem chi_eq {F : Type} [Field F] [NumberField F] (ε : F →+* Qbar) (P : Isobaric F) : (W.scene t).chi ε P = W.toScene.chi ε P := by
-  funext z
-  obtain ⟨x, hx⟩ := (W.api F (allGood t F)).ex ε
-  obtain ⟨φ, h⟩ := (W.M.aut F P.roots).1 ⟨((goodFieldProperties_of_transfers t F).sum.has P).2.1, .inl (allGood t F)⟩
-  exact ((s_group (W.scene t) F).eq ε P x φ z hx ((W.tr_iff t _ _).2 h)).trans ((W.api F (allGood t F)).eq ε P x φ z hx h).symm
-theorem scene_L : (W.scene t).L = W.L := by
-  unfold Scene.L CommonWitness.L GoodField₂.Scene.L
-  congr 1
-  funext F _ _ ε P
-  exact W.chi_eq t ε P
 end CommonWitness
 end GeneralLinearForms.MainStatements₂

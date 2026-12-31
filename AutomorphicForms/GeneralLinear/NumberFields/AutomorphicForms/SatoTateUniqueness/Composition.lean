@@ -22,7 +22,4 @@ theorem s_canon (h45 : St_centre) (h46 : St_s) (h49 : St_cut) (h52 : St_abel) (h
   obtain ⟨g', r, e⟩ := k u
   exact e ▸ p u u' g' f f' (sub _ _ r)
 
-theorem image_of (j : JoinUnique) (h8 : St_kummer) (h9 : St_generic) (h70 : St_feed) (h79 : St_canon) : JoinImage := fun c M M' γ γ' g g' =>
-  h79 _ ⟨M.Z.ker⟩ ⟨M'.Z.ker⟩ ⟨GalQ⟩ _ _ γ γ' (h9 ⟨GalQ⟩ h8) ((j M M').2.2 (c ℚ) γ γ' g g') (h70 c M).1 (h70 c M).2
-
 end GeneralLinearForms.Unique.Image

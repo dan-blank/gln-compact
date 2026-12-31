@@ -94,43 +94,4 @@ theorem lims {L : Place v} {π : Representation ℂ (GLv v n) V} {π' : Represen
 end Injective
 open Injective
 
-theorem s_injective (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties K] (h23 : St_invariant K) (h21 : St_factors K) (h24 : St_rootsUnique K) : St_injective K :=
-    fun P dg R i l n hn φ φ' hφ hφ' v V V' _ _ _ _ π π' j j' p t c c' pl hR => by
-  beta_reduce at hR
-  have ur := P.2.2.2.1.1.1
-  have e := (s_model K _ v _ _ _ c).1
-  have e' := (s_model K _ v _ _ _ c').1
-  obtain ⟨L, hL⟩ := exists_standard' K
-  obtain ⟨_, H⟩ := factors (h21 P) (L v) (hL v) (by exact le_refl n) c (component c' e')
-  obtain ⟨_, H1⟩ := factors (h21 P) (L v) (hL v) (by exact le_refl n) c (component c e)
-  obtain ⟨_, H2⟩ := factors (h21 P) (L v) (hL v) (by exact le_refl n) c' (component c' e')
-  obtain ⟨F, f, g⟩ := pair ur i l e e' pl
-  obtain ⟨F1, f1, g1⟩ := pair ur i l e e pl
-  obtain ⟨F2, f2, g2⟩ := pair ur i l e' e' pl
-  rw [h24 dg p t v _ _ _ _ pl (fun x hx => by rw [g x hx, g1 x hx, ← hR x hx]) f1 f] at H1
-  rw [h24 dg p t v _ _ _ _ pl (fun x hx => by rw [g x hx, g2 x hx, ← hR x hx]) f2 f] at H2
-  generalize lr _ v = β at H H1 H2
-  generalize L v = L at H H1 H2
-  obtain ⟨F, ⟨⟨_, W', Φ⟩, ⟨⟨Λ, x₀, hΛ, rfl⟩, hW, T⟩, r⟩, F0⟩ : ∃ F ∈ {F | ∃ d ∈ rankinSelbergData (whittakerModel π L.ψ) (whittakerModel (conjRep π') L.ψ⁻¹), IsRatio L.μ L.ϖ n β (d.left le_rfl) F}, F 0 ≠ 0 := by
-    by_contra! h
-    exact one_ne_zero (α := ℂ) (Submodule.span_le (p := LinearMap.ker (LinearMap.proj (R := ℂ) (φ := fun _ : ℂ => ℂ) 0)) |>.2 h (H.left.ge Locality.one_mem) :)
-  obtain ⟨_, ⟨Λ', y₀, hΛ', rfl⟩, rfl⟩ := (mem_conj L).1 hW
-  have w := whittaker c hΛ
-  have w' := whittaker c' hΛ'
-  have ex x y := lims H hΛ hΛ' (w x).1 (w' y).1
-  have T1 : Test (ballTruncatedRowCharacter L.ψ 1 (0 : Fin n → kv v) 0) := isLocallyConstant_hasCompactSupport_wave L _ _ _
-  choose b hb using fun x y => ex x y _ T1
-  have val x y Φ (T : Test Φ) a (h : Lim L β (prod (WeightedShifting.coef π Λ x) (WeightedShifting.coef π' Λ' y) Φ) a) : a = Φ 0 * b x y := by
-    obtain ⟨d, hd⟩ := ex x y _ (T1.add T (-Φ 0))
-    have := (hb x y).add h hd (-Φ 0) fun g => by simp only [prod]; ring
-    rw [vanish h23 (w x).2 (w' y).2 (lims H1 hΛ hΛ (w x).1 (w x).1) (lims H2 hΛ' hΛ' (w' y).1 (w' y).1) (T1.add T _) (by simp [ballTruncatedRowCharacter]) hd] at this
-    linear_combination -this
-  have lin a x x' y : b (a • x + x') y = a * b x y + b x' y := (hb x y).add (hb x' y) (hb _ y) a fun g => by simp [prod, WeightedShifting.coef]; ring
-  have b0 y : b 0 y = 0 := by simpa using lin 1 0 0 y
-  refine equiv c c'.irr (s_model K _ v _ _ _ c').2.adm (fun y => ⟨⟨(b · y), fun x x' => by simpa using lin 1 x x' y⟩, fun a x => by simpa [b0] using lin a x 0 y⟩)
-    (fun a y y' x => (hb x y).add (hb x y') (hb x _) _ fun g => by simp [prod, WeightedShifting.coef]; ring) (fun h y x => ?_) (y₀ := y₀) (x₀ := x₀) ?_
-  · obtain ⟨d, hd⟩ := ex (π h x) (π' h y) _ (T1.move h)
-    exact Eq.trans (by simpa [ballTruncatedRowCharacter] using (val _ _ _ (T1.move h) d hd).symm) ((hb x y).move h23 hd h fun g => by simp [prod, WeightedShifting.coef, lastRow_mul₂])
-  · exact right_ne_zero_of_mul (val x₀ y₀ Φ T _ (of_ratio (smoothUnipotentInvariant_prod (w _).1 (w' _).1 T) (by rw [← left_eq]; exact r)) ▸ F0)
-
 end GeneralLinearForms.Pairs

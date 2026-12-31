@@ -28,12 +28,10 @@ theorem Eff.isChar (h : Eff φ) (e : φ 1 = d) : IsChar d φ := by
   obtain ⟨c, h⟩ := h
   obtain rfl : c = d := by exact_mod_cast h.map_one.symm.trans e
   exact h
-theorem Eff.eq_zero (h : Eff φ) (e : φ 1 = 0) : φ = 0 := eq_zero_of_isChar (h.isChar (by simpa using e))
 theorem Irred.pos (h : Irred φ) (a : IsChar d φ) : 0 < d := Nat.pos_of_ne_zero fun z => ne_zero h (eq_zero_of_isChar (z ▸ a))
 theorem line_mul_star (h : IsChar 1 ξ) : ξ * star ξ = 1 := funext fun g => by
   simp [Complex.mul_conj, Complex.normSq_eq_norm_sq, h.norm_eq g]
 theorem line_ne_zero (h : IsChar 1 ξ) (g : Γ) : ξ g ≠ 0 := fun z => by simpa [z] using h.norm_eq g
-theorem line_conj (h : IsChar 1 ξ) (g : Γ) : conj (ξ g) = (ξ g)⁻¹ := eq_inv_of_mul_eq_one_right (congrFun (line_mul_star h) g)
 theorem line_mul (a : IsChar 1 ξ) (b : IsChar 1 χ) : IsChar 1 (ξ * χ) := a.mul b
 theorem irred_line (h : IsChar 1 ξ) : Irred ξ := ⟨⟨1, h⟩, by rw [line_mul_star h]; exact mean_const (1 : ℂ)⟩
 theorem irred_one : Irred (1 : Γ → ℂ) := irred_line Automorphic.isChar_one

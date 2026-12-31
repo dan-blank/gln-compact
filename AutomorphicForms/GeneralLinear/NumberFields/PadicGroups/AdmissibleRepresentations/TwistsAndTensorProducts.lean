@@ -67,7 +67,6 @@ theorem Twist.congr (h : π.Twist π' χ) (a : π.Iso σ) (b : π'.Iso σ') : σ
 theorem Twist.iso_iff (h : π.Twist π' χ) (h' : σ.Twist σ' χ) : π.Iso σ ↔ π'.Iso σ' := 
   ⟨fun a => twist_one.1 ((h.symm.trans (h'.congr a.symm (.refl _))).of_eq fun g => inv_mul_cancel₀ (h.ne_zero g)),
     fun a => twist_one.1 ((h.trans (h'.congr (.refl _) a.symm).symm).of_eq fun g => mul_inv_cancel₀ (h.ne_zero g))⟩
-theorem Twist.absPow_add {s s' : ℂ} (h : π.Twist π' (absPow s)) (h' : π'.Twist π'' (absPow s')) : π.Twist π'' (absPow (s + s')) := (h.trans h').of_eq fun _ => (LocalBijection.absPow_add ..).symm
 theorem Twist.absPow_neg {s : ℂ} (h : π.Twist π' (absPow s)) : π'.Twist π (absPow (-s)) := h.symm.of_eq fun _ => (LocalBijection.absPow_neg ..).symm
 theorem twist_zero : π.Twist π' (absPow 0) ↔ π.Iso π' := by rw [← twist_one, show absPow 0 = (1 : (kv v)ˣ → ℂ) from funext absPow_zero]
 theorem Twist.central (h : π.Twist π' χ) (z : (kv v)ˣ) : π'.central z = χ (z ^ n) * π.central z := have ⟨f, a⟩ := h
@@ -112,14 +111,6 @@ theorem Embeds.central {h : m + m' = n} {τ : Irr v m} {τ' : Irr v m'} (a : π.
   induction ℓ x with
   | tmul y y' => rw [levi_tmul, s, one_smul, scalarMatrix_action_eq_central_smul, scalarMatrix_action_eq_central_smul, TensorProduct.smul_tmul_smul]
   | add y y' i j => simp only [map_add, smul_add, i, j]
-theorem continuous_central (π : Irr v n) : Continuous π.central := by
-  obtain ⟨x, hx⟩ := exists_ne (0 : π.V)
-  obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one ℂ hx
-  have : Continuous fun z : (kv v)ˣ => (blockScalarDiagonal n z : GLv v n) := by
-    simp only [Pairs.scalarUnit_eq_diagonal_const]
-    exact Units.continuous_iff.2 ⟨(continuous_pi fun _ => Units.continuous_val).matrix_diagonal, (continuous_pi fun _ => Units.continuous_coe_inv).matrix_diagonal⟩
-  refine (((π.smooth.locallyConstant x).comp l).continuous.comp this).congr fun z => ?_
-  simp [scalarMatrix_action_eq_central_smul, hl]
 variable (v) in
 abbrev one (pos : 0 < n) : Irr v n where
   V := ℂ
@@ -151,8 +142,6 @@ theorem tensor_eq_top {S : Submodule ℂ (τ.V ⊗[ℂ] τ'.V)} {y} (hy : y ≠ 
   rw [← one_smul ℂ (x ⊗ₜ x'), ← e, ← map_smulRight, hT, map_sum, map_sum]
   exact Finset.sum_congr rfl fun p hp => by rw [TensorProduct.map_tmul, TensorProduct.map_tmul, a _ (Finset.mem_image_of_mem _ hp), b _ (Finset.mem_image_of_mem _ hp)]
 theorem nontrivial_tensor : Nontrivial (τ.V ⊗[ℂ] τ'.V) := have ⟨_, a⟩ := exists_ne (0 : τ.V); have ⟨_, b⟩ := exists_ne (0 : τ'.V); nontrivial_of_ne _ 0 (tmul_ne_zero a b)
-theorem irreducible_leviRep : (leviRep τ τ').IsIrreducible := isIrreducible_iff.2 ⟨nontrivial_tensor τ τ', fun S hS =>
-  have ⟨_, a, b⟩ := sub_ne_bot.1 hS; Subrepresentation.toSubmodule_injective (tensor_eq_top τ τ' b fun g g' => S.apply_mem_toSubmodule (g, g') a)⟩
 theorem exists_level_levi (e : Level v) (y : τ.V ⊗[ℂ] τ'.V) : ∃ d : Level v, ‖d.1‖ ≤ ‖e.1‖ ∧ ∀ a ∈ d.grp m, ∀ b ∈ d.grp m', levi τ τ' a b y = y := by
   induction y generalizing e with
   | tmul x x' =>

@@ -33,10 +33,6 @@ lemma cont_emb {A B : Type} [CommRing A] [CommRing B] [TopologicalSpace A] [Topo
     (ι : A →ₙ+* B) (h : Continuous ι) : Continuous (emb (n := n) ι) :=
   Continuous.units_map _ (continuous_const.add ((continuous_id.sub continuous_const).matrix_map h))
 lemma cont_off : Continuous (off (m := n) S) := cont_emb _ ((continuous_const_mul _).congr fun x => (cut_eq S x).symm)
-lemma open_norm (v : Pl k) {r : ℝ} (hr : r ≠ 0) : IsOpen {x : v.adicCompletion k | ‖x‖ = r} := by
-  have : IsUltrametricDist (v.adicCompletion k) := IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm
-    fun x y => (((adelic_analysis_basis_statement k).nrm v x).2.2 y).2
-  simpa [Metric.sphere] using IsUltrametricDist.isOpen_sphere (0 : v.adicCompletion k) hr
 lemma q_pos (v : Pl k) : 0 < q v := Nat.cast_pos.2 (Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.2 v.ne_bot))
 lemma sec : ∃ σ : (∀ v : Pl k, AdicGeneralLinear v n) → G k n, Continuous σ ∧ ∀ f, glInfiniteComponent (σ f) = 1 ∧ ∀ v, gv v (σ f) = if v ∈ S then f v else 1 := by
   induction S using Finset.induction_on with
@@ -58,9 +54,6 @@ lemma continuous_scalarMatrix₃ : Continuous (blockScalarDiagonal n : (Ad k)ˣ 
   simp only [this]; exact Units.continuous_coe_inv.smul continuous_const⟩
 lemma localComponent_scalarMatrix (v : Pl k) (z : (Ad k)ˣ) : (gv v (blockScalarDiagonal n z : G k n)).val = pv v z.val • 1 := by
   ext a b; simp [gv, scalarMatrix_val₃, one_apply, apply_ite (pv v)]
-lemma infiniteComponent_scalarMatrix (z : (Ad k)ˣ) : (glInfiniteComponent (blockScalarDiagonal n z : G k n)).val = pinf z.val • 1 := by
-  ext a b : 1; simp [glInfiniteComponent, scalarMatrix_val₃, one_apply, apply_ite pinf]
-
 lemma cont_jFin (v : Pl k) : Continuous (finitePlaceEmbedding v : AdicGeneralLinear v n → G k n) := cont_emb _ ((adelic_analysis_basis_statement k).cont.2.2 v).2
 lemma scalarMatrix_commute₃ {R : Type} [CommRing R] (z : Rˣ) (g : GL (Fin n) R) : Commute (blockScalarDiagonal n z) g := Units.ext (by simp [scalarMatrix_val₃])
 lemma detPos_eq (g : G k n) : RamanujanBound.Change.detPos g = -lnd g := by rw [RamanujanBound.Change.detPos, GaussianFoundations.Ideles.pos_mk, GaussianFoundations.Ideles.inorm_eq]; rfl

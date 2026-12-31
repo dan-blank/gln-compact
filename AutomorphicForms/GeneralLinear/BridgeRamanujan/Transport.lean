@@ -56,6 +56,4 @@ theorem sat (h : Iso Φ) (s : C) (α : Fin n → C) (p : IsSat e s φ α) : IsSa
     rw [map_pow, map_sum]
     simp only [map_prod]
 
-theorem main : RamanujanBridge.St_tr := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h k => ⟨fun _ => small k, fun _ _ => place h, cusp h k, sat h⟩
-
 end GeneralLinearForms.RamanujanBridge.AdelicTransport

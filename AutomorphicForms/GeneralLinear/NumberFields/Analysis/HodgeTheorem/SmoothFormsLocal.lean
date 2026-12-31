@@ -22,9 +22,6 @@ abbrev A (c : Chart n X) (x : X) : E n →L[ℝ] E n := (c.T x).toContinuousLine
 theorem B_A (c : Chart n X) (t) : (c.B t).comp (A c (c.y.symm t)) = .id ℝ _ := by
   ext1 v; simp [Chart.B]
 
-theorem A_B (c : Chart n X) (t) : (A c (c.y.symm t)).comp (c.B t) = .id ℝ _ := by
-  ext1 v; simp [Chart.B]
-
 theorem back' (c : Chart n X) (a : X → Ext (E n)) (t) : Ext.map (A c (c.y.symm t)) (c.loc a t) = a (c.y.symm t) := by
   rw [Chart.loc, Ext.map_map, B_A, Ext.map_id]
 

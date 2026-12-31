@@ -18,11 +18,6 @@ def cv (k k' : GA r E → ℂ) (y : GA r E) : ℂ := ∫ x, k x * k' (x⁻¹ * y
 theorem good_int {C : ℝ} {k : GA r E → ℂ} (h : Good C k) : Integrable k .haar :=
   ⟨h.continuous.aestronglyMeasurable, h.mass.trans_lt ENNReal.ofReal_lt_top⟩
 
-theorem good_norm {C : ℝ} {k : GA r E → ℂ} (h : Good C k) : ∫ x, ‖k x‖ ∂.haar ≤ max C 0 := by
-  have := h.mass
-  rw [← ofReal_integral_norm_eq_lintegral_enorm (good_int h), ENNReal.ofReal_le_ofReal_iff'] at this
-  exact this.elim le_max_of_le_left le_max_of_le_right
-
 theorem good_mono {C C' : ℝ} {k : GA r E → ℂ} (h : Good C k) (hC : C ≤ C') : Good C' k :=
   ⟨h.continuous, h.mass.trans (ENNReal.ofReal_le_ofReal hC), h.level, fun x hx => (neg_le_neg hC).trans (h.low x hx), h.compact⟩
 

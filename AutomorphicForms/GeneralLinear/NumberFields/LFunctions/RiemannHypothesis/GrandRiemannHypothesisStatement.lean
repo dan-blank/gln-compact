@@ -34,11 +34,4 @@ def Standard : Prop := ∀ (f : Form K) (S : Finset (Pl K)) (a : Pl K → Multis
       Completes (Module.finrank ℚ K * f.n) S₀ T L
 def LiftsAndGrandRiemann : Prop := Lifts K ∧ Grand K ∧ Standard K
 
-def GrandRiemannOfPremises : Prop :=
-  FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-    FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → Realised Q →
-      LiftsAndGrandRiemann ℚ ∧ LiftsAndGrandRiemann GaussianRationalField ∧
-      (∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K], WeakInduction ℚ K → WeakBaseChange ℚ K → LiftsAndGrandRiemann K) ∧
-      (PrimeSteps → ∀ (K : Type) [Field K] [NumberField K], (Tower K → Standard K) ∧ ∀ [IsGalois ℚ K], Group.IsSolvable Gal(K/ℚ) → LiftsAndGrandRiemann K)
-
 end GeneralLinearForms.Link

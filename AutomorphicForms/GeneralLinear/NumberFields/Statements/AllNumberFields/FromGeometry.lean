@@ -1,4 +1,3 @@
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.TransferStatement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.ExactBaseChange
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.TransfersTheorem
 import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.ConditionalTheorems
@@ -80,33 +79,5 @@ def frame4 (hR : A.Real) {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : A
   artin := fun E _ _ d ρ α h f => I.isArtin (FiniteCoverTheory.Main.artin hE hA ⟨Fr, hFr, hc⟩ E (Λ E) d ρ α h f)
 
 end Best
-
-theorem best_of (hG : A.Geo) : BestEnd := by
-  intro t Q F hK hC
-  have w := (AdelicTransferComparison.toBoth t).2
-  obtain ⟨lap, bare⟩ := seamedBare t
-  have hB := Best.baseChange_of_C6 ((bare ℚ).2.2.2.2 GaussianRationalField).2
-  have hT := G.tI (bare GaussianRationalField).1
-  obtain ⟨H, al, -⟩ := withoutList_of hG
-  obtain ⟨-, -, art, -, ends⟩ := al ⟨hT, (w ℚ GaussianRationalField).1⟩ Q F hK hC hB
-  have : AutomorphicGLn.Statement.IsImaginaryQuadratic GaussianRationalField := FormsAsCovers.Close.isImaginaryQuadratic
-  have c := (H hT).2 Q F hK hC hB
-  have g := (H hT).1 _ (F GaussianRationalField) (hK.2 _).1
-  have hR : A.Real := A.real A.s_ind (w ℚ GaussianRationalField).1
-  refine ⟨lap, art.1, art.2, fun K _ _ => ?_⟩
-  obtain ⟨i, b⟩ := w ℚ K
-  obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.Main.equipped_exists
-  obtain ⟨Z, N, hA⟩ := (LanglandsGroupTheory.Main.theorem4 L Θ).2
-  obtain ⟨ι, hι⟩ := FiniteCoverTheory.Main.setting.infinite N hE
-  have Λ (E : Type) [Field E] [NumberField E] : LanglandsGroupTheory.Labels N E := (FiniteCoverTheory.Main.setting.labels hE hA hι E).1.some
-  have e := endInf (Best.frame4 hR hK hC hB c g hE hA Λ hι.choose_spec.1 hι.choose_spec.2) K
-  have x := Local.exactLifts Local.exactUnramifiedLifts_holds ⟨(Best.frame4 hR hK hC hB c g hE hA Λ hι.choose_spec.1 hι.choose_spec.2).toFrame3,
-    fun E _ _ => Local.s_sub (Local.slicesOverRationalsImplication_holds Local.s_one) L Z Θ N hE hA E (Λ E)⟩ K i b (bare K).1
-  have y := whole (bare ℚ).1 K (G.ur (bare K).1) i
-  refine ⟨⟨((ends K).1 i b).1, ((ends K).1 i b).2, (ends K).2 w⟩,
-    ⟨fun L _ _ Θ Z N ι hE hA hι Λ => ?_, (e.1 i b).2.1, (e.1 i b).2.2.2 (I.galois hE hA hι (Λ K)), e.2 w⟩, x, y.1, y.2.1, y.2.2.1 (bare K).1.2.2.1, y.2.2.2 x⟩
-  obtain ⟨M, rfl⟩ := I.exists_family hE hA hι Λ
-  have e := (endInf (Best.frame4 hR hK hC hB c g hE hA M hι.choose_spec.1 hι.choose_spec.2) K).1 i b
-  exact ⟨e.1, e.2.2.1⟩
 
 end GeneralLinearForms.Link

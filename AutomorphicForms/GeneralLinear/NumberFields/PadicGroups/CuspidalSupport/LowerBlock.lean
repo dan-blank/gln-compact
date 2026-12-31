@@ -20,7 +20,6 @@ variable {K : Type} [Field K] [NumberField K] {v : Pl K} {m m₁ m₂ : ℕ} {x 
 theorem norm_le {r : ℝ} (h : 0 ≤ r) : ‖x‖ ≤ r ↔ ∀ i j, ‖x i j‖ ≤ r := by simp only [pi_norm_le_iff_of_nonneg h]
 theorem lower_grp {e : Level v} : lower x ∈ e.grp _ ↔ ‖x‖ ≤ ‖e.1‖ := by simp [Level.mem_grp, forall_lo_hi rfl, lower_mat, one_apply, norm_le]
 def corner (g : GLv v (m₁ + m₂)) : Matrix (Fin m₂) (Fin m₂) (kv v) := g.val.submatrix (hi rfl) (hi rfl)
-theorem small_iff {g : GLv v (m₁ + m₂)} : Small g ↔ (corner g).det = 0 := Iff.rfl
 theorem continuous_corner : Continuous (corner : GLv v (m₁ + m₂) → _) := Units.continuous_val.matrix_submatrix _ _
 theorem corner_lower (g : GLv v (m₁ + m₂)) (x) : corner (g * lower x) = corner g := by ext; simp [corner, mul_apply, sum_lo_hi rfl, lower_mat, one_apply]
 theorem corner_blockTriangular_mul (a : GLv v m₁) (y) (b : GLv v m₂) (g) : corner (bt rfl a y b * g) = b.val * corner g := by ext; simp [corner, mul_apply, sum_lo_hi rfl, blockTriangular_val]

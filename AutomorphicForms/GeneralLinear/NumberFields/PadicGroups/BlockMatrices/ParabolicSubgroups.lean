@@ -87,29 +87,17 @@ def uniGrp : Subgroup (GLv v n) where
   mul_mem' := uni_mul
   one_mem' := uni_one
   inv_mem' := uni_inv
-theorem mem_upperGrp : u ∈ upperGrp k ↔ u ∈ upper k := Iff.rfl
-theorem mem_lowerGrp : u ∈ lowerGrp k ↔ u ∈ lower k := Iff.rfl
-theorem mem_leviGrp : y ∈ leviGrp k ↔ y ∈ diagBlocks k := Iff.rfl
-theorem mem_uniGrp : u ∈ uniGrp ↔ Uni u := Iff.rfl
 theorem uni_mem_upper (z : Blk n k → kv v) : (uni z : GLv v n) ∈ upper k := ⟨z, rfl⟩
 theorem uni_of_upper (h : u ∈ upper k) : Uni u := fun a b c => mem_upper.1 h a b (by omega)
 theorem upperTri_of_uni (h : Uni u) : u ∈ upperTri := mem_upperTri.2 fun a b c => (h a b c.le).trans (ite_eq_right c.ne')
 theorem parab_of_upperTri (k : ℕ) (h : g ∈ upperTri) : g ∈ parab k := mem_parab.2 fun a b c d => mem_upperTri.1 h a b (by omega)
-theorem parabBar_of_lowerTri (k : ℕ) (h : g ∈ lowerTri) : g ∈ parabBar k := mem_parabBar.2 fun a b c d => mem_lowerTri.1 h a b (by omega)
 theorem parab_of_upper (k' : ℕ) (h : u ∈ upper k) : u ∈ parab k' := parab_of_upperTri k' (upperTri_of_uni (uni_of_upper h))
-theorem lowerTri_of_lower (h : u ∈ lower k) : u ∈ lowerTri := mem_lowerTri.2 fun a b c => (mem_lower.1 h a b (by omega)).trans (ite_eq_right c.ne)
-theorem parabBar_of_lower (k' : ℕ) (h : u ∈ lower k) : u ∈ parabBar k' := parabBar_of_lowerTri k' (lowerTri_of_lower h)
 theorem eq_one_of_upper (h : u ∈ upper k) (h' : u ∈ parabBar k) : u = 1 := Units.ext (Matrix.ext fun a b => by
   by_cases c : a.val < k ∧ k ≤ b.val
   · rw [mem_parabBar.1 h' a b c.1 c.2, Units.val_one, one_apply_ne (by omega)]
   · exact mem_upper.1 h a b c)
 theorem upper_trivial (h : k = 0 ∨ n ≤ k) : (upper k : Set (GLv v n)) = {1} := Set.eq_singleton_iff_unique_mem.2 ⟨(upperGrp k).one_mem, fun u c => eq_one_of_upper c (mem_parabBar.2 fun a b _ _ => by omega)⟩
-theorem lower_trivial (h : k = 0 ∨ n ≤ k) : (lower k : Set (GLv v n)) = {1} := by rw [lower, upper_trivial h, Set.image_singleton, transposeInv_one]
 theorem diagBlocks_trivial (h : k = 0 ∨ n ≤ k) : (diagBlocks k : Set (GLv v n)) = Set.univ := Set.eq_univ_of_forall fun g a b _ _ => by omega
-theorem upper_comm {u' : GLv v n} (h : u ∈ upper k) (h' : u' ∈ upper k) : u * u' = u' * u := by
-  obtain ⟨z, rfl⟩ := h
-  obtain ⟨z', rfl⟩ := h'
-  simp only [← uni_add, add_comm]
 theorem upper_conj (hg : g ∈ parab k) (h : u ∈ upper k) : g * u * g⁻¹ ∈ upper k := mem_upper.2 fun a b c => by
   rw [← one_apply, ← sub_eq_zero, ← Matrix.sub_apply, conj_sub, mul_apply]
   refine Finset.sum_eq_zero fun j _ => ?_
@@ -139,7 +127,6 @@ def Level.opn (e : Level v) (n : ℕ) : OpenSubgroup (GLv v n) := ⟨e.sub n, is
 section
 variable {e e' : Level v}
 theorem Level.coe_sub : (e.sub n : Set (GLv v n)) = e.grp n := rfl
-theorem Level.coe_opn_eq_grp : (e.opn n : Set (GLv v n)) = e.grp n := rfl
 theorem Level.mem_grp : g ∈ e.grp n ↔ ∀ a b, ‖(g.val - 1) a b‖ ≤ ‖e.1‖ := mem_Kl e.2.2
 theorem Level.one_mem : (1 : GLv v n) ∈ e.grp n := (e.sub n).one_mem
 theorem Level.mul_mem (h : g ∈ e.grp n) (h' : g' ∈ e.grp n) : g * g' ∈ e.grp n := (e.sub n).mul_mem h h'
@@ -171,11 +158,6 @@ theorem blk_le {z : Blk n k → kv v} {r : ℝ} (hr : 0 ≤ r) : (∀ a b, ‖bl
   rw [blk, of_apply]; split_ifs
   exacts [h _, by simpa using hr]
 theorem uni_mem_grp {z : Blk n k → kv v} : (uni z : GLv v n) ∈ e.grp n ↔ ‖z‖ ≤ ‖e.1‖ := Level.mem_grp.trans (by simpa [uni] using blk_le (z := z) (norm_nonneg e.1))
-theorem unipotentBlock_mem_maximalCompact_iff {z : Blk n k → kv v} : (uni z : GLv v n) ∈ KO v n ↔ ‖z‖ ≤ 1 := by
-  rw [mem_integralGL_iff_norm_det_eq_one, uni_det (uni_of_upper (uni_mem_upper z)), norm_one, and_iff_left rfl, ← blk_le zero_le_one]
-  refine forall₂_congr fun a b => ?_
-  simp only [uni_apply, blk, of_apply]
-  split_ifs <;> simp
 theorem transposeInv_mem_grp_iff : transposeInverse₃ g ∈ e.grp n ↔ g ∈ e.grp n := ⟨transposeInv_mem_congruenceSubgroup, transposeInv_mem_congruenceSubgroup⟩
 end
 

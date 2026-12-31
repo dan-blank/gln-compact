@@ -9,6 +9,4 @@ theorem V.holds : V.Core := V.core V.s_ground GaussianVarieties.holds
 
 theorem varietiesComplete : AllVarieties HasCompletion := V.completions V.holds
 
-theorem joinVarieties_given (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinVarieties := joinVarieties_of V.holds H
-
 end GeneralLinearForms.Link

@@ -1,5 +1,9 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.VarietiesOverRationals.Steps
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.Conjunction.FivePartsTheorem
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.Conjunction.FivePartsStatement
+import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.ArtinType.Main
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.GrandRiemannHypothesis
+import AutomorphicForms.GeneralLinear.Assembly.Theorems.AllNumberFields
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Main
 
 open NumberField Filter RamanujanSelberg
 
@@ -74,25 +78,6 @@ theorem completions (C : Core) : AllVarieties HasCompletion := by
   obtain ⟨ι, hι⟩ := FiniteCoverTheory.Main.setting.infinite N hE
   exact AllVarieties.mono h fun _ => IsRep.completion hι
 
-theorem au (C : Core) (hI : FormsAsCovers.Summit.Tempered.KnownAtInfinity) {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F)
-    (hC : FormsAsCovers.Statement.Complete Q) : AllVarieties fun a => IsSumOfCuspidalSatake fun v : Pl ℚ => a (Ideal.absNorm v.asIdeal) := by
-  obtain ⟨L, _, _, Θ, Z, N, hE, hA, h⟩ := C
-  obtain ⟨ι, hι⟩ := FiniteCoverTheory.Main.setting.infinite N hE
-  have Λ (E : Type) [Field E] [NumberField E] : LanglandsGroupTheory.Labels N E := (FiniteCoverTheory.Main.setting.labels hE hA hι E).1.some
-  refine AllVarieties.mono h fun a r => ?_
-  obtain ⟨l, hl, e⟩ := FormsAsCovers.Close.exists_rational hE hK (r.represents (Λ ℚ))
-  obtain ⟨ι, _, f, k⟩ := IsSumOfCuspidalSatake.bind fun π m => R.real hI Q F hK hC hE (Λ GaussianRationalField) π (hl π m)
-  exact ⟨ι, _, f, (k.and e).mono fun v ⟨⟨b, h1, h2⟩, h3⟩ => ⟨b, h1, h3.trans h2⟩⟩
-
 end V
-
-theorem joinVarieties_of (C : V.Core) (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinVarieties := ⟨V.completions C, fun hI Q F hK hC hB => by
-  obtain ⟨X⟩ : Nonempty Frame := (R.frame3_of H hI hK hC hB).map fun Y => Y.toFrame
-  obtain ⟨-, t1, t2, t3⟩ := join_of H hI Q F hK hC hB
-  have h := V.au C hI hK hC
-  have up (K : Type) [Field K] [NumberField K] (t : EndsOver K) : VarietiesOver K := V.AllVarieties.mono h fun _ r => (r.base t.2.2.2).auto X t.1 t.2.2.1
-  exact ⟨V.AllVarieties.mono h fun _ r => r.auto X (rationalFieldConclusion_holds X).2.1
-    (s_ExactTransfers_St_c16 ℚ ℚ (Proofs₂.ExactTransfers_ends.wi satake_uniqueness (s_SphericalVectors_St_hI1 ℚ ℚ (Module.finrank_self ℚ)))).1,
-    up _ t1, fun K _ _ _ i b => up K (t2 K i b), fun p K _ _ t => up K (t3 p K t).1⟩⟩
 
 end GeneralLinearForms.Link

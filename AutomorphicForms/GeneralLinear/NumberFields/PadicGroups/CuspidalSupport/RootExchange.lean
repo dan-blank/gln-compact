@@ -123,9 +123,4 @@ theorem isPair (hi : m ≤ i) : i < n → ∀ W : GLv v n → ℂ, IsWhittaker L
     exact ⟨W₁, translates_trans a d, b ▸ c ▸ e⟩
 end RootExchange
 
-theorem s_exchange {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] {v : Pl K} (L : Pairs.Place v) : St_exchange L := fun n m i _ hi hn => ⟨fun t ht => by
-  obtain ⟨r, H⟩ := RootExchange.rows_bound L (show m + (i - m) < n by omega) ht
-  obtain ⟨r', H'⟩ := RootExchange.cols_bound (n := n) (m := m) (j := i - m) L (n - 1 - i) i t ht (by omega) (by omega)
-  exact ⟨max r r', fun W a h1 h2 => ⟨fun x h => le_max_of_le_left (H W a x h1 h2 h), fun b y h => le_max_of_le_right (H' W a b y h1 h2 h)⟩⟩, RootExchange.isPair L hi hn⟩
-
 end GeneralLinearForms.Deligne

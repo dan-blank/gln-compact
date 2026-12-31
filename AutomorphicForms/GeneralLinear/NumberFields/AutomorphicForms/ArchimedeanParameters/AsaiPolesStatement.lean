@@ -14,7 +14,4 @@ def AsaiPoles : Prop := ∀ (K E : Type) [Field K] [NumberField K] [Field E] [Nu
     (T + T' = 0 ∨ ∃ u : ℝ, T + T' = {u} ∧ ∀ᶠ w in cofinite, δ (below (c : E →+* E) w) = (cj δ w).map (· * qs w (-(u * I)))) ∧
     ((∀ᶠ w in cofinite, δ (below (c : E →+* E) w) = cj δ w) → T + T' = {0})
 
-def JoinPoles : Prop := FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-  FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → AllWeakTransfers → AsaiPoles
-
 end GeneralLinearForms.Twisted

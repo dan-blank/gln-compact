@@ -82,22 +82,4 @@ theorem image (h2 : St_hecke) (M : Model) (h : PlaceOf t v) (b : CompletionLangl
     exact congrArg Multiplicative.toAdd ((map_mul (dg t) _ _).trans (by rw [MonoidHom.mem_ker.1 hg, one_mul]; rfl))
 end Loc
 
-theorem s_local (h2 : St_hecke) : St_local := fun M F θ T B p e x hx => by
-  have f := liftingCondition M
-  have at_ {E : Type} [Field E] [NumberField E] {i : E →+* Qbar} {y : M.Z} (hy : ∀ a, M.gal y (M.ε E a) = i a) : M.DefinesPadicEmbedding (x * y) (e.comp i) := fun a => by simp [hy, hx]
-  have as (y z : M.Z) : y⁻¹ * (x⁻¹ * z * x) * y = (x * y)⁻¹ * z * (x * y) := by simp [mul_assoc]
-  have m (g) : F.Matches M.fam e g (θ (x⁻¹ * M.j p g * x)) := ⟨fun a => by simp [T.gal, ← hx, M.usual], fun E _ _ i χ h => by
-    obtain ⟨y, hy⟩ := CharacterSeparation₂.exists_y M i
-    obtain ⟨ξ, t⟩ := CharacterSeparation₂.tr h2 M χ
-    beta_reduce
-    rw [CharacterSeparation₂.char_extend T hy B t h, f.well E ξ _ t, ((f.rules E).2.2.2 p).1.eq _ _ _ _ (at_ hy) t.1.choose_spec.map_conj, as]⟩
-  refine ⟨m, fun E _ _ i v d c h => ?_⟩
-  obtain ⟨y, hy⟩ := CharacterSeparation₂.exists_y M i
-  have mem (g : CompletionLanglandsSubgroup (e.comp i)) : θ (x⁻¹ * M.j p g * x) ∈ F.H i := by
-    rw [CharacterSeparation₂.mem_H T hy, as]
-    exact (((f.rules E).2.2.2 p).1.mem _ _ _ (at_ hy)).2 g.2
-  let l : CompletionLanglandsSubgroup (e.comp i) →ₜ* F.H i := ⟨MonoidHom.mk' (fun g => ⟨_, mem g⟩) fun a b => Subtype.ext (by simp [mul_assoc]), by fun_prop⟩
-  rw [Loc.units h, ← Loc.image h2 M h ((B.2 E i).hom.comp l) fun χ g => (m g).2 E i χ (mem g), Subtype.exists]
-  exact exists_congr fun g => ⟨fun ⟨a, b⟩ => ⟨a, b⟩, fun ⟨a, b⟩ => ⟨a, b⟩⟩
-
 end GeneralLinearForms.WeilForms

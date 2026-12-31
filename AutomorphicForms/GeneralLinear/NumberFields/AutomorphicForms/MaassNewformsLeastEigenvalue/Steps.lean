@@ -57,7 +57,6 @@ end Setup
 def St_one : Prop := (∀ [AdeleTopologyProperties ℚ] m (F : CuspEigenformOfRank ℚ m), Nonempty (Setup F)) ∧ ∀ [AdeleTopologyProperties ℚ] (m : ℕ) (F : CuspEigenformOfRank ℚ m) (X : Setup F), 0 < m → (X.Spherical → ∃ e, Parity (m + 1) X.L e) ∧ ∀ e, Parity (m + 1) X.L e →
   ((∀ z ∈ X.l, z.re = 0) → X.Spherical) ∧ (X.Spherical → ∀ N ≠ 0, (X.f ∣ N → Set.finrank ℂ (X.V N) = dn (m + 1) (N / X.f)) ∧ ∀ Φ ∈ X.V N, (Φ ≠ 0 → X.f ∣ N) ∧
     InfAt (infinitePlaceEmbedding _ X.er) Φ X.l ∧ ∀ (t : ℝˣ) (o : GL (Fin (m + 1)) ℝ) g, 0 < t.val → IsUnitaryGL o → Φ (g * infinitePlaceEmbedding _ X.er (blockScalarDiagonal (m + 1) t * o)) = (t.val : ℂ) ^ X.l.sum * ((o.val.det : ℝ) : ℂ) ^ e * Φ g)
-def St_shift : Prop := AdelicTransferComparison.Transfers → ∀ [AdeleTopologyProperties ℚ] (m : ℕ) (F : CuspEigenformOfRank ℚ m) (X : Setup F), 0 < m → (∀ z ∈ X.l, z.re = 0) → ∀ μ N ε, EpsilonFactors₂.HasFunctionalEquation q X.b μ N ε → μ = (X.L : Multiset CharacterEntry).map fun x => ((x.1 % 2 : ℤ) : ℂ) + x.2
 def St_sa : Prop := ∀ m > 0, ∀ N (χ : DirichletCharacter ℂ N) M τ (e : CompletionRealEquiv τ) (Φ : G ℚ (m + 1) → ℂ), IsLevelFunctionWithCharacter χ M Φ → HasNewformLevel N Φ ∧ (Continuous Φ → cl e Φ = 0 → Φ = 0)
 def CharacterParityCorrespondence : Prop := (∀ [AdeleTopologyProperties ℚ], ∀ m > 0, ∀ N ≠ 0, ∀ (χ : DirichletCharacter ℂ N) (M : (Ad ℚ)ˣ) τ (e : CompletionRealEquiv τ) (l : Multiset ℂ), (∀ v, pv v M.val = N) → l.card = m + 1 →
     Set.BijOn (cl e) {Φ | IsAdelicMaassFunction (infinitePlaceEmbedding _ e) M l Φ ∧ HasNebentypusLevel χ Φ} (Space m χ l) ∧ FiniteDimensional ℂ (Submodule.span ℂ (Space m χ l))) ∧
@@ -70,14 +69,7 @@ def St_hecke : Prop := ∀ [AdeleTopologyProperties ℚ] (m : ℕ) (F : CuspEige
 def St_sum : Prop := AtkinLehner ∧ ∀ [AdeleTopologyProperties ℚ], ∀ m > 0, ∀ l x,
   letI P := fun (F : CuspEigenformOfRank ℚ m) (X : Setup F) => X.Spherical ∧ X.l = l ∧ l.sum = 0 ∧ X.f = x.f ∧ X.β = x.β ∧ Parity (m + 1) X.L x.e
   (IsSystem m l x → ∃ F X, P F X ∧ ∀ τ, HasInfinitesimalCharacter τ F.φ l) ∧ ∀ F X, P F X → IsSystem m l x
-def St_lap : Prop := AdelicTransferComparison.Transfers → Equations ∧ ∀ m > 0, ∀ N (φ : GL (Fin (m + 1)) ℝ → ℂ), LapFn N (bottom m) φ ↔ MaassFn N (Multiset.replicate (m + 1) 0) φ
 def St_lower : Prop := ∀ (K E : Type) [Field K] [NumberField K] [Field E] [NumberField E] [Algebra K E] [IsGalois ℚ E] d (r : Gal(E/K) →* GL (Fin d) ℂ) (p : Nat.Primes)
   (t : E →+* PadicAlgCl p) P (Θ : Local.LG p → ℂ), Local.PlaceOf t P → (∀ g σ, (∀ x, t (σ x) = g.1 • t x) → Θ g = (r σ).val.trace) →
     EpsilonFactors₂.swanIntegral (EpsilonFactors₂.inert (t.comp (algebraMap K E))) Θ + d - Module.finrank ℂ (fixed r P 0) = exponent r P
-def St_artin : Prop := AdelicTransferComparison.Transfers → ∀ (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties K] m, ZeroAtLevel K m ∧ ∀ (E : Type) [Field E] [NumberField E] [Algebra K E] [IsGalois ℚ E]
-  (r : Gal(E/K) →* unitaryGroup (Fin (m + 1)) ℂ) (F : CuspEigenformOfRank K m) 𝔠 β w, Full F 𝔠 β w → (∀ᶠ v in cofinite, LanglandsGroupStatements.Fits r v (β v)) → IsArtin (Unitary.toUnits.comp r) 𝔠 β
-def St_conj : Prop := AdelicTransferComparison.Transfers → (∀ m > 0, BottomAtLevel m) ∧ ∀ [AdeleTopologyProperties ℚ] (m : ℕ) (F : CuspEigenformOfRank ℚ m) (X : Setup F), 0 < m → X.l = Multiset.replicate (m + 1) 0 → ∀ (E : Type) [Field E] [NumberField E] [IsGalois ℚ E]
-  (r : Gal(E/ℚ) →* GL (Fin (m + 1)) ℂ), IsArtin r X.𝔠 X.b → ClassicalNewforms.AtInfinity r (X.L.map fun x => (-1 : ℂ) ^ x.1).sum
-def St_free : Prop := AdelicTransferComparison.Transfers → Strict
-
 end GeneralLinearForms.Least

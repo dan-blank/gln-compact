@@ -31,7 +31,6 @@ def living (t : kv v) (C : Set (GLv v m)) : Submodule ℂ (GLv v m → ℂ) wher
     fun g e => (Function.support_add _ _ e).elim (h.2.2 g) (h'.2.2 g)⟩
   smul_mem' c _ h := ⟨fun u g e => by simp only [Pi.smul_apply, h.1 u g e, smul_eq_mul, mul_left_comm], fun k a b g => by simp only [Pi.smul_apply, h.2.1 k a b],
     fun g e => h.2.2 g (right_ne_zero_of_mul e)⟩
-theorem mem_living {C} {φ : GLv v m → ℂ} : φ ∈ living L t C ↔ Left L.ψ φ ∧ IsCongruenceRightInvariant v t φ ∧ ∀ g, φ g ≠ 0 → ∃ u, Uni u ∧ u * g ∈ C := Iff.rfl
 theorem living_mono {t' : kv v} {C C' : Set (GLv v m)} (h : ‖t'‖ ≤ ‖t‖) (h' : C ⊆ C') : living L t C ≤ living L t' C' :=
   fun _ e => ⟨e.1, smoothOfLevel_mono e.2.1 h, fun g a => (e.2.2 g a).imp fun _ b => ⟨b.1, h' b.2⟩⟩
 theorem mem_compacts {φ : GLv v m → ℂ} : φ ∈ compacts L m ↔ ∃ t ≠ 0, ∃ C, IsCompact C ∧ φ ∈ living L t C :=
@@ -56,15 +55,11 @@ def compactSpace (m : ℕ) : Submodule ℂ (GLv v m → ℂ) where
     obtain ⟨s, s0, -, s1, s2⟩ := exists_small a a'
     exact mem_compacts.2 ⟨s, s0, _, b.union b', add_mem (living_mono s1 Set.subset_union_left c) (living_mono s2 Set.subset_union_right c')⟩
   smul_mem' z _ h := let ⟨t, a, C, b, c⟩ := mem_compacts.1 h; mem_compacts.2 ⟨t, a, C, b, Submodule.smul_mem _ z c⟩
-theorem mem_compactSpace {φ : GLv v m → ℂ} : φ ∈ compactSpace L m ↔ φ ∈ compacts L m := Iff.rfl
 section
 variable {φ : GLv v m → ℂ} (h : φ ∈ compacts L m)
 include h
 theorem compacts_right (y : GLv v m) : (fun g => φ (g * y)) ∈ compacts L m := ⟨whittaker_right h.1 y, let ⟨C, a, b⟩ := h.2
   ⟨_, a.image (continuous_mul_const y⁻¹), fun g e => (b _ e).imp fun u c => ⟨c.1, _, c.2, by simp [mul_assoc]⟩⟩⟩
-theorem compacts_act (ν : GLv v m →₀ ℂ) : act ν φ ∈ compacts L m := by
-  rw [show act ν φ = ∑ y ∈ ν.support, ν y • fun g => φ (g * y) from funext fun g => by simp [act, Finsupp.sum]]
-  exact (compactSpace L m).sum_mem fun y _ => Submodule.smul_mem _ _ (compacts_right h y)
 theorem compacts_mul {f : GLv v m → ℂ} (hf : ∀ u g, Uni u → f (u * g) = f g) (ht : t ≠ 0) (hf' : IsCongruenceRightInvariant v t f) : (fun g => f g * φ g) ∈ compacts L m := by
   obtain ⟨⟨a, t', b, c⟩, C, d, e⟩ := h
   obtain ⟨s, s0, -, s1, s2⟩ := exists_small ht b
@@ -73,13 +68,6 @@ theorem compacts_mul {f : GLv v m → ℂ} (hf : ∀ u g, Uni u → f (u * g) = 
 theorem compacts_degree (f : ℤ → ℂ) : (fun g => f (degree g) * φ g) ∈ compacts L m :=
   compacts_mul h (fun u g hu => by rw [degree_mul, degree_uni hu, zero_add]) one_ne_zero fun k a _ g => by simp only [degree_mul, degree_eq_zero_of_mem_maximalCompact a, add_zero]
 theorem compacts_absDet (x : ℝ) : (fun g => absDet g x * φ g) ∈ compacts L m := by simpa only [absDet_eq] using compacts_degree h fun d => ((q v ^ (-(d * x)) : ℝ) : ℂ)
-theorem compacts_finite : (degree '' {g | φ g ≠ 0}).Finite := by
-  obtain ⟨C, a, b⟩ := h.2
-  have c : IsLocallyConstant fun g : GLv v m => (degree g : ℂ) := isLocallyConstant_of_smoothOfLevel one_ne_zero fun k a _ g => by simp only [degree_mul, degree_eq_zero_of_mem_maximalCompact a, add_zero]
-  refine (a.image (IsLocallyConstant.desc degree _ c Int.cast_injective).continuous).finite_of_discrete.subset ?_
-  rintro _ ⟨g, e, rfl⟩
-  obtain ⟨u, hu, hg⟩ := b g e
-  exact ⟨_, hg, by rw [degree_mul, degree_uni hu, zero_add]⟩
 end
 
 theorem mem_span_products {X Y : Type} (T : Finset X) (S : Submodule ℂ (X → ℂ)) (S' : Submodule ℂ (Y → ℂ)) (hT : ∀ φ ∈ S, (∀ s ∈ T, φ s = 0) → φ = 0) (F : X → Y → ℂ)

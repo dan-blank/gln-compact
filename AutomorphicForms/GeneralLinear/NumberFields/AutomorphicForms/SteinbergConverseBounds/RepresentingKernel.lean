@@ -15,7 +15,6 @@ def K1 (c : G k m → ℂ) (x : G k m) : ℂ := ∫ y, ch n y * c (y⁻¹ * x) �
 def A (c : G k m → ℂ) (x : G k m) : ℂ := ∑' γ : Subgroup.closure {γ : GL (Fin m) k | IsUnipotentFromRow n γ}, K n ν B c (rat γ.1 * x)
 variable {n ν B} {c : G k m → ℂ} (Z : UnipotentHaarMeasureProperties (n + 1) ν B) (hc : Continuous c) (hs : HasCompactSupport c)
 
-theorem A_mul (g x : G k m) : A n ν B c (g * x) = A n ν B (fun y => c (y * x)) g := by simp only [A, K, mul_assoc]
 theorem K_le (x : G k m) : ‖K n ν B c x‖ₑ ≤ ∫⁻ y in B, ‖c (y⁻¹ * x)‖ₑ ∂ν :=
   (enorm_integral_le_lintegral_enorm _).trans_eq (by simp only [enorm_mul, ← ofReal_norm (ch _ _), norm_unipotentCharacter₂, ENNReal.ofReal_one, one_mul])
 include Z

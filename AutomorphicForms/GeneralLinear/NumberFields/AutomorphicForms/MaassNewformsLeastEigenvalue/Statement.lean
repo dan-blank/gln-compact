@@ -1,4 +1,5 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Newforms.ConductorStatement
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Newforms.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CompletionsAndLevels.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ClassicalNewforms.Statement
 
 open NumberField Filter RamanujanSelberg Matrix

@@ -89,7 +89,6 @@ theorem dot_adj {d d' : ℕ} (M : Matrix (Fin d) (Fin d') ℂ) (x y) : star (M *
 
 section
 variable {d r : ℕ} {T : RealCoordinateSpace₂ r → Mat d}
-theorem sp_eq (μ : RealWeightSpace r) : sp T μ = ws (fun Z => toLin' (T Z)) μ := rfl
 theorem mem_weightSpace_iff_forall {μ : RealWeightSpace r} {v} : v ∈ sp T μ ↔ ∀ Z, T Z *ᵥ v = (μ Z : ℂ) • v := mem_ws_iff_apply_eq_smul _
 theorem comm_lin (h : Toral T) (Z Z') : Commute (toLin' (T Z) : End ℂ _) (toLin' (T Z')) := by
   show _ ∘ₗ _ = _ ∘ₗ _

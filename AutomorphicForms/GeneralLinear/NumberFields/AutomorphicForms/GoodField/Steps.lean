@@ -61,6 +61,4 @@ theorem endGood_of (l5 : St_added) (l6 : St_level) (lo : GoodFieldModel.EndLocal
   have a (K : Type) [Field K] [NumberField K] (g : GoodField K) := l5 R A K (f K g).1 (f K g).2 (h K g)
   exact ⟨e, R, A, ⟨le, l6 R A (f ℚ gQ).1 (f ℚ gQ).2 (h ℚ gQ) (a ℚ gQ) le⟩, fun K _ _ g => ⟨h K g, a K g⟩⟩
 
-theorem endTowers_of (e : EndGood) (p : PrimeSteps) : EndTowers := ⟨e, fun K _ _ t => (s_tow p K t).1⟩
-
 end GeneralLinearForms.Fields

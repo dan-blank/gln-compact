@@ -25,10 +25,8 @@ theorem fixed_sub {C : Set (GLv v n)} {x : S.toSubmodule} : Fixed (π.sub S).ρ 
 abbrev quot : Adm v n := ⟨π.V ⧸ S.toSubmodule, quotRep S,
   admissible_of_surjective π.adm S.toSubmodule.mkQ (fun _ _ => rfl) S.toSubmodule.mkQ_surjective⟩
 def proj : π.ρ.IntertwiningMap (π.quot S).ρ := ⟨S.toSubmodule.mkQ, fun _ => LinearMap.ext fun _ => rfl⟩
-theorem proj_apply (x : π.V) : π.proj S x = S.toSubmodule.mkQ x := rfl
 theorem proj_surjective : Function.Surjective (π.proj S) := S.toSubmodule.mkQ_surjective
 @[simp] theorem proj_eq_zero {x : π.V} : π.proj S x = 0 ↔ x ∈ S.toSubmodule := Submodule.Quotient.mk_eq_zero _
-theorem quot_ρ_mkQ (g : GLv v n) (x : π.V) : (π.quot S).ρ g (S.toSubmodule.mkQ x) = S.toSubmodule.mkQ (π.ρ g x) := rfl
 theorem nontrivial_sub (h : S ≠ ⊥) : Nontrivial (π.sub S).V := Submodule.nontrivial_iff_ne_bot.2 fun c => h (Subrepresentation.toSubmodule_injective c)
 theorem nontrivial_quot (h : S ≠ ⊤) : Nontrivial (π.quot S).V := Submodule.Quotient.nontrivial_iff.2 fun c => h (Subrepresentation.toSubmodule_injective c)
 variable {π}
@@ -44,7 +42,6 @@ theorem subquotient_iff : π.Subquotient σ ↔ ∃ (τ : Adm v n) (i : τ.ρ.In
   exact ⟨i.range, f.comp j.symm.toIntertwiningMap, b.comp j.symm.toLinearEquiv.surjective⟩
 theorem Subquotient.of_injective (i : σ.ρ.IntertwiningMap π.ρ) (h : Function.Injective i) : π.Subquotient σ := subquotient_iff.2 ⟨σ, i, .id _, h, Function.surjective_id⟩
 theorem Subquotient.of_surjective (f : π.ρ.IntertwiningMap σ.ρ) (h : Function.Surjective f) : π.Subquotient σ := subquotient_iff.2 ⟨π, .id _, f, Function.injective_id, h⟩
-theorem Subquotient.refl (π : Adm v n) : π.Subquotient π := .of_injective (.id _) Function.injective_id
 theorem Subquotient.trans (h : π.Subquotient σ) (h' : σ.Subquotient τ) : π.Subquotient τ := by
   obtain ⟨ρ, i, f, a, b⟩ := subquotient_iff.1 h
   obtain ⟨S, f', c⟩ := h'
@@ -103,24 +100,15 @@ variable (h : π.Iso π') {L : Place v}
 include h
 theorem symm : π'.Iso π := h.elim fun f => ⟨f.symm⟩
 theorem trans (h' : π'.Iso π'') : π.Iso π'' := h.elim fun f => h'.elim fun g => ⟨f.trans g⟩
-theorem exists_coef (l : Module.Dual ℂ π'.V) : ∃ (f : π.V ≃ₗ[ℂ] π'.V), ∀ x, π.coef (l ∘ₗ f.toLinearMap) x = π'.coef l (f x) := (iso_iff.1 h).imp fun _ a x => funext fun g => congrArg l (a g x)
 theorem coeffs_subset : coeffs π'.ρ ⊆ coeffs π.ρ := fun _ ⟨x, l, a, b⟩ => have ⟨f, hf⟩ := iso_iff.1 h
   ⟨f.symm x, l ∘ₗ f.toLinearMap, smooth_dual_iff.2 ((smooth_dual_iff.1 a).imp fun _ c κ d y => (congrArg l (hf κ y)).trans (c κ d _)), b.trans (funext fun g => by simp [hf])⟩
 theorem coeffs_eq : coeffs π.ρ = coeffs π'.ρ := h.symm.coeffs_subset.antisymm h.coeffs_subset
 theorem tempered : π.Tempered ↔ π'.Tempered := by simp only [Tempered, h.coeffs_eq]
-theorem discrete : π.Discrete ↔ π'.Discrete := by simp only [Discrete, h.coeffs_eq, h.tempered]
-theorem supercuspidal : π.Supercuspidal ↔ π'.Supercuspidal := by simp only [Supercuspidal, h.coeffs_eq]
 theorem exponent {k c} : π.Exponent L k c ↔ π'.Exponent L k c :=
   have ⟨f, a⟩ := iso_iff.1 h; have ⟨f', b⟩ := iso_iff.1 h.symm; ⟨fun c => c.of_injective f.toLinearMap a f.injective, fun c => c.of_injective f'.toLinearMap b f'.injective⟩
 theorem pure {x} : π.Pure L x ↔ π'.Pure L x := by simp only [Adm.Pure, h.exponent]
 theorem above {x} : π.Above L x ↔ π'.Above L x := by simp only [Adm.Above, h.exponent]
-theorem central : π.central = π'.central := MonoidHom.ext fun z => π.scalar_unique fun x => have ⟨f, a⟩ := iso_iff.1 h; f.injective (by rw [← scalarMatrix_action_eq_central_smul, a, scalarMatrix_action_eq_central_smul, map_smul])
 theorem subquotient : π.Subquotient π'.toAdm := h.elim fun f => .of_surjective f.toIntertwiningMap f.toLinearEquiv.surjective
-theorem global {γ} (a : π.Global γ) : π'.Global γ := have ⟨f, b⟩ := iso_iff.1 h.symm; have ⟨φ, hφ, i, c, d⟩ := a
-  ⟨φ, hφ, i ∘ₗ f.toLinearMap, ⟨π'.irr, fun y x g => (congrArg (i · g) (b y x)).trans (c.comm y _ g), fun x hx => c.cl _ (f.map_ne_zero_iff.2 hx)⟩, d⟩
-theorem whittakerModel_subset (ψ : AddChar (kv v) ℂ) : Pairs.whittakerModel π'.ρ ψ ⊆ Pairs.whittakerModel π.ρ ψ := fun _ ⟨l, x, a, b⟩ => have ⟨f, hf⟩ := iso_iff.1 h
-  ⟨l ∘ₗ f.toLinearMap, f.symm x, fun u y c => (congrArg l (hf u y)).trans (a u _ c), b.trans (funext fun g => congrArg l ((hf g _).trans (congrArg _ (f.apply_symm_apply x))).symm)⟩
-theorem whittakerModel (ψ : AddChar (kv v) ℂ) : Pairs.whittakerModel π.ρ ψ = Pairs.whittakerModel π'.ρ ψ := (h.symm.whittakerModel_subset ψ).antisymm (h.whittakerModel_subset ψ)
 end Iso
 end Irr
 

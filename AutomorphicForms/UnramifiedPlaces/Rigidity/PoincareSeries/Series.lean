@@ -103,9 +103,6 @@ theorem mean (r : ℕ) : ∃ (ν : Measure (G ℚ (r + 1) × Ad ℚ)) (χ u : _)
   · rw [whittakerFunction, co, h _ _ hφ]
     simp [mul_assoc]
 
-theorem poincareSeries_mul_right (f : Fn (r + 1)) (y g : G ℚ (r + 1)) : poincareSeries₃ f (g * y) = poincareSeries₃ (fun h => f (h * y)) g := by
-  simp only [poincareSeries₃, theta, mul_assoc]
-
 theorem poincareSeries_mul_eq_of_equivariant {f : Fn (r + 1)} (hf : IsContinuousCompactSupport₆ f) {y : G ℚ (r + 1)} {c : ℂ} (h : ∀ g, f (g * y) = c * f g) (g) : poincareSeries₃ f (g * y) = c * poincareSeries₃ f g := by
   obtain ⟨ν, χ, u, -, e, -⟩ := mean r
   simp only [e f hf, po, th, ← mul_assoc _ g y, h, integral_const_mul, mul_assoc c]

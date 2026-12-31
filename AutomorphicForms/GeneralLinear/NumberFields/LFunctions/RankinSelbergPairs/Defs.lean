@@ -154,6 +154,4 @@ def St_equation : Prop := Premises K → ∀ (v : Pl K) (L : Place v) (f f' : Fo
 def St_factors : Prop := Premises K → Factors K
 def Degrees : Prop := ∀ (p : Nat.Primes) (t : K →+* PadicAlgCl p) v, PlaceOf t v → Deg t v
 def St_degrees : Prop := Degrees K
-def St_locality : Prop := Premises K → Degrees K → ∀ R : Family, IsRec R → LiftsRec K R → Locality K R
-
 end GeneralLinearForms.Pairs

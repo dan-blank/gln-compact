@@ -64,61 +64,7 @@ theorem roots_eq [IsGalois K E] (r : Gal(E/K) →* GL (Fin d) ℂ) {Q : Pl E} {n
     rw [trace_mul_comm]; exact congrArg (·.val.trace) (by rw [← map_pow, ← map_mul] : r τ * r g ^ j = r (τ * g ^ j)))
 
 variable [AdeleTopologyProperties K] {m : ℕ} {F : CuspEigenformOfRank K m} {𝔠 : Pl K →₀ ℕ} {β : Sys K} {w : Pl K → ℂ}
-theorem has (t : AdelicTransferComparison.Transfers) (h : Full F 𝔠 β w) {γ : Sys K} (e : β =ᶠ[cofinite] γ) : Has ⟨1, fun _ => F.f, 0⟩ γ ∧ lr γ = β := by
-  have s := ((full_sat h).and e).mono fun v x => x.2 ▸ x.1
-  refine ⟨⟨fun _ => rfl, s.mono fun v x => ⟨fun _ => _, fun _ => x, by simp⟩⟩, .trans ?_ (full_lr t h).1.symm⟩
-  exact ((all_number_fields_of_transfers t).1.2.2.1.systems K).congr _ _ (s.mono fun v x => satake_uniqueness K F.f v _ _ x (FunctorialLifts₂.HasSatakeParameterAt.sat ⟨_, x⟩))
-
-theorem isArtin (hl : St_lower) (t : AdelicTransferComparison.Transfers) [IsGalois ℚ E] (r : Gal(E/K) →* GL (Fin (m + 1)) ℂ) (u : Gal(E/K) →* UnitaryMatrixGroup₂ (m + 1)) (tr : ∀ σ, (u σ).val.trace = (r σ).val.trace)
-    (h : Full F 𝔠 β w) (fit : ∀ᶠ v in cofinite, Fits u v (β v)) : IsArtin r 𝔠 β := fun Q => by
-  have := IsGalois.tower_top_of_isGalois ℚ K E
-  obtain ⟨⟨-, -, an, R, A, pa⟩, co⟩ := all_number_fields_of_transfers t
-  obtain ⟨Y, γ, T, hY, -, s, fa, c, -⟩ := pa.strongArtin K E _ u
-  have x := ((an.systems K).sat Y γ hY).2
-  obtain ⟨hF, rfl⟩ := has t h ((hY.2.and fit).mono fun v k => (x v _ ((s v _).2 k.2)).symm.trans (x v _ k.1))
-  simp only [tr] at fa c
-  have ro := fun g => roots_eq r (one_pos.trans (AsaiFrobeniusLemmas.one_lt _)) (full_roots h _).1 (fa Q) (g := g)
-  refine ⟨Rat.cast_injective (α := ℝ) ?_, ro⟩
-  obtain ⟨M, -⟩ := model t (potential t)
-  obtain ⟨p, e, he⟩ := ((liftingCondition M).named E).1 Q
-  obtain ⟨g, hg⟩ := (s_fr K E).ex Q
-  obtain ⟨_, k⟩ := ro g hg
-  have a := (co.exponent R K pa.parameters.1 _ γ hF p (e.comp (algebraMap K E)) (Q.under (𝓞 K)) fun x => he _).2
-  rw [EpsilonFactors₂.cond, Fin.sum_univ_one, (full_lr t h).2.1, EpsilonFactors₂.artin, c.1 p e 1 1 fun _ => (one_smul _ _).symm, ← k, ← (IsAlgClosed.splits _).natDegree_eq_card_roots,
-    LinearMap.charpoly_natDegree] at a
-  rw [← hl K E _ r p e Q _ he (c.1 p e)]
-  simp at a ⊢
-  linarith
 end Artin
 open Artin
-
-theorem s_artin (hl : St_lower) : St_artin := fun t K _ _ _ m => by
-  obtain ⟨⟨-, -, -, R, A, pa⟩, -⟩ := all_number_fields_of_transfers t
-  refine ⟨⟨fun F z => ?_, fun E _ _ _ _ r irr => ?_⟩, fun E _ _ _ _ r F 𝔠 β w => isArtin hl t _ r fun _ => rfl⟩
-  · obtain ⟨S, hS⟩ := par F
-    obtain ⟨r, fin, irr, po, -⟩ := pa.artinType K F.f S _ hS z
-    obtain ⟨M, _, _, u, P, -, hu, fit⟩ := MaassForms₂.factor' r fin 0
-    obtain ⟨E, _, _, _, _⟩ := exists_normal M
-    let := ((algebraMap M E).comp (algebraMap K M)).toAlgebra
-    have : IsScalarTower K M E := .of_algebraMap_eq' rfl
-    have := IsGalois.tower_top_of_isGalois ℚ K E
-    obtain ⟨𝔠, β, w, h⟩ := Newforms.noPremise K m F
-    refine ⟨E, _, ‹_›, ‹_›, ‹_›, Unitary.toUnits.comp (u.comp (AlgEquiv.restrictNormalHom M)), irr_conj P irr fun σ => ?_, 𝔠, β, w, h,
-      isArtin hl t _ _ (fun _ => rfl) h (((full_sat h).and fit).mono fun v x => fits_comp (x.2 _ (po v _ x.1)))⟩
-    obtain ⟨g, hg⟩ := AlgEquiv.restrictNormalHom_surjective E (AlgEquiv.restrictNormalHom M σ)
-    exact ⟨g, Units.ext ((congrArg (fun x => (u x).val) hg).trans (hu σ))⟩
-  · have := IsGalois.tower_top_of_isGalois ℚ K E
-    obtain ⟨u, P, hu⟩ := exists_unitary r
-    obtain ⟨⟨_, f, x⟩, γ, T, ⟨un, hY⟩, rk, s, -, -, L0, -, one⟩ := pa.strongArtin K E _ u
-    obtain rfl := (one (irr_conj P irr fun g => ⟨g, Units.ext (hu g)⟩)).1 m.succ_pos
-    obtain ⟨⟨_, _, φ, cu⟩, n, ei, sa, inf⟩ := s_ExactTransfers_St_rep K (f 0)
-    obtain rfl := n.trans ((Fin.sum_univ_one _).symm.trans rk)
-    let F : CuspEigenformOfRank K m := ⟨φ, cu, ei⟩
-    have sγ : ∀ᶠ v in cofinite, Sat v F.φ (γ v) := hY.mono fun v ⟨b, hb, e⟩ => sa v _ (by simpa [e, show x 0 = 0 from un 0] using hb 0)
-    obtain ⟨L, hL, k⟩ := (exact_transfers_aux_one K).2.2.2.1 F.f γ sγ
-    obtain rfl := (exact_transfers_aux_one K).1 _ _ _ _ hL L0 .rfl
-    obtain ⟨𝔠, β, w, h⟩ := Newforms.noPremise K m F
-    refine ⟨F, fun τ => (inf τ).1.elim fun l y => by rwa [k τ l y] at y, 𝔠, β, w, h, isArtin hl t r u (fun σ => hu σ ▸ trace_units_conj _ _) h ?_⟩
-    filter_upwards [full_sat h, sγ, hY] with v a b c using satake_uniqueness K F.f v _ _ b a ▸ (s v _).1 c
 
 end GeneralLinearForms.Least

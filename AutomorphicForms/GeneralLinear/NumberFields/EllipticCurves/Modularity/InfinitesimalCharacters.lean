@@ -47,10 +47,6 @@ theorem inf_iff {Y : RealIsobaricSum K} (u : Y.Unitary) {τ l} : Y.HasIsobaricIn
 theorem card_inf {Y : RealIsobaricSum K} {τ l} (h : Y.HasIsobaricInfinitesimalCharacter τ l) : l.card = Y.rank := by
   obtain ⟨b, h, rfl⟩ := h
   simp [RealIsobaricSum.rank, Multiset.card_sum, Proofs₂.InfinitesimalCharacterCardinality.card_inf τ _ _ (h _)]
-theorem exists_inf {Y : RealIsobaricSum K} {x β} (h : IsLAlgebraicWith ⟨Y.r, Y.f, x⟩ β) : ∃ L : (K →+* ℂ) → Multiset ℂ, ∀ τ, Y.HasIsobaricInfinitesimalCharacter τ (L τ) := by
-  choose _ h _ using h.2
-  choose b h _ using h
-  exact ⟨_, fun τ => ⟨b τ, h τ, rfl⟩⟩
 theorem hasExponents_sum {ι : Type} [Fintype ι] {γ : ι → Sys K} {L : ι → (K →+* ℂ) → Multiset ℂ} (h : ∀ i, HasIsobaricInfinitesimalCharacter₂ (γ i) (L i)) : HasIsobaricInfinitesimalCharacter₂ (fun v => ∑ i, γ i v) fun τ => ∑ i, L i τ := by
   simpa using (Main.Top.exact_transfers_aux_one K).2.2.2.2.1 ι γ L 0 h
 theorem hasExponents_box (P : Main.Products K) {Y Y' : RealIsobaricSum K} {γ γ'} {L L' : (K →+* ℂ) → Multiset ℂ} (h : Has Y γ) (h' : Has Y' γ') (i : ∀ τ, Y.HasIsobaricInfinitesimalCharacter τ (L τ)) (i' : ∀ τ, Y'.HasIsobaricInfinitesimalCharacter τ (L' τ)) :
@@ -94,51 +90,5 @@ theorem isWeil (E : WeierstrassCurve K) [E.IsElliptic] : IsWeil (symSys E 1) 1 :
   exact aeval_eq_zero_of_dvd_aeval_eq_zero (minpoly.dvd ℚ z r) (mem_aroots.1 h').2
 end Exponents
 open Exponents
-
-theorem s_exponents (t : AdelicTransferComparison.Transfers) {ℓ : ℕ} [Fact ℓ.Prime] {E : WeierstrassCurve K} {r : LAdicRep K ℓ 2} {s} (p : Powers E r s)
-    (F : ∀ n : ℕ, IsFormOf n (symSys E n)) : St_exponents E := by
-  intro _
-  have := (Main.Top.numberFieldPlaces_residueCard_holds K).2.1
-  have uq := (Main.Top.exact_transfers_aux_one K).1
-  have P := ((MainTheorems₃.analytic t).ramanujan K).1.2.2.1
-  choose Y _ _ _ has alg _ using F
-  choose L inf using fun n => exists_inf (alg n)
-  have hl (n) : HasIsobaricInfinitesimalCharacter₂ (symSys E n) (L n) := ⟨Y n, (has n).2, inf n⟩
-  have card (n τ) : (L n τ).card = n + 1 := by
-    obtain ⟨v, s⟩ := (has n).2.exists
-    rw [card_inf (inf n τ), ← card_sat s]; simp [symSys]
-  have rule (n τ) : box (· + ·) (L 1 τ) (L (n + 1) τ) = L (n + 2) τ + L n τ := by
-    have := hasExponents_sum (γ := ![symSys E (n + 2), symSys E n]) (L := ![L (n + 2), L n]) (Fin.forall_fin_two.2 ⟨hl _, hl _⟩)
-    simpa using congrFun (uq _ _ _ _ (hasExponents_box P (has 1) (has (n + 1)) (inf _) (inf _)) this (.of_forall fun v => by simp [sys_rule])) τ
-  have zero (τ) : L 0 τ = {0} := by
-    have := congrFun (uq _ _ _ _ (hasExponents_box P (has 0) (has 0) (inf _) (inf _)) (hl 0) (.of_forall fun v => by simp [symSys, box])) τ
-    obtain ⟨z, e⟩ := Multiset.card_eq_one.1 (card 0 τ)
-    simpa [e, box] using this
-  have one (τ) : L 1 τ = symExp 1 := by
-    obtain ⟨Y', -, -, s', w⟩ := ((weak t K).onePrime (symSys E 1) 2 1 ℓ).2 ⟨isWeil E, s_adic K ℓ 2 1 _ (isWeil E) fun j => ⟨s 1,
-      (p.pure 1 j).2.congr (.of_forall fun v => by simp [weighted, scale])⟩⟩
-    choose l i w using w
-    obtain rfl := uq _ _ _ _ (hl 1) ⟨Y', s', i⟩ .rfl
-    have m : (0 : ℂ) ∈ box (· + ·) (L 1 τ) (L 1 τ) := by rw [rule 0, zero]; simp
-    obtain ⟨x, y, e⟩ := Multiset.card_eq_two.1 (card 1 τ)
-    obtain ⟨a, ha, rfl⟩ := w τ x (by simp [e])
-    obtain ⟨b, hb, rfl⟩ := w τ y (by simp [e])
-    rw [e] at m ⊢
-    have c : symExp 1 = {-(1 / 2), 1 / 2} := by simp [symExp, Multiset.range_succ]; norm_num
-    rw [c]
-    interval_cases a <;> interval_cases b
-    · norm_num [box] at m
-    · norm_num
-    · rw [Multiset.pair_comm]; norm_num
-    · norm_num [box] at m
-  have all (τ n) : L n τ = symExp n := by
-    induction n using Nat.twoStepInduction with
-    | zero => simp [zero, symExp]
-    | one => exact one τ
-    | more n a b =>
-      have := rule n τ
-      rw [one, a, b, exp_rule] at this
-      exact (add_right_cancel this).symm
-  exact fun n => (funext fun τ => all τ n : L n = fun _ => symExp n) ▸ hl n
 
 end GeneralLinearForms.Reciprocity.Curve

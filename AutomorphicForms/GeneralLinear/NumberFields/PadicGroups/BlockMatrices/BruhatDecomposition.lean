@@ -21,7 +21,6 @@ theorem permUnit_apply : (permUnit v σ).val a b = if σ a = b then 1 else 0 := 
 theorem permUnit_mul_apply : (permUnit v σ * g).val a b = g.val (σ a) b := by simp [mul_apply, permUnit_apply]
 theorem mul_permUnit_inv_apply : (g * (permUnit v σ)⁻¹).val a b = g.val a (σ b) := by simp [mul_apply, show ∀ a b, (permUnit v σ)⁻¹.val a b = if a = σ b then 1 else 0 from fun _ _ => one_apply, -coe_units_inv]
 theorem permUnit_conj : (permUnit v σ * g * (permUnit v σ)⁻¹).val a b = g.val (σ a) (σ b) := by rw [mul_permUnit_inv_apply, permUnit_mul_apply]
-theorem permUnit_inv : (permUnit v σ)⁻¹ = permUnit v σ⁻¹ := Units.ext (Matrix.ext fun a b => by rw [permUnit_apply]; simp only [Equiv.Perm.inv_eq_iff_eq]; exact one_apply)
 theorem transposeInv_permUnit : transposeInverse₃ (permUnit v σ) = permUnit v σ := Units.ext (Matrix.ext fun a b => by rw [permUnit_apply]; simp only [eq_comm (b := b)]; exact one_apply)
 theorem permUnit_conj_diagonalUnit (t : Fin n → (kv v)ˣ) : permUnit v σ * dg t * (permUnit v σ)⁻¹ = dg fun a => t (σ a) := Units.ext (Matrix.ext fun a b => by rw [permUnit_conj]; simp [dg, diagonal_apply])
 theorem permUnit_mem_maximalCompact : permUnit v σ ∈ KO v n := mem_integralGL_iff_norm_inv_le_one.2 fun _ _ => ⟨entry_one _ _, entry_one _ _⟩
@@ -41,10 +40,6 @@ def shuffleElement (hi : i ≤ m) (hj : m + j ≤ n) : GLv v n := permUnit v (sh
 theorem shuffleElement_val (hi : i ≤ m) (hj : m + j ≤ n) : (shuffleElement v hi hj).val = shuffle m i j := Matrix.ext fun a b => by simp only [shuffleElement, permUnit_apply, Fin.ext_iff, shuffle, of_apply, eq_comm (a := b.val), shufflePerm_val]
 theorem eq_shuf_of_val_eq_shuffle (hi : i ≤ m) (hj : m + j ≤ n) (h : w.val = shuffle m i j) : w = shuffleElement v hi hj := Units.ext (h.trans (shuffleElement_val hi hj).symm)
 theorem shuffle_mem_KO (hi : i ≤ m) (hj : m + j ≤ n) : shuffleElement v hi hj ∈ KO v n := permUnit_mem_maximalCompact _
-theorem shuffle_self_eq_one (hj : m + j ≤ n) : shuffleElement v le_rfl hj = 1 := Units.ext (Matrix.ext fun a b => by
-  rw [shuffleElement, permUnit_apply, show shufflePerm le_rfl hj a = a by have := shufflePerm_cases le_rfl hj a; omega]; rfl)
-theorem shuffle_zero_eq_one (hi : i ≤ m) (hj : m + 0 ≤ n) : shuffleElement v hi hj = 1 := Units.ext (Matrix.ext fun a b => by
-  rw [shuffleElement, permUnit_apply, show shufflePerm hi hj a = a by have := shufflePerm_cases hi hj a; omega]; rfl)
 theorem shuffle_conj_dia (h : m + m' = n) (hi : i ≤ m) (hj : m + j ≤ n) (z : (kv v)ˣ) : shuffleElement v hi hj * blockScalarDiagonal (i + j) z * (shuffleElement v hi hj)⁻¹ = bd h (blockScalarDiagonal i z, blockScalarDiagonal j z) := by
   rw [dia_eq_diagonal_ite₂, shuffleElement, permUnit_conj_diagonalUnit, diagonal_eq_blockDiagonal h, dia_eq_diagonal_ite₂, dia_eq_diagonal_ite₂]
   congr 3 <;> ext1 a <;> congr 1 <;> apply propext
@@ -69,14 +64,10 @@ theorem swapUnit_val : (swapUnit v h).val = shuffle m 0 m' := shuffleElement_val
 theorem swapUnit_mem_maximalCompact : swapUnit v h ∈ KO v n := shuffle_mem_KO _ _
 theorem swap_lo (a) : shufflePerm m.zero_le h.le (lo h a) = hi h' a := Fin.ext (by have := shufflePerm_cases m.zero_le h.le (lo h a); rw [lo_val] at this; rw [hi_val]; omega)
 theorem swap_hi (b) : shufflePerm m.zero_le h.le (hi h b) = lo h' b := Fin.ext (by have := shufflePerm_cases m.zero_le h.le (hi h b); rw [hi_val] at this; rw [lo_val]; omega)
-theorem swapUnit_inv : (swapUnit v h)⁻¹ = swapUnit v h' := (permUnit_inv _).trans (congrArg _ (inv_eq_of_mul_eq_one_left (Equiv.ext (by simp [forall_lo_hi h, swap_lo h h', swap_hi h h', swap_lo h' h, swap_hi h' h]))))
 theorem swapUnit_bd (a : GLv v m) (b : GLv v m') : swapUnit v h * bd h' (b, a) * (swapUnit v h)⁻¹ = bd h (a, b) := Units.ext (Matrix.ext (by simp only [swapUnit, shuffleElement, permUnit_conj]; simp [forall_lo_hi h, swap_lo h h', swap_hi h h', bd_val]))
 theorem swapUnit_parab : swapUnit v h * g * (swapUnit v h)⁻¹ ∈ parab m ↔ g ∈ parabBar m' := by
   have h' := (add_comm m' m).trans h
   simp only [mem_parab_iff h, mem_parabBar_iff h', swapUnit, shuffleElement, permUnit_conj, swap_lo h h', swap_hi h h']
-theorem swapUnit_parabBar : swapUnit v h * g * (swapUnit v h)⁻¹ ∈ parabBar m ↔ g ∈ parab m' := by
-  have h' := (add_comm m' m).trans h
-  simp only [mem_parab_iff h', mem_parabBar_iff h, swapUnit, shuffleElement, permUnit_conj, swap_lo h h', swap_hi h h']
 theorem swapUnit_upper : swapUnit v h * g * (swapUnit v h)⁻¹ ∈ upper m ↔ g ∈ lower m' := by
   have h' := (add_comm m' m).trans h
   rw [mem_upper, mem_lower]

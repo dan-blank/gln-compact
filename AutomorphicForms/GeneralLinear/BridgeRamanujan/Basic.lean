@@ -29,7 +29,6 @@ theorem sum_eq (l : List R) : sum l = l.sum := by
 theorem comb_eq (b : Fin n → R) (m : Fin n → ℤ) : comb b m = ∑ i, (m i : R) * b i := by simp [comb]
 theorem mul_eq (g h : Matrix (Fin n) (Fin n) R) : mul g h = g * h := by
   funext a c; exact (sum_ofFn _).trans mul_apply.symm
-theorem diagonalMatrix_eq_diagonal (t : Fin n → R) : diagonalMatrix t = diagonal t := rfl
 theorem diagonalMatrix_one : (diagonalMatrix fun _ => 1 : Mat n R) = (1 : Matrix (Fin n) (Fin n) R) := rfl
 theorem inv_iff (g : Matrix (Fin n) (Fin n) R) : Inv g ↔ IsUnit g :=
   ⟨fun ⟨h, e⟩ => .of_mul_eq_one (h : Matrix _ _ R) ((mul_eq g h).symm.trans e), fun h => ⟨h.unit⁻¹.val, (mul_eq _ _).trans h.mul_val_inv⟩⟩

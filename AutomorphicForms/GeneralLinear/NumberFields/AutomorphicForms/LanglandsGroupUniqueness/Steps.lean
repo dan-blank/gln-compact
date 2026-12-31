@@ -85,9 +85,4 @@ def St_rigid : Prop := ∀ (G Γ : Cpt) (γ : G →ₜ* Γ), Generic Γ → Over
 def St_same : Prop := ∀ (ι : Type) (G G' Γ : Cpt) (F : ι → G → Prop) (F' : ι → G' → Prop) (γ : G →ₜ* Γ) (γ' : G' →ₜ* Γ), Generic Γ → Over γ → Over γ' → Alike F F' →
   (∀ f : Γ → ℂ, IsUnitaryRepCharacter f → SameFrobeniusEigenvalues F F' (f ∘ γ) (f ∘ γ')) → Same F F' γ γ'
 
-def ModelComparisonOverNumberField : Prop := ∀ (M M' : Model) (E : Type) [Field E] [NumberField E], ModelCorollaries.Statement.Claims E →
-  ∀ (Λ : LanglandsGroupTheory.Labels M.N E) (Λ' : LanglandsGroupTheory.Labels M'.N E), Gives (M.IsFrobeniusPhase Λ) (M'.IsFrobeniusPhase Λ')
-def ModelComparisonOverRationals : Prop := ∀ M M' : Model, (∃ γ, M.IsGal γ) ∧ (ModelCorollaries.Statement.Claims ℚ → Gives M.Fr M'.Fr) ∧
-  ∀ γ γ', M.IsGal γ → M'.IsGal γ' → ∀ f : GalQ → ℂ, IsUnitaryRepCharacter f → SameFrobeniusEigenvalues M.Fr M'.Fr (f ∘ γ) (f ∘ γ')
-
 end GeneralLinearForms.Unique

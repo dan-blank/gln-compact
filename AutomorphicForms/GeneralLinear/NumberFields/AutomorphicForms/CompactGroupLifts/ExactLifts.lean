@@ -15,7 +15,4 @@ namespace GeneralLinearForms.Local
 
 theorem exactUnramifiedLifts_holds : ExactUnramifiedLifts := exactUnramifiedLifts_of_lemmas s_lr inverseRootsTwistInduction_holds s_refl s_cmp s_tr s_place s_const s_lifts
 
-theorem _root_.GeneralLinearForms.Link.joinExact_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : Link.JoinExact :=
-  Local.joinExact_of (s_sub (slicesOverRationalsImplication_holds s_one)) exactUnramifiedLifts_holds H
-
 end GeneralLinearForms.Local

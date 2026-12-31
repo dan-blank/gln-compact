@@ -21,7 +21,4 @@ def Isogenous {ι G G' Γ : Type} [Group G] [TopologicalSpace G] [IsTopologicalG
   (CentralIsogenyKernel G = ⊥ ↔ CentralIsogenyKernel G' = ⊥) ∧ ∃ (_ : (CentralIsogenyKernel G).Normal) (_ : (CentralIsogenyKernel G').Normal) (e : G ⧸ CentralIsogenyKernel G ≃ₜ* G' ⧸ CentralIsogenyKernel G'), Adapted F F' γ γ' _ _ e ∧
     ∀ e', Adapted F F' γ γ' (CentralIsogenyKernel G) (CentralIsogenyKernel G') e' → ∃ y ∈ componentMapKernel γ, ∀ g, e' (QuotientGroup.mk g) = e (QuotientGroup.mk (y * g * y⁻¹))
 
-def JoinIsogeny : Prop := (∀ (E : Type) [Field E] [NumberField E], ModelCorollaries.Statement.Claims E) → ∀ M M' : Model,
-  (∀ γ γ', M.IsGal γ → M'.IsGal γ' → Isogenous M.Fr M'.Fr γ γ') ∧ (Lifts M.Z → CentralIsogenyKernel M.Z.ker = ⊥) ∧ (CentralIsogenyKernel M.Z.ker = ⊥ → LanglandsGroupTheory.SameGroup M.Θ M'.Θ)
-
 end GeneralLinearForms.Unique

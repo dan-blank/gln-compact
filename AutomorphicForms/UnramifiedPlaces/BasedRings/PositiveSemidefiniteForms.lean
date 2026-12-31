@@ -48,7 +48,6 @@ theorem innerProductStructure (v w : B.A) : B.ip v w = ∑ u ∈ (B.b.repr w).su
 theorem ipc (v w : B.A) : B.ip v w = B.ip w v := LinearMap.congr_fun (B.b.ext fun u => by
   change B.ip (B.b u) w = B.ip w (B.b u)
   rw [ipb, innerProductStructure]; simp [Finsupp.single_apply]; exact Eq.symm : (B.ipH.flip w).toIntLinearMap = (B.ipH w).toIntLinearMap) v
-theorem inner_mul_left_eq_star (r v w : B.A) : B.ip (r * v) w = B.ip v (B.s r * w) := by rw [ip, ip, map_mul, ss, mul_left_comm, mul_assoc]
 theorem eq_zero_of_ip_self_lt_one {v : B.A} (h : B.ip v v < 1) : v = 0 := B.b.repr.map_eq_zero_iff.1 (Finsupp.ext fun u => by_contra fun k => h.not_ge (by
   rw [innerProductStructure]; exact (Int.add_one_le_of_lt (mul_self_pos.2 k)).trans (Finset.single_le_sum (f := fun u => B.b.repr v u * B.b.repr v u) (fun _ _ => mul_self_nonneg _) (Finsupp.mem_support_iff.2 k))))
 variable {B} (L : B.Lat n)
@@ -97,7 +96,6 @@ theorem N1_mul {t : D.A} {c : ℕ} (h : ∀ p ∈ D.Pt, ‖tr (p.1 t)‖ ≤ c) 
   simp only [nsmul_eq_mul] at this; push_cast at this; linarith
 theorem N1_x (r : D.A) : R.N1 (D.x * r) (D.x * r) ≤ n ^ 2 * R.N1 r r := R.N1_mul (fun p m => (D.pt p m).1 ▸ tr_le _) r
 theorem N1_y (r : D.A) : R.N1 (D.s D.x * r) (D.s D.x * r) ≤ n ^ 2 * R.N1 r r := R.N1_mul (fun p m => by rw [(D.pt p m).2.1, (D.pt p m).1, adams_pointSum]; exact tr_le _) r
-theorem form_unitary_mul {ω : D.A} (h : ω * D.s ω = 1) (r t : D.A) : R.N1 (ω * r) (ω * t) = R.N1 r t := by rw [N1_eq', N1_eq', map_mul D.s, mul_mul_mul_comm, h, one_mul]
 def Far (e : ℝ) (g : ℤ) : Prop := ∀ σ, ∀ a ∈ DeepChamber σ g, ∀ c ∈ DeepChamber σ g, |R.G (L.j (tm a)) (L.j (tm c)) - if a = c then 1 else 0| ≤ e
 theorem far {e : ℝ} (p : 0 < e) : ∃ g : ℕ, R.Far e g := by
   have q : (0 : ℝ) < Fintype.card L.W := by exact_mod_cast Fintype.card_pos
@@ -138,10 +136,5 @@ theorem Far.rule {t : D.A} {f : Fin n → WeightLattice n} (x : ∀ r, R.N1 (t *
   rw [Finset.card_fin] at *; linarith)
 theorem Far.xr (l : 4 * (n ^ 2 * e) < 1) (h : a ∈ L.BlockWeights₅ ∩ DeepChamber σ g) (k : ∀ i, a + e1 i ∈ L.BlockWeights₅ ∩ DeepChamber σ g) : D.x * L.J a = ∑ i, L.J (a + e1 i) := F.rule R.N1_x (L.jx a) l h k
 theorem Far.yr (l : 4 * (n ^ 2 * e) < 1) (h : a ∈ L.BlockWeights₅ ∩ DeepChamber σ g) (k : ∀ i, a - e1 i ∈ L.BlockWeights₅ ∩ DeepChamber σ g) : D.s D.x * L.J a = ∑ i, L.J (a - e1 i) := F.rule R.N1_y (L.jy a) l h k
-theorem Far.omega_mul_blockElement {ω : D.A} (o : ω * D.s ω = 1) (o' : L.Ψ ω = tm 1) (l : 4 * e < 1) (h : a ∈ L.BlockWeights₅ ∩ DeepChamber σ g) (k : a + 1 ∈ L.BlockWeights₅) : ω * L.J a = L.J (a + 1) :=
-  R.uniq (by rw [map_mul, Br.Lat.pJ h.1, Br.Lat.pJ k, ← L.j_psi_mul, o', monomial_add_weight, mul_comm]) (by
-    have := F.N h.1 h.2
-    have := F.N (σ := σ) k fun i j m => by have := h.2 i j m; simp only [Pi.add_apply, Pi.one_apply]; omega
-    rw [R.form_unitary_mul o]; linarith)
 end Rho
 end UnramifiedPlaces.BasedRingRigidity

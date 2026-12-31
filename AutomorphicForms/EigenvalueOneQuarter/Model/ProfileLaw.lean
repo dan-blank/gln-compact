@@ -1084,48 +1084,7 @@ section Uses
 
 variable {K ι κ : Type} [Field K] [NumberField K] [Fintype ι] [Fintype κ] (A : AdelicModel K)
 
-theorem frame_distributive (g : LocalPerm) : ∃ D : Sublattice (A.M.Sub Unit), D.IsDistributive ∧
-    ∀ ξ a, (A.filtration (g • ofCoeffs ξ)).step a ∈ D := by
-  have flat : IsFlat (range fun ξ => g • A.filtration (ofCoeffs ξ)) := by
-    refine ⟨⟨0, by simp [ofCoeffs_zero, GaussianModel.filtration_zero, group_smul_zero]⟩, ?_, ?_⟩
-    · rintro _ _ ⟨ξ, rfl⟩ ⟨ζ, rfl⟩
-      exact ⟨ξ + ζ, by simp only [A.filtration_ofCoeffs_add, group_smul_coneAdd]⟩
-    · rintro _ ⟨η, rfl⟩ _ ⟨ξ, rfl⟩ _ ⟨ζ, rfl⟩
-      simp only [← group_smul_coneAdd, inner_group_smul, ← A.filtration_ofCoeffs_add, inner_add]
-  obtain ⟨D, h, -, mem⟩ := flat.exists_isDistributive
-  exact ⟨D, h, fun ξ => mem _ ⟨ξ, GaussianModel.smul_filtration ..⟩⟩
-
-theorem ideal_pow (𝔭 : Prime K) {n : ℕ} {a} (h : a ∈ 𝔭.asIdeal ^ n) :
-    algebraMap _ (𝓞 (AlgebraicClosure K)) a • 1 ∈ ((A.lattices 𝔭).ball 0 Unit).hom ((A.lattices 𝔭).ball n Unit) := by
-  obtain rfl | ne := eq_or_ne a 0
-  · simp
-  exact Sub.hom_mono le_rfl (ball_antitone (mod_cast (𝔭.natCast_le_ord_algebraMap_iff (K := K) ne).2 h))
-    ((A.lattices 𝔭).isValuedBy.smul_mem a)
-
-theorem ball_inf_lattice (𝔭) (S : A.M.Sub ι) (j n : ℕ) :
-    (A.lattices 𝔭).ball j ι ⊓ (A.lattices 𝔭).lattice S (j + n) = twist j ((A.lattices 𝔭).lattice S n) := by
-  rw [← ((A.lattices 𝔭).isRay S).ball_inf_twist j n, twist_inf, twist_ball, ← twist_add]
-  simp
-
 variable {A}
-
-theorem IsGood.frame (h : IsGood A) (g : LocalPerm) (𝔭) (n : ℕ) (ξ ζ a b) :
-    letI V θ c := (A.lattices 𝔭).lattice ((A.filtration (g • ofCoeffs θ)).step c) n
-    V (ξ + ζ) (a + b) ∈ Set.uIcc (V ξ a) (V ζ b) := by
-  have move (x c) : (A.lattices 𝔭).lattice ((A.filtration (g • x)).step c) n = _ :=
-    (congrArg (fun y => (A.lattices 𝔭).lattice (y.step c) n) (A.filtration_smul (.ofLocalPerm g) x)).trans
-      (IntegralStructure.lattice_app (A.lattices 𝔭).isEquivariant (.ofLocalPerm g) ((A.filtration x).step c) n)
-  simpa only [move, Set.uIcc, mem_Icc, ← Hom.app_inf, ← Hom.app_sup, Hom.app_le_app_iff] using h.frames 𝔭 n ξ ζ a b
-
-theorem IsGood.step_le (h : IsGood A) (p) : A.degree.η (A.toGaussianModel.step p) ≤ Real.log 2 := by
-  have := h.prices.1.1.2 0 ((Formula.box fun _ : Unit => p).value _) _
-    (GlobalLattices.isBuiltFrom_box fun _ => ⟨p, rfl⟩)
-  rw [h.prices.1.1.1] at this
-  simpa [Formula.value] using! this
-
-theorem IsGood.select_le (h : IsGood A) (f : κ → ι) {S} (hS : S ∈ A.toGaussianModel.definableSubspaces ι) :
-    A.degree.η (S.map (Matrix.selectionMatrix K f)) ≤ A.degree.η S := by
-  simpa using h.prices.1.1.2 ⟨S, hS⟩ ⟨_, A.degree.isClosedUnderMatrices.map _ _ hS⟩ 0 (.map f .refl rfl)
 
 theorem IsGood.boxDeg_eq (h : IsGood A) (ϱ) (g : LocalPerm) (S : A.M.Sub ι) :
     A.degree.boxDeg ϱ (g • S) = A.degree.boxDeg ϱ S :=

@@ -1,5 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.MaassNewformsLeastEigenvalue.Steps
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Newforms.FromTransfers
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Newforms.Main
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CompletionsAndLevels.Main
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RootNumber.ProductFormulaRational
 
 open NumberField Filter RamanujanSelberg Matrix MeasureTheory
@@ -22,7 +23,6 @@ theorem cl_congr (h : Same F.f F'.f) : InCuspidalClass F.f = InCuspidalClass F'.
   ⟨fun x => (s_SphericalVectors_St_cst k _ _ (same_symm h)).2 φ x, fun x => (s_SphericalVectors_St_cst k _ _ h).2 φ x⟩
 theorem V_congr (h : Same F.f F'.f) : F.V = F'.V := funext fun φ => by rw [CuspEigenformOfRank.V, CuspEigenformOfRank.V, cl_congr h]
 def ofCl {φ : G k (m + 1) → ℂ} (h : InCuspidalClass F.f φ) : CuspEigenformOfRank k m := ⟨φ, h.1, h.2.1.mono fun _ ⟨a, _, y⟩ => ⟨a, y⟩⟩
-theorem same_ofCl {φ : G k (m + 1) → ℂ} (h : InCuspidalClass F.f φ) : Same F.f (ofCl h).f := h.2.1
 theorem par (F : CuspEigenformOfRank k m) : ∃ S, Par F.f S (LanglandsGroupStatements.FunctorialLifts₂.sat F.f) :=
   ⟨(eventually_cofinite.1 F.eigen).toFinset, fun v hv => LanglandsGroupStatements.FunctorialLifts₂.HasSatakeParameterAt.sat (show ∃ x, Sat v F.φ x by simpa using hv)⟩
 variable [AdeleTopologyProperties k]
@@ -48,12 +48,6 @@ theorem full_roots (h : Full F 𝔠 β w) (v) : 0 ∉ β v ∧ (β v).card ≤ m
   rcases (𝔠 v).eq_zero_or_pos with z | z
   · simp [(x z).1, z]
   · have := (y z).1; omega
-theorem full_lr (t : AdelicTransferComparison.Transfers) (h : Full F 𝔠 β w) : β = Local.lr (LanglandsGroupStatements.FunctorialLifts₂.sat F.f) ∧ (∀ v, (EpsilonFactors₂.epsilonExponentAndRootNumber v F.f).1 = 𝔠 v) ∧
-    (∀ μ N ε, EpsilonFactors₂.HasFunctionalEquation q β μ N ε → N = ((discr k).natAbs ^ (m + 1) * 𝔠.prod fun v x => Ideal.absNorm v.asIdeal ^ x : ℕ)) ∧
-    ∀ R : Local.Family, Local.IsRec R → ∀ (p : Nat.Primes) (t : k →+* PadicAlgCl p) v, Local.PlaceOf t v → EpsilonFactors₂.artin (EpsilonFactors₂.inert t) (R t (LanglandsGroupStatements.FunctorialLifts₂.sat F.f)) (β v) = 𝔠 v := by
-  obtain ⟨𝔠', h', x⟩ := (MainTheorems₃.withNewforms t).2 k m F
-  obtain ⟨rfl, rfl, -⟩ := full_eq h h' (same_refl F)
-  exact ⟨rfl, x⟩
 end
 
 def pl : Nat.Primes ≃ Pl ℚ := EpsilonFactors₂.EpsQ.primes.choose
@@ -138,9 +132,6 @@ theorem data_eq (X' : Setup F') (s : Same F.f F'.f) : X.𝔠 = X'.𝔠 ∧ X.b =
 theorem same (X' : Setup F') (h : ∀ᶠ p : ℕ in atTop, p.Prime → X.β p = X'.β p) : Same F.f F'.f :=
   same_of X.full.choose_spec X'.full.choose_spec ((ae_iff.1 h).mono fun v x => by rwa [beta_eq_at_placeOfPrime, beta_eq_at_placeOfPrime, pl.apply_symm_apply] at x)
 theorem of_full {𝔠 β w} (h : Full F 𝔠 β w) : X.𝔠 = 𝔠 ∧ X.b = β := (full_eq X.full.choose_spec h (same_refl F)).imp_right And.left
-theorem b_lr (t : AdelicTransferComparison.Transfers) : X.b = Local.lr (LanglandsGroupStatements.FunctorialLifts₂.sat F.f) := (full_lr t X.full.choose_spec).1
-theorem cond (t : AdelicTransferComparison.Transfers) {μ N ε} (h : EpsilonFactors₂.HasFunctionalEquation q X.b μ N ε) : N = X.f := by
-  simpa [f_eq, nm, Rat.numberField_discr] using (full_lr t X.full.choose_spec).2.2.1 μ N ε h
 end Setup
 
 end GeneralLinearForms.Least

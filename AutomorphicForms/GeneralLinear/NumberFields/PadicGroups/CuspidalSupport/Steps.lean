@@ -70,17 +70,11 @@ def Inverts (τ : Irr v m) (P Q : ℂ → ℂ) : Prop := P ∈ laurent v ∧ Q �
 def St_series (v : Pl K) : Prop := ∀ P ∈ laurent v, (∀ c, Expands v P c ↔ c = coeff v P) ∧ ∀ Q ∈ laurent v,
   (∀ (V : Type) [AddCommGroup V] [Module ℂ V] (a : ℤ → V), times v (P * Q) a = times v P (times v Q a)) ∧
   ∀ (a : ℤ → ℂ) (σ : ℝ), (∀ s : ℂ, s.re = σ → ∃ z, HasSum (fun k => a k * qs v s ^ k) z ∧ P s * z = Q s) → times v P a = coeff v Q
-def St_exchange : Prop := ∀ n m i, 0 < m → m ≤ i → i < n → (∀ t ≠ (0 : kv v), ∃ r : ℝ, ∀ (W : GLv v n → ℂ) (a : GLv v m), Left L.ψ W → IsCongruenceRightInvariant v t W →
-    (∀ x : Fin (i - m) → Fin m → kv v, W (spot n 0 a * put n m 0 x) ≠ 0 → ‖x‖ ≤ r) ∧
-    ∀ (b : GLv v (i - m)) (y : Fin m → Fin (n - 1 - i) → kv v), W (signedCycle n ^ m * spot n 0 a * spot n m b * put n 0 (i + 1) y) ≠ 0 → ‖y‖ ≤ r) ∧
-  ∀ W : GLv v n → ℂ, IsWhittaker L.ψ W → IsPair L W (near L m i W) (far L m i W)
 def St_shells : Prop := ∀ n (W : GLv v n → ℂ), IsWhittaker L.ψ W → (∀ m₁ m₂, m₁ + m₂ < n → HasShells L fun (a : GLv v m₁) (b : GLv v m₂) => W (spot n 0 b * spot n (n - m₁) a)) ∧
   ∀ m ∈ Set.Ioo 0 n, ∀ A ∈ [near (n := n) L m m, far L m m], (∀ k, {h | degree h = k}.indicator (A W) ∈ compacts L m) ∧
     ∀ a h, A (fun g => W (g * spot n 0 h)) a = absDet h (((n : ℝ) - m) / 2) * A W (a * h)
 def St_stabiliser (v : Pl K) : Prop := ∀ m₁ m₂ (g : GLv v (m₁ + m₂)) t, Small g → ∃ u x, Uni u ∧ g * lower x = u * g ∧ sup 0 u = t
 def St_baire : Prop := ∀ m₁ m₂, ∀ φ ∈ compacts L (m₁ + m₂), ∀ᶠ r in atTop, ∀ g, Small g → overBall L r φ g = 0
-def St_constant : Prop := ∀ m₁ m₂, constant L '' compacts L (m₁ + m₂) = tensors L m₁ m₂ ∧ ∀ φ ∈ compacts L (m₁ + m₂), (constant L φ = 0 → ∀ᶠ r in atTop, overBall L r φ = 0) ∧
-  ∀ a b, Integrable (fun x => φ (bl a b * lower x)) (muM L.μ m₂ m₁) ∧ ∀ a' b', constant L (fun g => φ (g * bl a' b')) a b = modulus a' b' * constant L φ (a * a') (b * b')
 def St_middle : Prop := ∀ n m₁ m₂ (W : GLv v n → ℂ), 0 < m₁ → 0 < m₂ → m₁ + m₂ < n → IsWhittaker L.ψ W → ∃ F : GLv v m₁ → GLv v m₂ → ℂ, HasShells L F ∧
   (∀ b, IsPair L W (constant L (near L (m₁ + m₂) (m₁ + m₂) W) · b) (F · b)) ∧ ∀ a, IsPair L W (F a) (constant L (far L (m₁ + m₂) (m₁ + m₂) W) a)
 def St_pairsStep : Prop := ∀ n m₁ m₂ (τ : Irr v (m₁ + m₂)) τ₁ τ₂ (𝒲 : Set (GLv v n → ℂ)) P₁ Q₁ P₂ Q₂, m₁ + m₂ < n → IsJacquet τ τ₁ τ₂ →

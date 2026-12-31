@@ -20,10 +20,4 @@ def Weights : Prop := ∀ [AdeleTopologyProperties ℚ], ∀ m > 0, ∀ (F : Cus
     ∀ (E : Type) [Field E] [NumberField E] [IsGalois ℚ E] (r : Gal(E/ℚ) →* GL (Fin (m + 1)) ℂ), IsArtin r 𝔠 β → ClassicalNewforms.AtInfinity r (m + 1 - 2 * k)))
 def OfShifts : Prop := ∀ m > 0, ∀ (F : CuspEigenformOfRank ℚ m) (l : Multiset ℂ) N ε, ∀ e ≤ 1, (∀ z ∈ l, z.re = 0) → l.sum = 0 → EpsilonFactors₂.HasFunctionalEquation q (Local.lr (LanglandsGroupStatements.FunctorialLifts₂.sat F.f)) (l.map (((e : ℕ) : ℂ) + ·)) N ε →
   ∃ x, IsSystem m l x ∧ x.f = N ∧ x.e = e ∧ ∀ (p : ℕ) v, q v = p → x.β p = Local.lr (LanglandsGroupStatements.FunctorialLifts₂.sat F.f) v
-def MaassPowers : Prop := ∀ t N f b e η, Squarefree N → ClassicalNewforms.Normal (.maass t) (1 : DirichletCharacter ℂ N) f b e η → ∀ k > 0, ∃ x,
-  IsSystem k ((Multiset.range (k + 1)).map fun j : ℕ => ((k : ℂ) - 2 * j) * t * Complex.I) x ∧ x.f = N ^ k ∧ x.e = e * k % 2 ∧ HasDeterminantCharacter (1 : DirichletCharacter ℂ x.f) x.β ∧
-    ∀ p : ℕ, p.Prime → x.β p = ClassicalNewforms.sym k (ClassicalNewforms.roots (1 : DirichletCharacter ℂ N) b p)
-
-def WithWeights : Prop := Result ∧ Weights ∧ (AdelicTransferComparison.Transfers → OfShifts ∧ MaassPowers)
-
 end GeneralLinearForms.Least

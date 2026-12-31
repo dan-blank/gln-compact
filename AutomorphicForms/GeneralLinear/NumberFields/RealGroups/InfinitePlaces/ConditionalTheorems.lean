@@ -1,5 +1,4 @@
 import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.Composition
-import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.HalfIntegralRealParts
 import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.DenseTranslates
 import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.HarishChandraFunction
 import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.BoundedMatrixCoefficient
@@ -16,7 +15,5 @@ namespace GeneralLinearForms.Link
 open A
 
 theorem allowedExponents_of_halfIntegral_exponents : A.Alw := s_allowed (cowling_haagerup_howe_bound s_space s_theta s_one (s_dense s_space)) s_smooth s_place s_cls s_ker s_pair
-
-theorem withoutList_of (hG : A.Geo) : WithoutList := A.glue hG allowedExponents_of_halfIntegral_exponents transferAtInfinityRational_holds₂ s_ind
 
 end GeneralLinearForms.Link

@@ -25,7 +25,4 @@ theorem joinEps : JoinEps := joinEps_of three
 theorem equal (t : AllWeakTransfers) (h : Match) : ∀ R : Family, IsRec R → ∀ (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K], Local K ∧ Iwahori K ∧ Product K ∧ Equal K R :=
   equal_of one (numberFieldConductorFormulaStep_holds eqnApi s_codim (s_mass s_codim) s_zeta herbrandIntegralFormula_holds) three s_codim s_lift s_deep s_equal t h
 
-theorem joinEqual_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinEqual :=
-  fun hI _ _ hK hC hB t => equal t (match_of H hI hK hC hB t)
-
 end GeneralLinearForms.EpsilonFactors₂

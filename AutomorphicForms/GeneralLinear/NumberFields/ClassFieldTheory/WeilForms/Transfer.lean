@@ -69,8 +69,6 @@ def ver : F.H (i.comp f) →ₜ* IC N :=
     rw [← Equiv.prod_comp (MulAction.toPerm w') fun j => k y j w]; rfl,
   continuous_finsetProd _ fun j _ => (B.2 N i).proper.continuous.comp' (f := fun w : F.H (i.comp f) => (⟨(y (F.act w j))⁻¹ * w * y j, mem hy j w⟩ : F.H i)) <|
     Continuous.subtype_mk (((((isLocallyConstant_act.comp y).continuous.comp continuous_subtype_val).inv).mul continuous_subtype_val).mul continuous_const) _⟩
-theorem ver_apply_eq_prod (w : F.H (i.comp f)) : ver B hy w = ∏ j, k y j w := rfl
-
 omit B hy in
 theorem isChar {Γ : Type} [Group Γ] [TopologicalSpace Γ] (χ : Γ →ₜ* Circle) : Automorphic.IsChar 1 fun g => (χ g : ℂ) := by
   refine ⟨(Matrix.scalar (Fin 1)).toMonoidHom.comp (Circle.coeHom.comp χ.toMonoidHom), ?_, fun g => Matrix.mem_unitaryGroup_iff.2 ?_, fun g => by simp; rfl⟩

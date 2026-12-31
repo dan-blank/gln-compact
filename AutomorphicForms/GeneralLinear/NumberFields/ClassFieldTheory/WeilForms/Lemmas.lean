@@ -68,8 +68,6 @@ theorem over_onto (h : Function.Surjective F.gal) (σ : Gal(N/K)) : ∃ w, F.Ove
 
 variable {D : Datum K N} {X : Type} [TopologicalSpace X]
 theorem continuous_weilFormLGroup_iff {f : X → F.WeilFormLGroup D i} : Continuous f ↔ (Continuous fun x => (f x).1.1.left) ∧ Continuous fun x => (f x).1.2 := continuous_induced_rng.trans continuous_prodMk
-theorem LW_ext_left {G G' : F.WeilFormLGroup D i} (a : G.1.1.left = G'.1.1.left) (b : G.1.2 = G'.1.2) : G = G' :=
-  Subtype.ext (Prod.ext (SemidirectProduct.ext a (Over.unique G.2 (b ▸ G'.2))) b)
 end
 
 variable (F i) in

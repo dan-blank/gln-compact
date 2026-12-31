@@ -120,7 +120,3 @@ lemma span_le (hN : 0 < N) : S κ χ ≤ From κ χ fun _ ψ g => Pure κ ψ g :
 lemma oldforms_eq_from_pure_lower_level (hN : 0 < N) : Oldforms₂ κ χ = From κ χ fun M ψ g => M < N ∧ Pure κ ψ g := auxiliary_comparison hN fun _ _ hM _ => span_le hM
 
 end GeneralLinearForms.ClassicalNewforms.Hecke
-
-theorem GeneralLinearForms.ClassicalNewforms.s_span (h1 : ∀ κ, St_space κ) (h3 : ∀ κ, St_four κ) (h4 : ∀ κ, FormSpaceCharacterization₂ κ) (h5 : ∀ κ, PeterssonInnerProductCore κ) (h6 : All St_level) : All St_span := fun κ _ _ hN =>
-  have : Hecke.H κ := ⟨h1 κ, h3 κ, h4 κ, h5 κ, h6 κ⟩
-  ⟨fun _ a => Hecke.span_le hN ((Hecke.form_iff hN).1 a), Hecke.oldforms_eq_from_pure_lower_level hN⟩

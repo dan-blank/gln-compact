@@ -42,5 +42,4 @@ variable (ℓ) in
 def St_strong : Prop := ∀ (r : LAdicRep K ℓ 2) s, Powers E r s → HasType E semicircle 0 → ∀ (L : Type) [Field L] [NumberField L] [Algebra K L]
   (ψ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure L) (n : ℕ), ∃ t : LAdicRep L ℓ (n + 1),
     (∀ (σ : GaloisGroup K) (τ : GaloisGroup L), (∀ x, ψ (σ x) = τ (ψ x)) → t τ = s n σ) ∧ Irreducible t
-def St_exponents : Prop := E.IsElliptic → ∀ n : ℕ, HasIsobaricInfinitesimalCharacter₂ (symSys E n) fun _ => symExp n
 end GeneralLinearForms.Reciprocity.Curve

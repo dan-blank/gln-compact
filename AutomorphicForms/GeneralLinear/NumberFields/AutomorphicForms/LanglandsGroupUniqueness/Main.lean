@@ -74,8 +74,4 @@ theorem t_limit : St_limit := s_limit t_full t_lie t_quot
 theorem t_adjoint : St_adjoint := s_adjoint t_full t_limit
 theorem t_rigid : St_rigid := s_rigid t_char t_inner
 theorem t_same : St_same := s_same t_char t_match t_classes t_strong t_limit t_adjoint t_rigid
-theorem modelComparisonOverRationals_holds : ModelComparisonOverRationals := modelComparisonOverRationals_of_numberField modelComparisonOverNumberField_holds
-
-theorem joinUnique : JoinUnique := join_of t_match t_classes t_kummer t_generic t_same modelComparisonOverNumberField_holds modelComparisonOverRationals_holds
-
 end GeneralLinearForms.Unique

@@ -53,7 +53,6 @@ theorem val_inv (ρ : Rep G d) (g : G) : (ρ g⁻¹).1 = (ρ g).1ᴴ := (star_ma
 
 theorem isCh_tr_rep (ρ : Rep G d) : IsUnitaryRepCharacter (tr ρ) := ⟨d, ρ, rfl⟩
 theorem tr_one (ρ : Rep G d) : tr ρ 1 = d := by simp [tr]
-theorem tr_comp (ρ : Rep H d) (γ : G →ₜ* H) : tr (ρ.comp γ) = tr ρ ∘ γ := rfl
 theorem IsUnitaryRepCharacter.comp {f : H → ℂ} (h : IsUnitaryRepCharacter f) (γ : G →ₜ* H) : IsUnitaryRepCharacter (f ∘ γ) := by obtain ⟨d, ρ, rfl⟩ := h; exact isCh_tr_rep (ρ.comp γ)
 theorem IsUnitaryRepCharacter.isCharacterOn_of_isUnitaryCharacter (h : IsUnitaryRepCharacter f) (S : Subgroup G) : IsCharacterOn₂ S f := h.comp (incl S)
 theorem IsCharacterOn₂.mono {S T : Subgroup G} (h : IsCharacterOn₂ T f) (l : S ≤ T) : IsCharacterOn₂ S f := IsUnitaryRepCharacter.comp h ⟨Subgroup.inclusion l, continuous_inclusion l⟩

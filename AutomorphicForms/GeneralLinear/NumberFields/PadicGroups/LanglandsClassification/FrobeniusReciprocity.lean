@@ -20,22 +20,10 @@ theorem isSection_iff : IsSection I h ℓ φ y x ↔ (∀ g, cornerRank m m' g <
   and_congr_right fun _ => ⟨fun H z => H _ z (swapUnit_val h), fun H _ z c => eq_shuf_of_val_eq_shuffle m.zero_le h.le c ▸ H z⟩
 namespace IsSection
 theorem value (S : IsSection I h ℓ φ y x) (z) : ℓ (I.ρ (swapUnit v h * uni z) x) = φ z • y := (isSection_iff.1 S).2 z
-theorem congr (S : IsSection I h ℓ φ y x) (H : ∀ z, φ z • y = φ' z • y') : IsSection I h ℓ φ' y' x := ⟨S.1, fun w z c => H z ▸ S.2 w z c⟩
-theorem zero (H : ∀ z, φ z • y = 0) : IsSection I h ℓ φ y 0 := ⟨fun _ _ => by simp, fun _ z _ => by simp [H z]⟩
-theorem add_left (S : IsSection I h ℓ φ y x) (S' : IsSection I h ℓ φ' y x') : IsSection I h ℓ (φ + φ') y (x + x') :=
-  ⟨fun g c => by rw [map_add, map_add, S.1 g c, S'.1 g c, add_zero], fun w z c => by rw [map_add, map_add, S.2 w z c, S'.2 w z c, Pi.add_apply, add_smul]⟩
-theorem add_right (S : IsSection I h ℓ φ y x) (S' : IsSection I h ℓ φ y' x') : IsSection I h ℓ φ (y + y') (x + x') :=
-  ⟨fun g c => by rw [map_add, map_add, S.1 g c, S'.1 g c, add_zero], fun w z c => by rw [map_add, map_add, S.2 w z c, S'.2 w z c, smul_add]⟩
 theorem smul_right (S : IsSection I h ℓ φ y x) (c : ℂ) : IsSection I h ℓ φ (c • y) (c • x) :=
   ⟨fun g d => by rw [map_smul, map_smul, S.1 g d, smul_zero], fun w z d => by rw [map_smul, map_smul, S.2 w z d, smul_comm]⟩
-theorem smul_left (S : IsSection I h ℓ φ y x) (c : ℂ) : IsSection I h ℓ (c • φ) y (c • x) := (S.smul_right c).congr fun z => by rw [Pi.smul_apply, smul_assoc, smul_comm]
-theorem sum_left {ι : Type} {s : Finset ι} {φ : ι → (Blk n m' → kv v) → ℂ} {x : ι → I.V} (S : ∀ i ∈ s, IsSection I h ℓ (φ i) y (x i)) : IsSection I h ℓ (∑ i ∈ s, φ i) y (∑ i ∈ s, x i) :=
-  ⟨fun g c => by rw [map_sum, map_sum]; exact Finset.sum_eq_zero fun i a => (S i a).1 g c,
-    fun w z c => by rw [map_sum, map_sum, Finset.sum_apply, Finset.sum_smul]; exact Finset.sum_congr rfl fun i a => (S i a).2 w z c⟩
 theorem off (S : IsSection I h ℓ φ y x) {p} (hp : p ∈ parab m') (g) (c : cornerRank m m' g < m') : ℓ (I.ρ g (I.ρ p x)) = 0 := by
   rw [← rep_mul]; exact S.1 _ (by rwa [cornerRank_right hp])
-theorem translate (S : IsSection I h ℓ φ y x) (z₀ : Blk n m' → kv v) : IsSection I h ℓ (fun z => φ (z + z₀)) y (I.ρ (uni z₀) x) :=
-  ⟨S.off (parab_of_upper _ (uni_mem_upper z₀)), fun w z c => by rw [← rep_mul, mul_assoc, ← uni_add, S.2 w _ c]⟩
 end IsSection
 end
 
@@ -92,13 +80,6 @@ theorem exists_ball (hy : y ∈ leviFixed τ τ' e) : ∃ x, IsSection I h ℓ (
   (H.exists_vector c (c.right_ball c0 c1 hy)).imp fun _ hx => isSection_iff.2 ⟨fun g s => (hx g).trans (c0 g s), fun z => (hx _).trans (c1 z)⟩
 theorem surjective : Function.Surjective ℓ := fun y => (Level.nonempty v).elim fun e =>
   have ⟨_, _, a⟩ := exists_level_levi τ τ' e y; have ⟨_, S⟩ := H.exists_ball ((mem_leviFixed τ τ').2 a); ⟨_, (S.value 0).trans (by simp)⟩
-theorem section_levi (h' : m' + m = n) (S : IsSection I h ℓ φ y x) (a : GLv v m) (b : GLv v m') :
-    IsSection I h ℓ (fun z => φ ((upperRightBlockEquiv h').symm (b⁻¹.val * upperRightBlockEquiv h' z * a.val))) (levi τ τ' a b y) (I.ρ (bd h' (b, a)) x) :=
-  isSection_iff.2 ⟨S.off (blocks_bd h' b a).parab, fun z => by
-    have c := bd_uni h' b⁻¹ a⁻¹ z
-    rw [inv_inv] at c
-    rw [← map_smul, ← S.value, ← H.jacquet _ _ _ _ (blocks_bd h a b), ← c, ← swapUnit_bd h h', ← rep_mul, ← rep_mul, ← Prod.inv_mk, map_inv]
-    congr 3; group⟩
 theorem generate (S : Subrepresentation I.ρ) (hS : ∀ (e : Level v), ∀ y ∈ leviFixed τ τ' e, ∀ x, IsSection I h ℓ (fun z => if ‖z‖ ≤ ‖e.1‖ then 1 else 0) y x → x ∈ S.toSubmodule) : S = ⊤ := by
   refine sub_eq_top.2 fun x => ?_
   obtain ⟨e, hx⟩ := I.exists_level x

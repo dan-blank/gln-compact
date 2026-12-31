@@ -22,7 +22,6 @@ def IsEnt (u : Terms) (Λ : ℂ → ℂ) : Prop := Differentiable ℂ Λ ∧ (�
   ∀ a : ℝ, ∃ (C : ℝ) (n : ℕ), ∀ s : ℂ, |s.re| ≤ a → ‖Λ s‖ ≤ C * (1 + |s.im|) ^ n
 def HasEntireContinuation (u : Terms) : Prop := ∃ Λ, IsEnt u Λ
 def dirichletCharacterTerms {m : ℕ} (χ : DirichletCharacter ℂ m) : Terms := fun p j => χ (p : ℕ) ^ (j : ℕ)
-def legendre (ℓ : ℕ) : Terms := fun p j => (jacobiSym (p : ℕ) ℓ : ℂ) ^ (j : ℕ)
 def Within (S : Finset Nat.Primes) (m : ℕ) : Prop := m ≠ 0 ∧ ∀ p : Nat.Primes, (p : ℕ) ∣ m → p ∈ S
 def IsRoot (k K : Type) [Field k] [Field K] [Algebra k K] (ℓ : ℕ) : Prop := Module.finrank k K = 2 ∧ ∃ z : K, z ^ 2 = -ℓ ∧ z ∉ Set.range (algebraMap k K)
 open Weights.Statement in
@@ -45,9 +44,4 @@ structure Twists (d : ℕ) (S : Finset Nat.Primes) (k : Type) [Field k] [NumberF
   converse (t : ℕ → Fin d → ℝ) (g : ℂ → ℂ) : letI a : Terms := fun p j => ps j (pairs (t p) p)
     (∀ τ, ∃ Λ, IsEnt (a * u τ) Λ ∧ ∀ s : ℂ, 3 ≤ s.re → Λ (1 - s) = g s * (ε τ * (C τ : ℂ) ^ s) ^ (2 * d) * EulerProductOfTerms (a * u' τ) s) →
     ∃ Y : RealIsobaricSum k, ∀ᶠ v : Pl k in cofinite, Y.HasIsobaricSatakeParameters v (pairs (t (Ideal.absNorm v.asIdeal).minFac) (Ideal.absNorm v.asIdeal))
-def TwistedConverseTheorem : Prop := ∀ d ≥ 1, ∀ S : Finset Nat.Primes, Within S 6 → ∃ (k : Type) (_ : Field k) (_ : NumberField k), Module.finrank ℚ k = 4 ∧
-  (∀ p ∈ S, ∀ v : Pl ℚ, ((p : ℕ) : 𝓞 ℚ) ∈ v.asIdeal → Descent.Splits k v) ∧ Nonempty (Twists d S k)
-
-def PotentialOfConverseAndTransfers : Prop := TwistedConverseTheorem → Descent.RationalInductionAndBaseChange → Descent.Potential
-
 end GeneralLinearForms.Converse

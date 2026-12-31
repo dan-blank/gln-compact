@@ -23,6 +23,4 @@ theorem galoisSide : GaloisSide := fun K _ _ => ⟨tatePoles (s_pole K) (zeros K
   ⟨s_examples (base K ℓ), s_closed (base K ℓ), s_restricts (base · ℓ), zeros K ℓ, cohomologies K ℓ,
     fromGeometry (base K ℓ) (s_closed (base K ℓ)) (cohomologies K ℓ) Link.varietiesAreParameters⟩⟩
 
-theorem formSide : AdelicTransferComparison.Transfers → FormSide := fun t => formSide_of t s_pole galoisSide
-
 end GeneralLinearForms.Reciprocity

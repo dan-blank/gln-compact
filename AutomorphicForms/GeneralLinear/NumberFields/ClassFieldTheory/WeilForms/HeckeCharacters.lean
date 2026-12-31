@@ -24,8 +24,6 @@ theorem prime_eq (v : Pl K) : ∃ ϖ : (v.adicCompletion K)ˣ, Valued.v ϖ.val =
 def up (χ : IC K →ₜ* Circle) : GaussianFoundations.Ideles.Idele K →ₜ* Circle := χ.comp ⟨QuotientGroup.mk' _, QuotientGroup.continuous_mk⟩
 def eta (χ : IC K →ₜ* Circle) : (Ad K)ˣ →* ℂ := Circle.coeHom.comp (up χ).toMonoidHom
 
-theorem eta_apply (χ : IC K →ₜ* Circle) (x : GaussianFoundations.Ideles.Idele K) : eta χ x = χ (x : IC K) := rfl
-
 theorem isChar (χ : IC K →ₜ* Circle) : IsChar (eta χ) := by
   refine ⟨continuous_subtype_val.comp (up χ).continuous, fun z => Circle.norm_coe _, fun x => ?_⟩
   exact congrArg Subtype.val ((congrArg χ ((QuotientGroup.eq_one_iff (N := IdeleGroup.principalSubgroup (𝓞 K) K) _).2 ⟨x, rfl⟩)).trans (map_one χ))

@@ -64,7 +64,6 @@ theorem smooth : Smooth π.ρ := π.adm.1
 theorem exists_level (x : π.V) : ∃ e : Level v, Fixed π.ρ (e.grp n) x := smooth_iff_level.1 π.smooth x
 theorem exists_level_le {S : Set π.V} (h : S.Finite) : ∃ d : Level v, ‖d.1‖ ≤ ‖e.1‖ ∧ ∀ x ∈ S, Fixed π.ρ (d.grp n) x :=
   have ⟨U, a⟩ := π.smooth.exists_open h; have ⟨d, b, c⟩ := e.exists_le_subset U.mem_nhds_one; ⟨d, b, fun x hx => (a x hx).mono c⟩
-theorem exists_level_finite {S : Set π.V} (h : S.Finite) : ∃ d : Level v, ∀ x ∈ S, Fixed π.ρ (d.grp n) x := (Level.nonempty v).elim fun e => (π.exists_level_le e h).imp fun _ a => a.2
 def fixed : Submodule ℂ π.V := fixedBy π.ρ (e.grp n)
 @[simp] theorem mem_fixed : x ∈ π.fixed e ↔ Fixed π.ρ (e.grp n) x := Iff.rfl
 instance finite_fixed : FiniteDimensional ℂ (π.fixed e) := (isAdmissible_iff.1 π.adm).2 e
@@ -77,7 +76,6 @@ abbrev avg : Module.End ℂ π.V := LocalBijection.mean π.ρ (e.sub n)
 theorem avg_apply (x : π.V) : π.avg e x = orbitMean π.ρ (e.grp n) x := mean_apply π.smooth (e.compact n) x
 theorem avg_fixed (x : π.V) : Fixed π.ρ (e.grp n) (π.avg e x) := mean_fixed π.smooth (e.compact n) x
 theorem avg_of_fixed (h : Fixed π.ρ (e.grp n) x) : π.avg e x = x := mean_of_fixed π.smooth (e.compact n) h
-theorem avg_avg (x : π.V) : π.avg e (π.avg e x) = π.avg e x := mean_mean π.smooth (e.compact n) x
 theorem avg_move {κ : GLv v n} (h : κ ∈ e.grp n) (x : π.V) : π.avg e (π.ρ κ x) = π.avg e x := mean_move π.smooth (e.compact n) h x
 theorem range_avg : LinearMap.range (π.avg e) = π.fixed e := range_mean π.smooth (e.compact n)
 theorem apply_avg {J : Type} [AddCommGroup J] [Module ℂ J] (ℓ : π.V →ₗ[ℂ] J) (h : ∀ κ ∈ e.grp n, ℓ (π.ρ κ x) = ℓ x) : ℓ (π.avg e x) = ℓ x := apply_mean π.smooth (e.compact n) ℓ h
@@ -109,7 +107,6 @@ def HeckeLinearMap₂ : Module.End ℂ π.V := half v n k • (π.avg e * π.ρ 
 theorem T_eq (x : π.V) : π.T L k e x = half v n k • π.avg e (π.ρ (blockScalarDiagonal k L.ϖ) x) := by rw [T, avg_apply]
 @[simp] theorem heckeLinearMap_apply₂ (x : π.V) : π.HeckeLinearMap₂ e L k x = π.T L k e x := (π.T_eq e L k x).symm
 theorem T_fixed (x : π.V) : Fixed π.ρ (e.grp n) (π.T L k e x) := π.T_eq e L k x ▸ (π.fixed e).smul_mem _ (π.avg_fixed e _)
-theorem T_mem {S : Subrepresentation π.ρ} (h : x ∈ S.toSubmodule) : π.T L k e x ∈ S.toSubmodule := π.T_eq e L k x ▸ S.toSubmodule.smul_mem _ (π.avg_mem e (S.apply_mem_toSubmodule _ h))
 theorem map_T (f : π.V →ₗ[ℂ] σ.V) (h : ∀ g x, f (π.ρ g x) = σ.ρ g (f x)) (x : π.V) : f (π.T L k e x) = σ.T L k e (f x) := by rw [T_eq, T_eq, map_smul, π.map_avg e f fun κ _ => h κ, h]
 def HeckeOnFixed : Module.End ℂ (π.fixed e) := (π.HeckeLinearMap₂ e L k).restrict fun x _ => π.heckeLinearMap_apply₂ e L k x ▸ π.T_fixed e L k x
 @[simp] theorem coe_heckeOnFixed (x : π.fixed e) : (π.HeckeOnFixed e L k x : π.V) = π.T L k e x := π.heckeLinearMap_apply₂ e L k x

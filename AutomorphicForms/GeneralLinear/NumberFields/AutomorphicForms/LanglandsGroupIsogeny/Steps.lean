@@ -107,6 +107,4 @@ def St_moves : Prop := ∀ (M : Model) (E : Type) [Field E] [NumberField E] (Λ 
   Λ.group.relIndex N = Nat.card Gal(E/ℚ) → ∃ δ : N →* Gal(E/ℚ), Surjective δ ∧ ∀ g : N, (δ g = 1 ↔ g.1 ∈ Λ.group) ∧ ∀ᶠ w in cofinite, ∀ u, Λ.IsFrob w u →
     (∀ u' : Λ.group, u'.1 = g.1⁻¹ * u * g → Λ.IsFrob (back (δ g) w) u') ∧
     (back (δ g) w = w → u.1 ∈ Subgroup.closure (Set.range fun v : Λ.group => (g.1 * v) ^ orderOf (δ g)))
-def St_feed : Prop := (∀ (E : Type) [Field E] [NumberField E], ModelCorollaries.Statement.Claims E) → ∀ M : Model, Types { G := M.Z.ker } ∧ Hilbert { G := M.Z.ker }
-
 end GeneralLinearForms.Unique

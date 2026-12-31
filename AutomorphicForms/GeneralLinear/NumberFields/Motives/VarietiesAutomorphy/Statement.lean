@@ -23,7 +23,4 @@ def AllVarietiesAt (P : (Pl K → Multiset ℂ) → Prop) : Prop := ∀ (d c : �
 def VarietiesAreParameters : Prop := ∃ (L : GaussianFoundations.Lin) (_ : GaussianFoundations.World L) (_ : GaussianFoundations.Integers.Large L) (Θ : GaussianFoundations.Integers.Theta L), LanglandsGroupTheory.Equipped L ∧
   ∀ (K : Type) [Field K] [NumberField K], AllVarietiesAt K (LanglandsGroupTheory.Represents Θ)
 
-def JoinVarietiesAt : Prop := AdelicTransferComparison.Transfers → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F → FormsAsCovers.Statement.Complete Q →
-  ∀ (K : Type) [Field K] [NumberField K], AllVarietiesAt K IsAutomorphic
-
 end GeneralLinearForms.Link

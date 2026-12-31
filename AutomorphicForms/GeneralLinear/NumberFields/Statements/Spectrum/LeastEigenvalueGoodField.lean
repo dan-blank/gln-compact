@@ -1,6 +1,8 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Basic
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Spectrum.LeastEigenvalueStatement
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Examples.SharpBoundTheorem
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Examples.TotallyRealGaloisField
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Examples.BoundAttained
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.MaassNewformsLeastEigenvalue.Main
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
 open NumberField Filter RamanujanSelberg Matrix MeasureTheory

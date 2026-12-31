@@ -66,10 +66,6 @@ omit [FiniteDimensional ℝ A] in
 theorem mem (S : Submodule ℂ V) (hS : IsClosed (S : Set V)) (i : ∀ g, ∀ v ∈ S, π g v ∈ S) {v} (hv : v ∈ S) (h : SmoothVectorOrbitMap.IsSmoothVector₂ π v) (X) : dr π X v ∈ S := by
   have o : ∀ m, SmoothVectorOrbitMap.orb π v m ∈ S := fun m => by unfold SmoothVectorOrbitMap.orb; split_ifs; exacts [i _ _ hv, S.zero_mem]
   exact hS.mem_of_tendsto (HasFDerivAt.lim_real (ds h) X) (.of_forall fun t => S.smul_of_tower_mem _ (sub_mem (o _) (o _)))
-theorem word_translate_conj {v} (h : SmoothVectorOrbitMap.IsSmoothVector₂ π v) (g : Aˣ) (L) : wr π L (π g v) = π g (wr π (L.map fun X => ↑g⁻¹ * X * g) v) := by
-  induction L with
-  | nil => rfl
-  | cons X L ih => exact (congrArg (dr π X) ih).trans (dr_translate_eq_conj (ds (smooth_wr h _)) g X)
 omit [FiniteDimensional ℝ A] in
 theorem lieDeriv_eq_sum_basis {ι : Type} [Fintype ι] (b : Module.Basis ι ℝ A) (X v) : dr π X v = ∑ i, b.repr X i • dr π (b i) v := by
   conv_lhs => rw [← b.sum_repr X]

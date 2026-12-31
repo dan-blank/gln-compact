@@ -29,8 +29,4 @@ def Conductor (R : Family) : Prop := ∀ (γ : Sys K) Y, Has Y γ → ∃ a : Pl
   (∀ (p : Nat.Primes) (t : K →+* PadicAlgCl p) v, PlaceOf t v → IntegrableOn (codim (inert t) (R t γ)) (Set.Ioi 1) ∧ a v = artin (inert t) (R t γ) (lr γ v)) ∧
   ∃ μ ε, (∀ μ' N ε', HasFunctionalEquation q (lr γ) μ' N ε' ↔ μ' = μ ∧ N = |(discr K : ℝ)| ^ Y.rank * (a.prod fun v x => q v ^ x) ∧ ε' = ε) ∧ ∀ l T, Link.Whole γ l T → Link.Artin.Match l μ
 
-def JoinCond : Prop := FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-  FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → AllWeakTransfers →
-  ∀ R : Family, IsRec R → ∀ (K : Type) [Field K] [NumberField K], Conductor K R
-
 end GeneralLinearForms.EpsilonFactors₂

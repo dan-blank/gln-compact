@@ -80,9 +80,4 @@ def Tower (K : Type) [Field K] [NumberField K] : Prop := ∀ 𝒯 : ∀ (k : Typ
 def PrimeSteps : Prop := ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] [IsGalois k K], Tower k → (Module.finrank k K).Prime →
   WeakInduction k K ∧ WeakBaseChange k K
 def EndsOver (K : Type) [Field K] [NumberField K] : Prop := Main.Everywhere K ∧ Main.SelbergClass ℚ K ∧ C1 ℚ K ∧ BaseChangeExists ℚ K
-def EndTower : Prop := Frame2 → EndsOver GaussianRationalField ∧
-  (∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K], WeakInduction ℚ K → WeakBaseChange ℚ K → EndsOver K) ∧
-  (PrimeSteps → ∀ (k : Type) [Field k] [NumberField k], Tower k → EndsOver k ∧
-    ∀ (K : Type) [Field K] [NumberField K] [Algebra k K] [IsGalois k K], Group.IsSolvable Gal(K/k) → C1 k K ∧ BaseChangeExists k K)
-
 end GeneralLinearForms.LanglandsGroupStatements

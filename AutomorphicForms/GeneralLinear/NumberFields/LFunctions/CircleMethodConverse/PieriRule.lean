@@ -258,14 +258,4 @@ theorem value (i : ℕ) (hi : i ≤ n) (k : ℕ) :
         split_ifs at this ⊢ <;> omega
 end
 
-lemma hecke_eq (k i : ℕ) : (heckeMatrix (fin v (primeIdele v) ^ k) i : GL (Fin n) (Loc v)) = tt v fun j => if j.1 < i then k else 0 := by
-  refine Units.ext ?_
-  rw [SteinbergForms.Analysis.Standard.val_heckeMatrix, tt, RamanujanBound.Lat.torus_val]
-  congr 1 with j
-  split_ifs <;> simp
-
 end GeneralLinearForms.Arcs.PieriHermiteIntegrals
-
-theorem GeneralLinearForms.Arcs.s_pieri {E : Type} [Field E] [NumberField E] (hh : GeneralLinearForms.Arcs.St_haar E) : GeneralLinearForms.Arcs.St_pieri E :=
-  fun _ _ _ _ s h h' hp => ⟨fun i => (PieriHermiteIntegrals.wh hh h h' (fun i => funext (hp i)) i).supp,
-    fun i hi k => by rw [PieriHermiteIntegrals.hecke_eq]; exact PieriHermiteIntegrals.value hh s h h' (fun i => funext (hp i)) i hi k⟩

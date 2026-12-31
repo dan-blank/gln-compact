@@ -15,6 +15,4 @@ def St_poly : Prop := ∀ n ≥ 1, (poly ℚ n).Monic ∧ (poly ℚ n).natDegree
 def St_standard : Prop := ∀ (Γ : Type) [Group Γ] [Finite Γ] (n : ℕ) (π : Γ →* Equiv.Perm (Fin (n + 1))), (∀ a b, ∃ g, π g a = b) →
   (∀ a b c, b ≠ a → c ≠ a → ∃ g, π g a = a ∧ π g b = c) → ∃ r : Γ →* GL (Fin n) ℂ, LanglandsGroupStatements.IsIrreducible r
 def St_field : Prop := ∀ n ≥ 1, ∃ (E : Type) (_ : Field E) (_ : NumberField E) (_ : IsGalois ℚ E) (r : Gal(E/ℚ) →* GL (Fin n) ℂ), LanglandsGroupStatements.IsIrreducible r ∧ IsTotallyReal E
-def St_attained : Prop := AdelicTransferComparison.Transfers → Attained
-
 end GeneralLinearForms.Examples₂

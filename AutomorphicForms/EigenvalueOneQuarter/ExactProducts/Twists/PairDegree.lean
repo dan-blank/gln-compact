@@ -14,10 +14,6 @@ variable {O ρ κ : Type} [CommRing O] [Fintype ρ] [Fintype κ]
 theorem pairDegree_comm (hf : IsConvexDegree f) (p q) : pairDegree f p q = pairDegree f q p := by
   rw [← hf.val_lattice_sup_lattice, ← hf.val_lattice_sup_lattice, sup_comm]
 
-theorem fst_le_pairDegree (hf : IsConvexDegree f) (p q) : p.2 ≤ pairDegree f p q := by
-  rw [← hf.val_lattice_sup_lattice, ← hf.val_lattice p]
-  exact val_mono le_sup_left
-
 theorem snd_le_pairDegree (hf : IsConvexDegree f) (p q) : q.2 ≤ pairDegree f p q := by
   rw [← hf.val_lattice_sup_lattice, ← hf.val_lattice q]
   exact val_mono le_sup_right
@@ -44,15 +40,6 @@ theorem pairDegree_labelJoin (hf : IsConvexDegree f) (p p' q) :
     pairDegree f (labelJoin p q) (labelJoin p' q) = pairDegree f p p' + q.2 := by
   have h := apply_labelJoin_const hf (1 : Matrix Unit Unit O).bordered_mulVec_surjective
     (Sum.elim (fun _ => p) fun _ => p') q
-  rw [Fintype.card_unique, Nat.cast_one, one_mul] at h
-  refine Eq.trans (congrArg (f (1 : Matrix Unit Unit O).bordered) ?_) h
-  funext i
-  cases i <;> rfl
-
-theorem pairDegree_labelJoin' (hf : IsConvexDegree f) (p q q') :
-    pairDegree f (labelJoin p q) (labelJoin p q') = pairDegree f q q' + p.2 := by
-  have h := apply_const_labelJoin hf (1 : Matrix Unit Unit O).bordered_mulVec_surjective p
-    (Sum.elim (fun _ => q) fun _ => q')
   rw [Fintype.card_unique, Nat.cast_one, one_mul] at h
   refine Eq.trans (congrArg (f (1 : Matrix Unit Unit O).bordered) ?_) h
   funext i

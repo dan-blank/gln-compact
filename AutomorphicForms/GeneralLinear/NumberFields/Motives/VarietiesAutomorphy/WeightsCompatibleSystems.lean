@@ -40,9 +40,6 @@ include C RH I
 
 theorem varietiesAreAlgebraic_of : VarietiesAreAlgebraic := fun K _ _ d c S s α h j l => (VarietiesAutomorphy.algebraic C RH I K d c S s α h j l).1
 
-theorem joinVarietiesWeight_of (hG : A.Geo) : JoinVarietiesWeight := fun t Q F hK hC K _ _ d c S s α h j l =>
-  (VarietiesAutomorphy.algebraic C RH I K d c S s α h j l).2 ((best_of hG t Q F hK hC).2.2.2 K).2.1.1
-
 theorem joinVarietiesPotential_of (hG : A.Geo) : JoinVarietiesPotential := by
   intro t pot K _ _
   obtain ⟨⟨-, wa, ends, -⟩, ⟨M, -⟩, -⟩ := (Descent.conclusionsOfTransfersAndPotential_of_geometry hG t pot).2.2.2 K

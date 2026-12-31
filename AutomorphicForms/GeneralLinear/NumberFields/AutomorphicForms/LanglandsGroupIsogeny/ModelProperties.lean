@@ -138,14 +138,3 @@ theorem types (h66 : St_weil) {G : Cpt} {I : Subgroup G} (i : IsOpen (I : Set G)
     simpa [g'] using Subgroup.mul_mem_sup (Subgroup.zpow_mem_zpowers c.1 k) this
 
 end GeneralLinearForms.Unique.FeedP
-
-open GeneralLinearForms.Unique FeedP in
-theorem GeneralLinearForms.Unique.s_feed (h66 : St_weil) (h67 : HeckeCharacterHilbertNinety) (h68 : HeckeCharacterArtinEquiv) (h69 : St_moves) : St_feed := by
-  intro c M
-  obtain ⟨I, o, h⟩ := stage h68 h69 c M
-  refine ⟨types h66 (I := I.subgroupOf M.Z.ker) (o.preimage continuous_subtype_val) fun V ⟨n, v⟩ l => ?_, hilbert h67 fun V v => ?_⟩
-  all_goals obtain ⟨E, _, _, a, b, c⟩ := h (pre (snd M.Z) V) (v.preimage (snd M.Z).continuous)
-  · refine ⟨E, _, _, b (n.comap _), c fun z m => ?_, dic v a⟩
-    have : M.Z.phase z ∈ I := l m
-    rwa [M.Z.phase_apply, I.mul_mem_cancel_left (UniquenessHypothesesOverField.real_mem o _)] at this
-  · exact ⟨E, _, _, dic v a⟩

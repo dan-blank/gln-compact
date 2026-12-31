@@ -69,6 +69,4 @@ def St_geo : Prop := St_rankin → ∀ (L : GaussianFoundations.Lin) [GaussianFo
   ∀ n (f : FormsOfAllRanks.Statement.Eigenform n k), (3 ≤ n → FormsAsCovers.Close.Geometry f) → LanglandsGroupTheory.Represents Θ (FormsAsCovers.Statement.params f)
 def St_pre : Prop := ∀ (L : GaussianFoundations.Lin) [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] (Θ : GaussianFoundations.Integers.Theta L), LanglandsGroupTheory.Equipped L →
   Pre fun _ _ _ => LanglandsGroupTheory.Represents Θ
-def St_known : Prop := St_pre → PotentialOfImaginaryQuadratic
-
 end GeneralLinearForms.Descent

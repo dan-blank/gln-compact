@@ -20,14 +20,11 @@ theorem blockDiag_eq_blockEmbedding_mul (a : GLv v m₁) (b : GLv v m₂) : bl a
   rw [Units.val_mul, spot_val (by omega), spot_val le_rfl, mul_add, mul_one, add_mul, pad_mul_apart (by omega), one_mul, add_zero]
   refine Matrix.ext fun r s => ?_
   induction r using Fin.addCases <;> induction s using Fin.addCases <;> simp [bl, pad_apply, one_apply, Fin.ext_iff, Fin.is_lt, (Fin.is_lt _).not_ge] <;> omega)
-theorem blockDiag_val_eq_fromBlocks (a : GLv v m₁) (b : GLv v m₂) : (bl a b).val = reindex finSumFinEquiv finSumFinEquiv (fromBlocks a.val 0 0 b.val) := rfl
 theorem blockDiag_mul_blockDiag₂ (a a' : GLv v m₁) (b b' : GLv v m₂) : bl (a * a') (b * b') = bl a b * bl a' b' := Units.ext (by simp [bl, fromBlocks_multiply])
-theorem blockDiag_one_one₄ : bl (1 : GLv v m₁) (1 : GLv v m₂) = 1 := Units.ext (by simp [bl])
 theorem det_blockDiag_val (a : GLv v m₁) (b : GLv v m₂) : (bl a b).val.det = a.val.det * b.val.det := by simp [bl]
 theorem unipotent_blockDiag {a : GLv v m₁} {b : GLv v m₂} (ha : Uni a) (hb : Uni b) : Uni (bl a b) ∧ sup 0 (bl a b) = sup 0 a + sup 0 b := by
   have h := uni_spot (show 0 + m₁ ≤ m₁ + m₂ by omega) ha
   rw [blockDiag_eq_blockEmbedding_mul, sup_mul h (uni_spot le_rfl hb), sup_spot (by omega), sup_spot le_rfl]; exact ⟨uni_mul h (uni_spot le_rfl hb), rfl⟩
-theorem blockDiag_mem_maximalCompact {a : GLv v m₁} {b : GLv v m₂} (ha : a ∈ KO v m₁) (hb : b ∈ KO v m₂) : bl a b ∈ KO v (m₁ + m₂) := blockDiag_eq_blockEmbedding_mul a b ▸ mul_mem (blockEmbedding_mem_maximalCompact₂ (by omega) ha) (blockEmbedding_mem_maximalCompact₂ le_rfl hb)
 theorem bl_mem_Kl {a : GLv v m₁} {b : GLv v m₂} (ha : a ∈ PrincipalCongruenceSubgroup₉ v m₁ t) (hb : b ∈ PrincipalCongruenceSubgroup₉ v m₂ t) : bl a b ∈ PrincipalCongruenceSubgroup₉ v (m₁ + m₂) t := blockDiag_eq_blockEmbedding_mul a b ▸ (congr v _ t).mul_mem (spot_Kl (by omega) ha) (spot_Kl le_rfl hb)
 theorem blockEmbedding_blockDiag (h : i + (m₁ + m₂) ≤ n) (a : GLv v m₁) (b : GLv v m₂) : spot n i (bl a b) = spot n i a * spot n (i + m₁) b := by
   rw [blockDiag_eq_blockEmbedding_mul, spot_mul h, spot_spot h (by omega), spot_spot h le_rfl, add_zero]
@@ -35,10 +32,8 @@ theorem lower_val (x : Fin m₂ → Fin m₁ → kv v) : (lower x).val = reindex
   rw [lower, offDiagBlock_apply (by omega)]
   induction r using Fin.addCases <;> induction s using Fin.addCases <;> simp [one_apply, Fin.ext_iff, Fin.is_lt, (Fin.is_lt _).not_ge] <;> omega
 theorem lower_add (x y : Fin m₂ → Fin m₁ → kv v) : lower (x + y) = lower x * lower y := elementaryBlock_add (by omega) x y
-theorem lower_zero : lower (0 : Fin m₂ → Fin m₁ → kv v) = 1 := elementaryBlock_zero (by omega)
 theorem lower_neg (x : Fin m₂ → Fin m₁ → kv v) : lower (-x) = (lower x)⁻¹ := elementaryBlock_neg (by omega) x
 theorem det_lower (x : Fin m₂ → Fin m₁ → kv v) : (lower x).val.det = 1 := det_elementaryBlock (by omega) x
-theorem lower_Kl (ht : ‖t‖ < 1) {x : Fin m₂ → Fin m₁ → kv v} (hx : ‖x‖ ≤ ‖t‖) : lower x ∈ PrincipalCongruenceSubgroup₉ v (m₁ + m₂) t := elementaryBlock_mem_Kl (by omega) ht hx
 theorem continuous_lower : Continuous (lower : (Fin m₂ → Fin m₁ → kv v) → GLv v (m₁ + m₂)) := continuous_offDiagBlock (by omega)
 theorem lower_mul_blockDiag (x : Fin m₂ → Fin m₁ → kv v) (a : GLv v m₁) (b : GLv v m₂) : lower x * bl a b = bl a b * lower (of.symm (b⁻¹.val * of x * a.val)) :=
   Units.ext (by simp [lower_val, bl, fromBlocks_multiply, ← Matrix.mul_assoc])
@@ -108,7 +103,6 @@ theorem absDet_neg (h : GLv v m) (x : ℝ) : absDet h (-x) = (absDet h x)⁻¹ :
 theorem absDet_mul (a b : GLv v m) (x : ℝ) : absDet (a * b) x = absDet a x * absDet b x := by simp [absDet, Real.mul_rpow]
 theorem absDet_blockDiag (a : GLv v m₁) (b : GLv v m₂) (x : ℝ) : absDet (bl a b) x = absDet a x * absDet b x := by simp [absDet, det_blockDiag_val, Real.mul_rpow]
 theorem absDet_unit {h : GLv v m} (e : degree h = 0) (x : ℝ) : absDet h x = 1 := by simp [absDet_eq, e]
-theorem absDet_one (x : ℝ) : absDet (1 : GLv v m) x = 1 := absDet_unit degree_one x
 theorem absDet_inv (h : GLv v m) (x : ℝ) : absDet h⁻¹ x = absDet h (-x) := by simp [absDet_eq, degree_inv]
 theorem modulus_mul (a a' : GLv v m₁) (b b' : GLv v m₂) : modulus (a * a') (b * b') = modulus a b * modulus a' b' := by simp only [modulus, absDet_mul]; ring
 theorem modulus_ne_zero (a : GLv v m₁) (b : GLv v m₂) : modulus a b ≠ 0 := mul_ne_zero (absDet_ne_zero _ _) (absDet_ne_zero _ _)

@@ -15,11 +15,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.ParabolicInductio
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.ParabolicInduction.Segments
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.AdditiveCharacterChange
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.HenniartCharacterisation
-import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.FieldIsomorphisms
-import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.BaseChangeInduction
-import AutomorphicForms.GeneralLinear.NumberFields.LocalFields.Completions.ExtensionGlobalisation
-import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.WeilDeligneOperations
-import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.ExistenceAndUniqueness
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.ParabolicInduction.Subquotients
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.CuspidalSupport
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.ParabolicInduction.SupercuspidalProductTraces
@@ -90,17 +85,5 @@ theorem ofGeneric [Footing] : OfGeneric := fun K _ _ p t v a ε par good h => by
     have g := c_generic H' P J T D (whittaker_heredity H' J) (c_polygon H J) W C.supports A C.data n π σ hσ
     exact ⟨g.1, fun β E f => g.2.trans (c_linked H F P (c_flat H F P) W _ σ β E hσ f).symm⟩
   exact ⟨A, G, fun m π μ ψ β E c s g => ((G _ π μ ψ s).1.1 g).elim fun l d => C.levels m π l β E c d⟩
-
-theorem complements [Footing] : Complements := fun K _ _ p t v a ε par good h => by
-  have := Main.Top.s_Ra_adelesLocallyCompact K
-  obtain ⟨R, laws⟩ := Deligne.s_laws
-  obtain ⟨L, H⟩ := Ctx.ex good laws h
-  have P := c_parts H.set.place
-  have G := ofGeneric K p t v a ε par good h
-  exact ⟨c_operations H.set.place P (c_classes H.set.place P), c_determined H (atGoodFields K p t v a ε par good h) (c_induce L) (whittaker_heredity H (c_induce L)) G.1 G.2.1⟩
-
-theorem moreOf [Footing] : LocalLanglandsCorollaries ∧ OfGeneric ∧ Complements ∧ LocalLanglandsPremises := ⟨⟨c_extension, atGoodFields, c_transport, c_transfers⟩, ofGeneric, complements, local_langlands_premises⟩
-
-theorem more : LocalLanglandsCorollaries ∧ OfGeneric ∧ Complements ∧ LocalLanglandsPremises := @moreOf Footing.free
 
 end GeneralLinearForms.LocalBijection

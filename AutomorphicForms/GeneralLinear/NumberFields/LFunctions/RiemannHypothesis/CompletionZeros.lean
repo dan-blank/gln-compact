@@ -1,6 +1,7 @@
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.CompletionZerosStatement
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.GrandRiemannHypothesis
-import AutomorphicForms.GeneralLinear.AllFields.Main
+import AutomorphicForms.GeneralLinear.AllFields.DegreeOneField
+import AutomorphicForms.GeneralLinear.EveryPlace.Theorem
 
 open NumberField Filter Complex RamanujanSelberg Topology
 open scoped Classical
@@ -156,9 +157,5 @@ theorem joinLine : JoinLine := fun rh r1 eQ _ _ _ ev c1 =>
   have r := H.right rh r1 (G.ur eQ)
   have cQ := fun f S a h => H.crit (r f S a h) (H.single' (G.t1 eQ) (G.tI eQ) (G.ur eQ) r h)
   ⟨H.standard eQ cQ ev c1, H.grand eQ cQ ev c1⟩
-
-theorem joinLineAll : JoinLineAll := fun rh r1 c w K _ _ =>
-  have h := (allFields c w).2
-  (joinLine rh r1 (h ℚ).1 K (h K).1 ((h ℚ).2.2.2 K).1).1
 
 end GeneralLinearForms.Link

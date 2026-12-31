@@ -136,8 +136,4 @@ def St_simple : Prop := ∀ n, ∀ ε > (0 : ℝ), ∃ h₀, ∀ (G : Type) [Gro
 def St_coef : Prop := ∀ (a b : Multiset ℂ) (g : ℕ → ℂ), a ≠ b → a.card = b.card → (∀ z ∈ a + b, ‖z‖ = 1) →
   PowerSeries.mk g * (b.map fun z => 1 - PowerSeries.C z * PowerSeries.X).prod = (a.map fun z => 1 - PowerSeries.C z * PowerSeries.X).prod →
   ∃ c > (0 : ℝ), ∀ j₀, ∃ j, j₀ ≤ j ∧ j < j₀ + b.card ∧ c ^ (j + 1) ≤ ‖g j‖
-def St_large : Prop := ∀ (E : Type) [AddCommGroup E] [Module ℝ E] (B : LinearMap.BilinForm ℝ E), (∀ x y, B x y = B y x) → (∀ x, 0 ≤ B x x) →
-  ∀ (K : ℕ) (b : E) (σ : Fin K → E) (A D e : ℝ), 0 < K → 0 ≤ A → (∀ i, A ≤ B b (σ i)) → (∀ i j, B (σ i) (σ j) ≤ e + if i = j then D else 0) →
-  K * A ^ 2 ≤ B b b * (D + K * e)
-
 end UnramifiedPlaces.PotentialAutomorphy

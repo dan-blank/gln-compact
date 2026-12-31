@@ -136,35 +136,4 @@ theorem splits [IsGalois ℚ k] {t t' : 𝓞 k} {c c' : ℕ} (h : t * (1 - t) = 
 
 end Field
 
-theorem s_field : St_field := by
-  intro P
-  obtain ⟨c, hc⟩ : ∃ c, ∏ v ∈ P, Ideal.absNorm v.asIdeal = c + 1 :=
-    Nat.exists_eq_succ_of_ne_zero (Finset.prod_ne_zero_iff.2 fun v _ => by have := NumberField.HeightOneSpectrum.one_lt_absNorm v; omega)
-  obtain ⟨k, _, _, t, t', G, h, h', g⟩ := Field.two (c + 1) (2 * (c + 1))
-  have e : (t : k) * (1 - t) = (c + 1 : ℕ) := by exact_mod_cast congrArg (algebraMap (𝓞 k) k) h
-  have e' : (t' : k) * (1 - t') = (2 * (c + 1) : ℕ) := by
-    generalize 2 * (c + 1) = d at h'; exact_mod_cast congrArg (algebraMap (𝓞 k) k) h'
-  have hx : (2 * t - 1 : k) ^ 2 = -(4 * c + 3 : ℕ) := by push_cast at e ⊢; linear_combination -4 * e
-  have hy : (2 * t' - 1 : k) ^ 2 = -(2 * (4 * c + 3) + 1 : ℕ) := by push_cast at e' ⊢; linear_combination -4 * e'
-  refine ⟨k, inferInstance, inferInstance, ⟨Field.big (by omega) hx hy, _, _, _, _, by omega, by omega, hx, hy, top_unique ?_⟩, ?_, fun v hv => ?_⟩
-  · have half (x : k) (S : IntermediateField ℚ k) (m : 2 * x - 1 ∈ S) : x ∈ S := by
-      have := div_mem (add_mem m (one_mem S)) (natCast_mem S 2)
-      rwa [show (2 * x - 1 + 1) / ((2 : ℕ) : k) = x by push_cast; ring] at this
-    rw [← g, IntermediateField.adjoin_le_iff]
-    rintro x (rfl | rfl)
-    exacts [half _ _ (IntermediateField.subset_adjoin ℚ _ (Set.mem_insert _ _)), half _ _ (IntermediateField.subset_adjoin ℚ _ (Set.mem_insert_of_mem _ rfl))]
-  · rw [← IsGalois.card_aut_eq_finrank]
-    refine (Nat.card_le_card_of_injective (fun σ : k ≃ₐ[ℚ] k => (σ t = t, σ t' = t')) fun σ τ E => ?_).trans (by simp)
-    have key {x : k} {d : ℕ} (hx : x * (1 - x) = d) (i : (σ x = x) = (τ x = x)) : σ x = τ x := by
-      rcases Field.alt hx σ with a | a
-      · rw [a, (i ▸ a : τ x = x)]
-      · rcases Field.alt hx τ with b | b
-        · rw [b, (i ▸ b : σ x = x)]
-        · rw [a, b]
-    exact Field.ext2 g (key e (congrArg Prod.fst E)) (key e' (congrArg Prod.snd E))
-  · have m : ((c + 1 : ℕ) : 𝓞 ℚ) ∈ v.asIdeal := by
-      rw [← hc]
-      exact Ideal.mem_of_dvd _ (Nat.cast_dvd_cast (Finset.dvd_prod_of_mem (fun v : Pl ℚ => Ideal.absNorm v.asIdeal) hv)) (Ideal.absNorm_mem _)
-    exact Field.splits h h' g m (by rw [Nat.cast_mul]; exact Ideal.mul_mem_left _ _ m)
-
 end GeneralLinearForms.Steinberg

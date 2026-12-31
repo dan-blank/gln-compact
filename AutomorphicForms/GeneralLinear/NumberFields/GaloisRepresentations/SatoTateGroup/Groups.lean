@@ -194,11 +194,6 @@ def pr : Rep G (n i) := ⟨(Pi.evalMonoidHom _ i).comp G.subtype, (continuous_ap
 omit [Fintype J] in
 theorem range_proj₂ : (pr G i).1.range = G.map (Pi.evalMonoidHom _ i) := (MonoidHom.range_comp ..).trans (by rw [G.range_subtype])
 
-variable {G i} in
-theorem irreducible_proj_and_lieIrreducible_iff (l : SatoTateComponents.LacunaryIffNotLieIrreducible K) (law : LawIn n α G) (s : Simple (α i)) : Irr (pr G i) ∧ (LieIrr (pr G i) ↔ ¬Lacunary (α i)) :=
-  have ⟨_, g, h, eq⟩ := law
-  have k := irr (ρ := pr G i) eq (h.mono fun _ e => e i) s
-  ⟨k, l G g _ _ _ eq k (h.mono fun _ e => e i)⟩
 end groups
 
 open groups in

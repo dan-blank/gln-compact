@@ -36,13 +36,11 @@ theorem coherent₁ [Footing] : Coherent (limitModels t L R) := (s_limit L H.pla
 theorem coherent₂ [Footing] : Coherent (derived (limitModels t L R)) := (s_limit L H.place _ H.coherent₁).2.1
 theorem symmetric₀ [Footing] : Symmetric (cuspModels t L R) := (s_cusp H).2.1
 theorem symmetric₁ [Footing] : Symmetric (limitModels t L R) := (s_limit L H.place _ H.coherent₀).2.2.1 H.symmetric₀
-theorem symmetric₂ [Footing] : Symmetric (derived (limitModels t L R)) := (s_limit L H.place _ H.coherent₁).2.2.1 H.symmetric₁
 theorem mem₁ [Footing] (h : M ∈ cuspModels t L R n) : M ∈ limitModels t L R n := (s_limit L H.place _ H.coherent₀).1 n h
 theorem mem₂ [Footing] (h : M ∈ limitModels t L R n) : M ∈ derived (limitModels t L R) n := (s_limit L H.place _ H.coherent₁).1 n h
 theorem fits [Footing] (h : π.Tempered) : ∃ M ∈ limitModels t L R n, π.Fits M.toSpace := Lim.exists_fits H h
 theorem regular [Footing] (h : π.Tempered) (hA : π.Fits A) : A.Regular :=
   have ⟨_, a, b⟩ := H.fits h; Lim.fits_unique (Lim.regular H.coherent₁ a) b hA ▸ Lim.regular H.coherent₁ a
-theorem generic [Footing] (h : π.Tempered) : ∃ Λ ≠ 0, π.Whittaker L Λ ∧ π.OneWhittaker L Λ := Lim.generic H h
 theorem tempered_iso [Footing] (h : π.Tempered) (i : π.Iso π') : π'.Tempered :=
   have ⟨_, a, b⟩ := H.fits h; Lim.tempered (Lim.regular H.coherent₁ a) (Lim.fits_iso b i)
 theorem global_model [Footing] {γ} (h : π.Global γ) : ∃ M ∈ cuspModels t L R n, π.Fits M.toSpace ∧ M.φ = fun g : CompletionLanglandsSubgroup t => R t γ g :=
@@ -82,7 +80,6 @@ theorem isChar (h : π.Tempered) : Automorphic.IsChar n (par π) := have ⟨M, _
 theorem eff (h : π.Tempered) : Eff (par π) := ⟨n, hpar.isChar h⟩
 theorem map_one (h : π.Tempered) : par π 1 = n := (hpar.isChar h).map_one
 theorem ne_zero (h : π.Tempered) : par π ≠ 0 := fun e => π.pos.ne (Nat.cast_eq_zero.1 ((hpar.map_one h).symm.trans (congrFun e 1))).symm
-theorem rank_eq (h : π.Tempered) (h' : σ.Tempered) (e : par π = par σ) : n = m := by exact_mod_cast (hpar.map_one h).symm.trans (e ▸ hpar.map_one h')
 include H
 theorem eq₂ [Footing] (hM : M ∈ derived (limitModels t L R) n) (h : π.Fits M.toSpace) : par π = M.φ := by
   have r := Lim.regular H.coherent₂ hM
@@ -114,20 +111,11 @@ theorem conjugate [Footing] (h : π.Tempered) : ∃ M ∈ limitModels t L R n, �
   obtain ⟨M', a', e', c⟩ := (H.symmetric₁ n M a).1
   obtain ⟨π', d, f, g⟩ := hpar.of_model H (H.mem₂ a')
   exact ⟨M, a, M', a', π', b, f, d, by rw [g, e', e], c, Lim.model_inv (Lim.regular H.coherent₁ a) b c⟩
-theorem reached_twist [Footing] {φ} (h : Reached par φ) (y : ℝ) : Reached par (nu (y * I) * φ) :=
-  have ⟨n, _, a, e⟩ := h; have ⟨π', _, b, c⟩ := hpar.exists_twist H a y; ⟨n, π', b, e ▸ c⟩
-theorem reached_star [Footing] {φ} (h : Reached par φ) : Reached par (star φ) :=
-  have ⟨n, _, a, e⟩ := h; have ⟨_, _, _, _, π', _, _, b, c, _⟩ := hpar.conjugate H a; ⟨n, π', b, e ▸ c⟩
-theorem reached_model [Footing] (hM : M ∈ derived (limitModels t L R) n) : Reached par M.φ := have ⟨π, a, _, e⟩ := hpar.of_model H hM; ⟨n, π, a, e⟩
 theorem equation [Footing] (le : m ≤ n) (h : π.Tempered) (h' : σ.Tempered) (hA : π.Fits A) (hB : σ.Fits B) : ∃ β w a, Roots v (par π * star (par σ)) β ∧ A.Equation B le β w a := by
   obtain ⟨M, a, b, e⟩ := hpar.model h
   obtain ⟨M', a', b', e'⟩ := hpar.model h'
   rw [e, e', Lim.fits_unique (Lim.regular H.coherent₁ a) b hA, Lim.fits_unique (Lim.regular H.coherent₁ a') b' hB]
   exact H.coherent₁ n m le M a M' a'
-theorem roots [Footing] (le : m ≤ n) (h : π.Tempered) (h' : σ.Tempered) (hA : π.Fits A) (hB : σ.Fits B) {β w a} (e : A.Equation B le β w a) : Roots v (par π * star (par σ)) β := by
-  obtain ⟨β', w', a', r, e'⟩ := hpar.equation H le h h' hA hB
-  cases (s_same L H.place).1 n m le A B _ _ _ _ _ _ e e'
-  exact r
 theorem data_eq [Footing] (h : π.Tempered) (h' : σ.Tempered) : ∃ M ∈ limitModels t L R n, ∃ M' ∈ limitModels t L R m, π.Fits M.toSpace ∧ M.φ = par π ∧ M'.φ = star (par σ) ∧
     Pairs.whittakerModel σ.ρ L.ψ⁻¹ = {w | star w ∈ M'.W} ∧ rankinSelbergData (Pairs.whittakerModel π.ρ L.ψ) (Pairs.whittakerModel σ.ρ L.ψ⁻¹) = M.pairData M'.toSpace := by
   obtain ⟨M, a, b, e⟩ := hpar.model h

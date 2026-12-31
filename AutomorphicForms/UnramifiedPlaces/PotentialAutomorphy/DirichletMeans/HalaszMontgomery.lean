@@ -5,44 +5,6 @@ open scoped Classical
 
 noncomputable section
 namespace UnramifiedPlaces.PotentialAutomorphy
-namespace Cores
-
-theorem bilin_sq_le {E : Type} [AddCommGroup E] [Module ℝ E] (B : LinearMap.BilinForm ℝ E) (hs : ∀ x y, B x y = B y x)
-    (hp : ∀ x, 0 ≤ B x x) (x y : E) : B x y ^ 2 ≤ B x x * B y y := by
-  have h : ∀ t : ℝ, 0 ≤ B x x * (t * t) + 2 * B x y * t + B y y := by
-    intro t
-    have h1 := hp (t • x + y)
-    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul] at h1
-    rw [hs y x] at h1
-    linarith
-  have h2 := discrim_le_zero h
-  unfold discrim at h2
-  linarith
-
-end Cores
-
-open Cores in
-theorem s_large : St_large := by
-  intro E _ _ B hs hp K b σ A D e hK hA h1 h2
-  have hK' : (0 : ℝ) < K := by exact_mod_cast hK
-  have e1 : K * A ≤ B b (∑ i, σ i) := by
-    rw [map_sum]
-    calc (K : ℝ) * A = ∑ _i : Fin K, A := by simp
-      _ ≤ _ := Finset.sum_le_sum fun i _ => h1 i
-  have e3 : ∀ i, B (σ i) (∑ j, σ j) ≤ D + K * e := by
-    intro i
-    rw [map_sum]
-    calc _ ≤ ∑ j : Fin K, (e + if i = j then D else 0) := Finset.sum_le_sum fun j _ => by convert h2 i j
-      _ = D + K * e := by simp [Finset.sum_add_distrib, add_comm]
-  have e2 : B (∑ i, σ i) (∑ i, σ i) ≤ K * (D + K * e) := by
-    calc B (∑ i, σ i) (∑ i, σ i) = ∑ i, B (σ i) (∑ j, σ j) := by rw [map_sum B, LinearMap.sum_apply]
-      _ ≤ ∑ _i : Fin K, (D + K * e) := Finset.sum_le_sum fun i _ => e3 i
-      _ = _ := by simp; ring
-  have e4 := bilin_sq_le B hs hp b (∑ i, σ i)
-  have e5 : (K * A) ^ 2 ≤ B b (∑ i, σ i) ^ 2 := pow_le_pow_left₀ (by positivity) e1 2
-  have e6 := mul_le_mul_of_nonneg_left e2 (hp b)
-  refine le_of_mul_le_mul_left ?_ hK'
-  nlinarith
 
 namespace Cores
 

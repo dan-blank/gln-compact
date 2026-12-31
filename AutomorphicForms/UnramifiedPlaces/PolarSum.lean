@@ -6,19 +6,6 @@ open GaussianTensorProducts.Number Real Finset MeasureTheory ComplexConjugate
 
 variable {Λ : Type} [Fintype Λ] {l : Λ → ℂ} {A B χ : ℝ → ℝ} {α β r t : ℝ} {q : ℕ}
 
-theorem polar_const_mul (q : ℕ) (l : Λ → ℂ) (c : ℝ) (A B : ℝ → ℝ) :
-    polar q l (fun s => c * A s) (fun s => c * B s) = (c ^ 2 : ℝ) * polar q l A B := by
-  have e (x : ℝ) : overlap (fun σ => exp (σ / 2) * (c * A σ)) (fun σ => exp (σ / 2) * (c * B σ)) x =
-      c ^ 2 * overlap (fun σ => exp (σ / 2) * A σ) (fun σ => exp (σ / 2) * B σ) x := by
-    rw [overlap, overlap, ← integral_const_mul]
-    refine integral_congr_ae (.of_forall fun σ => ?_)
-    dsimp only
-    ring
-  rw [polar, polar, ← tsum_mul_left]
-  refine tsum_congr fun j => ?_
-  rw [e, Complex.ofReal_mul]
-  ring
-
 theorem polar_eq_single (a : Around r α A) (b : Around r β B) (short : 2 * r < log q) {j : ℤ} (e : α - β = j * log q) :
     polar q l A B = (∑ a, l a ^ j) * overlap (fun σ => exp (σ / 2) * A σ) (fun σ => exp (σ / 2) * B σ) (α - β) := by
   rw [e]

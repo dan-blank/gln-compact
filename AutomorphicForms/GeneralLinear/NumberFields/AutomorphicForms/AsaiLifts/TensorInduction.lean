@@ -23,8 +23,4 @@ theorem AsaiTensorInduction.pack (wr : WreathRulesAndCycleRepresentatives) (ten 
   obtain ⟨Y, γ, hY, rk, s, -, i, e⟩ := li _ r c
   exact ⟨N, i1, i2, i3, i4, _, r, Y, γ, ex, c, hr, s, hY, by rw [rk, ← cd, Nat.card_eq_fintype_card], sat h wr hr h1 cy cl s, inf h hr ex i, loc h hr ex e⟩
 
-theorem tensorInductionOfFunctorial_holds : TensorInductionOfFunctorial := fun wr ten cyc R fu K E _ _ _ _ _ _ _ h =>
-  have ⟨_, _, _, _, _, _, _, Y, γ, _, _, _, _, t⟩ := AsaiTensorInduction.pack wr ten cyc R fu K E h
-  ⟨Y, γ, t⟩
-
 end GeneralLinearForms.Twisted

@@ -187,8 +187,4 @@ theorem AsaiLift.pack (tn : Ten) (un : ∀ (k : Type) [Field k] [NumberField k],
   exact ⟨_, r, Y, γ, co, t, sl, hY, by rw [rk, cd], fun w a ha => ⟨fun _ _ ne u ha' => AsaiLift.split h hc all t cl (un E) sl ha ne u ha',
     AsaiLift.inert h hc all t cl (un E) hs sl ha, AsaiLift.ram h hc all t cl (un E) hs fa ha⟩, AsaiLift.inf h t i, AsaiLift.loc h hc all t e⟩
 
-theorem s_asai : St_asai := fun tn un R fu K E _ _ _ _ _ c d hc _ _ _ h hs =>
-  have ⟨_, _, Y, γ, _, _, _, t⟩ := AsaiLift.pack tn un R fu K E c d hc h hs
-  ⟨Y, γ, t⟩
-
 end GeneralLinearForms.Twisted

@@ -99,8 +99,6 @@ theorem normal_iff (e η) : Normal κ χ f b e η ↔ ClassicalNewforms.Normal �
   cases κ <;> exact ⟨fun h => ⟨(new_iff ..).1 h.1, h.2, h.3, h.4, h.5⟩, fun h => ⟨(new_iff ..).2 h.1, h.2, h.3, h.4, h.5⟩⟩
 theorem sign_eq (e η) : sign κ e η = ClassicalNewforms.sign κ.nf e η := by cases κ <;> rfl
 theorem roots_eq : roots χ b = ClassicalNewforms.roots χ b := rfl
-theorem sym_eq : symmetric = ClassicalNewforms.sym := rfl
-theorem complete_eq : Complete = ClassicalNewforms.Complete := rfl
 theorem belongs_iff {E : Type} [Field E] [NumberField E] (r : Gal(E/ℚ) →* GL (Fin 2) ℂ) (e) : Belongs κ χ b r e ↔ ClassicalNewforms.Belongs κ.nf χ b r e :=
   and_congr .rfl (or_congr (and_congr (nf_inj.eq_iff (b := .hol 0)).symm .rfl) (and_congr (nf_inj.eq_iff (b := .maass 0)).symm .rfl))
 theorem isAdelisation₂_iff (s k φ) : IsAdelisation₂ χ b s k f φ ↔ Examples₂.IsAdelisation χ b s k f φ :=

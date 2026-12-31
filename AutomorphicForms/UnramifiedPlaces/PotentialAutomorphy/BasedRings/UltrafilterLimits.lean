@@ -11,7 +11,6 @@ abbrev T : Type := UnitAddCircle
 
 theorem circlePoint_add (s t : T) : circlePoint₂ (s + t) = circlePoint₂ s * circlePoint₂ t := by simp only [circlePoint₂, AddCircle.toCircle_add, Circle.coe_mul]
 theorem circlePoint_zero : circlePoint₂ 0 = 1 := by simp [circlePoint₂]
-theorem norm_circlePoint (t : T) : ‖circlePoint₂ t‖ = 1 := Circle.norm_coe _
 theorem circlePoint_neg (t : T) : circlePoint₂ (-t) = conj (circlePoint₂ t) := by
   simp only [circlePoint₂, AddCircle.toCircle_neg, Circle.coe_inv_eq_conj]
 theorem circlePoint_mul_conj (t : T) : circlePoint₂ t * conj (circlePoint₂ t) = 1 := by rw [← circlePoint_neg, ← circlePoint_add, add_neg_cancel, circlePoint_zero]

@@ -1,5 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ParameterConductorBound.Steps
-import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ParameterConductorBound.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CircleMethodConverse.Statement
 
 open NumberField Filter Complex RamanujanSelberg Matrix MeasureTheory
 open GaussianFoundations GaussianFoundations.Zeros

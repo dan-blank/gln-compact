@@ -8,5 +8,4 @@ theorem rankin : St_rankin K := s_rankin WeightedShifting.testFunctions_holds We
 theorem rankinFactors : RankinFactors K :=
   have := Main.Top.s_Ra_adelesLocallyCompact K
   (rankin K).1
-theorem rankinEpsilon (t : AdelicTransferComparison.Transfers) [RankinSelbergDefinitions.AdeleTopologyProperties K] : RankinEpsilon K := (rankin K).2 ((result t).2 K)
 end GeneralLinearForms.GodementJacquetLocalFactors

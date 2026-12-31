@@ -43,9 +43,4 @@ theorem functorial_of (l1 : WreathRulesAndCycleRepresentatives) (l3 : St_dec) (l
     have ⟨Y, hY, s⟩ := l6 l3 M h br K N D m r γ wa e
     ⟨Y, γ, hY, rk Y hY, s, l7 l3 M h br K N D m r γ wa e, l8 F M h K N D (cl K N D) m r Y γ c hY s, e⟩⟩
 
-theorem joinTwisted_of (m : Frame4 → ∀ M, AsaiModelHypotheses M → EndTwisted)
-    (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinTwisted := fun hI Q F hK hC hB t =>
-  (s_model s_usual s_mean t fun K _ _ => have a := Link.joinAll_of H hI Q F hK hC hB K; ⟨(a.2 t).1.1, (a.1 (t ℚ K).1 (t ℚ K).2).2⟩).elim fun M =>
-    (frame H hI Q F hK hC hB).elim fun G => m G M (liftingCondition M)
-
 end GeneralLinearForms.Twisted

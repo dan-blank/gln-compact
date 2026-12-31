@@ -73,7 +73,6 @@ theorem f_inc (g) : s.f (s.inc g) = (1, g) := s.f.apply_symm_apply _
 theorem snd_inc (g) : s.snd (s.inc g) = g := congrArg Prod.snd (s.f_inc g)
 theorem snd_real (t) : s.snd (s.real t) = 1 := congrArg Prod.snd (s.f_real t)
 theorem pos_real (t) : s.pos (s.real t) = t := by rw [pos, f_real]; rfl
-theorem pos_inc (g) : s.pos (s.inc g) = 0 := by rw [pos, f_inc]; rfl
 theorem pos_mul (a b) : s.pos (a * b) = s.pos a + s.pos b := by simp [pos]
 theorem pos_conj (a b) : s.pos (a * b * a⁻¹) = s.pos b := by simp [pos]
 theorem continuous_pos : Continuous s.pos := continuous_toAdd.comp (continuous_fst.comp s.f.continuous)

@@ -71,7 +71,4 @@ theorem leastEigenvalue : LeastEigenvalue := fun n N χ l φ hφ hΔ => by
 
 end Artin
 
-theorem joinArtin_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinArtin :=
-  fun hI Q F hK hC hB => ⟨Artin.zeroCharacter ((H hI).2 Q F hK hC hB), Artin.leastEigenvalue ((H hI).2 Q F hK hC hB)⟩
-
 end GeneralLinearForms.Link

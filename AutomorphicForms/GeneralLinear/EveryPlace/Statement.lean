@@ -420,31 +420,6 @@ end
 end
 
 section
-open NumberField IsDedekindDomain RamanujanSelberg
-namespace GeneralLinearForms.SatakeSystemBackground
-def PlacesOver {k : Type} [Field k] [NumberField k] (N : ℕ) (S : Finset (Pl k)) : Prop :=
-  N ≠ 0 ∧ 6 * discr k ∣ N ∧ ∀ v, v ∈ S ↔ (N : 𝓞 k) ∈ v.asIdeal
-def StepExactOff {k K : Type} [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] (S : Finset (Pl k)) (S' : Finset (Pl K)) : Prop :=
-  (∀ (f : Form k) (a : Pl k → Multiset ℂ), Par f S a → ∃ Y : RealIsobaricSum K, ∀ w ∉ S',
-    Y.HasIsobaricSatakeParameters w ((a (w.under (𝓞 k))).map (· ^ w.asIdeal.inertiaDeg (𝓞 k)))) ∧
-  ∀ (f : Form K) (b : Pl K → Multiset ℂ), Par f S' b → ∃ Y : RealIsobaricSum k, ∀ v ∉ S,
-    Y.HasIsobaricSatakeParameters v (∑ᶠ w ∈ {w : Pl K | w.under (𝓞 k) = v}, (b w).bind (Polynomial.nthRoots (w.asIdeal.inertiaDeg (𝓞 k))))
-structure TowerClass (𝒯 : ∀ (k : Type) [Field k] [NumberField k], Prop) : Prop where
-  up : ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] [IsGalois k K], Group.IsSolvable Gal(K/k) → 𝒯 k → 𝒯 K
-  prod : ∀ (k : Type) [Field k] [NumberField k] (N : ℕ) (S : Finset (Pl k)), 𝒯 k → PlacesOver N S → ProductsExactOff S
-  step : ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] [IsGalois k K] (N : ℕ) (S : Finset (Pl k)) (S' : Finset (Pl K)),
-    𝒯 k → (Module.finrank k K).Prime → PlacesOver N S → PlacesOver N S' → StepExactOff S S'
-end GeneralLinearForms.SatakeSystemBackground
-end
-
-section
-open NumberField
-namespace GeneralLinearForms.SatakeSystemBackground
-def TowerTransfers : Prop := TowerClass Reach
-end GeneralLinearForms.SatakeSystemBackground
-end
-
-section
 open NumberField IsDedekindDomain Filter Topology Complex RamanujanSelberg
 open scoped ComplexConjugate Classical
 noncomputable section

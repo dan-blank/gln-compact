@@ -22,7 +22,6 @@ def zq (γ : SL(2, ℤ)) : M2 := γ.1.map (Int.cast)
 @[simp] lemma ratCastSL_apply (γ : SL(2, ℤ)) (i j : Fin 2) : zq γ i j = (γ i j : ℚ) := rfl
 @[simp] lemma det_zq (γ : SL(2, ℤ)) : (zq γ).det = 1 := by
   have := γ.det_coe; rw [Matrix.det_fin_two] at this ⊢; simp only [ratCastSL_apply]; exact_mod_cast this
-lemma ratCastSL_mul (γ δ : SL(2, ℤ)) : zq (γ * δ) = zq γ * zq δ := by ext i j; simp [Matrix.mul_apply]
 lemma ratCastSL_eq (γ : SL(2, ℤ)) : zq γ = !![(γ 0 0 : ℚ), γ 0 1; γ 1 0, γ 1 1] := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
 lemma gl_ratCastSL (γ : SL(2, ℤ)) : gl (zq γ) = (γ : GL (Fin 2) ℝ) := by
@@ -115,17 +114,6 @@ lemma act_frickeMatrix_apply {N : ℕ} (hN : 0 < N) (z : ℍ) :
   have e : (√(N : ℝ) : ℂ) ^ (-κ.k) = (√(N : ℝ) : ℂ) ^ κ.k * (N : ℂ) ^ (-κ.k) := by
     rw [sqrt_sq' N, ← zpow_mul, ← zpow_add₀ (sqrt_ne hN)]; congr 1; ring
   rw [act_apply κ f h, gl_smul h, mul_zpow, e]; simp [om, mul_zpow]; ring
-lemma hecke_eq {N : ℕ} (χ : DirichletCharacter ℂ N) {p : ℕ} (hp : 0 < p) : hecke κ χ f p =
-    (√(p : ℝ) : ℂ)⁻¹ • (χ p • act κ f (dg p 1) + ∑ j ∈ .range p, act κ f (dg 1 p * up j) ) := by
-  ext z
-  have := sqrt_ne hp
-  simp only [hecke, act_dil κ f hp, Pi.smul_apply, Pi.add_apply, Finset.sum_apply, act_diagMatrix_mul_upperUnipotent κ f hp, smul_eq_mul, dilateUpperHalfPlane,
-    ← Finset.mul_sum, Rat.cast_natCast]
-  generalize f (ofComplex (p * z)) = A, ∑ j ∈ .range p, f (ofComplex ((z + j) / p)) = B
-  rw [sqrt_sq' p]; generalize (√(p : ℝ) : ℂ) = s at this ⊢
-  rw [← zpow_mul, mul_comm 2, zpow_mul, zpow_sub_one₀ this, zpow_neg]
-  have := zpow_ne_zero κ.k this
-  simp only [zpow_ofNat]; field_simp
 lemma act_slash (hg : g.det ≠ 0) {γ δ : SL(2, ℤ)} (H : g * zq γ = zq δ * g) : act κ f g ∣[κ.k] γ = act κ (f ∣[κ.k] δ) g := by
   rw [← act_ratCastSL_eq_slash, ← act_ratCastSL_eq_slash, ← act_mul κ f hg (by simp), H, act_mul κ f (by simp) hg]
 lemma zq_T_eq_up_one : zq ModularGroup.T = up 1 := by rw [ratCastSL_eq]; simp [ModularGroup.T, up]
@@ -147,13 +135,10 @@ lemma IsForm.act_up_one {N : ℕ} {χ : DirichletCharacter ℂ N} (H : IsForm κ
 lemma J_J (z : ℍ) : J • J • z = z := by rw [← mul_smul, ← sq, J_sq, one_smul]
 @[simp] lemma refl_refl : κ.refl (κ.refl f) = f := by cases κ <;> simp [ArchimedeanType.refl, J_J]
 lemma refl_add (f' : ℍ → ℂ) : κ.refl (f + f') = κ.refl f + κ.refl f' := by cases κ <;> rfl
-lemma refl_sub (f' : ℍ → ℂ) : κ.refl (f - f') = κ.refl f - κ.refl f' := by cases κ <;> rfl
-lemma refl_neg : κ.refl (-f) = -κ.refl f := by cases κ <;> rfl
 lemma refl_smul (c : ℂ) : κ.refl (c • f) = c • κ.refl f := by cases κ <;> rfl
 @[simp] lemma refl_zero : κ.refl 0 = 0 := by cases κ <;> rfl
 def reflLinearMap : (ℍ → ℂ) →ₗ[ℂ] (ℍ → ℂ) := ⟨⟨κ.refl, refl_add κ⟩, fun _ _ => refl_smul ..⟩
 @[simp] lemma reflLinearMap_apply : reflLinearMap κ f = κ.refl f := rfl
-lemma refl_sum {ι : Type*} (s : Finset ι) (F : ι → ℍ → ℂ) : κ.refl (∑ i ∈ s, F i) = ∑ i ∈ s, κ.refl (F i) := map_sum (reflLinearMap κ) F s
 lemma refl_maass (t : ℝ) : (ArchimedeanType.maass t).refl f = star (act (.maass t) f (dg (-1) 1)) := by
   ext z; simp [act_J, ArchimedeanType.refl]
 

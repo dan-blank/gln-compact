@@ -74,6 +74,4 @@ theorem cyclic_of (all : TwistedTrace.St_all) (s : StandardFunctionRules) (f : F
   have ⟨eta, force, li, down, mackey, up⟩ := h k K p
   have i := down c g eta (li all eta (force s f g))
   ⟨i, up c g (mackey eta i)⟩
-theorem St_cyclic.primeSteps (h : St_cyclic) : PrimeSteps := fun k K _ _ _ _ _ _ _ p => h k K p
-
 end GeneralLinearForms.Cyclic

@@ -22,13 +22,6 @@ theorem exp_mulVec {M : Mat d} {v : Fin d → ℂ} {c : ℂ} (h : M *ᵥ v = c �
   refine (hasSum_exp M v).unique ?_
   rw [Complex.exp_eq_exp_ℂ]
   simpa only [p, smul_assoc] using (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) c).smul_const v
-theorem exp_mulVec_mem {M : Mat d} {U : Submodule ℂ (Fin d → ℂ)} (h : ∀ x ∈ U, M *ᵥ x ∈ U) {v} (m : v ∈ U) : NormedSpace.exp M *ᵥ v ∈ U := by
-  have p : ∀ n : ℕ, M ^ n *ᵥ v ∈ U := fun n => by
-    induction n with
-    | zero => simpa using m
-    | succ n ih => rw [pow_succ', ← mulVec_mulVec]; exact h _ ih
-  rw [← (hasSum_exp M v).tsum_eq]
-  exact tsum_mem U.closed_of_finiteDimensional fun n => U.smul_mem _ (p n)
 end
 
 variable {d r : ℕ} {T : RealCoordinateSpace₂ r → Mat d}

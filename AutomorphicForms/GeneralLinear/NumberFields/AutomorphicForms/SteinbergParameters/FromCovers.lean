@@ -1,7 +1,0 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SteinbergParameters.FromCyclicAlgebra
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.DivisionAlgebraModel.MatrixCoordinates
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.DivisionAlgebraModel.CocompactRationalPoints
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.DivisionAlgebraModel.EisensteinClasses
-
-theorem GeneralLinearForms.JacquetLanglandsSteinberg.given (tc : SteinbergForms.Statement.TrueCovers) (k : Type) [Field k] [NumberField k] : GeneralLinearForms.JacquetLanglandsSteinberg.SteinbergFormsAreParameters k :=
-  GeneralLinearForms.JacquetLanglandsSteinberg.part k @GeneralLinearForms.JacquetLanglandsSteinberg.s_away @GeneralLinearForms.JacquetLanglandsSteinberg.s_top @GeneralLinearForms.JacquetLanglandsSteinberg.eisenstein_conjugacy_classes tc

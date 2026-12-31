@@ -136,7 +136,4 @@ theorem hasSpin_none (eq : LanglandsGroupTheory.Equipped Λ) (h : φ.PresentsCov
   have := h.integral
   Gives.hasSpin (gives_cubic eq h) Cone.Forms.weightTwo_cubic (.of_forall fun _ _ => rfl) nofun
 
-theorem exists_tower (eq : LanglandsGroupTheory.Equipped Λ) (h : φ.PresentsCover Θ.cover α) : ∃ (T : α.Extension (.prod GalQ)) (κ : Measure (GaussianFoundations.Flow.prod GalQ)),
-    Cone.Arithmetic T.β κ ∧ ∀ D μ, Cone.Splits κ D μ → Weil.IsTower (GaussianFoundations.Flow.snd GalQ) D μ := HasTower.tower h (hasTower eq Θ)
-
 end UnramifiedPlaces

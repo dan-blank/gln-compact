@@ -49,11 +49,4 @@ theorem iff_levelRelationCondition_near {α : Pl k → Fin m → ℂ} {φ : G k 
 end Total
 open Total
 
-theorem s_total (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] : St_total k := fun m hm S M R w hM hR hw => by
-  have : NeZero m := ⟨by omega⟩
-  obtain ⟨N, H⟩ := setup hM hR
-  refine Submodule.topologicalClosure_mono (Submodule.span_mono ?_) (total H hw)
-  rintro y ⟨η, α, φ, h1, h2, h3, h4⟩
-  exact ⟨fun t => η (-t), α, φ, h1.comp contDiff_neg, h2.comp_homeomorph (.neg ℝ), iff_levelRelationCondition_near.2 h3, h4.congr fun g => by rw [detPos_eq]⟩
-
 end GeneralLinearForms.Steinberg

@@ -22,7 +22,4 @@ def Canonical : Prop := ∀ (d : ℕ) (ρ : Rep G d), (IrrOn Set.univ ρ → Squ
   (CentralIsogenyKernel G ≤ componentMapKernel ρ ∨ IrrOn Set.univ ρ ∧ (Primitive ρ ∨ LowRank d) → ∀ ρ' : Rep G' d, SameFrobeniusEigenvalues F F' (tr ρ) (tr ρ') → SameImage F F' γ γ' ρ ρ')
 end
 
-def JoinImage : Prop := (∀ (E : Type) [Field E] [NumberField E], ModelCorollaries.Statement.Claims E) →
-  ∀ (M M' : Model) γ γ', M.IsGal γ → M'.IsGal γ' → Canonical M.Fr M'.Fr γ γ'
-
 end GeneralLinearForms.Unique.Image

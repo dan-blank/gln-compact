@@ -1,7 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsBijection.Steps
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RankinSelbergPairs.Main
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.DeligneLanglandsConstants.UnramifiedTwists
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.SolubleTowers
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
 open NumberField Filter Complex RamanujanSelberg Matrix MeasureTheory

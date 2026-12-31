@@ -50,31 +50,4 @@ theorem mem_of_inertia [IsGalois ℚ E] (H : Subgroup Gal(E/ℚ)) [H.Normal] (h 
 end Free
 open Free
 
-theorem s_free (h11 : St_sum) (h15 : St_conj) : St_free := fun t m hm N sq c φ hφ φ0 => by
-  obtain ⟨y, rfl, le⟩ := ((all_number_fields_of_transfers t).1.2.2.1.selberg ..).2 c (hφ.resolve_left φ0).1
-  refine ⟨y, rfl, lt_of_le_of_ne (by simpa [bottom] using le) ?_⟩
-  rintro rfl
-  have B := (h15 t).1 m hm
-  obtain ⟨U, S, hU, -, hS, e, -⟩ := h11.1 m hm N sq.ne_zero 1 (.replicate (m + 1) 0)
-  obtain ⟨x, hx⟩ : S.Nonempty := Finset.nonempty_iff_ne_empty.2 fun z => φ0 (by rw [B.space, ← hU, e, z] at hφ; simpa using hφ)
-  obtain ⟨sy, dv, dt⟩ := (hS x).1 hx
-  obtain ⟨E, _, _, _, r, irr, a, -⟩ := (B.system x).1 sy
-  rw [← Conj.isArtin_iff (𝔠 := idealOfNat x.f) (b := fun v => x.β (pl.symm v)) fun p => by simp [idl_pl_eq_factorization]] at a
-  have d1 : (GeneralLinearGroup.det.comp r).ker = ⊤ := eq_top _ (by
-    filter_upwards [Conj.roots_ae a, ae_iff.1 dt, ae_iff.1 ((eventually_gt_atTop N).mono fun p l hp => hp.coprime_iff_not_dvd.2 (Nat.not_dvd_of_pos_of_lt sq.ne_zero.pos l))] with v h1 h2 h3
-    obtain ⟨Q, rfl⟩ := (s_fr ℚ E).onto v
-    obtain ⟨g, hg⟩ := (s_fr ℚ E).ex Q
-    refine ⟨g, Units.ext (?_ : (r g).val.det = 1), Q.asIdeal, Q.isPrime, ⟨rfl⟩, hg⟩
-    rw [det_eq_prod_roots_charpoly, (h1 Q rfl g).2 hg, h2, MulChar.one_apply ((ZMod.isUnit_iff_coprime ..).2 h3)])
-  have one (σ) : r σ = 1 := mem_of_inertia r.ker (fun Q g hg => Units.ext (eq_one (Nat.card_pos (α := Gal(E/ℚ))).ne'
-    (by rw [← Units.val_pow_eq_pow_val, ← map_pow, pow_card_eq_one', map_one, Units.val_one]) (congrArg Units.val (d1.ge (Subgroup.mem_top g))) (by
-      have := le_exponent r Q
-      obtain ⟨p, e⟩ := pl.surjective (Q.under (𝓞 ℚ))
-      rw [(a Q).1, ← e, idl_pl_eq_factorization, sub_le_iff_le_add'] at this
-      exact (show _ ≤ _ + _ by exact_mod_cast this).trans (add_le_add (Submodule.finrank_mono (iInf₂_le g hg)) ((sq.squarefree_of_dvd dv).natFactorization_le_one p))))) σ
-  rcases irr (ℂ ∙ Pi.single 0 1) (fun g x m => by simpa [one] using m) with b | b
-  · simp at b
-  · obtain ⟨c, e⟩ := Submodule.mem_span_singleton.1 (b ▸ Submodule.mem_top (x := 1))
-    simpa [hm.ne'] using congrFun e (Fin.last m)
-
 end GeneralLinearForms.Least

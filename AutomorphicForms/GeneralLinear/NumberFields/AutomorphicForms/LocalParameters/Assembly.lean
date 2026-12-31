@@ -1,5 +1,9 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.StepStatements
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.AllFieldsConditional
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.AllFieldsStatement
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.GrandRiemannHypothesis
+import AutomorphicForms.GeneralLinear.Assembly.Theorems.AllNumberFields
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Main
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.LiftStatement
 
 open RamanujanSelberg
 
@@ -23,9 +27,5 @@ theorem endRec_of (M : Model) (r : St_rules) (n : PlaceMatchingStatement) (n' : 
   · obtain ⟨φ, hφ⟩ := (M.aut K γ).1 h
     rw [w K φ γ hφ]
     exact (((n K).2 p t).2 v hv).2 φ γ hφ
-
-theorem joinRec_of (m : ∀ _ : Model, EndRec) (us : St_usual) (me : St_mean) (mo : St_model)
-    (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinRec := fun hI Q F hK hC hB t =>
-  (mo us me t fun K _ _ => have a := Link.joinAll_of H hI Q F hK hC hB K; ⟨(a.2 t).1.1, (a.1 (t ℚ K).1 (t ℚ K).2).2⟩).elim m
 
 end GeneralLinearForms.Local

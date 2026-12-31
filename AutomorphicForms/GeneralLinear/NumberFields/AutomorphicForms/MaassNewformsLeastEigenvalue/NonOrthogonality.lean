@@ -1,5 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.MaassNewformsLeastEigenvalue.Steps
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Newforms.FromTransfers
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Newforms.Main
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CompletionsAndLevels.Main
 
 open NumberField Filter RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate

@@ -27,7 +27,6 @@ theorem inner_eq_conj_inner (F F' : G k n → ℂ) : ip F F' = conj (ip F' F) :=
 theorem inner_self_eq_normSq (F : G k n → ℂ) : ip F F = (n2 F : ℂ) := by
   simp only [ip, n2, Complex.mul_conj, Complex.normSq_eq_norm_sq]
   exact integral_ofReal
-theorem inner_coe_zero_left (F : G k n → ℂ) : ip (⇑(0 : AdelicBoundedContinuous k n)) F = 0 := by simp [ip]
 theorem inner_coe_zero_right (F : G k n → ℂ) : ip F (⇑(0 : AdelicBoundedContinuous k n)) = 0 := by simp [ip]
 theorem ip_rightTranslate (hn : 0 < n) {w a : AdelicBoundedContinuous k n} (hw : w ∈ (CentralInvariantCuspForms : Set (AdelicBoundedContinuous k n))) (ha : a ∈ (CentralInvariantCuspForms : Set (AdelicBoundedContinuous k n))) (y : G k n) :
     ip (RightTranslationOperator₂ y w) (RightTranslationOperator₂ y a) = ip w a := by
@@ -47,10 +46,6 @@ theorem orth_symm (hn : 0 < n) {w a : AdelicBoundedContinuous k n} (hw : w ∈ (
   rw [ip_rightTranslate_left hn ha hw, inner_eq_conj_inner, h, map_zero]
 theorem perp_subset_centralInvariantCuspForms (A : Set (AdelicBoundedContinuous k n)) : perp A ⊆ CentralInvariantCuspForms := fun _ h => h.1
 theorem perp_anti {A B : Set (AdelicBoundedContinuous k n)} (h : A ⊆ B) : perp B ⊆ perp A := fun _ hw => ⟨hw.1, fun a ha => hw.2 a (h ha)⟩
-theorem perp_union (A B : Set (AdelicBoundedContinuous k n)) : perp (A ∪ B) = perp A ∩ perp B := by
-  ext w
-  exact ⟨fun h => ⟨perp_anti Set.subset_union_left h, perp_anti Set.subset_union_right h⟩,
-    fun h => ⟨h.1.1, fun a ha => ha.elim (h.1.2 a) (h.2.2 a)⟩⟩
 theorem rightTranslate_mem_perp {A : Set (AdelicBoundedContinuous k n)} {w : AdelicBoundedContinuous k n} (h : w ∈ perp A) (y : G k n) : RightTranslationOperator₂ y w ∈ perp A :=
   ⟨rightTranslate_mem_ZZ h.1 y, fun a ha x => by rw [rightTranslate_rightTranslate_eq]; exact h.2 a ha _⟩
 theorem inner_eq_zero_of_mem_perp {A : Set (AdelicBoundedContinuous k n)} {w a : AdelicBoundedContinuous k n} (h : w ∈ perp A) (ha : a ∈ A) : ip w a = 0 := by

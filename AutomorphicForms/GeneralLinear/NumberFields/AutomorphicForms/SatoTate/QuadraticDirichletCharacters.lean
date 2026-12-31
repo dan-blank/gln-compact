@@ -24,9 +24,6 @@ theorem prime_iff {p : ℕ} : Prime (p : 𝓞 ℚ) ↔ p.Prime := by
 theorem exists_place {p : ℕ} (h : p.Prime) : ∃ v : NumberFieldPrime ℚ, absNorm v.asIdeal = p :=
   ⟨⟨_, (span_singleton_prime (prime_iff.2 h).ne_zero).2 (prime_iff.2 h), by simpa using h.ne_zero⟩, absNorm_span p⟩
 
-theorem absNorm_injective : Function.Injective fun v : NumberFieldPrime ℚ => absNorm v.asIdeal := fun v w (h : absNorm _ = absNorm _) =>
-  IsDedekindDomain.HeightOneSpectrum.ext (by rw [← span_absNorm v.ne_bot, h, span_absNorm w.ne_bot])
-
 variable (ψ : Hecke ℚ)
 
 def c (a : ℕ) : ℂ := ψ.χ (span {(a : 𝓞 ℚ)})

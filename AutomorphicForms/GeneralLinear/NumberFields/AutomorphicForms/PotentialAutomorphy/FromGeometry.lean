@@ -17,6 +17,4 @@ namespace GeneralLinearForms.Descent
 theorem toCore : RationalInductionAndBaseChange → Geo → Potential → Core := core s_lim s_null s_cone inverseRootsImplication_holds s_near s_patch s_rise s_part s_rankin s_geo s_pre
 theorem endP : ParametersOfPotentialAutomorphy := endP_of toCore
 theorem conclusionsOfTransfersAndPotential_of_geometry (hG : Link.A.Geo) : ConclusionsOfTransfersAndPotential := endT_of_core toCore hG
-theorem ofKnown : PotentialOfImaginaryQuadratic := s_known s_pre
-
 end GeneralLinearForms.Descent

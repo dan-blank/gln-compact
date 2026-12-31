@@ -33,7 +33,6 @@ theorem t_fin : St_fin E := s_fin s_ht s_haar
 theorem t_inf : St_inf E := s_inf s_euler
 theorem t_cont : St_cont E := s_cont s_ht s_haar s_class t_fin s_euler t_inf
 theorem t_cusp : St_cusp E := s_cusp s_ker s_class
-theorem t_pieri : St_pieri E := s_pieri s_haar
 theorem t_chain : St_chain E := s_chain s_ker
 theorem t_deep : St_deep E := s_deep s_ker s_haar t_chain
 theorem t_one : St_one E := s_one s_ker t_chain

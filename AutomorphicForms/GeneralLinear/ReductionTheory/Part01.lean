@@ -62,8 +62,6 @@ def ReductionTheoryDef3 : Prop := ∀ (k : Type) [Field k] [NumberField k] (n : 
 def St_iw : Prop := ∀ (k : Type) [Field k] [NumberField k] (n : ℕ), (∃ C, ∀ g : G k n, ∃ (y o : G k n) (t : Fin n → (Ad k)ˣ), Uni y ∧ o ∈ BoundedEntriesSet₂ C ∧ g = y * dg t * o) ∧
   ∀ f : G k n → ℝ, (∀ g h, f (g * h) = f g + f h) → (∀ C, ∃ B, ∀ o ∈ BoundedEntriesSet₂ C, |f o| ≤ B) → (∀ t, f (dg t) = 0) → f = 0
 def St_lin : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (n : ℕ) (g : G k n), (muP k (Fin n)).map (· ᵥ* g.val) = ENNReal.ofReal (Real.exp (-lnd g)) • muP k (Fin n)
-def St_mk : Prop := ∀ (k : Type) [Field k] [NumberField k], ∃ C, 1 ≤ C ∧ ∀ (n : ℕ) (h : G k n), 0 < n →
-  ∃ ξ : NonzeroVector k n, ∀ i, (zr k (-(lnd h / n))).val * (ra ξ.1 ᵥ* h.val) i ∈ box C
 def St_poi : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (m : ℕ) (F : (Fin m → Ad k) → ℂ) (g : G k m), Continuous F → HasCompactSupport F →
   Summable (fun ξ : Fin m → k => ‖ft F (g.inv *ᵥ ra ξ)‖) → Summable (fun ξ : Fin m → k => ‖F (ra ξ ᵥ* g.val)‖) ∧
     ∑' ξ : Fin m → k, F (ra ξ ᵥ* g.val) = Real.exp (-lnd g) * ∑' ξ : Fin m → k, ft F (g.inv *ᵥ ra ξ)

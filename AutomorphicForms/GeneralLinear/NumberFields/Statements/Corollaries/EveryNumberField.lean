@@ -43,12 +43,4 @@ theorem AllFieldCorollaries.corollaries (forward : Forward E) (converse : Conver
   obtain ⟨l, t⟩ := (p.theorem51 forward h a converse N (r.comp (.fst ..))).1
   exact ⟨l, t.rank, t.params.mono fun v e c satake => e (c, 1) ⟨satake, isArtin_one v⟩⟩
 
-theorem joinCorollaries_of (H : JoinAll) : JoinCorollaries := fun hI Q F hK hC hB K _ _ i b =>
-  have h := (H hI Q F hK hC hB K).1 i b
-  AllFieldCorollaries.corollaries h.1 (AllFieldCorollaries.converse h.2)
-
-theorem bestCorollaries_of (H : BestEnd) : BestCorollaries := fun t Q F hK hC K _ _ =>
-  have h := ((H t Q F hK hC).2.2.2 K).1
-  AllFieldCorollaries.corollaries h.1 (AllFieldCorollaries.converse h.2.1)
-
 end GeneralLinearForms.Link

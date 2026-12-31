@@ -62,8 +62,6 @@ abbrev Cmp (Γ : Type) [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] 
 
 theorem component_le_of_isOpen {H : Subgroup Γ} (o : IsOpen (H : Set Γ)) : connectedComponentOfOne Γ ≤ H :=
   IsClopen.connectedComponent_subset ⟨H.isClosed_of_isOpen o, o⟩ H.one_mem
-theorem component_le {H : Subgroup Γ} [H.FiniteIndex] (c : IsClosed (H : Set Γ)) : connectedComponentOfOne Γ ≤ H :=
-  component_le_of_isOpen (H.isOpen_of_isClosed_of_finiteIndex c)
 theorem preimage_component (e : Γ ≃ₜ Γ) (x : Γ) : e ⁻¹' connectedComponent (e x) = connectedComponent x :=
   Set.Subset.antisymm (fun y h => by simpa using e.symm.continuous.image_connectedComponent_subset _ ⟨_, h, rfl⟩)
     fun y h => e.continuous.image_connectedComponent_subset _ ⟨_, h, rfl⟩
@@ -89,10 +87,6 @@ instance : Fintype (Cmp Γ) := .ofFinite _
 instance instFiniteIndexConnectedComponentOfOne : (connectedComponentOfOne Γ).FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
 theorem isOpen_component (x : Γ) : IsOpen (connectedComponent x) := by
   rw [← preimage_component (Homeomorph.mulLeft x⁻¹), Homeomorph.isOpen_preimage]; simpa [connectedComponentOfOne] using GaussianFoundations.Lie.isOpen_component Γ
-theorem continuous_of_component {X : Type*} [TopologicalSpace X] {F : Γ → X} (h : ∀ x y : Γ, (x : Cmp Γ) = y → F x = F y) : Continuous F := by
-  rw [show F = (fun c : Cmp Γ => F c.out) ∘ (↑) from funext fun x => h _ _ (by simp)]
-  exact continuous_of_discreteTopology.comp QuotientGroup.continuous_mk
-
 variable [MeasurableSpace Γ] [BorelSpace Γ] (μ : Measure Γ) [μ.IsHaarMeasure] [IsProbabilityMeasure μ]
   {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {F : Γ → E}
 
@@ -112,16 +106,10 @@ theorem measure_component (x : Γ) : μ.real (connectedComponent x) = (Nat.card 
   exact eq_inv_of_mul_eq_one_right (ENNReal.toReal_mul.symm.trans congr(($this).toReal))
 theorem avg_eq (x : Γ) : avg μ F x = (Nat.card (Cmp Γ) : ℝ) • ∫ y in connectedComponent x, F y ∂μ := by rw [avg, setAverage_eq, measure_component, inv_inv]
 theorem avg_congr {x y : Γ} (h : (x : Cmp Γ) = y) : avg μ F x = avg μ F y := by rw [avg, component_congr h, avg]
-theorem continuous_avg : Continuous (avg μ F) := continuous_of_component fun _ _ => avg_congr μ
 theorem avg_comp (e : Γ ≃ₜ Γ) (p : MeasurePreserving e μ μ) (x : Γ) : avg μ (fun y => F (e y)) x = avg μ F (e x) := by
   rw [avg_eq, avg_eq, ← preimage_component e, p.setIntegral_preimage_emb e.measurableEmbedding]
 theorem avg_mul_left (g x : Γ) : avg μ (fun y => F (g * y)) x = avg μ F (g * x) := avg_comp μ (.mulLeft g) (measurePreserving_mul_left μ g) x
 theorem avg_mul_right (g x : Γ) : avg μ (fun y => F (y * g)) x = avg μ F (x * g) := avg_comp μ (.mulRight g) (measurePreserving_mul_right μ g) x
-theorem avg_eq' (x : Γ) : avg μ F x = (Nat.card (Cmp Γ) : ℝ) • ∫ y in connectedComponentOfOne Γ, F (x * y) ∂μ := by
-  have := (avg_mul_left μ (F := F) x 1).symm.trans (avg_eq μ 1)
-  rwa [mul_one] at this
-theorem IsClassFun.avg {F : Γ → ℂ} (h : IsClassFun F) : IsClassFun (avg μ F) := fun x y => by
-  rw [← avg_mul_right, ← avg_mul_left]; simp only [h x]
 theorem avg_congr_fun {G : Γ → E} {x : Γ} (h : ∀ y ∈ connectedComponent x, F y = G y) : avg μ F x = avg μ G x := by
   rw [avg_eq, avg_eq, setIntegral_congr_fun (isOpen_component x).measurableSet h]
 theorem avg_of_const {x : Γ} {c : E} (h : ∀ y ∈ connectedComponent x, F y = c) : avg μ F x = c := by
@@ -132,10 +120,6 @@ theorem sum_avg (c : Continuous F) : ∑ q : Cmp Γ, avg μ F q.out = (Nat.card 
   rw [← integral_iUnion_fintype (fun _ => (isOpen_component _).measurableSet) _ fun _ => (integrable μ c).integrableOn,
     Set.eq_univ_of_forall (s := ⋃ q : Cmp Γ, connectedComponent q.out) fun x => Set.mem_iUnion.2 ⟨x, mem_component'.2 (by simp)⟩, setIntegral_univ]
   exact fun a b ne => Set.disjoint_left.2 fun x h k => ne (by simpa using (mem_component'.1 h).symm.trans (mem_component'.1 k))
-theorem avg_avg (x : Γ) : avg μ (avg μ F) x = avg μ F x := avg_of_const μ fun _ h => avg_congr μ (mem_component'.1 h)
-theorem integral_avg (c : Continuous F) : ∫ y, avg μ F y ∂μ = ∫ y, F y ∂μ := by
-  apply smul_right_injective E (show (Nat.card (Cmp Γ) : ℝ) ≠ 0 by exact_mod_cast Nat.card_pos.ne')
-  simp only [← sum_avg μ c, ← sum_avg μ (continuous_avg μ), avg_avg]
 theorem avg_map {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpace E'] (L : E →L[ℝ] E') (c : Continuous F) (x : Γ) : avg μ (fun y => L (F y)) x = L (avg μ F x) := by
   rw [avg_eq, avg_eq, L.integral_comp_comm (integrable μ c).integrableOn, map_smul]
 theorem avg_add {G : Γ → E} (c : Continuous F) (c' : Continuous G) (x : Γ) : avg μ (F + G) x = avg μ F x + avg μ G x := by

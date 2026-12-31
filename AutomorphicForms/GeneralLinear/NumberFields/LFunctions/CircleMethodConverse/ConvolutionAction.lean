@@ -96,13 +96,5 @@ theorem star_convolutionOperatorL2 {k : GA r E → ℂ} (hk : Integrable k .haar
   rw [map_mul, Complex.conj_conj, inner_conj_symm, ← Spectral.unitary_right x, ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.adjoint_inner_right]
 
-theorem norm_convolutionOperatorL2_le {k : GA r E → ℂ} (hk : Integrable k .haar) : ‖convolutionOperatorL2 k‖ ≤ ∫ x, ‖k x‖ ∂.haar :=
-  ContinuousLinearMap.opNorm_le_bound _ (integral_nonneg fun _ => norm_nonneg _) fun w => by
-    rw [convolutionOperatorL2_apply hk]; exact norm_int w
-
 end ActionOperators
-open ActionOperators in
-theorem s_act : St_act E := fun _ _ hk =>
-  ⟨norm_convolutionOperatorL2_le hk, star_convolutionOperatorL2 hk, fun _ hf => ⟨isBoundedContinuous_act hk hf, fun _ hw => rep_act hk hf hw⟩⟩
-
 end GeneralLinearForms.Arcs

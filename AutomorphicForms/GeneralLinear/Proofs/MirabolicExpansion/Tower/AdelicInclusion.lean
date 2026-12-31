@@ -63,9 +63,6 @@ theorem J_col {n : ℕ} (hm : MatApi (Ad k) n) (X : Ext k k') (l : ℕ) (x : Fin
 theorem rat_col {n : ℕ} (hm : MatApi k n) (l : ℕ) (x : Fin l → k) : (rat (col l x) : G k n) = col l (ra x) :=
   (hm.map (Ad k) (algebraMap k (Ad k))).1 l x
 
-theorem rat_up {n : ℕ} (hm : MatApi k n) {l : ℕ} (h : l ≤ n) (a : GL (Fin l) k) : (rat (up h a) : G k n) = up h (rat a) :=
-  (hm.map (Ad k) (algebraMap k (Ad k))).2.1 l h a
-
 theorem Jk_up_eq_up_Jk {n : ℕ} (hm : MatApi k n) {l : ℕ} (h : l ≤ n) (a : GL (Fin l) k) : GeneralLinearFieldInclusion k k' n (up h a) = up h (GeneralLinearFieldInclusion k k' l a) :=
   (hm.map k' (algebraMap k k')).2.1 l h a
 

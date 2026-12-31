@@ -28,8 +28,6 @@ variable {N : Type} [Field N] [NumberField N] [Algebra K N] [Algebra E N] [IsSca
 theorem under_under (Q : Pl N) : (Q.under (𝓞 E)).under (𝓞 K) = Q.under (𝓞 K) := IsDedekindDomain.HeightOneSpectrum.ext (Ideal.under_under _)
 theorem deg_mul (Q : Pl N) : Q.asIdeal.inertiaDeg (𝓞 K) = (Q.under (𝓞 E)).asIdeal.inertiaDeg (𝓞 K) * Q.asIdeal.inertiaDeg (𝓞 E) :=
   Ideal.inertiaDeg_tower (q := Q.asIdeal.under (𝓞 E)) (r := Q.asIdeal)
-theorem res_res (γ : Sys K) : res N (res E γ) = res N γ := funext fun Q => by
-  simp only [res, under_under, deg_mul (K := K) (E := E) Q, Multiset.map_map, Function.comp, pow_mul]
 end
 
 theorem res_congr (h : γ =ᶠ[cofinite] γ') : res E γ =ᶠ[cofinite] res E γ' := (ev_up h).mono fun w hw => by simp only [res, hw]

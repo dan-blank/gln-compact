@@ -66,11 +66,6 @@ def IsWhittakerFunction (ψ : K → ℂ) (W : GL (Fin n) K → ℂ) : Prop := �
 theorem IsUpperUnitriangular₁₀.low {y : GL (Fin n) K} (h : IsUpperUnitriangular₁₀ y) {a b : Fin n} (l : b < a) : y.val a b = 0 := by rw [h a b l.le, ite_eq_right l.ne']
 theorem IsUpperUnitriangular₁₀.diag_eq_one₂ {y : GL (Fin n) K} (h : IsUpperUnitriangular₁₀ y) (a : Fin n) : y.val a a = 1 := by rw [h a a le_rfl, ite_eq_left rfl]
 theorem unipotent_one₆ : IsUpperUnitriangular₁₀ (1 : GL (Fin n) K) := fun a b _ => by simp [one_apply]
-theorem superdiagonalSum_one₉ : sp (1 : GL (Fin n) K) = 0 := by
-  refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => ?_
-  split_ifs with h
-  · rw [Units.val_one, one_apply_ne]; rintro rfl; omega
-  · rfl
 theorem tri_mul {y : GL (Fin n) K} (h : IsUpperUnitriangular₁₀ y) {z : Matrix (Fin n) (Fin n) K} (hz : ∀ a b, b < a → z a b = 0) {a b : Fin n} (l : b ≤ a) : (y.val * z) a b = z a b := by
   rw [mul_apply, Finset.sum_eq_single a (fun c _ e => ?_) (by simp), h.diag_eq_one₂, one_mul]
   rcases lt_or_gt_of_ne e with k | k

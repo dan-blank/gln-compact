@@ -23,7 +23,6 @@ def IsComplexPlaceIdentification (ι : GL (Fin n) ℂ ≃ₜ* GL (Fin n) (mixedE
   ∀ (v : {w : InfinitePlace k // w.IsComplex}) (g : GL (Fin n) ℂ) (a b : Fin n), ((ι g).val a b).2 v = g.val a b
 end
 
-def InfinitePlaceStep : Prop := ∀ (k : Type) [Field k] [NumberField k], (∀ f : Form k, f.Bounds) → HalfIntegralAtInfinity k
 def St_space : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (f : Form k), (∀ (c : ℂ) w w', V f w → V f w' → V f (c • w + w')) ∧
   ∀ M, IsModulus₂ Set.univ M → IsClosed {w : AdelicBoundedContinuous k f.n | V f w ∧ Lev Set.univ M w} ∧
     ∀ α w, KernelsHeckeCharacters.Ker M α → V f w → V f (ConverseTheoremPreliminaries.cv α w) ∧ Lev Set.univ M (ConverseTheoremPreliminaries.cv α w)

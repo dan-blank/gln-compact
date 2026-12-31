@@ -141,24 +141,4 @@ end
 
 def AtGoodFields : Prop := ∀ (K : Type) [Field K] [NumberField K] (p : Nat.Primes) (t : K →+* PadicAlgCl p) v a (ε : Constants) (par : Map v t),
   GoodFieldModel.GoodField K → IsLocal a ε par → Corollaries a ε par
-def Transport : Prop := ∀ (K K' : Type) [Field K] [NumberField K] [Field K'] [NumberField K'] (p : Nat.Primes) (t : K →+* PadicAlgCl p) (t' : K' →+* PadicAlgCl p) v v' a a' (ε : Constants)
-  (par : Map v t) (par' : Map v' t') (e : kv v ≃+* kv v'), GoodFieldModel.GoodField K → IsLocal a ε par → IsLocal a' ε par' → Continuous e → (∃ h, SameCompletion (move h t) t' e) ∧
-    ∀ h, SameCompletion (move h t) t' e → (∀ g : LG p, g ∈ CompletionLanglandsSubgroup t ↔ (h, 1) * g * (h, 1)⁻¹ ∈ CompletionLanglandsSubgroup t') ∧
-      ∀ n (π : Irr v n) π' (g : CompletionLanglandsSubgroup t) (g' : CompletionLanglandsSubgroup t'), π.Along e π' → g'.1 = (h, 1) * g.1 * (h, 1)⁻¹ → par' π' g' = par π g
-def AreComponents (Y : RealIsobaricSum K) (σ : ∀ i, Irr v (Y.f i).n) : Prop := ∀ i, ∃ j, IsComponent (Y.f i) (σ i).ρ j
-def Transfers : Prop := ∀ (K E : Type) [Field K] [NumberField K] [Field E] [NumberField E] [Algebra K E] (p : Nat.Primes) (t : K →+* PadicAlgCl p) (t' : E →+* PadicAlgCl p) v w a a' (ε : Constants)
-  (par : Map v t) (par' : Map w t'), GoodFieldModel.GoodField K → GoodFieldModel.GoodField E → t'.comp (algebraMap K E) = t → IsLocal a ε par → IsLocal a' ε par' → CompletionLanglandsSubgroup t' ≤ CompletionLanglandsSubgroup t ∧
-    (∀ n (π : Irr v n) γ, π.Global γ → (∃ Y σ, Has Y (res E γ) ∧ AreComponents (v := w) Y σ) ∧ ∀ Y σ, Has Y (res E γ) → AreComponents Y σ →
-      ∀ (g : CompletionLanglandsSubgroup t) (g' : CompletionLanglandsSubgroup t'), g.1 = g'.1 → ∑ i, par' (σ i) g' = par π g) ∧
-    ((∀ w' : Pl E, w'.under (𝓞 K) = v → w' = w) → ∀ n (π : Irr w n) δ, π.Global δ → (∃ Y σ, Has Y (WhittakerExponentBound.ind E δ : Sys K) ∧ AreComponents (v := v) Y σ) ∧
-      ∀ Y σ, Has Y (WhittakerExponentBound.ind E δ : Sys K) → AreComponents Y σ → ∑ i, par (σ i) = Automorphic.ind (H := (CompletionLanglandsSubgroup t').subgroupOf (CompletionLanglandsSubgroup t)) fun g => par' π ⟨g.1.1, g.2⟩) ∧
-    ∀ (ι : kv v →+* PadicAlgCl p) (ι' : kv w →+* PadicAlgCl p) (u : Weil t) (u' : Weil t'), Continuous ι → Continuous ι' → ι.comp (algebraMap K (kv v)) = t → ι'.comp (algebraMap E (kv w)) = t' →
-      u.1 = u'.1 → ι (a u).val = ∏ᶠ c : Weil t ⧸ (Weil t').subgroupOf (Weil t), c.out.1 • ι' (a' u').val
-def EveryExtension : Prop := ∀ (p : Nat.Primes) (F F' : IntermediateField ℚ_[p] (PadicAlgCl p)), FiniteDimensional ℚ_[p] F' → F ≤ F' →
-  ∃ (K E : Type) (_ : Field K) (_ : NumberField K) (_ : Field E) (_ : NumberField E) (_ : Algebra K E) (v : Pl K) (w : Pl E) (ι : kv v →+* PadicAlgCl p) (ι' : kv w →+* PadicAlgCl p),
-    Topology.IsEmbedding ι ∧ Set.range ι = F ∧ Topology.IsEmbedding ι' ∧ Set.range ι' = F' ∧ GoodFieldModel.GoodField K ∧ GoodFieldModel.GoodField E ∧ (∀ w' : Pl E, w'.under (𝓞 K) = v ↔ w' = w) ∧
-    (ι'.comp (algebraMap E (kv w))).comp (algebraMap K E) = ι.comp (algebraMap K (kv v)) ∧ ∃ a a', ∃ (ε : Constants) (par : Map v (ι.comp (algebraMap K (kv v)))) (par' : Map w (ι'.comp (algebraMap E (kv w)))),
-      IsLocal a ε par ∧ IsLocal a' ε par'
-def LocalLanglandsCorollaries : Prop := EveryExtension ∧ AtGoodFields ∧ Transport ∧ Transfers
-
 end GeneralLinearForms.LocalBijection

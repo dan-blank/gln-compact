@@ -20,7 +20,8 @@ import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.Parameters.TwistBou
 import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.DirichletMeans.WeilExplicitFormula
 import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.Parameters.ConverseTheorem
 import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.Assembly.Automorphy
-import AutomorphicForms.UnramifiedPlaces.GaloisRepresentations.AlgebraicCuspForms
+import AutomorphicForms.UnramifiedPlaces.GaloisRepresentations.TensorPowerTrick
+import AutomorphicForms.UnramifiedPlaces.LocalGroups.LocalMapsConclusions
 
 namespace UnramifiedPlaces.PotentialAutomorphy
 open GeneralLinearForms
@@ -32,8 +33,5 @@ theorem automorphy (lat : Lattice) (rig : Rigid) (t : AdelicTransferComparison.T
   automorphy_of leaves lat rig conv s_one UnramifiedPlaces.pre (ramanujan' t) t
 
 theorem potential (lat : Lattice) (rig : Rigid) (t : AdelicTransferComparison.Transfers) : Descent.Potential := potential_of_automorphy potentialAutomorphy_of_weaklyAutomorphic (automorphy lat rig t)
-
-theorem existence (lat : Lattice) (rig : Rigid) (t : AdelicTransferComparison.Transfers) (F : Type) [Field F] [NumberField F] : ReciprocityAllWeights.GaloisAwayFromEll.AlgebraicFormsHaveRepresentations F :=
-  existence_of_automorphy t (automorphy lat rig t) F
 
 end UnramifiedPlaces.PotentialAutomorphy

@@ -27,10 +27,4 @@ def HasField : Prop := ∃ D : ℤ, D < 0 ∧ IsSquare (D : K) ∧ ∀ v : Pl K,
 def Galois : Prop := ∀ (K : Type) [Field K] [NumberField K] (ℓ : ℕ) [Fact ℓ.Prime], (∀ n : ℕ, ∃ s : LAdicRep K ℓ (n + 1), Irreducible s ∧ Arithmetic s) ∧
   ∀ (E : WeierstrassCurve K) [E.IsElliptic], ∃ r : LAdicRep K ℓ 2, IsTateModule E r ∧ HasTraces E r ∧ Arithmetic r ∧ (Irreducible r ∨ HasField E) ∧
     ∀ n : ℕ, ∃ s : LAdicRep K ℓ (n + 1), IsSym r s ∧ Arithmetic s ∧ (∀ j, PureOf j s n (symSys E n)) ∧ ∀ μ d, HasType E μ d → (Irreducible s ↔ Simple d n)
-structure Modular (K : Type) [Field K] [NumberField K] : Prop where
-  powers (E : WeierstrassCurve K) [E.IsElliptic] (n : ℕ) : ∃ Y : RealIsobaricSum K, Has Y (symSys E n) ∧ Y.rank = n + 1 ∧ (∀ τ, Y.HasIsobaricInfinitesimalCharacter τ (symExp n)) ∧ ∀ μ d, HasType E μ d →
-    (Y.r = 1 ↔ Simple d n) ∧ Whole (symSys E n) (∑ _τ : K →+* ℂ, symExp n) (if d ∣ n then {0} else 0)
-  cuspidal (E : WeierstrassCurve K) [E.IsElliptic] : HasTwoFields E ∨ ¬ HasField E → ∃ f : Form K, f.n = 2 ∧ (∀ τ, HasInfinitesimalCharacter τ f.φ {1 / 2, -(1 / 2)}) ∧
-    ∀ᶠ v in cofinite, ∃ a, Sat v f.φ a ∧ a.prod = 1 ∧ (√(q v) : ℂ) * a.sum = av E v
-  ranks (n : ℕ) : Nonempty (Sums K (n + 1) fun Y => Y.r = 1)
 end GeneralLinearForms.Reciprocity.Curve

@@ -112,7 +112,3 @@ end Pol
 theorem s_poles : St_poles := fun _ h => Pol.main fun K _ _ => (h.rules K).1
 
 end GeneralLinearForms.Twisted
-
-theorem GeneralLinearForms.Link.joinPoles_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : Twisted.JoinPoles := fun hI Q F hK hC hB t =>
-  (Local.s_model Local.s_usual Local.s_mean t fun K _ _ => have a := joinAll_of H hI Q F hK hC hB K; ⟨(a.2 t).1.1, (a.1 (t ℚ K).1 (t ℚ K).2).2⟩).elim fun M =>
-    Twisted.s_poles M (Twisted.liftingCondition M)

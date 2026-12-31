@@ -3,7 +3,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsBij
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.AdmissibleRepresentations.Basic
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsBijection.SlopesAndTwists
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsBijection.SlopeDecomposition
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.SolubleTowers
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
 open NumberField Filter Complex RamanujanSelberg Matrix

@@ -126,8 +126,6 @@ def IsCuspidalLevelRelationVector (M : (Ad k)ˣ) (R : Set (G k m →₀ ℂ)) (w
 def InF (M : (Ad k)ˣ) (R : Set (G k m →₀ ℂ)) (α : Pl k → Fin m → ℂ) (φ : G k m → ℂ) : Prop := Arcs.InClass α φ ∧ Lev Set.univ M φ ∧ ∀ μ ∈ R, act μ φ = 0
 
 variable (k)
-def St_total : Prop := ∀ m ≥ 1, ∀ (S : Finset (Pl k)) M (R : Set (G k m →₀ ℂ)) w, IsModulus₂ S M → Rels S R → IsCuspidalLevelRelationVector M R w → w ∈ (Submodule.span ℂ {w | ∃ (η : ℝ → ℂ) (α : _) (φ : _),
-  ContDiff ℝ ∞ η ∧ HasCompactSupport η ∧ InF M R α φ ∧ Spectral.Rep w fun g => η (lnd g) * φ g}).topologicalClosure
 def St_supA : Prop := ∀ n ≥ 1, ∀ m (h : n + 1 < m) (D : Data k n) ε κ (η : ℝ → ℂ), D.Kern h ε κ → ContDiff ℝ ∞ η → HasCompactSupport η →
   ∃ C > (0 : ℝ), ∀ x ≥ (0 : ℝ), ∀ α φ, Arcs.InClass α φ → D.Unr φ → Arcs.IsUniformlyBoundedBy φ 1 →
     Arcs.IsUniformlyBoundedBy (opD D.S (fun y => conj (near η x κ y)) φ) (C * Real.exp ((1 - m) / 2 * x)) ∧ Arcs.IsUniformlyBoundedBy (opS D.S (near η x κ) φ) (C * Real.exp ((1 - m) / 2 * x))

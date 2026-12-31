@@ -1,5 +1,27 @@
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.Completions
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.Conjunction.ConditionalTheorem
+import AutomorphicForms.GeneralLinear.Assembly.Theorems.RationalField
+import AutomorphicForms.GeneralLinear.Assembly.Lifts.Automorphy
+import AutomorphicForms.GeneralLinear.Assembly.Towers.DirichletMeans
+import AutomorphicForms.GeneralLinear.Assembly.Towers.DegreeOnePlaces
+import AutomorphicForms.GeneralLinear.Assembly.Towers.IdeleClassCharacters
+import AutomorphicForms.GeneralLinear.Assembly.Towers.CuspidalSums
+import AutomorphicForms.GeneralLinear.Assembly.Towers.InducedMeans
+import AutomorphicForms.GeneralLinear.Assembly.Towers.DistinctTwists
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Averaging
+import AutomorphicForms.GeneralLinear.Assembly.Towers.FundamentalUnits
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Family
+import AutomorphicForms.GeneralLinear.Assembly.Towers.PowerSums
+import AutomorphicForms.GeneralLinear.Assembly.Towers.GaloisConjugates
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Adjoint
+import AutomorphicForms.GeneralLinear.Assembly.Towers.AbelMeans
+import AutomorphicForms.GeneralLinear.Assembly.Towers.SplitPlaces
+import AutomorphicForms.GeneralLinear.Assembly.Towers.RationalRepresentations
+import AutomorphicForms.GeneralLinear.Assembly.Towers.RootProducts
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Eigenforms
+import AutomorphicForms.GeneralLinear.Assembly.Towers.GaussianField
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Conclusion
+import AutomorphicForms.GeneralLinear.Assembly.Towers.WeakTransfers
+import AutomorphicForms.GeneralLinear.NumberFields.Assembly.Frames.BaseChangeFrame
 
 open NumberField Filter Complex RamanujanSelberg Topology
 open scoped Classical
@@ -108,15 +130,5 @@ theorem standard : Standard K := by
 theorem grandOver (l : Lifts K) : LiftsAndGrandRiemann K := ⟨l, grand F ev c1 l, standard F ev c1⟩
 
 end G
-
-open LanglandsGroupStatements GeneralLinearForms.Main.Top in
-theorem grandRiemannOfPremises_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : GrandRiemannOfPremises := fun hI Q F hK hC hB hR => by
-  obtain ⟨X⟩ := nonempty_frame hK hR ((H hI).2 Q F hK hC hB)
-  obtain ⟨t1, t2, t3⟩ := joinTower_of H hI Q F hK hC hB hR
-  obtain ⟨l0, l1, l2, l3⟩ := joinLift_of H hI Q F hK hC hB hR
-  refine ⟨G.grandOver X (rationalFieldConclusion_holds X).2.1 (s_ExactTransfers_St_c16 ℚ ℚ (Proofs₂.ExactTransfers_ends.wi satake_uniqueness (s_SphericalVectors_St_hI1 ℚ ℚ (Module.finrank_self ℚ)))).1 l0,
-    G.grandOver X t1.1 t1.2.2.1 l1, fun K _ _ _ i b => G.grandOver X (t2 K i b).1 (t2 K i b).2.2.1 (l2 K i b), fun p K _ _ => ⟨fun t => G.standard X (t3 p K t).1.1 (t3 p K t).1.2.2.1, fun s => ?_⟩⟩
-  have t := (t3 p K fun _ h0 h => h ℚ K s h0).1
-  exact G.grandOver X t.1 t.2.2.1 (l3 p K s)
 
 end GeneralLinearForms.Link

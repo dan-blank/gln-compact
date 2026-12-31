@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.Poles.Lemmas
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.Poles.LabelledModel
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.AsaiLifts.Main
 
 open NumberField Filter RamanujanSelberg Matrix Complex
 open ModelCorollaries.Statement (Rep HasSharpMean Corresponds InHalfPlane fixed mat)

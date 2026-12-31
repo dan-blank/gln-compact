@@ -31,9 +31,4 @@ theorem ExactLifts.functor (h : ExactLifts k) {Φ : Multiset ℂ → Multiset �
     ← roots_multiset_prod_X_sub_C (Finset.univ.val.map y), Multiset.map_map]
   rfl
 
-theorem ExactLifts.powers (h : ExactLifts k) (f : Form k) (hf : Eigen f) (m : ℕ) :
-    (∃ Y : RealIsobaricSum k, Y.Unitary ∧ ∀ v a, Sat v f.φ a → Y.HasIsobaricSatakeParameters v (LanglandsGroupTheory.Statement.exterior m a)) ∧
-    ∃ Y : RealIsobaricSum k, Y.Unitary ∧ ∀ v a, Sat v f.φ a → Y.HasIsobaricSatakeParameters v (LanglandsGroupTheory.Statement.symmetric m a) :=
-  ⟨h.functor (LanglandsGroupTheory.Forms.isFunctor_exterior m) f hf, h.functor (LanglandsGroupTheory.Forms.isFunctor_symmetric m) f hf⟩
-
 end GeneralLinearForms.Link

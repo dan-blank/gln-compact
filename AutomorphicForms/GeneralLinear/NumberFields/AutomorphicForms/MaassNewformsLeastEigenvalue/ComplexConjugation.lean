@@ -85,53 +85,7 @@ theorem classical {𝔠 β w} (h : Full F 𝔠 β w) (a : IsArtin r 𝔠 β) : I
   obtain ⟨rfl, rfl⟩ := X.of_full h
   exact ⟨a, (isArtin_iff fun p => ⟨by rw [X.fac p], X.beta_eq_at_placeOfPrime p⟩).1 a⟩
 
-theorem trace_conj (h7 : St_shift) (t : AdelicTransferComparison.Transfers) (hm : 0 < m) (l0 : X.l = Multiset.replicate (m + 1) 0) (a : IsArtin r X.𝔠 X.b) :
-    ClassicalNewforms.AtInfinity r (X.L.map fun x => (-1 : ℂ) ^ x.1).sum := fun τ σ hσ => by
-  obtain ⟨⟨-, -, an, R, A, pa⟩, -⟩ := all_number_fields_of_transfers t
-  obtain ⟨u, P, hu⟩ := Artin.exists_unitary r
-  obtain ⟨Y, γ, T, hY, -, s, -, c, -, ⟨b, -⟩, -⟩ := pa.strongArtin ℚ E _ u
-  obtain ⟨wa, x⟩ := (an.systems ℚ).sat Y γ hY
-  obtain ⟨-, e⟩ := Artin.has t X.full.choose_spec (γ := γ) ((hY.2.and (roots_ae a)).mono fun v k => (x v _ ((s v _).2 fun Q hQ g =>
-    ⟨fun y => by rw [(k.2 Q hQ g).1 y, map_one], fun y => by
-      rw [hu, Units.val_mul, charpoly_mul_comm, ← Units.val_mul, inv_mul_cancel_left, (k.2 Q hQ g).2 y]⟩)).symm.trans (x v _ k.1))
-  obtain ⟨μ, sh, h2, T, N, ε, Λ, h3, h4, h5, h6, -, h8⟩ := (pa.parameters.2.2 ℚ).1.gamma γ wa
-  rw [e] at b h8
-  have ro := full_roots X.full.choose_spec
-  have z : ∀ z ∈ X.l, z = 0 := fun z hz => Multiset.eq_of_mem_replicate (l0 ▸ hz)
-  rw [h7 t m F X hm (fun y hy => by simp [z y hy]) μ N ε
-    ⟨⟨m + 1, fun v => ⟨(ro v).2.1, fun z hz => ⟨fun x => (ro v).1 (x ▸ hz), b v z hz⟩⟩⟩, h2, h3, h4, T, Λ, h5, h6, fun s hs => h8 s (by linarith)⟩,
-    Multiset.map_congr rfl fun y hy => by rw [z _ (Multiset.mem_map_of_mem _ hy), add_zero],
-    Finset.sum_eq_single (τ.comp (algebraMap ℚ E)) (fun _ _ x => (x (tau_eq _ _)).elim) (by simp)] at sh
-  let j : RealWeilGroup := ⟨⟨⟨0, 0, 1, 0⟩, ⟨0, 0, -1, 0⟩, by ext <;> simp, by ext <;> simp⟩, .inr ⟨rfl, rfl⟩⟩
-  have o : Outer j := (Weil.outer_iff _).2 ⟨rfl, rfl⟩
-  have : A _ γ j = (u σ).val.trace := c.2 τ j σ fun y => by rw [ac, ite_eq_left o, hσ]
-  rw [sh.unique (hasShifts _), hu, Units.val_mul, Units.val_mul, trace_units_conj] at this
-  simpa only [ite_eq_left o] using this.symm
 end Conj
 open Conj
-
-theorem s_conj (h6 : St_one) (h7 : St_shift) (h11 : St_sum) (h12 : St_lap) (h14 : St_artin) : St_conj := fun t => by
-  refine ⟨fun m hm => ?_, fun m F X hm l0 E _ _ _ r => trace_conj X h7 t hm l0⟩
-  have := s_Ra_adelesLocallyCompact ℚ
-  have Z := (h14 t ℚ m).1
-  refine ⟨fun N χ => Set.ext fun φ => or_congr_right ?_, fun x => ⟨fun h => ?_, fun ⟨E, _, _, _, r, irr, a, c⟩ => ?_⟩, fun E _ _ _ r e irr c => ?_⟩
-  · rw [(h12 t).2 m hm, IsMaassCuspFormGammaZero, and_iff_right hm]
-  · obtain ⟨F, X, ⟨-, l0, -, f, β, p⟩, i⟩ := (h11.2 m hm _ x).1 h
-    obtain ⟨E, _, _, al, _, r, irr, _, _, _, fu, a⟩ := Z.toArtin F i
-    obtain rfl : al = DivisionRing.toRatAlgebra := Subsingleton.elim ..
-    have c := trace_conj X h7 t hm l0 (classical X fu a).1
-    rw [(sum_iff x.le _).2 (X.parity.1 p), X.length] at c
-    exact ⟨E, _, ‹_›, ‹_›, r, irr, f ▸ β ▸ (classical X fu a).2, c⟩
-  all_goals
-    obtain ⟨F, i, _, _, _, fu, a'⟩ := Z.ofArtin E r irr
-    obtain ⟨X⟩ := setup F
-    obtain ⟨a₁, a₂⟩ := classical X fu a'
-  · have l0 := (X.inf_eq (same_refl F) (i X.τ)).symm
-    have p := X.parity.2 ((sum_iff x.le _).1 (X.length ▸ atInfinity_eq (trace_conj X h7 t hm l0 a₁) c))
-    have e (p : ℕ) (hp : p.Prime) := isArtin_eq a₂ a ⟨p, hp⟩
-    refine (h11.2 m hm _ x).2 F X ⟨((h6.2 m F X hm).2 _ p).1 fun z hz => by simp [Multiset.eq_of_mem_replicate (l0 ▸ hz)], l0, by simp,
-      Nat.eq_of_factorization_eq X.names.1.ne' x.pos.ne' fun p => ?_, funext fun p => ?_, p⟩ <;> by_cases hp : p.Prime
-    exacts [Nat.cast_injective (e p hp).1, by simp [Nat.factorization_eq_zero_of_not_prime _ hp], (e p hp).2, by rw [X.names.2.1 p hp, x.off p hp]]
-  · exact ⟨⟨X.f, e % 2, X.β, X.names.1, by omega, X.names.2.1⟩, a₂, by rwa [← neg_one_pow_eq_pow_mod_two, Nat.cast_succ]⟩
 
 end GeneralLinearForms.Least

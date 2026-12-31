@@ -1,6 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorrespondence.FromSolubleFields
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SolubleFields.Theorem
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SolubleFields.SolubleGaloisClosure
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Theorem
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
 open RamanujanSelberg
@@ -17,8 +17,6 @@ theorem local_langlands_premises [Footing] : LocalLanglandsPremises := fun K _ _
   have ⟨R, _, _, h⟩ := Soluble.finalOf.1.2
   ⟨adl, Main.Top.adelic_analysis_aux_one K, fun v => ⟨Proofs₂.RecurrencesAndSeparation_Lib_loc.unif_ex v, GodementJacquetLocalFactors.RankinSelbergComponentFactors.standard v⟩,
     fun g => ⟨⟨R, (h K g).1.parameters.1⟩, (h K g).1.places⟩, fun N _ _ _ g s => Soluble.finalOf.2.2 K ⟨N, _, ‹_›, ‹_›, g, s⟩⟩
-
-theorem premisesMet : LocalLanglandsPremises := @local_langlands_premises Footing.free
 
 theorem allOf [Footing] : AllLocalFields ∧ LocalLanglandsPremises ∧ Result ∧ EveryField ∧ Deligne.EndClass ∧ Deligne.EndConstants ∧ Correspondence ∧ Uniqueness :=
   ⟨allLocalFields_of fun K N _ _ _ _ _ => (local_langlands_premises K).2.2.2.2 N, local_langlands_premises, finalOf⟩

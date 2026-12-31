@@ -56,18 +56,9 @@ structure Dat (y : ChamberGroup n) where
   hT : ∀ η, y.Dom η → ∃ P P' : y.R0, y.tr (tm η) = P - P' ∧ 0 ≤ b.repr (ι P) ∧ 0 ≤ b.repr (ι P') ∧ ∀ ν, P.1.coeff ν ≠ 0 ∨ P'.1.coeff ν ≠ 0 → ∀ j, y.l j ν ≤ y.l j η
   gen : ∀ u, ∃ P : y.R0, 0 ≤ b.repr (ι P) ∧ b.repr (ι P) u ≠ 0
 attribute [instance] Dat.cr
-def Out (y : ChamberGroup n) (ε : y.R0 → ℤ) : Prop := ∃ (h : WeightLaurentPolynomials n) (V : Subgroup y.W), h ≠ 0 ∧ (∀ w ∈ V, y.act w (h * bar h) = h * bar h) ∧
-  (∀ η, ∃ g : WeightLaurentPolynomials n, algebraMap _ (FractionRing (WeightLaurentPolynomials n)) g = ∑ w : V, algebraMap _ _ (y.act w (tm η)) / algebraMap _ _ (y.act w (bar h))) ∧
-  ∀ f : y.R0, Nat.card V * ε f = (h * bar h * f.1).coeff 0
 namespace Dat
 variable {y : ChamberGroup n} (d : Dat y)
 def ε (v : d.A) : ℤ := d.b.repr v d.o
 def m (η : WeightLattice n) : d.A := d.ι (y.tr (tm η))
-def IsChamberCharacterMap (G : d.A →+ WeightLaurentPolynomials n) : Prop := ∀ v η, (G v).coeff η = d.ε (v * d.s (d.m η))
-def SpansOverInvariantFractions (B : Finset d.E) : Prop := d.o ∈ B ∧ ∀ v, ∃ (D : y.R0) (r : d.E → y.R0), D ≠ 0 ∧ d.ι D * v = ∑ u ∈ B, d.ι (r u) * d.b u
-def IsClosedBlockSet (G : d.A →+ WeightLaurentPolynomials n) (B : Finset d.E) : Prop := ∃ C : ℕ, ∀ u, ∀ e ∈ B, ∀ e' ∈ B, ∀ η η', y.Dom η → y.Dom η' →
-  (G (d.b u * d.s (d.b e))).coeff η ≠ 0 → (G (d.b u * d.s (d.b e'))).coeff η' ≠ 0 → ∀ i, |η i - η' i| ≤ C
-def IsOrthonormalOnChamber (io : WeightLattice n → d.A) : Prop := ∀ η, y.Dom η → (∃ u, io η = d.b u ∨ io η = -d.b u) ∧ ∀ η', y.Dom η' → η ≠ η' → d.ε (io η * d.s (io η')) = 0
-def IsChamberSection (J : WeightLaurentPolynomials n →+ d.A) (h : WeightLaurentPolynomials n) : Prop := (∀ (r : y.R0) f, J (r.1 * f) = d.ι r * J f) ∧ d.IsOrthonormalOnChamber (fun η => J (tm η)) ∧ ∀ f, d.ε (J f) = (h * f).coeff 0
 end Dat
 end UnramifiedPlaces.ChamberAlternants

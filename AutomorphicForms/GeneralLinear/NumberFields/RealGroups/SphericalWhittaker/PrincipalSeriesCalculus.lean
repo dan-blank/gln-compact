@@ -17,7 +17,6 @@ theorem ext (hf : f ∈ NormalisedPrincipalSeries L) (hf' : f' ∈ NormalisedPri
   rw [hf.2 y t x hy, hf'.2 y t x hy, h x hu]
 
 theorem orthogonal_mul₂ {x y : GL (Fin n) ℝ} (hx : IsUnitaryGL x) (hy : IsUnitaryGL y) : IsUnitaryGL (x * y) := ((s_JacquetFunctionals_St_k2 ℝ n).2.1 x y hx hy).2.2
-theorem orthogonal_inv {x : GL (Fin n) ℝ} (hx : IsUnitaryGL x) : IsUnitaryGL x⁻¹ := ((s_JacquetFunctionals_St_k2 ℝ n).2.1 x x hx hx).2.1
 theorem inv_val {x : GL (Fin n) ℝ} (hx : IsUnitaryGL x) : x⁻¹.val = x.valᵀ := by
   rw [Matrix.coe_units_inv]; exact inv_eq_right_inv (by simpa [IsUnitaryGL] using hx)
 theorem realDiagonalUnit_one : (dg 1 : GL (Fin n) ℝ) = 1 := Units.ext (by simp [dg])

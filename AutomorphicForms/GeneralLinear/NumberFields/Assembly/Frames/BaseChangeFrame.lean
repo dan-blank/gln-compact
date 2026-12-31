@@ -65,36 +65,4 @@ def level (hA : LanglandsGroupTheory.IsAbsolute N) (Λ : LanglandsGroupTheory.La
     (FormsAsCovers.Close.exists_frobenius Λ).choose_spec.tendsto_re (χ := fun g => (σ g).val.trace)
       ⟨toUnitaryRep (Z := FormsAsCovers.Close.flow Λ) σ hr, ⟨⟨⟨0, hσ.1⟩⟩, hσ.2⟩, rfl⟩ h1 hu hc
 
-def frame2 {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hR : Realised Q)
-    (hB : FormsAsCovers.Statement.BaseChange GaussianRationalField) (hC : ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n ℚ, FormsAsCovers.Statement.IsCover f)
-    (hG : ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n GaussianRationalField, FormsAsCovers.Statement.IsCover f)
-    (hE : LanglandsGroupTheory.Equipped L) (hA : LanglandsGroupTheory.IsAbsolute N) (Λ : ∀ (E : Type) [Field E] [NumberField E], LanglandsGroupTheory.Labels N E)
-    {ι : QuaternionForms.WeilReal →ₜ* Z.carrier} {Fr : Nat.Primes → Z.carrier} (hFr : ∀ p, LanglandsGroupTheory.IsFrobenius N p (Fr p)) (hc : FiniteCoverTheory.Completes ι Fr) : Frame2 where
-  toFrame := frame hK hR hC hE hA (Λ ℚ) hFr hc
-  RepK := fun _ _ _ => LanglandsGroupTheory.Represents Θ
-  rep_rat := fun _ => Iff.rfl
-  level := fun E _ _ => level hA (Λ E)
-  congrK := fun _ _ _ _ _ a e => a.congr e
-  addK := fun _ _ _ _ _ a b => a.add b
-  tensorK := fun _ _ _ _ _ a b => a.tensor b
-  dualK := fun _ _ _ _ a => a.dual
-  induce := fun _ _ _ _ _ a h => a.induce (h.mono fun _ h w hw =>
-    let ⟨h0, h1⟩ := h w (Maass.Legs.mem_primesAbove.1 hw); ⟨h0, h1 _ fun _ => Maass.Legs.mem_primesAbove⟩)
-  restrict := fun E _ _ _ _ a h => a.restrict (Λ E) (h.mono fun _ h w hw v hv =>
-    h w (Maass.Legs.mem_primesAbove.1 hw) v (Maass.Legs.mem_primesAbove.1 hv))
-  character := fun _ _ _ χ => hE.character Θ ⟨χ, rfl⟩
-  gauss := fun n hn f =>
-    let ⟨ρ, h, _⟩ := (hG n hn (toReleaseK f) L Θ Z N hE hA).2 (Λ GaussianRationalField); ⟨Z, N, Λ GaussianRationalField, n, ρ, h.mono fun _ h => h.2⟩
-  base := baseChange hB
-
-theorem nonempty_frame2 {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hR : Realised Q)
-    (hB : FormsAsCovers.Statement.BaseChange GaussianRationalField) (hC : ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n ℚ, FormsAsCovers.Statement.IsCover f)
-    (hG : ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n GaussianRationalField, FormsAsCovers.Statement.IsCover f) : Nonempty Frame2 := by
-  obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.Main.equipped_exists
-  obtain ⟨Z, N, hA⟩ := (LanglandsGroupTheory.Main.theorem4 L Θ).2
-  obtain ⟨ι, hι⟩ := FiniteCoverTheory.Main.setting.infinite N hE
-  have Λ (E : Type) [Field E] [NumberField E] : LanglandsGroupTheory.Labels N E := (FiniteCoverTheory.Main.setting.labels hE hA hι E).1.some
-  obtain ⟨Fr, hFr, hc⟩ := hι
-  exact ⟨frame2 hK hR hB hC hG hE hA Λ hFr hc⟩
-
 end GeneralLinearForms.Link

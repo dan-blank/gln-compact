@@ -24,18 +24,7 @@ theorem norm_power (n : ℕ) (A : GLv v m → ℂ) (s : ℂ) (g) : ‖power n A 
   rw [power, norm_mul, norm_exp, re_mul_ofReal]; simp
 theorem power_real (n : ℕ) (a : GLv v m → ℝ) (σ : ℝ) : power n (fun g => a g) σ = fun g => ((a g * Real.exp ((σ - (n - m) / 2) * Real.log ‖g.val.det‖) : ℝ) : ℂ) := funext fun g => by simp [power]
 theorem summable (h : Converges L.μ L.ϖ n A) (hs : 0 < s.re) : Summable fun l => ‖cell L.μ L.ϖ (power n A s) l‖ := (h s hs).norm.of_nonneg_of_le (fun _ => norm_nonneg _) (norm_cell_le L _)
-theorem converges_of_le (hB : Continuous B) (h : Converges L.μ L.ϖ n B) (le : ∀ g, ‖A g‖ ≤ ‖B g‖) : Converges L.μ L.ϖ n A := fun s hs => (h s hs).norm.of_norm_bounded
-  (cell_mono L (continuous_power n hB s).norm fun g => by rw [norm_real, norm_norm, norm_power, norm_power]; gcongr; exact le g)
 theorem converges_congr (h : Converges L.μ L.ϖ n B) (e : ∀ g, ‖A g‖ = ‖B g‖) : Converges L.μ L.ϖ n A := fun s hs => by simpa only [norm_power, e] using h s hs
-theorem converges_smul (z : ℂ) (h : Converges L.μ L.ϖ n A) : Converges L.μ L.ϖ n fun g => z * A g := fun s hs => by
-  simpa only [norm_power, norm_mul, ← cell_smul, mul_assoc, ofReal_mul] using (h s hs).mul_left (‖z‖ : ℂ)
-theorem converges_add (hA : Continuous A) (hB : Continuous B) (h : Converges L.μ L.ϖ n A) (h' : Converges L.μ L.ϖ n B) : Converges L.μ L.ϖ n (A + B) := fun s hs => by
-  have c := (continuous_power n hA s).norm
-  have c' := (continuous_power n hB s).norm
-  refine ((h s hs).add (h' s hs)).norm.of_norm_bounded fun l => ?_
-  rw [← cell_add L (continuous_ofReal.comp' c) (continuous_ofReal.comp' c')]
-  refine (cell_mono L (c.add c') (fun g => ?_) l).trans_eq (by congr 2; funext g; simp)
-  rw [norm_real, norm_norm, power, Pi.add_apply, add_mul]; exact norm_add_le _ _
 theorem smul (z : ℂ) (A : GLv v m → ℂ) (s : ℂ) : zeta L.μ L.ϖ n (fun g => z * A g) s = z * zeta L.μ L.ϖ n A s := by
   simp only [zeta, ← tsum_mul_left, ← cell_smul]; congr; funext l; congr; funext g; simp only [power, mul_assoc]
 theorem add (hA : Continuous A) (hB : Continuous B) (h : Converges L.μ L.ϖ n A) (h' : Converges L.μ L.ϖ n B) (hs : 0 < s.re) :
@@ -79,20 +68,6 @@ theorem value_le_cell (ht : t ≠ 0) : ∃ r > (0 : ℝ), ∀ a : GLv v m → �
   simp only [Subgroup.coe_mul, ← mul_assoc]
   refine le_trans (le_of_eq ?_) (setIntegral_le_integral (s := {κ | κ.1 ∈ congr v m t}) (Cell.int P c _) (.of_forall fun _ => h0 _))
   rw [setIntegral_congr_fun op.measurableSet fun κ hκ => ofReal_injective (smoothOfLevel_iff.1 ha _ hκ _), setIntegral_const]; rfl
-theorem move (hA : SmN v A) (h : Converges L.μ L.ϖ n A) (y : GLv v m) : SmN v (fun g => A (g * y)) ∧ Converges L.μ L.ϖ n (fun g => A (g * y)) ∧ ∀ s : ℂ, 0 < s.re →
-    exp ((s - (n - m) / 2) * Real.log ‖y.val.det‖) * zeta L.μ L.ϖ n (fun g => A (g * y)) s = zeta L.μ L.ϖ n A s := by
-  have d : ∀ h : GLv v m, ‖h.val.det‖ ≠ 0 := fun h => norm_ne_zero_iff.2 (GeneralLinearGroup.det h).ne_zero
-  have e (s : ℂ) g : power n A s (g * y) = exp ((s - (n - m) / 2) * Real.log ‖y.val.det‖) * power n (fun g => A (g * y)) s g := by
-    simp only [power, Units.val_mul, det_mul, norm_mul, Real.log_mul (d g) (d y), ofReal_add, mul_add, exp_add]; ring
-  refine ⟨⟨fun u g hu => by simp only [mul_assoc, hA.1 u _ hu], ?_⟩, fun s hs => ?_, fun s hs => ?_⟩
-  · obtain ⟨t, t0, ht⟩ := hA.2
-    obtain ⟨t', t1, H⟩ := exists_smoothOfLevel_act (Finsupp.single y 1) t0
-    exact ⟨t', t1, by simpa only [IsCongruenceRightInvariant, act_single, one_mul] using H A ht⟩
-  · obtain ⟨u, t, t0, ht⟩ := smoothUnipotentInvariant_power n hA s
-    have := (s_invariant K v L m (fun g => (‖power n A s g‖ : ℂ)) y ⟨fun x g hx => by simp only [u x g hx], t, t0, fun κ a b g => by simp only [ht κ a b g]⟩ (by simpa using h s hs)).summable
-    simp only [e, norm_mul, ofReal_mul, funext (cell_smul L _ _)] at this
-    exact (summable_mul_left_iff (by simp)).1 this
-  · simp only [zeta, ← (s_invariant K v L m _ y (smoothUnipotentInvariant_power n hA s) (h s hs)).tsum_eq, e, cell_smul, tsum_mul_left]
 theorem twoRho_const_eq_zero (j : ℤ) : twoRhoPairing (fun _ : Fin m => j) = 0 := by
   rw [twoRhoPairing, ← Finset.sum_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Nat.cast_sum, Fin.sum_univ_eq_sum_range fun i => i]
   have := Finset.sum_range_id_mul_two m

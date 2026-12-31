@@ -44,29 +44,4 @@ theorem basedRingFarCase_holds : BasedRingFarCase := fun n D L R h => by
   simp only [← hk, ← Int.cast_sum] at this ⊢
   have : |(∑ w : L.W, k w (a - a ∘ w.1.symm)) - 1| < 1 := by exact_mod_cast this.trans_lt (half_lt_self one_pos)
   rw [sub_eq_zero.1 (Int.abs_lt_one_iff.1 this)]
-theorem core_of (lat : BasedRingLatticeStatement) (de : BasedRingDensityStatement) (om : BasedRingOmegaStatement) (rh : BasedRingRhoStatement) (lp : BasedRingSecondStatement) (wa : BasedRingWallCase) (fi : BasedRingFinitenessStatement) : BasedRingMainStatement := fun n D Φ gn hyp => by
-  obtain ⟨L⟩ := lat n _ Φ gn
-  have δ := de n _ L
-  have ω := om n D L δ
-  obtain ⟨R⟩ := rh n D L δ
-  have b1 : L.Big 1 := fun r g => (deep0.all (L.val.and (deep_chamber n g)) (Fintype.piFinset fun _ => Finset.Icc (-r : ℤ) r)).exists.imp fun z p a m => by
-    have := p (a - z) (Fintype.mem_piFinset.2 fun i => Finset.mem_Icc.2 (abs_le.1 (m i)))
-    rw [add_sub_cancel] at this; exact ⟨⟨_, .inl this.1⟩, this.2⟩
-  have bg : ∀ σ, L.Big σ := fun σ => by
-    cases n with
-    | zero => exact Subsingleton.elim 1 σ ▸ b1
-    | succ n => exact Submonoid.induction_of_closure_eq_top_right (Equiv.Perm.mclosure_swap_castSucc_succ n) σ b1 fun σ _ ⟨i, e⟩ q => e ▸ let ⟨g, t⟩ := lp _ D L R ω σ q; wa _ D L R ω σ g t _ _ (by simp)
-  obtain ⟨g, hg⟩ := basedRingFarCase_holds n D L R fun σ => lp _ D L R ω σ (bg σ)
-  have la : ∀ r, R.ρ (L.Ψ (r * D.s r)) = D.ip r r ↔ R.N1 r r ≤ 0 := fun r => by
-    have := R.pN.2 r; rw [R.N1_eq', ← D.basedInner_eq_trace] at this ⊢; exact ⟨fun _ => by linarith, fun _ => by linarith⟩
-  refine fi n D L R (hole n _ g hg fun a i ⟨r, p, q⟩ h => ?_) (hyp.imp_right fun h => (injective_iff_map_eq_zero _).2 fun r z => by_contra fun o => ?_)
-  · choose! t t1 t2 using h
-    refine ⟨D.x * r - ∑ k ∈ Finset.univ.erase i, t k, ?_, (la _).2 ?_⟩
-    · rw [map_sub, map_mul, p, L.jx, map_sum, Finset.sum_congr rfl fun k m => t1 k (Finset.ne_of_mem_erase m), ← Finset.add_sum_erase _ _ (Finset.mem_univ i), add_sub_cancel_right]
-    · have := R.pN.sum (s := Finset.univ.erase i) fun k m => (la _).1 (t2 k (Finset.ne_of_mem_erase m))
-      have := mul_le_mul_of_nonneg_left ((la _).1 q) (sq_nonneg (n : ℝ))
-      linarith [R.pN.sub (D.x * r) (∑ k ∈ Finset.univ.erase i, t k), R.N1_x r]
-  · obtain ⟨Φ', a, b⟩ := h r o
-    obtain ⟨w, e⟩ := L.all Φ' a
-    exact b (by rw [e, z, map_zero])
 end UnramifiedPlaces.BasedRingRigidity

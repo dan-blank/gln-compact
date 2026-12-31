@@ -102,16 +102,6 @@ theorem exists_prod {η : ℝ → ℂ} {α : Place E → Fin r → ℂ} {f : GA 
     rw [mem_boundedDeterminantSet_iff]; simpa using this
   · rw [detPos_mul, detPos_global, zero_add, (InClass.cusp hf).left]
 
-theorem prods_cusp {w : L2 r E} (hw : w ∈ prods r E) : w ∈ cusp r E := by
-  obtain ⟨η, α, f, hη, -, hf, hw⟩ := hw
-  refine hw.mem_cusp.2 fun j κ h0 hj hκ => ?_
-  rw [constant_conv (φ := fun g => η (detPos g) * f g) hκ ((hη.comp continuous_detPos).mul (InClass.cusp hf).continuous)]
-  have : constant j (fun g => η (detPos g) * f g) = fun _ => 0 := by
-    ext g
-    simp only [constant, detPos_mul, Spectral.detPos_unipotent, zero_add]
-    rw [integral_const_mul, (InClass.cusp hf).cuspidal j h0 hj, mul_zero]
-  rw [this]; simp [Bounded.conv]
-
 theorem prods_right {w : L2 r E} (hw : w ∈ prods r E) (x : GA r E) : right x w ∈ prods r E := by
   obtain ⟨η, α, f, hη, hc, hf, hw⟩ := hw
   refine ⟨fun t => η (t + detPos x), α, _, by fun_prop, hc.comp_homeomorph (Homeomorph.addRight (detPos x)), inClass_right hf x,

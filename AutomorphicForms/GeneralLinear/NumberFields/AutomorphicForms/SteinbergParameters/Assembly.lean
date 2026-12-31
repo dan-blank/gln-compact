@@ -102,26 +102,4 @@ theorem core (ab : St_abs) (iw : IwahoriCosetRulesAllPlaces k) (nu' : St_nu k) (
       have e1 : nu n S (finitePlaceEmbedding v x) = 1 := Prod.ext (nu_fst N (C.jF v x).1 fun v' hv' => (C.jF v x).2.2 v' fun e => hv' (e ▸ hv)) (nu_snd N fun v' hv' => (e v' hv').1)
       exact fx _ ((N.mem _).2 fun v' hv' => ⟨0, e v' hv'⟩) (by simp [e1])
 
-theorem glue (ab : St_abs) (iw : IwahoriCosetRulesAllPlaces k) (nu' : St_nu k) (mt : St_match k) (te : St_test k) (li : St_like k) (cl : St_cls k) (sg : St_sign k) (fo : St_form k)
-    (mo : St_model k) (loc : Arcs.St_local k) (tc : TrueCovers) : SteinbergFormsAreParameters k := by
-  intro hk n hn
-  have fin : ∀ x : 𝓞 k, x ≠ 0 → {v : Pl k | x ∈ v.asIdeal}.Finite := fun x hx =>
-    (Ideal.finite_factors (I := Ideal.span {x}) (by simpa using hx)).subset fun v hv => Ideal.dvd_span_singleton.2 hv
-  have bad := ((fin 2 two_ne_zero).union (eventually_cofinite.1 (RamanujanBound.Change.eventually_selfDual (E := k) one_ne_zero))).image fun v => Ideal.absNorm v.asIdeal
-  refine ((mo hk n hn).sdiff bad).mono ?_
-  rintro ℓ ⟨⟨hℓ, hq, ex⟩, nb⟩
-  refine ⟨hℓ, hq, fun α hα => ?_⟩
-  have fl := fin ℓ (Nat.cast_ne_zero.2 hℓ.ne_zero)
-  obtain ⟨D, _, _, ad, ⟨X⟩⟩ := ex fl.toFinset fun v => fl.mem_toFinset
-  have on := core ab iw nu' mt te li cl sg fo loc X ad (fun v => fl.mem_toFinset) ?_ (fun v hv => ?_) hα
-  · exact ⟨⟨_, on, .of_forall fun _ => rfl⟩, tc k _ on⟩
-  · obtain ⟨m, hm, le⟩ := Ideal.exists_le_maximal (Ideal.span {(ℓ : 𝓞 k)}) fun e => by
-      have := congrArg Ideal.absNorm e
-      rw [Ideal.absNorm_top, Ideal.absNorm_span_natCast, pow_eq_one_iff_of_nonneg (Nat.zero_le _) Module.finrank_pos.ne'] at this
-      exact hℓ.ne_one this
-    have mem := le (Ideal.mem_span_singleton_self _)
-    exact ⟨⟨m, hm.isPrime, fun e => hℓ.ne_zero (by simpa [e] using mem)⟩, fl.mem_toFinset.2 mem⟩
-  · have e : Ideal.absNorm v.asIdeal = ℓ := Nat.cast_injective (R := ℝ) (hq v (fl.mem_toFinset.1 hv))
-    exact ⟨fun h => nb ⟨v, .inl h, e⟩, by_contra fun h => nb ⟨v, .inr h, e⟩⟩
-
 end GeneralLinearForms.JacquetLanglandsSteinberg

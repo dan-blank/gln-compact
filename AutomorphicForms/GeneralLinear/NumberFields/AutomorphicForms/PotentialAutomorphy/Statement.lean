@@ -1,4 +1,6 @@
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.TransferStatement
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.TransfersStatement
+import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.ArtinType.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CompletedRiemannHypothesis.Statement
 import GaussianModel.FormsAsCovers.Correspondence.Main
 
 open NumberField IsDedekindDomain RamanujanSelberg
@@ -27,6 +29,4 @@ def ConclusionsOfTransfersAndPotential : Prop := AdelicTransferComparison.Transf
       EndsOver K ∧ LiftsAndGrandRiemann K ∧ ∀ (M : Type) [Field M] [NumberField M] [Algebra K M], C1 K M ∧ BaseChangeExists K M) ∧
     ((FiniteCoverTheory.Statement.Always fun _ N ι => ∀ Λ : LanglandsGroupTheory.Labels N K, InfinitePlacesLabelled Λ ι ∧ WeightsMatch Λ ι) ∧ LiftsAtInfinity K ∧ ArtinIrreducible K ∧ ArtinEverywhere K) ∧
     ExactLifts K ∧ CompletedRiemannHypothesisSystems K ∧ CompletedRiemannHypothesisForms K ∧ CompletedRiemannHypothesisPairs K ∧ CompletedRiemannHypothesisLifts K
-def PotentialOfImaginaryQuadratic : Prop := (∀ (k : Type) [Field k] [NumberField k] [AutomorphicGLn.Statement.IsImaginaryQuadratic k], ∃ F : AutomorphicGLn.Statement.Forms k, F.SatisfiesClassicalTheorems) → Potential
-
 end GeneralLinearForms.Descent

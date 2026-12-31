@@ -17,6 +17,4 @@ end
 
 theorem galois : Galois := galois_of leaves fun ℓ _ => s_restricts (base · ℓ)
 
-theorem modular : AdelicTransferComparison.Transfers → ∀ (K : Type) [Field K] [NumberField K], Modular K := fun t K _ _ => modular_of leaves t galois (formSide t) (s_pole K)
-
 end GeneralLinearForms.Reciprocity.Curve

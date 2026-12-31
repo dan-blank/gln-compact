@@ -65,47 +65,6 @@ theorem restrict_zero : (WeilGroup.measure p).restrict (S p 0) = ENNReal.ofReal 
   congr 2
   exact Measure.restrict_eq_self_of_ae_mem (ae_spread _)
 
-theorem restrict_ne {k : ℤ} (h : k ≠ 0) : (WeilGroup.measure p).restrict (S p k) = ENNReal.ofReal (Real.log (p : ℕ)) • m p k := by
-  have e : (spread (LocalRamificationGroup p) (Set.Ioi 1)).restrict (S p k) = 0 :=
-    Measure.restrict_eq_zero.2 (measure_mono_null (fun x hx h0 => h (hx.symm.trans h0)) (ae_iff.1 (ae_spread _)))
-  rw [WeilGroup.measure, Measure.restrict_smul, Measure.restrict_add]
-  congr 1
-  exact (congrArg _ e).trans (add_zero _)
-
-theorem map_m {s : ℝ} {x : LocalWeilGroupProdSphere p} (h : x ∈ LocalRamificationGroup p s) (k : ℤ) : (m p k).map (x * ·) = m p k := by
-  obtain ⟨h1, h2⟩ := deg_eq_zero_of_mem_localRamificationGroup h
-  have d : ∀ g : LocalWeilGroupProdSphere p, WeilGroup.deg (x * g).1 = WeilGroup.deg g.1 := fun g => by rw [Prod.fst_mul, deg_mul, h1, zero_add]
-  ext A hA
-  have hB := measurable_const_mul x hA
-  rw [Measure.map_apply (measurable_const_mul x) hA, m, Measure.restrict_apply hB, Measure.restrict_apply hA,
-    withDensity_apply _ (hB.inter (meas_S k)), withDensity_apply _ (hA.inter (meas_S k)), ← lintegral_indicator (hB.inter (meas_S k)),
-    ← lintegral_indicator (hA.inter (meas_S k)), ← lintegral_mul_left_eq_self ((A ∩ S p k).indicator dens) x]
-  congr 1; ext g
-  have : dens (x * g) = dens g := by simp only [dens, WeilGroup.weilToQuaternion, d, Prod.snd_mul, h2, one_mul]
-  have e : g ∈ (x * ·) ⁻¹' A ∩ S p k ↔ x * g ∈ A ∩ S p k := and_congr_right fun _ => (d g).congr_left.symm
-  by_cases t : x * g ∈ A ∩ S p k
-  · rw [Set.indicator_of_mem t, Set.indicator_of_mem (e.2 t), this]
-  · rw [Set.indicator_of_notMem t, Set.indicator_of_notMem (mt e.1 t)]
-
-theorem char_mul {G : Type} [Group G] [TopologicalSpace G] {n} {g : G → ℂ} (h : IsChar n g) {x : G} (hx : g x = g 1) (y : G) : g (x * y) = g y := by
-  rw [h.map_one] at hx
-  obtain ⟨ρ, -, e⟩ := Automorphic.isChar_iff.1 h
-  rw [← e, ← e, map_mul, FiniteCoverTheory.Join.eq_one_of_trace ((e x).trans hx), one_mul]
-
-theorem eq_one {e : LocalWeilGroupProdSphere p → ℂ} (h : IsChar 1 e) (k : Kills e (LocalRamificationGroup p 1)) (x : LocalWeilGroupProdSphere p) (hx : WeilGroup.deg x.1 = 0) : e x = 1 := by
-  have o : e 1 = 1 := by simpa using h.map_one
-  let f : Lie.S3 →* ℂ := ⟨⟨fun u => e (1, u), o⟩, fun u v => by rw [← h.map_mul]; simp⟩
-  have : f.toHomUnits x.2 = 1 := Abelianization.commutator_subset_ker _ (Lie.S3.perfect ▸ Subgroup.mem_top _)
-  have e2 : e (1, x.2) = 1 := congrArg Units.val this
-  have e1 : e (x.1, 1) = 1 := (k (x.1, 1) ⟨by rw [ram_start le_rfl]; exact mem_inertia.2 hx, rfl⟩).trans o
-  rw [show x = (x.1, 1) * (1, x.2) by simp, h.map_mul, e1, e2, one_mul]
-
-theorem integral_eq_zero {μ : Measure (LocalWeilGroupProdSphere p)} {x : LocalWeilGroupProdSphere p} (h : μ.map (x * ·) = μ) {F : LocalWeilGroupProdSphere p → ℂ} {c : ℂ} (hc : c ≠ 1)
-    (hF : ∀ y, F (x * y) = c * F y) : ∫ y, F y ∂μ = 0 := by
-  have := (measurableEmbedding_mulLeft x).integral_map (μ := μ) F
-  simp only [h, hF, integral_const_mul] at this
-  exact (mul_left_eq_self₀.1 this.symm).resolve_left hc
-
 theorem log_pos : 0 < Real.log (p : ℕ) := Real.log_pos (by exact_mod_cast p.2.one_lt)
 
 end GeneralLinearForms.Converse.Prime

@@ -30,25 +30,4 @@ def twist {Z : GaussianFoundations.Flow} {Γ : Subgroup Z} {m : ℕ} (s : ℂ) (
 
 end DeterminantTwistRemoval₂
 
-theorem determinantTwistRemoval_holds (k : Type) [Field k] [NumberField k] : DeterminantTwistRemoval k := by
-  intro un cov bi m hm
-  refine (cov bi m hm).mono ?_
-  rintro ℓ ⟨p, d, H⟩
-  refine ⟨p, d, fun α hα L _ _ Θ Z N hE hA Λ => ?_⟩
-  obtain ⟨s, hs, ht⟩ := un m (by omega) ℓ α hα
-  obtain ⟨ρ, ⟨m0, irr⟩, hρ⟩ := H _ ht L Θ Z N hE hA Λ
-  refine ⟨DeterminantTwistRemoval₂.twist s hs ρ, ⟨m0, fun M hM => irr M fun g => ?_⟩, hρ.mono fun v hv u hu => ?_⟩
-  · have h : Commute M (exp (s * Z.pos g) • (ρ g).val) := hM g
-    have := h.smul_right (exp (s * Z.pos g))⁻¹
-    rwa [inv_smul_smul₀ (exp_ne_zero _)] at this
-  · change (exp (s * Z.pos u) • (ρ u).val).charpoly.roots = _
-    rw [FiniteCoverTheory.Join.roots_smul, hv u hu, Multiset.map_map]
-    refine Multiset.map_congr rfl fun i _ => ?_
-    have n0 : (GaussianFoundations.Ideles.pnorm v : ℂ) ≠ 0 := by
-      have := NumberField.HeightOneSpectrum.one_lt_absNorm v
-      exact Nat.cast_ne_zero.2 (by unfold GaussianFoundations.Ideles.pnorm; omega)
-    change exp (s * Z.pos u) * (Arcs.placeNormNegPow v s * α v i) = α v i
-    rw [hu.pos, Arcs.placeNormNegPow, cpow_def_of_ne_zero n0, ← mul_assoc, ← exp_add, natCast_log]
-    simp [mul_comm]
-
 end GeneralLinearForms.Steinberg

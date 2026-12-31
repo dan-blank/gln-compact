@@ -63,6 +63,4 @@ def EndGlobal : Prop := AllFields ∧ (Main.Laplace ∧ ZeroCharacter ∧ LeastE
   ∀ (K : Type) [Field K] [NumberField K], GoodField K → GlobalAt K ∧ ParameterFreeClauses K
 def EndGood : Prop := EndGlobal ∧ ∃ (R : Family) (A : ArchFamily), (LeastEigenvalueAtLevel R A ∧ MaassAtLevel ∧ QuarterAtLevel R A) ∧
   ∀ (K : Type) [Field K] [NumberField K], GoodField K → LocalAt K R A ∧ AddedAt K
-def EndTowers : Prop := EndGood ∧ ∀ (K : Type) [Field K] [NumberField K], LanglandsGroupStatements.Tower K → GoodField K
-
 end GeneralLinearForms.Fields

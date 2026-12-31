@@ -1,5 +1,7 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.AllFieldsStatement
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.TransferStatement
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.TransfersStatement
+import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.ArtinType.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CompletedRiemannHypothesis.Statement
 import GaussianModel.Corollaries.Basic
 
 namespace GeneralLinearForms.Link
@@ -13,13 +15,5 @@ structure Corollaries (E : Type) [Field E] [NumberField E] : Prop where
       ∀ (k : ℕ) (π : Fin k → CuspFormAnyRank E) (M : Type) [Field M] [NumberField M] [Algebra E M] [IsGalois E M],
         (∃ φ : Λ.group →ₜ* LGroup π M, IsParameter φ) ∧ ∀ φ : Λ.group →ₜ* LGroup π M, IsParameter φ → Theorem51 φ ∧ Theorem53 φ
   claims : Equations E → Claims E
-
-def JoinCorollaries : Prop :=
-  FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-    FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → ∀ (K : Type) [Field K] [NumberField K],
-      WeakInduction ℚ K → WeakBaseChange ℚ K → Corollaries K
-
-def BestCorollaries : Prop := AdelicTransferComparison.Transfers → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-  FormsAsCovers.Statement.Complete Q → ∀ (K : Type) [Field K] [NumberField K], Corollaries K
 
 end GeneralLinearForms.Link

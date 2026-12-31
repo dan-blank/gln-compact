@@ -57,7 +57,6 @@ theorem absPow_ne_zero (s : ℂ) (z : (kv v)ˣ) : absPow s z ≠ 0 := exp_ne_zer
 theorem absPow_one (s : ℂ) : absPow s (1 : (kv v)ˣ) = 1 := by simp [absPow]
 theorem absPow_mul (s : ℂ) (z z' : (kv v)ˣ) : absPow s (z * z') = absPow s z * absPow s z' := by simp [absPow, Real.log_mul, mul_add, Complex.exp_add]
 def absHom (s : ℂ) : (kv v)ˣ →* ℂ := ⟨⟨absPow s, absPow_one s⟩, absPow_mul s⟩
-theorem absPow_inv (s : ℂ) (z : (kv v)ˣ) : absPow s z⁻¹ = (absPow s z)⁻¹ := map_inv (absHom s) z
 theorem absPow_pow (s : ℂ) (z : (kv v)ˣ) (j : ℕ) : absPow s (z ^ j) = absPow s z ^ j := map_pow (absHom s) z j
 theorem absPow_zero (z : (kv v)ˣ) : absPow 0 z = 1 := by simp [absPow]
 theorem absPow_add (s s' : ℂ) (z : (kv v)ˣ) : absPow (s + s') z = absPow s z * absPow s' z := by simp [absPow, add_mul, Complex.exp_add]
@@ -68,11 +67,8 @@ theorem norm_absPow (s : ℂ) (z : (kv v)ˣ) : ‖absPow s z‖ = ‖z.val‖ ^ 
 theorem absPow_unit (s : ℂ) {z : (kv v)ˣ} (h : ‖z.val‖ = 1) : absPow s z = 1 := by simp [absPow, h]
 theorem absPow_det_of_mem_maximalCompact (s : ℂ) (h : g ∈ KO v n) : absPow s (GeneralLinearGroup.det g) = 1 := absPow_unit s (mem_integralGL_iff_norm_det_eq_one.1 h).2
 theorem absPow_unif (h : Unif v ϖ) (s : ℂ) : absPow s ϖ = (q v : ℂ) ^ (-s) := by rw [cpow_def_of_ne_zero Cell.q0, absPow, norm_unif h, Real.log_inv, ← ofReal_log q_pos.le]; congr 1; push_cast; ring
-theorem continuous_absPow (z : (kv v)ˣ) : Continuous fun s => absPow s z := by unfold absPow; fun_prop
 theorem order_one : order v 1 = 0 := by simp [order]
 theorem order_mul {c c' : ℂ} (h : c ≠ 0) (h' : c' ≠ 0) : order v (c * c') = order v c + order v c' := by rw [order, norm_mul, Real.logb_mul (by simpa) (by simpa), neg_add]; rfl
-theorem order_pow (c : ℂ) (j : ℕ) : order v (c ^ j) = j * order v c := by simp [order, Real.logb_pow]
-theorem order_inv (c : ℂ) : order v c⁻¹ = -order v c := by simp [order]
 theorem order_absPow (h : Unif v ϖ) (s : ℂ) : order v (absPow s ϖ) = s.re := by
   rw [order, norm_absPow, norm_unif h, Real.inv_rpow q_pos.le, Real.logb_inv, neg_neg, Real.logb_rpow q_pos one_lt_q.ne']
 theorem norm_eq_order {c : ℂ} (h : c ≠ 0) : ‖c‖ = q v ^ (-order v c) := by rw [order, neg_neg, Real.rpow_logb q_pos one_lt_q.ne' (by simpa)]
@@ -81,7 +77,6 @@ theorem lt_order {c : ℂ} (h : c ≠ 0) {x : ℝ} : x < order v c ↔ ‖c‖ <
 theorem half_ne_zero : half v n k ≠ 0 := pow_ne_zero _ (ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 q_pos))
 theorem half_zero : half v n 0 = 1 := by simp [half]
 theorem half_of_le (h : n ≤ k) : half v n k = 1 := by simp [half, h]
-theorem half_sq : half v n k ^ 2 = (q v : ℂ) ^ (k * (n - k)) := by rw [half, ← pow_mul, mul_comm, pow_mul, ← ofReal_pow, Real.sq_sqrt q_pos.le]
 theorem norm_half (h : k ≤ n) : ‖half v n k‖ = q v ^ ((k : ℝ) * (n - k) / 2) := by
   rw [half, norm_pow, norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul q_pos.le]
   congr 1; push_cast [h]; ring
@@ -92,12 +87,10 @@ theorem diagonal_mem_triangular (t : Fin n → (kv v)ˣ) (f : Fin n → ℤ) : d
 theorem diagonal_mem_diagBlocks (t : Fin n → (kv v)ˣ) (k : ℕ) : dg t ∈ diagBlocks k := mem_diagBlocks.2 ⟨diagonal_mem_triangular t _, diagonal_mem_triangular t _⟩
 theorem dia_eq_diagonal_ite₂ (k : ℕ) (z : (kv v)ˣ) : (blockScalarDiagonal k z : GLv v n) = dg fun a => if a.val < k then z else 1 := Units.ext (congrArg diagonal (funext fun a => by beta_reduce; split_ifs <;> rfl))
 theorem partialScalar_mul (k : ℕ) (z z' : (kv v)ˣ) : (blockScalarDiagonal k (z * z') : GLv v n) = blockScalarDiagonal k z * blockScalarDiagonal k z' := by simp only [dia_eq_diagonal_ite₂, diag_mul_diag₂]; congr 1; ext a; simp only [Pi.mul_apply]; split_ifs <;> simp
-theorem partialScalar_one (k : ℕ) : (blockScalarDiagonal k 1 : GLv v n) = 1 := by simpa using partialScalar_mul (n := n) k (1 : (kv v)ˣ) 1
 theorem partialScalar_inv (k : ℕ) (z : (kv v)ˣ) : (blockScalarDiagonal k z⁻¹ : GLv v n) = (blockScalarDiagonal k z)⁻¹ := map_inv (MonoidHom.mk' _ (partialScalar_mul k)) z
 theorem partialScalar_pow (k : ℕ) (z : (kv v)ˣ) (j : ℕ) : (blockScalarDiagonal k (z ^ j) : GLv v n) = blockScalarDiagonal k z ^ j := map_pow (MonoidHom.mk' _ (partialScalar_mul k)) z j
 theorem partialScalar_zpow (k : ℕ) (z : (kv v)ˣ) (j : ℤ) : (blockScalarDiagonal k (z ^ j) : GLv v n) = blockScalarDiagonal k z ^ j := map_zpow (MonoidHom.mk' _ (partialScalar_mul k)) z j
 theorem partialScalar_zero (z : (kv v)ˣ) : (blockScalarDiagonal 0 z : GLv v n) = 1 := Units.ext (by simp [blockScalarDiagonal])
-theorem dia_eq_dia_of_le (h : n ≤ k) (z : (kv v)ˣ) : (blockScalarDiagonal k z : GLv v n) = blockScalarDiagonal n z := by simp [dia_eq_diagonal_ite₂, fun a : Fin n => a.2.trans_le h]
 theorem det_partialScalar (h : k ≤ n) (z : (kv v)ˣ) : GeneralLinearGroup.det (blockScalarDiagonal k z : GLv v n) = z ^ k := Units.ext (by simp [blockScalarDiagonal, Finset.prod_ite, Fin.card_filter_val_lt, h])
 theorem dia_mem_diagBlocks_all (k k' : ℕ) (z : (kv v)ˣ) : (blockScalarDiagonal k z : GLv v n) ∈ diagBlocks k' := dia_eq_diagonal_ite₂ (n := n) k z ▸ diagonal_mem_diagBlocks _ k'
 theorem partialScalar_mem_maximalCompact (k : ℕ) {z : (kv v)ˣ} (h : ‖z.val‖ = 1) : (blockScalarDiagonal k z : GLv v n) ∈ KO v n := dia_eq_diagonal_ite₂ (n := n) k z ▸ Cell.diagonal_mem_KO fun a => by split_ifs <;> simp [h]
@@ -164,9 +157,6 @@ theorem antitone_induction {P : (Fin n → ℤ) → Prop} (base : ∀ j, P fun _
   refine (Finset.univ.induction_on (motive := fun s => Antitone ((fun _ => l (Fin.last n)) + ∑ i ∈ s, step (n + 1) (i.val + 1) (d i)) ∧ P (_ + ∑ i ∈ s, step (n + 1) (i.val + 1) (d i))) ?_ fun i s hi H => ?_).2
   · simpa using ⟨antitone_const, base _⟩
   · rw [Finset.sum_insert hi, add_left_comm]; exact one _ (by omega) (by omega) _ _ H
-theorem twoRho_nonneg (h : Antitone l) : 0 ≤ twoRhoPairing l := antitone_induction (P := fun l => 0 ≤ twoRhoPairing l) (fun j => (twoRho_const j).ge) (fun l k _ b _ H => by
-  rw [twoRho_add₃, twoRho_step b.le]; exact add_nonneg (mul_nonneg zero_le_one (mul_nonneg (by omega) (by omega))) H) l h
-
 theorem grp_conj_diagPow (hϖ : ‖ϖ.val‖ ≤ 1) (h : g ∈ e.grp n) (h' : ∀ a b, l a < l b → g.val a b = 0) : diagPow ϖ l * g * (diagPow ϖ l)⁻¹ ∈ e.grp n := Level.mem_grp.2 fun a b => by
   have : ((diagPow ϖ l * g * (diagPow ϖ l)⁻¹).val - 1) a b = (ϖ ^ (l a - l b)).val * (g.val - 1) a b := by
     rw [Matrix.sub_apply, diagPow, diagonalUnit_conj_apply, _root_.zpow_sub, Matrix.sub_apply, one_apply, div_eq_mul_inv]
@@ -205,7 +195,6 @@ theorem iwasawa_upperTri (g : GLv v n) : ∃ p ∈ upperTri, ∃ κ ∈ KO v n, 
   exact ⟨_, mul_mem (upperTri_of_uni b) (diagonal_mem_triangular _ _), κ, a, c⟩
 theorem iwasawa_parab (k : ℕ) (g : GLv v n) : ∃ p ∈ parab k, ∃ κ ∈ KO v n, g = p * κ := (iwasawa_upperTri g).imp fun _ h => ⟨parab_of_upperTri k h.1, h.2⟩
 theorem iwasawa_parab' (k : ℕ) (g : GLv v n) : ∃ κ ∈ KO v n, ∃ p ∈ parab k, g = κ * p := have ⟨p, a, κ, b, c⟩ := iwasawa_parab k g⁻¹; ⟨κ⁻¹, inv_mem b, p⁻¹, inv_mem a, by rw [← _root_.mul_inv_rev, ← c, inv_inv]⟩
-theorem iwasawa_parabBar (k : ℕ) (g : GLv v n) : ∃ p ∈ parabBar k, ∃ κ ∈ KO v n, g = p * κ := have ⟨p, a, κ, b, c⟩ := iwasawa_parab k (transposeInverse₃ g); ⟨transposeInverse₃ p, transposeInv_mem_parabBar_iff.2 a, transposeInverse₃ κ, transposeInv_mem_KO b, by rw [← transposeInv_mul, ← c, transposeInv_transposeInv₃]⟩
 theorem iwasawa_parabBar' (k : ℕ) (g : GLv v n) : ∃ κ ∈ KO v n, ∃ p ∈ parabBar k, g = κ * p := have ⟨κ, b, p, a, c⟩ := iwasawa_parab' k (transposeInverse₃ g); ⟨transposeInverse₃ κ, transposeInv_mem_KO b, transposeInverse₃ p, transposeInv_mem_parabBar_iff.2 a, by rw [← transposeInv_mul, ← c, transposeInv_transposeInv₃]⟩
 theorem cartan (h : Unif v ϖ) (g : GLv v n) : ∃ l, Antitone l ∧ ∃ κ ∈ KO v n, ∃ κ' ∈ KO v n, g = κ * diagPow ϖ l * κ' := Main.Top.s_LocalSphericalIntegrals_cartanDecompositionLocal K v n ϖ h g
 

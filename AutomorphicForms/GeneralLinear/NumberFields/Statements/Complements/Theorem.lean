@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.GoodFieldStatement
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.ModelExistence
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Spectrum.CuspidalSpectrum
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Transfers
@@ -25,12 +25,8 @@ theorem moreOver [Footing] (F : Type) [Field F] [NumberField F] (g : Good F) : C
 theorem moreShape [Footing] (W : CommonWitness) : LanglandsGroupComplements W.L := ⟨Classical2.shape W, Shape.shape W, Group.shape W, Weil2.shape W, Params.shape W⟩
 theorem moreLaws [Footing] (W : CommonWitness) (F : Type) [Field F] [NumberField F] (g : Good F) : LanglandsGroupLawsOverField Good W.L F := ⟨Analytic.group W F g, Pairs.group W F g, Least2.group W F g, Group.group W F g, Weil2.group W F g, Params.group W F g⟩
 
-theorem good₂ : GoodResult ∧ GoodFieldComplements := have := Footing.free; world.elim fun W =>
-  ⟨good, fun F _ _ h => Cyclic.towers.2 F h, moreFree, moreOver, W.L, moreShape W, fun F _ _ g => ⟨W.laws F g, moreLaws W F g⟩⟩
-
 theorem theorem_and_complements_of_transfers : AdelicTransferComparison.Transfers → Result ∧ AllFieldsComplements := fun t => have := Footing.second t; world.elim fun W =>
   have e : Every = @Good := by funext F _ _; exact (eq_true (allGood t F)).symm
   ⟨representations_theorem_of_transfers t, moreFree, fun F _ _ => e ▸ moreOver F (allGood t F), ⟨W.L, moreShape W, fun F _ _ => ⟨Langlands.laws_of t (W.laws F (allGood t F)), e ▸ moreLaws W F (allGood t F), Group.groupOnTransfers t W F⟩⟩, Sato2.onTransfers t⟩
 
-theorem final₂' : (∀ (F : Type) [Field F] [NumberField F], Good F) → Result ∧ AllFieldsComplements := fun g => theorem_and_complements_of_transfers (transfers_iff.2 g)
 end GeneralLinearForms.MainStatements₂

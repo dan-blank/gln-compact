@@ -10,7 +10,6 @@ variable {K : Type} [Field K] [NumberField K] {α β γ γ' δ δ' ε : Sys K} {
 
 theorem bd (h : IsWeaklyAutomorphic γ) : Bd (LanglandsGroupStatements.tr γ) := (auxiliary_assembly_step_holds K).tm γ ((was K).tm γ h)
 theorem tr_add (γ δ : Sys K) : LanglandsGroupStatements.tr (γ + δ) = LanglandsGroupStatements.tr γ + LanglandsGroupStatements.tr δ := funext fun v => by simp [LanglandsGroupStatements.tr]
-theorem tr_zero : LanglandsGroupStatements.tr (0 : Sys K) = 0 := funext fun v => by simp [LanglandsGroupStatements.tr]
 theorem tr_sum {ι : Type} (s : Finset ι) (c : ι → Sys K) : LanglandsGroupStatements.tr (∑ i ∈ s, c i) = ∑ i ∈ s, LanglandsGroupStatements.tr (c i) := funext fun v => by
   simp [LanglandsGroupStatements.tr, Multiset.sum_sum]
 theorem trace_rankOneSystem (e : Pl K → ℂ) : LanglandsGroupStatements.tr (ch e) = e := funext fun v => by simp [LanglandsGroupStatements.tr, ch]
@@ -25,7 +24,6 @@ theorem isCuspidalSystem_congr (h : IsCuspidalSystem γ) (q : γ =ᶠ[cofinite] 
 theorem isCuspidalSystem_one : IsCuspidalSystem (ch 1 : Sys K) := (allFieldsUnramifiedCharacterRules_holds K).one.imp fun _ h => .of_forall fun v => h v (by simp)
 theorem member_congr (h : Member α γ) (q : α =ᶠ[cofinite] β) (r : γ =ᶠ[cofinite] δ) : Member β δ :=
   ⟨isCuspidalSystem_congr h.1 q, h.2.imp fun _ h => ⟨h.1, r.symm.trans (h.2.trans (q.add .rfl))⟩⟩
-theorem cuspidalSum_of_member (h : Member α γ) : IsWeaklyAutomorphic γ := h.2.elim fun _ k => ((wa_of_cuspidal h.1).add k.1).congr k.2.symm
 theorem fam (h : IsWeaklyAutomorphic γ) : ∃ (r : ℕ) (c : Fin r → Sys K), (∀ i, IsCuspidalSystem (c i)) ∧ γ =ᶠ[cofinite] ∑ i, c i :=
   have ⟨S, r, c, a, b⟩ := h.fam
   ⟨r, c, fun i => isCuspidalSystem_iff_exists_cus.2 ⟨S, a i⟩, (ev_notMem S).mono fun v hv => (b v hv).trans (Finset.sum_apply ..).symm⟩
@@ -134,7 +132,6 @@ theorem tw_congr (q : γ =ᶠ[cofinite] δ) (r : e =ᶠ[cofinite] e') : tw γ e 
 theorem tw_one (γ : Sys K) : tw γ 1 = γ := funext fun v => by simp [tw]
 theorem tw_tw (γ : Sys K) (e e' : Pl K → ℂ) : tw (tw γ e) e' = tw γ (e * e') := funext fun v => by simp [tw, mul_assoc]
 theorem tw_add (γ δ : Sys K) (e : Pl K → ℂ) : tw (γ + δ) e = tw γ e + tw δ e := funext fun v => by simp [tw]
-theorem twist_rankOneSystem (e e' : Pl K → ℂ) : tw (ch e) e' = ch (e * e') := funext fun v => by simp [tw, ch]
 theorem eventually_mul_conj_eq_one_of_cuspidalSum (h : IsWeaklyAutomorphic (ch e)) : ∀ᶠ v in cofinite, e v * conj (e v) = 1 := ((was K).tm _ h).elim fun _ k => k.mono fun v hv => by
   rw [Complex.mul_conj', hv.2 (e v) (by simp [ch])]; simp
 theorem isCuspidalSystem_rankOneSystem (h : IsWeaklyAutomorphic (ch e)) : IsCuspidalSystem (ch e) := (isCuspidalSystem_iff_pairing_eq_one h).2 ((pairing_eq_of_tr_mul_conj_eq h h ((eventually_mul_conj_eq_one_of_cuspidalSum h).mono fun v hv => by simpa [trace_rankOneSystem] using hv)).trans (pairing_self_of_cuspidal isCuspidalSystem_one))

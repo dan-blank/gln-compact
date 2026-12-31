@@ -60,8 +60,6 @@ theorem upper_fixes (H : Ind I h τ τ' ℓ) {u} (hu : u ∈ upper m) (x) : ℓ 
 theorem onto_fixed (H : Ind I h τ τ' ℓ) {y} (hy : y ∈ InducedSectionsHeredity.leviFixed τ τ' e) : ∃ x ∈ I.fixed e, ℓ x = y :=
   have ⟨_, S⟩ := H.exists_ball hy; ⟨_, Adm.move_mem_fixed (swapUnit_mem_maximalCompact h) (H.fixed_ball S hy), by simpa [uni_zero] using S.value 0⟩
 theorem tmul_mem {y y'} (hy : y ∈ τ.fixed e) (hy' : y' ∈ τ'.fixed e) : y ⊗ₜ y' ∈ InducedSectionsHeredity.leviFixed τ τ' e := InducedSectionsHeredity.leviFixed_eq τ τ' e ▸ ⟨⟨y, hy⟩ ⊗ₜ ⟨y', hy'⟩, rfl⟩
-theorem nontrivial (H : Ind I h τ τ' ℓ) [Nontrivial τ.V] [Nontrivial τ'.V] : Nontrivial I.V :=
-  have ⟨_, a⟩ := exists_ne (0 : τ.V); have ⟨_, b⟩ := exists_ne (0 : τ'.V); have := nontrivial_of_ne _ 0 (tmul_ne_zero a b); H.surjective.nontrivial
 theorem map_levi (f : τ.ρ.IntertwiningMap σ.ρ) (f' : τ'.ρ.IntertwiningMap σ'.ρ) (a b y) :
     TensorProduct.map f.toLinearMap f'.toLinearMap (Adm.levi τ τ' a b y) = Adm.levi σ σ' a b (TensorProduct.map f.toLinearMap f'.toLinearMap y) := by
   induction y with
@@ -86,29 +84,11 @@ theorem subquotient (H : Ind I h τ τ' ℓ) (H' : Ind I' h σ σ' ℓ') (a : τ
   obtain ⟨F, d⟩ := into c H ⟨i, hi⟩ ⟨i', hi'⟩
   obtain ⟨F', -, -, d'⟩ := exists_map c H' _ (map_levi f f')
   exact Adm.subquotient_iff.2 ⟨A, F, F', d, d' (TensorProduct.map_surjective hf hf')⟩
-theorem central (H : Ind I h τ τ' ℓ) {z : (kv v)ˣ} {c c' : ℂ} (a : ∀ y, τ.ρ (blockScalarDiagonal m z) y = c • y) (b : ∀ y, τ'.ρ (blockScalarDiagonal m' z) y = c' • y) (x) : I.ρ (blockScalarDiagonal n z) x = (c * c') • x := H.ext fun g => by
-  subst h
-  have s : sqrtDelta (blockScalarDiagonal m z : GLv v m) (blockScalarDiagonal m' z : GLv v m') = 1 := by
-    rw [sqrtDelta, ← GeneralLinearGroup.val_det_apply, ← GeneralLinearGroup.val_det_apply, det_partialScalar le_rfl, det_partialScalar le_rfl]
-    simp [← pow_mul, mul_comm]
-  rw [← rep_mul, ← Pairs.scalarUnit_commute, rep_mul, H.jacquet _ _ _ _ (dia_eq_blockDiagonal_right rfl m' z ▸ blocks_bd rfl _ _), map_smul, map_smul]
-  induction ℓ (I.ρ g x) with
-  | tmul y y' => rw [InducedSectionsHeredity.levi_tmul, s, one_smul, a, b, TensorProduct.smul_tmul_smul]
-  | add y y' i j => simp only [map_add, smul_add, i, j]
-
 variable {S : Multiset (Σ d, Irr v d)}
-theorem product_central (P : I.Product S) (z : (kv v)ˣ) : ∀ x, I.ρ (blockScalarDiagonal n z) x = (S.map fun ρ => ρ.2.central z).prod • x := by
-  induction P with
-  | leaf ρ _ => simpa using ρ.scalarMatrix_action_eq_central_smul z
-  | node h J J₁ J₂ l S₁ S₂ H _ _ i j => simpa using central H i j
 theorem product_pos (P : I.Product S) : 0 < n := by
   induction P with
   | leaf ρ _ => exact ρ.pos
   | node h J J₁ J₂ l S₁ S₂ H _ _ i j => omega
-theorem product_nontrivial (P : I.Product S) : Nontrivial I.V := by
-  induction P with
-  | leaf ρ _ => exact ρ.nontrivial
-  | node h J J₁ J₂ l S₁ S₂ H _ _ i j => exact nontrivial H
 theorem product_shape (P : I.Product S) : S ≠ 0 ∧ (∀ ρ ∈ S, ρ.2.Supercuspidal) ∧ (S.map (·.1)).sum = n := by
   induction P with
   | leaf ρ a => simpa using a

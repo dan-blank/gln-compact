@@ -39,10 +39,6 @@ theorem leviRep_apply : leviRep τ τ' (a, b) = levi τ τ' a b := rfl
 theorem levi_bijective : Function.Bijective (levi τ τ' a b) := (leviRep τ τ').apply_bijective (a, b)
 variable {a b}
 theorem sqrtDelta_unit (ha : ‖a.val.det‖ = 1) (hb : ‖b.val.det‖ = 1) : sqrtDelta a b = 1 := by simp [sqrtDelta, ha, hb]
-theorem sqrtDelta_stage {r : ℕ} {h₁ : i + j = m} {h₂ : j + m' = r} {a₁ : GLv v i} {a₂ : GLv v j} {c : GLv v r} (A : Blocks h₁ a a₁ a₂) (C : Blocks h₂ c a₂ b) :
-    sqrtDelta a b * sqrtDelta a₁ a₂ = sqrtDelta a₁ c * sqrtDelta a₂ b := by
-  subst h₁ h₂
-  simp only [sqrtDelta_eq, A.det', C.det', absPow_mul, Nat.cast_add, neg_add, add_div, absPow_add]; ring
 theorem levi_unit (ha : ‖a.val.det‖ = 1) (hb : ‖b.val.det‖ = 1) : levi τ τ' a b = TensorProduct.map (τ.ρ a) (τ'.ρ b) := by rw [levi_eq, sqrtDelta_unit ha hb, one_smul]
 end
 

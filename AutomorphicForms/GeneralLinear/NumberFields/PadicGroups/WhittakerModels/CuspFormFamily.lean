@@ -1,7 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.WhittakerModels.LocalComponentModel
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsBijection.InverseRoots
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsBijection.ParameterProperties
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.SolubleTowers
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
 open NumberField Filter Complex RamanujanSelberg Matrix MeasureTheory

@@ -87,11 +87,6 @@ theorem s_regular {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions
   exact ⟨c.re, by_contra fun z => (e' x ▸ p).not_ge (mul_nonpos_of_nonpos_of_nonneg (not_lt.1 z) (size_nonneg _)), e'⟩
 
 variable {K : Type} [Field K] [NumberField K] [AdeleTopologyProperties K] {v : Pl K} {L : Place v} {n : ℕ} {A B : Space L n} {π σ : Irr v n}
-theorem Irr.Fits.model (h : π.Fits A) (R : A.Regular) : Pairs.whittakerModel π.ρ L.ψ = A.W := by
-  obtain ⟨Λ, h⟩ := h
-  refine Set.ext fun w => ⟨fun ⟨Λ', x, a, e⟩ => ?_, fun m => have ⟨x, _, e⟩ := h.surjOn m; ⟨Λ, x, RegularSpaceTempered.whittaker h, e.symm⟩⟩
-  obtain ⟨c, rfl⟩ := (RegularSpaceTempered.one h R Λ').1 a
-  exact (e.trans (RegularSpaceTempered.coef_smul c x)).symm ▸ RegularSpaceTempered.mem h _
 theorem Irr.Fits.unique (h : π.Fits A) (h' : π.Fits B) (R : A.Regular) : A.W = B.W := by
   obtain ⟨Λ, h⟩ := h
   obtain ⟨Λ', h'⟩ := h'

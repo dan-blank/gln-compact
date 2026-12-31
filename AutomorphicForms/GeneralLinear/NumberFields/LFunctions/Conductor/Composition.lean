@@ -85,9 +85,4 @@ theorem conductor_of (o : One) (c : ∀ (M : Model) ι, RationalConductorFormula
   have := fam_eq M i t γ ((r K).1.sat Y γ h).1
   rw [codim_congr this, artin_congr this]; exact ha p t v hv
 
-theorem match_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) (hI : FormsAsCovers.Summit.Tempered.KnownAtInfinity)
-    {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hC : FormsAsCovers.Statement.Complete Q)
-    (hB : FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ)) (t : AllWeakTransfers) : Match := fun K _ _ =>
-  have a := Link.joinAll_of H hI Q F hK hC hB K; ⟨(a.2 t).1.1, (a.1 (t ℚ K).1 (t ℚ K).2).2⟩
-
 end GeneralLinearForms.EpsilonFactors₂

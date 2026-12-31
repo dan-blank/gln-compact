@@ -20,8 +20,4 @@ theorem correspondence {R : Family} (l : Locality K R) (i : Injectivity K R) : C
       simp only [LinearMap.comp_apply] at this ⊢
       rw [← c'.comm]; exact congrFun (congrArg j' this) g, fun x hx => c'.cl _ (by simpa using hx)⟩ p t pl⟩
 
-theorem result_of (f : ∀ (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K], St_factors K ∧ St_degrees K ∧ St_locality K ∧ St_injective K) (t : AdelicTransferComparison.Transfers) : Result :=
-  fun K _ _ _ => have p := premises K t; have ⟨a, d, l, i⟩ := f K
-    ⟨a p, fun R r s => correspondence K (l p d R r s) (i p d R r s)⟩
-
 end GeneralLinearForms.Pairs

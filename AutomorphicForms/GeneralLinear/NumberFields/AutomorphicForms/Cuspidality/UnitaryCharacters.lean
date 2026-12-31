@@ -63,8 +63,6 @@ theorem eq_zero_of_innerProduct_self (h : Eff φ) (e : ip φ φ = 0) : φ = 0 :=
 
 theorem inv (ρ : Param Γ n) (g : Γ) : (ρ g⁻¹).val = (ρ g).valᴴ := by rw [map_inv]; rfl
 theorem param_mul_conjTranspose (ρ : Param Γ n) (g : Γ) : (ρ g).val * (ρ g).valᴴ = 1 := (ρ g).2.2
-theorem param_conjTranspose_mul (ρ : Param Γ n) (g : Γ) : (ρ g).valᴴ * (ρ g).val = 1 := (ρ g).2.1
-
 theorem irred_schur (ρ : Param Γ n) : Irred (trc ρ) ↔ Schur ρ := by
   refine ⟨fun h => ?_, fun ⟨p, h⟩ => ⟨effective_traceCharacter ρ, ?_⟩⟩
   · have p : 0 < n := Nat.pos_of_ne_zero fun e => by

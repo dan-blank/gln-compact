@@ -20,18 +20,6 @@ theorem euler_iff {β : ℕ → Multiset ℂ} {b : Sys ℚ} (h : ∀ p : Nat.Pri
   simp only [Function.comp_def, residueCard_placeOfPrime, ← h, eulerFactorPolynomial, Complex.ofReal_natCast, Multiset.map_zero, Multiset.prod_zero, mul_one]
   rw [mul_comm ((Q : ℂ) ^ _), ← div_div, div_eq_mul_inv x]
 
-theorem whole (t : AdelicTransferComparison.Transfers) [AdeleTopologyProperties ℚ] {m : ℕ} {F : CuspEigenformOfRank ℚ m} (X : Setup F) (hm : 0 < m) : ∃ μ ε Λ, EpsilonFactors₂.HasFunctionalEquation q X.b μ X.f ε ∧ ClassicalNewforms.Complete X.β μ X.f ε Λ ∧
-    (∀ s, Λ s = 0 → s.re = 1 / 2) ∧ ∀ τ l, HasInfinitesimalCharacter τ F.φ l → Link.Artin.Match l μ := by
-  obtain ⟨S, hS⟩ := par F
-  obtain ⟨L, T, -, hL, ⟨b, μ, N, ε, Λ, h1, h2, h3, h4, h5, h6, h7, h8⟩, -, hT, -⟩ := ((MainTheorems₃.withNewforms t).1.1.1.2.2.1.riemann ℚ).2.2.1 F.f S _ hS
-  obtain rfl : T = 0 := hT.resolve_right fun ⟨_, _, x, _⟩ => hm.ne' (Nat.succ_injective x)
-  rw [← X.b_lr t] at b h8
-  have r := full_roots X.full.choose_spec
-  have e : EpsilonFactors₂.HasFunctionalEquation q X.b μ N ε := ⟨⟨m + 1, fun v => ⟨(r v).2.1, fun z hz => ⟨fun x => (r v).1 (x ▸ hz), b v z hz⟩⟩⟩, h2, h3, h4, 0, Λ, h5, h6, fun s hs => h8 s (by linarith)⟩
-  obtain rfl := X.cond t e
-  refine ⟨μ, ε, Λ, e, ⟨h5, h6, fun s hs => (euler_iff X.beta_eq_at_placeOfPrime ..).2 (h8 s (by linarith))⟩, h7, fun τ l h => ?_⟩
-  rwa [Finset.sum_eq_single τ (fun τ _ x => (x (tau_eq _ _)).elim) (by simp), ← (hL τ).2 l h] at h1
-
 theorem zero_of_sq {l : Multiset ℂ} {n : ℕ} (c : l.card = n) (h : ∀ z ∈ l, z.re = 0) (s : (l.map (· ^ 2)).sum = 0) : l = Multiset.replicate n 0 := by
   refine Multiset.eq_replicate.2 ⟨c, fun z hz => Complex.ext (h z hz) (pow_eq_zero_iff two_ne_zero |>.1 ?_)⟩
   have : (l.map fun z => z.im ^ 2).sum = 0 := by
@@ -79,17 +67,5 @@ theorem least (lp : Main.Laplace) {m N : ℕ} {φ : GL (Fin (m + 1)) ℝ → ℂ
   have := s_LaplaceEigenvalues_St_syI _ _ _ ((s_ClassicalMaassForms_St_inf1 ..).1 ((hP _).1 key) 1)
   rw [symmetrization_eq_of_eqOn_det_pos hC fun x hx => by rw [one_mul, hX.2.1 _ ((s_ClassicalMaassForms_St_y1 _ τ e Set.univ N).2.2.2.1 x hx), (hq0.1 x).1]] at this
   exact ⟨hn, hN, hC, this⟩
-
-theorem s_lap (h7 : St_shift) (h11 : St_sum) : St_lap := fun t => by
-  have lp := (MainTheorems₃.withNewforms t).1.1.1.2.2.1.selberg
-  refine ⟨fun m hm l x h => ?_, fun m _ N φ => ⟨least lp, fun ⟨a, b, c, d⟩ => ⟨a, b, c, by simpa [laplaceEigenvalue, bottom] using s_LaplaceEigenvalues_St_omI _ φ _ d⟩⟩⟩
-  have := s_Ra_adelesLocallyCompact ℚ
-  obtain ⟨F, X, ⟨-, rfl, -, f, β, p⟩, -⟩ := (h11.2 m hm l x).1 h
-  obtain ⟨_, -, φ, -, y⟩ := h.form
-  obtain ⟨μ, ε, Λ, e, c, z, -⟩ := whole t X hm
-  refine ⟨ε, Λ, ?_, z⟩
-  rw [← f, ← β, Setup.l, Multiset.map_map, ← Multiset.map_congr rfl fun a ha => ?_, ← h7 t m F X hm ((lp ..).1 _ y.2.1) _ _ _ e]
-  · exact c
-  · simp [(X.parity.1 p) a ha]
 
 end GeneralLinearForms.Least

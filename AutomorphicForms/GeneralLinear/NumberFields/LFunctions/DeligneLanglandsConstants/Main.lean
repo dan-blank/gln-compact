@@ -21,6 +21,4 @@ theorem endConstantsOf [Footing] : EndConstants := by
   have a := LocalConstantHomomorphism.all k L
   exact ⟨g.products.1, Link.G.t1 g.ramanujan.1, g.ramanujan.1, a, ((L.2.choose_spec K).1 k).1.constants.2.2.1, GodementJacquetLocalFactors.epsilon K a.2.1⟩
 
-theorem endConstants : EndConstants := @endConstantsOf Footing.free
-
 end GeneralLinearForms.Deligne

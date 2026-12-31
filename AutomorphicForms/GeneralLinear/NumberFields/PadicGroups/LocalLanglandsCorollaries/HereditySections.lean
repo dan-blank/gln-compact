@@ -117,7 +117,6 @@ include H
 theorem isAdmissibleParabolicEquivariant_functional_comp (x : I.V) : IsAdmissibleParabolicEquivariant h τ τ' fun g => ℓ (I.ρ g x) := (H.mapsTo (Set.mem_univ x)).1
 theorem jacquet : ∀ g a b x, Blocks h g a b → ℓ (I.ρ g x) = Adm.levi τ τ' a b (ℓ x) := fun g a b x c => by simpa using H.isAdmissibleParabolicEquivariant_functional_comp x g a b 1 c
 theorem ext (c : ∀ g, ℓ (I.ρ g x) = ℓ (I.ρ g x')) : x = x' := H.injOn trivial trivial (funext c)
-theorem exists_ne (c : x ≠ 0) : ∃ g, ℓ (I.ρ g x) ≠ 0 := not_forall.1 fun d => c (H.ext fun g => by simp [d g])
 theorem exists_vector {f} (a : IsAdmissibleParabolicEquivariant h τ τ' f) (b : ∀ κ ∈ e.grp n, ∀ g, f (g * κ) = f g) : ∃ x, ∀ g, ℓ (I.ρ g x) = f g :=
   (H.surjOn ⟨a, e, b⟩).imp fun _ c => congrFun c.2
 theorem fixed_iff {C} : Fixed I.ρ C x ↔ ∀ κ ∈ C, ∀ g, ℓ (I.ρ (g * κ) x) = ℓ (I.ρ g x) :=
@@ -147,8 +146,6 @@ theorem fixed_ball (S : IsSection I h ℓ (fun z => if ‖z‖ ≤ ‖e.1‖ the
 theorem exists_ball (hy : y ∈ leviFixed τ τ' e) : ∃ x, IsSection I h ℓ (fun z => if ‖z‖ ≤ ‖e.1‖ then 1 else 0) y x :=
   have ⟨_, c, c0, c1⟩ := exists_fun h (fun z => if ‖z‖ ≤ ‖e.1‖ then 1 else 0) y
   (H.exists_vector c (c.right_ball c0 c1 hy)).imp fun _ hx => isSection_iff.2 ⟨fun g s => (hx g).trans (c0 g s), fun z => (hx _).trans (c1 z)⟩
-theorem surjective : Function.Surjective ℓ := fun y => (Level.nonempty v).elim fun e =>
-  have ⟨_, _, a⟩ := exists_level_levi τ τ' e y; have ⟨_, S⟩ := H.exists_ball ((mem_leviFixed τ τ').2 a); ⟨_, (S.value 0).trans (by simp)⟩
 theorem generate (S : Subrepresentation I.ρ) (hS : ∀ (e : Level v), ∀ y ∈ leviFixed τ τ' e, ∀ x, IsSection I h ℓ (fun z => if ‖z‖ ≤ ‖e.1‖ then 1 else 0) y x → x ∈ S.toSubmodule) : S = ⊤ := by
   refine sub_eq_top.2 fun x => ?_
   obtain ⟨e, hx⟩ := I.exists_level x

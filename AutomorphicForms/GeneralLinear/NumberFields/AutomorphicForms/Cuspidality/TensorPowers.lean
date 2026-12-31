@@ -22,7 +22,6 @@ theorem tensorPower_apply (X : ComplexSquareMatrix₅ n) (s t : Fin k → Fin n)
 theorem tensorPower_eq_kronecker (X : ComplexSquareMatrix₅ n) : tensorPower k X = kron fun _ => X := rfl
 theorem kronecker_conjTranspose (F : Fin k → ComplexSquareMatrix₅ n) : (kron F)ᴴ = kron fun i => (F i)ᴴ := by
   ext s t; simp [kron_apply]
-theorem kron_tr (F : Fin k → ComplexSquareMatrix₅ n) : (kron F)ᵀ = kron fun i => (F i)ᵀ := rfl
 theorem conjTranspose_tensorPower (X : ComplexSquareMatrix₅ n) : (tensorPower k X)ᴴ = tensorPower k Xᴴ := kronecker_conjTranspose _
 theorem tensorPower_transpose (X : ComplexSquareMatrix₅ n) : (tensorPower k X)ᵀ = tensorPower k Xᵀ := rfl
 theorem tensorPower_smul₂ (c : ℂ) (X : ComplexSquareMatrix₅ n) : tensorPower k (c • X) = c ^ k • tensorPower k X := by
@@ -82,17 +81,6 @@ theorem der_conj {U V : ComplexSquareMatrix₅ n} (h : U * V = 1) (X : ComplexSq
   · simp [e, h]
 theorem der_conj' {U : ComplexSquareMatrix₅ n} (h : U * Uᴴ = 1) (X : ComplexSquareMatrix₅ n) : der k (U * X * Uᴴ) = tensorPower k U * der k X * (tensorPower k U)ᴴ := by
   rw [der_conj h, conjTranspose_tensorPower]
-theorem der_diagonal (x : Fin n → ℂ) : der k (diagonal x) = diagonal fun t => ∑ i, x (t i) := by
-  ext s t
-  by_cases h : s = t
-  · subst h; simp [der]
-  · obtain ⟨j, hj⟩ := Function.ne_iff.1 h
-    rw [diagonal_apply_ne _ h, der, of_apply]
-    refine sum_eq_zero fun i _ => ?_
-    by_cases e : j = i
-    · subst e; rw [diagonal_apply_ne _ hj, zero_mul]
-    · rw [prod_eq_zero (i := j) (by simp [e]) (if_neg hj), mul_zero]
-
 def slot (n : ℕ) (σ : Perm (Fin k)) : TensorPowerOperator k n := of fun s t => if s = t ∘ σ then 1 else 0
 def sg (b : Bool) (σ : Perm (Fin k)) : ℂ := if b then 1 else ((Perm.sign σ : ℤ) : ℂ)
 @[simp] theorem symmetrizerSign_one : sg b (1 : Perm (Fin k)) = 1 := by cases b <;> simp [sg]
@@ -115,10 +103,6 @@ theorem slot_slot (σ τ : Perm (Fin k)) : slot n σ * slot n τ = slot n (τ * 
 @[simp] theorem slot_one : slot n (1 : Perm (Fin k)) = 1 := by ext s t; simp [slot, one_apply]
 theorem slot_conjTranspose (σ : Perm (Fin k)) : (slot n σ)ᴴ = slot n σ⁻¹ := by
   ext s t; simp only [slot, conjTranspose_apply, of_apply, comp_iff σ t]; split_ifs <;> simp
-theorem slot_comm {A : TensorPowerOperator k n} {σ : Perm (Fin k)} (h : ∀ s t, A (s ∘ σ) (t ∘ σ) = A s t) : Commute (slot n σ) A := by
-  ext s t
-  rw [mul_slot, slot_mul, ← h]
-  congr 1; ext i; simp
 theorem slot_kron (σ : Perm (Fin k)) (F : Fin k → ComplexSquareMatrix₅ n) : slot n σ * kron F = kron (F ∘ σ) * slot n σ := by
   ext s t
   rw [mul_slot, slot_mul, kron_apply, kron_apply, ← Equiv.prod_comp σ]

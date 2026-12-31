@@ -91,19 +91,4 @@ theorem ratio (L : Multiset CharacterEntry) (h : ∀ x ∈ L, x.2.re = 0) : ∃ 
     rw [iR, iL, iL, ite_eq_left d, ite_eq_left d, w, w, Int.neg_emod_two, neg_add, zpow_add₀ I_ne_zero, show s + (((x.1 % 2 : ℤ) : ℂ) + x.2) = s + x.2 + ((x.1 % 2 : ℤ) : ℂ) by ring]
     linear_combination (exp ((s + x.2) ^ 2) * I ^ (-(wt ℝ x.1 : ℤ)) * (Gammaℝ (1 - (s + x.2) + ((x.1 % 2 : ℤ) : ℂ)))⁻¹ * (Gammaℝ (s + x.2 + ((x.1 % 2 : ℤ) : ℂ)))⁻¹) * this
 
-theorem s_shift : St_shift := fun t _ m F X _ im μ N ε h => by
-  have an := (MainTheorems₃.withNewforms t).1.1.1.2.2.1
-  have b := base_of (G.ur (an.ramanujan ℚ).1) (an.riemann ℚ).2.1
-  have lc := s_eps ℚ b
-  obtain ⟨d, hd, d0⟩ := lc.dif
-  obtain ⟨S, hS⟩ := par F
-  have im (x) (hx : x ∈ (X.L : Multiset CharacterEntry)) : x.2.re = 0 := im _ (Multiset.mem_map_of_mem _ hx)
-  obtain ⟨k, hk⟩ := ratio _ im
-  refine shifts (S := S ∪ (eventually_cofinite.1 d0).toFinset) (k := k) b.2.1 lc (fun v hv => hS v fun x => hv (Finset.mem_union_left _ x)) hd
-    (fun v hv => by_contra fun x => hv (Finset.mem_union_right _ (by simpa))) X.sd X.isL (fun z hz => ?_) ?_ (X.b_lr t ▸ h)
-  · obtain ⟨x, hx, rfl⟩ := Multiset.mem_map.1 hz
-    rw [add_re, im x hx, intCast_re, add_zero]
-    exact_mod_cast Int.emod_nonneg _ two_ne_zero
-  · rwa [Finset.sum_eq_single X.τ (fun τ _ x => (x (tau_eq _ _)).elim) (by simp)]
-
 end GeneralLinearForms.Least

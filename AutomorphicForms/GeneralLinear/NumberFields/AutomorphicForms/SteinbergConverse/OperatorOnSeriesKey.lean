@@ -28,7 +28,6 @@ lemma logNormDet_blockEmbedding (h : n ≤ m) (g : G k n) : lnd (up h g) = lnd g
 lemma logNormDet_continuous : Continuous (lnd : G k m → ℝ) := (adelic_analysis_logarithm_statement k).cont.comp (Units.continuous_iff.2 ⟨Units.continuous_val.matrix_det, Units.continuous_coe_inv.matrix_det⟩)
 lemma rational_scalarMatrix (c : kˣ) : (rat (blockScalarDiagonal m c) : G k m) = blockScalarDiagonal m (Units.map (algebraMap k (Ad k)).toMonoidHom c) := by
   ext a b : 2; simp [rat, scalarMatrix_val₃, one_apply, apply_ite (algebraMap k (Ad k))]
-lemma scalarMatrix_one_eq_one₂ {R : Type} [CommRing R] : (blockScalarDiagonal m 1 : GL (Fin m) R) = 1 := Units.ext (by simp [scalarMatrix_val₃])
 lemma lastRow_mul_scalar {R : Type} [CommRing R] (g d : GL (Fin m) R) (c : R) (hd : d.val = c • 1) : lastRow₄ (g * d) = c • lastRow₄ g := by
   rw [(reductionTheory_matrix_holds R m).lrow, hd, vecMul_smul, vecMul_one]
 
@@ -79,8 +78,6 @@ include hc in
 lemma cz_cv_comm {ε ζ} {f κ : G k m → ℂ} {j : G k m → G k m} (Z : Zeta ε ζ) (b : Arcs.Bc f) (i : Integrable κ .haar) (c : Continuous j) :
     cz ζ (cv .haar κ j f) = cv .haar κ j (cz ζ f) :=
   (hc.one m _ .haar ζ (blockScalarDiagonal m) f (int_of Z.1 Z.2.1) continuous_scalarMatrix₃.measurable b).2.2.2.2 _ .haar κ j i c.measurable fun x _ => scalarMatrix_commute₃ x _
-include hc in
-lemma boundedContinuous_act {f : G k m → ℂ} (b : Arcs.Bc f) (μ) : Arcs.Bc (act μ f) := ((hc.act m μ).choose_spec f b).1
 include hc in
 lemma aut_act {f : G k m → ℂ} (b : Arcs.Aut f) (μ) : Arcs.Aut (act μ f) := (((hc.act m μ).choose_spec f b.1).2.2 b).1
 include hc in

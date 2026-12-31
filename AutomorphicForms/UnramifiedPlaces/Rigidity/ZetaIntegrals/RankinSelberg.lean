@@ -247,8 +247,6 @@ theorem sq_le (H : HilbertSpaceProperties r) (hp : ParsevalFormula) (hr : 1 ≤ 
 end Rankin
 open Rankin
 
-theorem s_rankin (hl : St_local) (hc : St_class) : St_rankin := fun _ hr => ⟨∅, fun S _ 𝒜 w => (main hl hc hr S 𝒜 w).imp fun _ h => h.2⟩
-
 theorem s_convex (hl : St_local) (hh : HilbertPeterssonConvolutionStatement) (hc : St_class) (ho : St_horo) (hp : ParsevalFormula) (hv : St_vec) : St_convex := by
   intro r hr
   obtain ⟨d, z, cap, vec⟩ := hv r hr

@@ -24,18 +24,4 @@ def ff (a : ℝ) (κ : GL (Fin n) K) : ℝ≥0∞ := ENNReal.ofReal (bt κ) ^ (-
 theorem measurable_averagingIntegrand (hc : Continuous (bt : GL (Fin n) K → ℝ)) (a : ℝ) : Measurable (ff a : GL (Fin n) K → ℝ≥0∞) :=
   (ENNReal.measurable_ofReal.comp hc.measurable).pow_const _
 
-theorem avg (h2 : Lc2 Kp) (hc : Continuous (bt : GL (Fin (n + 1)) K → ℝ)) (ν : Measure (GL (Fin (n + 1)) K))
-    (ν' : Measure (GL (Fin n) K)) (hν : IsHaarProbabilityOn (Kp (n + 1)) ν) (hν' : IsHaarProbabilityOn (Kp n) ν') (a : ℝ) :
-    ∫⁻ κ, ff a κ ∂ν = ∫⁻ κ, ∫⁻ x, ff a (κ * up n.le_succ x) ∂ν' ∂ν := by
-  have := hν.prob
-  have := hν'.prob
-  have hf := measurable_averagingIntegrand hc a
-  have h1 : ∀ᵐ x ∂ν', ∫⁻ κ, ff a (κ * up n.le_succ x) ∂ν = ∫⁻ κ, ff a κ ∂ν := hν'.ae.mono fun x hx => by
-    have e := (hν.inv _ (h2.up n x hx)).2
-    conv_rhs => rw [← e]
-    rw [lintegral_map hf (continuous_mul_const _).measurable]
-  have h3 : Measurable (Function.uncurry fun (κ : GL (Fin (n + 1)) K) (x : GL (Fin n) K) => ff a (κ * up n.le_succ x)) :=
-    hf.comp (continuous_fst.mul ((cont_up n.le_succ).comp continuous_snd)).measurable
-  rw [lintegral_lintegral_swap h3.aemeasurable, lintegral_congr_ae h1, lintegral_const, measure_univ, mul_one]
-
 end GeneralLinearForms.GodementJacquet.GindikinKarpelevichIntegral

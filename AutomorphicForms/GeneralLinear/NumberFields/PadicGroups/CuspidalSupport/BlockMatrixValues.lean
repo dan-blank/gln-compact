@@ -44,9 +44,6 @@ theorem pad_apply (x : Matrix (Fin m₁) (Fin m₂) R) (a b) :
 theorem pad_add (x y : Matrix (Fin m₁) (Fin m₂) R) : pad n i k (x + y) = pad n i k x + pad n i k y := by simp only [pad, Matrix.mul_add, Matrix.add_mul]
 theorem pad_sub (x y : Matrix (Fin m₁) (Fin m₂) R) : pad n i k (x - y) = pad n i k x - pad n i k y := by simp only [pad, Matrix.mul_sub, Matrix.sub_mul]
 theorem pad_neg (x : Matrix (Fin m₁) (Fin m₂) R) : pad n i k (-x) = -pad n i k x := by simp only [pad, Matrix.mul_neg, Matrix.neg_mul]
-theorem pad_smul (c : R) (x : Matrix (Fin m₁) (Fin m₂) R) : pad n i k (c • x) = c • pad n i k x := by simp only [pad, Matrix.mul_smul, Matrix.smul_mul]
-theorem pad_zero : pad n i k (0 : Matrix (Fin m₁) (Fin m₂) R) = 0 := by simp [pad]
-theorem pad_self (x : Matrix (Fin n) (Fin n) R) : pad n 0 0 x = x := Matrix.ext fun a b => by simp [pad_apply]
 theorem pad_mul (h : k + m₂ ≤ n) (x : Matrix (Fin m₁) (Fin m₂) R) (y : Matrix (Fin m₂) (Fin m) R) : pad n i k x * pad n k l y = pad n i l (x * y) := by
   simp only [pad, Matrix.mul_assoc]; rw [← Matrix.mul_assoc _ᵀ, transpose_inclusion_mul_self h, Matrix.one_mul]
 theorem pad_mul_apart (h : k + m₂ ≤ i' ∨ i' + m ≤ k) (x : Matrix (Fin m₁) (Fin m₂) R) (y : Matrix (Fin m) (Fin m') R) : pad n i k x * pad n i' k' y = 0 := by
@@ -58,7 +55,6 @@ end ring
 variable {K : Type} [Field K] [NumberField K] {v : Pl K} {n m m' m₁ m₂ i k i' k' l : ℕ} {t : kv v}
 
 theorem toGL_val {x : Matrix (Fin n) (Fin n) (kv v)} (h : IsUnit x) : (toGL x).val = x := by simp [toGL, h]
-theorem toGL_coe (g : GLv v n) : toGL g.val = g := Units.ext (toGL_val g.isUnit)
 theorem norm_pad_le {x : Matrix (Fin m₁) (Fin m₂) (kv v)} {r : ℝ} (hr : 0 ≤ r) (h : ∀ a b, ‖x a b‖ ≤ r) (a b) : ‖pad n i k x a b‖ ≤ r := by
   rw [pad_apply]; split_ifs; exacts [h _ _, by simpa]
 theorem norm_entry (x : Fin m₁ → Fin m₂ → kv v) (a b) : ‖x a b‖ ≤ ‖x‖ := (norm_le_pi_norm _ _).trans (norm_le_pi_norm x _)
@@ -135,7 +131,6 @@ theorem spot_apply (r s) : (spot n i a).val r s =
 theorem spot_mul : spot n i (a * a') = spot n i a * spot n i a' := Units.ext (by
   simp only [Units.val_mul, spot_val h, mul_add, add_mul, pad_mul h, mul_sub, sub_mul, mul_one, one_mul, pad_sub]; abel)
 theorem spot_one : spot n i (1 : GLv v m) = 1 := by simpa using spot_mul h (1 : GLv v m) 1
-theorem spot_inv : spot n i a⁻¹ = (spot n i a)⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← spot_mul h, inv_mul_cancel, spot_one h])
 theorem det_spot : (spot n i a).val.det = a.val.det := by rw [spot_val h, pad, det_one_add_mul_comm, ← Matrix.mul_assoc, transpose_inclusion_mul_self h]; simp
 theorem blockEmbedding_diagonal (s : Fin m → (kv v)ˣ) : spot n i (dg s) = dg fun r => if h : i ≤ r.val ∧ r.val - i < m then s ⟨_, h.2⟩ else 1 := by
   ext r c
@@ -172,6 +167,4 @@ theorem sup_spot : sup 0 (spot n i a) = sup 0 a := by
   simp
 end spot
 theorem spot_zero (le : m ≤ n) (a : GLv v m) : spot n 0 a = up le a := by ext r s; simp [spot_apply (show 0 + m ≤ n by omega), up_apply]
-theorem spot_self (a : GLv v n) : spot n 0 a = a := by rw [spot_zero le_rfl, up_self]
-
 end GeneralLinearForms.Deligne

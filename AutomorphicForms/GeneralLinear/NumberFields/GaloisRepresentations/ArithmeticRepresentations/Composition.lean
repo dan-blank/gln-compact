@@ -32,16 +32,4 @@ theorem fromGeometry {ℓ : ℕ} [Fact ℓ.Prime] (B : Base K ℓ) (Cl : ClosedU
   obtain ⟨x, y⟩ := Cl.subquotient _ _ r t ar' sq
   exact ⟨x, _, fun j => y j _ _ (((B.chart C j).twist _ m _ _ tw).2.2 _ _ (p α a j).1)⟩
 
-theorem formSide_of (t : AdelicTransferComparison.Transfers) (P : ∀ (K : Type) [Field K] [NumberField K], St_pole K) (G : GaloisSide) : FormSide := by
-  intro K _ _
-  have F {ℓ : ℕ} [Fact ℓ.Prime] (j : PadicAlgCl ℓ ≃+* ℂ) := s_form t (P K) (fun ℓ _ => ((G K).2 ℓ).2.2.2.1) j
-  refine ⟨fun d c S s α a i l => ?_, fun ℓ _ j d r => ⟨F j d r, fun g => ?_⟩⟩
-  · obtain ⟨j⟩ := SteinbergRankThree.Full.nonempty_ringEquiv 2
-    obtain ⟨⟨b, V, -, h⟩, H⟩ := ((G K).2 2).2.2.2.2.1 d c S s
-    obtain ⟨ar, p⟩ := H j b V (h j) i l
-    exact F j _ _ _ _ ar (p α a j).1
-  · obtain ⟨ar, w, p⟩ := ((G K).2 ℓ).2.2.2.2.2 d r g
-    obtain ⟨a, p⟩ := p j
-    exact ⟨w, a, p, F j _ _ _ _ ar p⟩
-
 end GeneralLinearForms.Reciprocity.ArithmeticRepresentations₂

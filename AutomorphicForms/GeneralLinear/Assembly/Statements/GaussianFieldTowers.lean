@@ -110,7 +110,6 @@ def Chi : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K], (�
   (∀ᶠ v : Pl K in cofinite, ∀ b : Sys K, res K (inductionToRat b) v = ∑ σ : Gal(K/ℚ), b (Hk.gal σ v)) ∧ (AllRanksTemperedAE K → ∀ S (c : Sys K) (σ : Gal(K/ℚ)), IsUnimodularCuspidalOff S c → IsWeaklyAutomorphic fun v => c (Hk.gal σ v))
 def St_chi : Prop := Degs → AllFieldsUnramifiedCharacterRules → Was → Chi
 def Match : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] (R : Sys K → Prop), Ring R → AllRanksTemperedAE ℚ → AllRanksTemperedAE K → WeakInduction ℚ K → ∀ S c, IsUnimodularCuspidalOff S c → R c
-def St_match : Prop := Mns → AllFieldsUnramifiedCharacterRules → Was → WaP → Avg → SystemClassClosureAndUniqueness → Chi → Match
 def GalP : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] (R : Sys K → Prop), Ring R → AllRanksTemperedAE ℚ → FieldsBelow.ProductsExactOffLevelPlaces ℚ → WeakInduction ℚ K → WeakBaseChange ℚ K → WPr K
 def St_gal : Prop := Mns → Degs → Was → SystemClassClosureAndUniqueness → Match → GalP
 
@@ -138,8 +137,6 @@ def St_eig : Prop := ∀ (K : Type) [Field K] [NumberField K], (∀ (f : Form K)
 def GaussianFieldWeakTransfers : Prop := Frame2 → AllRanksTemperedAE ℚ → WeakInduction ℚ GaussianRationalField ∧ WeakBaseChange ℚ GaussianRationalField
 def St_gauss : Prop := ToE → St_eig → Degs → Was → Rng → GaussianFieldWeakTransfers
 
-def St_tow : Prop := PrimeSteps → ∀ (k : Type) [Field k] [NumberField k], Tower k → (WeakInduction ℚ k ∧ WeakBaseChange ℚ k) ∧ (CyP ℚ → WPr k) ∧
-  ∀ (L : Type) [Field L] [NumberField L] [Algebra k L] [IsGalois k L], Group.IsSolvable Gal(L/k) → WeakInduction k L ∧ WeakBaseChange k L
 def TowerFieldConclusionImplication : Prop := Main.Everywhere ℚ → AllRanksTemperedAE ℚ ∧ WPr ℚ ∧ InfinitesimalCharactersAdd ℚ ∧
   ∀ (K : Type) [Field K] [NumberField K], WeakInduction ℚ K → WeakBaseChange ℚ K → WPr K → InfinitesimalCharactersAdd K → EndsOver K
 

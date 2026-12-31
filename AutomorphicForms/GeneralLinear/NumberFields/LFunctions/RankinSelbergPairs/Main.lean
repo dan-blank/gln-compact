@@ -39,7 +39,4 @@ theorem factors : St_factors K := s_factors K (monomials K) (s_series K) (models
   (s_equation K (stable K) (monomials K) (s_series K) (models K) (s_twists K) (s_characters K (s_chevalley K)) (global K))
 end
 
-theorem result (t : AdelicTransferComparison.Transfers) : Result :=
-  result_of (fun K _ _ _ => ⟨factors K, s_degrees K, s_locality K (factors K), s_injective K (s_invariant K) (factors K) (s_rootsUnique K)⟩) t
-
 end GeneralLinearForms.Pairs

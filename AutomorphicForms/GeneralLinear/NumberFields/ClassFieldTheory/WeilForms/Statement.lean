@@ -49,9 +49,6 @@ def Matches (R : Family) (e : Qbar →+* PadicAlgCl p) (g : LG p) (w : F.W) : Pr
   ∀ (E : Type) [Field E] [NumberField E] (i : E →+* Qbar) (χ : IC E →ₜ* Circle), w ∈ F.H i → (χ (F.a i w) : ℂ) = R (e.comp i) (heckeCharacterSystem χ) g
 def MatchesInf (A : ArchFamily) (e : Qbar →+* ℂ) (g : RealWeilGroup) (w : F.W) : Prop := (∀ x, e (F.gal w x) = ac g (e x)) ∧
   ∀ (E : Type) [Field E] [NumberField E] (i : E →+* Qbar) (χ : IC E →ₜ* Circle), w ∈ F.H i → (χ (F.a i w) : ℂ) = A (e.comp i) (heckeCharacterSystem χ) g
-def HasPlaces (R : Family) (A : ArchFamily) : Prop := (∀ e : Qbar →+* ℂ, ∃ l : RealWeilGroup →ₜ* F.W, ∀ g, F.MatchesInf A e g (l g)) ∧
-  ∀ (p : Nat.Primes) (e : Qbar →+* PadicAlgCl p), ∃ l : LG p →ₜ* F.W, ∀ g, F.Matches R e g (l g) ∧ ∀ d : ℕ, QuaternionForms.WeilGroup.deg g.1 = d → F.IsLocal e d (l g)
-
 variable (D : Datum K N) (i : N →+* Qbar)
 def WeilFormLGroup : Subgroup (D.L × F.W) where
   carrier := {G | F.Over i G.2 G.1.right}
@@ -76,19 +73,6 @@ structure Lifts (R : Family) (A : ArchFamily) : Prop where
   inf : ∀ (e : Qbar →+* ℂ) g, (Outer g → ComplexEmbedding.IsReal ((e.comp i).comp (algebraMap K N))) → ∃ G : F.WeilFormLGroup D i, ValInf A e g G
   lift : ∃ S : Subgroup (F.WeilFormLGroup D i), (∀ w ∈ F.H (i.comp (algebraMap K N)), ∃ G ∈ S, G.1.2 = w) ∧ ∀ (m : ℕ) (r : Param (F.WeilFormLGroup D i) m), ∃ Y γ, IsLift R A r Y γ ∧
     (Y.r = 1 ↔ 0 < m ∧ ∀ X : Matrix (Fin m) (Fin m) ℂ, (∀ G ∈ S, Commute X (r G).val) → ∃ c : ℂ, X = c • 1)
-def Unbounded : Prop := ∀ (m : ℕ) (r : F.WeilFormLGroup D i →ₜ* GL (Fin m) ℂ),
-  (∃ s : Multiset (ℝ × (d : ℕ) × Param (F.WeilFormLGroup D i) d), ∀ G, (r G).val.charpoly.roots = s.bind fun x => (x.2.2 G).val.charpoly.roots.map (· * (Real.exp (-x.1 * F.pos G.1.2) : ℂ))) ∧
-  ∃ Y : RealIsobaricSum K, Y.rank = m ∧ (∀ᶠ v in cofinite, ∃ b, Y.HasIsobaricSatakeParameters v b) ∧ ∀ (p : Nat.Primes) (e : Qbar →+* PadicAlgCl p) Q G, IsSatake e Q G →
-    ∀ b, Y.HasIsobaricSatakeParameters (Q.under (𝓞 K)) b ↔ b = (r G).val.charpoly.roots ∧ ∀ I, IsInertia e I → r I = 1
-def ArtinWeil (R : Family) (A : ArchFamily) (i : K →+* Qbar) : Prop := ∀ (m : ℕ) (r : Param (F.H i) m), ∃ (Y : RealIsobaricSum K) (γ : Sys K), Has Y γ ∧ Y.rank = m ∧ (Y.r = 1 ↔ Schur r) ∧
-  (∀ e g (w : F.H i), F.MatchesInf A e g w → A (e.comp i) γ g = (r w).val.trace) ∧ ∀ (p : Nat.Primes) (e : Qbar →+* PadicAlgCl p) (w : F.H i),
-    (∀ g, F.Matches R e g w → R (e.comp i) γ g = (r w).val.trace) ∧
-    ∀ v, PlaceOf (e.comp i) v → F.IsLocal e (primeDegreeK v) w → ∀ b, Y.HasIsobaricSatakeParameters v b ↔ b = (r w).val.charpoly.roots ∧ ∀ u : F.H i, F.IsLocal e 0 u → r u = 1
 end Pre
 
-def EndWeil : Prop := (∃ F : Pre, F.IsWeil) ∧ (∀ F F' : Pre, F.IsWeil → F'.IsWeil → ∃ θ : F.W ≃ₜ* F'.W, F.Keeps F' θ) ∧
-  ∃ (R : Family) (A : ArchFamily), IsRec R ∧ (∀ (K : Type) [Field K] [NumberField K], IsArch (A (K := K))) ∧ ∀ F : Pre, F.IsWeil → F.HasPlaces R A ∧
-    ∀ (K : Type) [Field K] [NumberField K], (∀ i : K →+* Qbar, F.ArtinWeil R A i) ∧
-      ∀ (N : Type) [Field N] [NumberField N] [Algebra K N] [IsGalois K N] (D : Datum K N) (i : N →+* Qbar), F.Lifts D i R A ∧ F.Unbounded D i
-def JoinWeil : Prop := AdelicTransferComparison.Transfers → EndWeil
 end GeneralLinearForms.WeilForms

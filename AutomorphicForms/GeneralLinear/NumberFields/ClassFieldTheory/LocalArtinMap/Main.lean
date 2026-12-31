@@ -21,6 +21,4 @@ theorem endClassOf [Footing] : EndClass := by
   obtain ⟨E, hE, -⟩ := b N e he le
   exact ⟨E, _, inferInstance, _, hE⟩
 
-theorem endClass : EndClass := @endClassOf Footing.free
-
 end GeneralLinearForms.Deligne

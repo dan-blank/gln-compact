@@ -44,8 +44,6 @@ def R : WeightFunction₂ r →ₗ[ℂ] WeightFunction₂ r where
   map_smul' c F := by funext l; by_cases h : Antitone l <;> simp [h]
 lemma R_pos (F : WeightFunction₂ r) {l} (h : Antitone l) : R F l = F (l + del r) := by simp [R, h]
 lemma R_neg (F : WeightFunction₂ r) {l} (h : ¬Antitone l) : R F l = 0 := by simp [R, h]
-lemma dom_R (F : WeightFunction₂ r) : Dom (R F) := fun _ h => R_neg F h
-
 lemma Alt.zero {F : WeightFunction₂ r} (hF : Alt F) {ν : Fin r → ℤ} {i j} (hij : i ≠ j) (h : ν i = ν j) : F ν = 0 := by
   have h1 := hF i j hij ν
   have : ν ∘ Equiv.swap i j = ν := by
@@ -141,10 +139,6 @@ lemma Rep.comm {f g : WeightFunction₂ r → WeightFunction₂ r} {a b} (hf : R
   have h2 := ((hg.comp hf) F hF).2
   rw [mul_comm] at h2
   exact h1.trans h2.symm
-lemma Rep.dom {f : WeightFunction₂ r → WeightFunction₂ r} {a} (hf : Rep f a) {s : WeightFunction₂ r} (hs : Dom s) : Dom (f s) := by
-  obtain ⟨F, hF, rfl⟩ := hs.ext
-  rw [(hf F hF).2]; exact dom_R _
-
 def E (ε : ℤ) (i : ℕ) : Lr r := ∑ I ∈ Finset.powersetCard i (Finset.univ : Finset (Fin r)), t fun j => if j ∈ I then ε else 0
 def H (ε : ℤ) (j : ℕ) : Lr r := ∑ δ ∈ Finset.Nat.antidiagonalTuple r j, t fun i => ε * (δ i : ℤ)
 

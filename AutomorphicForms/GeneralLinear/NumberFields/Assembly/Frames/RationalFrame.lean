@@ -71,13 +71,4 @@ def frame {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.S
   pos_ι := hc.pos
   completes := fun π => let ⟨μ, h, ⟨c⟩⟩ := hc.out π; ⟨μ, hasShifts h, ⟨completion c⟩⟩
 
-theorem nonempty_frame {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hR : Realised Q)
-    (hC : ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n ℚ, FormsAsCovers.Statement.IsCover f) : Nonempty Frame := by
-  obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.Main.equipped_exists
-  obtain ⟨Z, N, hA⟩ := (LanglandsGroupTheory.Main.theorem4 L Θ).2
-  obtain ⟨ι, hι⟩ := FiniteCoverTheory.Main.setting.infinite N hE
-  obtain ⟨Λ⟩ := (FiniteCoverTheory.Main.setting.labels hE hA hι ℚ).1
-  obtain ⟨Fr, hFr, hc⟩ := hι
-  exact ⟨frame hK hR hC hE hA Λ hFr hc⟩
-
 end GeneralLinearForms.Link

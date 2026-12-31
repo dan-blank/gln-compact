@@ -59,17 +59,4 @@ def St_cyc : Prop := ∀ (K E : Type) [Field K] [NumberField K] [Field E] [Numbe
       (∀ w : Pl E, w.under (𝓞 K) = Q.under (𝓞 K) → Nat.card {x : E →ₐ[K] N // below x.toRingHom Q = w} = w.asIdeal.inertiaDeg (𝓞 K)) ∧
       ∀ x : E →ₐ[K] N, (below x.toRingHom Q).under (𝓞 K) = Q.under (𝓞 K) ∧ ∀ (σ : Gal(N/K)) (j : ℕ), IsFr Q (placeAbsNorm₂ (Q.under (𝓞 K)) ^ j) σ →
         below (σ.toAlgHom.comp x).toRingHom Q = below x.toRingHom Q ∧ (σ.toAlgHom.comp x = x ↔ (below x.toRingHom Q).asIdeal.inertiaDeg (𝓞 K) ∣ j)
-def TensorInductionOfFunctorial : Prop := WreathRulesAndCycleRepresentatives → Ten → St_cyc → ∀ R : Family, Functorial R → TensorInduction R
-def St_asai : Prop := Ten → (∀ (k : Type) [Field k] [NumberField k], Main.Unramified k) → ∀ R : Family, Functorial R → AsaiLiftsExist R
-
-theorem glue (l1 : WreathRulesAndCycleRepresentatives) (l2 : TensorRepresentationOfWreath) (l3 : St_dec) (l4 : St_par) (l5 : St_cls) (l6 : St_sat) (l7 : St_fac) (l8 : St_inf) (l9 : St_cyc) (l10 : TensorInductionOfFunctorial)
-    (l11 : St_asai) (F : Frame4) (M : Model) (h : AsaiModelHypotheses M) : EndTwisted :=
-  have gl := l4 l1 M h
-  have ⟨br, cl⟩ := l5 l1 l3 M h gl
-  have fu : Functorial M.fam := fun K N _ _ _ _ _ _ D => ⟨cl K N D, fun m r c =>
-    have ⟨γ, wa, rk, e⟩ := gl K N D m r c
-    have ⟨Y, hY, s⟩ := l6 l3 M h br K N D m r γ wa e
-    ⟨Y, γ, hY, rk Y hY, s, l7 l3 M h br K N D m r γ wa e, l8 F M h K N D (cl K N D) m r Y γ c hY s, e⟩⟩
-  ⟨M.fam, h.isRec, fu, l10 l1 (l2 l1) l9 _ fu, l11 (l2 l1) (fun k _ _ g => ((M.ev k).1 g).2.2.2.1) _ fu⟩
-
 end GeneralLinearForms.Twisted

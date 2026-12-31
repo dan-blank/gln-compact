@@ -86,7 +86,6 @@ theorem nn_d {v} (a : 0 ≤ B.b.repr v) : 0 ≤ B.d v := nn_ind (p := fun v => 0
 variable {Φ : B.A →+* WeightLaurentPolynomials n} (g : B.IsGenericMap₂ Φ)
 include g
 theorem IsGenericMap₂.ne (u) : Φ (B.b u) ≠ 0 := fun z => by have := g.2.2.2 (B.b u); rw [z, map_zero] at this; exact (B.dp u).ne (by exact_mod_cast this)
-theorem IsGenericMap₂.nn {v} (a : 0 ≤ B.b.repr v) (η) : 0 ≤ (Φ v).coeff η := nn_ind (p := fun v => 0 ≤ (Φ v).coeff η) (g.2.2.1 · η) (by simp) (fun _ _ p q => by rw [map_add]; exact add_nonneg p q) a
 theorem IsGenericMap₂.dx : B.d B.x = n := by have := g.2.2.2 B.x; rw [g.1, es1] at this; simp [eval_monomial_circle, mon] at this; exact_mod_cast this.symm
 end Br
 end UnramifiedPlaces.BasedRingRigidity

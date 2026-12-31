@@ -25,9 +25,6 @@ def blockIndexEquiv₂ : Fin m ⊕ Fin m' ≃ Fin n := finSumFinEquiv.trans (fin
 @[simp] theorem hi_inj {j j'} : hi h j = hi h j' ↔ j = j' := by simp [Fin.ext_iff]
 @[simp] theorem lo_ne_hi (i j) : lo h i ≠ hi h j := fun e => by have := congrArg Fin.val e; simp at this; omega
 @[simp] theorem hi_ne_lo (i j) : hi h j ≠ lo h i := (lo_ne_hi h i j).symm
-theorem lo_or_hi (a : Fin n) : (∃ i, a = lo h i) ∨ ∃ j, a = hi h j := by
-  rcases (blockIndexEquiv₂ h).surjective a with ⟨i | j, rfl⟩
-  exacts [.inl ⟨i, rfl⟩, .inr ⟨j, rfl⟩]
 theorem forall_lo_hi {P : Fin n → Prop} : (∀ a, P a) ↔ (∀ i, P (lo h i)) ∧ ∀ j, P (hi h j) := (blockIndexEquiv₂ h).surjective.forall.trans Sum.forall
 theorem sum_lo_hi {M : Type} [AddCommMonoid M] (f : Fin n → M) : ∑ a, f a = ∑ i, f (lo h i) + ∑ j, f (hi h j) := by rw [← (blockIndexEquiv₂ h).sum_comp, Fintype.sum_sum_type]; rfl
 theorem mem_parab_iff {g : GLv v n} : g ∈ parab m ↔ ∀ i j, g.val (hi h i) (lo h j) = 0 := by simp [mem_parab, forall_lo_hi h, fun i : Fin m => i.2.not_ge]
@@ -58,7 +55,6 @@ def bd : GLv v m × GLv v m' →* GLv v n where
   map_mul' p p' := by simp [blockTriangular_mul]
 theorem bd_val (a : GLv v m) (b : GLv v m') : (bd h (a, b)).val = blockMatrix₂ h a.val 0 0 b.val := rfl
 theorem bd_mul (a a' : GLv v m) (b b' : GLv v m') : bd h (a * a', b * b') = bd h (a, b) * bd h (a', b') := (bd h).map_mul (a, b) (a', b')
-theorem bd_injective : Function.Injective (bd (v := v) h) := fun p p' e => have := (blockMatrix_inj h ..).1 (congrArg Units.val e); Prod.ext (Units.ext this.1) (Units.ext this.2.2.2)
 theorem continuous_bd : Continuous (bd (v := v) h) := by
   have c : Continuous fun p => (bd (v := v) h p).val := continuous_matrix (by
     simp only [forall_lo_hi h, show ∀ p, (bd (v := v) h p).val = _ from fun p => bd_val h p.1 p.2, blockMatrix_apply_upper_left, blockMatrix_apply_upper_right, blockMatrix_apply_lower_left, blockMatrix_apply_lower_right]
@@ -68,13 +64,6 @@ theorem bd_left (a : GLv v m) : bd h (a, 1) = up (by omega) a := Units.ext (Matr
 theorem transposeInv_blockDiagonal (a : GLv v m) (b : GLv v m') : transposeInverse₃ (bd h (a, b)) = bd h (transposeInverse₃ a, transposeInverse₃ b) := Units.ext (by
   show (bd h (a, b))⁻¹.valᵀ = _
   rw [← map_inv, Prod.inv_mk, bd_val, bd_val, blockMatrix_transpose, transpose_zero, transpose_zero]; rfl)
-theorem bd_assoc {i j r : ℕ} (h₁ : i + j = m) (h₂ : j + m' = r) (h₃ : i + r = n) (a : GLv v i) (b : GLv v j) (c : GLv v m') : bd h (bd h₁ (a, b), c) = bd h₃ (a, bd h₂ (b, c)) := by
-  have e₁ (x) : lo h (lo h₁ x) = lo h₃ x := rfl
-  have e₂ (x) : lo h (hi h₁ x) = hi h₃ (lo h₂ x) := rfl
-  have e₃ (x) : hi h x = hi h₃ (hi h₂ x) := Fin.ext (by simp; omega)
-  refine Units.ext (Matrix.ext ?_)
-  simp only [forall_lo_hi h, forall_lo_hi h₁, bd_val, blockMatrix_apply_upper_left, blockMatrix_apply_upper_right, blockMatrix_apply_lower_left, blockMatrix_apply_lower_right]
-  simp [e₁, e₂, e₃]
 def upperRightBlockEquiv : (Blk n m → kv v) ≃ₗ[kv v] Matrix (Fin m) (Fin m') (kv v) where
   toFun z := of fun i j => z ⟨(lo h i, hi h j), i.2, Nat.le_add_right _ _⟩
   invFun x p := x ⟨p.1.1, p.2.1⟩ ⟨p.1.2 - m, by have := p.1.2.2; have := p.2.2; omega⟩
@@ -87,8 +76,6 @@ theorem norm_le_iff_upperRightBlockEquiv {z : Blk n m → kv v} {r : ℝ} (hr : 
   rw [pi_norm_le_iff_of_nonneg hr]
   exact ⟨fun a i j => a _, fun a p => congrFun ((upperRightBlockEquiv h).symm_apply_apply z) p ▸ a _ _⟩
 theorem unipotentBlock_eq_blockTriangular (z : Blk n m → kv v) : (uni z : GLv v n) = bt h 1 (upperRightBlockEquiv h z) 1 := Units.ext (Matrix.ext (by simp [forall_lo_hi h, blockTriangular_val, uni_apply, one_apply, upperRightBlockEquiv_apply, fun i : Fin m => i.2.not_ge]))
-theorem bd_uni (a : GLv v m) (b : GLv v m') (z : Blk n m → kv v) : bd h (a, b) * uni z * (bd h (a, b))⁻¹ = uni ((upperRightBlockEquiv h).symm (a.val * upperRightBlockEquiv h z * b⁻¹.val)) := by
-  rw [← map_inv, unipotentBlock_eq_blockTriangular h, unipotentBlock_eq_blockTriangular h]; exact Units.ext (by simp [bd_val, blockTriangular_val, blockMatrix_mul₂, -map_inv])
 theorem superdiagonalSum_blockTriangular (a : GLv v m) (x) (b : GLv v m') : sup 0 (bt h a x b) = sup 0 a + sup 0 b + ∑ i, ∑ j, if i.val + 1 = m ∧ j.val = 0 then x i j else 0 := by
   simp only [sup, sum_lo_hi h, blockTriangular_val, blockMatrix_apply_upper_left, blockMatrix_apply_upper_right, blockMatrix_apply_lower_left, blockMatrix_apply_lower_right, Finset.sum_add_distrib, lo_val, hi_val, zero_le, true_and, add_assoc, add_right_inj, Matrix.zero_apply, ite_self,
     Finset.sum_const_zero, zero_add]
@@ -139,21 +126,9 @@ theorem Blocks.uni_iff (H : Blocks h g a b) : Uni g ↔ Uni a ∧ Uni b := by
   obtain ⟨x, rfl⟩ := blocks_iff_exists_blockTriangular.1 H
   simp only [Uni, Fin.le_def, forall_lo_hi h, lo_val, hi_val]
   simp [blockTriangular_val, fun (i : Fin m) (j : ℕ) => show ¬ m + j ≤ i by omega]
-theorem Blocks.lastRow_blocks (H : Blocks h g a b) (hm : 0 < m') : (∀ i, lastRow₄ g (lo h i) = 0) ∧ ∀ j, lastRow₄ g (hi h j) = lastRow₄ b j := by
-  obtain ⟨x, rfl⟩ := blocks_iff_exists_blockTriangular.1 H
-  subst h
-  simp [RankinSelbergDefinitions.lastRow₄, RankinSelbergDefinitions.lastEntry, sum_lo_hi rfl, blockTriangular_val, ite_apply, add_assoc, fun i : Fin m => show ¬ i + 1 = m + m' by omega]
 theorem blocks_one_one : Blocks h u 1 1 ↔ u ∈ upper m := blocks_iff_exists_blockTriangular.trans ⟨fun ⟨x, e⟩ => ⟨(upperRightBlockEquiv h).symm x, by simp [e, unipotentBlock_eq_blockTriangular h]⟩, fun ⟨z, e⟩ => ⟨_, e.symm.trans (unipotentBlock_eq_blockTriangular h z)⟩⟩
 theorem Blocks.left (H : Blocks h g a b) : g * (bd h (a, b))⁻¹ ∈ upper m := blocks_one_one.1 (by simpa using H.mul (blocks_bd h a b).inv)
 theorem Blocks.right (H : Blocks h g a b) : (bd h (a, b))⁻¹ * g ∈ upper m := blocks_one_one.1 (by simpa using (blocks_bd h a b).inv.mul H)
-theorem Blocks.stage_left {i j r : ℕ} {h₁ : i + j = m} (h₂ : j + m' = r) (h₃ : i + r = n) {a₁ : GLv v i} {a₂ : GLv v j} (H : Blocks h g a b) (H' : Blocks h₁ a a₁ a₂) :
-    ∃ c, Blocks h₃ g a₁ c ∧ Blocks h₂ c a₂ b := by
-  have e₁ (x) : lo h₃ x = lo h (lo h₁ x) := rfl
-  have e₂ (x) : hi h₃ (lo h₂ x) = lo h (hi h₁ x) := rfl
-  have e₃ (x) : hi h₃ (hi h₂ x) = hi h x := Fin.ext (by simp; omega)
-  obtain ⟨x, rfl⟩ := blocks_iff_exists_blockTriangular.1 H
-  obtain ⟨y, rfl⟩ := blocks_iff_exists_blockTriangular.1 H'
-  exact ⟨_, blocks_iff.2 (by simp [mem_parab_iff h₃, forall_lo_hi h₂, blockTriangular_val, e₁, e₂, e₃]), blocks_blockTriangular h₂ a₂ (x.submatrix (hi h₁) id) b⟩
 theorem Blocks.stage_right {i j r : ℕ} {h₁ : i + j = m'} (h₂ : m + i = r) (h₃ : r + j = n) {b₁ : GLv v i} {b₂ : GLv v j} (H : Blocks h g a b) (H' : Blocks h₁ b b₁ b₂) :
     ∃ c, Blocks h₃ g c b₂ ∧ Blocks h₂ c a b₁ := by
   have e₁ (x) : hi h₃ x = hi h (hi h₁ x) := Fin.ext (by simp; omega)
@@ -184,8 +159,6 @@ theorem blocks_upper_right {j : ℕ} (hu : u ∈ upper (m + j)) : ∃ b ∈ uppe
   obtain ⟨a, b, H⟩ := exists_blocks h (parab_of_upper m hu)
   obtain rfl : a = 1 := Units.ext (Matrix.ext fun i l => by rw [← (blocks_iff.1 H).2.1, mem_upper.1 hu _ _ (by simp; omega)]; simp [one_apply])
   exact ⟨b, mem_upper.2 fun i l c => by rw [← (blocks_iff.1 H).2.2, mem_upper.1 hu _ _ (by simpa using c)]; simp, H⟩
-theorem bd_upper_left (ha : a ∈ upper k) : bd h (a, 1) ∈ upper k := mem_upper.2 (by simpa [forall_lo_hi h, bd_val, one_apply] using mem_upper.1 ha)
-theorem bd_upper_right {j : ℕ} (hb : b ∈ upper j) : bd h (1, b) ∈ upper (m + j) := mem_upper.2 (by simpa [forall_lo_hi h, bd_val, one_apply] using mem_upper.1 hb)
 theorem iwasawa_blocks (g : GLv v n) : ∃ y a b, Blocks h y a b ∧ ∃ κ ∈ KO v n, g = y * κ := have ⟨p, a, b⟩ := iwasawa_parab m g; have ⟨c, d, H⟩ := exists_blocks h a; ⟨p, c, d, H, b⟩
 theorem clear_upper (d : GLv v m') (hd : g.val.submatrix (hi h) (hi h) = d.val) : (bt h 1 (g.val.submatrix (lo h) (hi h) * d⁻¹.val) 1)⁻¹ * g ∈ parabBar m := (mem_parabBar_iff h).2 fun i j => by
   have (x : Matrix (Fin m) (Fin m') (kv v)) : ((bt h 1 x 1)⁻¹ * g).val = _ := (congrArg (_ * ·) (eq_blockMatrix h g.val)).trans (blockMatrix_mul₂ ..)
@@ -207,7 +180,6 @@ theorem grp_split (k : ℕ) (hg : g ∈ e.grp n) : ∃ u ∈ e.grp n ∩ upper k
     simpa using entry_mul (norm_nonneg e.1) zero_le_one (x := g.val.submatrix (lo h) (hi h)) (fun i j => by simpa using hg.2 (lo h i) (hi h j)) (mem_integralGL_iff_norm_det_eq_one.1 (inv_mem hd.1)).1 i j
   · exact ⟨1, ⟨Level.one_mem, (upperGrp k).one_mem⟩, mem_parabBar.2 fun a b _ _ => by omega⟩
 theorem grp_split' (k : ℕ) (hg : g ∈ e.grp n) : ∃ u ∈ e.grp n ∩ upper k, g * u⁻¹ ∈ parabBar k := have ⟨u, a, b⟩ := grp_split k (Level.inv_mem hg); ⟨u⁻¹, ⟨Level.inv_mem a.1, (upperGrp k).inv_mem a.2⟩, by simpa using inv_mem b⟩
-theorem grp_split_lower (k : ℕ) (hg : g ∈ e.grp n) : ∃ u ∈ e.grp n ∩ lower k, u⁻¹ * g ∈ parab k := have ⟨u, a, b⟩ := grp_split k (transposeInv_mem_grp_iff.2 hg); ⟨transposeInverse₃ u, ⟨transposeInv_mem_congruenceSubgroup a.1, transposeInv_mem_lower_iff.2 a.2⟩, transposeInv_mem_parabBar_iff.1 (by rw [transposeInv_mul]; exact b)⟩
 theorem iwasawa_upper (k : ℕ) (g : GLv v n) : ∃ u ∈ upper k, ∃ y ∈ diagBlocks k, ∃ κ ∈ KO v n, g = u * y * κ := have ⟨p, a, κ, b, c⟩ := iwasawa_parab k g; have ⟨y, d, e, _⟩ := parab_split a; ⟨_, e, y, d, κ, b, by simp [c]⟩
 
 end GeneralLinearForms.LocalBijection

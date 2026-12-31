@@ -26,6 +26,4 @@ def St_mean : Prop := ∀ [AdeleTopologyProperties ℚ] (m : ℕ) (F : CuspEigen
   ∀ ξ, F.V ξ → (∀ x, ∃ u : AdelicBoundedContinuous ℚ (m + 1), ⇑u = mean ν (infinitePlaceEmbedding _ X.er) y ξ x ∧ IsCuspidalFunction₂ ⇑u ∧ co 1 0 ⇑u = mean ν (infinitePlaceEmbedding _ X.er) y (co 1 0 ξ) x) ∧ ∀ 𝔫, ∀ Ψ ∈ Forms F k 𝔫,
     ∑ I : Fin k → Fin (m + 1), ip (mean ν (infinitePlaceEmbedding _ X.er) y ξ fun a => Pi.single (I a) 1) (Ψ fun a => Pi.single (I a) 1) = k.factorial * ip ξ (Ψ y)
 def St_weight : Prop := ∀ [AdeleTopologyProperties ℚ] (m : ℕ) (F : CuspEigenformOfRank ℚ m) (X : Setup F), 0 < m → (∀ z ∈ X.l, z.re = 0) → HasWeight F X.𝔠 (X.L.countP fun x => Odd x.1)
-def St_lift : Prop := Weights ∧ (AdelicTransferComparison.Transfers → OfShifts ∧ MaassPowers)
-
 end GeneralLinearForms.Least

@@ -61,7 +61,4 @@ def ExactLiftsAtFinitePlaces : Prop := ∀ [Algebra K Qbar] (s : ℕ) (E : Fin s
 def EndRec : Prop := ∃ R : Family, IsRec R ∧ ∀ (K : Type) [Field K] [NumberField K], LiftsRec K R ∧ ExactLiftsAtFinitePlaces K R ∧ Spherical K R ∧
   ∀ R' : Family, IsRec R' → ∀ (p : Nat.Primes) (t : K →+* PadicAlgCl p) γ, IsWeaklyAutomorphic γ → ∀ g ∈ CompletionLanglandsSubgroup t, R' t γ g = R t γ g
 
-def JoinRec : Prop := FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-  FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → AllWeakTransfers → EndRec
-
 end GeneralLinearForms.Local

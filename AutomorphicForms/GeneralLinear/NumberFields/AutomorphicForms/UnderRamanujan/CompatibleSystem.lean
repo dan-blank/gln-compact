@@ -13,21 +13,9 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.LanglandsGroup
 def RationalParameterCorrespondence : Prop := ∀ (L : GaussianFoundations.Lin) [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] (Θ : GaussianFoundations.Integers.Theta L), LanglandsGroupTheory.Equipped L →
   (∀ γ : Sys ℚ, LanglandsGroupTheory.Represents Θ γ → IsWeaklyAutomorphic γ) ∧ ∀ S (c : Sys ℚ), IsUnimodularCuspidalOff S c → LanglandsGroupTheory.Represents Θ c
 
-theorem RationalParameterCorrespondence.of_core (C : Descent.Core) : RationalParameterCorrespondence := fun L _ _ Θ hE => ⟨(C.2 L Θ hE).1, fun S c h => ((C.2 L Θ hE).2.2 S c h).1⟩
-
 section
 variable {L : GaussianFoundations.Lin} [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] {Θ : GaussianFoundations.Integers.Theta L} {Z : GaussianFoundations.Flow} {N : GaussianFoundations.Integers.Cover Θ Z}
   {ι : QuaternionForms.WeilReal →ₜ* Z.carrier}
-
-theorem infinite (h : LanglandsGroupTheory.Equipped L) (abs : LanglandsGroupTheory.IsAbsolute N) : ∃ ι, FiniteCoverTheory.IsInfinite N ι := by
-  obtain ⟨_, _, _, _, S, -, m, -⟩ := FiniteCoverTheory.Join.exists_stage h abs
-  exact ⟨_, (FiniteCoverTheory.FiniteCoverConverse.HasInfinite.out S).choose_spec.map m⟩
-
-theorem labels (h : LanglandsGroupTheory.Equipped L) (abs : LanglandsGroupTheory.IsAbsolute N) (F : Type) [Field F] [NumberField F] : Nonempty (LanglandsGroupTheory.Labels N F) := by
-  obtain ⟨_, _, _, _, S, -, m, named⟩ := FiniteCoverTheory.Join.exists_stage h abs
-  have := S.ground.large
-  obtain ⟨k, _, ⟨e⟩⟩ := FiniteCoverTheory.Join.exists_subfield F
-  exact ⟨(named F k e).choose.comap (FiniteCoverTheory.Join.symm_id m) Function.surjective_id⟩
 
 def frame4 (C : RationalParameterCorrespondence)
     (hE : LanglandsGroupTheory.Equipped L) (hA : LanglandsGroupTheory.IsAbsolute N) (Λ : ∀ (E : Type) [Field E] [NumberField E], LanglandsGroupTheory.Labels N E)
@@ -70,15 +58,5 @@ def frame4 (C : RationalParameterCorrespondence)
     rw [show T = Maass.Legs.primesAbove E p from Finset.ext fun v => (hT v).trans Maass.Legs.mem_primesAbove.symm]
     exact h θ hθ x
 end
-
-theorem weil_compatible [RamH] (C : RationalParameterCorrespondence) {K : Type} [Field K] [NumberField K] (wi : WeakInduction ℚ K) (wb : WeakBaseChange ℚ K) (f : Form K) (x : ℝ) {α : Sys K}
-    (s : ∀ᶠ v in cofinite, Sat v f.φ (α v)) (h : ∀ τ : K →+* ℂ, ∃ l, HasInfinitesimalCharacter τ f.φ l ∧ ∀ z ∈ l, ∃ a : ℤ, z + x = a) :
-    ∃ a, FiniteCoverTheory.Statement.IsWeil α a ∧ FiniteCoverTheory.Statement.IsCompatible α f.n a := by
-  obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.exists_equipped
-  obtain ⟨Z, N, hA⟩ := LanglandsGroupTheory.CountablyMany.exists_absolute Θ
-  obtain ⟨ι, hι⟩ := infinite hE hA
-  have Λ (E : Type) [Field E] [NumberField E] : LanglandsGroupTheory.Labels N E := (labels hE hA E).some
-  obtain ⟨a, ρ, w, e⟩ := cover (frame4 C hE hA Λ hι.choose_spec.1 hι.choose_spec.2) wi wb f x s h
-  exact ⟨a, FiniteCoverTheory.Main.weil hE hA hι K (Λ K) _ a ρ α w e, FiniteCoverTheory.Main.compatible hE hA hι K (Λ K) _ a ρ α w e⟩
 
 end GeneralLinearForms.UnderRamanujan

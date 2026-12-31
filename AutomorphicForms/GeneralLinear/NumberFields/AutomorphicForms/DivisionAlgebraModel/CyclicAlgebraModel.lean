@@ -27,18 +27,4 @@ theorem cyc_model (aw : St_away) (tp : St_top) (cj : EisensteinConjugacyClasses)
   · rw [valuation_eq z]; obtain e | e := ram v m <;> simp only [e, neg_neg, true_or, or_true]
   · rw [ord_mul z z', ord_bar, opp v m]; simp
 
-theorem s_model (k : Type) [Field k] [NumberField k] [ad : AdeleTopologyProperties k] (pr : St_primes k) (aw : St_away) (tp : St_top) (cj : EisensteinConjugacyClasses) (iw : IwahoriCosetRulesAllPlaces k) (nu' : St_nu k) : St_model k := by
-  intro hk n hn
-  obtain ⟨ab, inf⟩ := pr hk
-  obtain ⟨deg, x, -, d, -, hd, -, hx, -⟩ := hk
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  have : IsTotallyComplex k := ⟨fun w => InfinitePlace.not_isReal_iff_isComplex.1 fun r => by
-    simpa [← map_pow, hx, hd] using sq_nonneg (InfinitePlace.embedding_of_isReal r x)⟩
-  refine (inf _ m.succ_pos).mono ?_
-  rintro p ⟨hp, ⟨I⟩⟩
-  have := Fact.mk hp
-  refine ⟨hp, fun v hv => congrArg Nat.cast (I.isFrobenius.pnorm_eq hv), fun S hS => ?_⟩
-  obtain ⟨D, _, a, c, e, P, X⟩ := @cyc_model aw tp cj (I.base (by omega) ⟨x, d, hd, hx⟩ (exists_over k p).choose_spec) ad iw nu' S hS
-  exact ⟨D, _, a, ⟨hn, c, e, inferInstance, ab, ⟨x, d, hd, hx⟩, deg, p, P⟩, X⟩
-
 end GeneralLinearForms.JacquetLanglandsSteinberg

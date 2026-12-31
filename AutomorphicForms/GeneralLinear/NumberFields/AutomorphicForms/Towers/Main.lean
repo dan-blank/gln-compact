@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.FormsWithParameter
+import AutomorphicForms.GeneralLinear.NumberFields.Assembly.Frames.BaseChangeFrame
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.ClosedSubfamilies
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.AdelicSubfamilies
@@ -10,16 +10,31 @@ import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Induc
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.SumsOfEigenforms
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.PlacesAndPrimes
 import AutomorphicForms.GeneralLinear.Assembly.Theorems.RationalField
-import AutomorphicForms.GeneralLinear.Assembly.Theorems.GaussianFieldTowers
+import AutomorphicForms.GeneralLinear.Assembly.Towers.DirichletMeans
+import AutomorphicForms.GeneralLinear.Assembly.Towers.DegreeOnePlaces
+import AutomorphicForms.GeneralLinear.Assembly.Towers.IdeleClassCharacters
+import AutomorphicForms.GeneralLinear.Assembly.Towers.CuspidalSums
+import AutomorphicForms.GeneralLinear.Assembly.Towers.InducedMeans
+import AutomorphicForms.GeneralLinear.Assembly.Towers.DistinctTwists
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Averaging
+import AutomorphicForms.GeneralLinear.Assembly.Towers.FundamentalUnits
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Family
+import AutomorphicForms.GeneralLinear.Assembly.Towers.PowerSums
+import AutomorphicForms.GeneralLinear.Assembly.Towers.GaloisConjugates
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Matching
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Decomposition
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Adjoint
+import AutomorphicForms.GeneralLinear.Assembly.Towers.AbelMeans
+import AutomorphicForms.GeneralLinear.Assembly.Towers.SplitPlaces
+import AutomorphicForms.GeneralLinear.Assembly.Towers.RationalRepresentations
+import AutomorphicForms.GeneralLinear.Assembly.Towers.RootProducts
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Eigenforms
+import AutomorphicForms.GeneralLinear.Assembly.Towers.GaussianField
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Conclusion
+import AutomorphicForms.GeneralLinear.Assembly.Towers.WeakTransfers
 
 namespace GeneralLinearForms.Link
 
 theorem R.real : R.Real := open R in glue sequenceTheoremsPassToClosedSubfamily_holds adelicHypothesesRestrictToSubfamily_holds s_cusp s_sat s_vec s_cl s_ind s_mem placeOverPrimeBelowAndNorm_holds
-
-theorem join_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : TowerConclusionsOfRationalPremises :=
-  fun hI Q F hK hC hB =>
-    haveI : AutomorphicGLn.Statement.IsImaginaryQuadratic LanglandsGroupStatements.GaussianRationalField := FormsAsCovers.Close.isImaginaryQuadratic
-    (R.nonempty_frame2 R.real hI hK hC hB ((H hI).2 Q F hK hC hB) ((H hI).1 _ (F LanglandsGroupStatements.GaussianRationalField) (hK.2 _).1)).elim
-      fun X => ⟨LanglandsGroupStatements.rationalFieldConclusion_holds X.toFrame, LanglandsGroupStatements.endTower X⟩
 
 end GeneralLinearForms.Link

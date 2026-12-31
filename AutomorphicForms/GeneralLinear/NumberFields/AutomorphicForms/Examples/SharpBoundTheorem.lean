@@ -1,6 +1,0 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Examples.TotallyRealGaloisField
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Examples.BoundAttained
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.MaassNewformsLeastEigenvalue.Main
-
-theorem GeneralLinearForms.Examples₂.attained : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.Examples₂.Attained :=
-  GeneralLinearForms.Examples₂.s_attained GeneralLinearForms.Examples₂.s_field GeneralLinearForms.Least.newform GeneralLinearForms.Least.s_sa (GeneralLinearForms.Least.characterParityCorrespondence_of GeneralLinearForms.Least.newform) GeneralLinearForms.Least.systems GeneralLinearForms.Least.conjugation

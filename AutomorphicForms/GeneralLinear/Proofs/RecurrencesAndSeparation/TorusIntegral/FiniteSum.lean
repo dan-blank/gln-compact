@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.LocalTestFunctions.ResidueCardinality
+import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.LocalTestFunctions.UltrametricNorm
 import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.LocalTestFunctions.FinitePlaceComplements
 import AutomorphicForms.GeneralLinear.Proofs.RecurrencesAndSeparation.LocalGroups.CongruenceSubgroup
 import AutomorphicForms.GeneralLinear.Proofs.RecurrencesAndSeparation.LocalGroups.FiniteIndexMean

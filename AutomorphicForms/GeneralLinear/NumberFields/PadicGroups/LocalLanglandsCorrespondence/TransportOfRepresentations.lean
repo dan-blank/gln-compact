@@ -27,7 +27,6 @@ def unit : (kv v)ˣ →* (kv v')ˣ := Units.map e
 def gl : GLv v n →* GLv v' n := GeneralLinearGroup.map e.toRingHom
 theorem gl_val (g : GLv v n) : (gl e g).val = g.val.map e := rfl
 theorem gl_symm (g : GLv v' n) : gl e (gl e.symm g) = g := Units.ext (Matrix.ext fun _ _ => e.apply_symm_apply _)
-theorem gl_surjective : Function.Surjective (gl (n := n) e) := fun g => ⟨_, gl_symm e g⟩
 theorem det_gl (g : GLv v n) : (gl e g).val.det = e g.val.det := (e.toRingHom.map_det g.val).symm
 theorem gl_diagPow (ϖ : (kv v)ˣ) (l : Fin n → ℤ) : gl e (diagPow ϖ l) = diagPow (unit e ϖ) l := Units.ext ((diagonal_map e.map_zero).trans (by simp only [diagPow, dg, ← map_zpow]; rfl))
 theorem gl_dia_eq_dia_unit (z : (kv v)ˣ) : gl e (blockScalarDiagonal n z : GLv v n) = blockScalarDiagonal n (unit e z) := Units.ext ((diagonal_map e.map_zero).trans (by simp [blockScalarDiagonal, unit]))
