@@ -1,0 +1,33 @@
+# What the full compile is expected to do. `auto trip` compares the running compile with it. Columns: what, number, words. A line of --expect FILE replaces the same line here.
+# fail: failing files per 100,000 compiled, all kinds together (8 expected in 104,400)
+fail	8
+# a kind of failure seen before: words of its first message. Any other kind is new and told at once, and stops the run when a second file has it.
+kind		unknown identifier
+kind		unknown constant
+kind		unknown namespace
+kind		type mismatch
+kind		application type mismatch
+kind		unsolved goals
+kind		`simp` made no progress
+kind		`grind` failed
+kind		failed to synthesize
+kind		invalid field
+kind		tactic `rewrite` failed
+kind		linarith failed
+# times the forecast, of the processor hours of the whole run as they look now: told at this, at 1.5 and at 2 times
+hours	1.2
+# at least so many processor hours done before hours are judged
+hours_from	1
+# share of the compiled files that leave the shared process and go alone (big run: 0.07)
+alone	0.15
+# share of the time by the clock in which memory holds new compiles back
+held	0.1
+# processor hours spent on files that were well already
+twice	1
+# GB that must stay free at the end, with what is still to come
+disk	15
+# one file in so many has the names of its .ilean looked up in its notes; the first 300 all
+names	10
+# files compiled again without notes (control) and share of the skipped ones compiled all the same (reuse): fewer than this is told
+audit_control	60
+audit_reuse	300

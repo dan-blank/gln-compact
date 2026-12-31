@@ -14,6 +14,7 @@
 //!   auto why STATE...                   from STATE/record/: what was not done or taken back, by cause (cause.rs)
 //!   auto state PLACE...                what every run is doing, when it ends, and what is wrong. PLACE: a state folder, the OUT folder of a builder, or a folder with */state* in it
 //!   auto watch TOLD PLACE...           the same, but silent until something new is wrong; then one line for each and the end (that wakes whoever waits). TOLD: file with what was told
+//!   auto trip SRC OUT LIST [--stop]    is the compile still as forecast and as the theorems assume (failures, hours, notes, text, audits)? Tells or stops at the first sign (trip.tsv)
 //!                                      --calm: a failure only if the run has not cured it in 20 minutes; the cured ones as one line an hour
 //!
 //! `drop` works on a block of a large repository (`direct` in config.json; direct.rs): one pass, no commit. There FILE has one path
@@ -53,6 +54,7 @@ mod tries;
 mod simp;
 mod text;
 mod tree;
+mod trip;
 mod variables;
 mod waiting;
 mod weaken;
@@ -69,7 +71,10 @@ fn main() {
 }
 
 fn command() -> Res {
-    const USAGE: &str = "auto delete|merge STATE | run|plan STATE KIND [--in FOLDER] [--finds FILE] [--rounds N] [--names | --cure]; auto close STATE; auto scopes STATE; auto stamp LIST FOLDER; auto measure STATE [NAME]; auto why STATE...; auto state PLACE...; auto watch TOLD PLACE... [--seconds N] [--calm]; auto forget STATE KIND [WORD...]; auto wait STATE WAITING LIST RUN; auto worth STATE WAITING LIST FOLDER; auto order OLD NEW [PACKAGE...]; auto loads TREE FILES [PACKAGE...]; auto hollow TREE";
+    const USAGE: &str = "auto delete|merge STATE | run|plan STATE KIND [--in FOLDER] [--finds FILE] [--rounds N] [--names | --cure]; auto close STATE; auto scopes STATE; auto stamp LIST FOLDER; auto measure STATE [NAME]; auto why STATE...; auto state PLACE...; auto watch TOLD PLACE... [--seconds N] [--calm]; auto forget STATE KIND [WORD...]; auto wait STATE WAITING LIST RUN; auto worth STATE WAITING LIST FOLDER; auto order OLD NEW [PACKAGE...]; auto loads TREE FILES [PACKAGE...]; auto hollow TREE; auto trip SRC OUT LIST";
+    if std::env::args().nth(1).as_deref() == Some("trip") {
+        return trip::command(&std::env::args().skip(2).collect::<Vec<_>>());
+    }
     let mut args = std::env::args().skip(1);
     let (mut names, mut cure, mut long, mut calm) = (false, false, None, false);
     let (mut plain, mut folder, mut finds, mut limit) = (vec![], String::new(), None, 5);

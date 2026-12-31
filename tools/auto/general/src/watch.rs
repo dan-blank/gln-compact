@@ -212,6 +212,11 @@ pub struct Build {
     /// File -> begun when, expected processor seconds.
     pub open: BTreeMap<String, (f64, f64)>,
     pub failing: Vec<Fail>,
+    /// Failed files whose heads (statements without proofs) lie in their place: HEADS=1 of build.py.
+    pub heads: Vec<String>,
+    /// Files that are green, but only on such heads, and the processor seconds they will take again.
+    pub rests: usize,
+    pub rests_cpu: f64,
     pub end: Option<String>,
 }
 
@@ -228,9 +233,16 @@ pub struct Fail {
 }
 
 impl Build {
+    /// What is green only because the proofs of a failed file were left out. It must never pass for a success, so every report says it.
+    pub fn resting(&self) -> Option<String> {
+        let first = self.heads.first()?;
+        Some(format!("{} files REST ON HEADS of {} failed files ({first}{}): none of them counts, about {:.1} processor h must be compiled again", self.rests, self.heads.len(),
+            if self.heads.len() > 1 { ", .." } else { "" }, self.rests_cpu / 3600.))
+    }
+
     /// A file stays when the process that wrote it is gone, so it counts only while that process runs or if it says that it ended. Its number alone is not
     /// enough: after a restart of the machine somebody else has it, who began later. 10 minutes, or a word just written: the clock may have been set.
-    fn runs(&self) -> bool {
+    pub fn runs(&self) -> bool {
         let begun = || {
             let stat = fs::read_to_string(format!("/proc/{}/stat", self.pid)).ok()?;
             let ticks: f64 = stat.rsplit_once(')')?.1.split_whitespace().nth(19)?.parse().ok()?;
@@ -322,6 +334,10 @@ impl Looked {
     pub fn troubles(&self, state: &str, time: u64, long: u64, near: Near) -> Vec<Trouble> {
         let (mut out, name, t, long) = (vec![], &self.name, time as f64, long as f64);
         let mut say = |key: String, text: String| out.push(Trouble { key: format!("{name}|{key}"), text: format!("{name}: {text}") });
+        // also of a builder that has ended: its end is no success. Once per failed file, and at the end
+        if let Some((b, x)) = self.build.as_ref().and_then(|b| Some((b, b.resting()?))) {
+            say(format!("heads|{}|{}|{}", b.since, b.heads.len(), b.end.is_some()), format!("{}{x}", if b.end.is_some() { "NOT GREEN: " } else { "" }));
+        }
         if self.over {
             return out;
         }
@@ -349,6 +365,10 @@ impl Looked {
             if k > 0 {
                 say(format!("open|{f}|{since}|{k}"), format!("one file compiles for {}, {} were expected: {f}; {} files are not done, {} processor h left", span(t - since), span(cost * b.stretch.max(1.)), b.of - b.done, (b.left_cpu / 3600.).round()));
             }
+        }
+        // the check of the assumptions (`auto trip`) was started and is silent: then nobody checks them
+        if let Ok(x) = store::read::<serde_json::Value>(&format!("{}/trip.json", self.out)) && let Some(at) = x["at"].as_f64() && at > b.since && t - at > 600. + 3. * x["seconds"].as_f64().unwrap_or(60.) {
+            say(format!("trip|{at}"), format!("NOBODY CHECKS THE ASSUMPTIONS: `auto trip` gave no sign for {}", span(t - at)));
         }
         let mut told = BTreeSet::new();
         for f in &b.failing {
@@ -387,6 +407,9 @@ impl Looked {
         let ago = |t: u64| span(time.saturating_sub(t) as f64);
         let mark = if self.over { "no unfinished run" } else if self.alive { "running" } else { "not running" };
         let mut out = format!("{}: {mark}", self.name);
+        if let Some(x) = self.build.as_ref().and_then(Build::resting) {
+            out += &format!("; {x}");
+        }
         if self.over {
             return out;
         }
@@ -511,7 +534,9 @@ pub fn watch(folders: &[String], told: &str, long: u64, calm: Option<(u64, u64)>
             return Ok(());
         }
         if over == states.len() {
-            println!("all {over} runs are over, nothing new is wrong");
+            // told before or not: runs with files on heads are not green
+            let k = states.iter().filter(|s| look(s).is_ok_and(|x| x.build.is_some_and(|b| b.resting().is_some()))).count();
+            println!("all {over} runs are over, {}", if k > 0 { format!("{k} of them NOT GREEN: files rest on heads (auto state)") } else { "nothing new is wrong".into() });
             return Ok(());
         }
         std::thread::sleep(std::time::Duration::from_secs(pause));

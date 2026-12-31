@@ -72,7 +72,7 @@ unsafe def goesOn (n : Name) (s : EnvExtensionState) (ms : Array (Array EnvExten
   else none
 
 /-- what `importModules` followed by the loading of the extensions gives, as a step on top of the state of BASE; none: BASE is not among the imports -/
-unsafe def mkEnv (b : LBase) (imports : Array Import) (opts : Options) : IO (Except String Environment) := do
+unsafe def mkEnv (b : LBase) (mod : Name) (imports : Array Import) (opts : Options) : IO (Except String Environment) := do
   let (_, (_, ms)) ← (imports.forM fun i => visit b i.module).run ({}, #[])
   if !(imports.any (·.module == b.root) || ms.any fun m => m.data.imports.any (·.module == b.root)) then return .error "without all of Mathlib"
   if let some i := b.idx[regularInitAttr.ext.name]? then   -- `initialize`, `register_option`: a normal compile runs it for the files above; here it would act on all. (Those of Lean itself have run at the start, here and in `lean`.)
@@ -125,6 +125,8 @@ unsafe def mkEnv (b : LBase) (imports : Array Import) (opts : Options) : IO (Exc
     checked := .pure priv
     serverBaseExts := app b.env.serverBaseExts (·.main) (some (k.extensions, main))
     importRealizationCtx? := none }
+  -- asked.c opens the file's notes at a call of `setMainModule`: here, before the first question of the loop below. The environment itself stays as `lean` has it while it loads.
+  if (env.setMainModule mod).mainModule != mod then return .error "no main module"
   for h : j in [0:ext.size] do
     unless ms.any (fun m => !(m.main[j]!).isEmpty) do continue
     let e := ext[j]
@@ -261,7 +263,7 @@ unsafe def one (b : LBase) (j : Job) : IO (Except String (Nat × String)) := do
   let t ← IO.monoMsNow
   let opts := Elab.async.setIfNotSet (Lean.internal.cmdlineSnapshots.setIfNotSet j.opts true) true
   let opts := if j.index then ((opts.insert `diagnostics (.ofBool true)).insert `diagnostics.threshold (.ofNat 0)).insert `diagnostics.threshold.proofSize (.ofNat 1000000000) else opts
-  let env ← match ← mkEnv b (headerToImports h) opts with | .ok e => pure e | .error e => return .error e
+  let env ← match ← mkEnv b j.mod (headerToImports h) opts with | .ok e => pure e | .error e => return .error e
   let te := (← IO.monoMsNow) - t
   let cs := Command.mkState (env.setMainModule j.mod) ms opts
   let r ← IO.processCommandsIncrementally ic ps { cs with infoState.enabled := true } none

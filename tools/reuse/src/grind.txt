@@ -1,0 +1,10 @@
+7213727686127018646 Lean.Parser.Tactic.grind
+8341917469546378704 Lean.Parser.Tactic.grindTrace
+2518545331120607024 Lean.Parser.Tactic.cutsat
+628853965465602645 Lean.Parser.Tactic.lia
+12002129749639216369 Lean.Parser.Tactic.grobner
+6376312911296474159 Lean.Parser.Tactic.grind_order
+6166429773221086783 Lean.Parser.Tactic.grind_linarith
+6111248473341059083 Lean.Parser.Attr.grind
+2214494411411724007 Lean.Parser.Command.grindPattern
+1452034950041693309 Lean.Parser.Tactic.tacticTry?_

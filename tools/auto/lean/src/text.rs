@@ -210,13 +210,28 @@ pub fn without_hollow(text: &str, opened: &BTreeSet<String>) -> String {
         if cut.is_empty() {
             return lines.concat();
         }
-        let outer: Vec<_> = cut.iter().copied().filter(|x| !cut.iter().any(|y| y.0 < x.0 && x.1 < y.1)).collect();
+        let all: Vec<&str> = code.lines().collect();
+        let outer: Vec<_> = cut.iter().copied().filter(|x| !cut.iter().any(|y| y.0 < x.0 && x.1 < y.1)).map(|(from, to)| (before_prefixes(&all, from, &SETTINGS), to)).collect();
         for (from, to) in outer.into_iter().rev() {
             let blank_above = from == 0 || lines[from - 1].trim().is_empty();
             let after = if blank_above { (to + 1..lines.len()).find(|&k| !lines[k].trim().is_empty()).unwrap_or(lines.len()) } else { to + 1 };
             lines.drain(from..after);
         }
     }
+}
+
+/// `open A in` in front of a command belongs to it: the first line of the `.. in` chain that ends before `at`. Without it, Lean reads the
+/// prefix with the next command, and an `end NAME` there is refused.
+fn before_prefixes(code: &[&str], mut at: usize, settings: &[&str]) -> usize {
+    while let Some(k) = (0..at).rev().find(|&k| !code[k].trim().is_empty()) {
+        let first = |k: usize| starts_with_word(code[k].trim(), settings) || code[k].trim_start().starts_with("attribute [");
+        let Some(from) = code[k].trim_end().ends_with(" in").then(|| (0..=k).rev().find(|&i| first(i) || !code[i].starts_with([' ', '\t']))).flatten() else { break };
+        if !first(from) {
+            break;
+        }
+        at = from;
+    }
+    at
 }
 
 /// Where the section or namespace around a place ends: until there an `open` at this place is in force. The place itself if the text
@@ -316,5 +331,27 @@ mod tests {
         assert_eq!(bare("fail to show termination for\n  A.b\nwith errors"), ["A.b"]);
         assert_eq!(bare("Unknown constant `A.b`"), Vec::<&str>::new());
         assert_eq!(bare("unsolved goals\nx : A.b"), Vec::<&str>::new());
+    }
+}
+
+#[cfg(test)]
+mod prefix_test {
+    use super::without_hollow;
+
+    #[test]
+    fn a_hollow_section_goes_with_its_prefixes() {
+        let none = Default::default();
+        for (old, new) in [
+            // JordanSemisimpleEndomorphisms.lean, 31 Dec 2026
+            ("namespace A.B\n\nopen P in\nsection\nvariable (n)\nend\nend A.B\ntheorem x : a := b\n", "theorem x : a := b\n"),
+            ("namespace A\ntheorem y : a := b\n\nset_option o false\nopen P in\nsection\nend\nend A\n", "namespace A\ntheorem y : a := b\n\nset_option o false\nend A\n"),
+            ("def z := 1\n\nvariable (n)\n  (m) in\nopen Q in\n\nsection\nend\n", "def z := 1\n\n"),
+            // right as it stands
+            ("open P in\nsection\ntheorem x : a := b\nend\n", "open P in\nsection\ntheorem x : a := b\nend\n"),
+            ("open P in\ntheorem x : a := b\nsection\nend\n", "open P in\ntheorem x : a := b\n"),
+            ("theorem x : a := by\n  open P in\n  simp\nsection\nend\n", "theorem x : a := by\n  open P in\n  simp\n"),
+        ] {
+            assert_eq!(without_hollow(old, &none), new);
+        }
     }
 }

@@ -1,3 +1,6 @@
 worker
 asked.so
 __pycache__/
+sums.tsv
+order/work/
+t/

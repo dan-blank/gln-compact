@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# compare OUT1 OUT2 LIST: is every constant the same (statement, body, proof) in two builds of build.py? Lines for what is not, then the sums; exit code 1: not the same. ILEAN=1: also the .ilean files. LEAN: the compiler (default: `lean` on PATH).
+H=$(cd "$(dirname "$0")" && pwd); A=$(realpath "$1"); B=$(realpath "$2"); L=$(realpath "$3")
+exec nice -n 19 "${LEAN:-lean}" --run "$H/Cmp.lean" "$A/lib" "$B/lib" "$L" ${ILEAN:+"$A/ilean" "$B/ilean"}
