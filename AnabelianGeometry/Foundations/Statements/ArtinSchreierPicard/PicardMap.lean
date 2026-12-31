@@ -17,8 +17,6 @@ def up : O →+* F := (algebraMap k F).comp O.subtype
 def dn : O →+* F' := (algebraMap k' F').comp r
 def HasGaussResidue (Y w : F) (Y' w' : F') (f : F) (f' : F') : Prop := ∃ p q : P2 O, f * ev (up O) Y w q = ev (up O) Y w p ∧
   ev (dn O r) Y' w' q ≠ 0 ∧ f' ≠ 0 ∧ f' * ev (dn O r) Y' w' q = ev (dn O r) Y' w' p
-def PlaceReducesTo (Y w : F) (Y' w' : F') (V : HPlace k F) (V' : HPlace k' F') : Prop :=
-  ∃ t s : O, Val V Y t ∧ Val V w s ∧ Val V' Y' (r t) ∧ Val V' w' (r s)
 structure IsPlaneModelOfCover (Y w : F) (Y' w' : F') (G H : P2 O) (ϖ : O) : Prop where
   rd : IsReductionOfClosedFields O r ∧ IsFunField k F ∧ IsFunField k' F' ∧ adjoin k {Y, w} = ⊤ ∧ adjoin k' {Y', w'} = ⊤ ∧ ∀ c : O, (∀ i, ϖ ^ i ∣ c) → c = 0
   eq : G.Monic ∧ ev (up O) Y w (G + Polynomial.C (Polynomial.C ϖ) * H) = 0 ∧ ev (dn O r) Y' w' G = 0 ∧
@@ -39,13 +37,10 @@ def IsKummerPairingPicardTorsion (e : PruferGroup l → k) (i : F →+* MarkedLi
     ∃ y, y ^ l ^ r = i f ∧ ∀ g ∈ EmbeddingFixingSet i, ∀ u, HasFractionalPart (μ g ⬝ᵥ v) u → g y = cM l a (e u) * y
 def qc {ι : Type} (v : ι → ℚ_[l]) : ι → ℂ_[l] := fun i => algebraMap ℚ_[l] ℂ_[l] (v i)
 def ch (l : ℕ) [Fact l.Prime] (g : k ≃+* k) : ℂ_[l] := zc ((cyclotomicCharacter k l g : ℤ_[l]ˣ) : ℤ_[l])
-def IsUnramifiedAdditiveHom (H : Set (MarkedLineGaloisGroup l a)) (φ : MarkedLineGaloisGroup l a → ℂ_[l]) : Prop :=
-  (∀ g ∈ H, ∀ h ∈ H, φ (g * h) = φ g + φ h) ∧ ContinuousOn φ H ∧ ∀ W : SectionDatumSenTheory.PuncturedLineTowerPlace l a, ∀ g ∈ H, g ∈ twStab W → φ g = 0
 def IsKummerClassMatrix (z w : F) (z' w' : F') (T : PicardTorsionBasis l k F) (T' : PicardTorsionBasis l k' F') (ζ : ConstantPreservingAut₃ k' F') (M : Matrix (Fin T'.w) (Fin T.w) ℚ_[l]) : Prop :=
   ∀ v (N : ℕ) (D : HDiv k F) f f', T.b v = QuotientAddGroup.mk D → IsPrincipalDivisorOf f (l ^ N • D) → HasGaussResidue O r z w z' w' f f' →
     ∃ D' : HDiv k' F', IsPrincipalDivisorOf (ζ.σ f' / f') (l ^ N • D') ∧ T'.b (M *ᵥ v) = QuotientAddGroup.mk D'
 def IsArtinSchreierCurve (l : ℕ) (Y w : F) : Prop := l.Prime ∧ l ≠ 2 ∧ CharP k l ∧ IsAlgClosed k ∧ Transcendental k w ∧ adjoin k {Y, w} = ⊤ ∧ w ^ l - w = Y ^ 2
-def IsSimpleCriticalPoint (l j : ℕ) (y u : k) : Prop := (u - y) * (u - 1) + l ^ j * u * (y - 1) = 0 ∧ 2 * u - y - 1 + l ^ j * (y - 1) ≠ 0 ∧ u * (u - 1) * (u - y) ≠ 0
 end D
 def PicardTorsionBasisExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F], PadicSections.V.IsCharZeroOrAlgOverFinite k → IsFunField k F →
   (l : k) ≠ 0 → Nonempty (PicardTorsionBasis l k F)
@@ -57,18 +52,9 @@ def TM : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [Field F] [
     (t.σ = s.σ * s'.σ → Pic.push t = (Pic.push s).comp (Pic.push s') ∧ T.m t = T.m s * T.m s')
 def WeilPairingOnPicardTorsion : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (T : PicardTorsionBasis l k F), PadicSections.V.IsCharZeroOrAlgOverFinite k →
   IsFunField k F → (l : k) ≠ 0 → ∃ J : Matrix _ _ ℂ_[l], Jᵀ = -J ∧ J.det ≠ 0 ∧ ∀ s g, OnK s g → (T.m s)ᵀ * J * T.m s = ch l g • J
-def LF : Prop := ∀ (l p f : ℕ) [Fact l.Prime] (k F : Type) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F] (T : PicardTorsionBasis l k F) s g,
-  p.Prime → p ≠ l → 0 < f → PadicSections.V.IsAlgebraicOverFiniteField k → IsFunField k F → OnK s g → (∀ c, g c = c ^ p ^ f) → (∀ z, ∃ N > 0, (s.σ ^ N) z = z) →
-  ∃ Q : Polynomial ℤ, (T.m s).charpoly = Q.map (Int.castRingHom _) ∧ ∀ α : ℂ, Polynomial.aeval α Q = 0 → ‖α‖ ^ 2 = (p : ℝ) ^ f
 def K1 : Prop := ∀ (l n N : ℕ) [Fact l.Prime] (k F : Type) [Field k] [Field F] [Algebra k F] (a : Fin n → Option k) e (i : F →+* MarkedLineTower l a), IsTowerLayer₂ e i →
   IsOpen (EmbeddingFixingSet i) ∧ (∀ y, (∀ g ∈ EmbeddingFixingSet i, g y = y) → y ∈ i.range) ∧ ∀ f (D : HDiv k F), IsPrincipalDivisorOf f D →
     ((∃ D', D = l ^ N • D') ↔ ∃ y, y ^ l ^ N = i f ∧ ∀ W : SectionDatumSenTheory.PuncturedLineTowerPlace l a, ∀ g ∈ EmbeddingFixingSet i, g ∈ twStab W → g y = y)
-def K2 : Prop := ∀ (l n : ℕ) [Fact l.Prime] (k F : Type) [Field k] [Field F] [Algebra k F] (a : Fin n → Option k) e (i : F →+* MarkedLineTower l a) (T : PicardTorsionBasis l k F),
-  IsTowerLayer₂ e i → (∃ μ, IsKummerPairingPicardTorsion e i T μ) ∧ ∀ μ, IsKummerPairingPicardTorsion e i T μ → (∀ b, IsUnramifiedAdditiveHom (EmbeddingFixingSet i) fun g => qc (μ g) b) ∧ μ '' EmbeddingFixingSet i = {v | ∀ b, ‖v b‖ ≤ 1} ∧
-    ∀ (φ : MarkedLineTower l a ≃+* MarkedLineTower l a) s g, OnK s g → (∀ f, φ (i f) = i (s.σ f)) → ∀ f ∈ EmbeddingFixingSet i, ∀ f', twIsConj φ f f' →
-      f' ∈ EmbeddingFixingSet i ∧ qc (μ f') ᵥ* T.m s = ch l g • qc (μ f)
-def C0 : Prop := ∀ (l j m : ℕ) (k : Type) [Field k] (y : k), 0 < l → ∃ (F : Type) (_ : Field F) (_ : Algebra k F) (z w : F),
-  Transcendental k z ∧ adjoin k {z, w} = ⊤ ∧ w ^ l ^ m = hh l j m (algebraMap k F y) z
 def C1 : Prop := ∀ (l j m : ℕ) (k F : Type) [Field k] [Field F] [Algebra k F] (y : k) (z w : F), Cv l j m y z w → IsFunField k F ∧
   Module.finrank k⟮z⟯ F = l ^ m ∧ IsGalois k⟮z⟯ F ∧ (∀ g : k ≃+* k, g y = y → (∀ ξ, ξ ^ l ^ m = 1 → ∃ s, FixesBaseScalesFibre z w s g ξ) ∧
     ∀ β, y ≠ 0 → β ^ l ^ m = y ^ (l ^ j + 1) → ∃ s, ActsByTwistedInvolution y z w s g β) ∧
@@ -89,10 +75,6 @@ def T2 : Prop := ∀ (k F k' F' : Type) [Field k] [Field F] [Algebra k F] [Field
   (∀ c, algebraMap k F c ∈ V ↔ c ∈ O) ∧ (∀ f ≠ 0, ∃ c, V.valuation f = V.valuation (algebraMap k F c)) ∧
   (∀ f f', HasGaussResidue O r Y w Y' w' f f' ↔ f' ≠ 0 ∧ ∃ h : f ∈ V, R ⟨f, h⟩ = f') ∧
   ∀ s s' f f', AutReducesTo₂ O r Y w Y' w' s s' → HasGaussResidue O r Y w Y' w' f f' → HasGaussResidue O r Y w Y' w' (s.σ f) (s'.σ f')
-def T3 (R : ℤ → ℤ → Prop) : Prop := ∀ (k F k' F' : Type) [Field k] [Field F] [Algebra k F] [Field k'] [Field F'] [Algebra k' F']
-    (O : ValuationSubring k) (r : O →+* k') (Y w : F) (Y' w' : F') G H ϖ, IsPlaneModelOfCover O r Y w Y' w' G H ϖ →
-  ∀ (p : P2 O) D D' (V' : HPlace k' F'), IsPrincipalDivisorOf (ev (up O) Y w p) D → IsPrincipalDivisorOf (ev (dn O r) Y' w' p) D' → Y' ∈ V'.1 →
-    V'.1.valuation (ev (dn O r) Y' w' G.derivative) = 1 → R (D.sum fun V n => if PlaceReducesTo O r Y w Y' w' V V' then n else 0) (D' V')
 def R1 : Prop := ∀ (l j m : ℕ) [Fact l.Prime] (k F k' F' : Type) [Field k] [Field F] [Algebra k F] [Field k'] [Field F'] [Algebra k' F']
     (O : ValuationSubring k) (r : O →+* k') (y : O) (z w : F) (z' w' : F'), IsReductionOfClosedFields O r → Cv l j m y.1 z w → Cv l j m (r y) z' w' →
   IsPlaneModelOfCover O r z w z' w' (Polynomial.X ^ l ^ m - Polynomial.C (hh l j m (Polynomial.C y) Polynomial.X)) 0 0 ∧
@@ -109,12 +91,6 @@ def A3 : Prop := ∀ (l f : ℕ) (k F : Type) [Field k] [Field F] [Algebra k F] 
   (∀ c, g c = c ^ l ^ (4 * f)) → ∀ D : HDiv k F, D.deg = 0 → HDiv.push s D - l ^ (2 * f) • D ∈ Prin k F
 def FrobeniusLiftExists₂ : Prop := ∀ (l : ℕ) [Fact l.Prime], (∀ k : FinitePadicSubfield l, ∃ (σ : Au l) (f : ℕ), 0 < f ∧ IsIsometryFixingField k σ ∧ ∀ c, ‖c‖ ≤ 1 → ‖σ c - c ^ l ^ f‖ < 1) ∧
   ∀ σ σ' : Au l, Iso σ → Iso σ' → ∀ c, ‖c‖ ≤ 1 → ‖(σ * σ' * σ⁻¹ * σ'⁻¹) c - c‖ < 1
-def I1 : Prop := ∀ (l j : ℕ) [Fact l.Prime] (k : Type) [Field k] (ι : k →+* ℂ_[l]) (y u : k), IsSimpleCriticalPoint l j y u → ∀ᶠ m in atTop,
-  ∀ (F k' F' : Type) [Field F] [Algebra k F] [Field k'] [Field F'] [Algebra k' F'] (O : ValuationSubring k) (r : O →+* k') (z w : F) (Y' w' : F') (π : O) (α : k),
-    (∀ c, c ∈ O ↔ ‖ι c‖ ≤ 1) → IsReductionOfClosedFields O r → Cv l j m y z w → IsArtinSchreierCurve (k := k') l Y' w' → IsPrimitiveRoot (1 + π) l → α ^ l ^ m = hh l j m y u →
-    ∃ (ρ : k) (Y v : F) (H : P2 O), ρ ≠ 0 ∧ ρ ^ 2 ∈ Subfield.closure {y, u, π.1} ∧ z = algebraMap k F u + algebraMap k F ρ * Y ∧
-      w * algebraMap k F (u - 1) = algebraMap k F α * (z - 1) * (1 + up O π * v) ∧
-      IsPlaneModelOfCover O r Y v Y' w' (Polynomial.X ^ l - Polynomial.X - Polynomial.C (Polynomial.X ^ 2)) H π
 def CyclotomicMinimalPolynomial : Prop := ∀ (l m : ℕ) [Fact l.Prime] (θ : ℂ_[l]), l ≠ 2 → 0 < m → IsPrimitiveRoot θ (l ^ m) →
   (Polynomial.cyclotomic (l ^ m) ℤ).map (Int.castRingHom ℚ_[l]) = minpoly ℚ_[l] θ ∧ ∃ P : Polynomial ℤ, P.Monic ∧
     P.map (Int.castRingHom ℚ_[l]) = minpoly ℚ_[l] (θ + θ⁻¹) ∧

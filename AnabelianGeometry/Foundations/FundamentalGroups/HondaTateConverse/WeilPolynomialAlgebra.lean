@@ -1,4 +1,7 @@
-import AnabelianGeometry.Foundations.FundamentalGroups.HondaTateConverse.TameCharacters
+import AnabelianGeometry.Foundations.Adeles.FunctionFieldIdeles.HeckeCharacters
+import AnabelianGeometry.Foundations.Valuations.ConstantExtensionPlaces.ResidueFieldEmbeddings
+import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaLevels.IntermediateConstants
+import AnabelianGeometry.Foundations.Valuations.TowerPlaces.ValuationExtension
 import AnabelianGeometry.Foundations.Adeles.NonabelianHondaTate.ZetaPurityStatements
 
 namespace PadicSections

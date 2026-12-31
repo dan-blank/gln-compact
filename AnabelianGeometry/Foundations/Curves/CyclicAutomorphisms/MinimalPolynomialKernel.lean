@@ -46,21 +46,6 @@ theorem autAction_inv_mul (t : ConstantPreservingAut₃ Ω F) : T.m t.inv * T.m 
   show t.σ.symm (t.σ x) = x
   simp
 
-theorem num {N c : ℕ} (hN : 0 < N) {η ξ : ℂ_[l]} (hη : IsPrimitiveRoot η N) (hξ : IsPrimitiveRoot ξ N)
-    (h : η ^ c = η ∨ η ^ c * η = 1) : ξ ^ c = ξ ∨ ξ ^ c * ξ = 1 := by
-  have h1 : ξ * ξ ^ (N - 1) = 1 := by rw [← pow_succ', Nat.sub_add_cancel hN, hξ.pow_eq_one]
-  rcases h with h | h
-  · left
-    have e : η ^ (c + (N - 1)) = 1 := by
-      rw [pow_add, h, ← pow_succ', Nat.sub_add_cancel hN, hη.pow_eq_one]
-    have e2 := (hξ.pow_eq_one_iff_dvd _).2 ((hη.pow_eq_one_iff_dvd _).1 e)
-    rw [pow_add] at e2
-    have hne : ξ ^ (N - 1) ≠ 0 := pow_ne_zero _ (hξ.ne_zero hN.ne')
-    exact mul_right_cancel₀ hne (e2.trans h1.symm)
-  · right
-    rw [← pow_succ] at h ⊢
-    exact (hξ.pow_eq_one_iff_dvd _).2 ((hη.pow_eq_one_iff_dvd _).1 h)
-
 theorem exists_aeval_minpoly_mulVec_eq_zero_of_Vp_ne_bot (φ : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) (hV : Vp T φ θ ≠ ⊥) :
     ∃ u : Fin T.w → ℂ_[l], u ≠ 0 ∧ aeval (T.mt φ) (minpoly ℚ_[l] θ) *ᵥ u = 0 := by
   obtain ⟨u₀, hu₀, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hV

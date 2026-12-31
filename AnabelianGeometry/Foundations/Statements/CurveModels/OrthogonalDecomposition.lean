@@ -113,5 +113,4 @@ def W3 : Prop := ∀ (l r f : ℕ) (O S K : Type) [NormedCommRing O] [NormedFiel
 def R1 : Prop := ∀ (l r : ℕ) (O S K : Type) [NormedCommRing O] [NormedField S] [NormedCommRing K] (D : PolarGapData r O) (C : PolarGapLaurentChart D S K), C.toCe.IsScaledPrimeInvertible l →
   (∀ u, U1 u → u * C.de (lo l u) = C.de u) ∧ ∀ η ∈ C.B, (∀ y ∈ C.B, C.re (y * η) = 0) ∧
     ∀ j z, ‖z‖ < 1 → C.re (lo l (C.pt j z) * η) = -C.pi η j z
-def K0 : Prop := ∀ (O : Type) [NormedCommRing O], ‖(1 : O)‖ ≤ 1 → ∃ D : PolarGapData 0 O, D.Γ = ∅
 end PadicSections.G.LocalCurveModels

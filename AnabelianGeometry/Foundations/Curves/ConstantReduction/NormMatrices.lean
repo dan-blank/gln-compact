@@ -3,21 +3,6 @@ import AnabelianGeometry.Foundations.Curves.ConstantReduction.RationalFunctionBa
 noncomputable section
 open Polynomial IntermediateField
 namespace PadicSections.G.LocalCurveModels
-namespace DeterminantScalingNorm
-theorem den {k F' : Type} [Field k] [Field F'] [Algebra k F'] (t : F') (ht : Transcendental k t) (S : Finset F') (hS : ∀ x ∈ S, x ∈ k⟮t⟯) :
-    ∃ h : k[X], h ≠ 0 ∧ ∀ x ∈ S, ∃ p : k[X], x * aeval t h = aeval t p := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => exact ⟨1, one_ne_zero, fun x hx => absurd hx (Finset.notMem_empty x)⟩
-  | insert a S ha ih =>
-    obtain ⟨h, hh, hS'⟩ := ih fun x hx => hS x (Finset.mem_insert_of_mem hx)
-    obtain ⟨r, s, hs, hrs⟩ := BasisBaseChange.rep (K := k) ht (hS a (Finset.mem_insert_self a S))
-    refine ⟨s * h, mul_ne_zero hs hh, fun x hx => ?_⟩
-    rcases Finset.mem_insert.1 hx with rfl | hx
-    · exact ⟨r * h, by rw [map_mul, map_mul, ← mul_assoc, hrs]⟩
-    · obtain ⟨p, hp⟩ := hS' x hx
-      exact ⟨s * p, by rw [map_mul, map_mul, mul_left_comm, hp]⟩
-end DeterminantScalingNorm
 
 namespace DeterminantScalingNorm
 variable {k K F' L : Type} [Field k] [Field K] [Field F'] [Field L] [Algebra k K] [Algebra k F'] [Algebra K L] [Algebra F' L]

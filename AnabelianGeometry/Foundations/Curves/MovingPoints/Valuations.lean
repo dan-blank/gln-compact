@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
 import AnabelianGeometry.Foundations.Curves.FieldMap.ValuesAtPlaces
 
 noncomputable section

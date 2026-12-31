@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.ReductionRiemannRoch.Defs
-import AnabelianGeometry.Foundations.Curves.SeparatingFunction.Lemmas
 
 noncomputable section
 
@@ -12,21 +11,6 @@ open PadicSections.B Classical
 namespace GrdNineBUpVal
 
 variable {κ F : Type} [Field κ] [Field F] [Algebra κ F]
-
-theorem const_val (x : HPlace κ F) {c : κ} (hc : c ≠ 0) :
-    x.1.valuation (algebraMap κ F c) = 1 :=
-  GrdNineDGlue.val_one (x.2.1 c) (by rw [← map_inv₀]; exact x.2.1 _)
-    ((_root_.map_ne_zero _).2 hc)
-
-theorem uniq (x : HPlace κ F) {f : F} {c c' : κ} (h : HasValueAtPlace x f c) (h' : HasValueAtPlace x f c') :
-    c = c' := by
-  by_contra hne
-  have hlt : x.1.valuation (algebraMap κ F (c' - c)) < 1 := by
-    have e : algebraMap κ F (c' - c) = (f - algebraMap κ F c) - (f - algebraMap κ F c') := by
-      rw [map_sub]; ring
-    rw [e]; exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt h h')
-  rw [const_val x (sub_ne_zero.2 (Ne.symm hne))] at hlt
-  exact lt_irrefl _ hlt
 
 theorem exists_val (x : HPlace κ F) (hdeg : x.deg = 1) {f : F} (hf : f ∈ x.1) :
     ∃ c, HasValueAtPlace x f c := by
@@ -46,14 +30,6 @@ theorem exists_val (x : HPlace κ F) (hdeg : x.deg = 1) {f : F} (hf : f ∈ x.1)
   rw [Submodule.Quotient.mk_eq_zero, Submodule.mem_comap] at h2
   have h3 : x.1.valuation (f - c • (1 : F)) < 1 := h2
   rwa [Algebra.smul_def, mul_one] at h3
-
-def val (x : HPlace κ F) (f : F) : κ :=
-  if h : ∃ c, HasValueAtPlace x f c then h.choose else 0
-
-theorem val_eq (x : HPlace κ F) {f : F} {c : κ} (h : HasValueAtPlace x f c) : val x f = c := by
-  have he : ∃ c, HasValueAtPlace x f c := ⟨c, h⟩
-  rw [val, dif_pos he]
-  exact uniq x he.choose_spec h
 
 end GrdNineBUpVal
 

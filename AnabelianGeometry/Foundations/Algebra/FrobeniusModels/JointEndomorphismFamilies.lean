@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Statements.DigitWordLemma.WordCharacter
+import AnabelianGeometry.Foundations.Statements.DigitWordLemma.Defs
+import AnabelianGeometry.Foundations.Combinatorics.DigitWords.Statements
 
 noncomputable section
 

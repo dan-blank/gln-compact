@@ -68,26 +68,9 @@ structure IsTowerOverLine (e : PruferGroup l → F) (q : Fin r → MarkedLineTow
       q j = cM l a (u j) * (tM l a - cM l a (p j))
   fre : CgFree l (MarkedLineGaloisGroup l a) r
 end G
-def F1 : Prop := ∀ (l n r s : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (F : Type) [Field F] (a : Fin n → Option F) (e : PruferGroup l → F)
-    (q : Fin r → MarkedLineTower l a) (b : Fin s → Fin r), IsTowerOverLine e q b → ∀ ρ : PruferNode l r → MarkedLineTower l a, Rts q ρ →
-  (∀ φ : MarkedLineTower l a ≃+* MarkedLineTower l a, (∀ j, φ (q j) = q j) → ∃! κ, IsKummerCharacter₄ e ρ φ κ) ∧
-  (∀ (W : PuncturedLineTowerPlace l a) (η : PruferGroup l →+ PruferGroup l), (∀ j, W.1.valuation (q j) < 1 → ∃! g : MarkedLineGaloisGroup l a, g ∈ twStab W ∧ ∃ κ, IsKummerCharacter₄ e ρ g κ ∧ ∀ x, κ x = η (x j)) ∧
-    (tM l a ∉ W.1 → ∃! g : MarkedLineGaloisGroup l a, g ∈ twStab W ∧ ∃ κ, IsKummerCharacter₄ e ρ g κ ∧ ∀ x, κ x = η (∑ j, x j))) ∧
-  ∀ (γ : Fin s → MarkedLineGaloisGroup l a) (ω : MarkedLineGaloisGroup l a), (∀ i, ∃ κ, IsKummerCharacter₄ e ρ (γ i) κ ∧ ∀ x, κ x = -x (b i)) →
-    (∃ κ, IsKummerCharacter₄ e ρ ω κ ∧ ∀ x, κ x = ∑ j, x j) → CgFreeOn l (Fin.cons ω γ : Fin (s + 1) → MarkedLineGaloisGroup l a)
 def F2 : Prop := ∀ (l r s N : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (γ : Fin s → G) (A : Fin s → PruferNode l r → Matrix (Fin N) (Fin N) ℂ_[l]), CgFreeOn l γ →
     (∀ i j j', IsIwasawaFunction₂ E (fun x => A i x j j') ∧ (j' ≤ j → (A i 0 - 1) j j' = 0)) →
   ∃ Φ : G → PruferNode l r → Matrix (Fin N) (Fin N) ℂ_[l], (∀ i, Φ (γ i) = A i) ∧ (∀ g h, Φ (g * h) = Φ g * Φ h) ∧ Φ 1 = 1 ∧
     (∀ g j j', IsIwasawaFunction₂ E fun x => Φ g x j j') ∧ ∀ x, Continuous fun g => Φ g x
-def F8 : Prop := ∀ (l : ℕ) [Fact l.Prime] (p p' : RatFuncAlgebraicClosure₄), p ≠ p' → some p ∈ Set.range a4 → some p' ∈ Set.range a4 →
-  ∃ j : MarkedLineTower l a3 →+* MarkedLineTower l a4, (∀ c, j (cM l a3 c) = cM l a4 (cO c)) ∧
-    j (tM l a3) * cM l a4 (p' - p) = tM l a4 - cM l a4 p ∧
-    ∀ φ : MarkedLineTower l a4 ≃+* MarkedLineTower l a4, φ (j (tM l a3)) = j (tM l a3) → ∃ φ₀ : TripodTowerAut l, ∀ z, φ (j z) = j (φ₀ z)
-def Kv : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (k : FinitePadicSubfield l) (κ : Au l → PruferNode l 2 →+ PruferGroup l),
-  (∀ σ τ, IsIsometryFixingField k σ → IsIsometryFixingField k τ → ∀ x, E.1 (κ (σ * τ) x) = E.1 (κ σ x) * σ (E.1 (κ τ x))) →
-  (∀ x, HoldsOnOpenSubgroup₂ fun σ => κ σ x = 0) → ∃ A B, Val E k κ A B
-def F9 : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (e : PruferGroup l → Qb) (ι : Qb →+* ℂ_[l]), (∀ y, ι (e y) = E.1 y) → ∀ (X : F4 E e) U, IsRelativeHomologyAction E e X U →
-  ∀ c ∈ Fpp l, (∀ x, Wall x → U c.toRingEquiv x = 1) ∧ (∀ x, (U c.toRingEquiv x).det = 1) ∧
-    ∃ g, IsIwasawaFunction₂ E g ∧ ∀ x, U c.toRingEquiv x 1 0 = S E (x 2) ^ 2 * g x
 end PadicSections.G.SectionDatumSenTheory

@@ -34,43 +34,13 @@ def NegOneNotSumTwoSquaresInFixedField {K : Type} [Field K] (W : Subgroup (HE.GK
 def FrobeniusSeventeenInQuadraticKernels {K : Type} [Field K] (S : Set (ValuationSubring K)) (W : Subgroup (HE.GK K)) : Prop :=
   ∃ g : W, IsDegreeOneFrobeniusOffS₂ S 17 g.1 ∧ ∀ ψ : W →* ℤˣ, IsUnramifiedQuadraticCharacter S W ψ → ψ g = 1
 
-def PtS {K : Type} [Field K] (S : Set (ValuationSubring K)) (W : Subgroup (HE.GK K))
-    (s : W →* TripodPairGroup K 2) : Prop :=
-  ∀ (p : ℕ) (g : W) (u : ValuationSubring (HE.Cl K)), p.Prime → Off S u → HE.Fr p g.1 u 1 →
-    ∃ (V : ValuationSubring (TM K 2)) (x : HE.Cl K), LiesOverResiduePoint 2 u V x ∧ PreservesValuationSubring (s g) V
-
-def R3 {K : Type} [Field K] (S : Set (ValuationSubring K)) (W : Subgroup (HE.GK K)) : Prop :=
-  ∀ s : W →* TripodPairGroup K 2, IsSectionInertiaCommuting 2 W S s → PtS S W s ∨ KeepsResiduePointAtDegreeOne 2 W S s →
-    ∃ x ∈ ({-1, 2, 2⁻¹} : Set (HE.Cl K)), ∃ V : ValuationSubring (TM K 2),
-      LiesOverResiduePoint 2 ⊤ V x ∧ ∀ g, PreservesValuationSubring (s g) V
-
 def SmallPrimeHypotheses {K : Type} [Field K] (S : Set (ValuationSubring K)) (W : Subgroup (HE.GK K)) : Prop :=
   FrobeniusSignCondition S W 3 (-2) ∧ FrobeniusSignCondition S W 5 (-1) ∧ (NegOneNotSumTwoSquaresInFixedField W ∨ FrobeniusSeventeenInQuadraticKernels S W)
-
-def ForallOpenSubgroupPlaceData (X : ∀ (K : Type) [Field K] [NumberField K], Set (ValuationSubring K) → Subgroup (HE.GK K) → Prop) :
-    Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (S : Set (ValuationSubring K)) (W : Subgroup (HE.GK K)),
-    S.Finite → ContainsPlacesOverPrime 2 S → IsOpen (W : Set (HE.GK K)) → X K S W
-
-def One {K : Type} [Field K] (S : Set (ValuationSubring K)) (W W' : Subgroup (HE.GK K)) (δ : HE.Cl K)
-    (u₀ : ValuationSubring (HE.Cl K)) : Prop :=
-  δ ≠ 0 ∧ (∀ g ∈ W, g (δ ^ 2) = δ ^ 2) ∧ (∀ g, g ∈ W' ↔ g ∈ W ∧ g δ = δ) ∧ Off S u₀ ∧
-    (∃ ι ∈ W, HE.InertAt ι u₀ ∧ ι δ = -δ) ∧
-    ∀ i ∈ W, ∀ u : ValuationSubring (HE.Cl K), Off S u → HE.InertAt i u → i δ = -δ →
-      ∃ h ∈ W, u = HE.act h u₀
-
-def FixesElementAndPlace {K : Type} [Field K] (δ : HE.Cl K) (u₀ : ValuationSubring (HE.Cl K)) (τ : HE.GK K) : Prop :=
-  τ δ = δ ∧ HE.act τ u₀ = u₀ ∨ τ δ = -δ ∧ τ * τ = 1
 
 def IsUnitSquareModThreeAndFive (d : ℤ) : Prop := d % 3 = 1 ∧ (d % 5 = 1 ∨ d % 5 = 4)
 
 def D2 (d : ℤ) : Prop :=
   IsUnitSquareModThreeAndFive d ∧ ∃ q : ℕ, q.Prime ∧ q % 8 = 7 ∧ (d = q ∨ d = 2 * q ∨ d = -q)
-
-def D3 (d : ℤ) : Prop :=
-  IsUnitSquareModThreeAndFive d ∧ d ^ 8 % 17 = 1 ∧ ∃ q : ℕ, q.Prime ∧ (q % 8 = 3 ∨ q % 8 = 5) ∧ (d = -q ∨ d = -2 * q)
-
-def M1 : Prop := SmallPrimeHypotheses S₂ ⊤
 
 def M2 : Prop := ∀ (d : ℤ) (δ : HE.Cl ℚ) (W : Subgroup (HE.GK ℚ)), D2 d → δ ^ 2 = (d : HE.Cl ℚ) →
   (∀ g, g ∈ W ↔ g δ = δ) → SmallPrimeHypotheses S₂ W

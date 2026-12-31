@@ -6,7 +6,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 theorem mem_smul_top_of_forall_apply_mem {O m : Type} [CommRing O] [Fintype m] [DecidableEq m] (I : Ideal O) (x : m → O)
     (hx : ∀ i, x i ∈ I) : x ∈ I • (⊤ : Submodule O (m → O)) := by

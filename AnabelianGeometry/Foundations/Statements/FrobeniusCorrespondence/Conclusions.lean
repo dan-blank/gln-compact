@@ -97,9 +97,6 @@ def IsCorrespondenceDatum (io : D.Om → Cl K) (ch : ℕ → ℕ → D.Om → GK
   OneClassPerLevelClause p l D io ch t m e1 MD ∧
   CoStar p l D io ch t m e1 MD
 
-def HasCorrespondenceDatum (io : D.Om → Cl K) (ch : ℕ → ℕ → D.Om → GK K → Cl K) (t : D.Om) (m : ℕ) : Prop :=
-  ∃ (e1 : D.Om → RatFuncZModClosure p) (MD : ProfiniteCorrespondenceDatum (D.Km m).fixingSubgroup (RatFuncZModGaloisGroup p)), IsCorrespondenceDatum p l D io ch t m e1 MD
-
 def IsInertiaSylowGenerator (m : ℕ) (s : ValuationSubring (Cl K)) (ta : GK K) : Prop :=
   ta ∈ (D.Km m).fixingSubgroup ∧ InertAt ta s ∧ IsProLElement l ta ∧
   ∀ y ∈ (D.Km m).fixingSubgroup, InertAt y s → IsProLElement l y →
@@ -108,53 +105,15 @@ def IsInertiaSylowGenerator (m : ℕ) (s : ValuationSubring (Cl K)) (ta : GK K) 
 
 def COneLPart {E : Type} [Field E] (z z' : E) : Prop := ∃ k : ℕ, Nat.Coprime k l ∧ (z / z') ^ k = 1
 
-def CKeeps {E : Type} [Field E] (g : GK E) (W : ValuationSubring (Cl E)) : Prop :=
-  ∀ a, g a ∈ W ↔ a ∈ W
-
 def CValAt (e1 : D.Om → RatFuncZModClosure p) (W : ValuationSubring (RatFuncZModClosure p)) (P Q : Polynomial D.Om)
     (c : RatFuncZModClosure p) : Prop :=
   c ∈ kSet (K := RatFunc (ZMod p)) p ∧ c ≠ 0 ∧
     W.valuation ((cMapE1 p D e1 P).eval (cX p) / (cMapE1 p D e1 Q).eval (cX p) - c) < 1
 
-def CSameK (e1 : D.Om → RatFuncZModClosure p) (W W' : ValuationSubring (RatFuncZModClosure p)) : Prop :=
-  ∀ P Q : Polynomial D.Om, (∀ n, P.coeff n ∈ algebraicConstants p D ∧ Q.coeff n ∈ algebraicConstants p D) →
-    (cMapE1 p D e1 Q).eval (cX p) ≠ 0 →
-    ((cMapE1 p D e1 P).eval (cX p) / (cMapE1 p D e1 Q).eval (cX p) ∈ W ↔
-      (cMapE1 p D e1 P).eval (cX p) / (cMapE1 p D e1 Q).eval (cX p) ∈ W')
-
 def CServes (e1 : D.Om → RatFuncZModClosure p) (t : D.Om) (m : ℕ) (ta : GK K) (W : ValuationSubring (RatFuncZModClosure p)) :
     Prop :=
   ∃ x : RatFuncZModGaloisGroup p, x ≠ 1 ∧ InertAt x W ∧ (ta, x) ∈ PartnerPairLimitSetLevelZero p D e1 t m ∧
     ∀ m' b, m ≤ m' → ∃ e : ℕ, 1 ≤ e ∧ (ta ^ e, x ^ e) ∈ PartnerPairLimitSetOfLevel p l D e1 t m' b
-
-def PlacesMeetInOnePlace (e1 : D.Om → RatFuncZModClosure p) (t : D.Om) (m : ℕ) : Prop :=
-  ∀ s ta W s' ta' W', IsInertiaSylowGenerator l D m s ta → CServes p l D e1 t m ta W →
-    IsInertiaSylowGenerator l D m s' ta' → CServes p l D e1 t m ta' W' → CSameK p D e1 W W'
-
-def InertiaSylowAlternative (ch : ℕ → ℕ → D.Om → GK K → Cl K) (t : D.Om) (m : ℕ)
-    (e1 : D.Om → RatFuncZModClosure p) : Prop :=
-  (∀ s ta, IsInertiaSylowGenerator l D m s ta →
-    ((∀ x ∈ CorrespondenceFibre₂ (PartnerPairLimitSetLevelZero p D e1 t m) ta, x = 1) ∧
-      ∀ m' b e, m ≤ m' → 1 ≤ b → ta ^ e ∈ GLa l D m' b →
-        ∀ P Q : Polynomial D.Om, (∀ n, P.coeff n ∈ LevelConstants p l D m' b ∧ Q.coeff n ∈ LevelConstants p l D m' b) →
-          P.eval t ≠ 0 → Q.eval t ≠ 0 → COneLPart l (ch m' b (P.eval t / Q.eval t) (ta ^ e)) 1) ∨
-    ∃ W, CServes p l D e1 t m ta W) ∧
-  (∀ s ta W W', IsInertiaSylowGenerator l D m s ta → CServes p l D e1 t m ta W → CServes p l D e1 t m ta W' →
-    CSameK p D e1 W W') ∧
-  (∀ s ta W, IsInertiaSylowGenerator l D m s ta → CServes p l D e1 t m ta W →
-    ∃ ph ∈ (D.Km m).fixingSubgroup, ∃ n, Fr p ph s n ∧ ∀ z ∈ CorrespondenceFibre₂ (PartnerPairLimitSetLevelZero p D e1 t m) ph,
-      ∃ c : RatFuncZModGaloisGroup p, CKeeps (c * z * c⁻¹) W) ∧
-  (∀ s ta W s' ta' W', IsInertiaSylowGenerator l D m s ta → CServes p l D e1 t m ta W →
-    IsInertiaSylowGenerator l D m s' ta' → CServes p l D e1 t m ta' W' →
-    ∀ m', m ≤ m' → ∀ P Q : Polynomial D.Om, (∀ n, P.coeff n ∈ algebraicConstants p D ∧ Q.coeff n ∈ algebraicConstants p D) →
-      P.eval t ≠ 0 → Q.eval t ≠ 0 → P.eval t / Q.eval t ∈ D.Omm m' →
-      KummerClassVanishes p l D m' (P.eval t / Q.eval t) →
-      ∀ c c', CValAt p D e1 W P Q c → CValAt p D e1 W' P Q c' → COneLPart l c c') ∧
-  (∀ m', m ≤ m' → ∀ P Q : Polynomial D.Om, (∀ n, P.coeff n ∈ algebraicConstants p D ∧ Q.coeff n ∈ algebraicConstants p D) →
-    P.eval t ≠ 0 → Q.eval t ≠ 0 → P.eval t / Q.eval t ∈ D.Omm m' →
-    (∀ s ta W, IsInertiaSylowGenerator l D m s ta → CServes p l D e1 t m ta W → ∃ c, CValAt p D e1 W P Q c) →
-    KummerClassVanishes p l D m' (P.eval t / Q.eval t)) ∧
-  (PlacesMeetInOnePlace p l D e1 t m → P0 p l D m t)
 
 end HE
 end G

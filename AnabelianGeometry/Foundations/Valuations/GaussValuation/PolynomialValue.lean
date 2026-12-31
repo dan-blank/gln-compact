@@ -4,7 +4,7 @@ import AnabelianGeometry.Foundations.Curves.Valuations.GaussValuation.UniqueExte
 noncomputable section
 open Classical Polynomial
 namespace PadicSections.G.GaussValuationEquality
-open PadicSections.B PadicSections.V IsLocalRing PadicSections.G.GaussPlaceIntegrality
+open PadicSections.B PadicSections.V IsLocalRing
 
 def gaussValueConstant {k : Type} [Field k] (u : ValuationSubring k) (P : k[X]) : k :=
   P.leadingCoeff * (P.roots.map fun r => if r ∈ u then 1 else r).prod

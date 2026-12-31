@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootResidue
-import AnabelianGeometry.Foundations.Valuations.PlacesOfLine.ArithmeticStepStatement
+import AnabelianGeometry.Foundations.Statements.FrobeniusCorrespondence.Conclusions
 import AnabelianGeometry.Foundations.Valuations.PlacesOfLine.FrobeniusPeriodicSubfield
 
 noncomputable section
@@ -9,15 +9,13 @@ namespace PadicSections
 namespace G
 namespace ConstantResidueUnique
 
-open Polynomial HE LineArithmeticStep
+open Polynomial HE
 
 variable (p : ℕ) [Fact p.Prime]
 
 instance : CharP (RatFuncZModClosure p) p := inferInstance
 
 def kF : Subfield (RatFuncZModClosure p) := FrobeniusPeriodicSubfield.sub (F := RatFuncZModClosure p) p
-
-theorem mem_kF_iff_mem_kA {x : RatFuncZModClosure p} : x ∈ kF p ↔ x ∈ kA p := Iff.rfl
 
 instance : IsAlgClosed (kF p) := by
   apply IsAlgClosed.of_exists_root

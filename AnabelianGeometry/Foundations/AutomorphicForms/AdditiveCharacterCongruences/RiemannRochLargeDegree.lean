@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerSums.ClassInvariance
+import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerSums.IdeleRepresentative
+import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.DegreeBound
 
 noncomputable section
 

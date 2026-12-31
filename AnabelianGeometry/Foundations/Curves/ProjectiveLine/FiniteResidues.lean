@@ -21,9 +21,6 @@ theorem span_primeGenerator_eq_asIdeal (u : HeightOneSpectrum k[X]) : Ideal.span
 theorem primeGenerator_ne_zero (u : HeightOneSpectrum k[X]) : gn u ≠ 0 := by
   intro h; apply u.ne_bot; rw [← span_primeGenerator_eq_asIdeal u, h]; simp
 
-theorem primeGenerator_mem_asIdeal (u : HeightOneSpectrum k[X]) : gn u ∈ u.asIdeal :=
-  Submodule.IsPrincipal.generator_mem _
-
 theorem wv_primeGenerator_self (u : HeightOneSpectrum k[X]) :
     wv (some u) (algebraMap k[X] (RatFunc k) (gn u)) = exp (-1) := by
   show u.valuation (RatFunc k) _ = _

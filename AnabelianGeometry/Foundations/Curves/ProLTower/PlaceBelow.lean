@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.FieldTransport.Places
-import AnabelianGeometry.Foundations.Curves.HyperellipticInvolution.GenusAscent
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Models
 import AnabelianGeometry.Foundations.FieldTheory.Subfields.AlgebraicMonotone
 import AnabelianGeometry.Foundations.Curves.ProLTower.Defs
 

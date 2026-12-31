@@ -12,20 +12,6 @@ namespace FixedPlacesOfIterates
 
 open B HR
 
-section Push
-
-variable {K F : Type} [Field K] [Field F] [Algebra K F]
-
-theorem mem_push_iter (s : ConstantPreservingAut₃ K F) (j : ℕ) (V : HPlace K F) (a : F) :
-    a ∈ ((HPlace.push s)^[j] V).1 ↔ (⇑s.σ.symm)^[j] a ∈ V.1 := by
-  induction j generalizing V a with
-  | zero => rfl
-  | succ j ih =>
-    rw [Function.iterate_succ_apply, ih, Function.iterate_succ_apply']
-    rfl
-
-end Push
-
 section Roots
 
 theorem exists_embedding_map_roots_eq_complex_roots (P : Polynomial ℤ) (hP : P.Monic) : ∃ ι : Qb →+* ℂ, Function.Injective ι ∧

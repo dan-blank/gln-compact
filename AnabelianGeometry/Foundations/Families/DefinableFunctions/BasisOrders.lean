@@ -23,14 +23,6 @@ theorem ordIs_iff {V : HPlace K F} {t : F} (ht : IsUnif V t) (Y : F) (e : ℤ) :
     rw [h3, valuation_eq_of_isUnif₉ ⟨h1, h2⟩ ht]
   · intro h; exact ⟨t, ht.1, ht.2, h⟩
 
-theorem ordIs_unif {V : HPlace K F} {Y : F} {e : ℤ} (h : OrdIs V Y e) :
-    ∃ t, IsUnif V t ∧ V.1.valuation Y = V.1.valuation t ^ e := by
-  obtain ⟨t, h1, h2, h3⟩ := h; exact ⟨t, ⟨h1, h2⟩, h3⟩
-
-theorem zpow_inj {V : HPlace K F} {t : F} (ht : IsUnif V t) {a b : ℤ}
-    (h : V.1.valuation t ^ a = V.1.valuation t ^ b) : a = b :=
-  (zpow_right_strictAnti₀ (zero_lt_iff.2 (B.Voc_unif_ne_zero V ht)) ht.1).injective h
-
 theorem zpow_lt_iff {V : HPlace K F} {t : F} (ht : IsUnif V t) {a b : ℤ} :
     V.1.valuation t ^ a < V.1.valuation t ^ b ↔ b < a := by
   have hsa := zpow_right_strictAnti₀ (zero_lt_iff.2 (B.Voc_unif_ne_zero V ht)) ht.1
@@ -40,23 +32,6 @@ theorem zpow_le_iff {V : HPlace K F} {t : F} (ht : IsUnif V t) {a b : ℤ} :
     V.1.valuation t ^ a ≤ V.1.valuation t ^ b ↔ b ≤ a := by
   have hsa := zpow_right_strictAnti₀ (zero_lt_iff.2 (B.Voc_unif_ne_zero V ht)) ht.1
   exact ⟨fun h => le_of_not_gt (fun hc => absurd (hsa hc) (not_lt.2 h)), fun h => hsa.antitone h⟩
-
-theorem ordIs_unique {V : HPlace K F} {Y : F} {e e' : ℤ} (h : OrdIs V Y e) (h' : OrdIs V Y e') :
-    e = e' := by
-  obtain ⟨t, ht, h1⟩ := ordIs_unif h
-  rw [ordIs_iff ht] at h'
-  exact zpow_inj ht (h1.symm.trans h')
-
-theorem ordIs_ne_zero {V : HPlace K F} {Y : F} {e : ℤ} (h : OrdIs V Y e) : Y ≠ 0 := by
-  obtain ⟨t, ht, h1⟩ := ordIs_unif h
-  rintro rfl
-  rw [map_zero] at h1
-  exact zpow_ne_zero e (B.Voc_unif_ne_zero V ht) h1.symm
-
-theorem ordIs_of_div {V : HPlace K F} (hu : ∃ t, IsUnif V t) {Y : F} {E : HDiv K F}
-    (hE : IsDivOf K F Y E) : OrdIs V Y (E V) := by
-  obtain ⟨t, ht⟩ := hu
-  exact (ordIs_iff ht Y _).2 (hE V t ht)
 
 theorem val_const (V : HPlace K F) {c : K} (hc : c ≠ 0) : V.1.valuation (algebraMap K F c) = 1 := by
   have h1 : V.1.valuation (algebraMap K F c) ≤ 1 := (V.1.valuation_le_one_iff _).2 (V.2.1 c)

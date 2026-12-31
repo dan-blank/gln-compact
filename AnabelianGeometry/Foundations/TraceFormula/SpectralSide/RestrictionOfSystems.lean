@@ -1,5 +1,5 @@
 import AnabelianGeometry.Foundations.TraceFormula.SpectralSide.Part01
-import AnabelianGeometry.Foundations.Statements.BaseChange.IndependenceOfExtension
+import AnabelianGeometry.Foundations.Statements.BaseChange.NormAndCharacters
 noncomputable section
 open Classical Polynomial Matrix
 namespace PadicSections.G.FunctionFieldLanglands.ConstantExtensionBaseChange

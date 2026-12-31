@@ -21,20 +21,7 @@ def sgT (Si : Set ℕ) (S : Set (HPlace k L)) : IntermediateField L A :=
 
 abbrev sigmaGaloisGroup (Si : Set ℕ) (S : Set (HPlace k L)) : Type := sgT k L A Si S ≃ₐ[L] sgT k L A Si S
 
-def sigmaTowerPlace (Si : Set ℕ) (S : Set (HPlace k L)) : Type :=
-  {W : ValuationSubring (sgT k L A Si S) // W ≠ ⊤ ∧
-    ∀ c : k, algebraMap L (sgT k L A Si S) (algebraMap k L c) ∈ W}
-
 variable {k L A}
-
-def sigmaPlaceStabilizer {Si : Set ℕ} {S : Set (HPlace k L)} (W : sigmaTowerPlace k L A Si S) : Subgroup (sigmaGaloisGroup k L A Si S) where
-  carrier := {σ | ∀ a, σ a ∈ W.1 ↔ a ∈ W.1}
-  one_mem' := fun a => Iff.rfl
-  mul_mem' := fun {σ τ} hσ hτ a => (hσ (τ a)).trans (hτ a)
-  inv_mem' := fun {σ} hσ a => by
-    have := hσ (σ⁻¹ a)
-    rw [show σ (σ⁻¹ a) = a from AlgEquiv.apply_symm_apply σ a] at this
-    exact this.symm
 
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
 

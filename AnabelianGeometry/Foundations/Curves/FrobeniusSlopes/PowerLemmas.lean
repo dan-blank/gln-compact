@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Curves.FrobeniusSlopes.BoundaryResidues
+import AnabelianGeometry.Foundations.Curves.FrobeniusSlopes.Newton
+import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.Part06
 
 noncomputable section
 open scoped Classical

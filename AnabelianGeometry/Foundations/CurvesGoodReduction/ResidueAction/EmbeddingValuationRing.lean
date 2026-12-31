@@ -2,7 +2,7 @@ import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.AlmostAllPlacesStatement
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Tower.Defs
 import AnabelianGeometry.Foundations.Curves.FundamentalGroups.Specialization.ValuationSubringExtension
-import AnabelianGeometry.Foundations.Curves.FundamentalGroups.Specialization.FromGaussRing
+import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticPlaces.Statements
 
 noncomputable section
 

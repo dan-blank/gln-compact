@@ -20,10 +20,5 @@ def CgFreeOn (l : ℕ) {G : Type} [Group G] [TopologicalSpace G] {d : ℕ} (x : 
 def CgFree (l : ℕ) (G : Type) [Group G] [TopologicalSpace G] (d : ℕ) : Prop :=
   ∃ x : Fin d → G, CgFreeOn l x
 
-def CgFaithful (G : Type) [Group G] [TopologicalSpace G] : Prop :=
-  ∀ U : Subgroup G, IsOpen (U : Set G) → ∃ N : Subgroup G, N.Normal ∧ IsOpen (N : Set G) ∧
-    N ≤ U ∧ ∀ g : G, g ∉ N → ∃ n ∈ N, g * n ≠ n * g
-
-
 end G
 end PadicSections

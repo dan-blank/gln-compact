@@ -55,9 +55,6 @@ def BoundedQuasimodularSeries {F : Type} [Field F] [NumberField F] (Ω : Subfiel
   HasPolynomialTraceGrowth (fun ν => (A ν : ℂ)) ∧ (∃ B : ℝ, ∀ ν, abv (A ν) ≤ B) ∧
     ∃ Φ : MvPolynomial (T F) ((T F → ℂ) → ℂ), IsQuasimodular₂ (Γ F N) W (ev (fun ν => (A ν : ℂ))) Φ
 
-def Dat (F : Type) [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ) : Prop :=
-  IsTotallyReal F ∧ 2 ≤ Module.finrank ℚ F ∧ NumberField Ω ∧ IsNonarchimedean abv ∧ abv 2 < 1
-
 def emb {F : Type} [Field F] (Ω : Subfield ℂ) (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω)
     (τ : T F) (ν : 𝓞 F) : Ω :=
   ⟨((τ (ν : F) : ℝ) : ℂ), hΩ τ (ν : F)⟩
@@ -84,9 +81,6 @@ def MaximalCoeffSmallTraceAt {F : Type} [Field F] [NumberField F] (Ω : Subfield
     (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω) (N : ℕ) : Prop :=
   ∃ C : ℝ, ∀ w : ℕ, 1 ≤ w → ∀ A : 𝓞 F → Ω, A ≠ 0 → BoundedQuasimodularSeries Ω abv N (fun _ => (w : ℤ)) A →
     ∃ ν : 𝓞 F, ((Tr ν : ℤ) : ℝ) ≤ C * (w : ℝ) ^ 4 ∧ ∀ μ, abv (A μ) ≤ abv (A ν)
-
-def ST : Prop := ∀ (F : Type) [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
-    (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω), Dat F Ω abv → ∀ N : ℕ, N ≠ 0 → MaximalCoeffSmallTraceAt Ω abv hΩ N
 
 end
 

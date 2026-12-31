@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerInstance.GroupForms
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Statement
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyCalculus
+import AnabelianGeometry.Foundations.RepresentationTheory.EigenvalueFunctions.Defs
 
 noncomputable section
 
@@ -32,8 +34,6 @@ theorem u_single_nonunit (PP : ValuationSubring Qb) (a : Qbˣ) (h : PP.valuation
   rw [MonoidAlgebra.coeff_single, Finsupp.sum_single_index]
   · simp [h]
   · split_ifs <;> simp
-
-def rk {M : Type} [Monoid M] (e : MonoidAlgebra ℤ M) : ℤ := e.coeff.sum fun _ m => m
 
 end CcGEightB
 end G

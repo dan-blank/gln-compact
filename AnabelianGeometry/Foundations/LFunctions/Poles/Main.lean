@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.Poles.Pole
+import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.HeckeStatements
 
 noncomputable section
 

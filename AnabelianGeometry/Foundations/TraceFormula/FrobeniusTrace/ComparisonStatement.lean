@@ -2,7 +2,7 @@ import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.GeometricC
 import AnabelianGeometry.Foundations.GaloisCohomology.FreeProLCocycles.FreeOnGenerators
 noncomputable section
 namespace PadicSections.G.AffineCurveCorrespondences
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums Classical
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots Classical
 def FrobeniusTraceOnCover : Prop := ForallGlobalFunctionField fun p l _ _ K _ _ => ∀ (X : Cv K),
   ∀ (L : Type) (_ : Field L) (_ : Algebra (kF (K := K) p) L) (_ : Algebra L (HE.Cl K))
     (S : Set (HPlace (kF (K := K) p) L)) (rs : X.G →* RingAut (twT (kF (K := K) p) L (HE.Cl K) l S)),

@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.RiemannRochResidueMaps
 import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.Main
 

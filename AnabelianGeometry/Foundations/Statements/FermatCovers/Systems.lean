@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Statements.FermatCovers.Part02
+import AnabelianGeometry.Foundations.Statements.FermatCovers.Main
+import AnabelianGeometry.Foundations.Statements.OrbifoldLevels.Defs
 import AnabelianGeometry.Foundations.Statements.FermatCovers.WittVectorEmbedding
 
 namespace PadicSections
@@ -38,10 +39,6 @@ structure HahnSeriesLocalField (p : ℕ) [Fact p.Prime] where
   z : P
   hz : ι z = HahnSeries.single 1 1
 attribute [instance] HahnSeriesLocalField.i₁ HahnSeriesLocalField.i₂ HahnSeriesLocalField.i₃ HahnSeriesLocalField.i₄ HahnSeriesLocalField.i₅ HahnSeriesLocalField.i₆
-section
-variable {p : ℕ} [Fact p.Prime] (N : ℕ) (A : FermatSystemFamily p) (C : Subgroup (G0 p × G0 p))
-def FermatSystemFamily.sh (ν : Fin A.r) (g : G0 p) : Qpa p := if ν = A.ν₀ then A.x * A.δ g else 0
-end
 end
 
 end FermatCoverSystems

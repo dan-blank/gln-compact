@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Algebra.RankTwoStablePart.Letters
+import AnabelianGeometry.Foundations.Algebra.PolynomialModel.Defs
+import AnabelianGeometry.Foundations.Algebra.PolynomialContraction.Defs
 
 noncomputable section
 

@@ -23,18 +23,8 @@ structure BmaxPeriodRing.PeriodLimitHypotheses (θ : R →+* ℂ_[l]) (X : R) (u
   ga : ∀ σ, IsIsometryFixingField k σ → D.ac σ X = u σ * X ∧ ∀ y, θ (D.ac σ y) = σ (θ y) ∧ ‖D.ac σ y‖ ≤ ‖y‖ ∧ D.Φ (D.ac σ y) = D.ac σ (D.Φ y)
   tw : (∀ ε > (0 : ℝ), HoldsOnOpenSubgroup₂ fun σ => ‖θ (u σ) - 1‖ ≤ ε) ∧ ∃ m > 0, ∃ b ≠ (0 : ℂ_[l]), ∀ σ, IsIsometryFixingField k σ → θ (u σ) ^ m * σ b = chi σ * b
   pp : ∀ (i : ℕ) y w, ‖y‖ ≤ 1 → ‖D.Φ y - X ^ (2 * i) * w‖ ≤ ‖(ϖ : ℂ_[l])‖ ^ (2 * i) → ‖D.Φ y‖ ≤ ‖(ϖ : ℂ_[l])‖ ^ i
-def BmaxPeriodRing.RowsLinearIndependent {I n : Type} [Fintype I] (y : I → n → R) : Prop := ∀ c : I → k.1, ∑ i, D.al (c i) • y i = 0 → c = 0
-def BmaxPeriodRing.HasTwoPeriods (r : Au l → M2 l) : Prop := ∃ (m : ℕ) (w : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ_[l]) (y : Fin (m + 2) → Fin 2 → R),
-  IsUnit w ∧ HasEntriesInSubfield k w ∧ D.RowsLinearIndependent y ∧ ∀ i, D.Φ ∘ y i = ∑ i', D.cl (w i i') • y i' ∧ ∀ σ, IsIsometryFixingField k σ → D.ac σ ∘ y i = y i ᵥ* (r σ).map D.cl
-def bl {J : Type} (ρ : Matrix (Fin 2) (Fin 2) (Matrix J J ℂ_[l])) : Matrix (Fin 2 × J) (Fin 2 × J) ℂ_[l] := fun a b => ρ a.1 b.1 a.2 b.2
-def IsRationalFamilyNearIdentity {n : Type} [DecidableEq n] (k : FinitePadicSubfield l) (U : Au l → Matrix n n ℂ_[l]) : Prop :=
-  (∀ σ, IsIsometryFixingField k σ → HasEntriesInSubfield k (U σ)) ∧ ∀ ε > (0 : ℝ), HoldsOnOpenSubgroup₂ fun σ => EntriesNormLe₁₆ (U σ - 1) ε
 def Cv {n P : Type} (Q : P → Prop) (U : ℕ → P → Matrix n n ℂ_[l]) (U₀ : P → Matrix n n ℂ_[l]) : Prop :=
   ∀ ε > (0 : ℝ), ∀ᶠ i in atTop, ∀ p, Q p → EntriesNormLe₁₆ (U i p - U₀ p) ε
-def IsNonscalarDeformation {J P : Type} [Fintype J] [DecidableEq J] (k : FinitePadicSubfield l) (Q : P → Prop) (ρ : P → Matrix (Fin 2) (Fin 2) (Matrix J J ℂ_[l]))
-    (r : P → M2 l) (u : Matrix J J ℂ_[l]) (v : J → ℂ_[l]) : Prop := IsUnit u ∧ HasEntriesInSubfield k u ∧ (∀ a, v a ∈ k.1) ∧ (∀ μ : ℂ_[l], u *ᵥ v ≠ μ • v) ∧
-  ∀ σ, Q σ → HasEntriesInSubfield k (bl (ρ σ)) ∧ ∀ a b, IsNilpotent (ρ σ a b - r σ a b • 1) ∧ ρ σ a b *ᵥ v = r σ a b • v ∧ Commute (ρ σ a b) u ∧
-    ∀ τ, Q τ → ∀ a' b', Commute (ρ σ a b) (ρ τ a' b')
 end D
 def U0 : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l), IsClosed (k.1 : Set ℂ_[l]) ∧ IsCompact {c | c ∈ k.1 ∧ ‖c‖ ≤ 1} ∧
   ∃ ϖ q, IsUniformizerWithResiduePower k ϖ q ∧ (∀ a ∈ k.1, a ≠ 0 → ∃ i : ℤ, ‖a‖ = ‖(ϖ : ℂ_[l])‖ ^ i) ∧ ∃ ζ ∈ k.1, ζ ^ q = ζ ∧ ∀ a ∈ k.1, ‖a‖ = 1 → ∃ i : ℕ, ‖a - ζ ^ i‖ < 1
@@ -60,16 +50,4 @@ def B3 : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : Valuatio
   (∀ ε > (0 : ℝ), HoldsOnOpenSubgroup₂ fun σ => ‖θ (u σ) - 1‖ ≤ ε) ∧ ∃ m > 0, ∃ b ≠ (0 : ℂ_[l]), ∀ σ, IsIsometryFixingField k σ → θ (u σ) ^ m * σ b = chi σ * b
 def B4 : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
     [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) te θ, D.IsTeichmullerThetaPair te θ → ∃ X u, D.PeriodLimitHypotheses θ X u
-def L1 : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
-    [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) θ X u (I n : Type) [Fintype I] [Fintype n] [DecidableEq n]
-    (U : ℕ → Au l → Matrix n n ℂ_[l]) U₀ (w : ℕ → Matrix n n ℂ_[l]) w₀, D.PeriodLimitHypotheses θ X u → IsRationalFamilyNearIdentity k U₀ → IsUnit w₀ → HasEntriesInSubfield k w₀ → Cv (IsIsometryFixingField k) U U₀ →
-  Tendsto w atTop (nhds w₀) → (∀ i, HasEntriesInSubfield k (w i) ∧ (∀ σ, IsIsometryFixingField k σ → HasEntriesInSubfield k (U i σ)) ∧ ∃ y : I → n → R, D.RowsLinearIndependent y ∧ ∀ a, D.IsPeriodRow (U i) (w i) (y a)) →
-  ∃ y : I → n → R, D.RowsLinearIndependent y ∧ ∀ a, D.IsPeriodRow U₀ w₀ (y a)
-def L2 : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
-    [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) θ X u (J : Type) [Fintype J] [DecidableEq J] ρ r (w : Matrix J J ℂ_[l]) v
-    (y : J → Fin 2 × J → R), D.PeriodLimitHypotheses θ X u → IsNonscalarDeformation k (IsIsometryFixingField k) ρ r w v → D.RowsLinearIndependent y →
-  (∀ a, D.IsPeriodRow (fun σ => bl (ρ σ)) (bl (diagonal fun _ => w)) (y a)) → D.HasTwoPeriods r
-def L3 : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
-    [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) θ X u r, D.PeriodLimitHypotheses θ X u → (∀ σ, IsIsometryFixingField k σ → HasEntriesInSubfield k (r σ)) → D.HasTwoPeriods r →
-  HasPureHodgeTateWeight (fun σ => !![(r σ).det]) 0 → HasPureHodgeTateWeight r 0
 end PadicSections.G.HilbertFormsHodgeTate

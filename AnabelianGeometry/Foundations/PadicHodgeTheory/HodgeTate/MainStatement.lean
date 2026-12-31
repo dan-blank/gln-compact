@@ -106,13 +106,11 @@ def HilbertGaloisRepExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qc →+* 
             ∃ y ≠ 0, D.IsPeriodRow (fun σ => η σ • ρ (ProLSectionsOverRationals.rs ι σ)) ((c * j la ^ i) • 1) y
 section H
 variable {l : ℕ} [Fact l.Prime]
-def ct {F : Type} [Field F] (N : ℕ) (a : 𝓞 F → Qc) : 𝓞 F → Qc := fun ν => if (N : 𝓞 F) ∣ ν - 1 then a ν else 0
 def HasPartialWeightOneForm (j : Qc →+* ℂ_[l]) (ι : HE.Cl ℚ →+* ℂ_[l]) (W : Subgroup AbsoluteGaloisGroupRat₄) (r : AbsoluteGaloisGroupRat₄ → M2 l) : Prop :=
   ∃ (_ : NumberField (Fx W)) (V : HilbertQuasimodularForms.T (Fx W) → ℤ) (τ₀ : HilbertQuasimodularForms.T (Fx W)) (N M : ℕ) (a : 𝓞 (Fx W) → Qc) (k : FinitePadicSubfield l)
     (Ω : IntermediateField ℚ Qc), l ≠ 2 ∧ TwoAdicTraceWeights.IsOpenContainingConjugations W ∧ MultivariableSenOperator V ∧ V τ₀ = 1 ∧ InducesRealEmbedding j ι W τ₀ ∧ N ≠ 0 ∧ l ∣ N ∧ M ≠ 0 ∧ a ≠ 0 ∧
     IsHilbertModularFormCoeffs (HilbertQuasimodularForms.Γ (Fx W) M) V a ∧ (∀ π, IsPositiveDegreeOnePrimeOneMod N π → HeckeTOperator V π a = a π • a) ∧ Tq j W N 0 V a r ∧ (∀ g ∈ W, HasEntriesInSubfield k (r g)) ∧
     FiniteDimensional ℚ Ω ∧ ∀ ν, a ν ∈ Ω
-def IsStronglyIrreducible₂ (r : AbsoluteGaloisGroupRat₄ → M2 l) : Prop := ∀ W : Subgroup AbsoluteGaloisGroupRat₄, IsOpen (W : Set AbsoluteGaloisGroupRat₄) → HasNoInvariantLine W r
 def IsProjectivelyTrivial (U : Au l → M2 l) : Prop := ∃ B : M2 l, IsUnit B ∧ HoldsOnOpenSubgroup₂ fun σ => ∃ c : ℂ_[l], U σ * B.map σ = c • B
 end H
 def HodgeTateMainImplication : Prop := SolubleBaseChangeStatement → HilbertGaloisRepExists → (∀ (l : ℕ) [Fact l.Prime], l ≠ 2 → PrimeExponentGaloisCohomology.PI l ∧ PadicProModularity.FiniteSystemStatement l) → ProLSectionsOverRationals.H1

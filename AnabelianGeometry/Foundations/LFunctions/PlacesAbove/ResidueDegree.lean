@@ -1,7 +1,9 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.PlacesAbove.FibreCriterion
+import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.FiniteResidueField
+import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.RootCongruence
+import AnabelianGeometry.Foundations.LFunctions.ArtinInduction.Defs
+import AnabelianGeometry.Foundations.LFunctions.HeckeRationality.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.ResidueMap
-import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusCorrespondenceLevels.FrobeniusConjugation
 import AnabelianGeometry.Foundations.ClassFieldTheory.TameDescent.DegreeCharacter
 
 noncomputable section
@@ -9,8 +11,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 namespace ResidueCardinalityDegree
-
-open GaloisActionOnPlaces₄ PlaceFibreFixedField
 
 theorem card_res_congr {F : Type} [Field F] {s t : ValuationSubring F} (h : s = t) :
     Nat.card (IsLocalRing.ResidueField s) = Nat.card (IsLocalRing.ResidueField t) := by

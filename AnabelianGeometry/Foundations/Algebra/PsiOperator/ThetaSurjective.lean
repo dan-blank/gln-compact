@@ -7,7 +7,7 @@ namespace G
 namespace Hzk
 namespace PsiIterateDenominator
 
-open FrobeniusLevelData Polynomial NilpotenceDefinitions PsiThetaBasic ThetaIterateLinear FrobeniusIteratesInSpan ThetaStableTorsionSubmodule PsiOnPowers PsiIterateUnitTerm FrobeniusIterateAeval
+open FrobeniusLevelData Polynomial NilpotenceDefinitions PsiThetaBasic PsiOnPowers PsiIterateUnitTerm FrobeniusIterateAeval
 
 variable {X : FrobeniusLevelData}
 

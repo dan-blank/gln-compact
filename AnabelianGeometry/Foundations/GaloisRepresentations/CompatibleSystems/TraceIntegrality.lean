@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.CompatibleSystems.ElementsOfGivenNorm
-import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.VariablePrime
+import AnabelianGeometry.Foundations.Algebra.PowerSeriesCharts.FractionFieldCoefficients
+import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.ThetaSeries
 
 set_option linter.unusedVariables false
 
@@ -40,9 +41,6 @@ def B1 : Prop := h ≠ 0 ∧ (∀ 𝔫 i j, ∀ γ ∈ B 𝔫 i j, IsCoprime �
     (∀ i j, Tm B ρ 𝔫 i j = ∑ γ ∈ B 𝔫 j i, ρ γ⁻¹) ∧ (∀ 𝔮 ∈ St, Tm B ρ (𝔮 * 𝔫) = Tm B ρ 𝔫) ∧ ∀ 𝔭, IsGoodPrimeAway l St 𝔭 →
       (¬ 𝔭 ∣ 𝔫 → Tm B ρ (𝔭 * 𝔫) = Tm B ρ 𝔭 * Tm B ρ 𝔫) ∧
       Tm B ρ 𝔭 * Tm B ρ (𝔭 * 𝔫) = Tm B ρ (𝔭 ^ 2 * 𝔫) + Ideal.absNorm 𝔭 • Tm B ρ 𝔫
-def B2 : Prop := ∀ 𝔫 i, (∀ γ ∈ B 𝔫 i i, (∀ ν ∈ 𝔫, IsIntegral ℤ ((ν : F) * (4 * γ.1.re ^ 2 / nr γ.1))) ∧
-    (IsScalarQuaternion γ.1 ∨ (1 : ℚ) ≤ Algebra.norm ℚ (1 - γ.1.re ^ 2 / nr γ.1) * Ideal.absNorm 𝔫)) ∧
-  ((∀ 𝔭 : Ideal (𝓞 F), 𝔭.IsMaximal → 𝔭 ∣ 𝔫 → IsGoodPrimeAway l St 𝔭) → #{γ ∈ B 𝔫 i i | IsScalarQuaternion γ.1} = if IsSquare 𝔫 then 1 else 0)
 def B3 : Prop := ∀ (𝔱 : Ideal (𝓞 F)) (i j : Fin h), 𝔱 ≠ ⊥ → ∃ (n : ℕ) (s : Fin n → F) (φ : Fin n → IntegralParamQuaternionAlgebra a b → ℂ),
   (∀ e, HilbertQuasimodularForms.IsTotallyPositiveElement (s e) ∧ IsFiniteSchwartzFunction (φ e) ∧ ∀ γ, φ e γ ≠ 0 → ∃ ν ∈ 𝔱, s e * nr γ = ν) ∧
   ∀ f : IntegralParamQuaternionAlgebra a b → ℂ, (∀ (c : F) γ, c ≠ 0 → f (c • γ) = f γ) → ∀ ν ∈ 𝔱, HilbertQuasimodularForms.Pos ν →
@@ -53,13 +51,6 @@ def IsEigenvalueFamily₂ (k : HilbertQuasimodularForms.T F → ℕ) (y : Fin (h
   ∀ 𝔫, ∑ i, ((y i 𝔫 : Qb) : ℂ) = ∑ s, ∑ γ ∈ B 𝔫 s s, ((ch k γ.1 : ℝ) : ℂ)
 end
 
-def ForAllQuaternionUnitArrays (X : ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F) (l : ℕ) (St : Finset (Ideal (𝓞 F))) (h : ℕ), (Ideal (𝓞 F) → Fin h → Fin h → Finset (IntegralParamQuaternionAlgebra a b)ˣ) → Prop) : Prop :=
-  ForAllQuaternionActions fun F _ _ a b l St V _ d => ∀ (h : ℕ) (B : Ideal (𝓞 F) → Fin h → Fin h → Finset (IntegralParamQuaternionAlgebra a b)ˣ) (x : Fin h → V), ListsSphereCarriers l St B d x → X F a b l St h B
-def X1 : Prop := ForAllQuaternionUnitArrays fun F _ _ a b l St h B => B1 l St B
-def X2 : Prop := ForAllQuaternionUnitArrays fun F _ _ a b l St h B => B2 l St B
-def E1 (l : ℕ) [Fact l.Prime] : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F) (j : Qb →+* PadicAlgCl l) (St : Finset (Ideal (𝓞 F))) (h : ℕ) (B : Ideal (𝓞 F) → Fin h → Fin h → Finset (IntegralParamQuaternionAlgebra a b)ˣ) (k : HilbertQuasimodularForms.T F → ℕ),
-  IsTotallyDefinite a b → B1 l St B → ∃ y, IsEigenvalueFamily₂ l St B k y ∧ dm k ≤ #{i | ∀ 𝔭, IsGoodPrimeAway l St 𝔭 →
-    ‖j (y i 𝔭 - 1 - (Ideal.absNorm 𝔭 : Qb))‖ ^ h ≤ ‖(l : PadicAlgCl l)‖}
 end CompatibleSystemConstruction
 end G
 end PadicSections

@@ -32,10 +32,6 @@ theorem isAlgClosed_closureConstants : IsAlgClosed (kF (K := K) p) := by
   rw [map_zero, ← hy, Polynomial.eval_map]
   exact (Polynomial.eval₂_at_apply (p := P) (kF (K := K) p).subtype ⟨y, hmem⟩).symm
 
-theorem map_mem (g : HE.GK K) {x : HE.Cl K} (hx : x ∈ kF (K := K) p) : g x ∈ kF (K := K) p := by
-  obtain ⟨n, hn, h⟩ := (mem_closureConstants p).1 hx
-  exact (mem_closureConstants p).2 ⟨n, hn, by rw [← map_pow, h]⟩
-
 end CcHypTwoB
 end G
 end PadicSections

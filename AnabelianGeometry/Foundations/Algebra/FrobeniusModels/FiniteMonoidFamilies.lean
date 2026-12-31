@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.EndomorphismFamilies
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.Axioms
 
 noncomputable section
 
@@ -22,15 +22,6 @@ def FiniteMonoidFamilyStatement : Prop :=
       ∀ κ, ∀ᶠ n in Filter.atTop, s (φ n) κ = g κ) ∧
     ∀ g, FFa ph Sl g → ∃ e, FFa ph Sl e ∧ (∀ κ, e κ * e κ = e κ) ∧
       ∀ κ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → e κ = g κ ^ (Nat.factorial N)
-
-def S0s : Prop :=
-  ∀ (W : Type) [CommRing W] (p : W) (Sg : Type) (Md : Model W p Sg), Md.IsNonemptyWordModel →
-    (∀ κ, 1 ≤ κ → Finite (PowerQuotientRing W p κ)) → ∀ (u : List Sg), u ≠ [] → ∀ κ,
-    ∀ hst : ∀ x ∈ Md.L κ, Md.ModelWordOperator κ u x ∈ Md.L κ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
-      ((Md.ModelWordOperator κ u).restrict hst) ^ (Nat.factorial N) * ((Md.ModelWordOperator κ u).restrict hst) ^ (Nat.factorial N) =
-        ((Md.ModelWordOperator κ u).restrict hst) ^ (Nat.factorial N) ∧
-      (LinearMap.range (((Md.ModelWordOperator κ u).restrict hst) ^ (Nat.factorial N))).map (Md.L κ).subtype =
-        StabOn (Md.ModelWordOperator κ u) (Md.L κ)
 
 end IdempotentCornerMaps
 end G

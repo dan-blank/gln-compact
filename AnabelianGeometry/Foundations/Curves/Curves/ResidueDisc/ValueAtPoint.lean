@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.Curves.ResidueDisc.Statements
+import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.RankOneStatements
 
 noncomputable section
 

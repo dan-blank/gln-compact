@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
-import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
-import AnabelianGeometry.Foundations.Curves.PlaneNets.BihomogeneousPrime
+import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.FormsCartierOperator
 
 noncomputable section
 

@@ -27,16 +27,6 @@ def IsCoordinateDifference (C : KCurve Om F f) (g : ℕ) (A B : PadicSections.B.
     ((IsLocalRing.residue O w ≠ 0 ∧ d = (u : Om) - u') ∨
       (IsLocalRing.residue O w = 0 ∧ d = (w : Om) - w')))
 
-def IsGenericBasePoints (C : KCurve Om F f) (g : ℕ) (R : Fin g → PadicSections.B.HPlace Om F) : Prop :=
-  g = 1 ∨ ∃ a b : Fin g → O, (∀ i, C.IsFirstChartPoint (R i) (a i) (b i)) ∧
-    (∀ i, IsLocalRing.residue O (b i) ≠ 0) ∧ Function.Injective (fun i => IsLocalRing.residue O (a i))
-
-def S1NormLe (C : KCurve Om F f) (g : ℕ) (R : Fin g → PadicSections.B.HPlace Om F) (a : PadicSections.B.Pic Om F)
-    (r : O.ValueGroup) : Prop :=
-  ∃ (P : Fin g → PadicSections.B.HPlace Om F) (e : Fin g → Om),
-    a = DivisorClass₂ (∑ i, (Finsupp.single (P i) 1 - Finsupp.single (R i) 1)) ∧
-      ∀ i, IsCoordinateDifference O C g (P i) (R i) (e i) ∧ O.valuation (e i) ≤ r
-
 end Voc
 
 end K

@@ -67,44 +67,6 @@ theorem ordIs_of_mem (hK : IsAlgClosed K) (hF : IsFunField K F) {V : HPlace K F}
     rw [hE V t' ht', zpow_le_iff ht']; omega
   rw [hE V t ht, hEV]
 
-theorem fdeg_eq_of_mem_LSp_of_notMem (hK : IsAlgClosed K) (hF : IsFunField K F) {g : ℤ} (hg : IsGenus K F g)
-    {V : HPlace K F} {o : ℕ} {f : F}
-    (h1 : f ∈ LSp ((o : ℤ) • Finsupp.single V (1 : ℤ) : HDiv K F))
-    (h2 : f ∉ LSp (((o : ℤ) - 1) • Finsupp.single V (1 : ℤ) : HDiv K F)) : functionDegree₂ K F f = o := by
-  classical
-  have ho := ordIs_of_mem hK hF h1 h2
-  have := hK
-  obtain ⟨-, hu, hdiv, -, -, hd1, -⟩ := PadicSections.V.CBaseT_base K F hF
-  have hf0 := ordIs_ne_zero ho
-  obtain ⟨E, hE⟩ := hdiv f hf0
-  have hEV : E V = -(o : ℤ) := ordIs_unique (ordIs_of_div (hu V) hE) ho
-  rw [mem_L_iff] at h1
-  have hW : ∀ W, W ≠ V → 0 ≤ E W := by
-    intro W hW
-    obtain ⟨t, ht⟩ := hu W
-    have := h1.1 W t ht hW
-    rwa [hE W t ht, le_one_iff ht] at this
-  rcases Nat.eq_zero_or_pos o with h0 | hpos
-  · subst h0
-    obtain ⟨c, hc⟩ := const_of_noPole hK hF (fun W => by
-      obtain ⟨t, ht⟩ := hu W
-      rw [hE W t ht, le_one_iff ht]
-      by_cases hWV : W = V
-      · subst hWV; rw [hEV]; simp
-      · exact hW W hWV)
-    rw [hc]; exact functionDegree_eq_zero_of_isAlgebraic₂ hF (isAlgebraic_algebraMap c)
-  · have hP : poleDiv E = Finsupp.single V (o : ℤ) := by
-      ext U
-      rw [show poleDiv E U = max 0 (-(E U)) from by simp [poleDiv], Finsupp.single_apply]
-      by_cases h : V = U
-      · subst h; rw [if_pos rfl, hEV]; omega
-      · rw [if_neg h]; have := hW U (Ne.symm h); omega
-    have hdg : (poleDiv E).deg = o := by rw [hP, divisor_deg_single₇, hd1 V]; simp
-    have := fdeg_eq_deg_poleDivisor K F g hK hF hg f (poleDiv E) hf0 ⟨E, hE, rfl⟩ (by rw [hdg]; omega)
-    have h3 : (functionDegree₂ K F f : ℤ) = (poleDiv E).deg := this
-    rw [hdg] at h3
-    exact_mod_cast h3
-
 theorem linInd {V : HPlace K F} {t : F} (ht : IsUnif V t) {M : ℕ} (w : Fin M → F) (d : Fin M → ℤ)
     (hd : Function.Injective d) (hw : ∀ j, V.1.valuation (w j) = V.1.valuation t ^ d j) :
     LinearIndependent K w := by

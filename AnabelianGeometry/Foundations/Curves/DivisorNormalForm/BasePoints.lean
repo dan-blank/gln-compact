@@ -18,11 +18,6 @@ theorem riemannRochSpace_eq_bot_of_deg_neg (hF : IsFunField k F) {A : HDiv k F} 
   have := (hg.1 A).1
   exact Submodule.finrank_eq_zero.mp h
 
-theorem divisor_deg_single₂ (hF : IsFunField k F) (x : HPlace k F) (n : ℤ) :
-    HDiv.deg (Finsupp.single x n) = n := by
-  rw [V.CPMove_deg_single, (V.CBaseT_base k F hF).2.2.2.2.2.1 x]
-  simp
-
 end
 
 end G

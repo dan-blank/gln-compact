@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.BaseChange.IndependenceOfExtension
 import AnabelianGeometry.Foundations.Assembly.BaseChange.Part02
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Basic
 import AnabelianGeometry.Foundations.GroupTheory.OrbitSums.Main

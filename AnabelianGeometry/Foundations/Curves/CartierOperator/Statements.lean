@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.Basic
 import AnabelianGeometry.Foundations.Assembly.FunctionFieldReconstruction.Part01
-import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannHurwitz.Orders
 
 noncomputable section

@@ -48,22 +48,4 @@ theorem main (g : Γ) (L : List Γ) (N : ℕ) : D (g :: L) (fun h => (m h : T) ^
   rw [h3, Finset.sum_range_add, ← nsmul_eq_mul] at h1
   convert add_mem h1 (Submodule.mem_sup_left (nsmul_mem h4 N)) using 1
   rw [D, smul_add]; abel
-theorem alt {ι : Type} [DecidableEq ι] (g : ι → Γ) (l : List ι) (hl : l.Nodup) : ∀ F : Γ → T,
-    ∑ A ∈ l.toFinset.powerset, (-1 : T) ^ (l.length - A.card) * F ((l.filter (· ∈ A)).map g).prod = D (l.map g) F := by
-  induction l with
-  | nil => intro F; simp [D]
-  | cons a l ih =>
-    intro F
-    obtain ⟨ha, hl⟩ := List.nodup_cons.1 hl
-    rw [List.toFinset_cons, Finset.sum_powerset_insert (by simpa using ha), List.map_cons, D, ← ih hl, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun A hA => ?_
-    have hA := Finset.mem_powerset.1 hA
-    have h1 : a ∉ A := fun h => ha (by simpa using hA h)
-    have h2 : A.card ≤ l.length := (Finset.card_le_card hA).trans (List.toFinset_card_le l)
-    have h3 : l.filter (· ∈ insert a A) = l.filter (· ∈ A) := List.filter_congr fun x hx => by
-      have : x ≠ a := fun e => ha (e ▸ hx)
-      simp [this]
-    rw [List.filter_cons_of_neg (by simpa using h1), List.filter_cons_of_pos (by simp), h3, Finset.card_insert_of_notMem h1, List.length_cons,
-      Nat.add_sub_add_right, Nat.succ_sub h2, pow_succ, List.map_cons, List.prod_cons]
-    noncomm_ring
 end PadicSections.G.FiniteDifferences

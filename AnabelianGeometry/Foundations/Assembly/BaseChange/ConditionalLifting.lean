@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.BaseChange.IndependenceOfExtension
 import AnabelianGeometry.Foundations.Assembly.BaseChange.Part03
 import AnabelianGeometry.Foundations.TraceFormula.OrbitCounting.Volume
 import AnabelianGeometry.Foundations.TraceFormula.OrbitCounting.ProductCardinality

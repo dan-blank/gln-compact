@@ -23,7 +23,6 @@ def mk (p : ℕ) (x : K) : FrV K p := x
 @[simp] theorem unwrap_mk (x : K) : un (mk p x) = x := rfl
 @[simp] theorem mk_unwrap (x : FrV K p) : mk p (un x) = x := rfl
 theorem unwrap_add (x y : FrV K p) : un (x + y) = un x + un y := rfl
-theorem unwrap_zero : un (0 : FrV K p) = 0 := rfl
 theorem unwrap_smul (a : K) (x : FrV K p) : un (a • x) = a ^ p * un x := by
   show frobenius K p a * un x = _
   rw [frobenius_def]
@@ -38,8 +37,6 @@ def lin (e : Fin p → K) : (Fin p → K) →ₗ[K] FrV K p where
   map_smul' c a := by
     apply unwrap_injective
     simp only [unwrap_smul, unwrap_mk, Pi.smul_apply, smul_eq_mul, mul_pow, RingHom.id_apply, Finset.mul_sum, mul_assoc]
-
-theorem un_lin_eq_sum_pow_mul (e : Fin p → K) (a : Fin p → K) : un (lin e a) = ∑ i, a i ^ p * e i := rfl
 
 end FrobeniusVectorSpace
 end G

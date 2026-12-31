@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.ProfiniteGroups.NormalizerHom.Statement
+import AnabelianGeometry.Foundations.ProfiniteGroups.ClosedRelations.Defs
 
 
 namespace PadicSections
@@ -22,16 +22,6 @@ def HasVirtualCharForPrimes (D : ProfiniteCorrespondenceDatum G' G) (PR : Set �
         ∀ (y : H') (x : G), IsProRElement r (y : G') → ((y : G'), x) ∈ D.CC →
           (ρ₁ y : Matrix (Fin d₁) (Fin d₁) ℂ).trace - (ρ₂ y : Matrix (Fin d₂) (Fin d₂) ℂ).trace =
             ∑ᶠ ga : G ⧸ N, ζ ^ (be (ga.out * x * ga.out⁻¹)).val
-
-def HasProRCharWitness (D : ProfiniteCorrespondenceDatum G' G) : Prop :=
-  ∀ (N : Subgroup G) [N.Normal], IsOpen (N : Set G) → ∃ r₀ : ℕ, ∀ r : ℕ, r.Prime → r₀ < r →
-    ∃ (y₀ : G') (x₀ : G) (be₀ : G → ZMod r), IsProRElement r y₀ ∧ (y₀, x₀) ∈ D.CC ∧ IsOpenKernelCharOn r N be₀ ∧
-      be₀ x₀ ≠ 0 ∧ ∀ ga : G, ga ∉ N → be₀ (ga * x₀ * ga⁻¹) = 0
-
-def NormalizerHomOfInputs : Prop :=
-  ∀ (G' G : Type) [Group G'] [TopologicalSpace G'] [Group G] [TopologicalSpace G]
-    (D : ProfiniteCorrespondenceDatum G' G) (PR : Set ℕ), IsGoodCorrespondenceDatum D → PR.Infinite → (∀ r ∈ PR, r.Prime) →
-      HasVirtualCharForPrimes D PR → HasProRCharWitness D → HasNormalizerHom D
 
 end G
 end PadicSections

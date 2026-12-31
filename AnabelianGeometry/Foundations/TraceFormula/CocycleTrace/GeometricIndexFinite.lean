@@ -22,9 +22,6 @@ def ActsOnConstantsAsFrobeniusPow (p : ℕ) (g : GK K) (n : ℕ) : Prop := ∀ x
 theorem actsAsFrobeniusPow_mul₂ {m : ℕ} (h : ActsOnConstantsAsFrobeniusPow p g n) (h' : ActsOnConstantsAsFrobeniusPow p a m) : ActsOnConstantsAsFrobeniusPow p (g * a) (n + m) := fun x hx => by
   rw [AlgEquiv.mul_apply, h' x hx, map_pow, h x hx, ← pow_mul, ← pow_add]
 theorem actsAsFrobeniusPow_zero_of_geometric (h : g ∈ GeometricGaloisSubgroup₇ p H) : ActsOnConstantsAsFrobeniusPow p g 0 := fun x hx => by simpa using (mem_ge.1 h).2 x hx
-theorem actsAsFrobeniusPow_geometric_mul (h : g ∈ GeometricGaloisSubgroup₇ p H) (h' : ActsOnConstantsAsFrobeniusPow p a n) : ActsOnConstantsAsFrobeniusPow p (g * a) n := by simpa using actsAsFrobeniusPow_mul₂ (actsAsFrobeniusPow_zero_of_geometric h) h'
-theorem ge_div (h : ActsOnConstantsAsFrobeniusPow p g n) (h' : ActsOnConstantsAsFrobeniusPow p a n) (hm : g * a⁻¹ ∈ H) : g * a⁻¹ ∈ GeometricGaloisSubgroup₇ p H := mem_ge.2 ⟨hm, fun x hx => by
-  rw [AlgEquiv.mul_apply, h _ (ks _ hx), ← h' _ (ks _ hx), ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]⟩
 theorem act_iff : act g s = s ↔ ∀ x, g x ∈ s ↔ x ∈ s := by
   refine ⟨fun h x => ?_, fun h => ?_⟩
   · conv_lhs => rw [← h]
@@ -71,6 +68,4 @@ theorem in_iff (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hs : s ≠ ⊤) : 
   ⟨fun h => ⟨act_iff.2 h.1, actsAsFrobeniusPow_of_valuation_lt_one hB (by simpa using h.2)⟩, fun h => ⟨act_iff.1 h.1, by simpa using frob hB hs h.1 h.2⟩⟩
 theorem ge_in (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hs : s ≠ ⊤) (h : InertAt g s) (hg : g ∈ H) : g ∈ GeometricGaloisSubgroup₇ p H :=
   mem_ge.2 ⟨hg, by simpa [ActsOnConstantsAsFrobeniusPow] using ((in_iff hB hs).1 h).2⟩
-theorem mem_inertiaOff_of_act_eq (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hs : IsPlaceOff Z s) (hg : g ∈ GeometricGaloisSubgroup₇ p H) (h : act g s = s) : g ∈ InertiaOff₂ Z :=
-  ⟨s, hs, (in_iff hB hs.1).2 ⟨h, actsAsFrobeniusPow_zero_of_geometric hg⟩⟩
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.GeometricIndexFinite

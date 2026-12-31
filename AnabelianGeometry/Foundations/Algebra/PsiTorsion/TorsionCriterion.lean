@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.Algebra.PsiTorsion.ThetaIterate
-import AnabelianGeometry.Foundations.Algebra.PsiOperator.UnipotentPowers
 
 noncomputable section
 
@@ -8,7 +7,7 @@ namespace G
 namespace Hzk
 namespace PsiIterateTorsion
 
-open FrobeniusLevelData Polynomial NilpotenceDefinitions PsiThetaBasic ThetaIterateLinear FrobeniusIteratesInSpan ThetaStableTorsionSubmodule FrobeniusIterateAeval LocalizedSubring ThetaIterateSubring
+open FrobeniusLevelData Polynomial NilpotenceDefinitions PsiThetaBasic FrobeniusIterateAeval ThetaIterateSubring
   PsiOnPowers PsiIterateUnitTerm PsiLocalizedSubring
 
 variable {X : FrobeniusLevelData}

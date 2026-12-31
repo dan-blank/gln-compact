@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.PurityGLn.CosetSums
 import AnabelianGeometry.Foundations.Curves.WeilDifferentials.Main
 import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.Main
 import AnabelianGeometry.Foundations.Curves.Chebotarev.Main
@@ -11,10 +10,6 @@ import AnabelianGeometry.Foundations.Assembly.CuspFormsGLn.Part10
 import AnabelianGeometry.Foundations.Assembly.CuspFormsGLn.Part04
 import AnabelianGeometry.Foundations.Assembly.UnramifiedCorrespondence.Main
 import AnabelianGeometry.Foundations.GaloisRepresentations.FiniteDeterminantTwist.Main
-import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldEulerCharacteristic.Defs
-import AnabelianGeometry.Foundations.LFunctions.FrobeniusSums.Induction
-import AnabelianGeometry.Foundations.LFunctions.FrobeniusSums.RemovingEulerFactors
-import AnabelianGeometry.Foundations.LFunctions.LocalGammaFactor.InvertedRoots
 import AnabelianGeometry.Foundations.Valuations.FundamentalIdentity.Main02
 import AnabelianGeometry.Foundations.LFunctions.InducedEulerProduct.Main
 import AnabelianGeometry.Foundations.FieldTheory.Derivations.Integrality
@@ -67,14 +62,9 @@ import AnabelianGeometry.Foundations.EtaleCohomology.TraceMeans.Main
 import AnabelianGeometry.Foundations.EtaleCohomology.ArtinSchreierTwist.Main
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part02
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part01
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.SymmetricPowerTraces
-import AnabelianGeometry.Foundations.TraceFormula.Regulators.BasisModuloIdeal
-import AnabelianGeometry.Foundations.LinearAlgebra.ExteriorPowerEigenvalues.SubsetProducts
-import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldBaseChange.ConjugateElement
+import AnabelianGeometry.Foundations.TraceFormula.Regulators.TraceFormulaStatement
+import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldBaseChange.ClosureIdentification
 import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.GenericPurity
-import AnabelianGeometry.Foundations.LFunctions.FunctionFieldPoleBound.LocalTerm
-import AnabelianGeometry.Foundations.LFunctions.FunctionFieldPoleBound.Poles
-import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionField.TwistOrder
 namespace PadicSections.G.PurityGeneralLinear
 theorem purityMain_wd : PadicSections.G.FunctionFieldLFunctionRoots.WeilDifferentialExists :=
   PadicSections.G.FunctionFieldLFunctionRoots.weilDifferentialExists_holds PadicSections.G.FunctionFieldLFunctionRoots.base_holds

@@ -9,9 +9,6 @@ namespace IntegralClosureMembership
 section I
 variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ)
 
-theorem mem_iff {u a : F} : a ∈ IntegralOverChart b u ↔ IsIntegral (Subring.closure (insert u (algebraMap Ω F '' (b.O : Set Ω)))) a :=
-  Iff.rfl
-
 theorem of_closure {u z : F} (h : z ∈ Subring.closure (insert u (algebraMap Ω F '' (b.O : Set Ω)))) : z ∈ IntegralOverChart b u :=
   isIntegral_algebraMap (x := (⟨z, h⟩ : Subring.closure (insert u (algebraMap Ω F '' (b.O : Set Ω)))))
 

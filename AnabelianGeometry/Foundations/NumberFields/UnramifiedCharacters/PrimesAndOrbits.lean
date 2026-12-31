@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.InertPlace
+import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.CharacteristicTwoClosure
 
 noncomputable section
 

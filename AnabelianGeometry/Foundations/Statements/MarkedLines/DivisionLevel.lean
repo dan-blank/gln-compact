@@ -41,7 +41,6 @@ def MarkedLine₂.CommutesWithTowerGroup (θ : RingAut A.T) : Prop := ∀ σ ∈
 def MarkedLine₂.IsAdmissibleLine : Prop := L.B ∧ (∀ w, Gd A.X.F A.X.S w → PointsDistinctAtPlace L.a w) ∧ (∀ w (i : A.X.G), w ≠ ⊤ → HE.InertAt i.1 w → (Gd A.X.F A.X.S w ∨ ∀ x, ∃ e : ℕ, (i.1 ^ p ^ e) x = x) → i ∈ L.G ∧ L.CommutesWithTowerGroup (A.s i)) ∧
   ∀ g, ∃ v, IsTwoPowerDegreeConstant p v ∧ VanishesLessThanConstants A.c (A.nz g) (L.y - A.c v) ∧ ∀ x ∈ FiniteMarkedPoints L.a, (A.nz g).valuation (A.c (x - v)) = 1 ∧ ∃ v', IsTwoPowerDegreeConstant p v' ∧ (A.nz g).valuation (A.c (x - v')) < 1
 def MarkedLine₂.HasMarkedOrderAt (P : ValuationSubring A.T) (m : ℕ) : Prop := (∃ i, A.HasValueAtPlace₇ P L.y (L.a i) ∧ L.o i = m) ∨ (m = 1 ∧ ∀ i, ¬ A.HasValueAtPlace₇ P L.y (L.a i))
-def MarkedLine₂.IsProperPoint (x : HE.Cl K) : Prop := (∀ g ∈ L.G, g.1 x = x) ∧ ∀ g, (A.nz g).valuation (L.y - A.c x) < 1
 def MarkedLine₂.IsReductionPlaceForElement (g : A.X.G) (P : ValuationSubring A.T) : Prop := A.IsPlaceOverConstants₃ P ∧ (L.y : A.T) ∈ P ∧ ∀ f ∈ L.M, ∀ x, IsIntegral (Subring.closure ((A.c.range ∩ A.nz g : Set A.T) ∪ {(L.y : A.T)})) f → A.HasValueAtPlace₇ P f (some x) →
   (A.nz g).valuation (f - A.c x) < 1
 def MarkedLine₂.Sub : Prop := L'.M ≤ L.M ∧ ∀ g P, L.IsReductionPlaceForElement g P → L'.IsReductionPlaceForElement g P

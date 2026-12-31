@@ -1,6 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.AffineTower.DifferenceCorrespondence
-import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.SourceModel
+import AnabelianGeometry.Foundations.Curves.ConverseTheorem.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 
 noncomputable section
 
@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace FiniteFieldReductionSteps
 
-open B HR ConstantCurveSections RepresentationTraceConjugacy ProfiniteSystemConjugacy GeometricGaloisSubgroup Cap
+open B HR ConstantCurveSections GeometricGaloisSubgroup Cap
 
 structure FiniteFieldReductionData {K : Type} [Field K] (p : ℕ) (H : Subgroup (HE.GK K)) (S0 : Set (ValuationSubring K))
     {F' : Type} [Field F'] (jF' : F' →+* kF (K := K) p) {nn : ℕ} (h : Fin nn → HE.Cl K) where

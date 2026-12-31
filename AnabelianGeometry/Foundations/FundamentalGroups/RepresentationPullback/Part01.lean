@@ -1,6 +1,9 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.RepresentationPullback.Reduction
-import AnabelianGeometry.Foundations.Curves.MobiusCoordinate.Frobenius
+import AnabelianGeometry.Foundations.Valuations.FrobeniusExistence.Main
+import AnabelianGeometry.Foundations.Curves.UnramifiedExtensions.ResidueFields
+import AnabelianGeometry.Foundations.Curves.ChebotarevTwist.FiniteConstants
+import AnabelianGeometry.Foundations.Valuations.FiniteFibres.FrobeniusExistenceStatement
 
 noncomputable section
 

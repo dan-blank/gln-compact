@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.LPolynomialDegree.DegreeOfPlaces
+import AnabelianGeometry.Foundations.Assembly.KummerReduction.Statements
 import AnabelianGeometry.Foundations.Curves.GenusExistence.LinearIndependence
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 

@@ -2,11 +2,8 @@ import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusOneFiniteness.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.TorsionMarkings
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.MarkedCurve
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.QuotientDatum
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFiniteness.Statement
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFiniteness.CoordinateChange
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.Gluing
-import AnabelianGeometry.Foundations.FundamentalGroups.Restriction.Statements
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
 
 noncomputable section
 open Pointwise

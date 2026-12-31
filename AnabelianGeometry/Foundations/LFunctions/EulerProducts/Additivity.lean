@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.RepresentationTheory.EigenvalueFunctions.EulerProductOrbits
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.GroupRingFunctions
 import AnabelianGeometry.Foundations.RepresentationTheory.EigenvalueFunctions.Statements
 import AnabelianGeometry.Foundations.LFunctions.EulerProducts.Defs
 

@@ -31,21 +31,6 @@ instance incl_local (V : ValuationSubring F') : IsLocalHom (incl (F := F) V) := 
   refine IsUnit.of_mul_eq_one (⟨_, hinv⟩ : V.comap (algebraMap F F')) ?_
   apply Subtype.ext; simp [ha0]
 
-theorem comap_ne_top [Algebra.IsAlgebraic F F'] (W : ValuationSubring F') (hW : W ≠ ⊤) :
-    W.comap (algebraMap F F') ≠ ⊤ := by
-  intro htop
-  apply hW
-  rw [eq_top_iff]
-  intro x _
-  have hx : IsIntegral F x := Algebra.IsIntegral.isIntegral x
-  obtain ⟨p, hpm, hp⟩ := hx
-  let e : F →+* (⊤ : ValuationSubring F) :=
-    { toFun := fun a => ⟨a, trivial⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
-      map_zero' := rfl, map_add' := fun _ _ => rfl }
-  have hxt : IsIntegral (⊤ : ValuationSubring F) x :=
-    ⟨p.map e, hpm.map e, by rw [Polynomial.eval₂_map]; exact hp⟩
-  exact int_mem ⊤ W htop hxt
-
 end ResidueFieldBelowCard
 end G
 end PadicSections

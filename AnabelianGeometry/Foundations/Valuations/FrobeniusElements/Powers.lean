@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.Statements.MarkedLines.PlaceReduction
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Isomorphism
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.Statements
 import AnabelianGeometry.Foundations.FundamentalGroups.CyclicCoverFiniteness.Statement
 
@@ -8,22 +7,6 @@ namespace G
 namespace FrobeniusValuationPowers
 
 open Classical
-
-theorem vlt_iff {F : Type} [Field F] (u : ValuationSubring F) (x : F) :
-    u.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ u := by
-  by_cases hx : x = 0
-  · simp [hx]
-  · simp only [hx, false_or]
-    rw [← ValuationSubring.valuation_le_one_iff, map_inv₀, not_le]
-    have h0 : u.valuation x ≠ 0 := by simpa using hx
-    constructor
-    · intro h; exact one_lt_inv_iff₀.mpr ⟨zero_lt_iff.mpr h0, h⟩
-    · intro h; exact (one_lt_inv_iff₀.mp h).2
-
-theorem keep_lt {K : Type} [Field K] (g : HE.GK K) (u : ValuationSubring (HE.Cl K))
-    (hg : ∀ a, g a ∈ u ↔ a ∈ u) (x : HE.Cl K) : u.valuation (g x) < 1 ↔ u.valuation x < 1 := by
-  rw [vlt_iff, vlt_iff, ← map_inv₀, hg]
-  simp
 
 theorem keep_pow {K : Type} [Field K] (g : HE.GK K) (u : ValuationSubring (HE.Cl K))
     (hg : ∀ a, g a ∈ u ↔ a ∈ u) (k : ℕ) : ∀ a, (g ^ k) a ∈ u ↔ a ∈ u := by

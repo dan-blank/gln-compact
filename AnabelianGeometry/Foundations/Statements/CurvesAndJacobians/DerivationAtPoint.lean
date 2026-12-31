@@ -48,13 +48,6 @@ def SrA : Prop :=
   ∀ C' : Cv K Ω, C'.IsCurveModel → ∀ Δ' : CoordinateDerivation₂ C', ∀ P : C'.CurvePlace₂, C'.IsGenericPointOver (k0 K k Ω) P →
   ∀ X : C.Dv, IsPointFieldDegreeZeroDivisor k C P X → ∃! A : Δ.FormsWithBoundedPoles 0 →ₗ[Ω] Δ'.FormsWithBoundedPoles 0, IsForwardDifferentialMap k Δ Δ' P X A
 
-def SrP : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ C' : Cv K Ω, C'.IsCurveModel → ∀ Δ' : CoordinateDerivation₂ C', ∀ P : C'.CurvePlace₂, C'.IsGenericPointOver (k0 K k Ω) P →
-  ∀ (X : C.Dv) (ξ : C.CurvePlace₂ →₀ C.F), IsPointFieldDegreeZeroDivisor k C P X → IsRationalRepartition k C ξ →
-    ∃ ζ : C'.CurvePlace₂ →₀ C'.F, PhR k p Δ Δ' P X ξ ζ
-
 def SrB : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
@@ -71,15 +64,6 @@ def SrD : Prop :=
     IsForwardDifferentialMap k Δ Δ' P (X + X') (A + A') ∧ IsBackwardDifferentialMap k p Δ Δ' P (X + X') (B + B') ∧
       (C.fl X ≤ k0 K k Ω → A = 0 ∧ B = 0)
 
-def SrE : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ C' : Cv K Ω, C'.IsCurveModel → ∀ Δ' : CoordinateDerivation₂ C', ∀ P : C'.CurvePlace₂, C'.IsGenericPointOver (k0 K k Ω) P →
-  ∀ (X : C.Dv) (A : Δ.FormsWithBoundedPoles 0 →ₗ[Ω] Δ'.FormsWithBoundedPoles 0) (B : Δ'.FormsWithBoundedPoles 0 →ₗ[Ω] Δ.FormsWithBoundedPoles 0),
-    IsPointFieldDegreeZeroDivisor k C P X → IsForwardDifferentialMap k Δ Δ' P X A → IsBackwardDifferentialMap k p Δ Δ' P X B →
-    (∀ h h' : Δ.FormsWithBoundedPoles 0, (h' : C.F) = Δ.CartierOperator p h → ((A h' : Δ'.FormsWithBoundedPoles 0) : C'.F) = Δ'.CartierOperator p (A h)) ∧
-    ∀ η η' : Δ'.FormsWithBoundedPoles 0, (η' : C'.F) = Δ'.CartierOperator p η → ((B η' : Δ.FormsWithBoundedPoles 0) : C.F) = Δ.CartierOperator p (B η)
-
 def RepartitionIdentity : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
@@ -89,16 +73,5 @@ def RepartitionIdentity : Prop :=
     IsPointFieldDegreeZeroDivisor k C P X → X ∈ RationallySpannedDivisors C (C'.ptF ⊥ P) → DerOn (⊥ : IntermediateField K Ω).toSubfield D →
     Δ.IsKodairaSpencerMap ⊥ D ks → Δ'.IsKodairaSpencerMap ⊥ D ks' → IsForwardDifferentialMap k Δ Δ' P X A → IsBackwardDifferentialMap k p Δ Δ' P X B →
     ∀ (h : Δ.FormsWithBoundedPoles 0) (η : Δ'.FormsWithBoundedPoles 0), ks' ((A h : C'.F) * η) = -ks ((h : C.F) * (B η : C.F))
-
-def Chw : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ C' : Cv K Ω, C'.IsCurveModel → ∀ Δ' : CoordinateDerivation₂ C', ∀ P : C'.CurvePlace₂, C'.IsGenericPointOver (k0 K k Ω) P →
-  IsSepClosed K → ∀ X : C.Dv, IsPointFieldDegreeZeroDivisor k C P X →
-    (∀ (s : Sp Ω) (u : ValuationSubring C.F) (rd : u →+* C.F) (rp : C.CurvePlace₂ → C.CurvePlace₂)
-      (u' : ValuationSubring C'.F) (rd' : u' →+* C'.F) (rp' : C'.CurvePlace₂ → C'.CurvePlace₂),
-      s.IsSpecializationOver (k0 K k Ω) → C.IsCurveReductionAlong (k0 K k Ω) s u rd rp → C'.IsCurveReductionAlong (k0 K k Ω) s u' rd' rp' →
-      rp' P = C'.inf → Finsupp.mapDomain rp X ∈ B.Prin Ω C.F) →
-    C.fl X ≤ C'.ptF ⊥ P
 
 end PadicSections.G.Mv

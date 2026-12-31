@@ -14,11 +14,6 @@ section
 
 variable {Om F G : Type} [Field Om] [Field F] [Algebra Om F] [Group G] (act : G → ConstantPreservingAut₃ Om F)
 
-theorem act_one (hc : ∀ σ τ (z : F), (act (σ * τ)).σ z = (act σ).σ ((act τ).σ z)) (z : F) :
-    (act 1).σ z = z := by
-  apply (act 1).σ.injective
-  rw [← hc, one_mul]
-
 theorem symm_mul (hc : ∀ σ τ (z : F), (act (σ * τ)).σ z = (act σ).σ ((act τ).σ z)) (σ τ : G)
     (x : F) : (act (σ * τ)).σ.symm x = (act τ).σ.symm ((act σ).σ.symm x) := by
   rw [RingEquiv.symm_apply_eq, hc, RingEquiv.apply_symm_apply, RingEquiv.apply_symm_apply]
@@ -32,14 +27,6 @@ theorem hPlace_push_act_mul (hc : ∀ σ τ (z : F), (act (σ * τ)).σ z = (act
     RingHom.coe_coe]
   rw [symm_mul act hc]
 
-theorem hPlace_push_act_one (hc : ∀ σ τ (z : F), (act (σ * τ)).σ z = (act σ).σ ((act τ).σ z))
-    (V : HPlace Om F) : HPlace.push (act 1) V = V := by
-  apply Subtype.ext
-  ext x
-  simp only [HPlace.push, ValuationSubring.mem_comap, RingEquiv.toRingHom_eq_coe,
-    RingHom.coe_coe]
-  rw [((act 1).σ.symm_apply_eq).2 (act_one act hc x).symm]
-
 theorem div_mul (hc : ∀ σ τ (z : F), (act (σ * τ)).σ z = (act σ).σ ((act τ).σ z)) (σ τ : G)
     (D : HDiv Om F) :
     HDiv.push (act (σ * τ)) D = HDiv.push (act σ) (HDiv.push (act τ) D) := by
@@ -48,12 +35,6 @@ theorem div_mul (hc : ∀ σ τ (z : F), (act (σ * τ)).σ z = (act σ).σ ((ac
   congr 1
   funext V
   exact hPlace_push_act_mul act hc σ τ V
-
-theorem div_one (hc : ∀ σ τ (z : F), (act (σ * τ)).σ z = (act σ).σ ((act τ).σ z))
-    (D : HDiv Om F) : HDiv.push (act 1) D = D := by
-  simp only [HDiv.push, Finsupp.mapDomain.addMonoidHom_apply]
-  have : HPlace.push (act 1) = id := funext fun V => hPlace_push_act_one act hc V
-  rw [this, Finsupp.mapDomain_id]
 
 omit [Group G] in
 theorem push_at (s : ConstantPreservingAut₃ Om F) (D : HDiv Om F) {W : HPlace Om F} (hW : HPlace.push s W = W) :

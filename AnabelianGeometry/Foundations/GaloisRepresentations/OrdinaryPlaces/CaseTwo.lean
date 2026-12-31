@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Statements
-import AnabelianGeometry.Foundations.Families.ArtinSchreier.OddPrimes
-import AnabelianGeometry.Foundations.FundamentalGroups.RepresentationPullback.EllAdicLemmas
+import AnabelianGeometry.Foundations.FundamentalGroups.RepresentationPullback.IntegralNeighbourhood
 import AnabelianGeometry.Foundations.FieldTheory.RationalFunctionField.MobiusCoordinateStatement
 
 noncomputable section

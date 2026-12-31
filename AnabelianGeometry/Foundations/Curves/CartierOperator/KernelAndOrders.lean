@@ -1,6 +1,8 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.CartierOperator.Statements
-import AnabelianGeometry.Foundations.Curves.LinearEquivalence.HalfCanonicalDivisor
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.RiemannRochSpaces
+import AnabelianGeometry.Foundations.Curves.Curves.LevelVectors.PowerDecomposition
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main02
 
 namespace PadicSections
 namespace G

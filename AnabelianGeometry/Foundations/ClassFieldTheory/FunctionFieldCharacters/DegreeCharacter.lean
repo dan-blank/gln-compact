@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.SquareZeroDeterminants
+import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.ValuationReduction
 import AnabelianGeometry.Foundations.Valuations.FunctionFieldPlaces.ExtensionToClosure
 import AnabelianGeometry.Foundations.Valuations.FunctionFieldPlaces.FrobeniusExistence
 import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.Tau

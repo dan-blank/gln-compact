@@ -7,43 +7,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 namespace ConstantFieldTransport
-
-open B
-
-variable {k1 k2 F : Type} [Field k1] [Field k2] [Field F] [Algebra k1 F] [Algebra k2 F]
-
-def plE (ψ : k1 ≃+* k2) (hψ : ∀ a, algebraMap k2 F (ψ a) = algebraMap k1 F a) :
-    HPlace k1 F ≃ HPlace k2 F where
-  toFun V := ⟨V.1, fun c => by rw [← ψ.apply_symm_apply c, hψ]; exact V.2.1 _, V.2.2⟩
-  invFun V := ⟨V.1, fun c => by rw [← hψ]; exact V.2.1 _, V.2.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-
-variable (ψ : k1 ≃+* k2) (hψ : ∀ a, algebraMap k2 F (ψ a) = algebraMap k1 F a)
-
-def divisorTransportEquiv₂ : HDiv k1 F ≃+ HDiv k2 F := Finsupp.domCongr (plE ψ hψ)
-
-theorem divisorTransportEquiv_apply (D : HDiv k1 F) (V : HPlace k2 F) :
-    divisorTransportEquiv₂ ψ hψ D V = D ((plE ψ hψ).symm V) := by
-  simp [divisorTransportEquiv₂, Finsupp.domCongr_apply, Finsupp.equivMapDomain_apply]
-
-theorem isDivOf_iff (f : F) (D : HDiv k1 F) :
-    IsDivOf k2 F f (divisorTransportEquiv₂ ψ hψ D) ↔ IsDivOf k1 F f D := by
-  constructor
-  · intro h V t ht
-    have := h (plE ψ hψ V) t ht
-    rwa [divisorTransportEquiv_apply, Equiv.symm_apply_apply] at this
-  · intro h V t ht
-    rw [divisorTransportEquiv_apply]
-    exact h ((plE ψ hψ).symm V) t ht
-
-end ConstantFieldTransport
-end G
-end PadicSections
-
-namespace PadicSections
-namespace G
-namespace ConstantFieldTransport
 open B
 variable {k1 k2 F : Type} [Field k1] [Field k2] [Field F] [Algebra k1 F] [Algebra k2 F]
 variable (ψ : k1 ≃+* k2) (hψ : ∀ a, algebraMap k2 F (ψ a) = algebraMap k1 F a)
@@ -51,13 +14,6 @@ variable (ψ : k1 ≃+* k2) (hψ : ∀ a, algebraMap k2 F (ψ a) = algebraMap k1
 include hψ in
 theorem hψs : ∀ a, algebraMap k1 F (ψ.symm a) = algebraMap k2 F a := fun a => by
   rw [← hψ, RingEquiv.apply_symm_apply]
-
-include hψ in
-theorem keeps (σ : F ≃+* F) (h : KeepsK (K := k1) σ) : KeepsK (K := k2) σ := by
-  intro c
-  obtain ⟨c', hc'⟩ := h (ψ.symm c)
-  refine ⟨ψ c', ?_⟩
-  rw [hψ, ← hc', hψs ψ hψ]
 
 end ConstantFieldTransport
 end G

@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.EtaleCohomology.LefschetzTrace.ChosenPlaces
-import AnabelianGeometry.Foundations.LFunctions.LogarithmicDerivative.GeometricSeries
 import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Main
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerInstance.Constants
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerMatching.ConstantField
@@ -11,7 +10,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 theorem natCast_prime_ne_zero_constField {K : Type} [Field K] {p l : ℕ} [Fact p.Prime] [Fact l.Prime] [CharP K p] (hpl : p ≠ l) :
     (l : kF (K := K) p) ≠ 0 := by

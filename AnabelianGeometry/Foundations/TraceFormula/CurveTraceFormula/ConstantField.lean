@@ -28,20 +28,6 @@ instance charP_constantField : CharP (HR.kF (K := K) p) p :=
     · intro h; simpa using congrArg (HR.kF (K := K) p).subtype h
     · intro h; apply (HR.kF (K := K) p).subtype_injective; simpa using h⟩
 
-theorem isAlgClosed : IsAlgClosed (HR.kF (K := K) p) := by
-  apply IsAlgClosed.of_exists_root
-  intro P hm _
-  obtain ⟨y, hy⟩ := IsAlgClosed.exists_root (P.map (HR.kF (K := K) p).subtype) (by
-    rw [Polynomial.degree_map]; exact (Polynomial.degree_pos_of_irreducible ‹_›).ne')
-  have hP0 : P.map (HR.kF (K := K) p).subtype ≠ 0 := Polynomial.map_ne_zero hm.ne_zero
-  have hmem := FrobeniusPeriodicSubfield.mem_of_root (F := HE.Cl K) p hP0 (fun n => by
-    rw [Polynomial.coeff_map, ← constantField_eq]; exact (P.coeff n).2) hy
-  rw [← constantField_eq] at hmem
-  refine ⟨⟨y, hmem⟩, ?_⟩
-  apply (HR.kF (K := K) p).subtype_injective
-  rw [map_zero, ← hy, Polynomial.eval_map]
-  exact (Polynomial.eval₂_at_apply (p := P) (HR.kF (K := K) p).subtype ⟨y, hmem⟩).symm
-
 end ConstantFieldCharP
 end G
 end PadicSections

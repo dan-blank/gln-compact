@@ -35,16 +35,6 @@ theorem pole_fin (hK : B.IsFunField ka K) (y : K) : {V : B.HPlace ka K | y ∉ V
     rw [map_inv₀]
     exact inv_lt_one_of_one_lt₀ hV
 
-def Bad (a : HE.Cl K) : Set (ValuationSubring K) :=
-  {s | ∃ u : ValuationSubring (HE.Cl K), u ≠ ⊤ ∧ HE.below u = s ∧ u.valuation a < 1}
-
-theorem aeval_mem (u : ValuationSubring (HE.Cl K)) {a : HE.Cl K} (ha : a ∈ u) (Q : Polynomial K)
-    (hQ : ∀ i, algebraMap K (HE.Cl K) (Q.coeff i) ∈ u) : Polynomial.aeval a Q ∈ u := by
-  rw [Polynomial.aeval_eq_sum_range]
-  refine u.sum_mem fun i _ => ?_
-  rw [Algebra.smul_def]
-  exact u.mul_mem _ _ (hQ i) (u.pow_mem ha _)
-
 end ClosureZerosFinite
 end G
 end PadicSections

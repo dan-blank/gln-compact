@@ -77,15 +77,5 @@ structure FieldMapInputs (l : ℕ) (k L k' L' : Type) [Field k] [Field L] [Algeb
     (∀ (h : L) (E : HDiv k L), h ≠ 0 → IsDivOf k L h E → IsDivOf k' L' (th h) (DivisorPushforward be E)) →
       ∀ (V : HPlace k L) (f : L), f ∈ V.1 ↔ th f ∈ (be V).1
 
-theorem IsMultiplicativeDivisorMap.map_add {be : HPlace k L ≃ HPlace k' L'} {th : L → L'} {si : k → k'}
-    (hm : IsMultiplicativeDivisorMap be th si)
-    (h1 : ∀ h : L, th (1 + h) = 1 + th h) (a b : L) : th (a + b) = th a + th b := by
-  by_cases hb : b = 0
-  · subst hb; simp [hm.map_zero]
-  · have e : a + b = b * (1 + a / b) := by field_simp; ring
-    have e2 : th a = th b * th (a / b) := by
-      rw [← hm.map_mul]; congr 1; field_simp
-    rw [e, hm.map_mul, h1, e2]; ring
-
 end G
 end PadicSections

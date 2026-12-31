@@ -58,34 +58,6 @@ theorem divisorPushforwardComp_holds : DivisorPushforwardComp := by
   rw [hc]
   exact pushforward_mapDomain hF hG (b.comp a) _
 
-theorem divisorPullbackComp_holds : DivisorPullbackComp := by
-  intro k F E G _ _ _ _ _ _ _ hk hF hE hG a b D D' D'' h1 h2
-  haveI := hk
-  intro X V t u hX ht hu
-  let W := PadicSections.G.VBelowMap.placeBelowAlongEmbedding hE hG b X
-  have hW : X.1.comap b.toRingHom = W.1 := rfl
-  have hWV : W.1.comap a.toRingHom = V.1 := by
-    rw [← hX, ← hW]
-    rfl
-  obtain ⟨w, hw⟩ := PadicSections.K.exists_isUnif_of_isFunField₄ hE W
-  have e1 := h1 W V t w hWV ht hw
-  have e2 := h2 X W w u hW hw hu
-  have ht0 : t ≠ 0 := fun h0 => B.Voc_unif_ne_zero V ht (by rw [h0, map_zero])
-  have hw0 : w ≠ 0 := fun h0 => B.Voc_unif_ne_zero W hw (by rw [h0, map_zero])
-  have hat0 : a t ≠ 0 := fun h0 => ht0 (a.toRingHom.injective (by simpa using h0))
-  have hyv : W.1.valuation ((a t) ^ D V / w ^ D' W) = 1 := by
-    rw [map_div₀, map_zpow₀, map_zpow₀, e1,
-      div_self (zpow_ne_zero _ ((Valuation.ne_zero_iff _).2 hw0))]
-  have hv := PadicSections.G.PullbackExistsPrincipal.unit b (P := X) (V := W) rfl hyv
-  have hbw : X.1.valuation (b w) ≠ 0 := by
-    rw [Ne, Valuation.zero_iff]
-    intro h0
-    exact hw0 (b.toRingHom.injective (by simpa using h0))
-  rw [map_div₀, map_zpow₀, map_zpow₀, map_div₀, map_zpow₀, map_zpow₀,
-    div_eq_one_iff_eq (zpow_ne_zero _ hbw)] at hv
-  rw [← e2, ← hv]
-  rfl
-
 theorem pullbackPushforwardEquivariant_holds : PullbackPushforwardEquivariant := by
   intro k F E _ _ _ _ _ hk hF hE a s s' hs
   haveI := hk

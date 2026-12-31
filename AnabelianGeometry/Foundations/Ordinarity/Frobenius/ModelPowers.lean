@@ -31,8 +31,6 @@ def ConstantPreservingAutPowers.pow (s : ConstantPreservingAut₃ k F) : ℕ →
   | 0 => ConstantPreservingAutPowers.one
   | n + 1 => ConstantPreservingAutPowers.mul s (ConstantPreservingAutPowers.pow s n)
 
-theorem ConstantPreservingAutPowers.mul_apply (s t : ConstantPreservingAut₃ k F) (x : F) : (ConstantPreservingAutPowers.mul s t).σ x = s.σ (t.σ x) := rfl
-
 theorem ConstantPreservingAutPowers.pow_succ_apply (s : ConstantPreservingAut₃ k F) (n : ℕ) (x : F) :
     (ConstantPreservingAutPowers.pow s (n + 1)).σ x = s.σ ((ConstantPreservingAutPowers.pow s n).σ x) := rfl
 

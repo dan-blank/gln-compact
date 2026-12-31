@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.GroupData
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.Statements
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.LevelsAndTraceFunctions
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.KernelLemmas
 import AnabelianGeometry.Foundations.FundamentalGroups.VirtualCurves.ConjugateSubgroups
 
@@ -44,11 +45,6 @@ attribute [instance] In.gE In.tE In.tgE In.cE In.dE
 variable {l n : ℕ} [Fact l.Prime] {I : Type} {C : I → Cv l} {Qm G : Type} [Group Qm] [Group G]
   [TopologicalSpace G] {V : FramedCuspidalLevel C n Qm G} {X : VirtualCurveGroupData l} {e0 : X.DD}
 
-theorem In.of (hL : Link V X) (hO : vcGOut X e0) : Nonempty (In V X e0) := by
-  obtain ⟨ι, hn, hF, -, -, hD⟩ := hL
-  obtain ⟨E', gE, tE, tgE, cE, dE, π', π'', iF, pc, ps, -, -, -, -, h7, h8, h9⟩ := hO
-  exact ⟨{ ι := ι, hn := hn, hF := hF, hD := hD, E' := E', π' := π', π'' := π'', iF := iF, pc := pc, ps := ps, h7 := h7, h8 := h8, h9 := h9 }⟩
-
 namespace In
 variable (J : In V X e0)
 
@@ -63,8 +59,6 @@ theorem kE : J.π₁.ker = J.π'.ker := MonoidHom.ker_comp_of_injective _ _ J.ι
 def groupEquivNextLevelKernel : (X.full e0).D.E ≃ₜ* J.π₁.ker := J.iF.trans (KernelFrattiniClosed.kc J.kE.symm)
 
 theorem coe_kernel_equiv_apply (x : (X.full e0).D.E) : ((J.groupEquivNextLevelKernel x : J.π₁.ker) : J.E') = (J.iF x : J.E') := rfl
-
-theorem π₁_cont : Continuous J.π₁ := J.ι.continuous.comp J.pc
 
 def c₁ : Fin (n + 1) → J.π₁.ker :=
   Fin.snoc (α := fun _ => J.π₁.ker)
@@ -83,20 +77,6 @@ def nu₁ : J.π₁.ker →* Qm :=
 
 theorem nu₁_apply (x : J.π₁.ker) :
     J.nu₁ x = V.nu (J.ιF (X.mark e0 (sdPi _ (J.groupEquivNextLevelKernel.symm x)))) := rfl
-
-theorem inn (e : J.E') : ∃ q : Qm, ∀ x, J.nu₁ (MulAut.conjNormal e x) = q * J.nu₁ x * q⁻¹ := by
-  obtain ⟨q, hq⟩ := V.inn (J.ι (J.π'' e))
-  refine ⟨q, fun x => ?_⟩
-  rw [nu₁_apply, nu₁_apply, ← hq]
-  congr 1
-  apply Subtype.ext
-  rw [MulAut.conjNormal_apply, ιF_val, ιF_val]
-  have h1 : ((J.iF (J.groupEquivNextLevelKernel.symm (MulAut.conjNormal e x)) : J.π'.ker) : J.E') =
-      e * (J.iF (J.groupEquivNextLevelKernel.symm x) : J.E') * e⁻¹ := by
-    rw [← coe_kernel_equiv_apply, ← coe_kernel_equiv_apply, ContinuousMulEquiv.apply_symm_apply, ContinuousMulEquiv.apply_symm_apply,
-      MulAut.conjNormal_apply]
-  rw [J.h7 e _ _ h1]
-  simp [map_mul, map_inv]
 
 end In
 

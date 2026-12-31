@@ -15,16 +15,6 @@ theorem ultraproduct_mk_eq_zero_iff₂ {k : ℕ → Type} [∀ i, Field (k i)] (
     mk U f = 0 ↔ ∀ᶠ i in (U : Filter ℕ), f i = 0 :=
   Ideal.Quotient.eq_zero_iff_mem
 
-theorem ultraproductAlgClosed_U1c : U1c U := by
-  intro k _ p hp
-  refine ⟨fun n => ?_⟩
-  have h1 : ((n : ℕ) : UP U k) = mk U (fun i => ((n : ℕ) : k i)) := by
-    rw [← map_natCast (Ideal.Quotient.mk (eventuallyZeroIdeal U k)) n]
-    rfl
-  rw [h1, ultraproduct_mk_eq_zero_iff₂]
-  simp only [CharP.cast_eq_zero_iff (k _) p]
-  exact Filter.eventually_const
-
 theorem ultraproductAlgClosed_U1 : U1 U := by
   intro k _ hk
   refine IsAlgClosed.of_exists_root _ fun P hP hirr => ?_

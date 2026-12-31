@@ -8,16 +8,6 @@ open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis)
 namespace ChordReduction
 
-section L
-variable {r : ℕ} {S K : Type} [NormedCommRing S] [NormedCommRing K] (L : Lr r S K)
-
-theorem co_eq {x y : K} (h : ∀ j n, L.co x j n = L.co y j n) : x = y := by
-  have h0 : ‖x - y‖ ≤ 0 := (L.nr _ 0 le_rfl).2 fun j n => by
-    rw [map_sub, Pi.sub_apply, Pi.sub_apply, h j n, sub_self, norm_zero]
-  exact sub_eq_zero.1 (norm_le_zero_iff.1 h0)
-
-end L
-
 section Sm
 variable {r : ℕ} {S K : Type} [NormedCommRing S] [NormedCommRing K] [IsUltrametricDist S] (L : Lr r S K)
 
@@ -62,16 +52,8 @@ variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field 
 
 theorem red_R {g : F} (h : g ∈ M.V i) : M.red i g = M.R i ⟨g, h⟩ := by simp [GaussModel.red, h]
 
-theorem red_add {g g' : F} (h : g ∈ M.V i) (h' : g' ∈ M.V i) : M.red i (g + g') = M.red i g + M.red i g' := by
-  rw [red_R M i h, red_R M i h', red_R M i (add_mem h h'), ← map_add]; rfl
-
 theorem red_sub {g g' : F} (h : g ∈ M.V i) (h' : g' ∈ M.V i) : M.red i (g - g') = M.red i g - M.red i g' := by
   rw [red_R M i h, red_R M i h', red_R M i (sub_mem h h'), ← map_sub]; rfl
-
-theorem red_mul {g g' : F} (h : g ∈ M.V i) (h' : g' ∈ M.V i) : M.red i (g * g') = M.red i g * M.red i g' := by
-  rw [red_R M i h, red_R M i h', red_R M i (mul_mem h h'), ← map_mul]; rfl
-
-theorem red_one : M.red i 1 = 1 := by rw [red_R M i (one_mem _), ← map_one (M.R i)]; rfl
 
 theorem alg_V (c : b.O) : algebraMap Ω F c ∈ M.V i := (((M.ff.2.2.2 (M.V i)).2 ⟨i, rfl⟩).1 c).2 c.2
 

@@ -41,23 +41,7 @@ def S3N (p : ℕ) : Subgroup (E ≃ₐ[F] E) :=
 
 def S3M (p : ℕ) : IntermediateField F E := IntermediateField.fixedField (S3N Om F E p)
 
-abbrev MaximalProPGaloisGroup (p : ℕ) : Type := S3M Om F E p ≃ₐ[F] S3M Om F E p
-
 variable {Om F E}
-
-def S3Above (p : ℕ) (V : B.HPlace Om F) : Set (ValuationSubring (S3M Om F E p)) :=
-  {W | ∀ a : F, algebraMap F (S3M Om F E p) a ∈ W ↔ a ∈ V.1}
-
-def S3Push {p : ℕ} (σ : MaximalProPGaloisGroup Om F E p) (W : ValuationSubring (S3M Om F E p)) :
-    ValuationSubring (S3M Om F E p) :=
-  W.comap σ.symm.toRingEquiv.toRingHom
-
-def S3Lifts {f : Om[X]} (C : KCurve Om F f) (p : ℕ) (τ : Om ≃+* Om)
-    (s : S3M Om F E p ≃+* S3M Om F E p) : Prop :=
-  (∀ c : Om, s (algebraMap F (S3M Om F E p) (algebraMap Om F c)) =
-      algebraMap F (S3M Om F E p) (algebraMap Om F (τ c))) ∧
-    s (algebraMap F (S3M Om F E p) C.x) = algebraMap F (S3M Om F E p) C.x ∧
-    s (algebraMap F (S3M Om F E p) C.y) = algebraMap F (S3M Om F E p) C.y
 
 end K
 end PadicSections

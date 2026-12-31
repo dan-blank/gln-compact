@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.FiniteSupport.SheafStatement
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.GenusZero
+import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Statements
 
 noncomputable section
 

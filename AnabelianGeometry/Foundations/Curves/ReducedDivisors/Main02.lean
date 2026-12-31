@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ReducedDivisors.Uniqueness
+import AnabelianGeometry.Foundations.LFunctions.CharacterSumVanishing.RiemannRoch
+import AnabelianGeometry.Foundations.Curves.DivisorDescent.AutomorphismAction
+import AnabelianGeometry.Foundations.Curves.WeilBound.PoleOrderBasis
 
 noncomputable section
 
@@ -7,7 +9,7 @@ namespace PadicSections
 namespace G
 namespace PrincipalDegreeZero
 
-open B V ReducedDivisorUniqueness
+open B V
 
 theorem mem_Div0_of_mem_Prin {k N : Type} [Field k] [Field N] [Algebra k N] [IsAlgClosed k]
     (hF : IsFunField k N) {P : HDiv k N} (hP : P ∈ Prin k N) : P ∈ DegreeZeroDivisors k N :=
@@ -15,7 +17,7 @@ theorem mem_Div0_of_mem_Prin {k N : Type} [Field k] [Field N] [Algebra k N] [IsA
 
 end PrincipalDegreeZero
 
-open B V ReducedDivisorUniqueness
+open B V
 
 end G
 end PadicSections

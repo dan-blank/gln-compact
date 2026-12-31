@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Adeles.RealPlaces.LocalComponent
+import AnabelianGeometry.Foundations.Adeles.RealPlaces.CongruenceSubgroup
 noncomputable section
 open Classical NumberField TensorProduct
 namespace PadicSections.G.HilbertFormsSmallSlope

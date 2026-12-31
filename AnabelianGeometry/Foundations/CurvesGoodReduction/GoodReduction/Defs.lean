@@ -39,23 +39,6 @@ theorem Defs_red_mem (G : GoodRed E O F Fb) {f : F} (hf : f ∈ G.A) :
   unfold GoodRed.red
   rw [dif_pos hf]
 
-def PtInt (O : ValuationSubring E) (V : HPlace E F) (f : F) : Prop :=
-  f ∈ V.1 ∧ ∃ p : Polynomial O, p.Monic ∧
-    V.1.valuation (p.eval₂ ((algebraMap E F).comp (algebraMap O E)) f) < 1
-
-def GoodRed.RedOf (G : GoodRed E O F Fb) (V : HPlace E F)
-    (W : HPlace (IsLocalRing.ResidueField O) Fb) : Prop :=
-  ∀ f : F, f ∈ G.A → PtInt O V f → G.red f ∈ W.1
-
-def GoodRed.DegreeOnePlaceUniqueReduction (G : GoodRed E O F Fb) : Prop :=
-  ∀ V : HPlace E F, V.deg = 1 →
-    (∃ W : HPlace (IsLocalRing.ResidueField O) Fb, G.RedOf V W ∧ W.deg = 1) ∧
-      ∀ W W' : HPlace (IsLocalRing.ResidueField O) Fb, G.RedOf V W → G.RedOf V W' → W = W'
-
-def GoodRed.redPt (G : GoodRed E O F Fb) (h : G.DegreeOnePlaceUniqueReduction) (V : HPlace E F) (hV : V.deg = 1) :
-    HPlace (IsLocalRing.ResidueField O) Fb :=
-  (h V hV).1.choose
-
 variable (E F) in
 def AllDegOne : Prop := ∀ V : HPlace E F, V.deg = 1
 

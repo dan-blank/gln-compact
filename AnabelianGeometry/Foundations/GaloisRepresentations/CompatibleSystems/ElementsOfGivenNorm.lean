@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.CompatibleSystems.GoodPrimes
-import AnabelianGeometry.Foundations.GaloisCohomology.ModTwoClasses.UnramifiedCharacters
 
 set_option linter.unusedVariables false
 
@@ -56,13 +55,6 @@ def IsScalarCongruentOne (l : ℕ) (γ : IntegralParamQuaternionAlgebra a b) : P
 def GoodPrimeSet (l : ℕ) (St : Finset (Ideal (𝓞 F))) : Set (FinitePrime₆ F) := {𝔭 | IsGoodPrimeAway l St 𝔭.asIdeal}
 end
 
-def Lo : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F), ∀ 𝔭 : FinitePrime₆ F, IsTotallyDefinite a b → SplittingCriterionAt a b 𝔭 → ExistsUnitAction a b {𝔭} (2 * a * b ∉ 𝔭.asIdeal)
-def ForAllQuaternionActions (X : ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F) (l : ℕ) (St : Finset (Ideal (𝓞 F))) (V : Type) [MulAction (IntegralParamQuaternionAlgebra a b)ˣ V],
-    (V → V → Ideal (𝓞 F)) → Prop) : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F), ∀ (l : ℕ) (St : Finset (Ideal (𝓞 F))) (V : Type) [MulAction (IntegralParamQuaternionAlgebra a b)ˣ V]
-  (d : V → V → Ideal (𝓞 F)) (o : V) (w : FinitePrime₆ F → V → V → IntegralParamQuaternionAlgebra a b → ℤ) (n : FinitePrime₆ F → V → ℤ), l.Prime → IsDefiniteRamifiedExactlyAt₂ a b St →
-  (∀ 𝔮 ∈ St, 𝔮.IsMaximal ∧ (l : 𝓞 F) ∉ 𝔮) → IsUnitActionWithContent (GoodPrimeSet l St) d o w n → X F a b l St V d
-def Fr : Prop := ForAllQuaternionActions fun F _ _ a b l St V _ d => ∀ (x : V) (γ : (IntegralParamQuaternionAlgebra a b)ˣ), IsScalarCongruentOne l γ.1 → (∃ c : F, γ.1 = algebraMap F _ c) ∨
-  (2 : ℚ) ^ Module.finrank ℚ F ≤ Algebra.norm ℚ (1 - γ.1.re ^ 2 / nr γ.1) * Ideal.absNorm (d x (γ • x))
 end CompatibleSystemConstruction
 end G
 end PadicSections

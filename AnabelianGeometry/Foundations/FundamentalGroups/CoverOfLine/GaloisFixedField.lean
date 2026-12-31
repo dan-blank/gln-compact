@@ -55,19 +55,10 @@ theorem lineCoverField_sub (l : ℕ) {n : ℕ} (b : Fin n → Option k) (z : Mar
     · exact Subfield.subset_closure (Or.inl ⟨_, rfl⟩)
     · exact Subfield.subset_closure (Or.inr hy)
 
-theorem lineCoverField_fin (l : ℕ) {n : ℕ} (b : Fin n → Option k) (z : MarkedLineTower l b) :
-    FiniteDimensional (RatFunc k) (lineCoverField l b z) :=
-  IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral z)
-
 theorem lineCoverFixingSubgroup_fixed (l : ℕ) {n : ℕ} (b : Fin n → Option k) (z : MarkedLineTower l b) :
     IntermediateField.fixedField (lineCoverFixingSubgroup l b z) = lineCoverField l b z := by
   haveI := isGalois_proLTower k (RatFunc k) (AlgebraicClosure (RatFunc k)) l (ptS b)
   exact InfiniteGalois.fixedField_fixingSubgroup _
-
-theorem lineCoverFixingSubgroup_open (l : ℕ) {n : ℕ} (b : Fin n → Option k) (z : MarkedLineTower l b) :
-    IsOpen (lineCoverFixingSubgroup l b z : Set (MarkedLineGaloisGroup l b)) := by
-  haveI := lineCoverField_fin l b z
-  exact IntermediateField.fixingSubgroup_isOpen _
 
 end PuncturedLineFrobeniusOrbits
 end G

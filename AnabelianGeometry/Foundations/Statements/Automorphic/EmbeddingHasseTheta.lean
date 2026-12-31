@@ -9,27 +9,8 @@ variable {E : Type} [CommRing E] {a b : E}
 abbrev StandardQuaternionAlgebra (a b : E) := QuaternionAlgebra E a 0 b
 def mp {E' : Type} [CommRing E'] {a' b' : E'} (f : E → E') (x : StandardQuaternionAlgebra a b) : StandardQuaternionAlgebra a' b' := ⟨f x.re, f x.imI, f x.imJ, f x.imK⟩
 def HasQuaternionCoordinatesIn (Λ : Set E) (x : StandardQuaternionAlgebra a b) : Prop := x.re ∈ Λ ∧ x.imI ∈ Λ ∧ x.imJ ∈ Λ ∧ x.imK ∈ Λ
-def nm (σ : E ≃+* E) (r : ℕ) (δ : StandardQuaternionAlgebra a b) : StandardQuaternionAlgebra a b := ((List.range r).map fun i => mp (σ ^ i : E ≃+* E) δ).prod
-def IsRegularQuaternion (γ : StandardQuaternionAlgebra a b) : Prop := IsUnit (γ.re ^ 2 - (γ * star γ).re)
 def IntegralQuaternionUnits (O : Subring E) : Set (StandardQuaternionAlgebra a b)ˣ := {x | HasQuaternionCoordinatesIn O x.1 ∧ HasQuaternionCoordinatesIn O (x⁻¹).1}
-def IsTwistedMatching (σ : E ≃+* E) (r : ℕ) (K' Ω' Ω : Set (StandardQuaternionAlgebra a b)ˣ) : Prop :=
-  (∀ γ ∈ Ω, IsRegularQuaternion γ.1 → ∃ δ ∈ Ω', δ * γ = γ * δ ∧ nm σ r δ.1 = γ.1 ∧ ∀ x : (StandardQuaternionAlgebra a b)ˣ, (∃ u ∈ Ω', δ.1 * mp σ x.1 = x.1 * u.1) ↔
-    ∃ g : (StandardQuaternionAlgebra a b)ˣ, mp σ g.1 = g.1 ∧ g⁻¹ * x ∈ K' ∧ g⁻¹ * γ * g ∈ Ω) ∧
-  ∀ u ∈ Ω', IsRegularQuaternion (nm σ r u.1) → ∃ γ ∈ Ω, ∃ x : (StandardQuaternionAlgebra a b)ˣ, x.1 * nm σ r u.1 = γ.1 * x.1
-def NormalBasisLattice (σ : E ≃+* E) (r : ℕ) (θ N : E) (O : Subring E) : Set E :=
-  {x | ∃ c : ℕ → E, (∀ i, c i ∈ O ∧ σ (c i) = c i) ∧ x = N * ∑ i ∈ Finset.range r, c i * (σ ^ i : E ≃+* E) θ}
-def fx (σ : E ≃+* E) (K : Set (StandardQuaternionAlgebra a b)ˣ) : Set (StandardQuaternionAlgebra a b)ˣ := {x | x ∈ K ∧ mp σ x.1 = x.1}
 end Q
-def Lo (p r : ℕ) [Fact p.Prime] {E : Type} [CommRing E] [Algebra ℚ_[p] E] (σ : E ≃+* E) (a b θ : E) (O : Subring E) : Prop :=
-  Module.Finite ℚ_[p] E ∧ IsReduced E ∧ r.Prime ∧ σ ^ r = 1 ∧ (∀ c : ℚ_[p], σ (algebraMap _ E c) = algebraMap _ E c) ∧
-  (∀ x, x ∈ O ↔ ((algebraMap ℚ_[p] E).comp PadicInt.Coe.ringHom).IsIntegralElem x) ∧ IsUnit (a * b) ∧ a ∈ O ∧ b ∈ O ∧ θ ∈ O ∧ σ a = a ∧ σ b = b ∧
-  IsUnit (Matrix.of fun i j : Fin r => (σ ^ (i.1 + j.1) : E ≃+* E) θ).det
-def Gd (p r : ℕ) {E : Type} [CommRing E] (σ : E ≃+* E) (a b θ : E) (O : Subring E) : Prop :=
-  (∃ c ∈ O, 2 * a * b * c = 1) ∧ NormalBasisLattice σ r θ 1 O = O ∧ ∀ x ∈ O, (∃ y ∈ O, x ^ 2 = p * y) → ∃ y ∈ O, x = p * y
-def M1 : Prop := ∀ (p r : ℕ) [Fact p.Prime] (E : Type) [CommRing E] [Algebra ℚ_[p] E] (σ : E ≃+* E) (a b θ : E) (O : Subring E), Lo p r σ a b θ O → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ K : Subgroup (StandardQuaternionAlgebra a b)ˣ,
-  (∀ x, x ∈ K ↔ HasQuaternionCoordinatesIn (NormalBasisLattice σ r θ (p ^ n) O) (x.1 - 1)) ∧ IsTwistedMatching σ r K K (fx σ (K : Set (StandardQuaternionAlgebra a b)ˣ))
-def M2 : Prop := ∀ (p r : ℕ) [Fact p.Prime] (E : Type) [CommRing E] [Algebra ℚ_[p] E] (σ : E ≃+* E) (a b θ : E) (O : Subring E), Lo p r σ a b θ O → Gd p r σ a b θ O →
-  IsTwistedMatching σ r (IntegralQuaternionUnits O : Set (StandardQuaternionAlgebra a b)ˣ) (IntegralQuaternionUnits O) (fx σ (IntegralQuaternionUnits O)) ∧ ∃ ε : StandardQuaternionAlgebra a b, HasQuaternionCoordinatesIn O ε ∧ mp σ ε = ε ∧ ε * ε = ε ∧ ε + star ε = 1
 open RealQuadraticModularity (Fx)
 open CompatibleSystemConstruction (IntegralParamQuaternionAlgebra HarmonicPolynomials pk nr ch dm IsTotallyDefinite)
 instance instFactPrimeValNat_anabelianGeometry (p : Nat.Primes) : Fact p.1.Prime := ⟨p.2⟩

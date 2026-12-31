@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Families.CurveModels.PoleFunctions
+import AnabelianGeometry.Foundations.Families.DefinableFunctions.ValuesAtPlaces
+import AnabelianGeometry.Foundations.Families.DefinableFunctions.ClosureProperties
 
 noncomputable section
 
@@ -24,10 +25,6 @@ def G3 : Prop :=
       ∀ x : Fin (r + 1) → HPlace (kF (K := K) p) (C.L o.1.1), ta o.1 (Fin.append o.2 x) = 0 →
         Function.Injective x ∧ ∃ f : C.L o.1.1, f ≠ 0 ∧
           IsDivOf (kF (K := K) p) (C.L o.1.1) f (∑ i, Finsupp.single (x i) (μ i))
-
-open Classical in
-def valAt {k L : Type} [Field k] [Field L] [Algebra k L] (V : HPlace k L) (f : L) : k :=
-  if h : ∃ a, ValAt V f a then h.choose else 0
 
 def KKs (q' : ℕ) : Finset ℕ := (Finset.range q').filter fun k => k % l ^ b = 1
 

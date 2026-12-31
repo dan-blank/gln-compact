@@ -1,9 +1,13 @@
-import AnabelianGeometry.Foundations.FundamentalGroups.HondaTateConverse.TameCharacters
+import AnabelianGeometry.Foundations.Adeles.FunctionFieldIdeles.HeckeCharacters
+import AnabelianGeometry.Foundations.Valuations.ConstantExtensionPlaces.ResidueFieldEmbeddings
+import AnabelianGeometry.Foundations.Adeles.NonabelianHondaTate.GroupData
+import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaLevels.IntermediateConstants
+import AnabelianGeometry.Foundations.Valuations.TowerPlaces.ValuationExtension
 
 namespace PadicSections
 namespace G
 
-open Classical B ProSigmaTower SigmaPlaceStabilizerConj FunctionFieldLFunctionRoots
+open Classical B ProSigmaTower FunctionFieldLFunctionRoots
 
 section
 variable {K K' : Type} [Field K] [Field K'] [Algebra K K']

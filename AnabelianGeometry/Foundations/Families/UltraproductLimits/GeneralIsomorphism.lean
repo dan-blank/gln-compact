@@ -68,8 +68,6 @@ structure LimIso (t : ℕ → MarkedFamilyMember F) where
       (y' : D'.As) = th (y : D.As) → ((g' y' : twT _ _ _ _ _) : D'.As) = th ((g y : twT _ _ _ _ _) : D.As)) →
     D'.nuL g' = q * D.nuL g * q⁻¹
 
-def GeneralUltralimitsIsomorphic (t : ℕ → MarkedFamilyMember F) : Prop := Nonempty (LimIso F U s t)
-
 end FamilyLimitIsomorphism
 end G
 end PadicSections

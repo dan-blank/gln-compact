@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Assembly.FrobeniusModels.ModelExistence
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.ConstructionRings
 
 noncomputable section
 

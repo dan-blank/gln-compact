@@ -36,8 +36,6 @@ def KCurve.ptDiv (C : KCurve Om F f) (a b : Om) : B.HDiv Om F :=
 def KCurve.kap (C : KCurve Om F f) (c : Om × Om) : B.Pic Om F :=
   QuotientAddGroup.mk (C.ptDiv c.1 c.2 - C.ptDiv c.1 (-c.2))
 
-def DivisorClass₂ (D : B.HDiv Om F) : B.Pic Om F := QuotientAddGroup.mk D
-
 def KCurve.Lifts (C : KCurve Om F f) (σ : Om ≃+* Om) (s : F ≃+* F) : Prop :=
   (∀ c : Om, s (algebraMap Om F c) = algebraMap Om F (σ c)) ∧ s C.x = C.x ∧ s C.y = C.y
 
@@ -56,12 +54,6 @@ def KRedPt {fO : O[X]} {Fb : Type u} [Field Fb] [Algebra (IsLocalRing.ResidueFie
     (V : B.HPlace Om F) (W : B.HPlace (IsLocalRing.ResidueField O) Fb) : Prop :=
   (∃ a b : O, C.IsFirstChartPoint V a b ∧ Cb.IsFirstChartPoint W (IsLocalRing.residue O a) (IsLocalRing.residue O b)) ∨
   (∃ u w : O, C.IsSecondChartPoint g V u w ∧ Cb.IsSecondChartPoint g W (IsLocalRing.residue O u) (IsLocalRing.residue O w))
-
-def KIsRed {fO : O[X]} {Fb : Type u} [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]
-    (C : KCurve Om F (fO.map (algebraMap O Om)))
-    (Cb : KCurve (IsLocalRing.ResidueField O) Fb (fO.map (IsLocalRing.residue O))) (g : ℕ)
-    (red : B.Pic Om F →+ B.Pic (IsLocalRing.ResidueField O) Fb) : Prop :=
-  ∀ V W, KRedPt C Cb g V W → red (DivisorClass₂ (Finsupp.single V 1)) = DivisorClass₂ (Finsupp.single W 1)
 
 end K
 end PadicSections

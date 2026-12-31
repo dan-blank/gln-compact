@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.QuotientDatum
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.TorsionMarkings
 
 noncomputable section
 

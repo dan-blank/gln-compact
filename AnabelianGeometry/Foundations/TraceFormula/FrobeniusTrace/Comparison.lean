@@ -2,7 +2,7 @@ import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.LinearComb
 import AnabelianGeometry.Foundations.TraceFormula.FrobeniusTrace.ComparisonStatement
 noncomputable section
 namespace PadicSections.G.AffineCurveCorrespondences
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums GeometricLiftSelection LatticeFormBounds LatticeCocycleTransfer LatticeFormLinearCombination
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots GeometricLiftSelection LatticeFormBounds LatticeCocycleTransfer LatticeFormLinearCombination
 theorem frobeniusTraceComparison_holds : FrobeniusTraceComparison := by
   intro p l _ _ hpl ka K _ _ _ _ _ hfun X L iL aL bL S rs hC hT hy hne m _ _ W hRp _ O _ _ _ _ _ j P hj hn ρ hcomp
     g₀ Φ hΦ T' hT' _ _ TR hTR

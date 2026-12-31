@@ -9,7 +9,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots CharacterSumRootsModLevel EulerProductAndPowerSums KummerReductionSourceData
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots CharacterSumRootsModLevel KummerReductionSourceData
 
 variable {K : Type} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 

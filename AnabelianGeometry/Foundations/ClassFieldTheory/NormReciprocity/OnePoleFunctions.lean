@@ -1,5 +1,6 @@
 import AnabelianGeometry.Foundations.ClassFieldTheory.NormReciprocity.InverseCongruence
-import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerSums.ClassInvariance
+import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerSums.IdeleRepresentative
+import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.DegreeBound
 
 noncomputable section
 open scoped Classical

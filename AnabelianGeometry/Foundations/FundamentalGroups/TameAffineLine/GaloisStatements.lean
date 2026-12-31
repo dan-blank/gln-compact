@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
-import AnabelianGeometry.Foundations.Families.ArtinSchreier.OddPrimes
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 
 noncomputable section
 

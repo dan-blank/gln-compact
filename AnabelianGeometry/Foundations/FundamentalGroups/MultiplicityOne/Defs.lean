@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
 import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Statement
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.IntertwiningSteps
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Statement
 
 noncomputable section
 open Pointwise

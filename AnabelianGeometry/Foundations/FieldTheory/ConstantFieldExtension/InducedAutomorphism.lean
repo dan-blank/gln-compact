@@ -49,12 +49,6 @@ theorem inducedAut_on_constants {L : Subfield (Cl K)} (hL : ClosureConstantField
   rw [hσ, SubmonoidClass.coe_pow, halg a]
   exact frobenius_on_closureConstantField_of_kSet hp s d hd a a.2
 
-theorem ringChar_closureConstantField (hp : p.Prime) [CharP (Cl K) p] :
-    ringChar (ClosureConstantField (K := K) p) = p := by
-  have : CharP (ClosureConstantField (K := K) p) p :=
-    ((ClosureConstantField (K := K) p).subtype.charP_iff_charP p).2 inferInstance
-  exact ringChar.eq _ p
-
 end G
 end PadicSections
 

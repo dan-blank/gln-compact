@@ -1,5 +1,4 @@
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.SurfaceProPGroup.PadicApproximation
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.SurfaceProPGroup.ConjugationGeneratorsStatement
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.SurfaceProPGroup.DeviationSymbols
 
 set_option linter.unusedSectionVars false
 
@@ -23,16 +22,6 @@ structure GeneratorWordData {p : ℕ} [Fact p.Prime] {w r : ℕ} (Λ : WeightedW
   hact : ActCl Φ gen der
   hr : r ≤ v
   hv : v = w + j
-
-section Grp
-variable {p : ℕ} [Fact p.Prime] {w r : ℕ} {Λ : WeightedWordData p w} {F : Type} [Group F]
-  [TopologicalSpace F] {Φ : WordSymbolFiltration Λ r F} {v j : ℕ} (D : GeneratorWordData Λ Φ v j)
-  {Γ : Type} [Group Γ] (α : Γ →* MulAut F) (hαc : ∀ γ, Continuous (α γ))
-  (A0 A1 : Matrix Λ.E Λ.E ℤ)
-
-def Mx (a : Fin 2 → ℤ) : Matrix Λ.E Λ.E ℤ := a 0 • A0 + a 1 • A1
-
-end Grp
 
 end DeviationSymbols
 end B

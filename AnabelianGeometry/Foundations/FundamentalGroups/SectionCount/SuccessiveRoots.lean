@@ -9,47 +9,6 @@ namespace G
 
 open B
 
-section
-variable {k : Type} [Field k]
-
-def successiveRootChain (l : ℕ) (hl : 0 < l) [IsAlgClosed k] (ze : k) : ℕ → k
-  | 0 => ze
-  | n + 1 => Classical.choose (IsAlgClosed.exists_pow_nat_eq (successiveRootChain l hl ze n) hl)
-
-theorem successiveRootChain_succ (l : ℕ) (hl : 0 < l) [IsAlgClosed k] (ze : k) (n : ℕ) :
-    successiveRootChain l hl ze (n + 1) ^ l = successiveRootChain l hl ze n :=
-  Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq (successiveRootChain l hl ze n) hl)
-
-theorem successiveRootChain_prim (l : ℕ) (hp : l.Prime) [IsAlgClosed k] (ze : k)
-    (hze : IsPrimitiveRoot ze l) (n : ℕ) :
-    IsPrimitiveRoot (successiveRootChain l hp.pos ze n) (l ^ (n + 1)) := by
-  have : Fact l.Prime := ⟨hp⟩
-  induction n with
-  | zero => simpa [successiveRootChain] using hze
-  | succ n ih =>
-    rw [IsPrimitiveRoot.iff_orderOf]
-    apply orderOf_eq_prime_pow
-    · rw [pow_succ', pow_mul, successiveRootChain_succ]
-      exact ih.pow_ne_one_of_pos_of_lt (pow_pos hp.pos n).ne'
-        (Nat.pow_lt_pow_right hp.one_lt (Nat.lt_succ_self n))
-    · rw [pow_succ' l (n + 1), pow_mul, successiveRootChain_succ]
-      exact ih.pow_eq_one
-
-theorem exists_twRoots (l : ℕ) (hp : l.Prime) [IsAlgClosed k] (hl : (l : k) ≠ 0) :
-    ∃ z : ℕ → k, twRoots k l z := by
-  have : NeZero (l : k) := ⟨hl⟩
-  obtain ⟨ze, hze⟩ := IsAlgClosed.exists_root (Polynomial.cyclotomic l k) (by
-    rw [Polynomial.degree_cyclotomic]
-    exact_mod_cast (Nat.totient_pos.mpr hp.pos).ne')
-  rw [Polynomial.isRoot_cyclotomic_iff] at hze
-  refine ⟨fun a => match a with | 0 => 1 | n + 1 => successiveRootChain l hp.pos ze n, ?_⟩
-  intro a
-  cases a with
-  | zero => exact ⟨by simp, by simpa [successiveRootChain] using hze.pow_eq_one⟩
-  | succ n => exact ⟨successiveRootChain_prim l hp ze hze n, successiveRootChain_succ l hp.pos ze n⟩
-
-end
-
 theorem exists_valuationSubring_comap_eq₈ {L T : Type} [Field L] [Field T] (f : L →+* T) (V : ValuationSubring L) :
     ∃ O : ValuationSubring T, O.comap f = V := by
   obtain ⟨O, h, hloc⟩ := IsLocalRing.exists_factor_valuationRing (f.comp V.subtype)

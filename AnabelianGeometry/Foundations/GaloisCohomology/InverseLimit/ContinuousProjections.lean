@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisCohomology.InverseLimit.Statement
+import AnabelianGeometry.Foundations.GaloisCohomology.InverseLimit.Defs
 
 namespace PadicSections
 namespace G

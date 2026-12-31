@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Statements.PurityGLn.WeightZero
+import AnabelianGeometry.Foundations.Statements.PurityGLn.PlacesAndPoints
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Fibrations
 noncomputable section
 open Classical Matrix Filter Topology

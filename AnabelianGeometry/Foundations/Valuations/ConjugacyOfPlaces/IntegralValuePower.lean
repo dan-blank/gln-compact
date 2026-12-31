@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Valuations.UniqueFixedPlace.SeparatingInvariant
+import AnabelianGeometry.Foundations.FieldTheory.FunctionFieldGaloisGroup.Defs
 
 namespace PadicSections
 namespace G

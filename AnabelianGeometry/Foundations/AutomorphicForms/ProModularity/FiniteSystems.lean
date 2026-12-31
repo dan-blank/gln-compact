@@ -108,10 +108,6 @@ end
 def PI : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) (PadicAlgCl 2)),
   IsEisensteinTraceRep 2 W S r → ∃ (W' : Subgroup (HE.GK ℚ)) (_ : NumberField (Fx W')), RealQuadraticChain W W' ∧ IsProModularOver 2 W W' r
 
-def M2 : Prop := ∀ (j : Qb →+* PadicAlgCl 2) (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ))
-  (r : W →* GL (Fin 2) (PadicAlgCl 2)), IsEisensteinTraceRep 2 W S r → HasIntegralTraceBounds 2 j W S r 1 (fun q => 2 * Real.sqrt q) →
-  ∃ (W' : Subgroup (HE.GK ℚ)) (_ : NumberField (Fx W')), RealQuadraticChain W W' ∧ 2 ≤ Module.finrank ℚ (Fx W') ∧ HasAssociatedEigensystem 2 j W W' r
-
 end PadicProModularity
 end G
 end PadicSections

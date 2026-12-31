@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisCohomology.CrossedHomomorphisms.Defs
 
 namespace PadicSections
 namespace G
@@ -25,11 +24,6 @@ instance instDistribMulAction : DistribMulAction G (InducedCosetFunctions G N B)
 theorem smul_apply (g : G) (φ : InducedCosetFunctions G N B) (y : G ⧸ N) : (g • φ) y = φ (g⁻¹ • y) := rfl
 
 end InducedCosetFunctions
-
-open Classical in
-noncomputable def inducedFiberSum {G : Type} [Group G] {N'' N : Subgroup G} (_h : N'' ≤ N) {B : Type}
-    [AddCommGroup B] (φ : InducedCosetFunctions G N'' B) : InducedCosetFunctions G N B :=
-  fun y => ∑ᶠ z : G ⧸ N'', if (QuotientGroup.mk (Quotient.out z) : G ⧸ N) = y then φ z else 0
 
 end G
 end PadicSections

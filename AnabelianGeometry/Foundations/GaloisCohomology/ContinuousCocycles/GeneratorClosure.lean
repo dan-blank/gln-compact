@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums Classical
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots Classical
 
 namespace CocycleOnGenerators
 

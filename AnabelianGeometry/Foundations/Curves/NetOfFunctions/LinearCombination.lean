@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Curves.Nets.TangentMembers
 import AnabelianGeometry.Foundations.Curves.Curves.ReductionOfPlaces.MinimalDivisorIsPoleDivisor
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 

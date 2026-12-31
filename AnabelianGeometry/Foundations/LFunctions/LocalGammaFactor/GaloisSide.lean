@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Statements.PurityGLn.CosetSums
+import AnabelianGeometry.Foundations.Statements.PurityGLn.PureRoots
 import AnabelianGeometry.Foundations.LFunctions.ProductFormula.RootsAtPlace
 import AnabelianGeometry.Foundations.GaloisRepresentations.CompactMatrixGroups.Main
 import AnabelianGeometry.Foundations.Valuations.FundamentalIdentity.Main02

@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.LFunctions.GaussSums.UnitsModuloDivisor
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.AutomorphicFunction
 import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.Main
 
 noncomputable section

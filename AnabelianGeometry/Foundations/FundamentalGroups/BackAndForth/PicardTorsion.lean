@@ -99,12 +99,6 @@ def torsEquiv (n : ℕ) : Pic0Tors K F n ≃+ Pic0Tors K' F' n where
 
 end PicZeroTorsionTransport
 
-theorem card_pic0Tors_eq_of_ringEquiv {K F K' F' : Type} [Field K] [Field F] [Algebra K F] [Field K'] [Field F']
-    [Algebra K' F'] (eK : K ≃+* K') (eF : F ≃+* F')
-    (h : ∀ c, eF (algebraMap K F c) = algebraMap K' F' (eK c)) (n : ℕ) :
-    Nat.card (Pic0Tors K F n) = Nat.card (Pic0Tors K' F' n) :=
-  Nat.card_congr (PicZeroTorsionTransport.torsEquiv eK eF h n).toEquiv
-
 end G
 end PadicSections
 

@@ -61,9 +61,6 @@ def UniversalTopTermExists : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type
     ∀ (R : Type) [CommRing R] [Nontrivial R] [Algebra (PadicAlgClosureIntegers₅ l) R] d (M : MatrixValuedFunction (GK K) R d), IsMultiplicativeOn₄ H M → (∀ g ∈ U, M g.1 = 1) →
       HasLFunctionTopTerm p H Z (k1 (sc (up R χ) M)) (d * n) ((u.sum fun g c => algebraMap (PadicAlgClosureIntegers₅ l) R c • M g.1) * M h.1).det
 def CoefficientRingFourthCondition : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field K] [Algebra ka K], IsFunctionFieldCharPrimeToEll l p ka K → ∀ (R : Type) [CommRing R] [IsLocalRing R] [Algebra (PadicAlgClosureIntegers₅ l) R], IsAdmissibleCoefficientRing l R → ∀ (Rr S : ValuationSubringSet K) J (c₀ : GK K → PadicAlgClosureIntegers₅ l) D a, IsNilpotent (l : R) → WildCharacterFrame p Rr S J c₀ D → IsTamelyMultiplicativeExponent p Rr a → FT p (PadicAlgClosure₃ l) Rr S J c₀ D a → TwistingFormulaBasicPairs p R Rr S J c₀ D a
-def R1 := All fun l _ ka K _ _ _ C _ S _ _ => ∀ Rr : ValuationSubringSet K, Rr.Finite → Disjoint Rr S → (∃ V ∈ Rr, V ≠ ⊤) → ∃ a : CharacterExponentFunction l K, IsTamelyMultiplicativeExponent C.p Rr a ∧ ∀ N : OpenNormalSubgroup (GK K), ∃ m₀, ∀ m, m₀ ≤ m →
-  ∀ ch D, IsArtinSchreierCharacter l ka C S m ch D → ∃ (c₀ : GK K → PadicAlgClosureIntegers₅ l) (D' : ClosureValuationSubring K → ℤ), (∀ g, (c₀ g.1 : PadicAlgClosure₃ l) = (ch.ρ g).val.det) ∧ (∀ (x : P ka K) s, below s = x.1 → D' s = D x) ∧
-    WildCharacterFrame C.p Rr S (WildInertiaOver C.p S ∩ N) c₀ D' ∧ TwistingFormulaBasicPairs C.p (PadicAlgClosure₃ l) Rr S (WildInertiaOver C.p S ∩ N) c₀ D' a
 section L
 variable {l : ℕ} [Fact l.Prime] (p : ℕ) {K : Type} [Field K] (H : Subgroup (GK K))
 def IsSeparableFixedBy (y : Cl K) : Prop := IsSeparable K y ∧ ∀ g ∈ H, g y = y

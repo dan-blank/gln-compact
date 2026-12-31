@@ -4,7 +4,6 @@ import AnabelianGeometry.Foundations.Curves.PicardTorsion.CountableClosedFields
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerInstance.Constants
 import AnabelianGeometry.Foundations.Curves.DivisorPullback.PlaceBelow02
 import AnabelianGeometry.Foundations.ProfiniteGroups.FilteredConjugacy.Uniqueness
-import AnabelianGeometry.Foundations.FieldTheory.KummerRelation.CyclotomicCharacter
 import AnabelianGeometry.Foundations.FieldTheory.KummerRelation.Galois
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Main
 import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaLevels.IntermediateConstants

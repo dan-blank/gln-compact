@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace ResidueMapToConstants
 
-open Polynomial HE LineArithmeticStep ConstantResidueUnique
+open Polynomial HE ConstantResidueUnique
 
 variable (p : ℕ) [Fact p.Prime]
 

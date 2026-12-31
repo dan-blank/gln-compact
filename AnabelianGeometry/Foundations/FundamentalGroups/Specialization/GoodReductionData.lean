@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.Specialization.Statement
 import AnabelianGeometry.Foundations.Curves.GoodReduction.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.GaloisStatements
 

@@ -1,17 +1,17 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ArtinSchreierGenus.PoleData
-import AnabelianGeometry.Foundations.Curves.ArtinSchreierGenus.TotallyRamified
-import AnabelianGeometry.Foundations.Curves.ArtinSchreierGenus.UnipotentAutomorphism
-import AnabelianGeometry.Foundations.Curves.ArtinSchreierGenus.DegreeOnePlace
-import AnabelianGeometry.Foundations.Curves.ArtinSchreierGenus.RegularOffPlace
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.TowerPairs
 import AnabelianGeometry.Foundations.Curves.GenericPoint.FiniteExtension
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 import AnabelianGeometry.Foundations.Valuations.FundamentalIdentity.Main
-import AnabelianGeometry.Foundations.Curves.FixedPlaces.PlaceCount
+import AnabelianGeometry.Foundations.Curves.KummerHurwitz.Main
+import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
+import AnabelianGeometry.Foundations.Statements.DigitWordLemma.Defs
+import AnabelianGeometry.Foundations.Combinatorics.DigitWords.Statements
+import AnabelianGeometry.Foundations.Curves.GoodReduction.Statement
 noncomputable section
 open Classical
 namespace PadicSections.G.RegularFunctionConstant
-open PadicSections.B PadicSections.G.PoleData
+open PadicSections.B
 
 theorem const_of_reg {k F : Type} [Field k] [Field F] [Algebra k F]
     (h1 : Module.finrank k (LSp (0 : HDiv k F)) = 1) (a : F) (ha : ∀ Q : HPlace k F, a ∈ Q.1) :

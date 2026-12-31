@@ -32,11 +32,6 @@ def Au.IsSimpleWithCoefficients (N : ℕ) (c : Ideal (𝓞 F) → ℂ) (x₀ : X
   (∀ x ≠ (0 : X), Submodule.span ℂ (Set.range fun g => A.ρ g x) = ⊤) ∧ (∀ g, MemPrincipalCongruenceGLTwo (N ^ 4) g → A.ρ g x₀ = x₀) ∧ ∀ y : (FiniteAdeles₁₀ F)ˣ,
     ((y : FiniteAdeles₁₀ F) - 1 ∉ ih (Ideal.span {(N : 𝓞 F)}) → A.la (A.ρ (an y) x₀) = 0) ∧ ∀ 𝔫, (y : FiniteAdeles₁₀ F) - 1 ∈ ih (Ideal.span {(N : 𝓞 F)}) →
       (∀ z, z ∈ ih 𝔫 ↔ ∃ b ∈ IntegralFiniteAdeles₇ F, z = (y : FiniteAdeles₁₀ F) * b) → A.la (A.ρ (an y) x₀) = c 𝔫
-def Au.IsLocalComponentAt (x₀ : X) (𝔭 : FinitePrime₆ F) {Y : Type} [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] (P : Sk.KirillovModel₂ F Y) : Prop :=
-  P.q = Ideal.absNorm 𝔭.asIdeal ∧ (∀ y : Fˣ, P.ν y = (P.q : ℝ) ^ (-od 𝔭 y)) ∧ ∃ ι : Y →ₗᵢ[ℂ] X, x₀ ∈ Set.range ι ∧
-    ∀ y, P.la y = A.la (ι y) ∧ ∀ g, ι (P.ρ g y) = A.ρ (lo 𝔭 g) (ι y)
-def Au.HasLocalExponent (x₀ : X) (𝔭 : FinitePrime₆ F) (κ ω : Fˣ →* ℂˣ) : Prop :=
-  ∃ (Y : Type) (_ : NormedAddCommGroup Y) (_ : InnerProductSpace ℂ Y) (P : Sk.KirillovModel₂ F Y), A.IsLocalComponentAt x₀ 𝔭 P ∧ P.IsExponent₂ κ ∧ P.ω = ω
 def cx (x ε : Ideal (𝓞 F) → Qb) : Ideal (𝓞 F) → ℂ := fun 𝔫 => ((x 𝔫 * ε 𝔫 : Qb) : ℂ) / Ideal.absNorm 𝔫
 def IsHeckeRecursiveSystem (N : ℕ) (x ε : Ideal (𝓞 F) → Qb) : Prop := x ⊤ = 1 ∧ (∀ 𝔪 𝔫, ε (𝔪 * 𝔫) = ε 𝔪 * ε 𝔫) ∧ (∃ h > 0, ∀ 𝔫 ≠ ⊥, ε 𝔫 ^ h = 1) ∧
   ∀ 𝔭 𝔫 : Ideal (𝓞 F), 𝔭.IsMaximal → (N : 𝓞 F) ∉ 𝔭 → (¬ 𝔭 ∣ 𝔫 → x (𝔭 * 𝔫) = x 𝔭 * x 𝔫) ∧
@@ -46,21 +41,6 @@ def IsRaySeriesForm (V : HilbertQuasimodularForms.T F → ℤ) (N : ℕ) (x ε :
 end D
 def IsModuleOfSystem₂ {F : Type} [Field F] [NumberField F] {V : HilbertQuasimodularForms.T F → ℤ} {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X] (N : ℕ)
     (x ε : Ideal (𝓞 F) → Qb) (A : Au F V X) (x₀ : X) : Prop := IsTotallyReal F ∧ HilbertFormsHodgeTate.MultivariableSenOperator V ∧ IsHeckeRecursiveSystem N x ε ∧ A.IsSimpleWithCoefficients N (cx x ε) x₀
-def IsSystemExponentAndCentre {F : Type} [Field F] [NumberField F] (V : HilbertQuasimodularForms.T F → ℤ) (x ε : Ideal (𝓞 F) → Qb) (𝔭 : FinitePrime₆ F) (κ ω : Fˣ →* ℂˣ) : Prop := ∃ (N : ℕ) (X : Type)
-  (_ : NormedAddCommGroup X) (_ : InnerProductSpace ℂ X) (A : Au F V X) (x₀ : X), IsModuleOfSystem₂ N x ε A x₀ ∧ A.HasLocalExponent x₀ 𝔭 κ ω
-def IsSmoothCharacterAtPrime {F : Type} [Field F] [NumberField F] (𝔭 : FinitePrime₆ F) (κ : Fˣ →* ℂˣ) : Prop := ∃ n : ℤ, ∀ y : Fˣ, n ≤ od 𝔭 (y - 1) → κ y = 1
 def G1 : Prop := ∀ (F : Type) [Field F] [NumberField F] V N x ε a, IsTotallyReal F → HilbertFormsHodgeTate.MultivariableSenOperator V → IsRaySeriesForm (F := F) V N x ε a →
   ∃ (N' : ℕ) (X : Type) (_ : NormedAddCommGroup X) (_ : InnerProductSpace ℂ X) (A : Au F V X) (x₀ : X), N ∣ N' ∧ IsModuleOfSystem₂ N' x ε A x₀
-def G2 : Prop := ∀ (F : Type) [Field F] [NumberField F] (V : HilbertQuasimodularForms.T F → ℤ) (N : ℕ) (x ε : Ideal (𝓞 F) → Qb) (X : Type) [NormedAddCommGroup X]
-  [InnerProductSpace ℂ X] (A : Au F V X) (x₀ : X), IsModuleOfSystem₂ N x ε A x₀ → ∀ (𝔭 : FinitePrime₆ F) (ϖ : Fˣ), od 𝔭 ϖ = 1 → ∃ (Y : Type) (_ : NormedAddCommGroup Y) (_ : InnerProductSpace ℂ Y)
-  (P : Sk.KirillovModel₂ F Y), A.IsLocalComponentAt x₀ 𝔭 P ∧ P.ϖ = ϖ ∧ P.IsClosedUnderConjugation ∧ IsOfFinOrder P.ω ∧ ∀ σ : F ≃+* F, (∀ τ, V (τ.comp σ.toRingHom) = V τ) →
-    (∀ y : F, od 𝔭 (σ y) = od 𝔭 y) → (∀ 𝔫, IsCoprime 𝔫 (Ideal.span {(N : 𝓞 F)}) →
-      cx x ε (𝔫.map (RingOfIntegers.mapRingEquiv σ)) = cx x ε 𝔫) → P.IsInvariantUnderAutomorphism σ
-def G3 : Prop := ∀ (F : Type) [Field F] [NumberField F] (V : HilbertQuasimodularForms.T F → ℤ) (N : ℕ) (x ε : Ideal (𝓞 F) → Qb) (X : Type) [NormedAddCommGroup X]
-  [InnerProductSpace ℂ X] (A : Au F V X) (x₀ : X), IsModuleOfSystem₂ N x ε A x₀ → ∀ x' (M : ℕ) 𝔭 κ ω, M ≠ 0 → (∀ 𝔫, IsCoprime 𝔫 (Ideal.span {(M : 𝓞 F)}) → x' 𝔫 = x 𝔫) →
-  IsSystemExponentAndCentre V x' ε 𝔭 κ ω → A.HasLocalExponent x₀ 𝔭 κ ω
-def R0 : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* ℂ_[l]) (F : Type) [Field F] [NumberField F] V N x ε a (Ω : IntermediateField ℚ Qb), l ≠ 2 →
-  IsTotallyReal F → HilbertFormsHodgeTate.MultivariableSenOperator V → IsRaySeriesForm (F := F) V N x ε a → FiniteDimensional ℚ Ω → (∀ ν, a ν ∈ Ω) → (∀ 𝔫, ‖j (x 𝔫)‖ ≤ 1) →
-  (∀ 𝔭 : FinitePrime₆ F, (l : 𝓞 F) ∈ 𝔭.asIdeal → ∃ κ ω, IsSystemExponentAndCentre V x ε 𝔭 κ ω ∧ ∀ i > 0, (∀ y, ((κ y : ℂ) ^ 2 / ω y / (‖(κ y : ℂ)‖ ^ 2 : ℝ)) ^ i = 1) →
-    ∀ y, (κ y : ℂ) ^ 2 / ω y = (‖(κ y : ℂ)‖ ^ 2 : ℝ)) → ∃ (M : ℕ) (B : 𝓞 F → Qb), N ∣ M ∧ HilbertFormsHodgeTate.B0 j V M B a
 end PadicSections.G.CuspFormModules

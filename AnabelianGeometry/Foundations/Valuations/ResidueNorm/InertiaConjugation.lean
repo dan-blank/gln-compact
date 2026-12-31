@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 import AnabelianGeometry.Foundations.Valuations.FrobeniusExistence.AlgebraicClosure
-import AnabelianGeometry.Foundations.FundamentalGroups.FixedRootCount.OpenSubgroupFiniteIndex
 
 noncomputable section
 

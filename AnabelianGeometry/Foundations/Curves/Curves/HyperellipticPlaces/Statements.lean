@@ -49,10 +49,6 @@ def HyperellipticPrincipalDegreeZero : Prop := ∀ (K F : Type u) [Field K] [IsA
 def HyperellipticPolelessConstant : Prop := ∀ (K F : Type u) [Field K] [IsAlgClosed K] [Field F] [Algebra K F] (f : K[X]) (g : ℕ)
   (C : KCurve K F f), KSmooth f g → ∀ h : F, PadicSections.B.InL (0 : PadicSections.B.HDiv K F) h → h ∈ Set.range (algebraMap K F)
 
-def HyperellipticRiemannRochLowerBound : Prop := ∀ (K F : Type u) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-  (f : K[X]) (g : ℕ) (_C : KCurve K F f), KSmooth f g → ∀ D : PadicSections.B.HDiv K F,
-    (g : ℤ) ≤ PadicSections.B.HDiv.deg D → ∃ h : F, h ≠ 0 ∧ PadicSections.B.InL D h
-
 end K
 end PadicSections
 

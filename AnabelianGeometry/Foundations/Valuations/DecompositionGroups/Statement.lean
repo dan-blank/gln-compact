@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Statements.Places.SmallerCurve
+import AnabelianGeometry.Foundations.Statements.Tripod.SmallImage
+import AnabelianGeometry.Foundations.LFunctions.CharacterSums.RootsModuloLevel
 
 noncomputable section
 

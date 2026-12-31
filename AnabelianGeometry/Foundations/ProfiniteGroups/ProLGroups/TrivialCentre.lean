@@ -1,5 +1,10 @@
-import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Main
-import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Index
+import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Separation
+import AnabelianGeometry.Foundations.ProfiniteGroups.StableSubgroups.Main
+import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.DatumTopology
+import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.DatumProL
+import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Part01
+import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.UnitOrder
+import AnabelianGeometry.Foundations.ProfiniteGroups.FreeProL.Main
 
 namespace PadicSections
 namespace G

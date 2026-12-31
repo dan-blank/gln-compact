@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.LFunctions.GeometricTower.Defs
-import AnabelianGeometry.Foundations.FundamentalGroups.FourPuncturedLine.GaloisSubfield
 import AnabelianGeometry.Foundations.LFunctions.GeometricTower.ResidueConstants
 import AnabelianGeometry.Foundations.Valuations.PlacesAboveCount.Conjugacy
 import AnabelianGeometry.Foundations.Curves.ReductionLifting.UnramifiedTransitive

@@ -1,6 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FixedFieldModel.EchelonBasis
-import AnabelianGeometry.Foundations.Curves.FixedFieldModel.TorsionDivisors
 import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.Defs
 
 noncomputable section

@@ -15,10 +15,6 @@ namespace G
 namespace MultiplicityOne₂
 open B FrattiniFrame
 
-def TowerGroupProLFinitelyGenerated : Prop :=
-  ∀ (l : ℕ) [Fact l.Prime] (C : Cv l) (S : Set (HPlace C.k C.L)), twHypS S → S.Nonempty → CgProL l (towerGaloisGroup₂ C.k C.L C.A l S) ∧ IsTopologicallyFG₃ (towerGaloisGroup₂ C.k C.L C.A l S) ∧
-    (∀ m, IsOpen (FrattiniFrame.frattiniSeries₂ (towerGaloisGroup₂ C.k C.L C.A l S) l m : Set (towerGaloisGroup₂ C.k C.L C.A l S))) ∧ (⨅ m, FrattiniFrame.frattiniSeries₂ (towerGaloisGroup₂ C.k C.L C.A l S) l m) = ⊥ ∧
-    ∀ z : towerGaloisGroup₂ C.k C.L C.A l S, (∀ y, z * y = y * z) → z = 1
 def HasFullDatumAt {l n : ℕ} (C : Cv l) (S : Set (HPlace C.k C.L)) (lab : Fin n → HPlace C.k C.L) (Q : ℕ)
     (ph : twT C.k C.L C.A l S ≃+* twT C.k C.L C.A l S) (y : HPlace C.k C.L) (f : SdFull l) (eb : DatumQuotientGroup f.D ≃ₜ* towerGaloisGroup₂ C.k C.L C.A l S) : Prop :=
   ∃ (z : ℕ → C.k) (W : towerPlace C.k C.L C.A l (insert y S)) (Wc : Fin f.D.r → towerPlace C.k C.L C.A l (insert y S))

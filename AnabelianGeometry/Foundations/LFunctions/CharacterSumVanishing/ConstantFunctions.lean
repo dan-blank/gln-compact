@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.LPolynomialDegree.PlaceOrbits
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
 import AnabelianGeometry.Foundations.CurvesGoodReduction.WeilPairing.GaloisEquivariance
 import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.RiemannRochSpaces
 
@@ -64,35 +64,6 @@ theorem isValue_sum {ι : Type*} (s : Finset ι) {W : HPlace kb F} (f : ι → F
     rw [Finset.sum_insert hj, Finset.sum_insert hj]
     exact isValue_add (h j (Finset.mem_insert_self j s))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem isVal_push_pow (s : ConstantPreservingAut₃ kb F) {Q : ℕ}
-    (hQ : ∀ a : kb, s.σ (algebraMap kb F a) = algebraMap kb F a ^ Q) {W : HPlace kb F} {f : F}
-    {c : kb} (h : IsValueAtPlace W f c) : IsValueAtPlace (HPlace.push s W) (s.σ f) (c ^ Q) := by
-  unfold IsValueAtPlace at *
-  have e : s.σ f - algebraMap kb F (c ^ Q) = s.σ (f - algebraMap kb F c) := by
-    rw [map_sub, hQ, map_pow]
-  rw [e]
-  have h2 := (HPlace.push_lt_iff s W (s.σ (f - algebraMap kb F c)) 1).2 (by simpa using h)
-  simpa using h2
-
-theorem isVal_push_iterate_pow (s : ConstantPreservingAut₃ kb F) {Q : ℕ}
-    (hQ : ∀ a : kb, s.σ (algebraMap kb F a) = algebraMap kb F a ^ Q) (j : ℕ) {W : HPlace kb F}
-    {f : F} {c : kb} (h : IsValueAtPlace W f c) :
-    IsValueAtPlace ((HPlace.push s)^[j] W) ((⇑s.σ)^[j] f) (c ^ (Q ^ j)) := by
-  induction j with
-  | zero => simpa using h
-  | succ j ih =>
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', pow_succ, pow_mul]
-    exact isVal_push_pow s hQ ih
-
-theorem iter_const_mul (s : ConstantPreservingAut₃ kb F) {Q : ℕ}
-    (hQ : ∀ a : kb, s.σ (algebraMap kb F a) = algebraMap kb F a ^ Q) (j : ℕ) (a : kb) (h : F) :
-    (⇑s.σ)^[j] (algebraMap kb F a * h) = algebraMap kb F (a ^ (Q ^ j)) * (⇑s.σ)^[j] h := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, map_mul, hQ, ← map_pow,
-      ← pow_mul, ← pow_succ]
 
 theorem unif_pos {W : HPlace kb F} {t : F} (ht : IsUnif W t) : 0 < W.1.valuation t :=
   lt_of_le_of_ne zero_le (Voc_unif_ne_zero W ht).symm

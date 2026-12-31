@@ -17,13 +17,6 @@ def eF (x : N8 n → F) : (Fin 4 → n → F) × (Fin 4 → n → F) :=
   (fun i => (pr (q i).1 (q i).2 false : Matrix n (N8 n) F) *ᵥ x,
     fun i => (pr (q i).1 (q i).2 true : Matrix n (N8 n) F) *ᵥ x)
 
-def eL : (N8 n → F) →ₗ[F] (Fin 4 → n → F) × (Fin 4 → n → F) where
-  toFun := eF
-  map_add' x y := by
-    ext i r <;> simp [eF, Matrix.mulVec_add]
-  map_smul' c x := by
-    ext i r <;> simp [eF, Matrix.mulVec_smul]
-
 def eInv (z : (Fin 4 → n → F) × (Fin 4 → n → F)) : N8 n → F :=
   ∑ i : Fin 4, ((inc (q i).1 (q i).2 false : Matrix (N8 n) n F) *ᵥ z.1 i +
     (inc (q i).1 (q i).2 true : Matrix (N8 n) n F) *ᵥ z.2 i)

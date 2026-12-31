@@ -17,11 +17,4 @@ abbrev baseFunctionsAlgebra {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] (C
   RingHom.toAlgebra (((algebraMap Ω C.F).comp (algebraMap k Ω)).codRestrict (C.FunctionSubfieldOver (k0 k k Ω)).toSubsemiring
     (fun c => algebraMap_mem_functionsOver_baseField C c))
 
-def CurveIsModelOfItsFunctions : Prop :=
-  ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω →
-  ∀ C : Cv k Ω, C.IsCurveModelWithThetaCharacteristic →
-    letI := baseFunctionsAlgebra C
-    ∃ e : B.HPlace k ↥(C.FunctionSubfieldOver (k0 k k Ω)) → C.CurvePlace₂,
-      (⟨C, (C.FunctionSubfieldOver (k0 k k Ω)).subtype, e⟩ : CurveModelData k Ω ↥(C.FunctionSubfieldOver (k0 k k Ω))).ok
-
 end PadicSections.G.FunctionsOverBaseAlgebra

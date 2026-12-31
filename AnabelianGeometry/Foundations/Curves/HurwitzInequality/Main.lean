@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.HurwitzInequality.Orders
 import AnabelianGeometry.Foundations.Curves.FunctionDegree.EffectiveDivisors
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main02

@@ -13,8 +13,6 @@ namespace FrobeniusSlopeData
 variable {O K A Z : Type} [CommRing O] [Field K] [Algebra O K] [CommRing A] [Algebra O A] (D : FrobeniusSlopeData O K A Z)
 def q : ℕ := D.p ^ D.f
 def w : A := algebraMap O A D.π
-def HasLinearDegreeGrowth (c d : ℕ) (h : A) : Prop := ∀ m : ℕ, ∃ g ∈ D.G (d + c * m), D.w ^ m ∣ h - g
-def dg (d : ℕ) (h : A) : Prop := ∃ g ∈ D.G d, D.w ∣ h - g
 def pe (z : Z) : ℕ := Function.minimalPeriod D.fr z
 def FrobeniusInterpolationSum (j r : ℕ) (z : Z) (u : A) : K := ∑ i ∈ Finset.range (D.c + 1), D.κ i * D.φ (D.F^[j - i + 1] (u * ∏ i' ∈ (Finset.range (D.c + 1)).erase i, (D.t - algebraMap O A (D.ev z D.t ^ D.q ^ (j - i')))) *
   D.F ((∑ b ∈ Finset.range (D.q ^ (j - i)), D.ev z D.t ^ b • D.t ^ (D.q ^ (j - i) - 1 - b)) * ∑ x, D.ev z (D.eb x) • D.ea x) * D.t ^ r)

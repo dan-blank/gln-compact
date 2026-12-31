@@ -36,10 +36,6 @@ def IsPrincipalValuationDivisor₂ (D : ValuationDivisor₂ F) : Prop :=
 
 end Places
 
-def restrictValuationSubring {ka K : Type} [Finite ka] [Field K] {l : ℕ} (E : IntermediateField K (M ka K l))
-    (V : ValuationSubring (M ka K l)) : ValuationSubring E :=
-  V.comap E.val.toRingHom
-
 end G
 end PadicSections
 

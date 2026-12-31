@@ -45,18 +45,5 @@ theorem residueOrZero_algebraMap_mul {K K' : Type} [Field K] [Field K'] [Algebra
     IsLocalRing.ResidueField.map_residue]
   rfl
 
-theorem uniformizer_ne_zero_of_unramifiedSetting {K K' : Type} [Field K] [Field K'] [Algebra K K']
-    (O : ValuationSubring K) (t : K) (S : Finset (ValuationSubring K'))
-    (hset : isUnramifiedDVRSetting O t S) : t ≠ 0 := by
-  obtain ⟨-, -, hdvr, -, -, hmin, -⟩ := hset
-  obtain ⟨p, hp⟩ := IsDiscreteValuationRing.exists_irreducible O
-  have h1 : O.valuation (p : K) < 1 :=
-    (ValuationSubring.valuation_lt_one_iff O p).mp
-      ((IsLocalRing.mem_maximalIdeal _).mpr hp.not_isUnit)
-  intro ht
-  have h2 := hmin p h1
-  rw [ht, map_zero, le_zero_iff, map_eq_zero] at h2
-  exact hp.ne_zero (Subtype.ext h2)
-
 end G
 end PadicSections

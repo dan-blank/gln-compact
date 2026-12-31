@@ -28,14 +28,6 @@ theorem int_le (W : ValuationSubring F') (hW : W.comap (algebraMap F F') = V) {b
     (hb : IsIntegral V b) : W.valuation b ≤ 1 :=
   (W.valuation_le_one_iff _).2 (int_mem V W hW hb)
 
-theorem lt_one_iff (W : ValuationSubring F') (y : F') :
-    W.valuation y < 1 ↔ y = 0 ∨ y⁻¹ ∉ W := by
-  rcases eq_or_ne y 0 with rfl | hy
-  · simp
-  simp only [hy, false_or]
-  rw [← ValuationSubring.valuation_le_one_iff, not_le, Valuation.one_lt_val_iff _ (inv_ne_zero hy),
-    inv_inv]
-
 def cen (W : ValuationSubring F') (hW : W.comap (algebraMap F F') = V) :
     Ideal (integralClosure V F') where
   carrier := {b | W.valuation (b : F') < 1}
@@ -64,20 +56,6 @@ instance cen_prime (W : ValuationSubring F') (hW : W.comap (algebraMap F F') = V
     have hb := le_antisymm (int_le V W hW (isInt V b)) (not_lt.1 hc.2)
     rw [ha, hb, one_mul] at hab
     exact lt_irrefl _ hab
-
-theorem cen_comap (W : ValuationSubring F') (hW : W.comap (algebraMap F F') = V) :
-    Ideal.comap (algebraMap V (integralClosure V F')) (cen V W hW) = IsLocalRing.maximalIdeal V := by
-  ext a
-  rw [Ideal.mem_comap, mem_cen, ValuationSubring.valuation_lt_one_iff]
-  have : ((algebraMap V (integralClosure V F') a : integralClosure V F') : F') =
-      algebraMap F F' (a : F) := by
-    rfl
-  rw [this, cmp_lt V W hW]
-
-theorem cen_max (W : ValuationSubring F') (hW : W.comap (algebraMap F F') = V) :
-    (cen V W hW).IsMaximal :=
-  CompatibilityTheory.Ideal.isMaximal_of_isIntegral_of_isMaximal_comap _
-    (by rw [cen_comap]; exact IsLocalRing.maximalIdeal.isMaximal _)
 
 end IntegralClosureCenter
 end G

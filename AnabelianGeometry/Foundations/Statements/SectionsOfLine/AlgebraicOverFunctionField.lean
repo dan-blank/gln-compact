@@ -7,7 +7,6 @@ namespace PuncturedLineSections
 open B Polynomial
 
 def IsBaseFieldConstant (k : Type) {Ω : Type} [Field k] [Field Ω] [Algebra k Ω] (x : Ω) : Prop := x ∈ (algebraMap k Ω).range
-def Ind (k : Type) {Ω : Type} [Field k] [Field Ω] [Algebra k Ω] (g h : Ω) : Prop := g ≠ 0 ∧ h ≠ 0 ∧ ∀ a b : ℤ, IsBaseFieldConstant k (g ^ a * h ^ b) → a = 0 ∧ b = 0
 structure Pos (l : ℕ) [Fact l.Prime] (k Ω M V : Type) [Field k] [Field Ω] [Algebra k Ω] [Field M] [Algebra Ω M] [AddCommGroup V] [Module ℚ_[l] V] where
   U : Set M
   cl : M → V
@@ -21,7 +20,6 @@ variable {l : ℕ} [Fact l.Prime] {k Ω M V : Type} [Field k] [Field Ω] [Algebr
 def Pos.br (c : Ω) : V := D.cl (algebraMap Ω M c)
 def Pos.G (y : M) (ρ : ℤ_[l]ˣ) (h : Ω) : Prop := ¬ IsBaseFieldConstant k h ∧ ∀ (e : ℕ) (y' : M), y' ^ l ^ e = y → ∃ H : Ω, H ^ l ^ e = h ∧ D.cl y' = ((ρ : ℤ_[l]) : ℚ_[l]) • D.br H ∧
   ∀ η : Ω, η ^ l ^ e = 1 → D.cl (y' - algebraMap Ω M (η ^ (ρ : ℤ_[l]).appr e)) = ((ρ : ℤ_[l]) : ℚ_[l]) • D.br (H - η)
-def Pos.be (z : M) (t : Ω) : V := D.cl (z - algebraMap Ω M t)
 end
 end PuncturedLineSections
 end G

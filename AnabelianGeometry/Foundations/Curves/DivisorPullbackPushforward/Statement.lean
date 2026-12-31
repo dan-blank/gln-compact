@@ -52,12 +52,6 @@ def PullbackPushforwardGaloisSum : Prop :=
     ∀ (Y : B.HDiv k E) (D : B.HDiv k F) (D' : B.HDiv k E), ZarhinThetaJacobians.IsDivisorPushforward a Y D → ZarhinThetaJacobians.IsDivisorPullback₂ a D D' →
       D' = ∑ γ : H, B.HDiv.push (kaA (γ : E ≃ₐ[k] E)) Y
 
-def DivisorPullbackComp : Prop :=
-  ∀ (k F E G : Type) [Field k] [Field F] [Field E] [Field G] [Algebra k F] [Algebra k E] [Algebra k G],
-    IsAlgClosed k → B.IsFunField k F → B.IsFunField k E → B.IsFunField k G →
-  ∀ (a : F →ₐ[k] E) (b : E →ₐ[k] G) (D : B.HDiv k F) (D' : B.HDiv k E) (D'' : B.HDiv k G),
-    ZarhinThetaJacobians.IsDivisorPullback₂ a D D' → ZarhinThetaJacobians.IsDivisorPullback₂ b D' D'' → ZarhinThetaJacobians.IsDivisorPullback₂ (b.comp a) D D''
-
 def DivisorPushforwardComp : Prop :=
   ∀ (k F E G : Type) [Field k] [Field F] [Field E] [Field G] [Algebra k F] [Algebra k E] [Algebra k G],
     IsAlgClosed k → B.IsFunField k F → B.IsFunField k E → B.IsFunField k G →

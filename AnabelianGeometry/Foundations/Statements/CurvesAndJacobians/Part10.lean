@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part07
 import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.TensorFunctionFields
 
 noncomputable section
@@ -46,28 +45,10 @@ def t₁ : Ω := C₁.vl S.P₁ S.Δ₁.t₀
 
 def t₂ : Ω := C₂.vl S.P₂ S.Δ₂.t₀
 
-def IsEquivariantFamily₃ (L0 : IntermediateField K Ω) (γ : S.X → Ω) : Prop :=
-  (∀ x, γ x ∈ S.E L0 x) ∧ ∀ (σ : Ω ≃ₐ[K] Ω) (x x' : S.X), (∀ a ∈ S.E₀ L0, σ a = a) →
-    x'.1 = ZarhinThetaJacobians.cl T (σ • S.rep x) → γ x' = σ (γ x)
-
-def IsRegularSection (L0 : IntermediateField K Ω) (γ : S.X → Ω) : Prop :=
-  ∀ (x : S.X) (s : Sp Ω) (V₁ : C₁.CurvePlace₂) (V₂ : C₂.CurvePlace₂) (τ₁ : C₁.F) (τ₂ : C₂.F), s.IsSpecializationOver L0 →
-    T.ϑ (T.red s (S.rep x) + S.b₀) ≠ 0 → PlaceSpecializesTo C₁ L0 s S.P₁ V₁ → PlaceSpecializesTo C₂ L0 s S.P₂ V₂ →
-    IsEtaleParameter C₁ L0 V₁ τ₁ → IsEtaleParameter C₂ L0 V₂ τ₂ →
-    γ x / (C₁.vl S.P₁ (S.Δ₁.dr τ₁) * C₂.vl S.P₂ (S.Δ₂.dr τ₂)) ∈ s.w
-
 def C (p : ℕ) (L0 : IntermediateField K Ω) (γ γ' : S.X → Ω) : Prop :=
   ∀ x, ∃ a : ℕ → ℕ → Ω, (∀ i j, a i j ∈ S.E L0 x) ∧
     γ x = ∑ i ∈ Finset.range p, ∑ j ∈ Finset.range p, a i j ^ p * S.t₁ ^ i * S.t₂ ^ j ∧
     γ' x = a (p - 1) (p - 1)
-
-def Onto (p : ℕ) (L0 : IntermediateField K Ω) (N N' : Submodule L0 (S.X → Ω)) : Prop :=
-  (∀ γ ∈ N, ∀ γ', S.C p L0 γ γ' → γ' ∈ N') ∧ ∀ γ' ∈ N', ∃ γ ∈ N, S.C p L0 γ γ'
-
-def IsSectionModule (p : ℕ) (L0 : IntermediateField K Ω) (N : Submodule L0 (S.X → Ω)) : Prop :=
-  (∀ γ ∈ N, S.IsEquivariantFamily₃ L0 γ ∧ S.IsRegularSection L0 γ) ∧ S.Onto p L0 N N ∧ (∀ x, ∃ γ ∈ N, γ x ≠ 0) ∧
-    ∀ B : Fin 3 → T.M, (∀ i, T.IsFixedOverSubfield L0 (B i)) → ∑ i, B i = 3 • S.b₀ → ∀ γ ∈ N,
-      (fun x => T.ThetaTranslateProduct B (S.rep x) / T.ϑ (S.rep x + S.b₀) ^ 3 * γ x) ∈ N
 
 end Sf
 

@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.GeometricTower.Statements
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.Defs
+import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.HeckeStatements
 
 noncomputable section
 

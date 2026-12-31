@@ -26,9 +26,6 @@ def Delta (ka K : Type) [Finite ka] [Field K] (l : ℕ) : Subgroup (Gal ka K l) 
 noncomputable abbrev Fix (H : Subgroup (Gal ka K l)) : IntermediateField K (M ka K l) :=
   IntermediateField.fixedField H
 
-noncomputable abbrev FixedFieldInfDelta (H : Subgroup (Gal ka K l)) : IntermediateField K (M ka K l) :=
-  Fix (H ⊓ Delta ka K l)
-
 def IsOpenSub (H : Subgroup (Gal ka K l)) : Prop := IsOpen (H : Set (Gal ka K l))
 
 section Partner

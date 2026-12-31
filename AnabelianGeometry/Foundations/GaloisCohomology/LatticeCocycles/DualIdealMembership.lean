@@ -10,7 +10,7 @@ namespace G
 namespace AffineCurveCorrespondences
 namespace LatticeNormIdeal
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums Classical
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots Classical
 
 variable {l : ℕ} [Fact l.Prime] {O : Type} [CommRing O] [IsDomain O] [Algebra ℤ_[l] O] [Module.Finite ℤ_[l] O]
   {m : Type} [Fintype m] [DecidableEq m]

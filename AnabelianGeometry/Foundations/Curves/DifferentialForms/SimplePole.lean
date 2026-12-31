@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.ReducedDivisors.LaurentOrder
-import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
 import AnabelianGeometry.Foundations.Curves.ReducedDivisors.SimplePoles
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main02
 

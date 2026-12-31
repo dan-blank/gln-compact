@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace CyclotomicIntegersUniformizer
 
-open VirtualEigenvalueFunctions₂ CyclotomicIntegersNorm CyclotomicIntegersUnits CyclotomicIntegersLocal CyclotomicIntegersFinite CyclotomicUniformizerCandidate CyclotomicFrobeniusFixed
+open VirtualEigenvalueFunctions₂ CyclotomicIntegersNorm CyclotomicIntegersUnits CyclotomicIntegersFinite CyclotomicUniformizerCandidate CyclotomicFrobeniusFixed
 
 variable (l : ℕ) [Fact l.Prime]
 

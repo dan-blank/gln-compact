@@ -1,6 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.Automorphic.Basic
-import AnabelianGeometry.Foundations.GaloisRepresentations.CompatibleSystems.NarrowClassReduction
+import AnabelianGeometry.Foundations.Statements.Automorphic.RayCharacter
+import AnabelianGeometry.Foundations.PadicHodgeTheory.HodgeTate.RepresentationFromTrace
+import AnabelianGeometry.Foundations.Statements.ArtinSchreierPicard.IndexTwoSplitting
+import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.SplitPlaces
 noncomputable section
 open Classical Matrix Filter NumberField
 namespace PadicSections.G.HilbertFormsSmallSlope
@@ -64,8 +66,6 @@ def Z1 : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Type) [Field F] [NumberField 
     l ≠ 2 → IsTotallyReal F → 2 ≤ Module.finrank ℚ F → IsCoefficientField j k Ω F → ∀ V (M M' N : ℕ) (A a : 𝓞 F → Qc) ω, MultivariableSenOperator V → B0 j V M A a → M' ≠ 0 → M ∣ M' → M' ∣ N →
   LiesInPadicFormFamily j k Ω M' V A → Pp l ω → 1 < ‖j (pw (V - 2) ω)‖ → (∀ m : ℕ, 1 ≤ m → HeckeOperatorsSemisimple j M' N (fun τ => V τ + 2 * m) ω) →
   ∃ (m : ℕ → ℕ) (R : ℕ), (∀ n, 0 < m n ∧ l ^ n ∣ m n) ∧ Nonempty (EigensystemLimitData k (IsPositiveDegreeOnePrimeOneMod N) (okF j M' N V ω m) (fun π => j (a π) / rt j V π) R)
-def EvenDegreeTwoPrimesParity {F : Type} [Field F] [NumberField F] {l : ℕ} [Fact l.Prime] (j : Qc →+* ℂ_[l]) (V : HilbertQuasimodularForms.T F → ℤ) : Prop := Even (Module.finrank ℚ F) ∧
-  (∃ 𝔭 𝔮 : CompatibleSystemConstruction.FinitePrime₆ F, 𝔭 ≠ 𝔮 ∧ (l : 𝓞 F) ∈ 𝔭.asIdeal ⊓ 𝔮.asIdeal) ∧ ∀ ν : 𝓞 F, (l : 𝓞 F) ∣ ν ^ 2 - 1 → ‖j (pw V ν) - 1‖ < 1
 section P
 variable {l : ℕ} [Fact l.Prime]
 def IsStableUnderIsometries (k : FinitePadicSubfield l) : Prop := ∀ σ : Au l, Iso σ → ∀ c ∈ k.1, σ c ∈ k.1
@@ -77,10 +77,6 @@ def LocalTwistCondition (ι : HE.Cl ℚ →+* ℂ_[l]) (W : Subgroup AbsoluteGal
     0 < i ∧ c ≠ 0 ∧ c ∈ k.1 ∧ c₂ ∈ k.1 ∧ ‖c₂ - 1‖ < 1 ∧ ∀ (m : ℕ) la ρ, HasTraceOfRepresentationWith k W L la ρ → HasNoInvariantLine W ρ → (∀ g ∈ W, (ρ g).det = cc l g ^ (1 + 2 * m)) →
       PeriodRingCondition k q (fun σ => (η σ * η₂ σ ^ m) • ρ (ProLSectionsOverRationals.rs ι σ)) (c * c₂ ^ m * la ^ i)
 end P
-def R0 : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : RealQuadraticModularity.Qb →+* ℂ_[l]) (F : Type) [Field F] [NumberField F] V N x ε a (Ω : IntermediateField ℚ RealQuadraticModularity.Qb), l ≠ 2 →
-  IsTotallyReal F → HilbertFormsHodgeTate.MultivariableSenOperator V → CuspFormModules.IsRaySeriesForm (F := F) V N x ε a → FiniteDimensional ℚ Ω → (∀ ν, a ν ∈ Ω) → (∀ 𝔫, ‖j (x 𝔫)‖ ≤ 1) →
-  (∀ 𝔭 : CompatibleSystemConstruction.FinitePrime₆ F, (l : 𝓞 F) ∈ 𝔭.asIdeal → ∃ κ ω, CuspFormModules.IsSystemExponentAndCentre V x ε 𝔭 κ ω ∧ ∀ i > 0, (∀ y, ((κ y : ℂ) ^ 2 / ω y / (‖(κ y : ℂ)‖ ^ 2 : ℝ)) ^ i = 1) →
-    ∀ y, (κ y : ℂ) ^ 2 / ω y = (‖(κ y : ℂ)‖ ^ 2 : ℝ)) → (∃ N' ≠ 0, ∀ ν : 𝓞 F, HilbertQuasimodularForms.Pos ν → ((N' : ℕ) : 𝓞 F) ∣ ν ^ 2 - 1 → ε (Ideal.span {ν}) ^ 2 = 1) → ∃ (M : ℕ) (B : 𝓞 F → RealQuadraticModularity.Qb), N ∣ M ∧ B0 j V M B a
 def HBa : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) W m L r (R : ℕ) (Z : EigensystemLimitData k (· ∈ W) (okG W m L) (fun g => (r g).trace) R), IsLimitOfSystems k W m L r Z →
   ∀ ι η η₂, LocalTwistCondition ι W k η η₂ L → HasNoInvariantLine W r → IsProjectivelyTrivial fun σ => r (ProLSectionsOverRationals.rs ι σ)
 end PadicSections.G.HilbertFormsSmallSlope

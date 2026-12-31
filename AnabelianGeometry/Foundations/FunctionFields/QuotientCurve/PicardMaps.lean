@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.NormIdentity
+import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.PlaceSeparation
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.TateModule
 
 noncomputable section
@@ -8,7 +8,7 @@ namespace PadicSections
 namespace H
 namespace YFixQuotC
 
-open PadicSections.B PadicSections.H.YFixQuotA PadicSections.H.YFixQuotA5 PadicSections.H.YFixQuotA6 PadicSections.H.YFixQuotB
+open PadicSections.B PadicSections.H.YFixQuotA
 
 variable {K FY F' : Type} [Field K] [Field FY] [Field F'] [Algebra K FY] [Algebra K F']
   [Algebra F' FY] [IsScalarTower K F' FY]

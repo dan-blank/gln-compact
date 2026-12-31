@@ -55,6 +55,4 @@ def Tq : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (e : P
   ∃ c' ∈ ClosedCommutatorSubgroup l, c * (c' ^ l)⁻¹ ∈ Fpp l
 def A2 : Prop := BlochKatoFermatCurves → ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (e : PruferGroup l → Qb) (ι : Qb →+* ℂ_[l]), (∀ y, ι (e y) = E.1 y) →
   ∀ ρ : PruferNode l 2 → MarkedLineTower l a3, Rts (q3 l) ρ → ∀ (k : FinitePadicSubfield l) (s : Au l → TripodTowerAut l), Sec ι k s → l ≠ 2 → HasRationalKummerClasses E e k ρ s → DiffersBySplitClassAtAllLevels ι k ρ s → AA ι k s
-def Kb : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (k : FinitePadicSubfield l) (g : PruferNode l 1 → ℂ_[l]) (κ : Au l → PruferNode l 1 →+ PruferGroup l), HasGrowthOrder E 0 g →
-  (∀ σ, IsIsometryFixingField k σ → ∀ x, E.1 (κ σ x) * σ (g x) = g x) → ∃ η : PruferNode l 1 →+ PruferGroup l, ∀ x, g x = g 0 * E.1 (η x)
 end PadicSections.G.SectionDatumSenTheory

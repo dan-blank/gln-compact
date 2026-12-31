@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
-import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Lemmas
+import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Towers
 
 noncomputable section
 
@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace RestrictionTransport
 
-open B FrattiniFrame CompatibleAutomorphismTransport ValuationSubringImage₂ TowerTransport₂ StabilizerTransport
+open B FrattiniFrame CompatibleAutomorphismTransport TowerTransport₂
 
 section
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]

@@ -22,11 +22,6 @@ def ProfiniteDegreeOfLevels : Prop := AbsoluteGaloisCompact → ∀ (p : ℕ) [F
       g c = c ^ (p ^ (b.1 n).val)) →
     ∃ g ∈ M.fixingSubgroup, HE.CDegIs p g b
 
-def KrullNhdsContainsCoset : Prop := ∀ (E : Type) [Field E] (M : IntermediateField E (HE.Cl E)),
-    FiniteDimensional E M → ∀ (g : HE.GK E) (U : Set (HE.GK E)), IsOpen U → g ∈ U →
-    ∃ L : IntermediateField E (HE.Cl E), FiniteDimensional E L ∧ M ≤ L ∧
-      ∀ h ∈ L.fixingSubgroup, g * h ∈ U
-
 end G
 end PadicSections
 

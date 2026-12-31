@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSummation
-import AnabelianGeometry.Foundations.AutomorphicForms.HilbertModularity.PeriodicTwist
+import AnabelianGeometry.Foundations.AutomorphicForms.HilbertModularity.NarrowClassRepresentatives
+import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.PrimesAndOrbits
 import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.GroupAction
 
 set_option linter.unusedVariables false
@@ -33,8 +34,6 @@ def fs (x : Ideal (𝓞 F) → ℂ) (𝔱 : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (
         Submodule (𝓞 F) F).comap (Algebra.linearMap (𝓞 F) F)) *
       HilbertQuasimodularForms.eF ν (fun τ => z τ + ((τ ξ : ℝ) : ℂ)) else 0
 
-def HasNormSquareGrowth (x : Ideal (𝓞 F) → ℂ) : Prop := ∀ 𝔫 : Ideal (𝓞 F), 𝔫 ≠ ⊥ → ‖x 𝔫‖ ≤ (Ideal.absNorm 𝔫 : ℝ) ^ 2
-
 end
 
 def L1 : Prop := ∀ (F : Type) [Field F] [NumberField F] (𝔞 𝔟 : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (ξ : F),
@@ -52,23 +51,6 @@ def L2 : Prop := ∀ (F : Type) [Field F] [NumberField F] (𝔭 : Ideal (𝓞 F)
     ∀ L ∈ RowLatticeNeighbours 𝔭' 𝔞 𝔟 ξ, ∃ (γ : Matrix.SpecialLinearGroup (Fin 2) F)
       (𝔞' 𝔟' : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (ξ' : F),
       mv (RowLattice₃ 𝔞 𝔟 ξ) γ = RowLattice₃ 𝔞' 𝔟' ξ' ∧ mv L γ = RowLattice₃ (𝔭' * 𝔞') 𝔟' ξ'
-
-def S1 : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F →
-  ∀ x : Ideal (𝓞 F) → ℂ, HasNormSquareGrowth x → ∀ (𝔱 : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (ξ : F),
-    DifferentiableOn ℂ (fs x 𝔱 ξ) (HilbertQuasimodularForms.UpperHalfPlaneProduct F) ∧ (∀ j ∈ (𝔱⁻¹).1, fs x 𝔱 (ξ + j) = fs x 𝔱 ξ) ∧
-    ∀ (μ : F) (𝔱' : (FractionalIdeal (𝓞 F)⁰ F)ˣ), HilbertQuasimodularForms.IsTotallyPositiveElement μ →
-      𝔱'.1 = FractionalIdeal.spanSingleton (𝓞 F)⁰ μ * 𝔱.1 → ∀ z : HilbertQuasimodularForms.T F → ℂ,
-        fs x 𝔱' ξ z = (∏ τ : HilbertQuasimodularForms.T F, ((τ μ : ℝ) : ℂ)) *
-          fs x 𝔱 (μ * ξ) (fun τ => ((τ μ : ℝ) : ℂ) * z τ)
-
-def S2 : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F →
-  ∀ x : Ideal (𝓞 F) → ℂ, HasNormSquareGrowth x → ∀ (𝔭 : Ideal (𝓞 F)), 𝔭.IsMaximal →
-  ∀ 𝔭' : (FractionalIdeal (𝓞 F)⁰ F)ˣ, 𝔭'.1 = (𝔭 : FractionalIdeal (𝓞 F)⁰ F) →
-  ∀ (𝔱 : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (ξ : F) (R : Finset F), ((discr F : ℤ) : 𝓞 F) ∉ 𝔭 →
-    (∀ 𝔫 : Ideal (𝓞 F), (¬ 𝔭 ∣ 𝔫 → x (𝔭 * 𝔫) = x 𝔭 * x 𝔫) ∧
-      x 𝔭 * x (𝔭 * 𝔫) = x (𝔭 ^ 2 * 𝔫) + (Ideal.absNorm 𝔭 : ℂ) * x 𝔫) →
-    (∀ j ∈ R, j ∈ (𝔱⁻¹).1) → (∀ i ∈ (𝔱⁻¹).1, ∃! j, j ∈ R ∧ i - j ∈ (𝔭' / 𝔱).1) →
-    ∀ z ∈ HilbertQuasimodularForms.UpperHalfPlaneProduct F, fs x (𝔭' * 𝔱) ξ z + ∑ j ∈ R, fs x (𝔱 / 𝔭') (ξ + j) z = x 𝔭 * fs x 𝔱 ξ z
 
 end LatticeNeighbourCongruence
 end G

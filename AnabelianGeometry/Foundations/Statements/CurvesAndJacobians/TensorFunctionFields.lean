@@ -17,9 +17,6 @@ variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω]
 
 abbrev TensorFunctionField (C₁ C₂ : Cv K Ω) : Type := TensorProduct Ω C₁.F C₂.F
 
-def StableCartierImage (p : ℕ) {C : Cv K Ω} (Δ : CoordinateDerivation₂ C) (D : C.Dv) : Set C.F :=
-  {x | ∀ e : ℕ, ∃ x' ∈ Δ.FormsWithBoundedPoles (p ^ e • D), (Δ.CartierOperator p)^[e] x' = x}
-
 def TensorGaloisAction (C₁ C₂ : Cv K Ω) (σ : Ω ≃ₐ[K] Ω) : TensorFunctionField C₁ C₂ →+ TensorFunctionField C₁ C₂ :=
   if hh : ∃ c : TensorFunctionField C₁ C₂ →+ TensorFunctionField C₁ C₂, ∀ (x : C₁.F) (x' : C₂.F),
       c (x ⊗ₜ[Ω] x') = (C₁.lift σ).σ x ⊗ₜ[Ω] (C₂.lift σ).σ x' then Classical.choose hh else 0
@@ -33,9 +30,6 @@ def SumMapGenericallyInjective (C₁ C₂ : Cv K Ω) (L : IntermediateField K Ω
     (π₂ : C₂.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) : Prop :=
   ∀ n : ℤ, n ≠ 0 → ∀ (P₁ V₁ : C₁.CurvePlace₂) (P₂ V₂ : C₂.CurvePlace₂), G2 C₁ C₂ L P₁ P₂ →
     n • (π₁ P₁ + π₂ P₂) = n • (π₁ V₁ + π₂ V₂) → V₁ = P₁ ∧ V₂ = P₂
-
-def HasFiniteMultipleSumFibres (C₁ C₂ : Cv K Ω) (T : ThetaVarietyData K Ω) (π₁ : C₁.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (π₂ : C₂.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) : Prop :=
-  ∀ n : ℤ, n ≠ 0 → ∀ x : ZarhinThetaJacobians.ThetaQuotientGroup T, {V : C₁.CurvePlace₂ × C₂.CurvePlace₂ | n • (π₁ V.1 + π₂ V.2) = x}.Finite
 
 def Find (C : Cv K Ω) (T : ThetaVarietyData K Ω) (π₁ π₂ : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) : Prop :=
   ∀ n : ℤ, n ≠ 0 → ∀ x : ZarhinThetaJacobians.ThetaQuotientGroup T, {V : C.CurvePlace₂ × C.CurvePlace₂ | V.1 ≠ V.2 ∧ n • (π₁ V.1 + π₂ V.2) = x}.Finite
@@ -66,10 +60,6 @@ def Fam (p h : ℕ) (L0 : IntermediateField K Ω) (Δ₁ : CoordinateDerivation�
     (∀ σ : Ω ≃ₐ[K] Ω, (∀ c ∈ L0, σ c = c) → ∀ t ∈ U a D,
       TensorGaloisAction C₁ C₂ σ t ∈ U (σ • a) (C₁.gs σ D.1, C₂.gs σ D.2)) ∧
     ∀ t ∈ U (p • a) (p • D), C2 p Δ₁ Δ₂ t ∈ U a D
-
-def DichotomyFirstCase (p : ℕ) (Δ₁ : CoordinateDerivation₂ C₁) (Δ₂ : CoordinateDerivation₂ C₂) (T : ThetaVarietyData K Ω)
-    (U : T.M → C₁.Dv × C₂.Dv → Submodule Ω (TensorFunctionField C₁ C₂)) (a : T.M) (D : C₁.Dv × C₂.Dv) : Prop :=
-  ∃ e : ℕ, ∀ t ∈ U (p ^ e • a) (p ^ e • D), (C2 p Δ₁ Δ₂)^[e] t = 0
 
 def SectionRatioField₂ (L0 : IntermediateField K Ω) (T : ThetaVarietyData K Ω) (a : T.M) : IntermediateField K Ω :=
   IntermediateField.adjoin K ((L0 : Set Ω) ∪ {x | ∃ (n : ℕ) (A : T.M) (f f' : T.M → Ω), 2 ≤ n ∧

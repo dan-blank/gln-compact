@@ -1,10 +1,9 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.ArtinSystems.GeometricSubgroup
-import AnabelianGeometry.Foundations.GaloisRepresentations.ArtinSystems.LevelLimitUniqueness
 
 namespace PadicSections.G.GeometricGaloisSubgroup
 
-open PadicSections.G.RepresentationTraceConjugacy PadicSections.G.ProfiniteSystemConjugacy HE
+open HE
 
 theorem kSet_symm {L : Type} [Field L] (p : ℕ) (g : GK L) {x : Cl L}
     (hx : x ∈ kSet (K := L) p) : g.symm x ∈ kSet (K := L) p := by
@@ -24,7 +23,7 @@ end PadicSections.G.GeometricGaloisSubgroup
 
 namespace PadicSections.G
 
-open PadicSections.G.RepresentationTraceConjugacy PadicSections.G.ProfiniteSystemConjugacy PadicSections.G.GoodGraphLimit PadicSections.G.GeometricGaloisSubgroup HE
+open PadicSections.G.GeometricGaloisSubgroup HE
 
 def GeometricSubgroupProfinite : Prop :=
   ∀ (p : ℕ), p.Prime → ∀ (kb L : Type) [Field kb] [Finite kb] [CharP kb p] [Field L]

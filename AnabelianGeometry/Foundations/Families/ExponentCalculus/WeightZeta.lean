@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Families.ExponentCalculus.StepWeights
+import AnabelianGeometry.Foundations.Families.ExponentCalculus.PlaceValues
 import AnabelianGeometry.Foundations.LFunctions.EulerProducts.Additivity
 import AnabelianGeometry.Foundations.LFunctions.EulerProducts.Splitting
 
@@ -17,7 +17,7 @@ variable {p l n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpa
 
 namespace MultisetEulerProduct
 
-open SupportedGroupRingBracket BracketAtFixedPoints PointwiseUnitMultisets PointExtensionValues BracketSumWeights
+open SupportedGroupRingBracket BracketAtFixedPoints PointExtensionValues
 
 theorem eulerP {F : Type} [Field F] (M : Multiset Fˣ) :
     EulerProductSignedSet.euler (Finsupp.mapDomain (fun a : Fˣ => (a : F)) ((M.map fun r => MonoidAlgebra.single r (1 : ℤ)).sum).coeff) =

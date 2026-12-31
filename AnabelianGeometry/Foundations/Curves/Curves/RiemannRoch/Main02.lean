@@ -26,8 +26,6 @@ theorem exists_residue_maps : ResidueMapExists₂ := forms_and_residues_facts.1.
 
 theorem sum_residues_eq_zero : ResidueTheoremSum := forms_and_residues_facts.1.2.2.2.2.1
 
-theorem exists_form_divisor : NonzeroFormHasDivisor := forms_and_residues_facts.1.2.2.2.2.2.1
-
 theorem hurwitz_cyclic_cover : HurwitzCyclicCover := forms_and_residues_facts.1.2.2.2.2.2.2
 
 theorem holomorphicForms_dim_finiteClosure : HolomorphicFormsDimFiniteClosure₂ := forms_and_residues_facts.2.2.1

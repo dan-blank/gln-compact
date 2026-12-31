@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.BaseChange.IndependenceOfExtension
 import AnabelianGeometry.Foundations.Assembly.BaseChange.Part01
 import AnabelianGeometry.Foundations.TraceFormula.SpectralComparison.DegreeClasses
 import AnabelianGeometry.Foundations.TraceFormula.SpectralComparison.EigenspaceTrace

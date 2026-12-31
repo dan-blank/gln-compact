@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.PrimitiveModuleWeilPairing
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.VariableConclusion
 
 open Polynomial
 

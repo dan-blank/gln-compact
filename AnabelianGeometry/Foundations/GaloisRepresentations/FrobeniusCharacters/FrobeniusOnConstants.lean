@@ -8,11 +8,6 @@ namespace HE
 
 variable {K : Type} [Field K]
 
-theorem charP_algClosure_of_algebra {ka : Type} [Field ka] [Algebra ka K] (p : ℕ) [CharP ka p] :
-    CharP (Cl K) p := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap ka K).injective p
-  exact charP_of_injective_algebraMap (algebraMap K (Cl K)).injective p
-
 theorem pow_pow_eq_self_of_pow_eq_self₄ {R : Type} [Monoid R] {q : ℕ} {x : R} (h : x ^ q = x) :
     ∀ k, x ^ (q ^ k) = x
   | 0 => by simp
@@ -60,30 +55,6 @@ theorem valuation_of_mem_kSet (u : ValuationSubring (Cl K)) {x : Cl K} (hx : x �
   · exact absurd hv (ne_of_lt (pow_lt_one₀ zero_le' h hne))
   · exact h
   · exact absurd hv (ne_of_gt (one_lt_pow₀ h hne))
-
-theorem mem_valuationSubring_of_mem_kSet₂ (u : ValuationSubring (Cl K)) {x : Cl K} (hx : x ∈ kSet (K := K) p) :
-    x ∈ u := by
-  by_cases h0 : x = 0
-  · rw [h0]; exact u.zero_mem
-  · rw [← u.valuation_le_one_iff, valuation_of_mem_kSet p u hx h0]
-
-theorem galois_apply_of_mem_kSet₃ (g : GK K) {x : Cl K} (hx : x ∈ kSet (K := K) p) : g x ∈ kSet (K := K) p := by
-  obtain ⟨N, hN, hxN⟩ := hx
-  exact ⟨N, hN, by rw [← map_pow, hxN]⟩
-
-theorem pow_of_mem_kSet {x : Cl K} (hx : x ∈ kSet (K := K) p) (n : ℕ) :
-    x ^ n ∈ kSet (K := K) p := by
-  obtain ⟨N, hN, hxN⟩ := hx
-  exact ⟨N, hN, by rw [← pow_mul, mul_comm, pow_mul, hxN]⟩
-
-theorem frobenius_eq_pow_on_kSet {g : GK K} {u : ValuationSubring (Cl K)} {n : ℕ} (hF : Fr p g u n)
-    {x : Cl K} (hx : x ∈ kSet (K := K) p) : g x = x ^ (p ^ n) := by
-  have hy : g x - x ^ (p ^ n) ∈ kSet (K := K) p :=
-    (constants_closed_add_mul p (galois_apply_of_mem_kSet₃ p g hx) (pow_of_mem_kSet p hx _)).2.2
-  have hv := hF.2.2 x (mem_valuationSubring_of_mem_kSet₂ p u hx)
-  by_contra hne
-  rw [valuation_of_mem_kSet p u hy (sub_ne_zero.mpr hne)] at hv
-  exact lt_irrefl _ hv
 
 end HE
 end G

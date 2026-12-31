@@ -66,10 +66,6 @@ structure JD (ψ : Au l → PruferNode l 2 → ℂ_[l]) (A B : PruferGroup l →
   nk : IsNontrivialKummerCharacterProduct E k ψ ∧ IsNontrivialKummerCharacterProduct E k fun σ x => ψ σ ![x 1, x 0]
 def LL (ψ : Au l → PruferNode l 2 → ℂ_[l]) (s c j : ℤ) (p : ℕ) (σ : Au l) (x : PruferNode l 2) : ℂ_[l] :=
   ψ σ (c • x) ^ s * chi σ ^ j / dq E σ (-(c • (x 0 + x 1))) ^ p
-def HasScalarSign (A : PruferGroup l →+ PruferGroup l) (ep : ℤ) : Prop := ∀ (n : ℕ) (p : ℤ), 0 < n → (∀ x, n • A x = p • x) →
-  (ep = -1 → 0 ≤ p) ∧ (ep = 1 → p < 0)
-def Good (A B : PruferGroup l →+ PruferGroup l) (ep : ℤ) : Prop :=
-  (A ≠ 0 ∧ B ≠ 0 ∧ A ≠ B) ∨ (B = 0 ∧ HasScalarSign A ep) ∨ (A = 0 ∧ HasScalarSign B ep)
 def NoB (φ : Au l → PruferNode l 2 → ℂ_[l]) : Prop := ∀ (V : PruferNode l 2 → ℂ_[l]) (K : ℝ), HasGrowthOrder E 0 V →
   (∀ σ, IsIsometryFixingField k σ → ∀ x, ‖φ σ x * σ (V x) - V x‖ ≤ K) → (∃ x, ‖V x‖ ≤ K) → ∀ x, ‖V x‖ ≤ K
 def w3 (x : PruferNode l 2) : PruferNode l 3 := ![x 0, x 1, 0]

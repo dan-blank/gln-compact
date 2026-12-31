@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ThetaSetProper.Statements
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.RiemannInequality
 import AnabelianGeometry.Foundations.Curves.Curves.Residues.LaurentExpansion
 

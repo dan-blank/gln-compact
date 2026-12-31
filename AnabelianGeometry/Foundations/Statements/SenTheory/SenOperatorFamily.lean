@@ -41,19 +41,9 @@ def T2 : Prop := ∀ (l : ℕ) [Fact l.Prime] (n : Type) [Fintype n] [DecidableE
   ∃ B : Matrix n n ℂ_[l], EntriesNormLe₁₆ (B - 1) r' ∧ ∀ σ, IsCyclotomicKernelElement k σ → U σ * B.map σ = B
 def T3 : Prop := ∀ (l : ℕ) [Fact l.Prime] (ν N : ℕ) (γ : Au l), 2 ≤ ν → ν ≤ N → Iso γ →
   ‖chi γ - 1‖ = ((l : ℝ) ^ ν)⁻¹ → ∃ R, Prj γ N ((l : ℝ) ^ (((l : ℝ) ^ ν + 2) / (l : ℝ) ^ N)) R
-def T4 : Prop := ∀ (l : ℕ) [Fact l.Prime] (n : Type) [Fintype n] [DecidableEq n] (γ : Au l) (N : ℕ) (L r : ℝ)
-    (R : ℂ_[l] → ℂ_[l]), Iso γ → Prj γ N L R → 0 ≤ r → L ^ 3 * r < 1 →
-  (∀ W : Matrix n n ℂ_[l], (∀ i j, IsFixedByCyclotomicKernel₂ (W i j)) → EntriesNormLe₁₆ (W - 1) r → ∃ B W₀ : Matrix n n ℂ_[l], (∀ i j, IsFixedByCyclotomicKernel₂ (B i j) ∧ W₀ i j ∈ PadicCyclotomicLayer l N) ∧
-    EntriesNormLe₁₆ (B - 1) (L ^ 2 * r) ∧ EntriesNormLe₁₆ (W₀ - 1) (L * r) ∧ W * B.map γ = B * W₀) ∧
-  ∀ P V V' : Matrix n n ℂ_[l], (∀ i j, IsFixedByCyclotomicKernel₂ (P i j) ∧ V i j ∈ PadicCyclotomicLayer l N ∧ V' i j ∈ PadicCyclotomicLayer l N) → EntriesNormLe₁₆ (V - 1) (L * r) →
-    EntriesNormLe₁₆ (V' - 1) (L * r) → V * P.map γ = P * V' → ∀ i j, P i j ∈ PadicCyclotomicLayer l N
 def T7 : Prop := ∀ (l : ℕ) [Fact l.Prime] (n : Type) [Fintype n] [DecidableEq n] (k : FinitePadicSubfield l) (K : ℝ)
     (V : Au l → Matrix n n ℂ_[l]) (v : n → ℂ_[l]),
   (∀ σ, IsIsometryFixingField k σ → (∀ i j, V σ i j ∈ k.1) ∧ EntriesNormLe₁₆ (V σ - 1) (K * ‖chi σ - 1‖) ∧ V σ *ᵥ (fun i => σ (v i)) = v) →
   ∀ i, IsAlgebraic ℚ_[l] (v i)
-def SenUniformConstant (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) : Prop := ∃ K : ℝ, ∀ (n : Type) [Fintype n] [DecidableEq n]
-    (U : Au l → Matrix n n ℂ_[l]) (ε : ℝ), 0 < ε → ε ≤ 1 → Coc k U →
-  (∀ σ, IsIsometryFixingField k σ → EntriesNormLe₁₆ (U σ - 1) ((l : ℝ) ^ (-ε))) → ∃ Θ, IsSen U Θ ∧ EntriesNormLe₁₆ Θ (K / ε)
-def SU : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l), SenUniformConstant l k
 def Tate : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : ℤ) (y : ℂ_[l]), j ≠ 0 → (HoldsOnOpenSubgroup₂ fun σ => chi σ ^ j * σ y = y) → y = 0
 end PadicSections.G.SectionDatumSenTheory

@@ -1,9 +1,0 @@
-import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.ThetaDivisorExistence.GeometricExistence
-import AnabelianGeometry.Foundations.AbelianVarieties.ThetaDivisorClass.Degree
-
-namespace PadicSections.G.Mv
-
-theorem thetaPullback_class_holds : Ktb := thetaPullback_class_of_familyExists thetaDivisorFamilyExists_holds
-
-end PadicSections.G.Mv

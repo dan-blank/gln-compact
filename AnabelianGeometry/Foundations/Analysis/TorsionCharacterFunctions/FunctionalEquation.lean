@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Analysis.TorsionCharacterFunctions.InvariantQuotients
-import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusCocycles.AugmentationIdeal
 
 noncomputable section
 
@@ -79,6 +78,4 @@ def KernelQuotientRepresentation (D : FoxMatrixLiftData l g G G₀) (t : Tor l (
 
 def FoxMatrixLiftData.W (D : FoxMatrixLiftData l g G G₀) (t : Tor l (T0 l g)) : Representation (Kb l) D.FoxRepresentationKernel (DotProductKernelQuotient t) := KernelQuotientRepresentation D t
 def FoxMatrixLiftData.B (D : FoxMatrixLiftData l g G G₀) (t b c : Tor l (T0 l g)) := Representation.linHom ((D.W b).tprod (D.W c)) ((D.W t).tprod (D.W (b * c)))
-def FoxMatrixLiftData.HasFoxDeterminantValue (D : FoxMatrixLiftData l g G G₀) (γ : G) (y : T0 l g) : Prop := ∀ t, (D.a γ t).det = D.v γ t * t.1 y
-def FoxMatrixLiftData.K1 (D : FoxMatrixLiftData l g G G₀) : Prop := ∃ γ ∈ D.FoxRepresentationKernel, ¬ D.HasFoxDeterminantValue γ 0
 end PadicSections.G.Kal

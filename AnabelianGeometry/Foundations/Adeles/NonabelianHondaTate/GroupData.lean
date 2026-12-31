@@ -85,13 +85,6 @@ instance instMulActionGp : MulAction V.FrobeniusSemidirectProduct XX where
     rw [V.Ph_zpow_apply_smul, SemidirectProduct.mul_left, SemidirectProduct.mul_right, toAdd_mul, zpow_add,
       Equiv.Perm.mul_apply, mul_smul, frobeniusZpowersHom_apply]
 
-structure Lev (N : Subgroup Ga) (j : ℕ) : Prop where
-  isOpen : IsOpen (N : Set Ga)
-  normal : N.Normal
-  one_le : 1 ≤ j
-  twist : ∀ g : Ga, (V.ph.toMulEquiv ^ j : MulAut Ga) g * g⁻¹ ∈ N
-  keep : N.map V.ph.toMulEquiv.toMonoidHom = N
-
 def levelSubgroup₃ (N : Subgroup Ga) (j : ℕ) : Subgroup V.FrobeniusSemidirectProduct :=
   Subgroup.closure {s | s.left ∈ N ∧ (j : ℤ) ∣ V.dg s}
 

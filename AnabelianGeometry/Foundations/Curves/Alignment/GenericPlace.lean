@@ -1,5 +1,10 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.PlaceCount.ResidueDegrees
+import AnabelianGeometry.Foundations.ClassFieldTheory.TameDescent.TransportStatements
+import AnabelianGeometry.Foundations.Curves.WeilBound.Main
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.PlaceFibres
+import AnabelianGeometry.Foundations.Curves.WeightPushforward.FrobeniusOnConstants
+import AnabelianGeometry.Foundations.GaloisRepresentations.GeometricTower.GeometricSubgroup
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.FrobeniusExistence
 import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.ConstantField
 import AnabelianGeometry.Foundations.Statements.PuncturedLine.Points
 import AnabelianGeometry.Foundations.FundamentalGroups.PointsFromCrossedMaps.FixedElementsStatement

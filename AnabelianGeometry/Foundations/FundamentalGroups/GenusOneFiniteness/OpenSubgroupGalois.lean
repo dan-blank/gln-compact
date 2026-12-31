@@ -2,33 +2,17 @@ import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusOneFiniteness.MatchingDefs
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.AlgebraicClosure
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.FixedField
-import AnabelianGeometry.Foundations.NumberFields.FrobeniusDensity.FiniteResidueField
 import AnabelianGeometry.Foundations.Valuations.ResidueFields.Cardinality
-import AnabelianGeometry.Foundations.FundamentalGroups.CuspInertia.CanonicalCuspElements
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.CuspGroupInvariance
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.InnerInertia
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.DataAtGoodPlace
-import AnabelianGeometry.Foundations.NumberFields.GoodPlaces.UnitAlmostEverywhere
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.FiniteZeros
+import AnabelianGeometry.Foundations.Curves.UltraproductPlaces.Membership
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.GaloisAction
+import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Towers
+import AnabelianGeometry.Foundations.FieldTheory.FixedSeparatingElement.IntegralResidues
 import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.ResidueAlgebraic
 import AnabelianGeometry.Foundations.FundamentalGroups.LiftingAutomorphisms.Lemmas
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFrobeniusCriterion.LocalGenusZeroData
 
 noncomputable section
 open Pointwise
-namespace PadicSections
-namespace G
-namespace OpenSubgroupGaloisBaseChange
-
-theorem fr_of {K : Type} [Field K] {p N : ℕ} {g : HE.GK K} {u : ValuationSubring (HE.Cl K)}
-    (hF : HE.FrobAt g u) (hN : 1 ≤ N) (hq : GenusZeroNumberField.nrm u = p ^ N) : HE.Fr p g u N := by
-  refine ⟨hN, hF.1, fun a ha => ?_⟩
-  have := hF.2 a ha
-  unfold GenusZeroNumberField.nrm at hq
-  rwa [hq] at this
-
-end OpenSubgroupGaloisBaseChange
-end G
-end PadicSections
 
 namespace PadicSections
 namespace G
@@ -51,9 +35,6 @@ def openSubgroupGaloisEquiv : HE.GK (OpenSubgroupUniqueness.SeparableFixedFieldO
       exact ⟨g, Subtype.ext hg⟩⟩
 
 variable {E : Type} [Group E] (π : E →* HE.GK K)
-
-def rho : H.comap π →* HE.GK (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup H) :=
-  (openSubgroupGaloisEquiv H hO j).symm.toMonoidHom.comp (π.subgroupComap H)
 
 end J
 

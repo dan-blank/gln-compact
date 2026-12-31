@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Statement
-import AnabelianGeometry.Foundations.ProfiniteGroups.FibreProductActions.MatchedActionsStatement
 
 noncomputable section
 

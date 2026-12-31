@@ -23,13 +23,7 @@ structure CongruenceRepresentation {E : Type} [Group E] [TopologicalSpace E] (H 
 
 attribute [instance] CongruenceRepresentation.fin CongruenceRepresentation.dec
 
-def TT {E : Type} [Group E] [TopologicalSpace E] (H : Subgroup E) : Set (E → ℤ_[l]) :=
-  {f | ∃ R : CongruenceRepresentation l H, ∀ e, f e = trace (R.a * R.ρ e)}
-
 variable {l}
-
-def IsTopologicallyFG₃ (F : Type) [Group F] [TopologicalSpace F] : Prop :=
-  ∃ s : Finset F, Dense ((Subgroup.closure (s : Set F) : Subgroup F) : Set F)
 
 end MultiplicityOne₂
 end G

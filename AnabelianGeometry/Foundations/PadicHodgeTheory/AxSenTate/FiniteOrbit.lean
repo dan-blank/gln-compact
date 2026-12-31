@@ -30,38 +30,3 @@ theorem mem_of_fixed (hAx : PadicSections.G.SectionDatumSenTheory.AxLemma₄) (k
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
     nlinarith [abs_nonneg c]
   linarith
-
-theorem isIsometryFixingField_mul (k : FinitePadicSubfield l) {σ τ : Au l} (hσ : IsIsometryFixingField k σ) (hτ : IsIsometryFixingField k τ) : IsIsometryFixingField k (σ * τ) :=
-  ⟨fun z => by show ‖σ (τ z)‖ = ‖z‖; rw [hσ.1, hτ.1], fun a ha => by show σ (τ a) = a; rw [hτ.2 a ha, hσ.2 a ha]⟩
-
-def orb (k : FinitePadicSubfield l) (z : ℂ_[l]) : Set ℂ_[l] := {w | ∃ σ : Au l, IsIsometryFixingField k σ ∧ σ z = w}
-
-def T (k : FinitePadicSubfield l) (z : ℂ_[l]) : Finset ℂ_[l] := if h : (orb k z).Finite then h.toFinset else ∅
-
-def P (k : FinitePadicSubfield l) (z : ℂ_[l]) : ℂ_[l][X] := ∏ t ∈ T k z, (X - C t)
-
-theorem mem_T (k : FinitePadicSubfield l) (z : ℂ_[l]) (h : (orb k z).Finite) (w : ℂ_[l]) : w ∈ T k z ↔ w ∈ orb k z := by
-  simp [T, h]
-
-theorem image_eq (k : FinitePadicSubfield l) (z : ℂ_[l]) (h : (orb k z).Finite) (σ : Au l) (hσ : IsIsometryFixingField k σ) :
-    (T k z).image σ = T k z := by
-  apply Finset.eq_of_subset_of_card_le
-  · intro w hw
-    obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hw
-    obtain ⟨τ, hτ, rfl⟩ := (mem_T k z h t).mp ht
-    exact (mem_T k z h _).mpr ⟨σ * τ, isIsometryFixingField_mul k hσ hτ, rfl⟩
-  · rw [Finset.card_image_of_injective _ σ.injective]
-
-theorem coeff_fixed (k : FinitePadicSubfield l) (z : ℂ_[l]) (h : (orb k z).Finite) (σ : Au l) (hσ : IsIsometryFixingField k σ) (i : ℕ) :
-    σ ((P k z).coeff i) = (P k z).coeff i := by
-  have hm : (P k z).map (σ : ℂ_[l] →+* ℂ_[l]) = P k z := by
-    simp only [P, Polynomial.map_prod, Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C]
-    conv_rhs => rw [← image_eq k z h σ hσ]
-    rw [Finset.prod_image (fun a _ b _ hab => σ.injective hab)]
-    rfl
-  have := congrArg (fun p => Polynomial.coeff p i) hm
-  simpa [Polynomial.coeff_map] using this
-
-theorem coeff_mem (hAx : PadicSections.G.SectionDatumSenTheory.AxLemma₄) (k : FinitePadicSubfield l) (z : ℂ_[l]) (h : (orb k z).Finite) (i : ℕ) :
-    (P k z).coeff i ∈ k.1 :=
-  mem_of_fixed hAx k _ fun σ hσ => coeff_fixed k z h σ hσ i

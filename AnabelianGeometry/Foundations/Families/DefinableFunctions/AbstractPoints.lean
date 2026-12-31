@@ -33,12 +33,6 @@ def AdmissibleFunctionsWithPlaces : (N r : ℕ) → Set (PointWithPlaces A n r N
   | N + 1, r => {e | (∀ la, (fun t => e (prependLabelledPlace A n la t)) ∈ AdmissibleFunctionsWithPlaces N r) ∧
       (fun t => e (lastPointToFirstPlace A n t)) ∈ AdmissibleFunctionsWithPlaces N (r + 1)}
 
-def extA {r N k : ℕ} (t : PointWithPlaces A n r N) (j : ℕ) (y : Fin k → CuspOrPoint A n t.1.1) : PointWithPlaces A n r (N + k) :=
-  ⟨⟨t.1.1, t.1.2.1 * j, t.1.2.2⟩, Fin.append t.2 y⟩
-
-def phA {r N : ℕ} (k : ℕ) (t : PointWithPlaces A n r N) : Equiv.Perm (Fin k → CuspOrPoint A n t.1.1) :=
-  Equiv.piCongrRight fun _ => frA A n t.1.1 t.1.2.1
-
 end HR
 end G
 end PadicSections

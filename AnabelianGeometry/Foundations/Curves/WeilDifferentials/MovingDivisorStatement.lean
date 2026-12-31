@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.SquareZeroDeterminants
+import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.ValuationReduction
 import AnabelianGeometry.Foundations.Curves.WeilDifferentials.Main
 import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.Main
 

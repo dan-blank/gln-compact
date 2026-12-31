@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.DivisorFunction
+import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.HeckeStatements
 import AnabelianGeometry.Foundations.LFunctions.GeometricTower.PlaceDegree
 
 noncomputable section

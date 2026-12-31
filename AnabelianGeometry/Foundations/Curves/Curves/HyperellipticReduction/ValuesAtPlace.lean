@@ -41,22 +41,6 @@ theorem uniq {V : PadicSections.B.HPlace K F} {z : F} {α β : K} (h1 : Val V z 
   rw [cval V (sub_ne_zero.2 hne)] at h3
   exact lt_irrefl _ h3
 
-theorem add {V : PadicSections.B.HPlace K F} {z w : F} {α β : K} (h1 : Val V z α) (h2 : Val V w β) :
-    Val V (z + w) (α + β) := by
-  unfold Val at *
-  have e : z + w - algebraMap K F (α + β) = (z - algebraMap K F α) + (w - algebraMap K F β) := by
-    rw [map_add]; ring
-  rw [e]; exact lt_of_le_of_lt (V.1.valuation.map_add _ _) (max_lt h1 h2)
-
-theorem neg {V : PadicSections.B.HPlace K F} {z : F} {α : K} (h1 : Val V z α) : Val V (-z) (-α) := by
-  unfold Val at *
-  have e : -z - algebraMap K F (-α) = -(z - algebraMap K F α) := by rw [map_neg]; ring
-  rw [e, Valuation.map_neg]; exact h1
-
-theorem sub {V : PadicSections.B.HPlace K F} {z w : F} {α β : K} (h1 : Val V z α) (h2 : Val V w β) :
-    Val V (z - w) (α - β) := by
-  rw [sub_eq_add_neg, sub_eq_add_neg]; exact add h1 (neg h2)
-
 theorem mul {V : PadicSections.B.HPlace K F} {z w : F} {α β : K} (h1 : Val V z α) (h2 : Val V w β) :
     Val V (z * w) (α * β) := by
   unfold Val at *

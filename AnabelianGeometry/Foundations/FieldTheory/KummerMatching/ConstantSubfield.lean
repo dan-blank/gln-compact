@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.KummerMatching.Statements
+import AnabelianGeometry.Foundations.GaloisRepresentations.FrobeniusCharacters.FrobeniusOnConstants
+import AnabelianGeometry.Foundations.GaloisCohomology.KummerDatum.Main
+import AnabelianGeometry.Foundations.Statements.FrobeniusCorrespondence.Conclusions
 
 noncomputable section
 
@@ -36,8 +38,6 @@ def kSub : Subfield (HE.Cl F) where
   inv_mem' := by
     rintro x ⟨a, ha, hxa⟩
     exact ⟨a, ha, by rw [inv_pow, hxa]⟩
-
-theorem mem_kSub {x : HE.Cl F} : x ∈ kSub (F := F) p ↔ x ∈ HE.kSet (K := F) p := Iff.rfl
 
 theorem pow_inj {x z : HE.Cl F} (e : ℕ) (h : x ^ (p ^ e) = z ^ (p ^ e)) : x = z := by
   have h2 : (x - z) ^ (p ^ e) = 0 := by rw [sub_pow_char_pow, h, sub_self]

@@ -87,7 +87,5 @@ theorem galois_mul_smul_divisor (hC : C.IsCurveModel) (σ τ : Ω ≃ₐ[K] Ω) 
     funext fun V => push_comp _ _ _ (lift_mul C hC σ τ) V
   simp only [Cv.gs, HDiv.push, Finsupp.mapDomain.addMonoidHom_apply, h, Finsupp.mapDomain_comp]
 
-theorem galois_one_smul_place (hC : C.IsCurveModel) (V : C.CurvePlace₂) : C.gp 1 V = V := push_id _ (lift_one C hC) V
-
 end GaloisActionLift
 end PadicSections.G.ThetaVarieties

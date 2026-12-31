@@ -1,30 +1,9 @@
-import AnabelianGeometry.Foundations.ClassFieldTheory.UnramifiedCharacterBound.Statements
+import AnabelianGeometry.Foundations.FieldTheory.FunctionFieldGaloisGroup.Defs
 
 namespace PadicSections
 namespace G
 
 variable {p : ℕ} {ka E A : Type} [Field ka] [Field E] [Field A] [Algebra E A] [Algebra ka E]
-
-theorem charP_of_isFiniteFunctionFieldSetting (hS : IsFiniteFunctionFieldSetting p ka E A) : CharP A p := by
-  obtain ⟨hp, -, hc, -, hA⟩ := hS
-  have := hc
-  have hinj : Function.Injective ((algebraMap E A).comp (algebraMap ka E)) :=
-    (algebraMap E A).injective.comp (algebraMap ka E).injective
-  exact charP_of_injective_ringHom hinj p
-
-theorem natCast_prime_pow_ne_zero_of_functionFieldSetting (hS : IsFiniteFunctionFieldSetting p ka E A) {r : ℕ} (hr : r.Prime) (hrp : r ≠ p)
-    (c : ℕ) : ((r ^ c : ℕ) : A) ≠ 0 := by
-  have := charP_of_isFiniteFunctionFieldSetting hS
-  rw [Ne, CharP.cast_eq_zero_iff A p]
-  intro h
-  have := (Nat.prime_dvd_prime_iff_eq hS.1 hr).mp (hS.1.dvd_of_dvd_pow h)
-  exact hrp this.symm
-
-theorem exists_isPrimitiveRoot_prime_pow_of_functionFieldSetting (hS : IsFiniteFunctionFieldSetting p ka E A) {r : ℕ} (hr : r.Prime) (hrp : r ≠ p) (c : ℕ) :
-    ∃ ζ : A, IsPrimitiveRoot ζ (r ^ c) := by
-  have : IsAlgClosed A := hS.2.2.2.2.isAlgClosed
-  have : NeZero ((r ^ c : ℕ) : A) := ⟨natCast_prime_pow_ne_zero_of_functionFieldSetting hS hr hrp c⟩
-  exact HasEnoughRootsOfUnity.exists_primitiveRoot A (r ^ c)
 
 theorem valuation_eq_one_of_pow_eq_one₆ {W : ValuationSubring A} (a : A) (ha : a ≠ 0) (m : ℕ) (hm : 1 ≤ m)
     (h : W.valuation a ^ m = 1) : W.valuation a = 1 := by

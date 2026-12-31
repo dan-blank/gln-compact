@@ -1,6 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.GeometricTower.FixedPlaceCount
-import AnabelianGeometry.Foundations.LFunctions.GeometricTower.Constants
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.Defs
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.BaseChangeIsomorphism
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Lemmas
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Existence
@@ -132,29 +131,6 @@ theorem kkMain (hK : IsFunField ka K) : Concl ka K (closureConstantSubfield ka K
 
 end
 
-
-section
-variable (ka K : Type) [Field ka] [Finite ka] [Field K] [Algebra ka K]
-
-theorem tr (k₁ : Subfield (AlgebraicClosure K)) (L₁ : IntermediateField K (AlgebraicClosure K))
-    (hk : k₁ = closureConstantSubfield ka K) (hL : L₁ = ConstantFieldCompositum₃ ka K) [i₁ : Algebra k₁ L₁]
-    (h₁ : ∀ x : k₁, ((algebraMap k₁ L₁ x : L₁) : AlgebraicClosure K) = x)
-    (hK : IsFunField ka K) : Concl ka K k₁ L₁ := by
-  subst hk hL
-  have h₂ : ∀ x : closureConstantSubfield ka K, ((@algebraMap (closureConstantSubfield ka K) (ConstantFieldCompositum₃ ka K) _ _ (constantExtensionAlgebra ka K) x : ConstantFieldCompositum₃ ka K) :
-      AlgebraicClosure K) = x := fun _ => rfl
-  have : i₁ = constantExtensionAlgebra ka K :=
-    Algebra.algebra_ext _ _ (fun x => Subtype.ext ((h₁ x).trans (h₂ x).symm))
-  subst this
-  exact kkMain ka K hK
-
-end
-
-theorem placeFibreCardEqDegree_holds : PadicSections.G.FixedPlaceCountSplit.PlaceFibreCardEqDegree := by
-  intro p hp ka K _ _ _ _ _ hF
-  refine tr ka K _ _ (GeometricTowerConstants.constantsClosure_eq p ka K hp) (GeometricTowerConstants.constantExtension_eq p ka K hp) ?_ hF
-  intro x
-  rfl
 
 end PlaceFiberCount
 end G

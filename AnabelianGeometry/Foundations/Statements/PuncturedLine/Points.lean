@@ -1,6 +1,8 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Statements
-import AnabelianGeometry.Foundations.Statements.PuncturedLine.KummerFamily
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.FrobeniusDensity
+import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.Density
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.CrossedMaps
 
 noncomputable section
 

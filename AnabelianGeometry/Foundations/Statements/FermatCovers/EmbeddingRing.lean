@@ -1,16 +1,15 @@
 import AnabelianGeometry.Foundations.Statements.Places.Basic
-import AnabelianGeometry.Foundations.Statements.KummerTheory.CommonFrobenius
 import AnabelianGeometry.Foundations.GaloisCohomology.ContinuousCocycles.Defs
-import AnabelianGeometry.Foundations.Statements.GraphsOfMaps.TwoRoots
-import AnabelianGeometry.Foundations.RigidGeometry.RobbaRing.GL2Factorization
-import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.DescentStatements
-import AnabelianGeometry.Foundations.Statements.Correspondences.PowerSums
+import AnabelianGeometry.Foundations.FundamentalGroups.ProLQuotient.AdmissibleSubgroups
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.LevelsAndTraceFunctions
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerPlaces.Statement
+import AnabelianGeometry.Foundations.Curves.WeilBound.Defs
 
 namespace PadicSections
 namespace G
 namespace FermatCoverSystems
 
-open B HR AffineCurveCorrespondences RamifiedWittVectors EulerProductAndPowerSums FunctionFieldLFunctionRoots
+open B HR AffineCurveCorrespondences RamifiedWittVectors FunctionFieldLFunctionRoots
 
 noncomputable section
 

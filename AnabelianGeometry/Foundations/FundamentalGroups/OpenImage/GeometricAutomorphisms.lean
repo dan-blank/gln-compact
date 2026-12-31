@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.OpenImage.Reduction
+import AnabelianGeometry.Foundations.FundamentalGroups.ProjectiveLineHomomorphism.PointCounts
 
 noncomputable section
 
@@ -34,22 +34,6 @@ def liftToConstantExtension {p : ℕ} [Fact p.Prime] (σ : HE.GK (RatFunc (ZMod 
 @[simp] theorem liftToConstantExtension_apply {p : ℕ} [Fact p.Prime] (σ : HE.GK (RatFunc (ZMod p)))
     (h : ∀ c ∈ HE.kSet (K := RatFunc (ZMod p)) p, σ c = c) (x : HE.Cl (RatFunc (ZMod p))) :
     liftToConstantExtension σ h x = σ x := rfl
-
-theorem isClosed_eval {K L : Type} [Field K] [Field L] [Algebra K L] [Algebra.IsIntegral K L]
-    (x y : L) : IsClosed {σ : L ≃ₐ[K] L | σ x = y} := by
-  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
-  intro τ hτ
-  have hfd : FiniteDimensional K (IntermediateField.adjoin K {x}) :=
-    IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral x)
-  refine ⟨τ • ((IntermediateField.adjoin K {x}).fixingSubgroup : Set (L ≃ₐ[K] L)), ?_, ?_, ?_⟩
-  · rintro ρ ⟨f, hf, rfl⟩
-    have hfx : f x = x := (IntermediateField.mem_fixingSubgroup_iff _ _).mp hf x
-      (IntermediateField.mem_adjoin_simple_self K x)
-    show ¬ (τ * f) x = y
-    rw [AlgEquiv.mul_apply, hfx]
-    exact hτ
-  · exact (IntermediateField.fixingSubgroup_isOpen _).smul τ
-  · exact ⟨1, (IntermediateField.adjoin K {x}).fixingSubgroup.one_mem, mul_one τ⟩
 
 end ConstantFixingAutomorphisms
 end G

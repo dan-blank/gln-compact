@@ -32,38 +32,13 @@ structure LinData (p : ℕ) (L : Type u) [AddCommGroup L] [Module (ZMod p) L] wh
 def LinData.le {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L]
     (Λ : LinData p L) (n : ℕ) (f : L) : Prop := ∀ i, n < i → Λ.pr i f = 0
 
-structure Filt {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L]
-    (Λ : LinData p L) (F : Type v') [Group F] (w : ℕ) where
-  S : ℕ → Subgroup F
-  σ : ℕ → F → L
-  top : S w = ⊤
-  anti : Antitone S
-  comm : ∀ a b, ⁅S a, S b⁆ ≤ S (a + b)
-  σ_mul : ∀ m, ∀ f ∈ S m, ∀ f' ∈ S m, σ m (f * f') = σ m f + σ m f'
-  σ_ker : ∀ m, ∀ f ∈ S m, σ m f = 0 ↔ f ∈ S (m + 1)
-  σ_mem : ∀ m, ∀ f ∈ S m, σ m f ∈ Λ.Lie
-  σ_bdd : ∀ m, ∃ n, ∀ f ∈ S m, Λ.le n (σ m f)
-  σ_plane : ∀ x, ∃ f, σ w f = Λ.ι x
-  σ_pow : ∀ m, ∀ f ∈ S m, σ (m + 1) (f ^ p) = σ m f
-
 section Cocycle
 variable {F : Type v'} [Group F] {G : Type w'} [Group G]
-
-def dev (α : G →* MulAut F) (g : G) (f : F) : F := f⁻¹ * α g f
 
 def IsCocycle (α : G →* MulAut F) (c : G → F) : Prop :=
   ∀ g h, c (g * h) = c g * α g (c h)
 
 def tw (α : G →* MulAut F) (c : G → F) (f : F) (g : G) : F := f⁻¹ * c g * α g f
-
-def Contact (α : G →* MulAut F) (c : G → F) (g : G) : Prop := ∃ f, c g = dev α g f
-
-def Small (α : G →* MulAut F) (c : G → F) (U : Subgroup F) (g : G) : Prop :=
-  c g ∈ U ∧ ∀ f, dev α g f ∈ U
-
-def Covers (α : G →* MulAut F) (c : G → F) (q : ℕ) (U : Subgroup F) : Prop :=
-  ∀ H : Subgroup G, (∀ g h : G, g * h * g⁻¹ * h⁻¹ ∈ H) → (∀ g : G, g ^ q ∈ H) →
-    (∀ g, Small α c U g → g ∈ H) → ∀ g, ∃ g', Contact α c g' ∧ g'⁻¹ * g ∈ H
 
 end Cocycle
 
@@ -83,28 +58,6 @@ variable {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L] {Λ : LinDa
 
 def d (s : Shadow Λ G) (g : G) (f : L) : L := s.A g f + Λ.ad (s.u g) f
 
-def Acts (s : Shadow Λ G) {F : Type v'} [Group F] {w : ℕ} (Φ : Filt Λ F w)
-    (α : G →* MulAut F) (v : ℕ) : Prop :=
-  ∀ g m, ∀ f ∈ Φ.S m, dev α g f ∈ Φ.S (m + v) ∧ Φ.σ (m + v) (dev α g f) = s.d g (Φ.σ m f)
-
 end Shadow
-
-structure Fine {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L] {Λ : LinData p L}
-    {G : Type w'} [Group G] (s : Shadow Λ G) {F : Type v'} [Group F] {w : ℕ} (Φ : Filt Λ F w)
-    (α : G →* MulAut F) (v r : ℕ) where
-  b : G → ZMod p
-  b_mul : ∀ g h, b (g * h) = b g + b h
-  onto : ∀ u₀ a₀ b₀, ∃ g, s.u g = u₀ ∧ s.a g = a₀ ∧ b g = b₀
-  ε : ℕ
-  D : W p →ₗ[ZMod p] L
-  ε_pos : 1 ≤ ε
-  D_deg : ∀ x, Λ.pr ε (D x) = D x
-  nd : ∃ x, x ≠ 0 ∧ ∀ (t : ZMod p), ∀ f ∈ Λ.Lie, D x ≠ t • Λ.ι x + Λ.ad x f
-  e : G → F
-  e_mem : ∀ g, e g ∈ Φ.S v ∧ Φ.σ v (e g) = Λ.ι (s.u g)
-  e_mul : ∀ g h, (e g * e h)⁻¹ * e (g * h) ∈ Φ.S (v + r)
-  fine : ∀ g, ∃ n : ℕ, (n : ZMod p) = s.a g ∧
-    dev α g (e g) * (e g ^ (n * p ^ v))⁻¹ ∈ Φ.S (2 * v + r - 1) ∧
-    Φ.σ (2 * v + r - 1) (dev α g (e g) * (e g ^ (n * p ^ v))⁻¹) = b g • D (s.u g)
 
 end PadicSections

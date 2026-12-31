@@ -5,7 +5,7 @@ import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroDatum.Automorphi
 
 namespace PadicSections.G
 
-open PadicSections.G.RepresentationTraceConjugacy PadicSections.G.ProfiniteSystemConjugacy PadicSections.G.GoodGraphLimit PadicSections.G.GeometricGaloisSubgroup HE
+open PadicSections.G.GeometricGaloisSubgroup HE
 
 private theorem isClosed_geometricSubgroup (L : Type) [Field L] (p : ℕ) :
     IsClosed ((GeometricGaloisSubgroup₅ L p : Subgroup (GK L)) : Set (GK L)) := by

@@ -1,8 +1,8 @@
-import AnabelianGeometry.Foundations.Statements.KummerTheory.DegreeZeroDivisors
-import AnabelianGeometry.Foundations.Statements.KummerTheory.OrderAtPlace
-import AnabelianGeometry.Foundations.Statements.KummerTheory.CommonFrobenius
-import AnabelianGeometry.Foundations.GaloisRepresentations.TripodFamily.Statement
-import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Defs
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.Topology.Algebra.Group.Basic
+import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Defs
+import Mathlib.NumberTheory.Padics.PadicIntegers
 import AnabelianGeometry.Foundations.Valuations.DecompositionGroups.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.ProLTower.Clauses
 
@@ -12,7 +12,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots CharacterSumRootsModLevel EulerProductAndPowerSums KummerReductionSourceData
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots CharacterSumRootsModLevel KummerReductionSourceData
 
 def PlacesBasicProperties : Prop := ForallGlobalFunctionField fun p _ _ _ K _ _ => ∀ (X : Cv K) (w : ValuationSubring (HE.Cl K)), FiniteDimensional K X.F → w ≠ ⊤ →
   (∃! rs : w →+* kF (K := K) p, ∀ x : w, w.valuation ((x : HE.Cl K) - (rs x : HE.Cl K)) < 1) ∧ (∃ g ∈ X.G, ∃ n, HE.Fr p g w n) ∧

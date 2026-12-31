@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 private lemma valuation_apply_lt_one_of_preserves {K : Type} [Field K] {g : HE.GK K} {w : ValuationSubring (HE.Cl K)}
     (hg : ∀ a, g a ∈ w ↔ a ∈ w) {x : HE.Cl K} (hx : w.valuation x < 1) : w.valuation (g x) < 1 := by

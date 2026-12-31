@@ -1,7 +1,10 @@
 import Mathlib
 import AnabelianGeometry.Foundations.ProfiniteGroups.LowerCentralSeries.TorsionFreeStatement
-import AnabelianGeometry.Foundations.ProfiniteGroups.LowerCentralSeries.Lemmas
-import AnabelianGeometry.Foundations.LieTheory.LyndonWords.MagnusWitt
+import AnabelianGeometry.Foundations.LieTheory.LyndonWords.Independence
+import AnabelianGeometry.Foundations.LieTheory.LyndonWords.Torsion
+import AnabelianGeometry.Foundations.LieTheory.LyndonWords.Spanning
+import AnabelianGeometry.Foundations.LieTheory.LyndonWords.LeadingTerm
+import AnabelianGeometry.Foundations.LieTheory.LyndonWords.BracketInSpanKey
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 

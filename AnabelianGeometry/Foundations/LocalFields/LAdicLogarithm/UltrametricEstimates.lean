@@ -47,14 +47,6 @@ theorem step_norm (z : K) (l : ℕ) (hz : ‖z - 1‖ ≤ 1) :
 
 end Ultra
 
-section Gen
-
-variable {K : Type*} [NormedField K]
-
-def sq (l : ℕ) (x : K) (n : ℕ) : K := (x ^ (l ^ n) - 1) / (l : K) ^ n
-
-end Gen
-
 end PadicLogLimitEstimates
 end G
 end PadicSections

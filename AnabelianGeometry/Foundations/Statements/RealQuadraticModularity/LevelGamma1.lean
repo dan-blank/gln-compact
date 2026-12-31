@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AutomorphicForms.HilbertModularity.PeriodicTwist
+import AnabelianGeometry.Foundations.AutomorphicForms.HilbertModularity.NarrowClassRepresentatives
+import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.PrimesAndOrbits
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSummation
 
 noncomputable section

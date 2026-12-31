@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FrattiniImage
 import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.GeneralDefs
 import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.Induction
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.GaloisOverBase

@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.RepresentationTheory.CornerMonoid.LeastRankIdempotent
+import AnabelianGeometry.Foundations.RepresentationTheory.CornerMonoid.FiniteLevelMonoid
 import AnabelianGeometry.Foundations.RepresentationTheory.CornerMonoid.CornerTopology
 
 noncomputable section
@@ -31,18 +31,6 @@ structure HzkBtG_Hyp (Md Mu Mt : Model (WittRingOfSource X om) (p : WittRingOfSo
 variable {Md Mu Mt : Model (WittRingOfSource X om) (p : WittRingOfSource X om) (LetterTuple X)} {Mv : Model W0 (p : W0) (SiV X)}
   {G PP : Type} {ch : G → LetterTuple X → (WittRingOfSource X om)ˣ} {la : PP → LetterTuple X → (WittRingOfSource X om)ˣ}
   (H : HzkBtG_Hyp Md Mu Mt Mv G PP ch la)
-
-def JointWordImage : ∀ κ, List (LetterTuple X) → JointLevelMonoid Md Mu Mt Mv G PP κ :=
-  JointLevelWordImage H.hd H.hu H.ht H.hv ch la H.hch H.hla
-
-theorem exists_idempotent_jointWordImage_rank [NeZero (qq X)] (j : Fin X.J) :
-    ∃ n, ∃ e : ∀ κ, JointLevelMonoid Md Mu Mt Mv G PP κ, FFa (JointWordImage H) (Slj X j) e ∧
-      (∀ κ, e κ * e κ = e κ) ∧ LevelOneTotalRank e = n :=
-  haveI := H.fin
-  exists_idempotent_wordClosure_levelOneTotalRank H.hd H.hu H.ht H.hv ch la H.hch H.hla j
-
-def MinRankIdempotent [NeZero (qq X)] (j : Fin X.J) : ∀ κ, JointLevelMonoid Md Mu Mt Mv G PP κ :=
-  (@Nat.find_spec _ (Classical.decPred _) (exists_idempotent_jointWordImage_rank H j)).choose
 
 end
 

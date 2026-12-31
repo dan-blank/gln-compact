@@ -11,11 +11,6 @@ open HE
 
 variable {K : Type} [Field K]
 
-theorem charP_closure_of_algebra (p : ℕ) (ka : Type) [Field ka] [CharP ka p] [Algebra ka K] :
-    CharP (Cl K) p := by
-  have : CharP K p := charP_of_injective_algebraMap (algebraMap ka K).injective p
-  exact charP_of_injective_algebraMap (algebraMap K (Cl K)).injective p
-
 theorem mem_kSet_of_mem_closureConstantField {p : ℕ} (hp : p.Prime) [CharP (Cl K) p] {x : Cl K}
     (hx : x ∈ ClosureConstantField (K := K) p) : x ∈ kSet (K := K) p := by
   have := Fact.mk hp

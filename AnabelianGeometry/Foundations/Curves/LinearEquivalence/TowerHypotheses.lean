@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Assembly.FunctionFieldReconstruction.Part01
-import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.OrdinarityOverConstants
+import AnabelianGeometry.Foundations.Curves.PRank.CartierFixedForms
 import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Statements
 
 noncomputable section

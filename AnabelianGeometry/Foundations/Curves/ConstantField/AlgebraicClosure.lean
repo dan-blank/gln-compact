@@ -1,6 +1,8 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.Basic
-import AnabelianGeometry.Foundations.Curves.PointsReconstruction.ConstantFieldLevel
+import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.KummerRelationOnLevels
+import AnabelianGeometry.Foundations.Assembly.FunctionFieldReconstruction.Part01
+import AnabelianGeometry.Foundations.Curves.PointsReconstruction.OneLevelStatements
 import AnabelianGeometry.Foundations.Curves.ConstantField.FrobeniusFixedSubfield
 
 noncomputable section
@@ -12,11 +14,6 @@ open ConstantElementsSubfield
 
 section Gen
 variable (ka Om : Type) [Field ka] [Finite ka] [Field Om] [CharP Om (ringChar ka)]
-
-theorem mem_closure_iff {E : Type} [Field E] (φ : E →+* Om) (x : E) :
-    x ∈ Subfield.closure {y | φ y ∈ constSet ka Om} ↔ φ x ∈ constSet ka Om :=
-  ⟨fun h => (Subfield.closure_le (t := (cSub ka Om).comap φ)).mpr (fun _ hy => hy) h,
-    fun h => Subfield.subset_closure h⟩
 
 theorem one_lt_card : 1 < Nat.card ka := Finite.one_lt_card
 

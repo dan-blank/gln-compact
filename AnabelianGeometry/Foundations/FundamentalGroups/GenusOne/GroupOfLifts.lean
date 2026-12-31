@@ -1,6 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.QuotientDatum
-import AnabelianGeometry.Foundations.ProfiniteGroups.WeightFiltration.WordWeights
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.TorsionMarkings
 import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.CurveWithGaloisAction
 
 noncomputable section

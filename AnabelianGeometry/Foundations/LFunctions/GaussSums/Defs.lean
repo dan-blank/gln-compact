@@ -24,26 +24,6 @@ variable [Lvl]
 
 variable {ka K : Type} [Field ka] [Field K] [Algebra ka K]
 
-def IsHecke {l : ℕ} [Fact l.Prime] (M : Finset (B.HPlace ka K)) (ch : Ide ka K →* (PadicAlgCl l)ˣ) : Prop :=
-  (∃ n : ℕ, 0 < n ∧ ∀ x, ch x ^ n = 1) ∧ Lvl.H M ch
-
-def fD (f : Finset (B.HPlace ka K)) : B.HDiv ka K := Lvl.fz f
-
-def LevelGaussSum {l : ℕ} [Fact l.Prime] (ψ : AddChar ka (PadicAlgCl l)) (om : (B.HPlace ka K → K) →ₗ[ka] ka)
-    (pi : B.HPlace ka K → Kˣ) (K0 : B.HDiv ka K) (ch : Ide ka K →* (PadicAlgCl l)ˣ)
-    (f : Finset (B.HPlace ka K)) : PadicAlgCl l := Lvl.gs ψ om pi K0 ch f
-
-def SatisfiesFunctionalEquation {l : ℕ} [Fact l.Prime] (g : ℤ) (K0 : B.HDiv ka K) (om : (B.HPlace ka K → K) →ₗ[ka] ka)
-    (ψ : AddChar ka (PadicAlgCl l)) (pi : B.HPlace ka K → Kˣ) (x0 : B.HPlace ka K)
-    (la : B.HDiv ka K → PadicAlgCl l) : Prop :=
-  ∀ (M : Finset (B.HPlace ka K)) (ch : Ide ka K →* (PadicAlgCl l)ˣ), x0 ∉ M → IsHecke M ch →
-    TrivAt x0 ch → ∀ j : ℤ,
-      LevelGaussSum ψ om pi K0 ch (HeckeConductorPlaces M ch) * (Nat.card ka : PadicAlgCl l) ^ (-j) *
-                     cf pi la ch (HeckeConductorPlaces M ch) j =
-        LevelGaussSum ψ om pi K0 ch⁻¹ (HeckeConductorPlaces M ch) *
-                       (Nat.card ka : PadicAlgCl l) ^ (-(2 * (2 * g - 2 + (fD (HeckeConductorPlaces M ch)).deg) - j)) *
-          cf pi la ch⁻¹ (HeckeConductorPlaces M ch) (2 * (2 * g - 2 + (fD (HeckeConductorPlaces M ch)).deg) - j)
-
 end LevelLFunctionRoots
 end FunctionFieldLFunctionRoots
 end G

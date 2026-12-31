@@ -18,8 +18,6 @@ def oneSubU (a : F) : (PowerSeries F)ˣ :=
 
 def euler (n : F →₀ ℤ) : (PowerSeries F)ˣ := n.prod (fun a m => (oneSubU a) ^ (-m))
 
-def psum (n : F →₀ ℤ) (m : ℕ) : F := n.sum (fun a c => (c : F) * a ^ m)
-
 end
 
 end EulerProductSignedSet

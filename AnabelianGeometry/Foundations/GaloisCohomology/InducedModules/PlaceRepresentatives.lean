@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisCohomology.InducedModules.NormCriterion
+import AnabelianGeometry.Foundations.GaloisCohomology.InducedModules.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Axioms
 
 noncomputable section
@@ -7,8 +7,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 namespace QuotientSectionOrbits
-
-open InducedModuleAugmentationCriterion
 
 variable {l : ℕ} (D : SdDatum l) (N : Subgroup (DatumQuotientGroup D)) [N.Normal]
 

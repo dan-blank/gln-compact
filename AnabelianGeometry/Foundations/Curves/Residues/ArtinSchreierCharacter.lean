@@ -3,7 +3,7 @@ import AnabelianGeometry.Foundations.Curves.Residues.ExactDifferentialDivisor
 import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.Reciprocity
 import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.TraceInTower
 import AnabelianGeometry.Foundations.ClassFieldTheory.TameDescent.DegreeCharacter
-import AnabelianGeometry.Foundations.FundamentalGroups.HondaTateConverse.OrderAndResidue
+import AnabelianGeometry.Foundations.Adeles.NonabelianHondaTate.Defs
 
 noncomputable section
 open scoped Classical

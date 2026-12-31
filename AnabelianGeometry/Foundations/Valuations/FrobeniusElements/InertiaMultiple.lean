@@ -1,4 +1,13 @@
-import AnabelianGeometry.Foundations.Valuations.FrobeniusElements.UniqueModInertia
+import AnabelianGeometry.Foundations.FieldTheory.FiniteFields.CloseRoot
+import AnabelianGeometry.Foundations.Statements.Places.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerInstance.AutomorphismDegree
+import AnabelianGeometry.Foundations.Curves.ConverseTheorem.Defs
+import AnabelianGeometry.Foundations.Valuations.Conjugacy.Transitivity
+import AnabelianGeometry.Foundations.FundamentalGroups.ProLQuotient.AdmissibleSubgroups
+import AnabelianGeometry.Foundations.FundamentalGroups.ProLQuotient.GeometricKernel
+import AnabelianGeometry.Foundations.Statements.SectionsOfLine.EqualClasses
+import AnabelianGeometry.Foundations.Curves.WeilBound.Defs
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.GaloisActionOnJacobian
 
 noncomputable section
 
@@ -6,7 +15,7 @@ namespace PadicSections
 namespace G
 namespace InertiaFrobeniusProduct
 
-open B HR AffineCurveCorrespondences TrivialZeroRoots
+open B HR AffineCurveCorrespondences
 
 variable {K : Type} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
 

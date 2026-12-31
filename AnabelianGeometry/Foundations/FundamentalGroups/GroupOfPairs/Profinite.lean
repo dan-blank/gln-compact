@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GroupOfPairs.DecompositionWithCusps
+import AnabelianGeometry.Foundations.FundamentalGroups.GroupOfPairs.Defs
 import AnabelianGeometry.Foundations.ProfiniteGroups.AutomorphismGroups.PointwiseTopology
 import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroDatum.AutomorphismGroupCompact
 

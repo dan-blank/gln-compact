@@ -1,4 +1,6 @@
-import AnabelianGeometry.Foundations.Curves.Shafarevich.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.CyclicCoverFiniteness.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.Statements
+import AnabelianGeometry.Foundations.Analysis.TorsionCharacterFunctions.FunctionalEquation
 namespace PadicSections.G.ResidueLiftLayer
 
 theorem nonempty_place_of_isFunField₃ {k F : Type} [Field k] [Field F] [Algebra k F]
@@ -24,12 +26,5 @@ theorem nonempty_place_of_isFunField₃ {k F : Type} [Field k] [Field F] [Algebr
   rw [hT]; trivial
 
 open IsLocalRing
-
-theorem lt_one_iff {F : Type} [Field F] (B : ValuationSubring F) (x : F) :
-    B.valuation x < 1 ↔ (x = 0 ∨ x⁻¹ ∉ B) := by
-  by_cases h0 : x = 0
-  · simp [h0]
-  · simp only [h0, false_or]
-    rw [← B.valuation_le_one_iff, map_inv₀, inv_le_one₀ (B.valuation.pos_iff.2 h0), not_le]
 
 end PadicSections.G.ResidueLiftLayer

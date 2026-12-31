@@ -1,6 +1,4 @@
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.JointEndomorphismFamilies
-import AnabelianGeometry.Foundations.PadicGroups.NonscalarKernel.Defs
-import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.EndomorphismFamilies
 
 noncomputable section
 

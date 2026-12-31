@@ -61,15 +61,6 @@ theorem mem_unionSubring (h3 : I.O3) {ta : I.U → Cl K} : ta ∈ I.UnionSubring
 
 abbrev UnionResidueField : Type := I.UnionSubring ⧸ I.mm
 
-def residueFieldStructure (h : I.mm.IsMaximal) : Field I.UnionResidueField :=
-  @Ideal.Quotient.field _ _ I.mm h
-
-def IsFixingGaloisTower (l : ℕ) (Km : ℕ → IntermediateField K (Cl K)) : Prop :=
-  Monotone Km ∧ (∀ m, FiniteDimensional K (Km m) ∧ IsGalois K (Km m)) ∧
-    (∃ z ∈ Km 0, IsPrimitiveRoot z (if l = 2 then 4 else l)) ∧
-    ∀ m, ∀ g ∈ (Km m).fixingSubgroup, ∀ ta ∈ I.DF m,
-      I.tr (g : GK K) ta = ta
-
 end In
 
 end

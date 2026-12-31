@@ -43,14 +43,6 @@ theorem βZ_single (Φ : C.Frm) (Df : C.Dv) (V : C.CurvePlace₂) : βZ Φ Df (F
   unfold βZ
   rw [Finsupp.sum_single_index (by simp), one_mul]
 
-def β (Φ : C.Frm) : C.Dv →+ C.Dv →+ ZMod 2 :=
-  AddMonoidHom.mk' (fun Df => AddMonoidHom.mk' (fun D => ((βZ Φ Df D : ℤ) : ZMod 2))
-    (fun D D' => by rw [signExponentForm_add_right]; push_cast; rfl))
-    (fun Df Df' => by
-      refine AddMonoidHom.ext fun D => ?_
-      show ((βZ Φ (Df + Df') D : ℤ) : ZMod 2) = ((βZ Φ Df D : ℤ) : ZMod 2) + ((βZ Φ Df' D : ℤ) : ZMod 2)
-      rw [signExponentForm_add_left]; push_cast; rfl)
-
 theorem sum_deg (hc : C.HasLaurentCoefficients) (Φ : C.Frm) {X : C.Dv} (hX : X ∈ B.DegreeZeroDivisors Ω C.F) :
     ∑ V ∈ X.support, X V = 0 := by
   have h : B.HDiv.deg X = 0 := AddMonoidHom.mem_ker.1 hX

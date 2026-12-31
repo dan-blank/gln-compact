@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.ProLTower.TowerLevel
+import AnabelianGeometry.Foundations.FundamentalGroups.MarkedLines.Defs
+import AnabelianGeometry.Foundations.Curves.PicardPTorsion.AbelianizedLayer
+import AnabelianGeometry.Foundations.Statements.FermatCovers.Systems
 
 noncomputable section
 
@@ -75,17 +77,6 @@ theorem act_ne_top (g : HE.GK K) (w : ValuationSubring (HE.Cl K)) : HE.act g w �
     have := congrArg (fun u : ValuationSubring (HE.Cl K) => g a ∈ u) hw
     simp only [mem_act, AlgEquiv.symm_apply_apply] at this
     simp [this]
-
-theorem comap_act (F : IntermediateField K (HE.Cl K)) (g : HE.GK K) (hg : g ∈ F.fixingSubgroup)
-    (w : ValuationSubring (HE.Cl K)) :
-    (HE.act g w).comap (algebraMap F (HE.Cl K)) = w.comap (algebraMap F (HE.Cl K)) := by
-  ext x
-  simp only [ValuationSubring.mem_comap, mem_act]
-  have hx : g.symm (algebraMap F (HE.Cl K) x) = algebraMap F (HE.Cl K) x := by
-    have := (F.fixingSubgroup.inv_mem hg)
-    exact (mem_fixingSubgroup_iff _).1 this _ x.2
-  rw [hx]
-
 
 theorem isOpen_eval (a : HE.Cl K) (P : HE.Cl K → Prop) : IsOpen {g : HE.GK K | P (g a)} := by
   rw [isOpen_iff_forall_mem_open]

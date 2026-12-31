@@ -1,7 +1,11 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.FiniteSupport.SheafStatement
-import AnabelianGeometry.Foundations.Statements.Sections.GenusZero
-import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaLevels.PermutationStatement
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.GenusZero
+import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Statements
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
+import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.Statements
 
 noncomputable section
 

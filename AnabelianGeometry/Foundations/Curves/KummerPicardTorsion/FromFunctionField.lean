@@ -11,8 +11,5 @@ theorem constantsClosedAndFunctionField_of_functionField (hF : FunctionFieldOver
   have hc := isAlgClosed_closureConstantField (K := K) hp
   exact ⟨hc, hF p hp ka K hK L hL hKL hT hc⟩
 
-theorem kummerPicardCorrespondence_of_functionField (hF : FunctionFieldOverClosureConstants) (hC : KummerPicardMapExists) : KummerPicardCorrespondence :=
-  kummerPicardCorrespondence_of_constantsClosed (constantsClosedAndFunctionField_of_functionField hF) hC
-
 end G
 end PadicSections

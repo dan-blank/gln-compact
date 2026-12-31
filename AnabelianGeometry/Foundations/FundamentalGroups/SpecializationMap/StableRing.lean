@@ -1,7 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.GoodReductionRankOne.ReducedTowerDefs
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerBaseChange.Reduction
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerBaseChange.RestrictionMap
+import AnabelianGeometry.Foundations.Curves.GoodReduction.Statement
 
 noncomputable section
 

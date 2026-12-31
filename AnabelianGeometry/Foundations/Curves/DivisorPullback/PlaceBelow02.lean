@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
 import AnabelianGeometry.Foundations.Curves.DivisorPullback.Defs
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
 import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.PlaceRestriction

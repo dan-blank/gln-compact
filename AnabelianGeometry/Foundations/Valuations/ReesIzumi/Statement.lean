@@ -152,22 +152,6 @@ def EigensystemSetClause (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (N : �
       ∀ n ∈ ({1, N} : Finset ℕ),
         HilbertQuasimodularForms.IsHilbertModular (HilbertQuasimodularForms.Γ (Fx W) (M 𝔞)) (fun τ => 2 + 2 * (k τ : ℤ)) (HilbertQuasimodularForms.ev (sr W x k 𝔞 n))
 
-def N1 : Prop := ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (j2 : Qb →+* PadicAlgCl 2)
-  (St : Finset (Ideal (𝓞 (Fx W)))) (N : ℕ), TwoAdicTraceWeights.IsOpenContainingConjugations W → AreOddMaximalIdeals W St →
-  Even (Module.finrank ℚ (Fx W)) → Even #St → 4 ∣ N → N ≠ 0 → (∀ 𝔮 ∈ St, (N : 𝓞 (Fx W)) ∈ 𝔮) →
-  ∃ (b : ℕ) (c C : ℝ) (M : Ideal (𝓞 (Fx W)) → ℕ), 1 ≤ b ∧ 0 < c ∧ (∀ 𝔞, M 𝔞 ≠ 0) ∧
-    ∀ d : ℕ, 1 ≤ d → ∃ X Y : Finset (Ideal (𝓞 (Fx W)) → Qb), X ⊆ Y ∧
-      c * (d : ℝ) ^ (2 * Module.finrank ℚ (Fx W)) ≤ #X ∧
-      (#Y : ℝ) ≤ C * (d : ℝ) ^ (2 * Module.finrank ℚ (Fx W)) ∧ EigensystemSetClause W N M d Y ∧
-      ∀ x ∈ X, ∃ (E : IntermediateField ℚ_[2] (PadicAlgCl 2)) (_ : FiniteDimensional ℚ_[2] E)
-        (r : W →* GL (Fin 2) E), Continuous r ∧
-        Lc W ((algebraMap ℚ_[2] E).comp PadicInt.Coe.ringHom) St r ∧
-        (∃ g g' : W, (r ⁅g, g'⁆ : Matrix (Fin 2) (Fin 2) E).trace ≠ 2) ∧
-        (∀ g : W, ‖(((r g : Matrix (Fin 2) (Fin 2) E).trace - 2 : E) : PadicAlgCl 2)‖ ^ b ≤
-          ‖(2 : PadicAlgCl 2)‖) ∧
-        ∀ (g : W) (u : ValuationSubring (HE.Cl ℚ)), IsFrobeniusAtValuationSubring W g.1 u → (N : 𝓞 (Fx W)) ∉ pu W u →
-          (((r g : Matrix (Fin 2) (Fin 2) E).trace : E) : PadicAlgCl 2) = j2 (x (pu W u))
-
 inductive RealQuadraticChain : Subgroup (HE.GK ℚ) → Subgroup (HE.GK ℚ) → Prop
   | refl (W : Subgroup (HE.GK ℚ)) : RealQuadraticChain W W
   | step {W W' W'' : Subgroup (HE.GK ℚ)} : RealQuadraticChain W W' → W'' ≤ W' → W''.relIndex W' = 2 → TwoAdicTraceWeights.IsOpenContainingConjugations W'' →
@@ -180,22 +164,6 @@ def NP (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* G
   (∃ (g : W) (u : ValuationSubring (HE.Cl ℚ)), TwoAdicTowerPoints.IsOddPlace u ∧ HE.InertAt g.1 u ∧ r g ^ 2 ≠ 1) ∧
   ∀ (p f : ℕ) (g : W) (u : ValuationSubring (HE.Cl ℚ)), p.Prime → 1 ≤ f → UnramifiedTowerFamily.Off S u →
     HE.Fr p g.1 u f → ∃ a : ℤ, (r g).1.trace = (a : ℤ_[2]) ∧ a ^ 2 ≤ 4 * (p : ℤ) ^ f
-
-def ArisesFromEllipticCurve (W : Subgroup (HE.GK ℚ)) (r : W →* GL (Fin 2) ℤ_[2]) : Prop :=
-  ∃ (C : WeierstrassCurve.Affine (HE.Cl ℚ)) (P : ℕ → Fin 2 → C.Point), C.Δ ≠ 0 ∧
-    (∀ g ∈ W, C.map (g : HE.Cl ℚ →+* HE.Cl ℚ) = C) ∧ TwoAdicTraceWeights.Tq P ∧ ∀ g : W, TwoAdicTraceWeights.ActsByTwoAdicMatrix P ⇑g.1 (r g)
-
-def IsRationalFrobeniusTrace (W W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W')] (r : W →* GL (Fin 2) ℤ_[2]) (N : ℕ)
-    (x : Ideal (𝓞 (Fx W')) → Qb) : Prop :=
-  (∀ 𝔫, ∃ q : ℚ, ((x 𝔫 : Qb) : ℂ) = q) ∧
-    ∀ (g : W) (u : ValuationSubring (HE.Cl ℚ)), g.1 ∈ W' → IsFrobeniusAtValuationSubring W' g.1 u → (N : 𝓞 (Fx W')) ∉ pu W' u →
-      ∃ q : ℚ, ((x (pu W' u) : Qb) : ℂ) = q ∧ (((r g : Matrix (Fin 2) (Fin 2) ℤ_[2]).trace : ℚ_[2]) = q)
-
-def N2 : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) ℤ_[2]),
-  NP W S r → ∀ (W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W')] (N M : ℕ) (x : Ideal (𝓞 (Fx W')) → Qb),
-  RealQuadraticChain W W' → 2 ≤ Module.finrank ℚ (Fx W') → N ≠ 0 → 4 ∣ N → M ≠ 0 → IsMultiplicativeSystem W' N x → IsRationalFrobeniusTrace W W' r N x →
-  HilbertQuasimodularForms.IsHilbertModular (HilbertQuasimodularForms.Γ (Fx W') M) (fun _ => 2) (HilbertQuasimodularForms.ev (sr W' x 0 ⊤ N)) → ArisesFromEllipticCurve W r
-
 
 end RealQuadraticModularity
 end G

@@ -16,17 +16,6 @@ def LiesOverResiduePoint {K : Type} [Field K] (l : ℕ) (u : ValuationSubring (H
 
 def S₂ : Set (ValuationSubring ℚ) := {v | v.valuation 2 < 1}
 
-def SectionTowerPointCondition (R : ValuationSubring (HE.Cl ℚ) → ValuationSubring (TM ℚ 2) → HE.Cl ℚ → Prop)
-    (s : (⊤ : Subgroup (HE.GK ℚ)) →* TripodPairGroup ℚ 2) : Prop :=
-  ∀ (p : ℕ) (g : (⊤ : Subgroup (HE.GK ℚ))) (u : ValuationSubring (HE.Cl ℚ)), p.Prime → p % 4 = 1 →
-    u ≠ ⊤ → HE.Fr p (g : HE.GK ℚ) u 1 → ∃ V x, R u V x ∧ PreservesValuationSubring (s g) V
-
-def IsSectionOfNegOneTwoHalf (s : (⊤ : Subgroup (HE.GK ℚ)) →* TripodPairGroup ℚ 2) : Prop :=
-  ∃ x ∈ ({-1, 2, 2⁻¹} : Set (HE.Cl ℚ)), ∃ V, LiesOverResiduePoint 2 ⊤ V x ∧ ∀ g, PreservesValuationSubring (s g) V
-
-def S2 : Prop := ∀ s : (⊤ : Subgroup (HE.GK ℚ)) →* TripodPairGroup ℚ 2,
-  IsSectionInertiaCommuting 2 ⊤ S₂ s → SectionTowerPointCondition (LiesOverResiduePoint 2) s ∨ SectionTowerPointCondition (IsOverResiduePoint 2) s → IsSectionOfNegOneTwoHalf s
-
 end TwoAdicTowerPoints
 end G
 end PadicSections

@@ -1,9 +1,10 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ConstantFieldExtension.DegreeOnePlace
-import AnabelianGeometry.Foundations.Curves.ConstantFieldExtension.OrdinaryInvariance
-import AnabelianGeometry.Foundations.Curves.ConstantFieldExtension.Descent
+import AnabelianGeometry.Foundations.FundamentalGroups.LevelTransport.FunctionField
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.Defs
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.PlaceDegree
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.FunctionField
+import AnabelianGeometry.Foundations.FundamentalGroups.RepresentationPullback.Part02
 import AnabelianGeometry.Foundations.FundamentalGroups.LevelTransport.Continuity
-import AnabelianGeometry.Foundations.FundamentalGroups.FiniteFibres.PowerEigenvalueRatio
 import AnabelianGeometry.Foundations.Valuations.FunctionFieldPlaces.FrobeniusExistence
 import AnabelianGeometry.Foundations.Valuations.FunctionFieldPlaces.ConstantsInValuationRing
 import AnabelianGeometry.Foundations.Valuations.FunctionFieldPlaces.InfinitelyManyPlaces
@@ -14,8 +15,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 namespace FunctionFieldLFunctionRoots
-
-open OrdinaryFrobeniusCriterion OrdinaryConstantExtensionIff
 
 theorem comap_below_comap_eq_below {K : Type} [Field K] {M : IntermediateField K (HE.Cl K)}
     (φ : HE.Cl M ≃+* HE.Cl K)

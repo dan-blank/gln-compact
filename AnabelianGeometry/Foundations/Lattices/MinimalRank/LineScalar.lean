@@ -1,11 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.EndomorphismFamilies
-import AnabelianGeometry.Foundations.LocalFields.WittRing.Statement
 import AnabelianGeometry.Foundations.Assembly.KummerReduction.Algebraicity
 import AnabelianGeometry.Foundations.Combinatorics.DigitPatterns.Defs
-import AnabelianGeometry.Foundations.Valuations.NewtonBounds.Defs
-import AnabelianGeometry.Foundations.LinearAlgebra.WordOperators.RepeatedWords
-import AnabelianGeometry.Foundations.Families.IdempotentTower.BasisInduction
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.DefinableFunctions
-import AnabelianGeometry.Foundations.Assembly.FiniteClasses.Family
 
 noncomputable section
 

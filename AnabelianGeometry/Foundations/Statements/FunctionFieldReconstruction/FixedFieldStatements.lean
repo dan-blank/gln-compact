@@ -1,6 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.TraceWeights.CuspEigenvalue
-import AnabelianGeometry.Foundations.Statements.ModTwoSections.Part02
+import AnabelianGeometry.Foundations.Statements.TraceWeights.PointCoordinates
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
+import AnabelianGeometry.Foundations.Curves.WeilBound.Defs
 
 noncomputable section
 

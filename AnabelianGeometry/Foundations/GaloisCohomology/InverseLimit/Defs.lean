@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisCohomology.CrossedHomomorphisms.Defs
 
 namespace PadicSections
 namespace G

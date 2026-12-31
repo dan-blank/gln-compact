@@ -8,9 +8,6 @@ def TestFunctionMomentBound : Prop := ∀ (N k : ℕ) (B ε : ℝ), 0 < ε → �
   (∀ i j, ‖(∑ x, f i x * star (f j x)) / Fintype.card X - (if i = j then 1 else 0)‖ ≤ δ ∧ (p = 2 → ‖(∑ x, f i x * f j x) / Fintype.card X‖ ≤ δ)) →
   ‖(∑ g, ∏ s, ((∑ x, f (w s) x * e x g) * star (∑ x, f (w' s) x * e x g) / Fintype.card X)) / Fintype.card V -
     Nat.card {s : Equiv.Perm (Fin k) // w ∘ s = w'}‖ ≤ ε
-def Ext : Prop := ∀ (E G : Type) [Field E] [CharZero E] [IsAlgClosed E] [Group G] (H N : Subgroup G) [H.Normal] [N.Normal] (F : G) (d : ℕ) (ρ : H →* Matrix (Fin d) (Fin d) E) (h : N ≤ H),
-  H.index ≠ 0 → H ⊔ Subgroup.zpowers F = ⊤ → (∀ x ∈ H, F * x * F⁻¹ * x⁻¹ ∈ N) → Submodule.span E (Set.range fun x : N => ρ ⟨x, h x.2⟩) = ⊤ →
-  (∀ x y : H, (y : G) = F * x * F⁻¹ → (ρ y).trace = (ρ x).trace) → ∃ ρ' : G →* Matrix (Fin d) (Fin d) E, ∀ x : H, ρ' x = ρ x
 def Fac : Prop := ∀ (E G : Type) [Field E] [CharZero E] [IsAlgClosed E] [Group G] (N : Subgroup G) [N.Normal] (d e : ℕ) (ρ : G →* Matrix (Fin d) (Fin d) E) (σ : G →* Matrix (Fin e) (Fin e) E),
   Submodule.span E (Set.range ρ) = ⊤ → Submodule.span E (σ '' N) = ⊤ → (∃ u : Matrix (Fin d) (Fin e) E, u ≠ 0 ∧ ∀ x ∈ N, ρ x * u = u * σ x) →
   ∃ (m : ℕ) (τ : G →* Matrix (Fin m) (Fin m) E) (P : Matrix (Fin d) (Fin e × Fin m) E) (P' : Matrix (Fin e × Fin m) (Fin d) E), (∀ x ∈ N, τ x = 1) ∧ P * P' = 1 ∧ P' * P = 1 ∧
@@ -18,5 +15,4 @@ def Fac : Prop := ∀ (E G : Type) [Field E] [CharZero E] [IsAlgClosed E] [Group
 def SemisimpleOfExactInvariants : Prop := ∀ (E G : Type) [Field E] [CharZero E] [Group G] (N : Subgroup G) [N.Normal] (V : Type) [AddCommGroup V] [Module E V] [FiniteDimensional E V] (ρ : Representation E G V),
   (∀ W : Submodule E V, (∀ g, ∀ v ∈ W, ρ g v ∈ W) → ∃ W' : Submodule E V, IsCompl W W' ∧ ∀ g ∈ N, ∀ v ∈ W', ρ g v ∈ W') →
   ∀ W : Submodule E V, (∀ g ∈ N, ∀ v ∈ W, ρ g v ∈ W) → ∃ W' : Submodule E V, IsCompl W W' ∧ ∀ g ∈ N, ∀ v ∈ W', ρ g v ∈ W'
-def Ser : Prop := ∀ (F : Type) [Field F] [Finite F] (d : ℕ), ∃ s : Fin d → PowerSeries F, AlgebraicIndependent F s ∧ ∀ i, PowerSeries.constantCoeff (s i) = 0
 end PadicSections.G.FunctionFieldLanglands.CompactMatrixGroups

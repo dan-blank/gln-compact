@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.NonOrdinaryPoint
+import AnabelianGeometry.Foundations.Statements.Places.Basic
+import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.OrderAtPlace
 import AnabelianGeometry.Foundations.Curves.ConverseTheorem.ZerosAndPoles
 
 noncomputable section
@@ -8,7 +9,7 @@ namespace PadicSections
 namespace G
 namespace FunctionFieldLFunctionRoots₂
 
-open FunctionFieldLFunctionRoots B HR OrderBoundAtPoint RamifiedWittVectors EulerProductAndPowerSums AffineCurveCorrespondences
+open FunctionFieldLFunctionRoots B HR OrderBoundAtPoint RamifiedWittVectors AffineCurveCorrespondences
 
 section
 variable {ka L : Type} [Field ka] [Field L] [Algebra ka L]

@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.FieldTheory.FunctionFieldGaloisGroup.Statements
+import AnabelianGeometry.Foundations.FieldTheory.FunctionFieldGaloisGroup.Defs
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 
 namespace PadicSections
@@ -14,11 +14,6 @@ def PowerConjugateInInertia (r : ℕ) [Fact r.Prime] : Prop :=
 def ProPrimeFixesAtMostOnePlace (r : ℕ) : Prop :=
   ∀ z : HE.GK E, z ≠ 1 → HE.IsProLElement r z → ∀ w w' : ValuationSubring (HE.Cl E), w ≠ ⊤ → w' ≠ ⊤ →
     (∀ a, z a ∈ w ↔ a ∈ w) → (∀ a, z a ∈ w' ↔ a ∈ w') → w = w'
-
-def NormalizerFixesFixedPlaces (r : ℕ) [Fact r.Prime] : Prop :=
-  ∀ z : HE.GK E, z ≠ 1 → HE.IsProLElement r z → ∀ w : ValuationSubring (HE.Cl E), w ≠ ⊤ →
-    (∀ a, z a ∈ w ↔ a ∈ w) → ∀ (y : HE.GK E) (c : ℤ_[r]), IsConjugateAdicPower r z y c →
-      ∀ a, y a ∈ w ↔ a ∈ w
 
 def CentralizerFixesFixedPlaces (r : ℕ) : Prop :=
   ∀ z : HE.GK E, z ≠ 1 → HE.IsProLElement r z → ∀ w : ValuationSubring (HE.Cl E), w ≠ ⊤ →

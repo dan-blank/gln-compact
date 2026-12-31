@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.Density
+import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.CyclicTuples
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.SingleWord
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.TensorSquares
 

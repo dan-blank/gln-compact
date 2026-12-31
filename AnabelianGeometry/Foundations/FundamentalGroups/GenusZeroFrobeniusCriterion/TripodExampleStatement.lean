@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFrobeniusCriterion.IfStatement
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.NumberFieldInstance
 
 noncomputable section

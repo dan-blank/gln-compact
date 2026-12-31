@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.WithLevel.Defs
+import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerSums.Statement
 import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.RootStatements
 
 noncomputable section

@@ -11,7 +11,6 @@ def IsPrimeToLIndexCoordinates (l : ℕ) {d : ℕ} (β : Fin d → F) (φ : 𝓞
   (∀ i, HilbertQuasimodularForms.IsTotallyPositiveElement (β i) ∧ HilbertQuasimodularForms.Pos (μ i) ∧ ∀ ν, (φ ν i : ℚ) = Algebra.trace ℚ F (β i * ν)) ∧ ¬ (l : ℤ) ∣ (of fun i i' => φ (μ i') i).det
 def se {K : Type} [Zero K] {d : ℕ} (φ : 𝓞 F →+ (Fin d → ℤ)) (A : 𝓞 F → K) : MvPowerSeries (Fin d) K :=
   fun n => if h : ∃ ν, φ ν = fun i => (n i : ℤ) then A h.choose else 0
-def IsSupportedOnPositiveOrZero {K : Type} [Zero K] (A : 𝓞 F → K) : Prop := ∀ ν, A ν ≠ 0 → ν = 0 ∨ HilbertQuasimodularForms.Pos ν
 variable (j : Qc →+* ℂ_[l]) (k : FinitePadicSubfield l) (Ω : IntermediateField ℚ Qc)
 def BoundedFormsSpan (M : ℕ) (κ : HilbertQuasimodularForms.T F → ℤ) : Submodule k.1 (𝓞 F → ℂ_[l]) := Submodule.span k.1 {f | ∃ A, IsHilbertModularFormCoeffs (G1 F M) κ A ∧ IsBoundedCoeffsOver j Ω A ∧ f = j ∘ A}
 def IsCoefficientField (F : Type) [Field F] [NumberField F] : Prop := FiniteDimensional ℚ Ω ∧ (∀ c ∈ Ω, j c ∈ k.1) ∧ ∀ κ (ν : 𝓞 F), pw κ ν ∈ Ω
@@ -54,9 +53,6 @@ def TotallyRealFormExists : Prop := ∀ (F : Type) [Field F] [NumberField F], Is
     IsHilbertModularFormCoeffs (HilbertQuasimodularForms.Γ F M) (fun _ => 4 * (l - 1)) (fun ν => (A ν : Qc)) ∧ A 0 = 1 ∧ ∀ ν ≠ 0, (l : ℤ) ∣ A ν) ∧
   ∀ b : ℝ, ∃ (M : ℕ) (A : 𝓞 F → ℤ), M ≠ 0 ∧ IsHilbertModularFormCoeffs (HilbertQuasimodularForms.Γ F M) (fun _ => 4 * (l - 1)) (fun ν => (A ν : Qc)) ∧ A (8 * (l - 1)) = 1 ∧
     ∀ ν : 𝓞 F, ν ≠ 8 * (l - 1) → A ν ≠ 0 → ∃ τ : HilbertQuasimodularForms.T F, b ≤ τ (ν : F)
-def C0 : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F → ∀ l : ℕ, l.Prime → (∃ d β φ μ, IsPrimeToLIndexCoordinates (F := F) (d := d) l β φ μ) ∧ ∀ d β φ μ, IsPrimeToLIndexCoordinates (F := F) (d := d) l β φ μ →
-  Function.Injective φ ∧ (∀ ν, HilbertQuasimodularForms.Pos ν → 0 ≤ φ ν) ∧ (∀ n ν, φ ν = l • n → (l : 𝓞 F) ∣ ν) ∧
-  ∀ (K : Type) [CommRing K] (A B : 𝓞 F → K), IsSupportedOnPositiveOrZero A → IsSupportedOnPositiveOrZero B → IsSupportedOnPositiveOrZero (HilbertQuasimodularForms.cv A B) ∧ se φ (HilbertQuasimodularForms.cv A B) = se φ A * se φ B
 def X1 : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Type) [Field F] [NumberField F] (j : Qc →+* ℂ_[l]) (k : FinitePadicSubfield l) (Ω : IntermediateField ℚ Qc),
     l ≠ 2 → IsTotallyReal F → 2 ≤ Module.finrank ℚ F → IsCoefficientField j k Ω F → ∀ (K : Type) [NontriviallyNormedField K] (𝓔 : Type) [NormedField 𝓔] [NormedAlgebra K 𝓔]
     (d e : ℕ) (ϖ : K) V U δ s (i : K →+* ℂ_[l]) (β : Fin d → F) φ μ (M t : ℕ) Θ, HodgeTateEtaleChartDefinitions.IsFrobeniusDerivationField (d := d) (𝓔 := 𝓔) (l ^ e) ϖ V U δ → HodgeTateEtaleChartDefinitions.IsBoundedSeriesEmbedding (l ^ e) V U δ s →

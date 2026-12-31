@@ -7,28 +7,6 @@ open PadicSections.G.SectionDatumSenTheory PadicSections.G.SenCyclotomicExtensio
 
 variable {l : ℕ} [Fact l.Prime]
 
-theorem isIsometryFixing_one (k : FinitePadicSubfield l) : IsIsometryFixingField k (1 : Au l) := ⟨fun _ => rfl, fun _ _ => rfl⟩
-
-theorem isIsometryFixing_mul {k : FinitePadicSubfield l} {σ τ : Au l} (h1 : IsIsometryFixingField k σ) (h2 : IsIsometryFixingField k τ) : IsIsometryFixingField k (σ * τ) :=
-  ⟨fun z => by show ‖σ (τ z)‖ = ‖z‖; rw [h1.1, h2.1],
-   fun a ha => by show σ (τ a) = a; rw [h2.2 a ha, h1.2 a ha]⟩
-
-theorem isIsometryFixing_inv {k : FinitePadicSubfield l} {σ : Au l} (h : IsIsometryFixingField k σ) : IsIsometryFixingField k σ⁻¹ :=
-  ⟨fun z => by
-    show ‖σ.symm z‖ = ‖z‖
-    have := h.1 (σ.symm z); rw [σ.apply_symm_apply] at this; exact this.symm,
-   fun a ha => by show σ.symm a = a; exact σ.symm_apply_eq.2 (h.2 a ha).symm⟩
-
-theorem Gk_pow_of_Gk {k : FinitePadicSubfield l} {σ : Au l} (h : IsIsometryFixingField k σ) (n : ℕ) : IsIsometryFixingField k (σ ^ n) := by
-  induction n with
-  | zero => simpa using isIsometryFixing_one k
-  | succ n ih => rw [pow_succ]; exact isIsometryFixing_mul ih h
-
-theorem pow_fix {σ : Au l} {x : ℂ_[l]} (h : σ x = x) (n : ℕ) : (σ ^ n) x = x := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pow_succ]; show (σ ^ n) (σ x) = x; rw [h, ih]
-
 theorem fixIn (hAx : AxLemma₄) (K : FinitePadicSubfield l) {x : ℂ_[l]} (h : ∀ σ, IsIsometryFixingField K σ → σ x = x) : x ∈ K.1 := by
   obtain ⟨c, hc⟩ := hAx l
   have := K.2
@@ -48,37 +26,5 @@ theorem fixIn (hAx : AxLemma₄) (K : FinitePadicSubfield l) {x : ℂ_[l]} (h : 
   have h2 : |c| * (ε / (|c| + 1)) < ε := by
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]; nlinarith [abs_nonneg c]
   linarith
-
-section E
-variable {k K : FinitePadicSubfield l} {η : Au l → ZMod l} {τ : Au l}
-
-theorem eta_mul (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) {σ ρ : Au l} (h1 : IsIsometryFixingField k σ) (h2 : IsIsometryFixingField k ρ) :
-    η (σ * ρ) = η σ + η ρ := by
-  have := hC.1.2 σ ρ h1 h2; simpa using this
-
-theorem eta_one (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) : η 1 = 0 := by
-  have h := eta_mul hC (isIsometryFixing_one k) (isIsometryFixing_one k)
-  rw [mul_one] at h
-  have h' : η 1 + η 1 = η 1 + 0 := by rw [add_zero]; exact h.symm
-  exact add_left_cancel h'
-
-theorem eta_inv (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) {σ : Au l} (h : IsIsometryFixingField k σ) : η σ⁻¹ = -η σ := by
-  have h1 := eta_mul hC (isIsometryFixing_inv h) h
-  rw [inv_mul_cancel, eta_one hC] at h1
-  exact eq_neg_of_add_eq_zero_left h1.symm
-
-theorem eta_pow (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) (n : ℕ) : η (τ ^ n) = n := by
-  induction n with
-  | zero => simpa using eta_one hC
-  | succ n ih => rw [pow_succ, eta_mul hC (Gk_pow_of_Gk hC.2.2.1 n) hC.2.2.1, ih, hC.2.2.2.1]; push_cast; ring
-
-theorem decomp (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) {σ : Au l} (hσ : IsIsometryFixingField k σ) : IsIsometryFixingField K ((τ ^ (η σ).val)⁻¹ * σ) := by
-  have hτ := hC.2.2.1
-  have hg : IsIsometryFixingField k ((τ ^ (η σ).val)⁻¹ * σ) := isIsometryFixing_mul (isIsometryFixing_inv (Gk_pow_of_Gk hτ _)) hσ
-  refine (hC.2.2.2.2 _ hg).1 ?_
-  rw [eta_mul hC (isIsometryFixing_inv (Gk_pow_of_Gk hτ _)) hσ, eta_inv hC (Gk_pow_of_Gk hτ _), eta_pow hC, ZMod.natCast_zmod_val]
-  ring
-
-end E
 
 end PadicSections.G.PrimeDegreeCyclicExtension

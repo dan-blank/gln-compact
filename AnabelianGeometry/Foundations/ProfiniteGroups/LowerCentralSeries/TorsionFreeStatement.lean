@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.ProfiniteGroups.LowerCentralSeries.Statement
 import AnabelianGeometry.Foundations.FieldTheory.ConjugationContinuity.TowerGalois
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.CrossedMaps
 import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Defs

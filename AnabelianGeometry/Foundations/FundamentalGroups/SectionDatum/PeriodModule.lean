@@ -37,15 +37,6 @@ def Sep (p : Fin r → F) (δ : ℝ) : Prop := 0 < δ ∧ ∀ i j, i ≠ j → �
 def IsLimitOfCuspResidues (p : Fin r → F) (D : MarkedLineTower l a → MarkedLineTower l a) (P : PruferNode l r → Matrix (Fin s) (Fin r) ℂ_[l]) : Prop :=
   ∀ δ, Sep ι p δ → ∀ m, ∃ K : ℝ, ∀ i c k h x μ, KummerCharacterEqFoxCoefficient X i m k h → l ^ m • x = 0 → IsDlogEigenpartResidue X D m h x μ →
     ‖P x i c - rs ι (p c) δ μ‖ ≤ K / (l : ℝ) ^ k
-structure Per (p u : Fin r → F) (P : PruferNode l r → Matrix (Fin s) (Fin r) ℂ_[l]) : Prop where
-  eqv : ∀ φ g σ U κ, X.Adm φ g σ → (∀ c, ι (g c) = σ (ι c)) → X.Act φ σ U → IsKummerCharacter₄ e X.ρ φ κ →
-    ∀ x, E.1 (κ x) • (U x * (P x).map σ) = P x
-  momentEqZero : ∀ x i (j : ℕ), j ≤ sm x → ∑ c, P x i c * ι (p c) ^ j = 0
-  axs : ∀ x i c v, x c = 0 → (X.W c).1.valuation (X.ρ x - cM l a v) < 1 → ι v * P x i c = -X.d (X.γ c) x i
-  od : ∀ i c θ β, Rts (fun j => if j = c then 1 else ι (u j * (p c - p j))) β →
-    (HasGrowthOrder E (fr θ) fun x => β x * P (Function.update x c θ) i c) ∧ ∀ (δ : ℝ) (m₀ m : ℕ), 0 < δ →
-      (∀ j, j ≠ c → δ ≤ ‖ι (p c - p j)‖) → l ^ m₀ • θ = 0 → m₀ ≤ m →
-      Lam E m ((l : ℝ) ^ (m₀ + 3) / (δ * ‖ι (u c)‖) ^ fr θ * (l : ℝ) ^ (fr θ * m)) fun x => β x * P (Function.update x c θ) i c
 end D
 def D3 : Prop := ∀ (l n r s : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (F : Type) [Field F] (a : Fin n → Option F) (e : PruferGroup l → F)
     (q : Fin r → MarkedLineTower l a) (b : Fin s → Fin r) (X : FoxCrossedHom E e q b) (ι : F →+* ℂ_[l]) (p u : Fin r → F) (D : MarkedLineTower l a → MarkedLineTower l a),
@@ -55,11 +46,6 @@ def D3 : Prop := ∀ (l n r s : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) 
   (∃! μ, IsDlogEigenpartResidue X D m h x μ) ∧ ∀ μ, IsDlogEigenpartResidue X D m h x μ →
     (∀ c, some c ∉ Set.range a → ‖ι (μ c)‖ * ∏ j, ‖ι (u j * (c - p j))‖ ^ fr (x j) ≤ ((l : ℝ) ^ k)⁻¹) ∧
     ∀ i : ℕ, i ≤ sm x → ‖ι (μ.sum fun c v => v * c ^ i)‖ * ∏ j, ‖ι (u j)‖ ^ fr (x j) ≤ (l : ℝ) ^ m / (l : ℝ) ^ k
-def D5 : Prop := ∀ (l n r s : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (F : Type) [Field F] (a : Fin n → Option F) (e : PruferGroup l → F)
-    (q : Fin r → MarkedLineTower l a) (b : Fin s → Fin r) (X : FoxCrossedHom E e q b) (ι : F →+* ℂ_[l]) (p u : Fin r → F) (D : MarkedLineTower l a → MarkedLineTower l a),
-    IsTowerDerivationSetting X ι p u D → ∀ i m k, (∃ h, KummerCharacterEqFoxCoefficient X i m k h) ∧ ∀ h, KummerCharacterEqFoxCoefficient X i m k h → HasOrdersDivisibleOffCusps X m k h ∧
-  ∀ x μ c v, l ^ m • x = 0 → IsDlogEigenpartResidue X D m h x μ → x c = 0 → (X.W c).1.valuation (X.ρ x - cM l a v) < 1 →
-    ‖ι (v * μ (p c)) + X.d (X.γ c) x i‖ ≤ (l : ℝ) ^ m / (l : ℝ) ^ k
 def D6 : Prop := ∀ (l n r s : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (F : Type) [Field F] (a : Fin n → Option F) (e : PruferGroup l → F)
     (q : Fin r → MarkedLineTower l a) (b : Fin s → Fin r) (X : FoxCrossedHom E e q b) (ι : F →+* ℂ_[l]) (p u : Fin r → F) (D : MarkedLineTower l a → MarkedLineTower l a),
     IsTowerDerivationSetting X ι p u D → ∃ P, IsLimitOfCuspResidues X ι p D P

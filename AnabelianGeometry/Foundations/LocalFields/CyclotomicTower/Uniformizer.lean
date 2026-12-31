@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.SenTheory.SenOperatorFamily
-import AnabelianGeometry.Foundations.LocalFields.PadicEstimates.RelativeError
 namespace PadicSections.G.CyclotomicUniformizerNorm
 open PadicSections.G.SectionDatumSenTheory
 

@@ -63,26 +63,6 @@ def vcOver (V : VirtualCurveGroupData l) (e0 d : V.DD) (alp : (V.full d).D.E ≃
       (generatorClosedSubgroup (V.full d).D (some (Fin.cast (V.hr d).symm i))).map alp.toMulEquiv.toMonoidHom =
         (generatorClosedSubgroup (V.full e0).D (some (Fin.cast (V.hr e0).symm i))).map (MulAut.conj w).toMonoidHom
 
-def vcGOut (V : VirtualCurveGroupData l) (e0 : V.DD) : Prop :=
-  ∃ (E' : Type) (_ : Group E') (_ : TopologicalSpace E') (_ : IsTopologicalGroup E')
-    (_ : CompactSpace E') (_ : TotallyDisconnectedSpace E') (π' π'' : E' →* V.E)
-    (iF : (V.full e0).D.E ≃ₜ* π'.ker),
-    Continuous π' ∧ Function.Surjective π' ∧ Continuous π'' ∧
-    (∀ x : (V.full e0).D.E, π'' (iF x : E') = (V.mark e0 (sdPi _ x) : V.E)) ∧
-    (∀ y : E', (π' y)⁻¹ * π'' y ∈ V.F) ∧
-    (∀ g : DatumQuotientGroup (V.full e0).D, ∃ y : E', π' y = (V.mark e0 g : V.E) ∧ π'' y = (V.mark e0 g : V.E) ∧
-      ∀ x : (V.full e0).D.E, (iF ((V.full e0).rho g 0 x) : E') = y * (iF x : E') * y⁻¹) ∧
-    (∀ (y : E') (x y' : (V.full e0).D.E), ((iF y' : π'.ker) : E') = y * (iF x : E') * y⁻¹ →
-      ((V.mark e0 (sdPi _ y') : V.F) : V.E) =
-        π'' y * (V.mark e0 (sdPi _ x) : V.E) * (π'' y)⁻¹) ∧
-    (∀ (y : E') (o : Option (Fin (V.full e0).D.r)), ∃ f : (V.full e0).D.E,
-      ∀ x ∈ generatorClosedSubgroup (V.full e0).D o, ∃ x' ∈ generatorClosedSubgroup (V.full e0).D o,
-        y * (iF x : E') * y⁻¹ = (iF (f * x' * f⁻¹) : E')) ∧
-    ∀ d : V.DD, ∃ alp : (V.full d).D.E ≃ₜ* (V.full e0).D.E, vcOver V e0 d alp ∧
-      (generatorClosedSubgroup (V.full d).D none).map alp.toMulEquiv.toMonoidHom = generatorClosedSubgroup (V.full e0).D none ∧
-      ∃ e' : E', π' e' = V.dE d ∧ π'' e' = V.dE d ∧ ∀ x : (V.full e0).D.E,
-        (iF (alp ((V.full d).rho 1 1 (alp.symm x))) : E') = e' * (iF x : E') * e'⁻¹
-
 end G
 end PadicSections
 

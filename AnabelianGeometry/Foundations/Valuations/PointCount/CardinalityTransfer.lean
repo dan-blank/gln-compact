@@ -4,7 +4,7 @@ import AnabelianGeometry.Foundations.Curves.ConstantExtension.Lemmas
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.BaseChangeIsomorphism
 import AnabelianGeometry.Foundations.LFunctions.OrdinaryCharacters.PointsOfPlace
 import AnabelianGeometry.Foundations.Curves.PointsOverFiniteFields.ConstantExtensionLemmas
-import AnabelianGeometry.Foundations.Curves.PointsOverFiniteFields.ValueAtPoint
+import AnabelianGeometry.Foundations.FundamentalGroups.KummerCriterion.ValuationSubrings
 import AnabelianGeometry.Foundations.Curves.ConstantExtensionGenus.ValuationPullback
 
 noncomputable section
@@ -17,37 +17,6 @@ namespace G
 namespace PointFiberCount
 
 open KummerReductionSourceData ConstantBaseChange
-
-section push
-
-variable {kb F : Type} [Field kb] [Field F] [Algebra kb F] (s : B.ConstantPreservingAut₃ kb F)
-
-theorem push_mem_iter (V : B.HPlace kb F) (m : ℕ) (x : F) :
-    x ∈ ((B.HPlace.push s)^[m] V).1 ↔ (⇑s.σ.symm)^[m] x ∈ V.1 := by
-  induction m generalizing x with
-  | zero => rfl
-  | succ m ih =>
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply]
-    change s.σ.symm x ∈ ((B.HPlace.push s)^[m] V).1 ↔ _
-    exact ih _
-
-theorem fixed_iff (V : B.HPlace kb F) (m : ℕ) :
-    (B.HPlace.push s)^[m] V = V ↔ ∀ y : F, ((⇑s.σ)^[m] y ∈ V.1 ↔ y ∈ V.1) := by
-  have hl : Function.LeftInverse (⇑s.σ.symm)^[m] (⇑s.σ)^[m] :=
-    Function.LeftInverse.iterate (fun y => s.σ.symm_apply_apply y) m
-  have hr : Function.RightInverse (⇑s.σ.symm)^[m] (⇑s.σ)^[m] :=
-    Function.RightInverse.iterate (fun y => s.σ.apply_symm_apply y) m
-  constructor
-  · intro h y
-    have := push_mem_iter s V m ((⇑s.σ)^[m] y)
-    rw [h, hl y] at this
-    exact this
-  · intro h
-    apply Subtype.ext
-    ext x
-    rw [push_mem_iter, ← h, hr x]
-
-end push
 
 theorem pow_close {E : Type} [Field E] (V : ValuationSubring E) {x y : E} (hx : x ∈ V) (hy : y ∈ V)
     (h : V.valuation (x - y) < 1) (n : ℕ) (hn : 1 ≤ n) : V.valuation (x ^ n - y ^ n) < 1 := by

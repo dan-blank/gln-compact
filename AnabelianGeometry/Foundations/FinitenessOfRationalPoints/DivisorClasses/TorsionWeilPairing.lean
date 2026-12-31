@@ -7,10 +7,6 @@ universe u
 namespace PadicSections
 namespace B
 
-def PicZeroDivisible : Prop :=
-  ∀ (K F : Type u) [Field K] [IsAlgClosed K] [Field F] [Algebra K F], IsFunField K F →
-    ∀ n : ℕ, 1 ≤ n → ∀ x : PicardZero K F, ∃ y, n • y = x
-
 def WeilPairingPerfect : Prop :=
   ∀ (K F : Type u) [Field K] [IsAlgClosed K] [Field F] [Algebra K F], IsFunField K F →
     ∀ N : ℕ, 1 ≤ N → (N : K) ≠ 0 →

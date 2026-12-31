@@ -10,7 +10,6 @@ import AnabelianGeometry.Foundations.Curves.Curves.PoleOrders.AlgebraicOverRatio
 import AnabelianGeometry.Foundations.Curves.Curves.PoleOrders.RegularFunctionsConstant
 import AnabelianGeometry.Foundations.Curves.DegreeOnePlace.Uniformizer
 import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.ResidueDegreeOne
-import AnabelianGeometry.Foundations.CurvesGoodReduction.SurfaceGroup.ProPPresentation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.Theorems
 
 noncomputable section

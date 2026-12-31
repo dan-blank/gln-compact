@@ -1,5 +1,5 @@
 import AnabelianGeometry.Foundations.Assembly.KummerReduction.Reduction
-import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.ExistenceStatement
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.GeometricModel
 
 noncomputable section
 

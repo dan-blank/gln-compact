@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Families.CurveModels.PoleFunctions
+import AnabelianGeometry.Foundations.Families.DefinableFunctions.ValuesAtPlaces
+import AnabelianGeometry.Foundations.Families.DefinableFunctions.ClosureProperties
 
 noncomputable section
 

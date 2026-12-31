@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.PlacesAndDivisors.ValuationLemmas
+import AnabelianGeometry.Foundations.LFunctions.CharacterSums.HeckeCharacter
 import AnabelianGeometry.Foundations.Adeles.FunctionFieldIdeles.DivisorsAndWeilDifferentials
 
 noncomputable section
@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace FunctionsWithSameDivisor
 
-open PadicSections.B PadicSections.G.PrincipalDivisorValuation
+open PadicSections.B
 
 variable {ka K : Type} [Field ka] [Field K] [Algebra ka K]
 

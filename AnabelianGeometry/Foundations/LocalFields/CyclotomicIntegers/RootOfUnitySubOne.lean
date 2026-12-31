@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LocalFields.CyclotomicIntegers.LocalRing
+import AnabelianGeometry.Foundations.LocalFields.CyclotomicIntegers.NormOneUnits
 
 noncomputable section
 
@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace CyclotomicUniformizerCandidate
 
-open VirtualEigenvalueFunctions₂ CyclotomicIntegersNorm CyclotomicIntegersUnits CyclotomicIntegersLocal
+open VirtualEigenvalueFunctions₂ CyclotomicIntegersNorm CyclotomicIntegersUnits
 
 variable (l : ℕ) [Fact l.Prime]
 

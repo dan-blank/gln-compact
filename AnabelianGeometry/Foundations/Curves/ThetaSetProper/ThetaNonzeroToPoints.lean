@@ -1,6 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.NonspecialDivisorExpansions.LocalData
-import AnabelianGeometry.Foundations.Curves.ThetaSetProper.ThetaNonzero
+import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.FormsCartierOperator
 
 noncomputable section
 

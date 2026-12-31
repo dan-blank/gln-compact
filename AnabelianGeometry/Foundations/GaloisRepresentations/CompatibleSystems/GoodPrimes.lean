@@ -31,18 +31,6 @@ def HasBoundedForms (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (M : ℕ) (�
 
 variable (l : ℕ) [Fact l.Prime]
 
-def G2 : Prop := ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (j : Qb →+* PadicAlgCl l) (St 𝒜 : Finset (Ideal (𝓞 (Fx W)))) (M : ℕ)
-  (k : HilbertQuasimodularForms.T (Fx W) → ℕ) (y : Ideal (𝓞 (Fx W)) → Qb), TwoAdicTraceWeights.IsOpenContainingConjugations W → 2 ≤ Module.finrank ℚ (Fx W) → PrimeExponentGaloisCohomology.AreMaximalAwayFromPrime l W St → M ≠ 0 → RealQuadraticModularity.IsNarrowClassRepresentatives W 𝒜 →
-  SatisfiesHeckeRecursion l St y → HasBoundedForms W M 𝒜 k y →
-  ∃ (E : IntermediateField ℚ_[l] (PadicAlgCl l)) (_ : FiniteDimensional ℚ_[l] E) (r : W →* GL (Fin 2) E), Continuous r ∧
-    PrimeExponentGaloisCohomology.Lc l W ((algebraMap ℚ_[l] E).comp PadicInt.Coe.ringHom) St r ∧
-    (∃ g g' : W, (r ⁅g, g'⁆ : Matrix (Fin 2) (Fin 2) E).trace ≠ 2) ∧
-    ∀ (g : W) (u : ValuationSubring (HE.Cl ℚ)), IsFrobeniusAtValuationSubring W g.1 u → IsGoodPrimeAway l St (pu W u) →
-      (((r g : Matrix (Fin 2) (Fin 2) E).trace : E) : PadicAlgCl l) = j (y (pu W u))
-
-def EqOfAlmostAllPrimesEq {F ι : Type} [Field F] (y : ι → Ideal (𝓞 F) → Qb) : Prop :=
-  ∀ i i', {𝔭 : Ideal (𝓞 F) | 𝔭.IsMaximal ∧ y i 𝔭 ≠ y i' 𝔭}.Finite → y i = y i'
-
 end CompatibleSystemConstruction
 end G
 end PadicSections

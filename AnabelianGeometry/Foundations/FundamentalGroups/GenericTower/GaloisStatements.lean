@@ -48,23 +48,6 @@ def TowerTransitiveOnPlaces : Prop :=
     ∀ W W' : towerPlace k L A l S, W.1.comap (algebraMap L _) = W'.1.comap (algebraMap L _) →
       ∃ g : towerGaloisGroup₂ k L A l S, ∀ a, a ∈ W'.1 ↔ g.symm a ∈ W.1
 
-def TowerRelativeTransitive : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S S' : Set (HPlace k L)), twBase k L A l → S ⊆ S' →
-    ∀ W W' : towerPlace k L A l S',
-      (∀ (y : twT k L A l S) (y' : twT k L A l S'), (y' : A) = (y : A) → (y' ∈ W.1 ↔ y' ∈ W'.1)) →
-      ∃ g : towerGaloisGroup₂ k L A l S',
-        (∀ (y : twT k L A l S) (y' : twT k L A l S'), (y' : A) = (y : A) → g y' = y') ∧
-        ∀ a, a ∈ W'.1 ↔ g.symm a ∈ W.1
-
-def InertiaRestrictionSurjective : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S S' : Set (HPlace k L)), twBase k L A l → S ⊆ S' →
-    ∀ (W : towerPlace k L A l S) (W' : towerPlace k L A l S'),
-      (∀ (y : twT k L A l S) (y' : twT k L A l S'), (y' : A) = (y : A) → (y' ∈ W'.1 ↔ y ∈ W.1)) →
-      ∀ g ∈ twStab W, ∃ g' ∈ twStab W', ∀ (y : twT k L A l S) (y' : twT k L A l S'),
-        (y' : A) = (y : A) → ((g' y' : twT k L A l S') : A) = ((g y : twT k L A l S) : A)
-
 def CanonicalGeneratorExistsUnique : Prop :=
   ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
     (S : Set (HPlace k L)), twBase k L A l → ∀ z : ℕ → k, twRoots k l z →

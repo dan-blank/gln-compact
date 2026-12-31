@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.CoverAndWildPlace
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.GaloisModule.ContinuousDeckTransformation
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.TateModule
 import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.ReductionOfPlaces
 import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.RankOneStatements
 

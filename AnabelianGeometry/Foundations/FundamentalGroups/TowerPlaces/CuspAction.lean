@@ -30,25 +30,6 @@ def ptCuspA_act (g : towerGaloisGroup₂ k L A l S) (W : towerPlace k L A l S) :
 theorem ptCuspA_mem_act (g : towerGaloisGroup₂ k L A l S) (W : towerPlace k L A l S) (a : twT k L A l S) :
     a ∈ (ptCuspA_act g W).1 ↔ g.symm a ∈ W.1 := Iff.rfl
 
-theorem ptCuspA_stab_act (g σ : towerGaloisGroup₂ k L A l S) (W : towerPlace k L A l S) (h : σ ∈ twStab W) :
-    g * σ * g⁻¹ ∈ twStab (ptCuspA_act g W) := by
-  intro a
-  rw [ptCuspA_mem_act, ptCuspA_mem_act]
-  have e : g.symm ((g * σ * g⁻¹) a) = σ (g.symm a) := by
-    simp [AlgEquiv.mul_apply, AlgEquiv.aut_inv]
-  rw [e]
-  exact h (g.symm a)
-
-theorem ptCuspA_stab_act_inv (g τ : towerGaloisGroup₂ k L A l S) (W : towerPlace k L A l S)
-    (h : τ ∈ twStab (ptCuspA_act g W)) : g⁻¹ * τ * g ∈ twStab W := by
-  intro a
-  have h1 := h (g a)
-  rw [ptCuspA_mem_act, ptCuspA_mem_act] at h1
-  have e : (g⁻¹ * τ * g) a = g.symm (τ (g a)) := by
-    simp [AlgEquiv.mul_apply, AlgEquiv.aut_inv]
-  rw [e, h1]
-  simp
-
 def ptCuspA_res (N : Subgroup (towerGaloisGroup₂ k L A l S)) (W : towerPlace k L A l S) :
     ValuationSubring (towerLayerField N) :=
   W.1.comap (algebraMap (towerLayerField N) (twT k L A l S))

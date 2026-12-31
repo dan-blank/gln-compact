@@ -29,10 +29,6 @@ theorem tensorQuotient_uT_mul (hnu : nu * n = 1) : uT l (W := W) (M := M) nu * (
   unfold uT
   rw [← map_natCast (algebraMap ℤ_[l] (W ⊗[ℤ_[l]] M)) n, ← map_mul, hnu, map_one]
 
-theorem mem_iff (hz : zb ^ n = 1) (hζ : ζ ^ n = 1) (hn : 0 < n) (hnu : nu * n = 1) (x : W ⊗[ℤ_[l]] M) :
-    x ∈ Ideal.span {1 - E l te0 ζ zb n nu} ↔ E l te0 ζ zb n nu * x = 0 :=
-  PadicSections.G.IdempotentQuotientTorsionFree.mem_iff _ n _ (tensorQuotient_uT_mul l (W := W) (M := M) n nu hnu) (wT_pow_eq_one l te0 ζ zb n hz hζ hn) x
-
 theorem mk_w (hz : zb ^ n = 1) (hζ : ζ ^ n = 1) (hn : 0 < n) (hnu : nu * n = 1) :
     mkA l te0 ζ zb n nu (wT l te0 ζ zb n) = 1 :=
   PadicSections.G.IdempotentQuotientTorsionFree.w_one _ n _ (tensorQuotient_uT_mul l (W := W) (M := M) n nu hnu) (wT_pow_eq_one l te0 ζ zb n hz hζ hn)

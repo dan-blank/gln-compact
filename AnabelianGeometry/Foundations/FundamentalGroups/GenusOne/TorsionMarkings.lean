@@ -44,9 +44,6 @@ def IsLayerPlaceUnder {S : Set (HPlace k L)} (lam : towerGaloisGroup₂ k L A l 
     (W : towerPlace k L A l S) (V : HPlace k (kernelFixedField₂ lam)) : Prop :=
   V.1 = W.1.comap (IntermediateField.val (IntermediateField.fixedField lam.ker)).toRingHom
 
-def HasTameValue {S : Set (HPlace k L)} (W : towerPlace k L A l S) (ga : towerGaloisGroup₂ k L A l S) (ze : ℕ → k) : Prop :=
-  twRoots k l ze ∧ twCan ze W ga
-
 end Lay
 
 end GenusOneLevelSubgroup

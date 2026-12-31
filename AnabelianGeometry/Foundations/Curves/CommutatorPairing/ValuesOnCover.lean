@@ -38,12 +38,6 @@ theorem one (c : UnramifiedGaloisCover₂ k F F') (P' : HPlace k F') (a : F)
     rw [vlt c, map_inv₀, ha, inv_one] at h2
     exact absurd h2 (lt_irrefl _)
 
-theorem res_push (c : UnramifiedGaloisCover₂ k F F') (τ : F' ≃ₐ[F] F') (Q : HPlace k F') :
-    c.res (HPlace.push (ConstantPreservingAut₄ (k := k) τ) Q) = c.res Q := by
-  apply Subtype.ext
-  ext a
-  rw [← mem c, ← mem c, ClPerfFib_mem, AlgEquiv.commutes]
-
 theorem ord (c : UnramifiedGaloisCover₂ k F F') (P' : HPlace k F') (a : F) (t : F) (m : ℤ)
     (ht : IsUnif (c.res P') t) (ha : (c.res P').1.valuation a = (c.res P').1.valuation t ^ m) :
     P'.1.valuation (algebraMap F F' a) = P'.1.valuation (algebraMap F F' t) ^ m := by

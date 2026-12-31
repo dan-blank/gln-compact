@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.Statements.MarkedLines.PlaceReduction
 import AnabelianGeometry.Foundations.Curves.Ramification.Index
 import AnabelianGeometry.Foundations.Valuations.ResidueNorm.InertiaConjugation
-import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaTower.FrobeniusPower
 import AnabelianGeometry.Foundations.Curves.GoodReduction.Lemmas
 import AnabelianGeometry.Foundations.Valuations.TowerPlaces.ValuationExtension
 import AnabelianGeometry.Foundations.Heights.FunctionFields.OrderInExtension

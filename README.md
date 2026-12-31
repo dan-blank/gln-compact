@@ -14,11 +14,11 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 700,718 code lines fewer $`\color{green}{\text{(−4.3\%)}}`$ than in the original, and 34,894 theorems fewer $`\color{green}{\text{(−2.9\%)}}`$. Worked on: 8 of 15 folders.
+So far 921,868 code lines fewer $`\color{green}{\text{(−5.6\%)}}`$ than in the original, and 44,766 theorems fewer $`\color{green}{\text{(−3.7\%)}}`$. Worked on: 8 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 15,668,891 $`\color{green}{\text{(−4.3\%)}}`$ | 1,199,619 | 1,164,725 $`\color{green}{\text{(−2.9\%)}}`$ |
+| **All** | 16,369,609 | 15,447,741 $`\color{green}{\text{(−5.6\%)}}`$ | 1,199,619 | 1,154,853 $`\color{green}{\text{(−3.7\%)}}`$ |
 | [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 482,915 $`\color{green}{\text{(−21.5\%)}}`$ | 45,644 | 39,075 $`\color{green}{\text{(−14.4\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[NumberFields](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields) | 378,702 | 246,402 $`\color{green}{\text{(−34.9\%)}}`$ | 20,000 | 13,431 $`\color{green}{\text{(−32.8\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaHeights](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields/ThetaHeights)&nbsp;✓ | 88,421 | 33,899 $`\color{green}{\text{(−61.7\%)}}`$ | 4,196 | 1,655 $`\color{green}{\text{(−60.6\%)}}`$ |
@@ -33,8 +33,8 @@ So far 700,718 code lines fewer $`\color{green}{\text{(−4.3\%)}}`$ than in the
 | [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 816,622 $`\color{green}{\text{(−7.3\%)}}`$ | 49,292 | 43,768 $`\color{green}{\text{(−11.2\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes)&nbsp;✓ | 736,644 | 672,354 $`\color{green}{\text{(−8.7\%)}}`$ | 41,493 | 35,969 $`\color{green}{\text{(−13.3\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 144,268 | same | 7,799 | same |
-| [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 3,385,594 $`\color{green}{\text{(−11.4\%)}}`$ | 207,082 | 187,997 $`\color{green}{\text{(−9.2\%)}}`$ |
-| &nbsp;&nbsp;└&nbsp;[Foundations](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/Foundations) | 1,196,703 | 767,614 $`\color{green}{\text{(−35.9\%)}}`$ | 55,659 | 37,350 $`\color{green}{\text{(−32.9\%)}}`$ |
+| [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 3,164,444 $`\color{green}{\text{(−17.2\%)}}`$ | 207,082 | 178,125 $`\color{green}{\text{(−14.0\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;[Foundations](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/Foundations) | 1,196,703 | 546,464 $`\color{green}{\text{(−54.3\%)}}`$ | 55,659 | 27,478 $`\color{green}{\text{(−50.6\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[HilbertianFields](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/HilbertianFields)&nbsp;✓ | 6,364 | 2,735 $`\color{green}{\text{(−57.0\%)}}`$ | 430 | 164 $`\color{green}{\text{(−61.9\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 2,619,676 | 2,615,245 $`\color{green}{\text{(−0.2\%)}}`$ | 150,993 | 150,483 $`\color{green}{\text{(−0.3\%)}}`$ |
 | [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 2,528,570 $`\color{green}{\text{(−0.02\%)}}`$ | 185,133 | 185,072 $`\color{green}{\text{(−0.03\%)}}`$ |
@@ -63,7 +63,7 @@ So far 700,718 code lines fewer $`\color{green}{\text{(−4.3\%)}}`$ than in the
 
 </details>
 
-Code lines: without blank lines (1,749,926, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,718,770, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
@@ -119,6 +119,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-30 | `simp only`, 176 calls (AnabelianGeometry/HilbertianFields) | 3,822,739 → 3,822,822 $`\color{orange}{\text{(+0.002\%)}}`$ | 207,082 |
 | 2026-12-30 | unused, 1,211 declarations | 3,822,822 → 3,814,993 $`\color{green}{\text{(−0.2\%)}}`$ | 207,082 → 206,319 $`\color{green}{\text{(−0.4\%)}}`$ |
 | 2026-12-31 | unused, 31,280 declarations (AnabelianGeometry/Foundations) | 3,814,993 → 3,385,594 $`\color{green}{\text{(−11.3\%)}}`$ | 206,319 → 187,997 $`\color{green}{\text{(−8.9\%)}}`$ |
+| 2026-12-31 | unused, 14,443 declarations (AnabelianGeometry/Foundations) | 3,385,594 → 3,164,444 $`\color{green}{\text{(−6.5\%)}}`$ | 187,997 → 178,125 $`\color{green}{\text{(−5.3\%)}}`$ |
 
 **[AnabelianGeometry/Foundations](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/Foundations)**
 
@@ -126,6 +127,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 |:--|:--|:--|:--|
 | 2026-12-30 | unused, 1,211 declarations (AnabelianGeometry) | 1,196,703 → 1,196,693 $`\color{green}{\text{(−0.001\%)}}`$ | 55,659 → 55,656 $`\color{green}{\text{(−0.01\%)}}`$ |
 | 2026-12-31 | unused, 31,280 declarations | 1,196,693 → 767,614 $`\color{green}{\text{(−35.9\%)}}`$ | 55,656 → 37,350 $`\color{green}{\text{(−32.9\%)}}`$ |
+| 2026-12-31 | unused, 14,443 declarations | 767,614 → 546,464 $`\color{green}{\text{(−28.8\%)}}`$ | 37,350 → 27,478 $`\color{green}{\text{(−26.4\%)}}`$ |
 
 **[AnabelianGeometry/HilbertianFields](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/HilbertianFields)**
 

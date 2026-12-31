@@ -11,18 +11,6 @@ open Polynomial KummerReductionSourceData TruncatedWittModel StableImageTrace Wi
 
 variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k]
 
-def tQ (om : TeichmullerMapData k p) (Q : ℕ) (x : AlgebraicClosure k) : ConstructionWittRing om Q :=
-  if h : om.om x ∈ TeichmullerWittSubring k om Q then ⟨_, h⟩ else 0
-
-def mu (om : TeichmullerMapData k p) (q n κ : ℕ) : Finset (WittLevelRing om (q ^ (2 * n)) κ) :=
-  (nthRoots (q ^ n - 1) (1 : AlgebraicClosure k)).toFinset.image
-    (fun x => Ideal.Quotient.mk _ (tQ om (q ^ (2 * n)) x))
-
-def bw {om : TeichmullerMapData k p} {q : ℕ} [NeZero q] {Fs : Finset k} {Fb : Polynomial (Polynomial k)}
-    {I : Type} [Fintype I] (hP : I → MvPolynomial (Fin 3) k) (hf : Facts om q Fs Fb) (κ : ℕ)
-    (w : List (I → Fin q)) : LevelAdjoinRootRing om q κ Fs Fb :=
-  ∏ i, (GeoOf om hP hf).H κ i ^ ModelConstruction.xw w i
-
 def Base : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p] (om : TeichmullerMapData k p),
     IsAdditiveModMaximalIdeal om → ∀ (q : ℕ) [NeZero q], q = Nat.card k → ∀ (n κ f : ℕ) (Fs : Finset k), 1 ≤ n → 1 ≤ κ →

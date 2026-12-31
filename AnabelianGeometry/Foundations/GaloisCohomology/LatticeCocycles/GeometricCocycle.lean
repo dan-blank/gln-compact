@@ -9,7 +9,7 @@ namespace G
 namespace AffineCurveCorrespondences
 namespace GeometricLatticeCocycle
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums Classical
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots Classical
 
 variable {K : Type} [Field K] {p l : ℕ} [Fact p.Prime] [Fact l.Prime] [CharP K p] {X : Cv K} {L : Type} [Field L]
   [Algebra (kF (K := K) p) L] [Algebra L (HE.Cl K)] {S : Set (HPlace (kF (K := K) p) L)}

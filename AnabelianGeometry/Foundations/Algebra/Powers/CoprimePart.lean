@@ -15,10 +15,6 @@ open AffineCurveCorrespondences
 
 variable {K : Type} [Field K]
 
-theorem comap_top (F : IntermediateField K (HE.Cl K)) :
-    (⊤ : ValuationSubring (HE.Cl K)).comap (algebraMap F (HE.Cl K)) = ⊤ := by
-  ext x; simp
-
 theorem comap_ne_top (F : IntermediateField K (HE.Cl K)) (w : ValuationSubring (HE.Cl K)) (hw : w ≠ ⊤) :
     w.comap (algebraMap F (HE.Cl K)) ≠ ⊤ := by
   have : Algebra.IsIntegral K (HE.Cl K) := inferInstance
@@ -67,12 +63,6 @@ theorem fr_conj (p : ℕ) (σ : HE.GK K) {g : HE.GK K} {w : ValuationSubring (HE
   · rw [val_act, map_sub, map_pow, AlgEquiv.mul_apply, AlgEquiv.mul_apply, ← AlgEquiv.mul_apply σ⁻¹ σ, inv_mul_cancel,
       AlgEquiv.one_apply]
     exact hg.2.2 _ ha
-
-theorem pow_fix (m : ℕ) {k : Type} [Monoid k] (c : k) (hc : c ^ m = 1) (n : ℕ) (hn : n ≡ 1 [MOD m]) :
-    c ^ n = c := by
-  have key : ∀ t, c ^ t = c ^ (t % m) := fun t => by
-    conv_lhs => rw [← Nat.div_add_mod t m, pow_add, pow_mul, hc, one_pow, one_mul]
-  rw [key n, hn, ← key 1, pow_one]
 
 end ComapCoprimePartFixed
 end G

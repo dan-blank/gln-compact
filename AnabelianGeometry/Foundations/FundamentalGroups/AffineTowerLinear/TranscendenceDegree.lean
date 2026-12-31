@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.MainTheorem.FunctionFieldStatement
-import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.AlgebraicIndependence
 
 noncomputable section
 

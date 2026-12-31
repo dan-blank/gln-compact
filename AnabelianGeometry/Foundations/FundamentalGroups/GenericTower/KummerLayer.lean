@@ -36,24 +36,6 @@ def LayerTowerEqTower : Prop :=
       letI := layerAmbientAlgebra H
       ∀ y : A, y ∈ twT k (towerLayerField H) A l (layerPlaces₂ H) ↔ y ∈ twT k L A l S
 
-def FrobeniusOnCanonicalGenerator : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S : Set (HPlace k L)), twBase k L A l → ∀ z : ℕ → k, twRoots k l z →
-    ∀ (Q : ℕ) (ph : twT k L A l S ≃+* twT k L A l S),
-      (∀ y : L, ∃ y' : L, ph (algebraMap L _ y) = algebraMap L _ y') →
-      (∀ y : L, ∃ y' : L, ph.symm (algebraMap L _ y) = algebraMap L _ y') →
-      (∀ a : ℕ, ph (algebraMap L _ (algebraMap k L (z a))) =
-        algebraMap L _ (algebraMap k L (z a)) ^ Q) →
-      ∀ (W : towerPlace k L A l S), W.1.comap ph.toRingHom = W.1 →
-      ∀ si g, twCan z W si → twIsConj ph si g → g = si ^ Q
-
-def InertiaGroupsSeparated : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S : Set (HPlace k L)), twTowHyp k L A l S →
-    (∀ W : towerPlace k L A l S, twOverSet k L S _ W.1 → twStab W ≠ ⊥) ∧
-    ∀ W W' : towerPlace k L A l S, twOverSet k L S _ W.1 → twOverSet k L S _ W'.1 → W ≠ W' →
-      twStab W ⊓ twStab W' = ⊥
-
 def CanonicalGeneratorConj : Prop :=
   ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
     (S : Set (HPlace k L)), twBase k L A l → ∀ z : ℕ → k, twRoots k l z →

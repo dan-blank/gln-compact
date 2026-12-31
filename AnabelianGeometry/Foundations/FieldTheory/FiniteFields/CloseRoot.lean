@@ -58,39 +58,6 @@ theorem val_le (w : ValuationSubring Ω) {c : Ω} {n : ℕ} (hn : 1 ≤ n) (hc :
   · rw [h0, map_zero]; exact zero_le
   · rw [val_one p w hn hc h0]
 
-theorem close_root [IsAlgClosed Ω] (w : ValuationSubring Ω) {y : Ω} (hy : y ∈ w) {n : ℕ}
-    (hn : 1 ≤ n) (h : w.valuation (y ^ p ^ n - y) < 1) :
-    ∃ c : Ω, c ^ p ^ n = c ∧ w.valuation (y - c) < 1 := by
-  have hpn : 2 ≤ p ^ n := by
-    calc 2 ≤ p := hp.out.two_le
-      _ = p ^ 1 := (pow_one p).symm
-      _ ≤ p ^ n := Nat.pow_le_pow_right hp.out.pos hn
-  set P : Polynomial Ω := X ^ p ^ n - X with hP
-  have hmon : P.Monic := by
-    apply monic_X_pow_sub
-    rw [degree_X]; exact_mod_cast (by omega : 1 < p ^ n)
-  have hev := (IsAlgClosed.splits P).eval_eq_prod_roots_of_monic hmon y
-  have hev' : P.eval y = y ^ p ^ n - y := by simp [hP]
-  by_contra hne
-  push_neg at hne
-  have hall : ∀ r ∈ P.roots, w.valuation (y - r) = 1 := by
-    intro r hr
-    have hr' : r ^ p ^ n = r := by
-      have := (mem_roots hmon.ne_zero).1 hr
-      simp [hP, IsRoot, sub_eq_zero] at this
-      exact this
-    refine le_antisymm ?_ (hne r hr')
-    refine le_trans (Valuation.map_sub _ _ _) (max_le ?_ (val_le p w hn hr'))
-    exact (w.valuation_le_one_iff y).2 hy
-  have h1 : w.valuation (P.eval y) = 1 := by
-    rw [hev, map_multiset_prod, Multiset.map_map]
-    apply Multiset.prod_eq_one
-    intro x hx
-    obtain ⟨r, hr, rfl⟩ := Multiset.mem_map.1 hx
-    exact hall r hr
-  rw [hev'] at h1
-  rw [h1] at h; exact lt_irrefl _ h
-
 end CloseRootValuation
 end G
 end PadicSections

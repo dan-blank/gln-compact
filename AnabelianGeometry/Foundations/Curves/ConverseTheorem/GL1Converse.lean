@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ConverseTheorem.SUnits
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
 import AnabelianGeometry.Foundations.GaloisRepresentations.Unipotence.InertiaFrobenius
 import AnabelianGeometry.Foundations.FundamentalGroups.AdditiveRelation.InfiniteConstants

@@ -16,10 +16,6 @@ theorem inert_iff (g : HE.GK C) (w : ValuationSubring (HE.Cl C)) :
     HE.InertAt g w ↔ Acts g w 1 := by
   simp only [HE.InertAt, Acts, pow_one]
 
-theorem frob_iff (g : HE.GK C) (w : ValuationSubring (HE.Cl C)) :
-    HE.FrobAt g w ↔ Acts g w (Nat.card (IsLocalRing.ResidueField (HE.below w))) := by
-  simp only [HE.FrobAt, Acts]
-
 theorem acts_pow {g : HE.GK C} {w : ValuationSubring (HE.Cl C)} {e : ℕ} (hg : Acts g w e) (k : ℕ) :
     Acts (g ^ k : HE.GK C) w (e ^ k) := by
   rw [AlgEquiv.coe_pow]; exact iter hg k
@@ -38,18 +34,6 @@ theorem inert_of {F g : HE.GK C} {w : ValuationSubring (HE.Cl C)} {e : ℕ} (hF 
     rw [hgi] at h2
     have h3 := (lt_iff w ha (pow_mem hb e)).1 h2
     rw [pow_one, AlgEquiv.mul_apply, lt_iff w ((hF.1 _).2 hb) ha, h1, h3]
-
-theorem res_pow_id (g : HE.GK C) (w : ValuationSubring (HE.Cl C)) (e : ℕ) (hg : Acts g w e) :
-    ∀ y : IsLocalRing.ResidueField (HE.below w), y ^ e = y := by
-  intro y
-  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
-  have h1 := hg.2 (algebraMap C (HE.Cl C) x) x.2
-  rw [AlgEquiv.commutes] at h1
-  have h2 : (HE.below w).valuation ((x : C) - (x : C) ^ e) < 1 := by
-    change (w.comap (algebraMap C (HE.Cl C))).valuation _ < 1
-    rw [comap_valuation_lt_one_iff_map]; simpa using h1
-  rw [lt_iff (HE.below w) x.2 (pow_mem x.2 e), res_pow] at h2
-  exact h2.symm
 
 theorem res_finite (p d : ℕ) (hp : p.Prime) (hd : 1 ≤ d) {κ : Type} [Field κ]
     (h : ∀ y : κ, y ^ (p ^ d) = y) : Finite κ := by

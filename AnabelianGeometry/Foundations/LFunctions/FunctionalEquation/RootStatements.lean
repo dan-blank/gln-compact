@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.HeckeStatements
-import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.DivisorFunction
 
 noncomputable section
 

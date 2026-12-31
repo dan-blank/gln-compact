@@ -23,10 +23,6 @@ def ev (j : Fk →+* C.F) (V : C.CurvePlace₂) (hF : B.IsFunField Ω C.F) (hΩ 
   map_add' f g := by simp only [map_add]; exact C.placeValue_add₂ hF hΩ V (hV f) (hV g)
   commutes' c := by simp only [hj]; exact C.placeValue_algebraMap₂ hF hΩ V _
 
-theorem ev_apply (j : Fk →+* C.F) (V : C.CurvePlace₂) (hF : B.IsFunField Ω C.F) (hΩ : IsAlgClosed Ω)
-    (hj : ∀ c : k, j (algebraMap k Fk c) = algebraMap Ω C.F (algebraMap k Ω c))
-    (hV : ∀ f, j f ∈ V.1) (f : Fk) : ev C j V hF hΩ hj hV f = C.vl V (j f) := rfl
-
 theorem mem_of_not_pt {L0 : IntermediateField K Ω} {g : ℕ} (j : Fk →+* C.F) (e : HPlace k Fk → C.CurvePlace₂)
     (hL : CarriesFunctionFieldToCurve C L0 g j e) (Q : C.CurvePlace₂) (hQ : ¬ C.IsRationalPointOver L0 Q) (f : Fk) : j f ∈ Q.1 := by
   by_contra hf

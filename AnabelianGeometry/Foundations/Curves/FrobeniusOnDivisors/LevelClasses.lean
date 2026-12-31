@@ -1,10 +1,9 @@
-import AnabelianGeometry.Foundations.Curves.Divisors.ValueAtRationalPlace
 import AnabelianGeometry.Foundations.Curves.WeilDifferentials.ValueMultiplicative
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.GenericPointFrame
 import AnabelianGeometry.Foundations.Curves.BaseChange.Part01
 import AnabelianGeometry.Foundations.Curves.DivisorFiniteness.EffectiveDivisorsAndClasses
 import AnabelianGeometry.Foundations.Curves.FrobeniusOnDivisors.PreservesPrincipal
-import AnabelianGeometry.Foundations.Curves.PoleNumbers.PoleOrderDivisors
+import AnabelianGeometry.Foundations.Families.DefinableFunctions.ValuesAtPlaces
+import AnabelianGeometry.Foundations.Families.DefinableFunctions.ClosureProperties
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.DegreeInvariance
 
 noncomputable section

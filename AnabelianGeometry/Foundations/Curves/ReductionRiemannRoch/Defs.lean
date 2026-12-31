@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Valuations.GaussValuation.ReductionDefs
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DegreeZeroClasses
 
 noncomputable section
 

@@ -80,27 +80,10 @@ theorem to_unique (s : Sp Ω) {x y y' : Ω} (h1 : s.SpecializesTo₂ x y) (h2 : 
   obtain ⟨hx', rfl⟩ := h2
   rfl
 
-theorem to_inv (s : Sp Ω) {x y : Ω} (h : s.SpecializesTo₂ x y) (hy : y ≠ 0) : s.SpecializesTo₂ x⁻¹ y⁻¹ := by
-  obtain ⟨hx, rfl⟩ := h
-  have hu := unit_of_rho_ne s hx hy
-  have hx0 : x ≠ 0 := by
-    intro h0
-    subst h0
-    apply hy
-    have e : (⟨0, hx⟩ : s.w) = 0 := rfl
-    rw [e, map_zero]
-  have hxi := inv_mem_of_unit s.w hx hu
-  exact ⟨hxi, rho_inv s hx hxi hx0⟩
-
 theorem to_mul (s : Sp Ω) {a b a' b' : Ω} (h1 : s.SpecializesTo₂ a b) (h2 : s.SpecializesTo₂ a' b') : s.SpecializesTo₂ (a * a') (b * b') := by
   obtain ⟨ha, rfl⟩ := h1
   obtain ⟨ha', rfl⟩ := h2
   exact ⟨mul_mem ha ha', by rw [← map_mul]; rfl⟩
-
-theorem to_div (s : Sp Ω) {a b a' b' : Ω} (h1 : s.SpecializesTo₂ a b) (h2 : s.SpecializesTo₂ a' b') (hb : b' ≠ 0) :
-    s.SpecializesTo₂ (a / a') (b / b') := by
-  rw [div_eq_mul_inv, div_eq_mul_inv]
-  exact to_mul s h1 (to_inv s h2 hb)
 
 end SpecializationComposition
 

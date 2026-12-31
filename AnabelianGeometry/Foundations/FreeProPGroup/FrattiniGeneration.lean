@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.FreeProPGroup.FreenessFromTree
+import AnabelianGeometry.Foundations.FilteredGroupCocycles.ProPPresentation
 
 namespace PadicSections
 namespace U

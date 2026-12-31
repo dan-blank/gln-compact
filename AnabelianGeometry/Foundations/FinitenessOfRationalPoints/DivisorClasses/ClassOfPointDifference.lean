@@ -1,5 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.AutomorphismAction
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.GaloisModule.ContinuousDeckTransformation
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.TateModule
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.PicardTorsion
+import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.PlaceReductionStatements
 
 open Matrix
 

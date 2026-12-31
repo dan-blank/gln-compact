@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Valuations.FrobeniusExistence.Statement
 import AnabelianGeometry.Foundations.Valuations.FrobeniusExistence.AlgebraicClosure
 import AnabelianGeometry.Foundations.Valuations.ResidueFieldFinite.Main
 
@@ -61,23 +60,6 @@ theorem finite_residueField_below {ka K : Type} [Field ka] [Finite ka] [Field K]
   have e1 := Classical.choose_spec (Ideal.Quotient.mk_surjective r1)
   have e2 := Classical.choose_spec (Ideal.Quotient.mk_surjective r2)
   exact e1.symm.trans ((hf _ _ h).trans e2)
-
-theorem frobeniusExistsAtValuationRing_holds : FrobeniusExistsAtValuationRing := by
-  intro p ka K _ _ _ _ _ hK hp s hs
-  haveI := finite_residueField_below hK s hs
-  set R := IsLocalRing.ResidueField (HE.below s)
-  haveI : Fact p.Prime := ⟨hp⟩
-  have hpK : (p : K) = 0 := by
-    rw [← map_natCast (algebraMap ka K), CharP.cast_eq_zero, map_zero]
-  have hpA : (p : HE.below s) = 0 := Subtype.ext (by simpa using hpK)
-  haveI : CharP R p := (CharP.charP_iff_prime_eq_zero hp).2 (by
-    rw [← map_natCast (IsLocalRing.residue (HE.below s)), hpA, map_zero])
-  letI : Fintype R := Fintype.ofFinite R
-  obtain ⟨d, -, hd⟩ := FiniteField.card R p
-  obtain ⟨g, hstab, hfr⟩ := exists_frobenius_algClosure_pow_card s 1
-  refine ⟨g, d, d.pos, hstab, fun a ha => ?_⟩
-  have h := hfr a ha
-  rwa [pow_one, Nat.card_eq_fintype_card, hd] at h
 
 end G
 end PadicSections

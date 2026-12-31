@@ -55,21 +55,6 @@ def FiniteOrbitSubfield (s : GK K) : Subfield (Cl K) where
 
 variable {p : ℕ} (E : IntermediateField K (Cl K)) [FiniteDimensional K E]
 
-theorem exists_pow_apply_eq_of_mem_constantExtensionField (s : GK K) (hs : s ∈ E.fixingSubgroup) (d : ℕ)
-    (hd : ∀ y ∈ kSet (K := K) p, s y = y ^ (p ^ d)) {x : Cl K} (hx : x ∈ ConstantExtensionByBasis p E) :
-    ∃ N, 1 ≤ N ∧ (s ^ N) x = x := by
-  have : ConstantExtensionByBasis p E ≤ FiniteOrbitSubfield s := by
-    refine Subfield.closure_le.2 ?_
-    rintro y ((⟨a, rfl⟩ | hy) | hy)
-    · exact ⟨1, le_rfl, by simp⟩
-    · have : ClosureConstantField (K := K) p ≤ FiniteOrbitSubfield s :=
-        Subfield.closure_le.2 fun z hz => exists_pow_apply_eq_of_mem_kSet s d hd hz
-      exact this hy
-    · exact ⟨1, le_rfl, by
-        rw [pow_one]; exact (IntermediateField.mem_fixingSubgroup_iff E s).1 hs y
-          (finiteExtensionBasisImage_sub E hy)⟩
-  exact this hx
-
 end G
 end PadicSections
 

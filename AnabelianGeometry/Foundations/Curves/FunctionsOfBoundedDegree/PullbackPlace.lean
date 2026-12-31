@@ -1,5 +1,12 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FunctionsOfBoundedDegree.DegreeZeroDivisors
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.MovingLemma
+import AnabelianGeometry.Foundations.Curves.KummerPlaces.ConstantResidues
+import AnabelianGeometry.Foundations.Valuations.FundamentalIdentity.PlaceBelow
+import AnabelianGeometry.Foundations.ClassFieldTheory.HeckeCharacterBound.DegreeOneResidues
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.AlgebraicallyClosed
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.PrincipalDegreeZero
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.FieldTransport.Places
 
 noncomputable section
 
@@ -25,18 +32,6 @@ theorem const_of (hL0 : Module.finrank k (LSp (0 : HDiv k L)) = 1) (h : L)
   have := congrArg Subtype.val hc
   simp only [SetLike.val_smul] at this
   rw [← this, Algebra.algebraMap_eq_smul_one]
-
-theorem fix_top (a : L ≃ₐ[k] L) (f : L) (hf : a f = f) (hgen : IntermediateField.adjoin k {f} = ⊤) :
-    a = 1 := by
-  have hle : IntermediateField.adjoin k {f} ≤ IntermediateField.fixedField (Subgroup.zpowers a) := by
-    rw [IntermediateField.adjoin_simple_le_iff, IntermediateField.mem_fixedField_iff]
-    intro x hx
-    have hs : Subgroup.zpowers a ≤ MulAction.stabilizer (L ≃ₐ[k] L) f :=
-      Subgroup.zpowers_le.2 (MulAction.mem_stabilizer_iff.2 hf)
-    exact MulAction.mem_stabilizer_iff.1 (hs hx)
-  ext x
-  have hx : x ∈ IntermediateField.adjoin k {f} := by rw [hgen]; trivial
-  exact (IntermediateField.mem_fixedField_iff _ _).1 (hle hx) a (Subgroup.mem_zpowers a)
 
 end PlacePullbackByAutomorphism
 end G

@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.LFunctions.RootDuality.CommonExponent
 import AnabelianGeometry.Foundations.LFunctions.RootDuality.UnitPower
-import AnabelianGeometry.Foundations.LFunctions.Poles.Pole
 import AnabelianGeometry.Foundations.GaloisRepresentations.DeterminantSquareRoot.NormOfPrime
 import AnabelianGeometry.Foundations.LFunctions.GeometricTower.Defs
 import AnabelianGeometry.Foundations.ClassFieldTheory.TameDescent.TransportStatements

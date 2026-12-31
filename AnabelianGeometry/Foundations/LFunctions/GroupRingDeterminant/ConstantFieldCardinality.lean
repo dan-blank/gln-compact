@@ -9,49 +9,6 @@ noncomputable section
 open Classical
 namespace PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.ConstantFieldCardinality
 open HE FoxDerivatives
-theorem free {l : ℕ} [Fact l.Prime] {G Γ : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
-    [Group Γ] [TopologicalSpace Γ] [CompactSpace Γ] (j : Γ →* G) (hj : Topology.IsEmbedding j) (N : Subgroup G) [N.Normal] (hN : IsClosed (N : Set G))
-    (hl : N ≤ j.range) (I : Set G) (hI : I ⊆ N) (hc : ∀ g ∈ I, ∀ h, h * g * h⁻¹ ∈ I)
-    (hU : ∀ U : OpenNormalSubgroup G, (∀ g ∈ I, g ∈ U) → IsPGroup l (j.range.map (QuotientGroup.mk' U.toSubgroup)) → N ≤ U.toSubgroup)
-    (F) (hF : GroupRingUnramifiedFrobenius.Fre l (j.range.map (QuotientGroup.mk' N)) F) : ∃ (r : ℕ) (x : Fin r → Γ), FrI l (j ⁻¹' I) x := by
-  obtain ⟨hn, -, -, -, ⟨r, x, hx⟩, -⟩ := hF
-  have hn' : j.range.Normal := by
-    rw [← Subgroup.comap_map_eq_self (f := QuotientGroup.mk' N) (H := j.range) (by rwa [QuotientGroup.ker_mk'])]; exact hn.comap _
-  let q : Γ →* j.range.map (QuotientGroup.mk' N) := ((QuotientGroup.mk' N).comp j).codRestrict _ fun g => ⟨_, ⟨g, rfl⟩, rfl⟩
-  have hq : Function.Surjective q := by rintro ⟨_, _, ⟨g, rfl⟩, rfl⟩; exact ⟨g, rfl⟩
-  have qc : Continuous q := (QuotientGroup.continuous_mk.comp hj.continuous).subtype_mk _
-  have qq : Topology.IsQuotientMap q := qc.isClosedMap.isQuotientMap qc hq
-  have qk : ∀ g, q g = 1 ↔ j g ∈ N := fun g => Subtype.ext_iff.trans (QuotientGroup.eq_one_iff _)
-  choose s hs using id hq
-  refine ⟨r, fun i => s (x i), fun Q _ _ hQ y => ?_⟩
-  obtain ⟨f, ⟨f1, f2⟩, f3⟩ := hx Q hQ y
-  refine ⟨f.comp q, ⟨f1.preimage qc, fun g hg => by simp [(qk g).2 (hI hg)], fun i => by simp [hs, f2]⟩, ?_⟩
-  rintro f' ⟨g1, g2, g3⟩
-  have hk : q.ker ≤ f'.ker := by
-    obtain ⟨t, ht, e⟩ := hj.isOpen_iff.1 g1
-    obtain ⟨V, hV⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one ht (by
-      have : (1 : Γ) ∈ j ⁻¹' t := e ▸ f'.ker.one_mem
-      simpa using this)
-    let U : OpenNormalSubgroup G := ⟨⟨(f'.ker.map j).normalCore ⊔ V.toSubgroup, Subgroup.isOpen_mono le_sup_right V.isOpen⟩, inferInstance⟩
-    have := hU U (fun g hg => Subgroup.mem_sup_left fun b => ?_) ?_
-    · intro g hg
-      obtain ⟨a, ha, v, hv, e2⟩ := Subgroup.mem_sup_of_normal_right.1 (this ((qk g).1 hg))
-      obtain ⟨a, ha', rfl⟩ := Subgroup.normalCore_le _ ha
-      have : a⁻¹ * g ∈ j ⁻¹' t := hV (by rw [map_mul, ← e2, map_inv, inv_mul_cancel_left]; exact hv)
-      rw [e] at this
-      simpa using f'.ker.mul_mem ha' this
-    · obtain ⟨a, ha⟩ := hl (hI (hc g hg b))
-      exact ⟨a, g2 a (by rw [Set.mem_preimage, ha]; exact hc g hg b), ha⟩
-    · rintro ⟨_, g, hg, rfl⟩
-      obtain ⟨k, hk⟩ := hQ.exists_card_eq
-      refine ⟨k, Subtype.ext ((QuotientGroup.eq_one_iff (g ^ l ^ k)).2 (Subgroup.mem_sup_left fun b => ?_))⟩
-      obtain ⟨a, ha⟩ := hn'.conj_mem g hg b
-      exact ⟨a ^ l ^ k, by show f' _ = 1; rw [map_pow, ← hk, pow_card_eq_one'], by rw [map_pow, ha, conj_pow]⟩
-  have e := q.liftOfRightInverse_comp s hs ⟨f', hk⟩
-  generalize q.liftOfRightInverse s hs ⟨f', hk⟩ = f'' at e
-  simp only at e
-  subst e
-  rw [f3 f'' ⟨qq.isOpen_preimage.1 g1, fun i => by simpa [hs] using g3 i⟩]
 variable {K : Type} [Field K]
 theorem below_act_eq₂ (g : GK K) (s : ClosureValuationSubring K) : below (act g s) = below s := by
   ext a; simp [below, act]

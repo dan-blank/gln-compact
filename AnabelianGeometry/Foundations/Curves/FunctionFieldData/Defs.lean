@@ -43,8 +43,6 @@ def pA : Ideal X.A := Ideal.span {algebraMap X.Wk X.A X.pk}
 def yD : X.K := X.red X.Dt.y * X.red ((X.D0.map (algebraMap X.Wk X.A)).eval X.Dt.y)
 def hb (i : Fin X.t) : X.K := X.red (X.h i)
 def H (i : Fin X.t) : X.A := (X.h i : X.A) ^ (X.q ^ (X.κ - 1))
-def hpow (x : Fin X.t → ℕ) : X.K := ∏ i, X.hb i ^ x i
-
 def IsFrobeniusLevelData : Prop :=
   1 ≤ X.κ ∧ IsLocalRing.maximalIdeal X.Wk = Ideal.span {X.pk} ∧ X.pk ^ X.κ = 0 ∧ Finite X.k ∧
   CharP X.k X.p ∧ X.p.Prime ∧
@@ -64,21 +62,8 @@ def IsFrobeniusLevelData : Prop :=
     v.valuation (X.red ((X.D0.map (algebraMap X.Wk X.A)).eval X.Dt.y)) < 1 →
     Nat.card (IsLocalRing.ResidueField v) = X.q
 
-def DeP : Set X.LevelGaloisGroup := {de | ∀ i, ∃ c : X.k, de (X.hb i) = algebraMap X.k X.K c * X.hb i}
-
 def Cusp (v : ValuationSubring X.K) : Prop :=
   v ≠ ⊤ ∧ X.red X.Dt.y ∈ v ∧ v.valuation X.yD < 1 ∧ ∃ i, X.hb i ∉ v ∨ (X.hb i)⁻¹ ∉ v
-
-def ThetaOperator₂ (n0 : ℕ) (x0 : Fin X.t → ℕ) (i : ℕ) (a : X.A) : X.A :=
-  (PsiSemilinearData.psi X.Dt)^[n0] ((∏ j, X.H j ^ (Function.update x0 X.ist i) j) * a)
-
-def Good (n0 : ℕ) (x0 : Fin X.t → ℕ) : Prop :=
-  (∀ i, x0 i < X.q ^ n0) ∧ X.p ^ X.b * X.q ^ X.κ ∣ X.q ^ n0 ∧
-  (∀ de ∈ X.DeP, de (X.hpow x0) = X.hpow x0) ∧
-  (∀ de ∉ X.DeP, ∀ z : X.K, de (X.hpow x0) / X.hpow x0 ≠ z ^ (X.q ^ n0 - 1)) ∧
-  (∀ v : ValuationSubring X.K, X.Cusp v →
-    ∀ u : X.K, v.valuation (X.hpow x0 ^ (X.q - 1) / u ^ (X.q ^ n0 - 1)) ≠ 1) ∧
-  x0 X.ist < X.q ^ n0 - 1
 
 def EvalAtCoordinate (D : Polynomial X.Wk) : X.A := (D.map (algebraMap X.Wk X.A)).eval X.Dt.y
 

@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace InducedResidueShapiro
 
-open InducedModuleAugmentationCriterion QuotientSectionOrbits
+open QuotientSectionOrbits
 
 variable {l : ℕ} (D : SdDatum l) (N : Subgroup (DatumQuotientGroup D)) [N.Normal]
 
@@ -17,7 +17,7 @@ local notation3 "NP" => N.comap (QuotientGroup.mk' (sdJ D))
 
 end InducedResidueShapiro
 
-open InducedModuleAugmentationCriterion QuotientSectionOrbits InducedResidueShapiro
+open QuotientSectionOrbits InducedResidueShapiro
 
 end G
 end PadicSections

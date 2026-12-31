@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.PointsRanksFieldMaps
+import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.KummerRelation
 
 namespace PadicSections
 namespace G

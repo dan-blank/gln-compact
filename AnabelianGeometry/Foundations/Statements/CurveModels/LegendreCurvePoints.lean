@@ -77,9 +77,6 @@ def B2 : Prop := ∀ (l p f : ℕ) (κ F : Type) [Field κ] [Field F] [Algebra �
 def Z1 : Prop := ∀ (l f : ℕ) (κ F : Type) [Field κ] [Field F] [Algebra κ F] (s : ConstantPreservingAut₃ κ F) (φ : AddMonoid.End (Pic κ F)), IsConstantFieldExtension₄ l κ F κ F → 0 < f →
   IsFrobeniusWithFiniteOrbits (F := F) (l ^ f) s → (∀ x ∈ P0 κ F, φ x ∈ P0 κ F ∧ φ (Pic.push s x) = Pic.push s (φ x) ∧ ∀ N : ℕ, ¬ l ∣ N → N • x = 0 → φ x = 0) →
   ∃ Q, {Q' | φ (df Q' Q) = 0}.Infinite
-def Z2 : Prop := ∀ (l : ℕ) (κ F K L : Type) [Field κ] [Field F] [Field K] [Field L] [Algebra κ F] [Algebra κ K] [Algebra K L] [Algebra F L], IsConstantFieldExtension₄ l κ F K L → ∀ (L' : Type) [Field L'] [Algebra κ L'] (ι : L' →ₐ[κ] K) (n : ℕ) (e : Fin n → F →ₐ[κ] L') (c : Fin n → ℤ) (W : Fin n → HPlace κ F)
-    (Q W' : Fin n → HPlace K L), IsFunField κ L' → (∀ i, (∀ z, Val (Q i) (algebraMap F L z) (ι (e i z))) ∧ (W' i).1.comap (algebraMap F L) = (W i).1) →
-  {U : HPlace κ L' | ∃ R : Fin n → HPlace κ F, (∀ i, U.1.comap (e i).toRingHom = (R i).1) ∧ ∑ i, c i • df (R i) (W i) = 0}.Infinite → ∑ i, c i • df (Q i) (W' i) = 0
 def B3 : Prop := ∀ (l : ℕ) (κ F K L : Type) [Field κ] [Field F] [Field K] [Field L] [Algebra κ F] [Algebra κ K] [Algebra K L] [Algebra F L], IsConstantFieldExtension₄ l κ F K L → ∀ (a : κ) ε (f n N : ℕ) (u u' : Fin n → _) (s : ConstantPreservingAut₃ K L), IsSupersingularParameter l ε a → 0 < f → IsDualBasisOfMaps (algebraMap κ K a) (Set.range (algebraMap κ K)) (Set.range (algebraMap F L)) u u' N →
   IsFrobeniusWithFiniteOrbits (F := F) (l ^ (2 * f)) s → (∀ i, HasCoordsIn₂ {z | s.σ z = z} (u i) ∧ HasCoordsIn₂ {z | s.σ z = z} (u' i)) → ∃ c : Polynomial ℤ, c.eval (((ε : ℤ) * l) ^ f) ≠ 0 ∧
     ∀ x ∈ P0 K L, Polynomial.aeval ((Pic.push s).toIntLinearMap : Module.End ℤ _) c (N • x - ∑ i, pl _ (u i) (pu _ (u' i) x)) = 0

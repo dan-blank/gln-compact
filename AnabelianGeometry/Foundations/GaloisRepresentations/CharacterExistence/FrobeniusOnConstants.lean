@@ -31,12 +31,6 @@ theorem mem_u {p : ℕ} (hp : p.Prime) (u : ValuationSubring (Cl K)) {c : Cl K}
   have h1 := FiniteConstantPowers.unit_of hq hcm h0
   rw [← ValuationSubring.valuation_le_one_iff, val_root u (by omega) h1]
 
-theorem pow_mem {p : ℕ} {c : Cl K} (hc : c ∈ kSet (K := K) p) (n : ℕ) :
-    c ^ (p ^ n) ∈ kSet (K := K) p := by
-  obtain ⟨m, hm, hcm⟩ := hc
-  refine ⟨m, hm, ?_⟩
-  rw [← pow_mul, mul_comm, pow_mul, hcm]
-
 theorem sub_mem {p : ℕ} (hp : p.Prime) [CharP (Cl K) p] {x y : Cl K}
     (hx : x ∈ kSet (K := K) p) (hy : y ∈ kSet (K := K) p) : x - y ∈ kSet (K := K) p := by
   have := Fact.mk hp
@@ -47,29 +41,6 @@ theorem gal_mem {p : ℕ} (g : GK K) {c : Cl K} (hc : c ∈ kSet (K := K) p) :
     g c ∈ kSet (K := K) p := by
   obtain ⟨m, hm, hcm⟩ := hc
   exact ⟨m, hm, by rw [← map_pow, hcm]⟩
-
-theorem fr_const {p : ℕ} (hp : p.Prime) [CharP (Cl K) p] {ph : GK K}
-    {u : ValuationSubring (Cl K)} {n : ℕ} (hF : Fr p ph u n) {c : Cl K}
-    (hc : c ∈ kSet (K := K) p) : ph c = c ^ (p ^ n) := by
-  have hd : ph c - c ^ (p ^ n) ∈ kSet (K := K) p := sub_mem hp (gal_mem ph hc) (pow_mem hc n)
-  have hv := hF.2.2 c (mem_u hp u hc)
-  by_contra hne
-  have hne' : ph c - c ^ (p ^ n) ≠ 0 := sub_ne_zero.mpr hne
-  obtain ⟨m, hm, hdm⟩ := hd
-  have hq := two_le hp hm
-  have h1 := FiniteConstantPowers.unit_of hq hdm hne'
-  rw [val_root u (by omega) h1] at hv
-  exact lt_irrefl _ hv
-
-theorem act_fr {ph : GK K} {u : ValuationSubring (Cl K)} {n : ℕ} (hF : Fr p ph u n) :
-    act ph u = u := by
-  ext a
-  unfold act
-  rw [ValuationSubring.mem_comap]
-  have := hF.2.1 (ph.symm a)
-  simp only [AlgEquiv.apply_symm_apply] at this
-  change ph.symm a ∈ u ↔ a ∈ u
-  exact this.symm
 
 end FrobeniusOnRoots
 end G

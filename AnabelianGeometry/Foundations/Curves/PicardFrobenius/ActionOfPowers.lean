@@ -39,28 +39,6 @@ theorem pic0_push_one (hd : PlaceDegreeAutInvariant.{0}) (x : PicardZero k F) :
     apply Subtype.ext
     exact hDiv_push_one D.1
 
-theorem pic0_push_pow_eq_iterate (hd : PlaceDegreeAutInvariant.{0}) (s : ConstantPreservingAut₃ k F) (n : ℕ) (x : PicardZero k F) :
-    PicardZero.push hd (ConstantPreservingAutPowers.pow s n) x = (PicardZero.push hd s)^[n] x := by
-  induction n with
-  | zero => exact pic0_push_one hd x
-  | succ n ih =>
-    change PicardZero.push hd (ConstantPreservingAutPowers.mul s (ConstantPreservingAutPowers.pow s n)) x = _
-    rw [pic0_push_mul_apply, ih, Function.iterate_succ_apply']
-
-theorem pic0_push_injective (hd : PlaceDegreeAutInvariant.{0}) (s : ConstantPreservingAut₃ k F) :
-    Function.Injective (PicardZero.push hd s) := by
-  intro x y h
-  have e : ConstantPreservingAutPowers.mul s.inv s = ConstantPreservingAutPowers.one := by
-    cases s with
-    | mk σ h1 h2 =>
-      simp only [ConstantPreservingAutPowers.mul, ConstantPreservingAutPowers.one, ConstantPreservingAut₃.inv]
-      congr 1
-      ext z; simp
-  have hx := pic0_push_mul_apply hd s.inv s x
-  have hy := pic0_push_mul_apply hd s.inv s y
-  rw [e, pic0_push_one] at hx hy
-  rw [hx, hy, h]
-
 theorem constantPreservingAut_pow_apply_eq_iterate (s : ConstantPreservingAut₃ k F) (n : ℕ) (x : F) :
     (ConstantPreservingAutPowers.pow s n).σ x = (⇑s.σ)^[n] x := by
   induction n with

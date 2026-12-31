@@ -36,14 +36,6 @@ def definableFunctionRing (F : Fam) (r : ℕ) : Subring (MarkedFamilyMember F �
     change Th.thK (Ideal.Quotient.mk _ (-fun i => a (s i))) = Ideal.Quotient.mk _ (-fun i => a (t i))
     rw [map_neg, map_neg, map_neg, ha U hU s t Th hn]
 
-def dfFn (F : Fam) (r : ℕ) : Set ((o : MarkedFamilyMember F) → F.L o.i) :=
-  {f | (∃ N : ℕ, ∀ o : MarkedFamilyMember F, o.s = r → UltralimitFunctionField.functionDegree₂ F.k (F.L o.i) (f o) ≤ N) ∧
-    ∀ (U : Ultrafilter ℕ), (U : Filter ℕ) ≤ Filter.cofinite → ∀ (s t : ℕ → MarkedFamilyMember F)
-      (Th : LimIso F U s t), Th.n0 = r → ∃ (x : Th.D.Sf) (x' : Th.D'.Sf),
-        Th.D.iota x = mk U (fun i => f (s i)) ∧ Th.D'.iota x' = mk U (fun i => f (t i)) ∧
-        Th.th (algebraMap Th.D.Sf Th.D.As x) = algebraMap Th.D'.Sf Th.D'.As x'}
-
-
 variable {p l n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpace E]
   [IsTopologicalGroup E] {π : E →* HE.GK K}
 

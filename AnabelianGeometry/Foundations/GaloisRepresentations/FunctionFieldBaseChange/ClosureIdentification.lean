@@ -12,47 +12,5 @@ structure Tr (K' : Type) [Field K'] (H : Subgroup (GK K)) where
   c : Continuous i
   e : ∀ g x, j (g x) = (i g).1 (j x)
 variable {H : Subgroup (GK K)} (T : Tr K' H)
-def Tr.cm (s : ProductFormulaTraceTheory.ClosureValuationSubring K) : ProductFormulaTraceTheory.ClosureValuationSubring K' := s.comap T.j.toRingHom
-theorem Tr.mem (s x) : x ∈ T.cm s ↔ T.j x ∈ s := Iff.rfl
-theorem Tr.val (s x) : (T.cm s).valuation x < 1 ↔ s.valuation (T.j x) < 1 := comap_valuation_lt_one_iff_map _ s x
-theorem Tr.surj (u) : ∃ s, T.cm s = u := ⟨u.comap T.j.symm.toRingHom, by ext x; simp [T.mem]⟩
-theorem Tr.inj {s s'} (h : T.cm s = T.cm s') : s = s' := by
-  ext x; obtain ⟨x, rfl⟩ := T.j.surjective x; rw [← T.mem, h, T.mem]
-theorem Tr.fr (p g s n) : Fr p g (T.cm s) n ↔ Fr p (T.i g).1 s n := by
-  simp only [Fr, T.j.surjective.forall, T.mem, T.val, map_sub, map_pow, T.e]
-theorem Tr.inert (g s) : InertAt g (T.cm s) ↔ InertAt (T.i g).1 s := by
-  simp only [InertAt, T.j.surjective.forall, T.mem, T.val, map_sub, T.e]
-theorem Tr.act (g s) : T.cm (act (T.i g).1 s) = act g (T.cm s) := by
-  ext x; simp only [T.mem, ValuationActionOrbits.mem_act, T.e, map_inv, Subgroup.coe_inv]
-theorem Tr.ex {g} (h : g ∈ H) : ∃ g', (T.i g').1 = g := ⟨T.i.symm ⟨g, h⟩, by simp⟩
-theorem Tr.pos (g) : Pos g ↔ Pos (T.i g).1 := by
-  have c : ∀ p : ℕ, (p : K') = 0 ↔ (p : K) = 0 := fun p => by
-    rw [← map_eq_zero (algebraMap K' (Cl K')), ← map_eq_zero (algebraMap K (Cl K)), map_natCast, map_natCast, ← map_eq_zero T.j, map_natCast]
-  have o : ∀ x, IsOfFinOrder (T.j x) ↔ IsOfFinOrder x := fun x => T.j.toMulEquiv.injective.isOfFinOrder_iff (f := T.j.toMulEquiv.toMonoidHom)
-  simp only [Pos, T.j.surjective.forall, c, o, ← T.e, ← map_pow, T.j.injective.eq_iff]
-theorem Tr.cj (s s') : below (T.cm s) = below (T.cm s') ↔ ∃ g ∈ H, HE.act g s = s' := by
-  constructor
-  · intro h
-    obtain ⟨g, hg⟩ := InfinitelyManyPlacesLemmas.conj _ _ h
-    exact ⟨_, (T.i g).2, T.inj (by rw [T.act, hg])⟩
-  · rintro ⟨g, hg, rfl⟩
-    obtain ⟨g, rfl⟩ := T.ex hg
-    rw [T.act, below_act]
-theorem Tr.fin {p : ℕ} (E : LocalFrobeniusFacts p K) (h : ProductFormulaTraceTheory.IsOpenGaloisSubgroup₂ H) {Z : ValuationSubringSet K} (hZ : Z.Finite) : {W | ∃ s, below s ∈ Z ∧ below (T.cm s) = W}.Finite := by
-  refine (((fin_r E h hZ).image fun o => below (T.cm o.out)).insert (below (T.cm ⊤))).subset ?_
-  rintro _ ⟨s, hs, rfl⟩
-  by_cases e : s = ⊤
-  · exact Or.inl (by rw [e])
-  obtain ⟨g, hg, q⟩ := (mk_eq (ProductFormulaTraceTheory.LocalFrobenius.mk H s)).1 rfl
-  exact Or.inr ⟨ProductFormulaTraceTheory.LocalFrobenius.mk H s, ⟨q ▸ act_ne g e, by rwa [← q, below_act]⟩, ((T.cj _ _).2 ⟨g, hg, q⟩).symm⟩
-theorem Tr.up (W : ValuationSubring K') : ∃ o : ProductFormulaTraceTheory.PlaceOrbitQuotient H, below (T.cm o.out) = W := by
-  obtain ⟨u, rfl⟩ := ProductFormulaTraceTheory.RankOneTwistsMain.up1 W
-  obtain ⟨s, rfl⟩ := T.surj u
-  exact ⟨ProductFormulaTraceTheory.LocalFrobenius.mk H s, ((T.cj _ _).2 ((mk_eq _).1 rfl)).symm⟩
 variable {l : ℕ} [Fact l.Prime] {r : ℕ}
-def res (σ : Gal K l r) (φ : GK K' →* GK K) (c : Continuous φ) : Gal K' l r := ⟨σ.ρ.comp φ, σ.cont.comp c, σ.fin.imp fun _ h => ⟨h.1, fun _ => h.2 _⟩⟩
-theorem pw (H : Subgroup (GK K)) (h : ProductFormulaTraceTheory.IsOpenGaloisSubgroup₂ H) (z : GK K) : ∃ m, 1 ≤ m ∧ z ^ m ∈ H := by
-  have := fi h
-  obtain ⟨n, a, -, b⟩ := H.exists_pow_mem_of_index_ne_zero Subgroup.FiniteIndex.index_ne_zero z
-  exact ⟨n, a, b⟩
 end PadicSections.G.PurityGeneralLinear.ClosureIdentification

@@ -11,7 +11,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 private theorem exists_frobenius_pow_card_residueField {K : Type} [Field K] (F : IntermediateField K (HE.Cl K))
     (w : ValuationSubring (HE.Cl K)) (v : ValuationSubring F)

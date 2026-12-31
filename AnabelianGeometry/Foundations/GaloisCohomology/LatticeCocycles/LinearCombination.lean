@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums GeometricLiftSelection LatticeFormBounds LatticeCocycleTransfer
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots GeometricLiftSelection LatticeFormBounds LatticeCocycleTransfer
 
 namespace LatticeFormLinearCombination
 

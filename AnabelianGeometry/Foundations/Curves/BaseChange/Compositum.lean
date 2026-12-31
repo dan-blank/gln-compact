@@ -24,9 +24,6 @@ theorem transcendental_Xo_base : Transcendental k (VariableInAlgClosure κ) := b
   intro h
   exact transcendental_Xo κ (h.tower_top κ)
 
-theorem tower : IsScalarTower k κ (RatFuncAlgClosure₂ κ) := inferInstance
-
-
 section main
 variable {k L κ : Type} [Field k] [IsAlgClosed k] [Field L] [Algebra k L] [Field κ] [IsAlgClosed κ] [Algebra k κ]
 

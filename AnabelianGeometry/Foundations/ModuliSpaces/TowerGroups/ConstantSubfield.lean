@@ -1,5 +1,5 @@
-import AnabelianGeometry.Foundations.ModuliSpaces.TowerGroups.PairStatements
-import AnabelianGeometry.Foundations.FundamentalGroups.ConstantCusps.GeometricSubgroup
+import AnabelianGeometry.Foundations.ModuliSpaces.TowerGroups.Unipotence
+import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.Base
 
 namespace PadicSections
 namespace G

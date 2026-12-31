@@ -13,9 +13,6 @@ section W3
 
 variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω]
 
-def HasFiniteSumFibresAwayFromZero (C₁ C₂ : Cv K Ω) (T : ThetaVarietyData K Ω) (π₁ : C₁.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (π₂ : C₂.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) : Prop :=
-  ∀ y : ZarhinThetaJacobians.ThetaQuotientGroup T, {V : C₁.CurvePlace₂ × C₂.CurvePlace₂ | π₁ V.1 + π₂ V.2 = y}.Finite ∨ y = 0
-
 namespace Sf
 
 variable {T : ThetaVarietyData K Ω} {C₁ C₂ : Cv K Ω} (S : Sf T C₁ C₂)
@@ -74,15 +71,6 @@ def IsLeadingCoefficient (L0 : IntermediateField K Ω) (s₁ : Sp Ω) (j : ℤ) 
 end Sf
 
 end W3
-
-def G0 : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ (h : ℕ) (T : ThetaVarietyData K Ω), T.IsThetaVariety p k h →
-  ∀ (C₁ C₂ : Cv K Ω) (S : Sf T C₁ C₂), S.IsAdmissible₂ k p → HasFiniteSumFibresAwayFromZero C₁ C₂ T S.π₁ S.π₂ → SumMapGenericallyInjective C₁ C₂ (k0 K k Ω) T S.π₁ S.π₂ →
-  (∀ (x : S.X) (N' : Submodule (k0 K k Ω) Ω) (s₀ : Sp Ω) (φ : Ω), S.IsStableNonzeroSubmodule p (k0 K k Ω) x N' → S.SpecializesIntoBaseField (k0 K k Ω) x s₀ →
-    φ ∈ S.om (k0 K k Ω) x → S.MemLocalizedSubmodule (k0 K k Ω) x s₀ N' φ) →
-  ∀ N : Submodule (k0 K k Ω) (S.X → Ω), S.IsSectionModule p (k0 K k Ω) N →
-    ∀ γ : S.X → Ω, S.IsEquivariantFamily₃ (k0 K k Ω) γ → S.IsRegularSection (k0 K k Ω) γ → γ ∈ N
 
 def D2 : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]

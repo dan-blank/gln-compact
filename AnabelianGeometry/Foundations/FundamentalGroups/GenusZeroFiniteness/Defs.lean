@@ -22,15 +22,6 @@ abbrev TripodPairGroup (K : Type) [Field K] (l : ℕ) := TowerAutPairGroup l (Ge
 
 abbrev Tpi (K : Type) [Field K] (l : ℕ) : TripodPairGroup K l →* HE.GK K := towerPairProj l (GenusZeroFrobeniusCriterion.a3 K)
 
-def IsGaussExtensionOver (l : ℕ) (u : ValuationSubring (HE.Cl K)) (w : ValuationSubring (TM K l)) : Prop :=
-  (∀ c : HE.Cl K, cM l (GenusZeroFrobeniusCriterion.a3 K) c ∈ w ↔ c ∈ u) ∧ tM l (GenusZeroFrobeniusCriterion.a3 K) ∈ w ∧
-  ∀ c ∈ u, w.valuation (tM l (GenusZeroFrobeniusCriterion.a3 K) - cM l (GenusZeroFrobeniusCriterion.a3 K) c) = 1
-
-def IsOverResiduePoint (l : ℕ) (u : ValuationSubring (HE.Cl K)) (V : ValuationSubring (TM K l)) (x : HE.Cl K) :
-    Prop :=
-  (∃ w, IsGaussExtensionOver l u w ∧ V ≤ w) ∧ (∀ c ∈ u, cM l (GenusZeroFrobeniusCriterion.a3 K) c ∈ V) ∧ u.valuation x = 1 ∧
-  u.valuation (1 - x) = 1 ∧ V.valuation (tM l (GenusZeroFrobeniusCriterion.a3 K) - cM l (GenusZeroFrobeniusCriterion.a3 K) x) < 1
-
 def PreservesValuationSubring {l : ℕ} (e : TripodPairGroup K l) (V : ValuationSubring (TM K l)) : Prop :=
   ∀ y, e.1.2 y ∈ V ↔ y ∈ V
 
@@ -38,13 +29,6 @@ def IsSectionInertiaCommuting (l : ℕ) (W : Subgroup (HE.GK K)) (S : Set (Valua
   Continuous s ∧ (∀ g, Tpi K l (s g) = g) ∧
   ∀ u : ValuationSubring (HE.Cl K), u ≠ ⊤ → HE.below u ∉ S → ∀ i : W, HE.InertAt (i : HE.GK K) u →
     ∀ f ∈ (Tpi K l).ker, s i * f = f * s i
-
-def KeepsResiduePointAtDegreeOne (l : ℕ) (W : Subgroup (HE.GK K)) (S : Set (ValuationSubring K)) (s : W →* TripodPairGroup K l) : Prop :=
-  ∀ (p : ℕ) (g : W) (u : ValuationSubring (HE.Cl K)), p.Prime → u ≠ ⊤ → HE.below u ∉ S →
-    HE.Fr p (g : HE.GK K) u 1 → ∃ V x, IsOverResiduePoint l u V x ∧ PreservesValuationSubring (s g) V
-
-def IsConjugateSectionByKernel {l : ℕ} {W : Subgroup (HE.GK K)} (s s' : W →* TripodPairGroup K l) : Prop :=
-  ∃ f ∈ (Tpi K l).ker, ∀ g, s' g = f * s g * f⁻¹
 
 end Fin0
 

@@ -41,23 +41,8 @@ def cM (l : ℕ) {n : ℕ} (a : Fin n → Option k') (c : k') : MarkedLineTower 
 
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
 
-def Mark {n : ℕ} (F : Subgroup E) (c : Fin n → F) (l : ℕ) (a : Fin n → Option k')
-    (al : MarkedLineGaloisGroup l a ≃ₜ* F) : Prop :=
-  ∀ i, ∃ W : towerPlace k' (RatFunc k') (AlgebraicClosure (RatFunc k')) l (ptS a),
-    twOverSet k' (RatFunc k') {V | OverPt (a i) V} _ W.1 ∧
-    ∃ f : F, (twStab W).map al.toMulEquiv.toMonoidHom =
-      MulAut.conj f • (Subgroup.zpowers (c i)).topologicalClosure
-
-def Rel {n : ℕ} (F : Subgroup E) (l : ℕ) (a : Fin n → Option k') (ph : MarkedLineTower l a ≃+* MarkedLineTower l a)
-    (al : MarkedLineGaloisGroup l a ≃ₜ* F) (e : E) : Prop :=
-  ∀ σ σ' : MarkedLineGaloisGroup l a, twIsConj ph σ σ' → ((al σ' : F) : E) = e * (al σ : E) * e⁻¹
-
 def FixesLineCoordinate (l : ℕ) {n : ℕ} (a : Fin n → Option k') (ph : MarkedLineTower l a ≃+* MarkedLineTower l a) : Prop :=
   ph (tM l a) = tM l a
-
-def ActsAsPowOnConstants (l : ℕ) {n : ℕ} (a : Fin n → Option k') (Q : ℕ) (ph : MarkedLineTower l a ≃+* MarkedLineTower l a) : Prop :=
-  ∀ c : k', ph (cM l a c) = cM l a (c ^ Q)
-
 
 section Law
 
@@ -66,12 +51,6 @@ variable {K : Type} [Field K]
 def InertiaInnerOutside {E : Type} [Group E] (π : E →* HE.GK K) (S : Set (ValuationSubring K)) : Prop :=
   ∀ s : ValuationSubring (HE.Cl K), s ≠ ⊤ → HE.below s ∉ S → ∀ e : E, HE.InertAt (π e) s →
     ∃ f ∈ π.ker, ∀ x ∈ π.ker, e * x * e⁻¹ = f * x * f⁻¹
-
-def IsDensePlaceSet (p : ℕ) (PL : Set (ValuationSubring (HE.Cl K))) : Prop :=
-  (⊤ : ValuationSubring (HE.Cl K)) ∉ PL ∧ (∀ g u, u ∈ PL → HE.act g u ∈ PL) ∧
-  ∀ (N : Subgroup (HE.GK K)), IsOpen (N : Set (HE.GK K)) → N.Normal → ∀ (g : HE.GK K)
-    (S : Set (ValuationSubring K)), S.Finite →
-    ∃ u ∈ PL, HE.below u ∉ S ∧ ∃ (ph : HE.GK K) (n : ℕ), HE.DegIs p u n ∧ HE.Fr p ph u n ∧ g⁻¹ * ph ∈ N
 
 end Law
 

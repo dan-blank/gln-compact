@@ -1,8 +1,8 @@
-import AnabelianGeometry.Foundations.FundamentalGroups.FixedRootCount.OpenSubgroupFiniteIndex
 import AnabelianGeometry.Foundations.Statements.Places.Basic
 import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.GaloisCharacter
 import AnabelianGeometry.Foundations.ClassFieldTheory.TameDescent.DegreeCharacter
-import AnabelianGeometry.Foundations.FundamentalGroups.HondaTateConverse.OrderAndResidue
+import AnabelianGeometry.Foundations.Adeles.NonabelianHondaTate.Defs
+import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.IdeleDivisor
 
 noncomputable section
 open scoped Classical

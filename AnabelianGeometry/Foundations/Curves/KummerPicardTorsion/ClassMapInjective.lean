@@ -44,13 +44,6 @@ theorem KummerClassHypotheses.rep_ex (H : KummerClassHypotheses (L := L) k p n S
   have hr : IsCharKummerDatum k n χ f α D := ⟨hf, hα, hg, hD⟩
   exact ⟨f, α, D, hr, isCharKummerDatum_div0 H.hn H.div0 H.uniq hr⟩
 
-theorem KummerClassHypotheses.tors (H : KummerClassHypotheses (L := L) k p n S) {χ : GK K → Cl K} (hχ : IsUnramifiedGeometricCharacter n L χ) :
-    n • KummerDivisorClass (L := L) k n χ = 0 := by
-  obtain ⟨f, α, D, hr, hD⟩ := H.rep_ex hχ
-  rw [kummerDivisorClass_spec H.hn H.hdiv H.uniq H.fix hr hD, ← QuotientAddGroup.mk_nsmul,
-    QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
-  exact ⟨f, hr.1, by simpa using hr.2.2.2⟩
-
 theorem KummerClassHypotheses.add (H : KummerClassHypotheses (L := L) k p n S) {χ χ' : GK K → Cl K} (hχ : IsUnramifiedGeometricCharacter n L χ)
     (hχ' : IsUnramifiedGeometricCharacter n L χ') :
     KummerDivisorClass (L := L) k n (fun g => χ g * χ' g) = KummerDivisorClass (L := L) k n χ + KummerDivisorClass (L := L) k n χ' := by

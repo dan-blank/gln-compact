@@ -26,29 +26,5 @@ theorem fd (K : Subfield E) (b : E) (hbK : b ∈ K)
   have h4 : FiniteDimensional P' E := FiniteDimensional.right Q P' E
   exact h4
 
-theorem top (b : E) (hb : ∀ a : E, a ^ p ≠ b) [FiniteDimensional (Pw (E := E) p) E]
-    (hr : Module.finrank (Pw (E := E) p) E ≤ p) :
-    IntermediateField.adjoin (Pw (E := E) p) ({b} : Set E) = ⊤ := by
-  set P := Pw (E := E) p
-  have hbp : b ^ p ∈ P := ⟨b, by simp [frobenius_def]⟩
-  have hirr : Irreducible (X ^ p - C (⟨b ^ p, hbp⟩ : P)) := by
-    refine X_pow_sub_C_irreducible_of_prime hp.out ?_
-    rintro ⟨c, ⟨a, rfl⟩⟩ hc
-    have hc' : (a ^ p) ^ p = b ^ p := by
-      have := congrArg Subtype.val hc
-      simpa [frobenius_def] using this
-    have : a ^ p = b := (frobenius E p).injective (by simpa [frobenius_def] using hc')
-    exact hb a this
-  have hqb : aeval b (X ^ p - C (⟨b ^ p, hbp⟩ : P)) = 0 := by
-    simp only [map_sub, map_pow, aeval_X, aeval_C]; exact sub_eq_zero.mpr rfl
-  have hint : IsIntegral P b := ⟨_, (monic_X_pow_sub_C _ hp.out.ne_zero), by simpa [aeval_def] using hqb⟩
-  have hmin : minpoly P b = X ^ p - C (⟨b ^ p, hbp⟩ : P) :=
-    (minpoly.eq_of_irreducible_of_monic hirr hqb (monic_X_pow_sub_C _ hp.out.ne_zero)).symm
-  have hA : Module.finrank P (IntermediateField.adjoin P ({b} : Set E)) = p := by
-    rw [IntermediateField.adjoin.finrank hint, hmin, natDegree_X_pow_sub_C]
-  apply IntermediateField.eq_of_le_of_finrank_le le_top
-  rw [hA, IntermediateField.finrank_top']
-  exact hr
-
 end PthPowerFieldGenerator
 end PadicSections.G.MvA3

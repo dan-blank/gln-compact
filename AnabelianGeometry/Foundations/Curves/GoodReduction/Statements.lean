@@ -13,9 +13,6 @@ section Defs
 
 variable {K L : Type} [Field K] [Field L] [Algebra (HE.Cl K) L]
 
-def IsSeparatingTranscendental₂ (t : L) : Prop :=
-  Transcendental (HE.Cl K) t ∧ Algebra.IsSeparable (IntermediateField.adjoin (HE.Cl K) {t}) L
-
 def GaussL (u : ValuationSubring (HE.Cl K)) (t : L) (V : ValuationSubring L) : Prop :=
   (∀ c : HE.Cl K, algebraMap (HE.Cl K) L c ∈ V ↔ c ∈ u) ∧
   ∀ f : Polynomial (HE.Cl K), (∀ i, f.coeff i ∈ u) → (∃ i, u.valuation (f.coeff i) = 1) →

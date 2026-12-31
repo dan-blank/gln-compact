@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.CuspidalInertia.FrobeniusPower
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.OneSidedCuspStatements
-import AnabelianGeometry.Foundations.FundamentalGroups.BackAndForth.OpenSubgroups
 import AnabelianGeometry.Foundations.FundamentalGroups.BackAndForth.GenusTorsionTransport
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.Monotone
 import AnabelianGeometry.Foundations.Curves.MovingPoints.PlacesBelow

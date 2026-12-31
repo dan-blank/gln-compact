@@ -10,7 +10,7 @@ namespace G
 namespace Hzk
 namespace EvalNormFactor
 
-open Polynomial KummerReductionSourceData PadicNormCongruence TeichmullerPowerSums WordOperatorPolynomial FrobeniusInvariantSum TeichmullerCongruence RootsOfUnityEvalSum RationalPointsBijection
+open Polynomial KummerReductionSourceData PadicNormCongruence TeichmullerPowerSums FrobeniusInvariantSum TeichmullerCongruence RootsOfUnityEvalSum RationalPointsBijection
 open scoped Classical
 
 variable {p : ℕ} [Fact p.Prime]

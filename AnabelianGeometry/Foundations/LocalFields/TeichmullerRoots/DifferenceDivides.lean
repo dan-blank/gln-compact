@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FormalGeometry.WittLiftTrace.FibreStatements
 import AnabelianGeometry.Foundations.TraceFormula.PolynomialModel.TeichmullerPowerSums
-import AnabelianGeometry.Foundations.Valuations.NewtonBounds.Defs
 
 noncomputable section
 

@@ -17,7 +17,6 @@ variable {ka K k L κ F : Type} [Field ka] [Field K] [Algebra ka K] [Field k] [F
   {R : Type} [CommRing R] [Algebra κ R] (T : UnitRootTestData ka K k) (c : GeometricCurveData ka K k L) (D : DualNodeData k L T.m) (M : FrobeniusShiftedData k L κ F D.n T.m)
 def FrobeniusShiftedData.j (f : K) : F := algebraMap L F (algebraMap K L f)
 def FrobeniusShiftedData.pt (l : ℕ) : B.HPlace κ F := M.fr.symm^[l] M.θ
-def FrobeniusShiftedData.xi (a : Option (Fin D.n)) : B.HPlace κ F → F := a.elim (Pi.single (M.fr M.θ) 1) fun a => Function.extend M.up (fun x => algebraMap L F (D.ξ (some a) x)) 0
 def FrobeniusShiftedData.G1 (γ : Fin T.m → R) (l : ℕ) : R := 1 + ∑ i, vl (FrobeniusShiftedData.pt T D M l) (FrobeniusShiftedData.j (L := L) (T.e i)) • γ i
 end
 end FunctionFieldLFunctionRoots₂

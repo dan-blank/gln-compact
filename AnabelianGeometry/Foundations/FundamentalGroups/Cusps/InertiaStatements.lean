@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 variable {K : Type} [Field K] (p l : ℕ)
 

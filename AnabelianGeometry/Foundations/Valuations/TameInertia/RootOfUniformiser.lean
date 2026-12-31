@@ -8,7 +8,7 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
 

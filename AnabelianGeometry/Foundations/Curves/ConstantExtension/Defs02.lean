@@ -28,27 +28,6 @@ def ConstantBaseChangeExists : Prop :=
     ∀ n : ℕ, 1 ≤ n → ∃ (F : Type) (_ : Field F) (_ : Algebra (AlgebraicClosure k) F) (ι : K →+* F)
       (s : B.ConstantPreservingAut₃ (AlgebraicClosure k) F), IsConstantBaseChange k K (Nat.card k ^ n) F ι s
 
-def ConstantBaseChangeProperties : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (k K : Type) [Field k] [Finite k] [CharP k p] [Field K] [Algebra k K],
-    B.IsFunField k K → ∀ S : Set (ValuationSubring K), S.Finite → S ⊆ PlacesOverSubfield (K := K) k →
-    ∀ n : ℕ, 1 ≤ n → ∀ (F : Type) [Field F] [Algebra (AlgebraicClosure k) F] (ι : K →+* F)
-      (s : B.ConstantPreservingAut₃ (AlgebraicClosure k) F), IsConstantBaseChange k K (Nat.card k ^ n) F ι s →
-      B.IsFunField (AlgebraicClosure k) F ∧
-      (∀ g : ℤ, B.IsGenus k K g → B.IsGenus (AlgebraicClosure k) F g) ∧
-      (∀ x : F, {y | ∃ m : ℕ, (⇑s.σ)^[m] x = y}.Finite) ∧
-      (∀ (V : B.HPlace (AlgebraicClosure k) F) (f : F), f ≠ 0 →
-        ∃ b : K, V.1.valuation f = V.1.valuation (ι b)) ∧
-      (∀ V : B.HPlace (AlgebraicClosure k) F, V.1.comap ι ∈ PlacesOverSubfield (K := K) k) ∧
-      {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι ∈ S}.Finite ∧
-      {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι ∈ S}.ncard =
-        ∑ᶠ (P : B.HPlace k K) (_ : P.1 ∈ S), P.deg ∧
-      ∀ (om : TeichmullerMapData k p) (m : ℕ), 1 ≤ m → ∀ b : K, b ≠ 0 →
-        (∀ v ∈ PlacesOverSubfield (K := K) k, v ∉ S → v.valuation b = 1) →
-        sm (K := K) k om S (Nat.card k ^ n) m b =
-          ∑ᶠ (V : B.HPlace (AlgebraicClosure k) F)
-            (_ : (B.HPlace.push s)^[m] V = V ∧ V.1.comap ι ∉ S),
-            om.om (residueValue V (ι b) ^ ((Nat.card k ^ (n * m) - 1) / (Nat.card k ^ n - 1)))
-
 end ConstantBaseChange
 end G
 end PadicSections

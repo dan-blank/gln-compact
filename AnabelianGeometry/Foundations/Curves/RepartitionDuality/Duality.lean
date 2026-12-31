@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.RepartitionDuality.PairingSurjective
+import AnabelianGeometry.Foundations.Curves.MovingDivisor.Place
+import AnabelianGeometry.Foundations.Adeles.FunctionFieldIdeles.DivisorsAndWeilDifferentials
 
 noncomputable section
 

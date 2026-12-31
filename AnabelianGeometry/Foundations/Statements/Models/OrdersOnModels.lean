@@ -35,6 +35,4 @@ def OnA : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Fiel
 def OnB : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F), (∀ x, x ∈ M.SameComponentClasses ↔ ∃ E, M.IsSupportedOverGoodPoints E ∧ (∀ i, M.dg E i = 0) ∧ x = QuotientAddGroup.mk E) ∧ (M.LargerModelsSeminormal → ∀ M', M.ValuationRangeLe M' → M'.SameComponentClasses ≤ M.SameComponentClasses)
 def GaussModelSubfieldStatementA : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ Q, Ac b.j k τ → ∃ (M' : GaussModel b F) (w : _), M.ValuationRangeLe M' ∧ (∀ σ, IsIsometryFixingField k σ → (τ σ).σ M'.t = M'.t) ∧ M'.Gd w ∧ M'.PlaceReducesTo₂ Q w
 def HS : Prop := NoDefect₂ → SR
-def BB : Prop := ∀ (l : ℕ) (κ F : Type) [Field κ] [IsAlgClosed κ] [Field F] [Algebra κ F], l.Prime → CharP κ l → Countable κ → IsFunField κ F →
-  ∃ (I : Type) (x : I → F) (e : Module.Basis (Option (I × ℕ)) κ F), e none = 1 ∧ ∀ s j, e (some (s, j)) = x s ^ l ^ j
 end PadicSections.G.LocalCurveModels

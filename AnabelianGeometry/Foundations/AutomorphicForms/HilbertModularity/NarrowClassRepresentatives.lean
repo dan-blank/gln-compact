@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AutomorphicForms.WeightTwo.WeightPolynomials
+import AnabelianGeometry.Foundations.Valuations.ReesIzumi.Statement
 
 noncomputable section
 

@@ -1,5 +1,6 @@
 import AnabelianGeometry.Foundations.Statements.FiniteLevel.PointsToLevel
-import AnabelianGeometry.Foundations.EtaleCohomology.TraceMeans.PairingAsymptotics
+import AnabelianGeometry.Foundations.GaloisRepresentations.TwistClasses.Orthogonality
+import AnabelianGeometry.Foundations.GaloisRepresentations.BigMonodromy.RootsOfUnity
 noncomputable section
 open Classical Matrix
 namespace PadicSections.G.TraceMeansPart03

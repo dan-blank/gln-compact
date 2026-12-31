@@ -12,24 +12,6 @@ open PadicSections.B Polynomial
 variable {K FY F' : Type} [Field K] [Field FY] [Field F'] [Algebra K FY] [Algebra K F']
   [Algebra F' FY] [IsScalarTower K F' FY]
 
-theorem integral (σ : FY ≃+* FY) (h : ℕ) (hh : 0 < h) (hσ : σ ^ h = 1)
-    (hfix : ∀ f : FY, f ∈ Set.range (algebraMap F' FY) ↔ σ f = f) (x : FY) :
-    IsIntegral F' x := by
-  classical
-  let G : Subgroup (FY ≃+* FY) := Subgroup.zpowers σ
-  have hfo : IsOfFinOrder σ := isOfFinOrder_iff_pow_eq_one.2 ⟨h, hh, hσ⟩
-  have : Finite G := hfo.finite_zpowers
-  let _ : Fintype G := Fintype.ofFinite G
-  have hlift : (prodXSubSMul G FY x) ∈ Polynomial.lifts (algebraMap F' FY) := by
-    rw [Polynomial.lifts_iff_coeff_lifts]
-    intro n
-    exact (hfix _).2 (prodXSubSMul.coeff G FY x ⟨σ, Subgroup.mem_zpowers σ⟩ n)
-  obtain ⟨q, hq, -, hmon⟩ := Polynomial.lifts_and_degree_eq_and_monic hlift
-    (prodXSubSMul.monic G FY x)
-  refine ⟨q, hmon, ?_⟩
-  rw [Polynomial.eval₂_eq_eval_map, hq]
-  exact prodXSubSMul.eval G FY x
-
 theorem comap_ne_top (hint : ∀ x : FY, IsIntegral F' x) (Q : HPlace K FY) :
     Q.1.comap (algebraMap F' FY) ≠ ⊤ := by
   intro htop

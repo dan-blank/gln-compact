@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.BaseChange.IndependenceOfExtension
 import AnabelianGeometry.Foundations.Statements.BaseChange.Closure
 import AnabelianGeometry.Foundations.Statements.BaseChange.Part02
 import AnabelianGeometry.Foundations.HeckeAlgebras.HeckeKernels.KernelTrace

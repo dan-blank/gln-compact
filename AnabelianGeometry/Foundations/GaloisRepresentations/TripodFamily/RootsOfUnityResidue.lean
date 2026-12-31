@@ -1,13 +1,9 @@
 import AnabelianGeometry.Foundations.Curves.AffineCurves.Defs
-import AnabelianGeometry.Foundations.Curves.GoodReduction.AlmostEverywhere
-import AnabelianGeometry.Foundations.FundamentalGroups.Sections.FourPuncturedLineExample
+import AnabelianGeometry.Foundations.Curves.GoodReduction.ResidueFieldIsomorphism
+import AnabelianGeometry.Foundations.Curves.CubicCover.GenusOne
 import AnabelianGeometry.Foundations.Statements.Sections.ConstantCurves
-import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaModels.Conjugation
-import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaModels.StrongForm
 import AnabelianGeometry.Foundations.FundamentalGroups.LiftingAutomorphisms.Lemmas
-import AnabelianGeometry.Foundations.Curves.ProjectiveLinePlaces.PlaceOfPointInjective
-import AnabelianGeometry.Foundations.Curves.TowerReduction.ResidueMap
-import AnabelianGeometry.Foundations.Curves.TowerReduction.PlacesEquivariance
+import AnabelianGeometry.Foundations.Assembly.GoodReduction.Lift
 import AnabelianGeometry.Foundations.Curves.GoodReduction.GaussRingExtension
 
 noncomputable section
@@ -16,7 +12,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums SecGcInstI0.P HR.RatFuncPlaceTransport
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 variable {K : Type} [Field K]
 

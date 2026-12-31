@@ -1,6 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Combinatorics.BackAndForth.GradedEquivalence
-import AnabelianGeometry.Foundations.Assembly.FiniteClasses.Family
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
 import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.Representations
@@ -36,13 +35,6 @@ def IsNextLevel (V : FramedCuspidalLevel C n Qm G) (V₁ : FramedCuspidalLevel C
     ∃ al₁ ph₁ e₁, FrobeniusMarkingWitness V₁.π V₁.c (C i) S₁ (Fin.snoc lab y) Q al₁ ph₁ e₁ ∧ V₁.π e₁ = e ∧
       (∀ σ₁ σ, FrattiniFrame.IsRes l σ₁ σ → V₁.nu (al₁ σ₁) = V.nu (al σ)) ∧
       ∀ a b : (C i).L, ph (algebraMap _ _ a) = algebraMap _ _ b → ph₁ (algebraMap _ _ a) = algebraMap _ _ b
-
-def IsTracePair (V : FramedCuspidalLevel C n Qm G) (V' : FramedCuspidalLevel C n Qm G') (H : Subgroup G) (H' : Subgroup G') (f : G → ℤ_[l]) (f' : G' → ℤ_[l]) : Prop :=
-  f ∈ TT l H ∧ f' ∈ TT l H' ∧ ∀ i S lab Q al al' ph e e', FrobeniusMarkingWitness V.π V.c (C i) S lab Q al ph e →
-    FrobeniusMarkingWitness V'.π V'.c (C i) S lab Q al' ph e' → (∃ q : Qm, ∀ σ, V'.nu (al' σ) = q * V.nu (al σ) * q⁻¹) → f (V.π e) = f' (V'.π e')
-
-def Sim (V : FramedCuspidalLevel C n Qm G) (V' : FramedCuspidalLevel C n Qm G') (H : Subgroup G) (H' : Subgroup G') (g : G) (g' : G') : Prop :=
-  ∀ f f', IsTracePair V V' H H' f f' → f g = f' g'
 
 end MultiplicityOne₂
 open MultiplicityOne₂

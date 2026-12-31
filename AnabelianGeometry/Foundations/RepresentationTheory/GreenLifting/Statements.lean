@@ -24,15 +24,6 @@ def BrauerInductionNilpotent : Prop :=
   ∀ (G : Type) [Group G] [Finite G], ∃ (n : ℕ) (E : Fin n → Subgroup G) (φ : (i : Fin n) → E i → ℂ),
     (∀ i, Group.IsNilpotent (E i)) ∧ (∀ i, IsVirtualCharacter₂ (φ i)) ∧ ∀ g, ∑ i, inducedClassFunction₂ (E i) (φ i) g = 1
 
-def L1 : Prop :=
-  ∀ (k : Type) [Field k] [IsAlgClosed k] (G : Type) [Group G] [Finite G] (m : ℕ) (t : k → ℂ)
-    (U : G →* Matrix.GeneralLinearGroup (Fin m) k), Good (Nat.card G) t → m ≤ 1 → IsVirtualCharacter₂ (tf t U)
-
-def Green : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [IsAlgClosed k] [CharP k p]
-    (G : Type) [Group G] [Finite G] (m : ℕ) (U : G →* Matrix.GeneralLinearGroup (Fin m) k)
-    (te : kˣ →* ℂˣ), IsVirtualCharacter₂ (tf (teF te) U)
-
 end GreenBrauerCharacters
 end G
 end PadicSections

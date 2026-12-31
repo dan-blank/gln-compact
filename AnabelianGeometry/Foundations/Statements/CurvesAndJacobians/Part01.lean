@@ -44,10 +44,6 @@ def CartierOperator (p : ℕ) (h : C.F) : C.F :=
 
 end CoordinateDerivation₂
 
-def DerivationStatement : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → Nonempty (CoordinateDerivation₂ C)
-
 def DerivationStatementTwo : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
@@ -71,22 +67,6 @@ def CartierOperatorStatement : Prop :=
   ∀ (V : C.CurvePlace₂) (h : C.F), Δ.rs V (Δ.CartierOperator p h) ^ p = Δ.rs V h ∧
     ∀ τ : C.F, B.IsUnif V τ → Δ.rs V h = C.cf V τ 1 (h / Δ.dr τ)
 
-def ResidueStatement : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  (∀ h : C.F, ∑ᶠ V, Δ.rs V h = 0) ∧ B.HDiv.deg Δ.K₀ = 2 * (C.g : ℤ) - 2 ∧ C.ℓ Δ.K₀ = C.g ∧
-  ∀ D : C.Dv, (∀ ξ : C.CurvePlace₂ →₀ C.F, (∃ f, IsCongruentModAdeles C D ξ f) ↔ ∀ h ∈ Δ.FormsWithBoundedPoles (-D), Δ.pr ξ h = 0) ∧
-    ∀ (φ : Δ.FormsWithBoundedPoles (-D) →ₗ[Ω] Ω) (V : C.CurvePlace₂), ∃ x : C.F, ∀ h : Δ.FormsWithBoundedPoles (-D), φ h = Δ.rs V (x * h)
-
-def CurveDerivationStatementA : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  (∀ f : C.F, f ≠ 0 → (Δ.dl f ∈ Δ.FormsWithBoundedPoles 0 ↔ ∃ E : C.Dv, B.IsDivOf Ω C.F f (p • E))) ∧
-  (∀ (f : C.F) (E : C.Dv), B.IsDivOf Ω C.F f (p • E) → f ≠ 0 →
-    (Δ.dl f = 0 ↔ E ∈ B.Prin Ω C.F)) ∧
-  ((Submodule.span Ω {h | h ∈ Δ.FormsWithBoundedPoles 0 ∧ Δ.CartierOperator p h = h} : Set C.F) =
-    {h | ∀ e : ℕ, ∃ h' ∈ Δ.FormsWithBoundedPoles 0, (Δ.CartierOperator p)^[e] h' = h})
-
 def DerOn {R : Type} [Field R] (S : Subfield R) (δ : R → R) : Prop :=
   ∀ a ∈ S, ∀ b ∈ S, δ a ∈ S ∧ δ (a + b) = δ a + δ b ∧ δ (a * b) = a * δ b + b * δ a
 
@@ -105,25 +85,6 @@ def IsKodairaSpencerMap (L : IntermediateField K Ω) (D : Ω → Ω) (ks : C.F �
     ∀ q ∈ B.LSp (2 • Δ.K₀), Δ.pr ξ q = ks q
 
 end CoordinateDerivation₂
-
-def KodairaSpencerStatement : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ (L : IntermediateField K Ω) (D : Ω → Ω), DerOn L.toSubfield D →
-  (∃ (δ : C.F → C.F), ∃ x ∈ C.FunctionSubfieldOver L, IsDerivationLiftToFunctions C L D δ ∧ Δ.IsPolarPartOfDerivation L δ (Finsupp.single C.inf x)) ∧
-  (∃ ks : C.F → Ω, Δ.IsKodairaSpencerMap L D ks) ∧
-  (∀ δ δ' : C.F → C.F, IsDerivationLiftToFunctions C L D δ → IsDerivationLiftToFunctions C L D δ' →
-    ∀ f ∈ C.FunctionSubfieldOver L, δ' f - δ f = (δ' Δ.t₀ - δ Δ.t₀) * Δ.dr f) ∧
-  (∀ (δ : C.F → C.F) (t : C.F) (V : C.CurvePlace₂) (a : Ω), IsDerivationLiftToFunctions C L D δ → t ∈ C.FunctionSubfieldOver L →
-    B.IsUnif V (t - algebraMap Ω C.F a) → δ t ∈ V.1 → ∀ f ∈ C.FunctionSubfieldOver L, f ∈ V.1 → δ f ∈ V.1) ∧
-  ∀ (δ : C.F → C.F) (V : C.CurvePlace₂) (τ : C.F) (j : ℤ), IsDerivationLiftToFunctions C L D δ → C.IsRationalPointOver L V → τ ∈ C.FunctionSubfieldOver L →
-    B.IsUnif V τ → δ τ = 0 → ∀ f ∈ C.FunctionSubfieldOver L, C.cf V τ j (δ f) = D (C.cf V τ j f)
-
-def CurveDerivationStatementB : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ (E : IntermediateField K Ω) (g' : C.F) (Y Y' : C.Dv), B.IsDivOf Ω C.F g' (p • Y' - Y) → g' ≠ 0 →
-    Y ∈ RationallySpannedDivisors C E → Y' ∈ B.DegreeZeroDivisors Ω C.F → Δ.dl g' ∈ C.FunctionSubfieldOver E → ∀ a ∈ C.fl Y', a ^ p ∈ E
 
 def R2 : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]

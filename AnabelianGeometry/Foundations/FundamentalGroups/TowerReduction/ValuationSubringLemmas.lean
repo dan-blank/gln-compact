@@ -53,22 +53,5 @@ theorem valuation_comap_equiv_lt_one_iff {E E' : Type} [Field E] [Field E'] (e :
     refine ⟨hx, fun y hy hxy => hne (e y) hy ?_⟩
     rw [← map_mul, hxy, map_one]
 
-theorem valuationSubring_eq_of_le_of_lt_one {E : Type} [Field E] (V V' : ValuationSubring E) (h : V ≤ V')
-    (hm : ∀ x, V.valuation x < 1 → V'.valuation x < 1) : V = V' := by
-  apply le_antisymm h
-  intro x hx
-  by_contra hxV
-  have hx0 : x ≠ 0 := by rintro rfl; exact hxV V.zero_mem
-  have hi : x⁻¹ ∈ V := (V.mem_or_inv_mem x).resolve_left hxV
-  have h1 : V.valuation x⁻¹ < 1 := by
-    rw [valuation_lt_one_iff_mem_and_mul_ne_one]
-    refine ⟨hi, fun y hy hxy => hxV ?_⟩
-    have : y = x := by
-      field_simp at hxy
-      rw [← hxy]
-    rw [← this]; exact hy
-  have h2 := (valuation_lt_one_iff_mem_and_mul_ne_one V' x⁻¹).1 (hm _ h1)
-  exact h2.2 x hx (inv_mul_cancel₀ hx0)
-
 end G
 end PadicSections

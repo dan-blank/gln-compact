@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Ordinarity.TraceFormula.Defs
 import AnabelianGeometry.Foundations.Ordinarity.Frobenius.ModelPowers
 import AnabelianGeometry.Foundations.OrdinaryCovers.CartierOperator.Statements
 

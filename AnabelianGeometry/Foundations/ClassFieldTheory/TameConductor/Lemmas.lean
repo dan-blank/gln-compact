@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.WithLevel.Defs
 import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.RootStatements
 import AnabelianGeometry.Foundations.ClassFieldTheory.FrobeniusElements.WellDefinedValue
 import AnabelianGeometry.Foundations.LFunctions.EulerProducts.CompleteHomogeneousSums

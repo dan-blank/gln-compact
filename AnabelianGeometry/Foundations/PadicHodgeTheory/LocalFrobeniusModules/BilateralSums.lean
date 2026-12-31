@@ -35,12 +35,6 @@ def ValuedFrobeniusRingDatum.IsNormCompletion (ρ₀ : ℚ) (R : ValuedFrobenius
 def TwistedFrobeniusEigenvectors (f : ℕ) (R : ValuedFrobeniusRingDatum p P) (d : ℕ) (b : WittFractionField p P) : Set R.B :=
   {s | s = (⇑R.ψ)^[f] (R.j ((p : WittFractionField p P) ^ d / b) * s)}
 
-def DeepCompletionElements (ρ₀ : ℚ) (R : ValuedFrobeniusRingDatum p P) (N : ℤ) (D : ℚ) : Set R.B :=
-  {s | ∃ y ∈ B0 p ι ρ₀ ∩ DeepDigitsBelow p ι N D, ∃ ρ > ρ₀, ((N * ρ + D : ℚ) : WithTop ℚ) ≤ R.v ρ (s - R.j y)}
-
-def Orb (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P) (d : ℕ) (b G σ : WittFractionField p P) (s : R.B) : Prop :=
-  TwistedFrobeniusOperator p f d b σ = σ + G ∧ σ ∈ B0 p ι ρ₀ ∧ ConvergesAtAllLargerRadii p ρ₀ R (fun I => R.j ((TwistedFrobeniusOperator p f d b)^[I] σ)) s
-
 def Bd (ρ₀ C : ℚ) (b : WittFractionField p P) : Prop :=
   IsUnitWithoutZerosBeyondRadius p ι ρ₀ b ∧ b ∈ RadiusValuationAtLeast p ι 0 (-C) ∧ vv ι (dg p b 0) ≤ C ∧ 100 * C ≤ ρ₀
 
@@ -56,17 +50,6 @@ def H1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ
     ∀ ρ > ρ₀, ∀ s : ℕ → R.B, (∀ i, s i ∈ TwistedFrobeniusEigenvectors p f R d b) →
       (∀ n : ℚ, ∀ᶠ i in Filter.atTop, (n : WithTop ℚ) ≤ R.v ρ (s (i + 1) - s i)) →
       ∃ t ∈ TwistedFrobeniusEigenvectors p f R d b, ConvergesAtAllLargerRadii p ρ₀ R s t))
-
-def H2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
-  (∀ (d : ℕ) (C : ℚ) (b : WittFractionField p P) (δ : ℚ), 1 ≤ d → Bd p ι ρ₀ C b → C < ((p : ℚ) ^ f - 1) * δ →
-    (∀ G ∈ RadiusValuationAtLeast p ι 0 δ, ∃ (σ : WittFractionField p P) (s : R.B), Orb p ι ρ₀ f R d b G σ s ∧ s ∈ TwistedFrobeniusEigenvectors p f R d b ∧
-      ∀ N : ℤ, s - R.j σ ∈ DeepCompletionElements p ι ρ₀ R N δ) ∧
-    ∀ s ∈ TwistedFrobeniusEigenvectors p f R d b, (∀ σ ∈ B0 p ι ρ₀, (∀ N : ℤ, s - R.j σ ∈ DeepCompletionElements p ι ρ₀ R N δ) →
-        TwistedFrobeniusOperator p f d b σ - σ ∈ RadiusValuationAtLeast p ι 0 δ ∧ Orb p ι ρ₀ f R d b (TwistedFrobeniusOperator p f d b σ - σ) σ s) ∧
-      ∀ (N : ℤ) (i : ℕ), ∀ ρ > ρ₀, 3 * (d : ℚ) * ρ * ((p : ℚ) ^ f) ^ i ≤ δ → s ∈ DeepCompletionElements p ι ρ₀ R N δ →
-        ((((N : ℚ) + (d : ℚ) * (i : ℚ)) * ρ : ℚ) : WithTop ℚ) ≤ R.v ρ s))
 
 end Loc
 end G

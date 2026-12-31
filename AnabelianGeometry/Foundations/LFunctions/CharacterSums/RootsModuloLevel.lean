@@ -10,7 +10,6 @@ namespace CharacterSumRootsModLevel
 open KummerReductionSourceData AddL
 
 variable {p : ℕ} [Fact p.Prime] (k : Type) [Field k] {K : Type} [Field K] [Algebra k K] (om : TeichmullerMapData k p)
-def hv {F : Type} [Field F] : Option F → Fin 2 → F := fun t => t.elim ![1, 0] fun c => ![c, 1]
 structure LinePointClassData (K₀ : Type) [Field K₀] where
   (l q M₀ ρ τ : ℕ)
   ξ : Fin τ → Option (HE.Cl K₀)

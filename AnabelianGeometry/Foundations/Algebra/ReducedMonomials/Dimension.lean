@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ThetaSetProper.Statements
+import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.FormsCartierOperator
 import AnabelianGeometry.Foundations.Algebra.ReducedMonomials.Span
 
 namespace PadicSections

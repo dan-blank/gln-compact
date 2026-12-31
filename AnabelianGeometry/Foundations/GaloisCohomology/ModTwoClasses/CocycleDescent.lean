@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisCohomology.ModTwoClasses.GysinSequence
+import AnabelianGeometry.Foundations.Valuations.ReesIzumi.Statement
 
 namespace PadicSections
 namespace G

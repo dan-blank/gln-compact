@@ -1,12 +1,18 @@
-import AnabelianGeometry.Foundations.FundamentalGroups.Correspondences.CentralSeriesStep
-import AnabelianGeometry.Foundations.Statements.GraphsOfMaps.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.ProLTower.Clauses
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.Topology.Algebra.Group.Basic
+import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Defs
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import AnabelianGeometry.Foundations.Statements.Tripod.SmallImage
+import AnabelianGeometry.Foundations.LFunctions.CharacterSums.RootsModuloLevel
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
 import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroDatum.AutomorphismGroupCompact
 
 namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 section
 variable {K : Type} [Field K]

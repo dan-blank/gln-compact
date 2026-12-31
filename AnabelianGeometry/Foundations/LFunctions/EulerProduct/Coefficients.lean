@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.LFunctions.EulerProduct.EffectiveDivisors
+import AnabelianGeometry.Foundations.Statements.Places.Basic
+import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.OrderAtPlace
 import AnabelianGeometry.Foundations.LFunctions.EulerProducts.CompleteHomogeneousSums
 
 noncomputable section

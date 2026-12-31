@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.LPolynomialDivisibility.ExceptionalSet
+import AnabelianGeometry.Foundations.Assembly.KummerReduction.Statements
 
 noncomputable section
 

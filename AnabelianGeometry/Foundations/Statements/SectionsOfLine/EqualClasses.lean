@@ -1,4 +1,11 @@
-import AnabelianGeometry.Foundations.Statements.GraphsOfMaps.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.ProLTower.Clauses
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.Topology.Algebra.Group.Basic
+import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Defs
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import AnabelianGeometry.Foundations.Statements.Tripod.SmallImage
+import AnabelianGeometry.Foundations.LFunctions.CharacterSums.RootsModuloLevel
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
 import AnabelianGeometry.Foundations.Statements.SectionsOfLine.AlgebraicOverFunctionField
 
 namespace PadicSections
@@ -7,7 +14,6 @@ namespace PuncturedLineSections
 
 open B HR AffineCurveCorrespondences
 
-def C0 (l : ℕ) {k : Type} [Field k] (c : k ≃+* k) : Prop := ∀ (e : ℕ) (η : k), η ^ l ^ e = 1 → c η = η
 section
 variable {K : Type} [Field K] (p l : ℕ) {n : ℕ} (a : Fin n → Option (HE.Cl K))
 def FiniteMarkedPoints : Set (HE.Cl K) := {x | some x ∈ Set.range a}

@@ -77,9 +77,6 @@ theorem exists_eq_const_of_isDivOf_zero (hL : Module.finrank k (LSp (0 : HDiv k 
   simp only [SetLike.val_smul, Algebra.smul_def, mul_one] at this
   exact this.symm
 
-theorem functionFieldAut_ext₂ {s r : ConstantPreservingAut₃ k F} (h : s.σ = r.σ) : s = r := by
-  cases s; cases r; cases h; rfl
-
 def CPDesc_comp (x y : ConstantPreservingAut₃ k F) : ConstantPreservingAut₃ k F :=
   ⟨y.σ.trans x.σ, fun c => by
       obtain ⟨c1, h1⟩ := y.keep c
@@ -89,16 +86,6 @@ def CPDesc_comp (x y : ConstantPreservingAut₃ k F) : ConstantPreservingAut₃ 
       obtain ⟨c1, h1⟩ := x.keep_symm c
       obtain ⟨c2, h2⟩ := y.keep_symm c1
       exact ⟨c2, by rw [RingEquiv.symm_trans_apply, h1, h2]⟩⟩
-
-theorem CPDesc_comp_apply (x y : ConstantPreservingAut₃ k F) (f : F) :
-    (CPDesc_comp x y).σ f = x.σ (y.σ f) := rfl
-
-def CPDesc_id : ConstantPreservingAut₃ k F := ⟨RingEquiv.refl F, fun c => ⟨c, rfl⟩, fun c => ⟨c, rfl⟩⟩
-
-theorem CPDesc_push_id (V : HPlace k F) : HPlace.push (CPDesc_id (k := k) (F := F)) V = V := by
-  apply Subtype.ext
-  ext f
-  simp [HPlace.push, CPDesc_id, ValuationSubring.mem_comap]
 
 end DescA
 

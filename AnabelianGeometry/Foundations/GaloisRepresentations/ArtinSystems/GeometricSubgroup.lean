@@ -1,10 +1,9 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
-import AnabelianGeometry.Foundations.GaloisRepresentations.ArtinSystems.GroupStatement
 
 namespace PadicSections.G.GeometricGaloisSubgroup
 
-open PadicSections.G.RepresentationTraceConjugacy PadicSections.G.ProfiniteSystemConjugacy HE
+open HE
 
 def GeometricGaloisSubgroup₅ (L : Type) [Field L] (p : ℕ) : Subgroup (GK L) where
   carrier := {g | ∀ x ∈ kSet (K := L) p, g x = x}

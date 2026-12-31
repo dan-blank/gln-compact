@@ -1,12 +1,12 @@
 import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldDegree.ConstantsFinite
-import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusCorrespondenceLevels.FrobeniusConjugation
 import AnabelianGeometry.Foundations.Valuations.ResidueNorm.InertiaConjugation
 import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroDatum.AutomorphismGroupCompact
 import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldDegree.FrobeniusExtension
 import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.Restriction
 import AnabelianGeometry.Foundations.FundamentalGroups.ProLQuotient.AdmissibleSubgroups
-import AnabelianGeometry.Foundations.Statements.Places.SmallerCurve
-import AnabelianGeometry.Foundations.LFunctions.CharacterSums.ExactRoots
+import AnabelianGeometry.Foundations.Statements.Tripod.SmallImage
+import AnabelianGeometry.Foundations.LFunctions.CharacterSums.RootsModuloLevel
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
 import AnabelianGeometry.Foundations.FieldTheory.FiniteFields.CloseRoot
 import AnabelianGeometry.Foundations.Statements.Correspondences.SingleClosure
 
@@ -16,7 +16,7 @@ namespace PadicSections
 namespace G
 namespace AffineCurveCorrespondences
 
-open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums
+open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 variable {K : Type} [Field K] (p l : ℕ) [Fact p.Prime] [CharP K p]
 

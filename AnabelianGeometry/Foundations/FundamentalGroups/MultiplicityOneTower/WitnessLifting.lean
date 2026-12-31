@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.PowerActsTrivially
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.UnipotentModFrattini
 import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Restriction
 
 noncomputable section

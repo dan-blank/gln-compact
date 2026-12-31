@@ -33,18 +33,6 @@ theorem at_push_neg_of_involution {f : K[X]} (C : KCurve K F f) (s : B.ConstantP
       rw [map_sub, hy, hc, map_neg]; ring
     rw [e, Valuation.map_neg]; exact h.2
 
-theorem secondChart_at_push_neg_of_involution {f : K[X]} (C : KCurve K F f) (g : ℕ) (s : B.ConstantPreservingAut₃ K F)
-    (hs2 : ∀ z, s.σ (s.σ z) = z)
-    (hc : ∀ c : K, s.σ (algebraMap K F c) = algebraMap K F c) (hx : s.σ C.x = C.x)
-    (hy : s.σ C.y = -C.y) {V : B.HPlace K F} {u w : K} (h : C.IsSecondChartPoint g V u w) :
-    C.IsSecondChartPoint g (B.HPlace.push s V) u (-w) := by
-  refine ⟨(push_valuation_lt_one_iff₂ s hs2 V _).2 ?_, (push_valuation_lt_one_iff₂ s hs2 V _).2 ?_⟩
-  · rw [map_sub, map_inv₀, hx, hc]; exact h.1
-  · have e : s.σ (C.y / C.x ^ (g + 1) - algebraMap K F (-w)) =
-        -(C.y / C.x ^ (g + 1) - algebraMap K F w) := by
-      rw [map_sub, map_div₀, map_pow, hy, hx, hc, map_neg]; ring
-    rw [e, Valuation.map_neg]; exact h.2
-
 theorem inL_push_apply (s : B.ConstantPreservingAut₃ K F) {D : B.HDiv K F} {h : F} (hD : B.InL D h) :
     B.InL (B.HDiv.push s D) (s.σ h) := by
   intro W t ht

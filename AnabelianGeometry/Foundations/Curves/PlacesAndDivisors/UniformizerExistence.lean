@@ -82,17 +82,6 @@ theorem ex {k F : Type} [Field k] [Finite k] [Field F] [Algebra k F]
   · exact hγmax _ ⟨b, rfl, hxb, hb⟩
   · exact (lt_of_not_ge hxb).le.trans hxt
 
-theorem ext {k K L : Type} [Field k] [Finite k] [Field K] [Field L] [Algebra k K] [Algebra K L]
-    [Algebra k L] [IsScalarTower k K L] [FiniteDimensional K L] (hK : IsFunField k K)
-    (V : HPlace k L) : ∃ t : L, IsUnif V t := by
-  have hgen : Algebra.adjoin k (Set.range (AlgHom.id k L)) = ⊤ := by
-    rw [eq_top_iff]
-    intro z _
-    exact Algebra.subset_adjoin ⟨z, rfl⟩
-  obtain ⟨t, ht, htA⟩ := hK.2.1
-  exact ex (ConstantExtensionClosed.fg hK (AlgHom.id k L) hgen) (ConstantExtensionClosed.transc ht (AlgHom.id k L))
-    (ConstantExtensionFunctionField.alg htA (AlgHom.id k L) hgen) V
-
 end ExtensionUniformizerExists
 end G
 end PadicSections

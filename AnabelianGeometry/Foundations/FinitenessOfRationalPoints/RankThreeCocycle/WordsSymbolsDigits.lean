@@ -89,20 +89,5 @@ structure WordDerivationPair {p w₁ : ℕ} (Λ : WeightedWordData p w₁) (r : 
   der_cong : ∀ a : Fin 2 → ℤ, (∀ e e', (p : ℤ) ^ r ∣ a 0 * A 0 e e' + a 1 * A 1 e e') →
     ∀ n, ∀ f ∈ Fil p Λ.wt n, a 0 • der 0 f + a 1 • der 1 f ∈ Fil p Λ.wt (n + r)
 
-noncomputable def WordDerivationPair.D {p w₁ r : ℕ} {Λ : WeightedWordData p w₁} (δ : WordDerivationPair Λ r) (v j : ℕ) (u : Fin 3 → ℤ)
-    (a : Fin 2 → ℤ) (f : WordCombination₃ Λ.E) : WordCombination₃ Λ.E :=
-  (p : ℤ) ^ v • (a 0 • δ.der 0 f + a 1 • δ.der 1 f) + (p : ℤ) ^ j • wordBracket₂ Λ.x u f
-
-structure PencilAction {p w₁ r : ℕ} {Λ : WeightedWordData p w₁} {F : Type} [Group F] (Φ : WordSymbolFiltration Λ r F)
-    (δ : WordDerivationPair Λ r) (v j : ℕ) (G : Type) [Group G] (α : G →* MulAut F) where
-  u : G → Fin 3 → ℤ
-  a : G → Fin 2 → ℤ
-  u_mul : ∀ g h k, (p : ℤ) ^ r ∣ u (g * h) k - u g k - u h k
-  a_mul : ∀ g h e e', (p : ℤ) ^ r ∣ ∑ k, (a (g * h) k - a g k - a h k) * δ.A k e e'
-  onto : ∀ (u₀ : Fin 3 → ℤ) (a₀ : Fin 2 → ℤ), ∃ g,
-    (∀ k, (p : ℤ) ^ r ∣ u g k - u₀ k) ∧ ∀ e e', (p : ℤ) ^ r ∣ ∑ k, (a g k - a₀ k) * δ.A k e e'
-  act : ∀ g m, w₁ ≤ m → ∀ f ∈ Φ.S m, dev α g f ∈ Φ.S (m + v) ∧
-    Φ.sg (m + v) (dev α g f) - δ.D v j (u g) (a g) (Φ.sg m f) ∈ Fil p Λ.wt (m + v + r)
-
 end B
 end PadicSections
