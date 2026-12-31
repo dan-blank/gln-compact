@@ -146,8 +146,6 @@ namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)
 abbrev ComplexFinMatrix (N : ℕ) := Matrix (Fin N) (Fin N) ℂ
 def ip (Z W : ComplexFinMatrix N) : ℝ := (Z * W).trace.re / 2
-theorem traceForm_add_right₂ (Z W W' : ComplexFinMatrix N) : ip Z (W + W') = ip Z W + ip Z W' := by
-  simp [ip, Matrix.mul_add, trace_add]; ring
 theorem traceForm_smul_right₂ (Z W : ComplexFinMatrix N) (r : ℝ) : ip Z (r • W) = r * ip Z W := by
   simp [ip, Matrix.mul_smul, trace_smul]; ring
 theorem traceForm_sum_right {α : Type} (s : Finset α) (Z : ComplexFinMatrix N) (f : α → ComplexFinMatrix N) : ip Z (∑ a ∈ s, f a) = ∑ a ∈ s, ip Z (f a) := by

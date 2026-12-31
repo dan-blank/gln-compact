@@ -414,11 +414,6 @@ def scaledEntryForm (a b : Fin 2) (c : Λ) : TwoByTwoMatrixTuple Λ k →ₗ[Λ]
   map_add' v w := by simp [mul_add]
   map_smul' e v := by simp; ring
 theorem scaledEntryForm_apply (a b : Fin 2) (c : Λ) (v : TwoByTwoMatrixTuple Λ k) : scaledEntryForm a b c v = c * v 0 a b := rfl
-theorem blkOf_zero_inj {a b a' b' : Fin 2} (h : blkOf (0 : Fin (k + 1)) a' b' = blkOf 0 a b) : a' = a ∧ b' = b := by
-  have := congrArg Fin.val h
-  simp only [blkOf, Fin.val_zero, if_true] at this
-  have := a.2; have := b.2; have := a'.2; have := b'.2
-  constructor <;> apply Fin.ext <;> omega
 def coordinateSegment (A D : R →* (Fin (k + 1) → GL (Fin 2) Λ)) (hAD : ∀ r, A r 0 = 1 ∧ D r 0 = 1) (a b : Fin 2) (c : Λ)
     (hc : c * c = 1) : BlockSegment (matrixTupleRep₂ A D) (sProj (Λ := Λ) (k := k)) 1 (blkOf 0 a b) where
   D := AlternatingMap.ofSubsingleton Λ (TwoByTwoMatrixTuple Λ k) Λ 0 (scaledEntryForm a b c)
@@ -448,8 +443,6 @@ def coordinateSegment (A D : R →* (Fin (k + 1) → GL (Fin 2) Λ)) (hAD : ∀ 
       simp [fLin_apply, (hAD r).1, (hAD r).2]
     rw [this]
     simp
-theorem coordinateSegment_form_apply (A D : R →* (Fin (k + 1) → GL (Fin 2) Λ)) (hAD : ∀ r, A r 0 = 1 ∧ D r 0 = 1) (a b : Fin 2) (c : Λ)
-    (hc : c * c = 1) (u : Fin 1 → TwoByTwoMatrixTuple Λ k) : (coordinateSegment A D hAD a b c hc).D u = c * u 0 0 a b := rfl
 theorem exists_preBlocks (A D : R →* (Fin (k + 1) → GL (Fin 2) Λ)) (Js : Finset (Fin (k + 1))) :
     0 ∉ Js → ∀ m, m = 4 * Js.card → ∃ P : PartialBlockData (matrixTupleRep₂ A D) (sProj (Λ := Λ) (k := k)) m, (∀ j, ∃ i ∈ Js, P.bl j = componentBlock i) ∧
       ∀ r, (P.ξ r : Λ) = ∏ i ∈ Js, ((A r i).val.det * (D r i)⁻¹.val.det) ^ 2 := by

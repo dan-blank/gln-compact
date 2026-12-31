@@ -196,7 +196,6 @@ noncomputable section
 variable {p : ℕ} [hp : Fact p.Prime]
 def tA : Fl p →* AmaxRing p := (algebraMap (Ainf p) (AmaxRing p)).toMonoidHom.comp (teichmuller p)
 theorem teichmullerAmaxRing_eq (x : Fl p) : tA x = algebraMap (Ainf p) (AmaxRing p) (tm x) := rfl
-theorem teichmullerAmax_integerTilt (m : ℕ) (x : Fl p) : tmM (Pf.O p) m x = tA (x ^ p ^ m) := rfl
 theorem nF_one : nF (1 : Fl p) = 1 := by simp [nF]
 theorem nF_pow (x : Fl p) (k : ℕ) : nF (x ^ k) = nF x ^ k := by
   induction k with

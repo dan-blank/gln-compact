@@ -79,10 +79,6 @@ theorem realizes_add_pointwise {A B : Isob k} {Θ Θ' : Ideal Zb → G → ℂ} 
   simp [satI, Multiset.map_add, Multiset.sum_add]
 theorem realizes_zero : LocalLanglandsCorrespondence.Real (0 : Isob k) (RR (0 : Multiset (UnitaryHeckeCharacterOver k))) :=
   ⟨fun π m => absurd m (Multiset.notMem_zero _), ∅, fun P hP _ g _ => by simp [RR, satI]⟩
-theorem realizes_singleton_add {A B : Isob k} {c : UnitaryHeckeCharacterOver k} {F : Multiset (UnitaryHeckeCharacterOver k)} (a : LocalLanglandsCorrespondence.Real A c.R) (b : LocalLanglandsCorrespondence.Real B (RR F)) :
-    LocalLanglandsCorrespondence.Real (A + B) (RR ({c} + F)) := by
-  have e : RR ({c} + F) = fun P => c.R P + RR F P := funext fun P => by simp [RR]
-  exact e ▸ realizes_add_pointwise a b
 theorem realizes_multiset_add {A B : Isob k} {F F' : Multiset (UnitaryHeckeCharacterOver k)} (a : LocalLanglandsCorrespondence.Real A (RR F)) (b : LocalLanglandsCorrespondence.Real B (RR F')) :
     LocalLanglandsCorrespondence.Real (A + B) (RR (F + F')) := by
   have e : RR (F + F') = fun P => RR F P + RR F' P := funext fun P => by simp [RR]

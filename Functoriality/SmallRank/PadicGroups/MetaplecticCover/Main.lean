@@ -45,12 +45,6 @@ theorem schwartzBruhatInner_weilRepresentation (g : M.G) (Φ Ψ : SchwartzBruhat
   linear_combination (1 / 2 : ℂ) * h1 + (Complex.I / 2) * h2 +
     (1 / 2 : ℂ) * (ipS (M.ω g Φ) (M.ω g Ψ) - ipS (M.ω g Ψ) (M.ω g Φ) - ipS Φ Ψ + ipS Ψ Φ) * Complex.I_mul_I
 def box (v : Pl F) (ρ : Fin n → ℤ) : Set (Fin n → Fv F v) := {x | ∀ i, ‖x i‖ ≤ qv v ^ ρ i}
-theorem box_clopen (ρ : Fin n → ℤ) : IsClopen (box v ρ) := by
-  have : box v ρ = ⋂ i, (fun x => x i) ⁻¹' {y | ‖y‖ ≤ qv v ^ ρ i} := by ext; simp [box]
-  rw [this]
-  exact isClopen_iInter_of_finite fun i =>
-    (isClopen_ball v _ (zpow_pos (residueCard_pos₃ v) _).ne').preimage (continuous_apply i)
-theorem box_zero (ρ : Fin n → ℤ) : 0 ∈ box v ρ := fun i => by simpa using (zpow_pos (residueCard_pos₃ v) _).le
 open Classical in
 def IsBox (ρ : Fin n → ℤ) (Ψ : (Fin n → Fv F v) → ℂ) : Prop := ∀ x, Ψ x = if x ∈ box v ρ then Ψ 0 else 0
 theorem gam_pos {ρ} {Ψ : SchwartzBruhatSpace n v} (h : IsBox ρ Ψ.1) (h0 : Ψ ≠ 0) {y c} (hy : IsGam M y c) :

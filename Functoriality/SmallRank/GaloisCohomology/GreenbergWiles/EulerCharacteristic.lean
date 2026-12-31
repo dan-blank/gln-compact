@@ -783,8 +783,6 @@ instance : MulAction E.Γ (OrbitPlaceSubtype E) where
   smul σ w := ⟨σ • w.1, smul_mem_orbitPlaces E σ w.2⟩
   one_smul w := Subtype.ext (one_smul _ w.1)
   mul_smul σ τ w := Subtype.ext (mul_smul σ τ w.1)
-theorem OrbitPlaceSubtype.smul_val (σ : E.Γ) (w : OrbitPlaceSubtype E) : (σ • w).1 = σ • w.1 := rfl
-
 theorem placeOrder_action_unit (g : E.Γ) (w : ClassFieldsTheory.Pl E.K) (u : E.Kˣ) : ClassFieldsTheory.I.og w (E.aK g u) = ClassFieldsTheory.I.og (g⁻¹ • w) u := by
   have h1 := ClassFieldsTheory.I.valuation_eq_exp_neg_orderAtPlace w (E.aK g u)
   have h2 := ClassFieldsTheory.I.valuation_eq_exp_neg_orderAtPlace (g⁻¹ • w) u
@@ -888,19 +886,6 @@ theorem quotFin : Finite (Fn (Γ := E.Γ) (OrbitPlaceSubtype E) ⧸ LinearMap.ra
   rw [← fn_eq f] at e
   rw [e]
   exact Submodule.sum_mem _ fun w _ => zsmul_mem (hmem w) _
-
-theorem euler_additive_sUnits_eq_ker_add_places {h : ModuleCat.{0} (IntegralGroupRing₂ E.Γ) → ℤ} (hh : Add h) :
-    h (ModuleCat.of _ (O.U.comap O.κ)) = h (ModuleCat.of _ (LinearMap.ker (ψ E O))) +
-      h (ModuleCat.of _ (Fn (Γ := E.Γ) (OrbitPlaceSubtype E))) := by
-  have := fgE E O
-  have h1 := hh.1 (ModuleCat.of _ (LinearMap.ker (ψ E O))) (ModuleCat.of _ (O.U.comap O.κ))
-    (ModuleCat.of _ (LinearMap.range (ψ E O))) (LinearMap.ker (ψ E O)).subtype (ψ E O).rangeRestrict
-    this Subtype.val_injective (fun y =>
-      ⟨fun e => ⟨⟨y, LinearMap.mem_ker.2 (congrArg Subtype.val e)⟩, rfl⟩,
-        by rintro ⟨⟨z, hz⟩, rfl⟩; exact Subtype.ext (LinearMap.mem_ker.1 hz)⟩) (ψ E O).surjective_rangeRestrict
-  have h2 := add_inj hh (LinearMap.range (ψ E O)).subtype Subtype.val_injective (by
-    rw [Submodule.range_subtype]; exact quotFin E O)
-  exact h1.trans (congrArg _ h2.symm)
 
 end ContinuousAuxiliaryCharacter
 end PolarisedDeformation.GreenbergWilesCohomology
@@ -1497,8 +1482,6 @@ def aug : IntegralGroupRing₂ Γ →+ ℤ := cf fun _ => 1
 theorem subgroupProj_of (S : Subgroup Γ) (γ : Γ) : piS S (o γ) = if γ ∈ S then o γ else 0 := groupRingExtend_of _ γ
 theorem aug_o (γ : Γ) : aug (o γ) = 1 := groupRingExtend_of _ γ
 theorem aug_one : aug (1 : IntegralGroupRing₂ Γ) = 1 := by rw [← map_one (o (Γ := Γ)), aug_o]
-theorem subgroupProj_one (S : Subgroup Γ) : piS S 1 = 1 := by
-  rw [← map_one (o (Γ := Γ)), subgroupProj_of, if_pos S.one_mem]
 theorem o_smul_o (g γ : Γ) : o g • o γ = o (g * γ) := by rw [smul_eq_mul, map_mul]
 theorem subgroupProj_smul {S : Subgroup Γ} {s : Γ} (hs : s ∈ S) (x : IntegralGroupRing₂ Γ) : piS S (o s • x) = o s • piS S x := by
   refine groupRing_addHom_ext (f := (piS S).comp (StabilizerModules.oH s)) (g := (StabilizerModules.oH s).comp (piS S)) (fun γ => ?_) x
@@ -1509,12 +1492,6 @@ theorem subgroupProj_smul {S : Subgroup Γ} {s : Γ} (hs : s ∈ S) (x : Integra
 theorem aug_smul (s : Γ) (x : IntegralGroupRing₂ Γ) : aug (o s • x) = aug x := by
   refine groupRing_addHom_ext (f := aug.comp (StabilizerModules.oH s)) (g := aug) (fun γ => ?_) x
   simp only [AddMonoidHom.comp_apply, StabilizerModules.groupElementAddHom_apply₂, o_smul_o, aug_o]
-theorem subgroupProj_idempotent (S : Subgroup Γ) (x : IntegralGroupRing₂ Γ) : piS S (piS S x) = piS S x := by
-  refine groupRing_addHom_ext (f := (piS S).comp (piS S)) (g := piS S) (fun γ => ?_) x
-  simp only [AddMonoidHom.comp_apply, subgroupProj_of]
-  split_ifs
-  · rw [subgroupProj_of, if_pos ‹_›]
-  · simp
 theorem subgroupProj_norm_smul {S S' : Subgroup Γ} (h : S' ≤ S) (x : IntegralGroupRing₂ Γ) : piS S (GroupRingNormElement₂ S' • x) = GroupRingNormElement₂ S' • piS S x := by
   rw [TateCohomologyHigman.nm_smul, TateCohomologyHigman.nm_smul, map_sum]
   exact Finset.sum_congr rfl fun g _ => subgroupProj_smul (h g.2) x
@@ -1991,8 +1968,6 @@ theorem comp1 (w : Y) (Q : Subgroup Γ) (hQ : Q ≤ MulAction.stabilizer Γ w) (
 
 def prU (F : Form l p r Φ κ pr U D y ρ c) (w : Y) : SpU p D ρ U →+ SpU p D ρ U :=
   AddMonoidHom.mk' (fun a => ⟨prS F w a, splittingProj_mem_unitSubmodule F w a.2⟩) fun _ _ => Subtype.ext (map_add _ _ _)
-theorem coe_unitSplittingProj (w : Y) (a : SpU p D ρ U) : (prU F w a : Sp p D ρ) = prS F w a := rfl
-
 theorem cl_lift {w : Y} {S : Subgroup Γ} {z : Sp p D ρ} (hz : z ∈ ClU F w S) : ∃ h : z ∈ SpU p D ρ U,
     (⟨z, h⟩ : SpU p D ρ U) ∈ AddSubgroup.closure
       {x | ∃ g ∈ S, ∃ b : SpU p D ρ U, prU F w b = b ∧ x = o g • b - b} := by

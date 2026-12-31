@@ -48,97 +48,6 @@ end LocallySymmetricDeRham
 end
 end
 section
-open scoped Matrix Topology Classical ComplexConjugate
-open MeasureTheory Filter
-open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace LocallySymmetricDeRham
-namespace CuspCutoffLimit
-
-variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]
-  [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]
-  [Group Gf] [TopologicalSpace Gf] [MeasurableSpace Gf] [LG Gf] {S : Sym G A ι κ}
-  {Γ : Subgroup (G × Gf)} {Kf : Subgroup Gf} {m : ℕ}
-
-variable {μ : Measure G} [IsTwoSidedHaarMeasure μ] {Φ : G → Matrix (Finset ι) (Finset ι) ℝ}
-
-def cut (μ : Measure G) (Φ : G → Matrix (Finset ι) (Finset ι) ℝ) (b : G × Gf → ℝ) (T : ℝ) (y : G × Gf) : ℝ :=
-  ∫ z, Φ z ∅ ∅ * (if T < b (y.1 * z, y.2) then (1 : ℝ) else 0) ∂μ
-
-theorem phi_inv (hΦ : EulerPoincareKernel S μ Φ) {k : G} (hk : k ∈ S.K) (z : G) : Φ (k * z) ∅ ∅ = Φ z ∅ ∅ := by
-  rw [hΦ.eqL k hk z, Matrix.mul_apply, Finset.sum_eq_single ∅]
-  · have : Lam (S.adp k) ∅ ∅ = 1 := by simp [Lam]
-    rw [this, one_mul]
-  · intro Q _ hQ
-    rw [hΦ.deg z Q ∅ (by simpa using hQ), mul_zero]
-  · simp
-
-theorem cut_props (C : Cusps S Γ Kf m) (j₀ : Fin m) (hΦ : EulerPoincareKernel S μ Φ) : ∃ c M : ℝ, 0 ≤ c ∧ 0 ≤ M ∧ ∀ T : ℝ,
-    (∀ y, Continuous fun x => cut μ Φ (C.b j₀) T (x, y)) ∧
-    (∀ k ∈ S.K, ∀ u ∈ Kf, ∀ w : G × Gf, cut μ Φ (C.b j₀) T (w.1 * k, w.2 * u) = cut μ Φ (C.b j₀) T w) ∧
-    (∀ γ ∈ Γ, γ.1 ∈ (C.par j₀).P → ∀ w, cut μ Φ (C.b j₀) T (γ * w) = cut μ Φ (C.b j₀) T w) ∧
-    (∀ w, cut μ Φ (C.b j₀) T w ≠ 0 → T - c < C.b j₀ w) ∧
-    (∀ w, T + c < C.b j₀ w → cut μ Φ (C.b j₀) T w = 1) ∧ ∀ w, |cut μ Φ (C.b j₀) T w| ≤ M := by
-  have hφ := hΦ.cont ∅ ∅
-  have hs := hΦ.cs ∅ ∅
-  obtain ⟨c, hc0, hc⟩ := lipschitz_exists_height_bound_mul_compact C _ hs.isCompact
-  have hint : Integrable (fun z => |Φ z ∅ ∅|) μ := (hφ.integrable_of_hasCompactSupport hs).abs
-  refine ⟨c, ∫ z, |Φ z ∅ ∅| ∂μ, hc0, integral_nonneg fun _ => abs_nonneg _, fun T => ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩
-  · intro y
-    refine CuspHeightOrbitBound.conv_cont μ _ hφ hs (fun w => if T < C.b j₀ (w, y) then (1 : ℝ) else 0) ?_ 1 ?_
-    · exact Measurable.ite (measurableSet_lt measurable_const (C.meas j₀ y)) measurable_const measurable_const
-    · intro w; split_ifs <;> simp
-  · intro k hk u hu w
-    have hb : ∀ a : G, C.b j₀ (a, w.2 * u) = C.b j₀ (a, w.2) := fun a => by
-      simpa using C.right j₀ 1 S.K.one_mem u hu (a, w.2)
-    unfold cut
-    rw [← integral_mul_left_eq_self (fun z => Φ z ∅ ∅ * (if T < C.b j₀ (w.1 * z, w.2) then (1 : ℝ) else 0)) k]
-    refine integral_congr_ae (ae_of_all _ fun z => ?_)
-    have hinv : Φ z ∅ ∅ = Φ (k * z) ∅ ∅ := (phi_inv hΦ hk z).symm
-    show Φ z ∅ ∅ * (if T < C.b j₀ (w.1 * k * z, w.2 * u) then (1 : ℝ) else 0) =
-      Φ (k * z) ∅ ∅ * (if T < C.b j₀ (w.1 * (k * z), w.2) then (1 : ℝ) else 0)
-    rw [hb, mul_assoc w.1 k z, hinv]
-  · intro γ hγ hP w
-    unfold cut
-    refine integral_congr_ae (ae_of_all _ fun z => ?_)
-    have e : ((γ * w).1 * z, (γ * w).2) = γ * (w.1 * z, w.2) := by ext <;> simp [mul_assoc]
-    simp only [e, C.inv j₀ γ hγ hP]
-  · intro w hne
-    by_contra hle
-    push_neg at hle
-    apply hne
-    unfold cut
-    have : (fun z => Φ z ∅ ∅ * (if T < C.b j₀ (w.1 * z, w.2) then (1 : ℝ) else 0)) = fun _ => 0 := by
-      funext z
-      by_cases hz : z ∈ tsupport fun x => Φ x ∅ ∅
-      · have := hc j₀ w z hz
-        rw [if_neg (not_lt.2 (by linarith [(abs_le.1 this).2])), mul_zero]
-      · have : Φ z ∅ ∅ = 0 := image_eq_zero_of_notMem_tsupport (f := fun x => Φ x ∅ ∅) hz
-        rw [this, zero_mul]
-    rw [this]
-    simp
-  · intro w hw
-    unfold cut
-    refine Eq.trans (integral_congr_ae (ae_of_all _ fun z => ?_)) hΦ.one
-    by_cases hz : z ∈ tsupport fun x => Φ x ∅ ∅
-    · have := hc j₀ w z hz
-      simp only []
-      rw [if_pos (by linarith [(abs_le.1 this).1]), mul_one]
-    · have : Φ z ∅ ∅ = 0 := image_eq_zero_of_notMem_tsupport (f := fun x => Φ x ∅ ∅) hz
-      simp only [this, zero_mul]
-  · intro w
-    rw [← Real.norm_eq_abs]
-    refine norm_integral_le_of_norm_le hint (ae_of_all _ fun z => ?_)
-    rw [Real.norm_eq_abs, abs_mul]
-    split_ifs <;> simp
-
-end CuspCutoffLimit
-end LocallySymmetricDeRham
-end
-end
-section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis UnitaryBaseChange
@@ -558,9 +467,6 @@ theorem ol (hL : OpenLev L) : ∃ J : Subgroup Gf, IsOpen (J : Set Gf) ∧ ∀ c
 theorem continuous_of_form₂ (hL : OpenLev L) (hc : Form S Γ L c) : Continuous c := by
   obtain ⟨J, o, h⟩ := ol (S := S) (Γ := Γ) hL
   exact jc (fun y => (hc.2 y).cont) o (h c hc.1)
-theorem continuous_of_form0 (hL : OpenLev L) (hc : IsContinuousForm S Γ L c) : Continuous c := by
-  obtain ⟨J, o, h⟩ := ol (S := S) (Γ := Γ) hL
-  exact jc hc.2 o (h c hc.1)
 theorem continuous_dRight_of_form (hL : OpenLev L) (hc : Form S Γ L c) (Z) : Continuous (dRight S Z c) := by
   obtain ⟨J, o, h⟩ := ol (S := S) (Γ := Γ) hL
   refine jc (fun y => ((hc.2 y).smooth_rightLieDerivative Z).cont) o fun x y u hu => ?_

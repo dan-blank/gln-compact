@@ -344,11 +344,6 @@ end TotallyRealModularity.Kw
 end
 end
 section
-namespace TotallyRealModularity.KhareWintenbergerLifts
-theorem khareWintenberger_implication : T.KhareWintenbergerImplication := Kw.main
-end TotallyRealModularity.KhareWintenbergerLifts
-end
-section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing PolarisedDeformation PolarisedDeformation.df4 TotallyRealModularity.KhareWintenbergerLifts Module
 

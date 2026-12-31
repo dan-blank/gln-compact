@@ -668,10 +668,6 @@ theorem pre_comp {P Y Z X : SmallScheme₂} (p : P ⟶ Y) (q : Y ⟶ Z) (a : Z �
     (h : ⊤ ≤ (p ≫ q) ⁻¹ᵁ (a ⁻¹ᵁ U)) : ⊤ ≤ p ⁻¹ᵁ (a' ⁻¹ᵁ U) := by
   subst e; simpa only [Scheme.Hom.comp_preimage] using h
 
-theorem pre_comp' {P Y Z X : SmallScheme₂} (p : P ⟶ Y) (q : Y ⟶ Z) (a : Z ⟶ X) (a' : Y ⟶ X) (e : q ≫ a = a') {U : X.Opens}
-    (h : ⊤ ≤ p ⁻¹ᵁ (a' ⁻¹ᵁ U)) : ⊤ ≤ (p ≫ q) ⁻¹ᵁ (a ⁻¹ᵁ U) := by
-  subst e; simpa only [Scheme.Hom.comp_preimage] using h
-
 theorem alg_val {κ zv φ τ Θ B A T S tt : ℂ} {k e : ℕ} (hA : A ≠ 0) (e1 : tt = zv * S ^ e) (e2 : tt = Θ ^ (k * e) * T)
     (e3 : T = τ * B ^ (k * e)) (e4 : S = φ * A ^ k) (e5 : A = κ * Θ * B) : κ ^ (k * e) * zv * φ ^ e = τ := by
   subst e3 e4 e5

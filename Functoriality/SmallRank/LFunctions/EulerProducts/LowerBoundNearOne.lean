@@ -101,16 +101,6 @@ theorem SymmetricSquareLowerBound₂.trans {ι ι' : Type} {n} {q : ι → ℝ} 
   calc a v ≤ M := (iSym_bd (hy v) (xb v)).2
     _ = M * M * M⁻¹ := by field_simp
     _ ≤ _ := by gcongr; exact b v
-theorem isSat_uniq {F : Type} [Field F] [NumberField F] {v : Pl F} {n} {𝔣 : SymplecticTransfer.Fam n v} {χ χ'} (h : 𝔣.IsSat χ)
-    (h' : 𝔣.IsSat χ') : χ = χ' := funext fun i => by
-  classical
-  obtain ⟨b⟩ := AutomorphicComparison.nonempty_B 𝔣.β i
-  have d : (Matrix.diagonal (Pi.mulSingle b (SymplecticTransfer.unif v).val : 𝔣.β.B i → _)).det = (SymplecticTransfer.unif v).val := by
-    rw [Matrix.det_diagonal, Finset.prod_pi_mulSingle']; simp
-  have := (𝔣.δ i).irr.1
-  obtain ⟨y, hy⟩ := exists_ne (0 : (𝔣.δ i).V)
-  have e := (h i (Matrix.GeneralLinearGroup.mkOfDetNeZero _ (d.symm ▸ (SymplecticTransfer.unif v).ne_zero)) d).symm.trans (h' i _ d)
-  exact smul_left_injective ℂ hy (DFunLike.congr_fun e y)
 open SymmetricPowerDeduction SymmetricPowerDeduction.AutomorphicData SymmetricPowerDeduction.FamiliesAndTraces in
 theorem first {K : TotallyRealSubfield} {c : TotallyRealFieldFinitePlace K → ℕ → ℂ} {w : TotallyRealFieldFinitePlace K → ℂ} (hw : ∀ v, ‖w v‖ ≤ 1) (S : Finset (SymmetricPowerDeduction.Pl K))
     (hc : ∀ v, Sum.inl v ∉ S → (∀ k, ‖c v k‖ ≤ 1) ∧ c v 1 = w v) : ∃ C, ∀ s : ℝ, 1 < s → ∀ L, HasPartialEulerProduct c S s L →
@@ -174,25 +164,6 @@ open Filter Topology
 noncomputable section
 namespace RankinSelbergTheory
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData
-def HasUnitarySatakeLowerBound {W : AutomorphicData} {K : TotallyRealSubfield} (n : ℕ) (φ : W.Fam K) : Prop := ∃ y : TotallyRealFieldFinitePlace K → Fin n → ℂ, (∀ v i, ‖y v i‖ = 1) ∧
-  (∀ᶠ v in cofinite, sat (φ (.inl v)) = Finset.univ.val.map (y v)) ∧ SymmetricSquareLowerBound₂ (fun v => (qv v : ℝ)) y
-def PartialLFunctionContinuation (W : AutomorphicData) : Prop := ∀ {K} (ρ : W.Cusp K), ∀ᶠ S : Finset (SymmetricPowerDeduction.Pl K) in atTop, ∃ (L : ℂ → ℂ) (x₀ : ℝ),
-  DifferentiableOn ℂ L {s | 1 < s.re} ∧ ∀ s : ℂ, x₀ < s.re →
-    HasPartialEulerProduct (fun v k => (tr (W.par ρ) v k ^ 2 + tr (W.par ρ) v (2 * k)) / 2) S s (L s)
-def TemperedRankLeThree (W : AutomorphicData) : Prop := ∀ (K : TotallyRealSubfield) (π : W.Cusp K), W.rank π ≤ 3 → ∀ v, IsTemperedAt π v
-def FamilyLFunctionLowerBound {F : Type} [Field F] [NumberField F] [NumberField.IsTotallyReal F] {S0 : Finset (AdelicSymplecticBasics.Pl F)} {n : ℕ} {b0 : ℝ} (ψ : SymplecticTransfer.GlobalAddCharacter F S0)
-    (φ : SymplecticTransfer.Datum F S0 n b0) : Prop := ∀ (T : Finset (SymplecticTransfer.Pf F S0)) (χ : ∀ v, (φ.fam v).Z),
-  (∀ v ∉ T, (φ.fam v).Good (ψ.loc v) ∧ (φ.fam v).IsSat (χ v) ∧ ∀ i, ‖χ v i‖ = 1) →
-  SymmetricSquareLowerBound₂ (fun v : {v // v ∉ T} => SymplecticTransfer.qv v.1.1) fun v => (φ.fam v.1).y (χ v.1) (φ.z v.1)
-theorem ex_fin {M : Multiset ℂ} {n} (h : M.card = n) : ∃ y : Fin n → ℂ, M = Finset.univ.val.map y := by
-  subst h
-  induction M using Quot.ind with | _ l => exact ⟨l.get, ((Fin.univ_val_map _).trans (congrArg _ l.ofFn_get)).symm⟩
-theorem summable_qv_rpow_neg {K : TotallyRealSubfield} (s : ℝ) (h : 1 < s) : Summable fun v : TotallyRealFieldFinitePlace K => (qv v : ℝ) ^ (-s) :=
-  (Equiv.subtypeUnivEquiv (p := fun v : TotallyRealFieldFinitePlace K => Sum.inl v ∉ (∅ : Finset (SymmetricPowerDeduction.Pl K))) (by simp)).symm.summable_iff.2
-    ((FamiliesAndTraces.places_out (K := K) ∅).2.1 s h)
-theorem tend_re : Tendsto (fun s : ℝ => (s : ℂ)) (𝓝[>] 1) (𝓝[≠] 1) :=
-  tendsto_nhdsWithin_iff.2 ⟨(Complex.continuous_ofReal.tendsto' 1 1 rfl).mono_left nhdsWithin_le_nhds,
-    eventually_nhdsWithin_of_forall fun s (h : 1 < s) e => h.ne' (Complex.ofReal_eq_one.1 e)⟩
 theorem dens_of {ι : Type} {q : ι → ℝ} {z : ι → ℂ} {l : ℕ} (hl : 0 < l) (q0 : ∀ v, 0 < q v) (hz : ∀ v, z v ^ l = 1)
     (hs : ∀ s : ℝ, 1 < s → Summable fun v => q v ^ (-s)) (h : ∀ j, ∃ C, j < l → ∀ᶠ s : ℝ in 𝓝[>] 1,
       ∑' v, (z v ^ j).re * q v ^ (-s) ≤ (if j = 0 then Real.log (s - 1)⁻¹ else 0) + C) :

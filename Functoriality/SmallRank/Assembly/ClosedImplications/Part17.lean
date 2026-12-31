@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part02
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part04
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part05
@@ -7,15 +6,6 @@ import Functoriality.SmallRank.Assembly.ClosedImplications.Part07
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part13
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part16
 set_option linter.unusedSectionVars false
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace TotallyRealModularity
-include hGA1 hCoh hSBg hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.ModularityImplications.serreAny : SerreAny := (FurtherClosedImplications.ModularityImplications.H.serreAny hGA1 hCoh hSBg hCRe) (UnitaryTraceFormula.spec_of htwistedSpectral)
-include hGA1 hCoh hSBg hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.ModularityImplications.serreAll : SerreAll := (FurtherClosedImplications.ModularityImplications.H.serreAll hGA1 hCoh hSBg hCRe) (UnitaryTraceFormula.spec_of htwistedSpectral)
-end TotallyRealModularity
-end
 section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
 open scoped Matrix Pointwise Classical
@@ -66,22 +56,7 @@ include hGA1 hSBg in
 theorem _root_.FurtherClosedImplications.ModularityImplications.D.residualPotentialAutomorphy_finiteField : G.ResidualPotentialAutomorphy 24 G.cT := topOf DworkFamily.G.fam₂ exists_modulus_of_order mon dworkFibreDeterminant_holds (twistedDworkCurve_implication MoretBaillyTheory.moretBaillyTotallyReal_holds dworkFibreDeterminant_holds) (wtOf DworkFamily.Z.stk)
   ((FurtherClosedImplications.ModularityImplications.D.seedOf hGA1) DworkFamily.Z.stk (ModusPonensForm.main_theorem_of_hypothesis hGA1) cc) (prime_switch_implication (FurtherClosedImplications.ModularityImplications.galGL hGA1 hSBg) (residual_automorphy_implication (ClosedImplications.FirstModularityImplications.bcX hGA1) (cuspCMOf chebotarevDegreeOne_holds) qCh BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂))
   (liftingStepReduction_holds (FurtherClosedImplications.ModularityImplications.lift1 hGA1 hSBg) ((FurtherClosedImplications.ModularityImplications.iwahoriLevelBaseChange_of hGA1) (ClosedImplications.AutomorphicImplications.tb0 hGA1)) splitAbsorbingFieldTower_holds RankTwoModularityLifting.uni) G.lgK G.intersectionSolubleTotallyReal_holds chebotarevDegreeOne_holds
-include hGA1 hCoh hSBg hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.ModularityImplications.D.fontaineMazur_oddWeight_finiteField : G.FontaineMazurOddWeight 24 G.cT := (FurtherClosedImplications.ModularityImplications.G.fontaineMazurOddWeight_of_residual₂ hGA1 hCoh hCRe) (UnitaryTraceFormula.spec_of htwistedSpectral) G.lgK 24 G.cT (by norm_num) (FurtherClosedImplications.ModularityImplications.D.residualPotentialAutomorphy_finiteField hGA1 hSBg)
-include hGA1 hCoh hSBg hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.ModularityImplications.D.fontaineMazur_second_statement : G.FontaineMazurStatements.FontaineMazurAnyResidueField := fontaineMazur_any_residue_field_of_oddWeight (FurtherClosedImplications.ModularityImplications.D.fontaineMazur_oddWeight_finiteField hGA1 hCoh hSBg hCRe htwistedSpectral) largeImageCriterion_holds RamanujanSelberg.up
 end TotallyRealModularity.D
-end
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace TotallyRealModularity
-include hGA1 hCoh hSBg hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.ModularityImplications.serre_fontaineMazur_compatibleSystems : (Main ∧ HasseWeilTotallyReal ∧ SatoTateNonCMTotallyReal ∧ SerreCMCriterion ∧ RealJModularityCMField ∧ ReciprocalGenusTwoModularity) ∧
-    (SerreAny ∧ SerreAll ∧ SerreFiniteFlatAnyCharacter ∧ SerreFlat) ∧
-    (G.FontaineMazurStatements.FontaineMazurParallelWeight ∧ G.FontaineMazurStatements.FontaineMazurAnyResidueField ∧ FontaineMazurOrdinaryAnyCharacter ∧ FontaineMazurOrdinaryLevelPrimeToP) ∧ (G.FontaineMazurStatements.CompatibleSystemModularityParallel ∧ OrdinaryCompatibleSystemModular) :=
-  ⟨⟨(ClosedImplications.FirstModularityImplications.main hGA1 hCoh hSBg), (FurtherClosedImplications.ModularityImplications.mainZ hGA1 hCoh hSBg), (ClosedImplications.FirstModularityImplications.satoTateCM hGA1 hCoh hSBg), cmCrit, (FurtherClosedImplications.ModularityImplications.realJAll hGA1 hCoh hSBg), (ClosedImplications.FirstModularityImplications.genus2 hGA1 hCoh hSBg)⟩, ⟨(FurtherClosedImplications.ModularityImplications.serreAny hGA1 hCoh hSBg hCRe htwistedSpectral), (FurtherClosedImplications.ModularityImplications.serreAll hGA1 hCoh hSBg hCRe htwistedSpectral), (FurtherClosedImplications.ModularityImplications.serreFlatN hGA1 hCoh hSBg), (FurtherClosedImplications.ModularityImplications.serreFlat hGA1 hCoh hSBg)⟩,
-    ⟨(FurtherClosedImplications.ModularityImplications.G.fm hGA1 hCoh hSBg hCRe htwistedSpectral), (FurtherClosedImplications.ModularityImplications.D.fontaineMazur_second_statement hGA1 hCoh hSBg hCRe htwistedSpectral), (FurtherClosedImplications.ModularityImplications.fontaineMazurOrdN hGA1 hCoh hSBg), (FurtherClosedImplications.ModularityImplications.fontaineMazurOrdL hGA1 hCoh hSBg)⟩, (FurtherClosedImplications.ModularityImplications.G.sys hGA1 hCoh hSBg hCRe htwistedSpectral), (FurtherClosedImplications.ModularityImplications.ordinaryCompatibleSystemModular_holds₂ hGA1 hCoh hSBg)⟩
-end TotallyRealModularity
 end
 section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)

@@ -83,15 +83,7 @@ end
 section
 namespace LocalHarmonicAnalysis
 open AutomorphicRepresentationsGL
-theorem strongMultiplicityOne_of_locP_of_isobaric (du : ∀ (W W' : Type) [Fintype W] [Fintype W'] n, StrongMultiplicityOne₂.WhittakerFunctionalUniqueness₃ W W' n) (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (J : JacquetShalikaIsobaricClassification) :
-    StrongMultiplicityOne₃ := strongMultiplicityOne_of_isobaric flathAll P.ht (isobaricStrongMultiplicityOne_of_flath W P flathAll (StrongMultiplicityOne₂.lF flathAll) (StrongMultiplicityOne₂.multiplicityOne_of_whittakerUniqueness du) J)
-end LocalHarmonicAnalysis
-end
-section
-namespace LocalHarmonicAnalysis
-open AutomorphicRepresentationsGL
 theorem StrongMultiplicityOne₂.uq : StrongMultiplicityOne₂.MatrixDatumUniqueness := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ M μ _ _ _ _ _ a b c d e => M.uniq μ a b c d e
 theorem multiplicityOne₄ : MultiplicityOne₃ := StrongMultiplicityOne₂.multiplicityOne_of_whittakerUniqueness (StrongMultiplicityOne₂.du StrongMultiplicityOne₂.uq)
-theorem strongMultiplicityOne_of_isobaric₃ (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (J : JacquetShalikaIsobaricClassification) : StrongMultiplicityOne₃ := strongMultiplicityOne_of_locP_of_isobaric (StrongMultiplicityOne₂.du StrongMultiplicityOne₂.uq) W P J
 end LocalHarmonicAnalysis
 end

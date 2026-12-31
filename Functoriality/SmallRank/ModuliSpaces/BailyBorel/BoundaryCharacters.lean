@@ -669,15 +669,9 @@ theorem ratioPolyHom_X (x : BaseVarietyData F) (l : Fin x.M) : ratioPolyHom x (M
 def baseChartCharacter (x : BaseVarietyData F) (p : Sp ℂ ⟶ x.XC) (hp : p ≫ x.fC = 𝟙 _) (h : ⊤ ≤ p ⁻¹ᵁ x.U) : x.B →ₐ[ℂ] ℂ :=
   UnitarySimilitudeShimura.AutomorphicAmpleness.evA (f := x.fC) ⟨p, hp⟩ x.U h
 
-theorem baseChartCharacter_apply (x : BaseVarietyData F) (p : Sp ℂ ⟶ x.XC) (hp : p ≫ x.fC = 𝟙 _) (h : ⊤ ≤ p ⁻¹ᵁ x.U) (b : x.B) :
-    baseChartCharacter x p hp h b = evalAt p x.U h b := rfl
-
 def correspondenceChartCharacter {x : BaseVarietyData F} {l : ℕ} {c : Cor l x.f x.ω} (y : AdaptedCorrespondenceData x c) (p : Sp ℂ ⟶ y.y.Y) (hp : p ≫ y.y.g = 𝟙 _)
     (h : ⊤ ≤ p ⁻¹ᵁ y.U₁) : y.B →ₐ[ℂ] ℂ :=
   UnitarySimilitudeShimura.AutomorphicAmpleness.evA (f := y.y.g) ⟨p, hp⟩ y.U₁ h
-
-theorem correspondenceChartCharacter_apply {x : BaseVarietyData F} {l : ℕ} {c : Cor l x.f x.ω} (y : AdaptedCorrespondenceData x c) (p : Sp ℂ ⟶ y.y.Y) (hp : p ≫ y.y.g = 𝟙 _)
-    (h : ⊤ ≤ p ⁻¹ᵁ y.U₁) (b : y.B) : correspondenceChartCharacter y p hp h b = evalAt p y.U₁ h b := rfl
 
 section X
 variable (x : BaseVarietyData F) [IsQuasiCompactSeparated x.XC] [IsLocallyNoetherian x.XC] [IsAffineHom x.b]

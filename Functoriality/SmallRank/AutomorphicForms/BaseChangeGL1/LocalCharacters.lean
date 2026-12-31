@@ -1,4 +1,6 @@
-import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.Defs
+import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.Statement
+import Functoriality.SmallRank.Statements.AutomorphicRepresentations.ClassificationAndLFunctions
+import Functoriality.SmallRank.Statements.AutomorphicRepresentations.PotentialAutomorphy
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.GaloisTransport
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
@@ -45,19 +47,12 @@ theorem ActsByCharacterDet.uniq {a b : (Fv K v)ˣ → ℂ} {ρ : Rp (GLv (Fin 1)
   have := (h (GeneralLinearGroup.scalar _ x) y).symm.trans (h' _ y)
   rw [det_scalar', Fintype.card_fin, pow_one] at this
   exact smul_left_injective ℂ y0 this
-theorem One.reidx {ι' : Type} [Fintype ι'] [DecidableEq ι'] (e : ι' ≃ ι) (h : One ρ c) : One (reidx e ρ) c :=
-  ⟨fun g y => (h.act _ y).trans (congrArg (fun x => (c x : ℂ) • y) (Units.ext (det_reindexAlgEquiv (Fv K v) (Fv K v) e g.val))), h.2⟩
 theorem one_loc (χ : Hecke K) (v) : One (χ.cusp.loc v) (χ.loc v) :=
   (one_chr _).of_iso ((LocalHarmonicAnalysis.locAll.1 _ _ _ v).2.2.1 _ (χ.isLoc v))
 theorem ex_one {ρ : Rp (GLv (Fin 1) v)} (g : ρ.Good) : ∃ c : (Fv K v)ˣ →* ℂˣ, Continuous c ∧ One ρ c :=
   (Ld.exists_iso_character_twist_of_gl_one g).imp fun c h => ⟨h.1, (one_chr c).of_iso h.2⟩
 theorem comm1 {A : Type} [CommRing A] (a b : GL (Fin 1) A) : a * b = b * a := Units.ext (by
   ext i j; simp [mul_apply, Subsingleton.elim i 0, Subsingleton.elim j 0, mul_comm])
-theorem blocks1 (β : SymplecticTransfer.Blocks 1) : β = borel 1 := by
-  obtain ⟨r, b, m, s⟩ := β
-  obtain rfl : r = 1 := le_antisymm (by simpa using Fintype.card_le_of_surjective b s) (b 0).pos
-  obtain rfl : b = id := Subsingleton.elim _ _
-  rfl
 instance uB (i) : Unique ((borel 1).B i) := ⟨⟨⟨0, Subsingleton.elim (α := Fin 1) _ _⟩⟩, fun _ => Subsingleton.elim _ _⟩
 instance uF : Unique (Fin (borel 1).r) := inferInstanceAs (Unique (Fin 1))
 theorem borel_one_rho_eq_zero (i) : (borel 1).rho i = 0 := by

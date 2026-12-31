@@ -240,8 +240,6 @@ theorem ProductIntegratedOperator.testFunction_eq_sum_convolution {E : Character
   rfl
 theorem ProductIntegratedOperator.componentwise_lift_apply {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ι : Type) [Fintype ι] (A : V →L[ℂ] V)
     (x : PiLp 2 (fun _ : ι => V)) (p : ι) : cwL ι A x p = A (x p) := rfl
-theorem ProductIntegratedOperator.ci_ap {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (I : V ≃ₗᵢ[ℂ] V) (x : V) :
-    I.toContinuousLinearEquiv.toContinuousLinearMap x = I x := rfl
 theorem ProductIntegratedOperator.sIG_apply {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (d : LatticeDatumChoices E n) {δ : (A0 E n).I → Type}
     [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (w : ∀ i, (SymmetricComplexGL (n + 1)).CoefficientSystem (δ i)) (c : GlobalCochainSpace d δ) (p : IxC E n δ) :
     sIG d w c p = ∑ q : IxC E n δ, (∏ i, sI (w i) (p i) (q i)) • c q := rfl

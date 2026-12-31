@@ -23,8 +23,6 @@ theorem I_kf (f : CuspFiniteVectorSpan π) : IsKFiniteVector₂ (ur D.E) (Automo
 theorem I_on {x} (h : IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) x) : ∃ f, I D f = x := by
   obtain ⟨φ, rfl⟩ := D.range tp h
   exact ⟨⟨φ.1, mem_FS.2 ((D.fin_iff φ).2 h)⟩, rfl⟩
-theorem embedding_right_translate (g) (f f' : CuspFiniteVectorSpan π) (e : f'.1 = rt g f.1) : I D f' = Complex.exp (D.s * tG g) • D.E.ρ g (I D f) :=
-  (congrArg D.i (Subtype.ext e)).trans (D.eqv g ⟨f.1, FS_le f.2⟩)
 theorem rt_mem_FS {g} (h : ∀ (D : Dat π) x, IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) x → IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) (D.E.ρ g x)) {f}
     (hf : f ∈ CuspFiniteVectorSpan π) : rt g f ∈ CuspFiniteVectorSpan π := by
   obtain ⟨D⟩ := dat π
@@ -38,7 +36,6 @@ theorem kf_mul {H : Type} [Group H] [TopologicalSpace H] (σ : UnitaryContinuous
     (Submodule.span_mono (by rintro _ ⟨k', h, rfl⟩; exact ⟨k' * k, mul_mem h hk, σ.mul _ _ _⟩))
 theorem FS_K {k} (hk : k ∈ AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) {f} (hf : f ∈ CuspFiniteVectorSpan π) : rt k f ∈ CuspFiniteVectorSpan π :=
   rt_mem_FS (fun D x hx => kf_mul (ur D.E) hk hx) hf
-theorem FS_f (h) {f} (hf : f ∈ CuspFiniteVectorSpan π) : rt (1, h) f ∈ CuspFiniteVectorSpan π := rt_mem_FS (fun D x hx => kf_fin D hx h) hf
 variable {D} {w : AutomorphicRepresentationsGL.RP K} {A : URep (GL (Fin n) ℝ)} {ι : A.E →L[ℂ] D.E.E}
 def KFiniteToCuspMap (h : Good D w A ι) : KFiniteVectorSpace A →ₗ[ℂ] CuspFiniteVectorSpan π :=
  {toFun v := (I_on D (h.2 v)).choose
@@ -158,27 +155,4 @@ theorem hasDerivAt_rho_expG_Lu (X) (f : CuspFiniteVectorSpan π) (t : ℝ) : Has
   show HasDerivAt _ _ _
   simp only [e, embedding_kFiniteToCuspMap, ← a.1]
   exact (ι.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (hasDerivAt_rho_expG A X v t)
-theorem norm_Lu_pow_le_pow_mul_factorial (X) (f : CuspFiniteVectorSpan π) : ∃ C R : ℝ, 0 ≤ C ∧ 0 < R ∧ ∀ m, ‖I D ((UnitaryLieAction D w X ^ m) f)‖ ≤ C * R ^ m * m.factorial := by
-  obtain ⟨A, h⟩ := ind D w
-  refine h
-    { carrier := {f | ∃ C R : ℝ, 0 ≤ C ∧ 0 < R ∧ ∀ m, ‖I D ((UnitaryLieAction D w X ^ m) f)‖ ≤ C * R ^ m * m.factorial}
-      zero_mem' := ⟨0, 1, le_rfl, one_pos, by simp⟩
-      add_mem' := fun ⟨C, R, a, b, c⟩ ⟨C', R', a', b', c'⟩ => ⟨C + C', R + R', by positivity, by positivity, fun m => by
-        rw [map_add, map_add, add_mul, add_mul]
-        exact (norm_add_le _ _).trans (add_le_add ((c m).trans (by gcongr; linarith)) ((c' m).trans (by gcongr; linarith)))⟩
-      smul_mem' := fun z _ ⟨C, R, a, b, c⟩ => ⟨‖z‖ * C, R, by positivity, b, fun m => by
-        rw [map_smul, map_smul, norm_smul, mul_assoc, mul_assoc, ← mul_assoc C]
-        exact mul_le_mul_of_nonneg_left (c m) (norm_nonneg _)⟩ } (fun ι a v => ?_) f
-  obtain ⟨R, hR, k⟩ := UnitaryTraceComparison.Arc.pow_bd A X v
-  refine ⟨‖ι‖ * ‖v‖, R, by positivity, hR, fun m => ?_⟩
-  rw [Lu_pow_JV_eq_JV_DL_pow, embedding_kFiniteToCuspMap, mul_assoc, mul_assoc, ← mul_assoc ‖v‖]
-  exact (ι.le_opNorm _).trans (mul_le_mul_of_nonneg_left (k m) (norm_nonneg _))
-theorem inner_expG_eq_zero_of_inner_Lu_pow (X) (f : CuspFiniteVectorSpan π) (v : D.E.E) (h : ∀ m, ⟪v, I D ((UnitaryLieAction D w X ^ m) f)⟫_ℂ = 0) :
-    ⟪v, D.E.ρ (AutomorphicRepresentationsGL.jR w (matrixExpGL X 1)) (I D f)⟫_ℂ = 0 := by
-  obtain ⟨C, R, hC, hR, k⟩ := norm_Lu_pow_le_pow_mul_factorial D w X f
-  refine eq_zero_of_factorial_deriv_bound (f := fun m t => ⟪v, D.E.ρ (AutomorphicRepresentationsGL.jR w (matrixExpGL X t)) (I D ((UnitaryLieAction D w X ^ m) f))⟫_ℂ) (C := ‖v‖ * C) (R := R)
-    (fun m t => ?_) hR (fun m t => (norm_inner_le_norm _ _).trans ?_) fun m => by simpa [expG_zero] using h m
-  · simpa [pow_succ'] using (hasDerivAt_const t v).inner ℂ (hasDerivAt_rho_expG_Lu D w X ((UnitaryLieAction D w X ^ m) f) t)
-  · rw [LinearIsometryEquiv.norm_map, mul_assoc, mul_assoc, ← mul_assoc C]
-    exact mul_le_mul_of_nonneg_left (k m) (norm_nonneg _)
 end KFiniteVectors.HarishChandraIrreducibility

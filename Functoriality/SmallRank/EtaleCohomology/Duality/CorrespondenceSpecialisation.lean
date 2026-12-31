@@ -24,12 +24,6 @@ def StS : Prop := ∀ (R K : Type) [CommRing R] [IsNoetherianRing R] [Field K] [
   ∀ (g : UK ⟶ UO) (fK : UK ⟶ Sp K), IsPullback g fK fO (specMapOfRingHom₂ (algebraMap O K)) →
   ∀ (i : Us ⟶ UO) (fs : Us ⟶ Sp (IsLocalRing.ResidueField O)), IsPullback i fs fO (specMapOfRingHom₂ (IsLocalRing.residue O)) →
   IsUnit (l : O) ∧ (DerivedArrowOver.u g : DerivedArrowOver g 0 (done Λ UK) _).IsPush ∧ ∀ b : ℤ, Function.Injective (puL Λ i b)
-def WeakLefschetzInjectivity : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ], (l : κ) ≠ 0 → ∀ ⦃X : SmallScheme₂⦄ (f : X ⟶ Sp κ), IsProj f →
-  ∀ (Z Y : Set X) (U V : X.Opens), (U : Set X) = (Z ∪ Y)ᶜ → (V : Set X) = Yᶜ → IsAffineOpen V →
-  ∀ (n : ℕ) [SmoothOfRelativeDimension n (U.ι ≫ f)], TrLe f V n →
-  (∀ x : Sp κ ⟶ X, x ≫ f = 𝟙 _ → x (IsLocalRing.closedPoint κ) ∈ Z ∩ Y → HasContractingEndomorphismAt l Z Y (x (IsLocalRing.closedPoint κ))) →
-  ∀ ⦃X₀ : SmallScheme₂⦄ (j : X₀ ⟶ X) [IsOpenImmersion j], Set.range j = Zᶜ →
-  ∀ ⦃Y₀ : SmallScheme₂⦄ (i : Y₀ ⟶ X₀) [IsClosedImmersion i], Set.range i = j ⁻¹' Y → ∀ b : ℤ, b < n → Function.Injective (puL Λ i b)
 end EtaleDuality
 end
 end

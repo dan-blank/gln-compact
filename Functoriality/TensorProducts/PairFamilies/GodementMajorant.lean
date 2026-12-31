@@ -11,8 +11,6 @@ open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerT
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {C : CF 𝕜}
 def GodementIntegrand₂ (χ : 𝕜 → ℂ) (W : G 𝕜 n → ℂ) (Φ : (Fin n → Fin (n + 1) → 𝕜) → ℂ) (g : G 𝕜 (n + 1)) (h : G 𝕜 n) : ℂ :=
   Φ (hy h 0 g) * W h⁻¹ * (χ (dt h) * ab (dt h) ((n + 1) / 2))
-theorem godementSection_eq_integral_Ig (χ : 𝕜 → ℂ) (W : G 𝕜 n → ℂ) (Φ : (Fin n → Fin (n + 1) → 𝕜) → ℂ) (g : G 𝕜 (n + 1)) :
-    GodementSection χ W Φ g = χ (dt g) * ab (dt g) (n / 2) * ∫ h, GodementIntegrand₂ χ W Φ g h ∂μG 𝕜 n := rfl
 theorem dom {p : Fin n → PP C} {d : Fin n → ℝ} {f : ℂ → Fn 𝕜 n} (hsec : ∀ τ, IsLowerBorelSection (inducingCharacterOnLine C p d τ) (f τ))
     (hfc : Continuous (Function.uncurry f)) (p₀ : PP C) (d₀ : ℝ) {Φ : SchwartzMatrixSpace 𝕜 n (n + 1)} (hΦ : HasFullRankSupport Φ) (R : ℝ)
     {S : Set (G 𝕜 (n + 1))} (hS : IsCompact S) :

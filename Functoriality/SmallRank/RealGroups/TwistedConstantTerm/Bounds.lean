@@ -983,10 +983,6 @@ def wt (L : List (ℂ × (GC N → ℂ))) : ℝ := (L.map fun p => ‖p.1‖).su
 theorem ev_cons (p : ℂ × (GC N → ℂ)) (L : List (ℂ × (GC N → ℂ))) (x : GC N) :
     ev I I' (p :: L) x = p.1 * complexRelativeConstantTerm I I' p.2 x + ev I I' L x := by simp [ev]
 theorem wt_cons (p : ℂ × (GC N → ℂ)) (L : List (ℂ × (GC N → ℂ))) : wt (p :: L) = ‖p.1‖ + wt L := by simp [wt]
-theorem wt_nonneg (L : List (ℂ × (GC N → ℂ))) : 0 ≤ wt L := by
-  induction L with
-  | nil => simp [wt]
-  | cons p L ih => rw [wt_cons]; positivity
 theorem dRl_app (l : List (SymmetricComplexGL N).g) (Z : (SymmetricComplexGL N).g) (ψ : GC N → ℂ) : iteratedRightDeriv (l ++ [Z]) ψ = iteratedRightDeriv l (UnitaryBaseChange.rightLieDerivative₂ (SymmetricComplexGL N).toLG Z ψ) := by
   induction l with
   | nil => rfl

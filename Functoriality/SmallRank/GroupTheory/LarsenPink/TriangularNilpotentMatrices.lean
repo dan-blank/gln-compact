@@ -747,9 +747,6 @@ variable {m : ℕ} {K : Type} [Field K]
 theorem eval_co (y : Mat m K) (P : MvPolynomial (Fin m × Fin m) K) : eval (co y) P = ev y P := by
   simp [ev, co, aeval_eq_eval]; rfl
 
-theorem co_inj : Function.Injective (co (m := m) (k := K)) := fun a b e => by
-  ext i j; exact congrFun e (i, j)
-
 theorem co_of (s : Fin m × Fin m → K) : co (Matrix.of fun i j => s (i, j)) = s := rfl
 
 noncomputable def evH (y : Mat m K) : MvPolynomial (Fin m × Fin m) K →+* K := eval (co y)
@@ -1202,16 +1199,6 @@ theorem lim_smul (c : ∀ n, k n) (a : ∀ n, Mat m (k n)) :
 theorem lim_eq (h : IsUltraproduct U π) (a b : ∀ n, Mat m (k n)) :
     lim π a = lim π b ↔ ∀ᶠ n in (U : Filter ℕ), a n = b n := by
   simp only [← Matrix.ext_iff, lim, Matrix.of_apply, pi_eq h, eventually_all]
-
-theorem lim_surj (h : IsUltraproduct U π) (y : Mat m K) : ∃ a, lim π a = y := by
-  obtain ⟨a, ha⟩ := ultralimitVec_surjective h (co y)
-  exact ⟨fun n => un (a n), co_inj ha.symm⟩
-
-theorem mem_star (h : IsUltraproduct U π) (S : ∀ n, Set (Mat m (k n))) (a : ∀ n, Mat m (k n)) :
-    lim π a ∈ star U π S ↔ ∀ᶠ n in (U : Filter ℕ), a n ∈ S n := by
-  refine ⟨fun ⟨b, hb, e⟩ => ?_, fun ha => ⟨a, ha, rfl⟩⟩
-  filter_upwards [hb, (lim_eq h a b).1 e] with n h1 h2
-  rwa [h2]
 
 theorem lim_det (a : ∀ n, Mat m (k n)) : (lim π a).det = π fun n => (a n).det := by
   have : (fun n => (a n).det) = (Matrix.of fun i j n => a n i j).det :=

@@ -310,20 +310,6 @@ theorem okA (h : C ι T) (n : ℕ) (g : Good (UntiltModPowFunctor p n)) (f : IsF
 theorem ac : ChartCohomologyComparison p := fun ι _ _ _ _ T h =>
   have k := integralPerfectoid_toricTowerRing ι T h.2
   ⟨A_of k, C_of k, okA (C_of k)⟩
-theorem RO_map_id_apply (x : IntegralBaseChange ι R) : IntegralBaseChange.map ι (AlgHom.id R₀ R) x = x :=
-  RingHom.congr_fun (IntegralBaseChange.ext (g := RingHom.id _) (IntegralBaseChange.map_o ι _) (IntegralBaseChange.map_r ι _)) x
-theorem RO_map_comp_apply {R'' : Type} [CommRing R''] [Algebra R₀ R''] (φ : R →ₐ[R₀] R') (ψ : R' →ₐ[R₀] R'')
-    (x : IntegralBaseChange ι R) : IntegralBaseChange.map ι (ψ.comp φ) x = IntegralBaseChange.map ι ψ (IntegralBaseChange.map ι φ x) :=
-  RingHom.congr_fun (IntegralBaseChange.ext (g := (IntegralBaseChange.map ι ψ).comp (IntegralBaseChange.map ι φ))
-    (fun a => by simp [IntegralBaseChange.map_o]) fun a => by simp [IntegralBaseChange.map_r]) x
-theorem Sr_map_id (h) (x : ToricTowerRing ι T) : ToricTowerRing.map ι (AlgHom.id R₀ R) h x = x :=
-  RingHom.congr_fun (ToricTowerRing.ext (g := RingHom.id _)
-    (fun a => by simp [ToricTowerRing.map_alg, RO_map_id_apply]) (ToricTowerRing.map_X ι _ h)) x
-theorem Sr_map_comp {R'' : Type} [CommRing R''] [Algebra R₀ R''] {T' : Fin d → R'} {T'' : Fin d → R''}
-    (φ : R →ₐ[R₀] R') (ψ : R' →ₐ[R₀] R'') (h : ∀ j, φ (T j) = T' j) (h' : ∀ j, ψ (T' j) = T'' j) (h'')
-    (x : ToricTowerRing ι T) : ToricTowerRing.map ι (ψ.comp φ) h'' x = ToricTowerRing.map ι ψ h' (ToricTowerRing.map ι φ h x) :=
-  RingHom.congr_fun (ToricTowerRing.ext (g := (ToricTowerRing.map ι ψ h').comp (ToricTowerRing.map ι φ h))
-    (fun a => by simp [ToricTowerRing.map_alg, RO_map_comp_apply]) fun a => by simp [ToricTowerRing.map_X]) x
 end
 end PerfectRingCohomology.L
 end
@@ -864,20 +850,6 @@ theorem L.nat (hAC : L.ChartCohomologyComparison p) (hT : L.TorAll p) (hV : L.Ro
     (((gψ ι φ h F).row 0).z q (D.j.z q z)) (D'.j.z q ((Sm.contMap f e).z q z)) key).symm
   exact congrArg (functorExtPostcomp (F₁ := TestObjectOver.G ι φ ⋙ F) (P := ZZ (TestObjectOver ι R')) u)
     ((gψ_e ι φ h F q _).symm.trans ((gψ ι φ h F).edge q (Cx.cl _ q (D.j.z q z))))
-variable (p) in
-theorem L.chartComparisonNaturality_of (hAC : L.ChartCohomologyComparison p) (hT : L.TorAll p) (hV : L.RootNerveCorepresented p) (hL : L.LcF p) : L.ChartComparisonNaturality p := by
-  intro R₀ _ ι d R _ _ T hc S S' _ _ _ _ σ F F' D D' ok ok' u _ f e hu q x
-  have h₁ := (L.cmp p hAC hT hV hL ι T hc D ok).1
-  have h₂ := (L.cmp p hAC hT hV hL ι T hc D' ok').1
-  obtain ⟨M⟩ := ok'
-  obtain ⟨z, rfl⟩ := Cx.cl_surj _ q x
-  have key : D'.j.f q ((Sm.contMap f e).f q z.1) =
-      functorExtPostcomp (P := FreeAbelianFunctor.obj (hN ι T q)) u (D.j.f q z.1) := by
-    refine Spec.uniq (hT ι T hc.1) M (h₂ q _) ((h₁ q z.1).imp fun k H c y τ γ cl => ?_)
-    refine (eval_postcomp (h := hN ι T q ⋙ uliftFunctor.{1}) u c ⟨y⟩ _).trans ?_
-    exact (congrArg (fun t => (u.app c ⟨t⟩).down) (H _ _ τ γ cl)).trans
-      (congrArg ULift.down (hu c τ _))
-  exact (edge_postcomp (compatibleRootsFunctor.nv ι T) u q (D.j.z q z) (D'.j.z q ((Sm.contMap f e).z q z)) key).symm
 end
 end PerfectRingCohomology
 end
@@ -888,6 +860,5 @@ variable {p : ℕ} [Fact p.Prime]
 theorem nvRep' : RootNerveCorepresented p := nvRep ac
 theorem cmp' : Cmp p := cmp p ac torAll nvRep' lcF
 theorem nat' : Nat p := nat p ac torAll nvRep' lcF
-theorem chartComparisonNaturality_holds : ChartComparisonNaturality p := chartComparisonNaturality_of p ac torAll nvRep' lcF
 end PerfectRingCohomology.L
 end

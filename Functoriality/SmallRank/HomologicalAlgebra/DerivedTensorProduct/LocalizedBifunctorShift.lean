@@ -136,8 +136,6 @@ theorem fΦ_eq (n : ℤ) (L : D) : s.fΦ n L = (s.flipObjCommShift L).commShiftI
     let _ := s.flipObjCommShift L
     rw [s.fΦ_eq (a + b), s.fΦ_eq a, s.fΦ_eq b]; exact Functor.CommShift.commShiftIso_add _ _ _
 
-theorem cs'_iso (n : ℤ) (L : D) : (letI := s.cs' L; (s.E.flip.obj L).commShiftIso n) = s.fΦ n L := rfl
-
 theorem cn' {L L' : D} (b : L ⟶ L') : letI := s.cs' L; letI := s.cs' L'; NatTrans.CommShift (s.E.flip.map b) ℤ := by
   let _ := s.cs' L; let _ := s.cs' L'
   refine ⟨fun n => ?_⟩

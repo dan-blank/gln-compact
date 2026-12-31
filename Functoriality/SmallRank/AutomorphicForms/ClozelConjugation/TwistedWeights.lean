@@ -179,10 +179,6 @@ theorem conjGL_symm_apply_apply (s : ℂ ≃+* ℂ) (g : GL (Fin n) ℂ) : sG s.
   ext i j
   simp [conjGL_val_apply]
 
-theorem conjGL_apply_symm_apply (s : ℂ ≃+* ℂ) (g : GL (Fin n) ℂ) : sG s n (sG s.symm n g) = g := by
-  ext i j
-  simp [conjGL_val_apply]
-
 def sRep (s : ℂ ≃+* ℂ) (ξ : GL (Fin n) ℂ →* Mat d ℂ) : GL (Fin n) ℂ →* Mat d ℂ :=
   ((s.toRingHom.mapMatrix : Matrix (Fin d) (Fin d) ℂ →+* Matrix (Fin d) (Fin d) ℂ) : _ →* _).comp (ξ.comp (sG s.symm n))
 

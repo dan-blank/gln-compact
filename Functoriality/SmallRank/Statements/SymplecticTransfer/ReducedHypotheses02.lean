@@ -50,9 +50,4 @@ structure SymplecticTransferHypotheses : Prop where
   whR : WhittakerFactorisation ψ m σ0
   rs : RankinSelbergFunctionalEquation ψ m σ0 ℒ l
   admL : EisensteinContinuation.D.InAdmL l
-def SymplecticTransferReduced : Prop := ∀ (n d n0 : ℕ) (b0 : ℝ), 1 ≤ n → 0 ≤ b0 → ∃ κ0 : ℝ, ∀ κ ≥ κ0,
-  ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)),
-  Module.finrank ℚ F = d → S0.card = n0 → ∀ (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ)
-  (ℒ : LT S0 n) (M : Mps ψ n) (φ : Datum F S0 n b0) (C : SemilocalMetaplecticCovers ψ n) (l : LeviMeasureData F S0 n) (ε : AdelicMetaplecticGroup C M → ℂ),
-  SymplecticTransferHypotheses ψ m σ0 ℒ M C l ε → IsGenericAtExceptionalPlaces ψ m σ0 → Nice ψ m σ0 ℒ φ → ExistsMapsToInduced ψ φ
 end WhittakerFunctionals

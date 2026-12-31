@@ -114,7 +114,6 @@ lemma kc_eq_algebraMap (x : Qb) : kc x = algebraMap Qb Kb x := by
   unfold kc
   rw [← Polynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
 
-lemma kc_map_pow (x : Qb) (m : ℕ) : kc (x ^ m) = kc x ^ m := by simp [kc_eq_algebraMap]
 lemma eq_of_kc_eq {x y : Qb} (h : kc x = kc y) : x = y := by
   rw [kc_eq_algebraMap, kc_eq_algebraMap] at h
   exact (algebraMap Qb Kb).injective h
@@ -122,14 +121,6 @@ lemma eq_of_kc_eq {x y : Qb} (h : kc x = kc y) : x = y := by
 lemma closureAut_mul_apply (g h : GK) (x : Kb) : (g * h) x = g (h x) := rfl
 lemma closureAut_apply_inv_apply (g : GK) (x : Kb) : g (g⁻¹ x) = x := g.apply_symm_apply x
 lemma closureAut_inv_apply_apply (g : GK) (x : Kb) : g⁻¹ (g x) = x := g.symm_apply_apply x
-
-lemma algebraMap_polynomial_mem_subring (S : Subring Kb) (hc : ∀ c, kc c ∈ S) (ht : tt ∈ S) (q : Qb[X]) :
-    algebraMap Qb[X] Kb q ∈ S := by
-  induction q using Polynomial.induction_on' with
-  | add p q hp hq => rw [map_add]; exact S.add_mem hp hq
-  | monomial m a =>
-    rw [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, map_pow]
-    exact S.mul_mem (hc a) (S.pow_mem ht m)
 
 section zmod
 variable {N n u : ℕ}
@@ -248,21 +239,6 @@ def dworkMonodromyInBasis (P : IsDworkParameterAnyRank N n u) (F : Fam N n u p j
   MonoidHom.mk' (fun g => X⁻¹ * F.rhob g.1 * X) fun a b => by
     rw [show ((a * b : DworkMonodromyDomain N n u P) : GK) = a.1 * b.1 from rfl, F.mul _ _ a.2 b.2]
     group
-
-lemma dworkMonodromyInBasis_apply (P : IsDworkParameterAnyRank N n u) (F : Fam N n u p j J) (X : GL (Fin n) (kl p)) (g : DworkMonodromyDomain N n u P) :
-    dworkMonodromyInBasis P F X g = X⁻¹ * F.rhob g.1 * X := rfl
-
-variable (N n u) in
-def DworkDecompositionSubgroup (P : IsDworkParameterAnyRank N n u) {a : Qb} (p0 : MoretBaillyTheory.PlaceOverPoint₂ a) : Subgroup (DworkMonodromyDomain N n u P) where
-  carrier := {g | ∀ z, g.1 z ∈ p0.O ↔ z ∈ p0.O}
-  one_mem' _ := Iff.rfl
-  mul_mem' {g h} hg hh z := by
-    show g.1 (h.1 z) ∈ _ ↔ _
-    rw [hg, hh]
-  inv_mem' {g} hg z := by
-    have := hg (g⁻¹.1 z)
-    rw [show g.1 (g⁻¹.1 z) = z from closureAut_apply_inv_apply g.1 z] at this
-    exact this.symm
 
 end zmod
 end DworkFamily.ResidualMatchingAllRanks.DworkCurveMonodromyGroups
@@ -684,66 +660,6 @@ theorem polM_of_irrG (brauerNesbittIrreducibleCase_holds : C.BrauerNesbittIrredu
   show (ρ₂ ⟨g, hg⟩).val = _ 
   rw [this, Matrix.mul_smul, Matrix.smul_mul]
 
-lemma irr_conj_generalLinear {n : ℕ} {K : Type} [Field K] (H : Subgroup G) (r : Rep n K) (Z : GL (Fin n) K) (hi : Irr H r) :
-    Irr H (fun g => Z * r g * Z⁻¹) := by
-  intro V hV
-  have e1 : ∀ v, Z.val *ᵥ (Z⁻¹.val *ᵥ v) = v := fun v => by
-    rw [Matrix.mulVec_mulVec, ← Units.val_mul]; simp
-  have e2 : ∀ v, Z⁻¹.val *ᵥ (Z.val *ᵥ v) = v := fun v => by
-    rw [Matrix.mulVec_mulVec, ← Units.val_mul]; simp
-  have hinv : ∀ h ∈ H, ∀ v ∈ V.comap (Matrix.mulVecLin Z.val),
-      (r h).val *ᵥ v ∈ V.comap (Matrix.mulVecLin Z.val) := fun h hh v hv => by
-    have h2 : Z.val *ᵥ v ∈ V := hv
-    have := hV h hh _ h2
-    show Z.val *ᵥ ((r h).val *ᵥ v) ∈ V
-    rw [Units.val_mul, Units.val_mul, Matrix.mulVec_mulVec, Matrix.mul_assoc, Matrix.mul_assoc,
-      ← Units.val_mul Z⁻¹ Z] at this
-    simp only [inv_mul_cancel, Units.val_one, mul_one] at this
-    rwa [Matrix.mulVec_mulVec]
-  rcases hi _ hinv with h | h
-  · left
-    rw [eq_bot_iff]
-    intro v hv
-    have : Z⁻¹.val *ᵥ v ∈ V.comap (Matrix.mulVecLin Z.val) := by
-      show Z.val *ᵥ (Z⁻¹.val *ᵥ v) ∈ V
-      rwa [e1]
-    rw [h, Submodule.mem_bot] at this
-    rw [Submodule.mem_bot, ← e1 v, this, Matrix.mulVec_zero]
-  · right
-    rw [eq_top_iff]
-    intro v _
-    have : Z⁻¹.val *ᵥ v ∈ V.comap (Matrix.mulVecLin Z.val) := by rw [h]; trivial
-    have h2 : Z.val *ᵥ (Z⁻¹.val *ᵥ v) ∈ V := this
-    rwa [e1] at h2
-
-lemma conj_smul_eq_conj_smul_conj {n : ℕ} {K : Type} [Field K] (Y Z B : GL (Fin n) K) (m : K) :
-    Y.val * (m • B.val) * Y⁻¹.val =
-      (Y * Z⁻¹).val * (m • (Z * B * Z⁻¹).val) * (Y * Z⁻¹)⁻¹.val := by
-  have e : Y * Z⁻¹ * (Z * B * Z⁻¹) * (Y * Z⁻¹)⁻¹ = Y * B * Y⁻¹ := by group
-  have e' := congrArg Units.val e
-  simp only [Units.val_mul] at e'
-  rw [Matrix.mul_smul, Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_mul]
-  simp only [Units.val_mul]
-  rw [e']
-
-lemma conj_scalar_eq_scalar {n : ℕ} {K : Type} [Field K] (Z B : GL (Fin n) K) (a : K) (h : B.val = a • 1) :
-    (Z * B * Z⁻¹).val = a • 1 := by
-  rw [Units.val_mul, Units.val_mul, h, Matrix.mul_smul, Matrix.smul_mul, mul_one, ← Units.val_mul]
-  simp
-
-lemma mul_dg_const_comm {n : ℕ} {K : Type} [Field K] (Z : GL (Fin n) K) (η : G → Kˣ) (g : G) :
-    Z * TensorProductLifting.dg (fun _ => η) g = TensorProductLifting.dg (fun _ => η) g * Z := by
-  apply Units.ext
-  have : (TensorProductLifting.dg (fun _ : Fin n => η) g).val = (η g : K) • 1 := by
-    ext i j
-    simp [TensorProductLifting.dg, Matrix.diagonal_apply, Matrix.one_apply]
-  rw [Units.val_mul, Units.val_mul, this, Matrix.mul_smul, Matrix.smul_mul, mul_one, one_mul]
-
-lemma twist_conj_eq_conj_twist {n : ℕ} {K : Type} [Field K] (Z : GL (Fin n) K) (r : Rep n K) (η : G → Kˣ) (g : G) :
-    TensorProductLifting.tw (fun g => Z * r g * Z⁻¹) η g = Z * TensorProductLifting.tw r η g * Z⁻¹ := by
-  show TensorProductLifting.dg (fun _ => η) g * (Z * r g * Z⁻¹) = Z * (TensorProductLifting.dg (fun _ => η) g * r g) * Z⁻¹
-  rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_dg_const_comm]
-
 end P
 
 theorem polarisedRepConstruction_holds : PolarisedRepConstruction := by
@@ -787,33 +703,6 @@ theorem polarisedRepConstruction_holds : PolarisedRepConstruction := by
 
 theorem dworkMonodromyPolarised_holds : DworkMonodromyPolarised := fun brauerNesbittIrreducibleCase_holds _ _ _ _ _ _ _ F hP hq hI => P.polM_of_irrG brauerNesbittIrreducibleCase_holds F hP hq hI
 
-theorem reductionToRationalPolarisation_holds : ReductionToRationalPolarisation := by
-  intro rat om res2 N n u p l _ _ jp jl Jp Jl Fp Fl L D c ρb hPar hpl hpN hlN hp1 hl1 hpn hp2 hG hFd hK0 hA
-    hcm hc0 hDv hDl hRho hIrr hE hLoc hPl
-  obtain ⟨Z, hOk, hJ⟩ := rat om N n p L ρb hPar.np hPar.n2 hpn hFd.1 hRho
-  obtain ⟨Lp, τ, η, η', O⟩ := res2 N n u p l jp jl Jp Jl Fp Fl L D c (fun g => Z * ρb g * Z⁻¹) hJ hPar hpl hpN hlN
-    hp1 hl1 hpn hp2 hG hFd hK0 hA hcm hc0 hDv hDl hOk (fun Q hQ => P.irr_conj_generalLinear _ _ Z (hIrr Q hQ))
-    (fun Q hQ => by
-      obtain ⟨e, he, h⟩ := hE Q hQ
-      refine ⟨e, he, fun g hg => ?_⟩
-      show (Z * ρb g * Z⁻¹) ^ e = 1
-      rw [conj_pow, h g hg]
-      simp)
-    (fun Q hQ => by
-      obtain ⟨Y, μ, h1, h2⟩ := hLoc Q hQ
-      refine ⟨Y * Z⁻¹, μ, h1, fun g hg => ?_⟩
-      rw [h2 g hg]
-      exact P.conj_smul_eq_conj_smul_conj Y Z (ρb g) _)
-    (fun Q hQ hl => by
-      obtain ⟨h1, h2, h3⟩ := hPl Q hQ hl
-      refine ⟨h1, h2, fun g hg => ?_⟩
-      obtain ⟨⟨a, ha⟩, hb⟩ := h3 g hg
-      exact ⟨⟨a, P.conj_scalar_eq_scalar Z _ a ha⟩, hb⟩)
-  refine ⟨Lp, τ, η, η', { O with isoP := ?_ }⟩
-  obtain ⟨X, hX⟩ := O.isoP
-  refine ⟨X * Z, fun h hh => ?_⟩
-  rw [hX h hh, P.twist_conj_eq_conj_twist]
-  group
 end DworkFamily.ResidualMatchingAllRanks.DworkMonodromyPolarisation
 end
 end

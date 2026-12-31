@@ -113,38 +113,6 @@ def W2 : Prop :=
       (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∉ P → (m : Zb) ∉ P → W.unr π₁ P) ∧
       ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → IsPotentiallyCrystalline W l (F ⊔ E₀) P (W.r π₁ l ι)
 
-open AlgebraicGeometry IsLocalRing in
-def LiftingRingGeometryAwayFromEll : Prop :=
-  ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ ρ' : Rep m (Ol l)), FiniteDimensional ℚ k →
-    P.IsMaximal → (l : Zb) ∉ P → loc k P ≤ Gal (cyc l) → IsRep (loc k P) ρ → IsRep (loc k P) ρ' →
-    (∀ g ∈ loc k P, red ρ g = 1) → (∀ g ∈ loc k P, red ρ' g = 1) →
-    Flag (loc k P) ρ 1 → Flag (loc k P) ρ' 1 →
-    ∃ (E : IntermediateField ℚ_[l] (Ql l)) (T : Type) (_ : CommRing T) (_ : Algebra E T)
-      (x₁ x₂ : T →ₐ[E] E),
-      (∀ E' : IntermediateField E (Ql l), FiniteDimensional E E' →
-        ∃ (O : Type) (_ : CommRing O) (_ : IsDomain O) (_ : IsDiscreteValuationRing O)
-          (j : O →+* Ql l) (ε : loc k P →* Oˣ) (Z : Scheme.{0})
-          (_ : AlgebraicGeometry.IsNoetherian Z) (_ : JacobsonSpace Z) (S : Type) (_ : CommRing S)
-          (π : S →+* E' ⊗[E] T) (f : Z → PrimeSpectrum S) (z₁ z₂ : Z),
-          Function.Injective j ∧ (∀ s, j (ε s) = eps l s) ∧
-          LiftingRingComputation.CompleteDvrTrivialResidualCharacter (l : O) ε ∧ LiftingRingComputation.Moduli m (l : O) ε Z ∧
-          (∀ x : Z, IsClosed ({x} : Set Z) →
-            ∃ (E'' : Type) (_ : Field E'') (_ : TopologicalSpace E'') (_ : IsTopologicalRing E'')
-              (_ : Algebra O E'') (_ : Algebra E''
-                (AdicCompletion (maximalIdeal (Z.presheaf.stalk x)) (Z.presheaf.stalk x))),
-              LiftingRingComputation.Tate ((Units.map (algebraMap O E'' : O →* E'')).comp ε) ∧
-              LiftingRingComputation.ProRep m ((Units.map (algebraMap O E'' : O →* E'')).comp ε)
-                (AdicCompletion (maximalIdeal (Z.presheaf.stalk x)) (Z.presheaf.stalk x))) ∧
-          Continuous f ∧ Function.Surjective π ∧
-          (∀ x : Z, IsClosed ({x} : Set Z) → RingHom.ker π ≤ (f x).asIdeal) ∧
-          (f z₁).asIdeal =
-            (RingHom.ker (Algebra.TensorProduct.map (AlgHom.id E E') x₁)).comap π ∧
-          (f z₂).asIdeal =
-            (RingHom.ker (Algebra.TensorProduct.map (AlgHom.id E E') x₂)).comap π) ∧
-      ((∃ 𝔭 ∈ minimalPrimes (Ql l ⊗[E] T),
-        𝔭 ≤ RingHom.ker (Algebra.TensorProduct.map (AlgHom.id E (Ql l)) x₁) ∧
-        𝔭 ≤ RingHom.ker (Algebra.TensorProduct.map (AlgHom.id E (Ql l)) x₂)) → W.simB l k P ρ ρ')
-
 def ResidualImageStructure (J : ℕ) : Prop :=
   ∀ D : Data, Ok m D → (∀ i, J < D.t i ∧ 23 ^ m ^ 2 < D.t i) →
     ∀ π, IsSteinbergOfGivenTypes W D π → ∀ (l : ℕ) [Fact l.Prime] ι,
@@ -175,31 +143,5 @@ def UnitaryHeckeAlgebraExistsOverRank : Prop :=
       ∃ B₀ : Finset ℕ, ∀ (P : Ideal Zb) φ, P.IsMaximal → Off B₀ P → IsFrob D.F P φ → φ ∈ Gal D.E₀ →
         ∃ a, ∀ π, IsSteinbergOfGivenTypes W D π → ∀ (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ), (l : Zb) ∉ P →
           ι (gen (W.r π l ι) φ⁻¹).val.trace = eig π a
-
-structure LiftingAssumptions (J : ℕ) : Prop where
-  pd : PD W
-  w2 : W2 W X
-  triv : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ, FiniteDimensional ℚ k → P.IsMaximal →
-    (l : Zb) ∉ P → W.simB l k P ρ (fun _ => 1) → Unram k P (gen ρ)
-  lemma71 : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ, FiniteDimensional ℚ k → P.IsMaximal →
-    IsRep (loc k P) ρ → W.sp l k P ρ →
-    ∃ χ, Flag (loc k P) ρ χ ∧ ∀ g ∈ Ine P ⊓ Gal k, χ g = 1
-  steinbergDeformation : SteinbergDeformationData W
-  geom72 : TensorProductLifting.LiftingRingGeometryAwayFromEll W
-  seed : ∀ (F E₀ N : Fld), TR F → ImaginaryQuadratic E₀ → FiniteDimensional ℚ N → F ⊔ E₀ ≤ N →
-    ∃ (M : Fld) (π₀ : W.Cusp), FiniteDimensional ℚ M ∧ GalOver (F ⊔ E₀) M ∧ LinearlyDisjointFromGalois (F ⊔ E₀) N M ∧
-      W.RC F E₀ π₀ ∧ W.w0 π₀ ∧ ∀ (l : ℕ) [Fact l.Prime] ι,
-      (∀ N' : Fld, FiniteDimensional ℚ N' → F ⊔ E₀ ≤ N' → LinearlyDisjointFromGalois (F ⊔ E₀) N' M →
-        Irr (Gal N') (gen (W.r π₀ l ι))) ∧
-      ∀ F' : Fld, TR F' → F ≤ F' → LinearlyDisjointFromGalois (F ⊔ E₀) (F' ⊔ E₀) M → W.Auto F' E₀ l ι (W.r π₀ l ι)
-  ind : IndLift m
-  p92 : ResidualImageStructure W J
-  p63 : UnitaryHeckeAlgebraExistsOverRank W
-
-def Chain : Prop := ∀ (m : ℕ) (W : World m) (X : Ext W) (J : ℕ), m.Prime → m ≠ 2 → NumberTheoryFacts → Tower →
-  MaassForm.ExplicitHypotheses.CitedGaloisHypotheses W → LiftingLiteratureInputs W X → LiftingAssumptions W X J → W.IrreducibleOverFiniteExtensions → TransferViaTensorProduct W → W.SelfDualTotallyRealBaseChange
-
-def TransferViaTensorProductOfInputs : Prop := ∀ (m : ℕ) (W : World m) (X : Ext W) (J : ℕ), m.Prime → m ≠ 2 → NumberTheoryFacts → Tower →
-  CycEx → Teich → IndEx → InducedCharacterAbsIrreducible → AdequateIrreducibleImage → MaassForm.ExplicitHypotheses.CitedGaloisHypotheses W → LiftingLiteratureInputs W X → LiftingAssumptions W X J → TransferViaTensorProduct W
 
 end TensorProductLifting

@@ -133,9 +133,6 @@ theorem inertialChars_potentialPrincipalSeries_unique (hK : Fd K) {π : Cusp K (
   obtain rfl : Y₁ = Y₂ := Multiset.map_injective BaseChangeAndInduction.charClass_injective (e₁.symm.trans e₂)
   exact kb.rel_comp (fun ξ χ ξ' a b g hg => (a g ⟨hg.1, hi hg⟩).symm.trans (b g ⟨hg.1, hi hg⟩))
     (Multiset.rel_flip.2 r₁) r₂
-theorem depthZeroType_unique (hK : Fd K) {π : Cusp K (Fin n)} {P : Ideal Zb} {t t' : ℕ} {θ θ' : G → ℂˣ}
-    (h : IsDepthZeroSupercuspidalType π P t θ) (h' : IsDepthZeroSupercuspidalType π P t' θ') : Multiset.Rel (fun ξ ξ' => ∀ g ∈ Ine P ⊓ Gal K, ξ g = ξ' g)
-      (charPowerOrbit n (GaloisComparison.qq K P) θ) (charPowerOrbit n (GaloisComparison.qq K P) θ') := inertialChars_potentialPrincipalSeries_unique S hK h.2.2.2 h'.2.2.2
 end BaseChangeAndInduction.CharacterScalarProductTower
 namespace BaseChangeAndInduction
 open CharacterScalarProductTower

@@ -403,16 +403,6 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction
-def Core2S : Prop := DeRhamInputs₂ → PoincareLemmaSymmetricSpace → Cmp → RetractAcyclic → LevelAveragingGLTwo → TemperedL2EigenfunctionIsCuspidal → CuspsExistGLTwo → TwistedTraceFormula.C.DegreeInvariance → TwistedTraceFormula.C.DegreeSupermodularNorthcott → AllTwo fun E _ _ _ _ u =>
-  IsStarShapedChart u.S → ∀ h, HarmonicRepresentative (S := u.S) u.d.g u.i h →
-  ∀ J, IsLev J → ∀ (X : Type) (t : X → MonoidAlgebra ℂ (GLTwoFiniteAdelic E)) (θ : X → ℂ) (τ : MonoidAlgebra ℂ (GLTwoFiniteAdelic E)) (s : ℂ) (v : Pl E)
-    (x₀ : X) (s₀ : ℝ) η k, (∀ x, t x ∈ (levelWithCentre J).hecke ∧ t x * τ - τ * t x ∈ (levelWithCentre J).ideal) → τ ∈ (levelWithCentre J).hecke → s ≠ 0 →
-    J v = SymplecticTransfer.IntegralGLSubgroup v (Fin 2) → t x₀ - heckeT v ∈ (levelWithCentre J).ideal → θ x₀ = s₀ → s₀ ^ 2 ≤ 4 * SymplecticTransfer.qv v →
-    (∀ β, Form u.S u.Γ (levelWithCentre J) β → u.z.Bas β → HasCompactSupportMod u.Γ (dExt u.S β) → ∃ γ, Form u.S u.Γ (levelWithCentre J) γ ∧
-      HasCompactSupportMod u.Γ (heckeAction₂ τ β - dExt u.S γ)) →
-    Form u.S u.Γ (levelWithCentre J) η → u.z.Bas η → HasDegree₂ k η → dExt u.S η = 0 → ¬ IsExactForm₂ u.S u.Γ (levelWithCentre J) η →
-    (∀ x, IsExactForm₂ u.S u.Γ (levelWithCentre J) (heckeAction₂ (t x) η - θ x • η)) → IsExactForm₂ u.S u.Γ (levelWithCentre J) (heckeAction₂ τ η - s • η) →
-    ∃ y, y ≠ 0 ∧ IsIsotypicVector (levelWithCentre J) u.M y ∧ HasDegree₂ k (h y) ∧ u.z.Bas (h y) ∧ ∀ x, u.M.π.asAlgebraHom (t x) y = θ x • y
 def Red : Prop := DeRhamInputs₂ → PoincareLemmaSymmetricSpace → Cmp → RetractAcyclic → LevelAveragingGLTwo → AllTwo fun E _ _ _ _ u =>
   IsStarShapedChart u.S → ∀ J, IsLev J → ∀ (X : Type) (t : X → MonoidAlgebra ℂ (GLTwoFiniteAdelic E)) (θ : X → ℂ) (τ : MonoidAlgebra ℂ (GLTwoFiniteAdelic E)) (s : ℂ)
     η k, (∀ x, t x ∈ (levelWithCentre J).hecke ∧ t x * τ - τ * t x ∈ (levelWithCentre J).ideal) → τ ∈ (levelWithCentre J).hecke → s ≠ 0 →
@@ -423,27 +413,6 @@ def Red : Prop := DeRhamInputs₂ → PoincareLemmaSymmetricSpace → Cmp → Re
     ∃ c c', Form u.S u.Γ (levelWithCentre J) c ∧ u.z.Bas c ∧ HasDegree₂ k c ∧ dExt u.S c = 0 ∧ HasCompactSupportMod u.Γ c ∧
       Form u.S u.Γ (compactLevel J) c' ∧ HasDegree₂ k c' ∧ HasCompactSupportMod u.Γ c' ∧ dCod u.S c' = 0 ∧ formInnerProduct₂ u.d.g c c' ≠ 0 ∧
       ∀ x, ∃ b, Form u.S u.Γ (levelWithCentre J) b ∧ HasCompactSupportMod u.Γ b ∧ heckeAction₂ (t x) c - θ x • c = dExt u.S b
-structure IsPsi {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] [LG (GiTwo E)] [LG (GLTwoFiniteAdelic E)] (u : GLTwoHarmonicDatum E)
-    (J : ∀ w : Pl E, Subgroup (GLv (Fin 2) w)) (k : ℕ) (ψ : Frm (GiTwo E) (GLTwoFiniteAdelic E) u.ι) : Prop where
-  l2 : ∀ P, MemLp (fun x => ψ (u.d.g.e x) P) 2 (u.d.g.μ.restrict u.d.g.D)
-  eqv : IsEquivariantForm₃ u.S u.Γ (levelWithCentre J) ψ
-  bas : u.z.Bas ψ
-  deg : HasDegree₂ k ψ
-  orth : ∀ b, Form u.S u.Γ (compactLevel J) b → HasCompactSupportMod u.Γ b → formInnerProduct₂ u.d.g ψ (dExt u.S b) = 0 ∧ formInnerProduct₂ u.d.g ψ (dCod u.S b) = 0
-def Perp : Prop := DeRhamInputs₂ → LevelAveragingGLTwo → AllTwo fun E _ _ _ _ u =>
-  ∀ J, IsLev J → ∀ (X : Type) (t : X → MonoidAlgebra ℂ (GLTwoFiniteAdelic E)) (θ : X → ℂ) k c c', (∀ x, t x ∈ (levelWithCentre J).hecke) →
-    Form u.S u.Γ (levelWithCentre J) c → u.z.Bas c → HasDegree₂ k c → dExt u.S c = 0 → HasCompactSupportMod u.Γ c →
-    Form u.S u.Γ (compactLevel J) c' → HasDegree₂ k c' → HasCompactSupportMod u.Γ c' → dCod u.S c' = 0 → formInnerProduct₂ u.d.g c c' ≠ 0 →
-    (∀ x, ∃ b, Form u.S u.Γ (levelWithCentre J) b ∧ HasCompactSupportMod u.Γ b ∧ heckeAction₂ (t x) c - θ x • c = dExt u.S b) →
-    ∃ ψ, IsPsi u J k ψ ∧ formInnerProduct₂ u.d.g ψ ψ ≠ 0 ∧
-      ∀ x, formInnerProduct₂ u.d.g (heckeAction₂ (t x) ψ - θ x • ψ) (heckeAction₂ (t x) ψ - θ x • ψ) = 0
-def Harm : Prop := DeRhamInputs₂ → LevelAveragingGLTwo → TemperedL2EigenfunctionIsCuspidal → CuspsExistGLTwo → TwistedTraceFormula.C.DegreeInvariance → TwistedTraceFormula.C.DegreeSupermodularNorthcott → AllTwo fun E _ _ _ _ u =>
-  ∀ h, HarmonicRepresentative (S := u.S) u.d.g u.i h → ∀ J, IsLev J → ∀ (X : Type) (t : X → MonoidAlgebra ℂ (GLTwoFiniteAdelic E)) (θ : X → ℂ) (v : Pl E)
-    (x₀ : X) (s₀ : ℝ) k ψ, (∀ x, t x ∈ (levelWithCentre J).hecke) → J v = SymplecticTransfer.IntegralGLSubgroup v (Fin 2) → t x₀ - heckeT v ∈ (levelWithCentre J).ideal →
-    θ x₀ = s₀ → s₀ ^ 2 ≤ 4 * SymplecticTransfer.qv v → IsPsi u J k ψ →
-    (∀ x, formInnerProduct₂ u.d.g (heckeAction₂ (t x) ψ - θ x • ψ) (heckeAction₂ (t x) ψ - θ x • ψ) = 0) →
-    ∃ y, IsIsotypicVector (levelWithCentre J) u.M y ∧ HasDegree₂ k (h y) ∧ u.z.Bas (h y) ∧ (∀ x, u.M.π.asAlgebraHom (t x) y = θ x • y) ∧
-      formInnerProduct₂ u.d.g (h y - ψ) (h y - ψ) = 0
 end CuspidalClassReduction
 end LocallySymmetricDeRham
 end
@@ -1013,11 +982,6 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction
-theorem inner_neg_neg_self {G Gf ι : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] [Fintype ι]
-    [Group Gf] [TopologicalSpace Gf] [MeasurableSpace Gf] [LG Gf] (g : Glob G Gf) (c : Frm G Gf ι) :
-    formInnerProduct₂ g (-c) (-c) = formInnerProduct₂ g c c := by
-  unfold formInnerProduct₂; simp
-
 theorem nonEisensteinHarmonicEigenvector_of_red_of_ph : Red → CodifferentialOrthogonal.CompactEigenclassPairingStatement → NonEisensteinHarmonicEigenvector := by
   intro hRed hPH hIn0 hPoincareLemmaSymmetricSpace hCmp hAcy hAvg hCus hCusp hD1 hD2 E _ _ _ _ u h hh J hJ X t θ τ s v x₀ s₀ η k
     htτ hτ hs hJv htv hθ hs₀ hEis hη hb hdeg hcl hne hev hτs

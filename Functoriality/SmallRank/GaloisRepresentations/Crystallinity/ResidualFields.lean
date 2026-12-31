@@ -818,61 +818,6 @@ end Crystallinity
 end
 end
 section
-open scoped NumberField Classical
-open NumberField Filter
-open AutomorphicRepresentationsGL (Cusp)
-open PadicHodge CharactersWithLocalConditions
-open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-noncomputable section
-namespace Crystallinity.LocalCyclotomicTwistRelation
-variable {l : ℕ} [Fact l.Prime] {n : ℕ}
-
-theorem rel {k : Fld} {P : Ideal Zb} {R R' : AutomorphyLiftingStatement.Rep n (Ol l)} {c : ℕ}
-    (he : ∀ g ∈ Gal k, eps l g ^ c • (gen R' g).val = (gen R g).val) {j : Qb →+* Ql l} :
-    ∀ g ∈ localGaloisComap j k P, (localPullbackRep j R' g).val = ((epsL g ^ (-(c : ℤ)) : (Qp l)ˣ) : Qp l) • (localPullbackRep j R g).val := by
-  intro g hg
-  have hX := PadicHodge.trans l
-  have e := he _ (UnitarySimilitudeShimura.Cr.gal_of hg)
-  have u : ((epsL g ^ (-(c : ℤ)) : (Qp l)ˣ)) * (epsL g) ^ c = 1 := by
-    rw [← zpow_natCast, ← zpow_add, neg_add_cancel, zpow_zero]
-  have u' := congrArg Units.val u
-  simp only [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_one] at u'
-  show (gen R' (res j g)).val = _ • (gen R (res j g)).val
-  rw [← e, hX.eps, smul_smul, u', one_smul]
-end Crystallinity.LocalCyclotomicTwistRelation
-namespace Crystallinity
-open LocalCyclotomicTwistRelation in
-theorem crystallineTwistInWeightRange' : CrystallineTwistReduction := by
-  intro hR hW l n _ K _ ι π R R' a c b hn h1 cs wt att irr hb hE P hP hl hS
-  obtain ⟨m, rfl⟩ := hn
-  obtain ⟨-, cm, hcj⟩ := cs
-  obtain ⟨rep, B, hB⟩ := att
-  have hL := local_admissibility_laws l
-  let v : UnitarySimilitudeShimura.Over K (PolarisedDeformation.pt K P hP).v := ⟨P, hP, rfl⟩
-  have hw : (PolarisedDeformation.pt K P hP).v ∈ UnitaryTraceFormula.ovP K l := (UnitarySimilitudeShimura.Cg.nat_over v l).2 hl
-  obtain ⟨_, hs⟩ := hS
-  have rmf : IsResiduallyMultiplicityFree (Gal K) R := (hR l _ (Gal K) R rep.1).1 irr
-  obtain ⟨cR, M, hM, hMw⟩ := hW K l ι (2 * m) π a R (by omega) ⟨⟨a, wt⟩, hcj⟩ wt rep
-    (ResidualFieldFrobenius.semis (TensorProductLifting.irr_gen irr)) rmf (HeckePolynomialFrobenius.ae_frob ι B hB) _ v hw hs
-  refine ⟨cR, ?_⟩
-  have key : ∀ j, PadicHodge.Ind j P → PerfectRingCohomology.IsCrystallineWithWeights (localGaloisComap j K P) (localPullbackRep j R') (Set.Icc 0 (b : ℤ)) := fun j hj => by
-    have tw := hL.twist _ (localGaloisComap j K P) (localPullbackRep j R) (localPullbackRep j R') (-(c : ℤ)) (rel hE)
-    refine ⟨tw.1 (cR.2 j hj), fun γ i hi => ?_⟩
-    rw [tw.2.2.2 γ i, ← PadicHodge.deRhamWithHodgeTateWeights.ht hM hj γ _, Multiset.count_ne_zero] at hi
-    obtain ⟨w1, w2⟩ := hMw _ (LarsenPink.Ind.gal hj γ) _ hi
-    generalize ι.toRingHom.comp (((γ : Ql l →+* Ql l).comp j).comp (algebraMap K Qb)) = τ at w1 w2
-    have h3 := (hb τ (Fin.last _)).1
-    have h4 := (hb τ 0).2
-    simp only [Set.mem_Icc]
-    omega
-  have locr : PadicHodge.Loc l K P R' := PadicHodge.loc_of (PadicHodge.Loc.at cR.1) fun j hj => (key j hj).1.1
-  obtain ⟨c', M', hM', w⟩ := UnitarySimilitudeShimura.Cr.boxOf locr key
-  exact ⟨c', M', hM', fun j _ a ha => w j a ha⟩
-end Crystallinity
-end
-end
-section
 open scoped NumberField Matrix Classical
 open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)

@@ -95,67 +95,6 @@ theorem disc_psi (k : Fld) [NumberField k] :
   rw [finprod_inv_distrib, ← finprod_pow hs, e, inv_pow, inv_inv, Real.sq_sqrt hd.le]
 end
 end TotallyRealModularity.ConductorDiscriminantProduct
-namespace TotallyRealModularity
-open CharactersWithLocalConditions WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
-theorem weightTwo_functional_equation_conductor : ∀ (k : Fld) [NumberField k] [IsTotallyReal k] (π : Cusp k (Fin 2)) (m : Pl k → ℝ), QuaternionJacquetLanglands.IsWeightTwo π →
-    π.IsCC (Hecke.one k) → (∀ v, HasEpsilonExponent₂ π v (m v)) → (Function.support m).Finite ∧
-    ∃ (L Λ : ℂ → ℂ) (w : ℂ), Differentiable ℂ L ∧ Differentiable ℂ Λ ∧ (w = 1 ∨ w = -1) ∧
-      (∀ s : ℂ, 1 < s.re → HasProd (fun v : Pl k => (ParameterLFactorInv (Cusp.par (ptV k v) π) s)⁻¹) (L s)) ∧
-      (∀ s : ℂ, 0 < s.re → Λ s = ((∏ᶠ v, ((ptV k v).q : ℝ) ^ m v : ℝ) : ℂ) ^ (s / 2) *
-        Gammaℂ (s + 1 / 2) ^ Module.finrank ℚ k * L s) ∧ ∀ s, Λ (1 - s) = w * Λ s := by
-  intro k _ _ π m hW hcc hm
-  have : Fact CharCusp := ⟨LocalCoefficients.gl1.1⟩
-  have hu : π.Unitary := hW.1
-  have u' : (Hecke.one k).cusp.Unitary := BaseChangeAndInduction.Ar.one_unitary
-  obtain ⟨P, Pd, ε, J, hP, hPd, hε⟩ := ArchimedeanFactorCancellation.exists_localFactors_eq_parameter π
-  have sd : ∀ v : Pl k, dualP (Cusp.par (ptV k v) π) = Cusp.par (ptV k v) π := fun v =>
-    ((congrArg (fun c => Cusp.par (ptV k v) c) (ArchimedeanFactorCancellation.dual_self π hcc)).symm.trans
-      (LocalCoefficients.Det.parOps LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal 2 (ptV k v) π).1).symm
-  have hd : ∀ v (s : ℂ), (Pd v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)) = (P v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)) := fun v s => by
-    rw [hPd, hP, sd]
-  obtain ⟨F, dF, -, lF⟩ := (RankinSelbergTheory.Main.ent k 2 1 π (Hecke.one k).cusp P Pd ε two_pos one_pos hu u' J).1
-    (fun t ⟨h, _⟩ => by omega)
-  obtain ⟨a, b, hab⟩ := RankinSelbergTheory.Main.fe k 2 1 π (Hecke.one k).cusp two_pos one_pos hu u'
-  have G := hab π (Hecke.one k).cusp hu u' (RankinSelbergTheory.WhittakerModels.same_self _) (RankinSelbergTheory.WhittakerModels.same_self _)
-  obtain ⟨hsupp, C, hE⟩ := ConductorDiscriminantProduct.eps_m π ε hε m hm
-  have hA : 0 < ∏ᶠ v, ((ptV k v).q : ℝ) ^ m v := ConductorDiscriminantProduct.finprod_residueCard_rpow_pos₂ m
-  set A : ℝ := ∏ᶠ v, ((ptV k v).q : ℝ) ^ m v with hAdef
-  have cE : Continuous fun s => ∏ᶠ v, ε v s := by
-    have : (fun s => ∏ᶠ v, ε v s) = fun s => C * (A : ℂ) ^ (-s) := funext hE
-    rw [this]
-    exact continuous_const.mul (continuous_neg.const_cpow (Or.inl (by exact_mod_cast hA.ne')))
-  have hFE := ArchimedeanFactorCancellation.functional_equation_identity G J hd dF lF cE
-  obtain ⟨n, hI⟩ := ArchimedeanFactorCancellation.ind_pi π hW
-  obtain ⟨c, c0, hg⟩ := RankinSelbergTheory.Main.gj0 k 2 π (Hecke.one k).cusp _ _ _ _ _ _ _ _ a b two_pos hu u' hI
-    UnitaryConverseTheorem.SolubleBaseChangeInduction.MixedSignatureInduction.ind_one G
-  have := ArchimedeanFactorCancellation.isEmpty_complexPlaces (k := k)
-  simp only [Fin.prod_univ_two, RankinSelbergTheory.iR, Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply, add_zero,
-    Bool.toNat_false, Finset.univ_eq_empty, Finset.prod_empty, mul_one, Nat.add_mod_right] at hg
-  choose h σ hσ hh hY using fun w : RP k => ArchimedeanFactorCancellation.gammaReal_inv_mul_eq_gammaComplex_inv (n w % 2) (Nat.mod_lt _ two_pos)
-  have eY : ∀ t : ℂ, t ≠ 1 / 2 → (∏ x, (t + 1 / 2 + ↑(n x % 2)).Gammaℝ⁻¹ * (t + -1 / 2 + ↑(n x % 2)).Gammaℝ⁻¹) =
-      (∏ w, h w t) * (Gammaℂ (t + 1 / 2))⁻¹ ^ Fintype.card (RP k) := fun t ht => by
-    rw [← Finset.card_univ, ← Finset.prod_const, ← Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun w _ => ?_
-    rw [← (hY w t ht).2]; ring_nf
-  have eY' : ∀ t : ℂ, 1 - t ≠ 1 / 2 →
-      (∏ x, (1 - t - 1 / 2 + ↑(n x % 2)).Gammaℝ⁻¹ * (1 - t - -1 / 2 + ↑(n x % 2)).Gammaℝ⁻¹) =
-      (∏ w, h w (1 - t)) * (Gammaℂ (1 - t + 1 / 2))⁻¹ ^ Fintype.card (RP k) := fun t ht => by
-    rw [← Finset.card_univ, ← Finset.prod_const, ← Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun w _ => ?_
-    rw [← (hY w (1 - t) ht).2]; ring_nf
-  obtain ⟨Λ, w, dΛ, hw, hpos, hfe⟩ := ArchimedeanFactorCancellation.core (F := F) (a := a) (b := b) (E := fun s => ∏ᶠ v, ε v s)
-    (H := fun t => ∏ w, h w t) (c := c) (σ := ∏ w, σ w) (C := C) (d := Fintype.card (RP k)) hA dF G.2.1 G.2.2.2.1
-    hE (by rw [← Finset.prod_pow]; simp [hσ]) (fun s => by simp [hh, Finset.prod_mul_distrib])
-    (fun s hs => Finset.prod_ne_zero_iff.2 fun w _ => (hY w s hs).1) hFE (fun s hs => by
-      have h1 : 1 - s ≠ 1 / 2 := fun e => hs (by linear_combination -e)
-      have := hg s
-      rw [eY s hs, eY' s h1] at this
-      exact this)
-  refine ⟨hsupp, F, Λ, w, dF, dΛ, hw, fun s hs => ArchimedeanFactorCancellation.conv π hu P hP (fun v s hs =>
-    RankinSelbergTheory.Main.localFactorsHaveNoPoles_holds k 2 1 π (Hecke.one k).cusp P Pd ε two_pos one_pos hu u' J v s hs) dF lF s hs,
-    fun s hs => by rw [hpos s hs, ArchimedeanFactorCancellation.card_realPlaces_eq_finrank₃], hfe⟩
-theorem epsA : EpsilonExponentFunctionalEquation := ⟨fun k _ => ConductorDiscriminantProduct.disc_psi k, weightTwo_functional_equation_conductor⟩
-end TotallyRealModularity
 end
 end
 section

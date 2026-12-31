@@ -347,9 +347,6 @@ theorem subtypeBlockMatrix_mul (m m' : Matrix {a // p a} {a // p a} R) : subtype
     by_cases hc : p c
     · rw [subtypeBlockMatrix_eq_zero_of_not_row _ ha hc, one_apply_ne (fun e => ha (by rw [e]; exact hc))]
     · rw [subtypeBlockMatrix_of_not_row _ ha]
-theorem subtypeBlockMatrix_map {R' : Type} [CommRing R'] (f : R →+* R') (m : Matrix {a // p a} {a // p a} R) :
-    (subtypeBlockMatrix p m).map f = subtypeBlockMatrix p (m.map f) := Matrix.ext fun a c => by
-  simp only [Matrix.map_apply, subtypeBlockMatrix]; split_ifs <;> simp [one_apply, apply_ite f]
 def subtypeBlockMonoidHom : Matrix {a // p a} {a // p a} R →* Matrix ι ι R := ⟨⟨subtypeBlockMatrix p, subtypeBlockMatrix_one⟩, subtypeBlockMatrix_mul⟩
 def subtypeBlockGL : GL {a // p a} R →* GL ι R := Units.map subtypeBlockMonoidHom
 theorem subtypeBlockGL_val (g : GL {a // p a} R) : (subtypeBlockGL g : GL ι R).val = subtypeBlockMatrix p g.val := rfl
@@ -477,10 +474,6 @@ variable {κ : Type} [Fintype κ] [DecidableEq κ] {K : Type} [Field K] [StarRin
   (τ : κ → κ) (wt : κ → ℤ)
 def hF (v w : κ → K) : K := ∑ b, v b * star (w (τ b))
 variable {τ}
-theorem hF_add_l (v v' w : κ → K) : hF τ (v + v') w = hF τ v w + hF τ v' w := by
-  simp only [hF, Pi.add_apply, add_mul, Finset.sum_add_distrib]
-theorem hF_add_r (v w w' : κ → K) : hF τ v (w + w') = hF τ v w + hF τ v w' := by
-  simp only [hF, Pi.add_apply, star_add, mul_add, Finset.sum_add_distrib]
 theorem hF_sub_l (v v' w : κ → K) : hF τ (v - v') w = hF τ v w - hF τ v' w := by
   simp only [hF, Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]
 theorem hF_sub_r (v w w' : κ → K) : hF τ v (w - w') = hF τ v w - hF τ v w' := by
@@ -642,7 +635,6 @@ namespace Red
 variable {κ : Type} [Fintype κ] [DecidableEq κ] {R : Type} [CommRing R] [StarRing R] (τ : κ → κ)
 def st (M : Matrix κ κ R) : Matrix κ κ R := of fun a c => star (M (τ c) (τ a))
 def hG (v w : κ → R) : R := ∑ b, v b * star (w (τ b))
-theorem hF_eq {K : Type} [Field K] [StarRing K] (v w : κ → K) : hF τ v w = hG τ v w := rfl
 variable {τ} (hτ : Function.Involutive τ)
 include hτ
 theorem sum_τ (f : κ → R) : ∑ b, f (τ b) = ∑ b, f b := Equiv.sum_comp (Function.Involutive.toPerm τ hτ) f
@@ -650,7 +642,6 @@ theorem st_mul (M N : Matrix κ κ R) : st τ (M * N) = st τ N * st τ M := Mat
   simp only [st, of_apply, mul_apply, star_sum, star_mul']
   rw [← sum_τ hτ]
   exact Finset.sum_congr rfl fun b _ => mul_comm _ _
-theorem st_st (M : Matrix κ κ R) : st τ (st τ M) = M := Matrix.ext fun a c => by simp [st, hτ a, hτ c]
 theorem st_one : st τ (1 : Matrix κ κ R) = 1 := Matrix.ext fun a c => by
   simp only [st, of_apply, one_apply]
   by_cases e : a = c

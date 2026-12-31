@@ -221,36 +221,6 @@ theorem mat_comm {l : ℕ} [Fact l.Prime] {M : Type} [AddCommGroup M] (b : Modul
   exact h n _ (by rw [← natCast_zsmul]; exact TateModule.torsion x n)
 end IsobaricTransportTorsionCharpoly
 open IsobaricTransportTorsionCharpoly
-theorem e3 (hS : T.SystemFromGeometry) (hG : T.GroupObjectToAbelianVariety) (hU : T.NilpotentGivesRealProjector) (hB : T.AbelianBaseChangeBasics) : T.E3 := fun I A _ hA ⟨L, fd, hc⟩ => by
-  obtain ⟨A', e, he, -⟩ := hG A hA
-  obtain ⟨S, b, i, hok, -, -, -, hb⟩ := hS A'
-  refine modular_of_system_modular hB A' e he S hok b (fun l _ g => (hb l).1 g) (I S hok ⟨L, fd, fun l _ g hg h hh => ?_⟩)
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, (hb l).1, (hb l).1]
-  refine mat_comm _ _ _ fun n x hx => ?_
-  obtain ⟨y, rfl⟩ := e.surjective x
-  have hy : IsOfFinOrder y.toMul := isOfFinOrder_iff_pow_eq_one.2 ⟨l ^ n, pow_pos (Fact.out : l.Prime).pos n, by
-    rw [← map_nsmul, EmbeddingLike.map_eq_zero_iff] at hx
-    exact hx⟩
-  have t : ∀ (g h : G) (y : Pts A), e (.ofMul (act g (act h y))) = A'.act g (A'.act h (e (.ofMul y))) := fun g h y => by
-    rw [he, he]
-  rw [show y = .ofMul y.toMul from rfl, ← t, ← t, hc g hg h hh _ hy]
-theorem e4 (hS : T.SystemFromGeometry) (hG : T.GroupObjectToAbelianVariety) (hU : T.NilpotentGivesRealProjector) (hB : T.AbelianBaseChangeBasics) : T.E4 := fun I A _ hA hE => by
-  obtain ⟨A', e, he, hR⟩ := hG A hA
-  obtain ⟨c, φ, hc, hφ, hcm, hne⟩ := hR hE
-  obtain ⟨ψ, hψ, hψc, hψn⟩ := hU A' c φ hc hφ hcm hne
-  obtain ⟨S, b, i, hok, -, hr, -, hb⟩ := hS A'
-  obtain ⟨x, rfl⟩ := (hr ψ).1 hψ
-  refine modular_of_system_modular hB A' e he S hok b (fun l _ g => (hb l).1 g) (I S c x hok ⟨hc, ?_, fun m hn => hψn m ?_⟩)
-  · haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    apply hok.inj 2
-    have h1 := hok.eqv 2 c x
-    have h2 : (S.ρ 2 c).val * S.τ 2 x = S.τ 2 x * (S.ρ 2 c).val := by
-      rw [(hb 2).1, (hb 2).2, ← mat_mul, ← mat_mul, hψc]
-    rw [h2] at h1
-    exact (Units.mul_left_inj (S.ρ 2 c)).1 h1
-  · have := hn.map i
-    simpa using this
 end AbelianSurfaceModularity
 end
 end

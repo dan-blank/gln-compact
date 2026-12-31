@@ -674,14 +674,6 @@ theorem superspecial_of_degree_one_isogeny (nil : NilCalc) {w : W} {X Y : Abelia
   have t := ((K.dz O W L g κ hl w Y₀ Y₂ ρ₀ d').2.1 Y σ₀.V (isLinearWithQuasiInverse_verschiebung L K hl σ₀).1).2.1 c3
   exact ((nil O W L g κ hl w Y ((rk_iff L K hl h hq).1 hR)).2.1 Y₀ σ₀ d').1.2 t
 end MiddleDegreeVanishing.SuperspecialTwist
-namespace MiddleDegreeVanishing
-open MiddleDegreeVanishing.SuperspecialTwist
-theorem smallSub_of_calculus (K : LocalIsogenyCalculus₂) (nil : NilCalc) : SmallSub := by
-  intro O _ _ _ _ _ W _ L g κ _ _ hl w X hR hN hn Y h hq
-  exact ⟨fun hd => ⟨fun X' τ => a_part L K hl hn hq hd τ, fun X' τ => b_part L K hl hN hn hq hd τ,
-    fun hS => ⟨superspecial_of_degree_one_isogeny L K hl nil hR hN hn hS hq hd, fun Y' h' hq' hd' => uniq_eqv L K hl nil hR hN hn hS hq hq' hd hd'⟩⟩,
-    fun hd hv => part2 L K hl nil hR hN hn hq hd hv⟩
-end MiddleDegreeVanishing
 end
 end
 section

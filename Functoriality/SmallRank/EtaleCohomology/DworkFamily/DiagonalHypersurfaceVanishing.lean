@@ -24,10 +24,6 @@ def FermatJacobiSums : Prop := ∀ (m s : ℕ) (a : Fin s → ZMod m) (P : Ideal
   (m : Zb) ∉ P → (∃ p r : ℕ, p.Prime ∧ (p : Zb) ∈ P ∧ 0 < r ∧ Q = p ^ r) → Q ≡ 1 [MOD m] → ∑ i, a i = 0 →
   ((∀ i, a i ≠ 0) → DworkFamily.fermatJacobiTwistedCount m s a P Q * DworkFamily.fermatJacobiTwistedCount m s (-a) P Q = (Q : Qb) ^ (s - 2) ∧ DworkFamily.fermatJacobiTwistedCount m s a P Q ≠ 0) ∧
   ((∃ i, a i = 0) → (∃ i, a i ≠ 0) → DworkFamily.fermatJacobiTwistedCount m s a P Q = 0)
-def PowerSumsDetermineMultiset₂ : Prop := ∀ (K : Type) [Field K] [CharZero K] (A B : Multiset K),
-  ((∀ r : ℕ, 1 ≤ r → (A.map (· ^ r)).sum = (B.map (· ^ r)).sum) → (∀ x ∈ A, x ≠ 0) → (∀ x ∈ B, x ≠ 0) → A = B) ∧
-  ∀ γ : K, γ ≠ 0 → (∀ r : ℕ, 1 ≤ r → (A.map (· ^ r)).sum * (B.map (· ^ r)).sum = γ ^ r) →
-    A.card = 1 ∧ B.card = 1
 end T
 end DworkFamily.G
 end
@@ -95,8 +91,6 @@ def gr {k : Fld} {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfInte
     exact ⟨inferInstance, inferInstance⟩
 
 namespace T
-def JacobiCharactersOfFermatData : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l),
-  (∀ (m M : ℕ) [NeZero m], ¬ l ∣ m → 1 ≤ M → Nonempty (FermatCohomologyData l j m M)) → Nonempty (DworkFamily.Jac l j)
 def FermatSpecialPointsLift : Prop := ∀ (k : Fld) [FiniteDimensional ℚ k]
   (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers k)) (v : UnitarySimilitudeShimura.Over k w) (M m : ℕ)
   (X : UnitarySimilitudeShimura.SmallScheme₃) (i : X ⟶ Proj (HomogeneousGrading₂ (UnitarySimilitudeShimura.LocalizedIntegers w) M)), 1 ≤ M → 0 < m → (m : Zb) ∉ v.P →
@@ -730,8 +724,6 @@ theorem H_ne {ξ : Fin (M + 1) → Qb} (h : ξ ∈ DiagonalProductOneGroup M) (k
   rw [e, zero_pow (Nat.succ_ne_zero _)] at this
   exact zero_ne_one this
 
-theorem H_one : (1 : Fin (M + 1) → Qb) ∈ DiagonalProductOneGroup M := ⟨fun _ => by simp, by simp⟩
-
 theorem H_mul {ξ ξ' : Fin (M + 1) → Qb} (h : ξ ∈ DiagonalProductOneGroup M) (h' : ξ' ∈ DiagonalProductOneGroup M) : ξ * ξ' ∈ DiagonalProductOneGroup M :=
   ⟨fun k => by rw [Pi.mul_apply, mul_pow, h.1, h'.1, one_mul], by
     simp only [Pi.mul_apply, Finset.prod_mul_distrib, h.2, h'.2, one_mul]⟩
@@ -1159,8 +1151,6 @@ def PullbackPreservesLattice : Prop := ∀ (l : ℕ) [Fact l.Prime],
   (∀ (X : Scheme.{0}) (r : ℕ), pb l (𝟙 X) r = LinearMap.id) ∧
   (∀ {X Y Z : Scheme.{0}} (a : X ⟶ Y) (b : Y ⟶ Z) (r : ℕ), pb l (a ≫ b) r = pb l a r ∘ₗ pb l b r) ∧
   ∀ {X Y : Scheme.{0}} (f : X ⟶ Y) (r : ℕ) (v : V l Y r), v ∈ Lat l Y r → pb l f r v ∈ Lat l X r
-def SubstitutionAutomorphismUnique : Prop := ∀ {R : Type} [CommRing R] {M : ℕ} {X : Scheme.{0}} (i : X ⟶ Proj (HomogeneousGrading₂ R M)) (ξ : Fin (M + 1) → R)
-  (p : Equiv.Perm (Fin (M + 1))) (α : X ⟶ X), IsClosedImmersion i → IsSub i ξ p α → sm i ξ p = α
 def DworkCohomologySystem : Prop := ∀ (l : ℕ) [Fact l.Prime] {M n u : ℕ} (c τ : Qb) {X : Scheme.{0}} (i : X ⟶ Proj (HomogeneousGrading₂ Qb M)),
   1 ≤ M → DworkFamily.Par (M + 1) n u → ¬ l ∣ M + 1 → c ≠ 0 → τ ^ (M + 1) ≠ c → Hyp M (dwF M c τ) i →
   UnitarySimilitudeShimura.SP (M - 1) (i ≫ ProjSpace.π Qb M) ∧ ∀ r,

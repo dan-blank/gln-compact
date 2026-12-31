@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.GaloisRepresentations.DeterminantClasses.CongruentCaseStatement
+import Functoriality.SmallRank.GaloisRepresentations.DeterminantClasses.CurveStepStatement
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.ResidueFieldAlgebraicallyClosed
 import Functoriality.SmallRank.AutomorphicForms.DworkAutomorphy.ImageOfTwist
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.QuadraticStep
 import Functoriality.SmallRank.Assembly.GaloisComparison.CentreMap
@@ -35,30 +36,6 @@ lemma pow_unit {p : ℕ} [Fact p.Prime] (t : kl p) : ∃ k : ℕ, 0 < k ∧ t ^ 
       simp [t1]
   simpa using this
 
-lemma pow_iter {p : ℕ} [Fact p.Prime] {t : kl p} {k : ℕ} (h : t ^ (p ^ k) = t) (j : ℕ) : t ^ (p ^ (k * j)) = t := by
-  induction j with
-  | zero => simp
-  | succ j ih => rw [Nat.mul_succ, pow_add, pow_mul, ih, h]
-
-lemma fin_pow {p : ℕ} [Fact p.Prime] {S : Set (kl p)} (hS : S.Finite) :
-    ∃ a : ℕ, 0 < a ∧ ∀ t ∈ S, t ^ (p ^ a) = t := by
-  induction S, hS using Set.Finite.induction_on with
-  | empty => exact ⟨1, one_pos, by simp⟩
-  | @insert x S _ _ ih =>
-    obtain ⟨a, a0, ha⟩ := ih
-    obtain ⟨k, k0, hk⟩ := pow_unit (p := p) x
-    refine ⟨a * k, Nat.mul_pos a0 k0, fun t ht => ?_⟩
-    rcases ht with rfl | ht
-    · rw [Nat.mul_comm]; exact pow_iter hk a
-    · exact pow_iter (ha t ht) k
-
 end ResidualTraceField
-
-theorem fina : ResidualTraceFiniteField := by
-  intro n p _ F r fF rep
-  have hom := DworkFamily.F.QuadraticStepLemmas.hom_red rep
-  have fi := DworkFamily.CharacterTwistImage.fin_img fF hom (PolarisedDeformation.th2.sm_red_of_isRep rep)
-  obtain ⟨a, a0, ha⟩ := ResidualTraceField.fin_pow (fi.image fun x => x.val.trace)
-  exact ⟨a, a0, fun g hg => ha _ ⟨_, ⟨g, hg, rfl⟩, rfl⟩⟩
 
 end DworkFamily.Q

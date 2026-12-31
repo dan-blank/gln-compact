@@ -29,9 +29,6 @@ def MixedExtension.IsCanonicalArrow₂ {P N : Set S} {P' N' : Set S'} (x' : Mixe
 def IsZeroOnStalkCohomology {g : S' ⟶ S} {K : D Λ S'} {L : D Λ S} (α : DerivedArrowOver g 0 K L) : Prop :=
   ∀ (y : GPt S') (β : DerivedArrowOver (𝟙 (Sp y.Ω)) 0 ((derivedEtalePullback Λ y.x).obj K) ((derivedEtalePullback Λ (y.x ≫ g)).obj L)),
     β.comp (DerivedArrowOver.cartesianArrow (y.x ≫ g) L) (y.x ≫ g) 0 = (DerivedArrowOver.cartesianArrow y.x K).comp α (y.x ≫ g) 0 → ∀ (n : ℤ) (c : EtaleHypercohomology _ n), β.act c n = 0
-def EtDeg (g : S' ⟶ S) (U : Set S) (δ : ℕ) : Prop :=
-  IsFinite g ∧ ∀ W : S.Opens, (W : Set S) = U → Etale (g ∣_ W) ∧
-    ∀ y : GPt S, y.pt ∈ W → Nat.card {z : Sp y.Ω ⟶ S' // z ≫ g = y.x} = δ
 structure Ch (T : SmallScheme₂) (r q n : ℕ) where
   A : Fin r → SmallScheme₂
   j : ∀ i, A i ⟶ T
@@ -389,18 +386,6 @@ theorem gluingRelation_of_comp_glue_eq {B : SmallScheme₂} {i k : Fin r} (a : B
       PullbackCone.IsLimit.lift_fst _ _ _ _, PullbackCone.IsLimit.lift_snd _ _ _ _⟩
   subst h1 h2
   exact Fam.gluingRelation_precomp (gluingRelation_transition F i k) l
-
-theorem comp_glue_eq_of_gluingRelation {B : SmallScheme₂} {i k : Fin r} (a : B ⟶ F.A i) (b : B ⟶ F.A k) (H : F.GluingRelation i k a b) :
-    a ≫ jg F i = b ≫ jg F k := by
-  have hl := liftU_ι F a (Fam.gluingRelation_isUnit H)
-  have H2 := Fam.gluingRelation_precomp (gluingRelation_transition F i k) (liftToOverlap F a (Fam.gluingRelation_isUnit H))
-  rw [hl] at H2
-  have eb := Fam.gluingRelation_unique H H2
-  have gc : tt F i k ≫ (U F k i).ι ≫ jg F k = (U F i k).ι ≫ jg F i := (gd F).glue_condition i k
-  calc a ≫ jg F i = liftToOverlap F a (Fam.gluingRelation_isUnit H) ≫ ((U F i k).ι ≫ jg F i) := by rw [← Category.assoc, hl]
-    _ = liftToOverlap F a (Fam.gluingRelation_isUnit H) ≫ (tt F i k ≫ (U F k i).ι ≫ jg F k) := by rw [gc]
-    _ = b ≫ jg F k := by conv_rhs => rw [eb]
-                         simp only [Category.assoc]
 
 theorem ov (i k : Fin r) (x : F.A i) : jg F i x ∈ Set.range (jg F k) ↔ x ∈ (F.A i).basicOpen (F.c i k) := by
   constructor

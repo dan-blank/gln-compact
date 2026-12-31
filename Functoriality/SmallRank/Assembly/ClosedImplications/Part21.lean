@@ -1,17 +1,6 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part02
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part20
 set_option linter.unusedSectionVars false
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace AbelianSurfaceModularity
-open TotallyRealModularity.AbelianSurfaceAuxiliary
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularInductionTensor.final : Final := (FurtherClosedImplications.ModularInductionTensor.L.final_of hGA1) ((FurtherClosedImplications.ModularInductionTensor.fontaineMazur_ordinary_exact_of hGA1 hCoh hSBg) ((FurtherClosedImplications.ModularityImplications.PotentialModularityCases.potentialModularityLiftAtP_of_residual₂ hGA1 hSBg) ((FurtherClosedImplications.ModularityImplications.PotentialModularityCases.residualPotentialModularityAtP_of hGA1 hCoh hSBg) curveP solubleTowerTwoPrimes_holds)) (FurtherClosedImplications.ModularityImplications.PotentialModularityCases.down hGA1) (FurtherClosedImplications.ModularityImplications.PotentialModularityCases.par hGA1 hSBg) ker)
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularInductionTensor.finalB : AbelianSurfaceEndomorphismCase.Statement := endomorphismCase_statement_of_final (FurtherClosedImplications.ModularInductionTensor.final hGA1 hCoh hSBg)
-end AbelianSurfaceModularity
-end
 section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
 namespace CyclicBaseChange.E.S
@@ -155,8 +144,6 @@ theorem _root_.FurtherClosedImplications.FurtherAutomorphicImplications.E.dat : 
   refine ⟨m, (BaseChangeAndInduction.Q.splitIn_iff _ v).2 fun P hP o g hg => ?_⟩
   rw [show Gal (L ⊔ k) = Gal L ⊓ Gal k from IntermediateField.fixingSubgroup_sup]
   exact ⟨gL (dec v m P hP o hg), hg.2⟩
-include hGA1 in
-theorem _root_.FurtherClosedImplications.FurtherAutomorphicImplications.E.dualDatumExists_holds : DualDatumExists := exists_dual_datum_of_inputs (ClosedImplications.AutomorphicImplications.Top.inn hGA1)
 end CyclicBaseChange.E
 end
 end
@@ -169,52 +156,4 @@ theorem _root_.FurtherClosedImplications.FurtherAutomorphicImplications.E.patch 
   TowerPatching.patch_of (ClosedImplications.SO.M.I hGA1) (SolubleTowers.wXb (ClosedImplications.SO.M.I hGA1)) (ClosedImplications.SO.M.nonunitary_of_hypothesis hGA1) (FurtherClosedImplications.FurtherAutomorphicImplications.C.acTC hGA1)
     (CyclicBaseChange.C.infCharCompatibility_of_arthurClozel CyclicBaseChange.C.SolubleTransferFields.upC (ClosedImplications.SO.M.I hGA1) (ClosedImplications.SO.M.infO hGA1) ((ClosedImplications.AutomorphicImplications.C.auxiliary_case_of_hypotheses hGA1) CyclicBaseChange.C.centralCharacter_aux_statement) SolubleTowers.M.qe SolubleTowers.cmp SolubleTowers.twF) SolubleTowers.cmp SolubleTowers.twF t
 end CyclicBaseChange.E
-end
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-open NumberField Filter
-open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace CyclicBaseChange.E.GL2BaseChangeComposition
-open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
-open UnitaryConverseTheorem.SolubleBaseChangeInduction (Q0 rationals_le)
-section q
-variable {K : Type} [Field K] [NumberField K] {n : ℕ}
-end q
-variable {k K : Fld} [NumberField k] [NumberField K]
-include hGA1 in
-theorem _root_.FurtherClosedImplications.FurtherAutomorphicImplications.E.GL2BaseChangeComposition.exists_weakInduction_infinityType_sum [IsTotallyComplex K] (h : k ≤ K) (AI : UnitaryConverseTheorem.SolubleBaseChangeInduction.AllAutomorphicInduction h) (B : Isob K) (uB : AutomorphicTensorProduct.Unit B) :
-    ∃ X : Isob k, AutomorphicTensorProduct.Unit X ∧ IsWeakAutomorphicInduction h B X ∧ ∀ φ, isobaricInfinitesimalCharacter X φ = ∑ φ' with φ'.comp (incl h) = φ, isobaricInfinitesimalCharacter B φ' := by
-  induction B using Multiset.induction_on with
-  | empty => exact ⟨0, BaseChangeAndInduction.TwistActionPoleCount.unit_zero', BaseChangeAndInduction.TwistActionPoleCount.isWeakInduction_zero h, fun φ => by simp [isobaricInfinitesimalCharacter]⟩
-  | cons b B ih =>
-    obtain ⟨A2, u2, w2, i2⟩ := ih (BaseChangeAndInduction.TwistActionPoleCount.unit_le uB (Multiset.le_cons_self B b))
-    have ub : b.f.Unitary := uB b (Multiset.mem_cons_self b B)
-    obtain ⟨A1, u1, w1, x1⟩ := AI b ub
-    obtain ⟨c, hG⟩ := TotallyRealFunctoriality.g1g (ClosedImplications.SO.M.I hGA1) k K h b A1 ub u1 w1 x1
-    have i1 := CyclicBaseChange.C.InductionArchimedeanParameters.infChar_automorphicInduction (ClosedImplications.SO.M.hx hGA1) ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds RankinSelbergTheory.Main.ms hG
-    refine ⟨A1 + A2, BaseChangeAndInduction.TwistActionPoleCount.unit_add u1 u2, ?_, fun φ => ?_⟩
-    · have := ((BaseChangeAndInduction.Main.wOps k K h A1 A2 {b} B).1 w1).1 w2
-      rwa [Multiset.singleton_add] at this
-    · have a : ∀ (C D : Isob k) ψ, isobaricInfinitesimalCharacter (C + D) ψ = isobaricInfinitesimalCharacter C ψ + isobaricInfinitesimalCharacter D ψ := fun C D ψ => Multiset.add_bind _ _ _
-      have a' : ∀ ψ, isobaricInfinitesimalCharacter (b ::ₘ B) ψ = isobaricInfinitesimalCharacter {b} ψ + isobaricInfinitesimalCharacter B ψ := fun ψ => by
-        rw [← Multiset.singleton_add]; exact Multiset.add_bind _ _ _
-      rw [a, i1, i2, ← Finset.sum_add_distrib]
-      exact Finset.sum_congr rfl fun φ' _ => (a' φ').symm
-include hGA1 in
-theorem _root_.FurtherClosedImplications.FurtherAutomorphicImplications.E.GL2BaseChangeComposition.core2 {L L₁ : Fld} [NumberField L] [NumberField L₁] {τ₀ τ} {η : Hecke L} (D : CycExt L L₁ 2 τ₀ τ η) {T : Isob L₁}
-    {A : Isob L} {t₀ : Multiset ℂ} (nz : ∀ a ∈ t₀, a ≠ 0)
-    (pA : ∀ v, UnrIn D.le v → (∀ w, und D.le w = v → SphI T w) → SphI A v ∧ eulerPolynomial₂ (satI A v) = CMBaseChange.inducedEulerFactor D.le T v)
-    {v : AutomorphicTensorProduct.Pl L} (hu : η.Unr v) (tx : ∀ x ∈ ov D.le v, SphI T x ∧ satI T x = t₀.map (· ^ fd D.le x)) :
-    SphI A v ∧ satI A v = TotallyRealFunctoriality.doubledMultiset (lch η v (SymplecticTransfer.unif v) : ℂ) t₀ := by
-  obtain ⟨sA, eA⟩ := pA v ((TotallyRealFunctoriality.V4.unr_iff D v).1 hu) (fun w e => (tx w (BaseChangeAndInduction.mem_placesOver₆.2 e)).1)
-  refine ⟨sA, BaseChangeAndInduction.eq_of_eulerPoly_eq (SolubleTowers.Tc.satake_isobaric_ne_zero (ClosedImplications.SO.M.I hGA1) sA) (SolubleTowers.Tc.ne_zero_of_mem_dM _ (Units.ne_zero _) nz) ?_⟩
-  rw [eA, CMBaseChange.inducedEulerFactor, ← TotallyRealFunctoriality.step D hu]
-  exact Finset.prod_congr rfl fun x hx => by rw [(tx x hx).2]
-end CyclicBaseChange.E.GL2BaseChangeComposition
-end
 end

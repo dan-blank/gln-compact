@@ -172,7 +172,6 @@ variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
 include N L
 theorem valued_reducedNorm_inv_eq_one (g : (LocalAlgebraAt B w)ˣ) (h : dv n g = 0) : (Valued.v (reducedNorm₂ n (Ew E w) (((g⁻¹ : (LocalAlgebraAt B w)ˣ) : (LocalAlgebraAt B w)) : LocalAlgebraAt B w))) = 1 := by
   rw [valuation_reducedNorm_eq_exp_neg_order N, reducedNormOrder_inv N, h]; simp
-theorem valued_reducedNorm_eq_one (g : (LocalAlgebraAt B w)ˣ) (h : dv n g = 0) : (Valued.v (reducedNorm₂ n (Ew E w) ((g : (LocalAlgebraAt B w)) : LocalAlgebraAt B w))) = 1 := by rw [valuation_reducedNorm_eq_exp_neg_order N, h]; simp
 theorem I_iff (j : ℕ) (x : (LocalAlgebraAt B w)) : ((Valued.v (reducedNorm₂ n (Ew E w) (x : LocalAlgebraAt B w))) ≤ WithZero.exp (-(j : ℤ))) ↔ ∃ o : L.O, x = ((L.P ^ j : (LocalAlgebraAt B w)ˣ) : (LocalAlgebraAt B w)) * o := by
   constructor
   · intro h

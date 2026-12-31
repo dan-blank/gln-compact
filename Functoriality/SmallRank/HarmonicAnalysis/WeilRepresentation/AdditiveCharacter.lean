@@ -155,31 +155,4 @@ theorem eT_coe (q : F) : Complex.exp (2 * Real.pi * Complex.I * (∑ w : Infinit
   rw [Circle.coe_exp, trace_re]; congr 1; simp; ring
 theorem coe_prod {ι : Type} (s : Finset ι) (f : ι → Circle) : ((∏ i ∈ s, f i : Circle) : ℂ) = ∏ i ∈ s, (f i : ℂ) :=
   map_prod Circle.coeHom f s
-theorem nonempty_global_additive_character (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) :
-    Nonempty (GlobalAddCharacter F S0) := by
-  classical
-  refine ⟨{ α := fun _ => 1, ψS := fun v => psi v.1, cont := fun v => psi_cont _, triv := fun q hq => ?_,
-            loc := fun v => psi v.1, loc_cont := fun v => psi_cont _, loc_triv := fun v => psi_triv _,
-            prod := fun q => ?_, ne := fun v => psi_ne _, neR := fun _ => one_ne_zero,
-            neS := fun v => psi_ne _,
-            unram := Subtype.val_injective.tendsto_cofinite.eventually psi_unram }⟩
-  · rw [eT_coe, ← coe_prod, Finset.prod_coe_sort S0 (fun v => psi v (toV v q)),
-      psi_prod S0 q fun v hv => GlobalWeilRepresentation.mem_sIntegers_iff₂.1 hq ⟨v, hv⟩, ← Circle.coe_mul, ← AddChar.map_add_eq_mul]; simp
-  · let T := (poles q).toFinset \ S0
-    have h := psi_prod (S0 ∪ T) q fun v hv => by
-      by_contra e
-      by_cases s : v ∈ S0
-      · exact hv (Finset.mem_union_left _ s)
-      · exact hv (Finset.mem_union_right _ (Finset.mem_sdiff.2 ⟨(Set.Finite.mem_toFinset _).2 e, s⟩))
-    rw [Finset.prod_union Finset.disjoint_sdiff] at h
-    rw [finprod_eq_prod_of_mulSupport_subset (s := T.subtype _) _ fun v hv => by
-      by_contra e
-      have : ‖toV v.1 q‖ ≤ 1 := by
-        by_contra e'
-        exact e (Finset.mem_subtype.2 (Finset.mem_sdiff.2 ⟨(Set.Finite.mem_toFinset _).2 e', v.2⟩))
-      simp [psi_triv _ _ this] at hv]
-    rw [Psi.f, eT_coe, ← h, ← coe_prod, ← coe_prod, Finset.prod_coe_sort S0 (fun v => psi v (toV v (-q))),
-      Finset.prod_subtype_of_mem (fun v => psi v (toV v q)) (fun v hv => (Finset.mem_sdiff.1 hv).2), ← Circle.coe_mul,
-      mul_right_comm, ← Finset.prod_mul_distrib]
-    simp [← AddChar.map_add_eq_mul]
 end LocalHarmonicAnalysis.WeilRepresentationPresentation

@@ -78,17 +78,6 @@ theorem exists_unlinked_segments_of_generic (G : GoodPsi x ψ) {a : Cl x} (h : 0
 
 def cen (p : Sg x) : ℝ := LocalHarmonicAnalysis.ClassTwistDual.ex p.1 - p.2 / 2
 
-theorem one_le_centre_sub {p q : Sg x} (hq : LocalHarmonicAnalysis.ClassTwistDual.Cu q.1) (h : LocalHarmonicAnalysis.ClassTwistDual.SegmentPrecedes₂ p q) : 1 ≤ cen q - cen p := by
-  obtain ⟨m, m1, -, m3, e⟩ := h
-  have k : LocalHarmonicAnalysis.ClassTwistDual.ex p.1 = LocalHarmonicAnalysis.ClassTwistDual.ex q.1 - m := by rw [e, LocalHarmonicAnalysis.ClassTwistDual.ex_tw hq]; ring
-  have m3' : (q.2 : ℝ) + 1 ≤ m + p.2 := by exact_mod_cast m3
-  have m1' : (1 : ℝ) ≤ m := by exact_mod_cast m1
-  simp only [cen, k]
-  rcases le_total (p.2 : ℝ) q.2 with c | c <;> linarith
-
-theorem unlinked_of_abs_centre_sub_lt_one {p q : Sg x} (hp : LocalHarmonicAnalysis.ClassTwistDual.Cu p.1) (hq : LocalHarmonicAnalysis.ClassTwistDual.Cu q.1) (h : |cen p - cen q| < 1) : Un p q := by
-  rw [abs_lt] at h
-  exact ⟨fun c => by have := one_le_centre_sub hq c; linarith, fun c => by have := one_le_centre_sub hp c; linarith⟩
 end BaseChangeAndInduction.Cv
 end
 end
@@ -147,27 +136,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo IsSubquotientRep)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp dm IsGenericClass ClassEmbedsInProduct ClassSubquotientOfProduct IsQuotientOfProduct₂ Dat)
 open LocalHarmonicAnalysis.ClassTwistDual (Sg Q IsUnlinkedSegmentList Un twistClass)
 variable {x : Pt} {ψ : AddChar x.K Circle}
-
-theorem exists_segments_sorted_by_centre (G : GoodPsi x ψ) (D : Multiset (Cl x)) (hD : ∀ a ∈ D, 0 < dm a ∧ IsGenericClass ψ a) :
-    ∃ (sg : Cl x → List (Sg x)) (ps : List (Sg x)), (∀ a ∈ D, IsUnlinkedSegmentList (sg a) ∧ ClassEmbedsInProduct a ((sg a).map (Q ψ)) ∧
-      IsQuotientOfProduct₂ a ((sg a).map (Q ψ))) ∧ (ps : Multiset (Sg x)) = D.bind (fun a => (sg a : Multiset (Sg x))) ∧
-      ps.Pairwise (fun p q => cen q ≤ cen p) := by
-  choose! sg h using fun a (ha : a ∈ D) => exists_unlinked_segments_of_generic G (hD a ha).1 (hD a ha).2
-  let M := D.bind (fun a => (sg a : Multiset (Sg x)))
-  let le : Sg x → Sg x → Bool := fun p q => decide (cen q ≤ cen p)
-  refine ⟨sg, M.toList.mergeSort le, h, ?_, ?_⟩
-  · rw [Multiset.coe_eq_coe.2 (List.mergeSort_perm _ _), Multiset.coe_toList]
-  · have := List.pairwise_mergeSort (le := le) (fun a b c h h' => by
-        simp only [le, decide_eq_true_eq] at *; linarith) (fun a b => by
-        simp only [le, Bool.or_eq_true, decide_eq_true_eq]; exact le_total _ _) M.toList
-    exact this.imp fun h => by simpa [le] using h
-
-theorem cuspidal_of_mem_segments {D : Multiset (Cl x)} {sg : Cl x → List (Sg x)} (h : ∀ a ∈ D, IsUnlinkedSegmentList (sg a)) {ps : List (Sg x)}
-    (e : (ps : Multiset (Sg x)) = D.bind (fun a => (sg a : Multiset (Sg x)))) : ∀ p ∈ ps, LocalHarmonicAnalysis.ClassTwistDual.Cu p.1 := by
-  intro p hp
-  have : p ∈ D.bind (fun a => (sg a : Multiset (Sg x))) := e ▸ hp
-  obtain ⟨a, ha, hp⟩ := Multiset.mem_bind.1 this
-  exact (h a ha).1 p hp
 
 theorem loc_fam (H : LocalHarmonicAnalysis.ClassTwistDual.RankOneResults x ψ) {n : ℕ} (ps : List (Sg x)) (hc : ∀ p ∈ ps, LocalHarmonicAnalysis.ClassTwistDual.Cu p.1)
     (hn : ((ps.map (Q ψ)).map dm).sum = n) :
@@ -416,23 +384,6 @@ theorem irrM_of_unlinked_segments (H : LocalHarmonicAnalysis.ClassTwistDual.Rank
   have o' := unlinked_segments_of_perm o (perm_flat e hL)
   exact LocalHarmonicAnalysis.ClassTwistDual.generic_of_subquotient_unlinked H (LocalHarmonicAnalysis.ClassTwistDual.hn H _) o' le_rfl this
 
-theorem irreducible_generic_of_unlinked_segments (H : LocalHarmonicAnalysis.ClassTwistDual.RankOneResults x ψ) {n : ℕ} {β : SymplecticTransfer.Blocks n} {π : ∀ i, Rp (GLv (β.B i) x.v)} {L : List (Cl x)}
-    (d : Dat β π L) {sg : Cl x → List (Sg x)} (hL : ∀ a ∈ L, ClassEmbedsInProduct a ((sg a).map (Q ψ)))
-    (o : IsUnlinkedSegmentList (L.flatMap sg)) : IrrFn (ParabolicInducedSpace β π 0) ∧ IsGenericClass ψ (cl (AutomorphicRepresentationsGL.parabolicProduct β π)) := by
-  have f2 : List.Forall₂ ClassEmbedsInProduct L (L.map fun a => (sg a).map (Q ψ)) := by
-    rw [List.forall₂_map_right_iff]
-    exact List.forall₂_same.2 fun c hc => hL c hc
-  obtain ⟨γ, σ, dγ, le⟩ := d.stage f2
-  rw [flat_map_Q] at dγ
-  have ir : IrrFn (ParabolicInducedSpace γ σ 0) := LocalHarmonicAnalysis.BernsteinZelevinskyTheory.irr_fn.2 (LocalHarmonicAnalysis.ClassTwistDual.isIrreducibleProduct_of_unlinked H o n γ σ dγ)
-  have irr := (AutomorphicRepresentationsGL.Lc.EmbedsEquivariantly₂.irr (AutomorphicComparison.rightInvariant_parabolicInducedSpace β π 0) (AutomorphicRepresentationsGL.Lc.ind_ne d.1) ir le).1
-  refine ⟨irr, ?_⟩
-  have gX : (AutomorphicRepresentationsGL.parabolicProduct β π).Good := ⟨AutomorphicRepresentationsGL.Red.smooth_induced_rep, LocalHarmonicAnalysis.BernsteinZelevinskyTheory.irr_fn.1 irr⟩
-  have q : IsQuotientOfProduct₂ (cl (AutomorphicRepresentationsGL.parabolicProduct β π)) L := ⟨_, _, β, π, gX, rfl, d,
-    AutomorphicComparison.quo_of (AutomorphicComparison.rightInvariant_parabolicInducedSpace _ _ _) LinearMap.id Function.surjective_id fun _ _ => rfl⟩
-  have := LocalHarmonicAnalysis.LinkedSegments.ClassSubquotientOfProduct.stage f2 q.sq
-  rw [flat_map_Q] at this
-  exact LocalHarmonicAnalysis.ClassTwistDual.generic_of_subquotient_unlinked H (LocalHarmonicAnalysis.ClassTwistDual.hn H _) o le_rfl this
 end BaseChangeAndInduction.Cv
 end
 end
@@ -446,12 +397,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp dm IsGenericClass ClassEmb
 open LocalHarmonicAnalysis.ClassTwistDual (Sg Q IsUnlinkedSegmentList Un twistClass)
 variable {x : Pt} {ψ : AddChar x.K Circle}
 
-theorem cuspidal_iff_cuspidal {c : Cl x} : LocalHarmonicAnalysis.ClassTwistDual.Cu c ↔ LocalHarmonicAnalysis.LinkedSegments.Cu c := Iff.rfl
-
-theorem sup_supp {a : Cl x} (h : 0 < dm a) : LocalHarmonicAnalysis.ClassTwistDual.sup a = supp a := by
-  obtain ⟨M, e, c⟩ := (LocalHarmonicAnalysis.ClassTwistDual.isIrreducibleClass_of_dim_pos h).cs
-  rw [LocalHarmonicAnalysis.ClassTwistDual.sup_eq e.sq c, LocalHarmonicAnalysis.LinkedSegments.ClassSubquotientOfProduct.supp_eq_of_subquotient_supercuspidal e.sq fun a ha => c a ha]
-
 theorem exists_exponent_of_supercuspidal {n : ℕ} {σ : Rp (GLv (Fin n) x.v)} (h : SC σ) : ∃ t, HasCentralExponent₄ σ t := by
   obtain ⟨e, he⟩ := LocalHarmonicAnalysis.DescendingProductExponents.essentiallySquareIntegrable_of_isSeg (AutomorphicRepresentationsGL.ZelevinskyClassification.seg_self h)
   exact ⟨e, fun ω c z => by simpa using AutomorphicRepresentationsGL.ZelevinskyClassification.d_cc h.2.1 c he z⟩
@@ -464,39 +409,6 @@ theorem ex_of_cc {c : Cl x} (h : 0 < dm c) {t : ℝ}
   refine ⟨BaseChangeAndInduction.cc (cl ρ) (SymplecticTransfer.unif x.v ^ m), (congrArg _ (Units.ext (LocalHarmonicAnalysis.Jac.uniformizerTorus_val.trans <| Matrix.ext fun a b => by
     generalize SymplecticTransfer.unif x.v ^ m = u; simp [diagonal_apply]))).trans (cc _), ?_⟩
   rw [hb, LocalHarmonicAnalysis.LinkedSegments.dm_class_eq_card g, SymplecticTransfer.norm_unif_zpow, ← Real.rpow_intCast, ← Real.rpow_mul (SymplecticTransfer.residueCard_pos₃ _).le]; simp
-def _root_.BaseChangeAndInduction.UnitaryCuspSegmentsUnlinked : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] (n : ℕ) (π : Cusp k (Fin n)) (v : AutomorphicTensorProduct.Pl k)
-  (ψ : AddChar (ptV k v).K Circle), 0 < n → π.Unitary → GoodPsi (ptV k v) ψ → (π.loc v).Good → Generic (π.loc v) ψ →
-  ∃ l : List (Sg (ptV k v)), IsUnlinkedSegmentList l ∧ ClassEmbedsInProduct (AutomorphicTensorProduct.localComponentClass π v) (l.map (Q ψ)) ∧ ∀ p ∈ l, |cen p| < 1 / 2
-
-theorem exists_unlinked_segments_abs_centre_lt_half (E : RankinSelbergTheory.FiniteSegmentExponentBound) {k : CharactersWithLocalConditions.Fld} [NumberField k] {n : ℕ} (π : Cusp k (Fin n)) (v : AutomorphicTensorProduct.Pl k)
-    {ψ : AddChar (ptV k v).K Circle} (hn : 0 < n) (hu : π.Unitary) (G : GoodPsi (ptV k v) ψ)
-    (hg : (π.loc v).Good) (hw : Generic (π.loc v) ψ) :
-    ∃ l : List (Sg (ptV k v)), IsUnlinkedSegmentList l ∧ ClassEmbedsInProduct (AutomorphicTensorProduct.localComponentClass π v) (l.map (Q ψ)) ∧ ∀ p ∈ l, |cen p| < 1 / 2 := by
-  have H := LocalHarmonicAnalysis.ClassTwistDual.hy G
-  obtain ⟨β, π', Δ, q, u, i⟩ := LocalHarmonicAnalysis.LinkedSegments.genericEqUnlinkedSegmentProduct_holds (ptV k v) n (π.loc v) ψ hn hg G hw
-  choose t ht using fun j => exists_exponent_of_supercuspidal (Δ j).sc
-  have b := E k n π v β π' t hn hu (fun j => ⟨_, _, _, q j, ht j⟩) (AutomorphicRepresentationsGL.ZelevinskyClassification.sy i)
-  let pe : Fin β.r → Sg (ptV k v) := fun j => (twistClass (cl (Δ j).σ) ((Δ j).k / 2), (Δ j).k)
-  have cu : ∀ j, LocalHarmonicAnalysis.ClassTwistDual.Cu (pe j).1 := fun j => LocalHarmonicAnalysis.ClassTwistDual.Cu.tw _ ⟨_, _, (Δ j).sc, rfl⟩
-  have e : ∀ j, cl (π' j) = Q ψ (pe j) := fun j => by
-    obtain ⟨a, -, b, -⟩ := LocalHarmonicAnalysis.ClassTwistDual.seg_cl H.G (q j)
-    rw [AutomorphicRepresentationsGL.reindexToFin, LocalHarmonicAnalysis.ClassTwistDual.cl_rx'] at a b
-    exact LocalHarmonicAnalysis.ClassTwistDual.Q_eq H (cu j) b (LocalHarmonicAnalysis.ClassTwistDual.sup_eq a.sq (LocalHarmonicAnalysis.ClassTwistDual.cus_dsc (cu j)))
-  obtain ⟨l0, o0, d0⟩ := LocalHarmonicAnalysis.ClassTwistDual.exists_unlinked_list_of_isQ H q u
-  have d : Dat β π' ((List.ofFn pe).map (Q ψ)) := ⟨d0.1, by rw [List.map_ofFn]; exact congrArg _ (funext e)⟩
-  have pm : l0.Perm (List.ofFn pe) := perm_of_Q H (fun p hp => o0.1 p hp) (fun p hp => by
-      obtain ⟨j, rfl⟩ := List.mem_ofFn.1 hp; exact cu j) (by rw [← d0.2, ← d.2])
-  have gX : (AutomorphicRepresentationsGL.parabolicProduct β π').Good := LocalHarmonicAnalysis.LinkedSegments.good_cl (LocalHarmonicAnalysis.ClassTwistDual.class_eq_of_iso i).symm hg
-  refine ⟨List.ofFn pe, unlinked_segments_of_perm o0 pm, ⟨_, AutomorphicRepresentationsGL.parabolicProduct β π', β, π', gX, LocalHarmonicAnalysis.ClassTwistDual.class_eq_of_iso i, d,
-    (LocalHarmonicAnalysis.BernsteinZelevinskyTheory.emb_of (AutomorphicComparison.rightInvariant_parabolicInducedSpace β π' 0)).2 ⟨LinearMap.id, fun _ _ _ => rfl, Function.injective_id⟩⟩, ?_⟩
-  intro p hp
-  obtain ⟨j, rfl⟩ := List.mem_ofFn.1 hp
-  have : cen (pe j) = t j := by
-    simp only [cen, pe]
-    rw [LocalHarmonicAnalysis.ClassTwistDual.ex_tw ⟨_, _, (Δ j).sc, rfl⟩, LocalHarmonicAnalysis.ClassTwistDual.ex_eq (Δ j).sc.2.1 (LocalHarmonicAnalysis.LinkedSegments.Cu.pos ⟨_, _, (Δ j).sc, rfl⟩)
-      (LocalHarmonicAnalysis.ClassTwistDual.centralExponent_iff.1 (by simpa using LocalHarmonicAnalysis.DescendingProductExponents.CE_of_expo (Δ j).sc.2.1 (ht j)))]
-    simp
-  rw [this]; exact b j
 end BaseChangeAndInduction.Cv
 end
 end

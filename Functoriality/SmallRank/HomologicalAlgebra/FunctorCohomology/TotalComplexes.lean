@@ -15,10 +15,6 @@ theorem FunctorExtGroup.mapSemilinear_precomp (u : (ab R).obj F ⟶ (ab R').obj 
     (e : Ext.{2} P' P a) (hn : a + q = n) (x : FunctorExtGroup P F q) :
     FunctorExtGroup.semilinearMap₂ u h (FunctorExtGroup.pre e hn x) = FunctorExtGroup.pre e hn (FunctorExtGroup.semilinearMap₂ u h x) :=
   Ext.comp_assoc_of_third_deg_zero e x _ hn
-theorem semi_map {F₂ : C ⥤ ModuleCat.{0} R} (u : F ⟶ F₂) : Semi (RingHom.id R) ((ab R).map u) :=
-  fun r => by simp [← Functor.map_comp]
-theorem FunctorExtGroup.mapSemilinear_eq_map {F₂ : C ⥤ ModuleCat.{0} R} (u : F ⟶ F₂) {q : ℕ} (x : FunctorExtGroup P F q) :
-    FunctorExtGroup.semilinearMap₂ _ (semi_map u) x = FunctorExtGroup.map u x := rfl
 theorem FunctorExtGroup.functorExtGroup_pullback_add (u v : P' ⟶ P) {q : ℕ} (x : FunctorExtGroup P F q) : FunctorExtGroup.pb (u + v) x = FunctorExtGroup.pb u x + FunctorExtGroup.pb v x :=
   (congrArg (Ext.comp · x (zero_add q)) (Ext.mk₀_add u v)).trans (Ext.add_comp _ _ _ _)
 theorem pull_eq (G : C' ⥤ C) {E : Fab C} {E' : Fab C'} (e : G ⋙ E ⟶ E') (q : ℕ) (x) :
@@ -58,34 +54,6 @@ def rowOf {τ : R' →+* R} (q : ℕ) (u : ∀ a, X a →ₛₗ[τ] FunctorExtGr
 end ContractibleSemisimplicialFunctor
 section
 variable {hX : C ⥤ Type}
-def tot (k' : hX.Elements ⥤ Type) : C ⥤ Type where
-  obj c := Σ x : hX.obj c, k'.obj (hX.elementsMk c x)
-  map {c c'} g := TypeCat.ofHom fun z =>
-    ⟨hX.map g z.1, k'.map (X := hX.elementsMk c z.1) (Y := hX.elementsMk c' (hX.map g z.1)) ⟨g, rfl⟩ z.2⟩
-  map_id c := by
-    ext z : 3
-    have : ∀ x' (e : hX.map (𝟙 c) z.1 = x'), (⟨x', k'.map (X := hX.elementsMk c z.1) (Y := hX.elementsMk c x') ⟨𝟙 c, e⟩
-        z.2⟩ : Σ x : hX.obj c, k'.obj (hX.elementsMk c x)) =
-          ⟨_, k'.map (X := hX.elementsMk c z.1) (Y := hX.elementsMk c (hX.map (𝟙 c) z.1)) ⟨𝟙 c, rfl⟩ z.2⟩ := by
-      rintro _ rfl; rfl
-    exact (this z.1 (hX.map_id_apply _ _)).symm.trans (congrArg (Sigma.mk z.1) (k'.map_id_apply _ _))
-  map_comp {c c' c''} f g := by
-    ext z : 3
-    have : ∀ x' (e : hX.map (f ≫ g) z.1 = x'), (⟨x', k'.map (X := hX.elementsMk c z.1) (Y := hX.elementsMk c'' x') ⟨f ≫ g, e⟩
-        z.2⟩ : Σ x : hX.obj c'', k'.obj (hX.elementsMk c'' x)) =
-          ⟨_, k'.map (X := hX.elementsMk c z.1) (Y := hX.elementsMk c'' (hX.map (f ≫ g) z.1)) ⟨f ≫ g, rfl⟩ z.2⟩ := by
-      rintro _ rfl; rfl
-    exact (this _ (hX.map_comp_apply _ _ _)).symm.trans (congrArg (Sigma.mk _)
-      (k'.map_comp_apply (X := hX.elementsMk c z.1) (Y := hX.elementsMk c' _) (Z := hX.elementsMk c'' _) ⟨f, rfl⟩ ⟨g, rfl⟩ z.2))
-def totη (k' : hX.Elements ⥤ Type) : k' ⟶ CategoryOfElements.π hX ⋙ tot k' where
-  app e := TypeCat.ofHom fun y => ⟨e.2, y⟩
-  naturality := by
-    rintro @⟨c, x⟩ @⟨c', x'⟩ ⟨g, h⟩
-    have : ∀ x' (h : hX.map (X := c) (Y := c') g x = x') y, (⟨x', k'.map (X := hX.elementsMk c x) (Y := hX.elementsMk c' x')
-        ⟨g, h⟩ y⟩ : (tot k').obj c') = (tot k').map g ⟨x, y⟩ := by rintro _ rfl y; rfl
-    ext y : 3
-    exact this x' h y
-theorem totη_isTot (k' : hX.Elements ⥤ Type) : IsTot (totη k') := fun _ => bijective_id
 variable (hX) in
 def ptη : ptF hX.Elements ⟶ CategoryOfElements.π hX ⋙ hX where
   app e := TypeCat.ofHom fun _ => e.2
@@ -102,37 +70,7 @@ theorem FunctorExtGroup.sl_bij (h : IsTot η) (F : C ⥤ ModuleCat.{0} R) (q : �
 def FunctorExtGroup.slEqv (hX : C ⥤ Type) (F : C ⥤ ModuleCat.{0} R) (q : ℕ) :
     FunctorExtGroup (FreeAbelianFunctor.obj hX) F q ≃ₗ[R] FunctorExtGroup (ZZ hX.Elements) (CategoryOfElements.π hX ⋙ F) q :=
   LinearEquiv.ofBijective _ (FunctorExtGroup.sl_bij _ ptη_isTot F q)
-def elementsOfElements : k'.Elements ⥤ k.Elements where
-  obj e := k.elementsMk e.1.1 (η.app e.1 e.2)
-  map g := ⟨g.1.1, (NatTrans.naturality_apply η g.1 _).symm.trans (congrArg _ g.2)⟩
-theorem elementsOfElements_π : elementsOfElements η ⋙ CategoryOfElements.π k =
-    CategoryOfElements.π k' ⋙ CategoryOfElements.π hX := rfl
-theorem elementsOfElements_eqv (h : IsTot η) : (elementsOfElements η).IsEquivalence := by
-  have : (elementsOfElements η).Faithful := ⟨fun e => Functor.Elements.Hom.ext (Functor.Elements.Hom.ext (congrArg (fun t => t.1) e))⟩
-  have : (elementsOfElements η).Full := ⟨by
-    rintro @⟨@⟨c, x⟩, y⟩ @⟨@⟨c', x'⟩, y'⟩ ⟨g : c ⟶ c', hg : k.map g (η.app (hX.elementsMk c x) y) = η.app (hX.elementsMk c' x') y'⟩
-    let g' : hX.elementsMk c x ⟶ hX.elementsMk c' (hX.map g x) := ⟨g, rfl⟩
-    have := (h c').1 (a₁ := ⟨hX.map g x, k'.map g' y⟩) (a₂ := ⟨x', y'⟩)
-      ((NatTrans.naturality_apply η g' y).trans hg)
-    obtain ⟨rfl, e⟩ := Sigma.mk.inj this
-    exact ⟨⟨g', eq_of_heq e⟩, rfl⟩⟩
-  have : (elementsOfElements η).EssSurj := ⟨by
-    rintro @⟨c, z⟩
-    obtain ⟨⟨x, y⟩, rfl⟩ := (h c).2 z
-    exact ⟨k'.elementsMk (hX.elementsMk c x) y, ⟨Iso.refl _⟩⟩⟩
-  exact {}
 end
-theorem FunctorExtGroup.init_succ {c₀ : C} (h : IsInitial c₀) {F : C ⥤ ModuleCat.{0} R} {q : ℕ}
-    (x : FunctorExtGroup (ZZ C) F (q + 1)) : x = 0 :=
-  have : Projective (ZZ C) := (Bas.init h).proj; FunctorExtGroup.proj x
-def piF {ι : Type} (F : ι → C ⥤ ModuleCat.{0} R) : C ⥤ ModuleCat.{0} R where
-  obj c := ModuleCat.of R (∀ i, (F i).obj c)
-  map g := ModuleCat.ofHom (LinearMap.pi fun i => ((F i).map g).hom ∘ₗ LinearMap.proj i)
-  map_id c := by ext x i; simp
-  map_comp _ _ := by ext x i; simp
-def piProjection {ι : Type} (F : ι → C ⥤ ModuleCat.{0} R) (i : ι) : piF F ⟶ F i where
-  app _ := ModuleCat.ofHom (LinearMap.proj i)
-  naturality _ _ _ := rfl
 theorem pi_exact {ι : Type} {A B D : ι → Type*} [∀ i, Zero (D i)] {f : ∀ i, A i → B i}
     {g : ∀ i, B i → D i} (h : ∀ i, Exact (f i) (g i)) :
     Exact (fun (x : ∀ i, A i) i => f i (x i)) fun (x : ∀ i, B i) i => g i (x i) := fun x =>
@@ -156,32 +94,6 @@ def Couple.Hom.pi {ι : Type} {K : Couple.{v} R} {K' : ι → Couple.{u} R}
   hr q a x := funext fun i => (φ i).hr q a x
   hs q a x := funext fun i => (φ i).hs q a x
   hδ q a x := funext fun i => (φ i).hδ q a x
-theorem FunctorExtGroup.pi_bij {ι : Type} (P : Fab C) (F : ι → C ⥤ ModuleCat.{0} R) (q : ℕ) :
-    Bijective (LinearMap.pi fun i => FunctorExtGroup.map (P := P) (q := q) (piProjection F i)) := by
-  refine (Couple.Hom.pi fun i => (Res.std P).coupleMapLinear (piProjection F i)).bijective_abutment_of_bijective (fun q a => ?_) q 0
-  have := Res.std_proj P a
-  cases q with
-  | succ q => exact ⟨fun x y _ => (FunctorExtGroup.proj x).trans (FunctorExtGroup.proj y).symm,
-      fun y => ⟨0, funext fun i => (FunctorExtGroup.proj _).trans (FunctorExtGroup.proj (y i)).symm⟩⟩
-  | zero =>
-    have k : ∀ (x : FunctorExtGroup ((Res.std P).X a) (piF F) 0) i c t,
-        ((FunctorExtGroup.hom (FunctorExtGroup.map (piProjection F i) x)).app c t).down = ((FunctorExtGroup.hom x).app c t).down i :=
-      fun x i c t => by rw [FunctorExtGroup.hom_map]; rfl
-    refine ⟨fun x y e => FunctorExtGroup.hom.injective ?_, fun y => ?_⟩
-    · ext c t
-      exact ULift.ext _ _ (funext fun i => (k x i c t).symm.trans
-        ((congrArg (fun w => ((FunctorExtGroup.hom w).app c t).down) (congrFun e i)).trans (k y i c t)))
-    · let u : (Res.std P).X a ⟶ (ab R).obj (piF F) :=
-        { app c := AddCommGrpCat.ofHom (AddMonoidHom.mk'
-            (fun t => ULift.up fun i => ((FunctorExtGroup.hom (y i)).app c t).down) fun s t =>
-              congrArg ULift.up (funext fun i => congrArg ULift.down (map_add _ s t)))
-          naturality _ _ g := by
-            ext t
-            exact congrArg ULift.up (funext fun i =>
-              congrArg ULift.down (NatTrans.naturality_apply (FunctorExtGroup.hom (y i)) g t)) }
-      refine ⟨FunctorExtGroup.hom.symm u, funext fun i => FunctorExtGroup.hom.injective ?_⟩
-      refine (FunctorExtGroup.hom_map _ _).trans ?_
-      rw [AddEquiv.apply_symm_apply]; rfl
 end
 end PerfectRingCohomology
 end
@@ -424,7 +336,4 @@ theorem act_one (i n : ℕ) (x : ZModPowCohomology ι f i n) : ZModPowCohomology
 
 end
 end PerfectRingCohomology.CohomologyGaloisAction
-end
-section
-
 end

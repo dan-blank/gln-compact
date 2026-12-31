@@ -154,17 +154,6 @@ def L2F : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (v : Pl K) 
 def L2I : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (φ : GK K n → ℂ) (π : Cusp K (Fin n)) B, PeterssonProductProperties φ π B →
   (∀ w, (∀ a ∈ π.parR w, a.2 = 0) → ∃ ψ ∈ π.fin, ψ ≠ 0 ∧ L2e fun h => B (rt (jR w h) ψ) ψ) ∧
   ∀ w, (∀ a ∈ π.parC w, a.2.re = 0) → ∃ ψ ∈ π.fin, ψ ≠ 0 ∧ L2e fun h => B (rt (jC w h) ψ) ψ
-def VectorFormSatakeComparison : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (φ : G K n → ℂ),
-  (∀ v a, UnitaryCuspidalRepresentation.HasSatake φ v a ↔ Sat v φ a) ∧ ((∃ c : UnitaryCuspidalRepresentation.Cusp n K, c.φ = φ) ↔
-    0 < n ∧ IsCuspForm φ ∧ ∀ᶠ v in cofinite, ∃ a, Sat v φ a)
-def Part3S (F : Type) [Field F] [NumberField F] : Prop :=
-  (∀ a ≤ 5, ∀ π : UnitaryCuspidalRepresentation.Cusp a F, ∀ v, π.SatakeTemperedAt v) ∧
-  (∀ (K : Type) [Field K] [NumberField K] [Algebra F K],
-    Group.IsSolvable (Gal(IntermediateField.normalClosure F K (AlgebraicClosure K)/F)) →
-    ∀ a ≤ 5, ∀ π : UnitaryCuspidalRepresentation.Cusp a K, ∀ v, π.SatakeTemperedAt v) ∧
-  ∀ a ≥ 6, ∀ π : UnitaryCuspidalRepresentation.Cusp a F, (∃ v α, UnitaryCuspidalRepresentation.HasSatake π.φ v α ∧ ∀ x ∈ α, ‖x‖ = 1) → ∀ v, π.SatakeTemperedAt v
-def VectorFormOfSatakeForm : Prop := VectorFormSatakeComparison → TotallyRealFunctorialityTheorem → ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F →
-  UnitaryCuspidalRepresentation.VectorFormAutomorphicInduction F ∧ UnitaryCuspidalRepresentation.VectorFormTensorProductLift F ∧ Part3S F ∧ UnitaryCuspidalRepresentation.VectorFormSymmetricPowerLift F ∧ UnitaryCuspidalRepresentation.VectorFormArtinAutomorphy F ∧ UnitaryCuspidalRepresentation.VectorFormBaseChange F
 end RamanujanSelberg
 end
 end

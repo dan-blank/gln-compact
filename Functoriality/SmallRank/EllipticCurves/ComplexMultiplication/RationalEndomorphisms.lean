@@ -25,10 +25,6 @@ end
 def KernelDivisorComparison : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] (W : WeierstrassCurve K) (D : CurveFunctionField W) (φ : Pt (W.map D.j))
   (γ : Pt W →+ Pt W) (m : ℕ) (C : Finset (Pt W)), W.Δ ≠ 0 → (2 : K) ≠ 0 → (m : K) ≠ 0 → (∀ P, P ∈ C ↔ γ P = 0) →
   Odd C.card → (∀ i, D.ev i φ = γ (m • D.ev i D.g)) → D.dg φ = 2 * (m ^ 2 * C.card) → Nrm γ C
-def FrobeniusCombinationFunctionFieldPoint : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] (p f q : ℕ) [CharP K p] (W : WeierstrassCurve K)
-  (F : K →+* K) (D : CurveFunctionField W) (m n : ℤ), p.Prime → 0 < f → q = p ^ f → (∀ x, F x = x ^ q) → W.map F = W → W.Δ ≠ 0 →
-  ∃ φ : Pt (W.map D.j), (∀ i, D.ev i φ = m • D.ev i D.g + n • pm W W F (D.ev i D.g)) ∧
-    D.dg φ = 2 * (m ^ 2 + T.trF W q * m * n + q * n ^ 2)
 def FrobeniusQuotientEndomorphism : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] (p : ℕ) [CharP K p] (W : WeierstrassCurve K)
   (F : K →+* K) (m n : ℤ) (s N : ℕ), p.Prime → p ≠ 2 → (∀ x, F x = x ^ p) → W.map F = W → W.Δ ≠ 0 →
   ¬ p ∣ s * N → Odd N → m ^ 2 + T.trF W p * m * n + p * n ^ 2 = s ^ 2 * N →

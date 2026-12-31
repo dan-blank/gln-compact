@@ -87,14 +87,6 @@ theorem pairHasPoleOrder_symm {s₀ : ℂ} {t : ℤ} {n m : ℕ} {W : Fn 𝕜 n}
     have e : (fun s => EqualRankRankinSelbergIntegral s w W Θ) = fun s => EqualRankRankinSelbergIntegral s W w Θ := funext fun s => psiB_comm s w W Θ
     exact PairHasPoleOrder.b w W Θ (by rw [e]; exact h)
   | a' W w h => exact PairHasPoleOrder.a w W h
-theorem pol_mono {s₀ : ℂ} {t t' : ℤ} {Z : ℂ → ℂ} (h : Pol s₀ t Z) (ht : t' ≤ t) : Pol s₀ t' Z := by
-  obtain ⟨x, a, E, p, q, ha, hE, e, h1, h2, h3⟩ := h
-  exact ⟨x, a, E, p, q, ha, hE, e, h1, h2, by linarith⟩
-theorem pairHasPoleOrder_of_le {s₀ : ℂ} {t t' : ℤ} {n m : ℕ} {W : Fn 𝕜 n} {w : Fn 𝕜 m} (h : PairHasPoleOrder s₀ t W w) (ht : t' ≤ t) : PairHasPoleOrder s₀ t' W w := by
-  cases h with
-  | a W w h => exact PairHasPoleOrder.a W w (pol_mono h ht)
-  | b W w Θ h => exact PairHasPoleOrder.b W w Θ (pol_mono h ht)
-  | a' W w h => exact PairHasPoleOrder.a' W w (pol_mono h ht)
 theorem pole_psiA_of_pairHasPoleOrder {s₀ : ℂ} {t : ℤ} {k : ℕ} {W : Fn 𝕜 (k + 1)} {w : Fn 𝕜 k} (h : PairHasPoleOrder s₀ t W w) : Pol s₀ t (AdjacentRankRankinSelbergIntegral · W w) := by
   cases h with
   | a W w h => exact h

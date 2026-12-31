@@ -462,8 +462,6 @@ theorem y_cyc (N1 : 1 < N) (hζ : IsPrimitiveRoot ζ N) (k0 : K0 N 2 (N - 1) ≤
   obtain ⟨i, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one hz
   rw [map_pow, gz]
 
-theorem y_fix (hζ : IsPrimitiveRoot ζ N) {g : G} (hg : g ∈ Gal (cyc N)) : g (ζ - ζ⁻¹) = ζ - ζ⁻¹ := by
-  rw [map_sub, map_inv₀, mem_Gal_cyc.1 hg ζ hζ.pow_eq_one]
 end root
 end TotallyRealModularity.D.s
 end

@@ -200,13 +200,6 @@ theorem ext_phiModuleDegree {b : G × Gf → ℝ} {T : ℝ} {ζ : Frm G Gf ι} {
   · exact h _ P hP
   · rfl
 
-theorem ext_bd {b : G × Gf → ℝ} {T : ℝ} {ζ : Frm G Gf ι} {B : ℝ} (hB0 : 0 ≤ B) (h : ∀ x, ‖ζ x‖ ≤ B) (x : G × Gf) :
-    ‖ext Γ b T ζ x‖ ≤ B := by
-  simp only [ext]
-  split_ifs
-  · exact h _
-  · simpa using hB0
-
 theorem isContinuousForm_extension (C : Cusps S Γ Kf m) (hK : L.K ≤ Kf) (j : Fin m) : ∃ M : ℝ, 0 ≤ M ∧ ∀ T : ℝ, 0 ≤ T →
     ∀ ζ : Frm G Gf ι, IsContinuousForm S (sub0 Γ (C.par j).P) L ζ → (∀ w, ζ w ≠ 0 → T + M < C.b j w) →
     IsContinuousForm S Γ L (ext Γ (C.b j) T ζ) := by
@@ -725,8 +718,6 @@ def cx (h : ExteriorDerivativeProperties (ι := ι) S L) : RepComplex ℂ Γ whe
   d k := Rep.ofHom (LinearMap.intertwiningMap_of_isIntertwiningMap (rho S L Γ k) (rho S L Γ (k + 1)) (dmap h k)
     fun γ c => Subtype.ext (dExt_transl S (γ : G × Gf) c.1))
   sq k v := Subtype.ext (h.sq _ v.2.1)
-theorem deRhamComplex_d (h : ExteriorDerivativeProperties (ι := ι) S L) (k) (v : sp S L (ι := ι) k) : ((cx Γ h).d k).hom v = dmap h k v := rfl
-theorem deRhamComplex_rho (h : ExteriorDerivativeProperties (ι := ι) S L) (k γ) (v : sp S L (ι := ι) k) : (((cx Γ h).X k).ρ γ v : sp S L k).1 = transl (γ : G × Gf) (v : Frm G Gf ι) := rfl
 end FormComplexRepresentation
 end LocallySymmetricDeRham
 end
@@ -926,8 +917,6 @@ def IntegrationByParts : Prop := ∀ (c : Frm G Gf ι) y k (φ : G → Finset ι
   pair μ (fun x => dExt S c (x, y)) φ = pair μ (fun x => c (x, y)) (groupCodifferential S φ)
 def fm [μ.IsMulLeftInvariant] (h : ExteriorDerivativeProperties (ι := ι) S L) (h' : TestFormCodifferentialProperties (ι := ι) S) (k : ℕ) : (cx Γ h).X k ⟶ (cx' (L := L) Γ h').X k :=
   Rep.ofHom (LinearMap.intertwiningMap_of_isIntertwiningMap (rho S L Γ k) (rho' S L Γ k) (fmap μ k) (fmap_transl μ Γ k))
-theorem formFunctional_apply [μ.IsMulLeftInvariant] (h : ExteriorDerivativeProperties (ι := ι) S L) (h' : TestFormCodifferentialProperties (ι := ι) S) (k : ℕ) (v : sp S L (ι := ι) k) :
-    (fm μ Γ h h' k).hom v = fmap μ k v := rfl
 theorem formFunctional_chain [μ.IsMulLeftInvariant] (h : ExteriorDerivativeProperties (ι := ι) S L) (h' : TestFormCodifferentialProperties (ι := ι) S) (hI : IntegrationByParts (ι := ι) (S := S) (L := L) μ) (k : ℕ)
     (v : sp S L (ι := ι) k) : (fm μ Γ h h' (k + 1)).hom (((cx Γ h).d k).hom v) = ((cx' Γ h').d k).hom ((fm μ Γ h h' k).hom v) := by
   apply Subtype.ext; funext y; ext φ

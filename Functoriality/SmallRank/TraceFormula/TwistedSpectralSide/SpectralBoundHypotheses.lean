@@ -84,9 +84,6 @@ def NoncuspidalCochainSubmodule (d : LatticeDatumChoices E n) (l : AlgebraicWeig
     · simp only [PiLp.smul_apply, map_smul, smul_comm _ z, ← Finset.smul_sum, ha.1.1 i g hg p]
     · exact (((L2f d).ρ _).map_smul z (a p)).trans (congrArg (z • ·) (ha.1.2 j hj p))
 
-theorem mem_noncuspidalCochainSubmodule {d : LatticeDatumChoices E n} {l : AlgebraicWeight₂ (A0 E n)} {J : ∀ w : Pl E, Subgroup (GLv (Fin (n + 1)) w)} {x : GlobalCochainSpace d (dl l)} :
-    x ∈ NoncuspidalCochainSubmodule d l J ↔ x ∈ NoncuspidalInvariantCochains d l J := Iff.rfl
-
 theorem isClosed_noncuspidalCochainSubmodule (d : LatticeDatumChoices E n) (l : AlgebraicWeight₂ (A0 E n)) (J : ∀ w : Pl E, Subgroup (GLv (Fin (n + 1)) w)) :
     IsClosed (NoncuspidalCochainSubmodule d l J : Set (GlobalCochainSpace d (dl l))) := by
   have hK : IsClosed (KInvariantGlobalCochains d (fun i => UnitaryBaseChange.Wt.generalLinearCoefficientSystem (l.hw i))) := by
@@ -170,69 +167,6 @@ theorem iter_bound {X : Type} [NormedAddCommGroup X] {K : Set X} (U : X → X) {
     rw [pow_succ, mul_comm (η ^ k) η, mul_assoc]
     exact mul_le_mul_of_nonneg_left h2 hη
 
-set_option maxHeartbeats 1000000 in
-theorem specBd_of2' (hHN : HeckeN) (hHP : HeckeP) (hAG : ArchGlue) : SpecBdOf2 := by
-  intro hJ hPB _ _ _ hSL E _ _ n d l μ hμ hU J hJl
-  obtain ⟨R, hRg, hRsa, hRK, hRR, hRT, hS⟩ := hAG E n d l μ hμ hU J hJl
-  obtain ⟨𝒟, hAdm, hloc⟩ := hSL E n d l μ hμ hU J hJl
-  refine ⟨𝒟, hAdm, fun V hV hVJ P hP η hη => ?_⟩
-  let z : AutomorphicTensorProduct.Isob E → (V × Fin (n + 1) → ℂ) := fun B p => ev p.1.1 (n + 1) (p.2 + 1) (AutomorphicTensorProduct.satI B p.1.1)
-  have hcont : ∀ B, ∃ εB > 0, ∀ t : V × Fin (n + 1) → ℂ, (∀ p, ‖t p - z B p‖ ≤ εB) →
-      ‖MvPolynomial.eval t P - MvPolynomial.eval (z B) P‖ < η := by
-    intro B
-    obtain ⟨δ, hδ, hδ'⟩ := Metric.continuous_iff.1 (MvPolynomial.continuous_eval P) (z B) η hη
-    refine ⟨δ / 2, by positivity, fun t ht => ?_⟩
-    have h0 : dist t (z B) ≤ δ / 2 := (dist_pi_le_iff (r := δ / 2) (by positivity)).2 fun p => by
-      rw [dist_eq_norm]; exact ht p
-    have h1 : dist t (z B) < δ := lt_of_le_of_lt h0 (by linarith)
-    have := hδ' t h1
-    rwa [dist_eq_norm] at this
-  choose εf hεf0 hεf using hcont
-  obtain ⟨ε, hε, hεle⟩ := exists_pos_le 𝒟 εf (fun B _ => hεf0 B)
-  obtain ⟨r₁, δ₀, hr₁, hδ₀, hSLk⟩ := hloc V hV hVJ R hRg ε hε
-  obtain ⟨θ, hθdef⟩ : ∃ θ : ℝ, θ = (1 + max r₁ 0) / 2 := ⟨_, rfl⟩
-  have hθ0 : 0 < θ := by have := le_max_right r₁ 0; rw [hθdef]; linarith
-  have hθ1 : θ < 1 := by have : max r₁ 0 < 1 := max_lt hr₁ one_pos; rw [hθdef]; linarith
-  have hrθ : r₁ < θ := by have := le_max_left r₁ 0; rw [hθdef]; linarith
-  refine ⟨1 / θ - 1, by rw [sub_pos, lt_div_iff₀ hθ0]; linarith, fun S ηS hSpK => ?_⟩
-  have hθc : 1 / (1 + (1 / θ - 1)) = θ := by rw [add_sub_cancel, one_div_one_div]
-  obtain ⟨η', hη'0, hη'⟩ := exists_pos_le Finset.univ ηS (fun i _ => (hSpK i).1)
-  choose L hL using hS (1 / θ - 1) S ηS hSpK
-  have hRK' : ∀ i, ∀ x ∈ NoncuspidalCochainSubmodule d l J, R i x ∈ NoncuspidalCochainSubmodule d l J := hRK
-  have hTN := hHN E n d l hU J hJl V hV hVJ
-  have hTP := hHP E n d l hU J hJl V hV hVJ
-  have hloc' : ∀ u ∈ NoncuspidalCochainSubmodule d l J, ‖u‖ = 1 → ∀ (r : (A0 E n).I → ℝ) (t : V × Fin (n + 1) → ℂ), (∀ i, r₁ ≤ r i) →
-      ∑ i, ‖R i u - (r i : ℂ) • u‖ + ∑ q, ‖Th d l J V q u - t q • u‖ ≤ δ₀ → ‖MvPolynomial.eval t P‖ < η := by
-    intro u hu hu1 r t hr hs
-    obtain ⟨B, hB, hBt⟩ := hSLk u r t hu.1.1 hu.1.2 hu.2 hu1 hr hs
-    have := hεf B t (fun p => (hBt p).trans (hεle B hB))
-    have hz : MvPolynomial.eval (z B) P = 0 := hP B hB
-    rwa [hz, sub_zero] at this
-  obtain ⟨a, hTK, ha⟩ := OperatorRestriction.absMain hJ hPB (NoncuspidalCochainSubmodule d l J) R (Th d l J V) hRsa hRK' (fun q x hx => (hTN q q x hx).1)
-    (fun q x hx => (hTN q q x hx).2.1) hRR (hRT V hV hVJ) (fun p q x hx => (hTN p q x hx).2.2)
-    (fun P => opFin d (dl l) (hkP d J V P)) (fun q => rfl) (fun P Q x hx => (hTP P Q x hx).1)
-    (fun P Q x hx => (hTP P Q x hx).2.1) (fun a x hx => (hTP 0 0 x hx).2.2 a) P hδ₀ hη hrθ
-    (le_max_left 0 (1 - η')) (max_lt one_pos (by linarith)) hloc' L (fun i => (hL i).2.1)
-    (fun i => (hL i).2.2.1) (fun i => (hL i).2.2.2.1 V hV hVJ) (fun i => (hL i).2.2.2.2.1)
-    (fun i g hg hgθ x hx => by
-      have h1 := (hL i).2.2.2.2.2 g hg (by rw [hθc]; exact hgθ) x hx
-      refine h1.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
-      have := hη' i (Finset.mem_univ i)
-      exact (by linarith : 1 - ηS i ≤ 1 - η').trans (le_max_right _ _))
-  refine ⟨a, 1, fun m x hx1 hx2 hx3 => ?_⟩
-  have hxK : x ∈ NoncuspidalCochainSubmodule d l J := ⟨⟨hx1, hx2⟩, hx3⟩
-  have hl : ∀ i : (A0 E n).I, i ∈ (Finset.univ : Finset (A0 E n).I).sort (· ≤ ·) := fun i =>
-    (Finset.mem_sort _).2 (Finset.mem_univ i)
-  have hU1 : ∀ y ∈ NoncuspidalCochainSubmodule d l J, Uop d μ S a (opFin d _ (hkP d J V P)) y =
-      ((Finset.univ.sort (· ≤ ·)).map fun i => L i ^ a).prod (opFin d (dl l) (hkP d J V P) y) := by
-    intro y hy
-    unfold Uop
-    exact foldr_eq (fun i => placeKernelOperator d μ i (S i)) L (fun i => (hL i).2.1) (fun i => (hL i).1) a _ _ (hTK y hy)
-  have hstep : ∀ y ∈ (NoncuspidalCochainSubmodule d l J : Set (GlobalCochainSpace d (dl l))), Uop d μ S a (opFin d _ (hkP d J V P)) y ∈ NoncuspidalCochainSubmodule d l J ∧
-      ‖Uop d μ S a (opFin d _ (hkP d J V P)) y‖ ≤ η * ‖y‖ := fun y hy => by
-    rw [hU1 y hy]; exact ha _ hl y hy
-  rw [one_mul]
-  exact (iter_bound _ hη.le hstep m x hxK).2
 end S
 end TwistedTraceFormula
 end

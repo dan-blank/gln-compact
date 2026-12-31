@@ -36,9 +36,6 @@ theorem frob_ne (hs : Smooth π) {L U : Subgroup G} {σ : Representation ℂ L W
   simpa [frob] using congrFun (congrArg Subtype.val (LinearMap.congr_fun e x)) 1)
 def ev1 {L : Subgroup G} (U : Subgroup G) (σ : Representation ℂ L W) : ind U σ →ₗ[ℂ] W :=
   LinearMap.proj 1 ∘ₗ (ind U σ).subtype
-theorem evalOne_isParabolicModuleMap {L : Subgroup G} (U : Subgroup G) (σ : Representation ℂ L W) : IsParabolicModuleMap (parabolicInducedRepresentation₂ U σ) U σ (ev1 U σ) :=
-  ⟨fun l f => (congrArg f.1 (by simp)).trans (f.2.2 l 1 (one_mem _) 1),
-   fun u hu f => (congrArg f.1 (by simp)).trans ((f.2.2 1 u hu 1).trans (by simp; rfl))⟩
 end
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι]
   {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (D : JD v ι G) {μ ν : ι → ℤ} {m : ℕ}

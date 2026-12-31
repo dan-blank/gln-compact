@@ -5,9 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.LocalData
 import Functoriality.SmallRank.Adeles.UnitarySimilitudeGroup.Topology
 import Functoriality.SmallRank.PadicGroups.HyperspecialSubgroups.HermitianMatricesLocalRing
 section
-
-end
-section
 open scoped NumberField TensorProduct Matrix Classical Topology Nat
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
 set_option linter.unusedSectionVars false
@@ -162,8 +159,6 @@ theorem act_mul {a c : Ad k} (ha : Act b a) (hc : Act b c) : Act b (a * c) := fu
   rw [mul_smul]; exact ha _ (hc _ hx)
 theorem act_sub {a c : Ad k} (ha : Act b a) (hc : Act b c) : Act b (a - c) := fun x hx => by
   rw [sub_smul]; exact sub_mem (ha _ hx) (hc _ hx)
-theorem act_add {a c : Ad k} (ha : Act b a) (hc : Act b c) : Act b (a + c) := fun x hx => by
-  rw [add_smul]; exact add_mem (ha _ hx) (hc _ hx)
 theorem act_pow {a : Ad k} (ha : Act b a) (n : ℕ) : Act b (a ^ n) := by
   induction n with
   | zero => simpa using act_one b
@@ -231,12 +226,6 @@ def AdelicRatCircleForm (x x' : Ad k ⊗[k] B) : UnitaryShimuraModels.RatModInt 
 
 theorem Ps_eV (y y' : D.V) : AdelicRatCircleForm b (b.eV y) (b.eV y') = D.ψ y y' := (b.ψ_eq y y').symm
 
-theorem Ps_add_right (x x' x'' : Ad k ⊗[k] B) : AdelicRatCircleForm b x (x' + x'') = AdelicRatCircleForm b x x' + AdelicRatCircleForm b x x'' := by
-  obtain ⟨y, rfl⟩ := b.eV.surjective x
-  obtain ⟨y', rfl⟩ := b.eV.surjective x'
-  obtain ⟨y'', rfl⟩ := b.eV.surjective x''
-  simp only [← map_add, Ps_eV b]
-
 theorem Ps_sub_right (x x' x'' : Ad k ⊗[k] B) : AdelicRatCircleForm b x (x' - x'') = AdelicRatCircleForm b x x' - AdelicRatCircleForm b x x'' := by
   obtain ⟨y, rfl⟩ := b.eV.surjective x
   obtain ⟨y', rfl⟩ := b.eV.surjective x'
@@ -285,11 +274,6 @@ theorem perf {x : Ad k ⊗[k] B} : x ∈ AdelicLattice₃ b ↔ ∀ x' ∈ Adeli
 
 theorem perf' {x : Ad k ⊗[k] B} (h : ∀ x' ∈ AdelicLattice₃ b, AdelicRatCircleForm b x' x = 0) : x ∈ AdelicLattice₃ b :=
   (perf b).2 fun x' hx' => by rw [Ps_skew, h _ hx', neg_zero]
-
-theorem nondeg {x : Ad k ⊗[k] B} (h : ∀ x', AdelicRatCircleForm b x x' = 0) : x = 0 :=
-  eq_zero_of_divisible_adelicLattice₂ b fun n hn => ⟨((n : k)⁻¹) • x, (perf b).2 fun x' _ => by
-    rw [← algebraMap_smul (Ad k), Ps_smul b]; exact h _, by
-    rw [← Nat.cast_smul_eq_nsmul k, smul_smul, mul_inv_cancel₀ (Nat.cast_ne_zero.2 hn.ne'), one_smul]⟩
 
 end UnitaryShimuraModels.Bd
 end

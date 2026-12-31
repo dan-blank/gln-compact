@@ -108,8 +108,6 @@ def ClebschGordanParameter : Prop := ∀ (x : Pt) n n' (V : WeilDeligneRep₂ x.
 def GrothendieckMonodromyTheorem : Prop := ∀ (l n : ℕ) [Fact l.Prime] (x : Pt) (r : G → Mat n (Ql l)), (l : Zb) ∉ x.P →
   IsHom x.D r → r 1 = 1 → ContinuousOn r x.D → (∃ V, IsAttachedWeilDeligne x.k x.P r V) ∧
     ∀ V V', IsAttachedWeilDeligne x.k x.P r V → IsAttachedWeilDeligne x.k x.P r V' → V.Iso V'
-def SteinbergAgreesAwayFromEll {m : ℕ} (W : AutomorphyLiftingStatement.World m) : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ,
-  (l : Zb) ∉ P → (W.sp l k P ρ ↔ sp l k P ρ)
 structure SteinbergProperties (m : ℕ) : Prop where
   reg : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ : Rep m (Ol l)), (l : Zb) ∉ P → sp l k P ρ →
     ∃ σ ∈ Ine P ⊓ Gal k, IsNilpotent ((gen ρ σ).val - 1) ∧ ((gen ρ σ).val - 1) ^ (m - 1) ≠ 0

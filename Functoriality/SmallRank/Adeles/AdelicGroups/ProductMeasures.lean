@@ -10,87 +10,7 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics
-section
-variable {K ι : Type} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [MeasurableSpace K]
-  [BorelSpace K] (μ : Measure K) [μ.IsHaarMeasure] [IsProbabilityMeasure μ] [Fintype ι]
-  {G : ι → Type} [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)] [∀ i, IsTopologicalGroup (G i)]
-  [∀ i, CompactSpace (G i)] [∀ i, MeasurableSpace (G i)] [∀ i, BorelSpace (G i)]
-  [∀ i, SecondCountableTopology (G i)] [∀ i, T2Space (G i)]
-theorem mp_pi (p : K →* ∀ i, G i) (hc : Continuous p) (hs : Function.Surjective p) :
-    MeasurePreserving p μ (Measure.pi fun i => normalizedHaar (G i) Set.univ) :=
-  MonoidHom.measurePreserving hc hs (by simp)
-theorem integral_prod_hom (p : K →* ∀ i, G i) (hc : Continuous p) (hs : Function.Surjective p)
-    (f : ∀ i, G i → ℂ) (hf : ∀ i, Continuous (f i)) :
-    ∫ k, ∏ i, f i (p k i) ∂μ = ∏ i, ∫ g, f i g ∂normalizedHaar (G i) Set.univ := by
-  rw [← integral_fintype_prod_eq_prod, ← (mp_pi μ p hc hs).map_eq, integral_map hc.aemeasurable]
-  exact (continuous_finsetProd _ fun i _ => (hf i).comp (continuous_apply i)).aestronglyMeasurable
-theorem lintegral_prod_hom (p : K →* ∀ i, G i) (hc : Continuous p) (hs : Function.Surjective p)
-    (f : ∀ i, G i → ℂ) (hf : ∀ i, Continuous (f i)) :
-    ∫⁻ k, ∏ i, ‖f i (p k i)‖ₑ ∂μ = ∏ i, ∫⁻ g, ‖f i g‖ₑ ∂normalizedHaar (G i) Set.univ := by
-  have h1 : ∀ i, Integrable (f i) (normalizedHaar (G i) Set.univ) := fun i =>
-    (hf i).integrable_of_hasCompactSupport (.of_compactSpace _)
-  have h2 : Continuous fun x : ∀ i, G i => ∏ i, f i (x i) :=
-    continuous_finsetProd _ fun i _ => (hf i).comp (continuous_apply i)
-  have e := (mp_pi μ p hc hs).lintegral_comp h2.enorm.measurable
-  simp only [← ofReal_integral_norm_eq_lintegral_enorm (h1 _)]
-  rw [← ofReal_integral_norm_eq_lintegral_enorm
-    (h2.integrable_of_hasCompactSupport (.of_compactSpace _))] at e
-  simp only [norm_prod] at e
-  rw [integral_fintype_prod_eq_prod (fun i x => ‖f i x‖),
-    ENNReal.ofReal_prod_of_nonneg fun i _ => integral_nonneg fun _ => norm_nonneg _] at e
-  rw [← e]
-  simp [enorm, nnnorm_prod]
-end
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-def KfTo (T : Finset (Pf F S0)) : Kf S0 n →* ∀ v : T, Kv n v.1.1 where
-  toFun k v := ⟨spMap (finiteAdeleEval v.1) k.1, mem_Kf.1 k.2 v.1⟩
-  map_one' := funext fun _ => Subtype.ext (symplecticMapHom _).map_one
-  map_mul' _ _ := funext fun _ => Subtype.ext (spMap_mul _ _ _)
-theorem KfTo_cont (T : Finset (Pf F S0)) : Continuous (KfTo (n := n) T) :=
-  continuous_pi fun v => ((spMap_cont (continuous_finiteAdeleEval v.1)).comp continuous_subtype_val).subtype_mk _
-theorem KfTo_surj (T : Finset (Pf F S0)) : Function.Surjective (KfTo (n := n) T) := fun x => by
-  classical
-  have h : ∀ v : Pf F S0, (if h : v ∈ T then (x ⟨v, h⟩).1 else 1) ∈ Kv n v.1 := fun v => by
-    split_ifs with h; exacts [(x ⟨v, h⟩).2, one_mem _]
-  obtain ⟨g, hg⟩ := exists_finiteAdelicSp_map_eq _ (.of_forall h)
-  exact ⟨⟨g, mem_Kf.2 fun v => hg v ▸ h v⟩, funext fun v => Subtype.ext ((hg v).trans (dif_pos v.2))⟩
-theorem integral_Kf (μ : Measure (Kf (F := F) S0 n)) [μ.IsHaarMeasure] [IsProbabilityMeasure μ]
-    (T : Finset (Pf F S0)) (f : ∀ v : Pf F S0, Sp n (Fv F v.1) → ℂ)
-    (hf : ∀ v ∈ T, Continuous fun k : Kv n v.1 => f v k) :
-    ∫ k, ∏ v ∈ T, f v (spMap (finiteAdeleEval v) k.1) ∂μ = ∏ v ∈ T, ∫ k : Kv n v.1, f v k ∂normalizedHaar _ Set.univ := by
-  simp only [← Finset.prod_coe_sort T]
-  exact integral_prod_hom μ (KfTo T) (KfTo_cont T) (KfTo_surj T) (fun v k => f v k) fun v => hf v v.2
-theorem lintegral_Kf (μ : Measure (Kf (F := F) S0 n)) [μ.IsHaarMeasure] [IsProbabilityMeasure μ]
-    (T : Finset (Pf F S0)) (f : ∀ v : Pf F S0, Sp n (Fv F v.1) → ℂ)
-    (hf : ∀ v ∈ T, Continuous fun k : Kv n v.1 => f v k) :
-    ∫⁻ k, ∏ v ∈ T, ‖f v (spMap (finiteAdeleEval v) k.1)‖ₑ ∂μ =
-      ∏ v ∈ T, ∫⁻ k : Kv n v.1, ‖f v k‖ₑ ∂normalizedHaar _ Set.univ := by
-  simp only [← Finset.prod_coe_sort T]
-  exact lintegral_prod_hom μ (KfTo T) (KfTo_cont T) (KfTo_surj T) (fun v k => f v k) fun v => hf v v.2
-def adelicRadicalSpProdEquiv (S0 : Finset (Pl F)) (wt : Fin n ⊕ Fin n → ℤ) : adelicUnipotentRadicalSp S0 wt ≃ₜ*
-    ((InfinitePlace F → unipotentRadicalSp wt ℝ) × ((v : S0) → unipotentRadicalSp wt (Fv F v.1))) × unipotentRadicalSp wt (Af F S0) where
-  toFun g := ((fun w => ⟨g.1.1.1 w, (mem_adelicRadicalSp_iff_unipotentRadicalSp.1 g.2).1 w⟩, fun v => ⟨g.1.1.2 v, (mem_adelicRadicalSp_iff_unipotentRadicalSp.1 g.2).2.1 v⟩),
-    ⟨g.1.2, (mem_adelicRadicalSp_iff_unipotentRadicalSp.1 g.2).2.2⟩)
-  invFun x := ⟨((fun w => x.1.1 w, fun v => x.1.2 v), x.2),
-    mem_adelicRadicalSp_iff_unipotentRadicalSp.2 ⟨fun w => (x.1.1 w).2, fun v => (x.1.2 v).2, x.2.2⟩⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
-theorem adelicRadicalSpProdEquiv_symm_val (wt : Fin n ⊕ Fin n → ℤ) (x) : ((adelicRadicalSpProdEquiv (F := F) S0 wt).symm x).1 =
-    ((fun w => (x.1.1 w).1, fun v => (x.1.2 v).1), x.2.1) := rfl
-theorem haar_adelicRadicalSp (wt : Fin n ⊕ Fin n → ℤ) (ν : Measure (adelicUnipotentRadicalSp (F := F) S0 wt)) [ν.IsHaarMeasure]
-    (ν1 : InfinitePlace F → Measure (unipotentRadicalSp wt ℝ)) (ν2 : (v : S0) → Measure (unipotentRadicalSp wt (Fv F v.1)))
-    (ν3 : Measure (unipotentRadicalSp wt (Af F S0))) [∀ w, (ν1 w).IsHaarMeasure] [∀ v, (ν2 v).IsHaarMeasure]
-    [ν3.IsHaarMeasure] : ∃ c : ℝ≥0, c ≠ 0 ∧
-      ν = c • (((Measure.pi ν1).prod (Measure.pi ν2)).prod ν3).map (adelicRadicalSpProdEquiv S0 wt).symm :=
-  have : (Measure.pi ν1).IsHaarMeasure := inferInstance
-  have : (Measure.pi ν2).IsHaarMeasure := inferInstance
-  have := prod.instIsHaarMeasure (Measure.pi ν1) (Measure.pi ν2)
-  have := prod.instIsHaarMeasure ((Measure.pi ν1).prod (Measure.pi ν2)) ν3
-  have := (adelicRadicalSpProdEquiv S0 wt).symm.isHaarMeasure_map (((Measure.pi ν1).prod (Measure.pi ν2)).prod ν3)
-  haar_eq_smul _ _
 theorem haar_localProductGroup_eq_smul_prod (μ : Measure (SAdicSymplecticGroup F S0 n)) [μ.IsHaarMeasure] (μ1 : InfinitePlace F → Measure (Sp n ℝ))
     (μ2 : (v : S0) → Measure (Sp n (Fv F v.1))) [∀ w, (μ1 w).IsHaarMeasure]
     [∀ v, (μ2 v).IsHaarMeasure] : ∃ c : ℝ≥0, c ≠ 0 ∧ μ = c • (Measure.pi μ1).prod (Measure.pi μ2) :=
@@ -265,6 +185,4 @@ instance haar_isInvInvariant_Sp (μ : Measure (Sp n (Fv F v))) [μ.IsHaarMeasure
   haar_inv_of_right μ
 end SymplecticTransfer
 end
-end
-section
 end

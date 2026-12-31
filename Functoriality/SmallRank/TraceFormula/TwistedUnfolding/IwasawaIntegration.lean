@@ -1411,7 +1411,6 @@ theorem ad_det {ι : Type} [Fintype ι] [DecidableEq ι] {g : AutomorphicReprese
     rw [← LocalHarmonicAnalysis.FlathNumberField.det_jG_eq_vI_detA, map_one]
     exact h)
   rw [ad, this, AutomorphicRepresentationsGL.ideleNorm_one₂]
-theorem hAi_add (A B : Matrix (Fin N) (Fin N) (AdeleRingProduct E)) : RelativeConstantTerm.cV I I' (A + B) = RelativeConstantTerm.cV I I' A + RelativeConstantTerm.cV I I' B := rfl
 theorem stb_left_of_mem_NA {n : AdelicGeneralLinear E N} (hn : n ∈ AdelicUnipotentRadical₂ E (N := N) I' ⊓ AdelicLevi₂ E I) : preservesUnipotentPattern I I' (adelicMatrixHom₂ n) (adelicMatrixHom₂ (1 : AdelicGeneralLinear E N)) := fun X hX => by
   have h1 : RelativeConstantTerm.sA I I' (adelicMatrixHom₂ n - 1) := mem_relativeUnipotent_iff.1 hn
   have e : adelicMatrixHom₂ n * X * adelicMatrixHom₂ (1 : AdelicGeneralLinear E N) = X + (adelicMatrixHom₂ n - 1) * X := by
@@ -1450,11 +1449,6 @@ variable [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralL
 def nuA (E : Type) [Field E] [NumberField E] (N : ℕ) [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)] (I I' : Finset ℕ) :
     Measure (AdelicRelativeUnipotent E N I I') := (μV E (RelativeUnipotentIndex N I I')).map hA
 theorem measurable_hA : Measurable (hA (E := E) (N := N) (I := I) (I' := I')) := hA.continuous.measurable
-theorem hAi_m : Measurable (hA (E := E) (N := N) (I := I) (I' := I')).symm := hA.symm.continuous.measurable
-theorem hAi_hA (u : RelativeUnipotentIndex N I I' → AdeleRingProduct E) : hAi (hA u : AdelicRelativeUnipotent E N I I') = u := hA.symm_apply_apply u
-theorem vG_eq_one_add_sV_hAi (x : AdelicRelativeUnipotent E N I I') : adelicMatrixHom₂ x.1 = 1 + RelativeConstantTerm.sV I I' (hAi x) := by
-  have := vG_hA_eq_one_add_sV (hAi x)
-  rwa [show hA (hAi x) = x from hA.apply_symm_apply x] at this
 theorem coord_l (n : AdelicRelativeUnipotent E N I I') (u : RelativeUnipotentIndex N I I' → AdeleRingProduct E) :
     hAi (n * hA u) = hAi n + RelativeConstantTerm.cV I I' (adelicMatrixHom₂ n.1 * RelativeConstantTerm.sV I I' u * adelicMatrixHom₂ (1 : AdelicGeneralLinear E N)) := by
   show RelativeConstantTerm.cV I I' (adelicMatrixHom₂ (n.1 * (hA u : AdelicRelativeUnipotent E N I I').1) - 1) = _

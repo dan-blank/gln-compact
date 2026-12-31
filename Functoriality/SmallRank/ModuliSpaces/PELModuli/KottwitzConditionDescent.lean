@@ -159,11 +159,6 @@ theorem entry : Entry := entry_of_rosatiCalculus rosCalc
 theorem levelStructureCalculus_holds₃ : LevelStructureCalculus := levelStructureCalculus_of_relCalc bcEx_holds relCalc
 theorem act : Act := act_holds₂
 theorem shEx : ShEx := shimura_exists_of_moduli_exists modEx object_baseChange_holds₂ injective_descent_holds₂ admissible_locus_clopen levelStructureCalculus_holds₃ clos_holds
-theorem heckeFull : HeckeFull :=
-  heckeFull_of_levelStructureCalculus bcEx_holds bcHom_holds isogOf_holds factor_holds object_baseChange_holds₂ relCalc act entry levelStructureCalculus_holds₃
-theorem heckeMap_of (ef : EtFor) : HeckeMap :=
-  heckeMap_of_shimura_existence ef heckeFull etTrick_holds glue_holds₂ relCalc act entry levelStructureCalculus_holds₃ shEx
-theorem towerPointCalculus_holds : TowerPointCalculus := towerPointCalculus_of_rigidity object_baseChange_holds₂ relCalc act entry clRigid bcHom_holds rigid_holds₂ lieD_holds lieBC_holds
 end SG.Done
 
 end
@@ -172,7 +167,6 @@ namespace SG.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
 theorem etFor : EtFor := EtFor_pf3 bcEx_holds bcHom_holds glue_holds₂ levelStructureCalculus_holds₃ entry relCalc
-theorem hodgeBundleExists_holds₃ : HodgeBundleExists₃ := hodgeBundleExists_of_shimura_exists shEx object_baseChange_holds₂
 end SG.Done
 
 end

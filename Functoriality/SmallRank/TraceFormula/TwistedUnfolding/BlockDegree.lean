@@ -190,7 +190,6 @@ def sV (I I' : Finset ℕ) (u : RelativeUnipotentIndex N I I' → R) : Matrix (F
 theorem relativeNilpotent_coordinateMatrix (u : RelativeUnipotentIndex N I I' → R) : sA I I' (sV I I' u) := fun a b h => by
   by_contra q
   exact h (by simp [sV, q])
-theorem unipotentMatrix_eq_one_add_coordinateMatrix (u : RelativeUnipotentIndex N I I' → ℂ) : nV I I' u = 1 + sV I I' u := rfl
 def cV (I I' : Finset ℕ) (x : Matrix (Fin N) (Fin N) R) (p : RelativeUnipotentIndex N I I') : R := x p.1.1 p.1.2
 theorem unipotentCoords_coordMatrix (u : RelativeUnipotentIndex N I I' → R) : cV I I' (sV I I' u) = u := by
   funext ⟨⟨a, b⟩, h⟩

@@ -87,10 +87,6 @@ section
 variable {k : Type} [Field k] [NumberField k] (D : Dat k) {κ : Type} [Field κ] [IsAlgClosed κ] {a : ℕ}
   {Y : AbS κ a} (ιO : D.O →+* End Y)
 
-theorem smul_eq (b : D.O) (x : Y.Pt (𝟙 (Sp κ))) :
-    letI := modPt ιO (𝟙 (Sp κ))
-    b • x = Hom.app (End.h (ιO b)) _ x := rfl
-
 theorem count (h1 : EtKer) (c : D.Z) (hT : IsTangentSurjective Y.L Y.L (RingHom.id κ) (Hom.m (End.h (ιO c)))) (n : ℕ) :
     letI := modPt ιO (𝟙 (Sp κ))
     Finite {x : Y.Pt (𝟙 (Sp κ)) // (c : D.O) ^ n • x = 0} ∧

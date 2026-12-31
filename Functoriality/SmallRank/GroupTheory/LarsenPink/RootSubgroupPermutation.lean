@@ -495,34 +495,5 @@ noncomputable def J (h : LarsenPinkRecognition) (m : ℕ) : ℕ :=
   open Classical in if hm : m.Prime ∧ m ≠ 2 then
     (groupMain h (frobCl torusPreservingAutomorphisms_holds lang) (fin7 der) hm.1 hm.2).choose else 0
 
-theorem prop92_loc (h : LarsenPinkRecognition) {m : ℕ} (hm : m.Prime) (h2 : m ≠ 2) (W : World m) (C : W.GaloisRepCompatibility)
-    (he : World.Stable W.eta) (h1 : TameRatio m W.cris W.eta) (hp : PotCrystallineBecomesCrystalline W) :
-    TensorProductLifting.ResidualImageStructure W (J h m) := by
-  rw [J, dif_pos ⟨hm, h2⟩]
-  exact prop92_of (groupMain h (frobCl torusPreservingAutomorphisms_holds lang) (fin7 der) hm h2).choose_spec
-    (galPart tameStruct) hm h2 W C he h1 hp
-
-end LarsenPink
-end
-section
-
-open CharactersWithLocalConditions AutomorphyLiftingStatement
-
-namespace LarsenPink
-
-theorem tameRatio (hE : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.EmertonGeeBreuilKisinModules p) (m : ℕ) :
-    TameRatio m (PadicHodge.cris m) (PadicHodge.eta m) :=
-  transport m fun p _ => TameInertiaTriangularForm.locRatio (hE p) PadicHodge.fl1
-
-theorem prop92 (h : LarsenPinkRecognition) (hE : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.EmertonGeeBreuilKisinModules p) {m : ℕ} (hm : m.Prime) (h2 : m ≠ 2)
-    (W : World m) (C : W.GaloisRepCompatibility) (he : World.Stable W.eta) (e1 : W.cris = PadicHodge.cris m)
-    (e2 : W.eta = PadicHodge.eta m) (e3 : W.pct = PadicHodge.pct m) : TensorProductLifting.ResidualImageStructure W (J h m) :=
-  prop92_loc h hm h2 W C he (by rw [e1, e2]; exact tameRatio hE m) (potCrystallineOfPeriodRings_holds m W e1 e3)
-
-theorem prop92' (h : LarsenPinkRecognition) (hE : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.EmertonGeeBreuilKisinModules p) {m : ℕ} (hm : m.Prime) (h2 : m ≠ 2)
-    (W : World m) (P : MaassForm.ExplicitHypotheses.CitedGaloisHypotheses W) (e1 : W.cris = PadicHodge.cris m) (e2 : W.eta = PadicHodge.eta m)
-    (e3 : W.pct = PadicHodge.pct m) : TensorProductLifting.ResidualImageStructure W (J h m) :=
-  prop92 h hE hm h2 W P.compat P.loc.stable_eta e1 e2 e3
-
 end LarsenPink
 end

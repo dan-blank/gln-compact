@@ -1,5 +1,0 @@
-import Functoriality.Statements.Assembly.LocalLanglands.HarrisTaylor
-import Functoriality.SmallRank.Assembly.MainTheorems.ConditionalDeclarations
-namespace LocalCorrespondence
-theorem harrisTaylor_of_GA1 (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : HarrisTaylorCorrespondence ∧ LocalLanglandsLocalField.HarrisTaylorLocalFields := ⟨htS (ModusPonensForm.LL.LocalLanglandsConsequences.supercuspidalCorrespondenceExists_holds₃ hG), harrisTaylor_of_supercuspidal_correspondence (ModusPonensForm.LL.LocalLanglandsConsequences.supercuspidalCorrespondenceExists_holds₃ hG)⟩
-end LocalCorrespondence

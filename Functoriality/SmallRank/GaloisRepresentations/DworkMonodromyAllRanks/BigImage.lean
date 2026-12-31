@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromyAllRanks.Root
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.CharacterSums
 import Functoriality.SmallRank.EtaleCohomology.DworkFamilyAllRanks.JacobiAndGaussSums
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.Statement
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.BigMonodromyStatement
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.GroupTheoryStatements
 import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.NodalReduction
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.DiagonalTraceField
@@ -457,33 +456,6 @@ def DworkCharacterSumEvaluation : Prop := ∀ (N n u : ℕ), IsDworkParameterAny
         (fun i : Fin (N + 1) => w * if i.val < N then 2 * ((lab N n u (i.val : ZMod N)).val : ZMod (2 * N)) + N
           else -(N : ZMod (2 * N))) P Q
 
-def TraceIdentityAnyRank₂ : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j) (F : Fam N n u p j J)
-  (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (X0 : GL (Fin n) (kl p)), IsDworkParameterAnyRank N n u → ¬ p ∣ 2 * N → 8 * n + 8 < p → IsAdaptedBasisAtZero F p0 X0 →
-  (∀ g, Geo g → IsDiagonalGL (X0⁻¹ * F.rhob g * X0)) →
-  ∃ (θ : Fin n → G → (kl p)ˣ) (e : Fin n → ZMod N) (b : Fin n → ZMod (2 * N)) (B : Finset ℕ),
-    (∀ i, IsHom (Gal (cyc N)) (θ i) ∧ Sm (Gal (cyc N)) (θ i) ∧ e i ≠ 0 ∧
-      ∀ c, PolarisedDeformation.GreenbergWilesCohomology.Conj c → ∀ g ∈ Gal (cyc N), ((θ i g * θ i (c * g * c⁻¹) : (kl p)ˣ) : kl p) * om p g ^ (N - 2) = 1) ∧
-    ∀ (P : Ideal Zb) (φ : G), P.IsMaximal → Off B P → (GaloisComparison.qq (cyc N) P).Prime → IsFrob (cyc N) P φ →
-      ∀ s ∈ FQx P (GaloisComparison.qq (cyc N) P), s ≠ 1 →
-        rs p (j ((-1) ^ (N - 2) * cnt N n u P (s ^ (GaloisComparison.qq (cyc N) P - 2)) 1 (GaloisComparison.qq (cyc N) P))) =
-          ∑ i, ((θ i φ⁻¹ : (kl p)ˣ) : kl p) * rs p (j (chr N P (GaloisComparison.qq (cyc N) P) s)) ^ (e i).val *
-            rs p (j (chr (2 * N) P (GaloisComparison.qq (cyc N) P) (1 - s))) ^ (b i).val
-
-def TraceIdentityImpossibleAnyRank : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j)
-  (θ : Fin n → G → (kl p)ˣ) (e : Fin n → ZMod N) (b : Fin n → ZMod (2 * N)) (B : Finset ℕ),
-  IsDworkParameterAnyRank N n u → ¬ p ∣ 2 * N → 8 * n + 8 < p →
-  (∀ i, IsHom (Gal (cyc N)) (θ i) ∧ Sm (Gal (cyc N)) (θ i) ∧ e i ≠ 0 ∧
-    ∀ c, PolarisedDeformation.GreenbergWilesCohomology.Conj c → ∀ g ∈ Gal (cyc N), ((θ i g * θ i (c * g * c⁻¹) : (kl p)ˣ) : kl p) * om p g ^ (N - 2) = 1) →
-  (∀ (P : Ideal Zb) (φ : G), P.IsMaximal → Off B P → (GaloisComparison.qq (cyc N) P).Prime → IsFrob (cyc N) P φ →
-    ∀ s ∈ FQx P (GaloisComparison.qq (cyc N) P), s ≠ 1 →
-      rs p (j ((-1) ^ (N - 2) * cnt N n u P (s ^ (GaloisComparison.qq (cyc N) P - 2)) 1 (GaloisComparison.qq (cyc N) P))) =
-        ∑ i, ((θ i φ⁻¹ : (kl p)ˣ) : kl p) * rs p (j (chr N P (GaloisComparison.qq (cyc N) P) s)) ^ (e i).val *
-          rs p (j (chr (2 * N) P (GaloisComparison.qq (cyc N) P) (1 - s))) ^ (b i).val) → False
-
-def GeometricMonodromyNotDiagonal : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j) (F : Fam N n u p j J)
-  (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (X0 : GL (Fin n) (kl p)), IsDworkParameterAnyRank N n u → ¬ p ∣ 2 * N → 8 * n + 8 < p → IsAdaptedBasisAtZero F p0 X0 →
-  (∀ g, Geo g → IsDiagonalGL (X0⁻¹ * F.rhob g * X0)) → False
-
 def AffineLineSimplyConnected : Prop := ∀ (H : Subgroup (Kb ≃ₐ[Qb] Kb)) (S : Finset Kb), H ≤ GaloisGroupFixing Qb Kb tt →
   (∀ g ∈ GaloisGroupFixing Qb Kb tt, ∀ h ∈ H, g * h * g⁻¹ ∈ H) → (∀ g ∈ GaloisGroupFixing Qb Kb tt, (∀ y ∈ S, g y = y) → g ∈ H) →
   (∀ (a : Qb) (O : ValuationSubring Kb), IsPlaceOver Qb Kb tt a O → Ine Qb Kb tt O ⊆ H) → GaloisGroupFixing Qb Kb tt ≤ H
@@ -502,11 +474,6 @@ def BlockDiagonalMonodromyCriterion : Prop := ∀ (N n u p : ℕ) [Fact p.Prime]
   (∀ g, ScalesParameterByRootOfUnity N n u g → Over g 1 → IsCosetBlockDiagonal H (X0⁻¹ * F.rhob g * X0)) →
   ∀ (t0 : Qb) (q : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : GK), t0 ^ N = 1 → IsGeometricInertiaAt q g → F.rhob g = 1
 
-def MonodromyNotImprimitive : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] [NeZero n] (j : Qb →+* Ql p) (J : Jac p j)
-  (F : Fam N n u p j J) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (X0 : GL (Fin n) (kl p)) (H : AddSubgroup (Fin n)),
-  IsDworkParameterAnyRank N n u → ¬ p ∣ 2 * N → 8 * n + 8 < p → DworkPicardLefschetz.PLr N n p F.rhob → IsAdaptedBasisAtZero F p0 X0 → H ≠ ⊤ →
-  (∀ g, ScalesParameterByRootOfUnity N n u g → Q.BlockP H (X0⁻¹ * F.rhob g * X0)) → False
-
 def MonodromyContainsSpecialLinear : Prop := ∀ n : ℕ, 3 ≤ n → ∃ J : ℕ, ∀ (p f N u : ℕ) (e : ℕ → ℕ) (k : Type) [Field k] [IsAlgClosed k]
   [CharP k p] [NeZero n] (Γ Γg T : Subgroup (GL (Fin n) k)) (x φ : GL (Fin n) k) (ζ : k), p.Prime → 0 < f →
   (∀ c : kˣ, IsOfFinOrder c) → Finite Γ → Γg ≤ Γ → (∀ g ∈ Γ, ∀ h ∈ Γg, g * h * g⁻¹ ∈ Γg) → T ≤ Γ →
@@ -519,29 +486,6 @@ def MonodromyContainsSpecialLinear : Prop := ∀ n : ℕ, 3 ≤ n → ∃ J : �
   Q.IsImprimitiveByCosets Γ ∨ ∃ (X : GL (Fin n) k) (f' : ℕ), 0 < f' ∧ f' ∣ f ∧ p ^ f' ≡ 1 [MOD N] ∧
     (∀ g : GL (Fin n) k, HasFrobeniusFixedEntries (p ^ f') g → g.val.det = 1 → X⁻¹ * g * X ∈ Γg) ∧
     ∀ g ∈ Γ, ∃ c : kˣ, HasFrobeniusFixedEntries (p ^ f') (c • (X * g * X⁻¹))
-
-def BigMonodromyAnyRank : Prop := ∀ n : ℕ, 3 ≤ n → ∃ C : ℕ, ∀ (N u p f : ℕ) (e : ℕ → ℕ) [Fact p.Prime] (j : Qb →+* Ql p)
-  (J : Jac p j) (F : Fam N n u p j J), IsDworkParameterAnyRank N n u → DworkPicardLefschetz.PLr N n p F.rhob → Q.HasPrimesOfPrescribedOrder n N u C e → Nat.Coprime n N →
-  0 < f → p ^ f ≡ 1 [MOD N] → C < p →
-  (∀ a b : ℕ, (p : ZMod N) ^ a * (u : ZMod N) ^ b ≠ -1) →
-  (∀ a b : ℕ, (p : ZMod N) ^ a = (u : ZMod N) ^ b → (p : ZMod N) ^ a = 1) →
-  ∃ (X : GL (Fin n) (kl p)) (f' : ℕ), 0 < f' ∧ f' ∣ f ∧ p ^ f' ≡ 1 [MOD N] ∧
-    (∀ h : GL (Fin n) (kl p), HasFrobeniusFixedEntries (p ^ f') h → h.val.det = 1 → ∃ g, Geo g ∧ F.rhob g = X⁻¹ * h * X) ∧
-    ∀ g, ScalesParameterByRootOfUnity N n u g → ∃ c : (kl p)ˣ, HasFrobeniusFixedEntries (p ^ f') (c • (X * F.rhob g * X⁻¹))
-
-def BigMonodromyGoursatAnyRank : Prop := ∀ n : ℕ, 3 ≤ n → ∃ C : ℕ, ∀ (N u p f l : ℕ) (e : ℕ → ℕ) [Fact p.Prime] [Fact l.Prime]
-  (jp : Qb →+* Ql p) (jl : Qb →+* Ql l) (Jp : Jac p jp) (Jl : Jac l jl) (Fp : Fam N n u p jp Jp)
-  (Fl : Fam N n u l jl Jl), IsDworkParameterAnyRank N n u → DworkPicardLefschetz.PLr N n p Fp.rhob → DworkPicardLefschetz.PLr N n l Fl.rhob → Q.HasPrimesOfPrescribedOrder n N u C e →
-  Nat.Coprime n N → 0 < f → p ^ f ≡ 1 [MOD N] → l ≡ 1 [MOD N] → C < p → p ^ (f * n ^ 2) < l →
-  (∀ a b : ℕ, (p : ZMod N) ^ a * (u : ZMod N) ^ b ≠ -1) →
-  (∀ a b : ℕ, (p : ZMod N) ^ a = (u : ZMod N) ^ b → (p : ZMod N) ^ a = 1) →
-  ∃ (Xp : GL (Fin n) (kl p)) (Xl : GL (Fin n) (kl l)) (f' : ℕ), 0 < f' ∧ f' ∣ f ∧ p ^ f' ≡ 1 [MOD N] ∧
-    (∀ g, ScalesParameterByRootOfUnity N n u g → ∃ c : (kl p)ˣ, HasFrobeniusFixedEntries (p ^ f') (c • (Xp * Fp.rhob g * Xp⁻¹))) ∧
-    (∀ g, ScalesParameterByRootOfUnity N n u g → ∃ c : (kl l)ˣ, HasFrobeniusFixedEntries l (c • (Xl * Fl.rhob g * Xl⁻¹))) ∧
-    (∀ h : GL (Fin n) (kl l), HasFrobeniusFixedEntries l h → h.val.det = 1 → ∃ g, Geo g ∧ Fl.rhob g = Xl⁻¹ * h * Xl) ∧
-    ∀ h : GL (Fin n) (kl p), HasFrobeniusFixedEntries (p ^ f') h →
-      (∃ a : kl p, a ^ (p ^ f') = a ∧ a ^ n = h.val.det) →
-      ∃ g, Geo g ∧ (∃ c : (kl p)ˣ, Xp * Fp.rhob g * Xp⁻¹ = c • h) ∧ ∃ c' : (kl l)ˣ, Fl.rhob g = c' • 1
 
 end DworkFamily.DworkMonodromyAllRanks
 end
@@ -814,7 +758,6 @@ theorem constEmbedding_mem_valuationRing (x : Qb) : kc x ∈ p.O := (p.pol (C x)
 theorem alg_mem (x : Qb) : algebraMap Qb Kb x ∈ p.O := (p.pol (C x)).1
 theorem place_residue_constEmbedding (x : Qb) : p.π (kc x) = x := (p.pol (C x)).2.trans (eval_C)
 theorem tt_mem : tt ∈ p.O := (p.pol X).1
-theorem pi_tt : p.π tt = a := (p.pol X).2.trans (eval_X)
 theorem le_one {z : Kb} (hz : z ∈ p.O) : p.O.valuation z ≤ 1 := (p.O.valuation_le_one_iff _).2 hz
 theorem pi_mul {x y : Kb} (hx : x ∈ p.O) (hy : y ∈ p.O) : p.π (x * y) = p.π x * p.π y :=
   p.rd.mul _ _ (le_one p hx) (le_one p hy)

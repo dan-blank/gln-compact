@@ -1471,9 +1471,6 @@ namespace NonSolubleDescent
 namespace TwistTransitivity
 variable {Γ : Type} [Group Γ]
 
-lemma subgroupIndicator_idem (H : Subgroup Γ) : subgroupIndicator₂ H * subgroupIndicator₂ H = subgroupIndicator₂ H := by
-  funext x; by_cases hx : x ∈ H <;> simp [subgroupIndicator₂, hx]
-
 lemma subgroupIndicator_mul_of_le {H' H : Subgroup Γ} (h : H' ≤ H) : subgroupIndicator₂ H' * subgroupIndicator₂ H = subgroupIndicator₂ H' := by
   funext x
   by_cases hx : x ∈ H'

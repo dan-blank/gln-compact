@@ -180,7 +180,6 @@ theorem aC_cont {X : Type} [TopologicalSpace X] {x : X → ArchimedeanGL₃ K n}
     ((continuous_apply w).comp (continuous_snd.comp hz)))
 def uC (z : ArchimedeanColumn K n) : ArchUnipotent K (n + 1) := eY (fun w => cat 0 (z.1 w), fun w => cat 0 (z.2 w))
 def eN (v : ArchUnipotent K n) : ArchUnipotent K (n + 1) := ⟨archimedeanEmbedding (Nat.le_succ n) v.1, L1.mem_archimedeanUnipotent_iff.2 (LocalIntegrandEulerProduct.archimedeanEmbedding_unipotent _ (L1.mem_archimedeanUnipotent_iff.1 v.2))⟩
-theorem archimedeanColumnUnipotent_val (z : ArchimedeanColumn K n) : (uC z).1 = (fun w => uG (cat 0 (z.1 w)), fun w => uG (cat 0 (z.2 w))) := rfl
 theorem archimedeanEmbedding_mul_columnUnipotent (x : ArchimedeanGL₃ K n) (z : ArchimedeanColumn K n) :
     archimedeanEmbedding (Nat.le_succ n) x * (uC z).1 = (uC (aC x z)).1 * archimedeanEmbedding (Nat.le_succ n) x := Prod.ext
   (funext fun w => by
@@ -254,14 +253,6 @@ theorem split (l' : Measure (ArchUnipotent K n)) [l'.IsHaarMeasure] (l : Measure
     rfl
     all_goals exact (by first | assumption | fun_prop | measurability | exact Measurable.aemeasurable (by first | assumption | fun_prop | measurability | solve_by_elim) | exact Continuous.aestronglyMeasurable (by first | assumption | fun_prop) | (apply MeasureTheory.MemLp.aestronglyMeasurable; assumption) | (apply MeasureTheory.Integrable.aestronglyMeasurable; assumption) | apply MeasureTheory.Lp.aestronglyMeasurable | solve_by_elim)
   rw [A, smul_smul, div_mul_cancel₀ _ (mul_ne_zero h1 h3), e2]
-theorem split_lint {l' : Measure (ArchUnipotent K n)} [l'.IsHaarMeasure] {l : Measure (ArchUnipotent K (n + 1))} {c : ℝ≥0}
-    (h : l = c • (l'.prod (volume : Measure (ArchimedeanColumn K n))).map eS) {F : ArchUnipotent K (n + 1) → ℝ≥0∞} (hF : Measurable F) :
-    ∫⁻ u, F u ∂l = c * ∫⁻ v, ∫⁻ z, F (eN v * uC z) ∂volume ∂l' := by
-  have e : (fun p => F (eS p)) = fun p : ArchUnipotent K n × ArchimedeanColumn K n => F (eN p.1 * uC p.2) := funext fun p => by rw [← unipotentSplitting_apply]
-  have m : AEMeasurable (fun p : ArchUnipotent K n × ArchimedeanColumn K n => F (eN p.1 * uC p.2)) (l'.prod volume) := by
-    rw [← e]; exact (hF.comp eS.measurable).aemeasurable
-  rw [h, ENNReal.smul_def, lintegral_smul_measure, eS.measurableEmbedding.lintegral_map, e, lintegral_prod _ m]
-  rfl
 theorem split_integrable {E : Type} [NormedAddCommGroup E] {l' : Measure (ArchUnipotent K n)} [l'.IsHaarMeasure] {l : Measure (ArchUnipotent K (n + 1))} {c : ℝ≥0}
     (hc : c ≠ 0) (h : l = c • (l'.prod (volume : Measure (ArchimedeanColumn K n))).map eS) (F : ArchUnipotent K (n + 1) → E) :
     Integrable F l ↔ Integrable (fun p : ArchUnipotent K n × ArchimedeanColumn K n => F (eN p.1 * uC p.2)) (l'.prod volume) := by
@@ -398,9 +389,6 @@ theorem chi_aC (γ : ArchimedeanGL₃ K (n + 1)) (z : ArchimedeanColumn K (n + 1
 theorem aC_one (z : ArchimedeanColumn K N) : aC 1 z = z := by
   simp [aC]
 
-theorem lastRow_one : lastRow₂ (1 : ArchimedeanGL₃ K (n + 1)) = ((fun _ => Pi.single (Fin.last n) 1, fun _ => Pi.single (Fin.last n) 1) : ArchimedeanColumn K (n + 1)) := by
-  ext w i <;> simp [lastRow₂, Matrix.one_apply, Pi.single_apply, eq_comm]
-
 theorem character_columnUnipotent (z : ArchimedeanColumn K (n + 1)) : LocalHarmonicAnalysis.StrongMultiplicityOne₂.genericUnipotentCharacter (uC z).1 = Circle.exp (2 * Real.pi * pr (lastRow₂ (1 : ArchimedeanGL₃ K (n + 1))) z) := by
   rw [← chi_aC, aC_one]
 
@@ -487,10 +475,6 @@ open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory
 open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (IsArchimedeanUnitriangular genericUnipotentCharacter)
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 
-def SectionDecayAlongBigCell (K : Type) [Field K] [NumberField K] (m : ℕ) : Prop := ∀ M : ℝ, 0 ≤ M → ∀ (e : RP K → Fin m → ℕ)
-  (l : CP K → Fin m → ℤ) (μ : ArchimedeanWhittakerTheory.Par K m) (f : ArchimedeanGL₃ K m → ℂ), ArchimedeanWhittakerTheory.Cone M μ → ArchimedeanWhittakerTheory.Sect e l μ f →
-    ∃ (C : ℝ) (r : ℕ), 0 ≤ C ∧ ∀ (Y : ArchimedeanUnipotentCoordinates K m) (g : ArchimedeanGL₃ K m), ‖f (ArchimedeanAntidiagonal K m * unipotentOfCoordinates₃ Y * g)‖ ≤ C * ArchimedeanWhittakerTheory.ht g ^ r * (1 + ‖Y‖) ^ (-M)
-
 theorem norm_aC_le (x : ArchimedeanGL₃ K N) (z : ArchimedeanColumn K N) : ‖aC x z‖ ≤ ‖rI x‖ * ‖z‖ := by
   have hx : 0 ≤ ‖rI x‖ * ‖z‖ := by positivity
   refine norm_prod_le_iff.2 ⟨?_, ?_⟩
@@ -521,7 +505,6 @@ theorem norm_le_norm_appendColumn_zero (z : ArchimedeanColumn K N) : ‖z‖ ≤
     rw [e]
     exact (norm_le_pi_norm _ _).trans ((norm_le_pi_norm _ w).trans (norm_snd_le _))
 
-theorem columnUnipotent_eq_appendColumn_zero (z : ArchimedeanColumn K N) : (uC z).1 = unipotentOfCoordinates₃ (archimedeanAppendColumnEquiv ((0 : ArchimedeanUnipotentCoordinates K N), z)) := rfl
 theorem continuous_archimedeanColumnUnipotent : Continuous fun z : ArchimedeanColumn K N => (uC z).1 := by
   have : (fun z : ArchimedeanColumn K N => (uC z).1) = fun z => unipotentOfCoordinates₃ (archimedeanAppendColumnEquiv ((0 : ArchimedeanUnipotentCoordinates K N), z)) := rfl
   rw [this]

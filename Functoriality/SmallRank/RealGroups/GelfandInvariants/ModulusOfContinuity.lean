@@ -500,64 +500,6 @@ theorem zC_mem_CoK (hr : Bool) (r : Bool) (k : ℕ) {e : CH π δ} (hK : e ∈ C
     rw [e3, map_sum]
     simp only [map_smul, Submodule.coe_sum, Submodule.coe_smul]
 end TwistedTraceFormula.CompactAveragingDensity
-namespace TwistedTraceFormula
-open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates RingValuedConvolution GelfandInvariantAction₂ BumpSmoothing NelsonBound CompactAveragingDensity
-theorem spQ : ∀ N, TwistedTraceFormula.SpQ (N := N) := fun N δ _ _ w μ hμ => by
-  have := gc_right μ
-  obtain ⟨C, C0, hC⟩ := grad w
-  set n : ℝ := ((Fintype.card (CochainIndex N δ) : ℕ) : ℝ) with hn
-  have n0 : 0 ≤ n := by positivity
-  set η : ℝ := 1 / 4 / (n + 1) / (C + 1) with hηd
-  have hη : 0 < η := by positivity
-  obtain ⟨U, hU, hnear⟩ := near_gen (S := SymmetricComplexGL N) η hη
-  obtain ⟨a, a1, a2, a3, a4⟩ := bump μ hU
-  have cs : HasCompactSupport fun x => (a x : ℂ) := a1.cs.comp_left (g := Complex.ofReal) rfl
-  obtain ⟨t, t1, t2⟩ := IsLocallySmooth.test a1.sm cs
-  have hsm : IsLocallySmoothRestriction (LL N) fun x => (a x : ℂ) := a1.sm
-  have hQ := T2_ker w hsm cs
-  have opQ : ∀ (π : UnitaryContinuousRep (GC N)) (c : CH π δ), c ∈ CoK w π → opF μ π (T2 w fun x => (a x : ℂ)) c = bc μ a1 c := fun π c hc =>
-    opF_T2_eq_of_op_eq w π μ hsm cs (a1.int μ) hc (fun r => rfl) (bc_mem_CoK w μ a1 a2 hc)
-  refine ⟨T2 w fun x => (a x : ℂ), 1 / 2, hQ, T2_star w a1.cont a1.sym, by norm_num, fun π R hR x hx => ⟨?_, fun g hg hs hxg => ?_⟩, fun hb r k => ?_⟩
-  · rw [opQ π x hx]; exact norm_bc_le μ a1 a3 x
-  · have key := near_abs (CoK w π) (LinearMap.range (TT w π (tY w π))) (isClosed_CoK w)
-      (fun d ⟨c, e⟩ => e ▸ TT_mem w (CZ_tY w π) c)
-      (fun v hv ho => hR.dn v hv fun c hc hs' => by
-        have e := TT_Y w π (⟨c, hc, hs' 0 (Nat.zero_le _)⟩ : DD w π)
-        simp only at e
-        rw [← e]
-        exact ho _ ⟨_, rfl⟩)
-      (A := TwistedTraceFormula.BumpSmoothing.opA π μ hQ) hR.sa hR.perp (ε := 1 / 4) (r₀ := 1 / 2) (by norm_num) (by norm_num) ?_ hg hs hxg
-    · rw [TwistedTraceFormula.BumpSmoothing.opA_eq_opF] at key
-      refine key.trans_eq (by ring)
-    · rintro d ⟨c, rfl⟩
-      have e : R (TT w π (tY w π) c) = c.1 := by
-        rw [TT_Y]; exact hR.res c.1 c.2.1 fun j _ => (Yop_iterate_mem_DD w π c j).2
-      rw [e, TwistedTraceFormula.BumpSmoothing.opA_eq_opF, opQ π c.1 c.2.1]
-      set T := ‖TT w π (tY w π) c‖ with hT
-      have T0 : 0 ≤ T := norm_nonneg _
-      have := norm_sub_bc_le μ a1 a3 c.1 (D := η * (C * T)) (by positivity) fun p y hy =>
-        (hnear y (a4 y hy) π (c.1 p) (c.2.2 p)).trans (mul_le_mul_of_nonneg_left (hC π c p) hη.le)
-      refine this.trans ?_
-      have e2 : (n + 1) * (η * (C * T)) = 1 / 4 * (C / (C + 1)) * T := by
-        rw [hηd]; field_simp
-      rw [e2]
-      have e3 : C / (C + 1) ≤ 1 := (div_le_one (by positivity)).2 (by linarith)
-      exact mul_le_mul_of_nonneg_right (by linarith) T0
-  · have ht : IsMatrixTestFunction (gT hb r k t) := isMatrixTestFunction_gT hb r k t1
-    have hsz : IsLocallySmoothRestriction (LL N) fun x : GC N => gT hb r k t ((LL N).r x) := fun x => ⟨_, ht.1, .of_forall fun _ => rfl⟩
-    have hiz : Integrable (fun x : GC N => gT hb r k t ((LL N).r x)) μ := ht.cont.integrable_of_hasCompactSupport ht.2
-    refine ⟨T2 w fun x => gT hb r k t ((LL N).r x), T2_ker w hsz ht.2, fun π x hx => ?_⟩
-    rw [opQ π x hx]
-    refine opF_T2_eq_of_op_eq w π μ hsz ht.2 hiz hx (fun q => ?_) (zC_mem_CoK w hb r k (bc_mem_CoK w μ a1 a2 hx) (bc_mem_smD μ a1 x))
-    have e : a1.op μ π (x q) = testFunctionAction π μ t (x q) := by
-      show ∫ y, (a y : ℂ) • π.ρ y (x q) ∂μ = ∫ y, t ((LL N).r y) • π.ρ y (x q) ∂μ
-      exact integral_congr_ae (.of_forall fun y => by
-        have : (a y : ℂ) = t ((LL N).r y) := congrFun t2 y
-        beta_reduce
-        rw [this])
-    show testFunctionAction π μ (gT hb r k t) (x q) = gelfandInvariant₂ (DLp π) hb r k (a1.op μ π (x q))
-    rw [e, gelfandInvariant_oT π μ hb r k t1]
-end TwistedTraceFormula
 end
 end
 section

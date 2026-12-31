@@ -50,7 +50,6 @@ theorem UpperUni.mul {ν μ : Matrix (Fin n) (Fin n) F} (h : UpperUni ν) (h' : 
   · rw [h'.2 j i l, mul_zero]
 def unitriangularGL {ν : Matrix (Fin n) (Fin n) F} (h : UpperUni ν) : GL (Fin n) F :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero ν (by rw [h.det]; exact one_ne_zero)
-theorem unitriangularGL_val {ν : Matrix (Fin n) (Fin n) F} (h : UpperUni ν) : (unitriangularGL h).val = ν := rfl
 theorem UpperUni.inv {ν : GL (Fin n) F} (h : UpperUni ν.val) : UpperUni (ν⁻¹).val := by
   have hi : Invertible ν.val := ν.invertible
   have ht : ∀ i j, j < i → (ν⁻¹).val i j = 0 := by

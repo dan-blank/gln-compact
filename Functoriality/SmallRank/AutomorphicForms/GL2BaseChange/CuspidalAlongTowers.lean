@@ -29,7 +29,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.PrincipalSeriesReducti
 import Functoriality.SmallRank.Assembly.SolubleTransfers.ArtinAndTensorProducts
 import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.SplitAndUnramifiedPlaces
 import Functoriality.SmallRank.NumberFields.Towers.CMFields
-import Functoriality.SmallRank.Statements.BaseChange.GL2FiniteExtensions
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SatakeForm
 import Functoriality.SmallRank.Assembly.SolubleTransfers.StatementComparison
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Temperedness
@@ -619,8 +618,6 @@ theorem GL2BaseChangeComposition.baseChangeFamilyExists_of_dichotomy (f : Prescr
   · obtain ⟨A', u', r', e', i'⟩ := characterBaseChange_holds k (L ⊔ k) le_sup_right A uA r1
     exact ⟨A', ramifiedPrimeCyclicTower_mono sZ tw, sp, isBaseChangeExactAbove_sup h h' iA u' (r'.trans iA.2.1) (fun _ => True) (fun _ _ => trivial)
       (fun w _ s => e' w s) i'⟩
-theorem GL2BaseChangeComposition.baseChange_totallyComplex_of_patching (p : TotallyComplexPatching₂) (f : BaseChangeFamilyExists) : BaseChangeTotallyComplex := fun F L _ _ h π tr rk un tc =>
-  p F L h π tr rk un tc (f F L h π tr rk un)
 end CyclicBaseChange.E
 end
 end
@@ -685,34 +682,6 @@ theorem ramifiedPrimeCyclicTower_trans {Z F k k'} (t : RamifiedPrimeCyclicTower 
   | refl => exact t
   | step k' k'' d s σ η C _ hd r ih => exact .step _ _ _ d s σ η C ih hd r
 
-theorem tr {Z F k} (L : Fld) [NumberField L] (h : F ≤ L) (u : ∀ p ∉ Z, UnrIn (rationals_le L) p) (t : RamifiedPrimeCyclicTower Z F k) :
-    RamifiedPrimeCyclicTower Z L (L ⊔ k) ∧ L.relfinrank (L ⊔ k) = F.relfinrank k := by
-  induction t with
-  | refl => rw [sup_eq_left.2 h]; exact ⟨.refl _, by simp⟩
-  | step k' k'' d s σ η C t hd r ih =>
-    obtain ⟨p, hp, r⟩ := r
-    obtain ⟨P, hP, rfl⟩ := ex_pt p
-    rw [under_place_of_prime_eq] at hp
-    haveI := hP
-    haveI : NumberField (L ⊔ k' : Fld) := { to_finiteDimensional := inferInstance }
-    haveI : NumberField (L ⊔ k'' : Fld) := { to_finiteDimensional := inferInstance }
-    have I : Ine P ⊓ Gal k' ≤ Gal (L ⊔ k') := fun g hg =>
-      mem_Gal_sup.2 ⟨BaseChangeAndInduction.Q.inertia_inf_le_of_unramifiedIn (rationals_le L) (u _ hp) rfl ⟨hg.1, SolubleTowers.ImaginaryQuadraticFields.gal_q0 g⟩, hg.2⟩
-    have e : L ⊔ k'' = (L ⊔ k') ⊔ k'' := by rw [sup_assoc, sup_eq_right.2 C.le]
-    rcases SolubleTowers.cmp k' k'' d s σ η C hd (L ⊔ k') (L ⊔ k'') le_sup_right e with c | ⟨t', τ, -, D⟩
-    · exact (r ((unr_iff C hd _).2 ((CMBaseChange.unramifiedIn_iff_inertia_inf_le (AutomorphicTensorProduct.galOver_of_cyc C) C.le P hP _ rfl).2 (I.trans (Gal_anti c))))).elim
-    refine ⟨.step _ _ _ d t' τ _ D ih.1 hd ⟨(PolarisedDeformation.pt _ P hP).v, by rwa [under_place_of_prime_eq], not_unramified_heckeCharCompNorm _ η P hP I r⟩, ?_⟩
-    rw [← IntermediateField.relfinrank_mul_relfinrank le_sup_left D.le, ih.2, AutomorphicTensorProduct.relfinrank_cyc D hd,
-      ← IntermediateField.relfinrank_mul_relfinrank (le_of_ramifiedPrimeCyclicTower t) C.le, AutomorphicTensorProduct.relfinrank_cyc C hd]
-
-theorem towerTranslation_holds : TowerTranslation := by
-  intro F k L _ _ _ h Z u t
-  haveI i : NumberField (L ⊔ k : Fld) := { to_finiteDimensional := inferInstance }
-  refine ⟨le_of_ramifiedPrimeCyclicTower t, i, (tr L h u t).1, twN t, fun w hw => ?_, fun M _ l u' => ?_⟩
-  · rw [BaseChangeAndInduction.Q.splitIn_iff] at hw ⊢
-    intro P hP e g hg
-    exact mem_Gal_sup.2 ⟨hg.2, hw P hP (AutomorphicTensorProduct.under_eq_placeUnder_of_under e) ⟨hg.1, Gal_anti h hg.2⟩⟩
-  · rw [(tr M (h.trans l) u' t).2, (tr L h u t).2]
 end CyclicBaseChange.E.PrescribedDecompositionChoice
 end
 end
@@ -945,7 +914,6 @@ end
 section
 namespace CyclicBaseChange.E
 theorem fld : PrescribedDecompositionFields := PrescribedDecompositionChoice.fld
-theorem towerTranslation_proof : TowerTranslation := PrescribedDecompositionChoice.towerTranslation_holds
 end CyclicBaseChange.E
 end
 section
@@ -1060,31 +1028,6 @@ theorem lc (I : In) (S : SupercuspidalCorrespondenceExists) (π : CF k) (r : π.
     · obtain ⟨χ, kχ, nχ, q⟩ := unitarySupport_of_satake_norm_one I.glob π.2 s (e2 ▸ ((t2 s).1 t).2) (ch (nu _ (z + 1 / 2))) (by rw [e]; simp)
       have := TensorLocalData.re_eq_of_hasCentralExponent_character (q ▸ (hasCentralExponent_char_zero_iff kχ).2 nχ : Ex (ch (nu (ptV k v) (z + 1 / 2))) 0)
       simp [a] at this
-theorem exists_dual_datum_of_inputs (I : In) : DualDatumExists := fun k _ D => by
-  have iv : ∀ (l : ℤ) (t : ℝ) (x : ℂˣ), (chC l (t * Complex.I) x)⁻¹ = chC (-l) (((-t : ℝ) : ℂ) * Complex.I) x := fun l t x =>
-    inv_eq_of_mul_eq_one_right (by rw [Loc.chC_mul _ _ _ _ x.ne_zero]; simp [chC])
-  have e : ({cf D.π.f.dual D.π.2} : Isob k) = dualI {D.π} := by simp [dualI]
-  refine ⟨{ π := cf D.π.f.dual D.π.2, two := D.two, uni := D.uni.dual, C := D.C.dual, Sig := D.Sig, sph := fun v hv => ?_, st := fun v hv => ?_, l := fun i w => -D.l i.rev w, t := fun i w => -D.t i.rev w, par := fun w => ?_, arch := fun x => ?_ }, rfl, rfl, e⟩
-  · obtain ⟨s, t⟩ := D.sph v hv
-    obtain ⟨a, b⟩ := AutomorphicTensorProduct.sat_dual I.glob I.exp D.π.2 D.uni (s _ (Multiset.mem_singleton_self _))
-    refine ⟨fun ρ m => by rw [Multiset.mem_singleton.1 m]; exact a, ?_⟩
-    simp only [satI, Multiset.singleton_bind] at t ⊢
-    refine b.trans ?_
-    rw [t, Multiset.pair_comm]
-    simp [UnitaryIdeleCharacterPair.dual]
-  · obtain ⟨a, z, z0, b, c⟩ := D.st v hv
-    refine ⟨by simp [UnitaryIdeleCharacterPair.dual, a], -z, by simp [z0], ?_, ?_⟩
-    · rw [Complex.cpow_neg, b]
-      simp [UnitaryIdeleCharacterPair.dual, a]
-    · rw [e, pg.isobaricSupport_dual I, c, Multiset.pair_comm]
-      simp only [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, classDual_character, ← nu_neg]
-      congr 4 <;> ring
-  · refine (((LocalCoefficients.locInf k _ D.π.f).2 w).2.1).trans ?_
-    rw [D.par w, Multiset.pair_comm]
-    simp
-  · obtain ⟨a, b⟩ := D.arch x
-    simp only [UnitaryIdeleCharacterPair.dual, MonoidHom.inv_apply, Units.val_inv_eq_inv_val, a, b, ← Finset.prod_inv_distrib, iv]
-    exact ⟨rfl, rfl⟩
 end CyclicBaseChange.E.UnramifiedSupportDatum
 end
 end
@@ -1243,123 +1186,8 @@ theorem dat : BaseChangeDichotomy := fun F L _ _ h π tr r un => by
   refine ⟨m, (BaseChangeAndInduction.Q.splitIn_iff _ v).2 fun P hP o g hg => ?_⟩
   rw [show Gal (L ⊔ k) = Gal L ⊓ Gal k from IntermediateField.fixingSubgroup_sup]
   exact ⟨gL (dec v m P hP o hg), hg.2⟩
-theorem dualDatumExists_holds₂ : DualDatumExists := exists_dual_datum_of_inputs Top.inn
 end CyclicBaseChange.E
 end
-end
-section
-open NumberField IsDedekindDomain
-open scoped Classical
-set_option linter.unusedVariables false
-noncomputable section
-namespace CyclicBaseChange
-namespace BaseChangeModelTransport
-open RamanujanSelberg RamanujanSelberg.RamificationInertiaTransport
-open CharactersWithLocalConditions (Fld)
-
-theorem conjugate_place_under_maximalRealSubfield {f : Fld} {F : Type} [NumberField f] [Field F] [NumberField F] [IsCMField f] [IsCMField F] (s : f ≃+* F)
-    (pl : Pl F ≃ Pl f) (hpl : ∀ v, (pl v).asIdeal = v.asIdeal.comap (oi s : 𝓞 f →+* 𝓞 F)) (u : Pl F) :
-    (pl.symm (AutomorphicTensorProduct.cv (pl u))).under (𝓞 (maximalRealSubfield F)) = u.under (𝓞 (maximalRealSubfield F)) := by
-  apply HeightOneSpectrum.ext
-  rw [HeightOneSpectrum.under_asIdeal, HeightOneSpectrum.under_asIdeal]
-  ext y
-  show algebraMap (𝓞 (maximalRealSubfield F)) (𝓞 F) y ∈ (pl.symm (AutomorphicTensorProduct.cv (pl u))).asIdeal ↔
-    algebraMap (𝓞 (maximalRealSubfield F)) (𝓞 F) y ∈ u.asIdeal
-  set Y : 𝓞 F := algebraMap (𝓞 (maximalRealSubfield F)) (𝓞 F) y with hY
-  set X := pl.symm (AutomorphicTensorProduct.cv (pl u)) with hX
-  have h1 : (AutomorphicTensorProduct.cv (pl u)).asIdeal = X.asIdeal.comap (oi s : 𝓞 f →+* 𝓞 F) := by
-    rw [← hpl X, hX, Equiv.apply_symm_apply]
-  have hc : ((oi s) ((RingOfIntegers.mapRingHom (IsCMField.complexConj f).toRingEquiv.toRingHom) ((oi s).symm Y))) = Y := by
-    apply RingOfIntegers.ext
-    obtain ⟨φ⟩ : Nonempty (F →+* ℂ) := inferInstance
-    apply φ.injective
-    have hYc : (IsCMField.complexConj F) (Y : F) = Y := IsCMField.complexConj_apply_eq_self F (y : maximalRealSubfield F)
-    have e1 := IsCMField.complexEmbedding_complexConj f (φ.comp (s : f →+* F)) (s.symm (Y : F))
-    have e2 := IsCMField.complexEmbedding_complexConj F φ (Y : F)
-    rw [hYc] at e2
-    show φ (s ((IsCMField.complexConj f) (s.symm (Y : F)))) = φ (Y : F)
-    have e3 : φ (s ((IsCMField.complexConj f) (s.symm (Y : F)))) = (starRingEnd ℂ) (φ (s (s.symm (Y : F)))) := e1
-    rw [e3, RingEquiv.apply_symm_apply]
-    exact e2.symm
-  have h2 : Y ∈ X.asIdeal ↔ (oi s).symm Y ∈ (AutomorphicTensorProduct.cv (pl u)).asIdeal := by
-    rw [h1]
-    show Y ∈ X.asIdeal ↔ (oi s) ((oi s).symm Y) ∈ X.asIdeal
-    rw [RingEquiv.apply_symm_apply]
-  rw [h2, AutomorphicTensorProduct.cv, AutomorphicTensorProduct.mem_below, hpl u, Ideal.mem_comap]
-  show (oi s) _ ∈ _ ↔ _
-  rw [hc]
-
-open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
-
-theorem rank_map_eq_of_rank_preserving {k K : Type} [Field k] [NumberField k] [Field K] [NumberField K] (T : UC k → UC K)
-    (hT : ∀ ρ, (T ρ).1.1 = ρ.1.1) (S : IsobaricMultiset k) : rkS (tS T S) = rkS S := by
-  simp only [rkS, tS, Multiset.map_map, Function.comp_def, hT]
-
-theorem main (dn : DnF) (up : Up) (ups : IsobaricSumRealization) (hT : Tr) (m : SolubleTowers.ModelsInAlgClosure) (hP : SolubleTowers.PlaceDictionary₃) (h : E.BaseChangeGL2₂) : BaseChangeGL2FiniteExtension := by
-  intro F K _ _ _ _ _ hF f hn
-  obtain ⟨f₀, k₀, _, _, _, s, σ, hle, hi, hc, -, -, -, -⟩ := m F K
-  obtain ⟨plF, hplF, fwF, -⟩ := SatakeCuspidalBaseChange.tr3 hT s
-  obtain ⟨plK, hplK, -, bwK⟩ := SatakeCuspidalBaseChange.tr3 hT σ
-  obtain ⟨π, n1, hs, hI, -, -⟩ := dn F f
-  obtain ⟨π₀, e1, dπ⟩ := fwF π
-  have tr0 : TotallyRealFunctoriality.IsTotallyRealOrCM₂ f₀ := hF.imp (fun t => by have := t; exact .ofRingEquiv s.symm) (fun t => by have := t; exact GT.Tr.cm_of s)
-  obtain ⟨A, uA, rA, sA, iA⟩ := h f₀ k₀ hle (TotallyRealFunctoriality.ofUnitaryCusp π₀) tr0 (e1.trans (n1.trans hn)) π₀.2.2
-  obtain ⟨Pu, Pi, -, -, -⟩ := hP f₀ k₀ hle hi
-  obtain ⟨-, -, -, -, PS⟩ := hP k₀ k₀ le_rfl fun x => rfl
-  obtain ⟨S₀, rS, hU, hS⟩ := PS A
-  obtain ⟨uS, iS⟩ := hU uA
-  choose T hTr hTK using bwK
-  obtain ⟨S', r', u', sS, iS'⟩ := ups up K (tS T S₀)
-  refine ⟨S', r'.trans ((rank_map_eq_of_rank_preserving T hTr S₀).trans (rS.trans rA)), u' (isUnitaryIsobaric_transport T uS), fun w a ha hx => ?_, fun τ l hl => ?_⟩
-  · obtain ⟨p, ea⟩ := hs _ _ ha
-    have hw := Pu (plK w)
-    have hu : AutomorphicTensorProduct.und hle (plK w) = plF (w.under (𝓞 F)) := hw.1.trans (under_placeTransport s σ hc plF plK hplF hplK w)
-    have hG : E.IsUnramifiedAtConjugates (TotallyRealFunctoriality.ofUnitaryCusp π₀) (AutomorphicTensorProduct.und hle (plK w)) := by
-      rw [hu]
-      refine ⟨?_, fun {_} => ?_⟩
-      · intro ρ hρ
-        rw [Multiset.mem_singleton] at hρ
-        subst hρ
-        exact (dπ.hsph _).2 p
-      · have cF : IsCMField F := by
-          rcases hF with t | t
-          · have t0 : IsTotallyReal f₀ := .ofRingEquiv s.symm
-            exact absurd (IsTotallyReal.isReal (Classical.arbitrary (InfinitePlace f₀)))
-              (InfinitePlace.not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex _))
-          · exact t
-        obtain ⟨b, hb⟩ := hx (plF.symm (AutomorphicTensorProduct.cv (plF (w.under (𝓞 F))))) (conjugate_place_under_maximalRealSubfield s plF hplF _)
-        have := (dπ.hsph _).2 (hs _ _ hb).1
-        rw [Equiv.apply_symm_apply] at this
-        intro ρ hρ
-        rw [Multiset.mem_singleton] at hρ
-        subst hρ
-        exact this
-    obtain ⟨g1, g2⟩ := sA _ hG
-    have h3 := hasIsobaricSatake_transport σ plK hplK T hTK (hS _ g1)
-    have e : AutomorphicTensorProduct.satI A (plK w) = a.map (· ^ w.asIdeal.inertiaDeg (𝓞 F)) := by
-      have hf : AutomorphicTensorProduct.fd hle (plK w) = w.asIdeal.inertiaDeg (𝓞 F) := by
-        rw [hw.2, hplK]; exact f_eq s σ hc w
-      have e2 : AutomorphicTensorProduct.satI {TotallyRealFunctoriality.ofUnitaryCusp π₀} (plF (w.under (𝓞 F))) = sat π₀ (plF (w.under (𝓞 F))) := by
-        simp [AutomorphicTensorProduct.satI]; rfl
-      rw [g2, hu, hf, e2, dπ.hsat _ p, ea]
-    rw [e] at h3
-    exact sS _ _ h3
-  · have e := iS' τ
-    rw [isobaricInfChar_transport σ plK T hTK, iS, iA, Pi, comp_alg s σ hc] at e
-    have e3 : BaseChangeAndInduction.isobaricInfinitesimalCharacter {TotallyRealFunctoriality.ofUnitaryCusp π₀} ((τ.comp (algebraMap F K)).comp (s : f₀ →+* F)) =
-        inf π₀ ((τ.comp (algebraMap F K)).comp (s : f₀ →+* F)) := by
-      simp [BaseChangeAndInduction.isobaricInfinitesimalCharacter]; rfl
-    rw [e3, dπ.hinf, hI _ _ hl] at e
-    exact e
-end BaseChangeModelTransport
-end CyclicBaseChange
-end
-end
-section
-namespace CyclicBaseChange
-theorem baseChange2_of (h : CyclicBaseChange.E.BaseChangeGL2₂) : CyclicBaseChange.BaseChangeGL2FiniteExtension :=
-  BaseChangeModelTransport.main RamanujanSelberg.dnF RamanujanSelberg.up RamanujanSelberg.upS' RamanujanSelberg.tr (SolubleTowers.modelsInAlgClosure_of_towers SolubleTowers.twF) (SolubleTowers.plD SolubleTowers.M.I) h
-end CyclicBaseChange
 end
 section
 open NumberField
@@ -1380,60 +1208,6 @@ namespace CyclicBaseChange.E.GL2BaseChangeComposition
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
 open UnitaryConverseTheorem.SolubleBaseChangeInduction (Q0 rationals_le)
-section q
-variable {K : Type} [Field K] [NumberField K] {n : ℕ}
-theorem restriction_tensor (X : Multiset (SymmetricPowerDeduction.RI × ℝ)) (e : Bool) :
-    restrictRealParameterToComplex (SymmetricPowerDeduction.Loc.tenP (l := WeilDeligneTheory.locR) X {(.inl (e, 0), 0)}) = restrictRealParameterToComplex X := by
-  unfold SymmetricPowerDeduction.Loc.tenP restrictRealParameterToComplex
-  rw [Multiset.bind_assoc]
-  refine Multiset.bind_congr fun a _ => ?_
-  rcases a with ⟨⟨b, t⟩ | ⟨b, t⟩, x⟩ <;> simp [WeilDeligneTheory.locR, SymmetricPowerDeduction.RI.realWeilTensorDecomposition]
-theorem re_q (χ : Hecke K) (q : ∀ a, χ.χ a ^ 2 = 1) (w) :
-    ∃ e : Bool, ∀ y : ℝˣ, (χ.χ (adelicDet (jR w (Matrix.GeneralLinearGroup.scalar (Fin 1) y))) : ℂ) =
-      chR e.toNat (((0 : ℝ) : ℂ) + ((0 : ℝ) : ℂ) * Complex.I) y := by
-  have sq : ∀ y, χ.re w y ^ 2 = 1 := fun y => q _
-  have pos : ∀ y : ℝˣ, 0 < (y : ℝ) → χ.re w y = 1 := fun y hy => by
-    let z : ℝˣ := Units.mk0 (Real.sqrt y) (Real.sqrt_pos.2 hy).ne'
-    have e : y = z ^ 2 := Units.ext (by simp [z, Real.sq_sqrt hy.le])
-    rw [e, map_pow]; exact sq z
-  have m1 : ((χ.re w (-1) : ℂˣ) : ℂ) = 1 ∨ ((χ.re w (-1) : ℂˣ) : ℂ) = -1 :=
-    mul_self_eq_one_iff.1 (by have := congrArg Units.val (sq (-1)); simpa [pow_two] using this)
-  refine ⟨decide (((χ.re w (-1) : ℂˣ) : ℂ) = -1), fun y => ?_⟩
-  rw [hecke_det_realInclusion]
-  have z0 : ((0 : ℝ) : ℂ) + ((0 : ℝ) : ℂ) * Complex.I = 0 := by simp
-  rw [z0]
-  rcases lt_or_gt_of_ne y.ne_zero with hy | hy
-  · have e : χ.re w y = χ.re w (-1) * χ.re w (-y) := by rw [← map_mul]; simp
-    have p := pos (-y) (by simpa using hy)
-    rw [e, p, mul_one]
-    have sg : SignType.sign (y : ℝ) = -1 := sign_neg hy
-    simp only [chR, Complex.cpow_zero, mul_one, sg]
-    have n1 : ¬ ((1 : ℂ) = -1) := by norm_num
-    rcases m1 with c | c
-    · rw [c]; simp [n1]
-    · rw [c]; simp
-  · rw [pos y hy]
-    simp [chR, sign_pos hy]
-theorem inf_q (π : Cusp K (Fin n)) (χ : Hecke K) (q : ∀ a, χ.χ a ^ 2 = 1) (φ : K →+* ℂ) : (π.tw χ).inf φ = π.inf φ := by
-  have hC : ∀ w, (π.tw χ).parC w = π.parC w := fun w => by
-    have c1 : ∀ y : ℂˣ, χ.co w y = 1 := fun y => by
-      obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq (y : ℂ) (n := 2) two_pos
-      have z0 : z ≠ 0 := fun c => y.ne_zero (by rw [← hz, c]; simp)
-      have e : y = (Units.mk0 z z0) ^ 2 := Units.ext (by simp [hz])
-      rw [e, map_pow]; exact q _
-    rw [((LocalHarmonicAnalysis.locAll.2.1 K n π).2 w).2.2.1 χ 0 0 fun y => by
-      rw [hecke_det_complexInclusion, c1]; simp [chC]]
-    simp
-  have hR : ∀ w, restrictRealParameterToComplex ((π.tw χ).parR w) = restrictRealParameterToComplex (π.parR w) := fun w => by
-    obtain ⟨e, he⟩ := re_q χ q w
-    rw [((LocalHarmonicAnalysis.locAll.2.1 K n π).1 w).2.2.2.1 χ e 0 0 he]
-    exact restriction_tensor _ e
-  unfold Cusp.inf
-  split_ifs
-  · rw [hR]
-  · rw [hC]
-  · rw [hC]
-end q
 theorem card_over {k K : Fld} [NumberField k] [NumberField K] (h : k ≤ K) (τ : k →+* ℂ) :
     (Finset.univ.filter fun τ' : K →+* ℂ => τ'.comp (incl h) = τ).card = k.relfinrank K := by
   letI : Algebra k K := (incl h).toAlgebra
@@ -1541,41 +1315,6 @@ theorem key (b : BaseChangeTotallyComplex) {π : CF F} (tr : TotallyRealFunctori
         isobaricInfinitesimalCharacter A₁ φ' = isobaricInfinitesimalCharacter {π} (φ.comp (incl h)) := fun φ' m => by
       rw [iA, ← (Finset.mem_filter.1 m).2]; rfl
     rw [Finset.sum_congr rfl e, Finset.sum_const, card_over, AutomorphicTensorProduct.relfinrank_cyc D Nat.prime_two, two_nsmul]
-theorem half_cancel' {s t : Multiset ℂ} (e : s + s = t + t) : s = t := SolubleTowers.Tc.half_cancel e
-theorem rank_tw (χ : Hecke L) (U : Isob L) : rank (twI χ U) = rank U := by
-  simp [rank, twI, Multiset.map_map]
-theorem baseChangeGL2_of_totallyComplex (b : BaseChangeTotallyComplex) : BaseChangeGL2₂ := by
-  intro F L _ _ h π tr rk un
-  obtain ⟨U, hU⟩ := TotallyRealFunctoriality.half BaseChangeAndInduction.Main.glob (AutomorphicTensorProduct.strongMultiplicityOneNonunitary_holds SolubleTowers.M.I) L (tv h π) (DoubledSumLocalBehaviour h π)
-    (fun B B' X s H => ⟨H.1, H.2.1, fun w m g => H.2.2.1 w (s m) g, H.2.2.2⟩) (key b tr rk un h)
-  obtain ⟨χ₀, -, d₀, p₀⟩ := hU ∅
-  have uU : AutomorphicTensorProduct.Unit U := fun π m => p₀.1 π (Multiset.mem_add.2 (.inl m))
-  have rU : rank U = 2 := by
-    have := p₀.2.1
-    simp only [rank, Multiset.map_add, Multiset.sum_add] at this
-    have e := rank_tw χ₀ U
-    simp only [rank] at e ⊢
-    omega
-  refine ⟨U, uU, rU, fun w g => ?_, fun φ => ?_⟩
-  · obtain ⟨χ, tv', -, pU⟩ := hU {w}
-    obtain ⟨s, e⟩ := pU.2.2.1 w (Finset.mem_singleton_self w) g
-    have sU := (SolubleTowers.Tc.sph_add.1 s).1
-    have sT := (SolubleTowers.Tc.sph_add.1 s).2
-    have t : satI (twI χ U) w = satI U w := by
-      have := SolubleTowers.Tc.satake_isobaric_map (fun π => cf (π.f.tw χ) π.2) (· * (χ.loc w (SymplecticTransfer.unif w) : ℂ)) U w fun π m =>
-        BaseChangeAndInduction.SupportCharacterSeparation.sat_tw BaseChangeAndInduction.Main.glob π.f π.2 χ (sU π m) (sT _ (Multiset.mem_map_of_mem _ m))
-      refine this.trans ?_
-      have e1 : χ.loc w = 1 := tv' w (Finset.mem_singleton_self w)
-      rw [e1]; simp
-    rw [TotallyRealFunctoriality.satakeOfIsobaric_add, t] at e
-    exact ⟨sU, SolubleTowers.Tc.half_cancel e⟩
-  · have e := p₀.2.2.2 φ
-    have t : isobaricInfinitesimalCharacter (twI χ₀ U) φ = isobaricInfinitesimalCharacter U φ := by
-      simp only [isobaricInfinitesimalCharacter, twI, Multiset.bind_map]
-      exact Multiset.bind_congr fun a _ => inf_q a.f χ₀ d₀.1 φ
-    have a : isobaricInfinitesimalCharacter (U + twI χ₀ U) φ = isobaricInfinitesimalCharacter U φ + isobaricInfinitesimalCharacter (twI χ₀ U) φ := Multiset.add_bind _ _ _
-    rw [a, t] at e
-    exact SolubleTowers.Tc.half_cancel e
 end CyclicBaseChange.E.GL2BaseChangeComposition
 end
 end
@@ -1583,13 +1322,5 @@ section
 namespace CyclicBaseChange.E
 theorem chr : CharacterBaseChange₂ := GL2BaseChangeComposition.characterBaseChange_holds
 theorem fam (f : PrescribedDecompositionFields) (t : TowerTranslation) (d : BaseChangeDichotomy) (c : BaseChangeToSplittingField) : BaseChangeFamilyExists := GL2BaseChangeComposition.baseChangeFamilyExists_of_dichotomy f t d c
-theorem bcc (p : TotallyComplexPatching₂) (f : BaseChangeFamilyExists) : BaseChangeTotallyComplex := GL2BaseChangeComposition.baseChange_totallyComplex_of_patching p f
-theorem baseChangeInput (b : BaseChangeTotallyComplex) : BaseChangeGL2₂ := GL2BaseChangeComposition.baseChangeGL2_of_totallyComplex b
 end CyclicBaseChange.E
-end
-section
-namespace CyclicBaseChange
-open E
-theorem baseChange2_core (c : BaseChangeToSplittingField) : BaseChangeGL2FiniteExtension := baseChange2_of (baseChangeInput (bcc (patch towerTranslation_proof) (fam fld towerTranslation_proof dat c)))
-end CyclicBaseChange
 end

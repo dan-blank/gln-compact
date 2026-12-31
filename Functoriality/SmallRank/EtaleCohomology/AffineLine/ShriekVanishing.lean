@@ -1511,7 +1511,6 @@ theorem cpt_comp_f {a b c : schemeComplexPair Λ} (x : a ⟶ b) (y : b ⟶ c) : 
 theorem ce_f {f : X ⟶ Y} {n : ℤ} {K : D Λ X} {L : D Λ Y} (φ : DerivedArrowOver f n K L) : φ.ce.f = f := rfl
 
 theorem cpt_fn_mul (p : X ⟶ Y) (a b : Γ(Y, ⊤)) : fn p (a * b) = fn p a * fn p b := map_mul p.appTop.hom a b
-theorem cpt_fn_add (p : X ⟶ Y) (a b : Γ(Y, ⊤)) : fn p (a + b) = fn p a + fn p b := map_add p.appTop.hom a b
 theorem cpt_fn_id (a : Γ(Y, ⊤)) : fn (𝟙 Y) a = a := by simp [fn]
 theorem fn_cn {κ : Type} [Field κ] (p : X ⟶ Y) (f : Y ⟶ Sp κ) (a : κ) {g : X ⟶ Sp κ} (h : p ≫ f = g) :
     fn p (cn f a) = cn g a := by subst h; rfl

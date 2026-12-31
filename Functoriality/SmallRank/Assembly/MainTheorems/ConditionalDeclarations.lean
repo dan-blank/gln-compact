@@ -33,16 +33,6 @@ theorem _root_.ModusPonensForm.ConditionalTransfers.mainCoh (hG : UnitarySimilit
 end GT
 end
 section
-namespace GT
-theorem _root_.ModusPonensForm.ConditionalTransfers.allRankTwoTempered_holds (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) {K : Type} [Field K] [NumberField K] (t : NumberField.IsTotallyReal K ∨ NumberField.IsCMField K) : AllRankTwoTempered K :=
-  allRankTwoTempered_of_supercuspidalCorrespondence (ModusPonensForm.ConditionalTransfers.smfCoh hG) (ModusPonensForm.ConditionalTransfers.supercuspidalCorrespondence_exists hG) (ModusPonensForm.ConditionalTransfers.H.c3twoCoh hG) t
-theorem _root_.ModusPonensForm.ConditionalTransfers.mainMod (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : MainMod := fun K _ _ t =>
-  have e := endM decM convM bump smoothingInheritsProperties_holds isoM K
-  have h := (ModusPonensForm.ConditionalTransfers.allRankTwoTempered_holds hG) t
-  ⟨(e.1 (ramA h)).1, (e.1 (ramA h)).2, e.2.1 (selbergRealAdelic_of_tempered h), e.2.2 (selbergComplexAdelic_of_tempered h)⟩
-end GT
-end
-section
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Matrix
 namespace ArtinSatoTate
@@ -100,99 +90,6 @@ theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.intL (hG : UnitarySimilitud
   have r : (fun v => ((P v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)))⁻¹) =
       fun v => (ParameterLFactorInv ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters ⟨⟨n, c⟩, hn, hu⟩).fin v) s)⁻¹ := funext fun v => by rw [Pe]; rfl
   exact r ▸ ha
-end ArtinSatoTate
-end
-section
-namespace ArtinSatoTate
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.artin (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Artin := artin_of transp (up (indep profiniteHilbertTheory_holds) (infl profiniteHilbertTheory_holds) sanFrob) fun k _ _ =>
-  artinQ (ModusPonensForm.main_theorem_of_hypothesis hG).c5 (ModusPonensForm.ArtinDedekindSatoTate.intL hG) (contragredientHypotheses_of_openKer openKer) frobeniusContragredientCompat₂ (nonTriv openKer (indep profiniteHilbertTheory_holds)) openKer roots hol (indep profiniteHilbertTheory_holds) k
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.dedekind (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Dedekind :=
-  dedekind_of (noInv (ModusPonensForm.ArtinDedekindSatoTate.artin hG) form openKer) galoisClosureStatement_holds (dedekindZetaEqInducedL_of_permDet permDet (permAr profiniteHilbertTheory_holds) eulerZ) form eulerZ sanFrob
-end ArtinSatoTate
-end
-section
-open NumberField Filter
-open scoped Classical
-namespace ArtinSatoTate
-open CharactersWithLocalConditions WeilDeligneTheory AutomorphicRepresentationsGL
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.rankTwoTensorTransfer_holds₂ (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : RankTwoTensorTransfer := by
-  intro F _ tF A π h2
-  have O : TotallyRealFunctoriality.FunctorialityClauseHypotheses := (ModusPonensForm.LL.LocalLanglandsConsequences.op hG).op4.op3.op2
-  obtain ⟨B, -, sp, -⟩ := (ModusPonensForm.LL.LocalLanglandsConsequences.tensor hG).1 F {TotallyRealFunctoriality.ofUnitaryCusp π} {TotallyRealFunctoriality.ofUnitaryCusp A} (TotallyRealFunctoriality.unitary_singleton_unitaryCusp π) (TotallyRealFunctoriality.unitary_singleton_unitaryCusp A)
-  have w : AutomorphicTensorProduct.IsWeakTensorProduct₂ {TotallyRealFunctoriality.ofUnitaryCusp π} {TotallyRealFunctoriality.ofUnitaryCusp A} B :=
-    ((PolarisedDeformation.mm2.sph_ae' _).and (PolarisedDeformation.mm2.sph_ae' _)).mono fun v h => (sp v trivial h.1 h.2).2
-  obtain ⟨uB, -, rB⟩ := TotallyRealFunctoriality.c2g O.sch O.smF O.t3F O.reX (CMBaseChange.uni O.core.gl) π _ B (TotallyRealFunctoriality.unitary_singleton_unitaryCusp A) w
-    ((ModusPonensForm.main_theorem_of_hypothesis hG).c3a F π (by omega))
-  obtain ⟨S, rfl⟩ := RankTwoTensorProduct.lift B uB
-  refine ⟨S, w.mono fun v e => ?_, fun u => ?_⟩
-  · rw [RankTwoTensorProduct.isobaricSatake_eq_map_ofUnitaryCusp, e, RankTwoTensorProduct.satI_singleton_ofUnitaryCusp, RankTwoTensorProduct.satI_singleton_ofUnitaryCusp, AutomorphicTensorProduct.b7_tens_comm]
-  · rw [RankTwoTensorProduct.bind_realParameter_eq_realParameterOfSum, rB, TotallyRealFunctoriality.realParameterOfSum_singleton_unitaryCusp]; exact laws_real.tensorComm₂ _ _
-end ArtinSatoTate
-end
-section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-open NumberField Matrix Filter Topology MeasureTheory UpperHalfPlane
-namespace ArtinSatoTate
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.mBi (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : MBi := by
-  intro S0 ρ φ lam hb h0 hn w
-  obtain ⟨x, h1, h2⟩ := MaassForm.exists_hilbertCompletionVector_weightZero (LocalHarmonicAnalysis.symplectic_finite_volume _ _) hb h0 hn
-  obtain ⟨e, e', t, t', y, y', hp, s1, s2, hl⟩ := InfinitePlaceParameters.par AutomorphicRepresentationsGL.heckeAbs ρ x h1 h2 w
-  have T := (ModusPonensForm.main_theorem_of_hypothesis hG).c3a MaassForm.RatAsTotallyRealField.K
-    ⟨⟨2, AutomorphicRepresentationsGL.CM.C0 AutomorphicRepresentationsGL.CM.o2 AutomorphicRepresentationsGL.heckeAbs ρ⟩, by norm_num, ⟨0, rfl, AutomorphicRepresentationsGL.CM.cen_ext _ _ _⟩⟩ (by norm_num)
-  have hy : y = 0 := T.2.1 w (.inl (e, t), y) (by
-    show _ ∈ (AutomorphicRepresentationsGL.CM.C0 AutomorphicRepresentationsGL.CM.o2 AutomorphicRepresentationsGL.heckeAbs ρ).parR w
-    rw [hp]; simp)
-  obtain rfl : t' = -t := by linarith
-  obtain rfl : y' = 0 := by linarith
-  subst hy
-  refine ⟨e, e', t, hp, ?_⟩
-  rw [hl]
-  push_cast
-  ring_nf
-  simp
-end ArtinSatoTate
-end
-section
-open NumberField Filter
-open scoped Classical
-namespace ArtinSatoTate
-open CharactersWithLocalConditions WeilDeligneTheory AutomorphicRepresentationsGL
-namespace TemperedComponents
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.ConditionalTemperedness.temp (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (π : UC MaassForm.RatAsTotallyRealField.K) (h : π.1.1 ≤ 5) : ∀ᶠ v in cofinite, ∀ a ∈ sa π v, ‖a‖ = 1 := by
-  have : IsTotallyReal MaassForm.RatAsTotallyRealField.K := inferInstance
-  have S' := TotallyRealFunctoriality.smf (ModusPonensForm.tensorProduct_hypotheses_of hG) (ModusPonensForm.LL.LocalLanglandsConsequences.supercuspidalCorrespondenceExists_holds₃ hG)
-  have T := (ModusPonensForm.main_theorem_of_hypothesis hG).c3a MaassForm.RatAsTotallyRealField.K π h
-  refine (PolarisedDeformation.mm2.sph_ae' {TotallyRealFunctoriality.ofUnitaryCusp π}).mono fun v hv a ha => ?_
-  have := (S'.2 MaassForm.RatAsTotallyRealField.K (TotallyRealFunctoriality.ofUnitaryCusp π) v π.2.2).2.2.2 (hv _ (Multiset.mem_singleton_self _)) |>.1 (T.1 v)
-  refine this.2 a ?_
-  have e : AutomorphicTensorProduct.satI {TotallyRealFunctoriality.ofUnitaryCusp π} v = sa π v := Multiset.singleton_bind _ _
-  rw [e]; exact ha
-end TemperedComponents
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.mB (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (h1 : MBi) (h2 : MBf) : MaassEigenformCuspForm := by
-  intro N lam f a hN hf ha
-  obtain ⟨-, v₀, -⟩ := (MaassForm.stArith.2 _ MaassForm.stArith.1).2.2 2 Nat.prime_two
-  obtain ⟨w⟩ : Nonempty (InfinitePlace MaassForm.RatAsTotallyRealField.K) := inferInstance
-  have c := MaassForm.cb2 (S0 := {v₀}) (w := w) MaassForm.stArith MaassForm.stCuspQ MaassForm.stArith.1 (MaassForm.lev_one hN) hf.toIsMaass
-  have w0 := MaassForm.isWeightZeroEigenfunction_adelicLift (S0 := {v₀}) (w := w) MaassForm.stArith MaassForm.stArith.1 (MaassForm.lev_one hN) hf.toIsMaass
-  obtain ⟨ρ, R, hx, ψ, hψ, hn⟩ := AutomorphicTensorProduct.spec' _ c (MaassForm.ad_ne MaassForm.stArith MaassForm.stArith.1 (MaassForm.lev_one hN) hf.toIsMaass)
-  let π : UC MaassForm.RatAsTotallyRealField.K := ⟨⟨2, CM.C0 CM.o2 heckeAbs ρ⟩, two_pos, 0, rfl, CM.cen_ext _ _ _⟩
-  refine ⟨π, rfl, ?_, h1 {v₀} ρ _ lam c w0 ⟨ψ, hψ, hn⟩⟩
-  filter_upwards [h2 N lam f a hN hf ha v₀ w ρ R hx, (ModusPonensForm.ArtinDedekindSatoTate.ConditionalTemperedness.temp hG) π (by norm_num [π])] with v ⟨α, _, e, s⟩ t
-  exact ⟨α, t α (by change α ∈ AutomorphicTensorProduct.sat _; rw [e]; simp), e, s⟩
-end ArtinSatoTate
-end
-section
-namespace ArtinSatoTate
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.symmetricPowerLFunctions_of (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (h : Dir) : SymmetricPowerLFunctions₂ := lK ((ModusPonensForm.ArtinDedekindSatoTate.mB hG) (ModusPonensForm.ArtinDedekindSatoTate.mBi hG) (mBf plQ)) (ModusPonensForm.ArtinDedekindSatoTate.rankTwoTensorTransfer_holds₂ hG) wtE (pair poleOrd) fusion_rules_hold h (std plQ) plQ
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.satoTate_dir (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (h : Dir) : SatoTate := satoTate_of ((ModusPonensForm.ArtinDedekindSatoTate.symmetricPowerLFunctions_of hG) h) (pNT wiener_ikehara_chebyshev logDer logDerZ) unlog weyl
-end ArtinSatoTate
-end
-section
-namespace ArtinSatoTate
-theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.satoTate (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : SatoTate := (ModusPonensForm.ArtinDedekindSatoTate.satoTate_dir hG) (dir plQ)
 end ArtinSatoTate
 end
 section

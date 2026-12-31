@@ -87,9 +87,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ComplexParameterHeckeResidue
 
-theorem satR_eq_satake_loc {k : Fld} [NumberField k] (π : Cusp k (Fin 2)) (v : AutomorphicTensorProduct.Pl k) :
-    RamanujanSelberg.satR π v = AutomorphicTensorProduct.sat (π.loc v) := rfl
-
 theorem hp2_of {k : Fld} [NumberField k] (π : Cusp k (Fin 2)) (P : Ideal Zb) (hP : P.IsMaximal) {α β c : ℂ}
     (hs : AutomorphicTensorProduct.sat (π.loc (PolarisedDeformation.pt k P hP).v) = {α, β}) (ab : α * β = 1)
     (hc : ((√(GaloisComparison.qq k P : ℝ) : ℝ) : ℂ) * (α + β) = c) :

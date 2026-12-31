@@ -123,10 +123,6 @@ def unitOfSection {V : Y.Etale} (s : (GmPre Y).obj (op V)) : (Γ(V.left, ⊤))ˣ
 def unitsPresheafMk {V : Y.Etale} (u : (Γ(V.left, ⊤))ˣ) : (GmPre Y).obj (op V) := Additive.ofMul u
 @[simp] lemma unitsVal_unitsMk {V : Y.Etale} (u : (Γ(V.left, ⊤))ˣ) : unitOfSection (unitsPresheafMk u) = u := rfl
 @[simp] lemma unitsMk_unitsVal {V : Y.Etale} (s : (GmPre Y).obj (op V)) : unitsPresheafMk (unitOfSection s) = s := rfl
-lemma unitsVal_add {V : Y.Etale} (s t : (GmPre Y).obj (op V)) : unitOfSection (s + t) = unitOfSection s * unitOfSection t := rfl
-lemma unitsVal_zero {V : Y.Etale} : unitOfSection (0 : (GmPre Y).obj (op V)) = 1 := rfl
-lemma gmPre_map {V W : Y.Etale} (f : W ⟶ V) (s : (GmPre Y).obj (op V)) :
-    unitOfSection (((GmPre Y).map f.op).hom s) = gmMap f.left (unitOfSection s) := rfl
 theorem unit_eq_of_etale_cover {U : Y.Etale} {S : Sieve U} (hS : S ∈ Y.smallEtaleTopology U) (t t' : (Γ(U.left, ⊤))ˣ)
     (h : ∀ (V : Y.Etale) (g : V ⟶ U), S g → gmMap g.left t = gmMap g.left t') : t = t' :=
   Units.ext (gm_sep_sieve hS _ _ (fun V g hg => congrArg Units.val (h V g hg)))
@@ -392,8 +388,6 @@ theorem ofSh_comp_ofD_map (a : G ⟶ G') (b : (pb Λ f).obj G' ⟶ F) :
   rw [Functor.map_comp, Category.assoc, reassoc_of% e']
 end
 lemma unitsSheafPullbackMap_adj (f : X ⟶ Y) : (etalePullbackPushAdj ℤ f).homEquiv _ _ (unitsSheafPullbackMap f) = gmPush f := Equiv.apply_symm_apply _ _
-lemma gmPush_app (f : X ⟶ Y) (V : Y.Etale) (s : (GmPre Y).obj (op V)) :
-    unitOfSection (((gmPush f).hom.app (op V)).hom s) = gmMap (etaleBaseChangeFst f V) (unitOfSection s) := rfl
 set_option backward.isDefEq.respectTransparency false in
 theorem unitsSheafPullbackMap_comp' (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f ≫ g = fg) :
     (pbComp ℤ f g fg h).hom.app (Gm Z) ≫ unitsSheafPullbackMap fg = (pb ℤ f).map (unitsSheafPullbackMap g) ≫ unitsSheafPullbackMap f := by
@@ -455,10 +449,6 @@ theorem gmRoot_nat {m : ℕ} (hm : m ≠ 0) {ζ : Γ(Y, ⊤)} (h : Prim m ζ) (f
       _ = etaleBaseChangeFst f (top Y) := (Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ etaleBaseChangeFst f (top Y)) hh).trans (Category.id_comp _))
   exact (gmMap_comp (etaleBaseChangeTopIso f).hom.left f _).symm.trans (congrArg (fun a => gmMap a (gmU hm h ^ k)) key)
-theorem gmRoot_pullback_comm {m : ℕ} (hm : m ≠ 0) {ζ : Γ(Y, ⊤)} (h : Prim m ζ) (f : X ⟶ Y) :
-    (DerivedArrowOver.ofD₀ ((singleTerm₂ ℤ X).map (gmRoot hm (h.fn f)))).comp (DerivedArrowOver.cst f (ModuleCat.of ℤ (ZMod m))) f 0 =
-      (DerivedArrowOver.ofSh (unitsSheafPullbackMap f)).comp (DerivedArrowOver.ofD₀ ((singleTerm₂ ℤ Y).map (gmRoot hm h))) f 0 := by
-  rw [DerivedArrowOver.cst, ofD_map_comp_ofSh, ofSh_comp_ofD_map, gmRoot_nat]
 end EtaleCohomologyTheory
 end
 end

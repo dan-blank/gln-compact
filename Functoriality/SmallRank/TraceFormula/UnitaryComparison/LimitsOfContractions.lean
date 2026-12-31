@@ -22,7 +22,6 @@ theorem apply_kernelProjection (v i) : S i (pj S v) = 0 := mem_kerS.1 ((kerS S).
 theorem kernelProjection_eq_self {v} (h : ∀ i, S i v = 0) : pj S v = v := Submodule.starProjection_eq_self_iff.2 (mem_kerS.2 h)
 theorem proj_mul_proj₂ : pj S * pj S = pj S := ContinuousLinearMap.ext fun v => kernelProjection_eq_self (apply_kernelProjection v)
 theorem star_proj₂ : star (pj S) = pj S := (isSelfAdjoint_starProjection _).star_eq
-theorem norm_proj_le_one : ‖pj S‖ ≤ 1 := Submodule.starProjection_norm_le _
 theorem commute_kernelProjection {B : E →L[ℂ] E} (h : ∀ v, (∀ i, S i v = 0) → ∀ i, S i (B v) = 0)
     (h' : ∀ v, (∀ i, S i v = 0) → ∀ i, S i (star B v) = 0) : Commute B (pj S) := by
   refine ContinuousLinearMap.ext fun y => (LocalHarmonicAnalysis.proj_comm _ B (fun x hx => mem_kerS.2 (h x (mem_kerS.1 hx)))

@@ -267,13 +267,6 @@ def restrictScalarsUnit (X : SmallScheme₂) : one Λ X ⟶ (restrictScalarsShea
     (Y := (ModuleCat.restrictScalars σ).obj (ModuleCat.of Λ' Λ'))
     (LinearMap.toSpanSingleton Λ ((ModuleCat.restrictScalars σ).obj (ModuleCat.of Λ' Λ')) (1 : Λ'))) ≫
     (constRestrictScalarsIso σ X).inv.app (ModuleCat.of Λ' Λ')
-lemma constantSheafPullbackIso_unit (Λ : Type) [CommRing Λ] (f : X ⟶ Y) (N : ModuleCat.{0} Λ) :
-    (cstAdj Λ Y).unit.app N ≫ (Γ' Λ Y).map ((etalePullbackPushAdj Λ f).unit.app _ ≫
-      (push Λ f).map ((constantSheafPullbackIso Λ f).hom.app N)) = (cstAdj Λ X).unit.app N ≫ (pushΓ Λ f).inv.app _ := by
-  have := unit_conjugateEquiv (cstAdj Λ X) ((cstAdj Λ Y).comp (etalePullbackPushAdj Λ f)) (constantSheafPullbackIso Λ f).hom N
-  rw [conj_constantSheafPullbackIso] at this
-  rw [this, Adjunction.comp_unit_app, Category.assoc]
-  exact congrArg (fun g => (cstAdj Λ Y).unit.app N ≫ g) ((Γ' Λ Y).map_comp _ _)
 lemma constantSheafPullbackIso_unit_map_comp (Λ : Type) [CommRing Λ] (f : X ⟶ Y) (N : ModuleCat.{0} Λ) :
     ((cstAdj Λ Y).unit.app N ≫ (Γ' Λ Y).map ((etalePullbackPushAdj Λ f).unit.app _)) ≫
       (Γ' Λ Y).map ((push Λ f).map ((constantSheafPullbackIso Λ f).hom.app N)) =
@@ -281,13 +274,6 @@ lemma constantSheafPullbackIso_unit_map_comp (Λ : Type) [CommRing Λ] (f : X �
   have := unit_conjugateEquiv (cstAdj Λ X) ((cstAdj Λ Y).comp (etalePullbackPushAdj Λ f)) (constantSheafPullbackIso Λ f).hom N
   rw [conj_constantSheafPullbackIso] at this
   rw [this, Adjunction.comp_unit_app]
-  rfl
-lemma sections_map_restrictScalars (X : SmallScheme₂) {F G : Sh Λ' X} (g : F ⟶ G) :
-    (Γ' Λ X).map ((restrictScalarsSheaf σ X).map g) = (ModuleCat.restrictScalars σ).map ((Γ' Λ' X).map g) := rfl
-lemma push_map_rsc_map (f : X ⟶ Y) {F G : Sh Λ' X} (g : F ⟶ G) :
-    (push Λ f).map ((restrictScalarsSheaf σ X).map g) = (restrictScalarsSheaf σ Y).map ((push Λ' f).map g) := rfl
-lemma restrictScalars_map_pushSections_inv (f : X ⟶ Y) (F : Sh Λ' X) :
-    (ModuleCat.restrictScalars σ).map ((pushΓ Λ' f).inv.app F) = (pushΓ Λ f).inv.app ((restrictScalarsSheaf σ X).obj F) :=
   rfl
 lemma unit_comp_restrictScalars_const_pullback (f : X ⟶ Y) (M : ModuleCat.{0} Λ') :
     (cstAdj Λ Y).unit.app _ ≫ (Γ' Λ Y).map ((constRestrictScalarsIso σ Y).inv.app M ≫ (etalePullbackPushAdj Λ f).unit.app _ ≫

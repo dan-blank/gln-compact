@@ -85,27 +85,6 @@ def StPure : Prop := ∀ (T : DerivedTensorData Λ) (κ : Type) [Field κ] [IsAl
   ∃ w : DerivedArrowOver j (2 * n) (done Λ U) z.ω, w.IsCartesianOfDegree
 def OpenPushforwardConstructible : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ], (l : κ) ≠ 0 → ∀ ⦃U Y : SmallScheme₂⦄ [IsQuasiCompactSeparated Y] (f : Y ⟶ Sp κ)
   [LocallyOfFiniteType f] (a : U ⟶ Y) [IsOpenImmersion a] ⦃K : D Λ U⦄ ⦃L : D Λ Y⦄ (φ : DerivedArrowOver a 0 K L), φ.IsPush → IsConstructibleComplex K → IsConstructibleComplex L
-def HasContractingEndomorphismAt {X : SmallScheme₂} (Z Y : Set X) (x : X) : Prop :=
-  ∃ (A : Type) (_ : CommRing A) (g : Sp A ⟶ X) (_ : Etale g) (I : Ideal A) (h : A)
-    (R : Type) (_ : CommRing R) (_ : SH R) (s : A →+* R) (φ : R →+* R) (δ : ℕ),
-    g ⁻¹' Z = PrimeSpectrum.zeroLocus I ∧ g ⁻¹' Y = PrimeSpectrum.zeroLocus {h} ∧
-    IsProEt (specMapOfRingHom₂ s) ∧ (specMapOfRingHom₂ s ≫ g) (IsLocalRing.closedPoint R) = x ∧ φ.Finite ∧
-    (I.map s).map φ ≤ (I.map s) ^ 2 ∧ I.map s ≤ ((I.map s).map φ).radical ∧ Associated (φ (s h)) (s h) ∧ ¬ l ∣ δ ∧
-    ∀ W : (Sp R).Opens, (W : Set (Sp R)) = (PrimeSpectrum.zeroLocus (I.map s))ᶜ → Etale (specMapOfRingHom₂ φ ∣_ W) ∧
-      ∀ y : GPt (Sp R), y.pt ∈ W → Nat.card {z : Sp y.Ω ⟶ Sp R // z ≫ specMapOfRingHom₂ φ = y.x} = δ
-def PushPullShriekVanishing : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ], (l : κ) ≠ 0 → ∀ ⦃X : SmallScheme₂⦄ [IsQuasiCompactSeparated X] (f : X ⟶ Sp κ)
-  [LocallyOfFiniteType f] (Z Y : Set X), IsClosed Z → ∀ (U : X.Opens), (U : Set X) = (Z ∪ Y)ᶜ →
-  ∀ (n : ℕ) [SmoothOfRelativeDimension n (U.ι ≫ f)],
-  (∀ x : Sp κ ⟶ X, x ≫ f = 𝟙 _ → x (IsLocalRing.closedPoint κ) ∈ Z ∩ Y → HasContractingEndomorphismAt l Z Y (x (IsLocalRing.closedPoint κ))) →
-  ∀ ⦃V : SmallScheme₂⦄ (k : V ⟶ X) [IsOpenImmersion k], Set.range k = Yᶜ →
-  ∀ ⦃J : D Λ X⦄ (ι : DerivedArrowOver (𝟙 X) 0 (done Λ X) J), IsSub Z ι → ∀ ⦃J' : D Λ V⦄ (χ : DerivedArrowOver k 0 J' J), χ.IsCartesianOfDegree →
-  ∀ ⦃K : D Λ X⦄ (φ : DerivedArrowOver k 0 J' K), φ.IsPush → VanOn K Z
-def WeakLefschetzOpenVariety : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ], (l : κ) ≠ 0 → ∀ ⦃X : SmallScheme₂⦄ (f : X ⟶ Sp κ), IsProj f →
-  ∀ (Z Y : Set X) (U V : X.Opens), (U : Set X) = (Z ∪ Y)ᶜ → (V : Set X) = Yᶜ → IsAffineOpen V →
-  ∀ (n : ℕ) [SmoothOfRelativeDimension n (U.ι ≫ f)], TrLe f V n →
-  (∀ x : Sp κ ⟶ X, x ≫ f = 𝟙 _ → x (IsLocalRing.closedPoint κ) ∈ Z ∩ Y → HasContractingEndomorphismAt l Z Y (x (IsLocalRing.closedPoint κ))) →
-  ∀ ⦃X₀ : SmallScheme₂⦄ (j : X₀ ⟶ X) [IsOpenImmersion j], Set.range j = Zᶜ →
-  ∀ ⦃J : D Λ X₀⦄ (ι : DerivedArrowOver (𝟙 X₀) 0 (done Λ X₀) J), IsSub (j ⁻¹' Y) ι → ∀ b : ℤ, b < n → Subsingleton (EtaleHypercohomology J b)
 end EtaleDuality
 end
 end

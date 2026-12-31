@@ -18,7 +18,6 @@ structure A5 (k K L : Fld) where
   KL : K ≤ L
   hL : ∀ g : Gal k, (g : G) ∈ Gal L ↔ φ g = 1
   hK : ∀ g : Gal k, (g : G) ∈ Gal K ↔ φ g ∈ Subgroup.zpowers c
-theorem A5.kL {k K L : Fld} (X : A5 k K L) : k ≤ L := X.kK.trans X.KL
 def ForAllAlternatingExtensions (P : ∀ (F K L : Fld) [NumberField F] [NumberField K] [NumberField L], A5 F K L → Prop) : Prop :=
   ∀ (F K L : Fld) [NumberField F] [NumberField K] [NumberField L] (X : A5 F K L), P F K L X
 section

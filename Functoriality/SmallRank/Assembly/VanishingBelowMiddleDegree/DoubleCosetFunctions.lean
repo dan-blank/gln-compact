@@ -1121,13 +1121,10 @@ def equivariantFunctionVal {N : Rep S Δ} (f : (equivariantFunctionRep D ι N).V
 theorem isEquiv_equivariantFunctionVal {N : Rep S Δ} (f : (equivariantFunctionRep D ι N).V) : IsEquiv π N (equivariantFunctionVal D ι f) := f.2
 theorem equivariantFunctionRep_ext {N : Rep S Δ} {f f' : (equivariantFunctionRep D ι N).V} (h : ∀ g, equivariantFunctionVal D ι f g = equivariantFunctionVal D ι f' g) : f = f' :=
   Subtype.ext (Fn.ext (a := a') h)
-def equivariantFunctionIncl (N : Rep S Δ) : EquivariantRepMap (MonoidHom.id Γ) (equivariantFunctionRep D ι N) (coef a' N.V ι) := ⟨(modM D N).subtype, fun _ _ => rfl⟩
 def mapM {A B : Rep S Δ} (φ : EquivariantRepMap (MonoidHom.id Δ) A B) : EquivariantRepMap (MonoidHom.id Γ) (equivariantFunctionRep D ι A) (equivariantFunctionRep D ι B) where
   l := ((fnMap a' ι φ.l).l.comp (modM D A).subtype).codRestrict (modM D B) fun f k g => by
     exact (congrArg φ.l (f.2 k g)).trans (φ.h _ _)
   h _ _ := rfl
-theorem mapM_val {A B : Rep S Δ} (φ : EquivariantRepMap (MonoidHom.id Δ) A B) (f : (equivariantFunctionRep D ι A).V) (g : 𝒢) :
-    equivariantFunctionVal D ι ((mapM D ι φ).l f) g = φ.l (equivariantFunctionVal D ι f g) := rfl
 end
 end MiddleDegreeVanishing.FunctionModuleTranslation
 end

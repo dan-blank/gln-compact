@@ -51,11 +51,6 @@ theorem extPullback_of_eq_id (G : C ⥤ C) (e : G = 𝟭 C) {P E : Fab C} (w : P
   cases hw; cases hu
   exact (extPullback_id_left (𝟭 C) (𝟙 E) x).trans ((congrArg (Ext.comp · _ (add_zero q)) (extRestrict_id₂ q P x)).trans
     (Ext.comp_mk₀_id x))
-theorem extPullback_congr {G G' : D ⥤ C} (e : G = G') {P E : Fab C} {P' E' : Fab D} {w : P' ⟶ G ⋙ P}
-    {u : G ⋙ E ⟶ E'} {w' : P' ⟶ G' ⋙ P} {u' : G' ⋙ E ⟶ E'} (hw : HEq w w') (hu : HEq u u')
-    (x : Ext.{2} P E q) : pl G w u x = pl G' w' u' x := by
-  subst e
-  cases hw; cases hu; rfl
 theorem pl_mk_comp (G : D ⥤ C) {P₀ P E : Fab C} {P' E' : Fab D} (w : P' ⟶ G ⋙ P) (u : G ⋙ E ⟶ E')
     (t : P ⟶ P₀) (x : Ext.{2} P₀ E q) :
     pl G w u ((Ext.mk₀ t).comp x (zero_add q)) = pl G (w ≫ G.whiskerLeft t) u x := by

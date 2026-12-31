@@ -903,11 +903,5 @@ end
 section
 namespace AbelianSurfaceModularity
 theorem i4T : T.I4 := L.i4 TotallyRealModularity.FontaineLaffaille.ordBox
-theorem s4 : RealEndomorphismSurfaceModularity := e4 L.sys L.groupObjectToAbelianVariety_holds L.nilpotentGivesRealProjector_holds bas i4T
-theorem s3B : AbelianSurfaceDefinitions.S3 := abelianSurface_definitions_statement_of_internal s3
-theorem s4B : AbelianSurfaceDefinitions.S4 := realEndomorphismSurfaceModularity_imp s4
 end AbelianSurfaceModularity
-end
-section
-theorem AbelianSurfaceModularity.main : AbelianSurfaceModularity.Main := AbelianSurfaceModularity.main_of AbelianSurfaceModularity.i4T
 end

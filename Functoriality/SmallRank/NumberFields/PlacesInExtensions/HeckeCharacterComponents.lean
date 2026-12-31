@@ -205,8 +205,6 @@ open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 open LocalHarmonicAnalysis.ClassTwistDual (mirrorClass mirrorClass_mirrorClass)
 variable {k k' : Fld} [NumberField k] [NumberField k']
-theorem setOf_placeUnder_eq_placesOver (h : k ≤ k') (v : AutomorphicTensorProduct.Pl k) : {w | und h w = v} = ((ov h v : Finset (AutomorphicTensorProduct.Pl k')) : Set (AutomorphicTensorProduct.Pl k')) := by
-  ext w; simp [BaseChangeAndInduction.mem_placesOver₆]
 theorem eu1 {h : k ≤ k'} {A' Y' : Isob k'} {X Y : Isob k} (hA : IsWeakAutomorphicInduction h A' X) (hY : WBC h Y Y') :
     ∀ᶠ v in cofinite, ∏ w ∈ ov h v, expand ℂ (fd h w) (eulerPolynomial₂ (tens (satI A' w) (satI Y' w))) =
       eulerPolynomial₂ (tens (satI X v) (satI Y v)) := by

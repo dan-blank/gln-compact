@@ -167,8 +167,6 @@ noncomputable def finAdelicUnitaryEquiv : FiniteAdelicUnitaryGroup₃ E B ≃ₜ
   continuous_toFun := Continuous.subtype_mk continuous_subtype_val _
   continuous_invFun := Continuous.subtype_mk continuous_subtype_val _
 
-theorem finAdelicUnitaryEquiv_val (g : FiniteAdelicUnitaryGroup₃ E B) : ((finAdelicUnitaryEquiv g : DefiniteUnitaryGroup.FiniteAdelicUnitaryGroup₄ B (UnitaryLift.cA E)) : (Ad E ⊗[E] B)ˣ) = g.1 := rfl
-
 end UnitaryBaseChange
 
 end

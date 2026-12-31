@@ -1273,9 +1273,6 @@ theorem Cond.Gam.conj {b β : Sym n (Fv F v)} {Γ : ℂ} (H : h.Gam b β Γ) (a 
   have e5 := congrArg (fun T : SchwartzBruhatEnd n v => J (T Φ)) e2
   simp only [Module.End.mul_apply, LinearMap.smul_apply, map_smul, J_smul, J_M, d] at e4 e5
   rw [e1, Module.End.mul_apply, Module.End.mul_apply, J_M, ← e4, H, invTranspose_inv, e5, mul_assoc]
-theorem Cond.J_N (b : Sym n (Fv F v)) (k : ℤ) : J (h.N b (ind n v k)) =
-    ∫ x in {x | ‖x‖ ≤ qv v ^ k}, (ψ ((x ᵥ* b.1) ⬝ᵥ x / 2) : ℂ) ∂integralVectorHaar n v := by
-  rw [← int_ind]; simp [J, h.N_apply, mul_comm]
 theorem Cond.Gam.lim {b β : Sym n (Fv F v)} {Γ : ℂ} (H : h.Gam b β Γ) :
     ∀ᶠ k in atTop, J (h.N b (ind n v k)) = Γ := by
   have lc := h.lc.comp_continuous (f := fun x : Fin n → Fv F v => (x ᵥ* β.1) ⬝ᵥ x / 2) (by fun_prop)

@@ -237,13 +237,6 @@ def TwoOf : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (F N₁ N₂ : Fld) 
   IsHom (Gal F) ρb → (∀ g ∈ Gal F, ModularityOverCMFields.eb l g * (ρb g).val.det = 1) →
   FiniteDimensional ℚ N₁ ∧ F ≤ N₁ ∧ GalOver (PolarisedDeformation.kp F) N₁ → FiniteDimensional ℚ N₂ ∧ F ≤ N₂ ∧ GalOver (PolarisedDeformation.kp F) N₂ →
   (∀ g ∈ Gal F, ∃ a ∈ Gal N₁, ∃ b ∈ Gal N₂, g = a * b) → ModularityOverCMFields.ImA (N₁ ⊔ N₂) ρb → ModularityOverCMFields.IsGenericWithConjugatesIn F N₁ ρb → Two F N₁ N₂ E ρb
-def CgAll : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F N₁ N₂ : Fld) [NumberField F] [IsCMField F] (ι : Ql l ≃+* ℂ)
-  (B : Finset ℕ) (U : Set (Ideal Zb)) (π : AutomorphicRepresentationsGL.Cusp F (Fin 2)) (ρb : Rep 2 (kl l)), ModularityOverCMFields.IsAdmissibleCMField F → ModularityOverCMFields.LargeUnramifiedSplitPrime C l F → ModularityOverCMFields.IsAuxiliaryLevelPlaceSet l F U →
-  IsHom (Gal F) ρb → LocalLiftingRing.Sm (Gal F) ρb → (∀ g ∈ Gal F, ModularityOverCMFields.eb l g * (ρb g).val.det = 1) →
-  (∀ E : Cf l, FiniteDimensional ℚ_[l] E → Over E (Gal F) ρb → Res F E ρb) →
-  FiniteDimensional ℚ N₁ ∧ F ≤ N₁ ∧ GalOver (PolarisedDeformation.kp F) N₁ → FiniteDimensional ℚ N₂ ∧ F ≤ N₂ ∧ GalOver (PolarisedDeformation.kp F) N₂ →
-  (∀ g ∈ Gal F, ∃ a ∈ Gal N₁, ∃ b ∈ Gal N₂, g = a * b) → ModularityOverCMFields.ImA (N₁ ⊔ N₂) ρb → ModularityOverCMFields.IsGenericWithConjugatesIn F N₁ ρb → ModularityOverCMFields.Lev U π →
-  ModularityOverCMFields.CgW ι B U N₁ π ρb → ModularityOverCMFields.CgW ι B U N₂ π ρb → ModularityOverCMFields.HeckeCongruentResidual ι B U π ρb
 end DerivedPatching.W
 end
 end

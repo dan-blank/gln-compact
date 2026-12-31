@@ -74,8 +74,6 @@ theorem fr_ex [IsGalois F L] (w : Pl L) : ∃ σ : Gal(L/F), Fr σ w (Ideal.absN
   rw [cardEq] at this
   exact this
 
-theorem frobOver_iff (v : Pl F) (σ : Gal(L/F)) :
-    FrobOver L v σ ↔ ∃ w : Pl L, w.under (𝓞 F) = v ∧ Fr σ w (Ideal.absNorm v.asIdeal) := Iff.rfl
 end base
 section tower
 variable {F K L : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Field L] [NumberField L]

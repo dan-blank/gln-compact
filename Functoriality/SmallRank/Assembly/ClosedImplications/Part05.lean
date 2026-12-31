@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part02
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part04
 set_option linter.unusedSectionVars false

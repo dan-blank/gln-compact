@@ -927,13 +927,7 @@ namespace C
 open B
 theorem tf : TwistedTraceFormulaCriterion := twistedTraceFormulaCriterion_of_inputs simpleTwistedTraceFormula_holds admissibleLeftTranslate_holds (geometricSideVanishes_of_inputs gV gA1 (gT (rT (WeilDeligneTheory.chebotarev ClassFieldsTheory.chebotarev_holds₂)) determinantMultiplierProperties_holds) determinantMultiplierProperties_holds) determinantMultiplierProperties_holds (intertwinerPreservesCuspSpace_of_determinantMultiplier determinantMultiplierProperties_holds)
   (separationAwayFromFinitePlaces_of_smo (SimpleTraceFormula.strongMultiplicityOne_of_isobaric₄ I.smo I.glob)) (sPX tz bur) (ell BaseChangeAndInduction.Main.localJacquetLanglandsTransfer_holds exD) nZ fact_holds pLC
-theorem eD : NumberFieldDescent := numberFieldDescent_holds (desc tf) bM bP formsTransferToModel_holds (fsC fl) fsA fsR au
-theorem eF : NumberFieldFibres := numberFieldFibres_holds fib (fibB fsA fsR fl au) bM bP formsTransferToModel_holds (fsT fl) (fsC fl) (fsN fi) fsA fsR au fl
-theorem eT : EndT := endT bM bP formsTransferToModel_holds (fsC fl) fsA fsR au ag fib fl
 theorem fc : FrC := frC bM formsTransferToModel_holds (fsT fl) (fsC fl)
 end C
-theorem main : NonSolubleDescentTheorem := fun F L _ _ _ _ _ _ h => ⟨C.eD F L h, C.eT F L h, C.eF F L h⟩
-theorem nonSolubleDescent_theorem_holds : GaloisDescentGLN.Theorem := fun F L _ _ _ _ _ _ h => ⟨bl1 C.eD C.fc F L h,
-  bl2 C.eF C.fc (complementExponentsVanish_holds bM bP formsTransferToModel_holds B.O.bcW (AutomorphicTensorProduct.strongMultiplicityOneNonunitary_holds B.I) fl B.au) irreducibleIsoOfCharacterEq_holds F L h, bl3 C.eT C.fc F L h⟩
 end NonSolubleDescent
 end

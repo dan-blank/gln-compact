@@ -13,7 +13,6 @@ variable {N : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E] {I : Finse
 theorem degreeFunction_ext_apply {K V : Type} [Field K] [AddCommGroup V] [Module K V] {D D' : DegF K V} (h : ∀ W, D.deg W = D'.deg W) : D = D' := by
   have : D.deg = D'.deg := funext h
   cases D; cases D'; simp_all
-def DegreeFlowBound (c : ℝ) (a : AdelicGeneralLinear E N → AdelicGeneralLinear E N) (c' : ℝ) : Prop := ∀ x (W : Submodule E (Fin N → E)), |deg (a x) W - deg x W| ≤ c' * finrank E W
 section flow
 variable {h2 : DegreeSupermodularNorthcott} {x y : AdelicGeneralLinear E N} {c : ℝ}
 def Cl (x y : AdelicGeneralLinear E N) (c : ℝ) : Prop := ∀ W : Submodule E (Fin N → E), |deg y W - deg x W| ≤ c * finrank E W

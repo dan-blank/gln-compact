@@ -156,7 +156,6 @@ variable {θ : G → (Ol l)ˣ}
 
 lemma harrisFields_mem_gal_maximalReal (har : HarrisFields c L M Mt L₂ σ) {g : G} (hg : g ∈ Gal L) : g ∈ Gal (kp L) := Gal_anti inf_le_left hg
 lemma harrisField_normal_over_quadratic (har : HarrisFields c L M Mt L₂ σ) : da.Nor L₂ Mt := fun g hg h hh => har.nor g (harrisFields_mem_gal_maximalReal har (Gal_anti (hi.le2 har) hg)) h hh
-lemma harrisField_normal_over_base (har : HarrisFields c L M Mt L₂ σ) : da.Nor L Mt := fun g hg h hh => har.nor g (harrisFields_mem_gal_maximalReal har hg) h hh
 lemma harrisFields_middle_le_top (har : HarrisFields c L M Mt L₂ σ) : M ≤ Mt := hu.le_of_fieldTower₂ (hi.tower_of_harrisField₂ har)
 lemma gal_le (har : HarrisFields c L M Mt L₂ σ) : Gal Mt ≤ Gal M := Gal_anti (harrisFields_middle_le_top har)
 

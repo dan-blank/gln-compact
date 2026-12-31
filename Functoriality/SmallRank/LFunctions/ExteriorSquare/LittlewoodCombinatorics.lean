@@ -201,7 +201,6 @@ theorem J_mul (h h₁ : ArchimedeanGL₃ K a) (h' h₁' : ArchimedeanGL₃ K b) 
   have e' : ((h' * h₁', 1) : G K b) = (h', 1) * (h₁', 1) := Prod.ext rfl (mul_one 1).symm
   rw [InfiniteBlockEmbedding, e, e', (hG K a b k σ hσ).2.1]; rfl
 def BlockEmbeddingHom : ArchimedeanGL₃ K a × ArchimedeanGL₃ K b →* ArchimedeanGL₃ K k := MonoidHom.mk' (fun p => InfiniteBlockEmbedding σ p.1 p.2) fun p q => J_mul hσ hG p.1 q.1 p.2 q.2
-theorem JH_apply_eq_JI (p : ArchimedeanGL₃ K a × ArchimedeanGL₃ K b) : BlockEmbeddingHom hσ hG p = InfiniteBlockEmbedding σ p.1 p.2 := rfl
 theorem continuous_infiniteBlockEmbedding : Continuous fun p : ArchimedeanGL₃ K a × ArchimedeanGL₃ K b => InfiniteBlockEmbedding σ p.1 p.2 := by
   have c : Continuous fun p : G K a × G K b => AdelicBlockEmbedding σ p.1 p.2 := (hG K a b k σ hσ).1
   have c₁ : Continuous fun p : ArchimedeanGL₃ K a × ArchimedeanGL₃ K b => ((p.1, 1) : G K a) := continuous_fst.prodMk continuous_const
@@ -723,8 +722,6 @@ def dd (n i : ℕ) (x : (Fv F u)ˣ) : ℕ :=
   (MulAction.orbit (IntegralGLSubgroup u (Fin n)) ((InitialScalarDiagonal n i x : GLv (Fin n) u) : GLv (Fin n) u ⧸ IntegralGLSubgroup u (Fin n))).ncard
 theorem finite_orbit_integral_coset (t : GLv (Fin n) u) : (MulAction.orbit (IntegralGLSubgroup u (Fin n)) ((t : GLv (Fin n) u) : GLv (Fin n) u ⧸ IntegralGLSubgroup u (Fin n))).Finite :=
   orbit_fin SymplecticTransfer.integralGLSubgroup_compact SymplecticTransfer.integralGLSubgroup_open t
-theorem scalar_diagonal_factor_pos (i : ℕ) (x : (Fv F u)ˣ) : 0 < dd n i x :=
-  (Set.ncard_pos (finite_orbit_integral_coset _)).2 ⟨_, MulAction.mem_orbit_self _⟩
 theorem dd_map_ringEquiv (c : Fv F u ≃+* Fv F' u') (hc : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso c) (i : ℕ) (x : (Fv F u)ˣ) :
     dd n i x = dd n i (Units.map c.toRingHom.toMonoidHom x) := by
   let e : GLv (Fin n) u ≃* GLv (Fin n) u' :=

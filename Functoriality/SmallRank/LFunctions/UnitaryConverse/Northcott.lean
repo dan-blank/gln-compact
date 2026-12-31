@@ -96,7 +96,6 @@ open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct φK)
 variable {F : Type} [Field F] [NumberField F]
 
 def φ : F →+* ArchimedeanCompletionProduct F := (RingHom.fst _ _).comp (φK F)
-theorem φ_eq (x : F) : (φK F x).1 = φ x := rfl
 theorem absv_eq_norm (v : FinitePrime F) (x : F) : finitePlaceAbs₂ v x = ‖toV v x‖ := CellEstimates.finitePlaceAbs_eq_norm_embedding v x
 theorem norm_φ_le {x : F} {r : ℝ} (hr : 0 ≤ r) (h : ∀ w : InfinitePlace F, w x ≤ r) : ‖φ x‖ ≤ r := by
   refine max_le ((pi_norm_le_iff_of_nonneg hr).2 fun w => ?_) ((pi_norm_le_iff_of_nonneg hr).2 fun w => ?_)
@@ -837,34 +836,6 @@ theorem exists_grid (S : Finset (FinitePrime F)) (n : ℕ) : ∃ Cb : ℝ, 0 ≤
       exact (mul_le_mul (hmv v v.2) (finitePlaceAbs₂_int_le_one _ _) (finitePlaceAbs₂_nonneg _ _) hη.le).trans
         (by rw [mul_one])
 
-theorem _root_.UnitaryConverseTheorem.denseRange_emb (S : Finset (FinitePrime F)) (n : ℕ) :
-    DenseRange (emb S (n := n)) := by
-  obtain ⟨Cb, hCb, h⟩ := exists_grid S n
-  obtain ⟨C, -, hm⟩ := exists_small_nat S
-  obtain ⟨l, hl, hl'⟩ := exists_prime_isPrimeToExceptionalSet S
-  refine Metric.denseRange_iff.2 fun x ε hε => ?_
-  obtain ⟨m, hm1, hm, -⟩ := hm (1 + (ε / 2)⁻¹) (by simp; positivity)
-  have hη : (1 + (ε / 2)⁻¹)⁻¹ ≤ ε / 2 := inv_le_of_inv_le₀ (by positivity) (by linarith)
-  have hl1 : (1 : ℝ) < l := by exact_mod_cast hl.one_lt
-  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (Fintype.card (GIx F n) * (Cb * m) / ε) hl1
-  obtain ⟨x₀, b, t, hb, ht, hx, H⟩ := h ((l ^ k : ℕ) : 𝓞 F) m (ε / 2) ((l : ℝ) ^ k)⁻¹ x (hl'.pow k) hm1
-    (by positivity) (by positivity) (fun v hv => (hm v hv).trans hη) (norm_φ_le (by positivity) fun w => by simp)
-  obtain ⟨ζ, h1, h2⟩ := H 0
-  refine ⟨fun i => (ζ i : F) / ((l ^ k : ℕ) : 𝓞 F), ?_⟩
-  rw [Prod.dist_eq]
-  refine max_lt ?_ (lt_of_le_of_lt (b := ε / 2) ((dist_pi_le_iff (by positivity)).2 fun i =>
-    (dist_pi_le_iff (by positivity)).2 fun v => by rw [dist_comm, dist_eq_norm]; exact h2 i v)
-    (by linarith))
-  rw [h1, hx]
-  simp only [Pi.zero_apply, Nat.cast_zero, zero_smul, Finset.sum_const_zero, add_zero,
-    dist_self_add_left]
-  refine ((norm_sum_le _ _).trans (Finset.sum_le_sum (g := fun _ => Cb * m * ((l : ℝ) ^ k)⁻¹)
-    fun j _ => ?_)).trans_lt ?_
-  · rw [norm_smul, Real.norm_of_nonneg (ht j).1]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (ht j).2).trans (hb j)
-  · rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← mul_assoc, ← div_eq_mul_inv,
-      div_lt_iff₀ (by positivity), mul_comm ε]
-    rwa [div_lt_iff₀ hε] at hk
 end UnitaryConverseTheorem.P
 end
 end

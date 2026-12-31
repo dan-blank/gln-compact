@@ -3,18 +3,6 @@ section
 open Finset Filter Topology NumberField IsDedekindDomain
 namespace DirichletSeriesPositivity
 
-theorem placesQ : RationalPlacesAdmissible := by
-  intro S hS
-  refine ⟨fun p => by beta_reduce; exact_mod_cast p.2.1.two_le, fun s hs => ?_, fun h => ?_⟩
-  · exact (Real.summable_nat_rpow.2 (by linarith : -s < -1)).subtype _
-  · have h1 : Summable ((fun n : ℕ => (n : ℝ)⁻¹) ∘ (↑) : ↥{p : ℕ | p.Prime ∧ p ∉ S} → ℝ) := h
-    have h2 : Summable ((fun n : ℕ => (n : ℝ)⁻¹) ∘ (↑) : ↥S → ℝ) := hS.summable _
-    rw [summable_subtype_iff_indicator] at h1 h2
-    refine not_summable_one_div_on_primes ((h1.add h2).of_nonneg_of_le
-      (fun n => Set.indicator_nonneg (fun _ _ => by positivity) _) fun n => ?_)
-    simp only [Set.indicator_apply, Set.mem_ofPred_eq, one_div]
-    by_cases a : n.Prime <;> by_cases b : n ∈ S <;> simp [a, b]
-
 theorem summable_finsupp_prod {P : Type*} (w : P → ℝ) (h0 : ∀ p, 0 ≤ w p) (h1 : ∀ p, w p ≤ 1 / 2)
     (hs : Summable w) : Summable fun e : P →₀ ℕ => e.prod fun p k => w p ^ k := by
   classical
@@ -440,17 +428,6 @@ theorem arith107c : RealPartZeroOfImaginaryTranslate := by
   simp at a b
   linarith
 
-theorem arith107d : ZeroOfMultiplesBounded := by
-  intro x h
-  by_contra hx
-  have hp : 0 < |x| := abs_pos.2 hx
-  obtain ⟨k, hk⟩ := exists_nat_gt (1 / |x|)
-  have := h (k + 1) (by omega)
-  rw [abs_mul, abs_of_nonneg (by positivity)] at this
-  rw [div_lt_iff₀ hp] at hk
-  push_cast at this
-  nlinarith
-
 theorem arith108 : MaximalMultipleBelowHalf := by
   intro ν h0 h1
   refine ⟨?_, fun k hk a b => ?_⟩
@@ -469,27 +446,6 @@ theorem arith108 : MaximalMultipleBelowHalf := by
     have : ν ≤ k * ν := by nlinarith
     refine ⟨by nlinarith, by linarith, fun h => by nlinarith⟩
 
-theorem deltaConst : DeltaConst := by
-  intro P e δ h
-  have lim : ∀ v, Tendsto (fun k : ℕ => e k / k) atTop (𝓝 (δ v)) := by
-    intro v
-    have a : Tendsto (fun k : ℕ => δ v - (1 / 2 : ℝ) / k) atTop (𝓝 (δ v - 0)) :=
-      tendsto_const_nhds.sub (tendsto_const_div_atTop_nhds_zero_nat _)
-    rw [sub_zero] at a
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' a tendsto_const_nhds ?_ ?_
-    · filter_upwards [eventually_ge_atTop 1] with k hk
-      have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-      rw [sub_le_iff_le_add, ← add_div, le_div_iff₀ hk']
-      linarith [(h v k hk).2]
-    · filter_upwards [eventually_ge_atTop 1] with k hk
-      have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-      rw [div_le_iff₀ hk']
-      linarith [(h v k hk).1]
-  refine ⟨lim, fun v w => tendsto_nhds_unique (lim v) (lim w), fun h0 v => ?_⟩
-  refine tendsto_nhds_unique (lim v) (tendsto_const_nhds.congr' ?_)
-  filter_upwards [eventually_ge_atTop 1] with k hk
-  simp [h0 k hk]
-
 theorem Stable.mem {T : Multiset ℂ} (h : Stable T) {α : ℂ} (ha : α ∈ T) :
     (starRingEnd ℂ α)⁻¹ ∈ T := h ▸ Multiset.mem_map_of_mem _ ha
 
@@ -500,82 +456,6 @@ theorem Stable.exists_one_le {T : Multiset ℂ} (h : Stable T) {α : ℂ} (ha : 
   · refine ⟨_, h.mem ha, ?_⟩
     rw [norm_inv, Complex.norm_conj]
     exact (one_le_inv₀ (norm_pos_iff.2 h0)).2 a
-
-theorem powerBounds : PowerBounds := by
-  intro a k t q δ e ι _ z B hq hm hT hB he
-  have q0 : 0 < q := by linarith
-  have nrm : ∀ i (β : ℂ), ‖β * (q : ℂ) ^ (-z i)‖ = ‖β‖ * q ^ (-(z i).re) := by
-    intro i β
-    rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos q0]; simp
-  have pw : (q ^ δ) ^ k = q ^ (k * δ) := by rw [mul_comm, Real.rpow_mul q0.le, Real.rpow_natCast]
-  constructor
-  · obtain ⟨i, hi⟩ := he.1
-    obtain ⟨α, ha⟩ := Multiset.exists_mem_of_ne_zero (hB i).1
-    obtain ⟨β, hb, h1⟩ := (hB i).2.2.1.exists_one_le ha (fun h => (hB i).2.1 (h ▸ ha))
-    have : β * (q : ℂ) ^ (-z i) ∈ ∑ i, (B i).map (fun β => β * (q : ℂ) ^ (-z i)) :=
-      Multiset.mem_sum.2 ⟨i, mem_univ _, Multiset.mem_map_of_mem _ hb⟩
-    rw [← hT] at this
-    obtain ⟨f, -, hf⟩ := Multiset.mem_map.1 this
-    have b : ‖∏ j, t (f j)‖ ≤ (q ^ δ) ^ k := by
-      rw [norm_prod]
-      refine (prod_le_prod₀ (fun _ _ => norm_nonneg _)
-        (fun j _ => hm.2 (t (f j)) (Multiset.mem_map_of_mem _ (mem_univ_val _)))).trans ?_
-      simp
-    rw [hf, nrm, pw] at b
-    simp only at hi
-    rw [hi] at b
-    have : q ^ e ≤ q ^ (k * δ) := le_trans (le_mul_of_one_le_left (by positivity) h1) b
-    exact (Real.rpow_le_rpow_left_iff hq).1 this
-  · obtain ⟨α, ha, hα⟩ := hm.1
-    obtain ⟨j0, -, rfl⟩ := Multiset.mem_map.1 ha
-    have : (∏ _j : Fin k, t j0) ∈
-        (univ : Finset (Fin k → Fin a)).val.map (fun f => ∏ j, t (f j)) :=
-      Multiset.mem_map.2 ⟨fun _ => j0, mem_univ_val _, rfl⟩
-    rw [hT] at this
-    obtain ⟨i, -, hi⟩ := Multiset.mem_sum.1 this
-    obtain ⟨β, hb, hβ⟩ := Multiset.mem_map.1 hi
-    have c := congrArg norm hβ
-    rw [nrm] at c
-    simp only [prod_const, card_univ, Fintype.card_fin, norm_pow, hα, pw] at c
-    have d : q ^ (-(z i).re) ≤ q ^ e := Real.rpow_le_rpow_of_exponent_le hq.le (he.2 ⟨i, rfl⟩)
-    have : q ^ (k * δ) < q ^ (e + 1 / 2) := by
-      rw [← c, Real.rpow_add q0, mul_comm]
-      exact mul_lt_mul' d ((hB i).2.2.2 β hb) (norm_nonneg _) (by positivity)
-    exact (Real.rpow_lt_rpow_left_iff hq).1 this
-
-theorem weights : Weights := by
-  intro m w ν i j k hk
-  have hi := i.2
-  have hw := (w j).2
-  unfold wt
-  refine ⟨fun hn => ?_, ?_⟩
-  · generalize hx : ν j - (if j < i then 1 else 0) - k = x
-    have hx0 : (if i < w j then 1 else 0) ≤ x := by omega
-    rcases eq_or_ne x 0 with h0 | h0
-    · have : ¬ i < w j := fun h => by simp [h, h0] at hx0
-      have h2 : i ≠ w j := fun h => hn ⟨h, by rw [← h]; omega⟩
-      have : w j < i := lt_of_le_of_ne (not_lt.1 this) h2.symm
-      have : ((w j : ℕ) : ℤ) < i := by exact_mod_cast this
-      rw [h0]; omega
-    · have : 1 ≤ x := by split_ifs at hx0 <;> omega
-      have : (m : ℤ) ≤ m * x := by nlinarith
-      omega
-  · rintro ⟨rfl, rfl⟩
-    simp
-
-theorem weightSubst : WeightSubst := by
-  intro K _ m w ν i j k r v T c hr
-  have e : (r ^ m)⁻¹ * v - T = (r ^ m)⁻¹ * (v - r ^ m * T) := by field_simp
-  have p : (r ^ m)⁻¹ = r ^ (-(m : ℤ)) := by simp
-  rw [e, mul_zpow, p, ← zpow_natCast r m, ← zpow_mul, ← zpow_mul]
-  unfold wt
-  split_ifs
-  · have : (m : ℤ) * (ν j - 1 - k) + i - w j
-        = -((m : ℤ) - 1 - i) + -(m : ℤ) + -(m : ℤ) * k + m * ν j + (m - 1 - w j) := by ring
-    rw [this]; simp only [zpow_add₀ hr]; ring
-  · have : (m : ℤ) * (ν j - 0 - k) + i - w j
-        = -((m : ℤ) - 1 - i) + -(m : ℤ) * k + m * ν j + (m - 1 - w j) := by ring
-    rw [this]; simp only [zpow_add₀ hr]; ring
 
 end DirichletSeriesPositivity
 end
@@ -608,40 +488,6 @@ theorem Stable.two_mul_count {T : Multiset ℂ} (h : Stable T) :
     exact inv_le_one_of_one_le₀ (le_of_lt ha)
   have := Multiset.card_eq_countP_add_countP (fun α : ℂ => 1 < ‖α‖) T
   omega
-
-theorem traceLower3 : TraceLowerBoundRankLeThree := by
-  intro T r hc hs hm hr
-  obtain ⟨α, ha, rfl⟩ := hm.1
-  have h2 := hs.two_mul_count
-  have hb := hs.mem ha
-  have nb : ‖(starRingEnd ℂ α)⁻¹‖ = ‖α‖⁻¹ := by rw [norm_inv, Complex.norm_conj]
-  obtain ⟨T1, rfl⟩ := Multiset.exists_cons_of_mem ha
-  have hb' : (starRingEnd ℂ α)⁻¹ ∈ T1 := by
-    refine (Multiset.mem_cons.1 hb).resolve_left fun h => ?_
-    rw [h] at nb
-    have := inv_lt_one_of_one_lt₀ hr
-    linarith
-  obtain ⟨T2, rfl⟩ := Multiset.exists_cons_of_mem hb'
-  rw [Multiset.countP_cons, Multiset.countP_cons, if_pos hr] at h2
-  simp only [Multiset.card_cons] at hc h2
-  have h0 : T2.countP (fun α => 1 < ‖α‖) = 0 := by omega
-  have := norm_trPow_le T2 1 1 fun β hβ => not_lt.1 (Multiset.countP_eq_zero.1 h0 β hβ)
-  have hc' : (T2.card : ℝ) ≤ 1 := by exact_mod_cast (by omega : T2.card ≤ 1)
-  rw [trPow_cons, trPow_cons, ← add_assoc, pow_one, pow_one]
-  have a0 : α ≠ 0 := norm_pos_iff.1 (by linarith)
-  have e : α + (starRingEnd ℂ α)⁻¹ = α * ((1 + (‖α‖ ^ 2)⁻¹ : ℝ) : ℂ) := by
-    have : ((‖α‖ : ℂ)) ^ 2 = α * starRingEnd ℂ α := by
-      rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]; push_cast; rfl
-    push_cast
-    rw [this]
-    have : starRingEnd ℂ α ≠ 0 := by simpa using a0
-    field_simp
-  have n : ‖α + (starRingEnd ℂ α)⁻¹‖ = ‖α‖ + ‖α‖⁻¹ := by
-    rw [e, norm_mul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
-    field_simp
-  have := norm_sub_norm_le (α + (starRingEnd ℂ α)⁻¹) (-trPow T2 1)
-  rw [norm_neg, sub_neg_eq_add] at this
-  linarith
 
 theorem traceLower5 : TraceLowerBoundRankLeFive := by
   intro T r hc hs hm hr
@@ -751,25 +597,6 @@ theorem delta_nonneg (hq : Places q) {t : P → Multiset ℂ} {δ : ℝ}
   obtain ⟨β, hb, h1⟩ := (h v).1.exists_one_le ha (norm_pos_iff.1 (by rw [hα]; positivity))
   have := h1.trans ((h v).2.2 β hb)
   rwa [← Real.rpow_zero (q v), Real.rpow_le_rpow_left_iff q1] at this
-
-theorem prop107a3 : ExponentVanishingRankLeThree := by
-  intro P q t δ hq ht hRS
-  refine ((delta_nonneg hq fun v => (ht v).2).eq_or_lt.resolve_right fun hδ => ?_).symm
-  refine hq.2.2 (((hRS (1 + δ) (by linarith)).mul_left 4).of_nonneg_of_le
-    (fun v => inv_nonneg.2 (by linarith [hq.1 v])) fun v => ?_)
-  have q1 : 1 < q v := by linarith [hq.1 v]
-  have q0 : 0 < q v := by linarith
-  have r1 : 1 < q v ^ δ := Real.one_lt_rpow q1 hδ
-  have a := traceLower3 _ _ (ht v).1 (ht v).2.1 (ht v).2.2 r1
-  rw [Real.rpow_neg q0.le, Real.rpow_add q0, Real.rpow_one]
-  generalize q v ^ δ = r at *
-  have b : r / 2 ≤ r + r⁻¹ - 1 := by
-    have : r * r⁻¹ = 1 := mul_inv_cancel₀ (by linarith)
-    nlinarith [sq_nonneg (r - 1)]
-  have c : (r / 2) ^ 2 ≤ ‖trPow (t v) 1‖ ^ 2 := pow_le_pow_left₀ (by linarith) (b.trans a) 2
-  calc (q v)⁻¹ ≤ r * (q v)⁻¹ := le_mul_of_one_le_left (by positivity) r1.le
-    _ = 4 * ((r / 2) ^ 2 * (q v * r)⁻¹) := by field_simp; norm_num
-    _ ≤ _ := by gcongr
 
 theorem prop107a : ExponentVanishingRankLeFive := by
   intro P q t δ ι _ _ z L Sy D x₀ hq ht hRS hL id1 hS id2

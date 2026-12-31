@@ -68,9 +68,6 @@ theorem pull_smul_id {A : D Λ S} {A' : D Λ Y} (cA : DerivedArrowOver q 0 A' A)
     (r • id A').comp cA q 0 = cA.comp (r • id A) q 0 := by
   rw [smul_comp, comp_smul]
   erw [id_comp, comp_id]
-theorem pull_zero {A B : D Λ S} {A' B' : D Λ Y} (cA : DerivedArrowOver q 0 A' A) (cB : DerivedArrowOver q 0 B' B) {k : ℤ} :
-    (0 : DerivedArrowOver (𝟙 Y) k A' B').comp cB q k = cA.comp (0 : DerivedArrowOver (𝟙 S) k A B) q k := by
-  rw [zero_comp, comp_zero]
 theorem pull_sum {A B : D Λ S} {A' B' : D Λ Y} (cA : DerivedArrowOver q 0 A' A) (cB : DerivedArrowOver q 0 B' B) {k : ℤ} {ι : Type*}
     (s : Finset ι) {α : ι → DerivedArrowOver (𝟙 S) k A B} {α' : ι → DerivedArrowOver (𝟙 Y) k A' B'}
     (h : ∀ i ∈ s, (α' i).comp cB q k = cA.comp (α i) q k) :

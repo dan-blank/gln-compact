@@ -212,17 +212,6 @@ theorem symAll (H : _root_.AdmissibleField.Prerequisites₂) (k67 : MainClausesA
     · have := (R k).2.2 w
       rwa [e1, e2] at this
 end
-theorem exSym (H : _root_.AdmissibleField.Prerequisites₂) (k67 : MainClausesAdmissible) (E : Exact) : ExSym := by
-  intro K _ a π j S hπ uS ev
-  obtain ⟨⟨n, f⟩, hn, u⟩ := π
-  obtain rfl : n = 2 := hπ
-  obtain ⟨V, uV, sV, R⟩ := symAll H k67 E a f hn u
-  have e : S = V j := H.I.smo K _ _ uS (uV j) (by
-    filter_upwards [ev, sV j, TotallyRealFunctoriality.ae_pair H.I u] with v h1 h2 h3
-    obtain ⟨-, x, y, -, hab, -⟩ := h3
-    rw [h1 x y (by rw [isobaric_satake_singleton]; exact hab), h2 x y hab])
-  subst e
-  exact R j
 theorem symmetricPowerClause_holds (H : _root_.AdmissibleField.Prerequisites₂) (k67 : MainClausesAdmissible) (E : Exact) : SymmetricPowerClause₂ := by
   intro K _ a π hπ j
   obtain ⟨⟨n, f⟩, hn, u⟩ := π

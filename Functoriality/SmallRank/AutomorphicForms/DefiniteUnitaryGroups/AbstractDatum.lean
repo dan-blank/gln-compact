@@ -177,11 +177,6 @@ theorem same_symm {F : Fld} {P P' : Ideal Zb} (h : Same F P P') : Same F P' P :=
   obtain ⟨g, hg, rfl⟩ := h
   exact ⟨g⁻¹, inv_mem hg, by rw [inv_smul_smul]⟩
 
-theorem not_same_of_far {F : Fld} {P P' : Ideal Zb} (hP : P.IsMaximal) (h : PolarisedDeformation.Far P P') : ¬ Same F P P' := by
-  intro hs
-  obtain ⟨p, hp, hpP⟩ := CharactersWithLocalConditions.exists_prime_under P
-  exact h p hp hpP ((same_nat hs p).1 hpP)
-
 theorem liesOver_iff_place_eq {K : Fld} [NumberField K] (w : Pl K) {P : Ideal Zb} (hP : P.IsMaximal) :
     Ov w P ↔ (PolarisedDeformation.pt K P hP).v = w :=
   ⟨fun h => HeightOneSpectrum.ext h.2, fun h => ⟨hP, by rw [← h]; rfl⟩⟩
@@ -396,14 +391,6 @@ theorem rM_list_prod (L : List (Matrix (Fin d) (Fin d) (Ol l))) : rM L.prod = (L
   rw [show (rM : _ → Matrix (Fin d) (Fin d) (kl l)) =
     ((residue (Ol l)).mapMatrix : Matrix (Fin d) (Fin d) (Ol l) →+* _) from rfl]
   exact map_list_prod _ L
-
-theorem prod_mulVec {R : Type} [CommRing R] (L : List (Matrix (Fin d) (Fin d) R)) (s : Matrix (Fin d) (Fin d) R → R)
-    (v : Fin d → R) (h : ∀ S ∈ L, S *ᵥ v = s S • v) : L.prod *ᵥ v = (L.map s).prod • v := by
-  induction L with
-  | nil => simp
-  | cons S L ih =>
-    rw [List.prod_cons, ← Matrix.mulVec_mulVec, ih fun S' h' => h S' (List.mem_cons_of_mem _ h'),
-      Matrix.mulVec_smul, h S (List.mem_cons_self), List.map_cons, List.prod_cons, smul_smul, mul_comm]
 
 theorem prod_mulVec' {R X : Type} [CommRing R] (L : List X) (M : X → Matrix (Fin d) (Fin d) R) (s : X → R)
     (v : Fin d → R) (h : ∀ y ∈ L, M y *ᵥ v = s y • v) : (L.map M).prod *ᵥ v = (L.map s).prod • v := by

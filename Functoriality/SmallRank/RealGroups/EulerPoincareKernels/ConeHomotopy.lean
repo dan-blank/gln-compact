@@ -246,7 +246,6 @@ section gen
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 abbrev EndV (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] := V →L[ℝ] V
 def toE (f : V →ₗ[ℝ] V) : EndV V := LinearMap.toContinuousLinearMap f
-theorem toE_apply₂ (f : V →ₗ[ℝ] V) (v : V) : toE f v = f v := rfl
 end gen
 def lM (c : CochainMatrix N δ) : EndV (CochainMatrix N δ) := toE (LinearMap.mulLeft ℝ c)
 def rM (c : CochainMatrix N δ) : EndV (CochainMatrix N δ) := toE (LinearMap.mulRight ℝ c)
@@ -499,8 +498,6 @@ theorem pR_apply₂ (g : GC N) (v : CochainMatrix N δ) : pR w g v = v * wW w g�
 theorem continuous_pR₂ : Continuous (pR w) := continuous_rightMul_cochainMatrix ((sm_LL_wW w).inv.cont)
 def Phm (Φ : GC N → RealExteriorMatrix (Sy.ιP N)) (y : GC N) : RealExteriorMatrix (Sy.ιP N) := rev (Φ y⁻¹)
 variable {Φ : GC N → RealExteriorMatrix (Sy.ιP N)}
-theorem transpose_Lam_adp_inv {k : GC N} (hk : k ∈ (SymmetricComplexGL N).K) : (Lam ((SymmetricComplexGL N).adp k⁻¹))ᵀ = Lam ((SymmetricComplexGL N).adp k) := by
-  rw [(SymmetricComplexGL N).adp_inv_eq_transpose hk, Lam_transpose, transpose_transpose]
 theorem rev_K {k : GC N} (hk : k ∈ (SymmetricComplexGL N).K) : rev (Lam ((SymmetricComplexGL N).adp k)) = Lam ((SymmetricComplexGL N).adp k⁻¹) := by
   rw [rev_lam ((SymmetricComplexGL N).adjointP_orthogonal k hk) ((SymmetricComplexGL N).det_adp_eq_one hk), (SymmetricComplexGL N).adp_inv_eq_transpose hk, Lam_transpose]
 theorem reversal_transpose_exteriorAdjoint {k : GC N} (hk : k ∈ (SymmetricComplexGL N).K) : rev (Lam ((SymmetricComplexGL N).adp k))ᵀ = Lam ((SymmetricComplexGL N).adp k) := by

@@ -97,9 +97,6 @@ theorem ufd_stalk (R : Type) [CommRing R] [IsDedekindDomain R] {T : Scheme.{0}} 
   have hd : IsDomain (T.presheaf.stalk x) := IsRegularLocalRing.isDomain _
   exact ⟨hd, IsRegularRing.uniqueFactorizationMonoid_of_isLocalRing _⟩
 
-theorem isNoeth_stalk {T : Scheme.{0}} [IsLocallyNoetherian T] (x : T) : IsNoetherianRing (T.presheaf.stalk x) :=
-  inferInstance
-
 theorem val_of_dim (B : Type) [CommRing B] [IsDomain B] [IsLocalRing B] [IsNoetherianRing B] [IsIntegrallyClosed B]
     (h : ringKrullDim B ≤ 1) : ValuationRing B := by
   by_cases hf : IsField B
@@ -1159,9 +1156,6 @@ def GraphClosed : Prop := ∀ (R K : Type) [CommRing R] [Field K] [Algebra R K] 
   aK ≫ gK = fK → ∀ (h₁ : jX ≫ f = (aK ≫ jY) ≫ g)
     (h₂ : pullback.lift jX (aK ≫ jY) h₁ ≫ pullback.fst f g ≫ f = fK ≫ spm (algebraMap R K)),
     IsClosedImmersion (pullback.lift _ fK h₂)
-def ProperMonoIso : Prop := ∀ (R K : Type) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
-  [IsFractionRing R K] (X XK Z : SmallScheme₄) (f : X ⟶ Sp R) (fK : XK ⟶ Sp K) (j : XK ⟶ X) (q : Z ⟶ X) (s : XK ⟶ Z),
-  IsPullback j fK f (spm (algebraMap R K)) → Flat f → IsProper q → Mono q → s ≫ q = j → IsIso q
 def FlatCorrValuativeProper : Prop := ∀ (R : Type) [CommRing R] [IsDedekindDomain R] [CharZero R] (X X' C : SmallScheme₄) (f : X ⟶ Sp R)
   (f' : X' ⟶ Sp R) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (c : C ⟶ X) (c' : C ⟶ X')
   (h : c' ≫ f' = c ≫ f), IsFiniteOverQuasiProjective f' → LocallyOfFiniteType f' → IsFinite (pullback.lift c' c h) → Flat (c ≫ f) →
@@ -1182,30 +1176,6 @@ def HeckeModelHypotheses₂ {i i' : Lev D} (δ : D.G) {R : Type} [CommRing R] {s
     (jM : SK.M ⟶ S.M) (j : SK.X ⟶ S.X) (jM' : S'K.M ⟶ S'.M) (j' : S'K.X ⟶ S'.X) (aK : S'K.X ⟶ SK.X) : Prop :=
   Function.Injective s₀ ∧ i.Ok s₀ ∧ i'.Ok s₀ ∧ (∀ a ∈ i'.K, δ⁻¹ * a * δ ∈ i.K) ∧ IsUnit (i.m : R) ∧
     IsUnit (i'.m : R) ∧ IsGenericFibreModel S SK jM j ∧ IsGenericFibreModel S' S'K jM' j' ∧ HeckePointDescription SK S'K δ aK ∧ IsogCl SK S'K δ aK
-def HeckeGraphClosureMono : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i i' : Lev D) (δ : D.G) (R : Type)
-  [CommRing R] [IsDedekindDomain R] [CharZero R] (K : Type) [Field K] [Algebra R K] [IsFractionRing R K]
-  (s₀ : 𝓞 k →+* R) (S : Sh i s₀) (S' : Sh i' s₀) (SK : Sh i ((algebraMap R K).comp s₀))
-  (S'K : Sh i' ((algebraMap R K).comp s₀)) (jM : SK.M ⟶ S.M) (j : SK.X ⟶ S.X) (jM' : S'K.M ⟶ S'.M)
-  (j' : S'K.X ⟶ S'.X) (aK : S'K.X ⟶ SK.X) (Z : SmallScheme₄) (c : Z ⟶ pullback S'.f S.f) (jZ : S'K.X ⟶ Z),
-  HeckeModelHypotheses₂ δ S S' SK S'K jM j jM' j' aK → IsClosedImmersion c → jZ ≫ c ≫ pullback.fst S'.f S.f = j' →
-  jZ ≫ c ≫ pullback.snd S'.f S.f = aK ≫ j →
-  IsPullback jZ S'K.f (c ≫ pullback.fst S'.f S.f ≫ S'.f) (spm (algebraMap R K)) →
-  Flat (c ≫ pullback.fst S'.f S.f ≫ S'.f) →
-  Mono (c ≫ pullback.fst S'.f S.f) ∧
-  ∀ (T L : Type) [CommRing T] [IsDomain T] [IsDiscreteValuationRing T] [Field L] [CharZero L] [Algebra T L]
-    [IsFractionRing T L] (x : Sp T ⟶ S'.X) (z : Sp L ⟶ Z) (s : R →+* T), x ≫ S'.f = spm s →
-    Function.Injective s → z ≫ c ≫ pullback.fst S'.f S.f = spm (algebraMap T L) ≫ x →
-    ∃ (T' L' : Type) (_ : CommRing T') (_ : IsDomain T') (_ : IsLocalRing T') (_ : Field L') (_ : Algebra T' L')
-      (_ : IsFractionRing T' L') (φ : T →+* T') (_ : IsLocalHom φ) (χ : L →+* L') (x' : Sp T' ⟶ S.X),
-      χ.comp (algebraMap T L) = (algebraMap T' L').comp φ ∧
-      spm (algebraMap T' L') ≫ x' = spm χ ≫ z ≫ c ≫ pullback.snd S'.f S.f
-def HkExt : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i i' : Lev D) (δ : D.G) (R : Type)
-  [CommRing R] [IsDedekindDomain R] [CharZero R] (K : Type) [Field K] [Algebra R K] [IsFractionRing R K]
-  (s₀ : 𝓞 k →+* R) (S : Sh i s₀) (S' : Sh i' s₀) (SK : Sh i ((algebraMap R K).comp s₀))
-  (S'K : Sh i' ((algebraMap R K).comp s₀)) (jM : SK.M ⟶ S.M) (j : SK.X ⟶ S.X) (jM' : S'K.M ⟶ S'.M)
-  (j' : S'K.X ⟶ S'.X) (aK : S'K.X ⟶ SK.X) (a : S'.X ⟶ S.X),
-  HeckeModelHypotheses₂ δ S S' SK S'K jM j jM' j' aK → a ≫ S.f = S'.f → j' ≫ a = aK ≫ j →
-  IsFinite a ∧ Etale a ∧ HeckePointDescription S S' δ a ∧ IsogCl S S' δ a
 namespace WeakIsogenyClause
 theorem isog_weak {i i' : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} {S : Sh i s₀} {S' : Sh i' s₀} {δ : D.G}
     {a : S'.X ⟶ S.X} (h : IsogCl S S' δ a) :
@@ -1251,9 +1221,6 @@ def IsogClN {i i' : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : 
         Hom.m φΩ ≫ g' = g ≫ Hom.m φ →
         Rel δ p p' → IsLevelImageBy i' p v θ → IsLevelImageBy i p' v' θ' →
         ∀ y, Hom.app φΩ _ (Hom.app θ _ (p.μ.η (δ • y))) = Hom.app θ' _ (p'.μ.η (m • y))
-theorem isogCl_iff {i i' : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} {S : Sh i s₀} {S' : Sh i' s₀} {δ : D.G}
-    {a : S'.X ⟶ S.X} : IsogCl S S' δ a ↔ ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ m ∣ n ∧ IsUnit (n : R) ∧ IsogClN S S' δ a m n :=
-  Iff.rfl
 def IsogExtU : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i i' : Lev D) (δ : D.G) (R : Type)
   [CommRing R] [IsDedekindDomain R] [CharZero R] (K : Type) [Field K] [Algebra R K] [IsFractionRing R K]
   (s₀ : 𝓞 k →+* R) (S : Sh i s₀) (S' : Sh i' s₀) (SK : Sh i ((algebraMap R K).comp s₀))
@@ -1422,11 +1389,6 @@ theorem graphClosed_holds₂ : GraphClosed := by
   have hc : IsClosedImmersion (pullback.lift (pullback.lift jX (aK ≫ jY) h₁) fK h₂ ≫ π) := by
     rw [e]; infer_instance
   exact MorphismProperty.of_postcomp (W := @IsClosedImmersion) (W' := @IsSeparated) _ π hsep hc
-
-theorem properMonoIso_holds₂ : ProperMonoIso := by
-  intro R K _ _ _ _ _ X XK Z f fK j q s hX hf hp hm hs
-  have : IsClosedImmersion q := (IsClosedImmersion.iff_isProper_and_mono q).2 ⟨hp, hm⟩
-  exact (((clos_holds R K).2 X XK f fK j hX).1 Z q) ⟨s, hs⟩
 
 end MiddleDegreeVanishing.SG
 end

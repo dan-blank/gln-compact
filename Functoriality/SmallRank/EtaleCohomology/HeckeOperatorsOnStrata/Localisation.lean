@@ -129,31 +129,11 @@ def CCComp (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlg
       c''.IsCorrespondenceWeight b (μ'.sum fun m a => a • μ m)
 def CorrespondenceWithTrace.Img {κ : Type} [Field κ] {X : SmallScheme₂} {f : X ⟶ Sp κ} (c : CorrespondenceWithTrace Λ f) : Prop :=
   IsClosedImmersion (pullback.lift c.c₁ c.c₂ c.ov : c.C ⟶ pullback f f)
-def CorrespondenceLinearCombination (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
-  (c c' : CorrespondenceWithTrace Λ f) (a a' : Λ), ∃ c'' : CorrespondenceWithTrace Λ f, c''.Img ∧ (∀ x' x, c''.Rel x' x ↔ c.Rel x' x ∨ c'.Rel x' x) ∧
-    (∀ s₂ s₁ (h : c.Adm s₂ s₁) (h' : c'.Adm s₂ s₁), ∃ h'' : c''.Adm s₂ s₁,
-      ∀ n y z z', c.IsCorrespondenceImage h n y z → c'.IsCorrespondenceImage h' n y z' → c''.IsCorrespondenceImage h'' n y (a • z + a' • z')) ∧
-    ∀ x μ μ', c.IsCorrespondenceWeight x μ → c'.IsCorrespondenceWeight x μ' → c''.IsCorrespondenceWeight x (a • μ + a' • μ')
 def CCGraph (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
   (F : X ⟶ X) (hF : F ≫ f = f), ∃ c : CorrespondenceWithTrace Λ f, (∀ x' x : RationalPointOver₂ f, c.Rel x' x ↔ x'.1 = x.1 ≫ F) ∧
     (∀ s₂ s₁ (h : s₂.ClosedPairMapsTo F s₁), ∃ h' : c.Adm s₂ s₁, ∀ n y, c.IsCorrespondenceImage h' n y (localisedCohomologyPullback h n y)) ∧
     ∀ x : RationalPointOver₂ f, c.IsCorrespondenceWeight x (Finsupp.single ⟨x.1 ≫ F, by rw [Category.assoc, hF, x.2]⟩ 1)
-def CCVan1 (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
-  (c : CorrespondenceWithTrace Λ f) (s₂ s₁ : ClosedPair X) (h : c.Adm s₂ s₁),
-  (∀ x : RationalPointOver₂ f, x.pt ∈ s₂.T → x.pt ∉ s₂.T' → {x' | c.Rel x' x}.Finite ∧ c.IsCorrespondenceWeight x 0) →
-  ∀ n y z, c.IsCorrespondenceImage h n y z → z = 0
-def CCVan2 (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X Xb : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
-  (fb : Xb ⟶ Sp κ) (j : X ⟶ Xb) [IsOpenImmersion j], IsProj fb → j ≫ fb = f → ∀ (n : ℕ) [SmoothOfRelativeDimension n f]
-  (c : CorrespondenceWithTrace Λ f) (Y B : Set X), c.Img → IsClosed Y → IsClosed B → B ⊆ Y → (∃ m, m + 1 ≤ n ∧ TrLe f Y m) →
-  (∃ m, m + 2 ≤ n ∧ TrLe f B m) → (∀ x : RationalPointOver₂ f, x.pt ∉ Y → c.IsCorrespondenceWeight x 0) →
-  (∀ x : RationalPointOver₂ f, x.pt ∉ B → {x' | c.Rel x' x}.Finite) →
-  (∀ x : RationalPointOver₂ f, x.pt ∈ B → ∃ T : Set X, IsClosed T ∧ TrLe f T 1 ∧ ∀ x', c.Rel x' x → x'.pt ∈ T) →
-  ∀ s₂ s₁ (h : c.Adm s₂ s₁) n y z, c.IsCorrespondenceImage h n y z → z = 0
 def ClosedPair.co {X : SmallScheme₂} (E : Set X) (hE : IsClosed E) : ClosedPair X := ⟨Set.univ, E, isClosed_univ, hE⟩
-def ProjectiveLineFrobenius (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] (Q : P1 (Sp κ)) (N : ℕ) (Fr : Q.P ⟶ Q.P),
-  IsFrobeniusOnProjectiveLine Q N Fr → 0 < N → ∀ (E : Set Q.P) (hE : IsClosed E), E.Finite → (∀ x ∈ E, Fr.base x = x) →
-  ∀ (h : (ClosedPair.co E hE).ClosedPairMapsTo Fr (ClosedPair.co E hE)) (n : ℤ) (y : LocallyClosedCohomology Λ (ClosedPair.co E hE) n),
-    (n = 0 ∨ n = 1 → localisedCohomologyPullback h n y = y) ∧ (n = 2 → localisedCohomologyPullback h n y = (N : Λ) • y) ∧ (n ≠ 0 ∧ n ≠ 1 ∧ n ≠ 2 → y = 0)
 end MiddleDegreeVanishing
 end
 end
@@ -172,29 +152,6 @@ def GenLink (Λ : Type) [CommRing Λ] (l : ℕ) : Prop := ∀ (O K : Type) [Comm
     ∀ (p : A.Lifts) (μ : A.Pts →₀ Λ), {x' | c.Rel x' p.red}.Finite →
       (∀ x', μ x' = (Nat.card {y : Sp O ⟶ c.C // y ≫ c.c₂ = p.1 ∧ ∃ r : A.Lifts, r.1 = y ≫ c.c₁ ∧ r.red = x'} : Λ)) →
       cs.IsCorrespondenceWeight p.red μ
-def L5c (Λ : Type) [CommRing Λ] (l : ℕ) : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f],
-  (l : κ) ≠ 0 → ∀ (N : ℕ) (c : CorrespondenceWithTrace Λ f) (F Φ : X ⟶ X) (S : X ≅ X), c.Img → IsProper c.c₁ → F ≫ f = f → S.hom ≫ f = f →
-  Φ = F ≫ F ≫ S.inv → ∀ (hΦf : Φ ≫ f = f) (SS B T' : Set X) (hS : IsClosed SS) (hB : IsClosed B) (hT : IsClosed T'), SS ⊆ B →
-  (∀ x : RationalPointOver₂ f, x.pt ∈ SS → x.1 ≫ Φ = x.1) →
-  (∀ x : RationalPointOver₂ f, x.pt ∈ B → (x.1 ≫ Φ) (closedPoint κ) ∈ B) →
-  (∀ x : RationalPointOver₂ f, x.pt ∈ T' ↔ (x.1 ≫ Φ) (closedPoint κ) ∈ T') →
-  (∀ y x' : RationalPointOver₂ f, c.Rel y x' → (y.pt ∈ T' ↔ x'.pt ∈ T')) →
-  (∀ y x' : RationalPointOver₂ f, c.Rel y x' → x'.pt ∈ SS → y.pt ∈ B) →
-  (∀ y : RationalPointOver₂ f, y.pt ∈ B → y.pt ∉ SS → ∃! x' : RationalPointOver₂ f, x'.pt ∈ SS ∧ c.Rel y x') →
-  (∀ y x' : RationalPointOver₂ f, c.Rel y x' → x'.pt ∈ SS → c.Rel ⟨y.1 ≫ Φ, by rw [Category.assoc, hΦf, y.2]⟩ x') →
-  (∀ x' : RationalPointOver₂ f, x'.pt ∈ SS → {y : RationalPointOver₂ f | y.pt ∈ SS ∧ c.Rel y x'}.Finite) →
-  (∀ x' : RationalPointOver₂ f, x'.pt ∈ SS → (∀ y : RationalPointOver₂ f, c.Rel y x' → y.pt ∈ SS) ∨
-    ∃ (Q : P1 (Sp κ)) (Fr : Q.P ⟶ Q.P) (G : SmallScheme₂) (a : G ⟶ X) (b : G ⟶ Q.P) (h : a ≫ f = b ≫ Q.p),
-      IsFrobeniusOnProjectiveLine Q N Fr ∧ IsClosedImmersion (pullback.lift a b h) ∧ IsReduced G ∧
-      (∀ t : Sp κ ⟶ Q.P, t ≫ Q.p = 𝟙 _ → ∃! z : Sp κ ⟶ G, z ≫ b = t) ∧
-      (∀ y : RationalPointOver₂ f, c.Rel y x' ↔ ∃ z, z ≫ a = y.1) ∧
-      (∀ z : Sp κ ⟶ G, z ≫ a ≫ f = 𝟙 _ → ∃ z', z' ≫ a = z ≫ a ≫ Φ ∧ z' ≫ b = z ≫ b ≫ Fr) ∧
-      (∀ (y : RationalPointOver₂ f) (z z' : Sp κ ⟶ G), z ≫ a = y.1 → z' ≫ a = y.1 → y.pt ∉ SS → z = z') ∧
-      ∀ (y : RationalPointOver₂ f) (z : Sp κ ⟶ G), z ≫ a = y.1 → y.pt ∈ SS → z ≫ b ≫ Fr = z ≫ b) →
-  ∀ (h : (ClosedPair.mk B (B ∩ T') hB (hB.inter hT)).ClosedPairMapsTo Φ (ClosedPair.mk B (B ∩ T') hB (hB.inter hT))) (n : ℤ)
-    (y : LocallyClosedCohomology Λ (ClosedPair.mk B (B ∩ T') hB (hB.inter hT)) n),
-    ((localisedCohomologyPullback (Λ := Λ) h n - LinearMap.id) ^ 3 * (localisedCohomologyPullback (Λ := Λ) h n - (N : Λ) • LinearMap.id) :
-      Module.End Λ (LocallyClosedCohomology Λ (ClosedPair.mk B (B ∩ T') hB (hB.inter hT)) n)) y = 0
 end MiddleDegreeVanishing
 end
 end

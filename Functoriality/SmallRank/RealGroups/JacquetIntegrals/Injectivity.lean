@@ -436,67 +436,9 @@ noncomputable section
 namespace ArchimedeanWhittakerTheory.Jac
 open AutomorphicRepresentationsGL RankinSelbergTheory
 open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (IsArchimedeanUnitriangular genericUnipotentCharacter)
-theorem norm_le_row {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {x : Matrix (Fin n) (Fin n) 𝕜} {R : ℝ} (h0 : 0 ≤ R) (h : ∀ a, ∑ c, ‖x a c‖ ≤ R) : ‖x‖ ≤ R := by
-  rw [Matrix.linfty_opNorm_def]
-  have : (Finset.univ.sup fun i => ∑ j, ‖x i j‖₊) ≤ R.toNNReal := Finset.sup_le fun a _ => NNReal.coe_le_coe.1 (by
-    rw [Real.coe_toNNReal _ h0]
-    simpa only [NNReal.coe_sum, coe_nnnorm] using h a)
-  exact (NNReal.coe_le_coe.2 this).trans_eq (Real.coe_toNNReal _ h0)
-theorem norm_uG_le {𝕜 : Type} [RCLike 𝕜] {n : ℕ} (y : AboveDiagonalIndex₃ n → 𝕜) : ‖(uG y).val‖ ≤ 1 + n * ‖y‖ := by
-  refine norm_le_row (by positivity) fun a => ?_
-  have h1 : ∀ c, ‖(1 : Matrix (Fin n) (Fin n) 𝕜) a c‖ = if c = a then 1 else 0 := fun c => by
-    by_cases h : c = a
-    · subst h; simp
-    · simp [h, Matrix.one_apply_ne (Ne.symm h)]
-  have h2 : ∀ c, ‖sU y a c‖ ≤ ‖y‖ := fun c => by
-    unfold sU
-    split_ifs with h
-    · exact norm_le_pi_norm y _
-    · simp
-  calc ∑ c, ‖(uG y).val a c‖ ≤ ∑ c, (‖(1 : Matrix (Fin n) (Fin n) 𝕜) a c‖ + ‖y‖) := Finset.sum_le_sum fun c _ => by
-        rw [unitriangularOf_val, Matrix.add_apply]
-        exact (norm_add_le _ _).trans (add_le_add_right (h2 c) _)
-    _ = 1 + n * ‖y‖ := by
-        rw [Finset.sum_add_distrib]
-        simp [h1]
 variable {K : Type} [Field K] [NumberField K] {m : ℕ}
-theorem norm_rI_uY_le (Y : ArchimedeanUnipotentCoordinates K m) : ‖rI (unipotentOfCoordinates₃ Y)‖ ≤ 1 + m * ‖Y‖ := by
-  have h0 : 0 ≤ 1 + m * ‖Y‖ := by positivity
-  have e1 : ∀ w, ‖Y.1 w‖ ≤ ‖Y‖ := fun w => (norm_le_pi_norm Y.1 w).trans (norm_fst_le Y)
-  have e2 : ∀ w, ‖Y.2 w‖ ≤ ‖Y‖ := fun w => (norm_le_pi_norm Y.2 w).trans (norm_snd_le Y)
-  have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-  rw [Prod.norm_def]
-  refine max_le ((pi_norm_le_iff_of_nonneg h0).2 fun w => ?_) ((pi_norm_le_iff_of_nonneg h0).2 fun w => ?_)
-  · exact (norm_uG_le (Y.1 w)).trans (by nlinarith [e1 w])
-  · exact (norm_uG_le (Y.2 w)).trans (by nlinarith [e2 w])
 def Dec : Prop := ∀ (K : Type) [Field K] [NumberField K] (m M : ℕ), ∃ c : ℝ, ∀ e l μ f, Cone c μ → Sect e l μ f →
   ∃ (C : ℝ) (r : ℕ), ∀ u, IsArchimedeanUnitriangular u → ∀ g, ‖f (ArchimedeanAntidiagonal K m * u * g)‖ ≤ C * ht g ^ r * (1 + ‖rI u‖) ^ (-(M : ℝ))
-theorem dec_all : Dec := by
-  intro K _ _ m M
-  refine ⟨M, fun e l μ f hc hf => ?_⟩
-  obtain ⟨C, r, h0, hb⟩ := dec (Nat.cast_nonneg M) hc hf
-  have D0 : (0 : ℝ) < m + 2 := by positivity
-  refine ⟨C * ((m : ℝ) + 2) ^ (M : ℝ), r, fun u hu g => ?_⟩
-  obtain ⟨Y, hY⟩ := eY.surjective (⟨u, L1.mem_archimedeanUnipotent_iff.2 hu⟩ : ArchUnipotent K m)
-  have eu : unipotentOfCoordinates₃ Y = u := congrArg Subtype.val hY
-  rw [← eu]
-  have h1 : 1 + ‖rI (unipotentOfCoordinates₃ Y)‖ ≤ ((m : ℝ) + 2) * (1 + ‖Y‖) := by
-    have := norm_rI_uY_le Y
-    have : 0 ≤ ‖Y‖ := norm_nonneg Y
-    have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-    nlinarith
-  have p1 : 0 < 1 + ‖rI (unipotentOfCoordinates₃ Y)‖ := by positivity
-  have p2 : 0 < 1 + ‖Y‖ := by positivity
-  have h2 : (((m : ℝ) + 2) * (1 + ‖Y‖)) ^ (-(M : ℝ)) ≤ (1 + ‖rI (unipotentOfCoordinates₃ Y)‖) ^ (-(M : ℝ)) :=
-    Real.rpow_le_rpow_of_nonpos p1 h1 (by simp)
-  rw [Real.mul_rpow D0.le p2.le, Real.rpow_neg D0.le] at h2
-  have h3 : (1 + ‖Y‖) ^ (-(M : ℝ)) ≤ ((m : ℝ) + 2) ^ (M : ℝ) * (1 + ‖rI (unipotentOfCoordinates₃ Y)‖) ^ (-(M : ℝ)) := by
-    have q : 0 < ((m : ℝ) + 2) ^ (M : ℝ) := Real.rpow_pos_of_pos D0 _
-    have := mul_le_mul_of_nonneg_left h2 q.le
-    rwa [← mul_assoc, mul_inv_cancel₀ q.ne', one_mul] at this
-  have H : 0 ≤ C * ht g ^ r := mul_nonneg h0 (pow_nonneg (by linarith [ht_ge g]) r)
-  refine (hb Y g).trans ((mul_le_mul_of_nonneg_left h3 H).trans (le_of_eq ?_))
-  ring
 end ArchimedeanWhittakerTheory.Jac
 end
 end

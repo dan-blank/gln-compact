@@ -69,24 +69,6 @@ theorem qAE (H : TotallyRealFunctoriality.TemperednessDescent.Hy) (tg : TGx) (c 
     · have := h
       obtain ⟨cc, hc, -⟩ := tg k (.inr h)
       exact (c k cc hc (exI φ) (i k φ) π u).2 hφ
-theorem exponent_bound_at_place_of_ae (tg : TGx) (d : ExponentBelowHalfExists) (I : AutomorphicTensorProduct.In) {k : Fld} [NumberField k] (c : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k) (hc : HasTensorProductsForInvolution c)
-    (π : CF k) (δ : ℝ) (u : π.f.Unitary) (b : ExponentBoundAE {π} δ) : ∀ v, SphericalAtConjugatePair c {π} v → Bd {π} v δ := by
-  have : Infinite (AutomorphicTensorProduct.Pl k) := WeilDeligneTheory.A.infinite_heightOneSpectrum₂
-  obtain ⟨δ₀, -, -, T⟩ := d k c hc {π} (TotallyRealFunctoriality.unit_one π.2 u) (Multiset.singleton_ne_zero π)
-  have s := AutomorphicTensorProduct.sph_ev I {π}
-  have s' : ∀ᶠ v in cofinite, SphI {π} (c v) := hc.1.injective.tendsto_cofinite.eventually s
-  obtain ⟨v₀, b₀, s₀, s₁⟩ := (b.and (s.and s')).exists
-  obtain ⟨α, hα, e⟩ := (T v₀ ⟨s₀, s₁⟩).2
-  have l : δ₀ ≤ δ := by
-    have := b₀ α hα
-    rw [e] at this
-    exact (Real.rpow_le_rpow_left_iff (SymplecticTransfer.one_lt_residueCard₇ v₀)).1 this
-  exact fun v g α hα => ((T v g).1 α hα).trans (Real.rpow_le_rpow_of_exponent_le (SymplecticTransfer.one_lt_residueCard₇ v).le l)
-theorem exponent_bound_of_ae_of_totallyReal (tg : TGx) (d : ExponentBelowHalfExists) (I : AutomorphicTensorProduct.In) (k : Fld) [NumberField k] [IsTotallyReal k] (π : CF k) (δ : ℝ)
-    (u : π.f.Unitary) (b : ExponentBoundAE {π} δ) (v : AutomorphicTensorProduct.Pl k) (h : SphI {π} v) : Bd {π} v δ := by
-  obtain ⟨cc, hc, e⟩ := tg k (.inl inferInstance)
-  have e' := e inferInstance
-  exact exponent_bound_at_place_of_ae tg d I cc hc π δ u b v ⟨h, by rw [e']; exact h⟩
 end CyclicBaseChange
 end
 end

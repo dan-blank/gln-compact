@@ -44,8 +44,6 @@ abbrev th : GLv (Fin n) v →* GLv (Fin n) v := GeneralLinearGroup.map σ.toRing
 theorem th_val (g : GLv (Fin n) v) (r c) : (th σ g).val r c = σ (g.val r c) := rfl
 theorem th_det (g : GLv (Fin n) v) : (th σ g).val.det = σ g.val.det := by
   exact (RingHom.map_det σ.toRingHom g.val).symm
-theorem th_symm (g : GLv (Fin n) v) : th σ.symm (th σ g) = g := Units.ext <| Matrix.ext fun r c => by
-  simp [th_val]
 theorem th_symm' (g : GLv (Fin n) v) : th σ (th σ.symm g) = g := Units.ext <| Matrix.ext fun r c => by
   simp [th_val]
 variable {σ} (hσ : ∀ x, ‖σ x‖ = ‖x‖)

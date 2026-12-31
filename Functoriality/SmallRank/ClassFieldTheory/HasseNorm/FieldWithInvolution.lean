@@ -658,16 +658,6 @@ theorem near {K : Type} [NormedField K] {n : ℕ} {Y : Type} [TopologicalSpace Y
   rw [Metric.mem_ball, dist_pi_lt_iff hε]
   exact fun i => (dist_pi_lt_iff hε).2 fun j => by rw [dist_eq_norm]; exact hB i j
 
-theorem exists_eps_entrywise_pair_mem_of_nhds {K K' : Type} [NormedField K] [NormedField K'] {n : ℕ} {Y : Type} [TopologicalSpace Y]
-    {Φ : (Fin n → Fin n → K) × (Fin n → Fin n → K') → Y} {t : Fin n → Fin n → K}
-    {t' : Fin n → Fin n → K'} (h : ContinuousAt Φ (t, t')) {U : Set Y} (hU : U ∈ 𝓝 (Φ (t, t'))) :
-    ∃ ε > 0, ∀ B B', (∀ i j, ‖B i j - t i j‖ < ε) → (∀ i j, ‖B' i j - t' i j‖ < ε) → Φ (B, B') ∈ U := by
-  obtain ⟨ε, hε, hb⟩ := Metric.mem_nhds_iff.1 (h.preimage_mem_nhds hU)
-  refine ⟨ε, hε, fun B B' hB hB' => hb ?_⟩
-  rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, dist_pi_lt_iff hε, dist_pi_lt_iff hε]
-  exact ⟨fun i => (dist_pi_lt_iff hε).2 fun j => by rw [dist_eq_norm]; exact hB i j,
-    fun i => (dist_pi_lt_iff hε).2 fun j => by rw [dist_eq_norm]; exact hB' i j⟩
-
 theorem ex_split : ∃ w0 : Pl E, conjPlace E w0 ≠ w0 := by
   obtain ⟨z, -, hs, hz⟩ := ex_z (E := E) ∅
   have hnu : ¬ IsUnit z := fun hu => by

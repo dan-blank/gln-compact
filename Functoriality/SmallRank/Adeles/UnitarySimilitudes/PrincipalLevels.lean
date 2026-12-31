@@ -154,9 +154,6 @@ def integralDualSumLattice : Submodule (𝓞 F) (UnitaryLift.EvenUnitaryIndex 2 
 
 variable {χ ξ}
 
-theorem mem_integralDualSumLattice {y : UnitaryLift.EvenUnitaryIndex 2 → AutomorphicRepresentationsGL.FiniteAdeles₄ F} : y ∈ integralDualSumLattice χ ξ ↔ ∀ i, y (.inl i) ∈ DefiniteUnitaryGroup.finiteIntegralAdeles F ∧ y (.inr i) ∈ dualAdeleSubgroup χ ξ :=
-  Iff.rfl
-
 theorem exists_nsmul_mem_dualAdeleSubgroup (hχ : UnitaryShimuraModels.PELDatumExistence.IsChi χ) : ∃ m : ℕ, 0 < m ∧ ∀ z ∈ DefiniteUnitaryGroup.finiteIntegralAdeles F, m • z ∈ dualAdeleSubgroup χ ξ := by
   obtain ⟨m, hm, hi⟩ := den_int ξ
   refine ⟨m, hm, fun z hz r hr => hχ.int _ ?_⟩
@@ -463,9 +460,6 @@ theorem idealBasisVector_mem (i) : idealBasisVector I i ∈ (I : Submodule (𝓞
 variable (h1 : ∀ a, algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F) a ∈ X ↔ a ∈ (I : Submodule (𝓞 F) F))
   (h2 : ∀ x ∈ X, ∀ n : ℕ, 0 < n → ∃ a : F, ∃ z ∈ X, x = algebraMap F _ a + n • z)
 include h1
-
-theorem co_mem (c : Free.ChooseBasisIndex ℤ I → ℤ) : ∑ i, c i • algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F) (idealBasisVector I i) ∈ X :=
-  sum_mem fun i _ => zsmul_mem ((h1 _).2 (idealBasisVector_mem i)) _
 
 include h2 in
 theorem co_span {x : AutomorphicRepresentationsGL.FiniteAdeles₄ F} (hx : x ∈ X) {n : ℕ} (hn : 0 < n) :

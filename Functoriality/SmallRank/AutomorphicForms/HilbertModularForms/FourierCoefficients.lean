@@ -282,7 +282,6 @@ theorem sv_injective : Function.Injective (sv (F := F)) := by
   intro a b h
   exact (reE w).injective (congrFun h w)
 
-theorem sv_map_add (a b : F) : sv (a + b) = sv a + sv b := by funext w; simp [sv]
 theorem sv_natCast_mul_eq_smul (M : ℕ) (a : F) : sv ((M : F) * a) = (M : ℝ) • sv a := by funext w; simp [sv]
 
 theorem sv_algebraMap_eq_sum_basis_repr (x : 𝓞 F) :
@@ -1796,9 +1795,6 @@ theorem automorphyFactor_mul (g h : GL (Fin 2) ℝ) (hg : 0 < g.val.det) (hh : 0
   rw [this]
   push_cast
   rw [div_mul_div_comm]
-theorem automorphyFactor_ne_zero (g : GL (Fin 2) ℝ) (hg : 0 < g.val.det) (hs : 0 < s.im) : jj g s ≠ 0 := by
-  unfold jj
-  exact div_ne_zero (den_ne g hs) (Complex.ofReal_ne_zero.2 (Real.sqrt_pos.2 hg).ne')
 theorem moebius_one₂ : moebiusAction₃ 1 s = s := by simp [moebiusAction₃]
 theorem jj_one_eq_one : jj 1 s = 1 := by simp [jj]
 end real
@@ -1825,8 +1821,6 @@ theorem weightAutomorphyFactor_mul (k) {γ δ : GL (Fin 2) F} (h : HasTotallyPos
   simp only [jk, ← mul_pow, ← Finset.prod_mul_distrib, realEmbeddingGL2_map_mul]
   congr 1
   exact Finset.prod_congr rfl fun w _ => automorphyFactor_mul _ _ (h.det w) (h'.det w) (hz w)
-theorem weightAutomorphyFactor_ne_zero (k) {γ : GL (Fin 2) F} (h : HasTotallyPositiveDet₂ γ) {z : Pt F} (hz : Up z) : jk k (re2 γ) z ≠ 0 :=
-  pow_ne_zero _ (Finset.prod_ne_zero_iff.2 fun w _ => automorphyFactor_ne_zero _ (h.det w) (hz w))
 def R (k : ℕ) (γ : GL (Fin 2) F) (f f' : Pt F → ℂ) : Prop := ∀ z, Up z → f (act (re2 γ) z) = jk k (re2 γ) z * f' z
 theorem R.refl (k) (f : Pt F → ℂ) : R k 1 f f := fun z _ => by rw [act_one, jk_re2_one_eq_one, one_mul]
 theorem R.eq {k} {f f' : Pt F → ℂ} (h : R k 1 f f') {z} (hz : Up z) : f z = f' z := by

@@ -123,66 +123,6 @@ theorem embeddingsAbove_real [IsTotallyComplex L] (h2 : Module.finrank K L = 2) 
   have h' : conjugation₂ σ ∈ ovE L τ := hτ ▸ conj_mem_embeddingsAbove hσ
   refine ⟨σ, (Finset.eq_of_subset_of_card_le (Finset.insert_subset hσ (Finset.singleton_subset_iff.2 h'))
     (by rw [card_embeddingsAbove h2, Finset.card_pair (conj_ne_of_isTotallyComplex σ).symm])).symm⟩
-theorem res_re [IsTotallyComplex L] (h2 : Module.finrank K L = 2) (χ : Hecke L) (u : RP K) :
-    ∃ σ : L →+* ℂ, ∀ y, (res χ).re u y = χ.χ (iE σ (uR y)) := by
-  obtain ⟨σ, hσ⟩ := embeddingsAbove_real (L := L) h2 (embeddingConj_real u)
-  refine ⟨σ, fun y => ?_⟩
-  rw [re_eq, res_apply]
-  congr 1
-  refine idele_ext_embeddingComponent (fun σ' => ?_) (by rw [iI_snd_eq_map_incF, iE_snd_eq_one]; exact map_one _)
-  rw [ecp_iI_eq_ecp_comp, embeddingComponent_iR, embeddingComponent_iE]
-  have hne := conj_ne_of_isTotallyComplex σ
-  by_cases h : σ'.comp (algebraMap K L) = u.1.embedding
-  · rw [if_pos h]
-    have : σ' ∈ ovE L u.1.embedding := mem_embeddingsAbove.2 h
-    rw [hσ, Finset.mem_insert, Finset.mem_singleton] at this
-    rcases this with rfl | rfl
-    · rw [if_pos rfl, if_neg hne.symm, mul_one]
-    · rw [if_neg hne, if_pos rfl, one_mul, uC_uR_eq_uR]
-  · rw [if_neg h]
-    have : σ' ∉ ovE L u.1.embedding := fun m => h (mem_embeddingsAbove.1 m)
-    rw [hσ, Finset.mem_insert, Finset.mem_singleton, not_or] at this
-    rw [if_neg this.1, if_neg this.2, one_mul]
-theorem res_co (h2 : Module.finrank K L = 2) (χ : Hecke L) (u : CP K) :
-    ∃ σ₁ σ₂ : L →+* ℂ, ∀ z, (res χ).co u z = χ.χ (iE σ₁ z) * χ.χ (iE σ₂ z) := by
-  set τ := u.1.embedding
-  have hτ : conjugation₂ τ ≠ τ := embeddingConj_complex_ne u
-  obtain ⟨σ₁, σ₂, h12, hσ⟩ := Finset.card_eq_two.1 (card_embeddingsAbove (L := L) h2 τ)
-  refine ⟨σ₁, σ₂, fun z => ?_⟩
-  rw [co_eq, res_apply, ← map_mul]
-  congr 1
-  refine idele_ext_embeddingComponent (fun σ' => ?_) (by rw [iI_snd_eq_map_incF, Prod.snd_mul, iE_snd_eq_one, iE_snd_eq_one]; exact (map_one _).trans (mul_one 1).symm)
-  rw [ecp_iI_eq_ecp_comp, embeddingComponent_iC, embeddingComponent_mul, embeddingComponent_iE, embeddingComponent_iE]
-  have m1 : σ₁ ∈ ovE L τ := hσ ▸ Finset.mem_insert_self _ _
-  have m2 : σ₂ ∈ ovE L τ := hσ ▸ Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
-  have c1 := mem_embeddingsAbove.1 (conj_mem_embeddingsAbove m1)
-  have c2 := mem_embeddingsAbove.1 (conj_mem_embeddingsAbove m2)
-  rw [mem_embeddingsAbove] at m1 m2
-  by_cases hA : σ'.comp (algebraMap K L) = τ
-  · have : σ' ∈ ovE L τ := mem_embeddingsAbove.2 hA
-    rw [hσ, Finset.mem_insert, Finset.mem_singleton] at this
-    have hC : σ'.comp (algebraMap K L) ≠ conjugation₂ τ := fun h => hτ (h.symm.trans hA)
-    have n1 : σ' ≠ conjugation₂ σ₁ := fun h => hτ (c1.symm.trans (by rw [← h]; exact hA))
-    have n2 : σ' ≠ conjugation₂ σ₂ := fun h => hτ (c2.symm.trans (by rw [← h]; exact hA))
-    rw [if_pos hA, if_neg hC, mul_one, if_neg n1, if_neg n2, mul_one, mul_one]
-    rcases this with e | e
-    · rw [if_pos e, if_neg (fun h : σ' = σ₂ => h12 (e.symm.trans h)), mul_one]
-    · rw [if_neg (fun h : σ' = σ₁ => h12 (h.symm.trans e)), if_pos e, one_mul]
-  · have n1 : σ' ≠ σ₁ := fun h => hA (by rw [h]; exact m1)
-    have n2 : σ' ≠ σ₂ := fun h => hA (by rw [h]; exact m2)
-    by_cases hC : σ'.comp (algebraMap K L) = conjugation₂ τ
-    · have : conjugation₂ σ' ∈ ovE L τ := by
-        have := conj_mem_embeddingsAbove (mem_embeddingsAbove.2 hC); rwa [embeddingConj_embeddingConj] at this
-      rw [hσ, Finset.mem_insert, Finset.mem_singleton] at this
-      rw [if_neg hA, if_pos hC, one_mul, if_neg n1, if_neg n2, one_mul, one_mul]
-      rcases this with e | e
-      · have e' : σ' = conjugation₂ σ₁ := by rw [← e, embeddingConj_embeddingConj]
-        rw [if_pos e', if_neg (fun h : σ' = conjugation₂ σ₂ => h12 (by rw [← embeddingConj_embeddingConj σ₁, ← e', h, embeddingConj_embeddingConj])), mul_one]
-      · have e' : σ' = conjugation₂ σ₂ := by rw [← e, embeddingConj_embeddingConj]
-        rw [if_neg (fun h : σ' = conjugation₂ σ₁ => h12 (by rw [← embeddingConj_embeddingConj σ₁, ← h, e', embeddingConj_embeddingConj])), if_pos e', one_mul]
-    · have n3 : σ' ≠ conjugation₂ σ₁ := fun h => hC (by rw [h]; exact c1)
-      have n4 : σ' ≠ conjugation₂ σ₂ := fun h => hC (by rw [h]; exact c2)
-      rw [if_neg hA, if_neg hC, if_neg n1, if_neg n2, if_neg n3, if_neg n4]; simp
 end BaseChangeAndInduction.QuadraticCharacterInduction
 end
 end

@@ -14,106 +14,6 @@ theorem half {M : Type} [AddCommGroup M] [Module ℂ M] {x y : M} (h : x + x = y
 def om (e : ν → R) (m : ν → ν → ν → ℂ) (k : ν) : R := ∑ i, ∑ j, m i j k • (e i * e j)
 def dd (e ι N : ν → R) (m : ν → ν → ν → ℂ) : R := ∑ i, e i * N i - ∑ k, om e m k * ι k
 variable {e ι N : ν → R} {m : ν → ν → ν → ℂ}
-theorem e_mul_om_comm (h : CanonicalAnticommutationRelations₂ e ι) (k l : ν) : e l * om e m k = om e m k * e l := by
-  simp only [om, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [← mul_assoc, h.ee l i, neg_mul, mul_assoc, h.ee l j, mul_assoc]; simp
-theorem om_mul_om_comm (h : CanonicalAnticommutationRelations₂ e ι) (k l : ν) : om e m k * om e m l = om e m l * om e m k := by
-  conv_lhs => rw [om]
-  conv_rhs => rw [om.eq_1 e m k]
-  simp only [Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [mul_assoc, e_mul_om_comm h, ← mul_assoc, e_mul_om_comm h, mul_assoc]
-theorem contraction_mul_om (h : CanonicalAnticommutationRelations₂ e ι) (k n : ν) :
-    ι k * om e m n = om e m n * ι k + (∑ l, m k l n • e l - ∑ l, m l k n • e l) := by
-  have : ∀ i j, ι k * (e i * e j) = e i * e j * ι k + ((if k = i then e j else 0) - if k = j then e i else 0) := by
-    intro i j
-    rw [← mul_assoc, h.ie, sub_mul, mul_assoc, h.ie, mul_sub, ← mul_assoc]
-    split_ifs <;> simp <;> abel
-  simp only [om, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc, this, smul_add, smul_sub,
-    Finset.sum_add_distrib, Finset.sum_sub_distrib, smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
-  congr 2
-  rw [Finset.sum_comm]; simp
-theorem mul_om_comm_of_commute (he : ∀ i j, N i * e j = e j * N i) (k l : ν) : N l * om e m k = om e m k * N l := by
-  simp only [om, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [← mul_assoc, he, mul_assoc, he, mul_assoc]
-theorem chevalleyEilenberg_differential_sq_eq_zero (h : CanonicalAnticommutationRelations₂ e ι) (he : ∀ i j, N i * e j = e j * N i) (hi : ∀ i j, N i * ι j = ι j * N i)
-    (br : ∀ i j, N i * N j - N j * N i = ∑ k, m i j k • N k - ∑ k, m j i k • N k)
-    (as : ∀ i j l n, ∑ k, m i j k * m k l n = ∑ k, m j l k * m i k n) :
-    dd e ι N m * dd e ι N m = 0 := by
-  set d1 := ∑ i, e i * N i with hd1
-  set d2 := ∑ k, om e m k * ι k with hd2
-  have sw : ∀ x : ν → ν → R, ∑ i, ∑ j, e i * e j * x j i = -∑ i, ∑ j, e i * e j * x i j := by
-    intro x; rw [Finset.sum_comm]
-    simp only [← Finset.sum_neg_distrib]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [h.ee, neg_mul]
-  have e1 : d1 * d1 = ∑ i, ∑ j, e i * e j * (N i * N j) := by
-    simp only [hd1, Finset.sum_mul_sum]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [mul_assoc, ← mul_assoc (N i), he, mul_assoc, mul_assoc]
-  have e2 : ∑ k, om e m k * N k = ∑ i, ∑ j, e i * e j * ∑ k, m i j k • N k := by
-    simp only [om, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc]
-    rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
-  have h1 : d1 * d1 = ∑ k, om e m k * N k := by
-    apply half
-    have a := sw fun i j => N i * N j
-    have b := sw fun i j => ∑ k, m i j k • N k
-    have c : ∑ i, ∑ j, e i * e j * (N i * N j - N j * N i) =
-        ∑ i, ∑ j, e i * e j * (∑ k, m i j k • N k - ∑ k, m j i k • N k) := by simp only [br]
-    simp only [mul_sub, Finset.sum_sub_distrib] at c
-    rw [a, b, sub_neg_eq_add, sub_neg_eq_add] at c
-    rw [e1, e2, c]
-  have h2 : d1 * d2 + d2 * d1 = ∑ k, om e m k * N k := by
-    simp only [hd1, hd2, Finset.sum_mul_sum]
-    rw [Finset.sum_comm, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [← Finset.sum_add_distrib]
-    have : ∀ l, e l * N l * (om e m k * ι k) + om e m k * ι k * (e l * N l) =
-        if k = l then om e m k * N l else 0 := by
-      intro l
-      rw [mul_assoc, ← mul_assoc (N l), mul_om_comm_of_commute he, mul_assoc, hi, ← mul_assoc, e_mul_om_comm h, mul_assoc (om e m k) (ι k),
-        ← mul_assoc (ι k), h.ie, mul_assoc, ← mul_add, sub_mul, mul_assoc]
-      split_ifs <;> simp
-    simp [this]
-  have h3 : d2 * d2 = 0 := by
-    have a : d2 * d2 = ∑ k, ∑ n, om e m k * om e m n * (ι k * ι n) +
-        ∑ n, (∑ k, om e m k * (∑ l, m k l n • e l - ∑ l, m l k n • e l)) * ι n := by
-      simp only [hd2, Finset.sum_mul_sum, Finset.sum_mul (s := Finset.univ) (f := fun k => om e m k * (_ - _))]
-      rw [Finset.sum_comm (f := fun n k => om e m k * (_ - _) * ι n), ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun n _ => ?_
-      rw [mul_assoc, ← mul_assoc (ι k), contraction_mul_om h]; noncomm_ring
-    have b : ∑ k, ∑ n, om e m k * om e m n * (ι k * ι n) = 0 := by
-      apply half
-      conv_lhs => arg 1; rw [Finset.sum_comm]
-      simp only [← Finset.sum_add_distrib, add_zero]
-      refine Finset.sum_eq_zero fun k _ => Finset.sum_eq_zero fun n _ => ?_
-      rw [om_mul_om_comm h, h.ii]; simp
-    have c : ∀ n, ∑ k, om e m k * (∑ l, m k l n • e l - ∑ l, m l k n • e l) = 0 := by
-      intro n
-      have c1 : ∑ k, om e m k * ∑ l, m k l n • e l = ∑ i, ∑ j, ∑ l, (∑ k, m i j k * m k l n) • (e i * e j * e l) := by
-        simp only [om, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc, Finset.sum_smul, smul_smul, Finset.smul_sum]
-        calc _ = ∑ k, ∑ i, ∑ j, ∑ l, (m i j k * m k l n) • (e i * e j * e l) := by
-              refine Finset.sum_congr rfl fun k _ => ?_
-              rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ => ?_
-              rw [Finset.sum_comm]; simp only [mul_comm]
-          _ = _ := by
-              rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ => ?_
-              rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun j _ => Finset.sum_comm
-      have c2 : ∑ k, om e m k * ∑ l, m l k n • e l = ∑ i, ∑ j, ∑ l, (∑ k, m j l k * m i k n) • (e i * e j * e l) := by
-        simp only [Finset.mul_sum, mul_smul_comm, ← e_mul_om_comm h]
-        simp only [om, Finset.mul_sum, mul_smul_comm, Finset.sum_smul, smul_smul, Finset.smul_sum]
-        rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun j _ => ?_
-        rw [Finset.sum_comm]; simp only [mul_comm, mul_assoc]
-      simp only [mul_sub, Finset.sum_sub_distrib, c1, c2, as, sub_self]
-    simp [a, b, c]
-  rw [dd, ← hd1, ← hd2]
-  calc _ = d1 * d1 - (d1 * d2 + d2 * d1) + d2 * d2 := by noncomm_ring
-    _ = 0 := by rw [h1, h2, h3]; simp
 def HasCommutatorWeight (Θ : R) (s : ℂ) (x : R) : Prop := Θ * x - x * Θ = s • x
 theorem HasCommutatorWeight.mul {Θ x y : R} {s t : ℂ} (h : HasCommutatorWeight Θ s x) (h' : HasCommutatorWeight Θ t y) : HasCommutatorWeight Θ (s + t) (x * y) := by
   unfold HasCommutatorWeight at *
@@ -122,8 +22,6 @@ theorem HasCommutatorWeight.add {Θ x y : R} {s : ℂ} (h : HasCommutatorWeight 
   unfold HasCommutatorWeight at *; rw [smul_add, ← h, ← h']; noncomm_ring
 theorem HasCommutatorWeight.sub {Θ x y : R} {s : ℂ} (h : HasCommutatorWeight Θ s x) (h' : HasCommutatorWeight Θ s y) : HasCommutatorWeight Θ s (x - y) := by
   unfold HasCommutatorWeight at *; rw [smul_sub, ← h, ← h']; noncomm_ring
-theorem HasCommutatorWeight.sub' {Θ Θ' x : R} {s t : ℂ} (h : HasCommutatorWeight Θ s x) (h' : HasCommutatorWeight Θ' t x) : HasCommutatorWeight (Θ - Θ') (s - t) x := by
-  unfold HasCommutatorWeight at *; rw [sub_smul, ← h, ← h']; noncomm_ring
 theorem HasCommutatorWeight.sum {Θ : R} {s : ℂ} {κ : Type} (S : Finset κ) (x : κ → R) (h : ∀ k, HasCommutatorWeight Θ s (x k)) :
     HasCommutatorWeight Θ s (∑ k ∈ S, x k) := by
   unfold HasCommutatorWeight at *; simp only [Finset.mul_sum, Finset.sum_mul, Finset.smul_sum, ← Finset.sum_sub_distrib, h]

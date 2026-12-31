@@ -91,8 +91,6 @@ variable (c : Ctx)
 def T0 (k : c.κ) (j : c.J0) : Matrix (Fin (c.D0 k)) (Fin (c.D0 k)) (OE c.E) :=
   mat (c.b0 k) (c.Tw (OE c.E) j.1.1)
 
-lemma changeCoeff_id {Γ ι A : Type} [CommRing A] (f : Γ → ι → A) : pf (RingHom.id A) f = f := rfl
-
 lemma b0_mem (k : c.κ) (A' : Type) [CommRing A'] (φ : OE c.E →+* A') (i : Fin (c.D0 k)) :
     pf φ (c.b0 k i) ∈ AlgebraicForms₃ c.Δ c.U fun g => (c.τ k g).map φ := by
   rw [← (c.b0_spec k A' φ).2]; exact Submodule.subset_span ⟨i, rfl⟩
@@ -600,16 +598,6 @@ lemma cb_single_one {A X : Type} [CommRing A] [AddCommGroup X] [Module A X] {D :
 namespace Ctx
 variable (c : Ctx)
 
-lemma cb_Mt_reduction (k : c.κ) (j : c.J0) (v : Fin c.dd → c.kE) :
-    cb (A := c.kE) c.γ ((c.LocalisedHeckeMatrix₂ k j).map c.rE *ᵥ v) = c.Tw c.kE j.1.1 (cb (A := c.kE) c.γ v) := by
-  rw [← c.basisComb_incl_mulVec k, Matrix.mulVec_mulVec, ← Matrix.map_mul, c.incl_mul_heckeMatrix, Matrix.map_mul, ← Matrix.mulVec_mulVec,
-    c.T0_map, mat_spec _ _ (fun i => c.sphericalHecke_basis_mem_span k c.kE c.rE j.2.1 i), c.basisComb_incl_mulVec k]
-
-lemma Mt_map_rE_eq (k k' : c.κ) (j : c.J0) : (c.LocalisedHeckeMatrix₂ k j).map c.rE = (c.LocalisedHeckeMatrix₂ k' j).map c.rE := by
-  have hO : ∀ i, c.Tw c.kE j.1.1 (c.γ i) ∈ Submodule.span c.kE (Set.range c.γ) := fun i => by
-    rw [← cb_single_one (A := c.kE) c.γ i, ← c.cb_Mt_reduction k j, ← range_basisCombination]; exact ⟨_, rfl⟩
-  rw [← mat_uniq c.γ c.linearIndependent_gamma _ _ (c.cb_Mt_reduction k j) hO, ← mat_uniq c.γ c.linearIndependent_gamma _ _ (c.cb_Mt_reduction k' j) hO]
-
 def j0 (k : c.κ) : (Fin c.dd → OE c.E) →ₗ[OE c.E] (Fin (c.D0 k) → Ql c.l) where
   toFun y := (c.C0' k).map (io c.E) *ᵥ fun i => (y i : Ql c.l)
   map_add' y y' := by
@@ -808,9 +796,6 @@ def s0 (k : c.κ) : Finset (c.𝒜 k).X := Classical.choose (c.exists_finset_top
 lemma s0_spec (k : c.κ) : (⊤ : Submodule (Ql c.l) (Fin (c.D0 k) → Ql c.l)) ≤ ⨆ x ∈ c.s0 k, c.BaseLevelPieceCoords k x :=
   Classical.choose_spec (c.exists_finset_top_le_iSup_baseLevelPieceCoords k)
 
-def isResiduallyCongruentPoint (k : c.κ) (x : (c.𝒜 k).X) : Prop :=
-  c.BaseLevelPieceCoords k x ≠ ⊥ ∧ ∀ j, ‖c.μ0 k x j - (c.a0 j : Ql c.l)‖ < 1
-
 lemma pieces0 (k : c.κ) :
     (∀ x, (∀ j, ‖c.μ0 k x j - (c.a0 j : Ql c.l)‖ < 1) → ∀ z ∈ c.BaseLevelPieceCoords k x, (c.e0 k).map (io c.E) *ᵥ z = z) ∧
     LinearMap.range (Matrix.toLin' ((c.e0 k).map (io c.E))) ≤
@@ -980,9 +965,6 @@ def BaseLevelOccurrence (c : Ctx) : Prop := ∀ k, (∀ z, ∃ x, (c.𝒜 k).Occ
     AutomorphyLiftingStatement.Iso (Gal c.L) (gen ((c.M0 k).r z)) (gen ((c.𝒜 k).r x))) ∧
   ∀ x, (c.𝒜 k).OccursAtLevel₂ ∅ 0 1 x → HasSameResidualTraces c.L c.ρb ((c.𝒜 k).r x) →
     ∃ z, AutomorphyLiftingStatement.Iso (Gal c.L) (gen ((c.M0 k).r z)) (gen ((c.𝒜 k).r x))
-
-def M0Cong (c : Ctx) : Prop := ∀ k k', ∀ g ∈ Gal c.L, ∀ m i,
-  (c.M0 k).t g m i - (c.M0 k').t g m i ∈ maximalIdeal (OE c.E)
 
 end
 end TameTaylorWilesSystems.TaylorWilesLevels
@@ -1178,8 +1160,6 @@ noncomputable section
 namespace Ctx
 variable (c : Ctx)
 
-lemma occurs_empty_iff_piece_ne_bot (k : c.κ) (x : (c.𝒜 k).X) : (c.𝒜 k).OccursAtLevel₂ ∅ 0 1 x ↔ c.P0 k x ≠ ⊥ := Iff.rfl
-
 lemma baseLevelPieceCoords_ne_bot_iff (k : c.κ) (x : (c.𝒜 k).X) : c.BaseLevelPieceCoords k x ≠ ⊥ ↔ c.P0 k x ≠ ⊥ := by
   rw [Submodule.ne_bot_iff, Submodule.ne_bot_iff]
   constructor
@@ -1195,20 +1175,6 @@ lemma close_of_cg (k : c.κ) (x : (c.𝒜 k).X) (h : HasSameResidualTraces c.L c
   rw [← c.a0_spec j, ReducedTraces.trace_red] at h1
   rw [μ0, ReducedTraces.trace_gen]
   exact (ReducedTraces.res_eq_iff _ ⟨(c.a0 j : Ql c.l), (c.a0 j).2.2⟩).1 h1
-
-lemma t0_cong_Dn (k k' : c.κ) (g : G) (hg : g ∈ c.GoodGeometricFrobenius) (m : Fin c.dd → OE c.E) (i : Fin c.dd) :
-    c.t0 k g m i - c.t0 k' g m i ∈ maximalIdeal (OE c.E) := by
-  have h : ∃ j : c.J0, g = j.1.2.2⁻¹ := hg
-  rw [c.t0_Dn k g hg, c.t0_Dn k' g hg]
-  simp only [t00, dif_pos h, Matrix.toLin'_apply, Matrix.mulVec, dotProduct]
-  rw [← Finset.sum_sub_distrib]
-  refine Ideal.sum_mem _ fun n _ => ?_
-  rw [← sub_mul]
-  refine Ideal.mul_mem_right _ _ ?_
-  have e := congr_fun (congr_fun (c.Mt_map_rE_eq k k' (Classical.choose h)) i) n
-  simp only [Matrix.map_apply] at e
-  rw [← residue_eq_zero_iff, map_sub, sub_eq_zero]
-  exact e
 
 end Ctx
 
@@ -1228,28 +1194,6 @@ theorem baseLevelRankPos₂ (c : Ctx) : BaseLevelRankPos c := by
   rw [← hfix]
   ext i
   simp [Matrix.mulVec, dotProduct]
-
-theorem m0Cong (c : Ctx) : M0Cong c := by
-  intro k k' g hg m i
-  show c.t0 k g m i - c.t0 k' g m i ∈ _
-  obtain ⟨U, hU, h1⟩ := c.t0_cont k g hg 1
-  obtain ⟨U', hU', h2⟩ := c.t0_cont k' g hg 1
-  obtain ⟨g', ⟨hgU, hgU'⟩, hgD⟩ :=
-    mem_closure_iff_nhds.1 (c.gal_subset_closure_goodGeometricFrobenius hg) (U ∩ U') (Filter.inter_mem hU hU')
-  obtain ⟨m1, e1⟩ := h1 g' hgU (c.goodGeometricFrobenius_subset_gal hgD) m
-  obtain ⟨m2, e2⟩ := h2 g' hgU' (c.goodGeometricFrobenius_subset_gal hgD) m
-  have hl : (c.l : OE c.E) ∈ maximalIdeal (OE c.E) := by
-    rw [mem_maximalIdeal, mem_nonunits_iff, unit_iff, not_not]
-    exact norm_natCast_coefficientRing_lt_one
-  have f1 := congr_fun e1 i
-  have f2 := congr_fun e2 i
-  simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, pow_one] at f1 f2
-  have key : c.t0 k g m i - c.t0 k' g m i =
-      (c.t0 k g' m i - c.t0 k' g' m i) - c.l * m1 i + c.l * m2 i := by
-    rw [← f1, ← f2]; ring
-  rw [key]
-  exact add_mem (sub_mem (c.t0_cong_Dn k k' g' hgD m i) (Ideal.mul_mem_right _ _ hl))
-    (Ideal.mul_mem_right _ _ hl)
 
 end
 end TameTaylorWilesSystems.TaylorWilesLevels
@@ -1298,174 +1242,6 @@ def TaylorWilesResidualStep (c : Ctx) (d : TaylorWilesLevelData₃ c) : Prop := 
   (hkR (c.D.tr (d.w i) (kl c.l) c.ι) (Kx (d.w i) c.a) (Par (d.w i) (d.bQ (d.w i))) 1 1 y = 0 → y = 0)
 
 end TaylorWilesLevelData₃
-end
-end TameTaylorWilesSystems.TaylorWilesLevels
-end
-section
-
-open scoped Matrix
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-
-namespace TameTaylorWilesSystems.TaylorWilesLevels
-noncomputable section
-variable {l : ℕ} [Fact l.Prime]
-
-lemma pow_mem_G {K M : Type} [Field K] [AddCommGroup M] [Module K M] (G : Submodule K M) (B : Module.End K M)
-    (hB : ∀ w ∈ G, B w ∈ G) : ∀ k, ∀ w ∈ G, (B ^ k) w ∈ G := fun k => by
-  induction k with
-  | zero => intro w hw; simpa using hw
-  | succ k ih => intro w hw; rw [pow_succ', Module.End.mul_apply]; exact hB _ (ih w hw)
-
-lemma pow_kill {K M : Type} [Field K] [AddCommGroup M] [Module K M] (G : Submodule K M) (A : Module.End K M)
-    {m : ℕ} (hm : ∀ w ∈ G, (A ^ m) w = 0) {k : ℕ} (hk : m ≤ k) : ∀ w ∈ G, (A ^ k) w = 0 := by
-  intro w hw
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hk
-  rw [add_comm, pow_add, Module.End.mul_apply, hm w hw, map_zero]
-
-lemma nil_add {K M : Type} [Field K] [AddCommGroup M] [Module K M] (G : Submodule K M) (A B : Module.End K M)
-    (hc : Commute A B) (hB : ∀ w ∈ G, B w ∈ G) {m n : ℕ}
-    (hm : ∀ w ∈ G, (A ^ m) w = 0) (hn : ∀ w ∈ G, (B ^ n) w = 0) : ∀ w ∈ G, ((A + B) ^ (m + n)) w = 0 := by
-  intro w hw
-  rw [hc.add_pow, LinearMap.sum_apply]
-  refine Finset.sum_eq_zero fun k hk => ?_
-  rw [Module.End.mul_apply, Module.End.natCast_apply, map_nsmul, Module.End.mul_apply]
-  by_cases h : k < m
-  · rw [pow_kill G B hn (by omega) w hw, map_zero, nsmul_zero]
-  · rw [pow_kill G A hm (by omega) _ (pow_mem_G G B hB _ w hw), nsmul_zero]
-
-abbrev IntegralMatrixOperator {E : Cf l} {D : ℕ} (x : Matrix (Fin D) (Fin D) (OE E)) : Module.End (Ql l) (Fin D → Ql l) :=
-  Matrix.toLin' (x.map (io E))
-
-lemma Xo_map_mul {E : Cf l} {D : ℕ} (x y : Matrix (Fin D) (Fin D) (OE E)) : IntegralMatrixOperator (x * y) = IntegralMatrixOperator x * IntegralMatrixOperator y := by
-  unfold IntegralMatrixOperator; rw [Matrix.map_mul, Matrix.toLin'_mul]; rfl
-
-lemma commute_Xo_of_commute {E : Cf l} {D : ℕ} {x y : Matrix (Fin D) (Fin D) (OE E)} (h : Commute x y) :
-    Commute (IntegralMatrixOperator x) (IntegralMatrixOperator y) := by
-  unfold Commute SemiconjBy; rw [← Xo_map_mul, ← Xo_map_mul, h.eq]
-
-lemma adjoin_nil {E : Cf l} {D : ℕ} {J : Type} (T : J → Matrix (Fin D) (Fin D) (OE E))
-    (hT : ∀ i j, Commute (T i) (T j)) (μ : J → Ql l) (G : Submodule (Ql l) (Fin D → Ql l))
-    (hG : ∀ j, ∀ w ∈ G, IntegralMatrixOperator (T j) w ∈ G)
-    (hnil : ∀ j, ∃ n : ℕ, ∀ w ∈ G, ((IntegralMatrixOperator (T j) - μ j • 1) ^ n) w = 0) :
-    ∀ x ∈ Algebra.adjoin (OE E) (Set.range T), (∀ w ∈ G, IntegralMatrixOperator x w ∈ G) ∧
-      ∃ s : Ql l, ∃ n : ℕ, ∀ w ∈ G, ((IntegralMatrixOperator x - s • 1) ^ n) w = 0 := by
-  have cT : ∀ x ∈ Algebra.adjoin (OE E) (Set.range T), ∀ j, Commute x (T j) := fun x hx j =>
-    (Algebra.commute_of_mem_adjoin_of_forall_mem_commute hx (by rintro _ ⟨i, rfl⟩; exact hT j i)).symm
-  have cxy : ∀ x ∈ Algebra.adjoin (OE E) (Set.range T), ∀ y ∈ Algebra.adjoin (OE E) (Set.range T),
-      Commute x y := fun x hx y hy =>
-    Algebra.commute_of_mem_adjoin_of_forall_mem_commute hy (by rintro _ ⟨i, rfl⟩; exact cT x hx i)
-  intro x hx
-  induction hx using Algebra.adjoin_induction with
-  | mem x h => obtain ⟨j, rfl⟩ := h; exact ⟨hG j, μ j, hnil j⟩
-  | algebraMap o =>
-    have hX : IntegralMatrixOperator (algebraMap (OE E) (Matrix (Fin D) (Fin D) (OE E)) o) = (o : Ql l) • 1 := by
-      ext v i; simp [IntegralMatrixOperator, Matrix.algebraMap_eq_diagonal, Matrix.mulVec_diagonal]
-    refine ⟨fun w hw => by rw [hX]; exact G.smul_mem _ hw, (o : Ql l), 1, fun w _ => by simp [hX]⟩
-  | add x y hx' hy' hx hy =>
-    obtain ⟨sx, s, m, hm⟩ := hx
-    obtain ⟨sy, t, n, hn⟩ := hy
-    have hX : IntegralMatrixOperator (x + y) = IntegralMatrixOperator x + IntegralMatrixOperator y := by simp [IntegralMatrixOperator, Matrix.map_add]
-    refine ⟨fun w hw => by rw [hX]; exact G.add_mem (sx w hw) (sy w hw), s + t, m + n, ?_⟩
-    have e : IntegralMatrixOperator (x + y) - (s + t) • 1 = (IntegralMatrixOperator x - s • 1) + (IntegralMatrixOperator y - t • 1) := by rw [hX, add_smul]; abel
-    rw [e]
-    refine nil_add G _ _ ?_ (fun w hw => G.sub_mem (sy w hw) (G.smul_mem _ hw)) hm hn
-    exact ((commute_Xo_of_commute (cxy x hx' y hy')).sub_right (Commute.smul_right (Commute.one_right _) _)).sub_left
-      (Commute.smul_left (Commute.one_left _) _)
-  | mul x y hx' hy' hx hy =>
-    obtain ⟨sx, s, m, hm⟩ := hx
-    obtain ⟨sy, t, n, hn⟩ := hy
-    have c := commute_Xo_of_commute (cxy x hx' y hy')
-    refine ⟨fun w hw => by rw [Xo_map_mul, Module.End.mul_apply]; exact sx _ (sy w hw), s * t, m + n, ?_⟩
-    have e : IntegralMatrixOperator (x * y) - (s * t) • 1 = (IntegralMatrixOperator x - s • 1) * IntegralMatrixOperator y + s • (IntegralMatrixOperator y - t • 1) := by
-      rw [Xo_map_mul, sub_mul, smul_sub, mul_smul, smul_mul_assoc, one_mul]; abel
-    rw [e]
-    have cA : Commute (IntegralMatrixOperator x - s • 1) (IntegralMatrixOperator y) := c.sub_left (Commute.smul_left (Commute.one_left _) _)
-    refine nil_add G _ _ ?_ (fun w hw => G.smul_mem _ (G.sub_mem (sy w hw) (G.smul_mem _ hw))) ?_ ?_
-    · have cAB : Commute (IntegralMatrixOperator x - s • 1) (IntegralMatrixOperator y - t • 1) := cA.sub_right (Commute.smul_right (Commute.one_right _) _)
-      have cYB : Commute (IntegralMatrixOperator y) (IntegralMatrixOperator y - t • 1) := (Commute.refl _).sub_right (Commute.smul_right (Commute.one_right _) _)
-      exact (cAB.mul_left cYB).smul_right s
-    · intro w hw
-      rw [cA.mul_pow, Module.End.mul_apply]
-      exact hm _ (pow_mem_G G _ sy m w hw)
-    · intro w hw
-      rw [smul_pow, LinearMap.smul_apply, hn w hw, smul_zero]
-
-lemma idem_pow {R : Type} [Ring R] (P : R) (h : P * P = P) : ∀ k : ℕ, (P - 1) ^ (k + 1) = (-1) ^ k * (P - 1) := by
-  intro k
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ, ih, mul_assoc, show (P - 1) * (P - 1) = -(P - 1) by
-      simp only [sub_mul, mul_sub, h, mul_one, one_mul]; abel, pow_succ]
-    noncomm_ring
-
-lemma eig_pow {K M : Type} [Field K] [AddCommGroup M] [Module K M] (X : Module.End K M) (v : M) (c μ : K)
-    (h : X v = c • v) : ∀ n : ℕ, ((X - μ • 1) ^ n) v = (c - μ) ^ n • v := by
-  intro n
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, map_smul, LinearMap.sub_apply, h, LinearMap.smul_apply,
-      Module.End.one_apply, ← sub_smul, smul_smul, pow_succ', mul_comm]
-
-theorem eig_idem_gen (E : Cf l) (fd : FiniteDimensional ℚ_[l] E) {D : ℕ} {J : Type}
-    (T : J → Matrix (Fin D) (Fin D) (OE E)) (hT : ∀ i j, Commute (T i) (T j)) (a : J → OE E)
-    (e : Matrix (Fin D) (Fin D) (OE E)) (he : e ∈ Algebra.adjoin (OE E) (Set.range T)) (hee : e * e = e)
-    (hL : ∀ (A' : Type) [CommRing A'] [IsLocalRing A'] (φ : OE E →+* A'), IsCompleteNoetherianLocal₇ A' → IsLocalHom φ →
-      Loc (maximalIdeal A') (fun j => Matrix.toLin' ((T j).map φ)) (fun j => φ (a j)) ⊤ =
-        LinearMap.range (Matrix.toLin' (e.map φ)))
-    (v : Fin D → Ql l) (hv0 : v ≠ 0) (μ : J → Ql l) (hv : ∀ j, ∃ n : ℕ, ((IntegralMatrixOperator (T j) - μ j • 1) ^ n) v = 0)
-    (hcl : ∀ j, ‖μ j - a j‖ < 1) : e.map (io E) *ᵥ v = v := by
-  set G : Submodule (Ql l) (Fin D → Ql l) := ⨅ j, (IntegralMatrixOperator (T j)).maxGenEigenspace (μ j) with hGdef
-  have hvG : v ∈ G := Submodule.mem_iInf _ |>.2 fun j => (Module.End.mem_maxGenEigenspace _ _ _).2 (hv j)
-  have hG : ∀ j, ∀ w ∈ G, IntegralMatrixOperator (T j) w ∈ G := fun j w hw => (Submodule.mem_iInf _).2 fun i =>
-    Module.End.mapsTo_maxGenEigenspace_of_comm (commute_Xo_of_commute (hT i j)) (μ i) ((Submodule.mem_iInf _).1 hw i)
-  have hnil : ∀ j, ∃ n : ℕ, ∀ w ∈ G, ((IntegralMatrixOperator (T j) - μ j • 1) ^ n) w = 0 := fun j =>
-    ⟨(IntegralMatrixOperator (T j)).maxGenEigenspaceIndex (μ j), fun w hw => by
-      have := (Submodule.mem_iInf _).1 hw j
-      rw [Module.End.maxGenEigenspace_eq, Module.End.mem_genEigenspace_nat] at this
-      exact this⟩
-  have : Nontrivial G := ⟨⟨⟨v, hvG⟩, 0, fun h => hv0 (congrArg Subtype.val h)⟩⟩
-  obtain ⟨v0, hv0ne, hv0e⟩ := CommonEigenvectors.common_eig (fun j => (IntegralMatrixOperator (T j)).restrict (hG j)) fun i j => by
-    ext w : 1; exact Subtype.ext (LinearMap.congr_fun (commute_Xo_of_commute (hT i j)).eq w.1)
-  have hv0' : (v0 : Fin D → Ql l) ≠ 0 := fun h => hv0ne (Subtype.ext h)
-  have hv0μ : ∀ j, (T j).map (io E) *ᵥ (v0 : Fin D → Ql l) = μ j • (v0 : Fin D → Ql l) := by
-    intro j
-    obtain ⟨cj, hcj⟩ := hv0e j
-    have hX : IntegralMatrixOperator (T j) v0 = cj • (v0 : Fin D → Ql l) := congrArg Subtype.val hcj
-    obtain ⟨n, hn⟩ := hnil j
-    have := hn v0 v0.2
-    rw [eig_pow _ _ cj (μ j) hX] at this
-    have hc : cj = μ j := by
-      rcases smul_eq_zero.1 this with h | h
-      · exact sub_eq_zero.1 (pow_eq_zero_iff'.1 h).1
-      · exact absurd h hv0'
-    rw [← hc]; exact hX
-  have e0 := (eig_idem E fd T a e he hee hL v0 hv0' μ hv0μ).1 hcl
-  obtain ⟨-, s, n, hn⟩ := adjoin_nil T hT μ G hG hnil e he
-  have hs : s = 1 := by
-    have := hn v0 v0.2
-    rw [eig_pow _ _ 1 s (by rw [one_smul]; exact e0)] at this
-    rcases smul_eq_zero.1 this with h | h
-    · exact (sub_eq_zero.1 (pow_eq_zero_iff'.1 h).1).symm
-    · exact absurd h hv0'
-  subst hs
-  have hn' := hn v hvG
-  rcases Nat.eq_zero_or_pos n with h0 | hpos
-  · subst h0; simp at hn'; exact absurd hn' hv0
-  · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hpos
-    have hidem : IntegralMatrixOperator e * IntegralMatrixOperator e = IntegralMatrixOperator e := by rw [← Xo_map_mul, hee]
-    rw [zero_add, one_smul, idem_pow _ hidem, Module.End.mul_apply] at hn'
-    have : (IntegralMatrixOperator e - 1) v = 0 := by
-      have h1 : ((-1 : Module.End (Ql l) (Fin D → Ql l)) ^ k) ((IntegralMatrixOperator e - 1) v) = 0 := hn'
-      have h2 : ((-1 : Module.End (Ql l) (Fin D → Ql l)) ^ k) * ((-1) ^ k) = 1 := by
-        rw [← pow_add]; exact Even.neg_one_pow (α := Module.End (Ql l) (Fin D → Ql l)) ⟨k, rfl⟩
-      have := congrArg ((-1 : Module.End (Ql l) (Fin D → Ql l)) ^ k) h1
-      rw [← Module.End.mul_apply, h2, map_zero] at this
-      simpa using this
-    rw [LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at this
-    simpa [IntegralMatrixOperator, Matrix.toLin'_apply] using this
-
 end
 end TameTaylorWilesSystems.TaylorWilesLevels
 end

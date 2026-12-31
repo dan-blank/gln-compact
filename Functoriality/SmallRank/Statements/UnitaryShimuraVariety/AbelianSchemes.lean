@@ -1010,14 +1010,6 @@ theorem eq_of_mem_loc {g : A ⟶ Sp S} (hA : AbelianSchemePropertyBundle S g) (e
 theorem mem_loc_iff {g : A ⟶ Sp S} (hA : AbelianSchemePropertyBundle S g) (e : Sp S ⟶ A)
     (he : e ≫ g = 𝟙 _) {c : Pic A} (hc : pbc e c = 0) : c ∈ Loc g ↔ c = 0 :=
   ⟨fun h => by rw [eq_of_mem_loc hA e he h, hc, map_zero], fun h => h ▸ zero_mem _⟩
-theorem eq_zero_of_local [IsLocalRing S] (c : Pic (Sp S)) : c = 0 := by
-  induction c using cl_ind with
-  | h M hM =>
-  obtain ⟨U, hU, ⟨e⟩⟩ := hM.exists_trivialization (IsLocalRing.closedPoint S)
-  obtain rfl : U = ⊤ := (IsLocalRing.closed_point_mem_iff (R := S)).1 hU
-  have h : pbc (⊤ : (Sp S).Opens).ι (cl M hM) = 0 := cl_eq_zero.2 ⟨e⟩
-  have := congrArg (pbc (Sp S).topIso.inv) h
-  rwa [picPullback_comp, map_zero, ← Scheme.topIso_hom, Iso.inv_hom_id, picPullback_id] at this
 end UnitaryShimuraModels.Cl
 end
 end
@@ -1198,8 +1190,6 @@ theorem ind {t : T ⟶ Sp R} {p : Pic t → Prop} (H : ∀ M h, p (mk t M h)) (x
 instance (t : T ⟶ Sp R) : Add (Pic t) := ⟨Quotient.map₂ (sa := setoid t) (sb := setoid t) (sc := setoid t)
   (fun M N => ⟨M.1 ⊗ N.1, M.2.tensor_monoidalV2 N.2⟩) fun _ _ h _ _ h' => LocIsoOnBase.tensor h h'⟩
 instance (t : T ⟶ Sp R) : Zero (Pic t) := ⟨mk t _ (inv_unit T)⟩
-theorem mk_add' (t : T ⟶ Sp R) {M N : T.Modules} (h : Inv M) (h' : Inv N) :
-    mk t M h + mk t N h' = mk t (M ⊗ N) (h.tensor_monoidalV2 h') := rfl
 instance (t : T ⟶ Sp R) : AddCommMonoid (Pic t) where
   add_assoc := ind fun _ _ => ind fun _ _ => ind fun _ _ => mk_iso t _ _ (α_ _ _ _)
   zero_add := ind fun _ _ => mk_iso t _ _ (λ_ _)

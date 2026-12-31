@@ -81,17 +81,6 @@ lemma allOrNone [Module.Finite O 𝕋] (hint : (Int.castRingHom 𝕋).IsIntegral
 
 end
 
-theorem cor64Alg : MinimalPrimesChainConnected := by
-  intro N hN ζ hζ 𝕋 _ _ _ _ hid
-  haveI := cyc_dedekind hN hζ
-  haveI := cyc_finite hN hζ.pow_eq_one
-  haveI : Module.Finite (cyc ζ) 𝕋 := Module.Finite.of_restrictScalars_finite ℤ _ _
-  refine allOrNone (fun x => Algebra.IsIntegral.isIntegral (R := ℤ) x) (fun n hn => ?_) hid
-  rw [mem_nonZeroDivisors_iff_left]
-  intro x hx
-  rw [← zsmul_eq_mul] at hx
-  exact (smul_eq_zero.mp hx).resolve_left hn
-
 lemma cor64Sub {N : ℕ} (hN : N ≠ 0) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ N) {M : Type} [AddCommGroup M]
     [Module (cyc ζ) M] [Module.Free (cyc ζ) M] [Module.Finite (cyc ζ) M]
     (S : Set (Module.End (cyc ζ) M)) (hS : ∀ X ∈ S, ∀ Y ∈ S, X * Y = Y * X)

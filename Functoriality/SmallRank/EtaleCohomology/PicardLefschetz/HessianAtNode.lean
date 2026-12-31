@@ -1159,12 +1159,6 @@ def evB (d : Dat ρ θ tA t0 η V W K c) : DworkMorseChartRing V K (tA - θ t0) 
       simp [d.ht, d.hθ]
     rw [map_mul, e, mul_zero]
 
-theorem morseChartEval_surjective (d : Dat ρ θ tA t0 η V W K c) : Function.Surjective (evB d) := fun x =>
-  ⟨mB V K _ (toMorseModelRing V K (C (θ x))), by
-    change evE ρ d.hy (toMorseModelRing V K (C (θ x))) = x
-    rw [toZ_eq, morseModelEval_inclusion, evp_zr_eq_constantCoeff]
-    simp [d.hθ]⟩
-
 def wP (d : Dat ρ θ tA t0 η V W K c) : Sp (DworkMorseChartRing V K (tA - θ t0)) :=
   ⟨RingHom.ker (evB d), RingHom.ker_isPrime _⟩
 
@@ -1382,9 +1376,6 @@ theorem notMem_puncturedQuadric_iff (O : Type) [CommRing O] (m : ℕ) (π : O) (
 variable {A κ : Type} [CommRing A] [Field κ] {M : ℕ}
 variable {ρ : A →+* κ} {θ : κ →+* A} {tA : A} {t0 : κ} {η : Fin M → Aˣ} {V W : Matrix (Fin M) (Fin M) A}
   {K : Matrix (Fin M) (Fin M) (MvPolynomial (Fin M) A)} {c : A}
-
-theorem nodeCoord_pow (d : Dat ρ θ tA t0 η V W K c) (k : Fin M) : (aP η k.succ) ^ (M + 1) = (1 + X k) ^ (M + 1) := by
-  simp only [aP, Fin.cons_succ, mul_pow, ← C_pow, d.hη, C_1, one_mul]
 
 open HomogeneousLocalization in
 theorem over_xi (d : Dat ρ θ tA t0 η V W K c) (ψ : Away (HomogeneousGrading₂ A M) (X 0) →ₐ[A] MvPolynomial (Fin M) A)

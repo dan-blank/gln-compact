@@ -14,17 +14,4 @@ structure AnalyticHypotheses : Prop where
 end A
 structure Model extends ExplicitHypotheses.Model where
   X : ∀ (m : ℕ) (h : m.Prime) (h2 : m ≠ 2), Ext (W9 m h h2)
-structure StandardTheorems (X : Model) : Prop where
-  nt : GaloisComparison.NumberTheoryFacts
-  lf : LocalFacts X.W
-  af : AutFacts X.W
-  gf : GalFacts X.W
-  serre : GaloisComparison.Serre X.W
-  A : ∀ K n lam v₀ h1 h2 h3, AnalyticHypotheses (X.D.glob K n lam v₀ h1 h2 h3)
-  nine : ∀ m h h2, ExplicitHypotheses.CitedGaloisHypotheses (X.W9 m h h2)
-  nineT : ∀ m h h2, LiftingLiteratureInputs (X.W9 m h h2) (X.X m h h2)
-  gl2 : (∀ v₀, GL2QuotientFiniteVolume RatAsTotallyRealField.K {v₀}) ∧ (∀ v₀, FlathGL2 RatAsTotallyRealField.K {v₀}) ∧ SquareIntegrableParameterBounded X.D.R
-structure AssumedArguments (X : Model) : Prop where
-  l11 : GaloisComparison.TransferAutomorphicProperties X.W
-  nine : ∀ m h h2, LiftingAssumptions (X.W9 m h h2) (X.X m h h2) (X.J m)
 end TensorProductLifting

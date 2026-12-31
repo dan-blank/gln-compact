@@ -82,15 +82,7 @@ def HilbertNinetyCharacters : Prop := ∀ (F : Fld) (c : G) (η : G → Qbˣ), I
   (∀ g ∈ Gal F, η g * η (c * g * c⁻¹) = 1) → ∃ χ : G → Qbˣ, IsOpenKernelHom (Gal F) χ ∧ ∀ g ∈ Gal F, χ g = η g * χ (c * g * c⁻¹)
 def BetaCaseModular : Prop := ∀ S : Sys, S.SystemConsequences → S.Beta → S.IsModularSystem
 def GammaCaseModular : Prop := ∀ S : Sys, S.SystemConsequences → S.Gamma → S.IsModularSystem
-def I3 : Prop := ∀ S : Sys, S.Ok → (∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ (l : ℕ) [Fact l.Prime], ∀ g ∈ Gal N, ∀ h ∈ Gal N,
-  S.ρ l g * S.ρ l h = S.ρ l h * S.ρ l g) → S.IsModularSystem
 def I4 : Prop := ∀ (S : Sys) c u, S.Ok → S.IsRealNonscalarEndomorphism c u → S.IsModularSystem
-open CategoryTheory MonObj in
-def GroupObjectToAbelianVariety : Prop := ∀ (A : Over (AlgebraicGeometry.Spec (.of ℚ))) [GrpObj A], IsAbelianSurface A →
-  ∃ (A' : AV ℚ 2) (e : Additive (Pts A) ≃+ A'.Pt Qb), (∀ σ x, e (.ofMul (act σ x)) = A'.act σ (e (.ofMul x))) ∧
-    (HasRealEndomorphism A → ∃ c φ, IsComplexConjugation₄ c ∧ A'.IsAlg Qb φ ∧ φ * A'.act c = A'.act c * φ ∧ ∀ m : ℤ, φ ≠ m)
-def E3 : Prop := I3 → S3
-def E4 : Prop := I4 → RealEndomorphismSurfaceModularity
 end T
 end AbelianSurfaceModularity
 end
@@ -157,8 +149,6 @@ def pe : Additive (Pts A) ≃+ (av hA M h1 h2).Pt Qb where
   right_inv _ := rfl
   map_add' _ _ := rfl
 
-theorem toPoint_pe_fst_eq_left (x : Pts A) : (AlgPoints.toPoint (pe hA M h1 h2 (.ofMul x))).1 = x.left := rfl
-
 theorem pe_act_eq_act_pe (σ : Γ) (x : Additive (Pts A)) :
     pe hA M h1 h2 (.ofMul (act σ x.toMul)) = (av hA M h1 h2).act σ (pe hA M h1 h2 x) := rfl
 
@@ -191,76 +181,12 @@ theorem exists_conj (K : Type) [Field K] [NumberField K] (ρ : K →+* ℝ) :
 
 variable {A : Over (Spec (.of ℚ))} [GrpObj A] {K : Type} [Field K] [NumberField K]
 
-abbrev BaseChangeToQbar₃ (A : Over (Spec (.of ℚ))) : Scheme.{0} := pullback A.hom (AV.sp ℚ Qb)
 abbrev TT (A : Over (Spec (.of ℚ))) : Over (Spec (.of ℚ)) := Over.mk (pullback.fst A.hom (AV.sp ℚ Qb) ≫ A.hom)
 def pr : TT A ⟶ A := Over.homMk (pullback.fst _ _) rfl
-def kq (κ : K →+* Qb) : pt Qbar ⟶ pt K := Over.homMk (Spec.map (CommRingCat.ofHom κ)) (Subsingleton.elim _ _)
 def qq (κ : K →+* Qb) : TT A ⟶ pt K :=
   Over.homMk (pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom κ)) (Subsingleton.elim _ _)
 def mk (v : TT A ⟶ A) : SchemeHomOver (pullback.snd A.hom (AV.sp ℚ Qb)) (pullback.snd A.hom (AV.sp ℚ Qb)) :=
   ⟨pullback.lift v.left (pullback.snd _ _) (Subsingleton.elim _ _), pullback.lift_snd _ _ _⟩
-def PointAsOverHom (y : Spec (.of Qb) ⟶ BaseChangeToQbar₃ A) : pt Qbar ⟶ TT A := Over.homMk y (Subsingleton.elim _ _)
-def sec (X : pt Qbar ⟶ A) : Spec (.of Qb) ⟶ BaseChangeToQbar₃ A := pullback.lift X.left (𝟙 _) (Subsingleton.elim _ _)
-def F (u : A ⨯ pt K ⟶ A) (κ : K →+* Qb) (X : Pts A) : Pts A := prod.lift X (kq κ) ≫ u
-
-theorem fst_mk (v : TT A ⟶ A) (y : Spec (.of Qb) ⟶ BaseChangeToQbar₃ A) :
-    y ≫ (mk v).1 ≫ pullback.fst _ _ = (PointAsOverHom y ≫ v).left := by
-  show y ≫ pullback.lift _ _ _ ≫ _ = y ≫ v.left
-  rw [pullback.lift_fst]
-
-theorem Yh_sec_comp_pr (X : pt Qbar ⟶ A) : PointAsOverHom (sec X) ≫ pr = X :=
-  Over.OverMorphism.ext (pullback.lift_fst _ _ _)
-
-theorem Yh_comp_qq_eq_kq (κ : K →+* Qb) (y : Spec (.of Qb) ⟶ BaseChangeToQbar₃ A) (hy : y ≫ pullback.snd _ _ = 𝟙 _) :
-    PointAsOverHom y ≫ qq κ = kq κ := Over.OverMorphism.ext (by
-  simp [PointAsOverHom, qq, kq, reassoc_of% hy])
-
-theorem v_eval (u : A ⨯ pt K ⟶ A) (κ : K →+* Qb) (y : Spec (.of Qb) ⟶ BaseChangeToQbar₃ A) (hy : y ≫ pullback.snd _ _ = 𝟙 _) :
-    PointAsOverHom y ≫ prod.lift pr (qq κ) ≫ u = F u κ (PointAsOverHom y ≫ pr) := by
-  rw [← Category.assoc, prod.comp_lift, Yh_comp_qq_eq_kq _ _ hy, F]
-
-theorem F_one (u : A ⨯ pt K ⟶ A) (κ : K →+* Qb) (hu : prod.lift 1 (𝟙 _) ≫ u = 1) : F u κ 1 = 1 := by
-  have : prod.lift (1 : pt Qbar ⟶ A) (kq κ) = kq κ ≫ prod.lift 1 (𝟙 _) := by
-    rw [prod.comp_lift, MonObj.comp_one, Category.comp_id]
-  rw [F, this, Category.assoc, hu, MonObj.comp_one]
-
-theorem F_act (u : A ⨯ pt K ⟶ A) (κ : K →+* Qb) (c : G) (hc : ∀ k, c (κ k) = κ k) (X : Pts A) :
-    F u κ (act c X) = act c (F u κ X) := by
-  have hk : Over.homMk (V := pt Qbar) (Spec.map (CommRingCat.ofHom (c : Qbar →+* Qbar)))
-      (Subsingleton.elim _ _) ≫ kq κ = kq κ := by
-    refine Over.OverMorphism.ext ?_
-    simp only [kq, Over.comp_left, Over.homMk_left]
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-    exact RingHom.ext hc
-  simp only [F, act]
-  rw [← Category.assoc, prod.comp_lift, hk]
-
-theorem epi_W (κ : K →+* Qb) : Epi (prod.lift pr (qq κ) : TT A ⟶ A ⨯ pt K) := by
-  let sn := (prod.snd : A ⨯ pt K ⟶ pt K).left
-  let b := Spec.map (CommRingCat.ofHom κ)
-  have hb : Flat b ∧ Surjective b := (flat_and_surjective_SpecMap_iff _).2 (by
-    let _ := κ.toAlgebra
-    exact (RingHom.faithfullyFlat_algebraMap_iff).2 inferInstance)
-  have := hb.1
-  have := hb.2
-  have e1 : Epi (pullback.fst sn b) := Flat.epi_of_flat_of_surjective (pullback.fst sn b)
-  let p1 : Over.mk (pullback.fst sn b ≫ (A ⨯ pt K).hom) ⟶ A ⨯ pt K := Over.homMk (pullback.fst sn b) rfl
-  have : Epi p1 := @Over.epi_of_epi_left _ _ _ _ _ p1 e1
-  let h : pullback sn b ⟶ BaseChangeToQbar₃ A := pullback.lift (pullback.fst sn b ≫ (prod.fst : A ⨯ pt K ⟶ A).left)
-    (pullback.snd sn b) (Subsingleton.elim _ _)
-  let hO : Over.mk (pullback.fst sn b ≫ (A ⨯ pt K).hom) ⟶ TT A := Over.homMk h (Subsingleton.elim _ _)
-  have : hO ≫ prod.lift pr (qq κ) = p1 := by
-    refine Limits.prod.hom_ext ?_ ?_
-    · rw [Category.assoc, prod.lift_fst]
-      exact Over.OverMorphism.ext (pullback.lift_fst _ _ _)
-    · rw [Category.assoc, prod.lift_snd]
-      refine Over.OverMorphism.ext ?_
-      simp only [qq, hO, p1, h, Over.comp_left, Over.homMk_left]
-      rw [pullback.lift_snd_assoc]
-      exact (pullback.condition).symm
-  exact epi_of_epi_fac this
-
 end AbelianSurfaceModularity.SystemToSurfaceStatement
 end
 end
@@ -280,77 +206,10 @@ theorem one_left {t t' : Spec (.of Qb) ⟶ Spec (.of ℚ)} (h : t = t') :
 
 theorem mk_fst (v : TT A ⟶ A) : (mk v).1 ≫ pullback.fst _ _ = v.left := pullback.lift_fst _ _ _
 
-abbrev bt (u : A ⨯ pt K ⟶ A) (κ : K →+* Qb) := mk (prod.lift pr (qq κ) ≫ u)
-
 variable (hA : IsAbelianSurface A) (M : A.left.Modules) (h1 : Scheme.Modules.IsInvertible M)
     (h2 : Scheme.Modules.ClosedImmersionBySections M A.hom) (u : A ⨯ pt K ⟶ A) (κ : K →+* Qb)
 
-theorem schemeHomOverComp_one_family_eq_one (hu : prod.lift 1 (𝟙 _) ≫ u = 1) :
-    NeronModelInfra.schemeHomOverComp (((av hA M h1 h2).BaseChangedGroupLaw Qb).one (𝟙 _)) (bt u κ) =
-      ((av hA M h1 h2).BaseChangedGroupLaw Qb).one (𝟙 _) := by
-  obtain ⟨y, hy⟩ : ∃ y, y = ((av hA M h1 h2).BaseChangedGroupLaw Qb).one (𝟙 _) := ⟨_, rfl⟩
-  rw [← hy]
-  have hs : y.1 ≫ pullback.snd _ _ = 𝟙 _ := y.2
-  have hf : PointAsOverHom y.1 ≫ pr = 1 := Over.OverMorphism.ext (by
-    rw [hy]
-    exact (pullback.lift_fst _ _ _).trans (one_left (Subsingleton.elim _ _)))
-  refine Subtype.ext (pullback.hom_ext ?_ ?_)
-  · show (y.1 ≫ (bt u κ).1) ≫ _ = y.1 ≫ _
-    rw [Category.assoc, fst_mk, v_eval u κ y.1 hs, hf, F_one u κ hu]
-    exact (congrArg Over.Hom.left hf).symm
-  · show (y.1 ≫ (bt u κ).1) ≫ _ = y.1 ≫ _
-    rw [Category.assoc, (bt u κ).2]
-
-theorem apply_pe_eq_pe_F_of_ind {φ : (av hA M h1 h2).Pt Qb → (av hA M h1 h2).Pt Qb} (hφ : (av hA M h1 h2).Ind Qb (bt u κ) φ)
-    (X : Pts A) : φ (pe hA M h1 h2 (.ofMul X)) = pe hA M h1 h2 (.ofMul (F u κ X)) := by
-  have h3 := hφ (pe hA M h1 h2 (.ofMul X)) (sec X) (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _)
-  rw [fst_mk, v_eval u κ (sec X) (pullback.lift_snd _ _ _), Yh_sec_comp_pr] at h3
-  exact AlgPoints.toPoint_injective (Subtype.ext h3.symm)
-
-theorem not_int (hc : ((av hA M h1 h2).BaseChangedGroupLaw Qb).IsCommutative)
-    (ab : AbelianSchemePropertyBundle Qb ((av hA M h1 h2).fK Qb)) {φ : Module.End ℤ ((av hA M h1 h2).Pt Qb)}
-    (hφ : (av hA M h1 h2).Ind Qb (bt u κ) φ) (m : ℤ) (hm : φ = m) : u = prod.fst ^ m := by
-  have hFm : ∀ X, F u κ X = X ^ m := fun X => by
-    have h3 := apply_pe_eq_pe_F_of_ind hA M h1 h2 u κ hφ X
-    have h4 : pe hA M h1 h2 (.ofMul (F u κ X)) = pe hA M h1 h2 (.ofMul (X ^ m)) := by
-      rw [← h3, hm, ofMul_zpow, map_zsmul, Module.End.intCast_apply]
-    exact Additive.ofMul.injective ((pe hA M h1 h2).injective h4)
-  have hb : bt u κ = mk (pr ^ m) := RelativeGroupLaw.eq_of_forall_isTorsionPoint_pow_schemeHomOverComp_eq Qb _
-    ((av hA M h1 h2).BaseChangedGroupLaw Qb) hc ab 2 Nat.prime_two (by norm_num) _ _ fun j x _ =>
-      Subtype.ext (pullback.hom_ext (by
-        show (x.1 ≫ (bt u κ).1) ≫ _ = (x.1 ≫ (mk (pr ^ m)).1) ≫ _
-        rw [Category.assoc, Category.assoc, fst_mk, fst_mk, v_eval u κ _ x.2, hFm, ← GrpObj.comp_zpow]) (by
-        show (x.1 ≫ (bt u κ).1) ≫ _ = (x.1 ≫ (mk (pr ^ m)).1) ≫ _
-        rw [Category.assoc, Category.assoc, (bt u κ).2, (mk (pr ^ m)).2]))
-  have hv : prod.lift pr (qq κ) ≫ u = pr ^ m := Over.OverMorphism.ext (by
-    rw [← mk_fst, ← mk_fst (pr ^ m), ← hb])
-  have := epi_W (A := A) κ
-  rw [← cancel_epi (prod.lift pr (qq κ)), hv, GrpObj.comp_zpow, prod.lift_fst]
-
 end SystemToSurfaceStatement
-open SystemToSurfaceStatement in
-attribute [local instance] gr in
-theorem groupObjectToAbelianVariety_of_baseChange (hB : T.AbelianBaseChangeBasics) : T.GroupObjectToAbelianVariety := by
-  intro A _ hA
-  obtain ⟨n, i, hi⟩ := hA.projective
-  obtain ⟨M, h1, h2⟩ := pres (f := A.hom) i hi
-  refine ⟨av hA M h1 h2, pe hA M h1 h2, fun σ x => pe_act_eq_act_pe hA M h1 h2 σ (.ofMul x), ?_⟩
-  rintro ⟨K, _, _, ρ, u, hu1, hu2⟩
-  obtain ⟨κ, c, hc, hk⟩ := exists_conj K ρ
-  obtain ⟨hcm, ab, -, -, -, -, -, hind, -⟩ := hB ℚ 2 (av hA M h1 h2) Qb
-  have hb : IsHomE ((av hA M h1 h2).BaseChangedGroupLaw Qb) (bt u κ) := fun t x y =>
-    ab.schemeHomOverComp_mul_eq_mul_of_schemeHomOverComp_one_eq_one ab _ _ _ (schemeHomOverComp_one_family_eq_one hA M h1 h2 u κ hu1) t x y
-  obtain ⟨φ, hφ⟩ := hind _ hb
-  have h5 : ∀ X : Pts A, φ ((av hA M h1 h2).act c (pe hA M h1 h2 (.ofMul X))) =
-      (av hA M h1 h2).act c (φ (pe hA M h1 h2 (.ofMul X))) := fun X => by
-    rw [← pe_act_eq_act_pe hA M h1 h2 c (.ofMul X), apply_pe_eq_pe_F_of_ind hA M h1 h2 u κ hφ, apply_pe_eq_pe_F_of_ind hA M h1 h2 u κ hφ,
-      ← pe_act_eq_act_pe hA M h1 h2 c (.ofMul (F u κ X))]
-    exact congrArg _ (congrArg _ (F_act u κ c hk X))
-  refine ⟨c, φ, hc, ⟨_, hb, hφ⟩, LinearMap.ext fun x => ?_, fun m hm =>
-    hu2 m (not_int hA M h1 h2 u κ hcm ab hφ m hm)⟩
-  obtain ⟨X, rfl⟩ := (pe hA M h1 h2).surjective x
-  exact h5 X.toMul
-
 end AbelianSurfaceModularity
 end
 end
@@ -1053,10 +912,6 @@ theorem rep_inv_mul_self_gl2 (r : Γ →* GL (Fin 2) K) (g : Γ) : (r g⁻¹).va
 
 theorem rep_mul_inv_self (r : Γ →* GL (Fin 2) K) (g : Γ) : (r g).val * (r g⁻¹).val = 1 := by
   rw [← Units.val_mul, ← map_mul]; simp
-
-theorem conjAction_mul_matrix (g : Γ) (x y : SquareMatrix₄ 2 K) : cj r g (x * y) = cj r g x * cj r g y := by
-  simp only [cj, mul_assoc]
-  rw [← mul_assoc (r g⁻¹).val (r g).val, rep_inv_mul_self_gl2, one_mul]
 
 theorem conjAction_zsmul (g : Γ) (m : ℤ) (x : SquareMatrix₄ 2 K) : cj r g (m • x) = m • cj r g x := by
   simp only [cj, mul_smul_comm, smul_mul_assoc]

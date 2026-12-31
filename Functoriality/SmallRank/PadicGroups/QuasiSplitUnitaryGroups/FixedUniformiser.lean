@@ -16,9 +16,6 @@ theorem continuous_siegelLevi₄ : Continuous (mH : GL (Fin n) A → EvenUnitary
 theorem continuous_oddLevi : Continuous (mG : GL (Fin n) A → GG n A) := emb_cont.comp continuous_siegelLevi₄
 theorem continuous_siegelUnipotent₃ : Continuous (nH : Skew n A → EvenUnitaryGroup n A) :=
   continuous_unitaryGroupOfForm_of_matrix evenFormMatrix_mul_self (continuous_const.matrix_fromBlocks continuous_subtype_val continuous_const continuous_const)
-theorem continuous_anisotropicUnitary : Continuous (anisotropicDiagonalElement : unitary A → GG n A) :=
-  continuous_unitaryGroupOfForm_of_matrix oddFormMatrix_mul_self (continuous_const.matrix_fromBlocks continuous_const continuous_const
-    (Continuous.matrix_diagonal (continuous_pi fun _ => continuous_subtype_val)))
 theorem continuous_oddUnipotent {X : Type*} [TopologicalSpace X] {x : X → Fin n → A} {b : X → Matrix (Fin n) (Fin n) A}
     (h : ∀ t, b t + (b t)ᴴ = -vecMulVec (star (x t)) (x t))
     (hx : Continuous x) (hb : Continuous b) : Continuous fun t => uG (x t) (b t) (h t) :=
@@ -31,10 +28,6 @@ theorem continuous_radicalSection [Invertible (2 : A)] : Continuous (uX : (Fin n
   continuous_oddUnipotent _ continuous_id (continuous_matrix fun i j => by
     simp only [Matrix.neg_apply, Matrix.smul_apply, vecMulVec_apply, Pi.star_apply, smul_eq_mul]; fun_prop)
 theorem continuous_outerInvolution : Continuous (stU : GL (Fin n) A → _) := (glMap_cont continuous_star).comp starGL_cont
-theorem continuous_invConjTranspose : Continuous (invConjTranspose : GL (Fin n) A → _) := Units.continuous_iff.2
-  ⟨Units.continuous_coe_inv.matrix_conjTranspose, Units.continuous_val.matrix_conjTranspose⟩
-theorem continuous_skewCongruence (a : Matrix (Fin n) (Fin n) A) : Continuous (skC a) :=
-  ((continuous_const.matrix_mul continuous_subtype_val).matrix_mul continuous_const).subtype_mk _
 theorem continuous_whittakerArg₂ : Continuous (whittakerArgument : GG n A → A) :=
   (continuous_superdiagonalSum.comp (continuous_matrix fun i j => mat_entry_cont _ _)).add
     (continuous_finsetSum _ fun i _ => continuous_const.mul (mat_entry_cont _ _))
@@ -85,8 +78,6 @@ theorem signDiagonal_mem_integralGL : dSign n (SemilocalCompletion v) ∈ Semilo
   rw [gw, map_dSign]; exact dSign_mem_integralGLSubgroup
 theorem outerInvolution_mem_integralGL_iff {a : LocalSiegelLevi n v} : stU a ∈ SemilocalIntegralGL (Fin n) v ↔ a ∈ SemilocalIntegralGL (Fin n) v := by
   rw [← evenLevi_mem_evenIntegralSubgroup_iff, ← w0_conj, mul_mem_cancel_right antidiagWeyl_mem_evenUnitaryIntegralPoints, mul_mem_cancel_left (inv_mem antidiagWeyl_mem_evenUnitaryIntegralPoints), evenLevi_mem_evenIntegralSubgroup_iff]
-theorem invConjTranspose_mem_integralGL_iff {a : LocalSiegelLevi n v} : invConjTranspose a ∈ SemilocalIntegralGL (Fin n) v ↔ a ∈ SemilocalIntegralGL (Fin n) v := by
-  rw [← outerInvolution_mem_integralGL_iff (a := a), outerInvolution_eq_antidiag_conj, mul_mem_cancel_right Jn_mem_integralGL₂, mul_mem_cancel_left Jn_mem_integralGL₂]
 theorem centralSign_mem_integralGL : sgU n (SemilocalCompletion v) ∈ SemilocalIntegralGL (Fin n) v := by
   rw [← signDiagonal_mul_outerInvolution]; exact mul_mem signDiagonal_mem_integralGL (outerInvolution_mem_integralGL_iff.2 signDiagonal_mem_integralGL)
 theorem diagonal_mem_integralGL_iff₂ {t : Fin n → (SemilocalCompletion v)ˣ} : dg t ∈ SemilocalIntegralGL (Fin n) v ↔ ∀ i w, ‖evO w (t i).val‖ = 1 := by
@@ -100,16 +91,6 @@ theorem oddUnipotent_mem_oddIntegralSubgroup_iff {x : Fin n → SemilocalComplet
   rw [mem_oddUnitaryIntegralPoints_iff, pi_norm_le_iff_of_nonneg zero_le_one]
   exact ⟨fun h => ⟨fun j => h (.inr ()) (.inl (.inr j)), fun i j => h (.inl (.inl i)) (.inl (.inr j))⟩,
     fun h => by rintro ((i | i) | i) ((j | j) | j) <;> simp [mat_oddUnipotent, h.1, h.2, one_int]⟩
-theorem norm_half {ψ : Psi v} (h : Odd ψ) : ‖(⅟2 : SemilocalCompletion v)‖ ≤ 1 := semilocalCompletion_norm_le_iff.2 fun w => by
-  have := congrArg (fun x => ‖evO w x‖) (invOf_mul_self (2 : SemilocalCompletion v))
-  simp only [map_mul, norm_mul, map_ofNat, (h w).1, map_one, norm_one, mul_one] at this
-  exact this.le
-theorem vectorUnipotent_mem_oddIntegralSubgroup_iff {ψ : Psi v} (h : Odd ψ) {x : Fin n → SemilocalCompletion v} : uX x ∈ OddUnitaryIntegralPoints n v ↔ ‖x‖ ≤ 1 := by
-  refine oddUnipotent_mem_oddIntegralSubgroup_iff.trans ⟨And.left, fun hx => ⟨hx, fun i j => ?_⟩⟩
-  have hx' := (pi_norm_le_iff_of_nonneg zero_le_one).1 hx
-  rw [Matrix.neg_apply, norm_neg]
-  exact (norm_mul_le _ _).trans (mul_le_one₀ (norm_half h) (norm_nonneg _) ((norm_mul_le _ _).trans
-    (mul_le_one₀ ((norm_star _).trans_le (hx' i)) (norm_nonneg _) (hx' j))))
 theorem absDet_outerInvolution (a : LocalSiegelLevi n v) : abA (stU a) = (abA a)⁻¹ := by
   rw [← absDet_inv₂, abA, abA, ← prod_comp_conjPlaceOver₂ fun w => ‖evO w (a⁻¹).val.det‖]
   simp only [det_outerInvolution, norm_semilocalEval_star]
@@ -126,15 +107,10 @@ theorem exists_diagonal_eq_tA_mul_integral_diagonal {t : Fin n → (SemilocalCom
     simp only [map_mul, norm_mul, map_one, norm_one, norm_evalAt_uniformiserPower] at this
     simp only [Pi.mul_apply, Pi.inv_apply, Units.val_mul, map_mul, norm_mul, h, this],
   by rw [cocharacterTorusElement_eq_diagonal, ← diagonalGL_mul₂, mul_inv_cancel_left]⟩
-theorem exists_diagonal_eq_torusElement_mul (t : Fin n → (SemilocalCompletion v)ˣ) : ∃ μ k, dg k ∈ SemilocalIntegralGL (Fin n) v ∧ dg t = tA μ * dg k := by
-  choose m hm using fun (w : Ov v) i => exists_norm_zpow (semilocalCompletion_isUnit_iff.1 (t i).isUnit w)
-  exact ⟨-m, exists_diagonal_eq_tA_mul_integral_diagonal fun i w => by rw [hm, qv_placeOver_eq_qE]; simp⟩
 theorem norm_star_inv (t : (SemilocalCompletion v)ˣ) (w) : ‖evO w ((star t)⁻¹).val‖ = ‖evO (cO w) t.val‖⁻¹ := by
   have := congrArg (fun x => ‖evO w x‖) (star t).inv_mul
   simp only [map_mul, norm_mul, map_one, norm_one, Units.coe_star, norm_semilocalEval_star] at this
   exact eq_inv_of_mul_eq_one_left this
-theorem invConjTranspose_torusElement (μ : LocalCocharacter n v) : ∃ k, dg k ∈ SemilocalIntegralGL (Fin n) v ∧ invConjTranspose (tA μ) = tA (fun w => -μ (cO w)) * dg k := by
-  rw [cocharacterTorusElement_eq_diagonal, invConjTranspose_diagonal]; exact exists_diagonal_eq_tA_mul_integral_diagonal fun i w => by rw [norm_star_inv, norm_evalAt_uniformiserPower]; simp
 theorem outerInvolution_torusElement (μ : LocalCocharacter n v) : ∃ k, dg k ∈ SemilocalIntegralGL (Fin n) v ∧ stU (tA μ) = tA (fun w i => -μ (cO w) i.rev) * dg k := by
   rw [cocharacterTorusElement_eq_diagonal, outerInvolution_diagonal]; exact exists_diagonal_eq_tA_mul_integral_diagonal fun i w => by rw [norm_star_inv, norm_evalAt_uniformiserPower]; simp
 open Classical in
@@ -148,7 +124,6 @@ theorem evalAt_conjPlace_conjugatePlacePair (h : Split v) (w : Ov v) (x y) : evO
 def cW (w : Ov v) : Fv E w.1 →+* Fv E (cO w).1 := cL rfl
 def cW' (w : Ov v) : Fv E (cO w).1 →+* Fv E w.1 := cL (conjPlace_conjPlace₆ w.1)
 theorem completionConj_leftInverse (w : Ov v) (x) : cW' w (cW w x) = x := cL_cL' _ _ _
-theorem cW_rightInverse (w : Ov v) (x) : cW w (cW' w x) = x := cL_cL' _ _ _
 theorem evalAt_star_eq_completionConjInv (w : Ov v) (x : SemilocalCompletion v) : evO w (star x) = cW' w (evO (cO w) x) := rfl
 theorem evalAt_conjPlace_star_eq_completionConj (w : Ov v) (x : SemilocalCompletion v) : evO (cO w) (star x) = cW w (evO w x) := semilocalEval_conjPlaceOver_star w x
 theorem norm_completionConj (w : Ov v) (x) : ‖cW w x‖ = ‖x‖ := norm_cL rfl x
@@ -164,7 +139,6 @@ theorem continuous_conjugatePlacePair (h : Split v) (w : Ov v) {X : Type*} [Topo
   · simpa only [evalAt_conjugatePlacePair h] using hx
   · simpa only [evalAt_conjPlace_conjugatePlacePair h] using hy
 def avE (h : ¬ Split v) (w : Ov v) : SemilocalCompletion v ≃+* Fv E w.1 := RingEquiv.ofBijective (evO w) ⟨semilocalEval_injective_of_not_split h w, semilocalEval_surjective w⟩
-theorem nonsplitEquiv_apply (h : ¬ Split v) (w : Ov v) (x) : avE h w x = evO w x := rfl
 theorem evalAt_nonsplitEquiv_symm (h : ¬ Split v) (w : Ov v) (x) : evO w ((avE h w).symm x) = x := (avE h w).apply_symm_apply x
 theorem continuous_nonsplitEquiv_symm (h : ¬ Split v) (w : Ov v) : Continuous (avE h w).symm := continuous_semilocalCompletion_of_eval fun u => by
   obtain rfl := placeOver_eq_of_not_split h w u

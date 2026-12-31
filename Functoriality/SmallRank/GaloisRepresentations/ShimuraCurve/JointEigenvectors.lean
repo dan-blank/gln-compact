@@ -135,10 +135,6 @@ theorem commute_hecke_rightTranslation (S : IsCommutingProductLevel m ι KH K' L
 theorem cm_cen {c : Γ} (hc : c ∈ Subgroup.center Γ) (h : IsComplexHeckeFunction KH φ) : Commute (complexHeckeOperator KH ((rt Γ).comp m) φ) (rt Γ c) :=
   commute_hkc _ h fun _ => commute_rightTranslation _ _ (Subgroup.mem_center_iff.1 hc _)
 
-theorem commute_complexHeckeOperator_factors (S : IsCommutingProductLevel m ι KH K' L) (h : IsComplexHeckeFunction KH φ) (h' : IsComplexHeckeFunction K' f) :
-    Commute (complexHeckeOperator KH ((rt Γ).comp m) φ) (complexHeckeOperator K' ((rt Γ).comp ι) f) :=
-  (commute_hkc _ h' fun g => (commute_hecke_rightTranslation S h g).symm).symm
-
 theorem rightTranslation_automorphicForm_of_mem {x : Γ → ℂ} (hx : x ∈ DoubleCosetFunctions L Δ) {l : Γ} (hl : l ∈ L) : rt Γ l x = x :=
   UnitarySimilitudeShimura.Hk.mem_subgroupFixedVectors₂.1 hx.1 l hl
 

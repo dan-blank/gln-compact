@@ -382,7 +382,6 @@ def IntegralMultipleSubgroup (M : ℕ) : AddSubgroup (ι → FiniteAdeles₄ E) 
   neg_mem' {a} ha i := by
     obtain ⟨o, ho, e⟩ := ha i
     exact ⟨-o, neg_mem ho, by rw [Pi.neg_apply, e, mul_neg]⟩
-theorem mem_multipleSubgroup {M : ℕ} {z : ι → FiniteAdeles₄ E} : z ∈ IntegralMultipleSubgroup E ι M ↔ IsIntegralAdelicMultiple M z := Iff.rfl
 theorem measure_level_le_pow (D : ℕ) (hD : 0 < D) :
     μf E ι {x | HasFiniteAdelicLevel D x} ≤ (((D ^ finrank ℚ E : ℕ) : ℝ≥0∞)) ^ Fintype.card ι := by
   have e : {x : ι → FiniteAdeles₄ E | HasFiniteAdelicLevel D x} = Set.pi Set.univ fun _ => {y : FiniteAdeles₄ E | (D : FiniteAdeles₄ E) * y ∈ IntegralFiniteAdeles₃ E} := by

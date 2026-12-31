@@ -73,8 +73,6 @@ def IsUnramifiedTwist (σ σ' : Rp (AutomorphicComparison.GLv (Fin n) w)) : Prop
 variable {D : Type} [Ring D] [Algebra (Ew E w) D] [Module.Free (Ew E w) D] [Module.Finite (Ew E w) D]
 def Match (g : AutomorphicComparison.GLv (Fin n) w) (g' : Dˣ) : Prop :=
   g.val.charpoly.Separable ∧ IsPrd n (Ew E w) (g' : D) g.val.charpoly
-def IsJacquetLanglandsTransfer₂ (θ : Dˣ → ℂ) (σ : Rp (AutomorphicComparison.GLv (Fin n) w)) : Prop :=
-  EssSq σ ∧ ∀ g g', Match g g' → HasChar σ g ((-1) ^ (n - 1) * θ g')
 end loc
 
 section glob
@@ -140,42 +138,6 @@ open WeilDeligneTheory (Mat Pt)
 
 namespace DefiniteUnitaryGroup
 
-def DivisionAlgebraInvolutionExists : Prop := ∀ (n l : ℕ) [Fact l.Prime] (E : Type) [Field E] [NumberField E] [IsCMField E]
-  (C : AdConj E) (S : Finset (Pl E)), 2 ≤ n → n < l → Odd n → HasSplitImaginaryQuadratic E l → S.Nonempty →
-  (∀ w ∈ S, conjPlace E w ≠ w ∧ conjPlace E w ∈ S ∧ (l : 𝓞 E) ∉ w.asIdeal) →
-  ∃ (B : Type) (_ : DivisionRing B) (_ : Algebra E B) (_ : StarRing B) (_ : StarModule E B),
-    Datum B n C S
-
-def KneserNormOneLemma : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] [IsCMField E]
-  (B : Type) [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
-  (C : AdConj E), Algebra.IsCentral E B → Module.finrank E B = n ^ 2 → ∀ z : E, z * star z = 1 →
-  (∃ x : FiniteAdelicUnitaryGroup₄ B C, reducedNorm₂ n (Ad E) (x.1 : Ad E ⊗[E] B) = algebraMap E _ z) →
-  (∀ φ : E →+* ℂ, letI := φ.toAlgebra; ∀ c : Conj E ℂ, (∀ y, c.c y = star y) →
-    ∃ x ∈ U B c, reducedNorm₂ n ℂ (x : ℂ ⊗[E] B) = φ z) →
-  ∃ x : B, x * star x = 1 ∧ reducedNorm₂ n E x = z
-
-def StrongApproximationSpecialUnitary : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] [IsCMField E]
-  (B : Type) [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
-  (C : AdConj E) (w : Pl E), 2 ≤ n → Algebra.IsCentral E B → Module.finrank E B = n ^ 2 →
-  ¬ IsCompact {s : FiniteAdelicUnitaryGroup₄ B C | s ∈ LocalUnitarySubgroup₂ B C w ∧ reducedNorm₂ n (Ad E) (s.1 : Ad E ⊗[E] B) = 1} →
-  ∀ x : FiniteAdelicUnitaryGroup₄ B C, reducedNorm₂ n (Ad E) (x.1 : Ad E ⊗[E] B) = 1 → x ∈ closure {y : FiniteAdelicUnitaryGroup₄ B C | ∃ γ ∈ RationalPoints B C,
-    ∃ s ∈ LocalUnitarySubgroup₂ B C w, reducedNorm₂ n (Ad E) (γ.1 : Ad E ⊗[E] B) = 1 ∧ reducedNorm₂ n (Ad E) (s.1 : Ad E ⊗[E] B) = 1 ∧
-      y = γ * s}
-
-def LocalJacquetLanglands : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] (w : Pl E) (D : Type) [Ring D]
-  [Algebra (Ew E w) D] [FiniteDimensional (Ew E w) D] [TopologicalSpace D] [IsModuleTopology (Ew E w) D],
-  0 < n → (∀ x : D, x ≠ 0 → IsUnit x) → Algebra.IsCentral (Ew E w) D → Module.finrank (Ew E w) D = n ^ 2 →
-  ∀ (d : ℕ) (ρ : Dˣ →* Mat d ℂ), IsOpen {g | ρ g = 1} → WeilDeligneTheory.Irred ρ →
-    ∃ σ : Rp (AutomorphicComparison.GLv (Fin n) w), IsJacquetLanglandsTransfer₂ (fun g => (ρ g).trace) σ ∧
-      ∀ σ' : Rp (AutomorphicComparison.GLv (Fin n) w), IsJacquetLanglandsTransfer₂ (fun g => (ρ g).trace) σ' → AutomorphicRepresentationsGL.IsIsomorphicRep σ σ'
-
-def SteinbergJacquetLanglands : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] (w : Pl E) (D : Type) [Ring D]
-  [Algebra (Ew E w) D] [FiniteDimensional (Ew E w) D], 0 < n → (∀ x : D, x ≠ 0 → IsUnit x) →
-  Algebra.IsCentral (Ew E w) D →
-  Module.finrank (Ew E w) D = n ^ 2 → ∀ σ : Rp (AutomorphicComparison.GLv (Fin n) w), σ.Good →
-  AutomorphicComparison.Quo (AutomorphicComparison.ParabolicInducedSpace (AutomorphicRepresentationsGL.borel n) (fun _ => AutomorphicRepresentationsGL.triv _) fun i : Fin n => -AutomorphicRepresentationsGL.rhoB n i) σ →
-  IsJacquetLanglandsTransfer₂ (D := D) (fun _ => 1) σ
-
 def IsConjugateRep {H : Type} [Group H] (s : ℂ ≃+* ℂ) (σ σ' : Rp H) : Prop :=
   ∃ e : σ.Y ≃+ σ'.Y, (∀ (z : ℂ) y, e (z • y) = s z • e y) ∧ ∀ g y, e (σ.π g y) = σ'.π g (e y)
 
@@ -190,40 +152,7 @@ variable {k : CharactersWithLocalConditions.Fld} [NumberField k] [IsCMField k]
 abbrev pt (w : Pl k) (P : Ideal CharactersWithLocalConditions.Zb) (hP : P.IsMaximal) (ho : P.under (𝓞 k) = w.asIdeal) : Pt :=
   ⟨k, inferInstance, w, P, hP, ho⟩
 
-def IsCuspidalBaseChange (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → (∀ j, Fin (c.d j)) → ℂ)) (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n)) : Prop :=
-  Pi.cj (IsCMField.complexConj k).toRingEquiv = Pi.dual ∧
-  (∀ w ∉ S, conjPlace k w ≠ w → ∀ ψ : Spl B n w, ∃ σ, Comp (c.τ ι) π ψ σ ∧ Pi.IsLoc w σ) ∧
-  Pi.Wt (c.wt ι) ∧
-  (∀ w, conjPlace k w = w → IsUnramifiedOverRat w → (∃ H, Hyp B n C w H ∧ HasNonzeroFixedVector (c.τ ι) π H) → ∃ σ, Pi.IsLoc w σ ∧ σ.Sph) ∧
-  ∀ u ∈ c.St, ∀ w, w = u ∨ w = conjPlace k u → ∀ θ, c.IsCh ι u w θ → ∀ σ', IsJacquetLanglandsTransfer₂ θ σ' →
-    ∃ σ, Pi.IsLoc w σ ∧ IsUnramifiedTwist σ' σ
-
-def C3more (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → (∀ j, Fin (c.d j)) → ℂ)) (m n' : ℕ) (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n')) :
-    Prop :=
-  (∀ w ∉ S, conjPlace k w ≠ w → ∀ ψ : Spl B n w, ∃ σ σ₀, Comp (c.τ ι) π ψ σ ∧ Pi.IsLoc w σ₀ ∧ ∀ P hP ho,
-    AutomorphicRepresentationsGL.rec' (pt w P hP ho) _ σ =
-      ∑ i ∈ Finset.range m, SymmetricPowerDeduction.Loc.shift (i : ℝ) (AutomorphicRepresentationsGL.rec' (pt w P hP ho) _ σ₀)) ∧
-  ∀ u ∈ c.St, ∀ w, w = u ∨ w = conjPlace k u → ∀ θ, c.IsCh ι u w θ →
-    ∀ σ' : Rp (AutomorphicComparison.GLv (Fin n) w), IsJacquetLanglandsTransfer₂ θ σ' → ∃ σ₀ σ, Pi.IsLoc w σ₀ ∧ AutomorphicRepresentationsGL.SCusp σ₀ ∧ σ.Good ∧ IsUnramifiedTwist σ' σ ∧
-      ∀ P hP ho a t, AutomorphicRepresentationsGL.rec' (pt w P hP ho) _ σ₀ = {((a, 0), t)} →
-        AutomorphicRepresentationsGL.rec' (pt w P hP ho) _ σ = {((a, m - 1), t + ((m : ℝ) - 1) / 2)}
-
-structure ClozelHarrisTaylorBaseChangeAt : Prop where
-  one : SmoothAlgebraicForms (RationalPoints B C) (c.τ ι) ≤ sSup {π | Const (RationalPoints B C) (c.τ ι) π}
-  three : ∀ π, Const (RationalPoints B C) (c.τ ι) π → (∀ u ∈ c.St, HasNonzeroFixedVector (c.τ ι) π (LocalReducedNormUnitSet B n C u)) →
-    (∃ Pi, IsCuspidalBaseChange c ι π Pi) ∨ ∃ m n', 1 < m ∧ n = m * n' ∧ ∃ Pi, C3more c ι π m n' Pi
-  four : ∀ Pi : AutomorphicRepresentationsGL.Cusp k (Fin n), Pi.cj (IsCMField.complexConj k).toRingEquiv = Pi.dual →
-    Pi.Wt (c.wt ι) →
-    (∀ u ∈ c.St, ∀ w, w = u ∨ w = conjPlace k u → ∃ θ σ σ', c.IsCh ι u w θ ∧ IsJacquetLanglandsTransfer₂ θ σ' ∧ Pi.IsLoc w σ ∧ IsUnramifiedTwist σ σ') →
-    ∃ π, Const (RationalPoints B C) (c.τ ι) π ∧ (∀ u ∈ c.St, HasNonzeroFixedVector (c.τ ι) π (LocalReducedNormUnitSet B n C u)) ∧
-      (∀ w ∉ S, conjPlace k w ≠ w → ∀ ψ : Spl B n w, ∃ σ, Comp (c.τ ι) π ψ σ ∧ Pi.IsLoc w σ) ∧
-      ∀ w, conjPlace k w = w → IsUnramifiedOverRat w → (∃ σ, Pi.IsLoc w σ ∧ σ.Sph) → ∃ H, Hyp B n C w H ∧ HasNonzeroFixedVector (c.τ ι) π H
 end
-
-def ClozelHarrisTaylorBaseChange : Prop := ∀ (n l : ℕ) [Fact l.Prime] (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k]
-  (B : Type) [DivisionRing B] [Algebra k B] [StarRing B] [StarModule k B] [FiniteDimensional k B]
-  (C : AdConj k) (S : Finset (Pl k)) (c : Coef B n C S l) (ι : Ql l ≃+* ℂ), 2 ≤ n → n < l → Odd n →
-  HasSplitImaginaryQuadratic k l → (∀ w ∈ S, (l : 𝓞 k) ∉ w.asIdeal) → Datum B n C S → ClozelHarrisTaylorBaseChangeAt c ι
 
 end DefiniteUnitaryGroup
 end

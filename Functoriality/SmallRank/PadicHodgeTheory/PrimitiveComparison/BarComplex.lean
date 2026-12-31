@@ -100,7 +100,6 @@ def UnderlyingAinfModuleFunctor : Pf p ⥤ ModuleCat.{0} (Ainf p) where
   map f := ModuleCat.ofHom (TT.map f)
   map_id _ := rfl
   map_comp _ _ := rfl
-theorem TF_map_apply {B C : Pf p} (f : B ⟶ C) (x : TT B) : (UnderlyingAinfModuleFunctor p).map f x = (f.f x : C.T) := rfl
 end
 end PerfectRingCohomology.Q
 end
@@ -303,7 +302,6 @@ def ρT : Cx.Hom (RingHom.id _) (TiltBarComplex hX) (barCochainComplex (onE hX (
   Cx.altMap (fun n => LinearMap.pi fun s => (toWittQuotient (ob hX s).toPf).comp (LinearMap.proj s))
     fun n i x => funext fun s => (toWittQuotient_naturality (s.map (homOfLE (Fin.le_last (i.succAbove (Fin.last n))))).1.f
       (x (fc (cf i) ⋙ s))).symm
-theorem ρT_apply (n : ℕ) (x : (TiltBarComplex hX).X n) (s) : (ρT hX).f n x s = toWittQuotient (ob hX s).toPf (x s) := rfl
 theorem ρT_ker (n : ℕ) (x : (TiltBarComplex hX).X n) : x ∈ tS (tm (pb p)) ((TiltBarComplex hX).X n) ↔ (ρT hX).f n x = 0 := by
   constructor
   · rintro ⟨y, rfl⟩
@@ -372,7 +370,6 @@ def ιn (n : ℕ) : (ZModPowBarComplex hX 1).X n →+ (TiltBarComplex hX).X n wh
   toFun x s := locallyConstantToTilt (ob hX s) (x s)
   map_zero' := funext fun _ => map_zero _
   map_add' _ _ := funext fun _ => map_add _ _ _
-theorem ιn_apply (n : ℕ) (x : (ZModPowBarComplex hX 1).X n) (s) : ιn hX n x s = locallyConstantToTilt (ob hX s) (x s) := rfl
 theorem ιn_comm (n : ℕ) (x : (ZModPowBarComplex hX 1).X n) : ιn hX (n + 1) ((ZModPowBarComplex hX 1).d n x) = (TiltBarComplex hX).d n (ιn hX n x) := by
   funext s
   have e1 := congrFun (Cx.alt_d (barCochainFace (CategoryOfElements.π hX ⋙ Lam p 1)) (barCochainFace_barCochainFace _) n x) s

@@ -149,11 +149,6 @@ def operatorEndomorphism (e : Oper (G K n)) (hmem : ∀ f : SmoothKFiniteSpan K 
   map_add' f g := Subtype.ext (by simpa using hadd f g)
   map_smul' c f := Subtype.ext (by simpa using hsmul c f)
 
-theorem operatorEndomorphism_val (e : Oper (G K n)) (hmem : ∀ f : SmoothKFiniteSpan K n, e.act f.1 ∈ SmoothKFiniteSpan K n)
-    (hadd : ∀ f g : SmoothKFiniteSpan K n, e.act (f.1 + g.1) = e.act f.1 + e.act g.1)
-    (hsmul : ∀ (c : ℂ) (f : SmoothKFiniteSpan K n), e.act (c • f.1) = c • e.act f.1) (f : SmoothKFiniteSpan K n) :
-    (operatorEndomorphism e hmem hadd hsmul f).1 = e.act f.1 := rfl
-
 end Pack
 end IsobaricSumTheory
 end

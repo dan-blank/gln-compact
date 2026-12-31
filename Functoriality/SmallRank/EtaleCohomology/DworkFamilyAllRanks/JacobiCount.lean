@@ -241,8 +241,6 @@ abbrev DiagonalRootsOfUnity₂ (m M : ℕ) : Type := Fin (M + 1) → rootsOfUnit
 def bc (p : FermatCohomologyData₂ l j m M) : Module.End ℚ_[l] p.V →* Module.End (Ql l) (FermatCohomologyBaseChange p) :=
   (Module.End.baseChangeHom ℚ_[l] (Ql l) p.V : _ →ₐ[ℚ_[l]] _).toMonoidHom
 
-lemma endBaseChange_eq_baseChange (p : FermatCohomologyData₂ l j m M) (f : Module.End ℚ_[l] p.V) : bc p f = f.baseChange (Ql l) := rfl
-
 def rb (p : FermatCohomologyData₂ l j m M) : DiagonalRootsOfUnity₂ m M →* Module.End (Ql l) (FermatCohomologyBaseChange p) := (bc p).comp p.ρ
 def gb (p : FermatCohomologyData₂ l j m M) : G →* Module.End (Ql l) (FermatCohomologyBaseChange p) := (bc p).comp p.gal
 
@@ -787,71 +785,7 @@ lemma cris_p (h : Gd a) (P : Ideal Zb) (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) 
 
 end P
 
-def thJ (H : ∀ (m M : ℕ) [NeZero m], ¬ l ∣ m → 1 ≤ M → Nonempty (FermatCohomologyData₂ l j m M)) (m : ℕ) :
-    (s : ℕ) → (Fin s → ZMod m) → G → (Ol l)ˣ
-  | 0, _, _ => 1
-  | M + 1, a, g =>
-    if h : 0 < m ∧ ¬ l ∣ m ∧ 1 ≤ M then
-      haveI : NeZero m := ⟨h.1.ne'⟩
-      thU (H m M h.2.1 h.2.2).some a g
-    else 1
-
-lemma jacobiCharacter_eq_unitEigenvalue (H : ∀ (m M : ℕ) [NeZero m], ¬ l ∣ m → 1 ≤ M → Nonempty (FermatCohomologyData₂ l j m M)) {m M : ℕ} [NeZero m]
-    (hl : ¬ l ∣ m) (hM : 1 ≤ M) (a : Fin (M + 1) → ZMod m) :
-    thJ H m (M + 1) a = thU (H m M hl hM).some a := by
-  funext g
-  rw [thJ, dif_pos ⟨NeZero.pos m, hl, hM⟩]
-
 end DworkFamily.DworkGeometryAllRanks.JacobiEigenspaceCharacterAnyRank
-
-open DworkFamily.DworkGeometryAllRanks.JacobiEigenspaceCharacterAnyRank in
-theorem DworkFamily.DworkGeometryAllRanks.ja : DworkFamily.DworkGeometryAllRanks.T.JacobiCharsOfFermatCohomology := by
-  intro l _ j H
-  refine ⟨{ th := fun m s => thJ H m s, rep := ?_, unr := ?_, frob := ?_, cris := ?_, dual := ?_, conj := ?_ }⟩
-  · intro m s a hm hl hs ha hsum
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    simp only [jacobiCharacter_eq_unitEigenvalue H hl hM]
-    exact rep_p _ ⟨hM, ha, hsum⟩
-  · intro m s a P hm hl hs ha hsum hP hlP hmP
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    simp only [jacobiCharacter_eq_unitEigenvalue H hl hM]
-    exact unr_p _ ⟨hM, ha, hsum⟩ P hP hlP hmP
-  · intro m s a P φ hm hl hs ha hsum hP hlP hmP hφ
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    simp only [jacobiCharacter_eq_unitEigenvalue H hl hM]
-    exact frob_p _ ⟨hM, ha, hsum⟩ P φ hP hlP hmP hφ
-  · intro m s a P hm hl hs ha hsum hP hlP
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    simp only [jacobiCharacter_eq_unitEigenvalue H hl hM]
-    have e : M + 1 - 2 = M - 1 := by omega
-    rw [e]
-    exact cris_p _ ⟨hM, ha, hsum⟩ P hP hlP
-  · intro m s a hm hl hs ha hsum g hg
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    have h : Gd a := ⟨hM, ha, hsum⟩
-    simp only [jacobiCharacter_eq_unitEigenvalue H hl hM]
-    have e : M + 1 - 2 = M - 1 := by omega
-    rw [e, coe_unitEigenvalue_eq_galoisEigenvalue _ h hg, coe_unitEigenvalue_eq_galoisEigenvalue _ h.neg hg]
-    exact galoisEigenvalue_mul_neg_mul_cyclotomic_pow _ h hg
-  · intro m s a hm hl hs ha hsum c hc g hg
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    have h : Gd a := ⟨hM, ha, hsum⟩
-    simp only [jacobiCharacter_eq_unitEigenvalue H hl hM]
-    refine Units.ext (Subtype.ext ?_)
-    rw [coe_unitEigenvalue_eq_galoisEigenvalue _ h.neg hg, coe_unitEigenvalue_eq_galoisEigenvalue _ h (conj_mem hg)]
-    exact galoisEigenvalue_neg_eq_conj₂ _ h hc hg
 
 end
 end

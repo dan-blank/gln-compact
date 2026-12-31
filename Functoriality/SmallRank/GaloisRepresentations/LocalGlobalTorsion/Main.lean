@@ -39,6 +39,4 @@ theorem piece : T.Piece := T.piece_of core (T.galoisFamilyExists_of_ext_of_cft_o
   (T.psiL_of_cyc T.cyc_holds₂) T.galois_eigenvector_statement_holds T.galoisInertiaSeparatedBlocks_main Crystallinity.crW Crystallinity.residually_multiplicity_free_statement
 theorem main2 : Main2 := T.main_of_glue_of_piece T.gluing_holds₂ piece
 theorem th2 (hds : DegreeShiftingUniform) : DerivedPatching.LocalGlobalTorsionTheorem := th2_of main2 hds (ModularityOverCMFields.resOf ModularityOverCMFields.imIrr) DerivedPatching.pglTwo_system_exists DerivedPatching.B.cohomology_base_change
-theorem th2p (hds : DegreeShiftingUniform) : DerivedPatching.LocalGlobalModUniformizer := T.th2p_of_pglTwoSystemExists lg1 hds (ModularityOverCMFields.resOf ModularityOverCMFields.imIrr) DerivedPatching.pglTwo_system_exists
-  (DerivedPatching.B.congruent_characters_same_cohomology DerivedPatching.B.cohomology_base_change DerivedPatching.pglTwo_system_exists) DerivedPatching.B.uOperator_invertible DerivedPatching.B.cohomology_base_change
 end LocalGlobalTorsion.Final

@@ -113,10 +113,6 @@ theorem smooth_zero_function₃ : IsSmoothingFunction g.𝒩 g.hD (fun _ => (0 :
     HasCompactSupport.zero continuous_const HasCompactSupport.zero fun f _ => ⟨0, fun y => by simp⟩
   have e : SimpleTraceFormula.cv g.μ (fun _ : g.H => (0 : ℂ)) (fun _ => 0) = fun _ => 0 := by funext x; simp [SimpleTraceFormula.cv]
   rwa [e] at this
-theorem smo_const_smul {F : g.H → ℂ} (h : IsSmoothingFunction g.𝒩 g.hD F) (c : ℂ) : IsSmoothingFunction g.𝒩 g.hD (c • F) := by
-  have := (SimpleTraceFormula.adm g.H g.Γ g.μ g.D g.𝒩 g.hD g.vol g.disc).2.2.2.1 F _ c h (smooth_zero_function₃ g)
-  have e : c • F + (fun _ => (0 : ℂ)) = c • F := by funext x; simp
-  rwa [e] at this
 theorem smo_finset_sum {T : Type} (s : Finset T) (F : T → g.H → ℂ) (h : ∀ t, IsSmoothingFunction g.𝒩 g.hD (F t)) :
     IsSmoothingFunction g.𝒩 g.hD (fun x => ∑ t ∈ s, F t x) := by
   classical

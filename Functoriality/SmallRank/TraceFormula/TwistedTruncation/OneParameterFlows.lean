@@ -220,8 +220,6 @@ def PS (N : ℕ) (I : Finset ℕ) : Submodule ℝ (UnitaryBaseChange.Sy.E N) whe
 def bV (N : ℕ) (I : Finset ℕ) : OrthonormalBasis (Fin (finrank ℝ (PS N I))) ℝ (PS N I) := stdOrthonormalBasis ℝ (PS N I)
 def LeviHermitianBasisMatrix (I : Finset ℕ) (j : Fin (finrank ℝ (PS N I))) : ComplexSquareMatrix N := toM (bV N I j).1
 theorem Pp_Yp (j : Fin (finrank ℝ (PS N I))) : IsHermitianBlockOrthogonal I (LeviHermitianBasisMatrix I j) := (bV N I j).2
-theorem ip_Yp_Yp (a b : Fin (finrank ℝ (PS N I))) : ip (LeviHermitianBasisMatrix I a) (LeviHermitianBasisMatrix I b) = if a = b then 1 else 0 := by
-  rw [LeviHermitianBasisMatrix, LeviHermitianBasisMatrix, ← inner_eq, ← Submodule.coe_inner, orthonormal_iff_ite.1 (bV N I).orthonormal]
 theorem sum_ip_smul_Yp {Z : ComplexSquareMatrix N} (hZ : IsHermitianBlockOrthogonal I Z) : ∑ j, ip (LeviHermitianBasisMatrix I j) Z • LeviHermitianBasisMatrix I j = Z := by
   have hz : toM.symm Z ∈ PS N I := by show IsHermitianBlockOrthogonal I (toM (toM.symm Z)); rwa [LinearEquiv.apply_symm_apply]
   have := congrArg (fun v : PS N I => toM (v : UnitaryBaseChange.Sy.E N)) ((bV N I).sum_repr' ⟨_, hz⟩)
@@ -281,11 +279,6 @@ theorem divergence_eq_sum_leviHermitianBasis (hv : ∀ y : GC N, ∃ A A', IsHer
   refine (tw_lin hs m _ (hs _) Finset.univ (fun i => ip (HermitianBasisMatrix₂ i) (LeviHermitianBasisMatrix I j)) (fun i => (SymmetricComplexGL N).Y i) _ ?_).symm
   exact (sum_ip_smul_Yv_of_hermitian (Pp_Yp j).1).symm
 end div
-theorem bas : HermitianOrthonormalBasisExists := fun N I hI => by
-  refine ⟨_, LeviHermitianBasisLie I, fun j => Pp_Yp j, fun a b => ?_, fun A A' hA hA' => eq_sum_trace_smul_Yp hA hA', fun ψ hs hv m _ => divergence_eq_sum_leviHermitianBasis hs hv m⟩
-  show (LeviHermitianBasisMatrix I a * LeviHermitianBasisMatrix I b).trace = _
-  rw [trace_mul_hermitian_eq_inner (Pp_Yp a).1 (Pp_Yp b).1, ip_Yp_Yp]
-  split_ifs <;> simp
 end FundamentalDomainFolding
 end C
 end TwistedTraceFormula

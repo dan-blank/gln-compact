@@ -68,16 +68,12 @@ theorem AllClassesGenericPosDim.tw (h : AllClassesGenericPosDim ψ S) (k : Conti
   Multiset.forall_mem_map_iff.2 fun a m => ⟨rank_class_twist k a ▸ (h a m).1, (h a m).2.tw k⟩
 theorem generic_singleton (h : 0 < dm a) (k : IsGenericClass ψ a) : AllClassesGenericPosDim ψ {a} := by simp [AllClassesGenericPosDim, h, k]
 @[simp] theorem lPolynomialMultiset_singleton_singleton : LpM ψ {a} {b} = InverseLocalLPolynomial ψ a b := by simp [LpM]
-theorem lPolynomialMultiset_add_left : LpM ψ (S + T) D = LpM ψ S D * LpM ψ T D := by simp [LpM]
-theorem lPolynomialMultiset_add_right : LpM ψ D (S + T) = LpM ψ D S * LpM ψ D T := by simp [LpM, Multiset.prod_map_mul]
 theorem lPolynomialMultiset_bind_left {I : Type*} (u : Multiset I) (F : I → Multiset (Cl x)) :
     LpM ψ (u.bind F) T = (u.map fun i => LpM ψ (F i) T).prod := by simp [LpM, Multiset.map_bind, Multiset.prod_bind]
 section
 variable (G : GoodPsi x ψ)
 include G
 theorem gn_of_cus (h : AllCuspidal S) : AllClassesGenericPosDim ψ S := fun a m => ⟨(h a m).pos, (h a m).gp G⟩
-theorem AllClassesGenericPosDim.generic_map_dual_class (h : AllClassesGenericPosDim ψ S) : AllClassesGenericPosDim ψ (S.map mirrorClass) :=
-  Multiset.forall_mem_map_iff.2 fun a m => ⟨rank_classDual a ▸ (h a m).1, (h a m).2.dualClass_generic G⟩
 theorem lp_spec (h : 0 < dm a) (h' : 0 < dm b) (k : IsGenericClass ψ a) (k' : IsGenericClass ψ b) : ∃ Pd ε, IsClassRankinSelbergData ψ a b (InverseLocalLPolynomial ψ a b) Pd ε :=
   Classical.epsilon_spec (exists_classRankinSelbergData G h h' k k')
 theorem lp_eq (d : IsClassRankinSelbergData ψ a b P Pd ε) : InverseLocalLPolynomial ψ a b = P :=
@@ -108,9 +104,6 @@ theorem evq_Lp_tw_nu_eq_shift (z s) : evq x.v (InverseLocalLPolynomial ψ (tw (n
 theorem lp_tw_move (c : Continuous χ) : InverseLocalLPolynomial ψ (tw χ a) b = InverseLocalLPolynomial ψ a (tw χ b) := by
   simpa [tw_inv, Ld.sh] using lp_tw G h ((rank_class_twist c b).symm ▸ h') w (w'.tw c) (χ' := χ⁻¹) (z := 0)
     ((mul_inv_cancel χ).trans nu_zero.symm) c c.inv
-theorem gam_lp : ∃ ε, LocalHarmonicAnalysis.Ja.Mono x.v ε ∧
-    gam a b ψ = fun s => ε s * evq x.v (InverseLocalLPolynomial ψ a b) s / evq x.v (InverseLocalLPolynomial ψ (mirrorClass a) (mirrorClass b)) (1 - s) :=
-  let ⟨ε, d⟩ := lp_spec' G h h' w w'; ⟨ε, d.mono G, d.gam G⟩
 end
 theorem rootMultiplicity_lPolynomial_cuspidal (h : Cu a) (h' : Cu b) (s) : (InverseLocalLPolynomial ψ a b).rootMultiplicity (residueCardPowNeg x s) = FF {a} {b} s := by
   obtain ⟨P, Pd, ε, d, s1, -, f, -⟩ := cusp_pair G h h'
@@ -125,14 +118,6 @@ theorem rootMultiplicity_lPolynomialMultiset (z) : (LpM ψ S T).rootMultiplicity
   have o := fun a m b m' => lp_one G (hS a m).1 (hT b m').1 (hS a m).2 (hT b m').2
   rw [LpM, rootMultiplicity_multiset_map_prod _ _ fun a m => ne0 (one_mprod _ _ (o a m))]
   exact congrArg _ (Multiset.map_congr rfl fun a m => rootMultiplicity_multiset_map_prod _ _ (fun b m' => ne0 (o a m b m')) z)
-theorem lPolynomialMultiset_comm : LpM ψ S T = LpM ψ T S := by
-  rw [LpM, LpM, Multiset.prod_map_prod_map]
-  exact congrArg _ (Multiset.map_congr rfl fun b m => congrArg _ (Multiset.map_congr rfl fun a m' =>
-    lp_comm G (hS a m').1 (hT b m).1 (hS a m').2 (hT b m).2))
-theorem lPolynomialMultiset_twist_left_eq_right (c : Continuous χ) : LpM ψ (S.map (tw χ)) T = LpM ψ S (T.map (tw χ)) := by
-  simp only [LpM, Multiset.map_map, Function.comp]
-  exact congrArg _ (Multiset.map_congr rfl fun a m => congrArg _ (Multiset.map_congr rfl fun b m' =>
-    lp_tw_move G (hS a m).1 (hT b m').1 (hS a m).2 (hT b m').2 c))
 end
 theorem ex_cl {ρ : Rp (GLv (Fin n) x.v)} (g : ρ.Good) : Ex (cl ρ) t ↔ HasCentralExponent₄ ρ t := by
   rw [Ex, dm_class_eq_card g, Fintype.card_fin]

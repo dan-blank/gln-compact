@@ -43,7 +43,6 @@ def rho : GC N →* (Lp ℂ 2 μ ≃ₗᵢ[ℂ] Lp ℂ 2 μ) where
                norm_map' := (rI μ g).norm_map }
   map_one' := LinearIsometryEquiv.ext fun φ => rightRegular_one μ φ
   map_mul' g h := LinearIsometryEquiv.ext fun φ => rightRegular_mul μ g h φ
-theorem rho_ap (g : GC N) (φ : Lp ℂ 2 μ) : rho μ g φ = rI μ g φ := rfl
 def RR : UnitaryContinuousRep (GC N) where
   E := Lp ℂ 2 μ
   nac := inferInstance
@@ -215,8 +214,6 @@ theorem gel_action_comm (h r : Bool) (k : ℕ) (g : GC N) {v : π.E} (hv : v ∈
   have e := congrArg Subtype.val (LinearMap.congr_fun (gE_U π h r k g) ⟨v, hv⟩)
   rw [← gE_coe π h r k ⟨v, hv⟩]
   exact (gE_coe π h r k (smoothVectorAction (SymmetricComplexGL N) π g ⟨v, hv⟩)).symm.trans e
-theorem gel_mem_Sm (h r : Bool) (k : ℕ) {v : π.E} (hv : v ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π) : gelfandInvariant₂ (DLp π) h r k v ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π := by
-  rw [← gE_coe π h r k ⟨v, hv⟩]; exact (gE π h r k ⟨v, hv⟩).2
 theorem gelfandInvariant_sum (h r : Bool) (k : ℕ) {ι : Type} (s : Finset ι) (a : ι → π.E) (ha : ∀ i, a i ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π) :
     gelfandInvariant₂ (DLp π) h r k (∑ i ∈ s, a i) = ∑ i ∈ s, gelfandInvariant₂ (DLp π) h r k (a i) := by
   have e : ∑ i ∈ s, a i = ((∑ i ∈ s, (⟨a i, ha i⟩ : SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π)) : SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π).1 := by

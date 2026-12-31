@@ -813,8 +813,6 @@ theorem main_thetaGlob (hHS : HomSpread) : ThetaGlob :=
   isogeny_determinant_glues Done.object_baseChange_holds₂ (main_heckeMapsOverDedekind (main_heckeExtensionOverDedekind hHS)) Done.levelStructureCalculus_holds₃ Done.entry
     Done.act Done.relCalc
 
-theorem main_heckeR_open (hHS : HomSpread) : HeckeR := main_heckeR (main_heckeExtensionOverDedekind hHS)
-
 theorem main_corEx_open (hHS : HomSpread) : CorEx :=
   main_corEx (main_heckeExtensionOverDedekind hHS) (main_thetaGlob hHS)
 

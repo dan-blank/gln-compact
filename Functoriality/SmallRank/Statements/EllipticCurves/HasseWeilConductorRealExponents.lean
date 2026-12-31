@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.Statements.EllipticCurves.HasseWeilConductor
+import Functoriality.SmallRank.Statements.EllipticCurves.HasseWeil
 open NumberField Complex
 noncomputable section
 namespace TotallyRealModularity

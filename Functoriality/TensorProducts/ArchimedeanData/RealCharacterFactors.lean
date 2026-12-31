@@ -94,8 +94,6 @@ theorem Gd.mprod {α : Type} (M : Multiset α) (F : α → ℂ → ℂ) (h : ∀
     simp only [Multiset.map_cons, Multiset.prod_cons]
     exact (h a (Multiset.mem_cons_self _ _)).mul (ih fun b hb => h b (Multiset.mem_cons_of_mem hb))
 
-theorem Gd.ne {f : ℂ → ℂ} (a : Gd f) : f ≠ 0 := fun h => a.2 0 (by rw [h]; exact analyticOrderAt_eq_top.2 (Filter.Eventually.of_forall fun _ => rfl))
-
 theorem ord_refl (f : ℂ → ℂ) (s : ℂ) : analyticOrderAt (fun s => f (1 - s)) s = analyticOrderAt f (1 - s) :=
   analyticOrderAt_comp_of_deriv_ne_zero (f := f) (g := fun s => 1 - s) (z₀ := s) (by fun_prop) (by simp)
 

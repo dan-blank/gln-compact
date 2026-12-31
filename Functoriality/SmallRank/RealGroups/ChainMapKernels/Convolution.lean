@@ -177,7 +177,6 @@ theorem conv_deg {m n : ℕ} (a : ∀ x P Q, A x P Q ≠ 0 → Q.1.card = P.1.ca
   have e1 := a _ _ _ (left_ne_zero_of_mul e)
   have e2 := b _ _ _ (right_ne_zero_of_mul e)
   exact c (by omega)
-theorem card_eq_add_zero_of_deg0 {A : GC N → CochainMatrix N δ} (h : Deg0 A) : ∀ x P Q, A x P Q ≠ 0 → Q.1.card = P.1.card + 0 := h
 theorem deg0_convK (a : Deg0 A) (b : Deg0 B) : Deg0 (kernelConvolution₂ μ A B) := conv_deg (m := 0) (n := 0) μ a b
 theorem deg1_convK_of_deg0_of_deg1 (a : Deg0 A) (b : LowersDegreeByOne B) : LowersDegreeByOne (kernelConvolution₂ μ A B) := conv_deg (m := 0) (n := 1) μ a b
 theorem deg1_convK_of_deg1_of_deg0 (a : LowersDegreeByOne A) (b : Deg0 B) : LowersDegreeByOne (kernelConvolution₂ μ A B) := conv_deg (m := 1) (n := 0) μ a b
@@ -805,14 +804,6 @@ namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
 variable {N : ℕ} {δ : Type} [Fintype δ] [DecidableEq δ] (w : (SymmetricComplexGL N).CoefficientSystem δ)
 section hasIntegral_antiholomorphic_mul_gaussian_via_fock
-theorem aM_T (Z : M N) : (aM Z)ᵀ = -aM Z := by
-  ext i j
-  simp only [transpose_apply, aM_ap, Matrix.neg_apply, Matrix.mul_sub, trace_sub]
-  have a : (HermitianBasisMatrix₂ j * (Z * HermitianBasisMatrix₂ i)).trace = (HermitianBasisMatrix₂ i * (HermitianBasisMatrix₂ j * Z)).trace := by
-    rw [← Matrix.mul_assoc, trace_mul_comm]
-  have b : (HermitianBasisMatrix₂ j * (HermitianBasisMatrix₂ i * Z)).trace = (HermitianBasisMatrix₂ i * (Z * HermitianBasisMatrix₂ j)).trace := by
-    rw [trace_mul_comm, Matrix.mul_assoc]
-  rw [a, b]; ring
 theorem aM_cyc (i j l : ιP N) : aM (HermitianBasisMatrix₂ i) j l = -aM (HermitianBasisMatrix₂ j) i l := by
   simp only [aM_ap, Matrix.mul_sub, trace_sub]
   have a : (HermitianBasisMatrix₂ j * (HermitianBasisMatrix₂ i * HermitianBasisMatrix₂ l)).trace = (HermitianBasisMatrix₂ i * (HermitianBasisMatrix₂ l * HermitianBasisMatrix₂ j)).trace := by
@@ -1194,7 +1185,6 @@ def IntegrandKernel (m : Z → CochainMatrix N δ) (g : Z → GC N) (A : GC N �
 variable {ν}
 theorem smooth_hI (hA : IsLocallySmoothRestriction (LL N) A) (hm : Continuous m) (cm : HasCompactSupport m) (hg : Continuous g) : IsLocallySmoothRestriction (LL N) (hI ν m g A) :=
   hA.par ν (lm_c hm) (lm_cs cm) hg continuous_const
-theorem smooth_Kz (hA : IsLocallySmoothRestriction (LL N) A) (z : Z) : IsLocallySmoothRestriction (LL N) (IntegrandKernel m g A z) := (hA.shift (g z) 1).cm _
 theorem dL_comp_mul_eq_dR_cj (hA : IsLocallySmoothRestriction (LL N) A) (W : M N) (u x : GC N) :
     dL (LL N) (mkZ W) (fun y => A (u * y * 1)) x = rightLieDerivative₂ (LL N) (mkZ (cj x W)) A (u * x * 1) := by
   simp only [dL, rightLieDerivative₂, mul_one]

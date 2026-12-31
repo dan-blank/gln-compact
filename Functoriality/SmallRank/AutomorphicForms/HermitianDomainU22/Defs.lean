@@ -113,26 +113,12 @@ def TSiegA (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
 def EisensteinModerateGrowth₂ (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
   TSiegA F → ∀ (Γ : Subgroup (GL RankFourIndex F)) Λ n, Arith Γ Λ n → ∀ L, IsSemi L → ∀ k, IsWt k →
     IsHermitianModularForm Γ k (poincareEisenstein Γ L k) ∧ HasModerateGrowth₂ Λ k (poincareEisenstein Γ L k)
-def EisensteinStandardLimits (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
-  ∀ (Γ : Subgroup (GL RankFourIndex F)) Λ n, Arith Γ Λ n → ∀ L, IsSemi L → ∀ k, IsWt k → ∀ g : GL RankFourIndex F, IsUni g →
-    ∃ ℓ : BoundaryDatum F → ℂ, (∀ ζ δ, IsStandardSeq ζ δ → Tendsto (fun m => poincareEisenstein Γ L k (actF g.val (standardFrame₂ (ζ m)))) atTop (𝓝 (ℓ δ))) ∧
-      ∀ δ, ℓ δ ≠ 0 → ∃ γ ∈ Γ, cuspSubspace₂ g δ.isSome ≤ planeRadical₂ (γ.val * L)
-def BoundaryNonvanishing₂ (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
-  ∀ (Γ : Subgroup (GL RankFourIndex F)) Λ n, Arith Γ Λ n → ∀ g : GL RankFourIndex F, IsUni g → ∀ δ : BoundaryDatum F,
-    (∀ z, δ = some z → ∀ w, (z w).re < 0) →
-    ∃ L, IsSemi L ∧ planeRadical₂ L = cuspSubspace₂ g δ.isSome ∧ ∃ k₀, ∀ k, k₀ ≤ k → IsWt k → ∀ ζ, IsStandardSeq ζ δ →
-      ¬ Tendsto (fun m => poincareEisenstein Γ L k (actF g.val (standardFrame₂ (ζ m)))) atTop (𝓝 0)
 def InteriorNonvanishingSeparation₂ (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
   ∀ (Γ : Subgroup (GL RankFourIndex F)) Λ n, Arith Γ Λ n → ∀ Z, IsNeg Z →
     (∃ L, IsSemi L ∧ ∃ k₀, ∀ k, k₀ ≤ k → IsWt k → poincareEisenstein Γ L k Z ≠ 0) ∧
     ∀ Z', IsNeg Z' → (¬ ∃ γ ∈ Γ, ∃ h, detProd h ≠ 0 ∧ Z' = changeFrame₃ (actF γ.val Z) h) →
       ∃ L L', IsSemi L ∧ IsSemi L' ∧ ∃ k₀, ∀ k, k₀ ≤ k → IsWt k →
         poincareEisenstein Γ L k Z * poincareEisenstein Γ L' k Z' ≠ poincareEisenstein Γ L k Z' * poincareEisenstein Γ L' k Z
-def BasePointFreeBound (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
-  TSiegA F → ∀ (Γ : Subgroup (GL RankFourIndex F)) Λ n, Arith Γ Λ n →
-    ∃ (N K : ℕ) (L : Fin N → Matrix RankFourIndex (Fin 2) F) (k : Fin N → ℕ) (c : ℝ), 0 < c ∧ (∀ j, IsSemi (L j)) ∧
-      (∀ j, IsWt (k j) ∧ k j ∣ K) ∧ ∀ Z, IsNeg Z →
-        c ≤ ∑ j, ‖poincareEisenstein Γ (L j) (k j) Z‖ ^ (2 * (K / k j)) * petF Z ^ K
 def FreeProperlyDiscontinuous (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
   ∀ (Γ : Subgroup (GL RankFourIndex F)) Λ n, Arith Γ Λ n →
     (∀ γ ∈ Γ, ∀ Z, IsNeg Z → ∀ h, actF γ.val Z = changeFrame₃ Z h → γ = 1) ∧
@@ -170,14 +156,6 @@ def TDecay : Prop := ∀ (ψ : ℂ → ℂ) (Y M : ℝ), 0 < Y → (∀ w, ψ (w
   DifferentiableOn ℂ ψ {w | -Y < w.im} → ContinuousOn ψ {w | -Y ≤ w.im} → (∀ w, w.im = -Y → ‖ψ w‖ ≤ M) →
   Tendsto ψ (Filter.comap Complex.im atTop) (𝓝 0) →
   ∀ w, -Y ≤ w.im → ‖ψ w‖ ≤ M * Real.exp (-2 * Real.pi * (w.im + Y))
-def TDecArc (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
-  ∀ (Γ : Subgroup (GL RankFourIndex F)) Λ n, Arith Γ Λ n → ∃ c₁ > 0, ∀ k f, IsHermitianModularForm Γ k f → HasModerateGrowth₂ Λ k f → VanishesAtCusps Γ k f →
-    ∀ (Zf : ℂ → Frame₃ F) (c : ℝ) (γ : Γ), IsArc Zf c γ.1.val → γ ≠ 1 →
-    ∀ (g : GL RankFourIndex F) (one : Bool) (T : ℕ), IsUni g → 1 ≤ T →
-      (∀ v, (γ.1.val - 1) *ᵥ v ∈ cuspSubspace₂ g one) →
-      ∃ C c' y₀ : ℝ, ∀ u : ℂ, y₀ ≤ u.im → |u.re| ≤ 1 →
-        ‖f (actF (leviMatrix₂ g one T) (Zf u))‖ ^ 2 * petF (Zf u) ^ k ≤
-          C * u.im ^ c' * Real.exp (-c₁ * (T : ℝ) ^ 2 * u.im)
 end UniformisedCompactification
 end
 end

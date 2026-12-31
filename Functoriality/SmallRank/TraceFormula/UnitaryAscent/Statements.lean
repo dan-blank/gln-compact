@@ -22,8 +22,6 @@ def LocalComponentsIsomorphismInvariant : Prop := ∀ (E : Type) [Field E] [Numb
     Pi.IsLoc w σ') ∧
   (∀ {H : Type} [Group H] (ρ ρ' ρ'' : Rp H), AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ' → AutomorphicRepresentationsGL.IsIsomorphicRep ρ' ρ'' → AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ'') ∧
   (∀ {H : Type} [Group H] (ρ ρ' : Rp H), AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ' → AutomorphicRepresentationsGL.IsIsomorphicRep ρ' ρ)
-def DirectedPigeonhole : Prop := ∀ (α β : Type) [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α] (f : α → β) (s : Set β),
-  s.Finite → (∀ a, f a ∈ s) → ∃ b ∈ s, ∀ a, ∃ a', a ≤ a' ∧ f a' = b
 def JacquetExponentBound : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (v : V E) (i : ℕ), 1 ≤ i → i ≤ n →
   ∀ (ρ : Rp (GLv (Fin (2 * n + 1)) (chosenPlaceAbove₂ v).1)) (θ : ℝ) (lam c : ℂ), UnitaryLift.HasJacquetExponentsBoundedBy ρ θ →
   UnitaryLift.IsJacquetModuleEigenvalue ρ (SymplecticTransfer.unipotentRadicalGL (μ3 n i 1 1) _) (SymplecticTransfer.tμ _ _ (μ3 n i 1 1)) (c * (SymplecticTransfer.δnh (chosenPlaceAbove₂ v).1 (μ3 n i 1 1) : ℂ) ^ 2) →
@@ -217,7 +215,6 @@ theorem lift_add₂ (T T' : JSp X (ur hV.irreducibleSubrep) j1 j2) : lf hV (T + 
 theorem lift_smul₂ (c : ℂ) (T : JSp X (ur hV.irreducibleSubrep) j1 j2) : lf hV (c • T) = c • lf hV T := rfl
 def dn (j : X.E →L[ℂ] π.E) (h : j ∈ JSp X π j1 j2) (hv : ∀ u, j u ∈ V) : JSp X (ur hV.irreducibleSubrep) j1 j2 :=
   ⟨j.codRestrict V hv, fun g u => Subtype.ext (h.1 g u), h.2.mono fun _ e u => Subtype.ext (e u)⟩
-theorem lf_dn_eq_self (j : X.E →L[ℂ] π.E) (h) (hv) : lf hV (dn hV j h hv : JSp X (ur hV.irreducibleSubrep) j1 j2) = j := rfl
 variable [MeasurableSpace H] [OpensMeasurableSpace H] in
 theorem pk [IsTopologicalGroup H] (f : Fl j1 j2) {μ : Measure H} [IsFiniteMeasureOnCompacts μ] (ca : CompactApproximateIdentity π μ) {T}
     (hT : T ∈ BoundedIntertwiners X π j1) (T0 : T ≠ 0) (TV : ∀ u, T u ∈ V) : ∃ ip, FlathSmoothTensorDecomposition f.toGen2 (ur hV.irreducibleSubrep) X ip := by

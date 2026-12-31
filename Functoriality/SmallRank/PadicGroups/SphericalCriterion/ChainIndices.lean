@@ -525,7 +525,6 @@ abbrev πP (α : FlagIndex n → ℂ) : Representation ℂ (LocalOddUnitary n v)
 theorem principalSeriesRep_smooth (α : FlagIndex n → ℂ) : Smooth (πP v α) := fun f => by
   have : {g | πP v α g f = f} = {g | rt g f.1 = f.1} := Set.ext fun g => Subtype.ext_iff
   rw [this]; exact f.2.1
-theorem πP_apply {α : FlagIndex n → ℂ} (g : LocalOddUnitary n v) (f : PSa v α) (x) : (πP v α g f).1 x = f.1 (x * g) := rfl
 def ev1 (α : FlagIndex n → ℂ) : PSa v α →ₗ[ℂ] ℂ := LinearMap.proj 1 ∘ₗ (PSa v α).subtype
 theorem evalOne_eigenfunctional (α : FlagIndex n → ℂ) : Eig (πP v α) α (ev1 α) := fun b hb f => by
   have := f.2.2 b hb 1

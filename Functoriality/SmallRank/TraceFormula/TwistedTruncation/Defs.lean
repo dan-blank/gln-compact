@@ -106,45 +106,6 @@ def lq (i : ℕ) (Z : Matrix (Fin N) (Fin N) ℂ) : ℂ := 2 * ((∑ a : Fin N, 
   (∑ a : Fin N, if (a : ℕ) < N - i then Z a a else 0) - Z.trace)
 open Classical in
 def ProductTestFunction₄.upd (t : ProductTestFunction₄ E N) (w : AutomorphicRepresentationsGL.CP E) (f : GL (Fin N) ℂ → ℂ) : ProductTestFunction₄ E N := ⟨Function.update t.fi w f, t.ff⟩
-structure Reg (J : Subgroup (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) (r : ℕ) (B : ℝ) (t : ProductTestFunction₄ E N) : Prop where
-  sm : ∀ w, SmK (fun y => (Matrix.of fun (_ _ : Unit) => t.fi w y : Matrix Unit Unit ℂ))
-  cs : ∀ w, HasCompactSupport (t.fi w)
-  bdi : ∀ w, DerivativeSupNorm r (t.fi w) ≤ B
-  inv : ∀ j ∈ J, ∀ y, t.ff (j * y) = t.ff y ∧ t.ff (y * j) = t.ff y
-  finite_compactSupport : HasCompactSupport t.ff
-  finite_bound₂ : ∀ y, ‖t.ff y‖ ≤ B
-def TwistedConjCompactLeviInvariant [IsCMField E] (I : Finset ℕ) (h : AdelicGeneralLinear E N → ℂ) : Prop := ∀ k ∈ LeviMaximalCompact₃ E (N := N) I, ∀ y, h ((thJ k)⁻¹ * y * k) = h y
-def LeviIntegrationByParts₂ : Prop := DegreeInvariance → ∀ (h2 : DegreeSupermodularNorthcott), DegreeDuality → PolygonSymmetryOfKernelSupport → MahlerCompactness → ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (N : ℕ)
-  [MeasurableSpace (AdelicGeneralLinear E N)] (I : Finset ℕ) (J : Subgroup (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))), IsThetaStableBreakSet N I → IsOpen (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) →
-  IsCompact (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) → ∃ C T1 : ℝ, ∀ (r : ℕ) (R B : ℝ) (w : AutomorphicRepresentationsGL.CP E) (ψ : GC N → Matrix (Fin N) (Fin N) ℂ)
-  (t : ProductTestFunction₄ E N) (G : (Fin (N / 2) → ℝ) → ℝ) (T : ℝ) (μ : Measure (AdelicLeviType E N I)) (α : AdelicLeviType E N I → ℝ)
-  (αQ : ℕ → AdelicLeviType E N I → ℝ) (β : ℕ → AdelicGeneralLinear E N → AdelicGeneralLinear E N), 1 ≤ R → 1 ≤ r → T1 * R ≤ T → μ.IsHaarMeasure →
-  Fld I ψ R r B → Reg J r B (t.upd w 0) → SupportedInLipBall t.fn R → TwistedConjCompactLeviInvariant I t.fn →
-  (∀ m : GC N, inM I (m : Matrix (Fin N) (Fin N) ℂ) → t.fi w m = dv ψ m) →
-  ContDiff ℝ (⊤ : ℕ∞) G → HasCompactSupport G →
-  (∀ m ∈ AdelicLevi₂ E (N := N) I, G (halfPolygonVector h2 m) ≠ 0 → standardFlagPolygonIndicator h2 I m = 1 → ∀ j ∈ I, T ≤ (adelicDegreeFunction h2 m).gap j) →
-  (∀ m ∈ AdelicLevi₂ E (N := N) I, ∀ i : Fin (N / 2), fderiv ℝ G (halfPolygonVector h2 m) (Pi.single i 1) ≠ 0 →
-    T ≤ (adelicDegreeFunction h2 m).gap ((i : ℕ) + 1) + (adelicDegreeFunction h2 m).gap (N - ((i : ℕ) + 1))) →
-  FdW ((RationalLeviTwoPowerGroup E (N := N) I).subgroupOf (AdelicLevi₂ E I)) α →
-  (∀ i, FdW ((RationalParabolicLeviTwoPowerGroup E (N := N) I (I ∪ {i, N - i})).subgroupOf (AdelicLevi₂ E I)) (αQ i)) →
-  (∀ i, IwP I (I ∪ {i, N - i}) (β i)) →
-  LevelIntegral I μ α (fun m => G (halfPolygonVector h2 m) * standardFlagPolygonIndicator h2 I m) t.fn id =
-    -∑ i : Fin (N / 2), if (i : ℕ) + 1 ∈ I then 0 else
-      LevelIntegral I μ (αQ (i + 1)) (fun m => fderiv ℝ G (halfPolygonVector h2 m) (Pi.single i 1) * standardFlagPolygonIndicator h2 (I ∪ {(i : ℕ) + 1, N - (i + 1)}) m)
-        (t.upd w fun y => lq ((i : ℕ) + 1) (ψ y)).fn (β ((i : ℕ) + 1))
-def BreakUnfolding : Prop := DegreeInvariance → ∀ (h2 : DegreeSupermodularNorthcott), DegreeDuality → PolygonSymmetryOfKernelSupport → MahlerCompactness → ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (N : ℕ)
-  [MeasurableSpace (AdelicGeneralLinear E N)] (I I' : Finset ℕ) (i : ℕ) (J : Subgroup (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))), IsThetaStableBreakSet N I → i ∉ I → 1 ≤ i → 2 * i ≤ N →
-  I' = I ∪ {i, N - i} → IsOpen (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) → IsCompact (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) →
-  ∀ (μ : Measure (AdelicLeviType E N I)) (μ' : Measure (AdelicLeviType E N I')) (ν : Measure (AdelicRelativeUnipotent E N I I')) (αQ : AdelicLeviType E N I → ℝ) (α' : AdelicLeviType E N I' → ℝ),
-  μ.IsHaarMeasure → μ'.IsHaarMeasure → ν.IsHaarMeasure →
-  FdW ((RationalParabolicLeviTwoPowerGroup E (N := N) I I').subgroupOf (AdelicLevi₂ E I)) αQ → FdW ((RationalLeviTwoPowerGroup E (N := N) I').subgroupOf (AdelicLevi₂ E I')) α' →
-  ∃ (c₀ : ℂ) (C T1 : ℝ), ∀ A : ℝ, ∃ (r : ℕ) (CA : ℝ), ∀ (R B : ℝ) (t : ProductTestFunction₄ E N) (G : (Fin (N / 2) → ℝ) → ℝ) (T : ℝ)
-  (β : AdelicGeneralLinear E N → AdelicGeneralLinear E N), 1 ≤ R → 1 ≤ B → T1 * R ≤ T → Reg J r B t → SupportedInLipBall t.fn R → TwistedConjCompactLeviInvariant I' t.fn →
-  (∀ y, |G y| ≤ 1) → HasCompactSupport G → IwP I I' β →
-  (∀ m ∈ AdelicLevi₂ E (N := N) I, G (halfPolygonVector h2 m) ≠ 0 → T ≤ (adelicDegreeFunction h2 m).gap i + (adelicDegreeFunction h2 m).gap (N - i)) →
-  ‖LevelIntegral I μ αQ (fun m => G (halfPolygonVector h2 m) * standardFlagPolygonIndicator h2 I' m) t.fn β -
-    c₀ * LevelIntegral I' μ' α' (fun m => G (halfPolygonVector h2 m) * standardFlagPolygonIndicator h2 I' m) (cTh I I' ν t.fn) id‖ ≤
-      CA * Real.exp (C * R) * B ^ (Fintype.card (AutomorphicRepresentationsGL.CP E) + 1) * Real.exp (-A * T)
 end C
 end TwistedTraceFormula
 end

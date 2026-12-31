@@ -760,12 +760,6 @@ end NonSolubleDescent
 end
 end
 section
-namespace NonSolubleDescent
-theorem translateTracesDetermineOperator_holds : TranslateTracesDetermineOperator := tz
-theorem hecke_trace_factors_burnside : HeckeTraceFactorsBurnside := bur
-end NonSolubleDescent
-end
-section
 open scoped NumberField Topology ENNReal Classical Pointwise
 open MeasureTheory Filter Matrix Polynomial NumberField
 set_option linter.unusedVariables false

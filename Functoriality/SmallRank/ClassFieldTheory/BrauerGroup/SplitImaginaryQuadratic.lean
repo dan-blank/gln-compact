@@ -148,7 +148,6 @@ variable {x : Pt} {m : ℕ} [NeZero m]
 instance fdSup (x : Pt) (m : ℕ) [NeZero m] : FiniteDimensional ℚ ↥(x.k ⊔ cyc m) :=
   IntermediateField.finiteDimensional_sup _ _
 noncomputable def cyclotomicPoint (x : Pt) (m : ℕ) [NeZero m] : Pt := ptP (x.k ⊔ cyc m) inferInstance x.P x.max
-theorem cyclotomicPoint_field : (cyclotomicPoint x m).k = x.k ⊔ cyc m := rfl
 theorem le_cyclotomicPoint : x.IsLocalExtension (cyclotomicPoint x m) := ⟨le_sup_left, rfl⟩
 theorem gal_cyclotomicPoint : Gal (cyclotomicPoint x m).k = Gal x.k ⊓ Gal (cyc m) := IntermediateField.fixingSubgroup_sup
 theorem ep_commutator_eq_one (a b : G) : ClassFieldsTheory.R.ep m (a * b * a⁻¹ * b⁻¹) = 1 := by

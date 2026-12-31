@@ -108,8 +108,6 @@ abbrev sub (W : Submodule ℂ V.Y) (hW : IsStableSubmodule₁₀ V W) : Rp H whe
          map_one' := by ext x; simp
          map_mul' := fun g h => by ext x; simp }
 variable {V}
-theorem sub_val {W : Submodule ℂ V.Y} (hW : IsStableSubmodule₁₀ V W) (g : H) (y : W) :
-    W.subtype ((sub V W hW).π g y) = V.π g y := rfl
 theorem IsStableSubmodule₁₀.sup {A B : Submodule ℂ V.Y} (hA : IsStableSubmodule₁₀ V A) (hB : IsStableSubmodule₁₀ V B) : IsStableSubmodule₁₀ V (A ⊔ B) := fun g y hy => by
   obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 hy
   rw [map_add]; exact Submodule.add_mem_sup (hA g a ha) (hB g b hb)

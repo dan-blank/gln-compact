@@ -33,12 +33,6 @@ theorem weilSystem_of_isMaximal₂ (A : Isob k) {P : Ideal Zb} (hP : P.IsMaximal
 theorem weilSystem_of_not_isMaximal₂ (A : Isob k) {P : Ideal Zb} (hP : ¬ P.IsMaximal) : wS A P = 0 := dif_neg hP
 theorem localChar_eq_weilChar_support (I : In) (Z : SupercuspidalCorrespondenceExists) (A : Isob k) (P : Ideal Zb) (hP : P.IsMaximal) :
     wI (PolarisedDeformation.pt k P hP) A = continuous_galois_character_reciprocity.SupportCharacterSum (PolarisedDeformation.pt k P hP) (sP A P hP) := rect.isobaricChar_eq_sum_isobaricSupport Z I.glob (recS galA) (PolarisedDeformation.pt k P hP) A
-theorem ic (I : In) (Z : SupercuspidalCorrespondenceExists) (A : Isob k) (P : Ideal Zb) (hP : P.IsMaximal) : IC (PolarisedDeformation.pt k P hP) (rank A) (wS A P) := by
-  obtain ⟨s, hs⟩ := Z (PolarisedDeformation.pt k P hP)
-  have iw := continuous_galois_character_reciprocity.ic_rk_Wc galA Z hs (pg.cus_sP_holds A P hP)
-  rw [pg.rank_localSupport] at iw
-  rw [weilSystem_of_isMaximal₂ A hP, localChar_eq_weilChar_support I Z]
-  exact iw
 theorem localChar_eq_zero_of_not_mem_weil (Z : SupercuspidalCorrespondenceExists) (A : Isob k) {P : Ideal Zb} (hP : P.IsMaximal) {g : G} (hg : g ∉ (PolarisedDeformation.pt k P hP).W) : wI (PolarisedDeformation.pt k P hP) A g = 0 :=
   bct.wI_eq_zero_of_notMem Z M.rs (PolarisedDeformation.pt k P hP) A hg
 theorem localChar_congr_place {P : Ideal Zb} {m : P.IsMaximal} {v v' : AutomorphicTensorProduct.Pl k} (o : P.under (𝓞 k) = v.asIdeal)
@@ -66,94 +60,6 @@ theorem mixed_characterSystem_conj_equivariant (Z : SupercuspidalCorrespondenceE
       have := WeilDeligneTheory.max_smul s⁻¹ m
       rwa [inv_smul_smul] at this)
     rw [weilSystem_of_not_isMaximal₂ A hP, weilSystem_of_not_isMaximal₂ A hQ]; rfl
-theorem add (Z : SupercuspidalCorrespondenceExists) (A B : Isob k) : wS (A + B) = wS A + wS B := funext fun P => by
-  by_cases hP : P.IsMaximal
-  · rw [Pi.add_apply, weilSystem_of_isMaximal₂ _ hP, weilSystem_of_isMaximal₂ _ hP, weilSystem_of_isMaximal₂ _ hP]
-    exact bct.wI_map_add Z M.rs (PolarisedDeformation.pt k P hP) A B
-  · rw [Pi.add_apply, weilSystem_of_not_isMaximal₂ _ hP, weilSystem_of_not_isMaximal₂ _ hP, weilSystem_of_not_isMaximal₂ _ hP, add_zero]
-theorem dual (I : In) (Z : SupercuspidalCorrespondenceExists) (A : Isob k) : wS (dualI A) = fun P => dv (wS A P) := funext fun P => by
-  by_cases hP : P.IsMaximal
-  · obtain ⟨s, hs⟩ := Z (PolarisedDeformation.pt k P hP)
-    rw [weilSystem_of_isMaximal₂ _ hP, weilSystem_of_isMaximal₂ _ hP, localChar_eq_weilChar_support I Z, localChar_eq_weilChar_support I Z, ← continuous_galois_character_reciprocity.weilParam_map_dualClass Z hs (pg.cus_sP_holds A P hP)]
-    exact congrArg _ ((pg.localSupport_eq_coe_isobaricSupport _ P hP).trans (pg.isobaricSupport_dual I A _))
-  · rw [weilSystem_of_not_isMaximal₂ _ hP, weilSystem_of_not_isMaximal₂ _ hP]; rfl
-theorem tw (I : In) (Z : SupercuspidalCorrespondenceExists) (η : Hecke k) (A : Isob k) : wS (twI η A) = wS A * hq η := funext fun P => by
-  by_cases hP : P.IsMaximal
-  · rw [Pi.mul_apply, weilSystem_of_isMaximal₂ _ hP, weilSystem_of_isMaximal₂ _ hP, hq, dif_pos hP]
-    exact bct.wI_twI Z I.glob M.ri M.rf M.rs η A hP
-  · rw [Pi.mul_apply, weilSystem_of_not_isMaximal₂ _ hP, weilSystem_of_not_isMaximal₂ _ hP, zero_mul]
-set_option backward.isDefEq.respectTransparency false in
-theorem heckeSystem_of_isArtin {ψ : Gal k →* ℂˣ} {η : Hecke k} (f : HasFiniteLevel₅ ψ) (a : AutomorphicRepresentationsGL.IsArt ψ η) : hq η = cS k ψ := funext fun P => by
-  by_cases hP : P.IsMaximal
-  · rw [hq, dif_pos hP, cS, if_pos hP]
-    funext g
-    by_cases hg : g ∈ WW k P
-    · have gk := InductionMatching.W_le P hP hg
-      have e := ((art k).2.2 ψ η f a).2 P hP ⟨g, gk⟩ ⟨g, hg⟩ rfl
-      rw [InductionMatching.res1 hg, subgroupExtendByZero_of_mem₂ _ gk, e, chQ, subgroupExtendByZero_of_mem₂ _ hg]
-      rfl
-    · rw [restrictConjCharacter_of_not_mem hg, chQ, subgroupExtendByZero_of_not_mem _ hg]
-  · rw [hq, dif_neg hP, cS, if_neg hP]
-theorem supp_eq (I : In) (Z : SupercuspidalCorrespondenceExists) (A B : Isob k) (P : Ideal Zb) (hP : P.IsMaximal) :
-    wS A P = wS B P ↔ isobaricSupport A (PolarisedDeformation.pt k P hP).v = isobaricSupport B (PolarisedDeformation.pt k P hP).v := by
-  rw [← tg.localSupport_eq_isobaricSupport A P hP, ← tg.localSupport_eq_isobaricSupport B P hP, weilSystem_of_isMaximal₂ _ hP, weilSystem_of_isMaximal₂ _ hP, localChar_eq_weilChar_support I Z, localChar_eq_weilChar_support I Z]
-  exact ⟨fun e => CMBaseChange.weilCharacter_injective galA Z (pg.cus_sP_holds A P hP) (pg.cus_sP_holds B P hP) e, fun e => by rw [e]⟩
-theorem weilSystem_heckeIsobaric (I : In) (Z : SupercuspidalCorrespondenceExists) (η : Hecke k) : wS (CMBaseChange.heckeCharIsobaric η) = hq η := funext fun P => by
-  by_cases hP : P.IsMaximal
-  · obtain ⟨s, hs⟩ := Z (PolarisedDeformation.pt k P hP)
-    rw [weilSystem_of_isMaximal₂ _ hP, localChar_eq_weilChar_support I Z, hq, dif_pos hP]
-    have e : sP (CMBaseChange.heckeCharIsobaric η) P hP = ({BaseChangeAndInduction.ch (x := PolarisedDeformation.pt k P hP) (lch η (PolarisedDeformation.pt k P hP).v)} : Multiset (Cl (PolarisedDeformation.pt k P hP))) := by
-      rw [tg.localSupport_eq_isobaricSupport, CMBaseChange.heckeCharIsobaric]
-      simp only [isobaricSupport, Multiset.singleton_bind]
-      exact BaseChangeAndInduction.QuadraticCharacterInduction.supp_hecke η _
-    rw [e]
-    simp only [continuous_galois_character_reciprocity.SupportCharacterSum, Multiset.map_singleton, Multiset.sum_singleton]
-    exact continuous_galois_character_reciprocity.wc_ch_eq_chQ Z hs (BaseChangeAndInduction.continuous_heckeChar_localChar η _)
-  · rw [weilSystem_of_not_isMaximal₂ _ hP, hq, dif_neg hP]
-theorem weilChar_eq_res_weilChar_pullback (Z : SupercuspidalCorrespondenceExists) {x y : Pt} {s : G} {c : x.k ≃+* y.k} {e : x.K ≃+* y.K} (T : WeilDeligneTheory.A.Tp x y s c e) (te : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso e)
-    (hs : AutomorphicRepresentationsGL.GaloisRepresentationBasics.Tr s x.k y.k) {b : Cl y} (hb : Cu b) : wc y b = restrictConjCharacter y.W s (wc x (pull e.toRingHom b)) := by
-  have R := (LocalCoefficients.recs Z).2 x y s e T.pl T.ex.1 (fun a => ⟨c a, T.res a, T.ex.2 a⟩)
-    (fun b => ⟨c.symm b, by rw [← T.res]; simp⟩) _ b.out.2 (bct.good_out hb)
-  have cu := BaseChangeAndInduction.cuspidal_pull_class te hb
-  have w := bct.wc_cl_eq_chP_rec Z (ρ := ⟨b.out.2.Y, b.out.2.π.comp (Matrix.GeneralLinearGroup.map e.toRingHom)⟩) (bct.good_out cu)
-  show chP y (rec' y _ b.out.2) = _
-  rw [R, bct.paramChar_restrict_smul_prime T.pl hs]
-  exact congrArg _ w.symm
-theorem conj_pt' (g : BaseChangeAndInduction.Glob) {P : Ideal Zb} (hP : P.IsMaximal) {s : G} {σ : k ≃+* k} (hs : ∀ a : k, (σ a : Qb) = s a)
-    (hQ : (s • P).IsMaximal) : ∃ e : (PolarisedDeformation.pt k P hP).K ≃+* (PolarisedDeformation.pt k (s • P) hQ).K, WeilDeligneTheory.A.Tp (PolarisedDeformation.pt k P hP) (PolarisedDeformation.pt k (s • P) hQ) s σ e ∧
-      AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso e ∧ ∀ X : Isob k, sP (cjI σ X) P hP = (sP X (s • P) hQ).map (pull e.toRingHom) := by
-  obtain ⟨F, t⟩ := WeilDeligneTheory.A.exists_localTransport (x := PolarisedDeformation.pt k P hP) (x' := PolarisedDeformation.pt k (s • P) hQ) (s := s) (σ := σ) hs rfl
-  have kb : below σ.toRingHom (PolarisedDeformation.pt k (s • P) hQ).v = (PolarisedDeformation.pt k P hP).v := (below_eq_iff _ _ _).2 t.ov
-  obtain ⟨e, he, te, f⟩ := bct.exists_supI_cjI_eq_map_pull g σ kb
-  refine ⟨e, ⟨hs, rfl, he⟩, te, fun X => ?_⟩
-  rw [tg.localSupport_eq_isobaricSupport, tg.localSupport_eq_isobaricSupport]
-  exact f X
-theorem cj (I : In) (Z : SupercuspidalCorrespondenceExists) (A : Isob k) {s : G} {σ : k ≃+* k} (hs : ∀ a : k, (σ a : Qb) = s a) (P : Ideal Zb) (g : G) :
-    wS (cjI σ A) P g = wS A (s • P) (s * g * s⁻¹) := by
-  by_cases hP : P.IsMaximal
-  · have hQ : (s • P).IsMaximal := WeilDeligneTheory.max_smul s hP
-    obtain ⟨e, T, te, f⟩ := conj_pt' I.glob hP hs hQ
-    have tr : AutomorphicRepresentationsGL.GaloisRepresentationBasics.Tr s k k := fun a => by
-      have e0 : s⁻¹ * (s * a * s⁻¹) * s = a := by group
-      have := T.gal (g := s * a * s⁻¹)
-      rw [e0] at this
-      exact this.symm
-    have e0 : s⁻¹ * (s * g * s⁻¹) * s = g := by group
-    have hW := ClassFieldsTheory.X.mem_weilGroup_transport_iff ClassFieldsTheory.classFieldTheory_of_reciprocity T (s * g * s⁻¹)
-    rw [e0] at hW
-    rw [weilSystem_of_isMaximal₂ _ hP, weilSystem_of_isMaximal₂ _ hQ]
-    by_cases hg : g ∈ (PolarisedDeformation.pt k P hP).W
-    · have hm : s * g * s⁻¹ ∈ (PolarisedDeformation.pt k (s • P) hQ).W := hW.2 hg
-      rw [localChar_eq_weilChar_support I Z, localChar_eq_weilChar_support I Z, f A, continuous_galois_character_reciprocity.SupportCharacterSum, continuous_galois_character_reciprocity.SupportCharacterSum, Multiset.map_map, bct.sum_app, bct.sum_app]
-      refine congrArg Multiset.sum (Multiset.map_congr rfl fun b hb => ?_)
-      have := congrFun (weilChar_eq_res_weilChar_pullback Z T te tr (pg.cus_sP_holds A _ hQ b hb)) (s * g * s⁻¹)
-      rw [restrictConjCharacter_of_mem hm, e0] at this
-      exact this.symm
-    · rw [localChar_eq_zero_of_not_mem_weil Z _ hP hg, localChar_eq_zero_of_not_mem_weil Z _ hQ fun m => hg (hW.1 m)]
-  · have hQ : ¬ (s • P).IsMaximal := fun m => hP (by
-      have := WeilDeligneTheory.max_smul s⁻¹ m
-      rwa [inv_smul_smul] at this)
-    rw [weilSystem_of_not_isMaximal₂ _ hP, weilSystem_of_not_isMaximal₂ _ hQ]; rfl
 end SolubleTowers.MixedArtinSystems
 end
 end

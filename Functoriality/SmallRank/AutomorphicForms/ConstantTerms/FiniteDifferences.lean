@@ -410,8 +410,6 @@ theorem uI_map_add (Z Z' : InfinitePlaceRealMatrices F n) : uI β c S0 (Z + Z') 
   rw [uI, uI, uI, ← blockUnipotent_add₄]; congr 1; ext a b <;> simp [inR]
 theorem uI_map_zero : uI β c S0 (0 : InfinitePlaceRealMatrices F n) = 1 := blockUnipotent_zero₅
 theorem piS_uI_eq_one (Z : InfinitePlaceRealMatrices F n) : πS (uI β c S0 Z) = 1 := (map_blockUnipotent _ _).trans blockUnipotent_zero₅
-theorem continuous_archimedeanBlockUnipotent : Continuous (uI β c S0 : InfinitePlaceRealMatrices F n → _) :=
-  continuous_blockUnipotent₃.comp (continuous_matrix fun a b => by simp only [inR, of_apply]; fun_prop)
 def SameFin (g m : AdelicGL F S0 (Fin n)) : Prop := πS g.1 = πS m.1 ∧ g.2 = m.2
 theorem SameFin.conj {g m j : AdelicGL F S0 (Fin n)} (h : SameFin g m) (hj : πI j.1 = 1) :
     g⁻¹ * j * g = m⁻¹ * j * m :=

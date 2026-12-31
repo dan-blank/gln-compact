@@ -194,15 +194,8 @@ noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)
 abbrev unitarySymmetricSpace : Sym (UC (Sg sg)) (ComplexFinMatrix N) (NoncompactBasisIndex sg) (IK sg) := symUOf sg (loc sg) (maximalCompact_mem_closure_exp sg) (indefiniteUnitary_mem_closure_exp sg)
-theorem unitarySymmetricSpace_maximalCompact : (unitarySymmetricSpace sg).K = RealUnitaryMaximalCompact (Sg sg) := rfl
-theorem unitarySymmetricSpace_matrix (x) : (unitarySymmetricSpace sg).r x = mat x := rfl
-theorem unitarySymmetricSpace_involution (x) : (unitarySymmetricSpace sg).θ x = x := rfl
-theorem unitarySymmetricSpace_sign : (unitarySymmetricSpace sg).s = 1 := rfl
 theorem unitarySymmetricSpace_elliptic_of_separable {k : UC (Sg sg)} (hk : k ∈ RealUnitaryMaximalCompact (Sg sg)) (hs : (mat k).charpoly.Separable) : (unitarySymmetricSpace sg).Ell k :=
   ⟨hk, det_one_sub_unitaryAdjointP_ne_zero sg hk hs, fun x hx => ell_uniq sg hk hs x hx, fun _ hQ => ell_prop sg hk hs hQ⟩
-theorem unitaryCartanBases_X_eq : (unitaryCartanBases sg).X = fun a => ((unitarySymmetricSpace sg).X a).1 := rfl
-theorem unitaryCartanBases_Y_eq : (unitaryCartanBases sg).Y = fun i => ((unitarySymmetricSpace sg).Y i).1 := rfl
-theorem unitaryCartanBases_c_eq : (unitaryCartanBases sg).c = (unitarySymmetricSpace sg).c := rfl
 end UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 end
 end
@@ -217,8 +210,6 @@ open UnitaryBaseChange.Wt
 variable {N d : ℕ} (sg : Fin N → ℤˣ) {a : Fin N → ℤ} {ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ}
 
 def RestrictToUnitary (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ) : UC (Sg sg) →* Matrix (Fin d) (Fin d) ℂ := ξ.comp (UC (Sg sg)).subtype
-theorem WU_apply₂ (x : UC (Sg sg)) : RestrictToUnitary sg ξ x = ξ x.1 := rfl
-
 theorem exU_val (Z : gU sg) (t : ℝ) : (exU sg Z t).1 = AutomorphicRepresentationsGL.matrixExpGL Z.1 t := Units.ext (by
   rw [AutomorphicRepresentationsGL.Loc.expG_val, ← RCLike.real_smul_eq_coe_smul (K := ℂ)]; rfl)
 
@@ -266,10 +257,6 @@ variable {l : ∀ V ∈ 𝓝 (0 : gU sg), {x | ∃ Z ∈ V, x = exU sg Z 1} ∈ 
   {gk : ∀ k ∈ RealUnitaryMaximalCompact (Sg sg), k ∈ Subgroup.closure {x | ∃ (Z : gU sg) (t : ℝ) (y : IK sg → ℝ),
       Z.1 = ∑ a, y a • X sg a ∧ x = exU sg Z t}}
   {gg : ∀ x, x ∈ Subgroup.closure {g | ∃ Z t, g = exU sg Z t}}
-theorem unitaryCoefficientSystem_I (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : (cfU sg (l := l) (gk := gk) (gg := gg) h).I = 1 := rfl
-theorem unitaryCoefficientSystem_W (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (x) : (cfU sg (l := l) (gk := gk) (gg := gg) h).W x = xiU h x.1 := rfl
-theorem unitaryCoefficientSystem_dW (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (Z) : (cfU sg (l := l) (gk := gk) (gg := gg) h).dW Z = dX (xiU h) Z.1 := rfl
-theorem cfU_casimir (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : (cfU sg (l := l) (gk := gk) (gg := gg) h).cas = (casimirEigenvalue a).re / 2 := rfl
 theorem unitaryCoefficientSystem_trace (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (x) : ((cfU sg (l := l) (gk := gk) (gg := gg) h).W x).trace = (ξ x.1).trace := trace_xiU h x.1
 
 def dL (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : Matrix (Fin N) (Fin N) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ := (hwA (isHW_xiU h)).lin.choose
@@ -677,8 +664,6 @@ theorem M_norm (u : ∀ i, (Y i).E) : ‖D.M u‖ = ∏ i, ‖u i‖ := by
 def T : ContinuousMultilinearMap ℂ (fun i => (Y i).E) X.E :=
   D.M.mkContinuous 1 fun u => by rw [one_mul, D.M_norm]
 
-theorem T_apply (u : ∀ i, (Y i).E) : D.T u = D.M u := rfl
-theorem T_inner (u u' : ∀ i, (Y i).E) : ⟪D.T u, D.T u'⟫_ℂ = ∏ i, ⟪u i, u' i⟫_ℂ := D.M_inner u u'
 theorem T_norm (u : ∀ i, (Y i).E) : ‖D.T u‖ = ∏ i, ‖u i‖ := D.M_norm u
 theorem T_hom (k : I) (g : G k) (v : (Y k).E) (u : ∀ i, (Y i).E) :
     D.T (Function.update u k ((Y k).ρ g v)) = X.ρ (Pi.mulSingle k g) (D.T (Function.update u k v)) :=

@@ -827,7 +827,6 @@ theorem hasLocalBlocksAboveEll_all (ι : Ql l ≃+* ℂ) (k : Fld) [NumberField 
         omega
   convert HasBlk.prod hj Finset.univ fun τ => (B τ).zpow hj (-a τ) using 1
   simp [τ0]
-theorem loc_all : RankOneLocalBlocksAboveEll fun _ => True := fun π _ _ _ ι _ _ => hasLocalBlocksAboveEll_all ι π.k _
 end LocalCoefficients.Gal
 end
 end
@@ -838,24 +837,6 @@ open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftin
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k]
 theorem rChar (χ : Hecke k) (a) (h : Alg χ a) (ι : Ql l ≃+* ℂ) : ∃ ν, IsRChar ι χ a ν := Gal.rChar χ a h ι
 theorem alg_of_wt {χ : Hecke k} {a} (h : χ.cusp.Wt a) : Alg χ fun τ => a τ 0 := Gal.alg_of_wt h
-theorem r_abs (ι : Ql l ≃+* ℂ) (e : ℤ) : Alg (Hecke.abs k e) (fun _ => -e) ∧
-    (IsGaloisCharacterOfHecke ι (Hecke.abs k e) fun g => eps l g ^ e) ∧ ∃ ν : G → (Ol l)ˣ, (∀ g ∈ Gal k, ((ν g : Ol l) : Ql l) = eps l g ^ e) ∧
-      ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.deRhamWithHodgeTateWeights 1 l k P (r1 ν) fun _ => {-e} :=
-  have ⟨ν, h⟩ := rChar _ _ (Gal.alg_norm k e) ι
-  ⟨Gal.alg_norm k e, Gal.rc_abs e, ν, Gal.rc_uniq h.rc (Gal.rc_abs e),
-    fun P hP hl => (Gal.at_l h (Gal.hasLocalBlocksAboveEll_parallel ι k _) P hP hl).1⟩
-theorem polarizedGaloisRepFamily_one_parallelWeight (S : SupercuspidalCorrespondenceExists) : PolarizedGaloisRepFamily 1 HasParallelWeight := Gal.bl S Gal.loc_par
-theorem BA_one_hasParallelWeight (S : SupercuspidalCorrespondenceExists) : PolarizedGaloisRepRankFamily 1 HasParallelWeight := Gal.ba S Gal.loc_par
-theorem polarizedGaloisRepFamily_one_totallyReal (S : SupercuspidalCorrespondenceExists) : PolarizedGaloisRepFamily 1 TRe := fun π F _ χ l _ ι t o r =>
-  polarizedGaloisRepFamily_one_parallelWeight S π F χ l ι (Gal.par_of_tr π t r) o r
-theorem BA_one_totallyReal (S : SupercuspidalCorrespondenceExists) : PolarizedGaloisRepRankFamily 1 TRe := fun π F _ χ l _ ι a ρ t o w =>
-  BA_one_hasParallelWeight S π F χ l ι a ρ (Gal.par_of_tr π t ⟨a, w⟩) o w
-theorem exists_isGal0_of_hasParallelWeight (S : SupercuspidalCorrespondenceExists) (π : FC 1) (l : ℕ) [Fact l.Prime] (ι) (c : HasParallelWeight π) (r : π.π.IsRegularAlgebraic) :
-    ∃ ρ, IsGal0 π l ι ρ := Gal.gal1 S Gal.loc_par π l ι c r
-theorem polarizedGaloisRepAllRankOne_of_correspondence (S : SupercuspidalCorrespondenceExists) : PolarizedGaloisRepAllRankOne := Gal.bl S Gal.loc_all
-theorem BA_rankOne_holds (S : SupercuspidalCorrespondenceExists) : BARankOne := Gal.ba S Gal.loc_all
-theorem gal1 (S : SupercuspidalCorrespondenceExists) (π : FC 1) (l : ℕ) [Fact l.Prime] (ι) (r : π.π.IsRegularAlgebraic) : ∃ ρ, IsGal0 π l ι ρ :=
-  Gal.gal1 S Gal.loc_all π l ι trivial r
 theorem rChar_at_l {ι : Ql l ≃+* ℂ} {χ : Hecke k} {a ν} (h : IsRChar ι χ a ν) (P hP) (hl : (l : Zb) ∈ P) :
     PadicHodge.deRhamWithHodgeTateWeights 1 l k P (r1 ν) (fun j => {a (ι.toRingHom.comp (j.comp (algebraMap k Qb)))}) ∧
     WDl ι (ptk k P hP) (r1 ν) (parameterOfQuasicharacter (ptk k P hP) (χ.loc _)) ∧

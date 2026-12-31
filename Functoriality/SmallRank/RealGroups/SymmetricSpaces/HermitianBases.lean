@@ -25,8 +25,6 @@ theorem inner_eq (x y : E n) : inner ℝ x y = ip (toM x) (toM y) := by
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
-theorem realTraceInner_add_left (X X' Y : M n) : ip (X + X') Y = ip X Y + ip X' Y := by
-  simp [ip, conjTranspose_add, Matrix.add_mul, trace_add]
 theorem realTraceInner_smul_left (c : ℝ) (X Y : M n) : ip (c • X) Y = c * ip X Y := by
   simp [ip, conjTranspose_smul, trace_smul]
 theorem realTraceInner_add_right (X Y Y' : M n) : ip X (Y + Y') = ip X Y + ip X Y' := by

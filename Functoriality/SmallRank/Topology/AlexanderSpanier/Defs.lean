@@ -54,8 +54,6 @@ def sat (C : Set (S × D)) : Set (S × D) := {p | ∃ γ : Γ, γ • p ∈ C}
 def IsInvariantOpen (U : Set (S × D)) : Prop := IsFibrewiseOpen U ∧ ∀ (γ : Γ) p, p ∈ U → γ • p ∈ U
 def neg (U : Set (S × D)) : Fam S D Λ := fun q => invt Λ Γ q ⊓ van Λ U q
 def cpt (O : Set (S × D)) : Fam S D Λ := fun q => ⨆ C ∈ {C | Cpc C ∧ C ⊆ O}, neg Λ Γ (sat Γ C)ᶜ q
-def relativeCocycles (O : Set (S × D)) : Fam S D Λ := fun q => invt Λ Γ q ⊓ (van Λ O (q + 1)).comap (dif q)
-def relativeCoboundaries (O : Set (S × D)) : Fam S D Λ := fun q => coboundaryFamily₂ (invt Λ Γ) q ⊔ neg Λ Γ O q
 variable (S D) in
 structure Nice (n : ℕ) : Prop where
   cts : ContinuousConstSMul Γ D
@@ -102,12 +100,8 @@ def thinPartPlanes : Set ((X.Pln × Cos ι K) × X.D) :=
   {p | ∃ ℓ ℓ', ℓ ≠ ℓ' ∧ X.inc ℓ p.1.1 ∧ X.inc ℓ' p.1.1 ∧ Short X ε ℓ p.1.2 p.2 ∧ Short X ε ℓ' p.1.2 p.2}
 def thinPartFlags : Set ((X.Flag × Cos ι K) × X.D) :=
   {p | ((p.1.1.1.1, p.1.2), p.2) ∈ thinPartLines X ε ∧ ((p.1.1.1.2, p.1.2), p.2) ∈ thinPartPlanes X ε}
-def prL (p : X.Flag × Cos ι K) : X.Lin × Cos ι K := (p.1.1.1, p.2)
-def prP (p : X.Flag × Cos ι K) : X.Pln × Cos ι K := (p.1.1.2, p.2)
 end geom
 def upTo {Γ : Type} [Group Γ] {j : ℕ} (γ : Fin j → Γ) (i : Fin (j + 1)) : Γ := ((List.ofFn γ).take i).prod
-def toCoc {S D Λ Γ V : Type} [Group Γ] [MulAction Γ D] (x₀ : D) (e : (S → Λ) → V) {j : ℕ} (f : AlexanderSpanierCochain₂ S D Λ j) :
-    (Fin j → Γ) → V := fun γ => e fun σ => f σ fun i => upTo γ i • x₀
 end ArithmeticGroupCohomology.Top
 end
 end
@@ -229,9 +223,6 @@ theorem dif_cobd {a b : ℕ} (F : (Fin (a + 1) → Γ) → AlexanderSpanierCocha
   simp [cobd, map_sum, map_smul]
 
 variable [TopologicalSpace D]
-
-theorem mem_van {U : Set (S × D)} {q : ℕ} {f : AlexanderSpanierCochain₂ S D Λ q} :
-    f ∈ van Λ U q ↔ ∀ p ∈ U, ∀ᶠ x in 𝓝 (fun _ : Fin (q + 1) => p.2), f p.1 x = 0 := Iff.rfl
 
 theorem dif_van {U : Set (S × D)} {q : ℕ} {f : AlexanderSpanierCochain₂ S D Λ q} (hf : f ∈ van Λ U q) :
     dif q f ∈ van Λ U (q + 1) := by
@@ -763,34 +754,13 @@ def ZuV (V : Set X) (q : ℕ) : Submodule Λ (AlexanderSpanierCochain₂ Unit X 
 variable (Λ) in
 def BuV (V : Set X) (q : ℕ) : Submodule Λ (AlexanderSpanierCochain₂ Unit X Λ q) := coboundaryFamily₂ (csIn Λ V) q ⊔ smallVanishingCochains X Λ q
 
-theorem mem_smallVanishingCochains {q : ℕ} {f : AlexanderSpanierCochain₂ Unit X Λ q} : f ∈ smallVanishingCochains X Λ q ↔ ∃ δ > 0, VanishesOnSmallTuples δ f := Iff.rfl
-
-theorem mem_csIn {V : Set X} {q : ℕ} {f : AlexanderSpanierCochain₂ Unit X Λ q} :
-    f ∈ csIn Λ V q ↔ ∃ A δ, IsCompact A ∧ A ⊆ V ∧ 0 < δ ∧ SuppIn A δ f := Iff.rfl
-
-theorem csIn_mono {V W : Set X} (h : V ⊆ W) (q : ℕ) : csIn Λ V q ≤ csIn Λ W q := by
-  rintro f ⟨A, δ, hA, hAV, hδ, hf⟩; exact ⟨A, δ, hA, hAV.trans h, hδ, hf⟩
-
 theorem bnd_le_bnd_of_le {S D : Type} {P Q : Fam S D Λ} (h : ∀ q, P q ≤ Q q) (q : ℕ) : coboundaryFamily₂ P q ≤ coboundaryFamily₂ Q q := by
   cases q with
   | zero => exact le_rfl
   | succ q => exact Submodule.map_mono (h q)
 
-theorem BuV_mono {V W : Set X} (h : V ⊆ W) (q : ℕ) : BuV Λ V q ≤ BuV Λ W q :=
-  sup_le_sup_right (bnd_le_bnd_of_le (csIn_mono h) q) _
-
-theorem smallVanishingCochains_le_csIn (V : Set X) (q : ℕ) : smallVanishingCochains X Λ q ≤ csIn Λ V q := by
-  rintro f ⟨δ, hδ, hf⟩; exact ⟨∅, δ, isCompact_empty, Set.empty_subset _, hδ, fun p hp _ => hf p hp⟩
-
 theorem dif_apply {S D : Type} (q : ℕ) (f : AlexanderSpanierCochain₂ S D Λ q) (σ : S) (x : Fin (q + 2) → D) :
     dif q f σ x = ∑ i : Fin (q + 2), (-1 : Λ) ^ (i : ℕ) * f σ (fun j => x (i.succAbove j)) := rfl
-
-theorem dif_mem_smallVanishingCochains {q : ℕ} {f : AlexanderSpanierCochain₂ Unit X Λ q} (h : f ∈ smallVanishingCochains X Λ q) : dif q f ∈ smallVanishingCochains X Λ (q + 1) := by
-  obtain ⟨δ, hδ, hf⟩ := h
-  refine ⟨δ, hδ, fun p hp => ?_⟩
-  rw [dif_apply]
-  exact Finset.sum_eq_zero fun i _ => by
-    rw [hf (fun j => p (i.succAbove j)) (hp.comp i.succAbove), mul_zero]
 
 theorem dif_mem_BuV {V : Set X} {q : ℕ} {b : AlexanderSpanierCochain₂ Unit X Λ q} (hb : b ∈ csIn Λ V q) :
     dif q b ∈ BuV Λ V (q + 1) :=

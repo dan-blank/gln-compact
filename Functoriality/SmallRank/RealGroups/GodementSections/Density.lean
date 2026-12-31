@@ -33,18 +33,8 @@ def Meas : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (ν : Meas
     ∫ g, (∏ w, F w (g.1 w)) * ∏ w, F' w (g.2 w) ∂ν = c * ((∏ w, ∫ g, F w g ∂GodementSections.νS ℝ n) * ∏ w, ∫ g, F' w g ∂GodementSections.νS ℂ n) ∧
     ((∀ w, Integrable (F w) (GodementSections.νS ℝ n)) → (∀ w, Integrable (F' w) (GodementSections.νS ℂ n)) →
       Integrable (fun g => (∏ w, F w (g.1 w)) * ∏ w, F' w (g.2 w)) ν)
-def GodementUniformMajorant : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] (C : GodementSections.CF 𝕜) (n : ℕ) Φ i μ Φ' i' μ' (s : ℂ) (S : Set (LocalHarmonicAnalysis.Lr.G 𝕜 (n + 1))), 0 < n →
-  IsCompact S → (∀ a < n + 1, ∀ b < n, 0 < (s + μ a + μ' b).re ∧ (s + μ a + μ' b).re < 1) →
-  let W := GodementSections.GodementTower C true Φ i μ (n + 1)
-  let w := GodementSections.GodementTower C false Φ' i' μ' n
-  Continuous W ∧ GodementSections.IsUnipotentEquivariant true W ∧ Continuous w ∧ GodementSections.IsUnipotentEquivariant false w ∧
-  ∃ H : LocalHarmonicAnalysis.Lr.G 𝕜 n → ℝ, Continuous H ∧ (∀ u, SymplecticTransfer.UniT u → ∀ g, H (u * g) = H g) ∧ Integrable H (GodementSections.νS 𝕜 n) ∧ ∀ x ∈ S, ∀ h,
-    ‖SymplecticTransfer.rt x W (GodementSections.em h) * w h * GodementSections.ab (GodementSections.dt h) (s - 1 / 2)‖ ≤ H h ∧
-    ‖GodementSections.contragredientWhittaker (SymplecticTransfer.rt x W) (GodementSections.em h) * GodementSections.contragredientWhittaker w h * GodementSections.ab (GodementSections.dt h) (1 - s - 1 / 2)‖ ≤ H h
 def GodementTranslateDensityOfJacquet : Prop := GodementSections.ApI → GodementSections.GodementEqJacquetIntegral → Dens
 def MeasureComparisonOfIwasawa : Prop := GodementSections.IwasawaMeasureFormula → Meas
-def GodementMajorantOfWhittakerBound : Prop := GodementSections.WhB → GodementSections.GaugeIntegrability₂ → GodementSections.GodementStepPreservesGauge → GodementSections.GodementTranslationProperty → GodementUniformMajorant
-def FunctionalEquationsOfGodementDensity : Prop := Dens → Dec → Meas → GodementUniformMajorant → JacquetGindikinKarpelevichOpenCone → Conv → GodementSections.GodementTranslationProperty → GodementSections.GodementEqJacquetIntegral → GodementSections.ArchimedeanLocalFunctionalEquation → GodementSections.ExistsCharacterFamilies → FEs
 end ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands
 end
 end

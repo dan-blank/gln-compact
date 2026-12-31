@@ -207,14 +207,6 @@ theorem IsSmoothViaAt.mul {f g : Z → ℂ} (h : IsSmoothViaAt ρ f z) (h' : IsS
 theorem smAt_pi_of_forall {I : Type} [Fintype I] {f : Z → I → W} (h : ∀ i, IsSmoothViaAt ρ (fun y => f y i) z) : IsSmoothViaAt ρ f z := by
   choose F a b using h
   exact ⟨fun v i => F i v, contDiffAt_pi.2 a, (eventually_all.2 b).mono fun y e => funext e⟩
-theorem smAt_finset_sum {I : Type} (s : Finset I) {f : I → Z → W} (h : ∀ i ∈ s, IsSmoothViaAt ρ (f i) z) :
-    IsSmoothViaAt ρ (fun y => ∑ i ∈ s, f i y) z := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using smAt_const_fun 0
-  | insert a s ha ih =>
-    simp only [Finset.sum_insert ha]
-    exact (h a (by simp)).add (ih fun i hi => h i (by simp [hi]))
 theorem smAt_mul_of_tsupport {u h : Z → ℂ} (hh : ∀ z, IsSmoothViaAt ρ h z) (hu : ∀ z ∈ tsupport h, IsSmoothViaAt ρ u z) (z) :
     IsSmoothViaAt ρ (fun y => u y * h y) z := by
   by_cases e : z ∈ tsupport h
@@ -318,9 +310,6 @@ theorem dw_const_smul (c : ℂ) (w) : ∀ f, dw L w (c • f) = c • dw L w f :
   induction w with
   | nil => exact fun _ => rfl
   | cons p w ih => exact fun a => by rw [dw, flowDeriv_smul, ih]; rfl
-theorem integral_twoSidedFlow_deriv_eq_sub (h : IsSmoothOnLieGroup L f) (X Y g s) : ∫ t in (0 : ℝ)..s, dd L X Y f (fl L X Y g t) = f (fl L X Y g s) - f g := by
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => h.hd X Y g t)
-    (((IsSmoothOnLieGroup.cont (fun g => (h g).dd X Y)).comp (continuous_twoSidedFlow X Y g)).intervalIntegrable _ _), twoSidedFlow_zero]
 theorem IsSmoothViaAt.jet (h : IsSmoothViaAt L.r f g) : ∃ (Q : A →L[ℝ] A →L[ℝ] ℂ) (D : A →L[ℝ] ℂ), (∀ a b, Q a b = Q b a) ∧
     (∀ X Y, RealWhittakerUniqueness.dd L X Y f g = D (vf L X Y (L.r g))) ∧ ∀ X Y X' Y', RealWhittakerUniqueness.dd L X Y (RealWhittakerUniqueness.dd L X' Y' f) g =
       Q (vf L X Y (L.r g)) (vf L X' Y' (L.r g)) + D (vf L X' Y' (vf L X Y (L.r g))) := by
@@ -541,7 +530,6 @@ def IC (Q : (G → ℂ) →ₗ[ℂ] Y) : Prop := ∀ (M : Type) [TopologicalSpac
 variable {L} {Q : (G → ℂ) →ₗ[ℂ] Y} {f : G → ℂ}
 theorem Bd.ic (h : Bd Q) : IC L Q := fun M _ _ _ _ _ f hf =>
   ⟨h.cont (hf.2 []), fun ν c C a b e _ => (h.int (hf.2 []) a b e).2⟩
-theorem translate_mem_smoothTestFunctions (h : f ∈ SmoothTestFunctions L) (a b : G) : (fun g => f (a * g * b)) ∈ SmoothTestFunctions L := (smoothTest_family_twoSided_translate h).1 (a, b)
 theorem smoothTest_family_flow (h : f ∈ SmoothTestFunctions L) (X Y) : Fam L fun t g => f (fl L X Y g t) :=
   (smoothTest_family_twoSided_translate h).comp (φ := fun t => (L.ex X t, L.ex Y t)) ((L.ex_cont X).prodMk (L.ex_cont Y))
 theorem IC.hd (hQ : IC L Q) (h : f ∈ SmoothTestFunctions L) (X Y t) : HasDerivAt (fun t => Q fun g => f (fl L X Y g t))

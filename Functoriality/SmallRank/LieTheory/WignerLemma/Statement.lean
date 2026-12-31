@@ -454,8 +454,6 @@ theorem matrixTensorOperator_smul_right (z : ℂ) (B : Matrix J J ℂ) (M : V �
   refine LinearMap.ext fun c => funext fun p => ?_; simp [matrixTensorOperator, Finset.smul_sum, smul_comm z]
 theorem matrixTensorOperator_neg_left (B : Matrix J J ℂ) (M : V →ₗ[ℂ] V) : matrixTensorOperator (-B) M = -matrixTensorOperator B M := by
   refine LinearMap.ext fun c => funext fun p => ?_; simp [matrixTensorOperator]
-theorem matrixTensorOperator_neg_right (B : Matrix J J ℂ) (M : V →ₗ[ℂ] V) : matrixTensorOperator B (-M) = -matrixTensorOperator B M := by
-  refine LinearMap.ext fun c => funext fun p => ?_; simp [matrixTensorOperator]
 theorem matrixTensorOperator_sum_left {κ : Type} (s : Finset κ) (B : κ → Matrix J J ℂ) (M : V →ₗ[ℂ] V) :
     matrixTensorOperator (∑ k ∈ s, B k) M = ∑ k ∈ s, matrixTensorOperator (B k) M := by
   refine LinearMap.ext fun c => funext fun p => ?_; simp [matrixTensorOperator, Finset.sum_smul, LinearMap.sum_apply, Finset.sum_apply, Matrix.sum_apply]; rw [Finset.sum_comm]
@@ -496,9 +494,6 @@ def oneTensorMatrixHom : Matrix δ δ ℂ →+* RR (ExteriorIndexedCochains ν �
   map_add' T T' := by rw [kronecker_add, matrixTensorOperator_add_left]
 theorem oneTensorMatrixHom_smul (z : ℂ) (T : Matrix δ δ ℂ) : (oneTensorMatrixHom (z • T) : RR (ExteriorIndexedCochains ν δ V)) = z • oneTensorMatrixHom T := by
   simp only [oneTensorMatrixHom, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, kronecker_smul, matrixTensorOperator_smul_left]
-theorem kc (B : ExteriorComplexMatrix ν δ) (T : Matrix δ δ ℂ) :
-    matrixTensorOperator (B ⊗ₖ (1 : Matrix δ δ ℂ)) (1 : Module.End ℂ V) * oneTensorMatrixHom T = oneTensorMatrixHom T * matrixTensorOperator (B ⊗ₖ 1) 1 := by
-  simp only [oneTensorMatrixHom, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, matrixTensorOperator_mul, ← mul_kronecker_mul, one_mul, mul_one]
 theorem neg_kronecker_left (A : ExteriorComplexMatrix ν δ) (B : Matrix δ δ ℂ) : (-A) ⊗ₖ B = -(A ⊗ₖ B) := by
   ext ⟨a, b⟩ ⟨c, d⟩; simp [kroneckerMap_apply]
 theorem sub_kronecker_left (A A' : ExteriorComplexMatrix ν δ) (B : Matrix δ δ ℂ) : (A - A') ⊗ₖ B = A ⊗ₖ B - A' ⊗ₖ B := by

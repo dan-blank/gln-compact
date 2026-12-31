@@ -169,8 +169,6 @@ def BarDat.d (B : BarDat T G D S) (k : ℕ) : P Λ (B.bar (k + 1)) ⟶ P Λ (B.b
 def BarDat.ε (B : BarDat T G D S) : P Λ (B.bar 0) ⟶ P Λ B.im :=
   freeSheafPushforward (fun x => ⟨B.u x.2 x.1.2, x.2, x.1.2, rfl⟩) (by
     refine continuous_sigma fun i => Continuous.subtype_mk (B.loc i.2).continuous _) fun _ => rfl
-omit [CHaus T] in
-theorem BarDat.sheet_q (B : BarDat T G D S) (s : S) (x : D) : (B.sheet s).q x = B.u x s := rfl
 def SheetOrientationCohomology : Prop := ∀ (n : ℕ) (D : Type) [TopologicalSpace D] (_ : D ≃ₜ (Fin n → ℝ)) (H : Type) [Group H]
   [TopologicalSpace H] [IsTopologicalGroup H] [MulAction H D] [ContinuousSMul H D],
   ∃ o : ∀ (T : Type) [TopologicalSpace T] [CHaus T] (s : D → T) (hs : IsLocalHomeomorph s),
@@ -314,10 +312,6 @@ def ptOf {t : T} {V : (SpecContinuousFunctions T).Etale} (e : (smallEtaleEvalPoi
 
 theorem ptOf_tp_eq {t : T} {V : (SpecContinuousFunctions T).Etale} (e : (smallEtaleEvalPoint t).fiber.obj V) : (ptOf e).tp = t :=
   evalPoint_inj ((ptOf e).complexPoint_comp_eq_evalPoint.symm.trans (Over.w e))
-
-omit [CHaus T] in
-theorem ptOf_map {t : T} {V W : (SpecContinuousFunctions T).Etale} (a : W ⟶ V) (e : (smallEtaleEvalPoint t).fiber.obj W) :
-    CPt.map a (ptOf e) = ptOf ((smallEtaleEvalPoint t).fiber.map a e) := rfl
 
 omit [CHaus T] in
 theorem ne_of_mem_basicOpen (s : T) (r : Γ(SpecContinuousFunctions T, ⊤)) (hB : ⊤ ≤ evalPoint s ⁻¹ᵁ (SpecContinuousFunctions T).basicOpen r) :
@@ -990,7 +984,6 @@ set_option linter.unusedSectionVars false
 variable {D H : Type} [TopologicalSpace D] [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MulAction H D]
   [ContinuousSMul H D]
 namespace OnePointHomotopy
-theorem plusAct_infty (h : H) : plusAct h (∞ : OnePoint D) = ∞ := rfl
 theorem plusAct_eq (h : H) (y : OnePoint D) (x : D) (e : plusAct h y = (x : OnePoint D)) :
     y = ((h⁻¹ • x : D) : OnePoint D) := by
   induction y using OnePoint.rec with

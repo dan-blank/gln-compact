@@ -487,23 +487,6 @@ theorem chi_inv {u : ArchimedeanGL₂ W W' n} (h : IsArchimedeanUnitriangular u)
   rw [inv_mul_cancel, chi_one] at this
   rw [← Complex.inv_eq_conj (show ‖genericUnipotentCharacter u⁻¹‖ = 1 from Circle.norm_coe _)]
   exact (eq_inv_of_mul_eq_one_right this.symm).symm
-variable (W W' n) in
-def IntertwinerUniqueness : Prop := ∀ (E : URep (ArchimedeanGL₂ W W' n)) (P P' : (ArchimedeanGL₂ W W' n → ℂ) →ₗ[ℂ] E.E), RealWhittakerUniqueness.IsBoundedIntertwiner P → RealWhittakerUniqueness.IsBoundedIntertwiner P' →
-  (∀ u, IsArchimedeanUnitriangular u → ∀ a, RealWhittakerUniqueness.IsContinuousCompactSupport₂ a → P (fun g => a (u * g)) = genericUnipotentCharacter u • P a) →
-  (∀ u, IsArchimedeanUnitriangular u → ∀ a, RealWhittakerUniqueness.IsContinuousCompactSupport₂ a → P' (fun g => a (u * g)) = genericUnipotentCharacter u • P' a) → (∃ f ∈ RealWhittakerUniqueness.SmoothTestFunctions (glL W W' n), P f ≠ 0) →
-  ∃ c : ℂ, ∀ f ∈ RealWhittakerUniqueness.SmoothTestFunctions (glL W W' n), P' f = c • P f
-theorem whittakerUniqueness_of_intertwinerUniqueness (h : IntertwinerUniqueness W W' n) : WhittakerFunctionalUniqueness₃ W W' n := fun E Λ Λ' w w' a0 x0 t0 n0 => by
-  obtain ⟨P, p1, p2, p3⟩ := riesz w
-  obtain ⟨P', p1', p2', p3'⟩ := riesz w'
-  have t : ∀ a, (glL W W' n).Test a → (fun g => conj (a ((glL W W' n).r g))) ∈ RealWhittakerUniqueness.SmoothTestFunctions (glL W W' n) := fun a t =>
-    RealWhittakerUniqueness.comp_mem_smoothTestFunctions (a := fun M => conj (a M)) ⟨Complex.conjCLE.contDiff.comp t.1, (Cc.cj ⟨t.cont, t.2⟩).2⟩
-  obtain ⟨c, hc⟩ := h E P P' p1 p1' (fun u hu a ha => chi_inv hu ▸ p3 a ha u hu.inv)
-    (fun u hu a ha => chi_inv hu ▸ p3' a ha u hu.inv) ⟨_, t a0 t0, fun z => n0 (by
-      simpa [z] using (p2 _ (RealWhittakerUniqueness.isContinuousCompactSupport_of_smoothTest (t a0 t0)) x0).symm)⟩
-  refine ⟨conj c, fun a ta x => ?_⟩
-  have := p2' _ (RealWhittakerUniqueness.isContinuousCompactSupport_of_smoothTest (t a ta)) x
-  rw [hc _ (t a ta), inner_smul_left, p2 _ (RealWhittakerUniqueness.isContinuousCompactSupport_of_smoothTest (t a ta))] at this
-  simpa using this.symm
 end LocalHarmonicAnalysis.StrongMultiplicityOne₂
 end
 end

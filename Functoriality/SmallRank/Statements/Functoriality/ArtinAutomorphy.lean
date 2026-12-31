@@ -33,11 +33,6 @@ def satakeUnderPrime {k : Fld} [NumberField k] (π : UC k) (P : Ideal Zb) : Mult
 def Trans (F L : Fld) {d : ℕ} (s : Fin d → G) : Prop :=
   (∀ j, s j ∈ Gal F) ∧ ∀ g ∈ Gal F, ∃! j, g * (s j)⁻¹ ∈ Gal L
 namespace T
-open SymmetricPowerDeduction SymmetricPowerDeduction.AutomorphicData in
-def UnitaryIsobaricAnalyticStatement : Prop := ∀ (W : AutomorphicData), Hyp W → ∀ (K : TotallyRealSubfield) (S : W.IsobaricSumRealShifts K) (δ : ℝ), AutomorphicData.Unitary S → 0 < δ →
-  (∀ᶠ v : TotallyRealFieldFinitePlace K in cofinite, ∀ a ∈ isobaricParameter S (.inl v), |a.2| ≤ δ) → ∃ s : ℝ, s < 1 + 4 * δ ∧
-    (Summable fun v : TotallyRealFieldFinitePlace K => ‖tr (isobaricParameter S) v 1‖ ^ 4 * (qv v : ℝ) ^ (-s)) ∧
-    Summable fun v : TotallyRealFieldFinitePlace K => ‖tr (isobaricParameter S) v 2‖ ^ 2 * (qv v : ℝ) ^ (-s)
 def Chi : Prop := ∀ (F L : Fld) [NumberField F] [NumberField L], GalOver F L →
   ∃ (d : ℕ) (s : Fin d → G) (ζ : Fin d → ℂ) (𝒬 : Set (Ideal Zb)) (p : Ideal Zb → Equiv.Perm (Fin d)),
     Trans F L s ∧ (Function.Injective fun j => ζ j ^ 2) ∧ (∀ j, ‖ζ j‖ = 1) ∧ (∀ P ∈ 𝒬, SplitAt P F L) ∧
@@ -172,10 +167,6 @@ open scoped Classical Pointwise
 noncomputable section
 namespace TotallyRealAndCMFunctoriality
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
-theorem tempered_restrict_parameter {x y : Pt} (s : G) {φ : Par x} (h : IsTemperedParameter₂ φ) : IsTemperedParameter₂ (resP x y s φ) := fun a ha => by
-  obtain ⟨b, hb, ha⟩ := Multiset.mem_bind.1 ha
-  obtain ⟨c, -, rfl⟩ := Multiset.mem_map.1 ha
-  exact h b hb
 theorem restrictRealComplex_re_eq_zero_iff (φ : Multiset (SymmetricPowerDeduction.RI × ℝ)) : (∀ a ∈ restrictRealParameterToComplex φ, a.2.re = 0) ↔ ∀ a ∈ φ, a.2 = 0 := by
   simp only [restrictRealParameterToComplex, Multiset.mem_bind]
   refine ⟨fun h a ha => ?_, ?_⟩
@@ -188,32 +179,6 @@ theorem restrictRealComplex_re_eq_zero_iff (φ : Multiset (SymmetricPowerDeducti
       · simpa using h _ hb
       · rw [Multiset.mem_singleton.1 ha]; simpa using h _ hb
 variable {k : Fld} [NumberField k]
-theorem tempered_iff_finite_and_infinite (I : In) (π : UC k) : Tempered π ↔ (∀ P hP, IsTemperedParameter₂ (π.1.2.par (ptk k P hP))) ∧
-    ∀ φ, ∀ a ∈ π.1.2.parameterAtEmbedding φ, a.2.re = 0 := by
-  have O := I.A.X.K.parOps π.1.1
-  refine ⟨fun ⟨h1, h2, h3⟩ => ⟨fun P hP => ?_, fun φ => ?_⟩, fun ⟨h1, h2⟩ => ⟨fun v => ?_, fun w => ?_, fun w => ?_⟩⟩
-  · obtain ⟨a, b⟩ := weil.mv (ptV k (ptk k P hP).v) (ptk k P hP) le_rfl rfl
-    have := (O (ptV k (ptk k P hP).v) π.1.2).2.2.2.2.2.2 (ptk k P hP) _ (RingEquiv.refl _) π.1.2 b
-      (fun z => (mem_Gal.1 a z z.2).symm) (isConj_refl _)
-    rw [this]
-    exact tempered_restrict_parameter _ (h1 _)
-  · unfold Cusp.parameterAtEmbedding
-    split_ifs with c1 c2
-    · exact (restrictRealComplex_re_eq_zero_iff _).2 (h2 _)
-    · exact h3 _
-    · intro a ha
-      obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.1 ha
-      exact h3 _ b hb
-  · have := (O (ptk k _ (ptV k v).max) π.1.2).2.2.2.2.2.2 (ptV k v) 1 (RingEquiv.refl _) π.1.2
-      (one_smul _ _).symm (fun z => rfl) (isConj_refl _)
-    show IsTemperedParameter₂ (π.1.2.par (ptV k v))
-    rw [this]
-    exact tempered_restrict_parameter _ (h1 _ _)
-  · have := h2 w.1.embedding
-    rw [embeddingParam_eq_embeddingCases, embeddingCases_real] at this
-    exact (restrictRealComplex_re_eq_zero_iff _).1 this
-  · have := h2 w.1.embedding
-    rwa [embeddingParam_eq_embeddingCases, embeddingCases_complex] at this
 end TotallyRealAndCMFunctoriality
 end
 end
@@ -224,21 +189,6 @@ noncomputable section
 namespace TotallyRealAndCMFunctoriality
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
 variable {k k' : Fld} [NumberField k] [NumberField k'] {n m d : ℕ}
-def sC (π : Cusp k (Fin n)) (P : Ideal Zb) : Multiset ℂ :=
-  if h : P.IsMaximal then sat (π.par (ptk k P h)) else 0
-def tC (π : Cusp k (Fin n)) : Prop := (∀ P hP, IsTemperedParameter₂ (π.par (ptk k P hP))) ∧ ∀ φ, ∀ a ∈ π.parameterAtEmbedding φ, a.2.re = 0
-theorem unr_ae (I : In) (π : Cusp k (Fin n)) : ForAlmostAllPrimes₂ fun P => ∀ hP, Unr (π.par (ptk k P hP)) :=
-  (I.A.X.K.satGal.1 n ⟨k, inferInstance, π⟩).mono fun P _ a hP =>
-    (I.A.X.K.parOps n (ptk k P hP) π).2.2.2.2.2.1.1 (a hP).1
-theorem sC_conj (I : In) {π π' : Cusp k (Fin n)} {τ : k ≃+* k} {u : G} (h : ∀ a, (τ a : Qb) = u a)
-    (c : IsConj τ π π') : ForAlmostAllPrimes₂ fun P => sC π' (u • P) = sC π P :=
-  (unr_ae I π).mono fun P hP a => by
-    have hQ := AutomorphicRepresentationsGL.max_smul u hP
-    have := (I.A.X.K.parOps n (ptk k P hP) π).2.2.2.2.2.2 (ptk k _ hQ) u τ π' rfl h c
-    rw [sC, sC, dif_pos hP, dif_pos hQ, this]
-    exact (GaloisRepresentationBasics.unr_tr (x := ptk k P hP) (y := ptk k _ hQ) rfl (GaloisRepresentationBasics.Tr.of τ h) (a hP)).2
-theorem sC_gal (I : In) (π : Cusp k (Fin n)) {u : G} (h : u ∈ Gal k) : ForAlmostAllPrimes₂ fun P => sC π (u • P) = sC π P :=
-  sC_conj I (τ := RingEquiv.refl _) (fun z => (mem_Gal.1 h z z.2).symm) (isConj_refl _)
 theorem fdeg_eq_one_of_splitAt (le : k ≤ k') {P : Ideal Zb} (hP : P.IsMaximal) (s : SplitAt P k k') : relativeResidueDegree₂ k k' P = 1 := by
   obtain ⟨a, f, -, e, c, -⟩ := weil.sub (ptk k P hP) (ptk k' P hP) ⟨le, rfl⟩
   obtain ⟨p1, p2, q, -⟩ := weil.phi (ptk k P hP)
@@ -246,59 +196,6 @@ theorem fdeg_eq_one_of_splitAt (le : k ≤ k') {P : Ideal Zb} (hP : P.IsMaximal)
   rw [p2] at this
   have f1 : f = 1 := Nat.dvd_one.1 (Int.natCast_dvd_natCast.1 (dvd_neg.1 ⟨_, this⟩))
   rw [relativeResidueDegree₂, show GaloisComparison.qq k' P = GaloisComparison.qq k P ^ f from e, Nat.log_pow (show 1 < GaloisComparison.qq k P from q), f1]
-theorem satake_eq_sum_of_splitAt (I : In) {h : k ≤ k'} {π : Cusp k (Fin n)} {Pi : Fin d → Cusp k' (Fin m)} (L : IsStrongLifting h π Pi) :
-    ForAlmostAllPrimes₂ fun P => SplitAt P k k' → sC π P = ∑ j, sC (Pi j) P :=
-  (unr_ae I π).mono fun P hP a s => by
-    have e := (GaloisRepresentationBasics.unr_res (x := ptk k P hP) (y := ptk k' P hP) ⟨h, rfl⟩ (a hP)).2
-    rw [L.1 P hP] at e
-    have e2 : relativeResidueDegree₂ (ptk k P hP).k (ptk k' P hP).k (ptk k P hP).P = 1 := fdeg_eq_one_of_splitAt h hP s
-    simp only [e2, pow_one, Multiset.map_id'] at e
-    simp only [sC, dif_pos hP]
-    exact e.symm.trans (ArthurClozelStrongLifting.multiset_map_finset_sum₂₁ _ _ _)
-theorem tC_of_sLift {h : k ≤ k'} {π : Cusp k (Fin n)} {Pi : Fin d → Cusp k' (Fin m)} (L : IsStrongLifting h π Pi)
-    (t : tC π) (j) : tC (Pi j) :=
-  ⟨fun P hP a ha => tempered_restrict_parameter (y := ptk k' P hP) 1 (t.1 P hP) a (by
-    rw [L.1 P hP]; exact Multiset.mem_sum.2 ⟨j, Finset.mem_univ _, ha⟩),
-   fun φ a ha => t.2 _ a (by rw [L.2.1 φ]; exact Multiset.mem_sum.2 ⟨j, Finset.mem_univ _, ha⟩)⟩
-theorem step (I : In) {s σ η} (C : CycExt k k' d s σ η) (hd : d.Prime) (π : UC k') : ∃ S : Multiset (UC k),
-    (ForAlmostAllPrimes₂ fun P => SplitAt P k k' → (S.bind fun ρ => satakeUnderPrime ρ P) = ∑ j : Fin d, satakeUnderPrime π ((s ^ j.val)⁻¹ • P)) ∧
-    ((∀ ρ ∈ S, Tempered ρ) → Tempered π) := by
-  obtain ⟨⟨m, π⟩, hm, u⟩ := π
-  have A := I.P.arthurClozelCyclicBaseChange₂ k k' d s σ η C hd
-  have S := I.P.arthurClozelWeakLiftingIsStrong k k' d s σ η C hd
-  by_cases c : π.cj σ = π
-  · obtain ⟨⟨ρ, u', w⟩, -⟩ := A.2.1 m π hm u c
-    have L := S m m 1 ρ _ hm (by simp) u' (fun j => by fin_cases j; exact u) w
-    refine ⟨Multiset.replicate d ⟨⟨m, ρ⟩, hm, u'⟩, ?_, fun h => (tempered_iff_finite_and_infinite I _).2 (tC_of_sLift L
-      ((tempered_iff_finite_and_infinite I _).1 (h _ (Multiset.mem_replicate.2 ⟨hd.ne_zero, rfl⟩))) 0)⟩
-    have h1 : ForAlmostAllPrimes₂ fun P => sC π (s • P) = sC π P := sC_conj I C.res (by simpa [c] using π.isConj_cusp_conj σ)
-    have h2 : ∀ j : ℕ, ForAlmostAllPrimes₂ fun P => sC π ((s ^ j)⁻¹ • P) = sC π P := fun j => by
-      induction j with
-      | zero => exact ⟨∅, fun _ _ _ => by simp⟩
-      | succ j ih =>
-        refine (ih.and (h1.smul (s ^ (j + 1))⁻¹)).mono fun P _ a => a.2.symm.trans (Eq.trans ?_ a.1)
-        rw [smul_smul, pow_succ, mul_inv_rev, mul_inv_cancel_left]
-    refine ((satake_eq_sum_of_splitAt I L).and (ForAlmostAllPrimes₂.all Finset.univ fun j : Fin d => h2 j)).mono fun P _ a sp => ?_
-    have e : ∀ j : Fin d, satakeUnderPrime ⟨⟨m, π⟩, hm, u⟩ ((s ^ j.val)⁻¹ • P) = sC ρ P := fun j =>
-      (a.2 j (Finset.mem_univ _)).trans (by simpa using (a.1 sp).symm)
-    simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
-    exact (congrArg Multiset.sum (Multiset.map_replicate _ _ _)).trans (Multiset.sum_replicate _ _)
-  · obtain ⟨ρ, u', w, -⟩ := A.2.2 m π hm u c
-    have L := S _ m d ρ _ hm rfl u' (fun j => ArthurClozelStrongLifting.unitary_cj_of_unitary u _) w
-    have τp : ∀ (i : ℕ) a, ((σ ^ i : _ ≃+* _) a : Qb) = (s ^ i) a := fun i => by
-      induction i with
-      | zero => exact fun _ => rfl
-      | succ i ih => intro a; rw [pow_succ, pow_succ, RingAut.mul_apply, ih, C.res]; rfl
-    refine ⟨{⟨⟨m * d, ρ⟩, mul_pos hm hd.pos, u'⟩}, ?_, fun h => ?_⟩
-    · refine ((satake_eq_sum_of_splitAt I L).and (ForAlmostAllPrimes₂.all Finset.univ fun j : Fin d =>
-        (sC_conj I (τp j) (ArthurClozelStrongLifting.conj_symm π _)).smul (s ^ j.val)⁻¹)).mono fun P _ a sp => ?_
-      refine ((Multiset.singleton_bind _ _).trans (a.1 sp)).trans (Finset.sum_congr rfl fun j hj => ?_)
-      have := a.2 j hj
-      rwa [smul_inv_smul] at this
-    · have := tC_of_sLift L ((tempered_iff_finite_and_infinite I _).1 (h _ (Multiset.mem_singleton_self _))) ⟨0, hd.pos⟩
-      have e : π.cj (σ ^ 0 : k' ≃+* k').symm = π :=
-        ((I.A.B.conj _ _ _ m).2 π).unique (π.isConj_cusp_conj _) (isConj_refl π)
-      exact (tempered_iff_finite_and_infinite I _).2 ((congrArg tC e).mp this)
 end TotallyRealAndCMFunctoriality
 end
 end
@@ -614,24 +511,6 @@ theorem Z_sym (V : WeilDeligneRep₂ x.k x.P ℂ 2) (h) (t) (w : x.W) :
     refine sum_congr rfl fun j hj => ?_
     rw [mem_range] at hj
     rw [mul_pow _ (t : ℂ), mul_pow _ ((t⁻¹ : ℂˣ) : ℂ), mul_mul_mul_comm, ← pow_add, Nat.sub_add_cancel (by omega)]
-theorem Z_inv (V : WeilDeligneRep₂ x.k x.P ℂ 2) (h : V.N = 0 ∨ V.N = E2) (t) (w : x.W) :
-    Z x V.par t (w⁻¹ : x.W) * (V.ρ w).det = Z x V.par t w := by
-  have m : V.ρ w⁻¹ * V.ρ w = 1 := by rw [← map_mul]; simp
-  have e := fun i j => congrFun (congrFun m i) j
-  have a := e 0 0; have b := e 0 1; have c := e 1 0; have d := e 1 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] at a b c d
-  norm_num at a b c d
-  rcases id h with e | e
-  · rw [Z_N0 V e, Z_N0 V e, Matrix.trace_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
-    linear_combination V.ρ w 1 1 * a - V.ρ w 1 0 * b - V.ρ w 0 1 * c + V.ρ w 0 0 * d
-  · have z := Z_E V h e 1 t
-    rw [symPowerWeilDeligne_one] at z
-    rw [z, z, ← c_sq V e]
-    have n : nrm x.k x.P (-(1 / 2)) (w⁻¹ : x.W) * nrm x.k x.P (-(1 / 2)) w = 1 :=
-      ((weilNormHom weil x (-(1 / 2))).map_mul w⁻¹ w).symm.trans (by simp)
-    rw [(tri_of V e w).1, mul_zero, add_zero] at a
-    linear_combination (V.ρ w 0 0 * nrm x.k x.P (-(1 / 2)) w * sg 1 t) *
-      (nrm x.k x.P (-(1 / 2)) (w⁻¹ : x.W) * nrm x.k x.P (-(1 / 2)) w * a + n)
 def IsDet (x : Pt) (φ ω : Par x) : Prop := ∀ σ : x.W →* Mat 2 ℂ, Smooth σ → ch σ = chP x φ →
   ∀ t (w : x.W), Z x ω t w = (σ w).det
 theorem parameter_ext_of_forall_eq {φ ψ : Par x} (h : ∀ t (w : x.W), Z x φ t w = Z x ψ t w) : φ = ψ := Z_inj weil x (by
@@ -639,11 +518,6 @@ theorem parameter_ext_of_forall_eq {φ ψ : Par x} (h : ∀ t (w : x.W), Z x φ 
   by_cases hg : g ∈ x.W
   · exact h t ⟨g, hg⟩
   · rw [Z_not _ _ _ hg, Z_not _ _ _ hg])
-theorem dual_det {φ ω : Par x} (h : parameterDim φ = 2) (d : IsDet x φ ω) : tenP (dualP φ) ω = φ := by
-  obtain ⟨V, -, rfl, hV⟩ := normal φ h
-  refine parameter_ext_of_forall_eq fun t w => ?_
-  rw [z_tenP weil, Z_dual weil, d V.ρ V.smooth (character_par V).symm]
-  exact Z_inv V hV t w
 theorem isSymPowerFinitePlace_of_recurrence (x : Pt) (φ ω : Par x) (ψ : ℕ → Par x) (h : parameterDim φ = 2) (d : IsDet x φ ω)
     (h0 : ψ 0 = {((locOf x).one, 0)}) (h1 : ψ 1 = φ)
     (hr : ∀ k, tenP φ (ψ (k + 1)) = ψ (k + 2) + tenP (ψ k) ω) (k : ℕ) : IsSymPowerFinitePlace x k φ (ψ k) := by
@@ -675,17 +549,11 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealAndCMFunctoriality
 open WeilDeligneTheory AutomorphicRepresentationsGL CharactersWithLocalConditions SymmetricPowerDeduction.Loc
-theorem In.ax (I : In) : AutomorphicLFunctionHypotheses := ⟨I.A.O.weilGroupTheorems_of_hypotheses, I.A.B, I.A.G, I.A.X.K.parOps⟩
 theorem cc_unitary {K : Type} [Field K] [NumberField K] {n : ℕ} {π : Cusp K (Fin n)} {ω : Hecke K}
     (u : π.Unitary) (h : π.IsCC ω) : ω.cusp.Unitary := by
   obtain ⟨s, h1, h2⟩ := u
   obtain ⟨φ, hφ, g, h0⟩ := π.exists_ne
   exact ⟨s, h1, ω.cen fun t => mul_right_cancel₀ h0 ((h φ hφ _ g).symm.trans (h2 φ hφ t g))⟩
-theorem cc_det (A : AutomorphicLFunctionHypotheses) (x : Pt) (π : Cusp x.k (Fin 2)) {ω} (h : π.IsCC ω) :
-    IsDet x (π.par x) (ω.cusp.par x) := fun σ s e t w => by
-  have L := A.B.locF _ 2 π x.v
-  rw [char_par A.W A.B A.G A.O x ω, Z_parQ A.W x ((A.B.abs _).2 ω |>.2 x.v).1]
-  exact ((A.G.recs.1 x).cc _ _ _ _ σ L.1.1 (L.2.2.2.2.2.1 ω h) s e w).symm
 theorem cc_sign (B : Bas) {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) {ω : Hecke K}
     (h : π.IsCC ω) (w) : SymmetricPowerDeduction.detSign (ω.cusp.parR w) = SymmetricPowerDeduction.detSign (π.parR w) := by
   have a := ((B.locInf _ _ π).1 w).2.2.2.2 _ h
@@ -700,43 +568,6 @@ theorem cc_sign (B : Bas) {K : Type} [Field K] [NumberField K] {n : ℕ} (π : C
   · have : (-1 : ℂ) ^ 1 = (-1) ^ 0 := b
     norm_num at this
   · rfl
-theorem exists_centralCharacter₂ (I : In) (K : SymmetricPowerDeduction.TotallyRealSubfield) (π : UC K.K) (h : π.1.1 = 2) : ∃ ω : UC K.K, ω.1.1 = 1 ∧
-    π.dual.tw ω = π ∧ (∀ v, IsDet (pt K v) (π.par (.inl v)) (ω.par (.inl v))) ∧
-    ∀ w, SymmetricPowerDeduction.detSign (ω.par (.inr w)) = SymmetricPowerDeduction.detSign (π.par (.inr w)) := by
-  obtain ⟨⟨n, π⟩, hn, u⟩ := π
-  obtain rfl : n = 2 := h
-  obtain ⟨ω, hω⟩ := π.exists_cc
-  have d := fun v => cc_det I.ax (pt K v) π hω
-  refine ⟨⟨⟨1, ω.cusp⟩, one_pos, cc_unitary u hω⟩, rfl, ?_, d, fun w => cc_sign I.A.B π hω _⟩
-  have := I.A.af.smo (K := K) {(UC.tw (UC.dual ⟨⟨2, π⟩, hn, u⟩) ⟨⟨1, ω.cusp⟩, one_pos, cc_unitary u hω⟩, 0)}
-    {(⟨⟨2, π⟩, hn, u⟩, 0)} (Eventually.of_forall fun v => ?_)
-  · exact (Prod.mk.inj (Multiset.singleton_inj.1 this)).1
-  · simp only [SymmetricPowerDeduction.AutomorphicData.isobaricParameter, Multiset.singleton_bind]
-    congr 1
-    refine (I.ax.par_tw (K := K) (UC.dual ⟨⟨2, π⟩, hn, u⟩) ⟨⟨1, ω.cusp⟩, one_pos, cc_unitary u hω⟩ rfl
-      (.inl v)).trans ?_
-    rw [I.ax.par_dual]
-    exact dual_det (I.ax.par_dim ⟨⟨2, π⟩, hn, u⟩ (.inl v)) (d v)
-def RealSymPowerShape : Prop := ∀ (φ ω : locR.Par) (ψ : ℕ → locR.Par),
-  parameterDim (l := locR) φ = 2 → parameterDim (l := locR) ω = 1 → tenP (l := locR) (dualP (l := locR) φ) ω = φ →
-  SymmetricPowerDeduction.detSign ω = SymmetricPowerDeduction.detSign φ → ψ 0 = {(.inl (false, 0), 0)} → ψ 1 = φ →
-  (∀ k, tenP (l := locR) φ (ψ (k + 1)) = ψ (k + 2) + tenP (l := locR) (ψ k) ω) → ∀ k, IsSymPowerRealPlace k φ (ψ k)
-theorem c4_of (I : In) (R : RealSymPowerShape) : SymmetricPowerFunctorialityGL2 := by
-  intro F _ tr π h k
-  let K : SymmetricPowerDeduction.TotallyRealSubfield := ⟨F, inferInstance, tr⟩
-  obtain ⟨ω, r, e, d, s⟩ := exists_centralCharacter₂ I K π h
-  obtain ⟨V, u, h0, h1, hr⟩ := SymmetricPowerDeduction.main_C4 I.H K π ω h r e
-  refine ⟨V k, (u k).1, fun v => ?_, fun w => ?_⟩
-  · exact isSymPowerFinitePlace_of_recurrence (pt K v) _ _ (fun k => SymmetricPowerDeduction.AutomorphicData.isobaricParameter (V k) (.inl v)) ((I.ax.par_dim (K := K) π (.inl v)).trans h)
-      (d v) ((congrFun h0 _).trans (I.ax.par_one (K := K) (.inl v))) (congrFun h1 _)
-      (fun k => congrFun (hr k) (.inl v)) k
-  · refine R _ (UC.par (K := K) ω (.inr w.1)) (fun k => SymmetricPowerDeduction.AutomorphicData.isobaricParameter (V k) (.inr w.1))
-      ((I.ax.par_dim (K := K) π (.inr w.1)).trans h) ((I.ax.par_dim (K := K) ω (.inr w.1)).trans r) ?_ (s w.1)
-      ((congrFun h0 _).trans (I.ax.par_one (K := K) (.inr w.1))) (congrFun h1 _)
-      (fun k => congrFun (hr k) (.inr w.1)) k
-    have := I.ax.par_tw (K := K) π.dual ω r (.inr w.1)
-    rw [e, I.ax.par_dual] at this
-    exact this.symm
 end TotallyRealAndCMFunctoriality
 end
 end
@@ -944,11 +775,6 @@ end TotallyRealAndCMFunctoriality
 end
 end
 section
-namespace TotallyRealAndCMFunctoriality
-theorem c4 (I : In) : SymmetricPowerFunctorialityGL2 := c4_of I real_symPower_of_recurrence
-end TotallyRealAndCMFunctoriality
-end
-section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
@@ -956,14 +782,6 @@ noncomputable section
 namespace TotallyRealAndCMFunctoriality
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
 abbrev Br.nf (F : Fld) [NumberField F] [IsTotallyReal F] : SymmetricPowerDeduction.TotallyRealSubfield := ⟨F, inferInstance, inferInstance⟩
-theorem primeRankGaloisRepresentations₂ (I : In) : PrimeRankGaloisRepresentations := by
-  intro m F K _ tF _ tK τ hm ho h ra sd hi
-  obtain ⟨⟨⟨k, fd, τK⟩, ra'⟩, s, e⟩ := I.B9 m hm (by rintro rfl; revert ho; decide) F K
-    ⟨⟨F, inferInstance, τ⟩, ra⟩ h ⟨inferInstance, tK⟩
-    ((sd_iff I.A.X.K).2 ⟨⟨inferInstance, tF⟩, rfl, tF, ra, sd⟩) hi
-  obtain ⟨-, hk, -, h'⟩ := (sd_iff I.A.X.K).1 s
-  obtain rfl : k = K := hk
-  exact ⟨τK, h'.1, h'.2, fun l _ ι => (e l ι).symm⟩
 namespace Br
 theorem realParam_eq {E : SymmetricPowerDeduction.TotallyRealSubfield} (φ : W0.Fam E) (v) : SymmetricPowerDeduction.AutomorphicData.reP φ v = φ (.inr v) := Multiset.map_id' _
 section
@@ -971,25 +789,9 @@ variable {F : Fld} [NumberField F] [IsTotallyReal F]
 omit [NumberField F] in
 theorem no_complexPlace (w : CP F) : False :=
   absurd (IsTotallyReal.isReal w.1) (InfinitePlace.not_isReal_iff_isComplex.2 w.2)
-theorem tempered_of_temperedAt (π : UC F) (h : ∀ v, SymmetricPowerDeduction.AutomorphicData.IsTemperedAt (W := W0) (K := nf F) π v) : Tempered π :=
-  ⟨fun v => h (.inl v), fun w => h (.inr w.1), fun w => (no_complexPlace w).elim⟩
 end
 end Br
 open Br
-theorem c3a (I : In) : RamanujanRankLeFive := fun F _ _ π h => tempered_of_temperedAt π (SymmetricPowerDeduction.main_C3 I.H (nf F) π h)
-theorem c3c (I : In) : TemperedOfUnitarySupportAtOnePlace := fun F _ _ π h => by
-  have p := SymmetricPowerDeduction.main_temperedAECriterion I.H (nf F) π
-  have t : SymmetricPowerDeduction.AutomorphicData.TemperedAlmostEverywhere (W := W0) (K := nf F) π := p.1 (.inr (h.imp id fun ⟨w, hw⟩ => ⟨w.1, by
-    rw [realParam_eq]; exact hw⟩))
-  refine tempered_of_temperedAt π fun v => ?_
-  rcases v with v | v
-  exacts [p.2 t v, SymmetricPowerDeduction.main_archimedeanTemperedOfTemperedAE I.H (nf F) π t v]
-theorem c2 (I : In) : C2 := fun F _ _ π₁ π₂ => by
-  obtain ⟨S, r, w, u, -⟩ := SymmetricPowerDeduction.main_weakTensorProductTransfer I.H (nf F) π₁ π₂
-  refine ⟨S, r, fun v => (w v).1, fun h => ?_⟩
-  obtain ⟨S', -, e⟩ := SymmetricPowerDeduction.main_C2 I.H (nf F) π₁ π₂ h
-  obtain rfl : S = S' := I.H.af.smo S S' (.of_forall fun v => by rw [(w v).2.2 (u h), e])
-  exact ⟨u h, fun v => congrFun e (.inl v), fun v => congrFun e (.inr v.1)⟩
 end TotallyRealAndCMFunctoriality
 end
 end
@@ -1058,52 +860,6 @@ theorem restrict_irreducible_ne_zero (W : WeilGroupTheorems) {x y : Pt} (le : x.
   have p := (W.laws x).dim_pos a
   simp [parameterDim] at this
   omega
-theorem emb_ext {k k' : Type} [Field k] [Field k'] [NumberField k] [NumberField k'] (f : k →+* k')
-    (φ : k →+* ℂ) : ∃ ψ : k' →+* ℂ, ψ.comp f = φ := by
-  let _ := f.toAlgebra
-  let _ := φ.toAlgebra
-  have : IsScalarTower ℚ k k' := .of_algebraMap_eq' (Subsingleton.elim _ _)
-  have : Algebra.IsAlgebraic k k' := .tower_top (K := ℚ) _
-  exact ⟨(IsAlgClosed.lift (R := k) (S := k') (M := ℂ)).toRingHom,
-    RingHom.ext (IsAlgClosed.lift (R := k) (S := k') (M := ℂ)).commutes⟩
-theorem tempered_of_sLift_of_tempered (I : In) {k k' : Fld} [NumberField k] [NumberField k'] (h : k ≤ k') (π : UC k) {m r : ℕ}
-    {Pi : Fin r → Cusp k' (Fin m)} (hm : 0 < m) (u : ∀ j, (Pi j).Unitary) (s : IsStrongLifting h π.1.2 Pi)
-    (t : ∀ j, Tempered (⟨⟨m, Pi j⟩, hm, u j⟩ : UC k')) : Tempered π := by
-  have t := fun j => (tempered_iff_finite_and_infinite I _).1 (t j)
-  refine (tempered_iff_finite_and_infinite I _).2 ⟨fun P hP a ha => ?_, fun φ a ha => ?_⟩
-  · obtain ⟨c, hc⟩ := Multiset.exists_mem_of_ne_zero
-      (restrict_irreducible_ne_zero I.A.O.weilGroupTheorems_of_hypotheses (x := ptk k P hP) (y := ptk k' P hP) ⟨h, rfl⟩ a.1)
-    have : (c, a.2) ∈ resP (ptk k P hP) (ptk k' P hP) 1 (π.1.2.par (ptk k P hP)) :=
-      Multiset.mem_bind.2 ⟨a, ha, Multiset.mem_map.2 ⟨c, hc, rfl⟩⟩
-    rw [s.1 P hP] at this
-    obtain ⟨j, -, hj⟩ := Multiset.mem_sum.1 this
-    exact (t j).1 P hP _ hj
-  · obtain ⟨ψ, rfl⟩ := emb_ext (incl h) φ
-    rw [s.2.1 ψ] at ha
-    obtain ⟨j, -, hj⟩ := Multiset.mem_sum.1 ha
-    exact (t j).2 ψ _ hj
-theorem up_step (I : In) {k k' : Fld} [NumberField k] [NumberField k'] {d a : ℕ} (p : IsCyclicPrimeDegreeExtension d k k')
-    (H : ∀ π : UC k', π.1.1 ≤ a → Tempered π) (π : UC k) (ha : π.1.1 ≤ a) : Tempered π := by
-  obtain ⟨hd, le, ξ, s, h1, h2, h3, h4⟩ := p
-  obtain ⟨σ, η, C⟩ := I.A.hk.2.1 k k' d ξ s hd le h1 h2 h3 h4
-  have S := I.P.arthurClozelWeakLiftingIsStrong k k' d s σ η C hd
-  by_cases e : π.1.2.tw η = π.1.2
-  · obtain ⟨m, ρ, en, u, -, w⟩ := I.P.cyclicBaseChangeSelfTwist k k' d s σ η C hd _ _ π.2.1 π.2.2 e
-    have hm : 0 < m := Nat.pos_of_mul_pos_right (en ▸ π.2.1)
-    exact tempered_of_sLift_of_tempered I C.le π hm (fun j => ArthurClozelStrongLifting.unitary_cj_of_unitary u _)
-      (S _ m d _ _ hm en π.2.2 (fun j => ArthurClozelStrongLifting.unitary_cj_of_unitary u _) w) fun j => H _
-        ((Nat.le_mul_of_pos_right m hd.pos).trans (en ▸ ha))
-  · obtain ⟨ρ, u, w, -⟩ := (I.P.arthurClozelCyclicBaseChange₂ k k' d s σ η C hd).1 _ _ π.2.1 π.2.2 e
-    have u' : ∀ j, (![ρ] j).Unitary := fun j => by fin_cases j; exact u
-    exact tempered_of_sLift_of_tempered I C.le π π.2.1 u' (S _ _ 1 _ _ π.2.1 (by simp) π.2.2 u' w) fun j => H _ ha
-theorem up (I : In) : T.Up := fun F K L iK iL a h1 h2 S H => by
-  have fin : ∀ M : Fld, M ≤ L → NumberField M := fun M h =>
-    { to_finiteDimensional := .of_injective (IntermediateField.inclusion h).toLinearMap
-        (IntermediateField.inclusion h).injective }
-  refine towerUp (Q := fun M => ∀ [NumberField M], ∀ π : UC M, π.1.1 ≤ a → Tempered π) _ K rfl
-    (solStep_mid h1 h2 S) (fun d F₁ F₂ _ b p q _ => ?_) (fun {_} => H)
-  have := fin F₂ b
-  exact up_step I p q
 end TotallyRealAndCMFunctoriality
 end
 end
@@ -1121,95 +877,6 @@ def lg (v : HeightOneSpectrum (𝓞 L)) (r : ℕ) (c : ZMod r) : (v.adicCompleti
   map_one' := by simp
   map_mul' a b := by
     rw [Units.val_mul, Valuation.map_mul, log_mul (by simp) (by simp), ← ofAdd_add]; congr 1; push_cast; ring
-lemma exists_xi (I : In) {d r : ℕ} (hr : r.Prime) (Q : Fin d → Ideal Zb) (hQ : ∀ j, (Q j).IsMaximal)
-    (inj : ∀ i j, (Q i).under (𝓞 L) = (Q j).under (𝓞 L) → i = j) (c : Fin d → ZMod r) :
-    ∃ (ξ : Gal L →* Multiplicative (ZMod r)) (N : Fld), FiniteDimensional ℚ N ∧
-      (∀ g : Gal L, (g : G) ∈ Gal N → ξ g = 1) ∧
-      ∀ j (g : Gal L), IsFrob L (Q j) g → ξ g = Multiplicative.ofAdd (c j) := by
-  have W := I.A.O.weilGroupTheorems_of_hypotheses
-  let v : Fin d → HeightOneSpectrum (𝓞 L) := fun j => (ptk L (Q j) (hQ j)).v
-  obtain ⟨ξ, N, hN, h0, h1, -⟩ := B.grunwald_character_exists (chebotarev I.A.O.cheb) I.A.O.cft.gr W.hecke hr
-    (Finset.univ.image v) (∏ j, (lg (v j) r (c j)).comp (evI (v j))) (by
-      have : ∀ᶠ a : IdeleGroup₄ L in 𝓝 1, ∀ j, ∃ y, evI (v j) a = y ^ r := eventually_all.2 fun j =>
-        (continuous_ideleComponent₄ _).continuousAt.eventually (by rw [map_one]; exact pow_nhds (v j) hr.ne_zero)
-      filter_upwards [this] with a h
-      rw [MonoidHom.finsetProd_apply]
-      refine Finset.prod_eq_one fun j _ => ?_
-      obtain ⟨y, e⟩ := h j
-      rw [MonoidHom.comp_apply, e, map_pow]; exact pow_r _)
-  refine ⟨ξ, N, hN, h0, fun j g hg => ?_⟩
-  let x := ptk L (Q j) (hQ j)
-  obtain ⟨a, ha⟩ := exists_isLocalIdeleAtFinitePlace (v j) (weilReciprocityMap x ⟨g, frob_W hg⟩)
-  refine (h1 (v j) (Finset.mem_image_of_mem _ (Finset.mem_univ _)) (Q j) (hQ j) x.ov ⟨g, frob_W hg⟩ g a
-    rfl ha).trans ?_
-  rw [MonoidHom.finsetProd_apply, Finset.prod_eq_single j (fun i _ hi => by
-    rw [MonoidHom.comp_apply, ha.ne fun e => hi (inj i j (congrArg HeightOneSpectrum.asIdeal e)), map_one])
-    (by simp), MonoidHom.comp_apply, ha.self]
-  have e := W.rc.val x ⟨g, frob_W hg⟩
-  rw [show deg x.k x.P g = 1 from (W.weil.ker x g (frob_W hg)).2.2 hg] at e
-  show Multiplicative.ofAdd (c j * (log (Valued.v (weilReciprocityMap x ⟨g, frob_W hg⟩ : x.K)) : ℤ)) = _
-  rw [e]; simp
-
-lemma exists_chi (I : In) (hG : GalOver F L) {d : ℕ} {s : Fin d → G} (hs : Trans F L s) :
-    ∃ (χ : Gal L →* ℂˣ) (N : Fld) (g : G) (ζ : Fin d → ℂ), FiniteDimensional ℚ N ∧ GalOver F N ∧ L ≤ N ∧
-      (∀ g : Gal L, (g : G) ∈ Gal N → χ g = 1) ∧ g ∈ Gal L ∧ (Function.Injective fun j => ζ j ^ 2) ∧
-      (∀ j, ‖ζ j‖ = 1) ∧ ∀ j (a : Gal L), (a : G) = s j * g * (s j)⁻¹ → (χ a⁻¹ : ℂ) = ζ j := by
-  have W := I.A.O.weilGroupTheorems_of_hypotheses.weil
-  obtain ⟨P, hP, -, hI, g, hg, hgL⟩ := chebotarev I.A.O.cheb F L inferInstance hG 1 (one_mem _) ∅ (by simp)
-  have gL : g ∈ Gal L := by simpa using hgL
-  have sp : SplitAt P F L := split_of W hP hI hg gL
-  obtain ⟨r, hdr, hr⟩ := Nat.exists_infinite_primes (d + 3)
-  have : Fact r.Prime := ⟨hr⟩
-  obtain ⟨ξ, N, hN, h0, h1⟩ := exists_xi (L := L) I hr (fun j => s j • P) (fun j => smul_max hP _)
-    (fun i j e => by
-      have := smul_max hP (s i)
-      have := smul_max hP (s j)
-      obtain ⟨t, ht, e⟩ := trans_primes L _ _ e
-      have m : (s j)⁻¹ * t * s i ∈ Gal L := sp ⟨by
-        show _ • P = P
-        rw [mul_smul, mul_smul, ← e, inv_smul_smul],
-        (Gal F).mul_mem ((Gal F).mul_mem ((Gal F).inv_mem (hs.1 j)) (Gal_anti hG.1 ht)) (hs.1 i)⟩
-      have m' : s i * (s j)⁻¹ ∈ Gal L := by
-        have := mul_mem (inv_mem ht) (hG.2 _ (hs.1 j) _ m)
-        simpa [mul_assoc] using this
-      exact (hs.2 _ (hs.1 i)).unique (by simp) m') fun j => -(j.val : ZMod r)
-  obtain ⟨N', hN', le, nm⟩ := exists_normal (N ⊔ L)
-  let e : Multiplicative (ZMod r) →* ℂˣ := Circle.toUnits.comp (ZMod.toCircle (N := r)).toMonoidHom
-  refine ⟨e.comp ξ, N', g, fun j => ZMod.toCircle (j.val : ZMod r), hN',
-    ⟨hG.1.trans (le_sup_right.trans le), fun a _ => nm a⟩, le_sup_right.trans le,
-    fun a ha => by rw [MonoidHom.comp_apply, h0 a (Gal_anti (le_sup_left.trans le) ha), map_one], gL,
-    fun i j h => ?_, fun j => Circle.norm_coe _, fun j a ha => ?_⟩
-  · simp only [← Circle.coe_pow, ← AddChar.map_nsmul_eq_pow] at h
-    have h2 := ZMod.injective_toCircle (Circle.coe_injective h)
-    have : (2 : ZMod r) ≠ 0 := fun e => by
-      have := Nat.le_of_dvd two_pos ((ZMod.natCast_eq_zero_iff 2 r).1 (by exact_mod_cast e))
-      omega
-    simp only [nsmul_eq_mul, Nat.cast_ofNat] at h2
-    have h3 := congrArg ZMod.val (mul_left_cancel₀ this h2)
-    rw [ZMod.val_cast_of_lt (by omega), ZMod.val_cast_of_lt (by omega)] at h3
-    exact Fin.ext h3
-  · have f : IsFrob L (s j • P) a := ha ▸ frob_up W hG.1 (smul_max hP _) (WeilDeligneTheory.IsFrob.conj hg (hs.1 j))
-      (ha ▸ a.2)
-    rw [MonoidHom.comp_apply, map_inv, h1 j a f, ← ofAdd_neg, neg_neg]
-    rfl
-
-lemma sat_tw (I : In) (χ : Gal L →* ℂˣ) {N : Fld} (hN : FiniteDimensional ℚ N)
-    (h : ∀ g : Gal L, (g : G) ∈ Gal N → χ g = 1) (π : UC L) : ∃ π' : UC L, ForAlmostAllPrimes₂ fun P =>
-      ∀ φ : Gal L, IsFrob L P φ → satakeUnderPrime π' P = (satakeUnderPrime π P).map ((χ φ⁻¹ : ℂ) * ·) := by
-  obtain ⟨η, a, ⟨r, r0, hr⟩, -⟩ := I.A.hk.1.2 L χ N hN h
-  refine ⟨⟨⟨_, π.1.2.tw η⟩, π.2.1, π.2.2.tw (η.unitary_fin r0 hr)⟩,
-    ((I.A.X.K.satOps _ L inferInstance π.1.2).2.2.2.1 χ η N hN h a).mono fun P hP e φ hφ => ?_⟩
-  have e := e φ hφ
-  rw [GaloisRepresentationBasics.sat_eq I.A.B I.A.G _ hP, GaloisRepresentationBasics.sat_eq I.A.B I.A.G _ hP] at e
-  rw [satakeUnderPrime, satakeUnderPrime, dif_pos hP, dif_pos hP]
-  have q0 : (GaloisComparison.qq L P : ℂ) ^ (((π.1.1 : ℂ) - 1) / 2) ≠ 0 := by
-    have := (I.A.O.weilGroupTheorems_of_hypotheses.weil.phi (ptk L P hP)).2.2.1
-    have : GaloisComparison.qq L P ≠ 0 := by change 1 < GaloisComparison.qq L P at this; omega
-    simp [this]
-  refine Multiset.map_injective (mul_left_injective₀ q0) (e.trans ?_)
-  rw [Multiset.map_map, Multiset.map_map]
-  exact Multiset.map_congr rfl fun _ _ => by simp only [Function.comp]; ring
-
 omit [NumberField F] [NumberField L] in
 lemma exists_perm {d : ℕ} {s : Fin d → G} (hs : Trans F L s) {h : G} (hh : h ∈ Gal F) :
     ∃ p : Equiv.Perm (Fin d), ∀ j, s j * h * (s (p j))⁻¹ ∈ Gal L := by
@@ -1219,43 +886,6 @@ lemma exists_perm {d : ℕ} {s : Fin d → G} (hs : Trans F L s) {h : G} (hh : h
   rw [e] at this
   exact (hs.2 _ (hs.1 i)).unique (by simp) (by simpa [mul_assoc] using this)
 end CharacterBounds
-open CharacterBounds in
-theorem chi (I : In) : T.Chi := fun F L _ _ hG => by
-  have W := I.A.O.weilGroupTheorems_of_hypotheses.weil
-  obtain ⟨d, s, hs⟩ := exists_trans (F := F) (L := L)
-  obtain ⟨χ, N, g, ζ, hN, hGN, le, h0, gL, inj, nm, hζ⟩ := exists_chi I hG hs
-  let 𝒬 : Set (Ideal Zb) := {P | P.IsMaximal ∧ LocalInertiaGroup F P ≤ Gal N ∧ ∃ φ, IsFrob F P φ ∧ ∃ a ∈ Gal F,
-    φ⁻¹ * (a * g * a⁻¹) ∈ Gal N}
-  have key : ∀ P, ∃ p : Equiv.Perm (Fin d), P ∈ 𝒬 → SplitAt P F L ∧
-      ∀ j, ∃ φ : Gal L, IsFrob L (s j • P) φ ∧ (χ φ⁻¹ : ℂ) = ζ (p j) := fun P => by
-    by_cases hP : P ∈ 𝒬
-    swap
-    · exact ⟨1, fun h => (hP h).elim⟩
-    obtain ⟨hP, hI, φ, hφ, a, ha, e⟩ := hP
-    obtain ⟨p, hp⟩ := exists_perm hs ha
-    have φL : φ ∈ Gal L := by
-      have := mul_mem (hG.2 a ha g gL) (inv_mem (Gal_anti le e))
-      simpa [mul_assoc] using this
-    refine ⟨p, fun _ => ⟨split_of W hP (hI.trans (Gal_anti le)) hφ φL, fun j => ?_⟩⟩
-    have m := hG.2 _ (hs.1 j) _ φL
-    refine ⟨⟨_, m⟩, frob_up W hG.1 (smul_max hP _) (WeilDeligneTheory.IsFrob.conj hφ (hs.1 j)) m, ?_⟩
-    let b : Gal L := ⟨_, hG.2 _ (hs.1 (p j)) _ gL⟩
-    let t : Gal L := ⟨_, hp j⟩
-    rw [← hζ (p j) b rfl]
-    have := h0 ((⟨_, m⟩ : Gal L)⁻¹ * (t * b * t⁻¹)) (by
-      have := hGN.2 _ (hs.1 j) _ e
-      convert this using 1
-      simp [t, b, mul_assoc])
-    rw [map_mul, map_mul, map_mul, map_inv χ t, mul_inv_cancel_comm, mul_eq_one_iff_eq_inv] at this
-    rw [this, map_inv]
-  choose p hp using key
-  refine ⟨d, s, ζ, 𝒬, p, hs, inj, nm, fun P h => (hp P h).1,
-    not_summable_inv_norm_frobenius_class I.A.O.cheb F N hN hGN (Gal_anti hG.1 gL) {v | (ptV F v).P ∈ 𝒬}
-      fun v a φ b c e f => ⟨(ptV F v).max, a, φ, b, c, e, f⟩, fun π i => ?_⟩
-  obtain ⟨π', h⟩ := sat_tw I (χ ^ i) hN (fun g hg => by simp [h0 g hg]) π
-  refine ⟨π', (ForAlmostAllPrimes₂.all Finset.univ fun j => h.smul (s j)).mono fun P _ h hP j => ?_⟩
-  obtain ⟨φ, f, e⟩ := (hp P hP).2 j
-  rw [h j (Finset.mem_univ _) φ f, MonoidHom.pow_apply, Units.val_pow_eq_pow_val, e]
 end TotallyRealAndCMFunctoriality
 end
 end
@@ -1295,62 +925,6 @@ theorem c5_of (c : AutomorphicRepresentationsGL.C5) : ArtinAutomorphyTotallyReal
       rw [e, map_mul, map_mul, ha, mul_smul_comm, smul_mul_assoc, mul_one, ← map_mul, inv_mul_cancel, map_one]
     exact ⟨fun p => (congrFun e (.inr w.1)).trans (fam_real (F := nf F) ρ w.1 false (key _ (by simpa using p))),
       fun p => (congrFun e (.inr w.1)).trans (fam_real (F := nf F) ρ w.1 true (key _ (by simpa using p)))⟩
-end TotallyRealAndCMFunctoriality
-end
-end
-section
-open scoped Matrix Classical Pointwise NumberField
-open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData NumberField WeilDeligneTheory
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace TotallyRealAndCMFunctoriality
-open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.ArtinLocalParameters₂
-theorem c5' (H : SymmetricPowerDeduction.Hyp W0) (C : CFT) (hc : Chebotarev) (BF : AutomorphicRepresentationsGL.T.LocalComponentsAdmissible) (BI : AutomorphicRepresentationsGL.T.LocInf) (ht : LocalLanglandsGL) : AutomorphicRepresentationsGL.C5 := by
-  intro F N ρ c hi hs
-  obtain ⟨M, hM, t⟩ := open_ker c
-  have : Nonempty (Fin N) := ⟨⟨0, hi.1⟩⟩
-  have sg : ∀ v, ∃ e : Bool, ∀ c : GG F, IsConjAt F.K v c → ρ c = ((-1 : ℂ) ^ e.toNat) • 1 := fun v => by
-    obtain ⟨a, ha⟩ := hs v _ (isConjAt_chosen_conjugation v)
-    have sq : a * a = 1 := by
-      have : ρ (cj F v * cj F v) = 1 := by
-        rw [show cj F v * cj F v = 1 from Subtype.ext (WeilDeligneTheory.F.conj_sq (isConjAt_chosen_conjugation v)), map_one]
-      rw [map_mul, ha] at this
-      simpa using congrFun (congrFun this ⟨0, hi.1⟩) ⟨0, hi.1⟩
-    have all : ∀ c : GG F, IsConjAt F.K v c → ρ c = a • 1 := by
-      rintro c ⟨φ, p1, p2⟩
-      obtain ⟨ψ, q1, q2⟩ := isConjAt_chosen_conjugation v
-      obtain ⟨g, hg⟩ := emb_rel φ ψ
-      obtain rfl : twistedEmbedding₃ φ g = ψ := RingHom.ext hg
-      have hu : (1 : G)⁻¹ * g ∈ CharactersWithLocalConditions.Gal F.K := infinitePlace_eq_iff_inv_mul_mem_gal.1 (p1.trans q1.symm)
-      rw [inv_one, one_mul] at hu
-      have e : c = ⟨g, hu⟩ * cj F v * ⟨g, hu⟩⁻¹ := eq_mul_inv_of_mul_eq (Subtype.ext
-        (AlgEquiv.ext fun z => φ.injective ((p2 _).trans (q2 z).symm)))
-      rw [e, map_mul, map_mul, ha, mul_smul_comm, smul_mul_assoc, mul_one, ← map_mul, mul_inv_cancel, map_one]
-    rcases mul_self_eq_one_iff.1 sq with rfl | rfl
-    exacts [⟨false, by simpa using all⟩, ⟨true, by simpa using all⟩]
-  choose j hj using sg
-  obtain ⟨η, M', hM', t', e2, s⟩ := exists_eta F j
-  obtain ⟨N', hN, -, l1, l2⟩ := exists_normal_gal_le_gal hM hM'
-  let η' := (Units.coeHom ℂ).comp η
-  obtain ⟨L, hg, tL⟩ := exists_L (ρ := twR η' ρ) hN
-    (fun g b => by simp [twistRep_apply₅, η', t g (l1 b), t' g (l2 b)])
-    fun v c h => by simp [twistRep_apply₅, η', hj v c h, s v c h, smul_smul, ← mul_pow]
-  obtain ⟨π, hπ⟩ := even (R := rest galoisHodgeTateData₂) H (artinMapCompatible_of_localLanglandsGL C BF BI ht galoisHodgeTateData₂) hc hg tL (hi.tw η')
-  obtain ⟨χ, r1, hχ⟩ := exists_hecke_of_finite_order_character C BF BI ht hM' t'
-  have e : twR η' (twR η' ρ) = ρ := MonoidHom.ext fun g => by
-    rw [twistRep_apply₅, twistRep_apply₅, smul_smul, ← map_mul]
-    simp [η', ← Units.val_mul, e2 g]
-  have p : W0.par (W0.tw π χ) = artinLocalParameters F (ch ρ) := by
-    rw [H.af.par_tw π χ r1, show W0.par π = _ from hπ, show W0.par χ = _ from hχ]
-    exact (tensor_character_artinParameter hM' tL t').trans (congrArg (fun x => artinLocalParameters F (ch x)) e)
-  refine ⟨W0.tw π χ, ?_, p⟩
-  obtain ⟨v⟩ : Nonempty (TotallyRealFieldInfinitePlace F) := inferInstance
-  refine (H.af.par_dim (W0.tw π χ) (.inr v)).symm.trans ?_
-  rw [p, fam_real ρ v (j v) (hj v _ (isConjAt_chosen_conjugation v))]
-  simp only [parameterDim, Multiset.map_replicate, Multiset.sum_replicate, smul_eq_mul]
-  exact mul_one N
-theorem artinAutomorphy_holds (I : In) : AutomorphicRepresentationsGL.C5 :=
-  c5' I.H I.A.O.cft I.A.O.weilGroupTheorems_of_hypotheses.cheb I.A.B.locF I.A.B.locInf I.A.G.loc.ht
 end TotallyRealAndCMFunctoriality
 end
 end

@@ -264,7 +264,6 @@ theorem cartanProjection_add (A B : Mx N) : pp (A + B) = pp A + pp B := by
   simp only [pp, conjTranspose_add, ← smul_add]; congr 1; abel
 theorem isHermitianBlockOrthogonal_neg (A : Mx N) : pp (-A) = -pp A := by
   simp only [pp, conjTranspose_neg, ← smul_neg]; congr 1; abel
-theorem isHermitianBlockOrthogonal_neg' (A : Mx N) : pp (-A) = -pp A := isHermitianBlockOrthogonal_neg A
 theorem pp_Zo_of_hermitian {U : Mx N} (h : Uᴴ = U) : pp (ParabolicPart I U) = U := by
   have e : ParabolicPart I U = U - CompactPart I U := eq_sub_of_add_eq (Zo_add_Xo I U)
   rw [e, sub_eq_add_neg, cartanProjection_add, isHermitianBlockOrthogonal_neg, pp_eq_self_of_hermitian h, pp_eq_zero_of_skewHermitian (Xo_skewHermitian I h)]; simp
@@ -289,8 +288,6 @@ def cm (Y : Mx N) : Mx N := of fun a b => ((d a : ℂ) - d b) * Y a b
 def Tm (Y : Mx N) : Mx N := cm d (CompactPart I Y)
 theorem cm_eq (Y : Mx N) : cm d Y = diagonal (fun a => (d a : ℂ)) * Y - Y * diagonal (fun a => (d a : ℂ)) := by
   ext a b; simp [cm, Matrix.sub_apply, mul_comm]; ring
-theorem cm_add (Y V : Mx N) : cm d (Y + V) = cm d Y + cm d V := by
-  ext a b; simp [cm, Matrix.add_apply, mul_add]
 theorem cm_neg (Y : Mx N) : cm d (-Y) = -cm d Y := by
   ext a b; simp [cm]
 theorem cm_sub (Y V : Mx N) : cm d (Y - V) = cm d Y - cm d V := by

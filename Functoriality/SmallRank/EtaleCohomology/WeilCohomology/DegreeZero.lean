@@ -37,10 +37,6 @@ lemma lcEquiv_comp_eq_smul (c : EtaleHypercohomology ((singleTerm₂ Λ X).obj (
   have h := cohomology_zero_spec_field_eq_smul_id ((DerivedArrowOver.u z.x).act d 0)
   conv_lhs => rw [h, DerivedArrowOver.comp_smul, DerivedArrowOver.comp_id, map_smul]
   rfl
-theorem he0_mul (x : ConstantSheafCohomology X (ModuleCat.of Λ Λ) 0) (y : ConstantSheafCohomology X M 0) (p : X) :
-    he0 X M (x.comp y (add_zero 0)) p = (show Λ from he0 X _ x p) • he0 X M y p :=
-  (congrArg (fun c => lcEquiv X M c p) (extCohomologyEquiv_mul (add_zero 0) x y)).trans
-    (lcEquiv_comp_eq_smul (extCohomologyEquiv X M 0 y) (extCohomologyEquiv X _ 0 x) p)
 theorem ConstantSheafCohomology.mul_comm {i j k : ℕ} (h : i + j = k) (x : ConstantSheafCohomology X (ModuleCat.of Λ Λ) i) (y : ConstantSheafCohomology X (ModuleCat.of Λ Λ) j) :
     x.comp y h = ((-1 : Λ) ^ (i * j)) • y.comp x (by omega) := by
   apply (extCohomologyEquiv X _ k).injective

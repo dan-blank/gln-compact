@@ -327,44 +327,6 @@ noncomputable section
 namespace UnitaryTraceComparison.CMClassFieldTheory
 section
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
-lemma unr_of (C : AdConj E) (h : ∀ w : Pl E, conjPlace E w = w → IsUnramifiedOverRat w) : Unr E := fun w hw => by
-  let _ := placeCompletionStarRing C hw
-  obtain ⟨p, -, hp⟩ := h w hw
-  have hp0 := hp
-  rw [← v_alg, map_natCast] at hp
-  have hv : ∀ x : Ew E w, Valued.v (star x) = Valued.v x := valuation_localConj C hw
-  have hf : Finite (IsLocalRing.ResidueField (w.adicCompletionIntegers E)) :=
-    Nat.finite_of_card_ne_zero (by rw [card_res]; exact Ideal.absNorm_eq_zero_iff.not.2 w.ne_bot)
-  obtain ⟨a, ha, ha'⟩ := exists_moved C hw
-  obtain ⟨b, hb, hb'⟩ := res_ne hv (star_natCast p) hp hf ha ha'
-  have p0 : (p : Ew E w) ≠ 0 := by rintro h; rw [h, map_zero] at hp; exact exp_ne_zero hp.symm
-  obtain ⟨q, q1, q2⟩ := exists_ap (v := w) (b / p)
-  have l : Valued.v (b - algebraMap E (Ew E w) (p * q)) < 1 := by
-    rw [map_mul, map_natCast, show b - p * algebraMap E (Ew E w) q = p * (b / p - algebraMap E (Ew E w) q) by
-      field_simp, map_mul, hp]
-    exact (mul_le_of_le_one_right' q1).trans_lt (exp_lt_exp.2 (by norm_num))
-  obtain ⟨c, hc⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one E (p * q) fun u => by
-    by_cases e : u = w
-    · rw [e, ← v_alg, ← sub_sub_cancel b (algebraMap _ _ _)]
-      exact Valuation.map_sub_le _ hb l.le
-    · rw [map_mul]; exact mul_le_one' (by simpa using u.valuation_le_one (K := E) (p : 𝓞 E)) (q2 u e)
-  refine ⟨c, ?_⟩
-  rw [RingOfIntegers.coe_eq_algebraMap, hc, ← v_alg, map_sub (algebraMap E _), ← cw_algebraMap_eq_algebraMap_star C hw]
-  generalize algebraMap E (Ew E w) (p * q) = x at l
-  change Valued.v (star x - x) = 1
-  rw [show star x - x = (star b - b) + ((b - x) - star (b - x)) by rw [star_sub]; ring,
-    Valuation.map_add_eq_of_lt_left, hb']
-  rw [hb']
-  exact Valuation.map_sub_lt _ l ((hv _).trans_lt l)
-lemma rec_of (C : AdConj E) (hU : Unr E) : Rec C := fun a ha ⟨y, hy⟩ v hs => by
-  obtain ⟨y0, -⟩ := FiniteAdeleRing.isUnit_iff.1 y.isUnit
-  refine par_a hU a ?_ ha (fun u hu => ?_) {v} (by simp) (by simpa using hs)
-  · rintro rfl
-    simpa using hs v.embedding
-  · have : Valued.v (y.val u) ≠ 0 := by simpa using y0 u
-    rw [← v_alg, show algebraMap E (Ew E u) a = algebraMap E (Ad E) a u from rfl, hy, ad_mul, c_apply C hu,
-      map_mul, valuation_localConj, log_mul this this]
-    exact ⟨_, rfl⟩
 variable {K : Type} [Field K] [NumberField K] [Algebra E K]
 lemma card_over (v : InfinitePlace E) :
     (Finset.univ.filter fun W : InfinitePlace K => W.comap (algebraMap E K) = v).card = Module.finrank E K := by
@@ -417,42 +379,5 @@ lemma star_ext {K : Type} [Field K] (a b : StarRing K) (h : ∀ x, a.star x = b.
   obtain rfl : f = g := funext h
   rfl
 end UnitaryTraceComparison.CMClassFieldTheory
-namespace UnitaryTraceComparison
-open CMClassFieldTheory
-theorem tIdx : CMIndexAndReciprocityHold := by
-  intro E _ _ _ C h
-  have hE := unr_of C h
-  refine ⟨?_, rec_of C hE⟩
-  intro K _ _ st _ _ ho hc s hs ε e0 e1 v
-  have : NumberField K := NumberField.of_module_finite E K
-  have : IsCMField K := isCMField_of_map_star_eq_conj (E := E) hc
-  obtain rfl : st = IsCMField.starRing K := star_ext _ _ fun x => by
-    let φ : K →+* ℂ := Classical.choice (inferInstance : Nonempty _)
-    exact φ.injective ((hc φ x).trans (IsCMField.complexEmbedding_complexConj K φ x).symm)
-  have hU : Unr K := unr_up hE
-  obtain ⟨C'⟩ := adConjExists K
-  let Ψ := RingEquiv.ofBijective _ (Ps_bij (E := E) (K := K))
-  let s' : (Ad K)ˣ := Units.map (AdeleTensorHom E K).toMonoidHom s
-  obtain ⟨s0, s1⟩ := FiniteAdeleRing.isUnit_iff.1 s'.isUnit
-  obtain ⟨t, η, t1, t2, t3, t4⟩ := par_b hU (fun u => log (Valued.v (s'.val u)))
-    (s1.mono fun u hu => by rw [hu, log_one]) ε e0 e1 _ (card_over (K := K) v ▸ ho)
-  have et : AdeleTensorHom E K (rationalToFiniteAdelicUnits (E := E) t⁻¹).val = algebraMap K _ (t⁻¹ : Kˣ).val :=
-    (Ps_tmul 1 _).trans (by rw [map_one, one_mul])
-  obtain ⟨k, hk⟩ := ad_norm C' hU (Units.map (AdeleTensorHom E K).toMonoidHom (rationalToFiniteAdelicUnits t⁻¹ * s)) (by
-    change C'.c (AdeleTensorHom E K (_ * _)) = AdeleTensorHom E K (_ * _)
-    rw [map_mul, map_mul, et, C'.ext, ← Ps_dag_eq_conj_Ps C, show dag K (adc C) s.val = s.val from congrArg Units.val hs,
-      Units.val_inv_eq_inv_val, map_inv₀, show IsCMField.complexConj K t = t from t1]) fun u hu => by
-    change Even (log (Valued.v (AdeleTensorHom E K (_ * _) u)))
-    rw [map_mul, et, ad_mul, map_mul, show algebraMap K (Ad K) (t⁻¹ : Kˣ).val u = algebraMap K (Ew K u) (t⁻¹ : Kˣ).val
-      from rfl, v_alg, log_mul (by simp) ((Valuation.ne_zero_iff _).2 (show AdeleTensorHom E K s.val u ≠ 0 from s0 u)), Units.val_inv_eq_inv_val, map_inv₀, log_inv]
-    obtain ⟨m, hm⟩ := t3 u hu
-    exact ⟨m - log (u.valuation K t), by change _ + log (Valued.v (s'.val u)) = _; omega⟩
-  refine ⟨t, Units.map Ψ.symm.toMonoidHom k, η, Units.ext t1, t2, ?_, fun φ => by simpa using t4 φ⟩
-  rw [← inv_mul_eq_iff_eq_mul, ← map_inv]
-  refine Units.ext (Ps_bij.1 (hk.trans ?_))
-  have : AdeleTensorHom E K (Ψ.symm k) = k := Ψ.apply_symm_apply _
-  change _ = AdeleTensorHom E K (dag K (adc C) (Ψ.symm k) * Ψ.symm k)
-  rw [map_mul, Ps_dag_eq_conj_Ps C C', this]
-end UnitaryTraceComparison
 end
 end

@@ -54,7 +54,6 @@ variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl
   {ψ : GlobalAddCharacter F S0} {C : SemilocalMetaplecticCovers ψ n} {M : Mps ψ n}
 def eR (y : C.G) : ℂ := (∏ w, sg (y.1 w)) * ∏ v, sg (y.2 v)
 def eF (y : Ghf M) : ℂ := ∏ᶠ v, sg (y.1.2 v)
-theorem isKernelSign_iff {z : AdelicMetaplecticGroup C M} {e} : IsKernelSign C M z e ↔ prH C M z = 1 ∧ e = eR z.1 * eF z.2 := Iff.rfl
 theorem finiteCover_proj_component (y : Ghf M) (v) : (M v).pr (y.1.2 v) = spMap (finiteAdeleEval v) y.1.1 := (mem_Ghf.1 y.2).1 v
 theorem Ghf_ae (y : Ghf M) : ∀ᶠ v in cofinite, ∃ k, y.1.2 v = (M v).s k := (mem_Ghf.1 y.2).2
 theorem Ghf_ext {x y : Ghf M} (h : ∀ v, x.1.2 v = y.1.2 v) : x = y :=

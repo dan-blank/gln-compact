@@ -169,8 +169,6 @@ def Tay (k : ℕ) (s x : ℝ) : ℂ := ∑ j ∈ Finset.range k, ((s * x : ℝ) 
 theorem exp_eq_Ek_add_taylor (k : ℕ) (s x : ℝ) : Complex.exp ((s * x : ℝ) * Complex.I) = ExpTaylorRemainder k (s * x) + Tay k s x := by
   rw [ExpTaylorRemainder, Tay]; ring
 theorem continuous_Ek (k : ℕ) : Continuous (ExpTaylorRemainder k) := by unfold ExpTaylorRemainder; fun_prop
-theorem Tay_cont (k : ℕ) (s : ℝ) : Continuous (Tay k s) := by unfold Tay; fun_prop
-
 def fac (κ : S → ℕ) (s : S → ℝ) (T : Finset S) (p : S) (x : ℝ) : ℂ :=
   if p ∈ T then ExpTaylorRemainder (κ p) (s p * x) else Complex.exp ((s p * x : ℝ) * Complex.I)
 theorem fac_cont (κ : S → ℕ) (s : S → ℝ) (T : Finset S) (p : S) : Continuous (fac κ s T p) := by
@@ -598,9 +596,6 @@ theorem Sup.add {v v' : Fin n → ℝ} (hv : Sup k v) (hv' : Sup k v') : Sup k (
   simp [hv a ha, hv' a ha]
 theorem Sup.neg {v : Fin n → ℝ} (hv : Sup k v) : Sup k (-v) := fun a ha => by simp [hv a ha]
 theorem Sup.zero : Sup k (0 : Fin n → ℝ) := fun a _ => rfl
-theorem nS_inv (h : HasDisjointPairBlocks k) {v : Fin n → ℝ} (hv : Sup k v) : (nS v)⁻¹ = nS (-v) := by
-  refine inv_eq_of_mul_eq_one_right ?_
-  rw [← blockUnipotent_add₅ h hv hv.neg, add_neg_cancel, blockUnipotent_zero₈]
 def Lw (v : Fin n → ℝ) : G ℝ n := Jn n ℝ * nS v * Jn n ℝ
 theorem Lw_val_apply_eq_one_add_ite (h : HasDisjointPairBlocks k) {v : Fin n → ℝ} (hv : Sup k v) (a b : Fin n) :
     (Lw v).val a b = (1 : Matrix (Fin n) (Fin n) ℝ) a b + if a = nx b then v b else 0 := by

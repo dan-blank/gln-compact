@@ -44,13 +44,6 @@ theorem UnitaryBorelDatum.S_sq (u : UnitaryBorelDatum S) : S * S = 1 := by
   rw [Matrix.mul_apply, Finset.sum_eq_single (u.τ i) (fun j _ h => by rw [u.hS i j, if_neg h, zero_mul]) (by simp),
     u.hS i, if_pos rfl, one_mul, u.hS, u.ττ, one_apply]
   simp [eq_comm]
-theorem UnitaryBorelDatum.S_star (u : UnitaryBorelDatum S) : Sᴴ = S := by
-  refine Matrix.ext fun i j => ?_
-  rw [conjTranspose_apply, u.hS, u.hS]
-  have : (i = u.τ j) ↔ (j = u.τ i) := ⟨fun h => by rw [h, u.ττ], fun h => by rw [h, u.ττ]⟩
-  by_cases h : j = u.τ i
-  · rw [if_pos h, if_pos (this.2 h), star_one]
-  · rw [if_neg h, if_neg (fun e => h (this.1 e)), star_zero]
 theorem inv_eq (hS : S * S = 1) (g : UnitaryLift.UG S) : mat g⁻¹ = S * (mat g)ᴴ * S := by
   have h : mat g * S * (mat g)ᴴ = S := g.2
   have e : mat g * (S * (mat g)ᴴ * S) = 1 := by
@@ -527,8 +520,6 @@ theorem Fg_lo (hf : Hf h) (tw : WeightInvolutionCompatible τ wt) {u : GL ι A} 
   simp
 theorem twistedAdjoint_map (f : A →+* B) (hf : ∀ x, f (star x) = star (f x)) (X : Matrix ι ι A) :
     (dl τ X).map f = dl τ (X.map f) := by ext; simp [dl, hf]
-theorem sz_map (f : A →+* B) (X : Matrix ι ι A) : (sz wt X).map f = sz wt (X.map f) := by
-  ext a b; simp only [sz, map_apply, of_apply]; split_ifs <;> simp
 theorem ex_map (f : A →+* B) {h' : B} (e : f h = h') (X : Matrix ι ι A) : (ex h X).map f = ex h' (X.map f) := by
   have : ∀ Y : Matrix ι ι A, (h • Y).map f = h' • Y.map f := fun Y => by ext; simp [e]
   rw [ex, ex, Matrix.map_add _ (map_add f), Matrix.map_add _ (map_add f), this,
@@ -1365,7 +1356,6 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
 instance : IsEmpty (AutomorphicRepresentationsGL.RP E) := ⟨fun w => InfinitePlace.not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex w.1) w.2⟩
 theorem mat_mul {ι : Type} [Fintype ι] [DecidableEq ι] {S : Matrix ι ι (AdeleRingProduct E)} (x y : UnitaryLift.UG S) : mat (x * y) = mat x * mat y := rfl
 theorem mat_one {ι : Type} [Fintype ι] [DecidableEq ι] {S : Matrix ι ι (AdeleRingProduct E)} : mat (1 : UnitaryLift.UG S) = 1 := rfl
-abbrev AdelicSplitFormMatrix (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) : Matrix (EvenUnitaryIndex n) (EvenUnitaryIndex n) (AdeleRingProduct E) := EvenFormMatrix n (AdeleRingProduct E)
 theorem inv_block {g : AdelicUnitaryNN E n} {A B D} (h : mat g = fromBlocks A B 0 D) :
     mat g⁻¹ = fromBlocks Dᴴ Bᴴ 0 Aᴴ := by
   rw [inv_eq SH_mul_self, h]
@@ -1544,7 +1534,6 @@ def AdelicSiegelParabolic (E : Type) [Field E] [NumberField E] [IsCMField E] (n 
   inv_mem' := fun {a} ha => by
     show (mat a⁻¹).toBlocks₂₁ = 0
     rw [inv_block (block_eq ha)]; rfl
-theorem mem_adelicSiegelParabolic_iff {g : AdelicUnitaryNN E n} : g ∈ AdelicSiegelParabolic E n ↔ (mat g).toBlocks₂₁ = 0 := Iff.rfl
 theorem isClosed_adelicSiegelParabolic : IsClosed (AdelicSiegelParabolic E n : Set (AdelicUnitaryNN E n)) := by
   have : Continuous fun g : AdelicUnitaryNN E n => (mat g).toBlocks₂₁ :=
     continuous_matrix fun i j => (mat_cont.matrix_elem _ _)

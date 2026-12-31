@@ -102,7 +102,6 @@ variable {k : Fld} [NumberField k]
 def MemLocalCongruenceSubgroup (u : AutomorphicTensorProduct.Pl k) (r : ℕ) (h : GL (Fin 2) (AdelicSymplecticBasics.Fv k u)) : Prop :=
   ‖h.val 0 0‖ = 1 ∧ ‖h.val 0 1‖ ≤ SymplecticTransfer.qv u ^ (-(r : ℤ)) ∧ ‖h.val 1 0‖ ≤ SymplecticTransfer.qv u ^ (-(r : ℤ)) ∧
     ‖h.val 1 1 - 1‖ ≤ SymplecticTransfer.qv u ^ (-(r : ℤ))
-theorem ev_alg (u : AutomorphicTensorProduct.Pl k) (q : k) : ev u (algebraMap k (FiniteAdeles₄ k) q) = AdelicSymplecticBasics.toV u q := rfl
 theorem inCongruenceSubgroup_iff_local {S : Finset (AutomorphicTensorProduct.Pl k)} {r : ℕ} (g : UnitaryConverseTheorem.GLFiniteAdeles k 2) :
     InCongruenceSubgroup S r g ↔ ∀ u ∈ S, MemLocalCongruenceSubgroup u r (Matrix.GeneralLinearGroup.map (ev u) g) := by
   unfold InCongruenceSubgroup MemLocalCongruenceSubgroup
@@ -220,8 +219,6 @@ theorem phi_eq (D : Dat k) {ξ} (hξ : ξ ∈ UnitaryConverseTheorem.Pif (Whitta
 theorem automorphicExtension_eq_whittakerSeries (D : Dat k) {ξ} (hξ : ξ ∈ UnitaryConverseTheorem.Pif (WhittakerSpan D.φ)) {r : ℕ} (hr : 1 ≤ r) (hL : LowAt D r ξ)
     (g : G2 k) (hg : InCongruenceSubgroup D.S r g.2) : Phi D r ξ g = U D ξ g := by
   rw [phi_eq D hξ hr hL 1 g (by simpa using hg), map_one, inv_one, one_mul]
-theorem inCongruenceSubgroup_rational_inv_mul_iff (S : Finset (AutomorphicTensorProduct.Pl k)) (r : ℕ) (γ : GL (Fin 2) k) (g : G2 k) :
-    InCongruenceSubgroup S r ((rationalToAdelicGL₄ k (Fin 2) γ)⁻¹ * g).2 ↔ InCongruenceSubgroup S r ((rationalToAdelicGL₄ k (Fin 2) γ)⁻¹.2 * g.2) := Iff.rfl
 theorem phi_rat (D : Dat k) {ξ} (hξ : ξ ∈ UnitaryConverseTheorem.Pif (WhittakerSpan D.φ)) {r : ℕ} (hr : 1 ≤ r) (hL : LowAt D r ξ)
     (hW : WAt D.S r) (η : GL (Fin 2) k) (g : G2 k) : Phi D r ξ (rationalToAdelicGL₄ k (Fin 2) η * g) = Phi D r ξ g := by
   obtain ⟨γ, hγ⟩ := hW g.2

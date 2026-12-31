@@ -1019,13 +1019,6 @@ theorem frames_of {S0 : Finset (Pl F)} (hcore : StCore F n) (hcl : StClasses F S
       exact (Quotient.sound (s := lagrangianSetoid F n) (a := ⟨γ, hγ⟩) (b := g L) hL).symm
   · simp only [hX X rfl]; rfl
 
-theorem framesExist_of
-    (hcore : ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (n : ℕ), StCore F n)
-    (hcl : ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) (n : ℕ),
-      StClasses F S0 n)
-    (hfr : ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (n : ℕ), StFrame F n) :
-    FramesExist :=
-  fun F _ _ _ S0 n _ => frames_of (hcore F n) (hcl F S0 n) (hfr F n)
 end Fr
 end AdelicSymplecticBasics
 end
@@ -1055,16 +1048,6 @@ theorem transverse_of_cell {K : Type} [Field K] (f : F →+* K) {g : Mat n F} {a
   rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, h0, map_zero, det_neg, det_transpose] at e2
   exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero))
     (Matrix.isUnits_det_units a⁻¹).ne_zero e2.symm
-theorem transverse_iff {g : Mat n F} (hg : g ∈ Sp n F) : g.toBlocks₂₁.det ≠ 0 ↔
-    ∃ (a : GL (Fin n) F) (b β : Matrix (Fin n) (Fin n) F), b.IsSymm ∧ β.IsSymm ∧
-      g = siegelLeviBlockMatrix a * siegelUnipotentMatrix b * symplecticWeylMatrix n F * siegelUnipotentMatrix β := by
-  refine ⟨fun hc => ?_, fun ⟨a, b, β, _, _, e⟩ => transverse_of_cell (RingHom.id F) (by simpa using e)⟩
-  have hβ := betaOf_symm hg hc
-  have r : Rel (negTransposeLowerLeft g hc) (symplecticWeylMatrix n F * siegelUnipotentMatrix (betaOf g)) g := toRows_weyl_mul_siegelUnipotent hc
-  obtain ⟨b, hb, e⟩ := exists_eq_siegelUnipotent_mul_of_lowerRows_eq hg (mul_mem (mM_mem_symplectic (negTransposeLowerLeft g hc)⁻¹) (mul_mem wM_mem_Sp (nM_mem_symplectic_of_isSymm hβ)))
-    (by rw [lowerRows_siegelLeviMatrix_mul]; exact r.symm)
-  refine ⟨_, _, _, ?_, hβ, by rw [← nM_mul_mM_eq_mM_mul_nM, Matrix.mul_assoc, Matrix.mul_assoc]; exact e⟩
-  simp [IsSymm, transpose_mul, hb.eq, Matrix.mul_assoc]
 theorem Weil.gauss {ψ : Psi F S0} {C : Cover F n} {γ0 : ℂ} (ω : Weil ψ C γ0)
     {β : Matrix (Fin n) (Fin n) F} (hβ : β.IsSymm) (r' : Fin n → F) {N : 𝓞 F} (hN : PrimeTo S0 N)
     (y : Fin n → F) : ω.ev (ω.act (C.wt * C.nt β) (ω.ind r' N)) y = γ0 * gaussFourierIntegral ψ β r' N y := by
@@ -1121,116 +1104,6 @@ theorem section4BlindSecond_of_first (h : PoincareCellProperties) : PoincareCell
   exact ⟨κ0, M, fun κ hκ F _ _ _ S0 hd hS 𝓕 hL 𝒟 => h κ hκ F S0 hd hS 𝓕 hL (𝒟.toData' hn)⟩
 theorem section4BlindSecond_of_section4Blind (h : PoincareSeriesProperties) : PoincareCellPropertiesVariant :=
   section4BlindSecond_of_first (cellReindexing_variant_of_base h)
-end AdelicSymplecticBasics
-end
-end
-section
-open NumberField IsDedekindDomain Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace AdelicSymplecticBasics
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-
-theorem superdiagSum_inv {ν : GL (Fin n) F} (h : UpperUni ν.val) (i j : Fin n) (hij : (j : ℕ) = i + 1) :
-    (ν⁻¹).val i j = -ν.val i j := by
-  have hne : i ≠ j := by rintro rfl; omega
-  have e : ((ν⁻¹).val * ν.val) i j = 0 := by simp [one_apply_ne hne]
-  rw [mul_apply, Finset.sum_eq_add_of_mem i j (by simp) (by simp) hne fun k _ hk => ?_, h.inv.1, h.1]
-    at e
-  · linear_combination e
-  rcases lt_or_gt_of_ne hk.1 with l | l
-  · rw [h.inv.2 i k l, zero_mul]
-  · rw [h.2 k j (by have := hk.2; rw [Ne, Fin.ext_iff] at this; rw [Fin.lt_def] at l
-                    rw [Fin.lt_def]; omega), mul_zero]
-theorem dual_whittaker_functional_equivariant (χ : F → ℂ) {V : Type} [AddCommGroup V] [Module ℂ V]
-    (rep : GL (Fin n) F →* Module.End ℂ V) (Λ : V →ₗ[ℂ] ℂ)
-    (whit : ∀ (ν : GL (Fin n) F) ξ, UpperUni ν.val → Λ (rep ν ξ) = χ (superdiagSum ν.val) * Λ ξ)
-    (J d ν ν' : GL (Fin n) F) (hJ : ∀ i j, J.val i j = if j = i.rev then 1 else 0)
-    (hd : d.val = diagonal fun i : Fin n => (-1) ^ ((i : ℕ) + 1)) (hν : UpperUni ν.val)
-    (hν' : ν'.val = J.val * (ν⁻¹).valᵀ * J.val) (ξ : V) :
-    Λ (rep d (rep ν' ξ)) = χ (superdiagSum ν.val) * Λ (rep d ξ) := by
-  have hdd : d⁻¹ = d := by
-    refine inv_eq_of_mul_eq_one_left (Units.ext ?_)
-    rw [Units.val_mul, hd, diagonal_mul_diagonal, Units.val_one, ← diagonal_one]
-    congr 1; funext i; rw [← mul_pow]; simp
-  have hent : ∀ i j, (d * ν' * d⁻¹).val i j =
-      (-1) ^ ((i : ℕ) + 1) * (ν⁻¹).val j.rev i.rev * (-1) ^ ((j : ℕ) + 1) := by
-    intro i j
-    rw [hdd, Units.val_mul, Units.val_mul, hd, mul_diagonal, diagonal_mul, hν']
-    simp only [mul_apply, hJ, transpose_apply, ite_mul, one_mul, zero_mul, mul_ite, mul_one,
-      mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-    rw [Finset.sum_eq_single j.rev (fun k _ hk => if_neg fun e => hk (by rw [e, Fin.rev_rev]))
-      (by simp), if_pos (Fin.rev_rev j).symm]
-  have hU : UpperUni (d * ν' * d⁻¹).val := by
-    refine ⟨fun i => ?_, fun i j h => ?_⟩
-    · rw [hent, hν.inv.1, mul_one, ← mul_pow]; simp
-    · rw [hent, hν.inv.2 _ _ (Fin.rev_lt_rev.2 h)]; simp
-  have hs : superdiagSum (d * ν' * d⁻¹).val = superdiagSum ν.val := by
-    rw [superdiagSum, superdiagSum, Finset.sum_comm, ← Equiv.sum_comp Fin.revPerm]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← Equiv.sum_comp Fin.revPerm]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    have hi := i.2
-    have hj := j.2
-    simp only [Fin.revPerm_apply]
-    by_cases h : (j : ℕ) = i + 1
-    · have h' : (i.rev : ℕ) = j.rev + 1 := by simp only [Fin.val_rev]; omega
-      rw [if_pos h, if_pos h', hent, Fin.rev_rev, Fin.rev_rev, superdiagSum_inv hν i j h, h', pow_succ _ (_ + 1)]
-      have : ((-1 : F) ^ ((j.rev : ℕ) + 1)) * (-1) ^ ((j.rev : ℕ) + 1) = 1 := by rw [← mul_pow]; simp
-      linear_combination ν.val i j * this
-    · rw [if_neg h, if_neg (by simp only [Fin.val_rev]; omega)]
-  rw [← hs, ← whit _ _ hU, ← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul,
-    inv_mul_cancel_right]
-
-theorem coeff_eq_mellin_kernel_of_abs_convergent {Rep : (Fin n → F) → Set (GL (Fin n) F)} {wre : InfinitePlace F → Mat n ℝ → ℂ}
-    {wS : (v : S0) → Mat n (Fv F v) → ℂ} {ς : ℝ} (P : ℝ → ℂ) (cP : Continuous P)
-    (hP : ∃ C m : ℝ, ∀ τ, ‖P τ‖ ≤ C * (1 + |τ|) ^ m) (W : GL (Fin n) F → ℂ) (r : Fin n → F)
-    (g : SAdicSymplecticGroup F S0 n) {u : ℝ} (hu : 0 < u)
-    (hs : Summable fun a : Rep r =>
-      ‖wR wre wS (siegelLeviBlockMatrix a.1) g‖ * finiteAbsAway S0 a.1.val.det ^ (ς + 1 + n / 2) * ‖W a‖) :
-    representativeCoefficient Rep wre wS 1 (fun τ a => P τ * W a) 1 1 ς 1 r g u =
-      leviWhittakerSum Rep wre wS (fun x => (2 * Real.pi : ℂ)⁻¹ * ∫ τ : ℝ,
-        Complex.exp ((ς + τ * Complex.I) ^ 2) * (x : ℂ) ^ (ς + τ * Complex.I : ℂ) * P τ) W r 1 g u := by
-  obtain ⟨c, m, hP⟩ := hP
-  have : Countable F := (Module.finBasis ℚ F).equivFun.injective.countable
-  have : Countable (Matrix (Fin n) (Fin n) F) := inferInstanceAs (Countable (Fin n → Fin n → F))
-  have : Countable (GL (Fin n) F) := Units.val_injective.countable
-  have h1 : absR S0 ((1 : ℕ) : F) = 1 := by simp [absR, finitePlaceNormalisedAbs]
-  have h2 : scalarLeviMatrix n F 1 = 1 := by simp [scalarLeviMatrix]
-  set K : GL (Fin n) F → ℂ := fun a =>
-    wR wre wS (siegelLeviBlockMatrix a) g * (finiteAbsAway S0 a.val.det ^ (1 + n / 2 : ℝ) : ℝ) * W a with hK
-  set G : GL (Fin n) F → ℝ → ℂ := fun a τ => K a * (Complex.exp ((ς + τ * Complex.I) ^ 2) *
-    ((u * finiteAbsAway S0 a.val.det : ℝ) : ℂ) ^ (ς + τ * Complex.I : ℂ) * P τ) with hG
-  have hi : ∀ a, Integrable (G a) := fun a =>
-    (weight_int ς _ (mul_pos hu (finiteAbsAway_det_pos a)) cP hP).const_mul _
-  have hn : ∀ a τ, ‖G a τ‖ = ‖wR wre wS (siegelLeviBlockMatrix a) g‖ * finiteAbsAway S0 a.val.det ^ (ς + 1 + n / 2) * ‖W a‖ *
-      ‖Complex.exp ((ς + τ * Complex.I) ^ 2) * (u : ℂ) ^ (ς + τ * Complex.I : ℂ) * P τ‖ := by
-    intro a τ
-    have hp := finiteAbsAway_det_pos (S0 := S0) a
-    simp only [hG, hK, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos (mul_pos hu hp),
-      Complex.norm_cpow_eq_rpow_re_of_pos hu, Complex.norm_real,
-      Real.norm_of_nonneg (Real.rpow_nonneg hp.le _), Real.mul_rpow hu.le hp.le, add_assoc ς,
-      Real.rpow_add hp ς]
-    simp; ring
-  have key := integral_tsum_of_summable_integral_norm (F := fun a : Rep r => G a) (fun a => hi a)
-    (by simp only [hn, integral_const_mul]; exact hs.mul_right _)
-  have e : ∀ τ : ℝ, Complex.exp ((((1 : ℤ) : ℂ) * ς + τ * Complex.I) ^ 2) *
-      ((u * (absR S0 ((1 : ℕ) : F) ^ n)⁻¹ : ℝ) : ℂ) ^ (((1 : ℤ) : ℂ) * ς + τ * Complex.I : ℂ) *
-      (1 : ℝ → ℂ) τ * ∑' a : Rep r, term wre wS 1 (fun τ a => P τ * W a) 1 ς 1 g τ a =
-      ∑' a : Rep r, G a τ := by
-    intro τ
-    rw [← tsum_mul_left]
-    refine tsum_congr fun a => ?_
-    have hp := finiteAbsAway_det_pos (S0 := S0) a.1
-    have hp' : (finiteAbsAway S0 a.1.val.det : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
-    simp only [term_eq, h1, h2, hG, hK, Int.cast_one, one_mul, mul_one, one_pow, inv_one, Pi.one_apply,
-      Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg hu.le hp.le, Complex.ofReal_cpow hp.le]
-    rw [add_assoc (ς + τ * Complex.I : ℂ), Complex.cpow_add _ _ hp']
-    push_cast; ring
-  rw [representativeCoefficient, funext e, ← key, ← tsum_mul_left, leviWhittakerSum]
-  refine tsum_congr fun a => ?_
-  simp only [hG, hK, integral_const_mul, siegelLeviMatrix_one, Matrix.mul_one]
-  ring
 end AdelicSymplecticBasics
 end
 end
@@ -1881,15 +1754,8 @@ end
 end
 section
 namespace FunFinal
-theorem section4 : CellEstimates.CellEstimateTheorem := CellEstimates.section4
-theorem poincareSeriesProperties_adelic : AdelicSymplecticBasics.PoincareSeriesProperties := AdelicSymplecticBasics.poincareSeriesProperties_holds
-theorem section4Cells : AdelicSymplecticBasics.PoincareCellProperties := AdelicSymplecticBasics.cellReindexing_variant_of_base AdelicSymplecticBasics.poincareSeriesProperties_holds
 theorem section4Poincare : AdelicSymplecticBasics.PoincareCellPropertiesVariant := AdelicSymplecticBasics.section4BlindSecond_of_section4Blind AdelicSymplecticBasics.poincareSeriesProperties_holds
 theorem framesExist : AdelicSymplecticBasics.FramesExist := AdelicSymplecticBasics.framesExist
-theorem whittakerCoeffTranslation_holds : AdelicSymplecticBasics.WhittakerCoeffTranslation := AdelicSymplecticBasics.whittakerCoeffTranslation_holds₂
-theorem lemma43 : CellEstimates.StLemma43 := CellEstimates.lemma43
-theorem lemma56 : CellEstimates.BasicIdentityTermBound := CellEstimates.lemma56
-theorem lemma56Bounds : CellEstimates.BasicIdentityDerivedBounds := CellEstimates.lemma56Bounds
 end FunFinal
 end
 section

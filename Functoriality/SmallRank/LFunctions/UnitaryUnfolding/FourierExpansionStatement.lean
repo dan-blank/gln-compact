@@ -56,14 +56,6 @@ def StMeasH (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) : Prop 
     (IntegrableOn G DN μ → ∫ h in DN, G h ∂μ = c * ∫ k, ∫ a in DNn, ∫ e in FU,
         G (e.1 * mA a * k.1) * (adL a ^ (-(n : ℝ)) : ℝ) ∂νU ∂μL ∂κ))
 def TMeasH : Prop := ForallCMFieldAndRank fun E _ _ _ n => SiegelHeightProperties E n → StMeasH E n
-def StMeasN (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) : Prop :=
-  ∀ (ν : Measure (OddUnitaryBorelRadical n (AdeleRingProduct E))) F, IsQ (ΓG E n) (OddUnitaryBorelRadical n (AdeleRingProduct E)) ν F →
-  ∀ (νU : Measure (SiegelUnipotentRadical n (AdeleRingProduct E))) FU, IsQ (ΓH E n) (SiegelUnipotentRadical n (AdeleRingProduct E)) νU FU →
-  ∀ FX, IsAddFundamentalDomain (rationalVectorLattice E n) FX (RankinSelbergTheory.μV E (Fin n)) → RankinSelbergTheory.μV E (Fin n) FX = 1 →
-  ∀ h : AdelicOddUnitary E n → ℂ, Continuous h → (∀ γ ∈ ΓG E n ⊓ OddUnitaryBorelRadical n (AdeleRingProduct E), ∀ g, h (γ * g) = h g) →
-    ∫ u in F, h u.1 ∂ν = ∫ v in LocalHarmonicAnalysis.StrongMultiplicityOne₂.ColumnRadicalFundamentalDomain n E 1, ∫ t in FX, ∫ e in FU,
-      h (emb e.1 * uX t * mG (jG v.1.1)) ∂νU ∂(RankinSelbergTheory.μV E (Fin n)) ∂(LocalHarmonicAnalysis.StrongMultiplicityOne₂.νV n E 1)
-def TMeasN : Prop := ForallCMFieldAndRank fun E _ _ _ n => StMeasN E n
 end UnitaryWhittaker.UnitaryUnfolding
 end
 end

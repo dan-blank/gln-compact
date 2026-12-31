@@ -70,13 +70,6 @@ def PoissonEstimate₂ : Prop := DegreeInvariance → ∀ (h2 : DegreeSupermodul
   ‖(∑' η : ↥(RationalUnipotentRadical E (N := N) I' ⊓ RationalLevi E I), t.fn ((thJ (n * m))⁻¹ * AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ (δ * η.1) * sc2 E k * (n * m))) -
     c₁ * ∫ u : AdelicRelativeUnipotent E N I I', t.fn ((thJ (n * m))⁻¹ * AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ δ * u.1 * sc2 E k * (n * m)) ∂ν‖ ≤
     Cr * Real.exp (C * (S + R)) * B ^ (Fintype.card (AutomorphicRepresentationsGL.CP E) + 1) * Real.exp (-(r : ℝ) * κ * g)
-open Classical in
-def ExponentialTwistedCount : Prop := DegreeInvariance → ∀ (h2 : DegreeSupermodularNorthcott), DegreeDuality → MahlerCompactness → ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (N : ℕ)
-  [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)] (I' : Finset ℕ) (μ' : Measure (AdelicLeviType E N I')) (α' : AdelicLeviType E N I' → ℝ), IsThetaStableBreakSet N I' →
-  μ'.IsHaarMeasure → FdW ((RationalLeviTwoPowerGroup E (N := N) I').subgroupOf (AdelicLevi₂ E I')) α' → ∃ C : ℝ, ∀ R S : ℝ, 1 ≤ R → 1 ≤ S →
-  ∫⁻ m : AdelicLeviType E N I', ENNReal.ofReal (α' m) * (if ∀ j, j ≤ N → pol h2 (m : AdelicGeneralLinear E N) j ≤ S then
-      ∑' p : ↥(RationalLevi E (N := N) I') × ℤ, (if BiinvariantBall R ((thJ (m : AdelicGeneralLinear E N))⁻¹ * AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ p.1.1 * sc2 E p.2 * (m : AdelicGeneralLinear E N)) then 1 else 0) else 0) ∂μ'
-    ≤ ENNReal.ofReal (Real.exp (C * (R + S)))
 end cm
 end C
 end TwistedTraceFormula

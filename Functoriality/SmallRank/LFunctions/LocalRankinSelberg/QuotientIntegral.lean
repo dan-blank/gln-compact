@@ -259,8 +259,6 @@ theorem La.ev (h : La v e) (z : e ≠ 0) : ∀ᶠ s in lR, e s ≠ 0 := by
   by_contra c; exact z (h.zero (by simpa using c))
 theorem quot_uniq (h : Quot v P Ψ e) (h' : Quot v P Ψ e') : e = e' :=
   (quot_iff.1 h).1.ext (quot_iff.1 h').1 (((quot_iff.1 h).2.and (quot_iff.1 h').2).mono fun _ a => a.1.trans a.2.symm)
-theorem quot_congr {Ψ'} (h : Quot v P Ψ e) (a : ∀ᶠ s in lR, Ψ' s = Ψ s) : Quot v P Ψ' e :=
-  quot_iff.2 ⟨(quot_iff.1 h).1, ((quot_iff.1 h).2.and a).mono fun _ b => by rw [b.1, b.2]⟩
 theorem exists_lFactor_generator {𝓘 : Set (ℂ → ℂ)} {Q : ℂ[X]} (Q0 : Q ≠ 0) (h1 : ∀ Ψ ∈ 𝓘, ∃ e, Quot v Q Ψ e)
     (h2 : ∃ Ψ ∈ 𝓘, ∃ a ≠ 0, ∀ᶠ s in lR, Ψ s = a)
     (h3 : ∀ Ψ ∈ 𝓘, ∃ Ψ' ∈ Submodule.span ℂ 𝓘, ∀ᶠ s in lR, Ψ' s = Xs v s * Ψ s) : ∃ P, GeneratesLFactorIdeal v 𝓘 P := by
@@ -1463,7 +1461,6 @@ theorem transpose_shiftedInclusion_mul_mul_eq_zero (h : o + j ≤ o' ∨ o' + k 
   rw [← Matrix.mul_assoc, transpose_shiftedInclusion_mul_eq_zero h, Matrix.zero_mul]
 theorem QQc (h : o' + j ≤ k) : ShiftedInclusionMatrix A n o k * ShiftedInclusionMatrix A k o' j = ShiftedInclusionMatrix A n (o + o') j := Matrix.ext fun a b => by
   rw [mul_Q h]; simp [ShiftedInclusionMatrix, add_assoc]
-theorem Q_self : ShiftedInclusionMatrix A n 0 n = 1 := Matrix.ext fun a b => by simp [ShiftedInclusionMatrix, one_apply, Fin.ext_iff]
 def bm (n o o' : ℕ) (X : Matrix (Fin j) (Fin k) A) : Matrix (Fin n) (Fin n) A := ShiftedInclusionMatrix A n o j * (X * (ShiftedInclusionMatrix A n o' k)ᵀ)
 theorem placedBlock_apply (X : Matrix (Fin j) (Fin k) A) (a b : Fin n) : bm n o o' X a b =
     if h : (o ≤ a.val ∧ a.val - o < j) ∧ o' ≤ b.val ∧ b.val - o' < k then X ⟨a - o, h.1.2⟩ ⟨b - o', h.2.2⟩ else 0 := by

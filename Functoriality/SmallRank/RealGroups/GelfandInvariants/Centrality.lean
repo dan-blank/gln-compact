@@ -82,7 +82,6 @@ def DerivedRepLinear : ComplexSquareMatrix₂ (Fin N) →ₗ[ℝ] RR (SmoothVect
     obtain ⟨D', B, h1, h2, h3⟩ := jet v.2
     show (SymmetricComplexGL N).DL π ⟨r • X, _⟩ v.1 = r • (SymmetricComplexGL N).DL π ⟨X, _⟩ v.1
     rw [h2, h2]; exact map_smul D' r X)
-theorem Fd_coe (Z) (v : SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π) : (DerivedRepLinear π Z v).1 = DLp π Z v.1 := rfl
 theorem Fd_U (g : GC N) (Z : ComplexSquareMatrix₂ (Fin N)) : DerivedRepLinear π Z * smoothVectorAction (SymmetricComplexGL N) π g =
     smoothVectorAction (SymmetricComplexGL N) π g * DerivedRepLinear π (((g⁻¹ : GC N) : ComplexSquareMatrix₂ (Fin N)) * Z * (g : ComplexSquareMatrix₂ (Fin N))) :=
   LinearMap.ext fun v => Subtype.ext (DL_rho_eq_rho_DL_Ad v.2 _ g)

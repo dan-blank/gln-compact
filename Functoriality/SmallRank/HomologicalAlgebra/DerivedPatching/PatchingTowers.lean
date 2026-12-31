@@ -61,9 +61,6 @@ structure TaylorWilesTowerLevel (R R₀ : CompleteNoetherianLocalAlgebra E) (J :
   gal : ∀ k, ∃ 𝔧 : Ideal RN.R, Finite (RN.R ⧸ 𝔧) ∧ (J k).map p ≤ 𝔧.map (constPowerSeriesAlgHom RN h₀) ∧
     ∀ j, ((𝔧.comap κ ^ δ : Ideal T) : Set T) ⊆ (C k).Ann 𝔪 (maximalIdealExtension₂ E T ^ N) j
 attribute [instance] TaylorWilesTowerLevel.cr TaylorWilesTowerLevel.alg TaylorWilesTowerLevel.mx
-def TaylorWilesTowerLevel.Ann {R R₀ : CompleteNoetherianLocalAlgebra E} {J q h₀ δ N W c} (L : TaylorWilesTowerLevel R R₀ J q h₀ δ N W c) (j r : ℕ) : Set L.T :=
-  (L.C true).Ann L.𝔪 (Ideal.span (Set.range fun i => L.s (gn E q N i) - 1) ⊔ maximalIdealExtension₂ E L.T ^ r) j
-
 namespace C
 def DerivedPatchingTheorem : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (P R R₀ : CompleteNoetherianLocalAlgebra E) (J : Bool → Ideal R.R)
   (h n δ e d₀ a : ℕ) [IsLocalRing (PS E h)] (σ : PS E h →ₐ[OE E] P.R) (dg : Fin n → ℕ) (W : Type)
@@ -74,15 +71,6 @@ def DerivedPatchingTheorem : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (P 
   (∀ f j r, ∀ᶠ N in atTop, ∀ hr : maximalIdeal (PS E h) ^ N ≤ aN E h r,
     f ∈ Ann (Ideal.Quotient.factor hr) dg ((L N).d true) (L N).ρ j ↔ f ∈ 𝔞 j r) →
   OccursInAmplitude 𝔞 (fun w => z₀ (t w)) a d₀ → (∀ N, z.comp (L N).π ∈ V R (J true)) → ∃ j, EigensystemOccurs₂ 𝔞 (fun w => z (t w)) j
-def TowerPatchingStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (R R₀ : CompleteNoetherianLocalAlgebra E) (J : Bool → Ideal R.R)
-  (q h₀ δ e d₀ a m : ℕ) (W : Type) (c : ℕ → ℕ) (t : W → R₀.R) (𝔞 : ℕ → ℕ → Set (MvPolynomial W (OE E)))
-  (L : ∀ N, TaylorWilesTowerLevel R R₀ J q h₀ δ N W c) (z₀ z : Pt R₀),
-  FiniteDimensional ℚ_[l] E → e + d₀ ≤ q + h₀ → IharaAvoidance R J e → IsTopologicallyGeneratedBy R₀ (Set.range t) → (∀ j, m < j → c j = 1) →
-  (∀ w, ∀ᶠ N in atTop, (L N).a ((L N).κ ((L N).η w)) = t w) →
-  (∀ f j r, ∀ᶠ N in atTop, MvPolynomial.aeval (L N).η f ∈ (L N).Ann j r ↔ f ∈ 𝔞 j r) →
-  OccursInAmplitude 𝔞 (fun w => z₀ (t w)) a d₀ →
-  (∀ N, ∀ f ∈ J true, z ((L N).a (MvPowerSeries.constantCoeff (R := (L N).RN.R) ((L N).p f))) = 0) →
-  ∃ j, EigensystemOccurs₂ 𝔞 (fun w => z (t w)) j
 def IharaCompletedTensor : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (ι : Type) [Fintype ι] (Rv : ι → CompleteNoetherianLocalAlgebra E)
   (g : ℕ) R f x (I : Bool → ∀ v, Ideal (Rv v).R) (e : ι → ℕ), FiniteDimensional ℚ_[l] E → IsCop Rv g R f x →
   (∀ k v, quotientKrullDim (Rv v) (I k v ⊔ lam _) ≤ e v) → (∀ v, IsGeometricallyIrreducibleSet _ (V _ (I false v))) →

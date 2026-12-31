@@ -9,10 +9,6 @@ open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmon
 open UnitaryLift (mat OddFormMatrix unitaryUnipotentRadical GG OddUnitaryIndex)
 variable {n : ℕ} {F : Type} [Field F] [NumberField F] {v : Pl F} [StarRing (Fv F v)] [NormedStarGroup (Fv F v)]
   {μ ν : Fin n → ℤ}
-def IwahoriHeckeInjective : Prop := ∀ (F : Type) [Field F] [NumberField F] (v : Pl F) [StarRing (Fv F v)] [NormedStarGroup (Fv F v)]
-  (n : ℕ) (V : Type) [AddCommGroup V] [Module ℂ V] (π : Representation ℂ (OddUnitaryAtPlace n v) V) (hs : Smooth π),
-  (∃ b : Fv F v, ‖b‖ ≤ 1 ∧ ‖star b - b‖ = 1) →
-  ∀ (μ : Fin n → ℤ), ∀ y ∈ fx π (UnitaryIwahori n v), ej hs I_cpt (π (tU μ) y) = 0 → y = 0
 theorem conj_I (hν : D ν) {w : OddUnitaryAtPlace n v} (hI : w ∈ UnitaryIwahori n v) (hr : w ∈ unitaryUnipotentRadical (OddFormMatrix n (Fv F v)) (fun i => -pp i)) :
     (tU ν)⁻¹ * w * tU ν ∈ UnitaryIwahori n v := by
   have R := mem_unipotentRadicalGL.1 (Subgroup.mem_subgroupOf.1 hr)

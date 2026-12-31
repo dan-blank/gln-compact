@@ -65,8 +65,6 @@ theorem sums_three (x y z : ℂ) :
   abel
 theorem card_tens (s t : Multiset ℂ) : Multiset.card (AutomorphicTensorProduct.tens s t) = Multiset.card s * Multiset.card t := by
   simp [AutomorphicTensorProduct.tens, Multiset.card_bind, Multiset.map_const', Multiset.sum_replicate]
-theorem card_sums (s t : Multiset ℂ) : Multiset.card (sums s t) = Multiset.card s * Multiset.card t := by
-  simp [sums, Multiset.card_bind, Multiset.map_const', Multiset.sum_replicate]
 theorem tens_self_eq_symmetricSquareProducts_add {a : Multiset ℂ} (hc : Multiset.card a = 3) (h0 : ∀ x ∈ a, x ≠ 0) :
     AutomorphicTensorProduct.tens a a = sym2 a + a.map fun w => a.prod * w⁻¹ := by
   obtain ⟨x, y, z, rfl⟩ := Multiset.card_eq_three.1 hc

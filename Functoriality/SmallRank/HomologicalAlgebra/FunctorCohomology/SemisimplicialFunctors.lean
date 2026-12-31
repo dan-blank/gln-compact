@@ -24,7 +24,6 @@ abbrev post (Φ : Type v ⥤ AddCommGrpCat.{1}) : (C ⥤ Type v) ⥤ Fab C :=
   (Functor.whiskeringRight _ _ _).obj Φ
 abbrev Φ₀ : Type ⥤ AddCommGrpCat.{1} := CategoryTheory.uliftFunctor.{1} ⋙ AddCommGrpCat.free
 abbrev Z1 : (C ⥤ Type 1) ⥤ Fab C := post AddCommGrpCat.free
-theorem ZF_obj_eq_Z1_obj_ulift (h : C ⥤ Type) : FreeAbelianFunctor.obj h = Z1.obj (h ⋙ CategoryTheory.uliftFunctor.{1}) := rfl
 namespace ContractibleSemisimplicialFunctor
 variable (S : ContractibleSemisimplicialFunctor.{v} C) (Φ : Type v ⥤ AddCommGrpCat.{1})
 def d (a : ℕ) : (post Φ).obj (S.X (a + 1)) ⟶ (post Φ).obj (S.X a) :=
@@ -135,8 +134,6 @@ def nv {h₀ h : C ⥤ Type v} (u : h₀ ⟶ h) (hu : ∀ c, Surjective (u.app c
           Fin.snoc_last, y.2 0]
       · rw [Fin.snoc_castSucc, Fin.castSucc_succAbove_castSucc, Fin.snoc_castSucc]; rfl
 def nerve {h₀ h : C ⥤ Type} (u : h₀ ⟶ h) (hu : ∀ c, Surjective (u.app c)) : Res C := (nv u hu).res Φ₀
-theorem nerve_Z {h₀ h : C ⥤ Type} (u : h₀ ⟶ h) (hu) : (nerve u hu).Z 0 = FreeAbelianFunctor.obj h := rfl
-theorem nerve_X {h₀ h : C ⥤ Type} (u : h₀ ⟶ h) (hu a) : (nerve u hu).X a = FreeAbelianFunctor.obj (cechNerveTuples u a) := rfl
 def cechNerveMap {h₀ h : C ⥤ Type v} {k₀ k : C' ⥤ Type v} (u : h₀ ⟶ h) (u' : k₀ ⟶ k) (G : C' ⥤ C)
     (x : k₀ ⟶ G ⋙ h₀) (t : k ⟶ G ⋙ h) (e : u' ≫ t = x ≫ G.whiskerLeft u) (a : ℕ) :
     cechNerveTuples u' a ⟶ G ⋙ cechNerveTuples u a where
@@ -262,7 +259,6 @@ def Bas.eqv (b : Bas h) (F : C ⥤ ModuleCat.{0} R) : FunctorExtGroup (Z1.obj h)
       refine ⟨FunctorExtGroup.hom.symm u, funext fun i => ?_⟩
       change ((FunctorExtGroup.hom (FunctorExtGroup.hom.symm u)).app _ _).down = _
       rw [AddEquiv.apply_symm_apply, hu]⟩
-theorem Bas.eqv_apply (b : Bas h) (x : FunctorExtGroup (Z1.obj h) F 0) (i) : b.eqv F x i = FunctorExtGroup.ev _ (b.y i) x := rfl
 end
 def Fr {I : Type 1} (o : I → C) : C ⥤ Type 1 where
   obj c := Σ i, (o i ⟶ c)
@@ -340,11 +336,6 @@ theorem barCochainFace_barCochainFace (F : C ⥤ ModuleCat.{0} R) (n) (i j : Fin
     (OrderHom.ext _ _ (funext (sA_sA e))) _ _ _ _ _ _ _
 def barCochainComplex (F : C ⥤ ModuleCat.{0} R) : Cx.{1} R :=
   Cx.alt (fun a => ∀ s : Fin (a + 1) ⥤ C, F.obj (s.obj (Fin.last a))) (barCochainFace F) (barCochainFace_barCochainFace F)
-def barToNerve {h₀ : C ⥤ Type} (u : h₀ ⟶ ptF C) (ρ : ∀ c, h₀.obj c) (a : ℕ) :
-    barChainFunctor C a ⟶ cechNerveTuples u a ⋙ CategoryTheory.uliftFunctor.{1} where
-  app _ := TypeCat.ofHom fun z => ⟨⟨fun i => h₀.map (z.2.app i) (ρ _), fun _ _ => rfl⟩⟩
-  naturality _ _ g := by
-    ext z; exact congrArg ULift.up (Subtype.ext (funext fun i => h₀.map_comp_apply _ _ _))
 def IsTot {hX : C ⥤ Type} {k' : hX.Elements ⥤ Type} {k : C ⥤ Type}
     (η : k' ⟶ CategoryOfElements.π hX ⋙ k) : Prop :=
   ∀ c : C, Bijective (β := k.obj c) fun z : Σ x : hX.obj c, k'.obj (CategoryTheory.Functor.Elements.mk (obj := c) ( x)) => η.app (CategoryTheory.Functor.Elements.mk (obj := c) ( z.1)) z.2

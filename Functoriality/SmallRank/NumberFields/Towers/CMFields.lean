@@ -305,8 +305,6 @@ lemma inertia_inf_gal_eq_of_decomposition_le (h : K ≤ K') (s : loc K P ≤ Gal
 lemma loc_eq (h : K ≤ K') (s : loc K P ≤ Gal K') : loc K' P = loc K P :=
   le_antisymm (loc_mono h) fun _ hg => ⟨hg.1, s hg⟩
 
-lemma far_symm (h : Far P P') : Far P' P := fun p hp a b => h p hp b a
-
 lemma smul_nat (s : G) (p : ℕ) : s • (p : Zb) = p := map_natCast (MulSemiringAction.toRingHom G Zb s) p
 lemma nat_mem_smul {s : G} {p : ℕ} : (p : Zb) ∈ s • P ↔ (p : Zb) ∈ P := by
   rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_nat]
@@ -833,14 +831,6 @@ theorem step_normal {d : ℕ} {K M : Fld} (h : Step d K M) : ∀ g ∈ Gal K, �
   have hinv : ξ g⁻¹ * ξ g = 1 := by rw [← hξ _ ((Gal K).inv_mem hg) _ hg, inv_mul_cancel, xi_one hξ]
   rw [← hk _ ((Gal K).mul_mem ((Gal K).mul_mem hg hxK) ((Gal K).inv_mem hg)),
     hξ _ ((Gal K).mul_mem hg hxK) _ ((Gal K).inv_mem hg), hξ _ hg _ hxK, (hk x hxK).2 hx, mul_one, mul_comm, hinv]
-
-theorem step_out {d : ℕ} {K M : Fld} (h : Step d K M) : ∃ g ∈ Gal K, g ∉ Gal M := by
-  obtain ⟨-, -, hd, -, ⟨ξ, -, hk, s, hs, e⟩, -⟩ := h
-  refine ⟨s, hs, fun hm => ?_⟩
-  have h1 := (hk s hs).2 hm
-  rw [e] at h1
-  have : Fact d.Prime := ⟨hd⟩
-  exact one_ne_zero (ofAdd_eq_one.1 h1)
 
 theorem qq_eq_of_loc_le_gal {K K' : Fld} [FiniteDimensional ℚ K] [FiniteDimensional ℚ K'] (hle : K ≤ K') {P : Ideal Zb}
     [P.IsMaximal] (h : loc K P ≤ Gal K') : GaloisComparison.qq K' P = GaloisComparison.qq K P := by

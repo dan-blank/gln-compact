@@ -36,10 +36,6 @@ theorem Inc.isUni_eq {n : UnitarySimilitudeGroupType B C} (h : IsUni ψ n) : n =
 theorem Inc.uni_w {n : UnitarySimilitudeGroupType B C} (h : IsUni ψ n) : Uni (cwG ψ n).val := by
   rw [val_splitComponentGL]; exact h.2
 
-theorem Inc.rest_one : J.rest 1 = 1 := by rw [Inc.rest, map_one, map_one, inv_one, one_mul]
-theorem Inc.rest_inv (a : UnitarySimilitudeGroupType B C) : J.rest a⁻¹ = (J.rest a)⁻¹ := by
-  rw [eq_inv_iff_mul_eq_one, ← J.rest_mul, inv_mul_cancel, J.rest_one]
-
 theorem Inc.actsTriviallyOnIgusa_of_isUnipotent (hs : SplitE E₀ w) {n : UnitarySimilitudeGroupType B C} (h : IsUni ψ n) : ActsTriviallyOnIgusa ψ E₀ n := by
   have hu := h.2
   refine ⟨fun i hi => by rw [hu i 0 (Or.inr rfl), if_neg hi], by rw [hu 0 0 (Or.inr rfl), if_pos rfl, map_one],

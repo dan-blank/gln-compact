@@ -123,19 +123,5 @@ def GeometricIrreducibilityAndFamily : Prop := (∀ (F : Type) [Field F] (Fb : T
     ∀ (k : Type) [Field k] [Algebra F k], Irreducible (Φ.map (mapRingHom (algebraMap F k)))) ∧
   ∀ (F : Type) [Field F] [CharZero F] (E E₁ : WeierstrassCurve F), E.a₁ = 0 → E.a₃ = 0 → E₁.a₁ = 0 → E₁.a₃ = 0 →
     ∃ W : WeierstrassCurve F[X], Fam W ∧ W.map (evalRingHom 2) = E ∧ W.map (evalRingHom 3) = E₁
-def TwistedCurvePlaneModel₂ : Prop := ∀ (F : Type) [Field F] [CharZero F] (Fb : Type) [Field Fb] [Algebra F Fb] [IsAlgClosure F Fb]
-  (W : WeierstrassCurve F[X]), ¬ IsSquare (-1 : F) → Fam W → (spc Fb W 2).Δ ≠ 0 → (spc Fb W 3).Δ ≠ 0 →
-  ∀ (l : Fin 2 → ℕ) (ρ : ∀ i, (Fb ≃ₐ[F] Fb) →* GL (Fin 2) (ZMod (l i))), Lev F Fb l ρ →
-  ∀ β : ∀ i, (Fin 2 → ZMod (l i)) →+ Pt (spc Fb W 2), (∀ i, IsTorsionBasis₂ _ _ (β i)) →
-  (∀ i (σ : Fb ≃ₐ[F] Fb) M, Eqv _ (β i) 1 σ M → M.det = (ρ i σ).val.det) →
-  ∃ Φ Ψ : F[X][Y], Φ.Monic ∧ Irreducible (Φ.map (mapRingHom (algebraMap F Fb))) ∧ Φ ∣ Ψ ∧
-    (∀ a b : Fb, (spc Fb W a).Δ ≠ 0 → ev2 Φ a b = 0 → ev2 (derivative Ψ) a b ≠ 0 →
-      ∀ i, ∃ α : (Fin 2 → ZMod (l i)) →+ Pt (spc Fb W a), IsTorsionBasis₂ _ _ α ∧
-        ∀ σ : Fb ≃ₐ[F] Fb, σ a = a → σ b = b → Eqv _ α 1 σ (ρ i σ).val) ∧
-    (∀ g : ∀ i, Matrix (Fin 2) (Fin 2) (ZMod (l i)), (∀ i, (g i).det = 1) → ∃ b : Fb, ev2 Φ 2 b = 0 ∧
-      ev2 (derivative Ψ) 2 b ≠ 0 ∧ ∀ σ : Fb ≃ₐ[F] Fb, (∀ i, Eqv _ (β i) (g i) σ (ρ i σ).val) → σ b = b) ∧
-    ∃ β₁ : ∀ i, (Fin 2 → ZMod (l i)) →+ Pt (spc Fb W 3), (∀ i, IsTorsionBasis₂ _ _ (β₁ i)) ∧
-      ∀ g : ∀ i, Matrix (Fin 2) (Fin 2) (ZMod (l i)), (∀ i, (g i).det = 1) → ∃ b : Fb, ev2 Φ 3 b = 0 ∧
-      ev2 (derivative Ψ) 3 b ≠ 0 ∧ ∀ σ : Fb ≃ₐ[F] Fb, (∀ i, Eqv _ (β₁ i) (g i) σ (ρ i σ).val) → σ b = b
 end T
 end MoretBaillyTheory

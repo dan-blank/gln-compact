@@ -35,11 +35,6 @@ variable {K : Type} [Field K] [NumberField K] [IsCMField K] (u₀ : Pl K)
 def eU : Ad K := mkAd (fun u => if u = u₀ then 1 else 0) (Set.finite_empty.subset fun u hu => hu (by split_ifs <;> simp))
 lemma idempotent_apply_self : eU u₀ u₀ = 1 := if_pos rfl
 lemma idempotent_apply_of_ne {u : Pl K} (h : u ≠ u₀) : eU u₀ u = 0 := if_neg h
-lemma eU_mul_self : eU u₀ * eU u₀ = eU u₀ := FiniteAdeleRing.ext _ fun u => by
-  rw [ad_mul]
-  by_cases h : u = u₀
-  · subst h; simp [idempotent_apply_self]
-  · simp [idempotent_apply_of_ne u₀ h]
 variable {u₀} in
 lemma adelic_conj_idempotent (C : AdConj K) (hu : conjPlace K u₀ = u₀) : C.c (eU u₀) = eU u₀ := FiniteAdeleRing.ext _ fun u => by
   obtain ⟨u, rfl⟩ : ∃ t, conjPlace K t = u := ⟨_, cPl_cPl u⟩

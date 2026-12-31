@@ -591,16 +591,6 @@ theorem placeSpaceHTwoVanishing_holds (Λ : Type) [CommRing Λ] (n : ℕ) [Tor �
     rw [← hc'', ← lρ_comp hR E E' h, cohomologyPullback_comp, hE', cohomologyPullback_zero]
   exact ⟨fun a b => by rw [key a, key b]⟩
 
-theorem stTopo (Λ : Type) [CommRing Λ] (n : ℕ) [Tor Λ n] (hC : PlacesCompactHausdorff) (hR : PlaceRestrictionContinuous) (hCO : InverseLimitContinuity Λ)
-    (hMV : ClosedMayerVietoris Λ) (hTA : CohomologyTautness Λ) (hH0 : ConstantCoeffHZero Λ) (h0 : CohDimTotallyDisconnected Λ) (h1 : CohDimEuclideanSubspace Λ) (h2 : CohDimFibreBound Λ) (hH1c : ConstantCoeffHOne Λ)
-    (hCov : ∀ (K : Type) [Field K] [Algebra (RatFunc ℂ) K] [Algebra ℂ K] [IsScalarTower ℂ (RatFunc ℂ) K]
-      [FiniteDimensional (RatFunc ℂ) K], StCov K)
-    (hZ : ∀ (K : Type) [Field K] [Algebra (RatFunc ℂ) K] [Algebra ℂ K] [IsScalarTower ℂ (RatFunc ℂ) K]
-      [FiniteDimensional (RatFunc ℂ) K], StOpenZ K)
-    (hK : ∀ (K : Type) [Field K] [Algebra (RatFunc ℂ) K] [Algebra ℂ K] [IsScalarTower ℂ (RatFunc ℂ) K]
-      [FiniteDimensional (RatFunc ℂ) K], StConnK K) (hH1L : PlaceSpaceHOneVanishing Λ n) : PlaceSpaceAcyclic Λ n :=
-  placeSpaceAcyclic_of Λ n hC hH0 (stConnL hC hR hK) (placeSpaceCohDimTwo_of_cohDim Λ hC hR hZ h0 h1 h2) hH1L
-    (placeSpaceHTwoVanishing_holds Λ n hC hR hCO hMV hTA h0 h1 h2 hH1c hCov hZ)
 end UniformisedCohomology
 end
 end

@@ -216,12 +216,6 @@ theorem Ctx.t_pow (C : Ctx ι τ m Q e) {ζ : k} (h : ζ ^ m = 1) (c : ℕ) : τ
   | succ c ih =>
     rw [pow_succ, C.t2 _ _ (by rw [← pow_mul, mul_comm, pow_mul, h, one_pow]) h, ih, pow_succ]
 
-theorem Ctx.t_ne (C : Ctx ι τ m Q e) {ζ : k} (h : ζ ^ m = 1) : τ ζ ≠ 0 := by
-  intro h2
-  have h1 := C.t1 ζ h
-  rw [h2, zero_pow C.hm.ne'] at h1
-  exact zero_ne_one h1
-
 theorem Ctx.sum_mu (C : Ctx ι τ m Q e) (c : ℕ) :
     ∑ ζ ∈ nthRootsFinset m (1 : k), (τ ζ ^ c)⁻¹ = if m ∣ c then (m : L) else 0 := by
   have hmem : ∀ ζ, ζ ∈ nthRootsFinset m (1 : k) ↔ ζ ^ m = 1 := fun ζ => mem_nthRootsFinset C.hm _
@@ -700,9 +694,6 @@ structure IsDworkParameterAnyRank (N n u : ℕ) : Prop where
   ord : orderOf (u : ZMod N) = n
   unit1 : IsUnit ((1 : ZMod N) - (u : ZMod N))
   neg : ¬ MemPowersMod N n u (-1)
-theorem NP.of_prime {n : ℕ} (h : n.Prime) : NP n := ⟨h.pos, h.one_lt, h.ne_zero⟩
-def DworkFamilyExistsAnyRank : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l), ∃ J : Jac l j,
-  ∀ N n u : ℕ, IsDworkParameterAnyRank N n u → ¬ l ∣ N → Nonempty (Fam N n u l j J)
 end DworkFamily
 end
 end
@@ -716,26 +707,12 @@ def PLr (N n l : ℕ) [Fact l.Prime] (rhob : DworkFamily.GK → GL (Fin n) (kl l
   ∀ (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : DworkFamily.GK), t0 ^ N = 1 → MoretBaillyTheory.DecOn p g Set.univ id → g DworkFamily.tt = DworkFamily.tt →
     ((rhob g).val - 1).rank ≤ 1
 
-def DworkFamilyPicardLefschetz : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l), ∃ J : DworkFamily.Jac l j,
-  ∀ N n u : ℕ, DworkFamily.IsDworkParameterAnyRank N n u → ¬ l ∣ N → ∃ F : DworkFamily.Fam N n u l j J, PLr N n l F.rhob
-
-theorem dworkFamily_exists_of_picardLefschetz (h : DworkFamilyPicardLefschetz) : DworkFamily.DworkFamilyExistsAnyRank := fun l _ j => by
-  obtain ⟨J, hJ⟩ := h l j
-  exact ⟨J, fun N n u hP hl => (hJ N n u hP hl).elim fun F _ => ⟨F⟩⟩
-
 def PicardLefschetzUnipotent₂ (N n l : ℕ) [Fact l.Prime] (rhob : DworkFamily.GK → GL (Fin n) (kl l)) : Prop :=
   ∀ (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : DworkFamily.GK), t0 ^ N = 1 → MoretBaillyTheory.DecOn p g Set.univ id → g DworkFamily.tt = DworkFamily.tt →
     ((rhob g).val - 1).rank ≤ 1 ∧ ((rhob g).val - 1) ^ 2 = 0
 
-def DworkFamilyPicardLefschetzUnipotent : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l), ∃ J : DworkFamily.Jac l j,
-  ∀ N n u : ℕ, DworkFamily.IsDworkParameterAnyRank N n u → ¬ l ∣ N → ∃ F : DworkFamily.Fam N n u l j J, PicardLefschetzUnipotent₂ N n l F.rhob
-
 theorem PicardLefschetzUnipotent₂.picardLefschetz_residual_of_unipotent {N n l : ℕ} [Fact l.Prime] {rhob : DworkFamily.GK → GL (Fin n) (kl l)} (h : PicardLefschetzUnipotent₂ N n l rhob) : PLr N n l rhob :=
   fun t0 p g h1 h2 h3 => (h t0 p g h1 h2 h3).1
-
-theorem dworkFamily_picardLefschetz_of_unipotent (h : DworkFamilyPicardLefschetzUnipotent) : DworkFamilyPicardLefschetz := fun l _ j => by
-  obtain ⟨J, hJ⟩ := h l j
-  exact ⟨J, fun N n u hP hl => (hJ N n u hP hl).elim fun F hF => ⟨F, hF.picardLefschetz_residual_of_unipotent⟩⟩
 
 end DworkFamily.DworkPicardLefschetz
 end
@@ -1112,9 +1089,6 @@ section
 variable (h : IsDworkParameterAnyRank N n u) [NeZero N]
 include h
 
-lemma par_pos : 0 < N := by have := h.three; omega
-lemma rank_pos_of_parameter : 0 < n := h.np.pos
-
 lemma nt : Nontrivial (ZMod N) := by
   have : Fact (1 < N) := ⟨by have := h.three; omega⟩
   infer_instance
@@ -1131,16 +1105,6 @@ lemma zero_notin : (0 : ZMod N) ∉ (range n).image fun i => (u : ZMod N) ^ i :=
     rw [show n = i + (n - i) by omega, pow_add, e, zero_mul]
   rw [parameter_pow_rank_eq_one h] at h1
   exact one_ne_zero h1
-
-lemma card_A : ((range n).image fun i => (u : ZMod N) ^ i).card = n := by
-  rw [card_image_of_injOn, card_range]
-  intro a ha b hb e
-  have h1 := pow_injOn_Iio_orderOf (x := (u : ZMod N))
-  rw [h.ord] at h1
-  exact h1 (by simpa using ha) (by simpa using hb) e
-
-lemma card_Sa : (PowersWithZero N n u).card = n + 1 := by
-  rw [PowersWithZero, card_insert_of_notMem (zero_notin h), card_A h]
 
 lemma sum_A : ∑ k ∈ (range n).image (fun i => (u : ZMod N) ^ i), k = 0 := by
   have hinj : Set.InjOn (fun i => (u : ZMod N) ^ i) (range n : Set ℕ) := by

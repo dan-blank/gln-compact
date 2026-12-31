@@ -145,7 +145,6 @@ end haar
 instance : (normalizedHaar (GL ι (SemilocalCompletion v)) (SemilocalIntegralGL ι v)).IsHaarMeasure := (normalisedHaar_isHaarMeasure_and_eq_one isCompact_semilocalIntegralGL isOpen_semilocalIntegralGL).1
 instance : (normalizedHaar (LocalOddUnitary n v) (OddUnitaryIntegralPoints n v)).IsHaarMeasure := (normalisedHaar_isHaarMeasure_and_eq_one isCompact_oddIntegralSubgroup isOpen_oddIntegralSubgroup).1
 instance : (normalizedHaar (LocalEvenUnitary n v) (EvenUnitaryIntegralPoints n v)).IsHaarMeasure := (normalisedHaar_isHaarMeasure_and_eq_one isCompact_evenIntegralSubgroup isOpen_evenIntegralSubgroup).1
-theorem normalizedHaar_integralGL_eq_one : normalizedHaar (GL ι (SemilocalCompletion v)) (SemilocalIntegralGL ι v) (SemilocalIntegralGL ι v) = 1 := (normalisedHaar_isHaarMeasure_and_eq_one isCompact_semilocalIntegralGL isOpen_semilocalIntegralGL).2
 theorem normalizedHaar_maximalCompactG_eq_one : normalizedHaar (LocalOddUnitary n v) (OddUnitaryIntegralPoints n v) (OddUnitaryIntegralPoints n v) = 1 := (normalisedHaar_isHaarMeasure_and_eq_one isCompact_oddIntegralSubgroup isOpen_oddIntegralSubgroup).2
 theorem normalizedHaar_maximalCompactH_eq_one : normalizedHaar (LocalEvenUnitary n v) (EvenUnitaryIntegralPoints n v) (EvenUnitaryIntegralPoints n v) = 1 := (normalisedHaar_isHaarMeasure_and_eq_one isCompact_evenIntegralSubgroup isOpen_evenIntegralSubgroup).2
 instance (wt) : (normalizedHaar (unitaryUnipotentRadical (OddFormMatrix n (SemilocalCompletion v)) wt) {x | x.1 ∈ OddUnitaryIntegralPoints n v}).IsHaarMeasure :=
@@ -207,8 +206,6 @@ theorem absDet_mul₂ (a b : GL ι (SemilocalCompletion v)) : abA (a * b) = abA 
 theorem absDet_inv₂ (a : GL ι (SemilocalCompletion v)) : abA a⁻¹ = (abA a)⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← absDet_mul₂]; simp)
 theorem absDet_pos₃ (a : GL ι (SemilocalCompletion v)) : 0 < abA a := Finset.prod_pos fun w _ =>
   norm_pos_iff.2 (semilocalCompletion_isUnit_iff.1 (gl_det_isUnit a) w)
-theorem continuous_absDet₃ : Continuous (abA : GL ι (SemilocalCompletion v) → ℝ) :=
-  continuous_finsetProd _ fun w _ => ((continuous_semilocalEval w).comp gl_det_cont).norm
 theorem absDet_eq_one_of_mem_integralGL {k : GL ι (SemilocalCompletion v)} (hk : k ∈ SemilocalIntegralGL ι v) : abA k = 1 := by
   rw [absDet_eq_prod_norm_det]; exact Finset.prod_eq_one fun w _ => norm_det_integralGLSubgroup (mem_semilocalIntegralGL_iff.1 hk w)
 theorem isLocallyConstant_absDet : IsLocallyConstant (abA : GL ι (SemilocalCompletion v) → ℝ) :=

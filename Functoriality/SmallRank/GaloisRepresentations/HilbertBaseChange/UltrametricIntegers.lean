@@ -1650,7 +1650,6 @@ theorem crLim' (hB : PerfectRingCohomology.T.BoxCrystallineQuotientExists) : Cry
   rw [← sub_add_cancel y a, map_add]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans
     (max_le ((hn none _ hya).trans_le (min_le_right _ _)).le (hQ' none ▸ this))
-theorem crLim : UnitarySimilitudeShimura.Carayol → PerfectRingCohomology.T.BoxCrystallineQuotientExists → CrystallineLimit := fun _ => crLim'
 end HilbertGaloisRepresentation.A
 end
 end

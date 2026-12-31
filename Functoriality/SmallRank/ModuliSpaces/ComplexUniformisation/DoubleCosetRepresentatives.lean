@@ -33,7 +33,6 @@ theorem rat_mul (a b : GL (UnitaryLift.EvenUnitaryIndex 2) F) : rationalToAdelic
   map_mul (Matrix.GeneralLinearGroup.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F))) a b
 theorem rat_inv (a : GL (UnitaryLift.EvenUnitaryIndex 2) F) : rationalToAdelicGL₆ a⁻¹ = (rationalToAdelicGL₆ a)⁻¹ :=
   map_inv (Matrix.GeneralLinearGroup.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F))) a
-theorem rat_one : rationalToAdelicGL₆ (1 : GL (UnitaryLift.EvenUnitaryIndex 2) F) = 1 := map_one (Matrix.GeneralLinearGroup.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F)))
 def dc (c : UnitarySimilitudeSetting F) (i : MiddleDegreeVanishing.SG.Lev c.D) : Setoid (GUa F) where
   r g g' := ∃ γ ∈ GUq F, ∃ k ∈ Kof c i, g.1 = rationalToAdelicGL₆ γ * g'.1 * k.1
   iseqv := ⟨fun g => ⟨1, one_mem _, 1, one_mem _, by simp⟩,
@@ -92,8 +91,6 @@ theorem lat_neg {c : UnitarySimilitudeSetting F} {y : UnitaryLift.EvenUnitaryInd
   exact ⟨-z, c.D.Λ.neg_mem hz, map_neg _ _⟩
 theorem inv_vec (g : GL (UnitaryLift.EvenUnitaryIndex 2) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) (t : UnitaryLift.EvenUnitaryIndex 2 → AutomorphicRepresentationsGL.FiniteAdeles₄ F) : (g⁻¹).val *ᵥ (g.val *ᵥ t) = t := by
   rw [mulVec_mulVec, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_mulVec]
-theorem vec_inv (g : GL (UnitaryLift.EvenUnitaryIndex 2) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) (t : UnitaryLift.EvenUnitaryIndex 2 → AutomorphicRepresentationsGL.FiniteAdeles₄ F) : g.val *ᵥ ((g⁻¹).val *ᵥ t) = t := by
-  rw [mulVec_mulVec, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_mulVec]
 def lvW (c : UnitarySimilitudeSetting F) (T : Set (UnitaryLift.EvenUnitaryIndex 2 → AutomorphicRepresentationsGL.FiniteAdeles₄ F)) : Subgroup (GL (UnitaryLift.EvenUnitaryIndex 2) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) where
   carrier := {g | (∀ y ∈ lat c, g.val *ᵥ y ∈ lat c) ∧ (∀ y ∈ lat c, (g⁻¹).val *ᵥ y ∈ lat c) ∧
     ∀ t ∈ T, g.val *ᵥ t - t ∈ lat c}

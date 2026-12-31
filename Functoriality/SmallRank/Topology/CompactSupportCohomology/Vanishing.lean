@@ -807,11 +807,6 @@ def qMap {P P' Q Q' : Submodule Λ (AlexanderSpanierCochain₂ S D Λ q)} (hP : 
     ext f : 1
     rfl⟩
 
-theorem qMap_mk {P P' Q Q' : Submodule Λ (AlexanderSpanierCochain₂ S D Λ q)} (hP : Stab (Γ := Γ) P) (hQ : Stab (Γ := Γ) Q)
-    (hP' : Stab (Γ := Γ) P') (hQ' : Stab (Γ := Γ) Q') (hle : P ≤ P') (hQle : Q ≤ Q') (f : P) :
-    (qMap hP hQ hP' hQ' hle hQle).hom (Submodule.mkQ (Q.comap P.subtype) f) =
-      Submodule.mkQ (Q'.comap P'.subtype) ⟨f.1, hle f.2⟩ := rfl
-
 theorem qMap_inj {P P' Q : Submodule Λ (AlexanderSpanierCochain₂ S D Λ q)} (hP : Stab (Γ := Γ) P) (hQ : Stab (Γ := Γ) Q)
     (hP' : Stab (Γ := Γ) P') (hle : P ≤ P') :
     Function.Injective (qMap hP hQ hP' hQ hle le_rfl).hom := by

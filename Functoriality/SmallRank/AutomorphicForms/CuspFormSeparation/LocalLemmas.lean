@@ -34,12 +34,8 @@ theorem normDetTwist_normDetTwist (s t) (f : GL (Fin n) (Fv F v) → X) : twL s 
 theorem normDetTwist_zero (f : GL (Fin n) (Fv F v) → X) : twL 0 f = f := funext fun g => by simp [normDetTwist_apply, normDetPow_zero]
 theorem normDetTwist_neg_normDetTwist (s) (f : GL (Fin n) (Fv F v) → X) : twL (-s) (twL s f) = f := by
   rw [normDetTwist_normDetTwist, neg_add_cancel, normDetTwist_zero]
-theorem normDetTwist_normDetTwist_neg (s) (f : GL (Fin n) (Fv F v) → X) : twL s (twL (-s) f) = f := by
-  rw [normDetTwist_normDetTwist, add_neg_cancel, normDetTwist_zero]
 theorem translate_twL_eq_smul (s h) (f : GL (Fin n) (Fv F v) → X) : rt h (twL s f) = nd s h • twL s (rt h f) :=
   funext fun g => by simp only [rightTranslate_apply₂, normDetTwist_apply, normDetPow_mul, Pi.smul_apply, smul_smul, mul_comm]
-theorem normDetTwist_rightTranslate (s h) (f : GL (Fin n) (Fv F v) → X) : twL s (rt h f) = nd (-s) h • rt h (twL s f) := by
-  rw [translate_twL_eq_smul, smul_smul, ← normDetPow_add, neg_add_cancel, normDetPow_zero, one_smul]
 theorem rInv_map_twL {A : Submodule ℂ (GL (Fin n) (Fv F v) → X)} (h : IsRightInvariantSpace A) (s) : IsRightInvariantSpace (A.map (twL s)) := by
   rintro g _ ⟨f, hf, rfl⟩
   rw [translate_twL_eq_smul]; exact Submodule.smul_mem _ _ ⟨_, h g f hf, rfl⟩

@@ -75,26 +75,6 @@ theorem detTwist_eq_one_of_mem_compact (z : ℂ) {g : GA k (Fin r)} (h : g ∈ T
     rw [ideleNorm_eq_prod]
     simp [adelicDet, h3, finiteIdelicNorm_one, a1, norm_det_eq_one_of_mem_unitary (h2 _)]
   simp [cc, this]
-theorem lvl (π : Cusp k (Fin r)) (z : ℂ) (e : AdelicSymplecticBasics.Pl k → ℕ) (h : TwistedTraceFormula.S.HasLevelAndArchimedeanTypeBound e π) : TwistedTraceFormula.S.HasLevelAndArchimedeanTypeBound e (π.twAbs z) := by
-  obtain ⟨φ, m, ne, fin, inv⟩ := h
-  refine ⟨mulFn (cc z) φ, ?_, ?_, ?_, ?_⟩
-  · rw [Cusp.twAbs_val]; exact ⟨φ, m, rfl⟩
-  · intro e0
-    refine ne (funext fun a => ?_)
-    have : cc z a * φ a = 0 := congrFun e0 a
-    exact (mul_eq_zero.1 this).resolve_left (cc_ne z a)
-  · have e1 : (fun x => SymplecticTransfer.rt x (mulFn (cc z) φ)) '' TwistedTraceFormula.S.ArchimedeanMaximalCompactSet k r =
-        (mulFn (cc z)) '' ((fun x => SymplecticTransfer.rt x φ) '' TwistedTraceFormula.S.ArchimedeanMaximalCompactSet k r) := by
-      rw [Set.image_image]
-      refine Set.image_congr fun x hx => funext fun g => ?_
-      show cc z (g * x) * φ (g * x) = cc z g * φ (g * x)
-      rw [cc_mul, detTwist_eq_one_of_mem_compact z hx, mul_one]
-    unfold IsRightTranslationFinite at fin ⊢
-    rw [e1, ← Submodule.map_span]
-    exact inferInstance
-  · intro x hx a
-    show cc z (a * (1, x)) * φ (a * (1, x)) = cc z a * φ a
-    rw [cc_mul, cc_fin z x fun v => (hx v).1, mul_one, inv x hx a]
 end DeterminantTwist
 end
 end
@@ -103,7 +83,6 @@ namespace TwistedTraceFormula.S
 theorem twInf : TwInf := fun K _ n π z τ _ => DeterminantTwist.inf_z π z τ
 theorem twSat : TwSat := fun K _ n π z v hn s =>
   BaseChangeAndInduction.SupportCharacterSeparation.sat_abs BaseChangeAndInduction.Main.glob π hn z s (AutomorphicTensorProduct.Sl.sph_abs z s)
-theorem twLvl : TwLvl := fun K _ n π z e h => DeterminantTwist.lvl π z e h
 end TwistedTraceFormula.S
 end
 section

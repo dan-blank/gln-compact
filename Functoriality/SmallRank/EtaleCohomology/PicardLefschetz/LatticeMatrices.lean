@@ -99,19 +99,3 @@ theorem act_basis (hp : DworkFamily.IsDworkParameterAnyRank (M + 1) n u) (hl : �
   refine h4.trans (Finset.sum_congr rfl fun k _ => ?_)
   exact congrArg (fun c : Ql l => c • (b k : V l (xK hM) (M - 1))) (e k).symm
 end DworkFamily.DworkPicardLefschetz.LatticeMatrixRankOne
-
-namespace DworkFamily.DworkPicardLefschetz
-open DworkFamily.DworkGeometryAllRanks DworkFamily.DworkGeometryAllRanks.DworkGenericFibre DworkFamily.DworkGeometryAllRanks.SymmetrisedCharLattice
-
-theorem picardLefschetzEllAdicOfCore_holds : PicardLefschetzEllAdicOfCore := by
-  intro hc l _ j M hM n u hp hl h0 t0 p g ht hd hg
-  obtain ⟨W, hW, hr⟩ := hc l j M hM n u hp hl h0 t0 p g ht hd hg
-  obtain ⟨v, li, hs, hT⟩ := LatticeMatrixRankOne.act_basis hM hp hl h0 (LatticeMatrixRankOne.g0_one hp hd hg)
-  exact LatticeMatrixRankOne.rank_le_one li hs hT hW hr
-
-theorem picardLefschetzOfVanishingSubspace_holds : PicardLefschetzOfVanishingSubspace := by
-  intro hc l _ j M hM n u hp hl h0 t0 p g ht hd hg
-  obtain ⟨W, hW, hr, hU⟩ := hc l j M hM n u hp hl h0 t0 p g ht hd hg
-  obtain ⟨v, li, hs, hT⟩ := LatticeMatrixRankOne.act_basis hM hp hl h0 (LatticeMatrixRankOne.g0_one hp hd hg)
-  exact ⟨LatticeMatrixRankOne.rank_le_one li hs hT hW hr, LatticeMatrixRankOne.sq_zero li hs hT hW hU⟩
-end DworkFamily.DworkPicardLefschetz

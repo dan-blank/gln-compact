@@ -1676,8 +1676,6 @@ def hyperbolicProductHomeoHom : (AutomorphicRepresentationsGL.CP E → GL (Fin 2
     continuous_toFun := continuous_hyperbolicProductAction h
     continuous_invFun := continuous_hyperbolicProductAction h⁻¹ })
   fun a b => Homeomorph.ext fun Q => hyperbolicProductAction_mul a b Q
-theorem homU_apply (h : AutomorphicRepresentationsGL.CP E → EvenUnitaryGroup 2 ℂ) (Q : MajorantSpace E) : homU h Q = unitaryDomainAction h Q := rfl
-theorem hyperbolicProductHomeoHom_apply (h : AutomorphicRepresentationsGL.CP E → GL (Fin 2) ℂ) (Q : HyperbolicThreeSpaces E) : hyperbolicProductHomeoHom h Q = hyperbolicProductAction h Q := rfl
 end PowerSubgroupHom
 end ArithmeticGroupCohomology
 end

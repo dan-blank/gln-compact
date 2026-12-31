@@ -284,22 +284,6 @@ theorem cpt_inf {n : ℕ} (hn : Nice S D Γ n) {U₁ U₂ : Set (S × D)}
     have h' : VanishesNearDiagonal₂ f (γ⁻¹ • γ • p) := vanishesNearDiagonal_smul hi γ⁻¹ h
     rwa [inv_smul_smul] at h'
 
-theorem cpt_iUnion {U : ℕ → Set (S × D)} (hU : Monotone U) (ho : ∀ j, IsInvariantOpen Γ (U j)) (q : ℕ) :
-    cpt Λ Γ (⋃ j, U j) q = ⨆ j, cpt Λ Γ (U j) q := by
-  refine le_antisymm ?_ (iSup_le fun j => cpt_mono (Set.subset_iUnion U j) q)
-  intro f hf
-  obtain ⟨C, hC, hCO, hf⟩ := mem_cpt.1 hf
-  have hj : ∀ σ, ∃ j, {x | (σ, x) ∈ C} ⊆ {x | (σ, x) ∈ U j} := fun σ => by
-    refine (hC.2 σ).elim_directed_cover (fun j => {x | (σ, x) ∈ U j}) (fun j => (ho j).1 σ) ?_ ?_
-    · intro x hx
-      obtain ⟨j, hj⟩ := Set.mem_iUnion.1 (hCO hx)
-      exact Set.mem_iUnion.2 ⟨j, hj⟩
-    · refine (Monotone.directed_le fun i j hij x hx => hU hij hx)
-  choose j hj using hj
-  obtain ⟨N, hN⟩ := (hC.1.image j).bddAbove
-  have hCN : C ⊆ U N := fun p hp =>
-    hU (hN ⟨p.1, ⟨p, hp, rfl⟩, rfl⟩) (hj p.1 (show p.2 ∈ {x | (p.1, x) ∈ C} from hp))
-  exact (le_iSup (fun j => cpt Λ Γ (U j) q) N) (mem_cpt.2 ⟨C, hC, hCN, hf⟩)
 end act
 end ArithmeticGroupCohomology.DiagonalVanishingSplitting
 end

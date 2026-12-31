@@ -207,7 +207,6 @@ theorem summable_qE_inv_sq_pow : Summable fun k : ℕ => ((residueCardAbove v)�
   have h0 := residueCardAbove_pos₂ v
   refine summable_geometric_of_lt_one (by positivity) ?_
   exact pow_lt_one₀ (by positivity) (inv_lt_one_of_one_lt₀ h1) (by norm_num)
-theorem zero_le_Gq : 0 ≤ InverseSquareGeometricSum v := tsum_nonneg fun k => by have := residueCardAbove_pos₂ v; positivity
 theorem shell_term (k : ℕ) : ((residueCardAbove v ^ (2 * k + 1))⁻¹) ^ (dv n v + 1) * residueCardAbove v ^ ((k + 1) * dv n v) ≤ ((residueCardAbove v)⁻¹ ^ 2) ^ k := by
   have h1 := one_lt_placeResidueCard v
   have h0 := residueCardAbove_pos₂ v
@@ -412,23 +411,6 @@ theorem conv_core (h : IsUnramifiedAdditiveDatum ψ) (B : ℝ) : ∃ X : ℝ, �
     (Real.rpow_pos_of_pos (residueCardAbove_pos₂ v) _).le (F := fun b => rt k f ((w0 n _)⁻¹ * nH b * 1) (a * stU c'))
     (A0 := C' * r ^ M) (fun b => by simpa using e1 b) (fun k b hb => by simpa using e2 k b hb)
   simpa [rt] using this
-theorem conv_dom (h : IsUnramifiedAdditiveDatum ψ) (B : ℝ) : ∃ X : ℝ, ∀ (C : ℝ) (c : ℤ) (D : ℕ), ∃ C', 0 ≤ C' ∧ ∀ (s : ℂ) (f : LocalEvenUnitary n v → FnL n v),
-    X < s.re → IsSec ⊤ s f → (∀ k ∈ EvenUnitaryIntegralPoints n v, WhL ψ (f k) ∧ SemilocalWhittakerBound B C c D (f k)) →
-      ∫⁻ b in {b : Skew n (SemilocalCompletion v) | ¬ ∀ i j, ‖b.1 i j‖ ≤ 1}, ‖f ((w0 n _)⁻¹ * nH b) 1‖ₑ ∂volU n v ≤
-        ENNReal.ofReal (C' * residueCardAbove v ^ (-(s.re - X))) := by
-  obtain ⟨M, hM, H⟩ := conv_M n v B
-  refine ⟨M + dv n v + 1, fun C c D => ?_⟩
-  obtain ⟨C', hC, H'⟩ := H C c D
-  refine ⟨C' * InverseSquareGeometricSum v, mul_nonneg hC zero_le_Gq, fun s f hs hf hK => ?_⟩
-  have b1 : Bd 1 (1 : LocalSiegelLevi n v).val := Bd_one
-  have b2 : Bd 1 ((1 : LocalSiegelLevi n v)⁻¹).val := by simpa using (Bd_one : Bd 1 (1 : Matrix (Fin n) (Fin n) (SemilocalCompletion v)))
-  obtain ⟨e1, e2⟩ := est h hM hC hs hf (H' ψ _ hK) 1 le_rfl b1 b2
-  have e3 : {b : Skew n (SemilocalCompletion v) | ¬ ∀ i j, ‖b.1 i j‖ ≤ 1} = (Sh n v 0)ᶜ := by
-    ext b; simp [Sh, Bd]
-  rw [e3]
-  refine (shell_tail h (A := C' * 1 ^ M) (Y := residueCardAbove v ^ (-(s.re - (M + dv n v + 1)))) (by simpa using hC)
-    (Real.rpow_pos_of_pos (residueCardAbove_pos₂ v) _).le e2).trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_))
-  simp only [Real.one_rpow, mul_one]; ring
 end UnitaryLift.Rat
 end
 end

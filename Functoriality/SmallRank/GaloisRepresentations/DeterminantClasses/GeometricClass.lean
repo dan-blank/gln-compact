@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.GaloisRepresentations.DeterminantClasses.CongruentCaseStatement
+import Functoriality.SmallRank.GaloisRepresentations.DeterminantClasses.CurveStepStatement
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.ResidueFieldAlgebraicallyClosed
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.GroupTheoryStatements
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.CharactersOnTheLine
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.KummerCovers
@@ -90,49 +91,6 @@ theorem conj_apply {g h : GK} {s : G} {y f : Kb} {M b : ℕ} (hM : 0 < M) (hg : 
   show h (g (h.symm y)) = _
   rw [hgc, map_mul, ho, hb c hc, RingEquiv.apply_symm_apply]
 
-theorem char_triv {A : Type} [CommGroup A] {N n : ℕ} {L : GK → A} (hL : IsOpenMultiplicativeFunction N L) (hn : n.Prime) (hn2 : n ≠ 2)
-    (hN : Odd N) (hnN : ¬ n ∣ N)
-    (hun : ∀ (a : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ a), a ^ N ≠ 1 → ∀ h, Geo h → (∀ z, h z ∈ p.O ↔ z ∈ p.O) → L h = 1)
-    (hexp : ∀ g, Geo g → L g ^ n = 1) : ∀ g, Geo g → L g = 1 := by
-  have hN0 : 0 < N := hN.pos
-  have : NeZero N := ⟨hN0.ne'⟩
-  obtain ⟨M, y, hM, hy, hfix⟩ := exists_kummer_roots_character_eq_one kummer_covers_holds hL (nthRootsFinset N (1 : Qb)) (fun a p ha h hh hs =>
-    hun a p (fun h1 => ha ((mem_nthRootsFinset hN0 _).2 h1)) h hh hs)
-  obtain ⟨s, b, hs, hb, hb1⟩ := root_exists (M := M) hn hn2 hN hnN hM
-  obtain ⟨p0⟩ := (MoretBaillyTheory.placeExtension_holds Qb).1 0
-  obtain ⟨h, ho, ht1, -, -⟩ := exists_decomposition_elt_scaling p0 s 1 one_ne_zero (by simp)
-  have ht : h tt = tt := by rw [ht1, constant_one₃, one_mul]
-  have hh : IsOverCyclotomicGalois N h := ⟨s, hs, ho, 1, one_pow _, ht1⟩
-  intro g hg
-  have hcg := geo_conj hg ho ht
-  have hpg := Geo_pow hg b
-  have hw : Geo ((g ^ b)⁻¹ * (h * g * h⁻¹)) := Geo_mul (Geo_inv hpg) hcg
-  have hL1 : L ((g ^ b)⁻¹ * (h * g * h⁻¹)) = 1 := by
-    refine hfix _ hw fun a ha => ?_
-    have ha1 : a ^ N = 1 := (mem_nthRootsFinset hN0 _).1 ha
-    have hya := hy a ha
-    have hy0 : y a ≠ 0 := fun h0 => (root_facts hM hya).1 (h0 ▸ isAlgebraic_zero)
-    have hf : h (tt - algebraMap Qb Kb a) = tt - algebraMap Qb Kb a := by
-      rw [map_sub, ht]
-      show _ - h (kc a) = _
-      rw [ho, fix_root hs ha1]
-      rfl
-    have hgf : g (tt - algebraMap Qb Kb a) = tt - algebraMap Qb Kb a := by
-      rw [map_sub, hg.2]
-      show _ - g (kc a) = _
-      rw [hg.1]
-      rfl
-    show (g ^ b).symm ((h * g * h⁻¹) (y a)) = y a
-    rw [conj_apply hM hg ho hb hya hf hgf hy0, RingEquiv.symm_apply_eq]
-  rw [hL.mul _ _ (Gm_inv (Geo_gm hpg)) (Geo_gm hcg), hL.inv (Geo_gm hpg), hL.pow (Geo_gm hg),
-    hL.conj hh (Geo_gm hg)] at hL1
-  have hxb : L g ^ b = L g ^ 1 := by
-    rw [pow_one]
-    exact (inv_mul_eq_one.1 hL1)
-  rcases (Nat.dvd_prime hn).1 (orderOf_dvd_of_pow_eq_one (hexp g hg)) with h1 | h1
-  · exact orderOf_eq_one_iff.1 h1
-  · exact absurd (h1 ▸ pow_eq_pow_iff_modEq.1 hxb) hb1
-
 section
 variable {N n u p : ℕ} [Fact p.Prime] {jp : Qb →+* Ql p} {Jp : Jac p jp} (Fp : Fam N n u p jp Jp)
 
@@ -140,62 +98,5 @@ omit [Fact p.Prime] in
 theorem conj_mul_eq_conj_mul_conj {K : Type} [Field K] (X A B : GL (Fin n) K) : X * (A * B) * X⁻¹ = (X * A * X⁻¹) * (X * B * X⁻¹) := by
   group
 
-include Fp in
-theorem residualRep_inertia_eq_one (hpar : Par N n u) (a : Qb) (p' : MoretBaillyTheory.PlaceOverPoint₂ a) (ha : a ^ N ≠ 1) (h : GK) (hh : Geo h)
-    (hs : ∀ z, h z ∈ p'.O ↔ z ∈ p'.O) : Fp.rhob h = 1 := by
-  have hN0 : 0 < N := by have := hpar.three; omega
-  have hG0 := Gm_G0 hpar (Geo_gm (N := N) hh)
-  have hd : MoretBaillyTheory.DecOn p' h Set.univ (1 : G) := ⟨hs, fun x _ => hh.1 x⟩
-  rcases eq_or_ne a 0 with rfl | ha0
-  · obtain ⟨X, hX⟩ := Fp.spec0 p'
-    have hv : Fp.V0 1 1 = 1 := by
-      have := Fp.v0mul 1 1 1 1 (one_mem _) (one_mem _) (one_pow _) (one_pow _)
-      rw [mul_one (1 : G), map_one, mul_one] at this
-      exact mul_eq_left.1 this.symm
-    rw [hX h 1 1 hG0 hd (by rw [hh.2, constant_one₃, one_mul]), hv, reductionGL_one, mul_one, mul_inv_cancel]
-  · obtain ⟨X, hX⟩ := Fp.spec a p' ha0 ha
-    have hfd := fd_K0 hN0 n u
-    have hfd2 : FiniteDimensional ℚ ℚ⟮(a ^ N)⁻¹⟯ :=
-      IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral _)
-    have hrep := Fp.rep (K0 N n u ⊔ ℚ⟮(a ^ N)⁻¹⟯) (a ^ N)⁻¹ 1 inferInstance le_sup_left
-      ((le_sup_right : ℚ⟮(a ^ N)⁻¹⟯ ≤ _) (mem_adjoin_simple_self ℚ _)) (one_mem _)
-      (inv_ne_zero (pow_ne_zero _ ha0))
-      (by rw [one_pow]; exact fun h => ha (inv_eq_one.1 h.symm))
-    have h1 : Fp.R (a ^ N)⁻¹ 1 1 = 1 := by
-      have := hrep.1 1 (one_mem _) 1 (one_mem _)
-      rw [mul_one] at this
-      exact mul_eq_left.1 this.symm
-    have h2 : red (Fp.R (a ^ N)⁻¹ 1) 1 = 1 := by
-      show Matrix.GeneralLinearGroup.map _ (Fp.R (a ^ N)⁻¹ 1 1) = 1
-      rw [h1, map_one]
-    rw [hX h 1 hG0 hd, h2, mul_one, mul_inv_cancel]
 end
 end DworkFamily.Q.GeometricDetClass
-
-namespace DworkFamily.Q
-open GeometricDetClass
-
-theorem geometric_detClass_trivial : GeometricDetClassTrivial := by
-  intro N n u p f' _ jp Jp Fp Xp hpar _ hnN _ _ _ hrat g hg c hc
-  have : CharP (kl p) p := AutomorphicRepresentationsGL.LB.char_kl
-  have hn0 : 0 < n := hpar.np.pos
-  have hodd := hpar.odd
-  have hpr : ∀ g, ScalesParameterByRootOfUnity N n u g → IsProjectivelyRational (p ^ f') (Xp * Fp.rhob g * Xp⁻¹) := hrat
-  let L : GK → (kl p)ˣ ⧸ Pw (kl p) n (p ^ f') := fun g => cl (p ^ f') (Xp * Fp.rhob g * Xp⁻¹)
-  have hL : IsOpenMultiplicativeFunction N L := by
-    refine ⟨fun g h hg hh => ?_, ?_⟩
-    · have h1 := Gm_G0 hpar hg
-      have h2 := Gm_G0 hpar hh
-      show cl _ _ = cl _ _ * cl _ _
-      rw [Fp.mul _ _ h1 h2, conj_mul_eq_conj_mul_conj, cl_mul hn0 (hpr _ h1) (hpr _ h2)]
-    · obtain ⟨S, hS⟩ := Fp.cont
-      refine ⟨S, fun g hg hf => ?_⟩
-      show cl _ _ = 1
-      rw [hS g 1 (Gm_G0 hpar hg) (Gm_G0 hpar (Gm_one N)) hf, residualRep_one Fp hpar, mul_one, mul_inv_cancel,
-        cl_one hn0]
-  have h1 : L g = 1 := char_triv hL hpar.np hpar.n2 hodd hnN (fun a p' ha h hh hs => by
-      show cl _ _ = 1
-      rw [residualRep_inertia_eq_one Fp hpar a p' ha h hh hs, mul_one, mul_inv_cancel, cl_one hn0])
-    (fun g hg => cl_pow hn0 (hpr _ (Gm_G0 hpar (Geo_gm hg)))) g hg
-  exact cl_triv hn0 hc h1
-end DworkFamily.Q

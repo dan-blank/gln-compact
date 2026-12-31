@@ -1158,9 +1158,6 @@ theorem iwahoriTrace_eq_sum (f : Γ → ℂ) : trK i f = ∑ k : IwahoriCosetSpa
 theorem iwahoriTrace_sub (f g : Γ → ℂ) : trK i (f - g) = trK i f - trK i g := by
   funext x; simp [trK, Finset.sum_sub_distrib]
 
-theorem iwahoriTrace_smul (c : ℂ) (f : Γ → ℂ) : trK i (c • f) = c • trK i f := by
-  funext x; simp [trK, Finset.mul_sum]
-
 theorem iwahoriTrace_mem_of_translation_stable {x : Submodule ℂ (Γ → ℂ)} (hx : ∀ g, ∀ f ∈ x, SymplecticTransfer.rt g f ∈ x) {f : Γ → ℂ} (hf : f ∈ x) : trK i f ∈ x := by
   rw [iwahoriTrace_eq_sum]; exact Submodule.sum_mem _ fun k _ => hx _ _ hf
 

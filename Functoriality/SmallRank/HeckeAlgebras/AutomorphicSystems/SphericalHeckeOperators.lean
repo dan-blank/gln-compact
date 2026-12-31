@@ -90,10 +90,6 @@ theorem Th_mem (w : Pl L) {A ι : Type} [CommRing A] [Fintype ι] [DecidableEq �
   simp only [e2]
   exact Fintype.sum_equiv (MulAction.toPerm kk) _ _ (fun c => rfl)
 
-theorem Th_stab (w : Pl L) {A ι : Type} [CommRing A] (M : Submodule A (Γ → ι → A))
-    (hM : ∀ h, ∀ f ∈ M, D.tr w A ι h f ∈ M) (g : Gv w a) {f} (hf : f ∈ M) : Th D w A ι g f ∈ M := by
-  rw [Th_apply]; exact Submodule.sum_mem _ fun c _ => hM _ _ hf
-
 theorem act_eq_tr {l : ℕ} [Fact l.Prime] {m d : ℕ} (ξ : Γ →* Matrix (Fin d) (Fin d) (Ql l)) (w : Pl L)
     (h : Gv w a) (hξ : ξ (D.i w h) = 1) (f : Γ → Fin m × Fin d → Ql l) :
     D.act ξ w h f = D.tr w (Ql l) (Fin m × Fin d) h f := by
@@ -179,16 +175,6 @@ theorem lev_h2 (𝒢 : DefiniteUnitaryGroupDatum l a K T) {d : ℕ} (ξ : 𝒢.�
 variable (𝒢 : DefiniteUnitaryGroupDatum l a K T) {π' : AutomorphicRepresentationsGL.Cusp K (Fin a)} {ι : Ql l ≃+* ℂ} {wt : (K →+* ℂ) → Fin a → ℤ}
   (𝒟 : UnitaryFormsDatum 𝒢 ι wt π')
 
-theorem sphericalDoubleCosetOperator_mem_forms {Q : Finset (Pl K)} {J : ∀ w : Pl K, Subgroup (Gv w a)} {η : ∀ w : Pl K, Gv w a → Ql l}
-    (hA : IsAdmissibleOpenLevel (PolarisedDeformation.kp K) T Q J η) {w : Pl K} (hw : Good 𝒢 Q w) (g : Gv w a) {f}
-    (hf : f ∈ 𝒢.D.CharacterIsotypicForms 𝒢.Δ (𝒢.τ 𝒟.ξ) Q J η) : Th 𝒢.D w (Ql l) _ g f ∈ 𝒢.D.CharacterIsotypicForms 𝒢.Δ (𝒢.τ 𝒟.ξ) Q J η :=
-  Th_mem 𝒢.D w 𝒢.Δ _ _ hw.gd g (fun h hh => lev_h1 𝒢 𝒟 hA hw h hh)
-    (fun u hu => lev_h2 𝒢 𝒟.ξ 𝒟.ξ1 hA hw u hu) hf
-
-theorem Th_V (x : 𝒟.X) {Q : Finset (Pl K)} {w : Pl K} (hw : Good 𝒢 Q w) (g : Gv w a) {f}
-    (hf : f ∈ 𝒟.V x) : Th 𝒢.D w (Ql l) _ g f ∈ 𝒟.V x :=
-  Th_stab 𝒢.D w _ (fun h f hf => by
-    rw [← act_eq_tr 𝒢.D 𝒟.ξ w h (𝒟.ξ1 w hw.gd hw.nl h)]; exact 𝒟.stab x w hw.gd h f hf) g hf
 end
 end SphericalHeckeEigenvalues₂
 end TameTaylorWilesSystems
@@ -347,12 +333,10 @@ variable {l : ℕ} [Fact l.Prime] {Γ : Type} [Group Γ] {ι : Type} [Fintype ι
 
 section pf
 variable {A A' : Type} [CommRing A] [CommRing A'] (φ : A →+* A')
-theorem mapCoeff_add₂ (f g : Γ → ι → A) : pf φ (f + g) = pf φ f + pf φ g := by funext x i; simp [pf]
 theorem pf_smul (c : A) (f : Γ → ι → A) : pf φ (c • f) = φ c • pf φ f := by funext x i; simp [pf]
 theorem mapCoeff_sum_smul {n : ℕ} (c : Fin n → A) (f : Fin n → Γ → ι → A) :
     pf φ (∑ i, c i • f i) = ∑ i, φ (c i) • pf φ (f i) := by
   funext x j; simp [pf, Finset.sum_apply, map_sum]
-theorem mapCoeff_zero₂ : pf φ (0 : Γ → ι → A) = 0 := by funext x i; simp [pf]
 end pf
 
 structure Bas (Δ V : Subgroup Γ) (τ : Γ → Matrix ι ι (Ol l)) where

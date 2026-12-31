@@ -177,12 +177,6 @@ def FiniteIsogenyType : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDoma
 def SuperspecialFinite : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
   (L : SplitPlaceIdempotents₂ O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 → ∀ (w : W) (r t : ℕ) (X : AbelianSchemeWithAction₂ O κ g) (c : Cl.Pic X.X.A), ¬ L.l ∣ t → L.HasHeightFourDimensionTwo X → IsPol X c t →
   L.SSp w X → FinCl fun y : Tgt X t => L.AtW w r c y.c y.f ∧ L.SSp w y.Y
-def SmallSub : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents₂ O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 → ∀ (w : W) (X : AbelianSchemeWithAction₂ O κ g), L.HasHeightFourDimensionTwo X → L.Nil w X → (∀ x : X.X.P κ, L.IsPrimaryPoint₂ X w x → x = 0) →
-  ∀ (Y : AbelianSchemeWithAction₂ O κ g) (h : Hom X.X Y.X), IsLinearWithQuasiInverse h →
-  (L.HasDegreeAtPlace w h 1 → (∀ X' (τ : L.FrobeniusTwist₂ 1 X X'), L.DividesAtPlace₂ w h τ.F) ∧ (∀ X' (τ : L.FrobeniusTwist₂ 1 X' X), L.DividesAtPlace₂ w h τ.V) ∧
-    (¬ L.SSp w X → L.SSp w Y ∧ ∀ (Y' : AbelianSchemeWithAction₂ O κ g) (h' : Hom X.X Y'.X), IsLinearWithQuasiInverse h' → L.HasDegreeAtPlace w h' 1 → L.Eqv w h h')) ∧
-  (L.HasDegreeAtPlace w h 3 → L.DividesAtPlace₂ w h (L.mul X 1) → (∀ X' (τ : L.FrobeniusTwist₂ 1 X X'), L.DividesAtPlace₂ w τ.F h) ∧ ∀ X' (τ : L.FrobeniusTwist₂ 1 X' X), L.DividesAtPlace₂ w τ.V h)
 def NonSuperspecialNeighbour : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
   (L : SplitPlaceIdempotents₂ O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 → ∀ (w : W) (t : ℕ) (Y X₁ : AbelianSchemeWithAction₂ O κ g) (c : Cl.Pic Y.X.A) (c₁ : Cl.Pic X₁.X.A) (φ₁ : Hom X₁.X Y.X),
   ¬ L.l ∣ t → L.HasHeightFourDimensionTwo Y → IsPol Y c t → IsPol X₁ c₁ t → L.Bas w Y → ¬ L.SSp w Y → L.IsHeckeTypeIsogeny w 1 c₁ c φ₁ → L.SSp w X₁ ∧
@@ -196,15 +190,6 @@ def FrobeniusAtPlaceCalculus : Prop := ∀ (O : Type) [CommRing O] [StarRing O] 
   (IsLocalRing R → ∀ f₁ f₂, L.IsHeckeTypeIsogeny w 4 c c₁ f₁ → L.IsHeckeTypeIsogeny w 4 c c₂ f₂ → IsoBy c₁ c₂ f₁ f₂) ∧
   (IsLocalRing R → ∀ (Y₃ : AbelianSchemeWithAction₂ O R g) (c₃ : Cl.Pic Y₃.X.A) a₁ a₂ s, IsPol Y₃ c₃ t → L.IsFrobeniusType₂ w c c₁ a₁ → L.IsFrobeniusType₂ w c₁ c₂ a₂ →
     L.IsHeckeTypeIsogeny w 4 c₃ c₂ s → ∃ h, L.IsPhi w c c₃ h ∧ Hom.comp s h = Hom.comp a₂ a₁)
-inductive PhiIsogenyChain {O : Type} [CommRing O] [StarRing O] {W : Type} [Fintype W] (L : SplitPlaceIdempotents₂ O W) {R : Type} [CommRing R] {g : ℕ}
-    (t : ℕ) (X : AbelianSchemeWithAction₂ O R g) (c : Cl.Pic X.X.A) : List W → Tgt X t → Prop
-  | nil (h : IsPol X c t) : PhiIsogenyChain L t X c [] ⟨X, c, h, Hom.id X.X⟩
-  | cons (w : W) (ws : List W) (y : Tgt X t) (Z : AbelianSchemeWithAction₂ O R g) (c' : Cl.Pic Z.X.A) (hp : IsPol Z c' t) (h : Hom y.Y.X Z.X) :
-      PhiIsogenyChain L t X c ws y → L.IsPhi w y.c c' h → PhiIsogenyChain L t X c (w :: ws) ⟨Z, c', hp, Hom.comp h y.f⟩
-def AllPhi : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents₂ O W) (g : ℕ) (R : Type) [CommRing R] [IsNoetherianRing R], (L.l : R) = 0 → ∀ (t : ℕ) (X X' : AbelianSchemeWithAction₂ O R g) (c : Cl.Pic X.X.A) (ws : List W) (y : Tgt X t)
-  (τ : L.FrobeniusTwist₂ 2 X X'), ¬ L.l ∣ t → IsPol X c t → ws ≠ [] → ws.Nodup → (∀ w, w ∈ ws ↔ L.c w ∉ ws) → PhiIsogenyChain L t X c ws y →
-  IsoBy y.c (Cl.pbc τ.gA c) y.f (L.l ^ (ws.length - 1) • τ.F)
 def FrobeniusAtPlaceRecognition : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
   (L : SplitPlaceIdempotents₂ O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 → ∀ (w : W) (t : ℕ) (X Y : AbelianSchemeWithAction₂ O κ g) (c : Cl.Pic X.X.A) (c' : Cl.Pic Y.X.A), ¬ L.l ∣ t →
   L.HasHeightFourDimensionTwo X → IsPol X c t → IsPol Y c' t →

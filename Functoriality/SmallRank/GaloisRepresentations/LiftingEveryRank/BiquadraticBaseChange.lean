@@ -190,18 +190,6 @@ theorem automorphyLiftingStepCM_of (hE : LiftG) (hO : AutomorphyLifting.LiftG) (
   obtain ⟨π₁, x, y, z⟩ := key
   exact ⟨π₁, (irreducible_of_lf L').1, x, regularAlgebraic_of_arithmeticProgression π₁ ou.pos ha y, y, z⟩
 
-theorem automorphyLiftingSplitCM_of (hE : LiftB) (hU : T.UpF) (hD : T.BiquadraticDescent) : AutomorphyLiftingSplitCM := by
-  intro n
-  obtain ⟨C, hC⟩ := hE n
-  refine ⟨C, fun l _ K _ _ ι π r R one lg w s att L bx => ?_⟩
-  obtain ⟨B, hB⟩ := hU l n K ι π r R one w.1 ⟨0, w.2⟩ att L
-  obtain ⟨π₀, x, y, z⟩ := hD l n 1 K ι R B one L.rep L.pol fun Q hQ => by
-    obtain ⟨fd, le, L', sp, π', c', -, a', w', s'⟩ := hB Q hQ
-    obtain ⟨π₁, w₁, a₁⟩ := hC l Q.k ι π' r R one fd
-      ⟨lg.1, fun P hP hl g hg => sp P hP hl ⟨hg, lg.2 P hP hl hg⟩⟩ ⟨c', w' w.2⟩
-      (fun P hP m => s' P hP m (s P hP m)) a' L' fun P hP m => LiftBaseChangeFields.box_up le (sp P hP m) (bx P hP m)
-    exact ⟨π₁, (irreducible_of_lf L').1, w₁.1, ⟨0, w₁.2⟩, (kb.weight_zero_iff_arith_progression_one π₁).1 w₁.2, a₁⟩
-  exact ⟨π₀, ⟨x, (kb.weight_zero_iff_arith_progression_one π₀).2 y⟩, z⟩
 end AutomorphyLifting.E
 end
 end

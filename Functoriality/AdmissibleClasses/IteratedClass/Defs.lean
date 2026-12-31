@@ -16,7 +16,6 @@ def SolubleTensorProduct (F k : Fld) [NumberField F] : Prop := F ≤ k ∧
 def IsIterationField (k : Fld) : Prop := ∃ (F : Fld) (_ : NumberField F), SolubleTensorProduct F k
 def T4 (k : Fld) : Prop := ∀ [NumberField k] (π : AutomorphicRepresentationsGL.UC k), CMBaseChange.IsTemperedAlmostEverywhere₃ {TotallyRealFunctoriality.ofUnitaryCusp π} → TotallyRealAndCMFunctoriality.Tempered π
 def IsRestrictedIterationField (k : Fld) : Prop := IsIterationField k ∧ T4 k
-def GqC (k : Fld) : Prop := IsIterationField k ∧ CyclicBaseChange.C.TCx k
 def Prim (k K : Fld) (N : ℕ) : Prop := k ≤ K ∧ 0 < N ∧ ∃ (A : Type) (_ : Group A) (ξ : Gal k →* A),
   (∀ g, ξ g = 1 ↔ (g : G) ∈ Gal K) ∧ ∀ g, ξ g ^ N = 1 ∧ (ξ g = 1 ∨ (orderOf (ξ g)).Prime)
 section
@@ -73,9 +72,6 @@ def TensorProductAscentReduction : Prop := StrongMultiplicityOneCoprime → Towe
 def AdmissibleInClassReduction : Prop := SolubleRationalExtensionFacts → AdmissibleFieldsInClass
 def FieldClassAscentReduction : Prop := CyclicSolubleTranslatesAreSteps → TensorProductAscent → Up IsIterationField
 def WeakTensorProductReduction : Prop := SolubleRationalExtensionFacts → WeakTensorProductOnClass
-def SolubleArtinReduction : Prop := ACa → TowerBaseChange → SolubleRationalExtensionFacts → Up IsIterationField → WeakTensorProductOnClass → SolubleArtinOnClass
 def ExactLiftsOfWeakTensor : Prop := ACa → Up IsIterationField → WeakTensorProductOnClass → SolubleArtinOnClass → LocalSpanOnClass ∧ RealizationComparisonOnClass ∧ T3G ∧ ExactTensorProductOnClass ∧ ExactCyclicLiftOnClass
 def TDelG : Prop := SolubleRationalExtensionFacts → T3G → DelG
-def LowRankTemperedReduction : Prop := SolubleRationalExtensionFacts → LowRankTemperedOnClass
-def IterationClassAscentReduction : Prop := ACa → Up IsIterationField → ExactCyclicLiftOnClass → ClassPropertyAscends → Up IsRestrictedIterationField
 end AdmissibleClasses.Q

@@ -139,9 +139,6 @@ theorem isClopen_ball (r : ℝ) (hr : r ≠ 0) : IsClopen {x : Fv F v | ‖x‖ 
   have := IsUltrametricDist.isClopen_closedBall (0 : Fv F v) hr
   convert this using 1; ext; simp
 theorem isOpen_int : IsOpen {x : Fv F v | ‖x‖ ≤ 1} := (isClopen_ball v 1 one_ne_zero).isOpen
-theorem isClopen_sphere (r : ℝ) (hr : r ≠ 0) : IsClopen {x : Fv F v | ‖x‖ = r} := by
-  have := IsUltrametricDist.isClopen_sphere (0 : Fv F v) hr
-  convert this using 1; ext; simp
 instance fvProper : ProperSpace (Fv F v) := by
   have : LocallyCompactSpace (Fv F v) := (isCompact_int v).locallyCompactSpace_of_mem_nhds_of_addGroup
     (x := 0) ((isOpen_int v).mem_nhds (by simp))

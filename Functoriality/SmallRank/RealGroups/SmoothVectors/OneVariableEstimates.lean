@@ -122,44 +122,6 @@ theorem norm_mono {H : Fin n → ℝ} (h : InPositiveChamber H) (i : Fin n) {t :
     have := h.2 j
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Real.norm_eq_abs]
     rw [abs_of_nonneg this]; exact le_trans (by linarith) (le_abs_self _)
-theorem sort_ex (lam : Fin n → ℕ) (p : Equiv.Perm (Fin n)) (e : Fin n → ℤˣ) (i : Fin n)
-    (h : ∑ j ∈ Iic i, ((e j : ℤ) : ℝ) * lam (p j) < 0) : ∃ (p' : Equiv.Perm (Fin n)) (e' : Fin n → ℤˣ),
-    (∀ k, ∑ j ∈ Iic k, ((e' j : ℤ) : ℝ) * lam (p' j) < 0) ∧
-      ∑ j ∈ Iic i, ((e' j : ℤ) : ℝ) * lam (p' j) = ∑ j ∈ Iic i, ((e j : ℤ) : ℝ) * lam (p j) := by
-  classical
-  let e1 : Fin n → ℤˣ := fun j => if j ≤ i then e j else -1
-  let x : Fin n → ℝ := fun j => ((e1 j : ℤ) : ℝ) * lam (p j)
-  let g : Fin n → ℕ := fun j => if j ≤ i then if x j < 0 then 0 else 1 else 2
-  let s := Tuple.sort g
-  have m : Monotone (g ∘ s) := Tuple.monotone_sort g
-  have g1 : ∀ j, g j ≤ 1 ↔ j ≤ i := fun j => by simp only [g]; split_ifs <;> simp [*]
-  have T : (Iic i).map s.symm.toEmbedding = Iic i := by
-    have lo : IsLowerSet (((Iic i).map s.symm.toEmbedding : Finset _) : Set (Fin n)) := fun a b l ha => by
-      simp only [mem_coe, mem_map_equiv, Equiv.symm_symm, mem_Iic, ← g1] at ha ⊢
-      exact (m l).trans ha
-    rcases lo.total (t := ((Iic i : Finset _) : Set (Fin n))) (by rw [coe_Iic]; exact isLowerSet_Iic i) with q | q
-    · exact eq_of_subset_of_card_le q (by simp)
-    · exact (eq_of_subset_of_card_le q (by simp)).symm
-  have T' : ∀ j, s j ≤ i ↔ j ≤ i := fun j => by simpa using Finset.ext_iff.1 T j
-  have e2 : ∑ j ∈ Iic i, x (s j) = ∑ j ∈ Iic i, ((e j : ℤ) : ℝ) * lam (p j) := by
-    conv_lhs => rw [← T, sum_map]
-    exact sum_congr rfl fun j hj => by simp [x, e1, mem_Iic.1 hj]
-  refine ⟨p * s, fun j => e1 (s j), fun k => ?_, e2⟩
-  show ∑ j ∈ Iic k, x (s j) < 0
-  rw [← e2] at h
-  by_cases k1 : k ≤ i
-  · by_cases k2 : x (s k) < 0
-    · refine sum_neg (fun j hj => ?_) ⟨k, by simp⟩
-      have := m (mem_Iic.1 hj)
-      simp only [Function.comp, g, (T' k).2 k1, k2, if_true] at this
-      split_ifs at this <;> first | assumption | omega
-    · refine (sum_le_sum_of_subset_of_nonneg (Iic_subset_Iic.2 k1) fun j hj hj' => ?_).trans_lt h
-      have := m (le_of_not_ge (mt mem_Iic.2 hj'))
-      simp only [Function.comp, g, (T' k).2 k1, (T' j).2 (mem_Iic.1 hj), k2, if_true, if_false] at this
-      split_ifs at this with q; · omega
-      exact not_lt.1 q
-  · refine (sum_le_sum_of_subset_of_nonpos' (Iic_subset_Iic.2 (le_of_not_ge k1)) fun j _ hj' => ?_).trans_lt h
-    simp [x, e1, mt (T' j).1 (mt mem_Iic.2 hj')]
 end LocalHarmonicAnalysis.Hs
 end
 end

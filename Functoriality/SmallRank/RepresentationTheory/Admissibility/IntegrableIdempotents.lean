@@ -28,8 +28,6 @@ structure Ctx (N : Subgroup G) (K : Set G) (a : ℝ → G) (h : G → ℝ) : Pro
 def IsBoundedInducedFunction (N : Subgroup G) (a : ℝ → G) (t : ℝ) (φ : G → ℂ) : Prop := Measurable φ ∧ (∀ g, ‖φ g‖ ≤ 1) ∧
   (∀ n ∈ N, ∀ g, φ (n * g) = φ g) ∧ ∀ s g, φ (a s * g) = exp (↑(s * t) * I) * φ g
 variable {N : Subgroup G} {K : Set G} {a : ℝ → G} {h : G → ℝ} {F f φ : G → ℂ} {t : ℝ}
-theorem int_mul (hF : Integrable F μ) (hm : Measurable φ) {C} (hb : ∀ g, ‖φ g‖ ≤ C) :
-    Integrable (fun g => F g * φ g) μ := hF.mul_bdd hm.aestronglyMeasurable (.of_forall hb)
 theorem fubini_integral_mul_eq_integral_convolution (hf : Integrable f μ) (hF : Integrable F μ) (e : ∀ x, ∫ g, f g * F (g⁻¹ * x) ∂μ = f x)
     (hm : Measurable φ) {C} (hb : ∀ g, ‖φ g‖ ≤ C) :
     ∫ g, f g * φ g ∂μ = ∫ g, f g * ∫ y, F y * φ (g * y) ∂μ ∂μ := by
@@ -79,273 +77,6 @@ theorem P.zero (C : Ctx N K a h) (hF : Integrable F μ) (e : ∀ x, ∫ g, F g *
     | succ m ih => rw [pow_succ]; exact ih.mul C hF e H (by norm_num)
   exact fun φ hφ k hk => ge_of_tendsto' ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).comp
     (tendsto_add_atTop_nat 1)) fun m => this m φ hφ k hk
-theorem near (C : Ctx N K a h) (hF : Integrable F μ) : ∃ δ > 0, ∀ t t', |t - t'| < δ → P μ N K a F t 0 →
-    P μ N K a F t' (1 / 2) := by
-  obtain ⟨g, g1, g2, g3, g4⟩ := hF.exists_hasCompactSupport_integral_sub_le (ε := 1 / 8) (by norm_num)
-  obtain ⟨R, hR⟩ := ((C.cpt.mul g1).image C.hc).isBounded.exists_norm_le
-  set A := ∫ y, ‖g y‖ ∂μ
-  have A0 : 0 ≤ A := integral_nonneg fun _ => norm_nonneg _
-  refine ⟨1 / (4 * (|R| + 1) * (A + 1)), by positivity, fun t t' ht H φ hφ k hk => ?_⟩
-  set ψ := fun x => exp (↑((t - t') * h x) * I)
-  have mψ : Measurable ψ := (by have := C.hc; fun_prop : Continuous ψ).measurable
-  have n1 : ∀ x, ‖ψ x‖ = 1 := fun x => norm_exp_ofReal_mul_I _
-  have b1 : ∀ x, ‖φ x * ψ x‖ ≤ 1 := fun x => by rw [norm_mul, n1, mul_one]; exact hφ.2.1 x
-  have z := H (fun x => φ x * ψ x) ⟨hφ.1.mul mψ, b1, fun n hn x => by simp only [ψ, hφ.2.2.1 n hn, C.hN n hn],
-    fun s x => by
-      simp only [ψ, hφ.2.2.2, C.ha]
-      rw [mul_right_comm, ← exp_add, mul_left_comm, mul_comm _ (φ x), ← exp_add]
-      congr 2; push_cast; ring⟩ k hk
-  have mk := measurable_const_mul (M := G) k
-  rw [← sub_zero (∫ y, _ ∂μ), ← norm_le_zero_iff.1 z, ← integral_sub (int_mul (φ := fun y => φ (k * y)) hF (hφ.1.comp mk) fun _ => hφ.2.1 _)
-    (int_mul (φ := fun y => φ (k * y) * ψ (k * y)) hF ((hφ.1.mul mψ).comp mk) fun _ => b1 _)]
-  refine (norm_integral_le_of_norm_le (g := fun y => ‖F y - g y‖ * 2 + ‖g y‖ * (1 / (4 * (A + 1))))
-    (((hF.sub g4).norm.mul_const _).add (g4.norm.mul_const _)) (.of_forall fun y => ?_)).trans ?_
-  · have b2 : ‖φ (k * y) * (1 - ψ (k * y))‖ ≤ ‖1 - ψ (k * y)‖ := by
-      rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) (hφ.2.1 _)
-    rw [show F y * φ (k * y) - F y * (φ (k * y) * ψ (k * y)) = (F y - g y) * (φ (k * y) * (1 - ψ (k * y))) +
-      g y * (φ (k * y) * (1 - ψ (k * y))) by ring]
-    refine (norm_add_le _ _).trans (add_le_add ?_ ?_) <;> rw [norm_mul]
-    · refine mul_le_mul_of_nonneg_left (b2.trans ((norm_sub_le _ _).trans ?_)) (norm_nonneg _)
-      rw [n1]; norm_num
-    · by_cases gy : g y = 0
-      · simp [gy]
-      refine mul_le_mul_of_nonneg_left (b2.trans ?_) (norm_nonneg _)
-      have r := hR _ ⟨_, ⟨k, hk, y, subset_tsupport _ gy, rfl⟩, rfl⟩
-      rw [norm_sub_rev, show ψ (k * y) = exp (I * ↑((t - t') * h (k * y))) by rw [mul_comm I]]
-      refine Real.norm_exp_I_mul_ofReal_sub_one_le.trans ?_
-      rw [norm_mul]
-      refine (mul_le_mul ht.le (r.trans ((le_abs_self R).trans (le_add_of_nonneg_right zero_le_one)))
-        (norm_nonneg _) (by positivity)).trans_eq ?_
-      field_simp
-  · have j1 : Integrable (fun y => ‖F y - g y‖) μ := (hF.sub g4).norm
-    rw [integral_add (j1.mul_const _) (g4.norm.mul_const _), integral_mul_const, integral_mul_const]
-    have : A * (1 / (4 * (A + 1))) ≤ 1 / 4 := by
-      rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
-    linarith
-theorem far (C : Ctx N K a h) (hF : Integrable F μ) : ∃ t, P μ N K a F t (1 / 2) := by
-  obtain ⟨g, g1, g2, g3, g4⟩ := hF.exists_hasCompactSupport_integral_sub_le (ε := 1 / 4) (by norm_num)
-  have e1 := EisensteinContinuation.N.L1_near μ g3 g1 (δ := 1 / 2) (by norm_num)
-  have e2 : ∀ᶠ s in 𝓝 (0 : ℝ), ∀ k ∈ K, ∫ y, ‖g ((k⁻¹ * (a s)⁻¹ * k)⁻¹ * y) - g y‖ ∂μ ≤ 1 / 2 :=
-    C.cpt.eventually_forall_of_forall_eventually fun k _ =>
-      ((by have := C.ac; fun_prop : Continuous fun p : ℝ × G => p.2⁻¹ * (a p.1)⁻¹ * p.2).tendsto' (0, k) 1
-        (by simp [C.a0])).eventually e1
-  obtain ⟨s, hs, s0⟩ := ((e2.filter_mono nhdsWithin_le_nhds).and
-    (self_mem_nhdsWithin (s := {(0 : ℝ)}ᶜ))).exists
-  refine ⟨Real.pi / s, fun φ hφ k hk => ?_⟩
-  set c := (k⁻¹ * (a s)⁻¹ * k)⁻¹
-  have mk : Measurable fun y => φ (k * y) := hφ.1.comp (measurable_const_mul (M := G) k)
-  have q : ∫ y, F (c * y) * φ (k * y) ∂μ = -∫ y, F y * φ (k * y) ∂μ := by
-    rw [← integral_mul_left_eq_self (fun y => F y * φ (k * y)) c, ← integral_neg]
-    refine integral_congr_ae (.of_forall fun y => ?_)
-    have : s * (Real.pi / s) = Real.pi := mul_div_cancel₀ _ s0
-    simp only [show k * (c * y) = a s * (k * y) by simp [c, mul_assoc], hφ.2.2.2, this, exp_pi_mul_I]; ring
-  have ic : ∀ {f : G → ℂ}, Integrable f μ → Integrable (fun y => f (c * y)) μ := fun h => h.comp_mul_left c
-  have b : ‖∫ y, F y * φ (k * y) ∂μ - ∫ y, F (c * y) * φ (k * y) ∂μ‖ ≤ 1 := by
-    rw [← integral_sub (int_mul hF mk fun _ => hφ.2.1 _) (int_mul (ic hF) mk fun _ => hφ.2.1 _)]
-    have j1 : Integrable (fun y => ‖F y - g y‖) μ := (hF.sub g4).norm
-    have j2 : Integrable (fun y => ‖g (c * y) - g y‖) μ := ((ic g4).sub g4).norm
-    have j3 : Integrable (fun y => ‖F y - g y‖ + ‖g (c * y) - g y‖) μ := j1.add j2
-    refine (norm_integral_le_of_norm_le (g := fun y => ‖F y - g y‖ + ‖g (c * y) - g y‖ + ‖F (c * y) - g (c * y)‖)
-      ((j1.add j2).add (j1.comp_mul_left c)) (.of_forall fun y => ?_)).trans ?_
-    · rw [← sub_mul, norm_mul]
-      refine (mul_le_of_le_one_right (norm_nonneg _) (hφ.2.1 _)).trans ?_
-      rw [show F y - F (c * y) = (F y - g y) - (g (c * y) - g y) - (F (c * y) - g (c * y)) by ring]
-      exact (norm_sub_le _ _).trans (add_le_add (norm_sub_le _ _) le_rfl)
-    · rw [integral_add j3 (j1.comp_mul_left c), integral_add j1 j2,
-        integral_mul_left_eq_self (fun y => ‖F y - g y‖) c]
-      have := hs k hk
-      linarith
-  rw [q, sub_neg_eq_add, ← two_mul, norm_mul, Complex.norm_ofNat] at b
-  linarith
-theorem kill (C : Ctx N K a h) (hF : Integrable F μ) (e : ∀ x, ∫ g, F g * F (g⁻¹ * x) ∂μ = F x)
-    (hf : Integrable f μ) (e' : ∀ x, ∫ g, f g * F (g⁻¹ * x) ∂μ = f x) (hφ : IsBoundedInducedFunction N a t φ) :
-    ∫ g, f g * φ g ∂μ = 0 := by
-  obtain ⟨δ, d0, hd⟩ := near C hF
-  obtain ⟨t0, h0⟩ := far C hF
-  have cl : IsClopen {t | P μ N K a F t 0} := ⟨isClosed_of_closure_subset fun t ht => by
-      obtain ⟨t', a1, a2⟩ := Metric.mem_closure_iff.1 ht δ d0
-      exact (hd t' t (by rwa [abs_sub_comm]) a1).zero C hF e,
-    Metric.isOpen_iff.2 fun t ht => ⟨δ, d0, fun t' h' => (hd t t' (by rwa [abs_sub_comm]) ht).zero C hF e⟩⟩
-  have H : P μ N K a F t 0 := Set.eq_univ_iff_forall.1 (cl.eq_univ ⟨t0, h0.zero C hF e⟩) t
-  rw [fubini_integral_mul_eq_integral_convolution hf hF e' hφ.1 hφ.2.1]
-  simp [norm_le_zero_iff.1 (H.all C hφ _)]
-end LocalHarmonicAnalysis.IntegrableIdempotent
-end
-end
-section
-open MeasureTheory Filter Topology Complex Pointwise FourierTransform
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace LocalHarmonicAnalysis.IntegrableIdempotent
-open SymplecticTransfer
-variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]
-  [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] {μ : Measure G} [μ.IsHaarMeasure]
-  {N : Subgroup G} {K : Set G} {a : ℝ → G} {h : G → ℝ} {F f φ : G → ℂ}
-theorem four (C : Ctx N K a h) (hf : Integrable f μ) (H : ∀ t φ, IsBoundedInducedFunction N a t φ → ∫ g, f g * φ g ∂μ = 0)
-    (hc : Continuous φ) (hb : ∀ g, ‖φ g‖ ≤ 1) (hN : ∀ n ∈ N, ∀ g, φ (n * g) = φ g) {R : ℝ} (R0 : 0 < R)
-    (hs : ∀ g, φ g ≠ 0 → |h g| ≤ R) : ∫ g, f g * φ g ∂μ = 0 := by
-  have ac := C.ac
-  have bd : ∀ g s, ‖φ (a s * g)‖ ≤ (Set.Icc (-R - h g) (R - h g)).indicator 1 s := fun g s => by
-    by_cases z : φ (a s * g) = 0
-    · rw [z, norm_zero]; exact Set.indicator_nonneg (fun _ _ => zero_le_one) _
-    · have := abs_le.1 (hs _ z)
-      rw [C.ha] at this
-      rw [Set.indicator_of_mem (by constructor <;> linarith [this.1, this.2])]; exact hb _
-  have ii : ∀ g, Integrable ((Set.Icc (-R - h g) (R - h g)).indicator (1 : ℝ → ℝ)) := fun g =>
-    (integrable_indicator_iff measurableSet_Icc).2 (integrableOn_const (by simp))
-  have iv : ∀ g, ∫ s, (Set.Icc (-R - h g) (R - h g)).indicator (1 : ℝ → ℝ) s = 2 * R := fun g => by
-    rw [integral_indicator_one measurableSet_Icc, Real.volume_real_Icc_of_le (by linarith)]; ring
-  have m0 : Measurable fun p : G × ℝ => φ (a p.2 * p.1) := (by fun_prop : Continuous _).measurable
-  have i2 : ∀ e : ℝ → ℂ, Continuous e → (∀ s, ‖e s‖ = 1) →
-      Integrable (Function.uncurry fun g s => f g * (e s * φ (a s * g))) (μ.prod volume) := fun e ec e1 => by
-    have m : AEStronglyMeasurable (Function.uncurry fun g s => f g * (e s * φ (a s * g))) (μ.prod volume) :=
-      hf.1.comp_fst.mul ((ec.measurable.comp measurable_snd).mul m0).aestronglyMeasurable
-    have b : ∀ g s, ‖f g * (e s * φ (a s * g))‖ ≤ ‖f g‖ * (Set.Icc (-R - h g) (R - h g)).indicator 1 s :=
-      fun g s => by rw [norm_mul, norm_mul, e1, one_mul]; exact mul_le_mul_of_nonneg_left (bd g s) (norm_nonneg _)
-    have i : ∀ g, Integrable fun s => f g * (e s * φ (a s * g)) := fun g =>
-      ((ii g).const_mul _).mono' (by fun_prop : Continuous _).aestronglyMeasurable (.of_forall (b g))
-    refine (integrable_prod_iff m).2 ⟨.of_forall i, (hf.norm.mul_const (2 * R)).mono' m.norm.integral_prod_right'
-      (.of_forall fun g => ?_)⟩
-    rw [Real.norm_of_nonneg (integral_nonneg fun _ => norm_nonneg _), ← iv g, ← integral_const_mul]
-    exact integral_mono (i g).norm ((ii g).const_mul _) (b g)
-  set Φ : ℝ → ℂ := fun s => ∫ g, f g * φ (a s * g) ∂μ
-  have Φc : Continuous Φ := continuous_of_dominated (bound := fun g => ‖f g‖)
-    (fun s => hf.1.mul (by fun_prop : Continuous _).aestronglyMeasurable)
-    (fun s => .of_forall fun g => by rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (hb _))
-    hf.norm (.of_forall fun g => by fun_prop)
-  have Φi : Integrable Φ := by
-    simpa using (i2 (fun _ => 1) continuous_const (by simp)).integral_prod_right
-  have z : 𝓕 Φ = 0 := funext fun w => by
-    set e : ℝ → ℂ := fun s => exp (↑(-2 * Real.pi * s * w) * I)
-    have ec : Continuous e := by fun_prop
-    have e1 : ∀ s, ‖e s‖ = 1 := fun s => norm_exp_ofReal_mul_I _
-    have c0 : ((2 * R : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : 2 * R ≠ 0)
-    have := H (2 * Real.pi * w) (fun g => ((2 * R : ℝ) : ℂ)⁻¹ * ∫ s, e s * φ (a s * g)) ⟨?_, fun g => ?_,
-      fun n hn g => ?_, fun r g => ?_⟩
-    · simp only [mul_left_comm _ ((2 * R : ℝ) : ℂ)⁻¹, integral_const_mul, mul_eq_zero, inv_eq_zero, c0,
-        false_or] at this
-      rw [Real.fourier_real_eq_integral_exp_smul]
-      simp only [← integral_const_mul] at this
-      rw [integral_integral_swap (i2 e ec e1)] at this
-      refine Eq.trans (integral_congr_ae (.of_forall fun s => ?_)) this
-      simp only [mul_left_comm _ (e s), integral_const_mul]; rfl
-    · exact measurable_const.mul (StronglyMeasurable.integral_prod_right (f := fun g s => e s * φ (a s * g))
-        ((ec.measurable.comp measurable_snd).mul m0).stronglyMeasurable).measurable
-    · rw [norm_mul, norm_inv, norm_real, Real.norm_of_nonneg (by positivity), inv_mul_le_iff₀ (by positivity),
-        mul_one, ← iv g]
-      exact norm_integral_le_of_norm_le (ii g) (.of_forall fun s => by rw [norm_mul, e1, one_mul]; exact bd g s)
-    · have : ∀ s, φ (a s * (n * g)) = φ (a s * g) := fun s => by
-        rw [← hN _ (C.nor s n hn) (a s * g)]; congr 1; group
-      simp only [this]
-    · rw [mul_left_comm, ← integral_const_mul (exp _),
-        ← integral_add_right_eq_self (fun s => exp (↑(r * (2 * Real.pi * w)) * I) * (e s * φ (a s * g))) r]
-      refine congrArg _ (integral_congr_ae (.of_forall fun s => ?_))
-      simp only [C.add, mul_assoc (a s), e, ← mul_assoc (exp _), ← exp_add]
-      congr 2; push_cast; ring
-  have := Φc.fourierInv_fourier_eq Φi (by rw [z]; exact integrable_zero _ _ _)
-  have h0 := congrFun this 0
-  rw [z] at h0
-  simpa [Φ, C.a0, Real.fourierInv_eq] using h0.symm
-theorem avg (hN : IsClosed (N : Set G)) (ν : Measure N) [ν.IsHaarMeasure] {α : G → ℂ} (hc : Continuous α)
-    (hs : HasCompactSupport α) (y : G) : let φ := fun g => ∫ n : N, α ((n.1 * y)⁻¹ * g) ∂ν
-    Continuous φ ∧ (∀ g, Integrable (fun n : N => α ((n.1 * y)⁻¹ * g)) ν) ∧ (∀ n ∈ N, ∀ g, φ (n * g) = φ g) ∧
-    (∀ g, φ g ≠ 0 → ∃ n ∈ N, ∃ z ∈ tsupport α, g = n * (y * z)) ∧ ∃ B, 0 < B ∧ ∀ g, ‖φ g‖ ≤ B := by
-  intro φ
-  have := locallyCompactSpace_closed_subgroup hN
-  have cp : ∀ S : Set G, IsCompact S → ∃ T : Set N, IsCompact T ∧ ∀ g ∈ S, ∀ n ∉ T, α ((n.1 * y)⁻¹ * g) = 0 :=
-    fun S hS => ⟨_, hN.isClosedEmbedding_subtypeVal.isCompact_preimage
-      ((hS.mul hs.inv).mul (isCompact_singleton (x := y⁻¹))), fun g hg n hn => not_not.1 fun e =>
-        hn ⟨_, ⟨g, hg, _, Set.inv_mem_inv.2 (subset_tsupport _ e), rfl⟩, _, rfl, by simp⟩⟩
-  have c : Continuous φ := continuous_iff_continuousAt.2 fun g => by
-    obtain ⟨S, a1, a2⟩ := exists_compact_mem_nhds g
-    obtain ⟨T, b1, b2⟩ := cp S a1
-    exact (continuousOn_integral_of_compact_support (f := fun g (n : N) => α ((n.1 * y)⁻¹ * g)) b1
-      (by fun_prop : Continuous _).continuousOn fun p x hp hx => b2 p hp x hx).continuousAt a2
-  have i : ∀ n ∈ N, ∀ g, φ (n * g) = φ g := fun n hn g => by
-    simp only [φ]
-    rw [← integral_mul_left_eq_self _ (⟨n, hn⟩ : N)]; simp [mul_assoc]
-  have s : ∀ g, φ g ≠ 0 → ∃ n ∈ N, ∃ z ∈ tsupport α, g = n * (y * z) := fun g hg => by
-    obtain ⟨n, hn⟩ : ∃ n : N, α ((n.1 * y)⁻¹ * g) ≠ 0 := by
-      by_contra! z; exact hg (by simp only [φ, z, integral_zero])
-    exact ⟨n, n.2, _, subset_tsupport _ hn, by group⟩
-  obtain ⟨B, hB⟩ := ((hs.image (continuous_const_mul y)).image c).isBounded.exists_norm_le
-  refine ⟨c, fun g => ?_, i, s, |B| + 1, by positivity, fun g => ?_⟩
-  · obtain ⟨T, b1, b2⟩ := cp _ (isCompact_singleton (x := g))
-    exact (by fun_prop : Continuous _).integrable_of_hasCompactSupport (.intro b1 (b2 g rfl))
-  · by_cases z0 : φ g = 0
-    · rw [z0, norm_zero]; positivity
-    obtain ⟨n, hn, z, hz, rfl⟩ := s g z0
-    rw [i n hn]
-    exact (hB _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩).trans ((le_abs_self B).trans (by linarith))
-theorem cusp (C : Ctx N K a h) (hN : IsClosed (N : Set G)) (ν : Measure N) [ν.IsHaarMeasure]
-    (hf : Integrable f μ) (H : ∀ t φ, IsBoundedInducedFunction N a t φ → ∫ g, f g * φ g ∂μ = 0) {α : G → ℂ} (hc : Continuous α)
-    (hs : HasCompactSupport α) (e : ∀ g, f g = ∫ z, α z * f (g * z) ∂μ) (y : G) :
-    Integrable (fun n : N => f (n.1 * y)) ν ∧ ∫ n : N, f (n.1 * y) ∂ν = 0 := by
-  have := locallyCompactSpace_closed_subgroup hN
-  obtain ⟨c1, c2, c3, c4, B, B0, c5⟩ := avg hN ν hc hs y
-  obtain ⟨-, -, -, -, B', -, d5⟩ := avg (α := fun g => (‖α g‖ : ℂ)) hN ν (by fun_prop)
-    (hs.norm.comp_left (g := ofReal) rfl) y
-  have m : AEStronglyMeasurable (Function.uncurry fun g (n : N) => f g * α ((n.1 * y)⁻¹ * g)) (μ.prod ν) :=
-    hf.1.comp_fst.mul (by fun_prop : Continuous fun p : G × N => α ((p.2.1 * y)⁻¹ * p.1)).aestronglyMeasurable
-  have i : Integrable (Function.uncurry fun g (n : N) => f g * α ((n.1 * y)⁻¹ * g)) (μ.prod ν) := by
-    refine (integrable_prod_iff m).2 ⟨.of_forall fun g => (c2 g).const_mul (f g),
-      (hf.norm.mul_const B').mono' m.norm.integral_prod_right' (.of_forall fun g => ?_)⟩
-    have := d5 g
-    simp only [integral_complex_ofReal, norm_real] at this
-    simp only [Function.uncurry, norm_mul, integral_const_mul, norm_norm]
-    exact mul_le_mul_of_nonneg_left this (norm_nonneg _)
-  have q : ∀ n : N, ∫ g, f g * α ((n.1 * y)⁻¹ * g) ∂μ = f (n.1 * y) := fun n => by
-    rw [e, ← integral_mul_left_eq_self _ (n.1 * y)]
-    simp only [inv_mul_cancel_left, mul_comm (α _)]
-  refine ⟨by simpa only [Function.uncurry, q] using i.integral_prod_right, ?_⟩
-  obtain ⟨R, hR⟩ := ((hs.image (continuous_const_mul y)).image C.hc).isBounded.exists_norm_le
-  have b0 : (B : ℂ) ≠ 0 := by exact_mod_cast B0.ne'
-  have := four C hf H (φ := fun g => (B : ℂ)⁻¹ * ∫ n : N, α ((n.1 * y)⁻¹ * g) ∂ν) (continuous_const.mul c1)
-    (fun g => by
-      rw [norm_mul, norm_inv, norm_real, Real.norm_of_nonneg B0.le, inv_mul_le_iff₀ B0, mul_one]; exact c5 g)
-    (fun n hn g => congrArg _ (c3 n hn g)) (R := |R| + 1) (by positivity) fun g hg => by
-      obtain ⟨n, hn, z, hz, rfl⟩ := c4 g (right_ne_zero_of_mul hg)
-      rw [C.hN n hn]
-      exact (hR _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩).trans ((le_abs_self R).trans (by linarith))
-  simp only [mul_left_comm _ (B : ℂ)⁻¹, integral_const_mul, mul_eq_zero, inv_eq_zero, b0, false_or] at this
-  simp only [← integral_const_mul] at this
-  rw [integral_integral_swap i] at this
-  simpa only [q] using this
-theorem coeff [μ.IsMulRightInvariant] (C : Ctx N K a h) (hN : IsClosed (N : Set G)) (ν : Measure N)
-    [ν.IsHaarMeasure] (σ : URep G) {u u' : σ.E} (i1 : Integrable (σ.co u u) μ) (i2 : Integrable (σ.co u u') μ)
-    {α : G → ℂ} (hc : Continuous α) (hs : HasCompactSupport α) (e : ∫ g, α g • σ.ρ g u ∂μ = u) (x y : G) :
-    Integrable (fun n : N => σ.co u u' (x * n.1 * y)) ν ∧ ∫ n : N, σ.co u u' (x * n.1 * y) ∂ν = 0 := by
-  by_cases h0 : u = 0
-  · simp [URep.co, h0]
-  have cc := WhittakerFunctionals.co_cont σ
-  obtain ⟨d, d0, hd⟩ := WhittakerFunctionals.orth σ μ ⟨u, h0, (memLp_two_iff_integrable_sq_norm (cc u u).aestronglyMeasurable).2
-    ((i1.norm.mul_const (‖u‖ * ‖u‖)).mono' (by fun_prop : Continuous _).aestronglyMeasurable (.of_forall fun g => by
-      rw [Real.norm_of_nonneg (sq_nonneg _), sq]
-      exact mul_le_mul_of_nonneg_left ((norm_inner_le_norm _ _).trans
-        (by rw [LinearIsometryEquiv.norm_map])) (norm_nonneg _)))⟩
-  set c : ℂ := d * (inner ℂ u u)⁻¹
-  have cv : ∀ w x z, ∫ g, σ.co u w (x * g) * (c * σ.co u u (g⁻¹ * z)) ∂μ = σ.co u w (x * z) := fun w x z => by
-    have := (hd u (σ.ρ z u) u (σ.ρ x⁻¹ w)).2
-    have d1 : (d : ℂ) ≠ 0 := by exact_mod_cast d0.ne'
-    have u1 : inner ℂ u u ≠ (0 : ℂ) := inner_self_ne_zero.2 h0
-    have r : ∀ g, σ.co u w (x * g) = σ.co u (σ.ρ x⁻¹ w) g := fun g => by
-      simp only [URep.co, WhittakerFunctionals.rho_adj, inv_inv, map_mul]; rfl
-    have r' : ∀ g, σ.co u u (g⁻¹ * z) = starRingEnd ℂ (σ.co u (σ.ρ z u) g) := fun g => by
-      rw [URep.co, URep.co, inner_conj_symm, WhittakerFunctionals.rho_adj, map_mul]; rfl
-    simp only [r, r', mul_left_comm _ c, integral_const_mul, this]
-    simp only [c, URep.co]; field_simp
-  simp only [mul_assoc x]
-  refine cusp (f := fun g => σ.co u u' (x * g)) C hN ν (i2.comp_mul_left x) (fun t φ hφ =>
-    kill (F := fun g => c * σ.co u u g) C (i1.const_mul c) (fun z => ?_) (i2.comp_mul_left x) (cv u' x) hφ)
-    hc hs (fun g => ?_) y
-  · simp only [mul_assoc c, integral_const_mul]
-    simpa only [one_mul] using congrArg (c * ·) (cv u 1 z)
-  · have hi : Integrable (fun g => α g • σ.ρ g u) μ :=
-      (hc.smul (σ.cont u)).integrable_of_hasCompactSupport hs.smul_right
-    have := ((innerSL ℂ u').comp (σ.ρ (x * g)).toContinuousLinearEquiv.toContinuousLinearMap).integral_comp_comm hi
-    rw [e] at this
-    refine this.symm.trans (integral_congr_ae (.of_forall fun z => ?_))
-    simp [URep.co, ← mul_assoc]
 end LocalHarmonicAnalysis.IntegrableIdempotent
 end
 end
@@ -355,11 +86,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer AdelicSymplecticBasics
-def HarishChandraIntegrableCoeffCuspidal (n : ℕ) : Prop := ∀ (σ : URep (Sp n ℝ)) (μ : Measure (Sp n ℝ)), μ.IsHaarMeasure →
-  (∀ u u', σ.IsKFiniteVector (Kre n) u → σ.IsKFiniteVector (Kre n) u' → Integrable (σ.co u u') μ) →
-  ∀ u u', σ.IsKFiniteVector (Kre n) u → σ.IsKFiniteVector (Kre n) u' →
-  ∀ j, 1 ≤ j → j ≤ n → ∀ ν : Measure (unipotentRadicalSp (maximalParabolicWeight n j) ℝ), ν.IsHaarMeasure → ∀ x y,
-    Integrable (fun a => σ.co u u' (x * a.1 * y)) ν ∧ ∫ a, σ.co u u' (x * a.1 * y) ∂ν = 0
 namespace IntegrableIdempotent
 variable {n : ℕ}
 def Par (wt : Fin n ⊕ Fin n → ℤ) (g : Sp n ℝ) : Prop := ∀ a b, wt a < wt b → g.val a b = 0
@@ -369,77 +95,8 @@ theorem Par.mul {wt} {g h : Sp n ℝ} (hg : Par wt g) (hh : Par wt h) : Par wt (
   by_cases k : wt a < wt c
   · rw [hg a c k, zero_mul]
   · rw [hh c b (by omega), mul_zero]
-theorem diagonal_mem_parabolic (wt) (T : Fin n → ℝ) : Par wt (dgR T) := fun a b hab => by
-  rw [WhittakerFunctionals.realDiagonalSp_val, diagonal_apply_ne _ (by rintro rfl; omega)]
-theorem par_B (j : ℕ) {u} (hu : u ∈ unipotentRadicalSp (wtB n) ℝ) : Par (maximalParabolicWeight n j) u := fun a b hab => by
-  rw [mem_unipotentRadicalSp.1 hu a b, one_apply_ne (by rintro rfl; omega)]
-  rcases a with a | a <;> rcases b with b | b <;> simp only [maximalParabolicWeight, wtB, Sum.elim_inl, Sum.elim_inr] at hab ⊢ <;>
-    split_ifs at hab <;> omega
-def aj (j : Fin n) (s : ℝ) : Sp n ℝ := dgR fun i => if i ≤ j then s else 0
-theorem weight_ite_eq_mul_maximalParabolicWeight (j : Fin n) (s : ℝ) (a) : wtL (fun i => if i ≤ j then s else 0) a = s * maximalParabolicWeight n (j + 1) a := by
-  rcases a with a | a <;> simp only [wtL, maximalParabolicWeight, Sum.elim_inl, Sum.elim_inr, Nat.lt_succ_iff, Fin.le_def] <;>
-    split_ifs <;> simp
 theorem realDiagonal_inv (H : Fin n → ℝ) : (dgR H)⁻¹ = dgR (-H) := inv_eq_of_mul_eq_one_right (by rw [← realDiagonal_add]; simp)
-theorem ctx (j : Fin n) : Ctx (unipotentRadicalSp (maximalParabolicWeight n (j + 1)) ℝ) (Kre n) (aj j)
-    fun g => -Real.log (WhittakerFunctionals.gram j g) / (2 * Fintype.card {i : Fin n // i ≤ j}) where
-  cpt := Kre_compact
-  one := one_mem _
-  ac := continuous_symplectic_of_entries fun a b => by
-    simp only [aj, WhittakerFunctionals.realDiagonalSp_val, weight_ite_eq_mul_maximalParabolicWeight, diagonal_apply]; split_ifs <;> fun_prop
-  a0 := by simp only [aj, ite_self]; exact realDiagonal_zero
-  add := fun s t => by rw [aj, aj, aj, ← realDiagonal_add]; congr 1; funext i; simp only [Pi.add_apply]; split_ifs <;> simp
-  hc := by
-    have : Continuous (WhittakerFunctionals.lowerRowsUpTo j) := continuous_matrix fun a b => continuous_symplectic_entry _ _
-    exact ((this.matrix_mul this.matrix_transpose).matrix_det.log fun g => (WhittakerFunctionals.gram_pos j g).ne').neg.div_const _
-  hN := fun x hx g => by
-    have : WhittakerFunctionals.lowerRowsUpTo j (x * g) = WhittakerFunctionals.lowerRowsUpTo j g := by
-      ext i b
-      simp only [WhittakerFunctionals.lowerRowsUpTo, submatrix_apply, Submonoid.coe_mul, mul_apply, id]
-      have q : ∀ c, maximalParabolicWeight n (j + 1) (.inr i.1) ≤ maximalParabolicWeight n (j + 1) c := fun c => by
-        have := i.2
-        rcases c with c | c <;> simp only [maximalParabolicWeight, Sum.elim_inl, Sum.elim_inr] <;> split_ifs <;> omega
-      rw [Finset.sum_congr rfl fun c _ => by rw [mem_unipotentRadicalSp.1 hx (.inr i.1) c (q c)], ← mul_apply, Matrix.one_mul]
-    simp only [WhittakerFunctionals.gram, this]
-  ha := fun s g => by
-    have : WhittakerFunctionals.lowerRowsUpTo j (aj j s * g) = Real.exp (-s) • WhittakerFunctionals.lowerRowsUpTo j g := by
-      ext i b
-      simp [WhittakerFunctionals.lowerRowsUpTo, aj, WhittakerFunctionals.realDiagonalSp_val, wtL, i.2]
-    have c : (Fintype.card {i : Fin n // i ≤ j} : ℝ) ≠ 0 := by
-      have : Nonempty {i : Fin n // i ≤ j} := ⟨⟨j, le_rfl⟩⟩
-      exact_mod_cast Fintype.card_ne_zero
-    have e : WhittakerFunctionals.gram j (aj j s * g) = (Real.exp (-s) * Real.exp (-s)) ^ Fintype.card {i : Fin n // i ≤ j} *
-        WhittakerFunctionals.gram j g := by
-      rw [WhittakerFunctionals.gram, this, transpose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, det_smul, WhittakerFunctionals.gram]
-    rw [e, Real.log_mul (by positivity) (WhittakerFunctionals.gram_pos j g).ne', Real.log_pow, ← Real.exp_add, Real.log_exp]
-    field_simp; ring
-  nor := fun s x hx => diagonal_conj_mem_unipotentRadicalSp _ hx
-  dec := fun x => by
-    obtain ⟨u, T, k, hk, rfl⟩ := HeightCountXiIntegral.iwasawa_decomposition_sp_real x
-    have p1 : Par (maximalParabolicWeight n (j + 1)) (u.1 * dgR T) := (par_B _ u.2).mul (diagonal_mem_parabolic _ _)
-    have p2 : Par (maximalParabolicWeight n (j + 1)) (u.1 * dgR T)⁻¹ := by
-      rw [_root_.mul_inv_rev, realDiagonal_inv]; exact (diagonal_mem_parabolic _ _).mul (par_B _ (inv_mem u.2))
-    refine ⟨u.1 * dgR T, k, hk, (mul_assoc _ _ _).symm, fun y hy => ?_, fun s => ?_⟩ <;>
-      generalize u.1 * dgR T = p at p1 p2
-    · exact mem_unipotentRadicalSp.2 (ConstantTermBlocks.SymplecticTransfer.Rad.conj_par (mem_unipotentRadicalSp.1 hy) p2 p1
-        (by rw [← Submonoid.coe_mul, mul_inv_cancel, OneMemClass.coe_one]))
-    · refine mem_unipotentRadicalSp.2 fun a b hab => ?_
-      rw [← show p.val * (p⁻¹).val = 1 by rw [← Submonoid.coe_mul, mul_inv_cancel, OneMemClass.coe_one],
-        Submonoid.coe_mul, mul_apply, mul_apply]
-      refine Finset.sum_congr rfl fun c _ => ?_
-      rcases lt_trichotomy (maximalParabolicWeight n (j + 1) a) (maximalParabolicWeight n (j + 1) c) with k | k | k
-      · simp [aj, realDiagonal_inv, WhittakerFunctionals.realDiagonalSp_val, p1 a c k]
-      · have : wtL (-fun i => if i ≤ j then s else 0) a = -(s * maximalParabolicWeight n (j + 1) c) := by
-          rw [← k, ← weight_ite_eq_mul_maximalParabolicWeight]; cases a <;> simp [wtL]
-        simp only [aj, realDiagonal_inv, WhittakerFunctionals.realDiagonalSp_val, Submonoid.coe_mul, mul_diagonal, diagonal_mul, this, weight_ite_eq_mul_maximalParabolicWeight]
-        rw [mul_right_comm (Real.exp _), ← Real.exp_add]; simp
-      · rw [p2 c b (by omega), mul_zero, mul_zero]
 end IntegrableIdempotent
-theorem harishChandraDiscreteSeriesCusp' (n : ℕ) (hk : InKFin n) : HarishChandraIntegrableCoeffCuspidal n := by
-  intro σ μ hμ hi u u' hu hu' j h1 h2 ν hν x y
-  obtain ⟨j, rfl⟩ : ∃ i : Fin n, j = i + 1 := ⟨⟨j - 1, by omega⟩, by simp; omega⟩
-  have := WhittakerFunctionals.symplecticReal_haar_isMulRightInvariant μ hμ
-  obtain ⟨α, a1, a2⟩ := (hk σ u hu).2 μ hμ
-  exact IntegrableIdempotent.coeff (IntegrableIdempotent.ctx j) (unipotentRadicalSp_closed _) ν σ (hi u u hu hu) (hi u u' hu hu') a1.cont' a1.1 a2 x y
 end LocalHarmonicAnalysis
 end
 end
@@ -539,7 +196,6 @@ theorem mp_u {u : GL (Fin n) ℝ} (h : UniT u) : MeasurePreserving fun y : S1 n 
     Module.End.one_apply, L, LinearMap.coe_mk, AddHom.coe_mk, sub_mul, one_mul, ← this]
   simp [co]
 def ν0 (n : ℕ) : Measure (NN n) := (volume : Measure (UnipotentCoordinates₅ n)).map (eN n)
-theorem measurePreserving_unipotentChart : MeasurePreserving (eN n) volume (ν0 n) := ⟨(eN n).measurable, rfl⟩
 theorem mp_of {f : NN n → NN n} {g : UnipotentCoordinates₅ n → UnipotentCoordinates₅ n} (hf : Measurable f) {c : ℝ≥0∞} (hg : Measurable g)
     (e : volume.map g = c • volume) (h : ∀ p, f (eN n p) = eN n (g p)) : (ν0 n).map f = c • ν0 n := by
   rw [ν0, Measure.map_map hf (eN n).measurable, show f ∘ eN n = eN n ∘ g from funext h,
@@ -664,7 +320,6 @@ theorem dhalf_dgR_eq_exp_rho (T : Fin n → ℝ) : dhalf (dgR T) = Real.exp (rho
   rw [HeightCountXiIntegral.modulusHalf_realDiagonalTorus, rho, AutomorphicComparison.weylVectorEval, Real.exp_sum]
   exact Finset.prod_congr rfl fun i _ => by rw [← Real.exp_nat_mul, Nat.cast_sub i.2.le]
 theorem halfModulus_splitTorusElement_mul (T : Fin n → ℝ) (g) : dhalf (dgR T * g) = Real.exp (rho T) * dhalf g := by rw [halfModulus_diagonal_mul (isDiag_splitTorusElement T), dhalf_dgR_eq_exp_rho]
-theorem σ_inv (g : Sp n ℝ) : σR g⁻¹ = σR g := by rw [σR, mnorm_symplectic_inv, σR]
 theorem σ_pos (g : Sp n ℝ) : 0 < σR g := one_pos.trans_le (HeightCountXiIntegral.one_le_σR g)
 theorem σ_cont : Continuous (σR : Sp n ℝ → ℝ) := continuous_const.add
   ((continuous_const.add (mnorm_cont.comp continuous_subtype_val)).log fun g => by

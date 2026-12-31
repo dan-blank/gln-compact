@@ -42,8 +42,6 @@ theorem zF_add_of_ev_eq_zero (S : Finset (Pl E)) (y t : ι → FiniteAdeles₄ E
   have h1 := sum_ev S (t j) (h j)
   simp only [zF, Pi.add_apply, map_add, Finset.sum_add_distrib]
   rw [← h1]; abel
-theorem inf_zS (S : Finset (Pl E)) (y : RankinSelbergTheory.AdelicRowVector E ι) : RankinSelbergTheory.inf (zeroAtPlaces₂ S y) = RankinSelbergTheory.inf y := rfl
-theorem fin_zS_eq_zF (S : Finset (Pl E)) (y : RankinSelbergTheory.AdelicRowVector E ι) : RankinSelbergTheory.fin (zeroAtPlaces₂ S y) = zF S (RankinSelbergTheory.fin y) := rfl
 theorem sub_zeroAtS_congr (S : Finset (Pl E)) {y y' : RankinSelbergTheory.AdelicRowVector E ι} (h : ∀ j, ∀ w ∈ S, DefiniteUnitaryGroup.ev w (y j).2 = DefiniteUnitaryGroup.ev w (y' j).2) :
     y - zeroAtPlaces₂ S y = y' - zeroAtPlaces₂ S y' := by
   funext j

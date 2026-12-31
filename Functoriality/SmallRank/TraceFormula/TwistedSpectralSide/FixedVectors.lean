@@ -98,79 +98,6 @@ theorem ex_S {J : Subgroup (GL (Fin n) (FiniteAdeles₄ K))} (Jo : IsOpen (J : S
   refine ⟨S, fun h hK h1 => ?_⟩
   by_contra c
   exact Set.eq_empty_iff_forall_notMem.1 hS.inter_eq h ⟨⟨hK, c⟩, mem_iInter₂.2 h1⟩
-theorem glob (π : Cusp K (Fin n)) (C : ∀ v : Pl K, Set (GLv (Fin n) v)) (Ck : ∀ v, C v ⊆ IntegralGLSubgroup v (Fin n))
-    (hy : ∀ v, ∃ y : (π.loc v).Y, y ≠ 0 ∧ ∀ k ∈ C v, (π.loc v).π k y = y) :
-    ∃ φ ∈ π.fin, φ ≠ 0 ∧ ∀ h : GL (Fin n) (FiniteAdeles₄ K), (∀ v, Loc.cp v h ∈ C v) →
-      ∀ a, φ (a * ((1, h) : RamanujanSelberg.GK K n)) = φ a := by
-  classical
-  choose y y0 fy using hy
-  let Cs : ∀ v : Pl K, Subgroup (GLv (Fin n) v) := fun v => st (π.loc v).π (y v) ⊓ IntegralGLSubgroup v (Fin n)
-  have Co : ∀ v, IsOpen (Cs v : Set (GLv (Fin n) v)) := fun v =>
-    ((LocalHarmonicAnalysis.locAll.1 K n π v).2.1.1 (y v)).inter SymplecticTransfer.integralGLSubgroup_open
-  have Cl : ∀ v, Cs v ≤ IntegralGLSubgroup v (Fin n) := fun v => inf_le_right
-  have Cf : ∀ v, ∀ k ∈ Cs v, (π.loc v).π k (y v) = y v := fun v k hk => hk.1
-  obtain ⟨ψ0, h0, n0⟩ := (LocalHarmonicAnalysis.flathAll K n π).ne
-  obtain ⟨D⟩ := LocalHarmonicAnalysis.NumberFieldFlath.dat π
-  obtain ⟨J, Jo, hJ⟩ := GT.Bd.lev D LocalHarmonicAnalysis.NumberFieldFlath.tp (φ := ⟨ψ0, h0.1⟩) h0
-  obtain ⟨S, hS⟩ := ex_S Jo
-  let F : (RamanujanSelberg.GK K n → ℂ) → Prop := fun ψ => ∀ h ∈ Loc.Kf K (Fin n), (∀ v ∈ S, Loc.cp v h = 1) →
-    ∀ g, ψ (g * ((1, h) : RamanujanSelberg.GK K n)) = ψ g
-  have key : ∀ T : Finset (Pl K), T ⊆ S → ∃ ψ ∈ π.fin, ψ ≠ 0 ∧ F ψ ∧ ∀ v ∈ T, ∀ k ∈ Cs v, tv v k ψ = ψ := by
-    intro T
-    induction T using Finset.induction_on with
-    | empty => exact fun _ => ⟨ψ0, h0, n0, fun h hK h1 g => hJ _ (hS h hK h1) g, by simp⟩
-    | insert a T ha ih =>
-      intro hT
-      obtain ⟨ψ, m, n1, f1, f2⟩ := ih ((Finset.subset_insert _ _).trans hT)
-      obtain ⟨ι, _, t, e0, e1⟩ := exists_translate_average_ne_zero π a (Co a) (Cl a) (y0 a) (Cf a) m n1
-      refine ⟨_, fin_sum a t m, e0, fun h hK h1 g => ?_, fun v hv k hk => ?_⟩
-      · have ha' : Loc.cp a h = 1 := h1 a (hT (Finset.mem_insert_self _ _))
-        simp only [Finset.sum_apply]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        show ψ (g * ((1, h) : RamanujanSelberg.GK K n) * finitePlaceEmbeddingGL a (t i)) = ψ (g * finitePlaceEmbeddingGL a (t i))
-        rw [mul_assoc, UnitaryConverseTheorem.B.mul_localEmbedding_comm_of_component_eq_one (w := ((1, h) : RamanujanSelberg.GK K n)) ha', ← mul_assoc]
-        exact f1 h hK h1 _
-      · by_cases e : v = a
-        · subst e; exact e1 k hk
-        · rw [map_sum]
-          exact Finset.sum_congr rfl fun i _ => by
-            rw [localRightTranslate_comm_of_ne e, f2 v ((Finset.mem_insert.1 hv).resolve_left e) k hk]
-  obtain ⟨ψ, m, n1, f1, f2⟩ := key S subset_rfl
-  refine ⟨ψ, m, n1, fun h hh a => ?_⟩
-  have fin : ∀ T : Finset (Pl K), T ⊆ S → ∀ h ∈ Loc.Kf K (Fin n), (∀ v ∈ T, Loc.cp v h ∈ Cs v) →
-      (∀ v ∈ S, v ∉ T → Loc.cp v h = 1) → ∀ g, ψ (g * ((1, h) : RamanujanSelberg.GK K n)) = ψ g := by
-    intro T
-    induction T using Finset.induction_on with
-    | empty => exact fun _ h hK _ h1 g => f1 h hK (fun v hv => h1 v hv (by simp)) g
-    | insert b T hb ih =>
-      intro hT h hK h1 h2 g
-      set c := Loc.cp b h with hc
-      let h' : GL (Fin n) (FiniteAdeles₄ K) := h * ((finitePlaceEmbeddingGL b c).2)⁻¹
-      have cb : Loc.cp b h' = 1 := by
-        show Loc.cp b (h * ((finitePlaceEmbeddingGL b c).2)⁻¹) = 1
-        rw [map_mul, map_inv, Loc.cp_jF_snd, ← hc, mul_inv_cancel]
-      have cn : ∀ v, v ≠ b → Loc.cp v h' = Loc.cp v h := fun v e => by
-        show Loc.cp v (h * ((finitePlaceEmbeddingGL b c).2)⁻¹) = _
-        rw [map_mul, map_inv, Loc.localComponent_finiteEmbedding_of_ne₂ e, inv_one, mul_one]
-      have e : ((1, h) : RamanujanSelberg.GK K n) = ((1, h') : RamanujanSelberg.GK K n) * finitePlaceEmbeddingGL b c := Prod.ext (by simp [finitePlaceEmbeddingGL]) (by
-        show h = h * ((finitePlaceEmbeddingGL b c).2)⁻¹ * (finitePlaceEmbeddingGL b c).2
-        rw [inv_mul_cancel_right])
-      have hK' : h' ∈ Loc.Kf K (Fin n) := Loc.mem_Kf.2 fun v => by
-        by_cases ev : v = b
-        · subst ev; rw [cb]; exact one_mem _
-        · rw [cn v ev]; exact Loc.mem_Kf.1 hK v
-      have s1 : ψ (g * ((1, h) : RamanujanSelberg.GK K n)) = ψ (g * ((1, h') : RamanujanSelberg.GK K n)) := by
-        rw [e, ← mul_assoc]
-        exact congrFun (f2 b (hT (Finset.mem_insert_self _ _)) c (h1 b (Finset.mem_insert_self _ _))) _
-      rw [s1]
-      refine ih ((Finset.subset_insert _ _).trans hT) h' hK' (fun v hv => ?_) (fun v hv hn => ?_) g
-      · have ev : v ≠ b := fun e => hb (e ▸ hv)
-        rw [cn v ev]; exact h1 v (Finset.mem_insert_of_mem hv)
-      · by_cases ev : v = b
-        · subst ev; exact cb
-        · rw [cn v ev]; exact h2 v hv (fun z => (Finset.mem_insert.1 z).elim ev hn)
-  have sub : ∀ v, C v ⊆ Cs v := fun v k hk => ⟨fy v k hk, Ck v hk⟩
-  exact fin S subset_rfl h (Loc.mem_Kf.2 fun v => Ck v (hh v)) (fun v _ => sub v (hh v)) (fun v hv z => absurd hv z) a
 end TwistedTraceFormula.S.LeviCongruenceConjugation
 end
 end
@@ -341,21 +268,6 @@ theorem sphericalOfConstantTerm_holds : SphericalOfConstantTerm := fun K _ n l �
     mul_mem (mul_mem (inv_mem hk) (levi_K l hm)) hk
   exact hK (finitePlaceEmbeddingGL v _).2 (by rw [show GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev v) _ = _ from AutomorphicRepresentationsGL.Loc.cp_jF_snd v _]; exact hg)
     (fun u hu => AutomorphicRepresentationsGL.Loc.localComponent_finiteEmbedding_of_ne₂ hu _) a
-theorem levelOfConstantTerm_holds : LevelOfConstantTerm := fun K _ n l ρ z R Φ e hΦ _ hP i => by
-  obtain ⟨φ, m, n1, hf⟩ := glob (ρ i) (fun v => LocalPrincipalCongruenceSet v (l.m i) (e v)) (fun v k hk => hk.1) fun v =>
-    loc_fix R hΦ (fun j => LocalPrincipalCongruenceSet v (l.m j) (e v)) (fun j => one_mem_localPrincipalCongruenceSet v _ _) (fun j => localPrincipalCongruenceSet_mem_nhds_one v _ _) (fun j k hk => hk.1)
-      (fun m hm k hk a => hP (finitePlaceEmbeddingGL v _).2 (fun u => by
-        by_cases h : u = v
-        · subst h
-          rw [show GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev u) _ = _ from AutomorphicRepresentationsGL.Loc.cp_jF_snd u _]
-          exact conj_mem_localPrincipalCongruenceSet hk (levi_mem_localPrincipalCongruenceSet l hm)
-        · rw [show GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev u) _ = _ from AutomorphicRepresentationsGL.Loc.localComponent_finiteEmbedding_of_ne₂ h _]
-          exact one_mem_localPrincipalCongruenceSet u _ _) a) i
-  refine ⟨φ, m.1, n1, ?_, fun h hh a => hf h hh a⟩
-  have : FiniteDimensional ℂ (Submodule.span ℂ ((fun k => SymplecticTransfer.rt k φ) '' (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K (l.m i) : Set _))) := m.2
-  have hs : ArchimedeanMaximalCompactSet K (l.m i) ⊆ (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K (l.m i) : Set _) := fun g hg =>
-    Subgroup.subset_closure ⟨hg.1, hg.2.1, fun v => by rw [hg.2.2, map_one]; exact one_mem _⟩
-  exact Submodule.finiteDimensional_of_le (Submodule.span_mono (Set.image_mono hs))
 end TwistedTraceFormula.S
 end
 end

@@ -450,8 +450,6 @@ end TotallyRealModularity.X.G
 
 namespace TotallyRealModularity.X
 theorem sq : SquareOfLocallySquare := G.sq_aux
-theorem dihedralTracelessProportional_holds₂ : DihedralTracelessProportional := G.dihedralTracelessProportional_holds
-theorem ordinaryDegreeOnePlaces_holds₂ : OrdinaryDegreeOnePlaces := G.ordinaryDegreeOnePlaces_holds
 theorem gal : GaloisFrobeniusCombinationOnTorsion := G.gal_aux
 end TotallyRealModularity.X
 

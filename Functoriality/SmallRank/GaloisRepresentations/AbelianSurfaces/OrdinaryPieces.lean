@@ -244,26 +244,6 @@ theorem pa (hJ : T.JordanHolderCharpoly) (hC : T.CliffordInducedFromType) (hP : 
       (ih n₁ (by omega) r₁ R₁ (or_l hch ho) (wt_l hch hw) (hab hp).1 (Or.inl (by omega)))
       (ih n₂ (by omega) r₂ R₂ (or_l hch' ho) (wt_l hch' hw) (hab hp).2 (Or.inl (by omega))) hch
 
-theorem i3 (hO : T.SystemConsequencesHold) (hs : T.OrdinaryDistinguishedPrimes) (hd : T.ORD) (hc : T.PotentiallyAbelianCriterion) (hP : T.PotentiallyAbelianCase) : T.I3 := by
-  rintro S ok ⟨N, hN, hcm⟩
-  have o2 := hO S ok
-  obtain ⟨c, hc'⟩ := hs S N ∅ o2 hN
-  obtain ⟨l, hl, -, -, -, hord, -⟩ := hc' 0
-  have : Fact l.Prime := ⟨hl⟩
-  obtain ⟨⟨R, W⟩, hor⟩ := hd S l o2
-  obtain ⟨ι⟩ := CellEstimates.HeckeCongruences.exists_iota l
-  refine ⟨l, inferInstance, ι, hP l 4 ι _ R (hor hord).1 W
-    ((hc l 4 ⊥ _ R inferInstance).1 ⟨N, hN, fun g hg h hh => ?_⟩)
-    (Or.inr ⟨rfl, insert l S.B, fun P hP hO φ hφ => ?_⟩)⟩
-  · have := hcm l g hg.1 h hh.1
-    simp only [up, ← map_mul, this]
-  · have hlP : (l : Zb) ∉ P := hO l (Finset.mem_insert_self _ _) hl
-    have off : Off S.B P := fun p hp => hO p (Finset.mem_insert_of_mem hp)
-    have e := (ok.frob l P hP off hlP).2 φ hφ
-    have u : (up (S.ρ l) φ).val = (S.ρ l φ).val.map (zq l) := rfl
-    refine ⟨S.Q P, ?_⟩
-    rw [u, Matrix.charpoly_map, e, Polynomial.map_map]
-    congr 1
 end AbelianSurfaceModularity
 end
 end

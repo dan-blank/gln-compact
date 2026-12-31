@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.Statement
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.GaloisRepresentations.HilbertBaseChange.UltrametricIntegers
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Temperedness
@@ -38,90 +37,6 @@ theorem invTranspose_val₃ (a : GL (Fin n) K) : (invTranspose₂ a).val = (a⁻
 
 theorem invTranspose_inv_val (a : GL (Fin n) K) : (invTranspose₂ a)⁻¹.val = a.valᵀ := rfl
 
-def contragredientGL₂ {Γ : Type} [Group Γ] (ρ : Γ →* GL (Fin n) K) : Γ →* GL (Fin n) K where
-  toFun g := invTranspose₂ (ρ g)
-  map_one' := by ext1; simp [invTranspose_val₃]
-  map_mul' a b := by ext1; simp [invTranspose_val₃, _root_.mul_inv_rev, transpose_mul]
-
-theorem contragredientGL_val₂ {Γ : Type} [Group Γ] (ρ : Γ →* GL (Fin n) K) (g : Γ) :
-    (contragredientGL₂ ρ g).val = (ρ g⁻¹).valᵀ := by
-  simp [contragredientGL₂, invTranspose_val₃]
-
-theorem charpoly_contragredientGL {Γ : Type} [Group Γ] (ρ : Γ →* GL (Fin n) K) (g : Γ) :
-    (contragredientGL₂ ρ g).val.charpoly = (ρ g⁻¹).val.charpoly := by
-  rw [contragredientGL_val₂, charpoly_transpose]
-
-theorem continuous_contragredientGL {Γ : Type} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [TopologicalSpace K]
-    (ρ : Γ →* GL (Fin n) K) (h : Continuous fun g => (ρ g).val) : Continuous (contragredientGL₂ ρ) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · have : (Units.val ∘ contragredientGL₂ ρ) = (fun g => ((ρ g).val)ᵀ) ∘ fun g => g⁻¹ := by
-      funext g; simp [contragredientGL_val₂]
-    rw [this]
-    exact (h.matrix_transpose).comp continuous_inv
-  · show Continuous fun g => (invTranspose₂ (ρ g))⁻¹.val
-    simp only [invTranspose_inv_val]
-    exact h.matrix_transpose
-
-abbrev B0 (K : Type) [Field K] (n : ℕ) : LinearMap.BilinForm K (Fin n → K) := Matrix.toBilin' 1
-
-theorem B0_apply (x y : Fin n → K) : B0 K n x y = x ⬝ᵥ y := by
-  simp [B0, Matrix.toBilin'_apply']
-
-theorem standardBilinForm_nondegenerate : (B0 K n).Nondegenerate :=
-  Matrix.Nondegenerate.toBilin' (Matrix.nondegenerate_of_det_ne_zero (by simp))
-
-theorem B0_refl : (B0 K n).IsRefl := by
-  intro x y h; rw [B0_apply] at *; rwa [dotProduct_comm]
-
-theorem oo (W : Submodule K (Fin n → K)) : (B0 K n).orthogonal ((B0 K n).orthogonal W) = W :=
-  (B0 K n).orthogonal_orthogonal standardBilinForm_nondegenerate B0_refl W
-
-def oI : Submodule K (Fin n → K) ≃o (Submodule K (Fin n → K))ᵒᵈ where
-  toFun W := OrderDual.toDual ((B0 K n).orthogonal W)
-  invFun W := (B0 K n).orthogonal (OrderDual.ofDual W)
-  left_inv W := oo W
-  right_inv W := by
-    show OrderDual.toDual _ = W
-    rw [oo]; rfl
-  map_rel_iff' {W W'} := by
-    show (B0 K n).orthogonal W' ≤ (B0 K n).orthogonal W ↔ W ≤ W'
-    constructor
-    · intro h
-      have := (B0 K n).orthogonal_le h
-      rwa [oo, oo] at this
-    · exact fun h => (B0 K n).orthogonal_le h
-
-theorem isCompl_orthogonal_B0 {W W' : Submodule K (Fin n → K)} (h : IsCompl W W') :
-    IsCompl ((B0 K n).orthogonal W) ((B0 K n).orthogonal W') := by
-  have := (oI (K := K) (n := n)).isCompl h
-  exact isCompl_toDual_iff.1 this
-
-theorem mem_orth {W : Submodule K (Fin n → K)} {y : Fin n → K} :
-    y ∈ (B0 K n).orthogonal W ↔ ∀ x ∈ W, x ⬝ᵥ y = 0 := by
-  simp [LinearMap.BilinForm.mem_orthogonal_iff, B0_apply]
-
-theorem orth_stable (M N : Matrix (Fin n) (Fin n) K) (hMN : N = Mᵀ) {W : Submodule K (Fin n → K)}
-    (hW : ∀ x ∈ W, N *ᵥ x ∈ W) : ∀ y ∈ (B0 K n).orthogonal W, M *ᵥ y ∈ (B0 K n).orthogonal W := by
-  intro y hy
-  rw [mem_orth] at *
-  intro x hx
-  rw [dotProduct_mulVec, ← mulVec_transpose, ← hMN]
-  exact hy _ (hW x hx)
-
-theorem isSemisimple_contragredientGL_of_compl {Γ : Type} [Group Γ] (ρ : Γ →* GL (Fin 2) K)
-    (H : ∀ V : Submodule K (Fin 2 → K), (∀ g, ∀ v ∈ V, (ρ g).val *ᵥ v ∈ V) →
-      ∃ V', (∀ g, ∀ v ∈ V', (ρ g).val *ᵥ v ∈ V') ∧ IsCompl V V') :
-    (rep (contragredientGL₂ ρ)).IsSemisimpleRepresentation := ⟨fun a => by
-  have hV : ∀ g, ∀ v ∈ (B0 K 2).orthogonal a.toSubmodule, (ρ g).val *ᵥ v ∈ (B0 K 2).orthogonal a.toSubmodule :=
-    fun g => orth_stable _ (contragredientGL₂ ρ g⁻¹).val (by rw [contragredientGL_val₂, inv_inv]) fun x hx => a.apply_mem_toSubmodule g⁻¹ hx
-  obtain ⟨W', hW', hc⟩ := H _ hV
-  let b : Subrepresentation (rep (contragredientGL₂ ρ)) := ⟨(B0 K 2).orthogonal W', fun g v hv =>
-    orth_stable (contragredientGL₂ ρ g).val (ρ g⁻¹).val (by rw [contragredientGL_val₂, transpose_transpose]) (hW' g⁻¹) v hv⟩
-  have hc' := isCompl_orthogonal_B0 hc
-  rw [oo] at hc'
-  exact ⟨b, disjoint_iff.2 (Subrepresentation.toSubmodule_injective hc'.inf_eq_bot),
-    codisjoint_iff.2 (Subrepresentation.toSubmodule_injective hc'.sup_eq_top)⟩⟩
-
 end ContragredientRepresentation
 end HilbertGaloisRepresentation
 end
@@ -132,118 +47,8 @@ open NumberField IsDedekindDomain Polynomial
 open AutomorphicRepresentationsGL (Cusp)
 noncomputable section
 namespace HilbertGaloisRepresentation
-def WeightTwoConstituentExists : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (φ : GT.G F → ℂ), GT.IsCusp φ →
-  (∀ (w : InfinitePlace F) (hw : w.IsReal), IsSmoothWeightTwoAt φ w hw) → ∃ π : Cusp F (Fin 2), QuaternionJacquetLanglands.IsWeightTwo π ∧
-    ∀ (v : HeightOneSpectrum (𝓞 F)) (ϖ : (v.adicCompletion F)ˣ) (a s : ℂ), Valued.v ϖ.val = WithZero.exp (-1 : ℤ) →
-      (∀ (k : GL (Fin 2) (v.adicCompletionIntegers F)) g,
-        φ (g * GT.jFin v (Matrix.GeneralLinearGroup.map (v.adicCompletionIntegers F).subtype k)) = φ g) →
-      (∀ g, GT.heckeT v ϖ φ g = a * φ g) → (∀ g, φ (g * GT.jFin v (GT.diag ϖ ϖ)) = s * φ g) →
-      ∃ α : Fin 2 → ℂ, AutomorphicRepresentationsGL.HeckeM (π.loc v) α ∧
-        a = ((√(Ideal.absNorm v.asIdeal : ℝ) : ℝ) : ℂ) * (α 0 + α 1) ∧ s = α 0 * α 1
 def BrT : Prop := ∀ (K : Type) [Field K] [NumberField K] (k : CharactersWithLocalConditions.Fld) [NumberField k] (σ : k ≃+* K) (π : Cusp K (Fin 2)),
   QuaternionJacquetLanglands.IsWeightTwo π → ∃ π' : Cusp k (Fin 2), QuaternionJacquetLanglands.IsWeightTwo π' ∧ ∀ v α, AutomorphicRepresentationsGL.HeckeM (π.loc v) α → AutomorphicRepresentationsGL.HeckeM (π'.loc (AutomorphicRepresentationsGL.plE σ v)) α
-end HilbertGaloisRepresentation
-end
-end
-section
-open NumberField IsDedekindDomain Matrix
-open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace HilbertGaloisRepresentation
-open AutomorphicRepresentationsGL hiding IsCusp
-open AutomorphicComparison (Rp GLv)
-open AdelicSymplecticBasics (Pl Fv)
-open SymplecticTransfer (rt)
-section
-variable {H H' X : Type} [Group H] [Group H'] [AddCommGroup X] [Module ℂ X]
-abbrev pb (m : H →* H') (ρ : Rp H') : Rp H := ⟨ρ.Y, ρ.π.comp m⟩
-theorem subquotient_pullback (m : H →* H') (m' : H' →* H) (h1 : ∀ g, m (m' g) = g) (h2 : ∀ g, m' (m g) = g)
-    {P : Submodule ℂ (H' → X)} {P' : Submodule ℂ (H → X)} (hP : ∀ f ∈ P, f ∘ m ∈ P') {ρ : Rp H'}
-    (h : AutomorphicComparison.IsSubquotientRep P ρ) : AutomorphicComparison.IsSubquotientRep P' (pb m ρ) := by
-  obtain ⟨A, hA, hR, T, hT, hg⟩ := h
-  have e1 : ∀ f : H' → X, (f ∘ m) ∘ m' = f := fun f => funext fun x => by simp [h1]
-  have e2 : ∀ (f : H' → X) g, rt g (f ∘ m) = rt (m g) f ∘ m := fun f g => funext fun x => by simp [rt]
-  refine ⟨A.map (LinearMap.funLeft ℂ X m), ?_, ?_, T ∘ₗ LinearMap.funLeft ℂ X m', ?_, ?_⟩
-  · rintro _ ⟨f, hf, rfl⟩; exact hP f (hA hf)
-  · rintro g _ ⟨f, hf, rfl⟩; exact ⟨rt (m g) f, hR _ _ hf, (e2 f g).symm⟩
-  · refine eq_top_iff.2 fun y _ => ?_
-    obtain ⟨f, hf, rfl⟩ : y ∈ A.map T := hT ▸ Submodule.mem_top
-    exact ⟨f ∘ m, ⟨f, hf, rfl⟩, congrArg T (e1 f)⟩
-  · rintro g _ ⟨f, hf, rfl⟩
-    show T ((rt g (f ∘ m)) ∘ m') = ρ.π (m g) (T ((f ∘ m) ∘ m'))
-    rw [e2, e1, e1, hg _ _ hf]
-end
-section
-variable {F F' : Type} [Field F] [NumberField F] [Field F'] [NumberField F'] {v : Pl F} {v' : Pl F'}
-  (c : Fv F v ≃+* Fv F' v') (hc : Isometry c)
-include hc
-theorem norm_c (x : Fv F v) : ‖c x‖ = ‖x‖ := hc.norm_map_of_map_zero (map_zero _) x
-theorem comp_map_mem_induced_borel {n : ℕ} (z : Fin (borel n).r → ℂ) {f} (hf : f ∈ AutomorphicComparison.ParabolicInducedSpace (borel n) (fun _ => triv (GLv _ v')) z) :
-    f ∘ GeneralLinearGroup.map c.toRingHom ∈ AutomorphicComparison.ParabolicInducedSpace (borel n) (fun _ => triv (GLv _ v)) z := by
-  obtain ⟨h1, h2⟩ := SymplecticTransfer.mem_span_Ind.1 hf
-  let m : GLv (Fin n) v →* GLv (Fin n) v' := GeneralLinearGroup.map c.toRingHom
-  let m' : GLv (Fin n) v' →* GLv (Fin n) v := GeneralLinearGroup.map c.symm.toRingHom
-  have hm : ∀ x, m (m' x) = x := fun x => by ext a b; simp [m, m']
-  have hd : ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (g : GLv ι v),
-      ‖(GeneralLinearGroup.map c.toRingHom g).val.det‖ = ‖g.val.det‖ := fun g => by
-    rw [show (GeneralLinearGroup.map c.toRingHom g).val.det = c g.val.det from (RingHom.map_det c.toRingHom g.val).symm, norm_c c hc]
-  refine SymplecticTransfer.mem_span_Ind.2 ⟨?_, fun l p g hl => ?_⟩
-  · have e : {h | rt h (f ∘ m) = f ∘ m} = m ⁻¹' {h | rt h f = f} := Set.ext fun h =>
-      ⟨fun e => funext fun x => by simpa [rt, hm] using congrFun e (m' x), fun e => funext fun x => by
-        simpa [rt] using congrFun e (m x)⟩
-    show IsOpen {h | rt h (f ∘ m) = f ∘ m}
-    rw [e]
-    exact IsOpen.preimage (glmap_cont hc.continuous) h1
-  · have q := h2 (fun i => GeneralLinearGroup.map c.toRingHom (l i)) (m p) (m g)
-      ⟨fun a b hab => by
-        show c (p.val a b) = 0
-        rw [hl.1 a b hab, map_zero], fun i a b => by
-        show c (p.val a.1 b.1) = c ((l i).val a b)
-        rw [hl.2]⟩
-    refine (congrArg f (map_mul m p g)).trans (q.trans ?_)
-    simp only [hd]
-    rfl
-theorem heckeParameter_pullback {n : ℕ} (hq : SymplecticTransfer.qv v = SymplecticTransfer.qv v') {ρ : Rp (GLv (Fin n) v')} {α : Fin n → ℂ} (h : HeckeM ρ α) :
-    HeckeM (pb (GeneralLinearGroup.map c.toRingHom) ρ) α := by
-  obtain ⟨⟨y, y0, y1⟩, z, s, hz⟩ := h
-  refine ⟨⟨y, y0, fun k hk => y1 _ ?_⟩, z, ?_, fun a => by rw [hq, hz]⟩
-  · obtain ⟨i1, i2⟩ := SymplecticTransfer.mem_integralGL_iff_norm_det.1 hk
-    refine SymplecticTransfer.mem_integralGL_iff_norm_det.2 ⟨fun i j => ?_, ?_⟩
-    · show ‖c (k.val i j)‖ ≤ 1
-      rw [norm_c c hc]; exact i1 i j
-    · rw [show (GeneralLinearGroup.map c.toRingHom k).val.det = c k.val.det from (RingHom.map_det c.toRingHom k.val).symm,
-        norm_c c hc, i2]
-  · refine subquotient_pullback _ (GeneralLinearGroup.map c.symm.toRingHom) (fun g => ?_) (fun g => ?_) (fun f hf => comp_map_mem_induced_borel c hc z hf) s
-    · ext a b; simp
-    · ext a b; simp
-end
-theorem heckeM_iso {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ρ ρ' : Rp (GLv (Fin n) v)} (h : IsIsomorphicRep ρ ρ') {α : Fin n → ℂ}
-    (H : HeckeM ρ α) : HeckeM ρ' α := by
-  obtain ⟨e, he⟩ := h
-  obtain ⟨⟨y, y0, y1⟩, z, ⟨A, hA, hR, T, hT, hg⟩, hz⟩ := H
-  refine ⟨⟨e y, fun w => y0 (e.map_eq_zero_iff.1 w), fun k hk => by rw [← he, y1 k hk]⟩, z,
-    ⟨A, hA, hR, e.toLinearMap ∘ₗ T, ?_, fun g f hf => ?_⟩, hz⟩
-  · rw [Submodule.map_comp, hT, Submodule.map_top, LinearEquiv.range]
-  · show e (T _) = _
-    rw [hg _ _ hf, he]; rfl
-theorem brT : BrT := fun K _ _ k _ σ π hw => by
-  let π' : Cusp k (Fin 2) := ⟨_, isCusp_map_adelicTransport σ π.2⟩
-  have e : π'.1 = π.1.map (LinearMap.funLeft ℂ ℂ (cjG σ)) := rfl
-  refine ⟨π', ⟨GT.Tr.unitary_of_conjugate σ hw.1 e, fun w => ?_⟩, fun v α h => ?_⟩
-  · obtain ⟨w, rfl⟩ := (rpE σ).surjective w
-    let Θ : GA k (Fin 2) →* GA K (Fin 2) := (cjE σ).toMulEquiv.toMonoidHom
-    have su : Function.Surjective Θ := (cjE σ).surjective
-    have hV : ∀ φ ∈ π.1, φ ∘ Θ ∈ π'.1 := fun φ h => ⟨φ, h, rfl⟩
-    obtain ⟨β, a, ε, a0, a1, a2, m⟩ := ((LocalHarmonicAnalysis.locAll.2.1 K 2 π).1 w).1 _ |>.2 rfl
-    have hp : HasRealParameter (jR (rpE σ w)) π'.1 (π.parR w) :=
-      ⟨β, a, ε, a0, a1, a2, Loc.maps_aut (.id _) (fun _ => rfl) (fun _ h => h) (fun X => ⟨X, fun _ => rfl⟩) Θ su
-        (fun g => GT.Tr.cjG_jR_rpE σ w g) hV (fun _ h => h) (fun _ h => h) m⟩
-    rw [← ((LocalHarmonicAnalysis.locAll.2.1 k 2 π').1 (rpE σ w)).1 _ |>.1 hp]
-    exact hw.2 w
-  · obtain ⟨c, c1, c2, c3⟩ := LocalHarmonicAnalysis.locAll.2.2.2 k K σ 2 π' π (plE σ v) v ((isConj_iff σ).2 rfl) (over_placeTransport σ v)
-    exact heckeM_iso ((LocalHarmonicAnalysis.locAll.1 k 2 π' (plE σ v)).2.2.1 _ c3) (heckeParameter_pullback c c1 (Over.residue_card_eq_of_over (over_placeTransport σ v)).symm h)
 end HilbertGaloisRepresentation
 end
 end
@@ -348,14 +153,6 @@ theorem T_frob {v : ArtinSatoTate.Pl F} {v' : ArtinSatoTate.Pl L} (hv : v' = plE
   rw [hq, norm_tr e hv, Ideal.mem_comap, map_sub, map_pow, T_smul, RingEquiv.symm_apply_apply]
   exact Φ.frob _
 
-theorem l_notin {v : ArtinSatoTate.Pl F} (P : Ideal (𝓞 (AlgebraicClosure F))) (hl : P.LiesOver v.asIdeal) (p : ℕ)
-    (hp : (p : 𝓞 F) ∉ v.asIdeal) : (p : Zb) ∉ PrimeImageInClosure E P := by
-  intro hm
-  rw [Ideal.mem_comap, map_natCast] at hm
-  apply hp
-  rw [hl.over]
-  show algebraMap _ _ (p : 𝓞 F) ∈ P
-  rwa [map_natCast]
 end
 
 theorem exists_pair (F : Type) [Field F] [NumberField F] : ∃ (L : Fld) (_ : NumberField L) (e : F ≃+* L)
@@ -388,17 +185,6 @@ noncomputable section
 namespace HilbertGaloisRepresentation
 namespace ContragredientRepresentation
 
-theorem frobeniusPolynomial_eq {k : Fld} [NumberField k] (π : Cusp k (Fin 2)) (P : Ideal Zb) (hP : P.IsMaximal) (α : Fin 2 → ℂ)
-    (h : AutomorphicRepresentationsGL.HeckeM (π.loc (PolarisedDeformation.pt k P hP).v) α) (a s : ℂ) (ha : a = ((√(GaloisComparison.qq k P : ℝ) : ℝ) : ℂ) * (α 0 + α 1))
-    (hs : s = α 0 * α 1) : unitaryFrobeniusPolynomial π P hP = X ^ 2 - C a * X + C ((GaloisComparison.qq k P : ℂ) * s) := by
-  have hq : ((√(GaloisComparison.qq k P : ℝ) : ℝ) : ℂ) * ((√(GaloisComparison.qq k P : ℝ) : ℝ) : ℂ) = (GaloisComparison.qq k P : ℂ) := by
-    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (Nat.cast_nonneg _)]; simp
-  rw [unitaryFrobeniusPolynomial, AutomorphicTensorProduct.sat_of_hecke h, AutomorphicRepresentationsGL.ms, Multiset.map_map]
-  change ∏ i : Fin 2, (X - C (((√(GaloisComparison.qq k P : ℝ) : ℝ) : ℂ) * α i)) = _
-  rw [Fin.prod_univ_two, ha, hs, ← hq]
-  simp only [map_mul, map_add]
-  ring
-
 section
 variable {F : Type} [Field F] [NumberField F] {L : Fld} [NumberField L] (e : F ≃+* L)
   (E : AlgebraicClosure F ≃+* Qb)
@@ -412,58 +198,8 @@ def rho (hR : IsHom (CharactersWithLocalConditions.Gal L) R) : Gal(AlgebraicClos
 theorem rho_cont (hR : IsRep (CharactersWithLocalConditions.Gal L) R) : Continuous fun τ => (rho e E h R hR.1 τ).val :=
   hR.2.comp_continuous (T_cont e E h) (T_mem e E h)
 
-theorem isSemisimple_contragredientGL_rho (hR : IsHom (CharactersWithLocalConditions.Gal L) R) (hS : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (CharactersWithLocalConditions.Gal L) (gen R)) :
-    (rep (contragredientGL₂ (rho e E h R hR))).IsSemisimpleRepresentation := by
-  refine isSemisimple_contragredientGL_of_compl _ fun V hV => ?_
-  obtain ⟨V', h1, h2⟩ := hS V fun g hg v hv => by
-    obtain ⟨τ, rfl⟩ := T_surj e E h g hg
-    exact hV τ v hv
-  exact ⟨V', fun τ v hv => h1 _ (T_mem e E h τ) v hv, h2⟩
-
-theorem dual_one (hR : IsHom (CharactersWithLocalConditions.Gal L) R) (τ : Gal(AlgebraicClosure F/F)) (h1 : R (T e E h τ) = 1) :
-    contragredientGL₂ (rho e E h R hR) τ = 1 := by
-  have : rho e E h R hR τ = 1 := by
-    show gen R (T e E h τ) = 1
-    simp [gen, h1]
-  show invTranspose₂ _ = 1
-  rw [this]
-  ext1
-  simp [invTranspose_val₃]
-
-theorem dual_poly (hR : IsHom (CharactersWithLocalConditions.Gal L) R) (τ : Gal(AlgebraicClosure F/F)) :
-    (contragredientGL₂ (rho e E h R hR) τ).val.charpoly = (gen R (T e E h τ)⁻¹).val.charpoly := by
-  rw [charpoly_contragredientGL, ← map_inv]
-  rfl
 end
 end ContragredientRepresentation
-
-open ContragredientRepresentation in
-theorem main_of (g : WeightTwoHilbertGaloisRepExists) (ba : WeightTwoConstituentExists) (bt : BrT) : Main := by
-  intro F _ _ _ φ l _ ι hc hw
-  obtain ⟨π, hπ, hH⟩ := ba F φ hc hw
-  obtain ⟨L, nf, e, E, h⟩ := exists_pair F
-  have : IsTotallyReal L := IsTotallyReal.ofRingEquiv e
-  obtain ⟨π', hπ', hT⟩ := bt F L e.symm π hπ
-  obtain ⟨R, hR, hS, hF⟩ := g L π' l ι hπ'
-  refine ⟨contragredientGL₂ (rho e E h R hR.1), continuous_contragredientGL _ (rho_cont e E h R hR), isSemisimple_contragredientGL_rho e E h R hR.1 hS,
-    fun v ϖ a s hl hϖ hk hh hz => ?_⟩
-  obtain ⟨α, hα, ha, hs⟩ := hH v ϖ a s hϖ hk hh hz
-  have hα' := hT v α hα
-  have hv : AutomorphicRepresentationsGL.plE e.symm v = ArtinSatoTate.Tr.plE (RingOfIntegers.mapRingEquiv e) v := placeEquiv_eq_mapRingEquiv e.symm v
-  have hN : Ideal.absNorm (AutomorphicRepresentationsGL.plE e.symm v).asIdeal = Ideal.absNorm v.asIdeal := ArtinSatoTate.Tr.norm_tr e hv
-  have key : ∀ (P : Ideal (𝓞 (AlgebraicClosure F))) (_ : P.IsPrime) (_ : P.LiesOver v.asIdeal),
-      PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι L (PrimeImageInClosure E P) R (X ^ 2 - C a * X + C ((Ideal.absNorm v.asIdeal : ℂ) * s)) := by
-    intro P hp hl'
-    have hu := under_Pm_eq e E h hv P hl'
-    have hm : (PrimeImageInClosure E P).IsMaximal := isMaximal_of_under_eq (PrimeImageInClosure E P) hu
-    have hpv := pt_v (PrimeImageInClosure E P) hm hu
-    have hq := residueCard_eq_absNorm₁₁ (PrimeImageInClosure E P) hu
-    have h0 := hF (PrimeImageInClosure E P) hm (l_notin E P hl' l hl) (by rw [hpv]; exact hα'.1)
-    rwa [frobeniusPolynomial_eq π' (PrimeImageInClosure E P) hm α (by rw [hpv]; exact hα') a s (by rw [hq, hN]; exact ha) hs, hq, hN] at h0
-  refine ⟨fun P hp hl' τ hτ => ?_, fun Φ => ?_⟩
-  · exact dual_one e E h R hR.1 τ ((key P hp hl').1 _ (T_mem_Ine_inf_Gal e E h P τ hτ))
-  · rw [dual_poly]
-    exact (key Φ.P Φ.prime Φ.lies).2 _ (T_frob e E h hv Φ)
 
 end HilbertGaloisRepresentation
 end

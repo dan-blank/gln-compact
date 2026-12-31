@@ -19,9 +19,6 @@ def HasIsotypicVector {H : Type} [Group H] (ρ : Rp H) (J : Subgroup H) (Ψ : H 
 theorem isotypic_of_iso {H : Type} [Group H] {ρ ρ' : Rp H} {J Ψ} : AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ' → HasIsotypicVector ρ J Ψ → HasIsotypicVector ρ' J Ψ :=
   fun ⟨e, h⟩ ⟨y, a, b⟩ => ⟨e y, by simpa using a, fun k hk => by rw [← h, b k hk, map_smul]⟩
 
-theorem isotypic_mono {H : Type} [Group H] {ρ : Rp H} {J J' Ψ} (l : J' ≤ J) : HasIsotypicVector ρ J Ψ → HasIsotypicVector ρ J' Ψ :=
-  fun ⟨y, a, b⟩ => ⟨y, a, fun k hk => b k (l hk)⟩
-
 theorem permMatrix_trans (s t : ι ≃ ι) : pw v (s.trans t) = pw v s * pw v t := by
   exact Units.ext (Matrix.ext fun a b => by rw [permMatrix_mul_apply₅]; rfl)
 

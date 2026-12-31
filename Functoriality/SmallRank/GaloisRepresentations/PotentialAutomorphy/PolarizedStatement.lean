@@ -52,54 +52,10 @@ def B2' : Prop := ∀ (n : ℕ) (π : FC n) (F : Fld) [NumberField F] (χ : Heck
 def PA (F : Fld) (π : FC n) (ι : Ql l ≃+* ℂ) (ρ : Rep n (Ol l)) (μ : G → Ql l) : Prop :=
   ∃ (_ : NumberField F) (χ : Hecke F) (ν : G → Ql l), π.π.IsRegularAlgebraic ∧ IsPolarizedPair₂ π F χ ∧ IsGaloisCharacterOfHecke ι χ ν ∧ IsGal0 π l ι ρ ∧
     ∀ g ∈ Gal F, μ g = eps l g ^ (1 - (n : ℤ)) * ν g
-def Aut' (F k : Fld) (ι : Ql l ≃+* ℂ) (R : Rep n (Ql l)) (μ : G → Ql l) : Prop :=
-  ∃ (π : FC n) (ρ : Rep n (Ol l)), π.k = k ∧ PA F π ι ρ μ ∧ Iso (Gal k) R (gen ρ)
 def IsAlgebraicGaloisRep (k : Fld) (R : Rep n (Ol l)) : Prop := UnrAE k (gen R) ∧
   ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ M, PadicHodge.deRhamWithHodgeTateWeights n l k P R M
-def IsTransferComposite (F k : Fld) (ψ : G → (Ol l)ˣ) (φ : G → Ql l) : Prop :=
-  ∃ (_ : ((Gal k).subgroupOf (Gal F)).FiniteIndex) (ψ' : (Gal k).subgroupOf (Gal F) →* (Ol l)ˣ),
-    (∀ g, ψ' g = ψ g) ∧ ∀ g : Gal F, φ g = ((MonoidHom.transfer ψ' g : (Ol l)ˣ) : Ol l)
-def PolarizedAutomorphyTwist : Prop := ∀ (n : ℕ) (F k : Fld) (l : ℕ) [Fact l.Prime] ι (R : Rep n (Ol l)) (μ φ : G → Ql l)
-  (ψ : G → (Ol l)ˣ), 0 < n → Plus F k → IsRep (Gal k) R → IsChr (Gal F) μ → IsPolarizedPair k (gen R) μ →
-  IsRep (Gal k) (TensorProductLifting.dg (n := 1) fun _ => ψ) → IsAlgebraicGaloisRep k (TensorProductLifting.dg (n := 1) fun _ => ψ) →
-  (IsCMField k → IsTransferComposite F k ψ φ ∧ IsCyclotomicPowerModTwoUpToFinite F φ 0) →
-  (IsTotallyReal k → ∀ g ∈ Gal k, φ g = ((ψ g : Ol l) : Ql l) ^ 2) →
-  (Aut' F k ι (gen R) μ ↔ Aut' F k ι (gen (TensorProductLifting.tw R ψ)) (μ * φ))
-def PolarizedAutomorphySolubleBaseChange : Prop := ∀ (n : ℕ) (F k F' k' : Fld) (l : ℕ) [Fact l.Prime] ι (R : Rep n (Ol l)) μ, 0 < n →
-  Plus F k → Plus F' k' → (IsCMField k' → IsCMField k) → SolStep k k' → IsRep (Gal k) R →
-  IsChr (Gal F) μ → IsPolarizedPair k (gen R) μ → Irr (Gal k') (gen R) →
-  (Aut' F k ι (gen R) μ ↔ Aut' F' k' ι (gen R) μ)
-def PolarizedAutomorphyInduction : Prop := ∀ (n m : ℕ) (F k F' k' : Fld) (σ : Fin m → G) (l : ℕ) [Fact l.Prime] ι
-  (r : Rep n (Ol l)) (R : Rep (n * m) (Ol l)) μ, 0 < n → Plus F k → Plus F' k' →
-  (IsCMField k' → IsCMField k ∧ Even (n * (m - 1))) → SolStep k k' → (∀ i, σ i ∈ Gal k) →
-  (∀ g ∈ Gal k, ∃! i, (σ i)⁻¹ * g ∈ Gal k') → IsRep (Gal k') r → Irr (Gal k') (gen r) →
-  IsChr (Gal F) μ → IsIndN k k' σ r R → IsPolarizedPair k (gen R) μ → Aut' F k ι (gen R) μ →
-  Aut' F' k' ι (gen r) μ ∧ IsPolarizedPair k' (gen r) μ
 def FC.LevelPotentiallyPrimeTo (π : FC n) (l : ℕ) : Prop := ∀ P hP, (l : Zb) ∈ P → ∃ k' fd, π.k ≤ k' ∧
   SymmetricPowerDeduction.Loc.Unr (resP (π.pt P hP) (ptP k' fd P hP) 1 (π.par P hP))
-def PotDiagonalizablyAutomorphic (F : Fld) (π : FC n) (ι : Ql l ≃+* ℂ) (ρ : Rep n (Ol l)) (μ : G → Ql l) : Prop := PA F π ι ρ μ ∧
-  π.LevelPotentiallyPrimeTo l ∧ ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → LocalLiftingRing.pd phD n l π.k P ρ
 def IsResidualCharacter (F : Fld) (μ : G → Ql l) (μb : G → kl l) : Prop :=
   ∀ g ∈ Gal F, ∃ o : Ol l, (o : Ql l) = μ g ∧ IsLocalRing.residue _ o = μb g
-def AutBar (F k : Fld) (ι : Ql l ≃+* ℂ) (rb : Rep n (kl l)) (μb : G → kl l) : Prop :=
-  ∃ (π : FC n) (ρ : Rep n (Ol l)) (μ' : G → Ql l), π.k = k ∧ PotDiagonalizablyAutomorphic F π ι ρ μ' ∧
-    Iso (Gal k) rb (red ρ) ∧ IsResidualCharacter F μ' μb
-def PotDiagonalizableAutomorphyLifting₂ : Prop := ∀ (n : ℕ) (F k : Fld) (l : ℕ) [Fact l.Prime] ι (R : Rep n (Ol l)) μ μb,
-  0 < n → Plus F k → IsCMField k → IsRep (Gal k) R → IsChr (Gal F) μ → IsCyclotomicPowerModTwoUpToFinite F μ (1 - (n : ℤ)) →
-  IsPolarizedPair k (gen R) μ → UnrAE k (gen R) → Irr (Gal k) (gen R) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → LocalLiftingRing.pd phD n l k P R) →
-  Irr (Gal k ⊓ Gal (cyc l)) (red R) → 2 * (n + 1) ≤ l → NoZeta l k →
-  IsResidualCharacter F μ μb → AutBar F k ι (red R) μb →
-  ∃ (π : FC n) (ρ : Rep n (Ol l)), π.k = k ∧ PotDiagonalizablyAutomorphic F π ι ρ μ ∧ Iso (Gal k) (gen R) (gen ρ)
-def PotDiagonalizableChangeOfWeightLevel : Prop := ∀ (n : ℕ) (F k : Fld) (l : ℕ) [Fact l.Prime] ι (rb : Rep n (kl l)) (μ : G → Ql l) μb
-  (T : Finset (Ideal Zb)) (ρ : Ideal Zb → Rep n (Ol l)), 0 < n → Plus F k → IsCMField k →
-  2 * (n + 1) < l → NoZeta l k → (∀ P ∈ T, P.IsMaximal ∧ SplitAt P F k) →
-  (∀ P ∈ T, ∀ P' ∈ T, Same F P P' → P = P') → IsChr (Gal F) μ → IsCyclotomicPowerModTwoUpToFinite F μ (1 - (n : ℤ)) → IsResidualCharacter F μ μb →
-  IsPolarizedPair k rb μb → (∀ P : Ideal Zb, P.IsMaximal → (∀ P' ∈ T, ¬ Same F P' P) → (l : Zb) ∉ P ∧
-    Unram k P rb ∧ Ine P ⊓ Gal F ≤ Gal k ∧ ∀ g ∈ Ine P ⊓ Gal F, μ g = 1) →
-  AutBar F k ι rb μb → Irr (Gal k ⊓ Gal (cyc l)) rb →
-  (∀ P ∈ T, IsRep (loc k P) (ρ P) ∧ Iso (loc k P) (red (ρ P)) rb ∧
-    ((l : Zb) ∈ P → LocalLiftingRing.pd phD n l k P (ρ P))) →
-  ∃ (π : FC n) (ρ' : Rep n (Ol l)), π.k = k ∧ Iso (Gal k) (red ρ') rb ∧ PA F π ι ρ' μ ∧ π.LevelPotentiallyPrimeTo l ∧
-    (∀ P hP, (∀ P' ∈ T, ¬ Same F P' P) → (π.loc P hP).Sph) ∧ ∀ P ∈ T, LocalLiftingRing.simB phD n l k P (ρ P) ρ'
 end AutomorphicRepresentationsGL

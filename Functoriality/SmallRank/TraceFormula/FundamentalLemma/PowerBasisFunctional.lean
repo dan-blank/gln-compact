@@ -927,8 +927,6 @@ def GraphGeneratedLattice (F : Type) [NormedField F] {A₁ A₂ : Type} [CommRin
     have e : (c • v).2 - z * (c • ρ).2 = c • (v.2 - z * ρ.2) := by simp [smul_sub]
     rw [e]; exact Submodule.smul_mem _ c h3
 
-theorem mem_graphGeneratedLattice {z : A₂} {v : A₁ × A₂} : v ∈ GraphGeneratedLattice F X₁ X₂ z ↔ ∃ ρ ∈ RR F X₁ X₂, v.1 = ρ.1 ∧ v.2 - z * ρ.2 ∈ OrderInterSecondFactor F X₁ X₂ := Iff.rfl
-
 theorem graphGeneratedLattice_mem (h : LF F q ϖ) (hB : OrderGeneratorProperties (F := F) X₁ X₂ u) (hR : Lat (F := F) (RR F X₁ X₂)) (hi₁ : IsIntegral (oF F) X₁)
     (hi₂ : IsIntegral (oF F) X₂) {z : A₂} (hz : z ∈ MonogenicOrder (F := F) X₂) :
     GraphGeneratedLattice F X₁ X₂ z ∈ StableLatticesUnder F ((X₁, X₂) : A₁ × A₂) ∧ prL (GraphGeneratedLattice F X₁ X₂ z) = MonogenicOrder (F := F) X₁ ∧ scL (GraphGeneratedLattice F X₁ X₂ z) = OrderInterSecondFactor F X₁ X₂ := by

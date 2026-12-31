@@ -159,36 +159,8 @@ theorem ConjugateCuspForm.infinite_finitePlace_type : Infinite (Pl F) := by
   have := (hl p).over.trans (e' ▸ (hl q).over.symm)
   rw [Ideal.span_singleton_eq_span_singleton, Int.associated_iff_natAbs] at this
   exact Subtype.ext (by simpa using this)
-theorem same_n {f g : Form F} (h : CuspFormTheorems.Same f g) : f.n = g.n := by
-  have : Infinite (Pl F) := ConjugateCuspForm.infinite_finitePlace_type
-  obtain ⟨v, a, h1, h2⟩ := h.exists
-  exact h1.1.symm.trans h2.1
-theorem eig_of_same {f g : Form F} (h : CuspFormTheorems.Same f g) : IsHeckeEigenformAlmostEverywhere g.φ :=
-  h.mono fun _ ⟨a, _, h2⟩ => ⟨a, h2⟩
-theorem tempered_of_same_class (hF : IsTotallyReal F ∨ IsCMField F) {f g : Form F} (h : CuspFormTheorems.Same f g) (t : g.Tempered) :
-    f.Tempered :=
-  tempered_of_temperedAE₃ F hF f (h.mono fun v ⟨a, h1, h2⟩ => ⟨a, h1, t.2.2.2.1 v a h2⟩)
-theorem restated_ramanujan_algebraic (h : RamAlg) : CuspFormTheorems.T1 := by
-  intro F _ _ hF f _ ⟨x, hx⟩
-  obtain ⟨τ⟩ : Nonempty (F →+* ℂ) := inferInstance
-  obtain ⟨l, ⟨g, hs, hi⟩, hl⟩ := hx τ
-  refine tempered_of_same_class hF hs (h F hF g ⟨τ, l, hi, fun a ha b hb => ?_⟩)
-  obtain ⟨m, hm⟩ := hl a ha
-  obtain ⟨m', hm'⟩ := hl b hb
-  refine ⟨m - m', ?_⟩
-  have : a - b = ((m - m' : ℤ) : ℂ) := by push_cast; linear_combination hm - hm'
-  rw [this]; simp
-theorem cuspFormTheorem_of_ramanujanL2 (h : RamanujanTemperedOfSquareIntegrableCoefficient) : CuspFormTheorems.T2 := by
-  intro F _ _ hF f _ ⟨v, g, hs, hq⟩
-  exact tempered_of_same_class hF hs (h F hF g (eig_of_same hs) ⟨v, hq⟩)
-theorem cuspFormTheorem_of_bound (h : Bound) : CuspFormTheorems.T3 := fun F _ _ hF f => h F hF f
-theorem tempered_of_temperedAt_finite_place (h : TemperedOfTemperedAtOnePlace) : ∀ (F : Type) [Field F] [NumberField F], CuspFormTheorems.IsTotallyRealOrCM₃ F → ∀ f : Form F, CuspFormTheorems.Eig f →
-    (∃ v, IsTemperedAtPlace (finitePlaceEmbedding v) f.φ) → f.Tempered := fun F _ _ hF f hE => h F hF f hE
-theorem restated_primeIdeal (h : PrimeIdeal) : CuspFormTheorems.T7 := h
 end CyclicBaseChange
 end
-end
-section
 end
 section
 open NumberField Filter
@@ -256,8 +228,6 @@ namespace CyclicBaseChange
 theorem ramanujanTemperedOfSquareIntegrableCoefficient_holds : RamanujanTemperedOfSquareIntegrableCoefficient := ramanujanTemperedOfSquareIntegrableCoefficient_of_finite Top.pFin
 theorem temperedOfTemperedAtOnePlace_holds : TemperedOfTemperedAtOnePlace := temperedOfTemperedAtOnePlace_of_finite Top.oneF
 theorem boundU' : HeckeUEigenvalueBound := boundU Top.inn Top.tGx (ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE) Top.exponentDictionary_holds Top.topC
-theorem ramAll : RamAlg ∧ RamSq ∧ Bound ∧ Quarter ∧ OneFin ∧ RamanujanTemperedOfSquareIntegrableCoefficient ∧ TemperedOfTemperedAtOnePlace ∧ HeckeUEigenvalueBound :=
-  ⟨ramAlg, ramSq, bound, quarter, oneFin, ramanujanTemperedOfSquareIntegrableCoefficient_holds, temperedOfTemperedAtOnePlace_holds, boundU'⟩
 end CyclicBaseChange
 end
 section
@@ -289,7 +259,6 @@ end
 section
 namespace CyclicBaseChange
 theorem V.l2_converse_at_infinity : V.ArchimedeanTemperedConverse := V.archimedeanTemperedConverse_holds (fun 𝕜 _ => ⟨V.smallLowerBlockVolume_holds 𝕜, V.hold 𝕜, V.kFiniteCoefficientDecay_holds 𝕜, V.langlandsLimitAgainstDecay_holds 𝕜, V.zer 𝕜⟩) V.hilEx V.invariantProbMeasureUnique_holds V.mem
-theorem cuspFormTheorem_four : CuspFormTheorems.T4 := V.cuspFormT4_of_convI_quarter_oneL2 V.l2_converse_at_infinity quarter temperedOfTemperedAtOnePlace_holds
 end CyclicBaseChange
 end
 section

@@ -167,33 +167,6 @@ open AdelicSymplecticBasics
 section
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {χ : AddChar (Fv F v) Circle}
   {M : Mp n v χ} {P : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ)}
-theorem wPhi_sph {b0 : ℝ} {sg : ℤ} (_hsg : sg = 1 ∨ sg = -1) {f} (hf : HolSec M P b0 sg f) (ho : OddUnram v χ)
-    (hs : SphSec M b0 sg f) {Φ : SchwartzBruhatSpace n v} (hΦ : Φ.1 = integralVectorIndicator n v)
-    (iw : ∀ g : Sp n (Fv F v), ∃ x ∈ unipotentRadicalSp (wtB n) (Fv F v), ∃ μ, ∃ k ∈ Kv n v, g = x * mS (tμ n v μ) * k)
-    {s : ℂ} (h : b0 + 1 < sg * s.re) {k} (hk : k ∈ Kv n v) :
-    wPhi M Φ (f s) k = 1 ∧ ∀ g, wPhi M Φ (f s) (g * k) = wPhi M Φ (f s) g := by
-  obtain ⟨h1, -, -, h2⟩ := M.good ho
-  obtain ⟨W, hW, -, h3⟩ := hs
-  have hz := (hf.1 s h).2.1
-  constructor
-  · have := weilWhittakerProduct_proj M Φ hz (M.s ⟨k, h1 ▸ hk⟩)
-    rw [M.projSection] at this
-    rw [this, h2 _ _ hΦ, h3 s h, hW.1, hΦ, mul_one, integralVectorIndicator, if_pos]
-    refine (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => ?_
-    unfold eA; split_ifs <;> simp
-  intro g
-  obtain ⟨x, hx, μ, k', hk', rfl⟩ := iw g
-  obtain ⟨u, b, -, rfl⟩ := mem_borelRadical_iff_unipotent_mul_levi.1 hx
-  have key : ∀ k₁ ∈ Kv n v, wPhi M Φ (f s) (nS b * mS u * mS (tμ n v μ) * k₁) =
-      (M.ω (M.mt (u * tμ n v μ) * M.nt (symCongruence ((u * tμ n v μ)⁻¹).val b)) Φ).1 (eA n _) *
-      ((M.γψ (u * tμ n v μ).val.det * (‖(u * tμ n v μ).val.det‖ : ℂ) ^ (sg * s + (n + 1) / 2)) •
-        rt (u * tμ n v μ) W) 1 := fun k₁ hk₁ => by
-    have := weilWhittakerProduct_proj M Φ hz (M.mt (u * tμ n v μ) * M.nt (symCongruence ((u * tμ n v μ)⁻¹).val b) *
-      M.s ⟨k₁, h1 ▸ hk₁⟩)
-    rw [map_mul, map_mul, M.projSection, M.proj_auxMap_eq, M.proj_unipotentLift, ← siegelUnipotent_mul_siegelLevi, siegelLevi_mul, ← mul_assoc,
-      (hf.1 s h).2.2.1, h3 s h, map_mul M.ω, Module.End.mul_apply, h2 _ _ hΦ] at this
-    exact this
-  rw [mul_assoc _ k', key _ (mul_mem hk' hk), key _ hk']
 theorem omega_bd (M : Mp n v χ) (Φ : SchwartzBruhatSpace n v) : ∃ L : ℕ, ∀ x, M.pr x ∈ Kv n v → ∀ y,
     ‖(M.ω x Φ).1 y‖ ≤ qv v ^ L ∧ ((M.ω x Φ).1 y ≠ 0 → ‖y‖ ≤ qv v ^ L) := by
   obtain ⟨m, hm⟩ := exists_Kvc (U := Subtype.val '' {k : M.K' | M.ω (M.s k) Φ = Φ})

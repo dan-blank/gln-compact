@@ -156,17 +156,12 @@ theorem span_mapL {V : Type} [AddCommGroup V] [Module ℂ V] (L : V →ₗ[ℂ] 
     (hf : f ∈ Submodule.span ℂ A) (h : ∀ f ∈ A, L f ∈ B) : L f ∈ B :=
   (Submodule.span_le (p := B.comap L)).2 h hf
 
-theorem sum_single {α β : Type} (s : Finset α) (f : α → β) : ∑ i ∈ s, ({f i} : Multiset β) = s.val.map f := by
-  rw [← Multiset.bind_singleton]; rfl
-
 noncomputable def normCpowCharacter (x : Pt) (s : ℂ) : x.Kˣ →* ℂˣ := MonoidHom.toHomUnits
   { toFun := fun u => (‖u.val‖ : ℂ) ^ s
     map_one' := by simp
     map_mul' := fun a b => by
       simp only [Units.val_mul, norm_mul, Complex.ofReal_mul,
         Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _)] }
-theorem coe_normCpowCharacter (s : ℂ) (u : x.Kˣ) : (normCpowCharacter x s u : ℂ) = (‖u.val‖ : ℂ) ^ s := rfl
-
 theorem cont_char (χ : x.Kˣ →* ℂˣ) {δ : ℝ} (h0 : 0 < δ) (h : ∀ u : x.Kˣ, ‖u.val - 1‖ < δ → χ u = 1) :
     Continuous χ := by
   refine continuous_of_continuousAt_one χ (continuousAt_const.congr (f := fun _ => 1) ?_)
@@ -230,28 +225,6 @@ theorem subquotient_induced_of_frobenius_reciprocity {σ : Rp (GLv (Fin n) x.v)}
   · rw [← LinearMap.range_comp, hT, LinearMap.range_id]
   · rintro g _ ⟨y, rfl⟩; rw [hΦ, hT', hT']
 
-theorem sup_sum {l : SymmetricPowerDeduction.Loc} {I : Type} [Fintype I] (c : I → l.Irr × ℝ) (h : ∀ i, l.len (c i).1 = 1) :
-    (SymmetricPowerDeduction.Loc.sup (∑ i, {c i})).map Prod.fst = Finset.univ.val.map fun i => l.cu (c i).1 := by
-  rw [sum_single, SymmetricPowerDeduction.Loc.sup, Multiset.bind_map, Multiset.map_bind, ← Multiset.bind_singleton]
-  simp [h]
-
-theorem rec_twist_zero (hP : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) {ι : Type} [Fintype ι] [DecidableEq ι] {ρ : Rp (GLv ι x.v)} (h : ρ.Good) :
-    AutomorphicRepresentationsGL.rec' x ι (ρ.tw 0) = AutomorphicRepresentationsGL.rec' x ι ρ :=
-  (rec_iso hP (ρ' := ρ.tw 0) h ⟨LinearEquiv.refl _ _, fun g y => by
-    change _ = ((_ : ℂ) ^ (0 : ℂ) • ρ.π g) y
-    rw [Complex.cpow_zero, one_smul]; rfl⟩).symm
-
-theorem support_rec_of_subquotient_principalSeries (hP : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) (hX : AutomorphicRepresentationsGL.T.LocalLanglandsCompatibilities) (hD : T.Dec) {σ : Rp (GLv (Fin n) x.v)} (h : σ.Good)
-    {χ : BorelBlockIndex n → x.Kˣ →* ℂˣ} (hc : ∀ i, Continuous (χ i)) {a : BorelBlockIndex n → BoundedIrreducibleWeilCharacter x.k x.P} {t : BorelBlockIndex n → ℝ}
-    (ha : ∀ i, (a i).1 * nrm x.k x.P (t i) = chQ x (χ i))
-    (hq : AutomorphicComparison.IsSubquotientRep (AutomorphicComparison.ParabolicInducedSpace (AutomorphicRepresentationsGL.borel n) (fun i => chR _ (χ i)) 0) σ) :
-    (SymmetricPowerDeduction.Loc.sup (AutomorphicRepresentationsGL.rec' x _ σ)).map Prod.fst = Finset.univ.val.map fun i => ((a i, 0) : IrrF x) := by
-  rw [(hX x).2.2.1 n _ _ _ σ (fun i => detCharacterRep_good _ (hc i)) h hq]
-  refine Eq.trans ?_ (sup_sum (l := locOf x) (fun i => ((a i, 0), t i)) fun _ => rfl)
-  refine congrArg _ (congrArg _ (Finset.sum_congr rfl fun i _ => Eq.trans ?_ (quasiCharacterParameter_eq_singleton hD (ha i))))
-  rw [← rec_detCharacterRep hP _ (borelBlockEquiv i) (hc i)]
-  exact rec_twist_zero hP (detCharacterRep_good ((AutomorphicRepresentationsGL.borel n).B i) (hc i))
-
 theorem w1_chi (σ : Rp (GLv (Fin n) x.v)) (h : σ.Good) (hs : Spread σ) :
     ∃ χ : BorelBlockIndex n → x.Kˣ →* ℂˣ, (∀ i, Continuous (χ i)) ∧
       AutomorphicComparison.IsSubquotientRep (AutomorphicComparison.ParabolicInducedSpace (AutomorphicRepresentationsGL.borel n) (fun i => chR _ (χ i)) 0) σ ∧
@@ -286,17 +259,6 @@ theorem w1_chi (σ : Rp (GLv (Fin n) x.v)) (h : σ.Good) (hs : Spread σ) :
     refine ⟨u, hu, fun e => h4 (mul_inv_eq_one.2 (Units.ext ?_))⟩
     rw [ev, ev, hu] at e
     simpa using e
-
-theorem w1_nodup (hP : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) (hX : AutomorphicRepresentationsGL.T.LocalLanglandsCompatibilities) (hW : T.Weil) (hD : T.Dec) (hR : T.Rec)
-    (σ : Rp (GLv (Fin n) x.v)) (h : σ.Good) (hs : Spread σ) :
-    ((SymmetricPowerDeduction.Loc.sup (AutomorphicRepresentationsGL.rec' x _ σ)).map Prod.fst).Nodup := by
-  obtain ⟨χ, hc, hq, h3⟩ := w1_chi σ h hs
-  choose a t ha using fun i => exists_mul_normCharacter_eq_weilCharacter hW hD hR (hc i)
-  rw [support_rec_of_subquotient_principalSeries hP hX hD h hc ha hq]
-  refine Multiset.Nodup.map (fun i j hij => by_contra fun ne => ?_) Finset.univ.nodup
-  obtain ⟨u, hu, h4⟩ := h3 i j ne
-  obtain ⟨g, -, hg⟩ := exists_inertia_forall_unit_eq hW hR u hu
-  exact h4 ((hg _ _ _ (ha i)).trans ((congrArg (fun c : IrrF x => c.1.1 g) hij).trans (hg _ _ _ (ha j)).symm))
 
 end DefiniteUnitaryGroup
 end
@@ -352,9 +314,6 @@ theorem w1_data (E : Type) [Field E] [NumberField E] (w : Pl E) (n l : ℕ) (p :
     rw [zero_mul] at this
     obtain ⟨N, hN⟩ := (this.eventually (ge_mem_nhds one_pos)).exists
     exact ⟨N, by rw [← AddChar.map_nsmul_eq_pow, h1' _ (by simpa using hN)]⟩
-
-theorem tW1 (hP : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) (hX : AutomorphicRepresentationsGL.T.LocalLanglandsCompatibilities) (hW : T.Weil) (hD : T.Dec) (hR : T.Rec) : ConstituentsNotUnramifiedTwists :=
-  ⟨fun _ _ => w1_nodup hP hX hW hD hR, fun E _ _ w n l p _ => w1_data E w n l p⟩
 
 end DefiniteUnitaryGroup
 end

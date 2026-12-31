@@ -43,7 +43,6 @@ instance fdA : FiniteDimensional E (AdjoinRoot (minpoly E γ)) := (AdjoinRoot.po
 def i0 : AdjoinRoot (minpoly E γ) →ₐ[E] 𝔅 := Ideal.Quotient.liftₐ _ (aeval γ) fun a ha => by
   obtain ⟨q, rfl⟩ := Ideal.mem_span_singleton.1 ha
   simp
-theorem i0_mk (x : E[X]) : i0 γ (AdjoinRoot.mk _ x) = aeval γ x := rfl
 theorem i0_root : i0 γ (AdjoinRoot.root (minpoly E γ)) = γ := aeval_X _
 theorem i0_inj : Function.Injective (i0 (E := E) γ) := (injective_iff_map_eq_zero _).2 fun y hy => by
   obtain ⟨x, rfl⟩ := AdjoinRoot.mk_surjective y

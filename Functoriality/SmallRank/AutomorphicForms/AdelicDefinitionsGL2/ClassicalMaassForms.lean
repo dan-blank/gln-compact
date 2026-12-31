@@ -6,24 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.AdelicLift
 import Functoriality.SmallRank.AutomorphicForms.ModelComparison.AdelicIsomorphism
 section
-open NumberField IsDedekindDomain Matrix Complex
-open scoped MatrixGroups UpperHalfPlane
-noncomputable section
-namespace GT
-def MaassFormAdelization : Prop := ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (lam : ℂ) (f : ℍ → ℂ), N ≠ 0 → MaassForm.IsMaassCuspFormGamma0 N χ lam f →
-  ∃ φ : G ℚ → ℂ, IsCusp φ ∧ (∀ (w : InfinitePlace ℚ) (hw : w.IsReal),
-    let j := jInf w (InfinitePlace.Completion.ringEquivRealOfIsReal hw)
-    SmoothAt j φ ∧ (∀ (θ : ℝ) g, φ (g * j (ex !![0, 1; -1, 0] θ)) = φ g) ∧ (∀ g, casimir (lie j) φ g = lam * φ g) ∧
-      ∀ h : SL(2, ℝ), φ (j (SpecialLinearGroup.mapGL ℝ h)) = f (h • UpperHalfPlane.I)) ∧
-    ∀ (p : ℕ) (hp : p.Prime) (v : HeightOneSpectrum (𝓞 ℚ)) (ϖ : (v.adicCompletion ℚ)ˣ) (a : ℂ), ¬ p ∣ N →
-      Ideal.absNorm v.asIdeal = p → Valued.v ϖ.val = WithZero.exp (-1 : ℤ) → (∀ z, MaassForm.hecke χ p hp.pos f z = a * f z) →
-      (∀ (k : GL (Fin 2) (v.adicCompletionIntegers ℚ)) g,
-        φ (g * jFin v (GeneralLinearGroup.map (v.adicCompletionIntegers ℚ).subtype k)) = φ g) ∧
-      ∃ u : ℂ, ‖u‖ = 1 ∧ ∀ g, heckeT v ϖ φ g = u * √p * a * φ g
-end GT
-end
-end
-section
 open NumberField IsDedekindDomain Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 noncomputable section
@@ -228,81 +210,6 @@ theorem e_cen (he : IsE e) (z : IdeleGroup₃ K) : ∃ z', e (diag z' z') = scA 
 end Iso
 theorem isoA : IsoA := fun _ _ _ => ⟨Iso.e, Iso.e_isE⟩
 theorem isoB : IsoB := fun _ _ _ _ he => ⟨Iso.e_rat he, Iso.e_fin he, Iso.e_re he, Iso.e_co he, Iso.e_cen he⟩
-end GT
-end
-end
-section
-open NumberField IsDedekindDomain Matrix
-open NumberField.InfinitePlace.Completion
-open scoped MatrixGroups
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace GT
-namespace ClassicalMaassDictionary
-open AdelicSymplecticBasics (Pl Fv toV)
-abbrev RationalAdelicGLTwo := MaassForm.AdelicGLTwo ℚ ∅
-def ps : Ad ℚ ≃+* SymplecticTransfer.RR ℚ ∅ × SymplecticTransfer.Af ℚ ∅ := Iso.psi.trans (AutomorphicRepresentationsGL.CM.adSplit ∅)
-def E : G ℚ ≃ₜ* RationalAdelicGLTwo := (Iso.e (K := ℚ)).trans (AutomorphicRepresentationsGL.CM.AdelicGLEquiv ∅ (Equiv.refl _))
-def p1 : Ad ℚ →+* SymplecticTransfer.RR ℚ ∅ := (RingHom.fst _ _).comp ps.toRingHom
-def p2 : Ad ℚ →+* SymplecticTransfer.Af ℚ ∅ := (RingHom.snd _ _).comp ps.toRingHom
-theorem E_eq (g : G ℚ) : E g = (GeneralLinearGroup.map p1 g, GeneralLinearGroup.map p2 g) := rfl
-theorem adelic_transport_eq (g : G ℚ) : E g = AutomorphicRepresentationsGL.CM.AdelicGLEquiv ∅ (Equiv.refl _) (Iso.e g) := rfl
-theorem p1_alg (x : ℚ) : p1 (algebraMap ℚ (Ad ℚ) x) = SymplecticTransfer.toSemilocalRing ℚ ∅ x :=
-  Prod.ext (funext fun w => Iso.re_alg (AutomorphicRepresentationsGL.CM.rp w) x) (funext fun v => (Finset.notMem_empty _ v.2).elim)
-theorem p2_alg (x : ℚ) : p2 (algebraMap ℚ (Ad ℚ) x) = SymplecticTransfer.toFiniteAdelesAway ℚ ∅ x := SymplecticTransfer.finiteAdelesAway_ext fun v => rfl
-theorem E_rat (γ : GL (Fin 2) ℚ) : E (GeneralLinearGroup.map (algebraMap ℚ (Ad ℚ)) γ) = SymplecticTransfer.rationalToAdelicGL₃ γ :=
-  Prod.ext (Units.ext (Matrix.ext fun _ _ => p1_alg _)) (Units.ext (Matrix.ext fun _ _ => p2_alg _))
-open scoped Classical in
-theorem E_inf (w : InfinitePlace ℚ) (hw : w.IsReal) (h : GL (Fin 2) ℝ) :
-    E (jInf w (ringEquivRealOfIsReal hw) h) = MaassForm.jR ∅ h := by
-  rw [adelic_transport_eq, Iso.e_re (e := Iso.e) Iso.e_isE ⟨w, hw⟩ h]
-  refine Prod.ext (Units.ext (Matrix.ext fun a b => Prod.ext (funext fun x => ?_) (funext fun v => (Finset.notMem_empty _ v.2).elim)))
-    (Units.ext (Matrix.ext fun a b => SymplecticTransfer.finiteAdelesAway_ext fun v => ?_))
-  swap
-  · show AutomorphicRepresentationsGL.ev v.1 ((1 : Matrix (Fin 2) (Fin 2) (AutomorphicRepresentationsGL.FiniteAdeles₄ ℚ)) a b) = SymplecticTransfer.finiteAdeleEval v ((1 : Matrix (Fin 2) (Fin 2) (SymplecticTransfer.Af ℚ ∅)) a b)
-    by_cases e : a = b <;> simp [Matrix.one_apply, e]
-  have e : AutomorphicRepresentationsGL.CM.rp x = ⟨w, hw⟩ := Subtype.ext (Subsingleton.elim _ _)
-  show ((AutomorphicRepresentationsGL.jR ⟨w, hw⟩ h).1.1 (AutomorphicRepresentationsGL.CM.rp x)).val a b = h.val a b
-  rw [e]
-  exact congrArg (fun y : GL (Fin 2) ℝ => y.val a b) (Pi.mulSingle_eq_same _ _)
-theorem E_fin (v : Pl ℚ) (k : GL (Fin 2) (Fv ℚ v)) : E (jFin v k) = MaassForm.eV ⟨v, by simp⟩ k := by
-  rw [adelic_transport_eq, Iso.e_fin (e := Iso.e) Iso.e_isE v k]
-  refine Prod.ext (Units.ext (Matrix.ext fun a b => Prod.ext (funext fun x => ?_) (funext fun u => (Finset.notMem_empty _ u.2).elim))) ?_
-  · show (1 : Matrix (Fin 2) (Fin 2) ℝ) a b = ((1 : Matrix (Fin 2) (Fin 2) (SymplecticTransfer.RR ℚ ∅)) a b).1 x
-    by_cases e : a = b <;> simp [Matrix.one_apply, e]
-  show (AutomorphicRepresentationsGL.CM.AdelicGLEquiv ∅ (Equiv.refl _) (AutomorphicRepresentationsGL.finitePlaceEmbeddingGL v k)).2 = SymplecticTransfer.localToFiniteAdelicGL₂ ⟨v, Finset.notMem_empty v⟩ k
-  have sp := SymplecticTransfer.finitePlaceEmbeddingGL_spec (F := ℚ) (S0 := ∅) (ι := Fin 2) ⟨v, Finset.notMem_empty v⟩ k
-  refine SymplecticTransfer.EmbAt.unique (v := ⟨v, Finset.notMem_empty v⟩) (g := k) ⟨?_, fun u hu => ?_⟩ sp
-  · refine Units.ext (Matrix.ext fun a b => ?_)
-    exact congrArg (fun y : GL (Fin 2) (Fv ℚ v) => y.val a b) (AutomorphicRepresentationsGL.Loc.cp_jF_snd v k)
-  · refine Units.ext (Matrix.ext fun a b => ?_)
-    exact congrArg (fun y : GL (Fin 2) (Fv ℚ u.1) => y.val a b)
-      (AutomorphicRepresentationsGL.Loc.localComponent_finiteEmbedding_of_ne₂ (fun e => hu (Subtype.ext e)) k)
-theorem map_n {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (x : A) :
-    GeneralLinearGroup.map f (n x) = MaassForm.nn (f x) :=
-  Units.ext (by ext i j; fin_cases i <;> fin_cases j <;> simp [n, MaassForm.nn])
-theorem E_n (x : Ad ℚ) : E (n x) = (MaassForm.nn (p1 x), MaassForm.nn (p2 x)) :=
-  Prod.ext (map_n p1 x) (map_n p2 x)
-theorem nn_rad {A : Type} [CommRing A] (x : A) : SymplecticTransfer.Rad MaassForm.wt0 (MaassForm.nn x).val := fun i j h => by
-  fin_cases i <;> fin_cases j <;> simp [MaassForm.wt0, MaassForm.nn] at h ⊢
-theorem E_n_rad (x : Ad ℚ) : E (n x) ∈ SymplecticTransfer.adelicUnipotentRadicalGL ℚ ∅ (Fin 2) MaassForm.wt0 := by
-  rw [E_n]
-  exact SymplecticTransfer.mem_adelicRadicalGL_iff.2 ⟨nn_rad _, nn_rad _⟩
-open scoped Classical in
-def io (w : InfinitePlace ℚ) (hw : w.IsReal) (t : ℝ) : Ad ℚ :=
-  (Pi.single (M := fun w : InfinitePlace ℚ => w.Completion) w ((ringEquivRealOfIsReal hw).symm t), 0)
-open scoped Classical in
-theorem jInf_n (w : InfinitePlace ℚ) (hw : w.IsReal) (t : ℝ) :
-    jInf w (ringEquivRealOfIsReal hw) (n t) = n (io w hw t) :=
-  Units.ext (by
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [jInf, emb, n, Units.map, io, Matrix.sub_apply] <;> rfl)
-open scoped Classical in
-theorem continuous_realPlaceInclusion₃ (w : InfinitePlace ℚ) (hw : w.IsReal) : Continuous (io w hw) := by
-  refine Continuous.prodMk ?_ continuous_const
-  have c : Continuous (ringEquivRealOfIsReal hw).symm := (isometryEquivRealOfIsReal hw).symm.continuous
-  exact (continuous_single (A := fun w : InfinitePlace ℚ => w.Completion) w).comp c
-end ClassicalMaassDictionary
 end GT
 end
 end

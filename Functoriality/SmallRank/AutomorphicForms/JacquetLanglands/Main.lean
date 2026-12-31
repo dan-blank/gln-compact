@@ -13,17 +13,13 @@ import Functoriality.SmallRank.TraceFormula.QuaternionComparison.LocalQuadraticN
 import Functoriality.SmallRank.TraceFormula.QuaternionComparison.QuadraticEmbeddings
 import Functoriality.SmallRank.GaloisRepresentations.HilbertBaseChange.StrongApproximation
 import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfHalf
-import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.UnramifiedPrincipalSeries
+import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.LatticeCuspMeans
+import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.FrobeniusApproximation
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 section
 namespace QuaternionJacquetLanglands
 theorem gj : QuaternionToGL2Transfer := Z.gjG GT.main
 theorem ji : GL2ToQuaternionTransfer := Z.jiG GT.main
-theorem m1 : M1 := Z.m1G GT.main
-theorem jlT : GlobalJacquetLanglands ∧ JacquetLanglandsIso ∧ QuaternionMultiplicityOne := Z.jacquetLanglands_and_multiplicityOne_of_main GT.main
-theorem main : M.JacquetLanglandsWeightTwo := Z.jlG GT.main
-theorem jacquetLanglands_statement_holds : IndependentRestatement.Statement := Z.jacquetLanglands_statement_of_main GT.main
-theorem bdAll : QuaternionBaseChange ∧ JacquetLanglandsUniqueTwist := ⟨U.bd gj ji, U.jacquetLanglandsUniqueTwist_of_multiplicityOne gj ji m1⟩
 end QuaternionJacquetLanglands
 end
 section
@@ -41,7 +37,5 @@ end
 section
 namespace HilbertGaloisRepresentation
 theorem galU_of_shimuraVariety (sv : TwistedShimuraCohomology.ShVar) : A.UnitaryGaloisCompatibilityAwayFromL := A.M.galU QuaternionJacquetLanglands.gj QuaternionJacquetLanglands.ji (D.g1 LocalLanglandsCorrespondence.Top.coh sv).1
-theorem crisU_of_shimuraVariety (sv : TwistedShimuraCohomology.ShVar) : A.UnitaryGaloisRepCrystalline := A.M.crisU (D.g1 LocalLanglandsCorrespondence.Top.coh sv).2
-theorem main_of_shimuraVariety (sv : TwistedShimuraCohomology.ShVar) : Main := main_from (galU_of_shimuraVariety sv) QuaternionJacquetLanglands.U.totallyRealBaseChangeCuspidal_holds QuaternionJacquetLanglands.ji QuaternionJacquetLanglands.U.uExt QuaternionJacquetLanglands.U.uRes QuaternionJacquetLanglands.U.exQ
 end HilbertGaloisRepresentation
 end

@@ -70,25 +70,11 @@ def Lift0U : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [Number
   HeckeCongruentResidual ι B U π' (red R) → ∃ π : Cusp F (Fin 2), Lev U π ∧ ∀ P hP, Cmp l F B U P → UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)
 section
 variable {l : ℕ} [Fact l.Prime]
-structure ResidualRepData (N : Fld) (ρb : Rep 2 (kl l)) : Prop where
-  hom : IsHom (Gal N) ρb
-  fin : ∃ M : Fld, FiniteDimensional ℚ M ∧ ∀ g ∈ Gal N ⊓ Gal M, ρb g = 1
-  det : ∀ g ∈ Gal N, eb l g * (ρb g).val.det = 1
-  img : ImA N ρb
 def IsGenericWithConjugatesIn (F N : Fld) (ρb : Rep 2 (kl l)) : Prop := ∃ σ : G, (∀ x : G, x * σ * x⁻¹ ∈ Gal N) ∧ eb l σ ^ 12 ≠ 1 ∧
   ∀ (x s : G) (α β α' β' : kl l), InducesComplexConjugation F s → (ρb (x * σ * x⁻¹)).val.charpoly = (X - C α) * (X - C β) →
     (ρb (s * (x * σ * x⁻¹) * s⁻¹)).val.charpoly = (X - C α') * (X - C β') →
     α ≠ eb l σ * β ∧ α * α' ≠ eb l σ ^ 2 * (β * β') ∧ α * α' ≠ eb l σ ^ 4 * (β * β')
-def CgW {F : Fld} [NumberField F] (ι : Ql l ≃+* ℂ) (B : Finset ℕ) (U : Set (Ideal Zb)) (N : Fld) (π : Cusp F (Fin 2))
-    (ρb : Rep 2 (kl l)) : Prop :=
-  ∀ P hP, Cmp l F B U P → loc F P ≤ Gal N → ∀ φ, IsFrob F P φ → ∃ H : (Ol l)[X],
-    (H.map (algebraMap (Ol l) (Ql l))).map ι.toRingHom = hp2 π P hP ∧ H.map (residue (Ol l)) = (ρb φ⁻¹).val.charpoly
 end
-def GaloisRepFromRestrictedResidual : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F N : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (B : Finset ℕ)
-  (U : Set (Ideal Zb)) (π : Cusp F (Fin 2)) (ρb : Rep 2 (kl l)), IsAdmissibleCMField F → Lrg C l F → IsAuxiliaryLevelPlaceSet l F U → FiniteDimensional ℚ N →
-  F ≤ N → GalOver (kp F) N → ResidualRepData N ρb → IsGenericWithConjugatesIn F N ρb → Lev U π → CgW ι B U N π ρb →
-  ∃ R : Rep 2 (Ol l), IsRep (Gal F) R ∧ (∀ g ∈ Gal F, eps l g * (gen R g).val.det = 1) ∧
-    ∀ P hP, Cmp l F B U P → UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)
 def ResOfU : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F] (E : Cf l)
   (U : Set (Ideal Zb)) (R : Rep 2 (Ol l)), IsAdmissibleCMField F → LargeUnramifiedSplitPrime C l F → Tg₀ F U R → Over E (Gal F) (red R) → LocalGlobalTorsion.Res F E (red R)
 end ModularityOverCMFields

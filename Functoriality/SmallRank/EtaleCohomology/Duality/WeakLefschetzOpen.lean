@@ -182,17 +182,6 @@ theorem v4_core {Λ : Type} [Field Λ] {l k : ℕ} [Coef Λ l k] (T : DerivedTen
   have : Subsingleton (EtaleHypercohomology K (2 * (n : ℤ) - b)) := hφa.1.subsingleton
   exact hact.1.subsingleton
 
-theorem weakLefschetzOpenVariety_of {Λ : Type} [Field Λ] {l k : ℕ} [Coef Λ l k] (T : DerivedTensorData Λ) (h1 : DualityFormalProperties T) (h2 : DualityFunctoriality T) (hO : BidualityRestrictsToOpen T) (hCD : ConstructibleComplexCalculus Λ) (hD : StDual Λ l)
-    (hP : StPure Λ l) (hK : PushPullShriekVanishing Λ l) : WeakLefschetzOpenVariety Λ l := by
-  intro κ _ _ hl X f hf Z Y U V hU hV hA n _ hT hH X₀ j _ hj J ι hι b hb
-  have : IsProper f := hf.isProper
-  have : IsQuasiCompactSeparated X := IsQuasiCompactSeparated.of_hom f
-  have hZ : IsClosed Z := by
-    rw [← compl_compl Z, ← hj]
-    exact (j.isOpenEmbedding.isOpen_range).isClosed_compl
-  exact v4_core (k := k) T h1 h2 hO hCD hD hP κ hl f hf Z Y U V hU hV hA n hT
-    (fun V' k' _ hk' J₁ ι₁ hι₁ J₂ χ hχ K φ hφ => hK κ hl f Z Y hZ U hU n hH k' hk' ι₁ hι₁ χ hχ φ hφ)
-    j hj ι hι b hb
 end EtaleDuality
 end
 end

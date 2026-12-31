@@ -19,8 +19,6 @@ def up : M n →ₐ[ℂ] Matrix (I n) (I n) (GlEnvelopingAlgebra n) := (Algebra.
 abbrev sc (z : GlEnvelopingAlgebra n) : Matrix (I n) (I n) (GlEnvelopingAlgebra n) := diagonal fun _ => z
 theorem up_mul (A : M n) (N : Matrix (I n) (I n) (GlEnvelopingAlgebra n)) (a b) : (up A * N) a b = ∑ c, A a c • N c b := by
   simp [mul_apply, Algebra.smul_def]
-theorem mul_up (A : M n) (N : Matrix (I n) (I n) (GlEnvelopingAlgebra n)) (a b) : (N * up A) a b = ∑ c, A c b • N a c := by
-  simp [mul_apply, Algebra.smul_def, Algebra.commutes]
 theorem up_sc (A : M n) (z) : up A * sc z = sc z * up A := by
   ext a b; simp [Algebra.commutes]
 theorem sc_add (x y : GlEnvelopingAlgebra n) : sc (x + y) = sc x + sc y := (diagonal_add _ _).symm
@@ -781,34 +779,6 @@ def osc (κ : Type) [Fintype κ] [DecidableEq κ] : OscillatorRepresentation κ 
   cont2 := O.continuous_action_apply_prod
   grow := O.grow
 theorem stOsc : OscillatorRepresentationExists := fun κ _ _ => ⟨osc κ⟩
-theorem moment_zero {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {p : Y → κ → ℂ} {G : Y → ℂ} (hp : Measurable p)
-    (hi : ∀ R : ℝ, Integrable (fun y => G y * Real.exp (R * ‖p y‖)) μ)
-    (h0 : ∀ P : MvPolynomial (κ ⊕ κ) ℂ, ∫ y, G y * MvPolynomial.eval (Sum.elim (p y) (star (p y))) P ∂μ = 0)
-    {φ : (κ → ℂ) → ℂ} (hφ : Measurable φ) {C : ℝ} (hC : ∀ x, ‖φ x‖ ≤ C) : ∫ y, G y * φ (p y) ∂μ = 0 :=
-  integral_eq_zero_of_moments_eq_zero hp hi h0 hφ hC
-theorem moment_zero_gam {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {p : Y → κ → ℂ} {F : Y → ℂ}
-    (hp : Measurable p) {Z : Matrix κ κ ℂ} (hZ : InHermitianUpperHalfSpace Z) (A : ℕ)
-    (hi : Integrable (fun y => F y * (((1 + ‖p y‖) ^ A : ℝ) : ℂ)⁻¹) μ)
-    (h0 : ∀ P : MvPolynomial (κ ⊕ κ) ℂ,
-      ∫ y, F y * (MvPolynomial.eval (Sum.elim (p y) (star (p y))) P * gam Z (p y)) ∂μ = 0)
-    {φ : (κ → ℂ) → ℂ} (hφ : Continuous φ) (hs : HasCompactSupport φ) : ∫ y, F y * φ (p y) ∂μ = 0 := by
-  have hg := gam_cont Z
-  have hne : ∀ x, gam Z x ≠ 0 := fun x => Complex.exp_ne_zero _
-  have hc : Continuous fun x => (gam Z x)⁻¹ * φ x := (hg.inv₀ hne).mul hφ
-  obtain ⟨C, hC⟩ := hc.bounded_above_of_compact_support hs.mul_left
-  have := integral_eq_zero_of_moments_eq_zero (G := fun y => F y * gam Z (p y)) hp (fun R => ?_)
-    (fun P => by simpa only [mul_assoc, mul_comm (gam _ _)] using h0 P) hc.measurable hC
-  · simpa only [mul_assoc, mul_inv_cancel_left₀ (hne _)] using this
-  obtain ⟨B, hB⟩ := ((dec_gam hZ).mul (m := fun x => (((1 + ‖x‖) ^ A * Real.exp (R * ‖x‖) : ℝ) : ℂ))
-    (A := 1) (R := A + R) fun x => by
-      rw [Complex.norm_real, Real.norm_of_nonneg (by positivity), one_mul, add_mul, Real.exp_add, Real.exp_nat_mul]
-      gcongr; linarith [Real.add_one_le_exp ‖x‖]).bdd
-  have hm : Measurable fun x : κ → ℂ => (((1 + ‖x‖) ^ A * Real.exp (R * ‖x‖) : ℝ) : ℂ) * gam Z x :=
-    Continuous.measurable (by fun_prop)
-  refine (hi.mul_bdd (hm.comp hp).aestronglyMeasurable (.of_forall fun y => hB _)).congr (.of_forall fun y => ?_)
-  have : (((1 + ‖p y‖) ^ A : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : (1 + ‖p y‖) ^ A ≠ 0)
-  simp only [Function.comp, Complex.ofReal_mul]
-  field_simp
 end UnitaryWhittaker
 end
 end

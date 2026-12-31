@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.IdeleProductFormula
-import Functoriality.SmallRank.LocalFields.WeilGroup.Main
+import Functoriality.SmallRank.LocalFields.WeilGroup.DecompositionGroupRepresentations
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Statement
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Statements
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.ReciprocityStatements
@@ -451,71 +451,7 @@ lemma open_ker {M : Type} [Group M] [TopologicalSpace M] {ν : M →* (Ql l)ˣ} 
   filter_upwards [hU, (f.isClosed.isOpen_compl.preimage h).mem_nhds (x := 1) (by simp)] with a ha hb
   by_contra hn
   exact hb ⟨e a ha, hn⟩
-theorem alg_lc (hc : CFT) (hA : LocAlg) (hX : PadicHodge.T.Trans l) (h : Continuous χ) (ht : PadicHodge.isHodgeTateAboveEll k (r1 (ext1 χ))) :
-    ∃ (a : (k →+* Ql l) → ℤ) (c : ℕ), 0 < c ∧ (∀ x ∈ IdelesUnitOutside₂ ∅, (hecke k χ x * ∏ σ, lAt σ x ^ a σ) ^ c = 1) ∧
-      ∀ᶠ x in 𝓝 1, hecke k χ x * ∏ σ, lAt σ x ^ a σ = 1 := by
-  obtain ⟨S, n, h1, c, c0, e⟩ := alg_l hc hA hX h ht
-  have q : ∀ x, hecke k χ x * ∏ σ, lAt σ x ^ (-algN S n σ) = (hecke k χ / locallyAlgebraicCharacter S n) x := fun x => by
-    simp [algebraicCharacter_eq_prod_embedding_zpow h1, div_eq_mul_inv]
-  refine ⟨fun σ => -algN S n σ, c, c0, fun x hx => by rw [q]; exact e x hx, ?_⟩
-  simp only [q]
-  exact open_ker (((hecke' hc weil).spec k _ χ h).1.div' (continuous_algebraicCharacter h1)) ((isOpen_idelesUnitOutside ∅).mem_nhds (one_mem _)) c0 e
 end WeilDeligneTheory.R
-namespace WeilDeligneTheory
-open WeilDeligneTheory.R
-theorem algHecke (hc : CFT) (hA : LocAlg) {l : ℕ} [Fact l.Prime] (hX : PadicHodge.T.Trans l) (ι : Ql l ≃+* ℂ) {k : Fld}
-    [NumberField k] {χ : Gal k →* (Ql l)ˣ} (h : Continuous χ) (ht : PadicHodge.isHodgeTateAboveEll k (r1 (ext1 χ))) :
-    ∃ (η : IdeleGroup₄ k →* ℂˣ) (a : (k →+* ℂ) → ℤ), Continuous η ∧ (∀ u, η (principalIdele₄ k u) = 1) ∧
-      (∀ x, ι (hecke k χ x * ∏ τ : k →+* ℂ, lAt (ι.symm.toRingHom.comp τ) x ^ a τ : (Ql l)ˣ) =
-        (η x * ∏ τ, archimedeanComponentAt τ x ^ a τ : ℂˣ)) ∧
-      (∀ x : IdeleGroup₄ k, x.2 = 1 → (∀ w, 0 < (x.1.1 w : ℝ)) → η x = ∏ τ, archimedeanComponentAt τ x ^ (-a τ)) ∧
-      (∀ v : HeightOneSpectrum (𝓞 k), (l : 𝓞 k) ∉ v.asIdeal → ∀ b, (η (atF v b) : ℂ) = ι (hecke k χ (atF v b))) ∧
-      (∀ (P : Ideal Zb) v hP ho, (l : Zb) ∉ P → ∀ (w : WW k P) (g : Gal k), (g : G) = w →
-        (η (atF v (weilReciprocityMap ⟨k, inferInstance, v, P, hP, ho⟩ w)) : ℂ) = ι (χ g)) ∧
-      ∃ wt, ∀ τ, a τ + a (ComplexEmbedding.conjugate τ) = wt := by
-  obtain ⟨a, c, c0, e1, e2⟩ := alg_lc hc hA hX h ht
-  let ε : (k →+* ℂ) ≃ (k →+* Ql l) :=
-    ⟨fun τ => ι.symm.toRingHom.comp τ, fun σ => ι.toRingHom.comp σ, fun τ => by ext; simp, fun σ => by ext; simp⟩
-  let ν : IdeleGroup₄ k →* ℂˣ := (Units.map ι.toRingHom.toMonoidHom).comp (hecke k χ * ∏ τ, lAt (ε τ) ^ a (ε τ))
-  have hν : ∀ x, (ν x : ℂ) = ι (hecke k χ x * ∏ τ, lAt (ε τ) x ^ a (ε τ) : (Ql l)ˣ) := fun x => by simp [ν]
-  have hs : ∀ x, ∏ τ, lAt (ε τ) x ^ a (ε τ) = ∏ σ, lAt σ x ^ a σ := fun x => ε.prod_comp fun σ => lAt σ x ^ a σ
-  let η : IdeleGroup₄ k →* ℂˣ := ν * ∏ τ, archimedeanComponentAt τ ^ (-a (ε τ))
-  have hη : ∀ x, η x = ν x * ∏ τ, archimedeanComponentAt τ x ^ (-a (ε τ)) := fun x => by simp [η]
-  have hp := ((hecke' hc weil).spec k _ χ h).2.1
-  have pr : ∀ u, (ν (principalIdele₄ k u) : ℂ) = ∏ τ : k →+* ℂ, τ u ^ a (ε τ) := fun u => by
-    simp [hν, hp, lAt_principal, ε]
-  have off : ∀ v : HeightOneSpectrum (𝓞 k), (l : 𝓞 k) ∉ v.asIdeal → ∀ b,
-      (η (atF v b) : ℂ) = ι (hecke k χ (atF v b)) := fun v hv b => by
-    simp [hη, hν, iAt_fin _ (localIdele_fst₃ v b), embeddingCharacter_localIdele_eq_one_of_not_mem _ hv]
-  refine ⟨η, fun τ => a (ε τ), ?_, fun u => ?_, fun x => ?_, fun ⟨⟨x, z⟩, y⟩ hy hx => ?_, off,
-    fun P v hP ho hl w g e => ?_, ?_⟩
-  · rw [show ⇑η = _ from funext hη]
-    exact (cont_of_ker ν e2 fun x hx => Units.ext (by rw [hν, hs, hx]; simp)).mul
-      (continuous_finsetProd _ fun τ _ => (iAt_cont τ).zpow _)
-  · ext
-    rw [hη, Units.val_mul, pr, Units.coe_prod, ← prod_mul_distrib]
-    exact prod_eq_one fun τ _ => by
-      rw [Units.val_zpow_eq_zpow_val, archimedeanComponentAt_principal, zpow_neg, mul_inv_cancel₀ (zpow_ne_zero _ (by simp))]
-  · rw [hη, mul_assoc, ← prod_mul_distrib]; simp [hν, ε]
-  · obtain rfl : y = 1 := hy
-    obtain ⟨h1, h2⟩ := hecke_inf hc.gr k h
-    let i : ({w : InfinitePlace k // w.IsReal} → ℝˣ) →* IdeleGroup₄ k := (MonoidHom.inl _ _).comp (MonoidHom.inl _ _)
-    have : hecke k χ ((x, z), 1) = 1 := by
-      rw [show (((x, z), 1) : IdeleGroup₄ k) = i x * ((1, z), 1) by simp [i], map_mul, h2, mul_one,
-        ← univ_prod_mulSingle x, map_prod, map_prod]
-      exact prod_eq_one fun v _ => (h1 v _).1 (hx v)
-    rw [hη, show ν ((x, z), 1) = 1 from Units.ext (by simp [hν, this, lAt_inf]), one_mul]
-  · rw [off v (mt (mem_over ho).2 hl), loc_rec hc h, ← e, ext1_coe]
-  · have := dirichlet_card_mul_add_conjugate_eq_two_mul_sum (fun τ => a (ε τ) * c) fun u => by
-      have := congrArg (fun y : (Ql l)ˣ => ι y) (e1 _ (principalIdele_unit_mem_idelesUnitOutside_empty u))
-      simp only [← hs, Units.val_pow_eq_pow_val, map_pow, ← hν, pr, ← prod_pow] at this
-      simpa [zpow_mul] using this
-    obtain ⟨τ₀⟩ : Nonempty (k →+* ℂ) := inferInstance
-    refine ⟨a (ε τ₀) + a (ε (ComplexEmbedding.conjugate τ₀)), fun τ => ?_⟩
-    have := mul_left_cancel₀ (by exact_mod_cast Fintype.card_ne_zero) ((this τ).trans (this τ₀).symm)
-    rw [← add_mul, ← add_mul] at this
-    exact mul_right_cancel₀ (by exact_mod_cast c0.ne') this
-end WeilDeligneTheory
 end
 end
 section
@@ -667,13 +603,6 @@ theorem eq_one_of_loc (hc : CFT) [IsCMField k] {ρ : Gal k →* (Ql l)ˣ} (h : C
   simpa [hecke_spec h a g ha] using this
 end WeilDeligneTheory.A
 end
-end
-section
-namespace WeilDeligneTheory
-theorem serre_of_hodgeTateCompatible (hc : CFT) (hch : CharactersWithLocalConditions.Chebotarev) (hA : LocAlg) (hT : ∀ l [Fact l.Prime], PadicHodge.T.Tate l)
-    (hX : ∀ l [Fact l.Prime], PadicHodge.T.Trans l) (hL : ∀ l [Fact l.Prime], PadicHodge.T.HodgeTateDeRhamProperties l) {R : Rest} (hR : HodgeTateCompatible R) :
-    GaloisComparison.Serre (world R) := serre hc hch hA hT hX hL hR
-end WeilDeligneTheory
 end
 section
 open scoped NumberField Pointwise Classical

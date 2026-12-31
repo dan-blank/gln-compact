@@ -1505,11 +1505,6 @@ theorem localData_at_large_split_prime (hy : Hy) {n mm kk a : ℕ} {K : Fld} [Nu
   exact ⟨tyg, im, im0, irr, fun P' hP' hl' => ⟨(H P' hP' hl').1,
     (H P' hP' hl').2 (fun h => absurd h l2) im0 irr (fun h => absurd h hlk)⟩⟩
 
-theorem congruentForms_symm {K : Fld} [NumberField K] {n : ℕ} {ι : Ql l ≃+* ℂ} {π π' : Cusp K (Fin n)}
-    (h : CongruentForms ι π π') : CongruentForms ι π' π := by
-  obtain ⟨r, r', a, a', s, s', i⟩ := h
-  exact ⟨r', r, a', a, s', s, iso_symm i⟩
-
 theorem gal1 (hy : Hy) {K : Fld} [NumberField K] {n : ℕ} (ι : Ql l ≃+* ℂ) {π : Cusp K (Fin n)}
     (rg : Rg π) (spl : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal K) {P₁ : Ideal Zb}
     (s1 : Spl K P₁) (c1 : IsSupercuspidalAt₂ π P₁) (l1 : (l : Zb) ∉ P₁) :

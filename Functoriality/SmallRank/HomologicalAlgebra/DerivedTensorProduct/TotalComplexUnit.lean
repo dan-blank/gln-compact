@@ -663,12 +663,6 @@ def cm {X Y : SmallScheme₂} (f : X ⟶ Y) : TotalComplexImageComparison.Bifunc
 def cμ {X Y : SmallScheme₂} (f : X ⟶ Y) (K L : Ch Λ Y) :
     (cpb Λ f).obj (((SheafTotalComplexFunctor T Y).obj K).obj L) ≅ ((SheafTotalComplexFunctor T X).obj ((cpb Λ f).obj K)).obj ((cpb Λ f).obj L) :=
   TotalComplexImageComparison.iso (cm t f) K L
-def cβ {X : SmallScheme₂} (K L : Ch Λ X) : ((SheafTotalComplexFunctor T X).obj K).obj L ⟶ ((SheafTotalComplexFunctor T X).obj L).obj K :=
-  TotalComplexBraiding.bc (T X) t.β t.β_nat K L
-def eρ (X : SmallScheme₂) : (T X).flip.obj (one Λ X) ≅ 𝟭 _ :=
-  NatIso.ofComponents (fun A => t.ρ A) (fun a => t.ρ_nat a)
-def cρ {X : SmallScheme₂} (K : Ch Λ X) : ((SheafTotalComplexFunctor T X).obj K).obj ((psC Λ).o X) ≅ K :=
-  TotalComplexRightUnitor.totalRightUnitorIso (T X) (one Λ X) (eρ t X) K
 def MuSpecG (c : TS (psC Λ) (SheafTotalComplexFunctor T)) : Prop :=
   ∀ {X Y : SmallScheme₂} (f : X ⟶ Y) (K L : Ch Λ Y) (a b n : ℤ) (h : a + b = n),
     (pb Λ f).map (CochainComplex.ιMapBifunctor K L (T Y) a b n h) ≫ (c.μ f K L).hom.f n =

@@ -353,7 +353,6 @@ def gr : Λ →* XX ι Λ := MonoidHom.mk' (fun u => (Multiplicative.ofAdd (ℓ 
 def pi₀ : (gr ℓ hm).range →* Λ := (MonoidHom.snd _ _).comp (gr ℓ hm).range.subtype
 def sc (u : Λ) : (gr ℓ hm).range := ⟨gr ℓ hm u, ⟨u, rfl⟩⟩
 theorem logMap_mul₂ (a b : XX ι Λ) : EuclideanCoordinate (a * b) = EuclideanCoordinate a + EuclideanCoordinate b := rfl
-theorem Ph_gr_eq (u : Λ) : EuclideanCoordinate (gr ℓ hm u) = ℓ u := rfl
 theorem logMap_inv (a : XX ι Λ) : EuclideanCoordinate a⁻¹ = - EuclideanCoordinate a := rfl
 theorem Ph_pt_eq_self (p : ι → ℝ) : EuclideanCoordinate (pt p : XX ι Λ) = p := rfl
 theorem continuous_logMap : Continuous (EuclideanCoordinate : XX ι Λ → ι → ℝ) := continuous_toAdd.comp continuous_fst

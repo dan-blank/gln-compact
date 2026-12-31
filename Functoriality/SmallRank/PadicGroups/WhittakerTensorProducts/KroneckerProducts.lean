@@ -56,7 +56,6 @@ theorem prod_map_sg_eq_kronecker (L : List ι) (h : L.Nodup) (P : ∀ i, Matrix 
     by_cases e : j = a
     · subst e; simp [(List.nodup_cons.1 h).1]
     · simp [e]
-theorem isUnit_sg (i : ι) {M : Matrix (d i) (d i) ℂ} (h : IsUnit M) : IsUnit (sg i M) := h.map _
 theorem singleKronecker_apply (i : ι) (M : Matrix (d i) (d i) ℂ) (x y : ∀ i, d i) :
     sg i M x y = M (x i) (y i) * ∏ j ∈ Finset.univ.erase i, (1 : Matrix (d j) (d j) ℂ) (x j) (y j) := by
   change ∏ j, _ = _
@@ -229,7 +228,6 @@ def bi (u : K → Y) : Subgroup K where
     rw [show k * (a * b) * k' = k * a * (b * k') by group, ha k (b * k'), ← mul_assoc, hb]
   inv_mem' {j} h k k' := by
     rw [← h (k * j⁻¹) k']; congr 1; group
-theorem mem_bi {u : K → Y} {j} : j ∈ bi u ↔ ∀ k k', u (k * j * k') = u (k * k') := Iff.rfl
 instance (u : K → Y) : (bi u).Normal := ⟨fun j h g k k' => by
   rw [show k * (g * j * g⁻¹) * k' = k * g * j * (g⁻¹ * k') by group, h]; congr 1; group⟩
 variable [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K]
@@ -608,7 +606,6 @@ theorem flatWhittakerFamilies_true : flatWhittakerFamilies 𝔉 Λ true = (flatW
   · rintro ⟨ξ, h, rfl⟩; exact ⟨_, ⟨ξ, h, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨ξ, h, rfl⟩, rfl⟩; exact ⟨ξ, h, rfl⟩
 theorem whittakerModelOverPlaces_false (z : ZZ 𝔉) : WhittakerModelOverPlaces 𝔉 ψ false z = PlaceTensorSpan fun w => (𝔉 w).FamilyWhittakerModel (ψ w) (zc z w) := rfl
-theorem whittakerModelOverPlaces_true (z : ZZ 𝔉) : WhittakerModelOverPlaces 𝔉 ψ true z = dualWhittakerSpace (PlaceTensorSpan fun w => (𝔉 w).FamilyWhittakerModel (ψ w) (zc z w)) := rfl
 theorem flatTensorGenerator_mem_whittakerModel (hΛ : IsJacquetFunctionalOverPlaces 𝔉 ψ Λ) {ξ} (h : ξ ∈ Flats 𝔉) (z : ZZ 𝔉) : flatTensorGenerator Λ ξ z ∈ WhittakerModelOverPlaces 𝔉 ψ false z :=
   tensorOverPlaces_mem fun w => whittakerFunction_mem_whittakerModel (hΛ w) ((h w).1 _)
 theorem mem_false (hΛ : IsJacquetFunctionalOverPlaces 𝔉 ψ Λ) {F} (hF : F ∈ flatWhittakerFamilies 𝔉 Λ false) (z : ZZ 𝔉) : F z ∈ WhittakerModelOverPlaces 𝔉 ψ false z := by

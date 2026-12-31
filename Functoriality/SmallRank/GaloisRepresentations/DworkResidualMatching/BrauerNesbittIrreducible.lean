@@ -133,26 +133,11 @@ theorem R_mul {s : A →* G} (hs : ∀ a g, s a * g = g * s a) {g g' : G} {e e' 
     _ = s e' * (s e * x * g) * g' := by rw [h]
     _ = s (e * e') * x * (g * g') := by rw [mul_comm e e', map_mul]; simp only [mul_assoc]
 
-theorem R_inv {s : A →* G} (hs : ∀ a g, s a * g = g * s a) {g : G} {e : A} {x : G}
-    (h : R s g e x) : R s g⁻¹ e⁻¹ x := by
-  unfold R at *
-  calc g⁻¹ * x = s e⁻¹ * (s e * (g⁻¹ * x)) := by rw [map_inv]; group
-    _ = s e⁻¹ * (g⁻¹ * (s e * x * g) * g⁻¹) := by
-        rw [← mul_assoc (s e) g⁻¹, hs e g⁻¹]; group
-    _ = s e⁻¹ * (g⁻¹ * (g * x) * g⁻¹) := by rw [h]
-    _ = s e⁻¹ * x * g⁻¹ := by group
-
 theorem R_pow {s : A →* G} (hs : ∀ a g, s a * g = g * s a) {g : G} {e : A} {x : G}
     (h : R s g e x) (k : ℕ) : R s (g ^ k) (e ^ k) x := by
   induction k with
   | zero => simp [R]
   | succ k ih => rw [pow_succ, pow_succ]; exact R_mul hs ih h
-
-theorem R_map {s : A →* G} {Φ : G →* G} {p : ℕ} (hΦ : ∀ a, Φ (s a) = s (a ^ p)) {g : G} {e : A} {x : G}
-    (hx : Φ x = x) (h : R s g e x) : R s (Φ g) (e ^ p) x := by
-  unfold R at *
-  have := congrArg Φ h
-  simpa only [map_mul, hΦ, hx] using this
 
 theorem exists_k {n m : ℕ} (hn : 0 < n) (hc : Nat.Coprime n m) :
     ∃ k : ℕ, ∀ y : A, y ^ n = 1 → y ^ (k * m) = y := by
@@ -164,89 +149,6 @@ theorem exists_k {n m : ℕ} (hn : 0 < n) (hc : Nat.Coprime n m) :
     subst this
     exact ⟨0, fun y hy => by simpa using (by simpa using hy : y = 1).symm⟩
 
-theorem core {H : Type} (s : A →* G) (hs : ∀ a g, s a * g = g * s a) (Φ : G →* G) (p n : ℕ)
-    (hΦ : ∀ a, Φ (s a) = s (a ^ p)) (d : G →* A) (hd : ∀ a, d (s a) = a ^ n) (P Q : H → G) (Z : G)
-    (hp : 1 ≤ p) (hn : 0 < n) (hcop : Nat.Coprime n (p - 1)) (hP : ∀ h, Φ (P h) = P h)
-    (hQ : ∀ h, ∃ b, Φ (Q h) = s b * Q h) (hC : ∀ V, (∀ h, V * P h = P h * V) → ∃ a, V = s a)
-    (hZ : ∀ h, ∃ c, Q h = s c * (Z * P h * Z⁻¹)) (hroot : ∀ a : A, ∃ μ : A, μ ^ p * a = μ) :
-    ∃ Z', Φ Z' = Z' ∧ ∀ h, ∃ c, Q h = s c * (Z' * P h * Z'⁻¹) := by
-  obtain ⟨k, hk⟩ := exists_k (A := A) hn hcop
-  obtain ⟨W, hWdef⟩ : ∃ W, W = Z⁻¹ * Φ Z := ⟨_, rfl⟩
-  have hW : ∀ h, ∃ e, R s W e (P h) := by
-    intro h
-    obtain ⟨b, hb⟩ := hQ h
-    obtain ⟨c, hc⟩ := hZ h
-    have h1 : s b * (s c * (Z * P h * Z⁻¹)) = s (c ^ p) * (Φ Z * P h * (Φ Z)⁻¹) := by
-      rw [← hc, ← hb, hc]; simp only [map_mul, hΦ, hP, map_inv]
-    have h2 : Φ Z * P h * (Φ Z)⁻¹ = s (b * c * (c ^ p)⁻¹) * (Z * P h * Z⁻¹) := by
-      calc Φ Z * P h * (Φ Z)⁻¹ = s (c ^ p)⁻¹ * (s (c ^ p) * (Φ Z * P h * (Φ Z)⁻¹)) := by
-            rw [map_inv]; group
-        _ = s (c ^ p)⁻¹ * (s b * (s c * (Z * P h * Z⁻¹))) := by rw [h1]
-        _ = _ := by rw [mul_comm (b * c), map_mul, map_mul]; simp only [mul_assoc]
-    refine ⟨b * c * (c ^ p)⁻¹, ?_⟩
-    have h3 : Φ Z * P h = s (b * c * (c ^ p)⁻¹) * (Z * P h * Z⁻¹) * Φ Z := by rw [← h2]; group
-    unfold R
-    calc W * P h = Z⁻¹ * (Φ Z * P h) := by rw [hWdef, mul_assoc]
-      _ = Z⁻¹ * (s (b * c * (c ^ p)⁻¹) * (Z * P h * Z⁻¹) * Φ Z) := by rw [h3]
-      _ = (Z⁻¹ * s (b * c * (c ^ p)⁻¹)) * (Z * P h * Z⁻¹) * Φ Z := by simp only [mul_assoc]
-      _ = s (b * c * (c ^ p)⁻¹) * Z⁻¹ * (Z * P h * Z⁻¹) * Φ Z := by rw [hs]
-      _ = _ := by rw [hWdef]; group
-  have hn1 : ∀ h e, R s W e (P h) → e ^ n = 1 := by
-    intro h e hR
-    have h4 := congrArg d hR
-    simp only [map_mul, hd] at h4
-    have h5 : e ^ n * (d W * d (P h)) = 1 * (d W * d (P h)) := by
-      calc e ^ n * (d W * d (P h)) = e ^ n * d (P h) * d W := by ac_rfl
-        _ = d W * d (P h) := h4.symm
-        _ = _ := (one_mul _).symm
-    exact mul_right_cancel h5
-  obtain ⟨U, hUdef⟩ : ∃ U, U = W⁻¹ ^ k := ⟨_, rfl⟩
-  obtain ⟨V, hVdef⟩ : ∃ V, V = U⁻¹ * W * Φ U := ⟨_, rfl⟩
-  have hUR : ∀ h e, R s W e (P h) → R s U (e⁻¹ ^ k) (P h) := by
-    intro h e he
-    rw [hUdef]; exact R_pow hs (R_inv hs he) k
-  have hV : ∀ h, V * P h = P h * V := by
-    intro h
-    obtain ⟨e, he⟩ := hW h
-    have he1 := hn1 h e he
-    have hU := hUR h e he
-    have hΦU := R_map hΦ (hP h) hU
-    have hV := R_mul hs (R_mul hs (R_inv hs hU) he) hΦU
-    have hone : (e⁻¹ ^ k)⁻¹ * e * ((e⁻¹ ^ k) ^ p) = 1 := by
-      have ht : (e⁻¹ ^ k) ^ (p - 1) = e⁻¹ := by
-        rw [← pow_mul]; exact hk _ (by simp [he1])
-      have h6 : (e⁻¹ ^ k) ^ p = (e⁻¹ ^ k) ^ (p - 1) * e⁻¹ ^ k := by
-        rw [← pow_succ, Nat.sub_add_cancel hp]
-      rw [h6, ht, mul_assoc, mul_inv_cancel_left, inv_mul_cancel]
-    rw [hone, ← hVdef] at hV
-    unfold R at hV
-    simpa using hV
-  obtain ⟨a, ha⟩ := hC V hV
-  obtain ⟨μ, hμ⟩ := hroot a
-  refine ⟨s μ * (Z * U), ?_, ?_⟩
-  · have h1 : Φ Z * Φ U = Z * U * s a := by
-      rw [← ha, hVdef, hWdef]; group
-    rw [map_mul, map_mul, hΦ, h1]
-    nth_rewrite 2 [← hμ]
-    rw [map_mul, mul_assoc (s (μ ^ p)), hs a (Z * U) |>.symm]
-  · intro h
-    obtain ⟨c, hc⟩ := hZ h
-    obtain ⟨e, he⟩ := hW h
-    have hU := hUR h e he
-    obtain ⟨t, ht⟩ : ∃ t, t = e⁻¹ ^ k := ⟨_, rfl⟩
-    rw [← ht] at hU
-    unfold R at hU
-    have step : Z * U * P h * (Z * U)⁻¹ = s t * (Z * P h * Z⁻¹) := by
-      calc Z * U * P h * (Z * U)⁻¹ = Z * (U * P h) * U⁻¹ * Z⁻¹ := by group
-        _ = Z * (s t * P h * U) * U⁻¹ * Z⁻¹ := by rw [hU]
-        _ = (Z * s t) * P h * Z⁻¹ := by group
-        _ = _ := by rw [← hs]; group
-    have step2 : s μ * (Z * U) * P h * (s μ * (Z * U))⁻¹ = Z * U * P h * (Z * U)⁻¹ := by
-      calc s μ * (Z * U) * P h * (s μ * (Z * U))⁻¹
-          = s μ * (Z * U * P h * (Z * U)⁻¹) * (s μ)⁻¹ := by group
-        _ = _ := by rw [hs]; group
-    refine ⟨c * t⁻¹, ?_⟩
-    rw [step2, step, hc, map_mul, map_inv]; group
 end DworkFamily.C.ProjectiveNormaliserDeterminant
 end
 section
@@ -690,13 +592,6 @@ def PolarisationFormCongruence : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type)
   J.det ≠ 0 → J'.det ≠ 0 → ∃ (Y : Matrix (Fin n) (Fin n) K) (μ : K), Fix (p ^ f) Y ∧ Y.det ≠ 0 ∧ μ ≠ 0 ∧
     μ ^ (p ^ f) = μ ∧ Y * J * Yᵀ = μ • J'
 
-def ProjectiveConjugacyRational : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (n : ℕ) (H : Type)
-  [Group H] (π₁ π₂ : H →* GL (Fin n) K) (Z : GL (Fin n) K), 0 < n → Nat.Coprime n (p - 1) →
-  (∀ h, Fix p (π₁ h).val) → (∀ h, ∃ μ : Kˣ, Fix p ((μ : K) • (π₂ h).val)) →
-  (∀ M : Matrix (Fin n) (Fin n) K, (∀ h, M * (π₁ h).val = (π₁ h).val * M) → ∃ a : K, M = a • 1) →
-  (∀ h, inn (π₂ h).val = inn (Z.val * (π₁ h).val * Z⁻¹.val)) →
-  ∃ Z' : GL (Fin n) K, Fix p Z'.val ∧ ∀ h, inn (π₂ h).val = inn (Z'.val * (π₁ h).val * Z'⁻¹.val)
-
 def BrauerNesbittIrreducibleCase : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] (n : ℕ) (H : Type) [Group H] (ρ₁ ρ₂ : H →* GL (Fin n) K),
   (ringChar K = 0 ∨ n < ringChar K) → (∀ h, (ρ₁ h).val.trace = (ρ₂ h).val.trace) →
   (∀ V : Submodule K (Fin n → K), (∀ h, ∀ v ∈ V, (ρ₁ h).val *ᵥ v ∈ V) → V = ⊥ ∨ V = ⊤) →
@@ -1085,11 +980,6 @@ theorem sc_val (a : Kˣ) : (sc n K a).val = (a : K) • (1 : Matrix (Fin n) (Fin
   ext i j
   simp [Matrix.GeneralLinearGroup.scalar, Matrix.one_apply, Matrix.diagonal_apply]
 
-theorem sc_central (a : Kˣ) (g : GL (Fin n) K) : sc n K a * g = g * sc n K a := by
-  have h : sc n K a ∈ Subgroup.center (GL (Fin n) K) := by
-    rw [Matrix.GeneralLinearGroup.center_eq_range_scalar]; exact ⟨a, rfl⟩
-  exact (Subgroup.mem_center_iff.mp h g).symm
-
 theorem innerAut_val_apply (g : GL (Fin n) K) (M : Matrix (Fin n) (Fin n) K) :
     inn g.val M = g.val * M * (g⁻¹).val := by
   simp [inn, Matrix.coe_units_inv]
@@ -1098,34 +988,6 @@ theorem inn_sc_mul (c : Kˣ) (B : GL (Fin n) K) : inn (sc n K c * B).val = inn B
   funext M
   rw [innerAut_val_apply, innerAut_val_apply, _root_.mul_inv_rev, Units.val_mul, Units.val_mul, sc_val, ← map_inv, sc_val]
   simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
-
-theorem exists_eq_sc_mul_of_inn_eq (A B : GL (Fin n) K) (h : inn A.val = inn B.val) :
-    ∃ c : Kˣ, A = sc n K c * B := by
-  have hc : B⁻¹ * A ∈ Subgroup.center (GL (Fin n) K) := by
-    refine Subgroup.mem_center_iff.mpr fun g => ?_
-    have h1 : A * g * A⁻¹ = B * g * B⁻¹ := by
-      apply Units.ext
-      have := congrFun h g.val
-      rw [innerAut_val_apply, innerAut_val_apply] at this
-      simpa using this
-    calc g * (B⁻¹ * A) = B⁻¹ * (B * g * B⁻¹) * A := by group
-      _ = B⁻¹ * (A * g * A⁻¹) * A := by rw [h1]
-      _ = _ := by group
-  rw [Matrix.GeneralLinearGroup.center_eq_range_scalar] at hc
-  obtain ⟨c, hc⟩ := hc
-  refine ⟨c, ?_⟩
-  rw [sc_central, show sc n K c = B⁻¹ * A from hc]
-  group
-
-theorem exists_sc_of_val (hn : 0 < n) (g : GL (Fin n) K) (a : K)
-    (h : g.val = a • (1 : Matrix (Fin n) (Fin n) K)) : ∃ c : Kˣ, g = sc n K c := by
-  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-  have ha : a ≠ 0 := by
-    rintro rfl
-    rw [zero_smul] at h
-    exact g.ne_zero h
-  refine ⟨Units.mk0 a ha, Units.ext ?_⟩
-  rw [h, sc_val]; rfl
 
 variable (p : ℕ) [Fact p.Prime] [CharP K p]
 
@@ -1142,63 +1004,8 @@ theorem fix_iff (g : GL (Fin n) K) : Fix p g.val ↔ Phi p n K g = g := by
   · intro h i j
     rw [← Phi_apply, h]
 
-theorem Phi_sc (a : Kˣ) : Phi p n K (sc n K a) = sc n K (a ^ p) := by
-  have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  apply Units.ext
-  ext i j
-  rw [Phi_apply, sc_val, sc_val]
-  by_cases hij : i = j
-  · simp [hij]
-  · simp [hij, hp]
-
-theorem det_sc (a : Kˣ) : Matrix.GeneralLinearGroup.det (sc n K a) = a ^ n := by
-  apply Units.ext
-  simp
-
-theorem root [IsAlgClosed K] (a : Kˣ) : ∃ μ : Kˣ, μ ^ p * a = μ := by
-  have hp : 2 ≤ p := (Fact.out : p.Prime).two_le
-  obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq ((a⁻¹ : Kˣ) : K) (n := p - 1) (by omega)
-  have hz0 : z ≠ 0 := by
-    rintro rfl
-    rw [zero_pow (by omega)] at hz
-    exact (a⁻¹).ne_zero hz.symm
-  refine ⟨Units.mk0 z hz0, ?_⟩
-  have h1 : (Units.mk0 z hz0) ^ (p - 1) = a⁻¹ := Units.ext (by simpa using hz)
-  have h2 : (Units.mk0 z hz0) ^ p = (Units.mk0 z hz0) ^ (p - 1) * Units.mk0 z hz0 := by
-    rw [← pow_succ, Nat.sub_add_cancel (by omega)]
-  rw [h2, h1]
-  simp [mul_comm]
 end ProjectiveNormaliserDeterminant
 
-open ProjectiveNormaliserDeterminant in
-theorem prj : ProjectiveConjugacyRational := by
-  intro p _ K _ _ _ n H _ π₁ π₂ Z hn hcop hP hQ hC hZ
-  have hp : 1 ≤ p := (Fact.out : p.Prime).one_lt.le
-  obtain ⟨Z', hZ', hfin⟩ := ProjectiveNormaliserDeterminant.core (sc n K) sc_central (Phi p n K) p n (Phi_sc p)
-    Matrix.GeneralLinearGroup.det det_sc (fun h => π₁ h) (fun h => π₂ h) Z hp hn hcop
-    (fun h => (fix_iff p _).mp (hP h))
-    (fun h => by
-      obtain ⟨μ, hμ⟩ := hQ h
-      have h1 : Fix p (sc n K μ * π₂ h).val := by
-        rw [Units.val_mul, sc_val]; simpa using hμ
-      have h2 := (fix_iff p _).mp h1
-      rw [map_mul, Phi_sc] at h2
-      refine ⟨(μ ^ p)⁻¹ * μ, ?_⟩
-      change Phi p n K (π₂ h) = sc n K ((μ ^ p)⁻¹ * μ) * π₂ h
-      rw [map_mul, map_inv, mul_assoc, ← h2]
-      group)
-    (fun V hV => by
-      obtain ⟨a, ha⟩ := hC V.val (fun h => by
-        have := congrArg Units.val (hV h)
-        simpa using this)
-      exact exists_sc_of_val hn V a ha)
-    (fun h => exists_eq_sc_mul_of_inn_eq _ _ (by simpa using hZ h))
-    (root p)
-  refine ⟨Z', (fix_iff p _).mpr hZ', fun h => ?_⟩
-  obtain ⟨c, hc⟩ := hfin h
-  have := inn_sc_mul c (Z' * π₁ h * Z'⁻¹)
-  rw [← hc] at this
-  simpa using this
 end DworkFamily.C
 end
 end

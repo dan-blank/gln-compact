@@ -62,8 +62,6 @@ end loc
 variable {K : Type} [Field K] [NumberField K] {m : ℕ}
 def TranslationFactorAllPlaces (c : Par K m) (x : ArchimedeanGL₃ K m) : ℝ := (∏ w, RightTranslationFactor (fun i => (c.1 w i.rev).re) (x.1 w)) *
   ∏ w, RightTranslationFactor (fun i => (c.2 w i.rev).re) (x.2 w)
-theorem zero_lt_FI (c : Par K m) (x) : 0 < TranslationFactorAllPlaces c x :=
-  mul_pos (Finset.prod_pos fun _ _ => Fp_pos _ _) (Finset.prod_pos fun _ _ => Fp_pos _ _)
 theorem continuous_FI (c : Par K m) : Continuous (TranslationFactorAllPlaces c) := by
   unfold TranslationFactorAllPlaces
   refine Continuous.mul (continuous_finsetProd _ fun w _ => ?_) (continuous_finsetProd _ fun w _ => ?_)

@@ -21,8 +21,6 @@ def diagonalUnitsGL4 (v : AutomorphyLiftingStatement.Pl E) : (Fin 4 → (Definit
   map_mul' a b := Units.ext (by simp [diagonal_mul_diagonal])
 
 theorem diagonalGL_val₄ (t : Fin 4 → (DefiniteUnitaryGroup.Ew E v)ˣ) : (diagonalUnitsGL4 v t).val = diagonal fun i => (t i).val := rfl
-theorem diagonalGL_inv_val (t : Fin 4 → (DefiniteUnitaryGroup.Ew E v)ˣ) : ((diagonalUnitsGL4 v t)⁻¹).val = diagonal fun i => ((t i)⁻¹).val := rfl
-
 theorem integralMatrix_diagonal₅ (d : Fin 4 → DefiniteUnitaryGroup.Ew E v) (h : ∀ i, Valued.v (d i) ≤ 1) : UnitarySimilitudeShimura.IsIntegralLocalMatrix₂ (diagonal d) := fun i j => by
   by_cases e : i = j
   · subst e; simpa using h i

@@ -181,6 +181,5 @@ def InducedHeckeEigenvalues : Prop := ForallCuspidalData fun K _ _ r m π => ∀
 def InducedHeckeEigenvaluesOfBasics : Prop := Bas → Lev → Big → LocalHeckeAction₂ → InducedHeckeEigenvalues
 def Fin2 : Prop := InducedConstituentsAutomorphic → IndS → Sect → InducedHeckeEigenvalues → KTypeSectionsFinite → WInd → AutomorphicRepComparison.A2I ∧ AutomorphicRepComparison.InducedModuleAdmissible
 def InducedInfinitesimalCharacter : Prop := ForallCuspidalData fun K _ _ r m π => ∀ f, InIndI π f → ∀ τ, RamanujanSelberg.HasInfCharProductModel τ f (∑ i, (π i).inf τ)
-def InducedInfCharacterOfBasics : Prop := Bas → Lev → Big → SmS → IndS → InducedInfinitesimalCharacter
 end IsobaricSumTheory
 end

@@ -501,7 +501,6 @@ theorem e2_cons (a : ℂ) (s : Multiset ℂ) : e2 (a ::ₘ s) = e2 s + s.map (a 
     Multiset.map_map]
   simp [Function.comp_def]
 
-theorem powerSum_zero₂ (m : ℕ) : pw 0 m = 0 := by simp [pw]
 theorem powerSum_add₅ (s t : Multiset ℂ) (m : ℕ) : pw (s + t) m = pw s m + pw t m := by simp [pw]
 theorem powerSum_cons₃ (a : ℂ) (t : Multiset ℂ) (m : ℕ) : pw (a ::ₘ t) m = a ^ m + pw t m := by simp [pw]
 theorem powerSum_scale₂ (c : ℂ) (t : Multiset ℂ) (m : ℕ) : pw (sc c t) m = c ^ m * pw t m := by

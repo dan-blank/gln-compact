@@ -145,13 +145,6 @@ theorem exists_whittaker_integral_one_of_eq {ρ' : Rp (GLv (Fin n) v)} {W'} (hn 
   refine ⟨_, smul_mem_whittakerModel (T.wh.2 ⟨y0, rfl⟩) a, _, φ0.2, ?_⟩
   convert o using 2 with g
   simp only [MirabolicRankinSelberg.fE, Pi.smul_apply, smul_eq_mul, mul_assoc]
-theorem exists_whittaker_dual_integral_one (S : IsIrreducibleGeneric₂ ρ ψ) (S' : IsIrreducibleGeneric₂ ρ' ψ⁻¹) (hj : m + j < n) (hc : Continuous χ) (h1 : χ ≠ 1) (w) :
-    ∃ W ∈ Wh ρ ψ, ∃ W' ∈ Wh ρ' ψ⁻¹, One (fJ χ j (rt w (tilde W)) (tilde W')) := by
-  obtain ⟨W', a, b⟩ := S'.contragredient_inv.one
-  obtain ⟨W, c, d⟩ := exists_whittaker_integral_one_of_lt S.contragredient_inv S'.contragredient_inv hj hc h1 a b
-  obtain ⟨W, c', rfl⟩ := S.dual w c
-  obtain ⟨W', a', rfl⟩ := S'.tilde.1 a
-  exact ⟨W, c', W', a', d⟩
 theorem converges_dual_zetaIntegrand (S : IsIrreducibleGeneric₂ ρ ψ) (S' : IsIrreducibleGeneric₂ ρ' ψ⁻¹) (hj : m + j < n) (h : W ∈ Wh ρ ψ) (h' : W' ∈ Wh ρ' ψ⁻¹) (w) :
     Cv (fJ χ j (rt w (tilde W)) (tilde W')) :=
   cvJ S.contragredient_inv S'.contragredient_inv hj (rightTranslate_mem_whittakerModel (S.tilde.2 ⟨_, h, rfl⟩) w) (S'.tilde.2 ⟨_, h', rfl⟩)

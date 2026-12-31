@@ -111,13 +111,6 @@ structure HodgeBundleLieFrames₂ {i : Lev D} {R : Type} [CommRing R] {s₀ : �
 def HodgeLineBundleExists : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (R : Type) [CommRing R]
   [IsDedekindDomain R] (s₀ : 𝓞 k →+* R) (S : Sh i s₀), Function.Injective s₀ → i.Ok s₀ →
   ∃ ω : Coc S.X, Nonempty (HodgeBundleLieFrames₂ S ω)
-def HasseL : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (R : Type) [CommRing R]
-  [IsDedekindDomain R] (s₀ : 𝓞 k →+* R) (S : Sh i s₀) (ω : Coc S.X) (_ : HodgeBundleLieFrames₂ S ω) (ℓ : ℕ) (κ : Type) [Field κ]
-  [IsAlgClosed κ] (ρ : R →+* κ) (Z : SmallScheme₄) (h : Z ⟶ Sp κ) (b : Z ⟶ S.X),
-  Function.Injective s₀ → i.Ok s₀ → ℓ.Prime → (ℓ : κ) = 0 → IsPullback b h S.f (spm ρ) →
-  ∃ s : ∀ a, Γ(Z, b ⁻¹ᵁ ω.U a), ω.Sec b (ℓ - 1) s ∧
-    ∀ (z : Sp κ ⟶ Z) (v : NaiveModuliObject₃ i κ), z ≫ h = 𝟙 _ → z ≫ b ≫ S.c = S.pt ρ v →
-      (⊤ ≤ z ⁻¹ᵁ ω.nz b s ↔ Nat.card {x : v.X.P κ // ℓ • x = 0} = ℓ ^ D.g)
 def SmoothDescendsField : Prop := ∀ (K L : Type) [Field K] [Field L] [Algebra K L] (n : ℕ) (X XL : SmallScheme₄) (f : X ⟶ Sp K)
   (fL : XL ⟶ Sp L) (j : XL ⟶ X), IsPullback j fL f (spm (algebraMap K L)) → LocallyOfFiniteType f →
   SmoothOfRelativeDimension n fL → SmoothOfRelativeDimension n f
@@ -157,10 +150,6 @@ def HeckeR : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i i' 
     ∀ (T : Type) [CommRing T] (x : Sp T ⟶ S'.X) (s : R →+* T) (u : NaiveModuliObject₃ i' T) (u' : NaiveModuliObject₃ i T)
       (U : S'.X.Opens), IsAffineOpen U → ⊤ ≤ x ⁻¹ᵁ U → x ≫ S'.c = S'.pt s u → x ≫ a ≫ S.c = S.pt s u' →
       ∃ (m : ℕ) (φ : Hom u.X u'.X) (ψ : Hom u'.X u.X), 0 < m ∧ IsOrderLinearHom u.ι u'.ι φ ∧ Hom.comp ψ φ = m • Hom.id _
-def HeckeComp : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (R : Type) [Field R] [CharZero R]
-  (s₀ : 𝓞 k →+* R) (i₁ i₂ i₃ : Lev D) (S₁ : Sh i₁ s₀) (S₂ : Sh i₂ s₀) (S₃ : Sh i₃ s₀) (δ δ' : D.G)
-  (a : S₁.X ⟶ S₂.X) (b : S₂.X ⟶ S₃.X) (c : S₁.X ⟶ S₃.X), Function.Injective s₀ → IsReduced S₁.X →
-  IsHeckeMap₃ S₁ S₂ δ a → IsHeckeMap₃ S₂ S₃ δ' b → IsHeckeMap₃ S₁ S₃ (δ * δ') c → a ≫ b = c
 def IsHasseMatrix₃ {T : Type} [CommRing T] {g : ℕ} (ℓ : ℕ) (X : AbS T g) (e : X.Lie) (b : Module.Basis (Fin g) T e.V)
     (M : Matrix (Fin g) (Fin g) T) : Prop :=
   ∃ (σ : T →+* T) (X' : AbS T g) (gA : X'.A ⟶ X.A) (F : Hom X X') (V : Hom X' X) (e' : X'.Lie) (b' : Fin g → e'.V)
@@ -259,15 +248,6 @@ variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 def HeckeFullWithoutProperTarget : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i j : Lev D) (δ : D.G),
   ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ∀ (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K)
     (S : Sh (i.full M hM) s₀) (S' : Sh j s₀), Function.Injective s₀ → ∃ a, IsHeckeMap₃ S S' δ a
-def GoodIsoAny : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i j : Lev D) (O : Type) [CommRing O]
-  [IsDomain O] [IsDiscreteValuationRing O] [CharZero O] (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
-  (u : NaiveModuliObject₃ i O) (uK : NaiveModuliObject₃ i K) (gu : uK.X.A ⟶ u.X.A) (v : NaiveModuliObject₃ j K) (φ : Hom uK.X v.X) (ψ : Hom v.X uK.X) (m : ℕ),
-  u.IsNaiveObjectBaseChange₃ (algebraMap O K) uK gu → 0 < m → Hom.comp ψ φ = m • Hom.id _ → IsUnit (j.n : O) → IsUnit (j.t : O) →
-  KEq v.X v.u.pol j.t →
-  ∃ (O' K' : Type) (_ : CommRing O') (_ : IsDomain O') (_ : IsDiscreteValuationRing O') (_ : Field K')
-    (_ : Algebra O' K') (_ : IsFractionRing O' K') (φO : O →+* O') (_ : IsLocalHom φO) (χ : K →+* K')
-    (v' : NaiveModuliObject₃ j O') (vK : NaiveModuliObject₃ j K') (g₁ : vK.X.A ⟶ v.X.A) (g₂ : vK.X.A ⟶ v'.X.A),
-    χ.comp (algebraMap O K) = (algebraMap O' K').comp φO ∧ v.IsNaiveObjectBaseChange₃ χ vK g₁ ∧ v'.IsNaiveObjectBaseChange₃ (algebraMap O' K') vK g₂
 def IsogCl {i i' : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : Sh i s₀) (S' : Sh i' s₀) (δ : D.G)
     (a : S'.X ⟶ S.X) : Prop :=
   ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ m ∣ n ∧ IsUnit (n : R) ∧ ∀ (T : Type) [CommRing T] (x : Sp T ⟶ S'.X) (s : R →+* T) (u : NaiveModuliObject₃ i' T) (u' : NaiveModuliObject₃ i T)

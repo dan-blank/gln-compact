@@ -252,22 +252,6 @@ open AutomorphicRepresentationsGL (Cusp)
 noncomputable section
 namespace DworkFamily
 def CyclotomicCompositumGaloisClosure (E F : Fld) (e : ℕ) : Fld := IntermediateField.normalClosure ℚ (E ⊔ F ⊔ cyc e : Fld) Qb
-def FontaineMazurCompatibleSystem₂ : Prop := ∀ (n e : ℕ) (F E : Fld) [NumberField F] [IsCMField F] (φ₀ : Qb →+* ℂ)
-  (r : ∀ (l : ℕ) [Fact l.Prime], (Ql l ≃+* ℂ) → Rep n (Ol l)) (H : Ideal Zb → Qb[X]) (B : Finset ℕ)
-  (P₁ P₂ : Ideal Zb), n.Prime → n ≠ 2 → FiniteDimensional ℚ E →
-  (∀ P, ∀ i, (H P).coeff i ∈ E) →
-  (∀ (l : ℕ) [Fact l.Prime] ι, IsRep (Gal F) (r l ι) ∧ PolarisedDeformation.Pol (PolarisedDeformation.kp F) F (eps l) (gen (r l ι))) →
-  (∀ (l : ℕ) [Fact l.Prime] ι (P : Ideal Zb), P.IsMaximal → Off B P → (l : Zb) ∉ P →
-    PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι F P (r l ι) ((H P).map φ₀)) →
-  (∀ (l : ℕ) [Fact l.Prime] ι (P : Ideal Zb), P.IsMaximal → (l : Zb) ∉ P →
-    ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal F ⊓ Gal N, r l ι g = 1) →
-  (∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] ι (P : Ideal Zb), C < l → P.IsMaximal → (l : Zb) ∈ P →
-    PadicHodge.D.cris n l F P (r l ι) ∧ PadicHodge.D.dR n l F P (r l ι) (PolarisedDeformation.eta l n)) →
-  PolarisedDeformation.Far P₁ P₂ → PolarisedDeformation.Spl F P₁ → PolarisedDeformation.Spl F P₂ →
-  (2 : Zb) ∉ P₁ → (2 : Zb) ∉ P₂ → (n : Zb) ∉ P₁ → (n : Zb) ∉ P₂ →
-  (∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] ι, C < l → PolarisedDeformation.TyG ι F P₁ (r l ι) e ∧ PolarisedDeformation.TyG ι F P₂ (r l ι) e) →
-  (∀ z ∈ CyclotomicCompositumGaloisClosure E F e, z ^ n = 1 → z = 1) →
-  ∃ π : Cusp F (Fin n), PolarisedDeformation.W0 π ∧ ∀ (l : ℕ) [Fact l.Prime] ι, PolarisedDeformation.IsAttachedIntegerExponent π ι (PolarisedDeformation.hf n) (r l ι)
 end DworkFamily
 end
 end
@@ -280,13 +264,6 @@ noncomputable section
 namespace DworkFamily.T
 def StableLatticeExists₅ : Prop := ∀ (l n : ℕ) [Fact l.Prime] (F : St.Fld), FiniteDimensional ℚ F → ∀ ρ : St.Rep l n, St.IsRep F ρ →
   ∃ (X : GL (Fin n) (St.Ql l)) (r : AutomorphyLiftingStatement.Rep n (AutomorphyLiftingStatement.Ol l)), ∀ g ∈ St.Gal F, AutomorphyLiftingStatement.gen r g = X * ρ g * X⁻¹
-def CuspFormOfCuspidalRep : Prop := ∀ (F : CharactersWithLocalConditions.Fld) [NumberField F] (n : ℕ) (π : AutomorphicRepresentationsGL.Cusp F (Fin n)), 0 < n → π.Unitary →
-  ∃ φ : RamanujanSelberg.G F n → ℂ, RamanujanSelberg.IsCuspForm φ ∧ ∀ (P : Ideal CharactersWithLocalConditions.Zb) (hP : P.IsMaximal) (v : HeightOneSpectrum (𝓞 F)),
-    v.asIdeal = P.under (𝓞 F) → PolarisedDeformation.Sph π P → RamanujanSelberg.Sat v φ (AutomorphicTensorProduct.sat (π.loc (PolarisedDeformation.pt F P hP).v))
-def CuspFormInfinitesimalChar : Prop := ∀ (F : CharactersWithLocalConditions.Fld) [NumberField F] (n : ℕ) (π : AutomorphicRepresentationsGL.Cusp F (Fin n)), 0 < n → π.Unitary →
-  ∃ φ : RamanujanSelberg.G F n → ℂ, RamanujanSelberg.IsCuspForm φ ∧ (∀ (P : Ideal CharactersWithLocalConditions.Zb) (hP : P.IsMaximal) (v : HeightOneSpectrum (𝓞 F)),
-    v.asIdeal = P.under (𝓞 F) → PolarisedDeformation.Sph π P → RamanujanSelberg.Sat v φ (AutomorphicTensorProduct.sat (π.loc (PolarisedDeformation.pt F P hP).v))) ∧
-    (PolarisedDeformation.HasArithmeticProgressionWeights π 1 → ∀ τ : F →+* ℂ, RamanujanSelberg.HasInfinitesimalCharacter τ φ ((Multiset.range n).map fun k : ℕ => ((n : ℂ) - 1) / 2 - k))
 end DworkFamily.T
 end
 end
@@ -296,85 +273,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Topolo
 
 noncomputable section
 namespace DworkFamily.SatakeParameterLemmas
-
-section cm
-variable {F : Fld} [NumberField F] [IsCMField F]
-
-abbrev cj (x : F) : F := IsCMField.complexConj F x
-
-theorem complexConj_complexConj₂ (x : F) : cj (cj x) = x := IsCMField.complexConj_apply_apply F x
-
-theorem conj_res {c : G} (hc : PolarisedDeformation.GreenbergWilesCohomology.Conj c) (x : F) : c (x : Qb) = (cj x : Qb) := by
-  obtain ⟨φ, hφ⟩ := hc
-  apply φ.injective
-  rw [hφ]
-  exact (IsCMField.complexEmbedding_complexConj F (φ.comp (algebraMap F Qb)) x).symm
-
-theorem mem_maximalRealSubfield_of_conj_eq {x : F} (h : cj x = x) : (x : Qb) ∈ PolarisedDeformation.kp F := by
-  refine IntermediateField.mem_inf.2 ⟨x.2, ?_⟩
-  rw [IntermediateField.mem_fixedField_iff]
-  intro f hf
-  induction hf using Subgroup.closure_induction with
-  | mem c hc => rw [conj_res hc, h]
-  | one => rfl
-  | mul a b _ _ ha hb => rw [AlgEquiv.mul_apply, hb, ha]
-  | inv a _ ha => exact (AlgEquiv.symm_apply_eq _).2 ha.symm
-
-theorem gal_iff {k : Fld} {s : G} : s ∈ Gal k ↔ ∀ x : k, s (x : Qb) = x := by
-  simp [Gal, IntermediateField.mem_fixingSubgroup_iff k s]
-
-theorem cm_res {s : G} (h1 : s ∈ Gal (PolarisedDeformation.kp F)) (h2 : s ∉ Gal F) (x : F) : s (x : Qb) = (cj x : Qb) := by
-  have hfix : ∀ y : F, cj y = y → s (y : Qb) = y := fun y hy =>
-    gal_iff.1 h1 ⟨_, mem_maximalRealSubfield_of_conj_eq hy⟩
-  have hsum : ∀ y : F, s (y : Qb) + s (cj y : Qb) = y + (cj y : Qb) := fun y => by
-    have := hfix (y + cj y) (by simp only [map_add, complexConj_complexConj₂]; exact add_comm _ _)
-    simpa [map_add] using this
-  have hprod : ∀ y : F, s (y : Qb) * s (cj y : Qb) = y * (cj y : Qb) := fun y => by
-    have := hfix (y * cj y) (by simp only [map_mul, complexConj_complexConj₂]; exact mul_comm _ _)
-    simpa [map_mul] using this
-  have hq : ∀ y : F, s (y : Qb) = y ∨ s (y : Qb) = (cj y : Qb) := fun y => by
-    have : (s (y : Qb) - y) * (s (y : Qb) - (cj y : Qb)) = 0 := by
-      linear_combination s (y : Qb) * hsum y - hprod y
-    rcases mul_eq_zero.1 this with h | h
-    · exact Or.inl (sub_eq_zero.1 h)
-    · exact Or.inr (sub_eq_zero.1 h)
-  obtain ⟨y, hy⟩ : ∃ y : F, s (y : Qb) ≠ y := by
-    by_contra hc
-    push Not at hc
-    exact h2 (gal_iff.2 hc)
-  have hy1 : s (y : Qb) = (cj y : Qb) := (hq y).resolve_left hy
-  have hy2 : s (cj y : Qb) = y := by have := hsum y; rw [hy1] at this; linear_combination this
-  have ha : y - cj y ≠ 0 := fun h => hy (hfix y (sub_eq_zero.1 h).symm)
-  set a : F := y - cj y with ha'
-  have hca : cj a = -a := by simp only [ha', map_sub, complexConj_complexConj₂, neg_sub]
-  have hsa : s (a : Qb) = -(a : Qb) := by
-    have : (a : Qb) = (y : Qb) - (cj y : Qb) := rfl
-    rw [this, map_sub, hy1, hy2]; ring
-  set d : F := x - cj x with hd'
-  have hcd : cj d = -d := by simp only [hd', map_sub, complexConj_complexConj₂, neg_sub]
-  have hb : cj (d / a) = d / a := (map_div₀ (IsCMField.complexConj F) d a).trans (by
-    change cj d / cj a = d / a
-    rw [hcd, hca, neg_div_neg_eq])
-  have hsb := hfix _ hb
-  have hda : ((d / a : F) : Qb) * (a : Qb) = d := by
-    have : d / a * a = d := div_mul_cancel₀ d ha
-    exact congrArg (Subtype.val) this
-  have hsd : s (d : Qb) = -(d : Qb) := by
-    rw [← hda, map_mul, hsb, hsa]; ring
-  have hd2 : (d : Qb) = (x : Qb) - (cj x : Qb) := rfl
-  rw [hd2, map_sub] at hsd
-  have := hsum x
-  have h2' : (2 : Qb) * s (x : Qb) = 2 * (cj x : Qb) := by linear_combination this + hsd
-  exact mul_left_cancel₀ two_ne_zero h2'
-
-theorem conj_mem {s g : G} (hs : ∀ x : F, s (x : Qb) = (cj x : Qb)) (hg : g ∈ Gal F) :
-    s * g * s⁻¹ ∈ Gal F := by
-  refine gal_iff.2 fun x => ?_
-  have h1 : s⁻¹ (x : Qb) = (cj x : Qb) := by
-    refine (AlgEquiv.symm_apply_eq _).2 ?_
-    rw [hs, complexConj_complexConj₂]
-  rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, h1, gal_iff.1 hg, hs, complexConj_complexConj₂]
-end cm
 
 theorem const_near {M : Type*} [TopologicalSpace M] [T1Space M] {F : Fld} [FiniteDimensional ℚ F]
     (f : G → M) (m₀ : M) (S : Set G) (hc : ContinuousOn f (Gal F : Set G)) (h1 : f 1 = m₀)
@@ -389,21 +287,6 @@ theorem const_near {M : Type*} [TopologicalSpace M] [T1Space M] {F : Fld} [Finit
   refine ⟨N, hN, fun g hg hgN => ?_⟩
   by_contra hne
   exact hsub hgN ⟨⟨g, hg, rfl⟩, hne⟩
-
-theorem roots_fin {K : Type*} [Field K] {e : ℕ} (he : 0 < e) : {z : K | z ^ e = 1}.Finite := by
-  refine (Polynomial.nthRootsFinset e (1 : K)).finite_toSet.subset fun z hz => ?_
-  exact (Polynomial.mem_nthRootsFinset he 1).2 hz
-
-theorem exists_off (P : Ideal Zb) (hP : P.IsMaximal) : ∃ C : ℕ, ∀ l : ℕ, l.Prime → C < l → (l : Zb) ∉ P := by
-  by_cases h : ∃ p : ℕ, p.Prime ∧ (p : Zb) ∈ P
-  · obtain ⟨p, hp, hpP⟩ := h
-    refine ⟨p, fun l hl hlt hlP => hP.ne_top ?_⟩
-    have hco : Nat.Coprime p l := (Nat.coprime_primes hp hl).2 hlt.ne
-    obtain ⟨a, b, hab⟩ := Nat.isCoprime_iff_coprime.2 hco
-    have : (a : Zb) * (p : Zb) + (b : Zb) * (l : Zb) = 1 := by exact_mod_cast congrArg (Int.cast : ℤ → Zb) hab
-    exact (Ideal.eq_top_iff_one P).2 (this ▸ P.add_mem (P.mul_mem_left _ hpP) (P.mul_mem_left _ hlP))
-  · push Not at h
-    exact ⟨0, fun l hl _ => h l hl⟩
 
 end DworkFamily.SatakeParameterLemmas
 end
@@ -455,11 +338,6 @@ theorem lift_rep : IsRep (Gal F) R := by
   rw [hX g hg]; rfl
 end
 
-theorem trace_lift (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹) {g : G} (hg : g ∈ Gal F) :
-    (gen R g).val.trace = (ρ g).val.trace := by
-  rw [hX g hg, Units.val_mul, Units.val_mul, Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← Units.val_mul,
-    inv_mul_cancel, Units.val_one, Matrix.one_mul]
-
 theorem charpoly_lift (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹) {g : G} (hg : g ∈ Gal F) :
     (gen R g).val.charpoly = (ρ g).val.charpoly := by
   rw [hX g hg, Units.val_mul, Units.val_mul, Matrix.coe_units_inv]
@@ -468,25 +346,6 @@ theorem charpoly_lift (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹) {g : G
 theorem eps_ne (g : G) : eps l g ≠ 0 := by
   unfold eps
   simp
-
-theorem pol_lift [NumberField F] [IsCMField F] (hρ : St.IsRep F ρ) (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹)
-    (hp : ∀ s : G, (∀ x : F, s (x : Qb) = ((IsCMField.complexConj F x : F) : Qb)) → ∃ Z : GL (Fin n) (Ql l),
-      ∀ g ∈ Gal F, (ρ (s * g * s⁻¹)).val = (St.eps l g)⁻¹ ^ (n - 1) • (Z.val * ((ρ g)⁻¹).val.transpose * Z⁻¹.val)) :
-    PolarisedDeformation.Pol (PolarisedDeformation.kp F) F (eps l) (gen R) := fun s hs hs' g hg => by
-  have hc := cm_res hs hs'
-  obtain ⟨Z, hZ⟩ := hp s hc
-  rw [trace_lift hX (conj_mem hc hg), trace_lift hX (inv_mem hg), rho_inv hρ hg, hZ g hg]
-  have h1 : (Z.val * ((ρ g)⁻¹).val.transpose * Z⁻¹.val).trace = ((ρ g)⁻¹).val.trace := by
-    rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one,
-      Matrix.one_mul, Matrix.trace_transpose]
-  rw [Matrix.trace_smul, h1, smul_eq_mul, ← mul_assoc, ← mul_pow]
-  change (eps l g * (eps l g)⁻¹) ^ (n - 1) * _ = _
-  rw [mul_inv_cancel₀ (eps_ne g), one_pow, one_mul]
-
-theorem spl_of [NumberField F] [IsCMField F] {P : Ideal Zb} (h : St.IsSplitInCMField F P) : PolarisedDeformation.Spl F P := by
-  intro s hs
-  by_contra hc
-  exact h s hs.1 (cm_res hs.2 hc)
 
 theorem unram_lift (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹) {P : Ideal Zb}
     (h : ∀ g ∈ Ine P ⊓ Gal F, ρ g = 1) : Unram F P R := fun g hg => gen_eq_one (by
@@ -509,15 +368,6 @@ theorem fin_lift [FiniteDimensional ℚ F] (hρ : St.IsRep F ρ) (hX : ∀ g ∈
   rw [hX g hg.1.2, h1]
   group
 
-theorem cris_lift [FiniteDimensional ℚ F] (hρ : St.IsRep F ρ) (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹)
-    {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) (hc : St.CrisEta F P ρ) :
-    PadicHodge.D.cris n l F P R ∧ PadicHodge.D.dR n l F P R (PolarisedDeformation.eta l n) := by
-  have hloc : PadicHodge.Loc l F P R := ⟨inferInstance, hP, hl, (lift_rep hρ hX).mono inf_le_right⟩
-  have hconj : ∀ j, ∀ γ ∈ PadicHodge.localGaloisComap j F P, PadicHodge.localPullbackRep j R γ = X * St.pullbackToLocalGalois j ρ γ * X⁻¹ :=
-    fun j γ hγ => hX _ hγ.2
-  exact ⟨⟨hloc, fun j hj => crys_conj X (hconj j) (hc j hj).1⟩, hloc,
-    fun j hj => ⟨deRham_conj X (hconj j) (hc j hj).2.1, hasHodgeTateWeights_conj X (hconj j) (hc j hj).2.2⟩⟩
-
 end DworkFamily.SatakeParameterLemmas
 end
 end
@@ -530,75 +380,10 @@ noncomputable section
 namespace DworkFamily.SatakeParameterLemmas
 variable {l n : ℕ} [Fact l.Prime] {F : Fld} {ρ : St.Rep l n} {R : Rep n (Ol l)} {X : GL (Fin n) (Ql l)}
 
-theorem orb_eq (n q : ℕ) (ϑ : G → ℂˣ) :
-    Finset.univ.val.map (fun (j : Fin n) (g : G) => ((ϑ g ^ q ^ j.val : ℂˣ) : ℂ)) = PolarisedDeformation.charPowerOrbit n q ϑ := by
-  have h : (Finset.univ : Finset (Fin n)).val.map (fun j => j.val) = Multiset.range n := by
-    change ((List.finRange n : List (Fin n)) : Multiset (Fin n)).map _ = ((List.range n : List ℕ) : Multiset ℕ)
-    rw [Multiset.map_coe, List.map_coe_finRange_eq_range]
-  unfold PolarisedDeformation.charPowerOrbit
-  rw [← h, Multiset.map_map]
-  rfl
-
-theorem galoisType_of_hasTameInertialType [FiniteDimensional ℚ F] (ι : Ql l ≃+* ℂ) (hρ : St.IsRep F ρ)
-    (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹) (hn : 0 < n) {e : ℕ} (he : e.Prime) (hJ : PolarisedDeformation.PrimeOrderBound n < e)
-    (hel : e ≠ l) {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∉ P) (ht : St.HasTameInertialType e F P ρ) :
-    PolarisedDeformation.TyG ι F P R e := by
-  obtain ⟨hd, ho, ϑ, Y, hh, hpw, ⟨g0, hg0, hord⟩, hdiag⟩ := ht
-  let m : (Ql l)ˣ →* ℂˣ := Units.map (ι : Ql l →* ℂ)
-  have hm : Function.Injective m := Units.map_injective ι.injective
-  have hsm : LocalLiftingRing.Sm (Ine P ⊓ Gal F) (fun g => m (ϑ g)) := by
-    let i0 : Fin n := ⟨0, hn⟩
-    have hval : ∀ g ∈ Ine P ⊓ Gal F, (Y * ρ g * Y⁻¹).val i0 i0 = (ϑ g : Ql l) := fun g hg => by
-      rw [hdiag g hg, Matrix.diagonal_apply_eq]
-      simp [i0]
-    have hc : ContinuousOn (fun g => (Y * ρ g * Y⁻¹).val i0 i0) (Gal F : Set G) := by
-      have h1 : ContinuousOn (fun g => Y.val * (ρ g).val * (Y⁻¹).val) (Gal F : Set G) :=
-        ((continuous_const.matrix_mul continuous_id).matrix_mul continuous_const).comp_continuousOn hρ.2
-      exact ((continuous_apply i0).comp_continuousOn ((continuous_apply i0).comp_continuousOn h1) : _)
-    obtain ⟨N, hN, hN'⟩ := const_near (F := F) (fun g => (Y * ρ g * Y⁻¹).val i0 i0) 1
-      (Ine P ⊓ Gal F : Subgroup G) hc (by simp [rho_one hρ]) (by
-        refine (roots_fin (K := Ql l) he.pos).subset ?_
-        rintro _ ⟨g, hg, rfl⟩
-        change ((Y * ρ g * Y⁻¹).val i0 i0) ^ e = 1
-        rw [hval g hg, ← Units.val_pow_eq_pow_val, hpw g hg, Units.val_one])
-    refine ⟨N, hN, fun g hg hgN => ?_⟩
-    have : ϑ g = 1 := Units.ext ((hval g hg).symm.trans (hN' g hg hgN))
-    simp only [this, map_one]
-  refine ⟨he, hJ, hel, hP, hl, fun g => m (ϑ g), ⟨fun a ha b hb => ?_, hsm, fun g hg => ?_,
-    g0, hg0, ?_⟩, (Nat.Prime.coprime_iff_not_dvd he).2 hd, ho, ?_⟩
-  · change m (ϑ (a * b)) = m (ϑ a) * m (ϑ b)
-    rw [hh a ha b hb, map_mul]
-  · change m (ϑ g) ^ e = 1
-    rw [← map_pow, hpw g hg, map_one]
-  · change orderOf (m (ϑ g0)) = e
-    rw [orderOf_injective m hm, hord]
-  · refine ⟨_, Y * X⁻¹, orb_eq n (GaloisComparison.qq F P) _, fun g hg => ?_⟩
-    have h1 : Y * X⁻¹ * gen R g * (Y * X⁻¹)⁻¹ = Y * ρ g * Y⁻¹ := by
-      rw [hX g hg.2]; group
-    rw [h1, hdiag g hg]
-    ext i j
-    by_cases hij : i = j
-    · subst hij
-      simp [Matrix.map_apply, m]
-      rfl
-    · simp [Matrix.map_apply, hij]
-
 theorem q_eq {K : Fld} [NumberField K] {P : Ideal Zb} {v : HeightOneSpectrum (𝓞 K)}
     (h : v.asIdeal = P.under (𝓞 K)) : RamanujanSelberg.q v = (GaloisComparison.qq K P : ℝ) := by
   unfold RamanujanSelberg.q GaloisComparison.qq
   rw [Ideal.absNorm_apply, Submodule.cardQuot_apply, h]
-
-theorem sqrt_pow {n : ℕ} (hn : n.Prime) (h2 : n ≠ 2) (q : ℕ) :
-    ((Real.sqrt (q : ℝ) : ℂ)) ^ (n - 1) = (q : ℂ) ^ (PolarisedDeformation.hf n) := by
-  obtain ⟨k, hk⟩ := hn.odd_of_ne_two h2
-  have h1 : n - 1 = 2 * k := by omega
-  have h3 : PolarisedDeformation.hf n = (k : ℤ) := by
-    simp only [PolarisedDeformation.hf, h1]
-    simp
-  rw [h1, h3, zpow_natCast, pow_mul]
-  congr 1
-  have : (Real.sqrt (q : ℝ)) ^ 2 = q := Real.sq_sqrt (Nat.cast_nonneg q)
-  exact_mod_cast congrArg (fun x : ℝ => (x : ℂ)) this
 
 end DworkFamily.SatakeParameterLemmas
 end

@@ -215,12 +215,6 @@ theorem Ctx.t_pow (C : Ctx ι τ m Q e) {ζ : k} (h : ζ ^ m = 1) (c : ℕ) : τ
   | succ c ih =>
     rw [pow_succ, C.t2 _ _ (by rw [← pow_mul, mul_comm, pow_mul, h, one_pow]) h, ih, pow_succ]
 
-theorem Ctx.t_ne (C : Ctx ι τ m Q e) {ζ : k} (h : ζ ^ m = 1) : τ ζ ≠ 0 := by
-  intro h2
-  have h1 := C.t1 ζ h
-  rw [h2, zero_pow C.hm.ne'] at h1
-  exact zero_ne_one h1
-
 theorem Ctx.sum_mu (C : Ctx ι τ m Q e) (c : ℕ) :
     ∑ ζ ∈ nthRootsFinset m (1 : k), (τ ζ ^ c)⁻¹ = if m ∣ c then (m : L) else 0 := by
   have hmem : ∀ ζ, ζ ∈ nthRootsFinset m (1 : k) ↔ ζ ^ m = 1 := fun ζ => mem_nthRootsFinset C.hm _

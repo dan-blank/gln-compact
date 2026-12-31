@@ -213,9 +213,6 @@ end hk
 section eps
 variable {l : ℕ} [Fact l.Prime] {L : Fld} [NumberField L] {w : TameTaylorWilesSystems.Pl L} {P : Ideal Zb}
 
-theorem q_ne (w : TameTaylorWilesSystems.Pl L) : ((Ideal.absNorm w.asIdeal : ℕ) : Ql l) ≠ 0 :=
-  Nat.cast_ne_zero.2 (fun h => w.ne_bot (Ideal.absNorm_eq_zero_iff.1 h))
-
 theorem eps_unif (h : Ov w P) (hl : (l : Zb) ∉ P) {g : G} {ϖ : (Fv w)ˣ} (hr : rc w P g = ϖ) (hϖ : Unif ϖ) :
     eps l g = ((Ideal.absNorm w.asIdeal : ℕ) : Ql l)⁻¹ := by
   have hW := ParahoricReciprocityLemmas.mem_of_ne h (g := g) (by rw [hr]; exact ϖ.ne_zero)
@@ -846,79 +843,4 @@ theorem symExact : SymExact := exactAll.1
 theorem liftExact : LiftExact := exactAll.2
 theorem exclusiveThm : Exclusive := exclusive sysEx basic
 end CyclicBaseChange
-end
-section
-open NumberField IsDedekindDomain Filter
-open scoped Classical
-noncomputable section
-namespace CyclicBaseChange
-open RamanujanSelberg CuspFormTheorems
-namespace CuspidalAdjointLift
-variable {F : Type} [Field F] [NumberField F]
-theorem cuspLift (hF : IsTotallyReal F ∨ IsCMField F) {f f' g₀ : Form F} (hn : f.n = 3) (n' : f'.n = f.n)
-    (s' : ∀ v a, Sat v f.φ a → Sat v f'.φ a) (he : Eig f)
-    (hg : ∀ᶠ v in cofinite, ∃ a, Sat v f.φ a ∧ Sat v g₀.φ (CuspFormTheorems.ad a)) : CuspLift f' 1 1 := by
-  obtain ⟨𝒮⟩ := sysEx F hF
-  have tf : f'.IsTemperedAtAlmostAllPlaces := 𝒮.tmp f' (by omega) (he.mono fun v ⟨a, p⟩ => ⟨a, s' v a p⟩)
-  obtain ⟨A, -, As, -⟩ := 𝒮.dn f' tf
-  have tg : g₀.IsTemperedAtAlmostAllPlaces := by
-    filter_upwards [hg, tf] with v ⟨a, p, q⟩ ⟨a', p', u⟩
-    obtain rfl : a = a' := (As v a (s' v a p)).symm.trans (As v a' p')
-    refine ⟨_, q, fun w hw => ?_⟩
-    obtain ⟨z, hz, hw'⟩ := Multiset.mem_bind.1 (Multiset.mem_of_mem_erase hw)
-    obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.1 hw'
-    simp [u z hz, u y hy]
-  obtain ⟨B, -, Bs, -⟩ := 𝒮.dn g₀ tg
-  have hψ : 𝒮.rk (𝒮.det A) = 1 := ((basic F 𝒮).2.2.2.2.1 A).2.1
-  obtain ⟨C, -, Cs⟩ := SatoTateGLThree.twist basic 𝒮 hψ (c := fun v => (𝒮.sa A v).prod) (𝒮.det_sa A) B 1
-  obtain ⟨g, -, gs, -⟩ := 𝒮.up C
-  refine ⟨g, ?_⟩
-  filter_upwards [hg, gs, Cs, tf] with v ⟨a, p, q⟩ e1 e2 ⟨a', p', u⟩
-  obtain rfl : a = a' := (As v a (s' v a p)).symm.trans (As v a' p')
-  have sA := As v a (s' v a p)
-  have sB := Bs v _ q
-  obtain ⟨x, y, z, rfl⟩ := Multiset.card_eq_three.1 (p.1.trans hn)
-  have nz : ∀ w ∈ ({x, y, z} : Multiset ℂ), w ≠ 0 := fun w hw h0 => by
-    have := u w hw
-    simp [h0] at this
-  refine ⟨x, y, z, s' v _ p, ?_⟩
-  rw [← ad_mul (nz x (by simp)) (nz y (by simp)) (nz z (by simp))]
-  rw [e2, sA, sB] at e1
-  exact e1
-end CuspidalAdjointLift
-theorem cuspForm_theorem_nine_of_symmetric_powers (h : SymmetricSquareAdjointLiftsGL3) (h3 : SymmetricCubeLiftGL3) (hl : LiftExact) : CuspFormTheorems.T9 := by
-  intro F _ _ hF f hn he
-  have hF' : IsTotallyReal F ∨ IsCMField F := hF
-  obtain ⟨π, f', n', s', i'⟩ := ex_full f
-  have hn' : f'.n = 3 := n'.trans hn
-  have S : Same f f' := he.mono fun v ⟨a, p⟩ => ⟨a, p, s' v a p⟩
-  have key : ∀ τ l, InfOf f τ l → HasInfinitesimalCharacter τ f'.φ l := by
-    rintro τ l ⟨g₀, S₀, I₀⟩
-    rw [inf_same S₀ I₀ S (i' τ)]
-    exact i' τ
-  obtain ⟨⟨S1, r1, u1, a1, b1⟩, ⟨S2, r2, u2, a2, b2⟩, -, -⟩ := h F hF' f' hn'
-  refine ⟨⟨S1, r1, u1, fun v a ha => ?_, fun τ l hl' => ?_⟩, ⟨S2, r2, u2, fun v a ha => ?_, fun τ l hl' => ?_⟩, ?_⟩
-  · obtain ⟨b, hb, rfl⟩ := a1 v a (s' v a ha)
-    rwa [CuspidalAdjointLift.sym2_eq]
-  · obtain ⟨m, hm, rfl⟩ := b1 τ l (key τ l hl')
-    rwa [CuspidalAdjointLift.symmetricSquareSums_eq]
-  · obtain ⟨b, hb, e⟩ := a2 v a (s' v a ha)
-    rwa [CuspidalAdjointLift.ad_of e]
-  · obtain ⟨m, hm, e⟩ := b2 τ l (key τ l hl')
-    rwa [CuspidalAdjointLift.adjointSums_eq_of_add_zero e]
-  · rintro ⟨g₀, -, hg⟩
-    have cl := CuspidalAdjointLift.cuspLift hF' hn n' s' he hg
-    have hu : Unr f' := he.mono fun v ⟨a, p⟩ => ⟨a, s' v a p⟩
-    obtain ⟨T, -, Ts, Ti⟩ := hl F hF' f' hn' 3 (h3 F hF' f' hn' hu cl) 3 0 (by norm_num)
-    have := UnitaryStrongMultiplicityOne.neBot (F := F)
-    obtain ⟨v, a, p⟩ := he.exists
-    obtain ⟨x, y, z, rfl⟩ := Multiset.card_eq_three.1 (p.1.trans hn)
-    have c := CuspidalAdjointLift.rank_of (Ts v x y z (s' v _ p))
-    rw [← CuspidalAdjointLift.sym3_eq] at c
-    refine ⟨T, ?_, fun v α β γ ha => ?_, fun τ α β γ hi => ?_⟩
-    · rw [← c]; rfl
-    · rw [CuspidalAdjointLift.sym3_eq]; exact Ts v _ _ _ (s' v _ ha)
-    · rw [CuspidalAdjointLift.symmetricCubeSums_eq_gl3IrreducibleWeights]; exact Ti τ _ _ _ (key τ _ hi)
-end CyclicBaseChange
-end
 end

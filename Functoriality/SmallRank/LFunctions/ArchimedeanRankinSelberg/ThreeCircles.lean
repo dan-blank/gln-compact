@@ -1071,15 +1071,8 @@ def AsX {S : Finset (AdelicSymplecticBasics.Pl E)} (φ : UnitaryLift.Datum S n b
   DifferentiableOn ℂ L {s | 0 < s.re} ∧ (∀ s : ℂ, 0 < s.re → L s ≠ 0) ∧ (∀ a > 0, ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → ‖L s‖ ≤ C) ∧
     ∀ δ > (0 : ℝ), ∃ᶠ x : ℝ in 𝓝[>] 0, x ≤ δ * ‖L x‖
 end loc
-def TPackX : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (κ b0 : ℝ) (ψ : UnitaryLift.UnramifiedTraceCharacter E)
-  (m : UnitaryLift.BorelRadicalQuotientMeasure E n) (σ0 : UnitaryLift.Sigma0 ψ n κ) (ℒ : UnitaryLift.LT E n) (φ : UnitaryLift.Datum σ0.S n b0), 1 ≤ n → 0 ≤ b0 → UnitaryLift.Unr E →
-  UnitaryLift.Lift m σ0 ℒ → Lift2X m σ0 ℒ → FamilyMembersTempered m σ0 → UnitaryLift.GammaFactorProportionality m σ0 ℒ → ExponentsAboveNegHalf φ → UnitaryLift.InfGood ψ φ →
-  ∃ pk : UnitaryLift.LocalPack m σ0 φ, pk.LocalPropertiesAtZero ℒ
 def TEntX : Prop := UnitaryLift.AllL fun _ _ _ _ _ _ m σ0 ℒ => Lift2X m σ0 ℒ
 def TLift3 : Prop := UnitaryLift.AllL fun _ _ _ _ _ _ m σ0 _ => FamilyMembersTempered m σ0
-def ExactLiftProperty : Prop := ∀ (n d n0 : ℕ) (b0 : ℝ), 1 ≤ n → 0 ≤ b0 → UnitaryLift.ForAllUnitaryLiftData n d n0 fun _ _ _ _ _ ψ m σ0 ℒ => Lift2X m σ0 ℒ → FamilyMembersTempered m σ0 →
-  ∀ (φ : UnitaryLift.Datum σ0.S n b0) g k, UnitaryLift.IsNiceWithTwistFactor m σ0 ℒ φ g k → ExponentsAboveNegHalf φ → UnitaryLift.InfGood ψ φ → AsX φ →
-    ∃ σ 𝒲 z L, UnitaryLift.InT m σ0 σ 𝒲 z ∧ UnitaryLift.EntireFunctionalEquation ℒ φ σ (fun s => g s * UnitaryLift.monomialTwistFactor σ0 k z) L ∧ L (1 / 2) ≠ 0
 def NonvanishingUnramifiedCM : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (n : ℕ) (T : AutomorphicTensorProduct.Types k (2 * n + 1)) (b0 : ℝ), AutomorphicTensorProduct.IsUnramifiedCMField k →
   1 ≤ n → (2 * n + 1).Prime → 0 ≤ b0 → ∃ κ0 : ℕ, ∀ l : AutomorphicTensorProduct.ArithProgressionWeights k, (∀ φ, κ0 ≤ l.st φ) → ∀ φ : AutomorphicTensorProduct.Datum T.S n b0, AutomorphicTensorProduct.Nice T l φ →
   ExponentsAboveNegHalf (UnitaryLift.ofIsobaricDatum φ) → AsX (UnitaryLift.ofIsobaricDatum φ) → (∀ ψ : UnitaryLift.UnramifiedTraceCharacter k, UnitaryLift.InfGood ψ (UnitaryLift.ofIsobaricDatum φ)) →
@@ -1320,43 +1313,6 @@ theorem step (hPk : AveragingDataFromIdentity) (hU : UnitaryLift.Unr E) {ℒ : U
     hς hκ' (by norm_num) hAB (hOrd k fun v => hk v)
   exact core φ pk (by linarith) L1 L2 L3 k r dr r0 er (fun _ => hfreq)
     (fun Q L => hN 𝒢 hCj (φ.P ψ) Q L 0 hLF le_rfl (by norm_num)) ⟨pkk⟩
-theorem exactLiftProperty_of_unitaryZetaEquation (h31 : UnitaryZetaEquation) (hPa : TPackX) (h36 : UnitarySeriesHypotheses) (hPk : AveragingDataFromIdentity) (hNv : NonvanishingFromIdentity) : ExactLiftProperty := by
-  intro n d n0 b0 hn hb0
-  have hb1 : (0 : ℝ) ≤ b0 + n ^ 2 := by positivity
-  obtain ⟨ςN, hςN⟩ := hNv n d b0 (b0 + n ^ 2) hn hb0 hb1
-  obtain ⟨ςS, hςS⟩ := h36 n d n0 b0 hn hb0
-  obtain ⟨κN, hκN⟩ := hςN (max (max ςN ςS) (b0 + 2)) ((le_max_left _ _).trans (le_max_left _ _))
-  obtain ⟨κS, hκS⟩ := hςS (max (max ςN ςS) (b0 + 2)) ((le_max_right _ _).trans (le_max_left _ _)) (max κN 0)
-  obtain ⟨κE, hκE⟩ := h31 n d n0 hn
-  refine ⟨max κS κE, fun κ hκ E _ _ _ hU hd ψ m σ0 ℒ hc hL hL2 hL3 φ g kk hNice hLow hIG hAs => ?_⟩
-  by_contra hcon
-  push Not at hcon
-  have e31 := hκE κ (le_of_max_le_right hκ) E hU hd ψ m σ0 ℒ hc hL
-  obtain ⟨pk, hP⟩ := hPa E n κ b0 ψ m σ0 ℒ φ hn hb0 hU hL hL2 hL3 e31 hLow hIG
-  have hAB := hκS κ (le_of_max_le_left hκ) E hU hd ψ m σ0 ℒ hc hL φ g kk hNice pk
-  obtain ⟨⟨χ, hχ⟩, hP2⟩ := id hP
-  have key : ∀ x : ℂ, ∏' v, pk.ℓA v x = ∏' v : {v // v ∉ pk.T},
-      (invAsaiLValueAtOne (yV (φ.F v.1) (χ v.1) fun j => φ.Z v.1 j + x))⁻¹ := fun x => by
-    rw [← tprod_subtype_eq_of_mulSupport_subset (s := {v | v ∉ pk.T}) (f := fun v => pk.ℓA v x)
-      fun v hv h => hv (congrFun (pk.hA.1 v h) x)]
-    exact tprod_congr fun v => by rw [(hχ v.1 v.2).2.2.2.2]
-  obtain ⟨L1, L2, L3, L4⟩ := hAs pk.T χ (fun s => ∏' v, pk.ℓA v s)
-    (fun v hv => ⟨(hχ v hv).2.1, (hχ v hv).2.2.1⟩) (funext key)
-  refine step hPk hU hn hb0 φ pk (le_max_right _ _) (le_max_right _ _) hAB L1 L2 L3 ?_ L4
-    (fun 𝒢 => hκN (max κN 0) (le_max_left _ _) E σ0.S 𝒢 hd)
-  intro k hk ξ hξ
-  obtain ⟨dd, hdd⟩ := hP2 ξ hξ
-  refine ⟨dd, fun σ 𝒲 z L hT hFE W R hWR => ?_⟩
-  have hL0 : L (1 / 2) = 0 := hcon σ 𝒲 z L hT hFE
-  have o1 : 1 ≤ analyticOrderAt L (1 / 2 + ((0 : ℝ) : ℂ)) := by
-    rw [Complex.ofReal_zero, add_zero, Order.one_le_iff_ne_zero]
-    exact (hFE.1.analyticAt _).analyticOrderAt_ne_zero.2 hL0
-  have o2 : ∀ v ∈ pk.T, (k v : ℕ∞) ≤ analyticOrderAt (R v) ((0 : ℝ) : ℂ) := fun v hv => by
-    rw [hk v, Complex.ofReal_zero]
-    exact hdd σ 𝒲 z hT v hv (W v) (hWR v).1 (R v) (hWR v).2.1 (hWR v).2.2
-  push_cast
-  rw [add_comm (analyticOrderAt L _)]
-  exact add_le_add (Finset.sum_le_sum o2) o1
 end CyclicBaseChange.ExactUnitaryLift
 end
 end
@@ -1501,12 +1457,6 @@ def GlobalIntegralDiscBound : Prop := ∀ (k : CharactersWithLocalConditions.Fld
   ∃ (I : (CP k → Gc n) → ℂ → ℂ) (c : ℂ), c ≠ 0 ∧ (∀ s, Measurable (I · s)) ∧
     (∀ R : ℝ, ∃ (C : ℝ) (r : ℕ), ∀ x (s : ℂ), ‖s‖ ≤ R → ‖I x s‖ ≤ C * (∏ v, hM (x v)) ^ r) ∧ ∀ x, Differentiable ℂ (I x) ∧
     ∀ s : ℂ, α + α' < s.re → I x s = c * f s * ∏ v, PsiM h.le s (rt (x v) (W v)) (w v)
-open RankinSelbergTheory in
-def GlobalIntegralEqualRank : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsTotallyComplex k] (n : ℕ) (a π : Cusp k (Fin n))
-  (f : ℂ → ℂ) (α α' : ℝ) (W w : CP k → Fn n) (Θ : CP k → SchwartzMap (Fin n → ℂ) ℂ), 0 < n → a.Unitary → π.Unitary → IsFinitePartLFunction a π f →
-  0 ≤ α → 0 ≤ α' → (∀ v, ArchimedeanWhittakerTheory.GodementSections.WhittakerWithSharpGauge true α (W v) ∧ ArchimedeanWhittakerTheory.GodementSections.WhittakerWithSharpGauge false α' (w v)) → Fac true a (prW W) → Fac false π (prW w) →
-  ∃ (I : ℂ → ℂ) (c : ℂ), c ≠ 0 ∧ DifferentiableOn ℂ I {s | 0 < s.re ∧ s.re < 1} ∧
-    ∀ s : ℂ, α + α' < s.re → s.re < 1 → I s = c * f s * ∏ v, EqualRankRankinSelbergIntegral s (W v) (w v) (Θ v)
 end CyclicBaseChange.I
 end
 end

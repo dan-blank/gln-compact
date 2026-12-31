@@ -101,11 +101,6 @@ theorem pair_sat (hR : ParameterCardEqRank F) {π : UC F} (h2 : π.1.1 = 2) {v} 
   obtain ⟨a, b, h⟩ := Multiset.card_eq_two.1 this
   exact ⟨a, b, h⟩
 
-theorem pair_inf (hR : ParameterCardEqRank F) {π : UC F} (h2 : π.1.1 = 2) (τ) : ∃ s t, inf π τ = {s, t} := by
-  have := ((hR π).1 τ).trans h2
-  obtain ⟨a, b, h⟩ := Multiset.card_eq_two.1 this
-  exact ⟨a, b, h⟩
-
 theorem exactSymmetricPower_zero (hR : ParameterCardEqRank F) (π : UC F) (o : UC F) (ho : (∀ v, sph o v ∧ sat o v = {1}) ∧ ∀ τ, inf o τ = {0}) :
     P π o 0 := by
   obtain ⟨τ⟩ : Nonempty (F →+* ℂ) := inferInstance

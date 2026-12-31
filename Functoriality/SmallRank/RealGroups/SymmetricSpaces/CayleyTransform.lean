@@ -162,8 +162,6 @@ theorem crd_half_hY_sub_one (y : ιP n → ℝ) : hermitianCoordinateVector ((2 
 theorem hY_act_eq_mul_mul_conjTranspose (a : M n) (y : ιP n → ℝ) : hY (act a y) = a * hY y * aᴴ :=
   hY_crd_of_hermitian (by simp [Matrix.mul_assoc, hermitian_conjTranspose_hY])
 theorem hY_zero_eq_one : hY (0 : ιP n → ℝ) = 1 := by simp [hY]
-theorem eq_of_hY_eq {y y' : ιP n → ℝ} (h : hY y = hY y') : y = y' := by rw [← crd_half_hY_sub_one y, h, crd_half_hY_sub_one]
-
 def conjTransposeRealCLM (n : ℕ) : M n →L[ℝ] M n := LinearMap.toContinuousLinearMap
   { toFun := conjTranspose, map_add' := conjTranspose_add, map_smul' := fun c Z => by simp [conjTranspose_smul] }
 def coordContinuousLinearMap (n : ℕ) : M n →L[ℝ] (ιP n → ℝ) := LinearMap.toContinuousLinearMap (hermitianCoordinates n)

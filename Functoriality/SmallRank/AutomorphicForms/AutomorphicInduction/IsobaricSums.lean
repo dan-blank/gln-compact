@@ -237,8 +237,6 @@ def PrincipalSeriesSupportAt (S : ∀ v, Multiset (Cl (ptV K v))) {P : Ideal Zb}
   ∃ Y : Multiset (BaseChangeAndInduction.Chr (ptV K (pt K P hP).v)), S _ = Y.map ch ∧
     (∀ χ ∈ Y, Continuous χ ∧ ∃ z : ℂ, |z.re| < 1 / 2 ∧ ∀ a, ‖(χ a : ℂ)‖ = ‖(BaseChangeAndInduction.nu _ z a : ℂ)‖) ∧
     Multiset.Rel (fun χ ξ => ∀ g ∈ Ine P ⊓ Gal K, cq hP χ g = ξ g) Y X
-lemma ch_eq {P : Ideal Zb} (hP : P.IsMaximal) : ch (x := pt K P hP) = ch (x := ptV K (pt K P hP).v) := rfl
-lemma sp_eq (π : Cusp K (Fin n)) {P : Ideal Zb} (hP : P.IsMaximal) : supp (clP π P hP) = supp (localComponentClass π (pt K P hP).v) := rfl
 lemma psi_iff {A : Isob K} {P : Ideal Zb} {X} : IsUnlinkedPrincipalSeriesIsobaric A P X ↔ ∃ hP : P.IsMaximal, PrincipalSeriesSupportAt (isobaricSupport A) hP X := by
   refine exists_congr fun hP => exists_congr fun Y => and_congr Iff.rfl (and_congr (forall₂_congr fun χ _ =>
     and_congr Iff.rfl (exists_congr fun z => and_congr Iff.rfl ?_)) Iff.rfl)

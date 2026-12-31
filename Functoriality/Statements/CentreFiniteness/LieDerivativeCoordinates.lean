@@ -79,17 +79,12 @@ end gen
 section an
 variable {F : Type} [Field F] [NumberField F] {n : ℕ}
 
-theorem U_zero (Y : InfiniteAdeleMatrix F n) : U Y 0 = 1 := Units.ext (by simp [U])
-
 theorem hd {f : AdelicFunction F n} (hf : IsSmoothAtInfinity f) (Y : InfiniteAdeleMatrix F n) (g : RamanujanSelberg.G F n) :
     HasDerivAt (fun t : ℝ => f (g * jArch (U Y t))) (D Y f g) 0 := by
   obtain ⟨Φ, p, q⟩ := hf g
   have := hasDerivAt_lieDeriv_coordinates f g Φ p q Y 1
   simp only [map_one, mul_one] at this
   exact this.differentiableAt.hasDerivAt
-
-theorem at_zero (f : AdelicFunction F n) (Y : InfiniteAdeleMatrix F n) (g : RamanujanSelberg.G F n) : f (g * jArch (U Y 0)) = f g := by
-  rw [U_zero, map_one, mul_one]
 
 theorem smoothAtInfinity_lieDeriv {f : AdelicFunction F n} (hf : IsSmoothAtInfinity f) (Y : InfiniteAdeleMatrix F n) : IsSmoothAtInfinity (D Y f) := by
   intro g
@@ -122,13 +117,6 @@ theorem D_smul {f : AdelicFunction F n} (hf : IsSmoothAtInfinity f) (c : ℂ) (Y
     D Y (c • f) g = c * D Y f g :=
   (hd (smoothAtInfinity_smul hf c) Y g).unique ((hd hf Y g).const_mul c)
 
-theorem D_mul {f f' : AdelicFunction F n} (hf : IsSmoothAtInfinity f) (hf' : IsSmoothAtInfinity f') (Y : InfiniteAdeleMatrix F n) (g : RamanujanSelberg.G F n) :
-    D Y (f * f') g = f g * D Y f' g + D Y f g * f' g := by
-  have := (hd hf Y g).mul (hd hf' Y g)
-  simp only [at_zero] at this
-  rw [add_comm]
-  exact (hd (smoothAtInfinity_mul hf hf') Y g).unique this
-
 theorem D_lin {f : AdelicFunction F n} (hf : IsSmoothAtInfinity f) (g : RamanujanSelberg.G F n) : ∃ T : (Fin n → Fin n → InfiniteAdeleSpace F) →L[ℝ] ℂ,
     ∀ Y : InfiniteAdeleMatrix F n, D Y f g = T fun a b => Y a b := by
   obtain ⟨Φ, p, q⟩ := hf g
@@ -148,23 +136,6 @@ theorem lieDeriv_smul_direction {f : AdelicFunction F n} (hf : IsSmoothAtInfinit
   rw [hT, hT, ← map_smul]
   rfl
 
-theorem U_conj (h : GL (Fin n) (InfiniteAdeleSpace F)) (Y : InfiniteAdeleMatrix F n) (t : ℝ) :
-    U (h.val * Y * h⁻¹.val) t * h = h * U Y t := by
-  refine Units.ext ?_
-  show NormedSpace.exp (t • (h.val * Y * h⁻¹.val)) * h.val = h.val * NormedSpace.exp (t • Y)
-  have e : t • (h.val * Y * h⁻¹.val) = h.val * (t • Y) * h⁻¹.val := by
-    simp only [Matrix.mul_smul, Matrix.smul_mul]
-  rw [e, Matrix.exp_units_conj h (t • Y), mul_assoc, Units.inv_mul, mul_one]
-
-theorem D_conj (f : AdelicFunction F n) (h : GL (Fin n) (InfiniteAdeleSpace F)) (Y : InfiniteAdeleMatrix F n) (g : RamanujanSelberg.G F n) :
-    D Y f (g * jArch h) = D (h.val * Y * h⁻¹.val) (rt (jArch h) f) g := by
-  have e : (fun t : ℝ => f (g * jArch h * jArch (U Y t))) =
-      fun t : ℝ => rt (jArch h) f (g * jArch (U (h.val * Y * h⁻¹.val) t)) := by
-    funext t
-    show _ = f (g * jArch _ * jArch h)
-    rw [mul_assoc, mul_assoc, ← map_mul, ← map_mul, U_conj]
-  show deriv (fun t : ℝ => f (g * jArch h * jArch (U Y t))) 0 = deriv _ 0
-  rw [e]
 end an
 end AutomorphicRepComparison.Z.L
 end
@@ -193,66 +164,7 @@ theorem proj_archimedeanInclusion (h : GL (Fin n) (InfiniteAdeleSpace F)) : pr (
   · exact (InfiniteAdeleRing.ringEquiv_mixedSpace F).apply_symm_apply x
   · exact Units.ext (Matrix.ext fun i j => rfl)
 
-def tf (l : InfiniteAdeleSpace F →ₗ[ℝ] ℂ) (a b : Fin n) : AdelicFunction F n :=
-  fun g => l ((pr g).val a b) - l ((1 : InfiniteAdeleMatrix F n) a b)
-
-theorem smInf_tf (l : InfiniteAdeleSpace F →ₗ[ℝ] ℂ) (a b : Fin n) : IsSmoothAtInfinity (tf l a b) := by
-  intro g
-  refine ⟨fun x => l.toContinuousLinearMap (∑ c, (pr g).val a c * x c b) - l ((1 : InfiniteAdeleMatrix F n) a b), ?_, fun h => ?_⟩
-  · refine ContDiff.contDiffOn ?_
-    refine (l.toContinuousLinearMap.contDiff.comp ?_).sub contDiff_const
-    exact ContDiff.sum fun c _ => contDiff_const.mul (contDiff_apply_apply ℝ (InfiniteAdeleSpace F) c b)
-  · simp only [tf, map_mul, proj_archimedeanInclusion, Units.val_mul, Matrix.mul_apply]
-    rfl
-
-theorem lieDeriv_entryFunction_one (l : InfiniteAdeleSpace F →ₗ[ℝ] ℂ) (a b : Fin n) (Y : InfiniteAdeleMatrix F n) : D Y (tf l a b) 1 = l (Y a b) := by
-  let E : (Fin n → Fin n → InfiniteAdeleSpace F) →L[ℝ] ℂ :=
-    l.toContinuousLinearMap.comp ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => InfiniteAdeleSpace F) b).comp
-      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => Fin n → InfiniteAdeleSpace F) a))
-  have H := (E.hasFDerivAt.comp_hasDerivAt (0 : ℝ) (curve_deriv (1 : InfiniteAdeleMatrix F n) Y)).sub_const (l ((1 : InfiniteAdeleMatrix F n) a b))
-  have e : (fun t : ℝ => tf l a b (1 * jArch (U Y t))) = fun t : ℝ => E
-      ((fun a b => ((1 : InfiniteAdeleMatrix F n) * NormedSpace.exp (t • Y)) a b : Fin n → Fin n → InfiniteAdeleSpace F)) - l ((1 : InfiniteAdeleMatrix F n) a b) := by
-    funext t
-    simp only [tf, one_mul, proj_archimedeanInclusion]
-    rfl
-  show deriv (fun t : ℝ => tf l a b (1 * jArch (U Y t))) 0 = _
-  rw [e]
-  refine H.deriv.trans ?_
-  simp [E]
-
-def LieDerivativeOperator₂ (Y : InfiniteAdeleMatrix F n) : SmoothFunctionEnd₂ F n where
-  toFun f := ⟨D Y f.1, smoothAtInfinity_lieDeriv f.2 Y⟩
-  map_add' f f' := Subtype.ext (funext fun g => D_add f.2 f'.2 Y g)
-  map_smul' c f := Subtype.ext (funext fun g => D_smul f.2 c Y g)
-
-def SmoothRightTranslation (h : GL (Fin n) (InfiniteAdeleSpace F)) : SmoothFunctionEnd₂ F n where
-  toFun f := ⟨rt (jArch h) f.1, smoothAtInfinity_rightTranslate f.2 h⟩
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
-def LieDerivativeLinearMap₂ : InfiniteAdeleMatrix F n →ₗ[ℝ] SmoothFunctionEnd₂ F n where
-  toFun := LieDerivativeOperator₂
-  map_add' Y Y' := LinearMap.ext fun f => Subtype.ext (funext fun g => D_addY f.2 Y Y' g)
-  map_smul' r Y := LinearMap.ext fun f => Subtype.ext (funext fun g => lieDeriv_smul_direction f.2 r Y g)
-
-def RightTranslationHom₆ : GL (Fin n) (InfiniteAdeleSpace F) →* SmoothFunctionEnd₂ F n where
-  toFun := SmoothRightTranslation
-  map_one' := LinearMap.ext fun f => Subtype.ext (funext fun g => by
-    show f.1 (g * jArch 1) = f.1 g
-    rw [map_one, mul_one])
-  map_mul' h k := LinearMap.ext fun f => Subtype.ext (funext fun g => by
-    show f.1 (g * jArch (h * k)) = f.1 (g * jArch h * jArch k)
-    rw [map_mul, mul_assoc])
 end an
 end AutomorphicRepComparison.Z.L
-namespace AutomorphicRepComparison.Z
-theorem lieActionEndomorphismExistence_holds : LieActionEndomorphismExistence := by
-  intro F _ _ n
-  refine ⟨L.LieDerivativeLinearMap₂, L.RightTranslationHom₆, fun _ _ => rfl, fun _ _ => rfl, fun Y f f' => ?_, fun h Y => ?_, fun l a b => ?_⟩
-  · exact Subtype.ext (funext fun g => L.D_mul f.2 f'.2 Y g)
-  · exact LinearMap.ext fun f => Subtype.ext (funext fun g => L.D_conj f.1 h Y g)
-  · exact ⟨⟨L.tf l a b, L.smInf_tf l a b⟩, by simp [L.tf], fun Y => L.lieDeriv_entryFunction_one l a b Y⟩
-theorem zL1 : LieActionOfCoordinates := fun _ => lieActionEndomorphismExistence_holds
-end AutomorphicRepComparison.Z
 end
 end

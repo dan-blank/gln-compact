@@ -135,9 +135,6 @@ lemma herm_sub_left (u v w : Fin g → ℂ) : herm E (u - v) w = herm E u w - he
   simp only [herm, smul_sub, map_sub, LinearMap.sub_apply]; push_cast; ring
 lemma herm_sub_right (u v w : Fin g → ℂ) : herm E u (v - w) = herm E u v - herm E u w := by
   simp only [herm, map_sub]; push_cast; ring
-lemma herm_neg_left (v w : Fin g → ℂ) : herm E (-v) w = -herm E v w := by
-  simp only [herm, smul_neg, map_neg, LinearMap.neg_apply]; push_cast; ring
-
 lemma smul_decomp (c : ℂ) (v : Fin g → ℂ) : c • v = c.re • v + c.im • (I • v) := by
   rw [← Complex.coe_smul, ← Complex.coe_smul, smul_smul, ← add_smul]
   congr 1; apply Complex.ext <;> simp

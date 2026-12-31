@@ -48,7 +48,6 @@ def KFiniteSubspace : Submodule ℂ (GA F (Fin 2) → ℂ) where
   add_mem' ha hb := ⟨π.1.add_mem ha.1 hb.1, finU_add ha.2 hb.2⟩
   zero_mem' := ⟨π.1.zero_mem, finU_zero⟩
   smul_mem' c _ ha := ⟨π.1.smul_mem c ha.1, finU_smul c ha.2⟩
-theorem mem_kFiniteSubspace {ψ} : ψ ∈ KFiniteSubspace π ↔ ψ ∈ π.fin := Iff.rfl
 theorem gen (w : RP F) (X : Matrix (Fin 2) (Fin 2) ℝ) {ψ} (h : ψ ∈ π.fin) :
     ∃ ψ' ∈ KFiniteSubspace π, ∀ g, HasDerivAt (fun t : ℝ => ψ (g * jR w (matrixExpGL X t))) (ψ' g) 0 := by
   obtain ⟨M, irr, sub⟩ := (LocalHarmonicAnalysis.flathAll F 2 π).re w

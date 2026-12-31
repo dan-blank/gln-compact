@@ -95,8 +95,6 @@ def LocF : Prop := ∀ (K : Type) [Field K] [NumberField K] (v : Pl K),
 def PrincipalSeriesAtkinOperator : Prop := LocF → ∀ (K : Type) [Field K] [NumberField K] (v : Pl K) (ρ : Rp (GLv (Fin 2) v)) χ₁ χ₂ (ι : Type) [Fintype ι]
   (b : ι → Fv K v) ϖ a, SymplecticTransfer.Smooth ρ.π → AutomorphicComparison.IsSubquotientRep (PS χ₁ χ₂) ρ → Reps b → Unif ϖ → UEig ρ ϖ b a →
   a = 0 ∨ a = √(Fintype.card ι) * χ₁ ϖ ∨ a = √(Fintype.card ι) * χ₂ ϖ
-def SupercuspidalHeckeU : Prop := LocF → ∀ (K : Type) [Field K] [NumberField K] (v : Pl K) (ρ : Rp (GLv (Fin 2) v)) (ι : Type) [Fintype ι]
-  (b : ι → Fv K v) ϖ a, SCusp ρ → Reps b → Unif ϖ → UEig ρ ϖ b a → a = 0
 def Dic : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] (π : Cusp k (Fin 2)) (v : Pl k), TensorProductLocalParameters.TpF (AutomorphicTensorProduct.cf π two_pos) v →
   SCusp (π.loc v) ∨ ∃ (χ : Fin 2 → (Fv k v)ˣ →* ℂˣ) (t : Fin 2 → ℝ), AutomorphicComparison.IsSubquotientRep (PS (χ 0) (χ 1)) (π.loc v) ∧
     ∀ i, (t i = 0 ∨ t i = 1 / 2 ∨ t i = -1 / 2) ∧ ∀ u, ‖(χ i u : ℂ)‖ = ‖(u : Fv k v)‖ ^ t i
@@ -106,8 +104,6 @@ def Strict : Prop := LocF → ∀ (K : Type) [Field K] [NumberField K] (v : Pl K
 def HeckeTFromHeckeU : Prop := LocF → ∀ (K : Type) [Field K] [NumberField K] (v : Pl K) (ρ : Rp (GLv (Fin 2) v)) (ι : Type) [Fintype ι]
   (b : ι → Fv K v) ϖ (a : ℂ) y, ρ.Good → NoFix ρ → LocB ρ → Reps b → Unif ϖ → y ≠ 0 → (∀ k ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin 2), ρ.π k y = y) →
   UOp ρ ϖ b y + ρ.π (diag 1 ϖ) y = a • y → ‖a‖ ≤ 2 * √(Fintype.card ι)
-def AsmT : Prop := LocF → PrincipalSeriesAtkinOperator → SupercuspidalHeckeU → Dic → NoF → Strict → UnitaryCuspLocalComponentUnitary → TotallyRealFunctoriality.SmallExponentRigidity → SupercuspidalCorrespondenceExists → C3two →
-  ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → AllRankTwoTempered k
 def Trans : Prop := (∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → AllRankTwoTempered k) →
   ∀ (K : Type) [Field K] [NumberField K], IsTotallyReal K ∨ IsCMField K → AllRankTwoTempered K
 def RamA (K : Type) [Field K] [NumberField K] : Prop := ∀ (φ : AdelicGLTwo₄ K → ℂ) (v : Pl K) (ι : Type) [Fintype ι] (b : ι → Fv K v) ϖ (a : ℂ),

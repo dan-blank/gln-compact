@@ -41,13 +41,8 @@ def rhoAut (F : Fld) (g : G) (h : Stab F g) : RingAut (𝓞 F) := RingOfIntegers
 theorem coeInj {F : Fld} {a b : 𝓞 F} (h : ((a : F) : Qb) = ((b : F) : Qb)) : a = b :=
   RingOfIntegers.ext (Subtype.ext h)
 
-theorem coe_rhoAut_apply (F : Fld) (g : G) (h : Stab F g) (z : 𝓞 F) : ((rhoAut F g h z : F) : Qb) = g ((z : F) : Qb) := rfl
-
 theorem rhoAut_mul {F : Fld} {g g' : G} (h : Stab F g) (h' : Stab F g') :
     rhoAut F (g * g') (stab_mul h h') = rhoAut F g h * rhoAut F g' h' := RingEquiv.ext fun _ => coeInj rfl
-
-theorem rhoAut_apply_of_mem_gal {F : Fld} {g : G} (h : Stab F g) (hg : g ∈ Gal F) (z : 𝓞 F) : rhoAut F g h z = z :=
-  coeInj ((IntermediateField.mem_fixingSubgroup_iff F g).1 hg _ (z : F).2)
 
 theorem stab_gal {k F : Fld} (hF : GalOver k F) {g : G} (hg : g ∈ Gal k) : Stab F g := by
   have key : ∀ g ∈ Gal k, ∀ z : Qb, z ∈ F → g z ∈ F := by
@@ -102,9 +97,6 @@ theorem inRamificationGroup_zero_rhoAut {F : Fld} {P : Ideal Zb} {g : G} (h : St
   exact hg _
 
 abbrev inclAlg {F F' : Fld} (h : F ≤ F') : Algebra F F' := (IntermediateField.inclusion h).toRingHom.toAlgebra
-
-theorem alg_coe {F F' : Fld} (h : F ≤ F') (m : 𝓞 F) :
-    letI := inclAlg h; (((algebraMap (𝓞 F) (𝓞 F') m : F') : Qb)) = ((m : F) : Qb) := rfl
 
 theorem qOrd_zero {B : Type*} [CommRing B] (q : Ideal B) : qOrd q 0 = ⊤ := by
   rw [qOrd, Ideal.span_singleton_eq_bot.2 rfl, ← Ideal.zero_eq_bot, emultiplicity_zero]

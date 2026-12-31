@@ -188,11 +188,6 @@ theorem localBaseChange_cancel {l : Lev D} {φ : T →+* C} {ψ : C →+* E} {χ
     · rw [Category.assoc, hb.bc.pb.w, ← Category.assoc, (u''.Q s).2, Category.assoc, (u'.Q s).2]
       simp
 
-theorem localBaseChange_forget {i : Lev D} {M : ℕ} {hM : 0 < M} {φ : T →+* C} {u : NaiveModuliObject₂ (i.full M hM) T}
-    {u' : NaiveModuliObject₂ (i.full M hM) C} {a : u'.X.A ⟶ u.X.A} (h h') (b : NaiveObjectLocalBaseChange φ u u' a) :
-    NaiveObjectLocalBaseChange φ (forget u h) (forget u' h') a :=
-  ⟨b.b, b.ι, fun _ => b.Q _⟩
-
 variable {K : Type} [Field K] [CharZero K] {s₀ : 𝓞 k →+* K} {i : Lev D} {M : ℕ} {hM : 0 < M}
 
 theorem exists_lift_localBaseChange_add {φ : T →+* C} {v : NaiveModuliObject₂ i T} {vC : NaiveModuliObject₂ i C} {gC : vC.X.A ⟶ v.X.A} (hC : NaiveObjectLocalBaseChange φ v vC gC)

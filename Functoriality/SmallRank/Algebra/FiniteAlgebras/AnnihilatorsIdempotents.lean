@@ -347,8 +347,6 @@ def DiesFiniteLengthLevel : Prop := ∃ C₀ : ℕ, ∀ (l : ℕ) [Fact l.Prime]
   SphVar a V j ϖ y →
   GenAt V y r → (∀ o : OE E, r (C (algebraMap _ A o)) = rs E o) → IsArtinian A Nm → IsNoetherian A Nm →
   ∀ n < 4 * Fintype.card (AutomorphicRepresentationsGL.CP F), LocalisationVanishes (RingHom.ker r) (coh a Nm (unitaryRationalToAdelic F) n)
-def UnitaryCohomologyData.swp {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ} (R : UnitaryCohomologyData F E q N m) (x : R.D.I) : R.D.I :=
-  if h : (cP (E := F) x.1.1, x.1.2) ∈ R.D.I ∧ x.1.1 ∉ R.B then ⟨_, h.1⟩ else x
 def FlatCoefficientCohomologyFiniteness : Prop := ∃ C₀ : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F] (E : Cf l) (q N m : ℕ)
   (R : UnitaryCohomologyData F E q N m) (Λ : Type) [CommRing Λ] [Algebra (Aco E q N m) Λ], ModularityOverCMFields.IsAdmissibleCMField F → UnitaryTraceFormula.IsLargeCMField F 5 → UnitaryLift.Unr F →
   PolarisedDeformation.Lrg C₀ l F →
@@ -453,10 +451,6 @@ def ChrForm : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [Is
     ∃ y : (Pi.loc w).Y, y ≠ 0 ∧ (∀ z (h : j z ∈ (R.Y.L.mapCharacterComplex σ).K), (Pi.loc w).π z y = ((R.Y.L.mapCharacterComplex σ).χ ⟨j z, h⟩ : ℂ) • y) ∧
       ∀ t z, aσ.op t - MonoidAlgebra.mapDomain j z ∈ (R.Y.L.mapCharacterComplex σ).ideal → (Pi.loc w).π.asAlgebraHom z y = θ t • y) →
   R.Form ι θ₀ Pi
-def CoefficientRingFiniteFreeLocal : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (q N m : ℕ), FiniteDimensional ℚ_[l] E → 0 < m →
-  FinLocA E (Aco E q N m) ∧ IsReduced (Aco E q N m)
-def RunFinIdx : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F] (E : Cf l) (q N m : ℕ)
-  (R : UnitaryCohomologyData F E q N m), R.Ok → R.Y.L.χ.ker.FiniteIndex
 end ArithmeticGroupCohomology
 end
 end
@@ -471,12 +465,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {l : ℕ} [Fact l.Prime]
-def CoefRed : Prop := ∀ (A 𝒢 Γ I : Type) [CommRing A] [IsLocalRing A] [Group 𝒢] [Group Γ] (L : Level A 𝒢)
-  (a : L.Act (MvPolynomial I A)) (ι : Γ →* 𝒢), (∀ k, (L.χ k : A) - 1 ∈ maximalIdeal A) →
-  ∃ ak : (Level.triv (ResidueField A) L.K).Act (MvPolynomial I (ResidueField A)),
-    (∀ i, ak.op (X i) = MonoidAlgebra.mapRingHom 𝒢 (residue A) (a.op (X i))) ∧ ∀ j,
-    ∃ e : coh a (ResidueField A) ι j ≃+ coh ak (ResidueField A) ι j,
-      ∀ (t : MvPolynomial I A) x, e (t • x) = MvPolynomial.map (residue A) t • e x
 abbrev Gd (F : Fld) [NumberField F] [IsCMField F] (V : Finset (Pl F)) : Type := {w : Pl F // w ∉ V ∧ cP (E := F) w ≠ w}
 def sphOp {F : Fld} [NumberField F] [IsCMField F] (k : Type) [Field k] (V : Finset (Pl F)) (j : ∀ w : Pl F, TameTaylorWilesSystems.Gv w 4 →* UUa F)
     (ϖ : ∀ w : Pl F, (Fv w)ˣ) (x : Gd F V × Fin 4) : MonoidAlgebra k (UUa F) :=
@@ -597,9 +585,6 @@ def steinH {M : Rep T Γ} {M' : Rep T' Γ} (b : M.V →+ M'.V) : (X.stein M).V �
     show mkS X M' _ = 0
     exact (congrArg (mkS X M') this).trans (steinbergMk_boundary X M' fun y => b (g y)))
 
-theorem steinH_mk {M : Rep T Γ} {M' : Rep T' Γ} (b : M.V →+ M'.V) (f : X.Flag → M.V) :
-    steinH X b (mkS X M f) = mkS X M' fun p => b (f p) := rfl
-
 theorem stein_coh (M : Rep T Γ) (M' : Rep T' Γ) (b : M.V ≃+ M'.V) (hb : ∀ γ x, b (M.ρ γ x) = M'.ρ γ (b x)) (j : ℕ) :
     ∃ β : groupCohomology (X.stein M) j ≃+ groupCohomology (X.stein M') j,
       ∀ (t : T) (t' : T'), (∀ x, b (t • x) = t' • b x) → ∀ x, β (t • x) = t' • β x := by
@@ -708,11 +693,6 @@ def fnE (a : (Level.triv S K).Act T) (a' : (Level.triv S' K).Act T') : Fn a N �
   right_inv _ := rfl
   map_add' _ _ := rfl
 
-theorem fnE_val_eq (a : (Level.triv S K).Act T) (a' : (Level.triv S' K).Act T') (f : Fn a N) :
-    (fnE N a a' f).val = f.val := rfl
-
-theorem fnE_coef_rho (a : (Level.triv S K).Act T) (a' : (Level.triv S' K).Act T') (ι : Γ →* 𝒢) (γ : Γ) (f : Fn a N) :
-    fnE N a a' ((coef a N ι).ρ γ f) = (coef a' N ι).ρ γ (fnE N a a' f) := rfl
 end fn
 
 section res

@@ -110,13 +110,6 @@ def StStep : Prop := ∀ (ι ι' : Type) [Fintype ι] [DecidableEq ι] [Fintype 
   (∃ u u' φ, IsKFiniteVector₃ (ur σ) u ∧ IsKFiniteVector₃ (ur σ) u' ∧ ∀ μ : Measure (UC S), μ.IsHaarMeasure →
     ∫ g, starRingEnd ℂ (σ.co u u' g) * P.lam (P.F φ (g, 1)) ∂μ ≠ 0) →
   ∃ σ' : URep (UC S'), InfChar σ' (fun i => lam' i) ∧ Decay σ' κ' ∧ Gen σ' N' χ'
-def AntidiagonalForm₂ (m : ℕ) : Matrix (Fin m) (Fin m) ℂ := Matrix.of fun i j => if j = i.rev then 1 else 0
-def AntidiagonalUnipotent (m : ℕ) : Subgroup (UC (AntidiagonalForm₂ m)) := Subgroup.closure {g | UniT g.1}
-def antidiagonalWhittakerCharacter (n : ℕ) (c : Fin n → ℂ) (g : UC (AntidiagonalForm₂ (2 * n + 1))) : ℂ := Complex.exp (2 * Real.pi * Complex.I *
-  (∑ i : Fin n, c i * mat g ⟨i, by omega⟩ ⟨i + 1, by omega⟩).re)
-def ExistsGenericUnitaryRepLargeStep : Prop := ∀ (n : ℕ) (κ : ℝ), ∃ k0 : ℕ, ∀ k ≥ k0, ∀ (a : ℤ) (c : Fin n → ℂ), (∀ i, c i ≠ 0) →
-  ∃ σ : URep (UC (AntidiagonalForm₂ (2 * n + 1))), InfChar σ (fun i => (a : ℂ) + (k : ℂ) * (i : ℕ)) ∧ Decay σ κ ∧
-    Gen σ (AntidiagonalUnipotent _) (antidiagonalWhittakerCharacter n c)
 end UnitaryWhittaker
 end
 end

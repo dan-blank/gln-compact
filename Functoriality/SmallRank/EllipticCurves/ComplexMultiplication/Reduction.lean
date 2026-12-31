@@ -139,7 +139,6 @@ theorem residue_prod_of_mem {ι : Type} (s : Finset ι) (z : ι → Qb) (h : ∀
     have h' : ∀ i ∈ s, z i ∈ O := fun i hi => h i (Finset.mem_insert_of_mem hi)
     rw [Finset.prod_insert ha, Finset.prod_insert ha, residue_mul_of_mem (h a (Finset.mem_insert_self _ _))
       (prod_mem h'), ih h']
-theorem ne_zero_of_residue_ne_zero (hx : x ∈ O) (h : rs O x ≠ 0) : x ≠ 0 := fun c => h (by rw [c, residue_zero₄])
 end res
 
 section pts
@@ -176,12 +175,6 @@ def Ψ (W : WeierstrassCurve K) (x : K) : K := 4 * (x ^ 3 + W.a₂ * x ^ 2 + W.a
 theorem ps_sq {x y : K} (h : W.toAffine.Nonsingular x y) : X.ps (.some x y h : Pt W) ^ 2 = Ψ W x := by
   have := (Affine.equation_iff x y).1 h.1
   simp only [X.ps, Ψ]; linear_combination 4 * this
-theorem nrm_neg {γ : Pt W →+ Pt W} {C : Finset (Pt W)} (h : X.Nrm γ C) : X.Nrm (-γ) C :=
-  ⟨fun P => by rw [h.ker, AddMonoidHom.neg_apply, neg_eq_zero], fun Q hQ => by
-    obtain ⟨κ, k0, hk⟩ := h.x Q hQ
-    exact ⟨κ, k0, fun P hP => by simp only [AddMonoidHom.neg_apply, xCoord_neg]; exact hk P hP⟩, by
-    obtain ⟨e, e0, he⟩ := h.y
-    exact ⟨-e, neg_ne_zero.2 e0, fun P hP => by rw [AddMonoidHom.neg_apply, ps_neg, he P hP, neg_mul]⟩⟩
 theorem ker_tors {γ : Pt W →+ Pt W} {C : Finset (Pt W)} (h : ∀ P, P ∈ C ↔ γ P = 0) {P : Pt W} (hP : P ∈ C) :
     C.card • P = 0 := by
   have e : Nat.card γ.ker = C.card := by

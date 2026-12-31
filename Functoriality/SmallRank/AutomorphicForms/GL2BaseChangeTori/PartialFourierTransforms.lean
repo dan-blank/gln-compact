@@ -768,7 +768,6 @@ section orb
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 open CyclicBaseChange.E.RegularOrbitalIntegrals (D1_act D2_act reg_act out_rel)
 def pa (γ : SquareMatrix₅ K n) (v₀ w₀ : Fin n → K) (a : RationalCentraliser γ) : X K n := mk γ (v₀ ᵥ* a.1.val) w₀
-theorem columnDeterminant_eq_det_cyclicMatrix (p : X K n) : D2 p = (cB (mt p) (cl p)).det := rfl
 theorem rowDeterminant_eq_det_cyclicMatrix_transpose (p : X K n) : D1 p = (cB (mt p)ᵀ (rw p)).det := by rw [D1, of_vecMul_pow_eq_cyclicColumn_transpose]
 theorem rowDeterminant_centraliser_translate (γ : SquareMatrix₅ K n) (v₀ w₀) (a : RationalCentraliser γ) : D1 (pa γ v₀ w₀ a) = D1 (mk γ v₀ w₀) * a.1.val.det := by
   have : (of fun i : Fin n => rw (pa γ v₀ w₀ a) ᵥ* mt (pa γ v₀ w₀ a) ^ i.val) = (of fun i : Fin n => v₀ ᵥ* γ ^ i.val) * a.1.val := by

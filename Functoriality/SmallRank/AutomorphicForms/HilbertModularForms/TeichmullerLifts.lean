@@ -141,14 +141,6 @@ lemma gl2_conj_trace (P w : G2 k) : (cj P w).val.trace = w.val.trace := by
 lemma gl2_conj_det (P w : G2 k) : (cj P w).val.det = w.val.det := by
   rw [gl2_conj_val, Matrix.det_mul, Matrix.det_mul, mul_comm (det _), mul_assoc, ← Matrix.det_mul, ← Units.val_mul,
     inv_mul_cancel, Units.val_one, Matrix.det_one, mul_one]
-lemma gl2_conj_eq_one_iff (P w : G2 k) : cj P w = 1 ↔ w = 1 := by
-  simp only [cj, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv]
-  constructor
-  · intro h
-    have e : w = P * (P⁻¹ * w * P) * P⁻¹ := by group
-    rw [e, h]; group
-  · rintro rfl; group
-
 lemma exCol (v : Fin 2 → k) (hv : v ≠ 0) : ∃ P : G2 k, P.val *ᵥ ![1, 0] = v := by
   by_cases h0 : v 0 = 0
   · have h1 : v 1 ≠ 0 := fun h => hv (funext fun i => by fin_cases i <;> simp [h0, h])
@@ -881,11 +873,6 @@ lemma EQ_neg (h : ι₀ * ι₀ = -1) {a : M2 L} (ha : a ∈ QuaternionGroupMatr
 
 lemma qi_mem_EQ : qi ι₀ ∈ QuaternionGroupMatrices ι₀ := by simp [QuaternionGroupMatrices]
 lemma qj_mem_EQ : (qj : M2 L) ∈ QuaternionGroupMatrices ι₀ := by simp [QuaternionGroupMatrices]
-
-lemma rootOfUnity_mul {x y : k} (hx : IsRootOfUnity x) (hy : IsRootOfUnity y) : IsRootOfUnity (x * y) := by
-  obtain ⟨n, h0, h1⟩ := hx
-  obtain ⟨m, h0', h1'⟩ := hy
-  exact ⟨n * m, Nat.mul_pos h0 h0', by rw [mul_pow, pow_mul, h1, one_pow, one_mul, mul_comm, pow_mul, h1', one_pow]⟩
 
 lemma matrixLift_mul (S : IsTeichmullerLiftingRing rl ι₀ T) {u u' : G2 k} {B B' : G2 L} (hu : IsRootOfUnity u.val.det) (hu' : IsRootOfUnity u'.val.det)
     (h : IsNormalisedLift rl ι₀ T u B) (h' : IsNormalisedLift rl ι₀ T u' B') : IsNormalisedLift rl ι₀ T (u * u') (B * B') := by

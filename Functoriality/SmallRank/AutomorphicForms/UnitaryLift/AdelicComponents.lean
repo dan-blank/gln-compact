@@ -15,10 +15,7 @@ open SymplecticTransfer
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC jG)
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
 theorem mat_finitePlaceProj (g : AdelicOddUnitary E n) : mat (pV v g) = (mat g).map (prA v) := rfl
-theorem val_complexPlaceProj (w) (g : AdelicOddUnitary E n) : (archimedeanProjection w g).1.val = (mat g).map (eC w) := rfl
 theorem continuous_finitePlaceProj (v : V E) : Continuous (pV (n := n) v) := continuous_unitaryGroupMap (adeleProjection_star v) (oddFormMatrix_map _) (continuous_semilocalProj v)
-theorem continuous_evenFinitePlaceProjection₂ (v : V E) : Continuous (evenFinitePlaceProjection (n := n) v) := continuous_unitaryGroupMap (adeleProjection_star v) (evenFormMatrix_map _) (continuous_semilocalProj v)
-theorem continuous_complexPlaceProj (w : AutomorphicRepresentationsGL.CP E) : Continuous (archimedeanProjection (n := n) w) := continuous_unitaryGroupMap (eC_map_star w) (oddFormMatrix_map _) (LocalHarmonicAnalysis.FlathNumberField.continuous_complexComponent w)
 theorem adelicMatrix_ext {ι κ : Type} {X Y : Matrix ι κ (AdeleRingProduct E)} (h : ∀ v, X.map (prA v) = Y.map (prA v))
     (h' : ∀ w, X.map (eC w) = Y.map (eC w)) : X = Y := Matrix.ext fun a b =>
   adele_ext_semilocal (fun v => congrFun (congrFun (h v) a) b) fun w => congrFun (congrFun (h' w) a) b
@@ -26,9 +23,6 @@ theorem adelicUnitary_ext {g h : AdelicOddUnitary E n} (e : ∀ v, pV v g = pV v
   unitaryGroup_ext_mat (adelicMatrix_ext (fun v => congrArg mat (e v)) fun w => congrArg (fun x : RealOddUnitary n => x.1.val) (e' w))
 theorem eventually_finiteProj_mem_oddIntegralSubgroup (g : AdelicOddUnitary E n) : ∀ᶠ v in cofinite, pV v g ∈ OddUnitaryIntegralPoints n v :=
   (eventually_all.2 fun a => eventually_all.2 fun b => eventually_norm_semilocalProj_le_one (mat g a b)).mono fun v h => mem_oddUnitaryIntegralPoints_iff.2 h
-theorem finitePlaceProj_emb (h : AdelicEvenUnitary E n) : pV v (emb h) = emb (evenFinitePlaceProjection v h) := mapOddUnitary_emb _ _ h
-theorem whittakerArg_finitePlaceProj (g : AdelicOddUnitary E n) : whittakerArgument (pV v g) = prA v (whittakerArgument g) := whittakerArg_mapOddUnitary _ _ g
-theorem whittakerArg_complexPlaceProj (w) (g : AdelicOddUnitary E n) : whittakerArgument (A := ℂ) (archimedeanProjection w g) = eC w (whittakerArgument g) := whittakerArg_mapOddUnitary _ _ g
 theorem adelicMatrix_unitary_of_components {M : Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) (AdeleRingProduct E)} (h : ∀ v, ∃ g : LocalOddUnitary n v, M.map (prA v) = mat g)
     (h' : ∀ w, ∃ g : GG n ℂ, M.map (eC w) = mat g) : M * OddFormMatrix n _ * Mᴴ = OddFormMatrix n _ := adelicMatrix_ext
   (fun v => by
@@ -62,36 +56,14 @@ theorem eq_finitePlaceIncl_of_components {y : AdelicOddUnitary E n} {g : LocalOd
   by_cases h : v' = v
   · subst h; rw [h1, finiteProj_finiteIncl]
   · rw [h2 v' h, finiteProj_finiteIncl_of_ne h]) fun w => by rw [h3, complexProj_finiteIncl]
-theorem mat_finitePlaceIncl (g : LocalOddUnitary n v) : mat (finitePlaceInclusion v g) = 1 + (mat g - 1).map (sA v) := by
-  rw [← eq_finitePlaceIncl_of_components (y := jV' v g) (unitaryGroup_ext_mat (map_prA_one_add_map_sA_self g)) (fun v' h => unitaryGroup_ext_mat (map_prA_one_add_map_sA_of_ne g h))
-    fun w => Subtype.ext (Units.ext (map_eC_one_add_map_sA g w))]; rfl
 theorem finitePlaceIncl_mul (g h : LocalOddUnitary n v) : finitePlaceInclusion v (g * h) = finitePlaceInclusion v g * finitePlaceInclusion v h :=
   (eq_finitePlaceIncl_of_components (by simp) (fun v' e => by simp [finiteProj_finiteIncl_of_ne e]) (by simp)).symm
 @[simp] theorem finiteIncl_one : finitePlaceInclusion v (1 : LocalOddUnitary n v) = 1 := (eq_finitePlaceIncl_of_components (by simp) (by simp) (by simp)).symm
 def finitePlaceInclusionHom (v : V E) : LocalOddUnitary n v →* AdelicOddUnitary E n := ⟨⟨finitePlaceInclusion v, finiteIncl_one⟩, finitePlaceIncl_mul⟩
 @[simp] theorem finitePlaceInclusionHom_apply (g : LocalOddUnitary n v) : finitePlaceInclusionHom v g = finitePlaceInclusion v g := rfl
-theorem finiteIncl_inv (g : LocalOddUnitary n v) : finitePlaceInclusion v g⁻¹ = (finitePlaceInclusion v g)⁻¹ := (finitePlaceInclusionHom v).map_inv g
-theorem continuous_finitePlaceIncl (v : V E) : Continuous (finitePlaceInclusion (n := n) v) := continuous_unitaryGroupOfForm_of_matrix oddFormMatrix_mul_self (by
-  simp only [mat_finitePlaceIncl]
-  exact continuous_const.add ((mat_cont.sub continuous_const).matrix_map sA_cont))
-theorem mul_finiteIncl_comm_of_finiteProj_comm {g : LocalOddUnitary n v} {y : AdelicOddUnitary E n} (h : pV v y * g = g * pV v y) : y * finitePlaceInclusion v g = finitePlaceInclusion v g * y :=
-  adelicUnitary_ext (fun v' => by
-    by_cases e : v' = v
-    · subst e; simpa using h
-    · simp [finiteProj_finiteIncl_of_ne e]) (by simp)
-theorem finiteIncl_comm_of_ne {v' : V E} (h : v' ≠ v) (g : LocalOddUnitary n v) (g' : LocalOddUnitary n v') : finitePlaceInclusion v' g' * finitePlaceInclusion v g = finitePlaceInclusion v g * finitePlaceInclusion v' g' :=
-  mul_finiteIncl_comm_of_finiteProj_comm (by simp [finiteProj_finiteIncl_of_ne h.symm])
-theorem mul_finitePlaceIncl_eq_conj_mul (y : AdelicOddUnitary E n) (g : LocalOddUnitary n v) : y * finitePlaceInclusion v g = finitePlaceInclusion v (pV v y * g * (pV v y)⁻¹) * y :=
-  adelicUnitary_ext (fun v' => by
-    by_cases e : v' = v
-    · subst e; simp
-    · simp [finiteProj_finiteIncl_of_ne e]) (by simp)
 theorem mem_finiteAdelicSubgroup {g : AdelicOddUnitary E n} : g ∈ FiniteAdelicSubgroup E n ↔ ∀ w, archimedeanProjection w g = 1 := by simp [FiniteAdelicSubgroup, Subgroup.mem_iInf]
 theorem mem_archimedeanUnitarySubgroup_iff {g : AdelicOddUnitary E n} : g ∈ ArchimedeanUnitarySubgroup E n ↔ ∀ v, pV v g = 1 := by simp [ArchimedeanUnitarySubgroup, Subgroup.mem_iInf]
 theorem finiteIncl_mem_finiteAdelicSubgroup (g : LocalOddUnitary n v) : finitePlaceInclusion v g ∈ FiniteAdelicSubgroup E n := mem_finiteAdelicSubgroup.2 fun w => complexProj_finiteIncl w g
-theorem fin_inf_comm {g h : AdelicOddUnitary E n} (hg : g ∈ FiniteAdelicSubgroup E n) (hh : h ∈ ArchimedeanUnitarySubgroup E n) : g * h = h * g :=
-  adelicUnitary_ext (by simp [mem_archimedeanUnitarySubgroup_iff.1 hh]) (by simp [mem_finiteAdelicSubgroup.1 hg])
-theorem sA_zero : sA v 0 = 0 := by simp [sA, Prod.mk_zero_zero]
 theorem mem_adelic_unitaryRadical_iff {wt : OddUnitaryIndex n → ℤ} {g : AdelicOddUnitary E n} : g ∈ unitaryUnipotentRadical (OddFormMatrix n _) wt ↔
     (∀ v, pV v g ∈ unitaryUnipotentRadical (OddFormMatrix n _) wt) ∧ ∀ w, (archimedeanProjection w g : GG n ℂ) ∈ unitaryUnipotentRadical (OddFormMatrix n ℂ) wt :=
   ⟨fun h => ⟨fun v => mapUnitary_mem_unitaryRadical _ (adeleProjection_star v) (oddFormMatrix_map _) h, fun w => mapUnitary_mem_unitaryRadical _ (eC_map_star w) (oddFormMatrix_map _) h⟩,
@@ -104,13 +76,6 @@ theorem finiteIncl_mem_radU_iff {wt : OddUnitaryIndex n → ℤ} {g : LocalOddUn
   by_cases e : v' = v
   · subst e; simpa using h
   · rw [finiteProj_finiteIncl_of_ne e]; exact one_mem _
-theorem whittakerArg_finitePlaceIncl (g : LocalOddUnitary n v) : whittakerArgument (finitePlaceInclusion v g) = sA v (whittakerArgument g) := adele_ext_semilocal (fun v' => by
-  by_cases e : v' = v
-  · subst e; rw [← whittakerArg_finitePlaceProj, finiteProj_finiteIncl, semilocalProj_semilocalIncl]
-  · rw [← whittakerArg_finitePlaceProj, finiteProj_finiteIncl_of_ne e, semilocalProj_semilocalIncl_of_ne e, whittakerArg_one₂]) fun w => by
-  rw [← whittakerArg_complexPlaceProj, complexProj_finiteIncl, eC_sA_eq_zero]; exact whittakerArg_one₂
-theorem UnramifiedTraceCharacter.adelicChar_whittakerArg_finitePlaceIncl (ψ : UnramifiedTraceCharacter E) (g : LocalOddUnitary n v) : ψ.χ (whittakerArgument (finitePlaceInclusion v g)) = semilocalAddChar₂ (ψ.at v) (whittakerArgument g) := by
-  rw [whittakerArg_finitePlaceIncl, ψ.χ_sA]
 variable {w : AutomorphicRepresentationsGL.CP E}
 theorem map_eC_one_add_map_sC_self (g : RealOddUnitary n) : (1 + (g.1.val - 1).map (sC w)).map (eC w) = g.1.val := by
   rw [map_one_add]; ext a b; simp [eC_sC_self]
@@ -135,33 +100,12 @@ theorem eq_complexPlaceIncl_of_components {y : AdelicOddUnitary E n} {g : RealOd
   by_cases h : w' = w
   · subst h; rw [h1, complexProj_complexIncl]
   · rw [h2 w' h, complexProj_complexIncl_of_ne h]
-theorem mat_complexPlaceIncl (g : RealOddUnitary n) : mat (archimedeanInclusion₂ w g) = 1 + (g.1.val - 1).map (sC w) := by
-  rw [← eq_complexPlaceIncl_of_components (jC'_spec g).1 (jC'_spec g).2.1 (jC'_spec g).2.2]; rfl
 theorem complexPlaceIncl_mul (g h : RealOddUnitary n) : archimedeanInclusion₂ w (g * h) = archimedeanInclusion₂ w g * archimedeanInclusion₂ w h :=
   (eq_complexPlaceIncl_of_components (by simp) (fun w' e => by simp [complexProj_complexIncl_of_ne e]) (by simp)).symm
 @[simp] theorem complexIncl_one : archimedeanInclusion₂ w (1 : RealOddUnitary n) = 1 := (eq_complexPlaceIncl_of_components (by simp) (by simp) (by simp)).symm
 def complexPlaceInclusionHom (w : AutomorphicRepresentationsGL.CP E) : RealOddUnitary n →* AdelicOddUnitary E n := ⟨⟨archimedeanInclusion₂ w, complexIncl_one⟩, complexPlaceIncl_mul⟩
 @[simp] theorem complexPlaceInclusionHom_apply (g : RealOddUnitary n) : complexPlaceInclusionHom w g = archimedeanInclusion₂ w g := rfl
-theorem complexIncl_inv (g : RealOddUnitary n) : archimedeanInclusion₂ w g⁻¹ = (archimedeanInclusion₂ w g)⁻¹ := (complexPlaceInclusionHom w).map_inv g
-theorem continuous_complexPlaceIncl (w : AutomorphicRepresentationsGL.CP E) : Continuous (archimedeanInclusion₂ (n := n) w) := continuous_unitaryGroupOfForm_of_matrix oddFormMatrix_mul_self (by
-  simp only [mat_complexPlaceIncl]
-  exact continuous_const.add
-    (((Units.continuous_val.comp continuous_subtype_val).sub continuous_const).matrix_map (sC_cont w)))
 theorem complexIncl_mem_Ginf (g : RealOddUnitary n) : archimedeanInclusion₂ w g ∈ ArchimedeanUnitarySubgroup E n := mem_archimedeanUnitarySubgroup_iff.2 fun v => finiteProj_complexIncl v g
-theorem mul_complexIncl_comm_of_complexProj_comm {g : RealOddUnitary n} {y : AdelicOddUnitary E n} (h : archimedeanProjection w y * g = g * archimedeanProjection w y) : y * archimedeanInclusion₂ w g = archimedeanInclusion₂ w g * y :=
-  adelicUnitary_ext (by simp) fun w' => by
-    by_cases e : w' = w
-    · subst e; simpa using h
-    · simp [complexProj_complexIncl_of_ne e]
-theorem complexPlaceIncl_comm {w' : AutomorphicRepresentationsGL.CP E} (h : w' ≠ w) (g g' : RealOddUnitary n) : archimedeanInclusion₂ w' g' * archimedeanInclusion₂ w g = archimedeanInclusion₂ w g * archimedeanInclusion₂ w' g' :=
-  mul_complexIncl_comm_of_complexProj_comm (by simp [complexProj_complexIncl_of_ne h.symm])
-theorem finiteIncl_complexIncl_comm (g : LocalOddUnitary n v) (g' : RealOddUnitary n) : finitePlaceInclusion v g * archimedeanInclusion₂ w g' = archimedeanInclusion₂ w g' * finitePlaceInclusion v g := mul_complexIncl_comm_of_complexProj_comm (by simp)
-theorem whittakerArg_complexPlaceIncl (g : RealOddUnitary n) : whittakerArgument (archimedeanInclusion₂ w g) = sC w (whittakerArgument (A := ℂ) g) := adele_ext_semilocal
-  (fun v => by rw [← whittakerArg_finitePlaceProj, finiteProj_complexIncl, semilocalProj_complexIncl, whittakerArg_one₂]) fun w' => by
-  by_cases e : w' = w
-  · subst e; rw [← whittakerArg_complexPlaceProj, complexProj_complexIncl, eC_sC_self]
-  · rw [← whittakerArg_complexPlaceProj, complexProj_complexIncl_of_ne e, eC_sC_of_ne e]; exact whittakerArg_one₂
-theorem UnramifiedTraceCharacter.adelicChar_whittakerArg_complexPlaceIncl (ψ : UnramifiedTraceCharacter E) (g : RealOddUnitary n) : ψ.χ (whittakerArgument (archimedeanInclusion₂ w g)) = ψ.re w g := by rw [whittakerArg_complexPlaceIncl]; rfl
 end UnitaryLift
 end
 end
@@ -271,8 +215,6 @@ def form (𝒲 : Submodule ℂ (LocalOddUnitary n v → ℂ)) (P : Submodule ℂ
     (fun c W φ => by
       show EvenUnitaryZetaIntegral W.1 (Q (c • φ.1)) = _
       rw [hsm c _ φ.2]; exact ((hz _ φ.2 _ W.2).smul c).2)
-theorem form_apply (P : Submodule ℂ (FnL n v)) (s : ℂ) (Q) (h1 h2 h3) (W : 𝒲) (φ : InducedSectionSpace P s) :
-    form 𝒲 P s Q h1 h2 h3 W φ = EvenUnitaryZetaIntegral W.1 (Q φ.1) := rfl
 theorem cross (C : Ctx ψ 𝔉 𝒲 Λ θ) (hIw : IwasawaProperties n v) (hU : StUniq ψ 𝒲) (z : ZZ 𝔉) :
     ∃ S : Set ℝ, S.Countable ∧ ∀ t : ℝ, t ∉ S → (fun j => z j + ((-t : ℝ) : ℂ)) ∈ strip _ (1 / 2 - θ) →
       ∀ W₀ ∈ 𝒲, ∀ W ∈ 𝒲, ∀ f₀ f, FlatSec 𝔉 Λ true f₀ → FlatSec 𝔉 Λ true f →
@@ -484,10 +426,6 @@ theorem toBlocks12_mul₂ (M N : Matrix (α ⊕ α) (α ⊕ α) R) :
     (M * N).toBlocks₁₂ = M.toBlocks₁₁ * N.toBlocks₁₂ + M.toBlocks₁₂ * N.toBlocks₂₂ := by
   conv_lhs => rw [← fromBlocks_toBlocks M, ← fromBlocks_toBlocks N, fromBlocks_multiply]
   simp
-theorem toBlocks11_mul₄ (M N : Matrix (α ⊕ α) (α ⊕ α) R) :
-    (M * N).toBlocks₁₁ = M.toBlocks₁₁ * N.toBlocks₁₁ + M.toBlocks₁₂ * N.toBlocks₂₁ := by
-  conv_lhs => rw [← fromBlocks_toBlocks M, ← fromBlocks_toBlocks N, fromBlocks_multiply]
-  simp
 end blk
 theorem Bd_blocks {r : ℝ} {M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) (SemilocalCompletion v)} :
     Bd r M ↔ Bd r M.toBlocks₁₁ ∧ Bd r M.toBlocks₁₂ ∧ Bd r M.toBlocks₂₁ ∧ Bd r M.toBlocks₂₂ :=
@@ -512,32 +450,18 @@ theorem mat_form' (j : LocalEvenUnitary n v) : (mat j)ᴴ * EvenFormMatrix n (Se
         simp only [← Matrix.mul_assoc, evenFormMatrix_mul_self, Matrix.one_mul]
     _ = _ := by rw [h1, Matrix.mul_one]
 def EvenUnitaryCongruenceSubgroup (n : ℕ) (v : V E) (m : ℕ) : Subgroup (LocalEvenUnitary n v) := (SemilocalPrincipalCongruence (EvenUnitaryIndex n) v m).subgroupOf (EvenUnitaryGroup n (SemilocalCompletion v))
-def LeviCongruenceSubgroup (n : ℕ) (v : V E) (m : ℕ) : Subgroup (LocalSiegelLevi n v) := SemilocalPrincipalCongruence (Fin n) v m
 theorem mem_evenUnitaryCongruenceSubgroup_iff {m : ℕ} {j : LocalEvenUnitary n v} : j ∈ EvenUnitaryCongruenceSubgroup n v m ↔ j ∈ EvenUnitaryIntegralPoints n v ∧ Bd (εm v m) (mat j - 1) := Iff.rfl
-theorem mem_leviCongruenceSubgroup_iff {m : ℕ} {a : LocalSiegelLevi n v} : a ∈ LeviCongruenceSubgroup n v m ↔ a ∈ SemilocalIntegralGL (Fin n) v ∧ Bd (εm v m) (a.val - 1) := Iff.rfl
 theorem JH_le_evenIntegralSubgroup (m : ℕ) : EvenUnitaryCongruenceSubgroup n v m ≤ EvenUnitaryIntegralPoints n v := fun _ h => h.1
 theorem antitone_JH : Antitone (EvenUnitaryCongruenceSubgroup n v) := fun _ _ h _ hj => JG_antitone h hj
-theorem antitone_JL : Antitone (LeviCongruenceSubgroup n v) := fun _ _ h _ hj => JG_antitone h hj
 theorem conj_mem_JH {m : ℕ} {k j : LocalEvenUnitary n v} (hk : k ∈ EvenUnitaryIntegralPoints n v) (hj : j ∈ EvenUnitaryCongruenceSubgroup n v m) : k * j * k⁻¹ ∈ EvenUnitaryCongruenceSubgroup n v m :=
   conj_mem_JG_of_mem_KA (ι := EvenUnitaryIndex n) hk hj
 theorem inv_conj_mem_JH {m : ℕ} {k j : LocalEvenUnitary n v} (hk : k ∈ EvenUnitaryIntegralPoints n v) (hj : j ∈ EvenUnitaryCongruenceSubgroup n v m) : k⁻¹ * j * k ∈ EvenUnitaryCongruenceSubgroup n v m := by
   simpa using conj_mem_JH (inv_mem hk) hj
 theorem isOpen_JH (m : ℕ) : IsOpen (EvenUnitaryCongruenceSubgroup n v m : Set (LocalEvenUnitary n v)) :=
   (isOpen_JG (ι := EvenUnitaryIndex n) m).preimage continuous_subtype_val
-theorem isOpen_leviCongruenceSubgroup (m : ℕ) : IsOpen (LeviCongruenceSubgroup n v m : Set (LocalSiegelLevi n v)) := isOpen_JG m
 theorem exists_evenUnitaryCongruenceSubgroup_subset {U : Set (LocalEvenUnitary n v)} (hU : IsOpen U) (h1 : (1 : LocalEvenUnitary n v) ∈ U) : ∃ m, (EvenUnitaryCongruenceSubgroup n v m : Set _) ⊆ U :=
   exists_sub_open isCompact_evenIntegralSubgroup (EvenUnitaryCongruenceSubgroup n v) (fun m => JH_le_evenIntegralSubgroup m) isOpen_JH antitone_JH
     (fun g hg => Subtype.ext (eq_one_of_forall_mem_JG (ι := EvenUnitaryIndex n) hg)) hU h1
-theorem exists_leviCongruenceSubgroup_subset {U : Set (LocalSiegelLevi n v)} (hU : IsOpen U) (h1 : (1 : LocalSiegelLevi n v) ∈ U) : ∃ m, (LeviCongruenceSubgroup n v m : Set _) ⊆ U :=
-  exists_sub_open isCompact_semilocalIntegralGL (LeviCongruenceSubgroup n v) (fun m => JG_le_KA m) isOpen_leviCongruenceSubgroup antitone_JL (fun g hg => eq_one_of_forall_mem_JG hg) hU h1
-theorem mem_JL_of_evenLevi_mul_evenUnipotent_mem_JH {m : ℕ} {a : LocalSiegelLevi n v} {b : Skew n (SemilocalCompletion v)} (h : mH a * nH b ∈ EvenUnitaryCongruenceSubgroup n v m) : a ∈ LeviCongruenceSubgroup n v m := by
-  refine ⟨(evenLevi_mul_evenUnipotent_mem_integral_iff.1 h.1).1, ?_⟩
-  have := (Bd_blocks.1 h.2).1
-  have e : (mat (mH a * nH b) - 1).toBlocks₁₁ = a.val - 1 := by
-    rw [mat_siegelLevi_mul_siegelUnipotent]; ext i j; simp [toBlocks₁₁, one_apply]
-  rw [← e]; exact this
-theorem absDet_eq_one_of_mem_congruenceSubgroup {m : ℕ} {a : LocalSiegelLevi n v} {b : Skew n (SemilocalCompletion v)} (h : mH a * nH b ∈ EvenUnitaryCongruenceSubgroup n v m) : abA a = 1 :=
-  absDet_eq_one_of_mem_integralGL (mem_JL_of_evenLevi_mul_evenUnipotent_mem_JH h).1
 end UnitaryLift.Rat
 end
 end
@@ -711,13 +635,6 @@ theorem mul_mem_Om_of_mem_JH {ε : ℝ} {m : ℕ} (hm : εm v m ≤ ε) (h1 : ε
 theorem mul_mem_Om_iff_of_mem_JH {ε : ℝ} {m : ℕ} (hm : εm v m ≤ ε) (h1 : ε ≤ 1) {x j : LocalEvenUnitary n v} (hj : j ∈ EvenUnitaryCongruenceSubgroup n v m) :
     x * j ∈ ParabolicSmallBlockSet ε ↔ x ∈ ParabolicSmallBlockSet ε :=
   ⟨fun h => by simpa using mul_mem_Om_of_mem_JH hm h1 h (inv_mem hj), fun h => mul_mem_Om_of_mem_JH hm h1 h hj⟩
-theorem bound_toBlocks22_of_mem_parabolicSmallBlockSet {ε : ℝ} (e0 : 0 ≤ ε) {k : LocalEvenUnitary n v} (hk : k ∈ EvenUnitaryIntegralPoints n v) (h : k ∈ ParabolicSmallBlockSet ε) : Bd ε (mat k).toBlocks₂₂ := by
-  obtain ⟨a, b, y, hy, hB, rfl⟩ := h
-  have hP : mH a * nH b ∈ EvenUnitaryIntegralPoints n v := by simpa using mul_mem hk (inv_mem hy)
-  have ha := (evenLevi_mul_evenUnipotent_mem_integral_iff.1 hP).1
-  rw [(blk_P a b y).2]
-  have := (Bd.mul zero_le_one e0 (Bd.star (mem_KA'.1 ha).2) hB)
-  rwa [one_mul] at this
 theorem mem_Om_of_integral_of_block_bound {ε : ℝ} {k : LocalEvenUnitary n v} (hk : k ∈ EvenUnitaryIntegralPoints n v) (h : Bd ε (mat k).toBlocks₂₂) : k ∈ ParabolicSmallBlockSet ε :=
   ⟨1, 0, k, hk, h, by simp⟩
 theorem mat_antidiagWeyl_mul_siegelUnipotent (b : Skew n (SemilocalCompletion v)) :
@@ -974,14 +891,10 @@ def decayingLaurentSubmodule (σ : Type) [Fintype σ] (q sg : ℝ) : Submodule �
   add_mem' h h' := ⟨h.1.add h'.1, fun z₀ => by simpa using (h.2 z₀).add (h'.2 z₀)⟩
   zero_mem' := ⟨LocalFactorsTheory.Laurent.const 0, fun z₀ => tendsto_const_nhds⟩
   smul_mem' c ρ h := ⟨(LocalFactorsTheory.Laurent.const c).mul h.1, fun z₀ => by simpa using (h.2 z₀).const_mul c⟩
-theorem decayingLaurentSubmodule_le (σ : Type) [Fintype σ] (q sg : ℝ) : decayingLaurentSubmodule σ q sg ≤ laurentSubmodule σ q := fun _ h => h.1
 section cmb
 variable {Z X Y : Type} [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
 theorem smul_mem_coefficientCombinations {R : Submodule ℂ (Z → ℂ)} {S : Set (Z → X)} {ρ : Z → ℂ} (hρ : ρ ∈ R) {F : Z → X} (hF : F ∈ S) :
     (fun z => ρ z • F z) ∈ coefficientCombinations R S := Submodule.subset_span ⟨ρ, hρ, F, hF, rfl⟩
-theorem coefficientCombinations_mono {R R' : Submodule ℂ (Z → ℂ)} {S S' : Set (Z → X)} (hR : R ≤ R') (hS : S ⊆ S') :
-    coefficientCombinations R S ≤ coefficientCombinations R' S' :=
-  Submodule.span_mono fun _ ⟨ρ, hρ, F, hF, e⟩ => ⟨ρ, hR hρ, F, hS hF, e⟩
 theorem map_mem_coefficientCombinations {R : Submodule ℂ (Z → ℂ)} {S : Set (Z → X)} {S' : Set (Z → Y)} (Φ : X →ₗ[ℂ] Y)
     (h : ∀ F ∈ S, (fun z => Φ (F z)) ∈ S') {G : Z → X} (hG : G ∈ coefficientCombinations R S) : (fun z => Φ (G z)) ∈ coefficientCombinations R S' := by
   induction hG using Submodule.span_induction with
@@ -1009,12 +922,6 @@ theorem exists_basis_coords_of_mem_coefficientCombinations {R : Submodule ℂ (Z
   conv_lhs => rw [hc l]
   simp [Finset.smul_sum, smul_smul, mul_comm]
 end cmb
-theorem isOpen_of_mul {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {T U : Set G}
-    (hT : ∀ a ∈ T, ∀ b ∈ T, a * b ∈ T) (hU : IsOpen U) (h1 : (1 : G) ∈ U) (hUT : U ⊆ T) : IsOpen T := by
-  refine isOpen_iff_forall_mem_open.2 fun a ha => ⟨(fun x => a * x) '' U, fun x hx => ?_,
-    isOpenMap_mul_left a U hU, ⟨1, h1, by simp⟩⟩
-  obtain ⟨u, hu, rfl⟩ := hx
-  exact hT a ha u (hUT hu)
 theorem avg_fix {G : Type} [Group G] (J J' : Subgroup G) (hJ' : J' ≤ J) [Finite (J ⧸ J'.subgroupOf J)] :
     ∃ (M : ℕ) (s : Fin M → G), 0 < M ∧ (∀ q, s q ∈ J) ∧ ∀ {X : Type} [AddCommMonoid X] (φ : G → X),
       (∀ j ∈ J', rt j φ = φ) → ∀ j ∈ J, rt j (∑ q, rt (s q) φ) = ∑ q, rt (s q) φ := by
@@ -1067,8 +974,6 @@ def FlatSectionsOfLevel (𝔉 : FamilyOverPlaces n v) (Λ : FunctionalsOverPlace
     simp only [Pi.add_apply, rightTranslate_add, hf.2 z j hj, hg.2 z j hj]⟩
   smul_mem' := fun c f hf => ⟨flat_smul c hf.1, fun z j hj => by
     simp only [Pi.smul_apply, rightTranslate_smul, hf.2 z j hj]⟩
-theorem mem_flatSectionsOfLevel_iff {m : ℕ} {f : ZZ 𝔉 → LocalEvenUnitary n v → FnL n v} :
-    f ∈ FlatSectionsOfLevel 𝔉 Λ du m ↔ FlatSec 𝔉 Λ du f ∧ ∀ z, ∀ j ∈ EvenUnitaryCongruenceSubgroup n v m, rt j (f z) = f z := Iff.rfl
 theorem finiteDimensional_VJ (hS : FlatSectionProperties ψ 𝔉 Λ du) (m : ℕ) : FiniteDimensional ℂ (FlatSectionsOfLevel 𝔉 Λ du m) := by
   obtain ⟨X, hX, hXf⟩ := hS.adm (EvenUnitaryCongruenceSubgroup n v m) (isOpen_JH m)
   exact Submodule.finiteDimensional_of_le (fun f hf => hXf f hf.1 hf.2)

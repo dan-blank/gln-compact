@@ -181,8 +181,6 @@ section
 open NumberField
 noncomputable section
 namespace GT
-theorem asmT : AsmT := fun hL auxiliary_property scu dic nof str uni smf sch c3 =>
-  allRankTwoTempered_of_TRCM hL auxiliary_property (fun hL K _ _ v ρ ι _ b ϖ a _ s hb hϖ u => scu hL K v ρ ι b ϖ a s hb hϖ u) dic nof str uni smf sch c3
 theorem trans : Trans := fun H K _ _ tr => by
   let f : K →ₐ[ℚ] CharactersWithLocalConditions.Qb := IsAlgClosed.lift
   let L : CharactersWithLocalConditions.Fld := f.fieldRange

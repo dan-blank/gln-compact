@@ -393,7 +393,6 @@ theorem r0_vec (w : Fin n → A) (M : Matrix (OddUnitaryIndex n) (OddUnitaryInde
   simp [vecMul, dotProduct, Fintype.sum_sum_type, r0]
 theorem r0_smul (c : A) (w : Fin n → A) : r0 (c • w) = c • r0 w := by
   funext j; rcases j with (j | j) | j <;> simp [r0]
-theorem mat_emb' (h : EvenUnitaryGroup n A) : UnitaryLift.mat (emb h) = fromBlocks (UnitaryLift.mat h) 0 0 1 := rfl
 theorem r0_vecMul_emb_nH (w : Fin n → A) (b : Skew n A) : r0 w ᵥ* UnitaryLift.mat (emb (UnitaryLift.nH b)) = r0 w := by
   funext j
   have e : (UnitaryLift.mat (emb (UnitaryLift.nH b)) : Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) A) = fromBlocks (fromBlocks 1 b.1 0 1) 0 0 1 := rfl

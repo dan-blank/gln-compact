@@ -4,7 +4,7 @@ import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.Main
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MixedArtin
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.NonNormalTensorProducts
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.PlaceComparison
-import Functoriality.SmallRank.Assembly.SolubleTransfers.NormalClosure
+import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.ArtinFormalism
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.ExactTensorProducts
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.UnitaryNormalization
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.TopFieldTensorProducts
@@ -28,7 +28,6 @@ end
 section
 namespace SolubleTowers
 theorem nonNormal : NonNormal := M.nn N.g1A
-theorem transfers_and_soluble_artin : SolubleTransferAdmissible.Transfers ∧ SolubleTransferAdmissible.SolubleArtin := transfers_and_solubleArtin_of_nonNormal nonNormal
 theorem exactLifts : N.ExactTransferSolubleClosure := M.ex N.g1A
 theorem weakLifts : N.WeakTransferSolubleClosure := M.ew N.g1A
 end SolubleTowers

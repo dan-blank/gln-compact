@@ -151,7 +151,6 @@ def bkM : Matrix (Fin d) (Fin d) (Ql l) →* Matrix κ κ ℂ where
   map_mul' g g' := by
     simp only [Matrix.reindex_apply, Matrix.map_mul, Matrix.submatrix_mul_equiv]
 
-theorem reindexMap_apply (M) : bkM ι e M = Matrix.reindex e e (M.map ι) := rfl
 theorem reindexMap_transport (M : Matrix κ κ ℂ) : bkM ι e (trM ι e M) = M := by
   ext a b
   simp [bkM, trM]

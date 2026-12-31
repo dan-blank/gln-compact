@@ -314,11 +314,6 @@ theorem fin_k (M L r : ℝ) (hL : L ≠ 0) : {k : ℤ | |r + k * L| ≤ M}.Finit
   · exact_mod_cast h3.2
 def per (L : ℝ) (h : ℝ → ℂ) (r : ℝ) : ℂ := ∑ᶠ k : ℤ, h (r + k * L)
 variable {L : ℝ} {h : ℝ → ℂ} {M : ℝ}
-theorem per_fin (hL : L ≠ 0) (hM : ∀ r, h r ≠ 0 → |r| ≤ M) (r : ℝ) :
-    (Function.support fun k : ℤ => h (r + k * L)).Finite :=
-  (fin_k M L r hL).subset fun k hk => hM _ hk
-theorem per_tsum (hL : L ≠ 0) (hM : ∀ r, h r ≠ 0 → |r| ≤ M) (r : ℝ) : per L h r = ∑' k : ℤ, h (r + k * L) :=
-  (tsum_eq_finsum (per_fin hL hM r)).symm
 theorem per_cont (hL : L ≠ 0) (hM : ∀ r, h r ≠ 0 → |r| ≤ M) (hc : Continuous h) : Continuous (per L h) := by
   refine continuous_finsum (fun k => hc.comp (continuous_id.add continuous_const)) fun x => ?_
   refine ⟨Metric.ball x 1, Metric.ball_mem_nhds _ one_pos, (fin_k (M + 1) L x hL).subset ?_⟩
@@ -952,34 +947,6 @@ theorem gsd : AdelicGroupProperties → AdelicToriProperties → GeometricSideEl
       exact ⟨⟨_, hm⟩, (rationalToAdelicGL₄ E _ u)⁻¹, Subgroup.inv_mem _ (Subgroup.mem_sup_left ⟨u, rfl⟩),
         conj_mv _ _ _ _ (comm_a _ m _) hu'⟩)
 end SimpleTraceFormula.JacquetLanglandsGeometricSide
-end
-end
-section
-open scoped NumberField TensorProduct Topology Classical
-open MeasureTheory Matrix
-open AutomorphicComparison (Rp GLv)
-open AdelicSymplecticBasics (Pl Fv)
-open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
-open scoped DefiniteUnitaryGroup
-open WeilDeligneTheory (Mat)
-noncomputable section
-namespace SimpleTraceFormula.DivisionTraceFormulaBridge
-variable {n : ℕ} {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {B : Type} [DivisionRing B] [Algebra E B]
-  [StarRing B] [StarModule E B] (A : UnitaryTraceComparison.Arch n (E := E) B)
-theorem hb : DivisionAlgebraAdelicUnits (Arch.of A) = UnitaryTraceComparison.AdelicAlgebraUnits A := rfl
-theorem rationalUnits_of_eq : rationalUnits (Arch.of A) = UnitaryTraceComparison.rationalToAdelicUnits A := rfl
-theorem two_eq : two (Arch.of A) = UnitaryTraceComparison.two A := rfl
-theorem gam_eq : RationalUnitsLattice (Arch.of A) = UnitaryTraceComparison.Gam A := rfl
-theorem localUnitsProj_eq (w : Pl E) : prB (E := E) (B := B) w = UnitaryTraceComparison.prF w := rfl
-theorem archimedeanInclusion_of_eq (g : A.I → GL (Fin n) ℂ) : ((iI (Arch.of A) g, 1) : AutomorphicRepresentationsGL.GA E (Fin n)) = UnitaryTraceComparison.iA A g := rfl
-theorem isLocalComponentSplit_iff (σ : Submodule ℂ (UnitaryTraceComparison.AdelicAlgebraUnits A → ℂ)) {w : Pl E} (ψ : Spl B n w) (ρ : Rp (GLv (Fin n) w)) :
-    IsLocalComponentSplit (A := Arch.of A) σ ψ ρ ↔ UnitaryTraceComparison.IsLocalComponentSplitPlace σ ψ ρ := Iff.rfl
-theorem isLocalComponentDivision_iff (σ : Submodule ℂ (UnitaryTraceComparison.AdelicAlgebraUnits A → ℂ)) (w : Pl E) {d : ℕ} (r : (LocalAlgebraAt B w)ˣ →* Mat d ℂ) :
-    IsLocalComponentDivision (A := Arch.of A) σ w r ↔ UnitaryTraceComparison.IsFiniteDimLocalComponent σ w r := Iff.rfl
-theorem off_iff (μ : Measure (UnitaryTraceComparison.AdelicAlgebraUnits A)) (D : Set (UnitaryTraceComparison.AdelicAlgebraUnits A)) (σ : Submodule ℂ (UnitaryTraceComparison.AdelicAlgebraUnits A → ℂ)) (Pi : AutomorphicRepresentationsGL.Cusp E (Fin n)) :
-    Off (A := Arch.of A) μ D σ Pi ↔ (∀ (w : Pl E) (ψ : Spl B n w), ∃ ρ, UnitaryTraceComparison.IsLocalComponentSplitPlace σ ψ ρ ∧ Pi.IsLoc w ρ) ∧
-      ∃ X, UnitaryTraceComparison.IsArchimedeanComponent μ D σ X ∧ UnitaryTraceComparison.ArchGL A Pi X := Iff.rfl
-end SimpleTraceFormula.DivisionTraceFormulaBridge
 end
 end
 section

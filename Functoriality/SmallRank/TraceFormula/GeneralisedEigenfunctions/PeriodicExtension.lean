@@ -252,10 +252,6 @@ theorem per_lin (hD : IsFundamentalDomain Γ D μ) {f₁ f₂ f₃ : H → F} (c
     ∀ᵐ a ∂μ, per Γ D f₃ a = c • per Γ D f₁ a + per Γ D f₂ a := by
   filter_upwards [ae_per (F := F) hD h] with a ⟨γ, _, hp, hf⟩
   rw [hf, hf, hf, hp]
-theorem per_congr (hD : IsFundamentalDomain Γ D μ) {f f' : H → F} (h : f =ᵐ[μ.restrict D] f') :
-    per Γ D f =ᵐ[μ] per Γ D f' := by
-  filter_upwards [ae_per (F := F) hD h] with a ⟨γ, _, hp, hf⟩
-  rw [hf, hf, hp]
 theorem to_congr {g : X → H} (hg : Measurable g)
     {A : X → EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r)} {G G' : H → EuclideanSpace ℂ (Fin r)}
     (h : G =ᵐ[μ] G') : ∀ᵐ y ∂μ, TranslationIntegralOperator l g A G y = TranslationIntegralOperator l g A G' y := by

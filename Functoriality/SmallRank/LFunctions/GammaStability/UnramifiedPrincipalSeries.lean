@@ -21,7 +21,6 @@ section
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n m : ℕ} {ψ : AddChar (Fv F v) Circle} {c a : ℤ}
   {V : Type} [AddCommGroup V] [Module ℂ V] {Λ : V →ₗ[ℂ] ℂ} {ρ : Representation ℂ (GG n v) V}
 abbrev sh (ψ : AddChar (Fv F v) Circle) (a : ℤ) : AddChar (Fv F v) Circle := ψ.mulShift (unif v ^ a).val
-theorem sh_inv : sh ψ⁻¹ a = (sh ψ a)⁻¹ := AddChar.ext _ _ fun x => by simp [AddChar.inv_apply]
 theorem sh_unr (h : Cond ψ c) : Unram v (sh ψ (-c)) := by
   refine ⟨fun x hx => h.1 ((unif v ^ (-c)).val * x) ?_, ?_⟩
   · rw [norm_mul, norm_unif_zpow, neg_neg]; exact mul_le_of_le_one_right (residueCard_zpow_pos _).le hx

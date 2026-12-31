@@ -162,7 +162,6 @@ theorem exists_dual_center_nonpos (S : BlockSystem L) {s : ℂ} {A B : List S.β
   have := S.p1 _ _ _ hne
   rw [S.centre_dual_eq_neg, S.centre_dual_eq_neg, Complex.sub_re, Complex.one_re] at this
   have := hc X₀ h0; linarith
-theorem ne_of_sz (S : BlockSystem L) {A : List S.β} (h : 0 < sz S A) : A ≠ [] := by rintro rfl; simp [sz, blockLayers] at h
 theorem top_or_top_dual (S : BlockSystem L) {s₀ : ℂ} {A B : List S.β} {d : ℕ} (hA : S.IsLanglandsOrdered A) (hB : S.IsLanglandsOrdered B)
     (h1 : sz S A ≤ sz S B + d + 1) (h2 : sz S B + d ≤ sz S A + 1) :
     Top S s₀ A B d ∨ Top S (1 - s₀) (dl S A) (dl S B) d := by

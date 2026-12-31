@@ -118,10 +118,6 @@ theorem exC (I : AutomorphicTensorProduct.In) (S : SupercuspidalCorrespondenceEx
   have dn := TotallyRealModularity.exS I S T X k K h A A' (Or.inr inferInstance) (Or.inr inferInstance) uA uA' W P hP
   exact ⟨up, fun l => ⟨fun s => (dn l s).1, fun s => (dn l (up s)).2.symm⟩⟩
 
-theorem spherical_satake_of_unramified_weilCharacter (S : SupercuspidalCorrespondenceExists) {K : Fld} [NumberField K] (A : Isob K) (P : Ideal Zb) (hP : P.IsMaximal) (s : Multiset ℂ)
-    (hs : ∀ α ∈ s, ‖α‖ = 1) (e : ∀ g ∈ (pt K P hP).W, LocalLanglandsCorrespondence.wI (pt K P hP) A g = (s.map (· ^ (-WeilDeligneTheory.deg K P g))).sum) :
-    SphI A (pt K P hP).v ∧ satI A (pt K P hP).v = s := SphericalOfUnramifiedCharacter₂.sph_of_unit S (pt K P hP) A s hs e
-
 theorem tempered_at_spherical_place_of_rank_le_five (I : AutomorphicTensorProduct.In) (S : SupercuspidalCorrespondenceExists) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) {k : Fld} [NumberField k] [IsCMField k] {n : ℕ} (π : Cusp k (Fin n))
     (h0 : 0 < n) (h5 : n ≤ 5) (hu : π.Unitary) (v) (s : (π.loc v).Sph) : ∀ α ∈ sat (π.loc v), ‖α‖ = 1 := by
   obtain ⟨F₀, L, _, _, a, b, ss⟩ := SolubleTowers.Tw.adm_cm k inferInstance

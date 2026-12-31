@@ -427,10 +427,6 @@ theorem eq_one_sub_add_smul_of_idempotent {R : Type} [CommRing R] {X e : Matrix 
   calc X = X * (1 - e) + X * e := by rw [mul_sub, mul_one, sub_add_cancel]
     _ = 1 - e + ψ • e := by rw [a1, a2]
 
-theorem mat_eq_of {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) {M : Matrix (Fin a) (Fin a) A}
-    (h : ∀ j k, f (M j k) = 0) : M.map f = 0 := by
-  ext j k; exact h j k
-
 theorem mapMatrix_algebraMap_eq {A B : Type} [CommRing A] [CommRing B] [Algebra (OE E) A] [Algebra (OE E) B]
     (f : A →ₐ[OE E] B) (α : OE E) : (f : A →+* B).mapMatrix (algebraMap (OE E) (Matrix (Fin a) (Fin a) A) α) =
       algebraMap (OE E) (Matrix (Fin a) (Fin a) B) α := by

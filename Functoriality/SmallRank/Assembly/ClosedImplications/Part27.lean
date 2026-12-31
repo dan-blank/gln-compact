@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part10
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part11
@@ -7,24 +6,6 @@ import Functoriality.SmallRank.Assembly.ClosedImplications.Part15
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part16
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part26
 set_option linter.unusedSectionVars false
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace AutomorphyLifting
-open AutomorphicTensorProduct.TensorProductFromCohomology
-variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
-include s
-namespace X
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.LF.X.hodgeTate_weights_any_weight : X.HtW := X.htW
-  (X.crystallineDistinctWeightsAnyLevel_of_TDim0 RankTwoModularityLifting.LI.patchMain ((FurtherClosedImplications.LF.X.s1S hGA1 hCRe) s) X.box ((FurtherClosedImplications.LF.X.crystallineWeightBounds_holds₂ hGA1 hCRe) s) (X.tameLiftingRingDimension_of_tameGalois _root_.TameTaylorWilesSystems.tameGal) ((FurtherClosedImplications.LF.X.galX hGA1 hCRe) s)) ((FurtherClosedImplications.LF.X.lifting_any_weight_cm_field hGA1 hCRe) s)
-  ((FurtherClosedImplications.LF.X.lifting_monodromy_cm_field hGA1 hCRe) s) (FurtherClosedImplications.LF.E.upFS hGA1) bf tw E.at' ((FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galW hGA1) s) lifting_auxiliary_third_holds PolarisedDeformation.H.imUp TotallyRealFunctoriality.v4
-end X
-namespace LiftingStatements
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.LF.LiftingStatements₂.lift2S : LiftingStatements.AutomorphyLiftingWeightAndMonodromy := LiftingStatements.automorphyLiftingWeightAndMonodromy_of_liftWF_liftMF ((FurtherClosedImplications.LF.X.lifting_any_weight_cm_field hGA1 hCRe) s) ((FurtherClosedImplications.LF.X.lifting_monodromy_cm_field hGA1 hCRe) s) ((FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galW hGA1) s)
-end LiftingStatements
-end AutomorphyLifting
-end
 section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
 namespace AutomorphyLifting
@@ -41,33 +22,8 @@ include hGA1 hCRe htwistedSpectral in
 theorem _root_.FurtherClosedImplications.LF.X.liftWMain : LiftW := (FurtherClosedImplications.LF.X.lifting_any_weight hGA1 hCRe) (FurtherClosedImplications.LF.spec htwistedSpectral)
 include hGA1 hCRe htwistedSpectral in
 theorem _root_.FurtherClosedImplications.LF.X.liftMMain : LiftM := (FurtherClosedImplications.LF.X.lifting_monodromy hGA1 hCRe) (FurtherClosedImplications.LF.spec htwistedSpectral)
-include hGA1 hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.LF.X.liftWFMain : LiftWF := (FurtherClosedImplications.LF.X.lifting_any_weight_cm_field hGA1 hCRe) (FurtherClosedImplications.LF.spec htwistedSpectral)
-include hGA1 hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.LF.X.liftMFMain : LiftMF := (FurtherClosedImplications.LF.X.lifting_monodromy_cm_field hGA1 hCRe) (FurtherClosedImplications.LF.spec htwistedSpectral)
-include hGA1 hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.LF.X.htWMain : HtW := (FurtherClosedImplications.LF.X.hodgeTate_weights_any_weight hGA1 hCRe) (FurtherClosedImplications.LF.spec htwistedSpectral)
-include hGA1 htwistedSpectral in
-theorem _root_.FurtherClosedImplications.LF.X.thmBMain : SemisimpleAttachedRepresentations := (FurtherClosedImplications.LF.X.any_weight_main_theorem_of_spectral hGA1) (FurtherClosedImplications.LF.spec htwistedSpectral)
 end X
-namespace LiftingStatements
-include hGA1 hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.LF.LiftingStatements₂.lift2 : LiftingStatements.AutomorphyLiftingWeightAndMonodromy := (FurtherClosedImplications.LF.LiftingStatements₂.lift2S hGA1 hCRe) (FurtherClosedImplications.LF.spec htwistedSpectral)
-end LiftingStatements
-namespace LiftingStatements
-include hGA1 hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.LF.LiftingStatements₂.lift : LiftingStatements.Lift := (FurtherClosedImplications.LF.LiftingStatements₂.liftS hGA1 hCRe) (FurtherClosedImplications.LF.spec htwistedSpectral)
-end LiftingStatements
 end AutomorphyLifting
-end
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace Crystallinity
-include htwistedSpectral in
-theorem _root_.FurtherClosedImplications.Crystallinity₂.spec : UnitaryTraceFormula.TwistedSpectralExpansion := UnitaryTraceFormula.spec_of htwistedSpectral
-include hGA1 hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.Crystallinity₂.crW : CrW := (FurtherClosedImplications.Crystallinity₂.CrystallinityVariant.crW hGA1 hCRe) (FurtherClosedImplications.Crystallinity₂.spec htwistedSpectral)
-end Crystallinity
 end
 section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
@@ -204,10 +160,6 @@ set_option backward.isDefEq.respectTransparency false
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section
-namespace ModularityOverCMFields.RankTwoIsobaricFunctionalEquation
-open CharactersWithLocalConditions WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
-open AutomorphicTensorProduct (Isob cf satI)
-end ModularityOverCMFields.RankTwoIsobaricFunctionalEquation
 namespace ModularityOverCMFields.Zz
 open CharactersWithLocalConditions WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
 open AutomorphicTensorProduct (Isob cf satI)

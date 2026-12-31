@@ -587,7 +587,6 @@ variable {Λ : Type} [CommRing Λ]
 section
 variable {X Y : SmallScheme₂} (p : ℕ) [hp : Fact p.Prime] (hX : (p : Γ(X, ⊤)) = 0) (r : ℕ)
 abbrev absoluteFrobenius : X ⟶ X := X.frobenius p r hp.out hX
-theorem aFr_apply (x : X) : absoluteFrobenius p hX r x = x := rfl
 theorem aFr_appLE (U : X.Opens) (e : U ≤ absoluteFrobenius p hX r ⁻¹ᵁ U) (a : Γ(X, U)) :
     (absoluteFrobenius p hX r).appLE U U e a = a ^ p ^ r := by
   simp only [Scheme.Hom.appLE, CommRingCat.comp_apply]

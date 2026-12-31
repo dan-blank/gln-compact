@@ -37,34 +37,6 @@ structure ResidualRepHypotheses (N n p : ℕ) [Fact p.Prime] (L : Fld) (ρb : Re
   irr : Irr (Gal L) ρb
   pol : ∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ Jm : GL (Fin n) (kl p), ∀ g ∈ Gal L, ∀ b : ZMod p, ActsOnRootsOfUnityByPow p g b →
     ((b.val : ℕ) : kl p) ^ (N - 2) • (ρb (s * g * s⁻¹)).val = Jm.val * ((ρb g)⁻¹.val)ᵀ * Jm⁻¹.val
-def ResidualMatchingPoint : Prop := ∀ (N n u p l : ℕ) [Fact p.Prime] [Fact l.Prime] (jp : Qb →+* Ql p) (jl : Qb →+* Ql l)
-  (Jp : Jac p jp) (Jl : Jac l jl) (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld)
-  (D : Set (Ideal Zb)) (c : Qb) (ρb : Rep n (kl p)),
-  Par N n u → p ≠ l → ¬ p ∣ N → ¬ l ∣ N → p ≡ 1 [MOD N] → l ≡ 1 [MOD N] → ¬ p ≡ 1 [MOD n] → p ≠ 2 →
-  BigMonodromyGoursat Fp Fl → Fd L → K0 N n u ≤ L → (∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)) →
-  c ∈ kp L → c ≠ 0 → IsSplitPlaceSetAwayFromEll p L D → (∀ P ∈ D, (l : Zb) ∉ P) → ResidualRepHypotheses N n p L ρb → (∀ P ∈ D, Irr (loc L P) ρb) →
-  (∀ P ∈ D, ∃ e : ℕ, Nat.Coprime e n ∧ ∀ g ∈ Ine P ⊓ Gal L, ρb g ^ e = 1) → FermatFibreLocalMatch Fp L D c ρb →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → UnitAt P c ∧ loc (kp L) P ≤ Gal L ∧ ∀ g ∈ Dec P ⊓ Gal L,
-    (∃ a : kl p, (ρb g).val = a • 1) ∧ ∃ a : kl p, (red (Fp.R c 0) g).val = a • 1) →
-  ∃ (Lp : Fld) (τ : Qb) (η : G → (kl p)ˣ) (η' : G → (kl l)ˣ),
-    ResOut N L D p l c Fp.R Fl.R ρb Lp τ η η'
-def ImageBigOrPrimeToP : Prop := ∀ (p n : ℕ) [Fact p.Prime] (K : Fld) (ι : Ql p ≃+* ℂ) (R : Rep n (Ol p)) (P : Ideal Zb) (e : ℕ),
-  n.Prime → n ≠ 2 → n < p → FiniteDimensional ℚ K → IsRep (Gal K) R → TyG ι K P R e → ImageBigOrPrimeToEll K (red R)
-
-def GoursatOfBigMonodromy : Prop := ∀ (N n u p l : ℕ) [Fact p.Prime] [Fact l.Prime]
-  (jp : Qb →+* Ql p) (jl : Qb →+* Ql l) (Jp : Jac p jp) (Jl : Jac l jl) (Fp : Fam N n u p jp Jp)
-  (Fl : Fam N n u l jl Jl), Par N n u → ¬ p ≡ 1 [MOD n] →
-  (∃ (Xp : GL (Fin n) (kl p)) (Xl : GL (Fin n) (kl l)),
-    (∀ g, ScalesParameterByRootOfUnity N n u g → ∃ c : (kl p)ˣ, M.HasFrobeniusFixedEntries p (c • (Xp * Fp.rhob g * Xp⁻¹))) ∧
-    (∀ g, ScalesParameterByRootOfUnity N n u g → ∃ c : (kl l)ˣ, M.HasFrobeniusFixedEntries l (c • (Xl * Fl.rhob g * Xl⁻¹))) ∧
-    (∀ h : GL (Fin n) (kl l), M.HasFrobeniusFixedEntries l h → h.val.det = 1 → ∃ g, Geo g ∧ Fl.rhob g = Xl⁻¹ * h * Xl) ∧
-    ∀ h : GL (Fin n) (kl p), M.HasFrobeniusFixedEntries p h → ∃ g, Geo g ∧ (∃ c : (kl p)ˣ, Xp * Fp.rhob g * Xp⁻¹ = c • h) ∧
-      ∃ c' : (kl l)ˣ, Fl.rhob g = c' • 1) → BigMonodromyGoursat Fp Fl
-def LocalRepsDifferByTwist : Prop := ∀ (p n : ℕ) [Fact p.Prime] (k : Fld) (P : Ideal Zb) (ρ₁ ρ₂ : Rep n (kl p)),
-  FiniteDimensional ℚ k → P.IsMaximal → (p : Zb) ∉ P → IsHom (loc k P) ρ₁ → IsHom (loc k P) ρ₂ →
-  Sm (loc k P) ρ₁ → Sm (loc k P) ρ₂ → Irr (loc k P) ρ₁ → Iso (Ine P ⊓ Gal k) ρ₁ ρ₂ →
-  ∃ (μ : G → (kl p)ˣ) (Y : GL (Fin n) (kl p)), IsHom (loc k P) μ ∧ (∀ g ∈ Ine P ⊓ Gal k, μ g = 1) ∧
-    ∀ g ∈ loc k P, (ρ₂ g).val = Y.val * ((μ g : kl p) • (ρ₁ g).val) * Y⁻¹.val
 end DworkFamily
 end
 end
@@ -238,15 +210,6 @@ end DworkFamily.C.InnerActionGeometricSubgroup
 namespace DworkFamily
 open DworkFamily.C.InnerActionGeometricSubgroup
 
-lemma C.InnerActionGeometricSubgroup.geo_inG0 {N n u : ℕ} (hP : Par N n u) (g : GK) (hg : Geo g) : ScalesParameterByRootOfUnity N n u g := by
-  refine ⟨1, 1, 1, hg.1, ⟨0, hP.np.pos, by simp⟩, ?_, one_pow _, ?_⟩
-  · intro z _
-    have : (1 : ZMod N).val = 1 := ZMod.val_one'' (by have := hP.three; omega)
-    rw [this, pow_one]
-    rfl
-  · rw [hg.2]
-    simp [kc]
-
 lemma C.InnerActionGeometricSubgroup.geo_mul {g h : GK} (hg : Geo g) (hh : Geo h) : Geo (g * h) := by
   refine ⟨fun x => ?_, ?_⟩
   · show g (h (kc x)) = _
@@ -263,84 +226,7 @@ lemma C.InnerActionGeometricSubgroup.geo_inv {g : GK} (hg : Geo g) : Geo g⁻¹ 
   · show g.symm tt = tt
     rw [RingEquiv.symm_apply_eq, hg.2]
 
-theorem goursat_of_big_monodromy : DworkFamily.GoursatOfBigMonodromy := by
-  intro N n u p l _ _ jp jl Jp Jl Fp Fl hP _ hBig
-  obtain ⟨Xp, Xl, h1, -, h3, h4⟩ := hBig
-  have hfix : ∀ g, ScalesParameterByRootOfUnity N n u g → ∃ μ : (kl p)ˣ,
-      C.Fix p ((μ : kl p) • ((Xp⁻¹)⁻¹.val * (Fp.rhob g).val * (Xp⁻¹).val)) := by
-    intro g hg
-    obtain ⟨c, hc⟩ := h1 g hg
-    refine ⟨c, ?_⟩
-    rw [inv_inv]
-    exact fun i j => hc i j
-  have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  have hl0 : l ≠ 0 := (Fact.out : l.Prime).ne_zero
-  refine ⟨⟨Xp⁻¹, hfix⟩, ⟨Xp⁻¹, hfix, ?_⟩, ?_, ?_, ?_, ?_, ?_⟩
-  · intro A hA _
-    obtain ⟨g, hg, ⟨c, hc⟩, -⟩ := h4 A (fun i j => hA i j)
-    refine ⟨g, hg, ?_⟩
-    have := innerAut_eq_of_eq_units_smul (Fp.rhob g) (Xp⁻¹ * A * (Xp⁻¹)⁻¹) c (by
-      rw [inv_inv]; exact conj_smul Xp _ A c hc)
-    exact this
-  · intro g₁ g₂ hg₁ hg₂
-    have hw : Geo (g₁ * g₂⁻¹) := C.InnerActionGeometricSubgroup.geo_mul hg₁ (C.InnerActionGeometricSubgroup.geo_inv hg₂)
-    have i₂ := C.InnerActionGeometricSubgroup.geo_inG0 hP g₂ hg₂
-    have iw := C.InnerActionGeometricSubgroup.geo_inG0 hP _ hw
-    obtain ⟨c, hc⟩ := h1 _ iw
-    obtain ⟨g', hg', ⟨c₂, hc₂⟩, c', hc'⟩ := h4 _ hc
-    have i' := C.InnerActionGeometricSubgroup.geo_inG0 hP g' hg'
-    refine ⟨g' * g₂, C.InnerActionGeometricSubgroup.geo_mul hg' hg₂, ?_, ?_⟩
-    · have e1 : Fp.rhob g₁ = Fp.rhob (g₁ * g₂⁻¹) * Fp.rhob g₂ := by
-        rw [← Fp.mul _ _ iw i₂, inv_mul_cancel_right]
-      have e2 := conj_smul Xp _ _ c₂ hc₂
-      have e3 : (Xp⁻¹ * (c • (Xp * Fp.rhob (g₁ * g₂⁻¹) * Xp⁻¹)) * Xp).val =
-          (c : kl p) • (Fp.rhob (g₁ * g₂⁻¹)).val := by
-        rw [Units.val_mul, Units.val_mul, val_smul, Units.val_mul, Units.val_mul, Matrix.mul_smul,
-          Matrix.smul_mul]
-        congr 1
-        have hx : (Xp⁻¹).val * Xp.val = 1 := by rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-        calc (Xp⁻¹).val * (Xp.val * (Fp.rhob (g₁ * g₂⁻¹)).val * (Xp⁻¹).val) * Xp.val
-            = ((Xp⁻¹).val * Xp.val) * (Fp.rhob (g₁ * g₂⁻¹)).val * ((Xp⁻¹).val * Xp.val) := by
-              simp only [mul_assoc]
-          _ = _ := by rw [hx, one_mul, mul_one]
-      apply innerAut_eq_of_eq_units_smul _ _ (c₂ * c)
-      rw [Fp.mul _ _ i' i₂, e1, Units.val_mul, Units.val_mul, e2, e3, smul_smul, Matrix.smul_mul,
-        Units.val_mul]
-    · apply innerAut_eq_of_eq_units_smul _ _ c'
-      rw [Fl.mul _ _ (C.InnerActionGeometricSubgroup.geo_inG0 hP g' hg') (C.InnerActionGeometricSubgroup.geo_inG0 hP g₂ hg₂), hc', Units.val_mul,
-        val_smul, Units.val_one, Matrix.smul_mul, one_mul]
-  · intro Z hZ
-    refine C.InnerActionGeometricSubgroup.scal_of p hp0 Xp Z fun h hr _ => ?_
-    obtain ⟨g, hg, ⟨c, hc⟩, -⟩ := h4 h hr
-    exact ⟨c, Fp.rhob g, hc, hZ g hg⟩
-  · intro Z hZ
-    refine C.InnerActionGeometricSubgroup.scal_of l hl0 Xl Z fun h hr hd => ?_
-    obtain ⟨g, hg, hh⟩ := h3 h hr hd
-    refine ⟨1, Fl.rhob g, ?_, hZ g hg⟩
-    rw [hh, one_smul]
-    group
-  · intro V hV
-    refine irr_of hP.np.two_le p hp0 Xp V fun h hr _ => ?_
-    obtain ⟨g, hg, ⟨c, hc⟩, -⟩ := h4 h hr
-    exact ⟨c, Fp.rhob g, hc, hV g hg⟩
-  · intro V hV
-    refine irr_of hP.np.two_le l hl0 Xl V fun h hr hd => ?_
-    obtain ⟨g, hg, hh⟩ := h3 h hr hd
-    refine ⟨1, Fl.rhob g, ?_, hV g hg⟩
-    rw [hh, one_smul]
-    group
-
 end DworkFamily
 
 end
-end
-section
-
-namespace DworkFamily
-theorem im0 : DworkFamily.ImageBigOrPrimeToP := by
-  intro p n _ K ι R P e hn n2 np fd hr hTy
-  rcases PolarisedDeformation.ha2.bigImage_or_monomial fd hr hn n2 hTy with B | ⟨Y, hY⟩
-  · exact .inl (PolarisedDeformation.ha2.big_down hr hn n2 hTy B)
-  · exact .inr (PolarisedDeformation.ha.finite_prime_to_ell_image_of_monomial fd hr np hY)
-end DworkFamily
 end

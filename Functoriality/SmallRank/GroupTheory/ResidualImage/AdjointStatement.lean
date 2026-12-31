@@ -104,10 +104,6 @@ def AdequacyOfSpecialLinearOrUnitary : Prop :=
     ¬ ℓ ∣ (G.map (MulAut.conj P).toMonoidHom).relIndex H →
     Adequate H ∧ SemisimpleSpan H
 
-def SpanSuffices : Prop :=
-  ∀ (m : ℕ) (k : Type) [Field k] (H : Subgroup (GL (Fin m) k)),
-    (∀ σ ∈ H, (charpoly (σ : Mat m k)).Splits) → SemisimpleSpan H → TraceCond H
-
 def RootCongruenceForcesZero : Prop :=
   ∀ (m q p : ℕ) (su : Bool) (a b c d : Fin m) (x : Fin m → ℤ) (n : ℤ), 3 ≤ m → 23 ≤ q →
     1 ≤ p → 2 * p ≤ q → a ≠ b →
@@ -119,40 +115,5 @@ def FiniteTorusCharacters : Prop :=
   ∀ (su : Bool) (n : Fin m → ℤ),
     (∀ t ∈ H0 su m (iterateFrobenius k ℓ f), IsDiagonalElement t → ∏ i, (t : Mat m k) i i ^ n i = 1) ↔
     ∃ (x : Fin m → ℤ) (c : ℤ), n = ((ℓ ^ f : ℕ) : ℤ) • weightInvolution su x - x + (fun _ => c)
-
-def UnipotentIndexCoprime : Prop :=
-  ∀ (ℓ f m : ℕ) [Fact ℓ.Prime] (k : Type) [Field k] [CharP k ℓ], Setting ℓ f m k →
-  ∀ (su : Bool) (U : Subgroup (GL (Fin m) k)),
-    (∀ g, g ∈ U ↔ g ∈ H0 su m (iterateFrobenius k ℓ f) ∧ IsUpperUnitriangularElement g) →
-    Finite (H0 su m (iterateFrobenius k ℓ f)) ∧ ¬ ℓ ∣ U.relIndex (H0 su m (iterateFrobenius k ℓ f))
-
-def FrattiniUnipotentHomFactorsSuperdiagonal : Prop :=
-  ∀ (ℓ f m : ℕ) [Fact ℓ.Prime] (k : Type) [Field k] [CharP k ℓ], Setting ℓ f m k →
-  ∀ (su : Bool) (U : Subgroup (GL (Fin m) k)),
-    (∀ g, g ∈ U ↔ g ∈ H0 su m (iterateFrobenius k ℓ f) ∧ IsUpperUnitriangularElement g) →
-  ∀ ψ : U → k, (∀ u v, ψ (u * v) = ψ u + ψ v) →
-  ∀ u : U, (∀ i j : Fin m, (j : ℕ) = i + 1 → (u.1 : Mat m k) i j = 0) → ψ u = 0
-
-def TorusEquivariantUnipotentHom : Prop :=
-  ∀ (ℓ f m : ℕ) [Fact ℓ.Prime] (k : Type) [Field k] [CharP k ℓ], Setting ℓ f m k →
-  ∀ (su : Bool) (U : Subgroup (GL (Fin m) k)),
-    (∀ g, g ∈ U ↔ g ∈ H0 su m (iterateFrobenius k ℓ f) ∧ IsUpperUnitriangularElement g) →
-  ∀ (c d : Fin m) (ψ : U → k), (∀ u v, ψ (u * v) = ψ u + ψ v) →
-    (∀ t ∈ H0 su m (iterateFrobenius k ℓ f), IsDiagonalElement t → ∀ u v : U, v.1 = t * u.1 * t⁻¹ →
-      ψ v = (t : Mat m k) c c / (t : Mat m k) d d * ψ u) →
-    ∃ lam : k, ∀ u : U, ψ u = if (d : ℕ) = c + 1 then lam * (u.1 : Mat m k) c d else 0
-
-def InvariantCocycleDimBound : Prop :=
-  ∀ (ℓ f m : ℕ) [Fact ℓ.Prime] (k : Type) [Field k] [CharP k ℓ], Setting ℓ f m k →
-  ∀ (su : Bool) (U : Subgroup (GL (Fin m) k)),
-    (∀ g, g ∈ U ↔ g ∈ H0 su m (iterateFrobenius k ℓ f) ∧ IsUpperUnitriangularElement g) →
-  ∀ Z : Submodule k (U → Mat m k ⧸ scalars m k),
-    (∀ c, c ∈ Z ↔ (∀ u v, c (u * v) = adModScalars U u (c v) + c u) ∧
-      ∀ t : H0 su m (iterateFrobenius k ℓ f), IsDiagonalElement t.1 → ∀ u v : U, v.1 = t.1 * u.1 * t.1⁻¹ →
-        c v = adModScalars _ t (c u)) →
-    Module.rank k Z ≤ (m - 1 : ℕ)
-
-theorem setting_nonempty : Setting 2 5 4 (GaloisField 2 (2 * 5)) ∧ Setting 3 3 3 (GaloisField 3 (2 * 3)) :=
-  ⟨⟨by norm_num, by norm_num, ⟨RingHom.id _⟩⟩, ⟨by norm_num, by norm_num, ⟨RingHom.id _⟩⟩⟩
 
 end ResidualImage

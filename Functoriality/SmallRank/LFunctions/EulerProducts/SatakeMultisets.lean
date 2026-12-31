@@ -203,24 +203,6 @@ theorem lt_sum (hq : ∀ v, 2 ≤ q v) (hs : ∀ σ : ℝ, 1 < σ → Summable f
     (hα : ∀ v i, ‖α v i‖ ≤ q v ^ C) (hβ : ∀ v j, ‖β v j‖ ≤ q v ^ C) {s : ℂ} (h : 2 * C + 1 < s.re) :
     Summable (lt q α β s) :=
   Summable.of_norm_bounded (summable_maj hq hs (by linarith)) (lt_le (fun v => by linarith [hq v]) hα hβ s)
-theorem maj_antitone (hq : ∀ v, 1 ≤ q v) {a b : ℝ} (h : a ≤ b) (x : P × ℕ) : maj q n m b x ≤ maj q n m a x := by
-  unfold maj
-  have q0 : 0 < q x.1 := zero_lt_one.trans_le (hq x.1)
-  have : q x.1 ^ (-b) ≤ q x.1 ^ (-a) := Real.rpow_le_rpow_of_exponent_le (hq x.1) (by linarith)
-  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Real.rpow_pos_of_pos q0 _).le this _) (by positivity)
-theorem lt_diff (hq : ∀ v, 2 ≤ q v) (hs : ∀ σ : ℝ, 1 < σ → Summable fun v => q v ^ (-σ)) {C : ℝ}
-    (hα : ∀ v i, ‖α v i‖ ≤ q v ^ C) (hβ : ∀ v j, ‖β v j‖ ≤ q v ^ C) :
-    DifferentiableOn ℂ (fun s => ∑' x, lt q α β s x) {s | 2 * C + 1 < s.re} := fun s0 hs0 => by
-  obtain ⟨σ, h1, h2⟩ := exists_between (show 2 * C + 1 < s0.re from hs0)
-  have q1 : ∀ v, 1 ≤ q v := fun v => by linarith [hq v]
-  have o : IsOpen {s : ℂ | σ < s.re} := isOpen_lt continuous_const continuous_re
-  have := differentiableOn_tsum_of_summable_norm (summable_maj hq hs (a := σ - 2 * C) (by linarith))
-    (F := fun x s => lt q α β s x) (fun x => Differentiable.differentiableOn (by
-      unfold lt
-      have : (q x.1 : ℂ) ≠ 0 := by exact_mod_cast (zero_lt_two.trans_le (hq x.1)).ne'
-      exact ((((differentiable_id.const_mul _).neg.const_cpow (.inl this)).const_mul _).div_const _)))
-    o fun x w hw => (lt_le q1 hα hβ w x).trans (maj_antitone q1 (by have : σ < w.re := hw; linarith) x)
-  exact (this.differentiableAt (o.mem_nhds h2)).differentiableWithinAt
 end RankinSelbergTheory.HeckeEigenvalueBound
 end
 end

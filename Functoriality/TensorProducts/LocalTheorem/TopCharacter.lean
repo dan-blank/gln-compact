@@ -26,7 +26,6 @@ theorem differentiable_normalisingProduct (L : LF C) (M M' : Multiset (PP C)) : 
     have : L.aa (p ::ₘ M) M' = fun s => (M'.map fun q => L.iL (p.1 + q.1) (s + p.2 + q.2)).prod * L.aa M M' s :=
       funext fun s => by simp [LF.aa]
     rw [this]; exact (h1 p M').mul ih
-theorem differentiable_dualNormalisingProduct (L : LF C) (M M' : Multiset (PP C)) : Differentiable ℂ (L.bb M M') := (differentiable_normalisingProduct L _ _).comp (by fun_prop)
 theorem ex_bd (M : Multiset (PP C)) : ∃ α : ℝ, 0 ≤ α ∧ ∀ p ∈ M, |p.2.re| ≤ α :=
   ⟨(M.map fun p => |p.2.re|).sum, Multiset.sum_nonneg fun x hx => by
     obtain ⟨p, -, rfl⟩ := Multiset.mem_map.1 hx; exact abs_nonneg _,
@@ -49,7 +48,6 @@ theorem ord_fin {f : ℂ → ℂ} (hf : Differentiable ℂ f) {z : ℂ} (hz : f 
   exact ⟨_, (Nat.cast_analyticOrderNatAt this).symm⟩
 theorem exists_analyticOrderAt_aa_eq_nat (L : LF C) (M M' : Multiset (PP C)) (s₀ : ℂ) : ∃ p : ℕ, analyticOrderAt (L.aa M M') s₀ = p :=
   (exists_normalisingProduct_ne_zero L M M').elim fun z hz => ord_fin (differentiable_normalisingProduct L M M') hz s₀
-def LocallyUniformExponentialType (a : Y → ℂ → ℂ) : Prop := ∀ S : Set Y, IsCompact S → ∀ R : ℝ, ∃ C : ℝ, ∀ y ∈ S, ∀ s : ℂ, |s.re| ≤ R → ‖a y s‖ ≤ C * Real.exp (C * |s.im|)
 theorem IsExponentialTypeFamily.mul {a b : Y → ℂ → ℂ} (ha : IsExponentialTypeFamily a) (hb : IsExponentialTypeFamily b) : IsExponentialTypeFamily fun y s => a y s * b y s :=
   ⟨ha.cont.mul hb.cont, fun y => (ha.ent y).mul (hb.ent y), fun S hS R => by
     obtain ⟨A, hA⟩ := ha.gr S hS R

@@ -1,4 +1,12 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part01
+import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.Main
+import Functoriality.SmallRank.LFunctions.DedekindConjecture.Main
+import Functoriality.SmallRank.Assembly.SolubleTransfers.EulerFactorInduction
+import Functoriality.SmallRank.Assembly.SolubleTransfers.SerreConjecture
+import Functoriality.SmallRank.Assembly.Ramanujan.Main
+import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.Main
+import Functoriality.SmallRank.Assembly.SatoTate.OnePlace
+import Functoriality.SmallRank.Curves.DiagonalCurves.Main
+import Functoriality.SmallRank.Assembly.MainTheorems.ConditionalDeclarations
 section
 section
 open Filter NumberField
@@ -218,8 +226,6 @@ theorem _root_.ClosedImplications.FirstModularityImplications.ofModT (hG : _root
   ⟨((ClosedImplications.FirstModularityImplications.modE hG) F W m).1, hw2 gm F W ((ClosedImplications.FirstModularityImplications.modE hG) F W m).2.2 (hw1 RankinSelbergTheory.Main.part F W m),
     stOf (ClosedImplications.AutomorphicImplications.satoTate2 hG) CyclicBaseChange.primeIdealThm RamanujanSelberg.up dn gm weightTwoIffInfinitesimalCharacter_holds quad F W m⟩
 theorem _root_.ClosedImplications.FirstModularityImplications.final (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (c : Core) : Main := (ClosedImplications.FirstModularityImplications.ofModT hG) ((ClosedImplications.FirstModularityImplications.modT hG) c.setup c.lift)
-theorem _root_.ClosedImplications.FirstModularityImplications.finalB (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (c : Core) : TotallyRealEllipticStatement.Main :=
-  textbookModularityOfMain_holds ((ClosedImplications.FirstModularityImplications.final hG) c) fun F _ _ _ W _ => ((ClosedImplications.FirstModularityImplications.modE hG) F W ((ClosedImplications.FirstModularityImplications.modT hG) c.setup c.lift F W)).2.1 (hol (ModusPonensForm.ConditionalTransfers.mainCoh hG))
 end TotallyRealModularity
 end
 section
@@ -227,7 +233,6 @@ namespace TotallyRealModularity
 theorem _root_.ClosedImplications.FirstModularityImplications.setup (hC : _root_.UnitarySimilitudeShimura.HasCoh) : Setup := EllipticTateModule.setup_coh hC
 theorem _root_.ClosedImplications.FirstModularityImplications.exS' (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : ExS := exS (ClosedImplications.AutomorphicImplications.T.op hG).core.gl (ClosedImplications.AutomorphicImplications.T.op hG).op4.op3.supercuspidalCorrespondenceExists_holds (ClosedImplications.AutomorphicImplications.T.op hG).op4.op3.recT (ClosedImplications.AutomorphicImplications.T.op hG).op4.op3.X2'
 theorem _root_.ClosedImplications.FirstModularityImplications.main_of (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (L : Lift2) : Main := (ClosedImplications.FirstModularityImplications.final hG) ⟨(ClosedImplications.FirstModularityImplications.setup hC), L⟩
-theorem _root_.ClosedImplications.FirstModularityImplications.totallyRealElliptic_main_of_lifting (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (L : Lift2) : TotallyRealEllipticStatement.Main := (ClosedImplications.FirstModularityImplications.finalB hG) ⟨(ClosedImplications.FirstModularityImplications.setup hC), L⟩
 theorem _root_.ClosedImplications.FirstModularityImplications.satoTateCM_lift (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (L : Lift2) : SatoTateNonCMTotallyReal :=
   satoTateCM_of ((ClosedImplications.FirstModularityImplications.modT hG) (ClosedImplications.FirstModularityImplications.setup hC) L) (stOf (ClosedImplications.AutomorphicImplications.satoTate2 hG) CyclicBaseChange.primeIdealThm RamanujanSelberg.up dn gm weightTwoIffInfinitesimalCharacter_holds quad)
 theorem _root_.ClosedImplications.FirstModularityImplications.realJInvariant_of_lifting (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (L : Lift2) : RealJModularityAwayFrom0And1728 := realJOf RamanujanSelberg.tr RamanujanSelberg.mod RamanujanSelberg.up gm goodModelTransport_holds
@@ -241,11 +246,6 @@ open NumberField Filter
 open scoped Classical
 noncomputable section
 namespace QuaternionJacquetLanglands
-namespace WeakBaseChangeTransfer
-open CharactersWithLocalConditions (Fld)
-open AutomorphicRepresentationsGL (Cusp UC)
-variable {F K : Fld} [NumberField F] [NumberField K]
-end WeakBaseChangeTransfer
 open CharactersWithLocalConditions (Fld)
 open AutomorphicRepresentationsGL (Cusp UC)
 theorem _root_.ClosedImplications.TotallyRealBaseChange.baseChange_totallyReal_of_inputs (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (gl : BaseChangeAndInduction.Glob) (H : LocalLanglandsCorrespondence.CharacterInduction.Hy) (T : LocalLanglandsCorrespondence.ReciprocityTransport) (tb : CyclicBaseChange.ExactCuspidalBaseChange) : WeightTwoTotallyRealBaseChangeCuspidal := by
@@ -299,7 +299,6 @@ section
 namespace QuaternionJacquetLanglands
 theorem _root_.ClosedImplications.TotallyRealBaseChange.gj (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : QuaternionToGL2Transfer := Z.gjG (ModusPonensForm.ConditionalTransfers.mainCoh hG)
 theorem _root_.ClosedImplications.TotallyRealBaseChange.ji (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : GL2ToQuaternionTransfer := Z.jiG (ModusPonensForm.ConditionalTransfers.mainCoh hG)
-theorem _root_.ClosedImplications.TotallyRealBaseChange.main (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : M.JacquetLanglandsWeightTwo := Z.jlG (ModusPonensForm.ConditionalTransfers.mainCoh hG)
 end QuaternionJacquetLanglands
 end
 section
@@ -309,47 +308,9 @@ theorem _root_.ClosedImplications.FirstModularityImplications.lift2_of_count (hG
 end TotallyRealModularity
 end
 section
-open NumberField IsDedekindDomain Matrix Complex
-open NumberField.InfinitePlace.Completion
-open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace HilbertGaloisRepresentation.RealPlaceParameter
-open GT AutomorphicRepresentationsGL
-open AutomorphicRepresentationsGL.CM (exp_D std_le)
-end HilbertGaloisRepresentation.RealPlaceParameter
-namespace HilbertGaloisRepresentation
-open GT
-open AutomorphicRepresentationsGL hiding IsCusp
-open SymplecticTransfer (rt)
-open AutomorphicComparison (Rp GLv)
-open AdelicSymplecticBasics (Pl Fv)
-namespace WeightTwoLocalParameters
-variable {K : Type} [Field K] [NumberField K]
-end WeightTwoLocalParameters
-theorem _root_.ClosedImplications.AuxiliaryAscent.brA (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : WeightTwoConstituentExists := by
-  intro F _ _ _ φ hφ hw
-  obtain ⟨e, he⟩ := isoA F
-  have hcb : IsAdelicCuspFormGLTwo (RealPlaceSelbergFunctional.pb e φ) := isoC isoB F e φ he hφ
-  obtain ⟨π, B, hU, hS, ψ, hψ, h0⟩ := RealPlaceSelbergFunctional.setup spec1 spec2 _ hcb
-  have ht : AllRankTwoTempered F := (ModusPonensForm.ConditionalTransfers.allRankTwoTempered_holds hG) (Or.inl inferInstance)
-  exact ⟨π, ⟨hU, fun w => WeightTwoLocalParameters.real φ e he π B hS ⟨ψ, hψ, h0⟩ ht hU w (hw w.1 w.2)⟩,
-    fun v ϖ a s hv hk hT hs => WeightTwoLocalParameters.fin φ e he π B hS ⟨ψ, hψ, h0⟩ v ϖ a s hv hk hT hs⟩
-end HilbertGaloisRepresentation
-end
-end
-section
-namespace HilbertGaloisRepresentation
-theorem _root_.ClosedImplications.AuxiliaryAscent.main_from (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (gu : A.UnitaryGaloisCompatibilityAwayFromL) (bc : QuaternionJacquetLanglands.WeightTwoTotallyRealBaseChangeCuspidal) (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) (ue : QuaternionJacquetLanglands.UnitaryCharacterExtension) (ur : QuaternionJacquetLanglands.RestrictionToUnitaryGroup) (exq : QuaternionJacquetLanglands.ExQ) : Main :=
-  main_of (galGL_of patchG (splitCMFieldFamilyExists_holds exq) (locK gu bc ji ue ur BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds)) (ClosedImplications.AuxiliaryAscent.brA hG) brT
-end HilbertGaloisRepresentation
-end
-section
 namespace TotallyRealModularity
 theorem _root_.ClosedImplications.FirstModularityImplications.lift2 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hS : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : Lift2 := (ClosedImplications.FirstModularityImplications.lift2_of_count hG) hS.1 hS.2
 theorem _root_.ClosedImplications.FirstModularityImplications.main (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (hS : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : Main := (ClosedImplications.FirstModularityImplications.main_of hG hC) (ClosedImplications.FirstModularityImplications.lift2 hG hS)
-theorem _root_.ClosedImplications.FirstModularityImplications.totallyRealEllipticStatement_of_galoisReps (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (hS : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : TotallyRealEllipticStatement.Main := (ClosedImplications.FirstModularityImplications.totallyRealElliptic_main_of_lifting hG hC) (ClosedImplications.FirstModularityImplications.lift2 hG hS)
 theorem _root_.ClosedImplications.FirstModularityImplications.satoTateCM (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (hS : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : SatoTateNonCMTotallyReal := (ClosedImplications.FirstModularityImplications.satoTateCM_lift hG hC) (ClosedImplications.FirstModularityImplications.lift2 hG hS)
 theorem _root_.ClosedImplications.FirstModularityImplications.realJInvariant_of_galoisReps (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (hS : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : RealJModularityAwayFrom0And1728 := (ClosedImplications.FirstModularityImplications.realJInvariant_of_lifting hG hC) (ClosedImplications.FirstModularityImplications.lift2 hG hS)
 theorem _root_.ClosedImplications.FirstModularityImplications.genus2 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hC : _root_.UnitarySimilitudeShimura.HasCoh) (hS : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : ReciprocalGenusTwoModularity := (ClosedImplications.FirstModularityImplications.genus2_of hG hC) (ClosedImplications.FirstModularityImplications.lift2 hG hS)
@@ -434,7 +395,6 @@ namespace DedekindConjecture
 theorem _root_.ClosedImplications.DK.spectral (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Spec := spec (van (pureTensorZetaDivisibility_of unfoldingPureTensors_holds finiteIntegralsEntireMultiple_holds (archimedeanIntegralHolomorphic_of_convergence convT) (gaugeG gauge) smoothVectorsInfinitesimalChar_holds) smoothedPureTensorsDense_holds boundedContinuation_holds smB zLim) (diagonalSpectralExpansion smB) boundedContinuation_holds smB zLim
   typ sphericalImaginaryInfinitesimalChar_holds ((ClosedImplications.DK.adL hG) deg1) deg1
 theorem _root_.ClosedImplications.DK.compare (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Cmp := cmp (ClosedImplications.DK.spectral hG) (arch (archimedeanOrbitalIntegral_of_normalConjugate archimedeanNormalConjugate_holds) archimedeanTestFunctions_holds) convolutionStatement_holds geoI geoU geoF (locP locR) localOtherBadPlaces_holds (goodPlacesPartialZeta_of_classNumberOne cN1) deg1 theta boundedContinuation_holds primePow
-theorem _root_.ClosedImplications.DK.dedekind (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Dedekind := dedekind_of (ClosedImplications.DK.compare hG) dedekindZetaContinuationExists_holds entireQuotientOfZetaDivisible_holds zReal deg1
 end DedekindConjecture
 end
 section
@@ -557,9 +517,6 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
-namespace CasselmanCriterion
-open TotallyRealFunctoriality (ofUnitaryCusp)
-end CasselmanCriterion
 theorem _root_.ClosedImplications.AutomorphicImplications.jacT (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : JacquetCasselmanTemperednessCriterion := fun k _ π v h => by
   have t := (ClosedImplications.LowRankResults.StrongMultiplicityOne₄.jac hG) k π v (CasselmanCriterion.jb (LocalHarmonicAnalysis.locAll.1 k _ π.1.2 v).1.1 h)
   exact ⟨t, CasselmanCriterion.half t⟩
@@ -1398,68 +1355,5 @@ theorem _root_.ClosedImplications.AuxiliaryAutomorphy.C.eT (hG : _root_.UnitaryS
 end C
 theorem _root_.ClosedImplications.AuxiliaryAutomorphy.main (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : NonSolubleDescentTheorem := fun F L _ _ _ _ _ _ h => ⟨(ClosedImplications.AuxiliaryAutomorphy.C.eD hG) F L h, (ClosedImplications.AuxiliaryAutomorphy.C.eT hG) F L h, (ClosedImplications.AuxiliaryAutomorphy.C.eF hG) F L h⟩
 end NonSolubleDescent
-end
-section
-open NumberField
-namespace SchurFunctorLifts
-open ConjugateFormsLocal OrthogonalityOfMeans SummableNiceFamilies
-theorem _root_.ClosedImplications.SL.fi (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AllR AnalyticInputsForForms := fun F _ _ _ => by
-  obtain ⟨k, _, -, ⟨σ⟩⟩ := CyclicBaseChange.modQ (ModusPonensForm.ConditionalMainTheorem.main hG) F (Or.inl inferInstance)
-  refine ⟨fun f v a h => jb RamanujanSelberg.dnF RamanujanSelberg.tr AutomorphicTensorProduct.TensorProductFromCohomology.exponent_finite_place_holds CyclicBaseChange.A.plK' σ f v a h,
-    fun f => exists_form_satake_conj RamanujanSelberg.dnF RamanujanSelberg.tr AutomorphicTensorProduct.TensorProductFromCohomology.exponent_finite_place_holds CyclicBaseChange.A.plK' RamanujanSelberg.up CyclicBaseChange.A.dual_cusp_form_properties σ f,
-    oneF RamanujanSelberg.tr CyclicBaseChange.A.plK' RamanujanSelberg.up CyclicBaseChange.A.dual_cusp_form_properties σ, fun S => ?_⟩
-  obtain ⟨h1, h2⟩ := one RamanujanSelberg.tr CyclicBaseChange.A.plK' CyclicBaseChange.A.meanB σ S
-  exact ⟨h1, h2, fun f a ha s hs => summable_norm_trace_sq_mul_rpow RamanujanSelberg.dnF RankinSelbergTheory.Main.js RamanujanSelberg.satakeLocalComponentProperties_holds S f a ha s hs,
-    fun f g a c ha hc ua uc => orth RamanujanSelberg.dnF RamanujanSelberg.tr CyclicBaseChange.A.plK' CyclicBaseChange.A.ip' CyclicBaseChange.A.meanB σ S f g a c ha hc ua uc,
-    fun f a ha ua hn c hc => nice ((ClosedImplications.AutomorphicImplications.sysEx hG) F (Or.inl inferInstance)) S f a ha ua hn c hc⟩
-end SchurFunctorLifts
-end
-section
-namespace SchurFunctorLifts
-theorem _root_.ClosedImplications.SL.th1a (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TemperednessOfSatakeRelations := temperednessImplication_holds (ModusPonensForm.ConditionalMainTheorem.main hG) (ClosedImplications.SL.fi hG) CyclicBaseChange.A.meanB xsAll equidistributionAllRanks_holds ta
-theorem _root_.ClosedImplications.SL.th1_of (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (h1 : GaloisDataExist) (h2 : MeasureDeterminesStructure) (h3 : GaloisDataChamberImplication) (h4 : SchurBlockClassification) (h5 : N9) : TemperedSatoTateOfGeneric ∧ Dichotomy :=
-  end3 (ClosedImplications.SL.fi hG) CyclicBaseChange.pnt CyclicBaseChange.plN CyclicBaseChange.placeCountRealVersusNatural_holds ult h5 gT gT2 sanWeyl wD wE (ClosedImplications.SL.th1a hG)
-    (end2 (ModusPonensForm.ConditionalMainTheorem.main hG) (ClosedImplications.SL.fi hG) CyclicBaseChange.A.meanB xsAll equidistributionAllRanks_holds ring ult a3 mu h1 h2 h3 h4)
-end SchurFunctorLifts
-end
-section
-namespace SchurFunctorLifts
-theorem _root_.ClosedImplications.SL.th3_of (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (h1 : GaloisDataExist) (h2 : MeasureDeterminesStructure) (h3 : GaloisDataChamberImplication) (h4 : SchurBlockClassification) (h5 : N9) : JointSatoTate :=
-  have a : Th1all := st1 (ModusPonensForm.ConditionalMainTheorem.main hG) (ClosedImplications.SL.fi hG) xsAll CyclicBaseChange.plN CyclicBaseChange.pnt CyclicBaseChange.placeCountRealVersusNatural_holds ((ClosedImplications.SL.th1_of hG) h1 h2 h3 h4 h5).1
-  endM3 (ModusPonensForm.ConditionalMainTheorem.main hG) (ClosedImplications.SL.fi hG) CyclicBaseChange.A.meanB xsAll equidistributionAllRanks_holds mu CyclicBaseChange.pnt CyclicBaseChange.plN CyclicBaseChange.placeCountRealVersusNatural_holds gT gT2 sanWeyl wD wE (eigenvalue_perm_invariance gT) wEM a
-    (endM2 (ModusPonensForm.ConditionalMainTheorem.main hG) (ClosedImplications.SL.fi hG) CyclicBaseChange.A.meanB xsAll equidistributionAllRanks_holds mu ringM a3M muM h1 h2 h3 h4 gT gT2 blocks_and_character_products a)
-end SchurFunctorLifts
-end
-section
-namespace SchurFunctorLifts
-theorem _root_.ClosedImplications.SL.theorem1 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TemperedSatoTateOfGeneric := ((ClosedImplications.SL.th1_of hG) ga' me uc cl n9).1
-theorem _root_.ClosedImplications.SL.theorem3 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : JointSatoTate := (ClosedImplications.SL.th3_of hG) ga' me uc cl n9
-end SchurFunctorLifts
-end
-section
-open NumberField
-namespace SchurFunctorLifts
-open DualAndTrivialForms
-theorem _root_.ClosedImplications.SL.fi2 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AllR InfinitesimalCharacterProperties := fun F _ _ _ τ => by
-  obtain ⟨k, _, -, ⟨σ⟩⟩ := CyclicBaseChange.modQ (ModusPonensForm.ConditionalMainTheorem.main hG) F (Or.inl inferInstance)
-  exact ⟨fun S f f' a l l' ha hc hl hl' => same RamanujanSelberg.dnF RamanujanSelberg.tr CyclicBaseChange.A.plK' σ τ S f f' _ l l' ha hc hl hl',
-    fun f l hl => dual RamanujanSelberg.dnF RamanujanSelberg.tr AutomorphicTensorProduct.TensorProductFromCohomology.exponent_finite_place_holds CyclicBaseChange.A.plK' RamanujanSelberg.up CyclicBaseChange.A.dual_cusp_form_properties σ τ f l hl,
-    one RamanujanSelberg.tr CyclicBaseChange.A.plK' RamanujanSelberg.up CyclicBaseChange.A.dual_cusp_form_properties σ τ⟩
-end SchurFunctorLifts
-end
-section
-open NumberField
-namespace SchurFunctorLifts
-open RamanujanSelberg
-theorem _root_.ClosedImplications.SL.theorem2Fin (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : OnePlaceCriterionFinite :=
-  endF (ModusPonensForm.ConditionalMainTheorem.main hG) (ClosedImplications.SL.fi hG) CyclicBaseChange.A.meanB xsAll equidistributionAllRanks_holds core2 stQ CyclicBaseChange.pnt CyclicBaseChange.plN CyclicBaseChange.placeCountRealVersusNatural_holds ult n9 gT gT2 sanWeyl wD wE
-theorem _root_.ClosedImplications.SL.theorem2Real (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : OnePlaceCriterionReal :=
-  endR (ModusPonensForm.ConditionalMainTheorem.main hG) (ClosedImplications.SL.fi hG) (ClosedImplications.SL.fi2 hG) CyclicBaseChange.A.meanB xsInfAll chi equidistributionAllRanks_holds core2 stQ CyclicBaseChange.pnt CyclicBaseChange.plN CyclicBaseChange.placeCountRealVersusNatural_holds ult n9 gT gT2 sanWeyl wD wE
-theorem _root_.ClosedImplications.SL.theorem2 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : OnePlaceCriterion₂ := onePlaceCriterion_of_finite_of_real (ModusPonensForm.ConditionalMainTheorem.main hG) ex_out (ClosedImplications.SL.theorem2Fin hG) (ClosedImplications.SL.theorem2Real hG)
-end SchurFunctorLifts
-end
-section
-theorem _root_.ClosedImplications.ClosedMainImplication.main (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : DiagonalCurves.Main :=
-  DiagonalCurves.main_of (ModusPonensForm.ConditionalMainTheorem.main hG) DiagonalCurves.cnt (DiagonalCurves.sym DiagonalCurves.hd) (DiagonalCurves.weil DiagonalCurves.stk (DiagonalCurves.sym DiagonalCurves.hd)) MoretBaillyTheory.PowerResidueRayClass.projectionDatum MoretBaillyTheory.jacobi_sum_heckeCharacter_holds
 end
 end

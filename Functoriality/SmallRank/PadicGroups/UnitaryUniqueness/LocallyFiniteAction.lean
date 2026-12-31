@@ -37,10 +37,6 @@ variable (h : Cond ψ c)
 def IsAdditiveLocallyConstantAction.act : V →ₗ[ℂ] SchwartzBruhatSpace d v →ₗ[ℂ] V := H.pf.compl₂ (InverseFourierOperator h)
 theorem IsAdditiveLocallyConstantAction.act_app (y φ) (ℓ : V →ₗ[ℂ] ℂ) : ℓ (H.act h y φ) = ∫ u, (InverseFourierOperator h φ).1 u * ℓ (X u y) ∂integralVectorHaar d v :=
   H.p0_app _ _ ℓ
-theorem IsAdditiveLocallyConstantAction.act_ext (L L' : V →ₗ[ℂ] E) {y y'} (e : ∀ u, L (X u y) = L' (X u y')) (φ) :
-    L (H.act h y φ) = L' (H.act h y' φ) := dual_ext fun ℓ => by
-  rw [show ℓ (L _) = _ from H.act_app h y φ (ℓ ∘ₗ L), show ℓ (L' _) = _ from H.act_app h y' φ (ℓ ∘ₗ L')]
-  simp [e]
 theorem IsAdditiveLocallyConstantAction.act_comm' (g : Module.End ℂ V) (e : ∀ u, g * X u = X u * g) (y : V) (φ : SchwartzBruhatSpace d v) :
     g (H.act h y φ) = H.act h (g y) φ := dual_ext fun ℓ => by
   rw [show ℓ (g _) = _ from H.act_app h y φ (ℓ ∘ₗ g), H.act_app]

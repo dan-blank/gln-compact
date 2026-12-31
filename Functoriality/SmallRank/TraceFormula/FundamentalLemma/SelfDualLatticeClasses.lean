@@ -669,8 +669,6 @@ variable {A : Type} [CommRing A] [Algebra F A]
 
 abbrev iA (a b : F) (x : A) : QuadraticBaseChange₂ a b A := algebraMap A (QuadraticBaseChange₂ a b A) x
 
-theorem mk_zero_eq_inclusion (x : A) : (⟨x, 0⟩ : QuadraticBaseChange₂ a b A) = iA a b x := rfl
-
 theorem star_inclusion (x : A) : star (iA a b x) = iA a b x := by
   ext <;> simp [iA]
 

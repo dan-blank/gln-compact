@@ -448,22 +448,6 @@ def FrC : Prop := ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberFi
     ∀ σ σ', IsFrobeniusOverPlace₂ v σ → IsFrobeniusOverPlace₂ v σ' → (θ σ).val.charpoly.roots = (θ σ').val.charpoly.roots) ∧
   (∀ v : RamanujanSelberg.Pl K, IsFrobeniusOverPlace₂ v (GaloisDescentGLN.frob (AlgebraicClosure L) v)) ∧
   ∀ (f : RamanujanSelberg.Form K) v a a', RamanujanSelberg.Sat v f.φ a → RamanujanSelberg.Sat v f.φ a' → a = a'
-def ComplementExponentsVanish : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L],
-  IsTotallyReal L ∨ IsCMField L → ∀ (Pi : RamanujanSelberg.Form L) (π : RamanujanSelberg.Form F), (∃ S : RamanujanSelberg.RealIsobaricSum L, ∀ᶠ w : RamanujanSelberg.Pl L in cofinite,
-    ∃ a b c, RamanujanSelberg.Sat (w.under (𝓞 F)) π.φ a ∧ RamanujanSelberg.Sat w Pi.φ b ∧ S.HasIsobaricSatakeParameters w c ∧
-      a.map (· ^ w.asIdeal.inertiaDeg (𝓞 F)) = b + c) → Summand Pi π
-def IrreducibleIsoOfCharacterEq : Prop := ∀ (H : Type) [Group H] (e e' : ℕ) (θ : H →* GL (Fin e) ℂ) (θ' : H →* GL (Fin e') ℂ), 0 < e → 0 < e' →
-  (∀ W : Submodule ℂ (Fin e → ℂ), (∀ σ, ∀ y ∈ W, (θ σ).val *ᵥ y ∈ W) → W = ⊥ ∨ W = ⊤) →
-  (∀ W : Submodule ℂ (Fin e' → ℂ), (∀ σ, ∀ y ∈ W, (θ' σ).val *ᵥ y ∈ W) → W = ⊥ ∨ W = ⊤) →
-  (∀ σ, (θ σ).val.trace = (θ' σ).val.trace) →
-  ∃ T : (Fin e → ℂ) ≃ₗ[ℂ] (Fin e' → ℂ), ∀ σ y, T ((θ σ).val *ᵥ y) = (θ' σ).val *ᵥ T y
-def ForAllNumberFieldExtensions₂ (P : ∀ (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L], Prop) : Prop :=
-  ∀ (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L],
-    IsTotallyReal L ∨ IsCMField L → P F L
-def DescentFirstPart : Prop := ForAllNumberFieldExtensions₂ fun F L _ _ _ _ _ => GaloisDescentGLN.D1 F L
-def DescentIntermediateFieldPart : Prop := ForAllNumberFieldExtensions₂ fun F L _ _ _ _ _ =>
-  ∀ (K : Type) [Field K] [NumberField K] [Algebra F K] [Algebra K L] [IsScalarTower F K L], GaloisDescentGLN.D2 F L K
-def DescentThirdPart : Prop := ForAllNumberFieldExtensions₂ fun F L _ _ _ _ _ => GaloisDescentGLN.D3 F L
 end NonSolubleDescent
 end
 end
@@ -476,21 +460,6 @@ namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory hiding Mat
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
-theorem irreducibleIsoOfCharacterEq_holds : IrreducibleIsoOfCharacterEq := by
-  intro H _ e e' θ θ' he he' hi hi' ht
-  obtain ⟨A, B, h1, h2, h3⟩ := WeilDeligneTheory.bn ℂ H e e' ((Units.coeHom _).comp θ) ((Units.coeHom _).comp θ')
-    ⟨he, hi⟩ ⟨he', hi'⟩ ht
-  have h3' : ∀ σ, (θ σ).val * A = A * (θ' σ).val := h3
-  have key : ∀ σ, B * (θ σ).val = (θ' σ).val * B := fun σ => by
-    calc B * (θ σ).val = B * ((θ σ).val * (A * B)) := by rw [h1, Matrix.mul_one]
-      _ = B * (A * (θ' σ).val) * B := by rw [← Matrix.mul_assoc (θ σ).val, h3']; simp only [Matrix.mul_assoc]
-      _ = (θ' σ).val * B := by rw [← Matrix.mul_assoc B A, h2, Matrix.one_mul]
-  refine ⟨LinearEquiv.ofLinearMap (Matrix.toLin' B) (Matrix.toLin' A) ?_ ?_, fun σ y => ?_⟩
-  · ext1 y; simp [← Matrix.toLin'_mul, h2]
-  · ext1 y; simp [← Matrix.toLin'_mul, h1]
-  · show Matrix.toLin' B _ = _ *ᵥ Matrix.toLin' B y
-    simp only [Matrix.toLin'_apply, Matrix.mulVec_mulVec, key]
-
 theorem frC (hM : SubfieldModelExists) (hF : FormsTransferToModel) (hT : FsT) (hC : FsC) : FrC := by
   intro K L _ _ _ _ _
   obtain ⟨ι⟩ := hM.1 L
@@ -519,76 +488,6 @@ theorem frC (hM : SubfieldModelExists) (hF : FormsTransferToModel) (hT : FsT) (h
   · obtain ⟨π, -, -, hs, -⟩ := (hF (AlgebraicClosure L) ι K m).1 f
     exact (hs v a h).symm.trans (hs v a' h')
 
-namespace SatakeAbsNorm
-theorem val_abs {k : Fld} [NumberField k] (x : ℝ) (v : AutomorphicTensorProduct.Pl k) :
-    val (Hecke.abs k (x : ℂ)) v = ((SymplecticTransfer.qv v ^ (-x) : ℝ) : ℂ) := by
-  show ((AutomorphicRepresentationsGL.abI (AutomorphicRepresentationsGL.localIdeleEmbedding₂ v _) : ℝ) : ℂ) ^ (x : ℂ) = _
-  rw [AutomorphicRepresentationsGL.ideleNorm_localIdeleInclusion, SymplecticTransfer.norm_unif, ← Complex.ofReal_cpow (inv_nonneg.2 (SymplecticTransfer.residueCard_pos₃ v).le),
-    Real.inv_rpow (SymplecticTransfer.residueCard_pos₃ v).le, ← Real.rpow_neg (SymplecticTransfer.residueCard_pos₃ v).le]
-theorem isobaricSatake_family_eq_sum {k : Fld} [NumberField k] {r : ℕ} (τ : Fin r → CF k) (v : AutomorphicTensorProduct.Pl k) :
-    satI ((Finset.univ : Finset (Fin r)).val.map τ) v = ∑ i, satI {τ i} v := by
-  simp [satI, Multiset.bind, Finset.sum, Multiset.join]
-  rfl
-theorem absNorm_eq {A B : Type} [CommRing A] [CommRing B] [IsDedekindDomain A] [IsDedekindDomain B]
-    [Module.Free ℤ A] [Module.Free ℤ B] (e : A ≃+* B) (I : Ideal A) (J : Ideal B)
-    (h : ∀ x, x ∈ I ↔ e x ∈ J) : Ideal.absNorm I = Ideal.absNorm J := by
-  have hJ : J = I.map (e : A →+* B) := by
-    ext y
-    change y ∈ J ↔ y ∈ Ideal.map e I
-    rw [Ideal.mem_map_of_equiv]
-    constructor
-    · intro hy; exact ⟨e.symm y, (h _).2 (by simpa using hy), by simp⟩
-    · rintro ⟨x, hx, rfl⟩; exact (h x).1 hx
-  rw [Ideal.absNorm_apply, Ideal.absNorm_apply, Submodule.cardQuot_apply, Submodule.cardQuot_apply]
-  exact Nat.card_congr (Ideal.quotientEquiv I J e hJ).toEquiv
-end SatakeAbsNorm
-open SatakeAbsNorm in
-theorem complementExponentsVanish_holds (hM : SubfieldModelExists) (hP : SubfieldModelExtension) (hF : FormsTransferToModel) (bc : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (sm : TotallyRealFunctoriality.IsobaricStrongMultiplicityOne) (hl : Fl) (hU : AuA) : ComplementExponentsVanish := by
-  intro F L _ _ _ _ _ hL Pi π ⟨S, hS⟩
-  obtain ⟨ι⟩ := hM.1 L
-  obtain ⟨⟨mF⟩, -⟩ := hM.2 (AlgebraicClosure L) ι F
-  obtain ⟨⟨mL⟩, BL⟩ := hM.2 (AlgebraicClosure L) ι L
-  obtain ⟨hTR, -⟩ := BL mL
-  obtain ⟨h, -, hpl, -⟩ := hP (AlgebraicClosure L) ι F L mF mL
-  obtain ⟨hup, hdown, -⟩ := hF _ ι L mL
-  obtain ⟨π₀, πU, -, πS, -⟩ := (hF _ ι F mF).1 π
-  obtain ⟨P₀, -, -, PS, -⟩ := hup Pi
-  choose ρ ρU ρn ρS ρC using fun i => hup (S.f i)
-  let τ : Fin S.r → CF mL.k := fun i => cf ((ρ i).f.tw (Hecke.abs mL.k (S.x i))) (ρ i).2
-  let A : AutomorphicTensorProduct.Isob mL.k := (Finset.univ : Finset (Fin S.r)).val.map τ
-  have hq : ∀ w : RamanujanSelberg.Pl L, SymplecticTransfer.qv (mL.pl w) = RamanujanSelberg.q w := fun w => by
-    have := absNorm_eq (RingOfIntegers.mapRingEquiv mL.s) (mL.pl w).asIdeal w.asIdeal (mL.hpl w)
-    simp only [SymplecticTransfer.qv, RamanujanSelberg.q, this]
-  have ht : ∀ᶠ v : AutomorphicTensorProduct.Pl mL.k in cofinite, ∀ i, satI {τ i} v = (satI {ρ i} v).map (val (Hecke.abs mL.k (S.x i)) v * ·) :=
-    eventually_all.2 fun i => by
-      have := ((hU mL.k).1 {ρ i}).2.2.2 (Hecke.abs mL.k (S.x i))
-      simpa [twI] using this
-  have ht' := mL.pl.injective.tendsto_cofinite.eventually ht
-  have hA : ∀ᶠ w : RamanujanSelberg.Pl L in cofinite, ∀ c, S.HasIsobaricSatakeParameters w c → satI A (mL.pl w) = c := by
-    filter_upwards [ht'] with w hw c ⟨b, hb, hc⟩
-    rw [isobaricSatake_family_eq_sum, hc]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hw i, ρS i w _ (hb i), val_abs, hq]
-    exact Multiset.map_congr rfl fun z _ => mul_comm _ _
-  have tF := (hl.2.1 mF.k mL.k h).1 (hTR hL)
-  obtain ⟨A', uA, hW⟩ := bc mF.k mL.k h tF (hTR hL) {π₀} (by simpa [AutomorphicTensorProduct.Unit] using πU)
-  have hW' := mL.pl.injective.tendsto_cofinite.eventually hW
-  have hE : A' = {P₀} + A := by
-    refine sm mL.k _ _ ?_
-    have e : ∀ᶠ w : RamanujanSelberg.Pl L in cofinite, satI A' (mL.pl w) = satI ({P₀} + A) (mL.pl w) := by
-      filter_upwards [hS, hA, hW'] with w ⟨a, b, c, h1, h2, h3, h4⟩ h5 h6
-      have e0 : satI ({P₀} + A) (mL.pl w) = satI {P₀} (mL.pl w) + satI A (mL.pl w) := by simp [satI]
-      rw [h6, (hpl w).1, (hpl w).2, πS _ _ h1, h4, e0, PS w b h2, h5 c h3]
-    have e' := mL.pl.symm.injective.tendsto_cofinite.eventually e
-    simpa using e'
-  have hτ : ∀ i, (τ i).f.Unitary := fun i => uA _ (by
-    rw [hE]; exact Multiset.mem_add.2 (.inr (Multiset.mem_map_of_mem _ (Finset.mem_univ i))))
-  choose f fn fS using fun i => hdown (τ i) (hτ i)
-  refine ⟨⟨S.r, f, 0⟩, fun _ => rfl, ?_⟩
-  filter_upwards [hS, hA, eventually_all.2 fS] with w ⟨a, b, c, h1, h2, h3, h4⟩ h5 h6
-  refine ⟨a, b, c, h1, h2, ⟨fun i => satI {τ i} (mL.pl w), h6, ?_⟩, h4⟩
-  rw [← h5 c h3, isobaricSatake_family_eq_sum]
-  simp
 end NonSolubleDescent
 end
 end
@@ -607,13 +506,6 @@ theorem under_surj (v : RamanujanSelberg.Pl F) : ∃ w : RamanujanSelberg.Pl L, 
   obtain ⟨P, hP, rfl⟩ := p.exists_ideal_over_prime_of_isIntegral_of_isDomain (S := 𝓞 L) (by simp)
   exact ⟨⟨P, hP, by aesop⟩, rfl⟩
 
-theorem ev_down {q : RamanujanSelberg.Pl F → Prop} (h : ∀ᶠ w : RamanujanSelberg.Pl L in cofinite, q (w.under (𝓞 F))) :
-    ∀ᶠ v : RamanujanSelberg.Pl F in cofinite, q v := by
-  filter_upwards [((eventually_cofinite.1 h).image fun w : RamanujanSelberg.Pl L => w.under (𝓞 F)).compl_mem_cofinite] with v hv
-  obtain ⟨w, rfl⟩ := under_surj (L := L) v
-  by_contra c
-  exact hv ⟨w, c, rfl⟩
-
 theorem ev_over {q : RamanujanSelberg.Pl L → Prop} (h : ∀ᶠ w in cofinite, q w) :
     ∀ᶠ v : RamanujanSelberg.Pl F in cofinite, ∀ w : RamanujanSelberg.Pl L, w.under (𝓞 F) = v → q w := by
   filter_upwards [((eventually_cofinite.1 h).image fun w : RamanujanSelberg.Pl L => w.under (𝓞 F)).compl_mem_cofinite] with v hv w hw
@@ -626,114 +518,10 @@ theorem over_fin (v : RamanujanSelberg.Pl F) : {w : RamanujanSelberg.Pl L | w.un
   rintro _ ⟨w, hw, rfl⟩
   exact ⟨w.isPrime, ⟨by rw [← hw]; rfl⟩⟩
 
-theorem ev_under {q : RamanujanSelberg.Pl F → Prop} (h : ∀ᶠ v in cofinite, q v) :
-    ∀ᶠ w : RamanujanSelberg.Pl L in cofinite, q (w.under (𝓞 F)) :=
-  (Filter.Tendsto.cofinite_of_finite_preimage_singleton (f := fun w : RamanujanSelberg.Pl L => w.under (𝓞 F))
-    fun v => over_fin v).eventually h
-
-theorem card_quot (v : RamanujanSelberg.Pl F) : Nat.card (𝓞 F ⧸ v.asIdeal) = Ideal.absNorm v.asIdeal := by
-  rw [Ideal.absNorm_apply, Submodule.cardQuot_apply]
-
-theorem frob_conj [IsGalois F L] : ∀ᶠ v : RamanujanSelberg.Pl F in cofinite, ∀ τ₁ τ₂ : L ≃ₐ[F] L, IsFrobeniusOverPlace₂ v τ₁ → IsFrobeniusOverPlace₂ v τ₂ →
-    ∃ h : L ≃ₐ[F] L, τ₂ = h * τ₁ * h⁻¹ := by
-  let _ : Algebra (FractionRing (𝓞 F)) (FractionRing (𝓞 L)) := FractionRing.liftAlgebra _ _
-  have : Algebra.IsSeparable (FractionRing (𝓞 F)) (FractionRing (𝓞 L)) := inferInstance
-  have hfin := (Ideal.finite_factors (differentIdeal_ne_bot (A := 𝓞 F) (B := 𝓞 L))).compl_mem_cofinite
-  filter_upwards [ev_over (F := F) hfin] with v hv τ₁ τ₂ ⟨P₁, i₁, u₁, f₁⟩ ⟨P₂, i₂, u₂, f₂⟩
-  have n₂ : P₂ ≠ ⊥ := by
-    rintro rfl
-    apply v.ne_bot
-    rw [← u₂]
-    simp [Ideal.under, Ideal.comap_bot_of_injective _ (FaithfulSMul.algebraMap_injective (𝓞 F) (𝓞 L))]
-  have hw := hv ⟨P₂, i₂, n₂⟩ (HeightOneSpectrum.ext u₂)
-  have hu : Algebra.IsUnramifiedAt (𝓞 F) P₂ := not_dvd_differentIdeal_iff.1 hw
-  have l₁ : P₁.LiesOver v.asIdeal := ⟨u₁.symm⟩
-  have l₂ : P₂.LiesOver v.asIdeal := ⟨u₂.symm⟩
-  obtain ⟨h, rfl⟩ := Ideal.exists_smul_eq_of_isGaloisGroup v.asIdeal P₁ P₂ (L ≃ₐ[F] L)
-  have a₁ : IsArithFrobAt (𝓞 F) τ₁ P₁ := fun x => by
-    rw [u₁, card_quot]; exact f₁ x
-  have a₂ : IsArithFrobAt (𝓞 F) τ₂ (h • P₁) := fun x => by
-    rw [u₂, card_quot]; exact f₂ x
-  have e := (a₁.conj h).eq_of_isUnramifiedAt a₂ (Ideal.primeCompl_le_nonZeroDivisors _)
-  have hg : IsGaloisGroup (L ≃ₐ[F] L) (𝓞 F) (𝓞 L) := inferInstance
-  have := hg.faithful
-  refine ⟨h, (eq_of_smul_eq_smul (α := 𝓞 L) fun x => ?_).symm⟩
-  exact DFunLike.congr_fun e x
-
-variable (F L) in
-abbrev res [IsGalois F L] : (AlgebraicClosure L ≃ₐ[F] AlgebraicClosure L) →* (L ≃ₐ[F] L) :=
-  AlgEquiv.restrictNormalHom L
-
 variable [IsGalois F L]
 
 instance instNormalAlgebraicClosure : Normal F (AlgebraicClosure L) := IsAlgClosure.normal F _
 
-theorem res_surj : Function.Surjective (res F L) := AlgEquiv.restrictNormalHom_surjective _
-
-theorem res_apply (s : AlgebraicClosure L ≃ₐ[F] AlgebraicClosure L) (x : L) :
-    algebraMap L (AlgebraicClosure L) (res F L s x) = s (algebraMap L _ x) :=
-  AlgEquiv.restrictNormal_commutes s L x
-
-theorem res_eq_one {s : AlgebraicClosure L ≃ₐ[F] AlgebraicClosure L}
-    (h : ∀ x : L, s (algebraMap L _ x) = algebraMap L _ x) : res F L s = 1 := by
-  ext x
-  apply (algebraMap L (AlgebraicClosure L)).injective
-  rw [res_apply, h]; rfl
-
-theorem res_restrictScalars (σ : AlgebraicClosure L ≃ₐ[L] AlgebraicClosure L) : res F L (σ.restrictScalars F) = 1 :=
-  res_eq_one fun x => σ.commutes x
-
-theorem res_frob {v : RamanujanSelberg.Pl F} {σ : AlgebraicClosure L ≃ₐ[F] AlgebraicClosure L} (h : IsFrobeniusOverPlace₂ v σ) :
-    IsFrobeniusOverPlace₂ v (res F L σ) := by
-  obtain ⟨Q, iQ, uQ, fQ⟩ := h
-  refine ⟨Q.under (𝓞 L), Ideal.IsPrime.under _ _, ?_, fun x => ?_⟩
-  · rw [← uQ]
-    ext y
-    have : algebraMap (𝓞 L) (𝓞 (AlgebraicClosure L)) (algebraMap (𝓞 F) (𝓞 L) y) =
-        algebraMap (𝓞 F) (𝓞 (AlgebraicClosure L)) y :=
-      RingOfIntegers.ext (IsScalarTower.algebraMap_apply F L (AlgebraicClosure L) (y : F)).symm
-    simp only [Ideal.under, Ideal.mem_comap, this]
-  · have e : algebraMap (𝓞 L) (𝓞 (AlgebraicClosure L)) (res F L σ • x) =
-        σ • algebraMap (𝓞 L) (𝓞 (AlgebraicClosure L)) x :=
-      RingOfIntegers.ext (res_apply σ (x : L))
-    have := fQ (algebraMap (𝓞 L) _ x)
-    rw [← e, ← map_pow, ← map_sub] at this
-    exact this
-
-theorem frob_spec {v : RamanujanSelberg.Pl F} {τ : L ≃ₐ[F] L} (h : IsFrobeniusOverPlace₂ v τ) : IsFrobeniusOverPlace₂ v (GaloisDescentGLN.frob L v) :=
-  Classical.epsilon_spec (p := fun σ : L ≃ₐ[F] L => ∃ P : Ideal (𝓞 L), P.IsPrime ∧
-    P.under (𝓞 F) = v.asIdeal ∧ ∀ x, σ • x - x ^ Ideal.absNorm v.asIdeal ∈ P) ⟨τ, h⟩
-
-theorem ev_frob (ξ : (L ≃ₐ[F] L) →* ℂˣ) : ∀ᶠ v : RamanujanSelberg.Pl F in cofinite,
-    ∀ σ : AlgebraicClosure L ≃ₐ[F] AlgebraicClosure L, IsFrobeniusOverPlace₂ v σ → ξ (res F L σ) = ξ (GaloisDescentGLN.frob L v) := by
-  filter_upwards [frob_conj (F := F) (L := L)] with v hv σ hσ
-  have h1 := res_frob hσ
-  obtain ⟨h, e⟩ := hv _ _ h1 (frob_spec h1)
-  rw [e, map_mul, map_mul, map_inv, mul_comm (ξ h), mul_inv_cancel_right]
-
-theorem exists_desc (ξ₀ : (AlgebraicClosure L ≃ₐ[F] AlgebraicClosure L) →* ℂˣ)
-    (h : ∀ σ : AlgebraicClosure L ≃ₐ[L] AlgebraicClosure L, ξ₀ (σ.restrictScalars F) = 1) :
-    ∃ ξ : (L ≃ₐ[F] L) →* ℂˣ, ∀ s, ξ (res F L s) = ξ₀ s := by
-  have hk : (res F L).ker ≤ ξ₀.ker := fun s hs => by
-    let σ : AlgebraicClosure L ≃ₐ[L] AlgebraicClosure L := AlgEquiv.ofRingEquiv (f := s.toRingEquiv) fun x => by
-      have e := res_apply s x
-      rw [MonoidHom.mem_ker.1 hs] at e
-      exact e.symm
-    have e : σ.restrictScalars F = s := by ext x; rfl
-    rw [MonoidHom.mem_ker, ← e]
-    exact h σ
-  exact ⟨(res F L).liftOfSurjective res_surj ⟨ξ₀, hk⟩, fun s =>
-    (res F L).liftOfRightInverse_comp_apply _ _ ⟨ξ₀, hk⟩ s⟩
-
-theorem cont_res (ξ : (L ≃ₐ[F] L) →* ℂˣ) : Continuous (ξ.comp (res F L)) := by
-  let E : IntermediateField F (AlgebraicClosure L) := (IsScalarTower.toAlgHom F L (AlgebraicClosure L)).fieldRange
-  have : Module.Finite F L := Module.Finite.of_restrictScalars_finite ℚ F L
-  have : FiniteDimensional F E := (AlgEquiv.ofInjectiveField (IsScalarTower.toAlgHom F L (AlgebraicClosure L))).toLinearEquiv.finiteDimensional
-  refine continuous_of_continuousAt_one _ ?_
-  refine ContinuousAt.congr (f := fun _ => 1) continuousAt_const ?_
-  filter_upwards [(E.fixingSubgroup_isOpen).mem_nhds E.fixingSubgroup.one_mem] with s hs
-  have : res F L s = 1 := res_eq_one fun x => hs ⟨_, x, rfl⟩
-  simp [this]
 end BaseChangeCharacterTensor
 end NonSolubleDescent
 end
@@ -752,90 +540,8 @@ abbrev cm (g : L ≃ₐ[F] L) (w : RamanujanSelberg.Pl L) : RamanujanSelberg.Pl 
   HeightOneSpectrum.comap (RingOfIntegers.mapRingEquiv g.toRingEquiv).toRingHom
     (RingOfIntegers.mapRingEquiv g.toRingEquiv).surjective w
 
-theorem mem_cm (g : L ≃ₐ[F] L) (w : RamanujanSelberg.Pl L) (x : 𝓞 L) : x ∈ (cm g w).asIdeal ↔ g • x ∈ w.asIdeal := Iff.rfl
-
-theorem cm_inj (g : L ≃ₐ[F] L) : Function.Injective (cm g) := fun a b h => by
-  ext x
-  have e : g • (g⁻¹ • x) = x := smul_inv_smul g x
-  have := (mem_cm g a (g⁻¹ • x)).symm.trans ((h ▸ Iff.rfl : _ ↔ _).trans (mem_cm g b (g⁻¹ • x)))
-  rwa [e] at this
-
-theorem fixedBy_of {f : RamanujanSelberg.Form L} {P : GaloisDescentGLN.Par L} (hP : GaloisDescentGLN.Has f P) (g : L ≃ₐ[F] L)
-    (h : GaloisDescentGLN.Iso (GaloisDescentGLN.conj g⁻¹ P) P) : FixedBy g f := by
-  filter_upwards [hP, (cm_inj g⁻¹).tendsto_cofinite.eventually hP, h] with w a b c w' hw
-  have e : w' = cm g⁻¹ w := by
-    ext x
-    rw [mem_cm, hw (g⁻¹ • x), smul_inv_smul]
-  subst e
-  have c' : P (cm g⁻¹ w) = P w := c
-  rw [c'] at b
-  exact ⟨P w, a, b⟩
-
-theorem isTwistedBaseChange_one_of_iso {f : RamanujanSelberg.Form L} {π : RamanujanSelberg.Form F} {P : GaloisDescentGLN.Par L} {p : GaloisDescentGLN.Par F} (hf : GaloisDescentGLN.Has f P) (hπ : GaloisDescentGLN.Has π p)
-    (h : GaloisDescentGLN.Iso (GaloisDescentGLN.bc L p) P) :
-    IsTwistedBaseChange π f (1 : (AlgebraicClosure L ≃ₐ[L] AlgebraicClosure L) →* ℂˣ) := by
-  filter_upwards [hf, ev_under hπ, h] with w a b c
-  refine ⟨_, _, b, a, fun σ _ => ?_⟩
-  have : GaloisDescentGLN.bc L p w = P w := c
-  simp only [GaloisDescentGLN.bc] at this
-  simp [this]
-
-theorem bind_map_singleton_eq_map_mul {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω] (a : Multiset ℂ) (c : ℂ) :
-    (a.bind fun z => ({c} : Multiset ℂ).map (z * ·)) = a.map (c * ·) := by
-  simp [Multiset.bind_singleton, mul_comm]
 end BaseChangeCharacterTensor
 
-theorem bl1 (hD : NumberFieldDescent) (hc : FrC) : DescentFirstPart := by
-  intro F L _ _ _ _ _ _ hL
-  show GaloisDescentGLN.D1 F L
-  intro f P hP hg hs
-  obtain ⟨χ, π, c, fo, inv, hn, bc⟩ := hD F L hL f (fun g => BaseChangeCharacterTensor.fixedBy_of hP g (hg g⁻¹))
-    (hs.imp id fun h => by rwa [← IsGalois.card_aut_eq_finrank F L])
-  let p : GaloisDescentGLN.Par F := fun v => if h : ∃ a, RamanujanSelberg.Sat v π.φ a then h.choose else 0
-  have hp : ∀ v a, RamanujanSelberg.Sat v π.φ a → RamanujanSelberg.Sat v π.φ (p v) := fun v a h => by
-    have h' : ∃ a, RamanujanSelberg.Sat v π.φ a := ⟨a, h⟩
-    simp only [p, dif_pos h']
-    exact h'.choose_spec
-  refine ⟨χ, π, p, ⟨c, fo, fun s σ σ' e => ?_⟩, hn, ?_, ?_⟩
-  · refine inv s σ σ' fun x => ?_
-    have := DFunLike.congr_fun e (s x)
-    simpa using this
-  · refine BaseChangeCharacterTensor.ev_down (L := L) ?_
-    filter_upwards [bc] with w ⟨a, b, h, _⟩
-    exact hp _ _ h
-  · filter_upwards [bc, hP] with w ⟨a, b, h1, h2, h3⟩ h4
-    have e1 := (hc F L).2.2.2 π _ _ _ h1 (hp _ _ h1)
-    have e2 := (hc L L).2.2.2 f _ _ _ h2 h4
-    have e3 := h3 _ ((hc L L).2.2.1 w)
-    show (p (w.under (𝓞 F))).map _ = _
-    rw [← e1, e3, e2]
-    exact (BaseChangeCharacterTensor.bind_map_singleton_eq_map_mul (E := L) (Ω := L) _ _).symm
-
-theorem bl3 (hT : EndT) (hc : FrC) : DescentThirdPart := by
-  intro F L _ _ _ _ _ _ hL
-  show GaloisDescentGLN.D3 F L
-  rintro P p p' ⟨f, hf⟩ ⟨π, hπ⟩ ⟨π', hπ'⟩ h1 h2
-  obtain ⟨ξ₀, ⟨c₀, e₀, t₀⟩, u₀⟩ := (hT F L hL f π 1 continuous_const (fun _ _ _ _ => rfl)
-    (BaseChangeCharacterTensor.isTwistedBaseChange_one_of_iso hf hπ h1)).2 π' (BaseChangeCharacterTensor.isTwistedBaseChange_one_of_iso hf hπ' h2)
-  obtain ⟨ξ, hξ⟩ := BaseChangeCharacterTensor.exists_desc ξ₀ (fun σ => by simpa using e₀ σ)
-  have uq := (hc F L).2.2.2
-  refine ⟨ξ, ?_, fun ξ' h' => ?_⟩
-  · filter_upwards [t₀, hπ, hπ', BaseChangeCharacterTensor.ev_frob ξ] with v ⟨a, ha, hs⟩ b1 b2 hk
-    have hσ := (hc F L).2.2.1 v
-    have e1 := uq π _ _ _ ha b1
-    have e2 := uq π' _ _ _ b2 (hs _ hσ)
-    show p' v = (p v).bind _
-    rw [e2, e1, ← hξ, hk _ hσ]
-    exact (BaseChangeCharacterTensor.bind_map_singleton_eq_map_mul (E := L) (Ω := L) _ _).symm
-  · have e := u₀ (ξ'.comp (BaseChangeCharacterTensor.res F L)) ⟨BaseChangeCharacterTensor.cont_res ξ', fun σ => by simp [BaseChangeCharacterTensor.res_restrictScalars], ?_⟩
-    · ext g
-      obtain ⟨s, rfl⟩ := BaseChangeCharacterTensor.res_surj g
-      rw [hξ, ← e]; rfl
-    · filter_upwards [h', hπ, hπ', BaseChangeCharacterTensor.ev_frob ξ'] with v a1 b1 b2 hk
-      refine ⟨p v, b1, fun σ hσ => ?_⟩
-      have : p' v = (p v).map ((ξ' (GaloisDescentGLN.frob L v) : ℂ) * ·) := a1.trans (BaseChangeCharacterTensor.bind_map_singleton_eq_map_mul (E := L) (Ω := L) _ _)
-      rw [MonoidHom.comp_apply, hk σ hσ, ← this]
-      exact b2
 end NonSolubleDescent
 end
 end
@@ -847,30 +553,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace CosetOrbitSums
-theorem nsmul_cancel {d : ℕ} (hd : 0 < d) {s t : Multiset ℂ} (h : d • s = d • t) : s = t :=
-  Multiset.ext.2 fun a => Nat.eq_of_mul_eq_mul_left hd (by
-    rw [← Multiset.count_nsmul, ← Multiset.count_nsmul, h])
-theorem coset_sum {Γ : Type} [Group Γ] [Fintype Γ] (H : Subgroup Γ) [Fintype (Γ ⧸ H)] [Fintype H]
-    (φ : Γ → Multiset ℂ) (h : ∀ g, ∀ x : H, φ (g * x) = φ g) :
-    ∑ g, φ g = Fintype.card H • ∑ q : Γ ⧸ H, φ q.out := by
-  have bij : Function.Bijective (fun p : (Γ ⧸ H) × H => p.1.out * (p.2 : Γ)) := by
-    constructor
-    · rintro ⟨q, x⟩ ⟨q', x'⟩ e
-      have e' : q.out * (x : Γ) = q'.out * (x' : Γ) := e
-      have hq : q = q' := by
-        have := congrArg (QuotientGroup.mk : Γ → Γ ⧸ H) e'
-        rwa [QuotientGroup.mk_mul_of_mem _ x.2, QuotientGroup.mk_mul_of_mem _ x'.2,
-          QuotientGroup.out_eq', QuotientGroup.out_eq'] at this
-      subst hq
-      exact Prod.ext rfl (Subtype.ext (mul_left_cancel e'))
-    · intro g
-      refine ⟨(QuotientGroup.mk g, ⟨(QuotientGroup.mk g : Γ ⧸ H).out⁻¹ * g,
-        QuotientGroup.eq.1 (QuotientGroup.out_eq' _)⟩), ?_⟩
-      show (QuotientGroup.mk g : Γ ⧸ H).out * ((QuotientGroup.mk g : Γ ⧸ H).out⁻¹ * g) = g
-      group
-  rw [← bij.sum_comp, Fintype.sum_prod_type, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun q _ => ?_
-  simp only [h, Finset.sum_const, Finset.card_univ]
 section pl
 abbrev P (F : Type) [Field F] := HeightOneSpectrum (𝓞 F)
 variable {F : Type} [Field F] [NumberField F] {K : Type} [Field K] [NumberField K] [Algebra F K]
@@ -902,28 +584,18 @@ theorem eventually_forall_primes_over {p : P K → Prop} (h : ∀ᶠ w in cofini
 theorem eventually_under_of_eventually {p : P F → Prop} (h : ∀ᶠ v in cofinite, p v) : ∀ᶠ w : P K in cofinite, p (w.under (𝓞 F)) :=
   (Filter.Tendsto.cofinite_of_finite_preimage_singleton (f := fun w : P K => w.under (𝓞 F))
     fun v => (finite_primes_over v).to_subtype).eventually h
-theorem e_ae : ∀ᶠ w : P K in cofinite, w.asIdeal.ramificationIdx (𝓞 F) = 1 := by
-  filter_upwards [(Ideal.finite_factors (differentIdeal_ne_bot (A := 𝓞 F) (B := 𝓞 K))).compl_mem_cofinite] with w hw
-  exact Ideal.ramificationIdx_eq_one_iff.2 (not_dvd_differentIdeal_iff.1 hw)
 end pl
 section act
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
 def cj (g : L ≃ₐ[F] L) (w : RamanujanSelberg.Pl L) : RamanujanSelberg.Pl L :=
   HeightOneSpectrum.comap (RingOfIntegers.mapRingEquiv g.toRingEquiv).toRingHom
     (RingOfIntegers.mapRingEquiv g.toRingEquiv).surjective w
-theorem conj_eq (g : L ≃ₐ[F] L) (b : GaloisDescentGLN.Par L) (w : RamanujanSelberg.Pl L) : GaloisDescentGLN.conj g b w = b (cj g w) := rfl
 theorem mem_conj_place_iff (g : L ≃ₐ[F] L) (w : RamanujanSelberg.Pl L) (x : 𝓞 L) : x ∈ (cj g w).asIdeal ↔ g • x ∈ w.asIdeal := Iff.rfl
 theorem place_ext₂ {w w' : RamanujanSelberg.Pl L} (h : ∀ x, x ∈ w.asIdeal ↔ x ∈ w'.asIdeal) : w = w' :=
   HeightOneSpectrum.ext (Ideal.ext h)
 theorem conj_place_mul (g h : L ≃ₐ[F] L) (w : RamanujanSelberg.Pl L) : cj (g * h) w = cj h (cj g w) := place_ext₂ fun x => by
   rw [mem_conj_place_iff, mem_conj_place_iff, mem_conj_place_iff, mul_smul]
 theorem conj_place_one (w : RamanujanSelberg.Pl L) : cj (1 : L ≃ₐ[F] L) w = w := place_ext₂ fun x => by rw [mem_conj_place_iff, one_smul]
-theorem conj_place_inv_conj_place (g : L ≃ₐ[F] L) (w : RamanujanSelberg.Pl L) : cj g⁻¹ (cj g w) = w := by
-  rw [← conj_place_mul, mul_inv_cancel, conj_place_one]
-theorem conj_place_injective (g : L ≃ₐ[F] L) : Function.Injective (cj g) := Function.LeftInverse.injective (conj_place_inv_conj_place g)
-theorem eventually_conj_place (g : L ≃ₐ[F] L) {p : RamanujanSelberg.Pl L → Prop} (h : ∀ᶠ w in cofinite, p w) :
-    ∀ᶠ w in cofinite, p (cj g w) :=
-  (conj_place_injective g).tendsto_cofinite.eventually h
 theorem under_conj_place₂ (g : L ≃ₐ[F] L) (w : RamanujanSelberg.Pl L) : (cj g w).under (𝓞 F) = w.under (𝓞 F) :=
   place_ext₂ fun x => by
     show algebraMap (𝓞 F) (𝓞 L) x ∈ (cj g w).asIdeal ↔ algebraMap (𝓞 F) (𝓞 L) x ∈ w.asIdeal
@@ -944,185 +616,8 @@ theorem f_eq (w w' : RamanujanSelberg.Pl L) (h : w'.under (𝓞 F) = w.under (�
   have : w.asIdeal.LiesOver (w.under (𝓞 F)).asIdeal := ⟨rfl⟩
   have : (cj g w).asIdeal.LiesOver (w.under (𝓞 F)).asIdeal := ⟨congrArg (·.asIdeal) h.symm⟩
   exact Ideal.inertiaDeg_eq_of_isGaloisGroup (w.under (𝓞 F)).asIdeal _ _ (L ≃ₐ[F] L)
-theorem orbit_sum [Fintype (L ≃ₐ[F] L)] (P : RamanujanSelberg.Pl L → Multiset ℂ) (w : RamanujanSelberg.Pl L)
-    (he : ∀ w' : RamanujanSelberg.Pl L, w'.under (𝓞 F) = w.under (𝓞 F) → w'.asIdeal.ramificationIdx (𝓞 F) = 1) :
-    ∑ g : L ≃ₐ[F] L, P (cj g w) =
-      w.asIdeal.inertiaDeg (𝓞 F) • ∑ᶠ w' ∈ {w' : RamanujanSelberg.Pl L | w'.under (𝓞 F) = w.under (𝓞 F)}, P w' := by
-  have fin := finite_primes_over (K := L) (w.under (𝓞 F))
-  rw [finsum_mem_eq_finite_toFinset_sum _ fin]
-  have mem : ∀ w', w' ∈ fin.toFinset ↔ w'.under (𝓞 F) = w.under (𝓞 F) := fun w' => by simp
-  have mp : ∀ g ∈ (Finset.univ : Finset (L ≃ₐ[F] L)), cj g w ∈ fin.toFinset :=
-    fun g _ => (mem _).2 (under_conj_place₂ g w)
-  set n := (Finset.univ.filter fun g : L ≃ₐ[F] L => cj g w = w).card with hn
-  have hc : ∀ w' ∈ fin.toFinset, (Finset.univ.filter fun g : L ≃ₐ[F] L => cj g w = w').card = n := by
-    intro w' hw'
-    obtain ⟨h, rfl⟩ := exists_conj_place_eq_of_under_eq w w' ((mem _).1 hw').symm
-    symm
-    refine Finset.card_bij (fun g _ => g * h) ?_ ?_ ?_
-    · intro g hg
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hg ⊢
-      rw [conj_place_mul, hg]
-    · intro a _ b _ e
-      exact mul_right_cancel e
-    · intro b hb
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hb
-      refine ⟨b * h⁻¹, ?_, by group⟩
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      rw [conj_place_mul, hb, ← conj_place_mul, mul_inv_cancel, conj_place_one]
-  have h1 : ∑ g : L ≃ₐ[F] L, P (cj g w) = n • ∑ w' ∈ fin.toFinset, P w' := by
-    rw [← Finset.sum_fiberwise_of_maps_to mp, Finset.smul_sum]
-    refine Finset.sum_congr rfl fun w' hw' => ?_
-    rw [Finset.sum_congr rfl (g := fun _ => P w') (fun g hg => by
-      rw [(Finset.mem_filter.1 hg).2]), Finset.sum_const, hc w' hw']
-  have h2 : Fintype.card (L ≃ₐ[F] L) = fin.toFinset.card * n := by
-    rw [← Finset.card_univ, Finset.card_eq_sum_card_fiberwise mp, Finset.sum_congr rfl hc,
-      Finset.sum_const, smul_eq_mul]
-  have h3 : Module.finrank F L = fin.toFinset.card * w.asIdeal.inertiaDeg (𝓞 F) := by
-    rw [← sum_f (K := L) (w.under (𝓞 F)) he, Finset.sum_congr rfl fun w' hw' => f_eq w w' ((mem _).1 hw'),
-      Finset.sum_const, smul_eq_mul]
-  have h4 : Fintype.card (L ≃ₐ[F] L) = Module.finrank F L := by
-    rw [← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank]
-  have pos : 0 < fin.toFinset.card := Finset.card_pos.2 ⟨w, (mem w).2 rfl⟩
-  have : n = w.asIdeal.inertiaDeg (𝓞 F) := Nat.eq_of_mul_eq_mul_left pos (by rw [← h2, h4, h3])
-  rw [h1, this]
 end act
-section gam
-variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
-  {K : Type} [Field K] [NumberField K] [Algebra F K] [Algebra K L] [IsScalarTower F K L]
-theorem mem_Γ₀ {g : L ≃ₐ[F] L} : g ∈ GaloisDescentGLN.Γ₀ F L K ↔ ∀ x : K, g (algebraMap K L x) = algebraMap K L x := by
-  rw [GaloisDescentGLN.Γ₀, IntermediateField.mem_fixingSubgroup_iff]
-  constructor
-  · intro h x
-    exact h _ ⟨x, rfl⟩
-  · rintro h _ ⟨x, rfl⟩
-    exact h x
-theorem card_Γ₀ [IsGalois F L] : Nat.card (GaloisDescentGLN.Γ₀ F L K) = Module.finrank K L := by
-  rw [GaloisDescentGLN.Γ₀, IsGalois.card_fixingSubgroup_eq_finrank]
-  have h1 := Module.finrank_mul_finrank F (IsScalarTower.toAlgHom F K L).fieldRange L
-  have h2 := Module.finrank_mul_finrank F K L
-  have h3 : Module.finrank F (IsScalarTower.toAlgHom F K L).fieldRange = Module.finrank F K :=
-    (show K ≃ₐ[F] (IsScalarTower.toAlgHom F K L).fieldRange from AlgEquiv.ofInjectiveField _).symm.toLinearEquiv.finrank_eq
-  rw [h3, ← h2] at h1
-  exact Nat.eq_of_mul_eq_mul_left Module.finrank_pos h1
-end gam
 end CosetOrbitSums
-end NonSolubleDescent
-end
-end
-section
-open NumberField IsDedekindDomain Filter Matrix GaloisDescentGLN
-open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace NonSolubleDescent
-namespace CosetOrbitSums
-section br
-variable {F L K : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
-  [Field K] [NumberField K] [Algebra F K] [Algebra K L] [IsScalarTower F K L]
-theorem invariant_of {χ : AbsoluteGaloisGroupOf L →* ℂˣ} (h : InvChar K χ) : Invariant K χ := fun g σ σ' e =>
-  h.2.2 g σ σ' (by
-    ext x
-    have := e (g⁻¹ x)
-    rwa [show g (g⁻¹ x) = x from g.apply_symm_apply x] at this)
-theorem isTwistedBaseChange_of_iso_tens (hc : FrC) {π₀ : RamanujanSelberg.Form K} {Pi : RamanujanSelberg.Form L} {p₀ : Par K} {P : Par L} (hp : Has π₀ p₀) (hP : Has Pi P)
-    {χ : AbsoluteGaloisGroupOf L →* ℂˣ} (hχ : Continuous χ) (hb : Iso (bc L p₀) (tens P (characterFrobeniusParameters χ))) : IsTwistedBaseChange π₀ Pi χ := by
-  obtain ⟨c1, -, c3, -⟩ := hc L L
-  filter_upwards [hb, eventually_under_of_eventually hp, hP, c1 χ hχ] with w hw h1 h2 h3
-  refine ⟨_, _, h1, h2, fun σ hσ => ?_⟩
-  have e : (p₀ (w.under (𝓞 K))).map (· ^ w.asIdeal.inertiaDeg (𝓞 K)) = tens P (characterFrobeniusParameters χ) w := hw
-  rw [e, h3 σ _ hσ (c3 w)]
-  simp only [tens, characterFrobeniusParameters, Multiset.map_singleton, mul_comm]
-  exact Multiset.bind_singleton _ _
-theorem iso_of_fixed (hc : FrC) {Pi : RamanujanSelberg.Form L} {P : Par L} (hP : Has Pi P) (g : L ≃ₐ[F] L) (h : FixedBy g Pi) :
-    Iso (conj g P) P := by
-  have u := (hc L L).2.2.2
-  filter_upwards [eventually_conj_place g h, eventually_conj_place g hP, hP] with w a b c
-  obtain ⟨s, s1, s2⟩ := a w (mem_conj_place_iff g w)
-  exact (u Pi _ _ _ b s1).trans (u Pi _ _ _ s2 c)
-theorem lift_iff (hc : FrC) {π₀ : RamanujanSelberg.Form K} {p₀ : Par K} (hp : Has π₀ p₀) (θ : Artin K (AlgebraicClosure L)) (π : RamanujanSelberg.Form F) :
-    IsLift π₀ θ.ρ π ↔ Has π (ai F (tens p₀ θ.par)) := by
-  obtain ⟨-, c2, c3, un⟩ := hc K L
-  constructor
-  · intro h
-    filter_upwards [h, eventually_forall_primes_over (F := F) hp] with v hv hs
-    exact hv p₀ (fun u => frob (AlgebraicClosure L) u) fun u hu => ⟨hs u hu, c3 u⟩
-  · intro h
-    filter_upwards [h, eventually_forall_primes_over (F := F) hp, eventually_forall_primes_over (F := F) (c2 θ.d θ.ρ θ.cont)] with v hv h1 h2 a σ hs
-    have : (∑ᶠ u ∈ {u : RamanujanSelberg.Pl K | u.under (𝓞 F) = v},
-        ((a u).bind fun z => (θ.ρ (σ u)).val.charpoly.roots.map (z * ·)).bind
-          (Polynomial.nthRoots (u.asIdeal.inertiaDeg (𝓞 F)))) = ai F (tens p₀ θ.par) v := by
-      refine finsum_mem_congr rfl fun u hu => ?_
-      rw [un π₀ _ _ _ (hs u hu).1 (h1 u hu), h2 u hu (σ u) _ (hs u hu).2 (c3 u)]
-      rfl
-    rw [← this] at hv
-    exact hv
-theorem over_of {χ : AbsoluteGaloisGroupOf L →* ℂˣ} {θ : Artin K (AlgebraicClosure L)} (h : GaloisDescentGLN.Over θ χ) : NonSolubleDescent.Over χ θ.ρ :=
-  ⟨θ.cont, θ.pos, θ.irr, fun σ => by rw [h σ, Units.val_inv_eq_inv_val]⟩
-theorem orbit_bridge [IsGalois F L] {Pi : RamanujanSelberg.Form L} {P : Par L} (hP : Has Pi P)
-    (hg : ∀ h ∈ Γ₀ F L K, Iso (conj h P) P) {π : RamanujanSelberg.Form F} {A : Par F} (hA : Has π A) {e : ℕ}
-    (ho : IsOrbit π Pi e (Module.finrank K L)) :
-    Iso (bc L A) fun w => e • ∑ᶠ q : (L ≃ₐ[F] L) ⧸ Γ₀ F L K, conj q.out P w := by
-  let _ : Fintype (L ≃ₐ[F] L) := Fintype.ofFinite _
-  let _ : Fintype ((L ≃ₐ[F] L) ⧸ Γ₀ F L K) := Fintype.ofFinite _
-  let _ : Fintype (Γ₀ F L K) := Fintype.ofFinite _
-  have he : ∀ᶠ w : RamanujanSelberg.Pl L in cofinite, ∀ w' : RamanujanSelberg.Pl L, w'.under (𝓞 F) = w.under (𝓞 F) →
-      w'.asIdeal.ramificationIdx (𝓞 F) = 1 := eventually_under_of_eventually (eventually_forall_primes_over e_ae)
-  have hs : ∀ᶠ w : RamanujanSelberg.Pl L in cofinite, ∀ w' : RamanujanSelberg.Pl L, w'.under (𝓞 F) = w.under (𝓞 F) →
-      RamanujanSelberg.Sat w' Pi.φ (P w') := eventually_under_of_eventually (eventually_forall_primes_over hP)
-  have hh : ∀ᶠ w : RamanujanSelberg.Pl L in cofinite, ∀ (g : L ≃ₐ[F] L) (x : Γ₀ F L K), P (cj (g * (x : L ≃ₐ[F] L)) w) = P (cj g w) := by
-    rw [eventually_all]
-    intro g
-    rw [eventually_all]
-    intro x
-    filter_upwards [eventually_conj_place g (hg x x.2)] with w hw
-    rw [conj_place_mul]
-    exact hw
-  have hd : Fintype.card (Γ₀ F L K) = Module.finrank K L := by
-    rw [← Nat.card_eq_fintype_card, card_Γ₀]
-  filter_upwards [ho, he, hs, hh, eventually_under_of_eventually hA] with w h1 h2 h3 h4 h5
-  refine nsmul_cancel (Module.finrank_pos (R := K) (M := L)) ?_
-  rw [finsum_eq_sum_of_fintype]
-  have o := orbit_sum (F := F) P w h2
-  have c := coset_sum (Γ₀ F L K) (fun g => P (cj g w)) (h4 · ·)
-  rw [hd] at c
-  calc Module.finrank K L • bc L A w = (e * w.asIdeal.inertiaDeg (𝓞 F)) • _ := h1 _ P h5 h3
-    _ = e • ∑ g : L ≃ₐ[F] L, P (cj g w) := by rw [o, mul_nsmul]; exact nsmul_left_comm _ _ _
-    _ = _ := by rw [c]; exact nsmul_left_comm _ _ _
-theorem bl2_aux (hF : NumberFieldFibres) (hc : FrC) (hs : ComplementExponentsVanish) (hi : IrreducibleIsoOfCharacterEq) [IsGalois F L]
-    (hL : IsTotallyReal L ∨ IsCMField L) : D2 F L K := by
-  rintro P p₀ χ ⟨Pi, hP⟩ hg ⟨π₀, hp⟩ hχ hb
-  have u := (hc F F).2.2.2
-  have stab : ∀ g : L ≃ₐ[F] L, FixedBy g Pi → ∀ x : K, g (algebraMap K L x) = algebraMap K L x :=
-    fun g h => mem_Γ₀.1 ((hg g).1 (iso_of_fixed hc hP g h))
-  obtain ⟨h1, h2⟩ := hF F L hL K Pi π₀ χ hχ.1 (invariant_of hχ) (isTwistedBaseChange_of_iso_tens hc hp hP hχ.1 hb) stab
-  refine ⟨fun θ hθ => ?_, ?_⟩
-  · obtain ⟨⟨π, -, hl⟩, h3⟩ := h1 θ.d θ.ρ (over_of hθ)
-    have hA := (lift_iff hc hp θ π).1 hl
-    obtain ⟨ho, ht⟩ := h3 π hl
-    refine ⟨⟨π, hA⟩, orbit_bridge hP (fun h hh => (hg h).2 hh) hA ho, fun θ' hθ' hI => ?_⟩
-    have hl' : IsLift π₀ θ'.ρ π := (lift_iff hc hp θ' π).2 (by
-      filter_upwards [hA, hI] with v a b
-      rw [← b]
-      exact a)
-    exact hi _ θ.d θ'.d θ.ρ θ'.ρ θ.pos θ'.pos θ.irr θ'.irr (ht θ'.d θ'.ρ (over_of hθ') hl')
-  · rintro p ⟨π, hπ⟩ ⟨S, hS⟩
-    have hsum : NonSolubleDescent.Summand Pi π := hs F L hL Pi π ⟨S, by
-      filter_upwards [hS, hP, eventually_under_of_eventually hπ] with w ⟨c, c1, c2⟩ a b
-      exact ⟨_, _, c, b, a, c1, c2⟩⟩
-    obtain ⟨e, θ, hθ, hl⟩ := h2 π hsum
-    let θ' : Artin K (AlgebraicClosure L) := ⟨e, hθ.2.1, θ, hθ.1, hθ.2.2.1⟩
-    have hA := (lift_iff hc hp θ' π).1 hl
-    refine ⟨θ', fun σ => by
-      have := hθ.2.2.2 σ
-      rw [← Units.val_inv_eq_inv_val] at this
-      exact this, ?_⟩
-    filter_upwards [hπ, hA] with v a b
-    exact u π _ _ _ a b
-end br
-end CosetOrbitSums
-theorem bl2 (hF : NumberFieldFibres) (hc : FrC) (hs : ComplementExponentsVanish) (hi : IrreducibleIsoOfCharacterEq) : DescentIntermediateFieldPart :=
-  fun F L _ _ _ _ _ _ hL K _ _ _ _ _ => CosetOrbitSums.bl2_aux hF hc hs hi hL
 end NonSolubleDescent
 end
 end

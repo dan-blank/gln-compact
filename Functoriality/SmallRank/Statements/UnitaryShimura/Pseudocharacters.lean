@@ -32,12 +32,4 @@ def PolyGrowth : Prop := ∀ (m D : ℕ) (c : MvPolynomial (Fin m) ℂ) (p : (Fi
   DifferentiableOn ℂ p {a | eval a c ≠ 0} → (∀ a, eval a c ≠ 0 → ‖p a‖ ≤ C * (1 + ‖a‖) ^ D) →
   ∃ q : MvPolynomial (Fin m) ℂ, q.totalDegree ≤ D ∧ ∀ a, eval a c ≠ 0 → p a = eval a q
 
-def HolReg : Prop := ∀ (m D : ℕ) (B : Type) [CommRing B] [IsDomain B] [IsIntegrallyClosed B]
-  [Algebra ℂ B] (x : MvPolynomial (Fin m) ℂ →ₐ[ℂ] B) (f : (B →ₐ[ℂ] ℂ) → ℂ) (C : ℝ),
-  Function.Injective x → x.toRingHom.Finite →
-  (∀ y, ‖f y‖ ≤ C * (1 + ‖fun i => y (x (X i))‖) ^ D) →
-  (∀ (U : Set (Fin m → ℂ)) (s : (Fin m → ℂ) → (B →ₐ[ℂ] ℂ)), IsOpen U →
-    (∀ a ∈ U, ∀ i, s a (x (X i)) = a i) → (∀ b, DifferentiableOn ℂ (fun a => s a b) U) →
-    DifferentiableOn ℂ (fun a => f (s a)) U) →
-  ∃ (b c : B), c ≠ 0 ∧ ∀ y, y c ≠ 0 → f y = y b
 end UnitarySimilitudeShimura

@@ -278,12 +278,6 @@ theorem mle {X Y : Matrix ι ι k} {r : ℝ} (hr : 0 ≤ r) (hX : ∀ a b, ‖X 
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hr fun b _ => by
     rw [norm_mul]; exact (mul_le_mul (hX a b) (hY b c) (norm_nonneg _) hr).trans_eq (mul_one r)
 
-theorem norm_mul_apply_le_of_integral {X Y : Matrix ι ι k} {r : ℝ} (hr : 0 ≤ r) (hX : ∀ a b, ‖X a b‖ ≤ 1) (hY : ∀ a b, ‖Y a b‖ ≤ r)
-    (a c : ι) : ‖(X * Y) a c‖ ≤ r := by
-  rw [mul_apply]
-  exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hr fun b _ => by
-    rw [norm_mul]; exact (mul_le_mul (hX a b) (hY b c) (norm_nonneg _) zero_le_one).trans_eq (one_mul r)
-
 variable (s : IndexInvolution ι) [StarRing k]
 
 def JLs (j : ℕ) (ϖ : k) : Subgroup (PermutedInvolutionMatrix s k)ˣ where
@@ -332,10 +326,6 @@ theorem conj_mem_doubleCosetSet₂ {G : Type} [Group G] {U : Subgroup G} {s x u 
     u * x * u⁻¹ ∈ DoubleCosetSet₃ U s := by
   obtain ⟨a, ha, b, hb, rfl⟩ := hx
   exact ⟨u * a, mul_mem hu ha, b * u⁻¹, mul_mem hb (inv_mem hu), by group⟩
-theorem mul_mul_mem_doubleCoset {G : Type} [Group G] {U : Subgroup G} {s x u v : G} (hx : x ∈ DoubleCosetSet₃ U s) (hu : u ∈ U) (hv : v ∈ U) :
-    u * x * v ∈ DoubleCosetSet₃ U s := by
-  obtain ⟨a, ha, b, hb, rfl⟩ := hx
-  exact ⟨u * a, mul_mem hu ha, b * v, mul_mem hb hv, by group⟩
 theorem Phi_ind (J : Subgroup Rˣ) (s' h g : Rˣ) :
     Phi J (fun x => if x ∈ DoubleCosetSet₃ (J ⊓ UnitarySubgroupOfUnits R) s' then 1 else 0) h g =
       if ∃ j ∈ J, h = star j * j ∧ j * g * j⁻¹ ∈ DoubleCosetSet₃ (J ⊓ UnitarySubgroupOfUnits R) s' then 1 else 0 := by
@@ -667,8 +657,6 @@ def Om : Subring (PermutedInvolutionMatrix s k) where
     show Valued.v (-(_ : Matrix ι ι k) i j) ≤ 1
     rw [Valuation.map_neg]; exact ha i j
 
-theorem mem_integralMatrixSubring_iff {x : PermutedInvolutionMatrix s k} : x ∈ Om s ↔ IsIntegralMatrix₆ Valued.v x.m := Iff.rfl
-
 def permutedInvolutionMatrixAlgEquiv : PermutedInvolutionMatrix s k ≃ₐ[k] Matrix ι ι k where
   toFun x := x.m
   invFun x := x
@@ -859,12 +847,6 @@ theorem orderedIwahoriSubgroup_factorisation {o μ : ι → ℤ} (hμ : ∀ a b,
   · rw [el]; exact (norm_levM_le μ _ a b).trans ((mem_integralGLSubgroup.1 hp.1).1 a b)
   · rw [el']; exact (norm_levM_le μ _ a b).trans ((mem_integralGLSubgroup.1 hp.1).2 a b)
   · rw [el]; exact (norm_levM_le μ _ a b).trans (hp.2 a b e)
-theorem fac_op {J : Subgroup (GL ι (Fv F v))} {μ : ι → ℤ}
-    (H : ∀ j ∈ J, ∃ n ∈ J ⊓ unipotentRadicalGL μ (Fv F v), ∃ m ∈ J ⊓ weightLeviGL v μ, ∃ n' ∈ J ⊓ unipotentRadicalGL (-μ) (Fv F v), j = n * m * n')
-    {j : GL ι (Fv F v)} (hj : j ∈ J) :
-    ∃ n' ∈ J ⊓ unipotentRadicalGL (-μ) (Fv F v), ∃ m ∈ J ⊓ weightLeviGL v μ, ∃ n ∈ J ⊓ unipotentRadicalGL μ (Fv F v), j = n' * m * n := by
-  obtain ⟨n, hn, m, hm, n', hn', e⟩ := H _ (inv_mem hj)
-  exact ⟨n'⁻¹, inv_mem hn', m⁻¹, inv_mem hm, n⁻¹, inv_mem hn, by rw [← inv_inv j, e]; group⟩
 theorem fac_uniq {μ : ι → ℤ} {n n₁ m m₁ n' n₁' : GL ι (Fv F v)} (hn : n ∈ unipotentRadicalGL μ (Fv F v))
     (hn₁ : n₁ ∈ unipotentRadicalGL μ (Fv F v)) (hm : m ∈ weightLeviGL v μ) (hm₁ : m₁ ∈ weightLeviGL v μ) (hn' : n' ∈ unipotentRadicalGL (-μ) (Fv F v))
     (hn₁' : n₁' ∈ unipotentRadicalGL (-μ) (Fv F v)) (e : n * m * n' = n₁ * m₁ * n₁') : n = n₁ ∧ m = m₁ ∧ n' = n₁' := by
@@ -967,7 +949,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι
 def tg : (PermutedInvolutionMatrix s (Fv F v))ˣ ≃* GL ι (Fv F v) := MulEquiv.refl _
 variable {s}
 theorem toGeneralLinear_val₂ (g : (PermutedInvolutionMatrix s (Fv F v))ˣ) : (tg s g).val = g.val.m := rfl
-theorem val_inv_tg (g : (PermutedInvolutionMatrix s (Fv F v))ˣ) : ((tg s g)⁻¹).val = (g⁻¹).val.m := rfl
 theorem mem_JL_iff_mem_principalCongruence [StarRing (Fv F v)] {j : ℕ} {g : (PermutedInvolutionMatrix s (Fv F v))ˣ} :
     g ∈ NormCongruenceLevel s (fun _ _ => j) (unif v).val ↔ tg s g ∈ PrincipalCongruenceSubgroupGL v ι j := by
   rw [UnitaryBaseChange.LocalMatchingReduction₂.mem_normCongruenceLevel_const_iff, norm_unif, mem_principalCongruenceSubgroupGL_iff]
@@ -1025,28 +1006,6 @@ theorem star_K (hst : ∀ x : Fv F v, ‖star x‖ = ‖x‖) {m : ℕ} {g : (Pe
 theorem star_mem_orderedIwahoriSubgroup (hst : ∀ x : Fv F v, ‖star x‖ = ‖x‖) {o : ι → ℤ} (ho : ∀ a b, o b < o a → o (s.σ a) < o (s.σ b))
     {g : (PermutedInvolutionMatrix s (Fv F v))ˣ} (h : tg s g ∈ OrderedIwahoriSubgroup v o) : tg s (star g) ∈ OrderedIwahoriSubgroup v o :=
   ⟨star_integralGLSubgroup hst h.1, fun a b e => by rw [toGeneralLinear_val₂, star_val, hst]; exact h.2 _ _ (ho a b e)⟩
-theorem unitary_iwahori_factorisation {J : Subgroup (GL ι (Fv F v))} (hν : ∀ a, ν (s.σ a) = -ν a)
-    (H : ∀ j ∈ J, ∃ n ∈ J ⊓ unipotentRadicalGL ν (Fv F v), ∃ m ∈ J ⊓ weightLeviGL v ν, ∃ n' ∈ J ⊓ unipotentRadicalGL (-ν) (Fv F v), j = n * m * n') {g : (PermutedInvolutionMatrix s (Fv F v))ˣ} (hg : tg s g ∈ J)
-    (hu : star g * g = 1) : ∃ n m n' : (PermutedInvolutionMatrix s (Fv F v))ˣ, tg s n ∈ J ⊓ unipotentRadicalGL ν (Fv F v) ∧ star n * n = 1 ∧
-      tg s m ∈ J ⊓ weightLeviGL v ν ∧ star m * m = 1 ∧ tg s n' ∈ J ⊓ unipotentRadicalGL (-ν) (Fv F v) ∧ star n' * n' = 1 ∧
-      g = n * m * n' := by
-  obtain ⟨n, hn, m, hm, n', hn', e⟩ := H _ hg
-  let N := (tg s).symm n; let M := (tg s).symm m; let N' := (tg s).symm n'
-  have hν' : ∀ a, (-ν) (s.σ a) = -(-ν) a := fun a => by simp [hν]
-  have eg : g = N * M * N' := e
-  have e2 : g = (star N)⁻¹ * (star M)⁻¹ * (star N')⁻¹ := by
-    rw [← _root_.mul_inv_rev, ← _root_.mul_inv_rev, ← star_mul, ← star_mul, ← eg]
-    exact eq_inv_of_mul_eq_one_right hu
-  obtain ⟨u1, u2, u3⟩ := fac_uniq (Subgroup.mem_inf.1 hn).2 (inv_mem (star_rad hν (Subgroup.mem_inf.1 hn).2))
-    (Subgroup.mem_inf.1 hm).2 (inv_mem (star_lev hν (Subgroup.mem_inf.1 hm).2)) (Subgroup.mem_inf.1 hn').2
-    (inv_mem (star_rad hν' (Subgroup.mem_inf.1 hn').2)) (e.symm.trans (congrArg (tg s) e2))
-  have v1 : N = (star N)⁻¹ := u1
-  have v2 : M = (star M)⁻¹ := u2
-  have v3 : N' = (star N')⁻¹ := u3
-  refine ⟨N, M, N', hn, ?_, hm, ?_, hn', ?_, eg⟩
-  · nth_rewrite 2 [v1]; exact mul_inv_cancel _
-  · nth_rewrite 2 [v2]; exact mul_inv_cancel _
-  · nth_rewrite 2 [v3]; exact mul_inv_cancel _
 end st
 end UnitaryBaseChange.LocalDoubleCosetMatching
 end
@@ -1157,8 +1116,6 @@ theorem Φm_star (hv : ¬ Split v) (x : MatrixAlgebraWithInvolution₂ n (Semilo
   rw [SG_eq_involutionPermutationMatrix, involutionPermutationMatrix_mul_mul_apply, involutionPermutationMatrix_mul_mul_apply, conjTranspose_apply, conjTranspose_apply, ev_star]; rfl
 
 def Φu (hv : ¬ Split v) : LocalInvolutionMatrixUnits n v ≃* (PermutedInvolutionMatrix (s0 n) (DefiniteUnitaryGroup.Ew E (UnitaryLift.chosenPlaceAbove₂ v).1))ˣ := Units.mapEquiv (Φm hv).toMulEquiv
-
-theorem Φu_val (hv : ¬ Split v) (g : LocalInvolutionMatrixUnits n v) : (Φu hv g).val = Φm hv g.val := rfl
 
 theorem Φu_star (hv : ¬ Split v) (g : LocalInvolutionMatrixUnits n v) :
     let _ := DefiniteUnitaryGroup.placeCompletionStarRing (UnitaryLift.cA E) (hw0 hv); Φu hv (star g) = star (Φu hv g) := by

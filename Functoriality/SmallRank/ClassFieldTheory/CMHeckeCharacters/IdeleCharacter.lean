@@ -57,7 +57,6 @@ def prH : (FiniteAdeles₄ E)ˣ →* ℤˣ := MonoidHom.mk' prZ fun a b => by
   refine finprod_mem_congr rfl fun u _ => ?_
   rw [Units.val_mul, map_mul, map_mul, log_mul ((Valuation.ne_zero_iff _).2 (ne0 a u))
     ((Valuation.ne_zero_iff _).2 (ne0 b u)), zpow_add]
-theorem inertSignHom_apply (x : (FiniteAdeles₄ E)ˣ) : prH E x = prZ x := rfl
 theorem inertSign_eq_one_of_mem_integralUnits {x : (FiniteAdeles₄ E)ˣ} (h : x ∈ IntegralFiniteAdeleUnits E) : prZ x = 1 :=
   finprod_mem_of_eqOn_one fun u _ => by
     rw [(norm_one_iff (ne0 x u)).1 (AutomorphicRepresentationsGL.mem_integralFiniteAdeleUnits_iff.1 h u), log_one, zpow_zero]; rfl

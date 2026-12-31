@@ -13,7 +13,6 @@ def Hess (η : Matrix (Fin n) (Fin n) A) : Prop := ∀ i j, j < i → η i j = f
 def cj (g : GL (Fin n) A) (X : Matrix (Fin n) (Fin n) A) : Matrix (Fin n) (Fin n) A := g.val * X * (g⁻¹).val
 theorem matrixConj_mul₃ (g h : GL (Fin n) A) (X) : cj (g * h) X = cj g (cj h X) := by
   simp only [cj, _root_.mul_inv_rev, Units.val_mul, Matrix.mul_assoc]
-theorem matrixConj_one₂ (X : Matrix (Fin n) (Fin n) A) : cj 1 X = X := by simp [cj]
 theorem conj_invT_transpose (g : GL (Fin n) A) (X) : cj (invTranspose g) Xᵀ = (cj g X)ᵀ := by
   simp only [cj, transpose_mul, Matrix.mul_assoc]; rfl
 theorem matrixConj_of_commute {g : GL (Fin n) A} {X} (h : g.val * X = X * g.val) : cj g X = X := by

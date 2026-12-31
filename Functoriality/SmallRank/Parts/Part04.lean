@@ -371,10 +371,7 @@ theorem pk_res {d} {f : Fn n} (c : Continuous f) (h : PK d f) : res f c ∈ Vd n
   obtain ⟨φ, hφ, e⟩ := pk_iff.1 h
   convert hφ
   ext k; exact e k
-theorem pk_of {d} {f : Fn n} (c : Continuous f) (h : res f c ∈ Vd n d) : PK d f := pk_iff.2 ⟨_, h, fun _ => rfl⟩
 theorem pr_res {f h : Fn n} (cf : Continuous f) (ch : Continuous h) : pr f h = Bf n (res f cf) (res h ch) := rfl
-theorem pr_congr {f f' h h' : Fn n} (e : ∀ k : MaximalCompactGL ℂ n, f k.1 = f' k.1) (e' : ∀ k : MaximalCompactGL ℂ n, h k.1 = h' k.1) : pr f h = pr f' h' := by
-  simp only [pr, e, e']
 def Bd (n d : ℕ) : LinearMap.BilinForm ℂ (Vd n d) := (Bf n).restrict (Vd n d)
 theorem parts_lemma1 (d : ℕ) : (Bd n d).Nondegenerate := by
   have l : ∀ x : Vd n d, (∀ y, Bd n d x y = 0) → x = 0 := fun x h =>

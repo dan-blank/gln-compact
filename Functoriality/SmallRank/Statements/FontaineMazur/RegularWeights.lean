@@ -27,12 +27,4 @@ def IsAutomorphicOfWeight₂ (F : Fld) [NumberField F] [IsCMField F] (ι : Ql p 
 def FontaineMazurRegularWeights : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∃ C : ℕ, ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F]
   [IsCMField F] (ι : Ql p ≃+* ℂ) (μ : (Qb →+* Ql p) → Multiset ℤ) (r : AbsGaloisRat → GL (Fin n) (LadicAlgClValuationRing p)), C < p →
   n * n < (Gal (cyc p)).relIndex (Gal F) → PolarisedRegularWeightHypotheses F μ r → IsAutomorphicOfWeight₂ F ι μ (gen r)
-def FontaineMazurRankAtLeastThree : Prop := ∀ n : ℕ, 3 ≤ n → ∃ C : ℕ, ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F]
-  [IsCMField F] (ι : Ql p ≃+* ℂ) (μ : (Qb →+* Ql p) → Multiset ℤ) (r : AbsGaloisRat → GL (Fin n) (LadicAlgClValuationRing p)), C < p →
-  PolarisedRegularWeightHypotheses F μ r → IsAutomorphicOfWeight₂ F ι μ (gen r)
-def FontaineMazurConsecutiveWeights : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∃ C : ℕ, ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F]
-  [IsCMField F] (ι : Ql p ≃+* ℂ) (r : AbsGaloisRat → GL (Fin n) (LadicAlgClValuationRing p)), C < p →
-  PolarisedRegularWeightHypotheses F (fun _ => (Multiset.range n).map fun k : ℕ => (k : ℤ)) r →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → (r '' (Ine P ⊓ Gal F : Subgroup AbsGaloisRat)).Finite) →
-  IsAutomorphicOfWeight₂ F ι (fun _ => (Multiset.range n).map fun k : ℕ => (k : ℤ)) (gen r)
 end DworkFamily.St

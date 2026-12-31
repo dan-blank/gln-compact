@@ -466,8 +466,6 @@ end CyclicBaseChange.BumpFriedbergIntegral
 end
 end
 section
-end
-section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
 set_option linter.unusedVariables false
@@ -780,94 +778,5 @@ theorem CyclicBaseChange.BumpFriedbergIntegral.bumpFriedberg_unfolding_of_fourie
   obtain ⟨f1, f2⟩ := q _ y c1 c2
   rw [f1, f2]
   simp only [wf, CMBaseChange.AsaiHolomorphy.em_self, RankinSelbergTheory.C2.W_top, cD_tH, one_mul, and_self]
-end
-end
-section
-open NumberField Filter Matrix
-open scoped Classical
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace CyclicBaseChange.A.SymmSquareLocalExactness
-open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphicTensorProduct BaseChangeAndInduction.Ar ArchimedeanWhittakerTheory.InfinityTypeSeparation CMBaseChange.ArchimedeanSeparation
-theorem cnt {S : Multiset (ℤ × ℂ)} (f : ℤ × ℂ → ℂ) (y : ℂ) (p : ℤ × ℂ) (h : ∀ x ∈ S, (y = f x ↔ p = x)) :
-    (S.map f).count y = S.count p := by
-  rw [Multiset.count_map, Multiset.count_eq_card_filter_eq]
-  congr 1
-  exact Multiset.filter_congr h
-theorem re_h (u : ℂ) (n : ℕ) : (u + (n : ℂ) / 2).re = u.re + n / 2 := by simp
-theorem im_h (u : ℂ) (n : ℕ) : (u + (n : ℂ) / 2).im = u.im := by simp
-theorem parameter_eq_of_shifted_multisets_eq {ι : Type} [Fintype ι] (X Y : ι → Multiset (ℤ × ℂ)) (hX : ∀ i, ∀ x ∈ X i, x.2.re = 0)
-    (hY : ∀ i, ∀ x ∈ Y i, x.2.re = 0) (H : ∀ a : ι → ℤ, (sh a X).map yv = (sh a Y).map yv) (i : ι) : X i = Y i := by
-  ext ⟨l, z⟩
-  by_cases hz : z.re = 0
-  swap
-  · rw [Multiset.count_eq_zero_of_notMem fun m => hz (hX i _ m), Multiset.count_eq_zero_of_notMem fun m => hz (hY i _ m)]
-  obtain ⟨L, hL⟩ : ∃ L, L = gammaWeightBound X Y := ⟨_, rfl⟩
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, n = l.natAbs + 2 * L + 2 := ⟨_, rfl⟩
-  obtain ⟨c, hc⟩ : ∃ c : ℤ, (n : ℤ) - l = 2 * c := ⟨((n : ℤ) - l) / 2, by omega⟩
-  let a : ι → ℤ := Function.update 0 i c
-  have key : ∀ Z : ι → Multiset (ℤ × ℂ), (∀ j, ∀ x ∈ Z j, x.2.re = 0 ∧ x.1.natAbs ≤ L) →
-      ((sh a Z).map yv).count (z + (n : ℂ) / 2) = (Z i).count (l, z) := fun Z hZ => by
-    have e : (sh a Z).map yv = ∑ j, (Z j).map fun x => yv (x.1 + 2 * a j, x.2) := by
-      simp only [sh]
-      rw [← Multiset.coe_mapAddMonoidHom, map_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [Multiset.coe_mapAddMonoidHom, Multiset.map_map]
-      rfl
-    rw [e, Multiset.count_sum', Finset.sum_eq_single i]
-    · refine cnt _ _ _ fun x hx => ?_
-      obtain ⟨h1, h2⟩ := hZ i x hx
-      have ai : a i = c := by simp [a]
-      rw [ai]
-      constructor
-      · intro e
-        have er := congrArg Complex.re e
-        have ei := congrArg Complex.im e
-        simp only [yv] at er ei
-        rw [re_h, re_h, hz, h1] at er
-        rw [im_h, im_h] at ei
-        have e3 : (n : ℝ) = ((x.1 + 2 * c).natAbs : ℕ) := by linarith
-        have e4 : n = (x.1 + 2 * c).natAbs := by exact_mod_cast e3
-        have e5 : x.1 = l := by omega
-        exact Prod.ext e5.symm (Complex.ext (by rw [hz, h1]) ei)
-      · rintro rfl
-        have : l + 2 * c = n := by omega
-        simp only [yv]
-        rw [this]
-        simp
-    · intro j _ hj
-      refine Multiset.count_eq_zero_of_notMem fun m => ?_
-      obtain ⟨x, hx, e⟩ := Multiset.mem_map.1 m
-      have aj : a j = 0 := by simp [a, hj]
-      obtain ⟨h1, h2⟩ := hZ j x hx
-      rw [aj] at e
-      have er := congrArg Complex.re e
-      simp only [yv, mul_zero, add_zero] at er
-      rw [re_h, re_h, hz, h1] at er
-      have e3 : ((x.1.natAbs : ℕ) : ℝ) = n := by linarith
-      have e4 : x.1.natAbs = n := by exact_mod_cast e3
-      omega
-    · simp
-  have := congrArg (Multiset.count (z + (n : ℂ) / 2)) (H a)
-  rw [key X fun j x m => ⟨hX j x m, hL ▸ natAbs_weight_le_bound (.inl m)⟩, key Y fun j x m => ⟨hY j x m, hL ▸ natAbs_weight_le_bound (.inr m)⟩] at this
-  exact this
-theorem co_ex (In : AutomorphicTensorProduct.In) (M : TensorProductLocalParameters.StrongMultiplicityOnePair) {k : Fld} [NumberField k] [IsCMField k] (X Z B : Isob k) (uX : AutomorphicTensorProduct.Unit X) (uZ : AutomorphicTensorProduct.Unit Z)
-    (W : IsWeakTensorProduct₂ X Z B) (tB : ∀ w, ∀ x ∈ complexPlaceParameters B w, x.2.re = 0) (tX : ∀ w, ∀ x ∈ complexPlaceParameters X w, x.2.re = 0)
-    (tZ : ∀ w, ∀ x ∈ complexPlaceParameters Z w, x.2.re = 0) (w : CP k) : complexPlaceParameters B w = projectionDatum X Z w := by
-  have tP : ∀ w, ∀ x ∈ projectionDatum X Z w, x.2.re = 0 := fun w x hx => by
-    obtain ⟨p, hp, hx⟩ := Multiset.mem_bind.1 hx
-    obtain ⟨q, hq, rfl⟩ := Multiset.mem_map.1 hx
-    simp [tX w p hp, tZ w q hq]
-  have ok : ∀ (a : CP k → ℤ) (Y : CP k → Multiset (ℤ × ℂ)), (∀ w, ∀ x ∈ Y w, x.2.re = 0) → RealPartsLeHalfWeight (sh a Y) := fun a Y h x hx => by
-    obtain ⟨w, -, hw⟩ := Multiset.mem_sum.1 hx
-    obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.1 hw
-    show 2 * |y.2.re| ≤ _
-    rw [h w y hy]
-    simp
-  refine parameter_eq_of_shifted_multisets_eq (complexPlaceParameters B) (projectionDatum X Z) tB tP (fun a => ?_) w
-  obtain ⟨μ, uμ, hUH, hμ⟩ := ex_mu a
-  obtain ⟨D, hD, e⟩ := nu_gam In M X Z B uX uZ W μ uμ hUH a hμ
-  exact CMBaseChange.ArchimedeanSeparation.core2 (ok a _ tB) (ok a _ tP) hD e
-end CyclicBaseChange.A.SymmSquareLocalExactness
 end
 end

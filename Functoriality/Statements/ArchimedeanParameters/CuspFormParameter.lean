@@ -10,7 +10,8 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.NumberTheoreticL
 import Functoriality.Statements.ArchimedeanExactness.SymmetricPowerRecursion
 import Functoriality.Statements.ArchimedeanParameters.CombinedStatement
 import Functoriality.Statements.ArchimedeanParameters.Converse
-import Functoriality.Statements.ArchimedeanExactness.AlmostAllUnramified
+import Functoriality.Statements.Statements.AdmissibleFields.Statement
+import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.FiniteFieldGeneratorConjugates
 import Functoriality.Statements.AutomorphicForms.ModelComparison.StrongMultiplicityOne
 section
 open NumberField Matrix Complex Filter
@@ -501,7 +502,5 @@ theorem formLink : AutomorphicRepresentation.FormLink := (AutomorphicRepComparis
 theorem wellDefAll : ArchimedeanLanglandsParameter.WellDef := wellDef wAll archimedeanDictionary_holds mods trS cenInf (vLink mem wAll formLink) mem convI
 theorem exactAll : ArchimedeanLanglandsParameter.Exact := exact wAll exactRep (vLink mem wAll formLink) formLink wellDefAll
 theorem mainForm : ArchimedeanLanglandsParameter.ArchimedeanReciprocityForForms := ⟨wellDefAll, exactAll⟩
-theorem theoremCInfOf (h : RamanujanSelberg.TotallyRealFunctorialityTheorem) : ArchimedeanLanglandsParameter.TotallyRealTransfersAtInfinity := theoremCInf h exactAll wellDefAll
-theorem admOf (h : AdmissibleField.TransfersOverAdmissibleFields) : ArchimedeanLanglandsParameter.Adm := adm h exactAll wellDefAll
 end ArchimedeanWeilGroup
 end

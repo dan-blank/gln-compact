@@ -20,28 +20,5 @@ def Realises (S : RealIsobaricSum F) (P : AutomorphicRepresentation.Rep F S.rank
     ∀ τ l, HasInfinitesimalCharacter τ (S.f i).φ l → HasInfinitesimalCharacterAt (σ i) τ (l.map fun z : ℂ => z + S.x i)) ∧
   (∀ v a, S.HasIsobaricSatakeParameters v a → P.HasSatakeParameters v a) ∧ ∀ τ l, S.HasIsobaricInfinitesimalCharacter τ l → HasInfinitesimalCharacterAt P τ l
 def IsobaricSumAutomorphic : Prop := ∀ (F : Type) [Field F] [NumberField F] (S : RealIsobaricSum F), ∃ P, Realises S P
-section clauses
-variable (F) (K : Type) [Field K] [NumberField K] [Algebra F K]
-def IsobaricAutomorphicInduction : Prop := ∀ f : Form K, ∃ (S : RealIsobaricSum F) (P : AutomorphicRepresentation.Rep F S.rank),
-  S.rank = f.n * Module.finrank F K ∧ S.Unitary ∧ Realises S P ∧
-  (∀ (v : Pl F) (b : Pl K → Multiset ℂ),
-    (∀ w : Pl K, w.under (𝓞 F) = v → w.asIdeal.ramificationIdx (𝓞 F) = 1 ∧ Sat w f.φ (b w)) →
-    P.HasSatakeParameters v (∑ᶠ w ∈ {w : Pl K | w.under (𝓞 F) = v}, (b w).bind (Polynomial.nthRoots (w.asIdeal.inertiaDeg (𝓞 F))))) ∧
-  ∀ (τ : F →+* ℂ) (l : (K →+* ℂ) → Multiset ℂ), (∀ τ', τ'.comp (algebraMap F K) = τ → HasInfinitesimalCharacter τ' f.φ (l τ')) →
-    HasInfinitesimalCharacterAt P τ (∑ τ' with τ'.comp (algebraMap F K) = τ, l τ')
-def IsobaricBaseChangeRealised : Prop := ∀ f : Form F, ∃ (S : RealIsobaricSum K) (P : AutomorphicRepresentation.Rep K S.rank), S.rank = f.n ∧ S.Unitary ∧ Realises S P ∧
-  (∀ (w : Pl K) a, Sat (w.under (𝓞 F)) f.φ a → P.HasSatakeParameters w (a.map (· ^ w.asIdeal.inertiaDeg (𝓞 F)))) ∧
-  ∀ (τ : K →+* ℂ) l, HasInfinitesimalCharacter (τ.comp (algebraMap F K)) f.φ l → HasInfinitesimalCharacterAt P τ l
-def IsobaricTensorProduct₂ : Prop := ∀ f f' : Form F, ∃ (S : RealIsobaricSum F) (P : AutomorphicRepresentation.Rep F S.rank), S.rank = f.n * f'.n ∧ Realises S P ∧
-  (∀ v a a', Sat v f.φ a → Sat v f'.φ a' → P.HasSatakeParameters v (a.bind fun z => a'.map (z * ·))) ∧
-  (f.IsTemperedAtAlmostAllPlaces ∨ f'.IsTemperedAtAlmostAllPlaces → S.Unitary ∧
-    ∀ τ l l', HasInfinitesimalCharacter τ f.φ l → HasInfinitesimalCharacter τ f'.φ l' → HasInfinitesimalCharacterAt P τ (l.bind fun z => l'.map (z + ·)))
-def IsobaricSymmetricPower : Prop := ∀ f : Form F, f.n = 2 → ∀ k : ℕ, ∃ (S : RealIsobaricSum F) (P : AutomorphicRepresentation.Rep F S.rank),
-  S.rank = k + 1 ∧ S.Unitary ∧ Realises S P ∧
-  (∀ v α β, Sat v f.φ {α, β} → P.HasSatakeParameters v ((Multiset.range (k + 1)).map fun j => α ^ (k - j) * β ^ j)) ∧
-  ∀ τ s t, HasInfinitesimalCharacter τ f.φ {s, t} → HasInfinitesimalCharacterAt P τ ((Multiset.range (k + 1)).map fun j : ℕ => (k - j : ℂ) * s + j * t)
-end clauses
-def TransfersAut : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F], IsobaricTensorProduct₂ F ∧ IsobaricSymmetricPower F ∧
-  ∀ (K : Type) [Field K] [NumberField K] [Algebra F K], IsTotallyReal K ∨ IsCMField K → IsobaricAutomorphicInduction F K ∧ IsobaricBaseChangeRealised F K
 end IsobaricSumTheory
 end

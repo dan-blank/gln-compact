@@ -361,12 +361,6 @@ def tensorToFunctions (ψ : Psi v) (𝔉 : FamilyOverPlaces n v) (z : ZZ 𝔉) :
     LinearMap.proj (gw w a) ∘ₗ (WMw ψ 𝔉 z w).subtype)
 theorem tensorToFunctions_tprod {z : ZZ 𝔉} (W : ∀ w, WMw ψ 𝔉 z w) : tensorToFunctions ψ 𝔉 z (tprod ℂ W) = tensorOverPlaces fun w => (W w).1 :=
   funext fun a => by simp [tensorToFunctions, tensorOverPlaces]
-theorem tensorToFunctions_mem_placeTensorSpan {z : ZZ 𝔉} (p) : tensorToFunctions ψ 𝔉 z p ∈ PlaceTensorSpan fun w => (𝔉 w).FamilyWhittakerModel (ψ w) (zc z w) := by
-  induction p using PiTensorProduct.induction_on with
-  | smul_tprod c W =>
-    rw [map_smul, tensorToFunctions_tprod]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, fun w => (W w).2, rfl⟩)
-  | add a b ha hb => rw [map_add]; exact Submodule.add_mem _ ha hb
 theorem exists_tauL_eq_of_mem_PV {z : ZZ 𝔉} {W} (h : W ∈ PlaceTensorSpan fun w => (𝔉 w).FamilyWhittakerModel (ψ w) (zc z w)) : ∃ p, tensorToFunctions ψ 𝔉 z p = W := by
   have : PlaceTensorSpan (fun w => (𝔉 w).FamilyWhittakerModel (ψ w) (zc z w)) ≤ LinearMap.range (tensorToFunctions ψ 𝔉 z) := Submodule.span_le.2 (by
     rintro _ ⟨W, hW, rfl⟩

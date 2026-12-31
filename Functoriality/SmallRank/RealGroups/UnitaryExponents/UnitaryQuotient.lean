@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.Lemmas
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.IteratedInduction
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.SphericalFunctions
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.GindikinKarpelevich
-import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.InducedModules
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.CyclicVectors
 section
 open NumberField Matrix Finset

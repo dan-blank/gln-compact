@@ -1418,7 +1418,6 @@ end
 end
 section
 namespace EtaleCohomologyTheory
-alias kun := kunneth_mem_span_box
 alias fix_finite := fix_finite'
 alias exists_perfect_prod := exists_perfect_prod'
 alias perfect_of_inj := perfect_of_inj'

@@ -29,11 +29,6 @@ theorem TranscendenceDegreeLEOn.union {T T' : Set X} {e : ℕ} (h : Transcendenc
 
 theorem TranscendenceDegreeLEOn.empty (e : ℕ) : TranscendenceDegreeLEOn f ∅ e := fun _ _ _ _ _ _ h => h.elim
 
-theorem TranscendenceDegreeLEOn.iUnion {ι : Type} {T : ι → Set X} {e : ℕ} (h : ∀ i, TranscendenceDegreeLEOn f (T i) e) : TranscendenceDegreeLEOn f (⋃ i, T i) e :=
-  fun Ω _ _ x h1 h2 h3 => by
-    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp h3
-    exact h i Ω x h1 h2 hi
-
 abbrev resAlg (x : X) : Algebra κ (X.residueField x) :=
   (Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.toAlgebra
 

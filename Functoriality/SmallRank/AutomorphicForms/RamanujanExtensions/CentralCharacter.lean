@@ -26,7 +26,6 @@ import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.GroupRingCancel
 import Functoriality.SmallRank.Assembly.CMFields.Main
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.LargePowerSum
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.Statement
-import Functoriality.SmallRank.Statements.IndependentRestatements.Temperedness
 import Functoriality.SmallRank.Statements.Ramanujan.OneTemperedPlace
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SingleMember
 import Functoriality.SmallRank.AutomorphicForms.SatoTate.TemperedSystemExistence
@@ -52,21 +51,12 @@ theorem scalarDiagonal_mul (s t : Aˣ) : (blockScalarDiagonal n (s * t) : GL (Fi
   Units.ext (by simp only [Units.val_mul, scalarGL_val₂]; simp [smul_smul, mul_comm])
 theorem scalarGL_comm₃ (t : Aˣ) (g : GL (Fin n) A) : blockScalarDiagonal n t * g = g * blockScalarDiagonal n t :=
   Units.ext (by simp only [Units.val_mul, scalarGL_val₂]; simp)
-theorem partialDiagonal_zero (t : Aˣ) : (blockScalarDiagonal 0 t : GL (Fin n) A) = 1 := Units.ext (by simp [blockScalarDiagonal])
-theorem det_diagonal_glOne (t : Aˣ) : GeneralLinearGroup.det (blockScalarDiagonal 1 t : GL (Fin 1) A) = t :=
-  Units.ext (by simp [blockScalarDiagonal, GeneralLinearGroup.det])
 theorem gl1 (g : GL (Fin 1) A) : g = blockScalarDiagonal 1 (GeneralLinearGroup.det g) := by
   refine Units.ext ?_
   ext a b
   obtain rfl : a = 0 := Subsingleton.elim _ _
   obtain rfl : b = 0 := Subsingleton.elim _ _
   simp [blockScalarDiagonal, GeneralLinearGroup.det]
-theorem map_scalarDiagonal (f : A →+* B) (t : Aˣ) : GeneralLinearGroup.map f (blockScalarDiagonal n t : GL (Fin n) A) = blockScalarDiagonal n (Units.map (f : A →* B) t) := by
-  refine Units.ext ?_
-  ext a b
-  by_cases h : a = b
-  · subst h; simp [blockScalarDiagonal]
-  · simp [blockScalarDiagonal, h]
 def uu (ι : A →ₙ+* B) (x : Aˣ) : Bˣ := GeneralLinearGroup.det (emb (n := 1) ι (blockScalarDiagonal 1 x))
 theorem val_unitsMap_nonUnital (ι : A →ₙ+* B) (x : Aˣ) : ((uu ι x : Bˣ) : B) = 1 + ι (x - 1) := by
   simp [uu, emb, blockScalarDiagonal, GeneralLinearGroup.det]
@@ -90,9 +80,6 @@ theorem continuous_scalarDiagonal {B : Type} [CommRing B] [TopologicalSpace B] [
     refine continuous_matrix fun a b => ?_
     simp only [scalarGL_val₂, Matrix.smul_apply, smul_eq_mul]
     exact Units.continuous_coe_inv.mul continuous_const
-def uF (v : Pl F) (x : (v.adicCompletion F)ˣ) : (Ad F)ˣ := GeneralLinearGroup.det (finitePlaceEmbedding (n := 1) v (blockScalarDiagonal 1 x))
-theorem finitePlaceEmbedding_scalarGL {n : ℕ} (v : Pl F) (x : (v.adicCompletion F)ˣ) : finitePlaceEmbedding (n := n) v (blockScalarDiagonal n x) = blockScalarDiagonal n (uF v x) :=
-  emb_scalarGL₂ _ x
 theorem bound_one {x p C : ℝ} (hp : 0 < p) (h : ∀ k : ℕ, x ^ k * p ≤ C) (h0 : 0 ≤ x) : x ≤ 1 := by
   by_contra hx
   obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (C / p) (not_le.1 hx)
@@ -128,69 +115,9 @@ theorem exists_cc (f : Form F) : ∃ c, IsCentralCharacter₃ f c := by
     nlinarith [norm_nonneg (c z), norm_nonneg (c z⁻¹)]
 section
 variable {f : Form F} {c : (Ad F)ˣ →* ℂ}
-theorem cc_rat (h : IsCentralCharacter₃ f c) (a : Fˣ) : c (Units.map (algebraMap F (Ad F) : F →* Ad F) a) = 1 := by
-  obtain ⟨g₀, h₀⟩ : ∃ g, f.φ g ≠ 0 := Function.ne_iff.1 f.cusp.ne
-  have := f.cusp.inv (blockScalarDiagonal f.n a) g₀
-  rw [map_scalarDiagonal, h.cen] at this
-  exact mul_right_cancel₀ h₀ (this.trans (one_mul _).symm)
 def psi (c : (Ad F)ˣ →* ℂ) (g : G F 1) : ℂ := c (GeneralLinearGroup.det g)
 theorem psi_mul (g h : G F 1) : psi c (g * h) = psi c g * psi c h := by simp [psi]
 theorem psi_one : psi c 1 = 1 := by simp [psi]
-theorem psi_form (h : IsCentralCharacter₃ f c) : IsCuspForm (psi c) where
-  cont := h.cont.comp (Units.continuous_iff.2 ⟨Continuous.matrix_det Units.continuous_val, Continuous.matrix_det Units.continuous_coe_inv⟩)
-  inv γ g := by
-    rw [psi_mul]
-    conv_lhs => rw [gl1 γ, map_scalarDiagonal]
-    simp only [psi, det_diagonal_glOne]
-    rw [cc_rat h, one_mul]
-  cen z := ⟨c z, fun g => by rw [psi_mul]; simp only [psi, det_diagonal_glOne]⟩
-  bdd := ⟨1, fun g => (h.nrm _).le⟩
-  cusp i _ h1 := by omega
-  ne := fun e => by simpa [psi_one] using congrFun e 1
-def centralCharacterForm₃ (h : IsCentralCharacter₃ f c) : Form F := ⟨1, one_pos, psi c, psi_form h⟩
-theorem hecke_cen {n : ℕ} (v : Pl F) (t : GL (Fin n) (v.adicCompletion F)) (ht : ∀ k, t * k = k * t) (φ : G F n → ℂ)
-    (hk : ∀ k ∈ KO v n, ∀ g, φ (g * finitePlaceEmbedding v k) = φ g) (g : G F n) : hecke v t φ g = φ (g * finitePlaceEmbedding v t) := by
-  have e : MulAction.orbit (KO v n) (t : _ ⧸ KO v n) = {(t : _ ⧸ KO v n)} := by
-    ext x
-    simp only [Set.mem_singleton_iff]
-    constructor
-    · rintro ⟨k, rfl⟩
-      show ((k.1 * t : GL (Fin n) (v.adicCompletion F)) : _ ⧸ KO v n) = _
-      rw [← ht k.1]
-      exact (QuotientGroup.mk_mul_of_mem t k.2)
-    · rintro rfl; exact MulAction.mem_orbit_self _
-  simp only [hecke]
-  rw [e, finsum_mem_singleton]
-  obtain ⟨k, hk'⟩ := QuotientGroup.mk_out_eq_mul (KO v n) t
-  rw [hk', map_mul, ← mul_assoc]
-  exact hk _ k.2 _
-theorem esymm_card (a : Multiset ℂ) : a.esymm a.card = a.prod := by
-  simp [Multiset.esymm, Multiset.powersetCard_self]
-theorem cc_unif (h : IsCentralCharacter₃ f c) {v : Pl F} {a : Multiset ℂ} (hs : Sat v f.φ a) {ϖ : (v.adicCompletion F)ˣ} (hϖ : Unif v ϖ) :
-    c (uF v ϖ) = a.prod := by
-  obtain ⟨g₀, h₀⟩ : ∃ g, f.φ g ≠ 0 := Function.ne_iff.1 f.cusp.ne
-  have := hs.2.2 ϖ hϖ f.n le_rfl g₀
-  rw [hecke_cen v _ (scalarGL_comm₃ _) _ hs.2.1, finitePlaceEmbedding_scalarGL, ← scalarGL_comm₃, h.cen, ← hs.1, esymm_card] at this
-  simpa [h₀, hs.1] using this
-theorem cc_int (h : IsCentralCharacter₃ f c) {v : Pl F} {a : Multiset ℂ} (hs : Sat v f.φ a) (y : (v.adicCompletionIntegers F)ˣ) :
-    c (uF v (Units.map ((v.adicCompletionIntegers F).subtype : _ →* _) y)) = 1 := by
-  obtain ⟨g₀, h₀⟩ : ∃ g, f.φ g ≠ 0 := Function.ne_iff.1 f.cusp.ne
-  have := hs.2.1 (blockScalarDiagonal f.n (Units.map ((v.adicCompletionIntegers F).subtype : _ →* _) y)) ⟨blockScalarDiagonal f.n y, map_scalarDiagonal _ _⟩ g₀
-  rw [finitePlaceEmbedding_scalarGL, ← scalarGL_comm₃, h.cen] at this
-  exact mul_right_cancel₀ h₀ (this.trans (one_mul _).symm)
-theorem sat_psi (h : IsCentralCharacter₃ f c) {v : Pl F} {a : Multiset ℂ} (hs : Sat v f.φ a) : Sat v (psi c) {a.prod} := by
-  have hK : ∀ k ∈ KO v 1, ∀ g, psi c (g * finitePlaceEmbedding v k) = psi c g := by
-    rintro _ ⟨k, rfl⟩ g
-    rw [gl1 k, map_scalarDiagonal, psi_mul]
-    have : psi c (finitePlaceEmbedding v (blockScalarDiagonal 1 (Units.map ((v.adicCompletionIntegers F).subtype : _ →* _) (GeneralLinearGroup.det k)))) = 1 := cc_int h hs _
-    rw [this, mul_one]
-  refine ⟨rfl, hK, fun ϖ hϖ i hi g => ?_⟩
-  have hc : ∀ k : GL (Fin 1) (v.adicCompletion F), (blockScalarDiagonal 1 ϖ) * k = k * blockScalarDiagonal 1 ϖ := scalarGL_comm₃ _
-  interval_cases i
-  · rw [hecke_cen v _ (fun k => by rw [partialDiagonal_zero]; simp) _ hK, partialDiagonal_zero]; simp [Multiset.esymm, Multiset.powersetCard_zero_left]
-  · rw [hecke_cen v _ hc _ hK, psi_mul]
-    have : psi c (finitePlaceEmbedding v (blockScalarDiagonal 1 ϖ)) = a.prod := cc_unif h hs hϖ
-    rw [this]; simp [Multiset.esymm, Multiset.powersetCard_one, mul_comm]
 end
 end CyclicBaseChange.CentralCharacterForm
 end
@@ -276,22 +203,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.CentralCharacterForm
 variable {F : Type} [Field F] [NumberField F]
-theorem no_real_complex {w : InfinitePlace F} (e : w.Completion ≃+* ℝ) (e' : w.Completion ≃+* ℂ) : False := by
-  have : (e (e'.symm I)) ^ 2 = -1 := by rw [← map_pow, ← map_pow, I_sq]; simp
-  nlinarith [sq_nonneg (e (e'.symm I))]
-theorem real_unique {w : InfinitePlace F} (e e' : w.Completion ≃+* ℝ) : e = e' := by
-  have h : (e.symm.trans e').toRingHom = RingHom.id ℝ := Subsingleton.elim _ _
-  ext x
-  have : e' (e.symm (e x)) = e x := RingHom.congr_fun h (e x)
-  rw [RingEquiv.symm_apply_apply] at this
-  exact this.symm
-theorem complex_unique {w : InfinitePlace F} {τ : F →+* ℂ} (e e' : w.Completion ≃+* ℂ) (hc : Continuous e) (hc' : Continuous e')
-    (he : ∀ x : F, e (algebraMap F _ x) = τ x) (he' : ∀ x : F, e' (algebraMap F _ x) = τ x) : e = e' := by
-  have : (e : w.Completion → ℂ) = e' := (denseRange_coe (v := w)).equalizer hc hc' (funext fun x => by
-    have a := he (WithAbs.equiv w.1 x)
-    have b := he' (WithAbs.equiv w.1 x)
-    exact a.trans b.symm)
-  exact RingEquiv.ext (congrFun this)
 abbrev eE {w : InfinitePlace F} (hw : IsComplex w) : w.Completion ≃+* ℂ := ringEquivComplexOfIsComplex hw
 abbrev eB {w : InfinitePlace F} (hw : IsComplex w) : w.Completion ≃+* ℂ := (eE hw).trans (starRingAut : ℂ ≃+* ℂ)
 theorem continuous_complexCompletionEquiv {w : InfinitePlace F} (hw : IsComplex w) : Continuous (eE hw) := (isometry_extensionEmbedding w).continuous
@@ -304,19 +215,6 @@ theorem eB_algebraMap_eq_conjugate {w : InfinitePlace F} (hw : IsComplex w) (x :
   show conj (eE hw (algebraMap F _ x)) = _
   rw [complexCompletionEquiv_algebraMap]; rfl
 variable {f : Form F} {c : (Ad F)ˣ →* ℂ}
-theorem inf_psi_ex (h : IsCentralCharacter₃ f c) {τ : F →+* ℂ} {l} (hl : HasInfinitesimalCharacter τ f.φ l) : ∃ d, HasInfinitesimalCharacter τ (psi c) {d} := by
-  rcases isReal_or_isComplex (mk τ) with hr | hc
-  · refine ⟨elementaryLieDerivative (infinitePlaceEmbedding (mk τ) (ringEquivRealOfIsReal hr)) 0 0 (psi c) 1, fun e => ?_, fun e _ _ => (no_real_complex (ringEquivRealOfIsReal hr) e).elim⟩
-    obtain rfl := real_unique e (ringEquivRealOfIsReal hr)
-    exact infAt_psi h (hl.1 _)
-  · obtain ⟨e₀, h1, h2⟩ : ∃ e : (mk τ).Completion ≃+* ℂ, Continuous e ∧ ∀ x : F, e (algebraMap F _ x) = τ x := by
-      rcases embedding_mk_eq τ with e | e
-      · exact ⟨eE hc, continuous_complexCompletionEquiv hc, fun x => by rw [complexCompletionEquiv_algebraMap, e]⟩
-      · refine ⟨eB hc, continuous_eB hc, fun x => ?_⟩
-        rw [eB_algebraMap_eq_conjugate, e]; simp
-    refine ⟨elementaryLieDerivative (infinitePlaceEmbedding (mk τ) e₀) 0 0 (psi c) 1, fun e => (no_real_complex e (eE hc)).elim, fun e c1 c2 => ?_⟩
-    obtain rfl := complex_unique e e₀ c1 h1 c2 h2
-    exact infAt_psi h (hl.2 _ c1 c2)
 variable {𝕜 : Type} [RCLike 𝕜]
 def eu (z : 𝕜) : 𝕜ˣ := (NormedSpace.isUnit_exp z).unit
 theorem val_expUnit (z : 𝕜) : (eu z : 𝕜) = NormedSpace.exp z := rfl
@@ -513,22 +411,6 @@ theorem prod_snd {ι : Type} (S : Finset ι) (Z : ι → (Ad F)ˣ) (h : ∀ i, (
     rw [Finset.prod_insert ha]
     show (Z a).val.2 * (∏ i ∈ S, Z i).val.2 = 1
     rw [ih, h, one_mul]
-theorem sum_zero (hT : ∀ (z : (Ad F)ˣ) (t : ℝ), 0 < t → z.val.2 = 1 →
-      (∀ w, extensionEmbedding w (z.val.1 w) = t) → c z = 1) {s : (F →+* ℂ) → ℂ}
-    (hs : ∀ τ, HasInfinitesimalCharacter τ (psi c) {s τ}) : ∑ τ, s τ = 0 := by
-  choose Z hZ using place hs
-  have hc : ∀ t, ∏ w, c (Z w t) = 1 := fun t => by
-    rw [← map_prod]
-    refine hT _ (Real.exp t) (Real.exp_pos t) (prod_snd _ _ fun w => (hZ w).snd t) fun w => ?_
-    rw [prod_fst, Finset.prod_eq_single w (fun b _ h => (hZ b).ne t w h.symm) (by simp)]
-    exact (hZ w).self t
-  have hd := HasDerivAt.fun_finsetProd (u := Finset.univ) (f := fun w t => c (Z w t)) (x := (0 : ℝ))
-    (f' := fun w => ∑ τ with InfinitePlace.mk τ = w, s τ) fun w _ => (hZ w).der
-  simp only [hc] at hd
-  have e := hd.unique (hasDerivAt_const _ _)
-  simp only [(hZ _).zero, map_one, Finset.prod_const_one, one_smul] at e
-  rw [← Finset.sum_fiberwise Finset.univ InfinitePlace.mk s]
-  exact e
 end CyclicBaseChange.CentralCharacterForm
 end
 end
@@ -645,122 +527,6 @@ theorem boundEven : BoundEven := by
   have e : (ofUnitaryCusp π).rk = f.n := M.rk
   refine bd_of M Top.upgradeStatement_holds tr hq (Top.bdDn k tr (ofUnitaryCusp π) _ π.2.2 fun Q A' _ _ uA rA ρ mem => ?_)
   exact mem_bd (uA ρ mem) h8 he ((RamanujanGL6.TemperedGLSixSeven.rk_le mem).trans (rA.le.trans e.le))
-end CyclicBaseChange
-end
-end
-section
-open NumberField IsDedekindDomain Matrix Complex Filter RamanujanSelberg
-open NumberField.InfinitePlace.Completion
-open scoped Classical
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace CyclicBaseChange.CentralCharacterForm
-variable {F : Type} [Field F] [NumberField F]
-theorem sum_inf (hF : IsTotallyReal F ∨ IsCMField F) (f : Form F) (hT : CuspFormRestatements.TrivPos f) (h : ∀ᶠ v in cofinite, ∃ a, Sat v f.φ a)
-    {l : (F →+* ℂ) → Multiset ℂ} (hl : ∀ τ, HasInfinitesimalCharacter τ f.φ (l τ)) : ∑ τ, (l τ).sum = 0 := by
-  have := CyclicBaseChange.UnitaryStrongMultiplicityOne.neBot (F := F)
-  obtain ⟨k, _, -, ⟨σ⟩⟩ := CyclicBaseChange.modQ RamanujanSelberg.main F hF
-  obtain ⟨A, -, hd, hu⟩ := RamanujanSelberg.ClauseTransportFieldIso.setup RamanujanSelberg.tr σ
-  obtain ⟨c, hc⟩ := exists_cc f
-  obtain ⟨π, -, s, i, -⟩ := dnF F f
-  obtain ⟨x, hx⟩ := hd π
-  obtain ⟨ω, n1, hs1, hi⟩ := (CyclicBaseChange.A.dual_cusp_form_properties k).2.1 x
-  obtain ⟨y, hy⟩ := hu ω
-  obtain ⟨ρ, n2, s2, i2, -⟩ := dnF F (centralCharacterForm₃ hc)
-  obtain rfl : ρ = y := CyclicBaseChange.UnitaryStrongMultiplicityOne.strong_multiplicity_one_unitaryCusp ρ y (n2.trans (n1.symm.trans hy.hn)) (h.mono fun v ⟨a, ha⟩ => by
-    have e1 := (s2 v {a.prod} (sat_psi hc ha)).2
-    have e2 := s v a ha
-    have t1 : sph x (A v) := (hx.hsph v).2 e2.1
-    have e3 := hs1 (A v) t1
-    have t2 : sph y v := (hy.hsph v).1 e3.1
-    have e4 := hx.hsat v e2.1
-    have p1 := (((CyclicBaseChange.A.plK' k).2.2 x).2 (A v) t1).1
-    have p2 := (((CyclicBaseChange.A.plK' k).2.2 ω).2 (A v) e3.1).1
-    have e5 := hy.hsat v t2
-    rw [e1, ← e5, ← p2, e3.2, p1, e4, e2.2])
-  have hd' : ∀ τ, HasInfinitesimalCharacter τ (psi c) {(l τ).sum} := fun τ => by
-    obtain ⟨d, hd⟩ := inf_psi_ex hc (hl τ)
-    have e1 : inf ρ τ = {d} := i2 τ _ hd
-    rw [← hy.hinf, hi, hx.hinf, i τ _ (hl τ)] at e1
-    rw [Multiset.singleton_inj.1 e1]
-    exact hd
-  refine sum_zero (fun z t ht h2 h3 => ?_) hd'
-  obtain ⟨g₀, h₀⟩ : ∃ g, f.φ g ≠ 0 := Function.ne_iff.1 f.cusp.ne
-  have := hT z t ht h2 h3 g₀
-  rw [hc.cen] at this
-  exact mul_right_cancel₀ h₀ (this.trans (one_mul _).symm)
-def lev (m : Pl F →₀ ℕ) : Ideal (𝓞 F) := m.prod fun v e => v.asIdeal ^ e
-theorem lev_ne (m : Pl F →₀ ℕ) : lev m ≠ ⊥ := by
-  refine Finset.prod_ne_zero_iff.2 fun v _ => pow_ne_zero _ v.ne_bot
-theorem lev_norm (m : Pl F →₀ ℕ) : (Ideal.absNorm (lev m) : ℝ) = m.prod fun v e => q v ^ e := by
-  simp [lev, Finsupp.prod, map_prod, map_pow, q]
-theorem pow_dvd_lev (m : Pl F →₀ ℕ) (v : Pl F) : v.asIdeal ^ m v ∣ lev m := by
-  by_cases h : v ∈ m.support
-  · exact Finset.dvd_prod_of_mem (fun v => v.asIdeal ^ m v) h
-  · rw [Finsupp.notMem_support_iff.1 h, pow_zero]; exact one_dvd _
-theorem dvd_lev (m : Pl F →₀ ℕ) (v : Pl F) : v.asIdeal ∣ lev m ↔ v ∈ m.support := by
-  constructor
-  · intro h
-    obtain ⟨w, hw, h⟩ := (Prime.dvd_finsetProd_iff v.prime _).1 h
-    have h2 := v.prime.dvd_of_dvd_pow h
-    have : w.asIdeal = v.asIdeal := w.isMaximal.eq_of_le v.isPrime.ne_top (Ideal.le_of_dvd h2)
-    rwa [← HeightOneSpectrum.ext this]
-  · exact fun h => (dvd_pow_self _ (Finsupp.mem_support_iff.1 h)).trans (pow_dvd_lev m v)
-def valI (v : Pl F) (e : ℕ) : Ideal (v.adicCompletionIntegers F) where
-  carrier := {x | Valued.v (x : v.adicCompletion F) ≤ WithZero.exp (-(e : ℤ))}
-  add_mem' := fun {a b} ha hb => by
-    show Valued.v ((a + b : v.adicCompletionIntegers F) : v.adicCompletion F) ≤ _
-    rw [AddMemClass.coe_add]
-    exact Valuation.map_add_le _ ha hb
-  zero_mem' := by simp
-  smul_mem' := fun c x hx => by
-    show Valued.v ((c * x : v.adicCompletionIntegers F) : v.adicCompletion F) ≤ _
-    rw [MulMemClass.coe_mul, map_mul]
-    exact (mul_le_of_le_one_left' c.2).trans hx
-theorem lev_level {f : Form F} {m : Pl F →₀ ℕ} (hL : CuspFormRestatements.Level f m) : CyclicBaseChange.HasLevel (lev m) f.φ := by
-  intro v k hk g
-  refine hL v _ ⟨k, rfl⟩ (fun a b => ?_) g
-  have h1 : (lev m).map (algebraMap (𝓞 F) (v.adicCompletionIntegers F)) ≤ valI v (m v) := by
-    refine Ideal.map_le_iff_le_comap.2 fun x hx => ?_
-    have hx' : x ∈ v.asIdeal ^ m v := Ideal.le_of_dvd (pow_dvd_lev m v) hx
-    rw [Ideal.mem_comap]
-    show Valued.v ((algebraMap (𝓞 F) (v.adicCompletionIntegers F) x : v.adicCompletionIntegers F) : v.adicCompletion F) ≤ _
-    rw [HeightOneSpectrum.algebraMap_adicCompletionIntegers_apply, HeightOneSpectrum.valuedAdicCompletion_eq_valuation',
-      HeightOneSpectrum.valuation_of_algebraMap]
-    exact (v.intValuation_le_pow_iff_mem x _).2 hx'
-  have hm : Valued.v (((k.val - 1) a b : v.adicCompletionIntegers F) : v.adicCompletion F) ≤ WithZero.exp (-(m v : ℤ)) := h1 (hk a b)
-  have e : ((GeneralLinearGroup.map (v.adicCompletionIntegers F).subtype k).val - 1) a b =
-      (((k.val - 1) a b : v.adicCompletionIntegers F) : v.adicCompletion F) := by
-    by_cases h : a = b
-    · subst h; simp
-    · simp [h]
-  rw [e]; exact hm
-end CyclicBaseChange.CentralCharacterForm
-namespace CyclicBaseChange
-open CentralCharacterForm
-theorem oneToAll_of_oneAny (h : OneAny) : CuspFormRestatements.OneToAll := fun F _ _ hF f hI hT =>
-  have t := h F hF f hI hT
-  ⟨t.1, t.2.1, t.2.2.1⟩
-theorem restated_noSiegel (h : NoSiegel) : CuspFormRestatements.NoSiegel := by
-  intro n hn
-  obtain ⟨c, hc, H⟩ := h n hn
-  refine ⟨c, hc, fun F _ _ hF f hfn ht hp m a l hL hs hi => ?_⟩
-  have sup : ∀ v : Pl F, ¬ v.asIdeal ∣ lev m ↔ v ∉ m.support := fun v => not_congr (dvd_lev m v)
-  have eig : ∀ᶠ v in cofinite, ∃ a, Sat v f.φ a :=
-    ((Finset.finite_toSet m.support).eventually_cofinite_notMem).mono fun v hv => ⟨a v, hs v (by simpa using hv)⟩
-  have : Infinite (Pl F) := CyclicBaseChange.ConjugateCuspForm.infinite_finitePlace_type
-  obtain ⟨v₀⟩ : Nonempty (Pl F) := inferInstance
-  have T := temperedOfTemperedAtOnePlace_holds F hF f eig ⟨v₀, ht.1 v₀⟩
-  obtain ⟨L, d, hP, hz⟩ := H F hF f (lev m) l a hfn
-    ⟨lev_ne m, lev_level hL, fun v hv => hs v ((sup v).1 hv), hi, sum_inf hF f hp eig hi⟩
-    fun v hv z hzm => T.2.2.2.1 v _ (hs v ((sup v).1 hv)) z hzm
-  have hsz : size (lev m) l = CuspFormRestatements.cond m l := by simp only [size, CuspFormRestatements.cond, lev_norm]
-  refine ⟨L, ⟨d, fun s h1 => ?_⟩, fun σ h1 _ => hz σ (by rwa [hsz])⟩
-  have := ((Equiv.subtypeEquivRight fun v => (sup v).symm).hasProd_iff).2 (hP s h1)
-  convert this using 1
-  funext v
-  simp only [Function.comp, inverseEulerFactor, Multiset.prod_map_inv]
-  rfl
 end CyclicBaseChange
 end
 end

@@ -242,9 +242,6 @@ lemma typePlaces_far (y : ThreeTypePlaces m m' h K T ix q t t' S) {a b : Fin 3} 
 lemma notMem_of_threeTypePlaces (y : ThreeTypePlaces m m' h K T ix q t t' S) {l : ℕ} (hP : P ∈ PlacesOverIndex K T ix i) (hl : l.Prime) (n : l ≠ q i) :
     (l : Zb) ∉ P := fun x => n (prime_unique hP.1.ne_top hl (y.pr i).1 x (prime_mem_of_threeTypePlaces y hP))
 
-lemma prime_notMem_of_threeTypePlaces (y : ThreeTypePlaces m m' h K T ix q t t' S) {r : ℕ} (hP : P ∈ PlacesOverIndex K T ix i) (hr : r.Prime) (n : r ≠ q i) :
-    (r : Zb) ∉ P := notMem_of_threeTypePlaces y hP hr n
-
 end
 
 lemma lt_primeOrderBound (n : ℕ) : n < PrimeOrderBound n := by
@@ -1004,9 +1001,6 @@ lemma typePlaces_dec (y : TypePlaceRepresentatives m h K F T ix q t S) (KF : K �
 
 lemma typePlaces_spl (y : TypePlaceRepresentatives m h K F T ix q t S) (KF : K ≤ F) (hP : P ∈ PlacesOverIndex K T ix i) : Spl K P :=
   fun _ hg => typePlaces_dec y KF hP hg.1
-
-lemma split_of_typePlaceRepresentatives (y : TypePlaceRepresentatives m h K F T ix q t S) (hP : P ∈ PlacesOverIndex K T ix i) : Spl F P :=
-  fun _ hg => dec_le_of_typePlaceRepresentatives y hP hg.1
 
 lemma typePlaces_qq (y : TypePlaceRepresentatives m h K F T ix q t S) (KF : K ≤ F) (hP : P ∈ PlacesOverIndex K T ix i) : GaloisComparison.qq K P = q i := by
   have := hP.1

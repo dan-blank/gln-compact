@@ -210,58 +210,29 @@ lemma fL : Fd (Lp ⊔ L) := hg.fd_tr b.sw.fd b.rs.tr
 lemma lp : l.Prime := Fact.out
 lemma N0 : 0 < N := (by have := b.sw.par.three; omega)
 
-lemma τne : τ ^ N ≠ c := by
-  obtain ⟨P, hP, hl⟩ := ex_over b.lp
-  exact sub_ne_zero.1 (b.rs.good P hP hl).2.1
-
 variable {k : Fld} (fk : Fd k) (lk : Lp ⊔ L ≤ k)
 include fk lk
 lemma fd : FiniteDimensional ℚ k := fk.1.fd
 lemma k0 : K0 N n u ≤ k := b.sw.k0.trans (le_sup_right.trans lk)
 lemma const_mem_plusField : c ∈ kp k := mh1.maximalReal_mono (le_sup_right.trans lk) b.sw.const_mem_plusField
-lemma τkp : τ ∈ kp k := hf.totallyReal_le_maximalRealSubfield b.rs.tr (le_sup_left.trans lk) b.rs.mem
 lemma ck : c ∈ k := (inf_le_left : kp k ≤ k) (b.const_mem_plusField fk lk)
-lemma τk : τ ∈ k := (inf_le_left : kp k ≤ k) (b.τkp fk lk)
 lemma z0 : (0 : Qb) ^ N ≠ c := by
   rw [zero_pow b.N0.ne']
   exact b.sw.c0.symm
 
-lemma rl : IsRep (Gal k) (Fl.R c τ) := Fl.rep k c τ (b.fd fk lk) (b.k0 fk lk) (b.ck fk lk) (b.τk fk lk) b.sw.c0 b.τne
 lemma r0 : IsRep (Gal k) (Fl.R c 0) :=
   Fl.rep k c 0 (b.fd fk lk) (b.k0 fk lk) (b.ck fk lk) (zero_mem _) b.sw.c0 (b.z0 fk lk)
-lemma rp : IsRep (Gal k) (Fp.R c τ) := Fp.rep k c τ (b.fd fk lk) (b.k0 fk lk) (b.ck fk lk) (b.τk fk lk) b.sw.c0 b.τne
-
 lemma isCharacter_inv_towerChar : TensorProductLifting.IsCh (Gal k) fun g => (ψl g)⁻¹ :=
   WeilDeligneTheory.A.isWeilCharacter_inv (hf.isCharacter_of_isRep₂ (b.sw.ψrl.mono (Gal_anti (le_sup_right.trans lk))))
-lemma chp : TensorProductLifting.IsCh (Gal k) fun g => (ψp g)⁻¹ :=
-  WeilDeligneTheory.A.isWeilCharacter_inv (hf.isCharacter_of_isRep₂ (b.sw.ψrp.mono (Gal_anti (le_sup_right.trans lk))))
 lemma isConjDualFiniteOrderChar_teichmuller₂ : IsConjDualFiniteOrderChar k fun g => CharacterTwistImage.teichmullerUnitLift l (η' g) := CharacterTwistImage.isConjDualFiniteOrderChar_mono b.fL fk lk (CharacterTwistImage.cd_teichmullerUnitLift b.rs.cdL)
 lemma chη : TensorProductLifting.IsCh (Gal k) fun g => CharacterTwistImage.teichmullerUnitLift l (η' g) :=
   CharacterTwistImage.isCh_of_isHom_of_sm (b.isConjDualFiniteOrderChar_teichmuller₂ fk lk).hom (b.isConjDualFiniteOrderChar_teichmuller₂ fk lk).sm
 lemma isCharacter_chi₃ : TensorProductLifting.IsCh (Gal k) (chi ψl η') := WeilDeligneTheory.A.isWeilCharacter_mul (b.isCharacter_inv_towerChar fk lk) (b.chη fk lk)
 
-lemma rVl : IsRep (Gal k) (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹) := AutomorphicRepresentationsGL.rep_tw (b.rl fk lk) (b.isCharacter_inv_towerChar fk lk)
 lemma rW : IsRep (Gal k) (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) := AutomorphicRepresentationsGL.rep_tw (b.r0 fk lk) (b.isCharacter_inv_towerChar fk lk)
 lemma rR : IsRep (Gal k) (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) := AutomorphicRepresentationsGL.rep_tw (b.r0 fk lk) (b.isCharacter_chi₃ fk lk)
-lemma rVp : IsRep (Gal k) (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) := AutomorphicRepresentationsGL.rep_tw (b.rp fk lk) (b.chp fk lk)
-
 lemma out_L {s : G} (hs : s ∈ Gal (kp k)) (sn : s ∉ Gal k) : s ∈ Gal (kp L) ∧ s ∉ Gal L :=
   ⟨Gal_anti (mh1.maximalReal_mono (le_sup_right.trans lk)) hs, fun z => sn (BrauerDescentCMFields.cm_key b.sw.fd fk (le_sup_right.trans lk) ⟨hs, z⟩)⟩
-
-lemma polarised_twist_at_l : Pol (kp k) k (eps l) (gen (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹)) :=
-  pol_psi' Fl b.sw.par fk (b.k0 fk lk) (b.const_mem_plusField fk lk) (b.τkp fk lk) b.sw.c0 b.τne
-    (hf.isCharacter_of_isRep₂ (b.sw.ψrl.mono (Gal_anti (le_sup_right.trans lk)))).1
-    fun s hs sn g hg => b.sw.ψcd s (b.out_L fk lk hs sn).1 (b.out_L fk lk hs sn).2 g (Gal_anti (le_sup_right.trans lk) hg)
-lemma polarised_twist_at_p : Pol (kp k) k (eps p) (gen (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹)) :=
-  pol_psi' Fp b.sw.par fk (b.k0 fk lk) (b.const_mem_plusField fk lk) (b.τkp fk lk) b.sw.c0 b.τne
-    (hf.isCharacter_of_isRep₂ (b.sw.ψrp.mono (Gal_anti (le_sup_right.trans lk)))).1
-    fun s hs sn g hg => b.sw.psiConjugateDual s (b.out_L fk lk hs sn).1 (b.out_L fk lk hs sn).2 g (Gal_anti (le_sup_right.trans lk) hg)
-lemma polarised_twisted_fermat_fibre : Pol (kp k) k (eps l) (gen (TensorProductLifting.tw (Fl.R c 0) (chi ψl η'))) := by
-  have h := pol_psi' Fl (τ := 0) b.sw.par fk (b.k0 fk lk) (b.const_mem_plusField fk lk) (zero_mem _) b.sw.c0 (b.z0 fk lk)
-    (hf.isCharacter_of_isRep₂ (b.sw.ψrl.mono (Gal_anti (le_sup_right.trans lk)))).1
-    fun s hs sn g hg => b.sw.ψcd s (b.out_L fk lk hs sn).1 (b.out_L fk lk hs sn).2 g (Gal_anti (le_sup_right.trans lk) hg)
-  have := CharacterTwistImage.pol_tw (b.isConjDualFiniteOrderChar_teichmuller₂ fk lk) h
-  rwa [CharacterTwistImage.tw_tw] at this
 
 end B1
 
@@ -279,18 +250,6 @@ lemma e₁ : (((τ₁ ^ N - c₁ : Zb)) : Qb) = (τ ^ N - c) * (((m : Zb) ^ N : 
   have h2 : algebraMap Zb Qb c₁ = c * (m : Qb) ^ N := b.hc
   simp only [map_sub, map_pow, map_natCast, h1, h2]
   ring
-lemma τ₁ne : (τ₁ : Qb) ^ N ≠ (c₁ : Qb) := by
-  intro z
-  have : (((τ₁ ^ N - c₁ : Zb)) : Qb) = 0 := by
-    show algebraMap Zb Qb _ = 0
-    rw [map_sub, map_pow]
-    exact sub_eq_zero.2 z
-  rw [b.e₁] at this
-  rcases mul_eq_zero.1 this with h | h
-  · exact b.τne (sub_eq_zero.1 h)
-  · have : (m : Qb) ^ N = 0 := by simpa using h
-    exact pow_ne_zero _ b.cast_ne_zero_algClosure this
-
 lemma atl {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) : c₁ ∉ P ∧ τ₁ ^ N - c₁ ∉ P := by
   have mP := not_mem_nat hP b.lp hl b.ml
   have wP : (m : Zb) ^ N ∉ P := fun z => mP (hP.isPrime.mem_of_pow_mem _ z)
@@ -306,34 +265,16 @@ lemma neg_c {P : Ideal Zb} (h : c₁ ∉ P) : (0 : Zb) ^ N - c₁ ∉ P := by
 lemma hz : (((0 : Zb)) : Qb) = 0 * (m : Qb) := by simp
 
 lemma fK : FiniteDimensional ℚ (Lp ⊔ L : Fld) := b.fL.1.fd
-lemma decl {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) : Dec P ≤ Gal (Lp ⊔ L) := fun g hg => by
-  have h0 := b.sw.lsplit P hP hl hg
-  exact mem_Gal_sup.2 ⟨b.rs.splL P hP hl ⟨hg, Gal_anti (inf_le_left : kp L ≤ L) h0⟩, h0⟩
 lemma omD {P : Ideal Zb} (hP : P.IsMaximal) (h : (l : Zb) ∈ P) {g : G} (hg : g ∈ loc (Lp ⊔ L) P) :
     CharacterTwistImage.teichmullerUnitLift l (η' g) = 1 := by
   rw [b.rs.trivL P hP (.inr h) g hg, map_one]
 
 lemma o_l {P : Ideal Zb} (o : Off B P) : (l : Zb) ∉ P := o l b.lB b.lp
-lemma o_p {P : Ideal Zb} (o : Off B P) : (p : Zb) ∉ P := o p b.pB Fact.out
 lemma o_N {P : Ideal Zb} (hP : P.IsMaximal) (o : Off B P) : (N : Zb) ∉ P := fun z => by
   obtain ⟨q, hq, hqP⟩ := CyclotomicCyclicStep.prime_in hP
   by_cases d : q ∣ N
   · exact o q (b.PrimeDivisorsMemAllRanks q hq d) hq hqP
   · exact not_mem_nat hP hq hqP d z
-
-lemma uVl {P : Ideal Zb} (hP : P.IsMaximal) (o : Off B P) : Unram (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹) := fun g hg => by
-  obtain ⟨h0, h1, -, u2, -⟩ := b.off P hP o
-  have fk := b.fL
-  have e : (ψl g)⁻¹ = 1 := by rw [c1_one (u2 g ⟨hg.1, Gal_anti le_sup_right hg.2⟩), inv_one]
-  rw [CharacterTwistImage.tw_one e]
-  exact unr_sc Fl (b.fd fk le_rfl) (b.k0 fk le_rfl) (b.ck fk le_rfl) (b.τk fk le_rfl) b.m0 b.hc b.hτ hP (b.o_l o) (b.o_N hP o) h0 h1 g hg
-
-lemma uVp {P : Ideal Zb} (hP : P.IsMaximal) (o : Off B P) : Unram (Lp ⊔ L) P (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) := fun g hg => by
-  obtain ⟨h0, h1, u2, -⟩ := b.off P hP o
-  have fk := b.fL
-  have e : (ψp g)⁻¹ = 1 := by rw [c1_one (u2 g ⟨hg.1, Gal_anti le_sup_right hg.2⟩), inv_one]
-  rw [CharacterTwistImage.tw_one e]
-  exact unr_sc Fp (b.fd fk le_rfl) (b.k0 fk le_rfl) (b.ck fk le_rfl) (b.τk fk le_rfl) b.m0 b.hc b.hτ hP (b.o_p o) (b.o_N hP o) h0 h1 g hg
 
 lemma uR {P : Ideal Zb} (hP : P.IsMaximal) (o : Off B P) : Unram (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) := fun g hg => by
   obtain ⟨h0, -, -, u2, -, u3⟩ := b.off P hP o
@@ -350,13 +291,6 @@ lemma NP : (N : Zb) ∉ P := not_mem_nat hP b.lp hl b.sw.lN
 lemma tK : LocalLiftingRing.At l (Lp ⊔ L) P := ⟨b.fK, hP, hl⟩
 lemma place_condition_at_prime : LocalLiftingRing.At l L P := ⟨inferInstance, hP, hl⟩
 
-lemma boxτ : TameTaylorWilesSystems.Box n (N - 2) (Lp ⊔ L) P (Fl.R c τ) := by
-  have a := b.atl hP hl
-  have fd := b.fL
-  have lk : Lp ⊔ L ≤ Lp ⊔ L := le_rfl
-  exact box_sc Fl hLw (b.fd fd lk) (b.k0 fd lk) (b.ck fd lk) (b.τk fd lk) b.m0 b.hc b.hτ hP hl (b.NP hLw hP hl) a.1 a.2
-    (b.rl fd lk) (Fl.rep (Lp ⊔ L) c₁ τ₁ (b.fd fd lk) (b.k0 fd lk) (mem_c (b.ck fd lk) b.hc) (mem_t (b.τk fd lk) b.hτ) b.c₁ne b.τ₁ne)
-
 lemma box0 : TameTaylorWilesSystems.Box n (N - 2) (Lp ⊔ L) P (Fl.R c 0) := by
   have a := b.atl hP hl
   have fd := b.fL
@@ -366,12 +300,6 @@ lemma box0 : TameTaylorWilesSystems.Box n (N - 2) (Lp ⊔ L) P (Fl.R c 0) := by
       show (algebraMap Zb Qb 0) ^ N ≠ _
       rw [map_zero, zero_pow b.N0.ne']
       exact b.c₁ne.symm))
-
-lemma isoRed : Iso (loc (Lp ⊔ L) P) (red (Fl.R c τ)) (red (Fl.R c 0)) := by
-  obtain ⟨X, hX⟩ := b.rs.isoL
-  refine iso_symm ⟨X, fun g hg => ?_⟩
-  have gL : g ∈ loc (Lp ⊔ L) P := ⟨hg.1, Gal_anti (le_rfl : Lp ⊔ L ≤ Lp ⊔ L) hg.2⟩
-  rw [hX g gL.2, CharacterTwistImage.tw_one (b.rs.trivL P hP (.inr hl) g gL)]
 
 lemma dη : PadicHodge.D.dR n l (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) (eta l n) := by
   have r0 : IsRep (Gal L) (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) :=
@@ -385,21 +313,6 @@ lemma crisψ (hS : PolarisedDeformation.K.Sim) : PadicHodge.D.cris 1 l (Lp ⊔ L
   have c := (hLw.res 1 l L (Lp ⊔ L) P (c1 ψl) (c1 ψl) (b.place_condition_at_prime hLw hP hl) (b.tK hLw hP hl) (inf_le_inf_left _ (Gal_anti (le_sup_right : L ≤ Lp ⊔ L)))
     (b.sw.ψrl.mono loc_le) i1 ⟨1, fun g _ => by simp⟩).1 (b.sw.ψl1 P hP hl)
   exact cris_inv hS (b.tK hLw hP hl) i1 (hu.isRep_mono loc_le (hf.rep_of (b.isCharacter_inv_towerChar b.fL (le_rfl : Lp ⊔ L ≤ Lp ⊔ L)))) c
-
-lemma box_twisted_family_fibre (hS : PolarisedDeformation.K.Sim) (hw : ∀ (R R' : Rep n (Ol l)) (μ : HodgeTateWeightFamily l), LocalLiftingRing.At l (Lp ⊔ L) P → Dec P ≤ Gal (Lp ⊔ L) → IsRep (loc (Lp ⊔ L) P) R →
-      IsRep (loc (Lp ⊔ L) P) R' → Iso (loc (Lp ⊔ L) P) (red R) (red R') → TameTaylorWilesSystems.Box n (N - 2) (Lp ⊔ L) P R → TameTaylorWilesSystems.Box n (N - 2) (Lp ⊔ L) P R' →
-      PadicHodge.D.dR n l (Lp ⊔ L) P R' μ → PadicHodge.D.dR n l (Lp ⊔ L) P R μ) :
-    TameTaylorWilesSystems.Box n (n - 1) (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹) := by
-  have fd := b.fL
-  have lk : Lp ⊔ L ≤ Lp ⊔ L := le_rfl
-  have B0' := b.box0 (n := n) hLw hP hl
-  have Bτ := b.boxτ hLw hP hl
-  obtain ⟨c0, M, d0, -⟩ := id B0'
-  have i1 := (b.rl fd lk).mono (loc_le (P := P))
-  have i0 := (b.r0 fd lk).mono (loc_le (P := P))
-  have d1 := hw _ _ M (b.tK hLw hP hl) (b.decl hP hl) i1 i0 (b.isoRed hLw hP hl) Bτ B0' d0
-  exact box_tw hS hLw (b.tK hLw hP hl) i1 i0 (hu.isRep_mono loc_le (hf.rep_of (b.isCharacter_inv_towerChar fd lk))) Bτ.1 (b.crisψ hLw hP hl hS) d1 d0
-    (b.dη hLw hP hl) ((b.rVl fd lk).mono loc_le) ((b.rW fd lk).mono loc_le)
 
 lemma crystalline_twisted_fermat_fibre (hS : PolarisedDeformation.K.Sim) : PadicHodge.D.cris n l (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) ∧
     PadicHodge.D.dR n l (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) (eta l n) := by
@@ -730,16 +643,6 @@ namespace B1
 variable (b : B1 ιp ιl Fp Fl C L c r ψp ψl Lp τ η η' D₀ e m c₁ τ₁ B μ)
 include b
 
-lemma residual_iso_twisted_fibres : Iso (Gal (Lp ⊔ L)) (red (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹)) (red (TensorProductLifting.tw (Fl.R c 0) (chi ψl η'))) := by
-  have h := b.rs.isoL
-  have h2 := iso_symm (CharacterTwistImage.iso_tw (fun g => CharacterTwistImage.residueUnit₃ l (ψl g)⁻¹) h)
-  rw [CharacterTwistImage.red_tw, CharacterTwistImage.red_tw]
-  rw [CharacterTwistImage.tw_tw] at h2
-  convert h2 using 2
-  funext g
-  simp only [chi, map_mul, CharacterTwistImage.residueUnit_teichmullerUnitLift]
-  exact mul_comm _ _
-
 lemma redR : red (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) = TensorProductLifting.tw (red (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹)) η' := by
   rw [CharacterTwistImage.red_tw, CharacterTwistImage.red_tw, CharacterTwistImage.tw_tw]
   congr 1
@@ -748,20 +651,6 @@ lemma redR : red (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) = TensorProd
 
 lemma big_residual_twisted_fermat_fibre : Big (Lp ⊔ L) (red (TensorProductLifting.tw (Fl.R c 0) (chi ψl η'))) := by
   rw [b.redR]; exact b.bo.bigW
-lemma big_residual_twisted_family_fibre : Big (Lp ⊔ L) (red (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹)) := big_iso (iso_symm b.residual_iso_twisted_fibres) b.big_residual_twisted_fermat_fibre
-
-lemma reduction_twist_teichmuller : red (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g)) = TensorProductLifting.tw (red r) η := by
-  rw [CharacterTwistImage.red_tw]
-  congr 1
-  funext g
-  simp only [CharacterTwistImage.residueUnit_teichmullerUnitLift]
-
-lemma bigr : Big (Lp ⊔ L) (red (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g))) := by
-  rw [b.reduction_twist_teichmuller]; exact b.bo.bigr
-lemma iV : Iso (Gal (Lp ⊔ L)) (red (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g))) (red (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹)) :=
-  CharacterTwistImage.red_iso b.rs.isoP
-lemma big_image_twisted_fibre_mod_p : Big (Lp ⊔ L) (red (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹)) := big_iso b.iV b.bigr
-
 lemma char_mul_conj_eq_cyclotomic_pow {s : G} (hs : s ∈ Gal (kp (Lp ⊔ L))) (sn : s ∉ Gal (Lp ⊔ L)) {g : G} (hg : g ∈ Gal (Lp ⊔ L)) :
     ((chi ψl η' g : Ol l) : Ql l) * ((chi ψl η' (s * g * s⁻¹) : Ol l) : Ql l) = eps l g ^ (N - n - 1) := by
   obtain ⟨o1, o2⟩ := b.out_L b.fL le_rfl hs sn
@@ -834,73 +723,6 @@ theorem seed [NumberField (Lp ⊔ L : Fld)] (hS : SeedX) (hLw : LocalLiftingRing
     (hf.rep_of (b.isCharacter_chi₃ fL le_rfl)) (fun s hs sn g hg => b.char_mul_conj_eq_cyclotomic_pow hs sn hg) (fun P hP hl => b.crystalline_twisted_fermat_fibre hLw hP hl hSim)
     hσ (fun i hi => (congrArg σ (Fin.ext hi)).trans hσ0) (fun P hP => b.split_or_inertia_le_gal_cyclotomic_tower hσ hσ0 P hP) ⟨B, fun P hP o => b.uR hP o⟩
     (TensorProductLifting.irr_gen (mm1.irr_mono inf_le_left b.big_residual_twisted_fermat_fibre.1))
-
-lemma fM : Fd ((Lp ⊔ L) ⊔ cyc N) := fd_M b.sw.par (one_lt b.sw.par) b.fL (b.k0 b.fL le_rfl)
-lemma lM : Lp ⊔ L ≤ (Lp ⊔ L) ⊔ cyc N := le_sup_left
-
-lemma tr_M {P : Ideal Zb} (hP : P.IsMaximal) (o : Off B P) {φ : G} (hφ : IsFrob ((Lp ⊔ L) ⊔ cyc N) P φ) {k : ℕ} (k0 : 0 < k) :
-    ιp (gen (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) (φ⁻¹ ^ k)).val.trace =
-      ιl (gen (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹) (φ⁻¹ ^ k)).val.trace := by
-  have fM := b.fM
-  have lM := b.lM
-  have := hP
-  have fd := b.fd fM lM
-  obtain ⟨h0, h1, uP, uL, cmp, -⟩ := b.off P hP o
-  have hq : GaloisComparison.qq ((Lp ⊔ L) ⊔ cyc N) P ≡ 1 [MOD N] := qq_modEq_one_of_isFrob (one_lt b.sw.par) (b.o_N hP o) Gal_sup_le_right hφ
-  have hr : GaloisComparison.qq ((Lp ⊔ L) ⊔ cyc N) P ^ k ≡ 1 [MOD N] := by simpa using hq.pow k
-  have tl := tr_sc Fl fd (b.k0 fM lM) (b.ck fM lM) (b.τk fM lM) b.m0 b.hc b.hτ hP (b.o_l o) (b.o_N hP o) h0 h1 hφ k0 hr
-  have tp := tr_sc Fp fd (b.k0 fM lM) (b.ck fM lM) (b.τk fM lM) b.m0 b.hc b.hτ hP (b.o_p o) (b.o_N hP o) h0 h1 hφ k0 hr
-  rw [gen_tw_tr, gen_tw_tr, tl, tp]
-  have leLM : L ≤ (Lp ⊔ L) ⊔ cyc N := le_sup_right.trans lM
-  obtain ⟨ψ₀, hψ⟩ := WeilDeligneTheory.ex_frob L P
-  obtain ⟨f, -, hqf⟩ := WeilDeligneTheory.exists_residueCard_eq_pow₃ leLM P
-  have homl : IsHom (Gal L) ψl := (hf.isCharacter_of_isRep₂ b.sw.ψrl).1
-  have homp : IsHom (Gal L) ψp := (hf.isCharacter_of_isRep₂ b.sw.ψrp).1
-  have el := frob_gen leLM homl hqf (fun g hg => c1_one (uL g hg)) hφ hψ
-  have ep := frob_gen leLM homp hqf (fun g hg => c1_one (uP g hg)) hφ hψ
-  have A : cu ιp (ψp ψ₀⁻¹) = cu ιl (ψl ψ₀⁻¹) := Units.ext (cmp ψ₀ hψ)
-  have mφ : φ⁻¹ ∈ Gal L := Gal_anti leLM (inv_mem hφ.1)
-  have B' : cu ιp (ψp (φ⁻¹ ^ k))⁻¹ = cu ιl (ψl (φ⁻¹ ^ k))⁻¹ := by
-    rw [homp.pow mφ, homl.pow mφ, ep, el, map_inv, map_inv, map_pow, map_pow, map_pow, map_pow, A]
-  have B2 := congrArg (fun x : ℂˣ => (x : ℂ)) B'
-  simp only [coe_complexUnit_eq] at B2
-  rw [map_mul, map_mul, B2, map_mul, map_mul, map_pow, map_pow, map_neg, map_neg, map_one, map_one, b.sw.comp]
-
-theorem charpoly_eq_over_cyclotomic [NumberField (Lp ⊔ L : Fld)] {π : Cusp (Lp ⊔ L : Fld) (Fin n)} {R : Rep n (Ol p)} (aR : AutomorphyLifting.E.IsAttachedHalfExponent π ιp (AutomorphyLifting.E.hf n) R)
-    (aV : AutomorphyLifting.E.IsAttachedHalfExponent π ιl (AutomorphyLifting.E.hf n) (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹)) :
-    ∀ g ∈ Gal ((Lp ⊔ L) ⊔ cyc N), (gen R g).val.charpoly =
-      (gen (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) g).val.charpoly := fun g hg => by
-  have fM := b.fM
-  have lM := b.lM
-  have fd := b.fd fM lM
-  have rVp := b.rVp b.fL le_rfl
-  obtain ⟨rR, BR, hBR⟩ := aR
-  obtain ⟨rV, BV, hBV⟩ := aV
-  have cR : ContinuousOn (fun g : G => (gen R g).val) (Gal ((Lp ⊔ L) ⊔ cyc N) : Set G) := (rR.mono (Gal_anti le_sup_left)).2
-  have cV : ContinuousOn (fun g : G => (gen (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) g).val) (Gal ((Lp ⊔ L) ⊔ cyc N) : Set G) :=
-    (rVp.mono (Gal_anti le_sup_left)).2
-  refine ka.charpoly_eq_of_trace_pow_eq₂ ιp.toRingHom fun k => ?_
-  refine AutomorphicRepresentationsGL.GaloisRepresentationBasics.dense_frob ka.cheb fd (f := fun g => ((gen R g).val ^ k).trace)
-    (f' := fun g => ((gen (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) g).val ^ k).trace)
-    (((continuous_pow k).matrix_trace).comp_continuousOn cR) (((continuous_pow k).matrix_trace).comp_continuousOn cV)
-    ⟨B ∪ BR ∪ BV, fun P hP o φ hφ => ?_⟩ hg
-  have oB : Off B P := fun q hq => o q (Finset.mem_union_left _ (Finset.mem_union_left _ hq))
-  have oR : Off BR P := fun q hq => o q (Finset.mem_union_left _ (Finset.mem_union_right _ hq))
-  have oV : Off BV P := fun q hq => o q (Finset.mem_union_right _ hq)
-  rcases Nat.eq_zero_or_pos k with rfl | k0
-  · simp
-  have e1 := trace_pow_frobenius_inv_compatible hP (le_sup_left : (Lp ⊔ L) ≤ (Lp ⊔ L) ⊔ cyc N) rR rV (hBR P hP oR).2 (hBV P hP oV).2 hφ k
-  have e2 := b.tr_M hP oB hφ k0
-  have mφ : φ⁻¹ ∈ Gal (Lp ⊔ L) := Gal_anti le_sup_left (inv_mem hφ.1)
-  have p1 : (gen (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹) φ⁻¹).val ^ k =
-      (gen (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹) (φ⁻¹ ^ k)).val := by
-    rw [rV.1.gen.pow mφ, Units.val_pow_eq_pow_val]
-  have p2 : (gen (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) φ⁻¹).val ^ k =
-      (gen (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) (φ⁻¹ ^ k)).val := by
-    rw [rVp.1.gen.pow mφ, Units.val_pow_eq_pow_val]
-  apply ιp.injective
-  show ιp _ = ιp _
-  rw [e1, p1, p2, e2]
 
 end B1
 end DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
@@ -1023,214 +845,6 @@ theorem twistM_of (clif : DworkFamily.ResidualMatchingAllRanks.CliffordCentralEx
   simpa [sq] using this
 
 end DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp Hecke)
-
-noncomputable section
-namespace DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation DworkFamily.FiniteOrderTwist
-set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-
-variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
-  {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
-  {Fp : Fam N n u p jp Jp} {Fl : Fam N n u l jl Jl} {C : ℕ} {L : Fld} [NumberField L] {c : Qb}
-  {r : Rep n (Ol p)} {ψp : G → (Ol p)ˣ} {ψl : G → (Ol l)ˣ} {Lp : Fld} {τ : Qb}
-  {η : G → (kl p)ˣ} {η' : G → (kl l)ˣ} {D₀ : Set (Ideal Zb)} {e m : ℕ} {c₁ τ₁ : Zb} {B : Finset ℕ} {μ : HodgeTateWeightFamily p}
-
-theorem b1_ex (S : PrimeSwitchInput N n u p l jp jl ιp ιl Jp Jl Fp Fl C L c r ψp ψl D₀ e μ)
-    (Rs : ResOut N L ∅ p l c Fp.R Fl.R (red (TensorProductLifting.tw r ψp)) Lp τ η η')
-    (Bo : BigOut p l (Lp ⊔ L) r (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) η η') (m0 : 0 < m) (ml : ¬ l ∣ m)
-    (hc : (c₁ : Qb) = c * (m : Qb) ^ N) (hτ : (τ₁ : Qb) = τ * m) :
-    ∃ B, B1 ιp ιl Fp Fl C L c r ψp ψl Lp τ η η' D₀ e m c₁ τ₁ B μ := by
-  have mne : (m : Qb) ≠ 0 := by exact_mod_cast m0.ne'
-  have N0 : N ≠ 0 := by have := S.par.three; omega
-  have hc' : algebraMap Zb Qb c₁ = c * (m : Qb) ^ N := hc
-  have hτ' : algebraMap Zb Qb τ₁ = τ * m := hτ
-  have z1 : c₁ ≠ 0 := fun e => by
-    rw [e, map_zero] at hc'
-    exact mul_ne_zero S.c0 (pow_ne_zero _ mne) hc'.symm
-  have τne : τ ^ N ≠ c := by
-    obtain ⟨P, hP, hl⟩ := ex_over (Fact.out : l.Prime)
-    exact sub_ne_zero.1 (Rs.good P hP hl).2.1
-  have z2 : τ₁ ^ N - c₁ ≠ 0 := fun e => by
-    have h := congrArg (algebraMap Zb Qb) e
-    rw [map_sub, map_pow, hτ', hc', map_zero, mul_pow, ← sub_mul] at h
-    rcases mul_eq_zero.1 h with h | h
-    · exact τne (sub_eq_zero.1 h)
-    · exact pow_ne_zero _ mne h
-  obtain ⟨B₁, h₁⟩ := good_off N z1 z2
-  obtain ⟨B₂, h₂⟩ := S.ψcmp
-  obtain ⟨M, fM, hM⟩ := (CharacterTwistImage.cd_teichmullerUnitLift Rs.cdL).sm
-  obtain ⟨B₃, h₃⟩ := CharacterTwistImage.ram_B fM
-  obtain ⟨M', fM', hM'⟩ := (CharacterTwistImage.cd_teichmullerUnitLift Rs.cdP).sm
-  obtain ⟨B₄, h₄⟩ := CharacterTwistImage.ram_B fM'
-  obtain ⟨B₅, h₅⟩ := S.unrAe
-  refine ⟨B₁ ∪ B₂ ∪ B₃ ∪ B₄ ∪ B₅ ∪ {l, p} ∪ N.primeFactors, S, Rs, Bo, m0, ml, hc, hτ, by simp, by simp,
-    fun q hq d => Finset.mem_union_right _ (Nat.mem_primeFactors.2 ⟨hq, d, N0⟩), fun P hP o => ?_, fun P hP o => ?_⟩
-  · have o1 : Off B₁ P := fun q hq => o q (by simp [hq])
-    have o2 : Off B₂ P := fun q hq => o q (by simp [hq])
-    have o3 : Off B₃ P := fun q hq => o q (by simp [hq])
-    have pP : (p : Zb) ∉ P := o p (by simp) Fact.out
-    have lP : (l : Zb) ∉ P := o l (by simp) Fact.out
-    obtain ⟨a1, a2⟩ := h₁ P hP o1
-    obtain ⟨a3, a4, a5⟩ := h₂ P hP o2 pP lP
-    exact ⟨a1, a2, a3, a4, a5, fun g hg => hM g hg.2 (h₃ P hP o3 hg.1)⟩
-  · have o4 : Off B₄ P := fun q hq => o q (by simp [hq])
-    have o5 : Off B₅ P := fun q hq => o q (by simp [hq])
-    exact ⟨h₅ P hP o5, fun g hg => hM' g hg.2 (h₄ P hP o4 hg.1)⟩
-
-namespace B1
-variable (b : B1 ιp ιl Fp Fl C L c r ψp ψl Lp τ η η' D₀ e m c₁ τ₁ B μ)
-include b
-
-lemma cdE : IsConjDualFiniteOrderChar (Lp ⊔ L) fun g => CharacterTwistImage.teichmullerUnitLift p (η g) := CharacterTwistImage.cd_teichmullerUnitLift b.rs.cdP
-
-lemma rT : IsRep (Gal (Lp ⊔ L)) (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g)) :=
-  AutomorphicRepresentationsGL.rep_tw (b.sw.rep.mono (Gal_anti le_sup_right)) (CharacterTwistImage.isChar_of_isConjDualFiniteOrderChar b.cdE)
-
-lemma polarised_teichmuller_twist₂ : Pol (kp (Lp ⊔ L)) (Lp ⊔ L) (eps p) (gen (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g))) :=
-  CharacterTwistImage.pol_tw b.cdE (BrauerDescentCMFields.pol_mono b.sw.fd b.fL le_sup_right b.sw.pol)
-
-lemma aeT : AutomorphyLifting.UnrAe (Lp ⊔ L) (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g)) := ⟨B, fun P hP o g hg => by
-  obtain ⟨u1, u2⟩ := b.off2 P hP o
-  rw [CharacterTwistImage.tw_one (u2 g hg)]
-  exact u1 g ⟨hg.1, Gal_anti le_sup_right hg.2⟩⟩
-
-lemma pcT (hLw : LocalLiftingRing.Laws PadicHodge.D) (hS : PolarisedDeformation.K.Sim) (hL : PadicHodge.T.HodgeTateDeRhamProperties p) (hT : PadicHodge.T.Trans p) [NumberField (Lp ⊔ L : Fld)]
-    {P : Ideal Zb} (hP : P.IsMaximal) (hp : (p : Zb) ∈ P) :
-    PadicHodge.D.IsPotentiallyCrystalline₂ (Lp ⊔ L) P (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g)) ∧
-      PadicHodge.D.dR n p (Lp ⊔ L) P (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g)) μ := by
-  have sw := b.sw
-  obtain ⟨⟨k', le, fk', cr⟩, dr⟩ := sw.pcr P hP hp
-  obtain ⟨N₀, f₀, h₀⟩ := b.cdE.sm
-  haveI := f₀
-  haveI := fk'
-  have fKK : FiniteDimensional ℚ (Lp ⊔ L : Fld) := inferInstance
-  set k₂ : Fld := k' ⊔ ((Lp ⊔ L) ⊔ N₀) with hk₂
-  have f₂ : FiniteDimensional ℚ k₂ := inferInstance
-  have l1 : k' ≤ k₂ := le_sup_left
-  have l2 : Lp ⊔ L ≤ k₂ := le_sup_left.trans le_sup_right
-  have l3 : N₀ ≤ k₂ := le_sup_right.trans le_sup_right
-  have rT := b.rT
-  refine ⟨⟨k₂, l2, f₂, ?_⟩, ?_⟩
-  · refine (hLw.res n p k' k₂ P r _ ⟨fk', hP, hp⟩ ⟨f₂, hP, hp⟩ (inf_le_inf_left _ (Gal_anti l1))
-      ((sw.rep.mono (Gal_anti le)).mono loc_le) ((rT.mono (Gal_anti l2)).mono loc_le) ⟨1, fun h hh => ?_⟩).1 cr
-    rw [CharacterTwistImage.gen_tw_one (h₀ h (Gal_anti l2 hh.2) (Gal_anti l3 hh.2))]
-    simp
-  · have tK : LocalLiftingRing.At p (Lp ⊔ L) P := ⟨fKK, hP, hp⟩
-    have i1 : IsRep (loc (Lp ⊔ L) P) r := (sw.rep.mono (Gal_anti le_sup_right)).mono loc_le
-    have rc : IsRep (Gal (Lp ⊔ L)) (c1 fun g => CharacterTwistImage.teichmullerUnitLift p (η g)) := hf.rep_of (CharacterTwistImage.isChar_of_isConjDualFiniteOrderChar b.cdE)
-    have d1 := (hLw.res n p L (Lp ⊔ L) P r r ⟨inferInstance, hP, hp⟩ tK (inf_le_inf_left _ (Gal_anti le_sup_right))
-      (sw.rep.mono loc_le) i1 ⟨1, fun g _ => by simp⟩).2 _ dr
-    have d2 := deRham_weight_zero_of_smooth hL hT hP hp rc b.cdE.sm
-    have d3 := deRham_twist_weights_sum hS tK i1 (hu.isRep_mono loc_le rc) d1 d2
-    have e0 : (fun j => multisetSumset (μ j) ({0} : Multiset ℤ)) = μ := by
-      funext j
-      simp only [multisetSumset, Multiset.map_singleton, add_zero]
-      exact (Multiset.bind_singleton _ fun a => a).trans (Multiset.map_id' _)
-    rwa [e0] at d3
-
-end B1
-end DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
-
-namespace DworkFamily.FontaineMazurAllRanks
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction DworkFamily.ClearedFamilyPolarisation
-set_option backward.isDefEq.respectTransparency false
-
-theorem primeSwitch_of_clifford {X : ∀ (N n p : ℕ) [Fact p.Prime], Fld → Rep n (Ol p) → (G → (kl p)ˣ) → Prop}
-    (twist : ∀ (N n p : ℕ) [Fact p.Prime] (K : Fld) [NumberField K] (ι : Ql p ≃+* ℂ) (π : Cusp K (Fin n))
-      (R V r : Rep n (Ol p)) (η : G → (kl p)ˣ), X N n p K r η → Iso (Gal K) (TensorProductLifting.tw (red r) η) (red V) → 0 < n → Fd K →
-      GalOver (kp K) (K ⊔ cyc N) → FiniteDimensional ℚ (K ⊔ cyc N : Fld) →
-      (∀ s ∈ Gal (kp K), ∀ g ∈ Gal K, s * g * s⁻¹ * g⁻¹ ∈ Gal (K ⊔ cyc N)) → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic →
-      AutomorphyLifting.E.IsAttachedHalfExponent π ι (AutomorphyLifting.E.hf n) R → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen R) → Pol (kp K) K (eps p) (gen R) → IsRep (Gal K) V →
-      AutomorphyLifting.UnrAe K V → Irr (Gal K) (gen V) → Pol (kp K) K (eps p) (gen V) →
-      (∀ g ∈ Gal (K ⊔ cyc N), (gen R g).val.charpoly = (gen V g).val.charpoly) →
-      ∃ π' : Cusp K (Fin n), IsUnitaryConjSelfDual π' ∧ π'.IsRegularAlgebraic ∧ (∀ τ, π'.inf τ = π.inf τ) ∧ AutomorphyLifting.E.IsAttachedHalfExponent π' ι (AutomorphyLifting.E.hf n) V)
-    (liftM : AutomorphyLifting.X.LiftM) (liftB : AutomorphyLifting.E.LiftB) (gal0 : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) (seed : SeedX) (fw : DworkFamily.T.CrystallineLiftWeightsConstant)
-    (hAt : AutomorphyLifting.E.At) (hCh : PolarisedDeformation.K.Ch) (hSim : PolarisedDeformation.K.Sim) (hLw : LocalLiftingRing.Laws PadicHodge.D)
-    (hL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamProperties p) (hT : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.Trans p) : PrimeSwitchWithHyp X := by
-  intro n hn3
-  obtain ⟨Cp, hM⟩ := liftM n
-  refine ⟨Cp, fun N => ?_⟩
-  obtain ⟨C₂, h₂⟩ := liftB n
-  obtain ⟨C₁, h₁⟩ := fw n (N - 2)
-  refine ⟨C₂ + C₁, ?_⟩
-  intro u p l _ _ jp jl ιp ιl Jp Jl Fp Fl L _ c r ψp ψl Lp τ η η' D₀ e μ cp sw Rs Bo dg hX
-  have lp : l.Prime := Fact.out
-  have lC := sw.lC
-  have par := sw.par
-  have hN := one_lt par
-  obtain ⟨m, c₁, τ₁, m0, ml, hc, hτ⟩ := scale_ex lp N (by omega) (c := c) (τ := τ)
-    (fun P hP hl => (sw.cl P hP hl).2.1) (fun P hP hl => (Rs.good P hP hl).1)
-  obtain ⟨B, b⟩ := b1_ex sw Rs Bo m0 ml hc hτ
-  have fL := b.fL
-  have nf : NumberField (Lp ⊔ L : Fld) := hu.nf fL
-  refine ⟨nf, ?_⟩
-  have one := par.np.one_lt
-  have n0 := par.np.pos
-  obtain ⟨π₀, w₀, a₀, s₀⟩ := b.seed seed hLw hSim
-  have box : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → TameTaylorWilesSystems.Box n (n - 1) (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹) :=
-    fun P hP hl => b.box_twisted_family_fibre hLw hP hl hSim fun R R' μ => h₁ l (Lp ⊔ L) P R R' μ (by omega)
-  have lf : AutomorphyLifting.IsPolarisedLift (Lp ⊔ L) (TensorProductLifting.tw (Fl.R c τ) fun g => (ψl g)⁻¹) (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) :=
-    ⟨b.rVl fL le_rfl, b.polarised_twist_at_l fL le_rfl, b.residual_iso_twisted_fibres, ⟨B, fun P hP o => b.uVl hP o⟩, b.big_residual_twisted_family_fibre⟩
-  obtain ⟨π₁, w₁, a₁⟩ := h₂ l (Lp ⊔ L) ιl π₀ _ _ one fL ⟨by omega, fun P hP hl => b.decl hP hl⟩ w₀ s₀ a₀ lf box
-  have ra : π₁.IsRegularAlgebraic := ⟨0, w₁.2⟩
-  obtain ⟨⟨R, aR, sR⟩, cmpR⟩ := gal0 p n (Lp ⊔ L) ιp π₁ n0 fL w₁.1 ra
-  have cmp := cmpR R aR sR
-  have cpM := b.charpoly_eq_over_cyclotomic aR a₁
-  have gal : GalOver (kp (Lp ⊔ L)) ((Lp ⊔ L) ⊔ cyc N) := ⟨inf_le_left.trans le_sup_left, fun g hg h hh =>
-    mem_Gal_sup.2 ⟨mh1.conj_mem_gal_of_cm_kp fL.1 hg (Gal_sup_le_left hh), conj_mem_gal_cyclotomic g h (Gal_sup_le_right hh)⟩⟩
-  have cm : ∀ s ∈ Gal (kp (Lp ⊔ L)), ∀ g ∈ Gal (Lp ⊔ L), s * g * s⁻¹ * g⁻¹ ∈ Gal ((Lp ⊔ L) ⊔ cyc N) := fun s hs g hg =>
-    mem_Gal_sup.2 ⟨(Gal (Lp ⊔ L)).mul_mem (mh1.conj_mem_gal_of_cm_kp fL.1 hs hg) ((Gal (Lp ⊔ L)).inv_mem hg), comm_cyc' hN⟩
-  have rVp := b.rVp fL le_rfl
-  have iV : Iso (Gal (Lp ⊔ L)) (TensorProductLifting.tw (red r) η) (red (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹)) := b.reduction_twist_teichmuller ▸ b.iV
-  obtain ⟨π₃, c₃, ra₃, i₃, aV⟩ := twist N n p (Lp ⊔ L) ιp π₁ R _ r η hX iV n0 fL gal b.fM.1.fd cm w₁.1 ra aR sR
-    cmp.1 rVp ⟨B, fun P hP o => b.uVp hP o⟩ (TensorProductLifting.irr_gen (mm1.irr_mono inf_le_left b.big_image_twisted_fibre_mod_p.1)) (b.polarised_twist_at_p fL le_rfl) cpM
-  have lf2 : AutomorphyLifting.IsPolarisedLift (Lp ⊔ L) (TensorProductLifting.tw r fun g => CharacterTwistImage.teichmullerUnitLift p (η g)) (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) :=
-    ⟨b.rT, b.polarised_teichmuller_twist₂, b.iV, b.aeT, b.bigr⟩
-  have dg' : n * n < (Gal (cyc p)).relIndex (Gal (Lp ⊔ L : Fld)) := by
-    have := Nat.zero_le (n * n)
-    omega
-  obtain ⟨π₂, c₂, ra₂, i₂, a₂⟩ := hM p (Lp ⊔ L) ιp π₃ _ _ μ cp one fL dg' c₃ ra₃ aV lf2
-    fun P hP hp => have h := b.pcT hLw hSim (hL p) (hT p) hP hp; ⟨h.1, h.2, fun j _ => sw.reg j⟩
-  have cdχ := CharacterTwistImage.isConjDualFiniteOrderChar_inv b.cdE
-  obtain ⟨π, cπ, rπ, iπ, a⟩ := exists_twist_infinityType_eq_tower hAt hCh (hL p) (hT p) fL n0 c₂ ra₂ (hf.rep_of (CharacterTwistImage.isChar_of_isConjDualFiniteOrderChar cdχ)) cdχ.sm cdχ.cd a₂
-  rw [CharacterTwistImage.tw_inv] at a
-  refine ⟨π, ⟨cπ, rπ, fun j => ?_, a⟩⟩
-  have ej : ιp.symm.toRingHom.comp (ιp.toRingHom.comp j) = j := RingHom.ext fun x => by simp
-  rw [iπ, i₂, ej]
-
-theorem primeSwitchAllRanks_of_lifting (liftM : AutomorphyLifting.X.LiftM) (liftB : AutomorphyLifting.E.LiftB) (gal0 : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) (twist : TwistX) (seed : SeedX) (fw : DworkFamily.T.CrystallineLiftWeightsConstant)
-    (hAt : AutomorphyLifting.E.At) (hCh : PolarisedDeformation.K.Ch) (hSim : PolarisedDeformation.K.Sim) (hLw : LocalLiftingRing.Laws PadicHodge.D)
-    (hL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamProperties p) (hT : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.Trans p) : PrimeSwitchAllRanks := by
-  have H : PrimeSwitchWithHyp fun _ _ _ _ _ _ _ => True :=
-    primeSwitch_of_clifford (fun N n p _ K _ ι π R V r η _ _ n0 fK gal fM cm c ra a s pR rV ae ir pV cp =>
-      twist p n K (K ⊔ cyc N) ι π R V n0 fK gal le_sup_left fM cm c ra a s pR rV ae ir pV cp)
-      liftM liftB gal0 seed fw hAt hCh hSim hLw hL hT
-  intro n hn
-  obtain ⟨Cp, h⟩ := H n hn
-  refine ⟨Cp, fun N => ?_⟩
-  obtain ⟨C, h'⟩ := h N
-  exact ⟨C, fun u p l _ _ jp jl ιp ιl Jp Jl Fp Fl L _ c r ψp ψl Lp τ η η' D₀ e μ cp sw Rs Bo dg =>
-    h' u p l jp jl ιp ιl Jp Jl Fp Fl L c r ψp ψl Lp τ η η' D₀ e μ cp sw Rs Bo dg trivial⟩
-
-theorem primeSwitchIrreducibleOnCyclotomic_of_clifford (clif : DworkFamily.ResidualMatchingAllRanks.CliffordCentralExtension) (liftM : AutomorphyLifting.X.LiftM) (liftB : AutomorphyLifting.E.LiftB) (gal0 : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) (seed : SeedX)
-    (fw : DworkFamily.T.CrystallineLiftWeightsConstant) (hAt : AutomorphyLifting.E.At) (hCh : PolarisedDeformation.K.Ch) (hSim : PolarisedDeformation.K.Sim) (hLw : LocalLiftingRing.Laws PadicHodge.D)
-    (hL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamProperties p) (hT : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.Trans p) : PrimeSwitchIrreducibleOnCyclotomic :=
-  primeSwitch_of_clifford (fun N n p _ K _ ι π R V r η hX iV n0 fK gal fM cm c ra a s pR rV ae ir pV cp =>
-    twistM_of clif hAt hCh hL hT p n K (K ⊔ cyc N) ι π R V n0 fK gal le_sup_left fM cm c ra a s pR rV ae
-      (TensorProductLifting.irr_gen (irr_iso (iso_mono Gal_sup_le_left iV) hX)) pV cp)
-    liftM liftB gal0 seed fw hAt hCh hSim hLw hL hT
-
-end DworkFamily.FontaineMazurAllRanks
-
 end
 end
 section

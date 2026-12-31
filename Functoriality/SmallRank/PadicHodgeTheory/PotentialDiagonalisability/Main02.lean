@@ -27,9 +27,6 @@ theorem localPotDiagonalizable_of_EG (h : EmertonGeeBreuilKisinModules p) : T.Lo
     (start (bas p) fl1 ai (bdRPlusProperties_holds p) (core (bdRPlusProperties_holds p)) (coeffAinfFacts_holds p) zlift (trans p) h)
     (endpoint_holds (bas p) fl1 ai fs (coeffAinfFacts_holds p) zlift (mov' p))) (local_admissibility_laws p)
 theorem laws' : LocalLiftingRing.Laws D := laws local_admissibility_laws
-theorem pd (h : ∀ (p : ℕ) [Fact p.Prime], EmertonGeeBreuilKisinModules p) (K : LocalLiftingRing.CrystallineQuotientRingExists D) (m : ℕ) (W : World m)
-    (c : W.cris = cris m) (s : W.simB = LocalLiftingRing.simB D m) : TensorProductLifting.PD W :=
-  globalPotDiagonalizable_of_local (fun p _ => localPotDiagonalizable_of_EG p (h p)) local_admissibility_laws (local_connectedness_laws local_admissibility_laws K) m W c s
 end PadicHodge
 end
 section

@@ -32,11 +32,4 @@ theorem Core.hyp {D : LocalLiftingRing.PH} {X : TensorProductLifting.Model} (c :
   ⟨SymmetricPowerDeduction.main_FieldFacts, c.nt.brauer, c.lf, c.af, c.gf, a.2.1, B, l11,
     GaloisComparison.galoisComparisonOfSerre_holds X.W c.gf c.serre, a.2.2.2⟩
 
-theorem Core.selberg_and_ramanujan {D : LocalLiftingRing.PH} {X : TensorProductLifting.Model} (c : Core D X) :
-    (Selberg ∧ Ramanujan) ∧ SelbergMod ∧ RamanujanMod :=
-  have H := c.hyp
-  have h : Selberg ∧ Ramanujan :=
-    ⟨selOf X.W X.D c.disc (realDictionaryOfVector_holds X.W X.D c.vol c.real) (SymmetricPowerDeduction.main_ramanujanSelbergRankTwo H),
-      ramOf' c.spec c.flath (AutomorphicComparison.ramConc X.D c.sq (SymmetricPowerDeduction.main_C3 H))⟩
-  ⟨h, selbergMod h.1, ramanujanMod h.2⟩
 end LogicalSkeleton

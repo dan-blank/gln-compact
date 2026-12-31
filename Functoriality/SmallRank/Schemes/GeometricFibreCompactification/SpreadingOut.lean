@@ -978,13 +978,6 @@ theorem goodForm_mul₂ {k k' : ℕ} {f g : Frame₃ F → ℂ} (hf : Gd Γ Λ k
     obtain ⟨v', hv', hl'⟩ := hg.bv γ hγ
     exact ⟨fun δ => v δ * v' δ, hv.mul hv', fun ζ δ hs => (hl ζ δ hs).mul (hl' ζ δ hs)⟩
 
-theorem goodForm_pow₂ {k : ℕ} {f : Frame₃ F → ℂ} (hf : Gd Γ Λ k f) (e : ℕ) : Gd Γ Λ (e * k) fun Z => f Z ^ e := by
-  induction e with
-  | zero => simpa using goodForm_const₂ (Γ := Γ) (Λ := Λ) 1 0 (Or.inl rfl)
-  | succ e ih =>
-    have := goodForm_mul₂ ih hf
-    simpa [pow_succ, Nat.succ_mul] using this
-
 structure IsNonvanishingFamily₂ (k : ℕ) {ι : Type} (f : ι → Frame₃ F → ℂ) : Prop where
   int : ∀ Z, IsNeg Z → ∃ i, f i Z ≠ 0
   boundary₂ : ∀ g : GL RankFourIndex F, IsUni g → ∀ ζ δ, IsStandardSeq ζ δ →

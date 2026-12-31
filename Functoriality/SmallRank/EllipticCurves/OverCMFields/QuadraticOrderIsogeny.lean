@@ -504,10 +504,6 @@ theorem push_gA_comp {ρ : T →+* 𝒪} (M : PointIntegralModel ρ t p) (ρ₁ 
     (g : x.X.A ⟶ M.u.X.A) (h : M.u.IsPolarisedBaseChange₂ σ x g) : (push M ρ₁ σ e x g h).gA ≫ g = M.gA :=
   (lift_ex h p.i (𝒪.subtype.comp ρ₁) (by rw [← e]; rfl) M.bc M.lin).choose_spec.1
 
-theorem push_gv_comp {ρ : T →+* 𝒪} (M : PointIntegralModel ρ t p) (ρ₁ : T₁ →+* 𝒪) (σ : T →+* T₁) (e : ρ₁.comp σ = ρ) (x : PObj D t T₁)
-    (g : x.X.A ⟶ M.u.X.A) (h : M.u.IsPolarisedBaseChange₂ σ x g) : (push M ρ₁ σ e x g h).gv ≫ g = M.gv :=
-  (lift_ex h M.v.i ((residue 𝒪).comp ρ₁) (by rw [← e]; rfl) M.bcv.1 M.bcv.2.1).choose_spec.1
-
 end ModularityOverCMFields.AlgebraicValuationSubring
 end
 end
@@ -526,8 +522,6 @@ variable {Ω : Type} [Field Ω] [CharZero Ω] (𝒪 : ValuationSubring Ω) (F : 
 abbrev ValuationSubringInter : Subring Ω := 𝒪.toSubring ⊓ F.toSubfield.toSubring
 
 def jr : ↥(ValuationSubringInter 𝒪 F) →+* 𝒪 := (ValuationSubringInter 𝒪 F).subtype.codRestrict 𝒪.toSubring (fun x => (Subring.mem_inf.mp x.2).1)
-
-theorem coe_jr (x : ↥(ValuationSubringInter 𝒪 F)) : ((jr 𝒪 F x : 𝒪) : Ω) = x := rfl
 
 instance isLocalHom_interInclusion : IsLocalHom (jr 𝒪 F) := ⟨fun x hx => by
   obtain ⟨y, hy⟩ := hx.exists_right_inv
@@ -787,9 +781,6 @@ theorem eta_two (a : VLf u) : p.μ.η (lw.ι₂ a) = 0 ↔ IsIntegralVector₄ a
   exact ⟨fun h => h.2.1, fun h => ⟨int_zero, h, zero_mem _⟩⟩
 
 theorem act_add' (b : D.O) (x y : p.X.P Ω) : orderActionOnPoints p.i b (x + y) = orderActionOnPoints p.i b x + orderActionOnPoints p.i b y := map_add _ _ _
-theorem act_zero' (b : D.O) : orderActionOnPoints p.i b (0 : p.X.P Ω) = 0 := map_zero _
-theorem act_sub' (b : D.O) (x y : p.X.P Ω) : orderActionOnPoints p.i b (x - y) = orderActionOnPoints p.i b x - orderActionOnPoints p.i b y := map_sub _ _ _
-
 theorem sep_pts {w w' : D.I} (hne : w' ≠ w) {b : D.O} (hU : L.IsUnitAtPlace₂ w b) (hU' : L.IsUnitAtPlace₂ w' b) {t y z : p.X.P Ω}
     (ht : L.IsPrimaryPoint₂ p.toPObj.ob w t) (hy : L.IsPrimaryPoint₂ p.toPObj.ob w' y) (hz : orderActionOnPoints p.i b z = 0) (e : t = y + z) : t = 0 ∧ y = 0 := by
   have h1 : orderActionOnPoints p.i b t = orderActionOnPoints p.i b y := by rw [e, act_add', hz, add_zero]

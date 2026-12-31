@@ -136,8 +136,6 @@ theorem sphOneGL (v : Pl F) (n : ℕ) : SphOneGL v n := by
       one_mul, mul_one, zpow_right_inj₀ (residueCard_pos₃ v) (one_lt_residueCard₇ v).ne', neg_inj] at d
     exact (tri_mat hμ hν hu (mem_integralGLSubgroup.1 hk).1 (mem_integralGLSubgroup.1 hk').2 (congrArg Units.val e') d.symm).imp_left
       fun x => ⟨x.1, by simp [hχ.1 _ (norm_superdiagonalSum_le_one x.2)]⟩
-theorem wt_ρ {μ : Fin n → ℤ} : Antitone (wtL μ ∘ (ρ n).symm) → ∀ a b, ρ n a ≤ ρ n b → wtL μ b ≤ wtL μ a :=
-  fun h a b l => by simpa using h l
 theorem sphOneSp (v : Pl F) (n : ℕ) : SphericalWhittakerOneSp v n := by
   intro χ hχ 𝒲 h W m h0 hK h1
   refine h0 (sph_ind (K := Kv n v) (N := unipotentRadicalSp (wtB n) _) (κ := fun g => (χ (genericCharacterArg 2⁻¹ g) : ℂ)⁻¹)

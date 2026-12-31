@@ -173,8 +173,6 @@ theorem upperLeftBlock_one_eq_one : ulB (1 : Matrix (Fin 4) (Fin 4) A) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [ulB]
 theorem lowerRightBlock_one_eq_one : lowerRightBlock₂ (1 : Matrix (Fin 4) (Fin 4) A) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [lowerRightBlock₂]
-theorem upperRightBlock_one₂ : upperRightBlock₂ (1 : Matrix (Fin 4) (Fin 4) A) = 0 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [upperRightBlock₂]
 theorem lowerLeftBlock_one_eq_zero : lowerLeftBlock (1 : Matrix (Fin 4) (Fin 4) A) = 0 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [lowerLeftBlock]
 variable (O : Subring A) (φ : O →+* Λ)
@@ -446,10 +444,6 @@ theorem upperLeftReductionTuple_val_of_ne {i} (h : i ≠ 0) (r : R) :
     (upperLeftReductionTuple hΛ hr s cm hs r i).val = rM _ (phi hΛ hr i) (ulB (cm i (s r)).val) := by
   show (hA hΛ hr s cm hs i r).val = _
   simp only [hA, dif_neg h]; rfl
-theorem lowerRightReductionTuple_val_of_ne {i} (h : i ≠ 0) (r : R) :
-    (lowerRightReductionTuple hΛ hr s cm hs r i).val = rM _ (phi hΛ hr i) (lowerRightBlock₂ (cm i (s r)).val) := by
-  show (hD hΛ hr s cm hs i r).val = _
-  simp only [hD, dif_neg h]; rfl
 theorem lowerRightReductionTuple_inv_val_of_ne {i} (h : i ≠ 0) (r : R) :
     (((lowerRightReductionTuple hΛ hr s cm hs r i)⁻¹ : GL (Fin 2) Λ)).val = rM _ (phi hΛ hr i) (lowerRightBlock₂ ((cm i (s r))⁻¹).val) := by
   show (((hD hΛ hr s cm hs i r)⁻¹ : GL (Fin 2) Λ)).val = _

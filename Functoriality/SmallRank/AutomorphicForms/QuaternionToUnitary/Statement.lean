@@ -19,7 +19,6 @@ variable (F L) in
 def bcI : (FiniteAdeles₄ F)ˣ →* (FiniteAdeles₄ L)ˣ := Units.map (UnitaryTraceComparison.CMClassFieldTheory.FiniteAdeleInclusion₃ F L).toMonoidHom
 variable (F) in
 def NormDeterminantSubgroup : Subgroup (FiniteAdelicGL2 F) := ((MonoidHom.id _ * C.u).range.comap (bcI F L)).comap GeneralLinearGroup.det
-def RestrictionToNormDetInjective (σ : Submodule ℂ (FiniteAdelicGL2 F → ℂ)) : Prop := ∀ f ∈ σ, (∀ d ∈ NormDeterminantSubgroup F C, f d = 0) → f = 0
 def locU (χ : Hecke L) {v : Pl F} {w : Pl L} (e : Fv F v ≃+* Fv L w) (ρ : Rp (GLv (Fin 2) v)) : Rp (GLv (Fin 2) w) :=
   AutomorphicRepresentationsGL.twC ⟨ρ.Y, ρ.π.comp (GeneralLinearGroup.map e.symm.toRingHom)⟩ ((χ.loc w).comp GeneralLinearGroup.det)
 variable (F) in
@@ -30,13 +29,6 @@ def InSph (σ : Submodule ℂ (FiniteAdelicGL2 F → ℂ)) (χ : Hecke L) (w : P
   ∃ (v : Pl F) (ρ : Rp (GLv (Fin 2) v)) (μ : (Fv F v)ˣ →* ℂˣ), WeilDeligneTheory.F.PlaceLiesOverAlong₂ (algebraMap F L) v w ∧ Loc σ v ρ ∧ Continuous μ ∧
     (AutomorphicRepresentationsGL.twC ρ (μ.comp GeneralLinearGroup.det)).Sph ∧ ∀ (z : (Fv L w)ˣ) (t : (Fv F v)ˣ), Valued.v z.val = 1 →
       (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w z).2 * C.u (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w z).2 = bcI F L (AutomorphicRepresentationsGL.localIdeleEmbedding₂ v t).2 → χ.loc w z = μ t
-structure IsUnitaryBaseChange (σ : Submodule ℂ (FiniteAdelicGL2 F → ℂ)) (χ : Hecke L) (P : Cusp L (Fin 2)) : Prop where
-  unit : P.Unitary
-  par : ∀ w, P.parC w = {(1, 0), (-1, 0)}
-  wt : P.Wt 0
-  conjSelfDual₂ : P.cj (IsCMField.complexConj L).toRingEquiv = P.dual
-  split : ∀ w, conjPlace L w ≠ w → ∀ τ, IsSplitPlaceComponent F σ χ w τ → P.IsLoc w τ
-  inert : ∀ w, conjPlace L w = w → (InSph C σ χ w ↔ (P.loc w).Sph)
 end defs
 def ForAllCMExtensions (P : ∀ (F L : Fld) [NumberField F] [NumberField L] [IsCMField L] [Algebra F L], AdConj L → Quat F → Prop) : Prop :=
   ∀ (F L : Fld) [NumberField F] [IsTotallyReal F] [NumberField L] [IsCMField L] [Algebra F L] (C : AdConj L) (Q : Quat F),
@@ -84,17 +76,6 @@ def UnitaryFormsSpannedByQuaternionic : Prop := ForAllCMExtensions fun F L _ _ _
   ∀ (K : Subgroup (U2 C)) (η : U2 C → ℂ) (W : Submodule ℂ (U2 C → ℂ)), IsCompact (K : Set (U2 C)) →
     (∀ Φ, Φ ∈ W ↔ Φ ∈ FormsOfOpenLevel (Q.ΔU C) ℂ ∧ ∀ k ∈ K, ∀ x, Φ (x * k) = η k * Φ x) →
     W ≤ ⨆ p : {p : Submodule ℂ (FiniteAdelicGL2 F → ℂ) × Hecke L // Const Q.Γ p.1 ∧ Pair p.1 p.2}, Res C p.1.1 p.1.2 ⊓ W
-def UnitaryVectorGlobalization : Prop := ForAllCMExtensions fun F L _ _ _ _ C Q => UnitarySimilitudeShimura.Unr L → ∀ σ χ, Const Q.Γ σ → Pair σ χ → RestrictionToNormDetInjective C σ →
-  ∀ (S : Finset (Pl L)) (J : ∀ w : Pl L, Subgroup (GLv (Fin 2) w)) (η : ∀ w : Pl L, GLv (Fin 2) w → ℂ),
-  (∀ w ∈ S, conjPlace L w ∉ S ∧ J w ≤ SymplecticTransfer.IntegralGLSubgroup w (Fin 2) ∧
-    ∃ τ y, IsSplitPlaceComponent F σ χ w τ ∧ y ≠ 0 ∧ ∀ k ∈ J w, τ.π k y = η w k • y) →
-  (∀ w ∉ S, conjPlace L w ∉ S → (conjPlace L w = w → InSph C σ χ w) ∧ (conjPlace L w ≠ w → ∃ τ, IsSplitPlaceComponent F σ χ w τ ∧ τ.Sph)) →
-  ∃ Φ ∈ Res C σ χ, Φ ≠ 0 ∧ ∀ k ∈ IntegralUnitaryLevel C, (∀ w ∈ S, pw C w k ∈ J w) → ∀ x, Φ (x * k) = (∏ w ∈ S, η w (pw C w k)) * Φ x
-def UnitaryRestrictionSelfTwist : Prop := ForAllCMExtensions fun F L _ _ _ _ C Q => ∃ η : Hecke F, Pos η ∧ (∀ d, chD η d = if d ∈ Q.Γ ⊔ NormDeterminantSubgroup F C then 1 else -1) ∧
-  (∀ v w, WeilDeligneTheory.F.PlaceLiesOverAlong₂ (algebraMap F L) v w → (conjPlace L w ≠ w → η.loc v = 1) ∧ (conjPlace L w = w → UnitarySimilitudeShimura.Unr L →
-    η.Unr v ∧ (η.loc v (SymplecticTransfer.unif v) : ℂ) = -1)) ∧
-  ∀ σ, Const Q.Γ σ → (RestrictionToNormDetInjective C σ ↔ tw η σ ≠ σ) ∧ (¬ RestrictionToNormDetInjective C σ → UnitarySimilitudeShimura.Unr L → ∀ v w ρ α, WeilDeligneTheory.F.PlaceLiesOverAlong₂ (algebraMap F L) v w →
-    conjPlace L w = w → Loc σ v ρ → AutomorphicRepresentationsGL.HeckeM ρ α → α 0 + α 1 = 0)
 abbrev uc {k : Fld} [NumberField k] (π : Cusp k (Fin 2)) (h : π.Unitary) : AutomorphicRepresentationsGL.UC k := ⟨⟨2, π⟩, two_pos, h⟩
 def WeightTwoTotallyRealBaseChangeCuspidal : Prop := ∀ (F K : Fld) [NumberField F] [IsTotallyReal F] [NumberField K] [IsTotallyReal K] (h : F ≤ K)
   (π : Cusp F (Fin 2)) (hπ : IsWeightTwo π), ∃ (π' : Cusp K (Fin 2)) (hπ' : IsWeightTwo π'),
@@ -106,19 +87,6 @@ def QuaternionBaseChange : Prop := ∀ (F K : Fld) [NumberField F] [IsTotallyRea
   (Q : Quat F) (Q' : Quat K), 1 < Module.finrank ℚ F → ∀ σ, Const Q.Γ σ → ¬ FactorsThroughDet σ →
   ∃ σ' π π', Const Q'.Γ σ' ∧ ¬ FactorsThroughDet σ' ∧ ∃ (hπ : IsJacquetLanglandsTransfer σ π) (hπ' : IsJacquetLanglandsTransfer σ' π'),
     TotallyRealAndCMFunctoriality.IsRes h (TotallyRealAndCMFunctoriality.cuspidalLocalParameters (uc π hπ.1.1)) (TotallyRealAndCMFunctoriality.cuspidalLocalParameters (uc π' hπ'.1.1))
-def JacquetLanglandsUniqueTwist : Prop := ForAllDefiniteFinitelySplit fun _ _ Q => ∀ σ π, Const Q.Γ σ → IsJacquetLanglandsTransfer σ π → ¬ FactorsThroughDet σ ∧ (∀ π', IsJacquetLanglandsTransfer σ π' → π' = π) ∧
-  (∀ σ', Const Q.Γ σ' → IsJacquetLanglandsTransfer σ' π → σ' = σ) ∧ ∀ μ, Pos μ → IsJacquetLanglandsTransfer (tw μ σ) (π.tw μ)
-def UnitaryBaseChangeToGL2 : Prop := ForAllCMExtensions fun F L _ _ _ _ C Q => UnitarySimilitudeShimura.Unr L → 1 < Module.finrank ℚ F → ∀ (h : F ≤ L) σ χ π (hπ : IsJacquetLanglandsTransfer σ π),
-  Const Q.Γ σ → Pair σ χ → RestrictionToNormDetInjective C σ → ∃ (P₀ : Cusp L (Fin 2)) (h₀ : P₀.Unitary),
-    TotallyRealAndCMFunctoriality.IsRes h (TotallyRealAndCMFunctoriality.cuspidalLocalParameters (uc π hπ.1.1)) (TotallyRealAndCMFunctoriality.cuspidalLocalParameters (uc P₀ h₀)) ∧ IsUnitaryBaseChange C σ χ (P₀.tw χ)
-def Desc : Prop := ∀ (F L : Fld) [NumberField F] [IsTotallyReal F] [NumberField L] [IsCMField L] (h : F ≤ L),
-  F.relfinrank L = 2 → ∀ (P : Cusp L (Fin 2)) (hP : P.Unitary), (∀ w, P.parC w = {(1, 0), (-1, 0)}) →
-  P.cj (IsCMField.complexConj L).toRingEquiv = P → ∃ (π : Cusp F (Fin 2)) (hπ : IsWeightTwo π),
-    TotallyRealAndCMFunctoriality.IsRes h (TotallyRealAndCMFunctoriality.cuspidalLocalParameters (uc π hπ.1)) (TotallyRealAndCMFunctoriality.cuspidalLocalParameters (uc P hP)) ∧
-    (∀ v w e, BaseChangeAndInduction.IsSplitCompletionIso (AutomorphicRepresentationsGL.incl h) v w e → AutomorphicTensorProduct.localComponentClass P w = BaseChangeAndInduction.pull e.symm.toRingHom (AutomorphicTensorProduct.localComponentClass π v)) ∧
-    (UnitarySimilitudeShimura.Unr L → ∀ w, (P.loc w).Sph → (π.loc (AutomorphicTensorProduct.und h w)).Sph)
-def SplitStrongMultiplicityOneGL2 : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (P P' : Cusp L (Fin 2)), P.Unitary → P'.Unitary →
-  (∀ᶠ w in cofinite, conjPlace L w ≠ w → AutomorphicTensorProduct.sat (P.loc w) = AutomorphicTensorProduct.sat (P'.loc w)) → P = P'
 end QuaternionJacquetLanglands
 end
 end
@@ -129,9 +97,6 @@ open AutomorphyLiftingStatement (conjPlace)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev)
 noncomputable section
 namespace QuaternionJacquetLanglands
-def QuadraticCharacterExists : Prop := ForAllCMExtensions fun F L _ _ _ _ C Q => ∃ η : Hecke F, Pos η ∧ (∀ d, chD η d = if d ∈ Q.Γ ⊔ NormDeterminantSubgroup F C then 1 else -1) ∧
-  ∀ v w, WeilDeligneTheory.F.PlaceLiesOverAlong₂ (algebraMap F L) v w → (conjPlace L w ≠ w → η.loc v = 1) ∧ (conjPlace L w = w → UnitarySimilitudeShimura.Unr L →
-    η.Unr v ∧ (η.loc v (SymplecticTransfer.unif v) : ℂ) = -1)
 def UNm : Prop := ForAllCMExtensions fun F L _ _ _ _ C _ => UnitarySimilitudeShimura.Unr L → ∀ t : (FiniteAdeles₄ F)ˣ, (∀ v, Valued.v (ev v t.val) = 1) →
   ∃ z : (FiniteAdeles₄ L)ˣ, (∀ w, Valued.v (ev w z.val) = 1) ∧ bcI F L t = z * C.u z
 end QuaternionJacquetLanglands
@@ -351,7 +316,6 @@ def splitPlaceUnitaryEmbedding : GLv (Fin 2) w →* U2 C where
     show localToFiniteAdelicGL2 w (a * b) * θ C (localToFiniteAdelicGL2 w (a * b)) = localToFiniteAdelicGL2 w a * θ C (localToFiniteAdelicGL2 w a) * (localToFiniteAdelicGL2 w b * θ C (localToFiniteAdelicGL2 w b))
     rw [map_mul, map_mul, mul_assoc, mul_assoc, ← mul_assoc (localToFiniteAdelicGL2 w b), ← mul_assoc (θ C (localToFiniteAdelicGL2 w a)),
       (commute_local_embedding_involution C hs b a).symm.eq])
-theorem val_splitEmbedding (h : GLv (Fin 2) w) : (splitPlaceUnitaryEmbedding C hs h).1 = localToFiniteAdelicGL2 w h * θ C (localToFiniteAdelicGL2 w h) := rfl
 theorem isI_iw : IsSplitPlaceEmbedding C w (splitPlaceUnitaryEmbedding C hs) := fun h => ⟨by
     show SimpleTraceFormula.cp w (localToFiniteAdelicGL2 w h * θ C (localToFiniteAdelicGL2 w h)) = h
     rw [map_mul, QuaternionStrongApproximation.localComponent_localEmbedding_self₂, cp_theta_jf_of_ne C hs hs, mul_one], fun u e e' => by

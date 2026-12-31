@@ -1402,13 +1402,6 @@ theorem induced_comp_mul_right {l : UnitaryConverseTheorem.Lev n} {ρ : ∀ i, A
   eqvA t p a h := by simp only [mul_assoc]; exact hI.eqvA t p (a * y) h
 theorem bI_mul (l : UnitaryConverseTheorem.Lev n) (i : Fin l.β.r) (a b : AutomorphicRepresentationsGL.GA K (Fin (l.m i))) : bI l i (a * b) = bI l i a * bI l i b := by
   simp only [bI, AutomorphicRepresentationsGL.normOneProj_mul, Pi.mulSingle_mul]
-theorem smooth_matrixCoefficient {𝕜 : Type} [RCLike 𝕜] {m : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    (rho : GL (Fin m) 𝕜 →* (E ≃ₗᵢ[ℂ] E)) (v : E)
-    (hv : ∀ ℓ : E →L[ℂ] ℂ, AutomorphicRepresentationsGL.SmoothG fun g => ℓ (rho g v)) (ℓ : E →L[ℂ] ℂ) :
-    SmJ (MonoidHom.id _) fun g => ℓ (rho g v) := by
-  intro b
-  have := hv (ℓ.comp ((rho b).toContinuousLinearEquiv : E →L[ℂ] E))
-  simpa [map_mul, LinearIsometryEquiv.coe_mul] using this
 theorem blockOffset_eq_sum_filter_lt (l : UnitaryConverseTheorem.Lev n) (i : Fin l.β.r) :
     (MatrixPowerCommutators.IndicesBeforeBlock l.β.blk i : ℂ) = ((∑ j ∈ univ.filter (· < i), l.m j : ℕ) : ℂ) := by
   congr 1
@@ -1512,9 +1505,6 @@ theorem blockInvariant_real_eq_sum_choose (hlb : ParabolicEigenvalueBlockStateme
   ring
 end TwistedTraceFormula.S
 end
-end
-section
-
 end
 section
 open Finset PowerSeries

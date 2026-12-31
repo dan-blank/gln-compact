@@ -322,8 +322,6 @@ theorem archimedeanConvolution_finiteConvolution [SimpleTraceFormula.LG (A0 E n)
   have := d.hf
   rw [integratedOperator_tensorTestFunction d.g.e d.g.prod (L2A d) ih iφ]
   rfl
-theorem opFin_apply (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ) (c : GlobalCochainSpace d δ) (q : IxC E n δ) :
-    opFin d δ φ c q = FiniteConvolution d φ (c q) := rfl
 theorem ent_q [SimpleTraceFormula.LG (A0 E n).ArchimedeanGLProduct] [SimpleTraceFormula.LG (FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)))] (L : (L2A d).E →L[ℂ] (L2A d).E) (h : (A0 E n).ArchimedeanGLProduct → ℂ)
     (hL : L = ArchimedeanConvolution d h) (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ) (ih : Integrable h d.μG) (iφ : Integrable φ d.μf) (c : GlobalCochainSpace d δ) (q : IxC E n δ) :
     L (opFin d δ φ c q) = Op (L2A d) d.g.μ (tp d.g.e h φ) (c q) := by

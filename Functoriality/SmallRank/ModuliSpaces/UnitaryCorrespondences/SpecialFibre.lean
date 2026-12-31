@@ -18,9 +18,6 @@ theorem comp_id' {X Y : AbS R g} (f : Hom X Y) : Hom.comp f (Hom.id X) = f := Ho
 
 theorem id_comp' {X Y : AbS R g} (f : Hom X Y) : Hom.comp (Hom.id Y) f = f := Hom.ext' (Category.comp_id _)
 
-theorem app_zero' {X Y : AbS R g} {T : SmallScheme₄} (t : T ⟶ Sp R) (x : X.Pt t) : Hom.app (0 : Hom X Y) t x = 0 :=
-  map_zero (Pt.res Y x.1 x.2)
-
 theorem app_nsmul {X Y : AbS R g} (n : ℕ) (f : Hom X Y) {T : SmallScheme₄} (t : T ⟶ Sp R) (x : X.Pt t) :
     Hom.app (n • f) t x = n • Hom.app f t x := by
   induction n with
@@ -170,10 +167,6 @@ omit [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] in
 theorem isQ_mul (L : SplitPlaceIdempotents₂ O W) (X : AbelianSchemeWithAction₂ O R g) (r : ℕ) : IsLinearWithQuasiInverse (X := X) (Y := X) (L.mul X r) :=
   ⟨fun b => by rw [SplitPlaceIdempotents₂.mul, nsmul_comp, comp_nsmul, comp_id', id_comp'],
     Hom.id X.X, L.l ^ r, pow_pos L.prime.pos r, id_comp' _⟩
-
-theorem dividesAt_refl₃ (L : SplitPlaceIdempotents₂ O W) (w : W) {X Y : AbelianSchemeWithAction₂ O R g} (f : Hom X.X Y.X) (K : LocalIsogenyCalculus₂) : L.DividesAtPlace₂ w f f :=
-  ⟨1, Hom.id Y.X, ((K.dv O W L 0 ℤ).1 w).1, by
-    rw [map_one]; exact (comp_id' f).trans (id_comp' f).symm⟩
 
 variable [IsNoetherianRing R] [IsLocalRing R]
 

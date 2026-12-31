@@ -84,12 +84,6 @@ theorem Cusp.cen_dual (π : Cusp K (Fin n)) {s} (h : Cen π.1 s) : Cen π.dual.1
   simp
 section gen
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-theorem conjSubmodule_eq {X : Type} [Group X] [TopologicalSpace X] [MeasurableSpace X] (V : Submodule ℂ (X → ℂ)) :
-    T.conjFunctionSubmodule V = SymplecticTransfer.AbstractUnfolding.cj V := by
-  rw [T.conjFunctionSubmodule, ← (SymplecticTransfer.AbstractUnfolding.cj V).span_eq]
-  congr 1
-  ext φ
-  exact ⟨by rintro ⟨ψ, h, rfl⟩; simpa [SymplecticTransfer.AbstractUnfolding.mem_conjSubmodule₃] using h, fun h => ⟨_, h, star_star φ⟩⟩
 theorem mem_conjSubmodule {X : Type} {V : Submodule ℂ (X → ℂ)} {φ} : φ ∈ T.conjFunctionSubmodule V ↔ star φ ∈ V := by
   refine ⟨fun h => Submodule.span_induction ?_ (by simp) (fun a b _ _ h h' => ?_) (fun c a _ h => ?_) h,
     fun h => Submodule.subset_span ⟨_, h, star_star φ⟩⟩

@@ -244,20 +244,6 @@ theorem change {ip} (P : FlathSmoothTensorDecomposition flR.toGen2 (ur (piS hσ)
 end GlobalFlathSymplectic
 open GlobalFlathSymplectic
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-theorem whittakerFactorisation_symplectic {κ} (hn : 1 ≤ n) (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ) : WhittakerFunctionals.WhittakerFactorisation ψ m σ0 := by
-  intro σ 𝒲 h hc
-  have := m.haar
-  have := WhittakerFunctionals.right_of_lattice m.μ m.fd (inVol hn m)
-  have hσ := h.1
-  refine ⟨fun WR W hR hW => ?_, fun φ => decay hn hσ⟩
-  obtain ⟨φ, hφ, kf, h0, rfl⟩ := hR
-  obtain ⟨⟨E, hE⟩, h'⟩ := exR hn hσ
-  obtain ⟨ip, P⟩ := h' E (hom_ne_bot_of_multiplicitySpace_ne_bot hE)
-  obtain ⟨u, hu, l0⟩ := ex_lam hσ ψ P h.2.1
-  obtain ⟨l, -, o⟩ := exists_vector_whittaker_eq_finprod_symplectic ψ P.adm P.irr ⟨ip, P.pd.1, P.pd.2, P.inv⟩ (inducedFunctional_isWhittaker hσ ψ hn hu) l0
-  obtain ⟨j, hj⟩ := o 𝒲 (fun v => (hc.1 v).1) (lam_span hσ ψ hc hu) W hW
-  obtain ⟨φ', a, b, c⟩ := change hσ ψ P (fun u hu => l _ (inducedFunctional_isWhittaker hσ ψ hn hu)) j ⟨φ, hφ⟩ kf h0
-  exact ⟨φ', a, b, fun g h => (c g h).trans (congrArg _ (hj h))⟩
 end LocalHarmonicAnalysis
 end
 end
@@ -484,62 +470,6 @@ theorem exists_whittakerFunctional_semilocal_proportional (hJ : ArchimedeanWhitt
   obtain ⟨d, hd⟩ := exists_proportional_on_sumOfIntertwinerImages cp (isLeftUnipotentEquivariant_whittakerFunctional hn ψ hσ) (isLeftUnipotentEquivariant_whittakerFunctional hn ψ hσ') (hasProportionalFunctionals_whittakerFunctional hJ hn ψ hσ hσ) (hasProportionalFunctionals_whittakerFunctional hJ hn ψ hσ hσ')
     (hasUniqueEquivariantFunctional_of_admissible ψ P.adm P.irr ⟨ip, P.pd.1, P.pd.2, P.inv⟩) j (isSumOfIntertwinerImages_of_semilocal_kFinite P k0) n0 j'
   exact ⟨d, fun u hu => hd u (isSumOfIntertwinerImages_of_semilocal_kFinite P hu)⟩
-theorem whittaker_eq_sum_whittakerFunctional_kFinite (hn : 1 ≤ n) (ψ : GlobalAddCharacter F S0) (hσ : IsCusp m σ) (hE : BoundedIntertwiners E (ur (piS hσ)) jR ≠ ⊥) {φ} (h : φ ∈ σ)
-    (k : IsSmoothKFiniteSp φ) (h0 : FiniteAdelicSymplecticGroup F S0 n) : ∃ (N : ℕ) (j : Fin N → JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) (u : Fin N → E.E),
-    (∀ a, E.IsKFiniteVector (WhittakerFunctionals.SemilocalMaximalCompact S0 n) (u a)) ∧
-      ∀ g, Wφ ψ m φ (g, h0) = ∑ a, W0 hσ ψ ((ur (piS hσ)).ρ (jR g) ((j a).1 (u a))) := by
-  obtain ⟨ip, P⟩ := (exR hn hσ).2 E hE
-  have ks := (isKFiniteAndSmooth_cuspEmbedding_iff hσ ⟨φ, h⟩).2 k
-  exact (decA (π := ur (piS hσ)) (K := WhittakerFunctionals.SemilocalMaximalCompact S0 n) lgf P (W0 hσ ψ) (x := iS hσ ⟨φ, h⟩) ks.2 (fun j => kf_adj hσ j ks) h0).imp
-    fun N => Exists.imp fun j => Exists.imp fun u z => ⟨z.1, fun g => (whittakerFunctional_translate_mul_cuspEmbedding hσ ψ ⟨φ, h⟩ g h0).symm.trans (z.2 g)⟩
-omit [m.μ.IsHaarMeasure] [m.μ.IsMulRightInvariant] in
-theorem ex_kf {κ} (σ0 : Sigma0 F S0 n κ) (hn : 1 ≤ n) {ψ : GlobalAddCharacter F S0} (I : InputsAB ψ m) (h1 : IsCusp m σ)
-    (h2 : Generic ψ m σ) : ∃ φ ∈ σ, IsSmoothKFiniteSp φ ∧ ∃ g h, Wφ ψ m φ (g, h) ≠ 0 := by
-  have hd : StDense m := tDense F S0 n κ ψ m σ0 hn I (tCount F S0 n)
-  by_contra! H
-  obtain ⟨φ, a, b, c, d⟩ := WhittakerL2Bounds.exists_bdd ψ m hd h1 h2
-  have Wc : Continuous fun g : SAdicSymplecticGroup F S0 n => Wφ ψ m φ (g, 1) :=
-    (WhittakerL2Bounds.W_cont ψ m (h1.1.1 a).1).comp (continuous_id.prodMk continuous_const)
-  obtain ⟨β, b1, -, b2, b3⟩ := exists_continuous_one_zero_of_isCompact (isCompact_singleton (x := (1 : SAdicSymplecticGroup F S0 n)))
-    isClosed_empty (Set.disjoint_empty _)
-  have vc : Continuous fun g : SAdicSymplecticGroup F S0 n => starRingEnd ℂ (Wφ ψ m φ (g, 1)) * (β g : ℂ) :=
-    (Complex.continuous_conj.comp Wc).mul (Complex.continuous_ofReal.comp β.continuous)
-  have bs : HasCompactSupport fun g => (β g : ℂ) := b2.comp_left (g := Complex.ofReal) rfl
-  have := E5.ext_W (ψ := ψ) WhittakerFunctionals.peterWeylDensity_holds I.meas h1 (vc.integrable_of_hasCompactSupport bs.mul_left)
-    (fun W ⟨φ, q1, q2, h, e⟩ => by subst e; simp [H φ q1 q2]) ⟨a, b, c⟩
-  simp only [← mul_assoc, Complex.mul_conj, ← Complex.ofReal_mul, integral_complex_ofReal,
-    Complex.ofReal_eq_zero] at this
-  refine (Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := 1)
-    ((Complex.continuous_normSq.comp Wc).mul β.continuous) b2.mul_left
-    (fun g => mul_nonneg (Complex.normSq_nonneg _) (b3 g).1) ?_).ne' this
-  have : β 1 = 1 := b1 rfl
-  simpa [this, Prod.mk_one_one] using d
 end LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-namespace LocalHarmonicAnalysis
-open SymplecticTransfer AdelicSymplecticBasics GlobalFlathSymplectic IntertwinerWhittakerLemmas NumberField
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-theorem whittakerUniquenessArch_symplectic {κ} (hJ : ArchimedeanWhittakerUniqueness) (hn : 1 ≤ n) {ψ : GlobalAddCharacter F S0} {m : SymplecticMeasureData F S0 n} (σ0 : Sigma0 F S0 n κ)
-    (I : InputsAB ψ m) : WhittakerUniquenessSemilocal ψ m σ0 := by
-  classical
-  intro σ 𝒲 h1 h2
-  refine ⟨fun σ' h1' WR ⟨φ', p1, p2, h', e⟩ => ?_, whittakerFactorisation_symplectic hn ψ m σ0 σ 𝒲 h1 h2⟩
-  have := m.haar
-  have := WhittakerFunctionals.right_of_lattice m.μ m.fd (inVol hn m)
-  obtain ⟨E, hE⟩ := (exR hn h1.1).1
-  obtain ⟨E', hE'⟩ := (exR hn h1'.1).1
-  have hE2 := hom_ne_bot_of_unitaryEquiv (unitaryEquiv_of_forall_factor_hom_ne_bot pG surjective_pG (LocalRepresentationFamily σ0) E E' (factor_hom_ne_bot_of_multiplicitySpace_ne_bot h1 hE) (factor_hom_ne_bot_of_multiplicitySpace_ne_bot h1' hE')) (hom_ne_bot_of_multiplicitySpace_ne_bot hE')
-  obtain ⟨φ0, q1, q2, g0, h0, q3⟩ := ex_kf σ0 hn I h1.1 h1.2.1
-  obtain ⟨N, j, u, r1, r2⟩ := whittaker_eq_sum_whittakerFunctional_kFinite hn ψ h1.1 (hom_ne_bot_of_multiplicitySpace_ne_bot hE) q1 q2 h0
-  rw [r2] at q3
-  obtain ⟨a, -, na⟩ := Finset.exists_ne_zero_of_sum_ne_zero q3
-  obtain ⟨N', j', u', s1, s2⟩ := whittaker_eq_sum_whittakerFunctional_kFinite hn ψ h1'.1 hE2 p1 p2 h'
-  choose d hd using fun b => exists_whittakerFunctional_semilocal_proportional hJ hn ψ h1.1 h1'.1 hE (j a) (r1 a) na (j' b)
-  have ks := isKFiniteAndSmooth_sum h1.1 _ fun b => isKFiniteAndSmooth_smul h1.1 (d b) (isKFiniteAndSmooth_intertwiner_apply h1.1 (j a) (s1 b))
-  obtain ⟨φ, eφ, -⟩ := ks.smooth hn h1.1
-  refine ⟨φ.1, φ.2, (isKFiniteAndSmooth_cuspEmbedding_iff h1.1 φ).1 (eφ ▸ ks), 1, e.trans (funext fun g => ?_)⟩
-  refine (s2 g).trans (Eq.trans ?_ (whittakerFunctional_translate_cuspEmbedding h1.1 ψ φ (jR g)))
-  rw [eφ]
-  exact (Finset.sum_congr rfl fun b _ => hd b _ (s1 b) g).trans (functional_translate_sum_smul (π := ur (piS h1.1)) d (fun b => (j a).1 (u' b)) _).symm
-end LocalHarmonicAnalysis
 end
 end

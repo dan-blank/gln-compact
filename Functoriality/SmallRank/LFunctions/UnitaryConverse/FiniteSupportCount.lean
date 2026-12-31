@@ -418,7 +418,6 @@ theorem norm_evO_star (w : Ov v) (x : SemilocalCompletion v) : ‖evO w (star x)
 theorem cO_involutive_apply (w : Ov v) : cO (cO w) = w := Subtype.ext (AutomorphyLiftingStatement.cPl_cPl w.1)
 theorem prod_comp_conjPlaceOver (f : Ov v → ℝ) : ∏ w, f (cO w) = ∏ w, f w := Equiv.prod_comp (Function.Involutive.toPerm _ cO_involutive_apply) f
 theorem norm_evO_le₂ (w : Ov v) (x : SemilocalCompletion v) : ‖evO w x‖ ≤ ‖x‖ := norm_le_pi_norm (x : (w : Ov v) → Fv E w.1) w
-theorem evO_prA (w : Ov v) (x : AdeleRingProduct E) : evO w (prA v x) = eV w.1 x := rfl
 def IsIntegralWithInverse (k : GG n (SemilocalCompletion v)) : Prop := ∀ a b, ‖mat k a b‖ ≤ 1 ∧ ‖mat k⁻¹ a b‖ ≤ 1
 theorem unitriangular_map {A B : Type} [CommRing A] [CommRing B] {m : ℕ} (f : A →+* B) {ν : GL (Fin m) A} (h : SymplecticTransfer.UniT ν) :
     SymplecticTransfer.UniT (GeneralLinearGroup.map f ν) := fun i j hij => by
@@ -661,7 +660,6 @@ open UnitaryLift (GG OddUnitaryIndex OddFormMatrix EvenFormMatrix ixE mat mG ani
 open UnitaryLift (cP φK_star eC_map_star prA adeleProjection_star evO V Ov)
 open scoped Pointwise
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {S : Finset (Pl E)} {n : ℕ}
-theorem cj_eq_star (x : E) : cj E x = star x := rfl
 def eQ : RationalUnitaryGroup E n ≃* GG n E where
   toFun γ := ofJ γ.1 γ.2
   invFun g := ⟨rG g, rG_mul_JA_mul_conjTranspose g⟩
@@ -698,7 +696,6 @@ def grU (S : Finset (Pl E)) (hS : ∀ w ∈ S, cP w ∈ S) (n : ℕ) : Semilocal
   isM := isLeviEmbedding_leviElement
   cjS v hv := ⟨cP v, hS v hv, fun x => (norm_toV_conjPlace_conj v x).symm⟩
 variable (hS : ∀ w ∈ S, cP w ∈ S)
-theorem adelicDatum_group : (grU S hS n).G = GG n (AdeleRingProduct E) := rfl
 @[simp] theorem adelicDatum_rho (γ : RationalUnitaryGroup E n) : (grU S hS n).ρ γ = oddUnitaryMap (φK E) φK_star (eQ γ) := rfl
 @[simp] theorem adelicDatum_j (g : GG n (AdeleRingProduct E)) : (grU S hS n).j g = rG g := rfl
 @[simp] theorem adelicDatum_levi (a : GL (Fin n) E) : (grU S hS n).mm a = eQ.symm (mG a) := rfl
@@ -712,9 +709,6 @@ theorem adelicDatum_rho_levi (a : GL (Fin n) E) :
     (grU S hS n).ρ ((grU S hS n).mm a) = mG (GeneralLinearGroup.map (φK E) a) := by
   rw [adelicDatum_rho, adelicDatum_levi, MulEquiv.apply_symm_apply, mapG_leviElement]
 theorem adelicDatum_complexMatrix (g : GG n (AdeleRingProduct E)) (w) : (grU S hS n).mC g w = (rG (oddUnitaryMap (eC w) (eC_map_star w) g)).val := rfl
-theorem adelicDatum_localMatrix (g : GG n (AdeleRingProduct E)) (v) : (grU S hS n).mS g v = (rG g).val.map (eV v) := rfl
-theorem adelicDatum_localMatrix_placeOver (g : GG n (AdeleRingProduct E)) {v : V E} (w : Ov v) :
-    (grU S hS n).mS g w.1 = (rG (oddUnitaryMap (prA v) (adeleProjection_star v) g)).val.map (evO w) := rfl
 theorem rationalLocalMatrix_placeOver (γ : RationalUnitaryGroup E n) {v : V E} (w : Ov v) :
     mv w.1 γ = (rG (oddUnitaryMap (prA v) (adeleProjection_star v) (oddUnitaryMap (φK E) φK_star (eQ γ)))).val.map (evO w) := by
   rw [rG_mapG_val_eq_map, rG_mapG_val_eq_map, rG_eQ_eq]; rfl
@@ -733,18 +727,6 @@ theorem fin_of_cpt {K : Type} [Field K] [NumberField K] [IsCMField K] {S : Finse
   refine ⟨∑ v, C v, fun g hg v hv k _ => ?_⟩
   have l : C ⟨v, hv⟩ ≤ ∑ v, C v := Finset.single_le_sum (fun v _ => zero_le_one.trans (h1 v)) (Finset.mem_univ _)
   exact ⟨(inv_anti₀ (one_pos.trans_le (h1 _)) l).trans (hC ⟨v, hv⟩ g hg k).1, (hC ⟨v, hv⟩ g hg k).2.trans l⟩
-theorem fin_of_supp (w : GG n (AdeleRingProduct E) → ℂ) {Ω : Set (GG n (AdeleRingProduct E))} (hΩ : IsCompact Ω)
-    (h : ∀ g, w g ≠ 0 → ∃ ν ∈ OddUnitaryBorelRadical n (AdeleRingProduct E), ∃ ω ∈ Ω, ∃ x : GG n (AdeleRingProduct E),
-      (∀ v ∈ S, GeneralLinearGroup.map (eV v) (rG x) = 1) ∧ g = ν * ω * x) :
-    ∃ C, ∀ g, w g ≠ 0 → ∀ v ∈ S, ∀ k, n ≤ k →
-      C⁻¹ ≤ rh ((grU S hS n).mS g v) k ∧ rh ((grU S hS n).mS g v) k ≤ C := by
-  refine fin_of_cpt (grU S hS n) w fun v hv => ⟨(fun g => GeneralLinearGroup.map (eV v) (rG g)) '' Ω,
-    hΩ.image (Units.continuous_iff.2 ⟨(Units.continuous_val.comp continuous_reindexGL₈).matrix_map (LocalHarmonicAnalysis.FlathNumberField.eV_cont v),
-      (Units.continuous_coe_inv.comp continuous_reindexGL₈).matrix_map (LocalHarmonicAnalysis.FlathNumberField.eV_cont v)⟩), fun g hg => ?_⟩
-  obtain ⟨ν, hν, ω, hω, x, hx, rfl⟩ := h g hg
-  refine ⟨_, unitriangular_map (eV v) (mem_NG_iff_unitriangular_reindex.1 hν), _, ⟨ω, hω, rfl⟩, ?_⟩
-  show GeneralLinearGroup.map (eV v) (rG (ν * ω * x)) = _
-  rw [map_mul, map_mul, map_mul, map_mul, hx v hv, mul_one]
 end UnitaryConverseTheorem
 end
 end

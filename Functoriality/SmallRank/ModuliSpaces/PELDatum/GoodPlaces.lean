@@ -88,10 +88,6 @@ theorem v_int_lt_one {u : Pl k} {p : ℕ} (hu : (p : 𝓞 k) ∈ u.asIdeal) (a :
   refine lt_of_le_of_lt h2 ?_
   rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
 
-theorem v_int_le_one (u : Pl k) (a : ℤ) : Valued.v (algebraMap k (Ew k u) (a : k)) ≤ 1 := by
-  have := v_int u (a : 𝓞 k)
-  simpa using this
-
 theorem v_rat {w u : Pl k} {p : ℕ} (hp : p.Prime) (hw : (p : 𝓞 k) ∈ w.asIdeal) (hu : (p : 𝓞 k) ∈ u.asIdeal)
     (q : ℚ) (h : Valued.v (algebraMap k (Ew k w) (q : k)) = 1) : Valued.v (algebraMap k (Ew k u) (q : k)) = 1 := by
   have hq : ∀ v : Pl k, algebraMap k (Ew k v) (q : k) =

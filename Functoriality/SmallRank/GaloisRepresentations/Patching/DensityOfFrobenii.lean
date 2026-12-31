@@ -469,8 +469,6 @@ def ri {H Γ : Type} [Group H] [Group Γ] (i : H →* Γ) : Representation ℂ H
   map_one' := by ext f x; simp [SymplecticTransfer.rt]
   map_mul' g h := by ext f x; exact congrArg f (by rw [map_mul, mul_assoc])
 
-theorem jr_eq_ri_jf (v : TameTaylorWilesSystems.Pl K) : jr v = ri (localToFiniteAdelicGL2 v) := rfl
-
 theorem loc_dec {Γ : Type} [Group Γ] (v : TameTaylorWilesSystems.Pl K) (i : TameTaylorWilesSystems.Gv v 2 →* Γ) (σ : Submodule ℂ (Γ → ℂ))
     (ρ : AutomorphicComparison.Rp (TameTaylorWilesSystems.Gv v 2)) (hρ : ρ.Good) (hI : IsIsotypic₂ i σ ρ) (J : Subgroup (TameTaylorWilesSystems.Gv v 2)) (hJ : J ≤ Kx v 2)
     (hJc : PrincipalCongruenceSubgroup₅ v 2 1 ≤ J) {f} (hf : f ∈ σ) (hfJ : ∀ k ∈ J, SymplecticTransfer.rt (i k) f = f) :

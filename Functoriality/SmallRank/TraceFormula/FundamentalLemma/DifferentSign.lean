@@ -156,7 +156,6 @@ lemma ext_e {z w : QuadraticBaseChange₂ a b A} (h1 : e1 r z = e1 r w) (h2 : e2
   · rw [him] at h1; linear_combination h1
   · exact him
 
-lemma eq_splitMk_evalFst_evalSnd (z : QuadraticBaseChange₂ a b A) : z = mkB b r (e1 r z) (e2 r z) := ext_e hd (by rw [evalFst_splitMk hd]) (by rw [evalSnd_splitMk hd])
 end
 
 end UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
@@ -192,8 +191,6 @@ def iota (hh : Aˣ) : QuadraticBaseChange₂ a b A ≃ₗ[F] A × A where
     rw [evalSnd_splitMk hd, ← mul_assoc, Units.mul_inv, one_mul]
 
 lemma iota_apply (hh : Aˣ) (z : QuadraticBaseChange₂ a b A) : iota hd hh z = (e1 r z, (hh : A) * e2 r z) := rfl
-lemma iota_symm_apply (hh : Aˣ) (p : A × A) : (iota (a := a) hd hh).symm p = mkB b r p.1 (((hh⁻¹ : Aˣ) : A) * p.2) := rfl
-
 include hr in
 theorem iota_iso (hh : Aˣ) (x y : QuadraticBaseChange₂ a b A) : splitPairing lam (iota hd hh x) (iota hd hh y) = bU lam (hh : A) x y := by
   unfold splitPairing bU

@@ -22,45 +22,10 @@ lemma hk_pushforward' {a : ℕ} {F L : Fld} [NumberField L] {T : Finset (Ideal Z
   ext x i
   simp [pf, Finset.sum_apply, Fac.tr, map_sum, map_mul]
 
-lemma changeCoeff_smul {Γ ι A A' : Type} [CommRing A] [CommRing A'] (φ : A →+* A') (c : A) (f : Γ → ι → A) :
-    pf φ (c • f) = φ c • pf φ f := by
-  ext x i; simp [pf]
-
-lemma changeCoeff_add {Γ ι A A' : Type} [CommRing A] [CommRing A'] (φ : A →+* A') (f g : Γ → ι → A) :
-    pf φ (f + g) = pf φ f + pf φ g := by
-  ext x i; simp [pf]
-
-lemma changeCoeff_sub {Γ ι A A' : Type} [CommRing A] [CommRing A'] (φ : A →+* A') (f g : Γ → ι → A) :
-    pf φ (f - g) = pf φ f - pf φ g := by
-  ext x i; simp [pf]
-
-lemma changeCoeff_sum {Γ ι A A' J : Type} [CommRing A] [CommRing A'] (φ : A →+* A') (s : Finset J)
-    (F : J → Γ → ι → A) : pf φ (∑ j ∈ s, F j) = ∑ j ∈ s, pf φ (F j) := by
-  ext x i; simp [pf, Finset.sum_apply, map_sum]
-
 lemma changeCoeff_injective {Γ ι A A' : Type} [CommRing A] [CommRing A'] (φ : A →+* A') (h : Function.Injective φ) :
     Function.Injective (pf (Γ := Γ) (ι := ι) φ) := fun f g e => by
   ext x i; exact h (congrFun (congrFun e x) i)
 
-namespace TaylorWilesLevelData₃
-variable {c : Ctx} (d : TaylorWilesLevelData₃ c)
-
-lemma pushforward_vOperator {A A' : Type} [CommRing A] [CommRing A'] (ψ' : OE c.E →+* A') (χ' : ∀ v : Pl c.L, Fin c.a → Fv v → A')
-    (φ : A' →+* A) (i : Fin d.q) (f : c.Γ → c.ι → A') :
-    pf φ (d.Vop A' ψ' χ' i f) = d.Vop A (φ.comp ψ') (fun v j y => φ (χ' v j y)) i (pf φ f) := by
-  simp only [Vop, LinearMap.sum_apply, LinearMap.smul_apply]
-  have hfin : ∀ j, Finite (Par (d.w i) (d.bQ (d.w i)) ⧸ cap (Par (d.w i) (d.bQ (d.w i)))
-      (Par (d.w i) (d.bQ (d.w i))) (diagonalPowerOnSet (d.ϖ (d.w i)) (lastIndices c.a j))) := fun j =>
-    (c.finIdx c.L (d.w i) c.a _ _ _).1
-  rw [changeCoeff_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [changeCoeff_smul, hk_pushforward' c.D c.ι A' A (d.w i) _ _ _ _ φ (hfin j) f]
-  have : (fun h => φ (chB (d.w i) (d.bQ (d.w i)) (χ' (d.w i)) h)) =
-      chB (d.w i) (d.bQ (d.w i)) (fun j y => φ (χ' (d.w i) j y)) := by
-    ext h; simp [chB, map_prod]
-  rw [this]; rfl
-
-end TaylorWilesLevelData₃
 end
 end TameTaylorWilesSystems.TaylorWilesLevels
 end

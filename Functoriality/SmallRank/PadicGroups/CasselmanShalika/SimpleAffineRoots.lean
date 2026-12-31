@@ -177,21 +177,6 @@ theorem monomial_monomialElement (a : SymplecticIndex₂ n) {u : Fv F v} (hu : u
       have h2 : c ≠ a.swap := fun z => hi 2 (by simp [f3, z])
       simp [εG, ε, h0, h2]
     · exact absurd rfl (hi 1)
-theorem blockEmbedding_mem_unitaryIwahori {r : ℕ} {f : Fin r → OddUnitaryIndex n} (hf : Function.Injective f) (hs) {M : Matrix (Fin r) (Fin r) (Fv F v)} (hM)
-    (h1 : ∀ p q, ‖M p q‖ ≤ 1) (h2 : ∀ p q, pp (f p) < pp (f q) → ‖M p q‖ ≤ (qv v)⁻¹) :
-    (mkU oddFormMatrix_mul_self (Φ f M) (Φ_unit hf hs hM) : OddUnitaryAtPlace n v) ∈ UnitaryIwahori n v := by
-  refine mem_I.2 ⟨fun i j => ?_, fun i j l => ?_⟩ <;> show ‖Φ f M i j‖ ≤ _
-  · by_cases hi : ∃ p, i = f p
-    · by_cases hj : ∃ q, j = f q
-      · obtain ⟨p, rfl⟩ := hi; obtain ⟨q, rfl⟩ := hj; rw [blockEmbedding_apply_apply hf]; exact h1 p q
-      · push Not at hj; rw [Φ_off _ (.inr hj), one_apply]; split_ifs <;> simp
-    · push Not at hi; rw [Φ_off _ (.inl hi), one_apply]; split_ifs <;> simp
-  · have ij : i ≠ j := fun z => by rw [z] at l; exact l.false
-    by_cases hi : ∃ p, i = f p
-    · by_cases hj : ∃ q, j = f q
-      · obtain ⟨p, rfl⟩ := hi; obtain ⟨q, rfl⟩ := hj; rw [blockEmbedding_apply_apply hf]; exact h2 p q l
-      · push Not at hj; rw [Φ_off _ (.inr hj), one_apply_ne ij, norm_zero]; exact (inv_pos.2 (residueCard_pos₃ v)).le
-    · push Not at hi; rw [Φ_off _ (.inl hi), one_apply_ne ij, norm_zero]; exact (inv_pos.2 (residueCard_pos₃ v)).le
 theorem bd_root (r : IsSimpleAffineRoot₂ a b m) {g : OddUnitaryAtPlace n v} (hg : g ∈ UnitaryIwahori n v)
     (E : ∀ i j, pp j ≤ pp i → (wtB n a - wtB n b + (2 * n + 1) * m) * (εG a b i - εG a b j) > pp i - pp j →
       ‖mat g i j‖ ≤ (qv v)⁻¹)

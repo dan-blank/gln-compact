@@ -68,8 +68,6 @@ theorem mul_mul_mem_openCell_adjacent {l l' ν : Fin n → ℤ} {s s'} (A : AD l
   · exact .inl fun c => h ((Subgroup.mul_mem_cancel_left _ (A.par hp)).1
       ((Subgroup.mul_mem_cancel_right _ (A.symm.par hq)).1 c))
   · exact .inr ⟨_, mul_mem hp hp', _, mul_mem hq' hq, by simp [mul_assoc]⟩
-theorem mem_Kv_of_SP {w : Sp n (Fv F v)} {π ε} (h : IsSignedPermutationOf w π ε) : w ∈ Kv n v := mem_integralSp_iff.2 fun a b => by
-  rw [h.2]; split_ifs <;> simp [h.norm]
 variable [TopologicalSpace M.G] [IsTopologicalGroup M.G] [T2Space M.G]
 theorem Tp.fil [SecondCountableTopology M.G] (T : Tp M) (I : PrimitiveLocalInputs v n) (hm : StMod n v)
     (hl : 𝔣.Reg l) (hl' : 𝔣.Reg l') {ν s s'} (A : AD (𝔣.up l) (𝔣.up l') ν s s')

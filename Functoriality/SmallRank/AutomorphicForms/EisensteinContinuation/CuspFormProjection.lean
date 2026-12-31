@@ -66,8 +66,6 @@ theorem innerProductOn_conj_symm (a b : H → ℂ) : innerProductOn μ D a b = s
 theorem innerProductOn_sub_right {a b b' : H → ℂ} (ha : MemLp a 2 (μ.restrict D)) (hb : MemLp b 2 (μ.restrict D))
     (hb' : MemLp b' 2 (μ.restrict D)) : innerProductOn μ D a (b - b') = innerProductOn μ D a b - innerProductOn μ D a b' := by
   simp only [innerProductOn, Pi.sub_apply, map_sub, mul_sub]; exact integral_sub (integrable_mul_conj_of_memLp_two ha hb) (integrable_mul_conj_of_memLp_two ha hb')
-theorem innerProductOn_smul_right (c : ℂ) (a b : H → ℂ) : innerProductOn μ D a (c • b) = starRingEnd ℂ c * innerProductOn μ D a b := by
-  rw [innerProductOn_conj_symm, innerProductOn_smul_left, map_mul, ← innerProductOn_conj_symm]
 def ContinuousInvariantL2 (Γ : Subgroup H) (μ : Measure H) (D : Set H) : Submodule ℂ (H → ℂ) where
   carrier := {φ | Continuous φ ∧ (∀ γ ∈ Γ, ∀ g, φ (γ * g) = φ g) ∧ MemLp φ 2 (μ.restrict D)}
   zero_mem' := ⟨continuous_zero, fun _ _ _ => rfl, MemLp.zero⟩

@@ -90,19 +90,3 @@ end FiniteInfinitePlaceEmbedding
 end RamanujanSelberg
 end
 end
-section
-open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
-open NumberField.InfinitePlace.Completion
-noncomputable section
-namespace RamanujanSelberg
-theorem bB2 : LocalSLCoefficientComparison := by
-  intro K _ _ n ψ h T
-  have dR : ∀ (w : InfinitePlace K) (hw : w.IsReal), FiniteInfinitePlaceEmbedding.Dat (.inl w) (infinitePlaceEmbedding (n := n) w (ringEquivRealOfIsReal hw)) _ :=
-    fun w hw => FiniteInfinitePlaceEmbedding.datInf w _ (isometryEquivRealOfIsReal hw).continuous (isometryEquivRealOfIsReal hw).symm.continuous
-  have dC : ∀ (w : InfinitePlace K) (hw : w.IsComplex), FiniteInfinitePlaceEmbedding.Dat (.inl w) (infinitePlaceEmbedding (n := n) w (ringEquivComplexOfIsComplex hw)) _ :=
-    fun w hw => FiniteInfinitePlaceEmbedding.datInf w _ (isometryEquivComplexOfIsComplex hw).continuous (isometryEquivComplexOfIsComplex hw).symm.continuous
-  exact ⟨fun v => FiniteInfinitePlaceEmbedding.main (FiniteInfinitePlaceEmbedding.datFin v) h, fun w hw => FiniteInfinitePlaceEmbedding.main (dR w hw) h,
-    fun w hw => FiniteInfinitePlaceEmbedding.main (dC w hw) h, fun v c hc hs => FiniteInfinitePlaceEmbedding.cpt (FiniteInfinitePlaceEmbedding.datFin v) hc hs⟩
-end RamanujanSelberg
-end
-end

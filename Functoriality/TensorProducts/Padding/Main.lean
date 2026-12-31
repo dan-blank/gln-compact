@@ -194,8 +194,6 @@ theorem paddingTheorem_of_iwasawa (hI : ArchimedeanWhittakerTheory.GodementSecti
     refine ⟨fin1 D hW a0 a0' q0 h2 (abs_le.2 ⟨by linarith, by linarith⟩), fin2 D ρ0 ?_⟩
     exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (abs_le.2 ⟨by linarith, by linarith⟩) n0)
 end FontaineMazurTheory.Z
-namespace FontaineMazurTheory.Z.PaddedIntegralBounds
-end FontaineMazurTheory.Z.PaddedIntegralBounds
 end
 end
 section
@@ -211,11 +209,6 @@ theorem op_le (x : Matrix (Fin n) (Fin n) 𝕜) : ‖x‖ ≤ ∑ i, ∑ j, ‖x
   have h : (Finset.univ.sup fun i => ∑ j, ‖x i j‖₊) ≤ ∑ i, ∑ j, ‖x i j‖₊ :=
     Finset.sup_le fun i _ => Finset.single_le_sum (f := fun i => ∑ j, ‖x i j‖₊) (fun _ _ => by positivity) (Finset.mem_univ i)
   simpa only [NNReal.coe_sum, coe_nnnorm] using NNReal.coe_le_coe.2 h
-theorem hM_ge (x : G 𝕜 n) : 1 ≤ hM x := by
-  unfold hM
-  have a := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => Finset.sum_nonneg fun j (_ : j ∈ Finset.univ) => norm_nonneg (x.val i j)
-  have b := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => Finset.sum_nonneg fun j (_ : j ∈ Finset.univ) => norm_nonneg ((x⁻¹).val i j)
-  linarith
 theorem Bd_le (x : G 𝕜 n) : ArchimedeanWhittakerTheory.Jac.Bd x ≤ ((1 + (n : ℝ)) * hM x) ^ n := by
   show ((1 + (n : ℝ)) * (1 + ‖x.val‖ + ‖(x⁻¹).val‖)) ^ n ≤ _
   have := op_le x.val

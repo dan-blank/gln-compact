@@ -175,8 +175,6 @@ theorem f0_app (y : ρ.Y) (g : GG 1 v) :
 theorem cv0 (S : LocalHarmonicAnalysis.MirabolicRankinSelberg.WhittakerFunctionalData ρ.π ψ Λ) (y : ρ.Y) : Cv (f0 ρ.π Λ (trivialRepGL1 v).π LinearMap.id (Nat.le_succ 1) (y, 1)) :=
   convergent_f0 S (WS_tau0_inv_id S.c S.c1) (Nat.lt_succ_self 1) (y, 1)
 
-theorem normDetPow_one (s : ℂ) : nd s (1 : GG 1 v) = 1 := by simp [SymplecticTransfer.E2.nd]
-
 theorem kirillovZetaIntegral_translate_add (S : LocalHarmonicAnalysis.MirabolicRankinSelberg.WhittakerFunctionalData ρ.π ψ Λ) (y w : ρ.Y) {k : GG 1 v} (hk : k ∈ IntegralGLSubgroup v (Fin 1)) :
     ∀ᶠ s in lR, kirillovZetaIntegral ρ Λ (ρ.π (emb (Nat.le_succ 1) k) y + w) s = kirillovZetaIntegral ρ Λ w s + kirillovZetaIntegral ρ Λ y s := by
   filter_upwards [Zt_linear_quasi_invariant (cv0 S (ρ.π (emb (Nat.le_succ 1) k) y + w)) (cv0 S w) (cv0 S y) 1 1 (1 / 2) k

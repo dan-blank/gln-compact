@@ -200,8 +200,6 @@ def dataOf {B : Blocks Λ V LM.K b} (X : Strat ιP ιM LP LM B) : CupData (Λ :=
   ⟨B.ρ, B.ξ, B.φ, B.eqv, X.pr, X.prq, X.stratumProjectionRational, X.prK, X.chr, X.y, X.yK⟩
 def CupData.cup (D : CupData (Λ := Λ) ιP ιM LP LM V b) {q : ℕ} (z : (Fin q → ΓM) → Ma → Λ)
     (γ : Fin (b + q) → ΓP) (g : Pa) : Λ := multilinearCupCochain ιP D.prq D.pr D.y D.φ z γ g
-theorem dataOf_cup {B : Blocks Λ V LM.K b} (X : Strat ιP ιM LP LM B) {q : ℕ} (z : (Fin q → ΓM) → Ma → Λ) :
-    (dataOf X).cup z = X.cup z := rfl
 theorem CupData.cup_mem (D : CupData (Λ := Λ) ιP ιM LP LM V b) {q : ℕ} (z : (Fin q → ΓM) → Ma → Λ)
     (hz : ∀ γ, z γ ∈ LM.sub Λ) (γ : Fin (b + q) → ΓP) : D.cup z γ ∈ LP.sub Λ := by
   intro k g

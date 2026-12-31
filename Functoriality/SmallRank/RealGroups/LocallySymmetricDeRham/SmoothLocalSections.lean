@@ -28,7 +28,6 @@ variable {G A ι κ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [
   [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]
   {S : Sym G A ι κ} {Gf : Type}
 
-theorem r_inv_mul (x : G) : S.r x⁻¹ * S.r x = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
 theorem r_mul_inv (x : G) : S.r x * S.r x⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
 
 theorem r_comm (p : ParabolicData S) {m : G} (hP : m ∈ p.P) (hK : m ∈ S.K) : S.r m * p.A0.1 = p.A0.1 * S.r m := by
@@ -1278,40 +1277,6 @@ theorem summable_of_sq [CompleteSpace E] (f : ℕ → E) (hf : ∀ m m', m ≠ m
   have := (hV.summable_iff_norm_sq_summable fun m => ⟨f m, Submodule.mem_span_singleton_self _⟩).2 hs
   simpa using this
 
-theorem prim {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [NormedAddCommGroup Y]
-    [InnerProductSpace ℂ Y] [CompleteSpace Y] (d : ℕ → Y →ₗ[ℂ] X) (δ : ℕ → X →ₗ[ℂ] Y) (lam : ℕ → ℝ) {gap : ℝ}
-    (hg : 0 < gap) (vm : ℕ → X) {v : X} (hv : HasSum vm v) (hvo : ∀ m m', m ≠ m' → ⟪vm m, vm m'⟫_ℂ = 0)
-    (huo : ∀ m m', m ≠ m' → ⟪δ m (vm m), δ m' (vm m')⟫_ℂ = 0)
-    (hadj : ∀ m, ⟪δ m (vm m), δ m (vm m)⟫_ℂ = ⟪d m (δ m (vm m)), vm m⟫_ℂ)
-    (hK : ∀ m, d m (δ m (vm m)) = (lam m : ℂ) • vm m) (hgap : ∀ m, vm m ≠ 0 → gap ≤ lam m) :
-    ∃ (um : ℕ → Y) (u : Y), (∀ m, um m = ((lam m : ℂ)⁻¹) • δ m (vm m) ∧ d m (um m) = vm m) ∧ HasSum um u ∧
-      ‖u‖ ^ 2 ≤ ‖v‖ ^ 2 / gap := by
-  set um : ℕ → Y := fun m => ((lam m : ℂ)⁻¹) • δ m (vm m) with hum
-  have key : ∀ m, d m (um m) = vm m ∧ ‖um m‖ ^ 2 ≤ ‖vm m‖ ^ 2 / gap := by
-    intro m
-    by_cases h0 : vm m = 0
-    · simp [um, h0]
-    · have hl : 0 < lam m := hg.trans_le (hgap m h0)
-      have hl0 : (lam m : ℂ) ≠ 0 := by exact_mod_cast hl.ne'
-      refine ⟨by simp only [um]; rw [map_smul, hK, smul_smul, inv_mul_cancel₀ hl0, one_smul], ?_⟩
-      have h1 : ‖δ m (vm m)‖ ^ 2 = lam m * ‖vm m‖ ^ 2 := by
-        have := hadj m
-        rw [hK, inner_self_eq_norm_sq_to_K, inner_smul_left, inner_self_eq_norm_sq_to_K] at this
-        simp only [Complex.conj_ofReal] at this
-        exact Complex.ofReal_injective (by push_cast; exact this)
-      have h2 : ‖um m‖ ^ 2 = ‖vm m‖ ^ 2 / lam m := by
-        simp only [um, norm_smul, mul_pow, h1, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hl]
-        field_simp
-      rw [h2]
-      exact div_le_div_of_nonneg_left (sq_nonneg _) hg (hgap m h0)
-  have hsv := hasSum_sq vm hvo hv
-  have huo' : ∀ m m', m ≠ m' → ⟪um m, um m'⟫_ℂ = 0 := fun m m' h => by
-    simp [um, inner_smul_left, inner_smul_right, huo m m' h]
-  have hsu : Summable fun m => ‖um m‖ ^ 2 :=
-    Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun m => (key m).2) (hsv.div_const gap).summable
-  have hu := (summable_of_sq um huo' hsu).hasSum
-  exact ⟨um, _, fun m => ⟨rfl, (key m).1⟩, hu, hasSum_le (fun m => (key m).2) (hasSum_sq um huo' hu) (hsv.div_const gap)⟩
-
 end SmoothRepresentativeWeakClosed
 end LocallySymmetricDeRham
 end
@@ -1448,8 +1413,6 @@ variable {G A : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [Simple
   [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A]
   {ι κ : Type} [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ] {δ : Type} [Fintype δ] [DecidableEq δ]
   {S : Sym G A ι κ} (w : S.CoefficientSystem δ) (μ : Measure G) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] {σ : UnitaryContinuousRep G}
-theorem coe_rE_subrepresentation {W : Submodule ℂ σ.E} (hW : σ.IsClosedInvariant W) (k : G) (v : W) :
-    ((rE (σ.sub hW) k v : W) : σ.E) = σ.ρ k (v : σ.E) := rfl
 theorem lift_P {W : Submodule ℂ σ.E} (hW : σ.IsClosedInvariant W) [W.HasOrthogonalProjection] {x} (hx : x ∈ w.RelativeLieCochains σ) :
     (fun p => (W.orthogonalProjectionOnto (x p) : W)) ∈ w.RelativeLieCochains (σ.sub hW) := (mem_Co w).2 fun k hk => funext fun p => Subtype.ext (by
   have h := congrFun ((mem_Co w).1 hx k hk) p

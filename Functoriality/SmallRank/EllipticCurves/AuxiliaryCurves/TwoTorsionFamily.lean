@@ -1827,10 +1827,8 @@ open CyclicBaseChange.T (op)
 theorem fontaineMazurCrystalline_of_liftingSteps (b : Prop) (h : ModularityLiftingOnePlaceBound) (g : LGp) (s : SplitLiftingStep b) (u : UnramifiedLiftingStep₂ b) (w : CgAllD) : FontaineMazurCrystalline₂ b :=
   fontaine_mazur_cm_reduction b (potentialModularityGaloisDisjoint_of_cm b (potential_modularity_reduction ModularityAssembly.w0 TotallyRealModularity.chebotarevDegreeOne_holds b u curveC auxiliaryField_exists (modularity_of_liftingOnePlaceBound h g) ModularityAssembly.tmp L.quasiUnipotentInertia_holds L.genOf bcL' (Z.localParameterDetOne_of op.op4.op3.supercuspidalCorrespondenceExists_holds)
     TotallyRealModularity.inertia_preserves_SL2_holds TotallyRealModularity.FontaineLaffaille.boxFl imIrr)) desc (cgK w) (modularityLiftingOverBase_of_splitLiftingStep b s) TotallyRealModularity.inertia_preserves_SL2_holds imIrr
-theorem fontaineMazur_cmField_of_lifting (h : ModularityLiftingOnePlaceBound) (g : LGp) (u : Lift1U) (w : CgAllD) : FontaineMazurCrystalline₂ True := fontaineMazurCrystalline_of_liftingSteps True h g (liftOf.1 h) (liftOf.2.2.1 u) w
 theorem fontaineMazurCrystalline_of_lifting (h : ModularityLiftingOnePlaceBound) (g : LGp) (s : Lift) (u : Lift0U) (w : CgAllD) : FontaineMazurCrystalline₂ False :=
   fontaineMazurCrystalline_of_liftingSteps False h g (liftOf.2.1 s) (liftOf.2.2.2 u) w
-theorem fmc (h : ModularityLiftingOnePlaceBound) (g : LGp) (u : Lift1U) (w : CgAllD) : FontaineMazurOrdinaryCMField := tru.1 (fontaineMazur_cmField_of_lifting h g u w)
 theorem fontaineMazurCM_of_lifting (h : ModularityLiftingOnePlaceBound) (g : LGp) (s : Lift) (u : Lift0U) (w : CgAllD) : FontaineMazurWithoutRamanujan := tru.2.1 (fontaineMazurCrystalline_of_lifting h g s u w)
 theorem modLift0 (s : Lift) : ModularityLiftingWithoutRamanujan := tru.2.2 (modularityLiftingOverBase_of_splitLiftingStep False (liftOf.2.1 s))
 end ModularityOverCMFields.U

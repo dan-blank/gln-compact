@@ -14,12 +14,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι
 theorem mul_m {κ : Type} [Fintype κ] [DecidableEq κ] {s' : IndexInvolution κ} (g g' : (PermutedInvolutionMatrix s' (Fv F v))ˣ) :
     (g * g').val.m = g.val.m * g'.val.m := rfl
 theorem one_m {κ : Type} [Fintype κ] [DecidableEq κ] {s' : IndexInvolution κ} : (1 : (PermutedInvolutionMatrix s' (Fv F v))ˣ).val.m = 1 := rfl
-theorem middleBlockUnit_mul (g g' : (PermutedInvolutionMatrix s (Fv F v))ˣ) (hg : Blk ν g.val.m) (hg' : Blk ν (g⁻¹).val.m) (hh : Blk ν g'.val.m)
-    (hh' : Blk ν (g'⁻¹).val.m) (h1 : Blk ν (g * g').val.m) (h1' : Blk ν ((g * g')⁻¹).val.m) :
-    middleBlockUnit hν (g * g') h1 h1' = middleBlockUnit hν g hg hg' * middleBlockUnit hν g' hh hh' :=
-  Units.ext (by show res ν (g.val.m * g'.val.m) = res ν g.val.m * res ν g'.val.m; exact res_mul hg _)
-theorem middleBlockUnit_inv (g : (PermutedInvolutionMatrix s (Fv F v))ˣ) (hg : Blk ν g.val.m) (hg' : Blk ν (g⁻¹).val.m) (h1 : Blk ν (g⁻¹⁻¹).val.m) :
-    middleBlockUnit hν g⁻¹ hg' h1 = (middleBlockUnit hν g hg hg')⁻¹ := rfl
 theorem Setup.exists_threeBlock_unit (S : Setup s J ν hν τ τs t j₀) {m₁ : (PermutedInvolutionMatrix s (Fv F v))ˣ} (hm₁ : tg s m₁ ∈ J ⊓ weightLeviGL v ν)
     (d₀ : (PermutedInvolutionMatrix (zeroWeightInvolution s hν) (Fv F v))ˣ) : ∃ d₁ : (PermutedInvolutionMatrix s (Fv F v))ˣ,
     d₁.val.m = pp3 ν ((star t * (twistedNorm₂ t * m₁)).val.m) (t.val.m * ext ν d₀.val.m) t.val.m ∧

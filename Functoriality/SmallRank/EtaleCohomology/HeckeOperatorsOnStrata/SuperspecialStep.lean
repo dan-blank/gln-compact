@@ -154,24 +154,6 @@ theorem phi_fix (hL : LocalisedArrowFunctoriality Λ) {κ : Type} [Field κ] [Is
   exact LocalizedActionBijective.localisedCohomologyPullback_trans hL i hiΦ h' h h' n y
 
 end FixedPointsPullbackIdentity
-theorem superspecialStep_of_cubicRelation {Λ : Type} [CommRing Λ] (l : ℕ) (hL : LocalisedArrowFunctoriality Λ) (hK : SuperspecialCubicRelation Λ l) : L5c Λ l := by
-  intro κ _ _ X f _ hl N c F Φ S hI hP hF hS' hΦ hΦf SS B T' hS hB hT hSB h1 h2 h3 h4 h5 h6 h7 h8 h9 h n y
-  have hU : IsClosed (SS ∪ (B ∩ T')) := hS.union (hB.inter hT)
-  have hSS := SuperspecialFixedSubset.fix_sub f Φ SS hS h1
-  have hBT : B ∩ T' ⊆ Φ.base ⁻¹' (B ∩ T') := h.2
-  have hBB : B ⊆ Φ.base ⁻¹' B := h.1
-  let s₁ : ClosedPair X := ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU
-  let s₃ : ClosedPair X := ClosedPair.mk (SS ∪ (B ∩ T')) (B ∩ T') hU (hB.inter hT)
-  have hsub : SS ∪ (B ∩ T') ⊆ B := Set.union_subset hSB Set.inter_subset_left
-  have h₁ : s₁.ClosedPairMapsTo Φ s₁ := ⟨hBB, Set.union_subset_union hSS hBT⟩
-  have h₃ : s₃.ClosedPairMapsTo Φ s₃ := ⟨Set.union_subset_union hSS hBT, hBT⟩
-  have k₁ : (ClosedPair.mk B (B ∩ T') hB (hB.inter hT)).ClosedPairMapsTo Φ s₁ := ⟨hBB, fun p hp => Or.inr (hBT hp)⟩
-  have k₃ : s₃.ClosedPairMapsTo Φ (ClosedPair.mk B (B ∩ T') hB (hB.inter hT)) := ⟨fun p hp => hBB (hsub hp), hBT⟩
-  have e₁ : (ClosedPair.mk B (B ∩ T') hB (hB.inter hT)).ClosedPairMapsTo (𝟙 X) s₁ := ⟨fun p hp => hp, fun p hp => Or.inr hp⟩
-  have e₃ : s₃.ClosedPairMapsTo (𝟙 X) (ClosedPair.mk B (B ∩ T') hB (hB.inter hT)) := ⟨fun p hp => hsub hp, fun p hp => hp⟩
-  exact SuperspecialLinearAlgebra.core hL Φ _ s₁ s₃ e₁ e₃ rfl rfl rfl h h₁ h₃ k₁ k₃ (N : Λ) n
-    (FixedPointsPullbackIdentity.phi_fix hL f Φ hΦf SS hS h1 s₃ (fun x hx hx' => hx.resolve_right hx') h₃ n)
-    (hK f hl N c F Φ S hI hP hF hS' hΦ hΦf SS B T' hS hB hT hSB h1 h2 h3 h4 h5 h6 h7 h8 h9 hU h₁ n) y
 end MiddleDegreeVanishing
 end
 end
@@ -179,35 +161,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing
-def SuperspecialFiniteCover (Λ : Type) [CommRing Λ] (l : ℕ) : Prop :=
-  ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f],
-  (l : κ) ≠ 0 → ∀ (N : ℕ) (c : CorrespondenceWithTrace Λ f) (F Φ : X ⟶ X) (S : X ≅ X), c.Img → IsProper c.c₁ → F ≫ f = f → S.hom ≫ f = f →
-  Φ = F ≫ F ≫ S.inv → ∀ (hΦf : Φ ≫ f = f) (SS B T' : Set X) (hS : IsClosed SS) (hB : IsClosed B) (hT : IsClosed T'), SS ⊆ B →
-  (∀ x : RationalPointOver₂ f, x.pt ∈ SS → x.1 ≫ Φ = x.1) →
-  (∀ x : RationalPointOver₂ f, x.pt ∈ B → (x.1 ≫ Φ) (closedPoint κ) ∈ B) →
-  (∀ x : RationalPointOver₂ f, x.pt ∈ T' ↔ (x.1 ≫ Φ) (closedPoint κ) ∈ T') →
-  (∀ y x' : RationalPointOver₂ f, c.Rel y x' → (y.pt ∈ T' ↔ x'.pt ∈ T')) →
-  (∀ y x' : RationalPointOver₂ f, c.Rel y x' → x'.pt ∈ SS → y.pt ∈ B) →
-  (∀ y : RationalPointOver₂ f, y.pt ∈ B → y.pt ∉ SS → ∃! x' : RationalPointOver₂ f, x'.pt ∈ SS ∧ c.Rel y x') →
-  (∀ y x' : RationalPointOver₂ f, c.Rel y x' → x'.pt ∈ SS → c.Rel ⟨y.1 ≫ Φ, by rw [Category.assoc, hΦf, y.2]⟩ x') →
-  (∀ x' : RationalPointOver₂ f, x'.pt ∈ SS → {y : RationalPointOver₂ f | y.pt ∈ SS ∧ c.Rel y x'}.Finite) →
-  (∀ x' : RationalPointOver₂ f, x'.pt ∈ SS → (∀ y : RationalPointOver₂ f, c.Rel y x' → y.pt ∈ SS) ∨
-    ∃ (Q : P1 (Sp κ)) (Fr : Q.P ⟶ Q.P) (G : SmallScheme₂) (a : G ⟶ X) (b : G ⟶ Q.P) (h : a ≫ f = b ≫ Q.p),
-      IsFrobeniusOnProjectiveLine Q N Fr ∧ IsClosedImmersion (pullback.lift a b h) ∧ IsReduced G ∧
-      (∀ t : Sp κ ⟶ Q.P, t ≫ Q.p = 𝟙 _ → ∃! z : Sp κ ⟶ G, z ≫ b = t) ∧
-      (∀ y : RationalPointOver₂ f, c.Rel y x' ↔ ∃ z, z ≫ a = y.1) ∧
-      (∀ z : Sp κ ⟶ G, z ≫ a ≫ f = 𝟙 _ → ∃ z', z' ≫ a = z ≫ a ≫ Φ ∧ z' ≫ b = z ≫ b ≫ Fr) ∧
-      (∀ (y : RationalPointOver₂ f) (z z' : Sp κ ⟶ G), z ≫ a = y.1 → z' ≫ a = y.1 → y.pt ∉ SS → z = z') ∧
-      ∀ (y : RationalPointOver₂ f) (z : Sp κ ⟶ G), z ≫ a = y.1 → y.pt ∈ SS → z ≫ b ≫ Fr = z ≫ b) →
-  ∀ (hU : IsClosed (SS ∪ (B ∩ T'))), ∃ (W : SmallScheme₂) (b : W ⟶ X) (_ : IsIntegralHom b) (Ψ : W ⟶ W)
-    (_ : Ψ ≫ b = b ≫ Φ) (hW : (ClosedPair.pre b (ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU)).ClosedPairMapsTo Ψ (ClosedPair.pre b (ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU))),
-    (∀ x : RationalPointOver₂ f, x.pt ∈ B → x.pt ∉ SS ∪ (B ∩ T') → ∃! y : Sp κ ⟶ W, y ≫ b = x.1 ∧
-      y (closedPoint κ) ∈ (ClosedPair.pre b (ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU)).T ∧ y (closedPoint κ) ∉ (ClosedPair.pre b (ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU)).T') ∧
-    (∀ y : Sp κ ⟶ W, y ≫ b ≫ f = 𝟙 _ → y (closedPoint κ) ∈ (ClosedPair.pre b (ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU)).T →
-      y (closedPoint κ) ∉ (ClosedPair.pre b (ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU)).T' → (y ≫ b) (closedPoint κ) ∈ B ∧ (y ≫ b) (closedPoint κ) ∉ SS ∪ (B ∩ T')) ∧
-    ∀ (n : ℤ) (w : LocallyClosedCohomology Λ (ClosedPair.pre b (ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU)) n),
-      ((localisedCohomologyPullback (Λ := Λ) hW n - LinearMap.id) ^ 2 * (localisedCohomologyPullback (Λ := Λ) hW n - (N : Λ) • LinearMap.id) :
-        Module.End Λ (LocallyClosedCohomology Λ (ClosedPair.pre b (ClosedPair.mk B (SS ∪ (B ∩ T')) hB hU)) n)) w = 0
 namespace SuperspecialTransfer
 variable {Λ : Type} [CommRing Λ]
 theorem transfer (hL : LocalisedArrowFunctoriality Λ) {κ : Type} [Field κ] [IsAlgClosed κ] {X W : SmallScheme₂} (f : X ⟶ Sp κ)
@@ -229,14 +182,6 @@ theorem transfer (hL : LocalisedArrowFunctoriality Λ) {κ : Type} [Field κ] [I
   show localisedCohomologyPullback h' n _ = localisedCohomologyPullback h' n 0
   rw [map_zero, ← SuperspecialLinearAlgebra.poly_int _ _ _ hr, H]
 end SuperspecialTransfer
-theorem superspecialCubicRelation_of {Λ : Type} [CommRing Λ] (l : ℕ) (hL : LocalisedArrowFunctoriality Λ) (hW : SuperspecialFiniteCover Λ l) : SuperspecialCubicRelation Λ l := by
-  intro κ _ _ X f hg hl N c F Φ S hI hP hF hS' hΦ hΦf SS B T' hS hB hT hSB h1 h2 h3 h4 h5 h6 h7 h8 h9 hU h n y
-  obtain ⟨W, b, _, Ψ, hc, hW', c1, c2, H⟩ :=
-    hW f hl N c F Φ S hI hP hF hS' hΦ hΦf SS B T' hS hB hT hSB h1 h2 h3 h4 h5 h6 h7 h8 h9 hU
-  have := hg.lft
-  exact SuperspecialTransfer.transfer hL f b Φ Ψ hc _ c1 c2 h hW' (N : Λ) n (H n) y
-theorem superspecialStep_of_finiteCover {Λ : Type} [CommRing Λ] (l : ℕ) (hL : LocalisedArrowFunctoriality Λ) (hW : SuperspecialFiniteCover Λ l) : L5c Λ l :=
-  superspecialStep_of_cubicRelation l hL (superspecialCubicRelation_of l hL hW)
 end MiddleDegreeVanishing
 end
 end

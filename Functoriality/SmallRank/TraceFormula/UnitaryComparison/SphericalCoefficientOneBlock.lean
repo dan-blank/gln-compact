@@ -15,9 +15,6 @@ theorem jF_mem_KA_of_integral₂ {v : Pl K} {k} (hk : k ∈ IntegralGLSubgroup v
     by_cases e : w = v
     · subst e; rwa [AutomorphicRepresentationsGL.Loc.cp_jF_snd]
     · rw [AutomorphicRepresentationsGL.Loc.localComponent_finiteEmbedding_of_ne₂ e]; exact one_mem _⟩
-theorem pj_jF_of_integral {v : Pl K} {k} (hk : k ∈ IntegralGLSubgroup v (Fin n)) : (pj (finitePlaceEmbeddingGL v k)).1 = finitePlaceEmbeddingGL v k := by
-  have := AutomorphicRepresentationsGL.adelicScalar_mul_normOneProj (finitePlaceEmbeddingGL v k)
-  rwa [tG_eq_zero_of_mem_KA (jF_mem_KA_of_integral₂ hk), AutomorphicRepresentationsGL.archimedeanScalarIdele_zero, AutomorphicRepresentationsGL.adelicScalar_one, one_mul] at this
 def up : (G1 K (Fin n) → ℂ) →ₗ[ℂ] (GA K (Fin n) → ℂ) := LinearMap.funLeft ℂ ℂ pj
 theorem res_up (φ : G1 K (Fin n) → ℂ) : res1 (up φ) = φ := funext fun g => congrArg φ (AutomorphicRepresentationsGL.normOneProj_coe g)
 theorem rightTranslate_lift (g) (φ : G1 K (Fin n) → ℂ) : rt g (up φ) = up (rt (pj g) φ) :=

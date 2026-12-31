@@ -19,12 +19,6 @@ lemma q0 : Q 0 = 0 := by
   simp at this
   linarith
 
-lemma quadratic_parallelogram_neg (x : A) : Q (-x) = Q x := by
-  have h := hQ 0 x
-  have h0 := q0 Q hQ
-  simp at h
-  linarith
-
 lemma q3 (x y z : A) :
     Q (x + y + z) = Q (x + y) + Q (x + z) + Q (y + z) - Q x - Q y - Q z := by
   have h1 := hQ (x + y) z

@@ -35,15 +35,4 @@ def Ramanujan : Prop := ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (lam : ℂ
   (hp : p.Prime) (a : ℂ), N ≠ 0 → ¬ p ∣ N → IsMaassCuspFormGamma0 N χ lam f →
   (∀ z, hecke χ p hp.pos f z = a * f z) → ‖a‖ ≤ 2
 
-def PowerEigenfunction : Prop := ∀ s : ℂ, (∀ z, hyperbolicLaplacian (fun z => (z.im : ℂ) ^ s) z = s * (1 - s) * (z.im : ℂ) ^ s) ∧
-  ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (p : ℕ) (hp : 0 < p) (z : ℍ),
-    hecke χ p hp (fun z => (z.im : ℂ) ^ s) z =
-      (χ p * (p : ℂ) ^ (s - 1 / 2) + (p : ℂ) ^ (1 / 2 - s)) * (z.im : ℂ) ^ s
-def LaplacianAgrees : Prop := ∀ f : ℍ → ℂ, ContDiffOn ℝ ∞ (f ∘ ofComplex) {z | 0 < z.im} →
-  ∀ z : ℍ, hyperbolicLaplacian f z = -(z.im : ℂ) ^ 2 * Laplacian.laplacian (f ∘ ofComplex) (z : ℂ)
-def ConstantsNotMaass : Prop := ∀ (Γ : Subgroup SL(2, ℤ)) (lam c : ℂ), IsCongruenceSubgroup Γ →
-  ¬ IsMaass Γ lam fun _ => c
-def HeckePreservesMaass : Prop := ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (lam : ℂ) (f : ℍ → ℂ) (p : ℕ)
-  (hp : p.Prime), N ≠ 0 → ¬ p ∣ N → IsMaassCuspFormGamma0 N χ lam f → hecke χ p hp.pos f ≠ 0 →
-  IsMaassCuspFormGamma0 N χ lam (hecke χ p hp.pos f)
 end MaassForm

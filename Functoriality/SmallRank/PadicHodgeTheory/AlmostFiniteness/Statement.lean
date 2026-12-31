@@ -38,14 +38,6 @@ def fibMap {R R' : Type} [CommRing R] [CommRing R'] {w : Sp R ⟶ X} {w' : Sp R'
     exact (congrArg (Spec.map (CommRingCat.ofHom y.1) ≫ ·) h).trans y.2⟩
   naturality _ _ _ := rfl
 def Cov : Prop := ∀ c, Nonempty ((fib ι f (v ha 0)).obj c)
-structure Nerve where
-  hv : ∀ a (j : Fin (a + 2)), spectrumMap₂ (face P a j) ≫ v ha a = v ha (a + 1)
-  hp : ∀ a (i : Fin (a + 1)), spectrumMap₂ (pr P a i) ≫ v ha 0 = v ha a
-  e : ∀ a, cechNerveTuples (u0 ha ι) a ≅ fib ι f (v ha a)
-  equivCompProj : ∀ a c y (i : Fin (a + 1)), ((e a).hom.app c y).1.comp (pr P a i) = (y.1 i).1
-  e0 : ∀ c y, (e 0).hom.app c y = y.1 0
-  e_face : ∀ a (j : Fin (a + 2)) c y, (e a).hom.app c ⟨y.1 ∘ j.succAbove, fun _ _ => y.2 _ _⟩ =
-    (fibMap ι (face P a j) (hv a j)).app c ((e (a + 1)).hom.app c y)
 def HasNerveCharts (d : ℕ) : Prop := ∀ a (I : Fin (a + 1) → Fin (r + 1)), ∃ T : Fin d → P.W (im I),
   (∀ i, IsUnit (T i)) ∧ (MvPolynomial.aeval (R := R₀) T).toRingHom.Etale
 end ChartCoverNerve
@@ -96,8 +88,6 @@ end AlmostQuasiCoherent
 
 namespace T
 variable (p : ℕ) [Fact p.Prime]
-def ChartCoverNerveStatement : Prop := ∀ {R₀ : Type} [CommRing R₀] (ι : R₀ →+* PadicComplexIntegers₃ p) {X : SmallScheme₃} (f : X ⟶ Sp R₀) (r : ℕ)
-  (P : FiniteMapToProjectiveSpace f r) (ha : ChartCoverNerve.Aff P), Nonempty (ChartCoverNerve.Nerve ha ι)
 def NerveCharted : Prop := ChartRingFunctoriality → ∀ {R₀ : Type} [CommRing R₀] {X : SmallScheme₃} (f : X ⟶ Sp R₀) (r d : ℕ)
   (P : FiniteMapToProjectiveSpace f r), P.Charted d → ChartCoverNerve.HasNerveCharts (P := P) d
 def IntegerRingApproximation : Prop :=
@@ -197,8 +187,6 @@ theorem ext_pi {κ : Type} [Finite κ] (R : κ → Type) [∀ k, CommRing (R k)]
 end ChartNerveMaps
 namespace ChartCoverNerve
 variable {R₀ : Type} [CommRing R₀] {X : SmallScheme₃} {f : X ⟶ Sp R₀} {r : ℕ} {P : FiniteMapToProjectiveSpace f r}
-theorem ρ_apply {J J' : Finset (Fin (r + 1))} (h : J ⊆ J') (w : P.W J) :
-    P.ρ h w = (X.presheaf.map (homOfLE (P.UJ_le_UJ_of_subset h)).op).hom w := rfl
 theorem ρ_ρ {J J' J'' : Finset (Fin (r + 1))} (h : J ⊆ J') (h' : J' ⊆ J'') (w : P.W J) :
     P.ρ h' (P.ρ h w) = P.ρ (h.trans h') w := by
   change (X.presheaf.map (homOfLE (P.UJ_le_UJ_of_subset h)).op ≫ X.presheaf.map (homOfLE (P.UJ_le_UJ_of_subset h')).op).hom w = _
@@ -206,8 +194,6 @@ theorem ρ_ρ {J J' J'' : Finset (Fin (r + 1))} (h : J ⊆ J') (h' : J' ⊆ J'')
 theorem ρ_refl {J : Finset (Fin (r + 1))} (h : J ⊆ J) (w : P.W J) : P.ρ h w = w := by
   change (X.presheaf.map (𝟙 _)).hom w = w
   rw [CategoryTheory.Functor.map_id]; rfl
-theorem ρ_eq {J J' K : Finset (Fin (r + 1))} (e : J = J') (h : J ⊆ K) (h' : J' ⊆ K) (φ : ∀ J, P.W J) :
-    P.ρ h (φ J) = P.ρ h' (φ J') := by subst e; rfl
 variable (ha : Aff P)
 theorem specMap_restriction_comp_fromSpec {J J' : Finset (Fin (r + 1))} (h : J ⊆ J') (hJ : J.Nonempty) (hJ' : J'.Nonempty) :
     spectrumMap₂ (P.ρ h).toRingHom ≫ (ha J hJ).fromSpec = (ha J' hJ').fromSpec :=
@@ -409,39 +395,14 @@ instance (a : ℕ) : IsIso (res ha ι a) := by
   have : ∀ c, IsIso ((res ha ι a).app c) := fun c => (isIso_iff_bijective _).2 (res_bij ha ι a c)
   exact NatIso.isIso_of_isIso_app _
 def e (a : ℕ) : cechNerveTuples (u0 ha ι) a ≅ fib ι f (v ha a) := (asIso (res ha ι a)).symm
-theorem res_e (a : ℕ) (c : TestObjectOverScheme ι f) (y : (cechNerveTuples (u0 ha ι) a).obj c) : (res ha ι a).app c ((e ha ι a).hom.app c y) = y :=
-  congrArg (fun φ => φ.app c y) (asIso (res ha ι a)).inv_hom_id
-theorem nerve_iso_hom_comp_proj (a : ℕ) (c : TestObjectOverScheme ι f) (y : (cechNerveTuples (u0 ha ι) a).obj c) (i : Fin (a + 1)) :
-    ((e ha ι a).hom.app c y).1.comp (pr P a i) = (y.1 i).1 :=
-  congrArg (fun z : (cechNerveTuples (u0 ha ι) a).obj c => (z.1 i).1) (res_e ha ι a c y)
-theorem chart_projection_zero_zero_eq_id : pr P 0 0 = RingHom.id _ := by
-  refine RingHom.ext fun φ => funext fun I => ?_
-  have key : ∀ I' (_ : I' = I) (h : im I' ⊆ im I), P.ρ h (φ I') = φ I := by
-    rintro _ rfl h; exact ρ_refl h _
-  exact key _ (funext fun k => by rw [Fin.fin_one_eq_zero k]) _
 theorem face_comp_proj (a : ℕ) (j : Fin (a + 2)) (i : Fin (a + 1)) :
     (face P a j).comp (pr P a i) = pr P (a + 1) (j.succAbove i) := by
   refine RingHom.ext fun φ => funext fun I => ?_
   change P.ρ _ (P.ρ _ (φ fun _ => I (j.succAbove i))) = P.ρ _ (φ fun _ => I (j.succAbove i))
   rw [ρ_ρ]
-theorem e0 (c : TestObjectOverScheme ι f) (y : (cechNerveTuples (u0 ha ι) 0).obj c) : (e ha ι 0).hom.app c y = y.1 0 := by
-  refine Subtype.ext ?_
-  rw [← nerve_iso_hom_comp_proj ha ι 0 c y 0, chart_projection_zero_zero_eq_id]; rfl
-theorem e_face (a : ℕ) (j : Fin (a + 2)) (c : TestObjectOverScheme ι f) (y : (cechNerveTuples (u0 ha ι) (a + 1)).obj c) :
-    (e ha ι a).hom.app c ⟨y.1 ∘ j.succAbove, fun _ _ => y.2 _ _⟩ =
-      (fibMap ι (face P a j) (hv ha a j)).app c ((e ha ι (a + 1)).hom.app c y) := by
-  apply (res_bij ha ι a c).1
-  refine (res_e ha ι a c ⟨y.1 ∘ j.succAbove, fun _ _ => y.2 _ _⟩).trans
-    (Subtype.ext (funext fun i => Subtype.ext ?_))
-  change (y.1 (j.succAbove i)).1 = (((e ha ι (a + 1)).hom.app c y).1.comp (face P a j)).comp (pr P a i)
-  rw [RingHom.comp_assoc, face_comp_proj, nerve_iso_hom_comp_proj]
 theorem surj (hc : Cov ha ι) (c : TestObjectOverScheme ι f) : Function.Surjective ((u0 ha ι).app c) :=
   fun _ => ⟨Classical.choice (hc c), rfl⟩
 abbrev nerveY (hc : Cov ha ι) : Res (TestObjectOverScheme ι f) := nerve (u0 ha ι) (surj ha ι hc)
-def zIso (a : ℕ) : FreeAbelianFunctor.obj (cechNerveTuples (u0 ha ι) a) ≅ FreeAbelianFunctor.obj (fib ι f (v ha a)) := FreeAbelianFunctor.mapIso (e ha ι a)
-variable (p) in
-theorem chartCoverNerve_holds : T.ChartCoverNerveStatement p := fun ι _ _ _ _ ha =>
-  ⟨{ hv := hv ha, hp := hp ha, e := e ha ι, equivCompProj := nerve_iso_hom_comp_proj ha ι, e0 := e0 ha ι, e_face := e_face ha ι }⟩
 end ChartCoverNerve
 end
 end PerfectRingCohomology
@@ -978,9 +939,6 @@ def toMonomialSystem (Q : AlmostQuasiCoherent.AlmostQuasiCoherentSystem.{u} p P)
       change tm x • Q.act J (mH P J _) y = 0
       rw [mH_mo_nsmul_tv_eq_prod_tJ_pow P hj]; exact e
 
-theorem toMonomialSystem_mon (Q : AlmostQuasiCoherent.AlmostQuasiCoherentSystem.{u} p P) (J) (b) (hb : b ∈ AlmostQuasiCoherent.M0 r J) (y : Q.G.obj J) :
-    (toMonomialSystem Q).mon J (AlmostQuasiCoherent.mo b hb) y = Q.act J (mH P J (AlmostQuasiCoherent.mo b hb)) y := rfl
-
 end ProjectiveMonomialSystems
 end
 end PerfectRingCohomology
@@ -1269,9 +1227,6 @@ namespace PerfectRingCohomology
 noncomputable section
 namespace FiniteLevelApproximation
 variable {p : ℕ} [Fact p.Prime]
-
-theorem mem_intermediateIntegers_iff {L : IntermediateField ℚ_[p] (Qp p)} {x : PadicComplexIntegers₃ p} :
-    x ∈ AlmostQuasiCoherent.IntegerSubring p L ↔ ∃ y ∈ L, (x : ℂ_[p]) = ((y : Qp p) : ℂ_[p]) := Iff.rfl
 
 def toIntegerSubring₂ (L : IntermediateField ℚ_[p] (Qp p)) : OE L →+* AlmostQuasiCoherent.IntegerSubring p L where
   toFun y := ⟨⟨((y : Qp p) : ℂ_[p]), (mem_padicComplexInt_iff_norm_le_one₃ _).2 (by rw [PadicComplex.norm_extends]; exact y.2.2)⟩,

@@ -452,12 +452,6 @@ theorem frob' {K : Type} [Field K] (p f q : ℕ) [CharP K p] (W : WeierstrassCur
 
 end E
 
-theorem frobeniusCombinationGenericPoint_holds : FrobeniusCombinationFunctionFieldPoint := by
-  intro K _ _ p f q _ W F D m n hp hf hq hF hW hΔ
-  obtain ⟨G₀, e, h⟩ := E.frob' p f q W F D hp hf hq hF hW hΔ
-  obtain ⟨φ, h1, h2, -⟩ := h m n
-  exact ⟨φ, fun i => by rw [h1, e], h2⟩
-
 theorem endOf (hK : KernelDivisorComparison) : FrobeniusQuotientEndomorphism := by
   intro K _ _ p _ W F m n s N hp hp2 hF hW hΔ hps hN hk hq
   obtain ⟨D⟩ := EllipticTateModule.kernelBound_places_statement_holds K W hΔ

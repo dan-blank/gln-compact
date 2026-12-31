@@ -1032,8 +1032,6 @@ lemma mp_comp {K : Type} [Field K] [Algebra R K] (a b : K →ₐ[R] K) : A.mp (b
 lemma mp_id {K : Type} [Field K] [Algebra R K] : A.mp (AlgHom.id R K) = 1 :=
   LinearMap.ext fun x => DFunLike.congr_fun GoodReductionJacobian.RelativeGroupLaw.AlgPoints.map_id x
 
-lemma act_eq [Algebra R Qb] [MapsIntoRat R] (s : G) (h) : A.act s = A.mp ⟨(s : Qb →+* Qb), h⟩ := rfl
-
 lemma act_one [Algebra R Qb] [MapsIntoRat R] : A.act 1 = 1 := by
   rw [← mp_id A]; exact congrArg A.mp (AlgHom.ext fun _ => rfl)
 

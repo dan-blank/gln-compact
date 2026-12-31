@@ -262,10 +262,6 @@ lemma hh_mem_inertia_smul (_ : IndexTwoCosetRep (Gal F) (Gal F₀) s) {P : Ideal
     hh (Gal F) s g x ∈ Ine (rp s x • P) := by
   rw [hh_eq_conj_of_mem m]
   exact conj_mem_inertia_smul₁₂ _ hg
-lemma hh_mem_decomposition_smul (_ : IndexTwoCosetRep (Gal F) (Gal F₀) s) {P : Ideal Zb} {g : G} (hg : g ∈ Dec P) (m : g ∈ Gal F) (x : Bool) :
-    hh (Gal F) s g x ∈ Dec (rp s x • P) := by
-  rw [hh_eq_conj_of_mem m]
-  exact dec_smul _ hg
 lemma coset_rep_mem_gal (I : IndexTwoCosetRep (Gal F) (Gal F₀) s) (x : Bool) : rp s x ∈ Gal F₀ := by
   cases x
   · exact one_mem _

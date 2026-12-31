@@ -566,66 +566,6 @@ theorem ex_sat (π : Cusp K (Fin n)) : ∃ (S : Finset (Pl K)) (α : Pl K → Fi
 theorem eulerFactor_eq_prod_map_multiset (α : Fin n → ℂ) (β : Fin m → ℂ) (x : ℂ) :
     eul α β x = ((ms α).map fun a => ∏ j, (1 - a * β j * x)).prod := by
   simp [eul, ms, Finset.prod_eq_multiset_prod, Function.comp_def]
-theorem eul_congr {α α' : Fin n → ℂ} (β : Fin m → ℂ) (x : ℂ) (h : ms α = ms α') : eul α β x = eul α' β x := by
-  rw [eulerFactor_eq_prod_map_multiset, eulerFactor_eq_prod_map_multiset, h]
-theorem isPartialRankinSelbergL_congr {S : Finset (Pl K)} {α α' : Pl K → Fin n → ℂ} {β : Pl K → Fin m → ℂ} {L L' : ℂ → ℂ}
-    (h : IsPartialRankinSelbergL S α β L) (h' : IsPartialRankinSelbergL S α' β L') (e : ∀ v ∉ S, ms (α v) = ms (α' v)) (s : ℂ) (hs : 1 < s.re) : L s = L' s := by
-  refine (h s hs).unique ?_
-  convert h' s hs using 2 with v
-  rw [eul_congr _ _ (e v.1 v.2)]
-theorem tends {f : ℂ → ℂ} (hf : Continuous f) : Tendsto (fun x : ℝ => f x) (𝓝[>] 1) (𝓝 (f 1)) := by
-  have : Tendsto (fun x : ℝ => (x : ℂ)) (𝓝[>] 1) (𝓝 ((1 : ℝ) : ℂ)) :=
-    (Complex.continuous_ofReal.tendsto 1).mono_left nhdsWithin_le_nhds
-  have := (hf.tendsto _).comp this
-  simpa [Function.comp_def] using this
-theorem ev_gt : ∀ᶠ x : ℝ in 𝓝[>] 1, 1 < ((x : ℂ)).re := by
-  filter_upwards [self_mem_nhdsWithin] with x hx using by simpa using hx
-theorem pole_cmp {L f g : ℂ → ℂ} {c : ℂ} (hf : Continuous f) (hg : Continuous g) (f1 : f 1 ≠ 0)
-    (ef : ∀ s : ℂ, 1 < s.re → f s = (s - 1) * L s) (eg : ∀ s : ℂ, 1 < s.re → g s = (s - c) * L s) : c = 1 := by
-  by_contra hc
-  have e : ∀ᶠ x : ℝ in 𝓝[>] 1, ((x : ℂ) - 1) * g x = ((x : ℂ) - c) * f x := by
-    filter_upwards [ev_gt] with x hx
-    rw [ef _ hx, eg _ hx]; ring
-  have t1 : Tendsto (fun x : ℝ => ((x : ℂ) - 1) * g x) (𝓝[>] 1) (𝓝 ((1 - 1) * g 1)) :=
-    ((tends (continuous_id.sub continuous_const)).mul (tends hg))
-  have t2 : Tendsto (fun x : ℝ => ((x : ℂ) - c) * f x) (𝓝[>] 1) (𝓝 ((1 - c) * f 1)) :=
-    ((tends (continuous_id.sub continuous_const)).mul (tends hf))
-  have := tendsto_nhds_unique (t1.congr' e) t2
-  simp only [sub_self, zero_mul] at this
-  exact mul_ne_zero (sub_ne_zero.2 (Ne.symm hc)) f1 this.symm
-theorem no_pole {L L' f : ℂ → ℂ} (hf : Continuous f) (hL : Continuous L') (f1 : f 1 ≠ 0)
-    (ef : ∀ s : ℂ, 1 < s.re → f s = (s - 1) * L s) (e : ∀ s : ℂ, 1 < s.re → L s = L' s) : False := by
-  have := pole_cmp (g := fun s => (s - 2) * L' s) hf ((continuous_id.sub continuous_const).mul hL) f1 ef
-    fun s hs => by rw [e s hs]
-  norm_num at this
-theorem strong_multiplicity_one_satake (hP : Part) (π π' : Cusp K (Fin n)) (S : Finset (Pl K)) (α α' : Pl K → Fin n → ℂ)
-    (hn : 0 < n) (u : π.Unitary) (u' : π'.Unitary) (h : Sat π S α) (h' : Sat π' S α')
-    (e : ∀ v ∉ S, ms (α v) = ms (α' v)) : π = π' := by
-  have ud : π.dual.Unitary := (LocalCoefficients.cusps K n π).2.2.2.2.2.1 u
-  obtain ⟨S₀, β, hβ⟩ := ex_sat π.dual
-  have hT : S ⊆ S ∪ S₀ := Finset.subset_union_left
-  have hα := sat_mono h hT
-  have hα' := sat_mono h' hT
-  have hβ' := sat_mono hβ (Finset.subset_union_right (s₁ := S))
-  have eT : ∀ v ∉ S ∪ S₀, ms (α v) = ms (α' v) := fun v hv => e v fun h => hv (hT h)
-  have du0 : Du π π.dual 0 := ⟨rfl, by simp [tw_zero]⟩
-  obtain ⟨f, L, fd, -, hL, fne, ef⟩ := (hP K n n π π.dual _ α β hn hn u ud hα hβ').2 0 du0
-  have f1 : f 1 ≠ 0 := fne 1 (by simp)
-  have ef' : ∀ s : ℂ, 1 < s.re → f s = (s - 1) * L s := fun s hs => by simpa using ef s hs
-  have P2 := hP K n n π' π.dual _ α' β hn hn u' ud hα' hβ'
-  by_cases hd : ∃ t, Du π' π.dual t
-  · obtain ⟨t, ht⟩ := hd
-    obtain ⟨g, L', gd, -, hL', -, eg⟩ := P2.2 t ht
-    have c := pole_cmp (c := 1 + t * Complex.I) fd.continuous gd.continuous f1 ef' fun s hs => by
-      rw [eg s hs, isPartialRankinSelbergL_congr hL' hL (fun v hv => (eT v hv).symm) s hs]; ring
-    have t0 : (t : ℂ) * Complex.I = 0 := by linear_combination c
-    obtain ⟨hh, ht'⟩ := ht
-    rw [t0, tw_zero] at ht'
-    have : π.dual = π'.dual := ht'
-    rw [← (LocalCoefficients.cusps K n π).2.1, this, (LocalCoefficients.cusps K n π').2.1]
-  · push Not at hd
-    obtain ⟨L', L'd, -, hL', -⟩ := P2.1 hd
-    exact (no_pole fd.continuous L'd.continuous f1 ef' fun s hs => isPartialRankinSelbergL_congr hL hL' eT s hs).elim
 end RankinSelbergTheory.GammaVerticalStrips
 end
 end

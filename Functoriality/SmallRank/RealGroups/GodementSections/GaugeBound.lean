@@ -422,8 +422,6 @@ theorem Kf_cont (b : Bool) (Φ : SchwartzMatrixSpace 𝕜 n (n + 1)) :
   (Φ.continuous.comp (continuous_augmentedRows_uncurry.comp (f := fun q : (G 𝕜 n × G 𝕜 (n + 1)) × (NP (n + 1) → 𝕜) => (q.1.1⁻¹, 0, uN q.2 * q.1.2))
     (continuous_fst.fst.inv.prodMk (continuous_const.prodMk ((continuous_unipotentOfCoordinates₂.comp continuous_snd).mul continuous_fst.snd))))).mul
     ((ps_cont _).comp (SymplecticTransfer.continuous_superdiagonalSum.comp (Units.continuous_val.comp (continuous_unipotentOfCoordinates₂.comp continuous_snd))))
-theorem K_meas (b : Bool) (Φ : SchwartzMatrixSpace 𝕜 n (n + 1)) : StronglyMeasurable fun p : G 𝕜 n × G 𝕜 (n + 1) => K b Φ p.1 p.2 :=
-  (Kf_cont b Φ).stronglyMeasurable.integral_prod_right'
 theorem Y_le (t : G 𝕜 n) (g : G 𝕜 (n + 1)) (Y : NP (n + 1) → 𝕜) :
     ‖Y‖ ≤ (n + 1) * nm g⁻¹ * (n * nm t) * ‖hy t⁻¹ 0 (uN Y * g)‖ := by
   have h1 : ‖Y‖ ≤ ‖hy 1 0 (uN Y)‖ := (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun p => by
@@ -519,9 +517,6 @@ open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer Ar
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 def SliceM : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] (n : ℕ) (b : Bool) (Φ : SchwartzMatrixSpace 𝕜 n (n + 1)) (t : G 𝕜 n) (g : G 𝕜 (n + 1)),
   K b Φ t (Jn (n + 1) 𝕜 * tr g) = ab (dt t) ((n : ℂ) + 1) * ab (dt g) n * K (!b) (fun ξ => matrixFourierTransform b Φ (-ξ)) (Jn n 𝕜 * tr t) g
-def GodementUnfoldingFormula : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] (n : ℕ), ∃ c : ℂ, ∀ (b : Bool) (α : ℝ) (χ : 𝕜 → ℂ) (W : G 𝕜 n → ℂ) (Φ : SchwartzMatrixSpace 𝕜 n (n + 1))
-  (g : G 𝕜 (n + 1)), IsQuasiCharacter₂ χ → WhittakerWithSharpGauge b α W → God b χ W Φ g = χ (dt g) * ab (dt g) (n / 2) *
-    (c * ∫ t, K b Φ t g * W t * (χ (dt t⁻¹) * ab (dt t⁻¹) (((n : ℂ) + 1) / 2)) ∂νS 𝕜 n)
 theorem ps_add (b : Bool) (x y : 𝕜) : ps b (x + y) = ps b x * ps b y := by
   simp only [ps, ← Complex.exp_add, map_add]
   congr 1
@@ -603,13 +598,6 @@ theorem antidiagonal_transpose_involutive (t : G 𝕜 n) : Jn n 𝕜 * tr (Jn n 
   have e2 : tr (tr t) = t := Units.ext (transpose_transpose _)
   rw [tr_mul, e, e2, ← mul_assoc, Jn_mul_self_eq_one, one_mul]
 theorem dt_Jn_mul_tr (t : G 𝕜 n) : dt (Jn n 𝕜 * tr t) = dt (Jn n 𝕜) * (dt t)⁻¹ := by rw [determinant_mul_eq_mul, glDet_invTranspose₂]
-theorem QuasiCharacter.inv' {χ : 𝕜 → ℂ} (h : IsQuasiCharacter₂ χ) : IsQuasiCharacter₂ fun x => (χ x)⁻¹ := by
-  have ne : ∀ x : 𝕜, x ≠ 0 → χ x ≠ 0 := fun x hx e => by
-    have := h.mul x x⁻¹ hx (inv_ne_zero hx)
-    rw [mul_inv_cancel₀ hx, h.one, e, zero_mul] at this
-    exact one_ne_zero this
-  exact ⟨by simp [h.one], fun x y hx hy => by rw [h.mul x y hx hy, mul_inv],
-    h.sm.inv fun x hx => ne x hx, fun x hx => by rw [norm_inv, h.un x hx, inv_one]⟩
 theorem QuasiCharacter.inv_apply {χ : 𝕜 → ℂ} (h : IsQuasiCharacter₂ χ) {x : 𝕜} (hx : x ≠ 0) : χ x⁻¹ = (χ x)⁻¹ := by
   have := h.mul x x⁻¹ hx (inv_ne_zero hx)
   rw [mul_inv_cancel₀ hx, h.one] at this
@@ -920,7 +908,6 @@ def mulLeftRightContinuousEquiv (a : G 𝕜 n) (c : G 𝕜 m) : (Fin n → Fin m
     (LinearMap.ext fun x => by
       show ml (a⁻¹).val (c⁻¹).val (ml a.val c.val x) = x
       rw [mulLeftRight_mulLeftRight, Units.inv_mul, Units.mul_inv, mulLeftRight_one_one])).toContinuousLinearEquiv
-theorem mulLeftRightContinuousEquiv_apply (a : G 𝕜 n) (c : G 𝕜 m) (x) : mulLeftRightContinuousEquiv a c x = ml a.val c.val x := rfl
 def mY (Y : NP (n + 1) → 𝕜) : Fin n → Fin (n + 1) → 𝕜 := fun i j => (uN Y).val (Fin.castSucc i) j
 theorem hy_zero_uN_mul_eq_ml (h : G 𝕜 n) (Y : NP (n + 1) → 𝕜) (g : G 𝕜 (n + 1)) : hy h 0 (uN Y * g) = ml h.val g.val (mY Y) := by
   unfold hy

@@ -744,8 +744,6 @@ def Psi (T : Finset (AlgClosureRatFunc Fb)) : ArithmeticGaloisGroup ℚ Fb →* 
   map_one' := rfl
   map_mul' _ _ := rfl
 
-lemma Psi_apply (T : Finset (AlgClosureRatFunc Fb)) (g : ArithmeticGaloisGroup ℚ Fb) (x : Orb T) : (Psi T g x).1 = g.1 x.1 := rfl
-
 lemma Psi_eq_one {T : Finset (AlgClosureRatFunc Fb)} {g : ArithmeticGaloisGroup ℚ Fb} (h : Psi T g = 1) {z : AlgClosureRatFunc Fb} (hz : z ∈ T) : g.1 z = z := by
   have := congrArg Subtype.val (Equiv.congr_fun h ⟨z, mem_Orb hz⟩)
   exact this
@@ -850,10 +848,6 @@ open MoretBaillyTheory MoretBaillyTheory.EquivariantSeparatingFamily
 section gen
 variable {M : Type} [Field M] [Algebra ℚ[X] M] [Algebra (RatFunc ℚ) M] [IsScalarTower ℚ[X] (RatFunc ℚ) M]
 
-lemma inj_gen : Function.Injective (algebraMap ℚ[X] M) := by
-  rw [IsScalarTower.algebraMap_eq ℚ[X] (RatFunc ℚ) M]
-  exact (algebraMap (RatFunc ℚ) M).injective.comp (IsFractionRing.injective ℚ[X] (RatFunc ℚ))
-
 lemma res_gen (z : M) (hz : IsIntegral ℚ[X] z) (hn : z ∉ (algebraMap (RatFunc ℚ) M).range) :
     ((minpoly ℚ[X] z).map (algebraMap ℚ[X] (RatFunc ℚ)) ≠ 0 ∧
       ((minpoly ℚ[X] z).map (algebraMap ℚ[X] (RatFunc ℚ))).Separable) ∧
@@ -890,8 +884,6 @@ end gen
 variable (Fb : Type) [Field Fb] [Algebra ℚ Fb]
 
 def iA : ℚ[X] →+* AlgClosureRatFunc Fb := (ic Fb).comp (mapRingHom (algebraMap ℚ Fb))
-
-lemma coeffEmbedding_apply_eq_map (q : ℚ[X]) : iA Fb q = ic Fb (q.map (algebraMap ℚ Fb)) := rfl
 
 lemma iA_injective₂ : Function.Injective (iA Fb) := by
   have h : Function.Injective (ic Fb) := by

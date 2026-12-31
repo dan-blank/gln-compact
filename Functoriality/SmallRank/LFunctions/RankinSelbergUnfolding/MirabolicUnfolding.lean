@@ -75,21 +75,6 @@ theorem ad_N : IsAdelicUnipotentInvariant (ad : G F n → ℝ) := fun u hu g => 
   rw [ad_mul, ad, show AutomorphicRepresentationsGL.adelicDet u = 1 from LocalHarmonicAnalysis.FlathNumberField.injective_vI (by rw [← LocalHarmonicAnalysis.FlathNumberField.det_jG_eq_vI_detA, this, map_one]), AutomorphicRepresentationsGL.ideleNorm_one₂, one_mul]
 theorem ad_G (γ : GL (Fin n) F) (g) : ad (rationalToAdelicGL₄ F _ γ * g) = ad g := by rw [ad_mul, ad_rat, one_mul]
 theorem ad_P : IsMirabolicRationalInvariant (ad : G F n → ℝ) := by rintro _ ⟨γ, -, rfl⟩ g; exact ad_G γ g
-theorem lintegral_unfolding_mirabolic (hn : 0 < n) (hD : IsRationalFundamentalDomain n μ D) (hP : IsRationalFundamentalDomain (n - 1) μ DP) {f : G F n → ℝ≥0∞} {Φ : AdelicRowVector F (Fin n) → ℝ≥0∞}
-    (hf : Measurable f) (hΦ : Measurable fun g : G F n => Φ (lr g)) (hi : ∀ γ g, f (rationalToAdelicGL₄ F _ γ * g) = f g) :
-    ∫⁻ g in DP, f g * Φ (lr g) ∂μ = ∫⁻ g in D, f g * ∑' ξ : {ξ : Fin n → F // ξ ≠ 0}, Φ (act (rv ξ.1) g) ∂μ := by
-  obtain ⟨γ, h, hr⟩ := exists_mirabolic_coset_representatives (F := F) hn
-  rw [lintegral_unfolding_fundamentalDomain hD hP (ΓR_le (Nat.sub_le _ _)) hr (f := fun g => f g * Φ (lr g)) (hf.mul hΦ) fun δ a z => by
-    rw [lr_P hn δ a]; obtain ⟨γ, -, rfl⟩ := a; rw [hi]]
-  simp only [hi, lr_rat, h, ENNReal.tsum_mul_left]
-theorem integral_mirabolic_eq_integral_mul_theta (hn : 0 < n) (hD : IsRationalFundamentalDomain n μ D) (hP : IsRationalFundamentalDomain (n - 1) μ DP) {f : G F n → ℂ} {Φ : AdelicRowVector F (Fin n) → ℂ}
-    (hf : Measurable f) (hΦ : Measurable fun g : G F n => Φ (lr g)) (hi : ∀ γ g, f (rationalToAdelicGL₄ F _ γ * g) = f g)
-    (hI : IntegrableOn (fun g => f g * Φ (lr g)) DP μ) :
-    ∫ g in DP, f g * Φ (lr g) ∂μ = ∫ g in D, f g * th Φ g ∂μ := by
-  obtain ⟨γ, h, hr⟩ := exists_mirabolic_coset_representatives (F := F) hn
-  rw [setIntegral_eq_setIntegral_tsum hD hP (ΓR_le (Nat.sub_le _ _)) hr (f := fun g => f g * Φ (lr g)) (hf.mul hΦ) (fun δ a z => by
-    rw [lr_P hn δ a]; obtain ⟨γ, -, rfl⟩ := a; rw [hi]) hI]
-  simp only [hi, lr_rat, h, tsum_mul_left, th]
 variable (F n) in
 def RealTimesNormOneHomeomorph [NeZero n] : ℝ × GG F n ≃ₜ G F n where
   toFun z := AutomorphicRepresentationsGL.scA (AutomorphicRepresentationsGL.aI z.1) * z.2.1
@@ -552,7 +537,6 @@ theorem hS_ne (x : AdelicRowVector F (Fin n)) : (hS x).Nonempty := by
   obtain ⟨N, h0, h⟩ := lev_cpt (isCompact_singleton (x := x))
   have e : ideleToAdele (principalIdele₂ F (natCastUnit₂ h0)) • x = φK F N • x := by rw [LocalHarmonicAnalysis.FlathNumberField.vI_ratI_eq]; rfl
   exact ⟨_, principalIdele₂ F (natCastUnit₂ h0), ideleNorm_principal_eq_one _, by rw [e, lev_nat]; exact h x rfl, rfl⟩
-theorem zero_le_hX (x : AdelicRowVector F (Fin n)) : 0 ≤ hX x := Real.sInf_nonneg (by rintro _ ⟨_, _, _, rfl⟩; exact norm_nonneg _)
 theorem measurable_hX : Measurable (hX : AdelicRowVector F (Fin n) → ℝ) := by
   refine measurable_of_Iio fun r => IsOpen.measurableSet ?_
   have : hX ⁻¹' Set.Iio r = ⋃ t : I1 F, {x : AdelicRowVector F (Fin n) | Lev 1 (ideleToAdele t.1 • x) ∧ ‖inf (ideleToAdele t.1 • x)‖ < r} := by
@@ -1139,8 +1123,6 @@ theorem mv_em3 (hn : 0 < n) (l : n < m) {u : GG F m} (hu : u ∈ AdelicColumnRad
 theorem tG_mul_em (l : n ≤ m) (u : GG F m) (h : G F n) : tG (u.1 * em l h) = Real.log (ad h) / (m * dK F) := by
   rw [logNormDet_mul, tG_eq_zero_of_mem_G1, zero_add, tG, det_em, Fintype.card_fin]; rfl
 theorem tG_eq_log_ad_div (h : G F n) : tG h = Real.log (ad h) / (n * dK F) := by rw [tG, Fintype.card_fin]; rfl
-theorem exp_div (a : ℝ) (ha : 0 < a) (c : ℝ) : Real.exp (Real.log a / c) = a ^ (1 / c) := by
-  rw [Real.rpow_def_of_pos ha]; ring_nf
 theorem bd1 (l : n < m) {u : GG F m} (hu : u ∈ AdelicColumnRadical m F n) (h : G F n) :
     dd (u.1 * em l.le h) ≤ ad h ^ (-(1 / (m * dK F : ℝ))) := by
   rw [normalizedMinimalVector_eq, tG_mul_em, Real.rpow_def_of_pos (ad_pos h), show -(Real.log (ad h) / (m * dK F)) =

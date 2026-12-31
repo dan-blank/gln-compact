@@ -379,8 +379,6 @@ theorem dsc_succ_eq_cons (c : Cl x) (k) : dsc c (k + 1) = c :: dsc (twistClass c
   rw [dsc, List.range_succ_eq_map]
   simp only [dsc, List.map_cons, List.map_map, Nat.cast_zero, neg_zero, twistClass_zero, twistClass_twistClass]
   exact congrArg _ (List.map_congr_left fun i _ => by simp only [Function.comp]; congr 1; push_cast; ring)
-theorem dsc_succ_eq_append (c : Cl x) (k) : dsc c (k + 1) = dsc c k ++ [twistClass c (-(k + 1))] := by
-  rw [dsc, List.range_succ]; simp [dsc]
 theorem ex_sorted (l : List (Cl x)) : ∃ l', l.Perm l' ∧ l'.Pairwise fun a b => ex b ≤ ex a := by
   classical
   refine ⟨l.mergeSort fun a b => ex b ≤ ex a, (List.mergeSort_perm _ _).symm, (List.pairwise_mergeSort (fun a b c h k => ?_) (fun a b => ?_) l).imp (by simp)⟩

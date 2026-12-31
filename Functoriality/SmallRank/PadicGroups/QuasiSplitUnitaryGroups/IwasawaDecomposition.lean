@@ -361,7 +361,6 @@ instance isMulRightInvariant_evenBorelRadical (ν : Measure (EvenUnitaryBorelRad
   unimod_rad evenFormMatrix_mul_self norm_evenHermitianMatrix_apply_le_one (hwH hwB) ν
 instance unimod_QH (j) (ν : Measure (unitaryUnipotentRadical (EvenFormMatrix n (SemilocalCompletion v)) (maximalParabolicWeight n j))) [ν.IsHaarMeasure] : ν.IsMulRightInvariant :=
   unimod_rad evenFormMatrix_mul_self norm_evenHermitianMatrix_apply_le_one (hwH (hwQ j)) ν
-theorem siegelUnipotentRadical_isMulRightInvariant (ν : Measure (SiegelUnipotentRadical n (SemilocalCompletion v))) [ν.IsHaarMeasure] : ν.IsMulRightInvariant := inferInstance
 instance isMulRightInvariant_oddBorelRadical (ν : Measure (OddUnitaryBorelRadical n (SemilocalCompletion v))) [ν.IsHaarMeasure] : ν.IsMulRightInvariant :=
   unimod_rad oddFormMatrix_mul_self norm_oddFormMatrix_apply_le_one (hwG hwB) ν
 instance isMulRightInvariant_parabolicRadical (j) (ν : Measure (UQ n j (SemilocalCompletion v))) [ν.IsHaarMeasure] : ν.IsMulRightInvariant :=

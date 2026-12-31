@@ -503,8 +503,6 @@ open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation Sy
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {a b : ℤ → ℂ} {Ψ Φ : ℂ → ℂ}
 def Bd (a : ℤ → ℂ) : Prop := ∃ L, ∀ k < L, a k = 0
 theorem Sh_app (a : ℤ → ℂ) (k) : Sh a k = a (k - 1) := rfl
-def ForwardIndexShift : Module.End ℂ (ℤ → ℂ) := LinearMap.funLeft ℂ ℂ (· + 1)
-theorem Si_apply (a : ℤ → ℂ) (k) : ForwardIndexShift a k = a (k + 1) := rfl
 theorem Sh_pow (N : ℕ) (a : ℤ → ℂ) (k) : (Sh ^ N) a k = a (k - N) := by
   induction N generalizing k with
   | zero => simp
@@ -534,9 +532,6 @@ theorem IsLaurentSeriesSum.smul (h : IsLaurentSeriesSum v a Ψ) (c : ℂ) : IsLa
 theorem hs_Sh {x y : ℂ} (x0 : x ≠ 0) (h : HasSum (fun k => a k * x ^ k) y) : HasSum (fun k => Sh a k * x ^ k) (x * y) :=
   (Equiv.addRight (1 : ℤ)).hasSum_iff.1 (by
     simpa [Function.comp_def, Sh_app, zpow_add_one₀ x0, mul_comm x, mul_assoc] using h.mul_right x)
-theorem hasSum_forwardIndexShift {x y : ℂ} (x0 : x ≠ 0) (h : HasSum (fun k => a k * x ^ k) y) : HasSum (fun k => ForwardIndexShift a k * x ^ k) (x⁻¹ * y) :=
-  (Equiv.subRight (1 : ℤ)).hasSum_iff.1 (by
-    simpa [Function.comp_def, Si_apply, zpow_sub_one₀ x0, mul_comm x⁻¹, mul_assoc] using h.mul_right x⁻¹)
 theorem IsLaurentSeriesSum.sh (h : IsLaurentSeriesSum v a Ψ) : IsLaurentSeriesSum v (Sh a) fun s => Xs v s * Ψ s :=
   ⟨let ⟨L, p⟩ := h.1; ⟨L + 1, fun k l => p (k - 1) (by omega)⟩, h.2.mono fun s => hs_Sh (residueCardNegPow_ne_zero s)⟩
 theorem IsLaurentSeriesSum.poly (h : IsLaurentSeriesSum v a Ψ) (p : ℂ[X]) : IsLaurentSeriesSum v (aeval Sh p a) fun s => p.eval (Xs v s) * Ψ s := by

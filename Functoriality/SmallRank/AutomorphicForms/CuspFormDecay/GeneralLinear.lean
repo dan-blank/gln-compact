@@ -242,9 +242,6 @@ open SymplecticTransfer AdelicSymplecticBasics
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
 theorem cuspForm_rapid_decay_symplectic (m : SymplecticMeasureData F S0 n) (hn : 1 ≤ n) (hs : EisensteinContinuation.C.SymplecticReductionTheory (F := F) S0 n) : SymplecticCuspidalDecay m := CuspFormDecay.symplectic_cuspForm_decay m hn hs
 theorem l2Mod (m : SymplecticMeasureData F S0 n) : CuspidalL2LocallyModerate m := CuspFormDecay.l2Mod m
-theorem testA' {α : GA F S0 n → ℂ} (h : IsAdelicTestFunction α) : IsJointlySmoothTestFunction α := CuspFormDecay.testA' h
-theorem inCuspBdd (m : SymplecticMeasureData F S0 n) (hn : 1 ≤ n) (hs : EisensteinContinuation.C.SymplecticReductionTheory (F := F) S0 n) : InCuspBdd m :=
-  CuspFormDecay.inCuspBdd m hn hs
 theorem smG (m : SymplecticMeasureData F S0 n) (hn : 1 ≤ n) (hs : EisensteinContinuation.C.SymplecticReductionTheory (F := F) S0 n) : SmG m := CuspFormDecay.smG m hn hs
 theorem smL (e2 : E2Siegel F S0) : LeviSmoothingStatement F S0 := CuspFormDecay.smL e2
 theorem bddL1 (hn : 1 ≤ n) (e2 : E2Siegel F S0) (l : LeviMeasureData F S0 n) : SquareIntegrableCuspFormBound l := CuspFormDecay.bddL1 hn e2 l

@@ -43,7 +43,6 @@ def TensorDominanceAbelianParameters : Prop := TensorProductLocalParameters.Fora
   (TensorDominanceUnramifiedLines → RamifiedSupportIndependent ((isobaricFamily B).fin v) → ParameterMajorizedBy (unramifiedLinePart (tenP ((isobaricFamily X).fin v) ((isobaricFamily Z).fin v))) (unramifiedLinePart ((isobaricFamily B).fin v)))
 def TensorDominance (K : Fld) [NumberField K] : Prop := ∀ (X Z B : AutomorphicTensorProduct.Isob K) v, AutomorphicTensorProduct.Unit X → AutomorphicTensorProduct.Unit Z → IsWeakTensorProduct₂ X Z B →
   ParameterMajorizedBy (tenP ((isobaricFamily X).fin v) ((isobaricFamily Z).fin v)) ((isobaricFamily B).fin v)
-def TensorDominanceCM : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k], TensorDominance k
 def TensorDominanceAdmissible : Prop := AdA fun K _ => TensorDominance K
 def SplittingExtensionExists : Prop := AdA fun K _ => ∀ (A : AutomorphicTensorProduct.Isob K) (v : AutomorphicTensorProduct.Pl K), ∃ (k L : Fld) (_ : NumberField k) (_ : IsCMField k) (_ : NumberField L)
   (h : K ≤ L) (h' : k ≤ L) (x : AutomorphicTensorProduct.Pl L), Base k ∧ SolStep k L ∧ und h x = v ∧ SplitIn h' (und h' x) ∧ SplitIn h' (cv (und h' x)) ∧

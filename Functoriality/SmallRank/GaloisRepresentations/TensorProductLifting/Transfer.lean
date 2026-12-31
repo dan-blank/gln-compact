@@ -260,8 +260,6 @@ theorem leM : Gal Mt ≤ Gal L := by
   exact inf_le_left.trans (Gal_anti x.har.le)
 theorem leI (P : Ideal Zb) : Ine P ⊓ Gal Mt ≤ Ine P ⊓ Gal L := inf_le_inf_left _ x.leM
 
-theorem irreducible_red_tensor : Irr (Gal Mt ⊓ Gal (cyc l)) (red (tn ra ra')) := x.irM
-
 theorem red_tensor_eq₂ (g : G) (hg : g ∈ Gal L) : red (tn (tn ra ra') W) g = red (tn (tn rb rb') W) g := by
   have g' := Gal_anti x.kL hg
   rw [red_tensor, red_tensor]

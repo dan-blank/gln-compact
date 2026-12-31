@@ -366,14 +366,6 @@ theorem lTensor_map_smul_left {N N' : Type*} [AddCommGroup N] [Module ℤ_[p] N]
   | tmul a b => simp [TensorProduct.smul_tmul']
   | add x y hx hy => simp [smul_add, hx, hy]
 
-theorem map_smul' {N N' : Type*} [AddCommGroup N] [Module ℤ_[p] N] [AddCommGroup N'] [Module ℤ_[p] N']
-    (σ : R →ₐ[ℤ_[p]] R) (f : N →ₗ[ℤ_[p]] N') (r : R) (x : R ⊗[ℤ_[p]] N) :
-    TensorProduct.map σ.toLinearMap f (r • x) = σ r • TensorProduct.map σ.toLinearMap f x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul a b => simp [TensorProduct.smul_tmul']
-  | add x y hx hy => simp [smul_add, hx, hy]
-
 variable {M : ℕ → Type v} [∀ n, AddCommGroup (M n)] [∀ n, Module R (M n)]
 
 theorem lift (htf : ∀ y : R, (p : ℤ_[p]) • y = 0 → y = 0) (hc : IsAdicComplete (span {(p : ℤ_[p])}) R)
@@ -969,7 +961,4 @@ theorem asm1 : T.CrystallineOfEmbeddingInEtaleCohomology.{u} p := by
   exact PhiModuleAlgebra.crystalline_subquotient s r (Fix ι) (toQ ρ) τ (Set.Ici 0) A π hsurj (fun g hg y => ⟨hA g hg y y.2, hE g hg y y.2⟩) hcw
 end
 end PerfectRingCohomology
-end
-section
-
 end

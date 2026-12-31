@@ -51,16 +51,6 @@ def atComplex {w : InfinitePlace F} (hw : w.IsComplex) : GL (Fin 2) ℂ →* GL 
   incl ((sInf w).comp
     (InfinitePlace.Completion.ringEquivComplexOfIsComplex hw).symm.toNonUnitalRingHom)
 
-theorem sFin_spec (v : HeightOneSpectrum (𝓞 F)) (x : v.adicCompletion F) :
-    (sFin v x).1 = 0 ∧ (sFin v x).2 v = x ∧ ∀ u ≠ v, (sFin v x).2 u = 0 :=
-  ⟨rfl, Pi.single_eq_same (M := fun u : HeightOneSpectrum (𝓞 F) => u.adicCompletion F) v x,
-    fun _ h => Pi.single_eq_of_ne (M := fun u : HeightOneSpectrum (𝓞 F) => u.adicCompletion F) h x⟩
-
-theorem sInf_spec (w : InfinitePlace F) (x : w.Completion) :
-    (sInf w x).2 = 0 ∧ (sInf w x).1 w = x ∧ ∀ u ≠ w, (sInf w x).1 u = 0 :=
-  ⟨rfl, Pi.single_eq_same (M := fun u : InfinitePlace F => u.Completion) w x,
-    fun _ h => Pi.single_eq_of_ne (M := fun u : InfinitePlace F => u.Completion) h x⟩
-
 structure IsCuspForm (φ : GL (Fin 2) 𝔸[F] → ℂ) : Prop where
   continuous : Continuous φ
   bounded : ∃ C : ℝ, ∀ g, ‖φ g‖ ≤ C
@@ -105,12 +95,6 @@ def point {𝕜 : Type} [RCLike 𝕜] (x : 𝕜) (y : ℝ) : GL (Fin 2) 𝕜 :=
     (by exact_mod_cast (Real.exp_pos _).ne')
   unip x * diag a a⁻¹
 
-theorem point_val {𝕜 : Type} [RCLike 𝕜] (x : 𝕜) {y : ℝ} (hy : 0 < y) :
-    (point x y).val = !![((√y : ℝ) : 𝕜), x / (√y : ℝ); 0, 1 / (√y : ℝ)] := by
-  have h : Real.exp (Real.log y / 2) = √y := by rw [Real.exp_half, Real.exp_log hy]
-  rw [div_eq_mul_inv] at h
-  simp [point, unip, diag, h, div_eq_mul_inv]
-
 def IsEigenH2 (f : ℂ → ℂ) (c : ℂ) : Prop :=
   ContDiffOn ℝ 2 f {z | 0 < z.im} ∧ ∀ z, 0 < z.im → -(z.im : ℂ) ^ 2 * (Δ f) z = c * f z
 
@@ -133,15 +117,5 @@ def SelbergComplexFor (F : Type) [Field F] [NumberField F] : Prop :=
       ∀ g, φ (g * atComplex hw k) = φ g) →
     ∀ c : ℂ, (∀ g, IsEigenH3 (fun p => φ (g * atComplex hw (point ⟨p 0, p 1⟩ (p 2)))) c) →
       c.im = 0 ∧ 1 ≤ c.re
-
-def Ramanujan : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F ∨ IsCMField F → RamanujanFor F
-
-def RamanujanUnramified : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F ∨ IsCMField F → RamanujanUnramifiedFor F
-
-def Selberg : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F ∨ IsCMField F →
-    SelbergRealFor F ∧ SelbergComplexFor F
 
 end RamanujanSelbergGL2

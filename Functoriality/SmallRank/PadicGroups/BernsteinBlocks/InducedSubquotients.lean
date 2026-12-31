@@ -449,7 +449,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
   [T2Space M] [LocallyCompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
 section
 variable {G0 : Subgroup G} {ρ ρ' : CR G0} (k : OpenNormalSubgroupData G0) (hs : Smooth π)
-theorem familyAnnihilator_unit : familyAnnihilator₂ (fun _ : Unit => ρ) π hs k = ann ρ π hs k := iInf_const
 theorem typ_le_ann_of_eq_bot (h : typ ρ ρ'.π = ⊥) : typ ρ' π ≤ ann ρ π hs k := typ_le_of_forall_mem fun T e y => by
   obtain ⟨z, a, b, -⟩ := exists_part (ρ := ρ) k ρ'.adm.1 y
   rw [show z = 0 from h.le a, sub_zero] at b
@@ -1341,11 +1340,6 @@ theorem supp_uniq (𝔤 : Fam n v) (sc : 𝔤.IsSupercuspidalFamily₂) {ρ : Ir
       typF (ρ.cls L.gm) (L.normalisedJacquetModule h.1.rep) = ⊤ :=
   (L0 𝔤).inS ρ (sz_smooth 𝔤 z) (sz_cusp 𝔤 sc z) (top_le_iff.1 ((typ_sz_eq_top hT z).ge.trans (typ_le_typF_cls ρ _)))
     (rep_irr h.1 h.2.1 h.2.2.2.1) ((subquotient_iff_subquotient_induced 𝔤 z h.1).1 q)
-theorem supp_perm (𝔤 : Fam n v) (sc : 𝔤.IsSupercuspidalFamily₂) (z) {𝒱 : Submodule ℂ (FnL n v)} (h : IsRightInvariantSpace 𝒱) (q : 𝔤.SubQ z 𝒱) {μ}
-    (L : IsLeviIdentification (glD v (Fin n)) (StandardLeviDatum 𝔤) (MM 𝔤).subtype 0 (m0 𝔤) μ) {W : Type} [AddCommGroup W] [Module ℂ W]
-    {σ : Representation ℂ (MM 𝔤) W} (hi : Irred σ) (q' : SubQ (L.normalisedJacquetModule h.rep) σ) :
-    ∃ s, ∃ g : Gd (m0 𝔤) (m0 𝔤) s, SubQ ((sz 𝔤 z).comp (cw L.gm L.gm g)) σ :=
-  (L0 𝔤).perm L (sz_smooth 𝔤 z) (sz_cusp 𝔤 sc z) hi ((L.subquotient_normalizedJacquet (smooth_leviInducedRepresentation _) ((subquotient_iff_subquotient_induced 𝔤 z h).1 q)).trans q')
 variable (n v) in
 theorem inBern0 : WhittakerFunctionals.BernsteinCentreOfBlock n v := fun 𝔤 sc => by
   classical

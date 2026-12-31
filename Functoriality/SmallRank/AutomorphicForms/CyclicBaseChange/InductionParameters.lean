@@ -492,8 +492,6 @@ theorem placeBelow_iff_embedding_eq (w : CP k') (x) : IsPlaceBelow h w x ↔ φb
   rcases x with v | ⟨v, _ | _⟩ <;> exact Iff.rfl
 theorem g_iff {g : CP k' → RP k ⊕ (CP k × Bool)} (hg : ∀ w, IsPlaceBelow h w (g w)) (w : CP k') (x) : φb h w = ex x ↔ g w = x :=
   ⟨fun e => ex_inj (((placeBelow_iff_embedding_eq w _).1 (hg w)).symm.trans e), fun e => e ▸ (placeBelow_iff_embedding_eq w _).1 (hg w)⟩
-theorem sel {ι M : Type} [Fintype ι] [AddCommMonoid M] (p : ι → Prop) (f : ι → M) :
-    ∑ w, (if p w then f w else 0) = ∑ w with p w, f w := (Finset.sum_filter ..).symm
 variable [IsTotallyComplex k']
 theorem parameter_embedding_eq_complexParameter (τ : CF k') (w : CP k') : τ.f.parameterAtEmbedding w.1.embedding = τ.f.parC w := BaseChangeAndInduction.Ar.embeddingParam_embedding₂ _ _
 theorem parameter_conjugate_embedding (τ : CF k') (w : CP k') : τ.f.parameterAtEmbedding (conjugation₂ w.1.embedding) = ng (τ.f.parC w) := by

@@ -274,15 +274,6 @@ theorem crit {l : Fin N → ℤ} (hl : Antitone l) {i : ℕ} (h1 : 1 ≤ i) (hN 
   have hu := uniq hl h1 hN hj (mul_mem (parahoric_le_integral₂ hp) (permMatrix_mem_KOs _)) hb hr hs (by rw [← e]; group)
   rw [hu, sa_mul (parahoric_le_integral₂ hp) (permMatrix_mem_KOs _), standardFlag_le_action_iff hp, Ei_one_le_sa_Pm_Ei_iff]
   simp
-theorem jump_iff {l : Fin N → ℤ} (hl : Antitone l) {i : ℕ} (h1 : 1 ≤ i) (hN : i < N)
-    (hj : l ⟨i, hN⟩ < l ⟨i - 1, by omega⟩) (j : Fin N) : j.val < i ↔ l ⟨i - 1, by omega⟩ ≤ l j := by
-  constructor
-  · intro h
-    exact hl (Fin.le_def.2 (by simp; omega))
-  · intro h
-    by_contra hc
-    have : l j ≤ l ⟨i, hN⟩ := hl (Fin.le_def.2 (by simp; omega))
-    omega
 theorem Or_eq {l : Fin N → ℤ} {j j' : Fin N} (e : l j = l j') {g : GLw w N} (h : g ∈ ParahoricSwapOrbit (w := w) l j) :
     g ∈ ParahoricSwapOrbit (w := w) l j' := by
   by_cases ej : j = j'
@@ -516,7 +507,6 @@ theorem FS_left {T : Γ → ℤ} (hr : ∀ a ∈ K, ∀ g, T (g * a) = T g) (hf 
   exact hδ
 end gen
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {N : ℕ} [NeZero N]
-theorem LR_FS {B : GLw w N → ℤ} (h : ParahoricTrace₂.LR w N B) : HasFiniteCosetSupport₄ (KOs w N) B := h.2.2
 theorem LR_add {B B' : GLw w N → ℤ} (h : ParahoricTrace₂.LR w N B) (h' : ParahoricTrace₂.LR w N B') (c : ℤ) :
     ParahoricTrace₂.LR w N fun g => B g + c * B' g := by
   refine ⟨fun a ha g => by show B (a * g) + c * B' (a * g) = _; rw [h.1 a ha, h'.1 a ha],
@@ -1138,7 +1128,6 @@ theorem l2' : L2 := by
     d.cyc d.unit r
   rw [tr_pow d] at main
   exact main
-theorem l2 : L1 → L2 := fun _ => l2'
 end ParahoricTrace₂
 end UnitarySimilitudeShimura
 end

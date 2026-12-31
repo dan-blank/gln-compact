@@ -250,9 +250,6 @@ def QuadraticProdEquiv (a b : F) (P : C ≃ₐ[F] C₁ × C₂) : QuadraticBaseC
         · show (P (P.symm (x.im, y.im))).2 = y.im
           simp)
 
-theorem fst_QP_eq_qmap (P : C ≃ₐ[F] C₁ × C₂) (z : QuadraticBaseChange₂ a b C) : (QuadraticProdEquiv a b P z).1 = quadraticBaseChangeMap a b (pr1 P) z := rfl
-theorem snd_QP_eq_qmap (P : C ≃ₐ[F] C₁ × C₂) (z : QuadraticBaseChange₂ a b C) : (QuadraticProdEquiv a b P z).2 = quadraticBaseChangeMap a b (pr2 P) z := rfl
-
 theorem QP_map_star (P : C ≃ₐ[F] C₁ × C₂) (z : QuadraticBaseChange₂ a b C) :
     QuadraticProdEquiv a b P (star z) = (star (QuadraticProdEquiv a b P z).1, star (QuadraticProdEquiv a b P z).2) :=
   Prod.ext (quadraticBaseChangeMap_star _ _) (quadraticBaseChangeMap_star _ _)
@@ -388,8 +385,6 @@ end gen
 variable {C C₁ C₂ : Type} [CommRing C] [Algebra F C] [CommRing C₁] [Algebra F C₁] [CommRing C₂] [Algebra F C₂]
 
 def nU (w : (QuadraticBaseChange₂ a b C)ˣ) : Cˣ := Units.map (QuadraticAlgebra.norm : QuadraticBaseChange₂ a b C →* C) w
-
-theorem coe_normUnit₂ (w : (QuadraticBaseChange₂ a b C)ˣ) : (nU w : C) = QuadraticAlgebra.norm (w : QuadraticBaseChange₂ a b C) := rfl
 
 theorem fst_uE_nU (P : C ≃ₐ[F] C₁ × C₂) (w : (QuadraticBaseChange₂ a b C)ˣ) : (uE P (nU w)).1 = nU (uE (QuadraticProdEquiv a b P) w).1 :=
   Units.ext (map_norm_eq_norm_qmap (pr1 P) (w : QuadraticBaseChange₂ a b C))

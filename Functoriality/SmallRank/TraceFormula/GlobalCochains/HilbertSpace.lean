@@ -87,7 +87,6 @@ def cu (s : X ≃ α × β) : PiLp 2 (fun _ : X => E) ≃ₗᵢ[ℂ] PiLp 2 (fun
     rw [PiLp.norm_sq_eq_of_L2, h, ← Equiv.sum_comp s.symm, Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun a _ => ?_
     exact PiLp.norm_sq_eq_of_L2 _ _
-theorem piLp_curry_apply (s : X ≃ α × β) (c : PiLp 2 (fun _ : X => E)) (a b) : cu s c a b = c (s.symm (a, b)) := rfl
 end cu
 section op
 variable {G H : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SecondCountableTopology G]
@@ -420,11 +419,6 @@ theorem inner_op (hKo : IsOpen (K : Set G)) (hKc : IsCompact (K : Set G)) {v : �
     · rw [compactIdempotent_eq_zero_of_notMem μ hy, zero_mul, zero_mul]
   simp_rw [this]
   rw [integral_mul_const, integral_eK_eq_one μ hKo hKc, one_mul]
-theorem star_fix {φ : G → ℂ} (hφ : Integrable φ μ) (hr : ∀ k ∈ K, ∀ x, φ (x * k) = φ x) (v : π.E) :
-    IsFixedBySubgroup₃ π K (star (SimpleTraceFormula.Op π μ φ) v) := fun k hk => by
-  refine ext_inner_left ℂ fun u => ?_
-  rw [rho_inner, ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right,
-    ContinuousLinearMap.adjoint_inner_right, integratedOperator_apply_rho_of_right_invariant π μ hφ hr (K.inv_mem hk)]
 theorem op_tr {ι : Type} [Fintype ι] (c : ι → ℂ) (b : ι → G) {φ : G → ℂ} (hφ : Integrable φ μ) (v : π.E) :
     SimpleTraceFormula.Op π μ (fun y => ∑ i, c i * φ (y * b i)) v = SimpleTraceFormula.Op π μ φ (∑ i, c i • π.ρ (b i)⁻¹ v) := by
   have hi : ∀ i, Integrable (fun y => c i * φ (y * b i)) μ := fun i => (hφ.comp_mul_right (b i)).const_mul (c i)
@@ -478,17 +472,6 @@ def Uop (d : LatticeDatumChoices E n) {δ : (A0 E n).I → Type} [∀ i, Fintype
     (μ : Measure (GC (n + 1))) (S : ∀ i, GC (n + 1) → CochainMatrix (n + 1) (δ i)) (a : ℕ) (T : GlobalCochainSpace d δ →L[ℂ] GlobalCochainSpace d δ)
     (x : GlobalCochainSpace d δ) : GlobalCochainSpace d δ :=
   (Finset.univ.sort (· ≤ ·)).foldr (fun i y => (placeKernelOperator d μ i (S i))^[a] y) (T x)
-def SpecBd : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) (d : LatticeDatumChoices E n) (l : AlgebraicWeight₂ (A0 E n))
-  (μ : Measure (GC (n + 1))), μ.IsHaarMeasure → UnitaryLift.Unr E →
-  ∀ J : ∀ w : Pl E, Subgroup (GLv (Fin (n + 1)) w), IsLevel J →
-  ∃ 𝒟 : Finset (AutomorphicTensorProduct.Isob E), (∀ B ∈ 𝒟, Adm J l.a B) ∧
-  ∀ (V : Finset (Pl E)), (∀ w ∈ V, AutomorphicTensorProduct.Split w) → (∀ w ∈ V, J w = SymplecticTransfer.IntegralGLSubgroup w (Fin (n + 1))) →
-  ∀ P : MvPolynomial (V × Fin (n + 1)) ℂ, (∀ B ∈ 𝒟, evP V P (fun w => AutomorphicTensorProduct.satI B w) = 0) →
-  ∀ η : ℝ, 0 < η → ∃ (c : ℝ) (a : ℕ), 0 < c ∧
-  ∀ (S : ∀ i, GC (n + 1) → CochainMatrix (n + 1) (Fin (l.d i) × Fin (l.d i))) (ηS : (A0 E n).I → ℝ),
-    (∀ i, SpK (UnitaryBaseChange.Wt.generalLinearCoefficientSystem (l.hw i)) μ c (S i) (ηS i)) → ∃ C : ℝ, ∀ (m : ℕ) (x : GlobalCochainSpace d (fun i => Fin (l.d i) × Fin (l.d i))),
-      x ∈ KInvariantGlobalCochains d (fun i => UnitaryBaseChange.Wt.generalLinearCoefficientSystem (l.hw i)) → x ∈ LevelInvariantGlobalCochains d _ J → x ∈ (cuspidalCochains d _)ᗮ →
-      ‖(Uop d μ S a (opFin d _ (hkP d J V P)))^[m] x‖ ≤ C * η ^ m * ‖x‖
 end TwistedTraceFormula
 end
 end
@@ -500,38 +483,9 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
-def PlaceIso : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) (d : LatticeDatumChoices E n) (δ : (A0 E n).I → Type)
-  [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (i : (A0 E n).I), ∃ (π : UnitaryContinuousRep (GC (n + 1))) (e : GlobalCochainSpace d δ ≃ₗᵢ[ℂ] CH π (δ i)),
-  (∀ (μ : Measure (GC (n + 1))) (B : GC (n + 1) → CochainMatrix (n + 1) (δ i)) c, e (placeKernelOperator d μ i B c) = opF μ π B (e c)) ∧
-  (∀ (w : (SymmetricComplexGL (n + 1)).CoefficientSystem (δ i)) (c : GlobalCochainSpace d δ), (∀ g ∈ (SymmetricComplexGL (n + 1)).K, ∀ p, ∑ q : CochainIndex (n + 1) (δ i), kA w g (p i) q •
-      (L2A d).ρ (jP d i g) (c (Function.update p i q)) = c p) ↔ e c ∈ CoK w π) ∧
-  (∀ (A : GlobalCochainSpace d δ →L[ℂ] GlobalCochainSpace d δ), (∀ (μ : Measure (GC (n + 1))) (B : GC (n + 1) → CochainMatrix (n + 1) (δ i)) c,
-      A (placeKernelOperator d μ i B c) = placeKernelOperator d μ i B (A c)) → (∀ g c p, (A c) p = (A ((WithLp.equiv 2 _).symm fun p' =>
-        (L2A d).ρ (jP d i g) (c p'))) p → True) → True)
 def ResComm : Prop := ∀ (N : ℕ) (δ : Type) [Fintype δ] [DecidableEq δ] (w : (SymmetricComplexGL N).CoefficientSystem δ) (μ : Measure (GC N)),
   μ.IsHaarMeasure → ∀ (π : UnitaryContinuousRep (GC N)) (R : CH π δ →L[ℂ] CH π δ), IsCentralResolvent w μ π R → ∀ A : π.E →L[ℂ] π.E,
     (∀ g v, A (π.ρ g v) = π.ρ g (A v)) → R.comp (cwL (CochainIndex N δ) A) = (cwL (CochainIndex N δ) A).comp R
-end TwistedTraceFormula
-end
-end
-section
-open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator
-open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace TwistedTraceFormula
-open UnitaryBaseChange UnitaryTraceFormula S
-def PlaceIso2 : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) (d : LatticeDatumChoices E n) (δ : (A0 E n).I → Type)
-  [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (w : ∀ i, (SymmetricComplexGL (n + 1)).CoefficientSystem (δ i)) (μ : Measure (GC (n + 1))),
-  μ.IsHaarMeasure → ∀ i : (A0 E n).I, ∃ (π : UnitaryContinuousRep (GC (n + 1))) (e : GlobalCochainSpace d δ ≃ₗᵢ[ℂ] CH π (δ i)),
-  (∀ (B : GC (n + 1) → CochainMatrix (n + 1) (δ i)) c, e (placeKernelOperator d μ i B c) = opF μ π B (e c)) ∧
-  (∀ c : GlobalCochainSpace d δ, (∀ g ∈ (SymmetricComplexGL (n + 1)).K, ∀ p, ∑ q : CochainIndex (n + 1) (δ i), kA (w i) g (p i) q •
-      (L2A d).ρ (jP d i g) (c (Function.update p i q)) = c p) ↔ e c ∈ CoK (w i) π) ∧
-  (∀ j, j ≠ i → ∀ B : GC (n + 1) → CochainMatrix (n + 1) (δ j), Ker (w j) B → ∃ A : π.E →L[ℂ] π.E,
-      (∀ g v, A (π.ρ g v) = π.ρ g (A v)) ∧ ∀ c, e (placeKernelOperator d μ j B c) = cwL (CochainIndex (n + 1) (δ i)) A (e c)) ∧
-  ∀ φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ, ∃ A : π.E →L[ℂ] π.E,
-      (∀ g v, A (π.ρ g v) = π.ρ g (A v)) ∧ ∀ c, e (opFin d δ φ c) = cwL (CochainIndex (n + 1) (δ i)) A (e c)
 end TwistedTraceFormula
 end
 end
@@ -549,8 +503,6 @@ variable {N : ℕ} {δ : Type} [Fintype δ] [DecidableEq δ] (w : (SymmetricComp
 
 theorem coordinatewise_apply {E ι : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [Fintype ι] (A : E →L[ℂ] E)
     (c : PiLp 2 (fun _ : ι => E)) (p : ι) : cwL ι A c p = A (c p) := rfl
-
-theorem smoothCochain_iff {c : CH π δ} : SmC π c ↔ ∀ p, c p ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π := Iff.rfl
 
 def CommutesOnSmoothVectors (f : π.E → π.E) : Prop := ∀ v ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π, f v ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π ∧ f (A v) = A (f v)
 def GC' (f : CH π δ → CH π δ) : Prop := ∀ c, SmC π c → SmC π (f c) ∧ f (cwL _ A c) = cwL _ A (f c)

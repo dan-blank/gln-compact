@@ -34,8 +34,6 @@ include d3 G
 theorem jlt : GlobalJacquetLanglands ∧ JacquetLanglandsIso ∧ QuaternionMultiplicityOne := HolomorphicFormsSubspace.main key
   (traceIdentityOnModels_of (ti hv lv el) alpha satakeTransformFacts_holds tensorFunctionTrace_holds₂ (hss hv) (holomorphicForms_finiteDimensional hv) U.ss SimpleTraceFormula.operatorDatum SimpleTraceFormula.iwahoriBruhat SimpleTraceFormula.soft) (hss hv) weightTwoOfHolomorphic_holds₂ (KFiniteVectors₂.holomorphicOfWeightTwo_of_adelicGroupProperties G SimpleTraceFormula.soft) d3 quaternionSatakeParameters_holds
   U.ss U.flG U.one tensorSmoothing_holds₂ RankinSelbergTheory.Main.js RankinSelbergTheory.Main.sha (SatakeParameterBound₂.ucc (KFiniteVectors₂.holomorphicOfWeightTwo_of_adelicGroupProperties G SimpleTraceFormula.soft) satakeTransformFacts_holds SimpleTraceFormula.operatorDatum SimpleTraceFormula.cuspidalModelComparison_holds SimpleTraceFormula.soft) SimpleTraceFormula.iwahoriBruhat SimpleTraceFormula.soft
-theorem jlM : M.JacquetLanglandsWeightTwo := AdelicQuaternionEmbedding.jl (CorrespondenceIsomorphism.iso_main (jlt hv lv el d3 G).1 (jlt hv lv el d3 G).2.1 (jlt hv lv el d3 G).2.2 (hss hv) weightTwoOfHolomorphic_holds₂
-  (KFiniteVectors₂.holomorphicOfWeightTwo_of_adelicGroupProperties G SimpleTraceFormula.soft) d3 U.ss U.flG tensorSmoothing_holds₂ U.one) (hss hv) (holomorphicForms_finiteDimensional hv) SimpleTraceFormula.soft
 end QuaternionJacquetLanglands.Z
 end
 section
@@ -44,12 +42,8 @@ theorem hvec : CuspidalHolomorphicVectors := TensorFunctionIntegrals.hvec Simple
 theorem lv2 : ConstantTermVanishingFamily := ConstantTermVanishing₂.lv2 satakeTransformFacts_holds softR
 theorem ellipticClassMatching_holds : EllipticClassMatching := EllipticClassComparison.ellipticClassMatching_of_ellipticOrbitalIntegrals ell cls U.quaternion_lattice_cocompact SimpleTraceFormula.soft SimpleTraceFormula.AP_holds SimpleTraceFormula.qm' SimpleTraceFormula.qt SimpleTraceFormula.qp softR
 theorem holomorphicConstituents_holds : HolomorphicConstituents := QuaternionJacquetLanglands.holomorphicConstituents_of_semisimple softR hol RealMatrixTestFunctions.convolutionDerivative_holds abelMultiplicativity_holds pairConvolutionClosed_holds massConvolution_holds compatibleMeasuresExist_holds hvec (hss hvec) (holomorphicForms_finiteDimensional hvec) U.flG SimpleTraceFormula.soft SimpleTraceFormula.cuspidalModelComparison_holds
-theorem traceId : HeckeTraceIdentity := ti hvec lv2 ellipticClassMatching_holds
 theorem jacquetLanglands_and_multiplicityOne_of_main (G : GT.Main) : GlobalJacquetLanglands ∧ JacquetLanglandsIso ∧ QuaternionMultiplicityOne := jlt hvec lv2 ellipticClassMatching_holds holomorphicConstituents_holds G
 theorem gjG (G : GT.Main) : QuaternionToGL2Transfer := (jacquetLanglands_and_multiplicityOne_of_main G).1.gj
 theorem jiG (G : GT.Main) : GL2ToQuaternionTransfer := (jacquetLanglands_and_multiplicityOne_of_main G).2.1.ji
-theorem m1G (G : GT.Main) : M1 := (jacquetLanglands_and_multiplicityOne_of_main G).2.2.m1
-theorem jlG (G : GT.Main) : M.JacquetLanglandsWeightTwo := jlM hvec lv2 ellipticClassMatching_holds holomorphicConstituents_holds G
-theorem jacquetLanglands_statement_of_main (G : GT.Main) : IndependentRestatement.Statement := SchurMultiplicityOne.statement (jlG G) U.ss U.alg U.cls
 end QuaternionJacquetLanglands.Z
 end

@@ -1652,8 +1652,6 @@ lemma decomposition_awayInclusion (h : H2 d s) : t.eG (t.iH h) = (h, 1) := by si
 lemma decomposition_localInclusion (a : A.LocalAlgebraUnits) : t.eG (t.iA a) = (1, a) := by simp [InvolutiveAlgebraData.Tr.iA]
 
 lemma cont_iH : Continuous t.iH := t.cG.2.comp (continuous_id.prodMk continuous_const)
-lemma continuous_localInclusion₂ : Continuous t.iA := t.cG.2.comp (continuous_const.prodMk continuous_id)
-
 lemma K₁_le (K : Subgroup A.G) : t.K₁ (K.comap t.iH) (K.comap t.iA) ≤ K := by
   intro δ hδ
   obtain ⟨h1, h2⟩ := Subgroup.mem_prod.1 (Subgroup.mem_comap.1 hδ)

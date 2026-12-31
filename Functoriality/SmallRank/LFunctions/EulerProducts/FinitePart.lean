@@ -118,49 +118,6 @@ theorem differentiable_residueCard_cpow_neg (v : Pl K) : Differentiable ℂ (Xs 
   (differentiable_neg.const_cpow (.inl qc0)) s
 theorem differentiable_prod_localFactor (S : Finset (Pl K)) (P : Pl K → ℂ[X]) : Differentiable ℂ fun s => ∏ v ∈ S, (P v).eval (Xs v s) :=
   Differentiable.fun_finsetProd fun v _ => (P v).differentiable.comp (differentiable_residueCard_cpow_neg v)
-theorem rankinSelberg_conj_entire_and_summable (hE : ConjugateRankinSelbergEntire) (hF : FacEx) {π : Cusp K (Fin n)} (hn : 0 < n) (u : π.Unitary) {S : Finset (Pl K)}
-    {α : Pl K → Fin n → ℂ} (hα : Sat π S α) : ∃ (F : ℂ → ℂ) (x₀ : ℝ), Differentiable ℂ F ∧
-      (∀ s : ℂ, x₀ < s.re → F s = (s - 1) * cexp (∑' x, DirichletSeriesPositivity.logEulerSeriesTermComplex (qS S) (cS α) s x)) ∧
-      Summable (DirichletSeriesPositivity.logEulerSeriesTerm (qS S) (cS α) x₀) := by
-  obtain ⟨γ, hγ, hms⟩ := sat_bar hα
-  have ub := bar_unitary u
-  obtain ⟨P, Pd, ε, J⟩ := exists_local_factor_data hF hn hn u ub
-  obtain ⟨h0, hP⟩ := localFactor_eq_eulerPolynomial_of_unramified hF hn hn u ub hα hγ J
-  obtain ⟨C, hCα, hCγ⟩ := exists_common_satake_exponent u ub hα hγ
-  obtain ⟨f, fd, -, hf⟩ := (hE K n n π (bar π) P Pd ε hn hn u ub J).2 rfl
-    (fun s => s - 1 - ((0 : ℝ) : ℂ) * I) (Or.inr ⟨0, isTwistedConjugate_bar π, rfl⟩)
-  obtain ⟨x₀, hx⟩ := ev_lR.1 (euler_link h0 hP hCα hCγ hf)
-  have hα' : ∀ v i, ‖rs S α v i‖ ≤ qS S v ^ C := fun v => hCα v.1 v.2
-  have hγ' : ∀ v i, ‖rs S γ v i‖ ≤ qS S v ^ C := fun v => hCγ v.1 v.2
-  refine ⟨fun s => f s * ∏ v ∈ S, (P v).eval (Xs v s), max x₀ (2 * C + 2), fd.mul (differentiable_prod_localFactor S P),
-    fun s hs => ?_, ?_⟩
-  · show f s * _ = _
-    rw [hx s ((le_max_left _ _).trans_lt hs)]
-    simp only [Complex.ofReal_zero, zero_mul, sub_zero]
-    congr 2
-    exact tsum_congr fun x => lt_cS hms s x
-  · have q1 : ∀ v, 1 ≤ qS S v := fun v => by linarith [qS2 S v]
-    refine Summable.of_nonneg_of_le (fun x => ?_) (fun x => ?_) (summable_maj (n := n) (m := n) (qS2 S) (summable_qS_rpow S)
-      (a := max x₀ (2 * C + 2) - 2 * C) (by linarith [le_max_right x₀ (2 * C + 2)]))
-    · rw [ser_cS hms]; exact norm_nonneg _
-    · rw [ser_cS hms]
-      have := lt_le q1 hα' hγ' ((max x₀ (2 * C + 2) : ℝ) : ℂ) x
-      simpa using this
-theorem jacquetShalika_summable (hE : ConjugateRankinSelbergEntire) (hF : FacEx) {π : Cusp K (Fin n)} (hn : 0 < n) (u : π.Unitary) {S : Finset (Pl K)}
-    {α : Pl K → Fin n → ℂ} (hα : Sat π S α) : ∀ s : ℝ, 1 < s → Summable (DirichletSeriesPositivity.logEulerSeriesTerm (qS S) (cS α) s) := by
-  obtain ⟨F, x₀, Fd, hFe, hs⟩ := rankinSelberg_conj_entire_and_summable hE hF hn u hα
-  refine DirichletSeriesPositivity.landauExp _ (qS S) (cS α) (fun s => F s / (s - 1)) 1 (max x₀ 2) (fun v => by linarith [qS2 S v])
-    (fun v k => by unfold cS; positivity) ?_ ?_ ?_
-  · exact DirichletSeriesPositivity.ser_mono (fun v => by linarith [qS2 S v]) (fun v k => by unfold cS; positivity) (le_max_left _ _) hs
-  · exact Fd.differentiableOn.div (differentiableOn_id.sub_const 1) fun s hs e => by
-      have : s.re = 1 := by simpa using congrArg re (sub_eq_zero.1 e)
-      have h : 1 < s.re := hs
-      linarith
-  · intro s hs
-    have s1 : s - 1 ≠ 0 := fun e => by
-      have : s.re = 1 := by simpa using congrArg re (sub_eq_zero.1 e)
-      linarith [le_max_right x₀ 2]
-    rw [hFe s ((le_max_left _ _).trans_lt hs), mul_div_cancel_left₀ _ s1]
 end RankinSelbergTheory.HeckeEigenvalueBound
 end
 end

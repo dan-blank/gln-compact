@@ -163,7 +163,6 @@ def actToQ {T : Type} [CommRing T] [Algebra S T] (a : L.Act T) : T →ₐ[S] (he
     rw [← map_zero (heckeQuotientMap L)]
     exact (heckeQuotientMap_eq_iff L).2 (by simpa using a.alg 0)
   commutes' s := by rw [← AlgHom.commutes (heckeQuotientMap L)]; exact (heckeQuotientMap_eq_iff L).2 (a.alg s)
-theorem toQ_apply {T : Type} [CommRing T] [Algebra S T] (a : L.Act T) (t : T) : actToQ a t = heckeQuotientMap L ⟨a.op t, a.mem t⟩ := rfl
 variable {I : Type}
 theorem act_of {T : Type} [CommRing T] [Algebra S T] (op : T → MonoidAlgebra S 𝒢) (mem : ∀ t, op t ∈ L.hecke)
     (Φ : T →ₐ[S] (heckeCon L).Quotient) (key : ∀ t, heckeQuotientMap L ⟨op t, mem t⟩ = Φ t) : ∃ a : L.Act T, a.op = op := by
@@ -526,8 +525,6 @@ theorem tr_one : TrRel K (1 : MonoidAlgebra S 𝒢) 1 := by
   intro x
   rw [MonoidAlgebra.one_def, cc_single, cc_single]
   simp
-theorem tr_add {s s' t t' : MonoidAlgebra S 𝒢} (hs : TrRel K s s') (ht : TrRel K t t') :
-    TrRel K (s + t) (s' + t') := fun x => by rw [cc_add, cc_add, hs, ht]
 theorem tr_smul (c : S) {s s' : MonoidAlgebra S 𝒢} (hs : TrRel K s s') : TrRel K (c • s) (c • s') :=
   fun x => by rw [cc_smul, cc_smul, hs]
 theorem tr_sum {ι : Type} (A : Finset ι) {f f' : ι → MonoidAlgebra S 𝒢} (h : ∀ i ∈ A, TrRel K (f i) (f' i)) :
@@ -938,18 +935,6 @@ theorem InP.filtration_neg {r : ℤ} {x : Matrix (Fin 4) (Fin 4) (Fv w)} (hx : I
 
 theorem InP.mono {r s : ℤ} {x : Matrix (Fin 4) (Fin 4) (Fv w)} (hx : InP w r x) (h : s ≤ r) : InP w s x :=
   fun a b n hn => hx a b n (by omega)
-
-theorem one_mem_filtration_zero : InP w 0 (1 : Matrix (Fin 4) (Fin 4) (Fv w)) := by
-  rw [mem_filtration_iff_valued_le]
-  intro a b
-  have := fsPos_le a
-  have := fsPos_le b
-  by_cases e : a = b
-  · subst e
-    simp only [Matrix.one_apply_eq, map_one]
-    rw [show (0 + fsPos a - fsPos a + 3) / 4 = 0 by omega]
-    simp
-  · rw [Matrix.one_apply_ne e, map_zero]; exact zero_le'
 
 theorem single_mem_filtration {r : ℤ} (a b : Fin 4) {t : Fv w}
     (h : Valued.v t ≤ WithZero.exp (-((r + fsPos a - fsPos b + 3) / 4))) : InP w r (Matrix.single a b t) := by

@@ -699,15 +699,6 @@ theorem push_isGE {ν : X ⟶ Y} [IsIntegralHom ν] {K : D Λ X} {L : D Λ Y} {p
   haveI := hge a hK
   exact IsCartesianOfDegree.isGE hc a a (by omega)
 
-theorem push_isLE {ν : X ⟶ Y} [IsIntegralHom ν] {K : D Λ X} {L : D Λ Y} {p : DerivedArrowOver ν 0 K L} (hp : p.IsPush) (a : ℤ) (hK : K.IsLE a) :
-    L.IsLE a := by
-  obtain ⟨L', p', hp', -, hle⟩ := exists_push_integral ν K
-  obtain ⟨ψ, hψ⟩ := (hp 0 0 rfl L').2 p'
-  dsimp only at hψ
-  have hc : ψ.IsCartesianOfDegree := (DerivedArrowOver.isPush_iff_isCartesianOfDegree _).1 (DerivedArrowOver.IsPush.of_comp (Category.comp_id ν) (by omega) (hψ ▸ hp') hp)
-  haveI := hle a hK
-  exact IsCartesianOfDegree.isLE hc a a (by omega)
-
 def Cv (Λ : Type) [CommRing Λ] {X Y : SmallScheme₂} (ν : X ⟶ Y) : Prop :=
   ∀ ⦃C : D Λ X⦄ ⦃Q : D Λ Y⦄ (p : DerivedArrowOver ν 0 C Q), Bdd C → p.IsPush → IsZero Q → IsZero C
 

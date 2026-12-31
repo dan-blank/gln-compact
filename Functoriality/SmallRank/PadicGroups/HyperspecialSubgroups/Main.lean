@@ -101,47 +101,4 @@ theorem Hyp.std (ho : Odd n) (hu : IsUnramifiedOverRat w) {H} (h : Hyp B n C w H
 
 end
 
-theorem tHyp : HyperspecialSubgroupProperties := by
-  intro n E _ _ _ B _ _ _ _ _ C w ho hn hw hu ⟨ψ₀⟩
-  refine ⟨?_, fun H H' h h' => ?_, fun H h y hy => ?_⟩
-  · obtain ⟨ψ, hψ⟩ := (loc_main C hw ho hu).1 ψ₀
-    have st : ∀ x ∈ ordOf B ψ, localDagger C hw x ∈ ordOf B ψ := fun x hx i j => by
-      rw [hψ, map_apply, valuation_localConj]; exact hx j i
-    refine ⟨{ carrier := {g | g ∈ LocalUnitarySubgroup₂ B C w ∧ pr B w g.1.1 ∈ ordOf B ψ}
-              one_mem' := ⟨one_mem _, fun i j => ?_⟩
-              mul_mem' := fun {a b} ha hb => ⟨mul_mem ha.1 hb.1, ?_⟩
-              inv_mem' := fun {a} ha => ⟨inv_mem ha.1, ?_⟩ }, ψ, fun x hx => ?_, fun g => Iff.rfl⟩
-    · change IsIntegralMatrix₆ Valued.v (ψ (pr B w (a.1.1 * b.1.1)))
-      rw [map_mul, map_mul]; exact IsIntegralMatrix₆.mul ha.2 hb.2
-    · change Valued.v (ψ (pr B w 1) i j) ≤ 1
-      rw [map_one, map_one, one_apply]; split_ifs <;> simp
-    · rw [pr_inv C hw]; exact st _ ha.2
-    · rw [pr_dagger_eq_localDagger C hw]; exact st _ hx
-  · obtain ⟨ψ, h1, h2⟩ := h.std C hw ho hu
-    obtain ⟨ψ', h1', h2'⟩ := h'.std C hw ho hu
-    obtain ⟨a, a1, a2, a3⟩ := (loc_main C hw ho hu).2.2 ψ ψ' h1 h1'
-    obtain ⟨g, hg, rfl⟩ := exists_localUnitarySubgroup_component_eq C hw a a1 a2
-    refine ⟨g, hg, fun x => ?_⟩
-    rw [h2, h2', Subgroup.mul_mem_cancel_right _ hg, Subgroup.mul_mem_cancel_left _ (inv_mem hg)]
-    refine and_congr_right fun _ => ?_
-    change IsIntegralMatrix₆ Valued.v (ψ' _) ↔ IsIntegralMatrix₆ Valued.v (ψ (pr B w ((g⁻¹).1.1 * x.1.1 * g.1.1)))
-    rw [a3, map_mul (pr B w), map_mul (pr B w), pr_inv C hw]
-  · obtain ⟨ψ, h1, h2⟩ := h.std C hw ho hu
-    have hy' : y w * cw C hw (y w) = 1 := by rw [← c_apply, ← ad_mul, hy]; rfl
-    have hv : Valued.v (y w) = 1 := by
-      have := congrArg Valued.v hy'
-      rwa [map_mul, valuation_localConj, map_one, ← sq, pow_eq_one_iff_of_nonneg zero_le two_ne_zero] at this
-    let i₀ : Fin n := ⟨0, ho.pos⟩
-    let d : Fin n → Ew E w := fun i => if i = i₀ then y w else 1
-    have hd : ∀ i, d i * cw C hw (d i) = 1 := fun i => by
-      simp only [d]; split_ifs <;> simp [hy']
-    have e : ψ (localDagger C hw (ψ.symm (diagonal d))) = diagonal fun i => cw C hw (d i) := by
-      rw [h1, ψ.apply_symm_apply, diagonal_transpose, diagonal_map (map_zero _)]
-    obtain ⟨g, hg, hg'⟩ := exists_localUnitarySubgroup_component_eq C hw (ψ.symm (diagonal d))
-      (ψ.injective (by simp [e, mul_comm, hd])) (ψ.injective (by simp [e, hd]))
-    refine ⟨g, (h2 g).2 ⟨hg, fun i j => ?_⟩, ?_⟩
-    · rw [hg', ψ.apply_symm_apply, diagonal_apply]
-      simp only [d]; split_ifs <;> simp [hv]
-    · rw [coe_unitaryComponent, hg', (hn.cp _ ψ _).2, ψ.apply_symm_apply]; simp [d]
-
 end DefiniteUnitaryGroup

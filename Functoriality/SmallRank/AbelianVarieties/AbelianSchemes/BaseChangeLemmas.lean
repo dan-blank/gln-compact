@@ -38,8 +38,6 @@ theorem Hom.app_idPoint (φ : Hom X Y) : Hom.app φ X.f ⟨𝟙 X.A, Category.id
 @[simp] theorem Hom.m_nsmul_id (n : ℕ) : Hom.m (n • Hom.id X) = X.L.schemeNsmul n := by
   show ((n • Hom.id X : Hom X X) : X.Pt X.f).1 = _
   rw [Hom.coe_nsmul]; rfl
-theorem Hom.ext_iff' {φ ψ : Hom X Y} : φ = ψ ↔ Hom.m φ = Hom.m ψ :=
-  ⟨fun h => h ▸ rfl, Hom.ext'⟩
 @[simp] theorem Hom.comp_id (φ : Hom X Y) : Hom.comp φ (Hom.id X) = φ := Hom.ext' (Category.id_comp _)
 @[simp] theorem Hom.id_comp (φ : Hom X Y) : Hom.comp (Hom.id Y) φ = φ := Hom.ext' (Category.comp_id _)
 theorem Hom.comp_assoc (χ : Hom Y Z) (ψ : Hom X Y) {W : AbS R g} (φ : Hom W X) :

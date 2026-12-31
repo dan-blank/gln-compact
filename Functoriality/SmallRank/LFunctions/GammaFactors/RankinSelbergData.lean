@@ -217,9 +217,6 @@ theorem tilde_tc_eq_mul_tc_inv_tilde (χ : Chr x) (W : GLv (Fin n) x.v → ℂ) 
   rw [tc, RankinSelbergGammaFactors.X.tilde_eq_antidiagonal_mul_inverseTranspose, RankinSelbergGammaFactors.X.tilde_eq_antidiagonal_mul_inverseTranspose, tc, dt, map_mul, show GeneralLinearGroup.det (invTranspose g) = (dt g)⁻¹ from by
     rw [← map_inv]; exact Units.ext (det_transpose _)]
   simp [mul_assoc]
-theorem tilde_const_mul (c : ℂ) (W : GLv (Fin n) x.v → ℂ) : tilde (fun g => c * W g) = fun g => c * tilde W g := rfl
-theorem tc_const_mul₂ (c : ℂ) (W : GLv (Fin n) x.v → ℂ) : tc χ (fun g => c * W g) = fun g => c * tc χ W g :=
-  funext fun g => mul_left_comm _ _ _
 theorem rt_const_mul_tc (c : ℂ) (W : GLv (Fin n) x.v → ℂ) (w) :
     rt w (fun g => c * tc χ W g) = fun g => (c * χ (dt w)) * tc χ (rt w W) g := funext fun g => by
   simp only [rt, tc, dt, map_mul, Units.val_mul]; ring

@@ -33,31 +33,4 @@ structure Hyp (𝒜 : ℕ → Submodule O A) (ϖ : O) (T : A) (m : ℕ) (c : Oˣ
 
 end
 
-def Concl {O : Type u} {A : Type v} [CommRing O] [CommRing A] [Algebra O A]
-    (𝒜 : ℕ → Submodule O A) (ϖ : O) (T : A) (π : O) (m : ℕ) : Prop :=
-  IsDomain (AdicCompletion (uniformizerIrrelevantIdealImage 𝒜 ϖ T π m) (B T π m)) ∧
-  ∃ _ : (uniformizerIrrelevantIdealImage 𝒜 ϖ T π m).IsMaximal,
-    IsDomain (AdicCompletion
-      (IsLocalRing.maximalIdeal (Localization.AtPrime (uniformizerIrrelevantIdealImage 𝒜 ϖ T π m)))
-      (Localization.AtPrime (uniformizerIrrelevantIdealImage 𝒜 ϖ T π m)))
-
-def AdicCompletionOfGradedFibre : Prop :=
-  ∀ (O : Type u) (A : Type v) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-    [CommRing A] [Algebra O A] (𝒜 : ℕ → Submodule O A) [GradedAlgebra 𝒜]
-    (ϖ : O) (T : A) (m : ℕ) (c : Oˣ) (e : ℕ),
-    Hyp 𝒜 ϖ T m c e → IsDomain (Fib ϖ T) → Concl 𝒜 ϖ T ((c : O) * ϖ ^ e) m
-
-def LemmaG' : Prop :=
-  ∀ (O : Type u) (A : Type v) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-    [CommRing A] [Algebra O A] (𝒜 : ℕ → Submodule O A) [GradedAlgebra 𝒜]
-    (ϖ : O) (T : A) (m : ℕ) (c : Oˣ) (e : ℕ),
-    Hyp 𝒜 ϖ T m c e → (IsDomain (Fib ϖ T) ∨ Subsingleton (Fib ϖ T)) →
-      Concl 𝒜 ϖ T ((c : O) * ϖ ^ e) m
-
-def FibNonzero : Prop :=
-  ∀ (O : Type u) (A : Type v) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-    [CommRing A] [Algebra O A] (𝒜 : ℕ → Submodule O A) [GradedAlgebra 𝒜]
-    (ϖ : O) (T : A) (m : ℕ) (c : Oˣ) (e : ℕ),
-    Hyp 𝒜 ϖ T m c e → Nontrivial (Fib ϖ T)
-
 end FontaineMazurTheory

@@ -340,11 +340,6 @@ include FF hι in
 theorem prG_cPl_inv_mul_eq_one (g : FiniteAdelicUnitaryGroup₄ B C) : prG C (AutomorphyLiftingStatement.conjPlace E w) ((ι (prG C w g))⁻¹ * g) = 1 :=
   localComponent_conj_eq_one FF w _ (localComponent_awayPart_self ι hι g)
 
-include hιr in
-theorem localComponent_awayPart_of_ne (g : FiniteAdelicUnitaryGroup₄ B C) (v : AutomorphyLiftingStatement.Pl E) (h1 : v ≠ w) (h2 : v ≠ AutomorphyLiftingStatement.conjPlace E w) :
-    prG C v ((ι (prG C w g))⁻¹ * g) = prG C v g := by
-  rw [map_mul, map_inv, iota_v ι hιr _ v h1 h2, inv_one, one_mul]
-
 include FF hι hιr in
 theorem awayPart_mul_comm (g : FiniteAdelicUnitaryGroup₄ B C) (x : (DefiniteUnitaryGroup.LocalAlgebraAt B w)ˣ) :
     (ι (prG C w g))⁻¹ * g * ι x = ι x * ((ι (prG C w g))⁻¹ * g) := by

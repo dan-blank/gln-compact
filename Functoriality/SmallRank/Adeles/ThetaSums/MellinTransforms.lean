@@ -162,8 +162,6 @@ theorem sc_rat (t : IdeleGroup₃ K) (γ : GL ι K) (g : GA K ι) : scA t * (rat
   rw [← mul_assoc, adelicScalar_comm, mul_assoc]
 theorem Ep_ratG_mul (Φ : AdelicRowVector K ι → ℂ) (w : ℂ) (γ : GL ι K) (g : GA K ι) : Ep Φ w (rationalToAdelicGL₄ K ι γ * g) = Ep Φ w g := by
   simp only [Ep, sc_rat, th_rat]
-theorem thetaMellin_rationalGL_mul (Φ : AdelicRowVector K ι → ℂ) (w : ℂ) (γ : GL ι K) (g : GA K ι) : E0 Φ w (rationalToAdelicGL₄ K ι γ * g) = E0 Φ w g := by
-  simp only [E0, sc_rat, th_rat]
 theorem Ep_comp_neg (Φ : AdelicRowVector K ι → ℂ) (w : ℂ) (g : GA K ι) : Ep (fun x => Φ (-x)) w g = Ep Φ w g := by simp only [Ep, th_neg]
 theorem Ep_mul_eq_comp_act (Φ : AdelicRowVector K ι → ℂ) (w : ℂ) (g h : GA K ι) : Ep Φ w (g * h) = Ep (fun x => Φ (act x h)) w g := by
   simp only [Ep, ← mul_assoc, th_act Φ _ h]

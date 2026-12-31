@@ -334,9 +334,6 @@ theorem bottomMinor_blockTriangular_mul (ν a : Matrix (Fin m) (Fin m) R) (k : �
 theorem bottomMinor_mul_diagonal (a : Matrix (Fin m) (Fin m) R) (d : Fin m → R) (k s) :
     lowerRowsMinor (a * diagonal d) k s = (∏ j, d (s j)) * lowerRowsMinor a k s := by
   rw [lowerRowsMinor, lowerRowsMinor, ← det_mul_row]; congr 1; ext i j; simp [rowsFrom, mul_comm]
-theorem injective_of_bottomMinor_ne_zero {a : Matrix (Fin m) (Fin m) R} {k s} (h : lowerRowsMinor a k s ≠ 0) : Function.Injective s := fun i j e => by
-  by_contra hij
-  exact h (det_zero_of_column_eq hij fun l => by simp [rowsFrom, e])
 theorem bottomMinor_update (a : Matrix (Fin m) (Fin m) R) (k s) (i : TailIndex m k) (j : Fin m) :
     lowerRowsMinor a k (Function.update s i j) = cramer ((rowsFrom a k).submatrix id s) (fun l => a l.1 j) i := by
   rw [cramer_apply, lowerRowsMinor]; congr 1; ext p q
@@ -548,10 +545,6 @@ theorem pf {x : K} (hx : x ≠ 0) : (∏ᶠ v, ‖toV v x‖) * ∏ w, ‖σ w x
   congr 1
   exact Finset.prod_congr rfl fun w _ => by
     rw [IsTotallyComplex.mult_eq]; exact congrArg (· ^ 2) (w.1.norm_embedding_eq x)
-theorem finiteComponent_mul_inv (𝒢 : SemilocalUnitaryGroup S n) (g : 𝒢.G) (v) : 𝒢.mS g v * 𝒢.mS g⁻¹ v = 1 := by
-  rw [← 𝒢.finiteComponent_mul, mul_inv_cancel]; simp [SemilocalUnitaryGroup.mS]
-theorem complexComponent_mul_inv (𝒢 : SemilocalUnitaryGroup S n) (g : 𝒢.G) (v) : 𝒢.mC g v * 𝒢.mC g⁻¹ v = 1 := by
-  rw [← 𝒢.complexComponent_mul, mul_inv_cancel]; simp [SemilocalUnitaryGroup.mC]
 theorem map_diagonal_leviScalar {R : Type} [Field R] (f : K →+* R) (t : K) :
     (diagonal (dT n t)).map f = diagonal (dT n (f t)) := by
   rw [diagonal_map (map_zero f)]; congr 1; funext i; unfold dT; split_ifs <;> simp

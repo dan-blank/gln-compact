@@ -240,18 +240,10 @@ open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 def ForallBaseFields (P : ∀ (k : Fld) [NumberField k] [IsCMField k], Prop) : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k], Base k → P k
-def NoU {x : Pt} (a : Cl x) : Prop := Cu a ∧ ∀ z, tw (nu x z) a = a → nu x z = 1
-def LocalTypesOfEveryDimension : Prop := ∀ (k : Fld) [NumberField k] (u : AutomorphicTensorProduct.Pl k) (N : ℕ), 1 < N → ∃ a : Cl (ptV k u), NoU a ∧ dm a = N
-def PrimeRankTensorProduct : Prop := ForallBaseFields fun k _ _ => ∀ (X : Isob k) (Q : CF k) u a z, Unit X → X ≠ 0 → Q.f.Unitary → Q.rk.Prime → Q.rk ≠ 2 →
-  Split u → AIt u Q.rk a → localComponentClass Q.f u = tw (nu _ z) a → (∀ v, Split v ∨ SphI (Q ::ₘ X) v) → ∃ B, IsWeakTensorProduct₂ X {Q} B
-def PrimeRankCuspidality : Prop := ForallBaseFields fun k _ _ => ∀ (x Q : CF k) (A : Isob k) u u' a z, x.f.Unitary → Q.f.Unitary → Q.rk.Prime → Q.rk ≠ 2 →
-  Split u → AIt u Q.rk a → localComponentClass Q.f u = tw (nu _ z) a → NoU (localComponentClass Q.f u') → SphI {x} u' → IsWeakTensorProduct₂ {x} {Q} A →
-  ∃ σ : CF k, σ.f.Unitary ∧ A = {σ}
 def IsSatakeTensor {k : Fld} [NumberField k] (G : AutomorphicTensorProduct.Pl k → Prop) (X Z B : Isob k) : Prop := rank B = rank X * rank Z ∧
   (∀ v, G v → SphI X v → SphI Z v → SphI B v ∧ satI B v = tens (satI X v) (satI Z v)) ∧
   ∀ v, PS (isobaricSupport X v) → PS (isobaricSupport Z v) → isobaricSupport B v = (isobaricSupport X v).bind fun c => (isobaricSupport Z v).map (tw (cc c))
 def T1 : Prop := ForallBaseFields fun k _ _ => ∀ X Z : Isob k, Unit X → Unit Z → ∃ B, IsSatakeTensor (fun v => SphI (X + Z) (cv v)) X Z B
-def CMSatakeTensorExists : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (X Z : Isob k), Unit X → Unit Z → ∃ B, IsSatakeTensor (fun _ => True) X Z B
 def T2 : Prop := ∀ (F : Fld) [NumberField F] [IsTotallyReal F] (X Z : Isob F), Unit X → Unit Z → ∃ B, IsSatakeTensor (fun _ => True) X Z B
 def TpS {k : Fld} [NumberField k] (π : CF k) (v : AutomorphicTensorProduct.Pl k) : Prop := SphI {π} v ∧ ∀ α ∈ satI {π} v, ‖α‖ = 1
 def TpF {k : Fld} [NumberField k] (π : CF k) (v : AutomorphicTensorProduct.Pl k) : Prop := ∃ M, IsUnlinkedSegmentProduct (localComponentClass π.f v) M ∧ ∀ p ∈ M, Ex p.1 0
@@ -272,8 +264,6 @@ def BaseChangeForTwists : Prop := ForallBaseFields fun k _ _ => ∀ (K : Fld) [N
 def CMInductionBaseChangeExist : Prop := ForallBaseFields fun k _ _ => ∀ (K : Fld) [NumberField K] [IsCMField K] (h : k ≤ K), IsUnramifiedCMField K →
   (∀ B : Isob K, Unit B → HasAutomorphicInduction h B) ∧ ∀ A : Isob k, Unit A → HasBaseChange h A
 def E1 : Prop := Core → SimpleTraceFormula.SimpleSupercuspidalProperties → T1 ∧ Del 3 ∧ C4k
-def E2 : Prop := SupercuspidalCorrespondenceExists ∧ T4f ∧ T4i ∧ Del 5
-def E3 : Prop := CMSatakeTensorExists ∧ T2 ∧ TotallyRealAndCMFunctoriality.C2 ∧ TotallyRealAndCMFunctoriality.RamanujanRankLeFive ∧ TotallyRealAndCMFunctoriality.TemperedOfUnitarySupportAtOnePlace ∧ TotallyRealAndCMFunctoriality.SymmetricPowerFunctorialityGL2
 end TensorProductLocalParameters
 end
 end

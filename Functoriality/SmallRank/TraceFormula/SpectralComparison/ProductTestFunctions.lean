@@ -129,7 +129,6 @@ open SpectralComparison LocalHarmonicAnalysis SimpleTraceFormulaKernel TensorTes
 variable {K : Type} [Field K] [NumberField K] {n : ℕ} {ι : Type} [Fintype ι] {w : ι → Pl K} {v : Pl K}
 def FiniteProductTestFunction (w : ι → Pl K) (f : ∀ i, GLv (Fin n) (w i) → ℂ) (g : GF K n) : ℂ :=
   (∏ i, f i (cp (w i) g)) * if ∀ x ∉ Set.range w, cp x g ∈ SymplecticTransfer.IntegralGLSubgroup x (Fin n) then 1 else 0
-theorem adelicTestFunction_apply (A : ArchimedeanGL₄ K n → ℂ) (f : ∀ i, GLv (Fin n) (w i) → ℂ) (y : GA K (Fin n)) : ProductTestFunction₃ w A f y = A y.1 * FiniteProductTestFunction w f y.2 := rfl
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem lcc_Ff (sf : Soft K n) (hw : Function.Injective w) {f : ∀ i, GLv (Fin n) (w i) → ℂ} (hf : ∀ i, IsLocallyConstantCompactSupport₂ (f i)) :
@@ -489,7 +488,6 @@ namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction Side
 variable {K : Type} [Field K] [NumberField K] {n : ℕ} {c : ℝ}
 abbrev eA : GA K (Fin n) ≃ₜ* ArchimedeanGL₄ K n × GF K n := ContinuousMulEquiv.refl _
-theorem j1A : j1 (eA (K := K) (n := n)) = archimedeanInclusion := rfl
 theorem cpt_op (sf : Soft K n) (smt : SmoothedCuspFormsBounded₂) (hn : 0 < n) (hc : 0 < c) (s : L2Setting K n c) {A : ArchimedeanGL₄ K n → ℂ} (hA : T4 (mI K n) A)
     {F : GF K n → ℂ} (hF : IsLocallyConstantCompactSupport₂ F) : IsCompactOperator (Op s.π s.μ fun g => A g.1 * F g.2) := by
   obtain ⟨m₀, _⟩ : ∃ m₀ : Measure (GF K n), IsTwoSidedHaarMeasure m₀ := ⟨Measure.haar, sf.uhF _ inferInstance⟩

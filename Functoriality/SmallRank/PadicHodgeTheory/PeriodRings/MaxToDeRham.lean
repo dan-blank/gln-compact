@@ -152,12 +152,6 @@ theorem D_inv (κ : ℕ) (y : BdRPlusWithCoefficients p A) (hκ : 0 < κ) (h : I
   · simp only [map_neg, map_mul]
     linear_combination hu' + coeffAinfToBdRPlus p A u * hv
   · linear_combination v * hu' + hv
-theorem T_D (κ : ℕ) {y : M0 p A} (h : T0 p A ^ κ ∣ y) : xiD p A ^ κ ∣ pD p A y.1 := by
-  obtain ⟨z, rfl⟩ := h
-  refine ((isUnit_p_bdRPlusWithCoefficients.pow κ).dvd_mul_left).1 ⟨pD p A z.1, ?_⟩
-  have : (p : BdRPlusWithCoefficients p A) * pD p A (T0 p A).1 = xiD p A := by
-    simpa [xiD, coeffAinfToBdRPlus] using congrArg (fun y : M0 p A => pD p A y.1) T0_spec
-  simp [← this, mul_pow, mul_assoc]
 theorem ex_iota (hA : Coef p A) : ∃ ι, IsIota p A ι := by
   have := bdRPlus_isAdicComplete_span_xi (p := p) (A := A)
   obtain ⟨G, hG⟩ := ext_ring (m0 p A) (TM p A) ((pD p A).comp (M0 p A).val.toRingHom) (xiD p A)

@@ -17,7 +17,6 @@ open M
 theorem baseChange : BaseChange := fun K K' _ _ _ _ _ a =>
   ⟨e1 automorphicTransferInputs_holds I (modelsInAlgClosure_of_towers twF) (plD I) (aIt ac infinitesimalCharArtin_holds twF) (wXa I) bct K K' a, fun g p =>
     ⟨e2 automorphicTransferInputs_holds I (modelsInAlgClosure_of_towers twF) (plD I) ac K K' a g p, fib automorphicTransferInputs_holds I (modelsInAlgClosure_of_towers twF) (plD I) ac K K' a g p⟩⟩
-theorem solubleArtinTransfer_theorems_hold : SolubleArtinTransfer.SolubleArtinFiniteHeight ∧ SolubleArtinTransfer.ArtinSolubleConjugationClosure ∧ SolubleArtinTransfer.TensorProductFiniteHeight ∧ SolubleArtinTransfer.CyclicBaseChangeAndInduction := solubleArtinTransfer_of_baseChange_towers_radical baseChange towers radical'
 end SolubleTowers
 end
 section
@@ -59,7 +58,6 @@ end SolubleTransferFields
 open SolubleTransferFields
 theorem acAny (o : ArthurClozelTotallyComplex fun _ => True) : ArthurClozel₂ fun _ => True := aC upAny o SolubleTowers.M.qe SolubleTowers.cmp SolubleTowers.twF
 theorem acC (o : ArthurClozelTotallyComplex TCx) : ArthurClozel₂ TCx := aC upC o SolubleTowers.M.qe SolubleTowers.cmp SolubleTowers.twF
-theorem endAny (o : ArthurClozelTotallyComplex fun _ => True) : CyclicBaseChange.BaseChangeAny := fun K K' _ _ _ _ _ => cyclicBaseChangeConclusions_of_admissible upAny o K K' fun _ _ _ => trivial
 theorem baseChangeTotallyComplex_of_arthurClozel (o : ArthurClozelTotallyComplex TCx) : CyclicBaseChange.CyclicBaseChangeTotallyComplex := fun K K' _ _ tK _ _ _ => cyclicBaseChangeConclusions_of_admissible upC o K K' fun k _ s φ r =>
   InfinitePlace.isComplex_mk_iff.1 (tK.isComplex (InfinitePlace.mk (φ.comp s.symm.toRingHom))) (r.comp _)
 end CyclicBaseChange.C
@@ -93,7 +91,5 @@ theorem arthur_clozel_induction_baseChange (𝒜 : CharactersWithLocalConditions
 theorem converseCyclicSteps_totallyComplex (z : TZc) : ArthurClozelTotallyComplex TCx := arthur_clozel_induction_baseChange _ z fun k _ h => z k ⟨fun w => by
   rw [← InfinitePlace.not_isReal_iff_isComplex, InfinitePlace.isReal_iff]; exact h _⟩
 theorem baseChangeC_of (z : TZc) : CyclicBaseChange.CyclicBaseChangeTotallyComplex := baseChangeTotallyComplex_of_arthurClozel (converseCyclicSteps_totallyComplex z)
-theorem baseChangeAny_of (z : ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], CriticalStripHolomorphy k) : CyclicBaseChange.BaseChangeAny :=
-  endAny (arthur_clozel_induction_baseChange _ (fun k _ _ => z k) fun k _ _ => z k)
 end CyclicBaseChange.C
 end

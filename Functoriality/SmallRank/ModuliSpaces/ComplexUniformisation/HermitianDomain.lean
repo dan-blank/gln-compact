@@ -20,22 +20,11 @@ def HermitianDomainQuotientInputs : Prop := ∀ (F : Type) [Field F] [NumberFiel
     (∀ (γ : GUq F) (ζ : HermitianSymmetricDomain F), (γ • ζ).1 = moebiusAction γ.1.val ζ.1) ∧
     (∀ (γ : GUq F) (x : GUa F), ∃ h : rationalToAdelicGL₆ γ.1 * x.1 ∈ GUa F, γ • (x : GUa F ⧸ Kof c i) = ((⟨_, h⟩ : GUa F) : GUa F ⧸ Kof c i)) ∧
     ∀ ζ (x : GUa F), PtOf c i S (UniformisedCompactification.standardFrame₂ ζ.1) x (u ζ x).1
-def HkU : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitarySimilitudeSetting F) (i i' : MiddleDegreeVanishing.SG.Lev c.D)
-  (S : MiddleDegreeVanishing.SG.Sh i c.sC) (S' : MiddleDegreeVanishing.SG.Sh i' c.sC) (δ : c.D.G) (a : S'.X ⟶ S.X),
-  (∀ (p p' : MiddleDegreeVanishing.SG.InfiniteLevelPoint₃ c.D c.sC) (o : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i' ℂ) (o' : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i ℂ) (y : Sp ℂ ⟶ S'.X), MiddleDegreeVanishing.SG.Rel δ p p' →
-    MiddleDegreeVanishing.SG.IsImageAtLevel₃ i' p o → MiddleDegreeVanishing.SG.IsImageAtLevel₃ i p' o' → y ≫ S'.c = S'.pt (RingHom.id ℂ) o → y ≫ a ≫ S.c = S.pt (RingHom.id ℂ) o') →
-  MiddleDegreeVanishing.SG.Entry → ∀ Z (x : GUa F) y, UniformisedCompactification.IsNeg Z → PtOf c i' S' Z x y → PtOf c i S Z (x * c.eG δ) (y ≫ a)
 def SmU : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitarySimilitudeSetting F) (i : MiddleDegreeVanishing.SG.Lev c.D)
   (S : MiddleDegreeVanishing.SG.Sh i c.sC), UnitaryLift.Unr F → SmoothOfRelativeDimension (4 * Fintype.card (InfinitePlace F)) S.f
 def IsUniformisedPointOver (c : UnitarySimilitudeSetting F) {i : MiddleDegreeVanishing.SG.Lev c.D} {R : Type} [CommRing R] {s₀ : 𝓞 c.k →+* R} (S : MiddleDegreeVanishing.SG.Sh i s₀)
     (ψ : R →+* ℂ) (Z : UniformisedCompactification.Frame₃ F) (x : GUa F) (y : Sp ℂ ⟶ S.X) : Prop := y ≫ S.f = specMapOfRingHom₂ ψ ∧
   ∃ (p : MiddleDegreeVanishing.SG.InfiniteLevelPoint₃ c.D c.sC) (o : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i ℂ), MiddleDegreeVanishing.SG.IsImageAtLevel₃ i p o ∧ IsUniformisedBy₄ c p Z x ∧ y ≫ S.c = S.pt ψ o
-def AutomorphyFactorUniformisation : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitarySimilitudeSetting F) (i : MiddleDegreeVanishing.SG.Lev c.D) (R : Type)
-  [CommRing R] [IsDedekindDomain R] (s₀ : 𝓞 c.k →+* R) (ψ : R →+* ℂ) (S : MiddleDegreeVanishing.SG.Sh i s₀) (ω : UnitaryShimuraModels.Coc S.X)
-  (_ : MiddleDegreeVanishing.SG.HodgeBundleLieFrames₂ S ω) (XC : EtaleCohomologyTheory.SmallScheme₂) (fC : XC ⟶ Sp ℂ) (b : XC ⟶ S.X), UnitaryLift.Unr F → Function.Injective s₀ →
-  Function.Injective ψ → ψ.comp s₀ = c.sC → i.Ok s₀ → 10 ≤ i.n → i.r = 0 → IsPullback b fC S.f (specMapOfRingHom₂ ψ) →
-  ∃ (u : UniformisedCompactification.Unif F fC ω b) (xj : u.J → GUa F), (∀ j Z, UniformisedCompactification.IsNeg Z → IsUniformisedPointOver c S ψ Z (xj j) (u.π j Z ≫ b)) ∧
-    ∀ j (γ : GL (UnitaryLift.EvenUnitaryIndex 2) F), γ ∈ u.Γ j ↔ γ ∈ GUq F ∧ ∃ k ∈ Kof c i, rationalToAdelicGL₆ γ * (xj j).1 = (xj j).1 * k.1
 def IsReps (c : UnitarySimilitudeSetting F) (i : MiddleDegreeVanishing.SG.Lev c.D) {J : Type} (x : J → GUa F) : Prop :=
   (∀ g : GUa F, ∃ j, ∃ γ ∈ GUq F, ∃ k ∈ Kof c i, g.1 = rationalToAdelicGL₆ γ * (x j).1 * k.1) ∧
   ∀ j j', ∀ γ ∈ GUq F, ∀ k ∈ Kof c i, (x j).1 = rationalToAdelicGL₆ γ * (x j').1 * k.1 → j = j'
@@ -425,9 +414,6 @@ def sP : Matrix (UnitaryLift.EvenUnitaryIndex 2) (UnitaryLift.EvenUnitaryIndex 2
 theorem cayleyMatrix_conjTranspose₂ : c0ᴴ = blk 1 1 (-1) 1 := by rw [c0, blockMatrix_conjTranspose₂]; simp
 theorem two_blk : (2 : ℂ) • blk 1 0 0 1 = blk ((2 : ℂ) • 1) 0 0 ((2 : ℂ) • 1) := by
   rw [fromBlocks_smul]; simp
-theorem cayleyMatrix_conjTranspose_mul_self₂ : c0ᴴ * c0 = (2 : ℂ) • 1 := by
-  rw [cayleyMatrix_conjTranspose₂, c0, blk_mul, ← blk_one, two_blk]
-  congr 1 <;> simp [two_smul]
 theorem cayleyMatrix_mul_conjTranspose₂ : c0 * c0ᴴ = (2 : ℂ) • 1 := by
   rw [cayleyMatrix_conjTranspose₂, c0, blk_mul, ← blk_one, two_blk]
   congr 1 <;> simp [two_smul]
@@ -908,7 +894,6 @@ variable {F : Type} [Field F] [NumberField F] [IsCMField F] (c : UnitarySimilitu
 def rationalPointsInAdelicGL : Subgroup (GL (UnitaryLift.EvenUnitaryIndex 2) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) :=
   (GUq F).map (Matrix.GeneralLinearGroup.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F)))
 def levelToAdelicMatrix : i.K →* GL (UnitaryLift.EvenUnitaryIndex 2) (AutomorphicRepresentationsGL.FiniteAdeles₄ F) := (GUa F).subtype.comp (c.eG.toMonoidHom.comp i.K.subtype)
-theorem eKh_apply (k : i.K) : levelToAdelicMatrix c i k = (c.eG k.1).1 := rfl
 theorem eKh_mem (k : i.K) : ∃ k' ∈ Kof c i, k'.1 = levelToAdelicMatrix c i k := ⟨c.eG k.1, ⟨k.1, k.2, rfl⟩, rfl⟩
 def conjugateLevelHom (x : GUa F) : i.K →* GL (UnitaryLift.EvenUnitaryIndex 2) (AutomorphicRepresentationsGL.FiniteAdeles₄ F) := (MulAut.conj x.1).toMonoidHom.comp (levelToAdelicMatrix c i)
 theorem conjugateLevelHom_apply (x : GUa F) (k : i.K) : conjugateLevelHom c i x k = x.1 * levelToAdelicMatrix c i k * x.1⁻¹ := rfl

@@ -480,9 +480,6 @@ def dualFibreProductSection (r : B →ₐ[OE E] K) : B →ₐ[OE E] DD r :=
   ((AlgHom.id (OE E) B).prod ((TrivSqZeroExt.inlAlgHom (OE E) K K).comp r)).codRestrict (DD r)
     (fun b => by simp [mem_dualFibreProduct])
 
-theorem dualFibreProductSection_fst (r : B →ₐ[OE E] K) (b : B) : (dualFibreProductSection r b).1.1 = b := rfl
-theorem dualFibreProductSection_snd (r : B →ₐ[OE E] K) (b : B) : (dualFibreProductSection r b).1.2 = TrivSqZeroExt.inl (r b) := rfl
-
 def dualFibreProductPeriods (r : B →ₐ[OE E] K) (ε : ZMod f → AinfWithCoefficients p B) (a : ZMod f) : AinfWithCoefficients p (DD r) :=
   (mx ((dualFibreProductSection r).restrictScalars ℤ_[p])).R (ε a)
 

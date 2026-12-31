@@ -929,13 +929,6 @@ theorem UU_eq_inv_smul_sum_reps (ha : Antitone a) (h : Reps a R) (y : Symplectic
     (SimpleTraceFormula.Iw.IwahoriHeckeOperator₃ hs a y : ρ.Y) = (qr v a ^ 2)⁻¹ • ∑ r ∈ R, ρ.π (r * tG v a) y.1 := by
   have hy : ∀ k ∈ IwahoriSubgroupGL₂ v n, ρ.π k y.1 = y.1 := y.2
   rw [← iwahoriHecke_eq_sum_reps ha h ρ hy, hecke_tG_eq_smul_UU hs ha h, smul_smul, inv_mul_cancel₀ (pow_ne_zero _ (qr_ne a)), one_smul]
-theorem eq_of_tmu_eq_mul_mul_of_antitone {a' : Fin n → ℤ} (ha : Antitone a) {i j} (hi : i ∈ IwahoriSubgroupGL₂ v n) (hj : j ∈ IwahoriSubgroupGL₂ v n)
-    (e : tμ n v a' = i * tμ n v a * j) : a' = a := by
-  obtain ⟨u, u1, u2, l, l1, l2, rfl⟩ := fact hi
-  have tt : tμ n v a = tG v a := Units.ext rfl
-  have k : (tG v a)⁻¹ * l * tG v a * j ∈ IntegralGLSubgroup v (Fin n) := I_le (mul_mem (low ha l1 l2) hj)
-  refine iwasawa_unique (u := 1) (u' := u) (k := 1) (k' := (tG v a)⁻¹ * l * tG v a * j) (fun i j h => by simp) (mem_N.1 u1) (one_mem _) k ?_
-  rw [one_mul, mul_one, e, tt]; group
 end UnitaryBaseChange.IwahoriSphericalGeneralLinear
 end
 end
@@ -1798,7 +1791,6 @@ end
 section
 namespace UnitaryBaseChange
 theorem iwahoriSpherical_generalLinear : KHs := SphericalGeneralLinearTransfer.iwahoriSpherical_of_core PartialSumConvexity.core IwahoriSphericalGeneralLinear.gl2
-theorem stringCondition_of_inertHeckeMultiplicativity : InertHeckeMultiplicativity → KHs := fun _ => iwahoriSpherical_generalLinear
 theorem unl : GenericUnramifiedUnlinked := SphericalGeneralLinearTransfer.unl
 end UnitaryBaseChange
 end

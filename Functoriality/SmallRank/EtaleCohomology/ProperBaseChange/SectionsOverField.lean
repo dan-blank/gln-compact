@@ -51,9 +51,6 @@ theorem zero_act_c3 (c : EtaleHypercohomology L n) {k : ℤ} (h : m + n = k) : (
   rw [add_zero] at this
   exact left_eq_add.mp this
 
-theorem act_add_c3 (φ : DerivedArrowOver f m K L) (c c' : EtaleHypercohomology L n) {k : ℤ} (h : m + n = k) :
-    φ.act (c + c') k = φ.act c k + φ.act c' k := map_add (φ.actLinearMap n k h) c c'
-
 theorem act_sum_c3 {ι : Type*} (s : Finset ι) (φ : DerivedArrowOver f m K L) (c : ι → EtaleHypercohomology L n) {k : ℤ} (h : m + n = k) :
     φ.act (∑ i ∈ s, c i) k = ∑ i ∈ s, φ.act (c i) k := map_sum (φ.actLinearMap n k h) c s
 

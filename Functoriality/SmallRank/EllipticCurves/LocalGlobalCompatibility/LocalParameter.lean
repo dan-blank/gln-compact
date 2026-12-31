@@ -172,52 +172,6 @@ end ModularityOverCMFields.Z
 end
 end
 section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-noncomputable section
-namespace ModularityOverCMFields.TraceInvarianceTemperedness
-open WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
-
-theorem fricke (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) (hB : B.det = 1) :
-    (A * B * A.adjugate * B.adjugate).trace =
-      A.trace ^ 2 + B.trace ^ 2 + (A * B).trace ^ 2 - A.trace * B.trace * (A * B).trace - 2 := by
-  rw [Matrix.det_fin_two] at hA hB
-  simp only [Matrix.trace_fin_two, Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
-  linear_combination ((A 0 0 + A 1 1) ^ 2 - 2) * hB +
-    ((B 0 0 + B 1 1) ^ 2 - 2 * (B 0 0 * B 1 1 - B 0 1 * B 1 0)) * hA
-
-theorem inv_adj {H : Subgroup G} (ρ : H →* Mat 2 ℂ) (d : ∀ w, (ρ w).det = 1) (g : H) :
-    ρ g⁻¹ = (ρ g).adjugate := by
-  have e : ρ g * ρ g⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
-  have := congrArg ((ρ g).adjugate * ·) e
-  simp only [← mul_assoc, Matrix.adjugate_mul, d g, one_smul, one_mul, mul_one] at this
-  exact this
-
-theorem tr_inv {H I : Subgroup G} (ρ : H →* Mat 2 ℂ) (d : ∀ w, (ρ w).det = 1) (hI : I ≤ H)
-    (nI : ∀ w ∈ H, ∀ τ ∈ I, w * τ * w⁻¹ ∈ I) (t2 : ∀ τ ∈ I, ch ρ τ = 2) {w τ : G} (hw : w ∈ H) (hτ : τ ∈ I) :
-    ch ρ (τ * w) = ch ρ w := by
-  have hτ' := hI hτ
-  have key : ∀ g (hg : g ∈ H), ch ρ g = (ρ ⟨g, hg⟩).trace := fun g hg => by
-    simp only [ch, subgroupExtendByZero_of_mem₂ _ hg] <;> rfl
-  have c : τ * w * τ⁻¹ * w⁻¹ ∈ I := by
-    have := mul_mem hτ (nI w hw _ (inv_mem hτ))
-    simpa [mul_assoc] using this
-  have e := t2 _ c
-  have t := t2 τ hτ
-  have m : (⟨τ * w * τ⁻¹ * w⁻¹, hI c⟩ : H) = ⟨τ, hτ'⟩ * ⟨w, hw⟩ * (⟨τ, hτ'⟩ : H)⁻¹ * (⟨w, hw⟩ : H)⁻¹ := rfl
-  rw [key _ (hI c), m] at e
-  rw [key _ hτ'] at t
-  rw [key _ (mul_mem hτ' hw), key _ hw]
-  change (ρ (⟨τ, hτ'⟩ * ⟨w, hw⟩)).trace = (ρ ⟨w, hw⟩).trace
-  rw [map_mul, map_mul, map_mul, inv_adj ρ d, inv_adj ρ d, fricke _ _ (d _) (d _), t, ← map_mul] at e
-  have : ((ρ (⟨τ, hτ'⟩ * ⟨w, hw⟩)).trace - (ρ ⟨w, hw⟩).trace) ^ 2 = 0 := by linear_combination e
-  exact sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 this)
-
-end ModularityOverCMFields.TraceInvarianceTemperedness
-end
-end
-section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 noncomputable section

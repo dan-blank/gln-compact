@@ -25,8 +25,6 @@ instance : IsTopologicalGroup (UnitaryLift.UG S) := inferInstance
 instance : SecondCountableTopology (UnitaryLift.UG S) := inferInstance
 instance : T2Space (UnitaryLift.UG S) := inferInstance
 instance : BorelSpace (UnitaryLift.UG S) := inferInstance
-theorem mem_radU_iff_rad {wt : ι → ℤ} {g : UnitaryLift.UG S} : g ∈ unitaryUnipotentRadical S wt ↔ Rad wt (UnitaryLift.mat g) :=
-  Subgroup.mem_subgroupOf.trans mem_unipotentRadicalGL
 theorem isClosed_radU (wt : ι → ℤ) : IsClosed (unitaryUnipotentRadical S wt : Set (UnitaryLift.UG S)) :=
   (isClosed_unipotentRadicalGL wt).preimage continuous_subtype_val
 instance (wt : ι → ℤ) : LocallyCompactSpace (unitaryUnipotentRadical S wt) := locallyCompactSpace_closed_subgroup (isClosed_radU wt)
@@ -88,15 +86,11 @@ def archimedeanComponentsHom : (AutomorphicRepresentationsGL.CP E → UnitaryLif
     refine mat_ext (fun w => ?_) fun v => ?_
     · rw [Matrix.map_mul, Matrix.map_mul, conjTranspose_map _ (eC_map_star w), jMi_map_eC, oddFormMatrix_map]; exact (x w).2
     · rw [Matrix.map_mul, Matrix.map_mul, conjTranspose_map _ (adeleProjection_star v), jMi_map_prA_eq_one, oddFormMatrix_map]; simp
-theorem mat_archimedeanEmbedding (x : AutomorphicRepresentationsGL.CP E → UnitaryLift.RealOddUnitary n) : UnitaryLift.mat (archimedeanComponentsHom x) = jMi fun w => (x w).1.val := rfl
 theorem complexComponent_archimedeanEmbedding (x : AutomorphicRepresentationsGL.CP E → UnitaryLift.RealOddUnitary n) (w) : archimedeanProjection w (archimedeanComponentsHom x) = x w := Subtype.ext (Units.ext (jMi_map_eC _ w))
 theorem finiteComponent_archimedeanEmbedding (x : AutomorphicRepresentationsGL.CP E → UnitaryLift.RealOddUnitary n) (v : V E) : pV v (archimedeanComponentsHom x) = 1 := Subtype.ext (Units.ext (jMi_map_prA_eq_one _ v))
 theorem continuous_eC (w : AutomorphicRepresentationsGL.CP E) : Continuous (eC (K := E) w) := (continuous_apply w).comp (continuous_snd.comp continuous_fst)
-theorem continuous_prA (v : V E) : Continuous (prA v) := continuous_pi fun w => (AutomorphicRepresentationsGL.Loc.ev_cont w.1).comp continuous_snd
 theorem continuous_complexComponent₂ (w : AutomorphicRepresentationsGL.CP E) : Continuous (archimedeanProjection (E := E) (n := n) w) :=
   continuous_induced_rng.2 ((SymplecticTransfer.glMap_cont (continuous_eC w)).comp continuous_subtype_val)
-theorem continuous_finiteComponent₂ (v : V E) : Continuous (pV (E := E) (n := n) v) :=
-  continuous_induced_rng.2 ((SymplecticTransfer.glMap_cont (continuous_prA v)).comp continuous_subtype_val)
 theorem continuous_archimedeanEmbedding₅ : Continuous (archimedeanComponentsHom (E := E) (n := n)) := by
   refine continuous_unitary_of_continuous_mat SG_mul_self_eq_one ?_
   show Continuous fun x : AutomorphicRepresentationsGL.CP E → UnitaryLift.RealOddUnitary n => jMi fun w => (x w).1.val
@@ -235,9 +229,6 @@ theorem one_ap {ι A B : Type} [DecidableEq ι] [CommRing A] [CommRing B] (f : A
     f ((1 : Matrix ι ι A) a b) = (1 : Matrix ι ι B) a b := by
   rw [one_apply, one_apply]; split_ifs <;> simp
 theorem localAddChar_zero {v : V E} (χ : Psi v) : semilocalAddChar₂ χ 0 = 1 := by simp [semilocalAddChar₂]
-theorem re_one (w : AutomorphicRepresentationsGL.CP E) : ψ.re w (1 : UnitaryLift.RealOddUnitary n) = 1 := by
-  have : UnitaryLift.whittakerArgument (A := ℂ) (1 : UnitaryLift.RealOddUnitary n) = 0 := superdiagSum_one₃
-  simp only [UnramifiedTraceCharacter.re, this, Pi.single_zero, Prod.mk_zero_zero, AddChar.map_zero_eq_one]
 instance : Countable (GG n E) := by
   have : Countable (GL (OddUnitaryIndex n) E) := AutomorphicRepresentationsGL.glCount
   infer_instance
@@ -267,12 +258,6 @@ theorem W_int (hc : Continuous φ) (g : UnitaryLift.AdelicOddUnitary E n) :
   have := m.q.1
   exact (ContinuousOn.integrableOn_compact hK ((hc.comp (continuous_subtype_val.mul
     continuous_const)).mul (chi_cont.comp continuous_subtype_val)).continuousOn).mono_set hE
-theorem W_add (hc : Continuous φ) (hc' : Continuous φ') (g : UnitaryLift.AdelicOddUnitary E n) :
-    UnitaryLift.Wφ ψ m (φ + φ') g = UnitaryLift.Wφ ψ m φ g + UnitaryLift.Wφ ψ m φ' g := by
-  simp only [UnitaryLift.Wφ, Pi.add_apply, add_mul]
-  exact integral_add (W_int hc g) (W_int hc' g)
-theorem W_smul (c : ℂ) (g : UnitaryLift.AdelicOddUnitary E n) : UnitaryLift.Wφ ψ m (c • φ) g = c * UnitaryLift.Wφ ψ m φ g := by
-  simp only [UnitaryLift.Wφ, Pi.smul_apply, smul_eq_mul, mul_assoc, integral_const_mul]
 theorem W_le {g : UnitaryLift.AdelicOddUnitary E n} {C : ℝ} (h : ∀ x, ‖φ x‖ ≤ C) : ‖UnitaryLift.Wφ ψ m φ g‖ ≤ C := by
   have := F_fin (m := m)
   refine (norm_integral_le_of_norm_le_const (C := C) ?_).trans (by simp [Measure.real, m.q.2.2.1])

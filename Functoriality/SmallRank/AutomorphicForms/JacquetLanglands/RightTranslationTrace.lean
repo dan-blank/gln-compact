@@ -233,7 +233,6 @@ theorem holomorphicForm_mul_right_of_mem_level {φ : AdelicGL2₂ F → ℂ} (h 
 end trf
 section ten
 variable {F : Type} [Field F] [NumberField F] {v : Pl F}
-theorem component_localInclusion_self (v : Pl F) (x : GLv (Fin 2) v) : cp v (localToFiniteAdelicGL2 v x) = x := AutomorphicRepresentationsGL.Loc.cp_jF_snd v x
 theorem component_localInclusion_of_ne₂ {u v : Pl F} (h : u ≠ v) (x : GLv (Fin 2) v) : cp u (localToFiniteAdelicGL2 v x) = 1 := AutomorphicRepresentationsGL.Loc.localComponent_finiteEmbedding_of_ne₂ h x
 theorem component_awayFrom_of_ne {u v : Pl F} (h : u ≠ v) (g : FiniteAdelicGL2 F) : cp u (off v g) = cp u g := by
   simp [off, component_localInclusion_of_ne₂ h]
@@ -1163,7 +1162,6 @@ section chain
 variable (hS : RealGL2BasicProperties) (hC : ChainRelation) (hC2 : ChainRelationConvolution) {μ : Measure RealGL2} (hμ : μ.IsHaarMeasure)
   {ε : Bool → RealGL2 → ℂ} (hε : SmP ε)
 include hS hC hC2 hμ hε
-theorem E_cc : IsContinuousCompactSupport₈ (dL 1 (ε false)) := (hC ε hε).1.cc
 theorem RR_dL_of_smP {t : Bool → RealGL2 → ℂ} (ht : SmP t) : RR μ (dL 1 (ε false)) t :=
   ⟨pair_cc hS (isPair_of_smoothPair hS ht) true, pair_cc hS (isPair_of_smoothPair hS ht) false, (hC2 μ hμ ε t hε ht).1⟩
 theorem LL_adj_dL_of_smP {t : Bool → RealGL2 → ℂ} (ht : SmP t) : LL μ (adj (dL 1 (ε false))) t := by
@@ -1322,8 +1320,6 @@ theorem Rε (w : RP F) : RR (m.mw w) (dL 1 (ε w false)) (ε w) := RR_dL_of_smP 
 theorem Lε (w : RP F) : LL (m.mw w) (adj (dL 1 (ε w false))) (ε w) := LL_adj_dL_of_smP hS hC hC2 (m.hw w).1 (hε w).1 (hε w).1
 theorem Rsq (w : RP F) : RR (m.mw w) (dL 1 (ε w false)) (sq (m.mw w) (ε w)) :=
   RR_sq_of_RR (Ecc hC hε w) (Rε hS hC hC2 hε w)
-theorem Lsq (w : RP F) : LL (m.mw w) (adj (dL 1 (ε w false))) (sq (m.mw w) (ε w)) :=
-  convolution_relation_square (compactSupport_adjoint_left_derivative hC hε w) (Lε hS hC hC2 hε w)
 include ht
 theorem Rsn (j : J) (w : RP F) : RR (m.mw w) (dL 1 (ε w false)) (snd (m.mw w) (ε w) (t j w)) :=
   RR_snd_of_RR (Ecc hC hε w) (Rε hS hC hC2 hε w) (RR_dL_of_smP hS hC hC2 (m.hw w).1 (hε w).1 ((ht j).1 w))

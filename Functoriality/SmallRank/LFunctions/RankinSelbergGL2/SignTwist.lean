@@ -101,13 +101,10 @@ def jJ (w : RP K) : GL (Fin n) ℝ →* ArchimedeanGL₃ K n :=
   (MonoidHom.inl (RP K → GL (Fin n) ℝ) (CP K → GL (Fin n) ℂ)).comp (MonoidHom.mulSingle (fun _ => GL (Fin n) ℝ) w)
 theorem realPlaceEmbedding_eq (w : RP K) (a : GL (Fin n) ℝ) : (jR w a : G K n) = (jJ w a, 1) := rfl
 theorem continuous_jJ (w : RP K) : Continuous (jJ (K := K) (n := n) w) := continuous_fst.comp (continuous_realPlaceEmbedding₂ w)
-theorem continuous_jR (w : RP K) : Continuous (jR (ι := Fin n) (K := K) w) := continuous_realPlaceEmbedding₂ w
 theorem globalSignDetCharacter_realPlaceEmbedding (e : ℕ) (w : RP K) (a : GL (Fin 2) ℝ) : xiG e (jR w a : G K 2) = xiM e a := by
   rw [globalSignDetCharacter_apply, Finset.prod_eq_single w (fun v _ h => ?_) (by simp)]
   · simp [realPlaceEmbedding_eq, jJ]
   · simp [realPlaceEmbedding_eq, jJ, h]
-theorem globalSignDetCharacter_complexPlaceEmbedding (e : ℕ) (w : CP K) (a : GL (Fin 2) ℂ) : xiG e (jC w a : G K 2) = 1 := by
-  rw [globalSignDetCharacter_apply]; exact Finset.prod_eq_one fun v _ => by simp [RankinSelbergTheory.RankinSelbergArchimedeanGL2.complexPlaceInclusion_eq_arch, RankinSelbergTheory.RankinSelbergArchimedeanGL2.complexPlaceEmbedding₂]
 theorem comm_of {w : RP K} {c : G K n} (hc : c.1.1 w = 1) (a : GL (Fin n) ℝ) : c * jR w a = jR w a * c :=
   Prod.ext ((RankinSelbergTheory.WhittakerModels.plR w).cm a c.1 hc).symm (by simp [realPlaceEmbedding_eq])
 theorem exists_eq_commuting_mul_realPlaceEmbedding (w : RP K) (g : G K n) : ∃ c g₀, g = c * jR w g₀ ∧ ∀ a, c * jR w a = jR w a * c :=

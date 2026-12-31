@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part02
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part07
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part10
@@ -248,14 +247,6 @@ theorem _root_.FurtherClosedImplications.LF.X.lifting_any_weight : LiftW := anyW
 include hGA1 hCRe in
 theorem _root_.FurtherClosedImplications.LF.X.lifting_monodromy : LiftM := liftM_of ((FurtherClosedImplications.LF.E.w2 hGA1) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) ((FurtherClosedImplications.LF.X.raiseS hGA1 hCRe) s) ((FurtherClosedImplications.LF.X.harris_step_unipotent_type hGA1 hCRe) s) ((FurtherClosedImplications.LF.X.crystallineWeightBounds_holds₂ hGA1 hCRe) s) ((FurtherClosedImplications.LF.E.tower_descent hGA1) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) (FurtherClosedImplications.LF.potentiallyIwahoriLevel_holds₂ hGA1) bf DworkFamily.T.grothendieckQuasiUnipotence_holds
   DworkFamily.T.ju _root_.TameTaylorWilesSystems.tameGal E.at' wtEx lifting_auxiliary_third_holds lifting_auxiliary_first_holds lifting_first_hypotheses_hold.kill fieldConstructions_unconditional PolarisedDeformation.H.imUp
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.LF.X.lifting_any_weight_cm_field : LiftWF := liftWF_of ((FurtherClosedImplications.LF.X.lifting_any_weight hGA1 hCRe) s) (FurtherClosedImplications.LF.E.upFS hGA1) ((ModusPonensForm.LL.LocalLanglandsConsequences.op hGA1)).op4.op1.dn ((FurtherClosedImplications.LF.X.galX hGA1 hCRe) s) E.at' SP_unitaryIsobaricStrongMultiplicityOne
-  weakLiftFormalProperties_holds ((ModusPonensForm.LL.LocalLanglandsConsequences.op hGA1)).bcW global_property_holds exponent_finite_place_holds BaseChangeAndInduction.Main.archimedeanBaseChange_holds AutomorphicTensorProduct.places AutomorphicTensorProduct.splitF
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.LF.X.lifting_monodromy_cm_field : LiftMF := liftMF_of ((FurtherClosedImplications.LF.X.lifting_monodromy hGA1 hCRe) s) (FurtherClosedImplications.LF.E.upFS hGA1) ((ModusPonensForm.LL.LocalLanglandsConsequences.op hGA1)).op4.op1.dn ((FurtherClosedImplications.LF.X.galX hGA1 hCRe) s) E.at' SP_unitaryIsobaricStrongMultiplicityOne
-  weakLiftFormalProperties_holds ((ModusPonensForm.LL.LocalLanglandsConsequences.op hGA1)).bcW global_property_holds exponent_finite_place_holds BaseChangeAndInduction.Main.archimedeanBaseChange_holds AutomorphicTensorProduct.places AutomorphicTensorProduct.splitF
-include hGA1 in
-theorem _root_.FurtherClosedImplications.LF.X.any_weight_main_theorem_of_spectral : SemisimpleAttachedRepresentations := thmB'_of (FurtherClosedImplications.FurtherAutomorphicImplications.automorphic_half_thmB0 hGA1) ((FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galoisTotallyRealSelfDual_holds₂ hGA1) s)
 end AutomorphyLifting.X
 end
 section
@@ -267,14 +258,5 @@ theorem _root_.FurtherClosedImplications.ModularityImplications.H.residualPotAut
   residualPotAutomorphyPrimeField_of_baseChange BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂ BaseChangeAndInduction.Main.glob MoretBaillyTheory.twistedModularCurvePoint_holds (FurtherClosedImplications.ModularityImplications.modFld hGA1 hCoh hSBg) G.lgK G.intersectionSolubleTotallyReal_holds cmCurveTorsionFieldSoluble_holds chebotarevDegreeOne_holds (ClosedImplications.FirstModularityImplications.bcX hGA1) (cuspCMOf chebotarevDegreeOne_holds)
 variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
 include s
-include hGA1 hCoh hSBg hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.serreAny : SerreAny := (FurtherClosedImplications.ModularityImplications.H.serre_of hGA1 hCoh hSBg hCRe) s hsb dimP crDet ptI ptR
-include hGA1 hCoh hSBg hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.fontaineMazur_statement_holds₂ : FontaineMazurWeightTwo := fontaineMazurAnyRamificationImplication_holds ((FurtherClosedImplications.LF.X.lifting_monodromy_cm_field hGA1 hCRe) s) G.lgK ((FurtherClosedImplications.ModularityImplications.G.egU hGA1 hCRe) s) ((FurtherClosedImplications.ModularityImplications.G.solU hGA1 hCoh hCRe) s) (FurtherClosedImplications.ModularityImplications.H.residualPotAutomorphyPrimeField_holds hGA1 hCoh hSBg)
-include hGA1 hCoh hSBg hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.liftG3 : LiftG3 := potCrystallineLiftOfLocalPoints_holds SerreNebentypus.kw localComponentAtL_holds localComponentAwayFromL_holds (SerreNebentypus.locBOf KhareWintenbergerLifts.locB) SerreNebentypus.nebentypusInertiaDichotomy_holds ((FurtherClosedImplications.ModularityImplications.H.finC hGA1 hCRe) s hsb) G.lgK
-  ((FurtherClosedImplications.ModularityImplications.G.residualPotentialAutomorphy_primeField hGA1 hCoh hSBg) G.lgK G.intersectionSolubleTotallyReal_holds) ptI ptR ptV
-include hGA1 hCoh hSBg hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.serreAll : SerreAll := serreAllOf ((FurtherClosedImplications.ModularityImplications.H.liftG3 hGA1 hCoh hSBg hCRe) s) ((FurtherClosedImplications.ModularityImplications.H.fontaineMazur_statement_holds₂ hGA1 hCoh hSBg hCRe) s) twU psiEx (FurtherClosedImplications.ModularityImplications.DescentAndLifting.formT hGA1) weightTwoIffInfinitesimalCharacter_holds mdlEx
 end TotallyRealModularity.H
 end

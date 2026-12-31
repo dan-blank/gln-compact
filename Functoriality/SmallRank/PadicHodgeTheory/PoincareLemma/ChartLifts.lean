@@ -326,8 +326,6 @@ theorem dpAll : T.DpAll p := fun W _ B =>
     add := ThickeningDividedPowers.add B
     mul := fun x hx a n => ThickeningDividedPowers.dp_eq B (by
       rw [mul_pow, ← ThickeningDividedPowers.spec B x hx n]; ring) }
-namespace ThickeningDividedPowers
-end ThickeningDividedPowers
 end
 end PerfectRingCohomology.CrystallinePoincareLemma
 end
@@ -1121,17 +1119,6 @@ theorem bas_aut (s : Fin d → B.B) (hs : ∀ j, s j ∈ B.J) (n : ℕ) :
     simp only [hw]
   rw [e]
   exact hb.comp (bijective_sum_dividedPowerMonomial n)
-variable (d B) in
-def thickeningQuotientCoordinates (n : ℕ) : ((Fin d → ℕ) →₀ B.Q n) ≃+ (DividedPowerThickening d B).Q n :=
-  AddEquiv.ofBijective (Finsupp.liftAddHom fun v =>
-    (AddMonoidHom.mulRight ((DividedPowerThickening d B).pr n (wU (wK B) v))).comp ((toDividedPowerThickening d B).Q n).toAddMonoidHom) (bijective_sum_dividedPowerMonomial n)
-theorem thickeningQuotientCoordinates_apply (n : ℕ) (a : (Fin d → ℕ) →₀ B.Q n) : thickeningQuotientCoordinates d B n a =
-    a.sum fun v x => (toDividedPowerThickening d B).Q n x * (DividedPowerThickening d B).pr n (wU (wK B) v) := rfl
-theorem thickeningQuotientCoordinates_single (n : ℕ) (v : Fin d → ℕ) (x : B.Q n) : thickeningQuotientCoordinates d B n (Finsupp.single v x) =
-    (toDividedPowerThickening d B).Q n x * (DividedPowerThickening d B).pr n (wU (wK B) v) := by
-  rw [thickeningQuotientCoordinates_apply, Finsupp.sum_single_index]
-  rw [map_zero]
-  exact zero_mul _
 end
 end PerfectRingCohomology.CrystallinePoincareLemma.DividedPowerCoproduct
 end

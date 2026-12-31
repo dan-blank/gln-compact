@@ -621,8 +621,6 @@ theorem dRight_transl (Z : S.g) (γ : G × Gf) (c : Frm G Gf ι) :
   funext x; simp [dRight, transl, mul_assoc]
 theorem dExt_transl (γ : G × Gf) (c : Frm G Gf ι) : dExt S (transl γ c) = transl γ (dExt S c) := by
   funext x; simp only [dExt, dRight_transl]; rfl
-theorem dCod_transl (γ : G × Gf) (c : Frm G Gf ι) : dCod S (transl γ c) = transl γ (dCod S c) := by
-  funext x; simp only [dCod, dRight_transl]; rfl
 theorem transl_mul (γ γ' : G × Gf) (c : Frm G Gf ι) : transl (γ * γ') c = transl γ (transl γ' c) := by
   funext x; simp [transl, mul_assoc]
 theorem transl_one (c : Frm G Gf ι) : transl 1 c = c := by funext x; simp [transl]

@@ -880,8 +880,6 @@ def Cmp.pF (h : Cmp a a' θ q) : Fn a N →+ Fn a' N' where
   map_zero' := Fn.ext fun _ => map_zero q
   map_add' f f' := Fn.ext fun _ => map_add q _ _
 
-theorem Cmp.compatible_function_map_val (h : Cmp a a' θ q) (f : Fn a N) (g : 𝒢) : (h.pF f).val g = q (f.val g) := rfl
-
 theorem Cmp.pF_map_smul (h : Cmp a a' θ q) (t : T) (f : Fn a N) : h.pF (t • f) = θ t • h.pF f :=
   Fn.ext fun g => h.hT t f.val f.2 g
 

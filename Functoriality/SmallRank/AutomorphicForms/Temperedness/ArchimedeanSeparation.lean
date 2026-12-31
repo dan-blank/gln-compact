@@ -1,7 +1,8 @@
 import Functoriality.SmallRank.RealGroups.ArchimedeanTemperedness.SeparationOfPlaces
 import Functoriality.SmallRank.RealGroups.ArchimedeanTemperedness.GammaFactorProducts
 import Functoriality.SmallRank.LFunctions.TensorProduct.ArchimedeanFactor
-import Functoriality.SmallRank.LFunctions.EulerProductComparison.Main
+import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamma
+import Functoriality.SmallRank.LFunctions.EulerProductComparison.SpectralIdentityClassForm
 section
 open scoped Classical
 noncomputable section

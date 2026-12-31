@@ -579,11 +579,6 @@ theorem sec_W (φ : (pb Λ f).obj G ⟶ F) (b : W.left ⟶ V.left) (h) (p : W' �
   have : p ≫ etaleBaseChangeLift f b h = etaleBaseChangeLift f b' h' :=
     etaleBaseChangeLift_ext (by rw [e_comp_left, Category.assoc, etaleBaseChangeLift_fst, etaleBaseChangeLift_fst, hb])
   rw [sec_eq, sec_eq, Category.assoc, ← F.obj.map_comp, ← op_comp, this]
-theorem sec_V (φ : (pb Λ f).obj G ⟶ F) (b : W.left ⟶ V.left) (h) (q : V ⟶ V') (b') (h') (hb : b ≫ q.left = b') :
-    G.obj.map q.op ≫ sec φ b h = sec φ b' h' := by
-  have : etaleBaseChangeLift f b h ≫ (bcE f).map q = etaleBaseChangeLift f b' h' :=
-    etaleBaseChangeLift_ext (by rw [e_comp_left, Category.assoc, etaleBaseChange_map_fst, etaleBaseChangeLift_fst_assoc, etaleBaseChangeLift_fst, hb])
-  rw [sec_eq, sec_eq, ← Category.assoc, adjointOnSections_naturality, Category.assoc, ← F.obj.map_comp, ← op_comp, this]
 theorem adjointOnSections_homEquiv_symm (g : G ⟶ (push Λ f).obj F) (V) :
     adjointOnSections (((etalePullbackPushAdj Λ f).homEquiv _ _).symm g) V = g.hom.app (op V) :=
   congrArg (fun t => t.hom.app (op V)) (((etalePullbackPushAdj Λ f).homEquiv _ _).apply_symm_apply g)

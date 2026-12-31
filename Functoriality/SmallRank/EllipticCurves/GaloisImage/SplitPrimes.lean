@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EllipticCurves.TateModule.TorsionFields
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.SplitPrimes
 import Mathlib
 import Functoriality.SmallRank.Statements.EllipticCurves.ComplexMultiplicationModularity
-import Functoriality.SmallRank.Statements.EllipticCurves.ComplexMultiplicationHasseWeil
 section
 open scoped NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -158,60 +157,4 @@ theorem sel (hCh : CharactersWithLocalConditions.Chebotarev) : T.SplitPrimesBoun
   ⟨fun N B h => Se.exists_split_prime_not_pow_dvd_sub_one hCh N B h, fun N B b s h => Se.not_mem_Gal_adjoin_and_Ine_le_Gal_adjoin N B b s h⟩
 theorem dck : T.HalfCartanSubgroups := Se.halfCartanSubgroups_holds
 end EllipticTateModule
-end
-section
-open NumberField Polynomial
-open scoped Classical
-noncomputable section
-namespace EllipticTateModule
-namespace RationalMapConversion
-variable {F : Type} [Field F]
-
-def conv (p : Polynomial (Polynomial F)) : MvPolynomial (Fin 2) F :=
-  p.eval₂ (Polynomial.eval₂RingHom MvPolynomial.C (MvPolynomial.X 0)) (MvPolynomial.X 1)
-
-theorem eval_conv (p : Polynomial (Polynomial F)) (x y : F) :
-    MvPolynomial.eval ![x, y] (conv p) = p.evalEval x y := by
-  induction p using Polynomial.induction_on' with
-  | add p q hp hq => simp [conv, Polynomial.eval₂_add, hp, hq] at *
-  | monomial n a =>
-    have h : MvPolynomial.eval ![x, y] (Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 0) a) = a.eval x := by
-      induction a using Polynomial.induction_on' with
-      | add p q hp hq => simp [Polynomial.eval₂_add, hp, hq]
-      | monomial n c => simp [Polynomial.eval₂_monomial]
-    simp [conv, Polynomial.evalEval, h]
-
-variable {K : Type} [Field K] [NumberField K] (W : WeierstrassCurve K)
-
-omit [NumberField K] in
-theorem rational (f : CMEllipticCurveModularity.Pt W →+ CMEllipticCurveModularity.Pt W) (h : CMEllipticCurveModularity.IsRational W f) : EllipticTateModule.IsRational W f := by
-  obtain ⟨B, p, q, r, s, hB, h⟩ := h
-  refine ⟨conv p, conv q, conv r, conv s, ?_⟩
-  let g : AlgebraicClosure K × AlgebraicClosure K → Pts W := fun c =>
-    if h : (W.baseChange (AlgebraicClosure K)).toAffine.Nonsingular c.1 c.2 then .some c.1 c.2 h else 0
-  refine ((hB.image g).insert 0).subset ?_
-  intro P hP
-  cases P with
-  | zero => exact Set.mem_insert _ _
-  | some x y hxy =>
-    refine Set.mem_insert_of_mem _ ⟨(x, y), ?_, by simp [g, hxy]⟩
-    by_contra hb
-    obtain ⟨h1, h2, h', h3⟩ := h x y hxy hb
-    exact hP ⟨x, y, hxy, rfl, by simpa [eval_conv] using h1, by simpa [eval_conv] using h2,
-      by simpa [eval_conv] using h', by simpa [eval_conv] using h3⟩
-
-end RationalMapConversion
-
-theorem main_of_cm_modular_hasseWeil : EllipticTateModule.CMEllipticCurveModularHasseWeil → CMEllipticCurveModularity.Main := by
-  intro hM K _ _ W _ ⟨f, hf, hn⟩
-  obtain ⟨⟨S, h1, h2, h3, h4⟩, hw⟩ := hM K W ⟨f, RationalMapConversion.rational W f hf, fun n => by
-    by_contra hc
-    exact hn n (AddMonoidHom.ext fun P => by
-      by_contra hP
-      exact hc ⟨P, by simpa using hP⟩)⟩
-  refine ⟨⟨S, h1, h2, h3, fun v hv => ?_⟩, hw⟩
-  obtain ⟨α, β, a, b, c⟩ := h4 v hv
-  exact ⟨α, β, a, b, c⟩
-end EllipticTateModule
-end
 end

@@ -221,8 +221,6 @@ theorem re_dotProduct_sgM_mulVec (s : Fin N → ℤˣ) (v : Fin N → ℂ) :
 theorem form_mul (P M : Matrix (Fin N) (Fin N) ℂ) (v : Fin N → ℂ) :
     star (P *ᵥ v) ⬝ᵥ (M *ᵥ (P *ᵥ v)) = star v ⬝ᵥ ((Pᴴ * M * P) *ᵥ v) := by
   rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, Matrix.mul_assoc]
-theorem sgn_cases (u : ℤˣ) : ((u : ℤ) : ℝ) = 1 ∨ ((u : ℤ) : ℝ) = -1 := by
-  rcases Int.units_eq_one_or u with h | h <;> simp [h]
 theorem sylvester_card_pos_le (s d : Fin N → ℤˣ) (P : Matrix (Fin N) (Fin N) ℂ) (h : Pᴴ * sgM s * P = sgM d) :
     Fintype.card {j // d j = 1} ≤ Fintype.card {j // s j = 1} := by
   let f : {j // d j = 1} ⊕ {j // ¬ s j = 1} → Fin N → ℂ := Sum.elim (fun j => P *ᵥ Pi.single j.1 1)

@@ -1462,9 +1462,6 @@ abbrev qc (g : Γ) (x : X) : Cy g X := Quotient.mk'' x
 theorem qc_out (g : Γ) (j : Cy g X) : qc g j.out = j := Quotient.out_eq' j
 theorem qc_eq (g : Γ) {x x' : X} (h : x' ∈ MulAction.orbit (Subgroup.zpowers g) x) : qc g x' = qc g x :=
   Quotient.sound' (s₁ := MulAction.orbitRel (Subgroup.zpowers g) X) (MulAction.orbitRel_apply.2 h)
-theorem out_mem (g : Γ) (x : X) : (qc g x).out ∈ MulAction.orbit (Subgroup.zpowers g) x :=
-  MulAction.orbitRel_apply.1 (Quotient.exact' (qc_out g (qc g x)))
-
 def Tag (g : Γ) (T : ℕ) (c₁ c₂ : Coc Γ X) (t : X → ℂˣ) : Prop :=
   (∀ x, c₁.1 (g ^ T) x = t x) ∧ (∀ x, c₂.1 (g ^ T) x = t x) ∧
     ∀ x x', t x = t x' → x' ∈ MulAction.orbit (Subgroup.zpowers g) x

@@ -471,23 +471,6 @@ theorem _root_.TameTaylorWilesSystems.tameGal : T.TameGal := by
       (fun σ hσ => by rw [a4 _ hσ, u _ hσ]) (Units.ext (by ext i j; exact r2 i j))
     exact ⟨ρ, b1, by rw [b2], by rw [b3 _ hτ.1, a3]⟩
 
-theorem _root_.TameTaylorWilesSystems.tameUniv (K : Away l k P) (fd : FiniteDimensional ℚ_[l] E) {R : CompleteNoetherianLocalAlgebra E} {ρ : Rep n R.R}
-    (U : IsUniv E (loc k P) ρb R ρ) (u : Unram k P ρb) {z : OE E}
-    (hz : (ρb φ).val = Matrix.scalar (Fin n) (rs E z)) (hφ : IsFrob k P φ) (hτ : GeneratesProLInertia l k P τ) :
-    IsUniversalTameLiftingPair (residueFieldCard₃ k P) z R (ρ φ).val (ρ τ).val := by
-  have T := (tameGal l n E k P K fd).2 φ τ hφ hτ ρb (Matrix.scalar (Fin n) z) (over_of U.1) u
-    (by rw [hz]; ext i j; by_cases h : i = j <;> simp [h])
-  have sc : ∀ (A : CompleteNoetherianLocalAlgebra E) i j, algebraMap _ A.R (Matrix.scalar (Fin n) z i j) =
-      Matrix.scalar (Fin n) (algebraMap _ A.R z) i j := fun A i j => by
-    by_cases h : i = j <;> simp [h]
-  obtain ⟨a, b, c, -⟩ := (T R).1 ρ U.1
-  refine ⟨⟨fun i j => sc R i j ▸ b i j, c, a⟩, fun A Φ σ h => ?_⟩
-  obtain ⟨ρ', d1, d2, d3⟩ := (T A).2 Φ σ h.rel (fun i j => sc A i j ▸ h.hΦ i j) h.hσ
-  obtain ⟨f, hf, uf⟩ := U.2 A ρ' d1
-  refine ⟨f, ⟨d2 ▸ congrArg Units.val (hf φ (frob_loc K.1 K.2.1 hφ)),
-    d3 ▸ congrArg Units.val (hf τ (mem_loc_of_mem_inertia hτ.1))⟩, fun f' hf' => uf f' ?_⟩
-  exact ((T A).1 _ (lift_push U.1 f' fun r hr => map_max f' hr)).2.2.2 ρ' d1
-    (Units.ext (hf'.1.trans d2.symm)) (Units.ext (hf'.2.trans d3.symm))
 end TameTaylorWilesSystems.TameRingComponents
 end
 section
@@ -1135,9 +1118,6 @@ lemma analyticMatrix_sub {U V : Ol l → Mx l n} (h : HasAnalyticEntries U) (h' 
   (AnS l n).sub_mem h h'
 lemma analyticMatrix_pow {U : Ol l → Mx l n} (h : HasAnalyticEntries U) (k : ℕ) : HasAnalyticEntries fun s => U s ^ k :=
   (AnS l n).pow_mem h k
-lemma analyticMatrix_smul {U : Ol l → Mx l n} (h : HasAnalyticEntries U) : HasAnalyticEntries fun s => (s : Ql l) • U s := by
-  have := analyticMatrix_mul (HasAnalyticEntries.lin (1 : Mx l n)) h
-  simpa using this
 lemma anM_uinv_of_anM {U : Ol l → Mx l n} (h : HasAnalyticEntries U) : HasAnalyticEntries fun s => uinv (U s) := by
   have : ∀ t : Finset ℕ, HasAnalyticEntries fun s => ∑ i ∈ t, (1 - U s) ^ i := fun t => by
     induction t using Finset.induction_on with

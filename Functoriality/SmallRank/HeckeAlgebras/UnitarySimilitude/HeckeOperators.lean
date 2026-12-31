@@ -896,9 +896,6 @@ def resRep {H : Type} [Group H] (σ : H →* Module.End ℂ W) (Q : Submodule �
 
 variable {H : Type} [Group H] {K₀ : Subgroup H}
 
-theorem resRep_apply (σ : H →* Module.End ℂ W) (Q : Submodule ℂ W) (hQ : ∀ g, ∀ x ∈ Q, σ g x ∈ Q) (g : H)
-    (x : Q) : ((resRep σ Q hQ g x : Q) : W) = σ g x := rfl
-
 theorem mem_fix_res (σ : H →* Module.End ℂ W) (Q : Submodule ℂ W) (hQ : ∀ g, ∀ x ∈ Q, σ g x ∈ Q) (x : Q) :
     x ∈ subgroupFixedVectors K₀ (resRep σ Q hQ) ↔ (x : W) ∈ subgroupFixedVectors K₀ σ := by
   rw [Hk.mem_subgroupFixedVectors₂, Hk.mem_subgroupFixedVectors₂]
@@ -988,9 +985,6 @@ theorem splitProductSubgroup_le {K : Subgroup Γ} {K₀ : Subgroup H} (SK : Loca
     (hJ : J ≤ K₀) (hM : M ≤ K) : SplitProductSubgroup S J M ≤ K := fun δ h => by
   rw [dec_rest (p := p) (a := a) δ]
   exact mul_mem (SK.aK _ (hJ h.1)) (hM h.2)
-
-theorem Km_le_Km {J J' : Subgroup H} {M M' : Subgroup Γ} (hJ : J ≤ J') (hM : M ≤ M') : SplitProductSubgroup S J M ≤ SplitProductSubgroup S J' M' :=
-  fun _ h => ⟨hJ h.1, hM h.2⟩
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
 

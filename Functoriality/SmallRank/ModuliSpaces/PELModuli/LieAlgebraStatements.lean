@@ -20,15 +20,7 @@ open _root_.UnitaryShimuraModels.Ctx
 export _root_.UnitaryShimuraModels.Ctx (D M k s Ω)
 variable (c : Ctx)
 end Ctx
-def LieScal {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] {s : 𝓞 k →+* Ω} (j : D.I)
-    (p : InfiniteLevelPoint₃ D s) (φ : Hom p.X p.X) (μ : Ω) : Prop :=
-  ∃ (d : p.X.Lie) (Da Dφ : Module.End Ω d.V), Lie.IsDifferentialOf d d (End.h (p.i D.α)) Da ∧ Lie.IsDifferentialOf d d φ Dφ ∧
-    ∀ v, Da v = s (D.τ j D.α) • v → Dφ v = μ • v
 attribute [instance] ProjectiveModelSetting.cr ProjectiveModelSetting.dom ProjectiveModelSetting.dvr ProjectiveModelSetting.loc
-namespace ShC
-open _root_.UnitaryShimuraModels.ProjectiveModelSetting
-variable {c : Ctx} (h : ProjectiveModelSetting c)
-end ShC
 end SG
 
 end
@@ -43,20 +35,6 @@ open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (AbS Coc Hasse IsOrderLinearHom FinitePlace₂ IsTangentBaseChange evalAt spm)
 open AbS
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
-def InfiniteLevelPoint₃.IsInfiniteLevelBaseChange {Ω Ω' : Type} [Field Ω] [Field Ω'] {s : 𝓞 k →+* Ω} {s' : 𝓞 k →+* Ω'} (σ : Ω →+* Ω') (p : InfiniteLevelPoint₃ D s)
-    (p' : InfiniteLevelPoint₃ D s') : Prop := ∃ g : p'.X.A ⟶ p.X.A, p.toPObj.IsPolarisedBaseChange₂ σ p'.toPObj g ∧
-  ∀ y, (p'.μ.η y).1 ≫ g = spm σ ≫ (p.μ.η y).1
-def TowerPointCalculus : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (Ω Ω' : Type) [Field Ω] [IsAlgClosed Ω]
-  [CharZero Ω] [Field Ω'] [IsAlgClosed Ω'] [CharZero Ω'] (s : 𝓞 k →+* Ω) (s' : 𝓞 k →+* Ω') (σ : Ω →+* Ω'),
-  σ.comp s = s' → IsUnit (s D.dis) →
-  (∀ p : InfiniteLevelPoint₃ D s, ∃ p' : InfiniteLevelPoint₃ D s', InfiniteLevelPoint₃.IsInfiniteLevelBaseChange σ p p') ∧
-  (∀ (p q : InfiniteLevelPoint₃ D s) (p' q' : InfiniteLevelPoint₃ D s') δ, InfiniteLevelPoint₃.IsInfiniteLevelBaseChange σ p p' → InfiniteLevelPoint₃.IsInfiniteLevelBaseChange σ q q' → (Rel δ p q ↔ Rel δ p' q')) ∧
-  (∀ (p : InfiniteLevelPoint₃ D s) (p' p'' : InfiniteLevelPoint₃ D s'), InfiniteLevelPoint₃.IsInfiniteLevelBaseChange σ p p' → InfiniteLevelPoint₃.IsInfiniteLevelBaseChange σ p p'' → Rel 1 p' p'') ∧
-  (∀ (i : Lev D) (p : InfiniteLevelPoint₃ D s) (p' : InfiniteLevelPoint₃ D s') (u : NaiveModuliObject₃ i Ω) (u' : NaiveModuliObject₃ i Ω') (g : u'.X.A ⟶ u.X.A),
-    InfiniteLevelPoint₃.IsInfiniteLevelBaseChange σ p p' → u.IsNaiveObjectBaseChange₃ σ u' g → IsImageAtLevel₃ i p u → IsImageAtLevel₃ i p' u') ∧
-  ∀ (p : InfiniteLevelPoint₃ D s) (p' : InfiniteLevelPoint₃ D s') (δ : D.G) (m : ℕ) (φ : Hom p.X p.X) (φ' : Hom p'.X p'.X) (μ : Ω) (μ' : Ω'),
-    InfiniteLevelPoint₃.IsInfiniteLevelBaseChange σ p p' → (∀ y, Hom.app φ _ (p.μ.η (δ • y)) = p.μ.η (m • y)) →
-    (∀ y, Hom.app φ' _ (p'.μ.η (δ • y)) = p'.μ.η (m • y)) → (j : D.I) → LieScal j p φ μ → LieScal j p' φ' μ' → μ' = σ μ
 structure HodgeBundleFrameData₂ {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : Sh i s₀) (ω : Coc S.X) : Type 1 where
   str : ∀ a, R →+* Γ(S.X, ω.U a)
   u : ∀ a, NaiveModuliObject₃ i Γ(S.X, ω.U a)

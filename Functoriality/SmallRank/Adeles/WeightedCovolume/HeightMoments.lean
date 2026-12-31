@@ -264,7 +264,6 @@ end
 end
 section
 namespace TwistedTraceFormula
-theorem S.regI : S.HeightHasAllMoments := S.ArchimedeanDiagonalIntegration.regI0
 theorem S.regP : S.EigenfunctionPairing := S.ArchimedeanDiagonalIntegration.regP0
 end TwistedTraceFormula
 end

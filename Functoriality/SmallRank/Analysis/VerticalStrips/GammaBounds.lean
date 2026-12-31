@@ -766,10 +766,6 @@ theorem trueLFactor_aux_holds : TrueL' := by
     exact ⟨C, h⟩
   · obtain ⟨C, N, _, h⟩ := T.po p σ
     exact ⟨C, N, h⟩
-theorem trueLFactor_holds : ArchimedeanWhittakerTheory.R.BlockParameterLFactors := by
-  intro K _ _ m n e l k e' l' k' hB hB' par par'
-  obtain ⟨L, L', a, b, c⟩ := trueLFactor_aux_holds K m n e l k e' l' k' hB hB' par par'
-  exact ⟨L, L', a, b, fun p => ⟨(c p).1, (c p).2.1, (c p).2.2.1, (c p).2.2.2.1, (c p).2.2.2.2.1, (c p).2.2.2.2.2.2⟩⟩
 end UnitaryWhittaker
 end
 end

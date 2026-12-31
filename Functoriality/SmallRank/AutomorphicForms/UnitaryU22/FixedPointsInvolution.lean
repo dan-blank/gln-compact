@@ -192,7 +192,6 @@ def LocalVectorEmbedding (w : Pl E) : (Fin 4 → Fv E w) →+ FiniteAdelicVector
   toFun a i := ez w (a (ArithmeticGroupCohomology.ix4 i))
   map_zero' := by funext i; simp
   map_add' a b := by funext i; simp
-theorem localVectorEmbedding_apply (w : Pl E) (a : Fin 4 → Fv E w) (i : UnitaryLift.EvenUnitaryIndex 2) : LocalVectorEmbedding w a i = ez w (a (ArithmeticGroupCohomology.ix4 i)) := rfl
 theorem ev_localVectorEmbedding (w : Pl E) (a) (i) : AutomorphicRepresentationsGL.ev w (LocalVectorEmbedding w a i) = a (ArithmeticGroupCohomology.ix4 i) := ev_singleAdele _ _
 theorem ev_localVectorEmbedding_of_ne {w p : Pl E} (h : p ≠ w) (a) (i) : AutomorphicRepresentationsGL.ev p (LocalVectorEmbedding w a i) = 0 := ev_singleAdele_of_ne h _
 theorem ev_involution_localVectorEmbedding_of_ne {w p : Pl E} (h : UnitaryLift.cP p ≠ w) (a) (i) : AutomorphicRepresentationsGL.ev p (T (LocalVectorEmbedding w a) i) = 0 := by

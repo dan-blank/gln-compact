@@ -4,22 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.TranslationAnnihil
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open MeasureTheory Filter Topology
 
-theorem thetaForm : ThetaForm := by
-  intro r L B _ μ _ _ dg ρ W s φ χ ℓ H hφ hW h z
-  have e : ∀ y, (∑ k ∈ s, φ k y) • ρ y (H (z + fun i => dg y i * ℓ i)) =
-      ∑ k ∈ s, φ k y • ρ y (H (z + fun i => k i * ℓ i)) := fun y => by
-    rw [Finset.sum_smul]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    by_cases h0 : φ k y = 0
-    · simp [h0]
-    · rw [hφ k y h0]
-  simp only [e]
-  rw [integral_finsetSum _ fun k _ => (h k _ (hW _)).1, ← translationActionAlgHom_apply, map_sum, LinearMap.sum_apply,
-    Finset.sum_apply]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [(h k _ (hW _)).2]
-  simp [translationActionAlgHom, tr, stp]
-
 lemma remove {P : Type} (o : P → ℕ → WithTop ℤ) (c : ℕ → P) (h1 : ∀ x j, o x j < 0 → x = c j)
     (h2 : ∀ j, o (c j) j < 0) (h3 : ∀ i j, i < j → o (c i) j = 0) (h4 : ∀ i j, o (c i) j ≠ ⊤)
     (k : ℕ) : ∀ M : Multiset P, (∀ j < k, (M.map (o · j)).sum = ∑ i ∈ Finset.range k, o (c i) j) →
@@ -94,19 +78,5 @@ theorem lemma55poles : PartialLFunctionPoleRemoval := by
   have := congrArg (fun M => (M.map inv).sum) hS
   simp only [Multiset.map_map, Multiset.map_add, Multiset.sum_add] at this
   exact add_right_cancel (hx.trans this)
-
-theorem lemma55link : NormPowersUnlinkedToSegments := by
-  intro b n hb j
-  have hn : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hj : (0 : ℝ) ≤ j := j.cast_nonneg
-  refine ⟨fun c x l hc hl hx => ?_, fun i hi => ?_⟩
-  · have : (l : ℝ) ≤ n := by exact_mod_cast hl
-    rw [abs_lt] at hc; rw [abs_le] at hx
-    exact lt_abs.mpr (.inl (by nlinarith))
-  · rcases lt_or_gt_of_ne hi with h | h
-    · have : (i : ℝ) + 1 ≤ j := by exact_mod_cast h
-      exact lt_abs.mpr (.inr (by nlinarith))
-    · have : (j : ℝ) + 1 ≤ i := by exact_mod_cast h
-      exact lt_abs.mpr (.inl (by nlinarith))
 
 end CellEstimates.MirabolicSeriesAndConstantTerms

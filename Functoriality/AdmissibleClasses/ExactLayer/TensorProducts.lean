@@ -86,7 +86,6 @@ open AdmissibleField
 open CharactersWithLocalConditions SolubleTowers SolubleTowers.N
 namespace AdmissibleClasses.P.ExactLifts₂
 variable [AdmissibleFieldClass] [ExactLiftClassFrame]
-theorem localFamiliesSpanInClass_holds : In.LocalFamiliesSpanInClass := fun _ _ a => span_family_of_admissible a
 theorem xVA (H : _root_.AdmissibleField.Prerequisites₂) : In.DifferenceRealizationAdmissible := fun _ _ a A R R' h P hP =>
   TensorSphericalPlaces.xV1 H.I H.Z H.recSp A R R' h P hP (span_family_of_admissible a P hP)
 theorem t3A (H : _root_.AdmissibleField.Prerequisites₂) : In.T3A := by
@@ -157,20 +156,6 @@ theorem exactBaseChangeClause_holds (H : _root_.AdmissibleField.Prerequisites₂
   have x := ((E.1 K K' h a a' _ A' uπ (u uπ)).2 w)
   rw [fam_one, ← e] at x
   exact ⟨S, us (u uπ), x.1, x.2⟩
-theorem tensorSupportClause_holds (H : _root_.AdmissibleField.Prerequisites₂) (T : WeakTensorProductsExist₂) (E : Exact) : TensorSupportClause := by
-  intro K _ a π₁ π₂
-  obtain ⟨B, rk, w⟩ := T K a {ofUnitaryCusp π₁} {ofUnitaryCusp π₂} (TotallyRealFunctoriality.unitary_singleton_unitaryCusp π₁) (TotallyRealFunctoriality.unitary_singleton_unitaryCusp π₂)
-  obtain ⟨S, r, us, e⟩ := exists_isobaric_rec_eq_family H B
-  obtain ⟨s, t⟩ := E.2 K a _ _ B (TotallyRealFunctoriality.unitary_singleton_unitaryCusp π₁) (TotallyRealFunctoriality.unitary_singleton_unitaryCusp π₂) w
-  have tp : ∀ π : UC K, TotallyRealAndCMFunctoriality.IsTemperedAlmostEverywhere π → CMBaseChange.IsTemperedAlmostEverywhere₃ {ofUnitaryCusp π} := fun π c =>
-    ((PolarisedDeformation.mm2.sph_ae' _).and c).mono fun v h =>
-      ((H.smf H.Z).2 K (ofUnitaryCusp π) v π.2.2).2.2.2 (h.1 _ (Multiset.mem_singleton_self _)) |>.1 h.2
-  rw [fam_one, fam_one, ← e] at t
-  rw [fam_one, fam_one, ← e] at s
-  refine ⟨S, ?_, s, fun c => ?_⟩
-  · rw [r, rk, TotallyRealFunctoriality.rank_one', TotallyRealFunctoriality.rank_one']
-  · obtain ⟨u, i⟩ := t (c.imp (tp π₁) (tp π₂))
-    exact ⟨us u, i⟩
 theorem tensorExactOfMonodromyZero_holds₂ (H : _root_.AdmissibleField.Prerequisites₂) (T : WeakTensorProductsExist₂) (E : Exact) (D : DominanceOverAdmissible) (J : SupportEqOfDominance) : TensorExactOfMonodromyZero := by
   intro K _ a π₁ π₂
   obtain ⟨B, rk, w⟩ := T K a {ofUnitaryCusp π₁} {ofUnitaryCusp π₂} (TotallyRealFunctoriality.unitary_singleton_unitaryCusp π₁) (TotallyRealFunctoriality.unitary_singleton_unitaryCusp π₂)

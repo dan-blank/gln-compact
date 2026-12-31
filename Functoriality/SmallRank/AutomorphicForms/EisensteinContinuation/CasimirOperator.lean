@@ -80,7 +80,6 @@ def mulR (b : RealMatrixProduct W ι) : RealMatrixProduct W ι →L[ℝ] RealMat
     map_add' := fun a c => by funext w i k; simp [mul, add_mul, Finset.sum_add_distrib]
     map_smul' := fun t a => by funext w i k; simp [mul, Finset.mul_sum, mul_assoc] }
 theorem mulL_apply (a b : RealMatrixProduct W ι) : mulL a b = mul a b := rfl
-theorem mulR_apply (a b : RealMatrixProduct W ι) : mulR b a = mul a b := rfl
 theorem norm_mul_le' (a b : RealMatrixProduct W ι) : ‖mul a b‖ ≤ Fintype.card ι * (‖a‖ * ‖b‖) := by
   refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun w => (pi_norm_le_iff_of_nonneg (by positivity)).2
     fun i => (pi_norm_le_iff_of_nonneg (by positivity)).2 fun k => ?_

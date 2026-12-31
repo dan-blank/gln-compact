@@ -14,18 +14,6 @@ import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromyAllRanks.Geom
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.Goursat
 section
 
-namespace DworkFamily.DworkMonodromyAllRanks
-theorem geometricMonodromyNotDiagonal_of_trace (tr : TraceIdentityAnyRank₂) (kl : TraceIdentityImpossibleAnyRank) : GeometricMonodromyNotDiagonal := by
-  intro N n u p _ j J F p0 X0 hP hp hn h0 hd
-  obtain ⟨θ, e, b, B, h1, h2⟩ := tr N n u p j J F p0 X0 hP hp hn h0 hd
-  exact kl N n u p j J θ e b B hP hp hn h1 h2
-theorem geometricMonodromyNotDiagonal_of_charSum (sb : CharSumIdentityAnyRank) (sc : DworkCharacterSumEvaluation) : GeometricMonodromyNotDiagonal :=
-  geometricMonodromyNotDiagonal_of_trace (dwork_trace_identity_of_kummer DworkFamily.M.kummer_covers_holds) (traceIdentityImpossibleAnyRank_of_sums sb sc DworkFamily.M.powerResidueJacobiSumChar_holds DworkFamily.M.art)
-end DworkFamily.DworkMonodromyAllRanks
-
-end
-section
-
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial
 
@@ -514,9 +502,6 @@ lemma geometric_of_isGeometricInertiaAt {t0 : Qb} {q : MoretBaillyTheory.PlaceOv
 lemma g0_inv (P : IsDworkParameterAnyRank N n u) {g : GK} (h : ScalesParameterByRootOfUnity N n u g) : ScalesParameterByRootOfUnity N n u g⁻¹ :=
   (DworkMonodromySubgroups.G0 N n u P).inv_mem h
 
-lemma conjMonodromy_eq_of_mem_groupZero (P : IsDworkParameterAnyRank N n u) (F : Fam N n u p j J) (X0 : GL (Fin n) (kl p)) {g : GK} (h : ScalesParameterByRootOfUnity N n u g) :
-    mm F X0 g = DworkMonodromySubgroups.rr P F X0 ⟨g, h⟩ := rfl
-
 lemma conjMonodromy_one (P : IsDworkParameterAnyRank N n u) (F : Fam N n u p j J) (X0 : GL (Fin n) (kl p)) : mm F X0 1 = 1 :=
   map_one (DworkMonodromySubgroups.rr P F X0)
 
@@ -663,46 +648,5 @@ lemma over_bd (P : IsDworkParameterAnyRank N n u) (F : Fam N n u p j J) {p0 : Mo
 
 end DworkFamily.DworkMonodromyAllRanks.BlockDiagonalMonodromy
 
-namespace DworkFamily.DworkMonodromyAllRanks
-open DworkFamily.M DworkFamily.M.DworkMonodromyPermutation DworkFamily.DworkMonodromyAllRanks.BlockDiagonalMonodromy
-
-theorem monodromyNotImprimitive_of_simplyConnected (aff : AffineLineSimplyConnected) (ca : InertiaFixesBlocks) (tv : BlockDiagonalMonodromyCriterion) (c1 : GeometricMonodromyNotDiagonal) : MonodromyNotImprimitive := by
-  intro N n u p _ _ j J F p0 X0 H P hp norms_le_uniformBound hPL hA hH hB
-  have hpN : ¬ p ∣ N := fun h => hp (Dvd.dvd.mul_left h 2)
-  by_cases hex : ∃ (t0 : Qb) (q : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : GK), t0 ^ N = 1 ∧ IsGeometricInertiaAt q g ∧
-      ∃ i i' : Fin n, (X0⁻¹ * F.rhob g * X0).val i i' ≠ 0 ∧ i - i' ∉ H
-  · obtain ⟨t0, q, g, h1, h2, h3⟩ := hex
-    exact ca N n u p j J F p0 X0 H P hpN hPL hA hB t0 q g h1 h2 h3
-  have hbd : ∀ (t0 : Qb) (q : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : GK), t0 ^ N = 1 → IsGeometricInertiaAt q g → IsCosetBlockDiagonal H (mm F X0 g) :=
-    fun t0 q g h1 h2 i i' hne => by
-      by_contra hi
-      exact hex ⟨t0, q, g, h1, h2, i, i', hne, hi⟩
-  have hGb := geo_bd aff P F X0 H hB hbd
-  have hC := tv N n u p j J F p0 X0 H P hpN hPL hA hH hB fun g hg ho => over_bd P F hA hGb hg ho
-  have hD := geo_mem aff P F X0 ⊥ (fun g _ b hb => by
-      rw [Subgroup.mem_bot] at hb ⊢
-      rw [hb, mul_one, mul_inv_cancel])
-    (fun t0 q g h1 h2 => by
-      rw [Subgroup.mem_bot]
-      show X0⁻¹ * F.rhob g * X0 = 1
-      rw [hC t0 q g h1 h2, mul_one, inv_mul_cancel])
-  refine c1 N n u p j J F p0 X0 P hp norms_le_uniformBound hA fun g hg i i' hi => ?_
-  have e : X0⁻¹ * F.rhob g * X0 = 1 := Subgroup.mem_bot.1 (hD g hg)
-  rw [e]
-  exact Matrix.one_apply_ne hi
-
-end DworkFamily.DworkMonodromyAllRanks
-
 end
-end
-section
-
-namespace DworkFamily.DworkMonodromyAllRanks
-theorem geometricMonodromyNotDiagonal_holds : GeometricMonodromyNotDiagonal := geometricMonodromyNotDiagonal_of_charSum charSumIdentityAnyRank_holds dworkCharacterSumEvaluation_holds
-theorem monodromyNotImprimitive_holds : MonodromyNotImprimitive := monodromyNotImprimitive_of_simplyConnected affineLineSimplyConnected_holds inertiaFixesBlocks_holds blockDiagonalMonodromyCriterion_holds geometricMonodromyNotDiagonal_holds
-theorem big_monodromy_any_rank : BigMonodromyAnyRank := dwork_big_image_of_specialLinear_blocks gtX monodromyNotImprimitive_holds
-theorem big2qX : BigMonodromyGoursatAnyRank := big2qX_of gtX monodromyNotImprimitive_holds DworkFamily.M.goursatSimpleFactor_holds
-theorem goursat_structure_any_rank (geo : DworkFamily.DeterminantClassAllRanks.GeometricDetClassTrivialAnyRank) : DworkFamily.FontaineMazurAllRanks.DworkBigImageGoursat := goursat_structure_of_big_monodromy big2qX geo
-end DworkFamily.DworkMonodromyAllRanks
-
 end

@@ -25,15 +25,4 @@ theorem isUnitaryHeckeCharacter_of_cyclic_prime (C : CycExt k k' d s σ η) (hd 
   have e : ((η.χ a : ℂˣ) : ℂ) ^ d = 1 := by rw [← Units.val_pow_eq_pow_val, eta_val_pow C a, Units.val_one]
   exact Complex.norm_eq_one_of_pow_eq_one e hd.ne_zero
 theorem eta_unr_ae (η : Hecke k) : ∀ᶠ v in cofinite, η.Unr v := (LocalCoefficients.BaseChangeRankOne.unr_ae η).mono fun _ h => h
-theorem splitIn_complexConj_iff (P : AutomorphicTensorProduct.Places) (SF : AutomorphicTensorProduct.SplitF) (C : CycExt k k' d s σ η) (hd : d.Prime) [IsCMField k] [IsCMField k']
-    (v : AutomorphicTensorProduct.Pl k) : SplitIn C.le (cv v) ↔ SplitIn C.le v := by
-  have inv : ∀ w : AutomorphicTensorProduct.Pl k', cv (cv w) = w := fun w => ((SF k' k' k' le_rfl le_rfl).2.2.2.2.1 w).1
-  have inv0 : ∀ u : AutomorphicTensorProduct.Pl k, cv (cv u) = u := fun u => ((SF k k k le_rfl le_rfl).2.2.2.2.1 u).1
-  have com : ∀ w, und C.le (cv w) = cv (und C.le w) := fun w => (P k k' d s σ η C hd v).2.2.2.2.2.2 w
-  have e : {w | und C.le w = cv v} = cv '' {w | und C.le w = v} := by
-    ext w; constructor
-    · intro hw; exact ⟨cv w, by simp only [Set.mem_ofPred_eq] at hw ⊢; rw [com, hw, inv0], inv w⟩
-    · rintro ⟨w', hw', rfl⟩; simp only [Set.mem_ofPred_eq] at hw' ⊢; rw [com, hw']
-  unfold SplitIn
-  rw [e, Set.ncard_image_of_injective _ (Function.LeftInverse.injective inv)]
 end BaseChangeAndInduction

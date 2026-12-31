@@ -134,8 +134,6 @@ namespace TrivialInertiaDescent
 theorem adm_of_cm (H : Prerequisites₂) {k L : Fld} [NumberField k] [IsCMField k] (s : SolStep k L) : SolubleTowers.Adm L := by
   obtain ⟨n, hn⟩ := H.twF.2.1 k L inferInstance s
   exact (H.twF.1 n k L hn).2.2.2.2.2 inferInstance ((H.twF.2.2.2.2.2.1 k).1 (.inr inferInstance))
-theorem unit_add {k : Fld} [NumberField k] {X Z : AutomorphicTensorProduct.Isob k} (uX : AutomorphicTensorProduct.Unit X) (uZ : AutomorphicTensorProduct.Unit Z) : AutomorphicTensorProduct.Unit (X + Z) := fun π m =>
-  (Multiset.mem_add.1 m).elim (uX π) (uZ π)
 end TrivialInertiaDescent
 open AdmissibleField.TrivialInertiaDescent
 theorem tensorDominanceAdmissible_holds (H : Prerequisites₂) (FS : SplittingExtensionExists) (DL : DominanceOverSolubleExtension) (LF : Lifts) (ER : ExRes) (RL : ParameterRestrictionLaws) : In.TensorDominanceAdmissible := by
@@ -154,36 +152,6 @@ theorem tensorDominanceAdmissible_holds (H : Prerequisites₂) (FS : SplittingEx
     unr_lift H (X + Z) (X' + Z') eS y (hin _ _ (by rwa [point_above_place]))
   have := parameterDominates_of_baseChange RL h x rX rZ rB M
   rwa [ex] at this
-
-theorem tensorDominanceCM_holds (H : Prerequisites₂) (TQ : In.TensorDominanceAbelianParameters) (HD : HgD) (LF : Lifts) (ER : ExRes) (RL : ParameterRestrictionLaws) : TensorDominanceCM := by
-  intro k _ _ X Z B v uX uZ W
-  obtain ⟨Q, -, -⟩ := TotallyRealFunctoriality.v4 k ∅ (.inr inferInstance)
-  have ak : SolubleTowers.Adm k := (H.twF.2.2.2.2.2.1 k).1 (.inr inferInstance)
-  have aQ : SolubleTowers.Adm Q.k := (H.twF.2.2.2.2.2.1 Q.k).1 (.inr inferInstance)
-  obtain ⟨A₁, wA₁, -, uA₁, -⟩ := (LF k Q.k Q.le ak aQ).1 (X + Z)
-  obtain ⟨x, ex⟩ := AutomorphicTensorProduct.exists_placeUnder_eq Q.le v
-  obtain ⟨k', _, _, h, A', bK, tow, uA, wb, hR⟩ := H.h90 Q.k Q.base A₁ {x, cv x} (uA₁ (unit_add uX uZ))
-  obtain ⟨w, e⟩ := AutomorphicTensorProduct.exists_placeUnder_eq h x
-  have ak' : SolubleTowers.Adm k' := (H.twF.2.2.2.2.2.1 k').1 (.inr inferInstance)
-  have h2 : k ≤ k' := Q.le.trans h
-  obtain ⟨X', wX, -, uX', -⟩ := (LF k k' h2 ak ak').1 X
-  obtain ⟨Z', wZ, -, uZ', -⟩ := (LF k k' h2 ak ak').1 Z
-  obtain ⟨B', wB, -, -, -⟩ := (LF k k' h2 ak ak').1 B
-  have rX := (ER k k' h2 ak ak' X X' wX).2
-  have rZ := (ER k k' h2 ak ak' Z Z' wZ).2
-  have rB := (ER k k' h2 ak ak' B B' wB).2
-  have eA : A' = X' + Z' := H.I.smo k' _ _ uA (unit_add (uX' uX) (uZ' uZ)) (by
-    filter_upwards [BaseChangeAndInduction.weakBaseChange_trans₃ wA₁ wb, BaseChangeAndInduction.weakBaseChange_add₃ wX wZ] with u p q
-    rw [p, q])
-  subst eA
-  have pA : ∀ u, und h u ∈ ({x, cv x} : Finset (AutomorphicTensorProduct.Pl Q.k)) → AbP ((isobaricFamily (X' + Z')).fin u) := fun u m =>
-    ((HD k' (X' + Z') 0 u 0).2.2.1).1 fun c mc => by
-      obtain ⟨z, rfl⟩ := (hR u m).2 c mc
-      exact dim_charClass (WeilDeligneTheory.E.continuous_normQuasicharacter z)
-  have M := (TQ k' bK X' Z' B' w (uX' uX) (uZ' uZ) (AutomorphicTensorProduct.wten_of_weak_base_change h2 W wX wZ wB) (pA w (by simp [e]))
-    (pA (cv w) (by simp [AutomorphicTensorProduct.placeBelow_conjPlace, e]))).1
-  have := parameterDominates_of_baseChange RL h2 w rX rZ rB M
-  rwa [AutomorphicTensorProduct.placeUnder_trans Q.le h w, e, ex] at this
 
 theorem tenOf (H : Prerequisites₂) (TA : WeakTensorProductsExist) (T3 : T3A) (JP : SupportEqOfDominance) : TenOf := by
   intro K _ aK D X Z uX uZ

@@ -880,10 +880,6 @@ theorem blk_eta (g : Matrix (Fin 4) (Fin 4) R) : blk (ulB g) (upperRightBlock₂
   rcases fin4_eq i with ⟨i, rfl⟩ | ⟨i, rfl⟩ <;> rcases fin4_eq j with ⟨j, rfl⟩ | ⟨j, rfl⟩ <;>
     simp only [blk_cc, blocks_apply_castAdd_natAdd, blocks_apply_natAdd_castAdd, blk_nn, ulB, upperRightBlock₂, lowerLeftBlock, lowerRightBlock₂, submatrix_apply]
 
-theorem blk_ext {g h : Matrix (Fin 4) (Fin 4) R} (e1 : ulB g = ulB h) (e2 : upperRightBlock₂ g = upperRightBlock₂ h) (e3 : lowerLeftBlock g = lowerLeftBlock h)
-    (e4 : lowerRightBlock₂ g = lowerRightBlock₂ h) : g = h := by
-  rw [← blk_eta g, ← blk_eta h, e1, e2, e3, e4]
-
 theorem blk_mul (A B C D A' B' C' D' : Matrix (Fin 2) (Fin 2) R) :
     blk A B C D * blk A' B' C' D' = blk (A * A' + B * C') (A * B' + B * D') (C * A' + D * C') (C * B' + D * D') := by
   simp only [blk, submatrix_mul_equiv, fromBlocks_multiply]
@@ -1100,7 +1096,6 @@ theorem mkQ_eq_zero {y : MonoidAlgebra S G} : mkQ L y = 0 ↔ y ∈ L.ideal := S
 theorem mkQ_sub_eq_zero {y z : MonoidAlgebra S G} : mkQ L y = mkQ L z ↔ y - z ∈ L.ideal := by
   rw [← sub_eq_zero, ← mkQ_eq_zero]; rfl
 
-theorem mkQ_add (y z : MonoidAlgebra S G) : mkQ L (y + z) = mkQ L y + mkQ L z := rfl
 theorem mkQ_smul (c : S) (y : MonoidAlgebra S G) : mkQ L (c • y) = c • mkQ L y := rfl
 theorem mkQ_mul (x y : MonoidAlgebra S G) : mkQ L (x * y) = x • mkQ L y := rfl
 theorem mkQ_sum {ι : Type} (s : Finset ι) (f : ι → MonoidAlgebra S G) :

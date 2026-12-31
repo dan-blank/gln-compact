@@ -35,8 +35,6 @@ def ofI (I : Ideal E) : Submodule O B where
     obtain ⟨e, he⟩ := hO r
     exact ⟨e * s, I.mul_mem_left e hs, by rw [he, map_mul]; ring⟩
 
-theorem mem_latticeOfIdeal (I : Ideal E) (y : B) : y ∈ ofI Φ u hO I ↔ ∃ s ∈ I, y = ((u⁻¹ : Bˣ) : B) * Φ s := Iff.rfl
-
 def IsSandwichedStableLattice (L : Submodule O B) : Prop :=
   (∀ e, ∀ y ∈ L, Φ e * y ∈ L) ∧ (∀ e, Φ e ∈ L) ∧ (∀ y ∈ L, ∃ t, (u : B) * y = Φ t)
 

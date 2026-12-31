@@ -16,9 +16,6 @@ variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 variable (K n) in
 abbrev ArchimedeanTorusIndex := RealOrComplexPlace K × Fin n
 def sl (y : ArchimedeanTorusIndex K n → ℝ) (w : RealOrComplexPlace K) : Fin n → ℝ := fun a => y (w, a)
-theorem sl_add (y z : ArchimedeanTorusIndex K n → ℝ) (w) : sl (y + z) w = sl y w + sl z w := rfl
-theorem sl_neg (y : ArchimedeanTorusIndex K n → ℝ) (w) : sl (-y) w = -sl y w := rfl
-theorem sl_zero (w) : sl (0 : ArchimedeanTorusIndex K n → ℝ) w = 0 := rfl
 def τ (y : ArchimedeanTorusIndex K n → ℝ) : ArchimedeanGL₃ K n := (fun w => tD (sl y (.inl w)), fun w => tD (sl y (.inr w)))
 theorem τ_add (y z : ArchimedeanTorusIndex K n → ℝ) : τ (y + z) = τ y * τ z :=
   Prod.ext (funext fun w => tD_add_eq_mul _ _) (funext fun w => tD_add_eq_mul _ _)
@@ -30,8 +27,6 @@ theorem sl_cont (w : RealOrComplexPlace K) : Continuous fun y : ArchimedeanTorus
   continuous_pi fun a => continuous_apply _
 theorem τ_cont : Continuous (τ : (ArchimedeanTorusIndex K n → ℝ) → ArchimedeanGL₃ K n) :=
   (continuous_pi fun w => continuous_tD.comp (sl_cont _)).prodMk (continuous_pi fun w => continuous_tD.comp (sl_cont _))
-theorem dd_inl_eq_dI (g : ArchimedeanGL₃ K n) (w) : dd g (.inl w) = dI (g.1 w) := rfl
-theorem dd_inr_eq_dI (g : ArchimedeanGL₃ K n) (w) : dd g (.inr w) = dI (g.2 w) := rfl
 theorem iwasawaDiagonal_pos (g : ArchimedeanGL₃ K n) (w a) : 0 < dd g w a := by
   rcases w with w | w
   · exact LocalHarmonicAnalysis.Lr.B.iwasawaDiag_pos _ _
@@ -157,7 +152,6 @@ def cj (y : ArchimedeanTorusIndex K n → ℝ) : ArchUnipotent K n ≃ₜ* ArchU
   map_mul' := cF_map_mul y
   continuous_toFun := continuous_cF y
   continuous_invFun := continuous_cF (-y)
-theorem torusConjEquiv_apply (y : ArchimedeanTorusIndex K n → ℝ) (u) : cj y u = cF y u := rfl
 def wt : LogarithmicTorus K n →* ℝ≥0 where
   toFun q := mulEquivHaarChar (cj (toAdd q))
   map_one' := by
@@ -166,7 +160,6 @@ def wt : LogarithmicTorus K n →* ℝ≥0 where
   map_mul' a b := by
     have : cj (toAdd (a * b)) = (cj (toAdd b)).trans (cj (toAdd a)) := DFunLike.ext _ _ fun u => (cF_cF_eq_cF_add _ _ u).symm
     rw [this, mulEquivHaarChar_trans, mul_comm]
-theorem wt_apply (y : ArchimedeanTorusIndex K n → ℝ) : wt (ofAdd y) = mulEquivHaarChar (cj y) := rfl
 theorem wt_pos (q : LogarithmicTorus K n) : 0 < wt q := mulEquivHaarChar_pos _
 theorem lintegral_torusConjUnipotent (l : Measure (ArchUnipotent K n)) [l.IsHaarMeasure] [l.Regular] (y : ArchimedeanTorusIndex K n → ℝ) {f : ArchUnipotent K n → ℝ≥0∞}
     (hf : Measurable f) : ∫⁻ u, f u ∂l = wt (ofAdd y) * ∫⁻ u, f (cF y u) ∂l := by

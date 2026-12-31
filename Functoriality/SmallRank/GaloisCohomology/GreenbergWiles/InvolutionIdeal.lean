@@ -444,11 +444,6 @@ theorem fix_stab (hδ : δ * δ = 1) (y : CyclicLeftCosets δ) {x : IntegralGrou
       rw [e1]; intro e; exact hh (by rw [← hg, ← e, smul_inv_smul])
     rw [if_neg h3, if_neg hh]
 
-theorem sum_prL (x : IntegralGroupRing₂ Γ) : ∑ y : CyclicLeftCosets δ, prL y x = x :=
-  integralGroupRing_ext fun h => by
-    rw [groupRing_coeff_finset_sum₂]; simp only [coeff_prL]
-    rw [Finset.sum_ite_eq]; simp
-
 end GroupRingCoefficients₂
 end PolarisedDeformation.GreenbergWilesCohomology
 end

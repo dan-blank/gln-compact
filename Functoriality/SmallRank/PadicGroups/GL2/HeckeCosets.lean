@@ -57,7 +57,6 @@ theorem dLow_eq : dLow v * weylSwap v = weylSwap v * UnitaryTraceFormula.tk v 2 
   rw [Units.val_mul, Units.val_mul, heckeElement_val]; simp [dLow, weylSwap, mul_fin_two])
 theorem kEntry {k : GLv (Fin 2) v} (hk : k ∈ IntegralGLSubgroup v (Fin 2)) (i j) : ‖k.val i j‖ ≤ 1 := (mem_integralGL_iff_norm_det.1 hk).1 i j
 theorem kDet {k : GLv (Fin 2) v} (hk : k ∈ IntegralGLSubgroup v (Fin 2)) : ‖k.val.det‖ = 1 := (mem_integralGL_iff_norm_det.1 hk).2
-theorem q_ge : 1 ≤ (qv v)⁻¹⁻¹ := by rw [inv_inv]; exact (one_lt_residueCard₇ v).le
 theorem inv_le_one' {x : Fv F v} (h : ‖x‖ ≤ (qv v)⁻¹) : ‖(piV v)⁻¹ * x‖ ≤ 1 := by
   rw [norm_mul, norm_uniformiser_inv]
   calc qv v * ‖x‖ ≤ qv v * (qv v)⁻¹ := by gcongr; exact (residueCard_pos₃ v).le
@@ -200,7 +199,6 @@ def dgHom (A : Type) [CommRing A] : (Fin 2 → Aˣ) →* GL (Fin 2) A where
   toFun := SymplecticTransfer.dg
   map_one' := Units.ext (by simp [SymplecticTransfer.dg])
   map_mul' a b := Units.ext (by simp [SymplecticTransfer.dg])
-theorem dgHom_apply {A : Type} [CommRing A] (a : Fin 2 → Aˣ) : dgHom A a = SymplecticTransfer.dg a := rfl
 def zCen : GLv (Fin 2) v := dgHom _ fun _ => unif v
 theorem mat_six {A : Type} [CommRing A] (c : A) (M : Matrix (Fin 2) (Fin 2) A) :
     diagonal (fun _ => c) * M = M * diagonal (fun _ => c) := by

@@ -96,46 +96,6 @@ theorem slope (hA : FF p A) {K : PadicCoeffField p} [FiniteDimensional ℚ_[p] K
 end
 
 variable {H : Subgroup (Γ p)}
-theorem hasHodgeTateWeights_twisted_extension {ρ : LRep p 2} (hρ : IsHodgeTateLocal H ρ) {c : Γ p → Qp p} {ψ : Γ p → (Qp p)ˣ} {δ}
-    (hψ : HasWeightEigenbasis₂ (c1 ψ) δ fun _ => 0) (e : ∀ g ∈ H, (ρ g).val = !![1, c g; 0, ((epsL g : Qp p) * ψ g)⁻¹]) :
-    HasHT H ρ δ (Finset.univ.val.map fun i : Fin 2 => (i.val : ℤ)) := by
-  obtain ⟨a, ha⟩ := (isHodgeTateLocal_iff_exists_hodgeTateBasis.1 hρ).2 δ
-  have r := ha.has hρ.1
-  obtain ⟨U, A, hU, h⟩ := ha
-  obtain ⟨V, B, hV, k⟩ := hψ
-  have B0 : B.val 0 0 ≠ 0 := by simpa using B.det_ne_zero
-  have T : ∀ (x : ℂ_[p]) (m : ℤ), x ≠ 0 →
-      (∀ g ∈ H ⊓ U, (eC g * cI δ (ψ g))⁻¹ * σC g x * eC g ^ m = x) → m = 1 := fun x m h0 h =>
-    by_contra fun c => mul_ne_zero h0 B0 ((tate (H ⊓ U ⊓ V) ((hρ.1.1.inter hU).inter hV) _).2 (1 - m) (by omega) fun g hg => by
-      have := cyclotomicCharacter_padicComplex_ne_zero g
-      have k : cI δ (ψ g) * σC g (B.val 0 0) = B.val 0 0 := by
-        simpa [mul_apply, dgL] using congrFun (congrFun (k g hg.2) 0) 0
-      rw [coe_epsL_zpow_eq_eC_zpow, zpow_sub₀ this, zpow_one, map_mul]
-      conv_rhs => rw [← h g hg.1, ← k]
-      have := zpow_ne_zero m this
-      have := (_root_.map_ne_zero (cI δ)).2 (ψ g).ne_zero
-      field_simp)
-  have ce : ∀ g, cI δ ((epsL g : Qp p) * ψ g)⁻¹ = (eC g * cI δ (ψ g))⁻¹ := fun g => by
-    rw [map_inv₀, map_mul]
-    exact congrArg (fun x => (((x : Qp p) : ℂ_[p]) * _)⁻¹) ((δ⁻¹).commutes (chi g : ℚ_[p]))
-  have d : a 0 + a 1 = 1 := T A.val.det _ A.det_ne_zero fun g hg => by
-    have := congrArg det (h g hg.2)
-    rw [det_mul, det_mul, det_diagonal, e g hg.1, Fin.prod_univ_two, ← zpow_add₀ (cyclotomicCharacter_padicComplex_ne_zero g)] at this
-    erw [← RingHom.map_det, ← RingHom.map_det] at this
-    rwa [det_fin_two_of, one_mul, mul_zero, sub_zero, ce] at this
-  have l : ∀ j, A.val 1 j ≠ 0 → a j = 1 := fun j z => T _ _ z fun g hg => by
-    have := congrFun (congrFun (h g hg.2) 1) j
-    rw [mul_diagonal, e g hg.1] at this
-    simpa [mul_apply, ← ce] using this
-  convert r using 1
-  have : (a 0 = 0 ∧ a 1 = 1) ∨ (a 0 = 1 ∧ a 1 = 0) := by
-    by_cases z : A.val 1 0 = 0
-    · have := l 1 fun z' => A.det_ne_zero (by simp [det_fin_two, z, z'])
-      omega
-    · have := l 0 z
-      omega
-  rcases this with ⟨s, t⟩ | ⟨s, t⟩ <;> simp [s, t, List.Perm.swap]
-
 variable {E : PadicCoeffField p}
 theorem small {f : Γ p → OE E} (o : IsOpen (H : Set (Γ p))) (h : ContinuousOn (fun g => (f g : Qp p)) H) (f1 : f 1 = 1)
     (k : ℕ) : ∃ U : Subgroup (Γ p), IsOpen (U : Set (Γ p)) ∧ ∀ g ∈ U, (p : OE E) ^ k ∣ f g - 1 := by
@@ -318,36 +278,6 @@ theorem BlochKatoExponentialSetup.loc (S : BlochKatoExponentialSetup H U ψ P Q)
     rw [map_mul, map_mul, b3 j _ fun e => c (uq _ _ e), mul_zero, mul_zero]) (by simp), map_mul, map_mul,
     map_pow, map_natCast, thetaConj_coeff_field] at this
   simpa [b2, (Fact.out : p.Prime).ne_zero, PadicComplex.coe_eq] using this
-omit [FiniteDimensional ℚ_[p] E] in
-theorem adm {τ : Γ p → GL (Fin 2) (OE E)} {b : BmaxPlusWithCoefficients p (OE E)} {y : Γ p → E} (PQ : P * Q = 1)
-    (inv : ∀ g ∈ U, aB _ (ψ g).val * gB _ g P = P)
-    (h : ∀ g ∈ U, aB _ (ψ g).val * gB _ g b - b = tB p _ * coefficientFieldToPeriodRing₂ E (y g))
-    (e : ∀ g ∈ U, (toL τ g).val = !![1, y g * (eψ ψ g : Qp p)⁻¹; 0, (eψ ψ g : Qp p)⁻¹]) : IsCrystallineWithBasis U τ 1 := by
-  refine ⟨!![1, -(Q * b); 0, Q * tB p _], !![tB p _, b; 0, P], fun g hg => ?_, ?_⟩
-  · have u : (eψ ψ g : Qp p) ≠ 0 := fun c => by simpa [e g hg, c] using (toL τ g).det_ne_zero
-    have e : ∀ i j, ((τ g).val i j : Qp p) = _ := fun i j => congrFun (congrFun (e g hg) i) j
-    have e0 : (τ g).val 0 0 = 1 := Subtype.ext (e 0 0)
-    have e1 : (τ g).val 1 0 = 0 := Subtype.ext (e 1 0)
-    have e2 : (τ g).val 1 1 * eψ ψ g = 1 := Subtype.ext ((congrArg (· * _) (e 1 1)).trans (inv_mul_cancel₀ u))
-    have e3 : toE E ((τ g).val 0 1 * eψ ψ g) = y g :=
-      Subtype.ext ((congrArg (· * _) (e 0 1)).trans (inv_mul_cancel_right₀ u _))
-    have q : gB _ g Q = Q * aB _ (ψ g).val := by
-      have := congrArg (gB _ g) PQ
-      rw [map_mul, map_one] at this
-      linear_combination Q * aB _ (ψ g).val * this - gB _ g Q * PQ - Q * gB _ g Q * inv g hg
-    have t := g_t (ψ := ψ) g
-    have h := h g hg
-    rw [← e3, aF_toE, map_mul] at h
-    replace e2 := congrArg (aB (p := p) _) e2
-    rw [map_mul, map_one] at e2
-    ext1 i j
-    fin_cases i <;> fin_cases j <;> simp [mul_apply, e0, e1, q]
-    · linear_combination aB _ ((τ g).val 0 1) * Q * t - Q * h
-    · linear_combination aB _ ((τ g).val 1 1) * Q * t + Q * tB p _ * e2
-  · ext1 i j
-    fin_cases i <;> fin_cases j <;> simp [mul_apply]
-    · linear_combination -b * PQ
-    · linear_combination tB p _ * PQ
 end TotallyRealModularity.H.qa
 end
 end
@@ -390,63 +320,6 @@ theorem per (o : IsOpen (H : Set (Γ p))) (hom : ∀ g ∈ H, ∀ h ∈ H, ψ (g
   obtain ⟨a, a1, a2⟩ := exists_hodgeTateBasis_of_card_eq oV (w δ) (by simp)
   obtain rfl : a = fun _ => 0 := funext fun i => by simpa [Subsingleton.elim i 0] using a1
   exact e ▸ a2
-theorem exf {A A' : Type} [CommRing A] [Algebra ℤ_[p] A] [CommRing A'] [Algebra ℤ_[p] A'] (x : A →ₐ[ℤ_[p]] A') :
-    ∃ f : BmaxPlusWithCoefficients p A →+* BmaxPlusWithCoefficients p A', (∀ {g a a' b}, x a = a' → aB A a * gB A g b = b → aB A' a' * gB A' g (f b) = f b) ∧
-      ∀ {g a a' b c}, x a = a' → aB A a * gB A g b - b = tB p A * aB A c →
-        aB A' a' * gB A' g (f b) - f b = tB p A' * aB A' (x c) := by
-  refine ⟨(mx x).B, fun e h => ?_, fun e h => ?_⟩ <;> have := congrArg (mx x).B h
-  · rwa [map_mul, x_aB, coeffMap_galois_comm, e] at this
-  · rwa [map_sub, map_mul, map_mul, x_aB, x_aB, coeffMap_period_t, coeffMap_galois_comm, e] at this
-omit [FiniteDimensional ℚ_[p] E] in
-theorem comb {ι : Type} [Fintype ι] {g : Γ p} {b : ι → BmaxPlusWithCoefficients p (OE E)} {c : ι → OE E}
-    (h : ∀ i, aB _ (ψ g).val * gB _ g (b i) - b i = tB p _ * aB _ (c i)) (a : ι → E) (β : E) :
-    aB _ (ψ g).val * gB _ g (∑ i, coefficientFieldToPeriodRing₂ E (a i) * b i + coefficientFieldToPeriodRing₂ E β * tB p _) - (∑ i, coefficientFieldToPeriodRing₂ E (a i) * b i + coefficientFieldToPeriodRing₂ E β * tB p _) =
-      tB p _ * coefficientFieldToPeriodRing₂ E (∑ i, a i * toE E (c i) + (toE E (eψ ψ g) - 1) * β) := by
-  have ga : ∀ x, gB _ g (coefficientFieldToPeriodRing₂ E x) = coefficientFieldToPeriodRing₂ E x := fun x => (gF E g).commutes x
-  simp only [map_add, map_sum, map_mul, map_sub, map_one, ga, aF_toE, mul_add, Finset.mul_sum]
-  rw [add_sub_add_comm, ← Finset.sum_sub_distrib]
-  congr 1
-  · exact Finset.sum_congr rfl fun i _ => by linear_combination coefficientFieldToPeriodRing₂ E (a i) * h i
-  · linear_combination coefficientFieldToPeriodRing₂ E β * g_t (ψ := ψ) g
-omit [FiniteDimensional ℚ_[p] E] in
-theorem BlochKatoExponentialSetup.admissible_extension_of_cocycle_sum (S : BlochKatoExponentialSetup H U ψ P Q) {ι : Type} [Fintype ι] {b : ι → BmaxPlusWithCoefficients p (OE E)} {c : ι → Γ p → OE E}
-    (h : ∀ i, ∀ g ∈ H, aB _ (ψ g).val * gB _ g (b i) - b i = tB p _ * aB _ (c i g)) {F : PadicCoeffField p}
-    (le : E ≤ F) (a : ι → F) (β : F) {τ : Γ p → GL (Fin 2) (OE F)}
-    (e : ∀ g ∈ U, (toL τ g).val = !![1, (∑ i, (a i : Qp p) * c i g + (eψ ψ g - 1) * β) * (eψ ψ g : Qp p)⁻¹;
-      0, (eψ ψ g : Qp p)⁻¹]) : IsCrystallineWithBasis U τ 1 := by
-  obtain ⟨ψ', e'⟩ : ∃ ψ' : Γ p → (OE F)ˣ, ∀ g, inc le (ψ g).val = (ψ' g).val :=
-    ⟨fun g => Units.map (inc le).toRingHom.toMonoidHom (ψ g), fun _ => rfl⟩
-  have ee : ∀ g, (eψ ψ' g : Qp p) = eψ ψ g := fun g => by
-    rw [eψ, ← e', ← (inc le).commutes, ← map_mul]; rfl
-  obtain ⟨f, f1, f2⟩ := exf (p := p) (inc le)
-  refine adm (ψ := ψ') (P := f P) (Q := f Q) ((f.map_mul _ _).symm.trans ((congrArg f S.PQ).trans f.map_one))
-    (fun g hg => f1 (e' g) (S.inv g hg)) (fun g hg => comb (b := fun i => f (b i)) (c := fun i => inc le (c i g))
-      (fun i => f2 (e' g) (h i g (S.le hg))) a β) fun g hg => ?_
-  have : ((∑ i, a i * toE F (inc le (c i g)) + (toE F (eψ ψ' g) - 1) * β : F) : Qp p) =
-      ∑ i, (a i : Qp p) * c i g + (eψ ψ' g - 1) * β := by
-    push_cast
-    rfl
-  rw [e g hg, this, ee]
-theorem BlochKatoExponentialSetup.crys (S : BlochKatoExponentialSetup H U ψ P Q) (hb : ∀ δ, HasWeightEigenbasis₂ (c1 (ψQ ψ)) δ fun _ => 0) {ι : Type} [Fintype ι]
-    {b : ι → BmaxPlusWithCoefficients p (OE E)} {c : ι → Γ p → OE E}
-    (h : ∀ i, ∀ g ∈ H, aB _ (ψ g).val * gB _ g (b i) - b i = tB p _ * aB _ (c i g)) (a : ι → Qp p) (β : Qp p)
-    {ρ : LRep p 2} (r : IsRepL H ρ) (i : IsIntegralRepOn H ρ) (e : ∀ g ∈ H, (ρ g).val =
-      !![1, (∑ i, a i * c i g + (eψ ψ g - 1) * β) * (eψ ψ g : Qp p)⁻¹; 0, (eψ ψ g : Qp p)⁻¹]) :
-    PointClosedness.SL H U (fun _ => Finset.univ.val.map fun i : Fin 2 => (i.val : ℤ)) ρ := by
-  have : FiniteDimensional ℚ_[p] (IntermediateField.adjoin ℚ_[p] (insert β (Set.range a))) :=
-    IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
-  obtain ⟨F, τ, le, fd, hτ⟩ := (trans p).fld 2 H ρ r i
-    (E ⊔ IntermediateField.adjoin ℚ_[p] (insert β (Set.range a))) inferInstance
-  have m : ∀ x ∈ insert β (Set.range a), x ∈ F := fun x hx =>
-    le (le_sup_right (a := E) (IntermediateField.subset_adjoin _ _ hx))
-  replace le : E ≤ F := le_sup_left.trans le
-  have A : IsCrystallineWithBasis U τ 1 := S.admissible_extension_of_cocycle_sum h le (fun i => ⟨a i, m _ (.inr ⟨i, rfl⟩)⟩) ⟨β, m _ (.inl rfl)⟩ fun g hg => by
-    rw [hτ g (S.le hg), e g (S.le hg)]
-  have l := local_properties_restrict_iso (local_admissibility_laws p) (ρ := toL τ) (ρ' := ρ) (X := 1) S.oU le_rfl fun g hg => by simp [hτ g (S.le hg)]
-  have c := l.1 ((int' p F 2 1 U τ fd ⟨S.oU, fun x hx y hy => by
-    rw [hτ x (S.le hx), hτ y (S.le hy), hτ _ (S.le (mul_mem hx hy)), r.2.1 x (S.le hx) y (S.le hy)],
-    (r.2.2.mono S.le).congr fun g hg => by rw [hτ g (S.le hg)]⟩).1 A).1
-  exact PointClosedness.SL.desc S.le r c fun δ => hasHodgeTateWeights_twisted_extension (isHodgeTateLocal_of_deRham (deRham_of_crystalline c)) (hb δ) fun g hg => e g (S.le hg)
 end TotallyRealModularity.H.qa
 end
 end

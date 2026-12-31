@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part02
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part07
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part11
@@ -20,8 +19,6 @@ theorem _root_.FurtherClosedImplications.LF.E.descFS : T.BiquadraticDescent := T
   ((ModusPonensForm.LL.LocalLanglandsConsequences.op hGA1)).bcW global_property_holds exponent_finite_place_holds BaseChangeAndInduction.Main.archimedeanBaseChange_holds AutomorphicTensorProduct.places AutomorphicTensorProduct.splitF
 include hGA1 hCRe in
 theorem _root_.FurtherClosedImplications.LF.E.automorphy_lifting_step_cm : AutomorphyLiftingStepCM := automorphyLiftingStepCM_of ((FurtherClosedImplications.LF.E.liftGS hGA1 hCRe) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) ((FurtherClosedImplications.LF.liftGS hGA1 hCRe) s) (FurtherClosedImplications.LF.E.upFS hGA1) ((FurtherClosedImplications.LF.E.descFS hGA1 hCRe) s) at'
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.LF.E.automorphy_lifting_split_cm : AutomorphyLiftingSplitCM := automorphyLiftingSplitCM_of ((FurtherClosedImplications.LF.E.automorphy_lifting_split hGA1 hCRe) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) (FurtherClosedImplications.LF.E.upFS hGA1) ((FurtherClosedImplications.LF.E.descFS hGA1 hCRe) s)
 end AutomorphyLifting.E
 end
 section
@@ -70,34 +67,8 @@ namespace TotallyRealModularity.G
 include htwistedSpectral in
 theorem _root_.FurtherClosedImplications.ModularityImplications.G.spec : UnitaryTraceFormula.TwistedSpectralExpansion := UnitaryTraceFormula.spec_of htwistedSpectral
 include hGA1 hCoh hSBg hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.ModularityImplications.G.fm : FontaineMazurStatements.FontaineMazurParallelWeight := (FurtherClosedImplications.ModularityImplications.G.fmS hGA1 hCoh hSBg hCRe) (FurtherClosedImplications.ModularityImplications.G.spec htwistedSpectral)
-include hGA1 hCoh hSBg hCRe htwistedSpectral in
 theorem _root_.FurtherClosedImplications.ModularityImplications.G.sys : FontaineMazurStatements.CompatibleSystemModularityParallel := (FurtherClosedImplications.ModularityImplications.G.sysS hGA1 hCoh hSBg hCRe) (FurtherClosedImplications.ModularityImplications.G.spec htwistedSpectral)
 end TotallyRealModularity.G
-end
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace TotallyRealModularity.H
-open AutomorphicTensorProduct.TensorProductFromCohomology AutomorphyLifting AutomorphyLifting.E
-variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
-include s
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.automorphyLiftingFiniteness_holds : AutomorphyLiftingFiniteness := automorphyLiftingFiniteness_of_DimLe_of_At_of_ExpF RankTwoModularityLifting.LI.patchMain ((FurtherClosedImplications.LF.E.sys1 hGA1 hCRe) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) (AutomorphyLifting.T.suppV_of_copIrr PolarisedDeformation.C.copIrr) (AutomorphyLifting.T.smoothUnramifiedPoint_of_tameGalois _root_.TameTaylorWilesSystems.tameGal)
-  PolarisedDeformation.C.copFlat PerfectRingCohomology.boxCrystallineQuotientExists_holds PerfectRingCohomology.boxEta PerfectRingCohomology.dimLe at' exponent_finite_place_holds
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.serreLiftFiniteness_holds : KnF := knF global_property_holds (FurtherClosedImplications.LF.E.upFS hGA1) ((FurtherClosedImplications.LF.E.w2 hGA1) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) (FurtherClosedImplications.LF.potentiallyIwahoriLevel_holds₂ hGA1) bf AutomorphyLifting.tw at' lifting_auxiliary_third_holds lifting_auxiliary_first_holds lifting_first_hypotheses_hold.kill fieldConstructions_unconditional PolarisedDeformation.H.imUp
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.finC (h : RankTwoLocalRepLiftingStatement) : FinitenessOverCMField := finCOf BreuilKisin.deformationRing_hypotheses_holds lifting_auxiliary_third_holds fieldConstructions_unconditional ((FurtherClosedImplications.ModularityImplications.H.automorphyLiftingFiniteness_holds hGA1 hCRe) s) ((FurtherClosedImplications.ModularityImplications.H.serreLiftFiniteness_holds hGA1 hCRe) s) h (closureConditionsTensorRestrict_holds PolarisedDeformation.K.sim)
-  (AutomorphyLifting.E.T.crystallineExpectedWeightsEveryRank_of_attached ((FurtherClosedImplications.LF.E.first_lifting_theorem_of_spectral hGA1 hCRe) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) fiG inG AutomorphyLifting.T.adT bf ((FurtherClosedImplications.LF.E.galS hGA1) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) at' lifting_auxiliary_third_holds lifting_auxiliary_first_holds PolarisedDeformation.K.sim PolarisedDeformation.H.imUp fieldConstructions_unconditional)
-  inG bf ((FurtherClosedImplications.LF.E.galS hGA1) ((FurtherClosedImplications.LF.E.inp hGA1 hCRe) s)) at'
-include hGA1 hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.liftG2 (h : RankTwoLocalRepLiftingStatement) (d : PotCrystallineLiftingRingDimension) (c : CrystallineDeterminant) (C : ℕ) (Q : G.ResidualMatrixCondition) (hC : 6 ≤ C) (r : G.ResidualPotentialAutomorphy C Q) : LiftG2 C Q :=
-  potCrystallineLiftImplicationC_holds SerreNebentypus.kw (famSOf PolarisedDeformation.K.sim BreuilKisin.kisin_potentially_crystalline_lifting_rings d c SerreNebentypus.retr) localComponentAwayFromL_holds ((FurtherClosedImplications.ModularityImplications.H.finC hGA1 hCRe) s h) G.lgK C Q hC r
-include hGA1 hCoh hSBg hCRe in
-theorem _root_.FurtherClosedImplications.ModularityImplications.H.serre_of (h : RankTwoLocalRepLiftingStatement) (d : PotCrystallineLiftingRingDimension) (c : CrystallineDeterminant) (i : PtI) (r : ReducibleLocalLiftExists) : SerreAny :=
-  serreOf ((FurtherClosedImplications.ModularityImplications.H.liftG2 hGA1 hCRe) s h d c 6 G.entriesInPrimeField le_rfl ((FurtherClosedImplications.ModularityImplications.G.residualPotentialAutomorphy_primeField hGA1 hCoh hSBg) G.lgK G.intersectionSolubleTotallyReal_holds)) i r ptV
-    ((FurtherClosedImplications.ModularityImplications.G.fontaineMazurOddWeight_of_residual₂ hGA1 hCoh hCRe) s G.lgK 6 G.entriesInPrimeField le_rfl ((FurtherClosedImplications.ModularityImplications.G.residualPotentialAutomorphy_primeField hGA1 hCoh hSBg) G.lgK G.intersectionSolubleTotallyReal_holds)) (FurtherClosedImplications.ModularityImplications.DescentAndLifting.formT hGA1) weightTwoIffInfinitesimalCharacter_holds mdlEx
-end TotallyRealModularity.H
 end
 section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)

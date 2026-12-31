@@ -406,26 +406,6 @@ theorem nX_tp_self_eq_zero (hd : DistinctRoots e) {C : Finset (Pt (lg e))} (hC :
   unfold nX
   rw [Finset.prod_eq_zero hC.1 (by rw [add_zero]; exact sub_self _), zero_div]
 
-theorem nX_tp_ne_zero_of_ne (hd : DistinctRoots e) {C : Finset (Pt (lg e))} (hC : CurveReductionLemmas.Sub C) {i j : Fin 3} (hij : i ≠ j) :
-    nX C i (tp hd j) ≠ 0 := by
-  unfold nX
-  refine div_ne_zero ?_ (cc_ne hC i)
-  rw [Finset.prod_ne_zero_iff]
-  intro T hT h
-  have h1 : tp hd j + T ≠ 0 := by
-    intro h0
-    have : T = tp hd j := by
-      rw [eq_neg_of_add_eq_zero_right h0]; exact neg_eq_of_add_eq_zero_right (twoTorsionPoint_add_self hd j)
-    exact tp_not_mem_subgroup hd hC j (this ▸ hT)
-  have h2 := LegendreTwoTorsion.ordTwo h1 (sub_eq_zero.1 h)
-  have h3 : T + T = 0 := by
-    have : tp hd j + T + (tp hd j + T) = (tp hd j + tp hd j) + (T + T) := by abel
-    rwa [this, twoTorsionPoint_add_self, zero_add] at h2
-  have h4 := LegendreTwoTorsion.noOrdTwo hC hT h3
-  subst h4
-  rw [add_zero] at h
-  exact ne_of_distinct_legendre_roots hd (Ne.symm hij) (sub_eq_zero.1 h)
-
 end ModularityOverCMFields.LegendreSubgroupProducts
 end
 end

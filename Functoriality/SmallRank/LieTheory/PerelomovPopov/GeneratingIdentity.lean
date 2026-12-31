@@ -167,27 +167,6 @@ theorem exists_generatingIdentity (L : Multiset ℂ) : ∃ γ, PerelomovPopovGen
   have e : PowerSeries.mk (fun m => coeff m R) = R := by ext m; simp
   unfold PerelomovPopovGeneratingIdentity
   rw [e, ← hR, sub_sub_cancel, mul_assoc, PowerSeries.inv_mul_cancel _ (by rw [c0]; exact one_ne_zero), mul_one]
-theorem gelfandTrace_principalSeries_real (ho : RealComplexGeneralLinearLieAction) {n : ℕ} (e : Fin n → ℕ) (u : Fin n → ℂ) (f : GL (Fin n) ℝ → ℂ)
-    (hf : f ∈ AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chR (e i) (u i)) (γ : ℕ → ℂ)
-    (hγ : PerelomovPopovGeneratingIdentity γ (univ.val.map fun a => u a + ((n : ℂ) - 1) / 2)) (m : ℕ) :
-    gelfandInvariantTrace (eR (MonoidHom.id _)) m f = γ m • f := by
-  funext x
-  have hP : PEq (fun i => AutomorphicRepresentationsGL.chR (e i) (u i)) f := hf.2.2
-  have G := generalLinearLieAction_and_pEq ((ho n _).1 (MonoidHom.id _)) (χ := fun i => AutomorphicRepresentationsGL.chR (e i) (u i))
-    (fun a b f hS hP' => (principalSeriesRealAction_holds n e u f a b hS hP').1)
-  obtain ⟨γ', hγ', hm⟩ := borel G 1 (fun a => u a + AutomorphicRepresentationsGL.rhoB n a)
-    (fun f hf a b hab => (principalSeriesRealAction_holds n e u f a b hf.1 hf.2).2.1 hab) (fun f hf a => (principalSeriesRealAction_holds n e u f a a hf.1 hf.2).2.2)
-    (fun g => f (g * x)) ⟨smJ_id_mul_right hf.1 x, pEq_mul_right hP x⟩
-  have eL : (univ.val.map fun a : Fin n => u a + AutomorphicRepresentationsGL.rhoB n a + ((a : ℕ) : ℂ)) =
-      univ.val.map fun a => u a + ((n : ℂ) - 1) / 2 := by
-    congr 1; funext a; simp only [AutomorphicRepresentationsGL.rhoB]; ring
-  rw [eL] at hγ'
-  have := generatingIdentity_unique hγ' hγ; subst this
-  have h1 := hm m
-  have h2 := congrFun ((gtrRt n _ m f).1 (MonoidHom.id _) x (smJ_id_of_smoothG hf.1)) 1
-  simp only [MonoidHom.id_apply] at h2
-  rw [h2] at h1
-  simpa using h1
 theorem gelfandTrace_principalSeries_complex (ho : RealComplexGeneralLinearLieAction) {n : ℕ} (p : Fin n → ℤ × ℂ) (s : ℂ) (hs : s = I ∨ s = -I) (f : GL (Fin n) ℂ → ℂ)
     (hf : f ∈ AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chC (p i).1 (p i).2) (γ : ℕ → ℂ)
     (hγ : PerelomovPopovGeneratingIdentity γ (univ.val.map fun a => (p a).2 + (if s = -I then 1 else -1) * ((p a).1 : ℂ) / 2 + ((n : ℂ) - 1) / 2))

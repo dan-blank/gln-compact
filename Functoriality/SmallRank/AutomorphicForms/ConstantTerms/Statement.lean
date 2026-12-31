@@ -74,38 +74,4 @@ noncomputable def Obj.Psi (g₀ : G) (u₀ : ℝ) (ξ : X) (a : GL (Fin (n + 1))
     o.C (ee n R ᵥ* ((cR a)⁻¹ : GL _ R).1) (o.m (cR a) * g₀) (o.Pi (cf a) ξ) (u₀ * (o.detAbsPlaces (cR a))⁻¹)
 end
 
-def EverywhereNonzeroVectors {ι : Type} (K : ι → Type) [∀ v, Field (K v)] (n : ℕ) : Set (Fin n → ∀ v, K v) :=
-  {x | ∀ v, ∃ i, x i v ≠ 0}
-
-def MirabolicSeriesExpansion : Prop :=
-  ∀ (F : Type) [Field F] [Countable F] (ι : Type) [Fintype ι] (K : ι → Type) [∀ v, Field (K v)]
-    [∀ v, Algebra F (K v)] [∀ v, TopologicalSpace (K v)] [∀ v, IsTopologicalRing (K v)]
-    [∀ v, T1Space (K v)] [∀ v, SecondCountableTopology (K v)] [Nonempty ι]
-    (Af : Type) [CommRing Af] [Algebra F Af] [TopologicalSpace Af] [IsTopologicalRing Af]
-    [SecondCountableTopology Af] (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    (X : Type) [AddCommGroup X] [Module ℂ X] (n : ℕ) (o : Obj n (∀ v, K v) Af G X),
-    DenseRange (algebraMap F (∀ v, K v)) → IsPsi F o.ψ₀ → Continuous o.m → Continuous o.w →
-    Continuous o.aR → (∀ x, 0 < o.aR x) → (∀ x, 0 < o.af x) →
-    (∀ x : Fˣ, o.af (Units.map (algebraMap F Af : F →* Af) x) =
-      (o.aR (Units.map (algebraMap F (∀ v, K v) : F →* ∀ v, K v) x))⁻¹) →
-    (∀ ξ, IsOpen {h | o.Pi h ξ = ξ}) →
-    (∀ υ ∈ NN (n + 1) Af, ∀ ξ, o.Lam (o.Pi υ ξ) = unipotentGenericCharacter (fun x => o.ψ₀ (0, x)) υ * o.Lam ξ) →
-    (∀ υ ∈ NN (n + 1) _, ∀ g, o.w (o.m υ * g) = unipotentGenericCharacter (fun x => o.ψ₀ (x, 0)) υ * o.w g) →
-    (∀ ξ, ContinuousOn (fun t : (Fin (n + 1) → ∀ v, K v) × G × ℝ => o.C t.1 t.2.1 ξ t.2.2)
-      (EverywhereNonzeroVectors K (n + 1) ×ˢ Set.univ ×ˢ Set.Ioi 0)) →
-    (∀ r ≠ 0, ∀ g ξ, ∀ u > 0, o.C (fun i => algebraMap F _ (r i)) g ξ u = o.c F r g ξ u) →
-    (∀ ξ, ∀ u > 0, ∃ S : G → ℝ, TendstoLocallyUniformly
-      (fun (s : Finset (Cos n F (ee n F))) g => ∑ y ∈ s, ‖o.term F y.1.out g ξ u‖) S atTop) →
-    ∀ [MeasurableSpace (NN (n + 1) ((∀ v, K v) × Af))] [BorelSpace (NN (n + 1) ((∀ v, K v) × Af))]
-      (ν : Measure (NN (n + 1) ((∀ v, K v) × Af))) (D : Set _), IsQuot (n + 1) F _ ν D →
-    ∀ g₀ u₀, 0 < u₀ → o.w g₀ * o.k u₀ ≠ 0 →
-    (∀ x ∈ EverywhereNonzeroVectors K (n + 1), ∀ g ξ, ∀ u > 0, ∀ γ : GL (Fin (n + 1)) F, o.C x g ξ u =
-      ((o.detAbsAwayFromPlaces (glAlgebraMap Af γ) ^ ex n : ℝ) : ℂ) * o.C (x ᵥ* ((glAlgebraMap (∀ v, K v) γ)⁻¹ : GL _ (∀ v, K v)).1)
-        (o.m (glAlgebraMap (∀ v, K v) γ) * g) (o.Pi (glAlgebraMap Af γ) ξ) (u * o.detAbsAwayFromPlaces (glAlgebraMap Af γ))) ∧
-    (∀ ξ, Continuous (o.Psi g₀ u₀ ξ)) ∧
-    (∀ ξ a, ∀ γ : GL (Fin (n + 1)) F, o.Psi g₀ u₀ ξ (glAlgebraMap ((∀ v, K v) × Af) γ * a) = o.Psi g₀ u₀ ξ a) ∧
-    (∀ ξ a h, cR h = 1 → o.Psi g₀ u₀ (o.Pi (cf h) ξ) a = o.Psi g₀ u₀ ξ (a * h)) ∧
-    (∀ ξ, ∫ υ in D, o.Psi g₀ u₀ ξ υ.1 * (unipotentGenericCharacter o.ψ₀ υ.1)⁻¹ ∂ν = o.w g₀ * o.k u₀ * o.Lam ξ) ∧
-    (∀ ξ, o.Lam ξ ≠ 0 → o.Psi g₀ u₀ ξ ≠ 0)
-
 end CellEstimates.MirabolicSeriesAndConstantTerms

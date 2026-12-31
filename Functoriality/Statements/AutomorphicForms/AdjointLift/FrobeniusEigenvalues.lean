@@ -17,9 +17,6 @@ open LocalCorrespondence LocalCorrespondence.LF
 open TransferCuspidality.R.LocalFrobeniusEigenvalues (EigAt)
 variable {x : LocalCorrespondence.LF} {n l : ℕ}
 
-theorem deg_mul (a b : x.W) : deg (a * b) = deg a + deg b := rfl
-theorem deg_inv (a : x.W) : deg a⁻¹ = - deg a := rfl
-
 theorem rho_one {V : WD x n} (h : V.Unr) {w : x.W} (hw : deg w = 0) : V.ρ w = 1 := by
   refine Matrix.mulVec_injective (funext fun a => ?_)
   have m : a ∈ V.inv := by rw [h.2]; trivial

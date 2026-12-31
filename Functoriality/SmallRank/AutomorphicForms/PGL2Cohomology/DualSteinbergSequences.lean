@@ -186,9 +186,6 @@ def steinL {M M' : Rep T Γ} (f : M ⟶ M') : (X.stein M).V →ₗ[T] (X.stein M
     rintro _ ⟨g, rfl⟩
     exact ⟨funPostcompLinear _ f g, funext fun p => (map_sub f.hom _ _).symm⟩)
 
-theorem steinL_mk {M M' : Rep T Γ} (f : M ⟶ M') (h : X.Flag → M.V) :
-    steinL X f (mkS X M h) = mkS X M' fun p => f.hom (h p) := rfl
-
 def steinMap {M M' : Rep T Γ} (f : M ⟶ M') : X.stein M ⟶ X.stein M' :=
   Rep.ofHom ⟨steinL X f, fun γ => LinearMap.ext fun q => by
     obtain ⟨h, rfl⟩ := steinbergMk_surjective X M q

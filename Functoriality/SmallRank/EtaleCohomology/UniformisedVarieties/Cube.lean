@@ -473,8 +473,6 @@ theorem continuous_openCubeInclusion : Continuous (cO (n := n)) :=
 theorem openCubeInclusion_injective : Function.Injective (cO (n := n)) := fun a b h =>
   openCubeLocalHomeo_injective (congrArg (fun w : (OpenCubeCylinder n).E => w.1.1) h)
 
-theorem xc_cO_eq_coord_zero (o : (OpenCubeOver n).E) : xc (cO o) = (o 0 : ℝ) := rfl
-
 theorem exists_openCubeInclusion_eq (w : (OpenCubeCylinder n).E) (h₁ : -1 < xc w) (h₂ : xc w < 1) : ∃ o, cO o = w := by
   refine ⟨Fin.cons (α := fun _ => Set.Ioo (-1 : ℝ) 1) ⟨xc w, h₁, h₂⟩ w.1.2, ?_⟩
   apply openCubeCylinder_injective
@@ -734,8 +732,6 @@ theorem cubeFibreInclusion_injective (t : Cube n) : Function.Injective (cubeFibr
   simpa [cubeFibreInclusion] using congrFun h 0
 
 theorem proj_cubeFibreInclusion (t : Cube n) (y : Ivl) : prj n (cubeFibreInclusion t y) = t := Fin.tail_cons (α := fun _ => Ivl) y t
-
-theorem cubeFibreInclusion_zero (t : Cube n) (y : Ivl) : cubeFibreInclusion t y 0 = y := rfl
 
 theorem range_cubeFibreInclusion (t : Cube n) : Set.range (cubeFibreInclusion t) = prj n ⁻¹' {t} := by
   ext x

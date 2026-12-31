@@ -11,7 +11,6 @@ noncomputable section
 namespace UnitaryBaseChange.UnitaryLiftFromAscent
 section gen
 variable {H : Type} [Group H] [TopologicalSpace H] {𝒲 : Submodule ℂ (H → ℂ)}
-theorem sub_val (h : SymplecticTransfer.IsRightInvariantSpace 𝒲) (g) (y : (invariantSubrepresentation 𝒲 h).Y) : ((invariantSubrepresentation 𝒲 h).π g y).1 = SymplecticTransfer.rt g y.1 := rfl
 theorem sub_adm (h : SymplecticTransfer.IrrAdmFn 𝒲) : SymplecticTransfer.Smooth (invariantSubrepresentation 𝒲 h.1).π → SymplecticTransfer.Admis (invariantSubrepresentation 𝒲 h.1).π := fun s => ⟨s, fun J hJ => by
   obtain ⟨W, hW, e⟩ := h.2.2.2.2 J hJ
   refine ⟨W.comap 𝒲.subtype, ?_, fun ξ hξ => e _ ξ.2 fun j hj => congrArg Subtype.val (hξ j hj)⟩

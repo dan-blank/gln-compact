@@ -2,7 +2,9 @@ import Functoriality.SmallRank.TraceFormula.CMBaseChange.PlaceCorrespondence
 import Functoriality.SmallRank.TraceFormula.CMBaseChange.GeometricComparison
 import Functoriality.SmallRank.TraceFormula.CMBaseChange.ArchimedeanDescent
 import Functoriality.SmallRank.HarmonicAnalysis.FiniteOrderFactorisation.ArchimedeanGroup
-import Functoriality.SmallRank.TraceFormula.CMBaseChange.SpectralSide
+import Functoriality.SmallRank.TraceFormula.CMBaseChange.SmoothTraceIdentity
+import Functoriality.SmallRank.TraceFormula.CMBaseChange.CuspidalExpansion
+import Functoriality.SmallRank.TraceFormula.CMBaseChange.Positivity
 import Functoriality.SmallRank.TraceFormula.CMBaseChange.Separation
 import Functoriality.SmallRank.TraceFormula.CMBaseChange.InductionStep
 import Functoriality.SmallRank.TraceFormula.CMBaseChange.TanneryLimit

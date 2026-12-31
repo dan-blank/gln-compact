@@ -787,7 +787,6 @@ theorem eG_snd_val_of_rational (δ : A.G) {b : A.B} (h : δ.1.val = 1 ⊗ₜ[d.K
 theorem p2_eG_val_of_rational (δ : A.G) {b : A.B} (h : δ.1.val = 1 ⊗ₜ[d.K] b) (u : Pl d.K) (hu : u ≠ s) (hu' : u ≠ conjPlace d.K s) :
     (p2 d u (t.eG δ).1.1).val = A.ψ u hu hu' (1 ⊗ₜ[d.K] b) := by
   rw [t.G_u δ u hu hu', TwistedShimuraCohomology.cw, h]; simp [pr]
-theorem p2_val (g : G2 d) (u : Pl d.K) : (p2 d u g).val = g.1.val.map (DefiniteUnitaryGroup.ev u) := rfl
 theorem eΓ_s (g : G2 d) : (t.eΓ g).2.val = g.1.val.map (DefiniteUnitaryGroup.ev s) := by rw [t.Γ_s]; rfl
 theorem eΓ_u (g : G2 d) (u : Pl d.K) (hu : u ≠ s) (hu' : u ≠ conjPlace d.K s) :
     (p2 d u (t.eΓ g).1.1).val = g.1.val.map (DefiniteUnitaryGroup.ev u) := by rw [t.Γ_u g u hu hu']; rfl
@@ -1491,7 +1490,6 @@ namespace HilbertGaloisRepresentation
 namespace SimilitudeLocalConditions
 variable {d : CMQuaternionData} {s : Pl d.K} {A : InvolutiveAlgebraData d s}
 theorem M_mul (a b : A.B0) : M0 A (a * b) = M0 A a * M0 A b := by simp only [M0, map_mul]
-theorem M_one : M0 A 1 = 1 := by simp only [M0, map_one]
 theorem A_conj (e : A.B0ˣ) (x : A.B0) : A.trd (e * x * e⁻¹.val) = A.trd x ∧ A.reducedNorm₂ (e * x * e⁻¹.val) = A.reducedNorm₂ x := by
   constructor
   · apply (rF (Ch.p0 A)).injective

@@ -445,12 +445,6 @@ theorem order_uniformiser {ϖ : (Fv v)ˣ} (hϖ : Unif ϖ) : od ϖ = 1 := by
 theorem up_unit (ϖ : (Fv v)ˣ) {t : (Fv v)ˣ} (h : Valued.v (t : Fv v) = 1) : up ϖ t = t := by
   simp [up, od_eq_zero_of_valued_eq_one h]
 
-theorem tame_ne {χ : Fv v → ℂ} (hχ : IsTameChar v χ) {t : (Fv v)ˣ} (h : Valued.v (t : Fv v) = 1) : χ t ≠ 0 := fun e => by
-  have := hχ.2.1 t (t⁻¹ : (Fv v)ˣ) h (by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, h, inv_one])
-  rw [e, zero_mul, Units.mul_inv, hχ.1] at this
-  exact one_ne_zero this
-
 theorem mkChr {χ : Fv v → ℂ} (hχ : IsTameChar v χ) {ϖ : (Fv v)ˣ} (hϖ : Unif ϖ) {c : ℂ} (c0 : c ≠ 0) :
     ∃ Ξ : (Fv v)ˣ →* ℂˣ, Continuous Ξ ∧ (∀ t : (Fv v)ˣ, Valued.v (t : Fv v) = 1 → (Ξ t : ℂ) = χ t) ∧ (Ξ ϖ : ℂ) = c := by
   let f : (Fv v)ˣ →* ℂ :=

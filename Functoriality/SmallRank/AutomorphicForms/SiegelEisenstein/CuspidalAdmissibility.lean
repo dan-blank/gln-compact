@@ -218,7 +218,6 @@ theorem cont_π (π : Cusp K (Fin n)) {φ} (hφ : φ ∈ π.1) : Continuous φ :
   rw [this]
   exact (Complex.continuous_exp.comp (continuous_const.mul (Complex.continuous_ofReal.comp continuous_logNormDet))).mul
     (c1.comp continuous_normOneProj)
-theorem mem_G1_of_mem_KA {k : AutomorphicRepresentationsGL.GA K (Fin n)} (hk : k ∈ AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) : k ∈ AutomorphicRepresentationsGL.G1 K (Fin n) := AutomorphicRepresentationsGL.Loc.KA_le_G1 heckeAbs hk
 def CuspFormsOfCompactType (π : Cusp K (Fin n)) (T : Submodule ℂ (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n → ℂ)) : Submodule ℂ (AutomorphicRepresentationsGL.GA K (Fin n) → ℂ) where
   carrier := VectorsWithPrescribedKTypes π T
   zero_mem' := ⟨zero_mem _, fun a => T.zero_mem⟩

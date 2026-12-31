@@ -1,2 +1,0 @@
-import Functoriality.TensorProducts.JacquetIntegral.Reduction
-theorem FontaineMazurTheory.jStd : FontaineMazurTheory.JacquetMapOnStandardModule := FontaineMazurTheory.J.jStd_of FontaineMazurTheory.J.splittingOfFiniteDimExpansion_holds

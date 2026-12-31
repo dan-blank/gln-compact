@@ -1,5 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.SerreNebentypus.Deformations
-import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.FlatLift
+import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.UnramifiedFamily
+import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.OrdinaryFamily
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial

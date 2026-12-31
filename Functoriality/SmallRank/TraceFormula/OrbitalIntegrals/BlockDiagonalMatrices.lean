@@ -24,7 +24,6 @@ def oK : Subring K where
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   zero_mem' := by simp
   neg_mem' {a} ha := by simpa using ha
-theorem mem_integers_iff_norm_le_one₁₉ {x : K} : x ∈ oK K ↔ ‖x‖ ≤ 1 := Iff.rfl
 theorem norm_of_integral {x : K} (h : IsIntegral (oK K) x) : ‖x‖ ≤ 1 := by
   obtain ⟨Q, hQ, e⟩ := h
   by_contra hx

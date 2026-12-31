@@ -73,7 +73,6 @@ def lm (z : MM 𝕜) : MM 𝕜 →L[ℝ] MM 𝕜 := LinearMap.toContinuousLinear
     map_smul' := fun c y => funext₂ fun a b => by
       show (Matrix.of z * (c • Matrix.of y)) a b = _
       rw [Matrix.mul_smul]; rfl }
-theorem rightMul_apply₂ (y z : MM 𝕜) : Matrix.of (rm y z) = Matrix.of z * Matrix.of y := rfl
 theorem lm_ap (y z : MM 𝕜) : Matrix.of (lm z y) = Matrix.of z * Matrix.of y := rfl
 theorem leftMul_eq_rightMul (y z : MM 𝕜) : lm z y = rm y z := rfl
 def InverseInCoordinates (x : MM 𝕜) : MM 𝕜 := fun a b => (Matrix.of x)⁻¹ a b

@@ -20,14 +20,6 @@ theorem normalizedHermitianFormAction_posDef_det (g : GL (Fin 2) ℂ) {Q : Matri
   rw [Matrix.det_smul, Fintype.card_fin, Matrix.det_mul, Matrix.det_mul, hd, Matrix.det_conjTranspose, mul_one]
   exact det_cancel g
 
-theorem continuous_normalizedHermitianFormAction : Continuous fun p : GL (Fin 2) ℂ × Matrix (Fin 2) (Fin 2) ℂ => normalizedHermitianFormAction p.1 p.2 := by
-  unfold normalizedHermitianFormAction
-  have hi : Continuous fun p : GL (Fin 2) ℂ × Matrix (Fin 2) (Fin 2) ℂ => (p.1⁻¹).val :=
-    Units.continuous_coe_inv.comp continuous_fst
-  exact (Complex.continuous_ofReal.comp (continuous_norm.comp
-    (Units.continuous_val.comp continuous_fst).matrix_det)).smul
-    ((hi.matrix_conjTranspose.matrix_mul continuous_snd).matrix_mul hi)
-
 theorem continuous_normalizedHermitianFormAction_comp {X : Type} [TopologicalSpace X] {f : X → GL (Fin 2) ℂ} {g : X → Matrix (Fin 2) (Fin 2) ℂ}
     (hf : Continuous f) (hg : Continuous g) : Continuous fun x => normalizedHermitianFormAction (f x) (g x) := by
   unfold normalizedHermitianFormAction
@@ -302,9 +294,6 @@ theorem alg_O (z : 𝓞 E) : algebraMap E (FiniteAdeles₄ E) (z : E) ∈ Integr
   have : ev v (algebraMap E (FiniteAdeles₄ E) (z : E)) = toV v (z : E) := rfl
   rw [this]
   exact SymplecticTransfer.norm_toCompletion_integer_le_one z
-theorem Bd.scale {d : E} {x : FiniteAdeles₄ E} (z : 𝓞 E) (h : Bd d x) : Bd (z * d) x := by
-  have := (IntegralFiniteAdeles₃ E).mul_mem (alg_O z) h
-  unfold Bd; rw [map_mul, mul_assoc]; exact this
 theorem Bd_sum {ι : Type} (s : Finset ι) {d : E} {f : ι → FiniteAdeles₄ E} (h : ∀ i ∈ s, Bd d (f i)) : Bd d (∑ i ∈ s, f i) := by
   unfold Bd; rw [Finset.mul_sum]; exact sum_mem h
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -655,9 +644,6 @@ open ArithmeticGroupCohomology LocalHarmonicAnalysis.FlathNumberField
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
-theorem smul_mk (γ : GL (Fin 2) E) (x : HyperbolicThreeSpaces E) (w : AutomorphicRepresentationsGL.CP E) :
-    (ProjGenLinGroup.mk γ • x).1 w = normalizedHermitianFormAction (atC w γ) (x.1 w) := rfl
-
 theorem archHeightPGL_e0 (Q : HyperbolicThreeSpaces E) : archHeightPGL Q (![1, 0] : Fin 2 → E) = ∏ w, hermitianFormValue (Q.1 w) e0 := by
   refine Finset.prod_congr rfl fun w _ => ?_
   have : (fun i => AutomorphicRepresentationsGL.coE w ((![1, 0] : Fin 2 → E) i)) = e0 := by
@@ -925,9 +911,6 @@ theorem upperUnipotent_add₂ (a b : R) : un (a + b) = un a * un b := Units.ext 
   simp [upperUnipotent_val₆, add_comm])
 theorem upperUnipotent_zero₄ : un (0 : R) = 1 := Units.ext (by simp [upperUnipotent_val₆, Matrix.one_fin_two])
 theorem upperUnipotent_neg₂ (a : R) : un (-a) = (un a)⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← upperUnipotent_add₂, neg_add_cancel, upperUnipotent_zero₄])
-theorem upperUnipotent_sub (a b : R) : un (a - b) = un a * (un b)⁻¹ := by rw [sub_eq_add_neg, upperUnipotent_add₂, upperUnipotent_neg₂]
-theorem generalLinearGroup_map_un (f : R →+* R') (a : R) : Matrix.GeneralLinearGroup.map f (un a) = un (f a) := Units.ext (by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [upperUnipotent_val₆])
 theorem un_nsmul_eq_pow (m : ℕ) (a : R) : un (m • a) = un a ^ m := by
   induction m with
   | zero => simp [upperUnipotent_zero₄]

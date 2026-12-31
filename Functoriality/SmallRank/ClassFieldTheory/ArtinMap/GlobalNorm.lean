@@ -149,14 +149,6 @@ theorem globalArtinMap_norm (hc : CFT) (h : k ≤ L) {b : IdeleGroup₄ L} {a : 
   obtain ⟨Φ, h0, h1⟩ := F.exists_galoisAbelianization_conj (H := Gal L) (H' := Gal k) 1 fun g hg => by simpa using Gal_anti h hg
   simp only [one_mul, inv_one, mul_one] at h1
   rw [← F.globalArtinMap_of_isIdeleNorm hc h0 h1 hn, hb, h1 g g' e]
-theorem hecke_norm (hc : CFT) (h : k ≤ L) {A : Type} [CommGroup A] [TopologicalSpace A] [T2Space A]
-    {χ : Gal k →* A} (hχ : Continuous χ) {b : IdeleGroup₄ L} {a : IdeleGroup₄ k} (hn : IsIdeleNorm₂ h b a) :
-    hecke L (χ.comp (Subgroup.inclusion (Gal_anti h))) b = hecke k χ a := by
-  obtain ⟨g, e⟩ := F.toAb_surj (globalArtinMap₂ L b)
-  have h1 : Continuous (χ.comp (Subgroup.inclusion (Gal_anti h))) :=
-    hχ.comp (Continuous.subtype_mk continuous_subtype_val _)
-  rw [F.hecke_spec h1 b g e,
-    F.hecke_spec hχ a (Subgroup.inclusion (Gal_anti h) g) (globalArtinMap_norm hc h hn g _ rfl e)]; rfl
 end WeilDeligneTheory
 end
 end

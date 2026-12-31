@@ -91,8 +91,6 @@ theorem mat_unipotentSection (x : Fin n → SemilocalCompletion v) : mat (uX x) 
 theorem emb_row (h : LocalEvenUnitary n v) (M : Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) (SemilocalCompletion v)) (b) : (mat (UnitaryLift.emb h) * M) (.inr ()) b = M (.inr ()) b := by
   simp [mat_emb, mul_apply, Fintype.sum_sum_type]
 theorem mat_uX_inr_inl_inr (x : Fin n → SemilocalCompletion v) (i) : mat (uX x) (.inr ()) (.inl (.inr i)) = x i := by simp [mat_unipotentSection]
-theorem mat_uX_inr_inl_inl (x : Fin n → SemilocalCompletion v) (i) : mat (uX x) (.inr ()) (.inl (.inl i)) = 0 := by simp [mat_unipotentSection]
-theorem mat_uX_inr_inr (x : Fin n → SemilocalCompletion v) : mat (uX x) (.inr ()) (.inr ()) = 1 := by simp [mat_unipotentSection]
 theorem mat_inv (g : LocalOddUnitary n v) : mat g⁻¹ = UnitaryLift.OddFormMatrix n _ * (mat g)ᴴ * UnitaryLift.OddFormMatrix n _ := by
   have h : mat g * UnitaryLift.OddFormMatrix n _ * (mat g)ᴴ = UnitaryLift.OddFormMatrix n _ := g.2
   have e : mat g * (UnitaryLift.OddFormMatrix n _ * (mat g)ᴴ * UnitaryLift.OddFormMatrix n _) = 1 := by
@@ -621,7 +619,6 @@ theorem unipotentElement_mul (x y : Fin n → A) (b c hb hc) :
   rw [mat_unipotentElement, mat_unipotentElement, mat_unipotentElement]
   ext ((i | i) | u) ((j | j) | u') <;>
     (simp [mul_apply, Fintype.sum_sum_type, one_apply, vecMulVec_apply]; try ring)
-theorem unipotentElement_congr {x : Fin n → A} {b b' hb hb'} (e : b = b') : uG x b hb = uG x b' hb' := by subst e; rfl
 theorem emb_siegelUnipotent (d : Skew n A) : UnitaryLift.emb (nH d) = uG 0 d.1 (by have h : d.1ᴴ = -d.1 := d.2; simp [h]) := by
   refine Subtype.ext (Units.ext ?_)
   change fromBlocks (fromBlocks 1 d.1 0 1) 0 0 1 = mat (uG _ _ _)

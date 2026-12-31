@@ -568,17 +568,6 @@ theorem sum_lt (f : ℕ → ℝ) (hj : j ≤ n) : ∑ a : Fin n with a.val < j, 
     ← Finset.sum_range_add_sum_Ico _ hj]
   rw [Finset.sum_congr rfl (fun i hi => if_pos (Finset.mem_range.1 hi)),
     Finset.sum_congr rfl (fun i hi => if_neg (not_lt.2 (Finset.mem_Ico.1 hi).1)), Finset.sum_const_zero, add_zero]
-theorem two_mul_sj_re_rhoB (hj : j ≤ n) : 2 * LocalHarmonicAnalysis.Lr.L.sj j (fun a : Fin n => (rhoB n a).re) = j * ((n : ℝ) - j) := by
-  simp only [LocalHarmonicAnalysis.Lr.L.sj, LocalHarmonicAnalysis.Lr.L.rho_re]
-  rw [sum_lt (fun i => ((n : ℝ) - 1) / 2 - i) hj, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  have : (∑ i ∈ Finset.range j, (i : ℝ)) * 2 = j * ((j : ℝ) - 1) := by
-    rcases Nat.eq_zero_or_pos j with rfl | h
-    · simp
-    · have := Finset.sum_range_id_mul_two j
-      have e : ((∑ i ∈ Finset.range j, i : ℕ) : ℝ) * 2 = ((j * (j - 1) : ℕ) : ℝ) := by exact_mod_cast this
-      rw [Nat.cast_mul, Nat.cast_sub h, Nat.cast_one, Nat.cast_sum] at e
-      exact e
-  linarith
 theorem sj_smul_vv (hj : j < n) (s : ℝ) : LocalHarmonicAnalysis.Lr.L.sj j (s • vv n) = s * j := by
   simp only [LocalHarmonicAnalysis.Lr.L.sj, Pi.smul_apply, smul_eq_mul]
   have e : ∀ a : Fin n, s * vv n a = (fun i : ℕ => s * (if i + 1 = n then (1 : ℝ) - n else 1)) a.val := fun a => rfl

@@ -11,19 +11,6 @@ def hkT (j : ℕ) : Module.End ℤ (CosetFreeModule w) := UnitarySimilitudeShimu
 def hlp (q : ℕ) : MvPolynomial ℕ ℤ :=
   hev q MvPolynomial.X ((q : MvPolynomial ℕ ℤ) ^ 2 * MvPolynomial.X 5 ^ 2) +
     (q : MvPolynomial ℕ ℤ) * MvPolynomial.X 5 * hod q MvPolynomial.X ((q : MvPolynomial ℕ ℤ) ^ 2 * MvPolynomial.X 5 ^ 2)
-def HeckeEichlerShimuraOrdinary : Prop := ∀ (E : Type) [Field E] [NumberField E] (w : AutomorphyLiftingStatement.Pl E) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)) (α : Type)
-  (π : LocalGL4 w ⧸ KLf w → α) (φ : LocalGL4 w ⧸ KLf w → LocalGL4 w ⧸ KLf w), Module.finrank (DefiniteUnitaryGroup.Ew E w) W = 2 →
-  (∀ δ δ' : LocalGL4 w, SameInv W W δ δ' → π δ = π δ') → (∀ δ : LocalGL4 w, IsFLat W δ (φ δ).out) →
-  ∃ θ : MvPolynomial ℕ ℤ →ₐ[ℤ] Module.End ℤ (α →₀ ℤ),
-    (∀ j, j ≤ 4 → Finsupp.lmapDomain ℤ ℤ π ∘ₗ hkT w j = θ (MvPolynomial.X j) ∘ₗ Finsupp.lmapDomain ℤ ℤ π) ∧
-    Finsupp.lmapDomain ℤ ℤ π ∘ₗ Finsupp.lmapDomain ℤ ℤ φ = θ (MvPolynomial.X 5) ∘ₗ Finsupp.lmapDomain ℤ ℤ π ∧
-    θ (MvPolynomial.X 0) = 1 ∧ θ (hlp (UnitarySimilitudeShimura.qw w)) = 0
-def HeckeActionNonOrdinary : Prop := ∀ (E : Type) [Field E] [NumberField E] (w : AutomorphyLiftingStatement.Pl E) (W₁ W₂ : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)) (α : Type)
-  (π : LocalGL4 w ⧸ KLf w → α), W₁ ≤ W₂ → Module.finrank (DefiniteUnitaryGroup.Ew E w) W₁ ≤ 1 → 3 ≤ Module.finrank (DefiniteUnitaryGroup.Ew E w) W₂ →
-  (∀ δ δ' : LocalGL4 w, SameInv W₁ W₂ δ δ' → π δ = π δ') →
-  ∃ θ : MvPolynomial ℕ ℤ →ₐ[ℤ] Module.End ℤ (α →₀ ℤ),
-    (∀ j, j ≤ 4 → Finsupp.lmapDomain ℤ ℤ π ∘ₗ hkT w j = θ (MvPolynomial.X j) ∘ₗ Finsupp.lmapDomain ℤ ℤ π) ∧
-    θ (MvPolynomial.X 0) = 1 ∧ θ (UnitarySimilitudeShimura.CC.Pres 4 (UnitarySimilitudeShimura.qw w)) = 0
 end MiddleDegreeVanishing
 end
 end
@@ -38,22 +25,6 @@ def latWt {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {n : ℕ
     A.Pts →₀ Λ :=
   Finsupp.mapRange (Int.cast : ℤ → Λ) (by simp)
     (Finsupp.mapDomain (fun x : LocalGL4 w ⧸ KLf w => (G.pt (G.act p x.out)).red) (ev (Finsupp.single (δ : LocalGL4 w ⧸ KLf w) 1)))
-def Realise (Λ : Type) [CommRing Λ] (l : ℕ) : Prop := ∀ (O K : Type) [CommRing O] [Field K] [Algebra O K] [Trait O K]
-  (n : ℕ) (A : SmoothAmbientOverTrait O K n) (E : Type) [Field E] [NumberField E] (w : AutomorphyLiftingStatement.Pl E) (G : Geo A w) [IsAlgClosed (ResidueField O)] [Good A.fs]
-  (cl : ℕ → CorrespondenceWithTrace Λ A.fs), IsUnit (l : O) → (l : ResidueField O) ≠ 0 →
-  (∀ j, 1 ≤ j → j ≤ 4 → (∀ x' x, (cl j).Rel x' x ↔ (G.T j).Rel x' x) ∧ IsProper (cl j).c₁ ∧
-    ∀ (p : G.P) (μ : A.Pts →₀ Λ), {x' | (G.T j).Rel x' (G.pt p).red}.Finite →
-      (∀ x', μ x' = (Nat.card {y : Sp O ⟶ (G.T j).C // y ≫ (G.T j).c₂ = (G.pt p).1 ∧
-        ∃ r : A.Lifts, r.1 = y ≫ (G.T j).c₁ ∧ r.red = x'} : Λ)) → (cl j).IsCorrespondenceWeight (G.pt p).red μ) →
-  (∀ x' x : A.Pts, (cl 5).Rel x' x ↔ x'.1 = x.1 ≫ G.F) →
-  (∀ x : A.Pts, (cl 5).IsCorrespondenceWeight x (Finsupp.single (x.map G.F G.F_over) 1)) →
-  (∀ s₂ s₁ (h : s₂.ClosedPairMapsTo G.F s₁), ∃ h' : (cl 5).Adm s₂ s₁, ∀ n y, (cl 5).IsCorrespondenceImage h' n y (localisedCohomologyPullback h n y)) →
-  ∀ (s : ClosedPair A.Xs) (hs : ∀ j, 1 ≤ j → j ≤ 5 → IsStableStratum (cl j) s) (b : ℤ),
-    ∃ θ : MvPolynomial ℕ ℤ →ₐ[ℤ] Module.End Λ (LocallyClosedCohomology Λ s b),
-      (∀ j (h : 1 ≤ j ∧ j ≤ 5) y, (cl j).IsCorrespondenceImage (hs j h.1 h.2) b y (θ (MvPolynomial.X j) y)) ∧
-      θ (MvPolynomial.X 0) = 1 ∧ θ (hlp (UnitarySimilitudeShimura.qw w)) = 0 ∧
-      (∀ (hS : s.ClosedPairMapsTo G.S.hom s), θ (MvPolynomial.X 4) = localisedCohomologyPullback hS b) ∧
-      (s.T \ s.T' ⊆ G.Y \ G.B → θ (UnitarySimilitudeShimura.CC.Pres 4 (UnitarySimilitudeShimura.qw w)) = 0)
 def ResultantIdealMembership : Prop := ∀ q : ℕ, eres q MvPolynomial.X ((q : MvPolynomial ℕ ℤ) ^ 2 * MvPolynomial.X 4) ^ 3 *
   eres q MvPolynomial.X ((q : MvPolynomial ℕ ℤ) ^ 4 * MvPolynomial.X 4) ∈ Ideal.span {hlp q,
     (MvPolynomial.X 5 ^ 2 - MvPolynomial.X 4) ^ 3 * (MvPolynomial.X 5 ^ 2 - (q : MvPolynomial ℕ ℤ) ^ 2 * MvPolynomial.X 4)}

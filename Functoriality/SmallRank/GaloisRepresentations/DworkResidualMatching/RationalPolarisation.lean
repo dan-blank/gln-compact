@@ -24,127 +24,9 @@ def InverseTransposeHom₅ (n : ℕ) (K : Type) [Field K] : GL (Fin n) K →* GL
 
 theorem TH_val (g : GL (Fin n) K) : (InverseTransposeHom₅ n K g).val = (g⁻¹).valᵀ := rfl
 
-theorem sc_mul_val (a : Kˣ) (g : GL (Fin n) K) : (sc n K a * g).val = (a : K) • g.val := by
-  rw [Units.val_mul, sc_val, Matrix.smul_mul, one_mul]
-
-theorem env (p : ℕ) [Fact p.Prime] [CharP K p] [IsAlgClosed K] (hn : 0 < n) :
-    Env (sc n K) (InverseTransposeHom₅ n K) (Phi p n K) Matrix.GeneralLinearGroup.det p n where
-  hs := sc_central
-  inj := fun a b h => by
-    have h1 : (sc n K a).val ⟨0, hn⟩ ⟨0, hn⟩ = (sc n K b).val ⟨0, hn⟩ ⟨0, hn⟩ := by rw [h]
-    rw [sc_val, sc_val] at h1
-    exact Units.ext (by simpa using h1)
-  hT := fun a => Units.ext (by
-    rw [TH_val, ← map_inv, sc_val, Matrix.transpose_smul, Matrix.transpose_one])
-  TT := C.InnerOuterScalars.T_T
-  hΦ := Phi_sc p
-  ΦT := fun g => Units.ext (Matrix.ext fun i j => by
-    rw [Phi_apply, TH_val, TH_val, ← map_inv, Matrix.transpose_apply, Matrix.transpose_apply, Phi_apply])
-  hd := det_sc
-  root := root p
-
-theorem schur [IsAlgClosed K] {H : Subgroup G} (pos : 0 < n) {ρ : Rep n K} (irr : Irr H ρ)
-    (X : Matrix (Fin n) (Fin n) K) (c : ∀ h ∈ H, X * (ρ h).val = (ρ h).val * X) : ∃ μ : K, X = μ • 1 := by
-  have : Nonempty (Fin n) := ⟨⟨0, pos⟩⟩
-  obtain ⟨μ, hμ⟩ := Module.End.exists_eigenvalue (Matrix.toLin' X)
-  let V := Module.End.eigenspace (Matrix.toLin' X) μ
-  have hV : ∀ v, v ∈ V ↔ X.mulVec v = μ • v := fun v => by
-    rw [Module.End.mem_eigenspace_iff]; rfl
-  have inv : ∀ h ∈ H, ∀ v ∈ V, (ρ h).val.mulVec v ∈ V := fun h hh v hv => by
-    rw [hV] at hv ⊢
-    rw [Matrix.mulVec_mulVec, c h hh, ← Matrix.mulVec_mulVec, hv, Matrix.mulVec_smul]
-  rcases irr V inv with e | e
-  · exact (hμ (by simpa [V] using e)).elim
-  · refine ⟨μ, ?_⟩
-    ext i j
-    have hj : Pi.single j 1 ∈ V := e ▸ Submodule.mem_top
-    have := congrFun ((hV _).1 hj) i
-    simpa [Matrix.mulVec_single, Matrix.one_apply, Pi.single_apply, eq_comm] using this
-
-theorem irr_sc {H : Subgroup G} {ρ ρ' : Rep n K} (ν : G → Kˣ) (irr : Irr H ρ)
-    (h : ∀ g ∈ H, ρ' g = sc n K (ν g) * ρ g) : Irr H ρ' := fun V hV => irr V fun g hg v hv => by
-  have := V.smul_mem ((ν g)⁻¹ : Kˣ).val (hV g hg v hv)
-  rwa [h g hg, sc_mul_val, Matrix.smul_mulVec, smul_smul, Units.inv_mul, one_smul] at this
-
-theorem pol_iff (u : Kˣ) (y x J : GL (Fin n) K) :
-    (u : K) • y.val = J.val * ((x⁻¹).val)ᵀ * J⁻¹.val ↔ sc n K u * y = J * InverseTransposeHom₅ n K x * J⁻¹ := by
-  rw [← sc_mul_val, ← TH_val, ← Units.val_mul, ← Units.val_mul, Units.val_inj]
 end
 end B
 
-open DworkFamily.C.ProjectiveNormaliserDeterminant DworkFamily.R.B in
-theorem rat : ResidualRepRationality := by
-  intro hOM N n p _ L ρb hn hn2 hpn cm ok
-  have hp : p.Prime := Fact.out
-  have E := env (n := n) (K := kl p) p hn.pos
-  obtain ⟨om, hb, hom⟩ := hOM p N
-  have hu : ∀ g (b : ZMod p), ActsOnRootsOfUnityByPow p g b → ((b.val : ℕ) : kl p) ^ (N - 2) = ((om g)⁻¹ : (kl p)ˣ) := fun g b h =>
-    (Units.inv_eq_of_mul_eq_one_right (hom g b h)).symm
-  have hup : ∀ g, (om g)⁻¹ ^ p = (om g)⁻¹ := fun g => by
-    obtain ⟨b, h⟩ := hb g
-    apply Units.ext
-    rw [Units.val_pow_eq_pow_val, ← hu g b h, ← pow_mul, mul_comm, pow_mul]
-    congr 1
-    exact map_natCast (frobenius (kl p) p) _
-  have conv : ∀ (ρ : Rep n (kl p)) (s : G) (J : GL (Fin n) (kl p)),
-      (∀ g ∈ Gal L, ∀ b : ZMod p, ActsOnRootsOfUnityByPow p g b → ((b.val : ℕ) : kl p) ^ (N - 2) • (ρ (s * g * s⁻¹)).val =
-        J.val * ((ρ g)⁻¹.val)ᵀ * J⁻¹.val) ↔
-      ∀ g ∈ Gal L, sc n _ (om g)⁻¹ * ρ (s * g * s⁻¹) = J * InverseTransposeHom₅ n _ (ρ g) * J⁻¹ := fun ρ s J => by
-    constructor
-    · intro h g hg
-      obtain ⟨b, h'⟩ := hb g
-      rw [← pol_iff, ← hu g b h']
-      exact h g hg b h'
-    · intro h g hg b h'
-      rw [hu g b h', pol_iff]
-      exact h g hg
-  have le : Gal L ≤ Gal (PolarisedDeformation.kp L) := IntermediateField.fixingSubgroup_antitone cm.le
-  have hcop : Nat.Coprime n (2 * (p - 1)) := by
-    refine Nat.Coprime.mul_right ((Nat.coprime_primes hn Nat.prime_two).2 hn2) ?_
-    rw [hn.coprime_iff_not_dvd]
-    exact fun h => hpn ((Nat.modEq_iff_dvd' hp.one_lt.le).2 h).symm
-  obtain ⟨ρ₀, χ, h0, hfix, hχ⟩ := ok.fix
-  have hχ' : ∀ g ∈ Gal L, ρb g = sc n _ (χ g) * ρ₀ g := fun g hg =>
-    Units.ext (by rw [sc_mul_val]; exact hχ g hg)
-  obtain ⟨Z, ν, a, hZ, ha, h1⟩ := main E hp.one_lt.le hn.pos hcop le cm.two ρb
-    (fun g => χ g ^ p * (χ g)⁻¹) (fun g => (om g)⁻¹) ok.hom
-    (fun g hg => by
-      rw [hχ' g hg, map_mul, E.hΦ, (fix_iff p _).1 (hfix g hg), ← mul_assoc, ← map_mul,
-        inv_mul_cancel_right])
-    (fun g _ => hup g)
-    (fun c hc hc' => by
-      obtain ⟨J, hJ⟩ := ok.pol c hc hc'
-      exact ⟨J, (conv ρb c J).1 hJ⟩)
-  have irr : Irr (Gal L) (fun g => Z * ρb g * Z⁻¹) := irr_sc ν ok.irr hZ
-  have pol : ∀ s ∈ Gal (PolarisedDeformation.kp L), s ∉ Gal L → ∃ J : GL (Fin n) (kl p), ∀ g ∈ Gal L,
-      sc n _ (om g)⁻¹ * (Z * ρb (s * g * s⁻¹) * Z⁻¹) = J * InverseTransposeHom₅ n _ (Z * ρb g * Z⁻¹) * J⁻¹ := by
-    intro c hc hc'
-    obtain ⟨J, hJ⟩ := ok.pol c hc hc'
-    refine ⟨Z * J * (InverseTransposeHom₅ n _ Z)⁻¹, fun g hg => ?_⟩
-    have := (conv ρb c J).1 hJ g hg
-    rw [mul_assoc Z, ← cs E, ← mul_assoc (sc n _ _), this]
-    simp only [map_mul, map_inv]
-    group
-  refine ⟨Z, ⟨fun g hg h hh => ?_, ?_, ⟨ρ₀, fun g => ν g * χ g, h0, hfix, fun g hg => ?_⟩, irr,
-    fun c hc hc' => ?_⟩, fun c hc hc' => ?_⟩
-  · show Z * ρb (g * h) * Z⁻¹ = Z * ρb g * Z⁻¹ * (Z * ρb h * Z⁻¹)
-    rw [ok.hom g hg h hh]; group
-  · obtain ⟨M, hM, hs⟩ := ok.sm
-    exact ⟨M, hM, fun g hg hg' => by
-      show Z * ρb g * Z⁻¹ = 1
-      rw [hs g hg hg', mul_one, mul_inv_cancel]⟩
-  · show (Z * ρb g * Z⁻¹).val = _
-    rw [hZ g hg, hχ' g hg, ← mul_assoc, ← map_mul, sc_mul_val]
-  · obtain ⟨J, hJ⟩ := pol c hc hc'
-    exact ⟨J, (conv (fun g => Z * ρb g * Z⁻¹) c J).2 hJ⟩
-  · obtain ⟨J, hJ⟩ := pol c hc hc'
-    refine ⟨J, ?_, (conv (fun g => Z * ρb g * Z⁻¹) c J).2 hJ⟩
-    obtain ⟨μ, hμ⟩ := fin E (· ∈ Gal L) (fun g => Z * ρb g * Z⁻¹) (fun g => Z * ρb (c * g * c⁻¹) * Z⁻¹)
-      (fun g => (om g)⁻¹) a (fun g => a (c * g * c⁻¹)) J (fun g _ => hup g) ha
-      (fun g hg => ha _ (nrm le cm.two hc hc' hg)) hJ (h1 c hc hc') (fun V hV => by
-        obtain ⟨e, he⟩ := schur hn.pos irr V.val fun g hg => congrArg Units.val (hV g hg)
-        exact exists_sc_of_val hn.pos V e he)
-    exact ⟨μ, by rw [← sc_mul_val]; exact (fix_iff p _).2 hμ⟩
 end DworkFamily.R
 end
 end
@@ -528,11 +410,4 @@ theorem good : GoodParameterAtPrime := by
 
 end DworkFamily.R
 end
-end
-section
-namespace DworkFamily
-open R
-theorem res : ResidualMatchingPoint := reductionToRationalPolarisation_holds₂ rat om (res2_of sig img gm om prx spc polarisation_matrix_form C.brauerNesbittIrreducibleCase_holds tf0 goursatTransport_holds targetRepModP_holds targetRepModL_holds key referencePointDivisionPlace_holds R.rfl referencePointComplexConj_holds fi kx moretBaillyAdjointAction_holds
-  exists_place_representatives_division good out trl_holds unr)
-end DworkFamily
 end

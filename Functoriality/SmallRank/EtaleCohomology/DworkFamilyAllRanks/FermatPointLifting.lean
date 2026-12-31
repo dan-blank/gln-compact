@@ -443,17 +443,6 @@ end FermatPointLifting
 
 theorem jl : T.FermatPointLifting₂ := FermatPointLifting.jl
 
-theorem jc : T.LefschetzNumberAffineCountAllRanks := by
-  intro l _ k _ w v M m X i ξ η α hα s r Q _ _ _ h hE hη _ hs hr hQ _
-  subst hQ
-  have hp : UnitarySimilitudeShimura.IsProj (i ≫ ProjSpace.π _ M) := ⟨M, i, by have := h.1; infer_instance, rfl⟩
-  obtain ⟨hf, hc⟩ := FermatPointLifting.main_card v h (fun l => (ξ l : UnitarySimilitudeShimura.LocalizedIntegers w)) (fun l => UnitaryShimuraModels.AffineOrdinaryLocusAux.piP v.P (η l))
-    (fun l => FermatPointLifting.inv_res v (hη l)) hE hα r hr
-  have e1 : ∀ z, (gr _ α hα).cnt v (s z) (fun z' => v.Fr r z' z) =
-      if v.Fr r (z.map α hα) z then 1 else 0 := fun z => FermatPointLifting.cnt_eq v hp α hα _ z _ (hs z)
-  simp only [e1]
-  rw [FermatPointLifting.finsum_ind (fun z => v.Fr r (z.map α hα) z), FermatPointLifting.card_quot, hc, Nat.cast_mul,
-    Nat.cast_sub (FermatPointLifting.one_le_Q v r), Nat.cast_one]
 end DworkFamily.DworkGeometryAllRanks
 end
 end
@@ -1166,8 +1155,6 @@ theorem J0_th (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (m s : ℕ) : (J0 l j
   (exists_jacobi_character_family j (pk0 l j)).choose_spec m s
 end FermatCohomologyPairing
 
-theorem jac : ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l), Nonempty (DworkFamily.Jac l j) :=
-  fun l _ j => ⟨FermatCohomologyPairing.J0 l j⟩
 end DworkFamily.DworkGeometryAllRanks
 end
 end

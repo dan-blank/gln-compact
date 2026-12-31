@@ -279,8 +279,6 @@ theorem ad_mul (h : Over E (Gal F) ρb) {x y} (hx : x ∈ Gal F) (hy : y ∈ Gal
     A.ad (x * y) X = A.ad x (A.ad y X) := by
   rw [A.inn _ (mul_mem hx hy), A.inn x hx, A.inn y hy, isHom_rho_of_over A h x hx y hy, mul_inv_rev]
   simp only [Units.val_mul, mul_assoc]
-theorem ad_tr {g} (hg : g ∈ Gal F) (X) : (A.ad g X).trace = X.trace := by
-  rw [A.inn g hg, Matrix.trace_mul_cycle, Units.inv_mul, one_mul]
 omit [Finite A.k] in
 theorem dn_det {k : Type} [Field k] (a b c d : k) :
     ((1 + inr a) * (1 + inr d) - (0 + inr b) * (0 + inr c) : DualNumber k) = 1 + inr (a + d) := by

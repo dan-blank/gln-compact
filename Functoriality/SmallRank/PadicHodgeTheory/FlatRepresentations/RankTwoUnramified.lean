@@ -299,8 +299,6 @@ def fk : k →ₐ[ℤ_[p]] k :=
   have : ExpChar k p := ExpChar.prime Fact.out
   { frobenius k p with commutes' := fun z => algebraMap_padicInt_pow_char z }
 
-theorem frobenius_apply_eq_pow (x : k) : fk p k x = x ^ p := rfl
-
 theorem i_pow (b : Ainf p) : iR p k (φA b) = iR p k b ^ p := by
   have h0 : (p : k) = 0 := FB.p_zero
   have := TotallyRealModularity.FontaineLaffaille.s.f_τ (k := k) (c0 b)

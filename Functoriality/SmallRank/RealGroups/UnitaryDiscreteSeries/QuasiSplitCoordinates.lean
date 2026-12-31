@@ -10,7 +10,6 @@ open SymplecticTransfer
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {m : ℕ} (π : ι ≃ Fin m)
 def ps (i : ι) : ℕ := π i
 def sg (i : ι) : ι := π.symm (π i).rev
-theorem ps_lt (i) : ps π i < m := (π i).2
 theorem ps_inj {i j} : ps π i = ps π j ↔ i = j := ⟨fun h => π.injective (Fin.ext h), fun h => h ▸ rfl⟩
 theorem position_opposite_add_position (i) : ps π (sg π i) + ps π i + 1 = m := by
   have := (π i).2

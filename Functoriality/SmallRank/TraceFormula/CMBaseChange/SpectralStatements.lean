@@ -63,22 +63,6 @@ def CMSeparationExpansion : Prop := Two fun F L _ _ _ _ _ σ m n wI c sF sL I =>
     (∀ P, Triv c P → HasTr (sL.p P * (cl I * sL.R φ) * sL.p P) (xL P)) →
     ∃ y, HasSum (fun P => if Triv c P ∧ HL P then xL P else 0) (C * y) ∧
       HasSum (fun τ' => if Triv ((m + 1) * c) τ' ∧ HF τ' then xF τ' else 0) y
-def CMTraceIdentityStep : Prop := ForallCMExtensions₃ fun F L _ _ _ _ _ σ m n wI => ∀ (c : ℝ) (τ : Cusp F (Fin n)) (v : Pl F) (t : SimpleSupercuspidalType v n) (l : ℂ)
-  (S₀ : Finset (Pl F)) (α : Pl F → Fin n → ℂ), 0 < c → Triv ((m + 1) * c) τ → t.In (τ.loc v) l → v ∈ S₀ →
-  (∀ u ∉ S₀, Unram L u ∧ HeckeM (τ.loc u) (α u) ∧ ∀ i j, ‖α u i‖ < SymplecticTransfer.qv u * ‖α u j‖) →
-  ∃ (aF : Cusp F (Fin n) → ℝ) (aL : Cusp L (Fin n) → ℂ) (C : ℂ), C ≠ 0 ∧ Summable aF ∧ (Summable fun P => ‖aL P‖) ∧
-  (∀ τ', 0 ≤ aF τ') ∧ 0 < aF τ ∧
-  ∀ (T N : Finset (Pl F)) (hv : v ∈ T) (b : CMBaseChangeDatum σ m n T N wI), S₀ ⊆ T ∪ N → (∀ u ∈ T, Splits L u) → (∀ u ∈ N, ¬ Splits L u) →
-  ∃ (gF : Set (Cusp F (Fin n))) (gL : Set (Cusp L (Fin n))) (lF : Cusp F (Fin n) → ℂ) (lL : Cusp L (Fin n) → Fin (m + 1) → ℂ),
-    τ ∈ gF ∧
-    (∀ τ' ∈ gF, Triv ((m + 1) * c) τ' ∧ t.In (τ'.loc v) (lF τ') ∧ ‖lF τ'‖ = 1 ∧ (∀ u ∈ T, u ≠ v → IsIsomorphicRep (τ.loc u) (τ'.loc u)) ∧
-      ∀ u ∈ N, u ∉ S₀ → ∃ β, HeckeM (τ'.loc u) β ∧ AutomorphicRepresentationsGL.ms (fun i => β i ^ (m + 1)) = AutomorphicRepresentationsGL.ms fun i => α u i ^ (m + 1)) ∧
-    (∀ P ∈ gL, Triv c P ∧ (∀ k, t.In (pb (P.loc (b.wT ⟨v, hv⟩ k)) (b.ιT ⟨v, hv⟩ k)) (lL P k) ∧ ‖lL P k‖ = 1) ∧
-      (∀ (u : T) k, u.1 ≠ v → IsIsomorphicRep (τ.loc u.1) (pb (P.loc (b.wT u k)) (b.ιT u k))) ∧
-      ∀ u : N, u.1 ∉ S₀ → HeckeM (P.loc (b.w u)) fun i => α u.1 i ^ (m + 1)) ∧
-    ∀ κ : Fin (m + 1) → ℤ, IsCoprime (∑ k, κ k) n → ∃ y,
-      HasSum (fun P => if P ∈ gL then aL P * ∏ k, lL P k ^ κ k else 0) (C * y) ∧
-      HasSum (fun τ' => if τ' ∈ gF then aF τ' * lF τ' ^ ∑ k, κ k else 0) y
 open CharactersWithLocalConditions AutomorphicRepresentationsGL AutomorphicTensorProduct in
 def QuadraticCharacterProperties : Prop := BaseChangeAndInduction.Cyc fun k k' _ _ d _ σ η C => letI := (incl C.le).toAlgebra
   IsGalois k k' ∧ Module.finrank k k' = d ∧ (∃ σ' : k' ≃ₐ[k] k', σ'.toRingEquiv = σ ∧ orderOf σ' = d) ∧
@@ -86,8 +70,6 @@ def QuadraticCharacterProperties : Prop := BaseChangeAndInduction.Cyc fun k k' _
   (∀ u, SplitIn C.le u ↔ Splits k' u) ∧ (∀ w, SymplecticTransfer.qv w = SymplecticTransfer.qv (und C.le w) ^ fd C.le w) ∧
   ∀ u x, Splits k' u → η.χ (AutomorphicRepresentationsGL.localIdeleEmbedding₂ u x) = 1
 def TTri : Prop := CMGeometricComparison → CMPlaceDictionary → SmoothTestFunctionsAdmissible → CMTraceIdentity
-def CMBaseChangeInductionStep : Prop := BaseChangeAndInduction.Glob → BaseChangeAndInduction.LocalExponentBounds → TotallyRealFunctoriality.Atom → LF → CMDescentAtOne → SmoothTestFunctionsAdmissible → SmoothSpectralSide → PositivitySmallSupport → TraceCuspidalExpansion → CMPlaceDictionary → CMTraceIdentity → CMSeparationExpansion → CMTraceIdentityStep
-def CMBaseChangeOfTraceIdentity : Prop := BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne → BaseChangeAndInduction.Glob → BaseChangeAndInduction.LocalExponentBounds → ExistsInfinitePlaceMatching → LF → WeakBaseChangeFibres → QuadraticCharacterProperties → CMTraceIdentityStep → TotallyRealFunctoriality.UPr
 end UnitaryWhittaker.R
 end
 end

@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part27
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part28

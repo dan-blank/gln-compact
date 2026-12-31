@@ -43,9 +43,6 @@ def SplitOrbitalIntegralRationality : Prop := SimpleTraceFormula.Loc fun F _ _ v
   (∀ x, IsAlgebraic ℚ (f x)) → Φ ∈ SymplecticTransfer.SchwartzBruhatSpace n v → (∀ x, IsAlgebraic ℚ (Φ x)) → Diag γ → (cyc γ.val ξ).det ≠ 0 →
   ∃ (c : ℝ) (j : ℤ) (P : ℂ[X]), 0 < c ∧ (∀ i, IsAlgebraic ℚ (P.coeff i)) ∧ ∀ s : ℂ, 0 < s.re → Integrable (oI f Φ γ ξ s) μ ∧
     (1 - (SymplecticTransfer.qv v : ℂ) ^ (-s)) ^ n * ∫ x, oI f Φ γ ξ s x ∂μ = c * ((SymplecticTransfer.qv v : ℂ) ^ (-s)) ^ j * P.eval ((SymplecticTransfer.qv v : ℂ) ^ (-s))
-def LocalLowestTerm : Prop := SimpleTraceFormula.Loc fun F _ _ v n _ _ μ _ => 2 ≤ n → ∃ t : SimpleSupercuspidalType v n, (∀ x, IsAlgebraic ℚ (t.f 0 x)) ∧ ∀ γ ξ, Spl γ →
-  (cyc γ.val ξ).det ≠ 0 → (∀ s : ℂ, 0 < s.re → Integrable (oI (t.f 0) (SymplecticTransfer.integralVectorIndicator n v) γ ξ s) μ) →
-  ∃ s : ℂ, 0 < s.re ∧ ∫ x, oI (t.f 0) (SymplecticTransfer.integralVectorIndicator n v) γ ξ s x ∂μ ≠ 0
 def LocalCuspidalFunctionPlace : Prop := ∀ (F : Type) [Field F] [NumberField F] (v : Pl F) (n : ℕ), 2 ≤ n → ∃ t : SimpleSupercuspidalType v n,
   ∀ [MeasurableSpace (GLv (Fin n) v)] [SimpleTraceFormula.LG (GLv (Fin n) v)] (μ : Measure (GLv (Fin n) v)) [SimpleTraceFormula.IsTwoSidedHaarMeasure μ] γ ξ, Spl γ →
   (cyc γ.val ξ).det ≠ 0 → (∀ s : ℂ, 0 < s.re → Integrable (oI (t.f 0) (SymplecticTransfer.integralVectorIndicator n v) γ ξ s) μ) ∧
@@ -80,11 +77,6 @@ def ZetaDivisibilityClosure : Prop := (∀ (ι : Type) (l : Filter ι) (E : ι �
   ∀ (ι : Type) (E : ι → ℂ → ℂ), (∀ i, Differentiable ℂ (E i) ∧ IsZetaDivisibleInStrip (E i)) →
     (∀ C, IsCompact C → ∃ b : ι → ℝ, Summable b ∧ ∀ i, ∀ s ∈ C, ‖E i s‖ ≤ b i) →
     (Differentiable ℂ fun s => ∑' i, E i s) ∧ IsZetaDivisibleInStrip fun s => ∑' i, E i s
-def IsDedekindZetaContinuation (K : Type) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop := Differentiable ℂ Z ∧
-  (∀ s : ℂ, 1 < s.re → Z s = (s - 1) * dedekindZeta K s) ∧ ∀ j : ℕ, Z (-2 * (j + 1)) = 0
-def DedekindZetaContinuationExists : Prop := ∀ (K : Type) [Field K] [NumberField K], ∃ Z, IsDedekindZetaContinuation K Z
-def EntireQuotientOfZetaDivisible : Prop := ∀ (K : Type) [Field K] [NumberField K] (Z : ℂ → ℂ), IsDedekindZetaContinuation K Z → IsZetaDivisibleInStrip Z →
-  ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ s : ℂ, 1 < s.re → dedekindZeta K s = g s * riemannZeta s
 end DedekindConjecture
 end
 end
@@ -207,7 +199,6 @@ def oG (f : G F n → ℂ) (Φ : AdelicRowVector F (Fin n) → ℂ) (γ : GL (Fi
 def Iso (c : ℝ) (f : G F n → ℂ) (γ : GL (Fin n) F) : Prop := ∀ (γ' : GL (Fin n) F) (j : ℤ) x,
   f (x⁻¹ * (rationalToAdelicGL₄ F _ γ' * scA (aI c) ^ j) * x) ≠ 0 → j = 0 ∧ γ'.val.charpoly = γ.val.charpoly
 end defs
-def ZetaNoRealZeroInStrip : Prop := ∀ s : ℂ, 0 < s.re → s.re < 1 → riemannZeta s = 0 → s.im ≠ 0
 def Arch : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (w : RP F) (γ : GL (Fin n) F) (ξ : Fin n → F) (s₀ : ℂ)
   (ν : Measure (ArchimedeanGL₃ F n)), One w → Sep ((rationalToAdelicGL₄ F _ γ).1.1 w).val.charpoly → (cyc γ.val ξ).det ≠ 0 → ν.IsHaarMeasure →
   ∃ (α β υ : ArchimedeanGL₃ F n → ℂ) (Φ : SchwartzMap (ArchimedeanRowVector F (Fin n)) ℂ), SmI α ∧ SmI β ∧ SmI υ ∧
@@ -741,15 +732,8 @@ theorem mat_mul (β β' : 𝓞 K) : mat b (β * β') = mat b β * mat b β' :=
   mat_ext b fun α => by
     rw [← coords_mul, ← vecMul_vecMul, ← coords_mul, ← coords_mul]; push_cast; ring_nf
 
-theorem mat_one : mat b 1 = 1 := mat_ext b fun α => by rw [← coords_mul]; simp
-
 theorem mat_comm (β β' : 𝓞 K) : mat b β * mat b β' = mat b β' * mat b β := by
   rw [← mat_mul, ← mat_mul, mul_comm]
-
-theorem mat_pow (β : 𝓞 K) (k : ℕ) : mat b (β ^ k) = mat b β ^ k := by
-  induction k with
-  | zero => simp [mat_one]
-  | succ k ih => rw [pow_succ, mat_mul, ih, pow_succ]
 
 def IsIntegralElement (a : F) : Prop := ∃ r : 𝓞 F, (r : F) = a
 
@@ -1092,13 +1076,6 @@ theorem JF_ne_zero₂ : LatticeFractionalIdeal b x hf ≠ 0 := by
   intro h
   have := (mem_latticeFractionalIdeal H hx hf 1).2 (one_mem_Lam hx)
   rw [h, FractionalIdeal.mem_zero_iff] at this; exact one_ne_zero this
-
-theorem one_le_latticeFractionalIdeal : 1 ≤ LatticeFractionalIdeal b x hf := by
-  intro y hy
-  obtain ⟨a, rfl⟩ := (FractionalIdeal.mem_one_iff _).1 hy
-  have := mul_mem_Lam H hx (one_mem_Lam hx) a
-  rw [one_mul] at this
-  exact (mem_latticeFractionalIdeal H hx hf _).2 this
 
 theorem id_coe : (LatticeColonIdeal b x : FractionalIdeal (𝓞 K)⁰ K) = (LatticeFractionalIdeal b x hf)⁻¹ := by
   ext y
@@ -1818,8 +1795,6 @@ theorem coords_smul (a : F) (α : K) : coords b (a • α) = a • coords b α :
 theorem coords_sum (α : K) : α = ∑ i, coords b α i • B b i := ((B b).sum_repr α).symm
 theorem coords_inj {α β : K} (h : coords b α = coords b β) : α = β := by
   rw [coords_sum b α, coords_sum b β, h]
-theorem coords_B (i : Fin n) : coords b (B b i) = Pi.single i 1 := by
-  ext j; simp [coords, Module.Basis.repr_self, Finsupp.single_apply, Pi.single_apply, eq_comm]
 theorem coords_B_mul (i : Fin n) (β : 𝓞 K) : coords b (B b i * β) = mat b β i := by
   ext j
   rw [B_apply, show ((b i : 𝓞 K) : K) * (β : K) = ((β * b i : 𝓞 K) : K) by push_cast; ring, coords_int]

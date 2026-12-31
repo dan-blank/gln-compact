@@ -38,5 +38,4 @@ theorem classProperties_admissible (hG : UnitarySimilitudeShimura.GaloisRepWeigh
   have d := AdmissibleField.admissibleFieldClauses_hold hG
   have X := AdmissibleField.exactLifts hG
   ⟨d.c1, d.c6, d.c5, d.c2, d.c3, d.c4, d.c67, d.oneF, d.oneI, X.2.2.2.2.2.2.1, X.1.2⟩
-theorem mod_adm : Mod (fun K _ => SolubleTowers.Admissible K) SolubleTowers.Adm := AutomorphicRepComparison.models.2.2.1
 end AdmissibleClasses.P

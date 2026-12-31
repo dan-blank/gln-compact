@@ -25,8 +25,6 @@ def IntegralGeneralLinear₂ [IsUltrametricDist K] : Subgroup (GL (Fin N) K) whe
     rw [_root_.mul_inv_rev]; exact (IntegralMatrixSubring₃ K N).mul_mem hb.2 ha.2 i j⟩
   inv_mem' {a} ha := ⟨ha.2, fun i j => by rw [inv_inv]; exact ha.1 i j⟩
 
-theorem mem_integralGeneralLinear_iff_norm_le_one [IsUltrametricDist K] {g : GL (Fin N) K} : g ∈ IntegralGeneralLinear₂ K N ↔ (∀ i j, ‖g.val i j‖ ≤ 1) ∧ ∀ i j, ‖(g⁻¹).val i j‖ ≤ 1 := Iff.rfl
-
 theorem mem_KO_of_norm_le_one_of_norm_det_eq_one [IsUltrametricDist K] {g : GL (Fin N) K} (h1 : ∀ i j, ‖g.val i j‖ ≤ 1) (h2 : ‖g.val.det‖ = 1) : g ∈ IntegralGeneralLinear₂ K N :=
   ⟨h1, fun i j => by
     have := inv_mem' (IntegralMatrixSubring₃ K N) le_rfl (fun c hc i j => by

@@ -57,27 +57,4 @@ variable (E : WeierstrassCurve F)
 def Modular : Prop := ∃ φ : G F → ℂ, IsHilbertWeightTwo φ ∧
   ∀ v, Good E v → UnramifiedAt φ v ∧ HeckeEigen φ v (a E v)
 
-def eulerFactor (v : HeightOneSpectrum (𝓞 F)) (s : ℂ) : ℂ :=
-  (1 - (a E v : ℂ) * (nm v : ℂ) ^ (-s) + (nm v : ℂ) ^ (1 - 2 * s))⁻¹
-
-def Entire : Prop := ∀ S : Finset (HeightOneSpectrum (𝓞 F)), (∀ v, ¬ Good E v → v ∈ S) →
-  ∃ L : ℂ → ℂ, Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 < s.re →
-    HasProd (fun v : {v : HeightOneSpectrum (𝓞 F) // v ∉ S} => eulerFactor E v.1 s) (L s)
-
-def HasCM : Prop := ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : Algebra F K),
-  Module.finrank F K = 2 ∧
-  {v : HeightOneSpectrum (𝓞 F) |
-    (v.asIdeal.map (algebraMap (𝓞 F) (𝓞 K))).IsPrime ∧ a E v ≠ 0}.Finite
-
-def SatoTate : Prop := ∀ α β : ℝ, -2 ≤ α → α ≤ β → β ≤ 2 →
-  Tendsto (fun X : ℕ =>
-      (({v : HeightOneSpectrum (𝓞 F) | nm v ≤ X ∧ Good E v ∧
-          (a E v : ℝ) / √(nm v : ℝ) ∈ Set.Icc α β}.ncard : ℝ) /
-        ({v : HeightOneSpectrum (𝓞 F) | nm v ≤ X}.ncard : ℝ)))
-    atTop (𝓝 (∫ x in α..β, √(4 - x ^ 2) / (2 * Real.pi)))
-
-def Main : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F]
-  (E : WeierstrassCurve F) [E.IsElliptic],
-  Modular E ∧ Entire E ∧ (¬ HasCM E → SatoTate E)
-
 end TotallyRealEllipticStatement

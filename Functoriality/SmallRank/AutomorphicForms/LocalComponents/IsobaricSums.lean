@@ -35,9 +35,6 @@ theorem isobaricSupport_isobaricDual (A : Isob k) (v : AutomorphicTensorProduct.
   exact Multiset.bind_congr fun π _ => by
     show supp (localComponentClass π.f.dual v) = _
     rw [localComponent_dual, support_classDual (rank_localComponent_pos π v)]
-theorem isobaricSupport_twistOrbit (η : Hecke k) (d : ℕ) (A : Isob k) (v : AutomorphicTensorProduct.Pl k) :
-    isobaricSupport (twistOrbitSum η d A) v = ∑ j ∈ Finset.range d, (isobaricSupport A v).map (tw (lch (η.pow j) v)) := by
-  rw [twistOrbitSum, isobaricSupport_finset_sum]; exact Finset.sum_congr rfl fun j _ => isobaricSupport_isobaricTwist _ _ _
 theorem unit_add {A B : Isob k} (hA : AutomorphicTensorProduct.Unit A) (hB : AutomorphicTensorProduct.Unit B) : AutomorphicTensorProduct.Unit (A + B) := fun π h =>
   (Multiset.mem_add.1 h).elim (hA π) (hB π)
 theorem unitary_isobaricTwist {η : Hecke k} (hη : UH η) {A : Isob k} (hA : AutomorphicTensorProduct.Unit A) : AutomorphicTensorProduct.Unit (twI η A) := fun π h => by
@@ -54,6 +51,4 @@ theorem isobaricDual_isobaricDual (A : Isob k) : dualI (dualI A) = A := by
     rw [Cusp.dual_dual]; rfl
 theorem rank_isobaricTwist (η : Hecke k) (A : Isob k) : rank (twI η A) = rank A := by
   rw [rank, twI, Multiset.map_map]; rfl
-theorem rank_isobaricDual (A : Isob k) : rank (dualI A) = rank A := by
-  rw [rank, dualI, Multiset.map_map]; rfl
 end BaseChangeAndInduction.CuspFormLocalComponents₂

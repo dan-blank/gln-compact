@@ -56,11 +56,6 @@ def FEs : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (lN : Measu
 def JacquetGindikinKarpelevichOpenCone : Prop := ∀ (K : Type) [Field K] [NumberField K] (m : ℕ) (lN : Measure (ArchUnipotent K m)), lN.IsHaarMeasure →
   ∀ μ₀ ∈ BlockParameterCone₂ (0 : RP K → Fin m → ℕ), ∃ C : ℝ, ∀ᶠ μ in 𝓝 μ₀, ∀ e l f (M : ℝ), Sect e l μ f → (∀ κ, ‖f (kI κ)‖ ≤ M) → ∀ g,
     Integrable (fun u : ArchUnipotent K m => f (ArchimedeanAntidiagonal K m * u.1 * g)) lN ∧ ∫ u, ‖f (ArchimedeanAntidiagonal K m * u.1 * g)‖ ∂lN ≤ C * M * phI μ g
-def IteratedJacquetIntegralBlockCone : Prop := ∀ (K : Type) [Field K] [NumberField K] (m : ℕ) (lN : Measure (ArchUnipotent K m)) e l k
-  (F : Par K m → ArchimedeanGL₃ K m → ℂ), lN.IsHaarMeasure → IsDiscreteSeriesBlockData k → (∀ c, Sect e l (bp k c) (F c) ∧ Blk k (F c)) →
-  (∀ g, Differentiable ℂ fun c => F c g) → Continuous (Function.uncurry F) → ∃ J : Par K m → ArchimedeanGL₃ K m → ℂ,
-    (∀ g, DifferentiableOn ℂ (fun c => J c g) (BlockParameterCone₂ k)) ∧ (∀ c ∈ BlockParameterCone₂ k, bp k c ∈ BlockParameterCone₂ 0 → J c = Jac lN (F c)) ∧
-    ∀ c ∈ BlockParameterCone₂ k, ∃ C : ℝ, ∀ g, ‖J c g‖ ≤ C * phI (cn k c) g
 def NzB : Prop := ∀ (K : Type) [Field K] [NumberField K] (m : ℕ) (lN : Measure (ArchUnipotent K m)) e l k, lN.IsHaarMeasure → IsDiscreteSeriesBlockData k →
   (∀ w (i j : Fin m), 0 < k w i → j.val = i.val + 1 → (e w i + e w j + k w i + 1) % 2 = 0) →
   ∃ c f, bp k c ∈ BlockParameterCone₂ 0 ∧ Sect e l (bp k c) f ∧ Blk k f ∧ Jac lN f ≠ 0
@@ -90,18 +85,6 @@ def Link : Prop := ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℂ X] [Fi
     ∀ b : ℝ, ∃ C : ℝ, ∀ s : ℂ, |s.re| ≤ b → ‖G s‖ ≤ C * Real.exp (C * s.im ^ 2)) →
   ∀ p ∈ U, ∃ G : ℂ → ℂ, Differentiable ℂ G ∧ (∀ s : ℂ, (x < s.re → G s = A s p) ∧ (s.re < -x → G s = B s p)) ∧
     ∀ b : ℝ, ∃ C : ℝ, ∀ s : ℂ, |s.re| ≤ b → ‖G s‖ ≤ C * Real.exp (C * s.im ^ 2)
-def BlockParameterLFactors : Prop := ∀ (K : Type) [Field K] [NumberField K] (m n : ℕ) e l k e' l' k', IsDiscreteSeriesBlockData k → IsDiscreteSeriesBlockData k' →
-  (∀ w (i j : Fin m), 0 < k w i → j.val = i.val + 1 → (e w i + e w j + k w i + 1) % 2 = 0) →
-  (∀ w (i j : Fin n), 0 < k' w i → j.val = i.val + 1 → (e' w i + e' w j + k' w i + 1) % 2 = 0) →
-  ∃ iL iL' : ℂ → Par K m × Par K n → ℂ, (∀ s, Differentiable ℂ (iL s) ∧ Differentiable ℂ (iL' s)) ∧
-    (∀ R : ℝ, ∃ C : ℝ, ∀ s p, |s.re| ≤ R → ‖p‖ ≤ R → ‖iL s p‖ ≤ C * Real.exp (C * |s.im|) ∧ ‖iL' s p‖ ≤ C * Real.exp (C * |s.im|)) ∧
-    ∀ p : Par K m × Par K n, Differentiable ℂ (iL · p) ∧ Differentiable ℂ (iL' · p) ∧
-      (∀ s, Str 0 ⊤ s (cn k p.1) (cn k' p.2) → iL s p ≠ 0) ∧ (∀ s, Str ⊥ 1 s (cn k p.1) (cn k' p.2) → iL' s p ≠ 0) ∧
-      BaseChangeAndInduction.MeromorphicEq (fun s => iL s p / iL' s p) (TateGammaProduct e l (bp k p.1) e' l' (bp k' p.2)) ∧
-      (∀ a b : ℝ, ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → 1 + 2 * ‖p‖ ≤ |s.im| →
-        ‖(iL s p)⁻¹‖ ≤ C * Real.exp (C * |s.im|) ∧ ‖(iL' s p)⁻¹‖ ≤ C * Real.exp (C * |s.im|)) ∧
-      ∀ σ : ℝ, ∃ (C : ℝ) (N : ℕ), ∀ s : ℂ, s.re = σ → 1 + 2 * ‖p‖ ≤ |s.im| →
-        ‖iL s p / iL' s p‖ ≤ C * |s.im| ^ N ∧ ‖iL' s p / iL s p‖ ≤ C * |s.im| ^ N
 def BlockParameterFunctionalEquation : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) e l (k : RP K → Fin (n + 1) → ℕ) (c : Par K (n + 1)) (α : ℝ)
   (ω : Hecke K), 0 < n → UHe ω → IsDiscreteSeriesBlockData k → (∀ w (i j : Fin (n + 1)), 0 < k w i → j.val = i.val + 1 → (e w i + e w j + k w i + 1) % 2 = 0) →
   (∀ i, (∀ w, |((cn k c).1 w i).re| ≤ α) ∧ ∀ w, |(c.2 w i).re| ≤ α) → α < 1 / 2 →
@@ -118,8 +101,4 @@ def RealArchimedeanFactorCodiscrete : Prop := ∀ (k : CharactersWithLocalCondit
   (∀ w x, (ω.re w x : ℂ) = chR (∑ i, ((l w i).natAbs + 1)) (2 * ∑ i, z w i) x) → ∃ (𝒲 : _) (c : ℂ), c ≠ 0 ∧ TotallyRealFunctoriality.WhittakerFamily (n := n) ω 𝒲 ∧
   ∀ (ρ : Cusp k (Fin n)) e' u' l' z', ρ.Unitary → TotallyRealFunctoriality.TpA ρ → Ind ρ e' u' l' z' → ∃ g, TotallyRealFunctoriality.ArchFE 𝒲 ρ α g ∧
     BaseChangeAndInduction.MeromorphicEq g fun s => c * ∏ w, ∏ i, ∏ j, BaseChangeAndInduction.gC (l w i) (z w i + u' w j) s
-def SectionKernelFamilyOfJacquet : Prop := KirillovOperatorKernel → JacquetIntegralConeConvergence → PrincipalSeriesKirillovFaithful → JacquetGindikinKarpelevichOpenCone → IteratedJacquetIntegralBlockCone → NzB → SectionKernelFamily₂
-def TemperedCuspFormFamilyOfJacquet : Prop := KirillovOperatorKernel → CuspFunctionWhittakerInjectivity → JacquetIntegralConeConvergence → PrincipalSeriesKirillovFaithful → JacquetGindikinKarpelevichOpenCone → IteratedJacquetIntegralBlockCone → TemperedCuspFormFamily
-def BlockFunctionalEquationOfFamilies : Prop := FEs → SectionKernelFamily₂ → TemperedCuspFormFamily → Conv → Link → BlockParameterLFactors → BlockParameterFunctionalEquation
-def ArchimedeanFactorsOfBlockEquation : Prop := BlockParameterFunctionalEquation → RankinSelbergTheory.GodementJacquetGammaFactor → RealArchimedeanFactorCodiscrete ∧ ComplexArchimedeanFactorCodiscrete
 end ArchimedeanWhittakerTheory.R

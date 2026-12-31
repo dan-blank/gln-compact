@@ -26,29 +26,12 @@ def UnramifiedAtNonsplitPlaces (K : Fld) (l : ℕ) [Fact l.Prime] {n : ℕ} (r :
 
 def RamSpl (K Lp : Fld) : Prop := ∀ P : Ideal Zb, P.IsMaximal → Spl K P ∨ Ine P ⊓ Gal (kp K) ≤ Gal Lp
 
-def Desc : Prop := ∀ (l n : ℕ) [Fact l.Prime] (L Lp : Fld) [NumberField L] [NumberField (Lp ⊔ L : Fld)]
-  (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l)) (D : Set (Ideal Zb)) (π' : Cusp (Lp ⊔ L : Fld) (Fin n)),
-  Odd n → 1 < n → Fd L → TR Lp → GalOver (kp L) Lp → RamSpl L Lp →
-  IsRep (Gal L) r → Pol (kp L) L (eps l) (gen r) → Irr (Gal (Lp ⊔ L)) (gen r) → UnramifiedAtNonsplitPlaces L l r →
-  IsSplitPlaceSetAwayFromEll l L D → Two D ∅ → (∀ P ∈ D, loc (kp L) P ≤ Gal Lp) →
-  AutOver l n (Lp ⊔ L) ι r D π' → ∃ π : Cusp L (Fin n), AutOver l n L ι r D π
-
-def TowerDescent₂ : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K K' : Fld) [NumberField K] [NumberField K']
-  (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l)) (D : Set (Ideal Zb)) (π' : Cusp K' (Fin n)),
-  Odd n → 1 < n → FieldTower₃ K K' → IsRep (Gal K) r → Pol (kp K) K (eps l) (gen r) → Irr (Gal K') (gen r) →
-  UnramifiedAtNonsplitPlaces K l r → IsSplitPlaceSetAwayFromEll l K D → Two D ∅ → AutOver l n K' ι r D π' → ∃ π : Cusp K (Fin n), AutOver l n K ι r D π ∧ IsWeakBaseChangeOf π π'
-
 def DescentFromBiquadraticCM : Prop := ∀ (l n : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F]
   (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l)) (D : Set (Ideal Zb)) (B₀ : Finset (AutomorphicTensorProduct.Pl F)),
   Odd n → 1 < n → IsRep (Gal F) r → Pol (kp F) F (eps l) (gen r) → (∃ B : Finset ℕ, ∀ P ∈ D, ¬ Off B P) →
   (∀ Q : TotallyRealFunctoriality.QuadraticTowerSquare F, Q.Spl B₀ → ∃ π : Cusp Q.k (Fin n),
     IsSplitPlaceSetAwayFromEll l Q.k D ∧ Two D ∅ ∧ Irr (Gal Q.k) (gen r) ∧ UnramifiedAtNonsplitPlaces Q.k l r ∧ AutOver l n Q.k ι r D π) →
   ∃ π : Cusp F (Fin n), W0 π ∧ IsAttachedIntegerExponent π ι (hf n) r
-
-def QuadraticStepRamification : Prop := ∀ (L Lp : Fld) (T : Set (Ideal Zb)), Fd L → TR Lp → GalOver (kp L) Lp →
-  (∀ P ∈ T, P.IsMaximal) → (∃ B : Finset ℕ, ∀ P ∈ T, ¬ Off B P) →
-  ∃ L1 : Fld, Step 2 L L1 ∧ RamSpl L1 (Lp ⊔ kp L1) ∧ GalOver (kp L1) (Lp ⊔ kp L1) ∧ TR (Lp ⊔ kp L1) ∧
-    (Lp ⊔ kp L1) ⊔ L1 = Lp ⊔ L1 ∧ ∀ P ∈ T, loc L P ≤ Gal L1
 
 def NilpotentDescent : Prop := ∀ (l n : ℕ) [Fact l.Prime] (L Lp E : Fld) [NumberField L] [NumberField (Lp ⊔ L : Fld)]
   [NumberField E] (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l)) (D : Set (Ideal Zb)) (π' : Cusp (Lp ⊔ L : Fld) (Fin n)),
@@ -122,112 +105,12 @@ theorem le_of_tower₁₃ {K K' : Fld} (h : FieldTower₃ K K') : K ≤ K' := by
   | refl => exact le_rfl
   | tail _ s ih => exact ih.trans s.choose_spec.2.2.2.1
 
-theorem far_of_far {Pa Pb P : Ideal Zb} (hf : Far Pa Pb) (hP : P.IsMaximal) : Far P Pa ∨ Far P Pb := by
-  by_contra hc
-  simp only [Far, not_or, not_forall, not_not] at hc
-  obtain ⟨⟨p, hp, hpP, hpa⟩, ⟨q, hq, hqP, hqb⟩⟩ := hc
-  by_cases e : p = q
-  · subst e
-    exact hf p hp hpa hqb
-  · have c : IsCoprime (p : ℤ) (q : ℤ) :=
-      Nat.isCoprime_iff_coprime.2 ((Nat.coprime_primes hp hq).2 e)
-    obtain ⟨a, b, hab⟩ := c.map (Int.castRingHom Zb)
-    have h1 : (1 : Zb) ∈ P := by
-      rw [← hab]
-      exact P.add_mem (P.mul_mem_left _ (by simpa using hpP)) (P.mul_mem_left _ (by simpa using hqP))
-    exact hP.ne_top ((Ideal.eq_top_iff_one P).2 h1)
-
-theorem semi_of_irr {l n : ℕ} [Fact l.Prime] {H : Subgroup G} {r : Rep n (Ql l)} (hr : Irr H r) :
-    AutomorphicRepresentationsGL.IsSemisimpleOn₂ H r := fun V hV => by
-  rcases hr V hV with rfl | rfl
-  · exact ⟨⊤, fun _ _ _ _ => Submodule.mem_top, isCompl_bot_top⟩
-  · exact ⟨⊥, fun g _ v hv => by simp [(Submodule.mem_bot _).1 hv], isCompl_top_bot⟩
-
 theorem divisionPlaces_mono {l : ℕ} {L K : Fld} {D : Set (Ideal Zb)} (hL : Fd L) (hK : Fd K) (h : L ≤ K)
     (d : IsSplitPlaceSetAwayFromEll l L D) : IsSplitPlaceSetAwayFromEll l K D :=
   ⟨d.max, fun P hP => spl_mono hL hK h (d.spl P hP), d.ne, d.fin,
     fun P hP g hg => d.inv P hP g (Gal_anti (maximalRealSubfield_mono₂ h) hg)⟩
 
-theorem unramifiedAtNonsplitPlaces_mono {l n : ℕ} [Fact l.Prime] {L K : Fld} {r : Rep n (Ol l)} (hL : Fd L) (hK : Fd K)
-    (h : L ≤ K) (u : UnramifiedAtNonsplitPlaces L l r) : UnramifiedAtNonsplitPlaces K l r := fun P hP =>
-  (u P hP).imp (spl_mono hL hK h) fun x => ⟨x.1, unram_mono h x.2⟩
-
-theorem step_desc (de : PolarisedDeformation.K.DescentAlongOneStep) (up : PolarisedDeformation.K.Up) (lo : PolarisedDeformation.K.Lo) (gt : PolarisedDeformation.K.InertialTypeCompatibility)
-    {l n d : ℕ} [Fact l.Prime] {K K₁ : Fld} [NumberField K] [NumberField K₁]
-    {ι : Ql l ≃+* ℂ} {r : Rep n (Ol l)} {D : Set (Ideal Zb)} {π₁ : Cusp K₁ (Fin n)}
-    (st : Step d K K₁) (ho : Odd n) (h1 : 1 < n) (rep : IsRep (Gal K) r)
-    (pol : Pol (kp K) K (eps l) (gen r)) (irr₁ : Irr (Gal K₁) (gen r))
-    (semi : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen r)) (unr : UnramifiedAtNonsplitPlaces K l r) (dv : IsSplitPlaceSetAwayFromEll l K D) (two : Two D ∅)
-    (a : AutOver l n K₁ ι r D π₁) : ∃ π : Cusp K (Fin n), AutOver l n K ι r D π := by
-  have hn : 0 < n := by omega
-  have fd : Fd K := st.1
-  have fd₁ : Fd K₁ := st.2.1
-  have hle : K ≤ K₁ := st.2.2.2.1
-  have tw : FieldTower₃ K K₁ := Relation.ReflTransGen.single ⟨d, st⟩
-  have un₁ : π₁.Unitary := a.rg.conjSelfDual₂.1
-  have dv₁ := divisionPlaces_mono (l := l) fd fd₁ hle dv
-  obtain ⟨Pa, hPa, Pb, hPb, far, -, -⟩ := two
-  have e2 : 2 * ((n - 1) / 2) = n - 1 := by
-    obtain ⟨m, rfl⟩ := ho
-    omega
-  have pole : IsPolarisedOnTraces₂ (2 * ((n - 1) / 2)) (kp K) K (eps l) (gen r) := by
-    intro s hs sn g hg
-    rw [e2]
-    exact pol s hs sn g hg
-  have cond : ∀ P : Ideal Zb, P.IsMaximal → Spl K P ∨ Sph π₁ P := fun P hP => by
-    by_cases hs : Spl K P
-    · exact Or.inl hs
-    · obtain ⟨hl, hu⟩ := (unr P hP).resolve_left hs
-      exact Or.inr (a.su P hP (fun hD => hs (dv.spl P hD)) hl (unram_mono hle hu))
-  obtain ⟨π, rg, bc, att⟩ := de l n d ((n - 1) / 2) K K₁ ι π₁ r Pa st a.rg (Or.inl a.w0.2) rep pole
-    irr₁ a.att (dv.spl Pa hPa) (a.sc Pa hPa) (dv.ne Pa hPa) cond
-  have un : π.Unitary := rg.conjSelfDual₂.1
-  have u := up n K K₁ π π₁ fd tw un un₁ bc
-  have sc : ∀ P ∈ D, IsSupercuspidalAt₂ π P := fun P hP => (u.2.2.2.2.2.2 P).2.2.2.2.2.1 (a.sc P hP)
-  refine ⟨π, rg, ?_, att, sc, ?_⟩
-  · have ap₁ := ((lo n K₁ π₁ ⊥ hn fd₁ un₁).1.1 a.w0).2
-    exact (lo n K π ⊥ hn fd un).1.2 ⟨rg.conjSelfDual₂, (u.2.2.2.2.2.1 1).2 ap₁⟩
-  · intro P hP hD hl hu
-    have sph₁ : Sph π₁ P := a.su P hP hD hl (unram_mono hle hu)
-    have key : ∀ P' ∈ D, Far P P' → Sph π P := fun P' hP' f =>
-      (gt l n K ι π r P P' rg att (dv.spl P' hP') (sc P' hP') (dv.ne P' hP') f semi hP hl).2
-        K₁ π₁ tw un₁ bc sph₁ hu
-    rcases far_of_far far hP with f | f
-    · exact key Pa hPa f
-    · exact key Pb hPb f
-
-theorem desc_aux (de : PolarisedDeformation.K.DescentAlongOneStep) (up : PolarisedDeformation.K.Up) (lo : PolarisedDeformation.K.Lo) (gt : PolarisedDeformation.K.InertialTypeCompatibility) (hat : PolarisedDeformation.K.At)
-    {l n : ℕ} [Fact l.Prime] {K K' : Fld} [NumberField K'] {ι : Ql l ≃+* ℂ} {r : Rep n (Ol l)}
-    {D : Set (Ideal Zb)} {π' : Cusp K' (Fin n)} (ho : Odd n) (h1 : 1 < n) (tw : FieldTower₃ K K')
-    (irr : Irr (Gal K') (gen r)) (two : Two D ∅) (a : AutOver l n K' ι r D π') :
-    ∀ [NumberField K], IsRep (Gal K) r → Pol (kp K) K (eps l) (gen r) → UnramifiedAtNonsplitPlaces K l r → IsSplitPlaceSetAwayFromEll l K D →
-      ∃ π : Cusp K (Fin n), AutOver l n K ι r D π ∧ IsWeakBaseChangeOf π π' := by
-  have hn : 0 < n := by omega
-  unfold FieldTower₃ at tw
-  induction tw using Relation.ReflTransGen.head_induction_on with
-  | refl =>
-    intro _ _ _ _ _
-    exact ⟨π', a, (hat l n K' ι π' (hf n) r hn a.rg.conjSelfDual₂.1 a.att).1 K' π' le_rfl |>.2 a.att⟩
-  | @head K K₁ s t ih =>
-    intro _ rep pol unr dv
-    obtain ⟨d, st⟩ := s
-    have fd : Fd K := st.1
-    have fd₁ : Fd K₁ := st.2.1
-    have hle : K ≤ K₁ := st.2.2.2.1
-    have hle' : K₁ ≤ K' := le_of_tower₁₃ t
-    have : NumberField K₁ := @NumberField.mk _ _ inferInstance fd₁.1.fd
-    obtain ⟨π₁, a₁, -⟩ := ih (isRep_mono (Gal_anti hle) rep) (pol_mono fd fd₁ hle pol)
-      (unramifiedAtNonsplitPlaces_mono fd fd₁ hle unr) (divisionPlaces_mono fd fd₁ hle dv)
-    have irr₁ : Irr (Gal K₁) (gen r) := irr_mono (Gal_anti hle') irr
-    have semi : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen r) := semi_of_irr (irr_mono (Gal_anti hle) irr₁)
-    obtain ⟨π, aπ⟩ := step_desc de up lo gt st ho h1 rep pol irr₁ semi unr dv two a₁
-    exact ⟨π, aπ, (hat l n K ι π (hf n) r hn aπ.rg.conjSelfDual₂.1 aπ.att).1 K' π' (hle.trans hle') |>.2 a.att⟩
-
 end BrauerDescentCMFields
-
-theorem towerDescent_of_steps (de : PolarisedDeformation.K.DescentAlongOneStep) (up : PolarisedDeformation.K.Up) (lo : PolarisedDeformation.K.Lo) (gt : PolarisedDeformation.K.InertialTypeCompatibility) (hat : PolarisedDeformation.K.At) : TowerDescent₂ := by
-  intro l n _ K K' _ _ ι r D π' ho h1 tw rep pol irr unr dv two a
-  exact BrauerDescentCMFields.desc_aux de up lo gt hat ho h1 tw irr two a rep pol unr dv
 
 end DworkFamily
 end
@@ -517,14 +400,6 @@ namespace DworkFamily.BrauerDescentLocalParameters
 open BaseChangeAndInduction
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphicTensorProduct
 variable {k : Fld} [NumberField k]
-theorem exists_isobaric_gammaFactor (FE : RankinSelbergTheory.GlobalFunctionalEquation₂) (ss : SameRefl) (A B : Isob k) (uA : AutomorphicTensorProduct.Unit A) (uB : AutomorphicTensorProduct.Unit B) : ∃ g, IsIsobaricArchimedeanGamma A B g := by
-  have : ∀ π π' : CF k, ∃ a b : ℂ → ℂ, π ∈ A → π' ∈ B → RankinSelbergTheory.Gam π.f π'.f a b := fun π π' => by
-    by_cases h : π ∈ A ∧ π' ∈ B
-    · obtain ⟨a, b, hab⟩ := FE k _ _ π.f π'.f π.2 π'.2 (uA π h.1) (uB π' h.2)
-      exact ⟨a, b, fun _ _ => hab _ _ (uA π h.1) (uB π' h.2) (ss _ _ _) (ss _ _ _)⟩
-    · exact ⟨0, 0, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
-  choose a b hab using this
-  exact ⟨_, a, b, fun π h π' h' => hab π π' h h', rfl⟩
 theorem one_unitary : (Hecke.one k).cusp.Unitary :=
   Hecke.unitary_of _ (by simp [Hecke.one])
 theorem ex_mu [IsCMField k] (a : CP k → ℤ) : ∃ μ : Hecke k, μ.cusp.Unitary ∧ UH μ ∧
@@ -553,19 +428,6 @@ theorem ex_mu [IsCMField k] (a : CP k → ℤ) : ∃ μ : Hecke k, μ.cusp.Unita
   have : ((‖(y : ℂ)‖ : ℝ) : ℂ) * ((‖(y : ℂ)‖ : ℝ) : ℂ) = (y : ℂ) * (starRingEnd ℂ) y := by
     rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]; push_cast; ring
   rw [this]; ring
-theorem complexParam_twist (I : T.LocInf) {n : ℕ} (π : Cusp k (Fin n)) (μ : Hecke k) (a : CP k → ℤ)
-    (h : ∀ w (y : ℂˣ), (μ.co w y : ℂ) = chC (2 * a w) 0 y) (w : CP k) :
-    (π.tw μ).parC w = (π.parC w).map fun x => (x.1 + 2 * a w, x.2) := by
-  rw [((I k n π).2 w).2.2.1 μ (2 * a w) 0 fun y => by rw [hecke_det_complexInclusion, h]]
-  simp
-theorem complexParam_heckeOne (I : T.LocInf) (w : CP k) : (Hecke.one k).cusp.parC w = {(0, 0)} :=
-  Hecke.complexParam_cusp_eq I _ w 0 0 fun z => by simp [Hecke.co, Hecke.one, chC]
-theorem Xpc_one (I : T.LocInf) {n : ℕ} (π : Cusp k (Fin n)) : Xpc π (Hecke.one k).cusp = ∑ w, π.parC w := by
-  unfold Xpc
-  refine Finset.sum_congr rfl fun w _ => ?_
-  rw [complexParam_heckeOne I w]
-  simp only [Multiset.map_singleton, add_zero, Prod.mk.eta]
-  rw [Multiset.bind_singleton, Multiset.map_id']
 theorem gammaRatio_add (X Y : Multiset (ℤ × ℂ)) (s : ℂ) : gR (X + Y) s = gR X s * gR Y s := by
   simp [gR, Multiset.map_add, Multiset.prod_add]
 theorem gammaRatio_bind {α : Type} (A : Multiset α) (Z : α → Multiset (ℤ × ℂ)) (s : ℂ) :
@@ -579,10 +441,6 @@ theorem bind_sum {α ι : Type} [Fintype ι] (A : Multiset α) (F : α → ι �
   | empty => simp
   | cons a A ih => simp only [Multiset.cons_bind, ih, Finset.sum_add_distrib]
 def isobaricComplexParameters (A : Isob k) (w : CP k) : Multiset (ℤ × ℂ) := A.bind fun π => π.f.parC w
-theorem bind_Xpc (I : T.LocInf) (A : Isob k) (μ : Hecke k) (a : CP k → ℤ)
-    (h : ∀ w (y : ℂˣ), (μ.co w y : ℂ) = chC (2 * a w) 0 y) :
-    A.bind (fun π => Xpc (π.f.tw μ) (Hecke.one k).cusp) = sh a (isobaricComplexParameters A) := by
-  simp only [Xpc_one I, complexParam_twist I _ μ a h, bind_sum, sh, isobaricComplexParameters, Multiset.map_bind]
 theorem abs_re_isobaric_complexParam_lt_half (I : T.LocInf) (MS : RankinSelbergTheory.ArchimedeanComponentProperty) {A : Isob k} (uA : AutomorphicTensorProduct.Unit A) (w : CP k) :
     ∀ x ∈ isobaricComplexParameters A w, |x.2.re| < 1 / 2 := fun x hx => by
   obtain ⟨π, hπ, hx⟩ := Multiset.mem_bind.1 hx
@@ -596,31 +454,6 @@ namespace DworkFamily.BrauerDescentLocalParameters
 open BaseChangeAndInduction
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphicTensorProduct
 variable {k : Fld} [NumberField k]
-theorem gam_sh (I : T.LocInf) (G : RankinSelbergTheory.GodementJacquetGammaFactor) [IsTotallyComplex k] (A : Isob k) (uA : AutomorphicTensorProduct.Unit A) (μ : Hecke k)
-    (uμ : μ.cusp.Unitary) (a : CP k → ℤ) (hμ : ∀ w (y : ℂˣ), (μ.co w y : ℂ) = chC (2 * a w) 0 y) {g : ℂ → ℂ}
-    (hg : IsIsobaricArchimedeanGamma (twI μ A) (oneI k) g) : ∃ C : ℂ, C ≠ 0 ∧ MeromorphicEq g fun s => C * gR (sh a (isobaricComplexParameters A)) s := by
-  obtain ⟨fa, fb, hab, rfl⟩ := hg
-  set o : CF k := cf (Hecke.one k).cusp one_pos
-  have h1 : ∀ π : CF k, ∃ C : ℂ, π ∈ A → C ≠ 0 ∧ MeromorphicEq (fun s => fa (cf (π.f.tw μ) π.2) o s / fb (cf (π.f.tw μ) π.2) o s)
-      (fun s => C * gR (Xpc (π.f.tw μ) (Hecke.one k).cusp) s) := fun π => by
-    by_cases hπ : π ∈ A
-    · obtain ⟨C, hC, e⟩ := exists_gamma_div_eq_const_mul_gammaRatio I G (π.f.tw μ) (Hecke.one k).cusp π.2 ((uA π hπ).tw uμ) one_unitary
-        (hab _ (Multiset.mem_map_of_mem _ hπ) o (Multiset.mem_singleton_self _))
-      exact ⟨C, fun _ => ⟨hC, e⟩⟩
-    · exact ⟨1, fun h => absurd h hπ⟩
-  choose C hC using h1
-  refine ⟨(A.map C).prod, Multiset.prod_ne_zero fun h => ?_, ?_⟩
-  · obtain ⟨π, hπ, e⟩ := Multiset.mem_map.1 h
-    exact (hC π hπ).1 e
-  · have e1 := MeromorphicEq.mprod A (fun π hπ => (hC π hπ).2)
-    refine (MeromorphicEq.of_eq fun s => ?_).trans (e1.trans (MeromorphicEq.of_eq fun s => ?_))
-    · simp [twI, oneI, o, Multiset.map_map]
-    · rw [Multiset.prod_map_mul, ← bind_Xpc I A μ a hμ, gammaRatio_bind]
-theorem abs_re_shift_lt_half {X : CP k → Multiset (ℤ × ℂ)} (h : ∀ w, ∀ x ∈ X w, |x.2.re| < 1 / 2) (a : CP k → ℤ) :
-    ∀ x ∈ sh a X, |x.2.re| < 1 / 2 := fun x hx => by
-  obtain ⟨w, -, hw⟩ := Multiset.mem_sum.1 hx
-  obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.1 hw
-  exact h w y hy
 theorem isobaric_infinitesimalChar_eq_ite [IsTotallyComplex k] (A : Isob k) (φ : k →+* ℂ) : isobaricInfinitesimalCharacter A φ =
     if φ = (InfinitePlace.mk φ).embedding then pz (isobaricComplexParameters A ⟨_, IsTotallyComplex.isComplex (InfinitePlace.mk φ)⟩)
     else antiholomorphicExponents (isobaricComplexParameters A ⟨_, IsTotallyComplex.isComplex (InfinitePlace.mk φ)⟩) := by
@@ -945,8 +778,6 @@ theorem isobaric_infinitesimalChar_eq_pPart {K : Fld} [NumberField K] (A : Isob 
   unfold isobaricInfinitesimalCharacter pE; rw [pz, Multiset.map_bind]; simp only [infinitesimalChar_eq_pPart]; rfl
 theorem pPart_negParam (X : Multiset (ℤ × ℂ)) : pz (negateWeights₂ X) = antiholomorphicExponents X := by
   simp [pz, antiholomorphicExponents, negateWeights₂, Multiset.map_map, sub_eq_add_neg, neg_div]
-theorem qPart_negParam (X : Multiset (ℤ × ℂ)) : antiholomorphicExponents (negateWeights₂ X) = pz X := by
-  simp [pz, antiholomorphicExponents, negateWeights₂, Multiset.map_map, sub_eq_add_neg, neg_div]
 theorem negMultiset_negMultiset (X : Multiset (ℤ × ℂ)) : negateWeights₂ (negateWeights₂ X) = X := by simp [negateWeights₂, Multiset.map_map]
 theorem embeddingParam_eq_ite {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) (φ : K →+* ℂ) (w : CP K)
     (hw : InfinitePlace.mk φ = w.1) : π.parameterAtEmbedding φ = if φ = w.1.embedding then π.parC w else negateWeights₂ (π.parC w) := by
@@ -1073,31 +904,6 @@ end
 end
 section
 
-open NumberField Filter
-open scoped Classical
-
-noncomputable section
-namespace DworkFamily
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct BaseChangeAndInduction
-open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
-
-theorem unrSph (glob : BaseChangeAndInduction.Glob) : DworkFamily.UnrSph := by
-  intro K _ n π v Z hn hs hZ
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, h, -⟩ := glob K n π v hn
-  refine (h Z hs ?_).1
-  intro z hz z' hz'
-  have h1 := abs_lt.1 (hZ z hz)
-  have h2 := abs_lt.1 (hZ z' hz')
-  rw [Complex.sub_re, abs_lt]
-  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
-
-end DworkFamily
-
-end
-end
-section
-
 open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 
@@ -1108,15 +914,6 @@ open PolarisedDeformation
 lemma conj_mem {K : Fld} {c : G} (hc : GreenbergWilesCohomology.Conj c) : c ∈ Gal (kp K) :=
   mem_Gal.2 fun x hx => (IntermediateField.mem_fixedField_iff _ _).1 (IntermediateField.mem_inf.1 hx).2 c
     (Subgroup.subset_closure hc)
-
-lemma tr_conj {k : Fld} (hk : TR k) {c : G} (hc : GreenbergWilesCohomology.Conj c) : c ∈ Gal k := by
-  obtain ⟨φ, hφ⟩ := hc
-  refine mem_Gal.2 fun x hx => φ.injective ?_
-  rw [hφ]
-  have hr := hk.2.isReal (InfinitePlace.mk (φ.comp (algebraMap k Qb)))
-  rw [InfinitePlace.isReal_mk_iff, ComplexEmbedding.isReal_iff] at hr
-  have := RingHom.congr_fun hr ⟨x, hx⟩
-  simpa [ComplexEmbedding.conjugate_coe_eq] using this
 
 lemma tr_of {k : Fld} (hk : FiniteDimensional ℚ k) (h : ∀ c, GreenbergWilesCohomology.Conj c → c ∈ Gal k) : TR k := by
   refine ⟨hk, ⟨fun w => ?_⟩⟩
@@ -1135,12 +932,6 @@ lemma fd_le {K K' : Fld} (h : K ≤ K') [FiniteDimensional ℚ K'] : FiniteDimen
 lemma totallyReal_maximalRealSubfield (K : Fld) [FiniteDimensional ℚ K] : TR (kp K) :=
   tr_of (fd_le (inf_le_left : kp K ≤ K)) fun _ hc => conj_mem hc
 
-lemma le_maximalRealSubfield_of_conj_mem {Y M : Fld} (h : Y ≤ M) (hc : ∀ c, GreenbergWilesCohomology.Conj c → c ∈ Gal Y) : Y ≤ kp M := fun x hx => by
-  refine IntermediateField.mem_inf.2 ⟨h hx, (IntermediateField.mem_fixedField_iff _ _).2 fun f hf => ?_⟩
-  have : Subgroup.closure {c : G | GreenbergWilesCohomology.Conj c} ≤ MulAction.stabilizer G x :=
-    (Subgroup.closure_le _).2 fun c hc' => MulAction.mem_stabilizer_iff.2 (mem_Gal.1 (hc c hc') x hx)
-  exact MulAction.mem_stabilizer_iff.1 (this hf)
-
 lemma le_of_Gal {k k' : Fld} (h : Gal k' ≤ Gal k) : k ≤ k' := by
   have e : IntermediateField.fixedField (Gal k') = k' :=
     InfiniteGalois.fixedField_fixingSubgroup k'
@@ -1148,196 +939,6 @@ lemma le_of_Gal {k k' : Fld} (h : Gal k' ≤ Gal k) : k ≤ k' := by
   rw [← e]
   exact (IntermediateField.mem_fixedField_iff _ _).2 fun f hf => mem_Gal.1 (h hf) x hx
 
-lemma gal_fix {H : Subgroup G} {N : Fld} [FiniteDimensional ℚ N] (h : Gal N ≤ H) :
-    Gal (IntermediateField.fixedField H) = H := by
-  have ho : IsOpen (H : Set G) := Subgroup.isOpen_mono h (IntermediateField.fixingSubgroup_isOpen N)
-  exact InfiniteGalois.fixingSubgroup_fixedField ⟨H, H.isClosed_of_isOpen ho⟩
-
-def productSubgroupOfNormalised (A H C : Subgroup G) (hH : H ≤ A) (hC : ∀ g ∈ A, ∀ x ∈ C, g * x * g⁻¹ ∈ C) : Subgroup G where
-  carrier := {g | ∃ h ∈ H, ∃ c ∈ C, g = h * c}
-  one_mem' := ⟨1, H.one_mem, 1, C.one_mem, by simp⟩
-  mul_mem' := by
-    rintro _ _ ⟨h, hh, c, hc, rfl⟩ ⟨h', hh', c', hc', rfl⟩
-    refine ⟨h * h', H.mul_mem hh hh', h'⁻¹ * c * h' * c', C.mul_mem ?_ hc', by group⟩
-    simpa using hC _ (A.inv_mem (hH hh')) c hc
-  inv_mem' := by
-    rintro _ ⟨h, hh, c, hc, rfl⟩
-    exact ⟨h⁻¹, H.inv_mem hh, h * c⁻¹ * h⁻¹, hC _ (hH hh) _ (C.inv_mem hc), by group⟩
-
-section mid
-variable {L Lp M : Fld}
-
-lemma key (hL : Fd L) (hp : TR Lp) (hg : GalOver (kp L) Lp) [FiniteDimensional ℚ (Lp ⊔ L : Fld)]
-    (h1 : L ≤ M) (h2 : M ≤ Lp ⊔ L) {g : G} (hgM : g ∈ Gal (kp M)) (hgL : g ∈ Gal L) : g ∈ Gal M := by
-  have fM : FiniteDimensional ℚ M := fd_le h2
-  have hHA : Gal M ≤ Gal (kp L) := Gal_anti ((inf_le_left : kp L ≤ L).trans h1)
-  let S := productSubgroupOfNormalised (Gal (kp L)) (Gal M) (Gal Lp) hHA (fun a ha x hx => hg.2 a ha x hx)
-  have hMS : Gal M ≤ S := fun h hh => ⟨h, hh, 1, Subgroup.one_mem _, by simp⟩
-  have hCS : Gal Lp ≤ S := fun c hc => ⟨1, Subgroup.one_mem _, c, hc, by simp⟩
-  have e : Gal (IntermediateField.fixedField S) = S := gal_fix hMS
-  have hYM : IntermediateField.fixedField S ≤ M := le_of_Gal (by rw [e]; exact hMS)
-  have hYp : IntermediateField.fixedField S ≤ Lp := le_of_Gal (by rw [e]; exact hCS)
-  have hYk : IntermediateField.fixedField S ≤ kp M :=
-    le_maximalRealSubfield_of_conj_mem hYM fun c hc => Gal_anti hYp (tr_conj hp hc)
-  obtain ⟨h, hh, c, hc, rfl⟩ : g ∈ S := e ▸ Gal_anti hYk hgM
-  have hhL : h ∈ Gal L := Gal_anti h1 hh
-  have hcL : c ∈ Gal L := by simpa using (Gal L).mul_mem ((Gal L).inv_mem hhL) hgL
-  have hcM : c ∈ Gal M := Gal_anti h2 (mem_Gal_sup.2 ⟨hc, hcL⟩)
-  exact (Gal M).mul_mem hh hcM
-
-lemma fd_mid (hL : Fd L) (hp : TR Lp) (hg : GalOver (kp L) Lp) [FiniteDimensional ℚ (Lp ⊔ L : Fld)]
-    (h1 : L ≤ M) (h2 : M ≤ Lp ⊔ L) : Fd M := by
-  have fM : FiniteDimensional ℚ M := fd_le h2
-  have hk : Gal (kp M) ≤ Gal (kp L) := Gal_anti (inf_le_inf_right _ h1)
-  have k := fun {g} a b => key (M := M) (g := g) hL hp hg h1 h2 a b
-  refine ⟨⟨totallyReal_maximalRealSubfield M, inf_le_left, fM, fun g hg' h hh a b => ?_, fun c hc hcM => hL.1.cx c hc (Gal_anti h1 hcM),
-    fun P hP g hgP => ?_⟩, ?_, ?_⟩
-  · exact k ((Gal (kp M)).mul_mem hg' hh) (hL.1.two g (hk hg') h (hk hh) (fun e => a (k hg' e)) fun e => b (k hh e))
-  · exact k hgP.2 (hL.1.unr P hP ⟨hgP.1, hk hgP.2⟩)
-  · obtain ⟨E₀, a, b, c⟩ := hL.2.1
-    exact ⟨E₀, a, b.trans h1, c⟩
-  · obtain ⟨m, x, a, b, c⟩ := hL.2.2
-    exact ⟨m, x, a, h1 b, c⟩
-
-lemma spl_mid (hL : Fd L) (hp : TR Lp) (hg : GalOver (kp L) Lp) [FiniteDimensional ℚ (Lp ⊔ L : Fld)]
-    (h1 : L ≤ M) (h2 : M ≤ Lp ⊔ L) {P : Ideal Zb} (hP : Spl L P) : Spl M P := fun g hgP =>
-  key hL hp hg h1 h2 hgP.2 (hP ⟨hgP.1, Gal_anti (inf_le_inf_right _ h1) hgP.2⟩)
-
-lemma ram_mid (hL : Fd L) (hp : TR Lp) (hg : GalOver (kp L) Lp) [FiniteDimensional ℚ (Lp ⊔ L : Fld)]
-    (hR : RamSpl L Lp) {M' : Fld} (h1 : L ≤ M) (h2 : M ≤ Lp ⊔ L) (h3 : M' ≤ Lp ⊔ L) {P : Ideal Zb}
-    (hP : P.IsMaximal) : Spl M P ∨ Ine P ⊓ Gal M ≤ Gal M' := by
-  rcases hR P hP with h | h
-  · exact Or.inl (spl_mid hL hp hg h1 h2 h)
-  · refine Or.inr fun g hgP => Gal_anti h3 (mem_Gal_sup.2 ⟨h ⟨hgP.1, ?_⟩, Gal_anti h1 hgP.2⟩)
-    exact Gal_anti ((inf_le_left : kp L ≤ L).trans h1) hgP.2
-end mid
 end DworkFamily.BrauerDescentConjugateFields
-end
-end
-section
-
-open scoped Classical Pointwise
-open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-
-noncomputable section
-namespace DworkFamily.BrauerDescentConjugateFields
-open PolarisedDeformation
-
-lemma exists_xi {H H' : Subgroup G} (hn : (H.subgroupOf H').Normal) (hHH : H ≤ H')
-    (hd : (H.relIndex H').Prime) :
-    ∃ ξ : G → Multiplicative (ZMod (H.relIndex H')), IsHom H' ξ ∧ (∀ g ∈ H', ξ g = 1 ↔ g ∈ H) ∧
-      ∃ s ∈ H', ξ s = Multiplicative.ofAdd 1 := by
-  have hc : Nat.card (H' ⧸ H.subgroupOf H') = H.relIndex H' := rfl
-  have : Fact (Nat.card (H' ⧸ H.subgroupOf H')).Prime := ⟨hc ▸ hd⟩
-  have cy : IsCyclic (H' ⧸ H.subgroupOf H') := isCyclic_of_prime_card rfl
-  generalize hdd : H.relIndex H' = d at hc hd ⊢
-  subst hc
-  let e := zmodCyclicMulEquiv cy
-  refine ⟨fun g => if h : g ∈ H' then e.symm (QuotientGroup.mk ⟨g, h⟩) else 1, ?_, ?_, ?_⟩
-  · intro a ha b hb
-    simp only [dif_pos ha, dif_pos hb, dif_pos (H'.mul_mem ha hb)]
-    rw [← map_mul]; rfl
-  · intro g hg
-    simp only [dif_pos hg]
-    rw [EmbeddingLike.map_eq_one_iff, QuotientGroup.eq_one_iff]
-    exact Subgroup.mem_subgroupOf
-  · obtain ⟨q, hq⟩ := QuotientGroup.mk_surjective (e (Multiplicative.ofAdd 1))
-    refine ⟨q.1, q.2, ?_⟩
-    simp only [dif_pos q.2]
-    show e.symm (QuotientGroup.mk q) = _
-    rw [hq, MulEquiv.symm_apply_apply]
-
-section
-variable {L Lp : Fld} [FiniteDimensional ℚ (Lp ⊔ L : Fld)]
-
-lemma step_of (hL : Fd L) (hp : TR Lp) (hg : GalOver (kp L) Lp) (hR : RamSpl L Lp) {H H' : Subgroup G}
-    (hN : Gal (Lp ⊔ L) ≤ H) (hHH : H ≤ H') (hB : H' ≤ Gal L) (hn : (H.subgroupOf H').Normal)
-    (hd : (H.relIndex H').Prime) :
-    Step (H.relIndex H') (IntermediateField.fixedField H') (IntermediateField.fixedField H) := by
-  have e : Gal (IntermediateField.fixedField H) = H := gal_fix hN
-  have e' : Gal (IntermediateField.fixedField H') = H' := gal_fix (hN.trans hHH)
-  have a1 : L ≤ IntermediateField.fixedField H := le_of_Gal (by rw [e]; exact hHH.trans hB)
-  have a2 : IntermediateField.fixedField H ≤ Lp ⊔ L := le_of_Gal (by rw [e]; exact hN)
-  have b1 : L ≤ IntermediateField.fixedField H' := le_of_Gal (by rw [e']; exact hB)
-  have b2 : IntermediateField.fixedField H' ≤ Lp ⊔ L := le_of_Gal (by rw [e']; exact hN.trans hHH)
-  refine ⟨fd_mid hL hp hg b1 b2, fd_mid hL hp hg a1 a2, hd, le_of_Gal (by rw [e, e']; exact hHH), ?_,
-    fun P hP => ram_mid hL hp hg hR b1 b2 a2 hP⟩
-  rw [e, e']
-  exact exists_xi hn hHH hd
-
-lemma gal_finite (B : Subgroup G) (N : Fld) [FiniteDimensional ℚ N] :
-    Finite (B ⧸ (Gal N).subgroupOf B) := by
-  have : Finite (G ⧸ Gal N) :=
-    Subgroup.quotient_finite_of_isOpen _ (IntermediateField.fixingSubgroup_isOpen N)
-  have : (Gal N).FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
-  infer_instance
-
-theorem tower_of_isNilpotent (hL : Fd L) (hp : TR Lp) (hg : GalOver (kp L) Lp) (hR : RamSpl L Lp) {E : Fld}
-    (h1 : L ≤ E) (h2 : E ≤ Lp ⊔ L) (hn : ((Gal (Lp ⊔ L : Fld)).subgroupOf (Gal E)).Normal)
-    (hnil : Group.IsNilpotent (Gal E ⧸ (Gal (Lp ⊔ L : Fld)).subgroupOf (Gal E))) : FieldTower₃ E (Lp ⊔ L) := by
-  have hNB : Gal (Lp ⊔ L) ≤ Gal E := Gal_anti h2
-  have := gal_finite (Gal E) (Lp ⊔ L)
-  let S : Subgroup (Gal E ⧸ (Gal (Lp ⊔ L : Fld)).subgroupOf (Gal E)) → Subgroup G := fun K =>
-    (K.comap (QuotientGroup.mk' _)).map (Gal E).subtype
-  have hS : ∀ K, Gal (Lp ⊔ L) ≤ S K := fun K g hg' => by
-    refine ⟨⟨g, hNB hg'⟩, ?_, rfl⟩
-    have : QuotientGroup.mk' ((Gal (Lp ⊔ L : Fld)).subgroupOf (Gal E)) ⟨g, hNB hg'⟩ = 1 :=
-      (QuotientGroup.eq_one_iff _).2 (Subgroup.mem_subgroupOf.2 hg')
-    show QuotientGroup.mk' _ _ ∈ K
-    rw [this]; exact K.one_mem
-  have hSB : ∀ K, S K ≤ Gal E := fun K => Subgroup.map_subtype_le _
-  have hbot : S ⊥ = Gal (Lp ⊔ L) := by
-    refine le_antisymm ?_ (hS _)
-    rintro _ ⟨x, hx, rfl⟩
-    have : QuotientGroup.mk' ((Gal (Lp ⊔ L : Fld)).subgroupOf (Gal E)) x = 1 := hx
-    exact Subgroup.mem_subgroupOf.1 ((QuotientGroup.eq_one_iff _).1 this)
-  have htop : S ⊤ = Gal E := by
-    refine le_antisymm (hSB _) fun g hg' => ⟨⟨g, hg'⟩, ?_, rfl⟩
-    exact Subgroup.mem_top _
-  have main := CMBaseChange.nil_chain_up (⊥ : Subgroup (Gal E ⧸ (Gal (Lp ⊔ L : Fld)).subgroupOf (Gal E)))
-    (fun K => FieldTower₃ (IntermediateField.fixedField (S K)) (Lp ⊔ L))
-    (by
-      show FieldTower₃ (IntermediateField.fixedField (S ⊥)) _
-      rw [hbot]
-      have e : IntermediateField.fixedField (Gal (Lp ⊔ L : Fld)) = Lp ⊔ L :=
-        InfiniteGalois.fixedField_fixingSubgroup _
-      rw [e]; exact Relation.ReflTransGen.refl)
-    (fun K K' _ hlt hnor hd hP => by
-      have hle : S K ≤ S K' := Subgroup.map_mono (Subgroup.comap_mono hlt.le)
-      have hri : (S K).relIndex (S K') = K.relIndex K' := by
-        show ((K.comap _).map _).relIndex ((K'.comap _).map _) = _
-        rw [Subgroup.relIndex_map_map_of_injective _ _ (Gal E).subtype_injective,
-          Subgroup.relIndex_comap, Subgroup.map_comap_eq_self_of_surjective (QuotientGroup.mk'_surjective _)]
-      have hnS : ((S K).subgroupOf (S K')).Normal := by
-        refine (Subgroup.normal_subgroupOf_iff hle).2 ?_
-        rintro _ _ ⟨h, hh, rfl⟩ ⟨k, hk, rfl⟩
-        refine ⟨k * h * k⁻¹, ?_, by simp⟩
-        have := (Subgroup.normal_subgroupOf_iff hlt.le).1 hnor _ _ hh hk
-        simpa [Subgroup.mem_comap] using this
-      exact Relation.ReflTransGen.head ⟨_, step_of hL hp hg hR (hS K) hle ((hSB K').trans (Gal_anti h1)) hnS
-        (hri ▸ hd)⟩ hP)
-  have e : IntermediateField.fixedField (Gal E) = E := InfiniteGalois.fixedField_fixingSubgroup _
-  have main' : FieldTower₃ (IntermediateField.fixedField (S ⊤)) (Lp ⊔ L) := main
-  rwa [htop, e] at main'
-end
-end DworkFamily.BrauerDescentConjugateFields
-
-namespace DworkFamily
-open PolarisedDeformation BrauerDescentConjugateFields
-
-theorem nilpotentDescent_of_towerDescent (dt : TowerDescent₂) : NilpotentDescent := by
-  intro l n _ L Lp E _ _ _ ι r D π' ho h1 hL hp hg hR hrep polarization_condition hirr hu hD hT _ hLE hEL ⟨hn, hnil⟩ hA
-  have hGE : Gal E ≤ Gal L := Gal_anti hLE
-  have hk : Gal (kp E) ≤ Gal (kp L) := Gal_anti (inf_le_inf_right _ hLE)
-  refine dt l n E (Lp ⊔ L) ι r D π' ho h1 (tower_of_isNilpotent hL hp hg hR hLE hEL hn hnil) ?_ ?_ hirr ?_ ?_ hT hA
-  · exact ⟨fun a ha b hb => hrep.1 a (hGE ha) b (hGE hb), hrep.2.mono hGE⟩
-  · exact fun s hs hsE g hg' => polarization_condition s (hk hs) (fun e => hsE (key hL hp hg hLE hEL hs e)) g (hGE hg')
-  · exact fun P hP => (hu P hP).imp (spl_mid hL hp hg hLE hEL)
-      fun ⟨a, b⟩ => ⟨a, fun g hg' => b g ⟨hg'.1, hGE hg'.2⟩⟩
-  · exact ⟨hD.max, fun P hP => spl_mid hL hp hg hLE hEL (hD.spl P hP), hD.ne, hD.fin,
-      fun P hP g hg' => hD.inv P hP g (hk hg')⟩
-
-end DworkFamily
-
 end
 end

@@ -204,13 +204,6 @@ namespace PerfectRingCohomology.CrystallinePoincareLemma.AmaxBasis
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] (B : Pf p)
 def wq : WittVector p B.T →+* B.AmaxModPow 1 := (B.mq 1).toRingHom.comp (algebraMap _ B.M)
-theorem wq_eq_of_coeff_zero_eq {w w' : WittVector p B.T} (h : w.coeff 0 = w'.coeff 0) : wq B w = wq B w' := by
-  refine (G.amaxModPow_mk_eq_iff B 1 _ _).2 ?_
-  rw [pow_one, ← map_sub]
-  refine alg_mem B _ ?_
-  rw [← WittVector.constantCoeff_apply, map_sub, WittVector.constantCoeff_apply,
-    WittVector.constantCoeff_apply, h, sub_self]
-  exact zero_mem _
 theorem wq_eq_zero_of_coeff_zero_mem_tI {w : WittVector p B.T} (h : w.coeff 0 ∈ B.tI) : wq B w = 0 :=
   (G.amaxModPow_mk_eq_zero_iff B 1 _).2 (by rw [pow_one]; exact alg_mem B _ h)
 def be : B.T →+* B.AmaxModPow 1 := (WittVector.constantCoeff (p := p) (R := B.T)).liftOfRightInverse

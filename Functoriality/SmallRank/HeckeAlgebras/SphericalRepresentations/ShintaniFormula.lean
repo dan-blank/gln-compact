@@ -195,25 +195,6 @@ theorem cartan_dom (g : GL (Fin n) (Fv F v)) : ∃ k ∈ IntegralGLSubgroup v (F
   obtain ⟨k, a, t, k', b, rfl⟩ := cartan_GL g
   obtain ⟨μ, k0, c, e⟩ := exists_diagonal_eq_uniformizerPow_mul_integral t
   exact ⟨k, a, μ, _, mul_mem c b, by rw [e]; group⟩
-theorem spherical_eigenfunction_eq_zero {lam : ℕ → ℂ} (hl : lam n ≠ 0) {ω : GL (Fin n) (Fv F v) → ℂ}
-    (hK : ∀ k ∈ IntegralGLSubgroup v (Fin n), ∀ g, ω (g * k) = ω g ∧ ω (k * g) = ω g)
-    (he : ∀ T g, ∫ k : IntegralGLSubgroup v (Fin n), ω (g * (k * tμ n v (ind T))) ∂normalizedHaar _ Set.univ = HeckeFormulaConstant v T * lam T.card * ω g)
-    (h1 : ω 1 = 0) (g) : ω g = 0 := by
-  have sy : ∀ μ : Fin n → ℤ, ∃ σ : Equiv.Perm (Fin n), Antitone (μ ∘ σ) ∧ ω (tμ n v μ) = ω (tμ n v (μ ∘ σ)) := fun μ =>
-    ⟨Tuple.sort (-μ), fun a b l => neg_le_neg_iff.1 (Tuple.monotone_sort (-μ) l), by
-      rw [← tμ_perm, (hK _ (permGL_mem _) _).1, (hK _ (inv_mem (permGL_mem _)) _).2]⟩
-  have := rec_uniq (f := fun μ => ω (tμ n v μ)) hl (w := fun S => (δnh v (ind S))⁻¹) (fun S => inv_pos.2 (δnh_pos _))
-    (fun ν hν r hr => by
-      obtain ⟨T, rfl⟩ := exT r hr
-      have := integral_eq_CT_mul_sum_powersetCard T (fun x => ω (tμ n v ν * x)) (fun k hk g => by rw [← mul_assoc, (hK k hk _).1]) fun u hu S => by
-        rw [show tμ n v ν * (u * tμ n v (ind S)) = tμ n v ν * u * (tμ n v ν)⁻¹ * (tμ n v ν * tμ n v (ind S)) by group,
-          (hK _ (conj_mem_sphericalWhittakerSubgroup hν hu).2 _).2]
-      rw [he, mul_assoc] at this
-      simpa only [tμ_add] using mul_left_cancel₀ (by exact_mod_cast (zero_lt_CT T).ne') this)
-    (fun μ => .inr (sy μ)) (by simpa using h1)
-  obtain ⟨k, a, μ, k', b, rfl⟩ := cartan_dom g
-  obtain ⟨σ, p, q⟩ := sy μ
-  rw [(hK _ b _).1, (hK _ a _).2, q, this _ p]
 end LocalHarmonicAnalysis.Sph
 end
 end

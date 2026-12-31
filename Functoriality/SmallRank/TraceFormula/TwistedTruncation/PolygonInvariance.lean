@@ -90,13 +90,6 @@ theorem degreeFunction_twoPowScalar_mul {h2 : DegreeSupermodularNorthcott} (z : 
 theorem p_sc {h2 : DegreeSupermodularNorthcott} (z : ℤ) (x : AdelicGeneralLinear E N) {k : ℕ} (hk : k ≤ N) :
     (adelicDegreeFunction h2 (sc2 E z * x)).p k = (adelicDegreeFunction h2 x).p k + k * (z * AntidiagonalForm.dK E) := by
   rw [degreeFunction_twoPowScalar_mul, AntidiagonalForm.shiftDegree_polygon _ _ (by simpa using hk)]; ring
-theorem gap_rat (h1 : DegreeInvariance) {h2 : DegreeSupermodularNorthcott} (γ : GL (Fin N) E) (x : AdelicGeneralLinear E N) {k : ℕ} (hk : k + 1 ≤ N) :
-    (adelicDegreeFunction h2 (AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ γ * x)).gap k = (adelicDegreeFunction h2 x).gap k := by
-  unfold DegF.gap
-  rw [p_rat h1 γ x (by omega), p_rat h1 γ x (by omega), p_rat h1 γ x hk]
-theorem gap_sc {h2 : DegreeSupermodularNorthcott} (z : ℤ) (x : AdelicGeneralLinear E N) {k : ℕ} (k1 : 1 ≤ k) (hk : k < N) :
-    (adelicDegreeFunction h2 (sc2 E z * x)).gap k = (adelicDegreeFunction h2 x).gap k := by
-  rw [degreeFunction_twoPowScalar_mul, AntidiagonalForm.shiftDegree_gap _ _ k1 (by simpa using hk)]
 theorem top_rat (h1 : DegreeInvariance) (γ : GL (Fin N) E) (x : AdelicGeneralLinear E N) : deg (AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ γ * x) ⊤ = deg x ⊤ := by
   have := (h1 E N x).2.1 γ ⊤
   rwa [map_top'] at this

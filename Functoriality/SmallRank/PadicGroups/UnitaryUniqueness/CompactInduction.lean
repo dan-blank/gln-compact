@@ -221,8 +221,6 @@ def UnipotentRadicalEmbedded : Subgroup (LocalOddUnitary n v) := (SiegelUnipoten
 theorem mem_unipotentRadicalEmbedded {g : LocalOddUnitary n v} : g ∈ UnipotentRadicalEmbedded n v ↔ ∃ b, g = emb (nH b) := by
   simp only [UnipotentRadicalEmbedded, Subgroup.mem_map, mem_siegelUnipotentRadical_iff]
   exact ⟨fun ⟨x, ⟨b, e⟩, e'⟩ => ⟨b, e' ▸ e ▸ rfl⟩, fun ⟨b, e⟩ => ⟨nH b, ⟨b, rfl⟩, e.symm⟩⟩
-def leviEmbeddingHom : LocalSiegelLevi n v →* LocalOddUnitary n v := emb.comp mH
-theorem leviEmbeddingHom_apply (a : LocalSiegelLevi n v) : leviEmbeddingHom a = mG a := rfl
 theorem mG_conj_mem_unipotentRadicalEmbedded (a : LocalSiegelLevi n v) : ∀ u ∈ UnipotentRadicalEmbedded n v, mG a * u * (mG a)⁻¹ ∈ UnipotentRadicalEmbedded n v := fun u hu => by
   obtain ⟨b, rfl⟩ := mem_unipotentRadicalEmbedded.1 hu
   exact mem_unipotentRadicalEmbedded.2 ⟨skC a.val b, by rw [mG, ← map_inv, ← map_mul, ← map_mul, evenLevi_conj_evenUnipotent]⟩
@@ -333,10 +331,6 @@ theorem mG_mem_radA {μ : LocalCocharacter n v} {a : LocalSiegelLevi n v} (h : a
       · exact RingHom.map_zero _
     · simp
 theorem fundamentalCoweightAt_nonneg (w u : Ov v) (j : ℕ) (i : Fin n) : 0 ≤ omV' (n := n) w j u i := by
-  unfold omV'; split_ifs
-  · unfold om; split_ifs <;> simp
-  · simp
-theorem fundamentalCoweightAt_le_one (w u : Ov v) (j : ℕ) (i : Fin n) : omV' (n := n) w j u i ≤ 1 := by
   unfold omV'; split_ifs
   · unfold om; split_ifs <;> simp
   · simp
@@ -452,7 +446,6 @@ theorem iw_mem_KA (w : Ov v) {k : GL (Fin n) (Fv E w.1)} (hk : k ∈ IntegralGLS
 theorem absDet_placeInclusion (w : Ov v) (g : GL (Fin n) (Fv E w.1)) : abA (factorGLEmbedding w g) = ‖g.val.det‖ := by
   rw [absDet_eq_prod_norm_det, Finset.prod_eq_single w (fun u _ e => by rw [gw_iw_of_ne e]; simp) (by simp), gw_iw_same]
 def leviToParabolicHom : LocalSiegelLevi n v →* EvenUnitarySiegelParabolic n v := MonoidHom.codRestrict mH (EvenUnitarySiegelParabolic n v) fun a => ⟨a, 0, by simp⟩
-theorem leviToParabolicHom_apply (a : LocalSiegelLevi n v) : leviToParabolicHom a = mP a := rfl
 theorem exists_parabolicModulus_eq_character_det (hn : 1 ≤ n) (w : Ov v) : ∃ θ : (Fv E w.1)ˣ →* ℝ, (∀ t, 0 < θ t) ∧ (∀ t, ‖t.val‖ = 1 → θ t = 1) ∧
     ∀ g, dP (EvenUnitarySiegelParabolic n v) kH (mP (factorGLEmbedding w g)) = θ (GeneralLinearGroup.det g) := by
   let δ : GL (Fin n) (Fv E w.1) →* ℝ := (dP (EvenUnitarySiegelParabolic n v) kH).comp (leviToParabolicHom.comp (factorGLEmbedding w))
@@ -532,18 +525,6 @@ theorem quotientRep_comm_quotientUnipotentAction {w w' : Ov v} (h : w' ≠ w) (g
   obtain ⟨W, rfl⟩ := Submodule.Quotient.mk_surjective _ q
   rw [Module.End.mul_apply, Module.End.mul_apply, XQ_quotient_mk, ρQ_mk, ρQ_mk, XQ_quotient_mk, ← pi_mul, ← pi_mul, xw, oddLevi_mul_vectorUnipotent,
     ← star_mulVec, iw_mulVec_vw_of_ne h]
-theorem ρQ_comm {w w' : Ov v} (h : w' ≠ w) (g : GL (Fin n) (Fv E w'.1)) (g' : GL (Fin n) (Fv E w.1)) :
-    ρQ hw w' g * ρQ hw w g' = ρQ hw w g' * ρQ hw w' g := LinearMap.ext fun q => by
-  obtain ⟨W, rfl⟩ := Submodule.Quotient.mk_surjective _ q
-  have e : mG (factorGLEmbedding w' g) * mG (factorGLEmbedding w g') = mG (factorGLEmbedding w g') * mG (factorGLEmbedding w' g) := by
-    rw [← oddLevi_mul, ← oddLevi_mul, (placeInclusion_comm_of_ne h g' g).symm]
-  have h1 : (ρQ hw w' g * ρQ hw w g') (Submodule.Quotient.mk W) =
-      Submodule.Quotient.mk (hw.rep (mG (factorGLEmbedding w' g) * mG (factorGLEmbedding w g')) W) := by
-    rw [Module.End.mul_apply, ρQ_mk, ρQ_mk, pi_mul]
-  have h2 : (ρQ hw w g' * ρQ hw w' g) (Submodule.Quotient.mk W) =
-      Submodule.Quotient.mk (hw.rep (mG (factorGLEmbedding w g') * mG (factorGLEmbedding w' g)) W) := by
-    rw [Module.End.mul_apply, ρQ_mk, ρQ_mk, pi_mul]
-  rw [h1, h2, e]
 theorem factorQ {P : Submodule ℂ (FnL n v)} (D : P →ₗ[ℂ] 𝒲 →ₗ[ℂ] E2)
     (h : ∀ b y W, D y (hw.rep (emb (nH b)) W) = D y W) :
     ∃ D' : P →ₗ[ℂ] (𝒲 ⧸ UnipotentCoinvariantKernel₂ hw) →ₗ[ℂ] E2, ∀ y W, D' y (Submodule.Quotient.mk W) = D y W := by
@@ -664,17 +645,6 @@ theorem bilinear_equivariant_borelRadical
       rw [semilocalChar_of_not_split ψ hs w (supA u.val), semilocalCharacter_dotProduct, prod_placesOver_of_not_split hs w, eval_superdiagonalSum₂, circ_inv]
       simp only [mul_inv, inv_inv]
     exact (smul_smul _ _ _).trans (congrArg (· • B y (Submodule.Quotient.mk W)) hC)
-theorem bilinear_equivariant_placeGL {P : Submodule ℂ (FnL n v)} (hr : IsRightInvariantSpace P) {𝒲 : Submodule ℂ (LocalOddUnitary n v → ℂ)} (hw : IsRightInvariantSpace 𝒲) (s : ℝ)
-    (D : P →ₗ[ℂ] 𝒲 →ₗ[ℂ] E2) (D' : P →ₗ[ℂ] (𝒲 ⧸ UnipotentCoinvariantKernel₂ hw) →ₗ[ℂ] E2)
-    (hD' : ∀ y W, D' y (Submodule.Quotient.mk W) = D y W)
-    (hDa : ∀ a y W, D (hr.rep a y) (hw.rep (mG a) W) =
-      (((dP (EvenUnitarySiegelParabolic n v) kH (mP a) : ℝ) : ℂ) * ((abA a : ℂ) ^ ((s : ℂ) + n / 2))⁻¹) • D y W)
-    (w : Ov v) (θ : (Fv E w.1)ˣ →* ℝ) (hθ : ∀ g, dP (EvenUnitarySiegelParabolic n v) kH (mP (factorGLEmbedding w g)) = θ (GeneralLinearGroup.det g))
-    (g : GL (Fin n) (Fv E w.1)) (y : P) (q : 𝒲 ⧸ UnipotentCoinvariantKernel₂ hw) :
-    D' (hr.rep (factorGLEmbedding w g) y) (ρQ hw w g q) = thS (n := n) θ s (GeneralLinearGroup.det g) • D' y q := by
-  refine Submodule.Quotient.induction_on (UnipotentCoinvariantKernel₂ hw) q fun W => ?_
-  have e1 : ρQ hw w g (Submodule.Quotient.mk W) = Submodule.Quotient.mk (hw.rep (mG (factorGLEmbedding w g)) W) := ρQ_mk hw w g W
-  rw [e1, hD', hD', hDa, hθ, absDet_placeInclusion, shiftedCharacter_apply, GeneralLinearGroup.val_det_apply]
 theorem glue (LS : UnitaryMultiplicityOneLastStage) (hn : 1 ≤ n) (hOK : IsUnramifiedAdditiveDatum ψ) (hP : IsAdmissibleWhittakerSpace ψ P) {𝒲 : Submodule ℂ (LocalOddUnitary n v → ℂ)} (hW : IsUnitaryWhittakerModel ψ 𝒲)
     (B : P →ₗ[ℂ] (𝒲 ⧸ UnipotentCoinvariantKernel₂ hW.1.1) →ₗ[ℂ] E2)
     (h1 : ∀ w (u : GL (Fin n) (Fv E w.1)), UniT u → ∀ y q,

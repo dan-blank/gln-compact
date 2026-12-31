@@ -15,7 +15,6 @@ namespace TransferCuspidality
 theorem extraG (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Extra :=
   CuspidalityAssembly.extraOf (transfers_of_admissible_theorem (AdmissibleField.theoremD hG)).1 (cuspidality_main hG) (ClosedImplications.SO.baseChange hG)
     (fun F _ _ a => (AdmissibleField.AdmissibleHypotheses.nonNormal (AdmissibleField.theoremD hG) F a).2.2.2) (ClosedImplications.AuxiliaryAutomorphy.main hG)
-theorem satakeCuspidality_of_assumption (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : SatakeCuspidality.Thm := CuspidalityAssembly.satakeCuspidality_of_transfers (transfers_of_admissible_theorem (AdmissibleField.theoremD hG)).1 (transfers_of_admissible_theorem (AdmissibleField.theoremD hG)).2 (cuspidality_main hG)
 theorem repG (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : R.Main :=
   R.mainOf (AutomorphicRepComparison.automorphicHypotheses_of_assumption hG) (AdmissibleField.admissibleFieldClauses_hold hG) (LocalCorrespondence.llc_of_GA1 hG) (transfers_of_admissible_theorem (AdmissibleField.theoremD hG)).1 (ClosedImplications.SO.baseChange hG) (cuspidality_main hG) (extraG hG)
 theorem allG (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Main ∧ Extra ∧ R.Main := ⟨cuspidality_main hG, extraG hG, repG hG⟩
@@ -23,7 +22,6 @@ end TransferCuspidality
 end
 section
 namespace AutomorphicRepresentation
-theorem langlands : Langlands := AutomorphicRepComparison.langlands IsobaricSumTheory.a2I
 theorem mainOf (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Main :=
   AutomorphicRepComparison.main_of_langlandsQuotientAllPlaces (AutomorphicRepComparison.automorphicHypotheses_of_assumption hG) WeilDeligneDictionary.gN0 (AdmissibleField.admissibleFieldClauses_hold hG) (LocalCorrespondence.llc_of_GA1 hG) IsobaricSumTheory.a2I (InducedModule.lQ4 IsobaricSumTheory.inducedModule_admissible IsobaricSumTheory.a2I)
 theorem rigidOf (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : RigidityForMatch fun rec _ _ _ _ => Rep.Rec rec :=

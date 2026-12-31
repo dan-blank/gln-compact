@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.MaassForms.HypothesisBundles
 import Functoriality.SmallRank.PadicGroups.GeometricLemma.Main
 import Functoriality.SmallRank.AutomorphicForms.GlobalIntertwiningOperator.GodementConvergence
 import Functoriality.SmallRank.Statements.MaassForms.HypothesesAndModel
-import Functoriality.SmallRank.Statements.MaassForms.GL2Theorem
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.AdelicLift
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.GreenFormula
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.LaplacianCalculus
@@ -12,9 +11,8 @@ import Functoriality.SmallRank.Assembly.SymplecticTransfer.ReducedHypotheses02
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.ModerateGrowthDecay
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.ResidualImage
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Main02
-import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.LocalConditions
 import Functoriality.SmallRank.Statements.TensorProductLifting.Main
-import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.Main
+import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.CuspidalAdmissibility
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.CyclicCharacter
 import Functoriality.SmallRank.Statements.TensorProductLifting.Defs
 import Functoriality.SmallRank.Statements.TensorProductLifting.AlgebraicModularForms
@@ -25,98 +23,8 @@ import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.Teichm
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.InducedRepresentation
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.Adequacy
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.CongruenceSubgroupCharacter
-import Functoriality.SmallRank.Statements.TensorProductLifting.ReducedHypotheses
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.TypeAndThorneRelation
-section
-namespace MaassForm.ExplicitHypotheses
-open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData AutomorphicComparison
-theorem inputsA {W : AutomorphicData} {R : LLC W} {K n lam v₀} {G : Glob R K n lam v₀} (hn : 1 ≤ n)
-    (P : CitedTransferHypotheses G) (O : ArguedTransferHypotheses G) : G.Inputs where
-  ab := P.ab
-  ext := P.ext
-  lb := P.lb
-  sym := P.sym
-  xi := P.xi
-  loc := ⟨P.alg.1, P.alg.2.1, P.alg.2.2, P.ck.1, P.ck.2, fun v =>
-    have ⟨a, b, c, d, e, f, _, _, _, _, g⟩ := P.loc v
-    ⟨a, ⟨SymplecticTransfer.tGeo, b, c, d, e, f⟩, fun 𝔣 => ⟨O.jac v 𝔣, g 𝔣⟩⟩⟩
-  eis := ⟨P.eps, fun v => have ⟨_, _, _, _, _, _, a, b, c, d, _⟩ := P.loc v
-    ⟨O.bern v, a, b, c, d⟩, P.gam, P.gl.1, P.gl.2.1, P.gl.2.2.1, P.gl.2.2.2, P.meas.1, O.whR, O.eis,
-    P.rs, SymplecticTransfer.inGod hn G.l P.gl.1 P.meas.2.2, P.meas.2.1, P.meas.2.2⟩
-theorem in9 {m : ℕ} {W : AutomorphyLiftingStatement.World m} {J Q} (p : CitedGaloisHypotheses W) (o : ArguedGaloisHypotheses W J Q) : GaloisComparison.GaloisComparisonHypotheses W J Q where
-  ind := o.ind
-  compat := p.compat
-  loc := { p.loc, o with }
-  printed := { p.printed, o with }
-  p92 := o.p92
-  p63 := o.p63
-  lift := o.lift
-theorem concl {X : Model} (P : CitedHypotheses X) (O : AssumedArguments X) :
-    (C1 X.W ∧ WeakTensorProductTransfer X.W ∧ C2 X.W ∧ TemperedAECriterion X.W ∧ ArchimedeanTemperedOfTemperedAE X.W ∧ RamanujanRankLeFive₂ X.W ∧ SymmetricPowerIsobaricLift X.W ∧ RamanujanSelbergRankTwo X.W) ∧
-    (AutomorphicComparison.SquareIntegrableParameterBounded X.D.R → AutomorphicComparison.RamanujanBoundLowRank) :=
-  GaloisDictionaryForms.main X.W X.D (fun K n lam v₀ h1 h2 h3 => inputsA (by have := h1.two_le; omega)
-      (P.A K n lam v₀ h1 h2 h3) (O.A K n lam v₀ h1 h2 h3))
-    P.nt P.lf P.af P.gf P.serre O.l11 fun m hm h2 =>
-    ⟨X.W9 m hm h2, X.J m, X.Q m, ⟨X.C9 m hm h2⟩, in9 (P.nine m hm h2) (O.nine m hm h2)⟩
-theorem selbergRamanujanOfMaassDictionary_holds : SelbergRamanujanOfMaassDictionary := by
-  intro X P O M
-  have R := (concl P O).1.2.2.2.2.2.2.2
-  constructor
-  · intro Γ lam f hΓ hf
-    obtain ⟨π, v, ε, ε', s₁, s₂, h2, hp, rfl⟩ := M.real Γ lam f hΓ hf
-    exact (R RatAsTotallyRealField π h2).2 v ε ε' s₁ s₂ hp
-  · intro N χ lam f p hp a hN hpN hf ha
-    obtain ⟨π, v, h2, -, hu, e⟩ := M.fin N χ lam f p hp a hN hpN hf ha
-    exact e ▸ (R RatAsTotallyRealField π h2).1 v hu
-end MaassForm.ExplicitHypotheses
-end
-section
-namespace MaassForm
-open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData AutomorphicComparison
-theorem inputsA {W : AutomorphicData} {R : LLC W} {K n lam v₀} {G : Glob R K n lam v₀} (P : CitedTransferInputs G)
-    (O : ArguedTransferInputs G) : G.Inputs where
-  ab := P.ab
-  ext := P.ext
-  lb := P.lb
-  sym := P.sym
-  xi := P.xi
-  loc := ⟨P.alg.1, P.alg.2.1, P.alg.2.2, P.ck.1, P.ck.2, fun v =>
-    have ⟨a, b, c, d, e, f, _, _, _, _, g⟩ := P.loc v
-    ⟨a, ⟨O.geo, b, c, d, e, f⟩, fun 𝔣 => ⟨O.jac v 𝔣, g 𝔣⟩⟩⟩
-  eis := ⟨P.eps, fun v => have ⟨_, _, _, _, _, _, a, b, c, d, _⟩ := P.loc v
-    ⟨O.bern v, a, b, c, d⟩, P.gam, P.gl.1, P.gl.2.1, P.gl.2.2.1, P.gl.2.2.2, P.meas.1, O.whR, O.eis,
-    P.rs, P.meas.2.1, P.meas.2.2.1, P.meas.2.2.2⟩
-theorem concl {X : Model} (P : CitedTheorems X) (O : AssumedArguments X) :
-    (C1 X.W ∧ WeakTensorProductTransfer X.W ∧ C2 X.W ∧ TemperedAECriterion X.W ∧ ArchimedeanTemperedOfTemperedAE X.W ∧ RamanujanRankLeFive₂ X.W ∧ SymmetricPowerIsobaricLift X.W ∧ RamanujanSelbergRankTwo X.W) ∧
-    (AutomorphicComparison.SquareIntegrableParameterBounded X.D.R → AutomorphicComparison.RamanujanBoundLowRank) :=
-  GaloisDictionaryForms.main X.W X.D (fun K n lam v₀ h1 h2 h3 => inputsA (P.A K n lam v₀ h1 h2 h3) (O.A K n lam v₀ h1 h2 h3))
-    P.nt P.lf P.af P.gf P.serre O.l11 fun m hm h2 =>
-    have p := P.nine m hm h2
-    have o := O.nine m hm h2
-    ⟨X.W9 m, X.J m, X.Q m, ⟨X.C9 m hm h2⟩,
-      ⟨p.ind, p.compat, p.loc o.l71 o.p73 o.steinbergDeformation o.geom72, p.printed, o.p92, o.p63, o.lift⟩⟩
-theorem selbergRamanujanOfDictionary_holds : SelbergRamanujanOfDictionary := by
-  intro X P O M
-  have R := (concl P O).1.2.2.2.2.2.2.2
-  constructor
-  · intro Γ lam f hΓ hf
-    obtain ⟨π, v, ε, ε', s₁, s₂, h2, hp, rfl⟩ := M.real Γ lam f hΓ hf
-    exact (R RatAsTotallyRealField π h2).2 v ε ε' s₁ s₂ hp
-  · intro N χ lam f p hp a hN hpN hf ha
-    obtain ⟨π, v, h2, -, hu, e⟩ := M.fin N χ lam f p hp a hN hpN hf ha
-    exact e ▸ (R RatAsTotallyRealField π h2).1 v hu
-end MaassForm
-end
-section
-namespace MaassForm
-theorem second_main_conclusion_holds : SelbergRamanujanOfGL2Inputs₂ := fun X P O G sq disc rd =>
-  ⟨selOf X.W X.D disc rd (concl P O).1.2.2.2.2.2.2.2, ramOf G ((concl P O).2 sq)⟩
-theorem ExplicitHypotheses.selbergRamanujanOfGL2Inputs_holds : ExplicitHypotheses.SelbergRamanujanOfGL2Inputs := fun X P G O =>
-  ⟨selOf X.W X.D G.disc (realDictionaryOfVector_holds X.W X.D G.vol G.real) (ExplicitHypotheses.concl P O).1.2.2.2.2.2.2.2,
-    ramOf G.fin ((ExplicitHypotheses.concl P O).2 G.sq)⟩
-end MaassForm
-end
 section
 namespace MaassForm.SelbergRamanujanHypotheses
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData AutomorphicComparison
@@ -134,22 +42,7 @@ theorem five (P : PrintedTransferHypotheses G) (A : AuxiliaryAutomorphicHypothes
 theorem inputsA (hn : 1 ≤ n) (P : PrintedTransferHypotheses G) (A : AuxiliaryAutomorphicHypotheses G) : G.Inputs :=
   have I := five P A
   ⟨I.ab, I.ext, I.localInputs_of_symplecticTransferHypotheses, I.lbasic, I.eis hn, A.sym, P.real.2.2.2⟩
-theorem selbergRamanujanOfHypotheses_holds : SelbergRamanujanOfHypotheses := fun X P A O =>
-  have c := GaloisDictionaryForms.main X.W X.D (fun K n lam v₀ h1 h2 h3 => inputsA (by have := h1.two_le; omega)
-      (P.A K n lam v₀ h1 h2 h3) (A.A K n lam v₀ h1 h2 h3))
-    P.nt P.lf P.af P.gf P.serre O.l11 fun m hm h2 =>
-    ⟨X.W9 m hm h2, X.J m, X.Q m, ⟨X.C9 m hm h2⟩, ExplicitHypotheses.in9 (P.nine m hm h2) (O.nine m hm h2)⟩
-  ⟨selOf X.W X.D A.gl2.2.1 (realDictionaryOfVector_holds X.W X.D P.gl2.1 A.gl2.2.2) c.1.2.2.2.2.2.2.2,
-    ramOf' A.gl2.1 P.gl2.2.1 (c.2 P.gl2.2.2)⟩
 end MaassForm.SelbergRamanujanHypotheses
-end
-section
-namespace MaassForm
-theorem final (X : ExplicitHypotheses.Model) (P : SelbergRamanujanHypotheses.CitedFacts X) (A : SelbergRamanujanHypotheses.Assembled X) (O : SelbergRamanujanHypotheses.AssumedArguments X) :
-    (Selberg ∧ Ramanujan) ∧ SelbergMod ∧ RamanujanMod :=
-  have h := SelbergRamanujanHypotheses.selbergRamanujanOfHypotheses_holds X P A O
-  ⟨h, selbergMod h.1, ramanujanMod h.2⟩
-end MaassForm
 end
 section
 
@@ -805,48 +698,6 @@ theorem thmB_of_goodnessAlongCongruences (H : In W J Q) (hm : m.Prime) (h2 : m �
     (zCond_of_split_primes z0 z1 z3 z4 (Z₂ _ (by simp)) (Z₂ _ (by simp)) m hm h2)
     ((g' 1).1 ⟨2, inferInstance, ι, (s₀ 2 ι).2 (K ⊔ F) (hK.sup hτ.1) le_sup_right dM⟩))
 
-theorem chain : Chain := fun m W X J hm h2 nt tw P T O l12 hT =>
-  have h3 : 3 ≤ m := by have := hm.two_le; omega
-  have C := compat_baseWorld P.compat
-  have H : In (W0 W) J (fun _ => 0) :=
-    ⟨nt.cheb, nt.chebDen, nt.classCheb, nt.hermite, tw, O.ind, C, local_zero_of_liftingAssumptions hm.pos nt P O,
-      citedInputs_baseWorld (inputs_of_liftingAssumptions P O), l12, l92 h3 (residualImageField_of_class C (residualImageClass_of_larsenPink h3 C O.p92)), O.p63, O.triv⟩
-  (thmB_of_goodnessAlongCongruences (W := W0 W) H hm h2 (p93 (W := W0 W) H hm h2 hT T.tho12) : (W0 W).SelfDualTotallyRealBaseChange)
-
-end TensorProductLifting
-end
-section
-namespace TensorProductLifting
-open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData AutomorphicComparison MaassForm
-
-theorem literature_hypotheses_toModel {X : Model} (P : StandardTheorems X) (A : SelbergRamanujanHypotheses.Assembled X.toModel) : SelbergRamanujanHypotheses.CitedFacts X.toModel :=
-  { P with
-    A := fun K n lam v₀ h1 h2 h3 =>
-      have p := P.A K n lam v₀ h1 h2 h3
-      have ⟨g1, g2, g3, g4, g5, g6, g7⟩ := p.glob
-      ⟨p.real, ⟨g1, g2, g3, g4, g5, g6, g7, EisensteinContinuation.N.inAdmL (by have := h1.two_le; omega)
-        (WhittakerFunctionals.inSpecL_of _ g5) (A.A K n lam v₀ h1 h2 h3).bdd.2⟩, p.loc, p.fac⟩ }
-
-theorem thmB_of_tensorProductTransfer (X : Model) (P : StandardTheorems X) (O : AssumedArguments X) (tw : Tower)
-    (hT : ∀ m h h2, TransferViaTensorProduct (X.W9 m h h2)) : SymmetricPowerDeduction.SelfDualPrimeRankBaseChange X.W :=
-  GaloisComparison.galoisComparisonImplication_holds X.W fun m hm h2 => ⟨X.W9 m hm h2, ⟨X.C9 m hm h2⟩,
-    chain m _ (X.X m hm h2) (X.J m) hm h2 P.nt tw (P.nine m hm h2) (P.nineT m hm h2) (O.nine m hm h2)
-      (GaloisComparison.lem12Nine X.W m _ hm h2 (X.C9 m hm h2) (GaloisComparison.galoisComparisonOfSerre_holds X.W P.gf P.serre)) (hT m hm h2)⟩
-
-theorem final_of (X : Model) (P : StandardTheorems X) (A : SelbergRamanujanHypotheses.Assembled X.toModel) (O : AssumedArguments X)
-    (tw : Tower) (hT : ∀ m h h2, TransferViaTensorProduct (X.W9 m h h2)) :
-    (Selberg ∧ Ramanujan) ∧ SelbergMod ∧ RamanujanMod :=
-  have P4 := literature_hypotheses_toModel P A
-  have l11 := GaloisComparison.link11 X.W P.lf P.af O.l11
-  have a := AutomorphicComparison.linkA X.W X.D (fun K n lam v₀ h1 h2 h3 => SelbergRamanujanHypotheses.inputsA (by have := h1.two_le; omega)
-    (P4.A K n lam v₀ h1 h2 h3) (A.A K n lam v₀ h1 h2 h3)) P.lf P.af P.gf l11
-  have H : SymmetricPowerDeduction.Hyp X.W := ⟨SymmetricPowerDeduction.main_FieldFacts, P.nt.brauer, P.lf, P.af, P.gf, a.2.1,
-    thmB_of_tensorProductTransfer X P O tw hT, l11, GaloisComparison.galoisComparisonOfSerre_holds X.W P.gf P.serre, a.2.2.2⟩
-  have h : Selberg ∧ Ramanujan :=
-    ⟨selOf X.W X.D A.gl2.2.1 (realDictionaryOfVector_holds X.W X.D P.gl2.1 A.gl2.2.2) (SymmetricPowerDeduction.main_ramanujanSelbergRankTwo H),
-      ramOf' A.gl2.1 P.gl2.2.1 (AutomorphicComparison.ramConc X.D P.gl2.2.2 (SymmetricPowerDeduction.main_C3 H))⟩
-  ⟨h, selbergMod h.1, ramanujanMod h.2⟩
-
 end TensorProductLifting
 end
 section
@@ -856,49 +707,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement A
 
 namespace TensorProductLifting
 variable {m l : ℕ} [Fact l.Prime] {F E₀ : Fld} {W : World m} {X : Ext W} {J : ℕ}
-
-open IsLocalRing in
-theorem prop72_triv (h : TensorProductLifting.LiftingRingGeometryAwayFromEll W) (k : Fld) (P : Ideal Zb) (ρ ρ' : Rep m (Ol l))
-    (a1 : FiniteDimensional ℚ k) (a2 : P.IsMaximal) (a3 : AutomorphyLiftingStatement.loc k P ≤ Gal (cyc l))
-    (a4 : IsRep (AutomorphyLiftingStatement.loc k P) ρ) (a5 : IsRep (AutomorphyLiftingStatement.loc k P) ρ')
-    (a6 : ∀ g ∈ AutomorphyLiftingStatement.loc k P, red ρ g = 1) (a7 : ∀ g ∈ AutomorphyLiftingStatement.loc k P, red ρ' g = 1)
-    (a8 : Flag (AutomorphyLiftingStatement.loc k P) ρ 1) (a9 : Flag (AutomorphyLiftingStatement.loc k P) ρ' 1) (hl : (l : Zb) ∉ P) :
-    W.simB l k P ρ ρ' := by
-  obtain ⟨E, T, _, _, x₁, x₂, hE, hs⟩ := h l k P ρ ρ' a1 a2 hl a3 a4 a5 a6 a7 a8 a9
-  refine hs (LiftingRingComputation.prop72Bar E (Ql l) T x₁ x₂ fun E' hE' => ?_)
-  obtain ⟨O, _, _, _, j, ε, Z, _, _, S, _, π, f, z₁, z₂, -, -, b1, b2, b3, b4, b5, b6, b7, b8⟩ :=
-    hE E' hE'
-  obtain ⟨-, -, 𝔭, p1, p2, p3⟩ :=
-    LiftingRingComputation.prop72 (AutomorphyLiftingStatement.loc k P) O m (l : O) ε Z S (RingHom.ker π) f b1 b2 b3 b4 b6
-  exact ⟨𝔭.map π, Ideal.map_isPrime_of_surjective b5 p2, Ideal.map_le_iff_le_comap.2 (b7 ▸ p3 z₁),
-    Ideal.map_le_iff_le_comap.2 (b8 ▸ p3 z₂)⟩
-
-lemma exists_finite_extension_connects (O : LiftingAssumptions W X J) (hm : 1 ≤ m) {k : Fld} {P : Ideal Zb} (hk : FiniteDimensional ℚ k)
-    (hP : P.IsMaximal) (hl : (l : Zb) ∉ P) {ρ : Fin 2 → Rep m (Ol l)}
-    (r : ∀ i, IsRep (loc k P) (ρ i)) (s : ∀ i, W.sp l k P (ρ i)) (d : ∀ i, ∃ n : ℕ, 0 < n ∧
-      ∀ g ∈ Gal k, ((gen (ρ i) g).val.det * eps l g ^ (∑ i : Fin m, i.val)) ^ n = 1) :
-    ∃ k' : Fld, FiniteDimensional ℚ k' ∧ W.simB l k' P (ρ 0) (ρ 1) := by
-  have : ∀ i, ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ k', k ⊔ N ≤ k' →
-      (∀ g ∈ loc k' P, red (ρ i) g = 1) ∧ Flag (loc k' P) (ρ i) 1 := fun i => by
-    obtain ⟨χ, hχ, -⟩ := O.lemma71 l k P _ hk hP (r i) (s i)
-    obtain ⟨n, hn, hd⟩ := d i
-    obtain ⟨N₁, f₁, h₁⟩ := loc_ker (r i)
-    obtain ⟨N₂, f₂, h₂⟩ := flag_ker hm (r i) hχ ⟨m * n, Nat.mul_pos hm hn, fun g hg => Units.ext (by
-      have := hd g hg.2
-      rw [hχ.det hg] at this
-      simpa [pow_mul] using this)⟩
-    refine ⟨N₁ ⊔ N₂, fd_sup f₁ f₂, fun k' h => ?_⟩
-    have a := loc_mono (P := P) (le_sup_left.trans h)
-    have b := fun g (hg : g ∈ loc k' P) => Gal_anti (le_sup_right.trans h) hg.2
-    exact ⟨fun g hg => h₁ g (a hg) (Gal_sup_le_left (b g hg)),
-      flag_one hχ a fun g hg => h₂ g (a hg) (Gal_sup_le_right (b g hg))⟩
-  choose N f h using this
-  have fk := fd_sup hk (fd_sup (fd_cyc (Fact.out : l.Prime).pos) (fd_sup (f 0) (f 1)))
-  have a0 := h 0 (k ⊔ (cyc l ⊔ (N 0 ⊔ N 1))) (sup_le_sup_left (le_sup_left.trans le_sup_right) _)
-  have a1 := h 1 (k ⊔ (cyc l ⊔ (N 0 ⊔ N 1))) (sup_le_sup_left (le_sup_right.trans le_sup_right) _)
-  exact ⟨_, fk, TensorProductLifting.prop72_triv O.geom72 _ P _ _ fk hP
-    (fun g hg => Gal_sup_le_left (Gal_sup_le_right hg.2)) ((r 0).mono (loc_mono le_sup_left))
-    ((r 1).mono (loc_mono le_sup_left)) a0.1 a1.1 a0.2 a1.2 hl⟩
 
 lemma IsCrystallineDiagonalizable.res (T : LiftingLiteratureInputs W X) {k k' : Fld} {P : Ideal Zb} {ρ : Rep m (Ol l)}
     (hk : FiniteDimensional ℚ k) (hk' : FiniteDimensional ℚ k') (h : loc k' P ≤ loc k P)
@@ -961,120 +769,6 @@ lemma lt_qq_of_splitAt_cyc {t : ℕ} (ht : t.Prime) (hF : FiniteDimensional ℚ 
   have := Nat.le_of_dvd (by omega) c
   omega
 
-theorem tensorProductTransferOfInputs_holds : TransferViaTensorProductOfInputs := by
-  intro m W X J hm h2 nt hT hC hω hI hW hA Pb T O D K π π' l _ ι ok hK a a' hl bg ir e hg
-  classical
-  have lp : l.Prime := Fact.out
-  have C := Pb.compat; have Lc := Pb.loc; have Pr := inputs_of_liftingAssumptions Pb O
-  have hE := ok.base.imaginaryQuadratic₂
-  have hF₀ := hK.sup ok.base.tr
-  have f₀ := fd_sup hF₀.1 hE.fd
-  have l0 : D.F ⊔ D.E₀ ≤ K ⊔ D.F ⊔ D.E₀ := sup_le_sup_right le_sup_right _
-  have ar := (C.adm a.1 ι).mono (F' := K ⊔ D.F) le_sup_right
-  have ar' := (C.adm a'.1 ι).mono (F' := K ⊔ D.F) le_sup_right
-  refine ⟨l, inferInstance, ι, ?_⟩
-  obtain ⟨Nt, ft, ty⟩ := types C ok
-  obtain ⟨t, lt, tp⟩ := Nat.exists_infinite_primes (l + m + 1)
-  obtain ⟨N₀, n0, -, k₀⟩ := exists_cut f₀ ar.1
-  obtain ⟨F₁, t₁, tr₁, dj₁, sp₁, -, un₁, ra₁⟩ := hT (K ⊔ D.F) D.E₀ (D.E₀ ⊔ (Nt ⊔ cyc t)) N₀
-    {l, m, D.q 0, D.q 1} ∅ hF₀ hE (fd_sup hE.fd (fd_sup ft (fd_cyc tp.pos))) n0
-    (by simp [lp, hm, ok.qp]) (by simp)
-  have le₁ := tower_le t₁
-  have l1 : K ⊔ D.F ⊔ D.E₀ ≤ F₁ ⊔ D.E₀ := sup_le_sup_right le₁ _
-  have f₁ := fd_sup tr₁.1 hE.fd
-  have im₁ := img_eq le₁ dj₁ ar.1.1.red k₀
-  have ir₁ := irr_img im₁ ir
-  have ig₁ : Irr (Gal (F₁ ⊔ D.E₀)) (red (W.r π l ι)) := ir₁.mono inf_le_left
-  have e₁ := e.mono (Gal_anti (l0.trans l1))
-  have spl : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → SplitAt P F₁ (D.E₀ ⊔ (Nt ⊔ cyc t)) :=
-    fun P x y => sp₁ P x fun o => o l (by simp) lp y
-  have spm : ∀ P : Ideal Zb, P.IsMaximal → (m : Zb) ∈ P → SplitAt P F₁ (D.E₀ ⊔ (Nt ⊔ cyc t)) :=
-    fun P x y => sp₁ P x fun o => o m (by simp) hm y
-  have unr : ∀ π, IsSteinbergOfGivenTypes W D π → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∉ P → (m : Zb) ∉ P →
-      Unram (F₁ ⊔ D.E₀) P (gen (W.r π l ι)) := fun π a P x y z => by
-    by_cases hv : ∃ i, Same D.F (D.w i) P
-    · obtain ⟨i, hi⟩ := hv
-      obtain ⟨θ, b, c, d⟩ := ty i P hi
-      have u := TypeAt.unram (N := Nt) (a.1.fld ▸ (C.typeAwayFromL π a.1.pol l ι P _ _ θ x y (ok.tp i)
-        (ok.ord i) b (a.1.fld ▸ hi.dec hE (ok.deg i))).1 (d π a)) fun g hg => by simp [pull, c g hg]
-      refine fun g hg => u g ⟨hg.1, mem_Gal_sup.2 ⟨Gal_anti (l0.trans l1) hg.2,
-        Gal_sup_le_left (Gal_sup_le_right (sp₁ P x (fun o => o (D.q i) ?_ (ok.qp i)
-          (hi.nat (ok.qw i))) ⟨Ine_le_Dec P hg.1, Gal_sup_le_left hg.2⟩))⟩⟩
-      fin_cases i <;> simp
-    · push Not at hv
-      exact ((C.unramified_iff_galoisRep_unramified a.1 ι x y).1 (a.2.2.2.2 P x z hv)).mono (l0.trans l1)
-  have nlm : ∀ {P : Ideal Zb}, P.IsMaximal → (m : Zb) ∈ P → (l : Zb) ∉ P := fun x y z =>
-    hl (prime_unique x.ne_top lp hm z y)
-  have stb : ∀ π, IsSteinbergOfGivenTypes W D π → ∀ P : Ideal Zb, P.IsMaximal → (m : Zb) ∈ P →
-      W.sp l (D.F ⊔ D.E₀) P (W.r π l ι) := fun π a P x y =>
-    C.sp a.1 ι x (a.2.2.1 P x y) fun _ => a.2.1
-  obtain ⟨πL, hL, eL⟩ := (auto_tower Pr hE t₁ tr₁ ar' (irr_gen (ig₁.iso e₁))).1 (C.good_all a'.1 ι hg)
-  have eO := e₁.trans (lattice hm.pos eL (ig₁.iso e₁)).red
-  obtain ⟨n, hn⟩ := hm.odd_of_ne_two h2
-  have n1 : (m - 1) / 2 = n := by omega
-  have lr : ∀ j : Fin m, lam m j + lam m j.rev = 0 := fun j => by
-    have := j.2
-    simp only [lam, n1, Fin.val_rev, ← mul_add]
-    rw [show ((m - (j.val + 1) : ℕ) : ℤ) = 2 * n - j.val by omega]; ring
-  obtain ⟨π₁, h₁, w₁, c₁, s₁, u₁, p₁⟩ := O.w2 F₁ D.E₀ πL l ι (lam m) hL hl un₁
-    (fun P x y => y.elim (fun y _ b => Gal_sup_le_left (spl P x y b)) fun y =>
-      y.elim (fun y _ b => Gal_sup_le_left (spm P x y b)) (ra₁ P x))
-    (fun P x y => le_of_lt (lt_trans (by omega) (lt_qq_of_splitAt_cyc tp tr₁.1 x
-      (fun z => by have := prime_unique x.ne_top lp tp y z; omega)
-      fun _ b => Gal_sup_le_right (Gal_sup_le_right (spl P x y b)))))
-    ((C.w0 hL ι).2 fun P x y => Lc.stable_eta l _ _ P _ _ (l0.trans l1) f₁ (eL.mono loc_le)
-      ((C.w0 a'.1 ι).1 a'.2.1 P x y))
-    (fun P x y => Pr.sp_st πL hL.pol l ι P x (nlm x y) (hL.fld ▸ Lc.stable_special₂ l _ _ P _ _
-      (l0.trans l1) f₁ (eL.mono loc_le) (stb π' a' P x y)))
-    (fun P x y z => (C.unramified_iff_galoisRep_unramified hL ι x y).2 (eL.unram (unr π' a' P x y z))) (ig₁.iso eO)
-    (fun i j h => by
-      simp only [lam]
-      exact mul_le_mul_of_nonneg_left (by have := Fin.le_def.1 h; omega) (by omega)) lr
-  have sum0 : ∑ j, lam m j = 0 := by
-    have := Finset.sum_congr rfl fun j (_ : j ∈ Finset.univ) => lr j
-    have y : ∑ j, lam m (Fin.rev j) = ∑ j, lam m j := Equiv.sum_comp Fin.revPerm (lam m)
-    rw [Finset.sum_add_distrib, y, Finset.sum_const_zero] at this
-    omega
-  have e₂ := eO.trans c₁.symm
-  have a₁ := ar.mono le₁
-  have b₁ := C.adm h₁ ι
-  obtain ⟨N₂, n2, dgN⟩ := diag_all T O.pd tr₁ hE (ρ := ![W.r π l ι, W.r π₁ l ι])
-    (Fin.forall_fin_two.2 ⟨a₁, b₁⟩) (Fin.forall_fin_two.2 ⟨ig₁, ig₁.iso e₂⟩)
-    (Fin.forall_fin_two.2 ⟨fun P x y => by
-      refine IsPotentiallyCrystalline.mono Lc.stable_cris f₁ (k := D.F ⊔ D.E₀) ?_
-      by_cases hv : ∃ i, Same D.F (D.w i) P
-      · obtain ⟨i, hi⟩ := hv
-        obtain ⟨θ, -, -, d⟩ := ty i P hi
-        obtain ⟨s, hs⟩ := C.typeAtL l
-        exact T.potentiallyCrystalline_of_type l _ _ _ _ _ a.1.fd (a.1.fld ▸ hs π a.1.pol ι P _ θ x y a.2.1 (d π a))
-      · push Not at hv
-        exact ⟨_, le_rfl, a.1.fd, (C.ueq a.1 ι x y).1 (a.2.2.2.2 P x (fun z => nlm x z y) hv)⟩, p₁⟩)
-  obtain ⟨N₀', n0', -, k₀'⟩ := exists_cut f₁ a₁.1
-  obtain ⟨F₂, t₂, tr₂, dj₂, sp₂, -⟩ := hT F₁ D.E₀ N₂ N₀' {l} ∅ tr₁ hE n2 n0' (by simp [lp]) (by simp)
-  have le₂ := tower_le t₂
-  have l2 : F₁ ⊔ D.E₀ ≤ F₂ ⊔ D.E₀ := sup_le_sup_right le₂ _
-  have f₂ := fd_sup tr₂.1 hE.fd
-  have im₂ := img_eq le₂ dj₂ a₁.1.1.red k₀'
-  have ir₂ := irr_img im₂ ir₁
-  have ig₂ : Irr (Gal (F₂ ⊔ D.E₀)) (red (W.r π l ι)) := ir₂.mono inf_le_left
-  have e₃ := e₂.mono (Gal_anti l2)
-  have l3 := l0.trans (l1.trans l2)
-  refine (auto_tower Pr hE (t₁.trans t₂) tr₂ ar (irr_gen ig₂)).2 (core T Pr Lc.stable_cris nt.cheb
-    hT hC hω hI hW hA hm h2 hl tr₂ hE (a₁.mono le₂) (b₁.mono le₂)
-    ((auto_tower Pr hE t₂ tr₂ b₁ (irr_gen (ig₂.iso e₃))).1 ⟨π₁, h₁, .refl _ _⟩) e₃
-    (by rw [im₂, im₁]; exact bg) ir₂ (fun P x y => ?_) (fun P x y => ?_) fun P x y z =>
-      ⟨(unr π a P x y z).mono l2, ((C.unramified_iff_galoisRep_unramified h₁ ι x y).1 (u₁ P x y z)).mono l2⟩)
-  · have s : loc (F₂ ⊔ D.E₀) P ≤ loc N₂ P := fun g hg =>
-      ⟨hg.1, sp₂ P x (fun o => o l (by simp) lp y) ⟨hg.1, Gal_sup_le_left hg.2⟩⟩
-    exact ⟨SplitAt.mono (fun _ b => Gal_sup_le_left (spl P x y b)) le₂, (dgN 0 P x y).res T n2 f₂ s,
-      (dgN 1 P x y).res T n2 f₂ s, Lc.stable_eta l _ _ P _ _ l3 f₂ (.refl _ _)
-        ((C.w0 a.1 ι).1 a.2.1 P x y), fun χ => T.hodge_tate_weights_eq F₁ D.E₀ π₁ _ l ι _ P χ h₁ w₁ l2 f₂ x y⟩
-  · exact exists_finite_extension_connects O hm.pos f₁ x (nlm x y) (ρ := ![W.r π l ι, W.r π₁ l ι])
-      (Fin.forall_fin_two.2 ⟨a₁.1.mono loc_le, b₁.1.mono loc_le⟩)
-      (Fin.forall_fin_two.2 ⟨Lc.stable_special₂ l _ _ P _ _ (l0.trans l1) f₁ (.refl _ _) (stb π a P x y),
-        C.sp h₁ ι x (s₁ P x y) fun z => (nlm x y z).elim⟩)
-      (Fin.forall_fin_two.2 ⟨(C.det_fin _ _ _ a.1 a.2.1 l ι).imp fun _ h =>
-        ⟨h.1, fun g hg => h.2 g (Gal_anti (l0.trans l1) hg)⟩, T.wl_det _ _ _ _ h₁ w₁ sum0 l ι⟩)
 end TensorProductLifting
 end
 section
@@ -1659,27 +1353,6 @@ theorem w2_of {m : ℕ} {W : World m} {X : Ext W} {spread n0 : W.Cusp → Ideal 
 end TensorProductLifting
 end
 section
-namespace TensorProductLifting
-open MaassForm
-
-theorem tensorProductTransfer_of_odd_prime (X : Model) (P : StandardTheorems X) (O : AssumedArguments X) (m : ℕ) (h : m.Prime)
-    (h2 : m ≠ 2) : TransferViaTensorProduct (X.W9 m h h2) :=
-  tensorProductTransferOfInputs_holds m _ (X.X m h h2) (X.J m) h h2 P.nt (tower P.nt.cheb P.nt.a21 P.nt.pt)
-    (cycEx P.nt.cheb P.nt.pt) teich indEx inducedCharacterAbsIrreducible_holds adequateIrreducibleImage_holds (P.nine m h h2) (P.nineT m h h2) (O.nine m h h2)
-
-theorem final₀ (X : Model) (P : StandardTheorems X) (A : SelbergRamanujanHypotheses.Assembled X.toModel) (O : AssumedArguments X) :
-    (Selberg ∧ Ramanujan) ∧ SelbergMod ∧ RamanujanMod :=
-  final_of X P A O (tower P.nt.cheb P.nt.a21 P.nt.pt) (tensorProductTransfer_of_odd_prime X P O)
-
-theorem final (X : Model) (P : StandardTheorems X) (A : SelbergRamanujanHypotheses.Assembled X.toModel) (O : RemainingModelAssumptions X) :
-    (Selberg ∧ Ramanujan) ∧ SelbergMod ∧ RamanujanMod :=
-  final₀ X P A ⟨O.l11, fun m h h2 =>
-    have o := O.nine m h h2
-    { o with w2 := o.w2.elim fun _ a => a.elim fun _ I => w2_of h P.nt.cheb (P.nine m h h2).compat I }⟩
-
-end TensorProductLifting
-end
-section
 
 open scoped NumberField Pointwise Matrix
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World GaloisComparison TensorProductLifting
@@ -1972,30 +1645,6 @@ theorem localLiftsConnectAwayFromResidueChar_of (p : T.LiftsConnectAwayFromEll) 
   rw [I.simB]
   exact Q.of_conn' (X := 1) fd hP hl (by rw [conjRep_one₂]; exact p l m k P ρ ρ' fd hP hl a b c d e f g)
 
-theorem thorne_lifting_of_regular_weights
-    (th : ∀ (F E₀ : Fld) (l : ℕ) [Fact l.Prime] ι (R R' : Rep (m * m) (Ol l)), Odd (m * m) → TR F →
-      ImaginaryQuadratic E₀ → Adm F E₀ R → Adm F E₀ R' → X.V.Auto F E₀ l ι R' →
-      Iso (Gal (F ⊔ E₀)) (red R) (red R') → Irr (Gal (F ⊔ E₀) ⊓ Gal (cyc l)) (red R) →
-      Adequate (red R '' (Gal (F ⊔ E₀) ⊓ Gal (cyc l) : Subgroup G)) →
-      (∀ P : Ideal Zb, P.IsMaximal → thorneRelation D (m * m) l (F ⊔ E₀) P R' R) → X.V.Auto F E₀ l ι R)
-    (rg : ∀ (F E₀ : Fld) (l : ℕ) [Fact l.Prime] ι (R' : Rep (m * m) (Ol l)) (P : Ideal Zb),
-      Adm F E₀ R' → X.V.Auto F E₀ l ι R' → P.IsMaximal → (l : Zb) ∈ P →
-      ∃ h, D.dR (m * m) l (F ⊔ E₀) P R' h ∧ Regular (m * m) P h) :
-    ∀ (F E₀ : Fld) (l : ℕ) [Fact l.Prime] ι (R R' : Rep (m * m) (Ol l)), Odd (m * m) → TR F →
-      ImaginaryQuadratic E₀ → Adm F E₀ R → Adm F E₀ R' → X.V.Auto F E₀ l ι R' →
-      Iso (Gal (F ⊔ E₀)) (red R) (red R') → Irr (Gal (F ⊔ E₀) ⊓ Gal (cyc l)) (red R) →
-      Adequate (red R '' (Gal (F ⊔ E₀) ⊓ Gal (cyc l) : Subgroup G)) →
-      (∀ P : Ideal Zb, P.IsMaximal → X.V.simB l (F ⊔ E₀) P R R') → X.V.Auto F E₀ l ι R := by
-  intro F E₀ l _ ι R R' a b c d e f g h i j
-  refine th F E₀ l ι R R' a b c d e f g h i fun P hP => ?_
-  have s := j P hP
-  rw [I.simV] at s
-  refine (Q.thorne _ l _ P _ _).2 ⟨Q.symm s, fun hl => ?_⟩
-  obtain ⟨w, w1, w2⟩ := rg F E₀ l ι R' P e f hP hl
-  obtain ⟨-, -, -, -, v, v1, v2, -⟩ := s.2.2.2.2.2 hl
-  have u := (Q.L.uniq _ l _ P _ w v ⟨s.1, hP, hl⟩ s.2.2.2.1 w1).1 v2
-  exact ⟨v, v1, fun j x => u j x ▸ w2 j x⟩
-
 omit Q I in
 def W1 (W : World m) : World m := { W with
   sim := fun _ _ _ _ _ _ => True
@@ -2082,19 +1731,6 @@ theorem deRham_of_simB (L : Laws D) {n l : ℕ} [Fact l.Prime] {k : Fld} {P : Id
   obtain ⟨-, -, -, -, v, v1, v2, -⟩ := s.2.2.2.2.2 hl
   exact (L.uniq n l k P ρ' v h ⟨s.1, s.2.1, hl⟩ s.2.2.2.1 v2).2
     ((L.uniq n l k P ρ v h ⟨s.1, s.2.1, hl⟩ s.2.2.1 v1).1 d)
-
-theorem pd_of_potentially_crystalline_regular (Q : LiftingRingHypotheses D) (I : HasConcreteFields D W X) (pd : PD W) {l : ℕ} [Fact l.Prime] {k : Fld}
-    {P : Ideal Zb} {ρ : Rep m (Ol l)} (t : At l k P) (r : IsRep (loc k P) ρ) (c : IsPotentiallyCrystalline W l k P ρ) {h}
-    (d : D.dR m l k P ρ h) (g : Regular m P h) : W.pd l k P ρ := by
-  obtain ⟨k', le, f, χ, x, y, z⟩ := pd l k P ρ t.1 t.2.1 t.2.2 r c
-  rw [I.simB] at z
-  rw [I.cris] at y
-  rw [I.pd]
-  obtain ⟨-, -, ⟨k₁, l₁, f₁, c₁⟩, -⟩ := z.2.2.2.2.2 t.2.2
-  have n : loc k₁ P ≤ loc k' P := loc_mono l₁
-  exact ⟨t.1, t.2.1, t.2.2, r, ⟨k₁, le.trans l₁, f₁, c₁, χ, x.mono n,
-    (Q.L.res m l k' k₁ P _ _ ⟨f, t.2⟩ ⟨f₁, t.2⟩ n x (x.mono n) (.refl _ _)).1 y,
-    Q.res f₁ n (.refl _ _) (.refl _ _) z⟩, h, d, g⟩
 
 end LocalLiftingRing
 end

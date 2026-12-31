@@ -793,23 +793,6 @@ variable {N n u p : ℕ} [Fact p.Prime] {j : Qb →+* Ql p} {J : Jac p j} (F : F
 theorem reductionGL_mul (A B : GL (Fin n) (Ol p)) : rd (A * B) = rd A * rd B := map_mul _ _ _
 theorem reductionGL_one : rd (1 : GL (Fin n) (Ol p)) = 1 := map_one _
 
-theorem one_memPowersMod (hpar : Par N n u) : MemPowersMod N n u 1 := ⟨0, hpar.np.pos, by simp⟩
-
-theorem actsOnRootsOfUnityByPow_one_of_mem_gal_cyclotomic (hpar : Par N n u) {σ : G} (hσ : σ ∈ Gal (cyc N)) : ActsOnRootsOfUnityByPow N σ 1 := fun z hz => by
-  haveI : Fact (1 < N) := ⟨by have := hpar.three; omega⟩
-  rw [ZMod.val_one, pow_one]
-  exact fix_root hσ hz
-
-theorem Gm_G0 (hpar : Par N n u) {g : GK} (hg : IsOverCyclotomicGalois N g) : ScalesParameterByRootOfUnity N n u g := by
-  obtain ⟨σ, hσ, ho, z, hz, ht⟩ := hg
-  exact ⟨σ, 1, z, ho, one_memPowersMod hpar, actsOnRootsOfUnityByPow_one_of_mem_gal_cyclotomic hpar hσ, hz, ht⟩
-
-include F in
-theorem residualRep_one (hpar : Par N n u) : F.rhob 1 = 1 := by
-  have := F.mul 1 1 (Gm_G0 hpar (Gm_one N)) (Gm_G0 hpar (Gm_one N))
-  rw [mul_one] at this
-  exact mul_eq_left.1 this.symm
-
 theorem reduced_root_of_unity_action_eq_diagonal (hN : 0 < N) {e : ZMod N} (hv : ∀ z : Qb, z ^ N = 1 →
     (gn (F.V0 1 z)).val = Matrix.diagonal fun i : Fin n => j z ^ (e * (u : ZMod N) ^ i.val).val)
     {z : Qb} (hz : z ^ N = 1) :
@@ -828,19 +811,6 @@ theorem reduced_root_of_unity_action_eq_diagonal (hN : 0 < N) {e : ZMod N} (hv :
     have : (F.V0 1 z).val a b = 0 := Subtype.ext h
     rw [this, map_zero]
 
-theorem injective_rootReduction_pow_eigenvalues (hpar : Par N n u) (hp : ¬ p ∣ N) {e : ZMod N} (he : IsUnit e) {ζ : Qb}
-    (hζ : IsPrimitiveRoot ζ N) :
-    Function.Injective fun i : Fin n => io j ζ ^ (e * (u : ZMod N) ^ i.val).val := by
-  have hN : 0 < N := by have := hpar.three; omega
-  haveI : NeZero N := ⟨hN.ne'⟩
-  intro a b hab
-  have h1 := (isPrimitiveRoot_rootReduction j hN hp hζ).pow_inj (ZMod.val_lt _) (ZMod.val_lt _) hab
-  have h2 : e * (u : ZMod N) ^ a.val = e * (u : ZMod N) ^ b.val := ZMod.val_injective N h1
-  have h3 := he.mul_left_cancel h2
-  have h4 := pow_injOn_Iio_orderOf (x := (u : ZMod N))
-  rw [hpar.ord] at h4
-  exact Fin.ext (h4 (by simp) (by simp) h3)
-
 theorem V_split {σ : G} (hσ : σ ∈ Gal (cyc N)) {z : Qb} (hz : z ^ N = 1) :
     F.V0 σ z = F.V0 σ 1 * F.V0 1 z := by
   have := F.v0mul σ 1 1 z (Gal_le N n u hσ) (one_mem _) (one_pow _) hz
@@ -852,15 +822,6 @@ theorem V_split' {σ : G} (hσ : σ ∈ Gal (cyc N)) {z : Qb} (hz : z ^ N = 1) :
   have := F.v0mul 1 σ z 1 (one_mem _) (Gal_le N n u hσ) hz (one_pow _)
   rw [one_mul, map_one, mul_one] at this
   exact this
-
-theorem Dgl_V (hpar : Par N n u) (hp : ¬ p ∣ N) {e : ZMod N} (he : IsUnit e) (hv : ∀ z : Qb, z ^ N = 1 →
-    (gn (F.V0 1 z)).val = Matrix.diagonal fun i : Fin n => j z ^ (e * (u : ZMod N) ^ i.val).val)
-    {σ : G} (hσ : σ ∈ Gal (cyc N)) : IsDiagonalGL (rd (F.V0 σ 1)) := by
-  have hN : 0 < N := by have := hpar.three; omega
-  haveI : NeZero N := ⟨hN.ne'⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Qb N
-  refine isDiagonalGL_of_commute_diagonal (injective_rootReduction_pow_eigenvalues hpar hp he hζ) (reduced_root_of_unity_action_eq_diagonal F hN hv hζ.pow_eq_one) ?_
-  rw [← map_mul, ← map_mul, ← V_split F hσ hζ.pow_eq_one, ← V_split' F hσ hζ.pow_eq_one]
 
 theorem Dgl_V1 (hN : 0 < N) {e : ZMod N} (hv : ∀ z : Qb, z ^ N = 1 →
     (gn (F.V0 1 z)).val = Matrix.diagonal fun i : Fin n => j z ^ (e * (u : ZMod N) ^ i.val).val)
@@ -886,17 +847,6 @@ theorem conj_mul_generalLinear (X A B : GL (Fin n) (kl p)) : X⁻¹ * (A * B) * 
 theorem Ctx.pN : ¬ p ∣ N := fun h => c.hp (h.mul_left 2)
 theorem Ctx.N0 : 0 < N := by have := c.par.three; omega
 
-theorem exists_decomposition_lift_residualRep_eq_reduction {σ : G} (hσ : σ ∈ Gal (cyc N)) {z : Qb} (hz : z ^ N = 1) :
-    ∃ g : GK, Over g σ ∧ g tt = kc z * tt ∧ IsOverCyclotomicGalois N g ∧ (∀ x ∈ p0.O, p0.π (g x) = σ (p0.π x)) ∧
-      X0⁻¹ * F.rhob g * X0 = rd (F.V0 σ z) := by
-  have hz0 : z ≠ 0 := fun h => by
-    rw [h, zero_pow c.N0.ne'] at hz; exact zero_ne_one hz
-  obtain ⟨g, ho, ht, hd, hπ⟩ := exists_decomposition_elt_scaling p0 σ z hz0 (by simp)
-  have hg : IsOverCyclotomicGalois N g := ⟨σ, hσ, ho, z, hz, ht⟩
-  refine ⟨g, ho, ht, hg, hπ, ?_⟩
-  rw [c.at0 g σ z (Gm_G0 c.par hg) hd ht]
-  group
-
 omit c in
 theorem geo_of {g' g : GK} {σ : G} {z : Qb} (h1 : Over g' σ) (h2 : Over g σ) (h3 : g' tt = kc z * tt)
     (h4 : g tt = kc z * tt) : Geo (g'⁻¹ * g) := by
@@ -905,56 +855,6 @@ theorem geo_of {g' g : GK} {σ : G} {z : Qb} (h1 : Over g' σ) (h2 : Over g σ) 
     rw [h2, RingEquiv.symm_apply_eq, h1]
   · show g'.symm (g tt) = tt
     rw [h4, RingEquiv.symm_apply_eq, h3]
-
-theorem Dgl_gm {g : GK} (hg : IsOverCyclotomicGalois N g) : IsDiagonalGL (X0⁻¹ * F.rhob g * X0) := by
-  obtain ⟨σ, hσ, ho, z, hz, ht⟩ := id hg
-  obtain ⟨g', ho', ht', hg', -, hX⟩ := exists_decomposition_lift_residualRep_eq_reduction c hσ hz
-  have hgeo := geo_of ho' ho ht' ht
-  have h1 : g = g' * (g'⁻¹ * g) := (mul_inv_cancel_left _ _).symm
-  obtain ⟨e, he, hv⟩ := F.v0z
-  rw [h1, F.mul _ _ (Gm_G0 c.par hg') (Gm_G0 c.par (Geo_gm hgeo)), conj_mul_generalLinear, hX, V_split F hσ hz, reductionGL_mul]
-  exact Dgl_mul (Dgl_mul (Dgl_V F c.par c.pN he hv hσ) (Dgl_V1 F c.N0 hv hz)) (c.geo _ hgeo)
-
-theorem isOpenMultiplicativeFunction_diagonalMonodromyChar (i : Fin n) : IsOpenMultiplicativeFunction N (Lc F X0 i) := by
-  refine ⟨fun g h hg hh => ?_, ?_⟩
-  · unfold Lc
-    rw [F.mul _ _ (Gm_G0 c.par hg) (Gm_G0 c.par hh), conj_mul_generalLinear, diagonalEntryUnit_mul (Dgl_gm c hg) (Dgl_gm c hh)]
-  · obtain ⟨S, hS⟩ := F.cont
-    refine ⟨S, fun g hg hf => ?_⟩
-    unfold Lc
-    rw [hS g 1 (Gm_G0 c.par hg) (Gm_G0 c.par (Gm_one N)) hf, residualRep_one F c.par, mul_one, inv_mul_cancel,
-      diagUnit_one]
-
-theorem diagonalMonodromyChar_unramified (i : Fin n) (a : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ a) (ha : a ^ N ≠ 1) (h : GK) (hh : Geo h)
-    (hs : StabilisesValuationRing₂ p.O h) : Lc F X0 i h = 1 := by
-  have hG0 := Gm_G0 c.par (Geo_gm (N := N) hh)
-  have hd : MoretBaillyTheory.DecOn p h Set.univ (1 : G) := ⟨hs, fun x _ => hh.1 x⟩
-  have h1 : F.rhob h = 1 := by
-    rcases eq_or_ne a 0 with rfl | ha0
-    · obtain ⟨X, hX⟩ := F.spec0 p
-      have hv : F.V0 1 1 = 1 := by
-        have := F.v0mul 1 1 1 1 (one_mem _) (one_mem _) (one_pow _) (one_pow _)
-        rw [mul_one (1 : G), map_one, mul_one] at this
-        exact mul_eq_left.1 this.symm
-      rw [hX h 1 1 hG0 hd (by rw [hh.2, constant_one₃, one_mul]), hv, reductionGL_one, mul_one, mul_inv_cancel]
-    · obtain ⟨X, hX⟩ := F.spec a p ha0 ha
-      have hfd := fd_K0 c.N0 n u
-      have hfd2 : FiniteDimensional ℚ ℚ⟮(a ^ N)⁻¹⟯ :=
-        IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral _)
-      have hrep := F.rep (K0 N n u ⊔ ℚ⟮(a ^ N)⁻¹⟯) (a ^ N)⁻¹ 1 inferInstance le_sup_left
-        ((le_sup_right : ℚ⟮(a ^ N)⁻¹⟯ ≤ _) (mem_adjoin_simple_self ℚ _)) (one_mem _)
-        (inv_ne_zero (pow_ne_zero _ ha0))
-        (by rw [one_pow]; exact fun h => ha (inv_eq_one.1 h.symm))
-      have h1 : F.R (a ^ N)⁻¹ 1 1 = 1 := by
-        have := hrep.1 1 (one_mem _) 1 (one_mem _)
-        rw [mul_one] at this
-        exact mul_eq_left.1 this.symm
-      have h2 : red (F.R (a ^ N)⁻¹ 1) 1 = 1 := by
-        show Matrix.GeneralLinearGroup.map _ (F.R (a ^ N)⁻¹ 1 1) = 1
-        rw [h1, map_one]
-      rw [hX h 1 hG0 hd, h2, mul_one, mul_inv_cancel]
-  unfold Lc
-  rw [h1, mul_one, inv_mul_cancel, diagUnit_one]
 
 omit c in
 theorem one_sub_alg (N : ℕ) : (1 : Kb) - tt ^ N = algebraMap Qb[X] Kb (1 - X ^ N) := by
@@ -981,47 +881,6 @@ theorem exists_y (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (hN : 0 < N
     · exact fun h => inv_ne_zero hd0 ((map_eq_zero_iff _ (algebraMap Qb Kb).injective).1 h)
     · exact fun h => by simp [h] at hv
   · rw [pi_mul p0 (constEmbed_mem_valuationRing p0 _) hO, residue_constEmbed, inv_mul_cancel₀ hd0]
-
-theorem Lc_all (kum : KummerCoversOfLine) {y : Kb} (hy : y ^ (2 * N) = 1 - tt ^ N) (hy0 : y ≠ 0) (hyO : y ∈ p0.O)
-    (hπ : p0.π y = 1) {e : ZMod N} (hv : ∀ z : Qb, z ^ N = 1 →
-      (gn (F.V0 1 z)).val = Matrix.diagonal fun i : Fin n => j z ^ (e * (u : ZMod N) ^ i.val).val)
-    (he : IsUnit e) :
-    ∃ b : Fin n → ℕ, ∀ (i : Fin n) (g : GK) (σ : G) (z c' : Qb), σ ∈ Gal (cyc N) → Over g σ → z ^ N = 1 →
-      g tt = kc z * tt → g y = kc c' * y →
-      Lc F X0 i g = Th F i σ * iu j z ^ (e * (u : ZMod N) ^ i.val).val * iu j c' ^ b i := by
-  have hN0 := c.N0
-  have hodd := c.par.odd
-  have h2N : 0 < 2 * N := by omega
-  have hex : ∀ i : Fin n, ∃ b : ℕ, ∀ h c', Geo h → h y = kc c' * y → Lc F X0 i h = iu j c' ^ b := fun i =>
-    geo_char kum hodd (isOpenMultiplicativeFunction_diagonalMonodromyChar c i) (iu j) (fun x y hx hy => rootReductionUnit_mul j h2N h2N hx hy)
-      (fun ξ hξ c' hc => exists_eq_rootReductionUnit_pow j h2N c.hp hξ hc) (fun a p ha h hh hs => diagonalMonodromyChar_unramified c i a p ha h hh hs) hy hy0
-  choose b hb using hex
-  refine ⟨b, fun i g σ z c' hσ ho hz ht hgy => ?_⟩
-  obtain ⟨g', ho', ht', hg', hπ', hX⟩ := exists_decomposition_lift_residualRep_eq_reduction c hσ hz
-  have hgeo := geo_of ho' ho ht' ht
-  have hg'y : g' y = y := by
-    obtain ⟨h1, h2⟩ := kummerCocycle_spec₂ hN0 hy hy0 hg'
-    have h3 := hπ' y hyO
-    rw [h2, pi_mul p0 (constEmbed_mem_valuationRing p0 _) hyO, residue_constEmbed, hπ, mul_one, map_one] at h3
-    rw [h2, h3, constant_one₃, one_mul]
-  obtain ⟨h1, h2⟩ := kummerCocycle_spec₂ hN0 hy hy0 (Geo_gm hgeo)
-  have hgg : g = g' * (g'⁻¹ * g) := (mul_inv_cancel_left _ _).symm
-  have hc' : ky y (g'⁻¹ * g) = c' := by
-    have h3 : g y = kc (ky y (g'⁻¹ * g)) * y := by
-      conv_lhs => rw [hgg]
-      show g' ((g'⁻¹ * g) y) = _
-      rw [h2, map_mul, ho', hg'y, gal_cyclotomic_fix_of_pow_two_mul_eq_one hodd hσ h1]
-    exact constant_inj₂ (mul_right_cancel₀ hy0 (h3.symm.trans hgy))
-  rw [hc'] at h2
-  rw [hgg, (isOpenMultiplicativeFunction_diagonalMonodromyChar c i).mul _ _ hg' (Geo_gm hgeo), hb i _ c' hgeo h2]
-  congr 1
-  show diagonalEntryUnit (X0⁻¹ * F.rhob g' * X0) i = _
-  obtain ⟨e', he', hv'⟩ := F.v0z
-  rw [hX, V_split F hσ hz, reductionGL_mul, diagonalEntryUnit_mul (Dgl_V F c.par c.pN he hv hσ) (Dgl_V1 F hN0 hv hz)]
-  congr 1
-  apply Units.ext
-  rw [coe_diagonalEntryUnit (Dgl_V1 F hN0 hv hz), reduced_root_of_unity_action_eq_diagonal F hN0 hv hz, Matrix.diagonal_apply_eq, Units.val_pow_eq_pow_val,
-    coe_rootReductionUnit j hN0 hz]
 
 end
 end DworkFamily.M.MonodromyTraceIdentity

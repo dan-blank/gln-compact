@@ -1029,8 +1029,6 @@ def FamilyEndomorphism (h : Fam X Tf) (k : κ) : Module.End ℂ X where
   map_add' y z := Subtype.ext (h.add k y y.2 z z.2)
   map_smul' c y := Subtype.ext (h.smul k c y y.2)
 
-theorem coe_TX_apply (h : Fam X Tf) (k : κ) (y : X) : (FamilyEndomorphism h k y : V) = Tf k y := rfl
-
 variable (X Tf) in
 def genEigenvectorSpan (ψ : κ → ℂ) : Submodule ℂ V :=
   Submodule.span ℂ {y | y ∈ X ∧ ∀ k, ∃ m : ℕ, (fun y => Tf k y - ψ k • y)^[m] y = 0}

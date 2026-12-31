@@ -572,8 +572,6 @@ theorem mem_fix_iff (hW : WeilCoh W) (K₀ K : SmallLevel₂ T) (x : TowerCohomo
   rw [subgroupFixedVectors, Representation.mem_invariants]
   exact ⟨fun h a ha => h ⟨a, ha⟩, fun h a => h a.1 a.2⟩
 
-theorem RR_independent_of_level (hW : WeilCoh W) (K₀ K₁ : SmallLevel₂ T) (g : UnitarySimilitudeGroupType B C) : RR hW K₀ (W := W) (i := i) g = RR hW K₁ g := rfl
-
 theorem fix_range (hW : WeilCoh W) (K₀ K : SmallLevel₂ T) (x : TowerCohomology₂ T W i) (hx : x ∈ subgroupFixedVectors K.K (RR hW K₀)) :
     ∃ v, x = ofK T W i K v := by
   obtain ⟨K₁, y, rfl⟩ := exists_eq_ofLevel₂ K x

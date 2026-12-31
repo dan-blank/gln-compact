@@ -160,26 +160,6 @@ theorem gelfand_kazhdan_of_generic_pair (G : GoodPsi x ψ) (g : ρ.Good) (g' : �
   exact repIso_of_intertwiner_ne_zero (good_reidx _ (good_dual₂ g)) g' (T := A) (fun k y _ => by have := hA k y; rw [inv_inv] at this; exact this) a0
 theorem gelfand_kazhdan_generic_dual (G : GoodPsi x ψ) (g : ρ.Good) (g' : ρ'.Good) (d : IsDual ρ ρ') (a : BernsteinZelevinskyTheory.IsGenericRepresentation ψ ρ.π) (a' : BernsteinZelevinskyTheory.IsGenericRepresentation ψ⁻¹ ρ'.π) :
     AutomorphicRepresentationsGL.IsIsomorphicRep (th ρ) ρ' := gelfand_kazhdan_of_generic_pair G g g' d a (inv_inv ψ ▸ generic_inv₂ a')
-theorem comm (G : GoodPsi x ψ) (g : ∀ i, (σ i).Good) (g' : ∀ i, (σ' i).Good) (d : ∀ i, IsDual (σ i) (σ' i))
-    (a : ∀ i, BernsteinZelevinskyTheory.IsGenericRepresentation ψ (σ i).π) (a' : ∀ i, BernsteinZelevinskyTheory.IsGenericRepresentation ψ (σ' i).π) (i : IrrFn (ParabolicInducedSpace β σ 0)) :
-    Quo (ParabolicInducedSpace (rv β) (fun k => reidx (rf β k) (σ _)) 0) (parabolicProduct β σ) := by
-  have i1 := BernsteinZelevinskyTheory.irr_fn.1 i
-  have i2 := BernsteinZelevinskyTheory.irr_dual g g' d i1
-  obtain ⟨B, inv, nd, -⟩ := BernsteinZelevinskyTheory.ind_pair g g' d
-  have gi : (parabolicProduct β σ).Good := ⟨smooth_induced_rep, i1⟩
-  have gi' : (parabolicProduct β σ').Good := ⟨smooth_induced_rep, i2⟩
-  have e := gelfand_kazhdan_of_generic_pair G gi' gi (BernsteinZelevinskyTheory.dual_symm ⟨B, fun z => by
-    obtain ⟨y, hy⟩ := @exists_ne _ i1.1 0
-    exact hy (nd y (LinearMap.congr_fun z y)), inv⟩) (BernsteinZelevinskyTheory.exists_whittakerFunctional_blockInduced G.1 G.2 g' a') (BernsteinZelevinskyTheory.exists_whittakerFunctional_blockInduced G.1 G.2 g a)
-  have k : ∀ j, AutomorphicRepresentationsGL.IsIsomorphicRep (du (σ' j)) (σ j) := fun j => by
-    let o := (monoEquivOfFin (β.B j) rfl).toEquiv
-    have n : ∀ {τ : Rp (GLv (β.B j) x.v)}, τ.Good → BernsteinZelevinskyTheory.IsGenericRepresentation ψ τ.π → BernsteinZelevinskyTheory.IsGenericRepresentation ψ (reidx o τ).π := fun g h =>
-      (LinkedSegments.generic_iff_isGenericClass (good_reidx o g)).2 (LinkedSegments.class_reindex o g ▸ (LinkedSegments.generic_iff_isGenericClass g).1 h)
-    have := gelfand_kazhdan_of_generic_pair G (good_reidx o (g' j)) (good_reidx o (g j)) (ZelevinskyClassification.isDual_reidx o (BernsteinZelevinskyTheory.dual_symm (d j))) (n (g' j) (a' j)) (n (g j) (a j))
-    rw [th, du_reidx_comm] at this
-    exact ZelevinskyClassification.tr (ZelevinskyClassification.sy (ZelevinskyClassification.reidx_reidx_iso _ o.symm _)) (ZelevinskyClassification.tr (ZelevinskyClassification.iso_reidx_of_iso _ (ZelevinskyClassification.tr (ZelevinskyClassification.sy (ZelevinskyClassification.reidx_perm_iso _ _)) this)) (ZelevinskyClassification.reidx_reidx_iso _ _ _))
-  have q : Quo (ParabolicInducedSpace β σ' 0) (parabolicProduct β σ') := BernsteinZelevinskyTheory.quo_of (AutomorphicComparison.rightInvariant_parabolicInducedSpace _ _ _) (T := LinearMap.id) (fun _ _ _ => rfl) (by simp)
-  exact ZelevinskyClassification.quo_congr (fun j => ZelevinskyClassification.iso_reidx_of_iso _ (k _)) (quo_iso (quo_th q) e)
 end LocalHarmonicAnalysis.DescendingProductExponents
 end
 end

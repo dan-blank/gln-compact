@@ -1257,7 +1257,6 @@ instance : (lN m).IsMulRightInvariant where
       funext fun z => Subtype.ext (unipotentOfCoordinates_mul_unipotent (unitriangularOf_unipotent y) z)
     rw [lN, Measure.map_map (by fun_prop) uN.continuous.measurable, this,
       ← Measure.map_map uN.continuous.measurable (tR_mp volume (unitriangularOf_unipotent y)).measurable, (tR_mp volume (unitriangularOf_unipotent y)).map_eq]
-theorem sat_eq (C : Set (GL (Fin m) ℂ)) : unipotentSaturation C = L1.sat (UnipotentSubgroup m) C := rfl
 theorem ex_Q (μ : Measure (GL (Fin m) ℂ)) [μ.IsHaarMeasure] : ∃ ν : Measure (GL (Fin m) ℂ), SigmaFinite ν ∧ L1.Q μ (lN m) ν := by
   obtain ⟨ν, -, q⟩ := L1.sec_ex isClosed_unipotentSubgroup μ (lN m)
   refine ⟨ν, ⟨⟨⟨fun n => L1.sat (UnipotentSubgroup m) (compactCovering _ n), fun _ => trivial,
@@ -1427,10 +1426,6 @@ theorem aT_apply (t : ℂˣ) (a b : Fin m) : (aT hm t).val a b = if a = b then (
 theorem aT_diag (t : ℂˣ) : (aT hm t).val = diagonal fun a : Fin m => if a.val = 0 then t.val else 1 := by
   ext a b
   rw [aT_apply, diagonal_apply]
-theorem firstTorus_mul (s t : ℂˣ) : aT hm (s * t) = aT hm s * aT hm t := by
-  apply Units.ext
-  rw [Units.val_mul, aT_diag, aT_diag, aT_diag, diagonal_mul_diagonal]
-  congr 1; ext a; split_ifs <;> simp
 theorem aT_one : aT hm 1 = 1 := by
   apply Units.ext
   rw [aT_diag]; ext a b

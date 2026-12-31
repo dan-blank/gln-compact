@@ -49,36 +49,9 @@ theorem embeddingExponent_spec_of_prime (hN : N.Prime) (φ₀ f : Qb →+* ℂ) 
   rw [tC, dif_pos h]
   exact h.choose_spec z hz
 
-theorem tC_ne_zero (hN : N.Prime) (φ₀ f : Qb →+* ℂ) : tC N φ₀ f ≠ 0 := by
-  obtain ⟨t, t0, ht⟩ := ex_t hN f φ₀
-  rw [uniq_t hN f φ₀ (fun z hz => embeddingExponent_spec_of_prime hN φ₀ f hz) ht]
-  exact t0
-
 theorem embeddingExponent_eq_of_prime (hN : N.Prime) (φ₀ f : Qb →+* ℂ) {t : ZMod N}
     (h : ∀ z : Qb, z ^ N = 1 → φ₀ z = f z ^ t.val) : tC N φ₀ f = t :=
   uniq_t hN f φ₀ (fun _ hz => embeddingExponent_spec_of_prime hN φ₀ f hz) h
-
-theorem tOf_eq {l : ℕ} [Fact l.Prime] (hN : N.Prime) (φ₀ : Qb →+* ℂ) (ι : Ql l ≃+* ℂ) (j : Qb →+* Ql l) :
-    Z.tOf N j (jOf ι φ₀) = tC N φ₀ (ι.toRingHom.comp j) := by
-  have e : ∀ z : Qb, z ^ N = 1 → jOf ι φ₀ z = j z ^ (tC N φ₀ (ι.toRingHom.comp j)).val := fun z hz => by
-    apply ι.injective
-    have := embeddingExponent_spec_of_prime hN φ₀ (ι.toRingHom.comp j) hz
-    simpa [jOf] using this
-  have h : ∃ t : ZMod N, ∀ z : Qb, z ^ N = 1 → jOf ι φ₀ z = j z ^ t.val := ⟨_, e⟩
-  rw [Z.tOf, dif_pos h]
-  exact uniq_t hN j _ h.choose_spec e
-
-theorem mul_embeddingExponent_comp_of_prime (hN : N.Prime) (φ₀ f : Qb →+* ℂ) {g : G} {a : ZMod N} (hg : ActsOnRootsOfUnityByPow N g a) :
-    a * tC N φ₀ (f.comp (g : Qb →+* Qb)) = tC N φ₀ f := by
-  have : Fact N.Prime := ⟨hN⟩
-  refine (embeddingExponent_eq_of_prime hN φ₀ f fun z hz => ?_).symm
-  have e := embeddingExponent_spec_of_prime hN φ₀ (f.comp (g : Qb →+* Qb)) hz
-  have e' : f (g z) = f z ^ a.val := by rw [hg z hz, map_pow]
-  have h1 : (f z) ^ N = 1 := by rw [← map_pow, hz, map_one]
-  rw [e]
-  show f (g z) ^ _ = _
-  rw [e', ← pow_mul, ZMod.val_mul]
-  exact pow_eq_pow_mod _ h1
 
 theorem fix_prime {F : Type} [Field F] {l : ℕ} (hl : l.Prime) [CharP F l] {x : F} (xl : x ^ l = x) :
     ∃ k : ℕ, x = (k : F) := by
@@ -240,45 +213,6 @@ end pol
 section compat
 variable {N u : ℕ}
 
-theorem eq_of_actsOnRootsOfUnityByPow_prime (hN : N.Prime) {g : G} {a b : ZMod N} (h : ActsOnRootsOfUnityByPow N g a) (h' : ActsOnRootsOfUnityByPow N g b) : a = b := by
-  have : NeZero N := ⟨hN.ne_zero⟩
-  obtain ⟨ζ, hζ⟩ := SolubleExtensionTower.ex_prim hN
-  exact ZMod.val_injective N
-    (hζ.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) ((h ζ hζ.pow_eq_one).symm.trans (h' ζ hζ.pow_eq_one)))
-
-theorem mono_X {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {J : Jac l j} (F : Fam N n u l j J) (hp : Par N n u)
-    (hN : N.Prime) [NeZero n] {f : G} (hf : f ∈ Gal (K0 N n u)) {s : ℕ} (hsn : s < n)
-    (ho : ActsOnRootsOfUnityByPow N f ((u : ZMod N) ^ s)) (i k : Fin n) (hik : k ≠ i + ⟨s, hsn⟩) : (gn (F.V0 f 1)).val i k = 0 := by
-  have : Fact N.Prime := ⟨hN⟩
-  have : NeZero N := ⟨hN.ne_zero⟩
-  obtain ⟨e, eu, he⟩ := F.v0z
-  obtain ⟨ζ, hζ⟩ := SolubleExtensionTower.ex_prim hN
-  have z1 := hζ.pow_eq_one
-  have fz : (f ζ) ^ N = 1 := by rw [← map_pow, z1, map_one]
-  have h1 := F.v0mul f 1 1 ζ hf (one_mem _) (one_pow _) z1
-  have h2 := F.v0mul 1 f (f ζ) 1 (one_mem _) hf fz (one_pow _)
-  rw [mul_one, one_mul] at h1
-  rw [one_mul, map_one, mul_one] at h2
-  have h3 := congrArg (fun x => (gn x).val) (h1.symm.trans h2)
-  simp only [map_mul, Units.val_mul, he ζ z1, he (f ζ) fz] at h3
-  by_contra hne
-  have h4 := congrFun (congrFun h3 i) k
-  rw [Matrix.mul_diagonal, Matrix.diagonal_mul, mul_comm] at h4
-  have h5 := mul_right_cancel₀ hne h4
-  have hω := hζ.map_of_injective (f := j) j.injective
-  have pw : ∀ a b : ZMod N, j ζ ^ (a.val * b.val) = j ζ ^ (a * b).val := fun a b => by
-    rw [ZMod.val_mul]; exact pow_eq_pow_mod _ hω.pow_eq_one
-  rw [ho ζ z1, map_pow, ← pow_mul, pw] at h5
-  have h6 := ZMod.val_injective N (hω.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) h5)
-  have un : IsUnit e := eu
-  have h7 : (u : ZMod N) ^ (i.val + s) = (u : ZMod N) ^ k.val := by
-    apply un.mul_left_cancel
-    rw [h6, pow_add]; ring
-  rw [← pow_mod_orderOf, hp.ord] at h7
-  have h8 : (i.val + s) % n = k.val := pow_injOn_Iio_orderOf (x := (u : ZMod N))
-    (Set.mem_Iio.2 (by rw [hp.ord]; exact Nat.mod_lt _ hp.np.pos)) (Set.mem_Iio.2 (by rw [hp.ord]; exact k.2)) h7
-  exact hik (Fin.ext (by rw [Fin.val_add, ← h8]))
-
 theorem good10 {P : Ideal Zb} (hP : P.IsMaximal) (hN : 0 < N) : Good N P 1 0 1 0 :=
   ⟨1, 0, by simp, by simp, fun h => hP.ne_top ((Ideal.eq_top_iff_one _).2 h), fun h => hP.ne_top
     ((Ideal.eq_top_iff_one _).2 (by simpa [zero_pow hN.ne'] using h)), by simp, by simp⟩
@@ -301,52 +235,6 @@ theorem frob_tr (F : Fam N n u l (jOf ι φ₀) Ja) {L : Fld} (fd : FiniteDimens
   rw [e]
   simp [jOf]
 
-theorem det_frob_compatible_of_prime (Fa : Fam N n u l (jOf ι φ₀) Ja) (Fb : Fam N n u l' (jOf ι' φ₀) Jb) (hp : Par N n u)
-    (hN : N.Prime) {L : Fld} (fd : FiniteDimensional ℚ L) (hK : K0 N n u ≤ L) {P : Ideal Zb} (hP : P.IsMaximal)
-    (hl : (l : Zb) ∉ P) (hl' : (l' : Zb) ∉ P) (hNP : (N : Zb) ∉ P) {φ : G} (hφ : IsFrob L P φ) :
-    ι ((dl (Fa.R 1 0) φ⁻¹ : Ol l) : Ql l) = ι' ((dl (Fb.R 1 0) φ⁻¹ : Ol l') : Ql l') := by
-  have : Fact N.Prime := ⟨hN⟩
-  have : P.IsPrime := hP.isPrime
-  have : NeZero n := ⟨hp.np.ne_zero⟩
-  have N0 := hN.pos
-  have hq : ActsOnRootsOfUnityByPow N φ (GaloisComparison.qq L P : ZMod N) := FrobeniusMonomialShape.actsOnRootsOfUnityByPow_of_natCast rfl fun z hz => FrobeniusMonomialShape.frob_root hNP hφ hz
-  have qA := SolubleExtensionTower.memPowersMod_of_mem_gal_K0 hp hN (Gal_anti hK hφ.1) hq
-  have fK : φ⁻¹ ∈ Gal (K0 N n u) := inv_mem (Gal_anti hK hφ.1)
-  obtain ⟨a, ha⟩ := SolubleExtensionTower.exists_actsOnRootsOfUnityByPow_of_prime hN φ⁻¹
-  obtain ⟨s, hs, rfl⟩ := SolubleExtensionTower.memPowersMod_of_mem_gal_K0 hp hN fK ha
-  rw [coe_detChar_eq_det, coe_detChar_eq_det]
-  rcases Nat.eq_zero_or_pos s with rfl | s0
-  · have h1 : ActsOnRootsOfUnityByPow N φ 1 := FrobeniusMonomialShape.actsOnRootsOfUnityByPow_of_natCast (b := 1) (by simp) fun z hz => by
-      have := ha z hz
-      rw [pow_zero, ZMod.val_one N] at this
-      have e := congrArg φ this
-      simpa using e.symm
-    have q1 : (GaloisComparison.qq L P : ZMod N) = 1 := eq_of_actsOnRootsOfUnityByPow_prime hN hq h1
-    refine det_eq_of_tr ι ι' _ _ fun k hk => ?_
-    have m : GaloisComparison.qq L P ^ k ≡ 1 [MOD N] := by
-      rw [← ZMod.natCast_eq_natCast_iff]
-      push_cast
-      rw [q1, one_pow]
-    rw [frob_tr Fa fd hK N0 hP hl hNP hφ hk m, frob_tr Fb fd hK N0 hP hl' hNP hφ hk m]
-  · have m : GaloisComparison.qq L P ^ n ≡ 1 [MOD N] := by
-      rw [← ZMod.natCast_eq_natCast_iff]
-      push_cast
-      obtain ⟨i, -, e⟩ := qA
-      rw [e, ← pow_mul, mul_comm, pow_mul, upow hp, one_pow]
-    have sn : (⟨s, hs⟩ : Fin n) ≠ 0 := fun e => by
-      have := congrArg Fin.val e
-      simp at this
-      omega
-    have tr : ∀ {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {J : Jac l j} (F : Fam N n u l j J),
-        ((gen (F.R 1 0) φ⁻¹).val ^ n).trace = (n : Ql l) * (gen (F.R 1 0) φ⁻¹).val.det := fun F => by
-      have e : gen (F.R 1 0) φ⁻¹ = gn (F.V0 φ⁻¹ 1) := by rw [F.v0R _ fK]; rfl
-      rw [e]
-      exact mono_tr hp.np hp.n2 _ ⟨s, hs⟩ sn fun i k h => mono_X F hp hN fK hs ha i k h
-    have e1 := frob_tr Fa fd hK N0 hP hl hNP hφ hp.np.pos m
-    have e2 := frob_tr Fb fd hK N0 hP hl' hNP hφ hp.np.pos m
-    rw [tr, map_mul, map_natCast] at e1 e2
-    have n0 : (n : ℂ) ≠ 0 := by exact_mod_cast hp.np.ne_zero
-    exact mul_left_cancel₀ n0 (e1.trans e2.symm)
 end
 end compat
 end DworkFamily.CyclotomicEmbeddingExponent
@@ -521,67 +409,6 @@ theorem nat_smul_mem {p : ℕ} {P : Ideal Zb} (h : (p : Zb) ∈ P) (g : G) : (p 
 
 variable [Fact l.Prime]
 
-theorem ind_data {σ : ZMod N} (hp : Par N n u) (hN : N.Prime) (hlN : ¬ l ∣ N) {j₀ : Qb →+* Ql l} {J : Jac l j₀}
-    (F : Fam N n u l j₀ J)
-    (H : ∀ a : Fin N → ZMod N, (∀ i, a i ≠ 0) → ∑ i, a i = 0 → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P →
-      PadicHodge.D.dR 1 l (cyc N) P (c1 (J.th N N a)) fun τ => {Z.wt N N a (σ * Z.tOf N τ j₀)}) :
-    ∃ (b : ZMod N) (s : Fin n → G) (χ : Fin n → G → (Ol l)ˣ), MemPowersMod N n u (-b) ∧
-      (∀ i, ActsOnRootsOfUnityByPow N (s i) ((u : ZMod N) ^ i.val)) ∧ Iso (Gal (cyc N)) (TensorProductLifting.dg χ) (F.R 1 0) ∧
-      ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∀ i, IsCrystallineCharOfWeight (cyc N) P (χ i) fun j =>
-        Z.wt N N (aa N n u b) (σ * Z.tOf N (j.comp (s i : Qb →+* Qb)) j₀) := by
-  have : Fact N.Prime := ⟨hN⟩
-  have : NeZero N := ⟨hN.ne_zero⟩
-  have fdc : FiniteDimensional ℚ (cyc N) := fd_cyc hN.pos
-  have fdK : FiniteDimensional ℚ (K0 N n u) := hf.fd_le K0_le
-  obtain ⟨θ, b, e, hb, -, rθ, hθ, hind⟩ := F.fer (K0 N n u) 1 fdK le_rfl (one_mem _) one_ne_zero
-  obtain ⟨s, hs⟩ := M.MonodromyTraceIdentity.sig_exists hp
-  obtain ⟨W, iW, X, hX⟩ := hind s fun i => ⟨(hs i).1, (hs i).2.1⟩
-  have sup : K0 N n u ⊔ cyc N = cyc N := sup_eq_right.2 K0_le
-  rw [sup] at iW hθ
-  set a := aa N n u b with ha
-  have a0 := aa_ne_zero_of_memPowersMod_neg hp hb
-  have as := sum_aa_eq_zero₂ (N := N) hp b
-  have th : ∀ g ∈ Gal (cyc N), θ g = J.th N N a g := fun g hg => by
-    have h2 := hθ 1 (one_pow _) g hg
-    refine Units.ext (Subtype.ext ?_)
-    simp only [map_one, div_one, one_pow, mul_one] at h2
-    exact h2
-  let χ : Fin n → G → (Ol l)ˣ := fun i g => J.th N N a ((s i)⁻¹ * g * s i)
-  have dgW : ∀ g ∈ Gal (cyc N), W g = TensorProductLifting.dg χ g := fun g hg => by
-    ext i j
-    have hK : g ∈ Gal (K0 N n u) := Gal_anti K0_le hg
-    rw [iW g hK i j, TensorProductLifting.diagonalCharacters_val₂]
-    by_cases c : i = j
-    · subst c
-      have m : (s i)⁻¹ * g * s i ∈ Gal (cyc N) := cyc_conj hg _
-      simp [m, th _ m, χ]
-    · rw [if_neg, Matrix.diagonal_apply_ne _ c]
-      intro m
-      obtain ⟨ζ, hζ⟩ := SolubleExtensionTower.ex_prim hN
-      have z1 := hζ.pow_eq_one
-      have w : (s j ζ) ^ N = 1 := by rw [← map_pow, z1, map_one]
-      have e1 := mem_Gal_cyc.1 m ζ z1
-      have e2 : (s i)⁻¹ (g (s j ζ)) = ζ := e1
-      rw [mem_Gal_cyc.1 hg _ w] at e2
-      have e3 : s j ζ = s i ζ := by
-        have := congrArg (s i) e2
-        simpa using this
-      rw [(hs i).2.1 ζ z1, (hs j).2.1 ζ z1] at e3
-      have e4 := ZMod.val_injective N (hζ.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) e3)
-      have e5 : j.val = i.val := pow_injOn_Iio_orderOf (x := (u : ZMod N))
-        (Set.mem_Iio.2 (by rw [hp.ord]; exact j.2)) (Set.mem_Iio.2 (by rw [hp.ord]; exact i.2)) e4
-      exact c (Fin.ext e5.symm)
-  refine ⟨b, s, χ, hb, fun i => (hs i).2.1, ⟨X, fun h hh => ?_⟩, fun P hP hl i => ?_⟩
-  · rw [← dgW h hh]
-    exact hX h (Gal_anti K0_le hh)
-  · set Q := (s i)⁻¹ • P with hQ
-    have hQm : Q.IsMaximal := WeilDeligneTheory.A.max_smul hP _
-    have hQl : (l : Zb) ∈ Q := nat_smul_mem hl _
-    have c0 : IsCrystallineCharOfWeight (cyc N) Q (J.th N N a) fun τ => Z.wt N N a (σ * Z.tOf N τ j₀) :=
-      ⟨(J.cris N N a Q hN.pos hlN (by have := hp.three; omega) a0 as hQm hQl).1, H a a0 as Q hQm hQl⟩
-    have := c0.conj (s i) fdc (k' := cyc N) (a' := χ i) (fun g hg => cyc_conj hg.2 _) fun g _ => rfl
-    rwa [hQ, smul_inv_smul] at this
-
 end DworkFamily.CyclotomicEmbeddingExponent
 end
 end
@@ -595,31 +422,8 @@ namespace DworkFamily.CyclotomicEmbeddingExponent
 open PolarisedDeformation
 variable {N n u l : ℕ}
 
-theorem wt_ms2 [Fact N.Prime] (hp : Par N n u) {x b : ZMod N} (hx : x ≠ 0) (hb : MemPowersMod N n u (-b)) :
-    (Finset.univ : Finset (Fin n)).val.map (fun i => Z.wt N N (aa N n u b) (x * ((u : ZMod N) ^ i.val)⁻¹)) =
-      (Finset.univ : Finset (Fin n)).val.map fun i => mm N n u x + (i.val : ℤ) := by
-  have : NeZero n := ⟨hp.np.ne_zero⟩
-  have e : ∀ i : Fin n, ((u : ZMod N) ^ i.val)⁻¹ = (u : ZMod N) ^ (-i).val := fun i => by
-    refine inv_eq_of_mul_eq_one_right ?_
-    rw [← pow_add, ← pow_mod_orderOf, hp.ord, ← Fin.val_add, add_neg_cancel]
-    simp
-  have A : (Finset.univ : Finset (Fin n)).val.map (fun i => Z.wt N N (aa N n u b) (x * ((u : ZMod N) ^ i.val)⁻¹)) =
-      ((Finset.univ : Finset (Fin n)).val.map (Equiv.neg (Fin n))).map
-        fun i => Z.wt N N (aa N n u b) (x * (u : ZMod N) ^ i.val) := by
-    rw [Multiset.map_map]
-    exact Multiset.map_congr rfl fun i _ => by simp [e]
-  rw [← weights_orbit_consecutive₂ hp hx hb, A, Multiset.map_univ_val_equiv]
-
 theorem sum_fin_val : ∑ i : Fin n, (i.val : ℤ) = ((n * (n - 1) / 2 : ℕ) : ℤ) := by
   rw [Fin.sum_univ_eq_sum_range (fun i => (i : ℤ)) n, ← Finset.sum_range_id, Nat.cast_sum]
-
-theorem sum_wt [Fact N.Prime] (hp : Par N n u) {x b : ZMod N} (hx : x ≠ 0) (hb : MemPowersMod N n u (-b)) :
-    ∑ i : Fin n, Z.wt N N (aa N n u b) (x * ((u : ZMod N) ^ i.val)⁻¹) =
-      n * mm N n u x + ((n * (n - 1) / 2 : ℕ) : ℤ) := by
-  have := congrArg Multiset.sum (wt_ms2 hp hx hb)
-  change ∑ i : Fin n, _ = ∑ i : Fin n, _ at this
-  rw [this, Finset.sum_add_distrib, sum_fin_val]
-  simp
 
 variable [Fact l.Prime]
 
@@ -653,85 +457,6 @@ def psiOf (R : Rep n (Ol l)) (k : ℕ) (θ : G → (Ol l)ˣ) : G → (Ol l)ˣ :=
 theorem deRham_congr_weights {k : Fld} {P : Ideal Zb} {ρ : Rep n (Ol l)} {M M' : (Qb →+* Ql l) → Multiset ℤ}
     (h : PadicHodge.deRhamWithHodgeTateWeights n l k P ρ M) (e : ∀ j, PadicHodge.Ind j P → M j = M' j) : PadicHodge.deRhamWithHodgeTateWeights n l k P ρ M' :=
   ⟨h.1, fun j hj => by rw [← e j hj]; exact h.2 j hj⟩
-
-section
-variable {σ : ZMod N} {φ₀ : Qb →+* ℂ} {ι : Ql l ≃+* ℂ} {J : Jac l (jOf ι φ₀)}
-
-theorem twisted_fermatFibre_deRham_local_prime (hp : Par N n u) (hN : N.Prime) (hlN : ¬ l ∣ N) (h1 : l ≡ 1 [MOD N]) (hσ : σ ≠ 0)
-    (F : Fam N n u l (jOf ι φ₀) J)
-    (H : ∀ a : Fin N → ZMod N, (∀ i, a i ≠ 0) → ∑ i, a i = 0 → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P →
-      PadicHodge.D.dR 1 l (cyc N) P (c1 (J.th N N a)) fun τ => {Z.wt N N a (σ * Z.tOf N τ (jOf ι φ₀))})
-    {L : Fld} (fd : FiniteDimensional ℚ L) (hK : K0 N n u ≤ L) {c : Qb} (cL : c ∈ L) (c0 : c ≠ 0)
-    {P : Ideal Zb} (hP : P.IsMaximal) (hlP : (l : Zb) ∈ P) {θ : G → (Ol l)ˣ}
-    (hθ : IsCrystallineCharOfWeight L P θ fun j => ((n : ℤ) - 1) * mm N n u (σ * tC N φ₀ (ι.toRingHom.comp j))) :
-    PadicHodge.cris 1 l L P (c1 (psiOf (F.R 1 0) (n * (n - 1) / 2) θ)) ∧
-      PadicHodge.deRhamWithHodgeTateWeights n l L P (TensorProductLifting.tw (F.R c 0) fun g => (psiOf (F.R 1 0) (n * (n - 1) / 2) θ g)⁻¹) (eta l n) := by
-  have : Fact N.Prime := ⟨hN⟩
-  have hl : l.Prime := Fact.out
-  have hNP : (N : Zb) ∉ P := LocalLiftingRing.B.not_mem_cop hP hlP ((Nat.Prime.coprime_iff_not_dvd hl).2 hlN).symm
-  have hc : Dec P ≤ Gal (cyc N) := dec_cyc hl h1 hP hlP hNP
-  have fdc : FiniteDimensional ℚ (cyc N) := fd_cyc hN.pos
-  have t : LocalLiftingRing.At l L P := ⟨fd, hP, hlP⟩
-  obtain ⟨b, s, χ, hb, hs, ⟨X, hX⟩, hχ⟩ := ind_data hp hN hlN F H
-  set x : (Qb →+* Ql l) → ZMod N := fun j => σ * tC N φ₀ (ι.toRingHom.comp j) with hx
-  have x0 : ∀ j, x j ≠ 0 := fun j => mul_ne_zero hσ (tC_ne_zero hN _ _)
-  set Wt : Fin n → (Qb →+* Ql l) → ℤ := fun i j => Z.wt N N (aa N n u b) (x j * ((u : ZMod N) ^ i.val)⁻¹) with hWt
-  have u0 : ∀ i : Fin n, ((u : ZMod N) ^ i.val) ≠ 0 := fun i => ne_zero_of_memPowersMod₄ hp (memPowersMod_pow₃ hp _)
-  have cw : ∀ i, IsCrystallineCharOfWeight (cyc N) P (χ i) (Wt i) := fun i => (hχ P hP hlP i).charWeight_congr fun j _ => by
-    have e := mul_embeddingExponent_comp_of_prime hN φ₀ (ι.toRingHom.comp j) (hs i)
-    rw [tOf_eq hN φ₀ ι, show ι.toRingHom.comp (j.comp (s i : Qb →+* Qb)) =
-      (ι.toRingHom.comp j).comp (s i : Qb →+* Qb) from rfl]
-    simp only [hWt, hx]
-    rw [← e]
-    congr 1
-    field_simp [u0 i]
-  have le1 : loc L P ≤ loc (cyc N) P := fun g hg => ⟨hg.1, hc hg.1⟩
-  have cwL : ∀ i, IsCrystallineCharOfWeight L P (χ i) (Wt i) := fun i => (cw i).res fd le1
-  have cΔ : IsCrystallineCharOfWeight L P (dl (F.R 1 0)) fun j => ∑ i, Wt i j :=
-    (IsCrystallineCharOfWeight.prod t Finset.univ fun i _ => cwL i).congr fun g hg => by
-      rw [detChar_conj X (hX g (hc hg.1)), dl_dg_eq_prod]
-  have cψ : IsCrystallineCharOfWeight L P (psiOf (F.R 1 0) (n * (n - 1) / 2) θ) fun j => mm N n u (x j) :=
-    ((cΔ.tw _).mul hθ.inv).charWeight_congr fun j _ => by
-      rw [sum_wt hp (x0 j) hb]
-      ring
-  refine ⟨cψ.1, ?_⟩
-  set ψ := psiOf (F.R 1 0) (n * (n - 1) / 2) θ with hψ
-  obtain ⟨γ, hγ⟩ := IsAlgClosed.exists_pow_nat_eq c hN.pos
-  have γ0 : γ ≠ 0 := fun e => c0 (by rw [← hγ, e, zero_pow hN.ne_zero])
-  set k' : Fld := L ⊔ cyc N ⊔ IntermediateField.adjoin ℚ {γ} with hk'
-  have fγ : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {γ} : Fld) :=
-    IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral γ)
-  have fd' : FiniteDimensional ℚ k' := fd_sup (fd_sup fd fdc) fγ
-  have Lk : L ≤ k' := le_sup_left.trans le_sup_left
-  have ck : cyc N ≤ k' := le_sup_right.trans le_sup_left
-  have γk : γ ∈ k' := (le_sup_right : _ ≤ k') (IntermediateField.mem_adjoin_simple_self ℚ γ)
-  have sc := F.scale₃ k' 1 0 γ fd' (hK.trans Lk) (one_mem _) (zero_mem _) γk γ0
-  rw [one_mul, hγ, zero_mul] at sc
-  obtain ⟨Y, hY⟩ := sc
-  have t' : LocalLiftingRing.At l k' P := ⟨fd', hP, hlP⟩
-  have le2 : loc k' P ≤ loc L P := fun g hg => ⟨hg.1, Gal_anti Lk hg.2⟩
-  have le3 : loc k' P ≤ loc (cyc N) P := fun g hg => ⟨hg.1, Gal_anti ck hg.2⟩
-  set χ' : Fin n → G → (Ol l)ˣ := fun i g => (ψ g)⁻¹ * χ i g with hχ'
-  have d := deRham_diagonal_of_crystallineChars t' (χ := χ') (W := fun i j => -mm N n u (x j) + Wt i j)
-    fun i => (cψ.res fd' le2).inv.mul ((cw i).res fd' le3)
-  have iso : Iso (loc k' P) (gen (TensorProductLifting.dg χ')) (gen (TensorProductLifting.tw (F.R c 0) fun g => (ψ g)⁻¹)) := by
-    refine Iso.gen ⟨Y * X, fun g hg => ?_⟩
-    have e1 : F.R c 0 g = (Y * X) * TensorProductLifting.dg χ g * (Y * X)⁻¹ := by
-      rw [hY g hg.2, hX g (Gal_anti ck hg.2)]
-      group
-    exact tw_conj _ _ _ _ _ e1
-  have r : IsRep (loc L P) (TensorProductLifting.tw (F.R c 0) fun g => (ψ g)⁻¹) :=
-    AutomorphicRepresentationsGL.rep_tw ((F.rep L c 0 fd hK cL (zero_mem _) c0 (by
-      rw [zero_pow hN.ne_zero]; exact c0.symm)).mono inf_le_right) (WeilDeligneTheory.A.isRep_rankOne_iff_isWeilCharacter.1 cψ.inv.1.1.2.2.2)
-  refine deRham_congr_weights (PadicHodge.dR_descent_of_le (PadicHodge.local_admissibility_laws l) t Lk r (PadicHodge.deRham_restrict_iso (PadicHodge.local_admissibility_laws l) fd' le_rfl iso d)) fun j _ => ?_
-  have A : (Finset.univ : Finset (Fin n)).val.map (fun i => -mm N n u (x j) + Wt i j) =
-      ((Finset.univ : Finset (Fin n)).val.map fun i => Wt i j).map (fun y => -mm N n u (x j) + y) := by
-    rw [Multiset.map_map]
-    rfl
-  show _ = (Finset.univ : Finset (Fin n)).val.map fun i => (i.val : ℤ)
-  rw [A, wt_ms2 hp (x0 j) hb, Multiset.map_map]
-  exact Multiset.map_congr rfl fun i _ => by simp
-end
 
 end DworkFamily.CyclotomicEmbeddingExponent
 end

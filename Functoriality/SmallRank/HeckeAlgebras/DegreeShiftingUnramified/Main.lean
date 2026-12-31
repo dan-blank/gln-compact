@@ -539,7 +539,6 @@ variable {Pa R : Type} [Group Pa] [Group R] (K : Subgroup Pa) (pr : K →* R) (s
   (hs : ∀ i, i ≠ 0 → ∀ r, cm i (s r) ∈ Qb (localIntegerSubring₂ (wl i)))
 def integralSubringHom {w : Pl F} (φ : LocalIntegers w →+* Λ) : localIntegerSubring₂ w →+* Λ :=
   φ.comp ((localIntegerSubring₂ w).subtype.codRestrict (w.adicCompletionIntegers F) fun x => x.2)
-theorem integralSubringHom_apply {w : Pl F} (φ : LocalIntegers w →+* Λ) (x : localIntegerSubring₂ w) : integralSubringHom φ x = φ ⟨x.1, x.2⟩ := rfl
 def upperBlockComponent (p : Fin (k + 1) × Fin f) : R →* GL (Fin 2) Λ :=
   if h : p.1 = 0 then 1 else (aHom (τ p.1 p.2)).comp (((cm p.1).comp s).codRestrict (Qb (localIntegerSubring₂ (wl p.1))) (hs p.1 h))
 def lowerBlockComponent (p : Fin (k + 1) × Fin f) : R →* GL (Fin 2) Λ :=
@@ -556,10 +555,6 @@ theorem upperBlockFamily_val_of_ne {p : Fin (k + 1) × Fin f} (h : p.1 ≠ 0) (r
     (upperBlockFamily τ s cm hs r p).val = rM _ (τ p.1 p.2) (ulB (cm p.1 (s r)).val) := by
   show (upperBlockComponent τ s cm hs p r).val = _
   simp only [upperBlockComponent, dif_neg h]; rfl
-theorem lower_block_family_val_of_ne {p : Fin (k + 1) × Fin f} (h : p.1 ≠ 0) (r : R) :
-    (allD τ s cm hs r p).val = rM _ (τ p.1 p.2) (lowerRightBlock₂ (cm p.1 (s r)).val) := by
-  show (lowerBlockComponent τ s cm hs p r).val = _
-  simp only [lowerBlockComponent, dif_neg h]; rfl
 theorem lower_block_family_inv_val_of_ne {p : Fin (k + 1) × Fin f} (h : p.1 ≠ 0) (r : R) :
     (((allD τ s cm hs r p)⁻¹ : GL (Fin 2) Λ)).val = rM _ (τ p.1 p.2) (lowerRightBlock₂ ((cm p.1 (s r))⁻¹).val) := by
   show (((lowerBlockComponent τ s cm hs p r)⁻¹ : GL (Fin 2) Λ)).val = _

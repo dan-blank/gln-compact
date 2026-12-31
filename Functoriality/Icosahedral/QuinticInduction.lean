@@ -1,6 +1,5 @@
 import Functoriality.Icosahedral.ArchimedeanEquationGL5GL2
 import Functoriality.Icosahedral.SelfDualDescentGL3
-import Functoriality.Icosahedral.StrongArtinStatement
 import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.ExactnessStatement
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChange.ReductionStatement
 import Functoriality.SmallRank.Assembly.SolubleTransfers.StatementComparison
@@ -35,8 +34,6 @@ structure Ico (Q : Type) [Group Q] where
   ind1 : ∀ g : Q, Nat.card {x : Q ⧸ H12 // g • x = x} = if orderOf g = 1 then 5 else if orderOf g = 2 then 1 else if orderOf g = 3 then 2 else 0
   indω : ∀ g : Q, ∑ᶠ x : Q ⧸ H12, (if h : x.out⁻¹ * g * x.out ∈ H12 then (ω ⟨_, h⟩ : ℂ) else 0) =
     if orderOf g = 1 then 5 else if orderOf g = 2 then 1 else if orderOf g = 3 then -1 else 0
-def Klein : Prop := ∀ (Γ Q : Type) [Group Γ] [Group Q] [Finite Q] (ρ : Γ →* Mat 2 ℂ) (p : Γ →* Q), Function.Surjective p →
-  (∀ g, p g = 1 ↔ ∃ c : ℂ, ρ g = c • 1) → ¬ Group.IsSolvable Q → Nonempty (Ico Q)
 section defs
 variable {k K : Fld}
 def orderModFixingSubgroup (L : Fld) (g : G) : ℕ := sInf {n | 0 < n ∧ g ^ n ∈ Gal L}
@@ -90,8 +87,6 @@ def AllR (P : ∀ (k : Fld) [NumberField k], (Gal k →* Mat 2 ℂ) → Prop) : 
 def FieldProperties : Prop := AllR fun k _ ρ => Nonempty (IcosahedralFields k ρ)
 def Res : Prop := AllR fun k _ ρ => ∀ (k' : Fld) [NumberField k'] d s σ η (C : CycExt k k' d s σ η), d.Prime → IsIrreducibleNonsoluble (res C.le ρ) ∧
   ∀ I : IcosahedralFields k ρ, ¬ (Gal I.L ≤ Gal k') ∧ ∀ g ∈ Gal k, ∃ g' ∈ Gal k', g⁻¹ * g' ∈ Gal I.L
-def UnramifiedCMTower : Prop := AllR fun F _ ρ => IsTotallyRealOrCM₂ F → ∃ (k : Fld) (_ : NumberField k) (n : ℕ), IsCMField k ∧ PrimeCyclicTowerLe n F k ∧
-  ∀ P : Ideal Zb, P.IsMaximal → ∀ g : Gal F, (g : G) ∈ Ine P → (g : G) ∈ Gal k → ∃ c : ℂ, ρ g = c • 1
 def QuinticAuxiliaryCondition : Prop := ∀ (k L : Fld) [NumberField k] [NumberField L] (A B : Isob k) (θ θ' : G → ℂ), GalOver k L → Chf k θ → Chf k θ' →
   Per k L θ → Per k L θ' → MatchesAlmostEverywhere₂ A θ → MatchesAlmostEverywhere₂ B θ' → (k.relfinrank L : ℂ) * ipI A B = ipG k L θ θ'
 def D2 : Prop := ∀ (k L : Fld) [NumberField k] [NumberField L] (g : GalOver k L) (η : Hecke k), UH η →
@@ -111,10 +106,6 @@ def NormFromSatakeQuotients : Prop := ∀ (k : Fld) [NumberField k] (A B : Isob 
 def NBt : Prop := ∀ (k L : Fld) [NumberField k] [IsTotallyComplex k] [NumberField L], GalOver k L → Unr k L →
   ∀ (K : Fld) [NumberField K] (h : k ≤ K) (A B : Isob k) (A' B' : Isob K) (w : AutomorphicTensorProduct.Pl K),
   K ≤ L → Sys L A → Sys L B → AutomorphicTensorProduct.Unit A' → AutomorphicTensorProduct.Unit B' → WBC h A A' → WBC h B B' → LocalBaseChangeRelation h A B A' B' w
-def QuinticAutomorphicInduction : Prop := ∀ (k L K : Fld) [NumberField k] [IsCMField k] [NumberField L] [NumberField K] (h : k ≤ K) (ψ : Hecke K),
-  GalOver k L → Unr k L → K ≤ L → k.relfinrank K = 5 → UH ψ → IsOfFinOrder ψ.χ → (∀ w, SphI (heckeCharIsobaric ψ) w) →
-  (∀ v, (CMBaseChange.inducedEulerFactor h (heckeCharIsobaric ψ) v).coeff 5 = -1) →
-  ∃ A : Isob k, AutomorphicTensorProduct.Unit A ∧ IsWeakAutomorphicInduction h (heckeCharIsobaric ψ) A
 section
 variable {k : Fld} [NumberField k] {ρ : Gal k →* Mat 2 ℂ}
 def fo (k L : Fld) (P : Ideal Zb) : ℕ := orderModFixingSubgroup L (Phi k P)
@@ -124,33 +115,9 @@ def IsAdjointTypeGL3 (A : Cusp k (Fin 3)) (a : AutomorphicTensorProduct.Pl k →
 end
 def AllG (P : ∀ (k : Fld) [NumberField k] (ρ : Gal k →* Mat 2 ℂ), IcosahedralFields k ρ → Prop) : Prop :=
   ∀ (k : Fld) [NumberField k] [IsCMField k] (ρ : Gal k →* Mat 2 ℂ) (I : IcosahedralFields k ρ), IsIrreducibleNonsoluble ρ → Unr k I.L → P k ρ I
-def FormsOfRankFourFive : Prop := AllG fun k _ _ I => ∃ P4 P5 : CF k, P4.rk = 4 ∧ P5.rk = 5 ∧
-  Chf k (fun g => valueByOrder 4 0 1 (-1) (orderModFixingSubgroup I.L g)) ∧ MatchesAlmostEverywhere₂ {P4} (fun g => valueByOrder 4 0 1 (-1) (orderModFixingSubgroup I.L g)) ∧
-  Chf k (fun g => valueByOrder 5 1 (-1) 0 (orderModFixingSubgroup I.L g)) ∧ MatchesAlmostEverywhere₂ {P5} fun g => valueByOrder 5 1 (-1) 0 (orderModFixingSubgroup I.L g)
 def Rest : Prop := AllG fun k _ _ I => ∃ A B : CF k, A ≠ B ∧ A.rk + B.rk = 6 ∧ ipI {A, B} (heckeCharIsobaric (Hecke.one k)) = 0 ∧
   MatchesAlmostEverywhere₂ {A, B} (fun g => valueByOrder 6 (-2) 0 1 (orderModFixingSubgroup I.L g)) ∧
   ∀ P hP, SphI {A, B} (PolarisedDeformation.pt k P hP).v ∧ SolubleTowers.MatchesSatakeAt {A, B} (fun g => valueByOrder 6 (-2) 0 1 (orderModFixingSubgroup I.L g)) P hP
-def BothRankThree : Prop := AllG fun k _ _ I => ∀ A B : CF k, A.rk + B.rk = 6 → ipI {A, B} (heckeCharIsobaric (Hecke.one k)) = 0 →
-  MatchesAlmostEverywhere₂ {A, B} (fun g => valueByOrder 6 (-2) 0 1 (orderModFixingSubgroup I.L g)) → A.rk = 3
-def S4 : Prop := AllG fun k _ _ I => ∃ (A B : Cusp k (Fin 3)) (a b : AutomorphicTensorProduct.Pl k → ℂ), IsAdjointTypeGL3 A a ∧ IsAdjointTypeGL3 B b ∧ IsPrimitiveRootOfFrobeniusOrder I a ∧ IsPrimitiveRootOfFrobeniusOrder I b ∧
-  ∀ P hP, fo k I.L P = 5 → a (PolarisedDeformation.pt k P hP).v + (a (PolarisedDeformation.pt k P hP).v)⁻¹ ≠ b (PolarisedDeformation.pt k P hP).v + (b (PolarisedDeformation.pt k P hP).v)⁻¹
-def SymL : Prop := AllG fun k _ _ I => ∀ a, IsPrimitiveRootOfFrobeniusOrder I a → (∃ v, a v = 1) ∧ (∀ v, ‖a v‖ = 1) ∧ ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ RankinSelbergTheory.Poly f ∧ f 1 ≠ 0 ∧
-  ∀ s : ℂ, 1 < s.re → HasProd (fun v : AutomorphicTensorProduct.Pl k => (symmetricSquareEulerFactor (a v) ((SymplecticTransfer.qv v : ℂ) ^ (-s)))⁻¹) (f s / (s - 1))
-def AdjointSquareDecomposition : Prop := AllG fun k _ _ I => ∀ A a, IsAdjointTypeGL3 A a → IsPrimitiveRootOfFrobeniusOrder I a → ∃ π : CF k, π.rk = 2 ∧ π.f.Unitary ∧
-  ∀ᶠ v in cofinite, ∃ x : ℂ, x ≠ 0 ∧ satI {π} v = {x, a v * x}
-def TwistedBaseChangeDoubleCharacter : Prop := AllG fun k _ ρ I => ∀ a (π : CF k), IsPrimitiveRootOfFrobeniusOrder I a → π.rk = 2 → π.f.Unitary →
-  (∀ᶠ v in cofinite, ∃ x : ℂ, x ≠ 0 ∧ satI {π} v = {x, a v * x}) → ∃ (π₀ : CF k) (A' : Isob I.L), π₀.rk = 2 ∧ π₀.f.Unitary ∧
-    (∀ᶠ v in cofinite, ∃ x : ℂ, x ≠ 0 ∧ satI {π₀} v = {x, a v * x}) ∧ WBC I.gal.1 {π₀} A' ∧ MatchesAlmostEverywhere₂ A' (WeilDeligneTheory.ch ρ)
-def PinB : Prop := AllG fun k _ ρ I => ∀ a (π : CF k) (A' : Isob I.L), IsPrimitiveRootOfFrobeniusOrder I a → π.rk = 2 → π.f.Unitary →
-  (∀ᶠ v in cofinite, ∃ x : ℂ, x ≠ 0 ∧ satI {π} v = {x, a v * x}) → WBC I.gal.1 {π} A' → MatchesAlmostEverywhere₂ A' (WeilDeligneTheory.ch ρ) →
-  MatchesAlmostEverywhere₂ {π} (WeilDeligneTheory.ch ρ) ∨ ∃ B : Finset ℕ, ∀ P hP, Off B P → fo k I.L P = 5 →
-    a (PolarisedDeformation.pt k P hP).v + (a (PolarisedDeformation.pt k P hP).v)⁻¹ ≠ adT ρ (Phi k P)
-def Good : Prop := AllG fun _ _ ρ _ => IsAutomorphicRankTwo ρ
-def DescentStep₃ : Prop := AllR fun k _ ρ => ∀ (k' : Fld) [NumberField k'] d s σ η (C : CycExt k k' d s σ η), d.Prime → IsTotallyRealOrCM₂ k → IsTotallyRealOrCM₂ k' →
-  IsAutomorphicRankTwo (res C.le ρ) → IsAutomorphicRankTwo ρ
-def InfinitesimalCharacterZero₂ : Prop := ∀ (k : Fld) [NumberField k] (ρ : Gal k →* Mat 2 ℂ) (π : CF k), IsTotallyRealOrCM₂ k → HasFiniteLevel₅ ρ → MatchesAlmostEverywhere₂ {π} (WeilDeligneTheory.ch ρ) →
-  ∀ φ, isobaricInfinitesimalCharacter {π} φ = Multiset.replicate 2 0
-def All2 : Prop := AllR fun k _ ρ => IsTotallyRealOrCM₂ k → IsAutomorphicRankTwo ρ
 structure BaseChangeInputs : Prop where
   I : In
   mtA : SolubleTowers.MtA
@@ -169,25 +136,4 @@ structure BaseChangeInputs : Prop where
   pole : PoleOrderAtOneComparison
   cheb : CharactersWithLocalConditions.Chebotarev
   mbx : ArchimedeanWhittakerTheory.MbX
-def FieldsReduction : Prop := BaseChangeInputs → Klein → FieldProperties
-def TRes : Prop := BaseChangeInputs → Res
-def UnramifiedCMTowerReduction : Prop := BaseChangeInputs → FieldProperties → UnramifiedCMTower
-def QuinticInductionFirstStatement : Prop := BaseChangeInputs → QuinticAuxiliaryCondition
-def DegreeTwoReduction : Prop := BaseChangeInputs → LowRankUnitarySumFacts → D2
-def TSm : Prop := BaseChangeInputs → LowRankUnitarySumFacts ∧ NormFromSatakeQuotients
-def QuinticInductionSecondStatement : Prop := BaseChangeInputs → NBt
-def QuinticInductionReduction : Prop := BaseChangeInputs → LowRankUnitarySumFacts → NBt → Cv.CuspidalTypeSupercuspidal → Cv.ArchimedeanEquationGL5GL2 → Cv.ConverseTheoremGL5 → QuinticAutomorphicInduction
-def FormsOfRankFourFiveReduction : Prop := BaseChangeInputs → LowRankUnitarySumFacts → QuinticAuxiliaryCondition → QuinticAutomorphicInduction → FormsOfRankFourFive
-def TRest : Prop := BaseChangeInputs → LowRankUnitarySumFacts → QuinticAuxiliaryCondition → FormsOfRankFourFive → Rest
-def RankThreeTheorem : Prop := BaseChangeInputs → LowRankUnitarySumFacts → NormFromSatakeQuotients → QuinticAuxiliaryCondition → D2 → FormsOfRankFourFive → BothRankThree
-def QuinticStepReduction : Prop := BaseChangeInputs → LowRankUnitarySumFacts → D2 → Rest → BothRankThree → S4
-def TSymL : Prop := BaseChangeInputs → LowRankUnitarySumFacts → FormsOfRankFourFive → SymL
-def TPi2 : Prop := BaseChangeInputs → LowRankUnitarySumFacts → NormFromSatakeQuotients → SymL → SelfDualDescentGL3 → AdjointSquareDecomposition
-def TwistedBaseChangeDoubleCharacterTheorem : Prop := BaseChangeInputs → LowRankUnitarySumFacts → NormFromSatakeQuotients → D2 → TwistedBaseChangeDoubleCharacter
-def TPinB : Prop := BaseChangeInputs → LowRankUnitarySumFacts → D2 → PinB
-def TGood : Prop := BaseChangeInputs → S4 → AdjointSquareDecomposition → TwistedBaseChangeDoubleCharacter → PinB → Good
-def DescentStepReduction : Prop := BaseChangeInputs → LowRankUnitarySumFacts → FieldProperties → Res → DescentStep₃
-def InfinitesimalCharacterZeroTheorem : Prop := BaseChangeInputs → LowRankUnitarySumFacts → InfinitesimalCharacterZero₂
-def TAll2 : Prop := BaseChangeInputs → FieldProperties → Res → UnramifiedCMTower → Good → DescentStep₃ → All2
-def TEnd : Prop := BaseChangeInputs → SolubleTowers.ContragredientTransport → SolubleTowers.ModelsInAlgClosure → SolubleTowers.NonNormal → InfinitesimalCharacterZero₂ → All2 → StrongArtinStatements.StrongArtinRankTwo
 end IcosahedralArtin.A

@@ -257,8 +257,6 @@ theorem T_add (hL : Lin x P S) (hT : ∀ v ∈ S, Ct x (fun s => e s * P s v.2) 
 theorem T_smul (hL : Lin x P S) (hT : ∀ v ∈ S, Ct x (fun s => e s * P s v.2) (T v)) (a : ℂ) {v : Fn n × Fn n} (hv : v ∈ S) :
     T (a • v) = fun s => a * T v s := eq_of_continuation_of_continuation (hT _ (S.smul_mem a hv)) (continuation_smul hL a hv (hT v hv))
 theorem T_zero (hL : Lin x P S) (hT : ∀ v ∈ S, Ct x (fun s => e s * P s v.2) (T v)) : T 0 = 0 := eq_of_continuation_of_continuation (hT _ S.zero_mem) (continuation_zero hL)
-theorem T_snd (hL : Lin x P S) (hT : ∀ v ∈ S, Ct x (fun s => e s * P s v.2) (T v)) {v : Fn n × Fn n} (hv : v ∈ S) (h : v.2 = 0) : T v = 0 :=
-  eq_of_continuation_of_continuation (hT _ hv) ⟨differentiable_const _, fun s hs => by simp [h, hL.zero hs]⟩
 theorem T_sum (hL : Lin x P S) (hT : ∀ v ∈ S, Ct x (fun s => e s * P s v.2) (T v)) {ι : Type} (t : Finset ι) (c : ι → ℂ) (v : ι → Fn n × Fn n)
     (hv : ∀ i, v i ∈ S) (s : ℂ) : T (∑ i ∈ t, c i • v i) s = ∑ i ∈ t, c i * T (v i) s := by
   induction t using Finset.induction_on with
@@ -438,8 +436,6 @@ theorem small_exponents_of_succ {α : ℝ} {μ : ℕ → ℂ} (h : Sm α μ (n +
 theorem polyGaussian_dc (hP : PGF) {Θ : (Fin n → ℂ) → ℂ} (h : PG1 Θ) : IsContinuousRapidlyDecreasing Θ := by
   obtain ⟨T, rfl⟩ := hP.1 _ Θ h
   exact isContinuousRapidlyDecreasing_schwartz T
-theorem sectionSpace_succ_eq_span (b l μ n) : S b l μ (n + 1) = Submodule.span ℂ {v | ∃ u ∈ S b l μ n, ∃ Φ, PG Φ ∧
-    v = (GodementSection (chC (l n) (μ n)) u.1 Φ, God b (chC (l n) (μ n)) u.2 Φ)} := rfl
 theorem rankinSelberg_equal_rank_smul (s a : ℂ) (W f : Fn n) (Θ : (Fin n → ℂ) → ℂ) : EqualRankRankinSelbergIntegral s W (a • f) Θ = a * EqualRankRankinSelbergIntegral s W f Θ := by
   simp only [EqualRankRankinSelbergIntegral, Pi.smul_apply, smul_eq_mul]
   rw [← integral_const_mul]; congr 1; funext h; ring

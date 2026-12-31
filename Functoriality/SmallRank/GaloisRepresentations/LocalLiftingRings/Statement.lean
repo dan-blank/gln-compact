@@ -1,6 +1,7 @@
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Defs
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.AuxiliaryPrimeChoice
-import Functoriality.SmallRank.Statements.TensorProductLifting.ReducedHypotheses
+import Functoriality.SmallRank.Statements.TensorProductLifting.Main
+import Functoriality.SmallRank.Statements.TensorProductLifting.AlgebraicModularForms
 section
 
 open scoped TensorProduct

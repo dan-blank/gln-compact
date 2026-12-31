@@ -29,7 +29,4 @@ theorem locConj (hF : FlathTheorem) (hI : T.Inv) (hC : T.Cusps) (hA : T.HeckeAbs
     simpa using congrFun (DFunLike.congr_fun z y) (e.symm x)
   · show j ((π.loc w).π _ y) (e a) = j y (e (a * _))
     rw [j2, map_mul, ej]; rfl
-theorem locAll (hF : FlathTheorem) (hL : Langlands) : T.LocalComponentsAdmissible ∧ T.LocInf ∧ T.ComplexConjLocalComponents ∧ T.LocConj :=
-  ⟨locF_of_flath hF inv cusps heckeAbs, locInf hF hL inv cusps heckeAbs, complexConjLocalComponents_of_flath hF hL inv heckeAbs conj,
-    locConj hF inv cusps heckeAbs⟩
 end AutomorphicRepresentationsGL

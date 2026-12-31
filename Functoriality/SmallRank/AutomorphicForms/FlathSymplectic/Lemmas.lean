@@ -386,18 +386,6 @@ theorem isSumOfIntertwinerImages_of_kFinite {f : Gen2 (MonoidHom.inl A B) (Monoi
   obtain ⟨N, e, -, s, -⟩ := good lg P ⊤ (fun _ _ _ => trivial) (x := u) trivial sm
   exact ⟨N, e, _, fun i => IsKFiniteVector₂.map (π := ur E) (π' := ur E1) hu (adjoint (e i).1).toLinearMap fun k hk =>
     ⟨(k, 1), a k hk, (adj_tw _ _ _ ((e i).2.1 k) _).symm⟩, s⟩
-theorem decA {G : Type} [Group G] [TopologicalSpace G] {jR : G →* H} {E : URep G} {f : Gen2 jR jf} (lg : HasCompactOpenSubgroupBasis C) {ip}
-    (P : FlathSmoothTensorDecomposition f π E ip) (W : π.E →ₗ[ℂ] ℂ) {x} (sm : x ∈ OpenFixedVectors π jf) {K}
-    (kf : ∀ j : JSp E π jR jf, E.IsKFiniteVector K (adjoint j.1 x)) (h0 : C) :
-    ∃ (N : ℕ) (j : Fin N → JSp E π jR jf) (u : Fin N → E.E), (∀ a, E.IsKFiniteVector K (u a)) ∧
-      ∀ g, W (π.ρ (jR g * jf h0) x) = ∑ a, W (π.ρ (jR g) ((j a).1 (u a))) := by
-  obtain ⟨N, e, on, s, -⟩ := good lg P ⊤ (fun _ _ _ => trivial) (x := x) trivial sm
-  refine ⟨N, fun a => UnitaryMultiplicityRepresentation f E _ h0 (e a), _, fun a => kf (e a), fun g => ?_⟩
-  conv_lhs => rw [← s]
-  simp only [map_sum, π.mul]; rfl
-theorem functional_translate_sum_smul {W : π.E →ₗ[ℂ] ℂ} {N} (d : Fin N → ℂ) (u : Fin N → π.E) (g) :
-    W (π.ρ g (∑ b, d b • u b)) = ∑ b, d b * W (π.ρ g (u b)) := by
-  simp only [map_sum, map_smul, smul_eq_mul]
 end LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 end
 end

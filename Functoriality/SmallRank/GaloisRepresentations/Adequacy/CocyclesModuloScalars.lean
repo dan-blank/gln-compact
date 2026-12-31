@@ -297,8 +297,6 @@ theorem kroneckerMat_mul_left_one (A A' : Mat m k) : kM2 (A * A') (1 : Mat c k) 
   rw [kroneckerMat_mul, mul_one]
 theorem kroneckerMat_mul_inv_left (g : GL (Fin m) k) : kM2 g.val (1 : Mat c k) * kM2 g⁻¹.val 1 = 1 := by
   rw [← kroneckerMat_mul_left_one, Units.mul_inv]; simp [kM2]
-theorem kroneckerMat_one : kM2 (1 : Mat m k) (1 : Mat c k) = 1 := by simp [kM2]
-
 def kroneckerBlock (i j : Fin c) (Y : Mat (m * c) k) : Mat m k :=
   of fun a b => Y (finProdFinEquiv (a, i)) (finProdFinEquiv (b, j))
 
@@ -457,12 +455,6 @@ open scoped Kronecker
 
 namespace TameTaylorWilesSystems.Ad
 variable {l : ℕ} [Fact l.Prime] {m c : ℕ}
-
-theorem kroneckerMat_one_add_smul_add (A B : Mat c (kl l)) (a : (kl l)) :
-    kM2 (1 : Mat m (kl l)) (A + a • 1) + kM2 1 B = kM2 1 (A + B) + a • 1 := by
-  refine kroneckerBlock_ext fun i j => ?_
-  rw [kroneckerBlock_add, kroneckerBlock_add, kroneckerBlock_smul, kroneckerBlock_kroneckerMat_one_left, kroneckerBlock_kroneckerMat_one_left, kroneckerBlock_kroneckerMat_one_left, kroneckerBlock_one]
-  by_cases e : i = j <;> simp [e, add_smul, one_apply] <;> abel
 
 theorem eq_add_smul_of_kroneckerMat_one_eq (hm : 0 < m) {A B : Mat c (kl l)} {s : (kl l)} (h : kM2 (1 : Mat m (kl l)) A = kM2 1 B + s • 1) :
     A = B + s • 1 := by

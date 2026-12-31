@@ -8,8 +8,6 @@ open AutomorphicComparison (Rp GLv)
 namespace DefiniteUnitaryGroup
 variable {x : Pt}
 
-theorem isRec (hP : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) (x : Pt) : AutomorphicRepresentationsGL.IsRec x (AutomorphicRepresentationsGL.rec' x) := (Classical.epsilon_spec hP.ht).1 x
-
 theorem character_apply_one₂ {n : ℕ} (ρ : x.W →* Mat n ℂ) : ch ρ 1 = n := by
   rw [ch, subgroupExtendByZero₃, dif_pos (one_mem _)]
   change (ρ 1).trace = _
@@ -55,64 +53,14 @@ theorem exists_mul_normCharacter_eq_weilCharacter (hW : T.Weil) (hD : T.Dec) (hR
       (congrArg _ (Multiset.map_map _ _ _))).symm)
   exact ⟨a.1, a.2, by simpa [ha] using e⟩
 
-theorem chi_ex (hW : T.Weil) (hD : T.Dec) (hR : T.Rec) {a : BoundedIrreducibleWeilCharacter x.k x.P} (ha : IsUnramifiedIrreducible a) (t : ℝ) :
-    ∃ χ : x.Kˣ →* ℂˣ, Continuous χ ∧ a.1 * nrm x.k x.P t = chQ x χ := by
-  obtain ⟨n, hn⟩ := hD.isCh x {(a, t)}
-  simp only [Multiset.map_singleton, Multiset.sum_singleton] at hn
-  obtain rfl : n = 1 := by
-    obtain ⟨ρ, -, h⟩ := hn
-    have := congrFun h 1
-    rw [character_apply_one₂, Pi.mul_apply, normCharacter_eq_one_of_mem_inertia hW _ (one_mem _), ha 1 (one_mem _), mul_one] at this
-    exact_mod_cast this.symm
-  exact (hR.ch1 x _).1 hn
-
 theorem weilCharacter_apply (χ : x.Kˣ →* ℂˣ) (w : x.W) : chQ x χ w = χ (weilReciprocityMap x w) := by
   rw [chQ, subgroupExtendByZero₃, dif_pos w.2]
 
 theorem v_of_norm {u : x.K} (h : ‖u‖ = 1) : Valued.v u = 1 :=
   le_antisymm (Valued.toNormedField.norm_le_one_iff.1 h.le) (Valued.toNormedField.one_le_norm_iff.1 h.ge)
 
-theorem exists_inertia_forall_unit_eq (hW : T.Weil) (hR : T.Rec) (u : x.Kˣ) (hu : ‖u.val‖ = 1) : ∃ g ∈ LocalInertiaGroup x.k x.P,
-    ∀ (χ : x.Kˣ →* ℂˣ) (a : BoundedIrreducibleWeilCharacter x.k x.P) (t : ℝ), a.1 * nrm x.k x.P t = chQ x χ → (χ u : ℂ) = a.1 g := by
-  obtain ⟨w, rfl⟩ := hR.surj x u
-  have := hR.val x w
-  rw [v_of_norm hu, eq_comm, WithZero.exp_eq_one] at this
-  have hI := (hW.ker x w w.2).1.1 this
-  exact ⟨w, hI, fun χ a t h => by rw [← weilCharacter_apply, ← h, Pi.mul_apply, normCharacter_eq_one_of_mem_inertia hW _ hI, mul_one]⟩
-
 noncomputable abbrev chR (ι : Type) [Fintype ι] [DecidableEq ι] (χ : x.Kˣ →* ℂˣ) : Rp (GLv ι x.v) :=
   AutomorphicRepresentationsGL.twC (AutomorphicRepresentationsGL.triv _) (χ.comp GeneralLinearGroup.det)
-
-theorem detCharacterRep_good (ι : Type) [Fintype ι] [DecidableEq ι] {χ : x.Kˣ →* ℂˣ} (hc : Continuous χ) :
-    (chR ι χ).Good := by
-  refine ⟨fun ξ => ?_, (inferInstance : Nontrivial ℂ), fun W _ =>
-    (isSimpleModule_iff_finrank_eq_one.2 (Module.finrank_self ℂ)).eq_bot_or_eq_top W⟩
-  let S : Subgroup (GLv ι x.v) :=
-    { carrier := {h | (chR ι χ).π h ξ = ξ}
-      one_mem' := by simp
-      mul_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_ofPred_eq] at *
-        rw [map_mul, Module.End.mul_apply, hb, ha]
-      inv_mem' := fun {a} ha => by
-        simp only [Set.mem_ofPred_eq] at *
-        conv_lhs => rw [← ha, ← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]
-        rfl }
-  refine S.isOpen_of_mem_nhds (g := 1) ((AutomorphicRepresentationsGL.Loc.char_open (χ.comp GeneralLinearGroup.det)
-    (hc.comp SymplecticTransfer.continuous_generalLinearGroup_det)).mono fun g hg => ?_)
-  change ((χ.comp GeneralLinearGroup.det) g : ℂ) • ξ = ξ
-  rw [hg, one_smul]
-
-theorem rec_detCharacterRep (hP : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) (ι : Type) [Fintype ι] [DecidableEq ι] (e : Fin 1 ≃ ι) {χ : x.Kˣ →* ℂˣ}
-    (hc : Continuous χ) : AutomorphicRepresentationsGL.rec' x ι (chR ι χ) = parameterOfQuasicharacter x χ := by
-  rw [← (isRec hP x).gl1 χ hc]
-  refine (isRec hP x).iso _ _ e _ _ (detCharacterRep_good ι hc) ⟨LinearEquiv.refl _ _, fun g y => ?_⟩
-  change (χ _ : ℂ) • y = (χ _ : ℂ) • y
-  congr 3
-  exact Units.ext (det_reindex_self e g.val)
-
-theorem rec_iso (hP : AutomorphicRepresentationsGL.LocalGLRepresentationTheorems) {ι : Type} [Fintype ι] [DecidableEq ι] {ρ ρ' : Rp (GLv ι x.v)}
-    (h : ρ.Good) (e : AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ') : AutomorphicRepresentationsGL.rec' x ι ρ = AutomorphicRepresentationsGL.rec' x ι ρ' :=
-  (isRec hP x).iso _ _ (Equiv.refl _) _ _ h e
 
 variable {n : ℕ}
 abbrev BorelBlockIndex (n : ℕ) : Type := Fin (AutomorphicRepresentationsGL.borel n).r

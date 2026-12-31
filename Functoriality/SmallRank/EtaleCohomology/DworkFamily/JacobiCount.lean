@@ -21,11 +21,6 @@ def FermatCohomologyData.L {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {m M : �
   smul_mem' := fun c x hx ξ => by rw [map_smul, hx, smul_comm]
 
 namespace T
-def JacobiCharacterEigenvalues : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l)
-  (pk : ∀ (m M : ℕ) [NeZero m], ¬ l ∣ m → 1 ≤ M → FermatCohomologyData l j m M), ∃ J : DworkFamily.Jac l j,
-  ∀ (m M : ℕ) [NeZero m] (hl : ¬ l ∣ m) (hM : 1 ≤ M) (a : Fin (M + 1) → ZMod m), (∀ i, a i ≠ 0) → ∑ i, a i = 0 →
-    ∀ g ∈ Gal (cyc m), ∀ v ∈ (pk m M hl hM).L a, LinearMap.baseChange (Ql l) ((pk m M hl hM).gal g) v =
-      ((J.th m (M + 1) a g : Ol l) : Ql l) • v
 def WeightedAffineCountEqJacobiCount : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (m M : ℕ) [NeZero m] (a : Fin (M + 1) → ZMod m)
   (P : Ideal Zb) (Q : ℕ) (η : (Fin (M + 1) → rootsOfUnity m Qb) → Fin (M + 1) → Zb), P.IsMaximal → (m : Zb) ∉ P →
   1 < Q → (∀ ξ i, ((η ξ i : Zb) : Qb) * ((ξ i : Qbˣ) : Qb) = 1) →
@@ -348,8 +343,6 @@ def Tq (i : ℕ) : (W.H D.BaseChangeToQbar₂ i) ≃ₗ[ℚ_[l]] (W.H t.Y i) :=
   LinearEquiv.ofLinear (W.pull t.τ i) (W.pull (inv t.τ) i)
     (by rw [← hW.pull_comp, IsIso.hom_inv_id, hW.pull_id])
     (by rw [← hW.pull_comp, IsIso.inv_hom_id, hW.pull_id])
-
-theorem pullbackOperator_apply (i : ℕ) (x) : t.Tq W hW i x = W.pull t.τ i x := rfl
 
 theorem gal_Tq_eq_Tq_galoisCohomologyAction (i : ℕ) (g : G) (hg : (g : Qb →+* Qb).comp toQ = toQ) (x) :
     W.gal t.fA toQ i g (t.Tq W hW i x) = t.Tq W hW i (D.galoisCohomologyAction W hW i g x) := by

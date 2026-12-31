@@ -422,9 +422,6 @@ lemma eventually_apply_pow_ne_zero_of_uniformLimit {f : Ol l → ℂ_[l]} (hf : 
   rw [coeff_sub, sub_add_cancel] at this
   exact absurd hN (not_lt.2 this)
 
-theorem _root_.LocalLiftingRing.analyticIdentityTheorem_holds : T.AnalyticIdentityTheorem := fun l _ =>
-  ⟨AnalyticFunctionAlgebra l, fun _ => Iff.rfl, fun _ h => IsUniformLimitOfPolynomials₂.lim h, fun _ hf => eventually_apply_pow_ne_zero_of_uniformLimit hf⟩
-
 end LocalLiftingRing.B
 end
 section

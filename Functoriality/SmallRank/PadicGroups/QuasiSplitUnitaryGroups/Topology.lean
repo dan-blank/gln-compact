@@ -10,7 +10,6 @@ open SymplecticTransfer
 section gen
 variable {A : Type} [CommRing A] [StarRing A] [TopologicalSpace A] [IsTopologicalRing A] [ContinuousStar A]
   {ι : Type} [Fintype ι] [DecidableEq ι] {n : ℕ} {S : Matrix ι ι A}
-theorem mem_unitaryGroupOfForm_iff {g : GL ι A} : g ∈ UG S ↔ g.val * S * g.valᴴ = S := Iff.rfl
 theorem mat_cont : Continuous (mat : UG S → Matrix ι ι A) := Units.continuous_val.comp continuous_subtype_val
 theorem mat_entry_cont (i j) : Continuous fun g : UG S => mat g i j := mat_cont.matrix_elem i j
 theorem continuous_unitaryGroupOfForm_of_matrix (hS : S * S = 1) {X : Type*} [TopologicalSpace X] {f : X → UG S}
@@ -47,7 +46,6 @@ theorem conjPlace_conjPlace₆ (w : Pl E) : cP (cP w) = w := AutomorphyLiftingSt
 @[simp] theorem conjPlaceOver_conjPlaceOver (w : Ov v) : cO (cO w) = w := Subtype.ext (conjPlace_conjPlace₆ w.1)
 @[simp] theorem coe_conjPlaceOver (w : Ov v) : (cO w).1 = cP w.1 := rfl
 def cOE (v : V E) : Ov v ≃ Ov v := ⟨cO, cO, conjPlaceOver_conjPlaceOver, conjPlaceOver_conjPlaceOver⟩
-theorem conjPlaceOver_injective : Function.Injective (cO : Ov v → Ov v) := (cOE v).injective
 theorem placeOver_eq_or_eq_conj (w u : Ov v) : u = w ∨ u = cO w := by
   classical
   obtain ⟨t, ht⟩ := v.2
@@ -64,7 +62,6 @@ theorem not_split_iff (w : Ov v) : ¬ Split v ↔ cP w.1 = w.1 := by rw [split_i
 theorem conjPlaceOver_of_not_split (h : ¬ Split v) (w : Ov v) : cO w = w := Subtype.ext ((not_split_iff w).1 h)
 theorem placeOver_eq_of_not_split (h : ¬ Split v) (w u : Ov v) : u = w :=
   (placeOver_eq_or_eq_conj w u).elim id fun e => e.trans (conjPlaceOver_of_not_split h w)
-@[reducible] def uniquePlaceOverOfNotSplit (h : ¬ Split v) : Unique (Ov v) := ⟨⟨chosenPlaceAbove₂ v⟩, placeOver_eq_of_not_split h _⟩
 open Classical in
 theorem univ_placesOver_eq_pair (w : Ov v) : (Finset.univ : Finset (Ov v)) = {w, cO w} := by
   ext u; simpa using placeOver_eq_or_eq_conj w u
@@ -76,8 +73,6 @@ theorem prod_placesOver_of_not_split {M : Type*} [CommMonoid M] (h : ¬ Split v)
 theorem sum_placesOver_of_split {M : Type*} [AddCommMonoid M] (h : Split v) (w : Ov v) (f : Ov v → M) :
     ∑ u, f u = f w + f (cO w) := by
   classical rw [univ_placesOver_eq_pair w, Finset.sum_pair ((split_iff' w).1 h).symm]
-theorem sum_placesOver_of_not_split {M : Type*} [AddCommMonoid M] (h : ¬ Split v) (w : Ov v) (f : Ov v → M) : ∑ u, f u = f w :=
-  Finset.sum_eq_single w (fun u _ e => absurd (placeOver_eq_of_not_split h w u) e) (by simp)
 theorem prod_comp_conjPlaceOver₂ {M : Type*} [CommMonoid M] (f : Ov v → M) : ∏ u, f (cO u) = ∏ u, f u := (cOE v).prod_comp f
 theorem sum_comp_conjPlaceOver {M : Type*} [AddCommMonoid M] (f : Ov v → M) : ∑ u, f (cO u) = ∑ u, f u := (cOE v).sum_comp f
 theorem orb_val (w : Ov v) : orb w.1 = v := Subtype.ext (by

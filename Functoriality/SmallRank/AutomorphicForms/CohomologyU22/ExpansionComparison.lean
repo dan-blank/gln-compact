@@ -426,11 +426,6 @@ theorem loc_map {Y : Submodule ℂ (subrepOfInvariant₂ M V hV).Y} {w : Pl E} {
     fun x hx y => ?_⟩
   show (j _ : M.Y) = _
   rw [jp x hx y]; rfl
-theorem loc_comap {N : Submodule ℂ M.Y} (le : N ≤ V) {w : Pl E} {ρ : Rp (GLv (Fin n) w)} (h : UnitaryTraceFormula.IsSplitLocalComponent q M N w ρ) :
-    UnitaryTraceFormula.IsSplitLocalComponent q (subrepOfInvariant₂ M V hV) (N.comap V.subtype) w ρ := by
-  obtain ⟨g, j, j0, jy, jp⟩ := h
-  refine ⟨g, j.codRestrict V fun y => le (jy y), fun e => j0 (LinearMap.ext fun y => congrArg Subtype.val (LinearMap.congr_fun e y)),
-    fun y => jy y, fun x hx y => Subtype.ext (jp x hx y)⟩
 theorem sph_map {Y : Submodule ℂ (subrepOfInvariant₂ M V hV).Y} (h : UnitaryTraceFormula.IsSphericalAtInertPlaces q (subrepOfInvariant₂ M V hV) Y) : UnitaryTraceFormula.IsSphericalAtInertPlaces q M (Y.map V.subtype) := by
   obtain ⟨y, hy, y0, hf⟩ := h
   exact ⟨y.1, ⟨y, hy, rfl⟩, fun e => y0 (Subtype.ext e), fun g hg => congrArg Subtype.val (hf g hg)⟩

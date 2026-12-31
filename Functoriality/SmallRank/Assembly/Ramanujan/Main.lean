@@ -17,16 +17,12 @@ theorem satoTate_and_lifts_gl2_gl3 : (RamAlg ∧ RamSq ∧ Bound ∧ Quarter ∧
   ⟨⟨ramAlg, ramSq, bound, quarter, oneFin, ramanujanRankLeSix₂, ramanujanEssentiallySelfDualGL7₂, cuspBC⟩, ⟨ramanujanTemperedOfSquareIntegrableCoefficient_holds, temperedOfTemperedAtOnePlace_holds, boundU', ramAlgSol⟩,
     ⟨primeIdealThm, trichotomy, satoTate2, levelStep, sym3GL3, dichotomy3⟩, ⟨symExact, liftExact, exclusiveThm⟩,
     sym2GL3, frobSchur⟩
-theorem cuspFormTheorems_first_part : CuspFormTheorems.T1 ∧ CuspFormTheorems.T2 ∧ CuspFormTheorems.T3 ∧ CuspFormTheorems.T5 ∧ CuspFormTheorems.T6 ∧ CuspFormTheorems.T7 ∧ CuspFormTheorems.T8 ∧ CuspFormTheorems.T9 :=
-  ⟨restated_ramanujan_algebraic ramAlg, cuspFormTheorem_of_ramanujanL2 ramanujanTemperedOfSquareIntegrableCoefficient_holds, cuspFormTheorem_of_bound bound, restated_ramanujan_le_six_and_essSelfDual_seven ramanujanRankLeSix₂ ramanujanEssentiallySelfDualGL7₂, cuspForm_theorem_six_holds, restated_primeIdeal primeIdealThm, cuspFormTheorem_of_satoTate_of_symExact satoTate2 symExact,
-    cuspForm_theorem_nine_of_symmetric_powers sym2GL3 sym3GL3 liftExact⟩
 end CyclicBaseChange
 end
 section
 namespace CyclicBaseChange
 theorem orthogonalSymplecticDichotomy_holds : OrthogonalSymplecticDichotomy := orthogonalSymplecticDichotomy_of_exteriorSquare extSq
 theorem asaiPole_and_exteriorSquare_and_dichotomy : AsaiPole ∧ ExtSq ∧ ExtSqSharp ∧ OrthogonalSymplecticDichotomy := ⟨asaiPole, extSq, extSqSharp, orthogonalSymplecticDichotomy_holds⟩
-theorem cuspFormTheorems_second_part : CuspFormTheorems.FormCharacterTheorem ∧ T11' ∧ CuspFormTheorems.QuadraticExtensionOfCMTheorem := ⟨restated_exterior_square extSq, cuspFormTheorem_of_sign_of_tempered orthogonalSymplecticDichotomy_holds tempered_of_temperedAE₃, restated_asai_pole asaiPole⟩
 end CyclicBaseChange
 end
 section
@@ -56,16 +52,12 @@ theorem oneAny_of (o : OneInf) : OneAny := fun F _ _ hF f hE ht => by
   refine tempered_of_temperedAE₃ F hF f (hE.mono fun v ⟨a, h⟩ => ⟨a, h, (o F hF f' t).2.2.2.1 v a ?_⟩)
   obtain ⟨p, e⟩ := s v a h
   rw [← e]; exact s' v p
-theorem cusp_form_theorems_all_eleventh_totally_real_or_cm : CuspFormTheorems.T1 ∧ CuspFormTheorems.T2 ∧ CuspFormTheorems.T3 ∧ CuspFormTheorems.T4 ∧ CuspFormTheorems.T5 ∧ CuspFormTheorems.T6 ∧ CuspFormTheorems.T7 ∧ CuspFormTheorems.T8 ∧ CuspFormTheorems.T9 ∧ CuspFormTheorems.FormCharacterTheorem ∧ T11' ∧ CuspFormTheorems.QuadraticExtensionOfCMTheorem :=
-  ⟨cuspFormTheorems_first_part.1, cuspFormTheorems_first_part.2.1, cuspFormTheorems_first_part.2.2.1, cuspFormTheorem_four, cuspFormTheorems_first_part.2.2.2.1, cuspFormTheorems_first_part.2.2.2.2.1, cuspFormTheorems_first_part.2.2.2.2.2.1, cuspFormTheorems_first_part.2.2.2.2.2.2.1,
-    cuspFormTheorems_first_part.2.2.2.2.2.2.2, cuspFormTheorems_second_part⟩
 end CyclicBaseChange
 end
 section
 namespace CyclicBaseChange
 theorem oneAny : OneAny := oneAny_of oneInfAll
 theorem one_place_and_no_siegel_zero : OneInf ∧ OneAny ∧ NoSiegel ∧ NoSiegelZeroRankLeSix := ⟨oneInfAll, oneAny, noSiegelThm, noSiegel6Thm⟩
-theorem noSiegel_and_oneToAll : CuspFormRestatements.NoSiegel ∧ CuspFormRestatements.OneToAll := ⟨restated_noSiegel noSiegelThm, oneToAll_of_oneAny oneAny⟩
 end CyclicBaseChange
 end
 section

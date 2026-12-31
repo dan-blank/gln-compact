@@ -1,6 +1,0 @@
-import Functoriality.SmallRank.Assembly.Ramanujan.Main
-import Functoriality.SmallRank.TraceFormula.GL2BaseChangeGeometric.DifferentiationUnderIntegral
-import Functoriality.SmallRank.AutomorphicForms.GL2BaseChange.TotallyRealBase
-namespace CyclicBaseChange
-theorem baseChange_gl2_finite_cuspidal_totallyReal : BaseChangeGL2FiniteExtension ∧ BaseChangeGL2CuspidalOfSymmetricPowers ∧ BaseChangeGLTwoTotallyReal := ⟨baseChange2, baseChange2C, baseChangeTotallyReal_of_baseChange2 baseChange2⟩
-end CyclicBaseChange

@@ -40,15 +40,11 @@ lemma harmonicMonomial_polar (m : ℤ) {z : ℂ} (hz : z ≠ 0) : HarmonicMonomi
     simp only [neg_neg, Int.toNat_natCast, zpow_neg, zpow_natCast, Int.natAbs_neg, Int.natAbs_natCast, div_pow, c, mul_pow, inv_pow]
     field_simp
     ring
-lemma angularChar_mul (m : ℤ) (a b : ℂ) : cu m (a * b) = cu m a * cu m b := by
-  simp only [cu, norm_mul, ofReal_mul]
-  rw [mul_div_mul_comm, mul_zpow]
 lemma angularChar_neg (m : ℤ) (z : ℂ) : cu (-m) z = (cu m z)⁻¹ := by simp [cu]
 lemma norm_angularChar (m : ℤ) {z : ℂ} (hz : z ≠ 0) : ‖cu m z‖ = 1 := by
   have : ‖z / ‖z‖‖ = 1 := by simp [hz]
   rw [cu, norm_zpow, this, one_zpow]
 def gW (m : ℤ) (u : ℝ) (z : ℂ) : ℂ := HarmonicMonomial m ((Real.exp u : ℝ) * z) * gC u z
-lemma harmonicGaussian_zero (u : ℝ) (z : ℂ) : gW 0 u z = gC u z := by simp [gW, harmonicMonomial_zero₂]
 lemma pow_exp_le (n : ℕ) (y : ℝ) (hy : 0 ≤ y) : y ^ n ≤ n.factorial * Real.exp 1 * Real.exp (y ^ 2) := by
   have h := Real.pow_div_factorial_le_exp y hy n
   have f : (0 : ℝ) < n.factorial := by positivity
@@ -291,9 +287,7 @@ def ArchimedeanSignWeight.eps (p : ArchimedeanSignWeight K) : ℂ := I ^ p.1.car
 def ArchimedeanSignWeight.z (p : ArchimedeanSignWeight K) : ℂ := if p.1 = ∅ ∧ p.2 = 0 then 1 else 0
 def ArchimedeanSignWeight.C (p : ArchimedeanSignWeight K) : ℝ := ∏ w, ((p.2 w).natAbs.factorial * Real.exp 1)
 lemma ArchimedeanSignWeight.C_pos (p : ArchimedeanSignWeight K) : 0 < p.C := Finset.prod_pos fun w _ => by positivity
-lemma ArchimedeanSignWeight.eps_inv (p : ArchimedeanSignWeight K) : p.inv.eps = p.eps := by simp [ArchimedeanSignWeight.eps, ArchimedeanSignWeight.inv]
 lemma ArchimedeanSignWeight.eps_ne (p : ArchimedeanSignWeight K) : p.eps ≠ 0 := by simp [ArchimedeanSignWeight.eps, Finset.prod_eq_zero_iff]
-lemma ArchimedeanSignWeight.inv_inv (p : ArchimedeanSignWeight K) : p.inv.inv = p := by simp [ArchimedeanSignWeight.inv]
 def GG (p : ArchimedeanSignWeight K) (u : InfinitePlace K → ℝ) (x : mixedSpace K) : ℂ :=
   (∏ w : RealInfinitePlace₂ K, gR (w ∈ p.1) (u w) (x.1 w)) * ∏ w : ComplexPlace₃ K, gW (p.2 w) (u w) (x.2 w)
 def sgn (p : ArchimedeanSignWeight K) (x : K) : ℂ := ClassFieldsTheory.sgn p.1 x * ∏ w : ComplexPlace₃ K, cu (p.2 w) (w.1.embedding x)

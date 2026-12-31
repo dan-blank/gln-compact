@@ -829,8 +829,6 @@ theorem num (f : FockSpace ι V) (S) : ∑ a, pc a (pa a f) S = (S.card : ℂ) �
   rw [← Finset.sum_filter, Finset.sum_const, Finset.filter_mem_eq_inter, Finset.univ_inter, ← Nat.cast_smul_eq_nsmul ℂ]
 def degreeZeroInclusion (ι V : Type) [Fintype ι] [LinearOrder ι] [AddCommGroup V] [Module ℂ V] : V →ₗ[ℂ] FockSpace ι V :=
   LinearMap.single ℂ (fun _ : Finset ι => V) ∅
-theorem degreeZeroInclusion_mem_degree_zero (v : V) : degreeZeroInclusion ι V v ∈ Deg ι V 0 := fun S hS => by
-  simp [degreeZeroInclusion, Pi.single_apply, Finset.card_eq_zero.not.1 hS]
 theorem pa_vac_eq_zero (a : ι) (v : V) : pa a (degreeZeroInclusion ι V v) = 0 := by
   funext T
   show ∑ S, (eps ℂ a)ᵀ T S • degreeZeroInclusion ι V v S = 0

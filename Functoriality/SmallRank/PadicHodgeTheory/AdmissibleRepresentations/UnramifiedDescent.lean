@@ -253,7 +253,6 @@ instance actJ : MulAction (Γ p) (SpecialFibreComponents E) where
     (congrArg (fun x : Ainf p => x.coeff 0) ((σA g).commutes a))⟩
   one_smul _ := AlgHom.ext fun _ => σF_one _
   mul_smul g h _ := AlgHom.ext fun _ => σF_mul g h _
-theorem smul_J (g : Γ p) (ψ : SpecialFibreComponents E) (a) : (g • ψ) a = σF g (ψ a) := rfl
 theorem red_σ (g : Γ p) (ψ : SpecialFibreComponents E) (r) : red (g • ψ) (coeffTensorMap _ (σA g) r) = σF g (red ψ r) := by
   induction r using TensorProduct.induction_on with
   | zero => simp

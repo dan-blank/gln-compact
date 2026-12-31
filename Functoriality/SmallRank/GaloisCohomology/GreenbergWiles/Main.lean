@@ -17,8 +17,6 @@ variable {Γ H X R M : Type} [Group Γ] [Group H] [Fintype Γ] [AddCommGroup X] 
 variable (p r c T) in
 def ιB : SpG p r →ₗ[IntegralGroupRing₂ Γ] BB p r c T := (FramingRelationSubmodule p r c T).mkQ ∘ₗ LinearMap.inl _ _ _
 theorem presentationInclusion_globalCocycle (g : H) : ιB p r c T (dG p r g) = bd p r c T g := rfl
-theorem presentationInclusion_inclusion (a : X) : ιB p r c T (inJ p _ _ a) = bX p r c T a := rfl
-
 theorem mk_eq (s : SpG p r) (v : T ⊕ R → IntegralGroupRing₂ Γ) :
     (FramingRelationSubmodule p r c T).mkQ (s, v) = ιB p r c T s + ∑ t, v t • bb p r c T t := by
   rw [show (s, v) = (s, 0) + (0, v) by simp, map_add]
@@ -43,9 +41,6 @@ def presentationAugmentation : BB p r c T →ₗ[IntegralGroupRing₂ Γ] Integr
     (fun n h => by simp [h]) (fun j => by simp)
 theorem presentationAugmentation_moduleGen (a : X) : presentationAugmentation p r c T (bX p r c T a) = 0 := BB.lift_apply_moduleInclusion _ _ _ _ _ _ a
 theorem presentationAugmentation_cocycleGen (g : H) : presentationAugmentation p r c T (bd p r c T g) = o (p g) - 1 := BB.lift_bd _ _ _ _ _ _ g
-theorem presentationAugmentation_basis_inr (j : R) : presentationAugmentation p r c T (bb p r c T (Sum.inr j)) = 1 := BB.lift_apply_framingGenerator _ _ _ _ _ _ _
-theorem presentationAugmentation_basis_inl (i : T) : presentationAugmentation p r c T (bb p r c T (Sum.inl i)) = 0 := BB.lift_apply_framingGenerator _ _ _ _ _ _ _
-
 variable (p r c T) in
 def qT (i : T) : BB p r c T →ₗ[IntegralGroupRing₂ Γ] IntegralGroupRing₂ Γ :=
   BB.lift 0 0 (fun s => if s = Sum.inl i then 1 else 0) (fun g h => by simp) (fun n h => by simp)

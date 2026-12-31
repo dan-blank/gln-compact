@@ -318,13 +318,6 @@ theorem jX_update_eq_mul_jF (S : Finset (Pl K)) (x : LocalGLProductOver S n) (v 
     · rw [Function.update_of_ne (fun h' => e (congrArg Subtype.val h')),
         Function.update_of_ne (fun h' => e (congrArg Subtype.val h'))]
     · rfl
-theorem jX_mul_jF_comm_of_not_mem (S : Finset (Pl K)) (x : LocalGLProductOver S n) {w : Pl K} (hw : w ∉ S) (t : GL (Fin n) (Fv K w)) :
-    jX S x * finitePlaceEmbeddingGL w t = finitePlaceEmbeddingGL w t * jX S x := by
-  refine adelicGL_ext₃ (by simp [jX_fst_eq_one, finiteEmbedding_fst]) fun u => ?_
-  rw [map_mul, map_mul, cA_jX_eq_dite]
-  by_cases e : u = w
-  · subst e; rw [dif_neg hw]; simp
-  · rw [cA_jF_eq_one_of_ne e]; simp
 end UnitaryWhittaker.AdelicProductDensity
 end
 end

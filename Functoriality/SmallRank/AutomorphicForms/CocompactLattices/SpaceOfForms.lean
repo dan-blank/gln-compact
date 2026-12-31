@@ -42,7 +42,6 @@ def rtR : Representation ℂ G (EquivariantSmoothForms j ρ) where
   map_one' := LinearMap.ext fun F => Subtype.ext (funext fun g => by simp [rtL])
   map_mul' := fun x y => LinearMap.ext fun F => Subtype.ext (funext fun g => by simp [rtL, mul_assoc])
 abbrev FmR : AutomorphicComparison.Rp G := ⟨EquivariantSmoothForms j ρ, rtR j ρ⟩
-theorem formsRep_apply (x : G) (F : EquivariantSmoothForms j ρ) (g : G) : ((FmR j ρ).π x F : EquivariantSmoothForms j ρ).1 g = F.1 (g * x) := rfl
 def lvl (U : Subgroup G) : Submodule ℂ (EquivariantSmoothForms j ρ) where
   carrier := {F | ∀ u ∈ U, ∀ g, F.1 (g * u) = F.1 g}
   zero_mem' := fun _ _ _ => rfl
@@ -60,9 +59,6 @@ theorem fin_lvl {U : Subgroup G} {X} (h : Cl j U X) : FiniteDimensional ℂ (lvl
   have : F.1.1 a = 0 := congrFun e0 ⟨a, ha⟩
   show F.1.1 _ = 0
   rw [F.2 u hu, F.1.2.1, this, Matrix.mulVec_zero]
-theorem isLocallyConstant_equivariantSmoothForms (F : EquivariantSmoothForms j ρ) : IsLocallyConstant F.1 :=
-  let ⟨U, hU, i⟩ := F.2.2
-  Ct.lc_of hU i
 theorem formsRep_smooth : SymplecticTransfer.Smooth (FmR j ρ).π := fun ξ => by
   obtain ⟨U, hU, i⟩ := ξ.2.2
   let S : Subgroup G :=
@@ -170,7 +166,6 @@ variable {G Γ κ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [Si
 variable {j : Γ →* G} {ρ : Γ →* Matrix κ κ ℂ}
 def rL (ρ : Γ →* Matrix κ κ ℂ) : Γ →* Module.End ℂ (κ → ℂ) :=
   (Matrix.toLinAlgEquiv' (R := ℂ) (n := κ)).toMulEquiv.toMonoidHom.comp ρ
-theorem matrixRepLinear_apply (γ : Γ) (x : κ → ℂ) : rL ρ γ x = ρ γ *ᵥ x := rfl
 theorem trace_matrixRepLinear (γ : Γ) : LinearMap.trace ℂ (κ → ℂ) (rL ρ γ) = (ρ γ).trace := Matrix.trace_toLin'_eq _
 def eV {U : Subgroup G} (hU : IsOpen (U : Set G)) : FormsOfLevel₄ j U (rL ρ) ≃ₗ[ℂ] lvl j ρ U where
   toFun F := ⟨⟨F.1, fun γ g => F.2.1 γ g, U, hU, F.2.2⟩, F.2.2⟩
@@ -1162,7 +1157,6 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E]
   {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅] [StarModule E 𝔅] [FiniteDimensional E 𝔅] {N : ℕ}
   (A : Arc (E := E) 𝔅 N)
 instance locallyCompactGroup_finAdelicUnitary : SimpleTraceFormula.LG (FiniteAdelicUnitaryGroup₃ E 𝔅) := Sf.locallyCompactGroup_finiteAdelicUnitaryGroup
-theorem rationalUnitary_val (γ : UnitarySubgroupOfUnits 𝔅) : ((rationalUnitaryInclusion (E := E) γ : FiniteAdelicUnitaryGroup₃ E 𝔅).1.1 : FiniteAdelicAlgebra E 𝔅) = (1 : AutomorphicRepresentationsGL.FiniteAdeles₄ E) ⊗ₜ[E] γ.1.val := rfl
 theorem rationalUnitary_inv_val (γ : UnitarySubgroupOfUnits 𝔅) : (((rationalUnitaryInclusion (E := E) γ)⁻¹ : FiniteAdelicUnitaryGroup₃ E 𝔅).1.1 : FiniteAdelicAlgebra E 𝔅) = (1 : AutomorphicRepresentationsGL.FiniteAdeles₄ E) ⊗ₜ[E] (γ⁻¹).1.val := by
   rw [← map_inv]; rfl
 theorem cpt_of {QQ : Set (FiniteAdelicAlgebra E 𝔅)} (h : IsCompact QQ) :

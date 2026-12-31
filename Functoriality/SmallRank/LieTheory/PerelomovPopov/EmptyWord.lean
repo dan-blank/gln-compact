@@ -215,8 +215,6 @@ theorem gelfandScalar_eq_of_acts_by_scalar (h : DefiniteUnitaryGroup.IsHighestWe
   refine (congrArg (fun M : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ => M.trace / (Fintype.card (Fin d × Fin d) : ℂ)) (hc 1)).trans ?_
   simp only [trace_smul, trace_one, smul_eq_mul]
   exact mul_div_cancel_right₀ _ c0
-theorem cW_zero_eq_one (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (b : Bool) : cW (generalLinearCoefficientSystem h) b false 0 = 1 :=
-  gelfandScalar_eq_of_acts_by_scalar h b 0 1 fun M => by simp [gelfandInvariant₂]
 theorem tr_alg {ι B C : Type} [Fintype ι] [DecidableEq ι] [Ring B] [Algebra ℂ B] [Ring C] [Algebra ℂ C]
     (κ : B →ₐ[ℂ] C) (A : Matrix ι ι B) (m : ℕ) : ((A.map κ) ^ m).trace = κ ((A ^ m).trace) := by
   rw [show A.map κ = A.map (κ : B →+* C) from rfl, tr_map]
@@ -263,11 +261,6 @@ theorem cWGenR : CWGenR := fun N d ξ a hw => by
   · exact (if_neg n.succ_ne_zero).trans (cW_holomorphic_succ hw n)
   · exact (if_pos rfl).trans (by rw [generatingFunction_zero_eq_card g2]; simp)
   · exact (if_neg n.succ_ne_zero).trans (cW_antiholomorphic_succ hw n)
-open PerelomovPopovSequence in
-theorem not_cWGen : ¬ S.DualWeightGelfandInvariants := fun H => by
-  have g := generatingFunction_zero_eq_card (H 2 1 1 0 (UnitarySimilitudeShimura.HeckePolynomialTransfer.isHighestWeight_zero 2)).1
-  rw [cW_zero_eq_one] at g
-  simp at g
 end TwistedTraceFormula.S
 end
 end

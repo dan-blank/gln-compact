@@ -12,8 +12,6 @@ instance kerEv_isPrime (t : T) :
     (RingHom.ker (ContinuousMap.evalAlgHom ℂ ℂ t : C(T, ℂ) →ₐ[ℂ] ℂ).toRingHom).IsPrime := RingHom.ker_isPrime _
 abbrev Germ (t : T) := Localization.AtPrime (evalKernel t)
 
-theorem mem_evalKernel_iff (t : T) (f : C(T, ℂ)) : f ∈ evalKernel t ↔ f t = 0 := Iff.rfl
-
 section
 variable [CHaus T] (t : T) (S : Type) [CommRing S] [Algebra C(T, ℂ) S] [IsLocalization.AtPrime S (evalKernel t)]
 include t
@@ -115,9 +113,6 @@ def nzS {A : Type} [CommRing A] (α : A →+* C(T, ℂ)) (B : Set T) : Submonoid
   mul_mem' {a b} ha hb t ht := by
     rw [map_mul, ContinuousMap.mul_apply]; exact mul_ne_zero (ha t ht) (hb t ht)
   one_mem' t _ := by simp
-
-theorem mem_nonvanishing_iff {A : Type} [CommRing A] (α : A →+* C(T, ℂ)) (B : Set T) (a : A) :
-    a ∈ nzS α B ↔ ∀ t ∈ B, α a t ≠ 0 := Iff.rfl
 
 theorem exists_inv_near [CHaus T] (B : Set T) (hB : IsClosed B) (s g : C(T, ℂ)) (hs : ∀ t ∈ B, s t ≠ 0) :
     ∃ h u : C(T, ℂ), (∀ t ∈ B, u t ≠ 0) ∧ u * (h * s - g) = 0 := by

@@ -51,7 +51,6 @@ theorem qp : 0 < qv v := residueCard_pos₃ v
 theorem mat_reflectionConjRootElem {u : Fv F v} (hu : u ≠ 0) (x b : Fv F v) (h) :
     mat (mA a u hu * rankOneRootElement a x b h * (mA a u hu)⁻¹) = Φ (f3 a) (RankOneLowerMatrix u x b) := by
   rw [monomialElement_inv, mat_mul, mat_mul, ← reflection_mul_rankOneUnipotent_mul_eq_lower hu, Φ_mul (f3_inj a), Φ_mul (f3_inj a)]; rfl
-theorem rankOneUnipotent_apply_tripleIndex (x b : Fv F v) (h) (p q) : mat (rankOneRootElement a x b h) (f3 a p) (f3 a q) = XBm x b p q := blockEmbedding_apply_apply (f3_inj a) _ p q
 theorem positions_of_weight_eq_one (hw : wtB n a = 1) : pp (l a : OddUnitaryIndex n) = 1 ∧ pp (o : OddUnitaryIndex n) = 0 ∧ pp (l a.swap : OddUnitaryIndex n) = -1 := by
   simp [position_isotropic_eq_weight, pp_o_eq_zero, borelWeight_swap_eq_neg, hw]
 theorem pos1 (hw : wtB n a = -n) : pp (l a : OddUnitaryIndex n) = -n ∧ pp (o : OddUnitaryIndex n) = 0 ∧ pp (l a.swap : OddUnitaryIndex n) = n ∧ 1 ≤ n := by

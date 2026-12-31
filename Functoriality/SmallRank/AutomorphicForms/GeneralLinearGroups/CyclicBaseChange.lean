@@ -1,5 +1,6 @@
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.ClassificationAndLFunctions
-import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.IdentityTheorem
+import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.StrongMultiplicityOne
+import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.SymmetricSquare
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.HeckeCharacter
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalNonvanishing
 open NumberField Filter Topology
@@ -64,9 +65,4 @@ theorem LiftInd.h (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (F
   exact (map_sum (Multiset.mapAddMonoidHom _) _ _).trans (Finset.sum_congr rfl fun j _ => y3 j)
 variable (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (F : FlathTheorem) (B : T.LocalComponentsAdmissible) (gr : GlobRec)
 include W P F B gr
-theorem cyclicBaseChange_existence_descent_of_normChar (a : CuspidalBaseChangeExistsNormChar) (d : InvariantCuspidalDescentNormChar) (e : AutomorphicInductionExistsNormChar) : CyclicBaseChangeExistenceDescent := fun k k' _ _ n _ σ η C h =>
-  ⟨a k k' n σ η (C.cyclicExtensionNormCharacter_of_cycExt gr h) h, d k k' n σ η (C.cyclicExtensionNormCharacter_of_cycExt gr h) h, fun m π' x y z =>
-    (e k k' n σ η (C.cyclicExtensionNormCharacter_of_cycExt gr h) h m π' x y z).imp fun _ c => ⟨c.1, c.2.1.h W P F B, c.2.2⟩⟩
-theorem cyclicBaseChangeSelfTwist'' (b : SelfTwistBaseChangeNormChar) : CyclicBaseChangeSelfTwistExistence := fun k k' _ _ n _ σ η C h m π x y z =>
-  (b k k' n σ η (C.cyclicExtensionNormCharacter_of_cycExt gr h) h m π x y z).imp fun _ => .imp fun _ c => ⟨c.1, c.2.1, c.2.2.1, c.2.2.2.h W P F B⟩
 end AutomorphicRepresentationsGL

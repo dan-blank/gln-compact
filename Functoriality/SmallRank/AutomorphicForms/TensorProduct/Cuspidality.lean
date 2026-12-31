@@ -24,7 +24,6 @@ variable {C : CycExt k M d s σ η} {u : Pl k} {w : Pl M} {B : Cl (ptV k u) → 
 theorem exists_isLocalBaseChangeMap (I : In) [IsCMField k] [IsCMField M] (hk : IsUnramifiedCMField k) (hM : IsUnramifiedCMField M) (hd : d.Prime) (C : CycExt k M d s σ η)
     (h : ov C.le u = {w}) : ∃ B, IsLocalBaseChangeMap C u w B := I.locBC2 k M d s σ η C hd hk hM u w h
 theorem ex_one_iff {x : Pt} {a : Cl x} : Ex a 0 ↔ ∀ u, ‖(cc a u : ℂ)‖ = 1 := by simp [Ex]
-theorem supp_eq_singleton_of_cuspidal {a : Cl (ptV k u)} (h : Cu a) : supp a = {a} := h.supp
 theorem isobaricSupport_baseChange_of_chars (hB : IsLocalBaseChangeMap C u w B) {X : Isob k} {X' : Isob M} (uX : Unit X) (uX' : Unit X') (wX : WBC C.le X X')
     {X₀ : Multiset (Chr (ptV k u))} (hX : ∀ χ ∈ X₀, Continuous χ) (e : isobaricSupport X u = X₀.map ch) :
     isobaricSupport X' w = (X₀.map (cN C.le w)).map ch := by

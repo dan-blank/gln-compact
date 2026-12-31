@@ -40,7 +40,6 @@ instance : Group (GLSemidirectTwo a A) where
 theorem mul_g (x y : GLSemidirectTwo a A) : (x * y).g = x.g * th x.b y.g := rfl
 theorem mul_b (x y : GLSemidirectTwo a A) : (x * y).b = xor x.b y.b := rfl
 theorem inv_g (x : GLSemidirectTwo a A) : x⁻¹.g = th x.b x.g⁻¹ := rfl
-theorem inv_b (x : GLSemidirectTwo a A) : x⁻¹.b = x.b := rfl
 instance [Finite A] : Finite (GLSemidirectTwo a A) :=
   Finite.of_injective (fun x : GLSemidirectTwo a A => (x.g, x.b)) fun _ _ h =>
     GLSemidirectTwo.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
@@ -120,9 +119,6 @@ theorem conj_I (X : GL (Fin a) A) (v : η → Matrix (Fin a) (Fin a) k) :
 def io (v : η → Matrix (Fin a) (Fin a) k) : GLSemidirectTwo a A := inc (S.I v)
 theorem kernelInclusion_add (v w : η → Matrix (Fin a) (Fin a) k) : S.io (v + w) = S.io v * S.io w := by
   rw [io, I_add, map_mul]; rfl
-theorem kernelInclusion_zero : S.io (0 : η → Matrix (Fin a) (Fin a) k) = 1 := by rw [io, I_zero, map_one]
-theorem io_neg_eq_inv (v : η → Matrix (Fin a) (Fin a) k) : S.io (-v) = (S.io v)⁻¹ := by
-  rw [io, I_neg, map_inv]; rfl
 theorem conj_kernelInclusion (γ : GLSemidirectTwo a A) (v : η → Matrix (Fin a) (Fin a) k) :
     γ * S.io v * γ⁻¹ = S.io fun m => SemidirectAdjointAction (GLSemidirectTwo.map S.ρ γ) (v m) := by
   refine GLSemidirectTwo.ext ?_ (by obtain ⟨X, _ | _⟩ := γ <;> rfl)

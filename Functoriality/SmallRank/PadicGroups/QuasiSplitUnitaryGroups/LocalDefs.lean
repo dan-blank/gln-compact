@@ -110,7 +110,6 @@ def IsGamma (Λ : FunctionalsOverPlaces 𝔉) (𝒲 : Submodule ℂ (LocalOddUni
 def IsUnramifiedFamily : Prop := ∀ w, (𝔉 w).Unr
 def IsSat (χ : ZZ 𝔉) : Prop := ∀ w, (𝔉 w).IsSat (zc χ w)
 def yV (χ z : ZZ 𝔉) (w : Ov v) : Fin n → ℂ := (𝔉 w).y (zc χ w) (zc z w)
-def IsSupercuspidalFamily : Prop := ∀ w, (𝔉 w).IsSupercuspidalFamily₂
 open Classical in
 def invAsaiLValueAtOne (y : Ov v → Fin n → ℂ) : ℂ := if Split v then ∏ i, ∏ j, (1 - y (chosenPlaceAbove₂ v) i * y (cO (chosenPlaceAbove₂ v)) j / residueCardAbove v)
   else (∏ i, (1 - y (chosenPlaceAbove₂ v) i * (residueCardAbove v : ℂ) ^ (-1 / 2 : ℂ))) * ∏ i, ∏ j ∈ Finset.Ioi i, (1 - y (chosenPlaceAbove₂ v) i * y (chosenPlaceAbove₂ v) j / residueCardAbove v)
@@ -175,8 +174,6 @@ theorem sig_mul (g h : GL (OddUnitaryIndex n) A) : sig (g * h) = sig g * sig h :
   simp only [sig_val, Units.val_mul, _root_.mul_inv_rev, conjTranspose_mul]
   calc _ = OddFormMatrix n A * (g⁻¹).valᴴ * (OddFormMatrix n A * OddFormMatrix n A) * (h⁻¹).valᴴ * OddFormMatrix n A := by rw [oddFormMatrix_mul_self]; simp only [Matrix.mul_assoc, Matrix.one_mul]
     _ = _ := by simp only [Matrix.mul_assoc])
-theorem sig_inv (g : GL (OddUnitaryIndex n) A) : sig g⁻¹ = (sig g)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← sig_mul, inv_mul_cancel]; exact Units.ext (by simp [sig_val, oddFormMatrix_mul_self]))
 theorem sig_eq_iff (g : GL (OddUnitaryIndex n) A) : sig g = g ↔ g ∈ UG (OddFormMatrix n A) := by
   change sig g = g ↔ g.val * OddFormMatrix n A * g.valᴴ = OddFormMatrix n A
   constructor

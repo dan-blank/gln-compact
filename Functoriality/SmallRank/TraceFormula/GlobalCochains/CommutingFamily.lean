@@ -170,8 +170,6 @@ variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {
   [μ.IsHaarMeasure] {Q : ∀ i, GC (n + 1) → CochainMatrix (n + 1) (δ i)} {zQ : ∀ i, Bool → ℕ → GC (n + 1) → CochainMatrix (n + 1) (δ i)}
 abbrev IxF (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) (P : Type) :=
   ((A0 E n).I ⊕ P) ⊕ ((A0 E n).I ⊕ ((A0 E n).I × Bool × Fin (n + 2)))
-def plF (P : Type) : IxF E n P → Option (A0 E n).I :=
-  Sum.elim (Sum.elim some fun _ => none) (Sum.elim some fun t => some t.1)
 variable (μ) in
 def CommutingOperatorFamily₃ {P : Type} (hQ : ∀ i, Ker (w i) (Q i)) (hz : ∀ i h k, Ker (w i) (zQ i h k))
     (R : (A0 E n).I → GlobalCochainSpace d δ →L[ℂ] GlobalCochainSpace d δ) (T : P → GlobalCochainSpace d δ →L[ℂ] GlobalCochainSpace d δ) : IxF E n P → GlobalCochainSpace d δ →L[ℂ] GlobalCochainSpace d δ :=

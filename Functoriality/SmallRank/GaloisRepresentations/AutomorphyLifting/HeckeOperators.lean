@@ -113,13 +113,3 @@ theorem heckeCosetCountCongruence_holds : HeckeCosetCountCongruence := by
 
 end AutomorphyLiftingStatement
 end
-section
-
-namespace AutomorphyLiftingStatement
-
-theorem splitPlaces_noOrder_heckeCosetCount_adConjExists : (ClassCheb → ExistsSplitUniformiserPlaces) ∧ NoOrder ∧ HeckeCosetCountCongruence ∧ AdConjExists :=
-  ⟨lemma61, noOrder, heckeCosetCountCongruence_holds, adConjExists⟩
-
-end AutomorphyLiftingStatement
-
-end

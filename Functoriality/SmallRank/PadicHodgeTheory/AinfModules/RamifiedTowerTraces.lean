@@ -227,7 +227,6 @@ def Sen : Prop := ∀ (H : Subgroup (Γ p)) (η : Γ p → ℤ_[p]ˣ) (x : ℂ_[
 def Frac : Prop := ∀ (K : PadicCoeffField p) (a : Qp p) (b c : BmaxPlusWithCoefficients p ℤ_[p]), FiniteDimensional ℚ_[p] K → a ∈ K →
   c ≠ 0 → iota p _ b = jD p _ (algClosureToBdRPlus p a) * iota p _ c →
   ∃ w ∈ BreuilKisin.K0 ℤ_[p] K, iota p _ w = jD p _ (algClosureToBdRPlus p a)
-def Inj : Prop := Function.Injective (cM p ℤ_[p])
 def Font : Prop := ∀ (B : Type) [CommRing B] [Algebra ℤ_[p] B] (σ : Γ p → B →ₐ[ℤ_[p]] B)
   (H : Subgroup (Γ p)) (f n : ℕ) (ρ : LRep p n), Regular σ H f → IsRepL H ρ →
   Module.Finite (Qp p) (PeriodInvariants₃ σ H ρ) ∧ Module.finrank (Qp p) (PeriodInvariants₃ σ H ρ) ≤ n * f ∧
@@ -239,8 +238,6 @@ def Font : Prop := ∀ (B : Type) [CommRing B] [Algebra ℤ_[p] B] (σ : Γ p �
       (ρ' g).val.map (algebraMap _ _) * W.val.map (coeffTensorMap E (σ g)) = W.val)
 def RegCris : Prop := ∀ K : PadicCoeffField p, FiniteDimensional ℚ_[p] K →
   Regular σB K.fixingSubgroup (Module.finrank ℚ_[p] (MaximalUnramifiedSubfield K))
-def DeRhamPeriodRingRegular : Prop := ∀ K : PadicCoeffField p, FiniteDimensional ℚ_[p] K →
-  Regular σD K.fixingSubgroup (Module.finrank ℚ_[p] K)
 end T
 end
 end PeriodModulesAndTowers
@@ -409,8 +406,6 @@ theorem lam_inj : Function.Injective (lam p) := (injective_iff_map_eq_zero _).2 
 end
 end PeriodModulesAndTowers.PeriodRingRegularity
 
-theorem PeriodModulesAndTowers.inj {p : ℕ} [Fact p.Prime] : PeriodModulesAndTowers.T.Inj p := fun a b h =>
-  PeriodModulesAndTowers.PeriodRingRegularity.lam_inj (by simp only [PeriodModulesAndTowers.PeriodRingRegularity.lam, RingHom.comp_apply, h])
 end
 section
 
@@ -482,16 +477,6 @@ theorem rank_of {B : Type} [CommRing B] [Algebra ℤ_[p] B] (P : B → Prop) (F 
     congr 1
     rw [← algebraMap_smul ℚ_[p], show algebraMap ℤ_[p] ℚ_[p] z = z from rfl, ← hz]
     simp [Algebra.smul_def, mul_assoc]
-
-theorem deRhamPeriodRingRegular_holds_aux : T.DeRhamPeriodRingRegular p := fun K _ =>
-  { dom := D_dom
-    unit := by have := (isUnit_p_bdRPlus (p := p)).map (dD p); rwa [map_natCast] at this
-    one := sD_one
-    mul := sD_mul
-    frac := fun _ _ => D_frac
-    line := fun _ _ _ _ h _ => D_field h
-    rank := rank_of (fun e => ∀ g ∈ K.fixingSubgroup, σD g e = e) K (AlgHom.id _ _) (fun _ _ h => h)
-      (fun a ha => ⟨fZ p a, fun g hg => by rw [fZ_σ, show g a = a from hg ⟨a, ha⟩], rfl⟩) fun _ => exists_eq_of_fixed_bdR }
 
 theorem maximalUnramifiedSubfield_le (K : PadicCoeffField p) : MaximalUnramifiedSubfield K ≤ K := IntermediateField.adjoin_le_iff.2 fun _ h => h.1
 instance finiteDimensional_kur (K : PadicCoeffField p) [FiniteDimensional ℚ_[p] K] : FiniteDimensional ℚ_[p] (MaximalUnramifiedSubfield K) :=
@@ -599,7 +584,6 @@ theorem exists_Wk_eq_pow_mul_of_mem_kur {K : PadicCoeffField p} [FiniteDimension
 end
 end PeriodModulesAndTowers.PeriodRingRegularity
 
-theorem PeriodModulesAndTowers.deRhamPeriodRingRegular_holds {p : ℕ} [Fact p.Prime] : PeriodModulesAndTowers.T.DeRhamPeriodRingRegular p := PeriodModulesAndTowers.PeriodRingRegularity.deRhamPeriodRingRegular_holds_aux
 end
 section
 
@@ -825,16 +809,6 @@ theorem reg_of (hS : T.Sen p) (hF : T.Frac p) {B : Type} [CommRing B] [Algebra �
     exact IsUnit.of_mul_eq_one (β w * e) (j1 (by
       rw [← mul_assoc, map_mul, e1, e2, ← map_mul, mul_inv_cancel₀ a0, map_one, map_one]))
 
-theorem exists_equivariant_algHom_bmax (A : Type) [CommRing A] [Algebra ℤ_[p] A] : ∃ f : Bmax p →ₐ[ℤ_[p]] BmaxInvertT p A,
-    ∀ g x, f (σM g x) = σT A g (f x) := by
-  obtain ⟨κ, hκ⟩ : ∃ κ : Bmax p →+* BmaxInvertT p A, ∀ x, κ (bT p _ x) = bT p _ (periodRingBaseChange₂ A x) :=
-    ⟨IsLocalization.Away.lift (tB p _) (g := (bT p _).comp (periodRingBaseChange₂ A))
-      (by rw [RingHom.comp_apply, coeffMap_period_t]; exact tT_unit), IsLocalization.Away.lift_eq _ _⟩
-  refine ⟨⟨κ, fun a => (hκ _).trans (congrArg _ (baseChange_padicInt_scalar _ a))⟩,
-    fun g => RingHom.congr_fun (IsLocalization.ringHom_ext (Submonoid.powers (tB p ℤ_[p]))
-      (j := κ.comp (σM g).toRingHom) (k := (σT A g).toRingHom.comp κ) (RingHom.ext fun z => ?_))⟩
-  change κ (σT _ g (bT p _ z)) = σT A g (κ (bT p _ z))
-  rw [σT_b, hκ, hκ, σT_b, coeffMap_galois_comm]
 end
 end PeriodModulesAndTowers.PeriodRingRegularity
 
@@ -845,9 +819,6 @@ theorem regCris (hS : T.Sen p) (hF : T.Frac p) : T.RegCris p := fun K _ =>
 theorem regMax (hS : T.Sen p) (hF : T.Frac p) (K : PadicCoeffField p) (_ : FiniteDimensional ℚ_[p] K) :
     Regular σM K.fixingSubgroup (Module.finrank ℚ_[p] (MaximalUnramifiedSubfield K)) :=
   PeriodRingRegularity.reg_of hS hF σM (βT _) (AlgHom.id _ _) (fun _ _ h => h) (fun _ => rfl) (fun _ _ => rfl) K
-theorem admMax {n : ℕ} (H : Subgroup (Γ p)) (ρ : LRep p n) : Adm σM H ρ ↔ Adm σB H ρ :=
-  ⟨fun h => let ⟨f, hf⟩ := PeriodRingRegularity.exists_equivariant_algHom_bmax (p := p) (OE (⊥ : PadicCoeffField p)); cris_T.2 (adm_map f hf h),
-    adm_map (βT _) βT_σ⟩
 end PeriodModulesAndTowers
 end
 section

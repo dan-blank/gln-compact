@@ -39,13 +39,6 @@ theorem locs (k : AutomorphicHypotheses) {r : ℕ} {m : Fin r → ℕ} (h : ∀ 
 
 end FinitePlaceParameters₃
 
-theorem tAf : TAf := by
-  intro k a ε rec hL F _ _ n ρ
-  refine FinitePlaceParameters₃.data (fun n ρ => ∃ φ, ρ.RecFin rec φ) ?_ n ρ
-  intro r m h c V₀ V₁ W V e ρ he hI hle hO hW hV
-  choose t ht using FinitePlaceParameters₃.locs k h c V₀ V₁ W V e ρ he hI hle hO hW hV
-  exact ⟨⟨fun v => rec _ _ (t v), fun _ => 1⟩, fun v => ⟨t v, ht v, 1, by simp⟩⟩
-
 end AutomorphicRepComparison
 end
 end

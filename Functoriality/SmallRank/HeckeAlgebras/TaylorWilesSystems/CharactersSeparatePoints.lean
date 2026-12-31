@@ -784,8 +784,6 @@ def pfA {A A' : Type} [CommRing A] [CommRing A'] (φ : A →+* A') : (c.Γ → c
 def LevelOperatorMatrix (k : c.κ) (j : d.JT ⊕ Fin d.q) : Matrix (Fin (B.DA k)) (Fin (B.DA k)) (PolarisedDeformation.DiamondGroupRing c.E d.q d.N) :=
   mat (B.bA k) (d.OpQ _ d.alg d.χA j)
 
-lemma pushforward_id_basis (k : c.κ) : (fun i => pf (RingHom.id (PolarisedDeformation.DiamondGroupRing c.E d.q d.N)) (B.bA k i)) = B.bA k := rfl
-
 lemma li (k : c.κ) : LinearIndependent (PolarisedDeformation.DiamondGroupRing c.E d.q d.N) (B.bA k) := (B.h1 k _ (RingHom.id _)).1
 
 lemma span_eq (k : c.κ) : Submodule.span (PolarisedDeformation.DiamondGroupRing c.E d.q d.N) (Set.range (B.bA k)) = d.TaylorWilesLevelForms k _ d.alg d.χA :=
@@ -1392,8 +1390,6 @@ lemma isCompleteNoetherianLocal_coeffRing : IsCompleteNoetherianLocal₇ d.BB :=
 def rB : d.BB →+* kl c.l := Ideal.Quotient.lift d.lam d.groupRingResidueMap fun a ha => by
   have h := (d.gr_max a).1 (d.lam_le ha)
   exact (residueMap_eq_zero_iff₅ c.E _).2 h
-
-lemma rB_comp_pB_eq_redA : d.rB.comp d.pB = d.groupRingResidueMap := RingHom.ext fun x => rfl
 
 lemma Sq_B (k k' : c.κ) : d.BaseChangedLevelForms k d.BB d.pB = d.BaseChangedLevelForms k' d.BB d.pB := by
   rw [BaseChangedLevelForms, BaseChangedLevelForms, TaylorWilesLevelForms, TaylorWilesLevelForms, GroupRingTwist.levelForms_eq_algebraicForms_twist, GroupRingTwist.levelForms_eq_algebraicForms_twist]

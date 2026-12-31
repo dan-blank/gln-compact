@@ -15,8 +15,6 @@ theorem mat_form {S : Matrix ι ι A} (g : UG S) : mat g * S * (mat g)ᴴ = S :=
 theorem mat_mul_inv {S : Matrix ι ι A} (g : UG S) : mat g * mat g⁻¹ = 1 := g.1.mul_inv
 theorem mat_inv_mul {S : Matrix ι ι A} (g : UG S) : mat g⁻¹ * mat g = 1 := g.1.inv_mul
 theorem mat_mkUnitary {S : Matrix ι ι A} (hS g h) : mat (mkU (S := S) hS g h) = g := rfl
-theorem mat_mapUnitary {S : Matrix ι ι A} {S' : Matrix ι ι B} (f : A →+* B) (hf hS) (g : UG S) :
-    mat (unitaryGroupMap (S' := S') f hf hS g) = (mat g).map f := rfl
 theorem mem_unitaryRadical_iff {S : Matrix ι ι A} {wt : ι → ℤ} {g : UG S} : g ∈ unitaryUnipotentRadical S wt ↔ Rad wt (mat g) := mem_unipotentRadicalGL
 theorem mapUnitary_mem_unitaryRadical {S : Matrix ι ι A} {S' : Matrix ι ι B} (f : A →+* B) (hf hS) {wt} {g : UG S}
     (h : g ∈ unitaryUnipotentRadical S wt) : unitaryGroupMap (S' := S') f hf hS g ∈ unitaryUnipotentRadical S' wt := mem_unitaryRadical_iff.2 ((mem_unitaryRadical_iff.1 h).map f)
@@ -24,13 +22,10 @@ theorem mat_siegelLevi₂ (a : GL (Fin n) A) : mat (mH a) = fromBlocks a.val 0 0
 theorem mat_siegelUnipotent₃ (b : Skew n A) : mat (nH b) = fromBlocks 1 b.1 0 1 := rfl
 theorem mat_blockSwap : mat (wH n A) = fromBlocks 0 1 1 0 := rfl
 theorem skew_star (b : Skew n A) : b.1ᴴ = -b.1 := b.2
-theorem evenLevi_injective : Function.Injective (mH : GL (Fin n) A → EvenUnitaryGroup n A) := fun _ _ h =>
-  Units.ext (fromBlocks_inj.1 (congrArg mat h)).1
 @[simp] theorem siegelUnipotent_zero₄ : nH (0 : Skew n A) = 1 := unitaryGroup_ext_mat (by simp [mat_siegelUnipotent₃])
 theorem nH_add (b b' : Skew n A) : nH (b + b') = nH b * nH b' :=
   unitaryGroup_ext_mat (by simp [mat_siegelUnipotent₃, fromBlocks_multiply, add_comm])
 theorem evenUnipotent_neg (b : Skew n A) : nH (-b) = (nH b)⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← nH_add]; simp)
-theorem evenUnipotent_comm (b b' : Skew n A) : nH b * nH b' = nH b' * nH b := by rw [← nH_add, add_comm, nH_add]
 theorem evenUnipotent_injective : Function.Injective (nH : Skew n A → EvenUnitaryGroup n A) := fun _ _ h =>
   Subtype.ext (fromBlocks_inj.1 (congrArg mat h)).2.1
 def skC (a : Matrix (Fin n) (Fin n) A) (b : Skew n A) : Skew n A := ⟨a * b.1 * aᴴ, by
@@ -40,8 +35,6 @@ def skC (a : Matrix (Fin n) (Fin n) A) (b : Skew n A) : Skew n A := ⟨a * b.1 *
 theorem skewCongruence_skewCongruence (a a' : Matrix (Fin n) (Fin n) A) (b : Skew n A) :
     skC a (skC a' b) = skC (a * a') b := Subtype.ext (by simp [Matrix.mul_assoc])
 @[simp] theorem skewCongruence_one (b : Skew n A) : skC 1 b = b := Subtype.ext (by simp)
-theorem skewCongruence_add (a : Matrix (Fin n) (Fin n) A) (b b' : Skew n A) : skC a (b + b') = skC a b + skC a b' :=
-  Subtype.ext (by simp [Matrix.mul_add, Matrix.add_mul])
 theorem evenLevi_conj_evenUnipotent (a : GL (Fin n) A) (b : Skew n A) : mH a * nH b * (mH a)⁻¹ = nH (skC a.val b) := by
   rw [← map_inv]
   exact unitaryGroup_ext_mat (by
@@ -85,14 +78,10 @@ def invConjTranspose (a : GL (Fin n) A) : GL (Fin n) A :=
   ⟨(a⁻¹).valᴴ, a.valᴴ, by rw [← conjTranspose_mul]; simp, by rw [← conjTranspose_mul]; simp⟩
 theorem invConjTranspose_val (a : GL (Fin n) A) : (invConjTranspose a).val = (a⁻¹).valᴴ := rfl
 theorem invConjTranspose_inv_val (a : GL (Fin n) A) : ((invConjTranspose a)⁻¹).val = a.valᴴ := rfl
-theorem invConjTranspose_invConjTranspose (a : GL (Fin n) A) : invConjTranspose (invConjTranspose a) = a := Units.ext (by rw [invConjTranspose_val, invConjTranspose_inv_val]; simp)
-theorem invConjTranspose_mul (a b : GL (Fin n) A) : invConjTranspose (a * b) = invConjTranspose a * invConjTranspose b :=
-  Units.ext (by simp [invConjTranspose_val, -Matrix.coe_units_inv])
 theorem wH_mul_self : wH n A * wH n A = 1 := unitaryGroup_ext_mat evenFormMatrix_mul_self
 theorem blockSwap_inv : (wH n A)⁻¹ = wH n A := inv_eq_of_mul_eq_one_left wH_mul_self
 theorem wH_mul_evenLevi (a : GL (Fin n) A) : wH n A * mH a = mH (invConjTranspose a) * wH n A := unitaryGroup_ext_mat (by
   simp only [mat_mul, mat_siegelLevi₂, mat_blockSwap, fromBlocks_multiply, invConjTranspose_val, invConjTranspose_inv_val]; simp)
-theorem evenLevi_mul_wH (a : GL (Fin n) A) : mH a * wH n A = wH n A * mH (invConjTranspose a) := by rw [wH_mul_evenLevi, invConjTranspose_invConjTranspose]
 theorem mat_blockSwap_mul_siegelUnipotent (b : Skew n A) : mat (wH n A * nH b) = fromBlocks 0 1 1 b.1 := by
   simp [mat_blockSwap, mat_siegelUnipotent₃, fromBlocks_multiply]
 theorem mat_blockSwap_conj_siegelUnipotent (b : Skew n A) : mat (wH n A * nH b * wH n A) = fromBlocks 1 0 b.1 1 := by
@@ -243,8 +232,6 @@ theorem mapEvenUnitary_siegelLevi (a : GL (Fin n) A) : mapH f hf (mH a) = mH (Ge
   rw [mat_mapEvenUnitary, mat_siegelLevi₂, mat_siegelLevi₂, ← map_inv, fromBlocks_map, Matrix.map_zero _ f.map_zero, conjTranspose_map f hf]; rfl)
 theorem mapEvenUnitary_siegelUnipotent (b : Skew n A) : mapH f hf (nH b) = nH (skMap f hf b) :=
   unitaryGroup_ext_mat (by simp [mat_mapEvenUnitary, mat_siegelUnipotent₃, fromBlocks_map, skMap])
-theorem mapEvenUnitary_blockSwap : mapH f hf (wH n A) = wH n B := unitaryGroup_ext_mat (evenFormMatrix_map f)
-theorem mapEvenUnitary_antidiagWeyl : mapH f hf (w0 n A) = w0 n B := by rw [w0, map_mul, mapEvenUnitary_siegelLevi, map_antidiagonalMatrix, mapEvenUnitary_blockSwap, w0]
 include hf in
 theorem map_outerInvolution (a : GL (Fin n) A) : GeneralLinearGroup.map f (stU a) = stU (GeneralLinearGroup.map f a) :=
   Units.ext (Matrix.ext fun i j => hf _)

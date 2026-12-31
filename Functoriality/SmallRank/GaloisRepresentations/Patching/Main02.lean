@@ -956,7 +956,6 @@ theorem stU (h : In) : TotallyRealModularity.SteinbergIwahoriEigenvector :=
   stU_of qDec (uGal h) d1 d1u (u1 loci) (u1u loci) (u2' QuaternionJacquetLanglands.U.quadraticCharacterUnramified_holds QuaternionJacquetLanglands.U.hil) pick uEig dict BaseChangeAndInduction.Main.glob h.ji
 theorem inOf (h₁ : HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace) (h₂ : HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : In :=
   ⟨QuaternionJacquetLanglands.gj, QuaternionJacquetLanglands.ji, HilbertGaloisRepresentation.A.M.auxiliaryStatements_hold, HilbertGaloisRepresentation.A.M.notDet, HilbertGaloisRepresentation.A.M.galU QuaternionJacquetLanglands.gj QuaternionJacquetLanglands.ji h₁, HilbertGaloisRepresentation.A.M.crisU h₂⟩
-theorem lift2Main (h₁ : HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace) (h₂ : HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : TotallyRealModularity.Lift2 := lift2 (inOf h₁ h₂)
 theorem stUMain (h₁ : HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace) (h₂ : HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : TotallyRealModularity.SteinbergIwahoriEigenvector := stU (inOf h₁ h₂)
 end RankTwoModularityLifting
 end

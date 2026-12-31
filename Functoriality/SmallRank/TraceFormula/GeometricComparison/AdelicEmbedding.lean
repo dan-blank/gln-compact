@@ -63,9 +63,6 @@ theorem iota_a (hext : ∀ g g' : GF F n, (∀ v, cp v g = cp v g') → g = g') 
   b.eL.injective (by rw [decomposition_adelicEmbedding, b.cen, componentEmbedding_apply₂, decomposition_centralScalar_local_eq_one, decomposition_centralScalar_away_eq_one b hext]; simp; rfl)
 theorem le_fix (u : N) (y : GLv (Fin n) u.1) : (b.le u).θ n ((b.le u).j n y) = (b.le u).j n y :=
   Units.ext (Matrix.ext fun i j => ((b.le u).fix _).2 ⟨_, rfl⟩)
-theorem th_iota (hx : ∀ x : Pl L, ∃ (u : Pl F) (ι : Fv F u →+* Fv L x), IsExt ι)
-    (hext : ∀ g g' : GF L n, (∀ v, cp v g = cp v g') → g = g') (g : GA F (Fin n)) : th σ n (iota b g) = iota b g :=
-  b.eL.injective (by rw [th_apply, b.cj, decomposition_adelicEmbedding, componentEmbedding_apply₂, galoisTwist_embedding_away b hx hext]; simp only [le_fix])
 theorem iota_emb [T2Space (G0 n T)] (hj : ∀ u, Topology.IsClosedEmbedding ((b.le u).j n))
     (hjS : Topology.IsClosedEmbedding b.jS) : Topology.IsClosedEmbedding (iota b) := by
   have hd : Topology.IsClosedEmbedding (fun y : G0 n T => fun _ : Fin (m + 1) => y) :=

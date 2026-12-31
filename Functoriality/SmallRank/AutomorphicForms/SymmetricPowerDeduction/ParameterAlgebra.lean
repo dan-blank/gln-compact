@@ -609,13 +609,6 @@ theorem lam_cmp (H : LocalFacts W) {φ ψ : W.Fam K} {P Q f g : ℂ → ℂ} (hf
   subst this
   linear_combination Q s * b - P s * b'
 
-theorem prod_split (g : Pl K → ℂ) : ∀ᶠ S : Finset (Pl K) in atTop,
-    ∏ v ∈ S, g v = (∏ v ∈ S.toLeft, g (.inl v)) * ∏ v : TotallyRealFieldInfinitePlace K, g (.inr v) := by
-  classical
-  filter_upwards [eventually_ge_atTop (Finset.univ.image (Sum.inr : TotallyRealFieldInfinitePlace K → Pl K))] with S hS
-  rw [Finset.prod_sum_eq_prod_toLeft_mul_prod_toRight]
-  congr 2
-  exact Finset.eq_univ_of_forall fun v => Finset.mem_toRight.2 (hS (by simp))
 theorem prod_split' : ∀ᶠ S : Finset (Pl K) in atTop, ∀ g : Pl K → ℂ,
     ∏ v ∈ S, g v = (∏ v ∈ S.toLeft, g (.inl v)) * ∏ v : TotallyRealFieldInfinitePlace K, g (.inr v) := by
   classical
@@ -747,14 +740,6 @@ theorem mem_belowF {F K : TotallyRealSubfield} (h : F ≤ K) (w : TotallyRealFie
     x ∈ (finitePlaceBelow h w).asIdeal ↔ RingOfIntegers.mapRingHom (incl h) x ∈ w.asIdeal := Iff.rfl
 theorem dividesPrime_belowF {F K : TotallyRealSubfield} (h : F ≤ K) (w : TotallyRealFieldFinitePlace K) (p : ℕ) : Dv (finitePlaceBelow h w) p ↔ Dv w p := by
   rw [Dv, mem_belowF, map_natCast]; rfl
-theorem belowF_trans {F K M : TotallyRealSubfield} (h : F ≤ K) (h' : K ≤ M) (w : TotallyRealFieldFinitePlace M) :
-    finitePlaceBelow h (finitePlaceBelow h' w) = finitePlaceBelow (h.trans h') w := by
-  ext x; rfl
-theorem below_trans {F K M : TotallyRealSubfield} (h : F ≤ K) (h' : K ≤ M) (w : Pl M) :
-    below h (below h' w) = below (h.trans h') w := by
-  rcases w with w | w
-  · exact congrArg Sum.inl (belowF_trans h h' w)
-  · rfl
 @[simp] theorem mem_above {F K : TotallyRealSubfield} (h : F ≤ K) {v w} : w ∈ above h v ↔ below h w = v := by
   simp [above]
 @[simp] theorem below_inl {F K : TotallyRealSubfield} (h : F ≤ K) (w : TotallyRealFieldFinitePlace K) :

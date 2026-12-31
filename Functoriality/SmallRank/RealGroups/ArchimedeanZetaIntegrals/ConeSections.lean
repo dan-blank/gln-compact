@@ -110,11 +110,6 @@ theorem centreParameter_zero (c : Par K m) : cn 0 c = c := by
   refine Prod.ext (funext fun w => funext fun i => ?_) rfl
   show c.1 w (st ((0 : RP K → Fin m → ℕ) w) i) = _
   rw [show ((0 : RP K → Fin m → ℕ) w) = (0 : Fin m → ℕ) from rfl, st_zero]
-theorem blockParameter_zero (c : Par K m) : bp 0 c = c := by
-  refine Prod.ext (funext fun w => funext fun i => ?_) rfl
-  show c.1 w (st ((0 : RP K → Fin m → ℕ) w) i) + off ((0 : RP K → Fin m → ℕ) w) i = _
-  rw [show ((0 : RP K → Fin m → ℕ) w) = (0 : Fin m → ℕ) from rfl, st_zero, off_fst (st_zero i)]
-  simp
 theorem mem_BCone_of_bp_mem {k : RP K → Fin m → ℕ} (hk : IsDiscreteSeriesBlockData k) {c : Par K m} (h : bp k c ∈ BlockParameterCone₂ (0 : RP K → Fin m → ℕ)) : c ∈ BlockParameterCone₂ k := by
   intro i j hij
   refine ⟨fun w hs => ?_, fun w => (h i j hij).2 w⟩
@@ -1806,8 +1801,6 @@ theorem kernelFamily_of_jacquet (hK : KirillovOperatorKernel) (hJP : JacquetInte
 end UnitaryWhittaker.SectionKernelFamily
 namespace UnitaryWhittaker
 open ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
-theorem kernelFamily_of_section : ArchimedeanWhittakerTheory.R.SectionKernelFamilyOfJacquet := fun hK hJP hIP hJ0 hJB hNz => SectionKernelFamily.kernelFamily_of_jacquet hK hJP hIP hJ0
-  (fun K _ _ m lN e l k F hl hk _ => hJB K m lN e l k F hl hk) hNz
 theorem famK_of_blockJacquetIntegralOfParity : KirillovOperatorKernel → JacquetIntegralConeConvergence → PrincipalSeriesKirillovFaithful → JacquetGindikinKarpelevichOpenCone → BlockJacquetIntegralOfParity → NzB → SectionKernelFamily₂ := SectionKernelFamily.kernelFamily_of_jacquet
 end UnitaryWhittaker
 end

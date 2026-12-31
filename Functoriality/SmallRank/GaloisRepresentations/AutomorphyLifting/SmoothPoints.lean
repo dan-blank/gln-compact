@@ -401,14 +401,6 @@ lemma GaloisWeightFunction.map_sub_centredProductWeight_eq {m u s e' : ℕ} (om 
   rw [e1, e2]
   ring
 
-lemma map_sub_centredProductWeight_eq_sumM_apM {m u s e' : ℕ} (om : Odd m) (ou : Odd u) :
-    (Finset.univ.val.map fun j => (((e' : ℤ) - centredProductWeight m u s e' j : ℤ) : ℂ)) = multisetSumset (apM m s) (apM u 1) := by
-  rw [← map_neg_eq_arithProgression om, ← map_neg_eq_arithProgression ou, ← GaloisWeightFunction.map_pf1]
-  refine Multiset.map_congr rfl fun j _ => ?_
-  simp only [centredProductWeight]
-  push_cast
-  ring
-
 lemma GaloisWeightFunction.map_add_eq_map_centredProductWeight {l : ℕ} [Fact l.Prime] {m u s e' : ℕ} {a : Fin m → ℤ} {τ : Qb →+* Ql l}
     (h : Finset.univ.val.map a = hodgeTateArithProgression l m s τ) :
     (Finset.univ.val.map fun j : Fin (m * u) => a (finProdFinEquiv.symm j).1 +
@@ -486,13 +478,6 @@ lemma one_ent {O A B : Type} [CommRing O] [CommRing A] [CommRing B] [Algebra O A
     (v : A →ₐ[O] B) (i j : Fin n) :
     v ((1 : Matrix (Fin n) (Fin n) A) i j) = (1 : Matrix (Fin n) (Fin n) B) i j := by
   by_cases h : i = j <;> simp [h, Matrix.one_apply]
-
-lemma eq_one_on_inertia_of_generator_eq_one {A : CompleteNoetherianLocalAlgebra E} {α : Rep n A.R} (h : IsLift E (loc k P) ρb (maximalIdeal A.R) α)
-    (u : Unram k P ρb) (hτ : GeneratesProLInertia l k P τ) (e : α τ = 1) : ∀ g ∈ Ine P ⊓ Gal k, α g = 1 := by
-  obtain ⟨a, b, c⟩ := lift_iff.1 h
-  refine eq_on_inertia_of_eq_at_tau (α' := fun _ => 1) hτ (fun x hx y hy => a x (LocalLiftingRing.mem_loc_of_mem_inertia_inf_gal hx) y (LocalLiftingRing.mem_loc_of_mem_inertia_inf_gal hy))
-    (fun x _ y _ => by simp) (rep_continuous_mono b fun _ => LocalLiftingRing.mem_loc_of_mem_inertia_inf_gal) (fun N => ⟨Set.univ, Filter.univ_mem, fun g _ _ i j => by simp⟩)
-    (fun g hg => by rw [c g (LocalLiftingRing.mem_loc_of_mem_inertia_inf_gal hg), u g hg]) (fun _ _ => by simp) e
 
 lemma hom_inv (h : IsHom (loc k P) ρ) (hφ : φ ∈ loc k P) : ρ φ⁻¹ * ρ φ = 1 := by
   have h1 := h 1 (one_mem _) 1 (one_mem _)

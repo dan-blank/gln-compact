@@ -244,9 +244,6 @@ def unitaryCentralElement (z z' : Ad k) (h1 : z * z' = 1) (ν : (RationalFiniteA
       change (C.c z * z) ⊗ₜ[k] (1 : B) = _
       rw [hν]⟩⟩
 
-lemma centralSimilitude_val (z z' : Ad k) (h1 : z * z' = 1) (ν : (RationalFiniteAdeles k)ˣ) (hν : C.c z * z = ((ν : RationalFiniteAdeles k) : Ad k)) :
-    ((unitaryCentralElement (B := B) z z' h1 ν hν).1 : UnitaryTraceComparison.FiniteAdelicUnits k B).val = z ⊗ₜ[k] (1 : B) := rfl
-
 lemma centralSimilitude_mem_center (z z' : Ad k) (h1 : z * z' = 1) (ν : (RationalFiniteAdeles k)ˣ) (hν : C.c z * z = ((ν : RationalFiniteAdeles k) : Ad k)) :
     unitaryCentralElement (B := B) z z' h1 ν hν ∈ Subgroup.center (UnitarySimilitudeGroupType B C) :=
   Subgroup.mem_center_iff.2 fun g => Subtype.ext (Units.ext (by

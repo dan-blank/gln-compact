@@ -47,7 +47,6 @@ theorem star_diagonalUnit (τ : OddUnitaryIndex n → (SemilocalCompletion v)ˣ)
   by_cases h : a = b
   · subst h; simp [Units.coe_star]
   · rw [if_neg (fun e => h (by simpa [indexSwap_swap] using congrArg (sw n) e.symm)), if_neg h, star_zero])
-theorem dH_mul_comm (τ τ' : OddUnitaryIndex n → (SemilocalCompletion v)ˣ) : dH τ * dH τ' = dH τ' * dH τ := by rw [diagonalUnit_mul₂, diagonalUnit_mul₂, mul_comm]
 theorem toGeneralLinear_diagonalUnit (τ : OddUnitaryIndex n → (SemilocalCompletion v)ˣ) : toH (chosenPlaceAbove₂ v) (dH τ) =
     dgI (fun i => Units.map (evO (chosenPlaceAbove₂ v)).toMonoidHom (τ ((ixE n).symm i))) := Units.ext (Matrix.ext fun i j => by
   rw [toGeneralLinear_val_apply, diagonalUnit_val₅]

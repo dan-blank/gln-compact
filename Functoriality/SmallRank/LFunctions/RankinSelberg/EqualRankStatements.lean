@@ -747,19 +747,11 @@ theorem unipotentCharacter_mul₄ (b : Bool) {u u' : ArchimedeanGL₃ K 2} (h : 
   cases b <;> simp [cb, genericCharacter_mul h h']
 theorem unipotent_mul_mem {u u' : ArchimedeanGL₃ K 2} (h : IsArchimedeanUnitriangular u) (h' : IsArchimedeanUnitriangular u') : IsArchimedeanUnitriangular (u * u') :=
   ⟨fun w => (h.1 w).mul (h'.1 w), fun w => (h.2 w).mul (h'.2 w)⟩
-def archimedeanProductFunction (e : ℕ) (u₁ u₂ : ℂ) (k : ArchimedeanGL₃ K 2) (x : RP K → Fin 2 → ℝ) (y : CP K → Fin 2 → ℝ) : ℂ :=
-  (∏ v, (((k.1 v).val.det : ℝ) : ℂ) ^ e * ((x v 0 / x v 1 : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-    ((x v 0 * x v 1 : ℝ) : ℂ) ^ ((u₁ + u₂) / 2) * ScaledBesselK ((u₁ - u₂) / 2) (x v 0 / x v 1 / 2)) *
-  ∏ v, ((y v 0 / y v 1 : ℝ) : ℂ) * ((y v 0 * y v 1 : ℝ) : ℂ) ^ (u₁ + u₂) * ScaledBesselK (u₁ - u₂) (y v 0 / y v 1)
 theorem archWhittaker_unipotent_mul {e u₁ u₂} {w : ArchimedeanGL₃ K 2 → ℂ} (h : IsArchWhittakerOfType e u₁ u₂ w) {u : ArchimedeanGL₃ K 2} (hu : IsArchimedeanUnitriangular u) (g : ArchimedeanGL₃ K 2) :
     w (u * g) = cb false u * w g := by
   obtain ⟨u', t, k, x, y, a, b, c, d, f, i, j, rfl⟩ := iwasawa_archimedean_glTwo g
   rw [← mul_assoc, ← mul_assoc, h.2 _ t k x y (unipotent_mul_mem hu a) b c d f i j, h.2 _ t k x y a b c d f i j,
     unipotentCharacter_mul₄ false hu a]; ring
-theorem isArchWhittakerOfType_unique {e u₁ u₂} {w w' : ArchimedeanGL₃ K 2 → ℂ} (h : IsArchWhittakerOfType e u₁ u₂ w) (h' : IsArchWhittakerOfType e u₁ u₂ w') : w = w' := by
-  funext g
-  obtain ⟨u, t, k, x, y, a, b, c, d, f, i, j, rfl⟩ := iwasawa_archimedean_glTwo g
-  rw [h.2 _ t k x y a b c d f i j, h'.2 _ t k x y a b c d f i j]
 end RankinSelbergTheory.GlobalIntegralRelations
 end
 end
@@ -779,13 +771,6 @@ theorem map_antidiagonal_val {A : Type} [CommRing A] [Nontrivial A] (f : K →+*
   fin_cases i <;> fin_cases j <;> simp [Fin.rev]
 theorem antidiagonal_real_place (v : RP K) : ((rationalToAdelicGL₄ K _ (SymplecticTransfer.Jn 2 K)).1.1 v).val = !![0, 1; 1, 0] := map_antidiagonal_val _
 theorem antidiagonal_complex_place (v : CP K) : ((rationalToAdelicGL₄ K _ (SymplecticTransfer.Jn 2 K)).1.2 v).val = !![0, 1; 1, 0] := map_antidiagonal_val _
-theorem weylElement_mul_scalar_mem_unitary {𝕜 : Type} [RCLike 𝕜] {k : GL (Fin 2) 𝕜} (h : k.val = !![0, 1; 1, 0]) (c : 𝕜) (hc : star c * c = 1) :
-    k * GeneralLinearGroup.scalar (Fin 2) (Units.mk0 c (by rintro rfl; simp at hc)) ∈ UnitaryMaximalCompact 𝕜 (Fin 2) := by
-  refine Subgroup.subset_closure ?_
-  show ((k * _ : GL (Fin 2) 𝕜).val)ᴴ * (k * _ : GL (Fin 2) 𝕜).val = 1
-  rw [Units.val_mul, h]; refine Matrix.ext fun i j => ?_
-  have hc' : (starRingEnd 𝕜) c * c = 1 := hc
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc', GeneralLinearGroup.scalar, Matrix.scalar_apply]
 theorem J_KU' {𝕜 : Type} [RCLike 𝕜] {k : GL (Fin 2) 𝕜} (h : k.val = !![0, 1; 1, 0]) : k ∈ UnitaryMaximalCompact 𝕜 (Fin 2) := by
   refine Subgroup.subset_closure ?_
   show (k.val)ᴴ * k.val = 1
@@ -1027,7 +1012,6 @@ def glV (n : ℕ) : IntertwinerWhittakerLemmas.LG (GL (Fin n) ℂ) (Matrix (Fin 
   ex X t := (Matrix.isUnit_exp (t • X.1)).unit
   r_ex X t := rfl
   ad _ _ _ := trivial
-theorem glV_r_eq_val (g : GL (Fin n) ℂ) : (glV n).r g = g.val := rfl
 theorem duW (b : Bool) (W W' : Type) [Fintype W] [Fintype W'] (E : URep (ArchimedeanGL₂ W W' n)) {Λ Λ'}
     (h : IsWhittakerFunctionalForm IsArchimedeanUnitriangular (fun u => if b then genericUnipotentCharacter u else conj (genericUnipotentCharacter u)) E Λ)
     (h' : IsWhittakerFunctionalForm IsArchimedeanUnitriangular (fun u => if b then genericUnipotentCharacter u else conj (genericUnipotentCharacter u)) E Λ') {a0 x0}

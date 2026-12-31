@@ -433,9 +433,6 @@ def kK (hG : Gen K F a b ω) (w₁ : ∀ u, φ₁ ((⟨0, 1⟩ : QuadraticBaseCh
     have hs : ∀ (c : F) (y : Fin N → K), (c : K) • y = c • y := fun c y => rfl
     simp only [RingHom.id_apply, add_smul, mul_smul, hs, map_add, map_smul, hw, w₂]
 
-theorem kK_apply_eq_comp_symm (hG : Gen K F a b ω) (w₁ : ∀ u, φ₁ ((⟨0, 1⟩ : QuadraticBaseChange₂ a b A) * u) = ω • φ₁ u)
-    (w₂ : ∀ u, φ₂ ((⟨0, 1⟩ : QuadraticBaseChange₂ a b A) * u) = ω • φ₂ u) (x : Fin N → K) : kK hG w₁ w₂ x = φ₂ (φ₁.symm x) := rfl
-
 theorem mat_ext {M M' : Matrix (Fin N) (Fin N) K} (hM : ∀ y, M *ᵥ y = M' *ᵥ y) : M = M' := by
   apply Matrix.toLin'.injective
   refine LinearMap.ext fun y => ?_
@@ -681,12 +678,6 @@ def jj (a b : F) (A₁ A₂ : Type) [CommRing A₁] [Algebra F A₁] [CommRing A
 theorem re_jj (u : QuadraticBaseChange₂ a b A₁) : (jj a b A₁ A₂ u).re = (u.re, 0) := rfl
 theorem im_jj (u : QuadraticBaseChange₂ a b A₁) : (jj a b A₁ A₂ u).im = (u.im, 0) := rfl
 
-theorem firstFactorInclusion_injective : Function.Injective (jj a b A₁ A₂) := by
-  intro x y h
-  have h1 := congrArg (fun z => z.re.1) h
-  have h2 := congrArg (fun z => z.im.1) h
-  exact QuadraticAlgebra.ext h1 h2
-
 theorem omega_mul_jj (u : QuadraticBaseChange₂ a b A₁) : (⟨0, 1⟩ : QuadraticBaseChange₂ a b (A₁ × A₂)) * jj a b A₁ A₂ u = jj a b A₁ A₂ ((⟨0, 1⟩ : QuadraticBaseChange₂ a b A₁) * u) := by
   refine (omF _).trans ?_
   rw [omF]
@@ -802,9 +793,6 @@ def rho : (QuadraticBaseChange₂ a b A)ˣ →* GL (Fin N) K :=
   MonoidHom.toHomUnits ((rA hG hW).toMonoidHom.comp (Units.coeHom (QuadraticBaseChange₂ a b A)))
 
 @[simp] theorem rho_val (t : (QuadraticBaseChange₂ a b A)ˣ) : (rho hG hW t).val = rB hG hW t := rfl
-
-theorem rho_inj : Function.Injective (rho hG hW) := fun s t h =>
-  Units.ext (matrixRep_injective hG hW (congrArg Units.val h))
 
 theorem aeval_matrixRep (t : QuadraticBaseChange₂ a b A) (f : F[X]) :
     aeval (rB hG hW t) (f.map F.subtype) = rB hG hW (aeval t f) := by

@@ -969,10 +969,6 @@ theorem dR_naturality (X X' : Cos p) (n : ℕ) (φ : X.A n ⟶ X'.A n) (ψ : X.A
   simp only [alternatingCofaceSum, map_sum, map_zsmul, ← Pf.comp_f, h]
 variable {J : Type} [SmallCategory J] [IsFiltered J] (Dg : J ⥤ Pf p) (c : Cocone Dg) (hc : IsColimit c)
   (u : (Functor.const J).obj B ⟶ Dg) (v : B ⟶ c.pt) (hv : ∀ j, u.app j ≫ c.ι.app j = v) (b : B ⟶ E0)
-theorem tr_y' (n : ℕ) {j k : J} (a : j ⟶ k) (i : Fin n) :
-    (hrep (u.app j) b).y n i ≫ hdesc _ _ n ((hrep (u.app k) b).x n) (fun i => Dg.map a ≫ (hrep (u.app k) b).y n i)
-      (fun i => by rw [← Category.assoc, un Dg u a, Rep.w]) = Dg.map a ≫ (hrep (u.app k) b).y n i :=
-  amitsur_y_comp_desc _ _ _ _ _ _ _
 theorem κδ (n : ℕ) (j : J) (i : Fin (n + 1)) : (hrep (u.app j) b).δ n i ≫ (κ Dg c u v hv b (n + 1)).ι.app j =
     (κ Dg c u v hv b n).ι.app j ≫ (hrep v b).δ n i :=
   nerveRep_hom_ext _ _ (by rw [← Category.assoc, Rep.hx, κ_x, ← Category.assoc, κ_x, Rep.hx])
@@ -1258,11 +1254,6 @@ noncomputable section
 attribute [local instance] alg
 variable {p : ℕ} [Fact p.Prime] {B : Pf p} (L : B.LaurentCoverData) (c0 : TorsionFreeUnder B)
 abbrev GG (B : Pf p) : Fab (TorsionFreeUnder B) := (ab (Fl p)).obj (TorsionFreeUnder.π B ⋙ F0 p)
-theorem sc_app {h : TorsionFreeUnder B ⥤ Type} (φ : FreeAbelianFunctor.obj h ⟶ GG B) (r : Fl p) (c : TorsionFreeUnder B) (x) :
-    (show (F0 p).obj c.E from ((φ ≫ sc (TorsionFreeUnder.π B ⋙ F0 p) r).app c x).down) =
-      r • (show (F0 p).obj c.E from (φ.app c x).down) := rfl
-theorem GG_map_up {c c' : TorsionFreeUnder B} (m : c ⟶ c') (w : (F0 p).obj c.E) :
-    ((GG B).map m (ULift.up w)).down = (F0 p).map m.1 w := rfl
 theorem v12 (c : TorsionFreeUnder B) : ReceivesMapFrom L.a1 c ∧ ReceivesMapFrom L.a2 c ↔ ReceivesMapFrom (L.a1 ≫ L.b1) c := by
   constructor
   · rintro ⟨⟨y1, e1⟩, ⟨y2, e2⟩⟩
@@ -1343,8 +1334,6 @@ theorem mk_eq {C : Pf p} {a b : C.T} : (mk a : (F0 p).obj C) = mk b ↔ a - b �
 variable (K1 : CorepresentingData c0 L.a1 (ReceivesMapFrom L.a1) (receivesMapFrom_of_hom L.a1)) (K2 : CorepresentingData c0 L.a2 (ReceivesMapFrom L.a2) (receivesMapFrom_of_hom L.a2))
   (K12 : CorepresentingData c0 (L.a1 ≫ L.b1) (fun c => ReceivesMapFrom L.a1 c ∧ ReceivesMapFrom L.a2 c)
     fun a e => ⟨receivesMapFrom_of_hom L.a1 a e.1, receivesMapFrom_of_hom L.a2 a e.2⟩)
-theorem app_comp {h h' : TorsionFreeUnder B ⥤ Type} (α : FreeAbelianFunctor.obj h ⟶ FreeAbelianFunctor.obj h') (φ : FreeAbelianFunctor.obj h' ⟶ GG B) (c : TorsionFreeUnder B) (x) :
-    (α ≫ φ).app c x = φ.app c (α.app c x) := rfl
 include K1 K2 K12 in
 theorem H0 : ∀ s ∈ sc (TorsionFreeUnder.π B ⋙ F0 p) '' S0 p, ∀ φ : FreeAbelianFunctor.obj (hD c0.β) ⟶ GG B,
     FreeAbelianFunctor.map (ιU (h := hD c0.β) (receivesMapFrom_of_hom L.a1) (receivesMapFrom_of_hom L.a2)) ≫ φ = 0 → φ ≫ s = 0 := by
@@ -1595,7 +1584,6 @@ def amitsurNerveCorepresentation (n : ℕ) : CorepresentationOver (((corepresent
       · change u ≫ X.y n i ≫ m = 𝟙 B ≫ r.e (hX.elementsMk c x) z
         rw [← Category.assoc, X.w, Category.id_comp, Category.id_comp]; exact hz.symm
       · exact X.lift_eq_of_comp_eq (corepresentationFamily r) hTE n (hX.elementsMk c x) _ m hz.symm fun i => rfl
-theorem amitsurNerveCorepresentation_fam (n : ℕ) : corepresentationFamily (amitsurNerveCorepresentation r X n) = X.fam (corepresentationFamily r) hTE n := rfl
 theorem a0_ex (hB : B.IsTiltParameterTorsionFree) (h0 : (X.A 0).IsTiltParameterTorsionFree) : ∃ a0 : X.A 0 ⟶ B, X.x 0 ≫ a0 = 𝟙 B ∧ a0 ≫ X.x 0 = 𝟙 _ := by
   obtain ⟨a0, ⟨h1, -⟩, -⟩ := X.univ 0 B hB (𝟙 B) Fin.elim0 fun i => i.elim0
   obtain ⟨a', -, hu⟩ := X.univ 0 _ h0 (X.x 0) Fin.elim0 fun i => i.elim0
@@ -1818,7 +1806,6 @@ abbrev AinfDefiningIdeal : Ideal (Ainf p) := Ideal.span {(p : Ainf p), tm (pb p)
 def cw {B : Pf p} (w : B.W) : B.T := WittVector.constantCoeff (show WittVector p B.T from w)
 theorem wittConstCoeff_add {B : Pf p} (x y : B.W) : cw (x + y) = cw x + cw y := map_add WittVector.constantCoeff _ _
 theorem wittConstCoeff_sub {B : Pf p} (x y : B.W) : cw (x - y) = cw x - cw y := map_sub WittVector.constantCoeff _ _
-theorem wittConstCoeff_mul {B : Pf p} (x y : B.W) : cw (x * y) = cw x * cw y := map_mul WittVector.constantCoeff _ _
 theorem wittConstCoeff_smul {B : Pf p} (a : Ainf p) (w : B.W) : cw (a • w) = B.s (a.coeff 0) * cw w := by
   change WittVector.constantCoeff (WittVector.map B.s a * (show WittVector p B.T from w)) = _
   rw [map_mul]; congr 1

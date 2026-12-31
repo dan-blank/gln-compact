@@ -567,7 +567,6 @@ theorem compLeft_mem_harmonicCochains (T : g.π.E →L[ℂ] g.π.E) (hT : ∀ x 
 
 def rj (x : Gf) : Module.End ℂ (Finset ι × δ → g.π.E) :=
   ((g.π.ρ (g.j2 x)).toContinuousLinearEquiv.toContinuousLinearMap : g.π.E →ₗ[ℂ] g.π.E).compLeft _
-theorem rj_apply₂ (x : Gf) (c : Finset ι × δ → g.π.E) (p) : rj g x c p = g.π.ρ (g.j2 x) (c p) := rfl
 theorem rj_mem_harmonicCochains (x : Gf) {c} (hc : c ∈ HarmonicCochains g w) : rj g x c ∈ HarmonicCochains g w :=
   compLeft_mem_harmonicCochains g w (g.π.ρ (g.j2 x)).toContinuousLinearEquiv.toContinuousLinearMap (fun a v => (rcomm g a x v).symm)
     (fun v hv => (SmoothVectorRep g.π g.j2 x ⟨v, hv⟩).2) hc
@@ -650,17 +649,10 @@ theorem CI_FU (U : Subgroup Gf) : g.π1.IsClosedInvariant (LevelFixedVectors₄ 
   rw [← rcomm, hv u hu]⟩
 instance (U : Subgroup Gf) : (LevelFixedVectors₄ g U).HasOrthogonalProjection :=
   haveI := (isClosed_FU g U).completeSpace_coe; inferInstance
-abbrev πU (U : Subgroup Gf) : UnitaryContinuousRep G := g.π1.sub (CI_FU g U)
 theorem P1 (U : Subgroup Gf) (x : G) (v : g.π.E) :
     (LevelFixedVectors₄ g U).starProjection (g.π.ρ (g.j1 x) v) = g.π.ρ (g.j1 x) ((LevelFixedVectors₄ g U).starProjection v) :=
   proj_comm _ (g.π.ρ (g.j1 x)) (fun v hv => (CI_FU g U).2 x v hv) (fun v hv => by
     rw [symm_eq, ← map_inv]; exact (CI_FU g U).2 x⁻¹ v hv) v
-theorem P2 (U : Subgroup Gf) {u} (hu : u ∈ U) (v : g.π.E) :
-    (LevelFixedVectors₄ g U).starProjection (g.π.ρ (g.j2 u) v) = (LevelFixedVectors₄ g U).starProjection v := by
-  rw [proj_comm _ _ (fun v hv => by rw [hv u hu]; exact hv) (fun v hv => by
-    rw [symm_eq, ← map_inv, hv _ (U.inv_mem hu)]; exact hv)]
-  exact (LevelFixedVectors₄ g U).starProjection_apply_mem v u hu
-
 section cpt
 theorem opW {W : Submodule ℂ g.π.E} (hW : g.π1.IsClosedInvariant W) {a : G → ℂ} (ha : Integrable a g.μG) (v : W) :
     ((g.π1.sub hW).op g.μG ha v : g.π.E) = g.π1.op g.μG ha v := by
@@ -950,7 +942,6 @@ theorem compLeft_PZ_mem_Hm (hZ : g.π.IsClosedInvariant Z) {c} (hc : c ∈ Harmo
     show g.π.ρ (g.j2 h) (InvariantSubspaceProjection g hZ v) = InvariantSubspaceProjection g hZ v; rw [← PZ_rho_comm, e]) hc
 def HarmonicCochainProjection (hZ : g.π.IsClosedInvariant Z) : Module.End ℂ (HarmonicCochains g w) :=
   ((InvariantSubspaceProjection g hZ : g.π.E →ₗ[ℂ] g.π.E).compLeft (Finset ι × δ)).restrict fun c hc => compLeft_PZ_mem_Hm g w hZ hc
-theorem QZ_apply (hZ : g.π.IsClosedInvariant Z) (c : HarmonicCochains g w) (p) : (HarmonicCochainProjection g w hZ c).1 p = InvariantSubspaceProjection g hZ (c.1 p) := rfl
 def levelFixedHarmonicCochains (U : Subgroup Gf) : Submodule ℂ (HarmonicCochains g w) where
   carrier := {c | ∀ p, c.1 p ∈ LevelFixedVectors₄ g U}
   zero_mem' p := zero_mem _

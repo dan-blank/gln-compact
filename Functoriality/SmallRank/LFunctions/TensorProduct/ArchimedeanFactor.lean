@@ -187,9 +187,6 @@ theorem maps_tw {𝕜 : Type} [RCLike 𝕜] {μ : Hecke k} (hμ : Fin0 μ) {j : 
     simpa [mulFn] using this
 theorem finitePart_det_realPlace_eq_one (w : RP k) (g) : (adelicDet (jR w g : GA k (Fin n))).2 = 1 := by simp [adelicDet, jR]
 theorem finitePart_det_complexPlace_eq_one (w : CP k) (g) : (adelicDet (jC w g : GA k (Fin n))).2 = 1 := by simp [adelicDet, jC]
-theorem same_tw {μ : Hecke k} (hμ : Fin0 μ) (π : Cusp k (Fin n)) : RankinSelbergTheory.SameInf (π.tw μ) π :=
-  ⟨fun w => let ⟨M, _, i, m⟩ := (RankinSelbergTheory.WhittakerModels.same_self π).1 w; ⟨M, ⟨i, maps_tw hμ (finitePart_det_realPlace_eq_one w) m⟩, i, m⟩,
-    fun w => let ⟨M, _, i, m⟩ := (RankinSelbergTheory.WhittakerModels.same_self π).2 w; ⟨M, ⟨i, maps_tw hμ (finitePart_det_complexPlace_eq_one w) m⟩, i, m⟩⟩
 theorem maass_tw {μ : Hecke k} (hμ : Fin0 μ) {π : Cusp k (Fin 2)} {e u₁ u₂} (h : RankinSelbergTheory.MaassInf π e u₁ u₂) :
     RankinSelbergTheory.MaassInf (π.tw μ) e u₁ u₂ :=
   ⟨fun w => let ⟨P, l, g, m⟩ := h.1 w; ⟨P, l, g, maps_tw hμ (finitePart_det_realPlace_eq_one w) m⟩,
@@ -622,9 +619,6 @@ theorem lp_supp (I : In) (hC : IrreducibleProductProperties) (ζ : CF k) (v : Pl
   have e3 : ((supp (localComponentClass ζ.f v)).map (tw χ)).bind supp = supp (tw χ (localComponentClass ζ.f v)) := by
     rw [supp_tw kχ hp]; exact bind_support_of_cuspidal (cu.tw kχ)
   rw [(hC _ _ _ G (gn_map_tw kχ gs)).1 irr3 _ _ ((rank_class_twist kχ _).symm ▸ hp) (gπ.tw kχ) e3.symm hb gb, lPolynomialMultiset_singleton_right, supp_tw kχ hp]
-theorem dim_trivialChar_pos (v : Pl k) : 0 < dm (ch (1 : Chr (ptV k v))) := by
-  rw [dim_charClass (by exact continuous_const)]; exact one_pos
-theorem trivial_character_generic (v : Pl k) : IsGenericClass (ψv v) (ch (1 : Chr (ptV k v))) := (cuspidal_charClass (by exact continuous_const)).gp (standardAddChar_good v)
 theorem prod_Lp_eq_prod_supI_prod_locI (I : In) (hC : IrreducibleProductProperties) {X Z A : Isob k} {τ : CF k} {μ : Hecke k} {v : Pl k}
     (hsX : SphI X v) (hE : Exact1 A Z τ v) :
     ((twI μ X).map fun π => (A.map fun ρ => InverseLocalLPolynomial (ψv v) (localComponentClass π.f v) (localComponentClass ρ.f v)).prod).prod =

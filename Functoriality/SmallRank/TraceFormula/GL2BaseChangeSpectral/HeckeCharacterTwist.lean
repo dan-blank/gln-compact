@@ -160,7 +160,6 @@ theorem Xt_mul_left_of_inN (l : CP K → ℤ) (t : CP K → ℝ) {u : Archimedea
   refine Finset.prod_congr rfl fun v _ => ?_
   have : ((u * g).2 v).val.det = (g.2 v).val.det := ArchimedeanWhittakerTheory.GodementSections.EuclideanFourierIntegrals.glDet_unipotent_mul (hu.2 v) (g.2 v)
   rw [this]
-theorem Xt_eq_Cc_mul_I (l : CP K → ℤ) (t : CP K → ℝ) (h : ArchimedeanGL₃ K n) : ArchimedeanDetTwist l t h = ArchimedeanMatrixTwist l (fun w => t w * Complex.I) (rI h) := rfl
 theorem mul_char_det_mem_whittakerModel_twist {v : Pl K} {ρ : AutomorphicComparison.Rp (GLv (Fin n) v)} {ψ} {W : GLv (Fin n) v → ℂ} (h : W ∈ Wh ρ ψ) (c : (Fv K v)ˣ →* ℂˣ) :
     (fun g => W g * (c (GeneralLinearGroup.det g) : ℂ)) ∈ Wh (twC ρ (c.comp GeneralLinearGroup.det)) ψ := by
   obtain ⟨Λ, a, y, rfl⟩ := h

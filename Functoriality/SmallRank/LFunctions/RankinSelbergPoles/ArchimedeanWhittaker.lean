@@ -31,8 +31,6 @@ theorem modulusPower_inv (c : ℂ) (t) : lw c t⁻¹ = lw (-c) t := by
   rw [lw, lw, complexModulus_inv, Complex.ofReal_inv, Complex.cpow_neg, Complex.inv_cpow]
   rw [Complex.arg_ofReal_of_nonneg (zero_lt_LC t).le]
   exact Real.pi_pos.ne
-theorem modulusPower_add (c d : ℂ) (t) : lw (c + d) t = lw c t * lw d t :=
-  Complex.cpow_add _ _ (Complex.ofReal_ne_zero.2 (zero_lt_LC t).ne')
 theorem complexCharacter_zero_eq_modulusPower (u : ℂ) (t : ℂˣ) : chC 0 u (t : ℂ) = lw u t := by
   have r : 0 < ‖t.val‖ := norm_pos_iff.2 t.ne_zero
   have e : LC t = ‖t.val‖ * ‖t.val‖ := by simp [LC, sq]

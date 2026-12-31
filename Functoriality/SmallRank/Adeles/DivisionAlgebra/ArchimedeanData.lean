@@ -122,14 +122,6 @@ theorem ext_localProj {x y : Ad E ⊗[E] B} (h : ∀ w, pr B w x = pr B w y) : x
   ((Module.finBasis E B).baseChange (Ad E)).ext_elem fun i => FiniteAdeleRing.ext _ fun w => by
     rw [← repr_localProj, ← repr_localProj, h]
 
-theorem glue_repr {ι : Type} [Finite ι] (e : Module.Basis ι E B) (y : ∀ w, LocalAlgebraAt B w)
-    (h : {w | ¬ ∀ i, Valued.v ((e.baseChange (Ew E w)).repr (y w) i) ≤ 1}.Finite) :
-    ∃ x : Ad E ⊗[E] B, ∀ w, pr B w x = y w := by
-  refine ⟨(e.baseChange (Ad E)).equivFun.symm fun i => mkAd
-    (fun w => (e.baseChange (Ew E w)).repr (y w) i) (h.subset fun w hw h' => hw (h' i)), fun w => ?_⟩
-  refine (e.baseChange (Ew E w)).ext_elem fun i => ?_
-  rw [repr_localProj, ← Module.Basis.equivFun_apply, LinearEquiv.apply_symm_apply, mkAd_apply]
-
 theorem ae_repr {ι : Type} [Finite ι] (e : Module.Basis ι E B) (x : Ad E ⊗[E] B) :
     {w | ¬ ∀ i, Valued.v ((e.baseChange (Ew E w)).repr (pr B w x) i) ≤ 1}.Finite := by
   refine (Set.finite_iUnion fun i => ad_ae ((e.baseChange (Ad E)).repr x i)).subset fun w hw => ?_
@@ -148,9 +140,6 @@ theorem pr_singleAdelicAlgebra_ne {w u : Pl E} (hu : u ≠ w) (x : LocalAlgebraA
   | zero => simp
   | add x y h h' => simp [h, h']
   | tmul a b => simp [singleAdelicAlgebra, localProj_tmul, singleAdele_apply_of_ne hu]
-
-theorem cont_singleAdelicAlgebra (w : Pl E) : Continuous (singleAdelicAlgebra (B := B) w) :=
-  cont_tensor _ fun b => (cont_tmul b).comp (continuous_singleAdele w)
 
 end
 section
@@ -535,17 +524,6 @@ set_option linter.unusedSectionVars false
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 variable {E : Type} [Field E] [NumberField E]
   {B : Type} [DivisionRing B] [Algebra E B] [FiniteDimensional E B] {w : Pl E} {n : ℕ} {κ : Type} [Fintype κ]
-theorem ord_top (ψ : LocalAlgebraAt B w ≃ₐ[Ew E w] Matrix (Fin n) (Fin n) (Ew E w)) :
-    IsOpen (ordOf B ψ) ∧ IsCompact (ordOf B ψ) := by
-  let φ := (ψ.toLinearEquiv.trans (ofLinearEquiv (Ew E w)).symm).trans
-    (LinearEquiv.curry (Ew E w) (Ew E w) (Fin n) (Fin n)).symm
-  have : ordOf B ψ = {x | ∀ i, φ x i ∈ {a : Ew E w | Valued.v a ≤ 1}} :=
-    Set.ext fun x => ⟨fun h i => h i.1 i.2, fun h i j => h (i, j)⟩
-  rw [this]
-  exact ⟨box_open φ (int_open w), box_cpt φ (int_cpt w)⟩
-theorem lat_top (e : Module.Basis κ E B) (w : Pl E) :
-    IsOpen (localBasisLattice e w : Set (LocalAlgebraAt B w)) ∧ IsCompact (localBasisLattice e w : Set (LocalAlgebraAt B w)) :=
-  ⟨box_open (e.baseChange _).equivFun (int_open w), box_cpt (e.baseChange _).equivFun (int_cpt w)⟩
 theorem lat_ae (e : Module.Basis κ E B) (b : B) : {w | (1 : Ew E w) ⊗ₜ[E] b ∉ localBasisLattice e w}.Finite :=
   ae_repr e (1 ⊗ₜ b)
 theorem good_ae (hn : 0 < n) (e : Module.Basis κ E B) : ∃ T : Set (Pl E), T.Finite ∧ ∀ w ∉ T,
@@ -604,7 +582,6 @@ def Good.d (k : κ) (i j : Fin n) : Ad E :=
         exact this k)
 def Good.toMatrixAwayFromS (x : Ad E ⊗[E] B) : Matrix (Fin n) (Fin n) (Ad E) :=
   of fun i j => ∑ k, G.c i j k * (e.baseChange (Ad E)).repr x k
-theorem singleAdele_self (w : Pl E) (a : Ew E w) : singleTerm₂ w a w = a := by simp [singleTerm₂]
 theorem sgl_apply_of_ne {w u : Pl E} (h : u ≠ w) (a : Ew E w) : singleTerm₂ w a u = 0 := by
   simp [singleTerm₂, h]
 theorem ev_ap (w : Pl E) (x : Ad E) : ev w x = x w := rfl

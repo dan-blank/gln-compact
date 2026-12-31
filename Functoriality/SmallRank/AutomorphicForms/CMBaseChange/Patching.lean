@@ -13,9 +13,6 @@ variable {α : Type} (T : ℕ → α → α) (d : ℕ)
 def periodicOrbitSum (A : Multiset α) : Multiset α := ∑ j ∈ Finset.range d, A.map (T j)
 theorem periodicOrbitSum_add (A B : Multiset α) : periodicOrbitSum T d (A + B) = periodicOrbitSum T d A + periodicOrbitSum T d B := by
   simp [periodicOrbitSum, Multiset.map_add, Finset.sum_add_distrib]
-theorem periodicOrbitSum_mono {A B : Multiset α} (h : A ≤ B) : periodicOrbitSum T d A ≤ periodicOrbitSum T d B := by
-  obtain ⟨C, rfl⟩ := Multiset.le_iff_exists_add.1 h
-  rw [periodicOrbitSum_add]; exact Multiset.le_add_right _ _
 variable (hT : ∀ k l x, T (k + l) x = T l (T k x)) (h0 : ∀ x, T 0 x = x) (hd : ∀ x, T d x = x) (dp : 0 < d)
 include h0 dp in
 theorem le_periodicOrbitSum (A : Multiset α) : A ≤ periodicOrbitSum T d A := by

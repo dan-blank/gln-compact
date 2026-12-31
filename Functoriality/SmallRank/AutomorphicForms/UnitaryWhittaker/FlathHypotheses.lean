@@ -486,7 +486,6 @@ theorem th_th (x : MM n) : th (th x) = x := Matrix.ext fun a b => by
 theorem th_mul (x y : MM n) : th (x * y) = th y * th x := by
   simp only [th, conjTranspose_mul, Matrix.mul_assoc]
   rw [← Matrix.mul_assoc (OddFormMatrix n ℂ) (OddFormMatrix n ℂ), UnitaryLift.oddFormMatrix_mul_self, Matrix.one_mul]
-theorem th_one : th (1 : MM n) = 1 := by simp [th, UnitaryLift.oddFormMatrix_mul_self]
 theorem th_add (x y : MM n) : th (x + y) = th x + th y := by simp [th, Matrix.mul_add, Matrix.add_mul]
 theorem th_neg (x : MM n) : th (-x) = -th x := by simp [th]
 theorem th_smul (c : ℝ) (x : MM n) : th (c • x) = c • th x := Matrix.ext fun a b => by simp [th_apply]
@@ -510,7 +509,6 @@ theorem mem_of {x : MM n} (h : x * th x = 1) : x * OddFormMatrix n ℂ * xᴴ = 
   have := congrArg (· * OddFormMatrix n ℂ) h
   simpa only [th, Matrix.mul_assoc, UnitaryLift.oddFormMatrix_mul_self, Matrix.one_mul, Matrix.mul_one] using this
 def uOf (x : MM n) (h : x * th x = 1) : RealOddUnitary n := ⟨⟨x, th x, h, mul_eq_one_comm.1 h⟩, mem_of h⟩
-theorem uOf_val (x : MM n) (h) : (uOf x h).1.val = x := rfl
 theorem g_th (g : RealOddUnitary n) : g.1.val * th g.1.val = 1 := by
   have h : g.1.val * OddFormMatrix n ℂ * g.1.valᴴ = OddFormMatrix n ℂ := g.2
   have := congrArg (· * OddFormMatrix n ℂ) h
@@ -556,7 +554,6 @@ def uL : LG (UnitaryGroupTuple W n) (MatrixTuple W n) where
     rw [th_mul, th_mul, hX w, th_g (x w), th_g (x w)⁻¹, inv_inv]
     simp [Matrix.mul_assoc]
 theorem mem_g {X : MatrixTuple W n} : X ∈ (uL W n).g ↔ ∀ w, th (X w) = -X w := Iff.rfl
-theorem r_ap (g : UnitaryGroupTuple W n) (w) : (uL W n).r g w = (g w).1.val := rfl
 theorem graph : Graph (uL W n) := by
   let κ : MatrixTuple W n →ₗ[ℝ] (uL W n).g := (LinearMap.id - thL.compLeft W).codRestrict _ fun a => mem_g.2 fun w => by
     show th (a w - th (a w)) = -(a w - th (a w))
@@ -609,7 +606,6 @@ variable {W : Type} [Fintype W] {n : ℕ}
 abbrev PP (n : ℕ) := Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) ℂ
 def rh : MM n ≃ₐ[ℝ] PP n := reindexAlgEquiv ℝ ℂ (ixE n)
 theorem rh_apply_eq_reindex (x : MM n) (i j) : rh x i j = x ((ixE n).symm i) ((ixE n).symm j) := rfl
-theorem rh_apply_ixE (x : MM n) (a b) : rh x (ixE n a) (ixE n b) = x a b := by simp [rh_apply_eq_reindex]
 theorem sw_ixE_symm_eq_rev (i : Fin (2 * n + 1)) : sw ((ixE n).symm i) = (ixE n).symm i.rev := (ixE n).injective (by simp [index_indexSwap_eq_rev])
 def Th (x : PP n) : PP n := of fun i j => conj (x j.rev i.rev)
 theorem rh_th_eq_Th_rh (x : MM n) : rh (th x) = Th (rh x) := Matrix.ext fun i j => by
@@ -670,7 +666,6 @@ theorem D_sq : DD n * DD n = 1 := by
 theorem matrixConj_mul₄ (x y : MM n) : cj (x * y) = cj x * cj y := Matrix.map_mul
 theorem matrixConj_one₃ : cj (1 : MM n) = 1 := Matrix.map_one _ (map_zero _) (map_one _)
 theorem matrixConj_adjoint_comm (x : MM n) : cj (th x) = th (cj x) := Matrix.ext fun a b => by simp [cj, th_apply]
-theorem matrixConj_involutive (x : MM n) : cj (cj x) = x := Matrix.ext fun a b => by simp [cj]
 theorem conj_sign₂ (a : OddUnitaryIndex n) : conj (ee a) = ee a := by simp [ee]
 theorem th_D : th (DD n) = DD n := Matrix.ext fun a b => by
   rw [th_apply, DD]
@@ -1451,7 +1446,6 @@ def complexMatrixTuple : (OddUnitaryIndex n → OddUnitaryIndex n → Archimedea
   toFun M := fun c => Matrix.of fun i j => (M i j).2 c
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-theorem complexMatrixTuple_toMixedMatrix (X : MatrixTuple (AutomorphicRepresentationsGL.CP E) n) : complexMatrixTuple (toR X) = X := rfl
 theorem pFh_cont : Continuous fun h : FiniteAdelicSubgroup E n => pF h.1.1 :=
   (SymplecticTransfer.glMap_cont continuous_snd).comp (continuous_subtype_val.comp continuous_subtype_val)
 theorem jG_pF_eq_self (h : FiniteAdelicSubgroup E n) : jG (((1, 1), pF h.1.1) : AutomorphicRepresentationsGL.GA E (OddUnitaryIndex n)) = h.1.1 := by
@@ -1675,7 +1669,6 @@ def SmoothedFunctionSubspace (m : BorelRadicalQuotientMeasure E n) (σ : Submodu
 variable {𝒩 : Set (Subgroup (AdelicOddUnitary E n))} {σ : Submodule ℂ (AdelicOddUnitary E n → ℂ)}
 def SmoothedVectorSubspace (hC : ClosedInv (ΓG E n) 𝒩 m.μ m.D σ) : Submodule ℂ (HS hC) :=
   ((SmoothedFunctionSubspace m σ).comap σ.subtype).map (jH hC)
-theorem mem_smoothedVectorSubspace (hC : ClosedInv (ΓG E n) 𝒩 m.μ m.D σ) {x} : x ∈ SmoothedVectorSubspace hC ↔ ∃ t : σ, SmV m σ t.1 ∧ jH hC t = x := Iff.rfl
 theorem lcF (H : Hyp ψ m) : LocallyCompactSpace (FiniteAdelicSubgroup E n) := by
   obtain ⟨J, Jo, Jk, -⟩ := H.fl.lg _ Filter.univ_mem
   exact Jk.locallyCompactSpace_of_mem_nhds_of_group (Jo.mem_nhds J.one_mem)

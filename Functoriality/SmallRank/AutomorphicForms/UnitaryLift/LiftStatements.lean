@@ -35,10 +35,6 @@ structure IsLift (𝒲 : WMs E n) (a : AutomorphicRepresentationsGL.CP E → ℤ
   split : ∀ v, Split v → ∀ w : Ov v, IsIsomorphicViaPlace w (𝒲 v) (τ.loc w.1)
   unr : ∀ᶠ v in cofinite, ¬ Split v → ∀ z, AutomorphicRepresentationsGL.Sp.SubFn (unramifiedPrincipalSeriesInert v z) (𝒲 v) → AutomorphicRepresentationsGL.HeckeM (τ.loc (chosenPlaceAbove₂ v).1) (uEig z)
   exp : ∀ v, ¬ Split v → ∀ θ, 0 ≤ θ → HasJacquetExponentsBoundedBy (τ.loc (chosenPlaceAbove₂ v).1) θ → OddUnitaryExponentBound (𝒲 v) θ
-def ULift : Prop := ∀ n : ℕ, 1 ≤ n → ∃ k0 : ℕ, ∀ (E : Type) [Field E] [NumberField E] [IsCMField E], Unr E →
-  ∀ (κ : ℝ) (ψ : UnramifiedTraceCharacter E) (m : BorelRadicalQuotientMeasure E n) (σ0 : Sigma0 ψ n κ) (a : AutomorphicRepresentationsGL.CP E → ℤ) (k : AutomorphicRepresentationsGL.CP E → ℕ), (∀ w, k0 ≤ k w) →
-  (∀ w, UnitaryWhittaker.InfChar (σ0.re w) fun i => apL n (a w) (k w) (ixE n i)) →
-  ∀ σ 𝒲 z, InT m σ0 σ 𝒲 z → ∃ τ, IsLift 𝒲 a k τ
 def StandardAdditiveCharacterExists : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k], ∃ ψ : UnramifiedTraceCharacter k, (∀ w, ψ.loc w = AutomorphicTensorProduct.ψv w) ∧
   ∀ (n : ℕ) w, ∃ c : ℂ, c ≠ 0 ∧ ψ.re (n := n) w = UnitaryWhittaker.unitaryGenericCharacter n c c
 def UnramifiedCMComparison : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k], (AutomorphicTensorProduct.IsUnramifiedCMField k → Unr k) ∧ ∀ w : Pl k, AutomorphicTensorProduct.cv w = cP w
@@ -49,8 +45,6 @@ def UnitaryCuspFamilyBoundExists : Prop := ∀ (k : CharactersWithLocalCondition
   ∃ θ < (1 / 2 : ℝ), 0 ≤ θ ∧ FamBd (π.loc w) θ
 def ExponentBoundOfFamilyBound : Prop := ∀ (K : Type) [Field K] [NumberField K] (w : Pl K) (N : ℕ) (ρ : Rp (GLv (Fin N) w)) θ,
   0 < N → FamBd ρ θ → HasJacquetExponentsBoundedBy ρ θ
-def SplitPlaceExponentBound : Prop := ForAllCMPlaces fun _ _ _ _ n v ψ => Split v → ∀ (𝒲 : Submodule ℂ (LocalOddUnitary n v → ℂ))
-  (ρ : ∀ w : Ov v, Rp (GLv (Fin (2 * n + 1)) w.1)) θ, (∀ w, IsIsomorphicViaPlace w 𝒲 (ρ w) ∧ HasJacquetExponentsBoundedBy (ρ w) θ) → OddUnitaryExponentBound 𝒲 θ
 def IsRankinSelbergLocalFactor {K : Type} [Field K] [NumberField K] {w : Pl K} {N : ℕ} (ρ : Rp (GLv (Fin N) w)) (ψ : AddChar (Fv K w) Circle)
     {ι : Type} [Fintype ι] [DecidableEq ι] (δ : SqInt w ι) (l : LF) : Prop :=
   AutomorphicRepresentationsGL.HasPairLAndEpsilonFactors ρ (AutomorphicRepresentationsGL.reindexToFin (AutomorphicComparison.squareIntegrableRep δ)) ψ l.P l.Pd fun s => l.c * (qv w : ℂ) ^ (-(l.k * s))
@@ -69,7 +63,6 @@ def AllL (Q : ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMF
 def LocalFactorsLiftProperties : Prop := AllL fun _ _ _ _ _ _ m σ0 ℒ => Lift m σ0 ℒ
 def LocalComponentsDetermined : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (ψ : UnramifiedTraceCharacter E) (m : BorelRadicalQuotientMeasure E n) σ 𝒲 𝒲',
   1 ≤ n → Unr E → IsCusp m σ → Generic ψ m σ → IsComp ψ m σ 𝒲 → IsComp ψ m σ 𝒲' → 𝒲 = 𝒲'
-def TMeasU : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ), 1 ≤ n → Nonempty (BorelRadicalQuotientMeasure E n)
 def ofIsobaricDatum {k : CharactersWithLocalConditions.Fld} [NumberField k] [IsCMField k] {S : Finset (Pl k)} {b0 : ℝ} (φ : AutomorphicTensorProduct.Datum S n b0) : Datum S n b0 :=
   ⟨φ.fam, φ.z, φ.lang, φ.bd, φ.unr⟩
 def NonVan0 : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (n : ℕ) (T : AutomorphicTensorProduct.Types k (2 * n + 1)), AutomorphicTensorProduct.IsUnramifiedCMField k →
@@ -194,12 +187,6 @@ theorem norm_conjugatePlaceMap (w : Ov v) (x) : ‖cw w x‖ = ‖x‖ := norm_c
 theorem ev_cs (w : Ov v) (x : SemilocalCompletion v) : evO (cO w) (star x) = cw w (evO w x) := semilocalEval_conjPlaceOver_star w x
 theorem ev_c (w : Ov v) (g : LocalOddUnitary n v) (a b) : evO (cO w) (M g a b) = cw w ((toGL w g)⁻¹.val b.rev a.rev) := by
   rw [← map_inv, toGL_val, M_inv_apply, ← ev_cs]; simp
-theorem toGL_inj (w : Ov v) : Function.Injective (toGL (n := n) w) := fun g h e => M_inj (by
-  ext a b
-  refine localAlgebra_ext fun u => ?_
-  rcases placeOver_eq_or_eq_conj w u with rfl | rfl
-  · rw [← toGL_val, e, toGL_val]
-  · rw [ev_c, ev_c, e])
 open Classical in
 def singleTerm₂ (w : Ov v) (c : Fv E w.1) : SemilocalCompletion v := mkA (Pi.single w c)
 @[simp] theorem eval_single_self (w : Ov v) (c) : evO w (singleTerm₂ w c) = c := by simp [singleTerm₂]
@@ -410,34 +397,6 @@ open Polynomial
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.WhittakerTypeLFactors
 variable {x : Pt} {ψ : AddChar x.K Circle} {n m : ℕ} {ρ : Rp (GLv (Fin n) x.v)} {ρ' : Rp (GLv (Fin m) x.v)}
   {P Pd : ℂ[X]} {ε : ℂ → ℂ}
-theorem twistByCharacter_det_one {ι : Type} [Fintype ι] [DecidableEq ι] (σ : Rp (GLv ι x.v)) : twC σ (dC ι 1) = σ :=
-  congrArg (Rp.mk σ.Y) (MonoidHom.ext fun g => by simp)
-theorem tw_neg {ι : Type} [Fintype ι] [DecidableEq ι] (σ : Rp (GLv ι x.v)) (y : ℂ) : (σ.tw y).tw (-y) = σ :=
-  congrArg (Rp.mk σ.Y) (MonoidHom.ext fun g => LinearMap.ext fun v => by
-    have : (‖g.val.det‖ : ℂ) ≠ 0 := by
-      have := (isUnit_iff_ne_zero.1 (g.isUnit.map Matrix.detMonoidHom)); exact_mod_cast norm_ne_zero_iff.2 this
-    simp [AutomorphicComparison.Rp.tw, smul_smul, ← Complex.cpow_add _ _ this])
-theorem sh_sh (c c' : ℂ) (P : ℂ[X]) : Ld.sh x.v c (Ld.sh x.v c' P) = Ld.sh x.v (c + c') P :=
-  WhittakerTypeLFactors.poly_ext (v := x.v) fun s => by
-    show evq x.v _ s = evq x.v _ s
-    rw [Ld.evalQPowNeg_shift, Ld.evalQPowNeg_shift, Ld.evalQPowNeg_shift, add_assoc]
-theorem sh_zero (P : ℂ[X]) : Ld.sh x.v 0 P = P := WhittakerTypeLFactors.poly_ext (v := x.v) fun s => by
-  show evq x.v _ s = evq x.v _ s
-  rw [Ld.evalQPowNeg_shift, add_zero]
-theorem localFactors_twist_left (G : GoodPsi x ψ) (g : ρ.Good) (g' : ρ'.Good) (y : ℂ) (L : HasPairLAndEpsilonFactors ρ ρ' ψ P Pd ε) :
-    HasPairLAndEpsilonFactors (ρ.tw y) ρ' ψ (Ld.sh x.v y P) (Ld.sh x.v (-y) Pd) fun s => ε (s + y) := by
-  have := le_tw (χ := nu x y) (χ' := 1) (z := y) (mul_one (nu x y)) g g' L
-  rwa [twistByCharacter_det_one, ← Lc.tw_eq] at this
-theorem le_tw_iff (G : GoodPsi x ψ) (g : ρ.Good) (g' : ρ'.Good) (y : ℂ) :
-    HasPairLAndEpsilonFactors (ρ.tw y) ρ' ψ P Pd ε ↔ HasPairLAndEpsilonFactors ρ ρ' ψ (Ld.sh x.v (-y) P) (Ld.sh x.v y Pd) fun s => ε (s - y) := by
-  constructor
-  · intro L
-    have := localFactors_twist_left G (Lc.good_tw g y) g' (-y) L
-    rw [tw_neg] at this
-    simpa [sub_eq_add_neg] using this
-  · intro L
-    have := localFactors_twist_left G g g' y L
-    simpa [sh_sh, sh_zero] using this
 theorem le_iso {τ : Rp (GLv (Fin n) x.v)} {τ' : Rp (GLv (Fin m) x.v)} (g : ρ.Good) (g' : ρ'.Good)
     (i : AutomorphicRepresentationsGL.IsIsomorphicRep ρ τ) (i' : AutomorphicRepresentationsGL.IsIsomorphicRep ρ' τ') : HasPairLAndEpsilonFactors ρ ρ' ψ P Pd ε ↔ HasPairLAndEpsilonFactors τ τ' ψ P Pd ε := by
   have gt := AutomorphicRepresentationsGL.CM.good_iso (repIso_symm₈ i) g
@@ -620,32 +579,6 @@ theorem fam_of {x : Pt} {N : ℕ} {ρ : Rp (GLv (Fin N) x.v)} (g : ρ.Good)
     rw [← invariantSubrepresentation_eq (Lc.induced_twist_zero_eq (fun j => AutomorphicComparison.squareIntegrableRep (δ' j)) fun j => ((t (ι j) : ℝ) : ℂ)) (AutomorphicComparison.rightInvariant_parabolicInducedSpace _ _ _) _]
     exact repIso_symm₈ I
 end UnitaryLift.LPolynomialDegreeBound
-end
-end
-section
-open NumberField Filter Matrix
-open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace UnitaryLift
-open AutomorphicRepresentationsGL WeilDeligneTheory LPolynomialDegreeBound
-open AutomorphicComparison (Rp GLv)
-theorem tFam (hE : RankinSelbergTheory.FiniteSegmentExponentBound) (hS : RankinSelbergTheory.Sha) : UnitaryCuspFamilyBoundExists := by
-  intro k _ N π w hN u
-  obtain ⟨g, gen⟩ := hS k N π w (LocalHarmonicAnalysis.StrongMultiplicityOne₂.psi w) hN (LocalHarmonicAnalysis.StrongMultiplicityOne₂.psi_cont w) (LocalHarmonicAnalysis.StrongMultiplicityOne₂.psi_ne w)
-  obtain ⟨β, π', Δ, hq, hu, iso⟩ := LocalHarmonicAnalysis.LinkedSegments.genericEqUnlinkedSegmentProduct_of_unlinkedIrreducible LocalHarmonicAnalysis.unlinkedSegmentsIrreducible₂ (WeilDeligneTheory.ptV k w) N (π.loc w) (LocalHarmonicAnalysis.StrongMultiplicityOne₂.psi w) hN g
-    ⟨LocalHarmonicAnalysis.StrongMultiplicityOne₂.psi_cont w, LocalHarmonicAnalysis.StrongMultiplicityOne₂.psi_ne w⟩ gen
-  have ht : ∀ i, ∃ t : ℝ, HasCentralExponent₄ (Δ i).σ t ∧ InD (π' i) t := fun i => by
-    have : Nonempty (β.B i) := Fintype.card_pos_iff.1 (LocalHarmonicAnalysis.WhittakerTypeLFactors.card_B i)
-    exact seg_data (hq i)
-  choose t ht using ht
-  have bd := hE k N π w β π' t hN u (fun i => ⟨_, _, _, hq i, (ht i).1⟩) (repIso_symm₈ iso)
-  obtain ⟨𝔣, s, sa, hs, s0, I⟩ := fam_of g hq hu iso (fun i => (ht i).2) (centralExponent_loc_zero_of_unitary π w u)
-  obtain ⟨θ, h1, h2, h3⟩ := common_bd s fun j => let ⟨i, e⟩ := hs j; e ▸ bd i
-  exact ⟨θ, h1, h2, 𝔣, s, sa, h3, s0, I⟩
-end UnitaryLift
 end
 end
 section

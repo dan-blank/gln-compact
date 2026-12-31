@@ -22,7 +22,6 @@ def RR : Representation ℂ G' (BoundedIntertwiners X π (j1 e)) where
   map_mul' a b := LinearMap.ext fun T => Subtype.ext (ContinuousLinearMap.ext fun u => by
     show π.ρ (j2 e (a * b)) _ = _
     rw [map_mul, π.mul]; rfl)
-theorem multiplicitySpaceRep_apply (b T u) : (RR e X π b T).1 u = π.ρ (j2 e b) (T.1 u) := rfl
 theorem eventually_RR_eq_one (lg : HasCompactOpenSubgroupBasis G') [h : FiniteDimensional ℂ (BoundedIntertwiners X π (j1 e))] : ∀ᶠ x in 𝓝 1, RR e X π x = 1 :=
   by
   obtain ⟨u, u0⟩ := @exists_ne _ X.nontriv 0

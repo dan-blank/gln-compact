@@ -185,22 +185,12 @@ def funTr (π : T →[G] U) (hfin : ∀ u, (π ⁻¹' {u}).Finite) : funRep Λ G
     · simp only [Set.Finite.mem_toFinset, Set.mem_preimage, Set.mem_singleton_iff] at ht ⊢
       rw [map_smul, ht, smul_inv_smul]⟩
 
-lemma funTr_apply (π : T →[G] U) (hfin : ∀ u, (π ⁻¹' {u}).Finite) (a : T → Λ) (u : U) :
-    ((funTr Λ π hfin).hom a : U → Λ) u = ∑ᶠ t ∈ π ⁻¹' {u}, a t := by
-  rw [finsum_mem_eq_finite_toFinset_sum _ (hfin u)]
-  exact CochainPullbackTrace.trLin_apply Λ π hfin a u
-
 end
 section
 variable (Λ : Type) [Field Λ] (G : Type) [Group G] (S : Type) [MulAction G S]
 
 def dualIso (n : ℕ) : groupCohomology (funRep Λ G S) n ≃ₗ[Λ] Module.Dual Λ (groupHomology (Rep.ofMulAction Λ G S) n) :=
   ShortComplexDuality.dualHomology (chainsOf Λ G S) (cochainsOf Λ G S) (pairCo Λ G S) pairCo_adj n
-
-theorem dualIso_pi (n : ℕ) (z : (cochainsOf Λ G S).cycles n) (w : (chainsOf Λ G S).cycles n) :
-    dualIso Λ G S n ((cochainsOf Λ G S).homologyπ n z) ((chainsOf Λ G S).homologyπ n w) =
-      pairCo Λ G S n ((cochainsOf Λ G S).iCycles n z) ((chainsOf Λ G S).iCycles n w) :=
-  ShortComplexDuality.dualHomology_pi _ _ _ _ n z w
 
 variable {Λ G} {T U : Type} [MulAction G T] [MulAction G U]
 
@@ -1352,8 +1342,6 @@ def an (U : UniformisationData₃ Λ G D) : CompactAnalyticModel U := Classical.
 def cohomologyDegreeCast {X : SmallScheme₂} (K : EtaleCohomologyTheory.D Λ X) {a b : ℤ} (e : a = b) : EtaleHypercohomology K a ≃ₗ[Λ] EtaleHypercohomology K b := by
   subst e; exact LinearEquiv.refl _ _
 
-theorem cohomologyDegreeCast_refl {X : SmallScheme₂} (K : EtaleCohomologyTheory.D Λ X) (a : ℤ) (c : EtaleHypercohomology K a) : cohomologyDegreeCast K (rfl : a = a) c = c := rfl
-
 def E1 (A : CompactAnalyticModel U) (m : ℤ) : EtaleHypercohomology U.J m ≃ₗ[Λ] EtaleHypercohomology (LocalHomeoSheafComplex Λ (B h A).im) m :=
   LinearEquiv.ofBijective ((ext h.hH h.hP h.hO A).actLinearMap m m (zero_add m))
     (ext_acyc h.hH h.hP h.hO A h.hPt h.hCA h.closedPointIsoCriterion₂ m m (zero_add m))
@@ -1398,14 +1386,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 open BarComplexFibres OpenPartExtension ExtensionAcyclicity BarChainComplex BarCohomologyComparison
-section iota
-variable (Λ : Type) [CommRing Λ]
-def StIotaNat : Prop := ∀ (T T' : Type) [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T'] (φ : C(T', T))
-  (q q' : LocalHomeoOver T') (c : q'.E → q.E) (hc : Continuous c) (hq : ∀ x, q.q (c x) = q'.q x)
-  (h : IsLocalHomeomorph (φ ∘ q.q)) (h' : IsLocalHomeomorph (φ ∘ q'.q)),
-  freeSheafPushforward (Λ := Λ) (q := q.push φ h) (q' := q'.push φ h') c hc (fun x => congrArg φ (hq x)) ≫ iota φ q h =
-    iota φ q' h' ≫ (push Λ (spc φ)).map (freeSheafPushforward c hc hq)
-end iota
 section
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D] {n : ℕ}
   (h : Hy Λ G D n)

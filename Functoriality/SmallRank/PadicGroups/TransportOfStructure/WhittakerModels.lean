@@ -169,25 +169,6 @@ theorem below_aut_inj (σ : k ≃+* k) : Function.Injective (below σ.toRingHom 
   have hb := (over_below σ b).eq
   rw [e] at ha
   exact (AutomorphicRepresentationsGL.plE σ).injective (ha.symm.trans hb)
-theorem addChar_isSplitCompletionIso_aut {σ : k ≃+* k} {u v : AutomorphicTensorProduct.Pl k} {e : (ptV k u).K ≃+* (ptV k v).K} (hs : IsSplitCompletionIso σ.toRingHom u v e)
-    (b : (ptV k u).K) : ψv v (e b) = ψv u b := by
-  have hu : below σ.toRingHom v = u := below_of_ex hs
-  have ps : WeilDeligneTheory.F.Std (K := k) (v := v) (ψv v) := WeilDeligneTheory.F.psi_std (ptV k v)
-  have std : WeilDeligneTheory.F.Std (K := k) (v := u) ((ψv v).compAddMonoidHom e.toAddMonoidHom) := by
-    refine ⟨fun y hy => ?_, fun a ha => ?_⟩
-    · show ψv v (e y) = 1
-      exact ps.1 _ ((le_of_eq (valuation_isSplitCompletionIso hs y)).trans hy)
-    · show ψv v (e (algebraMap k (u.adicCompletion k) a)) = _
-      have h2 : e (algebraMap k (u.adicCompletion k) a) = algebraMap k (v.adicCompletion k) (σ a) := hs.2 a
-      rw [h2]
-      refine (ps.2 (σ a) fun w hw => ?_).trans ?_
-      · rw [(over_below σ w).val a]
-        exact ha _ fun e' => hw (below_aut_inj σ (e'.trans hu.symm))
-      · simp only [WeilDeligneTheory.F.eT, AddChar.coe_mk]
-        rw [show σ a = σ.toRatAlgEquiv a from rfl, Algebra.trace_eq_of_algEquiv]
-  have pu : WeilDeligneTheory.F.Std (K := k) (v := u) (ψv u) := WeilDeligneTheory.F.psi_std (ptV k u)
-  have := pu.uniq std
-  exact (DFunLike.congr_fun this b).symm
 end BaseChangeAndInduction
 end
 end

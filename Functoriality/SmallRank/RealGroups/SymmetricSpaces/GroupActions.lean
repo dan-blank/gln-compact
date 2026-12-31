@@ -1066,8 +1066,6 @@ theorem unitaryColumn_mul (a b : UUq E) (j : UnitaryLift.EvenUnitaryIndex 2) : u
   simp only [unitaryColumn, mat_mul', mul_apply, mulVec, dotProduct]
 theorem unitaryColumn_eq_mulVec_single (a : UUq E) (j : UnitaryLift.EvenUnitaryIndex 2) : unitaryColumn a j = UnitaryLift.mat a *ᵥ Pi.single j 1 := by
   rw [mulVec_single_one]; rfl
-theorem unitaryColumn_one (j : UnitaryLift.EvenUnitaryIndex 2) : unitaryColumn (1 : UUq E) j = Pi.single j 1 := by
-  rw [unitaryColumn_eq_mulVec_single, mv_one]
 theorem single_ne_zero' (j : UnitaryLift.EvenUnitaryIndex 2) : (Pi.single j 1 : UnitaryLift.EvenUnitaryIndex 2 → E) ≠ 0 := by
   intro h
   have := congrFun h j

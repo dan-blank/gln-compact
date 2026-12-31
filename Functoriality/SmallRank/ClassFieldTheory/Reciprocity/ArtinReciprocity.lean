@@ -531,14 +531,6 @@ lemma exists_artinMap_cyclotomicChar (hW : T.WeakApproximation₃) (hO : T.OpenS
   obtain ⟨ω, h⟩ := exists_artinMap_cyclotomicChar_rat hW m
   obtain ⟨n, hn⟩ := hI ⊥ k bot_le
   exact ⟨_, h.norm hO hn⟩
-theorem cycRec (hW : T.WeakApproximation₃) (hO : T.OpenSub) (hI : T.ExistsIdeleNorm) : T.CycRec := fun k _ m hm => by
-  have : NeZero m := ⟨hm.ne'⟩
-  obtain ⟨ω, h⟩ := exists_artinMap_cyclotomicChar hW hO hI k m
-  refine ⟨ω, h.1, fun v hv a q hq => ?_⟩
-  obtain ⟨P, h1, h2, h3, φ, h4⟩ := exists_prime_over_and_frobenius v
-  rw [h.2 v P h1 h2 (h3 m hv) φ h4]
-  congr 1
-  exact Units.ext ((modCyclotomicChar_frobenius (h3 m hv) h4).trans ((congrArg _ (residueCard_eq_absNorm₄ h2)).trans hq.symm))
 lemma fac {Γ B : Type} [Group Γ] [Group B] (f : Γ →* B) (χ : Γ →* A) (h : ∀ g, f g = 1 → χ g = 1) :
     ∃ c : f.range →* A, c.comp f.rangeRestrict = χ :=
   ⟨f.rangeRestrict.liftOfSurjective f.rangeRestrict_surjective ⟨χ, fun g hg => h g (congrArg Subtype.val hg)⟩,
@@ -829,7 +821,6 @@ lemma exists_artinMap_of_finite_level (H : Hyp) (l : CharacterHasFiniteLevel χ)
   exact ⟨_, (h.comp χ.range.subtype).mono fun P _ u g hg => Subtype.ext (u g hg)⟩
 end ClassFieldsTheory.R
 namespace ClassFieldsTheory
-theorem cycRec (hW : T.WeakApproximation₃) (hO : T.OpenSub) (hI : T.ExistsIdeleNorm) : T.CycRec := R.cycRec hW hO hI
 theorem recip (hW : T.WeakApproximation₃) (hO : T.OpenSub) (hI : T.ExistsIdeleNorm) (hG : T.NormGroupProperties) (hL : T.LocalNormSubgroupOpen) (h1 : T.FirstInequality)
     (h2 : T.SecondInequality) : T.Recip := fun k L _ a A _ χ c => by
   have H : R.Hyp := ⟨hW, hO, hI, hG, hL, h1, h2⟩

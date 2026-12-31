@@ -23,8 +23,6 @@ theorem Nu_zero : UpperUnipotent₂ (0 : R) = 1 := Units.ext (by simp [Nu_val, M
 theorem lowerUnipotent_zero : LowerUnipotentMatrix₂ (0 : R) = 1 := Units.ext (by simp [lowerUnipotent_val, Matrix.one_fin_two])
 theorem lowerUnipotent_add (a b : R) : LowerUnipotentMatrix₂ (a + b) = LowerUnipotentMatrix₂ a * LowerUnipotentMatrix₂ b :=
   Units.ext (by simp [lowerUnipotent_val, Matrix.mul_fin_two, add_comm])
-theorem Nu_add (a b : R) : UpperUnipotent₂ (a + b) = UpperUnipotent₂ a * UpperUnipotent₂ b :=
-  Units.ext (by simp [Nu_val, Matrix.mul_fin_two, add_comm])
 theorem Y_val (m n : R) : (LowerUnipotentMatrix₂ n * UpperUnipotent₂ m).val = !![1, m; n, 1 + m * n] :=
   by simp [lowerUnipotent_val, Nu_val, Matrix.mul_fin_two, mul_comm, add_comm]
 theorem map_Nu {S : Type} [CommRing S] (f : R →+* S) (m : R) :

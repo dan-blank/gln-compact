@@ -102,12 +102,6 @@ variable {k L : Fld} [NumberField k] [NumberField L] (h : k ≤ L) (v : HeightOn
 def placesOver₅ : Finset (HeightOneSpectrum (𝓞 L)) := F.PlacesOverHom (IntermediateField.inclusion h).toRingHom v
 theorem mem_plOver {w} : w ∈ placesOver₅ h v ↔ w.asIdeal.comap
     (RingOfIntegers.mapRingHom (IntermediateField.inclusion h).toRingHom) = v.asIdeal := F.mem_placesOverHom
-theorem tr_sum (a : L) : letI := (IntermediateField.inclusion h).toRingHom.toAlgebra
-    algebraMap k (v.adicCompletion k) (Algebra.trace k L a) =
-      ∑ w ∈ placesOver₅ h v, (ptV k v).tr (ptV L w) (algebraMap L (w.adicCompletion L) a) := by
-  rw [← Finset.sum_coe_sort]
-  exact (F.trace_sum v a).trans (Finset.sum_congr rfl fun w _ =>
-    (F.tr_eq (x := ptV k v) (y := ptV L w.1) h (F.isContinuousExtension_placesOverHom w) _).symm)
 theorem norm_eq_prod_localNorm₂ (a : L) : letI := (IntermediateField.inclusion h).toRingHom.toAlgebra
     algebraMap k (v.adicCompletion k) (Algebra.norm k a) =
       ∏ w ∈ placesOver₅ h v, (ptV k v).nm (ptV L w) (algebraMap L (w.adicCompletion L) a) := by

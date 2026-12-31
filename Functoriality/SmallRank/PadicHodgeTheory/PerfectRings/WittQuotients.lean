@@ -64,7 +64,6 @@ variable {p : ℕ} [Fact p.Prime]
 namespace G
 
 abbrev PowXiIdeal (n : ℕ) : Ideal (Ainf p) := span {(p : Ainf p) ^ n, xi p}
-abbrev WittVectorModule (B : Pf p) : Type := B.W
 abbrev PowXiSubmodule (B : Pf p) (n : ℕ) : Submodule (Ainf p) B.W := PowXiIdeal (p := p) n • ⊤
 
 abbrev wv (B : Pf p) (y : B.W) : WittVector p B.T := y
@@ -256,8 +255,6 @@ def AmaxModPFunctor : Pf p ⥤ ModuleCat.{0} (Ainf p) where
       map_smul' := fun a x => (Pf.Mqm f 1).toLinearMap.map_smul (algebraMap (Ainf p) (AmaxRing p) a) x }
   map_id B := by ext x; exact congrArg (fun g => g.hom x) ((AmaxModPowFunctor p 1).map_id B)
   map_comp f g := by ext x; exact congrArg (fun g => g.hom x) ((AmaxModPowFunctor p 1).map_comp f g)
-
-theorem MA_map_eq_Mn_map {B C : Pf p} (f : B ⟶ C) (z : B.AmaxModPow 1) : (AmaxModPFunctor p).map f z = (AmaxModPowFunctor p 1).map f z := rfl
 
 theorem algebraMap_amaxRing_eq (a : Ainf p) : algebraMap (Ainf p) (AmaxRing p) a =
     ι (Pf.O p) (algebraMap (WittVector p (Pf.O p).T) (Pf.O p).M0 a) :=

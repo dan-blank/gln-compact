@@ -12,11 +12,6 @@ open scoped Pointwise Classical
 noncomputable section
 namespace LocalCoefficients
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory LocalLiftingRing
-def ResidualIrredDensityOneRank (n : ℕ) : Prop := ∀ (k : Fld) [NumberField k] (M : Type) [Field M] [NumberField M] (E : Emb M)
-  (R : Sys k M n), R.IsWeaklyCompatibleSystem E → R.Reg → ∃ 𝓛, HasDirichletDensityOne 𝓛 ∧ ∀ (l : ℕ) [Fact l.Prime] lam,
-    (l : 𝓞 M) ∈ lam.asIdeal → l ∈ 𝓛 → ∀ (m : ℕ) (s : Rep m (Ol l)), IsSub (Gal k) s (R.r l lam) →
-      Irr (Gal k) (gen s) → ∃ sb, IsSemisimplificationOn (Gal k) (red s) sb ∧ Irr (Gal k ⊓ Gal (cyc l)) sb
-theorem residualIrreducibilityDensityOne_link : AutomorphicRepresentationsGL.SemisimpleReductionIrreducibility ↔ ∀ n, ResidualIrredDensityOneRank n := Iff.rfl
 def PotentialAutomorphyRank (n : ℕ) : Prop := ∀ (F : Fld) [NumberField F] (M : Type) [Field M] [NumberField M] (E : Emb M)
   (R : Sys F M n) (μ : Sys F M 1), 0 < n → IsTotallyReal F → R.IsWeaklyCompatibleSystem E → μ.IsWeaklyCompatibleSystem E → μ.S = R.S → (∃ w, ∀ τ, μ.H τ = {w}) →
   (∀ (l : ℕ) [Fact l.Prime] lam, (l : 𝓞 M) ∈ lam.asIdeal → IsTotallyOddPolarized F (gen (R.r l lam)) fun g => (gen (μ.r l lam) g).val 0 0) →
@@ -25,16 +20,6 @@ def PotentialAutomorphyRank (n : ℕ) : Prop := ∀ (F : Fld) [NumberField F] (M
       polyOf (((R.Q (ptk F P hP).v).map i).roots.map (· ^ relativeResidueDegree₂ F π.k P))) ∧ χ.Unr (π.pt P hP).v ∧
       {(χ.loc (π.pt P hP).v (SymplecticTransfer.unif _) : ℂ) * (SymplecticTransfer.qv (π.pt P hP).v : ℂ) ^ (n - 1)} =
         ((μ.Q (ptk F P hP).v).map i).roots.map (· ^ relativeResidueDegree₂ F π.k P)
-theorem compatibleSystemPotentialAutomorphy_link : AutomorphicRepresentationsGL.TotallyRealPotentialAutomorphy ↔ ∀ n, PotentialAutomorphyRank n := Iff.rfl
-def PotDiagAutomorphyLiftingRank (n : ℕ) : Prop := ∀ (d : ℕ) (F k : Fld) (l : ℕ) [Fact l.Prime] ι (R : Rep n (Ol l)) rb μ μb,
-  0 < n → Plus F k → IsCMField k → l ≠ 2 → IsRep (Gal k) R → IsChr (Gal F) μ →
-  IsCyclotomicPowerModTwoUpToFinite F μ (1 - (n : ℤ)) → IsPolarizedPair k (gen R) μ →
-  UnrAE k (gen R) → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → RegAt k P R) → Irr (Gal k) (gen R) →
-  IsSemisimplificationOn (Gal k) (red R) rb → MaxIrr (Syl l k) rb d →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PDg k P R) →
-  Irr (Gal k ⊓ Gal (cyc l)) rb → 2 * (d + 1) ≤ l → NoZeta l k → IsResidualCharacter F μ μb → AutBarP F k ι rb μb →
-  ∃ (π : FC n) (ρ : Rep n (Ol l)), π.k = k ∧ IsPolarizedAutomorphicPair F π ι ρ μ ∧ PotDiagonalizableLevelPotPrimeToL π ρ ∧ Iso (Gal k) (gen R) (gen ρ)
-theorem potDiagonalizableAutomorphyLifting_link : AutomorphicRepresentationsGL.PolarizedAutomorphyLiftingEven ↔ ∀ n, PotDiagAutomorphyLiftingRank n := Iff.rfl
 def AutomorphicLiftLocalDataRank (n : ℕ) : Prop := ∀ (F k : Fld) (l : ℕ) [Fact l.Prime] ι (rb : Rep n (kl l)) (μ : G → Ql l) μb
   (T : Finset (Ideal Zb)) (ρ : Ideal Zb → Rep n (Ol l)), 0 < n → Plus F k → IsCMField k →
   2 * (n + 1) < l → NoZeta l k → (∀ P ∈ T, P.IsMaximal ∧ SplitAt P F k) →
@@ -51,86 +36,6 @@ def AutomorphicLiftLocalDataRank (n : ℕ) : Prop := ∀ (F k : Fld) (l : ℕ) [
   ∃ (π : FC n) (ρ' : Rep n (Ol l)) (s : Rep n (kl l)), π.k = k ∧ IsSemisimplificationOn (Gal k) (red ρ') s ∧ Iso (Gal k) s rb ∧
     IsPolarizedAutomorphicPair F π ι ρ' μ ∧ π.LevelPotentiallyPrimeTo l ∧ (∀ P hP, (∀ P' ∈ T, ¬ Same F P' P) → (π.loc P hP).Sph) ∧
     ∀ P ∈ T, LocalLiftingRing.simB phD n l k P (ρ P) ρ'
-theorem changeOfWeightAndLevel_link : AutomorphicRepresentationsGL.ChangeOfWeightLevelEvenUnramified ↔ ∀ n, AutomorphicLiftLocalDataRank n := Iff.rfl
-def AdequateAutomorphyLiftingRank (n : ℕ) : Prop := ∀ (F k : Fld) [NumberField F] [NumberField k] (l : ℕ) [Fact l.Prime] (E : Cf l)
-  (ρ ρ' : Rep n (OE E)) (μ μ' : G → OE E) ι (π : FC n) (χ : Hecke F) r, 0 < n → l ≠ 2 → Plus F k → IsCMField k →
-  FiniteDimensional ℚ_[l] E → (∀ j : k →+* Ql l, ∀ a, j a ∈ E) → IsRep (Gal k) (push (oE E) ρ) →
-  (IsChr (Gal F) fun g => (μ g : Ql l)) →
-  CjD k (gen (push (oE E) ρ)) (fun g => eps l g ^ (1 - (n : ℤ)) * μ g) →
-  (∀ c c', IsCx c → IsCx c' → μ c = μ c') → UnrAE k (gen (push (oE E) ρ)) →
-  (∀ v : HeightOneSpectrum (𝓞 k), (l : 𝓞 k) ∈ v.asIdeal → IsOrdinaryAtPlace E (ptV k v) ρ) →
-  Irr (Gal k) (red (push (oE E) ρ)) → IsAdequateSubgroup (push (residueMapToResidueField E) ρ '' (Gal k ⊓ Gal (cyc l) : Subgroup G)) →
-  NoZeta l k → IsRep (Gal k) (push (oE E) ρ') → π.k = k → π.π.IsRegularAlgebraic → IsPolarizedPair₃ π F χ →
-  IsAutomorphicGaloisLattice π ι (fun g => (μ' g : Ql l)) r → Iso (Gal k) (gen (push (oE E) ρ')) (gen r) →
-  (IsGaloisCharacterOfHecke ι χ fun g => (μ' g : Ql l)) → (∀ g ∈ Gal k, push (residueMapToResidueField E) ρ g = push (residueMapToResidueField E) ρ' g) →
-  (∀ g ∈ Gal F, residueMapToResidueField E (μ g) = residueMapToResidueField E (μ' g)) → π.IsIotaOrdinary l ι →
-  ∃ (ι' : Ql l ≃+* ℂ) (π' : FC n) (χ' : Hecke F) (ν' : G → Ql l) (r' : Rep n (Ol l)), π'.k = k ∧ π'.π.IsRegularAlgebraic ∧
-    IsPolarizedPair₃ π' F χ' ∧ IsGaloisCharacterOfHecke ι' χ' ν' ∧ π'.IsIotaOrdinary l ι' ∧ IsAutomorphicGaloisLattice π' ι' ν' r' ∧ Iso (Gal k) (gen (push (oE E) ρ)) (gen r')
-theorem thorneOrdinaryAutomorphyLifting_link : AutomorphicRepresentationsGL.ThorneOrdinaryAutomorphyLiftingPolarized ↔ ∀ n, AdequateAutomorphyLiftingRank n := Iff.rfl
-def Lift.PolarizedGaloisRepRank (n : ℕ) : Prop := ∀ (π : FC n) (F : Fld) [NumberField F] (χ : Hecke F) (l : ℕ) [Fact l.Prime] ι,
-  0 < n → π.π.IsRegularAlgebraic → IsPolarizedPair₂ π F χ → ∃ ρ ν, IsGaloisCharacterOfHecke ι χ ν ∧ IsGal0 π l ι ρ ∧
-    IsTotallyOddPolarized π.k (gen ρ) fun g => eps l g ^ (1 - (n : ℤ)) * ν g
-theorem Lift.polarizedGaloisRepRankOne_link : AutomorphicRepresentationsGL.PolarizedGaloisRepExistenceWtDivFour ↔ ∀ n, Lift.PolarizedGaloisRepRank n := Iff.rfl
-abbrev Lift.PolarizedGaloisRepRankOne : Prop := Lift.PolarizedGaloisRepRank 1
-end LocalCoefficients
-end
-end
-section
-open NumberField IsDedekindDomain Matrix Filter Polynomial
-open scoped Pointwise Classical
-noncomputable section
-namespace LocalCoefficients
-open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory LocalLiftingRing
-abbrev GaloisRepPredicateFamily (n : ℕ) : Type := ∀ (l : ℕ) [Fact l.Prime], Fld → Rep n (Ol l) → Prop
-abbrev LocalRepDataPredicateFamily (n : ℕ) : Type := ∀ (l : ℕ) [Fact l.Prime], Fld → Fld → (G → Ql l) → Finset (Ideal Zb) → (Ideal Zb → Rep n (Ol l)) → Prop
-def PotDiagAutomorphyLiftingFamily (n : ℕ) (C : GaloisRepPredicateFamily n) : Prop := ∀ (d : ℕ) (F k : Fld) (l : ℕ) [Fact l.Prime] ι (R : Rep n (Ol l)) rb μ μb, C l k R →
-  0 < n → Plus F k → IsCMField k → l ≠ 2 → IsRep (Gal k) R → IsChr (Gal F) μ →
-  IsCyclotomicPowerModTwoUpToFinite F μ (1 - (n : ℤ)) → IsPolarizedPair k (gen R) μ →
-  UnrAE k (gen R) → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → RegAt k P R) → Irr (Gal k) (gen R) →
-  IsSemisimplificationOn (Gal k) (red R) rb → MaxIrr (Syl l k) rb d →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PDg k P R) →
-  Irr (Gal k ⊓ Gal (cyc l)) rb → 2 * (d + 1) ≤ l → NoZeta l k → IsResidualCharacter F μ μb → AutBarP F k ι rb μb →
-  ∃ (π : FC n) (ρ : Rep n (Ol l)), π.k = k ∧ IsPolarizedAutomorphicPair F π ι ρ μ ∧ PotDiagonalizableLevelPotPrimeToL π ρ ∧ Iso (Gal k) (gen R) (gen ρ)
-theorem potDiagAutomorphyLiftingFamily_link (h : AutomorphicRepresentationsGL.PolarizedAutomorphyLiftingEven) (n C) : PotDiagAutomorphyLiftingFamily n C := fun d F k l _ ι R rb μ μb _ => h n d F k l ι R rb μ μb
-def AutomorphicLiftLocalDataFamily (n : ℕ) (C : LocalRepDataPredicateFamily n) : Prop := ∀ (F k : Fld) (l : ℕ) [Fact l.Prime] ι (rb : Rep n (kl l)) (μ : G → Ql l) μb
-  (T : Finset (Ideal Zb)) (ρ : Ideal Zb → Rep n (Ol l)), C l F k μ T ρ → 0 < n → Plus F k → IsCMField k →
-  2 * (n + 1) < l → NoZeta l k → (∀ P ∈ T, P.IsMaximal ∧ SplitAt P F k) →
-  (∀ P ∈ T, ∀ P' ∈ T, Same F P P' → P = P') →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T, Same F P' P) → IsAlgebraicGaloisCharacter F μ → IsResidualCharacter F μ μb →
-  IsCyclotomicPowerModTwoUpToFinite F μ (1 - (n : ℤ)) → (∀ P : Ideal Zb, P.IsMaximal → (∀ P' ∈ T, ¬ Same F P' P) →
-    Ine P ⊓ Gal F ≤ Gal k ∧ ∀ g ∈ Ine P ⊓ Gal F, μ g = 1) →
-  IsHom (Gal k) rb → (∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Gal k ⊓ Gal N, rb g = 1) → IsPolarizedPair k rb μb →
-  (∀ P : Ideal Zb, P.IsMaximal → (∀ P' ∈ T, ¬ Same F P' P) →
-    Unram k P rb ∧ ∀ g ∈ Ine P ⊓ Gal F, μb g = 1) →
-  AutBarP F k ι rb μb → Irr (Gal k ⊓ Gal (cyc l)) rb →
-  (∀ P ∈ T, IsRep (loc k P) (ρ P) ∧ (∀ g ∈ loc k P, red (ρ P) g = rb g) ∧
-    ((l : Zb) ∈ P → PDg k P (ρ P) ∧ RegAt k P (ρ P))) →
-  ∃ (π : FC n) (ρ' : Rep n (Ol l)) (s : Rep n (kl l)), π.k = k ∧ IsSemisimplificationOn (Gal k) (red ρ') s ∧ Iso (Gal k) s rb ∧
-    IsPolarizedAutomorphicPair F π ι ρ' μ ∧ π.LevelPotentiallyPrimeTo l ∧ (∀ P hP, (∀ P' ∈ T, ¬ Same F P' P) → (π.loc P hP).Sph) ∧
-    ∀ P ∈ T, LocalLiftingRing.simB phD n l k P (ρ P) ρ'
-theorem automorphicLiftLocalDataFamily_link (h : AutomorphicRepresentationsGL.ChangeOfWeightLevelEvenUnramified) (n C) : AutomorphicLiftLocalDataFamily n C := fun F k l _ ι rb μ μb T ρ _ => h n F k l ι rb μ μb T ρ
-def AdequateAutomorphyLiftingFamily (n : ℕ) (C : GaloisRepPredicateFamily n) : Prop := ∀ (F k : Fld) [NumberField F] [NumberField k] (l : ℕ) [Fact l.Prime] (E : Cf l)
-  (ρ ρ' : Rep n (OE E)) (μ μ' : G → OE E) ι (π : FC n) (χ : Hecke F) r, C l k (push (oE E) ρ) → 0 < n → l ≠ 2 → Plus F k → IsCMField k →
-  FiniteDimensional ℚ_[l] E → (∀ j : k →+* Ql l, ∀ a, j a ∈ E) → IsRep (Gal k) (push (oE E) ρ) →
-  (IsChr (Gal F) fun g => (μ g : Ql l)) →
-  CjD k (gen (push (oE E) ρ)) (fun g => eps l g ^ (1 - (n : ℤ)) * μ g) →
-  (∀ c c', IsCx c → IsCx c' → μ c = μ c') → UnrAE k (gen (push (oE E) ρ)) →
-  (∀ v : HeightOneSpectrum (𝓞 k), (l : 𝓞 k) ∈ v.asIdeal → IsOrdinaryAtPlace E (ptV k v) ρ) →
-  Irr (Gal k) (red (push (oE E) ρ)) → IsAdequateSubgroup (push (residueMapToResidueField E) ρ '' (Gal k ⊓ Gal (cyc l) : Subgroup G)) →
-  NoZeta l k → IsRep (Gal k) (push (oE E) ρ') → π.k = k → π.π.IsRegularAlgebraic → IsPolarizedPair₃ π F χ →
-  IsAutomorphicGaloisLattice π ι (fun g => (μ' g : Ql l)) r → Iso (Gal k) (gen (push (oE E) ρ')) (gen r) →
-  (IsGaloisCharacterOfHecke ι χ fun g => (μ' g : Ql l)) → (∀ g ∈ Gal k, push (residueMapToResidueField E) ρ g = push (residueMapToResidueField E) ρ' g) →
-  (∀ g ∈ Gal F, residueMapToResidueField E (μ g) = residueMapToResidueField E (μ' g)) → π.IsIotaOrdinary l ι →
-  ∃ (ι' : Ql l ≃+* ℂ) (π' : FC n) (χ' : Hecke F) (ν' : G → Ql l) (r' : Rep n (Ol l)), π'.k = k ∧ π'.π.IsRegularAlgebraic ∧
-    IsPolarizedPair₃ π' F χ' ∧ IsGaloisCharacterOfHecke ι' χ' ν' ∧ π'.IsIotaOrdinary l ι' ∧ IsAutomorphicGaloisLattice π' ι' ν' r' ∧ Iso (Gal k) (gen (push (oE E) ρ)) (gen r')
-theorem adequateAutomorphyLiftingFamily_link (h : AutomorphicRepresentationsGL.ThorneOrdinaryAutomorphyLiftingPolarized) (n C) : AdequateAutomorphyLiftingFamily n C := fun F k _ _ l _ E ρ ρ' μ μ' ι π χ r _ =>
-  h n F k l E ρ ρ' μ μ' ι π χ r
-def EpsAt {l : ℕ} [Fact l.Prime] (k : Fld) (P : Ideal Zb) (R : Rep 1 (Ol l)) (z : ℤ) : Prop :=
-  ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal k, g ∈ Gal N → (gen R g).val 0 0 = eps l g ^ z
-def ParallelHodgeTateFamily : GaloisRepPredicateFamily 1 := fun l _ k R => ∃ z : ℤ, ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → EpsAt k P R z
-def ParallelLocalDataFamily : LocalRepDataPredicateFamily 1 := fun l _ F k μ T ρ => ∃ z : ℤ,
-  (∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Gal F ⊓ Gal N, μ g = eps l g ^ (2 * z)) ∧
-    ∀ P ∈ T, (l : Zb) ∈ P → EpsAt k P (ρ P) z
 end LocalCoefficients
 end
 end
@@ -239,15 +144,6 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory LocalLiftingRing AutomorphicRepresentationsGL.La
-theorem irr_le {A : Type} [Field A] {m : ℕ} (h : m ≤ 1) (H) (r : Rep m A) : Irr H r := fun V _ => by
-  rcases h.eq_or_lt with rfl | h
-  · exact (isSimpleModule_iff_finrank_eq_one.2 (by simp)).eq_bot_or_eq_top V
-  · obtain rfl : m = 0 := by omega
-    exact .inl (Subsingleton.elim _ _)
-theorem residualIrredDensityOneRank_of_le_one {n : ℕ} (hn : n ≤ 1) : ResidualIrredDensityOneRank n := fun k _ M _ _ E R _ _ =>
-  ⟨_, dens_univ ClassFieldsTheory.chebotarev_holds₂, fun l _ lam _ _ m s ⟨_, A, i, _⟩ _ => by
-    have : m ≤ n := by simpa using LinearMap.finrank_le_finrank_of_injective (f := A.mulVecLin) i
-    exact ⟨red s, PotentialAutomorphySpecializations.isSemisimplificationOn_self (irr_le (this.trans hn) _ _), irr_le (this.trans hn) _ _⟩⟩
 section
 variable {K : Type} [Field K] [NumberField K]
 theorem jI_eq_atF (v : AdelicSymplecticBasics.Pl K) (b) : localIdeleEmbedding₂ v b = R.atF v b := R.eq_of_isLocalIdeleAtFinitePlace (isConcentratedAt_localIdeleInclusion v b) (R.localIdele_spec _ _)
@@ -563,17 +459,6 @@ noncomputable section
 namespace LocalCoefficients.Lift
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory LocalLiftingRing AutomorphicRepresentationsGL.La
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {ι : Ql l ≃+* ℂ} {ν μ : G → Ql l}
-theorem polAt1 {A : Type} [Field A] {r : Rep 1 A} {μ : G → A} {c e} (h : PolAt k r μ c e) :
-    (∀ g ∈ Gal k, c1 r g * c1 r (c * g * c) = μ g) ∧ e = 1 := by
-  obtain ⟨-, -, J, s, d, h⟩ := h
-  have d : J 0 0 ≠ 0 := by simpa using d
-  refine ⟨fun g hg => mul_right_cancel₀ d ?_, (mul_left_eq_self₀.1 (congrFun (congrFun s 0) 0).symm).resolve_right d⟩
-  have := congrFun (congrFun (h g hg) 0) 0
-  simp only [mul_apply, Fin.sum_univ_one, transpose_apply, Matrix.smul_apply, smul_eq_mul] at this
-  rw [← this, c1, c1]; ring
-theorem character_conj_complexConj_self (h : IsChr (Gal k) ν) {c} (hc : IsCx c) (m : c ∈ Gal k) {g} (hg : g ∈ Gal k) :
-    ν (c * g * c) = ν g := by
-  rw [h.1 _ (mul_mem m hg) _ m, h.1 _ m _ hg, mul_right_comm, ← h.1 _ m _ m, complexConjugation_sq hc, h.2.1, one_mul]
 section
 variable {K : Type} [Field K] [NumberField K] {a b : Hecke K} {v : AdelicSymplecticBasics.Pl K}
 theorem unr_eq (h : a.Unr v) {x y : (AdelicSymplecticBasics.Fv K v)ˣ} (e : ‖x.val‖ = ‖y.val‖) : a.loc v x = a.loc v y := by
@@ -635,35 +520,6 @@ theorem sys1 (w : R.IsWeaklyCompatibleSystem E) (i : M →+* ℂ) : ∃ η : Hec
     exact sys_loc w h₁ e₁ (all 3 l₁ ι₁ h₁ e₁) P hP s fun m => hP.ne_top ((Ideal.eq_top_iff_one P).2 (by
       simpa [show (3 : Zb) - 2 = 1 by norm_num] using sub_mem m n))
   · exact sys_loc w h₀ e₀ A.rc P hP s n
-theorem fdeg_self_eq_one (P : Ideal Zb) (hP : P.IsMaximal) : relativeResidueDegree₂ k k P = 1 := by
-  simpa [relativeResidueDegree₂] using Nat.log_pow (b := GaloisComparison.qq k P) (weil.phi (ptk k P hP)).2.2.1 1
-theorem potentialAutomorphyRank_one (S : SupercuspidalCorrespondenceExists) : PotentialAutomorphyRank 1 := by
-  intro F _ M _ _ E R μ _ t wR wμ eS _ od _ _
-  obtain ⟨i⟩ : Nonempty (M →+* ℂ) := inferInstance
-  obtain ⟨η, ra, a1, a2⟩ := sys1 wR i
-  obtain ⟨χ, -, b1, b2⟩ := sys1 wμ i
-  obtain ⟨lam, hl⟩ := ex_lam M 2
-  obtain ⟨ι, e⟩ := LB.ex_iota 2 (E.e 2 lam) i
-  replace e : ∀ a, ι (E.e 2 lam a) = i a := fun a => by rw [← e]; simp
-  obtain ⟨c, hc⟩ := exists_complexConjugation₂
-  have p := plus_self (k := F) inferInstance t
-  have q := (polAt1 (od 2 lam hl c hc)).1
-  have r := a1 2 lam ι hl e
-  have sq : η.mul η = χ := rc_inj (rc_mul r r) (b1 2 lam ι hl e) fun g hg => by
-    refine Eq.trans ?_ (q g hg); rw [character_conj_complexConj_self r.1 hc (P.cx p hc) hg]
-  have sg : ∀ v, χ.re v (-1) = 1 := fun v => by
-    rw [← sq]; show η.re v (-1) * η.re v (-1) = 1
-    rw [← map_mul]; simp
-  refine ⟨fc η, χ, i, ⟨le_rfl, fun g hg h hh => mul_mem (mul_mem hg hh) (inv_mem hg)⟩, t, ra,
-    ⟨polA0_of_isRC p r (b1 2 lam ι hl e) hc q fun v v' => by rw [sg, sg], fun cm => (not_both inferInstance t cm).elim⟩,
-    fun P hP s => ?_⟩
-  obtain ⟨u, f⟩ := a2 P hP s
-  obtain ⟨u', f'⟩ := b2 P hP (eS ▸ s)
-  refine ⟨⟨sph_of u, ?_⟩, u', ?_⟩
-  · rw [f, show relativeResidueDegree₂ F (fc η).k P = 1 from fdeg_self_eq_one P hP, parT_cusp_eq_parQ S]
-    refine congrArg _ ((satake_localCharacterParam weil LocalCoefficients.wlf.rc (ptk F P hP) (η.loc_cont _)).trans ?_)
-    simp; exact congrArg Units.val (unr_eq u (norm_phi (ptk F P hP)))
-  · rw [f', show relativeResidueDegree₂ F (fc η).k P = 1 from fdeg_self_eq_one P hP]; simp
 end LocalCoefficients.Lift
 end
 end
@@ -689,36 +545,10 @@ theorem rc_uniq {χ : Hecke k} (h : IsGaloisCharacterOfHecke ι χ ν) (h' : IsG
     ι.injective ((h.2 P hP hl ⟨_, m⟩).trans (h'.2 P hP hl ⟨_, m⟩).symm)) hg
 theorem gen_inj {a b : Rep 1 (Ol l)} {g} (h : c1 (gen a) g = c1 (gen b) g) : a g = b g :=
   c1_ext (Subtype.ext h)
-theorem unramified_parQ {η : Hecke k} (P hP) (u : η.Unr (ptk k P hP).v) : SymmetricPowerDeduction.Loc.Unr (parameterOfQuasicharacter (ptk k P hP) (η.loc _)) :=
-  (GaloisRepresentationBasics.unr_of_Z (M := {(η.loc (ptk k P hP).v (SymplecticTransfer.unif _) : ℂ)}) (by simp) fun t g hg => by
-    rw [parameterOfQuasicharacter, invariant_parameterOfCharacter weil _ (isWeilCharacter_iff.1 ((LocalCoefficients.wlf.rc.ch1 _ _).2 ⟨_, η.loc_cont _, rfl⟩)), chQ, subgroupExtendByZero_of_mem₂ _ hg,
-      Multiset.map_singleton, Multiset.sum_singleton, ← Units.val_zpow_eq_zpow_val, ← map_zpow]
-    exact congrArg Units.val (unr_eq u ((SymplecticTransfer.norm_of_val _ (LocalCoefficients.wlf.rc.val (ptk k P hP) ⟨g, hg⟩)).trans
-      ((SymplecticTransfer.norm_unif_zpow _ _).trans (by rw [neg_neg])).symm))).1
 theorem mem_inertia_of_norm_recL_eq_one (x : Pt) {w : x.W} (h : ‖(weilReciprocityMap x w).val‖ = 1) : (w : G) ∈ LocalInertiaGroup x.k x.P := by
   have := SymplecticTransfer.norm_of_val _ (LocalCoefficients.wlf.rc.val x w)
   rw [h, eq_comm, zpow_eq_one_iff_right₀ (SymplecticTransfer.residueCard_pos₃ _).le (SymplecticTransfer.one_lt_residueCard₇ _).ne'] at this
   exact (weil.ker _ _ w.2).1.1 this
-theorem localProperty_rankOne_of_supercuspidalCorrespondence (S : SupercuspidalCorrespondenceExists) (η : Hecke k) (l : ℕ) : (fc η).LevelPotentiallyPrimeTo l := fun P hP _ => by
-  obtain ⟨ρ, ⟨N, fN, s⟩, e⟩ := (LocalCoefficients.wlf.rc.ch1 (ptk k P hP) _).2 ⟨_, η.loc_cont _, rfl⟩
-  have fd : FiniteDimensional ℚ ↥(k ⊔ N) := inferInstance
-  have := nf (k ⊔ N)
-  have le : k ≤ k ⊔ N := le_sup_left
-  let _ := (incl le).toAlgebra
-  refine ⟨k ⊔ N, fd, le, ?_⟩
-  have := Hecke.par_nm_of_Ov LocalCoefficients.wlf LocalCoefficients.locF_holds (LocalCoefficients.ht S) (x := ptk k P hP) (y := ptk (k ⊔ N) P hP)
-    ⟨le, one_mem _, (one_smul _ _).symm⟩ η
-  refine this ▸ (Hecke.par_cusp LocalCoefficients.locF_holds (LocalCoefficients.ht S) (ptk (k ⊔ N) P hP) _) ▸ unramified_parQ P hP fun b hb => ?_
-  obtain ⟨w, rfl⟩ := LocalCoefficients.wlf.rc.surj (ptk (k ⊔ N) P hP) b
-  have L : (ptk k P hP).IsLocalExtension (ptk (k ⊔ N) P hP) := ⟨le, rfl⟩
-  have m := (weil.sub _ _ L).1.le w.2
-  have i := mem_inertia_of_norm_recL_eq_one _ hb
-  refine (isNormLift_heckeCharacter le η P hP _ _ (LocalCoefficients.wlf.rc.norm _ _ L ⟨w, m.1⟩ w rfl)).trans (Units.ext ?_)
-  have := congrFun e w
-  rw [chQ, ch, subgroupExtendByZero_of_mem₂ _ m.1, subgroupExtendByZero_of_mem₂ _ m.1, s ⟨w, m.1⟩ ⟨i.1, gal_anti le i.2⟩ (gal_anti (le_sup_right (a := k)) i.2)] at this
-  exact this.trans (by simp)
-theorem rc_congr {χ : Hecke k} (h : IsGaloisCharacterOfHecke ι χ ν) (c : IsChr (Gal k) μ) (e : ∀ g ∈ Gal k, ν g = μ g) : IsGaloisCharacterOfHecke ι χ μ :=
-  ⟨c, fun P hP hl w => by rw [← e _ ((weil.le (ptk k P hP)).2 w.2).2, h.2 P hP hl]⟩
 theorem ex_ev {F : Fld} [NumberField F] (p : Plus F k) (ι : Ql l ≃+* ℂ) (h : IsChr (Gal F) μ) (ev : IsCyclotomicPowerModTwoUpToFinite F μ 0) :
     ∃ χ : Hecke F, IsGaloisCharacterOfHecke ι χ μ ∧ (∀ (v : RP F) c, IsConjAt F v.1 c → (χ.re v (-1) : ℂ) = ι (μ c)) ∧
       ∃ a : ℤ, ∀ x, ‖(χ.χ x : ℂ)‖ = abI x ^ (2 * a) := by
@@ -756,9 +586,6 @@ theorem character_complexConj_independent {F : Fld} (p : Plus F k) (cm : IsCMFie
   rw [← mul_one (μ c), this, ← h' _ (P.cx p hc) _ (gal_anti (P.le p) m), ← mul_assoc, complexConjugation_sq hc, one_mul]
 def GRp (ι : Ql l ≃+* ℂ) (k : Fld) [NumberField k] (ν : G → Ql l) : Prop := ∀ (η : Hecke k) (F : Fld) [NumberField F]
   (χ : Hecke F), IsGaloisCharacterOfHecke ι η ν → η.cusp.IsRegularAlgebraic → IsPolarizedPair₂ (fc η) F χ → ∃ ρ, IsGal0 (fc η) l ι ρ
-def RankOneGaloisRepCondition (C : GaloisRepPredicateFamily 1) : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) [NumberField k] ι R, C l k R → GRp ι k (c1 (gen R))
-theorem gc_top (H : PolarizedGaloisRepRankOne) : RankOneGaloisRepCondition fun _ _ _ _ => True := fun l _ _ _ ι _ _ η F _ χ _ a p =>
-  have ⟨ρ, _, _, g, _⟩ := H (fc η) F χ l ι one_pos a p; ⟨ρ, g⟩
 theorem core (S : SupercuspidalCorrespondenceExists) {F : Fld} (p : Plus F k) (cm : IsCMField k) (ι : Ql l ≃+* ℂ) {R : Rep 1 (Ol l)}
     (H : GRp ι k (c1 (gen R))) (r : IsRep (Gal k) R) (h : IsChr (Gal F) μ) (ev : IsCyclotomicPowerModTwoUpToFinite F μ (1 - ((1 : ℕ) : ℤ))) {c} (hc : IsCx c)
     (e : ∀ g ∈ Gal k, c1 (gen R) g * c1 (gen R) (c * g * c) = μ g) (mc : μ c = -1) (ht : HodgeTateCharacter k (c1 (gen R))) :
@@ -777,19 +604,6 @@ theorem core (S : SupercuspidalCorrespondenceExists) {F : Fld} (p : Plus F k) (c
     fun x hx => gen_inj (rc_uniq (isRC_of_isGal0 S g) A.rc x hx)⟩
 theorem iso_of {A : Type} [CommRing A] {n} {H : Subgroup G} {a b : Rep n A} (h : ∀ g ∈ H, b g = a g) : Iso H a b :=
   ⟨1, fun g hg => by simp [h g hg]⟩
-theorem potDiag_automorphy_lifting_rank_one (S : SupercuspidalCorrespondenceExists) {C} (H : RankOneGaloisRepCondition C) : PotDiagAutomorphyLiftingFamily 1 C := by
-  intro d F k l _ ι R rb μ μb hC _ p cm _ r h ev ⟨c, e, hc, q⟩ _ rg _ _ _ pd _ _ _ _ _
-  have := p.1
-  have := nf k
-  obtain ⟨q1, rfl⟩ := polAt1 q
-  obtain ⟨η, ρ, a, -, b⟩ := core S p cm ι (H l k ι R hC) r h ev hc q1 (neg_eq_iff_eq_neg.1 (q.2.1 cm).symm)
-    (hodgeTateCharacter_of_deRham fun P hP hl => (rg P hP hl).imp fun _ => And.left)
-  refine ⟨fc η, ρ, rfl, a, ⟨localProperty_rankOne_of_supercuspidalCorrespondence S η l, fun P hP hl => ?_⟩, iso_of fun g hg => by simp [gen, b g hg]⟩
-  obtain ⟨k', le, fd, x, χ, y, z, s⟩ := pd P hP hl
-  have i : Iso (loc k' P) R ρ := iso_of fun g hg => b g (gal_anti le hg.2)
-  exact ⟨k', le, fd, PadicHodge.cris_res (PadicHodge.local_admissibility_laws l) fd le_rfl i.gen x, χ, y, z, BreuilKisin.deformationRing_hypotheses_holds.res fd le_rfl i (.refl _ _) s⟩
-theorem potDiagAutomorphyLiftingRank_one (S : SupercuspidalCorrespondenceExists) (H : PolarizedGaloisRepRankOne) : PotDiagAutomorphyLiftingRank 1 := fun d F k l _ ι R rb μ μb =>
-  potDiag_automorphy_lifting_rank_one S (gc_top H) d F k l ι R rb μ μb trivial
 end LocalCoefficients.Lift
 end
 end

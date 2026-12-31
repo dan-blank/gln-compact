@@ -98,9 +98,6 @@ theorem indicator_lastIndices_mono {n j : ℕ} {a b : Fin n} (h : a ≤ b) : ind
   simp only [ind, Lj, mem_filter, mem_univ, true_and]
   split_ifs with h1 h2 <;> omega
 
-theorem tμ_val (μ : Fin n → ℤ) (i : Fin n) : (tμ n v μ).val i i = (unif v ^ μ i).val := by
-  simp [tμ, diagonalGL_val]
-
 theorem cp1 (w : ℂ) : (((qv v ^ (-1 : ℤ) : ℝ)) : ℂ) ^ w = ((qv v : ℂ) ^ w)⁻¹ := by
   rw [_root_.zpow_neg_one, Complex.ofReal_inv, Complex.inv_cpow _ _ (by
     rw [Complex.arg_ofReal_of_nonneg (residueCard_pos₃ v).le]; exact Real.pi_ne_zero.symm)]

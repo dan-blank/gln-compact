@@ -32,12 +32,6 @@ theorem restrictClass_restrictClass_eq_zero_iff (K : D Λ (SpecContinuousFunctio
   · exact act_eq_zero _ _ ((DerivedArrowOver.cart_isCartesianOfDegree _ _).comp (DerivedArrowOver.cart_isCartesianOfDegree _ _) _ _) c
   · exact act_eq_zero _ _ (DerivedArrowOver.cart_isCartesianOfDegree _ _) c
 
-theorem restrictClass_zero (K : D Λ (SpecContinuousFunctions T)) (ψ : C(W, T)) {n : ℤ} : restrictClass K ψ (0 : EtaleHypercohomology K n) = 0 := act_zero _ _
-
-theorem restrictClass_comp_eq_zero (K : D Λ (SpecContinuousFunctions T)) (ψ : C(W, T)) (g : C(V, W)) (χ : C(V, T)) (hχ : ψ.comp g = χ) {n : ℤ}
-    (c : EtaleHypercohomology K n) (h : restrictClass K ψ c = 0) : restrictClass K χ c = 0 := by
-  subst hχ; rw [← restrictClass_restrictClass_eq_zero_iff, h]; exact restrictClass_zero _ _
-
 theorem eq_zero_of_restrictClass_id (K : D Λ (SpecContinuousFunctions T)) {n : ℤ} (c : EtaleHypercohomology K n) (h : restrictClass K (ContinuousMap.id T) c = 0) :
     c = 0 := by
   have : IsIso (spc (ContinuousMap.id T)) := by rw [spc_id_eq_id]; infer_instance

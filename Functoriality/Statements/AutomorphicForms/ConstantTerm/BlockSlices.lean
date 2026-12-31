@@ -24,9 +24,6 @@ def emb (i : Fin r) (g : GK K (m i)) : GK K (∑ l, m l) := adelicBlockDiagonal�
 theorem emb_mul (i : Fin r) (a b : GK K (m i)) : emb (m := m) i (a * b) = emb i a * emb i b := by
   have := ((InducedModule.grp K r m).2.2.1 (Pi.mulSingle i a) (Pi.mulSingle i b)).1
   rwa [← Pi.mulSingle_mul] at this
-theorem emb_one (i : Fin r) : emb (K := K) (m := m) i 1 = 1 := by
-  have := (InducedModule.grp K r m).2.2.2.1
-  rw [emb, Pi.mulSingle_one]; exact this
 theorem emb_cont (i : Fin r) : Continuous (emb (K := K) (m := m) i) := by
   have c : Continuous fun g : GK K (m i) => (Pi.mulSingle i g : AdelicLevi K m) := by
     refine continuous_pi fun l => ?_
@@ -68,7 +65,6 @@ theorem modulus_update_mul_right (y : AdelicLevi K m) (i : Fin r) (h t : GK K (m
 theorem modulus_update_mul_left (y : AdelicLevi K m) (i : Fin r) (h t : GK K (m i)) :
     dlt (Function.update y i (t * h)) = DeterminantTwist₂.cx (rho m i) t * dlt (Function.update y i h) := by
   rw [update_mul_eq_mulSingle_mul_levi, ((InducedModule.grp K r m).2.2.1 _ _).2.1, leviModulus_mulSingle₂]
-theorem leviModulus_apply_ne_zero (y : AdelicLevi K m) : dlt y ≠ 0 := ((InducedModule.grp K r m).2.2.1 y y).2.2
 theorem vr_slc_apply (f : Fa K (∑ l, m l)) (i : Fin r) (y : AdelicLevi K m) (h : GK K (m i)) :
     vr (slc f) i y h = (dlt (Function.update y i h))⁻¹ * f (adelicBlockDiagonal₂ (Function.update y i h)) := rfl
 theorem rightTranslate_inVariable_slice (f : Fa K (∑ l, m l)) (i : Fin r) (y : AdelicLevi K m) (t : GK K (m i)) :

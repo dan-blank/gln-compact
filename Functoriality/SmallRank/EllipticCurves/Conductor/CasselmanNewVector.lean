@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.EllipticCurves.Conductor.SteinbergParameter
 import Functoriality.SmallRank.PadicGroups.UnitaryGeneric.CuspidalComponents
 import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.LocalCharacters
-import Functoriality.SmallRank.LFunctions.HeckeCharacters.Main
 import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.EqualityUpToMonomials
 open NumberField Matrix
 open scoped Classical

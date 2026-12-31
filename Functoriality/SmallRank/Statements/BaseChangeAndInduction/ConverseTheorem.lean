@@ -505,53 +505,6 @@ theorem ev_ne {bb : ℂ → ℂ} (hb : Differentiable ℂ bb) (hb0 : bb ≠ 0) (
       simp only [Set.mem_compl_iff, Set.mem_singleton_iff, sub_right_inj, add_eq_left, Complex.ofReal_eq_zero]
       exact ht.ne'
   exact ht.eventually (hz _)
-theorem of_FEw {φ : CD S n} {x₀ : ℝ} {τ : Cusp k (Fin N)} {aa bb H E : ℂ → ℂ} {c : ℂ} (hc : c ≠ 0)
-    (hb : Differentiable ℂ bb) (hb0 : bb ≠ 0) (h : FunctionalEquationCondition φ x₀ τ aa bb (fun s => H s * c) E) :
-    φ.SatisfiesTwistedFunctionalEquation x₀ τ (fun s => gLim aa bb H s * c) E := by
-  obtain ⟨hE, hEp, h⟩ := h
-  refine ⟨hE, hEp, fun P Pd ε hl s hs => ?_⟩
-  obtain ⟨D, Ep, hD, hEc, h⟩ := h P Pd ε hl
-  obtain ⟨hD0, hEp0, hEpe, h1, h2, h3⟩ := h s hs
-  refine ⟨D s, h1, h2, ?_⟩
-  set R : ℂ → ℂ := fun u => E (1 - u) / (Ep u * D u) with hR
-  have hRc : ContinuousWithinAt (fun t : ℝ => R (s + t)) (Set.Ioi 0) 0 := by
-    have hRo : ContinuousOn R {s | x₀ ≤ s.re} := by
-      refine ContinuousOn.div ?_ (hEc.mul hD) fun u hu => mul_ne_zero (h u hu).2.1 (h u hu).1
-      exact (hE.continuous.comp (by fun_prop : Continuous fun u : ℂ => 1 - u)).continuousOn
-    have hm : Set.MapsTo (fun t : ℝ => s + t) (Set.Ioi 0) {s | x₀ ≤ s.re} := fun t (ht : 0 < t) => by
-      simp only [Set.mem_setOf_eq, Complex.add_re, Complex.ofReal_re]; linarith
-    have hs' : s + ((0 : ℝ) : ℂ) ∈ {s | x₀ ≤ s.re} := by simpa using hs
-    have hc : ContinuousWithinAt (fun t : ℝ => s + (t : ℂ)) (Set.Ioi 0) 0 :=
-      (by fun_prop : Continuous fun t : ℝ => s + (t : ℂ)).continuousWithinAt
-    exact ContinuousWithinAt.comp (g := R) (hRo _ hs') hc hm
-  have hlim : Tendsto (fun t : ℝ => aa (1 - (s + t)) * H (s + t) / bb (1 - (s + t))) (𝓝[>] (0 : ℝ)) (𝓝 (R s / c)) := by
-    have hR0 : Tendsto (fun t : ℝ => R (s + t) / c) (𝓝[>] (0 : ℝ)) (𝓝 (R s / c)) := by
-      have := hRc.tendsto.div_const c
-      simpa using this
-    refine hR0.congr' ?_
-    filter_upwards [ev_ne hb hb0 s, self_mem_nhdsWithin] with t hbt (ht : 0 < t)
-    have hst : x₀ ≤ (s + t).re := by simp only [Complex.add_re, Complex.ofReal_re]; linarith
-    obtain ⟨hD1, hEp1, -, -, -, h4⟩ := h (s + t) hst
-    simp only [hR]
-    field_simp
-    linear_combination h4
-  have hg : gLim aa bb H s = R s / c := hlim.limUnder_eq
-  have he : PartialEpsilonFactor φ ε (1 - s) = Ep s := hEpe.symm
-  unfold PartialEpsilonFactor at he
-  show E (1 - s) = gLim aa bb H s * c * _ * D s
-  rw [hg, he]
-  simp only [hR]
-  field_simp
-theorem isNiceConverseDatum_of_functionalEquation [IsCMField k] {m n : ℕ} (T : Types k (2 * m + 1)) (l : ArithProgressionWeights k) (φ : CD T.S n) (x₀ : ℝ)
-    (aa bb H : ℂ → ℂ) (κ : AutomorphicTensorProduct.Pl k → ℤ) (hb : Differentiable ℂ bb) (hb0 : bb ≠ 0)
-    (h : ∀ τ z, TwZ T l τ z → ∃ E, FunctionalEquationCondition φ x₀ τ aa bb (fun s => H s * ∏ w ∈ T.S1, (SymplecticTransfer.qv w : ℂ) ^ (-(κ w * z w))) E) :
-    IsNiceConverseDatum T l φ x₀ := by
-  refine ⟨gLim aa bb H, κ, fun τ z hz => ?_⟩
-  obtain ⟨E, hE⟩ := h τ z hz
-  refine ⟨E, of_FEw ?_ hb hb0 hE⟩
-  refine Finset.prod_ne_zero_iff.2 fun w _ => ?_
-  rw [Ne, Complex.cpow_eq_zero_iff]
-  exact fun h => SymplecticTransfer.residueCard_ne_zero₄ w (by exact_mod_cast h.1)
 def FunctionalEquationOffDiscrete (φ : CD S n) (x₀ : ℝ) (τ : Cusp k (Fin N)) (aa bb H E : ℂ → ℂ) : Prop := Differentiable ℂ E ∧ RankinSelbergTheory.Poly E ∧
   ∀ P Pd ε, φ.LE τ P Pd ε → ∃ D Ep : ℂ → ℂ, ContinuousOn D {s | x₀ ≤ s.re} ∧ ContinuousOn Ep {s | x₀ ≤ s.re} ∧
     (∀ s : ℂ, x₀ ≤ s.re → D s ≠ 0 ∧ Ep s ≠ 0 ∧ Ep s = PartialEpsilonFactor φ ε (1 - s) ∧ HasProd (TwistedLocalLFactor φ P s) (E s) ∧
@@ -650,8 +603,6 @@ theorem multisetInner_comm (A B : Multiset α) : ipM A B = ipM B A := by
   rw [multisetInner_eq_sum, multisetInner_eq_sum, add_comm A B]; exact Finset.sum_congr rfl fun z _ => mul_comm _ _
 theorem multisetInner_add_left (A A' B : Multiset α) : ipM (A + A') B = ipM A B + ipM A' B := by
   simp [ipM, Multiset.map_add]
-theorem multisetInner_add_right (A B B' : Multiset α) : ipM A (B + B') = ipM A B + ipM A B' := by
-  rw [multisetInner_comm, multisetInner_add_left, multisetInner_comm B, multisetInner_comm B']
 theorem multisetInner_map {f : α → α} (hf : Function.Injective f) (A B : Multiset α) : ipM (A.map f) (B.map f) = ipM A B := by
   simp only [ipM, Multiset.map_map, Function.comp_def, Multiset.count_map_eq_count' f _ hf]
 theorem multisetInner_sum_left {ι : Type} (s : Finset ι) (F : ι → Multiset α) (B : Multiset α) :
@@ -1406,10 +1357,6 @@ theorem eta_pow (hPl : AutomorphicTensorProduct.Places) (C : CycExt k k' d s σ 
   have := congrArg (fun χ : Hecke k => (χ.χ x : ℂ)) e
   simp only [hecke_val_pow] at this
   exact this.trans rfl
-theorem eta_unit (hPl : AutomorphicTensorProduct.Places) (C : CycExt k k' d s σ η) (hd : d.Prime) (x) : ‖(η.χ x : ℂ)‖ = 1 :=
-  eta_norm hd.pos (eta_pow hPl C hd) x
-theorem eta_cusp (hPl : AutomorphicTensorProduct.Places) (C : CycExt k k' d s σ η) (hd : d.Prime) : η.cusp.Unitary :=
-  hecke_cusp_unitary_of_norm_eq_one (eta_unit hPl C hd)
 end BaseChangeAndInduction.TwistActionPoleCount
 end
 end

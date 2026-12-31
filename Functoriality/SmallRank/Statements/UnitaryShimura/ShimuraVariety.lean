@@ -245,16 +245,6 @@ def ConstU (P : Submodule ℂ (UnitarySimilitudeGroupType B C → ℂ)) : Prop :
   (∀ f ∈ P, ∃ K : Subgroup (UnitarySimilitudeGroupType B C), IsOpen (K : Set (UnitarySimilitudeGroupType B C)) ∧ f ∈ DoubleCosetFunctions K (Del B C)) ∧ P ≠ ⊥ ∧
   (∀ g, ∀ f ∈ P, rt _ g f ∈ P) ∧ ∀ P' ≤ P, (∀ g, ∀ f ∈ P', rt _ g f ∈ P') → P' = ⊥ ∨ P' = P
 def IsInc {w : Pl k} (ψ : Spl B N w) (a : GLw w N →* UnitarySimilitudeGroupType B C) : Prop := ∀ g, AtW w (a g) ∧ cwG ψ (a g) = g
-def ParahoricToSphericalLevel : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B]
-    [StarRing B] [StarModule k B] [FiniteDimensional k B] (N : ℕ) [NeZero N] (C : AdConj k) (S : Finset (Pl k))
-    (K : Subgroup (UnitarySimilitudeGroupType B C)) (w : Pl k) (ψ : Spl B N w) (P : Submodule ℂ (UnitarySimilitudeGroupType B C → ℂ)) D φ r u c F,
-    Hyp k E₀ B N C S → IsOpen (K : Set (UnitarySimilitudeGroupType B C)) → IsCompact (K : Set (UnitarySimilitudeGroupType B C)) → SplitE E₀ w →
-    GoodAt E₀ K ψ → ConstU P → IsResultantHeckeFunction w N D → HFn K φ → IsUOperatorElement ψ E₀ r u c →
-    Ext K ψ (fun m => ct K ψ (conv K φ (upW K ψ D)) (m * u⁻¹)) F →
-    (P ⊓ subgroupFixedVectors K (rt _) = ⊥ → trOn (P ⊓ subgroupFixedVectors (LineStabiliser K ψ) (rt _)) (hk (LineStabiliser K ψ) (rt _) F) = 0) ∧
-    ∀ a y α, IsInc ψ a → y ∈ P → y ≠ 0 → EigV w N ((rt _).comp a) y α →
-      trOn (P ⊓ subgroupFixedVectors (LineStabiliser K ψ) (rt _)) (hk (LineStabiliser K ψ) (rt _) F) = (∑ i, ((qw w : ℂ) ^ (N - 1) / α i) ^ r) *
-        trOn (P ⊓ subgroupFixedVectors K (rt _)) (hk K (rt _) (conv K φ (upW K ψ D)) * rt _ c)
 end UnitarySimilitudeShimura
 end
 end
@@ -274,8 +264,6 @@ def ParahoricToSphericalLevelPos : Prop := ∀ (k E₀ : Fld) [NumberField k] [I
     ∀ a y α, IsInc ψ a → y ∈ P → y ≠ 0 → EigV w N ((rt _).comp a) y α →
       trOn (P ⊓ subgroupFixedVectors (LineStabiliser K ψ) (rt _)) (hk (LineStabiliser K ψ) (rt _) F) = (∑ i, ((qw w : ℂ) ^ (N - 1) / α i) ^ r) *
         trOn (P ⊓ subgroupFixedVectors K (rt _)) (hk K (rt _) (conv K φ (upW K ψ D)) * rt _ c)
-theorem parahoricToSphericalLevel'_of (h : ParahoricToSphericalLevel) : ParahoricToSphericalLevelPos := fun k E₀ _ _ B _ _ _ _ _ N _ C S K w ψ P D φ r u c F a b c' d e f g h' _ =>
-  h k E₀ B N C S K w ψ P D φ r u c F a b c' d e f g h'
 end UnitarySimilitudeShimura
 end
 end
@@ -620,7 +608,6 @@ def CommutingSubset.val (c : CommutingSubset B R) : c.A →+* R where
   map_add' _ _ := rfl
 def CommutingSubset.mkA (c : CommutingSubset B R) (x : R) (hx : x ∈ Algebra.adjoin B c.s) : c.A := ⟨x, hx⟩
 theorem CommutingSubset.val_mk (c : CommutingSubset B R) (x : R) (hx : x ∈ Algebra.adjoin B c.s) : c.val (c.mkA x hx) = x := rfl
-theorem CommutingSubset.val_mem (c : CommutingSubset B R) (a : c.A) : c.val a ∈ Algebra.adjoin B c.s := a.2
 theorem CommutingSubset.val_inj (c : CommutingSubset B R) : Function.Injective c.val := fun _ _ h => Subtype.ext h
 end
 
@@ -1118,8 +1105,6 @@ theorem isIntegralLocalMatrix_one [DecidableEq n] : IsIntegralLocalMatrix₂ (1 
   · simp [Matrix.one_apply_ne h]
 
 variable (w) (N : ℕ)
-theorem mem_integralGLSet {g : GLw w N} : g ∈ IntegralGLSet w N ↔ IsIntegralLocalMatrix₂ g.val ∧ IsIntegralLocalMatrix₂ (g⁻¹).val := Iff.rfl
-
 theorem coe_integralGL_eq_integralGLSet : (KOs w N : Set (GLw w N)) = IntegralGLSet w N := by
   let H : Subgroup (GLw w N) := { carrier := IntegralGLSet w N
                                   mul_mem' := fun ha hb => ⟨isIntegralLocalMatrix_mul ha.1 hb.1, by
@@ -1183,11 +1168,6 @@ theorem Inc.conj (δ : UnitarySimilitudeGroupType B C) (g : GLw w N) : δ * J.ι
   rw [mul_inv_rev, mul_assoc, mul_assoc, ← mul_assoc (J.rest δ), ← J.comm', mul_assoc,
     mul_inv_cancel_left, map_mul, map_mul, map_inv, mul_assoc]
 
-theorem Inc.isLocalAtPlace_mul {a b : UnitarySimilitudeGroupType B C} (ha : AtW w a) (hb : AtW w b) : AtW w (a * b) := by
-  rw [J.isLocalAtPlace_iff] at ha hb; rw [ha, hb, ← map_mul]; exact J.atW _
-theorem Inc.isLocalAtPlace_inv {a : UnitarySimilitudeGroupType B C} (ha : AtW w a) : AtW w a⁻¹ := by
-  rw [J.isLocalAtPlace_iff] at ha; rw [ha, ← map_inv]; exact J.atW _
-
 section K
 variable {E₀ : Fld} {K : Subgroup (UnitarySimilitudeGroupType B C)} (hK : GoodAt E₀ K ψ)
 include hK
@@ -1199,8 +1179,6 @@ theorem Inc.rest_K {a : UnitarySimilitudeGroupType B C} (ha : a ∈ K) : J.rest 
   mul_mem (inv_mem (J.ι_K hK (J.w_K hK ha))) ha
 theorem Inc.ι_K_iff {g : GLw w N} : J.ι g ∈ K ↔ g ∈ IntegralGLSet w N :=
   ⟨fun h => by simpa [J.splitComponentGL_inclusion] using J.w_K hK h, J.ι_K hK⟩
-theorem Inc.one_K {δ : UnitarySimilitudeGroupType B C} (h1 : AtW w δ) (h2 : cwG ψ δ = 1) : δ ∈ K := by
-  rw [J.isLocalAtPlace_iff, h2, map_one] at h1; rw [h1]; exact one_mem _
 end K
 
 variable [NeZero N]

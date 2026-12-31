@@ -472,13 +472,6 @@ theorem low_bd {P : OddUnitaryIndex n → ℤ} {l : OddUnitaryAtPlace n v} (hl :
     exact .inr ⟨0, by simpa using (mem_I.1 hl).1 i i, by simp⟩
   · exact .inl (h i j e)
 theorem Dkn (h : D μ) : IsIntegralRadicalInvariant π (ej hs I_cpt ∘ₗ π (tU μ)) := fun u hu hI z => Fr.kn hs h hu hI z
-theorem jacquet_iwahoriAverage_of_dominant (h : D μ) {y : V} (hy : y ∈ fx π (UnitaryIwahori n v)) {L : V →ₗ[ℂ] X} (hL : IsIntegralRadicalInvariant π L) :
-    L (ej hs I_cpt (π (tU μ) y)) = L (π (tU μ) y) :=
-  hL.low hs fun l a b => apply_translate_eq_of_conj_mem_iwahori hy ((Fr.mon_t μ).bd (low_bd a b fun i j e => by
-    have h1 := h i j e; have := neg_le_position_and_le i; have := neg_le_position_and_le j
-    have N : (0 : ℤ) ≤ 2 * n + 1 := by positivity
-    simp only [Pg, Equiv.Perm.one_apply]
-    nlinarith [mul_nonneg N (sub_nonneg.2 h1)]))
 theorem bd_Φ {r : ℕ} {f : Fin r → OddUnitaryIndex n} (hf : Function.Injective f) {M : Matrix (Fin r) (Fin r) (Fv F v)}
     {g : OddUnitaryAtPlace n v} (hg : mat g = Φ f M) {P : OddUnitaryIndex n → ℤ}
     (H : ∀ p q, M p q = 0 ∨ ∃ m, ‖M p q‖ ≤ qv v ^ m ∧ (2 * n + 1) * m ≤ P (f p) - P (f q)) : Bd P g := bd_of fun i j => by

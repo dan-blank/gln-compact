@@ -546,9 +546,6 @@ theorem dRm_of {Z : (SymmetricComplexGL N).g} {x : GC N} {D : Matrix X Y ℂ} (h
 theorem SmoothMatrixEntries.mulL (h : SmoothMatrixEntries G) (M : Matrix T X ℂ) : SmoothMatrixEntries fun x => M * G x := fun P Q => by
   simp only [mul_apply]
   exact IsLocallySmoothRestriction.sum _ fun j => (smooth_const_lieGroup _).mul (h j Q)
-theorem SmoothMatrixEntries.mulR (h : SmoothMatrixEntries G) (M : Matrix Y T ℂ) : SmoothMatrixEntries fun x => G x * M := fun P Q => by
-  simp only [mul_apply]
-  exact IsLocallySmoothRestriction.sum _ fun j => (h P j).mul (smooth_const_lieGroup _)
 theorem SmoothMatrixEntries.add (h : SmoothMatrixEntries G) (h' : SmoothMatrixEntries G') : SmoothMatrixEntries fun x => G x + G' x := fun P Q => (h P Q).add (h' P Q)
 theorem SmoothMatrixEntries.smul {u : GC N → ℂ} (hu : IsLocallySmoothRestriction (SymmetricComplexGL N).toLG u) (h : SmoothMatrixEntries G) : SmoothMatrixEntries fun x => u x • G x := fun P Q => by
   simp only [Matrix.smul_apply, smul_eq_mul]
@@ -559,10 +556,6 @@ theorem dLm_mulL (h : SmoothMatrixEntries G) (M : Matrix T X ℂ) (Z : (Symmetri
   dLm_of (Mf_const_mul M (Mf_left_exp_translate h Z x))
 theorem dRm_mulL (h : SmoothMatrixEntries G) (M : Matrix T X ℂ) (Z : (SymmetricComplexGL N).g) (x : GC N) : dRm Z (fun y => M * G y) x = M * dRm Z G x :=
   dRm_of (Mf_const_mul M (Mf_right_exp_translate h Z x))
-theorem dLm_mulR (h : SmoothMatrixEntries G) (M : Matrix Y T ℂ) (Z : (SymmetricComplexGL N).g) (x : GC N) : entrywiseLeftDeriv Z (fun y => G y * M) x = entrywiseLeftDeriv Z G x * M :=
-  dLm_of (Mf_mul_const M (Mf_left_exp_translate h Z x))
-theorem dRm_mulR (h : SmoothMatrixEntries G) (M : Matrix Y T ℂ) (Z : (SymmetricComplexGL N).g) (x : GC N) : dRm Z (fun y => G y * M) x = dRm Z G x * M :=
-  dRm_of (Mf_mul_const M (Mf_right_exp_translate h Z x))
 theorem dLm_add (h : SmoothMatrixEntries G) (h' : SmoothMatrixEntries G') (Z : (SymmetricComplexGL N).g) (x : GC N) : entrywiseLeftDeriv Z (fun y => G y + G' y) x = entrywiseLeftDeriv Z G x + entrywiseLeftDeriv Z G' x :=
   dLm_of fun P Q => ((Mf_left_exp_translate h Z x P Q).add (Mf_left_exp_translate h' Z x P Q))
 theorem dRm_add (h : SmoothMatrixEntries G) (h' : SmoothMatrixEntries G') (Z : (SymmetricComplexGL N).g) (x : GC N) : dRm Z (fun y => G y + G' y) x = dRm Z G x + dRm Z G' x :=
@@ -1139,7 +1132,6 @@ theorem dR_sum_const_mul {T : Type} [Fintype T] (c : T → ℂ) {f : T → GC N 
   (HasDerivAt.fun_sum fun t _ => ((h t).hR Z x).const_mul (c t)).deriv
 def projectedVectorField (B : GC N → CochainMatrix N δ) (Pr : Mx N →ₗ[ℝ] Mx N) (y : GC N) : Mx N := -∑ j, phi w B (HermitianBasisMatrix₂ j) y • Pr (rv (HermitianBasisMatrix₂ j))
 theorem smooth_phi {B : GC N → CochainMatrix N δ} (hB : SmoothMatrixEntries B) (V : Mx N) : IsLocallySmoothRestriction (SymmetricComplexGL N).toLG (phi w B V) := smooth_trace_const_mul hB _
-theorem exists_linearMap_eq_rv : ∃ r : Mx N →ₗ[ℝ] Mx N, ∀ V, r V = rv V := ⟨CgL (AntidiagonalPermGL N), fun _ => rfl⟩
 theorem twisted_divergence_eq_sum_coeff {T : Type} [Fintype T] {φ : T → GC N → ℂ} (hφ : ∀ t, IsLocallySmoothRestriction (SymmetricComplexGL N).toLG (φ t)) {Bt : T → Mx N} (hH : ∀ t, (Bt t)ᴴ = Bt t) (m : GC N) :
     dv (fun y => -∑ t, φ t y • Bt t) m = -∑ t, (dL (SymmetricComplexGL N).toLG (gZ (rv (Bt t))) (φ t) m + rightLieDerivative₂ (SymmetricComplexGL N).toLG (gZ (Bt t)) (φ t) m) := by
   have e1 : ∀ i y, (((SymmetricComplexGL N).Y i).1 * -∑ t, φ t y • Bt t).trace = ∑ t, (-(ip (HermitianBasisMatrix₂ i) (Bt t) : ℂ)) * φ t y := fun i y => by

@@ -27,7 +27,6 @@ def cq (I : IsIrreducibleArchimedeanSubquotient N Q) (v : PairingAnnihilator₂ 
   { toFun := fun y => pr v.1 y.1 g
     map_add' := fun a b => pairing_coefficient_add_right (continuous_of_smooth_on_generalLinear v.2.1.1) (continuous_of_smooth_on_generalLinear (I.2.1 _ a.2).1) (continuous_of_smooth_on_generalLinear (I.2.1 _ b.2).1) g
     map_smul' := fun c a => pr_smul_right _ _ c g } fun y hy => v.2.2 _ hy g
-theorem quotientCoefficient_mkQ_eq_pairing (I : IsIrreducibleArchimedeanSubquotient N Q) (v : PairingAnnihilator₂ χ' N) (g y) : cq I v g ((RelativeSubmodule₂ N Q).mkQ y) = pr v.1 y.1 g := rfl
 theorem ne_top (q : ∀ a, IsQuasiCharacter₂ (χ a) ∧ IsQuasiCharacter₂ (χ' a) ∧ ∀ x, x ≠ 0 → conj (χ' a x) * χ a x = 1) (le : Q ≤ PrincipalSeriesSubmodule₂ χ) (I : IsIrreducibleArchimedeanSubquotient N Q)
     (f : Q) (hf : f.1 ∉ N) : nilpotentActionSpan (quotientAbstractModule I f hf) ≠ ⊤ := by
   have lN : N ≤ PrincipalSeriesSubmodule₂ χ := I.2.2.1.le.trans le

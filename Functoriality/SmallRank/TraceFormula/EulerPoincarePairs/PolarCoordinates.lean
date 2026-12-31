@@ -697,9 +697,6 @@ lemma Q_ent {a b : ℝ} (hab : a * b ≠ 0) (x : ℝ) : (Q (dU a b hab) x).val 0
   simp [Matrix.mul_apply, Fin.sum_univ_two]
   field_simp
 
-lemma cont_Q (D : RealGL2) : Continuous (Q D) :=
-  ((continuous_realUnipotent.inv).mul continuous_const).mul continuous_realUnipotent
-
 lemma cc_line {ψ : RealGL2 → ℂ} (hψ : IsContinuousCompactSupport₈ ψ) {ℓ : ℝ → RealGL2} (hc : Continuous ℓ) {k : ℝ} (hk : k ≠ 0)
     (hℓ : ∀ x, (ℓ x).val 0 1 = k * x) : IsContinuousCompactSupport₈ (ψ ∘ ℓ) := by
   refine ⟨hψ.1.comp hc, ?_⟩

@@ -77,8 +77,6 @@ def sT : ElementCentralizer g ≃ₜ* (ElementCentralizer (e g).1.1 × ∀ u, El
       refine Continuous.subtype_mk ?_ _ <;> fun_prop
   continuous_invFun := by
     refine Continuous.subtype_mk (e.symm.continuous.comp ?_) _; fun_prop
-theorem sT_val (t : ElementCentralizer g) : (((sT e g t).1.1 : A), fun u => ((sT e g t).1.2 u : B u), ((sT e g t).2 : C)) =
-    ((e t).1.1, (e t).1.2, (e t).2) := rfl
 end tor
 def prodPiProdMonoidHom {TA A TC C ι : Type} {TB B : ι → Type} [Group TA] [Group A] [Group TC] [Group C] [∀ u, Group (TB u)]
     [∀ u, Group (B u)] (iA : TA →* A) (iB : ∀ u, TB u →* B u) (iC : TC →* C) :
@@ -802,14 +800,10 @@ def sT : ElementCentralizer g ≃ₜ* ElementCentralizer (e g).1 × ∀ u, Eleme
     refine Continuous.prodMk ?_ (continuous_pi fun u => ?_) <;> refine Continuous.subtype_mk ?_ _ <;> fun_prop
   continuous_invFun := by
     refine Continuous.subtype_mk (e.symm.continuous.comp ?_) _; fun_prop
-theorem sT_fst (t : ElementCentralizer g) : ((sT e g t).1 : A) = (e t).1 := rfl
-theorem sT_snd (t : ElementCentralizer g) (u) : ((sT e g t).2 u : B u) = (e t).2 u := rfl
 end tor
 def pm2 {TA A ι : Type} {TB B : ι → Type} [Group TA] [Group A] [∀ u, Group (TB u)] [∀ u, Group (B u)]
     (iA : TA →* A) (iB : ∀ u, TB u →* B u) : (TA × ∀ u, TB u) →* (A × ∀ u, B u) :=
   iA.prodMap (Pi.monoidHom fun u => (iB u).comp (Pi.evalMonoidHom _ u))
-theorem prodPiMonoidHom_apply {TA A ι : Type} {TB B : ι → Type} [Group TA] [Group A] [∀ u, Group (TB u)] [∀ u, Group (B u)]
-    (iA : TA →* A) (iB : ∀ u, TB u →* B u) (t) : pm2 iA iB t = (iA t.1, fun u => iB u (t.2 u)) := rfl
 theorem isClosedEmbedding_prodPiMonoidHom {TA A ι : Type} {TB B : ι → Type} [Group TA] [Group A] [∀ u, Group (TB u)] [∀ u, Group (B u)]
     [TopologicalSpace TA] [TopologicalSpace A] [∀ u, TopologicalSpace (TB u)] [∀ u, TopologicalSpace (B u)]
     {iA : TA →* A} {iB : ∀ u, TB u →* B u} (hA : Topology.IsClosedEmbedding iA)

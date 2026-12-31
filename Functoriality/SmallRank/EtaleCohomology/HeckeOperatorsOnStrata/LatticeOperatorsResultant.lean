@@ -73,8 +73,6 @@ def phi : (cD w 1).A →+* (cF w).A where
     show lift w ((cD w 1).val (x + y)) = lift w ((cD w 1).val x) + lift w ((cD w 1).val y)
     rw [map_add, lift_add])
 
-theorem val_phi (y : (cD w 1).A) : (cF w).val (phi w y) = lift w ((cD w 1).val y) := rfl
-
 variable (w) in
 def gA : (cF w).A := (cF w).mkA (OuterShift w) (Algebra.subset_adjoin (Or.inr rfl))
 variable (w) in

@@ -24,10 +24,6 @@ theorem level : Level := fun K _ _ n U hU => by
     show Loc.cp v y ∈ PrincipalCongruenceSubgroupGL v (Fin n) (m v)
     rw [e, principalCongruenceSubgroupGL_zero]; exact h2 v hv
 
-theorem satake_almost_everywhere : SatAE := fun K _ _ n π hn u => by
-  obtain ⟨α, a⟩ := RankinSelbergTheory.C4.ae_hecke π
-  exact ⟨a.mono fun v h => ⟨_, h⟩, fun ω v h => ((LocalCoefficients.BaseChangeRankOne.one_loc ω v).hecke (Hecke.loc_cont ω v) _).2 ⟨h, rfl⟩⟩
-
 def TrivialOnHigherUnits {K : Type} [Field K] [NumberField K] (v : Pl K) (ω : (Fv K v)ˣ →* ℂˣ) (m : ℕ) : Prop :=
   ∀ u : (Fv K v)ˣ, ‖(u : Fv K v)‖ = 1 → ‖(u : Fv K v) - 1‖ ≤ (qv v)⁻¹ ^ m → ω u = 1
 variable {K : Type} [Field K] [NumberField K] {v : Pl K} {ω ω' : (Fv K v)ˣ →* ℂˣ}

@@ -89,10 +89,6 @@ theorem mem_Gal {k : Fld} {g : G} : g ∈ Gal k ↔ ∀ x ∈ k, g x = x := by
 
 def RestrictScalarsRat₃ {F : Fld} (σ : Qb ≃ₐ[F] Qb) : G := σ.restrictScalars ℚ
 
-theorem restrictScalarsAut_apply {F : Fld} (σ : Qb ≃ₐ[F] Qb) (x : Qb) : RestrictScalarsRat₃ σ x = σ x := rfl
-
-theorem coe_restrictScalarsAut {F : Fld} (σ : Qb ≃ₐ[F] Qb) : (⇑(RestrictScalarsRat₃ σ) : Qb → Qb) = ⇑σ := rfl
-
 theorem restrictScalarsRat_mem_gal {F : Fld} (σ : Qb ≃ₐ[F] Qb) : RestrictScalarsRat₃ σ ∈ Gal F :=
   mem_Gal.2 fun x hx => σ.commutes (⟨x, hx⟩ : F)
 

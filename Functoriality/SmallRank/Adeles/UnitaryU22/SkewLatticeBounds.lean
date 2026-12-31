@@ -90,7 +90,6 @@ theorem EntriesValuationLe₃.conj {w : Pl F} {P : Matrix (Fin 2) (Fin 2) (Autom
   intro a b
   rw [Matrix.conjTranspose_apply, v_star]; exact h b a
 theorem star_alg (a : F) : star (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F) a) = algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F) (star a) := (UnitaryLift.cA F).ext a
-theorem ev_alg (w : Pl F) (a : F) : AutomorphicRepresentationsGL.ev w (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F) a) = (a : Fv w) := rfl
 theorem map_conj (c : Matrix (Fin 2) (Fin 2) F) :
     (c.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F)))ᴴ = cᴴ.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) := by
   refine Matrix.ext fun a b => ?_

@@ -57,14 +57,6 @@ end BaseChangeAndInduction
 end
 end
 section
-namespace BaseChangeAndInduction
-namespace Ai
-theorem typP_of_glob_of_simpleSupercuspidal : Glob → SimpleTraceFormula.SimpleSupercuspidalProperties → TypeSelectionAvoidingSplit := typeSelection_of_simpleSupercuspidalProperties
-theorem automorphicInduction_mono : WeakLiftNonSplitProperties → TwistComponentsAgree → RankinSelbergTheory.Sha → GammaFactorShiftOverS := monoP
-end Ai
-end BaseChangeAndInduction
-end
-section
 open NumberField Filter Topology
 open scoped Classical
 noncomputable section

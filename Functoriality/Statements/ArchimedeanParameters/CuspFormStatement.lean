@@ -90,22 +90,5 @@ def Exact : Prop := ∀ (F : Type) [Field F] [NumberField F],
   ∀ (K : Type) [Field K] [NumberField K] [Algebra F K],
     (∀ (f : Form K) (S : RealIsobaricSum F), S.Unitary → IsWeakInductionOfForm f S → InductionMatchesAtInfinity f S) ∧
     (C1 F K → ∀ (f : Form F) (S : RealIsobaricSum K), S.Unitary → IsWeakBaseChangeOfForm f S → RestrictionMatchesAtInfinity f S)
-def PairTransfersAtInfinity (F : Type) [Field F] [NumberField F] : Prop := ∀ f f' : Form F, SolubleTowers.IsAlmostEverywhereUnramifiedForm f' → f.IsTemperedAtAlmostAllPlaces →
-  ∃ S : RealIsobaricSum F, S.Unitary ∧ IsWeakTensorProduct f f' S ∧ ∀ τ, TensorMatchesAtInfinity f f' S τ
-def SymPowerTransfersAtInfinity (F : Type) [Field F] [NumberField F] : Prop := ∀ (f : Form F) k, f.n = 2 → SolubleTowers.IsAlmostEverywhereUnramifiedForm f →
-  ∃ S : RealIsobaricSum F, S.Unitary ∧ IsWeakSymPowerOfForm k f S ∧ SymPowerMatchesAtInfinity k f S
-def InductionBaseChangeTransfersAtInfinity (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K] : Prop :=
-  (∀ f : Form K, SolubleTowers.IsAlmostEverywhereUnramifiedForm f → ∃ S : RealIsobaricSum F, S.Unitary ∧ IsWeakInductionOfForm f S ∧ InductionMatchesAtInfinity f S) ∧
-  ∀ f : Form F, SolubleTowers.IsAlmostEverywhereUnramifiedForm f → ∃ S : RealIsobaricSum K, S.Unitary ∧ IsWeakBaseChangeOfForm f S ∧ RestrictionMatchesAtInfinity f S
-def TotallyRealTransfersAtInfinity : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F], PairTransfersAtInfinity F ∧ SymPowerTransfersAtInfinity F ∧
-  (∀ N (r : Gal(AlgebraicClosure F/F) →* GL (Fin N) ℂ), Continuous r → (ArtinSatoTate.rep r).IsIrreducible →
-    (∀ c (ι : AlgebraicClosure F →+* ℂ), (∀ z, ι (c z) = star (ι z)) → ∃ a : ℂ, (r c).val = a • 1) →
-    ∃ f : Form F, f.n = N ∧ IsWeakArtinLift r f ∧ ArtinMatchesAtInfinity r f) ∧
-  ∀ (K : Type) [Field K] [NumberField K] [Algebra F K], IsTotallyReal K ∨ IsCMField K → InductionBaseChangeTransfersAtInfinity F K
-def Adm : Prop := ∀ (K : Type) [Field K] [NumberField K], SolubleTowers.Admissible K → PairTransfersAtInfinity K ∧ SymPowerTransfersAtInfinity K ∧
-  (∀ N (r : Gal(AlgebraicClosure K/K) →* GL (Fin N) ℂ), Continuous r → (ArtinSatoTate.rep r).IsIrreducible →
-    (∃ (M : Type) (_ : Field M) (_ : NumberField M) (_ : Algebra K M) (ι : M →ₐ[K] AlgebraicClosure K),
-      SolubleTowers.Admissible M ∧ ∀ σ, (∀ x, σ (ι x) = ι x) → r σ = 1) → ∃ f : Form K, f.n = N ∧ IsWeakArtinLift r f ∧ ArtinMatchesAtInfinity r f) ∧
-  ∀ (K' : Type) [Field K'] [NumberField K'] [Algebra K K'], SolubleTowers.Admissible K' → InductionBaseChangeTransfersAtInfinity K K'
 end ArchimedeanLanglandsParameter
 end

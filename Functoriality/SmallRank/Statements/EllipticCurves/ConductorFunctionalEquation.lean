@@ -37,6 +37,4 @@ def FunctionalEquationWithConductor : Prop := ∀ (F : Type) [Field F] [NumberFi
   ∃ f, IsCond W f ∧ (Function.support f).Finite ∧ FunEq W f
 def ModularityLevelEqConductor : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (W : WeierstrassCurve F) [W.IsElliptic],
   ∃ f, IsCond W f ∧ (Function.support f).Finite ∧ FunEq W f ∧ ModularLevel W f
-def ConductorUnique : Prop := ∀ (F : Type) [Field F] [NumberField F] (W : WeierstrassCurve F) [W.IsElliptic] f f',
-  IsCond W f → IsCond W f' → f = f'
 end TotallyRealModularity

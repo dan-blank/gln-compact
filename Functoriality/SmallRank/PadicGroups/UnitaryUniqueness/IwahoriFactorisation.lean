@@ -254,8 +254,6 @@ theorem exists_gw_mG_tA_eq_tG_mul (μ : LocalCocharacter n v) (w : Ov v) : ∃ d
 theorem iwahoriFactorisationBasis_oddUnitary (μ : LocalCocharacter n v) : IwahoriFactorisationBasis ((semilocalUnipotentRadical (fun w => wtM μ w)).subgroupOf (UG (OddFormMatrix n (SemilocalCompletion v)))) (mG (tA μ))
     (fun m => (KAc (OddUnitaryIndex n) v (m + 1)).subgroupOf (UG (OddFormMatrix n (SemilocalCompletion v)))) :=
   iwahoriFactorisationBasis_subgroupOf isClosed_unitaryGroupOfForm _ (exists_gw_mG_tA_eq_tG_mul μ) fun j hj u hu hp => cell_G (cocharacterWeight_symmetric μ) hj hu hp
-theorem unitaryRadical_eq_subgroupOf (μ : LocalCocharacter n v) : contractedUnipotentRadical μ = (semilocalUnipotentRadical (fun w => wtM μ w)).subgroupOf (UG (OddFormMatrix n (SemilocalCompletion v))) := by
-  ext g; simp [contractedUnipotentRadical, semilocalUnipotentRadical, Subgroup.mem_iInf, Subgroup.mem_subgroupOf]
 end UnitaryLift.UnitaryFunctionalUniqueness
 end
 end

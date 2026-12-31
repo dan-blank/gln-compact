@@ -19,9 +19,6 @@ theorem deg_one {A B : Type} [Field A] [NumberField A] [Field B] [NumberField B]
 theorem under_mem {A B : Type} [Field A] [NumberField A] [Field B] [NumberField B] [Algebra A B]
     (w : Pl B) (x : 𝓞 A) : x ∈ (w.under (𝓞 A)).asIdeal ↔ algebraMap (𝓞 A) (𝓞 B) x ∈ w.asIdeal := Iff.rfl
 
-theorem coe_map {A B : Type} [Field A] [NumberField A] [Field B] [NumberField B] [Algebra A B]
-    (x : 𝓞 A) : ((algebraMap (𝓞 A) (𝓞 B) x : 𝓞 B) : B) = algebraMap A B (x : A) := rfl
-
 theorem baseChangeSatake_of_bijective {A B : Type} [Field A] [NumberField A] [Field B] [NumberField B] [Algebra A B]
     (h : Function.Bijective (algebraMap A B)) (a : TransferCuspidality.Fam A) (w : Pl B) : TransferCuspidality.bc B a w = a (w.under (𝓞 A)) := by
   simp [TransferCuspidality.bc, deg_one h w]

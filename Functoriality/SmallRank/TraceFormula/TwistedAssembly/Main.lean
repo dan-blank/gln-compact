@@ -676,7 +676,6 @@ def acL (g : GC N) (u : CH π δ) : CochainMatrix N δ →L[ℝ] CH π δ := Lin
     map_smul' := fun r a => by
       have : r • a = (r : ℂ) • a := by ext; simp
       rw [this, ac_smul]; simp }
-theorem cochainActionLinear_apply (g : GC N) (u : CH π δ) (M : CochainMatrix N δ) : acL g u M = ac M g u := rfl
 def acC (M : CochainMatrix N δ) (g : GC N) : CH π δ →L[ℝ] CH π δ := LinearMap.mkContinuous
   { toFun := fun c => ac M g c,
     map_add' := fun a b => by ext p; simp [ac_ap, Finset.sum_add_distrib],

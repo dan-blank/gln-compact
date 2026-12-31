@@ -170,12 +170,6 @@ theorem sc_comm {R : Type} [CommRing R] (z : Rˣ) (x : GL (Fin 2) R) : x * sc z 
 variable {C Q}
 def cz (C : AdConj L) (χ : Hecke L) : (FiniteAdeles₄ L)ˣ →* ℂˣ := (χ.χ.comp (MonoidHom.inr _ _)).comp C.u
 theorem hecke_conj_unit_eq_cz (χ : Hecke L) (z) : χ.χ (1, C.u z) = cz C χ z := rfl
-theorem baseChange_scalar₂ (t : (FiniteAdeles₄ F)ˣ) : bc F L (sc t) = sc (bcI F L t) := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  show UnitaryTraceComparison.CMClassFieldTheory.FiniteAdeleInclusion₃ F L ((sc t).val i j) = (sc (bcI F L t)).val i j
-  by_cases h : i = j
-  · subst h; simp [GeneralLinearGroup.scalar, bcI]
-  · simp [GeneralLinearGroup.scalar, h]
 theorem baseChange_val_apply (d : FiniteAdelicGL2 F) (i j) : (bc F L d).val i j = UnitaryTraceComparison.CMClassFieldTheory.FiniteAdeleInclusion₃ F L (d.val i j) := rfl
 theorem sc_apply {R : Type} [CommRing R] (z : Rˣ) (i j) : (sc z).val i j = if i = j then z.val else 0 := by
   by_cases h : i = j

@@ -208,9 +208,6 @@ theorem ofComponents_ideleComponent_eq {S : Finset (Pl L)} {a : IdeleGroup₃ L}
   by_cases hw : w ∈ S
   · exact cu_iS_of_mem S _ ⟨w, hw⟩
   · rw [cu_iS_of_not_mem S _ hw]; exact Units.ext (h.2 w hw).symm
-theorem cv_vec_pair (w : Pl L) (x y : AdeleRingProduct L) (i : Fin 2) : cv w (![x, y] : V2 L) i = ![ev w x.2, ev w y.2] i := by
-  fin_cases i <;> rfl
-theorem vI_snd_eq_val (a : IdeleGroup₃ L) : (ideleToAdele a).2 = a.2.val := rfl
 theorem vI_fst_eq_one {a : IdeleGroup₃ L} (h : a.1 = 1) : (ideleToAdele a).1 = 1 := by
   have : (ideleToAdele a).1 = (ideleToAdele (1 : IdeleGroup₃ L)).1 := by
     show ((fun w => ((a.1.1 w : ℝˣ) : ℝ)), fun w => ((a.1.2 w : ℂˣ) : ℂ)) = _
@@ -239,16 +236,12 @@ abbrev PS (S : Finset (Pl L)) := ∀ w : S, (Fv L w.1)ˣ
 def cS (S : Finset (Pl L)) (p : V2 L) : LocalPairsAtPlaces S := fun w => cv w.1 p
 def ac {S : Finset (Pl L)} (u u' : PS S) (z : LocalPairsAtPlaces S) : LocalPairsAtPlaces S := fun w => ![z w 0 * (u w).val, z w 1 * (u' w).val]
 def sc (a b : IdeleGroup₃ L) (p : V2 L) : V2 L := ![p 0 * ideleToAdele a, p 1 * ideleToAdele b]
-theorem sc0 (a b : IdeleGroup₃ L) (p : V2 L) : sc a b p 0 = p 0 * ideleToAdele a := rfl
-theorem sc1 (a b : IdeleGroup₃ L) (p : V2 L) : sc a b p 1 = p 1 * ideleToAdele b := rfl
 theorem tr1_sc (t : IdeleGroup₃ L) (F : V2 L → ℂ) (p : V2 L) : tr1 t F p = F (sc t 1 p) := by
   simp [tr1, sc]
 theorem tr2_sc (t : IdeleGroup₃ L) (F : V2 L → ℂ) (p : V2 L) : tr2 t F p = F (sc 1 t p) := by
   simp [tr2, sc]
 theorem sc_sc (a b a' b' : IdeleGroup₃ L) (p : V2 L) : sc a b (sc a' b' p) = sc (a' * a) (b' * b) p := by
   simp [sc, mul_assoc]
-theorem sc_one (p : V2 L) : sc 1 1 p = p := by
-  funext i; fin_cases i <;> simp [sc]
 theorem cv_sc_apply_zero (w : Pl L) (a b : IdeleGroup₃ L) (p : V2 L) : cv w (sc a b p) 0 = cv w p 0 * (cu w a).val := by
   show ev w ((p 0).2 * a.2.val) = _
   rw [map_mul]; rfl
@@ -1893,8 +1886,6 @@ theorem integral_prod_eq_integral_characterTimesLocalFunction (hαβ : ∀ t, (�
   · rw [← e2]; exact hG.integral_prod_right
   · rw [eqI, integral_prod_symm _ hG]
     exact integral_congr_ae (.of_forall inner)
-theorem norm_Aw_eq_norm_WL (hα : ∀ a, ‖(α a : ℂ)‖ = 1) (c : IdelesSupportedAt S) : ‖CharacterTimesLocalFunction C m₁ α Φ₀ c‖ = ‖WL C S m₁ Φ₀ c.1‖ := by
-  rw [CharacterTimesLocalFunction, norm_mul, hα, one_mul]
 variable (a₀ : IdelesSupportedAt S)
 def rr (c : IdelesSupportedAt S) : ℝ := abI c.1 / abI a₀.1
 theorem normRatio_pos (c : IdelesSupportedAt S) : 0 < rr a₀ c := div_pos (ideleNorm_pos₂ _) (ideleNorm_pos₂ _)

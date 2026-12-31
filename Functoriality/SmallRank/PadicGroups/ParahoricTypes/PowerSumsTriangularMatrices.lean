@@ -103,10 +103,6 @@ theorem coe_mul_coe_inv_GL (X : GL (Fin d) K) : (X : Matrix (Fin d) (Fin d) K) *
 theorem gl_inv_mul_cancel_left (X : GL (Fin d) K) (N : Matrix (Fin d) (Fin d) K) :
     ((X⁻¹ : GL (Fin d) K) : Matrix (Fin d) (Fin d) K) * ((X : Matrix _ _ K) * N) = N := by
   rw [← Matrix.mul_assoc, coe_inv_mul_coe_GL, Matrix.one_mul]
-theorem gl_mul_inv_cancel_left (X : GL (Fin d) K) (N : Matrix (Fin d) (Fin d) K) :
-    (X : Matrix (Fin d) (Fin d) K) * (((X⁻¹ : GL (Fin d) K) : Matrix _ _ K) * N) = N := by
-  rw [← Matrix.mul_assoc, coe_mul_coe_inv_GL, Matrix.one_mul]
-
 theorem matrixConj_mul₂ (X : GL (Fin d) K) (A B : Matrix (Fin d) (Fin d) K) : conjugation₂ X A * conjugation₂ X B = conjugation₂ X (A * B) := by
   simp only [conjugation₂, Matrix.mul_assoc, gl_inv_mul_cancel_left]
 
@@ -265,8 +261,6 @@ theorem ext1_one : ext1 (1 : Matrix (Fin d) (Fin d) K) = 1 := by
 
 def extendByOneGL (Y : GL (Fin d) K) : GL (Fin (d + 1)) K :=
   ⟨ext1 Y, ext1 (Y⁻¹ : GL _ K), by rw [ext1_mul, coe_mul_coe_inv_GL, ext1_one], by rw [ext1_mul, coe_inv_mul_coe_GL, ext1_one]⟩
-
-theorem extendByOneGL_inv (Y : GL (Fin d) K) : (((extendByOneGL Y)⁻¹ : GL _ K) : Matrix _ _ K) = ext1 ((Y⁻¹ : GL (Fin d) K) : Matrix (Fin d) (Fin d) K) := rfl
 
 def Sh (Q : Matrix (Fin (d + 1)) (Fin (d + 1)) K) : Prop := ∀ i : Fin d, Q i.succ 0 = 0
 abbrev lr (Q : Matrix (Fin (d + 1)) (Fin (d + 1)) K) : Matrix (Fin d) (Fin d) K := Q.submatrix Fin.succ Fin.succ
@@ -1555,47 +1549,6 @@ theorem s_base {a : ℕ} {F L : Fld} [NumberField L] {T : Finset (Ideal Zb)} {Γ
   · intro u hu
     exact D.pU w hw u ((mem_lev D _ _ _).1 hu).1
 
-theorem tWstep : TaylorWilesStep := by
-  intro a F L _ T Γ _ U Δ D ι _ _ K _ τ Q b w n ϖ β α cc x J O t hF hTW hτ hinv hAdm hwQ hw hap hq hU hcard
-    hcount hfd _ hOt _ hEig hx hsep
-  have hQ : ∀ w' ∈ Q, Gd F T w' := fun w' h => (hAdm.1 w' h).1
-  have sI := fun c => s_insert D Δ b hτ.1 (hinv w hw) hQ hwQ hw hap c
-  have sB := s_base D Δ b hτ.1 (hinv w hw) hQ hw hap
-  obtain ⟨W, hW⟩ : ∃ W, W = AlgebraicForms₃ Δ (D.lev Q b ⊓ (D.p w).ker) τ := ⟨_, rfl⟩
-  obtain ⟨G, hG⟩ : ∃ G, G = ⨅ j, (O j).maxGenEigenspace (t j) := ⟨_, rfl⟩
-  simp only [← hW] at sI sB
-  simp only [← hG] at hEig hfd
-  have hS : ∀ h, ∀ m ∈ W ⊓ G, D.tr w K ι h m ∈ W ⊓ G := by
-    rintro h m ⟨h1, h2⟩
-    refine ⟨hW ▸ translate_mem_algebraicForms D Δ hw inf_le_right h (hW ▸ h1), ?_⟩
-    subst hG
-    rw [SetLike.mem_coe, Submodule.mem_iInf] at h2 ⊢
-    intro j
-    obtain ⟨k, hk⟩ := (Module.End.mem_maxGenEigenspace _ _ _).1 (h2 j)
-    refine (Module.End.mem_maxGenEigenspace _ _ _).2 ⟨k, ?_⟩
-    have cm : Commute (O j - t j • 1) (D.tr w K ι h) :=
-      (hOt j h).sub_left ((Commute.one_left _).smul_left _)
-    have := LinearMap.congr_fun (cm.pow_left k).eq m
-    simp only [Module.End.mul_apply, hk, map_zero] at this
-    exact this
-  have eI : ∀ c, D.S Δ τ (insert w Q) (Function.update b w c) 1 ⊓ G = (W ⊓ G) ⊓ Iso (D.tr w K ι) (Par w c) 1 :=
-    fun c => by rw [sI c, inf_right_comm]
-  have eB : D.S Δ τ Q b 1 ⊓ G = (W ⊓ G) ⊓ Iso (D.tr w K ι) (Kx w a) 1 := by rw [sB, inf_right_comm]
-  have hfd' : FiniteDimensional K ↥((W ⊓ G) ⊓ Iso (D.tr w K ι) (IwahoriSubgroup₃ w a) 1 : Submodule K (Γ → ι → K)) :=
-    Submodule.finiteDimensional_of_le (S₂ := D.S Δ τ (insert w Q) (Function.update b w fun i => i.val) 1)
-      (by rw [sI]; exact fun m hm => ⟨hm.1.1, hm.2⟩)
-  obtain ⟨N₀, h⟩ := tw_sub hTW (D.tr w K ι) (W ⊓ G) hS (fun c c' g => (hF L w a c c' g).1) ϖ β α cc x hq hU
-    hcard hcount hfd' (fun j hj => by
-      obtain ⟨N, hN⟩ := hEig j hj
-      exact ⟨N, fun m hm => hN m (by rw [eI]; exact hm)⟩) hx hsep
-  refine ⟨N₀, fun N hN => ?_⟩
-  obtain ⟨r1, r2, r3⟩ := h N hN
-  subst hG
-  intro V L0 L1
-  have e0 : L0 = _ := eB
-  have e1 : L1 = _ := eI (b2 a n)
-  rw [e0, e1]
-  exact ⟨r1, r2, r3⟩
 end
 end TameTaylorWilesSystems.TaylorWilesLevels
 

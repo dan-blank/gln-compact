@@ -85,49 +85,6 @@ theorem sph_down {F L : Fld} [NumberField F] [IsTotallyReal F] [NumberField L] [
   exact ⟨hP, sv⟩
 
 end TotallyRealModularity.Sl
-namespace TotallyRealModularity
-open Pg TwoFieldGluing Sl
-
-theorem sphLOf : SphLOf := by
-  intro pmr l1 uni keep big C M hA tq bcx cu
-  obtain ⟨C₁, H⟩ := lift_of pmr l1 uni keep big
-  refine ⟨C₁, ?_⟩
-  intro l _ F _ ι R r π tF hC uF t pp w₂ ⟨B, hπ⟩ P hP hl
-  have := tF.2
-  obtain ⟨K, E₀, _, U, πK, gK, bs, sp, uL, lv, lev, ir, fr⟩ := H l F ι R r tF hC uF t pp
-  have imaginaryQuadratic₂ := Pg.imagQuadratic_of_base bs
-  have tK := bs.1
-  have := tK.2
-  have nL : NumberField (K ⊔ E₀ : Fld) := { to_finiteDimensional := fd_sup tK.1 imaginaryQuadratic₂.fd }
-  have cL : IsCMField (K ⊔ E₀ : Fld) := (AutomorphicRepresentationsGL.La.plus_sup tK imaginaryQuadratic₂).2
-  have gL : GalOver F (K ⊔ E₀) := galOver_sup_imaginaryQuadratic gK imaginaryQuadratic₂
-  have hFK := gK.1
-  let s : Pl F → Multiset ℂ := fun v => AutomorphicTensorProduct.sat (π.loc v)
-  have frF : ∀ P hP, Off B P → UnramifiedWithFrobeniusCharpoly ι F P R (hs (qq F P) (s (pl F P hP))) := fun P hP o => (hπ P hP o).2
-  obtain ⟨B₁, hB₁⟩ := lv.fin
-  obtain ⟨σ, W, ex⟩ := PotentialModularityFields₂.exW bcx cu hFK (le_sup_left : K ≤ K ⊔ E₀) lev.1.1 ι t.rep ir frF (B := insert l (B ∪ B₁))
-    fun P hP o d => by
-      have oB : Off B P := PotentialModularityFields₂.off_mono (by intro x; simp; tauto) o
-      have nU : P ∉ U := fun h => hB₁ P h (PotentialModularityFields₂.off_mono (by intro x; simp; tauto) o)
-      have nl : (l : Zb) ∉ P := o l (by simp) Fact.out
-      exact sphericalWithParameterAt_of_frobH hFK hP (inf_le_left.trans (d.trans (Gal_anti le_sup_left))) (lev.2.1 P hP nU)
-        (fr P hP nU nl (d.trans (Gal_anti le_sup_right))) (frF P hP oB)
-  obtain ⟨A, uA, -, tA, wA, -, sA⟩ := bcx F (K ⊔ E₀) gL.1 π w₂.1
-  have eA : ({cf σ two_pos} : Isob (K ⊔ E₀ : Fld)) = A := by
-    refine tq _ _ _ (PairingOfInductions.unit_s W.1) uA W.2.1 tA ?_
-    obtain ⟨B₂, hB₂⟩ := W.2.2.2
-    refine ⟨B ∪ B₂, fun P hP o d => ?_⟩
-    have e₁ := (hB₂ P hP (PotentialModularityFields₂.off_mono Finset.subset_union_right o) d).2
-    have e₂ := (sA P hP (hπ P hP (PotentialModularityFields₂.off_mono Finset.subset_union_left o)).1 (inf_le_left.trans d)).2
-    have e₃ : sI {cf σ two_pos} P hP = sI A P hP := (Bx.satI_singleton₂ σ two_pos _).trans (e₁.trans e₂.symm)
-    exact congrArg Multiset.sum e₃
-  subst eA
-  refine sph_down C hA gL w₂.1.1 W.1 wA hP (fun g hg => uL P hP hl hg.1) fun Q hQ e => ?_
-  have hlQ : (l : Zb) ∈ Q := (CharactersWithLocalConditions.nat_mem_under F Q l).1 (e ▸ (CharactersWithLocalConditions.nat_mem_under F P l).2 hl)
-  refine (ex Q hQ (lev.2.1 Q hQ fun h => lv.ne Q h hlQ) fun g hg => ?_).1
-  exact mem_Gal_sup.2 ⟨hg.2, sp Q hQ hlQ hg.1⟩
-
-end TotallyRealModularity
 end
 end
 section
@@ -243,45 +200,6 @@ theorem fontaineMazurRankTwoFlatShapes_of_descent : PotentialModularityFlat → 
     ⟨S, fun P hP off g hg => hS P hP off g ⟨hg.1, hFB hg.2⟩⟩ (fun g hg => t.det g (hFB hg)) irr w₁ w₂ a₁ a₂
   exact sd l F B ι R tF tB sB t.rep t.fin t.det
     (irr_mono irr (Gal_anti (bK₁.trans (le_sup_left.trans le_sup_left)))) m
-
-theorem sphericalAtResidualPrimeFlat_of_lifting : ResidualPotentialModularityFlat → UnramifiedLiftingStep → RankTwoModularityLifting.AutomaticUnipotence → UnramifiedExtensionKeepsSLTwo → AdequacyOfBigResidualImage → TotallyRealAndCMFunctoriality.FunctorialityTheorems → CyclicBaseChange.Adj → TrEq → BcX → CuspCM → SphericalAtResidualPrimeFlat := by
-  intro pmr l1 uni keep big C hA tq bcx cu
-  obtain ⟨C₁, H⟩ := exists_form_preserving_level pmr l1 uni keep big
-  refine ⟨C₁, ?_⟩
-  intro l _ F _ ι R r π tF hC uF t pp w₂ ⟨B, hπ⟩ P hP hl
-  have := tF.2
-  obtain ⟨K, E₀, _, U, πK, gK, bs, sp, uL, lv, lev, ir, fr⟩ := H l F ι R r tF hC uF t pp
-  have imaginaryQuadratic₂ := Pg.imagQuadratic_of_base bs
-  have tK := bs.1
-  have := tK.2
-  have nL : NumberField (K ⊔ E₀ : Fld) := { to_finiteDimensional := fd_sup tK.1 imaginaryQuadratic₂.fd }
-  have cL : IsCMField (K ⊔ E₀ : Fld) := (AutomorphicRepresentationsGL.La.plus_sup tK imaginaryQuadratic₂).2
-  have gL : GalOver F (K ⊔ E₀) := galOver_sup_imaginaryQuadratic gK imaginaryQuadratic₂
-  have hFK := gK.1
-  let s : Pl F → Multiset ℂ := fun v => AutomorphicTensorProduct.sat (π.loc v)
-  have frF : ∀ P hP, Off B P → UnramifiedWithFrobeniusCharpoly ι F P R (hs (qq F P) (s (pl F P hP))) := fun P hP o => (hπ P hP o).2
-  obtain ⟨B₁, hB₁⟩ := lv.fin
-  obtain ⟨σ, W, ex⟩ := PotentialModularityFields₂.exW bcx cu hFK (le_sup_left : K ≤ K ⊔ E₀) lev.1.1 ι t.rep ir frF (B := insert l (B ∪ B₁))
-    fun P hP o d => by
-      have oB : Off B P := PotentialModularityFields₂.off_mono (by intro x; simp; tauto) o
-      have nU : P ∉ U := fun h => hB₁ P h (PotentialModularityFields₂.off_mono (by intro x; simp; tauto) o)
-      have nl : (l : Zb) ∉ P := o l (by simp) Fact.out
-      exact sphericalWithParameterAt_of_frobH hFK hP (inf_le_left.trans (d.trans (Gal_anti le_sup_left))) (lev.2.1 P hP nU)
-        (fr P hP nU nl (d.trans (Gal_anti le_sup_right))) (frF P hP oB)
-  obtain ⟨A, uA, -, tA, wA, -, sA⟩ := bcx F (K ⊔ E₀) gL.1 π w₂.1
-  have eA : ({cf σ two_pos} : Isob (K ⊔ E₀ : Fld)) = A := by
-    refine tq _ _ _ (PairingOfInductions.unit_s W.1) uA W.2.1 tA ?_
-    obtain ⟨B₂, hB₂⟩ := W.2.2.2
-    refine ⟨B ∪ B₂, fun P hP o d => ?_⟩
-    have e₁ := (hB₂ P hP (PotentialModularityFields₂.off_mono Finset.subset_union_right o) d).2
-    have e₂ := (sA P hP (hπ P hP (PotentialModularityFields₂.off_mono Finset.subset_union_left o)).1 (inf_le_left.trans d)).2
-    have e₃ : sI {cf σ two_pos} P hP = sI A P hP := (Bx.satI_singleton₂ σ two_pos _).trans (e₁.trans e₂.symm)
-    exact congrArg Multiset.sum e₃
-  subst eA
-  refine sph_down C hA gL w₂.1.1 W.1 wA hP (fun g hg => uL P hP hl hg.1) fun Q hQ e => ?_
-  have hlQ : (l : Zb) ∈ Q := (CharactersWithLocalConditions.nat_mem_under F Q l).1 (e ▸ (CharactersWithLocalConditions.nat_mem_under F P l).2 hl)
-  refine (ex Q hQ (lev.2.1 Q hQ fun h => lv.ne Q h hlQ) fun g hg => ?_).1
-  exact mem_Gal_sup.2 ⟨hg.2, sp Q hQ hlQ hg.1⟩
 
 end TotallyRealModularity.FlatPotentialModularity
 end

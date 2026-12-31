@@ -16,13 +16,9 @@ def res (F : Fld) : (Qb ≃ₐ[F] Qb) →* G where
   map_one' := rfl
   map_mul' _ _ := rfl
 
-theorem res_apply (F : Fld) (s : Qb ≃ₐ[F] Qb) (x : Qb) : res F s x = s x := rfl
-
 def up (F : Fld) (τ : G) (h : τ ∈ Gal F) : Qb ≃ₐ[F] Qb :=
   AlgEquiv.ofRingEquiv (f := (τ : Qb ≃+* Qb)) fun r =>
     (IntermediateField.mem_fixingSubgroup_iff F τ).1 h _ r.2
-
-theorem up_apply (F : Fld) (τ : G) (h : τ ∈ Gal F) (x : Qb) : up F τ h x = τ x := rfl
 
 theorem ex_lift (F : Fld) (a : Qb) (pl : PlaceOverPoint₂ a) (σ : Qb ≃ₐ[F] Qb) (h : σ a = a) :
     ∃ g : ArithmeticGaloisGroup F Qb, DecOn pl g.1 Set.univ σ :=

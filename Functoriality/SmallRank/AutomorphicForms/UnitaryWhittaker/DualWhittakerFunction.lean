@@ -56,7 +56,6 @@ open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultip
 open UnitaryWhittaker.GlobalInducedSections.F (LocalWhittakerSpan UV_false_eq_PV_Uw rinv_Uw_place NN ch)
 open AdelicSymplecticBasics (Pl Fv)
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {ψ : UnramifiedTraceCharacter E} {π : AutomorphicRepresentationsGL.Cusp E (Fin n)}
-theorem ρd_false : ρd π false = π.1 := rfl
 theorem sph_false (hS : ∀ᶠ v in cofinite, SphOne (NN (E := E) n v) (ch ψ v) ((rpK E n).Kc v 0))
     (hM : ∀ v, IsWhittakerModel (NN n v) (ch ψ v) (LocalWhittakerSpan ψ π v)) (hE : ∀ᶠ v in cofinite, ∃ W ∈ LocalWhittakerSpan ψ π v, Sph ((rpK E n).Kc v 0) W) :
     ∀ᶠ v in cofinite, ∃ W0 ∈ UV ψ π false v, IsNormalizedSphericalFunction W0 ∧
@@ -169,7 +168,6 @@ theorem fix_of (h : ∀ k ∈ UnitaryLift.SemilocalIntegralGL (Fin n) v, rt k (d
 theorem sph_dual (h : IsNormalizedSphericalFunction W) : IsNormalizedSphericalFunction (dualWhittakerFunction₂ W) := ⟨by rw [one_dual h.2, h.1], fun k hk => SphericalIntertwiner.rt_dualU_of_mem_KA h.2 k hk⟩
 theorem spherical_of_spherical_dual (h : IsNormalizedSphericalFunction (dualWhittakerFunction₂ W)) : IsNormalizedSphericalFunction W := ⟨by rw [← one_dual (fix_of h.2), h.1], fix_of h.2⟩
 end loc
-theorem UV_true_eq_dualS (v : V E) : UV ψ π true v = dualWhittakerSpace (UV ψ π false v) := rfl
 theorem pure_dual {W : ∀ v : V E, FnL n v} (h : IsRestrictedWhittakerFamily ψ π false W) : IsRestrictedWhittakerFamily ψ π true fun v => dualWhittakerFunction₂ (W v) :=
   ⟨fun v => mem_dualFunctionSpace_iff.2 ⟨W v, h.1 v, rfl⟩, h.2.mono fun v => sph_dual⟩
 theorem generalLinearWhittakerData_true (G : GeneralLinearWhittakerData ψ π false) : GeneralLinearWhittakerData ψ π true where

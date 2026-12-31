@@ -211,9 +211,6 @@ end
 section
 namespace ArithmeticGroupCohomology
 theorem baseChU_holds : UnitaryCohomologyBaseChange := UniformisedCompactification.GroupCohomologyBaseChange.baseChU Top.topFinH geoU UniformisedCompactification.UniversalCoefficientTorsion.universalCoefficientsDvr_holds levDesc
-theorem pglCohomologyFinite : PGLCohomologyFinite := pglCohomologyFinite_of_topFin topFin
-theorem midU2_of_abs (G : BaseChangeAndInduction.Glob) (hV : MiddleDegreeVanishing.Van) (hC : LocallySymmetricDeRham.Chr) (hS : IntegralDiagramChase) : SiegelMiddleDegreeResidue :=
-  midU2_top G hV hC topBd topFin hS baseChU_holds
 end ArithmeticGroupCohomology
 end
 section
@@ -811,7 +808,6 @@ theorem mem_parahoric_iff_norm {t : Bool} {n : ℕ} {x : Gv w n} : x ∈ Iwahori
     rw [this]
     simp [norm_le_one_iff_valued_le_one₄, norm_lt_one_iff_valued_lt_one₃]
 
-theorem PK_false_eq_Kx {n : ℕ} : IwahoriOrMaximalLevel₂ w false n = TameTaylorWilesSystems.Kx w n := rfl
 theorem PK_true_eq_Iw {n : ℕ} : IwahoriOrMaximalLevel₂ w true n = TameTaylorWilesSystems.IwahoriSubgroup₃ w n := rfl
 
 theorem PK_le_PK_false {t : Bool} {n : ℕ} : IwahoriOrMaximalLevel₂ w t n ≤ IwahoriOrMaximalLevel₂ w false n := fun x h =>

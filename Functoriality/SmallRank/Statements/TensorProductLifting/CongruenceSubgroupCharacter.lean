@@ -29,19 +29,6 @@ end TensorProductLifting.W
 
 namespace TensorProductLifting
 open W
-def CongruenceCharacterProperties : Prop :=
-  ∀ (k : Type) [NontriviallyNormedField k] [IsUltrametricDist k] [ProperSpace k] (m : ℕ) (p : k)
-    (ψ : AddChar k ℂ) (β : Fin m → k), Setup p ψ β →
-    (∀ g h, Near ‖p‖ g → Near ‖p‖ h → Near ‖p‖ (g * h) ∧ Near ‖p‖ g⁻¹ ∧
-      chi ψ β (g * h) = chi ψ β g * chi ψ β h) ∧
-    ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (π : Representation ℂ (GL (Fin m) k) V), Smooth π →
-      (∀ x, (∀ g, Near ‖p‖ g → π g x = chi ψ β g • x) → x ∈ ker π p ψ β → x = 0) ∧
-      ((∃ x ≠ 0, ∀ g, Near ‖p‖ g → π g x = chi ψ β g • x) → FiniteDimensional ℂ (V ⧸ ker π p ψ β) →
-        ∃ (χ : (Fin m → kˣ) →* ℂˣ) (f : V →ₗ[ℂ] ℂ), f ≠ 0 ∧
-          (∀ n y, Up 0 n → f (π n y) = f y) ∧ (∀ d y, f (π (diagonalTorusElement d) y) = χ d * f y) ∧
-          (∀ d, Near ‖p‖ (diagonalTorusElement d) → (χ d : ℂ) = chi ψ β (diagonalTorusElement d)) ∧
-          ∀ i j, i ≠ j → ∃ u : kˣ, ‖(u : k)‖ = 1 ∧ χ (Pi.mulSingle i u) * (χ (Pi.mulSingle j u))⁻¹ ≠ 1)
-
 def FrobeniusReciprocityEmbedding : Prop :=
   ∀ (k : Type) [NontriviallyNormedField k] (m : ℕ) (V : Type) [AddCommGroup V] [Module ℂ V]
     (π : Representation ℂ (GL (Fin m) k) V) (f : V →ₗ[ℂ] ℂ),

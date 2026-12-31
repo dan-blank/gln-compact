@@ -90,8 +90,6 @@ theorem fiJ : IsCompleteFiltration (AinfAdicFiltration p) :=
   ⟨fun _ _ h _ hx => pow_le_pow_right h hx, fun _ h => haus_eq (J0 p) h, prec_seq (J0 p)⟩
 theorem filtrationContinuous_ainf_mulLeft (a : Ainf p) : FiltrationContinuous (AinfAdicFiltration p) (AinfAdicFiltration p) (AddMonoidHom.mulLeft a) :=
   fun k => ⟨k, fun _ h => mul_mem_left (J0 p ^ k) a h⟩
-theorem cnJ (f : Ainf p →+* Ainf p) (h : ∀ a ∈ J0 p, f a ∈ J0 p) : FiltrationContinuous (AinfAdicFiltration p) (AinfAdicFiltration p) f :=
-  fun k => ⟨k, fun _ hb => map_mem_pow f h hb⟩
 variable (p) in
 def PrimePowMultiples₃ (k : ℕ) : AddSubgroup (B0 p) where
   carrier := {y | IsPowMultipleOfAmax p _ k y}
@@ -142,7 +140,6 @@ theorem iB_mem_Sm_iff (k : ℕ) (a : Ainf p) : iB _ a ∈ PrimePowMultiples₃ p
 theorem iB_mem_Sm_zero (a : Ainf p) : iB _ a ∈ PrimePowMultiples₃ p 0 := (iB_mem_Sm_iff _ _).2 (by simp)
 theorem iB_injective_filtration : Function.Injective (iB (p := p) ℤ_[p]) :=
   (injective_iff_map_eq_zero _).2 fun a h => fiJ.sep a fun k => (iB_mem_Sm_iff k a).1 (by rw [h]; exact zero_mem _)
-theorem filtrationContinuous_iB : FiltrationContinuous (AinfAdicFiltration p) (PrimePowMultiples₃ p) (iB (p := p) ℤ_[p]) := fun k => ⟨k, fun _ h => (iB_mem_Sm_iff _ _).2 h⟩
 def Lc (S : Subring (Ainf p)) : Subring (B0 p) where
   carrier := {b | ∃ c : ℕ, ∃ s ∈ S, (p : B0 p) ^ c * b = iB _ s}
   zero_mem' := ⟨0, 0, zero_mem _, by simp⟩
@@ -389,11 +386,6 @@ theorem mem_SS_of_p_mul_mem (h : IsWittRingOfResidueField K W) (hv : IsTopologic
     refine ⟨_, h.sat _ (e1 ▸ hw), z, ?_, by linear_combination hz⟩
     have : p * z = y := mul_left_cancel₀ hv.teichmuller_ne_zero_of_topologicallyNilpotent (by linear_combination e - e1 - (p : Ainf p) * hz)
     exact show p * z ∈ BreuilKisinRingClosure W v from this ▸ hy) ha
-theorem mem_SS_of_p_pow_mul_mem (h : IsWittRingOfResidueField K W) (hv : IsTopologicallyNilpotentNeZero v) (k : ℕ) {b} (hb : (p : Ainf p) ^ k * b ∈ BreuilKisinRingClosure W v) :
-    b ∈ BreuilKisinRingClosure W v := by
-  induction k with
-  | zero => simpa using hb
-  | succ k ih => exact ih (mem_SS_of_p_mul_mem h hv (by rwa [← mul_assoc, ← pow_succ']))
 theorem φ_inj : Function.Injective (φA (p := p)) := fun a b e => by
   rw [← ΨΦ 1 a, ← ΨΦ 1 b, ← Φ_eq, ← Φ_eq]; exact congrArg _ e
 theorem φ_surj (a : Ainf p) : ∃ b, φA b = a := ⟨Ψ 1 a, (Φ_eq 1 _).trans (ΦΨ 1 a)⟩
@@ -1093,7 +1085,6 @@ variable {p : ℕ} [Fact p.Prime] {K : PadicCoeffField p}
 
 theorem c_add (a b : Qp p) : ((a + b : Qp p) : ℂ_[p]) = a + b := map_add (algebraMap (Qp p) ℂ_[p]) _ _
 theorem c_sub (a b : Qp p) : ((a - b : Qp p) : ℂ_[p]) = a - b := map_sub (algebraMap (Qp p) ℂ_[p]) _ _
-theorem c_mul (a b : Qp p) : ((a * b : Qp p) : ℂ_[p]) = a * b := map_mul (algebraMap (Qp p) ℂ_[p]) _ _
 theorem c_pow (a : Qp p) (n : ℕ) : ((a ^ n : Qp p) : ℂ_[p]) = a ^ n := map_pow (algebraMap (Qp p) ℂ_[p]) _ _
 theorem mem_K {a : Qp p} (h : ∀ g ∈ K.fixingSubgroup, g a = a) : a ∈ K := by
   rw [← InfiniteGalois.fixedField_fixingSubgroup K]

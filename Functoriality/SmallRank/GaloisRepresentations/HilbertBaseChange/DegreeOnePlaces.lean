@@ -64,16 +64,6 @@ theorem split_of_dec {k E₀ : Fld} [NumberField k] [IsCMField k] (hb : Base k E
 
 end DegreeOnePlaces₂
 
-theorem infinite_degree_one_unramified_split_places : UnitaryShimuraModels.InfinitelyManySplitPlaces := by
-  intro k E₀ _ _ hb R
-  obtain ⟨B, hB1, -, hB3⟩ := E.primes_of R ∅
-  obtain ⟨P, hP, hB, hD⟩ := TameTaylorWilesSystems.UnitaryFormTowers.split_place k B hB1
-  haveI := hP
-  obtain ⟨p, hp, hpP⟩ := CharactersWithLocalConditions.exists_prime_under P
-  obtain ⟨h1, h2⟩ := UnitaryShimuraModels.GenericFibreUniqueness.deg_one k P hD hp hpP
-  exact ⟨placeUnderMaximalIdeal₃ k P, hB3 P hB, p, hp, (CharactersWithLocalConditions.nat_mem_under k P p).2 hpP,
-    DegreeOnePlaces₂.split_of_dec hb P (hD.trans (CharactersWithLocalConditions.Gal_anti hb.le)), h1, h2⟩
-
 end UnitarySimilitudeShimura
 end
 end
@@ -383,8 +373,6 @@ lemma oc_Ul (kit : AdelicUnitaryGroupFacts d) (ho : IsOpen (IntegralUnitaryLevel
   exact ⟨op, hc.of_isClosed_subset (Subgroup.isClosed_of_isOpen _ op) fun u hu => (mem_principalLevelOn_iff.1 hu).1⟩
 
 variable (𝒟 : RankTwoUnitaryDatum d.Q d.C)
-
-lemma tr_eq (w : TameTaylorWilesSystems.Pl d.K) : tr 𝒟.D w = d.ρ (𝒟.D.i w) := rfl
 
 lemma mem_SK_principalLevelOn_of_mem_SQ {S : Finset (TameTaylorWilesSystems.Pl d.K)} {b : TameTaylorWilesSystems.Pl d.K → Fin 2 → ℕ} {χ : ∀ w : TameTaylorWilesSystems.Pl d.K, Fin 2 → Fv w → ℂ}
     (adm : Adm (PolarisedDeformation.kp d.K) ∅ S b χ) {f : d.Γ → ℂ} (hf : f ∈ ParahoricCharacterForms 𝒟.D d.Δ S b χ) : f ∈ FormsOfLevel₃ d.Δ ℂ (PrincipalLevelOn S) := by

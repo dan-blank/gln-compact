@@ -90,8 +90,6 @@ def TkL (k : ℕ) (v : RamanujanSelberg.Pl F) (ϖ : (Fv F v)ˣ) : FourierCoeffic
     simp only [NormalisedHeckeOperator₃, TT_eq, Pi.smul_apply, RingHom.id_apply, ← Finset.smul_sum, ← smul_add]
     rw [smul_comm]
 
-theorem heckeLinearMap_apply (k : ℕ) (v : RamanujanSelberg.Pl F) (ϖ : (Fv F v)ˣ) (a : FourierCoefficientFamily F) : TkL k v ϖ a = NormalisedHeckeOperator₃ k v ϖ a := rfl
-
 def NormalisedCoefficientsLinearMap (k : ℕ) : FourierCoefficientFamily F →ₗ[ℂ] ((FiniteAdeles₄ F)ˣ → ℂ) where
   toFun a y := AA k a y
   map_add' a b := by funext y; simp [AA, add_div]

@@ -165,7 +165,6 @@ namespace UnitaryWhittaker.AJacB
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L ArchimedeanWhittakerTheory.Jac UnitaryWhittaker.AJac0 RankinSelbergTheory
 variable {K : Type} [Field K] [NumberField K] {m n : ℕ} {k : Fin m → ℕ}
 def jw (w : RP K) (g : G ℝ m) : ArchimedeanGL₃ K m := (Pi.mulSingle w g, 1)
-theorem jR_val_eq_jw (w : RP K) (g : G ℝ m) : (jR w g).1 = jw w g := rfl
 theorem jw_map_mul (w : RP K) (a b : G ℝ m) : jw w (a * b) = jw w a * jw w b := by
   simp only [jw, Prod.mk_mul_mk, mul_one, Pi.mulSingle_mul]
 theorem continuous_jw (w : RP K) : Continuous (jw (K := K) (m := m) w) := by
@@ -365,15 +364,6 @@ theorem blockCoordinateVector_zero : vx k (0 : Bk k → ℝ) = 0 := by
   funext w i; simp [vx]
 theorem LI_zero_eq_one : BlockLowerUnipotent k (0 : Bk k → ℝ) = 1 := Prod.ext (funext fun w => by rw [LI_fst_eq_Lw, blockCoordinateVector_zero]; exact lowerBlockElement_zero)
   (funext fun w => LI_snd_eq_one _ w)
-theorem blockCoordinateVector_add (x y : Bk k → ℝ) (w : RP K) : vx k (x + y) w = vx k x w + vx k y w := by
-  funext i; simp only [vx, Pi.add_apply]; split_ifs <;> simp
-theorem blockLowerUnipotent_add (hk : IsDiscreteSeriesBlockData k) (x y : Bk k → ℝ) : BlockLowerUnipotent k (x + y) = BlockLowerUnipotent k x * BlockLowerUnipotent k y := Prod.ext
-  (funext fun w => by
-    show _ = (BlockLowerUnipotent k x).1 w * (BlockLowerUnipotent k y).1 w
-    rw [LI_fst_eq_Lw, LI_fst_eq_Lw, LI_fst_eq_Lw, blockCoordinateVector_add, Lw_add_eq_mul (bd_lb hk w) (sup_vx_realPlaceBlock x w) (sup_vx_realPlaceBlock y w)])
-  (funext fun w => by
-    show _ = (BlockLowerUnipotent k x).2 w * (BlockLowerUnipotent k y).2 w
-    rw [LI_snd_eq_one, LI_snd_eq_one, LI_snd_eq_one, one_mul])
 theorem vx_update (x : Bk k → ℝ) (p : Bk k) (s : ℝ) : vx k (Function.update x p s) p.1.1 = Pi.single p.1.2 s + vx k (Function.update x p 0) p.1.1 := by
   funext a
   by_cases q : a = p.1.2

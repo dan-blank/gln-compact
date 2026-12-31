@@ -522,11 +522,6 @@ namespace DworkFamily.DworkPicardLefschetz.QuadricOverTrait
 
 theorem smoothBoundaryPushforwardBaseChange_holds : SmoothBoundaryPushforwardBaseChange := smoothBoundaryBaseChange_of_traitGm gysin_traitGmPushforwardBaseChange_holds
 
-theorem affineQuadric_cohomology_subsingleton (Λ : Type) [CommRing Λ] (l k : ℕ) [EtaleCohomologyTheory.Coef Λ l k] (O K : Type) [CommRing O] [Field K] [Algebra O K]
-    [EtaleCohomologyTheory.Trait O K] (h2 : IsUnit ((2 * l : ℕ) : O)) (π : O) (h1 : ¬ IsUnit π) (m : ℕ) (hm : 1 ≤ m) (n : ℤ)
-    (hn : 1 ≤ n) : Subsingleton (EtaleCohomologyTheory.EtaleHypercohomology (EtaleCohomologyTheory.done Λ (EtaleCohomologyTheory.Sp (affineQuadricFamilyRing O m π))) n) :=
-  quadric_total_acyclic_of_closure quadricProjectiveClosureGeometry_holds smoothBoundaryPushforwardBaseChange_holds auxiliary_property_holds₂ Λ l k O K h2 π h1 m hm n hn
-
 theorem quadricTotalVanishing_holds : DworkFamily.DworkPicardLefschetz.Q.QuadricTotalSpaceVanishing := quadricTotalVanishing_of_closure quadricProjectiveClosureGeometry_holds smoothBoundaryPushforwardBaseChange_holds auxiliary_property_holds₂
 
 end DworkFamily.DworkPicardLefschetz.QuadricOverTrait
@@ -636,10 +631,6 @@ theorem doublePoint_inertia_trivial_of_punctured (ht : QuadricTotalSpaceVanishin
   rw [ha, map_add, E1, E2, hd', map_add, E3, map_sub, map_add]
   abel
 
-theorem doublePointInertiaTrivial_of_parts (ht : QuadricTotalSpaceVanishing) (hpt : QuadricVertexSinglePoint) (har : QuadricAutPreservesPunctured) (hu : PuncturedQuadricAutTrivial) : DoublePointInertiaTrivial :=
-  fun Λ _ l k _ O K _ _ _ _ h2 π h0 h1 m hm θ hθ hres W _ φ _ w hw αW hαW W' hW' αW' hαW' a =>
-    doublePoint_inertia_trivial_of_punctured (K := K) ht hpt har h2 h0 h1 hm θ hθ (hu Λ l k O K h2 π h0 h1 m hm θ hθ hres) φ w hw αW hαW W' hW' αW' hαW' a
-
 end DworkFamily.DworkPicardLefschetz.Q
 end
 end
@@ -704,9 +695,6 @@ def PuncturedQuadricInertiaTrivialCharZero : Prop := ∀ (Λ : Type) [CommRing �
 theorem doublePointInertiaCharZeroAt_of_parts (ht : QuadricTotalSpaceVanishing) (hpt : QuadricVertexSinglePoint) (har : QuadricAutPreservesPunctured) (hu : PuncturedQuadricInertiaTrivialCharZero) (l : ℕ) : DoublePointInertiaCharZeroAt l :=
   fun Λ _ k _ O K _ _ _ _ _ h2 π h0 h1 m hm θ hθ hres W _ φ _ w hw αW hαW W' hW' αW' hαW' a =>
     doublePoint_inertia_trivial_of_punctured (K := K) ht hpt har h2 h0 h1 hm θ hθ (hu Λ l k O K h2 π h0 h1 m hm θ hθ hres) φ w hw αW hαW W' hW' αW' hαW' a
-
-theorem doublePointInertiaCharZeroOdd_of_parts (ht : QuadricTotalSpaceVanishing) (hpt : QuadricVertexSinglePoint) (har : QuadricAutPreservesPunctured) (hu : PuncturedQuadricInertiaTrivialCharZero) : DoublePointInertiaCharZeroOdd :=
-  fun l _ => doublePointInertiaCharZeroAt_of_parts ht hpt har hu l
 
 end DworkFamily.DworkPicardLefschetz.Q
 end
@@ -1598,15 +1586,6 @@ theorem doublePointLocalCohomology_of_totalVanishing (ht : QuadricTotalSpaceVani
 theorem doublePointCohomologyAt_of_localCohomology (h : DoublePointLocalCohomology) (l : ℕ) : DoublePointCohomologyAt l :=
   fun Λ _ k _ O K _ _ _ _ h2 π h0 h1 m hm => h Λ l k O K h2 π h0 h1 m hm
 
-theorem doublePointInertiaTrivialAt_of_forall (h : DoublePointInertiaTrivial) (l : ℕ) : DoublePointInertiaTrivialAt l :=
-  fun Λ _ k _ O K _ _ _ _ h2 π h0 h1 m hm θ hθ hr W _ φ _ w hw αW hαW W' hW' αW' hαW' a =>
-    h Λ l k O K h2 π h0 h1 m hm θ hθ hr W φ w hw αW hαW W' hW' αW' hαW' a
-
-theorem doublePointCohomologyOdd_of_totalSpaceVanishing (ht : QuadricTotalSpaceVanishing) : DoublePointCohomologyOdd := fun l _ => doublePointCohomologyAt_of_localCohomology (doublePointLocalCohomology_of_totalVanishing ht) l
-
-theorem doublePointInertiaTrivialOdd_of_parts (ht : QuadricTotalSpaceVanishing) (hpt : QuadricVertexSinglePoint) (har : QuadricAutPreservesPunctured) (hu : PuncturedQuadricAutTrivial) : DoublePointInertiaTrivialOdd :=
-  fun l _ => doublePointInertiaTrivialAt_of_forall (doublePointInertiaTrivial_of_parts ht hpt har hu) l
-
 end DworkFamily.DworkPicardLefschetz.Q
 end
 end
@@ -1618,13 +1597,7 @@ namespace DworkFamily.DworkPicardLefschetz.Q
 
 theorem puncturedQuadricInertiaTrivialCharZero_holds : PuncturedQuadricInertiaTrivialCharZero := puncturedQuadricAutTrivialCharZero_of_parts cohomologyAlgClosedExtInvariance_holds hyperbolicQuadricSmooth_holds quadricBaseChangeHyperbolic_holds existsAlgClosedAlgebraicSubfield_holds inertiaFixesAlgebraicNumbers_holds puncturedQuadricGenericFibreMap_holds quadricCoefficientMapEquivariant_holds
 
-theorem doublePointInertiaCharZeroOdd_of_totalSpaceVanishing (ht : QuadricTotalSpaceVanishing) : DoublePointInertiaCharZeroOdd := doublePointInertiaCharZeroOdd_of_parts ht quadricVertexSinglePoint_holds quadricAutPreservesPunctured_holds puncturedQuadricInertiaTrivialCharZero_holds
-
 theorem doublePointLocalCohomology_holds : DoublePointLocalCohomology := doublePointLocalCohomology_of_totalVanishing DworkFamily.DworkPicardLefschetz.QuadricOverTrait.quadricTotalVanishing_holds
-
-theorem doublePointCohomologyOdd_holds : DoublePointCohomologyOdd := doublePointCohomologyOdd_of_totalSpaceVanishing DworkFamily.DworkPicardLefschetz.QuadricOverTrait.quadricTotalVanishing_holds
-
-theorem doublePointInertiaCharZeroOdd_holds : DoublePointInertiaCharZeroOdd := doublePointInertiaCharZeroOdd_of_totalSpaceVanishing DworkFamily.DworkPicardLefschetz.QuadricOverTrait.quadricTotalVanishing_holds
 
 end DworkFamily.DworkPicardLefschetz.Q
 

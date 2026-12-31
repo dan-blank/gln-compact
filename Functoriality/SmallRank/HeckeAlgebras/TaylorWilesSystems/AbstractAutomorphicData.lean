@@ -1552,30 +1552,6 @@ theorem mem_lev (Q : Finset (Pl L)) (b : Pl L → Fin a → ℕ) (x : Γ) :
     x ∈ D.lev Q b ↔ x ∈ U ∧ ∀ w' ∈ Q, D.p w' x ∈ Par w' (b w') := by
   simp [Fac.lev, Subgroup.mem_inf, Subgroup.mem_iInf]
 
-theorem hkR_preserves_level_and_commute_tr (hF : TameTaylorWilesSystems.T.FinIdx) (h1 : τ 1 = 1) (hinv : ∀ w, Gd F T w → ∀ g h, τ (g * D.i w h) = τ g)
-    (Q : Finset (Pl L)) (b : Pl L → Fin a → ℕ) (w w' : Pl L) (V : Subgroup (Gv w' a)) (g : Gv w' a)
-    (hw : Gd F T w) (hw' : Gd F T w') (hQ : ∀ w'' ∈ Q, Gd F T w'') (hww : Apart F w' w)
-    (hap : ∀ w'' ∈ Q, w'' ≠ w' → Apart F w' w'') (hin : w' ∈ Q → V = Par w' (b w'))
-    (hout : w' ∉ Q → V = Kx w' a) :
-    (∀ f ∈ AlgebraicForms₃ Δ (D.lev Q b ⊓ (D.p w).ker) τ,
-      hkR (D.tr w' A ι) V V 1 g f ∈ AlgebraicForms₃ Δ (D.lev Q b ⊓ (D.p w).ker) τ) ∧
-    ∀ h, Commute (hkR (D.tr w' A ι) V V 1 g) (D.tr w A ι h) := by
-  obtain ⟨b0, hV⟩ : ∃ b0, V = Par w' b0 := by
-    by_cases hq : w' ∈ Q
-    · exact ⟨_, hin hq⟩
-    · exact ⟨_, hout hq⟩
-  have hVK : V ≤ Kx w' a := hV ▸ parahoric_le_maximalCompact₂ b0
-  have hfin : Finite (V ⧸ cap V V g) := hV ▸ (hF L w' a b0 b0 g).1
-  refine ⟨fun f hf => hkR_mem_Fm_of_good_place D Δ hw' h1 (hinv w' hw') (fun v hv => ?_) (fun u hu => ?_) g hf, fun h => ?_⟩
-  · refine ⟨(mem_lev D Q b _).2 ⟨D.iU w' hw' v (hVK hv), fun w'' h => ?_⟩, D.po w' w hw' hw hww v⟩
-    by_cases e : w'' = w'
-    · subst e; rw [D.pi w'' hw']; exact hin h ▸ hv
-    · rw [D.po w' w'' hw' (hQ w'' h) (hap w'' h e)]; exact one_mem _
-  · obtain ⟨huU, huQ⟩ := (mem_lev D Q b u).1 hu.1
-    by_cases hq : w' ∈ Q
-    · exact hin hq ▸ huQ w' hq
-    · exact hout hq ▸ D.pU w' hw' u huU
-  · exact doubleCoset_hecke_comm_of_comm _ V V 1 g (D.tr w A ι h) fun x => tr_comm D A ι hw' hw hww x h
 end
 end
 end TameTaylorWilesSystems.TaylorWilesLevels

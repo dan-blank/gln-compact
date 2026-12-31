@@ -270,8 +270,6 @@ def e (w : W) : (𝒞 →₀ ℤ) →+ B := Finsupp.liftAddHom fun ρ => zmultip
 
 def sv (w : W) : Ψ →* B := sg.comp ((Units.coeHom ℂ).comp (d.val w))
 
-lemma sv_eq_sg_val (w : W) (χ : Ψ) : d.sv w χ = sg (d.val w χ : ℂ) := rfl
-
 lemma tb_map_val_mul_eq_sv_mul (w : W) (χ : Ψ) (m : Multiset ℂ) :
     tb (m.map ((d.val w χ : ℂ) * ·)) = d.sv w χ * tb m := (sg_mul_tb_eq_tb_map _ _).symm
 
@@ -289,12 +287,6 @@ lemma sphericalPart_eq_self_of_spherical {w : W} {f : 𝒞 →₀ ℤ} (h : d.sp
 
 lemma sph_iff {w : W} {f : 𝒞 →₀ ℤ} : d.sph w f ↔ ∀ x, f x ≠ 0 → d.Sp w x :=
   Finsupp.filter_eq_self_iff _ _
-
-lemma spherical_sphericalPart (w : W) (f : 𝒞 →₀ ℤ) : d.sph w (d.fl w f) := by
-  rw [sph_iff]
-  intro x hx
-  by_contra h
-  exact hx (Finsupp.filter_apply_neg _ _ h)
 
 lemma spherical_ofMultiset_iff {w : W} {M : Multiset 𝒞} : d.sph w (tz M) ↔ ∀ ρ ∈ M, d.Sp w ρ := by
   rw [sph_iff]
@@ -439,11 +431,6 @@ lemma fl_Pa_comm_of_mem {w : W} {ψ : Ψ'} (h : ψ ∈ d.U w) (f : 𝒞 →₀ �
 
 lemma Pa_map_sub (ψ : Ψ') (f g : 𝒞 →₀ ℤ) : d.AlternatingTwistOperator i₀ ψ (f - g) = d.AlternatingTwistOperator i₀ ψ f - d.AlternatingTwistOperator i₀ ψ g := by
   simp only [AlternatingTwistOperator, map_sub, smul_sub, Finset.sum_sub_distrib]
-
-lemma spherical_alternatingTwistOperator {w : W} {ψ : Ψ'} (h : ψ ∈ d.U w) {f : 𝒞 →₀ ℤ} (hf : d.sph w f) :
-    d.sph w (d.AlternatingTwistOperator i₀ ψ f) := by
-  unfold sph at *
-  rw [fl_Pa_comm_of_mem h, hf]
 
 lemma Pw_eq_alternating_sum_powerset (w : W) (ψ : Ψ') : d.Pw i₀ w ψ =
     ∑ J ∈ (Finset.univ.erase i₀).powerset, (-1 : ℤ) ^ J.card • d.sv w (d.muJ i₀ J ψ) := by

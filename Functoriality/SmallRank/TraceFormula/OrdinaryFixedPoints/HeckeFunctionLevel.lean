@@ -207,9 +207,6 @@ def Uni (g : Matrix (Fin N) (Fin N) E) : Prop := ∀ i j, (i ≠ 0 ∨ j = 0) �
 theorem uni_iff {g : Matrix (Fin N) (Fin N) E} : Uni g ↔ R0 (g - 1) := by
   simp only [Uni, R0, Matrix.sub_apply, Matrix.one_apply, sub_eq_zero]
 
-theorem r0_ne {X : Matrix (Fin N) (Fin N) E} (h : R0 X) {i j} (hne : X i j ≠ 0) : i = 0 ∧ j ≠ 0 := by
-  by_contra hc; rw [not_and_or, not_not] at hc; exact hne (h i j (hc.imp id id))
-
 theorem r0_mul {X Y : Matrix (Fin N) (Fin N) E} (hX : R0 X) (hY : R0 Y) : X * Y = 0 := by
   ext i j; rw [Matrix.mul_apply, Matrix.zero_apply]
   refine Finset.sum_eq_zero fun k _ => ?_

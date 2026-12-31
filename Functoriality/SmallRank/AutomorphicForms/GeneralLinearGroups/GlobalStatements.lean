@@ -19,8 +19,6 @@ def JacquetShalikaIsobaricClassification : Prop := ∀ (K : Type) [Field K] [Num
 section
 variable {K : SymmetricPowerDeduction.TotallyRealSubfield} {n m : ℕ}
 abbrev rp (w : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace K) : RP K.K := ⟨w, K.tr.isReal w⟩
-def HeckeS (π : Cusp K.K (Fin n)) (S : Finset (SymmetricPowerDeduction.Pl K)) (α : SymmetricPowerDeduction.TotallyRealFieldFinitePlace K → Fin n → ℂ) : Prop :=
-  ∀ v, Sum.inl v ∉ S → HeckeM (π.loc v) (α v)
 def SymAt (S : Finset (SymmetricPowerDeduction.Pl K)) (α : SymmetricPowerDeduction.TotallyRealFieldFinitePlace K → Fin n → ℂ) (s a : ℂ) : Prop :=
   HasProd (fun v : SymmetricPowerDeduction.AutomorphicData.Out S => (SymplecticTransfer.iSym (α v.1) ((SymplecticTransfer.qv v.1 : ℂ) ^ (-s)))⁻¹) a
 def tR (π : Cusp K.K (Fin n)) (π' : Cusp K.K (Fin m)) (w : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace K) : locR.Par :=
@@ -34,15 +32,6 @@ def RankinSelbergFunctionalEquation₅ (π : Cusp K.K (Fin n)) (π' : Cusp K.K (
   ∀ s, f s = (∏ᶠ v, ε v s) * (∏ w, parameterEpsilon (tR π π' w) s) * g (1 - s)
 def Strip (f : ℂ → ℂ) : Prop := ∀ a b : ℝ, ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖f s‖ ≤ C
 end
-def SymmetricSquareHolomorphy : Prop := ∀ (K : SymmetricPowerDeduction.TotallyRealSubfield) (r : ℕ) (π : Cusp K.K (Fin r)) (ω : Hecke K.K) (u : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace K → ℝ),
-  2 ≤ r → Cen π.1 0 → π.IsCC ω →
-  (∀ w (y : ℝˣ), (ω.re (rp w) y : ℂ) ^ 2 = ((|(y : ℝ)| : ℝ) : ℂ) ^ (u w * Complex.I)) →
-  ∀ᶠ S : Finset (SymmetricPowerDeduction.Pl K) in atTop, ∀ α, HeckeS π S α → ∃ (N : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace K → ℕ) (F : ℂ → ℂ) (x₀ : ℝ),
-    MeromorphicOn F Set.univ ∧ DifferentiableOn ℂ F {0, 1}ᶜ ∧ ∀ s : ℂ, x₀ < s.re → ∃ a, SymAt S α s a ∧
-      F s = a * ∏ w, (Complex.Gammaℝ (r * s - r + 1 + u w * Complex.I))⁻¹ ^ N w
-def SymExtSquareNonvanishing : Prop := ∀ (K : SymmetricPowerDeduction.TotallyRealSubfield) (n : ℕ) (π : Cusp K.K (Fin n)) (S : Finset (SymmetricPowerDeduction.Pl K)) α (L : ℂ → ℂ)
-  (x₀ : ℝ), 0 < n → π.Unitary → HeckeS π S α → MeromorphicOn L Set.univ →
-  (∀ s : ℂ, x₀ < s.re → SymAt S α s (L s)) → ∀ s : ℂ, s.re = 1 → meromorphicOrderAt L s ≤ 0
 def CogdellRankinSelbergNiceUnequalRank : Prop := ∀ (K : SymmetricPowerDeduction.TotallyRealSubfield) (n m : ℕ) (π : Cusp K.K (Fin n)) (π' : Cusp K.K (Fin m)) P Pd ε,
   0 < m → m < n → π.Unitary → π'.Unitary →
   (∀ v, LEpsilonFactorsOfLt (π.loc v) (π'.loc v) (psi (pt K v)) (P v) (Pd v) (ε v)) → ∃ f, RankinSelbergFunctionalEquation₅ π π' P Pd ε 1 f ∧ Strip f

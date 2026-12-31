@@ -245,7 +245,6 @@ variable [LinearOrder ι]
 def AdelicGLNormOneEquiv : G1 K (Fin n) ≃ₜ* SymplecticTransfer.G1 K S0 ι :=
   subgroupRestrictEquiv (AdelicGLEquiv S0 e) (cl_iff _ fun g => by simp only [Set.mem_setOf_eq, abDet_EE_eq_abI_detA])
 theorem EG_val_eq_EE (g) : (AdelicGLNormOneEquiv S0 e g).1 = AdelicGLEquiv S0 e g.1 := rfl
-theorem EG_symm_val_eq_EE_symm (g : SymplecticTransfer.G1 K S0 ι) : ((AdelicGLNormOneEquiv S0 e).symm g).1 = (AdelicGLEquiv S0 e).symm g.1 := rfl
 theorem EG_mem_subgroupOf_Gamma_iff (g) : AdelicGLNormOneEquiv S0 e g ∈ (SymplecticTransfer.ΓL K S0 ι).subgroupOf (SymplecticTransfer.G1 K S0 ι) ↔ g ∈ Γ1 K (Fin n) := by
   simp only [Γ1, Subgroup.mem_subgroupOf, SymplecticTransfer.mem_ΓL, MonoidHom.mem_range, EG_val_eq_EE]
   refine ⟨fun ⟨γ, h⟩ => ?_, fun ⟨γ, h⟩ => ⟨_, by rw [← h, EE_ratG_eq_ratGL]⟩⟩
@@ -324,8 +323,6 @@ theorem pr_aa_eq_one (t : ℝ) : pr hA (aa t : GA K (Fin n)) = 1 := Subtype.ext 
       neg_add_cancel, Loc.splitCentre_zero])
 theorem apply_scalarExp_mul_of_central_zero {V : Submodule ℂ (GA K (Fin n) → ℂ)} (h : Cen V 0) {φ} (hφ : φ ∈ V) (t : ℝ) (g) :
     φ (aa t * g) = φ g := by simpa [aa] using h φ hφ t g
-theorem apply_proj_of_central_zero {V : Submodule ℂ (GA K (Fin n) → ℂ)} (h : Cen V 0) {φ} (hφ : φ ∈ V) (g) :
-    φ (pr hA g).1 = φ g := apply_scalarExp_mul_of_central_zero h hφ _ g
 end tw
 variable {K : Type} [Field K] [NumberField K] [IsTotallyReal K] {S0 : Finset (Pl K)}
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] {n : ℕ} (o : Fin n ≃o ι) (hA : T.HeckeAbs)

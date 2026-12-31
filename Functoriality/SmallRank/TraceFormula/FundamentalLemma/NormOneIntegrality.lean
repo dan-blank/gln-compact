@@ -199,16 +199,6 @@ theorem normOneElement_p (S : SU a b e π s p r W) (hd : Dec (F := F) a b e π s
   rw [← Finset.mul_prod_erase s _ hi, Units.val_mul, mul_assoc, h1, val_torusFactor S hi]
   linear_combination (-1 : QuadraticBaseChange₂ a b A) * h2 + iA a b ((r i ^ (- n i) : Aˣ) : A) * P.idem + iA a b ((r i ^ n i : Aˣ) : A) * P.orth
 
-theorem normOneElement_ps (S : SU a b e π s p r W) (hd : Dec (F := F) a b e π s) (n : Fin k → ℤ) {i : Fin k} (hi : i ∈ s) :
-    ((TorusElementOfExponents s r W n : (QuadraticBaseChange₂ a b A)ˣ) : QuadraticBaseChange₂ a b A) * star (p i) = iA a b ((r i ^ n i : Aˣ) : A) * star (p i) := by
-  have P := S.pd i hi
-  have h1 := prod_fix S hd (ps_E S hi) (fun l => - n l) n _ (Finset.erase_subset i s) (Finset.notMem_erase _ _)
-  have h2 := ps_E S hi
-  have h3 : star (p i) * star (p i) = star (p i) := by rw [← star_mul', P.idem]
-  unfold TorusElementOfExponents
-  rw [← Finset.mul_prod_erase s _ hi, Units.val_mul, mul_assoc, h1, val_torusFactor S hi]
-  linear_combination (-1 : QuadraticBaseChange₂ a b A) * h2 + iA a b ((r i ^ (- n i) : Aˣ) : A) * P.orth + iA a b ((r i ^ n i : Aˣ) : A) * h3
-
 theorem torusElementOfExponents_add (n n' : Fin k → ℤ) : TorusElementOfExponents s r W (n + n') = TorusElementOfExponents s r W n * TorusElementOfExponents s r W n' := by
   unfold TorusElementOfExponents
   rw [← Finset.prod_mul_distrib]
@@ -792,8 +782,6 @@ end
 section
 set_option linter.unusedVariables false
 namespace UnitaryTraceFormula.Fl
-theorem latticeKappa_of_sub (jr : JacquetRallisIdentity) (e1 : EpsilonEqOne) (e2 : EpsilonTwist) (nrm : SelfDualNormalisation) (dec : ReducedAlgebraDecomposition) (ug : UnitaryGermIdentity) (gg : GG) : KappaLatticeIdentity₂ :=
-  kappaLatticeIdentity_of_epsilon (kappaFundamentalLemma_of_jacquetRallis jr nrm dec productDecomposition_holds ug gg) e1 e2
 theorem of_sub2 (jr : JacquetRallisIdentity) (e1 : EpsilonEqOne) (e2 : EpsilonTwist) (nrm : SelfDualNormalisation) (uniformiserDecomposition_holds : UniformiserDecomposition) (ug : UnitaryGermIdentity) (cls : NormClassRepresentatives) (etaClassFunction_holds : EtaClassFunction)
     (etaFstClassFunction_holds : EtaFstClassFunction) (orbitalIsClassFunction_holds : OrbitalIsClassFunction) (gg3 : GeneralLinearIdentityDeepPoints) : KappaLatticeIdentity₂ :=
   kappaLatticeIdentity_of_epsilon (kappaFundamentalLemma_of_jacquetRallis_classFunctions jr nrm uniformiserDecomposition_holds ug cls etaClassFunction_holds etaFstClassFunction_holds orbitalIsClassFunction_holds gg3) e1 e2

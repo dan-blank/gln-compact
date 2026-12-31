@@ -610,8 +610,6 @@ end
 section
 noncomputable section
 namespace MiddleDegreeVanishing.SG
-theorem mod_heckeR : HeckeR := main_heckeR_open homSpread_holds₂
-theorem mod_corEx : CorEx := main_corEx_open homSpread_holds₂
 theorem weakLefschetzData_of_period_properties (hWD : MiddleDegreeVanishing.PullbackValueWellDefined) (hNe : MiddleDegreeVanishing.PhiNe) (hHol : MiddleDegreeVanishing.PhiHol) (hFR : MiddleDegreeVanishing.FinRed) : WeakLefschetzDataAtPrincipalLevels :=
   weakLefschetzData_of_homSpread_of_period_map homSpread_holds₂ hWD hNe hHol hFR
 end MiddleDegreeVanishing.SG
@@ -837,9 +835,6 @@ namespace MiddleDegreeVanishing
 open MiddleDegreeVanishing.SG.Done
 theorem pullbackValueWellDefined_holds : PullbackValueWellDefined := pullbackValueWellDefined_of_uniformisation uniformisationRelationIff_holds₂ relCalc UnitarySimilitudeShimura.un0
 theorem phiNe_holds : PhiNe := phiNe uniformisationRelationIff_holds₂ relCalc UnitarySimilitudeShimura.un0 entry
-theorem coverUniformisation_of_phiHol (ph : PhiHol) : CoverUniformisation₂ :=
-  uniformisation_on_component_of_inputs uniformisationRelationIff_holds₂ uniformisationSurjective_holds₄ uniformisationExists_holds₄ entry levelStructureCalculus_holds₃ (fun F _ _ _ c i x hU hn => componentGroup_arithmetic_of_level F c i x hU hn)
-    (phiIn pullbackValueWellDefined_holds phiNe_holds phiInvM (phiChgM pullbackValueWellDefined_holds phiNe_holds) ph (UniformisedCompactification.phiHb_of pullbackValueWellDefined_holds))
 end MiddleDegreeVanishing
 end
 end

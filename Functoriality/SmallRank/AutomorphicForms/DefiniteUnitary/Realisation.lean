@@ -194,7 +194,6 @@ def toUnitaryElem (γ : UnitarySubgroupOfUnits B) : unitary B := ⟨γ.1.val, by
   exact Unitary.mem_iff.2 ⟨h1, h2⟩⟩
 def ofUnitaryElem (x : unitary B) : UnitarySubgroupOfUnits B := ⟨Unitary.toUnits x, Units.ext (Unitary.mem_iff.1 x.2).1⟩
 theorem toUn_ofUn_eq_self (x : unitary B) : toUnitaryElem (ofUnitaryElem x) = x := rfl
-theorem ofUn_toUn_eq_self (γ : UnitarySubgroupOfUnits B) : ofUnitaryElem (toUnitaryElem γ) = γ := Subtype.ext (Units.ext rfl)
 theorem unitary_toUnits_toUn_eq_val (γ : UnitarySubgroupOfUnits B) : Unitary.toUnits (toUnitaryElem γ) = γ.1 := Units.ext rfl
 theorem rho_eq (l : HighestWeightDatum A) (γ : UnitarySubgroupOfUnits B) : (archWeightOf l hc hd).ρ γ = l.ρ (toUnitaryElem γ) := by
   ext a b

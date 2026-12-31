@@ -993,7 +993,6 @@ theorem spec [IsLocalRing R] [Smooth gB] (hi : Function.Injective (algebraMap R 
   · exact h2.symm
   · simp only [map_sub, pm_ap_eq_ap_pm, fst_sc, hx, map_zero, sub_zero]
 omit p hq hl hD
-theorem one_val (T : Type) [CommRing T] [Algebra R T] : (0 : PP L hc T).1 = (L.one (spm (algebraMap R T))).1 := rfl
 theorem isTangentSurjective_act {κ : Type} [Field κ] [Algebra R κ] (c : O)
     (h : ∀ x : PP L hc (Ex κ κ), pm L hc (Ex.fst R κ κ) x = 0 →
       ∃ y, pm L hc (Ex.fst R κ κ) y = 0 ∧ ap hc ha c _ y = x) : IsTangentSurjective L L (algebraMap R κ) (act c).1 := by

@@ -286,8 +286,6 @@ theorem map_mem_pow (f : R →+* S) {I : Ideal R} {K : Ideal S} (h : ∀ x ∈ I
 namespace IsAdicCompletionMap
 variable {f : R →+* S} {I : Ideal R} {K : Ideal S} (h : IsAdicCompletionMap f I K)
 include h
-theorem mem' {r : R} {n : ℕ} (e : r ∈ I ^ n) : f r ∈ K ^ n :=
-  map_mem_pow f (fun _ hx => h.map ▸ mem_map_of_mem f hx) e
 theorem dense' {s : S} {n : ℕ} (e : s ∈ K ^ n) (m : ℕ) : ∃ r ∈ I ^ n, s - f r ∈ K ^ m := by
   obtain ⟨r, hr⟩ := h.dense s (n + m)
   refine ⟨r, h.mem _ _ ?_, pow_le_pow_right (by omega) hr⟩

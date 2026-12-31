@@ -12,9 +12,7 @@ def GammaZerosForceFiniteLZero : Prop := ∀ (k : CharactersWithLocalConditions.
   0 < meromorphicOrderAt (fun s => ∏ i, BaseChangeAndInduction.gC (l w i) (z w i) s) x →
   0 < meromorphicOrderAt (fun s => ∏ j, BaseChangeAndInduction.gC (l' w j) (z' w j) s) y →
   AreFiniteLocalFactors ρ π P Pd ε → Differentiable ℂ f → HasEulerProductFarRight P 1 f → f (x + y) = 0
-def GammaZerosOfExactGodementJacquet : Prop := ExactGodementJacquetGamma → HeckeInfinityTypesDense → HeckeCharacterCuspInduced → GammaZerosForceFiniteLZero
 def WeakTensorInfinitesimalCharacter : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (X Z A : AutomorphicTensorProduct.Isob k), AutomorphicTensorProduct.Unit X → AutomorphicTensorProduct.Unit Z → AutomorphicTensorProduct.Unit A →
   AutomorphicTensorProduct.IsWeakTensorProduct₂ X Z A → ∀ φ, BaseChangeAndInduction.isobaricInfinitesimalCharacter A φ = (BaseChangeAndInduction.isobaricInfinitesimalCharacter X φ).bind fun p => (BaseChangeAndInduction.isobaricInfinitesimalCharacter Z φ).map (p + ·)
 def WeakTensorCharacterOfGammaFactors : Prop := AutomorphicTensorProduct.In → TensorProductLocalParameters.StrongMultiplicityOnePair → WeakTensorInfinitesimalCharacter
-def TemperedAtInfinityOfGammaZeros : Prop := AutomorphicTensorProduct.Core → SimpleTraceFormula.SimpleSupercuspidalProperties → RankinSelbergTheory.ArchimedeanComponentProperty → WeakTensorInfinitesimalCharacter → GammaZerosForceFiniteLZero → HeckeInfinityTypesDense → HeckeCharacterCuspInduced → UnitaryWhittaker.NonVanS → TensorProductLocalParameters.T4i
 end ArchimedeanWhittakerTheory

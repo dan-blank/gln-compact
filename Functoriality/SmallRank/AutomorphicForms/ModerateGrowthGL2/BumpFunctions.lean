@@ -44,8 +44,6 @@ theorem mat_le {𝕜 : Type} [RCLike 𝕜] (B : M2 𝕜) {s : ℝ} (s0 : 0 ≤ s
   exact_mod_cast this
 variable {K : Type} [Field K] [NumberField K]
 def q (A : ArchimedeanMatrixAlgebra₂ K 2) : ℝ := ∑ w, nq (A.1 w) + ∑ w, nq (A.2 w)
-theorem q_nonneg (A : ArchimedeanMatrixAlgebra₂ K 2) : 0 ≤ q A :=
-  add_nonneg (Finset.sum_nonneg fun _ _ => zero_le_nq _) (Finset.sum_nonneg fun _ _ => zero_le_nq _)
 theorem le_q1 (A : ArchimedeanMatrixAlgebra₂ K 2) (w) : nq (A.1 w) ≤ q A :=
   (Finset.single_le_sum (f := fun w => nq (A.1 w)) (fun _ _ => zero_le_nq _) (Finset.mem_univ w)).trans
     (le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => zero_le_nq _))
@@ -335,7 +333,6 @@ theorem contDiff_matrix_of₃ {𝕜 : Type} [RCLike 𝕜] : ContDiff ℝ ∞ (Ma
   (LinearMap.toContinuousLinearMap ((Matrix.ofLinearEquiv ℝ).toLinearMap :
     MatrixGroupCalculus.MM 𝕜 →ₗ[ℝ] M2 𝕜)).contDiff
 def eR (w : RP K) (x : MatrixGroupCalculus.MM ℝ) : ArchimedeanMatrixAlgebra₂ K 2 := (Function.update 1 w (Matrix.of x), 1)
-def eC (w : CP K) (x : MatrixGroupCalculus.MM ℂ) : ArchimedeanMatrixAlgebra₂ K 2 := (1, Function.update 1 w (Matrix.of x))
 theorem plR (w : RP K) : Plc (jR (ι := Fin 2) w) (eR w) where
   cont := LocalHarmonicAnalysis.NumberFieldFlath.continuous_realPlaceEmbedding₂ w
   gi h := Prod.ext rfl rfl
@@ -348,19 +345,6 @@ theorem plR (w : RP K) : Plc (jR (ι := Fin 2) w) (eR w) where
       by_cases e : w' = w
       · subst e; simp [jR]
       · simp [jR, e]) (funext fun w' => by simp [jR])) (by simp [jR])⟩
-theorem plC (w : CP K) : Plc (jC (ι := Fin 2) w) (eC w) where
-  cont := LocalHarmonicAnalysis.NumberFieldFlath.continuous_complexPlaceEmbedding w
-  gi h := Prod.ext rfl rfl
-  cd := contDiff_const.prodMk ((contDiff_update ∞ 1 w).comp contDiff_matrix_of₃)
-  re h := Prod.ext (funext fun w' => by simp [jC, eC, rI, LocalHarmonicAnalysis.StrongMultiplicityOne₂.glL]) (funext fun w' => by
-      by_cases e : w' = w
-      · subst e; simp [jC, eC, rI, LocalHarmonicAnalysis.StrongMultiplicityOne₂.glL]; rfl
-      · simp [jC, eC, rI, LocalHarmonicAnalysis.StrongMultiplicityOne₂.glL, e])
-  sp x := ⟨((x.1, Function.update x.2 w 1), 1), x.2 w, fun h => Prod.ext (Prod.ext (funext fun w' => by simp [jC])
-    (funext fun w' => by
-      by_cases e : w' = w
-      · subst e; simp [jC]
-      · simp [jC, e])) (by simp [jC])⟩
 end GT.ConjugationInvariantBump₂
 namespace GT
 open AutomorphicRepresentationsGL RankinSelbergTheory SymplecticTransfer ConjugationInvariantBump₂
@@ -404,8 +388,6 @@ theorem bump : Bump := by
       simpa [this] using m1.ne'
   · exact cv_mul_eq_of_eigenfunction ν (iK_jR_of_mem_KU w hk) t (bump_conj (iK_jR_of_mem_KU w hk) ε) hφ h g
   · exact cv_mul_eq_of_eigenfunction ν (iK_jC_of_mem_KU w hk) t (bump_conj (iK_jC_of_mem_KU w hk) ε) hφ h g
-theorem smoothingInheritsProperties_holds : SmoothingInheritsProperties := fun K _ _ φ ν a hφ hν t hs =>
-  ⟨fun w => ConjugationInvariantBump₂.inheritsInvariantEigenvalues_cv (ConjugationInvariantBump₂.plR w) ν hφ t hs, fun w => ConjugationInvariantBump₂.inheritsInvariantEigenvalues_cv (ConjugationInvariantBump₂.plC w) ν hφ t hs⟩
 end GT
 end
 end

@@ -97,8 +97,6 @@ instance {J : Type} [SmallCategory J] [IsConnected J] : PreservesColimitsOfShape
 instance : PreservesFilteredColimits (Pf.U p) :=
   ⟨fun J _ _ => have := IsFiltered.isConnected J; inferInstance⟩
 variable (p) in
-theorem D.col : D.Col p := ⟨inferInstance, inferInstance, inferInstance⟩
-variable (p) in
 theorem D.ratPush : D.RatPush p := by
   intro B B' C C' a f g a' R h r
   constructor
@@ -1347,8 +1345,6 @@ theorem Pf.ιr_r (B : Pf p) (n : ℕ) (y) : B.ιr n ((B.it n).r.f y) = B.ιs n y
   have := B.ιs_μ (Nat.le_succ n) y
   rw [Pf.μ, Pf.iterateFunctor_map_succ] at this
   exact this
-theorem Pf.ιr_s (B : Pf p) (n : ℕ) (x) : B.ιr n ((B.it n).R.s x) = (colimit B.iterateFunctor).s x :=
-  (colimit.ι B.iterateFunctor (n + 1)).s x
 theorem Pf.ιs_s (B : Pf p) (n : ℕ) (x) : B.ιs n ((B.it n).s x) = (colimit B.iterateFunctor).s x :=
   (colimit.ι B.iterateFunctor n).s x
 theorem Pf.μ_s (B : Pf p) {n m : ℕ} (h : n ≤ m) (x) : B.μ h ((B.it n).s x) = (B.it m).s x :=

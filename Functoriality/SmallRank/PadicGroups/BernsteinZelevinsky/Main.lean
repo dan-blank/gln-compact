@@ -33,28 +33,6 @@ theorem zelevinskySegmentProducts_of_localLanglandsGL (W : WeilGroupTheorems) (H
 theorem zelevinskyGenericUnlinked_of_localLanglandsGL (W : WeilGroupTheorems) (H : LocalLanglandsGL) : ZelevinskyGenericUnlinked := fun x _ _ _ g G =>
   have P := rc_of W (Lc.isRec H x)
   Red.gen_iff.trans ((show _ ↔ IsGenericRepresentation _ _ from Iff.rfl).trans ((generic_iff_isGenericParameter P g).trans (GP_iff_unlinked W P G)))
-theorem segmentProductGenericity_of_localLanglands (W : WeilGroupTheorems) (H : LocalLanglandsExistsPerField) : SegmentProductGenericity := fun x _ β π Δ s => by
-  obtain ⟨r, R⟩ := H x
-  have P := rc_of' W R
-  obtain ⟨a, h, k⟩ := seg_par P s
-  obtain ⟨_, G⟩ := ex_psi x W
-  exact ⟨fun ψ G => (prod_seg W P G h).2.1, (prod_seg W P G h).1.trans (forall_not_linked_iff_unlinked W P k).symm⟩
-theorem genericEqUnlinkedSegmentProduct_of_localLanglands (W : WeilGroupTheorems) (H : LocalLanglandsExistsPerField) : GenericEqUnlinkedSegmentProduct := fun x n ρ ψ _ g G w => by
-  obtain ⟨r, R⟩ := H x
-  have P := rc_of' W R
-  have u := (GP_iff_unlinked W P G).1 ((generic_iff_isGenericParameter P g).1 (Red.gen_iff.1 w))
-  obtain ⟨l, e, -⟩ := sorted (r _ ρ)
-  obtain ⟨β, π, d⟩ := exists_dat P (n := n) (dims W l) (by
-    have := dim_reciprocity_eq_card P g
-    rw [e, Fintype.card_fin] at this
-    rw [← this, List.map_map]; simp [parameterDim, s1, Function.comp_def]; rfl)
-  obtain ⟨a, rfl, ha⟩ := d.fn
-  choose Δ s k using fun i => seg_ex W P (d.1 i) (ha i)
-  have e : r _ ρ = ∑ i, {a i} := e.trans ((AutomorphicComparison.sum_sing a).trans (Fin.univ_val_map a)).symm
-  rw [e] at u
-  have gi : (parabolicProduct β π).Good := ⟨Red.smooth_induced_rep, irr_fn.1 ((prod_seg W P G fun i => ⟨d.1 i, ha i⟩).1.2 u)⟩
-  exact ⟨β, π, Δ, s, (forall_not_linked_iff_unlinked W P k).2 u, iso_of_reciprocity_eq P gi g ((P.lang n β π a _ (fun i => ⟨d.1 i, ha i⟩)
-    (fun i j _ => u _ (by simp) _ (by simp)) gi (AutomorphicComparison.quo_self _)).trans e.symm)⟩
 theorem z98 (W : WeilGroupTheorems) (H : LocalLanglandsExistsPerField) : SegmentProductWhittakerType := fun x _ β π ψ G s => by
   obtain ⟨r, R⟩ := H x
   have P := rc_of' W R

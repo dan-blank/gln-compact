@@ -115,10 +115,6 @@ lemma le_of {a b : K} (hb : O.valuation b ≤ 1) (h : O.valuation (a - b) < 1) :
   have := O.valuation.map_add_le h.le hb
   rwa [sub_add_cancel] at this
 
-lemma lt_of {a b : K} (hb : O.valuation b < 1) (h : O.valuation (a - b) < 1) : O.valuation a < 1 := by
-  have := O.valuation.map_add_lt h hb
-  rwa [sub_add_cancel] at this
-
 lemma small_coeff (A : Set O) (hA : (residue O '' A).Infinite) (p : K[X])
     (h : ∀ s ∈ A, O.valuation (p.eval (s : K)) < 1) (n : ℕ) : O.valuation (p.coeff n) < 1 := by
   by_contra hn

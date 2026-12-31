@@ -371,7 +371,6 @@ def LevelSubgroupWithDeterminantIn (U : Subgroup (FiniteAdeles₄ F)ˣ) (hU : �
   one_mem' := ⟨K0_one, by rw [map_one]; exact one_mem _⟩
   inv_mem' {u} h := ⟨K0_inv h.1 (hU _ (inv_mem h.2)), by rw [map_inv]; exact inv_mem h.2⟩
 variable {U : Subgroup (FiniteAdeles₄ F)ˣ} {hU : ∀ u ∈ U, ∀ v, ‖ev v u.val‖ = 1}
-theorem mem_levelSubgroup_iff_det_mem {u : FiniteAdelicGL2₂ F} : u ∈ LevelSubgroupWithDeterminantIn U hU N ↔ K0 N u ∧ dt u ∈ U := Iff.rfl
 theorem dd_one_mem_Kp_of_mem {u : (FiniteAdeles₄ F)ˣ} (h : u ∈ U) : dd u 1 ∈ LevelSubgroupWithDeterminantIn U hU N := by
   refine ⟨⟨fun i j v => ?_, fun v => by simp [dd]⟩, by rw [dt_dd_eq_mul, mul_one]; exact h⟩
   fin_cases i <;> fin_cases j <;> simp [dd, hU u h v]

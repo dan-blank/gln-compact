@@ -252,9 +252,6 @@ def LargestSubspaceOfSubmodule (T : Submodule O (Fin N → E)) : Submodule E (Fi
   smul_mem' := fun a y hy c => by
     rw [smul_smul]; exact hy _
 
-theorem mem_Wsub_iff_forall_smul_mem (T : Submodule O (Fin N → E)) (y : Fin N → E) :
-    y ∈ LargestSubspaceOfSubmodule T ↔ ∀ c : E, c • y ∈ T := Iff.rfl
-
 omit [IsDomain O] [IsDiscreteValuationRing O] [IsFractionRing O E] in
 theorem mem_of_mem_Wsub (T : Submodule O (Fin N → E)) {y : Fin N → E} (hy : y ∈ LargestSubspaceOfSubmodule T) : y ∈ T := by
   simpa using hy 1

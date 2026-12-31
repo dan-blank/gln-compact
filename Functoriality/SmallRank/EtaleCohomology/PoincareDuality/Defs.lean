@@ -175,8 +175,6 @@ noncomputable section
 namespace EtaleCohomologyTheory
 variable {W X Y Z V : SmallScheme₂}
 
-theorem apply_apply_eq_comp_apply (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) : g (f x) = (f ≫ g) x := rfl
-
 theorem gal_pt_eq {Ω : Type} [Field Ω] (a b : Sp Ω) : a = b := Subsingleton.elim a b
 
 theorem isClosedImmersion_of_section_over_field {κ : Type} [Field κ] (q : Z ⟶ Sp κ) [IsSeparated q] (s : Sp κ ⟶ Z) (hs : s ≫ q = 𝟙 _) :

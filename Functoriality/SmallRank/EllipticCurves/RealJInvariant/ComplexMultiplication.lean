@@ -248,9 +248,3 @@ theorem j0 : HasCMOfJZeroOr1728 := by
 end TotallyRealModularity
 end
 end
-section
-namespace TotallyRealModularity
-theorem realJInvariantModularity_holds : RealJInvariantModularity := realJInvariantModularityOfInputs_holds gm modFld bcX trEq' baseChangeInductionTraces_holds CyclicBaseChange.T.op.bcW tw1 gSpl tw2 totallyRealApproximation_holds qCh exS'
-theorem realJAll : RealJModularityCMField := realJAllOf realJModularityAwayFrom0And1728_holds realJInvariantModularity_holds j0 EllipticTateModule.mainCM (EllipticTateModule.UnitaryHeckeCharacterCM.partialLFunction_entire RankinSelbergTheory.Main.part BaseChangeAndInduction.Main.glob)
-end TotallyRealModularity
-end

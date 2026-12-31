@@ -15,12 +15,6 @@ set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
-def HasIrreducibleWhittakerModels {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {b0 : ℝ} {S : Finset (AdelicSymplecticBasics.Pl E)} (ψ : UnitaryLift.UnramifiedTraceCharacter E)
-    (φ : UnitaryLift.Datum S n b0) : Prop := ∀ w, ∀ Q ≤ φ.P ψ w, _root_.SymplecticTransfer.IsRightInvariantSpace Q → Q = ⊥ ∨ Q = φ.P ψ w
-def LocalDataIrreducibleCase : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (κ b0 : ℝ) (ψ : UnitaryLift.UnramifiedTraceCharacter E)
-  (m : UnitaryLift.BorelRadicalQuotientMeasure E n) (σ0 : UnitaryLift.Sigma0 ψ n κ) (ℒ : UnitaryLift.LT E n) (φ : UnitaryLift.Datum σ0.S n b0), 1 ≤ n → 0 ≤ b0 → UnitaryLift.Unr E →
-  UnitaryLift.Lift m σ0 ℒ → Lift2X m σ0 ℒ → FamilyMembersTempered m σ0 → UnitaryLift.GammaFactorProportionality m σ0 ℒ → ExponentsAboveNegHalf φ → HasIrreducibleWhittakerModels ψ φ → UnitaryLift.InfGood ψ φ →
-  ∃ pk : UnitaryLift.LocalPack m σ0 φ, pk.LocalPropertiesAtZero ℒ
 namespace WhittakerModelReference
 open AdelicSymplecticBasics (Pl Fv toV)
 open SymplecticTransfer LocalCoefficientsStatement.LocalCoefficientFormulas UnitaryLift UnitaryLift.Pk UnitaryLift.HermitianLaurentSections UnitaryWhittaker.ShiftedLocalZetaOrder
@@ -523,35 +517,6 @@ theorem divisibility_of_reference {φ : UnitaryLift.Datum σ0.S n b0} {Cand : Se
   exact hx ⟨σ, 𝒲, z, h⟩ _ _ ⟨feh.g0, hL3 σ 𝒲 z h v.1, fun hsp hu => hL2 σ 𝒲 z h v.1 hsp (φ.F v) hu (φ.Z v)⟩ W hW _
     (inv_ne_zero feh.2.2.2.1) R hR (zetaIdentity_of_smul hκ hZ)
 end WhittakerModelReference
-open WhittakerModelReference in
-theorem localDataIrreducibleLift_of_hyps (H : UnitaryLift.Pk.Hyps) : LocalDataIrreducibleCase := by
-  intro E _ _ _ n κ b0 ψ m σ0 ℒ φ n1 hb0 hU hL hL2 hL3 h31 hLow hIr hG
-  let Cand : Set (UnitaryLift.RealSubfieldPlacesOutside σ0.S) := {v | UnitaryLift.Odd (ψ.at v.1) ∧ UnitaryLift.Split v.1 ∧ UnitaryLift.IsUnramifiedFamily (φ.F v) ∧ ∃ χ, UnitaryLift.IsSat (φ.F v) χ ∧
-    ∀ w i j, UnitaryLift.yV (φ.F v) χ (φ.Z v) w i * UnitaryLift.yV (φ.F v) χ (φ.Z v) (UnitaryLift.cO w) j ≠ 1}
-  have hc := (UnitaryLift.Pk.pkCof E σ0.S n b0 φ ψ UnitaryLift.Pk.S_closed).1
-  have hCand : Cand.Infinite := by
-    refine (hG.sdiff (eventually_cofinite.1 hc)).mono ?_
-    rintro v ⟨⟨hs, hu, χ, h1, h2⟩, hb⟩
-    exact ⟨(not_not.1 hb).1, hs, hu, χ, h1, h2⟩
-  have hP : UnitaryLift.Pk.BadPlaceHypotheses (m := m) φ Cand (LocalDivisibilityPredicate m σ0 φ) := by
-    refine ⟨fun v Λ hJ KN KD lN lK nK => ?_, fun v hv Λ hJ KN KD lN lK nK hrel => ?_⟩
-    · have P := UnitaryLift.Pk.place H n1 hU ψ v.1 (φ.F v)
-      have hB : ∀ j, |(φ.Z v j).re| ≤ b0 := fun j => φ.bd _ _
-      have hA := P.2.2.2.1 Λ hJ
-      have hP0 := P0_eq_whittakerModelOverPlaces P.2.1 hJ hA P.2.2.2.2.1 hB fun w => hIr (v.pf w)
-      obtain ⟨p, gen, lp, p0, hL'⟩ := exists_laurent_localData_bad_place n1 P.2.1 hJ hA P.2.2.2.2.1 hB (fun j => hLow _ _) hP0 lN lK nK
-      exact ⟨p, gen, lp, p0, hL'.mono fun _ _ h _ => h⟩
-    · have P := UnitaryLift.Pk.place H n1 hU ψ v.1 (φ.F v)
-      obtain ⟨ho, hs, hu, χ, h1, h2⟩ := hv
-      obtain ⟨p, gen, lp, p0, hL'⟩ := UnitaryWhittaker.ShiftedLocalZetaOrder.lp_splitUnramifiedCandidates 0 P.2.1 hJ (P.2.2.2.1 Λ hJ) P.2.2.2.2.1 (fun j => φ.bd _ _) ho hu hs P.2.2.2.2.2.1
-        (H.ms E n v.1 (ψ.at v.1) n1 P.1 (φ.F v) ⊥) h1 (by simp only [Complex.ofReal_zero, add_zero]; exact h2) lN lK nK hrel
-      refine ⟨p, gen, lp, p0, hL'.mono fun fA fB h hQ 𝒲 ℓ hF W hW c hc R hR hZ => ?_⟩
-      have := h hQ 𝒲 ℓ ⟨hF.1, hF.2.2⟩ W hW c hc R hR hZ
-      simpa using this
-  exact divisibility_of_reference hL2 hL3 (UnitaryLift.Pk.exists_referenceLocalPack H φ n1 hb0 hU hL h31 hCand hP)
-theorem localDataIrreducibleLift_holds : LocalDataIrreducibleCase :=
-  localDataIrreducibleLift_of_hyps ⟨UnitaryLift.tOK, UnitaryLift.iwasawaPropertiesAll_holds, UnitaryLift.tFlat, UnitaryLift.casselmanShalikaFamiliesAll_holds, UnitaryLift.sec, UnitaryLift.rat, UnitaryLift.spherical_intertwining_factor, UnitaryLift.local_zeta_integral_rational, UnitaryLift.local_zeta_integral_spherical_section, UnitaryLift.unramified_zeta_integral_formula, UnitaryLift.g24, UnitaryLift.unr',
-    UnitaryConverseTheorem.tComp UnitaryWhittaker.endGlob_all, UnitaryWhittaker.tNV_all UnitaryLift.loc RankinSelbergTheory.Main.js, UnitaryLift.sphOne, UnitaryLift.tw⟩
 end CyclicBaseChange
 end
 end
@@ -870,22 +835,7 @@ end
 section
 namespace UnitaryConverseTheorem
 theorem uliftK : UnitaryBaseChange.ULiftK := UnitaryBaseChange.uLift BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂ BaseChangeAndInduction.Main.glob RankinSelbergTheory.Main.ms RankinSelbergTheory.Main.h2
-theorem conv_all : AutomorphicTensorProduct.Conv := convergence_of_unitaryLift uliftK
-theorem nonVan_all (I : AutomorphicTensorProduct.In) (F : AutomorphicTensorProduct.Fl) : AutomorphicTensorProduct.NonVan := nonVanU uliftK I F
 end UnitaryConverseTheorem
-end
-section
-namespace CyclicBaseChange
-theorem exactLiftProperty_of_zetaEquation (h31 : UnitaryConverseTheorem.UnitaryZetaEquation) (hPa : TPackX) (h36 : UnitaryConverseTheorem.UnitarySeriesHypotheses) (hPk : UnitaryConverseTheorem.AveragingDataFromIdentity) (hNv : UnitaryConverseTheorem.NonvanishingFromIdentity) : ExactLiftProperty :=
-  ExactUnitaryLift.exactLiftProperty_of_unitaryZetaEquation h31 hPa h36 hPk hNv
-theorem nonvanishingUnramifiedCM_of_lift₂ (h58 : ExactLiftProperty) (hE : TEntX) (h3 : TLift3) (hUL : UnitaryBaseChange.ULiftK) (hDS : UnitaryWhittaker.ExistsGenericUnitaryRepLargeStepTwoConst) (hG : UnitaryWhittaker.EndGlob) (hP : UnitaryLift.StandardAdditiveCharacterExists)
-    (hUE : UnitaryLift.UnramifiedCMComparison) (hF : UnitaryLift.UnitaryCuspFamilyBoundExists) (hLF : UnitaryLift.RankinSelbergLocalFactorProperties) (hLi : UnitaryLift.LocalFactorsLiftProperties) (hS : RankinSelbergTheory.Sha) : NonvanishingUnramifiedCM :=
-  ExactUnitaryLift.nonvanishingUnramifiedCM_of_localFactors h58 hE h3 hUL hDS hG hP hUE hF hLF hLi hS
-theorem nonvanishingUnramifiedCM_of_lift (hPa : TPackX) (hE : TEntX) (h3 : TLift3) : NonvanishingUnramifiedCM :=
-  nonvanishingUnramifiedCM_of_lift₂ (exactLiftProperty_of_zetaEquation (UnitaryWhittaker.unitaryZetaEquation_holds UnitaryLift.loc RankinSelbergTheory.Main.js) hPa UnitaryConverseTheorem.st36_holds (UnitaryConverseTheorem.averagingDataFromIdentity_of_local_inputs UnitaryLift.iwasawaPropertiesAll_holds UnitaryLift.ext UnitaryLift.tOK) UnitaryConverseTheorem.nonvanishingFromIdentity_holds) hE h3 UnitaryConverseTheorem.uliftK
-    UnitaryWhittaker.existsGenericUnitaryRepLargeStep' UnitaryWhittaker.endGlob_all UnitaryLift.tPsi UnitaryLift.tUnrE (UnitaryLift.tFam' RankinSelbergTheory.Main.sha) UnitaryLift.tLF
-    (UnitaryLift.lift RankinSelbergTheory.Main.sha RankinSelbergTheory.Main.fe RankinSelbergTheory.Main.h2) RankinSelbergTheory.Main.sha
-end CyclicBaseChange
 end
 section
 namespace CyclicBaseChange

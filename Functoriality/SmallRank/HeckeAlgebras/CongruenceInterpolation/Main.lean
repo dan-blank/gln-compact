@@ -7,7 +7,6 @@ import Functoriality.SmallRank.GaloisRepresentations.PolarisedDeformations.Point
 namespace TameTaylorWilesSystems
 
 theorem uOperators_commute : T.IwahoriUOperatorsCommute := uComm finIdx
-theorem heckeCongruence : T.Cong := congruence_of_formsFreeBaseChange T.formsFreeBaseChange_holds
 theorem interpolationModPower_holds : T.InterpolationModPower := interpolationModPower_of T.formsFreeBaseChange_holds T.localisationIdempotentBaseChange₂ h1 T.rc PolarisedDeformation.D.hMext
 
 end TameTaylorWilesSystems

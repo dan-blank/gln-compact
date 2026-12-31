@@ -854,9 +854,6 @@ theorem stalk_zero {A : Type} [CommRing A] [SH A] {Ω : Type} [Field Ω] [IsAlgC
   have := h n
   exact ((acycMap_sh (Λ := Λ) A r L hL) n n (zero_add n)).2.subsingleton
 
-theorem asIdeal_spm_eq_comap {R E : Type} [CommRing R] [CommRing E] (ψ : R →+* E) (y : PrimeSpectrum E) :
-    (pr (specMapOfRingHom₂ ψ (pt y))).asIdeal = Ideal.comap ψ y.asIdeal := rfl
-
 theorem exists_sq {R E : Type} [CommRing R] [CommRing E] (ψ : R →+* E) (s : R) {V : SmallScheme₂} (k : V ⟶ Sp R)
     [IsOpenImmersion k] (hk : ∀ 𝔭 : PrimeSpectrum R, pt 𝔭 ∈ Set.range k ↔ s ∉ 𝔭.asIdeal) :
     ∃ ι : Sp (Localization.Away (ψ s)) ⟶ V,

@@ -282,24 +282,6 @@ theorem satake_pow_eq_of_isTwistedBaseChange (m : SubfieldModel₂ ι K) (m' : S
   have := hzw P hP (m'.γ σ) e1 e2
   simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply] at this
   rw [(hu w).1, (hu w).2, hp _ _ ha, hp' _ _ hb', e σ hσ, ← this]
-theorem of_fam (m : SubfieldModel₂ ι K) (m' : SubfieldModel₂ ι L) (h : m.k ≤ m'.k)
-    (hu : ∀ w : RamanujanSelberg.Pl L, und h (m'.pl w) = m.pl (w.under (𝓞 K)) ∧ fd h (m'.pl w) = w.asIdeal.inertiaDeg (𝓞 K))
-    (hfr : ∀ v σ, IsFrobeniusOverPlace₂ v σ ↔ ∃ P hP, (PolarisedDeformation.pt m'.k P hP).v = m'.pl v ∧ IsFrob m'.k P (m'.γ σ))
-    (π : RamanujanSelberg.Form K) (Pi : RamanujanSelberg.Form L) (p : CF m.k) (p' : CF m'.k)
-    (hp : ∀ᶠ w : RamanujanSelberg.Pl L in cofinite, RamanujanSelberg.Sat (w.under (𝓞 K)) π.φ (satI {p} (m.pl (w.under (𝓞 K)))))
-    (hp' : ∀ᶠ w in cofinite, RamanujanSelberg.Sat w Pi.φ (satI {p'} (m'.pl w)))
-    (χ : (Ω ≃ₐ[L] Ω) →* ℂˣ) (z : AutomorphicTensorProduct.Pl m'.k → ℂˣ)
-    (hz : ∀ᶠ v in cofinite, ∀ P hP (φ : Gal m'.k), (PolarisedDeformation.pt m'.k P hP).v = v → IsFrob m'.k P φ →
-      χ.comp m'.γ.symm.toMonoidHom φ = z v)
-    (e : ∀ᶠ w in cofinite, (satI {p} (und h w)).map (· ^ fd h w) = (satI {p'} w).map ((z w : ℂ) * ·)) :
-    IsTwistedBaseChange π Pi χ := by
-  filter_upwards [hp, hp', ev_eq m'.pl hz, ev_eq m'.pl e] with w a b hzw ew
-  refine ⟨_, _, a, b, fun σ hσ => ?_⟩
-  obtain ⟨P, hP, e1, e2⟩ := (hfr w σ).1 hσ
-  have := hzw P hP (m'.γ σ) e1 e2
-  simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply] at this
-  rw [(hu w).1, (hu w).2] at ew
-  rw [ew, this]
 end bc
 theorem ae_of_fam (hA : FsA) (hR : FsR) {f k l : Fld} [NumberField f] [NumberField k] [NumberField l] (hf : f ≤ k)
     (h : k ≤ l) (p : CF k) (p' : CF l) (χ : Gal l →* ℂˣ) (z : AutomorphicTensorProduct.Pl l → ℂˣ)
@@ -315,33 +297,6 @@ theorem ae_of_fam (hA : FsA) (hR : FsR) {f k l : Fld} [NumberField f] [NumberFie
     rw [hw, tens_single]
   rw [(T (fun v => {(z v : ℂ)}) (satI {p'})).2.1] at E
   exact eq.trans (eq.symm R) (eq.trans E (ae_mul hz (ae_refl _)))
-theorem fam_of_ae (hA : FsA) (hR : FsR) (hU : AuA) {f k l : Fld} [NumberField f] [NumberField k] [NumberField l]
-    (hf : f ≤ k) (h : k ≤ l) (p : CF k) (p' : CF l) (χ : Gal l →* ℂˣ) (z : AutomorphicTensorProduct.Pl l → ℂˣ)
-    (hz : AgreeAtAlmostAllPrimes f (multisetTrace l fun v => {(z v : ℂ)}) (exF fun g => (χ g : ℂ)))
-    (e : AgreeAtAlmostAllPrimes f (inF l * tf k {p}) (exF (fun g => (χ g : ℂ)) * tf l {p'})) :
-    ∀ᶠ w in cofinite, (satI {p} (und h w)).map (· ^ fd h w) = (satI {p'} w).map ((z w : ℂ) * ·) := by
-  obtain ⟨eq, -, -, -, -, T⟩ := hA f l (hf.trans h)
-  have R := (hR f k l hf (satI {p})).1 h
-  have E : AgreeAtAlmostAllPrimes f (multisetTrace l fun w => (satI {p} (und h w)).map (· ^ fd h w))
-      (multisetTrace l fun v => tens {(z v : ℂ)} (satI {p'} v)) := by
-    rw [(T (fun v => {(z v : ℂ)}) (satI {p'})).2.1]
-    exact eq.trans R (eq.trans e (ae_mul (eq.symm hz) (ae_refl _)))
-  have N1 : EventuallyNonzeroParameters fun w => (satI {p} (und h w)).map (· ^ fd h w) := by
-    have n := ((hU k).1 {p}).1
-    rw [EventuallyNonzeroParameters, eventually_cofinite] at n ⊢
-    refine (n.biUnion fun v _ => finite_places_above₂ h v).subset fun w hw => Set.mem_biUnion (x := und h w) ?_ rfl
-    simp only [Set.mem_ofPred_eq, not_not] at hw ⊢
-    obtain ⟨x, hx, e⟩ := Multiset.mem_map.1 hw
-    exact (pow_eq_zero_iff'.1 e).1 ▸ hx
-  have N2 : EventuallyNonzeroParameters fun v => tens {(z v : ℂ)} (satI {p'} v) := by
-    filter_upwards [((hU l).1 {p'}).1] with v hv m
-    rw [tens_single] at m
-    obtain ⟨x, hx, e⟩ := Multiset.mem_map.1 m
-    exact hv (by rcases mul_eq_zero.1 e with e | e; exact absurd e (z v).ne_zero; exact e ▸ hx)
-  have L := (T _ _).2.2.2.2.2.2.2.2 N1 N2 E
-  filter_upwards [L] with w hw
-  rw [hw, tens_single]
-
 def fT {f k : Fld} [NumberField f] [NumberField k] (h : f ≤ k) (p : CF k) (t : AutomorphicTensorProduct.Pl k → Multiset ℂ) (v : AutomorphicTensorProduct.Pl f) :
     Multiset ℂ := ∑ᶠ w ∈ {w | und h w = v}, (tens (satI {p} w) (t w)).bind (Polynomial.nthRoots (fd h w))
 theorem lift_T (hA : FsA) (hN : FsN) (hl : Fl) (hU : AuA) {f k : Fld} [NumberField f] [NumberField k] (h : f ≤ k)

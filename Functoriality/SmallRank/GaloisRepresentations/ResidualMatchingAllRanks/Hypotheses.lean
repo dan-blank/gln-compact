@@ -18,24 +18,6 @@ def DworkFamilySquareClass : Prop := ∀ (N n u p f l : ℕ) [Fact p.Prime] [Fac
   FiniteDimensional ℚ L → K0 N n u ≤ L → PolarisedDeformation.CM (PolarisedDeformation.kp L) L →
   (∀ s ∈ Gal (PolarisedDeformation.kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)) → FamSq Fp (p ^ f) L
 
-def FermatFibreFormSquareDet {N n u p : ℕ} [Fact p.Prime] {jp : Qb →+* Ql p} {Jp : Jac p jp} (Fp : Fam N n u p jp Jp) (L : Fld)
-    (c : Qb) (q : ℕ) : Prop :=
-  ∀ s ∈ Gal (kp L), s ∉ Gal L → PolarisedDeformation.GreenbergWilesCohomology.Conj s → ∀ (Jm : GL (Fin n) (kl p)) (lam : G → (kl p)ˣ),
-    (∀ g ∈ Gal L, (red (Fp.R c 0) (s * g * s⁻¹)).val =
-      (lam g : kl p) • (Jm.val * ((red (Fp.R c 0) g)⁻¹.val)ᵀ * Jm⁻¹.val)) →
-    Jm.valᵀ = Jm.val ∧ ∀ Z : GL (Fin n) (kl p),
-      (∀ g ∈ Gal L, ∃ ν : (kl p)ˣ, C.Fix q ((ν : kl p) • (Z * red (Fp.R c 0) g * Z⁻¹).val)) →
-      ∀ μ : (kl p)ˣ, C.Fix q ((μ : kl p) • (Z.val * Jm.val * Z.valᵀ)) →
-        ∃ x : kl p, x ^ q = x ∧ x ^ 2 = ((μ : kl p) • (Z.val * Jm.val * Z.valᵀ)).det
-
-def FermatFibreSquareDiscriminant : Prop := ∀ (N n u p f a : ℕ) [Fact p.Prime] (jp : Qb →+* Ql p) (Jp : Jac p jp)
-  (Fp : Fam N n u p jp Jp) (L : Fld) (c : Qb), DworkFamily.FontaineMazurAllRanks.DworkParameterChoices N n u p f a → Even n → Fd L → K0 N n u ≤ L →
-  (∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)) → c ∈ kp L → c ≠ 0 →
-  FermatFibreFormSquareDet Fp L c (p ^ f)
-
-def CMCyclotomicAbelianLemma : Prop := ∀ (N n u : ℕ) (L : Fld), IsDworkParameterAnyRank N n u → Fd L → K0 N n u ≤ L →
-  ∀ s ∈ Gal (kp L), ∀ g ∈ Gal (kp L), s * g * s⁻¹ * g⁻¹ ∈ Gal (L ⊔ cyc N)
-
 def CliffordCentralExtension : Prop := ∀ (l n c : ℕ) [Fact l.Prime] (L M : Fld) (R₁ R₂ : Rep n (Ol l)), 0 < n →
   GalOver (kp L) M → L ≤ M → FiniteDimensional ℚ M →
   (∀ s ∈ Gal (kp L), ∀ g ∈ Gal L, s * g * s⁻¹ * g⁻¹ ∈ Gal M) → (∃ s ∈ Gal (kp L), s ∉ Gal L) →
@@ -47,15 +29,6 @@ def CliffordCentralExtension : Prop := ∀ (l n c : ℕ) [Fact l.Prime] (L M : F
     ∀ g ∈ Gal L, (gen R₂ g).val.charpoly = ((η g : Ql l) • (gen R₁ g).val).charpoly
 
 end DworkFamily.ResidualMatchingAllRanks
-end
-end
-section
-
-noncomputable section
-namespace DworkFamily
-def DworkPicardLefschetzHypothesis : Prop := DworkFamily.DworkPicardLefschetz.DworkFamilyPicardLefschetzUnipotent
-def DiscHyp : Prop := DworkFamily.ResidualMatchingAllRanks.FermatFibreSquareDiscriminant
-end DworkFamily
 end
 end
 section
@@ -277,13 +250,6 @@ def SeedX : Prop := ∀ (N n u l : ℕ) [Fact l.Prime] (jl : Qb →+* Ql l) (ιl
   ∃ π : Cusp K (Fin n), W0 π ∧ AutomorphyLifting.E.IsAttachedHalfExponent π ιl (AutomorphyLifting.E.hf n) (TensorProductLifting.tw (Fl.R c 0) χ) ∧
     ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P
 
-def TwistX : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K M : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (π : Cusp K (Fin n))
-  (R V : Rep n (Ol l)), 0 < n → Fd K → GalOver (kp K) M → K ≤ M → FiniteDimensional ℚ M →
-  (∀ s ∈ Gal (kp K), ∀ g ∈ Gal K, s * g * s⁻¹ * g⁻¹ ∈ Gal M) → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → AutomorphyLifting.E.IsAttachedHalfExponent π ι (AutomorphyLifting.E.hf n) R →
-  AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen R) → Pol (kp K) K (eps l) (gen R) → IsRep (Gal K) V → AutomorphyLifting.UnrAe K V → Irr (Gal K) (gen V) →
-  Pol (kp K) K (eps l) (gen V) → (∀ g ∈ Gal M, (gen R g).val.charpoly = (gen V g).val.charpoly) →
-  ∃ π' : Cusp K (Fin n), IsUnitaryConjSelfDual π' ∧ π'.IsRegularAlgebraic ∧ (∀ τ, π'.inf τ = π.inf τ) ∧ AutomorphyLifting.E.IsAttachedHalfExponent π' ι (AutomorphyLifting.E.hf n) V
-
 def TwistM : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K M : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (π : Cusp K (Fin n))
   (R V : Rep n (Ol l)), 0 < n → Fd K → GalOver (kp K) M → K ≤ M → FiniteDimensional ℚ M →
   (∀ s ∈ Gal (kp K), ∀ g ∈ Gal K, s * g * s⁻¹ * g⁻¹ ∈ Gal M) → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → AutomorphyLifting.E.IsAttachedHalfExponent π ι (AutomorphyLifting.E.hf n) R →
@@ -291,32 +257,6 @@ def TwistM : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K M : Fld) [NumberField K] 
   Pol (kp K) K (eps l) (gen V) → (∀ g ∈ Gal M, (gen R g).val.charpoly = (gen V g).val.charpoly) →
   ∃ π' : Cusp K (Fin n), IsUnitaryConjSelfDual π' ∧ π'.IsRegularAlgebraic ∧ (∀ τ, π'.inf τ = π.inf τ) ∧ AutomorphyLifting.E.IsAttachedHalfExponent π' ι (AutomorphyLifting.E.hf n) V
 
-def PrimeSwitchWithHyp (X : ∀ (N n p : ℕ) [Fact p.Prime], Fld → Rep n (Ol p) → (G → (kl p)ˣ) → Prop) : Prop :=
-  ∀ n : ℕ, 3 ≤ n → ∃ Cp : ℕ, ∀ N : ℕ, ∃ C : ℕ, ∀ (u p l : ℕ) [Fact p.Prime] [Fact l.Prime]
-  (jp : Qb →+* Ql p) (jl : Qb →+* Ql l) (ιp : Ql p ≃+* ℂ) (ιl : Ql l ≃+* ℂ) (Jp : Jac p jp) (Jl : Jac l jl)
-  (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld) [NumberField L] (c : Qb)
-  (r : Rep n (Ol p)) (ψp : G → (Ol p)ˣ) (ψl : G → (Ol l)ˣ) (Lp : Fld) (τ : Qb)
-  (η : G → (kl p)ˣ) (η' : G → (kl l)ˣ) (D₀ : Set (Ideal Zb)) (e : ℕ) (μ : HodgeTateWeightFamily p),
-  Cp < p → PrimeSwitchInput N n u p l jp jl ιp ιl Jp Jl Fp Fl C L c r ψp ψl D₀ e μ →
-  ResOut N L ∅ p l c Fp.R Fl.R (red (TensorProductLifting.tw r ψp)) Lp τ η η' →
-  BigOut p l (Lp ⊔ L) r (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) η η' →
-  4 * (n * n) < (Gal (cyc p)).relIndex (Gal (Lp ⊔ L : Fld)) → X N n p (Lp ⊔ L) r η →
-  ∃ (_ : NumberField (Lp ⊔ L : Fld)) (π : Cusp (Lp ⊔ L : Fld) (Fin n)), IsAutomorphicOfWeightAllRanks p n (Lp ⊔ L) ιp r μ π
-
-def IrreducibleTwistOverCyclotomic (N n p : ℕ) [Fact p.Prime] (K : Fld) (r : Rep n (Ol p)) (η : G → (kl p)ˣ) : Prop :=
-  Irr (Gal (K ⊔ cyc N)) (TensorProductLifting.tw (red r) η)
-
-def PrimeSwitchIrreducibleOnCyclotomic : Prop := PrimeSwitchWithHyp IrreducibleTwistOverCyclotomic
-
 end DworkFamily.FontaineMazurAllRanks
 end
-end
-section
-
-namespace DworkFamily.FontaineMazurAllRanks
-
-theorem primeSwitchIrreducible_of_onCyclotomic (h : PrimeSwitchIrreducibleOnCyclotomic) : PrimeSwitchIrreducible := h
-
-end DworkFamily.FontaineMazurAllRanks
-
 end

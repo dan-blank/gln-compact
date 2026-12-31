@@ -122,8 +122,6 @@ theorem split {R : Type} [CommRing R] (h : IsExchangeRing R) (a : IsAbsolutelyIn
       (CommRingCat.ofHom (algebraMap R _)) (IsLocalization.Away.algebraMap_isUnit (e j))
     obtain ⟨Y, h1, h2⟩ := glue_spec o y
     exact ⟨Y, h2 _ _ _ fun j => by rw [← Category.assoc, h1, hy, Category.comp_id]⟩
-theorem genAll : T.GenAll := fun _ _ _ => gen
-theorem splitAll : T.SplitAll := fun _ _ => split
 end PerfectRingCohomology
 end
 section
@@ -131,9 +129,7 @@ section
 namespace PerfectRingCohomology
 variable {p : ℕ} [Fact p.Prime] (c : PerfectTestObject p)
 theorem PerfectTestObject.genA : T.Gen (p : c.A) := gen c.tz
-theorem PerfectTestObject.genT : T.Gen c.t := gen c.tp.tz
 theorem PerfectTestObject.splitA : T.Split c.A := PerfectRingCohomology.split c.genA.exch c.tz.aic
-theorem PerfectTestObject.splitT : T.Split c.T := PerfectRingCohomology.split c.genT.exch c.tp.aic
 theorem PerfectTestObject.splitP (S : Type) [CommRing S] [Algebra c.A S] [IsLocalization.Away (p : c.A) S] :
     T.Split S := PerfectRingCohomology.split (c.genA.loc S).1 (c.genA.loc S).2.1
 theorem PerfectTestObject.existsUnique_idempotent_of_localizationAway (S : Type) [CommRing S] [Algebra c.A S] [IsLocalization.Away (p : c.A) S]
@@ -142,10 +138,6 @@ theorem PerfectTestObject.existsUnique_idempotent_of_localizationAway (S : Type)
   obtain ⟨a, ⟨h1, rfl⟩, -⟩ := (c.genA.loc S).2.2.2 e he
   obtain ⟨ε, ⟨h2, rfl⟩, -⟩ := c.idem a h1
   exact ⟨ε, ⟨h2, rfl⟩, fun y hy => c.sh_idem_inj hy.1 h2 (U.inj_loc S c.tz.td hy.2)⟩
-theorem PerfectTestObject.ex_unit (u : c.Aˣ) : ∃ τ : c.Tˣ, c.sh τ = u := by
-  obtain ⟨τ, h⟩ := (basic c).sh_surj u
-  obtain ⟨τ, rfl⟩ := ((basic c).sh_unit τ).1 (h ▸ u.isUnit)
-  exact ⟨τ, h⟩
 end PerfectRingCohomology
 end
 section

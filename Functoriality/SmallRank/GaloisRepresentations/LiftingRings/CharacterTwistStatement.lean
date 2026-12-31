@@ -47,11 +47,6 @@ def InducedDetTwistProperties (m : ℕ) (I H : Subgroup G) (θ : H →* Cˣ) : P
 
 end Defs
 
-def UnitSquare : Prop :=
-  ∀ (O L : Type u) [CommRing O] [IsDomain O] [IsIntegrallyClosed O] [Field L] [Algebra O L]
-    [IsFractionRing O L] (ϖ y : O) (a : L), Prime ϖ → ϖ ∣ 2 →
-    a ^ 2 = algebraMap O L (1 + ϖ * y) → ϖ ∣ y
-
 def Mackey : Prop :=
   ∀ (C G : Type u) [Field C] [Group G] (m : ℕ) (I H : Subgroup G) [I.Normal] [H.Normal]
     (θ : H →* Cˣ), Odd m → H.index = m → I ≤ H → θ ^ 2 = 1 → Distinct I H θ → InducedDetTwistProperties m I H θ
@@ -88,37 +83,5 @@ def InducedTwistIrreducibleOrthogonal : Prop :=
       (D.K.fixingSubgroup.comap D.ι).index = m ∧
       Distinct (D.L.fixingSubgroup.comap D.ι) _ θ ∧
       InducedDetTwistProperties m (D.L.fixingSubgroup.comap D.ι) _ θ
-
-def Clifford : Prop :=
-  ∀ (C G V : Type u) [Field C] [Group G] [AddCommGroup V] [Module C V] (m : ℕ)
-    (ρ : Representation C G V) (N : Subgroup G) [N.Normal], m.Prime → Module.finrank C V = m →
-    ρ.IsIrreducible →
-    Representation.IsIrreducible (ρ.comp N.subtype) ∨ (∀ n ∈ N, ∃ c : C, ∀ v, ρ n v = c • v) ∨
-      ∃ (H : Subgroup G) (χ : H →* Cˣ), N ≤ H ∧ H.index = m ∧ Nonempty (ρ.Equiv (Ind H χ))
-
-noncomputable def matRep {C G : Type u} [Field C] [Group G] {m : ℕ} (r : G →* GL (Fin m) C) :
-    Representation C G (Fin m → C) :=
-  (Matrix.toLinAlgEquiv' (R := C) (n := Fin m)).toMonoidHom.comp ((Units.coeHom _).comp r)
-
-def SelfDualPrimeRankStrongIrreducibility : Prop :=
-  ∀ (F C : Type u) [Field F] [NumberField F] [NumberField.IsTotallyReal F] [Field C]
-    [TopologicalSpace C] [IsTopologicalDivisionRing C] [T2Space C] (m : ℕ)
-    (r : (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) →* GL (Fin m) C)
-    (ε : (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) →* Cˣ)
-    (HT : IntermediateField F (AlgebraicClosure F) → Multiset ℤ),
-    m.Prime → Odd m → (∀ i j, Continuous fun s => (r s).val i j) →
-    (Continuous fun s => (ε s : C)) → (matRep r).IsIrreducible →
-    (HT ⊥).Nodup →
-    (∀ L : IntermediateField F (AlgebraicClosure F), FiniteDimensional F L → HT L = HT ⊥) →
-    (∀ L : IntermediateField F (AlgebraicClosure F), FiniteDimensional F L →
-      (∀ s ∈ L.fixingSubgroup, ∃ c : C, ∀ v, matRep r s v = c • v) →
-      ∃ a, HT L = Multiset.replicate m a) →
-    (∀ (M : IntermediateField F (AlgebraicClosure F)) (χ : M.fixingSubgroup →* Cˣ)
-      (v : Fin m → C), FiniteDimensional F M →
-      (∀ (M₀ : Subfield M) [CharZero M₀], ¬ NumberField.IsCMField M₀) →
-      (Continuous fun s => (χ s : C)) → v ≠ 0 → (∀ s, matRep r s.1 v = (χ s : C) • v) →
-      ∃ k : ℤ, IsOfFinOrder (χ * (ε.comp M.fixingSubgroup.subtype) ^ (-k))) →
-    ∀ L : IntermediateField F (AlgebraicClosure F), FiniteDimensional F L →
-      Representation.IsIrreducible ((matRep r).comp L.fixingSubgroup.subtype)
 
 end LiftingRingComputation

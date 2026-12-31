@@ -122,8 +122,6 @@ lemma indFin_trans {k'' : Fld} [NumberField k''] (h : k ≤ k') (h' : k' ≤ k''
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Tg_indFin_eq_sum_reps _ _ _ (WeilDeligneTheory.max_smul _ hQ) H']
   simp [mul_assoc, mul_smul]
-lemma indFin_add (h : k ≤ k') (φ ψ : Fam k') : indFin h (φ + ψ) = indFin h φ + indFin h ψ := by
-  funext v; simp [indFin, indP, Multiset.add_bind, Finset.sum_add_distrib]
 lemma globalInduction_finite_eq {R : Rest} {F K : SymmetricPowerDeduction.TotallyRealSubfield} (h : F ≤ K) (φ : (WeilDeligneTheory.world R).Fam K) (v : SymmetricPowerDeduction.TotallyRealFieldFinitePlace F) :
     SymmetricPowerDeduction.AutomorphicData.InduceFamily h φ (.inl v) = indFin (k := F.K) (k' := K.K) h (fun w => φ (.inl w)) v := by
   refine Z_inj weil (pt F v) ?_

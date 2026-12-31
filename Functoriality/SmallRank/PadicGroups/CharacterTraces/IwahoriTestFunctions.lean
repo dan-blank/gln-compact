@@ -482,10 +482,6 @@ theorem leviCharacter_mul₂ (μ : AutomorphicRepresentationsGL.Hecke E) (x x' :
   push_cast
   ring
 theorem leviCharacter_one (μ : AutomorphicRepresentationsGL.Hecke E) : ch μ (1 : GLv (Fin a) w) (1 : GLv (Fin b) w) = 1 := by simp [ch]
-theorem leviCharacter_ne_zero (μ : AutomorphicRepresentationsGL.Hecke E) (x : GLv (Fin a) w) (y : GLv (Fin b) w) : ch μ x y ≠ 0 := by
-  refine mul_ne_zero (Units.ne_zero _) (Complex.ofReal_ne_zero.2 (mul_ne_zero ?_ ?_))
-  · exact (Real.rpow_pos_of_pos (norm_det_pos₅ x) _).ne'
-  · exact (Real.rpow_pos_of_pos (norm_det_pos₅ y) _).ne'
 theorem leviCharacter_eq_one_of_unramified (μ : AutomorphicRepresentationsGL.Hecke E) (hμ : ∀ x : (Fv E w)ˣ, ‖x.val‖ = 1 → μ.loc w x = 1) {x : GLv (Fin a) w} {y : GLv (Fin b) w} (hx : x ∈ Kw w a) (hy : y ∈ Kw w b) :
     ch μ x y = 1 := by
   have nx : ‖x.val.det‖ = 1 := SymplecticTransfer.norm_det_K hx

@@ -20,23 +20,6 @@ theorem exists_irr {Y : Submodule ℂ M} [FiniteDimensional ℂ Y] (hY : Inv act
   have lt : Module.finrank ℂ r' < Module.finrank ℂ r := Submodule.finrank_lt_finrank_of_lt (lt_of_le_of_ne hr' hc.2)
   exact absurd (Nat.find_min' ex ⟨r', hr'.trans hrY, hi, hc.1, rfl⟩) (by rw [← hd] at *; omega)
 
-theorem schur {r : Submodule ℂ M} [FiniteDimensional ℂ r] (hr : Irr act r) (β : M →ₗ[ℂ] M)
-    (hβ : ∀ x ∈ r, β x ∈ r) (hc : ∀ k, ∀ x ∈ r, β (act k x) = act k (β x)) : ∃ b : ℂ, ∀ x ∈ r, β x = b • x := by
-  have : Nontrivial r := Submodule.nontrivial_iff_ne_bot.2 hr.2.1
-  obtain ⟨b, hb⟩ := Module.End.exists_eigenvalue (β.restrict hβ)
-  let E : Submodule ℂ M := { carrier := {x | x ∈ r ∧ β x = b • x}
-                             zero_mem' := ⟨r.zero_mem, by simp⟩
-                             add_mem' := fun h h' => ⟨r.add_mem h.1 h'.1, by rw [map_add, h.2, h'.2, smul_add]⟩
-                             smul_mem' := fun c _ h => ⟨r.smul_mem c h.1, by rw [map_smul, h.2, smul_comm]⟩ }
-  have hE : Inv act E := fun k x hx => ⟨hr.1 k x hx.1, by rw [hc k x hx.1, hx.2, map_smul]⟩
-  rcases hr.2.2 E (fun x hx => hx.1) hE with h | h
-  · exfalso
-    obtain ⟨x, hx⟩ := hb.exists_hasEigenvector
-    refine hx.2 (Subtype.ext ?_)
-    have : (x : M) ∈ E := ⟨x.2, by simpa using congrArg Subtype.val (Module.End.mem_eigenspace_iff.1 hx.1)⟩
-    rw [h] at this; simpa using this
-  · exact ⟨b, fun x hx => by rw [← h] at hx; exact hx.2⟩
-
 theorem normal_fixed_vectors_trivial_or_all {r : Submodule ℂ M} (hr : Irr act r) (N : Subgroup K) [N.Normal] :
     (∀ x ∈ r, (∀ k ∈ N, act k x = x) → x = 0) ∨ ∀ x ∈ r, ∀ k ∈ N, act k x = x := by
   let E : Submodule ℂ M := { carrier := {x | x ∈ r ∧ ∀ k ∈ N, act k x = x}

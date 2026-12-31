@@ -162,13 +162,6 @@ namespace TwistedTraceFormula.S
 def ExistsNonzeroConstantTermSmooth : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (J : ∀ v : Pl K, Subgroup (GLv (Fin n) v))
   (F : AutomorphicRepresentationsGL.GA K (Fin n) → ℂ) (lam : (K →+* ℂ) → Multiset ℂ), 1 ≤ n → Lvl J → Hyp J F → HUm F →
   (∀ τ, HasGelfandEigenvalues F τ (lam τ)) → ∃ β : SymplecticTransfer.Blocks n, 2 ≤ β.r ∧ ¬ CTz β F
-def CuspidalDataOfConstantTermDegree : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (J : ∀ v : Pl K, Subgroup (GLv (Fin n) v))
-  (V : Finset (Pl K)) (F : AutomorphicRepresentationsGL.GA K (Fin n) → ℂ) (lam : (K →+* ℂ) → Multiset ℂ) (c : Pl K → ℕ → ℂ) (β : SymplecticTransfer.Blocks n)
-  (d : ℕ), 1 ≤ n → Lvl J → (∀ v ∈ V, J v = SymplecticTransfer.IntegralGLSubgroup v (Fin n)) → Hyp J F → HUm F → KTd d F →
-  (∀ τ, HasGelfandEigenvalues F τ (lam τ)) → HkE V c F → 2 ≤ β.r → ¬ CTz β F → (∀ β', Fine β β' → CTz β' F) →
-  ∃ (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i))) (z : Fin l.β.r → ℂ) (R : UnitaryConverseTheorem.LeviCuspRealisation l ρ)
-    (Φ : AutomorphicRepresentationsGL.GA K (Fin n) → R.B.E), l.β = β ∧ IsInducedRepresentationElement l z R Φ ∧ Trans J V lam c Φ ∧ BlockCoefficientsGelfandEigenvalues l R ∧
-      ∀ ℓ : R.B.E →L[ℂ] ℂ, KTd d fun a => ℓ (Φ a)
 def InfCharOfConstantTermBlock : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i)))
   (z : Fin l.β.r → ℂ) (R : UnitaryConverseTheorem.LeviCuspRealisation l ρ) (Φ : AutomorphicRepresentationsGL.GA K (Fin n) → R.B.E) (τ : K →+* ℂ) (lam : Multiset ℂ),
   IsInducedRepresentationElement l z R Φ → BlockCoefficientsGelfandEigenvalues l R → FiniteDimensional ℂ (Submodule.span ℂ ((fun k => SymplecticTransfer.rt k Φ) '' ArchimedeanMaximalCompactSet K n)) →
@@ -176,11 +169,6 @@ def InfCharOfConstantTermBlock : Prop := ∀ (K : CharactersWithLocalConditions.
   (∀ (w : AutomorphicRepresentationsGL.CP K) (a : AutomorphicRepresentationsGL.GA K (Fin n)) (ℓ : R.B.E →L[ℂ] ℂ), AutomorphicRepresentationsGL.SmoothG fun g : GL (Fin n) ℂ => ℓ (Φ (a * AutomorphicRepresentationsGL.jC w g))) →
   (∀ ℓ : R.B.E →L[ℂ] ℂ, HasGelfandEigenvalues (fun a => ℓ (Φ a)) τ lam) →
   (Finset.univ.val.bind fun i => ((ρ i).inf τ).map (· + z i)) = lam
-def LevelOfConstantTermDegree : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i)))
-  (z : Fin l.β.r → ℂ) (R : UnitaryConverseTheorem.LeviCuspRealisation l ρ) (Φ : AutomorphicRepresentationsGL.GA K (Fin n) → R.B.E) (e : Pl K → ℕ) (d : ℕ), IsInducedRepresentationElement l z R Φ →
-  FiniteDimensional ℂ (Submodule.span ℂ ((fun k => SymplecticTransfer.rt k Φ) '' ArchimedeanMaximalCompactSet K n)) → (∀ ℓ : R.B.E →L[ℂ] ℂ, KTd d fun a => ℓ (Φ a)) →
-  (∀ h : GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ K), (∀ v, GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev v) h ∈ LocalPrincipalCongruenceSet v n (e v)) →
-    ∀ a, Φ (a * ((1, h) : AutomorphicRepresentationsGL.GA K (Fin n))) = Φ a) → ∀ i, HasLevelAndKTypeDegree e d (ρ i)
 def TwLvl' : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (π : AutomorphicRepresentationsGL.Cusp K (Fin n)) (z : ℂ) (e : Pl K → ℕ) (d : ℕ),
   HasLevelAndKTypeDegree e d π → HasLevelAndKTypeDegree e d (π.twAbs z)
 def EigToDat' : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (J : ∀ v : Pl K, Subgroup (GLv (Fin n) v))
@@ -219,12 +207,6 @@ def blockGLEmbedding {𝕜 : Type} [RCLike 𝕜] (l : UnitaryConverseTheorem.Lev
 end TwistedTraceFormula.S
 namespace TwistedTraceFormula.S
 open Complex (I)
-def LieG : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] (n : ℕ) (H : Type) [Group H] (j : GL (Fin n) 𝕜 →* H) (f f' : H → ℂ)
-  (X Y : Matrix (Fin n) (Fin n) 𝕜) (r : ℝ) (c : ℂ), SmJ j f → SmJ j f' →
-  SmJ j (AutomorphicRepresentationsGL.lieDerivativeAlong j X f) ∧ AutomorphicRepresentationsGL.lieDerivativeAlong j X (f + f') = AutomorphicRepresentationsGL.lieDerivativeAlong j X f + AutomorphicRepresentationsGL.lieDerivativeAlong j X f' ∧
-  AutomorphicRepresentationsGL.lieDerivativeAlong j X (c • f) = c • AutomorphicRepresentationsGL.lieDerivativeAlong j X f ∧ AutomorphicRepresentationsGL.lieDerivativeAlong j (X + Y) f = AutomorphicRepresentationsGL.lieDerivativeAlong j X f + AutomorphicRepresentationsGL.lieDerivativeAlong j Y f ∧
-  AutomorphicRepresentationsGL.lieDerivativeAlong j ((r : 𝕜) • X) f = (r : ℂ) • AutomorphicRepresentationsGL.lieDerivativeAlong j X f ∧
-  AutomorphicRepresentationsGL.lieDerivativeAlong j X (AutomorphicRepresentationsGL.lieDerivativeAlong j Y f) - AutomorphicRepresentationsGL.lieDerivativeAlong j Y (AutomorphicRepresentationsGL.lieDerivativeAlong j X f) = AutomorphicRepresentationsGL.lieDerivativeAlong j (X * Y - Y * X) f
 def GelfandTraceRightTranslate : Prop := ∀ (n : ℕ) (H : Type) [Group H] (m : ℕ) (f : H → ℂ),
   (∀ (j : GL (Fin n) ℝ →* H) (k : GL (Fin n) ℝ), SmJ j f →
     gelfandInvariantTrace (eR j) m (fun x => f (x * j k)) = fun x => gelfandInvariantTrace (eR j) m f (x * j k)) ∧
@@ -249,11 +231,6 @@ def ComplexTwistIdentity : Prop := ∀ (n : ℕ) (H : Type) [Group H] (j : GL (F
   (s = I ∨ s = -I) → (∀ x g, φ (x * j g) = φ x * ((‖g.val.det‖ : ℝ) : ℂ) ^ (2 * σ)) → SmJ j f →
   SmJ j (fun x => φ x * f x) ∧
   eH s j a b (fun x => φ x * f x) = fun x => φ x * (eH s j a b f x + (if a = b then σ else 0) * f x)
-def TwP : Prop := ∀ (n : ℕ) (σ : ℂ), (∀ (e : Fin n → ℕ) (u : Fin n → ℂ) (f : GL (Fin n) ℝ → ℂ),
-    f ∈ AutomorphicRepresentationsGL.principalSeriesKFinite (fun i => AutomorphicRepresentationsGL.chR (e i) (u i)) →
-    (fun g => ((|g.val.det| : ℝ) : ℂ) ^ σ * f g) ∈ AutomorphicRepresentationsGL.principalSeriesKFinite (fun i => AutomorphicRepresentationsGL.chR (e i) (u i + σ))) ∧
-  ∀ (p : Fin n → ℤ × ℂ) (f : GL (Fin n) ℂ → ℂ), f ∈ AutomorphicRepresentationsGL.principalSeriesKFinite (fun i => AutomorphicRepresentationsGL.chC (p i).1 (p i).2) →
-    (fun g => ((‖g.val.det‖ : ℝ) : ℂ) ^ (2 * σ) * f g) ∈ AutomorphicRepresentationsGL.principalSeriesKFinite (fun i => AutomorphicRepresentationsGL.chC (p i).1 ((p i).2 + σ))
 end TwistedTraceFormula.S
 namespace TwistedTraceFormula.S
 open Complex (I)
@@ -283,10 +260,6 @@ def IndLev : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K]
   ∀ (w : AutomorphicRepresentationsGL.CP K) (i : Fin l.β.r) (x : AutomorphicRepresentationsGL.GA K (Fin n)) (ℓ : R.B.E →L[ℂ] ℂ), x.1.2 w ∈ BlockDiagonalMatrices₃ l.β →
     ∃ (ℓ' : R.B.E →L[ℂ] ℂ) (v : R.B.E), ∀ g, ℓ (Φ (x * AutomorphicRepresentationsGL.jC w (blockGLEmbedding l i g))) =
       ((‖g.val.det‖ : ℝ) : ℂ) ^ (2 * (z i + halfModulusExponent₃ l i)) * ℓ' (R.B.ρ (bI l i (AutomorphicRepresentationsGL.jC w g)) v)
-def BinomialMatrixPower : Prop := ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (ι : Type) [Fintype ι] [DecidableEq ι]
-  (E : ι → ι → Module.End ℂ V) (σ : ℂ) (t : ℕ) (a b : ι),
-  MatrixPowerCommutators.pwL (fun a c => E a c + if a = c then σ • 1 else 0) t a b =
-    ∑ k ∈ Finset.range (t + 1), ((t.choose k : ℂ) * σ ^ (t - k)) • MatrixPowerCommutators.pwL E k a b
 end TwistedTraceFormula.S
 end
 end
@@ -529,23 +502,6 @@ noncomputable section
 namespace TwistedTraceFormula.S
 variable {n : ℕ}
 def lOf (β : SymplecticTransfer.Blocks n) : UnitaryConverseTheorem.Lev n := ⟨β, fun i => Fintype.card (β.B i), fun i => (Fintype.orderIsoFinOfCardEq _ rfl).symm⟩
-theorem cuspidalDataOfConstantTerm_of (hL : LeviBoundedCuspForm) (hT : TSpecI) (hQ : ConstantTermEquivariant) (hR : ConstantTermInheritsProperties) (hZ : InducedExponentsExist) : CuspidalDataOfConstantTermDegree := by
-  intro K _ n J V F lam c β d hn hJ hV hF hum hKT hE hH hβ hne hfine
-  let l := lOf β
-  simp only [CTz, not_forall] at hne
-  obtain ⟨ν, E, q, g, hg⟩ := hne
-  have H : MinimalConstantTermHyp J F lam l ν E := ⟨hn, hJ, hF, hum, hE, q, hfine⟩
-  obtain ⟨hcb, hloc⟩ := hL K n J F lam l ν E H
-  have t1 : LocalHarmonicAnalysis.FlathNumberField.tG (1 : GL (Fin n) (LocalHarmonicAnalysis.FlathNumberField.AdeleRingProduct K)) = 1 := by
-    simpa using LocalHarmonicAnalysis.FlathNumberField.tG_jG_eq_self (1 : AutomorphicRepresentationsGL.GA K (Fin n))
-  have hf0 : constantTermOnLevi l ν E F g.1 ≠ 0 := Function.ne_iff.2 ⟨1, by
-    simp only [constantTermOnLevi, map_one, t1, one_mul, Pi.zero_apply]
-    exact hg⟩
-  obtain ⟨ρ, R, hpr, hinf⟩ := hT K n l _ (hcb g.1) hf0
-  obtain ⟨hcont, heqv⟩ := hQ K n J F lam l ρ R ν E H hcb hloc
-  have htk := hR K n J V F lam c d l ρ R ν E H hV hKT hH hcb hloc
-  obtain ⟨z, Φ, hInd, htk'⟩ := hZ K n J V lam c d l ρ R (Phi0 l R ν E F) hn hcont ⟨g.1, hpr⟩ heqv htk
-  exact ⟨l, ρ, z, R, Φ, rfl, hInd, htk'.1, hinf, htk'.2⟩
 end TwistedTraceFormula.S
 end
 end
@@ -1110,100 +1066,6 @@ theorem exists_max {K : CharactersWithLocalConditions.Fld} [NumberField K] (F : 
   have := hf.1
   omega
 end ProjectionCommutation
-theorem eigToDat_of (h1 : ExistsNonzeroConstantTerm) (h2 : CuspidalDataOfConstantTerm) (h3 : SphericalOfConstantTerm) (h4 : SatakeOfConstantTerm) (h5 : InfCharOfConstantTerm) (h6 : LevelOfConstantTerm)
-    (t1 : TwInf) (t2 : TwSat) (t3 : TwLvl) : EigToDat := by
-  intro K _ n J V F lam c hn hJ hV hF hA hH
-  obtain ⟨β, hβ2, hβc, hβf⟩ := ProjectionCommutation.exists_max F (h1 K n J F lam hn hJ hF hA)
-  obtain ⟨l, ρ, z, R, Φ, hl, hI, hT⟩ := h2 K n J V F lam c β hn hJ hV hF hA hH hβ2 hβc hβf
-  subst hl
-  let B : AutomorphicTensorProduct.Isob K := Finset.univ.val.map fun i => AutomorphicTensorProduct.cf ((ρ i).twAbs (z i)) (ProjectionCommutation.m_pos l i)
-  have memB : ∀ π ∈ B, ∃ i, π = AutomorphicTensorProduct.cf ((ρ i).twAbs (z i)) (ProjectionCommutation.m_pos l i) := by
-    intro π hπ
-    obtain ⟨i, -, rfl⟩ := Multiset.mem_map.1 hπ
-    exact ⟨i, rfl⟩
-  have kinv : ∀ v, J v = SymplecticTransfer.IntegralGLSubgroup v (Fin n) → ∀ h : GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ K),
-      GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev v) h ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin n) →
-      (∀ u, u ≠ v → GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev u) h = 1) → ∀ a, Φ (a * ((1, h) : AutomorphicRepresentationsGL.GA K (Fin n))) = Φ a := by
-    intro v hv h hk h1 a
-    refine hT.jinv h (fun u => ?_) a
-    by_cases hu : u = v
-    · subst hu; rw [hv]; exact hk
-    · rw [h1 u hu]; exact one_mem _
-  have sph : ∀ v, J v = SymplecticTransfer.IntegralGLSubgroup v (Fin n) → AutomorphicTensorProduct.SphI B v := by
-    intro v hv π hπ
-    obtain ⟨i, rfl⟩ := memB π hπ
-    exact AutomorphicTensorProduct.Sl.sph_abs (z i) (h3 K n l ρ z R Φ v hI (kinv v hv) i)
-  refine ⟨B, ?_, ?_, ?_, ?_, sph, ?_⟩
-  · simpa [B] using hβ2
-  · simp only [AutomorphicTensorProduct.rank, B, Multiset.map_map, Function.comp_def]
-    rw [← Finset.sum_eq_multiset_sum]
-    exact ProjectionCommutation.sum_m l
-  · intro τ
-    rw [← h5 K n l ρ z R Φ τ (lam τ) hI hT.finiteDimensionalCompactTranslates hT.smR hT.smC (fun ℓ => hT.arch τ ℓ)]
-    simp only [B, Multiset.bind_map]
-    exact Multiset.bind_congr fun i _ => t1 K _ (ρ i) (z i) τ (ProjectionCommutation.m_pos l i)
-  · intro v hv
-    refine ⟨sph v (hV v hv), fun k hk => ?_⟩
-    rw [h4 K n l ρ z R Φ v (c v) hI (kinv v (hV v hv)) (fun k hk ℓ a => hT.hk ℓ v hv k hk a) k hk]
-    congr 1
-    simp only [AutomorphicTensorProduct.satI, B, Multiset.bind_map]
-    exact Multiset.bind_congr fun i _ =>
-      (t2 K _ (ρ i) (z i) v (ProjectionCommutation.m_pos l i) (h3 K n l ρ z R Φ v hI (kinv v (hV v hv)) i)).symm
-  · intro e he π hπ
-    obtain ⟨i, rfl⟩ := memB π hπ
-    exact t3 K _ (ρ i) (z i) e (h6 K n l ρ z R Φ e hI hT.finiteDimensionalCompactTranslates (fun h hh a => hT.jinv h (fun v => he v (hh v)) a) i)
-end TwistedTraceFormula.S
-end
-end
-section
-open NumberField Matrix
-open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace TwistedTraceFormula.S
-theorem eigToDat_of' (h1 : ExistsNonzeroConstantTermSmooth) (h2 : CuspidalDataOfConstantTermDegree) (h3 : SphericalOfConstantTerm) (h4 : SatakeOfConstantTerm) (h5 : InfCharOfConstantTermBlock) (h6 : LevelOfConstantTermDegree)
-    (t1 : TwInf) (t2 : TwSat) (t3 : TwLvl') : EigToDat' := by
-  intro K _ n J V F lam c d hn hJ hV hF hum hd hA hH
-  obtain ⟨β, hβ2, hβc, hβf⟩ := ProjectionCommutation.exists_max F (h1 K n J F lam hn hJ hF hum hA)
-  obtain ⟨l, ρ, z, R, Φ, hl, hI, hT, hB, hΦd⟩ := h2 K n J V F lam c β d hn hJ hV hF hum hd hA hH hβ2 hβc hβf
-  subst hl
-  let B : AutomorphicTensorProduct.Isob K := Finset.univ.val.map fun i => AutomorphicTensorProduct.cf ((ρ i).twAbs (z i)) (ProjectionCommutation.m_pos l i)
-  have memB : ∀ π ∈ B, ∃ i, π = AutomorphicTensorProduct.cf ((ρ i).twAbs (z i)) (ProjectionCommutation.m_pos l i) := by
-    intro π hπ
-    obtain ⟨i, -, rfl⟩ := Multiset.mem_map.1 hπ
-    exact ⟨i, rfl⟩
-  have kinv : ∀ v, J v = SymplecticTransfer.IntegralGLSubgroup v (Fin n) → ∀ h : GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ K),
-      GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev v) h ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin n) →
-      (∀ u, u ≠ v → GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev u) h = 1) → ∀ a, Φ (a * ((1, h) : AutomorphicRepresentationsGL.GA K (Fin n))) = Φ a := by
-    intro v hv h hk h1 a
-    refine hT.jinv h (fun u => ?_) a
-    by_cases hu : u = v
-    · subst hu; rw [hv]; exact hk
-    · rw [h1 u hu]; exact one_mem _
-  have sph : ∀ v, J v = SymplecticTransfer.IntegralGLSubgroup v (Fin n) → AutomorphicTensorProduct.SphI B v := by
-    intro v hv π hπ
-    obtain ⟨i, rfl⟩ := memB π hπ
-    exact AutomorphicTensorProduct.Sl.sph_abs (z i) (h3 K n l ρ z R Φ v hI (kinv v hv) i)
-  refine ⟨B, ?_, ?_, ?_, ?_, sph, ?_⟩
-  · simpa [B] using hβ2
-  · simp only [AutomorphicTensorProduct.rank, B, Multiset.map_map, Function.comp_def]
-    rw [← Finset.sum_eq_multiset_sum]
-    exact ProjectionCommutation.sum_m l
-  · intro τ
-    rw [← h5 K n l ρ z R Φ τ (lam τ) hI hB hT.finiteDimensionalCompactTranslates hT.smR hT.smC (fun ℓ => hT.arch τ ℓ)]
-    simp only [B, Multiset.bind_map]
-    exact Multiset.bind_congr fun i _ => t1 K _ (ρ i) (z i) τ (ProjectionCommutation.m_pos l i)
-  · intro v hv
-    refine ⟨sph v (hV v hv), fun k hk => ?_⟩
-    rw [h4 K n l ρ z R Φ v (c v) hI (kinv v (hV v hv)) (fun k hk ℓ a => hT.hk ℓ v hv k hk a) k hk]
-    congr 1
-    simp only [AutomorphicTensorProduct.satI, B, Multiset.bind_map]
-    exact Multiset.bind_congr fun i _ =>
-      (t2 K _ (ρ i) (z i) v (ProjectionCommutation.m_pos l i) (h3 K n l ρ z R Φ v hI (kinv v (hV v hv)) i)).symm
-  · intro e he π hπ
-    obtain ⟨i, rfl⟩ := memB π hπ
-    exact t3 K _ (ρ i) (z i) e d
-      (h6 K n l ρ z R Φ e d hI hT.finiteDimensionalCompactTranslates hΦd (fun h hh a => hT.jinv h (fun v => he v (hh v)) a) i)
 end TwistedTraceFormula.S
 end
 end

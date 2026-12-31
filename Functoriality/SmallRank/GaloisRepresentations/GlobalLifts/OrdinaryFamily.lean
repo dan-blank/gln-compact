@@ -146,7 +146,6 @@ end
 section
 namespace TotallyRealModularity
 theorem retr : KhareWintenbergerLifts.T.Retr := OrdinaryLocalFamily.retr
-theorem locAOf' : KhareWintenbergerLifts.T.LocAOf' := OrdinaryLocalFamily.locAOf'
 theorem locLOf : KhareWintenbergerLifts.T.LocLOf := OrdinaryLocalFamily.locLOf
 end TotallyRealModularity
 end

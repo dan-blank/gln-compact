@@ -903,24 +903,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
-def Decomp : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (B : Type) [DivisionRing B]
-  [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B] (N : ℕ) (C : AdConj E) (S : Finset (AutomorphyLiftingStatement.Pl E))
-  (A : UnitaryTraceComparison.Arch N (E := E) B) (F : Frame N B C S), UnitaryLift.Unr E → Odd N → 1 < N → Datum B N C S → FrameFacts F →
-  ∀ θ : F.K →* ℂˣ, IsOpen {k | θ k = 1} → ∀ f ∈ UnitaryBaseChange.AlgebraicAutomorphicForms C (l0 A),
-    (∀ k : F.K, act (1 : FiniteAdelicUnitaryGroup₄ B C →* Matrix (l0 A).κ (l0 A).κ ℂ) k f = (θ k : ℂ) • f) →
-    ∃ (s : Finset (Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → (l0 A).κ → ℂ))) (g : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → (l0 A).κ → ℂ) →
-      (FiniteAdelicUnitaryGroup₄ B C → (l0 A).κ → ℂ)), f = ∑ π ∈ s, g π ∧ ∀ π ∈ s, UnitaryBaseChange.ConstA (C := C) (l0 A) π ∧ g π ∈ π ∧
-      ∀ k : F.K, act (1 : FiniteAdelicUnitaryGroup₄ B C →* Matrix (l0 A).κ (l0 A).κ ℂ) k (g π) = (θ k : ℂ) • g π
-
-end TameTaylorWilesSystems.SupercuspidalCongruence
-end
-section
-
-open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
-open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
-
-namespace TameTaylorWilesSystems.SupercuspidalCongruence
-
 theorem fin_sum {V : Type} [AddCommGroup V] [Module ℂ V] (P : Set (Submodule ℂ V)) (W : Submodule ℂ V)
     {v : V} (hv : v ∈ Submodule.span ℂ {u | u ∈ W ∧ ∃ π ∈ P, u ∈ π}) :
     ∃ (s : Finset (Submodule ℂ V)) (g : Submodule ℂ V → V),
@@ -1334,10 +1316,6 @@ theorem h63 (hup : UnitaryBaseChange.UnitaryBaseChangeAscent) (hdn : UnitaryBase
         ((Nat.sub_le _ 1).trans (hb w (Finset.mem_union_left _ hw)))
       omega
 end SupercuspidalCongruence
-
-theorem primeRankTameTypeExistence₂ (hup : UnitaryBaseChange.UnitaryBaseChangeAscent) (hdn : UnitaryBaseChange.UnitaryBaseChangeDescent) (hJL : SimpleTraceFormula.LocalJacquetLanglandsTransfer) (hab : BaseChangeAndInduction.DepthZeroTypeSupercuspidal) (hc : BaseChangeAndInduction.B3c)
-    (hG : PolarisedDeformation.GaloisRepresentationAtSplitPlace) (hC : PolarisedDeformation.ClozelAlgebraicConjugates) (hA : PolarisedDeformation.K.At) (hLo : PolarisedDeformation.K.Lo) : PolarisedDeformation.PrimeRankTameTypeExistence :=
-  SupercuspidalCongruence.primeRankTameTypeExistence_of_irreducibility (SupercuspidalCongruence.h63 hup hdn hJL hab hc hG hC hA hLo)
 
 end TameTaylorWilesSystems
 end

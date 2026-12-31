@@ -392,9 +392,6 @@ theorem act_map_ringHom (h : Act σ s dg d τ) (φ : A →+* A') :
     rw [← e]
     simpa only [← RingHom.mapMatrix_apply, map_sub] using this
 
-theorem ann_map (h : Act σ s dg d τ) (φ : A →+* A') (j : ℕ) :
-    (Module.annihilator P (H (act_map_ringHom h φ) j) : Set P) = Ann φ dg d τ j := ann_H _ j
-
 end
 end DerivedPatching.GradedMatrixComplexes
 end

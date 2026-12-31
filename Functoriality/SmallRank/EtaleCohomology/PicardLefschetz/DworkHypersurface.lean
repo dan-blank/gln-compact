@@ -18,30 +18,6 @@ def DworkMorseCharts : Prop := ∀ (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoi
     e.base ⁻¹' SgS p hM = {w} ∧ e.base w = x ∧
       φ.base ⁻¹' (puncturedQuadricFamily p.O (M / 2) (tO p - thO p t0) : Set (Sp (affineQuadricFamilyRing p.O (M / 2) (tO p - thO p t0))))ᶜ = {w}
 
-def DworkCoreReduction : Prop := AbstractPicardLefschetz → NodeLocalStep → DoublePointLocalCohomology → DworkMorseCharts → PointwiseFixedSubspaceExists
-
-end DworkFamily.DworkPicardLefschetz
-end
-end
-section
-
-open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory CharactersWithLocalConditions AutomorphyLiftingStatement
-noncomputable section
-namespace DworkFamily.DworkPicardLefschetz
-open DworkFamily.DworkGeometryAllRanks DworkFamily.DworkGeometryAllRanks.DworkGenericFibre DworkFamily.DworkGeometryAllRanks.SymmetrisedCharLattice
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-def DworkLocalInertiaTrivial : Prop := ∀ (l : ℕ) [Fact l.Prime] (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ t0) (M : ℕ) (hM : 1 ≤ M), Even M → ¬ l ∣ M + 1 →
-  t0 ^ (M + 1) = 1 → ∀ (g : DworkFamily.GK) (hg : ∀ z, g z ∈ p.O ↔ z ∈ p.O), MoretBaillyTheory.DecOn p g Set.univ id → g DworkFamily.tt = DworkFamily.tt →
-  ∀ α : xO p hM ⟶ xO p hM, ActsByPermSubstitution (iO p hM) (iO p hM) (thG p g hg).toRingHom (up (M := M) (1 : p.O)) 1 α →
-  ∀ x ∈ SgS p hM, ∀ (U V : (xO p hM).Opens) (hUV : U ≤ V), (U : Set (xO p hM)) = (SgS p hM)ᶜ →
-    (V : Set (xO p hM)) = (SgS p hM \ {x})ᶜ → ∀ (αU : U.toScheme ⟶ U.toScheme), αU ≫ U.ι = U.ι ≫ α →
-    ∀ (k : ℕ) (Λ : Type) [CommRing Λ] [Coef Λ l k] (a : EtaleHypercohomology (done Λ U.toScheme) ((M - 1 : ℕ) : ℤ)),
-      ∃ b : EtaleHypercohomology (done Λ V.toScheme) ((M - 1 : ℕ) : ℤ),
-        puL Λ αU ((M - 1 : ℕ) : ℤ) a - a = puL Λ ((xO p hM).homOfLE hUV) ((M - 1 : ℕ) : ℤ) b
-
-def DworkUnipotentCoreReduction : Prop := AbstractPicardLefschetzUnipotent → NodeLocalStep → DoublePointLocalCohomology → DworkMorseCharts → DworkLocalInertiaTrivial → VanishingSubspaceUnipotent
-
 end DworkFamily.DworkPicardLefschetz
 end
 end
@@ -88,8 +64,6 @@ def DworkEquivariantMorseCharts : Prop := ∀ (t0 : Qb) (p : MoretBaillyTheory.P
       ∀ α : xO p hM ⟶ xO p hM, ActsByPermSubstitution (iO p hM) (iO p hM) (thG p g hg).toRingHom (up (M := M) (1 : p.O)) 1 α →
         ∃ αW : W ⟶ W, αW ≫ e = e ≫ α ∧
           αW ≫ φ = φ ≫ Spec.map (CommRingCat.ofHom (qAut (M / 2) (tO p - thO p t0) (thG p g hg) hθ))
-
-def DworkLocalInertiaReduction : Prop := DoublePointInertiaTrivial → LocalCokernelEtaleExcision → DworkEquivariantMorseCharts → DworkLocalInertiaTrivial
 
 end DworkFamily.DworkPicardLefschetz
 end
@@ -166,11 +140,6 @@ def FamilyPicardLefschetzAt (l : ℕ) [Fact l.Prime] : Prop := ∀ (j : Qb →+*
 def FamilyUnipotentAt (l : ℕ) [Fact l.Prime] : Prop := ∀ (j : Qb →+* Ql l), ∃ J : DworkFamily.Jac l j,
   ∀ N n u : ℕ, DworkFamily.IsDworkParameterAnyRank N n u → ¬ l ∣ N → ∃ F : DworkFamily.Fam N n u l j J, PicardLefschetzUnipotent₂ N n l F.rhob
 
-def FamilyPicardLefschetzOdd : Prop := ∀ (l : ℕ) [Fact l.Prime], l ≠ 2 → FamilyPicardLefschetzAt l
-def FamilyUnipotentOdd : Prop := ∀ (l : ℕ) [Fact l.Prime], l ≠ 2 → FamilyUnipotentAt l
-def DoublePointCohomologyOdd : Prop := ∀ l : ℕ, l ≠ 2 → DoublePointCohomologyAt l
-def DoublePointInertiaTrivialOdd : Prop := ∀ l : ℕ, l ≠ 2 → DoublePointInertiaTrivialAt l
-
 def PrimewiseReductions : Prop :=
   (∀ l : ℕ, LocalCohomologyEtaleExcision → DoublePointCohomologyAt l → NodeLocalStepAt l) ∧
   (∀ (l : ℕ) [Fact l.Prime], DoublePointInertiaTrivialAt l → LocalCokernelEtaleExcision → DworkEquivariantMorseCharts → DworkLocalInertiaTrivialAt l) ∧
@@ -180,10 +149,6 @@ def PrimewiseReductions : Prop :=
   (∀ (l : ℕ) [Fact l.Prime], DworkUnipotentCoreAt l → DworkPicardLefschetzUnipotentAt l) ∧
   (∀ (l : ℕ) [Fact l.Prime], ReductionRankSubOneLe → DworkPicardLefschetzAt l → FamilyPicardLefschetzAt l) ∧
   (∀ (l : ℕ) [Fact l.Prime], ReductionRankSubOneLe → DworkPicardLefschetzUnipotentAt l → FamilyUnipotentAt l)
-
-theorem familyPicardLefschetzOdd_of_familyUnipotentOdd (h : FamilyUnipotentOdd) : FamilyPicardLefschetzOdd := fun l _ hl j => by
-  obtain ⟨J, hJ⟩ := h l hl j
-  exact ⟨J, fun N n u hP hN => (hJ N n u hP hN).elim fun F hF => ⟨F, hF.picardLefschetz_residual_of_unipotent⟩⟩
 
 end DworkFamily.DworkPicardLefschetz
 end
@@ -773,64 +738,6 @@ end plc
 
 end DworkFamily.DworkPicardLefschetz.DworkLocalInertiaAction
 
-namespace DworkFamily.DworkPicardLefschetz
-open DworkFamily.DworkGeometryAllRanks DworkFamily.DworkGeometryAllRanks.DworkGenericFibre DworkFamily.DworkGeometryAllRanks.SymmetrisedCharLattice DworkLocalInertiaAction
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem dworkLocalInertiaReduction_holds : DworkLocalInertiaReduction := by
-  intro hq hl hm l _ t0 p M hM hE hlM ht g hg hd hgt α hα x hx U V hUV hU hV αU hαU k Λ _ _ a
-  obtain ⟨W, qW, e, eE, w, φ, φE, h1, h2, h3, h4⟩ := hm t0 p M hM hE ht x hx
-  have hθ := thG_tO_sub_thO (t0 := t0) p hg hd hgt
-  obtain ⟨αW, hαe, hαφ⟩ := h4 g hg hd hgt hθ α hα
-  have hUb : DworkSingularPoints.SmoothLocusOpen p hM ≤ V := fun y hy => by
-    have h5 : y ∉ SgS p hM := by
-      have : y ∈ ((DworkSingularPoints.SmoothLocusOpen p hM : (xO p hM).Opens) : Set (xO p hM)) := hy
-      rwa [DworkSingularPoints.coe_Ub_eq_compl_SgS] at this
-    have : y ∈ (V : Set (xO p hM)) := by
-      rw [hV]
-      exact fun h => h5 h.1
-    exact this
-  have qV : IsQuasiCompactSeparated V.toScheme := DworkSingularPoints.quasiSeparated_of_smoothLocusOpen_le p hM V hUb
-  obtain ⟨ζ, hgd, hxe⟩ := DworkSingularPoints.exists_eq_pp_of_singular p hM x hx
-  have hxV : x ∈ V := by
-    have : x ∈ (V : Set (xO p hM)) := by
-      rw [hV]
-      exact fun h => h.2 rfl
-    exact this
-  obtain ⟨xv, hxv, hsep⟩ := sec_pt p hM hgd V (hxe ▸ hxV)
-  rw [← hxe] at hxv
-  have h2m : 2 * (M / 2) - 1 = M - 1 := by
-    obtain ⟨r, rfl⟩ := hE
-    omega
-  have hm1 : 1 ≤ M / 2 := by
-    obtain ⟨r, rfl⟩ := hE
-    omega
-  have h2l : IsUnit ((2 * l : ℕ) : p.O) :=
-    nat_unit p _ (Nat.mul_ne_zero two_ne_zero (Fact.out : l.Prime).ne_zero)
-  have ql := hq Λ l k p.O DworkFamily.Kb h2l _ (pi_ne p ht) (pi_nu p) (M / 2) hm1 (thG p g hg) hθ (residue_thG p hg hd) W φ w h3 αW hαφ
-  rw [h2m] at ql
-  exact chart_step hl Λ l k α U V hUV αU hαU xv
-    (by
-      rw [hxv]
-      intro h
-      have : x ∈ (U : Set (xO p hM)) := h
-      rw [hU] at this
-      exact this hx)
-    (fun y hyV hyU => by
-      rw [hxv]
-      have h5 : y ∈ (V : Set (xO p hM)) := hyV
-      rw [hV] at h5
-      have h6 : y ∈ SgS p hM := by
-        by_contra h
-        exact hyU (by
-          have : y ∈ (U : Set (xO p hM)) := by rw [hU]; exact h
-          exact this)
-      by_contra h
-      exact h5 ⟨h6, h⟩)
-    e w (by rw [hxv]; exact h2)
-    (by rw [hU, compl_compl]; exact h1) hsep αW hαe _ ql a
-
-end DworkFamily.DworkPicardLefschetz
 end
 end
 section
@@ -1247,91 +1154,6 @@ theorem tO_sub_thO_ne_zero : tO p - thO p t0 ≠ 0 := fun e => by
 theorem not_isUnit_tO_sub_thO : ¬ IsUnit (tO p - thO p t0) :=
   (residueMap_eq_zero_iff₄ p).1 (by rw [map_sub, residueMap_parameter, residueMap_constant, sub_self])
 
-theorem loc_step (ha : DworkFamily.DworkPicardLefschetz.NodeLocalStep) (hm : DworkFamily.DworkPicardLefschetz.DworkMorseCharts) (hev : Even M) (ht : t0 ^ (M + 1) = 1)
-    (Λ : Type) [CommRing Λ] (l k : ℕ) [Coef Λ l k] (x : xO p hM) (hx : x ∈ DworkFamily.DworkPicardLefschetz.SgS p hM) (V : (xO p hM).Opens)
-    (hUV : SmoothLocusOpen p hM ≤ V) (hV : (V : Set (xO p hM)) = (DworkFamily.DworkPicardLefschetz.SgS p hM \ {x})ᶜ) :
-    ∃ c : EtaleHypercohomology (done Λ (SmoothLocusOpen p hM).toScheme) ((M - 1 : ℕ) : ℤ), ∀ a : EtaleHypercohomology (done Λ (SmoothLocusOpen p hM).toScheme) ((M - 1 : ℕ) : ℤ),
-      ∃ (lam : Λ) (b : EtaleHypercohomology (done Λ V.toScheme) ((M - 1 : ℕ) : ℤ)),
-        a = lam • c + puL Λ ((xO p hM).homOfLE hUV) ((M - 1 : ℕ) : ℤ) b := by
-  have hl : l ≠ 0 := (Coef.pr (Λ := Λ) (l := l) (k := k)).ne_zero
-  obtain ⟨W, _, e, _, w, φ, _, h1, h2, h3⟩ := hm t0 p M hM hev ht x hx
-  have : IsQuasiCompactSeparated V.toScheme := quasiSeparated_of_smoothLocusOpen_le p hM V hUV
-  have hxV : x ∈ V := by
-    rw [← SetLike.mem_coe, hV]
-    simp
-  let y : V.toScheme := ⟨x, hxV⟩
-  obtain ⟨f, g, fg, gf, fι⟩ := opens_iso _ V hUV
-  have hU' : (((V.ι ⁻¹ᵁ SmoothLocusOpen p hM : V.toScheme.Opens)) : Set V.toScheme)ᶜ = {y} := by
-    ext z
-    have hz : z.1 ∈ (V : Set (xO p hM)) := z.2
-    rw [hV] at hz
-    simp only [Set.mem_compl_iff, Set.mem_sdiff, Set.mem_singleton_iff, not_and, not_not] at hz
-    have e1 : z ∉ ((V.ι ⁻¹ᵁ SmoothLocusOpen p hM : V.toScheme.Opens) : Set V.toScheme) ↔ z.1 ∈ DworkFamily.DworkPicardLefschetz.SgS p hM := by
-      have : z ∈ ((V.ι ⁻¹ᵁ SmoothLocusOpen p hM : V.toScheme.Opens) : Set V.toScheme) ↔
-          z.1 ∈ ((SmoothLocusOpen p hM : (xO p hM).Opens) : Set (xO p hM)) := Iff.rfl
-      rw [this, coe_Ub_eq_compl_SgS]
-      simp
-    rw [Set.mem_compl_iff, e1, Set.mem_singleton_iff]
-    exact ⟨fun h => Subtype.ext (hz h), fun h => by rw [h]; exact hx⟩
-  have hr : Set.range e ⊆ Set.range V.ι := by
-    rintro _ ⟨v, rfl⟩
-    rw [Scheme.Opens.range_ι, SetLike.mem_coe, ← SetLike.mem_coe, hV]
-    rintro ⟨s1, s2⟩
-    have : v ∈ e.base ⁻¹' DworkFamily.DworkPicardLefschetz.SgS p hM := s1
-    rw [h1] at this
-    exact s2 (by rw [Set.mem_singleton_iff.1 this]; exact h2)
-  let e' := IsOpenImmersion.lift V.ι e hr
-  have he' : e' ≫ V.ι = e := IsOpenImmersion.lift_fac _ _ _
-  have : Etale e' := by
-    have : Etale (e' ≫ V.ι) := he' ▸ inferInstance
-    exact Etale.of_comp _ V.ι
-  have hpre : e' ⁻¹' {y} = {w} := by
-    have : e' w = y := Subtype.ext (by
-      change V.ι (e' w) = x
-      rw [← Scheme.Hom.comp_apply, he']; exact h2)
-    ext v
-    constructor
-    · intro hv
-      have h4 : e v = x := by
-        rw [← he', Scheme.Hom.comp_apply, Set.mem_preimage.1 hv]
-        rfl
-      have h5 : v ∈ e.base ⁻¹' DworkFamily.DworkPicardLefschetz.SgS p hM := by
-        rw [Set.mem_preimage]
-        exact h4 ▸ hx
-      rwa [h1] at h5
-    · rintro rfl
-      exact this
-  obtain ⟨ζ, hg, hxz⟩ := (mem_singularSet_iff_exists_eq_pp p hM x).1 hx
-  have hzr : Set.range (dworkNodePoint p hM hg) ⊆ Set.range V.ι := by
-    rintro _ ⟨v, rfl⟩
-    rw [Subsingleton.elim v (IsLocalRing.closedPoint Qb), Scheme.Opens.range_ι]
-    change pp p hM hg ∈ (V : Set (xO p hM))
-    rw [← hxz]; exact hxV
-  have hsep : IsSepClosed (V.toScheme.residueField y) := by
-    have h6 := sep_res p (V.ι ≫ dworkModelStructureMap p hM) (IsOpenImmersion.lift V.ι (dworkNodePoint p hM hg) hzr) (by
-      rw [IsOpenImmersion.lift_fac_assoc]; exact nodePoint_comp_structureMap p hM hg)
-    have h8 : ∀ q : Sp Qb, (IsOpenImmersion.lift V.ι (dworkNodePoint p hM hg) hzr ≫ V.ι) q = dworkNodePoint p hM hg q := fun q => by
-      rw [IsOpenImmersion.lift_fac]
-    have h7 : IsOpenImmersion.lift V.ι (dworkNodePoint p hM hg) hzr (IsLocalRing.closedPoint Qb) = y :=
-      Subtype.ext ((h8 (IsLocalRing.closedPoint Qb)).trans hxz.symm)
-    rwa [h7] at h6
-  have hm1 : 1 ≤ M / 2 := by
-    obtain ⟨n, rfl⟩ := hev
-    omega
-  have hr2 : 2 * (M / 2) - 1 = M - 1 := by
-    obtain ⟨n, rfl⟩ := hev
-    omega
-  have h2l : IsUnit ((2 * l : ℕ) : p.O) := nat_unit p _ (by omega)
-  have key := ha Λ l k p.O DworkFamily.Kb h2l (tO p - thO p t0) (tO_sub_thO_ne_zero p) (not_isUnit_tO_sub_thO p) (M / 2) hm1 V.toScheme (V.ι ⁻¹ᵁ SmoothLocusOpen p hM) y hU'
-    hsep W e' w hpre φ h3
-  rw [hr2] at key
-  obtain ⟨c, hc⟩ := key
-  refine ⟨puL Λ f _ c, fun a => ?_⟩
-  obtain ⟨lam, b, hb⟩ := hc (puL Λ g _ a)
-  refine ⟨lam, b, ?_⟩
-  have e1 : a = puL Λ f _ (puL Λ g _ a) := by
-    rw [← puL_comp, fg, puL_id]
-  rw [e1, hb, map_add, map_smul, ← puL_comp, fι]
 end DworkFamily.DworkPicardLefschetz.DworkSingularPoints
 end
 end
@@ -1383,8 +1205,6 @@ def DoublePointInertiaCharZeroAt (l : ℕ) : Prop := ∀ (Λ : Type) [CommRing �
   ∀ (W' : W.Opens), (W' : Set W) = {w}ᶜ → ∀ (αW' : W'.toScheme ⟶ W'.toScheme), αW' ≫ W'.ι = W'.ι ≫ αW →
   ∀ a : EtaleHypercohomology (done Λ W'.toScheme) ((2 * m - 1 : ℕ) : ℤ), ∃ b : EtaleHypercohomology (done Λ W) ((2 * m - 1 : ℕ) : ℤ),
     puL Λ αW' ((2 * m - 1 : ℕ) : ℤ) a - a = puL Λ W'.ι ((2 * m - 1 : ℕ) : ℤ) b
-
-def DoublePointInertiaCharZeroOdd : Prop := ∀ l : ℕ, l ≠ 2 → DoublePointInertiaCharZeroAt l
 
 def DworkLocalInertiaReductionCharZero : Prop := ∀ (l : ℕ) [Fact l.Prime], DoublePointInertiaCharZeroAt l → LocalCokernelEtaleExcision → DworkEquivariantMorseCharts → DworkLocalInertiaTrivialAt l
 

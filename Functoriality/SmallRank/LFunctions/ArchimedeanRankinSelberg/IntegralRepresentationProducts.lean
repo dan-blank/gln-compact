@@ -127,11 +127,6 @@ theorem id_ball {a : ℝ} {F g : ℂ → ℂ} (hF : DifferentiableOn ℂ F {s | 
   have hz : a < ((a + 1 : ℝ) : ℂ).re := by simp
   refine id_half hF hg.differentiableOn hz ?_
   filter_upwards [Metric.ball_mem_nhds _ one_pos] with s hs using e s hs
-theorem ball_re {a : ℝ} {s : ℂ} (h : s ∈ Metric.ball ((a + 1 : ℝ) : ℂ) 1) : a < s.re := by
-  have := (Complex.abs_re_le_norm (s - ((a + 1 : ℝ) : ℂ))).trans_lt (by simpa [dist_eq_norm] using h : ‖s - ((a + 1 : ℝ) : ℂ)‖ < 1)
-  simp only [Complex.sub_re, Complex.ofReal_re] at this
-  have := (abs_lt.1 this).1
-  linarith
 theorem ex_tau {ι : Type} [Fintype ι] {G : ι → ℂ → ℂ} {R T : ℝ} (hT : 0 ≤ T) (hR : T + 1 < R)
     (hG : ∀ i, DifferentiableOn ℂ (G i) (Metric.ball 0 R)) (h0 : ∀ i, G i 0 ≠ 0) : ∃ τ : ℝ, T ≤ τ ∧ τ ≤ T + 1 ∧ ∀ i, G i τ ≠ 0 := by
   by_contra c

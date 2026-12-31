@@ -200,42 +200,6 @@ namespace ArtinSatoTate
 
 theorem eulerZ : EulerZ := FormalEulerProduct.eulerZ
 
-namespace FormalEulerProduct
-variable {F L : Type} [Field F] [NumberField F] [Field L] [Algebra F L]
-
-omit [NumberField F] in
-theorem rep_one (g : Gal(L/F)) : rep (1 : Gal(L/F) →* GL (Fin 1) ℂ) g = 1 := by
-  simp [rep]
-
-omit [NumberField F] in
-theorem det_aux {W : Type} [AddCommGroup W] [Module ℂ W] (h : Module.finrank ℂ W = 1) (x : ℂ) :
-    LinearMap.det ((1 : W →ₗ[ℂ] W) - x • 1) = 1 - x := by
-  rw [show (1 : W →ₗ[ℂ] W) - x • 1 = (1 - x) • (1 : W →ₗ[ℂ] W) by rw [sub_smul, one_smul],
-    LinearMap.det_smul, map_one, mul_one, h, pow_one]
-
-theorem euler_one {v : Pl F} (Φ : FrobAt L v) (x : ℂ) :
-    Φ.euler (1 : Gal(L/F) →* GL (Fin 1) ℂ) x = 1 - x := by
-  unfold FrobAt.euler
-  have hA : Representation.toInvariants
-      ((rep (1 : Gal(L/F) →* GL (Fin 1) ℂ)).comp (MulAction.stabilizer Gal(L/F) Φ.P).subtype)
-      (Φ.P.inertia (MulAction.stabilizer Gal(L/F) Φ.P)) Φ.σ = 1 := by
-    ext y
-    simp [rep_one]
-  have hW : Representation.invariants
-      (((rep (1 : Gal(L/F) →* GL (Fin 1) ℂ)).comp
-        (MulAction.stabilizer Gal(L/F) Φ.P).subtype).comp
-        (Φ.P.inertia (MulAction.stabilizer Gal(L/F) Φ.P)).subtype) = ⊤ := by
-    ext y
-    simp [Representation.mem_invariants, rep_one]
-  rw [hA]
-  exact det_aux (by rw [hW, finrank_top]; simp) x
-
-end FormalEulerProduct
-
-theorem sanOne : TrivialArtinLIsZeta := by
-  intro F L _ _ _ _ Φ s hs
-  simpa only [FormalEulerProduct.euler_one] using eulerZ F s hs
-
 end ArtinSatoTate
 end
 end

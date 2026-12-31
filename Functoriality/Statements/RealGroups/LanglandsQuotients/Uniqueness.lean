@@ -606,7 +606,6 @@ end
 section
 namespace InducedModule
 theorem uniqueMaximal_all : UniqueIrreducibleQuotients fun _ => True := uAll_of _ (fun _ _ _ h => h) (repeatedDiscreteSeriesImplication_holds repeatedDiscreteSeriesImage_holds principalSeriesMultipliers_holds umO dIrr langlandsLemmaTwoBlocks_holds limZ simD)
-theorem irrAllOf (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : LanglandsQuotient.IrrAll := (bridgeOf hG).2.2.2 uniqueMaximal_all
 theorem stdAll : LanglandsQuotient.StdAll := ⟨brS.1, (brS.2 ontoA).2 uniqueMaximal_all⟩
 end InducedModule
 end

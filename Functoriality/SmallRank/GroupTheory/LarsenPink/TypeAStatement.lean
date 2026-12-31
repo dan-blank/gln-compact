@@ -145,28 +145,6 @@ def TameStruct : Prop :=
       (∀ s, Gen P p s → ∀ g ∈ Ine P, σ g ∈ Subgroup.zpowers (σ s)) ∧
       ∀ φ, IsFrob ⊥ P φ → ∀ g ∈ Ine P, σ (φ * g * φ⁻¹) = σ g ^ p
 
-def TameRatio (m : ℕ) (cris eta : LocPred m) : Prop :=
-  ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ : Rep m (Ol l)) (e : ℕ) (s : G),
-    FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∈ P → IsRep (loc k P) ρ → cris l k P ρ →
-    eta l k P ρ → e = (Gal k).relIndex (Ine P) → m * (e * (m - 1)) + 1 < l → Gen P l s →
-    s ^ e ∈ Gal k → ∀ μ μ' : kl l, (red ρ (s ^ e)).val.charpoly.IsRoot μ →
-      (red ρ (s ^ e)).val.charpoly.IsRoot μ' → ∀ c : ℕ, 0 < c → c ≤ m → μ ^ c = μ' ^ c → μ = μ'
-
-def PotCrystallineBecomesCrystalline {m : ℕ} (W : World m) : Prop :=
-  ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ : Rep m (Ol l)) (q t : ℕ) (θ : G → (Ql l)ˣ),
-    FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∈ P → IsRep (loc k P) ρ → Dec P ≤ Gal k →
-    Tame P t θ → W.pct l k P ρ q θ → ∃ k' : Fld, FiniteDimensional ℚ k' ∧ k ≤ k' ∧
-      (∀ g ∈ Ine P, g ∈ Gal k' ↔ θ g = 1) ∧ W.cris l k' P ρ
-
-def GalPart : Prop :=
-  ∀ (m : ℕ) (W : World m), m.Prime → m ≠ 2 → W.GaloisRepCompatibility → World.Stable W.eta →
-    TameRatio m W.cris W.eta → PotCrystallineBecomesCrystalline W → ∀ D : Data, TensorProductLifting.Ok m D → (∀ i, 23 ^ m ^ 2 < D.t i) →
-    ∀ π, TensorProductLifting.IsSteinbergOfGivenTypes W D π → ∀ (l : ℕ) [Fact l.Prime] ι, ∃ (i : Fin 2) (X : GL (Fin m) (kl l))
-      (g φ : G) (ζ : kl l), g ∈ Gal (D.F ⊔ D.E₀) ∧ φ ∈ Gal (D.F ⊔ D.E₀) ∧ IsPrimitiveRoot ζ (D.t i) ∧
-      (X * red (W.r π l ι) g * X⁻¹).val = Matrix.diagonal (fun j => ζ ^ D.q i ^ j.val) ∧
-      red (W.r π l ι) (φ * g * φ⁻¹) = red (W.r π l ι) g ^ D.q i ∧
-      ∃ h ∈ Gal (D.F ⊔ D.E₀), ¬ ∃ τ, Mono (X * red (W.r π l ι) h * X⁻¹) τ
-
 end LarsenPink
 end
 section
@@ -861,37 +839,6 @@ theorem groupMain (h : LarsenPinkRecognition) (h5 : FrobCl) (h7 : Fin7) (hm : m.
   obtain ⟨f, F', Y, hf, hK, hY⟩ := h5 m l k F x t h3 hl hfin hF ht hmt hxt hxm hxi (l2 ⟨x, hxΓ, rfl⟩)
   exact h7 m l f t k F F' Γ x Y h3 (hm.odd_of_ne_two h2) hl hf hK hY ht h23 hxΓ hxt hxm hxi hs l1 l2
 
-theorem prop92_of {J : ℕ} (hG : GroupMain m J) (hA : GalPart) (hm : m.Prime) (h2 : m ≠ 2)
-    (W : World m) (C : W.GaloisRepCompatibility) (he : World.Stable W.eta) (h1 : TameRatio m W.cris W.eta)
-    (hp : PotCrystallineBecomesCrystalline W) : TensorProductLifting.ResidualImageStructure W J := by
-  intro D ok b π hπ l _ ι
-  obtain ⟨i, X, g, φ, ζ, hg, hφ, hζ, hx, hc, hn⟩ :=
-    hA m W hm h2 C he h1 hp D ok (fun i => (b i).2) π hπ l ι
-  have hr := C.isRep hπ.1 ι (l := l)
-  let ρ : Gal (D.F ⊔ D.E₀) →* GL (Fin m) (kl l) :=
-    MonoidHom.mk' (fun g => red (W.r π l ι) g) fun a b => hr.1.red a a.2 b b.2
-  have hΓ : (ρ.range : Set _) = red (W.r π l ι) '' Gal (D.F ⊔ D.E₀) := (Set.image_eq_range (red (W.r π l ι)) (Gal (D.F ⊔ D.E₀))).symm
-  have fΓ := GaloisComparison.fin_im hπ.1.fd hr hΓ
-  have mem : ∀ a ∈ Gal (D.F ⊔ D.E₀), X * red (W.r π l ι) a * X⁻¹ ∈
-      ρ.range.map (MulAut.conj X).toMonoidHom := fun a ha => ⟨_, ⟨⟨a, ha⟩, rfl⟩, rfl⟩
-  obtain ⟨f, F', N₀, Y, a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ :=
-    hG l (D.t i) (D.q i) (kl l) (ρ.range.map (MulAut.conj X).toMonoidHom) _ _ ζ Fact.out
-      (fun c => by
-        obtain ⟨n, hn, e⟩ := GaloisComparison.fin_order_kl c
-        exact isOfFinOrder_iff_pow_eq_one.2 ⟨n, Nat.pos_of_ne_zero (by
-          rintro rfl; exact (Fact.out : l.Prime).ne_one (by simpa using hn)), e⟩)
-      (Finite.of_surjective _ (MonoidHom.subgroupMap_surjective _ _)) (ok.tp i) (b i).1 (b i).2
-      (ok.ord i) hζ hx (mem g hg) (mem φ hφ) (by
-        rw [conj_pow, ← hc, hr.1.red _ (mul_mem hφ hg) _ (inv_mem hφ), hr.1.red _ hφ _ hg,
-          hr.1.red.inv hφ]
-        group) (by obtain ⟨h, hh, hn⟩ := hn; exact ⟨_, mem h hh, hn⟩)
-  have e : (ρ.range.map (MulAut.conj X).toMonoidHom).map (MulAut.conj Y).toMonoidHom =
-      ρ.range.map (MulAut.conj (Y * X)).toMonoidHom := by
-    rw [Subgroup.map_map]; congr 1; ext1 a; simp [mul_assoc]
-  rw [e] at a4 a5
-  exact ⟨f, F', N₀, ρ.range, _, _, Y * X, a1, a2, a3, hΓ, rfl, le_rfl,
-    fun _ a _ b => mul_mem (mul_mem a b) (inv_mem a), a4, a5, a6, a7, a8, i, a9⟩
-
 end LarsenPink
 end
 section
@@ -1305,34 +1252,10 @@ lemma gal_cut {k N : Fld} (fd : FiniteDimensional ℚ N) {A : Type} [Group A] [F
   rw [(relfinrank_eq hle).1, Subgroup.relIndex, hs, Subgroup.index_ker]
   exact Nat.card_le_card_of_injective _ Subtype.val_injective
 
-lemma gal_index (h : TameStruct) {p t : ℕ} (hP : P.IsMaximal) (hp : p.Prime) (hpP : (p : Zb) ∈ P)
-    (ht : t.Coprime p) {A : Type} [CommRing A] {θ : G → Aˣ} (T : Tame P t θ) {k : Fld}
-    (hk : ∀ g ∈ Ine P, g ∈ Gal k ↔ θ g = 1) {s : G} (hs : Gen P p s) :
-    (Gal k).relIndex (Ine P) ∣ t ∧ s ^ (Gal k).relIndex (Ine P) ∈ Gal k := by
-  obtain ⟨a, b, -, N, fd, hN⟩ := T
-  have z := ((h P p hP hp hpP).2 _ t θ N ht a (fun g _ => b g) fd hN).1 s hs
-  have e1 : (Gal k).subgroupOf (Ine P) = (galHom a).ker := by
-    ext g; exact hk g g.2
-  have e2 : (galHom a).range = Subgroup.zpowers (θ s) := le_antisymm
-    (by rintro _ ⟨g, rfl⟩; exact z g g.2) (Subgroup.zpowers_le.2 ⟨⟨s, hs.1⟩, rfl⟩)
-  rw [Subgroup.relIndex, e1, Subgroup.index_ker, e2, Nat.card_zpowers]
-  exact ⟨orderOf_dvd_of_pow_eq_one (b s),
-    (hk _ (pow_mem hs.1 _)).2 (by rw [a.pow hs.1, pow_orderOf_eq_one])⟩
-
 lemma gal_red_pow {ρ : Rep m (Ol l)} {a b : G} {n : ℕ} (e : gen ρ a = gen ρ b ^ n) :
     red ρ a = red ρ b ^ n := by
   have : ρ a = ρ b ^ n := gen_inj (by rw [map_pow]; exact e)
   simp only [red, this, map_pow]
-
-lemma galois_red_eq_pow_of_typeAt {k : Fld} {ρ : Rep m (Ol l)} {q n : ℕ} {θ : G → (Ql l)ˣ} (T : TypeAt k P ρ q θ)
-    {a b : G} (ha : a ∈ Ine P ⊓ Gal k) (hb : b ∈ Ine P ⊓ Gal k) (e : θ a = θ b ^ n) :
-    red ρ a = red ρ b ^ n := by
-  obtain ⟨X, T⟩ := T
-  have : X * gen ρ a * X⁻¹ = (X * gen ρ b * X⁻¹) ^ n := Units.ext (by
-    rw [Units.val_pow_eq_pow_val, T a ha, T b hb, Matrix.diagonal_pow, e]
-    congr 1; ext j; simp only [Pi.pow_apply, Units.val_pow_eq_pow_val]; rw [pow_right_comm])
-  rw [conj_pow] at this
-  exact gal_red_pow (by simpa using this)
 
 lemma gal_pow_inj {K : Type} [Field K] {ζ : K} {t q : ℕ} (hζ : IsPrimitiveRoot ζ t)
     (ho : orderOf (q : ZMod t) = m) {i j : ℕ} (hi : i < m) (hj : j < m)
@@ -1341,55 +1264,6 @@ lemma gal_pow_inj {K : Type} [Field K] {ζ : K} {t q : ℕ} (hζ : IsPrimitiveRo
   rw [fo.pow_eq_pow_iff_modEq, ← hζ.eq_orderOf, ← ZMod.natCast_eq_natCast_iff, Nat.cast_pow,
     Nat.cast_pow] at e
   exact pow_injOn_Iio_orderOf (by simpa [ho] using hi) (by simpa [ho] using hj) e
-
-lemma galois_red_conj_diagonal_of_typeAt {k : Fld} {ρ : Rep m (Ol l)} {q t : ℕ} {θ : G → (Ql l)ˣ} (T : TypeAt k P ρ q θ)
-    (hm : 1 ≤ m) (ht : t.Prime) (hl : l ≠ t) (ho : orderOf (q : ZMod t) = m) {g : G}
-    (hg : g ∈ Ine P ⊓ Gal k) (h1 : θ g ^ t = 1) (h2 : θ g ≠ 1) :
-    ∃ (X : GL (Fin m) (kl l)) (ζ : kl l), IsPrimitiveRoot ζ t ∧
-      (X * red ρ g * X⁻¹).val = Matrix.diagonal fun j => ζ ^ q ^ j.val := by
-  obtain ⟨X, h⟩ := T
-  have inj : Function.Injective (algebraMap (Ol l) (Ql l)) := Subtype.val_injective
-  have cp : (ρ g).val.charpoly.map (algebraMap (Ol l) (Ql l)) = (gen ρ g).val.charpoly :=
-    (Matrix.charpoly_map _ _).symm
-  have cr : (ρ g).val.charpoly.map (IsLocalRing.residue (Ol l)) = (red ρ g).val.charpoly :=
-    (Matrix.charpoly_map _ _).symm
-  have h1' : (θ g : Ql l) ^ t = 1 := by simpa using congrArg Units.val h1
-  obtain ⟨a, ha⟩ := IsIntegrallyClosed.algebraMap_eq_of_integral (R := Ol l) (K := Ql l)
-    (IsIntegral.of_pow ht.pos (h1' ▸ isIntegral_one))
-  have at1 : a ^ t = 1 := inj (by rw [map_pow, ha, h1', map_one])
-  have rt : ∀ j : Fin m, (red ρ g).val.charpoly.IsRoot (IsLocalRing.residue _ a ^ q ^ j.val) :=
-    fun j => by
-    have h3 : (gen ρ g).val.charpoly.IsRoot (algebraMap (Ol l) (Ql l) (a ^ q ^ j.val)) := by
-      rw [← Matrix.charpoly_units_conj X, ← Matrix.coe_units_inv, ← Units.val_mul, ← Units.val_mul,
-        h g hg, Matrix.charpoly_diagonal, Polynomial.isRoot_prod]
-      exact ⟨j, Finset.mem_univ _, by rw [map_pow, ha]; simp⟩
-    rw [← cp, Polynomial.IsRoot, Polynomial.eval_map, Polynomial.eval₂_at_apply,
-      map_eq_zero_iff _ inj] at h3
-    rw [← map_pow, ← cr, Polynomial.IsRoot, Polynomial.eval_map, Polynomial.eval₂_at_apply, h3,
-      map_zero]
-  have := Fact.mk ht
-  have pr : IsPrimitiveRoot (IsLocalRing.residue _ a) t := by
-    rw [IsPrimitiveRoot.iff_orderOf]
-    refine orderOf_eq_prime (by rw [← map_pow, at1, map_one]) fun e => ?_
-    have g1 := mul_geom_sum a t
-    have a1 : a - 1 ≠ 0 := fun z => h2 (Units.ext (by rw [← ha, sub_eq_zero.1 z]; simp))
-    rw [at1, sub_self, mul_eq_zero, or_iff_right a1] at g1
-    have g2 := congrArg (IsLocalRing.residue (Ol l)) g1
-    simp only [map_sum, map_pow, e, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
-      mul_one, map_zero] at g2
-    exact hl ((Nat.prime_dvd_prime_iff_eq Fact.out ht).1 ((CharP.cast_eq_zero_iff _ l t).1 g2))
-  obtain ⟨Y, hY⟩ := galois_exists_conj_diagonal_of_distinct_roots hm (red ρ g) _
-    (fun i j e => Fin.ext (gal_pow_inj pr ho i.2 j.2 e ht.ne_zero)) rt
-  exact ⟨Y, _, pr, hY⟩
-
-lemma gal_same {W : World m} (C : W.GaloisRepCompatibility) {D : Data} (ok : TensorProductLifting.Ok m D) {π : W.Cusp}
-    (a : TensorProductLifting.IsSteinbergOfGivenTypes W D π) {j : Fin 2} (h : Same D.F (D.w j) P) :
-    ∃ θ, Tame P (D.t j) θ ∧ W.typ π P (D.q j) θ := by
-  obtain ⟨g, hg, rfl⟩ := h
-  by_cases h0 : g ∈ Gal D.E₀
-  · exact ⟨_, (ok.tame j).conj g, (C.typeConjugate₂ _ _ _ _ _ _ g a.1 hg (a.2.2.2.1 j)).1 h0⟩
-  · exact ⟨_, by simpa using ((ok.tame j).conj g).zpow (-1),
-      (C.typeConjugate₂ _ _ _ _ _ _ g a.1 hg (a.2.2.2.1 j)).2 h0⟩
 
 end LarsenPink
 end
@@ -1403,163 +1277,6 @@ variable {m l : ℕ} [Fact l.Prime] {P : Ideal Zb}
 
 lemma gal_fact_cop {t : ℕ} (ht : t.Prime) (h : m < t) : t.Coprime m.factorial :=
   (Nat.Prime.coprime_iff_not_dvd ht).2 fun d => absurd (ht.dvd_factorial.1 d) (by omega)
-
-lemma gal_at_l (h : TameStruct) {cris eta : LocPred m} (tr : TameRatio m cris eta) {E k N : Fld}
-    {ρ : Rep m (Ol l)} (hρ : IsRep (Gal E) ρ) {X : GL (Fin m) (kl l)} {τ : G → Equiv.Perm (Fin m)}
-    (hτ : ∀ g ∈ Gal E, Mono (X * red ρ g * X⁻¹) (τ g)) (hom : IsHom (Gal E) τ)
-    (fN : FiniteDimensional ℚ N) (hN : ∀ g ∈ Gal N, τ g = 1) (hP : P.IsMaximal) (hl : (l : Zb) ∈ P)
-    (hI : Ine P ≤ Gal E) (ml : m < l) (fk : FiniteDimensional ℚ k) (le : E ≤ k)
-    (cr : cris l k P ρ) (et : eta l k P ρ) {s : G} (hs : Gen P l s) {e : ℕ}
-    (he : e = (Gal k).relIndex (Ine P)) (hb : m * (e * (m - 1)) + 1 < l) (hk : s ^ e ∈ Gal k)
-    (hc : e.Coprime m.factorial) : ∀ g ∈ Ine P, τ g = 1 := by
-  have lp : l.Prime := Fact.out
-  have z := ((h P l hP lp hl).2 _ m.factorial τ N (gal_fact_cop lp ml).symm (hom.mono hI)
-    (fun g _ => by
-      have := pow_card_eq_one (x := τ g)
-      rwa [Fintype.card_perm, Fintype.card_fin] at this) fN fun g hg => hN g hg.2).1 s hs
-  have r := tr l k P ρ e s fk hP hl (hρ.mono (loc_le.trans (Gal_anti le))) cr et he hb hs hk
-  have e1 : τ (s ^ e) = 1 := gal_mono_ratio ml (hτ _ (Gal_anti le hk)) (by
-    rw [Units.val_mul, Units.val_mul, Matrix.coe_units_inv, Matrix.charpoly_units_conj]; exact r)
-  rw [hom.pow (hI hs.1)] at e1
-  intro g hg
-  have := z g hg
-  rwa [ImprimitiveImage.perm_eq_one _ e1 hc, Subgroup.zpowers_one_eq_bot, Subgroup.mem_bot] at this
-
-lemma gal_unram (h : TameStruct) {W : World m} (hm : m.Prime) (C : W.GaloisRepCompatibility) (st : Stable W.eta)
-    (tr : TameRatio m W.cris W.eta) (pc : PotCrystallineBecomesCrystalline W) {D : Data} (ok : TensorProductLifting.Ok m D)
-    (big : ∀ i, 23 ^ m ^ 2 < D.t i) {π : W.Cusp} (a : TensorProductLifting.IsSteinbergOfGivenTypes W D π) (ι : Ql l ≃+* ℂ)
-    {X : GL (Fin m) (kl l)} {τ : G → Equiv.Perm (Fin m)}
-    (hτ : ∀ g ∈ Gal (D.F ⊔ D.E₀), Mono (X * red (W.r π l ι) g * X⁻¹) (τ g))
-    (hom : IsHom (Gal (D.F ⊔ D.E₀)) τ) {N : Fld}
-    (fN : FiniteDimensional ℚ N) (hN : ∀ g ∈ Gal N, τ g = 1) (hP : P.IsMaximal) (off : Off D.S₁ P) :
-    ∀ g ∈ Ine P ⊓ Gal (D.F ⊔ D.E₀), τ g = 1 := by
-  have lp : l.Prime := Fact.out
-  have hρ := C.isRep a.1 ι
-  have m2 := hm.two_le
-  have mt : ∀ j, m < D.t j := fun j => by
-    have h1 : m ^ 2 < 23 ^ m ^ 2 := Nat.lt_pow_self (by norm_num)
-    have := big j
-    nlinarith
-  have mP : (m : Zb) ∉ P := off m (ok.base.small m hm (by nlinarith)) hm
-  have pw : ∀ g ∈ Gal (D.F ⊔ D.E₀), ∀ n, red (W.r π l ι) g ^ n = 1 → τ g ^ n = 1 := fun g hg n e => by
-    have := gal_mono_pow (hτ g hg) n
-    rw [conj_pow, e, mul_one, mul_inv_cancel] at this
-    exact gal_mono_uniq this gal_mono_one
-  by_cases hl : (l : Zb) ∈ P
-  · have lS : l ∉ D.S₁ := fun b => off l b lp hl
-    have lb : m ^ 2 + 1 < l := lt_of_not_ge fun b => lS (ok.base.small l lp b)
-    have hI : Ine P ≤ Gal (D.F ⊔ D.E₀) := (by_contra fun b => lS (ok.base.ram l lp b) :
-      UnramIn l (D.F ⊔ D.E₀)) P hP hl
-    obtain ⟨s, hs⟩ := (h P l hP lp hl).1
-    have et := (C.w0 a.1 ι).1 a.2.1 P hP hl
-    obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
-    intro g hg
-    by_cases sm : ∃ j, Same D.F (D.w j) P
-    · obtain ⟨j, sm⟩ := sm
-      obtain ⟨θ, T, ty⟩ := gal_same C ok a sm
-      have lq : l = D.q j := prime_unique hP.ne_top lp (ok.qp j) hl (sm.nat (ok.qw j))
-      obtain ⟨u, hu⟩ := C.typeAtL l
-      have p1 := hu π a.1.pol ι P _ θ hP hl a.2.1 ty
-      rw [a.1.fld] at p1
-      have T' := (T.pull ι).zpow u
-      obtain ⟨k, fk, le, hk, cr⟩ := pc l _ P _ _ _ _ a.1.fd hP hl (hρ.mono loc_le)
-        (sm.dec ok.base.imaginaryQuadratic₂ (ok.deg j)) T' p1
-      obtain ⟨d, sk⟩ := gal_index h hP lp hl
-        ((Nat.coprime_primes (ok.tp j) lp).2 (lq ▸ ok.tq j j)) T' hk hs
-      refine gal_at_l h tr hρ hτ hom fN hN hP hl hI (by nlinarith) fk le cr
-        (st l _ k P _ _ le fk (Iso.refl _ _) et) hs rfl ?_ sk
-        (Nat.Coprime.coprime_dvd_left d (gal_fact_cop (ok.tp j) (mt j))) g hg.1
-      have b1 := Nat.le_of_dvd (ok.tp j).pos d
-      have b2 := ok.big j
-      have b3 := mt j
-      rw [← lq] at b2
-      rw [Nat.add_sub_cancel]
-      have b4 := Nat.mul_le_mul_left (n + 1) (Nat.mul_le_mul_right n b1)
-      nlinarith
-    · have un := a.2.2.2.2 P hP mP fun j b => sm ⟨j, b⟩
-      exact gal_at_l h tr hρ hτ hom fN hN hP hl hI (by nlinarith) a.1.fd le_rfl
-        ((C.ueq a.1 ι hP hl).1 un) et hs (e := 1) (Subgroup.relIndex_eq_one.2 hI).symm
-        (by rw [Nat.add_sub_cancel]; nlinarith) (by simpa using hI hs.1) (by simp) g hg.1
-  · intro g hg
-    by_cases sm : ∃ j, Same D.F (D.w j) P
-    · obtain ⟨j, sm⟩ := sm
-      obtain ⟨θ, T, ty⟩ := gal_same C ok a sm
-      have p1 := (C.typeAwayFromL π a.1.pol l ι P _ _ θ hP hl (ok.tp j) (ok.ord j) T
-        (a.1.fld ▸ sm.dec ok.base.imaginaryQuadratic₂ (ok.deg j))).1 ty
-      rw [a.1.fld] at p1
-      have T' := T.pull ι
-      have e := galois_red_eq_pow_of_typeAt p1 (a := 1) (one_mem _) hg (n := D.t j) (by rw [T'.1.one, T'.2.1])
-      rw [hρ.1.red.one] at e
-      exact ImprimitiveImage.perm_eq_one _ (pw g hg.2 _ e.symm) (gal_fact_cop (ok.tp j) (mt j))
-    · have un := a.2.2.2.2 P hP mP fun j b => sm ⟨j, b⟩
-      simpa using pw g hg.2 1 (by simpa using ((C.unramified_iff_galoisRep_unramified a.1 ι hP hl).1 un).red g hg)
-
-theorem galPart (h : TameStruct) : GalPart := by
-  intro m W hm _ C st tr pc D ok big π a l _ ι
-  have lp : l.Prime := Fact.out
-  obtain ⟨i, lq, lt⟩ : ∃ i, l ≠ D.q i ∧ l ≠ D.t i := by
-    by_cases h0 : l = D.q 0
-    · exact ⟨1, h0 ▸ ok.qne, h0 ▸ (ok.tq 1 0).symm⟩
-    · by_cases h1 : l = D.t 0
-      · exact ⟨1, h1 ▸ ok.tq 0 1, h1 ▸ ok.tne⟩
-      · exact ⟨0, h0, h1⟩
-  have hP := ok.wmax i
-  have hρ := C.isRep a.1 ι
-  have hl : (l : Zb) ∉ D.w i := fun b => lq (prime_unique hP.ne_top lp (ok.qp i) b (ok.qw i))
-  have p1 := (C.typeAwayFromL π a.1.pol l ι _ _ _ _ hP hl (ok.tp i) (ok.ord i) (ok.tame i)
-    (a.1.fld ▸ ok.deg i)).1 (a.2.2.2.1 i)
-  rw [a.1.fld] at p1
-  have T := (ok.tame i).pull ι
-  obtain ⟨t1, t2, ⟨g, hg, g1⟩, N₀, f₀, t3⟩ := T
-  have gE := ok.deg i (Ine_le_Dec _ hg)
-  obtain ⟨X, ζ, hζ, hX⟩ := galois_red_conj_diagonal_of_typeAt p1 hm.pos (ok.tp i) lt (ok.ord i) ⟨hg, gE⟩ (t2 g) g1
-  have := nf ⊥
-  obtain ⟨φ, hφ⟩ := exists_frob ⊥ (D.w i)
-  have φE := ok.deg i (frob_Dec hφ)
-  have hc : φ * g * φ⁻¹ ∈ Ine (D.w i) := by
-    have := mem_Ine_smul (P := D.w i) (g := φ) (x := φ * g * φ⁻¹)
-    rw [mem_Dec.1 (frob_Dec hφ)] at this
-    exact this.2 (by simpa [mul_assoc] using hg)
-  have fr := galois_red_eq_pow_of_typeAt p1 ⟨hc, ok.deg i (Ine_le_Dec _ hc)⟩ ⟨hg, gE⟩
-    (((h _ _ hP (ok.qp i) (ok.qw i)).2 _ _ _ N₀
-      ((Nat.coprime_primes (ok.tp i) (ok.qp i)).2 (ok.tq i i)) t1 (fun g _ => t2 g) f₀ t3).2 φ hφ g hg)
-  refine ⟨i, X, g, φ, ζ, gE, φE, hζ, hX, fr, ?_⟩
-  by_contra! H
-  have H' : ∀ g, ∃ τ, g ∈ Gal (D.F ⊔ D.E₀) → Mono (X * red (W.r π l ι) g * X⁻¹) τ := fun g => by
-    by_cases b : g ∈ Gal (D.F ⊔ D.E₀)
-    · exact (H g b).imp fun _ c _ => c
-    · exact ⟨1, fun c => absurd c b⟩
-  choose τ hτ using H'
-  have rm : IsHom (Gal (D.F ⊔ D.E₀)) fun g => X * red (W.r π l ι) g * X⁻¹ := fun b hb c hc => by
-    simp only [hρ.1.red b hb c hc]; group
-  have hom : IsHom (Gal (D.F ⊔ D.E₀)) τ := fun b hb c hc =>
-    gal_mono_uniq (hτ _ (mul_mem hb hc)) 
-      ((congrArg (Mono · _) (rm b hb c hc)).mpr (gal_mono_mul (hτ b hb) (hτ c hc)))
-  obtain ⟨N, fN, hN⟩ := exists_ker a.1.fd hρ
-  have hN' : ∀ g ∈ Gal N, τ g = 1 := fun g hg => by
-    have := hτ g (hN g hg).1
-    rw [(hN g hg).2, mul_one, mul_inv_cancel] at this
-    exact gal_mono_uniq this gal_mono_one
-  obtain ⟨Ω, fΩ, le, rk, hΩ⟩ := gal_cut fN hom fun g hg => ⟨(hN g hg).1, hN' g hg⟩
-  rw [Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin] at rk
-  have dec := ok.omega i Ω fΩ le rk fun P hP off _ g hg =>
-    (hΩ g hg.2).2 (gal_unram h hm C st tr pc ok big a ι hτ hom fN hN' hP off g hg)
-  have m1 := hτ φ φE
-  rw [(hΩ φ φE).1 (dec (frob_Dec hφ))] at m1
-  have m2 : Mono (X * red (W.r π l ι) g * X⁻¹) 1 := fun b c e => by
-    rw [hX]; exact Matrix.diagonal_apply_ne _ e
-  have cm := gal_diag_comm m1 m2
-  have e1 : (X * red (W.r π l ι) g * X⁻¹) ^ D.q i = X * red (W.r π l ι) g * X⁻¹ := by
-    rw [conj_pow, ← fr, hρ.1.red _ (mul_mem φE gE) _ (inv_mem φE), hρ.1.red _ φE _ gE,
-      hρ.1.red.inv φE]
-    calc _ = X * red (W.r π l ι) φ * X⁻¹ * (X * red (W.r π l ι) g * X⁻¹) *
-        (X * red (W.r π l ι) φ * X⁻¹)⁻¹ := by group
-      _ = _ := by rw [cm]; group
-  have e2 := congrArg Units.val e1
-  rw [Units.val_pow_eq_pow_val, hX, Matrix.diagonal_pow] at e2
-  replace e2 := congrFun (Matrix.diagonal_injective e2) ⟨0, hm.pos⟩
-  simp only [Pi.pow_apply, pow_zero, pow_one] at e2
-  exact one_ne_zero (gal_pow_inj hζ (ok.ord i) hm.one_lt hm.pos (by simpa using e2) (ok.tp i).ne_zero)
 
 end LarsenPink
 end

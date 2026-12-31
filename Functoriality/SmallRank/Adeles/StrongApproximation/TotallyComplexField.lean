@@ -745,8 +745,6 @@ theorem ac_mul (M N : Matrix (Finset ι) (Finset ι) ℝ) (c : Finset ι → V) 
   rw [Finset.sum_comm]
 theorem ac_sub (M N : Matrix (Finset ι) (Finset ι) ℝ) (c : Finset ι → V) : ac (M - N) c = ac M c - ac N c := funext fun P => by
   simp [ac, Matrix.sub_apply, sub_smul, Finset.sum_sub_distrib]
-theorem ac_smul (r : ℝ) (M : Matrix (Finset ι) (Finset ι) ℝ) (c : Finset ι → V) : ac (r • M) c = (r : ℂ) • ac M c := funext fun P => by
-  simp only [ac, Matrix.smul_apply, smul_eq_mul, Complex.ofReal_mul, Pi.smul_apply, Finset.smul_sum, smul_smul]
 theorem ac_zero' (c : Finset ι → V) : ac 0 c = 0 := funext fun P => by simp [ac]
 theorem ac_zero (M : Matrix (Finset ι) (Finset ι) ℝ) : ac M (0 : Finset ι → V) = 0 := funext fun P => by simp [ac]
 def ex2 (b : ι → ℝ) : ExteriorAlgebraEndMatrix ι := ∑ l, b l • eps ℝ l
@@ -1502,7 +1500,6 @@ theorem PP_til_eq_til_mL (M : End ℂ E) (c : Finset ι → E) : PP (Finset ι) 
   rw [PP_apply₂]; rfl
 theorem trivialCoefficientCochain_zero : (trivialCoefficientCochain (0 : Finset ι → E) : Finset ι × δ → E) = 0 := rfl
 theorem trivialCoefficientCochain_add (c c' : Finset ι → E) : (trivialCoefficientCochain (c + c') : Finset ι × δ → E) = trivialCoefficientCochain c + trivialCoefficientCochain c' := rfl
-theorem trivialCoefficientCochain_neg (c : Finset ι → E) : (trivialCoefficientCochain (-c) : Finset ι × δ → E) = -trivialCoefficientCochain c := rfl
 theorem trivialCoefficientCochain_sum {J : Type} (s : Finset J) (c : J → Finset ι → E) : (trivialCoefficientCochain (∑ j ∈ s, c j) : Finset ι × δ → E) = ∑ j ∈ s, trivialCoefficientCochain (c j) :=
   funext fun p => by simp [trivialCoefficientCochain, Finset.sum_apply]
 end til

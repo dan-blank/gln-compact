@@ -127,7 +127,6 @@ def V0 (w : Pl E) (a b : ℕ) : AddSubgroup (Fin a → Fin b → Fv E w) where
   add_mem' h h' := SymplecticTransfer.IsIntegralMatrix₃.add h h'
   zero_mem' := fun i j => by simp
   neg_mem' h := SymplecticTransfer.IsIntegralMatrix₃.neg h
-theorem mem_V0_iff_integral {n : Fin a → Fin b → Fv E w} : n ∈ V0 w a b ↔ IsIntegralMatrix₃ w (Matrix.of n) := Iff.rfl
 abbrev UnipotentQuotient (w : Pl E) (a b : ℕ) : Type := (Fin a → Fin b → Fv E w) ⧸ V0 w a b
 def CompactCentraliserProduct (x : GLv (Fin a) w) (y : GLv (Fin b) w) : Subgroup (GLv (Fin a) w × GLv (Fin b) w) := (T0s x).prod (T0s y)
 def LeviMaximalCompact₄ (w : Pl E) (a b : ℕ) : Subgroup (GLv (Fin a) w × GLv (Fin b) w) := (Kw w a).prod (Kw w b)

@@ -327,8 +327,6 @@ def Ex (a : RI × ℝ) (ε : ℕ) : Ch :=
   | .inl c => {(c.1.toNat, (a.2 : ℂ) + c.2 * I)}
   | .inr c => {((c.1 : ℕ) + 1 + ε, (a.2 : ℂ) + c.2 * I + ((c.1 : ℕ) : ℂ) / 2), (ε, (a.2 : ℂ) + c.2 * I - ((c.1 : ℕ) : ℂ) / 2)}
 def gW (m : Multiset (RI × ℝ)) (j : Bool) : ℂ → ℂ := DirichletSeriesPositivity.gam (toRealWeilRep m) j
-theorem G_cons (p : ℕ × ℂ) (P : Ch) (q s) : G (p ::ₘ P) q s = gR (p.1 + q) p.2 s * G P q s := by simp [G]
-theorem G_zero (q s) : G 0 q s = 1 := by simp [G]
 theorem weilGammaFactor_zero (j s) : gW 0 j s = 1 := by simp [gW, toRealWeilRep, DirichletSeriesPositivity.gam]
 theorem gW_add_eq_mul (m m' j s) : gW (m + m') j s = gW m j s * gW m' j s := by
   simp only [gW, toRealWeilRep, DirichletSeriesPositivity.gam, Multiset.filterMap_add, Multiset.map_add, Multiset.prod_add]

@@ -204,10 +204,6 @@ def co (a : Twist.Mon r N J) : (TwistedMonomialFunctor (p := p) r n N).obj J →
   Finsupp.applyAddHom a
 theorem coeff_single_monomial (a a' : Twist.Mon r N J) (v : Fin n → AinfModPTeichmuller p) :
     co a' (sg a v) = if a = a' then v else 0 := Finsupp.single_apply
-theorem co_smul (a : Twist.Mon r N J) (α : Ainf p) (e : (TwistedMonomialFunctor (p := p) r n N).obj J) :
-    co a (α • e) = α • co a e := rfl
-theorem singleMonomial_add (a : Twist.Mon r N J) (v v' : Fin n → AinfModPTeichmuller p) : sg a (v + v') = sg a v + sg a v' :=
-  Finsupp.single_add _ _ _
 theorem smul_singleMonomial (a : Twist.Mon r N J) (α : Ainf p) (v : Fin n → AinfModPTeichmuller p) : α • sg a v = sg a (α • v) :=
   Finsupp.smul_single _ _ _
 theorem shift_singleMonomial (b : Fin (r + 1) → ℤ) (hb : b ∈ M0 r J) (a : Twist.Mon r N J) (v : Fin n → AinfModPTeichmuller p) :

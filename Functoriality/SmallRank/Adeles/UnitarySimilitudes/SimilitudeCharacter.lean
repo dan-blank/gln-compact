@@ -384,16 +384,6 @@ theorem same_iff {Z Z' : UniformisedCompactification.Frame₃ F} {x x' : GUa F} 
     have hi := hc.2 ⟨a, ha, (H.ui F c p p' Z Z' x x' a hZ hZ' hu hu').2 hr⟩
     exact (cancel_mono S.c).1 (by rw [hy, hy', (S.pt_iff (RingHom.id ℂ) o o').2 hi])
 
-theorem sm {Z Z' : UniformisedCompactification.Frame₃ F} {x x' : GUa F} {y y' : EtaleCohomologyTheory.Sp ℂ ⟶ S.X} (hZ : UniformisedCompactification.IsNeg Z)
-    (hZ' : UniformisedCompactification.IsNeg Z') (h : PtOf c i S Z x y) (h' : PtOf c i S Z' x' y') (δ : c.D.G) (γ : GUq F)
-    (g : UniformisedCompactification.PlacewiseMatrixTwo F) (hg : UniformisedCompactification.detProd g ≠ 0) (e : Z' = UniformisedCompactification.changeFrame₃ (UniformisedCompactification.actF γ.1.val Z) g)
-    (ex : x'.1 = rationalToAdelicGL₆ γ.1 * x.1 * (c.eG δ).1) (d : ℕ) (hd : _root_.UnitaryShimuraModels.IsSmoothOfDimAt S.f d y) :
-    _root_.UnitaryShimuraModels.IsSmoothOfDimAt S.f d y' := by
-  obtain ⟨-, p, o, hL, hu, hy⟩ := h
-  obtain ⟨-, p', o', hL', hu', hy'⟩ := h'
-  have hr := (H.ui F c p p' Z Z' x x' δ hZ hZ' hu hu').2 ⟨γ.1, γ.2, ⟨g, hg, e⟩, ex⟩
-  exact HeckeMapsEtale.step H.se H.hm H.lc H.en H.rc c.sC_inj S hr hL hL' hy hy' d hd
-
 theorem smoothAt_iff_of_rational_translate₂ {Z Z' : UniformisedCompactification.Frame₃ F} {x x' : GUa F} {y y' : EtaleCohomologyTheory.Sp ℂ ⟶ S.X} (hZ : UniformisedCompactification.IsNeg Z)
     (hZ' : UniformisedCompactification.IsNeg Z') (h : PtOf c i S Z x y) (h' : PtOf c i S Z' x' y') (δ : c.D.G) (γ : GUq F)
     (g : UniformisedCompactification.PlacewiseMatrixTwo F) (hg : UniformisedCompactification.detProd g ≠ 0) (e : Z' = UniformisedCompactification.changeFrame₃ (UniformisedCompactification.actF γ.1.val Z) g)

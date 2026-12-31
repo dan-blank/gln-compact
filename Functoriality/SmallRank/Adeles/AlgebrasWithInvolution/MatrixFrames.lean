@@ -68,10 +68,6 @@ def hU {R A B : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [R
     continuous_toFun := Units.continuous_iff.2 ⟨c1.comp Units.continuous_val, c1.comp Units.continuous_coe_inv⟩,
     continuous_invFun := Units.continuous_iff.2 ⟨c2.comp Units.continuous_val, c2.comp Units.continuous_coe_inv⟩ }
 
-theorem hU_val_eq_apply {R A B : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [Ring A] [Algebra R A]
-    [TopologicalSpace A] [IsModuleTopology R A] [Ring B] [Algebra R B] [TopologicalSpace B]
-    [IsModuleTopology R B] (f : A ≃ₐ[R] B) (x : Aˣ) : (hU f x).val = f x.val := rfl
-
 instance instIsModuleTopologyAdelic : IsModuleTopology (AutomorphicRepresentationsGL.FiniteAdeles₄ E) (FiniteAdelicAlgebra E (MatrixAlgebraWithInvolution₂ n E)) := ⟨rfl⟩
 instance isModuleTopology_localisedAlgebra (w : Pl E) : IsModuleTopology (Fv E w) (LocalisedAlgebra (MatrixAlgebraWithInvolution₂ n E) w) := ⟨rfl⟩
 instance imM (A : Type) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] (N : ℕ) :
@@ -412,9 +408,6 @@ def frM : Fr E n (MatrixAlgebraWithInvolution₂ n E) where
   lev := lev' so
   nhd := nhd' so
 
-theorem matrixFrame_SB_eq_empty : (frM n so).SB = ∅ := rfl
-theorem matrixFrame_pr_val (v : V E) (hv) (x : FiniteAdelicUnits₃ E (MatrixAlgebraWithInvolution₂ n E)) :
-    ((frM n so).pr v hv x).val.m = (TensorMatrixAlgEquiv₂ n (AutomorphicRepresentationsGL.FiniteAdeles₄ E) x.val).map (UnitaryLift.prf v) := rfl
 theorem matrixFrame_gl_prW (w : Pl E) (hw : w ∉ (frM n so).SB) (x : FiniteAdelicUnits₃ E (MatrixAlgebraWithInvolution₂ n E)) :
     (frM n so).gl hw (prW w x) = SimpleTraceFormula.cp w (eH n x) := cpe w x
 
@@ -574,13 +567,6 @@ def cFU : GL (Fin (2 * n + 1)) ℂ := ⟨cF n, cF n, cF_mul_self, cF_mul_self⟩
 theorem matrixArchimedeanData_S (i : (matrixArchimedeanData (E := E) n).I) :
     (matrixArchimedeanData (E := E) n).S i = cF n * Rx n ℂ (OddFormMatrix n ℂ) * cF n := cF_mul_SG_mul_cF_eq_diagonal.symm
 
-theorem matrixArchimedeanData_p (i : (matrixArchimedeanData (E := E) n).I) : (matrixArchimedeanData (E := E) n).p i = n + 1 := by
-  show (Finset.univ.filter fun k => sgF n k = 1).card = n + 1
-  rw [Finset.card_equiv (ixE n).symm (t := Finset.univ.filter fun a => sgI n a = 1) (fun k => by rw [Finset.mem_filter, Finset.mem_filter]; simp [sgF])]
-  rw [Finset.card_filter, Fintype.sum_sum_type, Fintype.sum_sum_type]
-  have : (-1 : ℤˣ) ≠ 1 := by decide
-  simp [sgI, this]
-
 variable (so : SimpleTraceFormula.Soft E (2 * n + 1))
 
 variable (n) in
@@ -601,11 +587,6 @@ def matM : MatFr (matrixArchimedeanData (E := E) n) (frM n so) where
     show cF n * Rx n ℂ (b.m.map (AutomorphicRepresentationsGL.coE (i : AutomorphicRepresentationsGL.CP E))) * cF n =
       cF n * (Matrix.reindex (ixE n) (ixE n) b.m).map (AutomorphicRepresentationsGL.coE (i : AutomorphicRepresentationsGL.CP E)) * cF n
     rw [Rx, Matrix.reindexAlgEquiv_apply, Matrix.reindex_apply, Matrix.reindex_apply, Matrix.submatrix_map]
-
-theorem matM_g_eq_one (w : Pl E) : (matM n so).g w = 1 := rfl
-theorem matM_alpha_eq_reindex (b : MatrixAlgebraWithInvolution₂ n E) : (matM n so).α b = Matrix.reindex (ixE n) (ixE n) b.m := rfl
-theorem matM_e_val_eq_reindex (x : FiniteAdelicUnits₃ E (MatrixAlgebraWithInvolution₂ n E)) :
-    ((matM n so).e x).val = Matrix.reindex (ixE n) (ixE n) (TensorMatrixAlgEquiv₂ n (AutomorphicRepresentationsGL.FiniteAdeles₄ E) x.val) := rfl
 
 instance instIsModuleTopologyOverRing (A : Type) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] :
     IsModuleTopology A (Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) A) :=

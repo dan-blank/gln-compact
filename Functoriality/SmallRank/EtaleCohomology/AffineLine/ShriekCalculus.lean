@@ -208,8 +208,6 @@ theorem DerivedArrowOver.IsPush.exists_toSchemeWithComplexHom_comp_eq {φ : Deri
   obtain ⟨α, hα⟩ := (hφ.bij g fg h m k hk M).2 β; exact ⟨α, by rw [← hα, toSchemeWithComplexHom_comp]⟩
 variable {fg : X ⟶ Z} {φ : DerivedArrowOver f n K L} {ψ : DerivedArrowOver g m L M} {χ : DerivedArrowOver fg k K M} (h : toSchemeWithComplexHom φ ≫ toSchemeWithComplexHom ψ = toSchemeWithComplexHom χ)
 include h
-theorem isCartesianOfDegree_composite_of_factors (h₁ : φ.IsCartesianOfDegree) (h₂ : ψ.IsCartesianOfDegree) : χ.IsCartesianOfDegree :=
-  isCartesianOfDegree_of_toSchemeWithComplexHom_eq ((toSchemeWithComplexHom_comp φ ψ rfl rfl).trans h) (h₁.comp h₂ rfl rfl)
 theorem toSchemeWithComplexHom_push_comp (h₁ : φ.IsPush) (h₂ : ψ.IsPush) : χ.IsPush :=
   toSchemeWithComplexHom_push ((toSchemeWithComplexHom_comp φ ψ rfl rfl).trans h) (h₁.comp h₂ rfl rfl)
 theorem isCartesianOfDegree_left_of_composite (h₁ : χ.IsCartesianOfDegree) (h₂ : ψ.IsCartesianOfDegree) : φ.IsCartesianOfDegree :=

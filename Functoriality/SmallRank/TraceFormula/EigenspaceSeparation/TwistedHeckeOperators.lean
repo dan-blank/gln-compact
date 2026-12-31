@@ -68,8 +68,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ContractingHeckeOperators
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
-theorem SG_mul_SG_mul (X : Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) (SemilocalCompletion v)) : OddFormMatrix n (SemilocalCompletion v) * (OddFormMatrix n (SemilocalCompletion v) * X) = X := by
-  rw [← Matrix.mul_assoc, UnitaryLift.oddFormMatrix_mul_self, Matrix.one_mul]
 theorem m1 {g : Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) (SemilocalCompletion v)} (h : OddFormMatrix n (SemilocalCompletion v) * gᴴ * OddFormMatrix n (SemilocalCompletion v) * g = 1) :
     g * OddFormMatrix n (SemilocalCompletion v) * gᴴ = OddFormMatrix n (SemilocalCompletion v) := by
   have h' : g * (OddFormMatrix n (SemilocalCompletion v) * gᴴ * OddFormMatrix n (SemilocalCompletion v)) = 1 := mul_eq_one_comm.1 h

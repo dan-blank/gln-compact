@@ -19,9 +19,6 @@ class NumberFieldClassFrame [AdmissibleFieldClass] : Prop where
   aca : CyclicBaseChange.C.ArthurClozel₂ fun _ => True
   frameCondition : CyclicBaseChange.C.InfCharCompatibility fun _ => True
   tpw : ∀ (k : Fld) [NumberField k], AdmissibleFieldClass.A k → SolubleTowers.TPw k
-class KFr3 [AdmissibleFieldClass] : Prop where
-  tp : ∀ (k : Fld) [NumberField k], AdmissibleFieldClass.A k → ∃ (F : Fld) (_ : NumberField F) (h : F ≤ k), SolubleTowers.HasTensorProducts h
-  t4 : ∀ (k : Fld) [NumberField k], AdmissibleFieldClass.A k → ∀ π : AutomorphicRepresentationsGL.UC k, CMBaseChange.IsTemperedAlmostEverywhere₃ {TotallyRealFunctoriality.ofUnitaryCusp π} → TotallyRealAndCMFunctoriality.Tempered π
 namespace SO
 export _root_.SolubleTowers (PrimeCyclicTowerLe HasFiniteLevel₅ TPw)
 variable [AdmissibleFieldClass]

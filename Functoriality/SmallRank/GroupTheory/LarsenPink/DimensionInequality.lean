@@ -1468,7 +1468,6 @@ variable {m : ℕ} {k : ℕ → Type} [∀ n, Field (k n)] {K : Type} [Field K]
 
 def un {F : Type} (w : Fin m × Fin m → F) : Mat m F := Matrix.of fun i j => w (i, j)
 
-theorem coords_ofCoords₂ {F : Type} (w : Fin m × Fin m → F) : co (un w) = w := rfl
 theorem ofCoords_coords₂ {F : Type} (g : Mat m F) : un (co g) = g := rfl
 theorem co_inj {F : Type} : Function.Injective (co : Mat m F → _) :=
   Function.LeftInverse.injective ofCoords_coords₂

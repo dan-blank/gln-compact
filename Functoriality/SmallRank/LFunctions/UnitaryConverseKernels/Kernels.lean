@@ -140,7 +140,6 @@ theorem int_cof (x : E) : {w : Pl E | ¬ ‖toV w x‖ ≤ 1}.Finite := by
   · simp [hx]
   exact Set.Finite.subset (hasFiniteMulSupport_norm_toCompletion hx) fun w hw e => hw (le_of_eq e)
 theorem unit_cof {x : E} (hx : x ≠ 0) : {w : Pl E | ‖toV w x‖ ≠ 1}.Finite := hasFiniteMulSupport_norm_toCompletion hx
-theorem eval_localProj_diagonalEmbedding {v : V E} (w : Ov v) (x : E) : UnitaryLift.evO w (prA v (φK E x)) = toV w.1 x := rfl
 end
 
 section
@@ -395,7 +394,6 @@ variable {κ b0 : ℝ} {ψ : UnramifiedTraceCharacter E} {m : BorelRadicalQuotie
 
 section
 variable {S : Finset (Pl E)}
-theorem toGL_val {v : V E} (w : Ov v) (g : UnitaryLift.LocalOddUnitary n v) : (UnitaryLift.toGL w g).val = (rG g).val.map (UnitaryLift.evO w) := rfl
 theorem mW_pV_eq_mv {v : V E} (w : Ov v) (γ : RationalUnitaryGroup E n) : mW w (pV v (rationalPointsToAdelic₂ (eQ γ))) = mv w.1 γ := by
   rw [rationalLocalMatrix_placeOver]; rfl
 theorem fin_ev {ι M : Type} [CommMonoid M] {f : ι → M} (h : (Function.mulSupport f).Finite) :
@@ -824,7 +822,6 @@ theorem addChar_map_sum {A M ι : Type} [AddCommMonoid A] [CommMonoid M] (χ : A
   induction s using Finset.induction_on with
   | empty => simp
   | insert a s h ih => rw [Finset.sum_insert h, Finset.prod_insert h, χ.map_add_eq_mul, ih]
-theorem eval_localProj_eq_toCompletion (v : V E) (w : Ov v) (q : E) : evO w (prA v (φK E q)) = toV w.1 q := rfl
 theorem ev_arg (v : V E) (w : Ov v) (N : ℕ) (a : GL (Fin n) E) (x : Fin n → SemilocalCompletion v) :
     evO w ((N : SemilocalCompletion v) * ((SymplecticTransfer.eA n (SemilocalCompletion v) ᵥ* (GeneralLinearGroup.map ((prA v).comp (φK E)) a).val) ⬝ᵥ x)) =
       ∑ i, toV w.1 ((N : E) * (SymplecticTransfer.eA n E ᵥ* a.val) i) * evO w (x i) := by
@@ -909,8 +906,6 @@ theorem abs_det_localComponent_eq_prod {v : V E} (a : GL (Fin n) E) : UnitaryLif
   congr 1
   show UnitaryLift.evO w ((a.val.map (φK E)).map (prA v)).det = _
   rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, ← RingHom.mapMatrix_apply, ← RingHom.map_det]; rfl
-theorem map_eval_rational_eq_map_toCompletion (w : Pl E) (a : GL (Fin n) E) :
-    GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev w) (AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ a).2 = GeneralLinearGroup.map (toV w) a := rfl
 theorem ofReal_fp {ι : Type} {f : ι → ℝ} (hf : (Function.mulSupport f).Finite) :
     ((∏ᶠ i, f i : ℝ) : ℂ) = ∏ᶠ i, (f i : ℂ) := by
   have h' : (Function.mulSupport fun i => (f i : ℂ)) ⊆ hf.toFinset := fun i hi => by

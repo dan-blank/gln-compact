@@ -13,7 +13,7 @@ import Functoriality.SmallRank.GaloisRepresentations.FermatFibre.Automorphy
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.FrobeniusTwists
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.LiftingStep
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.SolubleField
-import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.AnyResidueField
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.TwistFrobeniusPolynomials
 import Functoriality.SmallRank.EllipticCurves.RealJInvariant.AutomorphicInduction
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.HilbertIrreducibility
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.ChebotarevDegreeOne
@@ -29,6 +29,4 @@ theorem mon : DworkFamilyMonodromyStatement := monOf dk2 caseI2 rankTwoDworkTrac
 theorem residualPotentialAutomorphy_finiteField : G.ResidualPotentialAutomorphy 24 G.cT := topOf DworkFamily.G.fam₂ exists_modulus_of_order mon dworkFibreDeterminant_holds (twistedDworkCurve_implication MoretBaillyTheory.moretBaillyTotallyReal_holds dworkFibreDeterminant_holds) (wtOf DworkFamily.Z.stk)
   (seedOf DworkFamily.Z.stk LocalLanglandsCorrespondence.Top.theoremC cc) (prime_switch_implication galGL (residual_automorphy_implication bcX (cuspCMOf chebotarevDegreeOne_holds) qCh BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂))
   (liftingStepReduction_holds unramifiedLiftingStep_holds (iwahoriLevelBaseChange_holds CyclicBaseChange.tb0) splitAbsorbingFieldTower_holds RankTwoModularityLifting.uni) G.lgK G.intersectionSolubleTotallyReal_holds chebotarevDegreeOne_holds
-theorem fontaineMazur_oddWeight_finiteField : G.FontaineMazurOddWeight 24 G.cT := G.fontaineMazurOddWeight_of_residual (UnitaryTraceFormula.spec_of TwistedTraceFormula.spec) G.lgK 24 G.cT (by norm_num) residualPotentialAutomorphy_finiteField
-theorem fontaine_mazur_any_residue_field : G.FontaineMazurStatements.FontaineMazurAnyResidueField := fontaineMazur_any_residue_field_of_oddWeight fontaineMazur_oddWeight_finiteField largeImageCriterion_holds RamanujanSelberg.up
 end TotallyRealModularity.D

@@ -1134,10 +1134,6 @@ theorem exists_eq_diagonal_of_commute_diagonal {a b : Rˣ} (hu : IsUnit ((a : R)
   refine ex_d2 (hu.mul_right_eq_zero.1 ?_) (hu.mul_right_eq_zero.1 ?_)
   · linear_combination -e1
   · linear_combination e2
-theorem diagonal_mul_row_zero (a b : Rˣ) (M : Matrix (Fin 2) (Fin 2) R) : ((d2 a b).val * M) 0 = (a : R) • M 0 := by
-  ext j; simp [d2_val, mul_apply, Fin.sum_univ_two]
-theorem diagonal_mul_row_one (a b : Rˣ) (M : Matrix (Fin 2) (Fin 2) R) : ((d2 a b).val * M) 1 = (b : R) • M 1 := by
-  ext j; simp [d2_val, mul_apply, Fin.sum_univ_two]
 end ring
 end QuaternionJacquetLanglands.DiagonalTorusHeights
 end
@@ -1835,7 +1831,6 @@ instance uhZ : IsTwoSidedHaarMeasure (realCenterLebesgueMeasure F) := by
   have h : (realCenterLebesgueMeasure F).IsHaarMeasure := this
   exact SimpleTraceFormula.IsTwoSidedHaarMeasure.of_comm _
 theorem of_meas : Measurable (Multiplicative.ofAdd : (RP F → ℝ) → RealCenterPart F) := continuous_ofAdd.measurable
-theorem to_meas : Measurable (Multiplicative.toAdd : RealCenterPart F → (RP F → ℝ)) := continuous_toAdd.measurable
 variable (F) in
 def eD : RealCenterTimesFiniteGL2 F ≃ₜ* RealCenterPart F × FiniteAdelicGL2 F := ContinuousMulEquiv.refl _
 set_option maxHeartbeats 800000 in

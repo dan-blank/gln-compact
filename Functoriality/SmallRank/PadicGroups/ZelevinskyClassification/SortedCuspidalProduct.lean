@@ -82,11 +82,5 @@ open AutomorphicRepresentationsGL
 theorem gu' : GenericDeterminedBySupport := gu DescendingProductExponents.cuspIrr fun _ _ _ _ _ => DescendingProductExponents.gelfand_kazhdan_generic_dual
 theorem genericEqUnlinkedSegmentProduct_of_unlinkedIrreducible (Z : UnlinkedSegmentsIrreducible) : GenericEqUnlinkedSegmentProduct := genericEqUnlinkedSegmentProduct_of_support gu' Z
 theorem quasiSquareIntegrableIffSegment_of_unlinkedIrreducible (Z : UnlinkedSegmentsIrreducible) : QuasiSquareIntegrableIffSegment := quasiSquareIntegrableIffSegment_of_generic (genericEqUnlinkedSegmentProduct_of_unlinkedIrreducible Z)
-theorem exists_embedding_segment_product_monotone (Z : QuasiSquareIntegrableIffSegment) {x : WeilDeligneTheory.Pt} {n : ℕ} {ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin n) x.v)} (n0 : 0 < n) (g : ρ.Good) :
-    ∃ (β : SymplecticTransfer.Blocks n) (π : _) (Δ : _) (e : Fin β.r → ℝ), IsSegmentQuotientFamily β π Δ ∧ Monotone e ∧ (∀ i, InD (π i) (e i)) ∧
-      Lc.Emb (AutomorphicComparison.ParabolicInducedSpace β π 0) ρ := by
-  obtain ⟨β, d, e, m, h, E⟩ := exists_embedding_essentiallySquareIntegrable_product n0 g
-  choose Δ hΔ using fun i => (Z x _ (d i) (Lc.ne_B β i) (h i).1).1 ⟨_, (h i).2⟩
-  exact ⟨β, d, Δ, e, hΔ, m, fun i => (h i).2, E⟩
 end LocalHarmonicAnalysis.LinkedSegments
 end

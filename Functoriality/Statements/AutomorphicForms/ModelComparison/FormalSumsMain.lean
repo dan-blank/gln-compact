@@ -574,21 +574,13 @@ theorem clauses0 (g : MonodromyZeroOnModel) (d : AdmissibleModelClauses) : AllR 
   ⟨(tAr k d models (cuspidalModelLifting_holds k)).2 a ε rec h, fun F _ _ hF =>
     have t := tTs g k d twJ models (cuspidalModelLifting_holds k) (formalSumModelLifting_holds k) ramL ramanujan_temperedness_hypotheses_model a ε rec h F hF
     ⟨t.1, t.2.1, t.2.2, (tAr k d models (cuspidalModelLifting_holds k)).1 a ε rec h F hF, tTr k d twJ models (cuspidalModelLifting_holds k) (formalSumModelLifting_holds k) a ε rec h F hF⟩⟩
-theorem main0 (g : MonodromyZeroOnModel) (d : AdmissibleModelClauses) (l : LocalCorrespondence.LLC) : FunctorialityFormalSums := ⟨l, fun a ε rec h =>
-  ⟨(clauses0 k g d a ε rec h).1, (clauses0 k g d a ε rec h).2, (tUp models).1 rec _ (clauses0 k g d a ε rec h).2⟩⟩
 theorem mainM (g : MonodromyZeroOnModel) (d : AdmissibleModelClauses) (l : LocalCorrespondence.LLC) (A : A2I) (M : Match) (I : AllR fun rec => Isobaric rec M) : FunctorialityForMatch M :=
   ⟨l, langlands A, fun a ε rec h =>
     have c := (tUp models).2 rec M (I a ε rec h) (clauses0 k g d a ε rec h).2
     ⟨(clauses0 k g d a ε rec h).1, I a ε rec h, c, (tUp models).1 rec _ c⟩⟩
 variable (g : MonodromyZeroOnModel) (d : AdmissibleModelClauses) (l : LocalCorrespondence.LLC) (A : A2I)
 include g d l A
-theorem main1 : FunctorialityAutomorphicConstituents := ⟨main0 k g d l, langlands A⟩
-theorem main2 (q : LanglandsQuotientFinitePlaces) : FunctorialityFiniteComponents := mainM k g d l A _ fun a ε rec h => (tIso k models (cuspidalModelLifting_holds k) (formalSumModelLifting_holds k) isoP A a ε rec h).1 q
-theorem main3 (q : LanglandsQuotientConstantRealPart) : FunctorialityFiniteAndTempered := mainM k g d l A _ fun a ε rec h => (tIso k models (cuspidalModelLifting_holds k) (formalSumModelLifting_holds k) isoP A a ε rec h).2.1 q
 theorem main_of_langlandsQuotientAllPlaces (q : LanglandsQuotientAllPlaces) : Main := mainM k g d l A _ fun a ε rec h => (tIso k models (cuspidalModelLifting_holds k) (formalSumModelLifting_holds k) isoP A a ε rec h).2.2.1 q
-omit g d l in
-theorem rigid2 (q : L2I) : RigidityForMatch fun rec _ _ _ _ => Rep.RecFin rec := fun a ε rec h =>
-  (tIso k models (cuspidalModelLifting_holds k) (formalSumModelLifting_holds k) isoP A a ε rec h).2.2.2.1 q
 omit g d l in
 theorem rigid4 (q : L2I) (q' : L4Any) : RigidityForMatch fun rec _ _ _ _ => Rep.Rec rec := fun a ε rec h =>
   (tIso k models (cuspidalModelLifting_holds k) (formalSumModelLifting_holds k) isoP A a ε rec h).2.2.2.2 q q'

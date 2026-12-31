@@ -93,12 +93,3 @@ theorem strongMultiplicityOne_of_unitary (h : UnitaryStrongMultiplicityOne₂) :
   exact Subtype.ext (map_inj (LinearMap.funLeft_injective_of_surjective _ _ _ (cjE σ).surjective)
     (congrArg Subtype.val e))
 end LocalHarmonicAnalysis.StrongMultiplicityOne₂
-open AutomorphicRepresentationsGL CharactersWithLocalConditions WeilDeligneTheory in
-theorem LocalHarmonicAnalysis.strongMultiplicityOne_of_isobaric (F : FlathTheorem) (H : LocalLanglandsGL) (J : JacquetShalikaStrongMultiplicityOne) : StrongMultiplicityOne₃ := LocalHarmonicAnalysis.StrongMultiplicityOne₂.strongMultiplicityOne_of_unitary F fun k _ n π π' hn u u' h => by
-  have R : IsRecs rec' := Classical.epsilon_spec H
-  have := J k {(⟨⟨n, π⟩, hn, u⟩, 0)} {(⟨⟨n, π'⟩, hn, u'⟩, 0)} (h.mono fun v e => by
-    have := (R.1 (ptV k v)).iso _ _ (Equiv.refl _) _ _ (LocalHarmonicAnalysis.StrongMultiplicityOne₂.lF F _ _ π v).1.1 (e.imp fun e he g y => he g y)
-    simp only [isobaricSumParameter, Multiset.singleton_bind, Cusp.par]
-    exact congrArg (fun x => SymmetricPowerDeduction.Loc.sat (SymmetricPowerDeduction.Loc.shift 0 x)) this)
-  have := congrArg (fun p : UC k × ℝ => p.1.1) (Multiset.singleton_inj.1 this)
-  exact eq_of_heq (Sigma.mk.inj this).2

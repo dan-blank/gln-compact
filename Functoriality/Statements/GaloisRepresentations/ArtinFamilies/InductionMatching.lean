@@ -27,8 +27,6 @@ import Functoriality.Statements.NumberFields.AdmissibleFields.Composites
 import Functoriality.Statements.Algebra.BasedRings.AdjointPolynomial
 import Functoriality.Statements.RepresentationTheory.FiniteGroups.ProjectiveImageOrder
 import Functoriality.Statements.GaloisRepresentations.ArtinFamilies.DihedralCriterion
-import Functoriality.Statements.LFunctions.JacquetShalika.TensorNonvanishing
-import Functoriality.Statements.AutomorphicForms.SatakeFamilies.MultisetComparison
 import Functoriality.Statements.AutomorphicForms.CuspidalRepresentations.FamilyComparison
 import Functoriality.Statements.AutomorphicForms.CuspidalRepresentations.TwistParameters
 import Functoriality.Statements.AutomorphicForms.CuspidalRepresentations.TwistExistence
@@ -653,7 +651,6 @@ theorem extraOf (t : AdmissibleTransfers) (m : Main) (b : SolubleTowers.BaseChan
       primeRank_baseChange_of_induced localIsogenyCalculus_holds adjAll t suba baseChangeInductionTransitive_holds rk1 (continuous_galois_character_reciprocity classFunctionMatching₂ finite_galois_character_reciprocity finite) F L g h f a p n K μ e θ χ h1 h2 h3⟩,
     galIrrAll, types t m, finArtin localIsogenyCalculus_holds adjAll (cyc b) admissibleOfPrimeCyclic_holds m.2.2.1 m.2.2.2.2.1 m.2.2.2.2.2.1 critAll soluble
       (desc localIsogenyCalculus_holds adjAll (cyc b) s classFunctionMatching₂ matchingFunctoriality₂ artinQ finiteGroupCharacterTheory invariant_irreducible_extends soluble_tower_closure finite soluble)⟩
-theorem satakeCuspidality_of_transfers (t : AdmissibleTransfers) (t2 : AdmissibleSecondCondition) (m : Main) : SatakeCuspidality.Thm := satakeCuspidality_of_pole_criterion localIsogenyCalculus_holds t classification m (cusp_iff_pole_eventually localIsogenyCalculus_holds rsf t2)
 end TransferCuspidality.CuspidalityAssembly
 end
 section

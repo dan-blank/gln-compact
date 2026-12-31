@@ -138,7 +138,6 @@ theorem loc_ext {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDim
     rw [b.one_of_mem_closedBall (Metric.ball_subset_closedBall hy)]; simp
 def matrixEntriesCLM : M n →L[ℝ] (Fin n → Fin n → ℂ) := LinearMap.toContinuousLinearMap
   { toFun := fun X a b => X a b, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
-theorem matrixEntriesCLM_apply (X : M n) : matrixEntriesCLM X = fun a b => X a b := rfl
 theorem exists_contDiffOn_alg_entry (h : Alg ξ) (i j) : ∃ F : M n → ℂ, ContDiffOn ℝ ∞ F {X | IsUnit X} ∧ (∀ g, ξ g i j = F g.val) ∧
     ∀ g, ξ (cartanInvolutionGL g) i j = F ((Ring.inverse g.val)ᴴ) := by
   obtain ⟨R, r1, r2⟩ := h.R
@@ -300,7 +299,6 @@ def generalLinearCoefficientSystem (h : DefiniteUnitaryGroup.IsHighestWeightRep 
 theorem generalLinearCoefficientSystem_W (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : (generalLinearCoefficientSystem h).W = TensorWithCartanTwist (xiU h) := rfl
 theorem generalLinearCoefficientSystem_I (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : (generalLinearCoefficientSystem h).I = Sw d := rfl
 theorem generalLinearCoefficientSystem_dW (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (Z) : (generalLinearCoefficientSystem h).dW Z = dWm (hwA (isHW_xiU h)) Z.1 := rfl
-theorem generalLinearCoefficientSystem_casimir (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : (((generalLinearCoefficientSystem h).cas : ℝ) : ℂ) = casimirEigenvalue a := casimirEigenvalue_real a
 theorem generalLinearCoefficientSystem_I_mul_I (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) : (generalLinearCoefficientSystem h).I * (generalLinearCoefficientSystem h).I = 1 := Sw_mul_self
 theorem generalLinearCoefficientSystem_tr (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (g) : ((generalLinearCoefficientSystem h).I * (generalLinearCoefficientSystem h).W g).trace = (ξ ((complexGLSymmetricSpace n).θ g * g)).trace := by
   rw [generalLinearCoefficientSystem_I, generalLinearCoefficientSystem_W, Wm_eq_kronecker, trace_Sw_mul_kronecker, ← trace_xiU h, trace_mul_comm, ← map_mul]
@@ -398,7 +396,6 @@ def iS : SmoothKFiniteVectors Y →ₗ[ℂ] SmoothVectorEstimates.SmoothVectors�
   toFun u := ⟨u.1.1, u.2⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-theorem iS_val (u) : (iS Y u).1 = u.1.1 := rfl
 theorem iS_inj : Function.Injective (iS Y) := fun u v e => by
   have h := congrArg Subtype.val e
   exact Subtype.ext (Subtype.ext h)
@@ -439,7 +436,6 @@ theorem gen_d {ι' : Type} [Fintype ι'] (f : E →ₗ[ℂ] E') (T : ι' → End
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← congrFun (matrixTensorOperator_map f (A i) (T i) (T' i) (h i) c) p, ← congrFun (matrixTensorOperator_map f (N i) 1 1 (fun _ => rfl) c) p]
 theorem generalLinearCartanBases_X (a) : (generalLinearCartanBases n).X a = SkewHermitianBasisMatrix a := rfl
-theorem generalLinearCartanBases_Y (a) : (generalLinearCartanBases n).Y a = HermitianBasisMatrix₂ a := rfl
 theorem generalLinearCartanBases_c (a) : (generalLinearCartanBases n).c a = cc a := rfl
 theorem Inv_def {ν κ V : Type} [Fintype ν] [LinearOrder ν] [Fintype κ] [AddCommGroup V] [Module ℂ V] (B : RealCartanDecompositionBases (Fin n) ν κ)
     (D : M n →ₗ[ℝ] Module.End ℂ V) (dW : M n →ₗ[ℝ] Matrix δ δ ℂ) (c : Finset ν × δ → V) : B.Inv D dW c ↔ ∀ a,

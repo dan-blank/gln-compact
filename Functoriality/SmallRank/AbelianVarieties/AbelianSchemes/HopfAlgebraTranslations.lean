@@ -456,10 +456,6 @@ theorem lin_ext {M : Type} [AddCommGroup M] [Module κ M] (L L' : H →ₗ[κ] M
   ext f
   exact h1 Submodule.mem_top
 
-theorem E_gl (t : GroupLike κ H →* Bˣ) (g : GroupLike κ H) : E t g.val = t g := by
-  rw [E_apply t (gl_mem g), g.2.counit_eq_one, one_smul]
-  rfl
-
 theorem E_comp {B' : Type} [CommRing B'] [Algebra κ B'] (σ : B →ₐ[κ] B') (t : GroupLike κ H →* Bˣ) :
     σ.comp (E t) = E ((Units.map (σ : B →* B')).comp t) := by
   apply AlgHom.toLinearMap_injective
@@ -606,8 +602,6 @@ theorem torus_mem [Module.Free ℤ (AdditiveGroupLike κ H)] [Module.Finite ℤ 
 def tx (x : Pt κ H) : GroupLike κ H →* κˣ :=
   MonoidHom.toHomUnits { toFun := fun g => x g.val, map_one' := map_one x.ofConv,
                          map_mul' := fun a b => map_mul x.ofConv _ _ }
-
-theorem tx_val_eq_apply (x : Pt κ H) (g : GroupLike κ H) : ((tx x g : κˣ) : κ) = x g.val := rfl
 
 theorem unip (x : Pt κ H) : ∃ u : Pt κ H, x = toConv (E (tx x)) * u ∧
     ∀ f, ∃ n : ℕ, ((TranslationLinearMap₂ u - (1 : κ) • (1 : End κ H)) ^ n) f = 0 := by

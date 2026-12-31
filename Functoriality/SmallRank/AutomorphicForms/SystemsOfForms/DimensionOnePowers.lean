@@ -124,7 +124,6 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.N
 theorem gMul (I : AutomorphicTensorProduct.In) (Ws : WsA) (Sc : SyA) (Ar : ArtinReciprocityForCharacters) (De : DeepEx) (Iu : InvariantsOfInductionProduct) : GMul := SystemCharacterLevels.gMul0 I Ws Sc Ar De Iu
-theorem gUq (I : AutomorphicTensorProduct.In) (Ws : WsA) (Sc : SyA) (Ar : ArtinReciprocityForCharacters) (Ax : AxB) (De : DeepEx) (Cu : CliffU) : GUq := SystemCharacterLevels.flat_system_unique I Ws Sc Ar Ax De Cu
 theorem gP (I : AutomorphicTensorProduct.In) (Ws : WsA) (Sc : SyA) : InductionOfFlatSystems := SystemCharacterLevels.gP0 I Ws Sc
 theorem allFlatSystemBase_of_hypotheses (Ws : WsA) (Sc : SyA) (Ar : ArtinReciprocityForCharacters) (Eg : Eig) (Mo : MonomialRepresentationOfCocycle) (At : StrongArtinTotallyComplex) (Xv : VirtualRealizationExact) : AllFlatSystemBase := SystemCharacterLevels.flat_system_base Ws Sc Ar Eg Mo At Xv
 end SolubleTowers.N

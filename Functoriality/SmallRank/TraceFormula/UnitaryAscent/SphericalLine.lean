@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.InertHeckeOperators
-import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.SphericalVectors
+import Functoriality.SmallRank.TraceFormula.UnitaryComparison.Statement
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.GelfandKazhdan

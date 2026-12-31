@@ -1499,25 +1499,6 @@ noncomputable section
 namespace EtaleDuality
 variable {Λ : Type} [Field Λ] {l k : ℕ}
 
-theorem weakLefschetzInjectivity_of_hypothesis (h : WeakLefschetzOpenVariety Λ l) : WeakLefschetzInjectivity Λ l := by
-  intro κ _ _ hl X f hf Z Y U V hU hV hVa n _ hT hH X₀ j _ hj Y₀ i _ hi b hb
-  have hc : IsClosed (Set.range i) := i.isClosedEmbedding.isClosed_range
-  obtain ⟨J, P, R, hs, hr, -, -⟩ := exists_res_tri hc (done Λ X₀)
-  have hsub : Subsingleton (EtaleHypercohomology J b) := h κ hl f hf Z Y U V hU hV hVa n hT hH j hj R.a (hi ▸ hs) b hb
-  refine (injective_iff_map_eq_zero (puL Λ i b)).2 fun x hx => ?_
-  obtain ⟨φ, hp, -, hw⟩ := IsRes.exists_push i hr (DerivedArrowOver.cst_isCartesianOfDegree (f := i) (ModuleCat.of Λ Λ))
-  have hx1 : (DerivedArrowOver.u i : DerivedArrowOver i 0 (done Λ Y₀) _).act x b = 0 := hx
-  have hx2 : (DerivedArrowOver.u i : DerivedArrowOver i 0 (done Λ Y₀) _).comp x i b = 0 := by
-    rw [← DerivedArrowOver.act_comp_u, hx1, DerivedArrowOver.zero_comp]
-  have hx3 : R.b.comp x (𝟙 X₀) b = 0 := by
-    apply (hp.bij (𝟙 X₀) i (Category.comp_id i) b b (zero_add b) (done Λ X₀)).1
-    dsimp only
-    rw [← DerivedArrowOver.comp_assoc φ R.b x (Category.comp_id i) (Category.comp_id _) (Category.comp_id i) (zero_add 0)
-      (zero_add b) (zero_add b), hw, DerivedArrowOver.comp_zero]
-    exact hx2
-  obtain ⟨y, rfl⟩ := R.ex₂ b (done Λ X₀) x hx3
-  rw [hsub.elim y 0, DerivedArrowOver.comp_zero]
-
 namespace PullbackExtensionInjective
 theorem pullback_extensionByZero {U X V W : SmallScheme₂} {j : U ⟶ X} {J : D Λ X} {e₀ : DerivedArrowOver j 0 (done Λ U) J}
     (he : e₀.IsExt0) {j' : V ⟶ W} {a : V ⟶ U} {p : W ⟶ X} (sq : IsPullback j' a p j) :
@@ -1909,7 +1890,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace EtaleDuality
 variable (Λ : Type) [Field Λ] (l : ℕ) [Coef Λ l 1]
-theorem mainU : StU Λ l := stU (Λ := Λ) (k := 1)
 theorem mainL6 : CohomologySurjectiveOntoGenericFibre Λ l := cohomologySurjectiveOntoGenericFibre_of_constructible (k := 1) (fin Λ l) fun X Y _ _ f K hK =>
   have : QuasiCompact f := by
     have : QuasiCompact (f ≫ terminal.from Y) := by rw [terminal.comp_from]; infer_instance

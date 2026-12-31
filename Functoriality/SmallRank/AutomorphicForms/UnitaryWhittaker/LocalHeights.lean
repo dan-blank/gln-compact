@@ -18,7 +18,6 @@ namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
 namespace GlobalInducedSections
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
-theorem localHeight_eq_Ht (g : LocalEvenUnitary n v) : hv g = UnitaryLift.LocalSiegelHeight g := rfl
 theorem localHeight_iwasawa_eq_abA (hI : UnitaryLift.IwasawaProperties n v) (a : LocalSiegelLevi n v) (b : Skew n (SemilocalCompletion v)) {k : LocalEvenUnitary n v} (hk : k ∈ UnitaryLift.EvenUnitaryIntegralPoints n v) :
     hv (UnitaryLift.mH a * UnitaryLift.nH b * k) = abA a := hI.2.2.2.1 a b k hk
 theorem localHeight_equivariant_pos_invariant (hI : UnitaryLift.IwasawaProperties n v) (a : LocalSiegelLevi n v) (b : Skew n (SemilocalCompletion v)) (g : LocalEvenUnitary n v) :
@@ -55,9 +54,6 @@ theorem fMat_mul (M N : Matrix ι ι (AdeleRingProduct E)) : fMat (M * N) = fMat
     fun v => by rw [Matrix.map_mul, finiteMatrix_map_finitePlace, finiteMatrix_map_finitePlace, finiteMatrix_map_finitePlace, Matrix.map_mul]
 theorem fMat_one : fMat (1 : Matrix ι ι (AdeleRingProduct E)) = 1 :=
   Pl.mat_ext (fun w => by rw [finiteMatrix_map_complex, Pl.map_one']) fun v => by rw [finiteMatrix_map_finitePlace]
-theorem fMat_star (M : Matrix ι ι (AdeleRingProduct E)) : (fMat M)ᴴ = fMat Mᴴ :=
-  Pl.mat_ext (fun w => by rw [conjTranspose_map _ (eC_map_star w), finiteMatrix_map_complex, finiteMatrix_map_complex, conjTranspose_one])
-    fun v => by rw [conjTranspose_map _ (adeleProjection_star v), finiteMatrix_map_finitePlace, finiteMatrix_map_finitePlace, conjTranspose_map _ (adeleProjection_star v)]
 def fMatMonoidHom : Matrix ι ι (AdeleRingProduct E) →* Matrix ι ι (AdeleRingProduct E) := ⟨⟨fMat, fMat_one⟩, fMat_mul⟩
 def pfH : AdelicUnitaryNN E n →* AdelicUnitaryNN E n :=
   ((Units.map (fMatMonoidHom (E := E) (ι := EvenUnitaryIndex n))).comp (UG _).subtype).codRestrict _ fun g => by
@@ -496,11 +492,6 @@ theorem yP_mul_eq_left {y x : AdelicUnitaryNN E n} (hy : y ∈ ArchimedeanPartUn
 def iA (a : LA E n) : LA E n := (a.1, 1)
 theorem iA_mul_fA_eq_self (a : LA E n) : iA a * fA a = a := Prod.ext (mul_one _) (one_mul _)
 theorem mA_fA_mem_Hfin (a : LA E n) : mA (fA a) ∈ FinitePartUnitaryNN E n := by rw [← finitePart_adelicLevi]; exact finitePart_mem _
-theorem adelicLevi_mem_archimedeanPart (a : LA E n) : mA (iA a) ∈ ArchimedeanPartUnitaryNN E n := mem_archimedeanPartUnitaryNN_iff.2 fun v => by
-  rw [show mA (iA a) = UnitaryLift.mH (jG (iA a)) from rfl, evenFinitePlaceProjection_levi]
-  convert map_one UnitaryLift.mH
-  exact Units.ext ((show (jG (iA a)).val.map (prA v) = ((1 : GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ E)).val).map (prf v) from rfl).trans
-    (Pl.map_one' _))
 theorem yP_mA_mul (a : LA E n) (z : AdelicUnitaryNN E n) : yP (mA a * z) = mA (iA a) * yP z := by
   have h1 := comm_if (yP_mem_Hinf z) (inv_mem (mA_fA_mem_Hfin a))
   have hm : mA a = mA (iA a) * mA (fA a) := by rw [← map_mul, iA_mul_fA_eq_self]
@@ -602,8 +593,6 @@ theorem GlobalSectionData.ex (z : AdelicUnitaryNN E n) : ∃ φ' ∈ ρd π du,
   B.G.change (B.φz z) (Ψ_sec B.h0 _) (B.sm _) (B.LocalSectionValues z) (B.pure z)
 def GlobalSectionData.Φ (z : AdelicUnitaryNN E n) : LA E n → ℂ := Classical.choose (B.ex z)
 theorem GlobalSectionData.Φ_mem (z : AdelicUnitaryNN E n) : B.Φ z ∈ ρd π du := (Classical.choose_spec (B.ex z)).1
-theorem GlobalSectionData.Φ_span (z : AdelicUnitaryNN E n) : B.Φ z ∈ Submodule.span ℂ (Set.range fun h => rt ((1, h) : LA E n) (B.φz z)) :=
-  (Classical.choose_spec (B.ex z)).2.1
 theorem GlobalSectionData.whittakerCoeff_globalSection (z : AdelicUnitaryNN E n) (g : LA E n) (h : GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ E)) :
     LeviWhittakerFunction₂ ψ (B.Φ z) (g.1, h) = LeviWhittakerFunction₂ ψ (B.φz z) (g.1, 1) * PP (B.LocalSectionValues z) h := (Classical.choose_spec (B.ex z)).2.2 g h
 theorem GlobalSectionData.uniq (z : AdelicUnitaryNN E n) {φ : LA E n → ℂ} (hφ : φ ∈ ρd π du)
@@ -944,7 +933,6 @@ def localToAdelicUnitary (v : V E) : LocalEvenUnitary n v →* AdelicUnitaryNN E
       by_cases h : v' = v
       · subst h; rw [Pl.jMv_self]; exact g.2
       · rw [Pl.jMv_ne h]; simp
-theorem mat_jHh (v : V E) (g : LocalEvenUnitary n v) : UnitaryLift.mat (localToAdelicUnitary v g) = Pl.localMatrixEmbedding v (UnitaryLift.mat g) := rfl
 theorem evenFinitePlaceProjection_localToAdelicUnitary (v : V E) (g : LocalEvenUnitary n v) : evenFinitePlaceProjection v (localToAdelicUnitary v g) = g := Subtype.ext (Units.ext (Pl.jMv_self v (UnitaryLift.mat g)))
 theorem evenFinitePlaceProjection_localToAdelicUnitary_of_ne {v v' : V E} (h : v' ≠ v) (g : LocalEvenUnitary n v) : evenFinitePlaceProjection v' (localToAdelicUnitary v g) = 1 :=
   Subtype.ext (Units.ext (Pl.jMv_ne h (UnitaryLift.mat g)))
@@ -1023,8 +1011,6 @@ def sc (a : LocalSiegelLevi n v) : ℂ := (abA a : ℂ) ^ ((0 : ℂ) + n / 2)
 theorem sc_mul (a b : LocalSiegelLevi n v) : sc (a * b) = sc a * sc b := by
   rw [sc, sc, sc, absDet_mul₂, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (absDet_pos₃ _).le (absDet_pos₃ _).le]
 theorem sc_one_of {a : LocalSiegelLevi n v} (h : abA a = 1) : sc a = 1 := by simp [sc, h]
-theorem sc_ne (a : LocalSiegelLevi n v) : sc a ≠ 0 := by
-  rw [sc]; exact Complex.cpow_ne_zero_iff.2 (Or.inl (Complex.ofReal_ne_zero.2 (absDet_pos₃ a).ne'))
 def FixedLocalSections (P : Submodule ℂ (FnL n v)) (J : Subgroup (LocalEvenUnitary n v)) : Submodule ℂ (LocalEvenUnitary n v → FnL n v) where
   carrier := {f | (∀ x, f x ∈ P) ∧ (∀ a b x, f (UnitaryLift.mH a * UnitaryLift.nH b * x) = sc a • rt a (f x)) ∧ ∀ j ∈ J, rt j f = f}
   zero_mem' := ⟨fun _ => zero_mem _, fun a b x => by simp [rt], fun _ _ => rfl⟩

@@ -11,10 +11,6 @@ def D (w : W n) : WithBot (Lex (W n)) := ((toLex w : Lex (W n)) : WithBot (Lex (
 theorem D_inj : Function.Injective (D (n := n)) := fun a b h => by
   simpa [D] using h
 
-theorem D_add (a b : W n) : D (a + b) = D a + D b := by
-  show ((toLex a + toLex b : Lex (W n)) : WithBot (Lex (W n))) = _
-  exact WithBot.coe_add ..
-
 end LexLeadingExponent
 open LexLeadingExponent
 
@@ -134,55 +130,6 @@ theorem lead_iff (f : IntLaurentPolynomialRing n) (M : W n) : Lead f M ↔ ld f 
     have hf : f ≠ 0 := by rintro rfl; simp [lc] at h2
     refine ⟨?_, fun w hw => h1 ▸ le_leadingExp_of_coeff_ne_zero hw⟩
     rw [lc_eq hf, h1] at h2; exact h2
-
-theorem eq_leadingCoeff_smul_monomial {u : IntLaurentPolynomialRing n} (h : ∀ w, u.coeff w ≠ 0 → w = ofLex (ld u)) :
-    u = lc u • laurentMonomial₃ (ofLex (ld u)) := by
-  by_cases hu : u = 0
-  · subst hu; simp [lc]
-  refine AddMonoidAlgebra.ext (Finsupp.ext fun w => ?_)
-  rw [AddMonoidAlgebra.coeff_smul, Finsupp.smul_apply, coeff_laurentMonomial]
-  by_cases hw : ofLex (ld u) = w
-  · subst hw; simp [lc_eq hu]
-  · simp only [hw, if_false, smul_zero]
-    by_contra hc
-    exact hw (h w hc).symm
-
-theorem isUnit_iff {u : IntLaurentPolynomialRing n} : IsUnit u ↔ ∃ w, u = laurentMonomial₃ w ∨ u = -laurentMonomial₃ w := by
-  constructor
-  · rintro ⟨⟨u, v, huv, -⟩, rfl⟩
-    simp only
-    have hu : u ≠ 0 := by rintro rfl; simp at huv
-    have hv : v ≠ 0 := by rintro rfl; simp at huv
-    have hbu : bar u ≠ 0 := fun h => hu (bar_injective (by simpa using h))
-    have hbv : bar v ≠ 0 := fun h => hv (bar_injective (by simpa using h))
-    have e1 : ld u + ld v = 0 := by rw [← leadingExp_mul hu hv, huv, ← laurentMonomial_zero₄, leadingExponent_monomial]; rfl
-    have e2 : ld (bar u) + ld (bar v) = 0 := by
-      rw [← leadingExp_mul hbu hbv, ← map_mul, huv, map_one, ← laurentMonomial_zero₄, leadingExponent_monomial]; rfl
-    have key : ∀ (p q : IntLaurentPolynomialRing n), p ≠ 0 → ∀ w, p.coeff w ≠ 0 → -toLex w ≤ ld (bar p) := by
-      intro p q _ w hw
-      exact le_leadingExp_of_coeff_ne_zero (w := -w) (by rw [coeff_bar, neg_neg]; exact hw)
-    have a1 := key u u hu _ (coeff_leadingExp_ne_zero hu)
-    have b1 := key v v hv _ (coeff_leadingExp_ne_zero hv)
-    have eb : ld v = -ld u := eq_neg_of_add_eq_zero_right e1
-    have eB : ld (bar v) = -ld (bar u) := eq_neg_of_add_eq_zero_right e2
-    simp only [toLex_ofLex] at a1 b1
-    rw [eb, eB, neg_le_neg_iff] at b1
-    have hA : ld (bar u) = -ld u := le_antisymm (by simpa using b1) a1
-    have hsupp : ∀ w, u.coeff w ≠ 0 → w = ofLex (ld u) := by
-      intro w hw
-      have c1 := le_leadingExp_of_coeff_ne_zero hw
-      have c2 := key u u hu w hw
-      rw [hA, neg_le_neg_iff] at c2
-      exact congrArg ofLex (le_antisymm c1 c2)
-    have hl : lc u * lc v = 1 := by rw [← lc_mul, huv, ← laurentMonomial_zero₄, leadingCoeff_laurent_monomial]
-    have hu' := eq_leadingCoeff_smul_monomial hsupp
-    refine ⟨ofLex (ld u), ?_⟩
-    rcases Int.eq_one_or_neg_one_of_mul_eq_one hl with h | h
-    · exact Or.inl (hu'.trans (by rw [h, one_smul]))
-    · exact Or.inr (hu'.trans (by rw [h, neg_one_smul]))
-  · rintro ⟨w, h | h⟩ <;> subst h
-    · exact isUnit_laurentMonomial w
-    · exact (isUnit_laurentMonomial w).neg
 
 end SchurFunctorLifts
 end
@@ -309,82 +256,8 @@ def sb (i j : Fin n) : IntLaurentPolynomialRing n →+* IntLaurentPolynomialRing
 @[simp] theorem subst_monomial₂ (i j : Fin n) (w : W n) : sb i j (laurentMonomial₃ w) = laurentMonomial₃ (weightSubstHom i j w) := by
   simp [sb, laurentMonomial₃]
 
-theorem weightSubstHom_unitWeight (i j m : Fin n) : weightSubstHom i j (er m) = if m = i then er j else er m := by
-  ext k
-  by_cases h : m = i
-  · subst h; simp [weightSubstHom, er]
-  · simp [weightSubstHom, er, h, Pi.single_apply, Ne.symm h]
-
-namespace LaurentMonomialDivisibility
-theorem monomial_sub_one_dvd_zsmul (v : W n) (m : ℤ) : laurentMonomial₃ v - 1 ∣ laurentMonomial₃ (m • v) - 1 := by
-  obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg m
-  · rw [natCast_zsmul, LaurentMonomialExponents.laurent_monomial_nsmul]; exact sub_one_dvd_pow_sub_one _ _
-  · have : laurentMonomial₃ (-(k : ℤ) • v) - 1 = -laurentMonomial₃ (-(k • v)) * (laurentMonomial₃ (k • v) - 1) := by
-      rw [mul_sub, mul_one, neg_mul, laurentMonomial_neg_mul, neg_smul, natCast_zsmul]; ring
-    rw [this, LaurentMonomialExponents.laurent_monomial_nsmul]
-    exact Dvd.dvd.mul_left (sub_one_dvd_pow_sub_one _ _) _
-
-theorem variable_sub_dvd_sub_subst {i j : Fin n} (f : IntLaurentPolynomialRing n) : laurentMonomial₃ (er i) - laurentMonomial₃ (er j) ∣ f - sb i j f := by
-  have base : laurentMonomial₃ (er i) - laurentMonomial₃ (er j) ∣ laurentMonomial₃ (er i - er j) - 1 := by
-    refine ⟨laurentMonomial₃ (-er j), ?_⟩
-    rw [sub_mul, ← laurentMonomial_add, ← laurentMonomial_add, sub_eq_add_neg, add_neg_cancel, laurentMonomial_zero₄]
-    ring_nf
-  induction f using IntLaurentPolynomialRing.ind with
-  | h0 => simp
-  | hadd f g hf hg =>
-    rw [map_add, add_sub_add_comm]; exact dvd_add hf hg
-  | hm w c =>
-    rw [map_zsmul, subst_monomial₂, ← smul_sub, zsmul_eq_mul]
-    refine Dvd.dvd.mul_left ?_ _
-    have e : laurentMonomial₃ w - laurentMonomial₃ (weightSubstHom i j w) = laurentMonomial₃ (weightSubstHom i j w) * (laurentMonomial₃ (w i • (er i - er j)) - 1) := by
-      rw [mul_sub, mul_one, ← laurentMonomial_add]
-      congr 2
-      ext k; simp [weightSubstHom, smul_sub]; ring
-    rw [e]
-    exact Dvd.dvd.mul_left (base.trans (monomial_sub_one_dvd_zsmul _ _)) _
-end LaurentMonomialDivisibility
-
-theorem ker_subst_eq_span_variable_sub {i j : Fin n} (hij : i ≠ j) :
-    RingHom.ker (sb i j) = Ideal.span {laurentMonomial₃ (er i) - laurentMonomial₃ (er j)} := by
-  ext f
-  rw [RingHom.mem_ker, Ideal.mem_span_singleton]
-  constructor
-  · intro h
-    simpa [h] using LaurentMonomialDivisibility.variable_sub_dvd_sub_subst (i := i) (j := j) f
-  · rintro ⟨g, rfl⟩
-    rw [map_mul, map_sub, subst_monomial₂, subst_monomial₂, weightSubstHom_unitWeight, weightSubstHom_unitWeight, if_pos rfl, if_neg (Ne.symm hij)]
-    simp
-
 theorem monomial_basisWeight_sub_ne_zero {i j : Fin n} (hij : i ≠ j) : laurentMonomial₃ (er i) - laurentMonomial₃ (er j) ≠ 0 :=
   sub_ne_zero.2 fun h => hij (basisWeight_injective (laurentMonomial_injective h))
-
-theorem prime_variable_sub {i j : Fin n} (hij : i ≠ j) : Prime (laurentMonomial₃ (er i) - laurentMonomial₃ (er j)) := by
-  rw [← Ideal.span_singleton_prime (monomial_basisWeight_sub_ne_zero hij), ← ker_subst_eq_span_variable_sub hij]
-  exact RingHom.ker_isPrime _
-
-theorem not_associated_variable_sub {i j k l : Fin n} (hij : i ≠ j) (hkl : k ≠ l)
-    (h : ¬ (i = k ∧ j = l)) (h' : ¬ (i = l ∧ j = k)) :
-    ¬ Associated (laurentMonomial₃ (er i) - laurentMonomial₃ (er j)) (laurentMonomial₃ (er k) - laurentMonomial₃ (er l)) := by
-  rintro ⟨u, hu⟩
-  have h1 : sb k l ((laurentMonomial₃ (er i) - laurentMonomial₃ (er j)) * u) = 0 := by
-    rw [hu, ← RingHom.mem_ker, ker_subst_eq_span_variable_sub hkl]; exact Ideal.mem_span_singleton_self _
-  rw [map_mul] at h1
-  have h2 : sb k l (laurentMonomial₃ (er i) - laurentMonomial₃ (er j)) = 0 := by
-    rcases mul_eq_zero.1 h1 with h3 | h3
-    · exact h3
-    · exact absurd h3 ((u.isUnit.map (sb k l)).ne_zero)
-  rw [map_sub, sub_eq_zero, subst_monomial₂, subst_monomial₂, laurentMonomial_inj, weightSubstHom_unitWeight, weightSubstHom_unitWeight] at h2
-  by_cases hi : i = k
-  · subst hi
-    rw [if_pos rfl, if_neg (Ne.symm hij)] at h2
-    exact h ⟨rfl, (basisWeight_injective h2).symm⟩
-  · rw [if_neg hi] at h2
-    by_cases hj : j = k
-    · subst hj
-      rw [if_pos rfl] at h2
-      exact h' ⟨basisWeight_injective h2, rfl⟩
-    · rw [if_neg hj] at h2
-      exact hij (basisWeight_injective h2)
 
 end SchurFunctorLifts
 end

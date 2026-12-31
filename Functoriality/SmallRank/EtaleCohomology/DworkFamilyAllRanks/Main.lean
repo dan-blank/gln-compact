@@ -1,32 +1,7 @@
 import Functoriality.SmallRank.EtaleCohomology.DworkFamilyAllRanks.Fibres
-import Functoriality.SmallRank.EtaleCohomology.DworkFamilyAllRanks.GenericFibre
+import Functoriality.SmallRank.EtaleCohomology.DworkFamilyAllRanks.CyclotomicCharacter
 import Functoriality.SmallRank.EtaleCohomology.DworkFamilyAllRanks.FermatPointLifting
 import Functoriality.SmallRank.EtaleCohomology.DworkFamilyAllRanks.SpecialisationWithLattices
-section
-
-open CharactersWithLocalConditions AutomorphyLiftingStatement
-
-namespace DworkFamily.DworkGeometryAllRanks
-
-theorem fam : DworkFamily.DworkFamilyExistsAnyRank := by
-  intro l _ j
-  refine ⟨FermatCohomologyPairing.J0 l j, fun N n u hP hl => ?_⟩
-  obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by have := hP.three; omega⟩
-  have hM : 1 ≤ M := by have := hP.three; omega
-  have hF : T.FermatEigenspaceRanks₂ l j := fermat_hypersurface_eigenspaces_allRanks l j
-  have hJ : T.JacobiCharacterOnEigenlines l j (FermatCohomologyPairing.J0 l j) := jacobi_character_on_eigenlines l j
-  have hD := DworkFibreProperties.dwork_rank_smooth_fibres hM j hP hl hF
-  obtain ⟨rhob, hmul, hcont, hrat, hspec, hspec0, polarization_condition⟩ := gen l hM n u j hP hl (DworkFibreProperties.dwork_rank_fermat_fibre hM j hP hl hF)
-  exact ⟨⟨SymmetrisedCharLattice.R l hM n u j, SymmetrisedCharLattice.V0 l hM n u j, rhob,
-    DworkFibreProperties.rep hM j hP hl hD, DworkFibreProperties.unr hM j hP hl hD, DworkFibreProperties.frob hM j hP hl hD,
-    DworkFibreProperties.cris hM j hP hl hD, DworkFibreProperties.pol hM j hP hl hD, DworkFibreProperties.dworkFibreRational_holds₂ hM j hP hl hD,
-    DworkFibreProperties.fer hM j hP hl hD hF (FermatCohomologyPairing.J0 l j) hJ, DworkFibreProperties.scale₃ hM j hP hl hD,
-    DworkFibreProperties.dworkZeroFibreMultiplicative_holds₂ hM j hP hl hD, DworkFibreProperties.v0R hM j hP hl hD, DworkFibreProperties.v0c hM j hP hl hD,
-    DworkFibreProperties.v0z hM j hP hl hD hF, hmul, hcont, hrat, hspec, hspec0, polarization_condition⟩⟩
-
-end DworkFamily.DworkGeometryAllRanks
-
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -75,25 +50,6 @@ theorem rd_sub_one_sq_eq_zero {l n : ℕ} [Fact l.Prime] (A : GL (Fin n) (Ol l))
   exact this.symm
 
 end ExplicitDworkFamily
-
-theorem dworkFamily_picardLefschetz_of_ell_adic : FamilyPicardLefschetzOfEllAdic := fun hR hQ l _ j => by
-  refine ⟨FermatCohomologyPairing.J0 l j, fun N n u hP hl => ?_⟩
-  obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by have := hP.three; omega⟩
-  have hM : 1 ≤ M := by have := hP.three; omega
-  obtain ⟨F, hF⟩ := ExplicitDworkFamily.fam_explicit l j hM hP hl
-  refine ⟨F, fun t0 p g h1 h2 h3 => ?_⟩
-  rw [hF]
-  exact (hR l n _).trans (hQ l j M hM n u hP hl (DworkFibreProperties.dwork_rank_fermat_fibre hM j hP hl (fermat_hypersurface_eigenspaces_allRanks l j)) t0 p g h1 h2 h3)
-
-theorem dworkFamily_unipotent_of_picardLefschetz : UnipotentFamilyOfPicardLefschetz := fun hR hQ l _ j => by
-  refine ⟨FermatCohomologyPairing.J0 l j, fun N n u hP hl => ?_⟩
-  obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by have := hP.three; omega⟩
-  have hM : 1 ≤ M := by have := hP.three; omega
-  obtain ⟨F, hF⟩ := ExplicitDworkFamily.fam_explicit l j hM hP hl
-  refine ⟨F, fun t0 p g h1 h2 h3 => ?_⟩
-  rw [hF]
-  obtain ⟨a, b⟩ := hQ l j M hM n u hP hl (DworkFibreProperties.dwork_rank_fermat_fibre hM j hP hl (fermat_hypersurface_eigenspaces_allRanks l j)) t0 p g h1 h2 h3
-  exact ⟨(hR l n _).trans a, ExplicitDworkFamily.rd_sub_one_sq_eq_zero _ b⟩
 
 end DworkFamily.DworkPicardLefschetz
 

@@ -91,14 +91,6 @@ def DelRel : Prop := ∀ (x : Pt) (ψ) (I : Type) [Fintype I] (m : I → ℤ) (y
   ∏ i, (tate (y i) (χ i) (ψ' i) (dy i) / tate (y i) (χ' i) (ψ' i) (dy i)) ^ m i = 1
 def TateNe : Prop := ∀ (x : Pt) (ψ) (dx : Measure x.K) (χ : x.Kˣ →* ℂˣ), GoodPsi x ψ → dx.IsAddHaarMeasure →
   Continuous χ → tate x χ ψ dx ≠ 0
-def LubinTateSeriesExistsUnique : Prop := ∀ (x : Pt) (π a : x.K), x.Unif π → Valued.v a ≤ 1 → ∃! c, IsLubinTateSeries x π a c
-def LubinTateSeriesEval : Prop := ∀ (l : ℕ) [Fact l.Prime] (x : Pt) (τ : x.K →+* Ql l) (π a : x.K) (c) (z : ℂ_[l]), Continuous τ →
-  x.Unif π → IsLubinTateSeries x π a c → ‖z‖ < 1 → (Summable fun n => ((τ (c.coeff n) : Ql l) : ℂ_[l]) * z ^ n) ∧
-    ev τ c ((τ π : Ql l) * z + z ^ x.q) = (τ π : Ql l) * ev τ c z + ev τ c z ^ x.q ∧
-    ∀ b d e, IsLubinTateSeries x π b d → IsLubinTateSeries x π (a * b) e → ev τ e z = ev τ c (ev τ d z)
-def LubinTateTorsionPoints : Prop := ∀ (l : ℕ) [Fact l.Prime] (x : Pt) (τ : x.K →+* Ql l) (π a b : x.K) (c d) (t : ℕ → Ql l) (n : ℕ),
-  Continuous τ → x.Unif π → IsTow τ π t → IsLubinTateSeries x π a c → IsLubinTateSeries x π b d → Valued.v a = 1 → Valued.v b = 1 →
-  (ev τ c (t n) = ev τ d (t n) ↔ Valued.v (a - b) ≤ WithZero.exp (-(n : ℤ)))
 def Emb {l : ℕ} [Fact l.Prime] (x : Pt) (j : Qb →+* Ql l) (e : x.K →+* Ql l) : Prop :=
   PadicHodge.Ind j x.P ∧ Continuous e ∧ ∀ a : x.k, e (algebraMap x.k x.K a) = j a
 def LubinTateAbelian : Prop := ∀ (l : ℕ) [Fact l.Prime] (x : Pt) (j) (e : x.K →+* Ql l) (π : x.Kˣ) (t : ℕ → Ql l) (n : ℕ),

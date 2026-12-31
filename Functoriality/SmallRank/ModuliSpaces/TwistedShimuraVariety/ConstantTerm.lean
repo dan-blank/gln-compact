@@ -650,13 +650,6 @@ namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (Ctx ExistsLocalSetting InfinitelyManySplitPlaces ModuliObjectBaseChange ProjectiveModelSetting ShEx ShProj ShSmooth sW)
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-namespace ProjectiveModel₂
-open _root_.UnitaryShimuraModels.GenericFibreUniqueness
-
-
-
-
-end ProjectiveModel₂
 
 theorem genericSmooth_of (hMW : InfinitelyManySplitPlaces) (hSE : ShEx) (hSP : ShProj) (hOB : ModuliObjectBaseChange) (hCx : ExistsLocalSetting) (hSS : ShSmooth)
     (hBD : PELDatumDictionary) (hGP : GenPure) : GenSmooth := by
@@ -752,9 +745,6 @@ theorem heckeLift_eq_lift_localComponent {K : Subgroup (TwistedUnitarySimilitude
     exact ⟨a h, (hI h).1, e⟩
 
 end TwistedLocalHeckeLift
-namespace D
-open _root_.UnitarySimilitudeShimura.D
-end D
 end TwistedShimuraCohomology
 
 end
@@ -871,22 +861,6 @@ def TwistedGaloisOnFixedVectors (X : Pack T E₀ l) (K : Subgroup (TwistedUnitar
 theorem twistedGaloisOnFixedVectors_of_mem (X : Pack T E₀ l) (K : Subgroup (TwistedUnitarySimilitudeGroup B C)) {g : G} (h : g ∈ Gal k) :
     TwistedGaloisOnFixedVectors X K g = galoisRestrictFixedVectorsBaseChange (Ql l) K (pack_cg X (N - 1) h) := dif_pos h
 
-theorem twistedGaloisOnFixedVectors_one (X : Pack T E₀ l) (K : Subgroup (TwistedUnitarySimilitudeGroup B C)) : TwistedGaloisOnFixedVectors X K 1 = 1 := by
-  have h1 : (1 : G) ∈ Gal k := one_mem _
-  rw [twistedGaloisOnFixedVectors_of_mem X K h1]
-  have e := (X.hom (N - 1)).2
-  have : galoisRestrictFixedVectorsBaseChange (Ql l) K (pack_cg X (N - 1) h1) = galoisRestrictFixedVectorsBaseChange (Ql l) K (CommutesWithGroup.one (R₀ := X.R (N - 1))) := galois_fixedBaseChangeEnd_congr e _ _
-  have h2 := galoisRestrictFixedVectorsBaseChange_pow (L := Ql l) (K := K) (CommutesWithGroup.one (R₀ := X.R (N - 1))) 0
-  rw [pow_zero] at h2
-  rw [this]
-  rw [h2]
-  exact galois_fixedBaseChangeEnd_congr (by simp) _ _
-
-theorem twistedGaloisOnFixedVectors_mul (X : Pack T E₀ l) (K : Subgroup (TwistedUnitarySimilitudeGroup B C)) {a c : G} (ha : a ∈ Gal k) (hc : c ∈ Gal k) :
-    TwistedGaloisOnFixedVectors X K (a * c) = TwistedGaloisOnFixedVectors X K a * TwistedGaloisOnFixedVectors X K c := by
-  rw [twistedGaloisOnFixedVectors_of_mem X K ha, twistedGaloisOnFixedVectors_of_mem X K hc, twistedGaloisOnFixedVectors_of_mem X K (mul_mem ha hc), ← galois_fixedBaseChangeEnd_mul]
-  exact galois_fixedBaseChangeEnd_congr ((X.hom (N - 1)).1 a ha c hc) _ _
-
 end TwistedShimuraCohomology.D
 
 end
@@ -974,55 +948,6 @@ open UnitarySimilitudeShimura.Hk
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} [NeZero N] {C : AdelicConjHermitianUnit k B}
   {I : Inf k B N} {T : Tower C I} {l : ℕ} [Fact l.Prime]
-
-theorem twisted_isSubquotientOfBaseChange (X : Pack T E₀ l) {K : Subgroup (TwistedUnitarySimilitudeGroup B C)}
-    {W : Submodule (Ql l) (Ql l ⊗[ℚ_[l]] subgroupFixedVectors K (X.R (N - 1)))} (b : Module.Basis (Fin N) (Ql l) W)
-    (hW : ∀ g, ∀ x ∈ W, TwistedGaloisOnFixedVectors X K g x ∈ W) {H : Subgroup G} (hH : H ≤ Gal k) {Rw : Rep N (Ql l)}
-    (hRw : ∀ g ∈ Gal k, (Rw g).val = LinearMap.toMatrix b b ((TwistedGaloisOnFixedVectors X K g).restrict (hW g)))
-    {r₀ : Rep N (Ol l)} (hIso : AutomorphyLiftingStatement.Iso (Gal k) Rw (gen r₀)) :
-    IsSubquotientOfBaseChange H (X.ρ (N - 1)) (subgroupFixedVectors K (X.R (N - 1))) (gen r₀) := by
-  obtain ⟨Y, hY⟩ := hIso
-  let j₀ := (subgroupFixedVectors K (X.R (N - 1))).subtype.baseChange (Ql l)
-  have hj : Function.Injective j₀ := by
-    have : (j₀ : _ → _) = (subgroupFixedVectors K (X.R (N - 1))).subtype.lTensor (Ql l) := LinearMap.baseChange_eq_ltensor _
-    rw [this]
-    exact Module.Flat.lTensor_preserves_injective_linearMap _ (Submodule.injective_subtype _)
-  let e := Submodule.equivMapOfInjective j₀ hj W
-  let π : W.map j₀ →ₗ[Ql l] (Fin N → Ql l) :=
-    (Matrix.toLin' Y.val) ∘ₗ b.equivFun.toLinearMap ∘ₗ e.symm.toLinearMap
-  have hkey : ∀ g ∈ Gal k, ∀ w', (X.ρ (N - 1) g).baseChange (Ql l) (j₀ w') = j₀ (TwistedGaloisOnFixedVectors X K g w') := fun g hg w' => by
-    rw [twistedGaloisOnFixedVectors_of_mem X K hg]
-    have h1 : (X.ρ (N - 1) g) ∘ₗ (subgroupFixedVectors K (X.R (N - 1))).subtype =
-        (subgroupFixedVectors K (X.R (N - 1))).subtype ∘ₗ galoisRestrictFixedVectors K (pack_cg X (N - 1) hg) := rfl
-    have h2 := congrArg (LinearMap.baseChange (Ql l)) h1
-    rw [LinearMap.baseChange_comp, LinearMap.baseChange_comp] at h2
-    exact LinearMap.congr_fun h2 w'
-  refine ⟨W.map j₀, π, Submodule.map_le_iff_le_comap.2 fun x _ => LinearMap.mem_range_self _ x, ?_, ?_⟩
-  · intro t
-    refine ⟨e (b.equivFun.symm (Y⁻¹.val *ᵥ t)), ?_⟩
-    simp only [π, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
-      LinearEquiv.apply_symm_apply, Matrix.toLin'_apply, Matrix.mulVec_mulVec]
-    rw [← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.one_mulVec]
-  · intro g hg x
-    have hgk := hH hg
-    obtain ⟨w, rfl⟩ := e.surjective x
-    have e1 : (X.ρ (N - 1) g).baseChange (Ql l) (e w : Ql l ⊗[ℚ_[l]] _) = j₀ (TwistedGaloisOnFixedVectors X K g w) :=
-      hkey g hgk w
-    have hm : (X.ρ (N - 1) g).baseChange (Ql l) (e w : Ql l ⊗[ℚ_[l]] _) ∈ W.map j₀ := by
-      rw [e1]; exact ⟨_, hW g w w.2, rfl⟩
-    refine ⟨hm, ?_⟩
-    let w₂ : W := ⟨TwistedGaloisOnFixedVectors X K g w, hW g w w.2⟩
-    have e2 : (⟨_, hm⟩ : W.map j₀) = e w₂ := Subtype.ext e1
-    rw [e2]
-    simp only [π, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
-      Matrix.toLin'_apply]
-    have e3 : b.equivFun w₂ = (Rw g).val *ᵥ b.equivFun w := by
-      rw [Module.Basis.equivFun_apply, Module.Basis.equivFun_apply, hRw g hgk]
-      exact (LinearMap.toMatrix_mulVec_repr b b ((TwistedGaloisOnFixedVectors X K g).restrict (hW g)) w).symm
-    have hconj : (gen r₀ g).val * Y.val = Y.val * (Rw g).val := by
-      have h : gen r₀ g * Y = Y * Rw g := by rw [hY g hgk, inv_mul_cancel_right]
-      exact congrArg Units.val h
-    rw [e3, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hconj]
 
 end TwistedShimuraCohomology.D
 

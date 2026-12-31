@@ -506,8 +506,6 @@ theorem WeightExpansionData.twistedExpansion_admissible (p : WeightExpansionData
     rw [show (auxiliaryDatum p.ι (fun i => (p.c i : ℂ)) p.σ).c i = (p.c i : ℂ) from rfl] at e
     rw [e, zero_div]
 
-theorem WeightExpansionData.unitaryExpansion_admissible (p : WeightExpansionData W μ R n) : p.G.Ok W R := expansion_admissible_mono p.g.ok (Finset.empty_subset _)
-
 theorem WeightExpansionData.H_part (p : WeightExpansionData W μ R n) (S lam τ) : p.H.part W S lam τ = (1 / 2) * p.G.part W S lam τ := by
   show ∑ᶠ i ∈ {i | p.H.In W S lam i}, ((p.c i : ℂ) / 2) * p.H.tm W i τ = _
   unfold WeightExpansionData.G SpectralExpansionFamily.part

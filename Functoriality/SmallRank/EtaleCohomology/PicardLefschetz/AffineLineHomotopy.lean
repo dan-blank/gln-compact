@@ -96,51 +96,6 @@ theorem localCohomology_congr (Λ : Type) [CommRing Λ] {X : SmallScheme₂} {V 
 
 end DworkFamily.DworkPicardLefschetz.LocalCohomologyReduction
 
-namespace DworkFamily.DworkPicardLefschetz
-open LocalCohomologyReduction
-
-theorem nodeLocalStep_of_excision_of_doublePoint (hE : LocalCohomologyEtaleExcision) (hQ : DoublePointLocalCohomology) : NodeLocalStep := by
-  intro Λ _ l k _ O K _ _ _ _ h2 π h0 h1 m hm Y _ U y hU hy W _ e _ w hw φ _ hφ
-  have key : ∀ i : ℤ, i + 1 = 2 * (m : ℤ) → ∃ c : EtaleHypercohomology (done Λ U.toScheme) i, ∀ a : EtaleHypercohomology (done Λ U.toScheme) i,
-      ∃ (lam : Λ) (b : EtaleHypercohomology (done Λ Y) i), a = lam • c + puL Λ U.ι i b := by
-    intro i hi
-    obtain ⟨δ, ρ, hδ, -, -⟩ := localCohomologyLongExact_holds₂ Λ l k U.toScheme Y U.ι i
-    haveI : IsQuasiCompactSeparated (Sp (affineQuadricFamilyRing O m π)) := ⟨inferInstance, inferInstance⟩
-    haveI : IsAlgClosed (IsLocalRing.ResidueField O) := Trait.cl' (O := O) (K := K)
-    haveI := of_coef Λ l k
-    have hrU : (Set.range U.ι)ᶜ = {y} := by rw [Scheme.Opens.range_ι]; exact hU
-    obtain ⟨E1⟩ := hE Λ l k U Y (e ⁻¹ᵁ U) W U.ι (e ⁻¹ᵁ U).ι e (e ∣_ U)
-      (isPullback_morphismRestrict e U) y w hrU hw hy (i + 1)
-    have hq := compl_puncturedQuadric_eq_singleton (m := m) K h0 h1
-    have hrq : (Set.range (puncturedQuadricFamily O m π).ι)ᶜ = {qpt (gq O m π h1)} := by
-      rw [Scheme.Opens.range_ι]; exact hq
-    have hφ' : φ ⁻¹' {qpt (gq O m π h1)} = {w} := by rw [← hq]; exact hφ
-    obtain ⟨E2⟩ := hE Λ l k (puncturedQuadricFamily O m π) (Sp (affineQuadricFamilyRing O m π)) (φ ⁻¹ᵁ puncturedQuadricFamily O m π) W (puncturedQuadricFamily O m π).ι (φ ⁻¹ᵁ puncturedQuadricFamily O m π).ι φ
-      (φ ∣_ puncturedQuadricFamily O m π) (isPullback_morphismRestrict φ _) _ w hrq hφ'
-      (resField_alg _ (gq_surjective O m π h1)) (i + 1)
-    have hop : e ⁻¹ᵁ U = φ ⁻¹ᵁ puncturedQuadricFamily O m π := by
-      ext x
-      have a1 := mem_pre e U w (by rw [hU]; exact hw) x
-      have a2 := mem_pre φ (puncturedQuadricFamily O m π) w hφ x
-      exact a1.trans a2.symm
-    obtain ⟨E3⟩ := localCohomology_congr Λ hop (i + 1)
-    have hcyc : ∃ c : LocalCohomology₂ Λ (puncturedQuadricFamily O m π).ι (i + 1), Submodule.span Λ {c} = ⊤ := by
-      rw [hi]; exact qloc' hQ Λ l k O K h2 π h0 h1 m hm
-    obtain ⟨c0, hc0⟩ := hcyc
-    let D := E1.trans (E3.trans E2.symm)
-    obtain ⟨c, hc⟩ := cyc_alg (D.toLinearMap ∘ₗ δ) c0 hc0
-    refine ⟨c, fun a => ?_⟩
-    obtain ⟨lam, hl⟩ := hc a
-    have hk : a - lam • c ∈ LinearMap.ker δ := by
-      rw [LinearMap.mem_ker] at hl ⊢
-      exact (LinearEquiv.map_eq_zero_iff D).1 hl
-    rw [hδ] at hk
-    obtain ⟨b, hb⟩ := hk
-    exact ⟨lam, b, by rw [hb]; abel⟩
-  exact key _ (by omega)
-
-end DworkFamily.DworkPicardLefschetz
-
 end
 end
 section
@@ -326,26 +281,6 @@ theorem mv_core {X U₁ U₂ U : SmallScheme₂} (j₁ : U₁ ⟶ X) (j₂ : U�
 
 end DworkFamily.DworkPicardLefschetz.MayerVietorisVanishing
 
-namespace DworkFamily.DworkPicardLefschetz
-
-theorem mayerVietorisExtension_holds : MayerVietorisExtension := by
-  intro Λ _ l k _ X _ V₁ V₂ hV i a ⟨b₁, h₁⟩ ⟨b₂, h₂⟩
-  refine MayerVietorisVanishing.mv_core V₁.ι V₂.ι (X.homOfLE inf_le_left) (X.homOfLE inf_le_right) _ (Scheme.homOfLE_ι _ _)
-    (Scheme.homOfLE_ι _ _) ?_ ?_ i a b₁ b₂ h₁ h₂
-  · intro x hx
-    have hx' : x ∈ (V₁ ⊔ V₂ : X.Opens) := by rw [hV]; trivial
-    rw [Scheme.Opens.range_ι] at hx ⊢
-    exact hx'.resolve_left hx
-  · intro y hy
-    rw [Scheme.Opens.range_ι] at hy
-    have hm : (V₁.ι y) ∈ (V₁ ⊓ V₂ : X.Opens) := ⟨y.2, hy⟩
-    have hr : V₁.ι y ∈ Set.range (V₁ ⊓ V₂ : X.Opens).ι := by rw [Scheme.Opens.range_ι]; exact hm
-    obtain ⟨z, hz⟩ := hr
-    refine ⟨z, V₁.ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, Scheme.homOfLE_ι]
-    exact hz
-
-end DworkFamily.DworkPicardLefschetz
 end
 end
 section

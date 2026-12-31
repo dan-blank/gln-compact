@@ -10,20 +10,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer AdelicSymplecticBasics
-section sun
-variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar (Fv F v) Circle}
-def GenIrrAdm (M : Mp n v ψ) {V : Type} [AddCommGroup V] [Module ℂ V] (π : Representation ℂ M.G V) : Prop :=
-  Irred π ∧ (∀ x, π M.zz x = -x) ∧ (∀ x, IsOpen {k : M.K' | π (M.s k) x = x}) ∧
-  ∀ J : Subgroup M.K', IsOpen (J : Set M.K') →
-    ∃ W : Submodule ℂ V, FiniteDimensional ℂ W ∧ ∀ x, (∀ j ∈ J, π (M.s j) x = x) → x ∈ W
-end sun
-def SunFourierJacobiMultiplicityOne : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (v : Pl F) (ψ : AddChar (Fv F v) Circle),
-  Continuous ψ → ψ ≠ 1 → ∀ (M : Mp n v ψ) (V : Type) [AddCommGroup V] [Module ℂ V]
-  (π : Representation ℂ (Sp n (Fv F v)) V) (V' : Type) [AddCommGroup V'] [Module ℂ V']
-  (π' : Representation ℂ M.G V'), Admis π → Irred π → GenIrrAdm M π' →
-  ∀ T T' : V' →ₗ[ℂ] SchwartzBruhatSpace n v →ₗ[ℂ] V →ₗ[ℂ] ℂ,
-    (∀ x a Φ b, T (π' x a) (M.ω x Φ) (π (M.pr x) b) = T a Φ b) →
-    (∀ x a Φ b, T' (π' x a) (M.ω x Φ) (π (M.pr x) b) = T' a Φ b) → T ≠ 0 → ∃ c : ℂ, T' = c • T
 abbrev SymplecticRealProduct (W : Type) (n : ℕ) := W → Sp n ℝ
 section jsz
 variable {W : Type} [Fintype W] {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [UniformSpace V]

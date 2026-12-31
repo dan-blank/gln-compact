@@ -502,8 +502,6 @@ theorem term_eq (hR : (normalizedHaar N {x | x.1 ∈ K}).IsMulRightInvariant) {F
   refine ⟨by rw [e, volQ_mul_mul_eq hN ho hc hR hx hk0], fun φ => ?_, ?_⟩
   · simp only [e2]; exact lintegral_mul_left_eq_self (fun k : K => φ (F (rep' N K q * k.1))) ⟨k0, hk0⟩
   · simp only [e2]; exact integral_mul_left_eq_self (fun k : K => F (rep' N K q * k.1)) ⟨k0, hk0⟩
-omit hN ho hc in
-theorem meas_rk (r : G) : Measurable fun k : K => r * k.1 := (continuous_const.mul continuous_subtype_val).measurable
 theorem nrm_eq (hR : (normalizedHaar N {x | x.1 ∈ K}).IsMulRightInvariant) (μ : Measure G) [μ.IsHaarMeasure] (hμ : μ K = 1)
     {F : G → ℂ} (hF : Measurable F) (hNF : ∀ u ∈ N, ∀ g, F (u * g) = F g) :
     ∫⁻ g, (bruhatFunction N K g : ℝ≥0∞) * ‖F g‖ₑ ∂μ = doubleCosetNormIntegral N K F := by
@@ -629,10 +627,6 @@ def subRestrictedProduct (hNv : ∀ v, IsClosed (Nv v : Set (G v))) [T2Space H] 
     obtain ⟨U', hU', hs⟩ := (mem_nhds_subtype _ _ _).1 hU
     obtain ⟨m, hm1, hm⟩ := R.basis U' hU'
     exact ⟨m, hm1, fun h hh => hs (hm h.1 hh)⟩
-theorem subRestrictedProduct_ev (hNv : ∀ v, IsClosed (Nv v : Set (G v))) [T2Space H] (v : I) (h : ComponentwiseUnipotent R Nv) :
-    ((subRestrictedProduct R Nv hNv).ev v h).1 = R.ev v h.1 := rfl
-theorem subRestrictedProduct_Kc_zero (hNv : ∀ v, IsClosed (Nv v : Set (G v))) [T2Space H] (v : I) :
-    ((subRestrictedProduct R Nv hNv).Kc v 0 : Set (Nv v)) = {x | x.1 ∈ R.Kc v 0} := rfl
 end sub
 open Classical in
 theorem fp_split {I M : Type} [CommMonoidWithZero M] [Nontrivial M] (ψ : I → M) (S : Finset I)
@@ -702,8 +696,6 @@ theorem bru_eq_one_of_mem_Kc_zero (v : I) : ∀ k ∈ R.Kc v 0, bruhatFunction (
   bru_eq_one_of_mem (hNv v) (R.CompactOpenSubgroupIsOpen v 0) (R.CompactOpenSubgroupIsCompact v 0) hk
 theorem continuous_bf : Continuous (bf R Nv) :=
   fp_cont R _ (fun v => continuous_bru (hNv v) (R.CompactOpenSubgroupIsOpen v 0) (R.CompactOpenSubgroupIsCompact v 0)) ∅ fun v _ => bru_eq_one_of_mem_Kc_zero R Nv hNv v
-theorem bf_eq_one_of_mem_offS {h : H} (hh : h ∈ boxOutside R ∅) : bf R Nv h = 1 := by
-  rw [bf, fp_eq_prod R _ (fun v _ => bru_eq_one_of_mem_Kc_zero R Nv hNv v) hh, Finset.prod_empty]
 theorem lintegral_bf_eq_one (hR : ∀ v, (normalizedHaar (Nv v) {x | x.1 ∈ R.Kc v 0}).IsMulRightInvariant) (x : H) :
     ∫⁻ u : ComponentwiseUnipotent R Nv, (bf R Nv (u.1 * x) : ℝ≥0∞) ∂normalizedHaar (ComponentwiseUnipotent R Nv) (boxOutside (subRestrictedProduct R Nv hNv) ∅) = 1 := by
   have := locallyCompactSpace_closed_subgroup (isClosed_NH R Nv hNv)
@@ -1006,7 +998,6 @@ def eN : N.subgroupOf Gi × Nf ≃ₜ* N :=
       (continuous_subtype_val.comp continuous_snd))).subtype_mk _
     continuous_invFun := (((continuous_fst.comp (e.symm.continuous.comp continuous_subtype_val)).subtype_mk _).prodMk
       ((continuous_snd.comp (e.symm.continuous.comp continuous_subtype_val)).subtype_mk _)) }
-theorem eN_val_eq (p : N.subgroupOf Gi × Nf) : (eN e he N Nf hNe hNf p).1 = e (p.1.1, p.2.1) := rfl
 omit he hNe hNf in
 theorem haar_smul_map {A B : Type} [Group A] [TopologicalSpace A] [IsTopologicalGroup A] [MeasurableSpace A]
     [BorelSpace A] [Group B] [TopologicalSpace B] [IsTopologicalGroup B] [MeasurableSpace B] [BorelSpace B]

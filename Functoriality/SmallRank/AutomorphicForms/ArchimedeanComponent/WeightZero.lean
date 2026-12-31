@@ -54,33 +54,6 @@ theorem homG_ne_bot_of_occursIn_cusp {G : Type} [Group G] [TopologicalSpace G] (
     rw [s0, zero_mul, Complex.exp_zero, one_smul] at this
     exact this.symm.trans (congrArg D.i (Subtype.ext ((h y hy).2.2 g).2.symm))
   exact (congrArg _ this).trans (f.inner_map_map _ _)
-theorem loc_comp (hI : T.LocInf) (D : Dat π) (s0 : D.s = 0) (w : CP K) :
-    ∃ (A : URep (GL (Fin n) ℂ)) (a : A.E), a ≠ 0 ∧ BoundedIntertwiners A (ur D.E) (jC w) ≠ ⊥ ∧ Ch (fun _ : GL (Fin n) ℂ => 1) ∧
-      HasComplexParameter (MonoidHom.id _) (LinearMap.range (cf A (fun _ => 1) a)) (π.parC w) := by
-  obtain ⟨A, χ, a, hA, e, hχ, a0, hs⟩ := arch' D tp ((MonoidHom.inr _ _).comp (MonoidHom.mulSingle (fun _ => GL (Fin n) ℂ) w))
-      ((Pi.evalMonoidHom _ w).comp (MonoidHom.snd _ _)) (continuous_fst.comp (continuous_complexPlaceEmbedding w))
-      ((continuous_apply w).comp continuous_snd) (by simp)
-      (fun a b h => Prod.ext (by simp) (funext fun u => by
-        by_cases e : u = w
-        · subst e; simp [show b.2 u = 1 from h]
-        · simp [e])) (fun k hk => ⟨one_mem _, fun u _ => by
-        by_cases e : u = w
-        · subst e; simpa using hk
-        · simp [e]⟩)
-      (fun k hk => hk.2 w trivial) (e := (Fintype.card (Fin n) * dK K : ℝ)⁻¹ * 2) fun g => by
-      rw [tG, ideleNorm_eq_prod, div_eq_inv_mul, Finset.prod_eq_single (s := Finset.univ) w (fun u _ e => by simp [adelicDet, e]) (by simp)]
-      simp [adelicDet, finiteIdelicNorm_one, mul_assoc]
-  obtain rfl : χ = fun _ => 1 := funext fun g => by rw [e, s0, zero_mul, Complex.exp_zero]
-  refine ⟨A, a, a0, hA, hχ, ?_⟩
-  have ir := irrGK_range_coefficient A hχ a0
-  have m : Maps (jC w) (LinearMap.range (cf A (fun _ => 1) a)) π.1 := by
-    obtain ⟨φ, h1, h0⟩ := D.ex tp
-    by_contra c
-    refine h0 (Subtype.ext ((Submodule.span_le (p := ⊥)).2 ?_ (hs h1)))
-    rintro _ ⟨T, t, -, f, hf, rfl⟩
-    by_contra z
-    exact c ⟨T, t, f, hf, z⟩
-  exact (LocalHarmonicAnalysis.Lr.parC_iff_eq_of_irrGK_maps hI ⟨ir, m⟩ _).2 rfl
 end gen
 section cm
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -117,22 +90,3 @@ theorem in_X {π : Cusp E (Fin n)} (D : Dat π) {X : URep (A.I → GL (Fin n) �
   · simp [iH]
 end cm
 end UnitaryTraceComparison.Arc
-namespace UnitaryTraceComparison
-open Arc LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL
-theorem tArchEq : TArchEq := fun H k _ _ n B _ _ _ _ A hn od Pi rc w0 => ⟨central_exponent_zero_of_RACSDC rc, by
-  rintro Pi' rc' w0' X X' ⟨μ, D, hμ, hD, o⟩ ⟨μ', D', hμ', hD', o'⟩
-  obtain ⟨d, s0, nd⟩ := dat' Pi (central_exponent_zero_of_RACSDC rc) μ D hμ hD
-  obtain ⟨d', s0', nd'⟩ := dat' Pi' (central_exponent_zero_of_RACSDC rc') μ' D' hμ' hD'
-  rw [iH_eq] at o o'
-  have h := homG_ne_bot_of_occursIn_cusp X _ d s0 nd o
-  have h' := homG_ne_bot_of_occursIn_cusp X' _ d' s0' nd' o'
-  choose Y a a0 y c p using loc_comp H.B.locInf d s0
-  refine unitaryEquiv_of_forall_factor_hom_ne_bot _ (MulEquiv.ofBijective _ (qA_bijective A)).symm.surjective Y X X' (fun w => in_X A d h w (y w))
-    fun w => in_X A d' h' w ?_
-  obtain ⟨Y', a', a0', y', -, p'⟩ := loc_comp H.B.locInf d' s0' w
-  rw [par_eq H.X hn od rc' w0', ← par_eq H.X hn od rc w0] at p'
-  refine hom_comp (hom_of_maps _ _ (c w) (a0 w) a0' (LocalHarmonicAnalysis.temperedParameterInjective n _ _ _ _ _ (a0 w) a0' (fun x hx => ?_) (p w) p')) y'
-  rw [par_eq H.X hn od rc w0] at hx
-  obtain ⟨_, -, rfl⟩ := Multiset.mem_map.1 hx
-  rfl⟩
-end UnitaryTraceComparison

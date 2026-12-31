@@ -1383,20 +1383,6 @@ theorem arS : ArS := by
   obtain ⟨r, hr⟩ := hr
   exact UnitaryTraceFormula.Fl.QuadraticNormArithmetic.even_val_norm_of_root hF hq hr t
 
-theorem quadraticValueIsUnit_holds : QuadraticValueIsUnit := by
-  intro F _ q ϖ a b A _ _ lam ψ hW hA hr x hx
-  obtain ⟨hF, hq, hfd, hred, hnd, hψ⟩ := hW
-  haveI := hF.ultra
-  haveI := hF.ch
-  haveI := hF.proper
-  letI : NontriviallyNormedField F :=
-    { (inferInstance : NormedField F) with
-      non_trivial := ⟨ϖ⁻¹, by
-        rw [norm_inv]
-        exact (one_lt_inv₀ (norm_pos_iff.2 hF.ne)).2 hF.lt⟩ }
-  letI : Field A := hA.toField
-  exact UnitaryTraceFormula.Fl.QuadraticNormArithmetic.quadratic_value_isUnit hF hq (fun r e => hr ⟨r, e⟩) hx
-
 theorem unitIsNorm_holds : UnitIsNorm := by
   intro F _ q ϖ a b A _ _ lam ψ hW hA hr u hu
   obtain ⟨hF, hq, hfd, hred, hnd, hψ⟩ := hW

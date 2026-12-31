@@ -37,12 +37,6 @@ theorem lowerColumnMatrix_add (y y' : Fin N → Ew E w) : lowerColumnMatrix (y +
 theorem upperRowMatrix_add (x x' : Fin N → Ew E w) : upperRowMatrix (x + x') = upperRowMatrix x + upperRowMatrix x' := by
   refine Matrix.ext fun i j => ?_; simp only [upperRowMatrix, of_apply, Matrix.add_apply, Pi.add_apply]; split_ifs <;> simp
 
-theorem lowerColumnMatrix_neg (y : Fin N → Ew E w) : lowerColumnMatrix (-y) = -lowerColumnMatrix y := by
-  refine Matrix.ext fun i j => ?_; simp only [lowerColumnMatrix, of_apply, Matrix.neg_apply, Pi.neg_apply]; split_ifs <;> simp
-
-theorem upperRowMatrix_neg (x : Fin N → Ew E w) : upperRowMatrix (-x) = -upperRowMatrix x := by
-  refine Matrix.ext fun i j => ?_; simp only [upperRowMatrix, of_apply, Matrix.neg_apply, Pi.neg_apply]; split_ifs <;> simp
-
 def nbar (y : Fin N → Ew E w) : GLw w N :=
   ⟨1 + lowerColumnMatrix y, 1 - lowerColumnMatrix y, by rw [add_mul, one_mul, mul_sub, mul_one, lowerColumnMatrix_mul_eq_zero]; abel,
     by rw [sub_mul, one_mul, mul_add, mul_one, lowerColumnMatrix_mul_eq_zero]; abel⟩
@@ -608,19 +602,13 @@ namespace ParahoricTrace₂
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {N : ℕ} [NeZero N]
   {V : Type} [AddCommGroup V] [Module ℂ V] {ρ : GLw w N →* Module.End ℂ V}
 
-theorem fixedVectors_eq_fx (K : Subgroup (GLw w N)) : subgroupFixedVectors K ρ = fx ρ K := by
-  ext x; rw [Hk.mem_subgroupFixedVectors₂]; rfl
-
 def eb (hs : IsSmoothRepresentation₂ w N ρ) : V →ₗ[ℂ] V := LocalHarmonicAnalysis.Jac.ej hs isCompact_Qg
 
 variable (hs : IsSmoothRepresentation₂ w N ρ)
 
-theorem eb_mem_fx (z : V) : eb hs z ∈ fx ρ LowerUnipotentParahoric := LocalHarmonicAnalysis.Jac.ej_mem_fx hs isCompact_Qg z
 theorem eb_eq_self_of_mem_fx {z : V} (h : z ∈ fx ρ LowerUnipotentParahoric) : eb hs z = z := LocalHarmonicAnalysis.Jac.ej_eq_self_of_mem_fx hs isCompact_Qg h
 theorem eb_apply_rep_of_mem_Qg {q : GLw w N} (hq : q ∈ LowerUnipotentParahoric) (z : V) : eb hs (ρ q z) = eb hs z := LocalHarmonicAnalysis.Jac.ej_apply_translate hs isCompact_Qg hq z
 theorem eb_eq_zero_of_mem_cv {z : V} (h : z ∈ cv ρ LowerUnipotentParahoric) : eb hs z = 0 := LocalHarmonicAnalysis.Jac.ej_eq_zero_of_mem_cv hs isCompact_Qg h
-theorem lowerUnipotentAverage_idem (z : V) : eb hs (eb hs z) = eb hs z := eb_eq_self_of_mem_fx hs (eb_mem_fx hs z)
-
 theorem lowerUnipotentAverage_act_average {m : GLw w N} (hm : ∀ q ∈ LowerUnipotentParahoric, m * q * m⁻¹ ∈ LowerUnipotentParahoric) (z : V) :
     eb hs (ρ m (eb hs z)) = eb hs (ρ m z) := by
   rw [← sub_eq_zero, ← map_sub, ← map_sub]
@@ -653,16 +641,6 @@ theorem sum_Q {J : Subgroup (GLw w N)} [Finite (LowerUnipotentParahoric ⧸ J.su
   have h3 := eb_eq_zero_of_mem_cv hs h2
   rw [map_sub, eb_eq_self_of_mem_fx hs h1, map_smul, sub_eq_zero] at h3
   exact h3
-
-theorem eb_fixed_by_parahoric {x : V} (hl : ∀ l ∈ KMg (w := w) (N := N), ρ l x = x) (hn : ∀ n ∈ NOg (w := w) (N := N), ρ n x = x) :
-    eb hs x ∈ subgroupFixedVectors (KPw w N) ρ := by
-  have hsub := LocalHarmonicAnalysis.Jac.ej_sub_mem_cv_of_orbit_subset hs isCompact_localParahoric (B := LowerUnipotentParahoric) inf_le_right x fun j hj => by
-    obtain ⟨q, hq, l, hl', n, hn', rfl⟩ := iwahori_factorisation₂ hj
-    exact ⟨q, hq, by rw [pi_mul, pi_mul, hn n hn', hl l hl']⟩
-  have e1 := eb_eq_zero_of_mem_cv hs hsub
-  rw [map_sub, sub_eq_zero, eb_eq_self_of_mem_fx hs (fun q hq => LocalHarmonicAnalysis.Jac.ej_mem_fx hs isCompact_localParahoric x q (Qg_le_subgroup hq))] at e1
-  rw [← e1, fixedVectors_eq_fx]
-  exact LocalHarmonicAnalysis.Jac.ej_mem_fx hs isCompact_localParahoric x
 
 end ParahoricTrace₂
 end UnitarySimilitudeShimura
@@ -699,10 +677,6 @@ theorem valuation_entry_zero_zero_of_mem_integralLevi {l : GLw w N} (hl : l ∈ 
   (mem_localParahoric_iff.1 (integralLevi_le hl)).v00
 
 theorem integralMatrix_of_mem_integralLevi {l : GLw w N} (hl : l ∈ KMg (w := w) (N := N)) : IsIntegralLocalMatrix₂ l.val := ((LocalHeckeLift.mem_kos _).1 hl.2).1
-
-theorem valuation_entry_zero_zero_ne_zero_of_slope {m : GLw w N} (hm : SlopeW w N m) (h1 : (1 : ℕ) < N) : Valued.v (m.val 0 0) ≠ 0 := fun e => by
-  have := hm.2 ⟨1, h1⟩ ⟨1, h1⟩ (fun h => by simp [Fin.ext_iff] at h) (fun h => by simp [Fin.ext_iff] at h)
-  rw [e] at this; exact not_lt_zero' this
 
 theorem slope_lmul {l m : GLw w N} (hl : l ∈ KMg (w := w) (N := N)) (hm : SlopeW w N m) :
     SlopeW w N (l * m) := by

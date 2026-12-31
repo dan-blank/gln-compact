@@ -596,8 +596,6 @@ def ExtendedFormSpace : Submodule ℂ (UnitarySimilitudeGroupType B C → ℂ) w
     rintro c _ ⟨f, hf, rfl⟩
     exact ⟨starRingEnd ℂ c • f, π.smul_mem _ hf, by rw [Yf_smul_eq_conj_smul, Complex.conj_conj]⟩
 
-theorem mem_extendedFormSpace {y} : y ∈ ExtendedFormSpace hF hN π χ ↔ ∃ f ∈ π, y = ExtendedForm hF hN χ f := Iff.rfl
-
 theorem rt_Yf_eq_smul (D : Dat hF hN π χ lam) {f} (hf : f ∈ π) (g : UnitarySimilitudeGroupType B C) :
     rt _ g (ExtendedForm hF hN χ f) = (χ (zh hF hN g) : ℂ) • ExtendedForm hF hN χ (act (tr1 _) (uh hF hN g) f) := by
   funext x
@@ -1376,8 +1374,6 @@ theorem conjIdeleMap_mem_adelicCentre (hB : Base k E₀) (a : (Ad E₀)ˣ) : Con
 
 variable (C) in
 def IdeleToCentre (hB : Base k E₀) : (Ad E₀)ˣ →* AdelicCentre₂ C := (ConjIdeleMap C hB).codRestrict (AdelicCentre₂ C) (conjIdeleMap_mem_adelicCentre hB)
-
-theorem coe_ZG (hB : Base k E₀) (a : (Ad E₀)ˣ) : (IdeleToCentre C hB a).1 = ConjIdeleMap C hB a := rfl
 
 theorem Gm_at (hB : Base k E₀) (a : (Ad E₀)ˣ) (u : Pl k) :
     ((ConjIdeleMap C hB a : (Ad k)ˣ) : Ad k) u = DefiniteUnitaryGroup.cw C (cPl_cPl u) (phi hB a (conjPlace k u)) := by

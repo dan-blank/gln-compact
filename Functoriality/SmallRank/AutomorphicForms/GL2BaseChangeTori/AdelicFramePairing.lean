@@ -103,7 +103,6 @@ def InfiniteFrameMap (b : Fin n → L) : (Fin n → ArchimedeanCompletionProduct
   toFun x := ∑ i, ArchimedeanAlgebraMap K L (x i) * (φK L (b i)).1
   map_add' x y := by simp [add_mul, Finset.sum_add_distrib]
   map_smul' r x := by simp [CyclicBaseChange.InfiniteEmbeddingTrace.archimedeanMap_smul, Finset.smul_sum]
-theorem Ri_apply_eq_sum (b : Fin n → L) (x : Fin n → ArchimedeanCompletionProduct K) : InfiniteFrameMap b x = ∑ i, ArchimedeanAlgebraMap K L (x i) * (φK L (b i)).1 := rfl
 theorem Rb_eq_Ri_Rf (b : Fin n → L) (x : AdelicRowVector K (Fin n)) : Rb b x = (InfiniteFrameMap b (RankinSelbergTheory.inf x), FiniteFrameMap b (RankinSelbergTheory.fin x)) := by
   rw [Rb_apply_eq_sum]
   refine Prod.ext ?_ ?_
@@ -141,7 +140,6 @@ def InfiniteFrameEquiv (b : Basis (Fin n) K L) : (Fin n → ArchimedeanCompletio
     rw [finrank_pi_fintype]
     simp only [finrank_mixedSpace_eq, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
     rw [← finrank_mul_finrank ℚ K L, n_eq b, mul_comm])).toContinuousLinearEquiv
-theorem infiniteFrameEquiv_apply (b : Basis (Fin n) K L) (x) : InfiniteFrameEquiv b x = InfiniteFrameMap b x := rfl
 theorem int_mult (b : Basis (Fin n) K L) : ∃ N : ℤ, N ≠ 0 ∧ ∀ (a : 𝓞 L) i, IsIntegral ℤ ((N : K) * b.repr (a : L) i) := by
   classical
   let B := RingOfIntegers.basis L
@@ -368,7 +366,6 @@ def FrameMulMatrixRingHom : AdeleRingProduct L →+* Matrix (Fin n) (Fin n) (Ade
   map_add' u u' := Matrix.ext fun i j => by
     show (AdelicFrameEquiv b).symm (φK L (b i) * (u + u')) j = _
     rw [mul_add, map_add]; rfl
-theorem Mt_apply_eq_Mr (u : AdeleRingProduct L) : FrameMulMatrixRingHom b u = FrameMulMatrix b u := rfl
 theorem adelicFrameEquiv_vecMul_frameMulMatrixRingHom (x : AdelicRowVector K (Fin n)) (u : AdeleRingProduct L) : AdelicFrameEquiv b (x ᵥ* FrameMulMatrixRingHom b u) = AdelicFrameEquiv b x * u := adelicFrameEquiv_vecMul_frameMulMatrix b x u
 theorem Mt_iA_mul (c : AdeleRingProduct K) (u : AdeleRingProduct L) : FrameMulMatrixRingHom b (iA K L c * u) = c • FrameMulMatrixRingHom b u := Matrix.ext fun i j => by
   show (AdelicFrameEquiv b).symm (φK L (b i) * (iA K L c * u)) j = c * (AdelicFrameEquiv b).symm (φK L (b i) * u) j

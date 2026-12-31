@@ -1326,7 +1326,6 @@ theorem spreadAll : Spread := spread_of (fibreConditionIsGeneric_of flatBaseChan
   (DerivedPatching.ring_points_of_chevalley ModularityOverCMFields.generic_fibre_chevalley) galois_cover_sections_invariants_finite galoisDataBaseChange_holds)
 theorem assembleAll : Assemble := assemble_of (schemeHypothesis_of_galois_free_etale galois_cover_sections_invariants_finite rFree_holds etaleDescentForRings_holds)
 theorem mainAbs_core (h : CoreC) : MainAbs := mainAbs_of h spreadAll assembleAll
-theorem weakLefschetz_holds₂ : WeakLefschetz₂ := DerivedPatching.weakLefschetz_holds
 theorem cmpAll : Cmp := quasiProjective_open_immersion_finite_holds
 end UniformisedCompactification
 end

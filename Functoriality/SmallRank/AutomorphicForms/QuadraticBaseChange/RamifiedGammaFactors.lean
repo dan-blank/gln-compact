@@ -248,17 +248,6 @@ theorem eventually_evq_one_sub_ne_zero {P : ℂ[X]} (h : P.eval 0 = 1) : ∀ᶠ 
 
 theorem mono_cont {ε : ℂ → ℂ} (h : LocalHarmonicAnalysis.Ja.Mono x.v ε) : Continuous ε := (BaseChangeAndInduction.G.mono_diff h).continuous
 
-theorem eps_of {P Pd : ℂ[X]} (hP : P.eval 0 = 1) (hPd : Pd.eval 0 = 1) {ε ε' : ℂ → ℂ} (hε : LocalHarmonicAnalysis.Ja.Mono x.v ε)
-    (hε' : LocalHarmonicAnalysis.Ja.Mono x.v ε') (c : ℂ)
-    (h : MeromorphicEq (fun s => ε s * evq x.v P s / evq x.v Pd (1 - s)) fun s => c * (ε' s * evq x.v P s / evq x.v Pd (1 - s))) :
-    ∀ s, ε s = c * ε' s := by
-  have e : MeromorphicEq ε fun s => c * ε' s := by
-    refine (h.and ((BaseChangeAndInduction.G.isMeromorphicNowhereLocallyZero_evalQPow (x := x) hP).ne.and (eventually_evq_one_sub_ne_zero (x := x) hPd))).mono fun s ⟨hs, h1, h2⟩ => ?_
-    have h3 : evq x.v P s / evq x.v Pd (1 - s) ≠ 0 := div_ne_zero h1 h2
-    have : ε s * (evq x.v P s / evq x.v Pd (1 - s)) = c * ε' s * (evq x.v P s / evq x.v Pd (1 - s)) := by
-      simp only at hs; rw [mul_div_assoc, mul_div_assoc] at hs; rw [hs, mul_assoc]
-    exact mul_right_cancel₀ h3 this
-  exact congrFun (e.eq_of_cont (mono_cont hε) (continuous_const.mul (mono_cont hε'))) 
 end BaseChangeAndInduction.QuadraticBaseChangeDatum
 end
 end

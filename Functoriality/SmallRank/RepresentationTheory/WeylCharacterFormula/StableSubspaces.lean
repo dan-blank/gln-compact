@@ -602,8 +602,6 @@ theorem pairing_sub_right₂ (a f g : Fin n → ℤ) : pr a (f - g) = pr a f - p
   simp [pr, mul_sub, Finset.sum_sub_distrib]
 theorem pr_comp_perm_le_of_antitone {L f : Fin n → ℤ} (hL : Antitone L) (hf : Antitone f) (σ : Equiv.Perm (Fin n)) : pr (L ∘ σ) f ≤ pr L f :=
   (hL.monovary hf).sum_comp_perm_mul_le_sum_mul
-theorem pairing_comp_perm (L f : Fin n → ℤ) (σ : Equiv.Perm (Fin n)) : pr (L ∘ σ) (f ∘ σ) = pr L f :=
-  Equiv.sum_comp σ fun i => L i * f i
 theorem strictAnti_rh : StrictAnti (rh n) := fun i j h => by
   have : (i : ℕ) < j := h
   simp only [rh]; omega

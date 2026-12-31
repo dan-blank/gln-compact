@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.ThreeCircles
-import Functoriality.SmallRank.PadicGroups.Segments.ExponentBound
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.SplitExponents
 open NumberField Filter Matrix
 open scoped Classical Topology

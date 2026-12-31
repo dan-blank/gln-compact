@@ -54,6 +54,5 @@ theorem simpleSupercuspidal_of_iwahoriDecomp (hI : IwahoriBruhatDecomposition) :
     obtain ⟨b, hb⟩ := SimpleSupercuspidal.NormalisedCharacterType.In.iso μ t.ty hg' (show t.ty.In ρ' l y' from e)
     exact ⟨a.trans b.symm, fun g w => b.injective (by
       rw [hb, LinearEquiv.trans_apply, LinearEquiv.trans_apply, b.apply_symm_apply, b.apply_symm_apply, ha])⟩
-theorem simpleSupercuspidal_of_calculus_iwahori : SmoothOperatorCalculus → IwahoriBruhatDecomposition → SimpleSupercuspidalProperties := fun _ => simpleSupercuspidal_of_iwahoriDecomp
 theorem simpleSupercuspidal_types : SimpleSupercuspidalProperties := simpleSupercuspidal_of_iwahoriDecomp iwahoriBruhat
 end SimpleTraceFormula

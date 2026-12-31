@@ -13,26 +13,9 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
-section abs
-variable {K V : Type} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (D : DegF K V)
-def DegF.relativeMaxDegree (A B : Submodule K V) (j : ℕ) : ℝ :=
-  sSup ((fun U => D.deg U - D.deg A) '' {U | A ≤ U ∧ U ≤ B ∧ finrank K U = finrank K A + j})
-def DegF.pI (A B : Submodule K V) (k : ℕ) : ℝ := sSup {y : ℝ | ∃ a b : ℕ, a ≤ k ∧ k ≤ b ∧
-  b ≤ finrank K B - finrank K A ∧
-  y = if a = b then D.relativeMaxDegree A B k else (((b : ℝ) - k) * D.relativeMaxDegree A B a + ((k : ℝ) - a) * D.relativeMaxDegree A B b) / ((b : ℝ) - a)}
-def PolygonConcatenation : Prop := ∀ (K V : Type) [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (D : DegF K V)
-  (W : Submodule K V), 1 ≤ finrank K W → finrank K W < finrank K V →
-  D.pI ⊤ ⊤ 0 = 0 →
-  D.pI W ⊤ 1 - D.pI W ⊤ 0 < D.pI ⊥ W (finrank K W) - D.pI ⊥ W (finrank K W - 1) →
-  (∀ j ≤ finrank K W, D.p j = D.pI ⊥ W j) ∧
-  (∀ j, finrank K W + j ≤ finrank K V → D.p (finrank K W + j) = D.deg W + D.pI W ⊤ j) ∧
-  D.gap (finrank K W) = (D.pI ⊥ W (finrank K W) - D.pI ⊥ W (finrank K W - 1)) - (D.pI W ⊤ 1 - D.pI W ⊤ 0)
-end abs
 def standardFlagSubspace (K : Type) [Field K] (N i : ℕ) : Submodule K (Fin N → K) :=
   Submodule.span K ((fun a : Fin N => (Pi.single a (1 : K) : Fin N → K)) '' {a | (a : ℕ) < i})
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}
-def LipschitzSmallNearOne : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (ε : ℝ), 0 < ε →
-  ∀ᶠ z in 𝓝 (1 : AutomorphicRepresentationsGL.GA K (Fin N)), lip z ≤ ε ∧ lip z⁻¹ ≤ ε
 def DegreeHermitianDerivative : Prop := ∀ (K : Type) [Field K] [NumberField K] (N i : ℕ) (x : AutomorphicRepresentationsGL.GA K (Fin N)) (w : AutomorphicRepresentationsGL.CP K)
   (b k : GL (Fin N) ℂ) (Y : Matrix (Fin N) (Fin N) ℂ), Yᴴ = Y → b.val.IsUpperTriangular → k ∈ AutomorphicRepresentationsGL.UnitaryMaximalCompact ℂ (Fin N) →
   x.1.2 w = b * k → HasDerivAt (fun t : ℝ => deg (x * AutomorphicRepresentationsGL.jC w (AutomorphicRepresentationsGL.matrixExpGL Y t)) (standardFlagSubspace K N i))
@@ -227,8 +210,6 @@ theorem eq_zero_of_forall_bJ_eq_zero (F : Type) [Field F] (a : Fin N → F) (h :
 theorem bJ_nondegenerate (F : Type) [Field F] : (bJ F N).Nondegenerate :=
   ⟨fun a h => eq_zero_of_forall_bJ_eq_zero F a h, fun a h => eq_zero_of_forall_bJ_eq_zero F a fun b => by rw [bJ_symm_apply]; exact h b⟩
 
-theorem bJ_isRefl (F : Type) [Field F] : (bJ F N).IsRefl := fun a b h => by rw [bJ_symm_apply]; exact h
-
 def cjS (U : Submodule E (Fin N → E)) : Submodule E (Fin N → E) where
   carrier := {v | (fun i => star (v i)) ∈ U}
   add_mem' {a b} ha hb := by
@@ -378,142 +359,6 @@ theorem deg_aT (h1 : DegreeInvariance) [NumberField K] (hk : k ≤ N) (t : Fin N
     rw [snd_one, map_one]
   simp only [hR, hC, hF, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
 end TwistedTraceFormula.C.Ch
-end
-end
-section
-open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace TwistedTraceFormula.C.IntervalPolygonConcatenation
-open TwistedTraceFormula.C TwistedTraceFormula.C.MaximalDegreePolygon
-variable {K V : Type} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (D : DegF K V)
-
-theorem exists_mid {A B : Submodule K V} (hAB : A ≤ B) (t : ℕ) (ht : finrank K A + t ≤ finrank K B) :
-    ∃ U : Submodule K V, A ≤ U ∧ U ≤ B ∧ finrank K U = finrank K A + t := by
-  induction t with
-  | zero => exact ⟨A, le_refl _, hAB, rfl⟩
-  | succ t ih =>
-    obtain ⟨U, h1, h2, h3⟩ := ih (by omega)
-    have hlt : U < B := lt_of_le_of_ne h2 (fun h => by rw [h] at h3; omega)
-    obtain ⟨x, hxB, hxU⟩ := SetLike.exists_of_lt hlt
-    refine ⟨U ⊔ Submodule.span K {x}, h1.trans le_sup_left, sup_le h2 ?_, ?_⟩
-    · rwa [Submodule.span_singleton_le_iff_mem]
-    · rw [Submodule.finrank_sup_span_singleton hxU, h3]; omega
-
-theorem le_relativeMaxDegree {A B U : Submodule K V} {j : ℕ} (h1 : A ≤ U) (h2 : U ≤ B) (h3 : finrank K U = finrank K A + j) :
-    D.deg U - D.deg A ≤ D.relativeMaxDegree A B j := by
-  refine le_csSup ⟨D.dm (finrank K A + j) - D.deg A, ?_⟩ ⟨U, ⟨h1, h2, h3⟩, rfl⟩
-  rintro _ ⟨U', ⟨-, -, h⟩, rfl⟩
-  have := deg_le_maxDegree D U'
-  rw [h] at this
-  simpa using this
-
-theorem relativeMaxDegree_le {A B : Submodule K V} {j : ℕ} {y : ℝ} (hAB : A ≤ B) (hj : finrank K A + j ≤ finrank K B)
-    (h : ∀ U : Submodule K V, A ≤ U → U ≤ B → finrank K U = finrank K A + j → D.deg U - D.deg A ≤ y) :
-    D.relativeMaxDegree A B j ≤ y := by
-  obtain ⟨U, h1, h2, h3⟩ := exists_mid hAB j hj
-  refine csSup_le ⟨_, U, ⟨h1, h2, h3⟩, rfl⟩ ?_
-  rintro _ ⟨U', ⟨a, b, c⟩, rfl⟩
-  exact h U' a b c
-
-theorem pI_eq_hull_relativeMaxDegree (A B : Submodule K V) (k : ℕ) :
-    D.pI A B k = hull (finrank K B - finrank K A) (D.relativeMaxDegree A B) k := rfl
-
-theorem relativeMaxDegree_bot_finrank (W : Submodule K V) : D.relativeMaxDegree ⊥ W (finrank K W) = D.deg W := by
-  apply le_antisymm
-  · refine relativeMaxDegree_le D bot_le (by simp) fun U _ h2 h3 => ?_
-    have : U = W := Submodule.eq_of_le_of_finrank_eq h2 (by simpa using h3)
-    rw [this, D.bot]; simp
-  · have := le_relativeMaxDegree D (A := ⊥) (B := W) (U := W) (j := finrank K W) bot_le (le_refl _) (by simp)
-    rwa [D.bot, sub_zero] at this
-
-theorem relativeMaxDegree_top_zero (W : Submodule K V) : D.relativeMaxDegree W ⊤ 0 = 0 := by
-  apply le_antisymm
-  · refine relativeMaxDegree_le D le_top (by simpa using Submodule.finrank_le W) fun U h1 _ h3 => ?_
-    have : W = U := Submodule.eq_of_le_of_finrank_eq h1 (by simpa using h3.symm)
-    rw [this]; simp
-  · have := le_relativeMaxDegree D (A := W) (B := ⊤) (U := W) (j := 0) (le_refl _) le_top (by simp)
-    simpa using this
-
-theorem dm_le_concat_polygons (W : Submodule K V) (m : ℕ) (hm : finrank K V = finrank K W + m) {k : ℕ} (hk : k ≤ finrank K V)
-    (hc : IsConcaveUpTo (finrank K W + m) (cat (finrank K W) (hull (finrank K W) (D.relativeMaxDegree ⊥ W)) (hull m (D.relativeMaxDegree W ⊤)) (D.deg W)))
-    (e : hull (finrank K W) (D.relativeMaxDegree ⊥ W) (finrank K W) = D.deg W + hull m (D.relativeMaxDegree W ⊤) 0)
-    (z : hull m (D.relativeMaxDegree W ⊤) 0 = 0) :
-    D.dm k ≤ cat (finrank K W) (hull (finrank K W) (D.relativeMaxDegree ⊥ W)) (hull m (D.relativeMaxDegree W ⊤)) (D.deg W) k := by
-  obtain ⟨U, hU, eU, -⟩ := exists_deg_eq_maxDegree D hk
-  have hd := Submodule.finrank_sup_add_finrank_inf_eq U W
-  have hi : finrank K ↥(U ⊓ W) ≤ finrank K W := Submodule.finrank_mono inf_le_right
-  have hw : finrank K W ≤ finrank K ↥(U ⊔ W) := Submodule.finrank_mono le_sup_right
-  have hn := Submodule.finrank_le (U ⊔ W)
-  obtain ⟨b, hb⟩ := Nat.exists_eq_add_of_le hw
-  have a1 := le_relativeMaxDegree D (A := ⊥) (B := W) (U := U ⊓ W) (j := finrank K ↥(U ⊓ W)) bot_le inf_le_right (by simp)
-  have a2 := le_relativeMaxDegree D (A := W) (B := ⊤) (U := U ⊔ W) (j := b) le_sup_right le_top hb
-  have a3 := self_le_hull (D.relativeMaxDegree ⊥ W) hi
-  have a4 := self_le_hull (n := m) (D.relativeMaxDegree W ⊤) (k := b) (by omega)
-  have a5 := cat_major hc e hi (show b ≤ m by omega)
-  rw [show finrank K ↥(U ⊓ W) + b = k by omega, z] at a5
-  have s := D.submod U W
-  rw [D.bot] at a1
-  rw [← eU]
-  linarith
-
-end TwistedTraceFormula.C.IntervalPolygonConcatenation
-
-namespace TwistedTraceFormula.C
-open MaximalDegreePolygon IntervalPolygonConcatenation
-
-theorem hn4 : PolygonConcatenation := by
-  intro K V _ _ _ _ D W h1 h2 _ hs
-  obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le h2.le
-  have e1 : ∀ k, D.pI ⊥ W k = hull (finrank K W) (D.relativeMaxDegree ⊥ W) k := fun k => by rw [pI_eq_hull_relativeMaxDegree]; simp
-  have e2 : ∀ k, D.pI W ⊤ k = hull m (D.relativeMaxDegree W ⊤) k := fun k => by
-    rw [pI_eq_hull_relativeMaxDegree, finrank_top, show finrank K V - finrank K W = m by omega]
-  simp only [e1, e2] at hs ⊢
-  set g := hull (finrank K W) (D.relativeMaxDegree ⊥ W) with hg
-  set h := hull m (D.relativeMaxDegree W ⊤) with hh
-  have z : h 0 = 0 := by rw [hh, hull_zero, relativeMaxDegree_top_zero]
-  have gt : g (finrank K W) = D.deg W := by rw [hg, hull_top, relativeMaxDegree_bot_finrank]
-  have e : g (finrank K W) = D.deg W + h 0 := by rw [gt, z, add_zero]
-  have cg : IsConcaveUpTo (finrank K W) g := hull_concave' _ _
-  have ch : IsConcaveUpTo m h := hull_concave' _ _
-  have cq : IsConcaveUpTo (finrank K W + m) (cat (finrank K W) g h (D.deg W)) := cc_cat cg ch e hs.le
-  have cp : IsConcaveUpTo (finrank K V) D.p := polygon_concave D
-  have up : ∀ k ≤ finrank K V, D.p k ≤ cat (finrank K W) g h (D.deg W) k := fun k hk => by
-    rw [p_eq]
-    refine hull_le_cc (hm ▸ cq) (fun i hi => ?_) hk
-    exact dm_le_concat_polygons D W m hm hi cq e z
-  have dp : ∀ i ≤ finrank K V, D.dm i ≤ D.p i := fun i hi => by
-    rw [p_eq]; exact self_le_hull _ hi
-  have lo1 : ∀ j ≤ finrank K W, g j ≤ D.p j := fun j hj => by
-    refine hull_le_cc (cp.mono h2.le) (fun i hi => ?_) hj
-    refine (relativeMaxDegree_le D bot_le (by simpa using hi) fun U _ _ h3 => ?_).trans (dp i (by omega))
-    have := deg_le_maxDegree D U
-    rw [h3] at this
-    simpa [D.bot] using this
-  have lo2 : ∀ j, j ≤ m → h j ≤ D.p (finrank K W + j) - D.deg W := fun j hj => by
-    refine hull_le_cc (g := fun j => D.p (finrank K W + j) - D.deg W) (cp.shift _ hm.ge) (fun i hi => ?_) hj
-    refine relativeMaxDegree_le D le_top (by simp; omega) fun U _ _ h3 => ?_
-    have := deg_le_maxDegree D U
-    rw [h3] at this
-    have := dp (finrank K W + i) (by omega)
-    linarith
-  have p1 : ∀ j ≤ finrank K W, D.p j = g j := fun j hj =>
-    le_antisymm (by simpa [cat_left hj] using up j (by omega)) (lo1 j hj)
-  have p2 : ∀ j, finrank K W + j ≤ finrank K V → D.p (finrank K W + j) = D.deg W + h j := fun j hj => by
-    apply le_antisymm
-    · have := up _ hj
-      rwa [cat_right e (by omega), show finrank K W + j - finrank K W = j by omega] at this
-    · linarith [lo2 j (by omega)]
-  refine ⟨p1, p2, ?_⟩
-  have a := p1 (finrank K W - 1) (by omega)
-  have b := p2 1 (by omega)
-  have c := p1 _ (le_refl _)
-  unfold DegF.gap
-  rw [a, c, b, gt, z]
-  ring
-
-end TwistedTraceFormula.C
 end
 end
 section

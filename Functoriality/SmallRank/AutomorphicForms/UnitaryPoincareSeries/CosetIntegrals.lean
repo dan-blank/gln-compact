@@ -144,10 +144,6 @@ def StCount : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n 
 def StTest : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (ι : Type) [Fintype ι] [DecidableEq ι]
   (S : Matrix ι ι (AdeleRingProduct E)), ∀ α ∈ UnitaryTestFunctions S, Continuous α ∧ HasCompactSupport α
 
-def StWφ : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (ψ : UnramifiedTraceCharacter E) (m : BorelRadicalQuotientMeasure E n), Base → Unr E →
-  1 ≤ n → PlaceDecomposition ψ n → ∀ φ : UnitaryLift.AdelicOddUnitary E n → ℂ, Continuous φ → (∃ C, ∀ g, ‖φ g‖ ≤ C) → (∀ γ ∈ ΓG E n, ∀ g, φ (γ * g) = φ g) →
-  Continuous (Wφ ψ m φ) ∧ ∀ u ∈ OddUnitaryBorelRadical n (AdeleRingProduct E), ∀ g, Wφ ψ m φ (u * g) = (ψ.χ (UnitaryLift.whittakerArgument u))⁻¹ * Wφ ψ m φ g
-
 def StPos : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (β : ArchimedeanUnitarySubgroup E n → NNReal), IsArchimedeanBruhatFunction β →
   ∀ f : UnitaryLift.AdelicOddUnitary E n → ℂ, Continuous f → (∀ u ∈ OddUnitaryBorelRadical n (AdeleRingProduct E), u ∈ ArchimedeanUnitarySubgroup E n → ∀ y ∈ ArchimedeanUnitarySubgroup E n, ‖f (u * y)‖ = ‖f y‖) →
   (∃ y ∈ ArchimedeanUnitarySubgroup E n, f y ≠ 0) → ∫⁻ y : ArchimedeanUnitarySubgroup E n, β y * ‖f y.1‖ₑ ∂haarAny _ ≠ 0

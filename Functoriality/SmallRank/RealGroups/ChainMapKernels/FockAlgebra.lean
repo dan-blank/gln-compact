@@ -112,7 +112,6 @@ theorem eS_ep_mul (s : ℝ) (i : ι) (X : RealExteriorMatrix ι) : eS s (ep i * 
   simp only [eS_apply_eq_sum, fockContractionOperator_pow_ep_mul, Finset.mul_sum, mul_smul_comm]
 theorem eS_mul_io (s : ℝ) (i : ι) (X : RealExteriorMatrix ι) : eS s (X * io i) = eS s X * io i := by
   simp only [eS_apply_eq_sum, fockContractionOperator_pow_mul_io, Finset.sum_mul, smul_mul_assoc]
-theorem par_smul' (c : ℝ) (X : RealExteriorMatrix ι) : par (c • X) = c • par X := par_smul c X
 theorem eS_par_comm (s : ℝ) (X : RealExteriorMatrix ι) : eS s (par X) = par (eS s X) := by
   simp only [eS_apply_eq_sum, fockContractionOperator_pow_par, par_sum, par_smul]
 theorem eS_mul_ep (s : ℝ) (i : ι) (X : RealExteriorMatrix ι) : eS s X * ep i = eS s (X * ep i) + s • (ep i * eS s (par X)) := by
@@ -662,20 +661,6 @@ theorem dL_bilinear_leibniz (hF : IsLocallySmoothRestriction L F) (hψ : IsLocal
   have := (HasDerivAt.clm_apply a (hψ.hL Z x)).deriv
   simp only [L.ex_zero, one_mul, Function.comp_def] at this
   exact this
-theorem integral_by_parts_dR (hF : IsLocallySmoothRestriction L F) (c : HasCompactSupport F) (hψ : IsLocallySmoothRestriction L ψ) (Z : L.g) :
-    ∫ y, l (F y) (rightLieDerivative₂ L Z ψ y) ∂μ = -∫ y, l (rightLieDerivative₂ L Z F y) (ψ y) ∂μ := by
-  have h0 := integral_dR_eq_zero μ (smooth_bilinear_apply l hF hψ) (cs_ap l c) Z
-  simp only [dR_bilinear_apply l hF hψ] at h0
-  rw [integral_add ((cont_ap l (hF.smooth_rightLieDerivative Z).cont hψ.cont).integrable_of_hasCompactSupport (cs_ap l (cs_R c Z)))
-    ((cont_ap l hF.cont (hψ.smooth_rightLieDerivative Z).cont).integrable_of_hasCompactSupport (cs_ap l c))] at h0
-  exact eq_neg_of_add_eq_zero_right h0
-theorem integral_by_parts_dL (hF : IsLocallySmoothRestriction L F) (c : HasCompactSupport F) (hψ : IsLocallySmoothRestriction L ψ) (Z : L.g) :
-    ∫ y, l (F y) (dL L Z ψ y) ∂μ = -∫ y, l (dL L Z F y) (ψ y) ∂μ := by
-  have h0 := integral_dL_eq_zero μ (smooth_bilinear_apply l hF hψ) (cs_ap l c) Z
-  simp only [dL_bilinear_leibniz l hF hψ] at h0
-  rw [integral_add ((cont_ap l (hF.dL Z).cont hψ.cont).integrable_of_hasCompactSupport (cs_ap l (cs_L c Z)))
-    ((cont_ap l hF.cont (hψ.dL Z).cont).integrable_of_hasCompactSupport (cs_ap l c))] at h0
-  exact eq_neg_of_add_eq_zero_right h0
 end act
 variable {E F' : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F'] [NormedSpace ℝ F']
 theorem dR_linearMap_comp (f : E →ₗ[ℝ] F') {φ : G → E} (h : IsLocallySmoothRestriction L φ) (Z x) : rightLieDerivative₂ L Z (fun y => f (φ y)) x = f (rightLieDerivative₂ L Z φ x) :=
@@ -1177,7 +1162,6 @@ theorem omf_pt (x : G) : auxiliaryForm S l se f (S.pt x) = l (S.InverseExteriorF
   generalize x⁻¹ * se (S.pt x) = k at hk this
   rw [this, ef k hk, S.Ni_mul_right_of_mem_K hk, lmul, mul_assoc, Lam_LT (S.adjointP_orthogonal k hk), mul_one]
 include smf
-theorem smooth_apply_Ni : IsLocallySmoothRestriction S.toLG fun x => l (S.InverseExteriorFrameMatrix x) (f x) := smooth_bilinear_apply l S.smooth_Ni smf
 theorem contDiffOn_omf : ContDiffOn ℝ ∞ (auxiliaryForm S l se f) S.U := fun w hw => by
   have := S.descent (smooth_bilinear_apply l S.smooth_Ni smf) (omf_pt l hs ef) (se w)
   rw [hs w hw] at this

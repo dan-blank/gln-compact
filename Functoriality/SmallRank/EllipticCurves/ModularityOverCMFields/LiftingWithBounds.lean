@@ -92,16 +92,6 @@ def Setup : Prop := ∀ (C : ℕ) (K : Fld) [NumberField K] [IsCMField K] (W : W
   ∃ (l l' : ℕ) (_ : Fact l.Prime) (_ : Fact l'.Prime) (F : Fld) (U : Set (Ideal Zb)) (R : Rep 2 (Ol l))
     (S : Rep 2 (Ol l')), K ≤ F ∧ IsEllipticCurveGaloisRep W R ∧ LiftingChainData C F U R S ∧ ∀ P ∈ Z, (l : Zb) ∉ P ∧ (l' : Zb) ∉ P ∧
       ∀ g ∈ Gal (kp K), loc K (g • P) ≤ Gal F ∧ Spl F (g • P) ∧ g • P ∉ U
-def TwistedModularCurvePointCM : Prop := ∀ (l l' : ℕ) [Fact l.Prime] [Fact l'.Prime] (F : Fld) (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[l]) e'
-  (ρ' : Rep 2 ℤ_[l']) (r : Rep 2 (ZMod l')) (S : Finset (Ideal Zb)) (A : Ideal Zb → WeierstrassCurve Qb), IsCMNumberField₃ F → IsEllipticCurveOver F W →
-  5 < l → 5 < l' → l ≠ l' → Tate F W e ρ → Full F ρ → Tate F W e' ρ' → Full F ρ' → IsOpenKernelHom (Gal F) r →
-  (∀ g ∈ Gal F, (r g).val.det = um l' (ez l' g)) →
-  (∀ P ∈ S, P.IsMaximal ∧ Spl F P ∧ (∀ s ∈ Gal (kp F), ∃ P' ∈ S, Same F P' (s • P)) ∧ (A P = W ∨ A P = E₁) ∧
-    (∃ a, GoodAt F (A P) P a) ∧ (A P = W ∨ loc F P ≤ Gal (tf F W l) ⊓ Gal (tf F (A P) l)) ∧
-    TorIso F (loc F P) (A P) r ∧ Cen (loc F P) r) →
-  ∃ (F₁ : Fld) (A' : WeierstrassCurve Qb), kp F ≤ F₁ ∧ TR F₁ ∧ IsEllipticCurveOver (F ⊔ F₁) A' ∧
-    (∀ P ∈ S, ∀ g ∈ Gal F, loc F (g • P) ≤ Gal F₁ ∧ ∃ a, GoodAt (F ⊔ F₁) A' (g • P) a) ∧
-    TorIso (F ⊔ F₁) (Gal (F ⊔ F₁)) A' (md ρ) ∧ TorIso (F ⊔ F₁) (Gal (F ⊔ F₁)) A' r
 def GenericTorsionForLargePrimes : Prop := ∀ p₀ : ℕ, p₀.Prime → ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (A : WeierstrassCurve Qb) e
   (ρ : Rep 2 ℤ_[l]), C < l → IsEllipticCurveOver F A → Tate F A e ρ → SplC p₀ F →
   (∀ P : Ideal Zb, P.IsMaximal → (p₀ : Zb) ∈ P → ∃ a, GoodAt F A P a) → Gen F (AutomorphyLiftingStatement.red (du ρ))
@@ -202,7 +192,6 @@ def AuxiliaryChoicesCM : Prop := ∀ (C : ℕ → ℕ) (K : Fld) (W : Weierstras
     (ρ : Rep 2 ℤ_[l]) (ρ' : Rep 2 ℤ_[l']) (θ : G → ℤ_[l']ˣ) (S : Set (Ideal Zb)), p₀.Prime ∧ C p₀ < l ∧ C p₀ < l' ∧
     K ≤ F₁ ⊔ E₀ ∧ Tate K W e ρ ∧ Prec F₁ E₀ M W A ρ ρ' θ S p₀ ∧
     ∀ P ∈ Z, (l : Zb) ∉ P ∧ (l' : Zb) ∉ P ∧ ∀ g ∈ Gal (kp K), loc K (g • P) ≤ Gal F₁ ∧ g • P ∈ S
-def AuxiliaryChoicesImplication : Prop := TwistedModularCurvePointCM → CMTypeCharacterPowerValues → TwistToPrescribedSplitValues → FrobeniusRootsAndCMFields → V2c → AuxiliaryChoicesCM
 def SetupOf : Prop := AuxiliaryChoicesCM → FinalFieldExtension → Setup
 def HasBorelStableTorsionLine (k : Fld) (W : WeierstrassCurve Qb) (l : ℕ) [Fact l.Prime] : Prop := ∃ e, ∃ (ρ : Rep 2 ℤ_[l]), Tate k W e ρ ∧
   ∃ X : GL (Fin 2) (ZMod l), ∀ g ∈ Gal k, (X * md ρ g * X⁻¹).val 1 0 = 0
@@ -260,7 +249,6 @@ def MuTw : Prop := ∀ (k : Fld) [NumberField k] (W : WeierstrassCurve Qb) (Φ :
       ∀ b : (v.adicCompletion k)ˣ, Valued.v (b : v.adicCompletion k) = 1 → μ₀ (WeilDeligneTheory.R.atF v b) = 1) →
   (∀ b : ℕ, ∃ (l : ℕ) (_ : Fact l.Prime) (j : Qb →+* Ql l) (χ : G → (ZMod l)ˣ), b < l ∧ SplC l k ∧
     HasModLCharacterType k W Φ N₀ l j χ) → ∃ μ, IsAlgebraicIdeleCharacter k W Φ μ
-def MuExOf : Prop := CommonTypeInfinitelyManyPrimes → MuUnit → MuChar → MuTw → MuEx
 def MuChar' : Prop := ∀ (k : Fld) [NumberField k] (Φ : Finset (k →+* Qb)) (M : ℕ) (B₀ : Finset ℕ), 0 < M →
   (∀ u : (𝓞 k)ˣ, (∏ τ ∈ Φ, τ (u : k)) ^ M = 1) → ∃ B₁ : Finset ℕ, B₀ ⊆ B₁ ∧ ∃ μ : WeilDeligneTheory.IdeleGroup₄ k →* Qbˣ,
     (∃ U : Subgroup (WeilDeligneTheory.IdeleGroup₄ k), IsOpen (U : Set (WeilDeligneTheory.IdeleGroup₄ k)) ∧ ∀ u ∈ U, μ u = 1) ∧
@@ -539,11 +527,6 @@ theorem quadraticInducedRep₂_hom {R : Type} [CommRing R] {t : G → Rˣ} (hQ :
     simp only [quadraticInducedRep₂, if_neg a, if_neg b, if_pos ab, ad_ad]
     rw [show s * (g * h) * s⁻¹ = (s * g) * (h * s⁻¹) by group, ht _ p2 _ p3,
       show g * h = (g * s⁻¹) * (s * h) by group, ht _ p1 _ p4]
-
-theorem cyclotomicCharacter_one : ez l (1 : G) = 1 := by
-  have := padicCyclotomic_map_mul (l := l) 1 1
-  rw [mul_one] at this
-  exact left_eq_mul.1 this
 
 theorem off_key {θ : G → ℤ_[l]ˣ} (hQ : IsQuadraticExtensionFld F M) (hs : s ∈ Gal F) (hn : s ∉ Gal M) (hθ : IsCMTypeCharacter F M θ)
     (hsq : θ (s * s) = -ez l s) (hg : g ∈ Gal F) (a : g ∉ Gal M) : θ (g * s⁻¹) * θ (s * g) = -ez l g := by

@@ -37,11 +37,6 @@ theorem mp_inj {a b : GL (Fin 2) (ZMod l)} (h : mp l a = mp l b) : a = b := Unit
   ext i j
   exact (io l).injective (congrArg (fun s : GL (Fin 2) (kl l) => s.val i j) h))
 
-theorem mp_invTranspose (a : GL (Fin 2) (ZMod l)) : mp l (it a) = it (mp l a) := Units.ext (by
-  ext i j
-  show io l ((a⁻¹).val j i) = ((mp l a)⁻¹).val j i
-  rw [← map_inv]; rfl)
-
 theorem lift_ex (s : GL (Fin 2) (kl l)) (h : entriesInPrimeField l s) : ∃ t, mp l t = s := by
   have e : ∀ i j, ∃ y : ZMod l, io l y = s.val i j := fun i j =>
     (bot_le : (⊥ : Subfield (kl l)) ≤ (io l).fieldRange) (h i j)

@@ -36,42 +36,6 @@ variable {I J : Type} [Fintype I] [Fintype J] {s : I → Type} [∀ i, AddCommGr
   {A B W : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B] [AddCommGroup W] [Module ℂ W]
 def cR (l : Module.Dual ℂ B) : A ⊗[ℂ] B →ₗ[ℂ] A := (TensorProduct.rid ℂ A).toLinearMap ∘ₗ l.lTensor A
 theorem contractRight_tmul₂ (l : Module.Dual ℂ B) (a : A) (b) : cR l (a ⊗ₜ b) = l b • a := by simp [cR]
-theorem exists_contractRight_ne_zero {t : A ⊗[ℂ] B} (h : t ≠ 0) : ∃ l : Module.Dual ℂ B, cR l t ≠ 0 := by
-  by_contra! H
-  let b := Module.Basis.ofVectorSpace ℂ B
-  refine h ((TensorProduct.equivFinsuppOfBasisRight b).injective (Finsupp.ext fun i => ?_))
-  rw [map_zero, Finsupp.zero_apply, ← H (b.coord i)]
-  exact TensorProduct.equivFinsuppOfBasisRight_apply b t i
-theorem contr (σ : J → I) (hσ : Injective σ) {t : (⨂[ℂ] i, s i) ⊗[ℂ] W} (ht : t ≠ 0) :
-    ∃ κ : (⨂[ℂ] i, s i) ⊗[ℂ] W →ₗ[ℂ] (⨂[ℂ] j, s (σ j)) ⊗[ℂ] W, κ t ≠ 0 ∧
-      ∀ (f : ∀ i, Module.End ℂ (s i)) (g : Module.End ℂ W), (∀ i ∉ Set.range σ, ∀ y, f i y = y) → ∀ t,
-        κ (TensorProduct.map (map f) g t) = TensorProduct.map (map fun j => f (σ j)) g (κ t) := by
-  let e : J ⊕ {i // i ∉ Set.range σ} ≃ I := Equiv.ofBijective (Sum.elim σ Subtype.val)
-    ⟨hσ.sumElim Subtype.val_injective fun a b c => b.2 ⟨a, c⟩, fun i => by
-      by_cases h : i ∈ Set.range σ
-      · obtain ⟨a, rfl⟩ := h; exact ⟨.inl a, rfl⟩
-      · exact ⟨.inr ⟨i, h⟩, rfl⟩⟩
-  let Θ : (⨂[ℂ] i, s i) ≃ₗ[ℂ] (⨂[ℂ] j, s (σ j)) ⊗[ℂ] (⨂[ℂ] c : {i // i ∉ Set.range σ}, s c.1) :=
-    (reindex ℂ s e.symm).trans (tmulEquivDep ℂ fun k => s (e k)).symm
-  have hΘ : ∀ y, Θ (tprod ℂ y) = tprod ℂ (fun j => y (σ j)) ⊗ₜ
-      tprod ℂ fun c : {i // i ∉ Set.range σ} => y c.1 := fun y => by
-    show (tmulEquivDep ℂ fun k => s (e k)).symm (reindex ℂ s e.symm (tprod ℂ y)) = _
-    rw [reindex_tprod]; exact tmulEquivDep_symm_apply ℂ (fun k => s (e k)) fun k => y (e k)
-  let Ξ := (Θ.rTensor W).trans (TensorProduct.rightComm ℂ _ _ _)
-  obtain ⟨l, hl⟩ := exists_contractRight_ne_zero (t := Ξ t) (by simpa using ht)
-  refine ⟨cR l ∘ₗ Ξ.toLinearMap, hl, fun f g h t => ?_⟩
-  have k : ∀ y w, (cR l ∘ₗ Ξ.toLinearMap) (tprod ℂ y ⊗ₜ w) =
-      l (tprod ℂ fun c : {i // i ∉ Set.range σ} => y c.1) • (tprod ℂ (fun j => y (σ j)) ⊗ₜ w) := fun y w => by
-    simp [Ξ, hΘ, contractRight_tmul₂]
-  induction t using TensorProduct.induction_on with
-  | zero => simp
-  | add a b ha hb => simp only [map_add, ha, hb]
-  | tmul y w =>
-    induction y using PiTensorProduct.induction_on with
-    | add a b ha hb => simp only [TensorProduct.add_tmul, map_add, ha, hb]
-    | smul_tprod c y =>
-      simp only [← TensorProduct.smul_tmul', map_smul, TensorProduct.map_tmul, map_tprod, k]
-      congr 4; funext c; exact h _ c.2 _
 def pd (μ : ∀ i, Module.Dual ℂ (s i)) : Module.Dual ℂ (⨂[ℂ] i, s i) :=
   lift ((MultilinearMap.mkPiAlgebra ℂ I ℂ).compLinearMap μ)
 theorem pd_tprod_eq_prod (μ : ∀ i, Module.Dual ℂ (s i)) (y) : pd μ (tprod ℂ y) = ∏ i, μ i (y i) := by simp [pd]

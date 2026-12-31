@@ -55,11 +55,6 @@ theorem deg_act (σ : Gal(K/F)) (w : Pl K) :
   have := smulComm (F := F) (K := K)
   exact Ideal.inertiaDeg_smul (𝓞 F) w.asIdeal σ
 
-theorem ram_act (σ : Gal(K/F)) (w : Pl K) :
-    (act σ w).asIdeal.ramificationIdx (𝓞 F) = w.asIdeal.ramificationIdx (𝓞 F) := by
-  have := smulComm (F := F) (K := K)
-  exact Ideal.ramificationIdx_smul (𝓞 F) w.asIdeal σ
-
 theorem conj_iff (σ : Gal(K/F)) (b b' : Fam K) : IsGaloisConjugate σ b b' ↔ ∀ᶠ w in cofinite, b (act σ w) = b' w := by
   unfold IsGaloisConjugate
   constructor

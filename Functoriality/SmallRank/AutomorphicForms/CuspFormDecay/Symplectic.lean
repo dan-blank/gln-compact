@@ -141,29 +141,6 @@ theorem bdd_of (m : SymplecticMeasureData F S0 n) (h : SymplecticCuspidalDecay m
     (hΓ : ∀ γ ∈ ΓG S0 n, ∀ g, φ (γ * g) = φ g) (h0 : Cuspidal (ΓG S0 n) (𝒩G S0 n) φ) (hL : LocMod m φ)
     (hα : IsJointlySmoothTestFunction α) : ∃ C, ∀ g, ‖∫ x, α x * φ (g * x) ∂m.μ‖ ≤ C :=
   let ⟨B, hB⟩ := h φ α hc hΓ h0 hL hα 0; ⟨B, fun g => by simpa using hB g⟩
-theorem locMod_of (m : SymplecticMeasureData F S0 n) (hn : 1 ≤ n) {φ : GA F S0 n → ℂ} (h : Moderate φ) : LocMod m φ := fun Ω hΩ => by
-  have : NeZero n := ⟨by omega⟩
-  have := m.haar
-  obtain ⟨C, r, h⟩ := h
-  obtain ⟨B, hB⟩ := htA_bdd hΩ
-  set P := (2 * n : ℝ) ^ Fintype.card (InfinitePlace F)
-  refine ⟨|C| * (1 + P * |B|) ^ |r| * (m.μ Ω).toReal, |r|, fun g => ?_⟩
-  have g0 := htA_pos g
-  refine (setLIntegral_mono' hΩ.measurableSet (g := fun _ => ENNReal.ofReal (|C| * (1 + P * |B|) ^ |r| *
-    (1 + htA g) ^ |r|)) fun x hx => ?_).trans (le_of_eq ?_)
-  · have x0 := htA_pos (g * x)
-    rw [← ofReal_norm]
-    refine ((ENNReal.ofReal_le_ofReal (h _)).trans (ofReal_mono (by linarith))).trans (ENNReal.ofReal_le_ofReal ?_)
-    rw [mul_assoc, ← Real.mul_rpow (by positivity) (by positivity)]
-    refine mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by positivity) ?_ (abs_nonneg _)) (abs_nonneg _)
-    have := (htA_mul g x).trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-      ((hB x hx).trans (le_abs_self _)) g0.le) (by positivity))
-    have : 0 ≤ P * |B| := by positivity
-    nlinarith
-  · rw [setLIntegral_const, mul_right_comm _ (m.μ Ω).toReal, ENNReal.ofReal_mul' ENNReal.toReal_nonneg,
-      ENNReal.ofReal_toReal hΩ.measure_lt_top.ne]
-theorem inCuspBdd (m : SymplecticMeasureData F S0 n) (hn : 1 ≤ n) (hs : SymplecticReductionTheory (F := F) S0 n) : InCuspBdd m :=
-  fun φ α hc hΓ h0 hM hα => bdd_of m (symplectic_cuspForm_decay m hn hs) hc hΓ h0 (locMod_of m hn hM) (testA' hα)
 theorem smoother_of {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H]
     [BorelSpace H] {Γ : Subgroup H} {𝒩 : Set (Subgroup H)} {μ : Measure H} [μ.IsHaarMeasure] {D : Set H}
     (h : ∀ U ∈ 𝓝 (1 : H), ∃ a : H → ℝ, Continuous a ∧ HasCompactSupport a ∧ (∀ x, 0 ≤ a x) ∧ a 1 ≠ 0 ∧

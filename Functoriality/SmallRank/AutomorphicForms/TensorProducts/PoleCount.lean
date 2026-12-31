@@ -70,7 +70,6 @@ theorem clebschGordanLengths_assoc (a b c : ℕ) : (clebschGordanLengths a b).bi
     exact this
   · have c3 : ¬ (b + c + a + l) % 2 = 0 := by omega
     simp [e, c3]
-theorem clebschGordanLengths_comm (a b : ℕ) : clebschGordanLengths a b = clebschGordanLengths b a := by simp [clebschGordanLengths, add_comm, min_comm]
 theorem sum_ite_eq_sum_clebschGordanLengths (a b J : ℕ) (h : a + b < J) (f : ℕ → ℕ) :
     ∑ j ∈ Finset.range J, (if ∃ i ≤ min a b, j + 2 * i = a + b then f j else 0) = ((clebschGordanLengths a b).map f).sum := by
   rw [sum_map_clebschGordanLengths, ← Finset.sum_filter]

@@ -230,8 +230,6 @@ theorem mem_Prm_W {G : Set T} {u γ : T} {x : M} :
   have e : x ∈ PrimaryPart (Ideal.span G ⊔ Ideal.span {u - γ}) M ↔ Ideal.span G ⊔ Ideal.span {u - γ} ≤ NilpotentOnIdeal T x :=
     PrimaryPartComplex.mem_Prm.trans ⟨fun h f hf => mem_nilpotentOnIdeal_iff.2 (h f hf), fun h f hf => mem_nilpotentOnIdeal_iff.1 (h hf)⟩
   rw [e, sup_le_iff, Ideal.span_singleton_le_iff_mem]; rfl
-theorem Wp_smul {G : Set T} {u γ : T} {x : M} (c : T) (h : InGeneralisedEigenpart G u γ x) : InGeneralisedEigenpart G u γ (c • x) :=
-  ⟨fun _ hf => mem_Jr_smul c (h.1 hf), mem_Jr_smul c h.2⟩
 theorem Wp_sub {G : Set T} {u γ : T} {x y : M} (h : InGeneralisedEigenpart G u γ x) (h' : InGeneralisedEigenpart G u γ y) : InGeneralisedEigenpart G u γ (x - y) :=
   ⟨fun _ hf => mem_Jr_sub (h.1 hf) (h'.1 hf), mem_Jr_sub h.2 h'.2⟩
 end jr

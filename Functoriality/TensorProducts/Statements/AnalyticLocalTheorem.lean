@@ -34,6 +34,5 @@ def AnalyticLocalTheorem : Prop := AllL fun 𝕜 _ C L => ∀ (S : BlockSystem L
 def DualSideImplication : Prop := EntireOrderProperties → TowerClosure₂ → TowerFunctionalEquation → DualTowerPoleOrders
 def PeelImplication : Prop := EntireOrderProperties → EntireFamilyProperties → ContinuationParameterContinuity → TowerClosure₂ → TowerFunctionalEquation → FamilyClosure → Peel
 def LocalTheoremImplication : Prop := EntireOrderProperties → TowerClosure₂ → PairFamilyClosureProperties → Peel → DualTowerPoleOrders → LocalTheoremPadded
-def AnalyticLocalImplication : Prop := EntireOrderProperties → EntireFamilyProperties → ContinuationParameterContinuity → TowerClosure₂ → TowerFunctionalEquation → FamilyClosure → PairFamilyClosureProperties → TowersNotOrthogonalToDual → LocalTheoremPadded → AnalyticLocalTheorem
 def GlobalPoleOrderImplication : Prop := EntireOrderProperties → PaddingTheorem → GlobalIntegralTranslates → LinkT → RealBlockData → ComplexBlockData → AnalyticLocalTheorem → TowerPoleOrdersAllFields
 end FontaineMazurTheory.Z

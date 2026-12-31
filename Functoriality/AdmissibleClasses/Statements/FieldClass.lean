@@ -1,8 +1,6 @@
 import Functoriality.AdmissibleClasses.Statements.AlternatingA5
 open NumberField IntermediateField Matrix
 namespace AutomorphicRepresentation
-def IsCyclicA5Admissible (K : Type) [Field K] : Prop := ∃ (F : Subfield K) (M : Type) (_ : Field M) (_ : NumberField M) (_ : Algebra K M),
-  IsTotallyReal F ∧ IsGalois F M ∧ IsCyclicA5Tower F M
 namespace Par
 variable (Ad : ∀ (K : Type) [Field K], Prop)
 def AdmKernel (F : Type) [Field F] [NumberField F] (N : ℕ) (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin N) ℂ) : Prop :=
@@ -25,10 +23,5 @@ def Parent : Prop := Functoriality Ad ∧ ((MaassForm.Selberg ∧ MaassForm.Rama
 def TensorProductsOverClass : Prop := LocalCorrespondence.LLC ∧ ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec →
   ∀ (F : Type) [Field F] [NumberField F], Ad F → TensorAll F rec
 def Joint : Prop := Parent Ad ∧ TensorProductsOverClass Ad ∧ RecUnique ∧ LanglandsConv
-def TensorRigidityOverClass : Prop := ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec →
-  ∀ (F : Type) [Field F] [NumberField F], Ad F → TensorRigid F rec
-def FunctorialityAndRigidityOverClass : Prop := Joint Ad ∧ TensorRigidityOverClass Ad
 end Par
-theorem joint2_eq : Par.FunctorialityAndRigidityOverClass (fun K _ => SolubleTowers.Admissible K) = FunctorialityWithTensorRigidity := rfl
-def FunctorialityOverCyclicA5Fields : Prop := Par.FunctorialityAndRigidityOverClass fun K _ => IsCyclicA5Admissible K
 end AutomorphicRepresentation

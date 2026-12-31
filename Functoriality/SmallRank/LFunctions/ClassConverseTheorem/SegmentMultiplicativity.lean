@@ -40,9 +40,6 @@ theorem centre_convert {p : Cl x × ℕ} (h : LocalHarmonicAnalysis.LinkedSegmen
 
 theorem cuspidal_cv2_fst {p : Cl x × ℕ} (h : LocalHarmonicAnalysis.LinkedSegments.Cu p.1) : LocalHarmonicAnalysis.ClassTwistDual.Cu (cv2 p).1 := LocalHarmonicAnalysis.ClassTwistDual.Cu.tw _ h
 
-theorem localLPolyMultiset_singleton (T : Multiset (Cl x)) (c : Cl x) : LpM ψ {c} T = (T.map fun b => InverseLocalLPolynomial ψ c b).prod := by
-  simp [AutomorphicTensorProduct.LpM]
-
 theorem Lp_eq_prod_of_unlinkedSegmentProduct (G : GoodPsi x ψ) {a b : Cl x} (h : 0 < dm a) (hb : 0 < dm b) (wb : IsGenericClass ψ b)
     {M : Multiset (Cl x × ℕ)} (hs : IsUnlinkedSegmentProduct a M) : InverseLocalLPolynomial ψ a b = (M.map fun p => InverseLocalLPolynomial ψ (qs p) b).prod := by
   obtain ⟨M', hs'⟩ := AutomorphicTensorProduct.exists_isUnlinkedSegmentProduct G hb wb
@@ -308,43 +305,6 @@ theorem mult_E (G : GoodPsi x ψ) {N : ℕ} {τ : Rp (GLv (Fin N) x.v)} (hN : 0 
     (continuous_multiset_prod _ fun a ha => (BaseChangeAndInduction.G.mono_diff ((gdA a ha).mono G)).continuous)
     (continuous_finsetProd _ fun i _ => (BaseChangeAndInduction.G.mono_diff ((gd0 i).mono G)).continuous.comp (continuous_add_const _))
   exact congrFun this s
-end BaseChangeAndInduction.Cv
-end
-end
-section
-open NumberField Filter Matrix
-noncomputable section
-namespace BaseChangeAndInduction.Cv
-open AutomorphicRepresentationsGL WeilDeligneTheory
-open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo IsSubquotientRep)
-open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp dm IsGenericClass ClassEmbedsInProduct ClassSubquotientOfProduct IsQuotientOfProduct₂ Dat)
-open LocalHarmonicAnalysis.ClassTwistDual (Sg Q IsUnlinkedSegmentList Un twistClass mirrorClass)
-open AutomorphicTensorProduct (qs IsUnlinkedSegmentProduct InverseLocalLPolynomial LpM)
-
-theorem _root_.BaseChangeAndInduction.segU (Gl : BaseChangeAndInduction.Glob) (E : BaseChangeAndInduction.LocalExponentBounds) : BaseChangeAndInduction.UnitaryCuspSegmentsUnlinked := by
-  intro k _ n π v ψ hn hu G hg hw
-  have H := LocalHarmonicAnalysis.ClassTwistDual.hy G
-  obtain ⟨M, hs, sm⟩ := AutomorphicTensorProduct.unitaryCuspSmallCentres_of_global Gl E k (AutomorphicTensorProduct.cf π hn) v hu
-  have cen_lt : ∀ p ∈ M, LocalHarmonicAnalysis.LinkedSegments.Cu p.1 ∧ |cen (cv2 p)| < 1 / 2 := fun p hp => by
-    obtain ⟨c, t, et, lt⟩ := sm p hp
-    rw [centre_convert c, ex_of_cc (LocalHarmonicAnalysis.LinkedSegments.Cu.pos c) et]
-    exact ⟨c, lt⟩
-  refine ⟨M.toList.map cv2, ⟨?_, ?_⟩, ?_, ?_⟩
-  · simp only [List.mem_map, Multiset.mem_toList]; rintro _ ⟨p, hp, rfl⟩; exact cuspidal_cv2_fst (cen_lt p hp).1
-  · refine List.pairwise_of_forall_mem_list fun a ha b hb => ?_
-    simp only [List.mem_map, Multiset.mem_toList] at ha hb
-    obtain ⟨p, hp, rfl⟩ := ha
-    obtain ⟨q, hq, rfl⟩ := hb
-    refine unlinked_of_abs_centre_sub_lt_one (cuspidal_cv2_fst (cen_lt p hp).1) (cuspidal_cv2_fst (cen_lt q hq).1) ?_
-    have h1 := (cen_lt p hp).2
-    have h2 := (cen_lt q hq).2
-    rw [abs_lt] at *; constructor <;> linarith
-  · have e := (AutomorphicTensorProduct.IsUnlinkedSegmentProduct.el (l := M.toList) (by rw [Multiset.coe_toList]; exact hs)).1
-    rw [List.map_map]
-    have : M.toList.map (Q ψ ∘ cv2) = M.toList.map qs :=
-      List.map_congr_left fun p hp => segmentClass_convert H (hs.cu p (Multiset.mem_toList.1 hp))
-    rw [this]; exact e
-  · simp only [List.mem_map, Multiset.mem_toList]; rintro _ ⟨p, hp, rfl⟩; exact (cen_lt p hp).2
 end BaseChangeAndInduction.Cv
 end
 end

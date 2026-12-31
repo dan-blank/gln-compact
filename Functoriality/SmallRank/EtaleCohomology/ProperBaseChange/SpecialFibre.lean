@@ -775,30 +775,6 @@ theorem piece_acyc {N : ℕ} [Tor Λ N] {L : Type} [Field L] {η : Sp L ⟶ Y} (
     ((a ⁻¹ᵁ O).topIso.commRingCatIsoToRingEquiv.symm.toRingHom.comp (a.app O).hom)
     ((a ⁻¹ᵁ O).topIso.commRingCatIsoToRingEquiv.symm.surjective.comp (a.app_surjective O hO))
 
-section
-variable {A L : Type} [CommRing A] [IsLocalRing A] [Field L] [Algebra A L]
-  {Y₀ : SmallScheme₂} (a : Y₀ ⟶ Y) [IsClosedImmersion a] {O O' : Y.Opens} (hO : IsAffineOpen O)
-  (hO' : IsAffineOpen O') (hle : O' ≤ O) {C C' : Subalgebra A L} (ψ : Γ(Y, O) ≃+* C) (ψ' : Γ(Y, O') ≃+* C')
-  (hψ : ∀ r, (ψ' (Y.presheaf.map (homOfLE hle).op r) : L) = ψ r)
-  (V₀ V₀' : Y₀.Opens) (hV : V₀ = a ⁻¹ᵁ O) (hV' : V₀' = a ⁻¹ᵁ O') (hVle : V₀' ≤ V₀)
-include hψ
-
-theorem mem_gpt_homOfLE_iff (w : V₀'.toScheme) (b : L) (hs : b ∈ C) (ht : b ∈ C') :
-    ⟨b, hs⟩ ∈ (associatedPoint a hO ψ V₀ hV (Y₀.homOfLE hVle w)).asIdeal ↔
-      (⟨b, ht⟩ : C') ∈ (associatedPoint a hO' ψ' V₀' hV' w).asIdeal := by
-  refine (mem_gpt_iff a hO ψ V₀ hV _ _).trans (Iff.trans ?_ (mem_gpt_iff a hO' ψ' V₀' hV' w _).symm)
-  have e0 : a (V₀.ι (Y₀.homOfLE hVle w)) = a (V₀'.ι w) :=
-    congrArg a (show V₀.ι (Y₀.homOfLE hVle w) = V₀'.ι w by rw [← Scheme.Hom.comp_apply, Scheme.homOfLE_ι])
-  change a (V₀.ι (Y₀.homOfLE hVle w)) ∉ _ ↔ a (V₀'.ι w) ∉ _
-  rw [e0]
-  have e : ψ'.symm ⟨b, ht⟩ = Y.presheaf.map (homOfLE hle).op (ψ.symm ⟨b, hs⟩) := by
-    rw [RingEquiv.symm_apply_eq]; apply Subtype.ext; rw [hψ, RingEquiv.apply_symm_apply]
-  have key : ∀ y ∈ V₀', a y ∈ O' := by rw [hV']; intro y hy; exact hy
-  have hw : a (V₀'.ι w) ∈ O' := key _ w.2
-  rw [e, Scheme.basicOpen_res, TopologicalSpace.Opens.mem_inf]
-  exact not_congr ⟨fun h => ⟨hw, h⟩, fun h => h.2⟩
-
-end
 end AffineLineCharts
 end EtaleCohomologyTheory
 end

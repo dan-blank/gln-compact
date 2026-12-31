@@ -101,11 +101,6 @@ def AllOrNone (O 𝕋 : Type) [CommSemiring O] [Semiring 𝕋] [Algebra O 𝕋] 
     (∀ (σ : ℂ ≃ₐ[O] ℂ) φ, P φ → P ((σ : ℂ →ₐ[O] ℂ).comp φ)) →
     (∀ φ φ', Congr φ φ' → P φ' → P φ) → (∀ φ, P φ) ∨ (∀ φ, ¬ P φ)
 
-def MinimalPrimesChainConnected : Prop :=
-  ∀ (N : ℕ), N ≠ 0 → ∀ (ζ : ℂ), IsPrimitiveRoot ζ N →
-  ∀ (𝕋 : Type) [CommRing 𝕋] [Algebra (cyc ζ) 𝕋] [Module.Finite ℤ 𝕋] [Module.Free ℤ 𝕋],
-    (∀ e : 𝕋, e * e = e → e = 0 ∨ e = 1) → AllOrNone (cyc ζ) 𝕋
-
 def HeckeAlgebraMinimalPrimesConnected : Prop :=
   ∀ (t₁ t₂ : ℕ), t₁.Prime → t₂.Prime → t₁ ≠ t₂ → ∀ (ζ : ℂ), IsPrimitiveRoot ζ (t₁ * t₂) →
   ∀ (G : Type) [Group G] (D : Datum t₁ t₂ ζ G), AllOrNone (cyc ζ) D.alg
@@ -113,35 +108,5 @@ def HeckeAlgebraMinimalPrimesConnected : Prop :=
 def IotaInduces : Prop :=
   ∀ l : Ideal (integralClosure ℤ ℂ), l.IsMaximal →
     ∃ (ℓ : ℕ) (_ : Fact ℓ.Prime) (ι : PadicAlgCl ℓ ≃+* ℂ), ∀ z, z ∈ l ↔ ‖ι.symm (z : ℂ)‖ < 1
-
-def IsUpperUnitriangularMatrix {𝔸 : Type} [CommRing 𝔸] {n : ℕ} (υ : Matrix (Fin n) (Fin n) 𝔸) : Prop :=
-  (∀ i, υ i i = 1) ∧ ∀ i j, j < i → υ i j = 0
-
-def RelevantDoubleCosetMirabolic : Prop :=
-  ∀ (F 𝔸 : Type) [Field F] [CommRing 𝔸] [Algebra F 𝔸] (ψ₀ : AddChar 𝔸 ℂ), ψ₀ ≠ 1 →
-  ∀ (n : ℕ) (w : Equiv.Perm (Fin (n + 1))) (t : Fin (n + 1) → F), (∀ i, t i ≠ 0) →
-  ∀ a : Matrix (Fin (n + 1)) (Fin (n + 1)) F, a = w.permMatrix F * Matrix.diagonal t →
-    (∀ j, a (Fin.last n) j = if j = Fin.last n then 1 else 0) →
-    (∀ υ υ' : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝔸, IsUpperUnitriangularMatrix υ → IsUpperUnitriangularMatrix υ' →
-      a.map (algebraMap F 𝔸) * υ = υ' * a.map (algebraMap F 𝔸) →
-      ψ₀ (∑ i : Fin n, υ' i.castSucc i.succ) = ψ₀ (∑ i : Fin n, υ i.castSucc i.succ)) →
-    a = 1
-
-def TwistedSatakeNonvanishing : Prop :=
-  ∀ (n ℓ : ℕ), ℓ.Prime → n ^ 4 < ℓ → ℓ ≠ 2 → ∀ (V : Type) [Infinite V] (z ε : V → ℂ)
-    (α : V → Fin n → ℂ), (∀ v, z v ^ ℓ = 1 ∧ z v ≠ 1 ∧ ε v ^ 2 = 1) →
-    ∃ r : ℕ, {v | ∀ i j, i ≤ j → (ε v * z v ^ r * α v i) * (ε v * z v ^ r * α v j) ≠ 1}.Infinite
-
-def TwistedSatakeCounterexampleTwo : Prop :=
-  ∃ (z ε : ℕ → ℂ) (α : ℕ → Fin 1 → ℂ), (∀ v, z v ^ 2 = 1 ∧ z v ≠ 1 ∧ ε v ^ 2 = 1) ∧ ∀ r : ℕ,
-    {v | ∀ i j, i ≤ j → (ε v * z v ^ r * α v i) * (ε v * z v ^ r * α v j) ≠ 1} = ∅
-
-def ConjugateInertiaRestrictions : Prop :=
-  ∀ (R E L : Type) [CommRing R] [IsDomain R] [IsIntegrallyClosed R] [Field E] [Algebra R E]
-    [IsFractionRing R E] [Field L] [Algebra E L] [IsGalois E L] (ϖ : R), Prime ϖ → ϖ ∣ 2 →
-    (∀ (y : R) (u : E), u ^ 2 = algebraMap R E (1 + ϖ * y) → ϖ ∣ y) ∧
-    ∀ (x x' : R) (α β : L), α ^ 2 = algebraMap E L (algebraMap R E (1 + ϖ * x)) →
-      β ^ 2 = algebraMap E L (algebraMap R E (1 + ϖ * x')) →
-      (∀ g : L ≃ₐ[E] L, g α / α = g β / β) → ϖ ∣ x - x'
 
 end CellEstimates.HeckeCongruences

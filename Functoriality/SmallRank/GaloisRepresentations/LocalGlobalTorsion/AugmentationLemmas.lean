@@ -561,8 +561,5 @@ theorem th2p_of_pglTwoSystemExists (hlg : DistinctConjugateCharacters) (hds : De
 
 end LocalGlobalTorsion.T
 
-theorem LocalGlobalTorsion.th2p_of (hlg : LocalGlobalTorsion.DistinctConjugateCharacters) (hds : LocalGlobalTorsion.DegreeShiftingUniform) (hres : ModularityOverCMFields.ResOf) (hsy : DerivedPatching.PGLTwoSystemExists) (hch : DerivedPatching.B.CongruentCharacterCohomology)
-    (hu : DerivedPatching.B.UOperatorInvertible) (hbc : DerivedPatching.B.BCh) : DerivedPatching.LocalGlobalModUniformizer := LocalGlobalTorsion.T.th2p_of_pglTwoSystemExists hlg hds hres hsy hch hu hbc
-
 end
 end

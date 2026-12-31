@@ -223,12 +223,6 @@ lemma E_unit {c : R⟦X⟧} (h : IsUnit (constantCoeff c)) : ‖E hι hz c‖ = 
   have := congrArg (fun c => ‖E hι hz c‖) hd
   simp only [map_mul, norm_mul, map_one, norm_one] at this
   nlinarith [E_le hι hz c, E_le hι hz d, norm_nonneg (E hι hz c), norm_nonneg (E hι hz d)]
-lemma E_coe (p : Polynomial R) : E hι hz p = p.eval₂ ι z := by
-  induction p using Polynomial.induction_on' with
-  | add p p' h h' => simp [h, h', Polynomial.eval₂_add]
-  | monomial n a =>
-    rw [← Polynomial.C_mul_X_pow_eq_monomial]
-    simp [E_C, E_X]
 lemma E_uniq (ε : R⟦X⟧ →+* F) (h1 : ∀ c, ‖ε c‖ ≤ 1) (h2 : ∀ r, ε (C r) = ι r) (h3 : ε X = z) (c : R⟦X⟧) :
     ε c = E hι hz c := by
   have hp : ∀ p : Polynomial R, ε p = E hι hz p := fun p => by

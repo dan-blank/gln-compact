@@ -79,12 +79,6 @@ theorem kills_of (hl : IsOrderLinearHom X.i Y.i φ) (h : ∀ u, u ≠ w → L.Di
 end AdmissibleQuasiInverse
 open AdmissibleQuasiInverse MiddleDegreeVanishing.AbelianSchemeProduct MiddleDegreeVanishing.IsogenyAtPlaceCancellation
 
-theorem qiGeo : MultiplierQuasiInverse := by
-  intro k _ _ D i Ω _ _ _ s u u' φ m hd hu hu' hm hM
-  obtain ⟨p, hp⟩ := ((MiddleDegreeVanishing.SG.Done.levelStructureCalculus_holds₃ k D Ω s i hd).1 u).1 hu
-  obtain ⟨p', hp'⟩ := ((MiddleDegreeVanishing.SG.Done.levelStructureCalculus_holds₃ k D Ω s i hd).1 u').1 hu'
-  exact AdmissibleIsogenyQuasiInverse.exists_quasiInverse_of_level isogMult hp hp' hm hM
-
 theorem atwOf : IsogenyAtPlaceIffClosedConditions := by
   intro O _ _ _ _ _ W _ L g T _ _ w t X Y c c' φ ht pX pY
   have e₁ : Hom.comp (L.mul X 1) (L.mul X 1) = L.mul X 2 := mul_mul' L X 1 1

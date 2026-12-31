@@ -7,8 +7,6 @@ variable {g : ℕ} {Λ : Submodule ℤ (Fin g → ℂ)} {E : (Fin g → ℂ) →
 
 theorem herm_add_l (u v w) : herm E (u + v) w = herm E u w + herm E v w := by
   simp [herm]; ring
-theorem herm_add_r (u v w) : herm E u (v + w) = herm E u v + herm E u w := by
-  simp [herm]; ring
 theorem herm_neg_l (v w) : herm E (-v) w = -herm E v w := by simp [herm]; ring
 theorem herm_neg_r (v w) : herm E v (-w) = -herm E v w := by simp [herm]; ring
 theorem herm_real_l (r : ℝ) (v w) : herm E (r • v) w = r * herm E v w := by

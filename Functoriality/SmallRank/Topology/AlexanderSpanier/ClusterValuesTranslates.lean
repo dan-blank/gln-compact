@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Topology.AlexanderSpanier.IncreasingUnionGluing
 import Functoriality.SmallRank.Topology.AlexanderSpanier.Defs
 import Functoriality.SmallRank.Topology.AlexanderSpanier.Statements
 section
@@ -781,10 +780,6 @@ namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
 variable {S D Λ Γ : Type} [CommRing Λ] [TopologicalSpace D] [Group Γ] [MulAction Γ S] [MulAction Γ D]
 variable {q : ℕ}
-
-theorem qRep_mk (Pm Q : Submodule Λ (AlexanderSpanierCochain₂ S D Λ q)) (hP : Stab (Γ := Γ) Pm) (hQ : Stab (Γ := Γ) Q) (γ : Γ) (f : Pm) :
-    (qRep Γ Pm Q hP hQ).ρ γ (Submodule.mkQ (Q.comap Pm.subtype) f) =
-      Submodule.mkQ (Q.comap Pm.subtype) ⟨Top.trans Λ Γ q γ f.1, hP γ f.1 f.2⟩ := rfl
 
 def quotientOperator₂ (Pm Q : Submodule Λ (AlexanderSpanierCochain₂ S D Λ q)) (K : AlexanderSpanierCochain₂ S D Λ q →ₗ[Λ] AlexanderSpanierCochain₂ S D Λ q) (hKP : ∀ f ∈ Pm, K f ∈ Pm)
     (hKQ : ∀ f ∈ Q, K f ∈ Q) : (Pm ⧸ Q.comap Pm.subtype) →ₗ[Λ] (Pm ⧸ Q.comap Pm.subtype) :=

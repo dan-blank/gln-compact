@@ -827,7 +827,6 @@ end
 end
 section
 namespace UnitaryTraceFormula
-theorem galoisRepExistenceOverGoodFields_reduction (h : GaloisRepresentationsOfCuspForms) : GaloisRepExistenceOverGoodFields := (aSM patching_holds qF bCQ pLC conjugateSelfDualPolarisation_holds₃ h).1
 theorem galW_of (h : GaloisRepresentationsOfCuspForms) : WeakGaloisRepresentationsOfCuspForms := (aSM patching_holds qF bCQ pLC conjugateSelfDualPolarisation_holds₃ h).2
 theorem galoisTotallyRealSelfDual_reduction (h : GaloisRepresentationsOfCuspForms) : GaloisTotallyRealSelfDual := totallyRealReduction_holds patching_holds qFT bCT pLC CyclicBaseChange.Top.inn.glob (galW_of h)
 end UnitaryTraceFormula

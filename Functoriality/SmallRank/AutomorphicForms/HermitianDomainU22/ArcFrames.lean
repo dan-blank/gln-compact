@@ -97,10 +97,6 @@ theorem uniformArcDecay_of_neg_bound_vanishing (hDisc : MajorantGrowthAlongDisc 
     (hNB : ∃ κ > 0, NegativeOnShiftedHalfPlane F κ ∧ StripBound F κ) (hV : UnipotentOrbitVanishing F) : TDecArcU F :=
   uniformArcDecay_of_arcEstimates hDisc hMon hWitt hHt hSieg (arcEstimates_of_strip hMon hNB hV)
 
-theorem decArcA2 (hDisc : MajorantGrowthAlongDisc F) (hMon : DiscMonodromyDichotomy₂ F) (hWitt : WittIsotropicSubspaceIsCusp₂ F) (hHt : THtInf F) (hSieg : TSiegA F)
-    (hNB : ∃ κ > 0, NegativeOnShiftedHalfPlane F κ ∧ StripBound F κ) (hV : UnipotentOrbitVanishing F) : TDecArc F :=
-  decArcA hDisc hMon hWitt hHt hSieg (arcEstimates_of_strip hMon hNB hV)
-
 end UniformisedCompactification
 end
 end
@@ -288,11 +284,6 @@ theorem uniformArcDecay_of_bound_vanishing (hDisc : MajorantGrowthAlongDisc F) (
   exact uniformArcDecay_of_neg_bound_vanishing hDisc hMon hWitt hHt hSieg ⟨min κN κB, lt_min hκN hκB,
     hN _ (lt_min hκN hκB) (min_le_left _ _), stripBound_mono₂ hBB (le_min hκN.le hκB.le) (min_le_right _ _)⟩ hV
 
-theorem decArcA3 (hDisc : MajorantGrowthAlongDisc F) (hMon : DiscMonodromyDichotomy₂ F) (hWitt : WittIsotropicSubspaceIsCusp₂ F) (hHt : THtInf F) (hSieg : TSiegA F)
-    (hB : ∃ κ > 0, StripBound F κ) (hV : UnipotentOrbitVanishing F) : TDecArc F := by
-  obtain ⟨c₁, hc₁, h⟩ := uniformArcDecay_of_bound_vanishing hDisc hMon hWitt hHt hSieg hB hV
-  exact fun Γ Λ n hA => ⟨c₁, hc₁, h Γ Λ n hA⟩
-
 end UniformisedCompactification
 end
 end
@@ -368,10 +359,6 @@ theorem stripVanishing_of_ray_growth (hMon : DiscMonodromyDichotomy₂ F) (hR : 
 theorem uniformArcDecay_of_bound_ray_growth (hDisc : MajorantGrowthAlongDisc F) (hMon : DiscMonodromyDichotomy₂ F) (hWitt : WittIsotropicSubspaceIsCusp₂ F) (hHt : THtInf F) (hSieg : TSiegA F)
     (hB : ∃ κ > 0, StripBound F κ) (hR : UnipotentRayVanishing F) (hGr : PGrowS F) : TDecArcU F :=
   uniformArcDecay_of_bound_vanishing hDisc hMon hWitt hHt hSieg hB (stripVanishing_of_ray_growth hMon hR hGr)
-
-theorem decArcA4 (hDisc : MajorantGrowthAlongDisc F) (hMon : DiscMonodromyDichotomy₂ F) (hWitt : WittIsotropicSubspaceIsCusp₂ F) (hHt : THtInf F) (hSieg : TSiegA F)
-    (hB : ∃ κ > 0, StripBound F κ) (hR : UnipotentRayVanishing F) (hGr : PGrowS F) : TDecArc F :=
-  decArcA3 hDisc hMon hWitt hHt hSieg hB (stripVanishing_of_ray_growth hMon hR hGr)
 
 end UniformisedCompactification
 end
@@ -582,10 +569,6 @@ theorem unipotentRayVanishing_of_monodromy (hMon : DiscMonodromyDichotomy₂ F) 
 theorem uniformArcDecay_of_bound_growth (hDisc : MajorantGrowthAlongDisc F) (hMon : DiscMonodromyDichotomy₂ F) (hWitt : WittIsotropicSubspaceIsCusp₂ F) (hHt : THtInf F) (hSieg : TSiegA F)
     (hB : ∃ κ > 0, StripBound F κ) (hGr : PGrowS F) : TDecArcU F :=
   uniformArcDecay_of_bound_ray_growth hDisc hMon hWitt hHt hSieg hB (unipotentRayVanishing_of_monodromy hMon) hGr
-
-theorem decArcA5 (hDisc : MajorantGrowthAlongDisc F) (hMon : DiscMonodromyDichotomy₂ F) (hWitt : WittIsotropicSubspaceIsCusp₂ F) (hHt : THtInf F) (hSieg : TSiegA F)
-    (hB : ∃ κ > 0, StripBound F κ) (hGr : PGrowS F) : TDecArc F :=
-  decArcA4 hDisc hMon hWitt hHt hSieg hB (unipotentRayVanishing_of_monodromy hMon) hGr
 
 end UniformisedCompactification
 end

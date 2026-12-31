@@ -1128,54 +1128,7 @@ variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
 
 theorem cz (w : Pl E) : CharZero (Ew E w) := (RingHom.charZero_iff (algebraMap E _).injective).1 inferInstance
 
-theorem eps {w : Pl E} (hw : conjPlace E w = w) (hu : IsUnramifiedOverRat w) :
-    (∃ ε : Ew E w, cw C hw ε * ε = -1) ∧ ∃ δ : Ew E w, δ ≠ 0 ∧ cw C hw δ = -δ := by
-  let _ := placeCompletionStarRing C hw
-  obtain ⟨p, -, hp⟩ := hu
-  rw [← v_alg, map_natCast] at hp
-  have hv : ∀ x : Ew E w, Valued.v (star x) = Valued.v x := valuation_localConj C hw
-  have hps : star (p : Ew E w) = p := star_natCast p
-  have hf : Finite (IsLocalRing.ResidueField (w.adicCompletionIntegers E)) :=
-    Nat.finite_of_card_ne_zero (by rw [card_res]; exact Ideal.absNorm_eq_zero_iff.not.2 w.ne_bot)
-  obtain ⟨a, ha, ha'⟩ := exists_moved C hw
-  obtain ⟨b, hb, hb'⟩ := res_ne hv hps hp hf ha ha'
-  have hN := norm_onto hv hf (int_cpt w)
-    (Valued.continuous_valuation_of_surjective (w.valuedAdicCompletion_surjective E)) (continuous_localConj C hw) hb hb'
-  exact ⟨hN (-1) (by simp) (by simp), star b - b, by rintro h; simp [h] at hb',
-    show star (star b - b) = _ by simp⟩
-
 variable (Z : Setup n B C S)
-theorem loc_data (ho : Odd n) (h3 : 3 ≤ n) {w : Pl E} (hS : w ∉ S) :
-    ∃ (ψ : Spl B n w) (L g : Set (Matrix (Fin n) (Fin n) (Ew E w))), (Z.F.O w : Set (LocalAlgebraAt B w)) = ordOf B ψ ∧
-      Good L g ∧ (∀ x, (splitPlaceProjection C ψ x).val ∈ L) ∧ (∀ x ∈ L, IsUnit x → ∃ a ∈ LocalUnitarySubgroup₂ B C w, (splitPlaceProjection C ψ a).val = x) ∧
-      ∀ (t : ℕ → ℕ) (z : ℕ → Matrix (Fin n) (Fin n) (Ew E w)) X,
-        Tendsto (fun j => (t j : Ew E w)) atTop (𝓝 0) → (∀ j, (t j : Ew E w) ≠ 0) → Tendsto z atTop (𝓝 X) →
-        (∀ j, 1 + (t j : Ew E w) • z j ∈ L) → (∀ j, (1 + (t j : Ew E w) • z j).det = 1) → X ∈ g := by
-  have := cz w
-  by_cases hw : conjPlace E w = w
-  · obtain ⟨ψ, h1, h2⟩ := (loc_main C hw ho (Z.unr w hw)).2.1 (Z.F.ψ w hS) fun x hx => by
-      rw [← Z.F.O_spl] at hx ⊢
-      have := Z.F.stab w (singleAdelicAlgebra w x) (by rwa [pr_singleAdelicAlgebra])
-      rw [hw] at this
-      simpa [pr_dagger_eq_localDagger C hw] using this
-    obtain ⟨⟨ε, hε⟩, δ, δ0, hδ⟩ := eps (C := C) hw (Z.unr w hw)
-    let _ := placeCompletionStarRing C hw
-    have : ContinuousStar (Ew E w) := ⟨continuous_localConj C hw⟩
-    have h1' : ∀ x, ψ (localDagger C hw x) = (ψ x)ᴴ := h1
-    refine ⟨ψ, _, _, by rw [h2, Z.F.O_spl w hS], good_U hε δ0 hδ (by simpa using ho) (by simpa using h3),
-      fun x => ?_, fun x hx _ => ?_, fun t z X a b c d e =>
-        ⟨tr_lim a b c e, skew_lim a b (fun j => star_natCast _) c d⟩⟩
-    · change (ψ (pr B w x.1.1))ᴴ * ψ (pr B w x.1.1) = 1
-      rw [← h1', ← map_mul, (G_loc C hw x).1, map_one]
-    · obtain ⟨g, hg, e⟩ := exists_localUnitarySubgroup_component_eq C hw (ψ.symm x) (ψ.injective (by simpa [h1'] using hx))
-        (ψ.injective (by simpa [h1'] using mul_eq_one_comm.1 hx))
-      exact ⟨g, hg, show ψ (pr B w g.1.1) = x by rw [e]; simp⟩
-  · refine ⟨Z.F.ψ w hS, _, _, Z.F.O_spl w hS, good_GL (by simpa using h3), fun _ => trivial, ?_,
-      fun t z X a b c _ e => tr_lim a b c e⟩
-    rintro _ - ⟨x, rfl⟩
-    obtain ⟨a, ha, e⟩ := exists_mem_Gv_iw_eq Z.H hw (Z.F.ψ w hS) x
-    exact ⟨a, ha, by rw [e]⟩
-
 theorem unitaryComponent_conjPlace_eq_one {w : Pl E} {g : FiniteAdelicUnitaryGroup₄ B C} (h : prG C w g = 1) : prG C (conjPlace E w) g = 1 := by
   have := (G_loc C rfl g (w := w)).1
   rw [← coe_unitaryComponent, h, Units.val_one, localDagger_one, one_mul] at this
@@ -1183,26 +1136,6 @@ theorem unitaryComponent_conjPlace_eq_one {w : Pl E} {g : FiniteAdelicUnitaryGro
 
 theorem splitMatrixComponent_eq_one_iff {w : Pl E} {ψ : Spl B n w} {g : FiniteAdelicUnitaryGroup₄ B C} : (splitPlaceProjection C ψ g).val = 1 ↔ prG C w g = 1 :=
   ⟨fun h => Units.ext (ψ.injective (h.trans (map_one ψ).symm)), fun h => by simp [splitPlaceProjection, h]⟩
-
-theorem reducedNorm_eq_one_of_localUnitary {w : Pl E} {g : FiniteAdelicUnitaryGroup₄ B C} (hg : g ∈ LocalUnitarySubgroup₂ B C w) (h : (Z.Nrd g : Ad E) w = 1) : Z.Nrd g = 1 := by
-  refine Units.ext (FiniteAdeleRing.ext _ fun u => ?_)
-  change (Z.Nrd g : Ad E) u = 1
-  by_cases a : u = w
-  · exact a ▸ h
-  by_cases b : u = conjPlace E w
-  · subst b
-    have := congrArg (fun z : (Ad E)ˣ => z.val (conjPlace E w)) (mem_U1.1 (Z.Nrd_mem g))
-    change (Z.Nrd g : Ad E) _ * C.c (Z.Nrd g : Ad E) _ = 1 at this
-    rwa [c_apply C rfl, h, map_one, mul_one] at this
-  · rw [Z.Nrd_at, mem_Gv'.1 hg u a b]; exact Z.N.one _
-
-theorem G_closed (T : Set (Pl E)) : IsClosed (Z.G1 T : Set (FiniteAdelicUnitaryGroup₄ B C)) := by
-  refine IsClosed.inter (s₁ := (TrivialComponentsSubgroup B C Tᶜ : Set (FiniteAdelicUnitaryGroup₄ B C))) ?_ ?_
-  · simp only [TrivialComponentsSubgroup, Subgroup.coe_iInf]
-    exact isClosed_iInter fun u => isClosed_iInter fun _ => Z.H.closed_ker u
-  · convert isClosed_eq ((Z.N.cont (Ad E)).comp (emb_G (B := B) C).continuous) (continuous_const (y := 1))
-      using 1
-    ext g; exact Units.ext_iff
 
 theorem inv_int {k ι : Type} [Field k] [Fintype ι] [DecidableEq ι] (O : Subring k) {x y : Matrix ι ι k}
     (h : ∀ a b, x a b ∈ O) (hd : x.det = 1) (e : y * x = 1) (a b) : y a b ∈ O := by
@@ -1231,58 +1164,6 @@ theorem ex_m (T : Finset (Pl E)) : ∃ m : ℕ, m ≠ 0 ∧
     ← map_natCast (algebraMap (𝓞 E) E), HeightOneSpectrum.valuation_lt_one_iff_mem, hc, Nat.cast_mul]
   exact Ideal.mul_mem_right _ _ (Ideal.absNorm_mem _)
 
-theorem openAt (ho : Odd n) (h3 : 3 ≤ n) : OpenAt Z := by
-  classical
-  intro T H Δ hT hH Hc hcl hΔ inf hX
-  obtain ⟨T', sub, cov, dis⟩ := half T fun w hw => (hT w hw).2
-  obtain ⟨m, m0, sm⟩ := ex_m T'
-  choose ψ L 𝔤 hO good memL lift lie using fun w : T' => loc_data Z ho h3 (hT w (sub w.2)).1
-  have := Z.H.top
-  have := fun w : T' => cz w.1
-  obtain ⟨ρ, hρ⟩ : ∃ ρ : FiniteAdelicUnitaryGroup₄ B C →* ∀ w : T', Matrix (Fin n) (Fin n) (Ew E w.1),
-      ∀ g w, ρ g w = (splitPlaceProjection C (ψ w) g).val :=
-    ⟨MonoidHom.pi fun w => (Units.coeHom _).comp (splitPlaceProjection C (ψ w)), fun _ _ => rfl⟩
-  have hdet : ∀ g ∈ Z.G1 T, ∀ w, (ρ g w).det = 1 := fun g hg w => by
-    rw [hρ, ← Z.reducedNorm_apply_eq_det_splitMatrixComponent, show Z.Nrd g = 1 from hg.2]; rfl
-  have hO' : ∀ g (w : T'), (prG C w.1 g : LocalAlgebraAt B w.1) ∈ Z.F.O w ↔
-      ∀ a b, ρ g w a b ∈ Valued.integer (Ew E w.1) := fun g w => by
-    rw [hρ, ← SetLike.mem_coe, hO]; rfl
-  refine platonov (fun w : T' => Valued.integer (Ew E w.1)) (fun w => int_open w.1) (fun w => int_cpt w.1)
-    m m0 (fun w => sm w w.2) ρ (continuous_pi fun w => ?_) (Z.G1 T) H Z.F.K Δ hH (G_closed Z _) Hc
-    Z.H.K_cpt (fun g hg => ⟨fun h w => (hO' g w).1 ((Z.H.mem_K g).1 h w), fun h => (Z.H.mem_K g).2 fun u => ?_⟩)
-    (fun g hg h => Z.H.ext_unitaryComponent fun u => ?_) L 𝔤 good (fun g w => hρ g w ▸ memL w g) hdet (fun w x hx hu => ?_)
-    lie hΔ (D := fun w => (LocalAlgebraAt B w.1)ˣ) (fun w => prG C w.1) (fun w g h => splitMatrixComponent_eq_one_iff.1 (hρ g w ▸ h))
-    (fun w => inf w (sub w.2)) hX
-  · simp only [hρ]
-    exact Units.continuous_val.comp (Z.H.continuous_splitMatrixComponent _)
-  · by_cases a : u ∈ T
-    swap
-    · rw [mem_trivialComponentsSubgroup_iff.1 hg.1 u a]; exact one_mem _
-    rcases cov u a with b | b
-    · exact (hO' g ⟨u, b⟩).2 (h _)
-    · have := Z.F.stab (conjPlace E u) (g⁻¹).1.1 ((hO' g⁻¹ ⟨_, b⟩).2 (inv_int _ (h ⟨_, b⟩) (hdet g hg _)
-        (by rw [← Pi.mul_apply, ← map_mul]; simp)))
-      rw [dagger_eq_inv_of_unitary, inv_inv, cPl_cPl] at this
-      exact this
-  · rw [map_one]
-    have h' : ∀ w : T', prG C w.1 g = 1 := fun w => splitMatrixComponent_eq_one_iff.1 (hρ g w ▸ congrFun h w)
-    by_cases a : u ∈ T
-    swap
-    · exact mem_trivialComponentsSubgroup_iff.1 hg.1 u a
-    rcases cov u a with b | b
-    · exact h' ⟨u, b⟩
-    · exact cPl_cPl u ▸ unitaryComponent_conjPlace_eq_one (h' ⟨_, b⟩)
-  · obtain ⟨a, ha, e⟩ := lift w x hx hu
-    have hA : a ∈ TrivialComponentsSubgroup B C (T : Set (Pl E))ᶜ := mem_trivialComponentsSubgroup_iff.2 fun u hu => mem_Gv'.1 ha u
-      (fun e => hu (e ▸ sub w.2)) fun e => hu (e ▸ (hT _ (sub w.2)).2)
-    refine ⟨a, hcl hA, funext fun u => ?_, fun hd => ⟨hA, reducedNorm_eq_one_of_localUnitary Z ha (by rw [Z.reducedNorm_apply_eq_det_splitMatrixComponent (ψ w), e, hd])⟩⟩
-    by_cases c : u = w
-    · subst c; rw [hρ, e, Pi.mulSingle_eq_same]
-    · rw [hρ, Pi.mulSingle_eq_of_ne c]
-      exact splitMatrixComponent_eq_one_iff.2 (mem_Gv'.1 ha u (fun e => c (Subtype.ext e)) fun e =>
-        c (Subtype.ext (e.trans (dis w w.2 (e ▸ u.2)))))
 end DefiniteUnitaryGroup.UnitaryClosureOpenness
 
-theorem DefiniteUnitaryGroup.tOpen : DefiniteUnitaryGroup.OpenSubgroupProperties := fun _ _ _ _ _ _ _ _ _ _ _ _ _ Z hn h2 =>
-  DefiniteUnitaryGroup.UnitaryClosureOpenness.openAt Z (hn.odd_of_ne_two h2) (by have := hn.two_le; omega)
 end

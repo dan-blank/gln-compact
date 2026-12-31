@@ -188,7 +188,6 @@ theorem star_mul_self' (x : ℍ[k,a,0,b]) : star x * x = algebraMap k _ (nq x) :
 theorem mul_star_self' (x : ℍ[k,a,0,b]) : x * star x = algebraMap k _ (nq x) := by
   rw [QuaternionAlgebra.algebraMap_eq]; ext <;> simp [nq] <;> ring
 theorem quaternion_norm_mul (x y : ℍ[k,a,0,b]) : nq (x * y) = nq x * nq y := by simp [nq]; ring
-theorem nq_algebraMap (c : k) : nq (algebraMap k ℍ[k,a,0,b] c) = c ^ 2 := by simp [nq]
 theorem re_alg (c : k) : (algebraMap k ℍ[k,a,0,b] c).re = c := by simp
 theorem cay (x : ℍ[k,a,0,b]) : x * x - algebraMap k _ (2 * x.re) * x + algebraMap k _ (nq x) = 0 := by
   rw [QuaternionAlgebra.algebraMap_eq, QuaternionAlgebra.algebraMap_eq]; ext <;> simp [nq] <;> ring
@@ -270,8 +269,6 @@ theorem anti (ha : a ≠ 0) (hb : b ≠ 0) (w : ℍ[k,a,0,b]) (hw : w.re = 0) :
     simp at e1 e2
     exact ⟨e2.resolve_left ha, e1.resolve_left hb⟩
   · ext <;> simp [hw] <;> ring
-theorem pure_ne {x : ℍ[k,a,0,b]} (hx : x ∉ Set.range (algebraMap k _)) : x - algebraMap k _ x.re ≠ 0 := fun e =>
-  hx ⟨x.re, (sub_eq_zero.1 e).symm⟩
 theorem commute_iff_mem_span_of_noncentral (ha : a ≠ 0) (hb : b ≠ 0) {x : ℍ[k,a,0,b]} (hx : x ∉ Set.range (algebraMap k _)) (y : ℍ[k,a,0,b]) :
     y * x = x * y ↔ ∃ c d : k, y = algebraMap k _ c + d • x := by
   constructor
@@ -368,8 +365,6 @@ theorem dg0_one : dg0 (1 : ℍ[K,a,0,b]) = 1 := by
 theorem dg0_smul (c : K) (x : ℍ[K,a,0,b]) : dg0 (c • x) = star c • dg0 x := by
   ext <;> simp only [dg0, QuaternionAlgebra.re_smul, QuaternionAlgebra.imI_smul, QuaternionAlgebra.imJ_smul,
     QuaternionAlgebra.imK_smul, smul_eq_mul, star_mul', mul_neg]
-theorem dg0_alg (c : K) : dg0 (algebraMap K ℍ[K,a,0,b] c) = algebraMap K _ (star c) := by
-  simp only [QuaternionAlgebra.algebraMap_eq, dg0, star_zero, neg_zero]
 theorem arc_dg0 (φ : K →+* ℂ) (hφ : ∀ c, φ (star c) = conj (φ c)) (r s t : ℂ) (hr : r ^ 2 = φ a)
     (hs : s * t = φ b) (cr : conj r = -r) (cs : conj s = s) (ct : conj t = t) (e δ : K)
     (p0 : conj (φ e + r * φ δ) = φ e + r * φ δ) (p1 : conj (φ e - r * φ δ) = φ e - r * φ δ)

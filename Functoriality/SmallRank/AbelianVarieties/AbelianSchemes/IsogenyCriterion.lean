@@ -553,7 +553,6 @@ variable {R : Type} [CommRing R] {g : ℕ}
 def idP (X : AbS R g) : X.Pt X.f := ⟨𝟙 _, Category.id_comp _⟩
 def cst (X : AbS R g) (x : X.Pt (𝟙 (Sp R))) : X.Pt X.f := Pt.res X X.f (Category.comp_id _) x
 def tau (X : AbS R g) (x : X.Pt (𝟙 (Sp R))) : X.A ⟶ X.A := (idP X + cst X x).1
-theorem tau_over (X : AbS R g) (x : X.Pt (𝟙 (Sp R))) : tau X x ≫ X.f = X.f := (idP X + cst X x).2
 theorem smul_val (X : AbS R g) (m : ℕ) : (m • idP X).1 = X.L.schemeNsmul m := rfl
 theorem res_identityPoint (X : AbS R g) {T : SmallScheme₄} {t : T ⟶ Sp R} (p : X.Pt t) :
     Pt.res X p.1 (by rw [p.2]) (idP X) = p := Subtype.ext (Category.comp_id _)

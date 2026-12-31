@@ -25,8 +25,6 @@ def middleBlockUnit (hν : ∀ a, ν (s.σ a) = -ν a) (g : (PermutedInvolutionM
   inv_val := by
     show res ν (g⁻¹).val.m * res ν g.val.m = 1
     rw [← res_mul hg']; exact (congrArg (res ν) (congrArg PermutedInvolutionMatrix.m (congrArg Units.val (inv_mul_cancel g)))).trans res_one
-theorem middleBlockUnit_val (g : (PermutedInvolutionMatrix s (Fv F v))ˣ) (hg : Blk ν g.val.m) (hg' : Blk ν (g⁻¹).val.m) :
-    (middleBlockUnit hν g hg hg').val.m = res ν g.val.m := rfl
 theorem res_stM (X : Matrix ι ι (Fv F v)) : res ν (stM s X) = stM (zeroWeightInvolution s hν) (res ν X) := by
   ext a b; simp only [res, submatrix_apply, stM_apply]; rfl
 theorem ext_mul (Z W : Matrix (I0 ν) (I0 ν) (Fv F v)) : ext ν (Z * W) = ext ν Z * ext ν W := by

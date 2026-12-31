@@ -261,15 +261,6 @@ theorem reducedNorm_mul_divisionAlgebra (x y : D) : reducedNorm₂ n K (x * y) =
   rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, reducedNorm_one_tmul hn hd, reducedNorm_one_tmul hn hd, reducedNorm_one_tmul hn hd] at e
   simpa using e
 
-theorem nrd_algebraMap_eq_pow (a : K) : reducedNorm₂ n K (algebraMap K D a) = a ^ n := by
-  have e := reducedNorm_algebraMap₃ (A := K) (B := D) hn hd a
-  have e2 : a ⊗ₜ[K] (1 : D) = (1 : K) ⊗ₜ[K] algebraMap K D a := by
-    rw [Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul, TensorProduct.smul_tmul', smul_eq_mul,
-      mul_one]
-  rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, e2,
-    reducedNorm_one_tmul hn hd] at e
-  simpa using e
-
 omit hd [Algebra.IsCentral K D] in
 theorem isPrd_unique {x : D} {q q' : K[X]} (h : IsPrd n K x q) (h' : IsPrd n K x q') : q = q' :=
   root_uniq (unit_n K K hn) h.1 h'.1 (h.2.trans h'.2.symm)

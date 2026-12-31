@@ -856,8 +856,6 @@ theorem S.locLim_of (hStep : S.LocStep) (hLim : S.LimData) (hFin : S.AdmFin) : S
     u r t t₀ (fun k => ⟨⟨(hu k).1, (hu k).2.1, (hu k).2.2.1⟩, (hu k).2.2.2⟩) hr hres ht
   exact ⟨B₀, hG, h⟩
 
-theorem spectralLocalisation_of_locStep (hStep : S.LocStep) (hLim : S.LimData) (hFin : S.AdmFin) : SpecLoc :=
-  spectralLocalisation_of_locLim (S.locLim_of hStep hLim hFin)
 end TwistedTraceFormula
 end
 end
@@ -972,95 +970,6 @@ def EigAt : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] 
         hR v k (fun x => F (a.1, x)) a.2 = c v k * F a) ∧
       ∀ p : V × Fin (n + 1), ‖y (Sum.inr p) - c p.1.1 (p.2 + 1)‖ ≤ η
 end S
-end TwistedTraceFormula
-end
-end
-section
-open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator
-open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace TwistedTraceFormula
-open UnitaryBaseChange UnitaryTraceFormula S
-attribute [local instance] complexPlaceLinearOrder
-
-namespace S.LocalisationGeneral
-theorem gen {H I P β : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [Fintype I]
-    [Fintype P] (hP : JointSpectrumPseudoEigenvector) (C : H → Prop) (𝒞 : Submodule ℂ H) (hmem : ∀ u, u ∈ 𝒞 ↔ C u)
-    (R : I → H →L[ℂ] H) (T : P → H →L[ℂ] H) (hcl : IsClosed (𝒞 : Set H))
-    (hcn : ∀ i j, Sum.elim R T i * Sum.elim R T j = Sum.elim R T j * Sum.elim R T i ∧
-      Sum.elim R T i * star (Sum.elim R T j) = star (Sum.elim R T j) * Sum.elim R T i)
-    (hinv : ∀ i, ∀ c ∈ 𝒞, Sum.elim R T i c ∈ 𝒞) (hinv' : ∀ i, ∀ c ∈ 𝒞, star (Sum.elim R T i) c ∈ 𝒞)
-    (G : ℝ → β → Prop) (hG : ∀ η η' w, η ≤ η' → G η w → G η' w) (val : β → P → ℂ)
-    (hA : ∀ η : ℝ, 0 < η → ∃ ρ : ℝ, 0 < ρ ∧ ∀ y : I ⊕ P → ℂ,
-      (∀ ε > 0, ∃ v, C v ∧ ‖v‖ = 1 ∧ ∑ i, ‖Sum.elim R T i v - y i • v‖ < ε) →
-      (∀ i, 1 - ρ ≤ (y (Sum.inl i)).re) → ∃ w, G η w ∧ ∀ p, ‖y (Sum.inr p) - val w p‖ ≤ η)
-    (η : ℝ) (hη : 0 < η) : ∃ r₁ δ₀ : ℝ, r₁ < 1 ∧ 0 < δ₀ ∧ ∀ (u : H) (r : I → ℝ) (t : P → ℂ), C u → ‖u‖ = 1 →
-      (∀ i, r₁ ≤ r i) → ∑ i, ‖R i u - (r i : ℂ) • u‖ + ∑ p, ‖T p u - t p • u‖ ≤ δ₀ →
-      ∃ w, G η w ∧ ∀ p, ‖t p - val w p‖ ≤ η := by
-  obtain ⟨ρ, hρ, hA'⟩ := hA (η / 2) (by positivity)
-  refine ⟨1 - ρ / 2, min (ρ / 2) (η / 2), by linarith, by positivity, fun u r t hu hn hr hres => ?_⟩
-  obtain ⟨y, hy, hyx⟩ := hP H (I ⊕ P) 𝒞 (Sum.elim R T) hcl hcn hinv hinv' u ((hmem u).2 hu) hn
-    (Sum.elim (fun i => (r i : ℂ)) t)
-  have hsum : ∑ j, ‖Sum.elim R T j u - Sum.elim (fun i => (r i : ℂ)) t j • u‖ =
-      ∑ i, ‖R i u - (r i : ℂ) • u‖ + ∑ p, ‖T p u - t p • u‖ := by
-    rw [Fintype.sum_sum_type]; rfl
-  have hd : ∀ j, ‖y j - Sum.elim (fun i => (r i : ℂ)) t j‖ ≤ min (ρ / 2) (η / 2) := fun j =>
-    (hyx j).trans (hsum ▸ hres)
-  have hre : ∀ i, 1 - ρ ≤ (y (Sum.inl i)).re := by
-    intro i
-    have h1 := hd (Sum.inl i)
-    have h2 := min_le_left (ρ / 2) (η / 2)
-    have h3 := Complex.abs_re_le_norm (y (Sum.inl i) - (r i : ℂ))
-    have h4 := hr i
-    simp only [Sum.elim_inl, Complex.sub_re, Complex.ofReal_re] at h1 h3
-    have h5 := neg_abs_le ((y (Sum.inl i)).re - r i)
-    linarith
-  obtain ⟨w, hw, hv⟩ := hA' y (fun ε hε => by
-      obtain ⟨v, hv, hv1, hv2⟩ := hy ε hε
-      exact ⟨v, (hmem v).1 hv, hv1, hv2⟩) hre
-  refine ⟨w, hG _ _ _ (by linarith) hw, fun p => ?_⟩
-  have e1 := hd (Sum.inr p)
-  have e2 := min_le_right (ρ / 2) (η / 2)
-  simp only [Sum.elim_inr] at e1
-  have e3 := norm_sub_le_norm_sub_add_norm_sub (t p) (y (Sum.inr p)) (val w p)
-  rw [norm_sub_rev (t p) (y (Sum.inr p))] at e3
-  linarith [hv p]
-end S.LocalisationGeneral
-
-set_option maxHeartbeats 1000000 in
-theorem S.eigStep_of (hI : S.InvSub) (hP : S.JointSpectrumPseudoEigenvector) (hAt : S.EigAt) : S.EigStep := by
-  intro E _ _ n d l μ hμ hU J hJ
-  obtain ⟨dg, hA⟩ := hAt E n d l μ hμ hU J hJ
-  refine ⟨dg, fun V hV hVJ R hRR η hη => ?_⟩
-  obtain ⟨𝒞, hmem, hcl, hcn, hinv, hinv'⟩ := hI E n d l μ hμ hU J hJ V hV hVJ R hRR
-  obtain ⟨r₁, δ₀, h1, h2, h3⟩ := S.LocalisationGeneral.gen
-    (β := (AutomorphicRepresentationsGL.GA E (Fin (n + 1)) → ℂ) × ((E →+* ℂ) → Multiset ℂ) × (Pl E → ℕ → ℂ)) hP _ 𝒞 hmem R
-    (fun p => opFin d _ (hkP d J V (MvPolynomial.X p))) hcl hcn hinv hinv'
-    (fun η w => Hyp J w.1 ∧ HUm w.1 ∧ KTd dg w.1 ∧ (∀ τ, HasGelfandEigenvalues w.1 τ (w.2.1 τ)) ∧
-      (∀ τ, ∃ x : Fin (n + 1) → ℂ, w.2.1 τ = Finset.univ.val.map x ∧
-        ∀ i, ‖x i + ((l.a τ i : ℂ) + AutomorphicRepresentationsGL.rhoB (n + 1) i)‖ ≤ η) ∧
-      (∀ v ∈ V, ∀ k ∈ Finset.Icc 1 (n + 1), ∀ a : AutomorphicRepresentationsGL.GA E (Fin (n + 1)),
-        hR v k (fun x => w.1 (a.1, x)) a.2 = w.2.2 v k * w.1 a))
-    (fun η η' w hle hw => ⟨hw.1, hw.2.1, hw.2.2.1, hw.2.2.2.1, fun τ => by
-      obtain ⟨x, hx, hxc⟩ := hw.2.2.2.2.1 τ
-      exact ⟨x, hx, fun i => (hxc i).trans hle⟩, hw.2.2.2.2.2⟩)
-    (fun w p => w.2.2 p.1.1 (p.2 + 1))
-    (fun η hη => by
-      obtain ⟨ρ, hρ, h⟩ := hA V hV hVJ R hRR η hη
-      refine ⟨ρ, hρ, fun y hy hre => ?_⟩
-      obtain ⟨F, lam, c, h1, h2, h3, h4, h5, h6, h7⟩ := h y hy hre
-      exact ⟨(F, lam, c), ⟨h1, h2, h3, h4, h5, h6⟩, h7⟩) η hη
-  refine ⟨r₁, δ₀, h1, h2, fun u r t a b c' e f g => ?_⟩
-  obtain ⟨w, ⟨k1, k2, k3, k4, k5, k6⟩, k7⟩ := h3 u r t ⟨a, b, c'⟩ e f g
-  exact ⟨w.1, w.2.1, w.2.2, k1, k2, k3, k4, k5, k6, k7⟩
-
-theorem spectralLocalisation_of_pseudoEigenvector (hI : S.InvSub) (hP : S.JointSpectrumPseudoEigenvector) (hAt : S.EigAt) (hL : S.LevelE) (hT : S.EigToDat')
-    (hLim : S.LimData) (hFin : S.AdmFin) : SpecLoc :=
-  spectralLocalisation_of_eigStep (S.eigStep_of hI hP hAt) hL hT hLim hFin
 end TwistedTraceFormula
 end
 end
@@ -1240,9 +1149,6 @@ theorem pos_min {ι : Type} [Fintype ι] (f : ι → ℝ) (hf : ∀ i, 0 < f i) 
 end S.PositiveMinimumRatio
 
 namespace S.PositiveMinimumRatio
-theorem sub_le {ι : Type} [Fintype ι] (f : ι → ℝ) (hf : ∀ i, 0 ≤ f i) (s : Finset ι) :
-    ∑ i ∈ s, f i ≤ ∑ i, f i := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun i _ _ => hf i
-
 theorem core {H I P β : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [Fintype I]
     [Fintype P] [DecidableEq I] (m : ℕ) (hJ : JointSpectrumExtends) (C : H → Prop) (R : I → H →L[ℂ] H) (T : P → H →L[ℂ] H)
     (Kq : I → H →L[ℂ] H) (Kz : I × Bool × Fin m → H →L[ℂ] H) (𝒞 : Submodule ℂ H) (hmem : ∀ u, u ∈ 𝒞 ↔ C u)
@@ -1328,11 +1234,6 @@ def S.GelfandTracePolynomial : Prop := ∀ (N m : ℕ), ∃ P : MvPolynomial (Fi
   ∀ (H : Type) [Group H] (j : GL (Fin N) ℂ →* H) (s : ℂ), (s = I ∨ s = -I) →
   ∀ (f : H → ℂ) (g : Fin (N + 1) → ℂ), S.SmJ j f → (∀ k : Fin (N + 1), gelfandInvariantTrace (eH s j) k f = g k • f) →
     gelfandInvariantTrace (eH s j) m f = MvPolynomial.eval g P • f
-def S.DualWeightGelfandInvariants : Prop := ∀ (N d : ℕ) (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ) (a : Fin N → ℤ) (hw : DefiniteUnitaryGroup.IsHighestWeightRep a ξ),
-  S.PerelomovPopovGeneratingIdentity (fun k => cW (UnitaryBaseChange.Wt.generalLinearCoefficientSystem hw) true false k)
-    (Finset.univ.val.map fun j => -((a j : ℂ) + AutomorphicRepresentationsGL.rhoB N j) + ((N : ℂ) - 1) / 2) ∧
-  S.PerelomovPopovGeneratingIdentity (fun k => cW (UnitaryBaseChange.Wt.generalLinearCoefficientSystem hw) false false k)
-    (Finset.univ.val.map fun j => ((a j : ℂ) + AutomorphicRepresentationsGL.rhoB N j) + ((N : ℂ) - 1) / 2)
 def S.PrincipalSeriesNonzero : Prop := ∀ (N : ℕ) (p : Fin N → ℤ × ℂ), ∃ f ∈ AutomorphicRepresentationsGL.principalSeriesKFinite (fun i => AutomorphicRepresentationsGL.chC (p i).1 (p i).2), f ≠ 0
 open Classical in
 def S.EmbeddingMatchesPlaceIndex : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) (d : LatticeDatumChoices E n) (τ : E →+* ℂ),

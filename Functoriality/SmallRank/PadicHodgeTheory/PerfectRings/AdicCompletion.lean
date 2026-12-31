@@ -275,7 +275,6 @@ theorem J0_iff (x : Ainf p) : x ∈ J0 p ↔ x.coeff 0 ∈ (Pf.O p).tI := by
 
 variable (p) in
 def e0 : Ainf p ≃+* AinfWithCoefficients p ℤ_[p] := RingEquiv.ofBijective (iR p ℤ_[p]) (BreuilKisin.BoundedProjections.iR_padicInt_bijective₂ (BreuilKisin.fn p))
-theorem e0_apply (a : Ainf p) : e0 p a = iR p ℤ_[p] a := rfl
 variable (p) in
 def eP : (Pf.O p).WittAwayP ≃+* RP p ℤ_[p] :=
   IsLocalization.ringEquivOfRingEquiv (M := Submonoid.powers (p : WittVector p (Pf.O p).T))
@@ -395,8 +394,6 @@ def Pf.pm (B : Pf p) (n m : ℕ) : B.AmaxModPow m →ₗ[AmaxRing p] B.AmaxModPo
 
 namespace FunctorDescentStability
 variable (p)
-def Iso : Prop := ∀ {R : Type} [CommRing R] [Algebra (Ainf p) R] (F F' : Pf p ⥤ ModuleCat.{0} R),
-  (F ≅ F') → Good F → Good F'
 def AlmostIsoInvariance : Prop := ∀ {R : Type} [CommRing R] [Algebra (Ainf p) R] (F F' : Pf p ⥤ ModuleCat.{0} R) (a : F ⟶ F'),
   (∀ B : Pf p, B.IsTiltParameterTorsionFree → IsAlmostIso p (a.app B).hom) → (Good F ↔ Good F')
 def Ext : Prop := ∀ {R : Type} [CommRing R] [Algebra (Ainf p) R] (F₁ F₂ F₃ : Pf p ⥤ ModuleCat.{0} R)
@@ -621,12 +618,6 @@ def locallyConstantMulPow {m k : ℕ} (h : m ≤ k) : Lam p m ⟶ Lam p k :=
         map_add' := fun _ _ => LocallyConstant.ext fun _ => map_add (zmodMulPow h) _ _
         map_smul' := fun a φ => LocallyConstant.ext fun q => zmodMulPow_toZModPow_mul h a (φ q) }
     naturality _ _ _ := rfl }
-theorem locallyConstantMulPow_apply {m k : ℕ} (h : m ≤ k) (c : PerfectTestObject p) (φ : LocallyConstant (PrimeSpectrum c.A) (ZMod (p ^ m)))
-    (q) : DFunLike.coe (F := LocallyConstant (PrimeSpectrum c.A) (ZMod (p ^ k))) ((locallyConstantMulPow h).app c φ) q =
-      zmodMulPow h (φ q) := rfl
-theorem locallyConstantReduction_apply {m k : ℕ} (h : m ≤ k) (c : PerfectTestObject p) (φ : LocallyConstant (PrimeSpectrum c.A) (ZMod (p ^ k)))
-    (q) : DFunLike.coe (F := LocallyConstant (PrimeSpectrum c.A) (ZMod (p ^ m))) ((Lam.r h).app c φ) q =
-      zmodPowReduction₃ h (φ q) := rfl
 end
 end PerfectRingCohomology.Q
 end
@@ -648,8 +639,6 @@ theorem locallyConstantMulPow_comp_reduction (n m : ℕ) : locallyConstantMulPow
   change zmodPowReduction₃ (Nat.le_add_left m n) (zmodMulPow (Nat.le_add_left m n) (locallyConstantEval x q)) =
     PadicInt.toZModPow m ((p : ℤ_[p]) ^ n) * locallyConstantEval x q
   rw [zmodPowReduction_zmodMulPow, map_pow, map_natCast]
-theorem locallyConstantMulPow_comp_reduction_eq (n m : ℕ) : locallyConstantMulPow (p := p) (Nat.le_add_left m n) ≫ Lam.r (Nat.le_add_right n m) = 0 :=
-  lam_ext fun c x q => zmodPowReduction_zmodMulPow_eq_zero n m _
 theorem locallyConstantReduction_comp {k m n : ℕ} (h : m ≤ k) (h' : n ≤ m) : Lam.r (p := p) h ≫ Lam.r h' = Lam.r (h'.trans h) :=
   lam_ext fun c x q => red_red h h' _
 theorem locallyConstantReduction_refl (k : ℕ) : Lam.r (p := p) (le_refl k) = 𝟙 _ := lam_ext fun c x q => red_id _
@@ -933,8 +922,6 @@ end G
 
 theorem good_almostIso_stable : FunctorDescentStability.AlmostIsoInvariance p := fun F F' a hA => ⟨G.good_target_of_almostIso a hA, G.good_source_of_almostIso a hA⟩
 
-theorem good_iso : FunctorDescentStability.Iso p := fun F F' e hF => (good_almostIso_stable F F' e.hom fun B _ =>
-  G.almostIso_of_bijective _ ((ConcreteCategory.bijective_of_isIso (e.app B).hom))).1 hF
 end
 end PerfectRingCohomology
 end
@@ -1117,11 +1104,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 namespace G
 variable {R : Type} [CommRing R] [Algebra (Ainf p) R]
-
-abbrev sfm {M N : ModuleCat.{0} R} (J : Type) (f : M ⟶ N) : (J →₀ M) →ₗ[R] (J →₀ N) :=
-  Finsupp.mapRange.linearMap f.hom
-
-theorem sf_map_eq_sfm {M N : ModuleCat.{0} R} (J : Type) (f : M ⟶ N) (y : J →₀ M) : (sf R J).map f y = sfm J f y := rfl
 
 def zeroPreservingSection {M N : Type*} [Zero M] [Zero N] (f : M → N) : N → M :=
   fun z => by classical exact if z = 0 then 0 else if h : ∃ y, f y = z then Classical.choose h else 0

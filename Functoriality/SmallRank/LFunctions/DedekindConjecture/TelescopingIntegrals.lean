@@ -1158,10 +1158,6 @@ theorem localLowestTermTypeFirst_holds : LocalLowestTermTypeFirst := by
   obtain ⟨D⟩ := SimpleTraceFormula.SimpleSupercuspidal.ex_dat (SimpleSupercuspidalPlace.unif_r V hq)
   obtain ⟨t, hJ, hχ⟩ := SimpleSupercuspidalPlace.ex_t hn0 hq D
   exact ⟨t, SimpleSupercuspidalPlace.alg_f D t hχ, fun μ _ γ ξ hs hd hI => SimpleSupercuspidalPlace.core μ hn D hJ hχ hs hd hI⟩
-theorem localLowestTerm_holds : LocalLowestTerm := by
-  intro F _ _ v n _ _ μ _ hn0 hn
-  obtain ⟨t, h1, h2⟩ := localLowestTermTypeFirst_holds F v n hn
-  exact ⟨t, h1, fun γ ξ hs hd hI => h2 μ γ ξ hs hd hI⟩
 namespace SimpleSupercuspidalPlace
 theorem root_alg {P : ℂ[X]} (h0 : P ≠ 0) (hP : ∀ i, IsAlgebraic ℚ (P.coeff i)) {z : ℂ} (hz : P.eval z = 0) :
     IsAlgebraic ℚ z := by

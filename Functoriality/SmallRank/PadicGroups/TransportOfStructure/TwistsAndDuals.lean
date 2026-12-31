@@ -59,14 +59,4 @@ theorem cc_pull (h : IsNormPreservingLocalIso c) {a : Cl x} (ha : 0 < dm a) : cc
   refine cc_cl (h.good g) fun z => ?_
   show a.out.2.π (gm c (GeneralLinearGroup.scalar _ z)) = _
   rw [AutomorphicRepresentationsGL.Ld.gm_sc, k]; rfl
-theorem scalarProduct_map_of_injective {S T : Multiset (Cl x)} {f : Cl x → Cl y} (hf : Function.Injective f) : ip (S.map f) (T.map f) = ip S T := by
-  simp only [ip, Multiset.map_map, Function.comp_def, Multiset.count_map_eq_count' f T hf]
-theorem scalarProduct_map_pull {S T : Multiset (Cl x)} : ip (S.map (pull c.toRingHom)) (T.map (pull c.toRingHom)) = ip S T :=
-  scalarProduct_map_of_injective (pull_inj c)
-theorem twistDualCount_map_pull (h : IsNormPreservingLocalIso c) {S T : Multiset (Cl x)} (s : ℂ) : FF (S.map (pull c.toRingHom)) (T.map (pull c.toRingHom)) s = FF S T s := by
-  have e1 : (S.map (pull c.toRingHom)).map (tw (nu y s)) = (S.map (tw (nu x s))).map (pull c.toRingHom) := by
-    simp only [Multiset.map_map, Function.comp_def, tw_pull, nu_pull h]
-  have e2 : (T.map (pull c.toRingHom)).map mirrorClass = (T.map mirrorClass).map (pull c.toRingHom) := by
-    simp only [Multiset.map_map, Function.comp_def, pull_classDual]
-  rw [FF, FF, e1, e2, scalarProduct_map_pull]
 end BaseChangeAndInduction

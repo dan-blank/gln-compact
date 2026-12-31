@@ -633,36 +633,6 @@ open DworkFamily.DworkGeometryAllRanks DworkFamily.DworkGeometryAllRanks.DworkGe
 def ReductionRankSubOneLe : Prop := ∀ (l : ℕ) [Fact l.Prime] (n : ℕ) (A : GL (Fin n) (Ol l)),
   ((DworkFamily.rd A).val - 1).rank ≤ ((DworkFamily.gn A).val - 1).rank
 
-def PicardLefschetzEllAdic : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (M : ℕ) (hM : 1 ≤ M) (n u : ℕ), DworkFamily.IsDworkParameterAnyRank (M + 1) n u →
-  ¬ l ∣ M + 1 → T.FermatFibreRankVanishing l hM n u j → ∀ (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : DworkFamily.GK), t0 ^ (M + 1) = 1 →
-    MoretBaillyTheory.DecOn p g Set.univ id → g DworkFamily.tt = DworkFamily.tt → ((DworkFamily.gn (integralMonodromy₂ hM l j n u g)).val - 1).rank ≤ 1
-
-def PointwiseFixedSubspaceExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (M : ℕ) (hM : 1 ≤ M) (n u : ℕ), DworkFamily.IsDworkParameterAnyRank (M + 1) n u →
-  ¬ l ∣ M + 1 → T.FermatFibreRankVanishing l hM n u j → ∀ (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : DworkFamily.GK), t0 ^ (M + 1) = 1 →
-    MoretBaillyTheory.DecOn p g Set.univ id → g DworkFamily.tt = DworkFamily.tt →
-    ∃ W : Submodule (Ql l) (V l (xK hM) (M - 1)), (∀ w ∈ W, pb l (aG hM g) (M - 1) w = w) ∧
-      Module.finrank (Ql l) (SymmetrisedEigenspaceAllRanks l (aK hM) j (DworkFamily.labelNat (M + 1) n u) n u (M - 1)) ≤
-        Module.finrank (Ql l) ↥(W ⊓ SymmetrisedEigenspaceAllRanks l (aK hM) j (DworkFamily.labelNat (M + 1) n u) n u (M - 1)) + 1
-
-def PicardLefschetzEllAdicOfCore : Prop := PointwiseFixedSubspaceExists → PicardLefschetzEllAdic
-def FamilyPicardLefschetzOfEllAdic : Prop := ReductionRankSubOneLe → PicardLefschetzEllAdic → DworkFamilyPicardLefschetz
-
-def PicardLefschetzUnipotent : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (M : ℕ) (hM : 1 ≤ M) (n u : ℕ), DworkFamily.IsDworkParameterAnyRank (M + 1) n u →
-  ¬ l ∣ M + 1 → T.FermatFibreRankVanishing l hM n u j → ∀ (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : DworkFamily.GK), t0 ^ (M + 1) = 1 →
-    MoretBaillyTheory.DecOn p g Set.univ id → g DworkFamily.tt = DworkFamily.tt →
-    ((DworkFamily.gn (integralMonodromy₂ hM l j n u g)).val - 1).rank ≤ 1 ∧ ((DworkFamily.gn (integralMonodromy₂ hM l j n u g)).val - 1) ^ 2 = 0
-
-def VanishingSubspaceUnipotent : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (M : ℕ) (hM : 1 ≤ M) (n u : ℕ), DworkFamily.IsDworkParameterAnyRank (M + 1) n u →
-  ¬ l ∣ M + 1 → T.FermatFibreRankVanishing l hM n u j → ∀ (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ t0) (g : DworkFamily.GK), t0 ^ (M + 1) = 1 →
-    MoretBaillyTheory.DecOn p g Set.univ id → g DworkFamily.tt = DworkFamily.tt →
-    ∃ W : Submodule (Ql l) (V l (xK hM) (M - 1)), (∀ w ∈ W, pb l (aG hM g) (M - 1) w = w) ∧
-      Module.finrank (Ql l) (SymmetrisedEigenspaceAllRanks l (aK hM) j (DworkFamily.labelNat (M + 1) n u) n u (M - 1)) ≤
-        Module.finrank (Ql l) ↥(W ⊓ SymmetrisedEigenspaceAllRanks l (aK hM) j (DworkFamily.labelNat (M + 1) n u) n u (M - 1)) + 1 ∧
-      ∀ v ∈ SymmetrisedEigenspaceAllRanks l (aK hM) j (DworkFamily.labelNat (M + 1) n u) n u (M - 1), pb l (aG hM g) (M - 1) v - v ∈ W
-
-def PicardLefschetzOfVanishingSubspace : Prop := VanishingSubspaceUnipotent → PicardLefschetzUnipotent
-def UnipotentFamilyOfPicardLefschetz : Prop := ReductionRankSubOneLe → PicardLefschetzUnipotent → DworkFamilyPicardLefschetzUnipotent
-
 end DworkFamily.DworkPicardLefschetz
 end
 end

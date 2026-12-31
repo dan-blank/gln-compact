@@ -7,15 +7,6 @@ noncomputable section
 namespace UnitaryBaseChange.DualCoefficientModule
 open UnitaryBaseChange.UnitaryModuleCohomology
 theorem standardInner_apply {J : Type} [Fintype J] (x y : J → ℂ) : ipU J x y = ∑ p, starRingEnd ℂ (x p) * y p := rfl
-theorem standardInner_posDef (J : Type) [Fintype J] : LocalHarmonicAnalysis.PD (ipU J) := by
-  refine ⟨fun x hx => ?_, fun x y => ?_⟩
-  · obtain ⟨p, hp⟩ := Function.ne_iff.1 hx
-    have e : ipU J x x = ((∑ q, Complex.normSq (x q) : ℝ) : ℂ) := by
-      rw [standardInner_apply]; push_cast; exact Finset.sum_congr rfl fun q _ => (Complex.normSq_eq_conj_mul_self).symm
-    rw [e, Complex.ofReal_re]
-    exact Finset.sum_pos' (fun q _ => Complex.normSq_nonneg _) ⟨p, Finset.mem_univ p, Complex.normSq_pos.2 hp⟩
-  · simp only [standardInner_apply, map_sum, map_mul, Complex.conj_conj]
-    exact Finset.sum_congr rfl fun q _ => mul_comm _ _
 theorem standardInner_toLin_conjTranspose {J : Type} [Fintype J] [DecidableEq J] (A : Matrix J J ℂ) (v u : J → ℂ) :
     ipU J (Matrix.toLin' A v) u = ipU J v (Matrix.toLin' Aᴴ u) := by
   simp only [standardInner_apply, Matrix.toLin'_apply, mulVec, dotProduct, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum,

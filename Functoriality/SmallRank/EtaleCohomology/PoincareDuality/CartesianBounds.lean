@@ -199,9 +199,6 @@ theorem cpt_van_lift {i : X ⟶ Y} (hlift : ∀ x : GPt Y, x.pt ∈ Set.range i 
     exact cpt_isZero_of_isCartesianOfDegree hc h0
   · exact hL x hx
 
-theorem cpt_lift_open (j : W ⟶ X) [IsOpenImmersion j] :
-    ∀ x : GPt X, x.pt ∈ Set.range j → ∃ y : Sp x.Ω ⟶ W, y ≫ j = x.x := cpt_lift_pt j
-
 theorem cpt_lift_section {A S : SmallScheme₂} {ι : Type} {f : A ⟶ S} {t : ι → Γ(A, ⊤)} (h : IsAff f t) (σ : S ⟶ A)
     (hσ : σ ≫ f = 𝟙 S) (s : ι → Γ(S, ⊤)) (hs : ∀ i, fn σ (t i) = s i) :
     ∀ x : GPt A, x.pt ∈ Set.range σ → ∃ y : Sp x.Ω ⟶ S, y ≫ σ = x.x := by
@@ -254,9 +251,6 @@ theorem bdd_of_isExt0_of_bdd {j : X ⟶ Y} [IsOpenImmersion j] {K : D Λ X} {L :
   exact ⟨a, isGE_of_isExt0 h a⟩
 
 theorem cpt_id_isPush (K : D Λ X) : (DerivedArrowOver.id K).IsPush := (DerivedArrowOver.isPush_iff_isCartesianOfDegree _).2 (DerivedArrowOver.id_isCartesianOfDegree K)
-
-theorem isPush_of_isCartesianOfDegree_id {K L : D Λ X} {φ : DerivedArrowOver (𝟙 X) 0 K L} (h : φ.IsCartesianOfDegree) : φ.IsPush :=
-  (DerivedArrowOver.isPush_iff_isCartesianOfDegree _).2 h
 
 end EtaleCohomologyTheory
 end

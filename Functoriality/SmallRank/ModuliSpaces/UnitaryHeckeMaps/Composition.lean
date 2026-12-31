@@ -81,9 +81,6 @@ theorem heckeMap_comp_over_dedekind (cl : _root_.UnitaryShimuraModels.FlatClosur
   exact ⟨(equalizer.lift w (pt_eq lc en rc o₁ ha hb hc hK s hs w hw)).base t, by
     rw [← Scheme.Hom.comp_apply, equalizer.lift_ι]; exact ht⟩
 
-theorem heckeCompR_of_level_rel_calculus (cl : _root_.UnitaryShimuraModels.FlatClosureGenericFibre) (lc : LevelStructureCalculus) (en : Entry) (rc : RelCalc) : HeckeCompR :=
-  heckeMap_comp_over_dedekind cl lc en rc
-
 end MiddleDegreeVanishing.SG
 end
 end

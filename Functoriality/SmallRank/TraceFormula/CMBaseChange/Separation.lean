@@ -526,9 +526,3 @@ theorem _root_.UnitaryWhittaker.R.tri : TTri := by
 end UnitaryWhittaker.R.CMSeparation
 end
 end
-section
-namespace UnitaryWhittaker.R
-theorem tri' : TTri := tri
-theorem sepx' : CMPlaceDictionary → TraceCuspidalExpansion → CMSeparationExpansion := cmSeparationExpansion_of_cmPlaceDictionary
-end UnitaryWhittaker.R
-end

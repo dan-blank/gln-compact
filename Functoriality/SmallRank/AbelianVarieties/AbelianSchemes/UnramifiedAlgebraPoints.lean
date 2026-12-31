@@ -981,7 +981,6 @@ open FiniteSubgroupOrder
 theorem ordCalc_of_ordTor (hI : IsogOf) (hb : PointBaseChange) (ht : OrdTor) : OrdCalc :=
   OrdCalc_of (OrdIdem_of (KerRep_of hI) idemZ_holds) ht hb
 
-theorem frob_of_frobV (hI : IsogOf) (hV : FrobeniusVerschiebungExists) (hP : FrobeniusPullbackPower) : Frob := Frob_of hI hV hP
 end UnitaryShimuraModels
 end
 end

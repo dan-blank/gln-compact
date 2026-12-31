@@ -757,9 +757,6 @@ def matrixConjAlgEquiv {F : Type} [Field F] (g : GL (Fin N) F) : Matrix (Fin N) 
         simp [Algebra.algebraMap_eq_smul_one] }
     (by ext1 m; simp [mul_assoc]) (by ext1 m; simp [mul_assoc])
 
-theorem matrixConjAlgEquiv_apply {F : Type} [Field F] (g : GL (Fin N) F) (m : Matrix (Fin N) (Fin N) F) :
-    matrixConjAlgEquiv g m = g.val * m * (g⁻¹).val := rfl
-
 theorem exists_spl (ψ : Spl B N w) (h : UnitarySimilitudeGroupType B C) : ∃ ψ₁ : Spl B N w, ∀ δ, cw ψ₁ (h * δ * h⁻¹) = cw ψ δ := by
   refine ⟨ψ.trans (matrixConjAlgEquiv (cwG ψ h)⁻¹), fun δ => ?_⟩
   have : ∀ x : UnitarySimilitudeGroupType B C, cw (ψ.trans (matrixConjAlgEquiv (cwG ψ h)⁻¹)) x = ((cwG ψ h)⁻¹).val * cw ψ x * (((cwG ψ h)⁻¹)⁻¹).val := fun x => rfl

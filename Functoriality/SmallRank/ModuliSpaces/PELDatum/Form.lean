@@ -593,10 +593,7 @@ theorem fO_injective : Function.Injective (orderToAlgebra Λ) := fun _ _ e => Su
 instance modO : Module (LatticeRightStarOrder Λ) (Ad k ⊗[k] B) := Module.compHom _
   ((RingHom.op (Algebra.TensorProduct.includeRight (R := k) (A := Ad k) (B := B)).toRingHom).comp
     (LatticeRightStarOrder Λ).subtype.toRingHom)
-theorem O_smul (o : LatticeRightStarOrder Λ) (y : Ad k ⊗[k] B) : o • y = y * 1 ⊗ₜ[k] o.1.unop := rfl
 def LatticeAsOrderModule : Submodule (LatticeRightStarOrder Λ) (Ad k ⊗[k] B) := { Λ with smul_mem' := fun o y hy => (o.2 y hy).1 }
-theorem mem_Lm {y} : y ∈ LatticeAsOrderModule Λ ↔ y ∈ Λ := Iff.rfl
-
 theorem mul_alg (a : k) (y : Ad k ⊗[k] B) : y * 1 ⊗ₜ[k] algebraMap k B a = a • y := by
   rw [Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul, mul_smul_comm, ← Algebra.TensorProduct.one_def, mul_one]
 theorem alg_cen {a : k} (h : MulOpposite.op (algebraMap k B a) ∈ LatticeRightStarOrder Λ) :

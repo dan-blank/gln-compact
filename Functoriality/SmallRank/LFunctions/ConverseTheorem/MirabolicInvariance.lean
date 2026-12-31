@@ -184,7 +184,6 @@ theorem sc_K {K : Type} [Field K] [NumberField K] {n : ℕ} {v : AdelicSymplecti
   · rw [ul, RankinSelbergTheory.RootExchange₂.toGL_eq' hsub]; exact hs.2
 variable {k : Fld} [NumberField k] {n : ℕ}
 def IsCloseToOneAtPlaces₂ {D : Dat k n} (L : D.L) (e : k) : Prop := ∀ u ∈ D.S, ‖toV u e - 1‖ ≤ (SymplecticTransfer.qv u)⁻¹ ^ (L u).r
-theorem val_localComponent_principalIdele (u : AdelicSymplecticBasics.Pl k) (e : kˣ) : (evU u (principalIdele₂ k e).2).val = toV u (e : k) := rfl
 theorem kap {D : Dat k n} (L : D.L) {e : kˣ} (he : IsCloseToOneAtPlaces₂ L (e : k)) :
     (Function.mulSupport fun v : SymplecticTransfer.Pf k D.S => (D.ω.loc v.1 (evU v.1 (principalIdele₂ k e).2) : ℂ)).Finite ∧
     (D.ω.χ ((principalIdele₂ k e).1, 1) : ℂ) * ∏ᶠ v : SymplecticTransfer.Pf k D.S, (D.ω.loc v.1 (evU v.1 (principalIdele₂ k e).2) : ℂ) = 1 := by
@@ -342,9 +341,6 @@ theorem phi_eq (H : Ctx L W) {ξ} (hξ : ξ ∈ Pif (LocalWhittakerSpaces D.φ))
     exact mul_mem (h0 u hu) (inv_mem (hγ u hu))
   show ser (GlobalWhittakerProduct₂ L true W ξ) ((rationalToAdelicGL₄ k _ γ0)⁻¹ * g) = _
   rw [e, U_gam H hξ _ hd hγ]
-theorem inRamifiedLevel_one : InRamifiedLevel L (1 : G k (n + 1)) := fun u _ => by
-  show cp u 1 ∈ _
-  rw [map_one]; exact one_mem _
 theorem automorphicExtension_eq_whittakerSeries₂ (H : Ctx L W) {ξ} (hξ : ξ ∈ Pif (LocalWhittakerSpaces D.φ)) (g) (hg : InRamifiedLevel L g) : Phi L W ξ g = ser (GlobalWhittakerProduct₂ L true W ξ) g := by
   rw [phi_eq H hξ 1 g (by simpa using hg), map_one, inv_one, one_mul]
 theorem phi_rat (H : Ctx L W) {ξ} (hξ : ξ ∈ Pif (LocalWhittakerSpaces D.φ)) (η : GL (Fin (n + 1)) k) {g}

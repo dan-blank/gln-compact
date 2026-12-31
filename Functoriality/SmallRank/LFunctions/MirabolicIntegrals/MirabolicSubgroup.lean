@@ -55,7 +55,6 @@ theorem blockEmbedding_mul_unipotentColumn (h : G K n) (x : AdelicRowVector K (F
 theorem columnAction_mul (a b : G K n) (x : AdelicRowVector K (Fin n)) : cv (a * b) x = cv a (cv b x) := by
   simp only [cv, map_mul, Units.val_mul, mulVec_mulVec]
 theorem columnAction_one (x : AdelicRowVector K (Fin n)) : cv (1 : G K n) x = x := by simp [cv]
-theorem columnAction_add (h : G K n) (x y : AdelicRowVector K (Fin n)) : cv h (x + y) = cv h x + cv h y := mulVec_add _ _ _
 theorem cv_eq_act_iT_inv (h : G K n) (x : AdelicRowVector K (Fin n)) : cv h x = act x (iT h⁻¹) := by
   show _ = x ᵥ* adelicMatrixHom₂ (iT h⁻¹)
   rw [show adelicMatrixHom₂ (iT h⁻¹) = (adelicMatrixHom₂ h)ᵀ by

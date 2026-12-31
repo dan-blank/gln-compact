@@ -73,7 +73,6 @@ def FrobeniusSchurSign : Prop := ∀ (k : Fld) [NumberField k], TotallyRealFunct
 def FrobeniusSchurCM : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k], FSk k
 def A1c : Prop := ∀ (k : Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → ∀ (π Y : UC k) (X : Multiset (UC k)), π.1.1 = 3 → Tm {π} →
   (∀ᶠ v in cofinite, saI X v = tens (sa π v) (sa π v)) → (∀ᶠ v in cofinite, sa Y v = (sa π v).map fun a => (sa π v).prod * a⁻¹) → Y ∈ X
-def sy2 (f : ℂ → ℂ → ℂ) (a b c : ℂ) : Multiset ℂ := {f a a, f b b, f c c, f a b, f a c, f b c}
 def Lift {k : Fld} [NumberField k] (π : UC k) (s r s' r' : Multiset ℂ → Multiset ℂ) : Prop := ∃ S : Multiset (UC k),
   (∀ v, RamanujanSelberg.sph π v → AllSphericalAt S v ∧ saI S v + r (sa π v) = s (sa π v)) ∧ ∀ τ, inI S τ + r' (RamanujanSelberg.inf π τ) = s' (RamanujanSelberg.inf π τ)
 def A1 : Prop := ∀ (k : Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → ∀ π : UC k, π.1.1 = 3 → Tm {π} →
@@ -206,11 +205,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory 
 def IsSym2F (x : Pt) (φ ψ : Par x) : Prop := ∃ (V : WeilDeligneRep₂ x.k x.P ℂ 3) (U : WeilDeligneRep₂ x.k x.P ℂ 6) (P : Matrix (Fin 3 × Fin 3) (Fin 6) ℂ),
   V.IsFrobeniusSemisimple ∧ V.par = φ ∧ U.par = ψ ∧ Function.Injective P.mulVec ∧ (∀ i j c, P (i, j) c = P (j, i) c) ∧
   (∀ w, (V.ρ w ⊗ₖ V.ρ w) * P = P * U.ρ w) ∧ (V.N ⊗ₖ (1 : Mat 3 ℂ) + (1 : Mat 3 ℂ) ⊗ₖ V.N) * P = P * U.N
-def A1x : Prop := ∀ (k : Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → ∀ π : UC k, π.1.1 = 3 → ∃ (S : TotallyRealAndCMFunctoriality.FormalIsobaricSum k) (Y : UC k) (ω : Hecke k),
-  TotallyRealAndCMFunctoriality.Unitary S ∧ TotallyRealAndCMFunctoriality.rank S = 6 ∧ π.1.2.IsCC ω ∧ Y.1.1 = 3 ∧ HEq Y.1.2 (π.1.2.dual.tw ω) ∧
-  (∀ v, IsSym2F (ptV k v) ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v) ((TotallyRealAndCMFunctoriality.isobaricLocalParameters S).fin v)) ∧
-  (IsTotallyReal k → ∀ w, (TotallyRealAndCMFunctoriality.isobaricLocalParameters S).re w + (TotallyRealAndCMFunctoriality.cuspidalLocalParameters Y).re w = tenP (l := locR) ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).re w) ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).re w)) ∧
-  ∀ w, (TotallyRealAndCMFunctoriality.isobaricLocalParameters S).co w + (TotallyRealAndCMFunctoriality.cuspidalLocalParameters Y).co w = ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).co w).bind fun a => ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).co w).map fun b => (a.1 + b.1, a.2 + b.2)
 end CyclicBaseChange.A
 end
 end

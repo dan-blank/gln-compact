@@ -182,7 +182,6 @@ section alg
 variable {r : ℕ} {m : Fin r → ℕ} (h : ∀ i, 0 < m i) {A : Type} [CommRing A]
 def rx (i : Fin r) : GL ((blks h).B i) A →* GL (Fin (m i)) A :=
   Units.map (Matrix.reindexAlgEquiv A A (blockOrderIso h i).symm.toEquiv).toMulEquiv.toMonoidHom
-theorem reindexBlock_val_apply (i) (l : GL ((blks h).B i) A) (a b) : (rx h i l).val a b = l.val (blockOrderIso h i a) (blockOrderIso h i b) := rfl
 theorem det_reindexBlock (i) (l : GL ((blks h).B i) A) : (rx h i l).val.det = l.val.det :=
   Matrix.det_reindexAlgEquiv A A (blockOrderIso h i).symm.toEquiv l.val
 theorem inParabolic_iff_levi (l : ∀ i, GL ((blks h).B i) A) (p) : (blks h).HasLeviComponent l p ↔ HasLeviBlocks p fun i => rx h i (l i) := by

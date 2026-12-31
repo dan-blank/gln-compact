@@ -312,9 +312,6 @@ def LevInj : Prop := ∀ (S T Γ 𝒢 : Type) [CommRing S] [CommRing T] [Algebra
   (L'.K.subgroupOf L.K).FiniteIndex → IsUnit ((L'.K.subgroupOf L.K).index : S) →
   (∀ k : L'.K, (L'.χ k : S) = L.χ ⟨k.1, h k.2⟩) → (∀ t, a.op t = a'.op t) →
   ∀ j, ∃ f : coh a N ι j →ₗ[T] coh a' N ι j, Function.Injective f
-def FinSieg : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (k : Type) [Field k] [Finite k]
-  (K : Subgroup (UUa E)) (j : ℕ), UnitaryLift.Unr E → IsLevelUnitary K →
-  Finite (groupCohomology (Rep.res (siegel E).subtype (coef (Level.triv k K).scalarHeckeAction k (unitaryRationalToAdelic E))) j)
 end ArithmeticGroupCohomology
 end
 end

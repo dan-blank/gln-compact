@@ -1,4 +1,9 @@
-import Functoriality.SmallRank.Assembly.MainTheorems.Main
+import Functoriality.SmallRank.Assembly.MainTheorems.SelbergRamanujan
+import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.PrincipalSeriesExponent
+import Functoriality.SmallRank.Assembly.CuspForms.DefinitionComparison
+import Functoriality.SmallRank.LFunctions.ArtinConjecture.ArtinDedekind
+import Functoriality.SmallRank.LFunctions.SatoTate.RankTwoProducts
+import Functoriality.SmallRank.LFunctions.SatoTate.HeckeCharacterSatake
 namespace ModusPonensForm
 open AutomorphicTensorProduct.TensorProductFromCohomology
 theorem tensorProduct_hypotheses_of (O : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : _root_.AutomorphicTensorProduct.In := ⟨jacquet_shalika_holds, rankinSelberg_partial_holds, rankinSelberg_entire_holds, rankinSelberg_functional_equation_holds, godement_jacquet_holds, archMultiplicativityGLnGL2_holds, uniformPairGammaStability_holds, gammaComparisonOfEqualSatake_holds, weakProductFinitePlacesNonunitary_statement_holds, SP_gammaComparisonOverExtensions, EN_supportCharsFromGamma, SP_unitaryIsobaricStrongMultiplicityOne, global_property_holds, exponent_finite_place_holds, weakLiftFormalProperties_holds, lifting_first_property_holds, local_normalization_property_holds, archimedean_property_holds, converse_theorem_holds, twist_property_holds, weak_baseChange_holds, weak_automorphicInduction_holds, baseChange_descent_holds, local_support_property_holds, local_baseChange_holds, tame_generalLinear_holds, local_baseChange_second_holds, rankinSelberg_third_hypothesis, rankinSelbergPoleEitherOrder_holds⟩
@@ -23,10 +28,8 @@ theorem tensorProduct_auxiliary_of (O : _root_.UnitarySimilitudeShimura.GaloisRe
 theorem nonvanishing_of_globalHypothesis (O : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : _root_.AutomorphicTensorProduct.NonVan := UnitaryConverseTheorem.nonVanU unitary_lift_holds (tensorProduct_hypotheses_of O) fieldConstructions_holds₂
 theorem coreStatement_of_globalHypothesis (O : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : _root_.AutomorphicTensorProduct.Core := ⟨(tensorProduct_hypotheses_of O), (tensorProduct_auxiliary_of O), (nonvanishing_of_globalHypothesis O), maass_baseChange_holds⟩
 theorem ga1 : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary := AutomorphicTensorProduct.TensorProductFromCohomology.SC_GA1 (AutomorphicTensorProduct.hasCoh AutomorphicTensorProduct.etCoh)
-theorem selberg_ramanujan_maass_of_GA1 : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary → (MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod := fun h => AutomorphicTensorProduct.final (coreStatement_of_globalHypothesis h)
 theorem main_theorem_of_hypothesis : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary → TotallyRealAndCMFunctoriality.FunctorialityTheorems := fun h =>
   TotallyRealFunctoriality.theoremC ⟨coreStatement_of_globalHypothesis h, galois_representation_property_of h, CMBaseChange.parahoricTensorTransfer_holds (lifting_hypotheses_bundle_of h) (lifting_hypotheses_bundle_of h).core (lifting_initial_case_of h) weakProductFinitePlacesNonunitary_statement_holds EN_supportCharsFromGamma isobaric_patching_holds,
     PolarisedDeformation.baseChangeForTwistsUniform_of_out ((lifting_hypotheses_bundle_of h).bOut clozel_unitary_holds (LocalLanglandsCorrespondence.inp (coreStatement_of_globalHypothesis h) BaseChangeAndInduction.Main.archimedeanBaseChange_holds (galois_representation_property_of h)).h90 isobaric_patching_holds),
     UnitaryWhittaker.nonVanS_all unitary_lift_holds (tensorProduct_hypotheses_of h) fieldConstructions_holds₂, ArchimedeanWhittakerTheory.mbX, UnitaryWhittaker.A.archB2⟩
-theorem final : (MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod := selberg_ramanujan_maass_of_GA1 ga1
 end ModusPonensForm

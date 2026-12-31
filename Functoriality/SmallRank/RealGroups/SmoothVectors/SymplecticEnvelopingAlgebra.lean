@@ -33,7 +33,6 @@ def pi : M n →ₗ[ℝ] 𝔤 n where
   map_smul' c A := Subtype.ext (by simp)
 theorem pi_val (A : M n) : (pi A).val = A + J (Fin n) ℝ * (Aᵀ * J (Fin n) ℝ) := rfl
 theorem pi_g (X : 𝔤 n) : pi X.val = (2 : ℝ) • X := Subtype.ext (by rw [pi_val, g_eq, two_smul]; rfl)
-theorem pi_one : pi (1 : M n) = 0 := Subtype.ext (by simp [pi_val, J_squared])
 theorem pi_tr (A : M n) : (pi Aᵀ).val = (pi A).valᵀ := by simp [pi_val, J_transpose, Matrix.mul_assoc]
 theorem symplecticProjection_commutator (Y : 𝔤 n) (A : M n) : pi (Y.val * A - A * Y.val) = ⁅Y, pi A⁆ := Subtype.ext (by
   show _ = Y.val * (pi A).val - (pi A).val * Y.val
@@ -49,7 +48,6 @@ theorem incl_commutator_eq_incl_lie (X Y : 𝔤 n) : io X * io Y - io Y * io X =
 theorem incl_commutator_projected_matrix (Y : 𝔤 n) (A : M n) : io Y * j A - j A * io Y = j (Y.val * A - A * Y.val) := by
   rw [j_eq, j_eq, incl_commutator_eq_incl_lie, symplecticProjection_commutator]
 theorem j_g (X : 𝔤 n) : j X.val = (2 : ℝ) • io X := by rw [j_eq, pi_g]; exact map_smul _ _ _
-theorem j_one : j (1 : M n) = 0 := by rw [j_eq, pi_one]; exact map_zero _
 def up : M n →ₐ[ℝ] Matrix (I n) (I n) (U𝔤 n) := (Algebra.ofId ℝ (U𝔤 n)).mapMatrix
 @[simp] theorem up_apply (A : M n) (a b) : up A a b = algebraMap ℝ _ (A a b) := rfl
 abbrev sc (z : U𝔤 n) : Matrix (I n) (I n) (U𝔤 n) := diagonal fun _ => z
@@ -130,7 +128,6 @@ theorem Φ_up (A : M n) (z) : Φ (up A * sc z) = j A * z := by
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
   rw [show single a b (A a b) = A a b • single a b (1 : ℝ) by simp, map_smul]
   simp [← Algebra.smul_def]
-theorem Φ_sc (z : U𝔤 n) : Φ (sc z) = 0 := by simpa [j_one] using Φ_up 1 z
 theorem Φ_fil {d} {N : Matrix (I n) (I n) (U𝔤 n)} (h : ∀ a b, Fil d (N a b)) : Fil (d + 1) (Φ N) :=
   show ∑ a, ∑ b, io (pi (single a b 1)) * N a b ∈ EnvelopingFiltrationSubmodule _ from
   (EnvelopingFiltrationSubmodule _).sum_mem fun a _ => (EnvelopingFiltrationSubmodule _).sum_mem fun b _ => (h a b).mul (pi (single a b 1))
@@ -949,81 +946,6 @@ theorem avg {α : G → ℂ} (c : Continuous α) (s : HasCompactSupport α) : �
   refine (pow_le_pow_left' b 2).trans ?_
   rw [mul_pow, mul_assoc]; gcongr
   simpa using cs_sq (μ.restrict (tsupport α)) m
-theorem spread (N : Subgroup G) [LocallyCompactSpace N] (ν : Measure N) [ν.IsHaarMeasure] {F : G → ℝ≥0∞}
-    (mF : Measurable F) {B : Set G} (cB : IsCompact B) {C : ℝ≥0∞} (hC : C ≠ ∞)
-    (h1 : ∀ g, F g ≤ C * ∫⁻ x in B, F (g * x) ∂μ) (h2 : ∀ g, F g ≤ C * ∫⁻ y in B, F (y⁻¹ * g) ∂μ) :
-    ∃ (D : ℝ≥0∞) (S : Set G), D ≠ ∞ ∧ IsCompact S ∧ ∀ a,
-      F a ≤ D * ν {m | a⁻¹ * m * a ∈ B * B⁻¹} * ∫⁻ g in S * {a} * S, F g ∂μ := by
-  obtain ⟨B0, c0, n0⟩ := exists_compact_mem_nhds (1 : N)
-  have p0 : ν B0 ≠ 0 := (Measure.measure_pos_of_mem_nhds ν n0).ne'
-  have c0' : IsCompact ((↑) '' B0 : Set G) := c0.image continuous_subtype_val
-  set B1 := ((↑) '' B0 : Set G) * B with hB1
-  have c1 : IsCompact B1 := c0'.mul cB
-  refine ⟨(ν B0)⁻¹ * (C * C * μ B1), B1⁻¹ * ((↑) '' B0) ∪ B,
-    ENNReal.mul_ne_top (by simpa) (ENNReal.mul_ne_top (ENNReal.mul_ne_top hC hC) c1.measure_lt_top.ne),
-    (c1.inv.mul c0').union cB, fun a => ?_⟩
-  let Φ := fun g => ∫⁻ y in B1, F (y⁻¹ * g) ∂μ
-  have mΦ : Measurable Φ := Measurable.lintegral_prod_right' (f := fun p : G × G => F (p.2⁻¹ * p.1)) (by fun_prop)
-  let Z : Set (N × G) := {p | a⁻¹ * (p.1 : G)⁻¹ * p.2 ∈ B}
-  have mZ : MeasurableSet Z := (cB.isClosed.preimage (by fun_prop)).measurableSet
-  have k : ∀ m ∈ B0, F a ≤ C * C * ∫⁻ g, Z.indicator (fun p => Φ p.2) (m, g) ∂μ := fun m hm => by
-    have a1 : ∫⁻ y in B, F (y⁻¹ * a) ∂μ ≤ ∫⁻ y in B1, F (y⁻¹ * (m * a)) ∂μ := by
-      rw [← lintegral_indicator cB.measurableSet, ← lintegral_indicator c1.measurableSet,
-        ← lintegral_mul_left_eq_self (B1.indicator _) (m : G)]
-      refine lintegral_mono fun y => ?_
-      by_cases hy : y ∈ B
-      · rw [indicator_of_mem hy, indicator_of_mem (show m * y ∈ B1 from Set.mul_mem_mul ⟨m, hm, rfl⟩ hy)]; simp [mul_assoc]
-      · simp [hy]
-    have a2 : ∫⁻ y in B1, F (y⁻¹ * (m * a)) ∂μ ≤ C * ∫⁻ x in B, Φ (m * a * x) ∂μ := by
-      refine (lintegral_mono fun y => h1 _).trans ?_
-      rw [lintegral_const_mul' _ _ hC, lintegral_lintegral_swap (by fun_prop)]
-      simp only [Φ, mul_assoc, le_refl]
-    have a3 : ∫⁻ x in B, Φ (m * a * x) ∂μ = ∫⁻ g, Z.indicator (fun p => Φ p.2) (m, g) ∂μ := by
-      rw [← lintegral_indicator cB.measurableSet, ← lintegral_mul_left_eq_self (fun g => Z.indicator _ (m, g)) (m * a)]
-      refine lintegral_congr fun x => ?_
-      by_cases hx : x ∈ B
-      · rw [indicator_of_mem hx, indicator_of_mem (show _ ∈ Z by simpa [Z, mul_assoc] using hx)]
-      · rw [indicator_of_notMem hx, indicator_of_notMem (show _ ∉ Z by simpa [Z, mul_assoc] using hx)]
-    rw [← a3, mul_assoc]
-    exact (h2 a).trans (by gcongr; exact a1.trans a2)
-  set T : Set G := ((↑) '' B0) * {a} * B with hT
-  have cT : IsCompact T := (c0'.mul isCompact_singleton).mul cB
-  set v := ν {m | a⁻¹ * m * a ∈ B * B⁻¹}
-  have k2 : ∫⁻ m in B0, ∫⁻ g, Z.indicator (fun p => Φ p.2) (m, g) ∂μ ∂ν ≤ v * ∫⁻ g in T, Φ g ∂μ := by
-    rw [lintegral_lintegral_swap (f := fun m g => Z.indicator (fun p => Φ p.2) (m, g))
-      ((mΦ.comp measurable_snd).indicator mZ).aemeasurable,
-      ← lintegral_const_mul _ mΦ, ← lintegral_indicator cT.measurableSet]
-    refine lintegral_mono fun g => ?_
-    by_cases q : ∃ m0 ∈ B0, (m0, g) ∈ Z
-    · obtain ⟨m0, q0, q⟩ := q
-      rw [indicator_of_mem (show g ∈ T from ⟨_, Set.mul_mem_mul ⟨m0, q0, rfl⟩ rfl, _, q, by group⟩)]
-      refine (setLIntegral_le_lintegral _ _).trans ?_
-      rw [show (fun m => Z.indicator (fun p => Φ p.2) (m, g)) = {m | (m, g) ∈ Z}.indicator fun _ => Φ g from rfl,
-        lintegral_indicator_const (s := {m | (m, g) ∈ Z}) (measurable_prodMk_right mZ), mul_comm]
-      gcongr
-      rw [← measure_preimage_mul ν m0]
-      exact measure_mono fun m hm => ⟨_, q, _, inv_mem_inv.2 hm, by simp [mul_assoc]⟩
-    · rw [setLIntegral_congr_fun c0.measurableSet (g := fun _ => 0) fun m hm =>
-        indicator_of_notMem (fun z => q ⟨m, hm, z⟩) _]
-      simp
-  have k3 : ∫⁻ g in T, Φ g ∂μ ≤ μ B1 * ∫⁻ g in (B1⁻¹ * ((↑) '' B0) ∪ B) * {a} * (B1⁻¹ * ((↑) '' B0) ∪ B), F g ∂μ := by
-    have cS := (((c1.inv.mul c0').union cB).mul (isCompact_singleton (x := a))).mul ((c1.inv.mul c0').union cB)
-    rw [lintegral_lintegral_swap (by fun_prop), mul_comm, ← setLIntegral_const]
-    refine setLIntegral_mono' c1.measurableSet fun y hy => ?_
-    rw [← lintegral_indicator cT.measurableSet, ← lintegral_indicator cS.measurableSet,
-      ← lintegral_mul_left_eq_self (indicator (_ * _) F) y⁻¹]
-    refine lintegral_mono fun g => ?_
-    by_cases q : g ∈ T
-    · obtain ⟨_, ⟨m, hm, _, rfl, rfl⟩, b, hb, rfl⟩ := id q
-      rw [indicator_of_mem q, indicator_of_mem]
-      exact ⟨_, Set.mul_mem_mul (.inl (Set.mul_mem_mul (inv_mem_inv.2 hy) hm)) rfl, b, .inr hb, by simp [mul_assoc]⟩
-    · simp [q]
-  have k4 := setLIntegral_mono' (μ := ν) c0.measurableSet k
-  rw [setLIntegral_const, lintegral_const_mul' _ _ (ENNReal.mul_ne_top hC hC)] at k4
-  rw [mul_assoc, mul_assoc, ← ENNReal.mul_le_iff_le_inv p0 c0.measure_lt_top.ne, mul_comm]
-  refine k4.trans ?_
-  calc _ ≤ C * C * (v * (μ B1 * _)) := by gcongr; exact k2.trans (by gcongr)
-    _ = _ := by ring
 theorem tail {F : G → ℝ≥0∞} (mF : Measurable F) (fin : ∫⁻ g, F g ∂μ ≠ ∞) {S : Set G} (cS : IsCompact S) {a : ℝ → G}
     (h : Tendsto a atTop (cocompact G)) : Tendsto (fun t => ∫⁻ g in S * {a t} * S, F g ∂μ) atTop (𝓝 0) := by
   have c := fun t => ((cS.mul (isCompact_singleton (x := a t))).mul cS).measurableSet
@@ -1039,56 +961,6 @@ theorem tail {F : G → ℝ≥0∞} (mF : Measurable F) (fin : ∫⁻ g, F g ∂
   exact ht ⟨_, Set.mul_mem_mul (inv_mem_inv.2 hs) rfl, _, inv_mem_inv.2 hs', by simp [mul_assoc]⟩
 end abs
 variable {n : ℕ}
-theorem decay (σ : URep (Sp n ℝ)) (h2 : ∃ u, u ≠ 0 ∧ MemLp (σ.co u u) 2 (haarAny _)) {u u' : σ.E}
-    (hu : σ.IsKFiniteVector (Kre n) u) (hu' : σ.IsKFiniteVector (Kre n) u') :
-    (∃ C, ∀ H, Real.exp (AutomorphicComparison.weylVectorEval H) * ‖σ.co u u' (dgR H)‖ ≤ C) ∧ ∀ (a : ℝ → Fin n → ℝ) (i : Fin n),
-      Tendsto (fun t => a t i) atTop atTop →
-      Tendsto (fun t => Real.exp (AutomorphicComparison.weylVectorEval (a t)) * ‖σ.co u u' (dgR (a t))‖) atTop (𝓝 0) := by
-  have := WhittakerFunctionals.symplecticReal_haar_isMulRightInvariant (n := n) (haarAny _) inferInstance
-  have := locallyCompactSpace_closed_subgroup (unipotentRadicalSp_closed (n := n) (A := ℝ) (wtB n))
-  obtain ⟨α, a, a1, a2, a3, -, -, a4⟩ := HarishChandraAdmissibility.exists_smooth_conjInvariant_fixing_kFinite (haarAny _) (HarishChandraAdmissibility.symplecticMatrixGroup n) σ (fun b : Bool => if b then u else u')
-    (fun b => by cases b <;> simpa) univ_mem
-  have cα : Continuous α := by
-    rw [funext a2]; exact a1.continuous.comp (HarishChandraAdmissibility.symplecticMatrixGroup n).emb.continuous
-  obtain ⟨C, hC, av⟩ := avg (haarAny _) σ cα a3
-  have sym : ∀ x y g, ‖σ.co x y g‖ₑ = ‖σ.co y x g⁻¹‖ₑ := fun x y g => by
-    rw [WhittakerFunctionals.co_inv, ← ofReal_norm, ← ofReal_norm, RCLike.norm_conj]
-  have mF : Measurable fun g => ‖σ.co u' u g‖ₑ ^ 2 := (WhittakerFunctionals.co_cont σ u' u).measurable.enorm.pow_const 2
-  have fin : ∫⁻ g, ‖σ.co u' u g‖ₑ ^ 2 ∂haarAny _ ≠ ∞ := by
-    have := ((WhittakerFunctionals.orth σ _ h2).choose_spec.2 u' u u u).1.eLpNorm_lt_top
-    replace this := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (by simp) (by simp) this
-    simpa using this.ne
-  obtain ⟨D, S, hD, cS, b⟩ := spread (haarAny _) (HarishChandraXi₂.NN n) (HarishChandraXi₂.ν0 n) mF a3 hC (av u' u (a4 false))
-    (fun g => by simpa only [sym u' u, mul_inv_rev, inv_inv] using av u u' (a4 true) g⁻¹)
-  let K : Set (HarishChandraXi₂.NN n) := (↑) ⁻¹' (tsupport α * (tsupport α)⁻¹)
-  have cK : IsCompact K := (unipotentRadicalSp_closed (wtB n)).isClosedEmbedding_subtypeVal.isCompact_preimage (a3.mul a3.inv)
-  have hD' : D * HarishChandraXi₂.ν0 n K ≠ ∞ := ENNReal.mul_ne_top hD cK.measure_lt_top.ne
-  have k : ∀ H, (Real.exp (AutomorphicComparison.weylVectorEval H) * ‖σ.co u u' (dgR H)‖) ^ 2 ≤
-      (D * HarishChandraXi₂.ν0 n K * ∫⁻ g in S * {(dgR H)⁻¹} * S, ‖σ.co u' u g‖ₑ ^ 2 ∂haarAny _).toReal := fun H => by
-    have b := b (dgR H)⁻¹
-    have e := congrArg (fun m => m K) (HarishChandraXi₂.haar_map_torusConj (HarishChandraXi₂.ν0 n) H)
-    simp only [Measure.map_apply (HarishChandraXi₂.continuous_torusConj H).measurable cK.measurableSet, Measure.smul_apply, smul_eq_mul] at e
-    rw [inv_inv, ← sym] at b
-    erw [e] at b
-    refine (ENNReal.ofReal_le_iff_le_toReal (ENNReal.mul_ne_top hD'
-      ((setLIntegral_le_lintegral _ _).trans_lt fin.lt_top).ne)).1 ?_
-    rw [mul_pow, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
-    refine (mul_le_mul_right b _).trans (le_of_eq ?_)
-    have : ENNReal.ofReal (Real.exp (AutomorphicComparison.weylVectorEval H) ^ 2) * ENNReal.ofReal (Real.exp (-(2 * HarishChandraXi₂.rho H))) = 1 := by
-      rw [← ENNReal.ofReal_mul (by positivity), ← Real.exp_nat_mul, ← Real.exp_add]; simp [HarishChandraXi₂.rho]
-    rw [mul_left_comm D, mul_assoc, ← mul_assoc, this, one_mul]
-  refine ⟨⟨√(D * HarishChandraXi₂.ν0 n K * ∫⁻ g, ‖σ.co u' u g‖ₑ ^ 2 ∂haarAny _).toReal, fun H => Real.le_sqrt_of_sq_le ((k H).trans
-    (ENNReal.toReal_mono (ENNReal.mul_ne_top hD' fin) (by gcongr; exact Measure.restrict_le_self)))⟩, fun a i ha => ?_⟩
-  have t : Tendsto (fun t => (dgR (a t))⁻¹) atTop (cocompact _) := by
-    refine (hasBasis_cocompact.tendsto_right_iff).2 fun Q cQ => ?_
-    obtain ⟨M, hM⟩ := (cQ.image (continuous_symplectic_entry (n := n) (A := ℝ) (.inr i) (.inr i))).bddAbove
-    filter_upwards [(Real.tendsto_exp_atTop.comp ha).eventually_gt_atTop M] with t ht q
-    have := hM ⟨_, q, rfl⟩
-    simp only [IntegrableIdempotent.realDiagonal_inv, HeightCountXiIntegral.coe_realDiagonalTorus] at this
-    simp at this ht; linarith
-  have l := (ENNReal.tendsto_toReal (by simp)).comp (ENNReal.Tendsto.const_mul (tail _ mF fin cS t) (.inr hD'))
-  simp only [mul_zero, ENNReal.toReal_zero] at l
-  exact squeeze_zero (fun _ => by positivity) (fun t => Real.le_sqrt_of_sq_le (k _)) (by simpa using l.sqrt)
 end LocalHarmonicAnalysis.Hs
 end
 end
@@ -1377,71 +1249,8 @@ theorem Dat.all {lam : Fin n → ℕ}
       convert k1 i _ ih (if_neg hi) using 3
       funext j; by_cases e : j = i <;> simp [e]
   simpa using k2 Finset.univ
-theorem sum_mul_coweight_eq_sum_Iic (η : Fin n → ℝ) (i : Fin n) : ∑ j, η j * om i j = ∑ j ∈ Finset.Iic i, η j := by
-  rw [← Finset.filter_ge_eq_Iic, Finset.sum_filter]; simp [om]
-theorem simpleRootCombination_coweight_eq_sum_mul (η H : Fin n → ℝ) : ell (fun i => ∑ j, η j * om i j) H = ∑ j, η j * H j := by
-  conv_rhs => rw [← sum_simpleRoot_smul_coweight H]
-  simp only [ell, Finset.sum_apply, Finset.sum_mul, Finset.mul_sum, Pi.smul_apply, smul_eq_mul]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
-theorem orb_basis {u : σ.E} (hu : σ.IsKFiniteVector (Kre n) u) : ∃ (m : ℕ) (b : Fin m → σ.E), (∀ i, σ.IsKFiniteVector (Kre n) (b i)) ∧
-    ∀ k ∈ Kre n, ∃ c : Fin m → ℂ, (∀ i, ‖c i‖ ≤ ‖u‖) ∧ σ.ρ k u = ∑ i, c i • b i := by
-  let W := Submodule.span ℂ ((fun k => σ.ρ k u) '' (Kre n : Set _))
-  have : FiniteDimensional ℂ W := hu
-  have inv : ∀ k ∈ Kre n, ∀ x ∈ W, σ.ρ k x ∈ W := fun k hk x hx => by
-    induction hx using Submodule.span_induction with
-    | mem x hx => obtain ⟨k', h', rfl⟩ := hx; exact Submodule.subset_span ⟨k * k', mul_mem hk h', by simp only [map_mul]; rfl⟩
-    | zero => simp
-    | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
-    | smul a x _ hx => rw [map_smul]; exact Submodule.smul_mem _ a hx
-  let b := stdOrthonormalBasis ℂ W
-  refine ⟨_, fun i => b i, fun i => Submodule.finiteDimensional_of_le (S₂ := W) (Submodule.span_le.2 (by
-    rintro _ ⟨k, hk, rfl⟩; exact inv k hk _ (b i).2)), fun k hk => ?_⟩
-  let x : W := ⟨σ.ρ k u, Submodule.subset_span ⟨k, hk, rfl⟩⟩
-  refine ⟨fun i => inner ℂ (b i) x, fun i => (norm_inner_le_norm _ _).trans (le_of_eq ?_), ?_⟩
-  · rw [b.orthonormal.1 i, one_mul]; exact (σ.ρ k).norm_map u
-  · simpa using congrArg Subtype.val (b.sum_repr' x).symm
 end Hs
 open Hs AutomorphicRepresentationsGL.Sp SymplecticTransfer AdelicSymplecticBasics AutomorphicComparison
-theorem hecht_schmid_leading_exponents : HechtSchmidLeadingExponents := by
-  rintro n σ lam - ⟨h2, Y, L, hY, hL, hA⟩
-  let d : Dat σ := ⟨Y, L, hL⟩
-  refine ⟨{ν | (∃ (p : Equiv.Perm (Fin n)) (e : Fin n → ℤˣ), ν = fun i => ((e i : ℤ) : ℝ) * lam (p i)) ∧
-    ∀ i, ∑ j ∈ Finset.Iic i, ν j < 0}, fun _ h => h, fun η hη u u' hu hu' => ?_⟩
-  have nf : ∀ v v' H, ‖d.f v v' H‖ = Real.exp (weylVectorEval H) * ‖σ.co v v' (dgR H)‖ := fun v v' H => by simp [Dat.f]
-  have dc := fun v v' : d.Y => decay σ h2 ((hY _).1 v.2) ((hY _).1 v'.2)
-  have G := d.all (lam := lam) hA (μ := fun i => ∑ j, η j * Hs.om i j) (eq_top_iff.2 fun v _ v' =>
-    let ⟨C, h⟩ := (dc v v').1
-    ⟨C, 0, le_trans (by positivity) (h 0), fun H _ => by simpa [ell, nf] using h H⟩) (fun i w hw => by
-      obtain ⟨p, e, a, b⟩ := sort_ex lam w.1 w.2 i hw
-      have := hη _ ⟨⟨p, e, rfl⟩, a⟩ _ (cham_om i)
-      rwa [sum_mul_coweight_eq_sum_Iic, b] at this) fun i v v' H => by
-      rw [tendsto_zero_iff_norm_tendsto_zero]; simp only [nf]
-      exact (dc v v').2 _ i (by simpa [Hs.om] using tendsto_atTop_add_const_left _ (H i) tendsto_id)
-  obtain ⟨m, b, kb, hb⟩ := orb_basis hu
-  obtain ⟨m', b', kb', hb'⟩ := orb_basis hu'
-  choose C q c0 h using fun i j => (G ▸ Submodule.mem_top : (⟨b i, (hY _).2 (kb i)⟩ : d.Y) ∈ d.Gd _) ⟨b' j, (hY _).2 (kb' j)⟩
-  refine ⟨∑ i, ∑ j, ‖u‖ * ‖u'‖ * C i j, ∑ i, ∑ j, q i j, fun H hH k hk k' hk' => ?_⟩
-  obtain ⟨c, c1, e⟩ := hb k' hk'
-  obtain ⟨c', c1', e'⟩ := hb' k⁻¹ (inv_mem hk)
-  have : σ.co u u' (k * dgR H * k') = inner ℂ (σ.ρ k⁻¹ u') (σ.ρ (dgR H) (σ.ρ k' u)) := by
-    rw [WhittakerFunctionals.rho_adj, inv_inv, URep.co, map_mul, map_mul]; rfl
-  rw [this, e, e']
-  simp only [map_sum, map_smul, inner_sum, sum_inner, inner_smul_left, inner_smul_right, Finset.mul_sum, Finset.sum_mul]
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_))
-  have k := h i j H hH
-  rw [nf, simpleRootCombination_coweight_eq_sum_mul, ← le_div_iff₀' (Real.exp_pos _)] at k
-  have qq : q i j ≤ ∑ i, ∑ j, q i j := (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans
-    (Finset.single_le_sum (f := fun i => ∑ j, q i j) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))
-  have := c0 i j
-  rw [norm_mul, norm_mul, RCLike.norm_conj, Real.exp_sub]
-  calc _ ≤ ‖u‖ * (‖u'‖ * (C i j * Real.exp (∑ j, η j * H j) * (1 + ‖H‖) ^ (∑ i, ∑ j, q i j) / Real.exp (weylVectorEval H))) := by
-        gcongr
-        · exact c1 i
-        · exact c1' j
-        · refine k.trans ?_
-          gcongr; simp
-    _ = _ := by ring
 end LocalHarmonicAnalysis
 end
 end

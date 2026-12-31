@@ -156,9 +156,6 @@ theorem SQ_one : HasRelativeParabolicPattern I I' (1 : Matrix (Fin N) (Fin N) R)
     by_contra e
     exact h (Matrix.one_apply_ne e)
   subst this; exact ⟨rfl, le_rfl⟩
-theorem SQ_mul {A B : Matrix (Fin N) (Fin N) R} (hA : HasRelativeParabolicPattern I I' A) (hB : HasRelativeParabolicPattern I I' B) : HasRelativeParabolicPattern I I' (A * B) := fun a b h => by
-  obtain ⟨c, h1, h2⟩ := ex_mul h
-  exact ⟨(hA _ _ h1).1.trans (hB _ _ h2).1, (hA _ _ h1).2.trans (hB _ _ h2).2⟩
 theorem sA_SQ {A X B : Matrix (Fin N) (Fin N) R} (hA : HasRelativeParabolicPattern I I' A) (hX : sA I I' X) (hB : HasRelativeParabolicPattern I I' B) : sA I I' (A * X * B) := fun a b h => by
   obtain ⟨c, h1, h2⟩ := ex_mul h
   obtain ⟨d, h3, h4⟩ := ex_mul h1

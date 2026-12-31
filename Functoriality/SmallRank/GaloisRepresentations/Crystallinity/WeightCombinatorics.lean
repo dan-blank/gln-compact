@@ -245,20 +245,6 @@ end Crystallinity.TowerInductionStep
 end
 end
 section
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
-open AutomorphicRepresentationsGL (Cusp)
-noncomputable section
-namespace Crystallinity
-open PolarisedDeformation
-def CrystallineTwistInWeightRange : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π : Cusp K (Fin n)) (R R' : Rep n (Ol l))
-  (a : (K →+* ℂ) → Fin n → ℤ) (c b : ℕ), Odd n → 1 < n → IsUnitaryConjSelfDual π → π.Wt a → IsAttachedIntegerExponent π ι (hf n) R → Irr (Gal K) (red R) →
-  (∀ τ i, 0 ≤ a τ i + c ∧ a τ i + c + n ≤ b + 1) → (∀ g ∈ Gal K, eps l g ^ c • (gen R' g).val = (gen R g).val) →
-  ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P → PadicHodge.D.cris n l K P R ∧ TameTaylorWilesSystems.Box n b K P R'
-def CrystallineTwistReduction : Prop := Rmf → CrW → CrystallineTwistInWeightRange
-end Crystallinity
-end
-end
-section
 open scoped Matrix Classical Kronecker
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement
 set_option linter.unusedVariables false

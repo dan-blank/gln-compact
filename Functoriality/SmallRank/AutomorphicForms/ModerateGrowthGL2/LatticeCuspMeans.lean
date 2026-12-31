@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.Defs
 import Functoriality.SmallRank.Assembly.RamanujanSelbergGL2.Main
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.UniformGrowth
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.BumpFunctions
-import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.Smoothing
 section
 open NumberField MeasureTheory Set Filter Topology
 open scoped Matrix.Norms.Operator ContDiff
@@ -119,23 +118,6 @@ theorem csp_of_cuspidal {Φ : G1 K (Fin m) → ℂ} (h : SymplecticTransfer.Cusp
     refine LocalHarmonicAnalysis.FlathNumberField.adeleRingProduct_ext (fun w => (h.1 w a b hab).trans ?_) (fun w => (h.2.1 w a b hab).trans ?_)
       ((h.2.2 a b hab).trans ?_) <;> simp only [Matrix.one_apply] <;> split_ifs <;> rfl⟩
 
-theorem cu {φ : AdelicGLTwo₄ K → ℂ} (h : IsAdelicModerateCuspForm φ) : RankinSelbergTheory.Cu φ where
-  cont := h.cont
-  inv := h.inv
-  cuspidalTranslate g := fun b hb ν E q y => by
-    obtain ⟨c, -, hc⟩ := h.cen (aI (AutomorphicRepresentationsGL.tG g))
-    have key : ∀ x : AdelicGLTwo₄ K, φ (x * g) = c * φ (x * (pj g).1) := fun x => by
-      have e : x * g = scA (aI (AutomorphicRepresentationsGL.tG g)) * (x * (pj g).1) := by
-        calc x * g = x * (scA (aI (AutomorphicRepresentationsGL.tG g)) * (pj g).1) := by rw [adelicScalar_mul_normOneProj]
-          _ = _ := by rw [← mul_assoc, ← mul_assoc, AutomorphicRepresentationsGL.adelicScalar_comm (aI (AutomorphicRepresentationsGL.tG g)) x]
-      rw [e, hc]
-    have z := csp_of_cuspidal h.cusp b hb ν E q (y * pj g)
-    calc ∫ u in E, res1 (SymplecticTransfer.rt g φ) (u.1 * y) ∂ν = ∫ u in E, c * res1 φ (u.1 * (y * pj g)) ∂ν :=
-          integral_congr_ae (.of_forall fun u => by
-            show φ ((u.1 * y).1 * g) = c * φ (u.1 * (y * pj g)).1
-            rw [key, ← mul_assoc]; rfl)
-      _ = 0 := by rw [integral_const_mul, z, mul_zero]
-
 end GT.ArchimedeanLatticeCuspMeans
 end
 end
@@ -204,120 +186,4 @@ theorem ht_bd {A S : Set (GL (Fin m) (AdeleRingProduct K))} (hA : IsCompact A) (
 
 end GT.ArchimedeanLatticeCuspMeans
 end
-end
-section
-open NumberField MeasureTheory Set Filter Topology Matrix
-open scoped Pointwise Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace GT
-open AutomorphicRepresentationsGL hiding IsCusp
-open RankinSelbergTheory.A2
-open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct AdeleRingProduct φK jG aT pF)
-open LocalHarmonicAnalysis.CuspFormDecay (uX continuous_unipotentOfMatrix)
-variable {K : Type} [Field K] [NumberField K]
-
-theorem ArchimedeanLatticeCuspMeans.main2 {φ : AdelicGLTwo₄ K → ℂ} (h : IsAdelicModerateCuspForm φ) (hs : RankinSelbergTheory.Sm φ) (hu : HasUniformModerateGrowth₃ φ) : ∃ C, ∀ g : AdelicGLTwo₄ K, RankinSelbergTheory.ad g = 1 → ‖φ g‖ ≤ C := by
-  have hφ := ArchimedeanLatticeCuspMeans.cu h
-  obtain ⟨χ, hχ⟩ := LocalHarmonicAnalysis.FlathNumberField.exists_chi (K := K) (ι := Fin 2)
-  let P : LocalHarmonicAnalysis.FlathNumberField.KD (LocalHarmonicAnalysis.FlathNumberField.adK χ) (Fin 2) := ⟨LocalHarmonicAnalysis.FlathNumberField.AdelicMaximalCompact₂ K _, LocalHarmonicAnalysis.FlathNumberField.isCompact_adelicMaximalCompact₂ χ, LocalHarmonicAnalysis.FlathNumberField.iwasawa_adelicGL, hχ⟩
-  obtain ⟨Om, E, c, r, hOm, hE, hUT, hsg⟩ := LocalHarmonicAnalysis.FlathNumberField.siegel1 P
-  set S := (LocalHarmonicAnalysis.Red.dU '' E) * (P.K : Set (GL (Fin 2) (AdeleRingProduct K)))
-  have hS : IsCompact S := (hE.image LocalHarmonicAnalysis.Red.continuous_dU).mul P.cpt
-  have hCf : IsCompact ((pF (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) '' Om) * (pF (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) '' S) : Set (RankinSelbergTheory.GF K 2)) :=
-    (hOm.image (SymplecticTransfer.glMap_cont continuous_snd)).mul (hS.image (SymplecticTransfer.glMap_cont continuous_snd))
-  obtain ⟨U, hUo, hUf⟩ := h.lev
-  obtain ⟨Nb, hNb0, hNb⟩ := lev (0 : Fin 2) U hUo hCf
-  obtain ⟨Cb, hCb0, hCb⟩ := Aop_bd (K := K) (0 : Fin 2) Nb hOm hUT hS
-  obtain ⟨N0, hN0⟩ := hu
-  obtain ⟨C0, hC0⟩ := hN0 N0 _ hCf
-  set Om' : Set (GL (Fin 2) (AdeleRingProduct K)) := (fun p : (Fin (rk K 2) → ℝ) × GL (Fin 2) (AdeleRingProduct K) =>
-    uX (0 : Fin 2) (inc (RankinSelbergTheory.A2.LL K 2 Nb p.1)) * p.2) '' (Icc 0 1 ×ˢ Om)
-  have hOm' : IsCompact Om' := (isCompact_Icc.prod hOm).image
-    ((continuous_unipotentOfMatrix.comp (inc_cont.comp ((RankinSelbergTheory.A2.LL K 2 Nb).continuous.comp continuous_fst))).mul continuous_snd)
-  obtain ⟨Ch, hCh0, hCh⟩ := ArchimedeanLatticeCuspMeans.ht_bd hOm' hS
-  refine ⟨(2 * rk K 2) ^ N0 * (|C0| * (Ch * Cb * Real.exp (r + 2 * |c|)) ^ N0), fun g hg => ?_⟩
-  have hLd : (LocalHarmonicAnalysis.FlathNumberField.adK χ).LogDet₂ (jG g) = 0 := by
-    rw [LocalHarmonicAnalysis.FlathNumberField.AD.LogDet₂, LocalHarmonicAnalysis.FlathNumberField.det_jG_eq_vI_detA]; show LocalHarmonicAnalysis.FlathNumberField.LogIdeleNorm _ = 0
-    rw [LocalHarmonicAnalysis.FlathNumberField.LK_vI_eq_log_abI]; exact (congrArg Real.log hg).trans Real.log_one
-  obtain ⟨γ, u, hu, t, d, hd, k, hk, ht, hr, e⟩ := hsg (jG g) hLd
-  set g0 := rationalToAdelicGL₄ K _ γ * g
-  have eg0 : jG g0 = u * aT t * (LocalHarmonicAnalysis.Red.dU d * k) := by rw [map_mul, LocalHarmonicAnalysis.FlathNumberField.adelicEmbedding_rational_eq_map]; exact e
-  have hy : LocalHarmonicAnalysis.Red.dU d * k ∈ S := ⟨_, ⟨d, hd, rfl⟩, k, hk, rfl⟩
-  rw [show φ g = φ g0 from (h.inv γ g).symm]
-  have hf : g0.2 ∈ (pF (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) '' Om) * (pF (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) '' S) := by
-    have : g0.2 = pF (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) (jG g0) := rfl
-    rw [this, eg0, map_mul, map_mul, LocalHarmonicAnalysis.FlathNumberField.aT_F, mul_one]
-    exact ⟨_, ⟨u, hu, rfl⟩, _, ⟨_, hy, rfl⟩, rfl⟩
-  set D := t 0 - t 1
-  set T := r + |c| + (D + |c|)
-  have hc0 := abs_nonneg c
-  have hcD : -|c| ≤ D := by
-    have a1 := ht 0 1 (Fin.zero_le _)
-    have a2 := le_abs_self c
-    simp only [D]; linarith
-  have hσ := abs_le.1 hr
-  rw [Fin.sum_univ_two] at hσ
-  have hr0 : 0 ≤ r := (abs_nonneg _).trans hr
-  have hT0 : 0 ≤ T := by simp only [T]; linarith
-  have hT : ∀ i, |t i| ≤ T := fun i => by
-    have hD : D = t 0 - t 1 := rfl
-    refine abs_le.2 ?_
-    fin_cases i <;> simp only [T, Fin.zero_eta, Fin.mk_one] <;> constructor <;> linarith [hσ.1, hσ.2]
-  have hA : ‖Aop (0 : Fin 2) Nb g0‖ ≤ Cb * Real.exp (-D) := hCb g0 u hu t _ hy D eg0 fun x z hx hz => by
-    have hx0 : x = 0 := Fin.le_zero_iff.1 hx
-    have hz1 : z = 1 := by omega
-    rw [hx0, hz1]
-  have hder : ∀ s0 ∈ Icc (0 : Fin (rk K 2) → ℝ) 1,
-      ‖iteratedFDeriv ℝ N0 (RankinSelbergTheory.lc φ (uB (0 : Fin 2) (inc (RankinSelbergTheory.A2.LL K 2 Nb s0)) * g0)) 1‖ ≤ |C0| * (Ch * Real.exp T) ^ N0 := fun s0 h0 => by
-    set x := uB (0 : Fin 2) (inc (RankinSelbergTheory.A2.LL K 2 Nb s0)) * g0 with hx
-    have x2 : x.2 = g0.2 := by
-      show (uB (0 : Fin 2) (inc (RankinSelbergTheory.A2.LL K 2 Nb s0))).2 * g0.2 = _
-      rw [uB_inc_snd_eq_one, one_mul]
-    have ex : x = LocalHarmonicAnalysis.FlathNumberField.tG (uX (0 : Fin 2) (inc (RankinSelbergTheory.A2.LL K 2 Nb s0)) * u * aT t * (LocalHarmonicAnalysis.Red.dU d * k)) := by
-      have e3 : uX (0 : Fin 2) (inc (RankinSelbergTheory.A2.LL K 2 Nb s0)) * u * aT t * (LocalHarmonicAnalysis.Red.dU d * k) =
-          uX (0 : Fin 2) (inc (RankinSelbergTheory.A2.LL K 2 Nb s0)) * jG g0 := by rw [eg0]; simp only [mul_assoc]
-      rw [e3, RankinSelbergTheory.A2.ofAdelicGL_mul, LocalHarmonicAnalysis.FlathNumberField.tG_jG_eq_self]; rfl
-    have h1 := hC0 x.1 x.2 (x2 ▸ hf)
-    have h2 := hCh _ ⟨(s0, u), ⟨h0, hu⟩, rfl⟩ _ hy t T hT0 hT
-    rw [← ex] at h2
-    have h3 : 0 ≤ ArchimedeanWhittakerTheory.ht x.1 := by
-      have : ArchimedeanWhittakerTheory.ht x.1 = 1 + ‖RankinSelbergTheory.rI x.1‖ + ‖RankinSelbergTheory.rI x.1⁻¹‖ := rfl
-      rw [this]; positivity
-    calc _ ≤ C0 * ArchimedeanWhittakerTheory.ht x.1 ^ N0 := h1
-      _ ≤ |C0| * ArchimedeanWhittakerTheory.ht x.1 ^ N0 := mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)
-      _ ≤ _ := by gcongr
-  have h1 := ArchimedeanLatticeCuspMeans.bd_g0' hφ hs hUf N0 (0 : Fin 2) ⟨1, by decide⟩ hNb0 g0 (fun y hy' => hNb g0.2 hf y hy') hder
-  have e2 : (Ch * Real.exp T) ^ N0 * (Cb * Real.exp (-D)) ^ N0 = (Ch * Cb * Real.exp (r + 2 * |c|)) ^ N0 := by
-    rw [← mul_pow]; congr 1
-    rw [show r + 2 * |c| = T + -D by simp only [T]; ring, Real.exp_add T (-D)]; ring
-  refine h1.trans ?_
-  gcongr ?_ * ?_
-  calc |C0| * (Ch * Real.exp T) ^ N0 * ‖Aop (0 : Fin 2) Nb g0‖ ^ N0
-      ≤ |C0| * (Ch * Real.exp T) ^ N0 * (Cb * Real.exp (-D)) ^ N0 := by gcongr
-    _ = _ := by rw [mul_assoc, e2]
-
-theorem decM : DecM := fun K _ _ φ h hs hu => by
-  obtain ⟨C, hC⟩ := ArchimedeanLatticeCuspMeans.main2 h hs hu
-  refine ⟨C, fun g => ?_⟩
-  obtain ⟨c, hc1, hc⟩ := h.cen (aI (AutomorphicRepresentationsGL.tG g))
-  have := hc (pj g).1
-  rw [adelicScalar_mul_normOneProj] at this
-  rw [this, norm_mul, hc1, one_mul]
-  exact hC _ (RankinSelbergTheory.absDet_normOneProjection g)
-
-end GT
-end
-end
-section
-namespace GT
-theorem allRankTwoTempered_of_isTotallyReal_or_isCMField {K : Type} [Field K] [NumberField K] (t : NumberField.IsTotallyReal K ∨ NumberField.IsCMField K) : AllRankTwoTempered K :=
-  have h := AutomorphicTensorProduct.hasCoh AutomorphicTensorProduct.etCoh
-  allRankTwoTempered_of_supercuspidalCorrespondence (smfCoh h) (schCoh h) (H.c3twoCoh h) t
-theorem mainMod : MainMod := fun K _ _ t =>
-  have e := endM decM convM bump smoothingInheritsProperties_holds isoM K
-  have h := allRankTwoTempered_of_isTotallyReal_or_isCMField t
-  ⟨(e.1 (ramA h)).1, (e.1 (ramA h)).2, e.2.1 (selbergRealAdelic_of_tempered h), e.2.2 (selbergComplexAdelic_of_tempered h)⟩
-end GT
 end

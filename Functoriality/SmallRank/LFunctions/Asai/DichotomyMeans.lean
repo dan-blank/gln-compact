@@ -357,7 +357,6 @@ namespace CyclicBaseChange
 open A
 theorem asaiPole : AsaiPole := A.asaiPole A.asFMain corrEx A.modQ plK'
 theorem orthogonalSymplecticDichotomy_of_exteriorSquare (h : ExtSq) : OrthogonalSymplecticDichotomy := A.orthogonalSymplecticDichotomy_of_frobeniusSchurSign h (fS' A.op) ip' dual_cusp_form_properties plK' logEulerProductOrderEqMean_holds meanB corrEx modF
-theorem A.symmSquare_GL3_exact : A1x := a1x A.op (a1c' A.op) (tm5 A.op.op4.op3.op2.tensorSymmetricClause_cmField) dual_cusp_form_properties plK'
 end CyclicBaseChange
 end
 section

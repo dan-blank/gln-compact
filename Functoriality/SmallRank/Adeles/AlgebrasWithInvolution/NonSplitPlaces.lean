@@ -183,9 +183,6 @@ theorem transpose_jT_map_cw {J0 : Matrix (Fin N) (Fin N) ℤ} (hJ0 : J0ᵀ = J0)
 noncomputable def jU {J0 : Matrix (Fin N) (Fin N) ℤ} (hJJ : J0 * J0 = 1) (w : Pl E) :
     (Matrix (Fin N) (Fin N) (Ew E w))ˣ := ⟨jT J0 w, jT J0 w, jT_mul_self_eq_one hJJ w, jT_mul_self_eq_one hJJ w⟩
 
-theorem cj_jU_eq_jT_mul_mul_jT {J0 : Matrix (Fin N) (Fin N) ℤ} (hJJ : J0 * J0 = 1) (w : Pl E) (M) :
-    cj (jU hJJ w) M = jT J0 w * M * jT J0 w := rfl
-
 theorem exists_splitting_transport_involution {J0 : Matrix (Fin N) (Fin N) ℤ} (hJJ : J0 * J0 = 1) (h : conjPlace E w = u)
     (ψ : LocalAlgebraAt B u ≃ₐ[Ew E u] Matrix (Fin N) (Fin N) (Ew E u)) :
     ∃ ψ' : LocalAlgebraAt B w ≃ₐ[Ew E w] Matrix (Fin N) (Fin N) (Ew E w),

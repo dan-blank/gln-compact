@@ -642,12 +642,6 @@ theorem small_right {x k : Matrix (Fin 2) (Fin 2) (Fv w)} (hx : SmallM w s x) (h
     · simp [Matrix.one_apply_ne e]
   simpa using small_conj h1 hk hx
 
-theorem isIwahoriOrderElement_one : IsIwahoriOrderElement w (1 : Matrix (Fin 2) (Fin 2) (Fv w)) := by
-  refine ⟨fun i j => ?_, by simp⟩
-  by_cases e : i = j
-  · subst e; simp
-  · simp [Matrix.one_apply_ne e]
-
 theorem mem_iwahori_of_sub_one_small (hs : 0 < s) {a : GL (Fin 2) (Fv w)} (h : SmallM w s (a.val - 1)) :
     a ∈ TameTaylorWilesSystems.ParahoricHeckeTheory.ParahoricUnitGroup (Valued.v : Valuation (Fv w) _) (fun i : Fin 2 => i.val) := by
   have hlt : ∀ i j, Valued.v ((a.val - 1) i j) < 1 := fun i j => by

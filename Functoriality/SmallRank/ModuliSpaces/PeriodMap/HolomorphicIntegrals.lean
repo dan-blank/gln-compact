@@ -1076,11 +1076,6 @@ theorem differentiableOn_sv_of_isHol {P : Type} [NormedAddCommGroup P] [NormedSp
   refine differentiableOn_pi.2 fun k => ?_
   exact (hΨ R.V (R.s k)).2.mono fun p hp => ⟨hp, hm p hp⟩
 
-theorem continuousAt_sv_of_isHol {P : Type} [NormedAddCommGroup P] [NormedSpace ℂ P] (R : RC c X x₀) {D : Set P}
-    {Ψ : P → (Sp ℂ ⟶ X.A)} (hD : IsOpen D) (hΨ : IsHol D Ψ) (hm : ∀ p ∈ D, pt (Ψ p) ∈ R.V) {p : P}
-    (hp : p ∈ D) : ContinuousAt (fun p => sv R (Ψ p)) p :=
-  ((differentiableOn_sv_of_isHol R hΨ hm).differentiableAt (hD.mem_nhds hp)).continuousAt
-
 theorem kap_diff (R : RC c X x₀) {r : ℝ} (h1 : DifferentiableOn ℂ (LieFrameInverse d b R) (ball 0 r))
     (h2 : DifferentiableOn ℂ (oz R) (ball 0 r))
     {P : Type} [NormedAddCommGroup P] [NormedSpace ℂ P] {D : Set P} {Ψ : P → (Sp ℂ ⟶ X.A)}
@@ -1293,10 +1288,6 @@ theorem zc {z : Fin n → ℂ} (hz : z ∈ ball (0 : Fin n → ℂ) N.r) : z ∈
 theorem normalChart_comp_structureMap {z : Fin n → ℂ} {v : Fin g → ℂ} (hz : z ∈ ball (0 : Fin n → ℂ) N.r)
     (hv : v ∈ ball (0 : Fin g → ℂ) N.ρ) : normalChart d b R z v ≫ X.f = spm (c.σ z).toRingHom :=
   R.ovr z (N.zr hz) _ (N.hq z hz v hv)
-
-theorem normalChart_point_mem {z : Fin n → ℂ} {v : Fin g → ℂ} (hz : z ∈ ball (0 : Fin n → ℂ) N.r)
-    (hv : v ∈ ball (0 : Fin g → ℂ) N.ρ) : pt (normalChart d b R z v) ∈ R.V :=
-  R.mem z (N.zr hz) _ (N.hq z hz v hv)
 
 theorem normalCoordinate_normalChart {z : Fin n → ℂ} {v : Fin g → ℂ} (hz : z ∈ ball (0 : Fin n → ℂ) N.r)
     (hv : v ∈ ball (0 : Fin g → ℂ) N.ρ) : kap d b R z (normalChart d b R z v) = v :=

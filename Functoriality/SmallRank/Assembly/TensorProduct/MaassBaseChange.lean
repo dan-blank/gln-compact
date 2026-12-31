@@ -32,27 +32,3 @@ theorem head' : Head :=
   e8 (maass_ramanujan_selberg (maassBC' C.mb) r (O.sel (w2' C O) (hilbertNinetyBaseFields_holds C O) p r))
 end AutomorphicTensorProduct
 end
-section
-open NumberField
-noncomputable section
-namespace AutomorphicTensorProduct
-open AutomorphicRepresentationsGL CharactersWithLocalConditions
-def RankinProductGL2xGL2 : Prop := BaseM fun k _ _ π _ _ => ∀ π' : Cusp k (Fin 2), π'.Unitary → (∀ v, Split v ∨ (π'.loc v).Sph) →
-  ∃ B, Unit B ∧ rank B = 4 ∧ ∀ v, (π.loc v).Sph → (π.loc (cv v)).Sph → (π'.loc v).Sph → (π'.loc (cv v)).Sph →
-    SphI B v ∧ satI B v = tens (sat (π.loc v)) (sat (π'.loc v))
-theorem rankinProductGL2xGL2_of_tensorMaassType (I : In) (T : TensorMaassType) (P : ExistsTemperedSplitPlace) (R : RamanujanOverBaseField) : RankinProductGL2xGL2 := fun k _ _ π u₁ u₂ hb hM π' u s => by
-  classical
-  have fin : {v | ¬ SphI {cf π two_pos} v}.Finite := sph_ev I _
-  obtain ⟨B, a, b, c⟩ := T k π u₁ u₂ {cf π' two_pos} hb hM (unit_one.2 u) (fun v => (s v).imp_right isobaric_spherical_singleton_iff.2) fun h => by
-    obtain ⟨v, m, sp, s1, -, t⟩ := P k π' (h.toFinset ∪ hull fin.toFinset) u
-    rw [Finset.mem_union, not_or, mem_hull, not_or] at m
-    have p1 : (π.loc v).Sph := isobaric_spherical_singleton_iff.1 (by simpa using m.2.1)
-    have p2 : (π.loc (cv v)).Sph := isobaric_spherical_singleton_iff.1 (by simpa using m.2.2)
-    exact m.1 (h.mem_toFinset.2 ⟨sp, by rw [support_singleton_eq_local_support]; exact unitarySupport_of_satake_norm_one I.glob two_pos s1 t,
-      unitarySupport_of_satake_norm_one I.glob two_pos p1 (R k π u₁ u₂ hb hM v p1 p2)⟩)
-  exact ⟨B, a, b.trans (by rw [rank_one]; rfl), fun v p q r t => isobaric_satake_singleton (cf π' two_pos) v ▸ c v p q (isobaric_spherical_singleton_iff.2 r) (isobaric_spherical_singleton_iff.2 t)⟩
-theorem rankinProductGL2xGL2_of_core (C : Core) (O : TensorProductIngredients) : RankinProductGL2xGL2 :=
-  rankinProductGL2xGL2_of_tensorMaassType C.gl (tensorMaassType_holds C O) (tempered_places C.gl O.fl) (ramanujan_over_base_field (pow (tensorMaassType_holds C O) (tempered_places C.gl O.fl) C.gl O.fl) C.gl)
-end AutomorphicTensorProduct
-end
-end

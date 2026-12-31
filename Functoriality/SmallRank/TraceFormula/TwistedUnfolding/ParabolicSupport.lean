@@ -727,11 +727,6 @@ namespace RelativeConstantTerm
 variable {N : ℕ} {I I' : Finset ℕ} {E : Type} [Field E] [NumberField E]
 section gen
 variable {R : Type} [CommRing R]
-theorem val_blk {y n : GL (Fin N) R} (hy : isBlockDiagonalFor I' y.val) (hn : n ∈ RelativeUnipotentSubgroup R I I') {a b : Fin N} :
-    (y * n).val a b = if bk I' a = bk I' b then y.val a b else (y * n).val a b := by
-  split_ifs with e
-  · exact mul_blk hy hn e
-  · rfl
 theorem inv_blk {y n : GL (Fin N) R} (hy : isBlockDiagonalFor I' y.val) (hn : n ∈ RelativeUnipotentSubgroup R I I') {a b : Fin N} (e : bk I' a = bk I' b) :
     ((y * n)⁻¹).val a b = (y⁻¹).val a b := by
   rw [_root_.mul_inv_rev, Units.val_mul]

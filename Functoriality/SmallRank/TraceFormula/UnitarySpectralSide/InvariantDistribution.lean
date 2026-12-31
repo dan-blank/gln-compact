@@ -446,7 +446,6 @@ theorem heckeOperator_comm_leftTranslateSum {α : Type} (D : Finset α) (a : α 
 
 def wd (l : List (Pl E × ℕ)) (φ : SimpleTraceFormula.GF E (n + 1) → ℂ) : SimpleTraceFormula.GF E (n + 1) → ℂ := l.foldr (fun p ψ => hT p.1 p.2 ψ) φ
 
-theorem wd_nil (φ : SimpleTraceFormula.GF E (n + 1) → ℂ) : wd [] φ = φ := rfl
 theorem wd_cons (p : Pl E × ℕ) (l : List (Pl E × ℕ)) (φ : SimpleTraceFormula.GF E (n + 1) → ℂ) : wd (p :: l) φ = hT p.1 p.2 (wd l φ) := rfl
 theorem wd_append (l l' : List (Pl E × ℕ)) (φ : SimpleTraceFormula.GF E (n + 1) → ℂ) : wd (l ++ l') φ = wd l (wd l' φ) := by
   simp [wd, List.foldr_append]

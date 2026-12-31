@@ -164,16 +164,6 @@ theorem th_cont (h : Fam k F) (hk : nd K ι < k) {γ : X → GA K ι} (hγ : Con
     exact (continuousOn_tsum (fun ξ => (h.1.comp (continuous_id.prodMk (act_cont continuous_const hγ))).continuousOn)
       (hu.subtype _) fun ξ q hq => by have := h' _ hq.1 _ hq.2 0 rfl ξ.1; rwa [zero_add] at this).continuousAt
       (inter_mem e (hγ.continuousAt.eventually e'))
-theorem continuous_fourier_family [FirstCountableTopology X] (h : Fam k F) (hk : nd K ι < k) : Continuous (Function.uncurry fun p => FT (F p)) :=
-  continuous_iff_continuousAt.2 fun p => by
-    obtain ⟨N, C, hN, e⟩ := h.2 p.1
-    have c : Continuous fun z : (X × AdelicRowVector K ι) × AdelicRowVector K ι => F z.1.1 z.2 * χK K (z.2 ⬝ᵥ z.1.2) :=
-      (h.1.comp (continuous_fst.fst.prodMk continuous_snd)).mul (χ_cont continuous_snd continuous_fst.snd)
-    refine continuousAt_of_dominated (F := fun (q : X × AdelicRowVector K ι) x => F q.1 x * χK K (x ⬝ᵥ q.2))
-      (bound := fun x => C * wt N k x) (.of_forall fun q => ?_) ?_ ((wt_int hN hk).const_mul C) (.of_forall fun x => ?_)
-    · exact (c.comp (Continuous.prodMk_right q)).aestronglyMeasurable
-    · exact (continuous_fst.continuousAt.eventually e).mono fun q hq => .of_forall fun x => (hq.chi (· ⬝ᵥ q.2)).le x
-    · exact (c.comp (Continuous.prodMk_left x)).continuousAt
 end fam
 theorem Rap.act (h : Rap Φ) (g : GA K ι) : Rap fun x => Φ (act x g) := by
   obtain ⟨hc, N, hN, h⟩ := h

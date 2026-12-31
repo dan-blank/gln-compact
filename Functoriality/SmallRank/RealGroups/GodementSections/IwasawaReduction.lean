@@ -245,11 +245,6 @@ theorem absPow_eq_one_of_norm_eq_one (s : ℂ) {x : 𝕜} (h : ‖x‖ = 1) : ab
 theorem ab_neg {x : 𝕜} (hx : x ≠ 0) (u : ℂ) : ab x (-u) = (ab x u)⁻¹ := by
   refine eq_inv_of_mul_eq_one_right ?_
   rw [← ArchimedeanLocalAssembly.ab_add hx, add_neg_cancel, ab_zero]
-theorem ab_ne {x : 𝕜} (hx : x ≠ 0) (u : ℂ) : ab x u ≠ 0 := by
-  intro h
-  have := ArchimedeanLocalAssembly.ab_add hx u (-u)
-  rw [add_neg_cancel, ab_zero, h, zero_mul] at this
-  exact one_ne_zero this
 theorem ab_inv {x : 𝕜} (hx : x ≠ 0) (u : ℂ) : ab x⁻¹ u = ab x (-u) := by
   have h := ArchimedeanLocalAssembly.ab_mul x x⁻¹ u
   rw [mul_inv_cancel₀ hx, ArchimedeanLocalAssembly.ab_one] at h
@@ -624,11 +619,6 @@ noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa.R
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
-theorem inv_detModulus_eq_absPow (g : G 𝕜 n) : (((nd g)⁻¹).toReal : ℂ) = ab (dt g) (-(n : ℂ)) := by
-  have h0 : dt g ≠ 0 := g.det_ne_zero
-  have p : 0 < ‖dt g‖ ^ (dk 𝕜 * n) := pow_pos (norm_pos_iff.2 h0) _
-  rw [ab_neg h0, ab_nat, ENNReal.toReal_inv, nd, ENNReal.toReal_ofReal p.le]
-  push_cast; rfl
 theorem determinant_inv (g : G 𝕜 n) : dt g⁻¹ = (dt g)⁻¹ := by
   refine eq_inv_of_mul_eq_one_left ?_
   rw [← ArchimedeanLocalAssembly.determinant_mul_eq, inv_mul_cancel]; simp [dt]

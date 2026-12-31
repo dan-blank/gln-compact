@@ -161,8 +161,6 @@ lemma ker_mem {Z : Subgroup (IdeleGroup₄ k)} (hZ : IsOpen (Z : Set (IdeleGroup
 
 def fp : IdeleGroup₄ k →* IdeleGroup₄ k := (MonoidHom.inr _ _).comp (MonoidHom.snd _ _)
 lemma fp_apply (a : IdeleGroup₄ k) : fp a = (1, a.2) := rfl
-lemma fp_fst (a : IdeleGroup₄ k) : (fp a).1 = 1 := rfl
-lemma evI_fp (v) (a : IdeleGroup₄ k) : evI v (fp a) = evI v a := rfl
 lemma fp_fp (a : IdeleGroup₄ k) : fp (fp a) = fp a := rfl
 lemma fp_of {a : IdeleGroup₄ k} (h : a.1 = 1) : fp a = a := Prod.ext h.symm rfl
 def ContainsInfiniteIdeles₂ (Z : Subgroup (IdeleGroup₄ k)) : Prop := ∀ x, ((x, 1) : IdeleGroup₄ k) ∈ Z
@@ -930,9 +928,6 @@ def eS : S ≃* Gal E' where
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
-lemma subgroupGalEquiv_val (x : S) : ((eS hE' x : Gal E') : G) = x.1.1 := rfl
-omit hE' in
-lemma fi1 : (E.p.ker.subgroupOf S).FiniteIndex := inferInstance
 lemma fi2 (hS : E.p.ker ≤ S) : ((Gal E.K).subgroupOf (Gal E')).FiniteIndex := by
   have : (Gal E.K).FiniteIndex := ⟨by rw [gal_index]; exact Module.finrank_pos.ne'⟩
   infer_instance
@@ -1101,8 +1096,6 @@ theorem cj_eq_of_p_eq {h h' : Gal E.F} (e : E.p h = E.p h') : cj E h = cj E h' :
 
 def sec (γ : E.Γ) : Gal E.F := (E.p_surj γ).choose
 theorem p_sec (γ : E.Γ) : E.p (sec E γ) = γ := (E.p_surj γ).choose_spec
-
-theorem abelianizationConj_one : cj E 1 = MonoidHom.id _ := cj_eq_id_of_mem_ker E (map_one _)
 
 def aX : E.Γ →* MulAut (Ab (Gal E.K)) := MonoidHom.mk' (fun γ =>
   { toFun := cj E (sec E γ)

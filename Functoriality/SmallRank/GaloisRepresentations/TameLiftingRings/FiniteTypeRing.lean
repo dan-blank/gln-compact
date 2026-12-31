@@ -129,7 +129,6 @@ noncomputable def qA (fd : FiniteDimensional ℚ_[l] E) (q : ℕ) (z : OE E) (a 
   artinianCompleteLocal (B := TameRelationRing q z a ⧸ mA q z a ^ (n + 1)) (map_mk_pow (mA q z a) (n + 1))
     (fun o h => Ideal.mem_map_of_mem (Ideal.Quotient.mk _) (algebraMap_mem_maximal_of_norm_lt_one h))
     (fun r => exists_sub_algebraMap_mem_quotient r)
-theorem qA_R_eq_quotient_mA_pow (fd : FiniteDimensional ℚ_[l] E) (n) : (qA fd q z a n).R = (TameRelationRing q z a ⧸ mA q z a ^ (n + 1)) := rfl
 end TameTaylorWilesSystems.TameRingJordanTypes
 end
 section
@@ -215,14 +214,6 @@ theorem fq_mem_map_mA_of_mem_maximalIdeal (hU : IsUniversalTameLiftingPair q z R
   have h := map_max (A := artinianCompleteLocal (map_mk_pow (mA q z a) (n + 1))
     (fun o h => Ideal.mem_map_of_mem (Ideal.Quotient.mk _) (algebraMap_mem_maximal_of_norm_lt_one h)) exists_sub_algebraMap_mem_quotient) (fq hU fd n) hx
   rwa [artinianCompleteLocal_max] at h
-theorem fq_eq_zero_of_mem_maximalIdeal_pow (hU : IsUniversalTameLiftingPair q z R Φ σ) (fd : FiniteDimensional ℚ_[l] E) (n : ℕ) {x : R.R}
-    (hx : x ∈ maximalIdeal R.R ^ (n + 1)) : fq hU fd n x = 0 := by
-  have h1 : (maximalIdeal R.R).map (fq hU fd n) ≤ (mA q z a).map (Ideal.Quotient.mk _) :=
-    Ideal.map_le_iff_le_comap.2 fun _ hr => fq_mem_map_mA_of_mem_maximalIdeal hU fd n hr
-  have h2 := Ideal.mem_map_of_mem (fq hU fd n) hx
-  rw [Ideal.map_pow] at h2
-  have h3 := Ideal.pow_right_mono h1 (n + 1) h2
-  rwa [map_mk_pow, Ideal.mem_bot] at h3
 theorem factor_comp_fq (hU : IsUniversalTameLiftingPair q z R Φ σ) (fd : FiniteDimensional ℚ_[l] E) {m n : ℕ} (h : m ≤ n) :
     (Ideal.Quotient.factorₐ (OE E) (Ideal.pow_le_pow_right (I := mA q z a) (Nat.succ_le_succ h))).comp
       (fq hU fd n) = fq hU fd m := by

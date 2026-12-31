@@ -153,11 +153,6 @@ theorem J_cpt {c : Frm G Gf ι} (hc : HasCompactSupportMod Γ c) : HasCompactSup
 theorem J_bdd {c : Frm G Gf ι} (hc : IsBoundedForm₂ c) : IsBoundedForm₂ (J st c) := by
   obtain ⟨C, e⟩ := hc
   exact ⟨‖conjugateStarMap st‖ * C, fun x => ((conjugateStarMap st).le_opNorm _).trans (by gcongr; exact e x)⟩
-theorem J_dec {Kf : Subgroup Gf} {m : ℕ} (C : Cusps S Γ Kf m) {c : Frm G Gf ι} (hc : C.Dec c) : C.Dec (J st c) := by
-  obtain ⟨B, ε, p, e⟩ := hc
-  refine ⟨‖conjugateStarMap st‖ * B, ε, p, fun x => ⟨((conjugateStarMap st).le_opNorm _).trans (by gcongr; exact (e x).1), fun j => ?_⟩⟩
-  refine ((conjugateStarMap st).le_opNorm _).trans ?_
-  rw [mul_assoc]; gcongr; exact (e x).2 j
 theorem J_tr (h : StD st s) (c : Frm G Gf ι) : J stᵀ (J st c) = c := by
   funext x; exact conjStarVec_transpose_cancel h.orth _
 theorem formInnerProduct_conjStar (g : Glob G Gf) (a b : Frm G Gf ι) : formInnerProduct₂ g (J st a) b = conj (formInnerProduct₂ g a (J stᵀ b)) := by

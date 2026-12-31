@@ -822,9 +822,6 @@ theorem eff_id {X : Scheme.{0}} (i : X ⟶ Proj (HomogeneousGrading₂ R M)) : E
   intro B g a φ hc _
   simpa using hc
 
-theorem liesOverSpecMap_id₂ {X : Scheme.{0}} (i : X ⟶ Proj (HomogeneousGrading₂ R M)) : LiesOverSpecMap₂ i i (RingHom.id R) (𝟙 X) := by
-  simp [LiesOverSpecMap₂]
-
 theorem eff_comp {X X' X'' : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrading₂ R M)} {i' : X' ⟶ Proj (HomogeneousGrading₂ R' M)}
     {i'' : X'' ⟶ Proj (HomogeneousGrading₂ R'' M)} {θ' : R' →+* R''} {ξ : Fin (M + 1) → R'} {ξ' : Fin (M + 1) → R''}
     {p p' : Equiv.Perm (Fin (M + 1))} {α : X' ⟶ X} {α' : X'' ⟶ X'} (E : Eff i i' ξ p α) (E' : Eff i' i'' ξ' p' α')

@@ -316,31 +316,6 @@ noncomputable section
 namespace TwistedTraceFormula.S.LeviCentralExponent
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.ArchimedeanBaseChange
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {H : Type} [Group H]
-def cn (s : ℂ) : 𝕜 →* ℂ where
-  toFun x := (‖x‖ : ℂ) ^ s
-  map_one' := by simp
-  map_mul' a b := by
-    rw [norm_mul, Complex.ofReal_mul]
-    exact Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _) s
-theorem cn_apply₂ (s : ℂ) (x : 𝕜) : cn s x = (‖x‖ : ℂ) ^ s := rfl
-theorem contDiffOn_cn (s : ℂ) : ContDiffOn ℝ ∞ (cn (𝕜 := 𝕜) s) {x | x ≠ 0} := by
-  have hn : ContDiffOn ℝ ∞ (fun x : 𝕜 => ‖x‖) {x | x ≠ 0} := contDiffOn_id.norm 𝕜 fun _ h => h
-  have h : ContDiffOn ℝ ∞ (fun x : 𝕜 => Complex.exp (((Real.log ‖x‖ : ℝ) : ℂ) * s)) {x | x ≠ 0} :=
-    (ContDiffOn.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn
-      (hn.log fun (x : 𝕜) (h : x ≠ 0) => norm_ne_zero_iff.2 h)) contDiffOn_const).cexp
-  exact h.congr fun x hx => ofReal_cpow_eq_exp_log (norm_pos_iff.2 hx) s
-theorem mem_prin_congr₂ {χ χ' : Fin n → 𝕜 → ℂ} (h : ∀ a x, x ≠ 0 → χ a x = χ' a x) {f : GL (Fin n) 𝕜 → ℂ}
-    (hf : f ∈ principalSeriesKFinite χ) : f ∈ principalSeriesKFinite χ' :=
-  ⟨hf.1, hf.2.1, fun b g hb => by
-    rw [hf.2.2 b g hb]; congr 1; exact Finset.prod_congr rfl fun a _ => by rw [h a _ (tri_ne hb a)]⟩
-theorem norm_cpow_mul_realCharacter (e : ℕ) (u σ : ℂ) {x : ℝ} (hx : x ≠ 0) : cn σ x * chR e u x = chR e (u + σ) x := by
-  have : ((|x| : ℝ) : ℂ) ≠ 0 := by simpa using hx
-  simp only [chR, cn_apply₂, Real.norm_eq_abs]
-  rw [Complex.cpow_add _ _ this]; ring
-theorem norm_cpow_mul_complexCharacter (k : ℤ) (u σ : ℂ) {x : ℂ} (hx : x ≠ 0) : cn (2 * σ) x * chC k u x = chC k (u + σ) x := by
-  have : ((‖x‖ : ℝ) : ℂ) ≠ 0 := by simpa using hx
-  simp only [chC, cn_apply₂]
-  rw [mul_add, Complex.cpow_add _ _ this]; ring
 theorem detPower_real (σ : ℂ) (g : GL (Fin n) ℝ) : nuCpow σ g = ((|g.val.det| : ℝ) : ℂ) ^ σ := by
   simp [nuCpow, nu]
 theorem detPower_complex (σ : ℂ) (g : GL (Fin n) ℂ) : nuCpow σ g = ((‖g.val.det‖ : ℝ) : ℂ) ^ (2 * σ) := by
@@ -397,18 +372,6 @@ theorem twC : ComplexTwistIdentity := fun n H _ j φ f σ s a b hs hφ hf => by
   have h2 := tw_lie hφ' hf _ _ (nus_expG_I_smul_single σ a b) x
   simp only [eH, Pi.smul_apply, Pi.add_apply, smul_eq_mul, h1, h2, Complex.finrank_real_complex]
   split_ifs <;> push_cast <;> ring
-theorem twP : TwP := fun n σ => ⟨fun e u f hf => by
-    have h := cdet_mul_mem_prin (contDiffOn_cn σ) hf
-    have q : (fun g : GL (Fin n) ℝ => ((|g.val.det| : ℝ) : ℂ) ^ σ * f g) = ⇑(charCompDet (cn σ)) * f :=
-      funext fun g => by simp [cdet_apply_eq_det, cn_apply₂]
-    rw [q]
-    exact mem_prin_congr₂ (fun a x hx => norm_cpow_mul_realCharacter _ _ _ hx) h,
-  fun p f hf => by
-    have h := cdet_mul_mem_prin (contDiffOn_cn (2 * σ)) hf
-    have q : (fun g : GL (Fin n) ℂ => ((‖g.val.det‖ : ℝ) : ℂ) ^ (2 * σ) * f g) = ⇑(charCompDet (cn (2 * σ))) * f :=
-      funext fun g => by simp [cdet_apply_eq_det, cn_apply₂]
-    rw [q]
-    exact mem_prin_congr₂ (fun a x hx => norm_cpow_mul_complexCharacter _ _ _ hx) h⟩
 section bin
 open MatrixPowerCommutators
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -596,9 +559,6 @@ theorem hF_right_translate (k : GL (Fin n) ℂ) (X : Matrix (Fin n) (Fin n) ℂ)
 end cx
 end TwistedTraceFormula.S.LeviLieAction
 namespace TwistedTraceFormula.S
-theorem lieG : LieG := fun 𝕜 _ n H _ j f f' X Y r c hf hf' =>
-  ⟨LeviLieAction.smooth_lieDerivative₂ hf X, LeviLieAction.lie_add hf hf' X, LeviLieAction.lie_smul c hf X, LeviLieAction.lie_addX hf X Y,
-    LeviLieAction.lieDerivative_real_smul_left r hf X, LeviLieAction.lieDerivative_bracket hf X Y⟩
 theorem gtrRt : GelfandTraceRightTranslate := fun n H _ m f =>
   ⟨fun j k hf => LeviLieAction.gelfandTrace_mul_right k (eR j) (AddMonoidHom.mk' (LeviLieAction.dO j) LeviLieAction.dO_map_add) Complex.ofRealHom
       (fun c X => LeviLieAction.dO_map_real_smul c X) (fun a b v => rfl) (LeviLieAction.dO_rO_eq_rO_dO_conj k) m hf,
@@ -916,7 +876,6 @@ def eG (α s : ℂ) (ι : 𝕜) (j : GL (Fin n) 𝕜 →* H) (a b : Fin n) (f : 
   α • (AutomorphicRepresentationsGL.lieDerivativeAlong j (single a b 1) f + s • AutomorphicRepresentationsGL.lieDerivativeAlong j (ι • single a b 1) f)
 theorem eR_eq_eG (j : GL (Fin n) ℝ →* H) : eR j = eG 1 0 0 j := by
   funext a b f; simp [eR, eG]
-theorem eH_eq_eG (s : ℂ) (j : GL (Fin n) ℂ →* H) : eH s j = eG (1 / 2) s I j := rfl
 def hG (α s : ℂ) (ι : 𝕜) (d : SquareMatrix₈ 𝕜 n →+ Module.End ℂ V) : SquareMatrix₈ 𝕜 n →+ Module.End ℂ V :=
   AddMonoidHom.mk' (fun X => α • (d X + s • d (ι • X))) fun X Y => by simp only [smul_add, map_add]; module
 theorem hG_ap (α s : ℂ) (ι : 𝕜) (d : SquareMatrix₈ 𝕜 n →+ Module.End ℂ V) (X) : hG α s ι d X = α • (d X + s • d (ι • X)) := rfl

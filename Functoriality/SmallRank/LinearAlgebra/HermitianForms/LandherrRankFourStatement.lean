@@ -22,8 +22,6 @@ def SignatureMatrixTwoTwo : Matrix (UnitaryLift.EvenUnitaryIndex 2) (UnitaryLift
 theorem signatureMatrix_mul_self₂ : SignatureMatrixTwoTwo * SignatureMatrixTwoTwo = 1 := by
   rw [SignatureMatrixTwoTwo, diagonal_mul_diagonal, ← diagonal_one]
   congr 1; funext k; rcases k with k | k <;> simp [signatureSigns₂]
-theorem signatureMatrix_conjTranspose₂ : SignatureMatrixTwoTwoᴴ = SignatureMatrixTwoTwo := by
-  rw [SignatureMatrixTwoTwo, diagonal_conjTranspose]; congr 1; funext k; rcases k with k | k <;> simp [signatureSigns₂]
 variable {n : Type} [Fintype n] [DecidableEq n]
 theorem le_card (M : Matrix n n ℂ) (p : n → Prop) [DecidablePred p] (P : Submodule ℂ (n → ℂ))
     (hP : ∀ v ∈ P, v ≠ 0 → ∃ k, p k ∧ (M *ᵥ v) k ≠ 0) : Module.finrank ℂ P ≤ Fintype.card {k // p k} := by

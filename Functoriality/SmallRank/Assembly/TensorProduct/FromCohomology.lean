@@ -168,5 +168,4 @@ end AutomorphicTensorProduct.TensorProductFromCohomology
 namespace AutomorphicTensorProduct
 theorem fromCoh (h : UnitarySimilitudeShimura.HasCoh) : (MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod := final (TensorProductFromCohomology.core_of_hasCoh h)
 theorem t1FromCoh (h : UnitarySimilitudeShimura.HasCoh) : T1 := finalT1 (TensorProductFromCohomology.core_of_hasCoh h)
-theorem coreFromCoh (h : UnitarySimilitudeShimura.HasCoh) : Core := TensorProductFromCohomology.core_of_hasCoh h
 end AutomorphicTensorProduct

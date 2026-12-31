@@ -222,7 +222,6 @@ def ρH : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) →* Module.E
   map_mul' a b := LinearMap.ext fun v => by
     show (L2f d).ρ (a * b) v = (L2f d).ρ a ((L2f d).ρ b v)
     exact UnitaryContinuousRep.mul (L2f d) a b v
-theorem inc_one (w : Pl E) : UnitaryTraceFormula.inc w (1 : GLv (Fin (n + 1)) w) = 1 := map_one (HeckeCommutation.localInclusionHom w)
 theorem inc_mul (w : Pl E) (a b : GLv (Fin (n + 1)) w) : UnitaryTraceFormula.inc w (a * b) = UnitaryTraceFormula.inc w a * UnitaryTraceFormula.inc w b :=
   map_mul (HeckeCommutation.localInclusionHom w) a b
 def ρw (w : Pl E) : GLv (Fin (n + 1)) w →* Module.End ℂ (L2A d).E :=
@@ -283,14 +282,6 @@ theorem S_comm {w w' : Pl E} (hw : J w = SymplecticTransfer.IntegralGLSubgroup w
       (fun x => (HeckeCommutation.hecke_commute_of_commute (ρw d w') (hc x) (HeckeCommutation.isHeckeFunction_indicator (HeckeCommutation.finite_doubleCoset_integralGL w' g'))).symm)
       (HeckeCommutation.isHeckeFunction_indicator (HeckeCommutation.finite_doubleCoset_integralGL w g))
     exact LinearMap.congr_fun this.eq v
-theorem sum_bi {w : Pl E} (f : GLv (Fin (n + 1)) w → ℂ)
-    (hf : ∀ a ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin (n + 1)), ∀ b ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin (n + 1)), ∀ g, f (a * g * b) = f g) (g0 : GLv (Fin (n + 1)) w) :
-    ∑ c ∈ (HeckeCommutation.finite_doubleCoset_integralGL w g0).toFinset, f c.out = (HeckeCommutation.finite_doubleCoset_integralGL w g0).toFinset.card • f g0 := by
-  refine (Finset.sum_congr rfl fun c hc => ?_).trans (Finset.sum_const _)
-  obtain ⟨u, hu, rfl⟩ := (HeckeCommutation.finite_doubleCoset_integralGL w g0).mem_toFinset.1 hc
-  obtain ⟨k, e⟩ := QuotientGroup.mk_out_eq_mul (SymplecticTransfer.IntegralGLSubgroup w (Fin (n + 1))) (u * g0)
-  rw [e]
-  exact hf u hu k k.2 g0
 end CompactIdempotent
 end S
 end TwistedTraceFormula

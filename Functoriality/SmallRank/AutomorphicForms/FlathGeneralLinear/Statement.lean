@@ -51,6 +51,4 @@ def RestrictedProductWhittakerUniqueness : Prop := (∀ v, LocalWhittakerUniquen
     ∃ y, ∀ h, Λ (τ h y) = ∏ᶠ v, W v (R.ev v h)
 end glob
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-def HalfBd (ψ : GlobalAddCharacter F S0) (l : LeviMeasureData F S0 n) : Prop := ∀ ρ, l.Cusp ρ → ∀ 𝒰, IsCompL ψ l ρ 𝒰 →
-  ∀ v (𝔣 : Fam n v.1) z, 𝔣.Unr → 𝒰 v ≤ 𝔣.FamilyWhittakerModel (ψ.loc v) z → (∃ W ∈ 𝒰 v, IsNormalizedSphericalGL W) → ∀ i, |(z i).re| ≤ 1 / 2
 end LocalHarmonicAnalysis

@@ -38,7 +38,6 @@ theorem exists_levi (p : GL (Fin (∑ i, m i)) A) (hp : p ∈ BlockTriangularUni
   have e2 : ∀ i, diagonalBlock₂ i (p⁻¹).val * diagonalBlock₂ i p.val = 1 := fun i => by
     rw [← diagonalBlock_mul _ _ hp.2 hp.1]; simp [diagonalBlock_one]
   exact ⟨fun i => ⟨diagonalBlock₂ i p.val, diagonalBlock₂ i (p⁻¹).val, e1 i, e2 i⟩, hp.1, fun i a b => rfl⟩
-theorem mem_blockTriangularUnits (p : GL (Fin (∑ i, m i)) A) (y) (h : HasLeviBlocks p y) (h' : HasLeviBlocks p⁻¹ (y⁻¹)) : p ∈ BlockTriangularUnits m A := ⟨h.1, h'.1⟩
 variable [TopologicalSpace A] [IsTopologicalRing A]
 theorem closed_blockTriangularUnits [T1Space A] : IsClosed (BlockTriangularUnits m A) := by
   simp only [BlockTriangularUnits, Matrix.BlockTriangular, Set.ofPred_and, Set.ofPred_forall]

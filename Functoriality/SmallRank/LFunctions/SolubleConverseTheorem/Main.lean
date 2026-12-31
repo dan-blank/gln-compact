@@ -31,6 +31,5 @@ end
 section
 namespace SolubleTowers.N
 theorem g1A : SolubleTowers.Cv.G1A := SolubleTowers.RankOneConverseTate.trans (SolubleTowers.RankOneConverseTate.tM SolubleTowers.RankOneConverseTate.totallyComplexSumsConverge_holds (SolubleTowers.RankOneConverseTate.fEn SolubleTowers.RankOneConverseTate.eul SolubleTowers.RankOneConverseTate.fourier_rapid_decay_of_test_function) SolubleTowers.RankOneConverseTate.fourier_rapid_decay_of_test_function)
-theorem converseRankOne_of_systems (W : WsA) (X : ExactLiftsAreWeakLifts) (Y : SyA) (D : DeepEx) : ConverseTheoremRankOne := conv1A W X Y D g1A
 end SolubleTowers.N
 end

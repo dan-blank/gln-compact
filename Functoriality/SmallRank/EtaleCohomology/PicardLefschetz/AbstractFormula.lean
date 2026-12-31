@@ -298,9 +298,6 @@ def ClassesPulledBackLevelwise {Xk Y : SmallScheme₂} (g : Xk ⟶ Y) (r : ℕ) 
     obtain ⟨x, hx⟩ := ha n
     exact ⟨c • x, by rw [map_smul, hx]; rfl⟩
 
-theorem mem_classesPulledBackLevelwise_iff {Xk Y : SmallScheme₂} {g : Xk ⟶ Y} {r : ℕ} {t : IntegralAdicCohomology l Xk r} :
-    t ∈ ClassesPulledBackLevelwise g r ↔ ∀ n, ∃ b : TorsionEtaleCohomology l Y n r, ConstantSheafCohomology.pull g (Zn l n) r b = t.1 n := Iff.rfl
-
 theorem adicPullback_mem_NS {Xk Xk' Y Y' : SmallScheme₂} (gk : Xk' ⟶ Xk) (g : Xk ⟶ Y) (g' : Xk' ⟶ Y') (c : Y' ⟶ Y)
     (e : gk ≫ g = g' ≫ c) (r : ℕ) (t : IntegralAdicCohomology l Xk r) (ht : t ∈ ClassesPulledBackLevelwise g r) : adicPullback (l := l) gk r t ∈ ClassesPulledBackLevelwise g' r := by
   intro n
@@ -791,23 +788,6 @@ theorem abstractPicardLefschetzUnipotent_holds : AbstractPicardLefschetzUnipoten
   exact unip_lev αU (X.homOfLE hUV) n r (fun hn => by
     have := coef_zmod_prime_pow₃ l n hn
     exact hun n (ZMod (l ^ n)) x hx V hUV hV) a'
-
-theorem abstractPicardLefschetz_holds : AbstractPicardLefschetz := by
-  intro l _ O K _ _ _ _ hl X XK Xs _ f hf fK ι _ fs is sqs S U hS hsm hQS ιU hιU sqU r hcy H _ _ act actK _ hK hm h1
-    hinv htr α β his hβ
-  have := hQS U le_rfl
-  have : Smooth (U.ι ≫ f) := hsm
-  have hUb : ∀ n, Function.Bijective (ConstantSheafCohomology.pull ιU (Zn l n) r) := fun n =>
-    DworkFamily.DworkGeometryAllRanks.DworkGenericFibre.pull_bij ιU r (fun n => by
-      have := coef_zmod_prime_pow₃ l (n + 1) (Nat.succ_pos n)
-      exact smoothTraitGenericRestriction_holds _ l (n + 1) O K hl U.toScheme XK (U.ι ≫ f) fK ιU sqU r) n
-  have hsb : ∀ n, Function.Bijective (ConstantSheafCohomology.pull is (Zn l n) r) := fun n =>
-    DworkFamily.DworkGeometryAllRanks.DworkGenericFibre.pull_bij is r (fun n => by
-      have := coef_zmod_prime_pow₃ l (n + 1) (Nat.succ_pos n)
-      exact properTraitSpecialRestriction_holds _ l (n + 1) O K hl X Xs f hf fs is sqs r) n
-  exact ⟨EllAdicSpan (ClassesPulledBackLevelwise ι r), core3 r ι is S U hS ιU hιU hUb hsb (fun n x hx V hUV hV hn => by
-      have := coef_zmod_prime_pow₃ l n hn
-      exact hcy n (ZMod (l ^ n)) x hx V hUV hV) act actK hK hm h1 hinv htr α β his hβ⟩
 
 end DworkFamily.DworkPicardLefschetz
 

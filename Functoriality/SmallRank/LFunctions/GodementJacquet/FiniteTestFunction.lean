@@ -150,14 +150,6 @@ theorem finiteAdelicFourierTransform_Pt (hΦ : ∀ v ∈ S, IsLocallyConstant (�
   by_cases hv : v ∈ S
   · rw [loc_S hv, Pt, if_pos hv]
   · rw [loc_O hv (hU v hv), Pt, if_neg hv]
-theorem globPhi : E5.GlobPhi := by
-  intro K _ _ n P Q S Φ hΦ hU
-  obtain ⟨s, hs⟩ := exists_schwartzMap_eq_aP P Q
-  have e : E5.fP S Φ = pf (Pt S Φ) := (funext (product_localMatrixFactor_eq S Φ)).symm
-  obtain ⟨c, c0, hc⟩ := exists_FI_aP_eq_mul_prod_hat P Q
-  refine ⟨?_, c, c0, fun y => ?_⟩
-  · rw [e, ← hs]; exact RankinSelbergTheory.D.sb_of_schwartzBruhat_tensor s (RankinSelbergTheory.D.IsLocalBruhatFamily.finiteSchwartzBruhat_prod₂ (adm hΦ))
-  · rw [RankinSelbergTheory.D.fourier_pure_tensor, pureTensor₃, hc, e, finiteAdelicFourierTransform_Pt hΦ hU]; rfl
 end RankinSelbergTheory.GodementJacquetTestFunction₂
 end
 end

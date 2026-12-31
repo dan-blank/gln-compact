@@ -36,8 +36,6 @@ def phi : letI := alg k s; Gal(Qb/F) ≃* Gal k := by
     right_inv := fun g => Subtype.ext (AlgEquiv.ext fun _ => rfl)
     map_mul' := fun _ _ => Subtype.ext (AlgEquiv.ext fun _ => rfl) }
 
-theorem phi_apply (σ) (x : Qb) : ((phi k s σ : Gal k) : G) x = (letI := alg k s; σ x) := rfl
-
 section gal
 variable (ψ : Gal k →* ℂˣ)
 

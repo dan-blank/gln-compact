@@ -159,19 +159,3 @@ theorem main : GaloisComparisonImplication ∧ SelfDualFormsComparison ∧ Auxil
 end GaloisComparison
 
 end
-section
-namespace GaloisDictionaryForms
-open SymmetricPowerDeduction
-def Main : Prop := ∀ (W : AutomorphicData) (D : AutomorphicComparison.AutomorphicDictionary W), D.Inputs → GaloisComparison.NumberTheoryFacts → LocalFacts W → AutFacts W →
-  GalFacts W → GaloisComparison.Serre W → GaloisComparison.TransferAutomorphicProperties W →
-  (∀ m : ℕ, m.Prime → m ≠ 2 → ∃ (W9 : AutomorphyLiftingStatement.World m) (J : ℕ) (Q : ℕ → ℕ),
-    Nonempty (GaloisComparison.SelfDualFormsDictionary W9 W) ∧ GaloisComparison.GaloisComparisonHypotheses W9 J Q) →
-  (C1 W ∧ WeakTensorProductTransfer W ∧ C2 W ∧ TemperedAECriterion W ∧ ArchimedeanTemperedOfTemperedAE W ∧ RamanujanRankLeFive₂ W ∧ SymmetricPowerIsobaricLift W ∧ RamanujanSelbergRankTwo W) ∧
-  (AutomorphicComparison.SquareIntegrableParameterBounded D.R → AutomorphicComparison.RamanujanBoundLowRank)
-theorem main : Main := fun W D I nt lf af gf se l h9 =>
-  have l11 := GaloisComparison.link11 W lf af l
-  have A := AutomorphicComparison.linkA W D I lf af gf l11
-  have B := (GaloisComparison.final W nt lf af gf se A.2.1 l11 A.2.2.2 h9).2
-  ⟨B, fun h => AutomorphicComparison.ramConc D h B.2.2.2.2.2.1⟩
-end GaloisDictionaryForms
-end

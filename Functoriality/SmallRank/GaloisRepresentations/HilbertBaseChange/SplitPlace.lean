@@ -227,7 +227,6 @@ theorem map_nu (tp : Ld.IsNormPreservingLocalIso e) (Z : Multiset ℂ) : (Z.map 
   refine Multiset.map_congr rfl fun z _ => ?_
   show pull e.symm.toRingHom (BaseChangeAndInduction.ch (nu (y d hP) z)) = _
   rw [pull_character_class (c := e.symm), nu_pull tp.symm]
-theorem mf2 {α : Type} (f : Fin 2 → α) : Finset.univ.val.map f = {f 0, f 1} := rfl
 theorem sph_ex (I : AutomorphicTensorProduct.In) (tp : Ld.IsNormPreservingLocalIso e) (g : τ.Good) (M : Tr' τ e π') (un : π'.Unitary) (S : τ.Sph) :
     ∃ z : Fin 2 → ℂ, supp (cl (x := d.x P hP) τ) = Finset.univ.val.map (fun a => BaseChangeAndInduction.ch (nu (d.x P hP) (z a))) ∧
       ∀ a, |(z a).re| < 1 / 2 := by

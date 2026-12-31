@@ -101,28 +101,6 @@ def MatrixPolarisation {N n u q : ℕ} [Fact q.Prime] {j : Qb →+* Ql q} {J : J
       (∀ (t0 : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ t0) g (σ' : G) (b : ZMod q), (t0 = 0 ∨ t0 ^ N ≠ 1) → ScalesParameterByRootOfUnity N n u g →
         MoretBaillyTheory.DecOn p g Set.univ σ' → ActsOnRootsOfUnityByPow q σ' b → (lam g : kl q) * ((b.val : ℕ) : kl q) ^ (N - 2) = 1) ∧
       ∀ g, ScalesParameterByRootOfUnity N n u g → (F.rhob (h * g * h⁻¹)).val = (lam g : kl q) • (Jm.val * ((F.rhob g)⁻¹.val)ᵀ * Jm⁻¹.val)
-def PolarisationMatrixForm : Prop := C.BrauerNesbittIrreducibleCase → ∀ (N n u q : ℕ) [Fact q.Prime] (j : Qb →+* Ql q) (J : Jac q j) (F : Fam N n u q j J),
-  Par N n u → q ≡ 1 [MOD N] → IrG F → MatrixPolarisation F
-def FamilyPolarisedRepresentation : Prop := PolarisedRepConstruction → SpecialisationStatement → ∀ (N n u q : ℕ) [Fact q.Prime] (j : Qb →+* Ql q) (J : Jac q j) (F : Fam N n u q j J)
-  (L : Fld) (c : Qb) (S : Sg (kp L)) (Θ : ConjugationTransport N n u L c S) (Y : GL (Fin n) (kl q)) (om : G →* (kl q)ˣ),
-  Par N n u → CM (kp L) L → K0 N n u ≤ L → (∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)) →
-  c ∈ kp L → c ≠ 0 → IsCyclotomicCharacterPower q N om → MatrixPolarisation F →
-  (∀ M : Mat n (kl q), (∀ g, Geo g → M * (F.rhob g).val = (F.rhob g).val * M) → ∃ a : kl q, M = a • 1) →
-  ∃ A : PolarisedRepWithAdjoint S L n (kl q), IsTransportedFamily A N c F.R om ∧ ∀ h, A.ρ h = Y⁻¹ * F.rhob (Θ.g h) * Y
-def GoursatTransport : Prop := ∀ (N n u p l : ℕ) [Fact p.Prime] [Fact l.Prime] (jp : Qb →+* Ql p) (jl : Qb →+* Ql l)
-  (Jp : Jac p jp) (Jl : Jac l jl) (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld) (c : Qb)
-  (S : Sg (kp L)) (Θ : ConjugationTransport N n u L c S), Par N n u → p ≡ 1 [MOD N] → ¬ p ≡ 1 [MOD n] → CM (kp L) L → BigMonodromyGoursat Fp Fl →
-  ∃ Y : GL (Fin n) (kl p), ∀ (Ap : PolarisedRepWithAdjoint S L n (kl p)) (Al : PolarisedRepWithAdjoint S L n (kl l)),
-    (∀ h, Ap.ρ h = Y⁻¹ * Fp.rhob (Θ.g h) * Y) → (∀ h, Al.ρ h = 1⁻¹ * Fl.rhob (Θ.g h) * 1) → TransportedGoursatData Ap Al
-def HasRationalPolarisation (N n p : ℕ) [Fact p.Prime] (L : Fld) (ρb : Rep n (kl p)) : Prop :=
-  ∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ Jm : GL (Fin n) (kl p), IsProjRational p Jm ∧ ∀ g ∈ Gal L, ∀ b : ZMod p, ActsOnRootsOfUnityByPow p g b →
-    ((b.val : ℕ) : kl p) ^ (N - 2) • (ρb (s * g * s⁻¹)).val = Jm.val * ((ρb g)⁻¹.val)ᵀ * Jm⁻¹.val
-def ResidualRepRationality : Prop := CyclotomicCharacterPowerExists → ∀ (N n p : ℕ) [Fact p.Prime] (L : Fld) (ρb : Rep n (kl p)), n.Prime → n ≠ 2 →
-  ¬ p ≡ 1 [MOD n] → CM (kp L) L → ResidualRepHypotheses N n p L ρb → ∃ Z : GL (Fin n) (kl p),
-    ResidualRepHypotheses N n p L (fun g => Z * ρb g * Z⁻¹) ∧ HasRationalPolarisation N n p L (fun g => Z * ρb g * Z⁻¹)
-def TargetRepModP : Prop := PolarisedRepConstruction → ∀ (N n p : ℕ) [Fact p.Prime] (L : Fld) (S : Sg (kp L)) (ρb : Rep n (kl p))
-  (om : G →* (kl p)ˣ), CM (kp L) L → IsCyclotomicCharacterPower p N om → ResidualRepHypotheses N n p L ρb → HasRationalPolarisation N n p L ρb →
-  ∃ B : PolarisedRepWithAdjoint S L n (kl p), IsTargetRep B ρb om ∧ (∀ h, S.σ h ∈ Gal L → IsProjRational p (B.ρ h)) ∧ ∀ h, S.σ h ∉ Gal L → IsProjRational p (B.J h)
 def TargetRepModL : Prop := ∀ (N n q : ℕ) [Fact q.Prime] (L : Fld) (S : Sg (kp L)) (c : Qb) (R : Qb → Qb → Rep n (Ol q))
   (om : G →* (kl q)ˣ) (A : PolarisedRepWithAdjoint S L n (kl q)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)), 0 < N → c ≠ 0 → CM (kp L) L → IsTransportedFamily A N c R om →
   ∃ (B : PolarisedRepWithAdjoint S L n (kl q)) (X : GL (Fin n) (kl q)), IsTargetRep B (fun τ => X * red (R c 0) τ * X⁻¹) om ∧
@@ -134,22 +112,11 @@ def KeyPolarisedMatching : Prop := ∀ (n p l : ℕ) [Fact p.Prime] [Fact l.Prim
   (∀ h, ∃ k, S.σ k = 1 ∧ Ap.Ad h = Ap.Ad k * Bp.Ad h ∧ Al.Ad h = Al.Ad k * Bl.Ad h) ∧
   ∀ Hs, HasReferencePoint Ap Bp p0 Hs → ∃ k, S.σ k = 1 ∧ Al.Ad k = 1 ∧ ∀ g, MemPlaceDecompositionGroup p0 g → S.σ g ∈ Hs →
     Ap.Ad g * Ap.Ad k = Ap.Ad k * Bp.Ad g ∧ Al.Ad g * Al.Ad k = Al.Ad k * Bl.Ad g
-def ReferencePointDivisionPlace : Prop := ∀ (N n p : ℕ) [Fact p.Prime] (L : Fld) (S : Sg (kp L)) (c : Qb) (R : Qb → Qb → Rep n (Ol p))
-  (om : G →* (kl p)ˣ) (A B : PolarisedRepWithAdjoint S L n (kl p)) (ρb : Rep n (kl p)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (P : Ideal Zb),
-  0 < N → c ≠ 0 → n.Prime → ¬ p ≡ 1 [MOD n] → CM (kp L) L → IsTransportedFamily A N c R om → IsTargetRep B ρb om →
-  (∀ h, S.σ h ∈ Gal L → IsProjRational p (A.ρ h)) → ResidualRepHypotheses N n p L ρb → loc (kp L) P ≤ Gal L → Irr (loc L P) ρb →
-  (∃ (Y : GL (Fin n) (kl p)) (μ : G → (kl p)ˣ),
-    ∀ g ∈ loc L P, (red (R c 0) g).val = Y.val * ((μ g : kl p) • (ρb g).val) * Y⁻¹.val) →
-  HasReferencePoint A B p0 (loc (kp L) P)
 def ReferencePointLocal : Prop := ∀ (N n p : ℕ) [Fact p.Prime] (L : Fld) (S : Sg (kp L)) (c : Qb) (R : Qb → Qb → Rep n (Ol p))
   (om : G →* (kl p)ˣ) (A B : PolarisedRepWithAdjoint S L n (kl p)) (ρb : Rep n (kl p)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (P : Ideal Zb),
   0 < N → c ≠ 0 → CM (kp L) L → IsTransportedFamily A N c R om → IsTargetRep B ρb om → loc (kp L) P ≤ Gal L →
   (∀ g ∈ Dec P ⊓ Gal L, (∃ a : kl p, (ρb g).val = a • 1) ∧ ∃ a : kl p, (red (R c 0) g).val = a • 1) →
   HasReferencePoint A B p0 (loc (kp L) P)
-def ReferencePointComplexConj : Prop := ∀ (N n p : ℕ) [Fact p.Prime] (L : Fld) (S : Sg (kp L)) (c : Qb) (R : Qb → Qb → Rep n (Ol p))
-  (om : G →* (kl p)ˣ) (A B : PolarisedRepWithAdjoint S L n (kl p)) (ρb : Rep n (kl p)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (s : G),
-  0 < N → c ≠ 0 → Odd n → p ≠ 2 → CM (kp L) L → IsTransportedFamily A N c R om → IsTargetRep B ρb om →
-  (∀ h, S.σ h ∉ Gal L → IsProjRational p (A.J h)) → (∀ h, S.σ h ∉ Gal L → IsProjRational p (B.J h)) → EllipticTateModule.IsComplexConjugation₄ s → HasReferencePoint A B p0 {s}
 end DworkFamily.R
 end
 end
@@ -161,24 +128,6 @@ namespace DworkFamily.R
 open PolarisedDeformation
 def IsOpenGaloisSubgroup {F : Fld} (K : Subgroup (FunctionFieldGaloisGroup F)) : Prop := ∃ T : Finset Kb, ∀ h : FunctionFieldGaloisGroup F, (∀ z ∈ T, h.1 z = z) → h ∈ K
 def OpenSubgroupFiniteIndex₂ : Prop := ∀ (F : Fld) (K : Subgroup (FunctionFieldGaloisGroup F)), IsOpenGaloisSubgroup K → K.FiniteIndex
-def KX : Prop := ∀ (N n p l : ℕ) [Fact p.Prime] [Fact l.Prime] (L : Fld) (S : Sg (kp L)) (c : Qb)
-  (Rp : Qb → Qb → Rep n (Ol p)) (Rl : Qb → Qb → Rep n (Ol l)) (op : G →* (kl p)ˣ) (ol : G →* (kl l)ˣ)
-  (Ap Bp : PolarisedRepWithAdjoint S L n (kl p)) (Al Bl : PolarisedRepWithAdjoint S L n (kl l)) (Tp : Rep n (kl p)) (Tl : Rep n (kl l)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)),
-  0 < N → c ≠ 0 → CM (kp L) L → IsTransportedFamily Ap N c Rp op → IsTransportedFamily Al N c Rl ol → IsTargetRep Bp Tp op → IsTargetRep Bl Tl ol →
-  ∃ K : Subgroup (FunctionFieldGaloisGroup (kp L)), K.Normal ∧ IsOpenGaloisSubgroup K ∧ (∀ h, MemPlaceDecompositionGroup p0 h → S.σ h = 1 → h ∈ K) ∧
-    ∀ h ∈ K, S.σ h ∈ Gal L ∧ Ap.ρ h = 1 ∧ Al.ρ h = 1 ∧ Ap.Ad h = 1 ∧ Al.Ad h = 1 ∧ Bp.Ad h = 1 ∧ Bl.Ad h = 1
-def MoretBaillyAdjointAction : Prop := PlaceImageStatement → OpenSubgroupFiniteIndex₂ → ∀ (F : Fld) (S : Sg F) (Q : Type) [Group Q] (Ad B : FunctionFieldGaloisGroup F →* Q) (K : Subgroup (FunctionFieldGaloisGroup F))
-  (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (Ss : Finset (Ideal Zb)) (d : F[X]) (k₀ : Ideal Zb → FunctionFieldGaloisGroup F), TR F →
-  (∀ P ∈ Ss, P.IsMaximal) → (∀ P ∈ Ss, ∀ P' ∈ Ss, Same F P P' → P = P') → d.eval 0 ≠ 0 →
-  K.Normal → IsOpenGaloisSubgroup K → (∀ h, MemPlaceDecompositionGroup p0 h → S.σ h = 1 → h ∈ K) → (∀ h ∈ K, Ad h = 1 ∧ B h = 1) →
-  (∀ k, S.σ k = 1 → B k = 1) → (∀ h, ∃ k, S.σ k = 1 ∧ Ad h = Ad k * B h) →
-  (∀ P ∈ Ss, S.σ (k₀ P) = 1 ∧ ∀ g, MemPlaceDecompositionGroup p0 g → S.σ g ∈ loc F P → Ad g * Ad (k₀ P) = Ad (k₀ P) * B g) →
-  (∀ s, EllipticTateModule.IsComplexConjugation₄ s → ∃ k, S.σ k = 1 ∧ ∀ g, MemPlaceDecompositionGroup p0 g → S.σ g = s → Ad g * Ad k = Ad k * B g) →
-  ∃ (M : Fld) (a : Qb) (pb : MoretBaillyTheory.PlaceOverPoint₂ a), GalOver F M ∧ TR M ∧ a ∈ M ∧ aeval a d ≠ 0 ∧
-    (∀ g, MemPlaceDecompositionGroup pb g → S.σ g ∈ Gal M → Ad g = B g) ∧
-    ∀ P ∈ Ss, ∀ s ∈ Gal F, loc F (s • P) ≤ Gal M ∧ (∀ O, EllipticTateModule.IsValuationRingOf O P → O.valuation (s a) < 1) ∧
-      ∃ w, S.σ w = s ∧ Ad w * Ad (k₀ P) = B w ∧ ∀ g g₂, MemPlaceDecompositionGroup pb g → MemPlaceDecompositionGroup p0 g₂ → S.σ g₂ ∈ loc F P →
-        S.σ g = s * S.σ g₂ * s⁻¹ → g⁻¹ * (w * g₂ * w⁻¹) ∈ K
 def PlaceRepresentativesExist : Prop := ∀ (p l : ℕ) (L : Fld) (D : Set (Ideal Zb)), l.Prime → FiniteDimensional ℚ (kp L) → IsSplitPlaceSetAwayFromEll p L D →
   ∃ Ss : Finset (Ideal Zb), (∀ P ∈ Ss, P.IsMaximal ∧ (P ∈ D ∨ (l : Zb) ∈ P)) ∧
     (∀ P ∈ Ss, ∀ P' ∈ Ss, Same (kp L) P P' → P = P') ∧
@@ -203,18 +152,6 @@ def TwistCharacterUnramified : Prop := ∀ (n q : ℕ) [Fact q.Prime] (L : Fld) 
   A.ρ g₂ = W * T (S.σ g₂) * W⁻¹ → A.lam g₂ = om (S.σ g₂) →
   S.σ g = S.σ w * S.σ g₂ * (S.σ w)⁻¹ → g⁻¹ * (w * g₂ * w⁻¹) ∈ K →
   (A.ρ g).val = (e : kl q) • (T (S.σ g)).val → Nat.Coprime m n → T (S.σ g) ^ m = 1 → e = 1
-def ResidualMatchRationalPolarisation : Prop := ∀ (N n u p l : ℕ) [Fact p.Prime] [Fact l.Prime] (jp : Qb →+* Ql p) (jl : Qb →+* Ql l)
-  (Jp : Jac p jp) (Jl : Jac l jl) (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld)
-  (D : Set (Ideal Zb)) (c : Qb) (ρb : Rep n (kl p)), HasRationalPolarisation N n p L ρb →
-  Par N n u → p ≠ l → ¬ p ∣ N → ¬ l ∣ N → p ≡ 1 [MOD N] → l ≡ 1 [MOD N] → ¬ p ≡ 1 [MOD n] → p ≠ 2 →
-  BigMonodromyGoursat Fp Fl → Fd L → K0 N n u ≤ L → (∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)) →
-  c ∈ kp L → c ≠ 0 → IsSplitPlaceSetAwayFromEll p L D → (∀ P ∈ D, (l : Zb) ∉ P) → ResidualRepHypotheses N n p L ρb → (∀ P ∈ D, Irr (loc L P) ρb) →
-  (∀ P ∈ D, ∃ e : ℕ, Nat.Coprime e n ∧ ∀ g ∈ Ine P ⊓ Gal L, ρb g ^ e = 1) → FermatFibreLocalMatch Fp L D c ρb →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → UnitAt P c ∧ loc (kp L) P ≤ Gal L ∧ ∀ g ∈ Dec P ⊓ Gal L,
-    (∃ a : kl p, (ρb g).val = a • 1) ∧ ∃ a : kl p, (red (Fp.R c 0) g).val = a • 1) →
-  ∃ (Lp : Fld) (τ : Qb) (η : G → (kl p)ˣ) (η' : G → (kl l)ˣ),
-    ResOut N L D p l c Fp.R Fl.R ρb Lp τ η η'
-def ReductionToRationalPolarisation : Prop := ResidualRepRationality → CyclotomicCharacterPowerExists → ResidualMatchRationalPolarisation → ResidualMatchingPoint
 end DworkFamily.R
 end
 end
@@ -237,8 +174,6 @@ def tI {n : ℕ} {K : Type} [Field K] : GL (Fin n) K →* GL (Fin n) K where
     apply Units.ext
     show (A * B)⁻¹.valᵀ = A⁻¹.valᵀ * B⁻¹.valᵀ
     rw [mul_inv_rev, Units.val_mul, Matrix.transpose_mul]
-
-lemma invTranspose_val₂ {n : ℕ} {K : Type} [Field K] (A : GL (Fin n) K) : (tI A).val = A⁻¹.valᵀ := rfl
 
 lemma pm_one {Γ U : Type} [Group Γ] [Group U] (H : Subgroup Γ) (f : Γ → U)
     (hm : ∀ a ∈ H, ∀ b ∈ H, f (a * b) = f a * f b) : f 1 = 1 := by
@@ -299,11 +234,6 @@ lemma fix_gens {L : Fld} (hL : FiniteDimensional ℚ L) : ∃ T : Finset Qb, ∀
   | inv x _ hx => rw [map_inv₀, hx]
   | mul x y _ _ hx hy => rw [map_mul, hx, hy]
 
-def kcH : Qb →+* Kb := (algebraMap Qb[X] Kb).comp Polynomial.C
-
-lemma constEmbedding_eq_hom (x : Qb) : kc x = kcH x := rfl
-lemma eq_of_constEmbedding_eq {x y : Qb} (h : kc x = kc y) : x = y := kcH.injective h
-
 lemma conj_in {L : Fld} {S : Sg (kp L)} (cm : CM (kp L) L) (s g : FunctionFieldGaloisGroup (kp L)) (hg : S.σ g ∈ Gal L) :
     S.σ (s * g * s⁻¹) ∈ Gal L := by
   by_cases hs : S.σ s ∈ Gal L
@@ -327,125 +257,6 @@ lemma cross {L : Fld} {S : Sg (kp L)} (cm : CM (kp L) L) {h₀ s : FunctionField
   rwa [← map_mul] at this
 
 end C
-end DworkFamily.R
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial
-noncomputable section
-namespace DworkFamily.R
-open PolarisedDeformation
-open _root_.DworkFamily.R.C in
-theorem tf0 : FamilyPolarisedRepresentation := by
-  intro prx spc N n u q _ j J F L c S Θ Y om par cm k0 out hc c0 iom pm com
-  have hn : 0 < n := par.np.pos
-  obtain ⟨cc, hcc⟩ : ∃ c : G, GreenbergWilesCohomology.Conj c := by
-    obtain ⟨c, hc⟩ := CharactersWithLocalConditions.exists_conj (IsAlgClosed.lift : Qb →ₐ[ℚ] ℂ).toRingHom
-    exact ⟨c, _, hc⟩
-  have ccF : cc ∈ Gal (kp L) := (IntermediateField.mem_fixingSubgroup_iff _ _).2 fun x hx =>
-    (IntermediateField.mem_fixedField_iff _ _).1 hx.2 cc (Subgroup.subset_closure hcc)
-  obtain ⟨pl⟩ := (MoretBaillyTheory.placeExtension_holds Qb).1 (0 : Qb)
-  obtain ⟨h₀, -, hh₀⟩ := S.lift 0 pl cc ccF (map_zero cc)
-  have o₀ : S.σ h₀ ∉ Gal L := hh₀ ▸ cm.cx cc hcc
-  obtain ⟨a, ha, hOm⟩ := out _ (S.mem h₀) o₀
-  have hNt : Θ.g h₀ tt ^ N = tt ^ N := by
-    have e1 : (Θ.γ / S.σ h₀ Θ.γ) ^ N = 1 := by
-      have hfix : S.σ h₀ c = c := (IntermediateField.mem_fixingSubgroup_iff _ _).1 (S.mem h₀) c hc
-      rw [div_pow, ← map_pow, Θ.hγ, hfix, div_self c0]
-    rw [Θ.ht, mul_pow, constEmbedding_eq_hom, ← map_pow, e1, map_one, one_mul]
-  obtain ⟨lam, Jm, lmul, lconj, lloc, lpol⟩ := pm (Θ.g h₀) (S.σ h₀) a (Θ.ovr h₀) ha hOm hNt
-  set H : Subgroup (FunctionFieldGaloisGroup (kp L)) := (Gal L).comap S.σ with hH
-  have inH : ∀ {h}, h ∈ H ↔ S.σ h ∈ Gal L := Iff.rfl
-  have hR : ∀ a ∈ H, ∀ b ∈ H, F.rhob (Θ.g (a * b)) = F.rhob (Θ.g a) * F.rhob (Θ.g b) := fun a ha b hb => by
-    rw [map_mul, F.mul _ _ (Θ.in0 a ha) (Θ.in0 b hb)]
-  have hl : ∀ a ∈ H, ∀ b ∈ H, lam (Θ.g (a * b)) = lam (Θ.g a) * lam (Θ.g b) := fun a ha b hb => by
-    rw [map_mul, lmul _ _ (Θ.in0 a ha) (Θ.in0 b hb)]
-  have hlc : ∀ t ∈ H, ∀ g ∈ H, lam (Θ.g (t * g * t⁻¹)) = lam (Θ.g g) := fun t ht g hg => by
-    rw [map_conj_of_map_mul_on_subgroup H (fun h => lam (Θ.g h)) hl ht hg, mul_comm (lam (Θ.g t)), mul_inv_cancel_right]
-  have hout : ∀ s g, S.σ s ∉ Gal L → S.σ g ∈ Gal L → s * g * s⁻¹ = h₀ * ((h₀⁻¹ * s) * g * (h₀⁻¹ * s)⁻¹) * h₀⁻¹ := by
-    intro s g _ _
-    group
-  have hx : ∀ s g, S.σ s ∉ Gal L → S.σ g ∈ Gal L → S.σ ((h₀⁻¹ * s) * g * (h₀⁻¹ * s)⁻¹) ∈ Gal L :=
-    fun s g _ hg => conj_in cm _ _ hg
-  obtain ⟨A, hρ, hlam, -⟩ := prx L S n (kl q) (fun h => Y⁻¹ * F.rhob (Θ.g h) * Y) (fun h => lam (Θ.g h))
-    (fun s => Y⁻¹ * Jm * tI (F.rhob (Θ.g (h₀⁻¹ * s))) * tI Y) cm
-    (fun a b ha hb => by
-      show Y⁻¹ * F.rhob (Θ.g (a * b)) * Y = _
-      rw [hR a ha b hb]; group)
-    (fun a b ha hb => by
-      show lam (Θ.g (a * b)) = _
-      rw [hl a ha b hb])
-    (fun s g hg => by
-      show lam (Θ.g (s * g * s⁻¹)) = lam (Θ.g g)
-      by_cases hs : S.σ s ∈ Gal L
-      · exact hlc s hs g hg
-      · rw [hout s g hs hg, map_mul, map_mul, map_inv, lconj _ (Θ.in0 _ (hx s g hs hg))]
-        exact hlc _ (cross cm o₀ hs) g hg)
-    (fun s g hs hg => by
-      have ht : h₀⁻¹ * s ∈ H := cross cm o₀ hs
-      have e1 := lpol _ (Θ.in0 _ (hx s g hs hg))
-      rw [← map_inv, ← map_mul, ← map_mul, ← hout s g hs hg, map_conj_of_map_mul_on_subgroup H (fun h => F.rhob (Θ.g h)) hR ht hg,
-        hlc _ ht g hg] at e1
-      exact pol_core Y Jm _ _ _ _ e1)
-    (fun M hM => by
-      obtain ⟨b, hb⟩ := com (Y.val * M * Y⁻¹.val) fun g hg => by
-        obtain ⟨h, h1, rfl⟩ := Θ.geo' g hg
-        exact comm_conj Y _ M (hM h (by rw [h1]; exact (Gal L).one_mem))
-      refine ⟨b, ?_⟩
-      have h1 : Y⁻¹.val * Y.val = 1 := by rw [← Units.val_mul]; simp
-      calc M = Y⁻¹.val * (Y.val * M * Y⁻¹.val) * Y.val := by
-            simp only [mul_assoc, h1, mul_one]
-            simp only [← mul_assoc, h1, one_mul]
-        _ = b • 1 := by rw [hb]; simp)
-  have hone : F.rhob (Θ.g 1) = 1 := pm_one H (fun h => F.rhob (Θ.g h)) hR
-  refine ⟨A, ⟨?_, ?_, ?_⟩, fun h => by rw [hρ]⟩
-  ·
-    obtain ⟨S0, hS0⟩ := F.cont
-    obtain ⟨T0, hT0⟩ := fix_gens cm.fd
-    obtain ⟨T', hT'⟩ := Θ.opn (S0 ∪ S0.image (Θ.g h₀).symm)
-    refine ⟨T' ∪ T0.image kc, fun h hf => ?_⟩
-    have hL : S.σ h ∈ Gal L := hT0 _ fun x hx => by
-      have e := hf (kc x) (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hx))
-      rw [S.act] at e
-      exact eq_of_constEmbedding_eq e
-    have hfix := hT' h fun z hz => hf z (Finset.mem_union_left _ hz)
-    have r1 : F.rhob (Θ.g h) = 1 := by
-      rw [← hone]
-      exact hS0 _ _ (Θ.in0 h hL) (Θ.in0 1 (by rw [map_one]; exact (Gal L).one_mem)) fun y hy => by
-        rw [hfix y (Finset.mem_union_left _ hy), map_one]; rfl
-    have hL2 := conj_in cm h₀ h hL
-    have r2 : F.rhob (Θ.g (h₀ * h * h₀⁻¹)) = 1 := by
-      rw [← hone]
-      refine hS0 _ _ (Θ.in0 _ hL2) (Θ.in0 1 (by rw [map_one]; exact (Gal L).one_mem)) fun y hy => ?_
-      have e := hfix _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hy))
-      rw [map_mul, map_mul, map_inv, map_one]
-      show Θ.g h₀ (Θ.g h ((Θ.g h₀).symm y)) = y
-      rw [e]
-      exact (Θ.g h₀).apply_symm_apply y
-    refine ⟨hL, by rw [hρ]; show Y⁻¹ * F.rhob (Θ.g h) * Y = 1; rw [r1]; simp, ?_⟩
-    rw [hlam]
-    have e := lpol _ (Θ.in0 h hL)
-    rw [← map_inv, ← map_mul, ← map_mul, r2, r1] at e
-    apply Units.ext
-    refine one_smul_eq hn _ ?_
-    have h2 : Jm.val * Jm⁻¹.val = 1 := by rw [← Units.val_mul]; simp
-    simpa [h2] using e
-  · rw [hρ]
-    exact spc N n u q j J F L c S Θ Y par k0 hc c0
-  · intro x pl' hx g hg hgL
-    rw [hlam]
-    obtain ⟨p', hp'⟩ := Θ.plc x pl'
-    obtain ⟨b, hb⟩ := iom.1 (S.σ g)
-    have ne : (x / Θ.γ) ^ N ≠ 1 := by
-      rw [div_pow, Θ.hγ]
-      intro e
-      exact hx ((div_eq_one_iff_eq c0).1 e)
-    have l1 := lloc _ p' (Θ.g g) (S.σ g) b (Or.inr ne) (Θ.in0 g hgL) (hp' g hg) hb
-    have o1 := iom.2 (S.σ g) b hb
-    apply Units.ext
-    show (lam (Θ.g g) : kl q) = om (S.σ g)
-    linear_combination (om (S.σ g) : kl q) * l1 - (lam (Θ.g g) : kl q) * o1
 end DworkFamily.R
 end
 end
@@ -696,14 +507,6 @@ lemma ad_one (A : PolarisedRepWithAdjoint S L n K) {g : FunctionFieldGaloisGroup
   rw [A.adi g hm, inn_eq_id_of_scalar _ ha]
   rfl
 
-lemma sym_J (A : PolarisedRepWithAdjoint S L n K) {g : FunctionFieldGaloisGroup (kp L)} (ho : S.σ g ∉ Gal L) (h : A.Ad (g * g) = 1)
-    (h2 : (2 : K) ≠ 0) (hn : Odd n) : (A.J g).valᵀ = (A.J g).val := by
-  have e : C.out (A.J g).val ∘ C.out (A.J g).val = id := by
-    rw [← A.adjoint_eq_outer g ho]
-    have := congrArg (fun f : Equiv.Perm (Mat n K) => (f : Mat n K → Mat n K)) ((map_mul A.Ad g g).symm.trans h)
-    exact this
-  exact (C.scale₃ n K 1 1 (A.J g) (A.J g) hn.pos).2.2.2 h2 hn e
-
 lemma ad_eq (A : PolarisedRepWithAdjoint S L n K) {g g0 : FunctionFieldGaloisGroup (kp L)} (h : A.Ad (g0⁻¹ * g) = 1) : A.Ad g = A.Ad g0 := by
   rw [map_mul, map_inv] at h
   exact (inv_mul_eq_one.1 h).symm
@@ -762,56 +565,6 @@ protected theorem rfl : ReferencePointLocal := by
   rw [e1, e2]
   rfl
 
-theorem referencePointComplexConj_holds : ReferencePointComplexConj := by
-  intro N n p _ L S c R om A B ρb p0 s hN hc hn hp cm tf tg hJA hJB hs
-  by_cases hex : ∃ g0, MemPlaceDecompositionGroup p0 g0 ∧ S.σ g0 = s
-  swap
-  · exact ⟨1, fix_one p, fun g hg hσ => (hex ⟨g, hg, hσ⟩).elim⟩
-  obtain ⟨g0, hg0, hσ0⟩ := hex
-  obtain ⟨φ, hφ⟩ := id hs
-  have hconj : GreenbergWilesCohomology.Conj s := ⟨φ, fun x => by rw [hφ]; rfl⟩
-  have hout : S.σ g0 ∉ Gal L := hσ0 ▸ cm.cx s hconj
-  have hs2 : s * s = 1 := AlgEquiv.ext fun z => φ.injective (by
-    show φ (s (s z)) = φ z
-    rw [hφ, hφ, star_star])
-  have hσ2 : S.σ (g0 * g0) = 1 := by rw [map_mul, hσ0, hs2]
-  have h2 : (2 : kl p) ≠ 0 := by
-    intro h
-    have h' : ((2 : ℕ) : kl p) = 0 := by exact_mod_cast h
-    rw [CharP.cast_eq_zero_iff (kl p) p] at h'
-    exact hp ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).1 h')
-  have sA := sym_J A hout (adjoint_eq_one_at_zero_place tf hN hc cm (st_mul hg0 hg0) hσ2) h2 hn
-  have sB := sym_J B hout (targetRep_adjoint_eq_one tg hσ2) h2 hn
-  obtain ⟨μA, hFA⟩ := hJA g0 hout
-  obtain ⟨μB, hFB⟩ := hJB g0 hout
-  have dA := unit_det (A.J g0)
-  have dB := unit_det (B.J g0)
-  have dsm : ∀ (μ : (kl p)ˣ) (J : Mat n (kl p)), IsUnit J.det → ((μ : kl p) • J).det ≠ 0 := by
-    intro μ J hJ
-    rw [Matrix.det_smul]
-    exact mul_ne_zero (pow_ne_zero _ μ.ne_zero) hJ.ne_zero
-  obtain ⟨Y, ν, hY, hdet, hν, -, hYJ⟩ := C.sym p (kl p) n 1 ((μB : kl p) • (B.J g0).val) ((μA : kl p) • (A.J g0).val)
-    hp one_pos hn (by simpa using hFB) (by simpa using hFA) (by rw [Matrix.transpose_smul, sB])
-    (by rw [Matrix.transpose_smul, sA]) (dsm _ _ dB) (dsm _ _ dA)
-  have hYu : IsUnit Y.det := isUnit_iff_ne_zero.2 hdet
-  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero Y hdet, by simpa using hY, fun g hg hσ => ?_⟩
-  have hσ' : S.σ (g0⁻¹ * g) = 1 := by rw [map_mul, map_inv, hσ0, hσ, inv_mul_cancel]
-  rw [ad_eq A (adjoint_eq_one_at_zero_place tf hN hc cm (st_mul (st_inv hg0) hg) hσ'), ad_eq B (targetRep_adjoint_eq_one tg hσ'),
-    A.adjoint_eq_outer g0 hout, B.adjoint_eq_outer g0 hout]
-  have eZ : (Matrix.GeneralLinearGroup.mkOfDetNeZero Y hdet).val = Y := rfl
-  rw [eZ]
-  funext M
-  simp only [Function.comp]
-  rw [innerAut_outerAut Y _ hYu M]
-  have hu : IsUnit (Y * (B.J g0).val * Yᵀ).det := by
-    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
-    exact (hYu.mul dB).mul hYu
-  have e1 : C.out (Y * (B.J g0).val * Yᵀ) = C.out (A.J g0).val := by
-    rw [← out_smul _ hu μB.ne_zero]
-    have : (μB : kl p) • (Y * (B.J g0).val * Yᵀ) = ν • (μA : kl p) • (A.J g0).val := by
-      rw [← hYJ]; simp
-    rw [this, smul_smul, out_smul _ dA (mul_ne_zero hν μA.ne_zero)]
-  rw [e1]
 end DworkFamily.R
 end
 end
@@ -902,50 +655,6 @@ theorem targetRepModL_holds : TargetRepModL := by
   · intro h h' hh' e
     exact eqAd _ _ (hs0 h) hh' (by rw [hs0σ, e])
 
-theorem targetRepModP_holds : TargetRepModP := by
-  intro prx N n p _ L S ρb om cm ho ok rj
-  have hJ : ∀ h : FunctionFieldGaloisGroup (kp L), ∃ Jm : GL (Fin n) (kl p), S.σ h ∉ Gal L → IsProjRational p Jm ∧
-      ∀ g ∈ Gal L, ∀ b : ZMod p, ActsOnRootsOfUnityByPow p g b →
-        ((b.val : ℕ) : kl p) ^ (N - 2) • (ρb (S.σ h * g * (S.σ h)⁻¹)).val =
-          Jm.val * ((ρb g)⁻¹.val)ᵀ * Jm⁻¹.val := fun h => by
-    by_cases hh : S.σ h ∈ Gal L
-    · exact ⟨1, fun e => (e hh).elim⟩
-    · obtain ⟨Jm, h1, h2⟩ := rj _ (S.mem h) hh
-      exact ⟨Jm, fun _ => ⟨h1, h2⟩⟩
-  choose Jf hJf using hJ
-  obtain ⟨pl⟩ := (MoretBaillyTheory.placeExtension_holds Qb).1 0
-  have sur : ∀ τ ∈ Gal L, ∃ h, S.σ h = τ := fun τ hτ => by
-    obtain ⟨h, -, e⟩ := S.lift 0 pl τ (IntermediateField.fixingSubgroup_antitone cm.le hτ) (map_zero _)
-    exact ⟨h, e⟩
-  obtain ⟨A, hA1, hA2, hA3⟩ := prx L S n (kl p) (fun h => ρb (S.σ h)) (fun h => om (S.σ h)) Jf cm
-    (fun a b ha hb => by
-      simp only [map_mul]; exact ok.hom _ ha _ hb)
-    (fun a b _ _ => by simp only [map_mul])
-    (fun s g _ => by
-      simp only [map_mul, map_inv]
-      rw [mul_comm (om (S.σ s)), mul_assoc, mul_inv_cancel, mul_one])
-    (fun s g hs hg => by
-      obtain ⟨b, hb⟩ := ho.1 (S.σ g)
-      have e1 := ho.2 _ b hb
-      have e2 := (hJf s hs).2 _ hg b hb
-      simp only [map_mul, map_inv]
-      rw [← e2, smul_smul, e1, one_smul])
-    (fun M hM => by
-      rcases Nat.eq_zero_or_pos n with rfl | hn
-      · exact ⟨0, by ext i; exact i.elim0⟩
-      · refine ok.irr.schur hn M fun g hg => ?_
-        obtain ⟨h, rfl⟩ := sur g hg
-        exact hM h hg)
-  refine ⟨A, ⟨fun h _ => by rw [hA1], fun h _ => by rw [hA2], ok.hom, ok.sm⟩, fun h hh => ?_,
-    fun h hh => ?_⟩
-  · obtain ⟨ρ₀, χ, -, hf, he⟩ := ok.fix
-    refine ⟨(χ (S.σ h))⁻¹, ?_⟩
-    rw [hA1]
-    show C.Fix p (((χ (S.σ h))⁻¹ : (kl p)ˣ).val • (ρb (S.σ h)).val)
-    rw [he _ hh, smul_smul, Units.inv_mul, one_smul]
-    exact hf _ hh
-  · rw [hA3]
-    exact (hJf h hh).1
 end DworkFamily.R
 end
 end
@@ -1019,10 +728,6 @@ theorem mv_inv {a a' : Qb} (p : MoretBaillyTheory.PlaceOverPoint₂ a) (p' : Mor
   have e : u.1 ((u⁻¹).1 z) = z := u.1.apply_symm_apply z
   rw [e]
 
-theorem exists_place_of_eq_zero (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (b : Qb) (hb : b = 0) : ∃ p : MoretBaillyTheory.PlaceOverPoint₂ b, p.O = p0.O := by
-  subst hb
-  exact ⟨p0, rfl⟩
-
 variable {Q : Type} [Group Q] (Ad B : FunctionFieldGaloisGroup F →* Q)
 
 abbrev XX : Type := {x : Q // ∃ k, S.σ k = 1 ∧ x = Ad k}
@@ -1062,97 +767,6 @@ theorem fin (K : Subgroup (FunctionFieldGaloisGroup F)) [K.Normal] [Finite (Func
 end A
 open A
 
-theorem moretBaillyAdjointAction_holds : MoretBaillyAdjointAction := by
-  intro hI hF F S Q _ Ad B K p0 Ss d k₀ hTR hmax hsame hd hN hO hin hK hB hk hk0 hc
-  have := hF F K hO
-  have : Finite (FunctionFieldGaloisGroup F ⧸ K) := Subgroup.finite_quotient_of_finiteIndex
-  have : Finite (XX S Ad) := fin S Ad K fun h hh => (hK h hh).1
-  let ψ : FunctionFieldGaloisGroup F ⧸ K →* Equiv.Perm (XX S Ad) := QuotientGroup.lift K (ac S Ad B hk) (fun h hh => by
-    show ac S Ad B hk h = 1
-    ext x
-    rw [ac_val, (hK h hh).1, (hK h hh).2]
-    simp)
-  let _ : MulAction (FunctionFieldGaloisGroup F ⧸ K) (XX S Ad) := MulAction.compHom (XX S Ad) ψ
-  let φ : FunctionFieldGaloisGroup F →* FunctionFieldGaloisGroup F ⧸ K := QuotientGroup.mk' K
-  have hφ : ∀ (h : FunctionFieldGaloisGroup F) (x : XX S Ad), (φ h • x).1 = Ad h * x.1 * (B h)⁻¹ := fun _ _ => rfl
-  have hφ1 : ∀ h, φ h = 1 ↔ h ∈ K := fun h => QuotientGroup.eq_one_iff h
-  obtain ⟨p₀, hp₀⟩ := exists_place_of_eq_zero p0 (algebraMap F Qb 0) (map_zero _)
-  have hst : ∀ g : FunctionFieldGaloisGroup F, MemPlaceDecompositionGroup p₀ g ↔ MemPlaceDecompositionGroup p0 g := fun g => by unfold MemPlaceDecompositionGroup; rw [hp₀]
-  have ref : ∀ (H : Set G) (k : FunctionFieldGaloisGroup F) (h1 : S.σ k = 1),
-      (∀ g, MemPlaceDecompositionGroup p0 g → S.σ g ∈ H → Ad g * Ad k = Ad k * B g) →
-      MoretBaillyTheory.ReferencePoint φ d H 0 p₀ (⟨Ad k, k, h1, rfl⟩ : XX S Ad) := fun H k h1 h2 =>
-    { unr := fun h hh => by
-        obtain ⟨a1, a2⟩ := decOn_id S _ _ hh
-        exact (hφ1 h).2 (hin h ((hst h).1 a1) a2)
-      fix := fun σ hσ g hg => by
-        obtain ⟨a1, a2⟩ := (decOn_iff S _ _ _).1 hg
-        apply Subtype.ext
-        rw [hφ]
-        show Ad g * Ad k * _ = Ad k
-        rw [h2 g ((hst g).1 a1) (a2 ▸ hσ)]
-        simp
-      ne := hd }
-  let x₀ : Ideal Zb → XX S Ad := fun P =>
-    if h : P ∈ Ss then ⟨Ad (k₀ P), k₀ P, (hk0 P h).1, rfl⟩ else ⟨Ad 1, 1, map_one _, rfl⟩
-  have hx₀ : ∀ P (h : P ∈ Ss), x₀ P = ⟨Ad (k₀ P), k₀ P, (hk0 P h).1, rfl⟩ := fun P h => dif_pos h
-  obtain ⟨N, a, p, x, hG, hT, ha, hda, hfix, hP⟩ := MoretBaillyTheory.moretBaillyTotallyReal_holds F hTR Ss hmax hsame (FunctionFieldGaloisGroup F ⧸ K) (XX S Ad) φ d
-    (by
-      obtain ⟨T, hT⟩ := hO
-      exact ⟨T, fun g hg => (hφ1 g).2 (hT g hg)⟩)
-    (by
-      rintro ⟨_, k₁, a1, rfl⟩ ⟨_, k₂, a2, rfl⟩
-      have e : S.σ (k₂ * k₁⁻¹) = 1 := by simp [a1, a2]
-      refine ⟨k₂ * k₁⁻¹, (S.geo _).2 e, Subtype.ext ?_⟩
-      rw [hφ, hB _ e]
-      simp)
-    (fun _ => 0) (fun _ => 1) (fun _ => p₀) x₀
-    (fun P h => ⟨one_ne_zero, by
-      rw [hx₀ P h]
-      exact ref (AutomorphyLiftingStatement.loc F P) (k₀ P) (hk0 P h).1 (hk0 P h).2⟩)
-    (fun c hc' => by
-      obtain ⟨k, a1, a2⟩ := hc c hc'
-      exact ⟨0, p₀, _, ref {c} k a1 a2⟩)
-  obtain ⟨x, k, hk1, rfl⟩ := x
-  have hki : S.σ k⁻¹ = 1 := by simp [hk1]
-  obtain ⟨pb, hpb⟩ : ∃ pb : MoretBaillyTheory.PlaceOverPoint₂ a, ∀ z, (k⁻¹).1 z ∈ pb.O ↔ z ∈ p.O := by
-    have h := img S hI k⁻¹ a p
-    rw [hki] at h
-    exact h
-  refine ⟨N, a, pb, hG, hT, ha, hda, fun g g1 g2 => ?_, fun P hPs s hs => ?_⟩
-  · have h1 := fontaineMazurStatement_conj pb p k⁻¹⁻¹ g (mv_inv p pb k⁻¹ hpb) g1
-    rw [inv_inv] at h1
-    have h2 : S.σ (k * g * k⁻¹) ∈ Gal N := by simpa [hk1] using g2
-    have h3 := congrArg Subtype.val (hfix _ (decOn_N S p _ N h1 h2))
-    rw [hφ] at h3
-    simp only [map_mul, map_inv, hB k hk1, one_mul, inv_one, mul_one, inv_mul_cancel_right] at h3
-    rw [mul_assoc, mul_eq_left, mul_inv_eq_one] at h3
-    exact h3
-  · obtain ⟨hP1, hP2⟩ := hP P hPs
-    refine ⟨(hP1 s hs).1, fun O hO' => by simpa using (hP1 s hs).2 O hO', ?_⟩
-    obtain ⟨t, -, ht⟩ := S.lift 0 p0 s hs (map_zero s)
-    obtain ⟨p', hp'⟩ := img S hI t⁻¹ a pb
-    obtain ⟨δ, d1, d2, d3⟩ := hP2 (t⁻¹ * k⁻¹) _ p' fun z => by
-      rw [← hpb, ← hp']
-      rfl
-    have d1' := (S.geo δ).1 d1
-    refine ⟨t * δ, by simp [ht, d1'], ?_, fun g g₂ g1 g2 g3 g4 => ?_⟩
-    · have h3 := congrArg Subtype.val d2
-      rw [hφ, hφ, hx₀ P hPs] at h3
-      simp only [map_mul, map_inv, hB k hk1, hB δ d1', inv_one, mul_one, inv_mul_cancel_right, inv_inv] at h3 ⊢
-      rw [mul_assoc, h3]
-      simp
-    · have h1 := fontaineMazurStatement_conj pb p' t⁻¹ g hp' g1
-      have h2 : S.σ (t⁻¹ * g * t⁻¹⁻¹) = S.σ g₂ := by
-        simp only [map_mul, map_inv, ht, g4]
-        group
-      have h3 := d3 _ g3 _ g₂ ((decOn_iff S _ _ _).2 ⟨h1, h2⟩) ((decOn_iff S _ _ _).2 ⟨(hst g₂).2 g2, rfl⟩)
-      rw [← hφ1]
-      simp only [map_mul, map_inv] at h3 ⊢
-      have h4 : φ g = φ t * (φ δ * φ g₂ * (φ δ)⁻¹) * (φ t)⁻¹ := by
-        rw [← h3]
-        group
-      rw [h4]
-      group
 end DworkFamily.R
 end
 end

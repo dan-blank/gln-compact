@@ -146,8 +146,3 @@ theorem dict : CMPlaceDictionary := by
 end UnitaryWhittaker.R
 end
 end
-section
-namespace UnitaryWhittaker.R
-theorem baseChange_places_dictionary_cm : ExistsInfinitePlaceMatching ∧ LF ∧ CMUnitFundamentalLemma ∧ CMPlaceDictionary ∧ QuadraticCharacterProperties := ⟨existsInfinitePlaceMatching_holds, lf, unit, dict, eta⟩
-end UnitaryWhittaker.R
-end

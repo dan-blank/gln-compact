@@ -640,8 +640,6 @@ theorem odeGap : OdePathEscapeBound := by
 
 end UniformisedCompactification
 
-namespace UniformisedCompactification
-end UniformisedCompactification
 end
 end
 section
@@ -659,61 +657,8 @@ def ChartPeriodGap.perSet {T : Type} [CommRing T] [Algebra ℂ T] {g : ℕ} (X :
       (d.τ (DualNumber ℂ) UnitaryShimuraModels.dualNumberIdeal UnitaryShimuraModels.dualNumberIdeal_mul_self (⟨DualNumber.eps, Ideal.mem_span_singleton_self _⟩ ⊗ₜ bs j)).1) ∧
     UnitarySimilitudeShimura.Unif Y.f Y.L g Λ e ∧ UnitaryShimuraModels.IsLieDifferentialOfUniformization d' Λ e ℓ ∧ (∀ j, ℓ (b' j) = Pi.single j 1) ∧ ∃ v ∈ Λ, v ≠ 0 ∧ ρ = ‖v‖}
 
-theorem hodgeBoundVector_of_chartSmooth (ho : OdePathEscapeBound) (hc : ChartPeriodGap.HodgeBoundChartSmooth) : HodgeBoundVector := by
-  intro T _ _ _ g X d bs
-  classical
-  set Per := ChartPeriodGap.perSet X d bs with hPer
-  have hP0 : ∀ σ, ∀ ρ ∈ Per σ, 0 ≤ ρ := by
-    rintro σ ρ ⟨Y, gA, d', b', Λ, e, ℓ, -, -, -, -, -, v, -, -, rfl⟩
-    exact norm_nonneg v
-  have hloc : ∀ m : Ideal T, m.IsMaximal → ∃ c, ChartPeriodGap.GoodFor Per c ∧ c ∉ m := by
-    intro m hm
-    obtain ⟨f, r, s, Nx, A, B, hfm, hB, hch⟩ := hc T g X d bs m hm
-    obtain ⟨S, hS⟩ : ∃ S : Finset T, S = insert f ((Finset.univ.biUnion fun k => Finset.univ.biUnion fun j =>
-      (A k j).support.image fun m' => (A k j).coeff m') ∪ Finset.univ.biUnion fun i => Finset.univ.image (B i)) := ⟨_, rfl⟩
-    obtain ⟨D, hDd⟩ : ∃ D : ℕ, D = ∑ k, ∑ j, (A k j).support.card := ⟨_, rfl⟩
-    have hAS : ∀ k j m', m' ∈ (A k j).support → (A k j).coeff m' ∈ S := fun k j m' hm' => hS ▸
-      Finset.mem_insert_of_mem (Finset.mem_union_left _ (Finset.mem_biUnion.2 ⟨k, Finset.mem_univ _,
-        Finset.mem_biUnion.2 ⟨j, Finset.mem_univ _, Finset.mem_image_of_mem _ hm'⟩⟩))
-    have hBS : ∀ i k, B i k ∈ S := fun i k => hS ▸ Finset.mem_insert_of_mem (Finset.mem_union_right _
-      (Finset.mem_biUnion.2 ⟨i, Finset.mem_univ _, Finset.mem_image_of_mem _ (Finset.mem_univ k)⟩))
-    have hD : ∀ k j, (A k j).support.card ≤ D := fun k j => hDd ▸
-      (Finset.single_le_sum (f := fun j => (A k j).support.card) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans
-        (Finset.single_le_sum (f := fun k => ∑ j, (A k j).support.card) (fun _ _ => Nat.zero_le _) (Finset.mem_univ k))
-    have hC0 : (0 : ℝ) ≤ 3 * (((g : ℝ) + 1) * ((Nx : ℝ) + 1) * ((D : ℝ) + 1)) ^ 3 := by
-      have : (0 : ℝ) ≤ ((g : ℝ) + 1) * ((Nx : ℝ) + 1) * ((D : ℝ) + 1) := by positivity
-      positivity
-    refine ⟨f ^ (r + s + 1), ?_, fun h => hfm (hm.isPrime.mem_of_pow_mem _ h)⟩
-    refine ⟨S, r + 2 * s + 4, 3 * (((g : ℝ) + 1) * ((Nx : ℝ) + 1) * ((D : ℝ) + 1)) ^ 3, hC0, ?_⟩
-    rintro σ ρ ⟨Y, gA, d', b', Λ, e, ℓ, hBC, hτ, hU, hL, hℓ, v, hvΛ, hv0, rfl⟩
-    by_cases hσ : σ f = 0
-    · rw [map_pow, hσ, zero_pow (by omega), norm_zero]
-      exact mul_nonneg (mul_nonneg hC0
-        (pow_nonneg (zero_le_one.trans (ChartPeriodGap.one_le_pointWeight σ S)) _)) (norm_nonneg _)
-    obtain ⟨U, co, hUo, hΛ, hd, hcl⟩ := hch σ Y gA d' b' Λ e ℓ hBC hτ hU hL hℓ hσ
-    exact ChartPeriodGap.chartGap ho A B f r s hB S (hS ▸ Finset.mem_insert_self f _) hAS hBS D hD σ hσ v U co hUo
-      (hΛ 0 (zero_mem _)) (hΛ v hvΛ) hd (hcl 1) hv0
-  obtain ⟨S, N, C, -, h1⟩ := ChartPeriodGap.good_one Per hP0 hloc
-  refine ⟨1, S, N, C, one_mem _, fun σ Y gA d' b' Λ e ℓ hBC hτ hU hL hℓ v hv hv0 => ?_⟩
-  exact h1 σ _ ⟨Y, gA, d', b', Λ, e, ℓ, hBC, hτ, hU, hL, hℓ, v, hv, hv0, rfl⟩
-
-theorem frame_period_bound_of_odeGap (ho : OdePathEscapeBound) (hc : ChartPeriodBoundWithPole) : HodgeBoundVector := hodgeBoundVector_of_chartSmooth ho hc
-
-theorem frame_period_bound_of_pole_chart (hc : ChartPeriodBoundWithPole) : HodgeBoundVector := hodgeBoundVector_of_chartSmooth odeGap hc
-
-theorem frame_period_bound_of_chart (hc : HodgeBoundChart) : HodgeBoundVector := hodgeBoundVector_of_chartSmooth odeGap (fun T _ _ _ g X d bs m hm => by
-  obtain ⟨f, r, Nx, A, B, hfm, hB, hch⟩ := hc T g X d bs m hm
-  refine ⟨f, r, 0, Nx, A, B, hfm, hB, fun σ Y gA d' b' Λ e ℓ h1 h2 h3 h4 h5 h6 => ?_⟩
-  obtain ⟨U, co, a, b, c, e'⟩ := hch σ Y gA d' b' Λ e ℓ h1 h2 h3 h4 h5 h6
-  exact ⟨U, co, a, b, fun w hw => by simpa using c w hw, e'⟩)
-
 end UniformisedCompactification
 end
-end
-section
-namespace UniformisedCompactification
-theorem lie_frame_period_bound : HodgeBoundVector := frame_period_bound_of_pole_chart chart_period_bound_with_pole
-end UniformisedCompactification
 end
 section
 open MvPolynomial CategoryTheory AlgebraicGeometry

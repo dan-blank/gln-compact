@@ -17,17 +17,8 @@ def LiftW : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι
   (r R : Rep n (Ol l)) (h : HodgeTateWeightFamily l), 1 < n → ¬ l ∣ 2 * n → Fd K → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → IsAttachedHalfExponent π ι (hf n) r → IsPolarisedLift K R r → HasFiniteInertiaImageAwayFromEll K R →
   (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ K P R ∧ PadicHodge.D.dR n l K P R h ∧ Regular n P h) →
   ∃ π₁ : Cusp K (Fin n), IsUnitaryConjSelfDual π₁ ∧ π₁.IsRegularAlgebraic ∧ InfinityTypeMatchesHodgeTate ι π₁ h ∧ IsAttachedHalfExponent π₁ ι (hf n) R
-def LiftWF : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] [IsCMField K] (ι : Ql l ≃+* ℂ) (π : Cusp K (Fin n))
-  (r R : Rep n (Ol l)) (h : HodgeTateWeightFamily l), 1 < n → ¬ l ∣ 2 * n → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → IsAttachedHalfExponent π ι (hf n) r → IsPolarisedLift K R r → HasFiniteInertiaImageAwayFromEll K R →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ K P R ∧ PadicHodge.D.dR n l K P R h ∧ Regular n P h) →
-  ∃ π₁ : Cusp K (Fin n), IsUnitaryConjSelfDual π₁ ∧ π₁.IsRegularAlgebraic ∧ InfinityTypeMatchesHodgeTate ι π₁ h ∧ IsAttachedHalfExponent π₁ ι (hf n) R
 def LiftM : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ)
   (π : Cusp K (Fin n)) (r R : Rep n (Ol l)) (h : HodgeTateWeightFamily l), C < l → 1 < n → Fd K →
-  n * n < (Gal (cyc l)).relIndex (Gal K) → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → IsAttachedHalfExponent π ι (hf n) r → IsPolarisedLift K R r →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ K P R ∧ PadicHodge.D.dR n l K P R h ∧ Regular n P h) →
-  ∃ π₁ : Cusp K (Fin n), IsUnitaryConjSelfDual π₁ ∧ π₁.IsRegularAlgebraic ∧ InfinityTypeMatchesHodgeTate ι π₁ h ∧ IsAttachedHalfExponent π₁ ι (hf n) R
-def LiftMF : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] [IsCMField K] (ι : Ql l ≃+* ℂ)
-  (π : Cusp K (Fin n)) (r R : Rep n (Ol l)) (h : HodgeTateWeightFamily l), C < l → 1 < n →
   n * n < (Gal (cyc l)).relIndex (Gal K) → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → IsAttachedHalfExponent π ι (hf n) r → IsPolarisedLift K R r →
   (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ K P R ∧ PadicHodge.D.dR n l K P R h ∧ Regular n P h) →
   ∃ π₁ : Cusp K (Fin n), IsUnitaryConjSelfDual π₁ ∧ π₁.IsRegularAlgebraic ∧ InfinityTypeMatchesHodgeTate ι π₁ h ∧ IsAttachedHalfExponent π₁ ι (hf n) R
@@ -149,29 +140,6 @@ def HsW : Prop := ∀ (l n s : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι 
 def HsU : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l s : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι h (π : Cusp K (Fin n))
   (r R : Rep n (Ol l)) (Y : TameTypeData l n), C < l → n * n < (Gal (cyc l)).relIndex (Gal K) → Sw K ι s h π r R (Y.U K) →
   Y.Ok K ∅ (red r) → (∀ P ∈ Y.T, HasParahoricFixedVector π P (Y.n P)) → ExY Y r → ExY Y R → SwO K ι h R
-end AutomorphyLifting.X
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace AutomorphyLifting.X
-open AutomorphyLifting.E
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HarrisFields Fil HasCongruentHeckePolynomials GaloisPatchingTheorem
-def CrystallineDistinctWeightsAnyLevel : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π' : Cusp K (Fin a)) R'
-  (D : Set (Ideal Zb)), l ≠ 2 → Rg π' → IsDefiniteUnitaryBaseField l a K → IsAttachedHalfExponent π' ι (hf a) R' → Big K (red R') → IsSplitPlaceSetAwayFromEll l K D →
-  D.Nonempty → (∀ P ∈ D, ∀ g ∈ loc K P, red R' g = 1) → (∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Sph π' P) →
-  ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris a l K P R' ∧ ∃ h, PadicHodge.D.dR a l K P R' h ∧ Regular a P h
-def HtW : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] [IsCMField K] (ι : Ql l ≃+* ℂ)
-  (π : Cusp K (Fin n)) (r : Rep n (Ol l)) (wt : (K →+* ℂ) → Fin n → ℤ), 1 < n → ¬ l ∣ 2 * n → IsUnitaryConjSelfDual π → π.Wt wt →
-  IsAttachedHalfExponent π ι (hf n) r → Big K (red r) → (HasFiniteInertiaImageAwayFromEll K r ∨ (C < l ∧ n * n < (Gal (cyc l)).relIndex (Gal K))) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P) → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P →
-    PadicHodge.D.cris n l K P r ∧ PadicHodge.D.dR n l K P r fun j => Finset.univ.val.map fun i : Fin n =>
-      wt (ι.toRingHom.comp (j.comp (algebraMap K Qb))) i + (n - 1 - i.val : ℕ)
 end AutomorphyLifting.X
 end
 end

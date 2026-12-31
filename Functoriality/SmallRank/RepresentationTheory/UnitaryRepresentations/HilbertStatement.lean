@@ -222,9 +222,6 @@ section st
 variable (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 def StDisc : Prop := ∀ π : UnitaryContinuousRep H, π.Disc → (∀ W, π.IsClosedInvariant W → W ≠ ⊥ → ∃ V ≤ W, π.IrrSub V) ∧
   ∀ A : URep H, FiniteDimensional ℂ (BoundedIntertwiners A π (MonoidHom.id H))
-def GelfandNaimarkSegalProperty : Prop := ∀ (A : URep H) (H' : Type) [Group H'] [TopologicalSpace H'] (π : UnitaryContinuousRep H') (j : H →* H') (a : A.E)
-  (x : π.E), a ≠ 0 → (∀ g, ⟪x, π.ρ (j g) x⟫_ℂ = A.co a a g) →
-  ∃ T : A.E →ₗᵢ[ℂ] π.E, T a = x ∧ ∀ g u, T (A.ρ g u) = π.ρ (j g) (T u)
 def UnitaryFlathProperty [MeasurableSpace H] [OpensMeasurableSpace H] : Prop := ∀ (G1 G2 : Type) [Group G1] [TopologicalSpace G1] [Group G2]
   [TopologicalSpace G2] [IsTopologicalGroup G2] (j1 : G1 →* H) (j2 : G2 →* H) (f : Fl j1 j2) (π : URep H)
   (μ : Measure H) [IsFiniteMeasureOnCompacts μ], CompactApproximateIdentity (ur π) μ →
@@ -466,7 +463,6 @@ theorem gns (A : URep G) (π : UnitaryContinuousRep H) (j : G →* H) (a : A.E) 
   · show T _ = π.ρ _ (T _)
     simp only [p, Finsupp.linearCombination_apply, Finsupp.sum, map_sum, map_smul]
     exact Finset.sum_congr rfl fun k _ => by rw [← (ur A).mul, To, To, map_mul, π.mul]
-theorem gelfandNaimarkSegalProperty_holds [IsTopologicalGroup H] : GelfandNaimarkSegalProperty H := fun A _ _ _ π j a x => gns A π j a x
 end LocalHarmonicAnalysis
 end
 end
@@ -959,15 +955,6 @@ theorem discreteSpectralDecomposition_holds (H : Type) [Group H] [TopologicalSpa
     exact ⟨_, back_le hσ V, h⟩⟩, specAbs hD hΓ hf hs⟩
 open NumberField AdelicSymplecticBasics
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-theorem inSpec (m : SymplecticMeasureData F S0 n) (hs : SmG m) (hv : WhittakerFunctionals.InVol m) : InSpec m :=
-  have := m.haar
-  have := WhittakerFunctionals.right_of_lattice m.μ m.fd hv
-  specAbs m.fd (fun _ => ΓG_inter) hv hs
-theorem inSpecL' (l : LeviMeasureData F S0 n) (hn : 1 ≤ n) (hs : LeviSmoothingStatement F S0) (hv : GeneralLinearFiniteVolume F S0) : WhittakerFunctionals.InSpecL' l :=
-  have := l.m.haar
-  have : NeZero n := ⟨by omega⟩
-  have := WhittakerFunctionals.right_of_lattice l.m.μ l.m.fd (hv _ l.m)
-  ⟨hv _ l.m, specAbs l.m.fd E2.Γ1_fin (hv _ l.m) (hs _ l.m)⟩
 end LocalHarmonicAnalysis
 end
 end

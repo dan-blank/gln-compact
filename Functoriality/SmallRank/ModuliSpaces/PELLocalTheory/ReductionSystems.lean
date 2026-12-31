@@ -299,16 +299,6 @@ theorem approx (hd : DegOne u l) (hp : l.Prime) (c : u.adicCompletionIntegers E)
       rw [← e, ← hd']; ring
     rw [this]; push_cast; ring
 
-theorem isIntegralVector_nsmul {y : VLf u} (hy : IsIntegralVector₄ y) (n : ℕ) : IsIntegralVector₄ (n • y) := fun i => by
-  rw [Pi.smul_apply, nsmul_eq_mul, map_mul]
-  exact mul_le_one' (v_le_one_nat n) (hy i)
-
-theorem isIntegralVector_add₂ {y z : VLf u} (hy : IsIntegralVector₄ y) (hz : IsIntegralVector₄ z) : IsIntegralVector₄ (y + z) := fun i =>
-  (Valuation.map_add _ _ _).trans (max_le (hy i) (hz i))
-
-theorem isIntegralVector_sub {y z : VLf u} (hy : IsIntegralVector₄ y) (hz : IsIntegralVector₄ z) : IsIntegralVector₄ (y - z) := fun i =>
-  (Valuation.map_sub _ _ _).trans (max_le (hy i) (hz i))
-
 theorem clear_one (hd : DegOne u l) (c : DefiniteUnitaryGroup.Ew E u) : ∃ N : ℕ, Valued.v ((l ^ N : ℕ) • c) ≤ 1 := by
   by_cases hc : c = 0
   · exact ⟨0, by simp [hc]⟩

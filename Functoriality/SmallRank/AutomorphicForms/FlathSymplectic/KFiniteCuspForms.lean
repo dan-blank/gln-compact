@@ -157,13 +157,6 @@ theorem isKFiniteAndSmooth_cuspEmbedding_iff (hσ : IsCusp m σ) (φ : σ) : IsK
       infer_instance
     · have : FiniteDimensional ℂ W := Module.Finite.equiv (Submodule.equivMapOfInjective _ σ.injective_subtype W).symm
       infer_instance
-theorem decay (hn : 1 ≤ n) (hσ : IsCusp m σ) {φ} (h : φ ∈ σ) (k : IsSmoothKFiniteSp φ) (N : ℕ) :
-    ∃ B, ∀ g, ∃ γ, ‖φ g‖ * (1 + htA (ιG S0 γ * g)) ^ N ≤ B := by
-  obtain ⟨φ', e, α, a1, a2⟩ := ((isKFiniteAndSmooth_cuspEmbedding_iff hσ ⟨φ, h⟩).2 k).smooth hn hσ
-  obtain rfl := iS_inj hσ e
-  have c := hσ.1.1 h
-  obtain ⟨B, hB⟩ := cuspForm_rapid_decay_symplectic m hn (inS0 F S0 n) φ α c.1 c.2.1 c.2.2.2 (l2Mod m φ c) a1 N
-  exact ⟨B, fun g => (hB g).imp fun γ h => by rw [show φ g = _ from congrFun a2 g]; exact h⟩
 end GlobalFlathSymplectic
 end LocalHarmonicAnalysis
 end
@@ -191,17 +184,6 @@ instance : ∀ i, Group (GG (F := F) S0 n i)
 instance : ∀ i, TopologicalSpace (GG (F := F) S0 n i)
   | .inl _ => inferInstanceAs (TopologicalSpace (Sp n ℝ))
   | .inr v => inferInstanceAs (TopologicalSpace (Sp n (Fv F v.1)))
-def pG : (∀ i, GG (F := F) S0 n i) →* SAdicSymplecticGroup F S0 n where
-  toFun g := (fun w => g (.inl w), fun v => g (.inr v))
-  map_one' := rfl
-  map_mul' _ _ := rfl
-theorem surjective_pG : Function.Surjective (pG (F := F) (S0 := S0) (n := n)) := fun g =>
-  ⟨fun i => match i with
-    | .inl w => g.1 w
-    | .inr v => g.2 v, rfl⟩
-def LocalRepresentationFamily {κ} (σ0 : Sigma0 F S0 n κ) : ∀ i, URep (GG S0 n i)
-  | .inl w => σ0.re w
-  | .inr v => σ0.fin v
 variable {m : SymplecticMeasureData F S0 n} [m.μ.IsHaarMeasure] [m.μ.IsMulRightInvariant] {σ : Submodule ℂ (GA F S0 n → ℂ)}
 theorem cont_hom (hσ : IsCusp m σ) {G : Type} [Group G] [TopologicalSpace G] {A : URep G} {j : G → GA F S0 n}
     (h : Contains m σ A j) (j' : G →* GA F S0 n) (e : ∀ g, j' g = j g) : BoundedIntertwiners A (ur (piS hσ)) j' ≠ ⊥ := by
@@ -213,32 +195,11 @@ theorem cont_hom (hσ : IsCusp m σ) {G : Type} [Group G] [TopologicalSpace G] {
 theorem exR (hn : 1 ≤ n) (hσ : IsCusp m σ) : (∃ E : URep (SAdicSymplecticGroup F S0 n), JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp ≠ ⊥) ∧
     ∀ E : URep (SAdicSymplecticGroup F S0 n), BoundedIntertwiners E (ur (piS hσ)) jR ≠ ⊥ → ∃ ip, FlathSmoothTensorDecomposition flR.toGen2 (ur (piS hσ)) E ip :=
   unitaryFlathProperty_holds _ _ _ _ flR (piS hσ) m.μ (compactApproximateIdentity₂ hn hσ)
-open Classical in
-theorem factor_hom_ne_bot_of_multiplicitySpace_ne_bot {κ} {σ0 : Sigma0 F S0 n κ} {ψ} (h : InT ψ m σ0 σ) {E} (hE : JSp E (ur (piS h.1)) jR finiteAdelicInclusionSp ≠ ⊥) (i) :
-    BoundedIntertwiners (LocalRepresentationFamily σ0 i) (ur E) (pG.comp (MonoidHom.mulSingle _ i)) ≠ ⊥ := by
-  refine hom_down flR.toGen2 hE ?_
-  rcases i with w | v
-  · refine cont_hom h.1 (h.2.2.1 w) _ fun g => Prod.ext (Prod.ext (funext fun w' => ?_) (funext fun v => ?_)) rfl
-    · show Pi.mulSingle (M := GG S0 n) (.inl w) g (.inl w') = Pi.mulSingle (M := fun _ => Sp n ℝ) w g w'
-      by_cases e : w' = w
-      · subst e; rw [Pi.mulSingle_eq_same]; exact Pi.mulSingle_eq_same (M := GG S0 n) (.inl w') g
-      · rw [Pi.mulSingle_eq_of_ne e]
-        exact Pi.mulSingle_eq_of_ne (M := GG S0 n) (i := .inl w) (i' := .inl w') (by simpa using e) g
-    · exact Pi.mulSingle_eq_of_ne (M := GG S0 n) (i := .inl w) (i' := .inr v) (by simp) g
-  · refine cont_hom h.1 (h.2.2.2 v) _ fun g => Prod.ext (Prod.ext (funext fun w => ?_) (funext fun v' => ?_)) rfl
-    · exact Pi.mulSingle_eq_of_ne (M := GG S0 n) (i := .inr v) (i' := .inl w) (by simp) g
-    · show Pi.mulSingle (M := GG S0 n) (.inr v) g (.inr v') = Pi.mulSingle (M := fun v : S0 => Sp n (Fv F v.1)) v g v'
-      by_cases e : v' = v
-      · subst e; rw [Pi.mulSingle_eq_same]; exact Pi.mulSingle_eq_same (M := GG S0 n) (.inr v') g
-      · rw [Pi.mulSingle_eq_of_ne e]
-        exact Pi.mulSingle_eq_of_ne (M := GG S0 n) (i := .inr v) (i' := .inr v') (by simpa using e) g
 def rep (hσ : IsCusp m σ) : (piS hσ).E →ₗ[ℂ] σ :=
   ((iS hσ).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 (iS_inj hσ))).choose
 theorem rep_j (hσ : IsCusp m σ) (φ) : rep hσ (iS hσ φ) = φ := DFunLike.congr_fun
   ((iS hσ).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 (iS_inj hσ))).choose_spec φ
 attribute [irreducible] rep
-theorem j_rep (hσ : IsCusp m σ) {x} (h : x ∈ LinearMap.range (iS hσ)) : iS hσ (rep hσ x) = x := by
-  obtain ⟨φ, rfl⟩ := h; rw [rep_j]
 def finiteAdelicStabilizer (φ : GA F S0 n → ℂ) : Subgroup (FiniteAdelicSymplecticGroup F S0 n) where
   carrier := {h | rt (1, h) φ = φ}
   one_mem' := funext fun g => congrArg φ (mul_one g)
@@ -267,63 +228,18 @@ def KFiniteSubmodule {H : Type} [Group H] [TopologicalSpace H] (π : UnitaryCont
     rintro _ ⟨k, hk, rfl⟩
     simp only [map_smul]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨k, hk, rfl⟩)
-theorem isKFiniteAndSmooth_sum (hσ : IsCusp m σ) {N} (x : Fin N → (piS hσ).E) (h : ∀ a, IsKFiniteAndSmooth hσ (x a)) : IsKFiniteAndSmooth hσ (∑ a, x a) :=
-  ⟨(KFiniteSubmodule (ur (piS hσ)) _).sum_mem fun a _ => (h a).1, Submodule.sum_mem _ fun a _ => (h a).2⟩
-theorem isKFiniteAndSmooth_smul (hσ : IsCusp m σ) (c : ℂ) {x : (piS hσ).E} (h : IsKFiniteAndSmooth hσ x) : IsKFiniteAndSmooth hσ (c • x) :=
-  ⟨(KFiniteSubmodule (ur (piS hσ)) _).smul_mem c h.1, Submodule.smul_mem _ c h.2⟩
 variable {E : URep (SAdicSymplecticGroup F S0 n)}
 theorem isKFiniteAndSmooth_intertwiner_apply (hσ : IsCusp m σ) (j : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) {u} (hu : E.IsKFiniteVector (WhittakerFunctionals.SemilocalMaximalCompact S0 n) u) : IsKFiniteAndSmooth hσ (j.1 u) :=
   ⟨IsKFiniteVector₂.map (π := ur E) (π' := ur (piS hσ)) hu j.1.toLinearMap (by
     rintro _ ⟨k, hk, rfl⟩; exact ⟨k, hk, (j.2.1 k u).symm⟩), j.2.2.mono fun _ h => h u⟩
-theorem j_rep' (hn : 1 ≤ n) (hσ : IsCusp m σ) (j : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) {u} (hu : E.IsKFiniteVector (WhittakerFunctionals.SemilocalMaximalCompact S0 n) u) :
-    iS hσ (rep hσ (j.1 u)) = j.1 u := by
-  obtain ⟨φ, e, -⟩ := IsKFiniteAndSmooth.smooth hn hσ (isKFiniteAndSmooth_intertwiner_apply hσ j hu)
-  exact j_rep hσ ⟨φ, e⟩
 theorem kf_adj (hσ : IsCusp m σ) (j : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) {x} (h : IsKFiniteAndSmooth hσ x) :
     E.IsKFiniteVector (WhittakerFunctionals.SemilocalMaximalCompact S0 n) (adjoint j.1 x) :=
   h.1.map (π' := ur E) (adjoint j.1).toLinearMap fun k hk => ⟨_, ⟨k, hk, rfl⟩, (adj_tw _ _ _ (j.2.1 k) _).symm⟩
-def intertwinerToCuspForm (hσ : IsCusp m σ) (j : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) : E.E →ₗ[ℂ] (GA F S0 n → ℂ) :=
-  σ.subtype ∘ₗ rep hσ ∘ₗ j.1.toLinearMap
-theorem emb_J (hn : 1 ≤ n) (hσ : IsCusp m σ) {ip} (P : FlathSmoothTensorDecomposition flR.toGen2 (ur (piS hσ)) E ip)
-    {j : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp} (h1 : ip j j = 1) : WhittakerFunctionals.Emb m σ E (intertwinerToCuspForm hσ j) := fun u hu =>
-  ⟨(rep hσ (j.1 u)).2, (isKFiniteAndSmooth_cuspEmbedding_iff hσ (rep hσ (j.1 u))).1 (by rw [j_rep' hn hσ j hu]; exact isKFiniteAndSmooth_intertwiner_apply hσ j hu), fun u' hu' g h => by
-    refine (inner_translate_cuspEmbedding_eq_integral hσ (rep hσ (j.1 u)) (rep hσ (j.1 u')) (jR g) (jR h)).symm.trans ?_
-    refine (congrArg₂ (inner ℂ) ((congrArg _ (j_rep' hn hσ j hu')).trans (j.2.1 h u').symm)
-      ((congrArg _ (j_rep' hn hσ j hu)).trans (j.2.1 g u).symm)).trans ((P.inner_eq _ _ _ _).trans ?_)
-    rw [h1, one_mul]⟩
 theorem translate_mem_range_cuspEmbedding (hσ : IsCusp m σ) (g) : ∀ x ∈ LinearMap.range (iS hσ), (piS hσ).ρ g x ∈ LinearMap.range (iS hσ) := by
   rintro _ ⟨φ, rfl⟩; exact ⟨_, (cuspEmbedding_rightTranslate hσ g φ).symm⟩
-theorem flath_semilocal_of (hn : 1 ≤ n) (hσ : IsCusp m σ) (hE : BoundedIntertwiners E (ur (piS hσ)) jR ≠ ⊥) {φ} (h : φ ∈ σ) (k : IsSmoothKFiniteSp φ) :
-    ∃ (N : ℕ) (j : Fin N → E.E →ₗ[ℂ] (GA F S0 n → ℂ)) (u : Fin N → E.E),
-    (∀ a, WhittakerFunctionals.Emb m σ E (j a) ∧ E.IsKFiniteVector (WhittakerFunctionals.SemilocalMaximalCompact S0 n) (u a)) ∧ φ = ∑ a, j a (u a) := by
-  obtain ⟨ip, P⟩ := (exR hn hσ).2 E hE
-  have ks := (isKFiniteAndSmooth_cuspEmbedding_iff hσ ⟨φ, h⟩).2 k
-  obtain ⟨N, e, on, s, -⟩ := good lgf P ⊤ (fun _ _ _ => trivial) (x := iS hσ ⟨φ, h⟩) trivial ks.2
-  refine ⟨N, fun a => intertwinerToCuspForm hσ (e a), fun a => adjoint (e a).1 (iS hσ ⟨φ, h⟩),
-    fun a => ⟨emb_J hn hσ P ((on a a).trans (if_pos rfl)), kf_adj hσ (e a) ks⟩, ?_⟩
-  exact ((congrArg Subtype.val (rep_j hσ ⟨φ, h⟩)).symm.trans (congrArg (σ.subtype ∘ₗ rep hσ) s).symm).trans
-    (map_sum (σ.subtype ∘ₗ rep hσ) _ _)
 end GlobalFlathSymplectic
 open GlobalFlathSymplectic
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-def trivialUnitaryRep (H : Type) [Group H] [TopologicalSpace H] : URep H where
-  E := ℂ
-  ρ := 1
-  cont := fun _ => continuous_const
-  nontriv := inferInstance
-  irr := fun W _ _ => eq_bot_or_eq_top W
-theorem inFlathR {κ} (hn : 1 ≤ n) (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ) : WhittakerFunctionals.FlathFactorisation ψ m σ0 := by
-  classical
-  have := m.haar
-  have := WhittakerFunctionals.right_of_lattice m.μ m.fd (inVol hn m)
-  by_cases h : ∃ σ, InT ψ m σ0 σ
-  swap
-  · exact ⟨trivialUnitaryRep _, fun σ hσ => (h ⟨σ, hσ⟩).elim⟩
-  obtain ⟨σ1, h1⟩ := h
-  obtain ⟨E, hE⟩ := (exR hn h1.1).1
-  refine ⟨E, fun σ h φ => flath_semilocal_of hn h.1 ?_⟩
-  obtain ⟨E', hE'⟩ := (exR hn h.1).1
-  exact hom_ne_bot_of_unitaryEquiv (unitaryEquiv_of_forall_factor_hom_ne_bot pG surjective_pG (LocalRepresentationFamily σ0) E E' (factor_hom_ne_bot_of_multiplicitySpace_ne_bot h1 hE) (factor_hom_ne_bot_of_multiplicitySpace_ne_bot h hE')) (hom_ne_bot_of_multiplicitySpace_ne_bot hE')
 end LocalHarmonicAnalysis
 end
 end

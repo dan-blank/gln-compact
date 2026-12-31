@@ -1,5 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.CMTypesWeights
-import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.BiquadraticDescent
+import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.WeightDescent
+import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.BiquadraticBaseChange
 
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
@@ -133,29 +134,4 @@ theorem anyWeightLifting_of_tower (hW : E.JacobiSumWeightsMetabelianRigidity) (h
     lf.rep lf.ae lf.pol (TensorProductLifting.irr_gen irrM) attA
   exact ⟨π', cs, raπ, fun φ => ((hUp n K M π' A fK t14 cs.1 cA.1 bc').2.2.1 φ).symm.trans (iA φ), at'⟩
 
-theorem liftWF_of (hW : LiftW) (hU : E.T.UpF) (dn : TotallyRealFunctoriality.Down) (ga : E.GaloisRepresentationExistsEveryRank) (hAt : E.At) (smo : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (wops : BaseChangeAndInduction.WeakLiftFormalProperties)
-    (bcw : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (gl : BaseChangeAndInduction.Glob) (ex : BaseChangeAndInduction.LocalExponentBounds) (ibc : BaseChangeAndInduction.InfinitesimalCharacterOfLifts) (pl : AutomorphicTensorProduct.Places) (sf : AutomorphicTensorProduct.SplitF) : LiftWF := by
-  intro l n _ K _ _ ι π r R h one nd c ra att L fi hp'
-  obtain ⟨B, hB⟩ := hU l n K ι π r R one c ra att L
-  refine exists_conjSelfDual_descent_infinityType dn ga hAt smo wops bcw gl ex ibc pl sf l n K ι R h B one L.rep L.pol fun Q hQ => ?_
-  obtain ⟨fd, le, L', sp, π', c', ra', a', -, -⟩ := hB Q hQ
-  obtain ⟨π₁, x, y, z, w⟩ := hW l n Q.k ι π' r R h one nd fd c' ra' a' L' (DworkFamily.F.QuadraticStepLemmas.finI_of_le le fi) fun P hP m =>
-    ⟨DworkFamily.F.QuadraticStepLemmas.pcr_of_local_le_gal (L1 := Q.k) inferInstance (sp P hP m) (hp' P hP m).1,
-      DworkFamily.GaloisDataAscent.deRham_of_loc_eq (L1 := Q.k) inferInstance (DworkFamily.GaloisDataAscent.loc_eq le (sp P hP m)) (hp' P hP m).2.1, (hp' P hP m).2.2⟩
-  exact ⟨π₁, (GaloisAscentSplitSquares.irreducible_of_lf L').1, x, y, z, w⟩
-
-theorem liftMF_of (hM : LiftM) (hU : E.T.UpF) (dn : TotallyRealFunctoriality.Down) (ga : E.GaloisRepresentationExistsEveryRank) (hAt : E.At) (smo : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (wops : BaseChangeAndInduction.WeakLiftFormalProperties)
-    (bcw : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (gl : BaseChangeAndInduction.Glob) (ex : BaseChangeAndInduction.LocalExponentBounds) (ibc : BaseChangeAndInduction.InfinitesimalCharacterOfLifts) (pl : AutomorphicTensorProduct.Places) (sf : AutomorphicTensorProduct.SplitF) : LiftMF := by
-  intro n
-  obtain ⟨C, hC⟩ := hM n
-  refine ⟨C, fun l _ K _ _ ι π r R h lC one ix c ra att L hp' => ?_⟩
-  obtain ⟨B, hB⟩ := hU l n K ι π r R one c ra att L
-  obtain ⟨B', hB'⟩ := idx_up (l := l) (F := K)
-  refine exists_conjSelfDual_descent_infinityType dn ga hAt smo wops bcw gl ex ibc pl sf l n K ι R h (B ∪ B') one L.rep L.pol fun Q hQ => ?_
-  obtain ⟨fd, le, L', sp, π', c', ra', a', -, -⟩ := hB Q fun v m => hQ v (Finset.mem_union_left _ m)
-  have idx := hB' Q.k le fun P hP m => DworkFamily.InitialDataFieldChoice.sq_loc Q hQ hP (Finset.mem_union_right _ m)
-  obtain ⟨π₁, x, y, z, w⟩ := hC l Q.k ι π' r R h lC one fd (idx ▸ ix) c' ra' a' L' fun P hP m =>
-    ⟨DworkFamily.F.QuadraticStepLemmas.pcr_of_local_le_gal (L1 := Q.k) inferInstance (sp P hP m) (hp' P hP m).1,
-      DworkFamily.GaloisDataAscent.deRham_of_loc_eq (L1 := Q.k) inferInstance (DworkFamily.GaloisDataAscent.loc_eq le (sp P hP m)) (hp' P hP m).2.1, (hp' P hP m).2.2⟩
-  exact ⟨π₁, (GaloisAscentSplitSquares.irreducible_of_lf L').1, x, y, z, w⟩
 end AutomorphyLifting.X

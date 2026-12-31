@@ -368,6 +368,5 @@ namespace TotallyRealModularity.D
 theorem residualPotentialAutomorphy_finiteField_cyclotomicIndex : G.ResidualPotAutomorphyCyclotomicDegree 24 G.cT := top2Of DworkFamily.G.fam₂ existsCoprimeModulusOfOrder_holds TotallyRealModularity.D.mon dworkFibreDeterminant_holds (curveTracelessFrobenius_implication MoretBaillyTheory.moretBaillyTotallyReal_holds dworkFibreDeterminant_holds) (wtOf DworkFamily.Z.stk)
   (seedOf DworkFamily.Z.stk LocalLanglandsCorrespondence.Top.theoremC cc) (prime_switch_implication galGL (residual_automorphy_implication bcX (cuspCMOf chebotarevDegreeOne_holds) qCh BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂))
   (liftingStepReduction_holds unramifiedLiftingStep_holds (iwahoriLevelBaseChange_holds CyclicBaseChange.tb0) splitAbsorbingFieldTower_holds RankTwoModularityLifting.uni) G.lgK G.intersectionSolubleTotallyReal_holds chebotarevDegreeOne_holds
-theorem fontaineMazur_totallyReal : FontaineMazurTotallyReal.FontaineMazurOddRankTwo := fontaineMazurTotallyReal_of fontaine_mazur_any_residue_field
 end TotallyRealModularity.D
 end

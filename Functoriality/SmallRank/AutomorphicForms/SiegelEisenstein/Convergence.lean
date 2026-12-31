@@ -13,9 +13,6 @@ open SymplecticTransfer UnitaryLift
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK AdelicMaximalCompact₂ aT mem_adelicMaximalCompact_iff jG)
 open UnitaryWhittaker.SiegelBruhatDecomposition (iH mem_ΓH rationalEmbedding_mem_siegelParabolic_iff siegelParabolicOverRing_levi_decomposition mem_PΓ SiegelParabolicOverRing)
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
-def SiegelSectionBounds (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) : Prop :=
-  ∀ (π : AutomorphicRepresentationsGL.Cusp E (Fin n)) du f, AutomorphicRepresentationsGL.Cen π.1 0 → Sec π du f →
-    (∃ B, ∀ x, ‖f x‖ ≤ B * hH x ^ ((n : ℝ) / 2)) ∧ ∀ x, Rapid (restrictToSiegelLevi f x)
 theorem mH_conj_mem_UH₃ (a : GL (Fin n) (AdeleRingProduct E)) {u : AdelicUnitaryNN E n} (hu : u ∈ SiegelUnipotentRadical n (AdeleRingProduct E)) :
     mH a * u * (mH a)⁻¹ ∈ SiegelUnipotentRadical n (AdeleRingProduct E) := by
   obtain ⟨b, rfl⟩ := mem_siegelRadical_iff₂.1 hu

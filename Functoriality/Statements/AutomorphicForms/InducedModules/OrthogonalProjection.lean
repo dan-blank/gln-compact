@@ -452,8 +452,6 @@ def iz : Fin (β.r - 1) := ⟨t, by omega⟩
 def tz : Fin β.r := ⟨t, by omega⟩
 def tz1 : Fin β.r := ⟨t + 1, ht⟩
 
-theorem nextIndex_val_eq_succ : (tz1 β t ht).val = (tz β t ht).val + 1 := rfl
-
 theorem ofFn_fiberOrderIso_merge_eq_pair : List.ofFn (fun j => (fiberOrderIso β (mergeAdjacentIndex β.r t ht) (iz β t ht) j).1) = [tz β t ht, tz1 β t ht] := by
   have : Std.Antisymm (α := Fin β.r) (· < ·) := ⟨fun a b h h' => absurd (h.trans h') (lt_irrefl a)⟩
   have : Std.Irrefl (α := Fin β.r) (· < ·) := ⟨lt_irrefl⟩

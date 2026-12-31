@@ -32,8 +32,6 @@ theorem continuous_splitCentre₂ : Continuous fun z => SplitCentreEmbedding F S
   rw [this]
   exact (continuous_diagonalGL₂.comp (continuous_pi fun a => continuous_semilocalExp.comp (continuous_apply _))).prodMk
     continuous_const
-theorem splitCentre_mul_comm_finite (t) (h : FiniteAdelicGL₅ F S0 n) : SplitCentreEmbedding F S0 β t * (1, h) = (1, h) * SplitCentreEmbedding F S0 β t :=
-  Prod.ext (by simp) (by simp [SplitCentreEmbedding])
 theorem hasAdelicLeviComponent_conj_splitCentre (t) (y : L1 F S0 β) (p) (h : InQA β y p) :
     InQA β y (SplitCentreEmbedding F S0 β t * p * (SplitCentreEmbedding F S0 β t)⁻¹) := by
   refine ⟨?_, by simpa [SplitCentreEmbedding] using h.2⟩

@@ -1,6 +1,7 @@
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.Statement
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.NonSplitPlaces
-import Functoriality.SmallRank.LFunctions.EulerProductComparison.Main
+import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamma
+import Functoriality.SmallRank.LFunctions.EulerProductComparison.SpectralIdentityClassForm
 open NumberField Filter
 open scoped Classical
 set_option linter.unusedSectionVars false

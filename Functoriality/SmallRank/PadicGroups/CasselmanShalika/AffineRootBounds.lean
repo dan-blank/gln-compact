@@ -14,11 +14,6 @@ theorem mul_single_apply_ite (A : Matrix (OddUnitaryIndex n) (OddUnitaryIndex n)
   · by_cases e : j = s <;> simp [single_apply, e]
   · intro d _ h; simp [single_apply, Ne.symm h]
   · simp
-theorem col_a (g : OddUnitaryAtPlace n v) (x b : Fv F v) (h) (i : OddUnitaryIndex n) : mat (g * rankOneRootElement a x b h) i (l a) = mat g i (l a) := by
-  obtain ⟨n1, n2, n3, n4, n5, n6⟩ := ne3 a
-  rw [mat_mul, mat_rankOneUnipotent, Matrix.mul_add, Matrix.mul_add, Matrix.mul_add, Matrix.add_apply, Matrix.add_apply,
-    Matrix.add_apply, mul_single_apply_ite, mul_single_apply_ite, mul_single_apply_ite, Matrix.mul_one]
-  simp [n2, n4]
 theorem col_o (g : OddUnitaryAtPlace n v) (x b : Fv F v) (h) (i : OddUnitaryIndex n) :
     mat (g * rankOneRootElement a x b h) i o = mat g i o - mat g i (l a) * star x := by
   obtain ⟨n1, n2, n3, n4, n5, n6⟩ := ne3 a

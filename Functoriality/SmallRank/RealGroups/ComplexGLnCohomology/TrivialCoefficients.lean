@@ -24,7 +24,6 @@ def conjTwistRep (σ : URep (GL (Fin n) ℂ)) : URep (GL (Fin n) ℂ) :=
     irr := fun W h1 h2 => σ.irr W h1 fun g x hx => by
       have := h2 (Loc.cjG g) x hx
       rwa [MonoidHom.comp_apply, Loc.conjGL_conjGL₃] at this }
-theorem conjugateRep_apply (σ : URep (GL (Fin n) ℂ)) (g x) : (conjTwistRep σ).ρ g x = σ.ρ (Loc.cjG g) x := rfl
 theorem ueq_of_homG_ne_bot {σ σ' : URep (GL (Fin n) ℂ)} (h : BoundedIntertwiners σ (ur σ') (MonoidHom.id _) ≠ ⊥) : UEq σ σ' := by
   have := σ.nontriv
   obtain ⟨a, ha⟩ := exists_ne (0 : σ.E)

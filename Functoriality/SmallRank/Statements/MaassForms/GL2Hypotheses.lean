@@ -33,10 +33,6 @@ def IsWeightZeroEigenfunction (lam : ℂ) (φ : AdelicGL2NormOne F S0 → ℂ) :
   ∀ h y, IsRealPlaceLift h y → φ (g * y) = f (h • UpperHalfPlane.I)
 end glob
 
-def SphLang (F : Type) [Field F] [NumberField F] : Prop := ∀ (v : Pl F) (ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin 2) v)),
-  ρ.Good → ρ.Sph → ∃ (𝔣 : Fam 2 v) (z : Fin 𝔣.β.r → ℂ), Function.Injective 𝔣.β.blk ∧
-    (∀ i g, (𝔣.δ i).π g = 1) ∧ (Antitone fun i => (z i).re) ∧ AutomorphicComparison.Quo (𝔣.InducedFamilySpace z) ρ
-
 open SymmetricPowerDeduction SymmetricPowerDeduction.AutomorphicData in
 def RealPlaceDictionary {W : AutomorphicData} (D : AutomorphicComparison.AutomorphicDictionary W) : Prop := ∀ (v₀ : TotallyRealFieldFinitePlace RatAsTotallyRealField) (ρ : CuspFin RatAsTotallyRealField.K {v₀} (Fin 2))
   (φ : AdelicGL2NormOne RatAsTotallyRealField.K {v₀} → ℂ) (lam : ℂ) (w : TotallyRealFieldInfinitePlace RatAsTotallyRealField), IsBoundedCuspFormGL2 φ → IsWeightZeroEigenfunction lam φ →
@@ -44,16 +40,8 @@ def RealPlaceDictionary {W : AutomorphicData} (D : AutomorphicComparison.Automor
     toRealWeilRep (reP (W.par ((D.cusp RatAsTotallyRealField v₀).cusp ρ 0)) w) = ({(ε, s₁), (ε', s₂)}, 0) ∧
     lam = 1 / 4 - ((s₁ - s₂) / 2) ^ 2
 
-structure GL2RationalHypotheses : Prop where
-  spec : ∀ v₀, GL2CuspidalSpectrumDiscrete RatAsTotallyRealField.K {v₀}
-  flath : ∀ v₀, FlathGL2 RatAsTotallyRealField.K {v₀}
-  sph : SphLang RatAsTotallyRealField.K
-def RamOf : Prop := GL2RationalHypotheses → AutomorphicComparison.RamanujanBoundLowRank → Ramanujan
 def SelOf : Prop := ∀ (W : SymmetricPowerDeduction.AutomorphicData) (D : AutomorphicComparison.AutomorphicDictionary W), (∀ v₀, GL2CuspidalDiscreteInnerProduct RatAsTotallyRealField.K {v₀}) → RealPlaceDictionary D →
   SymmetricPowerDeduction.RamanujanSelbergRankTwo W → Selberg
-def SelbergRamanujanOfGL2Inputs₂ : Prop := ∀ X : Model, CitedTheorems X → AssumedArguments X → GL2RationalHypotheses → AutomorphicComparison.SquareIntegrableParameterBounded X.D.R →
-  (∀ v₀, GL2CuspidalDiscreteInnerProduct RatAsTotallyRealField.K {v₀}) → RealPlaceDictionary X.D → Selberg ∧ Ramanujan
-
 section loc
 variable {F : Type} [Field F] [NumberField F]
 def al (A : Type) [Field A] [CharZero A] (p : ℕ) (hp : p.Prime) : Option (Fin p) → GL (Fin 2) A

@@ -220,10 +220,6 @@ theorem multiset_map_eq_of_hc_eq {α y : Fin n → ℂ} (h : ∀ m : ℕ, hc α 
     rw [Finset.prod_eq_multiset_prod, show (fun i => Polynomial.X - Polynomial.C (t i)) =
       (fun a => Polynomial.X - Polynomial.C a) ∘ t from rfl, ← Multiset.map_map, Polynomial.roots_multiset_prod_X_sub_C]
   rw [← r, ← r, e]
-theorem prod_eq_of_multiset_map_eq {α y : Fin n → ℂ} (h : Finset.univ.val.map α = Finset.univ.val.map y) (g : ℂ → ℂ) :
-    ∏ i, g (α i) = ∏ i, g (y i) := by
-  rw [Finset.prod_eq_multiset_prod, Finset.prod_eq_multiset_prod, show (fun i => g (α i)) = g ∘ α from rfl,
-    show (fun i => g (y i)) = g ∘ y from rfl, ← Multiset.map_map g α, ← Multiset.map_map g y, h]
 theorem exists_eq_of_multiset_map_eq₂ {α y : Fin n → ℂ} (h : Finset.univ.val.map α = Finset.univ.val.map y) (i : Fin n) : ∃ j, α j = y i := by
   have : y i ∈ Finset.univ.val.map y := Multiset.mem_map.2 ⟨i, Finset.mem_univ_val i, rfl⟩
   rw [← h] at this
@@ -326,7 +322,6 @@ theorem yV_add_const_eq_yS_false (𝔉 : FamilyOverPlaces n v) (χ z : ZZ 𝔉) 
 theorem yD_yV_add_neg_eq_yS_true (𝔉 : FamilyOverPlaces n v) (χ z : ZZ 𝔉) (s : ℂ) : yD (yV 𝔉 χ (fun j => z j + -s)) = yS true (yV 𝔉 χ z) s := by
   funext w i
   simp only [yD, yS, yV_add_const_apply, ↓reduceIte, neg_neg, mul_inv, residueCard_conjPlaceOver, Complex.cpow_neg]
-theorem rt_smul_FnL (k : LocalSiegelLevi n v) (c : ℂ) (W : FnL n v) : rt k (c • W) = c • rt k W := funext fun _ => by simp [rt]
 variable {ψ : UnramifiedTraceCharacter E} {π : AutomorphicRepresentationsGL.Cusp E (Fin n)}
 structure SphericalLocalData (ψ : UnramifiedTraceCharacter E) (π : AutomorphicRepresentationsGL.Cusp E (Fin n)) (p : CuspLocalWhittakerData ψ π) (v : V E) (du : Bool)
     (fA : LocalEvenUnitary n v → FnL n v) (χ : ZZ (p.F v)) : Prop where

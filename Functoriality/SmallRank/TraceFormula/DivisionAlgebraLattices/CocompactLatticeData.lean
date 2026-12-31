@@ -166,7 +166,6 @@ def gB : Glob A.ArchimedeanGLProduct (UnitaryBaseChange.FiniteAdelicUnits₃ E B
     f.fd.choose_spec.2.2 f.disc (θB hs S) (fun x => congrArg (eB hs).symm (θP_θP S _)) (θ_lat hs S hθ)
 theorem smt_gB : (gB hs S f hθ).SmoothedCuspFormsBounded₃ S :=
   smt_of_subset_isCompact _ S f.fd.choose_spec.2.1.choose_spec.1 f.fd.choose_spec.2.1.choose_spec.2
-theorem gB_N_eq_empty : (gB hs S f hθ).𝒩 = ∅ := rfl
 theorem setH_gB_trace {d : A.I → ℕ} {ξ : ∀ i, GL (Fin (2 * n + 1)) ℂ →* WeilDeligneTheory.Mat (d i) ℂ} {w : S.CoefficientSystem δ} (h : GeneralLinearSymmetricSpaceData ξ S w) :
     TwistedSetting A (gB hs S f hθ) S w 1 fun i x => (ξ i x).trace := by
   refine ⟨fun x => ⟨fun m => ?_, fun ⟨b, k, e⟩ => ?_⟩, fun i => by simp [Arc.S, hs], ⟨fun x => ?_, one_mem _, one_mul _⟩,

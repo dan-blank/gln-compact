@@ -655,9 +655,6 @@ def pe {X Y : Scheme.{0}} (e : X ⟶ Y) [IsIso e] (i : ℕ) : (EtaleCohomologyTh
     (by rw [← (EtaleCohomologyTheory.weilCoh l).pull_comp, IsIso.hom_inv_id, (EtaleCohomologyTheory.weilCoh l).pull_id])
     (by rw [← (EtaleCohomologyTheory.weilCoh l).pull_comp, IsIso.inv_hom_id, (EtaleCohomologyTheory.weilCoh l).pull_id])
 
-theorem pullbackEquiv_apply₂ {X Y : Scheme.{0}} (e : X ⟶ Y) [IsIso e] (i : ℕ) (x : (EtaleCohomologyTheory.W l).H Y i) :
-    pe (l := l) e i x = (EtaleCohomologyTheory.W l).pull e i x := rfl
-
 theorem pull_sq {X Y : Scheme.{0}} {e : X ⟶ Y} {a : X ⟶ X} {b : Y ⟶ Y} (s : a ≫ e = e ≫ b) (i : ℕ)
     (x : (EtaleCohomologyTheory.W l).H Y i) : (EtaleCohomologyTheory.W l).pull a i ((EtaleCohomologyTheory.W l).pull e i x) = (EtaleCohomologyTheory.W l).pull e i ((EtaleCohomologyTheory.W l).pull b i x) := by
   have := congrArg (fun t => (EtaleCohomologyTheory.W l).pull t i x) s
@@ -1173,9 +1170,6 @@ namespace DworkFamily.G
 attribute [local instance] MvPolynomial.gradedAlgebra
 namespace DworkPullbackFunctoriality
 open DworkFibreRepresentation
-section form
-variable {R B : Type} [CommRing R] [CommRing B] {M : ℕ}
-end form
 section perm
 variable {M : ℕ}
 theorem unit_of_inA₂ {n u : ℕ} {b : ZMod (M + 1)} (hp : DworkFamily.Par₂ (M + 1) n u) (h : DworkFamily.MemPowersMod (M + 1) n u b) : IsUnit b := by
@@ -1183,12 +1177,6 @@ theorem unit_of_inA₂ {n u : ℕ} {b : ZMod (M + 1)} (hp : DworkFamily.Par₂ (
   have : IsOfFinOrder (u : ZMod (M + 1)) := orderOf_pos_iff.1 (hp.ord ▸ hp.np.pos)
   exact this.isUnit.pow j
 end perm
-section sub
-variable {M : ℕ} {c τ : Qb} {X : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrading₂ Qb M)}
-end sub
-section lat
-variable (l : ℕ) [Fact l.Prime] {X : Scheme.{0}} {r : ℕ}
-end lat
 end DworkPullbackFunctoriality
 open DworkFibreRepresentation DworkPullbackFunctoriality in
 theorem dwork_system_Qbar_incl_rank_two : T.DworkSystemQbarInclRankTwo := by
@@ -1241,14 +1229,6 @@ open scoped Classical
 noncomputable section
 namespace DworkFamily.G
 attribute [local instance] MvPolynomial.gradedAlgebra
-namespace DworkSubstitutionScaling
-open DworkFibreRepresentation
-section pb
-variable (l : ℕ) [Fact l.Prime] (r : ℕ)
-end pb
-variable {M : ℕ}
-variable (hM : 1 ≤ M) (n u : ℕ)
-end DworkSubstitutionScaling
 open DworkFibreRepresentation DworkSubstitutionScaling
 theorem coefficient_action_incl_rank_two : T.CoefficientActionInclRankTwo := fun l _ {M} hM n u c τ _ =>
   ⟨fun _ hg => gm_e hM n u hg, fun _ hg _ hg' => gm_mul hM n u hg hg', gm_one hM n u,
@@ -1273,11 +1253,6 @@ open scoped Classical
 noncomputable section
 namespace DworkFamily.G
 attribute [local instance] MvPolynomial.gradedAlgebra
-namespace DworkSubstitutionScaling
-open DworkFibreRepresentation
-variable {M : ℕ}
-variable (hM : 1 ≤ M) (n u : ℕ)
-end DworkSubstitutionScaling
 open DworkFibreRepresentation DworkSubstitutionScaling
 theorem fibre_scaling_iso_incl_rank_two : T.FibreScalingIsoInclRankTwo := fun {M} hM n u c τ lam _ hc hl => by
   obtain ⟨e, he⟩ := sc_ex hM n u (c := c) (τ := τ) (c' := c * lam ^ (M + 1)) (τ' := τ * lam) (w := lam⁻¹)
@@ -1338,16 +1313,6 @@ open scoped Classical
 noncomputable section
 namespace DworkFamily.G
 attribute [local instance] MvPolynomial.gradedAlgebra
-namespace DworkSystemOverField
-open DworkFibreRepresentation DworkPullbackFunctoriality
-section lin
-variable (l : ℕ) [Fact l.Prime] {M : ℕ} {W W' : Type} [AddCommGroup W] [Module (Ql l) W]
-  [AddCommGroup W'] [Module (Ql l) W']
-end lin
-section sub
-variable {K : Type} [Field K] {M : ℕ} {θ : Qb →+* K} {c τ : K} {X : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrading₂ K M)}
-end sub
-end DworkSystemOverField
 open DworkFibreRepresentation DworkPullbackFunctoriality DworkSystemOverField in
 theorem dwork_system_field_incl_rank_two : T.DworkSystemFieldInclRankTwo := by
   intro l _ K _ M n u θ c τ X i hM hp hl H r hT hF

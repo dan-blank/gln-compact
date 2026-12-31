@@ -39,15 +39,6 @@ theorem localInvolution_eq_revStarInv (g : GC N) : TwistedTraceFormula.thJ g = s
 theorem adelicInvolution_mul (x y : AdelicGeneralLinear E N) : thJ (x * y) = thJ x * thJ y := by
   simp only [adelicInvolution_eq_revStarInv]
   refine Prod.ext (Prod.ext (funext fun w => outerInvolution_mul _ _) (funext fun w => outerInvolution_mul _ _)) (outerInvolution_mul _ _)
-theorem adelicInvolution_one : thJ (1 : AdelicGeneralLinear E N) = 1 := by
-  simp only [adelicInvolution_eq_revStarInv]
-  refine Prod.ext (Prod.ext (funext fun w => outerInvolution_one) (funext fun w => outerInvolution_one)) outerInvolution_one
-theorem adelicInvolution_inv (x : AdelicGeneralLinear E N) : thJ x⁻¹ = (thJ x)⁻¹ := by
-  simp only [adelicInvolution_eq_revStarInv]
-  refine Prod.ext (Prod.ext (funext fun w => outerInvolution_inv _) (funext fun w => outerInvolution_inv _)) (outerInvolution_inv _)
-theorem adelicInvolution_adelicInvolution (x : AdelicGeneralLinear E N) : thJ (thJ x) = x := by
-  simp only [adelicInvolution_eq_revStarInv]
-  refine Prod.ext (Prod.ext (funext fun w => outerInvolution_outerInvolution _) (funext fun w => outerInvolution_outerInvolution _)) (outerInvolution_outerInvolution _)
 theorem continuous_adelicInvolution : Continuous (thJ : AdelicGeneralLinear E N → AdelicGeneralLinear E N) := by
   have : (thJ : AdelicGeneralLinear E N → AdelicGeneralLinear E N) = fun x => ((fun w => stU (x.1.1 w), fun w => stU (x.1.2 w)), stU x.2) :=
     funext adelicInvolution_eq_revStarInv
@@ -468,9 +459,6 @@ theorem meas_p (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) {k : �
     funext x
     rw [MaximalDegreePolygon.p_eq]; simp
   rwa [e]
-theorem meas_gap (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) {k : ℕ} (hk : k + 1 ≤ N) : Measurable fun x : AdelicGeneralLinear E N => (adelicDegreeFunction h2 x).gap k := by
-  unfold DegF.gap
-  exact ((meas_p h1 h2 (by omega)).const_mul 2 |>.sub (meas_p h1 h2 (by omega))).sub (meas_p h1 h2 hk)
 theorem meas_pol (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) {k : ℕ} (hk : k ≤ N) : Measurable fun x : AdelicGeneralLinear E N => pol h2 x k := by
   unfold pol
   exact (meas_p h1 h2 hk).sub ((meas_deg h1 ⊤).const_mul _)
@@ -515,9 +503,6 @@ theorem le_exp_of_max_log_le {x ρ : ℝ} (hx : 0 ≤ x) (h : max 0 (Real.log x)
 theorem lipschitz_finsum_log_maxEntry_nonneg (z : AutomorphicRepresentationsGL.GA K (Fin N)) :
     0 ≤ ∑ᶠ v : Pl K, max 0 (Real.log (mxE ((GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev v) z.2)⁻¹).val)) :=
   finsum_nonneg fun _ => le_max_left _ _
-
-theorem norm_le_maxEntry_of_eq_entry {R : Type} [NormedRing R] {x : R} {A : Matrix (Fin N) (Fin N) R} (a b) (h : x = A a b) : ‖x‖ ≤ mxE A :=
-  h ▸ MinorNorms.norm_apply_le_maxEntryNorm A a b
 
 theorem ent_inf (hN : 1 ≤ N) (z : AutomorphicRepresentationsGL.GA K (Fin N)) (i j : Fin N) : ‖((jG z).val i j).1‖ ≤ Real.exp (lip z⁻¹) := by
   have n1 : (1 : ℝ) ≤ N := by exact_mod_cast hN

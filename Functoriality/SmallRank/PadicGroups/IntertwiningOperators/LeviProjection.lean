@@ -119,8 +119,6 @@ theorem tt_lev (μ : Fin n → ℤ) : tt v μ ∈ leviSp v lam := mem_leviSp.2 f
   rw [torusElement_val_eq_diagonal_unif_zpow, diagonal_apply_ne _ fun d => e (by rw [d])]
 theorem tt_par (μ : Fin n → ℤ) : tt v μ ∈ parabolicSp v lam := leviSp_le _ (tt_lev μ)
 theorem doubledWeight_neg (μ : Fin n → ℤ) (a) : wtL (-μ) a = -wtL μ a := by cases a <;> simp [wtL]
-theorem doubledWeight_add (μ μ' : Fin n → ℤ) (a) : wtL (μ + μ') a = wtL μ a + wtL μ' a := by
-  cases a <;> simp [wtL]; ring
 theorem doubledWeight_smul (c : ℤ) (μ : Fin n → ℤ) (a) : wtL (c • μ) a = c * wtL μ a := by cases a <;> simp [wtL]
 theorem tt_conj (μ : Fin n → ℤ) (g : Sp n (Fv F v)) (a b) : (tt v μ * g * (tt v μ)⁻¹).val a b =
     (unif v ^ (wtL μ a - wtL μ b)).val * g.val a b := by

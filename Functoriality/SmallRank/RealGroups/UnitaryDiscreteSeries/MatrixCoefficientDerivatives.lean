@@ -23,7 +23,6 @@ def eS (hS : IsHermitianInvolution S) {X : Matrix ι ι ℂ} (h : S * Xᴴ = -(X
 variable {π : UnitaryContinuousRep (UC S)} (d : Diff π)
 def coL (π : UnitaryContinuousRep (UC S)) (w : π.E) (g : UC S) : π.E →L[ℂ] ℂ :=
   (innerSL ℂ w).comp (π.ρ g).toLinearIsometry.toContinuousLinearMap
-theorem coL_apply_eq_inner (w : π.E) (g x) : coL π w g x = ⟪w, π.ρ g x⟫_ℂ := rfl
 theorem adj (g : UC S) (x y : π.E) : ⟪x, π.ρ g y⟫_ℂ = ⟪π.ρ g⁻¹ x, y⟫_ℂ := by
   rw [← (π.ρ g).inner_map_map (π.ρ g⁻¹ x), ← π.mul, mul_inv_cancel, π.one]
 theorem inner_action_lie_eq_neg_mul_inner (hS : IsHermitianInvolution S) {Z : Matrix ι ι ℂ} (hZ : S * Zᴴ = -(Z * S)) (c : ℝ) (a : UC S)

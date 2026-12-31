@@ -79,9 +79,6 @@ def SUnitPowerIndex₂ : Prop := ∀ (k : Fld) [NumberField k] (S : Finset (Pl k
   (U.map (powMonoidHom n)).relIndex U = n ^ (S.card + Fintype.card (InfinitePlace k))
 def SecondInequality : Prop := ∀ (k L : Fld) [NumberField k], FiniteDimensional ℚ L → GalOver k L →
   (IdeleNormGroup k L).index ≤ (Gal L).relIndex (Gal k)
-def CycRec : Prop := ∀ (k : Fld) [NumberField k] (m : ℕ), 0 < m → ∃ ω : IdeleGroup₄ k →* (ZMod m)ˣ, IsOpenKernelHeckeCharacter₃ ω ∧
-  ∀ v : Pl k, (m : 𝓞 k) ∉ v.asIdeal → ∀ (a) (q : (ZMod m)ˣ), (q : ZMod m) = Ideal.absNorm v.asIdeal →
-    ω (atI v a) = q ^ od a
 def Recip : Prop := ∀ (k L : Fld) [NumberField k], AbG k L → ∀ (A : Type) [CommGroup A] (χ : Gal k →* A),
   (∀ g, χ g = 1 ↔ (g : G) ∈ Gal L) → ∃ ω, IsArt k χ ω ∧ ω.ker = IdeleNormGroup k L ∧ ω.range = χ.range
 def KummerExistence : Prop := ∀ (k : Fld) [NumberField k] (n : ℕ), 0 < n → ContainsRootsOfUnity₂ k n → ∀ U : Subgroup (IdeleGroup₄ k),
@@ -161,16 +158,6 @@ lemma herbrandQuotient_properties (H : T.HerbrandQuotientMultiplicativity) (i : 
 lemma herbrandQuotient_eq_one_of_finite (H : T.HerbrandQuotientMultiplicativity) [Finite M] (h : s ^ n = 1) : hq s n = 1 :=
   (herbrandQuotient_properties (s' := s) (s'' := (1 : Module.End ℤ PUnit)) H LinearMap.id 0 (fun _ _ => id) (fun _ => ⟨0, rfl⟩) (by simp) h
     (fun _ => rfl) (fun _ => rfl)).2.2.2 ‹_›
-lemma hq_eq_of_surjective_of_finite_ker (H : T.HerbrandQuotientMultiplicativity) (p : M →ₗ[ℤ] M'') (hp : Function.Surjective p) [Finite (ker p)] (h : s ^ n = 1)
-    (ep : ∀ x, p (s x) = s'' (p x)) : hq s n = hq s'' n := by
-  let t : Module.End ℤ (ker p) := s.restrict fun x hx => by rw [mem_ker] at *; rw [ep, hx, map_zero]
-  have ht : hq t n = 1 := herbrandQuotient_eq_one_of_finite H (LinearMap.ext fun x => Subtype.ext (by
-    rw [show ((t ^ n) x : M) = _ from eq_pow (φ := (ker p).subtype) (s' := s) (fun _ => rfl) n x, h]; rfl))
-  obtain ⟨a, b, -⟩ := herbrandQuotient_properties (s' := t) H (ker p).subtype p Subtype.val_injective hp (by simp) h (fun _ => rfl) ep
-  rw [ht] at a b
-  by_cases z : hq s'' n = 0
-  · rw [z]; by_contra y; exact b one_ne_zero y z
-  · rw [a one_ne_zero z, one_mul]
 lemma herbrandQuotient_eq_of_finite_cokernel (H : T.HerbrandQuotientMultiplicativity) (i : M' →ₗ[ℤ] M) (hi : Function.Injective i) [Finite (M ⧸ range i)] (h : s ^ n = 1)
     (ei : ∀ x, i (s' x) = s (i x)) : hq s' n = hq s n := by
   let t : Module.End ℤ (M ⧸ range i) := (range i).mapQ _ s (by rintro _ ⟨x, rfl⟩; exact ⟨_, ei x⟩)
@@ -182,13 +169,6 @@ lemma herbrandQuotient_eq_of_finite_cokernel (H : T.HerbrandQuotientMultiplicati
   by_cases z : hq s' n = 0
   · rw [z]; by_contra y; exact b (Ne.symm y) one_ne_zero z
   · rw [a z one_ne_zero, mul_one]
-lemma isogeny_hq_eq_of_finite_ker_of_finite_coker (H : T.HerbrandQuotientMultiplicativity) (φ : M →ₗ[ℤ] M') [Finite (ker φ)] [Finite (M' ⧸ range φ)] (h : s ^ n = 1)
-    (h' : s' ^ n = 1) (e : ∀ x, φ (s x) = s' (φ x)) : hq s n = hq s' n := by
-  let t : Module.End ℤ (range φ) := s'.restrict (by rintro _ ⟨x, rfl⟩; exact ⟨_, e x⟩)
-  haveI : Finite (ker φ.rangeRestrict) := by rwa [ker_rangeRestrict]
-  haveI : Finite (M' ⧸ range (range φ).subtype) := by rwa [Submodule.range_subtype]
-  exact (hq_eq_of_surjective_of_finite_ker (s'' := t) H φ.rangeRestrict φ.surjective_rangeRestrict h fun x => Subtype.ext (e x)).trans
-    (herbrandQuotient_eq_of_finite_cokernel H (range φ).subtype Subtype.val_injective h' fun _ => rfl)
 lemma herbrandQuotient_mul_of_exact (H : T.HerbrandQuotientMultiplicativity) (i : M' →ₗ[ℤ] M) (p : M →ₗ[ℤ] M'') (hi : Function.Injective i)
     [Finite (M'' ⧸ range p)] (e : range i = ker p) (h : s ^ n = 1) (h'' : s'' ^ n = 1) (ei : ∀ x, i (s' x) = s (i x))
     (ep : ∀ x, p (s x) = s'' (p x)) (a : hq s' n ≠ 0) (b : hq s'' n ≠ 0) : hq s n = hq s' n * hq s'' n := by
@@ -534,7 +514,6 @@ lemma unitsToSUnits_injective : Function.Injective (iO T) := fun x y e =>
 def unitValuationMap (T : Set (Pl L)) : Additive (T.unit L) →ₗ[ℤ] T → ℤ := (AddMonoidHom.mk'
   (fun (x : Additive (T.unit L)) (w : T) => og w.1 x.toMul.1)
   fun a b => funext fun w => orderAtPlace_mul₂ w.1 a.toMul.1 b.toMul.1).toIntLinearMap
-lemma pU_eq_og_toMul (x w) : unitValuationMap T x w = og w.1 x.toMul.1 := rfl
 lemma finite_quotient_range_sUnitOrderMap [Finite T] : Finite ((T → ℤ) ⧸ range (unitValuationMap T)) := by
   obtain ⟨c, c0, hc⟩ := exists_uniform_orderAtPlace_eq_ite (L := L)
   choose u hu using hc

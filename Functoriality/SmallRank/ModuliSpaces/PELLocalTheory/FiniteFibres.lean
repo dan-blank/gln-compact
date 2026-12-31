@@ -66,8 +66,6 @@ theorem wtCC_holds (Λ : Type) [CommRing Λ] : CorrespondenceOperatorWeights Λ 
     (fun b => (DerivedArrowOver.u ((baseChangeSectionEquiv sq1).symm b).1).act (φ1.act w' 0) 0) (fun b => evL (ClosedPair.cl S hS) (π b) y) hev
   refine (congrArg (fun t => IsLocalisedClass (ClosedPair.univ (Sp κ)) t _) (Finset.sum_congr rfl fun b _ => ?_)).mpr hT'
   exact congrArg (· • (DerivedArrowOver.u ((baseChangeSectionEquiv sq1).symm b).1).act (φ1.act w' 0) 0) (congrArg m (hs b))
-theorem genLink_holds₂ {Λ : Type} [CommRing Λ] {l k : ℕ} [Coef Λ l k] : GenLink Λ l :=
-  genLink_holds finFib_holds (wtCC_holds Λ)
 end MiddleDegreeVanishing
 end
 end

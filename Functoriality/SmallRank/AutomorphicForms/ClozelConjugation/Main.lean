@@ -103,7 +103,6 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
 instance isModuleTopology_localAlgebra (w : Pl E) : IsModuleTopology (Fv E w) (LocalisedAlgebra 𝔅 w) := ⟨rfl⟩
 variable {w : Pl E} (hc : cP w ≠ w) (hw : w ∉ Z.SB)
 def gH : (LocalisedAlgebra 𝔅 w)ˣ ≃ₜ* GLv (Fin (2 * n + 1)) w := hU (Z.ψ w hw)
-theorem gH_eq (x : (LocalisedAlgebra 𝔅 w)ˣ) : gH Z hw x = Z.gl hw x := rfl
 def sX : GLv (Fin (2 * n + 1)) w →* FiniteAdelicUnitaryGroup₃ E 𝔅 := (jG Z w hc).comp (gH Z hw).symm.toMulEquiv.toMonoidHom
 def xG : FiniteAdelicUnitaryGroup₃ E 𝔅 →* GLv (Fin (2 * n + 1)) w := (Z.gl hw).comp (pG w)
 theorem sX_eq_jG_symm (a) : sX Z hc hw a = jG Z w hc ((gH Z hw).symm a) := rfl
@@ -479,9 +478,6 @@ theorem seed0 (hS : Soft) (hL : LocalComponentProperty) : ClozelConjugateForm.Ex
   exact translate_mem_coinvariantKer_of_jacquet_zero M (sX Z hc hw) (xG Z hw) (xG_sX_eq_self Z hc hw) (sX_mul_comm_of_xG_eq_one Z hc hw) vdMonoidHom (tt w c) (vdMonoidHom_uniformizerDiagonal c) (vdMonoidHom_eq_one_of_mem_radical _)
     (fun k => tt_norm _ c k) p hb (fun y => hσ.2.2 c hb' y) g y
 end UnitaryBaseChange.UClSd
-namespace UnitaryBaseChange.ClozelConjugateForm
-theorem seed : Soft → LocalComponentProperty → SimpleTraceFormula.SupercuspidalCoefficients → ExistsSupercuspidalForm := fun hS hL _ => UClSd.seed0 hS hL
-end UnitaryBaseChange.ClozelConjugateForm
 end
 end
 section
@@ -692,8 +688,6 @@ theorem GA_mul_conjTranspose_GA_mul_SG (v : V E) : LocalChangeOfBasisMatrix n un
 variable (n) in
 def LocalChangeOfBasis (v : V E) : LocalInvolutionMatrixUnits n v :=
   ⟨LocalChangeOfBasisMatrix n unr v, (LocalChangeOfBasisMatrix n unr v)ᴴ * OddFormMatrix n (SemilocalCompletion v), GA_mul_conjTranspose_GA_mul_SG unr v, conjTranspose_GA_mul_SG_mul_GA unr v⟩
-
-theorem Gv_inv_eq_conjTranspose_mul_SG (v : V E) : ((LocalChangeOfBasis n unr v)⁻¹).val.m = (LocalChangeOfBasisMatrix n unr v)ᴴ * OddFormMatrix n (SemilocalCompletion v) := rfl
 
 theorem conj_star (v : V E) (X : Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) (SemilocalCompletion v)) :
     OddFormMatrix n (SemilocalCompletion v) * (LocalChangeOfBasisMatrix n unr v * X * ((LocalChangeOfBasisMatrix n unr v)ᴴ * OddFormMatrix n (SemilocalCompletion v)))ᴴ * OddFormMatrix n (SemilocalCompletion v) =

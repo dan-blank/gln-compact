@@ -147,10 +147,6 @@ theorem exists_prime (P : Ideal Zb) (hP : P.IsMaximal) : ∃ q : ℕ, q.Prime �
   rw [Ideal.mem_comap] at h2
   simpa using h2
 
-theorem coe_alg (k : Fld) (y : 𝓞 k) : ((algebraMap (𝓞 k) Zb y : Zb) : Qb) = ((y : k) : Qb) := rfl
-
-theorem coe_smul (g : G) (x : Zb) : ((g • x : Zb) : Qb) = g (x : Qb) := rfl
-
 theorem bot_int (y : 𝓞 (⊥ : Fld)) : ∃ n : ℤ, algebraMap (𝓞 (⊥ : Fld)) Zb y = (n : Zb) := by
   obtain ⟨r, hr⟩ := IntermediateField.mem_bot.1 (y : (⊥ : Fld)).2
   have hi0 : IsIntegral ℤ ((y : (⊥ : Fld)) : Qb) :=
@@ -766,110 +762,6 @@ theorem fix_of_factor (w : Ω) (Z : Finset k) (M : ℕ) (hM : 0 < M) (y : k → 
 
 end
 end DworkFamily.M.KummerLagrangeResolvent
-end
-end
-section
-
-open scoped Matrix MatrixGroups
-
-noncomputable section
-namespace DworkFamily.M
-
-theorem gt : BigImageGroupCriterion := by
-  intro n hn h2 p t u k _ _ _ Γ Γg T x φ ζ hp hfo hfin hgΓ hnorm hTΓ hsol hΓ ht hJ norms_le_uniformBound hu hpt hζ hx
-    hxΓ hφΓ hφx htr
-  by_cases hmono : ∃ g ∈ Γ, ¬ ∃ τ, LarsenPink.Mono g τ
-  · right; right
-    have hG : LarsenPink.GroupMain n (LarsenPinkRootElements.J n) := by
-      rw [LarsenPinkRootElements.J, dif_pos ⟨hn, h2⟩]; exact (LarsenPinkRootElements.groupMain hn h2).choose_spec
-    obtain ⟨f, F', N₀, X, hq, hK, hN, hN1, hN2, hper, -⟩ :=
-      hG p t u k Γ x φ ζ hp hfo hfin ht hJ norms_le_uniformBound hu hζ hx hxΓ hφΓ hφx hmono
-    have hnt : n < t := by
-      have h1 : n < 23 ^ n := Nat.lt_pow_self (by norm_num)
-      have h3 : 23 ^ n ≤ 23 ^ n ^ 2 :=
-        Nat.pow_le_pow_right (by norm_num) (Nat.le_self_pow (by norm_num) n)
-      omega
-    have h2t : 2 < t := by have := hn.two_le; omega
-    have hp3 : 3 ≤ p := by
-      have h1 : t ∣ p - 1 := (Nat.modEq_iff_dvd' hp.one_lt.le).1 hpt.symm
-      have h3 := Nat.le_of_dvd (by have := hp.one_lt; omega) h1
-      omega
-    have hf0 : f ≠ 0 := by
-      rintro rfl
-      norm_num at hq
-    let c : GL (Fin n) k →* GL (Fin n) k := (MulAut.conj X⁻¹).toMonoidHom
-    have hY : N₀.map c ≤ Γg := by
-      apply PerfectSubgroupSoluble.perfect_le hgΓ hnorm hTΓ hsol hΓ
-      · rw [← Subgroup.map_commutator, hper]
-      · rintro _ ⟨g, hg, rfl⟩
-        obtain ⟨w, hw, z, hz, rfl⟩ := Subgroup.mem_sup_of_normal_right.1 (hN1 hg)
-        obtain ⟨γ, hγ, rfl⟩ := hw
-        refine Subgroup.mem_sup_of_normal_right.2 ⟨γ, hγ, z, hz, ?_⟩
-        have hz' : X * z = z * X := Subgroup.mem_center_iff.1 hz X
-        show γ * z = X⁻¹ * ((X * γ * X⁻¹) * z) * X⁻¹⁻¹
-        calc γ * z = X⁻¹ * (X * γ * X⁻¹ * (X * z)) := by group
-          _ = _ := by rw [hz']; group
-    have hNΓg : ∀ g ∈ N₀, X⁻¹ * g * X ∈ Γg := by
-      intro g hg
-      have := hY ⟨g, hg, rfl⟩
-      have e : c g = X⁻¹ * g * X := by
-        show X⁻¹ * g * X⁻¹⁻¹ = _
-        rw [inv_inv]
-      rwa [e] at this
-    rcases hK with hK | hK
-    swap
-    · exact (PerfectSubgroupSoluble.not_conj_mem_unitary_fixed_sup_center hn h2 ht hnt h2t hu hp hpt hζ x X hx F' hK (hN2 ⟨x, hxΓ, rfl⟩)).elim
-    have hq' : ∀ g : GL (Fin n) k, (∀ i j, g.val i j ^ p ^ f = g.val i j) → g.val.det = 1 →
-        g ∈ N₀ := by
-      intro g hg hdet
-      rw [hN]
-      refine ⟨?_, ?_⟩
-      · apply Units.ext
-        rw [hK]
-        ext i j
-        simp [hg]
-      · show g ∈ Matrix.GeneralLinearGroup.det.ker
-        rw [MonoidHom.mem_ker]
-        exact Units.ext hdet
-    have f1 : f = 1 := PerfectSubgroupSoluble.f_eq_one hp hp3 hf0
-      (PerfectSubgroupSoluble.diag_trace hp (pow_ne_zero _ hp.ne_zero) hn.two_le (fun d hd hdet => by
-        have h1 := htr _ (hgΓ (hNΓg d (hq' d hd hdet)))
-        have e : (X⁻¹ * d * X).val.trace = d.val.trace := by
-          show ((X⁻¹).val * d.val * X.val).trace = _
-          rw [Matrix.trace_mul_cycle, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_mul]
-        rwa [e] at h1))
-    subst f1
-    refine ⟨X, fun g hg hdet => hNΓg _ (hq' g (fun i j => by rw [pow_one]; exact hg i j) hdet), fun g hgΓ' => ?_⟩
-    obtain ⟨y, hy, z, hz, e⟩ := Subgroup.mem_sup_of_normal_right.1 (hN2 ⟨g, hgΓ', rfl⟩)
-    have hzi := Subgroup.inv_mem _ hz
-    rw [Matrix.GeneralLinearGroup.center_eq_range_scalar] at hzi
-    obtain ⟨a, ha⟩ := hzi
-    refine ⟨a, ?_⟩
-    have hyy : ∀ i j, y.val i j ^ p = y.val i j := by
-      intro i j
-      have h1 : F' y = y := hy
-      have h3 := congrFun (congrFun ((hK y).symm.trans (congrArg Units.val h1)) i) j
-      simpa using h3
-    have e2 : X * g * X⁻¹ = y * z := e.symm
-    have e3 : a • (X * g * X⁻¹) = y := by
-      apply Units.ext
-      have e4 : (a • (X * g * X⁻¹)).val = (X * g * X⁻¹).val * (z⁻¹).val := by
-        rw [← ha]
-        ext i j
-        simp [Units.smul_def, Matrix.mul_apply, Matrix.scalar_apply, Matrix.diagonal_apply, mul_comm]
-      rw [e4, ← Units.val_mul, e2]
-      simp
-    intro i j
-    rw [e3]
-    exact hyy i j
-  · push Not at hmono
-    obtain ⟨σ, hσ⟩ := hmono φ hφΓ
-    rcases PerfectSubgroupSoluble.mono_case hn Γ Γg hgΓ hnorm hmono hφΓ hσ
-      (PerfectSubgroupSoluble.shift hn ht hu hζ hx hσ hφx) with h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inl h)
-
-end DworkFamily.M
 end
 end
 section

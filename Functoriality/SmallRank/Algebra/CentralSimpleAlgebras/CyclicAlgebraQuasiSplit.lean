@@ -47,89 +47,8 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
   (C : AdConj E) {w : Pl E} (hw : conjPlace E w = w) {n : ℕ}
 
-theorem exists_J (hu : IsUnramifiedOverRat w) : ∃ y : (Matrix (Fin n) (Fin n) (Ew E w))ˣ,
-    y.1ᵀ.map (cw C hw) * J _ n * y.1 = 1 := by
-  let _ := placeCompletionStarRing C hw
-  obtain ⟨p, -, hp⟩ := hu
-  rw [← v_alg, map_natCast] at hp
-  have hv : ∀ x : Ew E w, Valued.v (star x) = Valued.v x := valuation_localConj C hw
-  have hps : star (p : Ew E w) = p := star_natCast p
-  have hf : Finite (IsLocalRing.ResidueField (w.adicCompletionIntegers E)) :=
-    Nat.finite_of_card_ne_zero (by rw [card_res]; exact Ideal.absNorm_eq_zero_iff.not.2 w.ne_bot)
-  obtain ⟨a, ha, ha'⟩ := exists_moved C hw
-  obtain ⟨b, hb, hb'⟩ := res_ne hv hps hp hf ha ha'
-  obtain ⟨β, hβ, hβ'⟩ := exists_beta hb hb'
-  have hN := norm_onto hv hf (int_cpt w)
-    (Valued.continuous_valuation_of_surjective (w.valuedAdicCompletion_surjective E)) (continuous_localConj C hw) hb hb'
-  have hi : IsIntegralMatrix₆ Valued.v (J (Ew E w) n) := fun i j => by
-    simp only [J, of_apply]; split_ifs <;> simp
-  obtain ⟨y, -, -, hy⟩ := herm_int hv hβ hβ' hN (h := J _ n) (g := J _ n)
-    (Matrix.ext fun i j => by
-      simp only [J, conjTranspose_apply, of_apply, apply_ite star, star_one, star_zero]
-      exact if_congr (eq_comm.trans Fin.rev_eq_iff) rfl rfl)
-    hi hi (Matrix.ext fun i j => by rw [J_mul]; simp [J, one_apply, eq_comm])
-  exact ⟨y, hy⟩
-
-include hw in
-theorem qs (ho : Odd n) (hu : IsUnramifiedOverRat w)
-    (ψ₀ : LocalAlgebraAt B w ≃ₐ[Ew E w] Matrix (Fin n) (Fin n) (Ew E w)) : IsQuasiSplitAt B n C w := by
-  obtain ⟨ψ, hψ⟩ := (loc_main C hw ho hu).1 ψ₀
-  obtain ⟨y, hy⟩ := exists_J (n := n) C hw hu
-  let e : LocalAlgebraAt B w ≃ₗ[Ew E w] Matrix (Fin n) (Fin n) (Ew E w) :=
-    ψ.toLinearEquiv.trans (y.mulLeftLinearEquiv (Ew E w) _)
-  have he : ∀ x, e x = y * ψ x := fun x => rfl
-  refine ⟨fun i => (rows _ n i).comap e.toLinearMap, fun i j hij x hx k hk => hx k (le_trans hij hk),
-    fun i => ?_, fun i x hx z k hk => ?_, fun i x z hx hz => ?_⟩
-  · beta_reduce
-    rw [← rows_dim (Ew E w) i.is_le, Submodule.comap_equiv_eq_map_symm, LinearEquiv.finrank_map_eq]
-  · have := hx k hk
-    simp only [LinearEquiv.coe_coe, he] at this ⊢
-    funext l
-    rw [map_mul, ← mul_assoc, mul_apply]
-    simp [this]
-  · rw [map_mul, pr_dagger_eq_localDagger C hw]
-    apply ψ.injective
-    let _ := placeCompletionStarRing C hw
-    have h1 : ψ (localDagger C hw (pr B w x)) = (ψ (pr B w x))ᴴ := hψ _
-    have h2 : y.1ᴴ * J _ n * y.1 = 1 := hy
-    rw [map_mul, map_zero, h1, ← mul_one (_ᴴ), ← h2, mul_assoc, mul_assoc, mul_assoc, ← mul_assoc,
-      ← conjTranspose_mul, ← he, ← he]
-    refine Matrix.ext fun k l => ?_
-    rw [mul_apply]
-    refine Finset.sum_eq_zero fun m _ => ?_
-    rw [J_mul, conjTranspose_apply]
-    by_cases hm : (i : ℕ) ≤ m
-    · rw [show e (pr B w x) m = 0 from hx m hm]; simp
-    · rw [show e (pr B w z) m.rev = 0 from hz m.rev (by simp only [Fin.val_rev]; omega)]; simp
-
 end CyclicAlgebraConstruction
 open CyclicAlgebraConstruction
-
-theorem cyclicAlgebraWithInvolution_holds : CyclicAlgebraWithInvolution := by
-  intro n E _ _ _ C S L _ _ _ σ cL a hp h2 hS hs hu h
-  have := h.gal
-  obtain ⟨B, _, _, _, _, _, ι, u, hP, h1, h3⟩ := exists_B h.dim h.gen h.conj h.norm1
-  have ha : a ≠ 0 := by rintro rfl; simpa using h.norm1
-  obtain ⟨_, hd⟩ := hP.dim h.dim h.gen ha
-  have hc := hP.central h.dim h.gen ha
-  have hdiv := fun w (hw : w ∈ S) => hP.div (Ew E w) h.dim h.gen ha hp (h.fld w hw) (h.inn w hw)
-  obtain ⟨w₀, hw₀⟩ := id hS
-  let _ : DivisionRing B := DivisionRing.ofIsUnitOrEqZero (div_desc _ (hdiv w₀ hw₀))
-  have hsp : ∀ w ∉ S, Nonempty (LocalAlgebraAt B w ≃ₐ[Ew E w] Matrix (Fin n) (Fin n) (Ew E w)) := fun w hw => by
-    obtain ⟨y, hy⟩ := h.out w hw
-    have := isSimpleRing_baseChange (E := E) (B := B) (Ew E w)
-    exact hP.split _ h.dim h.gen ha hy
-  refine ⟨B, ‹_›, ‹_›, ‹_›, ‹_›, hc, hd, hS, hs, hsp, hdiv, fun φ => ?_, fun w hw => ?_⟩
-  · obtain ⟨j, U, m1, m2, m3, m4, m5⟩ := model h.dim h.gen h.conj h.norm1 φ
-    obtain ⟨F, f1, f2⟩ := hP.lift h.dim h.gen ha m1 m2
-    have f3 : F (star u) = Uᴴ := by
-      have : F (star u) * U = 1 := by rw [← f2, ← map_mul, h3, map_one]
-      rw [← mul_one (F _), ← mul_eq_one_comm.1 m5, ← mul_assoc, this, one_mul]
-    refine ⟨F, fun e => by rw [← ι.commutes, f1, m3], fun b => ?_⟩
-    obtain ⟨f, rfl⟩ := hP.surj b
-    simp [Phi_apply, star_sum, conjTranspose_sum, ← h1, f1, f2, f3, m4]
-  · obtain ⟨ψ⟩ := hsp w fun e => (hs w e).1 hw
-    exact qs C hw (hp.odd_of_ne_two h2) (hu w hw) ψ
 
 end DefiniteUnitaryGroup
 end
@@ -276,37 +195,6 @@ theorem exists_reducedNorm_eq_of_cyclic (H : HasseNorm) (hp : n.Prime) (hS : S.N
 
 end HasseNormPrinciple
 open CyclicAlgebraConstruction
-
-theorem tKn' (H : HasseNorm) : TKn := by
-  intro n E _ _ _ C S L _ _ _ σ cL a hp h2 hS hs hu h
-  have := h.gal
-  obtain ⟨B, _, _, _, _, _, ι, u, hP, h1, h3⟩ := exists_B h.dim h.gen h.conj h.norm1
-  have ha : a ≠ 0 := by rintro rfl; simpa using h.norm1
-  obtain ⟨_, hd⟩ := hP.dim h.dim h.gen ha
-  have hc := hP.central h.dim h.gen ha
-  have hdiv := fun w (hw : w ∈ S) => hP.div (Ew E w) h.dim h.gen ha hp (h.fld w hw) (h.inn w hw)
-  obtain ⟨w₀, hw₀⟩ := id hS
-  let _ : DivisionRing B := DivisionRing.ofIsUnitOrEqZero (div_desc _ (hdiv w₀ hw₀))
-  have hsp : ∀ w ∉ S, Nonempty (LocalAlgebraAt B w ≃ₐ[Ew E w] Matrix (Fin n) (Fin n) (Ew E w)) := fun w hw => by
-    obtain ⟨y, hy⟩ := h.out w hw
-    have := isSimpleRing_baseChange (E := E) (B := B) (Ew E w)
-    exact hP.split _ h.dim h.gen ha hy
-  have N := reducedNormStatement_holds n E B hp.pos hc hd
-  refine ⟨B, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ⟨hc, hd, hS, hs, hsp, hdiv, fun φ => ?_, fun w hw => ?_⟩,
-    HasseNormPrinciple.reducedNormSurjectiveNormOne_of_odd N (hp.odd_of_ne_two h2) (HasseNormPrinciple.exists_reducedNorm_eq_of_cyclic N H hp hS h hP
-      fun w hw => tDiv n E B w hp hc hd N (hdiv w hw))⟩
-  · obtain ⟨j, U, m1, m2, m3, m4, m5⟩ := model h.dim h.gen h.conj h.norm1 φ
-    obtain ⟨F, f1, f2⟩ := hP.lift h.dim h.gen ha m1 m2
-    have f3 : F (star u) = Uᴴ := by
-      have : F (star u) * U = 1 := by rw [← f2, ← map_mul, h3, map_one]
-      rw [← mul_one (F _), ← mul_eq_one_comm.1 m5, ← mul_assoc, this, one_mul]
-    refine ⟨F, fun e => by rw [← ι.commutes, f1, m3], fun b => ?_⟩
-    obtain ⟨f, rfl⟩ := hP.surj b
-    simp [Phi_apply, star_sum, conjTranspose_sum, ← h1, f1, f2, f3, m4]
-  · obtain ⟨ψ⟩ := hsp w fun e => (hs w e).1 hw
-    exact qs C hw (hp.odd_of_ne_two h2) (hu w hw) ψ
-
-theorem tKn (H : HasseNorm) (_ : TLand) : TKn := tKn' H
 
 end DefiniteUnitaryGroup
 end

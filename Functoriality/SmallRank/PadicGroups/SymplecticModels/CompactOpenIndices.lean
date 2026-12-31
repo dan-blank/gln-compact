@@ -163,14 +163,6 @@ theorem IsCompactInduction.cnt (C : IsCompactInduction E ρ ι) {D J y f f' l} (
 theorem IsSmoothFunctional.comp {l : I →ₗ[ℂ] ℂ} (h : IsSmoothFunctional ρ l) (g : G) : IsSmoothFunctional ρ (l ∘ₗ ρ g) :=
   (((show Continuous fun x => g * x * g⁻¹ by fun_prop).tendsto' 1 1 (by simp)).eventually h).mono fun x e f => by
     simpa [← Module.End.mul_apply, ← map_mul] using e (ρ g f)
-theorem isSmoothFunctional_of_eigen (hs : ∀ f, ∀ᶠ g in 𝓝 (1 : G), ρ g f = f) {l : I →ₗ[ℂ] ℂ}
-    (h : ∀ᶠ g in 𝓝 (1 : G), ∃ c, ∀ f, l (ρ g f) = c * l f) : IsSmoothFunctional ρ l := by
-  by_cases z : ∀ f, l f = 0
-  · exact .of_forall fun g f => by rw [z, z]
-  push Not at z
-  obtain ⟨f0, z⟩ := z
-  filter_upwards [h, hs f0] with g ⟨c, a⟩ b f
-  rw [a, (mul_eq_right₀ z).1 (by rw [← a, b] : c * l f0 = l f0), one_mul]
 def dP (P : Subgroup G) {K : Subgroup G} (k : IsCompactOpenSubgroup₂ K) : P →* ℝ where
   toFun := fun p => Q P (cj p.1 K) K / Q ⊤ (cj p.1 K) K
   map_one' := by

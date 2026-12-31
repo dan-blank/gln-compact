@@ -377,13 +377,6 @@ theorem emb (σ : Rp (LocalOddUnitary n v)) (h1 : Smooth σ.π) (h2 : Irred σ.�
   · rintro h _ ⟨y, rfl⟩; exact ⟨σ.π h y, matrixCoefficient_rightTranslate σ L h y⟩
   · rw [eq_top_iff]; intro y _; exact ⟨Φ σ L y, ⟨y, rfl⟩, hTΦ y⟩
   · rintro g _ ⟨y, rfl⟩; rw [← matrixCoefficient_rightTranslate, hTΦ, hTΦ]
-def NN : Prop := UnitaryBaseChange.ForallInertPlace fun _ _ _ n v => ∀ σ : Rp (LocalOddUnitary n v), Smooth σ.π → Irred σ.π → Admis σ.π →
-  AutomorphicRepresentationsGL.Fixes σ (UnitaryLift.OddUnitaryIntegralPoints n v) → ∃ z, UnitaryBaseChange.InertSatakeSeparation.Gen σ z ≠ ⊥
-theorem borelEigenfunctional_of_frobenius (hN : NN) (hF : UnitaryBaseChange.SphericalIntertwinerFunctionals.FrobeniusEigenfunctional) : UnitaryBaseChange.InertSatakeSeparation.KGa := by
-  intro E _ _ n v hU hs hn σ h1 h2 h3 hK
-  obtain ⟨z, hz⟩ := hN E n v hU hs hn σ h1 h2 h3 hK
-  obtain ⟨L, hL, y, -, hy⟩ := hF E n v hU hs hn σ h1 h3 z hz
-  exact ⟨z, emb σ h1 h2 z L hL (fun h => hy (by rw [h]; rfl))⟩
 end UnitaryBaseChange.BorelEigenfunctional
 end
 end

@@ -17,6 +17,4 @@ theorem emb : CMExtensionsEmbedInQuaternion := QuaternionJacquetLanglands.emb al
 theorem exQ : ExQ := QuaternionJacquetLanglands.exQ
 theorem sa : NormOneStrongApproximation := QuaternionJacquetLanglands.sa alg wa cls additiveStrongApproximation_holds₃ emb
 theorem one : One := QuaternionJacquetLanglands.one alg cls ss emb sa
-theorem quaternion_facts_hold : Alg ∧ QuaternionWeakApproximation₂ ∧ AdditiveStrongApproximation ∧ Cls ∧ QuaternionUnitsCocompactLattice ∧ Mean ∧ FormsAdmissibleSemisimple ∧ CMExtensionsEmbedInQuaternion ∧ ExQ ∧ NormOneStrongApproximation ∧ One :=
-  ⟨alg, wa, additiveStrongApproximation_holds₃, cls, quaternion_lattice_cocompact, mean, ss, emb, exQ, sa, one⟩
 end QuaternionJacquetLanglands.U

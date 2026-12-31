@@ -60,7 +60,6 @@ theorem sec_iff : Sec C M ρ false f ↔ GenFn C M f ∧ FiniteDimensional ℂ (
 theorem prH_mR_eq_mA (a : GL (Fin n) (RR F S0)) : prH C M (mR C a, 1) = mA (a, 1) :=
   Prod.ext (Prod.ext (funext fun w => (C.re w).proj_auxMap_eq _) (funext fun w => (C.fin w).proj_auxMap_eq _)) siegelLevi_one₂.symm
 theorem γR_ne (a) : γR C a ≠ 0 := norm_ne_zero_iff.1 (by rw [γR_norm]; simp)
-theorem γF_ne (a) : γF M a ≠ 0 := norm_ne_zero_iff.1 (by rw [γF_norm]; simp)
 theorem Psi_semilocalLeviLift_mul (h : Gen f) (hN : IsSiegelUnipotentInvariant f) (a x) :
     Psi f ((mR C a, 1) * x) = (γR C a * ad (rh n) (a, 1)) • rt (a, 1) (Psi f x) :=
   Psi_P h hN (one_mem _) (by rw [prH_mR_eq_mA, mul_one]) (by

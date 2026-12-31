@@ -823,9 +823,6 @@ def eFf (hS : Soft F n) (T N : Finset (Pl F)) (hTN : Disjoint T N) :
       split_ifs
       · exact (continuous_apply _).comp continuous_fst.fst.snd
       · exact (continuous_apply _).comp continuous_fst.snd)))
-theorem eFf_apply (hS : Soft F n) (T N : Finset (Pl F)) (hTN : Disjoint T N) (g : AutomorphicRepresentationsGL.GA F (Fin n)) :
-    eFf hS T N hTN g = (((g.1, fun u : T => cp u.1 g.2), fun u : N => cp u.1 g.2),
-      ((hS.spl (T ∪ N)).choose g.2).1) := rfl
 theorem eFf_S (hS : Soft F n) (T N : Finset (Pl F)) (hTN : Disjoint T N) (g : AutomorphicRepresentationsGL.GA F (Fin n)) (u : Pl F)
     (hu : u ∉ T ∪ N) : cp u (eFf hS T N hTN g).2.1 = cp u g.2 :=
   ((hS.spl (T ∪ N)).choose_spec g.2).2 u hu
@@ -969,7 +966,6 @@ def eL : AutomorphicRepresentationsGL.GA L (Fin n) ≃ₜ* D.Tgt n where
   continuous_invFun := (continuous_const.prodMk (continuous_pi fun w => (D.jK n (D.wI.symm w)).continuous.comp
     ((continuous_apply (D.wI.symm w).1).comp ((continuous_apply (D.wI.symm w).2).comp continuous_fst.fst).fst.snd))).prodMk
     ((hS.spl D.SL).choose.symm.continuous.comp (continuous_snd.prodMk D.Φ_cont))
-theorem decomposition_eq_adelicToLocalComponents (x : AutomorphicRepresentationsGL.GA L (Fin n)) : D.eL hS x = D.adelicToLocalComponents hS x := rfl
 end Dat
 end SimpleTraceFormula.CompletionExtension₄
 end

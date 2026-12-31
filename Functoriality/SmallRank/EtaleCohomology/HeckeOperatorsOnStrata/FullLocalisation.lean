@@ -193,10 +193,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing
-def CCVan1' (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
-  (c : CorrespondenceWithTrace Λ f), c.Img → ∀ (s₂ s₁ : ClosedPair X) (h : c.Adm s₂ s₁),
-  (∀ x : RationalPointOver₂ f, x.pt ∈ s₂.T → x.pt ∉ s₂.T' → {x' | c.Rel x' x}.Finite ∧ c.IsCorrespondenceWeight x 0) →
-  ∀ n y z, c.IsCorrespondenceImage h n y z → z = 0
 def CCVan2' (Λ : Type) [CommRing Λ] (l : ℕ) : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ], (l : κ) ≠ 0 →
   ∀ {X Xb : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
   (fb : Xb ⟶ Sp κ) (j : X ⟶ Xb) [IsOpenImmersion j], IsProj fb → j ≫ fb = f → ∀ (n : ℕ) [SmoothOfRelativeDimension n f]
@@ -221,18 +217,12 @@ end LocalisedOperatorVanishing
 def VanLoc1 (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
   (c : CorrespondenceWithTrace Λ f), c.Img → ∀ s : ClosedPair X, (∀ x : RationalPointOver₂ f, x.pt ∈ s.T → x.pt ∉ s.T' → {x' | c.Rel x' x}.Finite ∧ c.IsCorrespondenceWeight x 0) →
   lo (s' := s) (s := s) ⟨subset_rfl, subset_rfl⟩ c.τ = 0
-theorem ccVan1' {Λ : Type} [CommRing Λ] (hL : VanLoc1 Λ) : CCVan1' Λ := by
-  intro κ _ _ X f _ c hImg s₂ s₁ h hw n y z hz
-  exact LocalisedOperatorVanishing.op_zero c h (hL f c hImg s₂ hw) hz
 def VanBdP (Λ : Type) [CommRing Λ] (l : ℕ) : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ], (l : κ) ≠ 0 →
   ∀ {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f] (c : CorrespondenceWithTrace Λ f), EtaleDuality.Bd c.P
 def StalkVanishingAboveTwo (Λ : Type) [CommRing Λ] (l : ℕ) : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ], (l : κ) ≠ 0 →
   ∀ {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f] (c : CorrespondenceWithTrace Λ f) (B : Set X), c.Img → IsClosed B →
   (∀ x : RationalPointOver₂ f, x.pt ∈ B → ∃ T : Set X, IsClosed T ∧ TrLe f T 1 ∧ ∀ x', c.Rel x' x → x'.pt ∈ T) →
   ∀ x : GPt X, x.pt ∈ B → ((derivedEtalePullback Λ x.x).obj c.P).IsLE 2
-def StalkVanishingAboveZero (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
-  (c : CorrespondenceWithTrace Λ f) (B : Set X), IsClosed B → (∀ x : RationalPointOver₂ f, x.pt ∉ B → {x' | c.Rel x' x}.Finite) →
-  ∀ x : GPt X, x.pt ∉ B → ((derivedEtalePullback Λ x.x).obj c.P).IsLE 0
 def VanOffY (Λ : Type) [CommRing Λ] : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] {X : SmallScheme₂} (f : X ⟶ Sp κ) [Good f]
   (c : CorrespondenceWithTrace Λ f) (Y : Set X), IsClosed Y → c.Img → (∀ x : RationalPointOver₂ f, x.pt ∉ Y → {x' | c.Rel x' x}.Finite ∧ c.IsCorrespondenceWeight x 0) →
   ∀ ⦃V : SmallScheme₂⦄ (v : V ⟶ X) [IsOpenImmersion v], Set.range v ⊆ Yᶜ → (DerivedArrowOver.u v).comp c.τ v 0 = 0
@@ -244,53 +234,7 @@ theorem trLe_pre {U X : SmallScheme₂} {κ : Type} [Field κ] (ι : U ⟶ X) [I
   exact h Ω (x ≫ ι) (by rw [Category.assoc, hx]) inferInstance (by rintro _ ⟨p, rfl⟩; exact hr ⟨p, rfl⟩)
 theorem u_comp {Λ : Type} [CommRing Λ] {X Y Z : SmallScheme₂} (f : X ⟶ Y) (g : Y ⟶ Z) {fg : X ⟶ Z} {h : f ≫ g = fg} {hk} :
     (DerivedArrowOver.u (Λ := Λ) f).comp (DerivedArrowOver.u g) fg 0 h hk = DerivedArrowOver.u fg := DerivedArrowOver.cst_comp _ h
-theorem trace_openComplement_eq_zero {Λ : Type} [Field Λ] {l k : ℕ} [Coef Λ l k] (hbd : VanBdP Λ l) (hst0 : StalkVanishingAboveZero Λ) (hoy : VanOffY Λ)
-    {κ : Type} [Field κ] [IsAlgClosed κ] (hl : (l : κ) ≠ 0) {X Xb : SmallScheme₂} (fb : Xb ⟶ Sp κ) (j : X ⟶ Xb)
-    [IsOpenImmersion j] [Good (j ≫ fb)] (hproj : IsProj fb) (n : ℕ) [SmoothOfRelativeDimension n (j ≫ fb)]
-    (c : CorrespondenceWithTrace Λ (j ≫ fb)) (Y B : Set X) (hImg : c.Img) (hY : IsClosed Y) (hB : IsClosed B) (hBY : B ⊆ Y) (mY : ℕ)
-    (hmY : mY + 1 ≤ n) (hTY : TrLe (j ≫ fb) Y mY) (hWt : ∀ x : RationalPointOver₂ (j ≫ fb), x.pt ∉ Y → c.IsCorrespondenceWeight x 0)
-    (hFin : ∀ x : RationalPointOver₂ (j ≫ fb), x.pt ∉ B → {x' | c.Rel x' x}.Finite) :
-    (DerivedArrowOver.u (openComplement₂ B hB).ι).comp c.τ (openComplement₂ B hB).ι 0 = 0 := by
-  obtain ⟨τ', hτ'⟩ := ((DerivedArrowOver.cart_isCartesianOfDegree (openComplement₂ B hB).ι c.P).bij (𝟙 _) (openComplement₂ B hB).ι (Category.id_comp _) 0 0
-    (add_zero 0) (done Λ _)).2 ((DerivedArrowOver.u (openComplement₂ B hB).ι).comp c.τ (openComplement₂ B hB).ι 0)
-  simp only at hτ'
-  have hsm : SmoothOfRelativeDimension n (((openComplement₂ B hB).ι ≫ j) ≫ fb) := by
-    have := smoothOfRelativeDimension_comp 0 n (openComplement₂ B hB).ι (j ≫ fb)
-    rw [zero_add, ← Category.assoc] at this; exact this
-  have hT : IsClosed ((openComplement₂ B hB).ι.base ⁻¹' Y) := hY.preimage (openComplement₂ B hB).ι.base.hom.continuous
-  obtain ⟨a, b, ha, hb⟩ := hbd hl (j ≫ fb) c
-  have h0 : τ' = 0 := by
-    refine EtaleDuality.stU Λ κ hl fb hproj ((openComplement₂ B hB).ι ≫ j) n _ hT mY 0
-      (trLe_pre _ _ _ (Category.assoc _ _ _).symm hTY) (by omega) _
-      ⟨a, b, by have := ha; infer_instance, by have := hb; infer_instance⟩ ?_ τ' (openComplement₂ _ hT).ι (openComplement₂ _ hT).range_ι ?_
-    · intro x hx
-      have hxB : (⟨x.Ω, x.x ≫ (openComplement₂ B hB).ι⟩ : GPt X).pt ∉ B := by
-        have hp : (openComplement₂ B hB).ι x.pt ∈ Set.range (openComplement₂ B hB).ι := ⟨_, rfl⟩
-        rw [(openComplement₂ B hB).range_ι] at hp; exact hp
-      have h1 := hst0 (j ≫ fb) c B hB hFin _ hxB
-      exact (DerivedCategory.TStructure.t).isLE_of_iso ((derivedPullbackCompIso Λ x.x (openComplement₂ B hB).ι _ rfl).app c.P).symm 0
-    · apply ((DerivedArrowOver.cart_isCartesianOfDegree (openComplement₂ B hB).ι c.P).bij (openComplement₂ _ hT).ι ((openComplement₂ _ hT).ι ≫ (openComplement₂ B hB).ι) rfl 0 0
-        (add_zero 0) (done Λ _)).1
-      simp only [DerivedArrowOver.zero_comp]
-      rw [DerivedArrowOver.comp_assoc (DerivedArrowOver.u (openComplement₂ _ hT).ι) τ' (DerivedArrowOver.cartesianArrow (openComplement₂ B hB).ι c.P) (Category.comp_id _) (Category.id_comp _)
-        rfl (add_zero 0) (add_zero 0) (add_zero 0), hτ', ← DerivedArrowOver.comp_assoc (DerivedArrowOver.u (openComplement₂ _ hT).ι) (DerivedArrowOver.u (openComplement₂ B hB).ι) c.τ
-        rfl (Category.comp_id _) (Category.comp_id _) (add_zero 0) (add_zero 0) (add_zero 0), u_comp]
-      refine hoy (j ≫ fb) c Y hY hImg (fun x hx => ⟨hFin x (fun h => hx (hBY h)), hWt x hx⟩) _ ?_
-      rintro _ ⟨p, rfl⟩
-      have hp : (openComplement₂ _ hT).ι p ∈ Set.range (openComplement₂ _ hT).ι := ⟨_, rfl⟩
-      rw [(openComplement₂ _ hT).range_ι] at hp; exact hp
-  rw [← hτ']; simp only [h0, DerivedArrowOver.zero_comp]
 end LocalisedOperatorVanishing
-theorem ccVan2' {Λ : Type} [Field Λ] {l k : ℕ} [Coef Λ l k] (hA : LocalisedArrowFunctoriality Λ) (hbd : VanBdP Λ l)
-    (hst : StalkVanishingAboveTwo Λ l) (hst0 : StalkVanishingAboveZero Λ) (hoy : VanOffY Λ) : CCVan2' Λ l := by
-  intro κ _ _ hl X Xb f _ fb j _ hproj hjf n _ c Y B hImg hY hB hBY hmY hmB hWt hFin hFib s₂ s₁ h n' y z hz
-  obtain ⟨mB, hmB2, hTB⟩ := hmB
-  obtain ⟨mY, hmY1, hTY⟩ := hmY
-  subst hjf
-  have hoffc := LocalisedOperatorVanishing.trace_openComplement_eq_zero hbd hst0 hoy hl fb j hproj n c Y B hImg hY hB hBY mY hmY1 hTY hWt hFin
-  have hτ : c.τ = 0 := EtaleDuality.stU Λ κ hl fb hproj j n B hB mB 2 hTB (by omega) c.P (hbd hl _ c)
-    (hst hl _ c B hImg hB hFib) c.τ (LocalisedOperatorVanishing.openComplement₂ B hB).ι (LocalisedOperatorVanishing.openComplement₂ B hB).range_ι hoffc
-  exact LocalisedOperatorVanishing.op_zero c h (by rw [hτ]; exact LocalisedOperatorVanishing.lo_zero hA _) hz
 end MiddleDegreeVanishing
 end
 end
@@ -374,62 +318,6 @@ theorem vanBdP {Λ : Type} [CommRing Λ] {l k : ℕ} [Coef Λ l k] (hF : FibBd) 
   have := qs_of_good₂ f
   obtain ⟨d, hd⟩ := hF f c.c₂
   exact ⟨0, 2 * d, push_isGE c.hφ 0, isLE_of_small _ _ fun x _ => StalkFibreCohomology.stalk_isLE_of_trdeg_le c x hl d (hd x)⟩
-end MiddleDegreeVanishing
-end
-end
-section
-open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-noncomputable section
-namespace MiddleDegreeVanishing
-namespace TraceVanishingOffLocus
-open LocalisedOperatorVanishing
-theorem trace_complement_eq_zero_of_finite {Λ : Type} [Field Λ] {l k : ℕ} [Coef Λ l k] (hbd : VanBdP Λ l) (hst0 : StalkVanishingAboveZeroImage Λ l) (hoy : VanOffY Λ)
-    {κ : Type} [Field κ] [IsAlgClosed κ] (hl : (l : κ) ≠ 0) {X Xb : SmallScheme₂} (fb : Xb ⟶ Sp κ) (j : X ⟶ Xb)
-    [IsOpenImmersion j] [Good (j ≫ fb)] (hproj : IsProj fb) (n : ℕ) [SmoothOfRelativeDimension n (j ≫ fb)]
-    (c : CorrespondenceWithTrace Λ (j ≫ fb)) (Y B : Set X) (hImg : c.Img) (hY : IsClosed Y) (hB : IsClosed B) (hBY : B ⊆ Y) (mY : ℕ)
-    (hmY : mY + 1 ≤ n) (hTY : TrLe (j ≫ fb) Y mY) (hWt : ∀ x : RationalPointOver₂ (j ≫ fb), x.pt ∉ Y → c.IsCorrespondenceWeight x 0)
-    (hFin : ∀ x : RationalPointOver₂ (j ≫ fb), x.pt ∉ B → {x' | c.Rel x' x}.Finite) :
-    (DerivedArrowOver.u (openComplement₂ B hB).ι).comp c.τ (openComplement₂ B hB).ι 0 = 0 := by
-  obtain ⟨τ', hτ'⟩ := ((DerivedArrowOver.cart_isCartesianOfDegree (openComplement₂ B hB).ι c.P).bij (𝟙 _) (openComplement₂ B hB).ι (Category.id_comp _) 0 0
-    (add_zero 0) (done Λ _)).2 ((DerivedArrowOver.u (openComplement₂ B hB).ι).comp c.τ (openComplement₂ B hB).ι 0)
-  simp only at hτ'
-  have hsm : SmoothOfRelativeDimension n (((openComplement₂ B hB).ι ≫ j) ≫ fb) := by
-    have := smoothOfRelativeDimension_comp 0 n (openComplement₂ B hB).ι (j ≫ fb)
-    rw [zero_add, ← Category.assoc] at this; exact this
-  have hT : IsClosed ((openComplement₂ B hB).ι.base ⁻¹' Y) := hY.preimage (openComplement₂ B hB).ι.base.hom.continuous
-  obtain ⟨a, b, ha, hb⟩ := hbd hl (j ≫ fb) c
-  have h0 : τ' = 0 := by
-    refine EtaleDuality.stU Λ κ hl fb hproj ((openComplement₂ B hB).ι ≫ j) n _ hT mY 0
-      (trLe_pre _ _ _ (Category.assoc _ _ _).symm hTY) (by omega) _
-      ⟨a, b, by have := ha; infer_instance, by have := hb; infer_instance⟩ ?_ τ' (openComplement₂ _ hT).ι (openComplement₂ _ hT).range_ι ?_
-    · intro x hx
-      have hxB : (⟨x.Ω, x.x ≫ (openComplement₂ B hB).ι⟩ : GPt X).pt ∉ B := by
-        have hp : (openComplement₂ B hB).ι x.pt ∈ Set.range (openComplement₂ B hB).ι := ⟨_, rfl⟩
-        rw [(openComplement₂ B hB).range_ι] at hp; exact hp
-      have h1 := hst0 hl (j ≫ fb) c B hImg hB hFin _ hxB
-      exact (DerivedCategory.TStructure.t).isLE_of_iso ((derivedPullbackCompIso Λ x.x (openComplement₂ B hB).ι _ rfl).app c.P).symm 0
-    · apply ((DerivedArrowOver.cart_isCartesianOfDegree (openComplement₂ B hB).ι c.P).bij (openComplement₂ _ hT).ι ((openComplement₂ _ hT).ι ≫ (openComplement₂ B hB).ι) rfl 0 0
-        (add_zero 0) (done Λ _)).1
-      simp only [DerivedArrowOver.zero_comp]
-      rw [DerivedArrowOver.comp_assoc (DerivedArrowOver.u (openComplement₂ _ hT).ι) τ' (DerivedArrowOver.cartesianArrow (openComplement₂ B hB).ι c.P) (Category.comp_id _) (Category.id_comp _)
-        rfl (add_zero 0) (add_zero 0) (add_zero 0), hτ', ← DerivedArrowOver.comp_assoc (DerivedArrowOver.u (openComplement₂ _ hT).ι) (DerivedArrowOver.u (openComplement₂ B hB).ι) c.τ
-        rfl (Category.comp_id _) (Category.comp_id _) (add_zero 0) (add_zero 0) (add_zero 0), u_comp]
-      refine hoy (j ≫ fb) c Y hY hImg (fun x hx => ⟨hFin x (fun h => hx (hBY h)), hWt x hx⟩) _ ?_
-      rintro _ ⟨p, rfl⟩
-      have hp : (openComplement₂ _ hT).ι p ∈ Set.range (openComplement₂ _ hT).ι := ⟨_, rfl⟩
-      rw [(openComplement₂ _ hT).range_ι] at hp; exact hp
-  rw [← hτ']; simp only [h0, DerivedArrowOver.zero_comp]
-end TraceVanishingOffLocus
-theorem ccVan2'' {Λ : Type} [Field Λ] {l k : ℕ} [Coef Λ l k] (hA : LocalisedArrowFunctoriality Λ) (hbd : VanBdP Λ l)
-    (hst : StalkVanishingAboveTwo Λ l) (hst0 : StalkVanishingAboveZeroImage Λ l) (hoy : VanOffY Λ) : CCVan2' Λ l := by
-  intro κ _ _ hl X Xb f _ fb j _ hproj hjf n _ c Y B hImg hY hB hBY hmY hmB hWt hFin hFib s₂ s₁ h n' y z hz
-  obtain ⟨mB, hmB2, hTB⟩ := hmB
-  obtain ⟨mY, hmY1, hTY⟩ := hmY
-  subst hjf
-  have hoffc := TraceVanishingOffLocus.trace_complement_eq_zero_of_finite hbd hst0 hoy hl fb j hproj n c Y B hImg hY hB hBY mY hmY1 hTY hWt hFin
-  have hτ : c.τ = 0 := EtaleDuality.stU Λ κ hl fb hproj j n B hB mB 2 hTB (by omega) c.P (hbd hl _ c)
-    (hst hl _ c B hImg hB hFib) c.τ (LocalisedOperatorVanishing.openComplement₂ B hB).ι (LocalisedOperatorVanishing.openComplement₂ B hB).range_ι hoffc
-  exact LocalisedOperatorVanishing.op_zero c h (by rw [hτ]; exact LocalisedOperatorVanishing.lo_zero hA _) hz
 end MiddleDegreeVanishing
 end
 end

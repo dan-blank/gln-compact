@@ -1232,7 +1232,6 @@ theorem step1 (hDir : StDirichlet) : StStep1 := by
         (hF _ p (le_max_left _ _) (le_max_right _ _)).inv 1 h0 x₁ x₂ h₂ x₂' h₂' hh
     · simp only [if_neg h0]
 
-theorem step1' : StStep1 := step1 dirichlet
 end CellEstimates
 end
 end

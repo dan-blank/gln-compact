@@ -1310,8 +1310,6 @@ def cO (E : PadicCoeffField p) (δ : Γ p) : OE E →ₐ[ℤ_[p]] PadicComplexIn
     rw [coe_algebraMap_padicComplexIntegers]
     change ((δ⁻¹ (algebraMap ℚ_[p] _ a) : Qp p) : ℂ_[p]) = _
     rw [AlgEquiv.commutes]; rfl)
-theorem cO_val (E : PadicCoeffField p) (δ : Γ p) (a) : complexIntegersInclusion (cO E δ a) = ((δ⁻¹ a : Qp p) : ℂ_[p]) := rfl
-
 section
 variable {A A' : Type} [CommRing A] [Algebra ℤ_[p] A] [CommRing A'] [Algebra ℤ_[p] A'] {n h : ℕ}
   {H : Subgroup (Γ p)} {ρ : Γ p → GL (Fin n) A}

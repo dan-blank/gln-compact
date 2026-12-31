@@ -11,46 +11,11 @@ noncomputable section
 namespace AutomorphicRepresentationsGL.LB
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
 variable {n : ℕ}
-theorem ex_emb {M : Type} [Field M] [NumberField M] (l : ℕ) [Fact l.Prime] (lam : HeightOneSpectrum (𝓞 M))
-    (h : (l : 𝓞 M) ∈ lam.asIdeal) : ∃ e : M →+* Ql l, ∀ a : 𝓞 M, a ∈ lam.asIdeal ↔ ‖e a‖ < 1 := by
-  let u : M →+* Qb := (IsAlgClosed.lift (R := ℚ) (S := M) (M := Qb)).toRingHom
-  let _ : Algebra (𝓞 M) Zb := (RingOfIntegers.mapRingHom u).toAlgebra
-  have : Algebra.IsIntegral (𝓞 M) Zb := ⟨fun x => (Algebra.IsIntegral.isIntegral (R := ℤ) x).tower_top⟩
-  have := lam.isMaximal
-  obtain ⟨P, hP, ho⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := Zb) lam.asIdeal (fun a ha => by
-    have : u a = 0 := congrArg Subtype.val (RingHom.mem_ker.1 ha)
-    rw [show a = 0 from Subtype.ext ((map_eq_zero u).1 this)]; exact zero_mem _)
-  obtain ⟨j, hj⟩ := (PadicHodge.trans l).ex P hP (by
-    rw [← ho, Ideal.mem_comap, map_natCast] at h; exact h)
-  exact ⟨j.comp u, fun a => by rw [← ho, Ideal.mem_comap]; exact hj _⟩
 theorem ex_iota {A : Type} [Field A] [CharZero A] [Algebra.IsAlgebraic ℚ A] (l : ℕ) [Fact l.Prime]
     (e : A →+* Ql l) (i : A →+* ℂ) : ∃ ι : Ql l ≃+* ℂ, ι.symm.toRingHom.comp i = e := by
   obtain ⟨ι⟩ := CellEstimates.HeckeCongruences.exists_iota l
   obtain ⟨σ, h⟩ := aut_ext (ι.toRingHom.comp e) i
   exact ⟨ι.trans σ, RingHom.ext fun a => (ι.trans σ).symm_apply_eq.2 (h a).symm⟩
-theorem dens_inter {L L' : Set ℕ} (h : HasDirichletDensityOne L) (h' : HasDirichletDensityOne L') : HasDirichletDensityOne (L ∩ L') := by
-  have z := den_zero_of_le h one_pos (den_compl h) (den_compl h')
-  have := (tendsto_const_nhds (x := (1 : ℝ))).sub z
-  rw [sub_zero] at this
-  refine this.congr' ?_
-  filter_upwards [ev_sum h one_pos] with s hs
-  rw [primeIdealZetaSum_univ₂, primeIdealZetaSum_eq_tsum_indicator₂, primeIdealZetaSum_eq_tsum_indicator₂, eq_div_iff hs.2.ne', sub_mul, div_mul_cancel₀ _ hs.2.ne', one_mul,
-    ← hs.1.tsum_sub (hs.1.indicator _)]
-  congr 1; funext v
-  by_cases h1 : Ideal.absNorm v.asIdeal ∈ L <;> by_cases h2 : Ideal.absNorm v.asIdeal ∈ L' <;> simp [h1, h2]
-theorem dens_all {I : Type} [Finite I] [Nonempty I] {L : I → Set ℕ} (h : ∀ i, HasDirichletDensityOne (L i)) :
-    ∃ L', HasDirichletDensityOne L' ∧ ∀ i, L' ⊆ L i := by
-  have := Fintype.ofFinite I
-  suffices ∀ s : Finset I, ∃ L', HasDirichletDensityOne L' ∧ ∀ i ∈ s, L' ⊆ L i from
-    (this Finset.univ).imp fun _ h => ⟨h.1, fun i => h.2 i (Finset.mem_univ _)⟩
-  intro s
-  induction s using Finset.induction_on with
-  | empty => exact ⟨_, h (Classical.arbitrary I), by simp⟩
-  | insert a s _ ih =>
-    obtain ⟨L', d, e⟩ := ih
-    refine ⟨_, dens_inter (h a) d, fun i hi => ?_⟩
-    rcases Finset.mem_insert.1 hi with rfl | hi
-    exacts [Set.inter_subset_left, Set.inter_subset_right.trans (e i hi)]
 variable {k : Fld} [NumberField k]
 theorem natCast_mem_iff_of_under {v : HeightOneSpectrum (𝓞 k)} {P : Ideal Zb} (ho : P.under (𝓞 k) = v.asIdeal) {p : ℕ} :
     (p : Zb) ∈ P ↔ (p : 𝓞 k) ∈ v.asIdeal := by

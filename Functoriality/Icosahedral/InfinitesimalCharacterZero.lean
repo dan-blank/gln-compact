@@ -1,4 +1,8 @@
-import Functoriality.Icosahedral.InfinitePlaces.Main
+import Functoriality.Icosahedral.AdmissibleExactness
+import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.SymmetricPowerInduction
+import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.PrescribedCharacters
+import Functoriality.SmallRank.AutomorphicForms.TotallyRealBaseChange.RealPlaceInduction
+import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Main
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.GaloisCharacters
 open NumberField
 open scoped Classical
@@ -26,21 +30,5 @@ theorem rz (a b : ℕ) : pz (restrictRealParameterToComplex (Multiset.replicate 
   have e : ∀ s t, pz (restrictRealParameterToComplex (s + t)) = pz (restrictRealParameterToComplex s) + pz (restrictRealParameterToComplex t) := fun s t => by
     simp only [pz, restrictRealParameterToComplex, Multiset.add_bind, Multiset.map_add]
   rw [e, r1, r1, Multiset.replicate_add]
-theorem admissibleInfinitesimalCharacterZero : AdmissibleInfinitesimalCharacterZero₂ := by
-  intro k _ ρ π _ fl m φ
-  have h := IcosahedralArtin.ArtinArchimedeanExactness.artinExactAtInfinity_all k 2 ρ {π} fl m
-  show ({π} : Isob k).bind (fun c => c.f.inf φ) = _
-  rw [Multiset.singleton_bind]
-  by_cases hr : (InfinitePlace.mk φ).IsReal
-  · obtain ⟨c, -, hc, -⟩ := AutomorphicRepresentationsGL.conj_ex' k ⟨_, hr⟩
-    obtain ⟨a, b, e1, -, e3⟩ := h.1 ⟨_, hr⟩ c hc
-    have e4 := (Multiset.singleton_bind _ _).symm.trans e3
-    rw [Cusp.inf, dif_pos hr, e4, rz, e1]
-  · have hc := InfinitePlace.not_isReal_iff_isComplex.1 hr
-    have e4 := (Multiset.singleton_bind _ _).symm.trans (h.2 ⟨_, hc⟩)
-    rw [Cusp.inf, dif_neg hr]
-    split_ifs
-    · rw [e4, pz_replicate_zero]
-    · rw [e4, qz_replicate_zero]
 end InfinitesimalCharacterZero
 end IcosahedralArtin.B

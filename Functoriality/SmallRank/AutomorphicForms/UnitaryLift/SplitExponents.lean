@@ -166,7 +166,6 @@ theorem oddUnitaryExponentBound_of_iso {E : Type} [Field E] [NumberField E] [IsC
   have b := hE _ lam (fun a b hab => by have := Fin.le_def.1 hab; split_ifs <;> omega) J
   rw [δ_eq hs w hi2, sum_fin _ _ (by omega)] at b
   rwa [mul_comm (i : ℝ)]
-theorem split_exponent_bound : SplitPlaceExponentBound := fun _ _ _ _ _ _ _ _ _ hs 𝒲 ρ θ h => oddUnitaryExponentBound_of_iso hs 𝒲 ρ θ h
 theorem La.famBd_mono {K : Type} [Field K] [NumberField K] {w : Pl K} {N : ℕ} {ρ : Rp (GLv (Fin N) w)} {θ θ' : ℝ}
     (h : FamBd ρ θ) (le : θ ≤ θ') : FamBd ρ θ' := by
   obtain ⟨𝔣, s, a, b, c, d⟩ := h
@@ -189,6 +188,4 @@ theorem lift_exp (hF : UnitaryCuspFamilyBoundExists) (hE : ExponentBoundOfFamily
     exact ⟨θ, h, l1.exp v hs θ p (hE _ _ _ _ _ (by omega) b)⟩
 end UnitaryLift
 end
-end
-section
 end

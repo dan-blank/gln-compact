@@ -57,8 +57,6 @@ theorem restrict_trans_eq_smul {W' : A.Opens} {h : W ≤ U} {h' : W ≤ U'} {g :
     rs (k.trans h) s = A.presheaf.map (homOfLE k).op g • rs (k.trans h') t := by
   rw [← restrict_restrict_section₂ k h, e, restrict_smul_section, restrict_restrict_section₂]
 
-theorem Rat.in₁ (h : Rat s t P z) : ⊤ ≤ P ⁻¹ᵁ U := by obtain ⟨W, a, b, c, -⟩ := h; exact in_mono c a
-
 theorem Rat.trans (h : Rat s t P z) (h' : Rat t u P z') : Rat s u P (z * z') := by
   obtain ⟨W, a, b, c, g, e, rfl⟩ := h
   obtain ⟨W', a', b', c', g', e', rfl⟩ := h'

@@ -100,9 +100,6 @@ theorem isSub_substitution_of_eval_scaled {F : MvPolynomial (Fin (M + 1)) R} (h 
 end sub
 end DworkPullbackFunctoriality
 
-theorem auxiliary_property₂ : T.SubstitutionAutomorphismUnique := fun {_} _ {_} {_} i ξ p α hi h =>
-  DworkPullbackFunctoriality.sub_uniq hi (DworkPullbackFunctoriality.isSub_substitution_of_exists ⟨α, h⟩) h
-
 theorem pullback_lattice_statement : T.PullbackPreservesLattice := fun l _ =>
   ⟨DworkPullbackFunctoriality.cohomology_pullback_id l, DworkPullbackFunctoriality.cohomology_pullback_comp l, DworkPullbackFunctoriality.pullback_mem_lattice l⟩
 end DworkFamily.G

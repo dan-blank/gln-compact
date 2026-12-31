@@ -365,7 +365,6 @@ theorem cases3 {P : Fin (2 * n + 1) → Prop} (h1 : ∀ i, P (lo n i)) (h2 : P (
   show (if n + 1 + i.1 < n then 0 else if n + 1 + i.1 = n then 1 else 2) = 2
   rw [if_neg (by omega), if_neg (by omega)]
 theorem lo_rev (i : Fin n) : (lo n i).rev = hi n i.rev := Fin.ext (by simp [lo, hi, Fin.val_rev]; omega)
-theorem hi_rev (i : Fin n) : (hi n i).rev = lo n i.rev := Fin.ext (by simp [lo, hi, Fin.val_rev]; omega)
 theorem mid_rev : (mid n).rev = mid n := Fin.ext (by simp [mid, Fin.val_rev]; omega)
 @[simp] theorem lo_ne_mid (i : Fin n) : lo n i ≠ mid n := fun h => by have := congrArg Fin.val h; simp [lo, mid] at this; omega
 @[simp] theorem mid_ne_lo (i : Fin n) : mid n ≠ lo n i := fun h => lo_ne_mid i h.symm
@@ -382,13 +381,6 @@ theorem sum_lo (f : Fin (2 * n + 1) → K) (hf : ∀ k : Fin (2 * n + 1), n ≤ 
   refine (Finset.sum_subset (Finset.subset_univ _) fun k _ hk => hf k ?_).symm
   by_contra h
   exact hk (Finset.mem_map.2 ⟨⟨k.1, by omega⟩, Finset.mem_univ _, Fin.ext rfl⟩)
-
-theorem sum_hi (f : Fin (2 * n + 1) → K) (hf : ∀ k : Fin (2 * n + 1), k.1 ≤ n → f k = 0) :
-    ∑ k, f k = ∑ i : Fin n, f (hi n i) := by
-  rw [show ∑ i : Fin n, f (hi n i) = ∑ k ∈ Finset.univ.map ⟨hi n, hi_inj⟩, f k by rw [Finset.sum_map]; rfl]
-  refine (Finset.sum_subset (Finset.subset_univ _) fun k _ hk => hf k ?_).symm
-  by_contra h
-  exact hk (Finset.mem_map.2 ⟨⟨k.1 - n - 1, by omega⟩, Finset.mem_univ _, Fin.ext (by simp [hi]; omega)⟩)
 
 abbrev OddAntidiagonalMatrix (K : Type) [Field K] (n : ℕ) := AntidiagonalMatrix₃ K (2 * n + 1)
 def hc (A : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) K) : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) K :=
@@ -702,9 +694,6 @@ theorem hermitian_Um_mul_JJ_mul_hc (x : Fin n → K) : UnipotentExpMatrix x * Od
 def unipotentGL (x : Fin n → K) : GL (Fin (2 * n + 1)) K :=
   ⟨UnipotentExpMatrix x, UnipotentExpMatrix (-x), Um_mul_Um_neg x, by have := Um_mul_Um_neg (-x); rwa [neg_neg] at this⟩
 def unipotentUnitaryElement (x : Fin n → K) : RationalUnitaryGroup K n := ⟨unipotentGL x, hermitian_Um_mul_JJ_mul_hc x⟩
-theorem mq_unipotentUnitaryElement (x : Fin n → K) : mq (unipotentUnitaryElement x) = UnipotentExpMatrix x := rfl
-theorem mq_unipotentUnitaryElement_inv (x : Fin n → K) : mq (unipotentUnitaryElement x)⁻¹ = UnipotentExpMatrix (-x) := rfl
-
 theorem unitriangular_unipotentUnitaryElement (x : Fin n → K) : SymplecticTransfer.UniT (unipotentUnitaryElement x).1 := by
   intro i j hji
   rw [Fin.le_def] at hji

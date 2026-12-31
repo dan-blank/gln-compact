@@ -24,14 +24,10 @@ open _root_.CharactersWithLocalConditions
 open _root_.AutomorphyLiftingStatement
 open _root_.AutomorphicTensorProduct
 open _root_.BaseChangeAndInduction
-section defs
-variable {F K : Fld} [NumberField F] [NumberField K]
-end defs
 def AdmissibleRealizationComparison : Prop := ∀ (F : Fld) [NumberField F] (A : Isob F) (R R' : Multiset (LocalLanglandsCorrespondence.UnitaryHeckeCharacterOver F)), Adm F →
   LocalLanglandsCorrespondence.Real A (fun P => LocalLanglandsCorrespondence.RR R P - LocalLanglandsCorrespondence.RR R' P) → ∀ P, P.IsMaximal → wS A P + LocalLanglandsCorrespondence.RR R' P = LocalLanglandsCorrespondence.RR R P
 def WeakImpliesExactCyclicLift : Prop := Cyc fun k k' _ _ _ _ _ _ C => Adm k → ∀ (A : Isob k) (A' : Isob k'), AutomorphicTensorProduct.Unit A → AutomorphicTensorProduct.Unit A' →
   (WBC C.le A A' → IsExactBaseChange₂ k' A A') ∧ (IsWeakAutomorphicInduction C.le A' A → IsExactInduction k A' A)
-def ExactTensorProductAdmissible : Prop := ∀ (F : Fld) [NumberField F], Adm F → TPx F
 end SO.N
 end
 end
@@ -145,8 +141,6 @@ end SO.InducedRealizationSpan
 end
 end
 end AdmissibleClasses.P
-namespace AdmissibleClasses.P.SO.InducedRealizationSpan
-end AdmissibleClasses.P.SO.InducedRealizationSpan
 namespace AdmissibleClasses.P.SO
 export _root_.SolubleTowers (ArtinReciprocityForCharacters FiniteOrderCharactersWithComponents)
 end AdmissibleClasses.P.SO
@@ -301,7 +295,6 @@ section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
 set_option linter.unusedSectionVars false
 namespace SO.N
-theorem localFamiliesSpan_of_solubleArtinOverTower (I : AutomorphicTensorProduct.In) (hAr : ArtinReciprocityForCharacters) (hC : SolubleArtinOverTower) (hX : FiniteOrderCharactersWithComponents) (gl : LocalExtensionGlobalisation) : LocalFamiliesSpanOverAdmissible := InducedRealizationSpan.spanT0 I hAr hC hX gl
 theorem xV (I : AutomorphicTensorProduct.In) (Z : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (sT : LocalFamiliesSpanOverAdmissible) (rS : SpanningFamilyReciprocity) : AdmissibleRealizationComparison := InducedRealizationSpan.xV0 I Z sT rS
 end SO.N
 end
@@ -414,20 +407,10 @@ theorem xbc (b : Adm k) (b' : Adm K) (l : k ≤ K) (bc : ∀ A : Isob k, Automor
   · rw [CharacterSystemRestriction, weilSystem_eq_zero_of_not_isMaximal A hP, weilSystem_eq_zero_of_not_isMaximal A' hP, tg.restrictChar_zero]
 end main
 end TensorLocalParameters
-theorem exact_tensor_product_admissible_holds (I : AutomorphicTensorProduct.In) (Z : SupercuspidalCorrespondenceExists) (hS : LocalFamiliesSpanOverAdmissible) (hR : SpanningFamilyReciprocity) (t : TPu) : ExactTensorProductAdmissible := by
-  intro F _ b X Y uX uY tX
-  obtain ⟨B, uB, W⟩ := t F (Or.inl b) X Y uX uY tX
-  refine ⟨B, uB, funext fun P => ?_⟩
-  by_cases hP : P.IsMaximal
-  · rw [Pi.mul_apply, TensorLocalParameters.weilSystem_eq_localChar_of_isMaximal B hP, TensorLocalParameters.weilSystem_eq_localChar_of_isMaximal X hP, TensorLocalParameters.weilSystem_eq_localChar_of_isMaximal Y hP]
-    exact TensorLocalParameters.local_parameter_mul_of_admissible_weak_tensor I Z hS hR t b hP uY W
-  · rw [Pi.mul_apply, TensorLocalParameters.weilSystem_eq_zero_of_not_isMaximal B hP, TensorLocalParameters.weilSystem_eq_zero_of_not_isMaximal X hP, zero_mul]
 end SO.N
 end
 end
 end AdmissibleClasses.P
-namespace AdmissibleClasses.P.SO.N
-end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P.SO.N
 export _root_.SolubleTowers.N (SpanningFamilyReciprocity)
 end AdmissibleClasses.P.SO.N
@@ -446,16 +429,6 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace SO.SolubleCaseSecondAuxiliary
-open _root_.AutomorphicRepresentationsGL
-open _root_.WeilDeligneTheory
-open _root_.WeilDeligneTheory.F
-open _root_.CharactersWithLocalConditions
-open _root_.AutomorphyLiftingStatement
-open _root_.BaseChangeAndInduction
-open _root_.ClassFieldsTheory.D (th th_mem th_conj)
-open _root_.SolubleTowers.SystemCompactness (exists_inertia_reciprocity_pow_ne_one exists_conj_reciprocity_pow_ne)
-end SO.SolubleCaseSecondAuxiliary
 namespace SO.N
 open _root_.AutomorphicRepresentationsGL hiding WBC
 open _root_.WeilDeligneTheory
@@ -510,10 +483,6 @@ open _root_.CharactersWithLocalConditions
 open _root_.AutomorphyLiftingStatement
 open _root_.AutomorphicTensorProduct
 open _root_.BaseChangeAndInduction
-namespace TensorLocalParameters
-open _root_.LocalLanglandsCorrespondence
-variable {k k' : Fld} [NumberField k] [NumberField k'] {d : ℕ} {s : G} {σ : k' ≃+* k'} {η : Hecke k}
-end TensorLocalParameters
 theorem xC (I : AutomorphicTensorProduct.In) (Z : SupercuspidalCorrespondenceExists) (hS : LocalFamiliesSpanOverAdmissible) (hR : SpanningFamilyReciprocity) (ac : ArthurClozelCyclic) (tw : TwF) (W : WsA) : WeakImpliesExactCyclicLift := by
   intro k k' _ _ d s σ η C hd b A A' uA uA'
   have b' : Adm k' := adm_step C hd b
@@ -529,25 +498,9 @@ end SO.N
 end
 end
 end AdmissibleClasses.P
-namespace AdmissibleClasses.P.SO.N
-end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P.SO.M
 export _root_.SolubleTowers.M (I Z ws)
 end AdmissibleClasses.P.SO.M
 namespace AdmissibleClasses.P.SO
 export _root_.SolubleTowers (art xH)
 end AdmissibleClasses.P.SO
-namespace AdmissibleClasses.P
-section
-variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
-namespace SO.M
-open _root_.SolubleTowers.N hiding FamilySpansTotallyComplex spanT weak_tensor_products_exact WeakTensorProductsExact xC WeakCyclicLiftsExact₂ xV VirtualRealizationExact
-open _root_.AdmissibleClasses.P.SO.N
-theorem spt : LocalFamiliesSpanOverAdmissible := localFamiliesSpan_of_solubleArtinOverTower I art solubleArtinOverTower_holds xH globL
-theorem xv : AdmissibleRealizationComparison := xV I Z spt (recSp Z)
-theorem xc : WeakImpliesExactCyclicLift := xC I Z spt (recSp Z) ac twF ws
-theorem xt : ExactTensorProductAdmissible := exact_tensor_product_admissible_holds I Z spt (recSp Z) tpu
-end SO.M
-end
-end AdmissibleClasses.P

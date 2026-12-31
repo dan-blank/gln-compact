@@ -145,9 +145,6 @@ theorem pt_inf (h1 : T.N1) {K : Type} [Field K] [IsAlgClosed K] (W : Weierstrass
 section rd
 variable {K L : Type} [Field K] [Field L] {Γ : Type} [LinearOrderedCommGroupWithZero Γ]
 
-theorem reduction_map_zero {v : Valuation L Γ} {π : L → K} (h : IsResidueEmbedding v π) : π 0 = 0 :=
-  (h.ker 0 (by simp)).2 (by simp)
-
 theorem reduction_eval2 {v : Valuation L Γ} {π : L → K} (j : K →+* L) (hr : IsResidueEmbedding v π)
     (hc : ∀ c, v (j c) ≤ 1 ∧ π (j c) = c) (s : Fin 2 → L) (t : Fin 2 → K)
     (hs : ∀ k, v (s k) ≤ 1) (ht : ∀ k, π (s k) = t k) (p : MvPolynomial (Fin 2) K) :

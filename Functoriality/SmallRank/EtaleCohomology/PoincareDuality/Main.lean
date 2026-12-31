@@ -140,41 +140,6 @@ theorem exists_dual_comp_eq_of_exact {M₁ M₂ M₃ : Type*} [AddCommGroup M₁
   obtain ⟨φ, hφ⟩ := baer_self_coef.extension_property _ hg' ((LinearMap.ker g).liftQ ψ hk)
   exact ⟨φ, fun y => by simpa using LinearMap.congr_fun hφ (Submodule.Quotient.mk y)⟩
 
-theorem subsingleton_of_dual_eq_zero {M : Type*} [AddCommGroup M] [Module Λ M] (h : ∀ φ : Module.Dual Λ M, φ = 0) :
-    Subsingleton M := by
-  have := coef_isPrincipalIdealRing (Λ := Λ)
-  refine ⟨fun x y => ?_⟩
-  by_contra hxy
-  have hm : x - y ≠ 0 := sub_ne_zero.2 hxy
-  obtain ⟨a, ha⟩ := (IsPrincipalIdealRing.principal (LinearMap.ker (LinearMap.toSpanSingleton Λ M (x - y)))).principal
-  have haT : a • (x - y) = 0 := by
-    have : a ∈ LinearMap.ker (LinearMap.toSpanSingleton Λ M (x - y)) := by
-      rw [ha]; exact Submodule.mem_span_singleton_self a
-    simpa using this
-  obtain ⟨s, hsa, hs0⟩ : ∃ s : Λ, s * a = 0 ∧ s ≠ 0 := by
-    by_contra hs
-    push Not at hs
-    obtain ⟨c, hc⟩ := exists_mul_eq_of_forall_mul_eq_zero a 1 (fun r hr => by rw [mul_one]; exact hs r hr)
-    apply hm
-    calc x - y = (c * a) • (x - y) := by rw [hc, one_smul]
-      _ = 0 := by rw [mul_smul, haT, smul_zero]
-  have hle : LinearMap.ker (LinearMap.toSpanSingleton Λ M (x - y)) ≤
-      LinearMap.ker (LinearMap.toSpanSingleton Λ Λ s) := by
-    intro z hz
-    rw [ha] at hz
-    obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.1 hz
-    simp only [LinearMap.mem_ker, LinearMap.toSpanSingleton_apply, smul_eq_mul]
-    linear_combination r * hsa
-  have hT : Function.Injective ((LinearMap.ker (LinearMap.toSpanSingleton Λ M (x - y))).liftQ _ le_rfl) := by
-    rw [← LinearMap.ker_eq_bot, Submodule.ker_liftQ_eq_bot _ _ _ le_rfl]
-  obtain ⟨φ, hφ⟩ := baer_self_coef.extension_property _ hT
-    ((LinearMap.ker (LinearMap.toSpanSingleton Λ M (x - y))).liftQ _ hle)
-  have := LinearMap.congr_fun hφ (Submodule.Quotient.mk 1)
-  simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.liftQ_apply, LinearMap.toSpanSingleton_apply,
-    one_smul] at this
-  rw [h φ] at this
-  exact hs0 (by simpa using this.symm)
-
 end EtaleCohomologyTheory
 end
 end

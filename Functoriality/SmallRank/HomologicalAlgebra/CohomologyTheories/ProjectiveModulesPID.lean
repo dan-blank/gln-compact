@@ -1173,9 +1173,6 @@ def restrictFunctions (hT : Triv L K') (c : N →+ M) : Fn a N →+ Fn (Level.tr
     rw [h1, e]
     simp⟩) fun f f' => Fn.ext fun g => map_add c (f.val g) (f'.val g)
 
-theorem restrictFunctions_val (hT : Triv L K') (c : N →+ M) (f : Fn a N) (g : 𝒢) :
-    (restrictFunctions (R := R) a hT c f).val g = c (f.val g) := rfl
-
 variable (hle : K' ≤ L.K) [Fintype (L.K ⧸ K'.subgroupOf L.K)]
 
 def averageSummand (f : Fn (Level.triv R K').scalarHeckeAction M) (e : M →+ N) (g : 𝒢) (x : L.K) : N :=
@@ -1228,9 +1225,6 @@ def averageFunctions (hT : Triv L K') (e : M →+ N) : Fn (Level.triv R K').scal
       unfold averageSummand
       rw [← smul_add, ← map_add]
       rfl
-
-theorem averageFunctions_val (hT : Triv L K') (e : M →+ N) (f : Fn (Level.triv R K').scalarHeckeAction M) (g : 𝒢) :
-    (averageFunctions a hT e f).val g = ∑ q : L.K ⧸ K'.subgroupOf L.K, (L.χ q.out)⁻¹.val • e (f.val (g * q.out.1)) := rfl
 
 variable (ι : Γ →* 𝒢)
 
@@ -1627,10 +1621,6 @@ def quotientBySmulMap (μ : ℕ) (c : N →+ N') (hc : ∀ v, c (μ • v) = μ 
       show (LinearMap.range (μ • LinearMap.id : N' →ₗ[R] N')).mkQ (c (μ • w)) = 0
       rw [hc]
       exact (Submodule.Quotient.mk_eq_zero _).2 ⟨c w, rfl⟩)
-
-theorem quotientBySmulMap_mk (μ : ℕ) (c : N →+ N') (hc : ∀ v, c (μ • v) = μ • c v) (v : N) :
-    quotientBySmulMap (S := S) (R := R) μ c hc ((LinearMap.range (μ • LinearMap.id : N →ₗ[S] N)).mkQ v) =
-      (LinearMap.range (μ • LinearMap.id : N' →ₗ[R] N')).mkQ (c v) := rfl
 
 end q
 variable {O A T Γ 𝒢 : Type} [CommRing O] [CommRing A] [Algebra O A] [CommRing T] [Algebra A T] [Algebra O T]

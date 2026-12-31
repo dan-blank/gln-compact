@@ -12,7 +12,6 @@ namespace PairAlgebraIrreducibility
 variable {n : ℕ}
 theorem rightTranslate_one₇ (f : Fn n) : rt 1 f = f := by funext g; simp [rt]
 theorem rightTranslate_rightTranslate₆ (x y : Gc n) (f : Fn n) : rt x (rt y f) = rt (x * y) f := by funext g; simp [rt, mul_assoc]
-theorem rightTranslate_smul₃ (x : Gc n) (c : ℂ) (f : Fn n) : rt x (c • f) = c • rt x f := rfl
 theorem lowerSection_rightTranslate {χ : Fin n → ℂ → ℂ} {f : Fn n} (h : IsLowerBorelSection χ f) (x : Gc n) : IsLowerBorelSection χ (rt x f) :=
   ⟨h.1.comp (continuous_id.mul continuous_const), fun b g hb => by
     show f (b * g * x) = _ * f (g * x)
@@ -766,8 +765,6 @@ theorem exists_polynomialGaussian_tensor_decomposition (e : ι₁ ⊕ ι₂ ≃ 
   ring
 def fl (x : Fin n → Fin m → ℂ) : Fin n × Fin m → ℂ := fun a => x a.1 a.2
 def uf (z : Fin n × Fin m → ℂ) : Fin n → Fin m → ℂ := fun i j => z (i, j)
-theorem uf_fl_eq_self (x : Fin n → Fin m → ℂ) : uf (fl x) = x := rfl
-theorem matrix_polynomialGaussian_iff_flatten {Φ : (Fin n → Fin m → ℂ) → ℂ} : PG Φ ↔ ∃ Θ, PG1 Θ ∧ ∀ x, Φ x = Θ (fl x) := Iff.rfl
 def e1 (n : ℕ) : (Fin n × Fin n) ⊕ Fin n ≃ Fin n × Fin (n + 1) :=
   Equiv.ofBijective (Sum.elim (fun a => (a.1, a.2.castSucc)) (fun r => (r, Fin.last n))) (by
     constructor

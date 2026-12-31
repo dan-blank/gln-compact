@@ -787,8 +787,6 @@ theorem adelicCompactCentraliser_eq_map_frameEmbedding (x : UnitaryBaseChange.Fi
   ext t
   simp only [HasIntegralCharpoly, Set.mem_setOf_eq, SetLike.mem_coe, and_assoc]
 
-theorem adelicCompactCentraliser_le_unitaryGroup (y : FiniteAdelicUnitaryGroup₂ E N) : T0A y ≤ FiniteAdelicUnitaryGroup₂ E N := (Subgroup.closure_le _).2 fun _ h => h.1
-
 theorem idx_eq (x : UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E 𝔅) :
     ((U1 q).map (MulAut.conj x).toMonoidHom).relIndex (T0' q γ) = adelicTorusIndex (yx q γ x) := by
   rw [adelicTorusIndex, adelicCompactCentraliser_eq_map_frameEmbedding, closure_KA_eq_Kf, ← Subgroup.relIndex_map_map_of_injective _ _ (Fi_injective q (q.e x.1)),
@@ -902,8 +900,6 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnitaryOrbitalIntegral
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {N : ℕ}
-
-theorem ev_am (w : Pl E) (a : E) : AutomorphicRepresentationsGL.ev w (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E) a) = algebraMap E (Fv E w) a := rfl
 
 theorem ae_le (a : E) : ∀ᶠ w : Pl E in cofinite, ‖algebraMap E (Fv E w) a‖ ≤ 1 :=
   AutomorphicRepresentationsGL.Loc.ev_int (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E) a)
@@ -1187,10 +1183,6 @@ open Finset Matrix Polynomial
 set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
-
-theorem schurAtRoots_eq_alternant_div {N : ℕ} (l : Fin N → ℤ) (P : ℂ[X]) (y : Fin N → ℂ) (hP : ∏ j, (X - C (y j)) = P)
-    (hy : Function.Injective y) : schurAtRoots l P = alt l y / alt 0 y ∧ alt 0 y ≠ 0 :=
-  AlternantLaplaceExpansion.schur_eq_alternant_div l P y hP hy
 
 theorem lap : LaplaceExpansion := by
   intro a b l A B hA hB da db hsep h0

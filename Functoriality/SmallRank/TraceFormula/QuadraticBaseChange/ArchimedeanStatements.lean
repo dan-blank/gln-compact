@@ -122,47 +122,11 @@ def IsInclusionPlaceData {n : ℕ} (j : ArchimedeanGL₄ F n →* ArchimedeanGL�
     ∀ g, (j g).2 (wI (.inl p)) = GeneralLinearGroup.map Complex.ofRealHom (g.1 p)) ∧
   ∀ p, (κ p = RingHom.id ℂ ∨ κ p = starRingEnd ℂ) ∧ (∀ a : F, AutomorphicRepresentationsGL.coE (wI (.inr p)) (algebraMap F L a) = κ p (AutomorphicRepresentationsGL.coE p.1 a)) ∧
     ∀ g, (j g).2 (wI (.inr p)) = GeneralLinearGroup.map (κ p) (g.2 p.1)
-theorem isArchimedeanInclusion_iff {n : ℕ} {j : ArchimedeanGL₄ F n →* ArchimedeanGL₄ L n} : IsArchimedeanInclusion j ↔ ∃ wI κ, IsInclusionPlaceData j wI κ := Iff.rfl
-theorem θM_snd (σ : L ≃ₐ[F] L) {n : ℕ} (x : ArchimedeanGL₄ L n) (w : CP L) :
-    (θM σ n x).2 w = GeneralLinearGroup.map (AutomorphicRepresentationsGL.tau σ.toRingEquiv w) (x.2 (AutomorphicRepresentationsGL.cpE σ.toRingEquiv w)) := rfl
-theorem θM_fst (σ : L ≃ₐ[F] L) {n : ℕ} (x : ArchimedeanGL₄ L n) (r : RP L) : (θM σ n x).1 r = x.1 (AutomorphicRepresentationsGL.rpE σ.toRingEquiv r) := rfl
-theorem cjE_fst_eq_infinite_automorphism (σ : L ≃ₐ[F] L) {n : ℕ} (x : GA L (Fin n)) : (AutomorphicRepresentationsGL.cjE σ.toRingEquiv x).1 = θM σ n x.1 := rfl
 namespace QuadraticCompatibleDecompositions
-theorem comap_inj {w w' : CP L} (h : w.1 = w'.1) : w = w' := Subtype.ext h
 theorem isEmpty_realPlace_of_isTotallyComplex [IsTotallyComplex L] : IsEmpty (RP L) :=
   ⟨fun w => not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex w.1) w.2⟩
-theorem norm_κ {κ : ℂ →+* ℂ} (h : κ = RingHom.id ℂ ∨ κ = starRingEnd ℂ) (z : ℂ) : ‖κ z‖ = ‖z‖ := by
-  rcases h with h | h <;> simp [h]
 theorem κ_real {κ : ℂ →+* ℂ} (h : κ = RingHom.id ℂ ∨ κ = starRingEnd ℂ) (x : ℝ) : κ x = x := by
   rcases h with h | h <;> simp [h]
-theorem κ_cont {κ : ℂ →+* ℂ} (h : κ = RingHom.id ℂ ∨ κ = starRingEnd ℂ) : Continuous κ := by
-  rcases h with h | h <;> rw [h]
-  exacts [continuous_id, Complex.continuous_conj]
-theorem κ_κ {κ : ℂ →+* ℂ} (h : κ = RingHom.id ℂ ∨ κ = starRingEnd ℂ) (z : ℂ) : κ (κ z) = z := by
-  rcases h with h | h <;> simp [h]
-theorem comap_inl {n : ℕ} {j : ArchimedeanGL₄ F n →* ArchimedeanGL₄ L n} {wI κ} (h : IsInclusionPlaceData j wI κ) (p : RP F) :
-    (wI (.inl p)).1.comap (algebraMap F L) = p.1 := by
-  refine InfinitePlace.ext _ _ fun a => ?_
-  rw [comap_apply, ← norm_embedding_eq (wI (.inl p)).1]
-  change ‖AutomorphicRepresentationsGL.coE (wI (.inl p)) (algebraMap F L a)‖ = _
-  rw [(h.1 p).1 a, ← norm_embedding_eq p.1, AutomorphicRepresentationsGL.reE, embedding_of_isReal_apply]
-theorem comap_inr {n : ℕ} {j : ArchimedeanGL₄ F n →* ArchimedeanGL₄ L n} {wI κ} (h : IsInclusionPlaceData j wI κ) (p : CP F × Fin 2) :
-    (wI (.inr p)).1.comap (algebraMap F L) = p.1.1 := by
-  refine InfinitePlace.ext _ _ fun a => ?_
-  rw [comap_apply, ← norm_embedding_eq (wI (.inr p)).1]
-  change ‖AutomorphicRepresentationsGL.coE (wI (.inr p)) (algebraMap F L a)‖ = _
-  rw [(h.2 p).2.1 a, norm_κ (h.2 p).1, ← norm_embedding_eq p.1.1]
-  rfl
-theorem hom_eq (q : CP F) {a b : ℂ →+* ℂ} (ha : a = RingHom.id ℂ ∨ a = starRingEnd ℂ)
-    (hb : b = RingHom.id ℂ ∨ b = starRingEnd ℂ) (h : ∀ x, a (AutomorphicRepresentationsGL.coE q x) = b (AutomorphicRepresentationsGL.coE q x)) : a = b := by
-  have nr : ¬ ∀ x, starRingEnd ℂ (AutomorphicRepresentationsGL.coE q x) = AutomorphicRepresentationsGL.coE q x := fun hx =>
-    not_isReal_iff_isComplex.2 q.2 (isReal_iff.2 (ComplexEmbedding.isReal_iff.2 (RingHom.ext fun x => by
-      rw [ComplexEmbedding.conjugate_coe_eq]; exact hx x)))
-  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
-  · rfl
-  · exact absurd (fun x => (h x).symm) nr
-  · exact absurd h nr
-  · rfl
 variable [IsGalois F L] {σ : L ≃ₐ[F] L}
 theorem aut_eq (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (τ : L ≃ₐ[F] L) (h : τ ≠ 1) : τ = σ := by
   obtain ⟨y, -, hy⟩ := (Nat.card_eq_two_iff' (1 : L ≃ₐ[F] L)).1 (by
@@ -196,134 +160,16 @@ theorem cpE_eq_self_of_isReal (hd : Module.finrank F L = 2) (ho : orderOf σ = 2
     rw [hc, IsGalois.card_aut_eq_finrank, hd])
   have : σ⁻¹ ∈ MulAction.stabilizer (L ≃ₐ[F] L) w.1 := htop ▸ Subgroup.mem_top _
   exact Subtype.ext ((cpE_val_eq_inv_smul σ w).trans (MulAction.mem_stabilizer_iff.1 this))
-theorem tau_fix (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (w : CP L) (hr : (w.1.comap (algebraMap F L)).IsReal) :
-    AutomorphicRepresentationsGL.tau σ.toRingEquiv w = starRingEnd ℂ := by
-  rcases AutomorphicRepresentationsGL.tau_or σ.toRingEquiv w with h | h
-  · exfalso
-    refine ne_one ho (AlgEquiv.ext fun a => (AutomorphicRepresentationsGL.coE w).injective ?_)
-    have := AutomorphicRepresentationsGL.complexEmbedding_transport σ.toRingEquiv w a
-    rw [cpE_eq_self_of_isReal hd ho w hr, h] at this
-    exact this.symm
-  · exact h
 end QuadraticCompatibleDecompositions
 section coords
 open QuadraticCompatibleDecompositions
 variable [IsGalois F L] {σ : L ≃ₐ[F] L} {n : ℕ} {j : ArchimedeanGL₄ F n →* ArchimedeanGL₄ L n} {wI : RP F ⊕ CP F × Fin 2 ≃ CP L}
   {κ : CP F × Fin 2 → ℂ →+* ℂ}
-theorem cpE_apply_inl_eq_self (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (p : RP F) :
-    AutomorphicRepresentationsGL.cpE σ.toRingEquiv (wI (.inl p)) = wI (.inl p) :=
-  cpE_eq_self_of_isReal hd ho _ (by rw [comap_inl h]; exact p.2)
-theorem tau_inl (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (p : RP F) :
-    AutomorphicRepresentationsGL.tau σ.toRingEquiv (wI (.inl p)) = starRingEnd ℂ :=
-  tau_fix hd ho _ (by rw [comap_inl h]; exact p.2)
-theorem cpE_apply_inr_eq_succ (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (q : CP F) (k : Fin 2) :
-    AutomorphicRepresentationsGL.cpE σ.toRingEquiv (wI (.inr (q, k))) = wI (.inr (q, k + 1)) := by
-  have h1 := comap_cpE σ (wI (.inr (q, k)))
-  have hne := cpE_ne_self_of_isComplex ho (wI (.inr (q, k))) (by rw [comap_inr h]; exact q.2)
-  obtain ⟨i, hi⟩ := wI.surjective (AutomorphicRepresentationsGL.cpE σ.toRingEquiv (wI (.inr (q, k))))
-  rw [← hi] at h1 hne ⊢
-  rcases i with p | ⟨q', k'⟩
-  · rw [comap_inl h, comap_inr h] at h1
-    exact absurd (h1 ▸ p.2) (not_isReal_iff_isComplex.2 q.2)
-  · rw [comap_inr h, comap_inr h] at h1
-    obtain rfl : q' = q := Subtype.ext h1
-    have hk : k' ≠ k := fun e => hne (by rw [e])
-    have aux : ∀ a b : Fin 2, b ≠ a → b = a + 1 := by decide
-    rw [aux k k' hk]
-theorem tau_inr (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (q : CP F) (k : Fin 2) :
-    AutomorphicRepresentationsGL.tau σ.toRingEquiv (wI (.inr (q, k))) = (κ (q, k)).comp (κ (q, k + 1)) := by
-  have or2 : ∀ {a b : ℂ →+* ℂ}, (a = RingHom.id ℂ ∨ a = starRingEnd ℂ) → (b = RingHom.id ℂ ∨ b = starRingEnd ℂ) →
-      (a.comp b = RingHom.id ℂ ∨ a.comp b = starRingEnd ℂ) := fun ha hb => by
-    rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
-    · exact .inl rfl
-    · exact .inr rfl
-    · exact .inr rfl
-    · exact .inl (RingHom.ext fun z => by simp)
-  have e : (AutomorphicRepresentationsGL.tau σ.toRingEquiv (wI (.inr (q, k)))).comp (κ (q, k + 1)) = κ (q, k) :=
-    hom_eq q (or2 (AutomorphicRepresentationsGL.tau_or _ _) (h.2 _).1) (h.2 _).1 fun x => by
-      have h1 := AutomorphicRepresentationsGL.complexEmbedding_transport σ.toRingEquiv (wI (.inr (q, k))) (algebraMap F L x)
-      rw [cpE_apply_inr_eq_succ hd ho h, (h.2 _).2.1 x] at h1
-      refine h1.trans ?_
-      rw [show σ.toRingEquiv (algebraMap F L x) = algebraMap F L x from σ.commutes x, (h.2 _).2.1 x]
-  rw [← e]
-  exact RingHom.ext fun z => by simp [κ_κ (h.2 (q, k + 1)).1]
-theorem map_map_gl {A B C : Type} [CommRing A] [CommRing B] [CommRing C] (f : B →+* C) (g : A →+* B) (x : GL (Fin n) A) :
-    GeneralLinearGroup.map f (GeneralLinearGroup.map g x) = GeneralLinearGroup.map (f.comp g) x := rfl
-theorem θM_inl (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (x : ArchimedeanGL₄ L n) (p : RP F) :
-    (θM σ n x).2 (wI (.inl p)) = GeneralLinearGroup.map (starRingEnd ℂ) (x.2 (wI (.inl p))) := by
-  rw [θM_snd, cpE_apply_inl_eq_self hd ho h, tau_inl hd ho h]
-theorem θM_inr (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (x : ArchimedeanGL₄ L n) (q : CP F) (k : Fin 2) :
-    (θM σ n x).2 (wI (.inr (q, k))) =
-      GeneralLinearGroup.map (κ (q, k)) (GeneralLinearGroup.map (κ (q, k + 1)) (x.2 (wI (.inr (q, k + 1))))) := by
-  rw [θM_snd, cpE_apply_inr_eq_succ hd ho h, tau_inr hd ho h]; rfl
-theorem map_κκ (h : IsInclusionPlaceData j wI κ) (p : CP F × Fin 2) (y : GL (Fin n) ℂ) :
-    GeneralLinearGroup.map (κ p) (GeneralLinearGroup.map (κ p) y) = y :=
-  Units.ext (Matrix.ext fun _ _ => κ_κ (h.2 p).1 _)
-theorem θM_inr' (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (x : ArchimedeanGL₄ L n) (q : CP F) (k : Fin 2) :
-    GeneralLinearGroup.map (κ (q, k)) ((θM σ n x).2 (wI (.inr (q, k)))) =
-      GeneralLinearGroup.map (κ (q, k + 1)) (x.2 (wI (.inr (q, k + 1)))) := by
-  rw [θM_inr hd ho h, map_κκ h]
 theorem GI_ext_of_isTotallyComplex [IsTotallyComplex L] {x y : ArchimedeanGL₄ L n} (e : ∀ i, x.2 (wI i) = y.2 (wI i)) : x = y := by
   have := isEmpty_realPlace_of_isTotallyComplex (L := L)
   refine Prod.ext (funext fun r => (IsEmpty.false r).elim) (funext fun w => ?_)
   obtain ⟨i, rfl⟩ := wI.surjective w
   exact e i
-theorem θM_j [IsTotallyComplex L] (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (g : ArchimedeanGL₄ F n) :
-    θM σ n (j g) = j g := by
-  refine GI_ext_of_isTotallyComplex (wI := wI) fun i => ?_
-  rcases i with p | ⟨q, k⟩
-  · rw [θM_inl hd ho h, (h.1 p).2]
-    exact Units.ext (Matrix.ext fun _ _ => Complex.conj_ofReal _)
-  · rw [θM_inr hd ho h, (h.2 _).2.2, (h.2 _).2.2, map_κκ h]
-theorem j_cont [IsTotallyComplex L] (h : IsInclusionPlaceData j wI κ) : Continuous j := by
-  have := isEmpty_realPlace_of_isTotallyComplex (L := L)
-  refine (continuous_pi fun r => (IsEmpty.false r).elim).prodMk (continuous_pi fun w => ?_)
-  obtain ⟨i, rfl⟩ := wI.surjective w
-  rcases i with p | p
-  · exact ((AutomorphicRepresentationsGL.glmap_cont Complex.continuous_ofReal).comp ((continuous_apply p).comp continuous_fst)).congr
-      fun g => ((h.1 p).2 g).symm
-  · exact ((AutomorphicRepresentationsGL.glmap_cont (κ_cont (h.2 p).1)).comp ((continuous_apply p.1).comp continuous_snd)).congr
-      fun g => ((h.2 p).2.2 g).symm
-theorem j_inj (h : IsInclusionPlaceData j wI κ) : Function.Injective j := by
-  intro g g' e
-  refine Prod.ext (funext fun p => ?_) (funext fun q => ?_)
-  · have h1 := congrArg (fun x : ArchimedeanGL₄ L n => x.2 (wI (.inl p))) e
-    simp only [(h.1 p).2] at h1
-    exact Units.ext (Matrix.ext fun a b => Complex.ofReal_injective
-      (congrArg (fun y : GL (Fin n) ℂ => y.val a b) h1))
-  · have h1 := congrArg (fun x : ArchimedeanGL₄ L n => x.2 (wI (.inr (q, 0)))) e
-    simp only [(h.2 _).2.2] at h1
-    have h2 := congrArg (GeneralLinearGroup.map (κ (q, 0))) h1
-    rwa [map_κκ h, map_κκ h] at h2
-def eI [IsTotallyComplex L] (h : IsInclusionPlaceData j wI κ) : ArchimedeanGL₄ L n ≃ₜ* (RP F → GL (Fin n) ℂ) × (CP F × Fin 2 → GL (Fin n) ℂ) where
-  toFun x := (fun p => x.2 (wI (.inl p)), fun p => GeneralLinearGroup.map (κ p) (x.2 (wI (.inr p))))
-  invFun y := (1, fun w => Sum.elim y.1 (fun p => GeneralLinearGroup.map (κ p) (y.2 p)) (wI.symm w))
-  left_inv x := GI_ext_of_isTotallyComplex (wI := wI) fun i => by
-    rcases i with p | p
-    · simp
-    · simp [map_κκ h]
-  right_inv y := Prod.ext (funext fun p => by simp) (funext fun p => by simp [map_κκ h])
-  map_mul' x y := Prod.ext rfl (funext fun p => map_mul (GeneralLinearGroup.map (κ p)) _ _)
-  continuous_toFun := (continuous_pi fun p => (continuous_apply _).comp continuous_snd).prodMk
-    (continuous_pi fun p => (AutomorphicRepresentationsGL.glmap_cont (κ_cont (h.2 p).1)).comp ((continuous_apply _).comp continuous_snd))
-  continuous_invFun := by
-    have := isEmpty_realPlace_of_isTotallyComplex (L := L)
-    refine (continuous_pi fun r => (IsEmpty.false r).elim).prodMk (continuous_pi fun w => ?_)
-    obtain ⟨i, rfl⟩ := wI.surjective w
-    rcases i with p | p
-    · simpa [Function.comp_def] using (continuous_apply p).comp continuous_fst
-    · simpa [Function.comp_def] using (AutomorphicRepresentationsGL.glmap_cont (κ_cont (h.2 p).1)).comp ((continuous_apply p).comp continuous_snd)
-theorem archimedeanEquiv_apply [IsTotallyComplex L] (h : IsInclusionPlaceData j wI κ) (x : ArchimedeanGL₄ L n) :
-    eI h x = (fun p => x.2 (wI (.inl p)), fun p => GeneralLinearGroup.map (κ p) (x.2 (wI (.inr p)))) := rfl
-theorem eI_embedding_eq_diagonal [IsTotallyComplex L] (h : IsInclusionPlaceData j wI κ) (g : ArchimedeanGL₄ F n) :
-    eI h (j g) = (fun p => GeneralLinearGroup.map Complex.ofRealHom (g.1 p), fun p => g.2 p.1) :=
-  Prod.ext (funext fun p => (h.1 p).2 g) (funext fun p => by
-    change GeneralLinearGroup.map (κ p) ((j g).2 (wI (.inr p))) = _
-    rw [(h.2 p).2.2, map_κκ h])
-theorem eI_theta_eq_conj_swap [IsTotallyComplex L] (hd : Module.finrank F L = 2) (ho : orderOf σ = 2) (h : IsInclusionPlaceData j wI κ) (x : ArchimedeanGL₄ L n) :
-    eI h (θM σ n x) = (fun p => GeneralLinearGroup.map (starRingEnd ℂ) ((eI h x).1 p),
-      fun p => (eI h x).2 (p.1, p.2 + 1)) :=
-  Prod.ext (funext fun p => θM_inl hd ho h x p) (funext fun p => θM_inr' hd ho h x p.1 p.2)
 end coords
 end UnitaryWhittaker.M
 end

@@ -73,13 +73,6 @@ theorem uu_val_eq_of_tmul {R : Type} [CommRing R] [Algebra E R] {x : (R ⊗[E] B
   (nu hd R).injective (by rw [nu_eq, nu_eq, uu_val_tmul_one, h])
 theorem continuous_uu₂ (R : Type) [CommRing R] [Algebra E R] [TopologicalSpace R] [IsTopologicalRing R] : Continuous (uu hd R) :=
   Continuous.units_map (nu hd R).symm.toMulEquiv.toMonoidHom (linHomeo (nu hd R).symm.toLinearEquiv).continuous
-theorem uu_prF_val (w : Pl E) (x : FiniteAdelicUnits E B) : (uu hd _ (prF w x)).val = (uu hd (Ad E) x).val w :=
-  uu_val_eq_of_tmul hd (by rw [AdelicTopologyLemmas.unitsProj_val, ← uu_val_tmul_one hd x, localComponent_tmul])
-theorem det_splitting_eq_uu {w : Pl E} (ψ : Spl B 1 w) (y : (LocalAlgebraAt B w)ˣ) :
-    GeneralLinearGroup.det (Units.map ψ.toRingEquiv.toRingHom.toMonoidHom y : GL (Fin 1) _) = uu hd _ y := Units.ext (by
-  show (ψ y.val).det = _
-  rw [← uu_val_tmul_one hd y, show (uu hd _ y).val ⊗ₜ[E] (1 : B) = algebraMap _ (LocalAlgebraAt B w) (uu hd _ y).val from rfl, ψ.commutes]
-  simp [Algebra.algebraMap_eq_smul_one])
 omit hd in
 def ar : (A.I → GL (Fin 1) ℂ) →* ((AutomorphicRepresentationsGL.RP E → ℝˣ) × (AutomorphicRepresentationsGL.CP E → ℂˣ)) := MonoidHom.mk' (fun g => (adelicDet (iA A g)).1) fun a b =>
   Prod.ext (by simp [adelicDet, iA]; rfl) (funext fun w => by
@@ -120,7 +113,6 @@ theorem bijective_ar : Function.Bijective (ar A) := by
 include hd
 theorem th_cont : Continuous (th hd A) := (continuous_ar A).prodMap (continuous_uu₂ hd _)
 theorem th_bij : Function.Bijective (th hd A) := (bijective_ar A).prodMap (uu hd _).bijective
-theorem th_arch (g) : th hd A (g, 1) = adelicDet (iA A g) := Prod.ext rfl (by simp [th, adelicDet, iA])
 theorem th_two : th hd A (two A) = aI (Real.log 2) := Prod.ext (units_prod_ext_complexPlaces fun w => by
   refine (ar_snd_coe_eq_ite A _ w).trans ?_
   show _ = Complex.exp (Real.log 2 : ℝ)
@@ -139,15 +131,7 @@ theorem th_rat (a : Eˣ) : th hd A (rationalToAdelicUnits A (Units.map (algebraM
       exact DFunLike.congr_fun (this.resolve_left h) a.val
   · show algebraMap E (Ad E) a ⊗ₜ[E] (1 : B) = 1 ⊗ₜ algebraMap E B a
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
-theorem th_loc {w : Pl E} {x : FiniteAdelicUnits E B} (h : ∀ u, u ≠ w → prF u x = 1) : th hd A (1, x) = localIdeleEmbedding₂ w (uu hd _ (prF w x)) :=
-  Prod.ext (map_one (ar A)) (Units.ext (AutomorphicRepresentationsGL.ext_ev fun u => by
-    by_cases e : u = w
-    · subst e; exact (uu_prF_val hd u x).symm.trans (AutomorphicRepresentationsGL.ev_update_self _ _ _).symm
-    · exact ((uu_prF_val hd u x).symm.trans (by rw [h u e, map_one]; rfl)).trans (AutomorphicRepresentationsGL.ev_update_ne e _ _).symm))
-theorem ex_loc (w : Pl E) (y : (LocalAlgebraAt B w)ˣ) : ∃ x : FiniteAdelicUnits E B, (∀ u, u ≠ w → prF u x = 1) ∧ prF w x = y :=
-  let ⟨j, _, a, b⟩ := AdelicTopologyLemmas.inc (B := B) w; ⟨j y, b y, a y⟩
 def si : IdeleGroup₃ E ≃* AdelicAlgebraUnits A := (MulEquiv.ofBijective _ (th_bij hd A)).symm
-theorem th_si_apply (z) : th hd A (si hd A z) = z := (MulEquiv.ofBijective _ (th_bij hd A)).apply_symm_apply z
 theorem si_th_eq_self (z) : si hd A (th hd A z) = z := (MulEquiv.ofBijective _ (th_bij hd A)).symm_apply_apply z
 theorem continuous_si : Continuous (si hd A) :=
   ((MulEquiv.ofBijective _ (th_bij hd A)).toEquiv.toHomeomorphOfContinuousOpen (th_cont hd A)
@@ -160,34 +144,10 @@ theorem si_aI_int_mul_log_two_mem_Gam (k : ℤ) : si hd A (aI (k * Real.log 2)) 
   rw [show aI (k * Real.log 2) = aI (Real.log 2) ^ k from (congrArg aI (zsmul_eq_mul _ _).symm).trans this, map_zpow,
     ← th_two hd A, si_th_eq_self]
   exact Subgroup.mem_sup_right ⟨k, rfl⟩
-theorem cocpt : ∃ C : Set (AdelicAlgebraUnits A), IsCompact C ∧ ∀ x, ∃ γ ∈ Gam A, γ * x ∈ C := by
-  obtain ⟨C, hC, h⟩ := AutomorphicRepresentationsGL.idele_cpt (K := E)
-  refine ⟨_, ((isCompact_Icc (a := 0) (b := Real.log 2)).prod hC).image (f := fun p => si hd A (aI (-p.1) * p.2))
-    ((continuous_si hd A).comp ((AutomorphicRepresentationsGL.continuous_archimedeanScalarIdele.comp continuous_fst.neg).mul continuous_snd)), fun x => ?_⟩
-  obtain ⟨q, τ, m⟩ := h (th hd A x)
-  have l : 0 < Real.log 2 := Real.log_pos one_lt_two
-  refine ⟨_, mul_mem (si_ratI_mem_Gam hd A q) (si_aI_int_mul_log_two_mem_Gam hd A (toIcoDiv l 0 τ)), (toIcoMod l 0 τ, _),
-    ⟨Set.Ico_subset_Icc_self (by simpa using toIcoMod_mem_Ico l 0 τ), m⟩, ?_⟩
-  rw [← map_mul, ← si_th_eq_self hd A x, ← map_mul, th_si_apply]
-  refine congrArg _ ?_
-  rw [mul_assoc, mul_left_comm, ← mul_assoc (aI _), ← AutomorphicRepresentationsGL.archimedeanScalarIdele_add, mul_assoc, toIcoMod, zsmul_eq_mul]
-  congr 3; ring
 def fn (χ : Hecke E) (h : AdelicAlgebraUnits A) : ℂ := χ.χ (th hd A h)
-theorem rightTranslate_fn (χ : Hecke E) (g) : SymplecticTransfer.rt g (fn hd A χ) = (χ.χ (th hd A g) : ℂ) • fn hd A χ := funext fun x => by
-  simp [SymplecticTransfer.rt, fn, mul_comm]
 theorem fn_ne (χ : Hecke E) : fn hd A χ ≠ 0 := fun e => (χ.χ _).ne_zero (congrFun e 1)
 variable {A} {μ : Measure (AdelicAlgebraUnits A)} {D : Set (AdelicAlgebraUnits A)}
 instance : BorelSpace (AdelicAlgebraUnits A) := ⟨rfl⟩
-theorem cusp_fn (hμ : μ.IsHaarMeasure) (hD : SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ) {χ : Hecke E} (t : χ.χ (aI (Real.log 2)) = 1) :
-    SymplecticTransfer.CuspRep (Gam A) ∅ μ D (Submodule.span ℂ {fn hd A χ}) := by
-  have := AdelicTopologyLemmas.cnt A
-  obtain ⟨C, a, b⟩ := cocpt hd A
-  refine cusp_chr hD a b (χ.χ.comp (th hd A)) (χ.cont.comp (th_cont hd A)) fun γ h =>
-    (show Gam A ≤ (χ.χ.comp (th hd A)).ker from sup_le ?_ (Subgroup.zpowers_le.2 ((congrArg χ.χ (th_two hd A)).trans t))) h
-  rintro _ ⟨b, rfl⟩
-  obtain ⟨a, e⟩ := sjB hd b
-  rw [show b = Units.map (algebraMap E B).toMonoidHom (Units.mk0 a fun z => b.ne_zero (by rw [← e, z, map_zero])) from Units.ext e.symm]
-  exact (congrArg χ.χ (th_rat hd A _)).trans (χ.triv _)
 theorem scal (hμ : μ.IsHaarMeasure) (hD : SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ) {σ} (h : SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ) (z) :
     ∃ c : ℂ, ∀ φ ∈ σ, SymplecticTransfer.rt (si hd A z) φ = c • φ := by
     have := AdelicTopologyLemmas.cnt A
@@ -659,142 +619,8 @@ end LocalCoefficients.Stab
 end
 end
 section
-open scoped NumberField TensorProduct Matrix Topology Classical
-open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup UnitaryTraceComparison Filter Matrix
-open AutomorphicRepresentationsGL (IdeleGroup₃ principalIdele₂ aI localIdeleEmbedding₂ adelicDet Hecke I1 chV)
-open AutomorphicComparison (Rp GLv)
-open WeilDeligneTheory (Mat)
-set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace LocalCoefficients.Loc
-section
-variable {E : Type} [Field E] [NumberField E] [IsCMField E]
-  {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
-  (hd : Module.finrank E B = 1 ^ 2) (A : Arch 1 (E := E) B) (χ : Hecke E)
-theorem locGL_character (w : Pl E) : IsLocalComponentGL (chV χ) w (chE (χ.loc w)) :=
-  ⟨good_chE (χ.loc_cont w), LinearMap.toSpanSingleton ℂ _ fun g => (χ.χ (adelicDet g) : ℂ),
-    fun e => (χ.χ (adelicDet (1 : AutomorphicRepresentationsGL.GA E (Fin 1)))).ne_zero (by simpa using congrFun (LinearMap.congr_fun e (1 : ℂ)) 1),
-    fun _ => Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _), fun g (y : ℂ) => funext fun h => by
-      show ((χ.loc w (GeneralLinearGroup.det g) : ℂ) * y) * χ.χ (adelicDet h) = y * χ.χ (adelicDet (h * AutomorphicRepresentationsGL.finitePlaceEmbeddingGL w g))
-      rw [AutomorphicRepresentationsGL.adelicDet_mul, AutomorphicRepresentationsGL.Loc.adelicDet_finiteEmbedding, map_mul, χ.loc_apply, Units.val_mul]; ring⟩
-include hd
-theorem fn_loc {w : Pl E} {x : FiniteAdelicUnits E B} (h : ∀ u, u ≠ w → prF u x = 1) :
-    SymplecticTransfer.rt ((1, x) : AdelicAlgebraUnits A) (fn hd A χ) = (χ.loc w (uu hd _ (prF w x)) : ℂ) • fn hd A χ := by
-  rw [rightTranslate_fn, th_loc hd A h, χ.loc_apply]
-theorem locB_span_character {w : Pl E} (ψ : Spl B 1 w) : IsLocalComponentSplitPlace (Submodule.span ℂ {fn hd A χ}) ψ (chE (χ.loc w)) :=
-  ⟨good_chE (χ.loc_cont w), LinearMap.toSpanSingleton ℂ _ (fn hd A χ),
-    fun e => fn_ne hd A χ (by simpa using LinearMap.congr_fun e (1 : ℂ)),
-    fun _ => Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _), fun x h (y : ℂ) => by
-      show ((χ.loc w (GeneralLinearGroup.det _) : ℂ) * y) • fn hd A χ = y • SymplecticTransfer.rt ((1, x) : AdelicAlgebraUnits A) (fn hd A χ)
-      rw [det_splitting_eq_uu hd, fn_loc hd A χ h, smul_smul, mul_comm]⟩
-theorem locB_span_scalar_eq_smul_one {w : Pl E} {ψ : Spl B 1 w} {ρ} (h : IsLocalComponentSplitPlace (Submodule.span ℂ {fn hd A χ}) ψ ρ) (a) :
-    ρ.π (GeneralLinearGroup.scalar _ a) = (χ.loc w a : ℂ) • 1 := by
-  obtain ⟨g, j, j0, m, e⟩ := h
-  obtain ⟨c, hc⟩ := AutomorphicRepresentationsGL.Ld.ex_cc g a
-  obtain ⟨x, h1, h2⟩ := ex_loc hd w ((uu hd _).symm a)
-  obtain ⟨y, hy⟩ : ∃ y, j y ≠ 0 := by by_contra! z; exact j0 (LinearMap.ext z)
-  have := e x h1 y
-  obtain ⟨b, hb⟩ := Submodule.mem_span_singleton.1 (m y)
-  rw [← AutomorphicRepresentationsGL.scalar_det (Units.map _ _), det_splitting_eq_uu hd, ← hb, show SymplecticTransfer.rt ((1, x) : AdelicAlgebraUnits A) (b • fn hd A χ) = b • SymplecticTransfer.rt (1, x) (fn hd A χ) from rfl,
-    fn_loc hd A χ h1, smul_comm, hb, h2, MulEquiv.apply_symm_apply, hc, LinearMap.smul_apply, map_smul] at this
-  rw [hc, smul_left_injective ℂ hy this]
-theorem exists_locD_jacquetLanglands_character (w : Pl E) : ∃ (d : ℕ) (r : (LocalAlgebraAt B w)ˣ →* Mat d ℂ), IsFiniteDimLocalComponent (Submodule.span ℂ {fn hd A χ}) w r ∧
-    IsJacquetLanglandsTransfer₂ (fun g => (r g).trace) (chE (χ.loc w)) := by
-  let r : (LocalAlgebraAt B w)ˣ →* Mat 1 ℂ := (scalar (Fin 1) : ℂ →+* _).toMonoidHom.comp
-    ((Units.coeHom ℂ).comp ((χ.loc w).comp (uu hd _).toMonoidHom))
-  have tr : ∀ g, (r g).trace = χ.loc w (uu hd _ g) := fun g => by simp [r]
-  have : Nontrivial (LocalAlgebraAt B w) := (nu hd _).injective.nontrivial
-  have sf : ∀ a, uu hd _ (fD (w := w) (LocalAlgebraAt B w) a) = a := fun a => Units.ext (uu_val_eq_of_tmul hd rfl)
-  refine ⟨1, r, ⟨?_, ⟨one_pos, fun V _ => (isSimpleModule_iff_finrank_eq_one.2 (by simp)).eq_bot_or_eq_top V⟩,
-    LinearMap.toSpanSingleton ℂ _ (fn hd A χ) ∘ₗ LinearMap.proj 0, fun e => fn_ne hd A χ (by simpa using LinearMap.congr_fun e 1),
-    fun _ => Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _), fun x h y => ?_⟩, essSq_chE (χ.loc_cont w), fun g g' m => ?_⟩
-  · refine r.ker.isOpen_of_mem_nhds (g := 1) ?_
-    filter_upwards [((continuous_uu₂ hd _).tendsto' 1 1 (map_one _)).eventually (Lift.loc_ev χ w)] with g e
-    show r g = 1
-    simp [r, e]
-  · show (r (prF w x) *ᵥ y) 0 • fn hd A χ = y 0 • SymplecticTransfer.rt ((1, x) : AdelicAlgebraUnits A) (fn hd A χ)
-    rw [fn_loc hd A χ h, smul_smul]
-    simp [r, mul_comm]
-  · have := (match_iff (D := LocalAlgebraAt B w) ((nu hd _).toLinearEquiv.finrank_eq.symm.trans (Module.finrank_self _))
-      (fun y => ⟨uu hd _ y, (uu hd _).injective (sf _)⟩) g g').1 m
-    simpa [this, tr, sf] using hasChar_chE (χ.loc_cont w) g
-end
-theorem badulescu_jacquetLanglands_rank_one : BadulescuJacquetLanglandsRank 1 := by
-  rintro E _ _ _ B _ _ _ _ - - hd A σ ⟨μ, D, hμ, hD, h⟩
-  have : FiniteDimensional E B := Module.finite_of_finrank_pos (by omega)
-  obtain ⟨χ, t, rfl⟩ := line hd hμ hD h
-  obtain ⟨-, μ', D', a, b, c⟩ := AutomorphicRepresentationsGL.charCusp E χ
-  obtain ⟨s, hs⟩ := χ.exp
-  refine ⟨chV χ, ⟨⟨s, ?_, fun φ m u g => ?_⟩, μ', D', a, b, ?_⟩, fun w ψ => ⟨_, locB_span_character hd A χ ψ, locGL_character χ w⟩⟩
-  · have := congrArg norm (hs (Real.log 2))
-    rw [t, Complex.norm_exp, Units.val_one, norm_one, eq_comm, Real.exp_eq_one_iff, Complex.re_mul_ofReal] at this
-    exact (mul_eq_zero.1 this).resolve_right (Real.log_pos one_lt_two).ne'
-  · rw [← hs]; exact AutomorphicRepresentationsGL.Cusp.IsChar.isCentralCharacter_of_isChar (π := ⟨_, AutomorphicRepresentationsGL.charCusp E χ⟩) rfl φ m _ g
-  · rwa [show AutomorphicRepresentationsGL.𝒩 E (Fin 1) = ∅ from Set.eq_empty_of_forall_notMem fun U ⟨c, ⟨b, hb⟩, _⟩ => hb.ne (Subsingleton.elim _ _)] at c
-theorem badB : BadB_ 1 := fun E _ _ _ B _ _ _ _ _ _ hd A μ D hμ hD σ σ' h h' X o o' => by
-  have : FiniteDimensional E B := Module.finite_of_finrank_pos (by omega)
-  obtain ⟨χ, -, rfl⟩ := line hd hμ hD h
-  obtain ⟨χ', -, rfl⟩ := line hd hμ hD h'
-  obtain ⟨y, y0⟩ := @exists_ne _ X.nontriv 0
-  rw [show fn hd A χ = fn hd A χ' from funext fun g => smul_left_injective ℂ y0
-    ((scalar_action_of_occ_span eLpNorm_zero (rightTranslate_fn hd A χ) o g y).symm.trans (scalar_action_of_occ_span eLpNorm_zero (rightTranslate_fn hd A χ') o' g y))]
-theorem badM {E : Type} [Field E] [NumberField E] [IsCMField E] {B : Type} [DivisionRing B] [Algebra E B] [StarRing B]
-    [StarModule E B] (hd : Module.finrank E B = 1 ^ 2) {A : Arch 1 (E := E) B} {μ D} (hμ : μ.IsHaarMeasure)
-    (hD : SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ) {σ σ'} (h : SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ) (h' : SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ')
-    (e : ∀ᶠ w : Pl E in cofinite, ∃ (ψ : Spl B 1 w) (ρ : Rp (GLv (Fin 1) w)), IsLocalComponentSplitPlace σ ψ ρ ∧ IsLocalComponentSplitPlace σ' ψ ρ) : σ = σ' := by
-  have : FiniteDimensional E B := Module.finite_of_finrank_pos (by omega)
-  obtain ⟨χ, -, rfl⟩ := line hd hμ hD h
-  obtain ⟨χ', -, rfl⟩ := line hd hμ hD h'
-  rw [Lift.heckeChar_eq_of_loc_eq (a := χ) (b := χ') (eventually_cofinite.1 e).toFinset fun w hw a => ?_]
-  obtain ⟨ψ, ρ, p, q⟩ := not_not.1 fun n => hw ((Set.Finite.mem_toFinset _).2 n)
-  obtain ⟨y, y0⟩ := @exists_ne _ p.1.2.1 0
-  exact Units.ext (smul_left_injective ℂ y0 (LinearMap.congr_fun ((locB_span_scalar_eq_smul_one hd A χ p a).symm.trans (locB_span_scalar_eq_smul_one hd A χ' q a)) y))
-theorem badC : BadC_ 1 := fun E _ _ _ B _ _ _ _ _ _ hd A μ D hμ hD σ σ' h h' e => by
-  obtain rfl := badM hd hμ hD h h' e
-  exact ⟨fun _ _ _ => id, fun _ _ _ => id, fun _ => id⟩
-theorem badS : BadS_ 1 := fun E _ _ _ B _ _ _ _ _ _ _ hd A Pi c _ μ D hμ hD => by
-  obtain ⟨χ, e, -⟩ := AutomorphicRepresentationsGL.gl1.2 E Pi
-  obtain ⟨V, hV⟩ := Pi
-  obtain rfl : V = chV χ := e
-  have m := Submodule.mem_span_singleton_self (R := ℂ) fun g : AutomorphicRepresentationsGL.GA E (Fin 1) => (χ.χ (adelicDet g) : ℂ)
-  have t : ∀ u, χ.χ (aI u) = 1 := fun u => Units.ext (by
-    simpa [AutomorphicRepresentationsGL.adelicDet_adelicScalar_fin_one, AutomorphicRepresentationsGL.adelicDet_one] using c _ m u 1)
-  have h := cusp_fn hd hμ hD (t _)
-  have n : ∀ z, ‖(χ.χ z : ℂ)‖ = 1 := by
-    obtain ⟨C, hC, k⟩ := AutomorphicRepresentationsGL.idele_cpt (K := E)
-    obtain ⟨M, hM⟩ := hC.exists_bound_of_continuousOn (Units.continuous_val.comp χ.cont).continuousOn
-    have a : ∀ z, ‖(χ.χ z : ℂ)‖ ≤ 1 := fun z => le_of_not_gt fun l => by
-      obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt M l
-      obtain ⟨q, τ, p⟩ := k (z ^ n)
-      exact hn.not_ge (by simpa [t, χ.triv] using hM _ p)
-    refine fun z => (a z).antisymm ?_
-    have := a z⁻¹
-    rwa [map_inv, Units.val_inv_eq_inv_val, norm_inv, inv_le_one₀ (norm_pos_iff.2 (Units.ne_zero _))] at this
-  have := AdelicTopologyLemmas.cnt A
-  refine ⟨_, h, fun w ψ => ⟨_, locB_span_character hd A χ ψ, locGL_character χ w⟩, fun w _ => ?_,
-    uch ((χ.χ.comp (th hd A)).comp (MonoidHom.inl _ _)) (χ.cont.comp ((th_cont hd A).comp (continuous_id.prodMk continuous_const)))
-      fun g => n _, occ_uch_of_eigenfunction (Submodule.mem_span_singleton_self _) (fun g => rightTranslate_fn hd A χ _) (fun a => eLpNorm_const_smul ..)
-      (nrm_ne hD h (Submodule.mem_span_singleton_self _) (fn_ne hd A χ)), ?_⟩
-  · obtain ⟨d, r, a, b⟩ := exists_locD_jacquetLanglands_character hd A χ w
-    exact ⟨d, r, a, _, locGL_character χ w, b⟩
-  · obtain ⟨-, μ', D', a, b, k⟩ := hV
-    refine ⟨μ', D', a, b, occ_uch_of_eigenfunction m (fun g => funext fun x => ?_) (fun a => by rw [map_smul]; exact eLpNorm_const_smul ..)
-      (nrm_ne b k ⟨_, m, rfl⟩ fun z => (χ.χ _).ne_zero (congrFun z 1))⟩
-    show (χ.χ (adelicDet (x * iA A g)) : ℂ) = χ.χ (th hd A (g, 1)) * χ.χ (adelicDet x)
-    rw [th_arch, AutomorphicRepresentationsGL.adelicDet_mul, map_mul, Units.val_mul, mul_comm]
-end LocalCoefficients.Loc
-end
-end
-section
 namespace LocalCoefficients
 theorem tate11 : Tate11 := Loc.tate11 ClassFieldsTheory.deligne41
-theorem scholze_localLanglandsRankOne : LocalLanglandsRankOne := fun x => ⟨_, Loc.isLocalLanglandsRankOne_of_tate tate11 x⟩
-theorem local_jacquetLanglands_rank_one : LocalJacquetLanglandsRank 1 := Loc.local_jacquetLanglands_rank_one
-theorem badulescu_jacquetLanglands_rank_one_holds : BadulescuJacquetLanglandsRank 1 := Loc.badulescu_jacquetLanglands_rank_one
-theorem badS1 : BadS_ 1 := Loc.badS
-theorem badB1 : BadB_ 1 := Loc.badB
-theorem badC1 : BadC_ 1 := Loc.badC
 end LocalCoefficients
 end
 section
@@ -1016,16 +842,6 @@ namespace LocalCoefficients
 theorem stab : ∀ n, 0 < n → Stab_ n
   | 1, _ => Stab.stability_rank_one
   | j + 2, _ => Stab.stability_rank_add_two j
-theorem pair_factors_stable_range (n : ℕ) : PairFactorsStableRange n := fun x s h ρ ψ => by
-  by_cases H : SC ρ ∧ GoodPsi x ψ
-  · obtain ⟨ω, c⟩ := Lt.exists_isLocalCentralCharacter H.1.2.1
-    obtain ⟨N, hN⟩ := stab n H.1.1 x ρ ω (s n ρ) ψ H.1.2.1 c (h.1 n ρ H.1) (h.2 n ρ ω H.1 c) H.2
-    refine ⟨N, fun χ ρ' cχ l i => ?_⟩
-    have e : SC ρ' → ch (s 1 ρ') = chQ x χ := fun a => congrArg subgroupExtendByZero₃ (funext fun w => by
-      rw [← h.2 1 ρ' χ a (fun z => LinearMap.ext fun y => by rw [sc_of (Lc.RIso.symm i), dt_scalar]; rfl) w]
-      simp [Matrix.trace, det_fin_one])
-    exact ⟨fun P _ a _ p => e a ▸ ((hN χ ρ' cχ l i).1 P p).2, fun P Pd ε _ a _ p => e a ▸ ((hN χ ρ' cχ l i).2 P Pd ε p).2.2⟩
-  · exact ⟨0, fun _ _ _ _ _ => ⟨fun _ a _ b => absurd ⟨a, b⟩ H, fun _ _ _ a _ b => absurd ⟨a, b⟩ H⟩⟩
 end LocalCoefficients
 end
 end
@@ -1034,47 +850,16 @@ namespace LocalCoefficients
 open AutomorphicRepresentationsGL WeilDeligneTheory
 theorem PrincipalSeriesSegments.fact_weilGroupTheorems : Fact WeilGroupTheorems := ⟨_root_.LocalCoefficients.wlf⟩
 attribute [local instance] PrincipalSeriesSegments.fact_weilGroupTheorems
-theorem z98 : SegmentProductWhittakerType := PrincipalSeriesSegments.z98
 theorem psPair (T : Tate11) : PsPair := PrincipalSeriesSegments.pair ClassFieldsTheory.deligne41 T
-theorem psRec : PsRec := PrincipalSeriesSegments.psRec
 theorem psChar (T : Tate11) : PsChar := PrincipalSeriesSegments.psChar ClassFieldsTheory.deligne41 T
 theorem stChar (T : Tate11) : StChar := PrincipalSeriesSegments.stChar ClassFieldsTheory.deligne41 T
 theorem stSt (T : Tate11) : StSt := PrincipalSeriesSegments.stSt ClassFieldsTheory.deligne41 T
 theorem isStChar (T : Tate11) : IsStChar := PrincipalSeriesSegments.isStChar ClassFieldsTheory.deligne41 T
-theorem psPair_link (h : LocalLanglandsGL) : PsPair := fun x n m ρ ρ' φ φ' ψ P Pd ε hn hm S S' gp w w' l => by
-  obtain ⟨r, R, -⟩ := h
-  rw [← psRec x _ (R x) n ρ φ S, ← psRec x _ (R x) m ρ' φ' S']
-  exact (R x).pair n m ρ ρ' ψ P Pd ε hn hm S.1 S'.1 gp w w' l
-theorem rec_std (S : SupercuspidalCorrespondenceExists) (x : Pt) (n : ℕ) (ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin n) x.v)) (φ) (h : CharStd x ρ φ) :
-    rec' x _ ρ = φ := psRec x _ ((recs S).1 x) n ρ φ h
-theorem specialWeilDeligneParameter_holds : SpecialWeilDeligneParameter := PrincipalSeriesSegments.specialWeilDeligneParameter_principalSeries
-theorem recTwistedSteinberg_of_supercuspidal (S : SupercuspidalCorrespondenceExists) : RecTwistedSteinberg := PrincipalSeriesSegments.recTwistedSteinberg_holds (ht S)
 theorem recUnramifiedTwistSteinberg_of_supercuspidal (S : SupercuspidalCorrespondenceExists) : RecUnramifiedTwistSteinberg := PrincipalSeriesSegments.recUnramifiedTwistSteinberg_holds (ht S)
 theorem hecke_recUnramifiedFrobenius_of_supercuspidal (S : SupercuspidalCorrespondenceExists) : HeckeRecUnramifiedFrobenius := PrincipalSeriesSegments.hecke_recUnramifiedFrobenius_holds (ht S)
-theorem recAbsDet_of_supercuspidal (S : SupercuspidalCorrespondenceExists) : RecAbsDet := PrincipalSeriesSegments.recAbsDet_holds (ht S)
 theorem ps_all : PsPair ∧ PsChar ∧ StChar ∧ StSt ∧ IsStChar :=
   ⟨psPair tate11, psChar tate11, stChar tate11, stSt tate11, isStChar tate11⟩
-theorem psUnl : UnlinkedSegmentInduction := PrincipalSeriesSegments.psUnl
 theorem psIrr : PsIrr := PrincipalSeriesSegments.psIrr
 theorem psAll : PsAll := PrincipalSeriesSegments.psAll
-theorem psProd : PsProd := PrincipalSeriesSegments.psProd ClassFieldsTheory.deligne41 tate11
-theorem psGen : PsGen := PrincipalSeriesSegments.psGen ClassFieldsTheory.deligne41 tate11
-theorem pairFactorsWeilDeligne_holds : PairFactorsWeilDeligne := fun x n m _ ρ ρ' φ φ' ψ P Pd ε U hn hm S S' G w w' h e s => by
-  have := psPair tate11 x n m ρ ρ' φ φ' ψ P Pd ε hn hm S S' G w w' h s
-  rw [← e] at this
-  exact ⟨this.1.trans (wlf.par.L x _ U s), this.2.2.trans (E.parEps ClassFieldsTheory.deligne41 psi' x _ U ψ s G)⟩
-theorem steinbergFactorsWeilDeligne_holds : SteinbergFactorsWeilDeligne := fun x k χ χ' ψ c c' G => by
-  have d : Continuous (χ * χ') := c.mul c'
-  have b := PrincipalSeriesSegments.seg_chr c' Lc.RIso.refl
-  refine ⟨?_, fun n ρ V Vd P Pd ε a v vd h s => ?_⟩
-  · obtain ⟨ρ, a⟩ := ZelevinskyClassification.seg_ex (k := k) (PrincipalSeriesSegments.sc_chr c) (one_mul _).symm
-    obtain ⟨V, v⟩ := (specialWeilDeligneParameter_holds x _ k d).1
-    exact ⟨ρ, V, a, v, LocalHarmonicAnalysis.rankinSelbergLocalFactors_holds x _ _ _ _ ψ k.succ_pos one_pos a.2.1 b.2.1 G (PrincipalSeriesSegments.gen_seg G a) (PrincipalSeriesSegments.gen_seg G b)⟩
-  · have := (stSt tate11 x n 1 k 0 χ χ' ρ _ ψ P Pd ε c c' a b G h).1 s
-    simp only [Nat.zero_le, min_eq_right, zero_add, Finset.range_one, Finset.sum_singleton, add_zero, mul_zero,
-      Nat.sub_zero, PrincipalSeriesSegments.dual_specialParameter d] at this
-    rw [← (specialWeilDeligneParameter_holds x _ k d).2 V v, ← (specialWeilDeligneParameter_holds x (χ * χ')⁻¹ k d.inv).2 Vd vd] at this
-    exact ⟨this.1.trans (wlf.par.L x _ V s), this.2.1.trans (wlf.par.L x _ Vd s),
-      this.2.2.trans (E.parEps ClassFieldsTheory.deligne41 psi' x _ V ψ s G)⟩
 end LocalCoefficients
 end

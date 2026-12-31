@@ -10,6 +10,4 @@ theorem main_results_of_degreeShifting (d : LocalGlobalTorsion.DegreeShiftingUni
   have g := DerivedPatching.localGlobal_at_p_of_degreeShifting d
   ⟨final1 h g, finalE h g, finalB h g, finalZ h g, finalC h g, finalL h g, modLiftOf h,
     galCMOf (DerivedPatching.Q.galois_representation_base_field (DerivedPatching.crystalline_galois_rep_of_degree_shifting d Q.resB'))⟩
-theorem modularity_theorems_of_comparison (b : UniformisedCohomology.Main) :
-    Main ∧ ModularityOverCMViaEndomorphismRing ∧ EllipticModularityCMField.Main ∧ HasseWeilCMField ∧ FunctionalEquationConductorCMField ∧ EllipticLocalGlobalCompatibility ∧ ModLift ∧ GaloisRepWeightZeroCMField := main_results_of_degreeShifting (ArithmeticGroupCohomology.degreeShiftingUniform_of_vanishing₂ (MiddleDegreeVanishing.vanishing_of_comparison b))
 end ModularityOverCMFields

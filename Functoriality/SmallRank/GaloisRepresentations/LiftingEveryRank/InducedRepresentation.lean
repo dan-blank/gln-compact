@@ -26,11 +26,6 @@ theorem tower_sup_of_disj {L L' L₂ Mt : Fld} (h : FieldTower₃ L₂ Mt) (hL :
     rw [Gal_sup]
     exact ⟨by simpa using mul_mem hg (inv_mem (Gal_anti (hab.trans bM) hm)), hh⟩
 
-theorem harrisFields_tower {c : ℕ} {L M Mt L₂ : Fld} {σ : Fin c → G} (h : HarrisFieldsEveryRank c L M Mt L₂ σ) : FieldTower₃ L Mt := by
-  have t : FieldTower₃ L₂ Mt := h.twr
-  rcases h.two with ⟨e, _⟩ | ⟨s, _⟩
-  · exact e ▸ t
-  · exact Relation.ReflTransGen.head ⟨2, s⟩ t
 section
 
 lemma harrisFields_base_le_intermediate {c : ℕ} {L M Mt L₂ : Fld} {σ : Fin c → G} (h : HarrisFieldsEveryRank c L M Mt L₂ σ) : L ≤ L₂ := by

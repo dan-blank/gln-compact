@@ -241,9 +241,6 @@ theorem uni_M (a : GL (Fin n) ℝ) : Uni (opM a) := fun Φ Ψ => by
 theorem uni_N (b : Sym n ℝ) : Uni (opN α b) := fun Φ Ψ => by
   simp only [ip, opN_apply, map_mul, mul_mul_mul_comm (starRingEnd ℂ _) _ (_ : Circle), cc, one_mul]
 theorem uni_W : Uni (opW h : SchwartzEndomorphisms n) := (uni_M _).mul ip_F0_F0
-theorem uni_ρ (a) : Uni (ρ α a : SchwartzEndomorphisms n) := fun Φ Ψ => by
-  simp only [ip, ρ_apply, CellEstimates.heis, map_mul, mul_mul_mul_comm (starRingEnd ℂ _) _ (_ : Circle), cc, one_mul]
-  exact integral_add_right_eq_self (fun x => starRingEnd ℂ (Φ x) * Ψ x) _
 include h in
 theorem four_inj {f : (Fin n → ℝ) → ℂ} (c : Continuous f) (i : Integrable f) (z : ∀ y, ∫ x, f x * ps α (x ⬝ᵥ y) = 0) :
     f = 0 := by

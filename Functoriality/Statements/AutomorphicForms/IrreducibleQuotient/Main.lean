@@ -491,8 +491,6 @@ section
 namespace InducedModule
 open AutomorphicRepComparison (InducedModuleAdmissible A2I)
 theorem irreducible_quotient_of_admissible (h : InducedModuleAdmissible) : InducedHasIrreducibleQuotient := maximalQuotientImplication_holds grp finC placeStructure_holds ind0 indSt proj h
-theorem lQ2 (h : InducedModuleAdmissible) (a : A2I) : AutomorphicRepComparison.LanglandsQuotientFinitePlaces := ((asEnd ind0 indSt finSp locFin locQ).2 a (irreducible_quotient_of_admissible h) fgFin infA quotientMapComposition_holds).1.1
-theorem lQ3 (h : InducedModuleAdmissible) (a : A2I) : AutomorphicRepComparison.LanglandsQuotientConstantRealPart := ((asEnd ind0 indSt finSp locFin locQ).2 a (irreducible_quotient_of_admissible h) fgFin infA quotientMapComposition_holds).1.2
 theorem lQ4 (h : InducedModuleAdmissible) (a : A2I) : AutomorphicRepComparison.LanglandsQuotientAllPlaces := (((asEnd ind0 indSt finSp locFin locQ).2 a (irreducible_quotient_of_admissible h) fgFin infA quotientMapComposition_holds).2 t5C).2 t5R
 end InducedModule
 end

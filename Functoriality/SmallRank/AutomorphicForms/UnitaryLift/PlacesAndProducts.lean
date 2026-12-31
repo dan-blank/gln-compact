@@ -31,7 +31,6 @@ theorem hasProd_sigma' {M : Type*} [CommMonoid M] [TopologicalSpace M] [Continuo
   h.sigma fun i => hasProd_fintype _
 end sig
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E} {S : Finset (Pl E)}
-theorem orb_surj : Function.Surjective (orb : Pl E → V E) := fun v => ⟨_, orb_val (chosenPlaceAbove₂ v)⟩
 theorem chosenPlaceAbove_injective₂ : Function.Injective fun v : V E => (chosenPlaceAbove₂ v).1 := fun v v' e => by
   rw [← orb_val (chosenPlaceAbove₂ v), ← orb_val (chosenPlaceAbove₂ v')]; exact congrArg orb e
 instance : Countable (V E) := chosenPlaceAbove_injective₂.countable
@@ -51,32 +50,18 @@ theorem not_mem_orb (hS : ∀ w ∈ S, cP w ∈ S) {w : Pl E} (h : w ∉ S) : �
   · have e' : u = cP w := Subtype.ext_iff.1 e
     exact h (conjPlace_conjPlace₆ w ▸ hS _ (e' ▸ hs))
 def realSubfieldPlaceBelow (hS : ∀ w ∈ S, cP w ∈ S) (w : Pf E S) : RealSubfieldPlacesOutside S := ⟨orb w.1, not_mem_orb hS w.2⟩
-def pfE (hS : ∀ w ∈ S, cP w ∈ S) : (Σ v : RealSubfieldPlacesOutside S, Ov v.1) ≃ Pf E S where
-  toFun x := x.1.pf x.2
-  invFun w := ⟨realSubfieldPlaceBelow hS w, atO w.1⟩
-  left_inv := by rintro ⟨⟨v, hv⟩, w, h⟩; obtain rfl := mem_iff_orb.1 h; rfl
-  right_inv w := rfl
 theorem sigma_placeAbove_injective : Function.Injective fun x : Σ v : RealSubfieldPlacesOutside S, Ov v.1 => x.1.pf x.2 := by
   rintro ⟨⟨v, hv⟩, w, h⟩ ⟨⟨v', hv'⟩, w', h'⟩ e
   obtain rfl : w = w' := Subtype.ext_iff.1 e
   obtain rfl := mem_iff_orb.1 h
   obtain rfl := mem_iff_orb.1 h'
   rfl
-theorem Sigma0.S_stable {κ : ℝ} {ψ : UnramifiedTraceCharacter E} (σ0 : Sigma0 ψ n κ) : ∀ w ∈ σ0.S, cP w ∈ σ0.S := by
-  classical
-  intro w hw
-  simp only [Sigma0.S, Finset.mem_union, Finset.mem_image] at hw ⊢
-  rcases hw with h | ⟨u, h, rfl⟩
-  exacts [.inr ⟨w, h, rfl⟩, .inl (by rwa [conjPlace_conjPlace₆])]
 theorem ev_V {P : Pl E → Prop} : (∀ᶠ w in cofinite, P w) ↔ ∀ᶠ v : V E in cofinite, ∀ w : Ov v, P w.1 :=
   ⟨fun h => ev_sigma (P := fun x : Σ v : V E, Ov v => P x.2.1) ((plE E).injective.tendsto_cofinite.eventually h),
     fun h => (plE E).symm.injective.tendsto_cofinite.eventually
       (ev_sigma' (P := fun x : Σ v : V E, Ov v => P x.2.1) h)⟩
 theorem eventually_forall_placeAbove_of_eventually {P : Pf E S → Prop} (h : ∀ᶠ w in cofinite, P w) : ∀ᶠ v : RealSubfieldPlacesOutside S in cofinite, ∀ w, P (v.pf w) :=
   ev_sigma (P := fun x : Σ v : RealSubfieldPlacesOutside S, Ov v.1 => P (x.1.pf x.2)) (sigma_placeAbove_injective.tendsto_cofinite.eventually h)
-theorem eventually_of_eventually_forall_placeAbove (hS : ∀ w ∈ S, cP w ∈ S) {P : Pf E S → Prop} (h : ∀ᶠ v : RealSubfieldPlacesOutside S in cofinite, ∀ w, P (v.pf w)) :
-    ∀ᶠ w in cofinite, P w := (pfE hS).symm.injective.tendsto_cofinite.eventually
-      (ev_sigma' (P := fun x : Σ v : RealSubfieldPlacesOutside S, Ov v.1 => P (x.1.pf x.2)) h)
 theorem eventually_placesOutside_of_eventually {P : V E → Prop} (h : ∀ᶠ v in cofinite, P v) : ∀ᶠ v : RealSubfieldPlacesOutside S in cofinite, P v.1 :=
   Subtype.val_injective.tendsto_cofinite.eventually h
 theorem ev_off (S : Finset (Pl E)) : ∀ᶠ v : V E in cofinite, ∀ w ∈ v.1, w ∉ S :=
@@ -93,7 +78,6 @@ instance : Infinite (V E) := by
   rw [not_infinite_iff_finite] at h
   exact this.ne (cofinite_eq_bot_iff.2 h)
 instance : Infinite (RealSubfieldPlacesOutside S) := Set.infinite_coe_iff.2 (Set.infinite_of_finite_compl (ev_off S))
-theorem tendsto_placeAboveCard_atTop : Tendsto (residueCardAbove : V E → ℝ) cofinite atTop := tendsto_residueCard_cofinite_atTop.comp chosenPlaceAbove_injective₂.tendsto_cofinite
 theorem summable_placeAboveCard_rpow_neg {σ : ℝ} (hσ : 1 < σ) : Summable fun v : V E => residueCardAbove v ^ (-σ) :=
   (summable_residueCard_rpow_neg₂ hσ).comp_injective chosenPlaceAbove_injective₂
 theorem summable_subtype_placeAboveCard_rpow_neg (p : V E → Prop) {σ : ℝ} (hσ : 1 < σ) : Summable fun v : Subtype p => residueCardAbove v.1 ^ (-σ) :=
@@ -102,21 +86,10 @@ theorem finprod_V {M : Type*} [CommMonoid M] (f : Pl E → M) (h : ∀ᶠ w in c
     ∏ᶠ w, f w = ∏ᶠ v : V E, ∏ w : Ov v, f w.1 := by
   rw [← finprod_comp_equiv (plE E)]
   exact finprod_sigma' _ ((plE E).injective.tendsto_cofinite.eventually h)
-theorem finprod_eq_finprod_prod_placeAbove (hS : ∀ w ∈ S, cP w ∈ S) {M : Type*} [CommMonoid M] (f : Pf E S → M)
-    (h : ∀ᶠ w in cofinite, f w = 1) : ∏ᶠ w, f w = ∏ᶠ v : RealSubfieldPlacesOutside S, ∏ w, f (v.pf w) := by
-  rw [← finprod_comp_equiv (pfE hS)]
-  exact finprod_sigma' _ ((pfE hS).injective.tendsto_cofinite.eventually h)
 section
 variable {M : Type*} [CommMonoid M] [TopologicalSpace M] [ContinuousMul M] [T3Space M]
 theorem hasProd_V {f : Pl E → M} {a : M} (h : HasProd f a) : HasProd (fun v : V E => ∏ w : Ov v, f w.1) a :=
   hasProd_sigma' (f := f ∘ plE E) ((plE E).hasProd_iff.2 h)
-theorem hasProd_prod_placeAbove (hS : ∀ w ∈ S, cP w ∈ S) {f : Pf E S → M} {a : M} (h : HasProd f a) :
-    HasProd (fun v : RealSubfieldPlacesOutside S => ∏ w, f (v.pf w)) a := 
-  hasProd_sigma' (f := f ∘ pfE hS) ((pfE hS).hasProd_iff.2 h)
-theorem tprod_V {f : Pl E → M} (h : Multipliable f) : ∏' w, f w = ∏' v : V E, ∏ w : Ov v, f w.1 :=
-  (hasProd_V h.hasProd).tprod_eq.symm
-theorem tprod_eq_tprod_prod_placeAbove (hS : ∀ w ∈ S, cP w ∈ S) {f : Pf E S → M} (h : Multipliable f) :
-    ∏' w, f w = ∏' v : RealSubfieldPlacesOutside S, ∏ w, f (v.pf w) := (hasProd_prod_placeAbove hS h.hasProd).tprod_eq.symm
 end
 instance : ContinuousStar (AutomorphicRepresentationsGL.FiniteAdeles₄ E) := ⟨DefiniteUnitaryGroup.cont_c (cA E)⟩
 example : ContinuousStar (AdeleRingProduct E) := inferInstance
@@ -136,20 +109,6 @@ theorem semilocalProj_semilocalIncl_of_ne {v' : V E} (h : v' ≠ v) (x : Semiloc
   rw [evalAt_semilocalProj, sA, map_sum]
   exact Finset.sum_eq_zero fun u _ => DefiniteUnitaryGroup.singleAdele_apply_of_ne (placeAbove_ne_of_ne h u w) _
 theorem eC_sA_eq_zero (w) (x : SemilocalCompletion v) : eC w (sA v x) = 0 := rfl
-theorem sA_cont : Continuous (sA v) := continuous_const.prodMk
-  (continuous_finsetSum _ fun w _ => (DefiniteUnitaryGroup.continuous_singleAdele w.1).comp (continuous_semilocalEval w))
-theorem adeleSingle_eq_update_zero (w : Pl E) (x : Fv E w) : DefiniteUnitaryGroup.singleTerm₂ w x = AutomorphicRepresentationsGL.upd w 0 x := AutomorphicRepresentationsGL.ext_ev fun u => by
-  by_cases h : u = w
-  · subst h; rw [AutomorphicRepresentationsGL.ev_update_self]; exact DefiniteUnitaryGroup.singleAdele_apply_self _ _
-  · rw [AutomorphicRepresentationsGL.ev_update_ne h]; exact DefiniteUnitaryGroup.singleAdele_apply_of_ne h _
-theorem UnramifiedTraceCharacter.χ_sA (ψ : UnramifiedTraceCharacter E) (x : SemilocalCompletion v) : ψ.χ (sA v x) = semilocalAddChar₂ (ψ.at v) x := by
-  have : sA v x = ∑ w : Ov v, ((0, AutomorphicRepresentationsGL.upd w.1 0 (evO w x)) : AdeleRingProduct E) :=
-    Prod.ext (by simp [sA, Prod.fst_sum]) (by simp [sA, Prod.snd_sum, adeleSingle_eq_update_zero])
-  rw [this, semilocalAddChar₂]
-  simp only [← ψ.loc_eq]
-  induction (Finset.univ : Finset (Ov v)) using Finset.cons_induction with
-  | empty => simp
-  | cons a s ha ih => rw [Finset.prod_cons, Finset.sum_cons, AddChar.map_add_eq_mul, ih]
 open Classical in
 def sC (w : AutomorphicRepresentationsGL.CP E) (z : ℂ) : AdeleRingProduct E := ((0, Pi.single w z), 0)
 theorem eC_sC_self (w : AutomorphicRepresentationsGL.CP E) (z : ℂ) : eC w (sC w z) = z := by
@@ -157,8 +116,6 @@ theorem eC_sC_self (w : AutomorphicRepresentationsGL.CP E) (z : ℂ) : eC w (sC 
 theorem eC_sC_of_ne {w w' : AutomorphicRepresentationsGL.CP E} (h : w' ≠ w) (z : ℂ) : eC w' (sC w z) = 0 := by
   classical exact Pi.single_eq_of_ne (M := fun _ => ℂ) h z
 theorem semilocalProj_complexIncl (w : AutomorphicRepresentationsGL.CP E) (z : ℂ) : prA v (sC w z) = 0 := map_zero (prf v)
-theorem sC_cont (w : AutomorphicRepresentationsGL.CP E) : Continuous (sC w) := by
-  classical exact (continuous_const.prodMk (continuous_single (A := fun _ => ℂ) w)).prodMk continuous_const
 theorem UnramifiedTraceCharacter.loc_cont (ψ : UnramifiedTraceCharacter E) (w : Pl E) : Continuous (ψ.loc w) := by
   refine IsLocallyConstant.continuous ((IsLocallyConstant.iff_eventually_eq _).2 fun x => ?_)
   filter_upwards [Metric.closedBall_mem_nhds x one_pos] with y hy

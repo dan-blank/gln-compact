@@ -29,6 +29,5 @@ def ConstituentContainsPrincipalSubquotient : Prop := ForAllCuspidalTuples fun K
     ∀ M, HasNonzeroMapToQuotient N Q M → SubquotientReceivesModule V₀ V₁ (jR w) M) ∧
   ∀ w : CP K, ∃ (l : _ → ℤ) (u : _ → ℂ) (N Q : _), Q ≤ PrincipalSeriesSubmodule₂ (fun i => chC (l i) (u i)) ∧ IsIrreducibleArchimedeanSubquotient N Q ∧
     ∀ M, HasNonzeroMapToQuotient N Q M → SubquotientReceivesModule V₀ V₁ (jC w) M
-def TAf : Prop := AutomorphicHypotheses → AutomorphicRepresentation.AllRecFin
 def TAa : Prop := AutomorphicHypotheses → CasselmanJacquetNonvanishing → CasselmanSubquotientIsQuotient → ComplexPrincipalSeriesQuotientParameter → ConstituentContainsPrincipalSubquotient → AutomorphicRepresentation.AllRec
 end AutomorphicRepComparison

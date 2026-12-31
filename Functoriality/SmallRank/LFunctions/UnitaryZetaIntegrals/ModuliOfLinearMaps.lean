@@ -341,10 +341,6 @@ theorem integral_skewCongruenceAction (c : LocalSiegelLevi n v) (F : Skew n (Sem
     ∫ b, F (skewCongruenceAction c b) ∂volU n v = (abA c ^ n)⁻¹ * ∫ b, F b ∂volU n v :=
   integral_of_map (skewCongruenceEquiv c).toHomeomorph (inv_pos.2 (pow_pos (absDet_pos₃ c) n)).le (skewVolume_map_skewCongruenceAction u hu c) F
 include hu in
-theorem lintegral_skewCongruenceAction (c : LocalSiegelLevi n v) (F : Skew n (SemilocalCompletion v) → ℝ≥0∞) :
-    ∫⁻ b, F (skewCongruenceAction c b) ∂volU n v = ENNReal.ofReal (abA c ^ n)⁻¹ * ∫⁻ b, F b ∂volU n v :=
-  lintegral_of_map (skewCongruenceEquiv c).toHomeomorph (skewVolume_map_skewCongruenceAction u hu c) F
-include hu in
 theorem integrable_skewCongruenceAction_iff (c : LocalSiegelLevi n v) {F : Skew n (SemilocalCompletion v) → ℂ} :
     Integrable (fun b => F (skewCongruenceAction c b)) (volU n v) ↔ Integrable F (volU n v) := by
   have e := (skewCongruenceEquiv c).toHomeomorph.measurableEmbedding.integrable_map_iff (g := F) (μ := volU n v)
@@ -352,44 +348,6 @@ theorem integrable_skewCongruenceAction_iff (c : LocalSiegelLevi n v) {F : Skew 
   rw [skewVolume_map_skewCongruenceAction u hu, integrable_smul_measure (ENNReal.ofReal_pos.2 (inv_pos.2 (pow_pos (absDet_pos₃ c) n))).ne'
     ENNReal.ofReal_ne_top] at e
   exact e.symm
-def vectorPlaceComponentsEquiv : (Fin n → SemilocalCompletion v) ≃ₜ+ ∀ w : Ov v, Fin n → Fv E w.1 where
-  toFun x w i := evO w (x i)
-  invFun Z i := mkA fun w => Z w i
-  left_inv x := rfl
-  right_inv Z := rfl
-  map_add' x y := by funext w i; simp
-  continuous_toFun := continuous_pi fun w => continuous_pi fun i => (continuous_semilocalEval w).comp (continuous_apply i)
-  continuous_invFun := continuous_pi fun i => continuous_semilocalCompletion_of_eval fun w => by
-    simp only [semilocalEval_mk]; exact (continuous_apply i).comp (continuous_apply w)
-omit hu in
-theorem vectorPlaceComponentsEquiv_apply (x : Fin n → SemilocalCompletion v) (w i) : vectorPlaceComponentsEquiv x w i = evO w (x i) := rfl
-omit hu in
-theorem vectorPlaceComponentsEquiv_symm_apply (Z : ∀ w : Ov v, Fin n → Fv E w.1) (i) : vectorPlaceComponentsEquiv.symm Z i = mkA fun w => Z w i := rfl
-omit hu in
-theorem haar_map_semilocal_vecMul (μ : Measure (Fin n → SemilocalCompletion v)) [μ.IsAddHaarMeasure] (a : LocalSiegelLevi n v) :
-    μ.map (· ᵥ* a.val) = ENNReal.ofReal (abA a)⁻¹ • μ := by
-  let ν : Measure (∀ w : Ov v, Fin n → Fv E w.1) := Measure.pi fun w => Measure.pi fun _ : Fin n => localFieldHaar w.1
-  have hS : Continuous (⇑(vectorPlaceComponentsEquiv (n := n) (v := v)).symm) := map_continuous _
-  have : (ν.map vectorPlaceComponentsEquiv.symm).IsAddHaarMeasure := vectorPlaceComponentsEquiv.symm.isAddHaarMeasure_map _
-  obtain ⟨κ, -, rfl⟩ := addHaar_eq_smul μ (ν.map vectorPlaceComponentsEquiv.symm)
-  have hL : Continuous (· ᵥ* a.val : (Fin n → SemilocalCompletion v) → _) := continuous_id.matrix_vecMul continuous_const
-  rw [Measure.map_smul _ hL.measurable.aemeasurable, smul_comm]
-  congr 1
-  let LZ : (∀ w : Ov v, Fin n → Fv E w.1) → _ := fun Z w => Z w ᵥ* (gw w a).val
-  have hLZ : Continuous LZ := continuous_pi fun w => (continuous_apply w).matrix_vecMul continuous_const
-  have e : (· ᵥ* a.val) ∘ vectorPlaceComponentsEquiv.symm = vectorPlaceComponentsEquiv.symm ∘ LZ := funext fun Z => by
-    apply vectorPlaceComponentsEquiv.injective; funext w i
-    simp [vectorPlaceComponentsEquiv_apply, vectorPlaceComponentsEquiv_symm_apply, LZ, vecMul, dotProduct, _root_.map_sum, map_mul, placeComponent_val_apply]
-  have hp := measure_pi_map_eq_prod_smul (fun w : Ov v => Measure.pi fun _ : Fin n => localFieldHaar w.1)
-    (fun w Z => Z ᵥ* (gw w a).val) (fun w => (continuous_id.matrix_vecMul continuous_const).measurable)
-    (fun w => (Real.toNNReal ‖(gw w a).val.det‖)⁻¹) fun w => by
-      rw [vec_map_vecMul, ENNReal.ofReal.eq_1, Real.toNNReal_inv]; rfl
-  rw [Measure.map_map hL.measurable hS.measurable, e, ← Measure.map_map hS.measurable hLZ.measurable]
-  change (ν.map LZ).map _ = _
-  rw [hp, Measure.map_smul _ hS.measurable.aemeasurable, ENNReal.ofReal.eq_1, Real.toNNReal_inv, Finset.prod_inv_distrib,
-    ← Real.toNNReal_prod_of_nonneg fun w _ => norm_nonneg _]
-  simp only [placeComponent_det, abA]
-  rw [ENNReal.smul_def]
 end UnitaryLift.Rat
 end
 end
@@ -493,8 +451,6 @@ def SemilocalPrincipalCongruence (ι : Type) [Fintype ι] [DecidableEq ι] (v : 
       rw [Matrix.sub_mul, Matrix.one_mul, Units.mul_inv]; abel
     rw [e]
     exact ((hg.2.mul (εm_nonneg m) zero_le_one (mem_KA'.1 (inv_mem hg.1)).1).mono (mul_one _).le).neg⟩
-theorem mem_semilocalPrincipalCongruence_iff {m : ℕ} {g : GL ι (SemilocalCompletion v)} : g ∈ SemilocalPrincipalCongruence ι v m ↔ g ∈ SemilocalIntegralGL ι v ∧ Bd (εm v m) (g.val - 1) := Iff.rfl
-theorem JG_le_KA (m : ℕ) : SemilocalPrincipalCongruence ι v m ≤ SemilocalIntegralGL ι v := fun _ h => h.1
 theorem JG_antitone {m m' : ℕ} (h : m ≤ m') : SemilocalPrincipalCongruence ι v m' ≤ SemilocalPrincipalCongruence ι v m := fun _ hg => ⟨hg.1, hg.2.mono (εm_anti h)⟩
 theorem conj_mem_JG_of_mem_KA {m : ℕ} {k g : GL ι (SemilocalCompletion v)} (hk : k ∈ SemilocalIntegralGL ι v) (hg : g ∈ SemilocalPrincipalCongruence ι v m) : k * g * k⁻¹ ∈ SemilocalPrincipalCongruence ι v m := by
   refine ⟨mul_mem (mul_mem hk hg.1) (inv_mem hk), ?_⟩

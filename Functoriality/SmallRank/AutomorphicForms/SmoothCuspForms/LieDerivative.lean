@@ -37,10 +37,6 @@ theorem hasDerivAt_lieDerivative (hs : Sm φ) (X : ArchimedeanMatrixAlgebra₂ K
   refine (d.comp_hasDerivAt t (hasDerivAt_exp_smul_const X t)).congr_of_eventuallyEq (.of_forall fun s => ?_)
   show φ (g * (eX X s, 1)) = lc φ g (exp (s • X))
   rw [← rI_eX_eq_exp_smul, localChart_matrixRealisation]
-theorem norm_dX_le {B : ℝ} (h : RightDerivativesBounded₂ 1 B φ) (X : ArchimedeanMatrixAlgebra₂ K n) (g : G K n) : ‖dX X φ g‖ ≤ B * ‖X‖ := by
-  refine (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
-  have := h 1 le_rfl g
-  rwa [norm_iteratedFDeriv_one] at this
 theorem lc_fix {U : Subgroup (GF K n)} (hf : Fix U φ) {u} (hu : u ∈ U) (g : G K n) : lc φ (g * (1, u)) = lc φ g := by
   funext M; simp only [lc]; rw [← hf u hu (g * (uI M, 1))]; congr 1; ext <;> simp [mul_assoc]
 theorem fix_dX {U : Subgroup (GF K n)} (hf : Fix U φ) (X : ArchimedeanMatrixAlgebra₂ K n) : Fix U (dX X φ) := fun u hu g => by

@@ -79,25 +79,6 @@ lemma artin {L : TotallyRealSubfield} {ρ : GG F →* WeilDeligneTheory.Mat n �
     rw [fam_even hρ]
     simpa [RealParameterOfMultiplicities] using this
 
-lemma tensor_dual_artinParameter {L : TotallyRealSubfield} {ρ : GG F →* WeilDeligneTheory.Mat n ℂ} (hρ : IsTrivialOnGaloisGroup ρ L.K) {σ : GG F →* WeilDeligneTheory.Mat (n * n) ℂ} (hσ : IsTrivialOnGaloisGroup σ L.K)
-    (e : ∀ g, (σ g).trace = (ρ g).trace * (ρ g⁻¹).trace) :
-    tensorFamily₂ (W := WeilDeligneTheory.world R) (artinLocalParameters F (ch ρ)) (dualFamily₂ (W := WeilDeligneTheory.world R) (artinLocalParameters F (ch ρ))) = artinLocalParameters F (ch σ) := by
-  have hW := weil
-  funext v
-  rcases v with v | v
-  · refine Z_inj hW (pt F v) (funext fun t => funext fun g => ?_)
-    by_cases hg : g ∈ (pt F v).W
-    · have m := ((hW.le _).2 hg).2
-      refine (z_tenP hW _ _ _ t g).trans ?_
-      rw [dualFamily₂, Z_dual hW, Z_fam L.fd hρ v t hg, Z_fam L.fd hρ v t (inv_mem hg), Z_fam L.fd hσ v t hg,
-        ch, ch, subgroupExtendByZero_of_mem₂ _ m, subgroupExtendByZero_of_mem₂ _ m, subgroupExtendByZero_of_mem₂ _ (inv_mem m), e]
-      rfl
-    · rw [Z_not _ _ _ hg, Z_not _ _ _ hg]
-  · rw [tensorFamily₂, dualFamily₂, fam_even hρ, fam_even hσ]
-    refine Eq.trans ?_ (tensor_replicate_parameter n n false false)
-    congr 1
-    simp [dualP, WeilDeligneTheory.world, WeilDeligneTheory.loc, locR, RI.dual]
-
 lemma tensor_character_artinParameter {L : TotallyRealSubfield} {M : Fld} (hM : FiniteDimensional ℚ M) {ρ : GG F →* WeilDeligneTheory.Mat n ℂ} (hρ : IsTrivialOnGaloisGroup ρ L.K)
     {η : GG F →* ℂˣ} (hη : ∀ g : GG F, g.1 ∈ CharactersWithLocalConditions.Gal M → η g = 1) :
     tensorFamily₂ (W := WeilDeligneTheory.world R) (artinLocalParameters F (ch ρ)) (artinLocalParameters F (characterExtendByZero₃ η)) = artinLocalParameters F (ch (twR ((Units.coeHom ℂ).comp η) ρ)) := by
@@ -190,87 +171,6 @@ theorem brauerG {L : TotallyRealSubfield} (hg : SymmetricPowerDeduction.Gal F L)
     · conv_lhs => rw [← γ.out_eq']
       rfl
 
-theorem artin_eq_one_iff (H : Hyp (WeilDeligneTheory.world R)) (A : ArtinMapCompatible R) (hc : Chebotarev) {L : TotallyRealSubfield} (hg : SymmetricPowerDeduction.Gal K L)
-    {χ : GG K →* ℂˣ} (h : TrivOn χ L) : R.art χ = R.one K ↔ χ = 1 := by
-  have hW := weil
-  have key : ∀ v t g, g ∈ (pt K v).W → Z (pt K v) (R.par (R.art χ) (.inl v)) t g = characterExtendByZero₃ χ g ∧
-      Z (pt K v) (R.par (R.one K) (.inl v)) t g = 1 := fun v t g hg => by
-    obtain ⟨ψ, -, p2, p3, -⟩ := exists_isSmoothCharacterBounded_restrict hW h v
-    constructor
-    · rw [(A χ L h).2, artinLocalParameters, invariant_parameterOfCharacter hW _ (p2 ▸ p3), restrictConjCharacter_of_mem hg, inv_one, one_mul, mul_one]
-    · rw [show R.par (R.one K) (.inl v) = _ from H.af.par_one K (.inl v)]
-      refine (congrFun (congrFun (Z_single _ _) t) g).trans ?_
-      show (trivialIrreducibleWeilCharacter _ _).1 g * nrm _ _ (0 : ℝ) g * sg 0 t = 1
-      simp [trivialIrreducibleWeilCharacter_apply hg]
-  refine ⟨fun e => MonoidHom.ext fun g => ?_, fun e => GlobalParameters₂.strong_multiplicity_one₃ H (.of_forall fun v => ?_)⟩
-  · obtain ⟨Q, q1, -, -, φ, q3, q4⟩ := hc K.K L.K L.fd hg g g.2 ∅ (by simp)
-    obtain ⟨w, u, hu, rfl⟩ := WeilDeligneTheory.exists_pt K q1
-    have m := (hW.conj (pt K w) u φ hu).1.1 (mem_weilGroup_of_isFrob q3)
-    have := key w 1 _ m
-    rw [e, this.2, chx_conj_eq χ hu, characterExtendByZero₃, subgroupExtendByZero_of_mem₂ _ q3.1] at this
-    have a := h ((⟨φ, q3.1⟩ : GG K)⁻¹ * g) q4
-    rw [map_mul, map_inv, inv_mul_eq_one] at a
-    exact a ▸ Units.ext this.1.symm
-  · refine Z_inj hW (pt K v) (funext fun t => funext fun g => ?_)
-    by_cases hg : g ∈ (pt K v).W
-    · refine (key v t g hg).1.trans (Eq.trans ?_ (key v t g hg).2.symm)
-      rw [e, characterExtendByZero₃, subgroupExtendByZero_of_mem₂ _ ((hW.le _).2 hg).2]; rfl
-    · rw [Z_not _ _ _ hg, Z_not _ _ _ hg]
-
-theorem even (H : Hyp (WeilDeligneTheory.world R)) (A : ArtinMapCompatible R) (hc : Chebotarev) {L : TotallyRealSubfield} (hg : SymmetricPowerDeduction.Gal F L)
-    {ρ : GG F →* WeilDeligneTheory.Mat n ℂ} (hρ : IsTrivialOnGaloisGroup ρ L.K) (hi : WeilDeligneTheory.Irred ρ) : ∃ π : R.Cusp F, R.par π = artinLocalParameters F (ch ρ) := by
-  have hO := ifOrd H
-  obtain ⟨σ, -, -, s1, s2⟩ := exists_fin (kron ρ (dualMatrixRep₅ ρ)) (m := n * n) (by simp)
-  have hσ : IsTrivialOnGaloisGroup σ L.K := fun g h => s1 g (by simp [kron, dualMatrixRep₅, hρ g h, hρ g⁻¹ (inv_mem h)])
-  replace s2 : ∀ g, (σ g).trace = (ρ g).trace * (ρ g⁻¹).trace := fun g => by
-    rw [s2]; simp [kron, dualMatrixRep₅, Matrix.trace_kronecker]
-  obtain ⟨I, _, m, E, h, χ, hE, hs, -⟩ := brauerG hg hρ
-  obtain ⟨J, _, m', E', h', χ', hE', hs', T, _, r, hr, cnt⟩ := brauerG hg hσ
-  have : ((GG L).subgroupOf (GG F)).Normal := ⟨fun n hn g => hg.2 g g.2 n hn⟩
-  have ir : IsIrreducibleCharacterWithCoeffsIn (LeftInvariantFunctions ℂ ((GG L).subgroupOf (GG F))) (trc ρ) := ⟨n, ρ, coef_leftInvariantFunctions_iff.2 fun u hu => hρ u hu, hi, rfl⟩
-  have o := orth hr ir ir
-  rw [if_pos rfl] at o
-  have : Nonempty T := ⟨(hr.ex 1 trivial).choose⟩
-  have hcnt : ∑ i, m' i * (if χ' i = 1 then 1 else 0) = 1 := by
-    apply Int.cast_injective (α := ℂ)
-    apply mul_right_cancel₀ (Nat.cast_ne_zero.2 (Fintype.card_ne_zero (α := T)))
-    rw [cnt, Int.cast_one, one_mul, ← o]
-    exact Finset.sum_congr rfl fun t _ => s2 _
-  choose B uB hB using fun i => main_C1 H (h i) (R.art (χ i))
-  let X : J → (WeilDeligneTheory.world R).Fam F := fun j => InduceFamily (h' j) (artinLocalParameters (E' j) (characterExtendByZero₃ (χ' j)))
-  have oX : ∀ j, Ord (X j) (if χ' j = 1 then 1 else 0) := fun j => by
-    have e := (A _ L (hE' j).2).2
-    refine hO.ind _ (e ▸ H.af.par_unr (R.art (χ' j))) ?_
-    have := hO.rs (K := E' j) (R.art (χ' j)) (R.one _)
-    convert this using 1
-    · funext v
-      rw [tensorFamily₂, dualFamily₂, show (WeilDeligneTheory.world R).par (R.one _) v = _ from H.af.par_one _ v]
-      have l := H.lf.laws (E' j) v
-      rw [show dualP {(((WeilDeligneTheory.world R).loc (E' j) v).one, (0 : ℝ))} = {(((WeilDeligneTheory.world R).loc (E' j) v).one, 0)} by
-        simp [dualP, l.dual_one], l.tensorParameter_one]
-      exact (congrFun e v).symm
-    · exact if_congr (artin_eq_one_iff H A hc (hE' j).1 (hE' j).2).symm rfl rfl
-  refine GlobalParameters₂.cancel (W := WeilDeligneTheory.world R) hO (artinLocalParameters F (ch ρ)) _ (∑ i, (m i).toNat • B i) (∑ i, (-m i).toNat • B i)
-    (GlobalParameters₂.unitary_sum _ _ _ uB) (GlobalParameters₂.unitary_sum _ _ _ uB) ?_ ?_ _
-    (GlobalParameters₂.ord_sum hO Finset.univ (fun i => (-m' i).toNat) _ _ oX) ?_
-  · have k : ∀ i, (WeilDeligneTheory.world R).par (R.art (χ i)) = artinLocalParameters (E i) (characterExtendByZero₃ (χ i)) := fun i => (A _ L (hE i).2).2
-    simp only [GlobalParameters₂.isobaricParameter_sum_nsmul, hB, k]
-    funext v
-    simpa [Finset.sum_apply] using (artin (R := R) hρ I m E h χ (fun i => (hE i).2) hs v).symm
-  · intro h0
-    obtain ⟨v⟩ : Nonempty (TotallyRealFieldInfinitePlace F) := inferInstance
-    have := congrArg Multiset.card ((fam_even hρ v).symm.trans (congrFun h0 (.inr v)))
-    exact hi.1.ne' (by simpa using this)
-  · have := GlobalParameters₂.ord_sum hO Finset.univ (fun i => (m' i).toNat) _ _ oX
-    rw [tensor_dual_artinParameter hρ hσ s2]
-    convert this using 1
-    · funext v
-      simpa [Finset.sum_apply, X] using artin (R := R) hσ J m' E' h' χ' (fun i => (hE' i).2) hs' v
-    apply Nat.cast_injective (R := ℤ)
-    push_cast
-    refine (congrArg _ hcnt.symm).trans (Finset.sum_add_distrib.symm.trans
-      (Finset.sum_congr rfl fun i _ => ?_))
-    split_ifs <;> omega
 end AutomorphicRepresentationsGL.ArtinLocalParameters₂
 end
 end

@@ -162,9 +162,6 @@ def GeometryUnitary : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMFiel
     Orb X.Pln (siegel E) ∧ Orb X.Lin (klingen E) ∧ Orb X.Flag (borelU E)
 def GeometryPGL : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (K : Subgroup (PGa E)),
   IsLevelPGL K → IsTorsionFreeLevel (rationalToAdelicPGL E) K → ∃ X : Geom (rationalToAdelicPGL E) K (3 * Fintype.card (AutomorphicRepresentationsGL.CP E)), IsEmpty X.Pln ∧ Orb X.Lin (borelP E)
-def DoubleCosetFiniteUnitary : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (K : Subgroup (UUa E)),
-  UnitaryLift.Unr E → IsLevelUnitary K → ∀ P ∈ ({⊤, siegel E, klingen E, borelU E} : Set (Subgroup (UUq E))),
-    Finite (DoubleCoset.Quotient (Set.range fun p : P => unitaryRationalToAdelic E p.1) (K : Set (UUa E)))
 def DoubleCosetFinitePGL : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (K : Subgroup (PGa E)),
   IsLevelPGL K → ∀ P ∈ ({⊤, borelP E} : Set (Subgroup (PGq E))),
     Finite (DoubleCoset.Quotient (Set.range fun p : P => rationalToAdelicPGL E p.1) (K : Set (PGa E)))
@@ -242,8 +239,6 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 theorem coE_star {E : Type} [Field E] [NumberField E] [IsCMField E] (w : AutomorphicRepresentationsGL.CP E) (x : E) :
     AutomorphicRepresentationsGL.coE w (star x) = star (AutomorphicRepresentationsGL.coE w x) :=
   IsCMField.complexEmbedding_complexConj E _ x
-theorem atC_val {E : Type} [Field E] [NumberField E] [IsCMField E] (w : AutomorphicRepresentationsGL.CP E) (g : GL ι E) :
-    (atC w g).val = g.val.map (AutomorphicRepresentationsGL.coE w) := rfl
 theorem atC_unitary {E : Type} [Field E] [NumberField E] [IsCMField E] (w : AutomorphicRepresentationsGL.CP E) (γ : UUq E) :
     (atC w γ.1).val * UnitaryLift.EvenFormMatrix 2 ℂ * (atC w γ.1).valᴴ = UnitaryLift.EvenFormMatrix 2 ℂ := by
   have h : UnitaryLift.mat γ * UnitaryLift.EvenFormMatrix 2 E * (UnitaryLift.mat γ)ᴴ = UnitaryLift.EvenFormMatrix 2 E := γ.2
@@ -293,8 +288,6 @@ end CMEmbeddingDeterminant
 open CMEmbeddingDeterminant
 def atCHom {E : Type} [Field E] [NumberField E] [IsCMField E] {ι : Type} [Fintype ι] [DecidableEq ι] (w : AutomorphicRepresentationsGL.CP E) :
     GL ι E →* GL ι ℂ := GeneralLinearGroup.map (AutomorphicRepresentationsGL.coE w)
-theorem atCHom_apply {E : Type} [Field E] [NumberField E] [IsCMField E] {ι : Type} [Fintype ι] [DecidableEq ι]
-    (w : AutomorphicRepresentationsGL.CP E) (g : GL ι E) : atCHom w g = atC w g := rfl
 theorem atC_one {E : Type} [Field E] [NumberField E] [IsCMField E] {ι : Type} [Fintype ι] [DecidableEq ι]
     (w : AutomorphicRepresentationsGL.CP E) : atC w (1 : GL ι E) = 1 := map_one (atCHom w)
 theorem atC_mul {E : Type} [Field E] [NumberField E] [IsCMField E] {ι : Type} [Fintype ι] [DecidableEq ι]

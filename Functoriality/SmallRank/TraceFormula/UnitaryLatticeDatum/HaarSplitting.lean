@@ -390,7 +390,6 @@ def subspacePullbackRep : Representation ℂ Hh N where
   toFun h := (M.π (bb h)).restrict fun y hy => hN.2.1 _ y hy
   map_one' := LinearMap.ext fun y => Subtype.ext (by simp)
   map_mul' a b := LinearMap.ext fun y => Subtype.ext (by simp)
-theorem subspacePullbackRep_val (h : Hh) (y : N) : (subspacePullbackRep bb hN h y).1 = M.π (bb h) y.1 := rfl
 include bs in
 theorem subspacePullbackRep_irreducible : Irred (subspacePullbackRep bb hN) := by
   have : Nontrivial N := Submodule.nontrivial_iff_ne_bot.2 hN.1

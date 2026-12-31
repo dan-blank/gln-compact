@@ -78,8 +78,6 @@ theorem lev_iff' (φ : Fa K n) : IsOpen ((stab φ : Subgroup (GF K n)) : Set (GF
 
 def pr (e : RamanujanSelberg.G K n ≃ₜ* GK K n) : Fa K n ≃ₗ[ℂ] AdelicFunction K n := LinearEquiv.funCongrLeft ℂ ℂ e.toMulEquiv.toEquiv
 
-theorem pullbackFunction_apply (e : RamanujanSelberg.G K n ≃ₜ* GK K n) (f : Fa K n) : pr e f = f ∘ e := rfl
-
 theorem fd_map (e : RamanujanSelberg.G K n ≃ₜ* GK K n) (S : Submodule ℂ (Fa K n)) :
     FiniteDimensional ℂ (S.map (pr e).toLinearMap) ↔ FiniteDimensional ℂ S :=
   ⟨fun h => ((pr e).submoduleMap S).symm.finiteDimensional, fun h => ((pr e).submoduleMap S).finiteDimensional⟩

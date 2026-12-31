@@ -472,9 +472,6 @@ theorem exp_n {i j : Fin n} (h : i ≠ j) (c : 𝕜) (t : ℝ) : (matrixExpGL (s
     rw [pow_add, sq, smul_single, single_mul_single_of_ne _ _ _ _ h.symm]; simp
 theorem HH_eq_hD_single (a : Fin n) : DiagonalMatrixUnit 𝕜 a = hD 𝕜 (Pi.single a 1) := by
   ext i j; simp only [DiagonalMatrixUnit, hD, single_apply, diagonal_apply, Pi.single_apply]; split_ifs <;> (try simp_all) <;> omega
-theorem hD_eq_sum_smul_HH (h : Fin n → ℝ) : hD 𝕜 h = ∑ a, h a • DiagonalMatrixUnit 𝕜 a := by
-  rw [show ∑ a, h a • DiagonalMatrixUnit 𝕜 a = prA (hD 𝕜 h) by simp [prA, hD]]
-  ext i j; rw [prA_apply]; simp [hD, diagonal_apply]
 end LocalHarmonicAnalysis.Lr.C
 end
 end
@@ -1305,9 +1302,6 @@ def AdjacentCharacterExchangeComplex : Prop := ∀ (n : ℕ) (M : Submodule ℂ 
     Maps (MonoidHom.id _) (PrincipalSeriesSubmodule₂ fun a => chC (k (Equiv.swap i j a)) (u (Equiv.swap i j a))) M
 def UnitaryPrincipalSeriesIrreducible : Prop := ∀ (n : ℕ) (χ : Fin n → ℂ → ℂ), (∀ a, IsQuasiCharacter₂ (χ a)) → (∀ a x, x ≠ 0 → ‖χ a x‖ = 1) →
   ∀ f₀ f : G ℂ n → ℂ, Continuous f₀ → Continuous f → Eqv χ f₀ → Eqv χ f → pr f₀ f = 0 → f₀ = 0 ∨ f = 0
-def TemperedParameterInjectiveComplex : Prop := ∀ (n : ℕ) (σ σ' : URep (G ℂ n)) (a : σ.E) (a' : σ'.E) (φ : Multiset (ℤ × ℂ)), a ≠ 0 → a' ≠ 0 →
-  (∀ x ∈ φ, x.2.re = 0) → HasComplexParameter (MonoidHom.id _) (MatrixCoefficientModule σ a) φ → HasComplexParameter (MonoidHom.id _) (MatrixCoefficientModule σ' a') φ →
-    Maps (MonoidHom.id _) (MatrixCoefficientModule σ a) (MatrixCoefficientModule σ' a')
 end LocalHarmonicAnalysis.Lr
 end
 end
@@ -1523,7 +1517,6 @@ theorem continuous_dI_apply (a : Fin n) : Continuous fun g : G 𝕜 n => dI g a 
   exact Complex.continuous_re.comp (continuous_of_smooth_on_generalLinear ((hE n).1 a))
 theorem continuous_ph_fun (ν) : Continuous (ph (𝕜 := 𝕜) (n := n) ν) :=
   continuous_finsetProd _ fun a _ => (continuous_dI_apply hE a).rpow_const fun g => .inl (iwasawaDiag_pos g a).ne'
-theorem continuous_rowExteriorNorm_fun (i) : Continuous (RowExteriorNorm (𝕜 := 𝕜) (n := n) i) := continuous_finsetProd _ fun a _ => continuous_dI_apply hE a
 theorem ph_mul_of_mem_maximalCompact (ν) (g : G 𝕜 n) {k} (hk : k ∈ MaximalCompactGL 𝕜 n) : ph ν (g * k) = ph ν g := by simp only [ph, dI_mul_of_mem_maximalCompact hE g hk]
 theorem ph_triangular_mul_eq (ν) {b : G 𝕜 n} (hb : b.val.BlockTriangular id) (g) :
     ph ν (b * g) = (∏ a, ‖b.val a a‖ ^ (dk 𝕜 * (ν a + (rhoB n a).re))) * ph ν g := by
@@ -1631,7 +1624,6 @@ def LieAlgebraActionOnModule : Mx 𝕜 n →ₗ[ℝ] PrincipalSubmoduleCarrier h
   toFun X := opM h.gk (.inr X)
   map_add' X Y := LinearMap.ext fun f => Subtype.ext ((lX (h.gk _ f.2).1).map_add X Y)
   map_smul' c X := LinearMap.ext fun f => Subtype.ext ((lX (h.gk _ f.2).1).map_smul c X)
-theorem DP_v (X f) : vl h (LieAlgebraActionOnModule h X f) = lD X (vl h f) := rfl
 variable {Y : Mx 𝕜 n} (hY : ∀ t, matrixExpGL Y t ∈ MaximalCompactGL 𝕜 n)
 theorem in_d (a b : PrincipalSubmoduleCarrier h) : HasDerivAt (fun t => ⟪a, rK h ⟨_, hY t⟩ b⟫_ℂ) ⟪a, LieAlgebraActionOnModule h Y b⟫_ℂ 0 := by
   have := hasDerivAt_pr_mul_expG (continuous_of_smooth_on_generalLinear (sm a)) (sm b) Y 1 0
@@ -1690,10 +1682,6 @@ def Cyc (𝕜 : Type) [RCLike 𝕜] : Prop := ∀ (n : ℕ) (χ : Fin n → 𝕜
   (∀ a x, x ≠ 0 → ‖χ a x‖ = ‖x‖ ^ (dk 𝕜 * ν a)) → StrictAnti ν → ∀ f₀ ∈ PrincipalSeriesSubmodule₂ χ, f₀ 1 ≠ 0 →
     ∃ f ∈ PrincipalSeriesSubmodule₂ χ, ∀ v, Continuous v → Eqv (fun a x => (χ a x)⁻¹) v →
       (∀ g, ∫ k : MaximalCompactGL 𝕜 n, f k * v (k * g) ∂hm _ = 0) → v = 0
-def RealInducedIrreducibleQuotient : Prop := ∀ (n : ℕ) (β : SymplecticTransfer.Blocks n) (a : Fin β.r → SymmetricPowerDeduction.RI × ℝ) (ε : Fin β.r → ℕ),
-  (∀ i, Fintype.card (β.B i) = (a i).1.dim) → ∃ M, IsIrreducibleAdmissibleLieKModule M ∧ Maps (MonoidHom.id _) (realStandardModule β a ε) M
-def ComplexPrincipalSeriesQuotient : Prop := ∀ (n : ℕ) (k : Fin n → ℤ) (u : Fin n → ℂ),
-  ∃ M, IsIrreducibleAdmissibleLieKModule M ∧ Maps (MonoidHom.id _) (PrincipalSeriesSubmodule₂ fun i => chC (k i) (u i)) M
 end LocalHarmonicAnalysis.Lr
 end
 end

@@ -287,12 +287,5 @@ theorem inf_ind (LG : GammaComparisonOverExtensions) (gl : Glob) (FE : RankinSel
       rw [conj_comp, ha]; nth_rewrite 1 [e']; exact ComplexEmbedding.involutive_conjugate k _
     · simp only [isobaricEmbeddingParam_conjugate, pPart_negWeight]
 end BaseChangeAndInduction.Ar
-namespace BaseChangeAndInduction
-open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphicTensorProduct Ar
-theorem infChar_eq_sum_of_isWeakInduction (LG : GammaComparisonOverExtensions) (gl : Glob) (FE : RankinSelbergTheory.GlobalFunctionalEquation₂) (G : RankinSelbergTheory.GodementJacquetGammaFactor) (MS : RankinSelbergTheory.ArchimedeanComponentProperty) : Cyc fun k k' _ _ _ _ _ _ C =>
-    IsCMField k → ∀ (A : Isob k) (A' : Isob k'), AutomorphicTensorProduct.Unit A → AutomorphicTensorProduct.Unit A' → IsWeakAutomorphicInduction C.le A' A → ∀ φ,
-      isobaricInfinitesimalCharacter A φ = ∑ φ' ∈ Finset.univ.filter (fun φ' : k' →+* ℂ => φ'.comp (incl C.le) = φ), isobaricInfinitesimalCharacter A' φ' :=
-  fun _ _ _ _ _ _ _ _ C _ _ _ _ uA uA' hW φ => inf_ind LG gl FE G MS C.le uA' uA hW φ
-end BaseChangeAndInduction
 end
 end

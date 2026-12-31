@@ -77,9 +77,6 @@ lemma psi_mem (hψ : ψ.comp d.alg = io c.E) (x : PolarisedDeformation.DiamondGr
 def integralGroupRingCharacter (hψ : ψ.comp d.alg = io c.E) : PolarisedDeformation.DiamondGroupRing c.E d.q d.N →+* Ol c.l :=
   ψ.codRestrict (Ol c.l) (d.psi_mem hψ)
 
-lemma integralGroupRingCharacter_val (hψ : ψ.comp d.alg = io c.E) (x : PolarisedDeformation.DiamondGroupRing c.E d.q d.N) :
-    ((d.integralGroupRingCharacter hψ x : Ol c.l) : Ql c.l) = ψ x := rfl
-
 lemma res_single (hψ : ψ.comp d.alg = io c.E) (δ : Fin d.q → ZMod (c.l ^ d.N)) :
     residue (Ol c.l) (d.integralGroupRingCharacter hψ (AddMonoidAlgebra.single δ 1)) = 1 := by
   have h1 : (residue (Ol c.l) (d.integralGroupRingCharacter hψ (AddMonoidAlgebra.single δ 1))) ^ (c.l ^ d.N) = 1 := by

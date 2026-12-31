@@ -10,9 +10,6 @@ def rp (ρ : G →* GL (Fin N) ℂ) : Representation ℂ G (Fin N → ℂ) where
   map_mul' x y := by
     rw [map_mul, Units.val_mul, Matrix.toLin'_mul]; rfl
 
-theorem matrixRepresentation_apply (ρ : G →* GL (Fin N) ℂ) (g : G) (v : Fin N → ℂ) :
-    rp ρ g v = Matrix.mulVec (ρ g).val v := rfl
-
 theorem character_matrixRepresentation (ρ : G →* GL (Fin N) ℂ) (g : G) : (rp ρ).character g = trc ρ g := by
   change LinearMap.trace ℂ _ (Matrix.toLin' (ρ g).val) = _
   rw [Matrix.trace_toLin'_eq]; rfl
@@ -24,21 +21,6 @@ theorem card_sum [Fintype G] {N' : ℕ} (ρ : G →* GL (Fin N) ℂ) (ρ' : G �
   have := card_inv_mul_sum_char_mul_char_eq_finrank (rp ρ) (rp ρ')
   simp only [character_matrixRepresentation] at this
   rw [← this, mul_inv_cancel_left₀ hc]
-
-theorem of_irr (ρ : G →* GL (Fin N) ℂ) (h : (rp ρ).IsIrreducible) :
-    (∀ W : Submodule ℂ (Fin N → ℂ), (∀ g, ∀ y ∈ W, Matrix.mulVec (ρ g).val y ∈ W) → W = ⊥ ∨ W = ⊤) ∧
-      0 < N := by
-  constructor
-  · intro W hW
-    let S : Subrepresentation (rp ρ) := ⟨W, fun g _ hv => hW g _ hv⟩
-    rcases h.eq_bot_or_eq_top S with e | e
-    · exact Or.inl (congrArg Subrepresentation.toSubmodule e)
-    · exact Or.inr (congrArg Subrepresentation.toSubmodule e)
-  · by_contra hN
-    obtain rfl : N = 0 := by omega
-    have : (⊥ : Subrepresentation (rp ρ)) = ⊤ :=
-      Subrepresentation.toSubmodule_injective (Subsingleton.elim _ _)
-    exact bot_ne_top this
 
 theorem irr_of (ρ : G →* GL (Fin N) ℂ)
     (h : ∀ W : Submodule ℂ (Fin N → ℂ), (∀ g, ∀ y ∈ W, Matrix.mulVec (ρ g).val y ∈ W) → W = ⊥ ∨ W = ⊤)

@@ -50,9 +50,6 @@ theorem filter_realPlace_comap_refl (v : RP k) : (Finset.univ.filter fun w : RP 
 theorem filtRC (v : RP k) : (Finset.univ.filter fun w : CP k => w.1.comap (incl (le_refl k)) = v.1) = ∅ :=
   Finset.filter_eq_empty_iff.2 fun w _ e =>
     InfinitePlace.not_isReal_iff_isComplex.2 w.2 ((comap_refl w.1).symm.trans e ▸ v.2)
-theorem filter_real_over_complex_eq_empty (v : CP k) : (Finset.univ.filter fun w : RP k => w.1.comap (incl (le_refl k)) = v.1) = ∅ :=
-  Finset.filter_eq_empty_iff.2 fun w _ e =>
-    InfinitePlace.not_isReal_iff_isComplex.2 v.2 ((comap_refl w.1).symm.trans e ▸ w.2)
 theorem filter_embedding_comp_refl (v : CP k) : (Finset.univ.filter fun t : k →+* ℂ => t.comp (incl (le_refl k)) = v.1.embedding) = {v.1.embedding} := by
   ext t; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]; rfl
 theorem weilInductionComplexReal_bind (B : Isob k') (f : CF k' → ComplexParameter₄) : weilInductionComplexReal (B.bind f) = (B.map fun a => weilInductionComplexReal (f a)).sum := by

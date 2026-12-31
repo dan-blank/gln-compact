@@ -1,8 +1,8 @@
-import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.Main
+import Functoriality.SmallRank.Adeles.UnitaryGroups.Main
+import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.BruhatDecomposition
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements
 import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Main
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.SeparationOfConstants
-import Functoriality.SmallRank.Adeles.UnitaryGroups.FundamentalDomain
 import Functoriality.SmallRank.AutomorphicForms.UnitaryWhittaker.SmoothVectors
 import Functoriality.SmallRank.AutomorphicForms.UnitaryWhittakerModels.ArchimedeanWhittakerComponent
 import Functoriality.SmallRank.AutomorphicForms.UnitaryWhittaker.DualWhittakerFunction

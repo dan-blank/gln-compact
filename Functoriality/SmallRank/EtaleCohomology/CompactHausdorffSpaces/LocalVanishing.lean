@@ -145,7 +145,6 @@ namespace UniformisedCohomology
 variable {T : Type} [TopologicalSpace T] {A : Type} [CommRing A] (α : A →+* C(T, ℂ))
 
 def evalComp₂ (t : T) : A →+* ℂ := (ContinuousMap.evalAlgHom ℂ ℂ t).toRingHom.comp α
-theorem evalComp_apply (t : T) (a : A) : evalComp₂ α t a = α a t := rfl
 instance ker_evalComp_isPrime (t : T) : (RingHom.ker (evalComp₂ α t)).IsPrime := RingHom.ker_isPrime _
 
 namespace ClosedLocusLocalVanishing
@@ -419,14 +418,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
-
-theorem acyc_abs {Λ : Type} [CommRing Λ] {T : Type} [TopologicalSpace T] [CHaus T] {A : Type} [CommRing A]
-    (α : A →+* C(T, ℂ)) (pr : ∀ P : PrimeSpectrum A, ∃ t, ∀ a ∈ P.asIdeal, α a t = 0)
-    (sur : ∀ t, Function.Surjective (evalComp₂ α t)) (sh : ∀ t, EtaleCohomologyTheory.SH (Localization.AtPrime (RingHom.ker (evalComp₂ α t))))
-    (cl : ∀ B : Set T, IsClosed B → Function.Surjective (algebraMap A (Localization (nzS α B))))
-    {n : ℤ} {K L : D Λ (Sp A)} (a : DerivedArrowOver (𝟙 _) n K L) (hK : Bdd K) (hL : Bdd L)
-    (hc : ∀ t, ((DerivedArrowOver.cartesianArrow (specMapOfRingHom₂ (evalComp₂ α t)) K).comp a (specMapOfRingHom₂ (evalComp₂ α t) ≫ 𝟙 _) n).IsCartesianOfDegree) : a.Acyc :=
-  acyc_of_pts (fun t => specMapOfRingHom₂ (evalComp₂ α t)) (fun C hC hz m => van_abs α pr sur sh cl C hC hz m) a hK hL hc
 
 theorem PointEvaluationEquality.evalPoint_eq {T : Type} [TopologicalSpace T] (t : T) : specMapOfRingHom₂ (evalComp₂ (RingHom.id C(T, ℂ)) t) = evalPoint t := rfl
 

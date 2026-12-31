@@ -142,7 +142,6 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {ι : Type} [Fintype
 section
 include u
 theorem ττ (i : ι) : u.τ (u.τ i) = i := u.inj (by rw [u.neg, u.neg, neg_neg])
-theorem τ_eq {i j : ι} : u.τ i = j ↔ i = u.τ j := ⟨fun h => by rw [← h, ττ], fun h => by rw [h, ττ]⟩
 theorem S_mul (M : Matrix ι ι (AdeleRingProduct E)) (a c) : (S * M) a c = M (u.τ a) c := by
   simp [mul_apply, u.hS]
 theorem mul_S (M : Matrix ι ι (AdeleRingProduct E)) (a c) : (M * S) a c = M a (u.τ c) := by

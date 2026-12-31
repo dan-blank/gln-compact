@@ -121,25 +121,6 @@ theorem memLp_two_of_continuous_of_bounded (m : GeneralLinearMeasureData F S0 ι
   have : IsFiniteMeasure (m.μ.restrict m.D) := ⟨by simpa using generalLinearFiniteVolume₂ F S0 ι m⟩
   MemLp.of_bound c.aestronglyMeasurable b.choose (.of_forall b.choose_spec)
 end
-theorem flathLocalFactorGL_finitePart (n : ℕ) : FlathLocalFactorGL F S0 n := fun β ρ v => by
-  classical
-  choose c hc using fun i => cuspFin_local_decomposition (ρ i) v
-  refine ⟨c, fun x hx => ?_⟩
-  obtain ⟨s, hx'⟩ := fin_span x
-  choose k ι q h1 h2 using fun i => hc i (s.image (· i))
-  have key : ∑ a : ∀ i, Fin (k i), PiTensorProduct.map (fun i => ι i (a i)) (PiTensorProduct.map (fun i => q i (a i)) x) = x := by
-    refine Submodule.span_induction ?_ (by simp) (fun a b _ _ p q => by simp only [map_add, Finset.sum_add_distrib, p, q])
-      (fun c a _ p => by simp only [map_smul, ← Finset.smul_sum, p]) hx'
-    rintro _ ⟨y, hy, rfl⟩
-    simp only [PiTensorProduct.map_tprod]
-    rw [← MultilinearMap.map_sum _ fun i a => ι i a (q i a (y i))]
-    congr 1; funext i; exact h2 i _ (Finset.mem_image_of_mem _ hy)
-  obtain ⟨a, ha⟩ : ∃ a : ∀ i, Fin (k i), PiTensorProduct.map (fun i => q i (a i)) x ≠ 0 := by
-    by_contra! z
-    exact hx (key.symm.trans (by simp [z]))
-  refine ⟨_, ha, fun g h x' e => ?_⟩
-  rw [← LinearMap.comp_apply, ← LinearMap.comp_apply, ← PiTensorProduct.map_comp, ← PiTensorProduct.map_comp]
-  congr 2; funext i; exact LinearMap.ext fun y => h1 i _ _ _ y (e i)
 theorem flathGL2_finitePart : MaassForm.FlathGL2 F S0 := fun ρ v => by
   obtain ⟨c, hc⟩ := cuspFin_local_decomposition ρ v
   refine ⟨c, fun x hx => ?_⟩
@@ -210,40 +191,6 @@ theorem central {H : Type} [Group H] [TopologicalSpace H] (B : URep H) (y) (hy :
   show (ur B).ρ y ((ur B).ρ g x) = (ur B).ρ g ((ur B).ρ y x)
   rw [← UnitaryContinuousRep.mul, ← UnitaryContinuousRep.mul, Subgroup.mem_center_iff.1 hy g]
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)}
-theorem exists_m1 (ι : Type) [Fintype ι] [DecidableEq ι] [LinearOrder ι] : ∃ m : GeneralLinearMeasureData F S0 ι, m.μ m.D = 1 ∧
-    MeasurableSet m.D ∧ ∀ ν, IsFundamentalDomain (ΓS F S0 ι) m.D ν := by
-  obtain ⟨E, h1, h⟩ := exists_fd (ΓS F S0 ι)
-  obtain ⟨⟨μ, hμ, -, -⟩⟩ := nonempty_LMeas F S0 ι
-  have e0 : μ E ≠ 0 := (h _).measure_ne_zero (NeZero.ne _)
-  have e1 : μ E ≠ ⊤ := (generalLinearFiniteVolume₂ F S0 ι ⟨μ, hμ, E, h _⟩).ne
-  exact ⟨⟨(μ E)⁻¹ • μ, Measure.IsHaarMeasure.smul μ (ENNReal.inv_ne_zero.2 e1) (ENNReal.inv_ne_top.2 e0), E, h _⟩,
-    by simp [ENNReal.inv_mul_cancel e0 e1], h1, h⟩
-theorem exists_smoothTensorDecomposition_cuspFin {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] (ρ : CuspFin F S0 ι) :
-    ∃ E ip, FlathSmoothTensorDecomposition flR.toGen2 (ur (piL ρ.cusp)) E ip ∧ AreIsomorphicRepresentations ρ.π (UnitaryMultiplicityRepresentation flR.toGen2 E (ur (piL ρ.cusp))) :=
-  (exists_smoothTensorDecomposition_cuspRep ρ.cusp).imp fun E h => h.imp fun ip P => ⟨P, cuspFin_iso_multiplicityRep ρ P⟩
-theorem mk_real {n : ℕ} {β : Blocks n} (ρ : ∀ i, CuspFin F S0 (β.B i)) {B : UnitaryContinuousRep (L1 F S0 β)} {M}
-    (T : IsHilbertTensorProduct (fun i => piL (ρ i).cusp) B M) (x : B.E) (hx : x ≠ 0) (s : LSm (B.toURep T.nontriv T.irr) x) :
-    ∃ q : B.E →ₗ[ℂ] ⨂[ℂ] i, (ρ i).Y, q x ≠ 0 ∧ ∀ x' (l : ∀ i, GL (β.B i) (Af F S0)) (y : L1 F S0 β),
-      LSm (B.toURep T.nontriv T.irr) x' → (∀ i, IsNormOneLift (l i) (y i)) →
-      q (B.ρ y x') = PiTensorProduct.map (fun i => (ρ i).π (l i)) (q x') := by
-  have lf : ∀ {l} {y : L1 F S0 β}, (∀ i, IsNormOneLift (l i) (y i)) ↔ y = piJ (fun i => finiteAdelicLiftGL) l :=
-    ⟨fun h => funext fun i => lift_iff.1 (h i), fun h i => lift_iff.2 (congrFun h i)⟩
-  have sm : ∀ x, LSm (B.toURep T.nontriv T.irr) x → x ∈ OpenFixedVectors B (piJ fun i => finiteAdelicLiftGL) := fun x hx =>
-    mem_of_superset (hx.mem_nhds fun y hy => by rw [lf.1 hy, map_one]; exact B.one x) fun l hl => hl _ (lf.2 rfl)
-  obtain ⟨q, q1, q2⟩ := T.fin2 (fun i => flR.lg) (fun i => (ρ i).π) (fun i => exists_smoothTensorDecomposition_cuspFin (ρ i)) hx (sm x s)
-  exact ⟨q, q1, fun x' l y s' hl => lf.1 hl ▸ q2 x' (sm x' s') l⟩
-theorem e4Spec (n : ℕ) : E4Spec F S0 n := fun β f hf h0 => by
-  choose m m1 m2 m3 using fun i => exists_m1 (F := F) (S0 := S0) (β.B i)
-  obtain ⟨φ, p1, p2⟩ := find (Γ := fun i => ΓS F S0 (β.B i)) (𝒩 := fun i => 𝒩L F S0 (β.B i)) m1
-    (fun i => specL (m i)) hf h0
-  choose σ s1 s2 using p1
-  choose ρ r1 r2 using fun i => exists_cuspFin_of_cuspRep (s1 i)
-  obtain rfl : m = fun i => (ρ i).m := (funext r1).symm
-  obtain rfl : σ = fun i => (ρ i).ρ := (funext r2).symm
-  obtain ⟨B, M, pr, T, a1, a2, a3⟩ := realise m1 (fun i => (ρ i).m.fd) (fd_pi m2 m3 _) (fun i => Γ_fin)
-    fun i => (ρ i).cusp
-  exact ⟨ρ, ⟨B.toURep T.nontriv T.irr, pr, a1, a2, central _, mk_real ρ T⟩,
-    fun z => p2 (a3 f (fun i => ⟨φ i, s2 i⟩) hf z)⟩
 end LocalHarmonicAnalysis.RestrictedProductFlath
 end
 end

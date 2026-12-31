@@ -34,10 +34,6 @@ theorem c_mk {Z : Type} [TopologicalSpace Z] {g : Z → Matrix (Fin n) (Fin n) (
   · exact (continuous_apply_apply a b).comp hg
   · exact (continuous_apply a).comp hx
   · exact (continuous_apply a).comp hy
-theorem c_act : Continuous fun z : GLv (Fin n) v × X (Fv K v) n => act z.1 z.2 :=
-  c_mk (((continuous_inv_val.comp continuous_fst).matrix_mul (continuous_matrixPart.comp continuous_snd)).matrix_mul (cval.comp continuous_fst))
-    ((c_rw.comp continuous_snd).matrix_vecMul (cval.comp continuous_fst))
-    ((continuous_inv_val.comp continuous_fst).matrix_mulVec (c_cl.comp continuous_snd))
 theorem c_act' {Z : Type} [TopologicalSpace Z] {f : Z → GLv (Fin n) v} {p : Z → X (Fv K v) n} (hf : Continuous f)
     (hp : Continuous p) : Continuous fun z => act (f z) (p z) :=
   c_mk (((continuous_inv_val.comp hf).matrix_mul (continuous_matrixPart.comp hp)).matrix_mul (cval.comp hf))
@@ -492,8 +488,6 @@ def eT (hs : IsSplittingAt s) (hz : ∀ x, x ∈ AdelicCentraliser γ ↔ Commut
   map_mul' a b := Subtype.ext <| by
     show s.p (F.τ (a.1 * b.1)).1 = s.p (F.τ a.1).1 * s.p (F.τ b.1).1
     rw [map_mul, Subgroup.coe_mul, map_mul]
-theorem eT_val (hs : IsSplittingAt s) (hz : ∀ x, x ∈ AdelicCentraliser γ ↔ Commute x (γG γ hγ)) (t : IdelesSupportedAt (ovS h S)) :
-    ((eT F hs hz t).1 : G1 n S) = s.p (F.τ t.1).1 := rfl
 theorem j_eT (hs : IsSplittingAt s) (hz : ∀ x, x ∈ AdelicCentraliser γ ↔ Commute x (γG γ hγ)) (t : IdelesSupportedAt (ovS h S)) :
     s.j (eT F hs hz t).1 = (F.τ t.1).1 := j_eq hs (tau_inf F t) fun v hv => tau_fin F t hv
 theorem eT_cont (hs : IsSplittingAt s) (hz : ∀ x, x ∈ AdelicCentraliser γ ↔ Commute x (γG γ hγ)) : Continuous (eT F hs hz) :=

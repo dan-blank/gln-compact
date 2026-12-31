@@ -276,12 +276,10 @@ def ce : ArchimedeanRowVector K (MatrixRowColumnIndex k) →L[ℝ] ArchimedeanEn
   { toFun := fun a => (fun w i j => (a (.inl (i, j))).1 w, fun w i j => (a (.inl (i, j))).2 w)
     map_add' := fun X Y => by ext <;> simp
     map_smul' := fun c X => by ext <;> simp }
-theorem ce_eq_components (a : ArchimedeanRowVector K (MatrixRowColumnIndex k)) : ce a = (fun w i j => (a (.inl (i, j))).1 w, fun w i j => (a (.inl (i, j))).2 w) := rfl
 def pr (f : Fin k → MatrixRowColumnIndex k) : ArchimedeanRowVector K (MatrixRowColumnIndex k) →L[ℝ] ArchimedeanRowVector K (Fin k) := LinearMap.toContinuousLinearMap
   { toFun := fun a i => a (f i)
     map_add' := fun X Y => by ext <;> simp
     map_smul' := fun c X => by ext <;> simp }
-theorem coordinateProjection_apply (f : Fin k → MatrixRowColumnIndex k) (a : ArchimedeanRowVector K (MatrixRowColumnIndex k)) (i) : pr f a i = a (f i) := rfl
 abbrev p2 : ArchimedeanRowVector K (MatrixRowColumnIndex k) →L[ℝ] ArchimedeanRowVector K (Fin k) := pr fun i => .inr (.inl i)
 abbrev p3 : ArchimedeanRowVector K (MatrixRowColumnIndex k) →L[ℝ] ArchimedeanRowVector K (Fin k) := pr fun i => .inr (.inr i)
 theorem norm_entry_le_norm_matrixEntries (a : ArchimedeanRowVector K (MatrixRowColumnIndex k)) (i j) : ‖a (.inl (i, j))‖ ≤ ‖ce a‖ := by

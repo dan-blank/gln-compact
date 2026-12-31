@@ -44,32 +44,6 @@ theorem lePt (h : k ≤ k') (P hP) : (ptk k P hP).IsLocalExtension (ptk k' P hP)
 theorem heckeCharCompNorm_loc (h : k ≤ k') (χ : Hecke k) (P hP) : (heckeCharCompNorm h χ).loc (ptk k' P hP).v =
     (χ.loc (ptk k P hP).v).comp (nmP (ptk k P hP) (ptk k' P hP) h) :=
   letI := (incl h).toAlgebra; MonoidHom.ext fun b => χ.hecke_norm_local (L := k') (ovP (lePt h P hP)) b
-theorem eq_heckeCharCompNorm_of_weak_lift (h : k ≤ k') {χ : Hecke k} {χ' : Hecke k'} {B} (H : ∀ P hP, Off B P → ∃ (t t' : Fin 1 → ℂ) (ρ' : _),
-    One ρ' (χ'.loc (ptk k' P hP).v) ∧ HeckeM (χ.cusp.loc (ptk k P hP).v) t ∧ HeckeM ρ' t' ∧
-      (ms t).map (· ^ relativeResidueDegree₂ k k' P) = ms t') : χ' = heckeCharCompNorm h χ := by
-  refine strong_multiplicity_one_heckeChar ((LB.PrimesOverFinset₂ k' B).eventually_cofinite_notMem.mono fun w hw => ?_)
-  obtain ⟨t, t', ρ', o, a, b, e⟩ := H _ (ptV k' w).max (LB.not_mem_badPlaces_iff.1 hw)
-  rw [← show (ptk k' _ (ptV k' w).max).v = w from IsDedekindDomain.HeightOneSpectrum.ext (ptV k' w).ov, heckeCharCompNorm_loc]
-  obtain ⟨a1, a2⟩ := ((one_loc χ _).hecke (χ.loc_cont _) t).1 a
-  obtain ⟨b1, b2⟩ := (o.hecke (χ'.loc_cont _) t').1 b
-  have n := ur_norm_of_ur (lePt h _ (ptV k' w).max) a1
-  refine b1.ext n.1 (Eq.trans (Units.ext ?_) n.2.symm)
-  have e' : t' 0 = t 0 ^ relativeResidueDegree₂ k k' (ptV k' w).P := by simpa [ms] using e.symm
-  exact b2.symm.trans (e'.trans ((congrArg (· ^ _) a2).trans (Units.val_pow_eq_pow_val _ _).symm))
-theorem weakLift_iff_eq_heckeCharCompNorm (h : k ≤ k') {χ : Hecke k} {χ' : Hecke k'} : WLiftH χ.cusp ![χ'.cusp] ↔ χ' = heckeCharCompNorm h χ := by
-  refine ⟨fun ⟨B, H⟩ => eq_heckeCharCompNorm_of_weak_lift h (B := B) fun P hP o => ?_, ?_⟩
-  · obtain ⟨t, t', a, b, e⟩ := H P hP o
-    exact ⟨t, t' 0, _, one_loc χ' _, a, b 0, e.trans (Fin.sum_univ_one _)⟩
-  · rintro rfl
-    obtain ⟨B, H⟩ := GaloisRepresentationBasics.cof_ae (k := k) inferInstance (unr_ae χ)
-    refine ⟨B, fun P hP o => ?_⟩
-    have u := H P hP o hP
-    have n := ur_norm_of_ur (lePt h P hP) u
-    refine ⟨fun _ => _, fun _ _ => (heckeCharCompNorm h χ).loc _ (SymplecticTransfer.unif (ptk k' P hP).v), ((one_loc χ _).hecke (χ.loc_cont _) _).2 ⟨u, rfl⟩, fun j => ?_, ?_⟩
-    · rw [Subsingleton.elim j 0]
-      exact ((one_loc (heckeCharCompNorm h χ) _).hecke (Hecke.loc_cont _ _) _).2 ⟨by rw [heckeCharCompNorm_loc]; exact n.1, rfl⟩
-    · rw [heckeCharCompNorm_loc, Fin.sum_univ_one]
-      exact Multiset.singleton_inj.2 ((congrArg Units.val n.2).trans (Units.val_pow_eq_pow_val _ _)).symm
 section cj
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
 def cjH (σ : K ≃+* K) (χ : Hecke K) : Hecke K :=
@@ -108,8 +82,6 @@ end cj
 variable {d : ℕ} {σ : k' ≃+* k'} {η : Hecke k}
 def aut (C : CyclicExtensionNormCharacter k k' d σ η) : letI := (incl C.le).toAlgebra; k' ≃ₐ[k] k' :=
   letI := (incl C.le).toAlgebra; AlgEquiv.ofRingEquiv (f := σ) fun a => (C.fix _).2 a.2
-theorem cjH_heckeCharCompNorm (C : CyclicExtensionNormCharacter k k' d σ η) (χ : Hecke k) : cjH σ (heckeCharCompNorm C.le χ) = heckeCharCompNorm C.le χ :=
-  letI := (incl C.le).toAlgebra; Hecke.ext' fun x => congrArg (fun z => (χ.χ z : ℂ)) (ideleNorm_conj (aut C) x)
 theorem unitary_heckeCharCompNorm (h : k ≤ k') {χ : Hecke k} (u : χ.cusp.Unitary) : (heckeCharCompNorm h χ).cusp.Unitary :=
   (Hecke.unitary_iff _).2 fun _ => χ.unitary_iff.1 u _
 theorem cyc_gal (C : CyclicExtensionNormCharacter k k' d σ η) : letI := (incl C.le).toAlgebra
@@ -146,9 +118,6 @@ theorem ker_eq (C : CyclicExtensionNormCharacter k k' d σ η) : η.χ.ker = Cla
 end LocalCoefficients.BaseChangeRankOne
 namespace LocalCoefficients
 open AutomorphicRepresentationsGL BaseChangeRankOne
-theorem cuspidal_baseChange_rank_one : CuspidalBaseChangeRank 1 := fun k k' _ _ d σ η C _ π _ u _ => by
-  obtain ⟨χ, rfl⟩ := exists_hecke π
-  exact ⟨_, unitary_heckeCharCompNorm C.le u, (weakLift_iff_eq_heckeCharCompNorm C.le).2 rfl, unitaryIso_iff_eq_rankOne.2 (by rw [cusp_conj_eq_cjH_cusp, cjH_heckeCharCompNorm C])⟩
 theorem BaseChangeRankOne.not_fix {k k' : CharactersWithLocalConditions.Fld} [NumberField k] [NumberField k'] {d σ η} (C : CyclicExtensionNormCharacter k k' d σ η) (p : d.Prime)
     (π : Cusp k (Fin 1)) : ¬ LocalHarmonicAnalysis.CuspIsometricEquivalent π (π.tw η) := fun h => by
   obtain ⟨χ, rfl⟩ := exists_hecke π
@@ -158,7 +127,6 @@ theorem BaseChangeRankOne.not_fix {k k' : CharactersWithLocalConditions.Fld} [Nu
   rw [i, ← (ker_eq C).1, show η.χ.ker = ⊤ from eq_top_iff.2 fun a _ =>
     left_eq_mul.1 (congrArg (fun z : Hecke k => z.χ a) e), Subgroup.index_top] at this
   exact p.one_lt.not_ge this
-theorem selfTwist_baseChange_rank_one : SelfTwistBaseChangeRank 1 := fun _ _ _ _ _ _ _ C p π _ _ h => (not_fix C p π h).elim
 end LocalCoefficients
 end
 end
@@ -189,25 +157,8 @@ theorem algebraNorm_invariant_and_eq_prod_pow {A B : Type} [Field A] [Field B] [
   · exact Finset.prod_congr rfl fun i _ =>
       RingEquiv.congr_fun (map_pow (MulSemiringAction.toRingAut (B ≃ₐ[A] B) B) g i) x
   · rw [Finset.coe_range]; exact pow_injOn_Iio_orderOf
-theorem trF_iff_of_eq_smul {Y : Type} [AddCommGroup Y] [Module ℂ Y] (h : Module.finrank ℂ Y = 1) {A : Y →ₗ[ℂ] Y} {a : ℂˣ}
-    (e : ∀ y, A y = (a : ℂ) • y) (b) : HasFiniteRankTrace A b ↔ (a : ℂ) = b := by
-  have := Module.finite_of_finrank_eq_succ h
-  have r : A.range = ⊤ := eq_top_iff.2 fun y _ => ⟨(a⁻¹ : ℂˣ).val • y, by rw [e, smul_smul]; simp⟩
-  have : A.rangeRestrict ∘ₗ A.range.subtype = (a : ℂ) • LinearMap.id := LinearMap.ext fun y => Subtype.ext (e _)
-  rw [HasFiniteRankTrace, this, map_smul, LinearMap.trace_id, r, finrank_top, h]
-  simp only [Nat.cast_one, smul_eq_mul, mul_one, and_iff_right_iff_imp]
-  exact fun _ => inferInstance
 section
 variable {K : Type} [Field K] [NumberField K] {v : AdelicSymplecticBasics.Pl K} {ρ : Rp (GLv (Fin 1) v)} {c : (Fv K v)ˣ →* ℂˣ}
-theorem One.chV (h : One ρ c) (hc : Continuous c) (g b) : ChV ρ LinearMap.id g b ↔ (c g.det : ℂ) = b := by
-  have o := (ker_open (ι := Fin 1) hc).mem_nhds (one_mem _)
-  have fx : ∀ k ∈ (c.comp GeneralLinearGroup.det).ker, ∀ y, ρ.π k y = y := fun k hk y => by
-    rw [h.act, show c k.det = 1 from hk, Units.val_one, one_smul]
-  refine ⟨fun ⟨U, u, H⟩ => ?_, fun e => ⟨_, o, fun J _ _ s E hE => ?_⟩⟩
-  · obtain ⟨m, hm⟩ := SymplecticTransfer.exists_principalCongruenceSubgroupGL (inter_mem u o)
-    exact (trF_iff_of_eq_smul h.2 (h.act g) b).1 (H _ (SymplecticTransfer.principalCongruenceSubgroupGL_compact m) (SymplecticTransfer.principalCongruenceSubgroupGL_open m) (fun k hk => (hm k hk).1) LinearMap.id
-      ⟨fun k hk y => ⟨fx k (hm k hk).2 y, fx k (hm k hk).2 y⟩, fun _ _ => rfl⟩)
-  · exact (trF_iff_of_eq_smul h.2 (fun y => (congrArg (ρ.π g) (hE.2 y fun k hk => fx k (s hk) y)).trans (h.act g y)) b).2 e
 theorem One.exists_bijective_linear_functional (h : One ρ c) : ∃ Λ : ρ.Y →ₗ[ℂ] ℂ, Function.Bijective Λ := by
   have := h.fd
   let e := LinearEquiv.ofFinrankEq ρ.Y ℂ (h.2.trans (Module.finrank_self ℂ).symm)
@@ -248,70 +199,8 @@ theorem nmP_invariant_and_eq_prod_of_cyclic (C : Cyc x y f τ) (b : y.Kˣ) : nmP
   have := fin_ext C.1.1 C.2.1
   have e := fun b => (nmP_coe_eq_norm C.1 b).trans (localNorm_eq₂ C.1.1 ((isExt_iff C.1.1).1 C.2.1) b)
   exact ⟨Units.ext ((e _).trans ((algebraNorm_invariant_and_eq_prod_pow τ C.2.2 b).1.trans (e b).symm)), (congrArg f (e b)).trans (algebraNorm_invariant_and_eq_prod_pow τ C.2.2 b).2⟩
-theorem det_Nm_eq_map_nmP_det (C : Cyc x y f τ) (g : GLv (Fin 1) y.v) :
-    (ShintaniLocalBaseChange.BaseChangeNorm τ g).det = Units.map f.toMonoidHom (nmP x y C.1.1 g.det) := Units.ext (by
-  refine Eq.trans ?_ (nmP_invariant_and_eq_prod_of_cyclic C _).2.symm
-  rw [ShintaniLocalBaseChange.BaseChangeNorm, map_list_prod, List.map_map, ← Units.coeHom_apply, map_list_prod, List.map_map]
-  refine Eq.trans (congrArg List.prod (List.map_congr_left fun i _ => ?_)) (Multiset.prod_coe _).symm
-  exact congrArg Units.val (AutomorphicRepresentationsGL.det_map' (τ ^ i).toRingHom g))
-theorem conj_iff (C : Cyc x y f τ) (g : GLv (Fin 1) y.v) (γ : GLv (Fin 1) x.v) :
-    _root_.IsConj (GeneralLinearGroup.map f γ) (ShintaniLocalBaseChange.BaseChangeNorm τ g) ↔ γ.det = nmP x y C.1.1 g.det := by
-  refine ⟨fun h => ?_, fun h => ?_⟩
-  · obtain ⟨a, ha⟩ := isConj_iff.1 h
-    rw [comm1 a, mul_inv_cancel_right] at ha
-    have := (AutomorphicRepresentationsGL.det_map' f γ).symm.trans ((congrArg _ ha).trans (det_Nm_eq_map_nmP_det C g))
-    exact Units.map_injective f.injective this
-  · rw [← scalar_det (ShintaniLocalBaseChange.BaseChangeNorm τ g), det_Nm_eq_map_nmP_det C, ← h, ← AutomorphicRepresentationsGL.det_map', scalar_det]
 variable {ρ : Rp (GLv (Fin 1) x.v)} {R : Rp (GLv (Fin 1) y.v)} {c : x.Kˣ →* ℂˣ} {c' : y.Kˣ →* ℂˣ}
-theorem lift_iff (C : Cyc x y f τ) (h : One ρ c) (hc : Continuous c) (h' : One R c') (hc' : Continuous c') :
-    Lift x f τ ρ R ↔ c' = c.comp (nmP x y C.1.1) := by
-  obtain ⟨Λ, b⟩ := h'.exists_bijective_linear_functional
-  refine ⟨fun ⟨⟨I, hI⟩, H⟩ => MonoidHom.ext fun z => Units.ext ?_, fun e => ?_⟩
-  · have it : IsGaloisIntertwiner τ R LinearMap.id := fun g w => by
-      obtain ⟨w, rfl⟩ := I.surjective w
-      refine Eq.trans ?_ (hI g w)
-      exact (h'.act g _).trans ((map_smul I _ _).symm.trans (congrArg I (h'.act g w).symm))
-    obtain ⟨θ, -, hθ⟩ := WeilDeligneTheory.trGood x y C.1 _ (wlf.psi.std x).2
-    obtain ⟨a, p, q⟩ := H LinearMap.id ⟨it, _, θ, (wlf.psi.std x).2, hθ, Λ, h'.ne b, isWhittakerFunctional_rank_one _ _, rfl⟩
-      (GeneralLinearGroup.scalar _ z) (GeneralLinearGroup.scalar _ (nmP x y C.1.1 z))
-      (have : CharZero x.K := algebraRat.charZero _;
-        (Polynomial.irreducible_of_degree_eq_one (by simp)).separable) ((conj_iff C _ _).2 (by simp [det_scalar']))
-    have := ((h'.chV hc' _ _).1 p).trans ((h.chV hc _ _).1 q).symm
-    simpa only [det_scalar', Fintype.card_fin, pow_one, MonoidHom.comp_apply] using this
-  · subst e
-    refine ⟨⟨LinearEquiv.refl _ _, fun g w => ?_⟩, fun I ⟨_, _, _, _, _, L, L0, _, LI⟩ g γ _ q => ?_⟩
-    · rw [h'.act, h'.act, ShintaniLocalBaseChange.act, AutomorphicRepresentationsGL.det_map']
-      exact congrArg (fun z => (c z : ℂ) • w) (nmP_invariant_and_eq_prod_of_cyclic C _).1.symm
-    · have := h'.fd
-      have inj : Function.Injective L := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-        (h'.2.trans (Module.finrank_self ℂ).symm)).2 (LinearMap.surjective L0)
-      obtain rfl : I = LinearMap.id := LinearMap.ext fun w => inj (LinearMap.congr_fun LI w)
-      exact ⟨_, (h'.chV hc' _ _).2 rfl, (h.chV hc _ _).2 (by rw [(conj_iff C _ _).1 q]; rfl)⟩
-theorem parQ_comp_nmP_eq_resP (h : x.IsLocalExtension y) (hc : Continuous c) : parameterOfQuasicharacter y (c.comp (nmP x y h.1)) = resP x y 1 (parameterOfQuasicharacter x c) := by
-  have o : WeilDeligneTheory.Ov x y 1 := ⟨h.1, one_mem _, by rw [one_smul, h.2]⟩
-  rw [parameterOfQuasicharacter, parameterOfQuasicharacter, restrictParam_characterParam wlf.weil o ((wlf.rc.ch1 x _).2 ⟨_, hc, rfl⟩)]
-  congr 1; funext g
-  by_cases hg : g ∈ y.W
-  · have h1 : g ∈ x.W := ((wlf.weil.sub x y h).1.le hg).1
-    rw [restrictConjCharacter_of_mem hg, inv_one, one_mul, mul_one, chQ, chQ, subgroupExtendByZero_of_mem₂ _ hg, subgroupExtendByZero_of_mem₂ _ h1]
-    exact congrArg (fun z => (c z : ℂ)) (Units.ext ((nmP_coe_eq_norm h _).trans (wlf.rc.norm x y h ⟨g, h1⟩ ⟨g, hg⟩ rfl).symm))
-  · rw [restrictConjCharacter_of_not_mem hg, chQ, subgroupExtendByZero_of_not_mem _ hg]
-theorem rec_one (S : SupercuspidalCorrespondenceExists) (h : One ρ c) (hc : Continuous c) : rec' x _ ρ = parameterOfQuasicharacter x c := by
-  have R := (recs S).1 x
-  rw [← R.gl1 _ hc]
-  exact (R.iso _ _ (Equiv.refl _) _ _ ((one_chr c).good hc) ((one_chr c).iso h)).symm
 end LocalCoefficients.BaseChangeRankOne
-namespace LocalCoefficients
-open AutomorphicRepresentationsGL BaseChangeRankOne
-theorem henniart_local_cyclic_lift_rank_one (S : SupercuspidalCorrespondenceExists) : HenniartLocalCyclicLiftRank 1 := fun x y f τ C ρ _ u => by
-  obtain ⟨c, hc, h⟩ := ex_one u.1
-  have hc' : Continuous (c.comp (nmP x y C.1.1)) := hc.comp (continuous_nmP C.1)
-  have h' := one_chr (ι := Fin 1) (v := y.v) (c.comp (nmP x y C.1.1))
-  refine ⟨_, ⟨h'.good hc', h'.un.2 fun _ => h.un.1 u.2.1 _, _, (wlf.psi.std y).2, h'.gen _⟩,
-    (lift_iff C h hc h' hc').2 rfl, fun R' u' l => ?_, by rw [rec_one S h' hc', rec_one S h hc, parQ_comp_nmP_eq_resP C.1 hc]⟩
-  obtain ⟨c', a, b⟩ := ex_one u'.1
-  exact ((lift_iff C h hc b a).1 l ▸ b).iso h'
-end LocalCoefficients
 end
 end
 section
@@ -461,88 +350,7 @@ noncomputable section
 namespace LocalCoefficients.BaseChangeRankOne
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.ShintaniLocalBaseChange
 open SymplecticTransfer (rt)
-section arch
-variable {𝕜 : Type} [RCLike 𝕜] {c : 𝕜 →* ℂ} {M : Submodule ℂ (GL (Fin 1) 𝕜 → ℂ)}
-def CharacterDetLine (c : 𝕜 →* ℂ) : Submodule ℂ (GL (Fin 1) 𝕜 → ℂ) := Submodule.span ℂ {⇑(charCompDet (n := 1) c)}
-theorem cdet_prin_of_contDiffOn (sm : ContDiffOn ℝ ∞ c {x | x ≠ 0}) : ⇑(charCompDet (n := 1) c) ∈ AutomorphicRepresentationsGL.principalSeriesKFinite fun _ => ⇑c := by
-  simpa using cdet_mul_mem_prin (n := 1) (χ := fun _ _ => 1) (f := 1) sm
-    ⟨smoothG_const 1, BadulescuRenardClassification.finiteUnder_of_rightTranslate_mem (Submodule.span ℂ {1}) fun _ _ => Submodule.subset_span rfl, fun b g _ => by simp [rhoB]⟩
-theorem span_prin_eq_Ln (sm : ContDiffOn ℝ ∞ c {x | x ≠ 0}) : Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite fun _ : Fin 1 => ⇑c) = CharacterDetLine c := by
-  refine le_antisymm (Submodule.span_le.2 fun f h => Submodule.mem_span_singleton.2 ⟨f 1, funext fun g => ?_⟩)
-    (Submodule.span_mono (Set.singleton_subset_iff.2 (cdet_prin_of_contDiffOn sm)))
-  have := h.2.2 g 1 fun a b (c : b < a) => absurd (Subsingleton.elim b a) c.ne
-  simpa [rhoB, cdet_apply_eq_det, det_unique, mul_comm] using this.symm
-theorem cdet_ne_zero₂ : ⇑(charCompDet (n := 1) c) ≠ 0 := fun e => by simpa using congrFun e 1
-theorem irrGK_characterDetLine (sm : ContDiffOn ℝ ∞ c {x | x ≠ 0}) : IsIrreducibleAdmissibleLieKModule (CharacterDetLine c) :=
-  ⟨span_prin_eq_Ln sm ▸ isGK_span_prin, (nonzero_span_atom _ cdet_ne_zero₂).1, fun _ h _ => (nonzero_span_atom _ cdet_ne_zero₂).le_iff.1 h,
-    fun _ _ _ _ => ⟨CharacterDetLine c, inferInstanceAs (FiniteDimensional ℂ (Submodule.span ℂ {_})), fun _ a _ => a⟩⟩
-theorem eq_characterDetLine_of_maps (sm : ContDiffOn ℝ ∞ c {x | x ≠ 0}) (h : IsIrreducibleAdmissibleLieKModule M) (m : Maps (MonoidHom.id _) M (CharacterDetLine c)) : M = CharacterDetLine c := by
-  have i := irrGK_characterDetLine sm
-  obtain ⟨s, hs⟩ := gl_one_identityMatrix_acts_by_scalar h
-  obtain ⟨s', hs'⟩ := gl_one_identityMatrix_acts_by_scalar i
-  obtain rfl := maps_eig m (lD _) (fun T t f hf => funext fun g => ((t f hf).2.2 _ g).deriv.symm) hs hs'
-  refine ((i.2.2.1 M (fun f hf => Submodule.mem_span_singleton.2 ⟨f 1, funext fun g => ?_⟩) h.1).resolve_left h.2.1)
-  have g0 := gl_one_entry_ne_zero₄ g
-  let k := g * (matrixExpGL (diagonal fun _ => 1) (Real.log ‖g.val 0 0‖))⁻¹
-  have e : g = k * matrixExpGL (diagonal fun _ => 1) (Real.log ‖g.val 0 0‖) := by simp [k]
-  have hk : k ∈ UnitaryMaximalCompact 𝕜 (Fin 1) := mem_unitaryMaximalCompact.2 (by
-    have := congrArg (fun x : GL (Fin 1) 𝕜 => ‖x.val 0 0‖) e
-    simp only [Units.val_mul, mul_apply, Fin.sum_univ_one, expG_diagonal_val_zero_zero, ← unitExp_val, ue, Units.val_mk0,
-      Real.exp_log (norm_pos_iff.2 g0), norm_mul, RCLike.norm_ofReal, abs_norm] at this
-    rw [right_eq_mul₀ (norm_ne_zero_iff.2 g0)] at this
-    ext i j
-    simp [mul_apply, Subsingleton.elim i 0, Subsingleton.elim j 0, RCLike.conj_mul, this, Matrix.one_apply, Subsingleton.elim i j])
-  obtain ⟨d, hd⟩ := gl_one_maximalCompact_acts_by_scalar h hk
-  obtain ⟨d', hd'⟩ := gl_one_maximalCompact_acts_by_scalar i hk
-  obtain rfl := maps_eig m (rt k) (fun T t f hf => (t f hf).2.1 k hk) hd hd'
-  have q : ⇑(charCompDet (n := 1) c) ∈ CharacterDetLine c := Submodule.subset_span rfl
-  have a := congrFun (hd f hf) 1
-  have b := congrFun (hd' _ q) 1
-  rw [rt, one_mul] at a b
-  rw [Pi.smul_apply, e, ode (h.1 f hf).1 (hs f hf), ode (i.1 _ q).1 (hs' _ q), a, b]; simp; ring
-theorem eq_characterDetLine_of_comp {H : Type} [Group H] {j : GL (Fin 1) 𝕜 →* H} {Φ : H → ℂ} (sm : ContDiffOn ℝ ∞ c {x | x ≠ 0})
-    (e : ∀ g, Φ (j g) = charCompDet c g) (h : Comp j (Submodule.span ℂ {Φ}) M) : M = CharacterDetLine c := by
-  obtain ⟨i, T, t, f, hf, f0⟩ := h
-  have e' : LinearMap.funLeft ℂ ℂ j Φ = ⇑(charCompDet (n := 1) c) := funext e
-  refine eq_characterDetLine_of_maps sm i ⟨LinearMap.funLeft ℂ ℂ j ∘ₗ T, fun f hf => ⟨?_, fun k hk => funext fun g => ?_, fun X g => ?_⟩,
-    f, hf, ?_⟩
-  · obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (t f hf).1
-    exact Submodule.mem_span_singleton.2 ⟨a, by rw [LinearMap.comp_apply, ← ha, map_smul, e']⟩
-  · simp [(t f hf).2.1 k hk, rt]
-  · simpa using (t f hf).2.2 X (j g)
-  · obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (t f hf).1
-    rw [LinearMap.comp_apply, ← ha, map_smul, e']
-    exact smul_ne_zero (by rintro rfl; exact f0 (by simp [← ha])) cdet_ne_zero₂
-theorem ind_borel_one_eq_characterDetLine (sm : ContDiffOn ℝ ∞ c {x | x ≠ 0}) {M : Fin (AutomorphicRepresentationsGL.borel 1).r → Submodule ℂ (GL (Fin 1) 𝕜 → ℂ)}
-    (o : ∀ i, Fin 1 ≃o (AutomorphicRepresentationsGL.borel 1).B i) (h : M default = CharacterDetLine c) : BadulescuRenardClassification.ind (AutomorphicRepresentationsGL.borel 1) (fun i => ⟨1, M i⟩) o = CharacterDetLine c := by
-  obtain rfl : M = fun _ => CharacterDetLine c := funext fun i => by rw [Subsingleton.elim i default, h]
-  refine le_antisymm (Submodule.span_le.2 fun f ⟨_, _, H⟩ => ?_) (Submodule.span_le.2 (Set.singleton_subset_iff.2
-    (Submodule.subset_span ⟨(cdet_prin_of_contDiffOn sm).1, (cdet_prin_of_contDiffOn sm).2.1, fun k _ => ⟨_, Submodule.smul_mem _ (charCompDet c k)
-      (Submodule.subset_span ⟨fun _ => charCompDet c, fun _ => Submodule.subset_span rfl, rfl⟩), fun l p q => ?_⟩⟩)))
-  · obtain ⟨F, hF, H⟩ := H 1 (one_mem _)
-    have : (fun p => F fun _ => p) ∈ CharacterDetLine c := by
-      refine (Submodule.span_le (p := (CharacterDetLine c).comap (LinearMap.funLeft ℂ ℂ fun p _ => p))).2 ?_ hF
-      rintro _ ⟨φ, hφ, rfl⟩
-      have e : (fun p => ∏ i, φ i p) = φ default := funext fun p => Fintype.prod_unique fun i => φ i p
-      exact (e ▸ hφ default : (fun p => ∏ i, φ i p) ∈ CharacterDetLine c)
-    suffices e : f = fun p => F fun _ => p from (e ▸ this : f ∈ CharacterDetLine c)
-    funext p
-    have := H (fun _ => p) p ⟨fun _ _ h => (h.ne (Subsingleton.elim _ _)).elim, fun i a b => by
-      rw [Subsingleton.elim (o i a).1 a, Subsingleton.elim (o i b).1 b]⟩
-    simpa [borel_one_rho_eq_zero] using this
-  · obtain rfl : p = l default := ext1 (by
-      rw [← q.2 default 0 0, Subsingleton.elim (o default 0).1 0])
-    simp [borel_one_rho_eq_zero, mul_comm]
-theorem iso_rfl (h : IsGK M) : IsGKModuleIso M M :=
-  ⟨LinearMap.id, fun f hf => ⟨hf, fun _ _ => rfl, hasDerivAt_lD_of_smoothG (h f hf).1⟩, Set.bijOn_id _⟩
-end arch
 variable {K : Type} [Field K] [NumberField K] {χ : Hecke K}
-theorem real_component_eq_characterDetLine {w e u M} (h : ∀ y : ℝˣ, (χ.re w y : ℂ) = chR e u y) (c : Comp (jR w) χ.cusp.1 M) : M = CharacterDetLine (realCharHom e u) :=
-  eq_characterDetLine_of_comp (contDiffOn_realCharHom e u) (fun g => by
-    rw [← scalar_det g, hecke_det_realInclusion, h, scalar_det, cdet_apply_eq_det, realCharHom_apply]; rfl) c
-theorem complex_component_eq_characterDetLine {w k u M} (h : ∀ y : ℂˣ, (χ.co w y : ℂ) = chC k u y) (c : Comp (jC w) χ.cusp.1 M) : M = CharacterDetLine (complexCharHom k u) :=
-  eq_characterDetLine_of_comp (contDiffOn_complexCharHom k u) (fun g => by
-    rw [← scalar_det g, hecke_det_complexInclusion, h, scalar_det, cdet_apply_eq_det]; rfl) c
 theorem chR_normSq_eq_chC (e u) (z : ℂˣ) : chR e u (Complex.normSq z) = chC 0 u z := by
   have p : 0 < Complex.normSq z := Complex.normSq_pos.2 z.ne_zero
   rw [chR, chC, sign_pos p, abs_of_pos p, Complex.normSq_eq_norm_sq, Complex.cpow_def_of_ne_zero (by simp),
@@ -555,61 +363,5 @@ theorem heckeCharCompNorm_complex_component₂ {k k' : CharactersWithLocalCondit
   rw [co_eq, ← embeddingCases_complex (fun w => iR w (Units.map Complex.normSq.toMonoidHom z)) (fun w => iC w z) (fun w => iC w (uC z))]
   exact congrArg χ.χ (relativeIdeleNorm_embeddingInclusion _ z)
 end LocalCoefficients.BaseChangeRankOne
-namespace LocalCoefficients
-open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.ShintaniLocalBaseChange BaseChangeRankOne
-theorem strongBaseChangeRank_one : StrongBaseChangeRank 1 := fun k k' _ _ d s σ η C _ π Q _ _ W => by
-  obtain ⟨β, m, o, c, u⟩ := Q
-  obtain rfl := blocks1 β
-  obtain rfl := m1 o
-  obtain ⟨χ, rfl⟩ := exists_hecke π
-  obtain ⟨χ', e⟩ := exists_hecke (c default)
-  have O : ∀ w, One (IC.loc ⟨_, _, o, c, u⟩ w) (χ'.loc w) := fun w =>
-    ind_one (One.reidx _ (e ▸ one_loc χ' w)) (χ'.loc_cont w) (by simp)
-  obtain ⟨B, W⟩ := W
-  obtain rfl := eq_heckeCharCompNorm_of_weak_lift C.le (B := B) fun P hP f => let ⟨t, t', a⟩ := W P hP f; ⟨t, t', _, O _, a⟩
-  let _ := (incl C.le).toAlgebra
-  refine ⟨fun P hP f τ y _ => (lift_iff y (one_loc χ _) (χ.loc_cont _) (O _) (Hecke.loc_cont _ _)).2 (heckeCharCompNorm_loc ..),
-    fun v w M X h a ⟨M', b, x⟩ => ?_, fun v w M X h a ⟨M', b, x⟩ => ?_, fun v w t M X ht h a ⟨M', b, x⟩ => ?_⟩
-  · obtain ⟨ε, t, y, p⟩ := char_real _ (χ.re_cont v)
-    have q := real_component_eq_characterDetLine (χ := heckeCharCompNorm C.le χ) (fun z => (congrArg (fun z => (χ.χ z : ℂ)) (relativeIdeleNorm_realInclusion w v h z)).trans (p z))
-      (e ▸ (show Comp _ (c default).1 _ from b default))
-    rw [x, ind_borel_one_eq_characterDetLine (contDiffOn_realCharHom _ _) o q, ← real_component_eq_characterDetLine p a]
-    exact iso_rfl a.1.1
-  · obtain ⟨ε, t, y, p⟩ := char_real _ (χ.re_cont v)
-    have r : w.1.embedding.comp (incl C.le) = v.1.embedding := by
-      have : InfinitePlace.mk (w.1.embedding.comp (incl C.le)) = v.1 := by
-        rw [← h, ← InfinitePlace.comap_mk, InfinitePlace.mk_embedding]
-      rw [← this]
-      exact (InfinitePlace.embedding_mk_eq_of_isReal (InfinitePlace.isReal_mk_iff.1 (this ▸ v.2))).symm
-    have q := complex_component_eq_characterDetLine (χ := heckeCharCompNorm C.le χ) (k := 0) (u := y + t * Complex.I) (fun z => by
-      rw [heckeCharCompNorm_complex_component₂, r, iE, embeddingCases_real, ← re_eq, p]; exact chR_normSq_eq_chC _ _ z) (e ▸ (show Comp _ (c default).1 _ from b default))
-    refine ⟨AutomorphicRepresentationsGL.borel 1, fun _ => (.inl (ε, t), y), fun _ => true, fun i => Fintype.card_unique, fun _ _ _ h => h, ?_, ?_⟩
-    · have : realStandardModule (AutomorphicRepresentationsGL.borel 1) (fun _ => (.inl (ε, t), y)) 0 = M := by
-        rw [real_component_eq_characterDetLine p a, ← span_prin_eq_Ln (contDiffOn_realCharHom _ _)]
-        refine congrArg _ (Set.ext fun f => (and_iff_left fun a b _ _ h => (h.ne (Subsingleton.elim _ _)).elim).trans ?_)
-        rw [show ⇑(realCharHom ε.toNat (y + t * Complex.I)) = chR _ _ from funext (realCharHom_apply _ _)]; rfl
-      rw [this]; exact iso_rfl a.1.1
-    · rw [x, ind_borel_one_eq_characterDetLine (contDiffOn_complexCharHom _ _) o q, ← span_prin_eq_Ln (contDiffOn_complexCharHom _ _)]
-      exact iso_rfl isGK_span_prin
-  · obtain ⟨j, y, -, p⟩ := χ.exists_complexParam_cusp locInf v
-    have r : w.1.embedding.comp (incl C.le) = t.comp v.1.embedding := RingHom.ext fun z => (h z).symm
-    rcases ht with rfl | rfl
-    · have q := complex_component_eq_characterDetLine (χ := heckeCharCompNorm C.le χ) (k := j) (u := y) (fun z => by
-        rw [heckeCharCompNorm_complex_component₂, r, RingHom.id_comp, iE, embeddingCases_complex, ← co_eq, p]) (e ▸ (show Comp _ (c default).1 _ from b default))
-      have : (CharacterDetLine (complexCharHom j y)).map (LinearMap.funLeft ℂ ℂ (GeneralLinearGroup.map (RingHom.id ℂ))) = M := by
-        rw [complex_component_eq_characterDetLine p a, CharacterDetLine, Submodule.map_span, Set.image_singleton]; rfl
-      rw [x, ind_borel_one_eq_characterDetLine (contDiffOn_complexCharHom _ _) o q, this]
-      exact iso_rfl a.1.1
-    · have q := complex_component_eq_characterDetLine (χ := heckeCharCompNorm C.le χ) (k := -j) (u := y) (fun z => by
-        rw [heckeCharCompNorm_complex_component₂, r, iE, embeddingCases_conj, ← co_eq, p, unitsConj_val, chC_conj _ _ z.ne_zero]) (e ▸ (show Comp _ (c default).1 _ from b default))
-      have : (CharacterDetLine (complexCharHom (-j) y)).map (LinearMap.funLeft ℂ ℂ (GeneralLinearGroup.map (starRingEnd ℂ))) = M := by
-        rw [complex_component_eq_characterDetLine p a, CharacterDetLine, Submodule.map_span, Set.image_singleton]
-        congr 2; funext g
-        have := chC_conj (-j) y g.det.ne_zero
-        rw [neg_neg] at this
-        exact (congrArg (fun z : ℂˣ => chC (-j) y z) (AutomorphicRepresentationsGL.det_map' _ g)).trans this
-      rw [x, ind_borel_one_eq_characterDetLine (contDiffOn_complexCharHom _ _) o q, this]
-      exact iso_rfl a.1.1
-end LocalCoefficients
 end
 end

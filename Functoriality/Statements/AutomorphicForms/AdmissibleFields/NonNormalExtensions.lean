@@ -135,8 +135,6 @@ section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary)
 namespace SolubleTowers
 open M N
-include hGA1 in
-theorem _root_.AdmissibleField.Cut.SO.temperedAll' : TemperedAll := temperedAll automorphicTransferInputs_holds (ClosedImplications.SO.M.I hGA1) (AdmissibleField.Cut.SO.M.Z hGA1) (modelsInAlgClosure_of_towers twF) UnitaryConverseTheorem.SolubleBaseChangeInduction.fieldX UnitaryConverseTheorem.SolubleBaseChangeInduction.tpInf (ClosedImplications.SO.M.infO hGA1) (ClosedImplications.SO.M.tU hGA1) (ClosedImplications.SO.M.tB hGA1) (ClosedImplications.SO.M.automorphic_induction_of_closed_hypothesis hGA1) (ClosedImplications.SO.M.bco hGA1) UnitaryConverseTheorem.SolubleBaseChangeInduction.locEx (ClosedImplications.SO.M.t4f hGA1) (ClosedImplications.SO.M.t4i hGA1)
 variable (S : OneVariableTwistSeparation)
 include S
 namespace M
@@ -148,14 +146,6 @@ end M
 namespace M
 include hGA1 in
 theorem _root_.AdmissibleField.Cut.SO.M.mw : WeakTransferTotallyRealCompositum := mixW (ClosedImplications.SO.M.I hGA1) (AdmissibleField.Cut.SO.M.Z hGA1) (AdmissibleField.Cut.SO.M.ws hGA1) syA qe cmp twF (ClosedImplications.SO.M.arthur_clozel_induction_baseChange hGA1) (ClosedImplications.SO.M.auxiliary_statement_of_hypothesis hGA1) (infTc (ClosedImplications.SO.M.I hGA1) (TotallyRealFunctoriality.archimedean_input_of_extended_form (ClosedImplications.SO.M.hx hGA1)) ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds) ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds ((AdmissibleField.Cut.SO.M.mx hGA1) S)
-end M
-namespace M
-include hGA1 in
-theorem _root_.AdmissibleField.Cut.SO.M.mt : MixedTransfers := mixedTransfers automorphicTransferInputs_holds (ClosedImplications.SO.M.I hGA1) (plD (ClosedImplications.SO.M.I hGA1)) ((AdmissibleField.Cut.SO.M.mw hGA1) S) (wXa (ClosedImplications.SO.M.I hGA1)) (modelsInAlgClosure_of_towers twF)
-end M
-namespace M
-include hGA1 in
-theorem _root_.AdmissibleField.Cut.SO.M.si : StrongInside := strongInside (ClosedImplications.SO.M.ab hGA1) (strongArtinRadical_holds (ClosedImplications.SO.M.I hGA1) twF ((AdmissibleField.Cut.SO.M.mw hGA1) S) ((AdmissibleField.Cut.SO.M.aa hGA1) AdmissibleField.Cut.g1A) (brQ eig monI (ClosedImplications.SO.M.vg hGA1)) (ClosedImplications.SO.M.mA hGA1) (ClosedImplications.SO.M.mB hGA1) (ClosedImplications.SO.M.vg hGA1) (ClosedImplications.SO.M.v1 hGA1) (ClosedImplications.SO.M.inf00 hGA1)) (modelsInAlgClosure_of_towers twF)
 end M
 end SolubleTowers
 end

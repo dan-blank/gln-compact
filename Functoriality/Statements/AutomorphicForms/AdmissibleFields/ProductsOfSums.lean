@@ -23,9 +23,7 @@ section loc
 variable {x : Pt}
 theorem hgP_add (θ : ℝ) (φ ψ : Par x) : hgP θ (φ + ψ) = hgP θ φ + hgP θ ψ := by
   simp [hgP, Multiset.map_add, Multiset.sum_add]
-theorem hgP_zero (θ : ℝ) : hgP θ (0 : Par x) = 0 := by simp [hgP]
 theorem unramifiedLinePart_add_parameters (φ ψ : Par x) : unramifiedLinePart (φ + ψ) = unramifiedLinePart φ + unramifiedLinePart ψ := by simp [unramifiedLinePart, Multiset.filter_add]
-theorem unramifiedLinePart_zero : unramifiedLinePart (0 : Par x) = 0 := by simp [unramifiedLinePart]
 theorem tensor_parameter_add_left (φ φ' ψ : Par x) : tenP (φ + φ') ψ = tenP φ ψ + tenP φ' ψ := by
   simp [tenP, Multiset.add_bind]
 theorem tensor_parameter_add_right (φ ψ ψ' : Par x) : tenP φ (ψ + ψ') = tenP φ ψ + tenP φ ψ' := by

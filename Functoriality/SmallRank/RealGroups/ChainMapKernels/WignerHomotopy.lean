@@ -11,16 +11,9 @@ variable {ι ν κ C : Type} [Fintype ι] [DecidableEq ι] [Fintype ν] [LinearO
   [AddCommGroup C] [Module ℂ C]
 variable {B : RealCartanDecompositionBases ι ν κ} {θ Lo Qo : ComplexSquareMatrix₂ ι →ₗ[ℝ] RR C} {E I : ν → RR C}
 def WignerHomotopyOperator (B : RealCartanDecompositionBases ι ν κ) (Lo Qo : ComplexSquareMatrix₂ ι →ₗ[ℝ] RR C) (I : ν → RR C) (m : ℕ) (c : C) : C := nu Lo Qo m (hh B I c)
-theorem hh_map_add (c c' : C) : hh B I (c + c') = hh B I c + hh B I c' := by
-  ext A; simp [hA, smul_add, Finset.sum_add_distrib]
-theorem wignerHomotopy_zero : hh B I (0 : C) = 0 := by ext A; simp [hA]
 theorem wignerHomotopy_neg (c : C) : hh B I (-c) = -hh B I c := by ext A; simp [hA]
-theorem HC_add (m : ℕ) (c c' : C) : WignerHomotopyOperator B Lo Qo I m (c + c') = WignerHomotopyOperator B Lo Qo I m c + WignerHomotopyOperator B Lo Qo I m c' := by
-  simp [WignerHomotopyOperator, hh_map_add]
 theorem HC_neg (m : ℕ) (c : C) : WignerHomotopyOperator B Lo Qo I m (-c) = -WignerHomotopyOperator B Lo Qo I m c := by
   simp [WignerHomotopyOperator, wignerHomotopy_neg]
-theorem HC_sub (m : ℕ) (c c' : C) : WignerHomotopyOperator B Lo Qo I m (c - c') = WignerHomotopyOperator B Lo Qo I m c - WignerHomotopyOperator B Lo Qo I m c' := by
-  rw [sub_eq_add_neg, HC_add, HC_neg, ← sub_eq_add_neg]
 theorem hh_apply_of_commute {T : RR C} (hT : ∀ i, I i * T = T * I i) (c : C) :
     hh B I (T c) = T.restrictScalars ℝ ∘ₗ hh B I c := by
   ext A
@@ -263,10 +256,8 @@ def kernelLeftTranslation (g : GC N) : Module.End ℂ (SmoothCompactKernels N δ
   map_add' a b := rfl
   map_smul' c a := rfl
 theorem dRo_ap (Z) (k : SmoothCompactKernels N δ) : (rightDerivEnd Z k).1 = dRm Z k.1 := rfl
-theorem dLo_ap (Z) (k : SmoothCompactKernels N δ) : (dLo Z k).1 = entrywiseLeftDeriv Z k.1 := rfl
 theorem kernelMulRight_apply (M) (k : SmoothCompactKernels N δ) (x) : (mR M k).1 x = k.1 x * M := rfl
 theorem kernelMulLeft_apply (M) (k : SmoothCompactKernels N δ) (x) : (mL M k).1 x = M * k.1 x := rfl
-theorem kernelLeftTranslate_apply (g) (k : SmoothCompactKernels N δ) (x) : (kernelLeftTranslation g k).1 x = k.1 (g * x) := rfl
 theorem mR_mul_mR (A B : CochainMatrix N δ) : mR A * mR B = mR (B * A) := LinearMap.ext fun k => smoothCompactKernels_ext fun x => by
   simp [kernelMulRight_apply, Matrix.mul_assoc]
 theorem kernelMulLeft_mul (A B : CochainMatrix N δ) : mL A * mL B = mL (A * B) := LinearMap.ext fun k => smoothCompactKernels_ext fun x => by

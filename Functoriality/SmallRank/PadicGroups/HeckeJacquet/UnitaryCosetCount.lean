@@ -35,7 +35,6 @@ theorem Jeq (hv : ¬ Split v) {m : ℕ} (hm : 0 < m) : UnitaryLevelPullback (Pri
     have := (mem_principalCongruenceSubgroupGL_pos hm).1 (h (chosenPlaceAbove₂ v)) ((ixE n).symm i) ((ixE n).symm k)
     rw [key] at this
     rw [toGeneralLinear_sub_one_apply]; exact this
-theorem one_pi (x : SemilocalCompletion v) (a b : OddUnitaryIndex n) (w : Ov v) (y : SemilocalCompletion v) (h : x * y = 1) : x w * y w = 1 := congrFun h w
 theorem rad_conj {s : LocalOddUnitary n v} {σ : OddUnitaryIndex n → (SemilocalCompletion v)ˣ} (hm : mat s = diagonal fun a => (σ a).val) {μ : LocalCocharacter n v} {x : LocalOddUnitary n v}
     (hx : x ∈ contractedUnipotentRadical μ) : s⁻¹ * x * s ∈ contractedUnipotentRadical μ := by
   rw [UnitaryLift.UnitaryMatrixIdentities.mem_contractedUnipotentRadical_iff_components] at hx ⊢

@@ -39,7 +39,6 @@ def dg (ϖ : Fˣ) (a : Fin 5 → ℕ) : GL (Fin 5) F :=
     by rw [diagonal_mul_diagonal, ← diagonal_one]; congr; ext i; rw [← mul_pow]; simp,
     by rw [diagonal_mul_diagonal, ← diagonal_one]; congr; ext i; rw [← mul_pow]; simp⟩
 def yY (ϖ : Fˣ) : GL (Fin 5) F := dg ϖ ![0, 0, 3, 2, 0]
-def y0 (ϖ : Fˣ) : GL (Fin 5) F := dg ϖ ![4, 3, 3, 2, 0]
 def InJ (ϖ : Fˣ) (j : GL (Fin 2) F) : Prop := ‖j.val 0 0 - 1‖ ≤ ‖ϖ.val‖ ∧ ‖j.val 0 1‖ ≤ 1 ∧ ‖j.val 1 0‖ ≤ ‖ϖ.val‖ ∧ ‖j.val 1 1 - 1‖ ≤ ‖ϖ.val‖
 def characterArgumentGL2 (ϖ : Fˣ) (j : GL (Fin 2) F) : F := (ϖ⁻¹).val * j.val 0 1 + (ϖ⁻¹).val ^ 2 * j.val 1 0
 end loc
@@ -79,21 +78,8 @@ end AD
 def ForallAbstractAdelicData (P : ∀ (k A F : Type) [Field k] [CommRing A] [TopologicalSpace A] [MeasurableSpace A] [NormedField F], AD k A F → Prop) : Prop :=
   ∀ (k A F : Type) [Field k] [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A] [SecondCountableTopology A]
     [LocallyCompactSpace A] [MeasurableSpace A] [BorelSpace A] [NormedField F] [IsUltrametricDist F] (D : AD k A F), P k A F D
-def Grp : Prop := ∀ (F : Type) [NormedField F] [IsUltrametricDist F] (ϖ : Fˣ), ‖ϖ.val‖ < 1 →
-  (InLevelSubgroupGL5 ϖ 1 ∧ ∀ g h, InLevelSubgroupGL5 ϖ g → InLevelSubgroupGL5 ϖ g⁻¹ ∧ (InLevelSubgroupGL5 ϖ h → InLevelSubgroupGL5 ϖ (g * h) ∧ ‖characterArgumentGL5 ϖ (g * h) - characterArgumentGL5 ϖ g - characterArgumentGL5 ϖ h‖ ≤ 1)) ∧
-  ∀ r, 1 ≤ r → InLevelSubgroup ϖ r 1 ∧ (∀ g h, InLevelSubgroup ϖ r g → InLevelSubgroup ϖ r g⁻¹ ∧ (InLevelSubgroup ϖ r h → InLevelSubgroup ϖ r (g * h))) ∧
-    (∀ g, InLevelSubgroupGL5 ϖ g → InP g → InLevelSubgroup ϖ r g) ∧
-    ∀ g, InLevelSubgroup ϖ r g → ∃ p κ, g = p * κ ∧ InP p ∧ InLevelSubgroupGL5 ϖ p ∧ InLevelSubgroup ϖ r κ ∧ characterArgumentGL5 ϖ κ = 0 ∧ ∀ i j, ‖(κ.val - 1) i j‖ ≤ ‖ϖ.val‖ ^ r
-def SecondStepClaim : Prop := ForallAbstractAdelicData fun _ _ _ _ _ _ _ _ D => ∀ r U V, D.UV r U V → ∀ g,
-  InLevelSubgroup D.ϖ r ((dg D.ϖ ![0, 0, 0, 2, 0])⁻¹ * D.loc g) → D.cf1 U g = D.cf1 V g
-def Claim : Prop := ForallAbstractAdelicData fun _ _ _ _ _ _ _ _ D => ∀ r U V, D.UV r U V → ∀ g, InLevelSubgroup D.ϖ r (D.loc g) →
-  ∫ s, (U (el 2 4 s * g) - V (el 2 4 s * g)) ∂D.m = 0
 def End : Prop := ForallAbstractAdelicData fun k _ _ _ _ _ _ _ D => ∀ r U V, D.UV r U V → ∀ g, InLevelSubgroup D.ϖ r (D.loc g) → ∀ t : k,
   ‖D.π (D.φ t)‖ ≤ ‖D.ϖ.val‖ ^ r → U (D.rat (el 4 0 t) * g) = U g
 def Core : Prop := ForallAbstractAdelicData fun _ _ _ _ _ _ _ _ D => ∀ r U V, D.UV r U V → ∀ g, InLevelSubgroup D.ϖ r (D.loc g) → ∀ γ,
   InLevelSubgroup D.ϖ r (D.loc (D.rat γ)) → U (D.rat γ * g) = U g
-def TCl2 : Prop := Grp → SecondStepClaim
-def TClaim : Prop := Grp → SecondStepClaim → Claim
-def TEnd : Prop := Grp → Claim → End
-def ConverseTheoremCore : Prop := Grp → End → Core
 end IcosahedralArtin.Cv

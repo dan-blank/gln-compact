@@ -59,8 +59,6 @@ theorem sc_inv_sc (u : Eˣ) (M : Submodule (oF F) E) : sc u⁻¹ (sc u M) = M :=
 theorem sc_sc_inv (u : Eˣ) (M : Submodule (oF F) E) : sc u (sc u⁻¹ M) = M := by
   rw [← sc_mul]; simp [sc_one]
 
-theorem sc_le {u : Eˣ} {M N : Submodule (oF F) E} (hMN : M ≤ N) : sc u M ≤ sc u N := fun y hy => hMN hy
-
 theorem lat_sc (h : LF F q ϖ) (u : Eˣ) {M : Submodule (oF F) E} (hM : Lat (F := F) M) : Lat (F := F) (sc u M) := by
   have he : sc u M = M.map (LinearMap.mulLeft (oF F) (u : E)) := by
     ext y

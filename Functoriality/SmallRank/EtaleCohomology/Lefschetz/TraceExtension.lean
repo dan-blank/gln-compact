@@ -525,9 +525,6 @@ variable {d : ℕ} (hf : UnitarySimilitudeShimura.SP d f) {l : ℕ} (hl : (l : Z
 include hf hl hΛ
 theorem good_O' : Good Λ d (integralModelStructureMap v f) := good_baseChange v.toO hf (unit_O v hl)
 theorem good_s' : Good Λ d (fs v f) := good_baseChange v.toRes hf (unit_s v hl)
-theorem good_g' : Good Λ d (fg f) := good_baseChange (UnitarySimilitudeShimura.LocalizedIntegers.toQ w) hf (by
-  have := (unit_O v hl).map (UnitarySimilitudeShimura.ClosureValuationRing.toQ v.P)
-  rwa [map_natCast] at this)
 variable [hT : Trait (UnitarySimilitudeShimura.ClosureValuationRing v.P) Qb]
 include hT
 theorem push_η : (DerivedArrowOver.u (gη v f) : DerivedArrowOver (gη v f) 0 (done Λ _) _).IsPush :=
@@ -579,8 +576,6 @@ theorem exists_ptS_eq_of_section (a : Sp (UnitarySimilitudeShimura.primeResidueF
     pullback.hom_ext (ptS_fst v _) ((ptS_snd v _).trans h.symm)⟩
 theorem ptO_inj {x y : UnitarySimilitudeShimura.Pts f v.toO} (h : ptO v x = ptO v y) : x = y :=
   Subtype.ext (by rw [← ptO_fst, h, ptO_fst])
-theorem ptS_inj {x y : UnitarySimilitudeShimura.Pts f v.toRes} (h : ptS v f x = ptS v f y) : x = y :=
-  Subtype.ext (by rw [← ptS_fst, h, ptS_fst])
 theorem red_map {C : SmallScheme₂} {g : C ⟶ UnitarySimilitudeShimura.Sp (UnitarySimilitudeShimura.LocalizedIntegers w)} (c : C ⟶ X) (h : c ≫ f = g) (y : UnitarySimilitudeShimura.Pts g v.toO) :
     (reductionPoint v y).map c h = reductionPoint v (y.map c h) := Subtype.ext (Category.assoc _ _ _)
 theorem gen_map {C : SmallScheme₂} {g : C ⟶ UnitarySimilitudeShimura.Sp (UnitarySimilitudeShimura.LocalizedIntegers w)} (c : C ⟶ X) (h : c ≫ f = g) (y : UnitarySimilitudeShimura.Pts g v.toO) :
@@ -832,18 +827,6 @@ theorem sqη : IsPullback (gη v f) (fg f) (integralModelStructureMap v f) (spec
 theorem sqs : IsPullback (gs v f) (fs v f) (integralModelStructureMap v f) (specMapOfRingHom₂ (IsLocalRing.residue (UnitarySimilitudeShimura.ClosureValuationRing v.P))) :=
   isPullback_specialFibre₂ v f
 variable {f}
-theorem sqηC (c : UnitarySimilitudeShimura.IntegralCorrespondence f) :
-    IsPullback (gη v c.g) (UnitarySimilitudeShimura.bcMap (UnitarySimilitudeShimura.LocalizedIntegers.toQ w) c.c₂ c.h₂) (UnitarySimilitudeShimura.bcMap v.toO c.c₂ c.h₂) (gη v f) :=
-  gη_sq v c.c₂ c.h₂
-theorem isPullback_specialFibre_corr (c : UnitarySimilitudeShimura.IntegralCorrespondence f) :
-    IsPullback (gs v c.g) (UnitarySimilitudeShimura.bcMap v.toRes c.c₂ c.h₂) (UnitarySimilitudeShimura.bcMap v.toO c.c₂ c.h₂) (gs v f) :=
-  isPullback_gs_bcMap v c.c₂ c.h₂
-theorem gη_c₁ (c : UnitarySimilitudeShimura.IntegralCorrespondence f) :
-    gη v c.g ≫ UnitarySimilitudeShimura.bcMap v.toO c.c₁ c.h₁ = UnitarySimilitudeShimura.bcMap (UnitarySimilitudeShimura.LocalizedIntegers.toQ w) c.c₁ c.h₁ ≫ gη v f :=
-  (gη_sq v c.c₁ c.h₁).w
-theorem gs_comp_bcMap_c1 (c : UnitarySimilitudeShimura.IntegralCorrespondence f) :
-    gs v c.g ≫ UnitarySimilitudeShimura.bcMap v.toO c.c₁ c.h₁ = UnitarySimilitudeShimura.bcMap v.toRes c.c₁ c.h₁ ≫ gs v f :=
-  (isPullback_gs_bcMap v c.c₁ c.h₁).w
 instance fin_O (c : UnitarySimilitudeShimura.IntegralCorrespondence f) : IsFinite (UnitarySimilitudeShimura.bcMap v.toO c.c₂ c.h₂) :=
   fin_O' v c
 instance fin_s (c : UnitarySimilitudeShimura.IntegralCorrespondence f) : IsFinite (UnitarySimilitudeShimura.bcMap v.toRes c.c₂ c.h₂) :=
@@ -851,12 +834,8 @@ instance fin_s (c : UnitarySimilitudeShimura.IntegralCorrespondence f) : IsFinit
 variable {d : ℕ} (hf : UnitarySimilitudeShimura.SP d f) {l : ℕ} [Fact l.Prime] (hl : (l : Zb) ∉ v.P) {Λ : Type} [CommRing Λ] {n : ℕ}
   [hΛ : Coef Λ l n]
 include hf hl hΛ
-theorem good_O : Good Λ d (integralModelStructureMap v f) :=
-  good_O' v hf hl
 theorem good_s : Good Λ d (fs v f) :=
   good_s' v hf hl
-theorem good_g : Good Λ d (fg f) :=
-  good_g' v hf hl
 theorem bij_η (i : ℤ) : Function.Bijective (puL Λ (gη v f) i) :=
   have := trait_OP' v.P; bij_η' v hf hl i
 theorem bij_s (i : ℤ) : Function.Bijective (puL Λ (gs v f) i) :=

@@ -226,15 +226,6 @@ theorem isHausdorffAdicallySeparatedBy_of_injective {w : R} (f : P →ₗ[R] Q) 
   refine h _ fun N => ?_
   obtain ⟨y, hy⟩ := hz N
   exact ⟨f y, by rw [hy, map_smul]⟩
-theorem serSum_restrict {S : Type} [CommRing S] [Algebra R S] [Module S P] [IsScalarTower R S P] {w : R}
-    (h : SerSum (algebraMap R S w) P) : SerSum w P := by
-  intro u
-  obtain ⟨L, hL⟩ := h u
-  exact ⟨L, fun N => by simpa only [← map_pow, algebraMap_smul] using hL N⟩
-theorem isHausdorffAdicallySeparatedBy_of_algebraMap {S : Type} [CommRing S] [Algebra R S] [Module S P] [IsScalarTower R S P] {w : R}
-    (h : IsHausdorffAdicallySeparatedBy (algebraMap R S w) P) : IsHausdorffAdicallySeparatedBy w P := by
-  intro z hz
-  exact h z fun N => by simpa only [← map_pow, algebraMap_smul] using hz N
 theorem nakayama_surjective_of_separated {w : R} (φ : P →ₗ[R] Q) (hs : SerSum w P) (hh : IsHausdorffAdicallySeparatedBy w Q)
     (step : ∀ z, ∃ p z₁, z = φ p + w • z₁) : Function.Surjective φ := by
   intro z

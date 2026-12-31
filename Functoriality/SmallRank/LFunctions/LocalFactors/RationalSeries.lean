@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.LFunctions.LocalFactors.RationalityStatement
 import Functoriality.SmallRank.LFunctions.LocalFactors.LaurentEntire
 import Functoriality.SmallRank.LFunctions.LocalFactors.ConeSum
 open Matrix Filter
@@ -66,47 +65,5 @@ lemma ofFn_smul {A : Type} [Ring A] [Algebra ℂ A] (n : ℕ) : ∀ (c : Fin n �
   induction n with
   | zero => simp
   | succ n ih => intro c S; simp [Fin.prod_univ_succ, ih, mul_smul, smul_comm (c 0)]
-
-theorem ratSeries : RatSeries := by
-  intro σ _ q n D T l v U hq hT hl hv hs
-  let φ : (σ → ℂ) → Matrix (Fin D) (Fin D) ℂ →L[ℂ] ℂ := fun z => LinearMap.toContinuousLinearMap
-    { toFun := fun M => l z ⬝ᵥ M *ᵥ v z
-      map_add' := fun a b => by simp [add_mulVec]
-      map_smul' := fun a b => by simp [smul_mulVec] }
-  have key := fun z (hz : z ∈ U) => tuple_sum n (fun i a => T i z ^ a) fun i => geo_summable _ (hs z hz i)
-  refine ⟨fun z hz => (φ z).summable (key z hz).1.of_norm, ?_⟩
-  rcases U.eq_empty_or_nonempty with rfl | ⟨z₀, hz₀⟩
-  · exact ⟨0, 1, one_ne_zero, by simp⟩
-  let T' : Fin n → Matrix (Fin D) (Fin D) (LR σ q) := fun i => Matrix.of fun j k => ⟨_, hT i j k⟩
-  let ev : (σ → ℂ) → LR σ q →+* ℂ := fun z => (Pi.evalRingHom _ z).comp (LR σ q).subtype
-  have evT : ∀ z i, (ev z).mapMatrix (1 - T' i) = 1 - T i z := fun z i => by
-    rw [map_sub, map_one]; rfl
-  let A := (List.ofFn fun i => (1 - T' i).adjugate).prod
-  let d := ∏ i, (1 - T' i).det
-  have inv : ∀ z ∈ U, ∀ i, (1 - T i z) * ∑' a, T i z ^ a = 1 := fun z hz i =>
-    (geo_summable _ (hs z hz i)).of_norm.one_sub_mul_tsum_pow
-  have evd : ∀ z, ev z d = ∏ i, (1 - T i z).det := fun z => by
-    simp only [d, map_prod, RingHom.map_det, evT]
-  refine ratOn_of hq (A := (∑ j, ∑ k, (⟨_, hl j⟩ : LR σ q) * (A j k * ⟨_, hv k⟩) : LR σ q).1)
-    (B := d.1) (Subtype.property _) d.2 (fun h0 => ?_) fun z hz => ?_
-  · have : ev z₀ d = 0 := congrFun h0 z₀
-    rw [evd, Finset.prod_eq_zero_iff] at this
-    obtain ⟨i, -, hi⟩ := this
-    have := congrArg det (inv z₀ hz₀ i)
-    simp [hi] at this
-  · have e1 : ∑' a : Fin n → ℕ, l z ⬝ᵥ (List.ofFn fun i => T i z ^ a i).prod *ᵥ v z =
-        φ z (List.ofFn fun i => ∑' a, T i z ^ a).prod := by
-      exact ((φ z).map_tsum (key z hz).1.of_norm).symm.trans (congrArg (φ z) (key z hz).2)
-    have e2 : (ev z).mapMatrix A = ev z d • (List.ofFn fun i => ∑' a, T i z ^ a).prod := by
-      have : ∀ i, (ev z).mapMatrix (1 - T' i).adjugate = (1 - T i z).det • ∑' a, T i z ^ a := fun i => by
-        have := congrArg (adjugate (1 - T i z) * ·) (inv z hz i)
-        simp only [← mul_assoc, adjugate_mul, smul_mul_assoc, one_mul, mul_one] at this
-        rw [RingHom.map_adjugate, evT, this]
-      simp only [A, map_list_prod, List.map_ofFn, Function.comp_def, this, evd]
-      exact ofFn_smul _ _ _
-    change _ * ev z d = ev z _
-    rw [e1, mul_comm, ← smul_eq_mul, ← map_smul, ← e2]
-    simp only [map_sum, map_mul]
-    simp [φ, dotProduct, mulVec, Finset.mul_sum, ev]
 
 end LocalFactorsTheory

@@ -360,7 +360,6 @@ theorem h0_ex (z₀ γ₀ : GL (Fin N) E) (hz1 : z₀.valᴴ = z₀.val) (hz2 : 
     first | rw [hz2] | rw [← Matrix.mul_assoc (γ₀.val)ᴴ, hz2] | rw [← Matrix.mul_assoc (γ₀.val)ᴴ, ← Matrix.mul_assoc (γ₀.val)ᴴ, hz2]
 
 def toM (c : 𝔅ˣ) : GL (Fin N) E := Units.map q.α.toRingEquiv.toRingHom.toMonoidHom c
-theorem toM_val (c : 𝔅ˣ) : (toM q c).val = q.α c.val := rfl
 theorem ofM_toM (c : 𝔅ˣ) : ofM q (toM q c) = c := Units.ext (q.α.symm_apply_apply _)
 theorem ofM_mul (m m' : GL (Fin N) E) : ofM q (m * m') = ofM q m * ofM q m' := map_mul _ _ _
 theorem ofM_inv (m : GL (Fin N) E) : ofM q m⁻¹ = (ofM q m)⁻¹ := map_inv _ _

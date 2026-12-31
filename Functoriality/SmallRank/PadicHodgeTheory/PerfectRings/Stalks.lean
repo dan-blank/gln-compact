@@ -50,9 +50,6 @@ theorem nz {g : R} {k : ℕ} (h : g ∣ w ^ k) : g ∈ nonZeroDivisors R := by
   obtain ⟨c, hc⟩ := h
   have : w ^ k ∈ nonZeroDivisors R := pow_mem (mem_nonZeroDivisors_iff_left.2 v.nzd) k
   exact (mul_mem_nonZeroDivisors.1 (hc ▸ this)).1
-theorem not_dvd (k : ℕ) : ¬ w ^ (k + 1) ∣ w ^ k := fun ⟨c, hc⟩ =>
-  v.nu (isUnit_of_dvd_one ⟨c, (mul_cancel_left_mem_nonZeroDivisors (v.nz (dvd_refl (w ^ k)))).1
-    (by linear_combination hc)⟩)
 theorem loc : IsLocalRing R := by
   have := v.nt
   refine .of_isUnit_or_isUnit_one_sub_self fun x => ?_
@@ -279,7 +276,6 @@ theorem teichmuller_one_sub_idempotent {e : B.T} (h : IsIdempotentElem e) : B.tm
     ((B.W_dvd _).2 (by simp only [map_sub, map_one, constantCoeff_teichmuller₃, sub_self]))
 theorem xi_eq : WittVector.map B.s (xi p) = p - B.tm B.t := by
   rw [xi, map_sub, map_natCast, map_teichmuller]
-theorem frob_apply (x : B.T) : B.frob x = x ^ p := rfl
 theorem frobenius_teichmuller₅ (x : B.T) : B.Φ (B.tm x) = B.tm (x ^ p) := map_teichmuller _ _ _
 theorem c0_Φ (x) : B.c0 (B.Φ x) = B.c0 x ^ p := rfl
 theorem iterateRoot_zero (x : B.T) : B.rt 0 x = x := rfl

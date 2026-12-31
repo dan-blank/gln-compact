@@ -15,14 +15,6 @@ import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamm
 import Functoriality.SmallRank.LFunctions.RankinSelbergData.GlobalFunctionalEquation
 import Functoriality.SmallRank.LFunctions.RankinSelbergData.GammaContinuity
 section
-set_option linter.unusedSectionVars false
-namespace BaseChangeAndInduction.ThetaCharacterExistence
-theorem b6_all [Fact AutomorphicRepresentationsGL.CharCusp] (hG : Glob) (hE : LocalExponentBounds) :
-    BaseChangeAndInduction.QuadraticBaseChangeDatum.ThetaEx ∧ BaseChangeAndInduction.QuadraticBaseChangeDatum.ArchCen ∧ BaseChangeAndInduction.QuadraticBaseChangeDatum.ArchCentralComponents ∧ BaseChangeAndInduction.QuadraticBaseChangeDatum.TwistedDatumWellFormed :=
-  ⟨thetaEx, archCen, archCentralComponents_holds, datOK_of_glob_of_expF hG hE⟩
-end BaseChangeAndInduction.ThetaCharacterExistence
-end
-section
 open NumberField Filter Complex Polynomial
 open scoped Classical
 set_option linter.unusedSectionVars false

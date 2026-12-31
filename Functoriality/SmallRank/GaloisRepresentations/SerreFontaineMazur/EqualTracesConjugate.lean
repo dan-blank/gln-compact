@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.Defs
 import Functoriality.SmallRank.Statements.SerreFontaineMazur.OrdinaryWeightTwo
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTransport
 import Functoriality.SmallRank.Statements.SerreFontaineMazur.OrdinaryLevelPrimeToP
-import Functoriality.SmallRank.Statements.SerreFontaineMazur.OrdinaryCompatibleSystems
 import Functoriality.SmallRank.Statements.SerreFontaineMazur.SerreFiniteFlat
 import Functoriality.SmallRank.GaloisRepresentations.Basics.CliffordLatticesPolarisations
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.Recognition
@@ -201,7 +200,6 @@ def Lat : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (ρ : Rep 2 (Ql l)) (r 
     (∀ g ∈ Gal k, (gen R g).val = Y.val * ((ρ g)⁻¹.val)ᵀ * Y⁻¹.val) ∧ ∀ P : Ideal Zb, ∀ X : GL (Fin 2) (Ql l),
       (∀ g ∈ loc k P, (X * ρ g * X⁻¹).val 1 0 = 0) → (∀ g ∈ Ine P ⊓ Gal k, (X * ρ g * X⁻¹).val 1 1 = 1) →
       (∃ g ∈ loc k P, ¬ ‖(X * ρ g * X⁻¹).val 1 1 ^ 2 - 1‖ < 1) → P.IsMaximal → (l : Zb) ∈ P → Ine P ≤ Gal k → IsOrdinaryDistinguished k P r
-def SerreOf : Prop := LiftF → FontaineMazurRankTwo₂ → ShapeO → UniformUnramifiedFieldImplication → FormOfRepresentationOverModel → NumberFieldModelExists → SerreOrd
 def FontaineMazurOrdImplication : Prop := OrdBox → FontaineMazurRankTwo₂ → ShapeO → UniformUnramifiedFieldImplication → FormOfRepresentationOverModel → NumberFieldModelExists → Lat → FontaineMazurOrd
 end TotallyRealModularity
 end
@@ -218,7 +216,6 @@ def SphericalAtResidualPrime : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime]
   (∃ B : Finset ℕ, ∀ P hP, Off B P → Sph π P ∧ UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)) →
   ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P
 def SphLOf : Prop := ResidualPotentialModularityTotallyReal → UnramifiedLiftingStep → RankTwoModularityLifting.AutomaticUnipotence → UnramifiedExtensionKeepsSLTwo → AdequacyOfBigResidualImage → TotallyRealAndCMFunctoriality.FunctorialityTheorems → BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne → CyclicBaseChange.Adj → TrEq → BcX → CuspCM → SphericalAtResidualPrime
-def SerreLOf : Prop := LiftF → FontaineMazurRankTwo₂ → SphericalAtResidualPrime → ShapeO → UniformUnramifiedFieldImplication → FormOfRepresentationOverModel → NumberFieldModelExists → SerreOrdinaryLevelPrimeToP
 def FontaineMazurOrdLatticeImplication : Prop := OrdBox → FontaineMazurRankTwo₂ → SphericalAtResidualPrime → ShapeO → UniformUnramifiedFieldImplication → FormOfRepresentationOverModel → NumberFieldModelExists → Lat → FontaineMazurOrdinaryLevelPrimeToP
 end TotallyRealModularity
 end
@@ -238,13 +235,6 @@ structure LatticeSystemMember {l : ℕ} [Fact l.Prime] (k M : Fld) (a : Ideal Zb
     ∀ φ, IsFrob k P φ → (((ρ φ).val.trace : ℤ_[l]) : ℚ_[l]) = lam (a P)
   ord : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ X : GL (Fin 2) ℤ_[l], (∀ g ∈ loc k P, (X * ρ g * X⁻¹).val 1 0 = 0) ∧
     ∀ g ∈ Ine P ⊓ Gal k, (X * ρ g * X⁻¹).val 1 1 = 1
-def BigImageForLargePrime : Prop := ∀ (k M N : Fld) (a : Ideal Zb → M) (B : Finset ℕ) (b : ℕ), TR k → FiniteDimensional ℚ M →
-  FiniteDimensional ℚ N → (∀ P, IsIntegral ℤ (a P)) →
-  (∀ P : Ideal Zb, P.IsMaximal → Off B P → ∀ (σ : M →+* ℂ) (α : ℂ), α ^ 2 - σ (a P) * α + normOfPlaceUnder k P = 0 → ‖α‖ = √(normOfPlaceUnder k P)) →
-  (¬ ∃ K, IsQuadraticExtensionFld k K ∧ ∃ B' : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B' P → ¬ loc k P ≤ Gal K → a P = 0) →
-  (∀ (l : ℕ) [Fact l.Prime] (lam : M →+* ℚ_[l]), b < l → SplC l N → ∃ ρ, LatticeSystemMember k M a B lam ρ) →
-  ∃ (l : ℕ) (_ : Fact l.Prime) (lam : M →+* ℚ_[l]), b < l ∧ SplC l N ∧ SplC l k ∧ ∀ ρ, LatticeSystemMember k M a B lam ρ → Full k ρ
-def OrdinaryCompatibleSystemImplication : Prop := FontaineMazurOrd → NumberFieldModelExists → BigImageForLargePrime → OrdinaryCompatibleSystemModular
 end TotallyRealModularity
 end
 end
@@ -297,12 +287,6 @@ def LocalCrystallineLiftSplit : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime
 def CrystallineReductionFlat : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)),
   C < l → FiniteDimensional ℚ F → P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal F → IsRep (loc F P) R → IsOpenKernelHom (loc F P) r →
   (∀ g ∈ loc F P, (r g).val.det = eb l g) → DualRed (loc F P) R r → TameTaylorWilesSystems.Box 2 1 F P R → IsFlatOnInertia P r
-def LiftF2 : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (r : Rep 2 (ZMod l)), TR F → C < l → SplC l F →
-  IsBigResidualCyclotomicDet F r → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → IsFlatOnInertia P r) → ∃ R, CrystallineLiftDatum F R r
-def FontaineMazurCrystalline : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l))
-  (r : Rep 2 (ZMod l)), TR F → C < l → SplC l F → CrystallineLiftDatum F R r → IsModularWeightTwo (F := F) ι R
-def FontaineMazurCrystallineImplication : Prop := FontaineMazurFlatLevelPrimeToL → CrystallineReductionFlat → ShapeF → FontaineMazurCrystalline
-def SerreFOf : Prop := LiftF2 → FontaineMazurFlatLevelPrimeToL → ShapeF → FormOfRepresentationOverModel → NumberFieldModelExists → SerreFlat
 end TotallyRealModularity
 end
 end
@@ -765,11 +749,6 @@ theorem fz_of {A : Type} [Monoid A] (M : NumberFieldGaloisModel F k σ τ e) (ρ
 abbrev PulledBackClosureIdeal (τ : Qb ≃+* AlgebraicClosure F) (P : Ideal Zb) : Ideal (𝓞 (AlgebraicClosure F)) :=
   P.comap (HilbertGaloisRepresentation.ContragredientRepresentation.IntegersAlgebraicClosureEquiv τ.symm)
 
-theorem Pm_symm_Pb_eq_self (P : Ideal Zb) : HilbertGaloisRepresentation.ContragredientRepresentation.PrimeImageInClosure τ.symm (PulledBackClosureIdeal τ P) = P := by
-  ext x
-  show HilbertGaloisRepresentation.ContragredientRepresentation.IntegersAlgebraicClosureEquiv τ.symm ((HilbertGaloisRepresentation.ContragredientRepresentation.IntegersAlgebraicClosureEquiv τ.symm).symm x) ∈ P ↔ _
-  rw [RingEquiv.apply_symm_apply]
-
 theorem integerMap_smul_eq_galoisTransport_smul (M : NumberFieldGaloisModel F k σ τ e) (γ : Γ F) (x : 𝓞 (AlgebraicClosure F)) :
     HilbertGaloisRepresentation.ContragredientRepresentation.IntegersAlgebraicClosureEquiv τ.symm (γ • x) = Tm M γ • HilbertGaloisRepresentation.ContragredientRepresentation.IntegersAlgebraicClosureEquiv τ.symm x := by
   have := HilbertGaloisRepresentation.ContragredientRepresentation.T_smul σ.symm τ.symm (h_of M) γ (HilbertGaloisRepresentation.ContragredientRepresentation.IntegersAlgebraicClosureEquiv τ.symm x)
@@ -1087,21 +1066,6 @@ theorem absNorm_eq_and_notMem_sq_of_splitsCompletely {p : ℕ} [Fact p.Prime] (h
     have := fin.le_multiplicity_of_pow_dvd dv
     omega
 
-theorem splits_of {N : Type} [Field N] [NumberField N] (n : N ≃+* k) {p : ℕ} [Fact p.Prime] (h : EllipticTateModule.SplC p k) :
-    Splits N p := by
-  intro v hv
-  let f : 𝓞 N ≃+* 𝓞 k := RingOfIntegers.mapRingEquiv n
-  let u : Pl k := ArtinSatoTate.Tr.plE f v
-  have hI : u.asIdeal = v.asIdeal.map f := (Ideal.map_comap_of_equiv (f := f)).symm
-  have hu : (p : 𝓞 k) ∈ u.asIdeal := by
-    rw [hI]
-    have := Ideal.mem_map_of_mem f hv
-    rwa [map_natCast] at this
-  obtain ⟨a, b⟩ := absNorm_eq_and_notMem_sq_of_splitsCompletely h u hu
-  refine ⟨(ArtinSatoTate.Tr.absNorm_comap f v.asIdeal).symm.trans a, fun c => b ?_⟩
-  rw [hI, ← Ideal.map_pow]
-  have := Ideal.mem_map_of_mem f c
-  rwa [map_natCast] at this
 end TotallyRealModularity.StableLatticeIwasawa
 end
 end

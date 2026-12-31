@@ -422,8 +422,6 @@ theorem p_mem {u : DefiniteUnitaryGroup.FiniteAdelicUnitaryGroup₄ cx.B cx.C} (
   have h := Subgroup.mem_iInf.1 hu.2 w
   exact Subgroup.mem_comap.1 (Subgroup.mem_iInf.1 h hw)
 
-theorem mem_frameLevel_of_mem_levelAtPlaces {u : DefiniteUnitaryGroup.FiniteAdelicUnitaryGroup₄ cx.B cx.C} (hu : u ∈ cx.D0.levelAtPlaces Q J) : u ∈ cx.F.K := hu.1
-
 variable (hadm : IsAdmissibleOpenLevel (PolarisedDeformation.kp K) T Q J η)
 include hadm
 

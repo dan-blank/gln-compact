@@ -8,7 +8,6 @@ import Functoriality.SmallRank.Curves.MoretBailly.TotallyRealField
 import Functoriality.SmallRank.GaloisRepresentations.LiftingRings.FontaineLaffailleStatements
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.TwistAndSplitting
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.DecompositionAndGeometricGroups
-import Functoriality.SmallRank.Statements.FontaineMazur.AnyResidueField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.ResidueFieldAlgebraicallyClosed
 section
 set_option linter.unusedSectionVars false
@@ -1095,15 +1094,6 @@ end TotallyRealModularity.D
 end
 end
 section
-open CharactersWithLocalConditions AutomorphyLiftingStatement
-open EllipticTateModule (IsOpenKernelHom)
-namespace TotallyRealModularity.D
-def LargeImageCriterion : Prop := ∀ (l : ℕ) [Fact l.Prime] (H : Subgroup G) (ρb : Rep 2 (kl l)) (Y : GL (Fin 2) (kl l)), 7 ≤ l → IsHom H ρb →
-  (ρb '' H).Finite → (∀ s : GL (Fin 2) (kl l), s.val.det = 1 → (∀ i j, s.val i j ∈ (⊥ : Subfield (kl l))) →
-    ∃ g ∈ H, Y⁻¹ * ρb g * Y = s) → ∃ k₀ Y', G.HasLargeImage₂ H ρb k₀ Y'
-end TotallyRealModularity.D
-end
-section
 set_option linter.unusedSectionVars false
 open scoped Classical OnePoint
 open OnePoint Finset
@@ -1305,45 +1295,5 @@ theorem core {p : ℕ} [IsAlgClosed k] [CharP k p] (hp : p.Prime) (h5 : 5 ≤ p)
     (pj_of_ratio_mem fun t e => hz _ (hTO _ t1) t (by simpa [smul_some_eq_ite] using e))
   exact ⟨e, e0, by simpa [Fin.forall_fin_two, and_assoc] using h⟩
 end TotallyRealModularity.D.h
-namespace TotallyRealModularity.D
-open CharactersWithLocalConditions AutomorphyLiftingStatement h
-theorem largeImageCriterion_holds : LargeImageCriterion := by
-  intro l _ H ρb Y h7 hh hf hS
-  have : CharP (kl l) l := AutomorphicRepresentationsGL.LB.char_kl
-  have : IsAlgClosed (kl l) := ValuationSubring.isAlgClosed_residueField _
-  have r1 : ρb 1 = 1 := by simpa using hh 1 (one_mem H) 1 (one_mem H)
-  let K : Subgroup (GL (Fin 2) (kl l)) :=
-    { carrier := {s | ∃ g ∈ H, Y⁻¹ * ρb g * Y = s}
-      one_mem' := ⟨1, one_mem H, by simp [r1]⟩
-      mul_mem' := by
-        rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
-        exact ⟨a * b, mul_mem ha hb, by rw [hh a ha b hb]; group⟩
-      inv_mem' := by
-        rintro _ ⟨a, ha, rfl⟩
-        refine ⟨a⁻¹, inv_mem ha, ?_⟩
-        rw [show ρb a⁻¹ = (ρb a)⁻¹ from eq_inv_of_mul_eq_one_left (by rw [← hh _ (inv_mem ha) a ha, inv_mul_cancel, r1])]
-        group }
-  have : Finite K := (hf.image fun s => Y⁻¹ * s * Y).subset (by rintro _ ⟨g, hg, rfl⟩; exact ⟨_, ⟨g, hg, rfl⟩, rfl⟩)
-  obtain ⟨F, hF, h1, h2⟩ := core (H := K) (p := l) Fact.out (by omega) fun a b c d ha hb hc hd e =>
-    ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![a, b; c, d] (by simp [e]),
-      hS _ (by simpa using e) (by simp [Fin.forall_fin_two, ha, hb, hc, hd]), rfl⟩
-  refine ⟨F, Y, hF, fun s hs => ?_, fun g hg => ?_⟩
-  · obtain ⟨_, ⟨g, hg, rfl⟩, e⟩ := h1 _ _ _ _ (s.val 0 0).2 (s.val 0 1).2 (s.val 1 0).2 (s.val 1 1).2
-      (by rw [Matrix.det_fin_two] at hs; exact_mod_cast hs)
-    refine ⟨g, hg, ?_⟩
-    rw [G.em, show Matrix.GeneralLinearGroup.map F.subtype s = Y⁻¹ * ρb g * Y from
-      Units.ext ((Matrix.eta_fin_two _).trans e.symm)]
-    group
-  · obtain ⟨e, e0, he⟩ := h2 _ ⟨g, hg, rfl⟩
-    let M : Matrix (Fin 2) (Fin 2) F := Matrix.of fun i j => ⟨_, he i j⟩
-    have eM : (Y⁻¹ * ρb g * Y).val = e • M.map F.subtype := by
-      ext i j; exact (mul_div_cancel₀ _ e0).symm
-    have d0 : M.det ≠ 0 := fun d0 => (Y⁻¹ * ρb g * Y).det_ne_zero (by
-      rw [eM, Matrix.det_smul, ← RingHom.mapMatrix_apply, ← RingHom.map_det, d0, map_zero, mul_zero])
-    refine ⟨e, Matrix.GeneralLinearGroup.mkOfDetNeZero M d0, ?_⟩
-    change _ = e • (Y.val * M.map F.subtype * (Y⁻¹).val)
-    rw [← smul_mul_assoc, ← mul_smul_comm, ← eM, ← Units.val_mul, ← Units.val_mul]
-    congr 1; group
-end TotallyRealModularity.D
 end
 end

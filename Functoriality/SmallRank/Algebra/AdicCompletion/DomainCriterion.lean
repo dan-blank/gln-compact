@@ -7,61 +7,6 @@ namespace FontaineMazurTheory
 def Crit {R : Type*} [CommRing R] (I : Ideal R) : Prop :=
   ∀ i j : ℕ, ∃ N : ℕ, ∀ a b : R, a * b ∈ I ^ N → a ∈ I ^ i ∨ b ∈ I ^ j
 
-theorem isDomain_adicCompletion {R : Type*} [CommRing R] (I : Ideal R) (hI : I ≠ ⊤)
-    (h : Crit I) : IsDomain (AdicCompletion I R) := by
-  have key : ∀ (x : AdicCompletion.AdicCauchySequence I R) (i N : ℕ), i ≤ N → x N ∈ I ^ i →
-      AdicCompletion.evalₐ I i (AdicCompletion.mkₐ I x) = 0 := by
-    intro x i N hN hx
-    rw [AdicCompletion.evalₐ_mkₐ, ← AdicCompletion.Ideal.mk_eq_mk I hN x]
-    exact Ideal.Quotient.eq_zero_iff_mem.2 hx
-  have hnt : Nontrivial (AdicCompletion I R) := by
-    have : Nontrivial (R ⧸ I) := Ideal.Quotient.nontrivial_iff.2 hI
-    exact (AdicCompletion.evalOneₐ I).toRingHom.domain_nontrivial
-  have hnz : NoZeroDivisors (AdicCompletion I R) := by
-    refine ⟨fun {x y} hxy => ?_⟩
-    by_contra hne
-    push Not at hne
-    obtain ⟨hx, hy⟩ := hne
-    obtain ⟨x, rfl⟩ := AdicCompletion.mk_surjective I R x
-    obtain ⟨y, rfl⟩ := AdicCompletion.mk_surjective I R y
-    have hx' : ∃ i, AdicCompletion.evalₐ I i (AdicCompletion.mkₐ I x) ≠ 0 := by
-      by_contra hc
-      push Not at hc
-      exact hx (AdicCompletion.ext_evalₐ fun n => by rw [map_zero]; exact hc n)
-    have hy' : ∃ i, AdicCompletion.evalₐ I i (AdicCompletion.mkₐ I y) ≠ 0 := by
-      by_contra hc
-      push Not at hc
-      exact hy (AdicCompletion.ext_evalₐ fun n => by rw [map_zero]; exact hc n)
-    obtain ⟨i, hi⟩ := hx'
-    obtain ⟨j, hj⟩ := hy'
-    obtain ⟨N, hN⟩ := h i j
-    have h0 : AdicCompletion.evalₐ I (N + i + j) (AdicCompletion.mkₐ I (x * y)) = 0 := by
-      rw [map_mul]
-      change AdicCompletion.evalₐ I (N + i + j)
-        (AdicCompletion.mk I R x * AdicCompletion.mk I R y) = 0
-      rw [hxy, map_zero]
-    rw [AdicCompletion.evalₐ_mkₐ, AdicCompletion.mul_apply] at h0
-    have h1 : x (N + i + j) * y (N + i + j) ∈ I ^ N :=
-      Ideal.pow_le_pow_right (by omega) (Ideal.Quotient.eq_zero_iff_mem.1 h0)
-    rcases hN _ _ h1 with h2 | h2
-    · exact hi (key x i _ (by omega) h2)
-    · exact hj (key y j _ (by omega) h2)
-  exact NoZeroDivisors.to_isDomain _
-
-theorem Crit.localization {R : Type*} [CommRing R] {I : Ideal R} [I.IsMaximal] (h : Crit I)
-    (S : Type*) [CommRing S] [Algebra R S] [IsLocalization.AtPrime S I] [IsLocalRing S] :
-    Crit (IsLocalRing.maximalIdeal S) := by
-  intro i j
-  obtain ⟨N, hN⟩ := h i j
-  refine ⟨N, fun a b hab => ?_⟩
-  obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective I.primeCompl a
-  obtain ⟨⟨b, t⟩, rfl⟩ := IsLocalization.mk'_surjective I.primeCompl b
-  simp only at hab ⊢
-  rw [← IsLocalization.mk'_mul] at hab
-  simp only [IsLocalization.mk'_mem_iff, ← Ideal.mem_under,
-    IsLocalization.AtPrime.under_maximalIdeal_pow I] at hab ⊢
-  exact hN a b hab
-
 theorem dvd_of_pow_dvd_mul {R : Type*} [CommRing R] {p x : R} (hp : p ∈ nonZeroDivisors R)
     (hx : ∀ a, p ∣ x * a → p ∣ a) (n : ℕ) (a : R) (h : p ^ n ∣ x * a) : p ^ n ∣ a := by
   induction n generalizing a with
@@ -274,26 +219,6 @@ theorem Hyp.sub_one_dvd (H : Hyp 𝒜 ϖ T m c e) (g : A)
     (dvd_gradedProj_of_sub_one_mul 𝒜 H.T_mem H.m_pos (fun _ => algebraMap O A ϖ) (fun _ => dvd_rfl)
       (fun _ => H.T_dvd) g h)
 
-theorem Hyp.fib_nontrivial (H : Hyp 𝒜 ϖ T m c e) : Nontrivial (Fib ϖ T) := by
-  rw [Ideal.Quotient.nontrivial_iff, Ne, Ideal.eq_top_iff_one, Ideal.mem_span_pair]
-  rintro ⟨a, g, h⟩
-  have h1 : (T - 1) * g = 1 - algebraMap O A ϖ * a := by linear_combination h
-  have h2 : algebraMap O A ϖ ∣ g := by
-    refine H.sub_one_dvd g fun d => ?_
-    have hm := H.m_pos
-    rw [h1, map_sub, gradedProj_of_mem_ne 𝒜 (SetLike.one_mem_graded 𝒜) (by omega), zero_sub, dvd_neg]
-    exact algebraMap_dvd_gradedProj 𝒜 _ (dvd_mul_right _ _)
-  have h3 : algebraMap O A ϖ ∣ 1 := by
-    rw [← h]
-    exact dvd_add (dvd_mul_left _ _) (h2.mul_right _)
-  have h4 := algebraMap_dvd_gradedProj 𝒜 0 h3
-  obtain ⟨b, hb⟩ := h3
-  have h5 := congrArg (pr 𝒜 0) hb
-  rw [gradedProj_algebraMap_mul, gradedProj_of_mem 𝒜 (SetLike.one_mem_graded 𝒜)] at h5
-  obtain ⟨r, hr⟩ := H.zero_surj _ (proj_mem₂ 𝒜 0 b)
-  rw [← hr, ← map_mul, ← map_one (algebraMap O A)] at h5
-  exact H.unif.not_isUnit (IsUnit.of_mul_eq_one r (H.zero_inj h5).symm)
-
 theorem pi_pow (c : Oˣ) (ϖ : O) (e k : ℕ) :
     algebraMap O A (((c : O) * ϖ ^ e) ^ k) =
       algebraMap O A ((c : O) ^ k) * algebraMap O A ϖ ^ (e * k) := by
@@ -461,14 +386,6 @@ theorem Hyp.mem_of_psi_dvd (H : Hyp 𝒜 ϖ T m c e) (n : ℕ) : ∃ j, ∀ b : 
   rw [h2]
   exact h1
 
-theorem Hyp.mB_ne_top_of_hyp (H : Hyp 𝒜 ϖ T m c e) : uniformizerIrrelevantIdealImage 𝒜 ϖ T ((c : O) * ϖ ^ e) m ≠ ⊤ := by
-  intro h
-  have := H.fib_nontrivial
-  have h1 := H.psi_dvd 1 1 (by rw [pow_one, h]; trivial)
-  rw [pow_one, map_one, ← map_one (Ideal.Quotient.mk (Ideal.span {T - 1})), dvd_iff_fib,
-    map_one] at h1
-  exact one_ne_zero h1
-
 theorem Hyp.crit (H : Hyp 𝒜 ϖ T m c e) [IsDomain (Fib ϖ T)] :
     Crit (uniformizerIrrelevantIdealImage 𝒜 ϖ T ((c : O) * ϖ ^ e) m) := by
   intro i j
@@ -485,50 +402,9 @@ theorem Hyp.crit (H : Hyp 𝒜 ϖ T m c e) [IsDomain (Fib ϖ T)] :
   rw [dvd_iff_fib, dvd_iff_fib]
   exact mul_eq_zero.1 hxy
 
-theorem Hyp.mB_isMaximal_of_isDiscreteValuationRing [IsDomain O] [IsDiscreteValuationRing O] (H : Hyp 𝒜 ϖ T m c e) :
-    (uniformizerIrrelevantIdealImage 𝒜 ϖ T ((c : O) * ϖ ^ e) m).IsMaximal := by
-  have hA : (mA 𝒜 ϖ).IsMaximal := by
-    rw [Ideal.isMaximal_iff]
-    refine ⟨fun h => H.mB_ne_top_of_hyp ?_, fun J x hJ hx hxJ => ?_⟩
-    · rw [uniformizerIrrelevantIdealImage, (Ideal.eq_top_iff_one _).2 h, Ideal.map_top]
-    · obtain ⟨s, hs, hgen⟩ := H.gen
-      obtain ⟨r, hr⟩ := exists_add_span hgen x
-      have hr' : x - algebraMap O A r ∈ mA 𝒜 ϖ :=
-        Ideal.span_mono (fun g hg => Or.inr (hs g hg)) hr
-      have hu : IsUnit r := by
-        by_contra hu
-        have h1 : r ∈ IsLocalRing.maximalIdeal O := hu
-        rw [H.unif.maximalIdeal_eq, Ideal.mem_span_singleton] at h1
-        obtain ⟨t, rfl⟩ := h1
-        have h2 : algebraMap O A (ϖ * t) ∈ mA 𝒜 ϖ := by
-          rw [map_mul]
-          exact Ideal.mul_mem_right _ _ (Ideal.subset_span (Or.inl rfl))
-        exact hx (by simpa only [sub_add_cancel] using Ideal.add_mem _ hr' h2)
-      have h3 : algebraMap O A r ∈ J := by
-        simpa only [sub_sub_cancel] using J.sub_mem hxJ (hJ hr')
-      exact (Ideal.eq_top_iff_one J).1 (J.eq_top_of_isUnit_mem h3 (hu.map _))
-  exact (Ideal.map_eq_top_or_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective
-    hA).resolve_left H.mB_ne_top_of_hyp
-
 end
 
 universe u v
-
-theorem lemmaG : AdicCompletionOfGradedFibre.{u, v} := by
-  intro O A _ _ _ _ _ 𝒜 _ ϖ T m c e H hF
-  have hmax := H.mB_isMaximal_of_isDiscreteValuationRing
-  exact ⟨isDomain_adicCompletion _ H.mB_ne_top_of_hyp H.crit, hmax,
-    isDomain_adicCompletion _ (IsLocalRing.maximalIdeal.isMaximal _).ne_top
-      (H.crit.localization _)⟩
-
-theorem fibNonzero : FibNonzero.{u, v} := by
-  intro O A _ _ _ _ _ 𝒜 _ ϖ T m c e H
-  exact H.fib_nontrivial
-
-theorem lemmaG' : LemmaG'.{u, v} := by
-  intro O A _ _ _ _ _ 𝒜 _ ϖ T m c e H hF
-  have := H.fib_nontrivial
-  exact lemmaG O A 𝒜 ϖ T m c e H (hF.resolve_right (not_subsingleton _))
 
 end FontaineMazurTheory
 

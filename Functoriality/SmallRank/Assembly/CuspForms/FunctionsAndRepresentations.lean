@@ -354,7 +354,6 @@ open WeilDeligneTheory (ptV)
 namespace Ba
 
 theorem firstExponents_add (a b : Multiset (ℤ × ℂ)) : pz (a + b) = pz a + pz b := by simp [pz]
-theorem secondExponents_add (a b : Multiset (ℤ × ℂ)) : antiholomorphicExponents (a + b) = antiholomorphicExponents a + antiholomorphicExponents b := by simp [antiholomorphicExponents]
 theorem restrictRealComplex_add (a b : Multiset (SymmetricPowerDeduction.RI × ℝ)) : restrictRealParameterToComplex (a + b) = restrictRealParameterToComplex a + restrictRealParameterToComplex b := by simp [restrictRealParameterToComplex]
 theorem firstExponents_bind {ι : Type} (S : Multiset ι) (f : ι → Multiset (ℤ × ℂ)) :
     pz (S.bind f) = S.bind fun p => pz (f p) := by
@@ -676,9 +675,6 @@ def UnitaryJacquetSupportExponentZero : Prop := ∀ (k : Fld) [NumberField k] (�
   ∀ a ∈ SymmetricPowerDeduction.Loc.sup ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v), a.2 = 0
 def R3u (F : Type) [Field F] [NumberField F] : Prop := ∀ π : UC F, (∃ v, HasUnitaryJacquetExponents (π.1.2.loc v)) → TpR π
 def T3u : Prop := ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] (σ : k ≃+* K), R3u k → R3u K
-def Dn' : Prop := ∀ (K : Type) [Field K] [NumberField K] (f : Form K), ∃ π : UC K, π.1.1 = f.n ∧
-  (∀ v, HasUnitarySupercuspidalSupport v f.φ → HasUnitaryJacquetExponents (π.1.2.loc v)) ∧ (TpR π → f.Bounds)
-def AsDn' : Prop := Down → HkL → SatakeLocalComponentProperties → LinkedFormLocalComparison → JacquetContractingOperatorEigenvalueBound → LocalUnitarySupportTransfer → Dn'
 end RamanujanSelberg
 end
 end
@@ -1196,7 +1192,6 @@ def PullbackSesquilinearForm₂ (τ : (GK K n → ℂ) →ₗ[ℂ] Lp ℂ 2 (nu 
   LinearMap.mk₂'ₛₗ (RingHom.id ℂ) (starRingEnd ℂ) (fun a b => inner ℂ (τ b) (τ a))
     (fun a b c => by simp [inner_add_right]) (fun c a b => by simp [inner_smul_right])
     (fun a b c => by simp [inner_add_left]) (fun c a b => by simp [inner_smul_left])
-theorem pullbackSesquilinearForm_apply (a b) : PullbackSesquilinearForm₂ τ a b = inner ℂ (τ b) (τ a) := rfl
 end RamanujanSelberg.SquareIntegrableTranslateSpan
 end
 end

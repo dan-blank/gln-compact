@@ -75,8 +75,6 @@ def hF : AdelicUnitaryNN E n →* AdelicUnitaryNN E n := ((Units.map (matrixFini
   · rw [Matrix.map_mul, Matrix.map_mul, conjTranspose_map _ (eC_map_star w), map_eC_finitePart_eq_one]; simp
   · rw [Matrix.map_mul, Matrix.map_mul, conjTranspose_map _ (adeleProjection_star v), map_prA_finitePart, ← conjTranspose_map _ (adeleProjection_star v),
       ← Matrix.map_mul, ← Matrix.map_mul, h]
-theorem mat_hI (g : AdelicUnitaryNN E n) : UnitaryLift.mat (hI g) = mI (UnitaryLift.mat g) := rfl
-theorem mat_hF (g : AdelicUnitaryNN E n) : UnitaryLift.mat (hF g) = mF (UnitaryLift.mat g) := rfl
 def pCH (w : AutomorphicRepresentationsGL.CP E) : AdelicUnitaryNN E n →* EvenUnitaryGroup n ℂ := mapH (eC w) (eC_map_star w)
 theorem pC_emb_eq_emb_pCH (w : AutomorphicRepresentationsGL.CP E) (h : AdelicUnitaryNN E n) : archimedeanProjection w (emb h) = emb (pCH w h) := map_emb _ _ h
 theorem adelicUnitaryNN_ext₂ {g g' : AdelicUnitaryNN E n} (h1 : ∀ w, pCH w g = pCH w g') (h2 : ∀ v, evenFinitePlaceProjection v g = evenFinitePlaceProjection v g') : g = g' :=
@@ -289,7 +287,6 @@ theorem siegelHeight_mul_of_mem_rational_of_mem_parabolic (hs : SiegelHeightProp
   rw [e, hs.2.2.2.1 _ _ (iH_rad ha), adL_ratG_eq_one, one_mul]
 theorem siegelHeight_rationalParabolic_mul (hs : SiegelHeightProperties E n) {p : ΓH E n} (hp : p ∈ PΓ E n) (g : AdelicUnitaryNN E n) : hH (p.1 * g) = hH g :=
   siegelHeight_mul_of_mem_rational_of_mem_parabolic hs p.2 (mem_PΓ.1 hp) g
-theorem siegelHeight_pos₃ (hs : SiegelHeightProperties E n) (g : AdelicUnitaryNN E n) : 0 < hH g := hs.2.1 g
 theorem w0_Γ : (w0 n (AdeleRingProduct E))⁻¹ ∈ ΓH E n := inv_mem (iH_w0 (E := E) (n := n) ▸ UnitaryWhittaker.SiegelBruhatDecomposition.iH_mem _)
 def qd (δ : (ΓH E n).subgroupOf (SiegelUnipotentRadical n (AdeleRingProduct E))) : RationalSiegelCosets E n :=
   Quotient.mk'' (⟨(w0 n (AdeleRingProduct E))⁻¹ * δ.1.1, mul_mem w0_Γ (Subgroup.mem_subgroupOf.1 δ.2)⟩ : ΓH E n)

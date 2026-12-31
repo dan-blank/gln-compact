@@ -50,8 +50,6 @@ section
 open S
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (d : LatticeDatumChoices E n) (δ : (A0 E n).I → Type)
   [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (i : (A0 E n).I)
-theorem placeKernelOperator_eq (μ : Measure (GC (n + 1))) (i) (B : GC (n + 1) → CochainMatrix (n + 1) (δ i)) (c : GlobalCochainSpace d δ) :
-    placeKernelOperator d μ i B c = PI.opG (D := fun j => CochainIndex (n + 1) (δ j)) (L2A d) (jP d) μ i B c := rfl
 abbrev piP : UnitaryContinuousRep (GC (n + 1)) := PI.tau (D := fun j => CochainIndex (n + 1) (δ j)) (L2A d) (jP d) i (continuous_jP d i)
 abbrev eP : GlobalCochainSpace d δ ≃ₗᵢ[ℂ] CH (piP d δ i) (δ i) := PI.eI (D := fun j => CochainIndex (n + 1) (δ j)) (L2A d) (jP d) i (continuous_jP d i)
 theorem c1 (μ : Measure (GC (n + 1))) (B : GC (n + 1) → CochainMatrix (n + 1) (δ i)) (hB : ∀ P Q, Integrable (fun x => B x P Q) μ)
@@ -71,17 +69,7 @@ theorem c3 (μ : Measure (GC (n + 1))) (hμ : μ.IsHaarMeasure) {j} (hj : j ≠ 
       (fun x g => jP_comm_of_ne d hj x g) g v,
     fun c => PI.cl3 (D := fun j => CochainIndex (n + 1) (δ j)) (σ := L2A d) (jj := jP d) (i := i) (hc := continuous_jP d i)
       (hj := hj) (hcj := continuous_jP d j) (ker_int hk hμ) c⟩
-theorem c4 (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ) : ∃ A : (piP d δ i).E →L[ℂ] (piP d δ i).E,
-      (∀ g v, A ((piP d δ i).ρ g v) = (piP d δ i).ρ g (A v)) ∧
-      ∀ c, eP d δ i (opFin d δ φ c) = cwL (CochainIndex (n + 1) (δ i)) A (eP d δ i c) :=
-  ⟨PI.CoordinatewiseOperator (D := fun j => CochainIndex (n + 1) (δ j)) (L2A d) (jP d) i (continuous_jP d i) (SimpleTraceFormula.Op (L2f d) d.μf φ),
-    fun g v => PI.Ac_comm (D := fun j => CochainIndex (n + 1) (δ j)) (σ := L2A d) (jj := jP d) (i := i) (hc := continuous_jP d i)
-      (fun g v => PI.op_comm (L2A d) (Glob.j2 d.g) _ d.μf φ (jP d i g) (fun x => j2_comm d x _) v) g v,
-    fun c => PI.cl4 (D := fun j => CochainIndex (n + 1) (δ j)) (σ := L2A d) (jj := jP d) (i := i) (hc := continuous_jP d i) _ c⟩
 end
-theorem placeIso2R : PlaceIso2R := fun E _ _ n d δ _ _ w μ hμ i => ⟨piP d δ i, eP d δ i,
-  fun B hB c => c1 d δ i μ B hB c, fun c => c2 d δ i (w i) c,
-  fun j hj B hk => c3 d δ i μ hμ hj (w j) B hk, fun φ => c4 d δ i φ⟩
 end TwistedTraceFormula
 end
 end

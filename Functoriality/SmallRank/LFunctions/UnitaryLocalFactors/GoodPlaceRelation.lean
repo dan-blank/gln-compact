@@ -156,7 +156,6 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
 theorem abA_cS : abA (cS n (SemilocalCompletion v)) = 1 := by
   refine Finset.prod_eq_one fun w _ => ?_
   simp [cS, diagonalGL_val, det_diagonal]
-theorem absDet_tau_tau (a : LocalSiegelLevi n v) : abA (tau (tau a)) = abA a := by rw [tau_tau, absDet_mul₂, abA_cS, one_mul]
 end UnitaryLift.Pk
 end
 end
@@ -381,8 +380,6 @@ theorem zetaIntegral_rightTranslate_invariant (hIw : IwasawaProperties n v) {W :
   exact ⟨by unfold zetaIntegrandNorm; rw [e]; exact key.1, fun hn => by unfold EvenUnitaryZetaIntegral; rw [e]; exact key.2 hn⟩
 theorem evenUnitaryZetaIntegral_congr {W : LocalOddUnitary n v → ℂ} {f g : LocalEvenUnitary n v → FnL n v} (h : ∀ x, f x 1 = g x 1) : EvenUnitaryZetaIntegral W f = EvenUnitaryZetaIntegral W g := by
   unfold EvenUnitaryZetaIntegral; simp only [h]
-theorem zetaIntegrandNorm_congr₂ {W : LocalOddUnitary n v → ℂ} {f g : LocalEvenUnitary n v → FnL n v} (h : ∀ x, f x 1 = g x 1) : zetaIntegrandNorm W f = zetaIntegrandNorm W g := by
-  unfold zetaIntegrandNorm; simp only [h]
 theorem evenUnitaryZetaIntegral_smul (W : LocalOddUnitary n v → ℂ) (c : ℂ) (f : LocalEvenUnitary n v → FnL n v) : EvenUnitaryZetaIntegral W (c • f) = c * EvenUnitaryZetaIntegral W f := by
   simp only [EvenUnitaryZetaIntegral, doubleCosetIntegral, Pi.smul_apply, smul_eq_mul, ← tsum_mul_left]
   refine tsum_congr fun d => ?_

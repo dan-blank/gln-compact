@@ -224,12 +224,6 @@ theorem S2_inv {g : FiniteAdelicGL2 d.K} {ν : (RationalFiniteAdeles d.K)ˣ} (hg
   rw [map_inv, map_inv, map_inv]
   conv_rhs => rw [← hg]
   rw [_root_.mul_inv_rev, ← map_inv (GeneralLinearGroup.scalar _), sc_comm]
-theorem S2_uniq {g : FiniteAdelicGL2 d.K} {ν μ : (RationalFiniteAdeles d.K)ˣ} (hν : S2 d g ν) (hμ : S2 d g μ) : ν = μ := by
-  unfold S2 at *
-  have e := congrArg (fun x : FiniteAdelicGL2 d.K => x.val 0 0) (mul_left_cancel (hν.trans hμ.symm))
-  simp only [GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply_eq] at e
-  exact Units.ext (Subtype.ext (by simpa using e))
-theorem S2_one : S2 d 1 1 := by simp [S2]
 theorem hs {R : Type} [CommRing R] (a : R) : Matrix.scalar (Fin 2) a = a • (1 : Matrix (Fin 2) (Fin 2) R) := by
   rw [Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
 theorem S2_iff {g : FiniteAdelicGL2 d.K} {ν : (RationalFiniteAdeles d.K)ˣ} :
@@ -283,7 +277,6 @@ def eGam : Γ ≃* p.ker × H where
     change (i (p (i x.2 * x.1.1)))⁻¹ * (i x.2 * x.1.1) = x.1.1
     rw [e, inv_mul_cancel_left]
   map_mul' g g' := Prod.ext (Subtype.ext (rG_map_mul hI hc g g')) (map_mul _ _ _)
-theorem eGam_s (g : Γ) : (eGam hI hc g).2 = p g := rfl
 theorem eGam_val (g : Γ) : (eGam hI hc g).1.1 = rG p i g := rfl
 theorem eGam_H (h : p.ker) : eGam hI hc h.1 = (h, 1) := by
   refine Prod.ext (Subtype.ext ?_) h.2
@@ -476,18 +469,11 @@ theorem Xs_mul_of_Xs {x y : Ad d.K ⊗[d.K] A.B} (hx : IsOneScalarTensor x) (hy 
   obtain ⟨h1, a, h2⟩ := hx
   obtain ⟨h3, b, h4⟩ := hy
   exact ⟨by rw [map_mul, h1, h3, one_mul], a * b, by rw [map_mul, h2, h4, Algebra.TensorProduct.tmul_mul_tmul, one_mul]⟩
-theorem Ms_one_matrix : IsOneScalarMatrix (s := s) 1 := ⟨by simp, 1, by simp⟩
-theorem Ms_mul_of_Ms {M N : Matrix (Fin 2) (Fin 2) (Ad d.K)} (hM : IsOneScalarMatrix (s := s) M) (hN : IsOneScalarMatrix (s := s) N) : IsOneScalarMatrix (s := s) (M * N) := by
-  obtain ⟨h1, a, h2⟩ := hM
-  obtain ⟨h3, b, h4⟩ := hN
-  exact ⟨by rw [mp_mul, h1, h3, one_mul], a * b, by rw [mp_mul, h2, h4]; simp [smul_smul, mul_comm]⟩
 variable {f} (hf : f 1 = 1)
 include hf in
 theorem lam_c {u : Pl d.K} {x : Ad d.K ⊗[d.K] A.B} {a : Ew d.K u} (h : pr A.B u x = a ⊗ₜ 1) :
     ev u (linearFormBaseChange f (Ad d.K) x) = a := by
   rw [ev_lam, h, lam_tmul, hf, one_smul]
-include hs in
-theorem isOneScalarMatrix_transport (x : Ad d.K ⊗[d.K] A.B) : IsOneScalarMatrix (s := s) (T D f x) := ⟨T_s hs D f x, _, T_c hs D f x⟩
 include hs in
 theorem isOneScalarTensor_inverse_transport (M : Matrix (Fin 2) (Fin 2) (Ad d.K)) : IsOneScalarTensor (T' D M) := ⟨T'_s hs D M, _, T'_c hs D M⟩
 include hs hf in
@@ -682,7 +668,6 @@ def TrivialAtPlaceEquiv : TrivialComponentSubgroup₃ A ≃* H2 d s where
   left_inv δ := Subtype.ext (Subtype.ext (Units.ext (T'_T hs D hf (Xs_of_Lg δ))))
   right_inv h := Subtype.ext (Subtype.ext (Units.ext (T_T' hs D hf (isOneScalarMatrix_of_H2 K h))))
   map_mul' δ ε := Subtype.ext (Subtype.ext (Units.ext (T_mul hs D hf (Xs_of_Lg δ) (Xs_of_Lg ε))))
-theorem TL_val_eq_T (δ : TrivialComponentSubgroup₃ A) : (TrivialAtPlaceEquiv hs D hf K δ).1.1.val = T D f δ.1.1.val := rfl
 theorem cT : Continuous (T D f) := by
   have : IsModuleTopology (Ad d.K) (Ad d.K ⊗[d.K] A.B) := ⟨rfl⟩
   have : IsModuleTopology (Ad d.K) (Matrix (Fin 2) (Fin 2) (Ad d.K)) :=
@@ -1375,11 +1360,6 @@ theorem exists_pow_mem_WM (c : (Ad k)ˣ) (h : ∀ v, Valued.v ((c : Ad k) v) = 1
   rcases lt_or_gt_of_ne hij with h' | h'
   · exact key i j h' e
   · exact key j i h' e.symm
-theorem exists_pow_mem_open_of_valuation_eq_one (V : Subgroup (Ad k)ˣ) (hV : (V : Set (Ad k)ˣ) ∈ 𝓝 1) (c : (Ad k)ˣ)
-    (h : ∀ v, Valued.v ((c : Ad k) v) = 1) : ∃ m, 0 < m ∧ c ^ m ∈ V := by
-  obtain ⟨M, hM, hs⟩ := UnitarySimilitudeShimura.Ex.nb1 hV
-  obtain ⟨m, hm, hc⟩ := exists_pow_mem_WM c h hM
-  exact ⟨m, hm, hs hc⟩
 theorem ex_pi (s : Pl k) : ∃ π : 𝓞 k, π ≠ 0 ∧ π ∈ s.asIdeal ∧ ∀ u : Pl k, u ≠ s → π ∉ u.asIdeal := by
   have hI : s.asIdeal ∈ nonZeroDivisors (Ideal (𝓞 k)) := mem_nonZeroDivisors_of_ne_zero s.ne_bot
   set h := Fintype.card (ClassGroup (𝓞 k))

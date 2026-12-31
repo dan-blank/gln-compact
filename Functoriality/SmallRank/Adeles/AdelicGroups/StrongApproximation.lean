@@ -17,18 +17,6 @@ instance compactSpace_finiteMaximalCompact : CompactSpace (Kf (F := F) S0 n) := 
 instance compactSpace_finiteLevelSp (m) : CompactSpace (KfG (F := F) S0 n m) := isCompact_iff_compactSpace.1 (isCompact_adelicCongruenceSp m)
 instance compactSpace_finiteLevelGL {ι : Type} [Fintype ι] [DecidableEq ι] (m) : CompactSpace (KfL (F := F) S0 ι m) :=
   isCompact_iff_compactSpace.1 (isCompact_adelicCongruenceGL m)
-theorem congruenceSubgroupSp_le_maximalCompact (m) : KfG S0 n m ≤ Kf (F := F) S0 n := Kf_eq (F := F) ▸ antitone_adelicCongruenceSp zero_le
-theorem finitePlaceEmbeddingSp_mem_compact_iff {v : Pf F S0} {g : Sp n (Fv F v.1)} : finitePlaceEmbeddingSp v g ∈ Kf S0 n ↔ g ∈ Kv n v.1 :=
-  mem_Kf.trans ⟨fun h => eval_finitePlaceEmbeddingSp_self v g ▸ h v, fun h v' => by
-    by_cases e : v' = v
-    · subst e; rwa [eval_finitePlaceEmbeddingSp_self]
-    · rw [eval_finitePlaceEmbeddingSp_of_ne e]; exact one_mem _⟩
-theorem commute_finitePlaceEmbeddingSp {v v' : Pf F S0} (h : v ≠ v') (g : Sp n (Fv F v.1)) (g' : Sp n (Fv F v'.1)) :
-    Commute (finitePlaceEmbeddingSp v g) (finitePlaceEmbeddingSp v' g') := finiteAdelicSp_ext fun u => by
-  rw [spMap_mul, spMap_mul]
-  by_cases hu : u = v
-  · rw [eval_finitePlaceEmbeddingSp_of_ne (v := v') (hu ▸ h)]; simp
-  · rw [eval_finitePlaceEmbeddingSp_of_ne hu]; simp
 theorem embG_mem_unipotentRadicalSp {wt} {v : Pf F S0} {g : Sp n (Fv F v.1)} (h : g ∈ unipotentRadicalSp wt (Fv F v.1)) :
     finitePlaceEmbeddingSp v g ∈ unipotentRadicalSp wt (Af F S0) := by
   refine mem_unipotentRadicalSp.2 (radical_iff_forall_finiteAdeleEval.2 fun v' => ?_)
@@ -65,8 +53,6 @@ theorem continuous_sPlaceEmbeddingSp (v : S0) : Continuous (jS v : Sp n (Fv F v.
   unfold jS
   refine (continuous_const.prodMk ?_).prodMk continuous_const
   convert continuous_mulSingle (A := fun v : S0 => Sp n (Fv F v.1)) v
-theorem realPlaceEmbeddingSp_mul (w : InfinitePlace F) (g h : Sp n ℝ) : (realPlaceEmbeddingSp w (g * h) : GA F S0 n) = realPlaceEmbeddingSp w g * realPlaceEmbeddingSp w h := by
-  simp [realPlaceEmbeddingSp, Pi.mulSingle_mul]
 theorem jS_map_mul (v : S0) (g h : Sp n (Fv F v.1)) : (jS v (g * h) : GA F S0 n) = jS v g * jS v h := by
   simp [jS, Pi.mulSingle_mul]
 instance discSubOf {G : Type} [Group G] [TopologicalSpace G] (Γ U : Subgroup G) [DiscreteTopology Γ] :
@@ -74,8 +60,6 @@ instance discSubOf {G : Type} [Group G] [TopologicalSpace G] (Γ U : Subgroup G)
   DiscreteTopology.of_continuous_injective (f := fun x => (⟨x.1.1, x.2⟩ : Γ))
     ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)
     fun _ _ h => Subtype.ext (Subtype.ext (Subtype.mk.inj h))
-theorem ιG_finite {K : Set (GA F S0 n)} (hK : IsCompact K) : {γ : Sp n F | ιG S0 γ ∈ K}.Finite :=
-  ΓG_finite hK
 section
 variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 def radBEquiv (n : ℕ) (A : Type) [CommRing A] : (unitriangularSubgroup (Fin n) A × Sym n A) ≃ unipotentRadicalSp (wtB n) A :=
@@ -107,8 +91,6 @@ def radBHomeo (n : ℕ) (A : Type) [CommRing A] [TopologicalSpace A] [IsTopologi
       (b := fun x => ((radBEquiv n A).symm x).2) (continuous_subtype_val.congr fun x =>
         congrArg Subtype.val ((radBEquiv n A).apply_symm_apply x).symm)
     exact (h.1.subtype_mk fun x => ((radBEquiv n A).symm x).1.2).prodMk h.2
-theorem radBHomeo_val (p : unitriangularSubgroup (Fin n) A × Sym n A) :
-    (radBHomeo n A p).1 = mS p.1.1 * nS p.2 := rfl
 end
 theorem strong_approx (y : (v : S0) → Fv F v.1) (x : Af F S0) (T : Finset (Pf F S0)) {ε : ℝ}
     (hε : 0 < ε) : ∃ q : F, (∀ v : S0, ‖toV v.1 q - y v‖ ≤ ε) ∧ (∀ v ∈ T, ‖toV v.1 q - finiteAdeleEval v x‖ ≤ ε) ∧
@@ -167,8 +149,6 @@ theorem dense_fin : DenseRange fun q : F =>
     ((pi_norm_le_iff_of_nonneg hδ.le).2 fun v => (h1 v).trans (min_le_right _ _)))
   have a2 : toFiniteAdelesAway F S0 q ∈ W := hT _ (fun v hv => (h2 v hv).trans (min_le_left _ _)) h3
   exact ⟨_, h (Set.mk_mem_prod a1 a2), q, rfl⟩
-theorem dense_toFiniteAdelesAway : DenseRange (toFiniteAdelesAway F S0) :=
-  (Prod.snd_surjective.denseRange.comp (dense_fin (F := F) (S0 := S0)) continuous_snd :)
 end SymplecticTransfer
 end
 end
@@ -362,6 +342,4 @@ theorem htA_bdd {K : Set (GA F S0 n)} (hK : IsCompact K) : ∃ C, ∀ a ∈ K, h
   let ⟨C, h⟩ := (hK.image htA_cont).bddAbove; ⟨C, fun a ha => h ⟨a, ha, rfl⟩⟩
 end SymplecticTransfer
 end
-end
-section
 end

@@ -15,6 +15,4 @@ theorem weilCoh (l : ℕ) [Fact l.Prime] : UnitarySimilitudeShimura.WeilCoh (W l
   unr := W_unr
   lefschetzWeights := weilCohomology_lefschetz_trace_formula
   conc := sum_smul_weilCohomology_op_eq_zero
-theorem etCoh : ∀ (l : ℕ) [Fact l.Prime], ∃ W : UnitarySimilitudeShimura.Coh l, UnitarySimilitudeShimura.WeilCoh W ∧ PerfectRingCohomology.EtIn W :=
-  fun l _ => ⟨W l, weilCoh l, etIn l⟩
 end EtaleCohomologyTheory

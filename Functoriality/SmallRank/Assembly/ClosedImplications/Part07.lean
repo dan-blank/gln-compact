@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part06
 set_option linter.unusedSectionVars false
 section
@@ -111,17 +110,9 @@ namespace TotallyRealModularity.SerreNebentypus
 include hGA1 hCoh hSBg in
 theorem _root_.FurtherClosedImplications.ModularityImplications.DescentAndLifting.lift : T.Lift := liftOf fw shapeF ((FurtherClosedImplications.ModularityImplications.residualPotentialModularityFlat_of_curve₂ hGA1 hCoh hSBg) curveA2) inertia_preserves_SL2_holds adequate_conj_SL2_holds kw (locAOf TameTaylorWilesSystems.L.kWloc TotallyRealModularity.minEx retr)
   (locBOf KhareWintenbergerLifts.locB) nebentypusInertiaDichotomy_holds (locLOf TameTaylorWilesSystems.L.fLirr PerfectRingCohomology.boxCrystallineQuotientExists_holds PerfectRingCohomology.boxEta PerfectRingCohomology.dimEq retr flat.1) (FurtherClosedImplications.ModularityImplications.finU hGA1 hSBg)
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.DescentAndLifting.desc : T.Desc := (FurtherClosedImplications.ModularityImplications.DescentAndLifting.descOf hGA1 hCoh) (FurtherClosedImplications.ModularityImplications.fontaineMazur_flat_unramified hGA1 hCoh hSBg) shapeF adequate_conj_SL2_holds (FurtherClosedImplications.ModularityImplications.galGL hGA1 hSBg) (FurtherClosedImplications.ModularityImplications.cycD hGA1 hCoh) (ModusPonensForm.main_theorem_of_hypothesis hGA1) (ClosedImplications.FirstModularityImplications.adj hGA1) trEq' (ClosedImplications.FirstModularityImplications.baseChangeInductionTraces_of hGA1) (ClosedImplications.AutomorphicImplications.T.op hGA1).bcW
 include hGA1 in
 theorem _root_.FurtherClosedImplications.ModularityImplications.DescentAndLifting.formT : T.NebentypusFormOfModel := formTOf RamanujanSelberg.tr weightTwoIffInfinitesimalCharacter_holds upC (toWeightTwoOfLowering_holds₂ (ModusPonensForm.ConditionalTransfers.mainCoh hGA1) low)
 end TotallyRealModularity.SerreNebentypus
-namespace TotallyRealModularity
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.serreFlatN : SerreFiniteFlatAnyCharacter := SerreNebentypus.serreOf (FurtherClosedImplications.ModularityImplications.DescentAndLifting.lift hGA1 hCoh hSBg) SerreNebentypus.fw (FurtherClosedImplications.ModularityImplications.DescentAndLifting.desc hGA1 hCoh hSBg) (FurtherClosedImplications.ModularityImplications.DescentAndLifting.formT hGA1) mdlEx
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.fontaineMazurOrdN : FontaineMazurOrdinaryAnyCharacter := SerreNebentypus.nebentypus_fontaineMazurOrdImplication SerreNebentypus.ordBox SerreNebentypus.flat.2 (FurtherClosedImplications.ModularityImplications.DescentAndLifting.desc hGA1 hCoh hSBg) (FurtherClosedImplications.ModularityImplications.DescentAndLifting.formT hGA1) mdlEx
-end TotallyRealModularity
 end
 section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
@@ -176,10 +167,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open PolarisedDeformation (Big)
 open EllipticTateModule (IsOpenKernelHom)
 noncomputable section
-namespace TotallyRealModularity.CyclicDescentNormLemmas
-open G Pg
-variable {l : ℕ} [Fact l.Prime]
-end TotallyRealModularity.CyclicDescentNormLemmas
 namespace TotallyRealModularity.G
 include hGA1 hCoh in
 theorem _root_.FurtherClosedImplications.ModularityImplications.G.solUOf : SolUOf := fun gu ib AC C f T Tb l u _ F B _ _ ι R hu tF tB ss rep un irr m =>

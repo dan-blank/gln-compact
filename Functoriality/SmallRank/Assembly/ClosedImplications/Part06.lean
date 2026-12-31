@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part02
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part04
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part05
@@ -215,21 +214,7 @@ include hGA1 hSBg in
 theorem _root_.FurtherClosedImplications.ModularityImplications.galGL : HilbertGaloisRepresentation.WeightTwoHilbertGaloisRepExists := HilbertGaloisRepresentation.galGL_of HilbertGaloisRepresentation.patchG (HilbertGaloisRepresentation.splitCMFieldFamilyExists_holds QuaternionJacquetLanglands.U.exQ)
   (HilbertGaloisRepresentation.locK (ClosedImplications.AuxiliaryAscent.A.M.galU hGA1 (ClosedImplications.TotallyRealBaseChange.gj hGA1) (ClosedImplications.TotallyRealBaseChange.ji hGA1) hSBg.1) (ClosedImplications.TotallyRealBaseChange.U.totallyRealBaseChangeCuspidal_of_hypothesis_restated hGA1) (ClosedImplications.TotallyRealBaseChange.ji hGA1) QuaternionJacquetLanglands.U.uExt QuaternionJacquetLanglands.U.uRes BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds)
 include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.fm2_of (L : UnramifiedLiftingStep) : FontaineMazurRankTwo₂ := (FurtherClosedImplications.ModularityImplications.fm2 hGA1 hCoh) (FurtherClosedImplications.ModularityImplications.modFld hGA1 hCoh hSBg) (FurtherClosedImplications.ModularityImplications.galGL hGA1 hSBg) curveA L
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.fontaineMazurOrd_of_lift (L : UnramifiedLiftingStep) (O : OrdBox) : FontaineMazurOrd := (FurtherClosedImplications.ModularityImplications.fontaineMazurOrd_of_modularity hGA1 hCoh) (FurtherClosedImplications.ModularityImplications.modFld hGA1 hCoh hSBg) (FurtherClosedImplications.ModularityImplications.galGL hGA1 hSBg) curveA shapeO L O
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.fontaineMazurOrdL_of_lift (L : UnramifiedLiftingStep) (O : OrdBox) : FontaineMazurOrdinaryLevelPrimeToP := (FurtherClosedImplications.ModularityImplications.fontaineMazurOrdL_of_modularity hGA1 hCoh) (FurtherClosedImplications.ModularityImplications.modFld hGA1 hCoh hSBg) (FurtherClosedImplications.ModularityImplications.galGL hGA1 hSBg) curveA shapeO L O
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.compatOrd_of_lift (L : UnramifiedLiftingStep) (O : OrdBox) : OrdinaryCompatibleSystemModular := ordinaryCompatibleSystemImplication_holds ((FurtherClosedImplications.ModularityImplications.fontaineMazurOrd_of_lift hGA1 hCoh hSBg) L O) mdlEx bigS
-include hGA1 hCoh hSBg in
 theorem _root_.FurtherClosedImplications.ModularityImplications.residualPotentialModularityFlat_of_curve₂ (A : CurveA2) : ResidualPotentialModularityFlat := residualPotentialModularity_reduction_holds A (FurtherClosedImplications.ModularityImplications.modFld hGA1 hCoh hSBg) ((FurtherClosedImplications.ModularityImplications.iwahoriLevelBaseChange_of hGA1) (ClosedImplications.AutomorphicImplications.tb0 hGA1)) inertia_preserves_SL2_holds splitAbsorbingFieldTower_holds solB cmCurveTorsionFieldSoluble_holds chebotarevDegreeOne_holds gm
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.fm3 (A : CurveA2) (L : UnramifiedLiftingStep) : FontaineMazurFlatLevelPrimeToL :=
-  (FurtherClosedImplications.ModularityImplications.fontaineMazur_flat_implication hGA1) ((FurtherClosedImplications.ModularityImplications.residualPotentialModularityFlat_of_curve₂ hGA1 hCoh hSBg) A) L RankTwoModularityLifting.uni inertia_preserves_SL2_holds adequate_conj_SL2_holds ((FurtherClosedImplications.ModularityImplications.eg2 hGA1) (FurtherClosedImplications.ModularityImplications.galGL hGA1 hSBg)) ((FurtherClosedImplications.ModularityImplications.solD hGA1 hCoh) (FurtherClosedImplications.ModularityImplications.galGL hGA1 hSBg)) (ModusPonensForm.main_theorem_of_hypothesis hGA1) (ClosedImplications.FirstModularityImplications.adj hGA1) trEq' (ClosedImplications.FirstModularityImplications.bcX hGA1) (cuspCMOf chebotarevDegreeOne_holds)
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.serreFlat_of (A : CurveA2) (S : ShapeF) (L : UnramifiedLiftingStep) (c : LocalCrystallineLiftSplit) (f : KhareWintenbergerLifts.T.FinitenessInCharacteristicL) : SerreFlat :=
-  serreFOf (liftF2_of S ((FurtherClosedImplications.ModularityImplications.residualPotentialModularityFlat_of_curve₂ hGA1 hCoh hSBg) A) inertia_preserves_SL2_holds adequate_conj_SL2_holds c f) ((FurtherClosedImplications.ModularityImplications.fm3 hGA1 hCoh hSBg) A L) S (FurtherClosedImplications.ModularityImplications.formT hGA1) mdlEx
 end TotallyRealModularity
 end
 section
@@ -239,20 +224,5 @@ include hGA1 hSBg in
 theorem _root_.FurtherClosedImplications.ModularityImplications.lift1 : UnramifiedLiftingStep := FontaineLaffaille.unramifiedLiftingStep_of_inputs ((FurtherClosedImplications.ClosedPatchingImplications.inOf hGA1) hSBg.1 hSBg.2)
 include hGA1 hSBg in
 theorem _root_.FurtherClosedImplications.ModularityImplications.finU : KhareWintenbergerLifts.T.FinitenessInCharacteristicL := FontaineLaffaille.finitenessInCharacteristicL_of_inputs ((FurtherClosedImplications.ClosedPatchingImplications.inOf hGA1) hSBg.1 hSBg.2)
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.fontaineMazur_ordinary_unramified : FontaineMazurRankTwo₂ := (FurtherClosedImplications.ModularityImplications.fm2_of hGA1 hCoh hSBg) (FurtherClosedImplications.ModularityImplications.lift1 hGA1 hSBg)
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.fontaineMazur_flat_unramified : FontaineMazurFlatLevelPrimeToL := (FurtherClosedImplications.ModularityImplications.fm3 hGA1 hCoh hSBg) curveA2 (FurtherClosedImplications.ModularityImplications.lift1 hGA1 hSBg)
-end TotallyRealModularity
-end
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace TotallyRealModularity
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.fontaineMazurOrdL : FontaineMazurOrdinaryLevelPrimeToP := (FurtherClosedImplications.ModularityImplications.fontaineMazurOrdL_of_lift hGA1 hCoh hSBg) (FurtherClosedImplications.ModularityImplications.lift1 hGA1 hSBg) FontaineLaffaille.ordBox
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.ordinaryCompatibleSystemModular_holds₂ : OrdinaryCompatibleSystemModular := (FurtherClosedImplications.ModularityImplications.compatOrd_of_lift hGA1 hCoh hSBg) (FurtherClosedImplications.ModularityImplications.lift1 hGA1 hSBg) FontaineLaffaille.ordBox
-include hGA1 hCoh hSBg in
-theorem _root_.FurtherClosedImplications.ModularityImplications.serreFlat : SerreFlat := (FurtherClosedImplications.ModularityImplications.serreFlat_of hGA1 hCoh hSBg) curveA2 shapeF (FurtherClosedImplications.ModularityImplications.lift1 hGA1 hSBg) FontaineLaffaille.localCrystallineLiftSplit_holds (FurtherClosedImplications.ModularityImplications.finU hGA1 hSBg)
 end TotallyRealModularity
 end

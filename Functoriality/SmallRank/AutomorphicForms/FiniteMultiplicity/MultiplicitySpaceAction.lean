@@ -29,9 +29,6 @@ def postcompRepresentation : Representation ℂ (∀ w : S, (LocalAlgebraAt B w.
   map_one' := by ext T u; simp [LocalHarmonicAnalysis.UnitaryContinuousRep.one]
   map_mul' k k' := by ext T u; simp [LocalHarmonicAnalysis.UnitaryContinuousRep.mul]
 
-theorem postcompRepresentation_apply (k : ∀ w : S, (LocalAlgebraAt B w.1)ˣ) (T : X.E →L[ℂ] (LC ∅ hD').E) (u : X.E) :
-    postcompRepresentation hD' f X k T u = (LC ∅ hD').ρ (jS f k) (T u) := rfl
-
 theorem norm_postcompRepresentation (k : ∀ w : S, (LocalAlgebraAt B w.1)ˣ) (T : X.E →L[ℂ] (LC ∅ hD').E) : ‖postcompRepresentation hD' f X k T‖ = ‖T‖ :=
   ((LC ∅ hD').ρ (jS f k)).toLinearIsometry.norm_toContinuousLinearMap_comp
 
@@ -667,8 +664,6 @@ variable {n : ℕ} {E : Type} [Field E] [NumberField E] {B : Type} [DivisionRing
   {um : ∀ w : S, ∀ x y : LocalAlgebraAt B w.1, nm w.1 (x + y) ≤ max (nm w.1 x) (nm w.1 y)}
   {ψ : ∀ w : S, AddChar (LocalAlgebraAt B w.1) ℂ} {μ : ∀ w : S, Measure (LocalAlgebraAt B w.1)}
   {ν : ∀ w : S, Measure (LocalAlgebraAt B w.1)ˣ} {F G : ℝ → X.E →L[ℂ] X.E} {e : S → ℕ} {cS : S → ℤ} {vol : S → ℕ → ℝ}
-
-theorem postcompRepresentation_eq : postcompRepresentation hD' f X = postcomposeRepOnOperators (LC ∅ hD') (jS f) X := rfl
 
 instance ProductOfHigherUnits_normal (m : S → ℕ) (hm : ∀ w, 1 ≤ m w) : (ProductOfHigherUnits um m hm).Normal := ⟨fun k hk g w _ => by
   have := (DivisionAlgebraNormShell.normal_Uu (um w) (m w) (hm w)).conj_mem (k w) (hk w (Set.mem_univ _)) (g w)

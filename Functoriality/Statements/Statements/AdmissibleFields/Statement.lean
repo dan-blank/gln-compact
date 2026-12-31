@@ -18,7 +18,5 @@ end
 def AllAdm (P : ∀ (K : Type) [Field K] [NumberField K], Prop) : Prop :=
   ∀ (K : Type) [Field K] [NumberField K], Admissible K → P K
 def TransfersOverAdmissibleFields : Prop := AllAdm fun K _ _ => C2 K ∧ Clauses K
-def WeakTransfersOverAdmissibleFields : Prop := AllAdm fun K _ _ => Tensor (maximalRealSubfield K) K ∧ Clauses K
-def TensorProductOverCMFields : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsCMField K], C2 K
 def OneTemperedPlaceSuffices : Prop := AllAdm fun K _ _ => OneAny K
 end AdmissibleField

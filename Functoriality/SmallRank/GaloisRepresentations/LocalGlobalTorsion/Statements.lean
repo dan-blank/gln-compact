@@ -321,7 +321,6 @@ def evP : T₀ →+* ((i : I) → (T i).R) := RingHom.pi ev
 abbrev PieceQuotient : Type := T₀ ⧸ RingHom.ker (evP T ev)
 def ιB : PieceQuotient T ev →+* ((i : I) → (T i).R) := RingHom.kerLift (evP T ev)
 theorem ιB_inj : Function.Injective (ιB T ev) := RingHom.kerLift_injective _
-theorem ιB_mk (x : T₀) (i : I) : ιB T ev (Ideal.Quotient.mk _ x) i = ev i x := rfl
 def pr (i : I) : PieceQuotient T ev →+* (T i).R := (Pi.evalRingHom _ i).comp (ιB T ev)
 theorem pieceProjection_mk (x : T₀) (i : I) : pr T ev i (Ideal.Quotient.mk _ x) = ev i x := rfl
 theorem pieceQuotient_eq_zero_of_projections (x : PieceQuotient T ev) (h : ∀ i, pr T ev i x = 0) : x = 0 :=
@@ -369,7 +368,6 @@ theorem exists_sub_algebraMap_mem_bI (r : PieceQuotient T ev) : ∃ o : OE E, r 
 def GluedCoefficientRing [Nonempty I] : CompleteNoetherianLocalAlgebra E :=
   have := nontriv T ev
   artinianCompleteLocal (B := PieceQuotient T ev) (bI_nil T ev).choose_spec (algebraMap_mem_bI_of_norm_lt_one T ev hlam) (exists_sub_algebraMap_mem_bI T ev hres)
-theorem Ak_ring_eq_Bq [Nonempty I] : (GluedCoefficientRing T ev hres hlam).R = PieceQuotient T ev := rfl
 theorem maximalIdeal_Ak_eq_bI [Nonempty I] : maximalIdeal (GluedCoefficientRing T ev hres hlam).R = bI T ev := by
   have := nontriv T ev
   exact artinianCompleteLocal_max (B := PieceQuotient T ev) (bI_nil T ev).choose_spec (algebraMap_mem_bI_of_norm_lt_one T ev hlam) (exists_sub_algebraMap_mem_bI T ev hres)
@@ -710,9 +708,6 @@ def homOf {K : Type} [Field K] {A : Type} [CommGroup A] (f : K → A)
     rw [one_mul] at e
     exact mul_left_cancel (e.symm.trans (mul_one _).symm)
   map_mul' y z := by simpa using h y z y.ne_zero z.ne_zero
-
-theorem homOf_apply {K : Type} [Field K] {A : Type} [CommGroup A] (f : K → A)
-    (h : ∀ y z, y ≠ 0 → z ≠ 0 → f (y * z) = f y * f z) (y : Kˣ) : homOf f h y = f y := rfl
 
 def iota {R : Type} [CommRing R] {ζ : Rˣ} {n : ℕ} (h : IsPrimitiveRoot ζ n) : Multiplicative (ZMod n) →* Rˣ :=
   (Subgroup.zpowers ζ).subtype.comp (AddMonoidHom.toMultiplicativeLeft h.zmodEquivZPowers.toAddMonoidHom)

@@ -199,8 +199,6 @@ def ConjKroneckerRightHom (q1 : Q * Qᴴ = 1) (q2 : Qᴴ * Q = 1) : Matrix ι' �
       rw [this]
       simp only [Matrix.mul_assoc]
       rw [← Matrix.mul_assoc Qᴴ Q, q2, Matrix.one_mul]
-theorem conjKroneckerLeftHom_apply (q1 : Q * Qᴴ = 1) (q2 : Qᴴ * Q = 1) (X) : ConjKroneckerLeftHom q1 q2 X = Q * (X ⊗ₖ (1 : Matrix ι' ι' ℂ)) * Qᴴ := rfl
-theorem conjKroneckerRightHom_apply (q1 : Q * Qᴴ = 1) (q2 : Qᴴ * Q = 1) (X) : ConjKroneckerRightHom q1 q2 X = Q * ((1 : Matrix ι ι ℂ) ⊗ₖ X) * Qᴴ := rfl
 theorem isUnitaryElement_of_conj_unitary (q1 : Q * Qᴴ = 1) (q2 : Qᴴ * Q = 1) {g : UC (SplitHermitianForm₃ κ)} {M : Matrix (ι × ι') (ι × ι') ℂ} (e : mat g = Q * M * Qᴴ)
     (h : M * Mᴴ = 1) : IsUnitaryElement g := by
   show mat g * (mat g)ᴴ = 1

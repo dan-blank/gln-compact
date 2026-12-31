@@ -299,9 +299,6 @@ theorem form_neg_left₂ (x y : V) : β (-x) y = - β x y := by
   have := S.smull (-1) x y
   simpa using this
 theorem form_neg_right₂ (x y : V) : β x (-y) = - β x y := by rw [S.symm, S.form_neg_left₂, S.symm]
-theorem form_sub_left₂ (x x' y : V) : β (x - x') y = β x y - β x' y := by
-  rw [sub_eq_add_neg, S.addl, S.form_neg_left₂, sub_eq_add_neg]
-
 theorem zpow_mul_self (a b : ℤ) : ϖ ^ a * ϖ ^ b = ϖ ^ (a + b) := (zpow_add₀ S.ne a b).symm
 
 theorem norm_zpow_le {k : ℤ} (hk : 0 ≤ k) : ‖ϖ ^ k‖ ≤ 1 := by

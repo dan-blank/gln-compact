@@ -310,8 +310,6 @@ theorem span_lat (z : AutomorphicRepresentationsGL.CP E → ℂ) : ∃ a : Fin (
   rfl
 variable [LG (GiTwo E)] [LG (GLTwoFiniteAdelic E)]
 def rn (x : E) : GLTwoFiniteAdelic E := (ra (un x)).2
-theorem rn_add (x x' : E) : rn (x + x') = rn x * rn x' := by
-  simp only [rn, upperUnipotent_add₂, map_mul, Prod.snd_mul]
 theorem rn_eq (x : E) : rn x = (e0 E (1 + 1)).symm (un (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E) x)) := by
   rw [ContinuousMulEquiv.eq_symm_apply]
   exact finiteComponent_rational_unipotent x

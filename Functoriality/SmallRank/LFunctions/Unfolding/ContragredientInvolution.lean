@@ -181,10 +181,6 @@ theorem ex_cont (hn : 1 ≤ n) (hρ : l.Cusp ρ) (hφ : φ ∈ ρ) : Continuous 
 theorem ex_coe (hn : 1 ≤ n) (φ : NormOneAdelicGL F S0 n → ℂ) (g : NormOneAdelicGL F S0 n) : ex φ g.1 = φ g := by rw [ex, normOneProjection_coe_of_one_le hn]
 theorem ex_injective (hn : 1 ≤ n) : Function.Injective (ex : (NormOneAdelicGL F S0 n → ℂ) → _) := fun φ φ' h =>
   funext fun g => by rw [← ex_coe hn φ, h, ex_coe hn]
-theorem extend_centralScaling_mul (hn : 1 ≤ n) (φ : NormOneAdelicGL F S0 n → ℂ) (t a) : ex φ (zA t * a) = ex φ a := by
-  have := normOneProjection_centralScaling_mul (F := F) (S0 := S0) hn t 1
-  rw [OneMemClass.coe_one, mul_one] at this
-  rw [ex, normOneProjection_mul_of_one_le hn, this, one_mul, ex]
 def adelicContragredient (a : AdelicGL F S0 (Fin n)) : AdelicGL F S0 (Fin n) := (starGL a.1, starGL a.2)
 theorem adelicContragredient_mul (a b : AdelicGL F S0 (Fin n)) : adelicContragredient (a * b) = adelicContragredient a * adelicContragredient b :=
   Prod.ext (starGL_mul _ _) (starGL_mul _ _)

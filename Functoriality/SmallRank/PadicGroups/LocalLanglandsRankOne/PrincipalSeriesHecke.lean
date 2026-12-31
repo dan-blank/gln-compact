@@ -130,18 +130,4 @@ theorem hecke_recUnramifiedFrobenius_holds : HeckeRecUnramifiedFrobenius := fun 
     rw [q_eq, Complex.ofReal_natCast] at *
     rw [← this, mul_assoc, ← Complex.cpow_add _ _ (q_ne weil x)]
     congr 3; simp [un, tw1]
-theorem recAbsDet_holds : RecAbsDet := fun x n s => by
-  have g := good_tw (good_triv (ι := Fin n) (x := x)) s
-  have := rec_sph H g (sph_tw ⟨(1 : ℂ), one_ne_zero (α := ℂ), fun _ _ => rfl⟩ s) (HasBorelExponent.emb (w := fun _ => s) g rho_borel
-    ⟨LinearMap.id, fun e => one_ne_zero (α := ℂ) (LinearMap.congr_fun e (1 : ℂ)), fun b hb (y : ℂ) => by
-      show (‖b.val.det‖ : ℂ) ^ s * y = _ * y
-      rw [hb.det, norm_prod, Complex.ofReal_prod]
-      congr 1
-      classical induction (Finset.univ : Finset (Fin n)) using Finset.induction_on with
-      | empty => simp
-      | insert a S h ih => rw [Finset.prod_insert h, Finset.prod_insert h, ← ih, ← Complex.ofReal_prod,
-          Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (Finset.prod_nonneg fun _ _ => norm_nonneg _)]⟩).subquotient_of_embedding
-  rw [this]
-  refine ⟨AutomorphicComparison.unr_sum.2 fun i a ha => Multiset.mem_singleton.1 ha ▸ unramified_unramifiedPoint _, character_sum_unramified_eq_sum_norm _, ?_⟩
-  rw [tw_eq, (isRec H x).gl1 _ (E.continuous_normQuasicharacter s), parameter_normCharacter_eq]
 end LocalCoefficients.PrincipalSeriesSegments

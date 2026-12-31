@@ -193,15 +193,6 @@ theorem isIrredWeilChar_eq_ofWeilPair (x : Pt) : IrC x = IsIrreducibleCharOfWeil
 
 def abstractDecomposition (I : (G → ℂ) → Prop) (N : ℂ → G → ℂ) (θ : G → ℂ) : Multiset ({f // I f} × ℝ) :=
   Classical.epsilon fun M => (M.map fun a => a.1.1 * N a.2).sum = θ
-def m1G (I : (G → ℂ) → Prop) (N : ℂ → G → ℂ) (t : G → ℂ) (ht : I t) (θ : G → ℂ) : ℕ :=
-  (abstractDecomposition I N θ).count (⟨t, ht⟩, 0)
-theorem m1_eq (x : Pt) (θ : G → ℂ) :
-    m1 x θ = m1G (IsIrr x.k x.P) (nrm x.k x.P) (triv (WW x.k x.P)) (isIrr_triv _ _) θ := by
-  unfold m1 m1G; congr
-theorem abstractTrivialMult_congr {I I' : (G → ℂ) → Prop} {N N' : ℂ → G → ℂ} {t t' : G → ℂ} {ht : I t} {ht' : I' t'} {θ : G → ℂ}
-    (h1 : I = I') (h2 : N = N') (h3 : t = t') : m1G I N t ht θ = m1G I' N' t' ht' θ := by
-  subst h1 h2 h3; rfl
-
 def abstractParameter (I : (G → ℂ) → Prop) (N : ℂ → G → ℂ) (θ : G → ℂ) : Multiset (({f // I f} × ℕ) × ℝ) :=
   (abstractDecomposition I N θ).map fun c => ((c.1, 0), c.2)
 def abstractSegmentChar (N : ℂ → G → ℂ) (j : ℕ) (s : ℂ) : G → ℂ := ∑ i ∈ Finset.range (j + 1), N (s + (j : ℂ) / 2 - i)
@@ -324,10 +315,6 @@ theorem isIrr_eq' (h : x.IsLocalExtension y) (hD : x.D = y.D) : IsIrr x.k x.P = 
   rw [isIrr_eq, isIrr_eq, W_eq h hD, inertia_eq_of_decomposition_eq h hD]
 theorem isIrredWeilChar_eq_of_decomposition_eq (h : x.IsLocalExtension y) (hD : x.D = y.D) : IrC x = IrC y := by
   rw [isIrredWeilChar_eq_ofWeilPair, isIrredWeilChar_eq_ofWeilPair, W_eq h hD, inertia_eq_of_decomposition_eq h hD]
-theorem m1_eq' (h : x.IsLocalExtension y) (hD : x.D = y.D) (θ : G → ℂ) : LocalLanglandsCorrespondence.m1 x θ = LocalLanglandsCorrespondence.m1 y θ := by
-  rw [m1_eq, m1_eq]
-  exact abstractTrivialMult_congr (isIrr_eq' h hD) (nrm_eq h hD) (by rw [W_eq h hD])
-
 end LocalLanglandsCorrespondence.tr
 end
 end

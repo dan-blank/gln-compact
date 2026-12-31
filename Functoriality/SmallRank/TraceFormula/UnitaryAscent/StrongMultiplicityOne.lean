@@ -53,10 +53,6 @@ theorem strong_multiplicity_one₂ (hS : BaseChangeAndInduction.UnitaryIsobaricS
   rcases hw with e | ⟨α, a, b⟩
   · exact sat_eq_of_iso e
   · rw [AutomorphicTensorProduct.sat_of_hecke a, AutomorphicTensorProduct.sat_of_hecke b]
-theorem strong_multiplicity_one_of_satake_orderings (hS : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (hN : 0 < N) {P P' : Cusp k (Fin N)} (u : P.Unitary) (u' : P'.Unitary)
-    (h : ∀ᶠ w in cofinite, AutomorphicRepresentationsGL.IsIsomorphicRep (P.loc w) (P'.loc w) ∨ ∃ β : Fin N → ℂ, (∀ α, AutomorphicRepresentationsGL.ms α = AutomorphicRepresentationsGL.ms β → AutomorphicRepresentationsGL.HeckeM (P.loc w) α) ∧
-      ∀ α, AutomorphicRepresentationsGL.ms α = AutomorphicRepresentationsGL.ms β → AutomorphicRepresentationsGL.HeckeM (P'.loc w) α) : P = P' :=
-  strong_multiplicity_one₂ hS hN u u' (h.mono fun w hw => hw.imp id fun ⟨β, a, b⟩ => ⟨β, a β rfl, b β rfl⟩)
 end smo
 section jl
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -99,19 +95,6 @@ theorem irrD_of_iso_matrixRepOnFin {D : Type} [Ring D] [TopologicalSpace D] {d :
       have : e.symm x ∈ V.comap e.toLinearMap := by rw [c]; trivial
       have t : e (e.symm x) ∈ V := this
       rwa [LinearEquiv.apply_symm_apply] at t
-theorem trace_eq_of_matRp_iso {G : Type} [Group G] {d d' : ℕ} {r : G →* Mat d ℂ} {r' : G →* Mat d' ℂ} (h : AutomorphicRepresentationsGL.IsIsomorphicRep (matrixRepOnFin r) (matrixRepOnFin r'))
-    (g : G) : (r g).trace = (r' g).trace := by
-  obtain ⟨e, h1⟩ : ∃ e : (Fin d → ℂ) ≃ₗ[ℂ] (Fin d' → ℂ), ∀ y, e (r g *ᵥ y) = r' g *ᵥ e y := by
-    obtain ⟨e, he⟩ := h
-    exact ⟨e, he g⟩
-  have a1 : LinearMap.trace ℂ (Fin d → ℂ) (Matrix.toLin' (r g)) = (r g).trace := Matrix.trace_toLin'_eq _
-  have a2 : LinearMap.trace ℂ (Fin d' → ℂ) (Matrix.toLin' (r' g)) = (r' g).trace := Matrix.trace_toLin'_eq _
-  rw [← a1, ← a2, ← LinearMap.trace_conj' (Matrix.toLin' (r g)) e]
-  congr 1
-  refine LinearMap.ext fun y => ?_
-  have h2 := h1 (e.symm y)
-  rw [LinearEquiv.apply_symm_apply] at h2
-  simpa [LinearEquiv.conj_apply] using h2
 theorem matRp_iso_of_trace_eq {G : Type} [Group G] {d d' : ℕ} {r : G →* Mat d ℂ} {r' : G →* Mat d' ℂ} (h : WeilDeligneTheory.Irred r) (h' : WeilDeligneTheory.Irred r')
     (e : ∀ g, (r g).trace = (r' g).trace) : AutomorphicRepresentationsGL.IsIsomorphicRep (matrixRepOnFin r) (matrixRepOnFin r') := by
   obtain ⟨hd, X, hX⟩ := TameTaylorWilesSystems.GlobalTypeForms.iso_of_tr h h' e
@@ -128,17 +111,6 @@ theorem exists_jacquetLanglands_matrix_rep (J : SimpleTraceFormula.LocalJacquetL
   have : IsModuleTopology (Fv E w) (LocalisedAlgebra 𝔅 w) := ⟨rfl⟩
   obtain ⟨d, r, a, b, -, c, e⟩ := J E w (2 * n + 1) (LocalisedAlgebra 𝔅 w) (by omega) (Z.div w hw) hc hd σ s
   exact ⟨d, r, a, b, c, e⟩
-theorem jacquetLanglandsSupercuspidal_unique_right (J : SimpleTraceFormula.LocalJacquetLanglandsTransfer) {w : Pl E} (hw : w ∈ Z.SB) (hc : Algebra.IsCentral (Fv E w) (LocalisedAlgebra 𝔅 w))
-    (hd : Module.finrank (Fv E w) (LocalisedAlgebra 𝔅 w) = (2 * n + 1) ^ 2) {ρ : Rp (LocalisedAlgebra 𝔅 w)ˣ} {σ σ' : Rp (GLv (Fin (2 * n + 1)) w)}
-    (s : SymplecticTransfer.Smooth ρ.π) (i : SymplecticTransfer.Irred ρ.π) (h : IsJacquetLanglandsSupercuspidal (n := n) ρ σ) (h' : IsJacquetLanglandsSupercuspidal (n := n) ρ σ') : AutomorphicRepresentationsGL.IsIsomorphicRep σ σ' := by
-  obtain ⟨sc, d1, r1, e1, j1⟩ := h
-  obtain ⟨sc', d2, r2, e2, j2⟩ := h'
-  obtain ⟨d, r, -, -, u, t⟩ := exists_jacquetLanglands_matrix_rep Z J hw hc hd sc
-  have a := t d1 r1 (irrD_of_iso_matrixRepOnFin s i e1) j1
-  have b := trace_eq_of_matRp_iso (repIso_trans₅ (repIso_symm₆ e1) e2)
-  refine u σ' sc' ?_
-  have : (fun g : (LocalisedAlgebra 𝔅 w)ˣ => (r g).trace) = fun g => (r2 g).trace := funext fun g => ((a g).symm.trans (b g))
-  rw [this]; exact j2
 theorem jacquetLanglandsSupercuspidal_unique_left (J : SimpleTraceFormula.LocalJacquetLanglandsTransfer) {w : Pl E} (hw : w ∈ Z.SB) (hc : Algebra.IsCentral (Fv E w) (LocalisedAlgebra 𝔅 w))
     (hd : Module.finrank (Fv E w) (LocalisedAlgebra 𝔅 w) = (2 * n + 1) ^ 2) {ρ ρ' : Rp (LocalisedAlgebra 𝔅 w)ˣ} {σ : Rp (GLv (Fin (2 * n + 1)) w)}
     (s : SymplecticTransfer.Smooth ρ.π) (i : SymplecticTransfer.Irred ρ.π) (s' : SymplecticTransfer.Smooth ρ'.π) (i' : SymplecticTransfer.Irred ρ'.π) (h : IsJacquetLanglandsSupercuspidal (n := n) ρ σ)

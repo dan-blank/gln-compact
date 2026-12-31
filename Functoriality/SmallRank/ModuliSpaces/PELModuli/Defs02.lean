@@ -70,7 +70,6 @@ variable {k : Type} [Field k] [NumberField k]
 namespace Dat
 variable (D : Dat k)
 abbrev Z : Type := Subring.center D.O
-def a' : D.Z := D.t₀ - D.a
 def dis : 𝓞 k := (D.dZ : 𝓞 k) * ∏ j, ∏ j' ∈ Finset.univ.erase j, (D.τ j D.α - D.τ j' D.α)
 def Sim (δ : D.G) (c : ℚ) : Prop := ∃ u : RatModInt ≃+ RatModInt, ∀ y y', D.ψ (δ • y) (δ • y') = u (D.ψ (c • y) y')
 end Dat

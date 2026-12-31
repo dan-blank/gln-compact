@@ -36,9 +36,6 @@ theorem inv_apply (g : GG n k) (i j) : mat g⁻¹ i j = star (mat g (sw j) (sw i
 theorem orth (g : GG n k) (i j) : ∑ l, mat g i l * star (mat g j (sw l)) = if i = sw j then 1 else 0 := by
   have := congrFun (congrFun (show mat g * mat g⁻¹ = 1 by rw [← mat_mul, mul_inv_cancel, mat_one]) i) (sw j)
   simpa [mul_apply, inv_apply, one_apply] using this
-theorem orth' (g : GG n k) (i j) : ∑ l, star (mat g (sw l) (sw i)) * mat g l j = if i = j then 1 else 0 := by
-  have := congrFun (congrFun (show mat g⁻¹ * mat g = 1 by rw [← mat_mul, inv_mul_cancel, mat_one]) i) j
-  simpa [mul_apply, inv_apply, one_apply] using this
 variable {r : ℕ} (f : Fin r → OddUnitaryIndex n)
 def PP (k : Type) [Field k] (f : Fin r → OddUnitaryIndex n) : Matrix (OddUnitaryIndex n) (Fin r) k := Matrix.of fun i p => if i = f p then 1 else 0
 def AntidiagonalMatrix₄ (r : ℕ) (k : Type) [Field k] : Matrix (Fin r) (Fin r) k := Matrix.of fun p q => if q = p.rev then 1 else 0
@@ -218,13 +215,6 @@ theorem Mon.bd {g k : OddUnitaryAtPlace n v} {σ d} (h : Mon g σ d) (H : Bd (Pg
   have := h.conj (g⁻¹ * k * g) i j
   rw [show g * (g⁻¹ * k * g) * g⁻¹ = k by group, ← residueCardRoot_zpow_mul (n := n)] at this
   refine le_of_mul_le_mul_left ((this ▸ H i j).trans_eq ?_) (zpow_pos c ((2 * n + 1) * (d j - d i)))
-  rw [← zpow_add₀ c.ne', Pg, Pg]; congr 1; ring
-theorem Mon.of_bd {g k : OddUnitaryAtPlace n v} {σ d} (h : Mon g σ d) (H : g⁻¹ * k * g ∈ UnitaryIwahori n v) : Bd (Pg σ d) k := fun i j => by
-  have c := zero_lt_cq (v := v) (n := n)
-  have := h.conj (g⁻¹ * k * g) i j
-  rw [show g * (g⁻¹ * k * g) * g⁻¹ = k by group, ← residueCardRoot_zpow_mul (n := n)] at this
-  rw [this]
-  refine (mul_le_mul_of_nonneg_left (H (σ i) (σ j)) (zpow_pos c _).le).trans_eq ?_
   rw [← zpow_add₀ c.ne', Pg, Pg]; congr 1; ring
 theorem bd_of {P : OddUnitaryIndex n → ℤ} {k : OddUnitaryAtPlace n v}
     (H : ∀ i j, mat k i j = 0 ∨ ∃ m, ‖mat k i j‖ ≤ qv v ^ m ∧ (2 * n + 1) * m ≤ P i - P j) : Bd P k := fun i j =>

@@ -16,7 +16,6 @@ open SymmetricPowerDeduction.Loc WeilDeligneTheory WeilDeligneTheory.A Character
 open scoped Pointwise Classical
 variable {x y : Pt} {s : G} {σ : x.k ≃+* y.k} {F : x.K ≃+* y.K} {n : ℕ}
 def cj (s : G) (θ : G → ℂ) : G → ℂ := fun g => θ (s⁻¹ * g * s)
-theorem cj_cj_inv₆ (θ) : cj s (cj s⁻¹ θ) = θ := funext fun g => by simp [cj, mul_assoc]
 theorem conjFunction_mul (a b) : cj s (a * b) = cj s a * cj s b := rfl
 section
 variable (t : Tp x y s σ F)

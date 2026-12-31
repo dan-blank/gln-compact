@@ -120,15 +120,6 @@ variable {l n : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 theorem rep_loc {k : Fld} {P : Ideal Zb} {χ : G → (Ol l)ˣ} (r : IsRep (Gal k) (c1 χ)) : IsRep (loc k P) (c1 χ) :=
   r.mono inf_le_right
 
-theorem cris_unr (hL : PadicHodge.T.HodgeTateDeRhamProperties l) (hT : PadicHodge.T.Trans l) {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P)
-    {χ : G → (Ol l)ˣ} (r : IsRep (Gal K) (c1 χ)) (u : Unram K P (c1 χ)) : PadicHodge.D.cris 1 l K P (c1 χ) := by
-  have fd : FiniteDimensional ℚ K := inferInstance
-  refine ⟨⟨fd, hP, hl, rep_loc r⟩, fun j hj => ?_⟩
-  refine (hL.unr 1 _ _ ((hT.rep 1 P j K _ hj fd).1 (rep_loc r)) fun g hg d => ?_).1
-  have m : PadicHodge.res j g ∈ Ine P ⊓ Gal K := ⟨(hT.ine P j g hj).2 d, (Subgroup.mem_inf.1 hg).2⟩
-  show gen (c1 χ) (PadicHodge.res j g) = 1
-  rw [gen, u _ m, map_one]
-
 theorem deRham_weight_zero_of_smooth (hL : PadicHodge.T.HodgeTateDeRhamProperties l) (hT : PadicHodge.T.Trans l) {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P)
     {χ : G → (Ol l)ˣ} (r : IsRep (Gal K) (c1 χ)) (s : Sm (Gal K) χ) : PadicHodge.D.dR 1 l K P (c1 χ) fun _ => {0} := by
   have fd : FiniteDimensional ℚ K := inferInstance
@@ -167,25 +158,6 @@ theorem conjSelfDual_twist_heckeChar {π : Cusp K (Fin n)} {κ : Hecke K} (cπ :
     rw [← LocalCoefficients.Lift.cusp_dual, ← e2]; exact (LocalCoefficients.BaseChangeRankOne.cusp_conj_eq_cjH_cusp _ κ).symm)
   rw [AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers.cusp_conj_twist, AutomorphicRepresentationsGL.dual_tw, hq, e1]
 
-theorem local_conditions_unramified_twist (lo : PolarisedDeformation.K.Lo) (fK : Fd K) (hn : 0 < n) {π : Cusp K (Fin n)} {κ : Hecke K} (uπ : π.Unitary) (uκ : κ.cusp.Unitary)
-    {P : Ideal Zb} (hP : P.IsMaximal) (s : Sph κ.cusp P) :
-    (Sph π P → Sph (π.tw κ) P) ∧ (IsSupercuspidalAt₂ π P → IsSupercuspidalAt₂ (π.tw κ) P) ∧ (HasIwahoriFixedVector π P → HasIwahoriFixedVector (π.tw κ) P) ∧
-      ∀ e ϑ, IsDepthZeroSupercuspidalType π P e ϑ → IsDepthZeroSupercuspidalType (π.tw κ) P e ϑ := by
-  obtain ⟨_, u⟩ := s
-  obtain ⟨z, hz⟩ := (da.sph_tw u u).2
-  have ut : IsUnramifiedTwistAt (π.tw κ) π P := ⟨hP, z, by
-    have hc := BaseChangeAndInduction.CuspFormLocalComponents₂.localComponent_twist π (pt K P hP).v κ
-    rw [hz, ← kb.nu_eq] at hc
-    exact hc⟩
-  have q := ((lo n K (π.tw κ) P hn fK (BaseChangeAndInduction.CuspFormLocalComponents₂.tw_unitary π κ (κ.unitary_iff.1 uκ) uπ)).2.2.2.2.2.2.2.2.2.1 π uπ ut).2
-  refine ⟨fun ⟨_, h⟩ => ⟨hP, (da.sph_tw h u).1⟩, q.1, fun ⟨_, y, y0, hy⟩ => ?_, q.2⟩
-  obtain ⟨e, he⟩ := (LocalCoefficients.locF_holds K n (π.tw κ) (pt K P hP).v).2.2.1 _ ((LocalCoefficients.locF_holds K n π (pt K P hP).v).2.2.2.1 κ)
-  refine ⟨hP, e y, fun h => y0 (e.injective (h.trans e.map_zero.symm)), fun k hk => (he k y).symm.trans (congrArg e ?_)⟩
-  show ((((κ.loc (pt K P hP).v).comp Matrix.GeneralLinearGroup.det) k : ℂˣ) : ℂ) • (π.loc (pt K P hP).v).π k y = y
-  have d2 := (LocalCoefficients.BaseChangeRankOne.one_loc κ (pt K P hP).v).sph.1 u (Matrix.GeneralLinearGroup.det k) (SymplecticTransfer.norm_det_integralGLSubgroup (kb.iwahori_le_integralGL₃ _ hk))
-  rw [MonoidHom.comp_apply, d2, hy k hk]
-  simp
-
 end DworkFamily.FiniteOrderTwist
 end
 end
@@ -202,19 +174,6 @@ set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 variable {l n : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
-theorem sph_chr (lo : PolarisedDeformation.K.Lo) (hL : PadicHodge.T.HodgeTateDeRhamProperties l) (hT : PadicHodge.T.Trans l) (fK : Fd K) {ι : Ql l ≃+* ℂ} {κ : Hecke K}
-    {χ : G → (Ol l)ˣ} (uκ : κ.cusp.Unitary) (r : IsRep (Gal K) (c1 χ))
-    (h : ∀ P : Ideal Zb, P.IsMaximal → ((l : Zb) ∉ P → IsUnlinkedPrincipalSeries κ.cusp P {fun g => ι ((χ g : Ol l) : Ql l)}) ∧
-      ((l : Zb) ∈ P → (∃ X, IsUnlinkedPrincipalSeries κ.cusp P X) ∧ (PadicHodge.D.cris 1 l K P (c1 χ) → Sph κ.cusp P)))
-    {P : Ideal Zb} (hP : P.IsMaximal) (u : Unram K P (c1 χ)) : Sph κ.cusp P := by
-  by_cases hl : (l : Zb) ∈ P
-  · exact ((h P hP).2 hl).2 (cris_unr hL hT hP hl r u)
-  · have q := lo 1 K κ.cusp P one_pos fK uκ
-    refine q.2.2.2.1.2 ?_
-    refine (q.2.2.2.2.2.2.2.1 _ ((h P hP).1 hl)).2.2.1 _ (Multiset.Rel.cons (fun g hg => ?_) Multiset.Rel.zero)
-    have h2 : χ g = 1 := Units.ext (by simpa [TensorProductLifting.diagonalCharacters_val₂] using congrArg (fun x : GL (Fin 1) (Ol l) => x.val 0 0) (u g hg))
-    simp [h2]
-
 theorem emb_of (ι : Ql l ≃+* ℂ) (τ : K →+* ℂ) : ∃ j : Qb →+* Ql l, rsC K (ι.toRingHom.comp j) = τ := by
   obtain ⟨ψ, hψ⟩ := AutomorphicRepresentationsGL.La.ext_emb τ
   refine ⟨ι.symm.toRingHom.comp ψ, RingHom.ext fun x => ?_⟩
@@ -229,40 +188,6 @@ theorem weight_twist_heckeChar (fK : Fd K) {π : Cusp K (Fin n)} {κ : Hecke K} 
   exact (Multiset.bind_singleton _ fun a => a).trans (Multiset.map_id' _)
 
 end DworkFamily.FiniteOrderTwist
-
-namespace DworkFamily.T
-open PolarisedDeformation DworkFamily.FiniteOrderTwist
-
-theorem tw_of (gl : BaseChangeAndInduction.Glob) (hCh : PolarisedDeformation.K.Ch) (hLo : PolarisedDeformation.K.Lo) (hL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamProperties p)
-    (hT : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.Trans p) : WeightZeroCharTwist := by
-  rintro l n _ K _ ι π χ hg w0 ⟨P₀, -, sc₀, -, -⟩ rχ sχ dχ nsp
-  have fK := hg.fd
-  have hn : 0 < n := hg.odd.pos
-  obtain ⟨χ', cχ, aχ, iχ, lχ, -⟩ := hCh l K ι 0 χ 0 fK rχ (fun s hs hs' g hg' => by
-    have := congrArg (fun u : (Ol l)ˣ => ((u : Ol l) : Ql l)) (dχ s hs hs' g hg')
-    simp only [Units.val_mul, Units.val_one] at this
-    simp only [mul_zero, zpow_zero, one_mul]
-    rw [mul_comm]
-    simpa using this) fun P hP hl => deRham_weight_zero_of_smooth (hL l) (hT l) hP hl rχ sχ
-  obtain ⟨κ, rfl⟩ := AutomorphicRepresentationsGL.exists_hecke χ'
-  have uκ := cχ.1
-  have uπ := hg.conjSelfDual₂.1
-  have inf0 : ∀ τ, κ.cusp.inf τ = {0} := fun τ => by
-    obtain ⟨j, rfl⟩ := emb_of ι τ
-    simpa using iχ j
-  have sph : ∀ P : Ideal Zb, P.IsMaximal → Unram K P (c1 χ) → Sph κ.cusp P := fun P hP u =>
-    sph_chr hLo (hL l) (hT l) fK uκ rχ lχ hP u
-  obtain ⟨hP₀, -⟩ := sc₀
-  have wt := weight_twist_heckeChar fK w0 inf0
-  refine ⟨π.tw κ, ⟨hg.odd, hg.one, fK, conjSelfDual_twist_heckeChar hg.conjSelfDual₂ cχ, ⟨0, wt⟩, fun P hP => ?_⟩, wt,
-    fun e R a => attached_twist_heckeChar gl (pt K P₀ hP₀).v hn a aχ, fun P hP u => local_conditions_unramified_twist hLo fK hn uπ uκ hP (sph P hP u)⟩
-  rcases nsp P hP with s | u
-  · exact Or.inl s
-  · rcases hg.gd P hP with s | s
-    · exact Or.inl s
-    · exact Or.inr ((local_conditions_unramified_twist hLo fK hn uπ uκ hP (sph P hP u)).1 s)
-
-end DworkFamily.T
 
 end
 end

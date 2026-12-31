@@ -95,10 +95,6 @@ theorem int_scale {t : ℂ} (ht : t ≠ 0) (F : ℂ → ℂ) : ∫ b, F (t * b) 
   have := (emb_mul ht).integral_map (μ := volume) F
   rw [map_mul_vol ht, integral_smul_measure, ENNReal.toReal_ofReal (by positivity)] at this
   rw [← this]; simp
-theorem int_scale_r {t : ℂ} (ht : t ≠ 0) (F : ℂ → ℝ) : ∫ b, F (t * b) = (‖t‖ ^ 2)⁻¹ * ∫ b, F b := by
-  have := (emb_mul ht).integral_map (μ := volume) F
-  rw [map_mul_vol ht, integral_smul_measure, ENNReal.toReal_ofReal (by positivity)] at this
-  rw [← this]; simp
 theorem integrable_scale {t : ℂ} (ht : t ≠ 0) {F : ℂ → ℂ} : Integrable (fun b => F (t * b)) ↔ Integrable F := by
   have := (emb_mul ht).integrable_map_iff (μ := volume) (g := F)
   rw [map_mul_vol ht, integrable_smul_measure (by simpa using ht) (by simp)] at this
@@ -1352,8 +1348,6 @@ theorem TCR.int {f} (h : TCR f) : Integrable f := by
   simp [chR, abs_pos.2 hz, ne_of_gt (abs_pos.2 hz)]
 theorem int_scaleR {t : ℝ} (ht : t ≠ 0) (F : ℝ → ℂ) : ∫ b, F (t * b) = ((|t|)⁻¹ : ℝ) * ∫ b, F b := by
   rw [Measure.integral_comp_mul_left, abs_inv, Complex.real_smul]
-theorem int_scaleR' {t : ℝ} (ht : t ≠ 0) (F : ℝ → ℝ) : ∫ b, F (t * b) = (|t|)⁻¹ * ∫ b, F b := by
-  rw [Measure.integral_comp_mul_left, abs_inv, smul_eq_mul]
 theorem shearR {K : ℝ × ℝ → ℂ} (hm : Measurable K) (hK : Integrable K (volume.prod volume)) :
     Integrable (fun p : ℝ × ℝ => K (p.1, p.2 * p.1) * ((|p.1| : ℝ) : ℂ)) (volume.prod volume) ∧
       ∫ p : ℝ × ℝ, K (p.1, p.2 * p.1) * ((|p.1| : ℝ) : ℂ) ∂(volume.prod volume) = ∫ p, K p ∂(volume.prod volume) := by

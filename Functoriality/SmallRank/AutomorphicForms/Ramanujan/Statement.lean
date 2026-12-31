@@ -184,9 +184,6 @@ open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement 
 open BaseChangeAndInduction.UnitarityOfLifts (uu yy U xu unitaryNormalisation_unitary f_eq satake_eq_map_unitaryNormalisation)
 open TotallyRealFunctoriality (IsTotallyRealOrCM₂ ofUnitaryCusp)
 variable {k : Fld} [NumberField k]
-theorem q0 (v : AutomorphicTensorProduct.Pl k) : (SymplecticTransfer.qv v : ℂ) ≠ 0 := by
-  have := BaseChangeAndInduction.UnitarityOfLifts.one_lt_residueCard₁₁ v
-  exact_mod_cast (show SymplecticTransfer.qv v ≠ 0 by linarith)
 theorem x_zero (I : In) {n : ℕ} (u : Cusp k (Fin n)) (hn : 0 < n) (hu : u.Unitary) (x : ℝ)
     (hx : (u.twAbs x).Unitary) : x = 0 := by
   have : Infinite (AutomorphicTensorProduct.Pl k) := WeilDeligneTheory.A.infinite_heightOneSpectrum₂

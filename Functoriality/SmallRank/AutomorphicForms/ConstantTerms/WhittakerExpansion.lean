@@ -81,43 +81,6 @@ lemma lc_Pi {H X : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [
   have hs' : P ((a t)⁻¹ * a s) ξ = ξ := hs
   conv_rhs => rw [← hs', ← Module.End.mul_apply, ← map_mul, mul_inv_cancel_left]
 
-section Rn
-variable {ι : Type} {K : ι → Type} [∀ v, Field (K v)] {n : ℕ}
-
-lemma Rn'_mul {x : Fin n → ∀ v, K v} (hx : x ∈ EverywhereNonzeroVectors K n) (a : GL (Fin n) (∀ v, K v)) :
-    x ᵥ* a.1 ∈ EverywhereNonzeroVectors K n := by
-  intro v
-  by_contra h
-  push Not at h
-  obtain ⟨i, hi⟩ := hx v
-  have e : x = (x ᵥ* a.1) ᵥ* (a⁻¹).1 := by simp [Matrix.vecMul_vecMul]
-  apply hi
-  rw [e]
-  generalize x ᵥ* a.1 = z at h
-  simp [Matrix.vecMul, dotProduct, Finset.sum_apply, h]
-
-lemma lastBasisRow_mem_everywhereNonzeroVectors : ee n (∀ v, K v) ∈ EverywhereNonzeroVectors K (n + 1) := fun v => ⟨Fin.last n, by simp [ee]⟩
-
-lemma Rn'_open [Fintype ι] [∀ v, TopologicalSpace (K v)] [∀ v, T1Space (K v)] :
-    IsOpen (EverywhereNonzeroVectors K n) := by
-  simp only [EverywhereNonzeroVectors, Set.ofPred_forall, Set.ofPred_exists]
-  exact isOpen_iInter_of_finite fun v => isOpen_iUnion fun i =>
-    isOpen_ne.preimage (f := fun x : Fin n → ∀ v, K v => x i v) (by fun_prop)
-
-lemma Rn'_dense [Fintype ι] [Nonempty ι] [∀ v, TopologicalSpace (K v)] [∀ v, T1Space (K v)]
-    {F : Type} [Field F] [∀ v, Algebra F (K v)] (hd : DenseRange (algebraMap F (∀ v, K v)))
-    {f g : (Fin n → ∀ v, K v) → ℂ} (hf : ContinuousOn f (EverywhereNonzeroVectors K n)) (hg : ContinuousOn g (EverywhereNonzeroVectors K n))
-    (h : ∀ r : Fin n → F, r ≠ 0 → f (fun i => algebraMap F _ (r i)) = g (fun i => algebraMap F _ (r i))) :
-    Set.EqOn f g (EverywhereNonzeroVectors K n) := by
-  have := (DenseRange.piMap fun _ : Fin n => hd).open_subset_closure_inter (Rn'_open (K := K))
-  refine Set.EqOn.of_subset_closure ?_ hf hg Set.inter_subset_left this
-  rintro _ ⟨hx, r, rfl⟩
-  refine h r ?_
-  rintro rfl
-  obtain ⟨i, hi⟩ := hx (Classical.arbitrary ι)
-  simp at hi
-end Rn
-
 end CellEstimates.MirabolicSeriesAndConstantTerms
 end
 section
@@ -240,11 +203,6 @@ lemma whittaker_aux_of_rational_points_dense (F : Type) [Field F] [Countable F] 
   · have := coef ξ
     rw [h] at this
     exact mul_ne_zero h0 hξ (by simpa using this.symm)
-
-theorem lemma51 : MirabolicSeriesExpansion := by
-  intro F _ _ ι _ K _ _ _ _ _ _ _ Af _ _ _ _ _ G _ _ _ X _ _ n o hd
-  exact whittaker_aux_of_rational_points_dense F (∀ v, K v) Af G X n o _ lastBasisRow_mem_everywhereNonzeroVectors (fun _ h a => Rn'_mul h a)
-    fun _ _ => Rn'_dense hd
 
 end CellEstimates.MirabolicSeriesAndConstantTerms
 end

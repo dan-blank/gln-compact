@@ -512,6 +512,5 @@ end EllipticTateModule.UnitaryHeckeCharacterCM
 namespace EllipticTateModule
 theorem mainCM : CMEllipticCurveModularHasseWeil :=
   mainCM_of UnitaryHeckeCharacterCM.asm' (UnitaryHeckeCharacterCM.cmTransportToSubfield_of_pointMap L.pm L.n1) (UnitaryHeckeCharacterCM.partialLFunction_entire RankinSelbergTheory.Main.part BaseChangeAndInduction.Main.glob) br L.goodReductionBasics₂
-theorem ellipticElementFullDegree_main_holds : CMEllipticCurveModularity.Main := main_of_cm_modular_hasseWeil mainCM
 end EllipticTateModule
 end

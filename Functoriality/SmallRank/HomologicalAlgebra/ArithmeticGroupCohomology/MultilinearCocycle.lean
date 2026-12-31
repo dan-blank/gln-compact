@@ -745,8 +745,6 @@ namespace ArithmeticGroupCohomology.InitialProductCocycle
 
 variable {Λ V Q : Type} [CommRing Λ] [AddCommGroup V] [Module Λ V] [Group Q] {b : ℕ}
 
-theorem chRep_apply (ψ : Q →* Λˣ) (g : Q) (a : Λ) : (chRep ψ).ρ g a = (ψ g : Λ) * a := rfl
-
 theorem xi_inv (B : Blocks Λ V Q b) (g : Q) : (B.ξ g⁻¹ : Λ) * B.ξ g = 1 := by
   rw [← Units.val_mul, ← map_mul, inv_mul_cancel, map_one, Units.val_one]
 

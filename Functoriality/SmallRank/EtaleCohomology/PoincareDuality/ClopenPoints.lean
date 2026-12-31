@@ -1007,15 +1007,6 @@ theorem exists_isCartesianOfDegree_comp_eq_cart (v : V ⟶ X) {P : D Λ V} {P' :
   simp only at hα
   exact ⟨α, DerivedArrowOver.IsCartesianOfDegree.of_comp _ _ (by rw [hα]; exact DerivedArrowOver.cart_isCartesianOfDegree _ _) he', hα⟩
 
-theorem gal_isGE (v : V ⟶ X) [IsOpenImmersion v] {P : D Λ V} {P' : D Λ X} {e' : DerivedArrowOver v 0 P P'}
-    (he' : e'.IsCartesianOfDegree) (hvan : VanOn P' (Set.range v)ᶜ) (a : ℤ) [P.IsGE a] : P'.IsGE a := by
-  refine isGE_of_small _ _ fun x _ => ?_
-  by_cases hx : x.pt ∈ Set.range v
-  · obtain ⟨x', hx'⟩ := gal_factor_open v x hx
-    obtain ⟨α, hα, -⟩ := exists_isCartesianOfDegree_comp_eq_cart v he' x.x x' hx'
-    exact IsCartesianOfDegree.isGE hα a a (by simp)
-  · exact DerivedCategory.TStructure.t.isGE_of_isZero (hvan x hx) a
-
 theorem gal_isRes (v : V ⟶ X) [IsOpenImmersion v] {T : Set V} {P : D Λ V} {P' : D Λ X}
     {e' : DerivedArrowOver v 0 P P'} (he' : e'.IsCartesianOfDegree) (hvan : VanOn P' (v '' T)ᶜ) {ρ : DerivedArrowOver (𝟙 V) 0 P (done Λ V)}
     (hρ : IsRes T ρ) (c : EtaleHypercohomology P' 0) (hc : e'.act c 0 = ρ) : IsRes (v '' T) c := by

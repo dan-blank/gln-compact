@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part09
 set_option linter.unusedSectionVars false
 section
@@ -101,12 +100,6 @@ include hGA1 in
 theorem _root_.FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galoisPrincipalSeriesSplit_holds₂ : GaloisPrincipalSeriesSplit := (FurtherClosedImplications.GaloisRepImplications.AscentDescent.galoisPrincipalSeriesSplit_holds hGA1) unitOrbitalIntegralBasics_holds fl rationalClassesInAdelicClass_holds s
 include hGA1 in
 theorem _root_.FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galDall : GaloisDefiniteAllForms := (FurtherClosedImplications.GaloisRepImplications.AscentDescent.galDall hGA1) unitOrbitalIntegralBasics_holds fl rationalClassesInAdelicClass_holds s
-include hGA1 in
-theorem _root_.FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galWeak : GalWeak := galWeak_of ((FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galW hGA1) s)
-include hGA1 in
-theorem _root_.FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galWeakB : ConjSelfDualGaloisRep.GalWeak := galWeakB_of ((FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galW hGA1) s)
-include hGA1 in
-theorem _root_.FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galWeakTR : GaloisRepSelfDualTotallyReal := galWeakTR_of ((FurtherClosedImplications.GaloisRepImplications.AscentDescentVariant.galoisTotallyRealSelfDual_holds₂ hGA1) s)
 end SpectralExpansionConsequences
 end UnitaryTraceFormula
 end

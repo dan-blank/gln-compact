@@ -849,7 +849,6 @@ def R (F M : Fld) : Subalgebra ℂ Fn where
   mul_mem' ha hb s hs := ae_mul (ha s hs) (hb s hs)
   add_mem' ha hb s hs := ae_add (ha s hs) (hb s hs)
   algebraMap_mem' c s hs := ae_refl _
-theorem mem_R {F M : Fld} {Θ : Fn} : Θ ∈ R F M ↔ ∀ s ∈ Gal M, AgreeAtAlmostAllPrimes F (cjF s Θ) Θ := Iff.rfl
 def I (F M : Fld) : Ideal (R F M) where
   carrier := {Θ | AgreeAtAlmostAllPrimes F Θ.1 0}
   add_mem' {a b} ha hb := by

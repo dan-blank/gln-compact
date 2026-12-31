@@ -862,7 +862,6 @@ open RamanujanSelberg (GK Cb)
 variable {F : Type} [Field F] [NumberField F] {k : ℕ} {φ : GK F 2 → ℂ}
 def ent (g : GL (Fin 2) ℝ) : MM := fun a b => g.val a b
 theorem dt_ent_eq_det (g : GL (Fin 2) ℝ) : dt (ent g) = g.val.det := by simp [dt, ent, det_fin_two]
-theorem mobius_I_eq_div_entries (g : GL (Fin 2) ℝ) : moebiusAction₃ g I = pp (ent g) / qq (ent g) := rfl
 theorem inv_jj_I_eq_sqrt_dt_div_qq (g : GL (Fin 2) ℝ) : (jj g I)⁻¹ = ((√(dt (ent g)) : ℝ) : ℂ) / qq (ent g) := by
   rw [dt_ent_eq_det, jj, inv_div]; rfl
 theorem det_ne (g : GL (Fin 2) ℝ) : g.val.det ≠ 0 := (Matrix.isUnits_det_units g).ne_zero

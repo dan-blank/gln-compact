@@ -57,9 +57,6 @@ def GodementJacquetGammaFactor : Prop := ∀ (k : CharactersWithLocalConditions.
   0 < n → π.Unitary → χ.Unitary → Ind π e u l z → Ind χ e' u' l' z' → Gam π χ a b → ∃ c : ℂ, c ≠ 0 ∧ ∀ s,
     a s * ((∏ w, ∏ i, iR (e w i + e' w 0) (1 - s - (u w i + u' w 0))) * ∏ w, ∏ i, iC (l w i + l' w 0) (1 - s - (z w i + z' w 0))) =
       c * b s * ((∏ w, ∏ i, iR (e w i + e' w 0) (s + (u w i + u' w 0))) * ∏ w, ∏ i, iC (l w i + l' w 0) (s + (z w i + z' w 0)))
-def GJ1 : Prop := ∀ (K : SymmetricPowerDeduction.TotallyRealSubfield) (n : ℕ) (π : Cusp K.K (Fin n)) (χ : Cusp K.K (Fin 1)) a b, 0 < n →
-  π.Unitary → χ.Unitary → Gam π χ a b → ∀ s,
-    a s * ∏ w, ParameterLFactorInv (dualP (tR π χ w)) (1 - s) = b s * ∏ w, parameterEpsilon (tR π χ w) s * ParameterLFactorInv (tR π χ w) s
 def ArchMultiplicativityGLnGL2 : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsTotallyComplex k] (n : ℕ) (ρ : Cusp k (Fin n)) (π : Cusp k (Fin 2)) (χ : Cusp k (Fin 1))
   e u₁ u₂ a b a₁ b₁, 3 ≤ n → ρ.Unitary → π.Unitary → χ.Unitary → MaassInf π e u₁ u₂ → |(u₁ - u₂).re| < 1 → SgnInf χ (fun _ => e) →
   Gam ρ π a b → Gam ρ χ a₁ b₁ → ∀ s, a s * (b₁ (s + u₁) * b₁ (s + u₂)) = b s * (a₁ (s + u₁) * a₁ (s + u₂))
@@ -67,10 +64,6 @@ def Pole : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [
   (ν : ℝ) (x : ℂ) a₁ b₁ P Pd ε f, 3 ≤ n → ρ.Unitary → π.Unitary → χ.Unitary → MaassInf π e ν (-ν) → 0 < ν → ν < 1 / 2 →
   SgnInf χ (fun _ => e) → Gam ρ χ a₁ b₁ → 0 < meromorphicOrderAt (a₁ / b₁) x → 0 < x.re → 1 / 2 < x.re + 2 * ν →
   AreFiniteLocalFactors ρ π P Pd ε → Differentiable ℂ f → HasEulerProductFarRight P 1 f → f (x + ν) = 0
-def SymmetricSquareLowerBound {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {b0 : ℝ} (ψ : SymplecticTransfer.GlobalAddCharacter F S0)
-    (φ : SymplecticTransfer.Datum F S0 n b0) : Prop := ∀ (T : Finset (SymplecticTransfer.Pf F S0)) (χ : ∀ v, (φ.fam v).Z),
-  (∀ v ∉ T, (φ.fam v).Good (ψ.loc v) ∧ (φ.fam v).IsSat (χ v)) → ∀ δ > (0 : ℝ), ∃ᶠ s : ℝ in 𝓝[>] 1, s - 1 ≤ δ *
-    ‖∏' v : {v // v ∉ T}, (SymplecticTransfer.iSym ((φ.fam v.1).y (χ v.1) (φ.z v.1)) ((SymplecticTransfer.qv v.1.1 : ℂ) ^ (-(s : ℂ))))⁻¹‖
 def Avg : Prop := ∀ (ι : Type) (D l : ℕ) (q : ι → ℝ) (y : ι → Fin D → ℂ) (z : ι → ℂ), l.Prime → (D + 2) ^ 2 < l →
   (∀ v, 2 ≤ q v) → (∀ v i, ‖y v i‖ = 1) → (∀ v, z v ^ l = 1) → {v | z v ≠ 1}.Infinite → (∀ s : ℝ, 1 < s → Summable fun v => q v ^ (-s)) →
   (∃ C, ∀ᶠ s : ℝ in 𝓝[>] 1, ∑' v, q v ^ (-s) ≤ Real.log (s - 1)⁻¹ + C) →
@@ -81,13 +74,6 @@ def Dens : Prop := ∀ (K : Type) [Field K] [NumberField K] (S T : Finset (Pl K)
   S ⊆ T → (∀ v, ‖(ϖ v : AdelicSymplecticBasics.Fv K v)‖ = (SymplecticTransfer.qv v)⁻¹) → (∃ v ∈ S, a v ≠ 0) → ∃ χ : Hecke K, IsOfFinOrder χ.χ ∧
     (∀ x, χ.χ (x, 1) = 1) ∧ (∀ v ∈ T, ∀ x : (AdelicSymplecticBasics.Fv K v)ˣ, ‖(x : AdelicSymplecticBasics.Fv K v)‖ = 1 → χ.χ (localIdeleEmbedding₂ v x) = 1) ∧
     ∏ v ∈ S, χ.χ (localIdeleEmbedding₂ v (ϖ v)) ^ a v ≠ 1
-def Nice' {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {b0 κ : ℝ} (ψ : SymplecticTransfer.GlobalAddCharacter F S0)
-    (m : SymplecticTransfer.SymplecticMeasureData F S0 n) (σ0 : SymplecticTransfer.Sigma0 F S0 n κ) (ℒ : SymplecticTransfer.LT S0 n) (φ : SymplecticTransfer.Datum F S0 n b0) : Prop :=
-  ∀ σ 𝒲, SymplecticTransfer.InT ψ m σ0 σ → SymplecticTransfer.IsComp ψ m σ 𝒲 → ∃ E Ed : ℂ → ℂ, Differentiable ℂ E ∧
-    (∀ a b : ℝ, ∃ C c : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖E s‖ ≤ C * Real.exp (c * |s.im|)) ∧ ∀ s : ℂ, b0 + 2 ≤ s.re →
-    E s = ∏' v, (SymplecticTransfer.iL ℒ (𝒲 v) (φ.fam v) fun i => s + φ.z v i)⁻¹ ∧
-    Ed s = ∏' v, (SymplecticTransfer.iLd ℒ (𝒲 v) (φ.fam v) fun i => s - φ.z v i)⁻¹ ∧
-    E (1 - s) = LocalFactorsTheory.localGammaFactorProduct φ.LR φ.LRd φ.eR (1 - s) * (∏ᶠ v, SymplecticTransfer.eps ℒ (𝒲 v) (φ.fam v) fun i => 1 - s + φ.z v i) * Ed s
 def ArchimedeanComponentProperty : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)), 0 < n → π.Unitary →
   (∀ w φ, HasRealParameter (jR w) π.1 φ → ∀ a ∈ φ, |a.2| < 1 / 2) ∧ ∀ w φ, HasComplexParameter (jC w) π.1 φ → ∀ a ∈ φ, |a.2.re| < 1 / 2
 def CrudeArchimedeanBound : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)), π.Unitary →
@@ -107,10 +93,6 @@ def LocalFactorsHaveNoPoles₂ : Prop := ∀ (k : CharactersWithLocalConditions.
   π.Unitary → π'.Unitary → AreFiniteLocalFactors π π' P Pd ε → ∀ v (s : ℂ), 1 ≤ s.re → (P v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)) ≠ 0
 def Sha : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)) (v : Pl K) (ψ : AddChar (AdelicSymplecticBasics.Fv K v) Circle), 0 < n → Continuous ψ → ψ ≠ 1 →
   (π.loc v).Good ∧ Generic (π.loc v) ψ
-def FiniteSegmentExponentBound : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] (n : ℕ) (π : Cusp k (Fin n)) (v : Pl k) (β : SymplecticTransfer.Blocks n)
-  (Δ : ∀ i, AutomorphicComparison.Rp (AutomorphicComparison.GLv (β.B i) v)) (t : Fin β.r → ℝ), 0 < n → π.Unitary →
-  (∀ i, ∃ (m : ℕ) (σ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin m) v)) (l : ℕ), AutomorphicRepresentationsGL.IsSeg σ l (AutomorphicRepresentationsGL.reindexToFin (Δ i)) ∧ AutomorphicRepresentationsGL.HasCentralExponent₄ σ (t i)) →
-  AutomorphicRepresentationsGL.IsIsomorphicRep (π.loc v) (AutomorphicRepresentationsGL.parabolicProduct β Δ) → ∀ i, |t i| < 1 / 2
 example (K : SymmetricPowerDeduction.TotallyRealSubfield) {n m} (π : Cusp K.K (Fin n)) (π' : Cusp K.K (Fin m)) P Pd ε : AreFiniteLocalFactors π π' P Pd ε ↔ AutomorphicRepresentationsGL.AreRankinSelbergLocalFactors π π' P Pd ε := Iff.rfl
 end RankinSelbergTheory
 end

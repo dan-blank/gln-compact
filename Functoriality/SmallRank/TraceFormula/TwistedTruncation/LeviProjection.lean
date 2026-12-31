@@ -50,7 +50,6 @@ def lev (g : GL (Fin N) R) (h : isBlockUpperTriangularFor I g.val) : GL (Fin N) 
   ⟨blockDiagonalMask I g.val, blockDiagonalMask I (g⁻¹).val, by rw [← blockDiagonalPart_mul₂ h (blockTriangular_inv h), Units.mul_inv, leviMask_one],
     by rw [← blockDiagonalPart_mul₂ (blockTriangular_inv h) h, Units.inv_mul, leviMask_one]⟩
 theorem lev_val (g : GL (Fin N) R) (h : isBlockUpperTriangularFor I g.val) : (lev g h).val = blockDiagonalMask I g.val := rfl
-theorem lev_inv_val (g : GL (Fin N) R) (h : isBlockUpperTriangularFor I g.val) : ((lev g h)⁻¹).val = blockDiagonalMask I (g⁻¹).val := rfl
 theorem lev_mul {g g' : GL (Fin N) R} (h : isBlockUpperTriangularFor I g.val) (h' : isBlockUpperTriangularFor I g'.val) (h'' : isBlockUpperTriangularFor I (g * g').val) :
     lev (g * g') h'' = lev g h * lev g' h' := Units.ext (blockDiagonalPart_mul₂ h h')
 theorem lev_of {g : GL (Fin N) R} (h : isBlockUpperTriangularFor I g.val) (h' : isBlockDiagonalFor I g.val) : lev g h = g := Units.ext (leviMask_of_blockDiagonal h')
@@ -103,8 +102,6 @@ theorem continuous_adelicLeviProjection : Continuous (piA : ↥(AdelicParabolic�
   · exact lev_cont ((continuous_apply w).comp (continuous_fst.comp (continuous_fst.comp continuous_subtype_val))) _
   · exact lev_cont ((continuous_apply w).comp (continuous_snd.comp (continuous_fst.comp continuous_subtype_val))) _
   · exact lev_cont (continuous_snd.comp continuous_subtype_val) _
-theorem adelicLeviProjection_mem (x : ↥(AdelicParabolic₃ E (N := N) I)) : piA x ∈ AdelicLevi₂ E (N := N) I :=
-  mem_adelicLevi.2 ⟨fun w => blockDiagonal_blockDiagonalPart _, fun w => blockDiagonal_blockDiagonalPart _, blockDiagonal_blockDiagonalPart _⟩
 theorem adelicLevi_le : AdelicLevi₂ E (N := N) I ≤ AdelicParabolic₃ E I := fun x h => by
   have h' := mem_adelicLevi.1 h
   have c : ∀ {R : Type} [CommRing R] {x : Matrix (Fin N) (Fin N) R}, isBlockDiagonalFor I x → isBlockUpperTriangularFor I x := fun hx a b e => hx a b (ne_of_gt e)

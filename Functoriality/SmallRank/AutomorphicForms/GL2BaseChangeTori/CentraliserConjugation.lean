@@ -560,7 +560,6 @@ def bd : GL (Fin a) R × GL (Fin b) R →* GL (Fin (a + b)) R where
   map_mul' p q := Units.ext (by
     show bk (p.1 * q.1).val (p.2 * q.2).val = bk p.1.val p.2.val * bk q.1.val q.2.val
     rw [blockDiag_mul_blockDiag, Units.val_mul, Units.val_mul])
-theorem bd_val (p : GL (Fin a) R × GL (Fin b) R) : (bd p).val = bk p.1.val p.2.val := rfl
 theorem bd_inv (p : GL (Fin a) R × GL (Fin b) R) : ((bd p)⁻¹).val = bk (p.1⁻¹).val (p.2⁻¹).val := rfl
 end ring
 section fld
@@ -746,7 +745,6 @@ def RationalCentraliserBlockEquiv (h : IsCoprime γ.charpoly δ.charpoly) : Rati
     obtain ⟨p, c1, c2, e⟩ := split (RingHom.id K) h g.1 (by rw [hm]; exact g.2)
     rw [hm] at c1 c2
     exact ⟨(⟨p.1, c1⟩, ⟨p.2, c2⟩), Subtype.ext e⟩)
-theorem Dq_val_eq_bk (h : IsCoprime γ.charpoly δ.charpoly) (p : RationalCentraliser γ × RationalCentraliser δ) : (RationalCentraliserBlockEquiv h p).1.val = bk p.1.1.val p.2.1.val := rfl
 theorem adelicCentraliser_isClosed (γ : SquareMatrix₅ K n) : IsClosed (AdelicCentraliser γ : Set (G K n)) :=
   isClosed_eq (continuous_vG.mul continuous_const) (continuous_const.mul continuous_vG)
 instance (γ : SquareMatrix₅ K n) : LocallyCompactSpace (AdelicCentraliser γ) := (adelicCentraliser_isClosed γ).isClosedEmbedding_subtypeVal.locallyCompactSpace

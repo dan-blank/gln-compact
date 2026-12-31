@@ -283,36 +283,6 @@ open UnitaryBaseChange UnitaryTraceFormula S SymplecticTransfer EisensteinContin
 attribute [local instance] complexPlaceLinearOrder
 attribute [local instance] ProductIntegratedOperator.lgC
 namespace WeightedCountingBound
-section gen
-variable {W I : Type} [NormedAddCommGroup W] [NormedSpace ℂ W] [Fintype I]
-theorem fold_approx (K : I → W →L[ℂ] W) (x : I → ℂ) (l : List I) : ∃ C : ℝ, 0 ≤ C ∧ ∀ v : W,
-    ‖l.foldr (fun i y => K i y) v - (l.map x).prod • v‖ ≤ C * ∑ i, ‖K i v - x i • v‖ := by
-  induction l with
-  | nil => exact ⟨0, le_rfl, fun v => by simp⟩
-  | cons i l ih =>
-    obtain ⟨C, C0, h⟩ := ih
-    refine ⟨‖K i‖ * C + ‖(l.map x).prod‖, by positivity, fun v => ?_⟩
-    set F := l.foldr (fun i y => K i y) v with hF
-    set P := (l.map x).prod with hP
-    have e : l.foldr (fun i y => K i y) v = F := rfl
-    have e1 : (i :: l).foldr (fun i y => K i y) v - ((i :: l).map x).prod • v =
-        K i (F - P • v) + P • (K i v - x i • v) := by
-      simp only [List.foldr_cons, List.map_cons, List.prod_cons, e, ← hP, map_sub, map_smul, smul_sub, mul_smul]
-      rw [smul_comm P (x i) v]
-      abel
-    have hs : ‖K i v - x i • v‖ ≤ ∑ j, ‖K j v - x j • v‖ :=
-      Finset.single_le_sum (f := fun j => ‖K j v - x j • v‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ i)
-    rw [e1]
-    calc _ ≤ ‖K i (F - P • v)‖ + ‖P • (K i v - x i • v)‖ := norm_add_le _ _
-      _ ≤ ‖K i‖ * ‖F - P • v‖ + ‖P‖ * ‖K i v - x i • v‖ := by
-          gcongr
-          · exact (K i).le_opNorm _
-          · exact (norm_smul _ _).le
-      _ ≤ ‖K i‖ * (C * ∑ j, ‖K j v - x j • v‖) + ‖P‖ * ∑ j, ‖K j v - x j • v‖ := by
-          gcongr
-          exact h v
-      _ = _ := by ring
-end gen
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (d : LatticeDatumChoices E n) {δ : (A0 E n).I → Type}
   [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)]
 theorem prod_fold (Kq : (A0 E n).I → GlobalCochainSpace d δ →L[ℂ] GlobalCochainSpace d δ) (L : List (A0 E n).I) (c : GlobalCochainSpace d δ) :

@@ -664,8 +664,6 @@ theorem sep_dvd (h : Q.Separable) (Q0 : Q.eval 0 ≠ 0) {b} (hb : La v b) (z : �
   rw [(eq_div_iff (pow_ne_zero N this)).2 (hp s)]; simp only [eval_mul, Pi.mul_apply, _root_.zpow_neg, zpow_natCast]; field_simp
 theorem laurent_comp_neg {e} (h : La v e) : La v fun s => e (-s) :=
   let ⟨p, N, h⟩ := h; IsLaurentPolynomialIn₂.symm (x := fun s => Xs v (-s)) ⟨p, N, fun s => h (-s)⟩ fun s => by rw [Xs, neg_neg, residueCard_cpow_mul_negPow]
-theorem laurent_mul_left_cancel {a b c : ℂ → ℂ} (ha : La v a) (hb : La v b) (hc : La v c) (c0 : c ≠ 0) (h : ∀ s, c s * a s = c s * b s) (s) :
-    a s = b s := laurent_mul_left_cancel_of_eventually_ne ha hb (hc.ev c0) h s
 theorem poly_ne (h : Q.eval 0 = 1) (c : ℂ) : ∀ᶠ s in lR, Q.eval (Xs v (s + c)) ≠ 0 := by
   simp only [← sh_X]; exact poly_ev fun z => by simpa [Ld.sh, eval_comp, h] using congrArg (eval 0) z
 include hc h1 in

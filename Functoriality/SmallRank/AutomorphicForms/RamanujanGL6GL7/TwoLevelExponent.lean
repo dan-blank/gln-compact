@@ -858,13 +858,6 @@ theorem nz (h : Pn S rk Q e Y U) {p : C × ℝ} (hp : p ∈ Y) (h0 : p.2 ≠ 0) 
   · exact g.2
   · exact g.2
   · exact absurd g.1 h0
-theorem z3 (h : Pn S rk Q e Y U) {p : C × ℝ} (hp : p ∈ Y) (h0 : p.2 = 0) (a : ℂ) (ha : a ∈ S p.1) :
-    ‖a‖ = Q ^ (2 * e) ∨ ‖a‖ = 1 ∨ ‖a‖ = Q ^ (-(2 * e)) := by
-  have := h.he
-  rcases h.cl hp a ha with g | g | g
-  · exfalso; linarith [g.1]
-  · exfalso; linarith [g.1]
-  · exact g.2
 theorem nz' (h : Pn S rk Q e Y U) {e' : ℝ} (he' : e' = e ∨ e' = -e) {p : C × ℝ} (hp : p ∈ Y) (h0 : p.2 ≠ 0) (a : ℂ)
     (ha : a ∈ S p.1) : ‖a‖ = Q ^ e' ∨ ‖a‖ = Q ^ (-e') := by
   rcases he' with rfl | rfl

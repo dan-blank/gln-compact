@@ -21,7 +21,6 @@ theorem eq_flowMatrix_of_isD (p : ParabolicData S) {D : ℝ → Matrix ι ι ℝ
 theorem vecY_injective {y y' : ι → ℝ} (h : noncompactCombination S y = noncompactCombination S y') : y = y' := by
   rw [← proj_vecY S y, h, proj_vecY]
 
-theorem r_inv_mul (x : G) : S.r x⁻¹ * S.r x = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
 theorem r_mul_inv (x : G) : S.r x * S.r x⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
 
 theorem conj_Y {k : G} (hk : k ∈ S.K) (y : ι → ℝ) : S.r k * noncompactCombination S y * S.r k⁻¹ = noncompactCombination S (S.adp k *ᵥ y) := by

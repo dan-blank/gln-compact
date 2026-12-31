@@ -1021,8 +1021,6 @@ theorem rationalVec_interleave (x : Fin a → K) (y : Fin b → K) : rv (ex σ x
   rcases z with i | j
   · simp only [ex_l]; rw [rv, ex_l]; rfl
   · simp only [ex_r]; rw [rv, ex_r]; rfl
-theorem rationalVec_lastBasis (n : ℕ) : rv (SymplecticTransfer.eA n K) = SymplecticTransfer.eA n (AdeleRingProduct K) := funext fun i => by
-  simp only [rv, SymplecticTransfer.eA]; split_ifs <;> simp
 theorem rationalVec_zero : rv (0 : Fin b → K) = 0 := funext fun i => by simp [rv]
 theorem act_adelicBlockEmbedding (x : AdelicRowVector K (Fin a)) (y : AdelicRowVector K (Fin b)) (g : G K a) (g' : G K b) :
     act (ex σ x y) (AdelicBlockEmbedding σ g g') = ex σ (act x g) (act y g') := by

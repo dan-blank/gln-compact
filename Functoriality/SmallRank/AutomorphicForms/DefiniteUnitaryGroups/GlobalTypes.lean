@@ -3,35 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.TwistedTen
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.WeightsExist
 section
 
-open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
-open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsDedekindDomain
-open scoped UnitaryBaseChange
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphicComparison (Rp GLv)
-open WeilDeligneTheory (Mat)
-open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ prG act Datum)
-
-namespace TameTaylorWilesSystems
-noncomputable section
-namespace UnitaryDatumConstruction₂
-def GlobalTypeOfLocalFactors : Prop := UnitaryBaseChange.ForAllDivisionAlgebraData fun E _ _ _ B _ _ _ _ _ N C S A =>
-  ∀ (F : DefiniteUnitaryGroup.Frame N B C S), DefiniteUnitaryGroup.FrameFacts F → ∀ (l : UnitaryBaseChange.HighestWeightDatum A) (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ)),
-  UnitaryBaseChange.ConstA (C := C) l π → ∀ (Q : Finset (AdelicSymplecticBasics.Pl E)), (∀ w ∈ Q, ∀ w' ∈ Q, w' = AutomorphyLiftingStatement.conjPlace E w → w' = w) →
-  ∀ (J : AdelicSymplecticBasics.Pl E → Subgroup (FiniteAdelicUnitaryGroup₄ B C)) (d : AdelicSymplecticBasics.Pl E → ℕ) (τ : ∀ w, FiniteAdelicUnitaryGroup₄ B C →* Mat (d w) ℂ),
-  (∀ w ∈ Q, ∀ g, prG C w g = 1 → τ w g = 1) →
-  (∀ w ∈ Q, J w ≤ F.K ⊓ DefiniteUnitaryGroup.LocalUnitarySubgroup₂ B C w ∧ IsCompact (J w : Set (FiniteAdelicUnitaryGroup₄ B C)) ∧ IsOpen {k : J w | τ w k = 1}) →
-  (∀ w ∈ Q, ∃ j : (Fin (d w) → ℂ) →ₗ[ℂ] (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ π) ∧
-    ∀ k ∈ J w, ∀ y, j (τ w k *ᵥ y) = act UnitaryBaseChange.t1 k (j y)) →
-  (∀ w, w ∉ Q → AutomorphyLiftingStatement.conjPlace E w ∉ Q → DefiniteUnitaryGroup.HasNonzeroFixedVector UnitaryBaseChange.t1 π (F.K ⊓ DefiniteUnitaryGroup.LocalUnitarySubgroup₂ B C w : Subgroup (FiniteAdelicUnitaryGroup₄ B C))) →
-  ∃ j : ((∀ w : Q, Fin (d w)) → ℂ) →ₗ[ℂ] (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ π) ∧
-    ∀ u ∈ F.K, (∀ w ∈ Q, ∃ k ∈ J w, prG C w k = prG C w u) → ∀ y,
-      j (DefiniteUnitaryGroup.piHom (fun w : Q => τ w.1) u *ᵥ y) = act UnitaryBaseChange.t1 u (j y)
-end UnitaryDatumConstruction₂
-end
-end TameTaylorWilesSystems
-end
-section
-
 open scoped NumberField TensorProduct Matrix Topology Classical DefiniteUnitaryGroup
 open NumberField
 open WeilDeligneTheory (Mat)
@@ -96,94 +67,9 @@ theorem glob' (H : FrameFacts F) (hirr : DefiniteUnitaryGroup.Irr (act τ) π) (
         rw [← Module.End.mul_apply, ← map_mul]; simp } (sm x hx)
   exact key T ⟨x, hx, x0, fun g hg => hT g hg.1 fun w hw => mem_trivialComponentsSubgroup_iff.1 hg.2 w (.inr hw)⟩
 
-theorem glob_core (FF : FrameFacts F) (hirr : DefiniteUnitaryGroup.Irr (act (UnitaryBaseChange.t1 : FiniteAdelicUnitaryGroup₄ B C →* Matrix κ κ ℂ)) π)
-    (sm : ∀ f ∈ π, IsOpen {g | act (UnitaryBaseChange.t1 : FiniteAdelicUnitaryGroup₄ B C →* Matrix κ κ ℂ) g f = f})
-    (Q : Finset (AutomorphyLiftingStatement.Pl E)) (hQ : ∀ w ∈ Q, ∀ w' ∈ Q, w' = AutomorphyLiftingStatement.conjPlace E w → w' = w)
-    (J : AutomorphyLiftingStatement.Pl E → Subgroup (FiniteAdelicUnitaryGroup₄ B C)) (d : AutomorphyLiftingStatement.Pl E → ℕ) (τ : ∀ w, FiniteAdelicUnitaryGroup₄ B C →* Mat (d w) ℂ)
-    (hτ1 : ∀ w ∈ Q, ∀ g, prG C w g = 1 → τ w g = 1)
-    (hJ : ∀ w ∈ Q, J w ≤ F.K ⊓ DefiniteUnitaryGroup.LocalUnitarySubgroup₂ B C w ∧ IsCompact (J w : Set (FiniteAdelicUnitaryGroup₄ B C)) ∧ IsOpen {k : J w | τ w k = 1})
-    (hj : ∀ w ∈ Q, ∃ j : (Fin (d w) → ℂ) →ₗ[ℂ] (FiniteAdelicUnitaryGroup₄ B C → κ → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ π) ∧
-      ∀ k ∈ J w, ∀ y, j (τ w k *ᵥ y) = act UnitaryBaseChange.t1 k (j y))
-    (hfx : ∀ w, w ∉ Q → AutomorphyLiftingStatement.conjPlace E w ∉ Q → HasNonzeroFixedVector UnitaryBaseChange.t1 π (F.K ⊓ DefiniteUnitaryGroup.LocalUnitarySubgroup₂ B C w : Subgroup (FiniteAdelicUnitaryGroup₄ B C))) :
-    ∃ j : ((∀ w : Q, Fin (d w)) → ℂ) →ₗ[ℂ] (FiniteAdelicUnitaryGroup₄ B C → κ → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ π) ∧
-      ∀ u ∈ F.K, (∀ w ∈ Q, ∃ k ∈ J w, prG C w k = prG C w u) → ∀ y,
-        j (DefiniteUnitaryGroup.piHom (fun w : Q => τ w.1) u *ᵥ y) = act UnitaryBaseChange.t1 u (j y) := by
-  have := FF.top
-  let T₀ : Set (AutomorphyLiftingStatement.Pl E) := {w | w ∈ Q ∨ AutomorphyLiftingStatement.conjPlace E w ∈ Q}
-  obtain ⟨x, hx, x0, hxR⟩ := glob' FF hirr sm T₀ fun w hw =>
-    hfx w (fun h => hw (.inl h)) (fun h => hw (.inr h))
-  choose ji ji0 hiπ hiJ using fun w : Q => hj w.1 w.2
-  have nc : ∀ w w' : Q, w' ≠ w → w'.1 ≠ w.1 ∧ w'.1 ≠ AutomorphyLiftingStatement.conjPlace E w.1 := fun w w' h =>
-    ⟨fun e => h (Subtype.ext e), fun e => h (Subtype.ext (hQ _ w.2 _ w'.2 e))⟩
-  have hGv : ∀ (w w' : Q), w' ≠ w → ∀ k ∈ J w, prG C w'.1 k = 1 := fun w w' h k hk =>
-    DefiniteUnitaryGroup.mem_Gv'.1 ((hJ w.1 w.2).1 hk).2 _ (nc w w' h).1 (nc w w' h).2
-  obtain ⟨j, j0, hjπ, hR, hJ'⟩ := tens (d := fun w : Q => d w) hirr sm (fun w : Q => DefiniteUnitaryGroup.LocalUnitarySubgroup₂ B C w.1)
-    (fun w : Q => TrivialComponentsSubgroup B C {w.1, AutomorphyLiftingStatement.conjPlace E w.1}) (fun w => FF.exists_trivialComponents_mul_localUnitary w.1) (fun w => FF.cm w.1)
-    (fun w : Q => J w.1) (fun w k hk => ((hJ w.1 w.2).1 hk).2) (fun w => (hJ w.1 w.2).2.1)
-    (fun w : Q => τ w.1) (fun w w' h k hk => hτ1 _ w'.2 _ (hGv w w' h k hk))
-    (fun w => (hJ w.1 w.2).2.2)
-    (fun w w' h k hk => mem_trivialComponentsSubgroup_iff.2 (by
-      have h2 : ∀ u, u ≠ w'.1 → u ≠ AutomorphyLiftingStatement.conjPlace E w'.1 → prG C u k = 1 := DefiniteUnitaryGroup.mem_Gv'.1 ((hJ w'.1 w'.2).1 hk).2
-      rintro u (rfl | rfl)
-      · exact hGv w' w h.symm k hk
-      · exact h2 _ (fun e => (nc w w' h).2 e.symm) (fun e => (nc w w' h).1 (by
-          have := congrArg (AutomorphyLiftingStatement.conjPlace E) e
-          simpa [AutomorphyLiftingStatement.cPl_cPl] using this.symm))))
-    (F.K ⊓ TrivialComponentsSubgroup B C T₀) (fun w r hr => mem_trivialComponentsSubgroup_iff.2 (by
-      rintro u (rfl | rfl)
-      · exact mem_trivialComponentsSubgroup_iff.1 hr.2 _ (.inl w.2)
-      · exact mem_trivialComponentsSubgroup_iff.1 hr.2 _ (.inr (by simpa [AutomorphyLiftingStatement.cPl_cPl] using w.2))))
-    (fun w r hr => hτ1 _ w.2 _ (mem_trivialComponentsSubgroup_iff.1 hr.2 _ (.inl w.2))) hx x0 hxR ji ji0 hiπ hiJ
-  refine ⟨j, j0, hjπ, fun u hu hk y => ?_⟩
-  have key : ∀ s : Finset Q, ∀ u ∈ F.K, (∀ w ∈ s, ∃ k ∈ J w.1, prG C w.1 k = prG C w.1 u) →
-      (∀ w : Q, w ∉ s → prG C w.1 u = 1) →
-      tw (act UnitaryBaseChange.t1) (DefiniteUnitaryGroup.piHom (fun w : Q => τ w.1)) u j = j := by
-    intro s
-    induction s using Finset.induction_on with
-    | empty =>
-      intro u hu _ h1
-      refine hR u ⟨hu, mem_trivialComponentsSubgroup_iff.2 ?_⟩
-      rintro v (hv | hv)
-      · exact h1 ⟨v, hv⟩ (by simp)
-      · have := UnitaryFormsExistence.localComponent_conj_eq_one FF _ u (h1 ⟨_, hv⟩ (by simp))
-        rwa [AutomorphyLiftingStatement.cPl_cPl] at this
-    | insert w s hw ih =>
-      intro u hu h0 h1
-      obtain ⟨k, hk, e⟩ := h0 w (Finset.mem_insert_self _ _)
-      have hkK : k ∈ F.K := ((hJ w.1 w.2).1 hk).1
-      have hu' := ih (u * k⁻¹) (F.K.mul_mem hu (F.K.inv_mem hkK)) (fun w' hw' => by
-        obtain ⟨k', hk', e'⟩ := h0 w' (Finset.mem_insert_of_mem hw')
-        have hne : w' ≠ w := fun h => hw (h ▸ hw')
-        refine ⟨k', hk', ?_⟩
-        rw [e', map_mul, map_inv, hGv w w' hne k hk]; simp) (fun w' hw' => by
-        by_cases h : w' = w
-        · subst h; rw [map_mul, map_inv, e]; simp
-        · rw [map_mul, map_inv, hGv w w' h k hk, h1 w' (by simp [h, hw'])]; simp)
-      have e2 : u = u * k⁻¹ * k := by simp
-      rw [e2, map_mul, Module.End.mul_apply, hJ' w k hk, hu']
-  exact tw_fix.1 (key Finset.univ u hu (fun w _ => hk w.1 w.2) (by simp)) y
-
 end
 end TameTaylorWilesSystems.GlobalTypeForms
 
-namespace TameTaylorWilesSystems.UnitaryDatumConstruction₂
-open TameTaylorWilesSystems.GlobalTypeForms
-theorem globalTypeOfLocalFactors_holds : GlobalTypeOfLocalFactors := by
-  intro E _ _ B _ _ _ _ _ N C S A _ _ _ _ F FF l π hπ Q hQ J d τ hτ1 hJ hj hfx
-  have := FF.top
-  refine glob_core FF ⟨hπ.2.1, hπ.2.2.1, hπ.2.2.2⟩ (fun f hf => ?_) Q hQ J d τ hτ1 hJ hj hfx
-  obtain ⟨-, U, hU, hU'⟩ := UnitaryFormsExistence.equivariant_and_smooth_of_mem_SFa l (hπ.1 hf)
-  let H : Subgroup (FiniteAdelicUnitaryGroup₄ B C) :=
-    { carrier := {g | act UnitaryBaseChange.t1 g f = f}
-      one_mem' := by simp
-      mul_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_ofPred_eq] at *; rw [map_mul, Module.End.mul_apply, hb, ha]
-      inv_mem' := fun {a} ha => by
-        simp only [Set.mem_ofPred_eq] at *
-        conv_lhs => rw [← ha]
-        rw [← Module.End.mul_apply, ← map_mul]; simp }
-  exact Subgroup.isOpen_mono (H₁ := U) (H₂ := H) (fun u hu => hU' u hu) hU
-end TameTaylorWilesSystems.UnitaryDatumConstruction₂
 end
 section
 

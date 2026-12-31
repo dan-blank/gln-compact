@@ -15,7 +15,6 @@ import Functoriality.SmallRank.LFunctions.TensorProduct.ArchimedeanFactor
 import Functoriality.SmallRank.NumberFields.Towers.CMFields
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Defs
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.SymmetricPowerInduction
-import Functoriality.Statements.Statements.AdmissibleFields.AlternativeStatement
 import Functoriality.Statements.Statements.AdmissibleFields.HypothesisExamples
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.OpenKernel
 import Functoriality.Statements.AutomorphicForms.AdmissibleFields.SolubleTowers
@@ -293,8 +292,6 @@ open AutomorphicRepresentationsGL hiding WBC
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory SymmetricPowerDeduction.Loc AutomorphicTensorProduct BaseChangeAndInduction AdmissibleField.In
 open SolubleTowers.N (wS IndS CharacterSystemRestriction cS)
 variable {k L : Fld} [NumberField k] [NumberField L]
-theorem unit_add {A B : AutomorphicTensorProduct.Isob L} (a : AutomorphicTensorProduct.Unit A) (b : AutomorphicTensorProduct.Unit B) : AutomorphicTensorProduct.Unit (A + B) := fun π h =>
-  (Multiset.mem_add.1 h).elim (a π) (b π)
 theorem membersAreCharactersWithValue_sum {ι : Type} (S : Finset ι) (Y : ι → AutomorphicTensorProduct.Isob L) (w : AutomorphicTensorProduct.Pl L) (u c)
     (h : ∀ i ∈ S, MembersAreCharactersWithValue (ptV L w) u c ((isobaricFamily (Y i)).fin w)) : MembersAreCharactersWithValue (ptV L w) u c ((isobaricFamily (∑ i ∈ S, Y i)).fin w) := by
   induction S using Finset.induction_on with
@@ -457,98 +454,6 @@ end AdmissibleField
 end
 end
 section
-open NumberField IsDedekindDomain SolubleTowers
-noncomputable section
-namespace AdmissibleField
-namespace AdmissibleKernelField
-
-theorem closure_of_adm (K : Type) [Field K] [NumberField K] (h : AdmissibleFieldTheorem.Adm K) :
-    SolubleClosure (maximalRealSubfield K) K := by
-  have fdK : FiniteDimensional (maximalRealSubfield K) K :=
-    Module.Finite.of_restrictScalars_finite ℚ _ _
-  have nfR : NumberField (maximalRealSubfield K) := inferInstance
-  have fdT : FiniteDimensional (maximalRealSubfield K)
-      (IntermediateField.normalClosure (maximalRealSubfield K) K (AlgebraicClosure K)) :=
-    normalClosure.is_finiteDimensional _ _ _
-  have nfT : NumberField
-      (IntermediateField.normalClosure (maximalRealSubfield K) K (AlgebraicClosure K)) :=
-    NumberField.of_module_finite (maximalRealSubfield K) _
-  have gT : IsGalois (maximalRealSubfield K)
-      (IntermediateField.normalClosure (maximalRealSubfield K) K (AlgebraicClosure K)) :=
-    { to_isSeparable := inferInstance, to_normal := inferInstance }
-  exact ⟨_, inferInstance, nfT, inferInstance, gT, h,
-    ⟨(IsScalarTower.toAlgHom (maximalRealSubfield K) K (AlgebraicClosure K)).codRestrict
-      (IntermediateField.normalClosure (maximalRealSubfield K) K (AlgebraicClosure K)).toSubalgebra
-      fun x => AlgHom.fieldRange_le_normalClosure _ ⟨x, rfl⟩⟩⟩
-
-theorem adm (hC : CheckFields) (K : Type) [Field K] [NumberField K] (h : AdmissibleFieldTheorem.Adm K) : Admissible K :=
-  (hC.2.2.2 K).2 (closure_of_adm K h)
-
-variable {K : Type} [Field K] [NumberField K] {N : ℕ}
-
-theorem fd_fixed (ρ : Gal(AlgebraicClosure K/K) →* GL (Fin N) ℂ) (hc : Continuous ρ) :
-    FiniteDimensional K (IntermediateField.fixedField ρ.ker) := by
-  obtain ⟨E, fd, hE⟩ := ArtinSatoTate.Ok.finLev_of_cont ρ hc
-  have hle : IntermediateField.fixedField ρ.ker ≤ E := by
-    rw [← InfiniteGalois.fixedField_fixingSubgroup E]
-    exact IntermediateField.fixedField_antitone fun σ hσ => hE σ hσ
-  exact FiniteDimensional.of_injective (IntermediateField.inclusion hle).toLinearMap
-    (IntermediateField.inclusion hle).toRingHom.injective
-
-theorem fix_ker (ρ : Gal(AlgebraicClosure K/K) →* GL (Fin N) ℂ) (hc : Continuous ρ)
-    (σ : Gal(AlgebraicClosure K/K))
-    (hσ : ∀ x : IntermediateField.fixedField ρ.ker, σ x = x) : ρ σ = 1 := by
-  have hcl : IsClosed (ρ.ker : Set Gal(AlgebraicClosure K/K)) := by
-    have : (ρ.ker : Set Gal(AlgebraicClosure K/K)) = ρ ⁻¹' {1} := by
-      ext g; simp [MonoidHom.mem_ker]
-    rw [this]
-    exact isClosed_singleton.preimage hc
-  have e := InfiniteGalois.fixingSubgroup_fixedField (⟨ρ.ker, hcl⟩ : ClosedSubgroup _)
-  have m : σ ∈ (IntermediateField.fixedField ρ.ker).fixingSubgroup :=
-    (IntermediateField.mem_fixingSubgroup_iff _ _).2 fun x hx => hσ ⟨x, hx⟩
-  rw [e] at m
-  exact m
-
-end AdmissibleKernelField
-end AdmissibleField
-end
-end
-section
-open NumberField IsDedekindDomain SolubleTowers
-noncomputable section
-namespace AdmissibleField
-namespace AdmissibleKernelField
-
-theorem adm_kernel (hC : CheckFields) {K : Type} [Field K] [NumberField K] {N : ℕ}
-    (ρ : Gal(AlgebraicClosure K/K) →* GL (Fin N) ℂ) (hc : Continuous ρ)
-    (hM : AdmissibleFieldTheorem.Adm (IntermediateField.fixedField ρ.ker)) : AdmKernel K N ρ := by
-  have fd := fd_fixed ρ hc
-  have nf : NumberField (IntermediateField.fixedField ρ.ker) := NumberField.of_module_finite K _
-  exact ⟨IntermediateField.fixedField ρ.ker, inferInstance, nf, inferInstance,
-    (IntermediateField.fixedField ρ.ker).val, adm hC _ hM, fun σ hσ => fix_ker ρ hc σ hσ⟩
-
-end AdmissibleKernelField
-
-theorem admissibleFieldTheorem_of_functoriality (hC : CheckFields) (h : TransfersOverAdmissibleFields) : AdmissibleFieldTheorem.Thm := by
-  intro K _ _ hK
-  obtain ⟨h2, hT, hR, h3, -, h4, hAr⟩ := h K (AdmissibleKernelField.adm hC K hK)
-  refine ⟨fun K' _ _ _ hK' => hT K' (AdmissibleKernelField.adm hC K' hK'), ⟨h2, h3, h4⟩,
-    fun f hf => hR f (Or.inl hf), ?_⟩
-  intro N ρ hc hi hM
-  obtain ⟨⟨f, hn, hS, -⟩, hL⟩ := hAr N ρ hc hi (AdmissibleKernelField.adm_kernel hC ρ hc hM)
-  exact ⟨⟨f, hn, fun v Φ hI => hS v Φ.P Φ.σ Φ.prime Φ.lies.over.symm hI Φ.frob⟩, hL⟩
-
-end AdmissibleField
-end
-end
-section
-namespace AdmissibleField
-
-theorem admissibleFieldTheorem_of_mainTheorem (h : TransfersOverAdmissibleFields) : AdmissibleFieldTheorem.Thm := admissibleFieldTheorem_of_functoriality SolubleGaloisTower.checkFields h
-
-end AdmissibleField
-end
-section
 namespace AdmissibleField.AdmissibleFieldTransfers
 open AdmissibleField.In
 variable (H : Prerequisites₂)
@@ -556,7 +461,6 @@ include H
 theorem dominance_on_unramified_lines : DominanceOverSolubleExtension := dominanceOverSolubleExtension_holds H (tensor_dominance_unramified_lines H) (tensor_products_of_sums H) (prescribedCharacterExists_of_prerequisites H) parameterRestrictionLaws_holds (lift H) (exactRestriction_holds H) (t3A H) (weakTensorProductsExist_holds H)
 theorem theoremD : TransfersOverAdmissibleFields := functorialityOverAdmissibleFields_holds H (dominance_on_unramified_lines H)
 theorem tensorExactOfMonodromyZero_holds₃ : TensorExactOfMonodromyZero := clause2x H (dominance_on_unramified_lines H)
-theorem dominance : TensorDominanceAdmissible := domAll H (dominance_on_unramified_lines H)
 theorem oneFinite : TemperedOfOneFinitePlace := oneFin H (dominance_on_unramified_lines H)
 theorem topInf (O : BaseFieldArchimedeanResults) : ComplexExponentBound := top_statement_of_exact_lifts H O (lift H) (exactA H ArchimedeanWeilGroup.infAll)
 end AdmissibleField.AdmissibleFieldTransfers

@@ -346,12 +346,6 @@ theorem schwartzBruhat_mul_addChar (h : IsSymmNondegenerate B) (hψ : HasUnitCon
   have h3 : ψ (B m y) = 1 := hψ.1 _ (by rw [h.sym]; exact h2)
   simp only [bf, map_add, LinearMap.add_apply, AddChar.map_add_eq_mul, h3, mul_one, p1 x m hm.1]
 
-theorem four_add (h : IsSymmNondegenerate B) (hψ : HasUnitConductor₂ ϖ ψ) {Φ Ψ : V → ℂ} (h1 : IsSchwartzBruhat₄ (F := F) Φ) (h2 : IsSchwartzBruhat₄ (F := F) Ψ) (y : V) :
-    four (bf B) ψ (fun x => Φ x + Ψ x) y = four (bf B) ψ Φ y + four (bf B) ψ Ψ y := by
-  unfold four
-  rw [← schwartzIntegral_add h (schwartzBruhat_mul_addChar h hψ h1 y) (schwartzBruhat_mul_addChar h hψ h2 y)]
-  congr 1; funext x; ring
-
 theorem four_smul (h : IsSymmNondegenerate B) (hψ : HasUnitConductor₂ ϖ ψ) (c : ℂ) {Φ : V → ℂ} (h1 : IsSchwartzBruhat₄ (F := F) Φ) (y : V) :
     four (bf B) ψ (fun x => c * Φ x) y = c * four (bf B) ψ Φ y := by
   unfold four

@@ -600,7 +600,6 @@ def BB (b : A → NNReal) (x : G') : NNReal := if IsUnit (rr X P' x) then b (Mx 
 end
 include I
 theorem IsUnitGroupRealisation.pu (g : G) : IsUnit (P g) := (Group.isUnit g).map P
-theorem IsUnitGroupRealisation.pu' (g : G') : IsUnit (P' g) := (Group.isUnit g).map P'
 theorem IsUnitGroupRealisation.P_e {x : G'} (h : IsUnit (rr X P' x)) : P (ee X P P' x) = rr X P' x := by
   simp only [ee, h, if_true]
   exact Function.invFun_eq (I.uP _ h)

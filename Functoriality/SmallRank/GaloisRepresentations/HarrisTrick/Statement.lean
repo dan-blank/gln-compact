@@ -650,12 +650,6 @@ namespace PolarisedDeformation
 namespace ha
 variable {l : ℕ} [Fact l.Prime] {m : ℕ} {K : Fld} {P : Ideal Zb}
 
-lemma mono_inv {N : ℕ} {k : Type} [Field k] {A B : GL (Fin N) k} {τ : Equiv.Perm (Fin N)}
-    (hA : LarsenPink.Mono A 1) (hB : LarsenPink.Mono B τ) (e : A * B = 1) : τ = 1 := by
-  have := LarsenPink.gal_mono_mul hA hB
-  rw [e, one_mul] at this
-  exact LarsenPink.gal_mono_uniq this LarsenPink.gal_mono_one
-
 lemma diag_of_mono {N : ℕ} {k : Type} [Field k] {A : GL (Fin N) k} (h : LarsenPink.Mono A 1) :
     A.val = Matrix.diagonal fun i => A.val i i := by
   ext i j

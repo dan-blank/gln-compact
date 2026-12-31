@@ -19,8 +19,6 @@ theorem row_sum_le (x : Matrix (Fin n) (Fin n) 𝕜) (a) : ∑ c, ‖x a c‖ �
   rw [Matrix.linfty_opNorm_def]
   have h : ∑ j, ‖x a j‖₊ ≤ Finset.univ.sup fun i => ∑ j, ‖x i j‖₊ := Finset.le_sup (f := fun i => ∑ j, ‖x i j‖₊) (Finset.mem_univ a)
   simpa only [NNReal.coe_sum, coe_nnnorm] using NNReal.coe_le_coe.2 h
-theorem ent_le_norm (x : Matrix (Fin n) (Fin n) 𝕜) (a b) : ‖x a b‖ ≤ ‖x‖ :=
-  (Finset.single_le_sum (f := fun c => ‖x a c‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ b)).trans (row_sum_le x a)
 theorem iwasawaDiagonal_le_norm (g : G 𝕜 n) (a) : dI g a ≤ ‖g.val‖ := by
   have h1 := dI_sq_le_sum_norm_sq g a
   set S := ∑ c, ‖g.val a c‖ with hS

@@ -149,14 +149,6 @@ def AdditiveCharacterChange : Prop := AllK fun K _ _ n => ∃ e : Kˣ, ∀ (χ :
   μ.IsHaarMeasure → IsRationalFundamentalDomain 0 μ D → IsSmoothBoundedCuspidal φ → IsSmoothBoundedCuspidal φ' → Continuous Φ →
   Zad χ μ D (PartialWhittakerCoefficient (χb K true) 1 (ti φ)) (PartialWhittakerCoefficient (χb K false) 1 (ti φ')) Φ s =
     χ (principalIdele₂ K e) * Zad χ μ D (dualWhittaker₃ (PartialWhittakerCoefficient (χb K true) 1 φ)) (dualWhittaker₃ (PartialWhittakerCoefficient (χb K false) 1 φ')) Φ s
-def AdelicEulerProduct : Prop := AllK fun K _ _ n => IsTotallyComplex K → ∀ (μ : Measure (G K n)) D (ν : Measure (ArchimedeanGL₃ K n)), μ.IsHaarMeasure → IsRationalFundamentalDomain 0 μ D →
-  IsSec ν → ∃ c : ℂ, c ≠ 0 ∧ ∀ (σ τ : Cusp K (Fin n)) φ φ' w w' W W' (P Pd : SchwartzMap (ArchimedeanRowVector K (Fin n)) ℂ) Φv χ l t z, σ.Unitary → τ.Unitary →
-    Pure true σ φ w W → Pure false τ φ' w' W' → AdmΦ Φv → ⇑Pd = RankinSelbergTheory.ArchimedeanFourierTransform₂ P → IsCh χ l t z → ∃ x : ℝ, ∀ s : ℂ, x < s.re →
-    (∀ a, HasProd (fun v => PsiE (W v) (W' v) (Φv v) (s + z v)) a →
-      Zad χ μ D (PartialWhittakerCoefficient (χb K true) 1 φ) (PartialWhittakerCoefficient (χb K false) 1 φ') (RankinSelbergTheory.pureTensor₃ P (RankinSelbergTheory.EqualRankIntegral.PhF Φv)) s = c * TwistedArchimedeanZetaIntegral ν w w' P l t s * a) ∧
-    ∀ a, HasProd (fun v => PsiE (tilde (W v)) (tilde (W' v)) (hat (psi v) (Φv v)) (s + (-z) v)) a →
-      Zad χ⁻¹ μ D (dualWhittaker₃ (PartialWhittakerCoefficient (χb K true) 1 φ)) (dualWhittaker₃ (PartialWhittakerCoefficient (χb K false) 1 φ')) (FT (RankinSelbergTheory.pureTensor₃ P (RankinSelbergTheory.EqualRankIntegral.PhF Φv))) s =
-        c * TwistedArchimedeanZetaIntegral ν (archimedeanDualFunction w) (archimedeanDualFunction w') Pd (-l) (-t) s * a
 def FinitePlacesStatement : Prop := AllK fun K _ _ n => ∀ (σ τ : Cusp K (Fin n)) W W' Φv P Pd ε (z : Pl K → ℂ), σ.Unitary → τ.Unitary → Adm true σ W →
   Adm false τ W' → AdmΦ Φv → IsLocalFactorData σ τ P Pd ε → (∀ v, (z v).re = 0) → ∃ (e e' : ℂ → ℂ) (x : ℝ), Differentiable ℂ e ∧ RankinSelbergTheory.Poly e ∧
     Differentiable ℂ e' ∧ RankinSelbergTheory.Poly e' ∧ (∀ s, e' (1 - s) = sg τ * (∏ᶠ v, ε v (s + z v)) * e s) ∧ ∀ s : ℂ, x < s.re →
@@ -167,11 +159,6 @@ def ArchimedeanConvergence : Prop := AllK fun K _ _ n => IsTotallyComplex K → 
   ∀ (ν : Measure (ArchimedeanGL₃ K n)) (w w' : ArchimedeanGL₃ K n → ℂ) (P : SchwartzMap (ArchimedeanRowVector K (Fin n)) ℂ) l, IsSec ν → Continuous w → Continuous w' →
     (∀ u, LocalHarmonicAnalysis.StrongMultiplicityOne₂.IsArchimedeanUnitriangular u → ∀ g, w (u * g) * w' (u * g) = w g * w' g) → Gd w → Gd w' →
     (∀ t, Hol (TwistedArchimedeanZetaIntegral ν w w' P l t)) ∧ ∀ s : ℂ, 0 < s.re → Continuous fun t => TwistedArchimedeanZetaIntegral ν w w' P l t s
-def ArchimedeanFunctionalEquation₂ : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsTotallyComplex k] (n : ℕ) (ν : Measure (ArchimedeanGL₃ k n)) (σ τ : Cusp k (Fin n)) φ φ' w w' W W'
-  (P Pd : SchwartzMap (ArchimedeanRowVector k (Fin n)) ℂ) e u l z e' u' l' z' l₀ t, 0 < n → IsSec ν → σ.Unitary → τ.Unitary → Pure true σ φ w W →
-  Pure false τ φ' w' W' → φ ≠ 0 → φ' ≠ 0 → Gd w → Gd w' → ⇑Pd = RankinSelbergTheory.ArchimedeanFourierTransform₂ P → RankinSelbergTheory.Ind σ e u l z → RankinSelbergTheory.Ind τ e' u' l' z' →
-  (∀ v a, (z v a).re = 0 ∧ (z' v a).re = 0) → ∀ s : ℂ, 0 < s.re → s.re < 1 →
-  sg τ * TwistedArchimedeanZetaIntegral ν (archimedeanDualFunction w) (archimedeanDualFunction w') Pd (-l₀) (-t) (1 - s) = gI l l' z z' l₀ t s * TwistedArchimedeanZetaIntegral ν w w' P l₀ t s
 def ContourShift : Prop := ∀ (κ : ℝ → ℂ) (E E' : ℂ → ℂ) (A : ℝ), Kap κ → Hol E → Hol E' → (∀ s : ℂ, 0 < s.re → s.re < 1 → E s = E' (1 - s)) → 0 ≤ A →
   ∫ t : ℝ, kh κ (A + t * Complex.I) * E (1 / 2 + (A + t * Complex.I)) =
     ∫ t : ℝ, kh (fun x => κ (-x)) (A + t * Complex.I) * E' (1 / 2 + (A + t * Complex.I))

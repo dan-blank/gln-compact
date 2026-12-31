@@ -102,9 +102,6 @@ theorem conj_mem_cl {F E : Fld} {g h : G} (hg : g ∈ Gal F) (hh : h ∈ Gal (co
   convert this using 1
   group
 
-theorem cl_mono (F : Fld) {E E' : Fld} (h : E ≤ E') : conjugateCompositum F E ≤ conjugateCompositum F E' :=
-  iSup_mono fun g => conjFld_mono _ h
-
 theorem galOver_cl {F E : Fld} (h : F ≤ E) : GalOver F (conjugateCompositum F E) :=
   ⟨h.trans (le_cl F E), fun _ hg _ hh => conj_mem_cl hg hh⟩
 
@@ -510,7 +507,6 @@ section
 open NumberField
 namespace AdmissibleField
 open CharactersWithLocalConditions SolubleTowers SolubleTowers.N
-theorem familiesSpanAdmissible_of_prerequisites (H : Prerequisites₂) : In.FamiliesSpanAdmissible := fun _ _ a P hP => TensorSphericalPlaces.span_family_of_admissible₂ H a P hP
 theorem xVA (H : Prerequisites₂) : In.VirtualRealisationExact := fun _ _ a A R R' h P hP =>
   TensorSphericalPlaces.xV1 H.I H.Z H.recSp A R R' h P hP (TensorSphericalPlaces.span_family_of_admissible₂ H a P hP)
 theorem t3A (H : Prerequisites₂) : In.T3A := by
@@ -629,7 +625,6 @@ theorem exactA : Exact := exact H J (lift H) (exactRestriction_holds H) (exactIn
 theorem exactSymmetricPower_holds : ExSym := exSym H (exactA H J)
 theorem clause1 : AutomorphicInductionClause := automorphicInductionClause_of_lifts H (lift H) (exactA H J)
 theorem clause6 : BaseChangeClause := baseChangeClause_of_lifts H (lift H) (exactA H J)
-theorem clause2 : TensorProductClause := tensorProductClause_of_exact H (weakTensorProductsExist_holds H) (exactA H J)
 theorem clause4 : SymmetricPowerClause := symmetricPowerClause_of_exact H (exactA H J)
 theorem clause5 : StrongArtinClause := strongArtinClause_of_artinMatching H (radAdm H) (artinMatchingEverywhere_holds H) J
 end AdmissibleField.AdmissibleFieldTransfers
@@ -643,7 +638,6 @@ theorem clauses : AllAdm fun K _ _ => Clauses K := fun K _ _ a =>
   have t := endT H K a
   have c := ramanujanAlgebraicAdmissible_of_temperedness H (clause3 H) K a
   ⟨t.1, t.2.2.2, c.1, c.2, t.2.2.1, artinForAdmissibleKernel_holds H K a⟩
-theorem weakFunctorialityOverAdmissibleFields_holds : WeakTransfersOverAdmissibleFields := fun K _ _ a => ⟨(endT H K a).2.1, clauses H K a⟩
 theorem exactAll : Exact ∧ ExRes ∧ ExInd ∧ ExSym ∧ ArtinMatchingEverywhere ∧ Lifts ∧ WeakTensorProductsExist ∧ T3A :=
   ⟨exactA H ArchimedeanWeilGroup.infAll, exactRestriction_holds H, exactInduction_holds H, exactSymmetricPower_holds H ArchimedeanWeilGroup.infAll, artinMatchingEverywhere_holds H, lift H, weakTensorProductsExist_holds H, t3A H⟩
 end AdmissibleField.AdmissibleFieldTransfers
@@ -658,11 +652,6 @@ include H
 theorem tensor_dominance_unramified_lines : TensorDominanceUnramifiedLines := tensor_line_dominance_of_converse H (converse_theorem_of_lineDominance unramifiedLineDominance_holds)
 theorem tensor_products_of_sums : In.TensorDominanceAbelianParameters := tensorProduct_over_baseField H (hgD H) parameterRestrictionLaws_holds (lift H) (exactRestriction_holds H)
 theorem tenSp : TenOf := tenOf H (weakTensorProductsExist_holds H) (t3A H) jensen_supportEqOfDominance_holds
-theorem tensorCM : TensorProductOverCMFields := fun K _ _ _ => by
-  obtain ⟨k, -, _, -, -, s, -, -, -, -, -, ad, -⟩ := H.model₂ K K
-  have a := ad (checkFields.1 K (.inr inferInstance))
-  have : IsCMField k := GT.Tr.cm_of s
-  exact classicalTensorClause_of_prerequisites H K k s a (tenSp H k a (tensorDominanceCM_holds H (tensor_products_of_sums H) (hgD H) (lift H) (exactRestriction_holds H) parameterRestrictionLaws_holds k))
 variable (D : DominanceOverSolubleExtension)
 include D
 theorem domAll : TensorDominanceAdmissible := tensorDominanceAdmissible_holds H (splittingExtensionExists_of_prerequisites H) D (lift H) (exactRestriction_holds H) parameterRestrictionLaws_holds
@@ -672,7 +661,5 @@ theorem functorialityOverAdmissibleFields_holds : TransfersOverAdmissibleFields 
   exact ⟨classicalTensorClause_of_prerequisites H K k s (ad a) (tenSp H k (ad a) (domAll H D k (ad a))), clauses H K a⟩
 theorem oneFin : TemperedOfOneFinitePlace := temperedOfOneFinitePlace_holds H (largestExponentGoodPlaces_holds H.I) (classPowersGoodPlaces_holds H.I) (hasGoodPlaces_of_prerequisites H) (finiteExponentInvariant_holds H (t3A H))
   (noTypeOneAtFinitePlace_holds H (domAll H D) (hgD H) (weakTensorProductsExist_holds H) (largestExponentGoodPlaces_holds H.I) (hasGoodPlaces_of_prerequisites H) (finiteExponentInvariant_holds H (t3A H)))
-theorem thmOne (T : ComplexExponentBound) (J : ArchimedeanDominanceAdmissible) : OneTemperedPlaceSuffices := endOne H (oneFin H D) (onePlace_archimedean_exponent_statement H (largestExponentGoodPlaces_holds H.I) (classPowersGoodPlaces_holds H.I) (hasGoodPlaces_of_prerequisites H) (infiniteExponentInvariant_holds H)
-  (notAllExponentsQuarter_of_dominance H (weakTensorProductsExist_holds H) (congruenceClassTemperedness_holds H.I H.sym H.sh) (hasGoodPlaces_of_prerequisites H) (infiniteExponentInvariant_holds H) T J))
 end AdmissibleField.AdmissibleFieldTransfers
 end

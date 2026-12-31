@@ -31,9 +31,6 @@ theorem isZero_pb' {K : D Λ Y} (f : X ⟶ Y) (g : W ⟶ X) (fg : W ⟶ Y) (h : 
 theorem isZero_of_van {K : D Λ Y} {Z : Set Y} (hv : VanOn K Z) (f : X ⟶ Y) (h : ∀ x, f x ∈ Z) :
     IsZero ((derivedEtalePullback Λ f).obj K) :=
   isZero_of_small _ fun x _ => isZero_pb' f x.x _ rfl (hv (x.map f) (h _))
-theorem vanOn_preimage_of_isCartesianOfDegree {f : X ⟶ Y} {K : D Λ X} {L : D Λ Y} {φ : DerivedArrowOver f 0 K L} (h : φ.IsCartesianOfDegree) {Z : Set Y} (hv : VanOn L Z) :
-    VanOn K (f ⁻¹' Z) := fun x hx =>
-  isZero_of_cartesian_of_isZero_pullback ((DerivedArrowOver.cart_isCartesianOfDegree x.x _).comp h (fg := x.x ≫ f) (k := 0) rfl rfl) (hv (x.map f) hx)
 structure RS (Z : Set X) (K : D Λ X) where
   U : SmallScheme₂
   j : U ⟶ X

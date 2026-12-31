@@ -900,7 +900,6 @@ theorem cat_mp : MeasurePreserving (fun p : (AboveDiagonalIndex₃ n → 𝕜) �
 def P0 (h : G 𝕜 n) (y : Fin n → 𝕜) : Matrix (Fin n) (Fin (n + 1)) 𝕜 := of fun r => (Fin.snoc (h.val r) (y r) : Fin (n + 1) → 𝕜)
 theorem P0_c (h : G 𝕜 n) (y) (r c) : P0 h y r (Fin.castSucc c) = h.val r c := by simp [P0]
 theorem P0_l (h : G 𝕜 n) (y) (r) : P0 h y r (Fin.last n) = y r := by simp [P0]
-theorem hy_eq (h : G 𝕜 n) (y) (g) : (hy h y g : Matrix (Fin n) (Fin (n + 1)) 𝕜) = P0 h y * g.val := rfl
 theorem P0_em (h x : G 𝕜 n) (y) : P0 h y * (em x).val = P0 (h * x) y := by
   ext r c
   refine Fin.lastCases ?_ (fun c => ?_) c

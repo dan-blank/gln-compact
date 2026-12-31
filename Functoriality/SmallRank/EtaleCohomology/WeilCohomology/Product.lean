@@ -36,12 +36,6 @@ theorem zn_r_trans {n m k : ℕ} (h : m ≤ n) (h' : k ≤ m) : Zn.r (l := l) h 
 theorem red_red {n m k : ℕ} (h : m ≤ n) (h' : k ≤ m) (i : ℕ) (x : TorsionEtaleCohomology l X n i) :
     red X h' i (red X h i x) = red X (h'.trans h) i x := by
   unfold red; rw [← LinearMap.comp_apply, ← ConstantSheafCohomology.map_comp, zn_r_trans]
-theorem red_self (n i : ℕ) (x : TorsionEtaleCohomology l X n i) : red X le_rfl i x = x := by
-  have : Zn.r (l := l) (le_refl n) = 𝟙 _ := by
-    ext x
-    change ZMod.castHom (pow_dvd_pow l (le_refl n)) (ZMod (l ^ n)) x = x
-    exact RingHom.congr_fun (Subsingleton.elim (ZMod.castHom _ (ZMod (l ^ n))) (RingHom.id _)) x
-  unfold red; rw [this, ConstantSheafCohomology.map_id]; rfl
 theorem TorsionEtaleCohomology.pow_smul (n i : ℕ) (x : TorsionEtaleCohomology l X n i) : (l : ℤ_[l]) ^ n • x = 0 := by
   rw [← AddEquiv.apply_symm_apply (cmp X n i) x, ← cmp_toZModPow_smul]
   have : PadicInt.toZModPow n ((l : ℤ_[l]) ^ n) = 0 := by

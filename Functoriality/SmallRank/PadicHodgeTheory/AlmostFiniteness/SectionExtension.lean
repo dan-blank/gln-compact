@@ -155,9 +155,6 @@ theorem MonomialSystem.Loc.mul {M : MonomialSystem.{u} p r} {x : Fl p} {j : Fin 
   · have := h4 n y (fun i => tm z * b i) (by
       simp only [mul_smul, ← Finset.smul_sum, hb, smul_zero])
     simpa only [tiltTeichmuller_mul, mul_assoc] using this
-theorem root (k : ℕ) {y : Fl p} (hy : nF y < 1) : ∃ x : Fl p, nF x < 1 ∧ ∃ c : Ainf p, tm y = tm x ^ k * c := by
-  obtain ⟨x, hx, c, hc⟩ := exists_root (R := Ainf p) k y hy
-  exact ⟨x, hx, c, hc⟩
 theorem cech_sub {R : Type} [CommRing R] (G : Finset (Fin (r + 1)) ⥤ ModuleCat.{u} R) {q : ℕ} (hq : r < q) :
     Subsingleton ((orderedCech G).H q) := by
   have : IsEmpty {s : Fin (q + 1) → Fin (r + 1) // StrictMono s} :=

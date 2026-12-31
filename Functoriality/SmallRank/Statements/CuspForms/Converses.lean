@@ -25,24 +25,6 @@ def FormCoefficientToAllCoefficients : Prop := StrongMultiplicityOneSatake → �
   SMulInvariantMeasure (G K n) _ μ → SymplecticTransfer.Admis (π.loc v).π ∧ ∃ B, IsInvariantInnerProduct₂ (π.loc v) B ∧
     ((L2e fun h => ∫ y, ψ (y.out⁻¹ * finitePlaceEmbedding v h) * star (ψ y.out⁻¹) ∂μ) → ∀ y y', L2e fun h => B ((π.loc v).π h y) y') ∧
     ((Cpt fun h => ∫ y, ψ (y.out⁻¹ * finitePlaceEmbedding v h) * star (ψ y.out⁻¹) ∂μ) → ∀ y y', Cpt fun h => B ((π.loc v).π h y) y')
-def JacquetTemperedOfCasselmanBound : Prop := (∀ (k : Fld) [NumberField k] (π : UC k) (v : Pl k), CasselmanExponentBound₂ (π.1.2.loc v) → SymmetricPowerDeduction.Loc.IsTemperedParameter₂ ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v)) ∧
-  ∀ (K : Type) [Field K] [NumberField K] (π : UC K) (v : Pl K), CasselmanExponentBound₂ (π.1.2.loc v) → sph π v → TpV π v
-def FunctionFormSatakeComparison : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (φ : G K n → ℂ),
-  (∀ v a, CuspidalFunctoriality.SatakeVec φ v a ↔ Sat v φ a) ∧
-  (CuspidalFunctoriality.IsCuspForm φ ↔ 0 < n ∧ IsCuspForm φ ∧ ∀ᶠ v in cofinite, ∃ a, Sat v φ a)
-def LocalSLCoefficientComparison : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (ψ : G K n → ℂ), IsCuspForm ψ →
-  let T : CuspidalFunctoriality.Place K → Prop := fun p => letI : MeasurableSpace (CuspidalFunctoriality.LocalSLInAdelic n p) := borel _
-    ∃ c, CuspidalFunctoriality.IsCoeff ψ c ∧ ∃ ν : Measure (CuspidalFunctoriality.LocalSLInAdelic n p), ν.IsHaarMeasure ∧
-      ∀ r : ℝ, 2 < r → MemLp (fun x : CuspidalFunctoriality.LocalSLInAdelic n p => c x) (ENNReal.ofReal r) ν
-  (∀ v, HasAlmostSquareIntegrableCoefficient (finitePlaceEmbedding v) ψ ↔ T (.inr v)) ∧ (∀ w hw, HasAlmostSquareIntegrableCoefficient (infinitePlaceEmbedding w (ringEquivRealOfIsReal hw)) ψ ↔ T (.inl w)) ∧
-  (∀ w hw, HasAlmostSquareIntegrableCoefficient (infinitePlaceEmbedding w (ringEquivComplexOfIsComplex hw)) ψ ↔ T (.inl w)) ∧
-  ∀ v c, CuspidalFunctoriality.IsCoeff ψ c → HasCompactSupport (fun x : CuspidalFunctoriality.LocalSLInAdelic n (.inr v) => c x) →
-    ∃ μ : Measure (G K n ⧸ RationalTimesCentre K n), IsProbabilityMeasure μ ∧ SMulInvariantMeasure (G K n) _ μ ∧
-      Cpt fun h => ∫ y, ψ (y.out⁻¹ * finitePlaceEmbedding v h) * star (ψ y.out⁻¹) ∂μ
-def AllRepresentationClauses : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F], R2 F ∧ R3' F ∧ R4 F ∧ R5 F ∧
-  ∀ (K : Type) [Field K] [NumberField K] [Algebra F K], (∀ (L : Type) [Field L] [NumberField L] [Algebra F L] [Algebra K L]
-    [IsScalarTower F K L] [IsGalois F L], Group.IsSolvable (L ≃ₐ[F] L) → R3 K) ∧ (IsTotallyReal K ∨ IsCMField K → R1 F K ∧ R6 F K)
-def FunctionFormOfClauses : Prop := FunctionFormSatakeComparison → LocalSLCoefficientComparison → StrongMultiplicityOneSatake → CasselmanCriterionConverse → FormCoefficientToAllCoefficients → JacquetTemperedOfCasselmanBound → DnF → Up → IsobaricSumRealization → RkL → Rks → AllRepresentationClauses → CuspidalFunctoriality.TheoremC
 end RamanujanSelberg
 end
 end
@@ -103,65 +85,6 @@ theorem cen_norm (h : IsCuspForm ψ) (z : (Ad K)ˣ) (c : ℂ) (hc : ∀ g, ψ (b
   have e2 : ‖c'‖ * ‖c‖ = 1 := by rw [← norm_mul, e, norm_one]
   nlinarith [norm_nonneg c, norm_nonneg c']
 
-def Zs (ψ : G K n → ℂ) : Subgroup (G K n) where
-  carrier := {z | ∀ a b, ψ (z * a) * star (ψ (z * b)) = ψ a * star (ψ b)}
-  one_mem' := fun a b => by simp
-  mul_mem' := fun {z w} hz hw a b => by
-    rw [mul_assoc, mul_assoc]
-    exact (hz _ _).trans (hw _ _)
-  inv_mem' := fun {z} hz a b => (hz (z⁻¹ * a) (z⁻¹ * b)).symm.trans (by simp)
-
-theorem ZG_le_Zs_of_isCuspForm (h : IsCuspForm ψ) : RationalTimesCentre K n ≤ Zs ψ := sup_le
-  (by rintro _ ⟨γ, rfl⟩ a b; rw [h.inv, h.inv])
-  (by
-    rintro _ ⟨z, rfl⟩ a b
-    obtain ⟨c, hc⟩ := h.cen z
-    have e : c * star c = 1 := by
-      rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, cen_norm h z c hc]
-      simp
-    rw [← blockScalarDiagonal_eq_scalar, hc, hc, star_mul']
-    linear_combination (ψ a * star (ψ b)) * e)
-
-def co (ψ : G K n → ℂ) (μ : Measure (G K n ⧸ RationalTimesCentre K n)) (x : G K n) : ℂ :=
-  ∫ y, ψ (y.out⁻¹ * x) * star (ψ y.out⁻¹) ∂μ
-
-theorem f_well (h : IsCuspForm ψ) (x g : G K n) :
-    ψ ((QuotientGroup.mk g : G K n ⧸ RationalTimesCentre K n).out⁻¹ * x) * star (ψ (QuotientGroup.mk g : G K n ⧸ RationalTimesCentre K n).out⁻¹) =
-      ψ (g⁻¹ * x) * star (ψ g⁻¹) := by
-  obtain ⟨z, e⟩ := QuotientGroup.mk_out_eq_mul (RationalTimesCentre K n) g
-  rw [e, _root_.mul_inv_rev]
-  have := ZG_le_Zs_of_isCuspForm h ((RationalTimesCentre K n).inv_mem z.2) (g⁻¹ * x) g⁻¹
-  rw [mul_assoc]
-  exact this
-
-theorem map_iff (μ : Measure (G K n ⧸ RationalTimesCentre K n)) : (∀ g : G K n, μ.map (fun y => g • y) = μ) ↔
-    SMulInvariantMeasure (G K n) (G K n ⧸ RationalTimesCentre K n) μ := by
-  have : BorelSpace (G K n ⧸ RationalTimesCentre K n) := ⟨rfl⟩
-  have hm : ∀ g : G K n, Measurable (fun y : G K n ⧸ RationalTimesCentre K n => g • y) := fun g =>
-    (continuous_const_smul g).measurable
-  constructor
-  · intro h
-    refine ⟨fun g s hs => ?_⟩
-    conv_rhs => rw [← h g]
-    rw [Measure.map_apply (hm g) hs]
-  · intro h g
-    ext s hs
-    rw [Measure.map_apply (hm g) hs]
-    exact h.measure_preimage_smul g hs
-
-theorem isCoeff_co (h : IsCuspForm ψ) (μ : Measure (G K n ⧸ RationalTimesCentre K n)) (hp : IsProbabilityMeasure μ)
-    (hi : SMulInvariantMeasure (G K n) (G K n ⧸ RationalTimesCentre K n) μ) : CuspidalFunctoriality.IsCoeff ψ (co ψ μ) :=
-  ⟨μ, hp, (map_iff μ).2 hi, fun x => ⟨fun y => ψ (y.out⁻¹ * x) * star (ψ y.out⁻¹), fun g => f_well h x g, rfl⟩⟩
-
-theorem of_isCoeff {c : G K n → ℂ} (hc : CuspidalFunctoriality.IsCoeff ψ c) : ∃ μ : Measure (G K n ⧸ RationalTimesCentre K n),
-    IsProbabilityMeasure μ ∧ SMulInvariantMeasure (G K n) (G K n ⧸ RationalTimesCentre K n) μ ∧ c = co ψ μ := by
-  obtain ⟨μ, hp, hi, H⟩ := hc
-  refine ⟨μ, hp, (map_iff μ).1 hi, funext fun x => ?_⟩
-  obtain ⟨f, hf, e⟩ := H x
-  refine e.trans (congrArg (fun F : G K n ⧸ RationalTimesCentre K n → ℂ => ∫ y, F y ∂μ) (funext fun y => ?_))
-  have := hf y.out
-  rw [QuotientGroup.out_eq'] at this
-  exact this
 end FiniteInfinitePlaceEmbedding
 end RamanujanSelberg
 end
@@ -181,36 +104,6 @@ def AdeleEqAtPlace (w : CuspidalFunctoriality.Place K) (a b : Ad K) : Prop := ma
   | .inl v => CuspidalFunctoriality.prI v a = CuspidalFunctoriality.prI v b
   | .inr v => CuspidalFunctoriality.prF v a = CuspidalFunctoriality.prF v b
 
-theorem ad_ext {a b : Ad K} (h : ∀ w, AdeleEqAtPlace w a b) : a = b :=
-  Prod.ext (funext fun v => h (.inl v)) (RestrictedProduct.ext _ _ fun v => h (.inr v))
-
-section gen
-variable {R S : Type} [CommRing R] [CommRing S] (f : R →+* S)
-theorem ent_gen {x : GL (Fin n) R} (hx : GeneralLinearGroup.map f x = 1) (a b : Fin n) :
-    f (x.val a b) = f ((1 : Matrix (Fin n) (Fin n) R) a b) := by
-  have e : (GeneralLinearGroup.map f x).val a b = (GeneralLinearGroup.map f (1 : GL (Fin n) R)).val a b := by
-    rw [hx, map_one]
-  exact e
-theorem det_map (x : GL (Fin n) R) : (GeneralLinearGroup.det (GeneralLinearGroup.map f x)).val =
-    f (GeneralLinearGroup.det x).val := (RingHom.map_det f x.val).symm
-theorem det_gen {x : GL (Fin n) R} (hx : GeneralLinearGroup.map f x = 1) :
-    f (GeneralLinearGroup.det x).val = f 1 := by
-  rw [← det_map, hx, map_one]
-  simp
-end gen
-
-theorem triv_ent {w : CuspidalFunctoriality.Place K} {x : G K n} (hx : x ∈ CuspidalFunctoriality.trivAt n w) (a b : Fin n) :
-    AdeleEqAtPlace w (x.val a b) ((1 : Matrix (Fin n) (Fin n) (Ad K)) a b) := by
-  cases w with
-  | inl v => exact ent_gen (CuspidalFunctoriality.prI v) (MonoidHom.mem_ker.1 hx) a b
-  | inr v => exact ent_gen (CuspidalFunctoriality.prF v) (MonoidHom.mem_ker.1 hx) a b
-
-theorem triv_det {w : CuspidalFunctoriality.Place K} {x : G K n} (hx : x ∈ CuspidalFunctoriality.trivAt n w) :
-    AdeleEqAtPlace w (GeneralLinearGroup.det x).val 1 := by
-  cases w with
-  | inl v => exact det_gen (CuspidalFunctoriality.prI v) (MonoidHom.mem_ker.1 hx)
-  | inr v => exact det_gen (CuspidalFunctoriality.prF v) (MonoidHom.mem_ker.1 hx)
-
 variable {k : Type} [Field k] [TopologicalSpace k] {p : CuspidalFunctoriality.Place K} {j : GL (Fin n) k →* G K n} {ρ : Ad K →+* k}
 
 structure Dat (p : CuspidalFunctoriality.Place K) (j : GL (Fin n) k →* G K n) (ρ : Ad K →+* k) : Prop where
@@ -220,97 +113,6 @@ structure Dat (p : CuspidalFunctoriality.Place K) (j : GL (Fin n) k →* G K n) 
   mem : ∀ h, j h ∈ CuspidalFunctoriality.LocalGLInAdelic n p
   sep : ∀ a b, ρ a = ρ b → AdeleEqAtPlace p a b
 
-theorem eq_one_of_mem_localGroup_of_map_eq_one (D : Dat p j ρ) {x : G K n} (hx : x ∈ CuspidalFunctoriality.LocalGLInAdelic n p) (h1 : GeneralLinearGroup.map ρ x = 1) : x = 1 :=
-  Units.ext (Matrix.ext fun a b => ad_ext fun w => by
-    by_cases hw : w = p
-    · subst hw
-      exact D.sep _ _ (ent_gen ρ h1 a b)
-    · exact triv_ent (Subgroup.mem_iInf.1 (Subgroup.mem_iInf.1 hx w) hw) a b)
-
-theorem j_right (D : Dat p j ρ) {x : G K n} (hx : x ∈ CuspidalFunctoriality.LocalGLInAdelic n p) : j (GeneralLinearGroup.map ρ x) = x := by
-  have h : x⁻¹ * j (GeneralLinearGroup.map ρ x) = 1 :=
-    eq_one_of_mem_localGroup_of_map_eq_one D (mul_mem (inv_mem hx) (D.mem _)) (by rw [map_mul, D.left, map_inv]; simp)
-  exact (inv_mul_eq_one.1 h).symm
-
-theorem det_j (D : Dat p j ρ) {h : GL (Fin n) k} (hh : GeneralLinearGroup.det h = 1) :
-    GeneralLinearGroup.det (j h) = 1 :=
-  Units.ext (ad_ext fun w => by
-    by_cases hw : w = p
-    · subst hw
-      refine D.sep _ _ ?_
-      rw [← det_map, D.left, hh]
-      simp
-    · exact triv_det (Subgroup.mem_iInf.1 (Subgroup.mem_iInf.1 (D.mem h) w) hw))
-
-theorem det_P {x : G K n} (hx : GeneralLinearGroup.det x = 1) :
-    GeneralLinearGroup.det (GeneralLinearGroup.map ρ x) = 1 :=
-  Units.ext (by rw [det_map, hx]; simp)
-
-theorem P_cont [IsTopologicalRing k] (D : Dat p j ρ) : Continuous (GeneralLinearGroup.map (n := Fin n) ρ) :=
-  Continuous.units_map _ (continuous_id.matrix_map D.ρc)
-
-abbrev DetKernel (k : Type) [Field k] [TopologicalSpace k] (n : ℕ) : Subgroup (GL (Fin n) k) :=
-  (GeneralLinearGroup.det : GL (Fin n) k →* kˣ).ker
-
-def eK [IsTopologicalRing k] (D : Dat p j ρ) : DetKernel k n ≃ₜ* CuspidalFunctoriality.LocalSLInAdelic n p where
-  toFun h := ⟨j h.1, Subgroup.mem_inf.2 ⟨D.mem _, MonoidHom.mem_ker.2 (det_j D (MonoidHom.mem_ker.1 h.2))⟩⟩
-  invFun x := ⟨GeneralLinearGroup.map ρ x.1, MonoidHom.mem_ker.2 (det_P (MonoidHom.mem_ker.1 (Subgroup.mem_inf.1 x.2).2))⟩
-  left_inv h := Subtype.ext (D.left _)
-  right_inv x := Subtype.ext (j_right D (Subgroup.mem_inf.1 x.2).1)
-  map_mul' a b := Subtype.ext (map_mul j _ _)
-  continuous_toFun := (D.jc.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := ((P_cont D).comp continuous_subtype_val).subtype_mk _
-
-theorem isClosed_detKernel [IsTopologicalRing k] [T2Space k] : IsClosed (DetKernel k n : Set (GL (Fin n) k)) := by
-  have : (DetKernel k n : Set (GL (Fin n) k)) = {g | g.val.det = 1} := Set.ext fun g =>
-    ⟨fun h => congrArg Units.val (MonoidHom.mem_ker.1 h), fun h => MonoidHom.mem_ker.2 (Units.ext h)⟩
-  rw [this]
-  exact isClosed_eq (Continuous.matrix_det Units.continuous_val) continuous_const
-
-def Tp (ψ : G K n → ℂ) (p : CuspidalFunctoriality.Place K) : Prop :=
-  letI : MeasurableSpace (CuspidalFunctoriality.LocalSLInAdelic n p) := borel _
-  ∃ c, CuspidalFunctoriality.IsCoeff ψ c ∧ ∃ ν : Measure (CuspidalFunctoriality.LocalSLInAdelic n p), ν.IsHaarMeasure ∧
-    ∀ r : ℝ, 2 < r → MemLp (fun x : CuspidalFunctoriality.LocalSLInAdelic n p => c x) (ENNReal.ofReal r) ν
-
-theorem main [IsTopologicalRing k] [T2Space k] [LocallyCompactSpace k] [SecondCountableTopology k]
-    (D : Dat p j ρ) (h : IsCuspForm ψ) : HasAlmostSquareIntegrableCoefficient j ψ ↔ Tp ψ p := by
-  unfold Tp
-  letI mS : MeasurableSpace (CuspidalFunctoriality.LocalSLInAdelic n p) := borel _
-  haveI : BorelSpace (CuspidalFunctoriality.LocalSLInAdelic n p) := ⟨rfl⟩
-  letI mK : MeasurableSpace (DetKernel k n) := borel _
-  haveI : BorelSpace (DetKernel k n) := ⟨rfl⟩
-  haveI : LocallyCompactSpace (DetKernel k n) := SymplecticTransfer.locallyCompactSpace_closed_subgroup isClosed_detKernel
-  let e := eK (n := n) D
-  have me : MeasurableEmbedding e := e.toHomeomorph.measurableEmbedding
-  have ms : MeasurableEmbedding e.symm := e.symm.toHomeomorph.measurableEmbedding
-  constructor
-  · rintro ⟨μ, hp, hi, H⟩
-    let ν₀ : Measure (DetKernel k n) := Measure.haar
-    refine ⟨co ψ μ, isCoeff_co h μ hp hi, ν₀.map e, e.isHaarMeasure_map ν₀, fun r hr => ?_⟩
-    exact me.memLp_map_measure_iff.2 (H ν₀ inferInstance r hr)
-  · rintro ⟨c, hc, ν, hν, H⟩
-    obtain ⟨μ, hp, hi, rfl⟩ := of_isCoeff hc
-    refine ⟨μ, hp, hi, fun ν' hν' r hr => ?_⟩
-    let ν₁ : Measure (DetKernel k n) := ν.map e.symm
-    haveI : ν₁.IsHaarMeasure := e.symm.isHaarMeasure_map ν
-    have e0 : (fun x : DetKernel k n => co ψ μ (j x.1)) ∘ e.symm = fun x : CuspidalFunctoriality.LocalSLInAdelic n p => co ψ μ x :=
-      funext fun x => congrArg (co ψ μ) (congrArg Subtype.val (e.apply_symm_apply x))
-    have e1 : MemLp (fun x : DetKernel k n => co ψ μ (j x.1)) (ENNReal.ofReal r) ν₁ :=
-      ms.memLp_map_measure_iff.2 (e0 ▸ H r hr)
-    have e2 := Measure.isMulLeftInvariant_eq_smul ν' ν₁
-    rw [e2, ENNReal.smul_def]
-    exact e1.smul_measure ENNReal.coe_ne_top
-
-theorem cpt [IsTopologicalRing k] (D : Dat p j ρ) {c : G K n → ℂ} (hc : CuspidalFunctoriality.IsCoeff ψ c)
-    (hs : HasCompactSupport fun x : CuspidalFunctoriality.LocalSLInAdelic n p => c x) :
-    ∃ μ : Measure (G K n ⧸ RationalTimesCentre K n), IsProbabilityMeasure μ ∧ SMulInvariantMeasure (G K n) (G K n ⧸ RationalTimesCentre K n) μ ∧
-      Cpt fun h => co ψ μ (j h) := by
-  obtain ⟨μ, hp, hi, rfl⟩ := of_isCoeff hc
-  refine ⟨μ, hp, hi, ?_⟩
-  have e : (fun x : DetKernel k n => co ψ μ (j x.1)) = (fun x : CuspidalFunctoriality.LocalSLInAdelic n p => co ψ μ x) ∘ (eK (n := n) D).toHomeomorph := rfl
-  unfold Cpt
-  rw [e]
-  exact hs.comp_isClosedEmbedding (eK (n := n) D).toHomeomorph.isClosedEmbedding
 end FiniteInfinitePlaceEmbedding
 end RamanujanSelberg
 end
@@ -325,22 +127,7 @@ open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
 open CharactersWithLocalConditions (Fld)
 def CuspFormExistsEveryRank : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ), 0 < n → ∃ f : Form F, f.n = n ∧
   (∀ᶠ v in cofinite, ∃ a, Sat v f.φ a) ∧ ∀ τ, ∃ l, HasInfinitesimalCharacter τ f.φ l
-def SatakeInfCharWellDefined : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : Form F),
-  (∀ v a b, Sat v f.φ a → Sat v f.φ b → a = b) ∧ ∀ τ l l', HasInfinitesimalCharacter τ f.φ l → HasInfinitesimalCharacter τ f.φ l' → l = l'
-def RankOneCuspFormHeckeCharacter : Prop := ∀ (F : Type) [Field F] [NumberField F] (χ : (Ad F)ˣ →* Circle), Continuous χ →
-  (∀ a : Fˣ, χ (Units.map (algebraMap F (Ad F)).toMonoidHom a) = 1) →
-  IsCuspForm (fun g : G F 1 => (χ (GeneralLinearGroup.det g) : ℂ)) ∧
-  (∀ v ϖ, Unif v ϖ → (∀ k ∈ KO v 1, χ (GeneralLinearGroup.det (finitePlaceEmbedding v k)) = 1) →
-    Sat v (fun g : G F 1 => (χ (GeneralLinearGroup.det g) : ℂ)) {(χ (GeneralLinearGroup.det (finitePlaceEmbedding v (blockScalarDiagonal 1 ϖ : GL (Fin 1) _))) : ℂ)}) ∧
-  ∀ n, 1 < n → ¬ IsCuspForm fun g : G F n => (χ (GeneralLinearGroup.det g) : ℂ)
 def IsVectorOf₂ {K : Type} [Field K] [NumberField K] (f : Form K) (π : UC K) : Prop := f.n = π.1.1 ∧ ∀ᶠ v in cofinite, Sat v f.φ (sat π v)
-def UnitarySupercuspidalSupportIff : Prop := ∀ (k : Fld) [NumberField k] (π : UC k) (v : Pl k),
-  (∀ a ∈ SymmetricPowerDeduction.Loc.sup ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v), a.2 = 0) ↔ ∃ f, IsVectorOf₂ f π ∧ HasUnitarySupercuspidalSupport v f.φ
-def TemperedIffFormTempered : Prop := FormCoefficientToAllCoefficients → ∀ (k : Fld) [NumberField k] (π : UC k), (∃ f, IsVectorOf₂ f π) ∧
-  (TotallyRealAndCMFunctoriality.Tempered π ↔ ∀ f, IsVectorOf₂ f π → f.Tempered) ∧
-  ∀ v f, IsVectorOf₂ f π → (SymmetricPowerDeduction.Loc.IsTemperedParameter₂ ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v) ↔ IsTemperedAtPlace (finitePlaceEmbedding v) f.φ)
-def RealPlaceConditionIffForm : Prop := ∀ (F : Fld) [NumberField F] [IsTotallyReal F] (π : UC F),
-  (∃ w, ∀ a ∈ (TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).re w, a.1.isLeft ∧ a.2 = 0) ↔ ∃ f τ l, IsVectorOf₂ f π ∧ HasInfinitesimalCharacter τ f.φ l ∧ ∀ z ∈ l, z.re = 0
 end RamanujanSelberg
 end
 end

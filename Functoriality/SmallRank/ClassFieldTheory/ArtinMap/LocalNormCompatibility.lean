@@ -105,7 +105,6 @@ end
 end
 section
 namespace WeilDeligneTheory
-theorem locNorm (h1 : LocRec) (_h2 : LocEx) : LocNorm := locNorm' h1
 theorem classFieldTheory_of_rec_of_existence (lr : LocRec) (le : LocEx) (gr : GlobRec) (ge : GlobEx) : CFT :=
   ⟨lr, le, locNorm' lr, gr, ge⟩
 end WeilDeligneTheory

@@ -16,15 +16,6 @@ theorem ProjLineCartesianSquare.map_add (d : ProjLineCartesianSquare Q' Q g) {C 
   obtain ⟨v', a1, a2⟩ := h; obtain ⟨v₂', b1, b2⟩ := h₂
   exact ⟨v' + v₂', by rw [DerivedArrowOver.comp_add, DerivedArrowOver.add_comp, a1, b1], by rw [DerivedArrowOver.comp_add, DerivedArrowOver.add_comp, a2, b2]⟩
 
-theorem ProjLineCartesianSquare.map_smul (d : ProjLineCartesianSquare Q' Q g) {C : D Λ Q'.A} {B : D Λ Q.A} {x : ShriekPushforward Q' C} {y : ShriekPushforward Q B} {m : ℤ}
-    {v : DerivedArrowOver d.a m C B} {w : DerivedArrowOver g m x.L y.L} (h : d.Map x y v w) (r : Λ) : d.Map x y (r • v) (r • w) := by
-  obtain ⟨v', a1, a2⟩ := h
-  exact ⟨r • v', by rw [DerivedArrowOver.comp_smul, DerivedArrowOver.smul_comp, a1], by rw [DerivedArrowOver.comp_smul, DerivedArrowOver.smul_comp, a2]⟩
-
-theorem ProjLineCartesianSquare.map_neg (d : ProjLineCartesianSquare Q' Q g) {C : D Λ Q'.A} {B : D Λ Q.A} {x : ShriekPushforward Q' C} {y : ShriekPushforward Q B} {m : ℤ}
-    {v : DerivedArrowOver d.a m C B} {w : DerivedArrowOver g m x.L y.L} (h : d.Map x y v w) : d.Map x y (-v) (-w) := by
-  simpa only [neg_one_smul] using d.map_smul h (-1)
-
 theorem ProjLineCartesianSquare.map_zero (d : ProjLineCartesianSquare Q' Q g) {C : D Λ Q'.A} {B : D Λ Q.A} (x : ShriekPushforward Q' C) (y : ShriekPushforward Q B) (m : ℤ) :
     d.Map x y (0 : DerivedArrowOver d.a m C B) 0 :=
   ⟨0, by rw [DerivedArrowOver.comp_zero, DerivedArrowOver.zero_comp], by rw [DerivedArrowOver.comp_zero, DerivedArrowOver.zero_comp]⟩

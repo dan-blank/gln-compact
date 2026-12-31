@@ -163,14 +163,6 @@ theorem D_inj : Function.Injective (algebraMap (BdRPlus p) (BdR p)) :=
   have := G.D_loc (p := p)
   IsLocalization.injective (M := Submonoid.powers (G.xiBdRPlus p)) _
     (powers_le_nonZeroDivisors_of_noZeroDivisors G.xB_ne_zero)
-theorem nontrivial_Bcris : Nontrivial (Bcris p) :=
-  have := nontrivial_bmaxInvT (p := p)
-  (W.βT (p := p) ℤ_[p]).toRingHom.domain_nontrivial
-theorem nontrivial_Bst : Nontrivial (Bst p) :=
-  have := nontrivial_Bcris (p := p)
-  inferInstance
-theorem nontrivial_BdR : Nontrivial (BdR p) := D_inj.nontrivial
-
 theorem algebraMap_padicInt_bcris_injective : Function.Injective (algebraMap ℤ_[p] (Bcris p)) :=
   have := nontrivial_bmaxInvT (p := p)
   (injective_iff_map_eq_zero _).2 fun a h => by_contra fun h0 =>
@@ -188,8 +180,6 @@ theorem nontrivial_tens : Nontrivial (Qp p ⊗[ℤ_[p]] Bcris p) ∧ Nontrivial 
 
 theorem triv_crys (h : T.HodgeTateDeRhamProperties p) : Crys ⊤ (1 : LRep p 1) ∧ ∀ γ, HasHT ⊤ (1 : LRep p 1) γ {0} :=
   h.triv 1 ⊤ isOpen_univ
-theorem triv_crys' : Crys ⊤ (1 : LRep p 1) ∧ ∀ γ, HasHT ⊤ (1 : LRep p 1) γ {0} :=
-  crystalline_weight_zero_of_unramified p 1 ⊤ 1 (W.rep_one isOpen_univ) fun _ _ _ => rfl
 theorem eps_crys (h : T.HodgeTateDeRhamProperties p) : Crys ⊤ (dgL fun _ : Fin 1 => epsL (p := p)) ∧
     ∀ γ, HasHT ⊤ (dgL fun _ : Fin 1 => epsL (p := p)) γ {-1} := by
   obtain ⟨a, -, -, b⟩ := h.twist 1 ⊤ 1 (dgL fun _ : Fin 1 => epsL (p := p)) 1 fun g _ => by

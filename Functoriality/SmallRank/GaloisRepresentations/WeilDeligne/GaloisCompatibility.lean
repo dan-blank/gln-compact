@@ -347,13 +347,6 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneTheory
 
-theorem galoisCompatibility_auxStatement_holds : T.BrauerNesbitt := bn
-theorem decomposition_of_weil (hW : T.Weil) : T.Dec := dec' hW
-theorem localFacts_of_weil_of_epsilon (hW : T.Weil) (hE : T.EpsLoc) (R : Rest) : SymmetricPowerDeduction.LocalFacts (world R) := localFacts hW hE R
-theorem lShape_of_weil_of_epsilon (hW : T.Weil) (hE : T.EpsLoc) (R : Rest) : AutomorphicComparison.LocalFactorShape (world R) := localShape_world hW hE R
-theorem galoisWeilDeligneProperties_of_weil_monodromy_chebotarev (hW : T.Weil) (hG : T.GrothendieckMonodromyTheorem) (hc : CharactersWithLocalConditions.Chebotarev) (R : Rest) : T.GaloisWeilDeligneProperties R :=
-  galoisWeilDeligneProperties_of_weil_of_monodromy hW hG hc R
-
 variable {R : Rest}
 theorem weilDeligneRep_twist (hD : T.GaloisWeilDeligneProperties R) (hA : ArtinMapCompatible R) : ∀ {ι K} (r : MatrixGaloisRep ι K) (χ : GG K →* ℂˣ) (L : TotallyRealSubfield),
     r.IsContinuousRep → TrivOn χ L → ∀ v, ¬ Dv v ι.l →

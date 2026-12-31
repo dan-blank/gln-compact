@@ -168,7 +168,6 @@ variable {T : Type} [TopologicalSpace T] [CHaus T] {I : Type} [Preorder I] [IsDi
   {R : I → Type} [∀ i, TopologicalSpace (R i)] [∀ i, CHaus (R i)] {π : ∀ i, C(T, R i)}
   {ρ : ∀ i j, i ≤ j → C(R j, R i)}
 abbrev up (π : ∀ i, C(T, R i)) (i : I) : C(R i, ℂ) →ₐ[ℂ] C(T, ℂ) := ContinuousMap.compRightAlgHom ℂ ℂ (π i)
-theorem up_apply (i : I) (g : C(R i, ℂ)) (t : T) : up π i g t = g (π i t) := rfl
 theorem up_mono (S : Sys T I R π ρ) {i j : I} (h : i ≤ j) (g : C(R i, ℂ)) :
     up π j (g.comp (ρ i j h)) = up π i g := by
   ext t
@@ -186,7 +185,6 @@ def FiniteLevelFunctions (S : Sys T I R π ρ) : Subalgebra ℂ C(T, ℂ) where
     obtain ⟨k, hi, hj⟩ := exists_ge_ge i j
     exact ⟨k, g.comp (ρ i k hi) + h.comp (ρ j k hj), by rw [map_add, up_mono S, up_mono S]⟩
   algebraMap_mem' := fun c => ⟨Classical.arbitrary I, algebraMap ℂ _ c, AlgHom.commutes _ c⟩
-theorem mem_Bs_iff_exists_up (S : Sys T I R π ρ) (f : C(T, ℂ)) : f ∈ FiniteLevelFunctions π S ↔ ∃ i g, up π i g = f := Iff.rfl
 theorem up_mem (S : Sys T I R π ρ) (i : I) (g : C(R i, ℂ)) : up π i g ∈ FiniteLevelFunctions π S := ⟨i, g, rfl⟩
 theorem common (S : Sys T I R π ρ) (a b : FiniteLevelFunctions π S) : ∃ (i : I) (g h : C(R i, ℂ)), up π i g = a.1 ∧ up π i h = b.1 := by
   obtain ⟨i, g, hg⟩ := a.2
@@ -369,7 +367,6 @@ variable {T : Type} [TopologicalSpace T] [CHaus T] {I : Type} [Preorder I] [IsDi
   {ρ : ∀ i j, i ≤ j → C(R j, R i)} (S : Sys T I R π ρ)
 abbrev al : FiniteLevelFunctions π S →+* C(T, ℂ) := (FiniteLevelFunctions π S).val.toRingHom
 abbrev eB (t : T) : FiniteLevelFunctions π S →+* ℂ := (ev0 t).comp (al S)
-theorem eB_apply_eq_val (t : T) (b : FiniteLevelFunctions π S) : eB S t b = b.1 t := rfl
 theorem eB_surjective (t : T) : Function.Surjective (eB S t) := fun c =>
   ⟨algebraMap ℂ (FiniteLevelFunctions π S) c, rfl⟩
 theorem sep (t : T) (U : Set T) (hU : U ∈ 𝓝 t) : ∃ a b : FiniteLevelFunctions π S, a * b = 0 ∧ al S a t ≠ 0 ∧
@@ -420,7 +417,6 @@ theorem algebraMap_germ_surjective (t : T) : Function.Surjective (algebraMap (Fi
   refine ⟨a * v, ?_⟩
   rw [IsLocalization.eq_mk'_iff_mul_eq, RingHom.map_mul, mul_assoc, mul_comm (algebraMap _ _ v), h1, mul_one]
 def upB (i : I) : C(R i, ℂ) →+* FiniteLevelFunctions π S := (up π i).toRingHom.codRestrict (FiniteLevelFunctions π S).toSubsemiring fun g => up_mem S i g
-theorem coe_upB (i : I) (g : C(R i, ℂ)) : (upB S i g).1 = up π i g := rfl
 theorem upB_comp_transition {i j : I} (h : i ≤ j) : (upB S j).comp (ContinuousMap.compRightAlgHom ℂ ℂ (ρ i j h)).toRingHom = upB S i := by
   ext g : 1
   exact Subtype.ext (up_mono S h g)

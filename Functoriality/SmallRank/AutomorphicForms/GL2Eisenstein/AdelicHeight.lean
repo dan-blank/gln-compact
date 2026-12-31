@@ -443,9 +443,6 @@ theorem bG_mul_diagonal_exp (d1 : DegreeInvariance) (x a : AutomorphicRepresenta
   rw [e, deg_l0 d1, deg_l0 d1, basisDegree_mul_diagonalFlow x a t hx ha1 ha2 ha]
   ring
 open LocalHarmonicAnalysis.FlathNumberField (eC)
-theorem adelicGL2Map_mul (x y : GL (Fin 2) (AdeleRingProduct K)) : tG (x * y) = tG x * tG y := by
-  apply LocalHarmonicAnalysis.FlathNumberField.isClosedEmbedding_jG.injective
-  rw [map_mul, LocalHarmonicAnalysis.FlathNumberField.jG_tG_eq_self, LocalHarmonicAnalysis.FlathNumberField.jG_tG_eq_self, LocalHarmonicAnalysis.FlathNumberField.jG_tG_eq_self]
 theorem aT_split (t : Fin 2 → ℝ) : (aT t : GL (Fin 2) (AdeleRingProduct K)) =
     jG (AutomorphicRepresentationsGL.scA (AutomorphicRepresentationsGL.aI ((t 0 + t 1) / 2)) : AutomorphicRepresentationsGL.GA K (Fin 2)) * aT ![(t 0 - t 1) / 2, -((t 0 - t 1) / 2)] := by
   rw [UnitaryTraceComparison.ConstantTermAnalysis.C.embedding_real_scalar_fin_eq_torus_const, ← LocalHarmonicAnalysis.FlathNumberField.aT_add]

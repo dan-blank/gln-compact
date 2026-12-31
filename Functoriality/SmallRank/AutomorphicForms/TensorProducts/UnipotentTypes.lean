@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.AutomorphicForms.TensorProducts.ParahoricStatement
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.Transfer
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.ChoiceOfPrime
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.PatchingBaseChanges
@@ -333,9 +332,6 @@ def UnD : Prop := ∀ (l n c e : ℕ) [Fact l.Prime] (L M Mt L₂ : Fld) [Number
     ∀ s (b : Fin s → ℕ), HasParahoricFixedVector B P b → ∃ (s' : ℕ) (b' : Fin s' → ℕ), HasParahoricFixedVector A P b' ∧ ∀ t,
       ∑ j ∈ Finset.univ.filter (fun j : Fin s => (j : ℕ) < t), b j ≤
         c * ∑ j ∈ Finset.univ.filter (fun j : Fin s' => (j : ℕ) < t), b' j
-
-theorem unD_of_unP (h : UnP) : UnD := fun l n c e _ L M Mt L₂ _ _ σ ι e' w D θ W χ B A ρ a b c' d f g i j P k m _ =>
-  h l n c e L M Mt L₂ σ ι e' w D θ W χ B A ρ a b c' d f g i j P k m
 
 section
 variable {l m m' k u s e' : ℕ} [Fact l.Prime] {K L M Mt L₂ : Fld} [NumberField K] [NumberField L] [NumberField M]

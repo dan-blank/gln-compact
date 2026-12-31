@@ -165,10 +165,6 @@ theorem centralCharacter_whittaker {ρ : Rp (GLv (Fin n) v)} {ψ : AddChar (Fv F
   obtain ⟨Λ, -, y, rfl⟩ := h
   intro z g
   simp only [map_mul, Module.End.mul_apply, hω z, LinearMap.smul_apply, Module.End.one_apply, map_smul, smul_eq_mul]
-theorem cc_conj {W : GLv (Fin n) v → ℂ} {c : (Fv F v)ˣ → ℂ} (h : HasCentralScalarCharacter W c) (x y : GLv (Fin n) v) :
-    HasCentralScalarCharacter (fun g => W (x * g * y)) c := fun z g => by
-  simp only
-  rw [← mul_assoc, ← GeneralLinearGroup.scalar_commute z x, mul_assoc, mul_assoc, h, ← mul_assoc]
 theorem centralCharacter_rightTranslate {W : GLv (Fin n) v → ℂ} {c : (Fv F v)ˣ → ℂ} (h : HasCentralScalarCharacter W c) (y : GLv (Fin n) v) : HasCentralScalarCharacter (rt y W) c :=
   fun z g => by simp only [rt]; rw [mul_assoc, h]
 theorem invT_invT (g : GLv (Fin n) v) : invTranspose (invTranspose g) = g := Units.ext (by simp [invTranspose])
@@ -189,11 +185,8 @@ theorem norm_eq_qv_zpow_neg_ordv (a : (Fv F v)ˣ) : ‖(a : Fv F v)‖ = qv v ^ 
   simp only [unitValuation, neg_neg]; exact (exists_norm_zpow (v := v) a.ne_zero).choose_spec
 theorem ordv_eq_of_norm_eq {a : (Fv F v)ˣ} {k : ℤ} (h : ‖(a : Fv F v)‖ = qv v ^ (-k)) : unitValuation a = k :=
   neg_injective (zpow_right_injective₀ (residueCard_pos₃ v) (one_lt_residueCard₇ v).ne' ((norm_eq_qv_zpow_neg_ordv a).symm.trans h))
-theorem unitValuation_mul (a b : (Fv F v)ˣ) : unitValuation (a * b) = unitValuation a + unitValuation b :=
-  ordv_eq_of_norm_eq (by rw [Units.val_mul, norm_mul, norm_eq_qv_zpow_neg_ordv, norm_eq_qv_zpow_neg_ordv, ← zpow_add₀ (residueCard_pos₃ v).ne']; ring_nf)
 theorem ordv_zpow_eq_mul (a : (Fv F v)ˣ) (k : ℤ) : unitValuation (a ^ k) = k * unitValuation a :=
   ordv_eq_of_norm_eq (by rw [Units.val_zpow_eq_zpow_val, norm_zpow, norm_eq_qv_zpow_neg_ordv, ← _root_.zpow_mul]; ring_nf)
-theorem ordv_uniformizer : unitValuation (unif v) = 1 := ordv_eq_of_norm_eq (by simpa using norm_unif_zpow (v := v) 1)
 theorem sum_fin_id (m : ℕ) : ∑ i : Fin m, ((i : ℕ) : ℝ) = m * (m - 1) / 2 := by
   rw [Fin.sum_univ_eq_sum_range (fun i => (i : ℝ))]
   induction m with

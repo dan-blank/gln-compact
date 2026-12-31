@@ -754,7 +754,6 @@ def d2 {R : Type} [CommRing R] (a b : Rˣ) : GL (Fin 2) R :=
 section
 variable {R : Type} [CommRing R]
 theorem d2_val (a b : Rˣ) : (d2 a b).val = diagonal ![a.val, b.val] := rfl
-theorem d2_inv (a b : Rˣ) : (d2 a b)⁻¹.val = diagonal ![a⁻¹.val, b⁻¹.val] := rfl
 theorem d2_mul (a b a' b' : Rˣ) : d2 a b * d2 a' b' = d2 (a * a') (b * b') := by
   refine Units.ext ?_
   simp only [Units.val_mul, d2_val, diagonal_mul_diagonal]; congr 1; ext i; fin_cases i <;> simp
@@ -806,7 +805,6 @@ theorem s_mem (y : (FiniteAdeles₄ L)ˣ) : s0 C y ∈ U2 C := by
   show QuaternionJacquetLanglands.θ C (d2 y (C.u y)⁻¹) = d2 y (C.u y)⁻¹
   rw [th_d2, map_inv, uu, inv_inv]
 def s : (FiniteAdeles₄ L)ˣ →* U2 C := (s0 C).codRestrict (U2 C) (s_mem C)
-theorem s_val (y : (FiniteAdeles₄ L)ˣ) : ((s C y : U2 C) : QuaternionJacquetLanglands.FiniteAdelicGL2 L) = d2 y (C.u y)⁻¹ := rfl
 theorem det_s (y : (FiniteAdeles₄ L)ˣ) : GeneralLinearGroup.det (s C y : QuaternionJacquetLanglands.FiniteAdelicGL2 L) = y * (C.u y)⁻¹ := det_d2 _ _
 theorem cont_s (hc : Continuous C.c) : Continuous (s C) := by
   refine Continuous.subtype_mk ?_ _
@@ -1062,7 +1060,6 @@ theorem Phi_ne (hdec : ∀ g : U2 C, ∃ d z, g.1 = bc K L d * scalar _ z) (hE :
   exact Units.ne_zero _ this.symm
 def thOf (hdec : ∀ g : U2 C, ∃ d z, g.1 = bc K L d * scalar _ z) (hE : Ext K C χ (chD μ) Φ) : U2 C →* ℂˣ :=
   MonoidHom.mk' (fun g => Units.mk0 (Φ g) (Phi_ne hdec hE g)) fun a b => Units.ext (Phi_mul hdec hE a b)
-theorem thOf_val (hdec) (hE : Ext K C χ (chD μ) Φ) (g : U2 C) : ((thOf hdec hE g : ℂˣ) : ℂ) = Φ g := rfl
 theorem det_scalar_fin_two (t : (FiniteAdeles₄ K)ˣ) : det (scalar (Fin 2) t) = t ^ 2 := by
   refine Units.ext ?_
   simp [Matrix.GeneralLinearGroup.scalar]

@@ -983,10 +983,6 @@ def cu (r : ℚ) (hr : r ≠ 0) : Bˣ := Units.mk0 (algebraMap k B (r : k))
   ((map_ne_zero_iff _ (algebraMap k B).injective).2 (by exact_mod_cast hr))
 theorem ratCentralUnit_val (r : ℚ) (hr : r ≠ 0) : ((cu k B r hr : Bˣ) : B) = algebraMap k B (r : k) := rfl
 theorem ratCentralUnit_comm (r : ℚ) (hr : r ≠ 0) (y : Bˣ) : cu k B r hr * y = y * cu k B r hr := Units.ext (Algebra.commutes _ _)
-theorem ratCentralUnit_mul (r s : ℚ) (hr : r ≠ 0) (hs : s ≠ 0) : cu k B r hr * cu k B s hs = cu k B (r * s) (mul_ne_zero hr hs) :=
-  Units.ext (by
-    show algebraMap k B (r : k) * algebraMap k B (s : k) = algebraMap k B ((r * s : ℚ) : k)
-    rw [← map_mul]; push_cast; rfl)
 theorem eq_ratCentralUnit_mul {r : ℚ} (hr : r ≠ 0) {x y : Bˣ} (h : (x : B) = algebraMap k B (r : k) * y) : x = cu k B r hr * y :=
   Units.ext h
 

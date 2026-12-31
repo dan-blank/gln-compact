@@ -1213,50 +1213,11 @@ open DworkFamily
 
 variable {N n u : ℕ}
 
-lemma u_pow (par : Par N n u) : (u : ZMod N) ^ n = 1 := par.ord ▸ pow_orderOf_eq_one _
-
-lemma memPowersMod_mul₅ (par : Par N n u) {a b : ZMod N} (ha : MemPowersMod N n u a) (hb : MemPowersMod N n u b) : MemPowersMod N n u (a * b) := by
-  obtain ⟨i, -, rfl⟩ := ha
-  obtain ⟨j, -, rfl⟩ := hb
-  exact ⟨(i + j) % n, Nat.mod_lt _ par.np.pos, by rw [← pow_add, pow_eq_pow_mod _ (u_pow par)]⟩
-
-lemma exists_memPowersMod_mul_eq_one₂ (par : Par N n u) {a : ZMod N} (ha : MemPowersMod N n u a) : ∃ b, MemPowersMod N n u b ∧ b * a = 1 := by
-  obtain ⟨i, hi, rfl⟩ := ha
-  refine ⟨(u : ZMod N) ^ ((n - i) % n), ⟨_, Nat.mod_lt _ par.np.pos, rfl⟩, ?_⟩
-  rw [← pow_eq_pow_mod _ (u_pow par), ← pow_add, Nat.sub_add_cancel hi.le, u_pow par]
-
-lemma isUnit_of_memPowersMod₃ (par : Par N n u) {a : ZMod N} (ha : MemPowersMod N n u a) : IsUnit a := by
-  obtain ⟨b, -, h⟩ := exists_memPowersMod_mul_eq_one₂ par ha
-  exact IsUnit.of_mul_eq_one _ (by rw [mul_comm]; exact h)
-
-lemma not_memPowersMod_zero (par : Par N n u) : ¬ MemPowersMod N n u (0 : ZMod N) := fun h => by
-  haveI : Fact (1 < N) := ⟨by have := par.three; omega⟩
-  exact not_isUnit_zero (isUnit_of_memPowersMod₃ par h)
-
-lemma memPowersMod_mul_iff (par : Par N n u) {t x : ZMod N} (ht : MemPowersMod N n u t) : MemPowersMod N n u (t * x) ↔ MemPowersMod N n u x := by
-  refine ⟨fun h => ?_, memPowersMod_mul₅ par ht⟩
-  obtain ⟨b, hb, e⟩ := exists_memPowersMod_mul_eq_one₂ par ht
-  have := memPowersMod_mul₅ par hb h
-  rwa [← mul_assoc, e, one_mul] at this
-
-lemma label_mul_of_memPowersMod₂ (par : Par N n u) {t : ZMod N} (ht : MemPowersMod N n u t) (x : ZMod N) :
-    lab N n u (t * x) = t * lab N n u x := by
-  have h0 : t * x = 0 ↔ x = 0 := (isUnit_of_memPowersMod₃ par ht).mul_right_eq_zero
-  simp only [lab, h0, memPowersMod_mul_iff par ht]
-  split_ifs <;> simp
-
 def PowersModFinset (N n u : ℕ) : Finset (ZMod N) := (Finset.range n).image fun i => (u : ZMod N) ^ i
 
 lemma mem_As {a : ZMod N} : a ∈ PowersModFinset N n u ↔ MemPowersMod N n u a := by
   simp only [PowersModFinset, Finset.mem_image, Finset.mem_range, MemPowersMod]
   exact ⟨fun ⟨i, h, e⟩ => ⟨i, h, e.symm⟩, fun ⟨i, h, e⟩ => ⟨i, h, e.symm⟩⟩
-
-lemma card_As (par : Par N n u) : (PowersModFinset N n u).card = n := by
-  rw [PowersModFinset, Finset.card_image_of_injOn, Finset.card_range]
-  intro i hi j hj h
-  have hi' : i < orderOf (u : ZMod N) := by rw [par.ord]; simpa using hi
-  have hj' : j < orderOf (u : ZMod N) := by rw [par.ord]; simpa using hj
-  exact pow_injOn_Iio_orderOf hi' hj' h
 
 lemma prod_eq_sign_mul_pow_card {ι L : Type} [Field L] (S : Finset ι) (f : ι → L) (c : L) (h : ∀ a ∈ S, f a = c ∨ f a = -c) :
     ∃ η : L, (η = 1 ∨ η = -1) ∧ ∏ a ∈ S, f a = η * c ^ S.card := by
@@ -1310,97 +1271,6 @@ lemma W_prod (hpair : ∀ x : ZMod N, x ≠ 0 → Gs x * Gs (-x) = Qv ∨ Gs x *
 
 variable [NeZero N]
 
-lemma prod_fin (par : Par N n u) (f : ZMod N → L) : ∏ k : Fin N, f ((k.val : ℕ) : ZMod N) = ∏ x : ZMod N, f x := by
-  have hb : Function.Bijective (fun k : Fin N => ((k.val : ℕ) : ZMod N)) := by
-    rw [Fintype.bijective_iff_injective_and_card]
-    refine ⟨fun a b h => ?_, by simp [ZMod.card]⟩
-    have := congrArg ZMod.val h
-    simp only [ZMod.val_natCast, Nat.mod_eq_of_lt a.2, Nat.mod_eq_of_lt b.2] at this
-    exact Fin.ext this
-  exact hb.prod_comp f
-
-lemma prod_t (par : Par N n u) {t : ZMod N} (ht : MemPowersMod N n u t) (b : ZMod N) :
-    ∏ k : Fin N, Gs (t * (lab N n u ((k.val : ℕ) : ZMod N) + b)) = ∏ x : ZMod N, Gs (lab N n u x + t * b) := by
-  rw [prod_fin par (fun x => Gs (t * (lab N n u x + b)))]
-  have hb : Function.Bijective (fun x : ZMod N => t * x) := by
-    obtain ⟨w, rfl⟩ := isUnit_of_memPowersMod₃ par ht
-    exact (Units.mulLeft_bijective w)
-  rw [← hb.prod_comp (fun x => Gs (lab N n u x + t * b))]
-  refine Finset.prod_congr rfl fun x _ => ?_
-  rw [label_mul_of_memPowersMod₂ par ht, mul_add]
-
-lemma prod_c (par : Par N n u) (hG : ∀ x, Gs x ≠ 0) (c : ZMod N) :
-    (∏ x : ZMod N, Gs (lab N n u x + c)) * ∏ a ∈ PowersModFinset N n u, Gs (a + c) = (∏ x : ZMod N, Gs x) * Gs c ^ n := by
-  have h0 : (0 : ZMod N) ∉ PowersModFinset N n u := fun h => not_memPowersMod_zero par (mem_As.1 h)
-  set S := insert (0 : ZMod N) (PowersModFinset N n u) with hS
-  have pt : ∀ x : ZMod N, Gs (lab N n u x + c) * (if x ∈ S then Gs (x + c) else 1) =
-      Gs (x + c) * (if x ∈ S then Gs c else 1) := fun x => by
-    by_cases hx : x ∈ S
-    · have : x = 0 ∨ MemPowersMod N n u x := by simpa [hS, mem_As] using hx
-      simp only [hx, if_true, lab, this, zero_add]
-      ring
-    · have : ¬ (x = 0 ∨ MemPowersMod N n u x) := by simpa [hS, mem_As] using hx
-      simp [hx, lab, this]
-  have e := Finset.prod_congr (rfl : (Finset.univ : Finset (ZMod N)) = Finset.univ) fun x _ => pt x
-  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_ite_mem, Finset.prod_ite_mem,
-    Finset.univ_inter, hS, Finset.prod_insert h0, Finset.prod_insert h0, zero_add, Finset.prod_const,
-    card_As par] at e
-  have hT : ∏ x : ZMod N, Gs (x + c) = ∏ x : ZMod N, Gs x := Fintype.prod_equiv (Equiv.addRight c) _ _ fun x => rfl
-  rw [hT] at e
-  apply mul_left_cancel₀ (hG c)
-  calc _ = (∏ x : ZMod N, Gs (lab N n u x + c)) * (Gs c * ∏ a ∈ PowersModFinset N n u, Gs (a + c)) := by ring
-    _ = _ := e
-    _ = _ := by ring
-
-theorem gauss_prod (par : Par N n u) (hG : ∀ x, Gs x ≠ 0)
-    (hpair : ∀ x : ZMod N, x ≠ 0 → Gs x * Gs (-x) = Qv ∨ Gs x * Gs (-x) = -Qv) {b : ZMod N} (hb : MemPowersMod N n u (-b))
-    (t : Fin n → ZMod N) (ht : ∀ i, MemPowersMod N n u (t i)) (hinj : Function.Injective t) (m : ℕ) (hm : n = 2 * m + 1) :
-    ∃ η : L, (η = 1 ∨ η = -1) ∧
-      (∏ i, ∏ k : Fin N, Gs (t i * (lab N n u ((k.val : ℕ) : ZMod N) + b))) * (Gs 0 ^ n * Qv ^ (n * m)) =
-        η * ((∏ x : ZMod N, Gs x) * ∏ i, Gs (t i * b)) ^ n := by
-  obtain ⟨η, M, hη, hM, e⟩ := W_prod Gs Qv hpair (PowersModFinset N n u)
-  rw [card_As par] at hM e
-  have hMe : M = n * m := by
-    have : n - 1 = 2 * m := by omega
-    rw [this] at hM
-    nlinarith
-  subst hMe
-  have him : Finset.univ.image (fun i => t i * (-b)) = PowersModFinset N n u := by
-    apply Finset.eq_of_subset_of_card_le
-    · intro x hx
-      obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hx
-      exact mem_As.2 (memPowersMod_mul₅ par (ht i) hb)
-    · have hinj' : Function.Injective (fun i => t i * (-b)) := fun i j h => by
-        obtain ⟨w, hw⟩ := isUnit_of_memPowersMod₃ par hb
-        apply hinj
-        rw [← hw] at h
-        exact (Units.mul_left_inj w).1 h
-      rw [Finset.card_image_of_injective _ hinj', card_As par, Finset.card_univ, Fintype.card_fin]
-  have hW : ∏ i, ∏ a ∈ PowersModFinset N n u, Gs (a + t i * b) = ∏ a' ∈ PowersModFinset N n u, ∏ a ∈ PowersModFinset N n u, Gs (a - a') := by
-    rw [← him, Finset.prod_image]
-    · refine Finset.prod_congr rfl fun i _ => Finset.prod_congr ?_ fun a _ => ?_
-      · exact him.symm ▸ rfl
-      · congr 1
-        ring
-    · intro i _ j _ h
-      obtain ⟨w, hw⟩ := isUnit_of_memPowersMod₃ par hb
-      apply hinj
-      rw [← hw] at h
-      exact (Units.mul_left_inj w).1 h
-  have hp : (∏ i, ∏ x : ZMod N, Gs (lab N n u x + t i * b)) * ∏ i, ∏ a ∈ PowersModFinset N n u, Gs (a + t i * b) =
-      ((∏ x : ZMod N, Gs x) * ∏ i, Gs (t i * b)) ^ n := by
-    rw [← Finset.prod_mul_distrib]
-    simp_rw [prod_c Gs par hG]
-    rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_pow,
-      Finset.prod_pow]
-  rw [hW, e] at hp
-  refine ⟨η, hη, ?_⟩
-  have h1 : ∏ i, ∏ k : Fin N, Gs (t i * (lab N n u ((k.val : ℕ) : ZMod N) + b)) =
-      ∏ i, ∏ x : ZMod N, Gs (lab N n u x + t i * b) :=
-    Finset.prod_congr rfl fun i _ => prod_t Gs par (ht i) b
-  rw [h1, ← hp]
-  have h2 : η * η = 1 := by rcases hη with rfl | rfl <;> simp
-  linear_combination (-(∏ i, ∏ x : ZMod N, Gs (lab N n u x + t i * b)) * (Gs 0 ^ n * Qv ^ (n * m))) * h2
 end
 
 end DworkFamily.Q.FermatFibreDeterminant

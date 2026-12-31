@@ -201,31 +201,6 @@ theorem below_pow (C : CycExt k k' d s σ η) {u : AutomorphicTensorProduct.Pl k
 theorem unit_single {K : Fld} [NumberField K] {π : CF K} (h : π.f.Unitary) : AutomorphicTensorProduct.Unit ({π} : Isob K) :=
   fun x hx => by rw [Multiset.mem_singleton.1 hx]; exact h
 
-theorem unit_orb {K : Fld} [NumberField K] (g : K ≃+* K) (d : ℕ) {B : Isob K} (h : AutomorphicTensorProduct.Unit B) : AutomorphicTensorProduct.Unit (orb g d B) := by
-  intro π hπ
-  obtain ⟨j, -, hj⟩ := Multiset.mem_sum.1 hπ
-  obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.1 hj
-  exact AutomorphicRepresentationsGL.ArthurClozelStrongLifting.unitary_cj_of_unitary (h b hb) _
-
-theorem orb_supp (hG : Glob) (C : CycExt k k' d s σ η) {u : AutomorphicTensorProduct.Pl k} {w : AutomorphicTensorProduct.Pl k'} (hw : ov C.le u = {w}) (τ : CF k')
-    (hc : Cu (localComponentClass τ.f w)) : ∀ b ∈ isobaricSupport (orb σ d {τ}) w, Cu b ∧ dm b = dm (localComponentClass τ.f w) := by
-  intro b hb
-  simp only [isobaricSupport, orb] at hb
-  obtain ⟨π, hπ, hj⟩ := Multiset.mem_bind.1 hb
-  obtain ⟨j, -, hπj⟩ := Multiset.mem_sum.1 hπ
-  simp only [cjI, Multiset.map_singleton, Multiset.mem_singleton] at hπj
-  subst hπj
-  obtain ⟨-, -, -, -, -, -, -, -, hcj, -⟩ := hG k' τ.rk τ.f w τ.2
-  obtain ⟨⟨e, he⟩, hce⟩ := hcj (σ ^ j)
-  have hbw := below_pow C hw j
-  revert e he
-  rw [hbw]
-  intro e he
-  have hT := splE_aut he
-  have e1 : localComponentClass (τ.f.cj (σ ^ j)) w = pull e.toRingHom (localComponentClass τ.f w) := hce w e he
-  rw [e1, supp_pull hT hc.pos, hc.supp, Multiset.map_singleton, Multiset.mem_singleton] at hj
-  rw [hj]
-  exact ⟨cuspidal_pull_class hT hc, rank_pull_class hT _⟩
 theorem placesOver_placeUnder_eq_singleton_of_mem_S [IsCMField k] [IsCMField k'] {C : CycExt k k' d s σ η} (hd : d.Prime) {a : CF k} {N : ℕ}
     (St : Setup C a N) {w : AutomorphicTensorProduct.Pl k'} (hw : w ∈ St.T.S) : ov C.le (und C.le w) = {w} := by
   obtain ⟨w', hw'⟩ := (not_splitIn_iff_placesOver_eq_singleton AutomorphicTensorProduct.places C hd _).1 (St.hns _ ((St.hS w).1 hw))

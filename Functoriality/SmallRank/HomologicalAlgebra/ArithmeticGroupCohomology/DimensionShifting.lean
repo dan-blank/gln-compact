@@ -509,8 +509,6 @@ def levelInclusion₂ : Fn a N →ₗ[T] Fn a' N where
     show transl N (a.op t) f.val g = transl N (a'.op t) f.val g
     rw [D.op]
 
-theorem levelInclusion_val (f : Fn a N) : (levelInclusion₂ N D f).val = f.val := rfl
-
 theorem fix_emb (y : Delta L L') (f : Fn a N) : levelQuotientRep₃ N D y (levelInclusion₂ N D f) = levelInclusion₂ N D f := by
   induction y using QuotientGroup.induction_on with
   | H k =>

@@ -32,12 +32,6 @@ theorem isOpen_productLevelSubgroup (hS : SimpleTraceFormula.AdelicGroupProperti
   exact UnitaryQuadraticExtension.isOpen_prod_integralGL2.inter (isOpen_biInter_finset fun w _ => (hL.1 w).1.preimage ((hS F 2).continuousLocalComponent w))
 theorem K_cpt (hL : Lev K) (v : Pl F) : IsCompact (K v : Set (GLv (Fin 2) v)) :=
   SymplecticTransfer.integralGLSubgroup_compact.of_isClosed_subset (Subgroup.isClosed_of_isOpen _ (hL.1 v).1) (hL.1 v).2
-theorem isCompact_productLevelSubgroup (hS : SimpleTraceFormula.AdelicGroupProperties) (hL : Lev K) : IsCompact (productLevelSubgroup K : Set (FiniteAdelicGL2 F)) := by
-  have := (hS F 2).cptS ∅ (fun v => (K v : Set (GLv (Fin 2) v))) (K_cpt hL) (fun v _ => (hL.1 v).2)
-  convert this using 1
-  ext g
-  simp only [SetLike.mem_coe, mem_productLevelSubgroup_iff, Set.mem_ofPred_eq]
-  exact forall_congr' fun v => ⟨fun h => h.1, fun h => ⟨h, (hL.1 v).2 h⟩⟩
 theorem biInv_prodK_tenS_of_forall {S : Finset (Pl F)} {f : ∀ w : Pl F, GLv (Fin 2) w → ℂ} (hf : ∀ w ∈ S, BiInv (K w) (f w)) :
     BiInv (productLevelSubgroup K) (tensorUnramifiedOutside S f) := fun k hk x => by
   have h := mem_productLevelSubgroup_iff.1 hk

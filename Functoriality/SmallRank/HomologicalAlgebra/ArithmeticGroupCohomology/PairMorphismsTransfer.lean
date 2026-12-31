@@ -230,32 +230,6 @@ section
 variable {X A : Type} [AddCommGroup X] [Module T X] [AddCommGroup A] [Module T A]
 def IsQuotientBoundedBy (U V : Submodule T X) (A : Type) [AddCommGroup A] [Module T A] : Prop :=
   ∃ R : Submodule T (A × X), (∀ v ∈ V, ∃ a, (a, v) ∈ R) ∧ ∀ v, (0, v) ∈ R → v ∈ U
-theorem IsQuotientBoundedBy.subquotient_of_isQuotientBoundedBy {U V U' V' : Submodule T X} (h : IsQuotientBoundedBy U V A) (h1 : U ≤ U') (h2 : V' ≤ V ⊔ U') :
-    SubQ T (V' ⧸ U'.submoduleOf V') A := by
-  obtain ⟨R, hR, hR'⟩ := h
-  let R' : Submodule T (A × V') := (R ⊔ (⊥ : Submodule T A).prod U').comap (LinearMap.prodMap LinearMap.id V'.subtype)
-  let p : R' →ₗ[T] A := LinearMap.fst T A V' ∘ₗ R'.subtype
-  let q : R' →ₗ[T] V' ⧸ U'.submoduleOf V' := (U'.submoduleOf V').mkQ ∘ₗ LinearMap.snd T A V' ∘ₗ R'.subtype
-  have hk : LinearMap.ker p ≤ LinearMap.ker q := by
-    rintro ⟨⟨a, v⟩, hv⟩ ha
-    obtain rfl : a = 0 := ha
-    obtain ⟨⟨a1, v1⟩, m1, ⟨a2, v2⟩, ⟨m2, m3⟩, e⟩ := Submodule.mem_sup.1 hv
-    obtain rfl : a2 = 0 := m2
-    obtain ⟨e1, e2⟩ := Prod.mk.inj e
-    obtain rfl : a1 = 0 := by simpa using e1
-    refine (Submodule.Quotient.mk_eq_zero _).2 ?_
-    show (v : X) ∈ U'
-    have e3 : v1 + v2 = v := e2
-    rw [← e3]
-    exact add_mem (h1 (hR' _ m1)) m3
-  refine ⟨LinearMap.range p, (LinearMap.ker p).liftQ q hk ∘ₗ p.quotKerEquivRange.symm.toLinearMap, fun y => ?_⟩
-  obtain ⟨v, rfl⟩ := Submodule.mkQ_surjective _ y
-  obtain ⟨v1, m1, v2, m2, e⟩ := Submodule.mem_sup.1 (h2 v.2)
-  obtain ⟨a, ha⟩ := hR v1 m1
-  have hm : (a, v) ∈ R' := Submodule.mem_sup.2 ⟨(a, v1), ha, (0, v2), ⟨rfl, m2⟩, Prod.ext (by simp) e⟩
-  refine ⟨p.quotKerEquivRange (Submodule.Quotient.mk ⟨_, hm⟩), ?_⟩
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, Submodule.liftQ_apply]
-  rfl
 end
 end ArithmeticGroupCohomology.HochschildSerrePairMaps
 end
@@ -315,7 +289,6 @@ theorem conj_triv (g : N) (b : ℕ) : ∀ (M : Rep T Γ) x, conjRho N M b g x = 
 def cohomologyQuotientRep (M : Rep T Γ) (b : ℕ) : Rep T (Γ ⧸ N) :=
   Rep.of (X := groupCohomology (Rep.res N.subtype M) b)
     (QuotientGroup.lift N (conjRho N M b) fun g hg => LinearMap.ext (conj_triv N ⟨g, hg⟩ b M))
-theorem cohomologyQuotientRep_rho (M : Rep T Γ) (b : ℕ) (γ : Γ) (x) : (cohomologyQuotientRep N M b).ρ (γ : Γ ⧸ N) x = conjRho N M b γ x := rfl
 theorem cohomologyQuotientRep_isConjugationCohomology (M : Rep T Γ) (b : ℕ) : IsConjugationCohomology N M b (cohomologyQuotientRep N M b) (LinearEquiv.refl T _) :=
   ⟨fun γ z z' h => coh_pi (conjRepMap N M γ) b z z' h⟩
 def cohomologyQuotientRepMap {A B : Rep T Γ} (φ : EquivariantRepMap (MonoidHom.id Γ) A B) (b : ℕ) :

@@ -25,8 +25,6 @@ def cjH (g : GalOver k L) (ψ : Gal L →* ℂˣ) {r : G} (hr : r ∈ Gal k) : G
     rw [← map_mul]
     congr 1
     exact Subtype.ext (by simp [mul_assoc])
-theorem conjCharacter_apply₂ (g : GalOver k L) (ψ : Gal L →* ℂˣ) {r : G} (hr : r ∈ Gal k) (a : Gal L) (m) :
-    cjH g ψ hr a = ψ ⟨r⁻¹ * a * r, m⟩ := rfl
 theorem finiteLevel_conjCharacter (g : GalOver k L) {ψ : Gal L →* ℂˣ} {r : G} (hr : r ∈ Gal k) (f : SolubleTowers.HasFiniteLevel₅ ψ) : SolubleTowers.HasFiniteLevel₅ (cjH g ψ hr) := by
   obtain ⟨N, fN, hN⟩ := f
   refine ⟨N.map (r : Qb →ₐ[ℚ] Qb), inferInstance, fun a ha => hN _ (CharactersWithLocalConditions.mem_Gal.2 fun y hy => ?_)⟩

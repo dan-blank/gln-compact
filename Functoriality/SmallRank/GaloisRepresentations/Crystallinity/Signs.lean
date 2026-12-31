@@ -1090,9 +1090,6 @@ theorem fsK : FsK := fSK localInputs hL0 localTraceProperties_holds gPK cAR
 namespace CrystallinityAssembly
 variable (s : TwistedSpectralExpansion)
 include s
-theorem crD : CrD := crD_of (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s)
-theorem crC : CrC := crC_of (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s)
-theorem cr0 : AutomorphyLifting.CrystallineWeightZeroOddRank := cr0_of' (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s)
 theorem ev1 : EvenRankOnePlaceProgression := eV1 (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s) (UnitaryTraceFormula.SpectralExpansionConsequences.key s) (UnitaryTraceFormula.SpectralExpansionConsequences.up s) (UnitaryTraceFormula.SpectralExpansionConsequences.down s) locc'
 theorem crT : CrT := cRT (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s) (UnitaryTraceFormula.SpectralExpansionConsequences.up s) (UnitaryTraceFormula.SpectralExpansionConsequences.down s) locc' (UnitaryTraceFormula.SpectralExpansionConsequences.galC s) galoisAlgebraicCharacter_holds eXC (ev1 s) fsK placeOfEmbeddingExists_holds crystalline_of_supercuspidal_place
   crystallineLimitIrreducible_holds crystallineLimitWithCharacter_holds
@@ -1113,7 +1110,6 @@ theorem crI : CrI := cRI (UnitaryTraceFormula.SpectralExpansionConsequences.in1 
   residually_multiplicity_free_statement crLimG
 theorem crystallineOverBaseField₂ : CrystallineOverBaseField := crystallineOverBaseFieldOf₂ (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s) mU2 eXC residually_multiplicity_free_statement (crI s)
 theorem crW : CrW := crystallinityFromBaseField qF pLC conjugateSelfDualPolarisation_holds₃ placeOfEmbeddingExists_holds residually_multiplicity_free_statement (crystallineOverBaseField₂ s)
-theorem crystalline_twist_in_weight_range : CrystallineTwistInWeightRange := crystallineTwistInWeightRange' residually_multiplicity_free_statement (crW s)
 end CrystallinityAssembly
 end Crystallinity
 end

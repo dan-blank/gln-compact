@@ -102,8 +102,6 @@ abbrev PushedCoverImage (c : Cov B B' φ π) : LocalHomeoOver T := B'.im.push φ
 def eQ (c : Cov B B' φ π) : P Λ ((PushedBarDatum c).bar 0) ⟶ P Λ (PushedCoverImage c) :=
   freeSheafPushforward (q := PushedCoverImage c) (q' := (PushedBarDatum c).bar 0) (cE B') (continuous_barAugmentation B') fun _ => rfl
 
-theorem dk_pushforward_eq (c : Cov B B' φ π) (k : ℕ) : BarPointwiseDifferential Λ (PushedBarDatum c) k = BarPointwiseDifferential Λ B' k := rfl
-
 abbrev barTermProjection (B' : BarDat T' G D S') (k : ℕ) (p : Σ _ : (Fin k → G) × S', D) : T' := B'.u p.2 p.1.2
 
 theorem dk_mem_supported_fibre (t' : T') (k : ℕ) (y : (Σ _ : (Fin (k + 1) → G) × S', D) →₀ Λ)

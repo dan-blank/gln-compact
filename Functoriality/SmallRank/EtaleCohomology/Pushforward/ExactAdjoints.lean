@@ -29,20 +29,6 @@ theorem universal_comp_iso {φ : F.obj L ⟶ K} (h : Univ4i F φ) {K' : D} (e : 
     dsimp only at hb ⊢
     refine ⟨b, ?_⟩
     rw [← Category.assoc, hb]; simp
-theorem univ_iso_comp4i {L' : C} (e : L' ≅ L) {φ : F.obj L ⟶ K} (h : Univ4i F φ) : Univ4i F (F.map e.hom ≫ φ) := by
-  intro M
-  refine ⟨fun b₁ b₂ hb => ?_, fun y => ?_⟩
-  · dsimp only at hb
-    have : b₁ ≫ e.hom = b₂ ≫ e.hom := (h M).1 (by
-      dsimp only; simp only [Functor.map_comp, Category.assoc]; exact hb)
-    simpa using this
-  · obtain ⟨b, hb⟩ := (h M).2 y
-    dsimp only at hb ⊢
-    refine ⟨b ≫ e.inv, ?_⟩
-    rw [← Category.assoc, ← F.map_comp, Category.assoc, e.inv_hom_id, Category.comp_id]; exact hb
-theorem univ_of_essSurj4i {C₀ : Type*} [Category* C₀] (Q : C₀ ⥤ C) [Q.EssSurj] {φ : F.obj L ⟶ K}
-    (h : ∀ M₀, Function.Bijective fun b : Q.obj M₀ ⟶ L => F.map b ≫ φ) : Univ4i F φ :=
-  fun M => bijective_map_comp_congr_iso F (Q.objObjPreimageIso M) (h _)
 end univ
 section shift
 variable {C D : Type*} [Category* C] [Category* D] [HasShift C ℤ] [HasShift D ℤ] (F : C ⥤ D) [F.CommShift ℤ]
@@ -120,34 +106,12 @@ def dAdj4i : F.mapDerivedCategory ⊣ G.mapDerivedCategory :=
     ⟨G.mapDerivedCategoryFactors.symm⟩
   (complexAdjunction₂ adj (ComplexShape.up ℤ)).localization Q (HomologicalComplex.quasiIso B _) Q
     (HomologicalComplex.quasiIso A _) _ _
-theorem dAdj4i_counit_app (X : CochainComplex A ℤ) :
-    (dAdj4i adj).counit.app (Q.obj X) = F.mapDerivedCategory.map (G.mapDerivedCategoryFactors.hom.app X) ≫
-      F.mapDerivedCategoryFactors.hom.app ((G.mapHomologicalComplex _).obj X) ≫
-        Q.map ((complexAdjunction₂ adj (ComplexShape.up ℤ)).counit.app X) := by
-  let : CatCommSq (F.mapHomologicalComplex (ComplexShape.up ℤ)) Q Q F.mapDerivedCategory :=
-    ⟨F.mapDerivedCategoryFactors.symm⟩
-  let : CatCommSq (G.mapHomologicalComplex (ComplexShape.up ℤ)) Q Q G.mapDerivedCategory :=
-    ⟨G.mapDerivedCategoryFactors.symm⟩
-  exact Adjunction.localization_counit_app (complexAdjunction₂ adj (ComplexShape.up ℤ)) Q (HomologicalComplex.quasiIso B _) Q
-    (HomologicalComplex.quasiIso A _) _ _ X
 theorem univ_dAdj4i_counit (Y : DerivedCategory A) : Univ4i F.mapDerivedCategory ((dAdj4i adj).counit.app Y) := by
   intro M
   have e : (fun b : M ⟶ G.mapDerivedCategory.obj Y => F.mapDerivedCategory.map b ≫ (dAdj4i adj).counit.app Y) =
       ((dAdj4i adj).homEquiv M Y).symm := by
     funext b; rw [Adjunction.homEquiv_counit]
   rw [e]; exact Equiv.bijective _
-def dAdjEquiv4i (X : DerivedCategory B) (Y : DerivedCategory A) (n : ℤ) :
-    ShiftedHom (F.mapDerivedCategory.obj X) Y n ≃ ShiftedHom X (G.mapDerivedCategory.obj Y) n :=
-  (Equiv.ofBijective (fun a : ShiftedHom X (G.mapDerivedCategory.obj Y) n =>
-    (a.map F.mapDerivedCategory).comp (ShiftedHom.mk₀ 0 rfl ((dAdj4i adj).counit.app Y)) (zero_add n)) (by
-      have := univ_shift4i _ (univ_dAdj4i_counit adj Y) n X
-      convert this using 1
-      funext a
-      rw [ShiftedHom.comp_mk₀, ShiftedHom.map, Category.assoc])).symm
-theorem dAdjEquiv4i_symm_apply (X : DerivedCategory B) (Y : DerivedCategory A) (n : ℤ)
-    (a : ShiftedHom X (G.mapDerivedCategory.obj Y) n) :
-    (dAdjEquiv4i adj X Y n).symm a =
-      (a.map F.mapDerivedCategory).comp (ShiftedHom.mk₀ 0 rfl ((dAdj4i adj).counit.app Y)) (zero_add n) := rfl
 end dadj
 
 section hm

@@ -460,45 +460,6 @@ theorem lie (hP : ∀ i, IsGK (P i)) (h : ∀ i, IsGKModuleMap (MonoidHom.id _) 
     fun c x a i Y => let ⟨_, a1, a2, a3⟩ := a i Y
       ⟨_, Submodule.smul_mem _ c a1, fun l => (a2 l).const_mul c, by
         rw [map_smul, map_smul]; exact fun l => (a3 l).const_mul c⟩
-theorem ind_onto (hP : ∀ i, IsGK (P i)) (hM : ∀ i, IsIrreducibleAdmissibleLieKModule (M i)) (h : ∀ i, Maps (MonoidHom.id _) (P i) (M i)) :
-    IsGK (ind β (fun i => ⟨m i, P i⟩) o) ∧ ∃ Φ, IsGKModuleMap (MonoidHom.id _) (ind β (fun i => ⟨m i, P i⟩) o)
-      (ind β (fun i => ⟨m i, M i⟩) o) Φ ∧ ∀ y ∈ ind β (fun i => ⟨m i, M i⟩) o,
-        ∃ f ∈ ind β (fun i => ⟨m i, P i⟩) o, Φ f = y := by
-  choose T t t0 using h
-  choose S s using fun i => sec (hP i) (hM i).1 (t i) (G.onto (hP i) (hM i) (t i) (t0 i))
-  obtain ⟨TT, e⟩ := exists_tensor_operator_pi T
-  obtain ⟨SS, e'⟩ := exists_tensor_operator_pi S
-  have D := dat o (fun i => (hM i).1) (fun i f hf => ⟨(t i f hf).1, (t i f hf).2.1⟩) e
-  have D' := dat o hP (fun i f hf => ⟨(s i f hf).1, (s i f hf).2.2⟩) e'
-  have H := lie hP t e
-  rw [ind_eq, ind_eq]
-  refine ⟨isGK_inducedFromLevi D H, _, isLieCompactModuleMap_inducedMap D H, fun y hy => ⟨_, Φ_mem D' hy, ?_⟩⟩
-  refine (Φ_mem D (Φ_mem D' hy)).2.2.1.ext hy.2.2.1 fun k hk => ?_
-  rw [E_Φ D (Φ_mem D' hy) hk, E_Φ D' hy hk]
-  exact tn_induction (p := fun F => TT (SS F) = F) (fun φ a => by
-      rw [e', e]; exact funext fun l => prod_congr rfl fun i _ => by rw [(s i _ (a i)).2.1]) (by simp)
-    (fun x y a b => by simp only [map_add, a, b]) (fun c x a => by simp only [map_smul, a]) _ (hy.2.2.2 k hk)
-theorem ind_le {χ : Fin n → 𝕜 → ℂ} (h : ∀ i, P i ≤ PrincipalSeriesSubmodule₂ fun a => χ (o i a).1) : ind β (fun i => ⟨m i, P i⟩) o ≤ PrincipalSeriesSubmodule₂ χ :=
-  Submodule.span_le.2 fun f hf => (stage1 o (C := fun _ => ⊤) (fun _ _ _ => ⟨fun _ => trivial, fun _ => trivial⟩)
-    ⟨hf.1, hf.2.1, fun k hk => let ⟨F, a, b⟩ := hf.2.2 k hk
-      ⟨F, Submodule.span_mono (by rintro _ ⟨φ, c, rfl⟩; exact ⟨φ, fun i => ⟨h i (c i), trivial⟩, rfl⟩) a, b⟩⟩).1
-theorem maps_iso {P M X : Submodule ℂ (G 𝕜 n → ℂ)} (hM : IsIrreducibleAdmissibleLieKModule M) (i : IsGKModuleIso M X) {Φ}
-    (h : IsGKModuleMap (MonoidHom.id _) P X Φ) (on : ∀ y ∈ X, ∃ f ∈ P, Φ f = y) : Maps (MonoidHom.id _) P M := by
-  obtain ⟨T, t, b⟩ := i
-  obtain ⟨g, hg⟩ := (T ∘ₗ M.subtype).exists_leftInverse_of_injective (
-    (Submodule.eq_bot_iff _).2 fun x hx => Subtype.ext (b.injOn x.2 M.zero_mem (hx.trans T.map_zero.symm)))
-  have e (x) (hx : x ∈ M) : (M.subtype ∘ₗ g) (T x) = x :=
-    congrArg Subtype.val (LinearMap.congr_fun hg ⟨x, hx⟩)
-  obtain ⟨x, hx, x0⟩ := (Submodule.ne_bot_iff _).1 hM.2.1
-  obtain ⟨f, hf, q⟩ := on _ (t x hx).1
-  refine ⟨(M.subtype ∘ₗ g) ∘ₗ Φ, fun y hy => ?_, f, hf, by rwa [LinearMap.comp_apply, q, e x hx]⟩
-  obtain ⟨x, hx, q⟩ := b.surjOn (h y hy).1
-  simp only [LinearMap.comp_apply (M.subtype ∘ₗ g)]
-  refine ⟨by rwa [← q, e x hx], fun k hk => ?_, fun Y g => ?_⟩
-  · rw [(h y hy).2.1 k hk, ← q, ← (t x hx).2.1 k hk, e x hx, e _ ((hM.1 x hx).2.2.1 k hk)]; rfl
-  · have : Φ (lD Y y) = T (lD Y x) := funext fun z => ((h y hy).2.2 Y z).unique (q ▸ (t x hx).2.2 Y z)
-    rw [this, ← q, e x hx, e _ ((hM.1 x hx).2.2.2 Y)]
-    exact hasDerivAt_lD_of_smoothG (hM.1 x hx).1 Y g
 end LocalHarmonicAnalysis.Lr.P
 end
 end

@@ -123,7 +123,6 @@ variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 theorem pF_jG_formula (g : G K n) : FlathNumberField.pF (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) (jG g) = g.2 := by
   conv_rhs => rw [← FlathNumberField.tG_jG_eq_self g]
   rfl
-theorem archMatrix_adelicMap_apply (g : G K n) (i j) : FlathNumberField.matL (R := ArchimedeanCompletionProduct K) (B := FiniteAdeles₄ K) (jG g) i j = ((jG g).val i j).1 := rfl
 theorem snd_scalar_archIdele (t : ℝ) : (scA (aI t) : G K n).2 = 1 := by
   ext i j; simp [scA, aI, GeneralLinearGroup.scalar]
 theorem rI_scA_eq_exp_smul_one (t : ℝ) : rI ((scA (aI t) : G K n).1) = Real.exp t • (1 : ArchimedeanMatrixAlgebra₂ K n) := by

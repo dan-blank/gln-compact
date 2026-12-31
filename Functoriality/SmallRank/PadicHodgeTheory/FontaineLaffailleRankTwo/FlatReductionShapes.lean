@@ -1439,6 +1439,5 @@ section
 namespace TotallyRealModularity.SerreNebentypus
 theorem flatOf : T.FlatOf := fun H =>
   ⟨NebentypusFlatReduction.localCrystallineLift_of_flat H, NebentypusFlatReduction.crystallineReductionFlat_of_triangular_supersingular (fun p _ => (H p).2.2.1) (fun p _ => (H p).2.2.2.1)⟩
-theorem ordOf : T.OrdOf := fun H => NebentypusFlatReduction.ordBox1 H
 end TotallyRealModularity.SerreNebentypus
 end

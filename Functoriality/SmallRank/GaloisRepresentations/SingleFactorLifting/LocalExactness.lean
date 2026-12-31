@@ -554,12 +554,6 @@ theorem baseChangeForTwistsUniform_of_out (out : B.Out) : CMBaseChange.BaseChang
   subst e
   exact inf ψ
 
-theorem baseChangeForTwists_of_out (out : B.Out) : TensorProductLocalParameters.BaseChangeForTwists := by
-  intro k _ _ hB K _ _ h n bad _ hn pm κ
-  obtain ⟨T, a, b, c⟩ := out k hB K h n bad hn pm
-  obtain ⟨l, e, f⟩ := c κ
-  exact ⟨T, l, a, b, e, fun τ hτ => (f τ hτ K h le_rfl).imp fun _ x => x.1⟩
-
 end PolarisedDeformation
 end
 end

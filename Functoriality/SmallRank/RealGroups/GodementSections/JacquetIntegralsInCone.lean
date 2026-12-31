@@ -26,8 +26,6 @@ theorem IsBoundedOnMaximalCompact.nn {f : ArchimedeanGL₃ K m → ℂ} {M} (h :
 theorem continuous_archimedeanGauge (c : Par K m) : Continuous (phI c) :=
   (continuous_finsetProd _ fun w _ => (LocalHarmonicAnalysis.Lr.L.continuous_ph LocalHarmonicAnalysis.Lr.ext _).comp ((continuous_apply w).comp continuous_fst)).mul
     (continuous_finsetProd _ fun w _ => (LocalHarmonicAnalysis.Lr.L.continuous_ph LocalHarmonicAnalysis.Lr.ext _).comp ((continuous_apply w).comp continuous_snd))
-theorem archimedeanGauge_pos (c : Par K m) (g) : 0 < phI c g :=
-  mul_pos (Finset.prod_pos fun _ _ => LocalHarmonicAnalysis.Lr.L.sphericalFunction_pos _ _) (Finset.prod_pos fun _ _ => LocalHarmonicAnalysis.Lr.L.sphericalFunction_pos _ _)
 theorem simpleRootSize_pos (g : ArchimedeanGL₃ K m) : 0 < simpleRootProduct g := Finset.prod_pos fun i _ => Finset.prod_pos fun j _ => by
   split_ifs
   · exact mul_pos (Finset.prod_pos fun w _ => by

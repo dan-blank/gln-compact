@@ -71,10 +71,6 @@ noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification UniformisedCompactification.MajorantStandardSequence
 
-def realQuadraticForm (M : Matrix RankFourIndex RankFourIndex ℂ) (x : RankFourIndex → ℂ) : ℝ := (star x ⬝ᵥ (M *ᵥ x)).re
-
-theorem majorant_eq_realQuadraticForm (z : Matrix RankFourIndex (Fin 2) ℂ) (x : RankFourIndex → ℂ) : majorantNormSq₂ z x = realQuadraticForm (majorantMatrix₂ z) x := rfl
-
 theorem majorantMatrix_mul_right₃ (z : Matrix RankFourIndex (Fin 2) ℂ) (h : Matrix (Fin 2) (Fin 2) ℂ) (hd : h.det ≠ 0) :
     majorantMatrix₂ (z * h) = majorantMatrix₂ z := by
   have hu : IsUnit h.det := isUnit_iff_ne_zero.mpr hd
@@ -87,40 +83,6 @@ theorem majorantMatrix_mul_right₃ (z : Matrix RankFourIndex (Fin 2) ℂ) (h : 
   congr 2
   simp only [Matrix.mul_assoc]
   rw [Matrix.mul_nonsing_inv_cancel_left _ _ hu, Matrix.nonsing_inv_mul_cancel_left _ _ hu']
-
-theorem majorantMatrix_isometry_mul (g : Matrix RankFourIndex RankFourIndex ℂ) (z : Matrix RankFourIndex (Fin 2) ℂ) (hg : gᴴ * Sfm ℂ * g = Sfm ℂ) :
-    gᴴ * majorantMatrix₂ (g * z) * g = majorantMatrix₂ z := by
-  have e : (g * z)ᴴ * Sfm ℂ * (g * z) = zᴴ * Sfm ℂ * z := by
-    rw [conjTranspose_mul]
-    calc zᴴ * gᴴ * Sfm ℂ * (g * z) = zᴴ * (gᴴ * Sfm ℂ * g) * z := by simp only [Matrix.mul_assoc]
-      _ = _ := by rw [hg]
-  unfold majorantMatrix₂
-  rw [e, Matrix.mul_sub, Matrix.sub_mul, hg, Matrix.mul_smul, Matrix.smul_mul]
-  congr 2
-  rw [conjTranspose_mul]
-  calc gᴴ * (Sfm ℂ * (g * z) * (zᴴ * Sfm ℂ * z)⁻¹ * (zᴴ * gᴴ) * Sfm ℂ) * g
-      = (gᴴ * Sfm ℂ * g) * z * (zᴴ * Sfm ℂ * z)⁻¹ * zᴴ * (gᴴ * Sfm ℂ * g) := by
-        simp only [Matrix.mul_assoc]
-    _ = _ := by rw [hg]
-
-theorem realQuadraticForm_mulVec (M : Matrix RankFourIndex RankFourIndex ℂ) (g : Matrix RankFourIndex RankFourIndex ℂ) (x : RankFourIndex → ℂ) :
-    realQuadraticForm M (g *ᵥ x) = realQuadraticForm (gᴴ * M * g) x := by
-  unfold realQuadraticForm
-  rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec (star x) gᴴ, star_mulVec]
-
-theorem realQuadraticForm_parallelogram (M : Matrix RankFourIndex RankFourIndex ℂ) (a b : RankFourIndex → ℂ) :
-    realQuadraticForm M (a + b) + realQuadraticForm M (a - b) = 2 * realQuadraticForm M a + 2 * realQuadraticForm M b := by
-  unfold realQuadraticForm
-  simp only [star_add, star_sub, mulVec_add, mulVec_sub, dotProduct_add, dotProduct_sub,
-    add_dotProduct, sub_dotProduct, Complex.add_re, Complex.sub_re]
-  ring
-
-theorem realQuadraticForm_smul (M : Matrix RankFourIndex RankFourIndex ℂ) (t : ℝ) (x : RankFourIndex → ℂ) :
-    realQuadraticForm M ((t : ℂ) • x) = t ^ 2 * realQuadraticForm M x := by
-  unfold realQuadraticForm
-  simp only [star_smul, mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul, Complex.star_def,
-    Complex.conj_ofReal, Complex.re_ofReal_mul]
-  ring
 
 theorem majorant_standardFrame_expand (ζ : Matrix (Fin 2) (Fin 2) ℂ) (hQ : (-(ζ + ζᴴ)).PosDef) (b u : Fin 2 → ℂ) :
     majorantNormSq₂ (fromRows ζ (1 : Matrix (Fin 2) (Fin 2) ℂ)) (Sum.elim ((-(ζ + ζᴴ)) *ᵥ u - ζᴴ *ᵥ b) b) =
@@ -864,11 +826,6 @@ open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 noncomputable section
 namespace MiddleDegreeVanishing
-def HeckeUniformisationNegativeFrames : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitarySimilitudeSetting F) (i i' : MiddleDegreeVanishing.SG.Lev c.D)
-  (S : MiddleDegreeVanishing.SG.Sh i c.sC) (S' : MiddleDegreeVanishing.SG.Sh i' c.sC) (δ : c.D.G) (a : S'.X ⟶ S.X),
-  (∀ (p p' : MiddleDegreeVanishing.SG.InfiniteLevelPoint₃ c.D c.sC) (o : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i' ℂ) (o' : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i ℂ) (y : Sp ℂ ⟶ S'.X), MiddleDegreeVanishing.SG.Rel δ p p' →
-    MiddleDegreeVanishing.SG.IsImageAtLevel₃ i' p o → MiddleDegreeVanishing.SG.IsImageAtLevel₃ i p' o' → y ≫ S'.c = S'.pt (RingHom.id ℂ) o → y ≫ a ≫ S.c = S.pt (RingHom.id ℂ) o') →
-  ∀ Z (x : GUa F) y, UniformisedCompactification.IsNeg Z → PtOf c i' S' Z x y → PtOf c i S Z (x * c.eG δ) (y ≫ a)
 namespace RelOfUniformization
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 theorem rel_of_uniformised_translate (ui : UnIff) (c : UnitarySimilitudeSetting F) {p p' : MiddleDegreeVanishing.SG.InfiniteLevelPoint₃ c.D c.sC} {Z : UniformisedCompactification.Frame₃ F} {x : GUa F} (δ : c.D.G)
@@ -879,15 +836,6 @@ theorem rel_of_uniformised_translate (ui : UnIff) (c : UnitarySimilitudeSetting 
     simp [UniformisedCompactification.changeFrame₃, UniformisedCompactification.actF]
   · simp [rationalToAdelicGL₆]
 end RelOfUniformization
-theorem hkU (ui : UnIff) (us : UniformisationSurjective₄) (en : MiddleDegreeVanishing.SG.Entry) : HeckeUniformisationNegativeFrames := by
-  intro F _ _ _ c i i' S S' δ a ha Z x y hZ ⟨_, p, o, hl, hu, hy⟩
-  obtain ⟨p', hu'⟩ := us F c Z (x * c.eG δ) hZ
-  obtain ⟨o', hl'⟩ := en _ c.D ℂ c.sC i p'
-  have e := ha p p' o o' y (RelOfUniformization.rel_of_uniformised_translate ui c δ hZ hu hu') hl hl' hy
-  refine ⟨?_, p', o', hl', hu', by rw [Category.assoc]; exact e⟩
-  show (y ≫ a) ≫ S.c ≫ S.π = _
-  rw [show (y ≫ a) ≫ S.c ≫ S.π = (y ≫ a ≫ S.c) ≫ S.π by simp only [Category.assoc], e, S.pt_over]
-  simp
 end MiddleDegreeVanishing
 end
 end

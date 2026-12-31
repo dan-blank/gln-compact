@@ -339,11 +339,6 @@ theorem mem_img {t : A'.T} (h : ∃ x s, (bar hH hP hO A').u x s = t) : ∃ x s,
   obtain ⟨x, s, rfl⟩ := h
   exact ⟨x, m.π s, (phi_u hH hφ x s).symm⟩
 
-theorem mem_pre {t : A'.T} (h : ∃ x s, (bar hH hP hO A).u x s = φ t) : ∃ x s, (bar hH hP hO A').u x s = t := by
-  obtain ⟨y, hy⟩ := (mem_im hH hP hO A _).1 h
-  have e : (evalPoint t ≫ A'.ε) ≫ m.cb = y ≫ U.j := by rw [Category.assoc, ← phi_pt hφ, hy]
-  exact (mem_im hH hP hO A' t).2 ⟨m.sq.lift (evalPoint t ≫ A'.ε) y e, (m.sq.lift_fst _ _ _).symm⟩
-
 theorem loc : IsLocalHomeomorph (φ ∘ (M hH hP hO A').q) := by
   have hv : IsLocalHomeomorph (M hH hP hO A').q := (M hH hP hO A').loc
   intro e

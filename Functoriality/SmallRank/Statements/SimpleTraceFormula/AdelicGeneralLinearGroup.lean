@@ -151,7 +151,6 @@ def AdelicProperElliptic : Prop := ∀ (K : Type) [Field K] [NumberField K] (n :
     (∀ b : GL (Fin n) K, b * γ = γ * b ↔ b.val ∈ Algebra.adjoin K {γ.val}) ∧
     ∃ E : Set (ElementCentralizer (rationalToAdelicGL₄ K (Fin n) γ)), (∃ Q, IsCompact Q ∧ E ⊆ Q) ∧ ∀ ν : Measure (ElementCentralizer (rationalToAdelicGL₄ K (Fin n) γ)),
       IsFundamentalDomain ((Gam K n c).subgroupOf (ElementCentralizer (rationalToAdelicGL₄ K (Fin n) γ))) E ν
-theorem adelicProperElliptic_of_ap (h : AdelicToriProperties) : AdelicProperElliptic := fun K _ _ n hn => (h K n hn).2.2.2
 end SimpleTraceFormula
 end
 end

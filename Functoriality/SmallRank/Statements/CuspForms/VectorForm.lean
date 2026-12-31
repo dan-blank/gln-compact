@@ -93,10 +93,6 @@ variable {n : ℕ} {K : Type} [Field K] [NumberField K]
 
 def IsobaricSum₃.Unitary (P : IsobaricSum₃ n K) : Prop := ∀ i, P.s i = 0
 
-def IsobaricSum₃.HasSatake (P : IsobaricSum₃ n K) (v : Fin' K) (β : Multiset ℂ) : Prop :=
-  ∃ α : Fin P.m → Multiset ℂ, (∀ i, UnitaryCuspidalRepresentation.HasSatake (P.π i).φ v (α i)) ∧
-    β = ∑ i, (α i).map fun a => a * (((residueCardinality₂ v : ℝ) ^ (-P.s i) : ℝ) : ℂ)
-
 def coeff (π : Cusp n K) (ν : Measure (AdelicGL₃ n K)) (h : AdelicGL₃ n K) : ℂ :=
   ∫ g, π.φ (g * h) * (starRingEnd ℂ) (π.φ g) ∂ν
 
@@ -115,69 +111,6 @@ def Cusp.SatakeTemperedAt (π : Cusp n K) (v : Fin' K) : Prop :=
 def Cusp.Tempered (π : Cusp n K) : Prop :=
   (∀ v, π.SatakeTemperedAt v) ∧ ∀ p, π.TemperedAt p
 
-def Cusp.SupercuspidalAt (π : Cusp n K) (v : Fin' K) : Prop :=
-  ∀ ν, IsAutMeasure ν → ∃ C : Set (LocalGLSubgroup n (.inr v)), IsCompact C ∧
-    ∀ h : LocalGLSubgroup n (.inr v), coeff π ν h ≠ 0 →
-      ∃ c ∈ C, (h : AdelicGL₃ n K) * (c : AdelicGL₃ n K)⁻¹ ∈ cen n K
-
 end Defs2
-
-section Parts
-variable (F : Type) [Field F] [NumberField F]
-
-def VectorFormAutomorphicInduction : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] [Algebra F K], IsTotallyReal K ∨ IsCMField K →
-    ∀ (N : ℕ) (S : Cusp N K), ∃ P : IsobaricSum₃ (N * Module.finrank F K) F, P.Unitary ∧
-      ∀ (v : Fin' F) (α : Fin' K → Multiset ℂ),
-        (∀ w : Fin' K, w.under (𝓞 F) = v →
-          w.asIdeal.ramificationIdx (𝓞 F) = 1 ∧ HasSatake S.φ w (α w)) →
-        ∃ β, P.HasSatake v β ∧ (β.map fun b => X - C b).prod =
-          ∏ᶠ (w : Fin' K) (_ : w.under (𝓞 F) = v),
-            ((α w).map fun a => X ^ w.asIdeal.inertiaDeg (𝓞 F) - C a).prod
-
-def VectorFormTensorProductLift : Prop :=
-  ∀ (a b : ℕ) (π₁ : Cusp a F) (π₂ : Cusp b F), ∃ P : IsobaricSum₃ (a * b) F,
-    (∀ v α β, HasSatake π₁.φ v α → HasSatake π₂.φ v β →
-      P.HasSatake v (α.bind fun x => β.map fun y => x * y)) ∧
-    ((∀ᶠ v in Filter.cofinite, π₁.SatakeTemperedAt v) ∨
-      (∀ᶠ v in Filter.cofinite, π₂.SatakeTemperedAt v) → P.Unitary)
-
-def VectorFormTemperedness : Prop :=
-  (∀ a ≤ 5, ∀ π : Cusp a F, π.Tempered) ∧
-  (∀ (K : Type) [Field K] [NumberField K] [Algebra F K],
-    Group.IsSolvable (Gal(IntermediateField.normalClosure F K (AlgebraicClosure K)/F)) →
-    ∀ a ≤ 5, ∀ π : Cusp a K, π.Tempered) ∧
-  (∀ a ≥ 6, ∀ π : Cusp a F,
-    (∃ v, (∃ α, HasSatake π.φ v α ∧ ∀ x ∈ α, ‖x‖ = 1) ∨ π.SupercuspidalAt v) → π.Tempered)
-
-def VectorFormSymmetricPowerLift : Prop :=
-  ∀ (π : Cusp 2 F) (k : ℕ), ∃ P : IsobaricSum₃ (k + 1) F, P.Unitary ∧
-    ∀ v x y, HasSatake π.φ v {x, y} →
-      P.HasSatake v ((Multiset.range (k + 1)).map fun i => x ^ i * y ^ (k - i))
-
-def toAut (σ : Field.absoluteGaloisGroup F) : AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F := σ
-
-def VectorFormArtinAutomorphy : Prop :=
-  ∀ (N : ℕ) (ρ : Field.absoluteGaloisGroup F →* GL (Fin N) ℂ), Continuous ρ → 0 < N →
-    (∀ W : Submodule ℂ (Fin N → ℂ), (∀ σ, ∀ x ∈ W, (ρ σ).val.mulVec x ∈ W) → W = ⊥ ∨ W = ⊤) →
-    (∀ c, (∃ ι : AlgebraicClosure F →+* ℂ, ComplexEmbedding.IsConj ι (toAut F c)) →
-      ρ c ∈ (Matrix.GeneralLinearGroup.scalar (Fin N)).range) →
-    ∃ π : Cusp N F, ∀ (v : Fin' F) (Q : Ideal (𝓞 (AlgebraicClosure F))), Q.IsPrime →
-      Q.under (𝓞 F) = v.asIdeal →
-      (∀ σ, (∀ x : 𝓞 (AlgebraicClosure F), toAut F σ • x - x ∈ Q) → ρ σ = 1) →
-      ∀ σ, (∀ x : 𝓞 (AlgebraicClosure F), toAut F σ • x - x ^ residueCardinality₂ v ∈ Q) →
-        HasSatake π.φ v (ρ σ⁻¹).val.charpoly.roots
-
-def VectorFormBaseChange : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] [Algebra F K], IsTotallyReal K ∨ IsCMField K →
-    ∀ (N : ℕ) (π : Cusp N F), ∃ P : IsobaricSum₃ N K, P.Unitary ∧
-      ∀ (w : Fin' K) (α : Multiset ℂ), HasSatake π.φ (w.under (𝓞 F)) α →
-        P.HasSatake w (α.map fun a => a ^ w.asIdeal.inertiaDeg (𝓞 F))
-
-end Parts
-
-def TheoremC : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F →
-    VectorFormAutomorphicInduction F ∧ VectorFormTensorProductLift F ∧ VectorFormTemperedness F ∧ VectorFormSymmetricPowerLift F ∧ VectorFormArtinAutomorphy F ∧ VectorFormBaseChange F
 
 end UnitaryCuspidalRepresentation

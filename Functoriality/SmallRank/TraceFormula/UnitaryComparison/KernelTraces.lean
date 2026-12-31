@@ -74,82 +74,7 @@ def N {u w : X → E} (h : IsBoundedMeasurable ν u) (h' : IsBoundedMeasurable �
     have := (norm_nonneg _).trans (hC' z)
     exact (norm_smul_le _ _).trans (mul_le_mul ((norm_inner_le_norm _ _).trans (by gcongr; exact hC' z)) (hC z)
       (norm_nonneg _) (by positivity)))
-theorem N_inner {u w : X → E} (h : IsBoundedMeasurable ν u) (h' : IsBoundedMeasurable ν w) (v v' : E) :
-    ⟪v', N h h' v⟫_ℂ = ∫ z, ⟪v', u z⟫_ℂ * ⟪w z, v⟫_ℂ ∂ν := by
-  refine (integral_inner (((IsBoundedMeasurable.const v).inn h').smul h).int v').symm.trans ?_
-  simp only [inner_smul_right, mul_comm]
-theorem abs_trace [SecondCountableTopology E] {r : ℕ} {u w : Fin r → X → E} (h : ∀ j, IsBoundedMeasurable ν (u j))
-    (h' : ∀ j, IsBoundedMeasurable ν (w j)) (R : E →L[ℂ] E) {Y : Type} {j : Y → E} (hj : DenseRange j)
-    (hR : ∀ v v', ⟪j v', R (j v)⟫_ℂ = ∑ k, ∫ z, ⟪j v', u k z⟫_ℂ * ⟪w k z, j v⟫_ℂ ∂ν) :
-    ∃ τ : (E →L[ℂ] E) →ₗ[ℂ] ℂ, (∀ M Q, M * R = R * M → τ (Q * M) = τ (M * Q)) ∧
-    (∀ Q Q', Q * R = Q' * R → τ Q = τ Q') ∧
-    (∀ (Q : ℕ → E →L[ℂ] E) (Q' : E →L[ℂ] E) (c : ℝ), (∀ m, ‖Q m‖ ≤ c) →
-      (∀ v, Tendsto (fun m => Q m v) atTop (𝓝 (Q' v))) → Tendsto (fun m => τ (Q m)) atTop (𝓝 (τ Q'))) ∧
-    ∀ Q, τ Q = ∑ k, ∫ z, ⟪w k z, Q (u k z)⟫_ℂ ∂ν := by
-  obtain ⟨ι, _, ⟨b⟩⟩ := ex_basis (E := E)
-  have e : ∀ v v', ⟪v', R v⟫_ℂ = ∑ k, ∫ z, ⟪v', u k z⟫_ℂ * ⟪w k z, v⟫_ℂ ∂ν := fun v v' => by
-    simp only [← N_inner (h _) (h' _)] at hR ⊢
-    refine hj.induction_on v (isClosed_eq (by fun_prop) (by fun_prop)) fun v => ?_
-    exact hj.induction_on v' (isClosed_eq (by fun_prop) (by fun_prop)) fun v' => hR v v'
-  let τ : (E →L[ℂ] E) →ₗ[ℂ] ℂ :=
-    { toFun := fun Q => ∑ k, ∫ z, ⟪w k z, Q (u k z)⟫_ℂ ∂ν
-      map_add' := fun Q Q' => by
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun k _ => ?_
-        simp only [ContinuousLinearMap.add_apply, inner_add_right]
-        exact integral_add (((h k).map Q).inn (h' k)).int (((h k).map Q').inn (h' k)).int
-      map_smul' := fun c Q => by
-        simp only [ContinuousLinearMap.smul_apply, inner_smul_right, integral_const_mul, RingHom.id_apply,
-          smul_eq_mul, Finset.mul_sum] }
-  have hs : ∀ M Q : E →L[ℂ] E, HasSum (fun i => ⟪b i, (Q * R * M) (b i)⟫_ℂ) (τ (M * Q)) := fun M Q => by
-    have := hasSum_sum (s := Finset.univ) fun k _ =>
-      hasSum_integral_inner_mul_inner b ((h k).map Q) ((h' k).map (ContinuousLinearMap.adjoint M))
-    simp only [ContinuousLinearMap.adjoint_inner_left] at this
-    convert this using 1
-    · ext i
-      simp only [ContinuousLinearMap.mul_apply, ← ContinuousLinearMap.adjoint_inner_left Q, e]
-    · rfl
-  refine ⟨τ, fun M Q hM => ?_, fun Q Q' hQ => ?_, fun Q Q' c hc hl => ?_, fun _ => rfl⟩
-  · have := hs 1 (Q * M)
-    rw [mul_one, one_mul, mul_assoc, hM, ← mul_assoc] at this
-    exact this.unique (hs M Q)
-  · have := hs 1 Q
-    rw [hQ] at this
-    simpa only [one_mul] using this.unique (hs 1 Q')
-  · simp only [τ, LinearMap.coe_mk, AddHom.coe_mk]
-    refine tendsto_finsetSum _ fun k _ => ?_
-    obtain ⟨C, hC⟩ := (h k).2
-    obtain ⟨C', hC'⟩ := (h' k).2
-    refine tendsto_integral_of_dominated_convergence (fun _ => C' * (c * C)) (fun m => (((h k).map _).inn (h' k)).1)
-      (integrable_const _) (fun m => .of_forall fun z => ?_) (.of_forall fun z => tendsto_const_nhds.inner (hl _))
-    exact (norm_inner_le_norm _ _).trans (mul_le_mul (hC' z) (((Q m).le_opNorm _).trans (mul_le_mul (hc m) (hC z)
-      (norm_nonneg _) ((norm_nonneg _).trans (hc m)))) (norm_nonneg _) ((norm_nonneg _).trans (hC' z)))
 end UnitaryTraceComparison.Tr
-end
-end
-section
-
-open scoped Topology
-open MeasureTheory Filter
-noncomputable section
-namespace UnitaryTraceComparison
-def TTr : Prop := ∀ (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]
-  [T2Space H] [SecondCountableTopology H] [MeasurableSpace H] [BorelSpace H]
-  (Γ : Subgroup H) [Countable Γ] (μ : Measure H) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] (D : Set H)
-  (hD : IsFundamentalDomain Γ D μ), MeasurableSet D → (∃ Q, IsCompact Q ∧ D ⊆ Q) →
-  (∀ Q : Set H, IsCompact Q → (Q ∩ Γ).Finite) → ∀ φ : H → ℂ, Fac Γ μ φ →
-  let hσ := LocalHarmonicAnalysis.cuspidalL2Space_closed_invariant (𝒩 := ∅) hD
-  let π := LocalHarmonicAnalysis.lTwoClosureRep hσ hD
-  ∃ (hφ : Integrable φ μ) (τ : (π.E →L[ℂ] π.E) →ₗ[ℂ] ℂ),
-    (∀ M Q, M * π.op μ hφ = π.op μ hφ * M → τ (Q * M) = τ (M * Q)) ∧
-    (∀ Q Q', Q * π.op μ hφ = Q' * π.op μ hφ → τ Q = τ Q') ∧
-    (∀ (Q : ℕ → π.E →L[ℂ] π.E) (Q' : π.E →L[ℂ] π.E) (c : ℝ), (∀ m, ‖Q m‖ ≤ c) →
-      (∀ v, Tendsto (fun m => Q m v) atTop (𝓝 (Q' v))) → Tendsto (fun m => τ (Q m)) atTop (𝓝 (τ Q'))) ∧
-    ∀ θ : H ≃* H, Continuous θ → (∀ x, θ (θ x) = x) → μ.map θ = μ → (∀ γ ∈ Γ, θ γ ∈ Γ) →
-      ∃ I : π.E →L[ℂ] π.E, I * I = 1 ∧ (∀ v, ‖I v‖ = ‖v‖) ∧ (∀ g, I * π.L g = π.L (θ g) * I) ∧
-        ∀ g, Integrable (fun x => ∑' δ : Γ, φ (g⁻¹ * ((θ x)⁻¹ * δ * x))) (μ.restrict D) ∧
-          τ (I * π.L g) = ∫ x in D, ∑' δ : Γ, φ (g⁻¹ * ((θ x)⁻¹ * δ * x)) ∂μ
-end UnitaryTraceComparison
 end
 end
 section
@@ -303,18 +228,6 @@ theorem Hyp.gb {a : H → ℂ} (m : Measurable a) (b : Bd Γ a) : HasBoundedKern
     simp [ε, mul_assoc]
   rw [e]
   exact ⟨ε.summable_iff.2 s, (ε.tsum_eq fun δ => ‖a (q⁻¹ * δ * q')‖).trans_le t⟩
-theorem Hyp.gb' {κ : H → ℂ} (m : Measurable κ) (b : ∃ M : ℝ, ∀ x, ‖κ x‖ ≤ M)
-    (s : ∃ Q, IsCompact Q ∧ ∀ x ∉ Q, κ x = 0) : HasBoundedKernel Γ κ := h.gb m fun Q hQ => by
-  obtain ⟨M, hM⟩ := b
-  obtain ⟨S, hS, s⟩ := s
-  set F := (h.finite_mem_mul_inv_of_isCompact (hQ.inv.mul hS) hQ).toFinset
-  refine ⟨F.card • M, fun x hx y hy => ?_⟩
-  have z : ∀ δ ∉ F, ‖κ (x * δ * y)‖ = 0 := fun δ hδ => norm_eq_zero.2 (s _ fun e => hδ (by
-    rw [Set.Finite.mem_toFinset]
-    exact ⟨_, ⟨_, Set.inv_mem_inv.2 hx, _, e, rfl⟩, _, Set.inv_mem_inv.2 hy, by simp [mul_assoc]⟩))
-  refine ⟨summable_of_ne_finset_zero z, ?_⟩
-  rw [tsum_eq_sum z]
-  exact Finset.sum_le_card_nsmul _ _ _ fun _ _ => hM _
 theorem Hyp.int {a : H → ℂ} (ha : HasBoundedKernel Γ a) : Integrable a μ := by
   obtain ⟨m, M, hM⟩ := ha
   have := h.fin

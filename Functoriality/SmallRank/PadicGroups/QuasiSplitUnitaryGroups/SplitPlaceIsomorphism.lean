@@ -30,7 +30,6 @@ def cw' : Fv E (cO w).1 →+* Fv E w.1 := cL (conjPlace_conjPlace₆ w.1)
 theorem conjCompletionInv_conjCompletion (x : Fv E w.1) : cw' w (cw w x) = x := cL_cL' _ _ x
 theorem conjCompletion_conjCompletionInv (y : Fv E (cO w).1) : cw w (cw' w y) = y := cL_cL' _ _ y
 theorem continuous_conjCompletion : Continuous (cw w) := cL_cont _
-theorem cw'_cont : Continuous (cw' w) := cL_cont _
 variable (w) in
 def bOf (A : GL (OddUnitaryIndex n) (Fv E w.1)) : GL (OddUnitaryIndex n) (Fv E (cO w).1) :=
   ⟨((OddFormMatrix n _ * (A⁻¹).val * OddFormMatrix n _)ᵀ).map (cw w), ((OddFormMatrix n _ * A.val * OddFormMatrix n _)ᵀ).map (cw w), by

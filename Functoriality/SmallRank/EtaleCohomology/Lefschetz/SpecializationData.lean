@@ -12,7 +12,6 @@ namespace Van
 variable {k : Fld} {w : HeightOneSpectrum (𝓞 k)} (v : UnitarySimilitudeShimura.Over k w) {X : SmallScheme₂} (f : X ⟶ UnitarySimilitudeShimura.Sp (UnitarySimilitudeShimura.LocalizedIntegers w))
 abbrev IntegralModelScheme : SmallScheme₂ := UnitarySimilitudeShimura.bc f v.toO
 abbrev SpecialFibreScheme : SmallScheme₂ := UnitarySimilitudeShimura.bc f v.toRes
-abbrev GenericFibreScheme₂ : SmallScheme₂ := UnitarySimilitudeShimura.bc f (UnitarySimilitudeShimura.LocalizedIntegers.toQ w)
 def integralModelStructureMap : UnitarySimilitudeShimura.bc f v.toO ⟶ Sp (UnitarySimilitudeShimura.ClosureValuationRing v.P) := pullback.snd _ _
 def fs : UnitarySimilitudeShimura.bc f v.toRes ⟶ Sp (UnitarySimilitudeShimura.primeResidueField v.P) := pullback.snd _ _
 def fg : UnitarySimilitudeShimura.bc f (UnitarySimilitudeShimura.LocalizedIntegers.toQ w) ⟶ Sp Qb := pullback.snd _ _

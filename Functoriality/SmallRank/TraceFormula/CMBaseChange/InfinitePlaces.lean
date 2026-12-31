@@ -201,7 +201,6 @@ def eL : AutomorphicRepresentationsGL.GA L (Fin n) ≃ₜ* Tgt D n where
     ((continuous_fst.comp ((hS.spl D.SL).choose.continuous.comp continuous_snd)).prodMk continuous_fst)
   continuous_invFun := continuous_snd.snd.prodMk
     ((hS.spl D.SL).choose.symm.continuous.comp (continuous_snd.fst.prodMk (Φ_cont D)))
-theorem extSplitting_apply (x : AutomorphicRepresentationsGL.GA L (Fin n)) : eL D hS x = componentDecompositionMap D hS x := rfl
 end CMPlaceData
 end UnitaryWhittaker.R.CMCompatibleDecompositions
 end

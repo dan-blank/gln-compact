@@ -600,12 +600,6 @@ theorem lat_inf (h : LF F q ϖ) {M N : Submodule (oF F) V} (hM : Lat (F := F) M)
   obtain ⟨n, e, k, rfl, rfl⟩ := nf h hM hN
   rw [box_inf]; exact lat_box h e _
 
-theorem lat_sup {M N : Submodule (oF F) V} (hM : Lat (F := F) M) (hN : Lat (F := F) N) :
-    Lat (F := F) (M ⊔ N) := by
-  refine ⟨hM.1.sup hN.1, ?_⟩
-  rw [eq_top_iff, ← hM.2]
-  exact Submodule.span_mono (fun x hx => (le_sup_left : M ≤ M ⊔ N) hx)
-
 theorem latticeIndex_pow (h : LF F q ϖ) {M N : Submodule (oF F) V} (hM : Lat (F := F) M) (hN : Lat (F := F) N) :
     ix M N = q ^ Nat.log q (ix M N) := by
   obtain ⟨n, e, k, rfl, rfl⟩ := nf h hM hN
@@ -723,18 +717,6 @@ theorem lat_perp (h : LF F q ϖ) {β : V → V → F} (hβ : IsNondegenerateSymm
   obtain ⟨n, e, k, rfl, -⟩ := nf h hM hM
   obtain ⟨d, h1, -⟩ := perp_box h hβ e
   rw [h1]; exact lat_box h d _
-
-theorem perp_perp (h : LF F q ϖ) {β : V → V → F} (hβ : IsNondegenerateSymmetricForm β) {M : Submodule (oF F) V} (hM : Lat (F := F) M) :
-    perp β (perp β M) = M := by
-  obtain ⟨n, e, k, rfl, -⟩ := nf h hM hM
-  obtain ⟨d, h1, h2⟩ := perp_box h hβ e
-  rw [h1, h2]; simp
-
-theorem mem_perp (h : LF F q ϖ) {β : V → V → F} (hβ : IsNondegenerateSymmetricForm β) {M : Submodule (oF F) V} (hM : Lat (F := F) M) {y : V} :
-    y ∈ perp β M ↔ ∀ x ∈ M, ‖β x y‖ ≤ 1 := by
-  obtain ⟨n, e, k, rfl, -⟩ := nf h hM hM
-  obtain ⟨B, d, hB, hs, hd⟩ := exists_dual hβ e
-  rw [perp_box_of h B hB e d hd, key_box h B hB e d hd]
 
 theorem chi_perp (h : LF F q ϖ) {β : V → V → F} (hβ : IsNondegenerateSymmetricForm β) {M N : Submodule (oF F) V} (hM : Lat (F := F) M) (hN : Lat (F := F) N) :
     chi q (perp β M) (perp β N) = chi q N M := by

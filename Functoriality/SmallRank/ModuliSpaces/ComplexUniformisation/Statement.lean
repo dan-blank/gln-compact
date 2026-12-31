@@ -597,7 +597,6 @@ theorem rat_zero {V K : Type} [AddCommGroup V] [Module ℚ V] [Field K] [CharZer
 theorem char0 (w : Pl F) : CharZero (Fv F w) := charZero_of_injective_algebraMap (algebraMap F (Fv F w)).injective
 def localCoordinateHom (w : Pl F) (i : UnitaryLift.EvenUnitaryIndex 2) : c.D.V →+ Fv F w :=
   (AutomorphicRepresentationsGL.ev w).toAddMonoidHom.comp ((Pi.evalAddMonoidHom (fun _ => AutomorphicRepresentationsGL.FiniteAdeles₄ F) i).comp c.eV.toAddMonoidHom)
-theorem localCoordinate_apply₂ (w : Pl F) (i) (y) : localCoordinateHom c w i y = AutomorphicRepresentationsGL.ev w (c.eV y i) := rfl
 def VoS (w : Pl F) : Submodule ℚ c.D.V where
   carrier := {y | ∀ i, AutomorphicRepresentationsGL.ev w (c.eV y i) = 0 ∧ AutomorphicRepresentationsGL.ev (UnitaryLift.cP w) (c.eV y i) = 0}
   add_mem' {a b} ha hb i :=
@@ -610,8 +609,6 @@ def VoS (w : Pl F) : Submodule ℚ c.D.V where
     have := char0 w
     have := char0 (UnitaryLift.cP w)
     exact ⟨rat_zero (localCoordinateHom c w i) q y (h i).1, rat_zero (localCoordinateHom c (UnitaryLift.cP w) i) q y (h i).2⟩
-theorem mem_vanishingAtPlacePair_iff₂ {w : Pl F} {y : c.D.V} :
-    y ∈ VoS c w ↔ ∀ i, AutomorphicRepresentationsGL.ev w (c.eV y i) = 0 ∧ AutomorphicRepresentationsGL.ev (UnitaryLift.cP w) (c.eV y i) = 0 := Iff.rfl
 def i1 (w : Pl F) : (Fin 4 → Fv F w) →+ c.D.V := c.eV.symm.toAddMonoidHom.comp (LocalVectorEmbedding w)
 def i2 (w : Pl F) : (Fin 4 → Fv F w) →+ c.D.V := c.eV.symm.toAddMonoidHom.comp (T.comp (LocalVectorEmbedding w))
 theorem eV_i1 (w : Pl F) (a) : c.eV (i1 c w a) = LocalVectorEmbedding w a := c.eV.apply_symm_apply _

@@ -958,14 +958,6 @@ theorem near_of_ev {V K : Set D} (hK : IsCompact K) (hKV : K ⊆ V) {q : ℕ} (F
   obtain ⟨z, hz⟩ := hL y hy
   exact hε z x fun i => hz (mem_ball.2 (hx i))
 
-theorem exists_radius_eq_zero_near_of_inZero {C K : Set D} (hK : IsCompact K) (hKC : K ⊆ interior C) {q : ℕ} {F : (Fin (q + 1) → D) → Λ}
-    {δ : ℝ} (hδ : 0 < δ) (hF : InZero C δ F) :
-    ∃ ρ > 0, ∀ x : Fin (q + 1) → D, ∀ y ∈ K, (∀ i, dist (x i) y < ρ) → F x = 0 := by
-  obtain ⟨ρ, hρ, hth⟩ := hK.exists_thickening_subset_open isOpen_interior hKC
-  refine ⟨min δ ρ, lt_min hδ hρ, fun x y hy hx => hF x y (interior_subset (hKC hy)) fun i => ⟨?_, ?_⟩⟩
-  · exact interior_subset (hth (ball_subset_thickening hy ρ (mem_ball.2 ((hx i).trans_le (min_le_right _ _)))))
-  · exact (hx i).trans_le (min_le_left _ _)
-
 end ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 end
 end

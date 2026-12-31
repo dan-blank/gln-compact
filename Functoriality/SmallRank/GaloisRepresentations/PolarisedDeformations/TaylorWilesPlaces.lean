@@ -64,12 +64,6 @@ def IsTaylorWilesPlace (D : Ad E F L ρb) (N : ℕ) (B : Finset ℕ) (P : Ideal 
     ¬ l ∣ orderOf (ρb φ) ∧ (ρb φ).val.charpoly.IsRoot (rs E α) ∧
     ∃ α' : D.k, D.ι α' = rs E α ∧ Proj (D.ρ φ).val α' e
 
-lemma phi_L {D : Ad E F L ρb} {N : ℕ} {B : Finset ℕ} {P : Ideal Zb} {φ : G} {α : OE E}
-    {e : Matrix (Fin a) (Fin a) D.k} (hR : Res F L T E ρb) (h : IsTaylorWilesPlace D N B P φ α e) : φ ∈ CyclotomicLayerGaloisGroup L l N := by
-  haveI : NumberField F := { to_charZero := inferInstance, to_finiteDimensional := hR.cm.tr.1 }
-  haveI := h.1
-  exact h.2.2.1 ⟨frob_Dec h.2.2.2.1, h.2.2.2.1.1⟩
-
 variable (D : Ad E F L ρb) (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)
 variable {c : Gal F → Matrix (Fin a) (Fin a) D.k}
   (hc : ∀ g h : Gal F, c (g * h) = c g + D.ad' g (c h))

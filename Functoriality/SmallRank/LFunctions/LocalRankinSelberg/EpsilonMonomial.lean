@@ -455,9 +455,6 @@ theorem Ok.rt (h : Ok f) (x) : Ok fun g => f (g * x) :=
     refine ⟨_, a.image (continuous_mul_const x⁻¹), fun g e z => ?_⟩
     obtain ⟨u, hu, c, hc, e⟩ := b _ (by rw [valuationDet_mul, e]) z
     exact ⟨u, hu, _, ⟨c, hc, rfl⟩, by simp only at e ⊢; rw [← mul_assoc, e, mul_inv_cancel_right]⟩⟩
-theorem Zs_map_add (h : Ok f) (h' : Ok f') : Zs (fun g => f g + f' g) = Zs f + Zs f' := funext fun k => by
-  rw [Pi.add_apply, Zs, Zs, Zs, ← integral_add (h.int k) (h'.int k)]
-  congr 1; funext g; split_ifs <;> simp
 theorem zetaSeriesCoefficient_smul (c : ℂ) (f : GG n v → ℂ) : Zs (fun g => c * f g) = c • Zs f := funext fun k => by
   rw [Pi.smul_apply, Zs, Zs, smul_eq_mul, ← integral_const_mul]
   congr 1; funext g; split_ifs <;> simp
@@ -465,31 +462,6 @@ theorem Zs_mul_right_eq_shift (c : Continuous f) (i : ∀ u, UniT u → ∀ g, f
     Zs (fun g => f (g * x)) k = Zs f (k + vd x) := by
   rw [Zs, Zs, ← int_inv (cut_cont c isLocallyConstant_valuationDet (k + vd x)) (fun u hu g => by rw [valuationDet_mul, vd_eq_zero_of_uniT hu, zero_add, i u hu]) x]
   congr 1; funext g; exact if_congr (by rw [valuationDet_mul]; omega) rfl rfl
-theorem ok_of_torus_support_bounds (c : Continuous f) (i : ∀ u, UniT u → ∀ g, f (u * g) = f g) {L : ℤ}
-    (s : (∀ μ, ∀ k ∈ IntegralGLSubgroup v (Fin n), f (tμ n v μ * k) ≠ 0 → ∀ a, -L ≤ μ a) ∨
-      ∀ μ, ∀ k ∈ IntegralGLSubgroup v (Fin n), f (tμ n v μ * k) ≠ 0 → ∀ a, μ a ≤ L) : Ok f := ⟨c, i, fun k => by
-  let R : ℤ := |k| + n * |L|
-  refine ⟨_, (Set.finite_Icc (fun _ => -R) fun _ => R).isCompact_biUnion fun μ _ =>
-    integralGLSubgroup_compact.image (continuous_const_mul (tμ n v μ)), fun g e z => ?_⟩
-  obtain ⟨u, μ, κ, hκ, hu, rfl⟩ := iwasawa_GL g
-  rw [mul_assoc, i u hu] at z
-  rw [valuationDet_mul, valuationDet_mul, vd_eq_zero_of_uniT hu, valuationDet_eq_zero_of_integral hκ, vd_torus_eq_sum, zero_add, add_zero] at e
-  refine ⟨u, hu, _, Set.mem_biUnion (x := μ) ?_ ⟨κ, hκ, rfl⟩, (mul_assoc _ _ _).symm⟩
-  have l := le_abs_self L
-  have l0 := abs_nonneg L
-  have k1 := le_abs_self k
-  have k2 := neg_abs_le k
-  have key : ∀ ν : Fin n → ℤ, (∀ a, -|L| ≤ ν a) → ∀ a, -(n * |L|) ≤ ν a ∧ ν a ≤ ∑ i, ν i + n * |L| := fun ν h a => by
-    have p := Finset.single_le_sum (f := fun i => ν i + |L|) (fun i _ => by linarith [h i]) (Finset.mem_univ a)
-    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at p
-    have : (1 : ℤ) ≤ n := by exact_mod_cast a.pos
-    constructor <;> nlinarith [h a]
-  rcases s with s | s
-  · have := key μ fun a => by linarith [s μ κ hκ z a]
-    exact ⟨fun a => by linarith [(this a).1, abs_nonneg k], fun a => by linarith [(this a).2]⟩
-  · have := key (-μ) fun a => by simp only [Pi.neg_apply]; linarith [s μ κ hκ z a]
-    simp only [Pi.neg_apply, Finset.sum_neg_distrib] at this
-    exact ⟨fun a => by linarith [(this a).2], fun a => by linarith [(this a).1, abs_nonneg k]⟩⟩
 end LocalHarmonicAnalysis.RankinSelbergGammaFactors
 end
 end

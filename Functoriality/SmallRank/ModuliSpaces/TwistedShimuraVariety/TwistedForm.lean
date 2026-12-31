@@ -45,7 +45,6 @@ theorem st_mul (x y : B) : st C (x * y) = st C y * st C x := by simp [st, mul_as
 theorem st_add (x y : B) : st C (x + y) = st C x + st C y := by simp [st, mul_add, add_mul]
 theorem st_smul (a : k) (x : B) : st C (a • x) = star a • st C x := by simp [st]
 theorem st_one : st C 1 = 1 := by simp [st]
-theorem st_b0 : st C (C.b0 : B) = C.b0 := by simp [st, C.herm]
 @[reducible] def twistedAdjointStarRing : StarRing B where
   star := st C
   star_involutive := st_st C
@@ -57,7 +56,6 @@ abbrev GAt : Type := @FiniteAdelicUnitaryGroup₄ k _ _ _ B _ _ (twistedAdjointS
 abbrev Gvt (w : Pl k) : Subgroup (GAt C) := @LocalUnitarySubgroup₂ k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) C w
 abbrev twistedLocalAdjoint {w u : Pl k} (h : conjPlace k w = u) := @localDagger k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) C w u h
 abbrev twistedProjAtPlace (w : Pl k) := @prG k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) C w
-abbrev twistedIotaAtPlace (w : Pl k) := @splitPlaceAdelicElement k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) C w
 def bA : (Ad k ⊗[k] B)ˣ := UnitaryTraceComparison.rationalToFiniteAdelicUnits C.b0
 theorem bA_val_eq_one_tmul : (bA C).val = 1 ⊗ₜ[k] (C.b0 : B) := rfl
 theorem bA_inv_val_eq_one_tmul : (bA C)⁻¹.val = 1 ⊗ₜ[k] ((C.b0⁻¹ : Bˣ) : B) := rfl
@@ -91,7 +89,6 @@ theorem mem_localGroup_twisted : type_of% (@mem_localUnitarySubgroup_iff₂ k _ 
 theorem pr_dag_twisted : type_of% (@pr_dagger_eq_localDagger k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @pr_dagger_eq_localDagger k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
 theorem localDagger_one_t : type_of% (@localDagger_one k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @localDagger_one k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
 theorem localDagger_tmul_t : type_of% (@localDagger_tmul k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @localDagger_tmul k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
-theorem localDagger_mul_t : type_of% (@localDagger_mul k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @localDagger_mul k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
 theorem exists_iota_t : type_of% (@exists_iota k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @exists_iota k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
 theorem localInclusion_ne_twisted : type_of% (@localComponent_splitPlaceAdelicElement_of_ne k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @localComponent_splitPlaceAdelicElement_of_ne k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
 theorem localInclusion_group_twisted : type_of% (@exists_unitary_eq_splitPlaceAdelicElement k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @exists_unitary_eq_splitPlaceAdelicElement k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
@@ -99,8 +96,6 @@ theorem localInclusion_self_twisted : type_of% (@localComponent_splitPlaceAdelic
 theorem localGroup_ext_twisted : type_of% (@localUnitarySubgroup_ext k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @localUnitarySubgroup_ext k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
 theorem localProjection_val_twisted : type_of% (@coe_unitaryComponent k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @coe_unitaryComponent k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
 theorem cont_groupAlgebraAdjoint_t : type_of% (@cont_groupAlgebraAdjoint k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @cont_groupAlgebraAdjoint k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
-theorem rat_t : type_of% (@dagger_one_tmul k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @dagger_one_tmul k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
-theorem G_ext_t : type_of% (@G_ext k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C) := @G_ext k _ _ _ B _ _ (twistedAdjointStarRing C) (smT C) _ C
 end
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura (RationalFiniteAdeles cen)
@@ -348,20 +343,7 @@ def FixedPointsViaConstantTerm : Prop := ForallTwistedModels fun _ E₀ _ _ B _ 
   (∀ r, ∃ u, ∃ c : TwistedUnitarySimilitudeGroup B C, IsTwistedUOperatorElement ψ E₀ r u c) ∧
   ∀ φ, HFn K φ → (M.Kills v φ → ∀ r u c, IsTwistedUOperatorElement ψ E₀ r u c → M.fix v φ r = M.twistedOrdinaryFixedPointCount v fun m => ct K ψ φ (m * u⁻¹)) ∧
     ∀ᶠ r in atTop, ∀ u c, IsTwistedUOperatorElement ψ E₀ r u c → ∃ F, Ext K ψ (fun m => ct K ψ φ (m * u⁻¹)) F
-def ConstU (P : Submodule ℂ (TwistedUnitarySimilitudeGroup B C → ℂ)) : Prop :=
-  (∀ f ∈ P, ∃ K : Subgroup (TwistedUnitarySimilitudeGroup B C), IsOpen (K : Set (TwistedUnitarySimilitudeGroup B C)) ∧ f ∈ DoubleCosetFunctions K (Del B C)) ∧ P ≠ ⊥ ∧
-  (∀ g, ∀ f ∈ P, rt _ g f ∈ P) ∧ ∀ P' ≤ P, (∀ g, ∀ f ∈ P', rt _ g f ∈ P') → P' = ⊥ ∨ P' = P
 def IsInc {w : Pl k} (ψ : Spl B N w) (a : GLw w N →* TwistedUnitarySimilitudeGroup B C) : Prop := ∀ g, IsTwistedLocalAtPlace w (a g) ∧ cwG ψ (a g) = g
-def ParahoricToSphericalLevel : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B]
-    [StarRing B] [StarModule k B] [FiniteDimensional k B] (N : ℕ) [NeZero N] (C : AdelicConjHermitianUnit k B) (S : Finset (Pl k))
-    (K : Subgroup (TwistedUnitarySimilitudeGroup B C)) (w : Pl k) (ψ : Spl B N w) (P : Submodule ℂ (TwistedUnitarySimilitudeGroup B C → ℂ)) D φ r u c F,
-    Hyp k E₀ B N C S → IsOpen (K : Set (TwistedUnitarySimilitudeGroup B C)) → IsCompact (K : Set (TwistedUnitarySimilitudeGroup B C)) → SplitE E₀ w →
-    GoodAt E₀ K ψ → ConstU P → IsResultantHeckeFunction w N D → HFn K φ → IsTwistedUOperatorElement ψ E₀ r u c →
-    Ext K ψ (fun m => ct K ψ (conv K φ (upW K ψ D)) (m * u⁻¹)) F →
-    (P ⊓ subgroupFixedVectors K (rt _) = ⊥ → trOn (P ⊓ subgroupFixedVectors (TwistedLineStabiliser K ψ) (rt _)) (hk (TwistedLineStabiliser K ψ) (rt _) F) = 0) ∧
-    ∀ a y α, IsInc ψ a → y ∈ P → y ≠ 0 → EigV w N ((rt _).comp a) y α →
-      trOn (P ⊓ subgroupFixedVectors (TwistedLineStabiliser K ψ) (rt _)) (hk (TwistedLineStabiliser K ψ) (rt _) F) = (∑ i, ((qw w : ℂ) ^ (N - 1) / α i) ^ r) *
-        trOn (P ⊓ subgroupFixedVectors K (rt _)) (hk K (rt _) (conv K φ (upW K ψ D)) * rt _ c)
 structure Pack [NeZero N] (T : Tower C I) (E₀ : Fld) (l : ℕ) [Fact l.Prime] where
   V : ℕ → ModuleCat.{0} ℚ_[l]
   R : ∀ i, TwistedUnitarySimilitudeGroup B C →* Module.End ℚ_[l] (V i)
@@ -387,10 +369,6 @@ def StA : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [D
   [StarRing B] [StarModule k B] [FiniteDimensional k B] (N : ℕ) [NeZero N] (C : AdelicConjHermitianUnit k B) (I : Inf k B N)
   (T : Tower C I) (l : ℕ) [Fact l.Prime] (W : Coh l), WeilCoh W → W.Cris → (∃ K, T.sm K) →
   Nonempty (Pack T E₀ l)
-def MultiplicityOneRegular (P : Submodule ℂ (TwistedUnitarySimilitudeGroup B C → ℂ)) : Prop := ∀ P', ConstU P' → ∀ φ : P ≃ₗ[ℂ] P',
-  (∀ g (f f' : P), (f' : TwistedUnitarySimilitudeGroup B C → ℂ) = rt _ g f → (φ f' : TwistedUnitarySimilitudeGroup B C → ℂ) = rt _ g (φ f)) → P' = P
-def GenU (N : ℕ) (P : Submodule ℂ (TwistedUnitarySimilitudeGroup B C → ℂ)) : Prop := ∀ (w : Pl k) (ψ : Spl B N w) a y α, conjPlace k w ≠ w →
-  IsInc ψ a → y ∈ P → y ≠ 0 → EigV w N ((rt _).comp a) y α → ∀ i j, α j ≠ qw w * α i
 def Tower.Full [NeZero N] (T : Tower C I) (E₀ : Fld) : Prop := ∀ K, T.sm K →
   (∃ R : Finset (Pl k), ∀ w ∉ R, ∀ ψ : Spl B N w, SplitE E₀ w → GoodAt E₀ K ψ → Nonempty (Model T E₀ K ψ)) ∧
     ∀ R : Finset (Pl k), ∃ w ∉ R, ∃ ψ : Spl B N w, SplitE E₀ w ∧ GoodAt E₀ K ψ ∧
@@ -944,13 +922,6 @@ noncomputable section
 namespace TwistedShimuraCohomology.LocalRootEigenvalues
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.OrdinaryPointsDefiniteGroup
-namespace TwistedFormLemmas
-open _root_.UnitarySimilitudeShimura.OrdinaryPointsDefiniteGroup.Tc
-variable {E B Ω : Type} [Field E] [DivisionRing B] [Algebra E B] [FiniteDimensional E B]
-  [Algebra.IsCentral E B] {N : ℕ} [NeZero N] [CharZero E] [Field Ω] [IsAlgClosed Ω] [Algebra E Ω]
-
-
-end TwistedFormLemmas
 theorem eig : Eig := by
   intro k E₀ _ _ B _ _ _ _ _ N _ C S hyp I γ hd
   have := hyp.dat.central

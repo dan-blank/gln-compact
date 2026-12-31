@@ -796,12 +796,6 @@ theorem artinVanishing_of_supp_of_one_of_local [Coef Λ l k] (hsupp : SuppSt Λ)
   artinVanishing_of_artinStalkBound AV.zero h1 (fun h => AV.of_aff h) hsupp affSt (fun m _ h => artinStalkBound_of_rational proEtFieldSt radSt proEtBCSt affSt
     fun e he => (Nat.eq_zero_or_pos e).elim (fun h0 => h0 ▸ artinStalkBoundRational_zero affSt h1)
       fun hp => stalkBound_rational_points e hp affSt (hloc e (h e he))) d
-theorem artin_of [Coef Λ l k] (hsupp : SuppSt Λ) (h1 : AV Λ 1) (hloc : ∀ c, AV Λ c → LocSt Λ l c)
-    {X : SmallScheme₂} {κ : Type} [Field κ] [IsAlgClosed κ] (hl : (l : κ) ≠ 0) [IsAffine X] (f : X ⟶ Sp κ)
-    [LocallyOfFiniteType f] (d : ℕ)
-    (hd : ∀ (Ω : Type) [Field Ω] [Algebra κ Ω] (x : Sp Ω ⟶ X), x ≫ f = specMapOfRingHom₂ (algebraMap κ Ω) → IsPreimmersion x →
-      Algebra.trdeg κ Ω ≤ d) (F : Sh Λ X) (n : ℤ) (hn : d < n) : Subsingleton (EtaleHypercohomology ((singleTerm₂ Λ _).obj F) n) :=
-  artinVanishing_of_supp_of_one_of_local hsupp h1 hloc d κ hl X f (td_univ_of_tdu hd) F n hn
 end EtaleCohomologyTheory
 end
 end
@@ -1542,7 +1536,6 @@ end
 section
 namespace EtaleCohomologyTheory
 alias lefschetz_trace_field := lefschetz_alternating_trace_field
-alias van := van'
 alias sp_gen := isPush_u_genericFibre
 alias sp_sp := acycMap_specialFibre
 alias wt_lift := wt_lift'

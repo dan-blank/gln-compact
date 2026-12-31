@@ -33,15 +33,6 @@ theorem h1_act_zero_iff {f : X ⟶ Y} {K K' : D Λ X} {L : D Λ Y} {φ : Derived
   · intro h; rw [h, h1_act_zero]
   · intro h
     exact (h1_acyc_id β hβ n n (by simp)).1 (h.trans (h1_act_zero β (by simp)).symm)
-theorem h1_bij_iff {f : X ⟶ Y} {K K' : D Λ X} {L : D Λ Y} {φ : DerivedArrowOver f 0 K L} (hφ : φ.IsCartesianOfDegree)
-    {φ' : DerivedArrowOver f 0 K' L} (hφ' : φ'.IsCartesianOfDegree) (n : ℤ) :
-    Function.Bijective (fun c : EtaleHypercohomology L n => φ.act c n) ↔ Function.Bijective (fun c : EtaleHypercohomology L n => φ'.act c n) := by
-  obtain ⟨β, hβ, rfl⟩ := exists_cartesian_factor₃ hφ φ' hφ'
-  have e : (fun c : EtaleHypercohomology L n => (β.comp φ f 0).act c n) = (fun c => β.act c n) ∘ (fun c => φ.act c n) := by
-    funext c; exact (h1_act_act β φ n c f (by simp)).symm
-  rw [e]
-  have hb := h1_acyc_id β hβ n n (by simp)
-  exact ⟨fun h => hb.comp h, fun h => (Function.Bijective.of_comp_iff' hb _).1 h⟩
 theorem h1_u_id (f : X ⟶ Y) : (DerivedArrowOver.u f).act (DerivedArrowOver.id (done Λ Y)) 0 = DerivedArrowOver.id (done Λ X) := by
   apply (lcEquiv X (ModuleCat.of Λ Λ)).injective
   ext x

@@ -16,22 +16,6 @@ noncomputable section
 namespace UnitaryWhittaker.M.QuadraticInductionStep
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
 
-section gxs
-open AutomorphicTensorProduct CharactersWithLocalConditions
-theorem gx : UnitaryWhittaker.R.SphericalPropertiesOfSpectralInputs := fun hG hE k _ n π v hn u hs => by
-  obtain ⟨⟨α, hα, hsat⟩, -⟩ := (hG k n π v hn).2.2.2.2.2.2.2.2.2.1 hs
-  obtain ⟨b, c⟩ := (hE k n π v hn u).1 hs
-  have mem : ∀ i, α i ∈ sat (π.loc v) := fun i => by rw [hsat]; exact Multiset.mem_map_of_mem _ (Finset.mem_univ_val _)
-  refine ⟨α, hα, fun i => b _ (mem i), ?_, ?_⟩
-  · rw [hsat] at c
-    simpa only [TotallyRealFunctoriality.IsConjInvSymmetric, Multiset.map_map, Function.comp_def] using c
-  · obtain ⟨y, y0, hy⟩ := hs
-    have g := (hG k n π v hn).1
-    refine finrank_eq_one (⟨y, (Representation.mem_invariants _ _).2 fun a => hy a.1 a.2⟩ : Representation.invariants _)
-      (fun e => y0 (congrArg Subtype.val e)) fun x => ?_
-    obtain ⟨a, ha⟩ := UnitaryBaseChange.UQ.sph_line _ g y x.1 y0 hy fun z hz => (Representation.mem_invariants _ _).1 x.2 ⟨z, hz⟩
-    exact ⟨a, Subtype.ext ha.symm⟩
-end gxs
 section
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {c : ℝ}
 def IsQuadraticExponentMultiset {u : Pl F} (ρ : Rp (GLv (Fin n) u)) (M : Multiset (Fin n → ℂ)) : Prop := (∀ α ∈ M, ∀ k, α k ≠ 0) ∧
@@ -69,11 +53,6 @@ section orb
 variable {n : ℕ}
 open TotallyRealFunctoriality
 theorem orb_self (x : Fin n → ℂ) : x ∈ permutationOrbit x := Multiset.mem_map.2 ⟨1, by simp, rfl⟩
-theorem orb_perm (y : Fin n → ℂ) (w : Equiv.Perm (Fin n)) : permutationOrbit (y ∘ w) = permutationOrbit y := by
-  have := Multiset.map_univ_val_equiv (Equiv.mulLeft w)
-  calc permutationOrbit (y ∘ w) = ((Finset.univ.val : Multiset (Equiv.Perm (Fin n))).map (Equiv.mulLeft w)).map (fun z : Equiv.Perm (Fin n) => y ∘ z) := by
-        rw [Multiset.map_map]; rfl
-    _ = permutationOrbit y := by rw [this]; rfl
 theorem orb_eq {x y : Fin n → ℂ} (h : permutationOrbit x = permutationOrbit y) : ∃ w : Equiv.Perm (Fin n), x = y ∘ w := by
   obtain ⟨w, -, e⟩ := Multiset.mem_map.1 (h ▸ orb_self x)
   exact ⟨w, e.symm⟩
@@ -568,8 +547,6 @@ variable {c : ℝ} {sF : L2Setting F n ((m + 1) * c)} {sL : L2Setting L n c} {I 
   {gl : ∀ x : Pl L, GLv (Fin n) x → ℂ} {X₀ : Finset (Pl L)} {wv : Pl F → Pl L} {tF : Cusp F (Fin n) → ℂ}
   {tL : Cusp L (Fin n) → ℂ} {C₁ : ℂ} {T N : Finset (Pl F)} (x : Cx σ m n wI c sF sL I τ v t S₀ α J Φ V A B gl X₀ wv tF tL C₁)
 include x
-theorem Cx.baseLocalFunction_of_notMem {u : Pl F} (h : u ∉ S₀) : gf J v t u = doubleCosetIndicator₄ (SymplecticTransfer.IntegralGLSubgroup u (Fin n)) 1 := by
-  rw [baseLocalFunction_of_ne fun e : u = v => h (e ▸ x.hv), x.lv.K u h]
 theorem Cx.eqF (hv : v ∈ T) (sub : S₀ ⊆ T ∪ N) (dj : Disjoint T N) :
     ProductTestFunction₃ (wF T N) B (fF J ⟨v, hv⟩ t 0 fun u : N => doubleCosetIndicator₄ (J u.1) 1) = QuadraticTensorTestFunction S₀ B (gf J v t) :=
   base_tensorFunction_zero_eq x.hv x.lv.K hv sub dj

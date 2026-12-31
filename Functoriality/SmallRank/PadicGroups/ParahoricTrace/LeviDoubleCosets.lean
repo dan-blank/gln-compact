@@ -682,9 +682,6 @@ theorem mem_Nug {g : GLw w N} : g ∈ Nug ↔ IsUniW w N g := by
       rw [if_neg (Ne.symm hj), if_pos ⟨rfl, hj⟩, zero_add]
     · rw [if_neg e, add_zero, h i j (by tauto)]
 
-theorem lowerUnipotentGroup_mul_comm {a b : GLw w N} (ha : a ∈ Nbg) (hb : b ∈ Nbg) : a * b = b * a := by
-  obtain ⟨y, rfl⟩ := ha; obtain ⟨y', rfl⟩ := hb
-  rw [← nbar_add, ← nbar_add, add_comm]
 theorem upperUnipotentGroup_mul_comm {a b : GLw w N} (ha : a ∈ Nug) (hb : b ∈ Nug) : a * b = b * a := by
   obtain ⟨y, rfl⟩ := ha; obtain ⟨y', rfl⟩ := hb
   rw [← upperUnipotent_add, ← upperUnipotent_add, add_comm]
@@ -801,10 +798,6 @@ theorem thetaE_val (p : GLw w N) (hp : p ∈ Mw w N) (a : Nbg (w := w) (N := N))
 theorem lam_le (m : GLw w N) (hm : m ∈ Mw w N) : Lam m ≤ Nbg := fun g hg => by
   obtain ⟨x, hx, rfl⟩ := hg
   simpa [MulAut.conj_apply] using levi_conj_mem_lowerUnipotentGroup hm hx.1
-
-theorem lam'_le (m : GLw w N) (hm : m ∈ Mw w N) : Lam' m ≤ Nug := fun g hg => by
-  obtain ⟨x, hx, rfl⟩ := hg
-  simpa [MulAut.conj_apply] using levi_conj_mem_upperUnipotentGroup hm hx.1
 
 variable {T : GLw w N → ℤ}
 

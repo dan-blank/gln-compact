@@ -449,8 +449,6 @@ theorem Good.sum_l (hb : Good β) {ι : Type} (s : Finset ι) (f : ι → V) (y 
 def Good.form (hb : Good β) : LinearMap.BilinForm F V :=
   LinearMap.mk₂ F β hb.add hb.smul hb.add_r hb.smul_r
 
-theorem Good.form_apply (hb : Good β) (x y : V) : hb.form x y = β x y := rfl
-
 theorem mem_perp (hb : Good β) {M : Submodule (oF F) V} {y : V} : y ∈ perp β M ↔ ∀ x ∈ M, ‖β x y‖ ≤ 1 := by
   constructor
   · intro h x hx

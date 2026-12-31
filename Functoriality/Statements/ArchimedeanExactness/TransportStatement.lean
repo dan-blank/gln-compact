@@ -45,12 +45,6 @@ def UnitarySumFromIsobaric : Prop := ForAllNumberFieldModels fun k _ K _ _ σ =>
 def CuspidalRepOnModel : Prop := ForAllNumberFieldModels fun k _ K _ _ σ => ∀ n (π : AutomorphicRepresentation.Rep K n), π.Cuspidal → π.Unitary → ∃ (π' : Cusp k (Fin n)) (hn : 0 < n),
   π'.Unitary ∧ (∀ᶠ v in cofinite, ∀ c, π.HasSatakeParameters v c ↔ c = AutomorphicTensorProduct.sat (π'.loc (plE σ v))) ∧
   ∀ τ a, π.RecAt τ a ↔ AutomorphicRepComparison.InfPar (τ.comp σ.toRingHom) a (AutomorphicRepComparison.famC π')
-structure Br : Prop where
-  e0 : AutomorphicRepComparison.E0
-  e2 : AutomorphicRepComparison.E2
-  up : AutomorphicRepComparison.UpR
-  dn : AutomorphicRepComparison.DnR
-  of : AutomorphicRepComparison.FiniteVectorModuleTransfer
 def CuspFormParameterEqRepParameter : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : RamanujanSelberg.Form F), (SolubleTowers.IsAlmostEverywhereUnramifiedForm f → ∃ π : AutomorphicRepresentation.Rep F f.n, π.Cuspidal ∧ π.Unitary ∧
     ∀ᶠ v in cofinite, ∃ c, RamanujanSelberg.Sat v f.φ c ∧ π.HasSatakeParameters v c) ∧ (∀ (τ : F →+* ℂ) (a : ArchimedeanLanglandsParameter.Par τ f.n), ArchimedeanLanglandsParameter.Rec τ f.φ a → SolubleTowers.IsAlmostEverywhereUnramifiedForm f) ∧
   ∀ π : AutomorphicRepresentation.Rep F f.n, π.Cuspidal → π.Unitary → (∀ᶠ v in cofinite, ∃ c, RamanujanSelberg.Sat v f.φ c ∧ π.HasSatakeParameters v c) →

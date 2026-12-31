@@ -1,4 +1,4 @@
-import Functoriality.AdmissibleClasses.ExactLifts.BaseChangeStatement
+import Functoriality.AdmissibleClasses.ExactLifts.Statement
 import Functoriality.AdmissibleClasses.Statements.AlternatingA5
 open NumberField Filter Complex
 open scoped Classical
@@ -25,29 +25,6 @@ theorem exists_isWeakInduction_character (H : AdmissibleField.Prerequisites₂) 
 theorem resInf (H : AdmissibleField.Prerequisites₂) (h : k ≤ K) (a : AIx k K) {A : Isob k} {A' : Isob K} (u : AutomorphicTensorProduct.Unit A) (x : IsExactBaseChange₂ K A A') :
     ResInf h (isobaricFamily A) (isobaricFamily A') :=
   ArchimedeanWeilGroup.infAll.2.1 k K h (exists_isWeakInduction_character H h a) A A' u x.1 ((H.xw k K h A A').2.1 u x)
-theorem indInf (H : AdmissibleField.Prerequisites₂) (h : k ≤ K) {A : Isob k} {B : Isob K} (u : AutomorphicTensorProduct.Unit B) (x : IsExactInduction k B A) :
-    IndInf h (isobaricFamily B) (isobaricFamily A) :=
-  ArchimedeanWeilGroup.infAll.1 k K h B A u x.1 ((H.xw k K h A B).1 u x)
-theorem c6 (H : AdmissibleField.Prerequisites₂) (h : k ≤ K) (a : AIx k K) (b : BCx k K) : AutomorphicRepComparison.C6' h := by
-  intro π
-  have uπ : AutomorphicTensorProduct.Unit {ofUnitaryCusp π} := TotallyRealFunctoriality.unitary_singleton_unitaryCusp π
-  obtain ⟨A', x⟩ := b _ uπ
-  obtain ⟨S, -, us, e⟩ := AdmissibleField.WeakLiftExact.exists_isobaric_rec_eq_family H A'
-  have f : ResFin h (isobaricFamily {ofUnitaryCusp π}) (isobaricFamily A') := fun v w o => AdmissibleField.UnitaryExactLifts.res_one H h uπ x.1 x.2 o
-  have i := resInf H h a uπ x
-  rw [AdmissibleField.WeakLiftExact.fam_one, ← e] at f i
-  exact ⟨S, us x.1, f, i⟩
-theorem c1 (H : AdmissibleField.Prerequisites₂) (h : k ≤ K) (a : AIx k K) : AutomorphicRepComparison.C1' h := by
-  intro σ
-  have uσ : AutomorphicTensorProduct.Unit {ofUnitaryCusp σ} := TotallyRealFunctoriality.unitary_singleton_unitaryCusp σ
-  obtain ⟨A, x⟩ := a _ uσ
-  obtain ⟨S, -, us, e⟩ := AdmissibleField.WeakLiftExact.exists_isobaric_rec_eq_family H A
-  have f : IndFin h (TotallyRealAndCMFunctoriality.cuspidalLocalParameters σ) (isobaricFamily A) := fun v =>
-    TotallyRealFunctoriality.x2.par_ind H.Z H.smf H.recS h σ A x.1 (AdmissibleField.UnitaryExactLifts.weilInduction_of_system_eq H h x.2) v
-  have i := indInf H h uσ x
-  rw [AdmissibleField.WeakLiftExact.fam_one] at i
-  rw [← e] at f i
-  exact ⟨S, us x.1, f, i⟩
 theorem conjParameter_conjParameter₄ (X : Multiset (ℤ × ℂ)) : cjC (cjC X) = X := by simp [cjC, Multiset.map_map]
 theorem conjParameter_restrictRealComplex (X : Multiset (SymmetricPowerDeduction.RI × ℝ)) : cjC (restrictRealParameterToComplex X) = restrictRealParameterToComplex X := by
   induction X using Multiset.induction_on with
@@ -101,72 +78,8 @@ theorem at_res (h : k ≤ K) {φ : TotallyRealAndCMFunctoriality.Fam k} {ψ : To
     · rwa [e] at e0
     · rw [e, show (conjugate t).comp (incl h) = conjugate (t.comp (incl h)) from rfl, at_conj, at_conj] at e0
       rw [← conjParameter_conjParameter₄ (atEm ψ t), e0, conjParameter_conjParameter₄]
-theorem sum_emb {M : Type} [AddCommMonoid M] (f : (K →+* ℂ) → M) :
-    ∑ t, f t = ∑ w : RP K, f w.1.embedding + ∑ w : CP K, (f w.1.embedding + f (conjugate w.1.embedding)) := by
-  rw [← Finset.sum_fiberwise Finset.univ (fun t : K →+* ℂ => mk t) f,
-    ← Fintype.sum_subtype_add_sum_subtype (fun w : InfinitePlace K => w.IsReal)]
-  have mem : ∀ (w : InfinitePlace K) (t : K →+* ℂ), mk t = w ↔ t = w.embedding ∨ t = conjugate w.embedding := fun w t => by
-    constructor
-    · intro e
-      rcases mk_eq_iff.1 (e.trans (mk_embedding w).symm) with e | e
-      · exact .inl e
-      · right
-        rw [← e]
-        exact (star_star t).symm
-    · rintro (e | e)
-      · rw [e, mk_embedding]
-      · rw [e, mk_conjugate_eq, mk_embedding]
-  refine congrArg₂ (· + ·) ?_ ?_
-  · refine Finset.sum_congr (by ext; simp) fun w _ => ?_
-    have c : conjugate w.1.embedding = w.1.embedding := ComplexEmbedding.isReal_iff.1 (InfinitePlace.isReal_iff.1 w.2)
-    have : (Finset.univ.filter fun t : K →+* ℂ => mk t = w.1) = {w.1.embedding} := by
-      ext t
-      simp [mem, c]
-    rw [this, Finset.sum_singleton]
-  · refine Fintype.sum_equiv (Equiv.subtypeEquivRight fun w => not_isReal_iff_isComplex) _ _ fun w => ?_
-    have ne : w.1.embedding ≠ conjugate w.1.embedding := fun e =>
-      w.2 (InfinitePlace.isReal_iff.2 (ComplexEmbedding.isReal_iff.2 e.symm))
-    have : (Finset.univ.filter fun t : K →+* ℂ => mk t = w.1) = {w.1.embedding, conjugate w.1.embedding} := by
-      ext t
-      simp [mem]
-    rw [this, Finset.sum_pair ne]
-    rfl
-theorem at_ind (h : k ≤ K) {φ : TotallyRealAndCMFunctoriality.Fam K} {ψ : TotallyRealAndCMFunctoriality.Fam k} (i : IndInf h φ ψ) (e : k →+* ℂ) :
-    atEm ψ e = ∑ t : K →+* ℂ with t.comp (incl h) = e, atEm φ t := by
-  by_cases r : (mk e).IsReal
-  swap
-  · exact ArchimedeanWeilGroup.IndInfty.atEm_ind h φ ψ i e r
-  have re : conjugate e = e := ComplexEmbedding.isReal_iff.1 (isReal_mk_iff.1 r)
-  have ov : ∀ t : K →+* ℂ, t.comp (incl h) = e ↔ (mk t).comap (incl h) = mk e := fun t => by
-    rw [comap_mk, mk_eq_iff]
-    refine ⟨.inl, fun q => q.elim id fun q => ?_⟩
-    rw [← re, ← q]
-    exact (star_star _).symm
-  rw [at_real ψ e ⟨_, r⟩ rfl, i.1, Finset.sum_filter, Finset.sum_filter, Finset.sum_filter, sum_emb]
-  show CyclicBaseChange.C.InductionArchimedeanParameters.resRealComplexAddHom _ = _
-  rw [map_add, map_sum, map_sum]
-  congr 1
-  · refine Finset.sum_congr rfl fun w _ => ?_
-    rw [ov, mk_embedding]
-    split_ifs
-    · exact (at_real φ _ w (mk_embedding _)).symm
-    · exact map_zero _
-  · refine Finset.sum_congr rfl fun w _ => ?_
-    rw [ov, ov, mk_conjugate_eq, mk_embedding]
-    split_ifs
-    · rw [at_conj, at_emb]
-      exact CyclicBaseChange.C.InductionArchimedeanParameters.res_ind _
-    · rw [map_zero, add_zero]
 theorem infinitesimalCharacter_isobaric_eq (A : Isob k) (t : k →+* ℂ) : isobaricInfinitesimalCharacter A t = pz (atEm (isobaricFamily A) t) := by
   rw [BaseChangeAndInduction.Ar.isobaricInfChar_eq_pPart, ArchimedeanWeilGroup.WeakInductionArchExactness.atEm_eq]
-theorem ewA (H : AdmissibleField.Prerequisites₂) (h : k ≤ K) (a : AIx k K) (B : Isob K) (u : AutomorphicTensorProduct.Unit B) : ∃ A : Isob k, AutomorphicTensorProduct.Unit A ∧ IsWeakAutomorphicInduction h B A ∧
-    ∀ φ, isobaricInfinitesimalCharacter A φ = ∑ φ' ∈ Finset.univ.filter (fun φ' : K →+* ℂ => φ'.comp (incl h) = φ), isobaricInfinitesimalCharacter B φ' := by
-  obtain ⟨A, x⟩ := a B u
-  refine ⟨A, x.1, (H.xw k K h A B).1 u x, fun φ => ?_⟩
-  rw [infinitesimalCharacter_isobaric_eq, at_ind h (indInf H h u x)]
-  show CyclicBaseChange.C.InductionArchimedeanParameters.pzAddHom _ = _
-  rw [map_sum]
-  exact Finset.sum_congr rfl fun t _ => (infinitesimalCharacter_isobaric_eq B t).symm
 theorem ewB (H : AdmissibleField.Prerequisites₂) (h : k ≤ K) (a : AIx k K) (b : BCx k K) (A : Isob k) (u : AutomorphicTensorProduct.Unit A) : ∃ A' : Isob K, AutomorphicTensorProduct.Unit A' ∧
     rank A' = rank A ∧ (∀ φ, isobaricInfinitesimalCharacter A' φ = isobaricInfinitesimalCharacter A (φ.comp (incl h))) ∧
     ∀ w, SphI A (und h w) → SphI A' w ∧ satI A' w = (satI A (und h w)).map (· ^ fd h w) := by

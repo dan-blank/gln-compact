@@ -55,18 +55,6 @@ def JSs {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {m : ℕ} (�
 def HasKer {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {r : ℕ} (A : L2 Y μ r →L[ℂ] L2 Y μ r)
     (a : Y → Y → Fin r → Fin r → ℂ) : Prop :=
   ∀ g : L2 Y μ r, ∀ᵐ y ∂μ, ∀ p, (A g : Y → EuclideanSpace ℂ (Fin r)) y p = ∫ y', ∑ q, a y y' p q * g y' q ∂μ
-def KernelGeneralisedEigenfunction : Prop := ∀ (Y : Type) [MeasurableSpace Y] (μ : Measure Y) [SigmaFinite μ] (r m : ℕ)
-  (𝒞 : Submodule ℂ (L2 Y μ r)) (K : Fin m → L2 Y μ r →L[ℂ] L2 Y μ r)
-  (a : Fin m → Y → Y → Fin r → Fin r → ℂ) (i₀ : Fin m) (w : Y → ℝ) (C : ℝ), IsClosed (𝒞 : Set (L2 Y μ r)) → IsCommutingNormalFamily K →
-  (∀ i c, c ∈ 𝒞 → K i c ∈ 𝒞) → (∀ i c, c ∈ 𝒞 → star (K i) c ∈ 𝒞) →
-  (∀ i, HasKer (K i) (a i)) → (∀ i, Measurable fun p : Y × Y => a i p.1 p.2) → Measurable w → (∀ y, 0 < w y) →
-  Integrable (fun p : Y × Y => w p.1 ^ 2 * ∑ k, ∑ l, ‖a i₀ p.1 p.2 k l‖ ^ 2) (μ.prod μ) →
-  (∀ i y y', a i y y' ≠ 0 → w y' ≤ C * w y) →
-  ∀ x ∈ JSs 𝒞 K, x i₀ ≠ 0 → ∀ ε > 0, ∃ x' ∈ JSs 𝒞 K, ‖x' - x‖ < ε ∧
-    ∃ F : Y → Fin r → ℂ, Measurable F ∧ ¬ (F =ᵐ[μ] 0) ∧ Integrable (fun y => w y ^ 2 * ∑ k, ‖F y k‖ ^ 2) μ ∧
-      (∀ i, ∀ᵐ y ∂μ, ∀ p, ∫ y', ∑ q, a i y y' p q * F y' q ∂μ = x' i * F y p) ∧
-      ∀ g : L2 Y μ r, g ∈ 𝒞ᗮ → Integrable (fun y => (∑ k, ‖(g : Y → EuclideanSpace ℂ (Fin r)) y k‖ ^ 2) / w y ^ 2) μ →
-        ∫ y, ∑ k, (starRingEnd ℂ) ((g : Y → EuclideanSpace ℂ (Fin r)) y k) * F y k ∂μ = 0
 end S
 end TwistedTraceFormula
 end

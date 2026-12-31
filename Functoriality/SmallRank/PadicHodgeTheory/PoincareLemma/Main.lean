@@ -1482,6 +1482,5 @@ theorem copEx : T.CopEx p := fun L h h' => (copEx0 L h h').elim fun K => ⟨K, K
 theorem loc (hM : ∀ n, GoodOnDirectSums (AmaxModPowFunctor p n)) : T.Loc p := locOf p (liftEx p) copEx free (ob' hM)
 theorem crystallinePoincareLemma_of (hM : ∀ n, GoodOnDirectSums (AmaxModPowFunctor p n)) (h3 : T.Glob p) : PerfectRingCohomology.T.SmoothProperCrystallineComparison p :=
   h3 PerfectRingCohomology.T.existsChartedCover_holds rsEx_holds free (loc hM)
-theorem cr : PerfectRingCohomology.T.SmoothProperCrystallineComparison p := crystallinePoincareLemma_of (good_coef E.good_modT_finsupp).2.2.2.1 glob
 end PerfectRingCohomology.CrystallinePoincareLemma
 end

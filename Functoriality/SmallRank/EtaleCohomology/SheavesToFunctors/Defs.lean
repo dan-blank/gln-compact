@@ -139,27 +139,12 @@ def ZModPowModule.r {n m : ℕ} (h : m ≤ n) : ZModPowModule p n ⟶ ZModPowMod
 def galoisActionAwayP (g : Γ p) : Localization.Away (p : PadicComplexIntegers₃ p) →+* Localization.Away (p : PadicComplexIntegers₃ p) :=
   IsLocalization.Away.lift (p : PadicComplexIntegers₃ p) (g := (algebraMap _ _).comp (σO g))
     (by rw [RingHom.comp_apply, map_natCast]; exact IsLocalization.Away.algebraMap_isUnit _)
-def pullbackExt {Y : Scheme.{0}} (γ : Y ⟶ Y) {M : ModuleCat.{0} ℤ_[p]} {i : ℕ}
-    (x : Abelian.Ext (EtaleCohomologyTheory.one ℤ_[p] Y) ((EtaleCohomologyTheory.cst ℤ_[p] Y).obj M) i) :
-    Abelian.Ext (EtaleCohomologyTheory.one ℤ_[p] Y) ((EtaleCohomologyTheory.cst ℤ_[p] Y).obj M) i :=
-  (Abelian.Ext.mk₀ ((EtaleCohomologyTheory.constantSheafPullbackIso ℤ_[p] γ).inv.app _)).comp
-    ((x.mapExactFunctor (EtaleCohomologyTheory.pb ℤ_[p] γ)).comp (Abelian.Ext.mk₀ ((EtaleCohomologyTheory.constantSheafPullbackIso ℤ_[p] γ).hom.app M)) (add_zero i))
-    (zero_add i)
 end St
 
 def SheafFunctorStatements.Exact : Prop := ∀ {p : ℕ} [Fact p.Prime] {R₀ : Type} [CommRing R₀] {ι : R₀ →+* PadicComplexIntegers₃ p}
   {X : Scheme.{0}} {f : X ⟶ UnitarySimilitudeShimura.Sp R₀} {Ω : Type} [CommRing Ω] {φ₀ : R₀ →+* Ω} (J : Emb ι φ₀)
   (Λ : Type) [CommRing Λ], PreservesFiniteLimits (Phi f J Λ) ∧
     PreservesFiniteColimits (Phi f J Λ)
-def SheafFunctorStatements.Alpha : Prop := ∀ {p : ℕ} [Fact p.Prime] {R₀ : Type} [CommRing R₀] {ι : R₀ →+* PadicComplexIntegers₃ p}
-  {X : Scheme.{0}} {f : X ⟶ UnitarySimilitudeShimura.Sp R₀} {Ω : Type} [CommRing Ω] {φ₀ : R₀ →+* Ω} (J : Emb ι φ₀),
-  ∃ α : ∀ i n, Abelian.Ext (EtaleCohomologyTheory.one ℤ_[p] (GeometricFibre₂ f φ₀)) ((EtaleCohomologyTheory.cst ℤ_[p] _).obj (ZModPowModule p n)) i →ₗ[ℤ_[p]] ZModPowCohomology ι f i n,
-    (∀ i n m (h : m ≤ n) x, ZModPowCohomology.r ι f i h (α i n x) =
-      α i m (x.comp (Abelian.Ext.mk₀ ((EtaleCohomologyTheory.cst ℤ_[p] _).map (ZModPowModule.r h))) (add_zero i))) ∧
-    (∀ (g : Fix ι) (σ : Ω →+* Ω), σ.comp φ₀ = φ₀ → J.j.comp σ = (galoisActionAwayP g.1).comp J.j →
-      ∀ i n x, α i n (pullbackExt (UnitarySimilitudeShimura.galMap f φ₀ σ) x) = ZModPowCohomology.act ι f g i n (α i n x)) ∧
-    (∀ i n x (k l : ℕ) (h : i + k = l) (z : Abelian.Ext ((EtaleCohomologyTheory.cst ℤ_[p] (GeometricFibre₂ f φ₀)).obj (ZModPowModule p n))
-      ((EtaleCohomologyTheory.cst ℤ_[p] _).obj (ZModPowModule p n)) k), α i n x = 0 → α l n (x.comp z h) = 0)
 end EtaleSheafToFunctor
 end
 end PerfectRingCohomology

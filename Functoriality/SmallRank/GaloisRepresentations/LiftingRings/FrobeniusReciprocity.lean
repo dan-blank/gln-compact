@@ -236,21 +236,6 @@ open Representation
 
 universe u
 
-theorem unitSquare : UnitSquare.{u} := by
-  intro O L _ _ _ _ _ _ ϖ y a hp h2 ha
-  obtain ⟨b, rfl⟩ : ∃ b : O, algebraMap O L b = a :=
-    IsIntegrallyClosed.isIntegral_iff.1
-      (IsIntegral.of_pow two_pos (ha ▸ isIntegral_algebraMap))
-  rw [← map_pow] at ha
-  have hb : b ^ 2 = 1 + ϖ * y := IsFractionRing.injective O L ha
-  obtain ⟨t, ht⟩ := h2
-  obtain ⟨z, hz⟩ : ϖ ∣ b - 1 := hp.dvd_of_dvd_pow (n := 2)
-    ⟨y + t * (1 - b), by linear_combination hb + (1 - b) * ht⟩
-  refine ⟨t * z + z ^ 2, mul_left_cancel₀ hp.ne_zero ?_⟩
-  have : b = 1 + ϖ * z := by linear_combination hz
-  subst this
-  linear_combination -hb + ϖ * z * ht
-
 variable {C G V : Type u} [Field C] [Group G] [AddCommGroup V] [Module C V]
 
 theorem twist_apply (ρ : Representation C G V) (χ : G →* Cˣ) (g : G) (v : V) :
@@ -723,14 +708,6 @@ theorem cliff_eig {m : ℕ} {ρ : Representation C G V} (N : Subgroup G) [hN : N
     obtain ⟨b, hb⟩ := exists_basis hv he hd (h ▸ hm.ne_zero) (hV.trans h.symm)
     exact ⟨H, χ.toHomUnits, hNH, h, hc, equiv_ind _ hρ hc b hb (h ▸ hm.ne_zero)⟩
 
-theorem clifford : Clifford.{u} := by
-  intro C G V _ _ _ _ m ρ N _ hm hV hρ
-  rcases cliff_line N hm hV hρ with h | ⟨v, hv, he⟩
-  · exact Or.inl h
-  rcases cliff_eig N hm hV hρ hv he with h | ⟨H, χ, h1, h2, -, h3⟩
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr ⟨H, χ, h1, h2, h3⟩)
-
 end LiftingRingComputation
 end
 section
@@ -765,113 +742,5 @@ theorem no_cm (F M : Type u) [Field F] [NumberField F] [IsTotallyReal F] [Field 
   ext x
   exact congr($hf x)
 
-theorem matRep_apply {C G : Type u} [Field C] [Group G] {m : ℕ} (r : G →* GL (Fin m) C) (s : G)
-    (v : Fin m → C) : matRep r s v = (r s).val.mulVec v := by
-  simp [matRep]
-
-theorem lemma12 : SelfDualPrimeRankStrongIrreducibility.{u} := by
-  intro F C _ _ _ _ _ _ _ m r ε HT hm hodd hr hε hirr hnd hres hscal hSerre L hL
-  have hno : ∀ E : IntermediateField F (AlgebraicClosure F), FiniteDimensional F E →
-      ¬ ∀ s ∈ E.fixingSubgroup, ∃ c : C, ∀ v, matRep r s v = c • v := fun E hE h => by
-    obtain ⟨a, ha⟩ := hscal E hE h
-    rw [← hres E hE, ha] at hnd
-    have := Multiset.nodup_iff_count_le_one.1 hnd a
-    have := hm.two_le
-    simp at *
-    omega
-  have hnorm : ∀ E : IntermediateField F (AlgebraicClosure F), Normal F E →
-      E.fixingSubgroup.Normal := fun E hE =>
-    (InfiniteGalois.normal_iff_isGalois E).2 ⟨⟩
-  let L' := IntermediateField.normalClosure F L (AlgebraicClosure F)
-  have hN := hnorm L' inferInstance
-  have hle : L'.fixingSubgroup ≤ L.fixingSubgroup :=
-    IntermediateField.fixingSubgroup_le (IntermediateField.le_normalClosure L)
-  have hV : finrank C (Fin m → C) = m := by simp
-  rcases cliff_line L'.fixingSubgroup hm hV hirr with h | ⟨v, hv, he⟩
-  · rw [irr_iff] at h ⊢
-    exact ⟨h.1, fun U hU => h.2 U fun g => hU ⟨g, hle g.2⟩⟩
-  exfalso
-  rcases cliff_eig L'.fixingSubgroup hm hV hirr hv he with h | ⟨H, χ, h1, h2, h3, -⟩
-  · exact hno L' inferInstance h
-  have hop : IsOpen (H : Set (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F)) :=
-    Subgroup.isOpen_mono h1 L'.fixingSubgroup_isOpen
-  obtain ⟨M, rfl⟩ : ∃ M : IntermediateField F (AlgebraicClosure F), M.fixingSubgroup = H :=
-    ⟨_, InfiniteGalois.fixingSubgroup_fixedField ⟨H, H.isClosed_of_isOpen hop⟩⟩
-  have hM : FiniteDimensional F M := (InfiniteGalois.isOpen_iff_finite M).1 hop
-  have hdeg : finrank F M = m := (IntermediateField.finrank_eq_fixingSubgroup_index _ M).trans h2
-  obtain ⟨i, hi⟩ := Function.ne_iff.1 hv
-  have hi : v i ≠ 0 := hi
-  let f : (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) → C := fun s => matRep r s v i / v i
-  have hf : Continuous f := by
-    simp only [f, matRep_apply, Matrix.mulVec, dotProduct, div_eq_mul_inv]
-    exact (continuous_finsetSum _ fun j _ => (hr i j).mul continuous_const).mul continuous_const
-  have hfχ : ∀ s : M.fixingSubgroup, f s = χ s := fun s => by simp [f, h3, hi]
-  obtain ⟨k, hk⟩ := hSerre M χ v hM (fun M₀ _ => no_cm F M (hdeg ▸ hodd) M₀)
-    (by simp only [← hfχ]; exact hf.comp continuous_subtype_val) hv h3
-  obtain ⟨n, hn, hk⟩ := isOfFinOrder_iff_pow_eq_one.1 hk
-  let f' : (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) → C := fun s => f s * (ε s : C) ^ (-k)
-  have hf' : Continuous f' := hf.mul (hε.zpow₀ _ fun s => Or.inl (ε s).ne_zero)
-  have hpow : ∀ s : M.fixingSubgroup, f' s ^ n = 1 := fun s => by
-    have := congrArg Units.val (DFunLike.congr_fun hk s)
-    simpa [f', hfχ] using this
-  have hfin : {c : C | c ^ n = 1 ∧ c ≠ 1}.Finite := by
-    classical
-    refine (Polynomial.nthRoots n (1 : C)).toFinset.finite_toSet.subset fun c hc => ?_
-    simpa [Polynomial.mem_nthRoots hn] using hc.1
-  have hnb : (M.fixingSubgroup : Set _) ∩ f' ⁻¹' {c : C | c ^ n = 1 ∧ c ≠ 1}ᶜ ∈ 𝓝 1 := by
-    refine (hop.inter (hfin.isClosed.isOpen_compl.preimage hf')).mem_nhds ⟨one_mem _, ?_⟩
-    simp [f', f, hi]
-  obtain ⟨E, hE, hEn, hsub⟩ := (krullTopology_mem_nhds_one_iff_of_normal _ _ _).1 hnb
-  have := hnorm E hEn
-  have heE : ∀ s ∈ E.fixingSubgroup, matRep r s v = (fun s => (ε s : C) ^ k) s • v := by
-    intro s hs
-    obtain ⟨h4, h5⟩ := hsub hs
-    have h6 : f' s = 1 := by
-      by_contra h
-      exact h5 ⟨hpow ⟨s, h4⟩, h⟩
-    have h7 : f s = (ε s : C) ^ k := by
-      simp only [f', zpow_neg] at h6
-      exact (mul_inv_eq_one₀ (zpow_ne_zero _ (ε s).ne_zero)).1 h6
-    exact (h3 ⟨s, h4⟩).trans (by rw [← hfχ, h7])
-  refine hno E hE fun s hs => ⟨(ε s : C) ^ k, fun w => ?_⟩
-  have := span_tr hirr hv (Module.End.eigenspace (matRep r s) ((ε s : C) ^ k)) fun g => by
-    rw [Module.End.mem_eigenspace_iff, eig_tr heE g ⟨s, hs⟩]
-    have : ε (g⁻¹ * s * g) = ε s := by simp [mul_comm]
-    simp only [this]
-  exact Module.End.mem_eigenspace_iff.1 (this ▸ Submodule.mem_top)
-
 end LiftingRingComputation
-end
-section
-
-namespace LiftingRingComputation
-
-universe u
-
-theorem mackey_instance : ∃ (H : Subgroup (RegularWreathProduct ℤˣ (Multiplicative (ZMod 3))))
-    (θ : H →* ℚˣ), H.Normal ∧ H.index = 3 ∧ θ ^ 2 = 1 ∧ Distinct H H θ := by
-  let c : ℤˣ →* ℚˣ := Units.map (Int.castRingHom ℚ).toMonoidHom
-  refine ⟨RegularWreathProduct.rightHom.ker,
-    { toFun := fun h => c (h.1.left 1)
-      map_one' := by simp
-      map_mul' := fun a b => by
-        have : a.1.right = 1 := a.2
-        simp [this] }, inferInstance, ?_, ?_, fun w hw => ?_⟩
-  · rw [Subgroup.index_ker, MonoidHom.range_eq_top.2 fun q => ⟨⟨1, q⟩, rfl⟩]
-    simp
-  · ext h
-    simp [← map_pow, Int.units_sq]
-  · have hw' : w.right ≠ 1 := hw
-    have ha : (⟨Pi.mulSingle 1 (-1), 1⟩ : RegularWreathProduct ℤˣ (Multiplicative (ZMod 3))) ∈
-        RegularWreathProduct.rightHom.ker := rfl
-    refine ⟨⟨_, ha⟩, ⟨_, Subgroup.Normal.conj_mem inferInstance _ ha w⟩, ha, rfl, fun h => ?_⟩
-    have := congrArg Units.val h
-    simp [c, Pi.mulSingle_apply, hw'] at this
-    norm_num at this
-
-theorem all1 : UnitSquare.{u} ∧ Mackey.{u} ∧ InducedTwistIrreducibleOrthogonal.{u} ∧ Clifford.{u} ∧ SelfDualPrimeRankStrongIrreducibility.{u} :=
-  ⟨unitSquare, mackey, lemma11, clifford, lemma12⟩
-
-end LiftingRingComputation
-
 end

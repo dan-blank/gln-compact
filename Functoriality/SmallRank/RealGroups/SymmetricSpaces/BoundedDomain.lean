@@ -7,7 +7,6 @@ noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)
 def rU : UC (Sg sg) →* ComplexFinMatrix N := (Units.coeHom (ComplexFinMatrix N)).comp (UC (Sg sg)).subtype
-theorem unitaryMatrixRep_apply (x : UC (Sg sg)) : rU sg x = mat x := rfl
 theorem span_U (Z : ComplexFinMatrix N) (hZ : Z ∈ gU sg) : ∃ (y : NoncompactBasisIndex sg → ℝ) (x : IK sg → ℝ),
     Z = ∑ i, y i • Y sg i + ∑ a, x a • X sg a := by
   have hZ' : InUnitaryLieAlgebra (Sg sg) Z := hZ

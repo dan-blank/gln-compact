@@ -157,7 +157,6 @@ def eProdH : ArchimedeanPartUnitaryNN E n × FinitePartUnitaryNN E n ≃ₜ* Ade
     rw [mul_assoc, mul_assoc, ← mul_assoc y.1.1, mul_comm_of_mem_Hinf_of_mem_Hfin y.1.2 x.2.2]; simp only [mul_assoc]
   continuous_toFun := (continuous_subtype_val.comp continuous_fst).mul (continuous_subtype_val.comp continuous_snd)
   continuous_invFun := (continuous_archimedeanProjectionH.subtype_mk _).prodMk ((continuous_archimedeanProjectionH.inv.mul continuous_id).subtype_mk _)
-theorem eProdH_apply (x : ArchimedeanPartUnitaryNN E n × FinitePartUnitaryNN E n) : eProdH x = x.1.1 * x.2.1 := rfl
 end UnitaryWhittaker.UnitaryEulerProduct
 end
 end

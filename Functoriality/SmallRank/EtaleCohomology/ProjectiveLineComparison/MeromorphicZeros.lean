@@ -126,11 +126,6 @@ theorem frame_mul_frameTransition (hc : IsMatrixCocycle U R g) (hF : IsFrm U g S
     F a z * chartTransitionMatrix hc.cov F G z = G a z := by
   rw [frameTransition_eq hc hF hG h1 h2 hpf hpg ha, ← mul_assoc,
     Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 (hF.det a z ⟨⟨ha, h1⟩, hpf⟩)), one_mul]
-theorem det_frameTransition_ne_zero (hc : IsMatrixCocycle U R g) (hF : IsFrm U g S1 F PF) (hG : IsFrm U g S2 G PG) {z : ℂ}
-    (h1 : z ∈ S1) (h2 : z ∈ S2) (hpf : z ∉ PF) (hpg : z ∉ PG) : (chartTransitionMatrix hc.cov F G z).det ≠ 0 := by
-  have ha := mem_cover_chz hc.cov z
-  rw [frameTransition_eq hc hF hG h1 h2 hpf hpg ha, Matrix.det_mul, Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
-  exact mul_ne_zero (inv_ne_zero (hF.det _ z ⟨⟨ha, h1⟩, hpf⟩)) (hG.det _ z ⟨⟨ha, h2⟩, hpg⟩)
 theorem analyticAt_trs (hc : IsMatrixCocycle U R g) (hF : IsFrm U g S1 F PF) (hG : IsFrm U g S2 G PG) (hS1 : IsOpen S1)
     (hS2 : IsOpen S2) {z : ℂ} (h1 : z ∈ S1) (h2 : z ∈ S2) (hpf : z ∉ PF) (hpg : z ∉ PG) (i j : Fin N) :
     AnalyticAt ℂ (fun y => chartTransitionMatrix hc.cov F G y i j) z := by

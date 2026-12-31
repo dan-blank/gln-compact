@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.PotentiallyCrystallineLift
-import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.ConjugateComponents
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.LiftingAtRepresentatives
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.IrreducibleFactors
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.TypeAndThorneRelation
@@ -119,11 +118,6 @@ lemma eq_one_on_irreducible_of_pow_eq_one {Z : Set (Pt R)} (G₁ : IsGeometrical
   have : a = 1 := (ha y₀ h₀).symm.trans h₁
   exact fun y hy => (ha y hy).trans this
 
-lemma hom_v {H : Subgroup G} {w : G → ℤ_[l]ˣ} {σ : Rep 2 (Ol l)} (hw : IsHom H w) (hσ : IsHom H σ) :
-    IsHom H fun g => eQ w g * (gen σ g).val.det := fun a ha b hb => by
-  simp only [eQ, gen, LocalLiftingRing.B.eps_mul, hw a ha b hb, hσ a ha b hb, map_mul, Units.val_mul, Matrix.det_mul, PadicInt.coe_mul]
-  ring
-
 lemma tn_c1_entry_eq_mul {A : Type} [CommRing A] (r : Rep 2 A) (θ : G → Aˣ) (g : G) (i j : Fin 2) :
     (show GL (Fin 2) A from tn r (c1 θ) g).val i j = (r g).val i j * θ g := by
   have key : ∀ i : Fin 2, finProdFinEquiv.symm (show Fin (2 * 1) from i) = (i, (0 : Fin 1)) := fun i => by
@@ -175,116 +169,4 @@ theorem twist_sim (hS : PolarisedDeformation.K.Sim) {F : Fld} {P : Ideal Zb} (t 
       simp)
 end TotallyRealModularity.H.t
 end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
-open PolarisedDeformation (Pt V van IsGeometricallyIrreducibleSet quotientKrullDim Comp eta)
-open PolarisedDeformation.th2 (conn_of_geometricallyIrreducible eta_reg)
-open PolarisedDeformation.ca1 (mem_van)
-open TotallyRealModularity.SerreNebentypus (eQ eO dI)
-noncomputable section
-namespace TotallyRealModularity.H.t
-theorem familyAtL_implication_of_sim (hS : PolarisedDeformation.K.Sim) : FamSOf := by
-  intro BL DP CD RT l _ w E F P ρb R ρ σ D hl lar
-  have Q := BreuilKisin.deformationRing_hypotheses_holds
-  have t : At l F P := ⟨D.fF, D.max, hl⟩
-  have fE := D.fE
-  have u := D.univ
-  have g := Q.good (l := l) D.fF D.max
-  have sit : PerfectRingCohomology.UniversalLiftingRingData F P E ρb R ρ := ⟨t, fE, lar, u⟩
-  obtain ⟨⟨k', le, fk, cσ⟩, dσ⟩ := D.pnt.ell hl
-  have tk : At l k' P := ⟨fk, t.2⟩
-  obtain ⟨I, qI, -, -⟩ := BL 2 l F P E ρb R ρ (eta l 2) D.fF D.max hl fE lar u k' le fk
-  have hσ := D.pnt.lift
-  obtain ⟨y₀, py₀, -⟩ := (regIff Q.a l 2 E (loc F P) ρb R ρ fE g u).1 σ hσ
-  have pt : ∀ x : Pt R, ∃ τ, IsPt (loc F P) ρ (x : R.R →+* Ql l) τ := fun x =>
-    ((Q.a.ptInt l E R x fE).2.2 2 _ ρb ρ u.1).1
-  have hy₀ : y₀ ∈ V R I := (qI.pts y₀ σ py₀).2 ⟨dσ, cσ⟩
-  have tr : ∀ σ₁ σ₂ σ₃, Conn (loc F P) (PadicHodge.D.S F k' P (eta l 2)) σ₁ σ₂ → Conn (loc F P) (PadicHodge.D.S F k' P (eta l 2)) σ₂ σ₃ →
-      Conn (loc F P) (PadicHodge.D.S F k' P (eta l 2)) σ₁ σ₃ :=
-    fun _ _ _ c c' => ((connEq Q.a Q.gl Q.lg Q.K) 2 l F k' P (eta l 2) _ _ t le fk c).1 _ c'
-  have G₁ : IsGeometricallyIrreducibleSet R (Comp R I y₀) := comp_irr fE g u qI tr hy₀
-  have cl := TotallyRealModularity.H.l.comp_closed fE (TotallyRealModularity.H.l.pt_rat Q.a fE g u hσ py₀ fun g hg i j => D.rat g hg i j) G₁
-  have sub : Comp R I y₀ ⊆ V R I := fun z ⟨Z, zI, _, _, hz⟩ => zI hz
-  have y₀Z : y₀ ∈ Comp R I y₀ := by
-    obtain ⟨_, Z, zI, gz, hy, -⟩ := G₁.1
-    exact ⟨Z, zI, gz, hy, hy⟩
-  have dm : ((PerfectRingCohomology.dm 2 F P (eta l 2) + 1 : ℕ) : WithBot ℕ∞) ≤ quotientKrullDim R (van R (Comp R I y₀)) := by
-    have := RingHom.ker_isPrime y₀
-    obtain ⟨𝔮, h𝔮, hle⟩ := Ideal.exists_minimalPrimes_le (show I ≤ RingHom.ker y₀ from hy₀)
-    obtain ⟨W, hW, gW, yW, vW⟩ := PolarisedDeformation.ca1.gd fE h𝔮.1.1 (show y₀ ∈ V R 𝔮 from hle)
-    have sb : W ⊆ Comp R I y₀ := fun x hx =>
-      ⟨W, fun z hz => show I ≤ RingHom.ker z from h𝔮.1.2.trans (hW hz), gW, yW, hx⟩
-    exact (DP 2 l F k' P E ρb R ρ (eta l 2) I sit le fk qI 𝔮 h𝔮).trans
-      (PolarisedDeformation.ca1.quotientKrullDim_antitone (le_trans (fun r hr => mem_van.2 fun x hx => mem_van.1 hr x (sb hx)) vW))
-  have de : PerfectRingCohomology.dm 2 F P (eta l 2) = 4 + PerfectRingCohomology.deg l F P := by
-    obtain ⟨J, qJ, -⟩ := PerfectRingCohomology.boxCrystallineQuotientExists_holds 2 l F P E ρb R ρ 1 sit
-    obtain ⟨I₀, q₀, -, -⟩ := BL 2 l F P E ρb R ρ (PerfectRingCohomology.eta l 2) D.fF D.max hl fE lar u F le_rfl D.fF
-    have := (PerfectRingCohomology.boxEta 2 l F P E ρb R ρ J I₀ sit qJ q₀).1
-    exact this.trans (by norm_num)
-  have dm' : ((3 + PerfectRingCohomology.deg l F P + 2 : ℕ) : WithBot ℕ∞) ≤ quotientKrullDim R (van R (Comp R I y₀)) := by
-    rw [de] at dm
-    convert dm using 2
-    omega
-  have hI : dI w (Ine P ⊓ Gal F) R ρ ≤ van R (Comp R I y₀) := by
-    refine Ideal.span_le.2 ?_
-    rintro _ ⟨g, hg, rfl⟩
-    have hgl : g ∈ loc F P := ⟨Ideal.inertia_le_stabilizer P hg.1, hg.2⟩
-    have ev : ∀ (y : Pt R) τ, IsPt (loc F P) ρ (y : R.R →+* Ql l) τ →
-        y (algebraMap _ R.R (eO w E g) * (ρ g).val.det) = eQ w g * (gen τ g).val.det := fun y τ p => by
-      have e2 : y (ρ g).val.det = (gen τ g).val.det := by
-        have := (y : R.R →+* Ql l).map_det (ρ g).val
-        rw [← p g hgl]
-        exact this
-      rw [map_mul, e2]
-      exact congrArg (· * _) (y.commutes _)
-    obtain ⟨k, hk⟩ := PolarisedDeformation.mk1.exists_pow_Gal fk g
-    have l1 : 1 ≤ l - 1 := by
-      have := (Fact.out : l.Prime).two_le
-      omega
-    obtain ⟨m, hm⟩ : ∃ m, (k + 1) * (l - 1) = m + 1 :=
-      ⟨(k + 1) * (l - 1) - 1, (Nat.sub_add_cancel (Nat.mul_pos (Nat.succ_pos k) l1)).symm⟩
-    have hp : g ^ (m + 1) ∈ Ine P ⊓ Gal k' := ⟨pow_mem hg.1 _, by rw [← hm, pow_mul]; exact pow_mem hk _⟩
-    have w1 : w (g ^ (m + 1)) = 1 := by
-      rw [PolarisedDeformation.mk1.pow_hom D.tch.fz.1 hgl m, ← hm, mul_comm, pow_mul, D.tch.ord g hgl, one_pow]
-    have pw : ∀ y ∈ Comp R I y₀, (y (algebraMap _ R.R (eO w E g) * (ρ g).val.det)) ^ (m + 1) = 1 := fun y hy => by
-      obtain ⟨τ, pτ⟩ := pt y
-      have sτ := (qI.pts y τ pτ).1 (sub hy)
-      have lτ := Q.a.pt_lift fE u.1 pτ
-      have rk := lτ.1.mono (loc_mono le)
-      have e := PolarisedDeformation.mk1.pow_hom (hom_v D.tch.fz.1 lτ.1.1) hgl m
-      rw [ev y τ pτ, ← e]
-      have := CD l k' P τ fk D.max hl rk sτ.2 ((Q.L.res 2 l F k' P τ τ t tk (loc_mono le) lτ.1 rk (.refl _ _)).2 _ sτ.1) _ hp
-      simpa [eQ, w1] using this
-    have cst := eq_one_on_irreducible_of_pow_eq_one G₁ _ (Nat.succ_pos m) pw y₀Z (by rw [ev y₀ σ py₀]; exact D.pnt.det g hg)
-    exact mem_van.2 fun y hy => by rw [map_sub, cst y hy, map_one, sub_self]
-  obtain ⟨Z₀, G₀, d₀, i₀, hZ₀⟩ := RT l w E F P ρb R ρ (Comp R I y₀) (3 + PerfectRingCohomology.deg l F P) D.two D.tch D.fF D.max fE u D.det G₁ dm' hI
-  have hZ : Z₀ ⊆ Comp R I y₀ := fun y' hy' => by
-    obtain ⟨y, hy, ψ, iψ, h1, eψ⟩ := hZ₀ y' hy'
-    obtain ⟨τ, pτ⟩ := pt y
-    obtain ⟨τ', pτ'⟩ := pt y'
-    have lτ := Q.a.pt_lift fE u.1 pτ
-    have lτ' := Q.a.pt_lift fE u.1 pτ'
-    have sτ := (qI.pts y τ pτ).1 (sub hy)
-    have s := twist_sim hS t lτ.1 lτ'.1 (Q.of_conn t le fk (Conn.refl lτ.1 sτ)) iψ h1
-      (fun g hg => (lτ'.2 g hg).trans (lτ.2 g hg).symm) fun g hg => by
-        have a := congrArg Units.val (pτ' g hg)
-        have b := congrArg Units.val (pτ g hg)
-        rw [← a, ← b]
-        exact eψ g hg
-    have c := conn_S t le fk (eta_reg P fun _ _ => rfl) (fun g hg => (lτ.2 g hg).trans (lτ'.2 g hg).symm) sτ.2 sτ.1 s
-    obtain ⟨Z, zI, gz, h0, hyZ⟩ := hy
-    exact comp_of_conn fE g u qI hσ py₀ pτ' (tr _ _ _ (conn_of_geometricallyIrreducible Q.a fE g u qI zI gz hyZ h0 pτ py₀) c.symm)
-  refine ⟨Z₀, G₀, d₀, i₀, fun y hy τ pτ => ?_⟩
-  obtain ⟨Z, zI, gz, h0, hyZ⟩ := cl fun r hr => hy (mem_van.2 fun x hx => mem_van.1 hr x (hZ hx))
-  exact Q.of_conn t le fk (conn_of_geometricallyIrreducible Q.a fE g u qI zI gz h0 hyZ py₀ pτ)
-end TotallyRealModularity.H.t
-end
-end
-section
-namespace TotallyRealModularity.H
-theorem closureConditionsTensorRestrict_holds (hS : PolarisedDeformation.K.Sim) : ClosureConditionsTensorRestrict := t.closureConditionsTensorRestrict_of_sim hS
-theorem famSOf (hS : PolarisedDeformation.K.Sim) : FamSOf := t.familyAtL_implication_of_sim hS
-end TotallyRealModularity.H
 end

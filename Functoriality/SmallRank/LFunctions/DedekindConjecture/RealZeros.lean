@@ -1,70 +1,11 @@
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.LocalStatements
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.MinimalPolynomial
-import Functoriality.SmallRank.LFunctions.DedekindConjecture.Statement
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.MirabolicUnfolding
 import Functoriality.SmallRank.LFunctions.SatoTate.IntermediateStatements
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.FormalEulerProduct
 import Functoriality.SmallRank.Adeles.GeneralLinearGroup.Basic
 import Functoriality.SmallRank.Assembly.SimpleTraceFormula.BaseChangeIdentity
-section
-open NumberField Filter Topology Asymptotics
-set_option linter.unusedVariables false
-noncomputable section
-namespace DedekindConjecture
-namespace fin
-
-theorem isBigO_of_eventuallyEq_mul {Z A B u : ℂ → ℂ} {s₀ : ℂ} (hu : ContinuousAt u s₀) (hA : A =O[𝓝 s₀] B)
-    (he : Z =ᶠ[𝓝 s₀] fun s => A s * u s) : Z =O[𝓝 s₀] B := by
-  have h1 : u =O[𝓝 s₀] (fun _ => (1 : ℂ)) := hu.norm.isBoundedUnder_le.isBigO_one ℂ
-  have h2 := hA.mul h1
-  simp only [mul_one] at h2
-  exact he.trans_isBigO h2
-
-theorem zd_of (h1 : Cmp) (h4 : ZetaNoRealZeroInStrip) (K : Type) [Field K] [NumberField K] (Z : ℂ → ℂ) (hZ : IsDedekindZetaContinuation K Z)
-    (hd : 2 ≤ Module.finrank ℚ K) : IsZetaDivisibleInStrip Z := by
-  intro s₀ h0 h1'
-  have hs1 : s₀ ≠ 1 := fun h => by simp [h] at h1'
-  by_cases hz : riemannZeta s₀ = 0
-  · obtain ⟨E, O, hE, hEz, hO, hO0, he⟩ := h1 K s₀ hd h0 (h4 s₀ h0 h1' hz)
-    have ho : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const Complex.continuous_re
-    have hid : ∀ s : ℂ, 0 < s.re → E s = s * O s * Z s := by
-      refine ident hE.differentiableOn ?_ ?_
-      · exact ((differentiableOn_id.mul hO).mul hZ.1.differentiableOn)
-      · intro s hs
-        rw [he s hs, hZ.2.1 s hs]; ring
-    have hOc : ContinuousAt O s₀ := (hO.differentiableAt (ho.mem_nhds h0)).continuousAt
-    have hne : s₀ * O s₀ ≠ 0 := mul_ne_zero (fun h => by simp [h] at h0) hO0
-    have hc : ContinuousAt (fun s => s * O s) s₀ := continuousAt_id.mul hOc
-    refine isBigO_of_eventuallyEq_mul (A := E) (u := fun s => (s * O s)⁻¹) (hc.inv₀ hne) (hEz s₀ h0 h1') ?_
-    filter_upwards [ho.mem_nhds h0, hc.eventually_ne hne] with s hs hs'
-    rw [hid s hs, mul_comm (s * O s) (Z s), mul_inv_cancel_right₀ hs']
-  · have hc : ContinuousAt riemannZeta s₀ := (differentiableAt_riemannZeta hs1).continuousAt
-    refine isBigO_of_eventuallyEq_mul (A := riemannZeta) (u := fun s => Z s / riemannZeta s)
-      (hZ.1.continuous.continuousAt.div hc hz) (isBigO_refl _ _) ?_
-    filter_upwards [hc.eventually_ne hz] with s hs
-    field_simp
-
-end fin
-
-theorem zReal : ZetaNoRealZeroInStrip := by
-  intro s h0 h1 hz him
-  have hs : s = (s.re : ℂ) := Complex.ext (by simp) (by simp [him])
-  rw [hs] at hz
-  exact fin.zeta_real_ne h0 h1 hz
-
-theorem dedekind_of (h1 : Cmp) (h2 : DedekindZetaContinuationExists) (h3 : EntireQuotientOfZetaDivisible) (h4 : ZetaNoRealZeroInStrip) (h5 : DegreeOneFieldProperties) : DedekindConjecture.Dedekind := by
-  intro K _ _
-  by_cases hd : Module.finrank ℚ K = 1
-  · refine ⟨fun _ => 1, differentiable_const _, fun s hs => ?_⟩
-    rw [((h5 K hd).2.2.2.2.2.2 s hs).1, one_mul]
-  · have hpos : 0 < Module.finrank ℚ K := Module.finrank_pos
-    obtain ⟨Z, hZ⟩ := h2 K
-    exact h3 K Z hZ (fin.zd_of h1 h4 K Z hZ (by omega))
-
-end DedekindConjecture
-end
-end
 section
 open NumberField Matrix Polynomial
 open scoped Classical ComplexConjugate

@@ -20,7 +20,6 @@ structure ReducibleMemberCharacterData (k M : Fld) (a : Ideal Zb → M) (B : Fin
 
 def dl (ρ : Rep 2 ℤ_[l]) : Rep 2 ℤ_[l] := fun g =>
   ⟨((ρ g)⁻¹.val)ᵀ, (ρ g).valᵀ, by rw [← Matrix.transpose_mul]; simp, by rw [← Matrix.transpose_mul]; simp⟩
-theorem dualRep_eq_baseChange_dual (ρ : Rep 2 ℤ_[l]) : EllipticTateModule.du ρ = repOverIntegralClosure (dl ρ) := rfl
 theorem inv_eq (h : IsHom (Gal k) ρ) {g : G} (hg : g ∈ Gal k) : (ρ g)⁻¹ = ρ g⁻¹ := by
   have o : ρ 1 = 1 := by
     have := h 1 (one_mem _) 1 (one_mem _)

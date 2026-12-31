@@ -630,16 +630,5 @@ theorem groupMain {m : ℕ} (hm : m.Prime) (h2 : m ≠ 2) : ∃ J, LarsenPink.Gr
 noncomputable def J (m : ℕ) : ℕ :=
   open Classical in if hm : m.Prime ∧ m ≠ 2 then (groupMain hm.1 hm.2).choose else 0
 
-theorem prop92_loc {m : ℕ} (hm : m.Prime) (h2 : m ≠ 2) (W : World m) (C : W.GaloisRepCompatibility)
-    (he : World.Stable W.eta) (h1 : LarsenPink.TameRatio m W.cris W.eta) (hp : LarsenPink.PotCrystallineBecomesCrystalline W) :
-    TensorProductLifting.ResidualImageStructure W (J m) := by
-  rw [J, dif_pos ⟨hm, h2⟩]
-  exact LarsenPink.prop92_of (groupMain hm h2).choose_spec (LarsenPink.galPart LarsenPink.tameStruct) hm h2 W C he h1 hp
-
-theorem prop92 (hE : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.EmertonGeeBreuilKisinModules p) {m : ℕ} (hm : m.Prime) (h2 : m ≠ 2)
-    (W : World m) (C : W.GaloisRepCompatibility) (he : World.Stable W.eta) (e1 : W.cris = PadicHodge.cris m)
-    (e2 : W.eta = PadicHodge.eta m) (e3 : W.pct = PadicHodge.pct m) : TensorProductLifting.ResidualImageStructure W (J m) :=
-  prop92_loc hm h2 W C he (by rw [e1, e2]; exact LarsenPink.tameRatio hE m) (LarsenPink.potCrystallineOfPeriodRings_holds m W e1 e3)
-
 end LarsenPinkRootElements
 end

@@ -682,8 +682,6 @@ def mkF (f : 𝒢 → Λ) (hf : ∀ h, ∀ k ∈ K, f (h * k) = f h) : (TrivialL
     intro k h
     exact (hf h k k.2).trans (one_smul Λ (f h)).symm⟩
 
-theorem vl_mkF (f : 𝒢 → Λ) (hf : ∀ h, ∀ k ∈ K, f (h * k) = f h) : vl (mkF Λ ι f hf) = f := rfl
-
 theorem rep_mk (h : 𝒢) : ∃ k ∈ K, rep (ι := ι) (QuotientGroup.mk h : 𝒢 ⧸ K) = h * k := by
   have e1 : @Eq (𝒢 ⧸ K) (QuotientGroup.mk (rep (ι := ι) (QuotientGroup.mk h : 𝒢 ⧸ K))) (QuotientGroup.mk h) :=
     Quotient.out_eq _

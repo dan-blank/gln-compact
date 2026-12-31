@@ -83,38 +83,8 @@ theorem psi_lc (h : GC N → CochainMatrix N δ) (y : GC N) (P Q : Fin N) :
   refine congrArg Neg.neg (Finset.sum_congr rfl fun j _ => ?_)
   simp only [Matrix.smul_apply, smul_eq_mul, vectorFieldComponent_eq_sum, Finset.sum_mul]
   exact Finset.sum_congr rfl fun p _ => by ring
-theorem smooth_kernelVectorField {h : GC N → CochainMatrix N δ} (hk : SmK h) : SmK (psi w h) := fun P Q => by
-  have : IsLocallySmoothRestriction (SymmetricComplexGL N).toLG fun y => psi w h y P Q := by
-    simp only [psi_lc]
-    exact IsLocallySmoothRestriction.sum _ fun p => (smooth_const_lieGroup _).mul ((smE hk p.1 p.2).shL _)
-  exact this
-theorem psi_bd {h : GC N → CochainMatrix N δ} (hk : Ker w h) {r : ℕ} {l : List (Sy.ιP N ⊕ Sy.ιK N)} (hl : l.length ≤ r) (P Q : Fin N) (x : GC N) :
-    ‖dRw l (fun y => psi w h y P Q) x‖ ≤ (∑ p, ‖co w P Q p‖) * CnK r h := by
-  simp only [psi_lc]
-  rw [dRw_lin (fun p => co w P Q p) (f := fun p y => h y p.1 p.2) (fun p => smE hk.sm p.1 p.2), Finset.sum_mul]
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun p _ => ?_)
-  rw [norm_mul]
-  refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-  exact (norm_wordRightDeriv_le_derivativeSupNorm (smE hk.sm p.1 p.2) (hk.cs.comp_left (g := fun m : CochainMatrix N δ => m p.1 p.2) rfl) hl _).trans (derivativeSupNorm_entry_le r h p.1 p.2)
 end ChainKernelIdentities
 open ChainKernelIdentities
-theorem nullHomotopicDivergenceLocalForm_holds : NullHomotopicDivergenceLocalForm (N := N) := by
-  intro δ _ _ w r
-  obtain ⟨C0, hC0, hle⟩ : ∃ C0 : ℝ, 0 ≤ C0 ∧ ∀ P Q, ∑ p, ‖co w P Q p‖ ≤ C0 :=
-    ⟨∑ P, ∑ Q, ∑ p, ‖co w P Q p‖, Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _, fun P Q =>
-      (Finset.single_le_sum (f := fun Q => ∑ p, ‖co w P Q p‖) (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ Q)).trans
-        (Finset.single_le_sum (f := fun P => ∑ Q, ∑ p, ‖co w P Q p‖) (fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ P))⟩
-  refine ⟨1 + C0, fun R h hR hk hd hb => ⟨psi w h, ⟨smooth_kernelVectorField w hk.sm, psi_val w h, fun g hg _ y => psi_eqv w hk hg y,
-    fun y _ hy => ?_, ?_⟩, main_eq w hk hd⟩⟩
-  · exact ball_mono (by nlinarith) (ball_J (hb _ (psi_ne w hy)))
-  · have hK := kernelDerivativeSupNorm_nonneg r h
-    have hB : 0 ≤ (1 + C0) * Real.exp ((1 + C0) * R) * CnK r h := by positivity
-    have hB' : C0 * CnK r h ≤ (1 + C0) * Real.exp ((1 + C0) * R) * CnK r h := by
-      have e1 : 1 ≤ Real.exp ((1 + C0) * R) := Real.one_le_exp (by positivity)
-      refine mul_le_mul_of_nonneg_right ?_ hK
-      nlinarith
-    refine Real.iSup_le (fun P => Real.iSup_le (fun Q => Cn_le_of_norm_dRw_le hB fun l hl x => ?_) hB) hB
-    exact (psi_bd w hk hl P Q x).trans ((mul_le_mul_of_nonneg_right (hle P Q) hK).trans hB')
 end TwistedTraceFormula
 end
 end
@@ -727,9 +697,6 @@ theorem Sc.bd (h : Sc B) : ∃ M : ℝ, 0 ≤ M ∧ ∀ x : GC N, ‖B (ent x)�
   · exact (hM x hx).trans (le_max_left _ _)
   · rw [h0 x hx, norm_zero]; exact le_max_right _ _
 variable {μ : Measure (GC N)} [μ.IsHaarMeasure] {f : GC N → ℂ}
-theorem integ {h : GC N → ℂ} (hc : Continuous h) {K : Set (GC N)} (hK : IsCompact K) (h0 : ∀ x, x ∉ K → h x = 0) :
-    Integrable h μ :=
-  hc.integrable_of_hasCompactSupport (HasCompactSupport.intro hK h0)
 theorem Sc.cf (h : Sc B) (hf : Continuous f) (w : GC N) : Continuous fun y => B (ent (w⁻¹ * y)) * f y :=
   (h.cont.comp (continuous_const.mul continuous_id)).mul hf
 theorem Sc.dom (h : Sc B) (hf : Continuous f) {W : Set (GC N)} (hW : IsCompact W) :

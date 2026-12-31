@@ -24,11 +24,6 @@ def Ordinary {A : Type} [Field A] (p : ℕ) (ρ : Γ F →* GL (Fin 2) A) (far :
     ∃ σ : Γ F, σ • P = P ∧ far ((X * ρ σ * X⁻¹).val 1 1 ^ 2)
 def Large {p : ℕ} (r : Γ F →* GL (Fin 2) (ZMod p)) : Prop := IsOpen (r.ker : Set (Γ F)) ∧
   ∀ s : GL (Fin 2) (ZMod p), s.val.det = 1 → s ∈ r.range
-def SerreOrd : Prop := ∃ C : ℕ, ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (p : ℕ) [Fact p.Prime]
-  (r : Γ F →* GL (Fin 2) (ZMod p)) (ι : PadicAlgCl p ≃+* ℂ), C < p → Splits F p → Large r →
-  (∀ (σ : Γ F) (ζ : AlgebraicClosure F), ζ ^ p = 1 → σ ζ = ζ ^ (r σ).val.det.val) → Ordinary p r (· ≠ 1) →
-  ∃ φ : GT.G F → ℂ, IsForm φ ∧ ∀ᶠ v in cofinite, ∃ c : ℂ, IsSphericalHeckeEigenvector φ v c ∧ ∀ Φ : ArtinSatoTate.FrobAt (AlgebraicClosure F) v,
-    ‖ι.symm c - ((r Φ.σ).val.trace.val : PadicAlgCl p)‖ < 1
 def FontaineMazurOrd : Prop := ∃ C : ℕ, ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (p : ℕ) [Fact p.Prime]
   (ρ : Γ F →* GL (Fin 2) (PadicAlgCl p)) (r : Γ F →* GL (Fin 2) (ZMod p)) (ι : PadicAlgCl p ≃+* ℂ), C < p → Splits F p →
   Continuous ρ → (∀ᶠ v : HeightOneSpectrum (𝓞 F) in cofinite, ∀ P : Ideal (𝓞 (AlgebraicClosure F)), P.IsPrime →

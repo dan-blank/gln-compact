@@ -19,9 +19,6 @@ def pl (K : Fld) [NumberField K] (P : Ideal Zb) (hP : P.IsMaximal) : IsDedekindD
 def W2 (π : Cusp K (Fin 2)) : Prop := QuaternionJacquetLanglands.IsWeightTwo π ∧ π.IsCC (Hecke.one K)
 def hp2 (π : Cusp K (Fin n)) (P : Ideal Zb) (hP : P.IsMaximal) : ℂ[X] :=
   ((AutomorphicTensorProduct.sat (π.loc (pt K P hP).v)).map fun α : ℂ => X - C (((√(GaloisComparison.qq K P) : ℝ) : ℂ) * α)).prod
-def HeckeCongruentAtSplitPlaces (ι : Ql l ≃+* ℂ) (E₀ : Fld) (π : Cusp K (Fin 2)) (ρb : Rep 2 (kl l)) : Prop := ∃ B : Finset ℕ, ∀ P hP, Off B P →
-  Dec P ≤ Gal E₀ → Sph π P ∧ ∀ φ, IsFrob K P φ → ∃ H : (Ol l)[X],
-    (H.map (algebraMap (Ol l) (Ql l))).map ι.toRingHom = hp2 π P hP ∧ H.map (residue (Ol l)) = (ρb φ⁻¹).val.charpoly
 def HeckePolynomialOfCurve (W : WeierstrassCurve K) (P : Ideal Zb) (hP : P.IsMaximal) : ℤ[X] :=
   X ^ 2 - C (a W (pl K P hP)) * X + C (GaloisComparison.qq K P : ℤ)
 def IsEllipticCurveGaloisRep (W : WeierstrassCurve K) (R : Rep 2 (Ol l)) : Prop := IsRep (Gal K) R ∧ ∀ P hP, (l : Zb) ∉ P →
@@ -48,10 +45,6 @@ structure ModularityLiftingTarget (K E₀ : Fld) (U : Set (Ideal Zb)) (R : Rep 2
   cx : ∃ g ∈ Gal (K ⊔ E₀), ‖eps l g + 1‖ < 1 ∧ (red R g).val.trace = 0
 def Lev {K : Fld} [NumberField K] (U : Set (Ideal Zb)) (π : Cusp K (Fin 2)) : Prop :=
   W2 π ∧ (∀ P : Ideal Zb, P.IsMaximal → P ∉ U → Sph π P) ∧ ∀ P ∈ U, HasIwahoriFixedVector π P
-def Lift : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K E₀ : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (U : Set (Ideal Zb))
-  (π' : Cusp K (Fin 2)) (R : Rep 2 (Ol l)), IsAdmissibleBasePair K E₀ → Lrg C l (K ⊔ E₀) → IsAuxiliaryLevelSet l K E₀ U → ModularityLiftingTarget K E₀ U R → Lev U π' →
-  HeckeCongruentAtSplitPlaces ι E₀ π' (red R) → ∃ π : Cusp K (Fin 2), Lev U π ∧
-    ∀ P hP, P ∉ U → (l : Zb) ∉ P → Dec P ≤ Gal E₀ → UnramifiedWithFrobeniusCharpoly ι K P R (hp2 π P hP)
 structure DihedralInducedData (K M : Fld) (θ : G → (Ol l)ˣ) (σ : Fin 2 → G) (T : Rep 2 (Ol l)) : Prop where
   cm : PolarisedDeformation.CM K M
   rep : IsRep (Gal M) (c1 θ)

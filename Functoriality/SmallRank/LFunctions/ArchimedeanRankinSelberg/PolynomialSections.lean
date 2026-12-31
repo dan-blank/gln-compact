@@ -237,8 +237,6 @@ theorem exists_polynomial_eq_inv_on_unitary (B : Mx n) (c : R2 n) : ∃ q : Matr
     simp only [Sum.elim_inl, eval_X, vv, e, conjTranspose_apply]
     cases b <;> simp [cj_true, cj_false]
   · simp
-theorem compactPolynomial_of_eval {f : Fn n} (q : MatrixEntryPolynomial n) (h : ∀ k ∈ MaximalCompactGL ℂ n, f k = eval (vv k.val) q) : PK q.totalDegree f :=
-  ⟨q, le_rfl, fun k hk => by rw [h k hk, ev_eq]⟩
 theorem exists_degree_polynomialOnCompact_sum {ι : Type} (S : Finset ι) (u : ι → Fn n) (hu : ∀ d ∈ S, ∃ q : MatrixEntryPolynomial n, ∀ k ∈ MaximalCompactGL ℂ n, u d k = eval (vv k.val) q) :
     ∃ D, ∀ a : ι → ℂ, PK D fun g => ∑ d ∈ S, a d * u d g := by
   have : ∀ d, ∃ q : MatrixEntryPolynomial n, d ∈ S → ∀ k ∈ MaximalCompactGL ℂ n, u d k = eval (vv k.val) q := fun d => by

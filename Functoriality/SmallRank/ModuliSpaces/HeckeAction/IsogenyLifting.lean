@@ -133,10 +133,6 @@ theorem isIntegralMatrix_mul_of_valuation_le {m n r : Type} [Fintype n] (Y : Mat
   calc _ ≤ WithZero.exp e * WithZero.exp (-e) := mul_le_mul' (hY _ _) (hΔ _ _)
     _ = 1 := by rw [← WithZero.exp_add, add_neg_cancel, WithZero.exp_zero]
 
-theorem isIntegralMatrix_mul₃ {m n r : Type} [Fintype n] {Y : Matrix m n (Kw w)} {Δ : Matrix n r (Kw w)} (hY : IsIntegralMatrix₅ Y)
-    (hΔ : IsIntegralMatrix₅ Δ) : IsIntegralMatrix₅ (Y * Δ) :=
-  isIntegralMatrix_mul_of_valuation_le Y Δ 0 (fun i j => by simpa using hY i j) (fun i j => by simpa using hΔ i j)
-
 theorem approx (Y Y' : Matrix (Fin D.N) (Fin D.N) (Kw w)) (hY' : IsIntegralMatrix₅ Y') :
     ∃ b : D.O, l.ι (Y * Y') - b • l.ι Y ∈ D.Λ := by
   obtain ⟨e, he⟩ := bound Y
@@ -183,8 +179,6 @@ theorem bezout_three_pow {Z : Type} [CommRing Z] (U q r s A B : Z) (h : s * U + 
 
 variable [NeZero D.N]
 def columnMatrix₃ (y : Fin D.N → Kw w) : Matrix (Fin D.N) (Fin D.N) (Kw w) := Matrix.of fun i j => if j = 0 then y i else 0
-
-theorem col_def (y : Fin D.N → Kw w) : l.col y = l.ι (columnMatrix₃ y) := rfl
 
 theorem columnMatrix_add (y y' : Fin D.N → Kw w) : columnMatrix₃ (y + y') = columnMatrix₃ y + columnMatrix₃ y' := by
   ext i j; by_cases h : j = 0 <;> simp [columnMatrix₃, h]

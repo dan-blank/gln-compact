@@ -101,43 +101,4 @@ theorem desc (C : CyclicExtensionNormCharacter k k' d σ η) {χ' : Hecke k'} (i
   simp only [map_pow, map_mul, show χ (WeilDeligneTheory.principalIdele₄ k a') = 1 from e2 a', e1, one_mul, Units.val_pow_eq_pow_val, norm_pow,
     χ'.unitary_iff.1 u x] at this
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) fi.index_ne_zero).1 this
-theorem pow_of_ker {A : Type} [CommGroup A] {η ψ : A →* ℂˣ} [η.ker.FiniteIndex] (h : η.ker ≤ ψ.ker) :
-    ∃ i : ℕ, ∀ a, ψ a = η a ^ i := by
-  have : Finite η.range := Finite.of_equiv _ (QuotientGroup.quotientKerEquivRange η).toEquiv
-  obtain ⟨⟨_, a, rfl⟩, g⟩ := IsCyclic.exists_generator (α := η.range)
-  have f : IsOfFinOrder (η a) := isOfFinOrder_iff_pow_eq_one.2 ⟨_, Nat.pos_of_ne_zero η.ker.index_ne_zero_of_finite,
-    (map_pow _ _ _).symm.trans (η.ker.pow_index_mem a)⟩
-  have : NeZero (orderOf (η a)) := ⟨f.orderOf_pos.ne'⟩
-  obtain ⟨i, -, e⟩ := (IsPrimitiveRoot.orderOf (η a)).eq_pow_of_mem_rootsOfUnity (ξ := ψ a) (by
-    rw [mem_rootsOfUnity, ← map_pow]; exact h (by rw [MonoidHom.mem_ker, map_pow, pow_orderOf_eq_one]))
-  refine ⟨i, fun b => ?_⟩
-  obtain ⟨m, hm⟩ := g ⟨_, b, rfl⟩
-  replace hm : η a ^ m = η b := congrArg Subtype.val hm
-  have := h (show b / a ^ m ∈ η.ker by rw [MonoidHom.mem_ker, map_div, map_zpow, hm, div_self'])
-  rw [MonoidHom.mem_ker, map_div, div_eq_one, map_zpow, ← e] at this
-  rw [this, ← hm, ← zpow_natCast, ← zpow_natCast, ← _root_.zpow_mul, ← _root_.zpow_mul, mul_comm]
-theorem cyclicDescentRank_one : CyclicDescentRank 1 := fun k k' _ _ d σ η C _ π' _ u i => by
-  obtain ⟨χ', rfl⟩ := exists_hecke π'
-  refine ⟨?_, fun π₁ π₂ _ _ w₁ w₂ => ?_⟩
-  · obtain ⟨χ, a, b⟩ := desc C (Hecke.hecke_cusp_injective ((unitaryIso_iff_eq_rankOne.1 i).trans (BaseChangeRankOne.cusp_conj_eq_cjH_cusp σ χ'))).symm u
-    exact ⟨_, a, (weakLift_iff_eq_heckeCharCompNorm C.le).2 b⟩
-  obtain ⟨χ₁, rfl⟩ := exists_hecke π₁
-  obtain ⟨χ₂, rfl⟩ := exists_hecke π₂
-  have e := ((weakLift_iff_eq_heckeCharCompNorm C.le).1 w₂).symm.trans ((weakLift_iff_eq_heckeCharCompNorm C.le).1 w₁)
-  have fi : η.χ.ker.FiniteIndex := (ClassFieldsTheory.openSub k _ (ker_eq C).2).2.2.1 (by rintro _ ⟨a, rfl⟩; exact η.triv a)
-  obtain ⟨i, hi⟩ := pow_of_ker (η := η.χ) (ψ := (hdiv χ₂ χ₁).χ) fun a ha => by
-    obtain ⟨a', _, hb, rfl⟩ := (C.ker _).1 ha
-    obtain ⟨x, rfl⟩ := (nN_range (ClassFieldsTheory.I.ab_over (cyc_gal C).2.2.2.1) _).1 hb
-    rw [MonoidHom.mem_ker, map_mul, show (hdiv χ₂ χ₁).χ (WeilDeligneTheory.principalIdele₄ k a') = 1 from (hdiv χ₂ χ₁).triv a', one_mul]
-    exact div_eq_one.2 (congrArg (fun z : Hecke k' => z.χ x) e)
-  have it : ∀ j : ℕ, ∃ χ : Hecke k, (fun π => π.tw η)^[j] χ₁.cusp = χ.cusp ∧ ∀ a, χ.χ a = χ₁.χ a * η.χ a ^ j := fun j => by
-    induction j with
-    | zero => exact ⟨χ₁, rfl, by simp⟩
-    | succ j ih =>
-      obtain ⟨χ, a, b⟩ := ih
-      exact ⟨χ.hmul η, by rw [Function.iterate_succ_apply', a, Hecke.cusp_tw], fun x => by
-        simp [Hecke.hmul, b, pow_succ, mul_assoc]⟩
-  obtain ⟨χ, a, b⟩ := it i
-  refine ⟨i, unitaryIso_iff_eq_rankOne.2 (a ▸ congrArg _ (Hecke.ext' fun x => ?_))⟩
-  rw [b, ← hi]; simp [hdiv]
 end LocalCoefficients.Lift

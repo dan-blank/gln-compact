@@ -13,16 +13,8 @@ def PolarizedGaloisRepRankFamily (n : ℕ) (C : FC n → Prop) : Prop :=
   ∀ (π : FC n) (F : Fld) [NumberField F] (χ : Hecke F) (l : ℕ) [Fact l.Prime] ι a ρ, C π →
   0 < n → π.π.Wt a → IsConjugateDualPair π F χ → IsShinRegular a → IsLatticeInAttachedGaloisRep π l ι ρ →
   ∀ P hP, (l : Zb) ∈ P → WDl ι (π.pt P hP) ρ (π.normalizedTwistParameter P hP)
-theorem polarizedGaloisRepExistence_iff_forall_family : PolarizedGaloisRepExistenceWtDivFour ↔ ∀ n, PolarizedGaloisRepFamily n fun _ => True :=
-  ⟨fun h n π F _ χ l _ ι _ => h n π F χ l ι, fun h n π F _ χ l _ ι => h n π F χ l ι trivial⟩
-theorem BA_iff_forall_rank : LocalGlobalCompatibilityAtLCuspidal ↔ ∀ n, PolarizedGaloisRepRankFamily n fun _ => True :=
-  ⟨fun h n π F _ χ l _ ι a ρ _ => h n π F χ l ι a ρ, fun h n π F _ χ l _ ι a ρ => h n π F χ l ι a ρ trivial⟩
-theorem polarizedGaloisRepFamily_of_existence (h : PolarizedGaloisRepExistenceWtDivFour) (n C) : PolarizedGaloisRepFamily n C := fun π F _ χ l _ ι _ => h n π F χ l ι
-theorem rank_fixed_family_of_BA (h : LocalGlobalCompatibilityAtLCuspidal) (n C) : PolarizedGaloisRepRankFamily n C := fun π F _ χ l _ ι a ρ _ => h n π F χ l ι a ρ
 def TRe {n : ℕ} (π : FC n) : Prop := IsTotallyReal π.k
 def HasParallelWeight {n : ℕ} (π : FC n) : Prop := ∃ a : Fin n → ℤ, π.π.Wt fun _ => a
-abbrev PolarizedGaloisRepAllRankOne : Prop := PolarizedGaloisRepFamily 1 fun _ => True
-abbrev BARankOne : Prop := PolarizedGaloisRepRankFamily 1 fun _ => True
 def Alg {k : Type} [Field k] [NumberField k] (χ : Hecke k) (a : (k →+* ℂ) → ℤ) : Prop :=
   ∀ x : IdeleGroup₃ k, x.2 = 1 → (∀ w, 0 < (x.1.1 w : ℝ)) → χ.χ x = ∏ τ, R.archimedeanComponentAt τ x ^ (-a τ)
 structure IsRChar {k : Fld} [NumberField k] {l : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ) (χ : Hecke k)

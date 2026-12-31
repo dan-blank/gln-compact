@@ -34,8 +34,6 @@ section avg
 variable {H : Type} [Group H] [Fintype H]
 def avg (M : H →* Matrix (Fin N) (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ :=
   (Fintype.card H : ℂ)⁻¹ • ∑ h, M h
-theorem card_ne : (Fintype.card H : ℂ) ≠ 0 := by
-  exact_mod_cast Fintype.card_ne_zero
 theorem mul_avg (M : H →* Matrix (Fin N) (Fin N) ℂ) (g : H) : M g * avg M = avg M := by
   rw [avg, Matrix.mul_smul, Finset.mul_sum]
   congr 1
@@ -104,9 +102,6 @@ def dualI (ρ : Gal(Qb/k) →* GL (Fin N) ℂ) : CharactersWithLocalConditions.G
 end
 def GodementJacquetLFunction₂ : Prop := ∀ (k : Fld) [NumberField k] (π : UC k), ¬ IsAbs π → ∃ (f : ℂ → ℂ) (x₀ : ℝ), Differentiable ℂ f ∧
   ∀ s : ℂ, x₀ < s.re → HasProd (fun v => (ParameterLFactorInv ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v) s)⁻¹) (f s)
-def ContragredientHypotheses : Prop := ∀ (k : Fld) [NumberField k] (N : ℕ) (ρ : Gal(Qb/k) →* GL (Fin N) ℂ), Continuous ρ →
-  (rep ρ).IsIrreducible → ComplexConjActsByScalars ρ → Continuous (dualI ρ) ∧ Irred (dualI ρ) ∧
-    ∀ (v : InfinitePlace k) (c : CharactersWithLocalConditions.Gal k), IsConjAt k v c → ∃ a : ℂ, dualI ρ c = a • 1
 def FrobeniusContragredientCompat : Prop := ∀ (k : Fld) [NumberField k] (N : ℕ) (ρ : Gal(Qb/k) →* GL (Fin N) ℂ), Finite ρ.range →
   ∀ (v : Pl k) (V : WeilDeligneRep₂ k (ptV k v).P ℂ N), V.N = 0 →
   (∀ w (g : CharactersWithLocalConditions.Gal k), (g : G) = w.1 → V.ρ w = dualI ρ g) →
@@ -220,47 +215,9 @@ theorem irr_dual (ρ : Gal(Qb/k) →* GL (Fin N) ℂ) (hI : (rep ρ).IsIrreducib
       rw [congrArg Subrepresentation.toSubmodule h]; trivial
     simpa using hw v hv
 
-theorem scal_dual (ρ : Gal(Qb/k) →* GL (Fin N) ℂ) (hS : ComplexConjActsByScalars ρ) (v : InfinitePlace k) (c : CharactersWithLocalConditions.Gal k)
-    (hc : IsConjAt k v c) : ∃ a : ℂ, dualI ρ c = a • 1 := by
-  obtain ⟨φ, -, hφ⟩ := hc
-  set σ := IntermediateField.fixingSubgroupEquiv k c with hσ
-  have hconj : ComplexEmbedding.IsConj φ σ := by
-    ext1 z
-    simp only [ComplexEmbedding.conjugate_coe_eq, RingHom.comp_apply]
-    exact (hφ z).symm
-  obtain ⟨a, ha⟩ := hS φ σ hconj
-  have hA : (ρ σ).val = a • 1 := by
-    apply Matrix.toLinAlgEquiv'.injective
-    rw [map_smul, map_one]
-    exact ha
-  have hB : a • ((ρ σ)⁻¹).val = 1 := by
-    have h1 : ((ρ σ)⁻¹).val * (ρ σ).val = 1 := by rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-    rw [hA, Matrix.mul_smul, Matrix.mul_one] at h1
-    exact h1
-  by_cases h0 : a = 0
-  · refine ⟨0, ?_⟩
-    rw [h0, zero_smul] at hB
-    rw [contragredientGalois_apply, ← hσ, zero_smul]
-    have h2 : ((ρ σ)⁻¹).val = 0 := by
-      rw [← Matrix.mul_one ((ρ σ)⁻¹).val, ← hB, Matrix.mul_zero]
-    rw [h2, transpose_zero]
-  · refine ⟨a⁻¹, ?_⟩
-    rw [contragredientGalois_apply, ← hσ]
-    have h2 : ((ρ σ)⁻¹).val = a⁻¹ • 1 := by
-      rw [← hB, smul_smul, inv_mul_cancel₀ h0, one_smul]
-    rw [h2, transpose_smul, transpose_one]
-
 end DualRepresentation₂
 end ArtinSatoTate
 end
-end
-section
-namespace ArtinSatoTate
-
-theorem contragredientHypotheses_of_openKer (h : OpenKer) : ContragredientHypotheses := fun _ _ _ ρ hc hI hS =>
-  ⟨DualRepresentation₂.cont_dual h ρ hc, DualRepresentation₂.irr_dual ρ hI, fun v c hv => DualRepresentation₂.scal_dual ρ hS v c hv⟩
-
-end ArtinSatoTate
 end
 section
 open NumberField IsDedekindDomain Matrix

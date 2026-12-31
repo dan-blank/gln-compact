@@ -358,8 +358,6 @@ theorem lift_spec {z : F} (h : ∃ α : V, (α : F) = z) : (lift V z : F) = z :=
   classical
   unfold lift; simp only [dif_pos h]; exact h.choose_spec
 
-theorem lift_coe (α : V) : lift V α = α := Subtype.ext (lift_spec V ⟨α, rfl⟩)
-
 theorem root_mem {a : ℕ} (Φ : Matrix (Fin a) (Fin a) V) {z : F}
     (hz : z ∈ (Φ.map (algebraMap V F)).charpoly.roots) : ∃ α : V, (α : F) = z := by
   have hz' : aeval z Φ.charpoly = 0 := by

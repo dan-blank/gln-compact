@@ -59,13 +59,6 @@ theorem iwahori_exponent_symm (n : ℕ) (a b : OddUnitaryIndex n) :
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
 
-theorem kind_e {J : Subgroup (LocalInvolutionMatrixUnits n v)} {t : LocalInvolutionMatrixUnits n v} (h : Kind J t) : ∃ e : OddUnitaryIndex n → OddUnitaryIndex n → ℕ, J = EntrywiseCongruenceSubgroup n v e ∧
-    ∀ a b, e ((s0 n).σ b) ((s0 n).σ a) = e a b := by
-  rcases h with ⟨rfl, -⟩ | ⟨τ, -, ⟨rfl, -⟩ | ⟨⟨j, -, rfl⟩, -⟩⟩
-  · exact ⟨0, rfl, fun _ _ => rfl⟩
-  · exact ⟨_, rfl, iwahori_exponent_symm n⟩
-  · exact ⟨_, rfl, fun _ _ => rfl⟩
-
 theorem star_norm_at_conjFixed_place {w : AdelicSymplecticBasics.Pl E} (hw : cP w = w) :
     letI := DefiniteUnitaryGroup.placeCompletionStarRing (UnitaryLift.cA E) hw; ∀ x : DefiniteUnitaryGroup.Ew E w, ‖star x‖ = ‖x‖ := by
   letI := DefiniteUnitaryGroup.placeCompletionStarRing (UnitaryLift.cA E) hw

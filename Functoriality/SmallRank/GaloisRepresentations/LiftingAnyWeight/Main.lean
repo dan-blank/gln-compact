@@ -18,8 +18,6 @@ import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.HarrisTric
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.CMFields
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.MonodromyLifting
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.TraceCongruence
-import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.HodgeTateWeights
-import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.AnyWeightComparison
 section
 
 namespace AutomorphyLifting.X
@@ -58,22 +56,5 @@ theorem lifting_any_weight : LiftW := anyWeightLifting_of_tower (E.w2 (E.inp s))
   lifting_first_hypotheses_hold.kill fieldConstructions_unconditional PolarisedDeformation.H.imUp
 theorem lifting_monodromy : LiftM := liftM_of (E.w2 (E.inp s)) (raiseS s) (harris_step_unipotent_type s) (crystallineWeightBounds_holds s) (E.tower_descent (E.inp s)) potentiallyIwahoriLevel_holds bf DworkFamily.T.grothendieckQuasiUnipotence_holds
   DworkFamily.T.ju _root_.TameTaylorWilesSystems.tameGal E.at' wtEx lifting_auxiliary_third_holds lifting_auxiliary_first_holds lifting_first_hypotheses_hold.kill fieldConstructions_unconditional PolarisedDeformation.H.imUp
-theorem lifting_any_weight_cm_field : LiftWF := liftWF_of (lifting_any_weight s) E.upF_holds (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).op4.op1.dn (galoisRepresentationExistsOddRank_anyWeight s) E.at' SP_unitaryIsobaricStrongMultiplicityOne
-  weakLiftFormalProperties_holds (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).bcW global_property_holds exponent_finite_place_holds BaseChangeAndInduction.Main.archimedeanBaseChange_holds AutomorphicTensorProduct.places AutomorphicTensorProduct.splitF
-theorem lifting_monodromy_cm_field : LiftMF := liftMF_of (lifting_monodromy s) E.upF_holds (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).op4.op1.dn (galoisRepresentationExistsOddRank_anyWeight s) E.at' SP_unitaryIsobaricStrongMultiplicityOne
-  weakLiftFormalProperties_holds (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).bcW global_property_holds exponent_finite_place_holds BaseChangeAndInduction.Main.archimedeanBaseChange_holds AutomorphicTensorProduct.places AutomorphicTensorProduct.splitF
-theorem any_weight_main_theorem_of_spectral : SemisimpleAttachedRepresentations := thmB'_of CyclicBaseChange.automorphic_half_thmB0 (UnitaryTraceFormula.SpectralExpansionConsequences.galoisTotallyRealSelfDual₂ s)
 end AutomorphyLifting.X
-end
-section
-
-namespace AutomorphyLifting
-open AutomorphicTensorProduct.TensorProductFromCohomology
-variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
-include s
-theorem X.hodgeTate_weights_any_weight : X.HtW := X.htW
-  (X.crystallineDistinctWeightsAnyLevel_of_TDim0 RankTwoModularityLifting.LI.patchMain (X.s1S s) X.box (X.crystallineWeightBounds_holds s) (X.tameLiftingRingDimension_of_tameGalois _root_.TameTaylorWilesSystems.tameGal) (X.galoisRepresentationExistsOddRank_anyWeight s)) (X.lifting_any_weight_cm_field s)
-  (X.lifting_monodromy_cm_field s) E.upF_holds bf tw E.at' (UnitaryTraceFormula.SpectralExpansionConsequences.galW s) lifting_auxiliary_third_holds PolarisedDeformation.H.imUp TotallyRealFunctoriality.v4
-theorem LiftingStatements.lift2S : LiftingStatements.AutomorphyLiftingWeightAndMonodromy := LiftingStatements.automorphyLiftingWeightAndMonodromy_of_liftWF_liftMF (X.lifting_any_weight_cm_field s) (X.lifting_monodromy_cm_field s) (UnitaryTraceFormula.SpectralExpansionConsequences.galW s)
-end AutomorphyLifting
 end

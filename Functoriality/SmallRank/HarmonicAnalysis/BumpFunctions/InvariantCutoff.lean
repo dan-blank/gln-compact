@@ -664,8 +664,6 @@ def incl (v : g.π.E) : QuotientL2Space g := ⟨v.1, by
   exact ⟨⟨φ.1, φ.2.1, φ.2.2.1, φ.2.2.2.1, fun _ h => h.elim⟩, rfl⟩⟩
 theorem incl_add (v w : g.π.E) : incl g (v + w) = incl g v + incl g w := rfl
 theorem incl_smul (c : ℂ) (v : g.π.E) : incl g (c • v) = c • incl g v := rfl
-theorem incl_inner (v w : g.π.E) : ⟪incl g v, incl g w⟫_ℂ = ⟪v, w⟫_ℂ := rfl
-theorem incl_norm (v : g.π.E) : ‖incl g v‖ = ‖v‖ := rfl
 theorem incl_cont : Continuous (incl g) := Isometry.continuous (Isometry.of_dist_eq fun a b => rfl)
 theorem inclusion_classMap_eq (φ : C2S g.Γ g.μ g.D g.𝒩) :
     incl g (jH (hSig g) φ) = jH (hSig0 g) ⟨φ.1, φ.2.1, φ.2.2.1, φ.2.2.2.1, fun _ h => h.elim⟩ := rfl
@@ -834,7 +832,6 @@ def DfOp (S : Sym G A ι κ) (M : ι → Matrix (Finset ι) (Finset ι) ℂ) (c 
   fun x => ∑ i, M i *ᵥ dRight S (S.Y i) c x
 def exteriorDerivSymbol (ι : Type) [Fintype ι] [LinearOrder ι] : ι → Matrix (Finset ι) (Finset ι) ℂ := fun i => eps ℂ i
 def codifferentialSymbol (ι : Type) [Fintype ι] [LinearOrder ι] : ι → Matrix (Finset ι) (Finset ι) ℂ := fun i => -(eps ℂ i)ᵀ
-theorem Df_E (c : Frm G Gf ι) : DfOp S (exteriorDerivSymbol ι) c = dExt S c := rfl
 theorem Df_C (c : Frm G Gf ι) : DfOp S (codifferentialSymbol ι) c = dCod S c := by
   funext x
   simp [DfOp, codifferentialSymbol, dCod, Matrix.neg_mulVec, Finset.sum_neg_distrib]

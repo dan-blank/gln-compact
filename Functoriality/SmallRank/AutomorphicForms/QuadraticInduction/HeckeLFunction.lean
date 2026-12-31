@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.Statement
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.NonSplitPlaces
-import Functoriality.SmallRank.LFunctions.EulerProductComparison.Main
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.EulerProduct
 import Functoriality.SmallRank.LFunctions.TateThesis.HeckeCharacters
 import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.ArchimedeanPlaces
@@ -112,7 +111,6 @@ section
 namespace BaseChangeAndInduction
 theorem heckeL (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) (hF : RankinSelbergTheory.GlobalFunctionalEquation₂) (G : Glob) (T : TateG) : QuadraticCharacterInduction.HeckeL :=
   CharacterGammaInduction.heckeL hS hP hE hN hF G T
-theorem gamInd (L : GammaComparisonOverExtensions) (G : Glob) (P : AutomorphicTensorProduct.Places) : QuadraticCharacterInduction.GamInd := CharacterGammaInduction.gamInd L G P
 theorem omgFin (P : AutomorphicTensorProduct.Places) : QuadraticCharacterInduction.CentralCharacterFinitePlace := CharacterGammaInduction.omgFin P
 end BaseChangeAndInduction
 end

@@ -67,17 +67,6 @@ def Coef : Prop := ∀ (l : ℕ) [Fact l.Prime], UnitaryBaseChange.ForAllDivisio
     (∃ m, ∀ u ∈ F.K, (∀ w (hw : w ∉ S), (l : 𝓞 E) ∈ w.asIdeal → DefiniteUnitaryGroup.splitPlaceProjection C (F.ψ w hw) u ∈ PrincipalCongruenceSubgroup₅ w N m) →
       ∀ i j, ‖(ξ u - 1) i j‖ < 1) ∧
     ∀ γ : unitary B, Y.val * Matrix.reindex e e ((ξ (DefiniteUnitaryGroup.jG B C γ)).map ι) = lw.ρ γ * Y.val
-def GlobalVectorOfLocalTypes : Prop := UnitaryBaseChange.ForAllDivisionAlgebraData fun E _ _ _ B _ _ _ _ _ N C S A =>
-  ∀ (F : DefiniteUnitaryGroup.Frame N B C S), DefiniteUnitaryGroup.FrameFacts F → ∀ (l : UnitaryBaseChange.HighestWeightDatum A) (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ)),
-  UnitaryBaseChange.ConstA (C := C) l π → ∀ (Q : Finset (AdelicSymplecticBasics.Pl E)), (∀ w ∈ Q, ∀ w' ∈ Q, w' = AutomorphyLiftingStatement.conjPlace E w → w' = w) →
-  ∀ (J : AdelicSymplecticBasics.Pl E → Subgroup (FiniteAdelicUnitaryGroup₄ B C)) (d : AdelicSymplecticBasics.Pl E → ℕ) (τ : ∀ w, FiniteAdelicUnitaryGroup₄ B C →* Mat (d w) ℂ),
-  (∀ w ∈ Q, J w ≤ F.K ⊓ DefiniteUnitaryGroup.LocalUnitarySubgroup₂ B C w ∧ IsCompact (J w : Set (FiniteAdelicUnitaryGroup₄ B C)) ∧ IsOpen {k : J w | τ w k = 1}) →
-  (∀ w ∈ Q, ∃ j : (Fin (d w) → ℂ) →ₗ[ℂ] (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ π) ∧
-    ∀ k ∈ J w, ∀ y, j (τ w k *ᵥ y) = act UnitaryBaseChange.t1 k (j y)) →
-  (∀ w, w ∉ Q → AutomorphyLiftingStatement.conjPlace E w ∉ Q → DefiniteUnitaryGroup.HasNonzeroFixedVector UnitaryBaseChange.t1 π (F.K ⊓ DefiniteUnitaryGroup.LocalUnitarySubgroup₂ B C w : Subgroup (FiniteAdelicUnitaryGroup₄ B C))) →
-  ∃ j : ((∀ w : Q, Fin (d w)) → ℂ) →ₗ[ℂ] (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ π) ∧
-    ∀ u ∈ F.K, (∀ w ∈ Q, ∃ k ∈ J w, prG C w k = prG C w u) → ∀ y,
-      j (DefiniteUnitaryGroup.piHom (fun w : Q => τ w.1) u *ᵥ y) = act UnitaryBaseChange.t1 u (j y)
 end UnitaryDatumConstruction₂
 end
 end TameTaylorWilesSystems

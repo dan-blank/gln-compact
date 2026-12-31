@@ -17,9 +17,4 @@ theorem h_main (ς u : ℝ) (hu : 0 < u) : ∃ C T : ℝ, ∀ s : ℂ, |s.re| �
   simp only [sq, mul_re] at *
   nlinarith [mul_self_nonneg s.im]
 
-theorem s3_all : PartialLFunctionEntireBounded ∧ ContourShiftIdentity ∧ TubeRat ∧ IntertwiningDenominatorBound ∧ LaurentEntire ∧ SepConst ∧ CompIndep ∧
-    IdealEigen ∧ MatBound ∧ ConeSum ∧ RatSeries ∧ MetaplecticLongRootLemma ∧ SelfAdjointIdempotentCoefficient ∧ UnitaryEquivOfSameMatrixCoefficient ∧ Spread :=
-  ⟨partialL, contourShiftIdentity_holds, tubeRat, lemma33, laurentEntire, sepConst, compIndep, idealEigen, matBound,
-    coneSum, ratSeries, mp2, idem, sameCoeff, spread⟩
-
 end LocalFactorsTheory

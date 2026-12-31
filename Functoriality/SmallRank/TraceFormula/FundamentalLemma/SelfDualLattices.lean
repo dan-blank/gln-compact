@@ -423,9 +423,6 @@ theorem mem_TT {t : (QuadraticBaseChange₂ a b A)ˣ} : t ∈ TT a b A ↔ star 
       rw [e, star_star, mul_comm]; exact hx
   · exact fun ht => Subgroup.subset_closure ht
 
-theorem inv_TT {t : (QuadraticBaseChange₂ a b A)ˣ} (ht : t ∈ TT a b A) : ((t⁻¹ : (QuadraticBaseChange₂ a b A)ˣ) : QuadraticBaseChange₂ a b A) = star (t : QuadraticBaseChange₂ a b A) :=
-  Units.inv_eq_of_mul_eq_one_left (mem_TT.1 ht)
-
 theorem norm_TT {t : (QuadraticBaseChange₂ a b A)ˣ} (ht : t ∈ TT a b A) : QuadraticAlgebra.norm (t : QuadraticBaseChange₂ a b A) = 1 := by
   have h1 := unit_mul_star_eq_norm t
   rw [mul_comm, mem_TT.1 ht] at h1
@@ -621,13 +618,6 @@ lemma eq_zero_of_nb_eq_zero {w : QuadraticBaseChange₂ a b A} (h : nb F w = 0) 
   have h1 : sp F w.re = 0 := le_antisymm (h ▸ le_max_left _ _) (spNorm_nonneg F _)
   have h2 : sp F w.im = 0 := le_antisymm (h ▸ le_max_right _ _) (spNorm_nonneg F _)
   exact QuadraticAlgebra.ext (eq_zero_of_sp_eq_zero F h1) (eq_zero_of_sp_eq_zero F h2)
-
-lemma baseChangeNorm_zero : nb F (0 : QuadraticBaseChange₂ a b A) = 0 := by simp [nb, spNorm_zero]
-
-lemma baseChangeNorm_add_le_max (z w : QuadraticBaseChange₂ a b A) : nb F (z + w) ≤ max (nb F z) (nb F w) := by
-  refine max_le ?_ ?_
-  · refine (spNorm_add_le_max F _ _).trans (max_le_max (le_max_left _ _) (le_max_left _ _))
-  · refine (spNorm_add_le_max F _ _).trans (max_le_max (le_max_right _ _) (le_max_right _ _))
 
 lemma nb_algebraMap_mul (c : A) (w : QuadraticBaseChange₂ a b A) : nb F (algebraMap A (QuadraticBaseChange₂ a b A) c * w) = sp F c * nb F w := by
   have e1 : (algebraMap A (QuadraticBaseChange₂ a b A) c * w).re = c * w.re := by

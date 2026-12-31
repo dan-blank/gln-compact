@@ -61,8 +61,6 @@ theorem gr_form {J W : Matrix n n ℂ} (hJ : ∀ a b, J a b ≠ 0 → w a + w b 
   rw [e1, e2, ← mul_add, e3, mul_zero]
 theorem gr_sh {f : ℤ → ℝ} (hf : ∀ k : ℤ, k < 0 → f k = 0) (W : Matrix n n ℂ) : Sh w (gr w f W) := fun a b l => by
   rw [gr_apply, hf _ (by omega)]; simp
-theorem sh_gr_of_sh {f : ℤ → ℝ} {W : Matrix n n ℂ} (h : Sh w W) : Sh w (gr w f W) := fun a b l => by
-  rw [gr_apply, h a b l, mul_zero]
 theorem gr_diag (s : ℝ) (W : Matrix n n ℂ) :
     diagonal (fun a => ((Real.exp (-(s * w a)) : ℝ) : ℂ)) * W * diagonal (fun a => ((Real.exp (s * w a) : ℝ) : ℂ)) =
       gr w (fun k => Real.exp (-(s * k))) W := by
@@ -208,7 +206,6 @@ attribute [instance] UnitaryTwoTwo.rg UnitaryTwoTwo.al UnitaryTwoTwo.sr UnitaryT
 def UnitaryTwoTwoExists : Prop := UnitaryTraceFormula.AllK fun E _ _ => UnitaryLift.Unr E → Nonempty (UnitaryTwoTwo E)
 variable {E}
 def IsInfiniteParabolic (j : ℕ) (p : AdelicUnitaryGroupTwoTwo E) : Prop := ∀ a b, (UnitaryWhittaker.unitaryDatumH E 2).maximalParabolicCocharacter₂ j a < (UnitaryWhittaker.unitaryDatumH E 2).maximalParabolicCocharacter₂ j b → (UnitaryLift.mat p a b).1 = 0
-def HasTrivialFinitePart (k : AdelicUnitaryGroupTwoTwo E) : Prop := k.1.val.map Prod.snd = 1
 def IsSplitTorusElement₂ (j : ℕ) (t : ℝ) (a : AdelicUnitaryGroupTwoTwo E) : Prop := a.1.val = Matrix.diagonal fun i => LocalHarmonicAnalysis.FlathNumberField.eA (t * (UnitaryWhittaker.unitaryDatumH E 2).maximalParabolicCocharacter₂ j i)
 structure StandardHeights (b : Fin 2 → AdelicUnitaryGroupTwoTwo E → ℝ) : Prop where
   inv : ∀ j : Fin 2, ∀ γ ∈ UnitaryWhittaker.ΓU _, IsInfiniteParabolic (j.val + 1) γ → ∀ x, b j (γ * x) = b j x

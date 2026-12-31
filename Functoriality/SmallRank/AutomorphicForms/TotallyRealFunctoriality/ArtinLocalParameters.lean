@@ -115,14 +115,6 @@ theorem satake_eq_satake_localParameter (I : AutomorphicTensorProduct.In) (S : S
     satI A v = SymmetricPowerDeduction.Loc.sat (LocalLanglandsCorrespondence.parI (ptV k v) A) := by
   rw [satI, LocalLanglandsCorrespondence.parI, SymmetricPowerDeduction.Loc.sat, Multiset.map_bind]
   exact Multiset.bind_congr fun π hπ => sat_par I S π (hs π hπ)
-theorem pt_ext {x y : Pt} (hk : x.k = y.k) (hP : x.P = y.P) : x = y := by
-  obtain ⟨k₁, f₁, v₁, P₁, m₁, o₁⟩ := x
-  obtain ⟨k₂, f₂, v₂, P₂, m₂, o₂⟩ := y
-  obtain rfl : k₁ = k₂ := hk
-  obtain rfl : P₁ = P₂ := hP
-  obtain rfl : v₁ = v₂ := IsDedekindDomain.HeightOneSpectrum.ext (o₁.symm.trans o₂)
-  rfl
-theorem point_of_place_eq_self (w : AutomorphicTensorProduct.Pl k) : PolarisedDeformation.pt k (ptV k w).P (ptV k w).max = ptV k w := pt_ext rfl rfl
 theorem localParameter_eq_of_weilChar_eq (S : SupercuspidalCorrespondenceExists) (hs : SmallExponentRigidity) (hr : LocalLanglandsCorrespondence.RecS) (π : CF k) (u : π.f.Unitary) (v : AutomorphicTensorProduct.Pl k) (φ : Par (ptV k v))
     (hφ : SymmetricPowerDeduction.Loc.Small φ) (e : LocalLanglandsCorrespondence.wI (ptV k v) {π} = chP (ptV k v) φ) : π.f.par (ptV k v) = φ :=
   (hs S).1 _ _ _ ((hs S).2 k π v u).1 hφ (((hr S (ptV k v)).2 _ _).1.1 (by

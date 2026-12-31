@@ -30,8 +30,6 @@ theorem ht_cont : Continuous (ht : ArchimedeanGL₃ K m → ℝ) := by
   have a := continuous_toMatrixAlgebra₂ (K := K) (m := m)
   have b : Continuous fun g : ArchimedeanGL₃ K m => rI g⁻¹ := a.comp continuous_inv
   exact (continuous_const.add a.norm).add b.norm
-theorem ht_inv (g : ArchimedeanGL₃ K m) : ht g⁻¹ = ht g := by
-  unfold ht; rw [inv_inv]; ring
 theorem ht_mul (g h : ArchimedeanGL₃ K m) : ht (g * h) ≤ ht g * ht h := by
   unfold ht
   have a : ‖rI (g * h)‖ ≤ ‖rI g‖ * ‖rI h‖ := by rw [map_mul]; exact norm_mul_le _ _

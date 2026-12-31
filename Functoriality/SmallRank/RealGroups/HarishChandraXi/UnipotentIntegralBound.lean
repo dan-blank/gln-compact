@@ -191,8 +191,6 @@ theorem twistedMatrixCoefficient_mul_left (h : IsUnitaryCharacter χ) (u u' : σ
   simp only [FF, h.mul, Subgroup.coe_mul, mul_assoc]; field_simp
 theorem twistedMatrixCoefficient_mul_right (u u' : σ.E) (g k a) : FF χ u u' (g * k) a = FF χ (σ.ρ k u) u' g a := by
   simp only [FF, ← mul_assoc, co_mul]
-theorem WF_right (u u' : σ.E) (g k) : MatrixCoefficientWhittakerIntegral ν χ u u' (g * k) = MatrixCoefficientWhittakerIntegral ν χ (σ.ρ k u) u' g := by
-  simp only [MatrixCoefficientWhittakerIntegral, twistedMatrixCoefficient_mul_right]
 theorem twistedMatrixCoefficient_sum_smul {ι : Type} [Fintype ι] (c : ι → ℝ) (x : ι → σ.E) (u' g a) :
     FF χ (∑ i, c i • x i) u' g a = ∑ i, (c i : ℂ) * FF χ (x i) u' g a := by
   simp only [FF, URep.co, map_sum, inner_sum, Finset.sum_mul]

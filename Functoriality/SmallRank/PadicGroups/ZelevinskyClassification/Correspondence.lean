@@ -58,9 +58,6 @@ theorem _root_.LocalHarmonicAnalysis.BernsteinZelevinskyTheory.InducedParameterR
 theorem _root_.LocalHarmonicAnalysis.BernsteinZelevinskyTheory.EmbedsInInducedParameters.embedding_induced_of_listEmbedding {ρ} (g : Rp.Good ρ) (d : Dat r β π L) : EmbedsInInducedParameters r (r _ ρ) L → Emb (ParabolicInducedSpace β π 0) ρ := fun ⟨m, ρ', β', π', a, b, c, e⟩ => by
   obtain rfl : m = n := (c.sum_dimP_eq_rank P).symm.trans (d.sum_dimP_eq_rank P)
   exact emb_iso (emb_le (c.leW P d) e) (iso_of_rec_eq P a g b)
-theorem _root_.LocalHarmonicAnalysis.BernsteinZelevinskyTheory.SubquotientOfInducedParameters.subquotient_induced_of_listSubquotient {ρ} (g : Rp.Good ρ) (d : Dat r β π L) : SubquotientOfInducedParameters r (r _ ρ) L → AutomorphicComparison.IsSubquotientRep (ParabolicInducedSpace β π 0) ρ := fun ⟨m, ρ', β', π', a, b, c, e⟩ => by
-  obtain rfl : m = n := (c.sum_dimP_eq_rank P).symm.trans (d.sum_dimP_eq_rank P)
-  exact subquotient_of_iso ((c.leW P d).subquotient_mono e) (iso_of_rec_eq P a g b)
 theorem exists_listEmbedding (h : ∀ a ∈ L, 0 < parameterDim a) : ∃ φ, EmbedsInInducedParameters r φ L :=
   let ⟨β, π, d⟩ := exists_dat P h rfl
   let ⟨ρ, a, b⟩ := exists_sub d.1
@@ -99,8 +96,6 @@ theorem _root_.LocalHarmonicAnalysis.BernsteinZelevinskyTheory.Dat.stageW (d : D
     fun _ _ => rfl⟩
 theorem _root_.LocalHarmonicAnalysis.BernsteinZelevinskyTheory.EmbedsInInducedParameters.stageW {Ms} (h : List.Forall₂ (EmbedsInInducedParameters r) L Ms) : EmbedsInInducedParameters r φ L → EmbedsInInducedParameters r φ Ms.flatten := fun ⟨n, ρ, _, _, a, b, c, e⟩ =>
   let ⟨γ, σ, d, l⟩ := c.stageW P h; ⟨n, ρ, γ, σ, a, b, d, emb_le l e⟩
-theorem _root_.LocalHarmonicAnalysis.BernsteinZelevinskyTheory.SubquotientOfInducedParameters.stageW {Ms} (h : List.Forall₂ (EmbedsInInducedParameters r) L Ms) : SubquotientOfInducedParameters r φ L → SubquotientOfInducedParameters r φ Ms.flatten := fun ⟨n, ρ, _, _, a, b, c, e⟩ =>
-  let ⟨γ, σ, d, l⟩ := c.stageW P h; ⟨n, ρ, γ, σ, a, b, d, l.subquotient_mono e⟩
 theorem _root_.LocalHarmonicAnalysis.BernsteinZelevinskyTheory.EmbedsInInducedParameters.coarsenW {Ms : List (List (Par x))} (ne : ∀ M ∈ Ms, M ≠ []) (h : EmbedsInInducedParameters r φ Ms.flatten) : ∃ L, List.Forall₂ (SubquotientOfInducedParameters r) L Ms ∧ EmbedsInInducedParameters r φ L := by
   have p := (h.dimP_eq_sum_and_pos P).2
   obtain ⟨n, ρ, γ', π', g, rfl, d, e⟩ := id h

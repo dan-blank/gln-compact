@@ -203,9 +203,6 @@ def dP (r : B →ₐ[OE E] K) (ι : K →+ B) (h1 : ∀ a k, ι (r a * k) = a * 
 theorem dP_apply (r : B →ₐ[OE E] K) (ι : K →+ B) (h1 h2) (d : DD r) :
     dP r ι h1 h2 d = d.1.1 + ι (TrivSqZeroExt.snd d.1.2) := rfl
 
-theorem dualFibreProductFst_apply (r : B →ₐ[OE E] K) (d : DD r) : dF r d = d.1.1 := rfl
-theorem dualFibreProductSnd_apply (r : B →ₐ[OE E] K) (d : DD r) : dG r d = d.1.2 := rfl
-
 instance localF (r : B →ₐ[OE E] K) : IsLocalHom (dF r).toRingHom := ⟨fun d hd => by
   obtain ⟨b, hb⟩ := hd.exists_right_inv
   have e : d.1.1 * b = 1 := hb

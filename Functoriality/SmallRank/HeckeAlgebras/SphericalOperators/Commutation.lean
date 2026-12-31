@@ -33,8 +33,6 @@ def localInclusionHom (w : Pl E) : GLv (Fin N) w →* SimpleTraceFormula.GF E N 
     by_cases h : u = w
     · subst h; simp [(inc_spec u _).1]
     · simp [(inc_spec w _).2 u h]
-theorem localInclusionHom_apply (w : Pl E) (g : GLv (Fin N) w) : localInclusionHom w g = UnitaryTraceFormula.inc w g := rfl
-
 theorem inc_comm {w u : Pl E} (h : w ≠ u) (g : GLv (Fin N) w) (g' : GLv (Fin N) u) :
     UnitaryTraceFormula.inc w g * UnitaryTraceFormula.inc u g' = UnitaryTraceFormula.inc u g' * UnitaryTraceFormula.inc w g := SimpleTraceFormula.Soft.finiteAdelicGL_ext_component _ _ fun v => by
   by_cases a : v = w

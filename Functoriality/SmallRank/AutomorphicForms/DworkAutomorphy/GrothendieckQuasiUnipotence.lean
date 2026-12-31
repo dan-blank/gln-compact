@@ -329,15 +329,6 @@ structure ChangeOfPrimeHypotheses (N n u p l : ℕ) [Fact p.Prime] [Fact l.Prime
   lD : ∀ P ∈ D, ¬ GaloisComparison.qq L P ^ n ≡ 1 [MOD l]
   pD : ∃ P ∈ D, n < orderOf (GaloisComparison.qq L P : ZMod p)
 
-def PrimeSwitch : Prop := ∀ N n : ℕ, ∃ C : ℕ, ∀ (u p l : ℕ) [Fact p.Prime] [Fact l.Prime] (jp : Qb →+* Ql p)
-  (jl : Qb →+* Ql l) (ιp : Ql p ≃+* ℂ) (ιl : Ql l ≃+* ℂ) (Jp : Jac p jp) (Jl : Jac l jl)
-  (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld) [NumberField L] (c : Qb)
-  (D : Set (Ideal Zb)) (r : Rep n (Ol p)) (ψp : G → (Ol p)ˣ) (ψl : G → (Ol l)ˣ) (Lp : Fld) (τ : Qb)
-  (η : G → (kl p)ˣ) (η' : G → (kl l)ˣ),
-  ChangeOfPrimeHypotheses N n u p l jp jl ιp ιl Jp Jl Fp Fl C L c D r ψp ψl →
-  ResOut N L D p l c Fp.R Fl.R (red (TensorProductLifting.tw r ψp)) Lp τ η η' →
-  ∃ (_ : NumberField (Lp ⊔ L : Fld)) (π : Cusp (Lp ⊔ L : Fld) (Fin n)), AutOver p n (Lp ⊔ L) ιp r D π
-
 end DworkFamily
 end
 end
@@ -358,24 +349,6 @@ def UnipotentJordanForm : Prop := ∀ (l a : ℕ) [Fact l.Prime] (σ : Matrix (F
 def GrothendieckQuasiUnipotence : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) (P : Ideal Zb) (R : Rep a (Ol l)), FiniteDimensional ℚ K →
   P.IsMaximal → (l : Zb) ∉ P → IsRep (loc K P) R → ∃ N : Fld, FiniteDimensional ℚ N ∧ GalOver ⊥ N ∧
     ∀ g ∈ Ine P ⊓ Gal K ⊓ Gal N, IsNilpotent ((gen R g).val - 1)
-
-def WeightZeroCharTwist : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (π : Cusp K (Fin n))
-  (χ : G → (Ol l)ˣ), Rg π → π.Wt 0 → (∃ P, Spl K P ∧ IsSupercuspidalAt₂ π P ∧ (l : Zb) ∉ P ∧ Unram K P (c1 χ)) →
-  IsRep (Gal K) (c1 χ) → Sm (Gal K) χ →
-  (∀ s ∈ Gal (kp K), s ∉ Gal K → ∀ g ∈ Gal K, χ (s * g * s⁻¹) * χ g = 1) →
-  (∀ P : Ideal Zb, P.IsMaximal → Spl K P ∨ Unram K P (c1 χ)) →
-  ∃ π₁ : Cusp K (Fin n), Rg π₁ ∧ π₁.Wt 0 ∧ (∀ e R, IsAttachedIntegerExponent π ι e R → IsAttachedIntegerExponent π₁ ι e (TensorProductLifting.tw R χ)) ∧
-    ∀ P : Ideal Zb, P.IsMaximal → Unram K P (c1 χ) → (Sph π P → Sph π₁ P) ∧ (IsSupercuspidalAt₂ π P → IsSupercuspidalAt₂ π₁ P) ∧
-      (HasIwahoriFixedVector π P → HasIwahoriFixedVector π₁ P) ∧ ∀ e ϑ, IsDepthZeroSupercuspidalType π P e ϑ → IsDepthZeroSupercuspidalType π₁ P e ϑ
-
-def DeT : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K K' : Fld) [NumberField K] [NumberField K'] (ι : Ql l ≃+* ℂ)
-  (π' : Cusp K' (Fin n)) (R : Rep n (Ol l)) (D : Set (Ideal Zb)), FieldTower₃ K K' → Fd K → Rg π' → π'.Wt 0 →
-  IsRep (Gal K) R → Pol (kp K) K (eps l) (gen R) → Irr (Gal K') (gen R) → IsAttachedIntegerExponent π' ι (hf n) R →
-  IsSplitPlaceSetAwayFromEll l K D → Two D ∅ → (∀ P ∈ D, loc K P ≤ Gal K' ∧ IsSupercuspidalAt₂ π' P) →
-  (∀ P : Ideal Zb, P.IsMaximal → Spl K P ∨ ((l : Zb) ∉ P ∧ Unram K P R)) →
-  (∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Sph π' P) →
-  ∃ π : Cusp K (Fin n), Rg π ∧ π.Wt 0 ∧ IsAttachedIntegerExponent π ι (hf n) R ∧ (∀ P ∈ D, IsSupercuspidalAt₂ π P) ∧
-    ∀ P : Ideal Zb, P.IsMaximal → P ∉ D → (l : Zb) ∉ P → Unram K P R → Sph π P
 
 def FermatFibreInducedAutomorphy : Prop := ∀ (N n u l : ℕ) [Fact l.Prime] (jl : Qb →+* Ql l) (ιl : Ql l ≃+* ℂ) (Jl : Jac l jl)
   (Fl : Fam N n u l jl Jl) (K : Fld) [NumberField K] (c : Qb) (χ : G → (Ol l)ˣ) (D : Set (Ideal Zb)),
@@ -400,42 +373,6 @@ def CrystallineLiftWeightsConstant : Prop := ∀ n h : ℕ, ∃ C : ℕ, ∀ (l 
   (μ : HodgeTateWeightFamily l), C < l → LocalLiftingRing.At l K P → Dec P ≤ Gal K → IsRep (loc K P) R → IsRep (loc K P) R' →
   Iso (loc K P) (red R) (red R') → TameTaylorWilesSystems.Box n h K P R → TameTaylorWilesSystems.Box n h K P R' → PadicHodge.D.dR n l K P R' μ →
   PadicHodge.D.dR n l K P R μ
-
-structure AutomorphyOverTowerData (n p : ℕ) [Fact p.Prime] (ιp : Ql p ≃+* ℂ) (L' : Fld) (D : Set (Ideal Zb)) (V : Rep n (Ol p))
-    (K : Fld) [NumberField K] (π : Cusp K (Fin n)) (U : Set (Ideal Zb)) : Prop where
-  twr : FieldTower₃ L' K
-  splD : ∀ P ∈ D, loc L' P ≤ Gal K
-  rg : Rg π
-  w0 : W0 π
-  att : IsAttachedIntegerExponent π ιp (hf n) V
-  ty : ∀ P ∈ D, HasLargePrimeOrderType π p P
-  sc : ∀ P ∈ D, IsSupercuspidalAt₂ π P
-  dvU : IsSplitPlaceSetAwayFromEll p K U
-  dj : Disjoint D U
-  iwU : ∀ P ∈ U, HasIwahoriFixedVector π P ∧ loc K P ≤ Gal (cyc p)
-  pl : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → Spl K P ∧ HasIwahoriFixedVector π P
-  sph : ∀ P : Ideal Zb, P.IsMaximal → P ∉ D → P ∉ U → (p : Zb) ∉ P → Sph π P
-
-def DworkFibreAutomorphicOverTower : Prop := ∀ N n : ℕ, ∃ C : ℕ, ∀ (u p l : ℕ) [Fact p.Prime] [Fact l.Prime] (jp : Qb →+* Ql p)
-  (jl : Qb →+* Ql l) (ιp : Ql p ≃+* ℂ) (ιl : Ql l ≃+* ℂ) (Jp : Jac p jp) (Jl : Jac l jl)
-  (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld) [NumberField L] (c : Qb)
-  (D : Set (Ideal Zb)) (r : Rep n (Ol p)) (ψp : G → (Ol p)ˣ) (ψl : G → (Ol l)ˣ) (Lp : Fld) (τ : Qb)
-  (η : G → (kl p)ˣ) (η' : G → (kl l)ˣ),
-  ChangeOfPrimeHypotheses N n u p l jp jl ιp ιl Jp Jl Fp Fl C L c D r ψp ψl → l ≡ 1 [MOD N] →
-  ResOut N L D p l c Fp.R Fl.R (red (TensorProductLifting.tw r ψp)) Lp τ η η' →
-  ∃ (K : Fld) (_ : NumberField K) (π : Cusp K (Fin n)) (U : Set (Ideal Zb)),
-    AutomorphyOverTowerData n p ιp (Lp ⊔ L) D (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) K π U
-
-def PrimeSwitchAtP : Prop := ∀ N n : ℕ, ∃ C : ℕ, ∀ (u p l : ℕ) [Fact p.Prime] [Fact l.Prime] (jp : Qb →+* Ql p)
-  (jl : Qb →+* Ql l) (ιp : Ql p ≃+* ℂ) (ιl : Ql l ≃+* ℂ) (Jp : Jac p jp) (Jl : Jac l jl)
-  (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld) [NumberField L] (c : Qb)
-  (D : Set (Ideal Zb)) (r : Rep n (Ol p)) (ψp : G → (Ol p)ˣ) (ψl : G → (Ol l)ˣ) (Lp : Fld) (τ : Qb)
-  (η : G → (kl p)ˣ) (η' : G → (kl l)ˣ) (K : Fld) [NumberField K] (π : Cusp K (Fin n)) (U : Set (Ideal Zb)),
-  ChangeOfPrimeHypotheses N n u p l jp jl ιp ιl Jp Jl Fp Fl C L c D r ψp ψl →
-  ResOut N L D p l c Fp.R Fl.R (red (TensorProductLifting.tw r ψp)) Lp τ η η' →
-  AutomorphyOverTowerData n p ιp (Lp ⊔ L) D (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) K π U →
-  ∃ (K₃ : Fld) (_ : NumberField K₃) (A : Cusp K₃ (Fin n)), FieldTower₃ K K₃ ∧ (∀ P ∈ D, loc K P ≤ Gal K₃) ∧
-    Rg A ∧ W0 A ∧ IsAttachedIntegerExponent A ιp (hf n) r ∧ (∀ P ∈ D, IsSupercuspidalAt₂ A P) ∧ ∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Sph A P
 
 end T
 end DworkFamily
@@ -468,52 +405,7 @@ theorem sup_mem {A B : Fld} {g : G} (a : g ∈ Gal A) (b : g ∈ Gal B) : g ∈ 
   refine mem_Gal.2 fun x hx => ?_
   exact (IntermediateField.mem_fixedField_iff _ _).1 (h hx) g (Subgroup.mem_zpowers g)
 
-theorem le_maximalRealSubfield_of_totallyReal {Lp K : Fld} (h : TR Lp) (le : Lp ≤ K) : Lp ≤ kp K := by
-  refine le_inf le fun x hx => ?_
-  have hs : Subgroup.closure {c | GreenbergWilesCohomology.Conj c} ≤ Gal Lp := by
-    rw [Subgroup.closure_le]
-    rintro c ⟨φ, hc⟩
-    refine mem_Gal.2 fun y hy => φ.injective ?_
-    have := h.1
-    have := h.2
-    have : NumberField Lp := { to_charZero := inferInstance, to_finiteDimensional := h.1 }
-    rw [hc]
-    exact RingHom.congr_fun (NumberField.ComplexEmbedding.isReal_iff.1
-      (NumberField.IsTotallyReal.complexEmbedding_isReal (φ.comp (algebraMap Lp Qb)))) ⟨y, hy⟩
-  rw [IntermediateField.mem_fixedField_iff]
-  exact fun f hf => mem_Gal.1 (hs hf) x hx
-
-theorem maximalRealSubfield_mono₃ {K K' : Fld} (h : K ≤ K') : kp K ≤ kp K' := inf_le_inf_right _ h
-
 variable {Lp L : Fld}
-
-theorem gal_of (tr : TR Lp) {s : G} (hs : s ∈ Gal (kp (Lp ⊔ L))) (hL : s ∈ Gal L) :
-    s ∈ Gal (Lp ⊔ L) :=
-  sup_mem (Gal_anti (le_maximalRealSubfield_of_totallyReal tr le_sup_left) hs) hL
-
-theorem pol_up {p n : ℕ} [Fact p.Prime] {r : Rep n (Ol p)} (tr : TR Lp)
-    (h : Pol (kp L) L (eps p) (gen r)) : Pol (kp (Lp ⊔ L)) (Lp ⊔ L) (eps p) (gen r) :=
-  fun s hs hn g hg => h s (Gal_anti (maximalRealSubfield_mono₃ le_sup_right) hs) (fun hL => hn (gal_of tr hs hL)) g
-    (Gal_anti le_sup_right hg)
-
-theorem spl_up {P : Ideal Zb} (tr : TR Lp) (h : Spl L P) : Spl (Lp ⊔ L) P := fun g hg => by
-  obtain ⟨a, b⟩ := Subgroup.mem_inf.1 hg
-  exact gal_of tr b (h (Subgroup.mem_inf.2 ⟨a, Gal_anti (maximalRealSubfield_mono₃ le_sup_right) b⟩))
-
-theorem divisionPlaces_sup_totallyReal {p : ℕ} {D : Set (Ideal Zb)} (tr : TR Lp) (h : IsSplitPlaceSetAwayFromEll p L D) : IsSplitPlaceSetAwayFromEll p (Lp ⊔ L) D where
-  max := h.max
-  spl := fun P hP => spl_up tr (h.spl P hP)
-  ne := h.ne
-  fin := h.fin
-  inv := fun P hP g hg => h.inv P hP g (Gal_anti (maximalRealSubfield_mono₃ le_sup_right) hg)
-
-theorem rep_mono {p n : ℕ} [Fact p.Prime] {H H' : Subgroup G} {r : Rep n (Ol p)} (le : H ≤ H')
-    (h : IsRep H' r) : IsRep H r :=
-  ⟨fun a ha b hb => h.1 a (le ha) b (le hb), h.2.mono le⟩
-
-theorem irr_up {A : Type} [Field A] {n : ℕ} {H H' : Subgroup G} {r : Rep n A} (le : H ≤ H')
-    (h : Irr H r) : Irr H' r :=
-  fun V hV => h V fun g hg => hV g (le hg)
 
 end FieldExtensionAscent
 end DworkFamily
@@ -567,68 +459,6 @@ theorem deRham_weights_transfer {k : Fld} {P : Ideal Zb} {σ σ' : Rep n (Ol l)}
   (laws.uniq n l k P σ M M' t r d).2 ((laws.uniq n l k P σ' M M' t r' d').1 e)
 
 end DworkFamily.FamilyDeRhamWeights
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
-
-noncomputable section
-namespace DworkFamily
-open PolarisedDeformation FieldExtensionAscent
-
-theorem primeSwitch_of_towerDescent (s8 : T.DworkFibreAutomorphicOverTower) (s9 : T.PrimeSwitchAtP) (dT : TowerDescent₂) (ti : PolarisedDeformation.K.TypeIrreducibleModEll) : PrimeSwitch := by
-  intro N n
-  obtain ⟨C8, h8⟩ := s8 N n
-  obtain ⟨C9, h9⟩ := s9 N n
-  refine ⟨max C8 C9, ?_⟩
-  intro u p l i1 i2 jp jl ιp ιl Jp Jl Fp Fl L iL c D r ψp ψl Lp τ η η' hin ho
-  have i8 : ChangeOfPrimeHypotheses N n u p l jp jl ιp ιl Jp Jl Fp Fl C8 L c D r ψp ψl :=
-    { hin with
-      lC := lt_of_le_of_lt (le_max_left _ _) hin.lC
-      boundLtPrime := lt_of_le_of_lt (le_max_left _ _) hin.boundLtPrime }
-  have i9 : ChangeOfPrimeHypotheses N n u p l jp jl ιp ιl Jp Jl Fp Fl C9 L c D r ψp ψl :=
-    { hin with
-      lC := lt_of_le_of_lt (le_max_right _ _) hin.lC
-      boundLtPrime := lt_of_le_of_lt (le_max_right _ _) hin.boundLtPrime }
-  obtain ⟨K, iK, π, U, o⟩ := h8 u p l jp jl ιp ιl Jp Jl Fp Fl L c D r ψp ψl Lp τ η η' i8 hin.l1N ho
-  obtain ⟨K₃, iK₃, A, tw, sD, rg, w0, att, sc, sph⟩ :=
-    h9 u p l jp jl ιp ιl Jp Jl Fp Fl L c D r ψp ψl Lp τ η η' K π U i9 ho o
-  have tr := ho.tr
-  have f1 : FiniteDimensional ℚ Lp := tr.1
-  have f2 : FiniteDimensional ℚ L := inferInstance
-  have nL : NumberField (Lp ⊔ L : Fld) :=
-    { to_charZero := inferInstance, to_finiteDimensional := IntermediateField.finiteDimensional_sup Lp L }
-  have two : Two D ∅ := hin.dgp.2.1
-  have dv : IsSplitPlaceSetAwayFromEll p L D := hin.dgp.1
-  have irr : Irr (Gal K₃) (gen r) := by
-    obtain ⟨P, hP, -⟩ := two
-    obtain ⟨-, -, -, hm, -, ϑ, tm, cop, ord, inT⟩ := hin.localType_at_primes P hP
-    have hi : Irr (loc L P) (gen r) :=
-      (ti p n N L ιp r P ϑ f2 hm (rep_mono inf_le_right hin.rep) tm cop ord inT).1
-    refine irr_up (fun g hg => ?_) hi
-    obtain ⟨a, b⟩ := Subgroup.mem_inf.1 hg
-    have gp : g ∈ Gal Lp := ho.splD P hP (Subgroup.mem_inf.2 ⟨a, Gal_anti inf_le_left b⟩)
-    have gL : g ∈ Gal (Lp ⊔ L) := sup_mem gp b
-    exact sD P hP (Subgroup.mem_inf.2 ⟨a, o.splD P hP (Subgroup.mem_inf.2 ⟨a, gL⟩)⟩)
-  have unr : UnramifiedAtNonsplitPlaces (Lp ⊔ L) p r := by
-    intro P hm
-    by_cases hD : P ∈ D
-    · exact Or.inl (spl_up tr (dv.spl P hD))
-    by_cases hp : (p : Zb) ∈ P
-    · exact Or.inl (spl_up tr (hin.split_over_p P hm hp))
-    · exact Or.inr ⟨hp, fun g hg => hin.unr P hm hD hp g
-        (Subgroup.mem_inf.2 ⟨(Subgroup.mem_inf.1 hg).1, Gal_anti le_sup_right (Subgroup.mem_inf.1 hg).2⟩)⟩
-  have pp := hin.par
-  obtain ⟨π', a, -⟩ := dT p n (Lp ⊔ L) K₃ ιp r D A (pp.np.odd_of_ne_two pp.n2) pp.np.one_lt
-    (o.twr.trans tw) (rep_mono (Gal_anti le_sup_right) hin.rep) (pol_up tr hin.pol) irr unr (divisionPlaces_sup_totallyReal tr dv) two
-    ⟨rg, w0, att, sc, fun P hm hD _ _ => sph P hm hD⟩
-  exact ⟨nL, π', a⟩
-
-end DworkFamily
-
-end
 end
 section
 

@@ -156,8 +156,6 @@ def placeCoordinate (t : Pl L) : OnePoint ℂ := t.val (algebraMap (RatFunc ℂ)
 theorem continuous_zL : Continuous (placeCoordinate : Pl L → OnePoint ℂ) :=
   (continuous_apply _).comp continuous_subtype_val
 
-theorem z_levelProj_eq_zL (hR : PlaceRestrictionContinuous) (E : Lvl L) (t : Pl L) : (lπ hR E t).z = placeCoordinate t := rfl
-
 theorem PlaceSpaceCohomologicalDimension.td (hR : PlaceRestrictionContinuous) (hC : PlacesCompactHausdorff)
     (hZ : ∀ (K : Type) [Field K] [Algebra (RatFunc ℂ) K] [Algebra ℂ K] [IsScalarTower ℂ (RatFunc ℂ) K]
       [FiniteDimensional (RatFunc ℂ) K], StOpenZ K) (S : Set (OnePoint ℂ)) (hS : S.Finite) :

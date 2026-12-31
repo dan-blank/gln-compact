@@ -256,9 +256,6 @@ theorem phi_eq (H : Ctx L W) {ξ} (hξ : ξ ∈ Pif (LocalWhittakerSpaces D.φ))
     exact mul_mem (h0 u hu) (inv_mem (hγ u hu))
   show ser (GlobalWhittakerProduct L true W ξ) ((rationalToAdelicGL₄ k _ γ0)⁻¹ * g) = _
   rw [e, U_gam H hξ _ hd hγ.inK]
-theorem inSmallerLocalSubgroups_one : InSmallerLocalSubgroups L (1 : G k (n + 1)) := fun u _ => by
-  show cp u 1 ∈ _
-  rw [map_one]; exact one_mem _
 theorem phi_eq_whittakerSeries (H : Ctx L W) {ξ} (hξ : ξ ∈ Pif (LocalWhittakerSpaces D.φ)) (g) (hg : InSmallerLocalSubgroups L g) : Phi L W ξ g = ser (GlobalWhittakerProduct L true W ξ) g := by
   rw [phi_eq H hξ 1 g (by simpa using hg), map_one, inv_one, one_mul]
 theorem phi_rat (H : Ctx L W) {ξ} (hξ : ξ ∈ Pif (LocalWhittakerSpaces D.φ)) (η : GL (Fin (n + 1)) k) {g}
@@ -312,9 +309,6 @@ open LocalHarmonicAnalysis.FlathNumberField (jG ArchimedeanCompletionProduct φK
 open RankinSelbergTheory (em iT ad χb)
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (emb xk xM xk_val_eq_xM xM_apply_eq_dite)
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct BaseChangeAndInduction
-section arch
-variable {K : Type} [Field K] [NumberField K] {n : ℕ}
-end arch
 variable {k : Fld} [NumberField k] {n : ℕ} {D : Dat k n} {L : D.L} {W : RankinSelbergTheory.ArchimedeanGL₃ k (n + 1) → ℂ}
 theorem isOpen_S (L : D.L) : IsOpen {x : GLFiniteAdeles k (n + 1) | ∀ u ∈ D.S, cp u x ∈ K2 (L u)} := by
   have : {x : GLFiniteAdeles k (n + 1) | ∀ u ∈ D.S, cp u x ∈ K2 (L u)} = ⋂ u ∈ D.S, (cp (ι := Fin (n + 1)) u) ⁻¹' (K2 (L u) : Set _) := by
@@ -488,9 +482,6 @@ open LocalHarmonicAnalysis.FlathNumberField (jG ArchimedeanCompletionProduct φK
 open RankinSelbergTheory (em iT ad χb)
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (emb)
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct BaseChangeAndInduction
-section
-variable {K : Type} [Field K] [NumberField K] {m : ℕ}
-end
 variable {k : Fld} [NumberField k] {n : ℕ} {D : Dat k n} {L : D.L} {W : RankinSelbergTheory.ArchimedeanGL₃ k (n + 1) → ℂ}
 def wA (L : D.L) (W : RankinSelbergTheory.ArchimedeanGL₃ k (n + 1) → ℂ) (x : ∀ u : AdelicSymplecticBasics.Pl k, GLv (Fin n) u) (a : G k (n + 1)) : ℂ :=
   W a.1 * ∏ u ∈ D.S, (L u).w true (cp u a.2 * emb n.le_succ (x u))

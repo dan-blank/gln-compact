@@ -80,9 +80,6 @@ variable {K K' K'' : Fld} {n u l : ℕ} {P : Ideal Zb} {D U : Set (Ideal Zb)}
 lemma keep_tr (h : K ≤ K') (a : loc K P ≤ Gal K') (b : loc K' P ≤ Gal K'') : loc K P ≤ Gal K'' :=
   fun x hx => b ⟨hx.1, a hx⟩
 
-lemma keep_of_le (h : K ≤ K') (a : loc K' P ≤ Gal K'') : loc K P ≤ Gal K' → loc K P ≤ Gal K'' :=
-  fun s => keep_tr h s a
-
 section up
 variable [NumberField K] [NumberField K'] {π : Cusp K (Fin n)} {π' : Cusp K' (Fin n)} {e : ℕ} {ϑ : G → ℂˣ}
 

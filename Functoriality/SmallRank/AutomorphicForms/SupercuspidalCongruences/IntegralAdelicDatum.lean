@@ -1261,9 +1261,6 @@ theorem Ctx.mem_formsC (f : FiniteAdelicUnitaryGroup₄ X.B X.C → ℂ) : f ∈
 noncomputable abbrev Ctx.ComplexHeckeOperator₂ (i : HeckeOperatorIndex₃ X.Z.F × ℕ) : Module.End ℂ (forms (jG X.B X.C).range X.Z.F.K (thC θO)) :=
   X.Z.T (thC θO) (X.complexLevelChar_eq_one θO hO hinj) X.Q i
 
-theorem Ctx.TC_apply_eq_sum_translate (i : HeckeOperatorIndex₃ X.Z.F × ℕ) (f : forms (jG X.B X.C).range X.Z.F.K (thC θO)) (x : FiniteAdelicUnitaryGroup₄ X.B X.C) :
-    (X.ComplexHeckeOperator₂ θO hO hinj i f : FiniteAdelicUnitaryGroup₄ X.B X.C → ℂ) x = ∑ j ∈ X.Q.J i, (f : FiniteAdelicUnitaryGroup₄ X.B X.C → ℂ) (x * j) := rfl
-
 noncomputable abbrev Ctx.IntegralHeckeOperator (i : HeckeOperatorIndex₃ X.Z.F × ℕ) : Module.End O (forms (jG X.B X.C).range X.Z.F.K θO) :=
   X.Z.T θO (X.integralLevelChar_eq_one θO hO hinj) X.Q i
 

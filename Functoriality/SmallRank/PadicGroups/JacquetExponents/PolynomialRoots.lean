@@ -171,19 +171,6 @@ namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
 theorem locU : LocalUnitarySupportTransfer := JacquetExponentRoots.jacquetExponent_isRoot
 
-theorem asDn' : AsDn' := by
-  intro dn hL sU lD jE lU K _ _ f
-  obtain ⟨π, hU, hl⟩ := dn K f
-  have hd := fun v => lD hL sU K f.n f.φ π v hl
-  have hI := hl.2
-  refine ⟨⟨⟨f.n, π⟩, f.pos, hU⟩, rfl, fun v h => lU sU K f.n f.φ π v hl h, fun hT => ?_⟩
-  obtain ⟨h1, h2, h3⟩ := hT
-  unfold Form.Bounds
-  refine ⟨fun v a h z hz => ?_, fun v i c hi hi' h => ?_, fun τ l h z hz => ?_⟩
-  · obtain ⟨hs, ha⟩ := (hd v).1 a h
-    exact (h1 v hs).2 z (by show z ∈ satR π v; rw [ha]; exact hz)
-  · exact jE K f.n v _ (sU K f.n π v).1.1 (h2 v) i c hi hi' ((hd v).2.2 i c h)
-  · exact h3 τ z (by show z ∈ π.inf τ; rw [hI τ l h]; exact hz)
 end RamanujanSelberg
 end
 end

@@ -819,9 +819,3 @@ theorem topFormFunctionalIntegral_holds : TopFormFunctionalIntegral := by
 end PerfectRingCohomology.T
 end
 end
-section
-namespace PerfectRingCohomology.T
-theorem topAll : RingFormOfFiniteMap ∧ ChartRingFunctoriality ∧ ExistsChartedCover ∧ ProjectiveNoetherNormalization ∧ TopFormFunctionalIntegral ∧ SmoothProjectiveBaseChange ∧ NormalDomainExtension ∧ NormalDomainExtensionAtPlace :=
-  ⟨ringFormOfFiniteMap_holds, chartRingFunctoriality_holds, existsChartedCover_holds, projectiveNoetherNormalization_holds, topFormFunctionalIntegral_holds, smooth_projective_base_change, normalDomainExtension_holds, normalDomainExtensionAtPlace_holds⟩
-end PerfectRingCohomology.T
-end

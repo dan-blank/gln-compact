@@ -480,8 +480,6 @@ theorem genericCharacterArg_spMap (f : A →+* B) (h : A) (x : Sp n A) : generic
 section dict
 variable {R : Type} [Field R]
 theorem mM_eq_siegelLevi_val (a : GL (Fin n) R) : siegelLeviBlockMatrix a = (mS a).val := rfl
-theorem unipotentMatrix_eq_siegelUnipotent_val (b : Sym n R) : siegelUnipotentMatrix b.1 = (nS b).val := rfl
-theorem weylMatrix_eq_weylElement_val : symplecticWeylMatrix n R = (wSp n R).val := rfl
 theorem eVec_eq : lastBasisVector n R = eA n R := rfl
 theorem superdiagSum_eq (ν : Matrix (Fin n) (Fin n) R) : superdiagSum ν = supA ν := (superdiagonalSum_fin ν).symm
 theorem upperUni_iff {u : GL (Fin n) R} : UpperUni u.val ↔ UniT u := by
@@ -1035,9 +1033,6 @@ theorem rationalGL_one : (rationalToAdelicGL₃ 1 : AdelicGL F S0 ι) = 1 := (ra
 theorem rationalGL_mul (γ γ' : GL ι F) : (rationalToAdelicGL₃ (γ * γ') : AdelicGL F S0 ι) = rationalToAdelicGL₃ γ * rationalToAdelicGL₃ γ' :=
   (rationalPointsGLHom S0).map_mul γ γ'
 theorem rationalGL_inv (γ : GL ι F) : (rationalToAdelicGL₃ γ⁻¹ : AdelicGL F S0 ι) = (rationalToAdelicGL₃ γ)⁻¹ := (rationalPointsGLHom S0).map_inv γ
-theorem rationalGL_injective : Function.Injective (rationalToAdelicGL₃ : GL ι F → AdelicGL F S0 ι) := fun _ _ h => Units.ext (by
-  ext i j
-  exact toSemilocalRing_injective (congrFun (congrFun (congrArg (fun g : AdelicGL F S0 ι => g.1.val) h) i) j))
 theorem ΓL_eq : ΓL F S0 ι = (rationalPointsGLHom S0).range := (rationalPointsGLHom (F := F) S0).range.closure_eq
 theorem mem_ΓL {g : AdelicGL F S0 ι} : g ∈ ΓL F S0 ι ↔ ∃ γ, rationalToAdelicGL₃ γ = g := by rw [ΓL_eq]; rfl
 theorem mem_adelicRadicalGL_iff {wt : ι → ℤ} {g : AdelicGL F S0 ι} :
@@ -1080,9 +1075,6 @@ theorem EmbAt.mul {v : Pf F S0} {g g' : GL ι (Fv F v.1)} {h h' : GL ι (Af F S0
     (e' : EmbAt v g' h') : EmbAt v (g * g') (h * h') := 
   ⟨by rw [map_mul, e.1, e'.1], fun w hw => by rw [map_mul, e.2 w hw, e'.2 w hw, mul_one]⟩
 end gl
-theorem mem_span_IndV {β : Blocks n} {ρ : ∀ i, CuspFin F S0 (β.B i)} {v : Pf F S0}
-    {c : ∀ i, LocComp (ρ i) v} {z : Fin β.r → ℂ} {x} :
-    x ∈ Submodule.span ℂ (IndV β c z) ↔ x ∈ IndV β c z := mem_span_Ind
 end glob
 end SymplecticTransfer
 end
@@ -1115,9 +1107,6 @@ theorem starGL_eq (a : GL (Fin n) A) : starGL a = Jn n A * invTranspose a * Jn n
   have : ∀ k : Fin n, (j = k.rev) = (k = j.rev) := fun k =>
     propext ⟨fun h => by simp [h], fun h => by simp [h]⟩
   simp [starGL_val, Matrix.mul_apply, Jn_val, invTranspose, this, -Matrix.coe_units_inv])
-theorem starGL_antidiagonalMatrix : starGL (Jn n A) = Jn n A := by
-  have : invTranspose (Jn n A) = Jn n A := Units.ext (by rw [← Jn_transpose_eq_self]; simp only [invTranspose, Jn_inv_eq_self])
-  rw [starGL_eq, this, Jn_mul_self_eq_one, one_mul]
 theorem map_antidiagonalMatrix {B : Type} [CommRing B] (f : A →+* B) : GeneralLinearGroup.map f (Jn n A) = Jn n B := Units.ext (by
   ext i j; simp [Jn_val, apply_ite f])
 theorem w0_conj (a : GL (Fin n) A) :
@@ -1158,14 +1147,6 @@ theorem tw_mul (du : Bool) (a a' : GL (Fin n) (Fv F v)) : tw du (a * a') = tw du
   cases du <;> simp [tw]
 theorem signedDualTwist_mul (du : Bool) (a a' : GL (Fin n) (Fv F v)) : signedDualTwist du (a * a') = signedDualTwist du a * tw du a' := by
   cases du <;> simp [signedDualTwist, tw, starGL_mul, mul_assoc]
-theorem tw_mem_integralGLSubgroup {du : Bool} {a : GL (Fin n) (Fv F v)} :
-    tw du a ∈ IntegralGLSubgroup v (Fin n) ↔ a ∈ IntegralGLSubgroup v (Fin n) := by
-  cases du <;> simp [tw, starGL_mem_integralGLSubgroup]
-theorem twd_mem_integralGL {du : Bool} {a : GL (Fin n) (Fv F v)} (h : a ∈ IntegralGLSubgroup v (Fin n)) :
-    signedDualTwist du a ∈ IntegralGLSubgroup v (Fin n) := by
-  cases du
-  · exact h
-  · exact Subgroup.mul_mem _ dSign_mem_integralGLSubgroup (starGL_mem_integralGLSubgroup.2 h)
 theorem twd_unipotent_mul (du : Bool) {u : GL (Fin n) (Fv F v)} (hu : UniT u) : ∃ u', UniT u' ∧
     supA u'.val = supA u.val ∧ ∀ a, signedDualTwist du (u * a) = u' * signedDualTwist du a := by
   cases du

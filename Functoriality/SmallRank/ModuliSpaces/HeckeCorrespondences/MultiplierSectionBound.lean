@@ -231,8 +231,6 @@ theorem strOf_ptPair (s : R →+* T) (u : MiddleDegreeVanishing.SG.NaiveModuliOb
 theorem sOf_xs' (s : R →+* T) (u : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i T) (u' : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i' T) :
     strOf S' (prjTwo' S S') (ptPair S S' s u u') = s :=
   _root_.UnitaryShimuraModels.Md.eq_of_specMap_eq₄ (by rw [sOf_w, ← Category.assoc, ptPair_comp_snd, S'.pt_over])
-theorem sOf_eq (x : Sp T ⟶ BaseProd S S') : strOf S' (prjTwo' S S') x = strOf S (prjTwo S S') x :=
-  _root_.UnitaryShimuraModels.Md.eq_of_specMap_eq₄ (by rw [sOf_w, sOf_w, pullback.condition])
 theorem exists_objBaseChange_ptPair_fst (ob : MiddleDegreeVanishing.SG.ObjectBaseChangeCompatibility) (s : R →+* T) (u : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i T) (u' : MiddleDegreeVanishing.SG.NaiveModuliObject₃ i' T) :
     ∃ g, IsNaiveBaseChangeMorphism (RingHom.id T) u (objOf S (prjTwo S S') (ptPair S S' s u u')) g :=
   exists_objBaseChange_of_pt_eq ob S s (RingHom.id T) _ _ (by

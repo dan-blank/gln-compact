@@ -7,11 +7,9 @@ import Functoriality.SmallRank.ClassFieldTheory.CMHeckeCharacters.PrescribedNorm
 import Functoriality.SmallRank.PadicGroups.SupercuspidalCongruences.PadicWeight
 import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.Rationality
 import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.HeckePolynomialLimits
-import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.TraceField
 import Functoriality.SmallRank.GaloisRepresentations.Patching.Statement
 import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.FrobeniusElements
 import Functoriality.SmallRank.GaloisRepresentations.Patching.IndexTwoSubgroups
-import Functoriality.SmallRank.Statements.GaloisRepresentations.HeckePolynomialRationality
 import Functoriality.SmallRank.GaloisRepresentations.Patching.QuadraticFields
 import Functoriality.SmallRank.Assembly.UnitaryGroups.GaloisRepresentations
 import Functoriality.SmallRank.TraceFormula.UnitarySpectralSide.FromTwistedTraceFormula
@@ -593,181 +591,6 @@ end UnitaryTraceFormula
 end
 end
 section
-open scoped NumberField Matrix Classical
-open NumberField Polynomial Filter
-open AdelicSymplecticBasics (Pl Fv)
-open UnitaryLift (cP)
-open AutomorphicRepresentationsGL (Cusp CycExt)
-open CharactersWithLocalConditions WeilDeligneTheory
-open AutomorphyLiftingStatement hiding Pl
-open UnitaryBaseChange
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace UnitaryTraceFormula
-namespace RationalityImaginaryTower
-open AutomorphicRepresentationsGL.GaloisRepresentationBasics UnitarySimilitudeShimura.FromSplitPrimes
-open CharactersWithLocalConditions (exists_frob)
-
-theorem rat_split (I : SpectralInputs) (hDn : Down) (hR : DefiniteFormHeckeRationality) {k' E₀ : Fld} [NumberField k'] [IsCMField k'] {N p : ℕ} (hN : 0 < N)
-    (hBl : IsLargeBaseField k' E₀ N p) (P : Cusp k' (Fin N)) (hrc : P.IsRegularAlgebraicConjSelfDual) (hsph : SphIn P) :
-    ∃ M : Subfield ℂ, FiniteDimensional ℚ M ∧ ∀ w : Pl k', cP w ≠ w → (P.loc w).Sph → ∀ j,
-      (NormalizedHeckePolynomial N w (AutomorphicTensorProduct.sat (P.loc w))).coeff j ∈ M := by
-  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN.ne'
-  obtain ⟨⟨a, ha⟩, hc⟩ := id hrc
-  have un : P.Unitary := AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers.unitary_of_RACSDC hrc
-  have cj := UnitarySimilitudeShimura.HeckePolynomialTransfer.weight_conjugate_eq_neg_rev hc ha
-  obtain ⟨l, hl⟩ := AttachedGaloisRepresentation.exists_algebraicWeight_of_antitone I (k := k') (n := n) (fun i => a (AutomorphicRepresentationsGL.coE i)) fun i => (ha _).1
-  have e : l.a = a := AttachedGaloisRepresentation.a_eq l.cj cj fun i => congrFun hl i
-  obtain ⟨D⟩ := AttachedGaloisRepresentation.ex_df I l
-  have coh : Coh l.a P := e.symm ▸ ⟨un, hc, ha⟩
-  obtain ⟨Y, irr, sph, bc⟩ := hDn k' n (AttachedGaloisRepresentation.baseFieldCondition_pred hBl.2.1) l D P coh hsph
-  obtain ⟨M, fM, hM⟩ := hR k' n l D Y hBl.2.1.1.1 irr sph
-  exact ⟨M, fM, fun w hw hs j => hM w _ hw (bc.2.2 w hw) hs j⟩
-
-variable {p : ℕ} [Fact p.Prime]
-
-lemma map_s (ι : Ql p ≃+* ℂ) (s : ℂ ≃+* ℂ) {A : (Ql p)[X]} {H : ℂ[X]} (h : A.map (ι.trans s.symm).toRingHom = H) :
-    A.map ι.toRingHom = H.map s.toRingHom := by
-  subst h
-  rw [Polynomial.map_map]
-  congr 1
-  ext x
-  simp
-
-theorem tr_eq (hL : PlaceSplittingProperties) {k k' E₀ : Fld} [NumberField k] [IsCMField k] [NumberField k'] [IsCMField k'] {N : ℕ}
-    {P : Cusp k (Fin N)} {P' : Cusp k' (Fin N)} (hle : k ≤ k') (hE : ImaginaryQuadratic E₀) (hE' : E₀ ≤ k') (bc : HeckePolynomialsAgreeDegreeOne P P')
-    {M : Subfield ℂ} (hM : ∀ w : Pl k', cP w ≠ w → (P'.loc w).Sph → ∀ j, (NormalizedHeckePolynomial N w (AutomorphicTensorProduct.sat (P'.loc w))).coeff j ∈ M)
-    (T₀ : Finset ℕ) (hT : ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w), Off T₀ v.P → (P.loc w).Sph)
-    (ι : Ql p ≃+* ℂ) (s : ℂ ≃+* ℂ) (hs : ∀ a ∈ M, s a = a) {r r' : Rep N (Ol p)}
-    (hr : IsRep (Gal k) r) (hr' : IsRep (Gal k) r')
-    (f : ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w), w ∉ ovP k p → (P.loc w).Sph → UnitarySimilitudeShimura.HasFrobeniusCharpoly ι k v.P r (NormalizedHeckePolynomial N w (AutomorphicTensorProduct.sat (P.loc w))))
-    (f' : ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w), w ∉ ovP k p → (P.loc w).Sph →
-      UnitarySimilitudeShimura.HasFrobeniusCharpoly (ι.trans s.symm) k v.P r' (NormalizedHeckePolynomial N w (AutomorphicTensorProduct.sat (P.loc w)))) {g} (hg : g ∈ Gal k') :
-    (gen r g).val.trace = (gen r' g).val.trace := by
-  have l' : Gal k' ≤ Gal k := Gal_anti hle
-  refine tr_deg1 (WeilDeligneTheory.chebotarev ClassFieldsTheory.chebotarev_holds₂) ⟨hr.1.mono l', hr.2.mono l'⟩ ⟨hr'.1.mono l', hr'.2.mono l'⟩ (insert p T₀) ?_ hg
-  intro Q hQ hOff hDec φ hφ
-  obtain ⟨w, v, rfl⟩ := (hL.2.2.1 k).1 Q hQ
-  obtain ⟨w', v', e'⟩ := (hL.2.2.1 k').1 v.P hQ
-  have hF : IsFrob k v.P φ := ((frob_iff hle hQ fun x hx => hDec hx.1).2 φ).1 hφ
-  have hw : w ∉ ovP k p := fun h => hOff p (Finset.mem_insert_self _ _) Fact.out (((hL.2.2.1 k).2.2.2.1 w v p).1 h)
-  have hsp : (P.loc w).Sph := hT w v fun l hl => hOff l (Finset.mem_insert_of_mem hl)
-  obtain ⟨s', eH⟩ := bc v.P hDec w v w' v' rfl e' hsp
-  have hc : cP w' ≠ w' := by
-    have h := hL.2.1 k' E₀ w' v' hE hE'
-    exact h.2 (h.1 (e' ▸ hDec.trans (Gal_anti hE')))
-  have h1 := (f w v hw hsp).2 φ hF
-  have h2 := map_s ι s ((f' w v hw hsp).2 φ hF)
-  have h3 : (NormalizedHeckePolynomial N w (AutomorphicTensorProduct.sat (P.loc w))).map s.toRingHom = NormalizedHeckePolynomial N w (AutomorphicTensorProduct.sat (P.loc w)) := by
-    ext j
-    rw [Polynomial.coeff_map]
-    exact hs _ (eH ▸ hM w' hc s' j)
-  exact Polynomial.map_injective ι.toRingHom ι.injective (by rw [h1, h2, h3])
-
-theorem rat_off (hQ : QuadraticStepExistence) (hB : RamifiedCuspidalBaseChange) (hL : PlaceSplittingProperties) (hD : ConjugateSelfDualPolarisation) (I : SpectralInputs) (hDn : Down) (hR : DefiniteFormHeckeRationality) (hG : WeakGaloisRepresentationsOfCuspForms)
-    (ι : Ql p ≃+* ℂ) {k : Fld} [NumberField k] [IsCMField k] {N : ℕ} (hN : 0 < N) (P : Cusp k (Fin N)) (hrc : P.IsRegularAlgebraicConjSelfDual) :
-    ∃ M : Subfield ℂ, FiniteDimensional ℚ M ∧ ∀ w : Pl k, w ∉ ovP k p → (P.loc w).Sph → ∀ j,
-      (NormalizedHeckePolynomial N w (AutomorphicTensorProduct.sat (P.loc w))).coeff j ∈ M := by
-  obtain ⟨E₀, k', i1, i2, P', hle, rc', sp', bl, bc⟩ := tower ι hQ hB hL hD hN P hrc
-  obtain ⟨M', fM, hM⟩ := rat_split I hDn hR hN bl P' rc' sp'
-  have hfin := GaloisPatchingCM.finite_not_spherical hD p ι hN hrc
-  obtain ⟨T₀, -, -, hT3⟩ := (hL.2.2.1 k).2.2.2.2 _ hfin
-  have hT : ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w), Off T₀ v.P → (P.loc w).Sph := fun w v h => by
-    by_contra hn
-    exact hT3 w v h hn
-  have fk' : FiniteDimensional ℚ k' := inferInstance
-  obtain ⟨L, fL, lL, nL, -⟩ := exists_normal' fk'
-  have : (Gal L).Normal := ⟨fun h hh g => nL g h hh⟩
-  have := finiteIndex_gal_of_finiteDimensional L
-  have lk : k ≤ L := hle.trans lL
-  have lC : Gal L ≤ Gal k := Gal_anti lk
-  choose r hr using fun s : ℂ ≃+* ℂ => hG k p (ι.trans s.symm) N P hN hrc
-  let r₀ : Rep N (Ol p) := (hG k p ι N P hN hrc).choose
-  obtain ⟨h₁, h₂, -, h₄⟩ := (hG k p ι N P hN hrc).choose_spec
-  have good : ∀ s : ℂ ≃+* ℂ, (∀ a ∈ M', s a = a) → Gd (Gal k) (Gal L) (gen r₀) (gen (r s)) := fun s hs => by
-    refine ⟨hom_gen (hr s).1.1, ?_⟩
-    exact iso_tr (h₁.1.mono lC) ((hr s).1.1.mono lC) (cliff N p k L _ fL lk (hom_gen h₁.1) h₂)
-      (cliff N p k L _ fL lk (hom_gen (hr s).1.1) (hr s).2.1) fun g hg =>
-      tr_eq hL hle bl.1.iq bl.1.le bc hM T₀ hT ι s hs h₁ (hr s).1 h₄ (hr s).2.2.2 (Gal_anti lL hg)
-  obtain ⟨Ix, _, x, hx, det⟩ := tr_det (Gal k) (Gal L) lC (gen r₀)
-  let V : Ix → Set (Ql p) := fun i => {t | ∃ R, Gd (Gal k) (Gal L) (gen r₀) R ∧ t = (R (x i)).val.trace}
-  have fV : ∀ i, Finite (V i) := fun i => (tr_fin _ _ _ (hx i)).to_subtype
-  let X : Set ℂ := {y | ∃ (w : Pl k) (j : ℕ), w ∉ ovP k p ∧ (P.loc w).Sph ∧ y = (NormalizedHeckePolynomial N w (AutomorphicTensorProduct.sat (P.loc w))).coeff j}
-  let c : (ℂ ≃+* ℂ) → Option (∀ i, V i) := fun s => if h : ∀ a ∈ M', s a = a then
-    some fun i => ⟨_, gen (r s), good s h, rfl⟩ else none
-  obtain ⟨M, fM', hX⟩ := fld_of M' fM X c (by
-    intro s t hs ht e y hy
-    obtain ⟨w, j, hw, hsp, rfl⟩ := hy
-    have e1 : ∀ i, (gen (r s) (x i)).val.trace = (gen (r t) (x i)).val.trace := fun i => by
-      simp only [c, dif_pos hs, dif_pos ht, Option.some.injEq] at e
-      exact congrArg Subtype.val (congrFun e i)
-    have e2 := det _ _ (good s hs) (good t ht) e1
-    obtain ⟨X', hX'⟩ := iso_tr (hr s).1.1 (hr t).1.1 (hr s).2.1 (hr t).2.1 e2
-    let v : UnitarySimilitudeShimura.Over k w := Classical.choice ((hL.2.2.1 k).2.2.1 w)
-    have := v.max
-    obtain ⟨φ, hφ⟩ := exists_frob k v.P
-    have c1 := map_s ι s (((hr s).2.2.2 w v hw hsp).2 φ hφ)
-    have c2 := map_s ι t (((hr t).2.2.2 w v hw hsp).2 φ hφ)
-    have e3 : (gen (r t) φ⁻¹).val.charpoly = (gen (r s) φ⁻¹).val.charpoly := by
-      rw [hX' _ (inv_mem hφ.1)]
-      exact charpoly_mul_mul_inv X' _
-    rw [e3, c1] at c2
-    have := congrArg (fun f => Polynomial.coeff f j) c2
-    simpa [Polynomial.coeff_map] using this)
-  exact ⟨M, fM', fun w hw hs j => hX ⟨w, j, hw, hs, rfl⟩⟩
-
-theorem ratW_of (hQ : QuadraticStepExistence) (hB : RamifiedCuspidalBaseChange) (hL : PlaceSplittingProperties) (hD : ConjugateSelfDualPolarisation) (I : SpectralInputs) (hDn : Down) (hR : DefiniteFormHeckeRationality) (hG : WeakGaloisRepresentationsOfCuspForms) : CuspFormHeckeRationality := by
-  intro k _ _ N P hN hrc
-  have f2 : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  have f3 : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-  obtain ⟨ι₂⟩ := CellEstimates.HeckeCongruences.exists_iota 2
-  obtain ⟨ι₃⟩ := CellEstimates.HeckeCongruences.exists_iota 3
-  obtain ⟨M₂, a₂, h₂⟩ := rat_off hQ hB hL hD I hDn hR hG ι₂ hN P hrc
-  obtain ⟨M₃, a₃, h₃⟩ := rat_off hQ hB hL hD I hDn hR hG ι₃ hN P hrc
-  have n₂ : NumberField M₂ := { to_charZero := inferInstance, to_finiteDimensional := a₂ }
-  have n₃ : NumberField M₃ := { to_charZero := inferInstance, to_finiteDimensional := a₃ }
-  obtain ⟨M, fM, hM⟩ := UnitaryBaseChange.ClozelConjugateForm.fld ((M₂ : Set ℂ) ∪ M₃) ((M₂ →+* ℂ) × (M₃ →+* ℂ))
-    (fun s => ((s : ℂ →+* ℂ).comp M₂.subtype, (s : ℂ →+* ℂ).comp M₃.subtype)) (by
-    intro s t e x hx
-    rcases hx with hx | hx
-    · exact congrArg (fun f : M₂ →+* ℂ => f ⟨x, hx⟩) (congrArg Prod.fst e)
-    · exact congrArg (fun f : M₃ →+* ℂ => f ⟨x, hx⟩) (congrArg Prod.snd e))
-  refine ⟨M, fM, fun w hs j => ?_⟩
-  by_cases h : w ∈ ovP k 2
-  · have h3 : w ∉ ovP k 3 := fun h' => w.isPrime.ne_top ((Ideal.eq_top_iff_one _).2 (by
-      have e : ((3 : ℕ) : 𝓞 k) - ((2 : ℕ) : 𝓞 k) = 1 := by norm_num
-      rw [← e]
-      exact w.asIdeal.sub_mem h' h))
-    exact hM (Or.inr (h₃ w h3 hs j))
-  · exact hM (Or.inl (h₂ w h hs j))
-end RationalityImaginaryTower
-end UnitaryTraceFormula
-end
-end
-section
-open NumberField
-noncomputable section
-namespace UnitaryTraceFormula
-theorem rationalityWeakReduction_holds₂ : RationalityWeakReduction := fun I hD hR hG => RationalityImaginaryTower.ratW_of qF bCQ pLC conjugateSelfDualPolarisation_holds₃ I hD hR hG
-open WeakGaloisSubfieldModel in
-theorem rational_of (g : CuspFormHeckeRationality) : Rational := by
-  intro K _ _ _ f hr hc
-  obtain ⟨L, nf, e, E, h⟩ := HilbertGaloisRepresentation.ContragredientRepresentation.exists_pair K
-  have cm : IsCMField L := GT.Tr.cm_of e.symm
-  obtain ⟨P, hU, hs, hi⟩ := model1 e f
-  have rc : P.IsRegularAlgebraicConjSelfDual := ⟨regularAlgebraic_of_regAlg e f P hi hr, conj_eq_dual_of_conjSelfDual e f P hU hs hc⟩
-  obtain ⟨M, fM, hM⟩ := g L f.n P f.pos rc
-  refine ⟨M, fM, fun v a ha j => ?_⟩
-  obtain ⟨p, q⟩ := hs v a ha
-  have hq : SymplecticTransfer.qv (AutomorphicRepresentationsGL.plE e.symm v) = RamanujanSelberg.q v := (AutomorphicRepresentationsGL.Over.residue_card_eq_of_over (AutomorphicRepresentationsGL.over_placeTransport e.symm v)).symm
-  have hq0 : 0 ≤ RamanujanSelberg.q v := Nat.cast_nonneg _
-  have := hM _ p j
-  rwa [q, NormalizedHeckePolynomial, hq, cpow_half_eq_sqrt_pow f.pos hq0] at this
-end UnitaryTraceFormula
-end
-end
-section
 namespace UnitaryTraceFormula
 theorem all_of (s : TwistedTraceFormula.TwistedTraceIdentityCMField) : GalWeak ∧ ConjSelfDualGaloisRep.GalWeak ∧ GaloisRepSelfDualTotallyReal ∧ GaloisRepPolarisableTotallyReal ∧ GaloisRepPolarisableCM :=
   have h := spec_of s
@@ -777,26 +600,18 @@ end
 section
 namespace UnitaryTraceFormula
 theorem SpectralExpansionConsequences.ratD (s : TwistedSpectralExpansion) : DefiniteFormHeckeRationality := rationalityDefiniteReduction_holds (SpectralExpansionConsequences.in1 s) locc'
-theorem SpectralExpansionConsequences.ratW (s : TwistedSpectralExpansion) : CuspFormHeckeRationality := rationalityWeakReduction_holds₂ (SpectralExpansionConsequences.in1 s) (SpectralExpansionConsequences.down s) (SpectralExpansionConsequences.ratD s) (SpectralExpansionConsequences.galW s)
-theorem rat_of (s : TwistedTraceFormula.TwistedTraceIdentityCMField) : Rational := rational_of (SpectralExpansionConsequences.ratW (spec_of s))
 end UnitaryTraceFormula
 end
 section
 namespace UnitaryTraceFormula
 theorem spec : TwistedSpectralExpansion := spec_of TwistedTraceFormula.spec
 theorem galWeak : GalWeak := (all_of TwistedTraceFormula.spec).1
-theorem galWeakB : ConjSelfDualGaloisRep.GalWeak := (all_of TwistedTraceFormula.spec).2.1
-theorem galWeakTR : GaloisRepSelfDualTotallyReal := (all_of TwistedTraceFormula.spec).2.2.1
-theorem galPolTR : GaloisRepPolarisableTotallyReal := (all_of TwistedTraceFormula.spec).2.2.2.1
-theorem galPolCM : GaloisRepPolarisableCM := (all_of TwistedTraceFormula.spec).2.2.2.2
-theorem rational : Rational := rat_of TwistedTraceFormula.spec
 namespace Top
 theorem in1 : SpectralInputs := SpectralExpansionConsequences.in1 spec
 theorem key : Key := SpectralExpansionConsequences.key spec
 theorem up : Up := SpectralExpansionConsequences.up spec
 theorem down : Down := SpectralExpansionConsequences.down spec
 theorem ev2 : EvenRankOccurrence := SpectralExpansionConsequences.ev2 spec
-theorem galD : GaloisRepresentationsOfDefiniteForms := SpectralExpansionConsequences.galD spec
 theorem galC : GaloisRepresentationsOfCuspForms := SpectralExpansionConsequences.galC spec
 theorem galW : WeakGaloisRepresentationsOfCuspForms := SpectralExpansionConsequences.galW spec
 theorem galoisTotallyRealSelfDual_holds₇ : GaloisTotallyRealSelfDual := SpectralExpansionConsequences.galoisTotallyRealSelfDual₂ spec
@@ -804,9 +619,6 @@ theorem upIrr : UpIrr := SpectralExpansionConsequences.upIrr spec
 theorem galoisPrincipalSeriesSplit_holds₉ : GaloisPrincipalSeriesSplit := SpectralExpansionConsequences.galoisPrincipalSeriesSplit₂ spec
 theorem galDall : GaloisDefiniteAllForms := SpectralExpansionConsequences.galDall spec
 theorem ratD : DefiniteFormHeckeRationality := SpectralExpansionConsequences.ratD spec
-theorem ratW : CuspFormHeckeRationality := SpectralExpansionConsequences.ratW spec
 end Top
-theorem main : GalWeak ∧ ConjSelfDualGaloisRep.GalWeak ∧ GaloisRepSelfDualTotallyReal ∧ GaloisRepPolarisableTotallyReal ∧ GaloisRepPolarisableCM ∧ Rational ∧ UnitaryFundamentalLemma ∧ UnitOrbitalIntegralBasics :=
-  ⟨galWeak, galWeakB, galWeakTR, galPolTR, galPolCM, rational, fl, unitOrbitalIntegralBasics_holds⟩
 end UnitaryTraceFormula
 end

@@ -120,8 +120,6 @@ theorem int_mul {A B : LocalMatrix₅ w N} (hA : IsIntegralLocalMatrix₂ A) (hB
   intro i j
   rw [← integralLift_map A hA, ← integralLift_map B hB, ← Matrix.map_mul]
   exact (mem_O w).1 ((lfO A hA * lfO B hB) i j).2
-theorem int_one : IsIntegralLocalMatrix₂ (1 : LocalMatrix₅ w N) := fun i j => by
-  by_cases h : i = j <;> simp [Matrix.one_apply, h]
 theorem mem_K_of {g : GLw w N} (h : IsIntegralLocalMatrix₂ g.val) (hd : Valued.v g.val.det = 1) : g ∈ KOs w N := by
   refine CC.mem_integralGL_iff.2 ⟨h, ?_⟩
   intro i j
@@ -183,8 +181,6 @@ theorem mem_sa_of {g : GLw w N} {S : Submodule (kk w) (ResidueVector₃ w N)} {v
   Submodule.mem_map_of_mem h
 theorem va_mul_apply {g h : GLw w N} (hg : g ∈ KOs w N) (hh : h ∈ KOs w N) (v : ResidueVector₃ w N) : va (g * h) v = va g (va h v) := by
   simp [va, Units.val_mul, bar_mul (K_int hg) (K_int hh), Matrix.mulVec_mulVec]
-theorem va_inv_va {g : GLw w N} (hg : g ∈ KOs w N) (v : ResidueVector₃ w N) : va g⁻¹ (va g v) = v := by
-  rw [← va_mul_apply (inv_mem hg) hg, inv_mul_cancel]; simp [va, Units.val_one, bar_one]
 theorem va_va_inv {g : GLw w N} (hg : g ∈ KOs w N) (v : ResidueVector₃ w N) : va g (va g⁻¹ v) = v := by
   rw [← va_mul_apply hg (inv_mem hg), mul_inv_cancel]; simp [va, Units.val_one, bar_one]
 theorem mem_sa {g : GLw w N} (hg : g ∈ KOs w N) {S : Submodule (kk w) (ResidueVector₃ w N)} {v : ResidueVector₃ w N} :
@@ -481,7 +477,6 @@ theorem stabilizes_line_iff_valuation_lt_one {g : GLw w N} (hg : g ∈ KOs w N) 
     have : b = 0 := Fin.val_eq_zero_iff.1 (by omega)
     subst this
     exact h a fun e => by subst e; rw [Fin.val_eq_zero_iff.2 rfl] at ha; omega
-theorem one_le : 1 ≤ N := Nat.one_le_iff_ne_zero.2 (NeZero.ne N)
 theorem mem_parahoric_iff_stabilizes_line {g : GLw w N} : g ∈ ParahoricTrace₂.KPw w N ↔ g ∈ KOs w N ∧ sa g (StandardFlagSubspace₃ 1) ≤ StandardFlagSubspace₃ 1 := by
   constructor
   · intro h
@@ -660,7 +655,6 @@ variable [NeZero N]
 def Hh : ResidueSubspace w N := LinearMap.ker (LinearMap.proj 0)
 theorem mem_coordinateHyperplane {s : ResidueVector₃ w N} : s ∈ Hh (w := w) (N := N) ↔ s 0 = 0 := by simp [Hh]
 def e0 : ResidueVector₃ w N := Pi.single 0 1
-theorem e0_zero : (e0 : ResidueVector₃ w N) 0 = 1 := by simp [e0]
 theorem val_ne {j : Fin N} : 1 ≤ j.val ↔ j ≠ 0 := by
   rw [Nat.one_le_iff_ne_zero, ne_eq, ne_eq, Fin.val_eq_zero_iff]
 theorem mem_E1 {s : ResidueVector₃ w N} : s ∈ StandardFlagSubspace₃ (w := w) (N := N) 1 ↔ ∀ j, j ≠ 0 → s j = 0 :=

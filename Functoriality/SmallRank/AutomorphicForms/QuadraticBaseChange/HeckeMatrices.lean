@@ -61,9 +61,5 @@ theorem splitImaginaryQuadraticTowerExists_holds : QuadraticBaseChangeDatum.Spli
 
 theorem heckeT (hG : Glob) : QuadraticBaseChangeDatum.HeckeT := QuadraticRadicalTower.heckeT hG
 
-theorem maassBC_of' (hB : BC2) (hA2 : Arch2) (hN : WeakLiftNonSplitProperties) (hP1 : P1) (hG : Glob) (hE : LocalExponentBounds) (hWO : WeakLiftFormalProperties)
-    (hP : AutomorphicTensorProduct.Places) (hSF : AutomorphicTensorProduct.SplitF) : MaassBC :=
-  QuadraticBaseChangeDatum.maassBC_of hB hA2 hN hP1 hG hE hWO hP hSF splitImaginaryQuadraticTowerExists_holds (heckeT hG)
-
 end BaseChangeAndInduction
 end

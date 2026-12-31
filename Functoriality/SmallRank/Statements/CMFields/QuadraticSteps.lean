@@ -15,10 +15,6 @@ def doubleByTwist (χ : Hecke k) (v : AutomorphicTensorProduct.Pl k) (t : Multis
 def Pair (B : Finset (AutomorphicTensorProduct.Pl k)) (χ₁ χ₂ : Hecke k) : Prop := (∀ a, χ₁.χ a ^ 2 = 1 ∧ χ₂.χ a ^ 2 = 1) ∧
   (∀ v ∈ B, TrivAt χ₁ v ∧ TrivAt χ₂ v) ∧ ∃ p₁ ∉ B, ∃ p₂ ∉ B, ¬ χ₁.Unr p₁ ∧ χ₂.Unr p₁ ∧ χ₁.Unr p₂ ∧ ¬ χ₂.Unr p₂
 end
-def Quartering : Prop := ∀ (k : Fld) [NumberField k] (t : AutomorphicTensorProduct.Pl k → Multiset ℂ) (P : Finset (AutomorphicTensorProduct.Pl k) → Isob k → Prop),
-  (∀ B B' X, B ⊆ B' → P B' X → P B X) →
-  (∀ B : Finset (AutomorphicTensorProduct.Pl k), ∃ χ₁ χ₂ X, Pair B χ₁ χ₂ ∧ P B X ∧ ∀ᶠ v in cofinite, satI X v = doubleByTwist χ₁ v (doubleByTwist χ₂ v (t v))) →
-  ∃ U : Isob k, ∀ B : Finset (AutomorphicTensorProduct.Pl k), ∃ χ₁ χ₂, Pair B χ₁ χ₂ ∧ P B (dbl χ₁ (dbl χ₂ U))
 def IsTotallyRealOrCM₂ (F : Fld) [NumberField F] : Prop := IsTotallyReal F ∨ IsCMField F
 structure QuadraticTowerSquare (F : Fld) [NumberField F] where
   E : Fld
@@ -54,11 +50,6 @@ def ComplexPrincipalSeriesFamily : Prop := ∀ (k : Fld) [NumberField k] [IsTota
   (∀ w x, (ω.co w x : ℂ) = chC (∑ i, l w i) (∑ i, z w i) x) → ∃ (𝒲 : _) (c : ℂ), c ≠ 0 ∧ WhittakerFamily (n := n) ω 𝒲 ∧
   ∀ (ρ : Cusp k (Fin n)) e' u' l' z', ρ.Unitary → TpA ρ → RankinSelbergTheory.Ind ρ e' u' l' z' →
     ArchFE 𝒲 ρ α fun s => c * ∏ w, ∏ i, ∏ j, gC (l w i + l' w j) (z w i + z' w j) s
-def RealInducedFamily : Prop := ∀ (k : Fld) [NumberField k] [IsTotallyReal k] (m n : ℕ) (l : RP k → Fin m → ℤ) (z : RP k → Fin m → ℂ)
-  (α : ℝ) (ω : Hecke k), 0 < n → n + 1 = 2 * m → UH ω → (∀ w i, |(z w i).re| ≤ α) → α < 1 / 2 →
-  (∀ w x, (ω.re w x : ℂ) = chR (∑ i, ((l w i).natAbs + 1)) (2 * ∑ i, z w i) x) → ∃ (𝒲 : _) (c : ℂ), c ≠ 0 ∧ WhittakerFamily (n := n) ω 𝒲 ∧
-  ∀ (ρ : Cusp k (Fin n)) e' u' l' z', ρ.Unitary → TpA ρ → RankinSelbergTheory.Ind ρ e' u' l' z' →
-    ArchFE 𝒲 ρ α fun s => c * ∏ w, ∏ i, ∏ j, gC (l w i) (z w i + u' w j) s
 def Q2 (P : ∀ (k k' : Fld) [NumberField k] [NumberField k'] [IsCMField k'] s σ η, CycExt k k' 2 s σ η → Prop) : Prop :=
   ∀ (k k' : Fld) [NumberField k] [NumberField k'] [IsCMField k'] s σ η (C : CycExt k k' 2 s σ η), IsTotallyRealOrCM₂ k → P k k' s σ η C
 def InfinitesimalCharBaseChange : Prop := Q2 fun k k' _ _ _ _ _ _ C => IsTotallyReal k → ∀ (n : ℕ) (hn : 0 < n) (ρ : Cusp k (Fin n)) (T : Cusp k' (Fin n))

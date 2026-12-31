@@ -45,10 +45,6 @@ theorem IsLocallySmooth.rd (h : IsLocallySmooth L f) (Y) : IsLocallySmooth L (Ri
   let ⟨F, a, b⟩ := h x
   ⟨fun M => fderiv ℝ F M (M * Y.1), (a.fderiv_right (m := (⊤ : ℕ∞)) le_rfl).clm_apply (contDiff_id.mul contDiff_const),
     b.eventually_nhds.mono fun _ e => (hdR a e Y).deriv⟩
-theorem IsLocallySmooth.ld (h : IsLocallySmooth L f) (Y) : IsLocallySmooth L (LeftDerivative₂ L Y f) := fun x =>
-  let ⟨F, a, b⟩ := h x
-  ⟨fun M => fderiv ℝ F M (Y.1 * M), (a.fderiv_right (m := (⊤ : ℕ∞)) le_rfl).clm_apply (contDiff_const.mul contDiff_id),
-    b.eventually_nhds.mono fun _ e => (hdL a e Y).deriv⟩
 theorem IsLocallySmooth.comp2 (h : IsLocallySmooth L f) (h' : IsLocallySmooth L f') {Θ : E × E' → E''} (hΘ : ContDiff ℝ (⊤ : ℕ∞) Θ) :
     IsLocallySmooth L fun x => Θ (f x, f' x) := fun x =>
   let ⟨F, a, b⟩ := h x

@@ -110,8 +110,6 @@ def StrictLocalizationExistsUnique : Prop := ∀ (κ : Type) [Field κ] [IsAlgCl
   ∀ ⦃R R' : Type⦄ [CommRing R] [IsLocalRing R] [CommRing R'] [IsLocalRing R'] (s : A →+* R) (s' : A →+* R') (r r'),
     IsStrictLocalizationAt x R s r → IsStrictLocalizationAt x R' s' r' →
     ∃ θ : R ≃+* R', θ.toRingHom.comp s = s' ∧ (r'.comp (IsLocalRing.residue R')).comp θ.toRingHom = r.comp (IsLocalRing.residue R)
-def StrictLocalizationEtale : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ] ⦃A B : Type⦄ [CommRing A] [CommRing B] (p : A →+* B), p.Etale →
-  ∀ (x : B →+* κ) ⦃R : Type⦄ [CommRing R] [IsLocalRing R] (s : B →+* R) (r), IsStrictLocalizationAt x R s r → IsStrictLocalizationAt (x.comp p) R (s.comp p) r
 def StDepth : Prop := (∀ ⦃R : Type⦄ [CommRing R] [IsLocalRing R] (I : Ideal R) (a₁ a₂ : R), a₁ ∈ I → a₂ ∈ I →
     IsSMulRegular R a₁ → IsSMulRegular (R ⧸ Ideal.span {a₁}) a₂ →
     ∀ W : (Sp R).Opens, (W : Set (Sp R)) = (PrimeSpectrum.zeroLocus (I : Set R))ᶜ →
@@ -954,29 +952,8 @@ theorem proEt_lift {κ A R L : Type} [Field κ] [CommRing A] [CommRing R] [CommR
   rw [← hz]
   exact hall i t
 
-theorem proEt_comp {T S S' : SmallScheme₂} {s : T ⟶ S} (hs : IsProEt s) (q : S ⟶ S') [Etale q] [IsAffineHom q] :
-    IsProEt (s ≫ q) := by
-  obtain ⟨I, _, _, F, π, ⟨hl⟩, hF⟩ := hs
-  refine ⟨I, inferInstance, inferInstance, F ⋙ Over.map q, ((Over.map q).mapCone (Cone.mk _ π)).π, ?_, fun i => ?_⟩
-  · have : IsConnected I := IsCofiltered.isConnected I
-    have h1 := isLimitOfPreserves (Over.forget S) hl
-    exact ⟨isLimitOfReflects (Over.forget S') h1⟩
-  · have := (hF i).1
-    have := (hF i).2
-    exact ⟨inferInstanceAs (Etale ((F.obj i).hom ≫ q)), inferInstanceAs (IsAffineHom ((F.obj i).hom ≫ q))⟩
-
 end ProEtaleLifting
 open EtaleHenselLifting RingHomOfAffinePoint ProEtaleLifting
-
-theorem strictLocalizationEtale_holds : StrictLocalizationEtale := by
-  intro κ _ _ A B _ _ p hp x R _ _ s r ⟨h1, h2, h3⟩
-  refine ⟨h1, ?_, ?_⟩
-  · have : Etale (specMapOfRingHom₂ p) := by
-      rw [HasRingHomProperty.Spec_iff (P := @Etale)]
-      exact hp
-    rw [← spm_comp_spm₂]
-    exact proEt_comp h2 (specMapOfRingHom₂ p)
-  · rw [← RingHom.comp_assoc, h3]
 
 theorem strictLocalizationExistsUnique_holds : StrictLocalizationExistsUnique := by
   intro κ _ _ A _ x

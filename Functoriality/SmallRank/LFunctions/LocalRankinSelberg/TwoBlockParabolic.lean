@@ -49,14 +49,9 @@ theorem low_dec {y : Matrix (Fin p) (Fin q) A} {a : GL (Fin p) A} {b : GL (Fin q
   simp (disch := omega) only [blockUnipotent_val₂, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, transpose_shiftedInclusion_mul_self, transpose_shiftedInclusion_mul_eq_zero, transpose_shiftedInclusion_mul_cancel, Matrix.mul_one,
       Matrix.one_mul, Matrix.mul_zero, zero_add, add_zero, bk] at r1 r2 ⊢
   exact ⟨r1, r2⟩
-omit h in
-theorem parabolicElement_one : pe n (1 : GL (Fin p) A) (1 : GL (Fin q) A) 0 = 1 := by simp [pe, blockUnipotent_zero₃]
-theorem det_pe_eq_mul (a : GL (Fin p) A) (b : GL (Fin q) A) (x) : (pe n a b x).val.det = a.val.det * b.val.det := by
-  simp only [pe, Units.val_mul, det_mul, det_blockUnipotent₂, det_blockEmbed (show q + p ≤ n by omega), det_blockEmbed (show 0 + q ≤ n by omega), mul_one]
 end
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n p q : ℕ}
 def TwoBlockParabolic (v : Pl F) (n q : ℕ) : Subgroup (GG n v) := weightParabolicGL v fun a : Fin n => if a.val < q then 1 else 0
-theorem isClosed_PU : IsClosed (TwoBlockParabolic v n q : Set (GG n v)) := (glD v (Fin n)).P_closed _
 theorem mem_twoBlockParabolic_iff_entries {g : GG n v} : g ∈ TwoBlockParabolic v n q ↔ ∀ a b : Fin n, b.val < q → q ≤ a.val → g.val a b = 0 :=
   forall₂_congr fun a b => by dsimp only; split_ifs <;> simp [*] <;> (intros; omega)
 variable (h : p + q = n)
@@ -1604,8 +1599,6 @@ def whS (hc : Continuous χ) (h1 : χ ≠ 1) {ρ : Rp (GG n v)} (g : ρ.Good) : 
     · obtain ⟨c, rfl⟩ := whittaker_functional_unique hc h1 g.1 g.2 a a' z
       exact ⟨l, a, y + c • y', funext fun g => by simp⟩
 def kk (β : Blocks m) (i : ℕ) : ℕ := (Finset.univ.filter fun a => (β.blk a).val = i).card
-theorem blockSize_eq_card (i : Fin β.r) : kk β i = Fintype.card (β.B i) := by
-  rw [kk, Fintype.card_subtype]; simp [Fin.ext_iff]
 theorem os_kk_eq_card_filter (i) : os (kk β) i = (Finset.univ.filter fun a => (β.blk a).val < i).card := by
   induction i with
   | zero => simp [os]

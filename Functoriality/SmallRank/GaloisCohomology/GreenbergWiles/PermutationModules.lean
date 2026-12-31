@@ -19,7 +19,6 @@ variable {ρ}
 def GroupRingModuleOfRep.val (x : GroupRingModuleOfRep ρ) : M := x
 def GroupRingModuleOfRep.mk (ρ : Γ →* Module.End ℤ M) (m : M) : GroupRingModuleOfRep ρ := m
 theorem GroupRingModuleOfRep.val_mk (m : M) : (GroupRingModuleOfRep.mk ρ m).val = m := rfl
-theorem GroupRingModuleOfRep.mk_val (x : GroupRingModuleOfRep ρ) : GroupRingModuleOfRep.mk ρ x.val = x := rfl
 theorem GroupRingModuleOfRep.ext {x y : GroupRingModuleOfRep ρ} (h : x.val = y.val) : x = y := h
 theorem GroupRingModuleOfRep.val_add (x y : GroupRingModuleOfRep ρ) : (x + y).val = x.val + y.val := rfl
 theorem GroupRingModuleOfRep.val_zero : (0 : GroupRingModuleOfRep ρ).val = 0 := rfl

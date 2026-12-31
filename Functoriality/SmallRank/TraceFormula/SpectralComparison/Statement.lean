@@ -188,7 +188,6 @@ def FiniteAdelesTrivialAt (S : Finset (Pl K)) : Subgroup (GA K (Fin n)) where
   mul_mem' := fun {a b} ha hb => ⟨by simp [ha.1, hb.1], fun u hu => by simp [ha.2 u hu, hb.2 u hu]⟩
   one_mem' := ⟨rfl, fun u _ => map_one _⟩
   inv_mem' := fun {a} ha => ⟨by simp [ha.1], fun u hu => by simp [ha.2 u hu]⟩
-theorem mem_Cs {S : Finset (Pl K)} {x : GA K (Fin n)} : x ∈ FiniteAdelesTrivialAt S ↔ x.1 = 1 ∧ ∀ u ∈ S, cp u x.2 = 1 := Iff.rfl
 theorem component_eq_one_of_mem_away {S : Finset (Pl K)} (k : FiniteAdelicGLAwayFrom₂ n S) {u} (h : u ∈ S) : cp u k.1 = 1 := by
   have := k.2
   simp only [FiniteAdelicGLAwayFrom₂, Subgroup.mem_iInf] at this

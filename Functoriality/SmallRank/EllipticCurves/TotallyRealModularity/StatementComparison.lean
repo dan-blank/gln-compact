@@ -207,23 +207,10 @@ theorem hw : EntireOfModular := by
   rw [show (fun v : {v // v ∉ S} => (1 - a W v.1 * (q v.1 : ℂ) ^ (-s) + (q v.1 : ℂ) ^ (1 - 2 * s))⁻¹) = _ from funext e]
   exact this
 
-theorem textbookModularityOfMain_holds₂ : TextbookModularityOfMain := by
-  intro hM hA F _ _ _ E _
-  obtain ⟨-, ⟨hE, -⟩, hS⟩ := hM F E
-  refine ⟨hA F E, fun S hSg => ?_, fun hc => ?_⟩
-  · obtain ⟨L, hL, h⟩ := hE S fun v hv => by_contra fun hg => hv (hSg v hg)
-    exact ⟨L, hL, h⟩
-  · intro α β h1 h2 h3
-    have h := hS hc α β h1 h2 h3
-    have e : (∫ x in α..β, √(4 - x ^ 2) / (2 * Real.pi)) = ∫ x in α..β, 1 / (2 * Real.pi) * √(4 - x ^ 2) := by
-      congr 1; funext x; ring
-    rw [e]
-    exact h
 end TotallyRealModularity.ModularityStatementComparison
 namespace TotallyRealModularity
 theorem modEOf : ModEOf := ModularityStatementComparison.modE
 theorem hw1 : EntireOfModular := ModularityStatementComparison.hw
-theorem textbookModularityOfMain_holds : TextbookModularityOfMain := ModularityStatementComparison.textbookModularityOfMain_holds₂
 end TotallyRealModularity
 end
 end

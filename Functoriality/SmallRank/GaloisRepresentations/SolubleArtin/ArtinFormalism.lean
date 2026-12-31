@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.SolubleTransfers.Statement
 import Functoriality.SmallRank.Statements.SolubleTransfers.ArtinDedekind
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.IntermediateStatements
-import Functoriality.SmallRank.Statements.SolubleTransfers.FiniteHeightFields
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.OpenKernel
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.PermutationLFunction
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.EmbeddingsAndPrimes
@@ -28,30 +27,6 @@ section
 open NumberField IsDedekindDomain IntermediateField
 noncomputable section
 namespace SolubleTowers.TowerEquivalences
-
-def eqv {F K : Type} [Field F] [Field K] [Algebra F K] {E E' : IntermediateField F K} (h : E ≤ E') :
-    E' ≃+* extendScalars h where
-  toFun x := ⟨x.1, (mem_extendScalars h).2 x.2⟩
-  invFun x := ⟨x.1, (mem_extendScalars h).1 x.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-  map_add' _ _ := rfl
-
-theorem step {F K : Type} [Field F] [Field K] [Algebra F K] {E E' : IntermediateField F K}
-    (s : SolubleArtinTransfer.Step F K E E') : ∃ h : E ≤ E', IsGalois E (extendScalars h) ∧
-      (Module.finrank E (extendScalars h)).Prime := by
-  obtain ⟨h, hs⟩ := s
-  let := (IntermediateField.inclusion h).toRingHom.toAlgebra
-  obtain ⟨hg, -, hp⟩ : SolubleArtinTransfer.CycPrime E E' := hs
-  have hc : (algebraMap E (extendScalars h)).comp (RingEquiv.refl E : E →+* E) =
-      ((eqv h : E' ≃+* extendScalars h) : E' →+* extendScalars h).comp (algebraMap E E') := by
-    ext x; rfl
-  refine ⟨h, IsGalois.of_equiv_equiv (f := RingEquiv.refl E) (g := eqv h) hc, ?_⟩
-  rwa [← Algebra.finrank_eq_of_equiv_equiv (RingEquiv.refl E) (eqv h) hc]
-
-theorem tower {F K : Type} [Field F] [Field K] [Algebra F K] (h : SolubleArtinTransfer.FinHt F K) : IsTower F K :=
-  Relation.ReflTransGen.mono (r := SolubleArtinTransfer.Step F K) (fun _ _ s => step s) _ _ h
 
 def topEqv (A B : Type) [Field A] [Field B] [Algebra A B] :
     B ≃+* extendScalars (bot_le : (⊥ : IntermediateField A B) ≤ ⊤) where
@@ -96,55 +71,7 @@ theorem adm {F K L : Type} [Field F] [IsTotallyReal F] [Field K] [Algebra F K] [
     ext x
     exact DFunLike.congr_fun h x
 
-theorem conj {K : Type} [Field K] [NumberField K] {N : ℕ}
-    (ρ : Gal(AlgebraicClosure K/K) →* GL (Fin N) ℂ) (h : SolubleArtinTransfer.ConjSoluble ρ) :
-    Group.IsSolvable ((Subgroup.normalClosure
-      {c | ∃ φ : AlgebraicClosure K →+* ℂ, ComplexEmbedding.IsConj φ c}).map ρ) := by
-  set S : Set Gal(AlgebraicClosure K/K) :=
-    {c | ∃ φ : AlgebraicClosure K →+* ℂ, ComplexEmbedding.IsConj φ c} with hS
-  set T : Set ρ.range := {g : ρ.range | ∃ (c : Gal(AlgebraicClosure K/K))
-    (ι : AlgebraicClosure K →+* ℂ), (∀ z, ι (c z) = star (ι z)) ∧ g.1 = ρ c} with hT
-  have hi : ρ.rangeRestrict '' S = T := by
-    ext g
-    constructor
-    · rintro ⟨c, ⟨φ, hφ⟩, rfl⟩
-      exact ⟨c, φ, fun z => (congrArg (fun g : AlgebraicClosure K →+* ℂ => g z) hφ).symm, rfl⟩
-    · rintro ⟨c, ι, hι, hg⟩
-      exact ⟨c, ⟨ι, RingHom.ext fun z => (hι z).symm⟩, Subtype.ext hg.symm⟩
-  have e : (Subgroup.normalClosure S).map ρ.rangeRestrict = Subgroup.normalClosure T := by
-    rw [Subgroup.map_normalClosure _ _ ρ.rangeRestrict_surjective, hi]
-  have e2 : (Subgroup.normalClosure S).map ρ = (Subgroup.normalClosure T).map ρ.range.subtype := by
-    rw [← e, Subgroup.map_map]
-    rfl
-  rw [e2]
-  have : Group.IsSolvable (Subgroup.normalClosure T) := h
-  let m := Subgroup.equivMapOfInjective (Subgroup.normalClosure T) ρ.range.subtype
-    ρ.range.subtype_injective
-  exact Group.isSolvable_of_surjective (f := m.toMonoidHom) m.surjective
-
-theorem modular {K : Type} [Field K] [NumberField K] {N : ℕ}
-    {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin N) ℂ} (h : Automorphic ρ) : SolubleArtinTransfer.Modular ρ := by
-  obtain ⟨f, hn, hs, -⟩ := h
-  exact ⟨f, hn, fun v Φ hu => hs v Φ.P Φ.σ.1 Φ.prime Φ.lies.over.symm hu Φ.frob⟩
-
 end SolubleTowers.TowerEquivalences
-
-theorem SolubleTowers.solubleArtinTransfer_of_baseChange_towers_radical (h1 : SolubleTowers.BaseChange) (h2 : SolubleTowers.Towers) (h3 : SolubleTowers.Radical) :
-    SolubleArtinTransfer.SolubleArtinFiniteHeight ∧ SolubleArtinTransfer.ArtinSolubleConjugationClosure ∧ SolubleArtinTransfer.TensorProductFiniteHeight ∧ SolubleArtinTransfer.CyclicBaseChangeAndInduction := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro F K _ _ _ _ _ _ hf N ρ hc hi hs
-    obtain ⟨hA, hL⟩ := (h2 F K (SolubleTowers.TowerEquivalences.tower hf)).2.2 N ρ hc hi hs
-    exact ⟨SolubleTowers.TowerEquivalences.modular hA, hL⟩
-  · intro K _ _ _ N ρ hc hi hs
-    obtain ⟨hA, hL⟩ := h3 K N ρ hc hi (SolubleTowers.TowerEquivalences.conj ρ hs)
-    exact ⟨SolubleTowers.TowerEquivalences.modular hA, hL⟩
-  · intro F K _ _ _ _ _ _ hf f f'
-    obtain ⟨S, hr, he, -⟩ := (h2 F K (SolubleTowers.TowerEquivalences.tower hf)).1 f f'
-    exact ⟨S, hr, fun w a a' => he w a a'⟩
-  · intro F K L K' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hs hc
-    obtain ⟨h, -⟩ := h1 K K' (SolubleTowers.TowerEquivalences.adm (F := F) (L := L) hs)
-    obtain ⟨a, b⟩ := h (SolubleTowers.TowerEquivalences.one hc.1 hc.2.2)
-    exact ⟨b, a⟩
 
 end
 end

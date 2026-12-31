@@ -22,9 +22,6 @@ theorem qOrd_le_of_mem_pow [IsDedekindDomain B] {q : Ideal B} {x y : B} (h : ∀
 theorem qOrd_eq_of_mem_pow_iff₂ [IsDedekindDomain B] {q : Ideal B} {x y : B} (h : ∀ n : ℕ, x ∈ q ^ n ↔ y ∈ q ^ n) : qOrd q x = qOrd q y :=
   le_antisymm (qOrd_le_of_mem_pow fun n => (h n).1) (qOrd_le_of_mem_pow fun n => (h n).2)
 
-theorem qOrd_unit_mul₂ [IsDedekindDomain B] {q : Ideal B} {u : B} (hu : IsUnit u) (x : B) : qOrd q (u * x) = qOrd q x :=
-  qOrd_eq_of_mem_pow_iff₂ fun n => Ideal.unit_mul_mem_iff_mem _ hu
-
 theorem qOrd_mul₂ [IsDedekindDomain B] {q : Ideal B} [hq : q.IsPrime] (h0 : q ≠ ⊥) (x y : B) :
     qOrd q (x * y) = qOrd q x + qOrd q y := by
   simp only [qOrd, ← Ideal.span_singleton_mul_span_singleton]
@@ -181,13 +178,8 @@ def rhoAut (F : Fld) (g : G) (h : Stab F g) : RingAut (𝓞 F) := RingOfIntegers
 theorem coeInj {F : Fld} {a b : 𝓞 F} (h : ((a : F) : Qb) = ((b : F) : Qb)) : a = b :=
   RingOfIntegers.ext (Subtype.ext h)
 
-theorem coe_rhoAut (F : Fld) (g : G) (h : Stab F g) (z : 𝓞 F) : ((rhoAut F g h z : F) : Qb) = g ((z : F) : Qb) := rfl
-
 theorem rhoAut_mul₂ {F : Fld} {g g' : G} (h : Stab F g) (h' : Stab F g') :
     rhoAut F (g * g') (stab_mul h h') = rhoAut F g h * rhoAut F g' h' := RingEquiv.ext fun _ => coeInj rfl
-
-theorem rhoAut_of_mem_gal {F : Fld} {g : G} (h : Stab F g) (hg : g ∈ Gal F) (z : 𝓞 F) : rhoAut F g h z = z :=
-  coeInj ((IntermediateField.mem_fixingSubgroup_iff F g).1 hg _ (z : F).2)
 
 theorem stab_gal {k F : Fld} (hF : GalOver k F) {g : G} (hg : g ∈ Gal k) : Stab F g := by
   have key : ∀ g ∈ Gal k, ∀ z : Qb, z ∈ F → g z ∈ F := by
@@ -242,9 +234,6 @@ theorem rhoAut_trivial_mod_of_mem_inertia {F : Fld} {P : Ideal Zb} {g : G} (h : 
   exact hg _
 
 abbrev inclAlg {F F' : Fld} (h : F ≤ F') : Algebra F F' := (IntermediateField.inclusion h).toRingHom.toAlgebra
-
-theorem alg_coe {F F' : Fld} (h : F ≤ F') (m : 𝓞 F) :
-    letI := inclAlg h; (((algebraMap (𝓞 F) (𝓞 F') m : F') : Qb)) = ((m : F) : Qb) := rfl
 
 theorem qOrd_zero₂ {B : Type*} [CommRing B] (q : Ideal B) : qOrd q 0 = ⊤ := by
   rw [qOrd, Ideal.span_singleton_eq_bot.2 rfl, ← Ideal.zero_eq_bot, emultiplicity_zero]

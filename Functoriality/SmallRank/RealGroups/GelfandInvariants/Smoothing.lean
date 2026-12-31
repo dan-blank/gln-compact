@@ -51,8 +51,6 @@ theorem IsSymmetricBump.op_sa (v u : π.E) : ⟪h.op μ π v, u⟫_ℂ = ⟪v, h
     ← integral_inv_eq_self]
   refine integral_congr_ae (.of_forall fun g => ?_)
   simp only [inner_smul_right, map_mul, Complex.conj_ofReal, inner_conj_symm, h.sym, π.adj, inv_inv]
-theorem IsSymmetricBump.Cas_op_comm (v : SmoothVectors₄ S π) : (CasimirOnSmoothVectors S π ⟨_, h.op_mem_smoothVectors μ v.1⟩).1 = h.op μ π (CasimirOnSmoothVectors S π v).1 :=
-  (CasimirAdjointGraph.sm ⟨_, h.op_mem_smoothVectors μ v.1⟩).uniq μ (CasimirAdjointGraph.int μ (CasimirAdjointGraph.sm v) (f := id) fun v => π.op_int (h.int μ) v)
 theorem IsSymmetricBump.op_conj (k : G) (hk : ∀ x, a (k * x * k⁻¹) = a x) (v : π.E) : π.ρ k (h.op μ π v) = h.op μ π (π.ρ k v) := by
   have e : ∫ x, (a x : ℂ) • π.ρ x (π.ρ k v) ∂μ = ∫ x, (a (k * x * k⁻¹) : ℂ) • π.ρ (k * x * k⁻¹) (π.ρ k v) ∂μ := by
     rw [← integral_mul_left_eq_self (fun x => (a x : ℂ) • π.ρ x (π.ρ k v)) k,
@@ -339,7 +337,6 @@ theorem norm_sub_one_apply_sq_le_qF (M : SquareComplexMatrix N) (i j) : ‖(M - 
   refine (Finset.single_le_sum (f := fun j => ‖(M - 1) i j‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ j)).trans ?_
   exact Finset.single_le_sum (f := fun i => ∑ j, ‖(M - 1) i j‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ i)
 theorem auxQuadraticFunction_one : qF (1 : SquareComplexMatrix N) = 0 := by simp [qF]
-theorem qF_nonneg (M : SquareComplexMatrix N) : 0 ≤ qF M := by rw [qF_eq_sum_norm_sq]; positivity
 theorem contDiff_qF : ContDiff ℝ (⊤ : ℕ∞) (qF (N := N)) := by
   have e : qF (N := N) = fun M => ∑ i, ∑ j, ‖(M - 1) i j‖ ^ 2 := funext qF_eq_sum_norm_sq
   rw [e]

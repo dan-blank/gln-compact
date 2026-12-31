@@ -1685,7 +1685,6 @@ end LocallySymmetricDeRham
 end
 section
 namespace LocallySymmetricDeRham
-theorem a2outP_holds : A2outP := a2outP_of archH_holds
 theorem classToCuspFormWithoutTemperedness_holds : ClassToCuspFormWithoutTemperedness := classToCuspFormWithoutTemperedness_of archH_holds
 end LocallySymmetricDeRham
 end

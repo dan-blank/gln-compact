@@ -118,24 +118,6 @@ theorem card_sub [FiniteDimensional k E] (A W P : Submodule k E) (hAW : A ≤ W)
   have h2 := finrank_mapQ (hAW.trans hWP)
   congr 2 <;> omega
 
-theorem img_iff (W S : Submodule k E) (B : Submodule k (E ⧸ W)) : S.map W.mkQ = B ↔ S ⊔ W = B.comap W.mkQ := by
-  constructor
-  · intro h; rw [← h, Submodule.comap_map_mkQ, sup_comm]
-  · intro h
-    rw [← Submodule.map_comap_eq_of_surjective W.mkQ_surjective B, ← h, Submodule.map_sup, Submodule.mkQ_map_self,
-      sup_bot_eq]
-
-theorem card_img [FiniteDimensional k E] (W A : Submodule k E) (hA : A ≤ W) (B : Submodule k (E ⧸ W)) :
-    Nat.card {S : Submodule k E // S ⊓ W = A ∧ S.map W.mkQ = B} =
-      Nat.card k ^ (finrank k B * (finrank k W - finrank k A)) := by
-  have hWP : W ≤ B.comap W.mkQ := le_comapQ W B
-  rw [Nat.card_congr (Equiv.subtypeEquivRight fun S => and_congr_right_iff.2 fun _ => img_iff W S B),
-    card_sub A W _ hA hWP]
-  have h := finrank_mapQ hWP
-  rw [Submodule.map_comap_eq_of_surjective W.mkQ_surjective] at h
-  congr 2
-  omega
-
 end ComplementCount
 end MiddleDegreeVanishing
 end
@@ -326,133 +308,16 @@ end
 end
 section
 open scoped Classical
-open Matrix
-noncomputable section
-namespace MiddleDegreeVanishing
-namespace IntegralVectorInvariant
-open UnitarySimilitudeShimura.CC
-
-variable {E : Type} [Field E] [NumberField E] {w : AutomorphyLiftingStatement.Pl E}
-
-theorem integralVector_add₂ {x y : Fin 4 → DefiniteUnitaryGroup.Ew E w} (hx : IsIntegralLocalVector₂ x) (hy : IsIntegralLocalVector₂ y) : IsIntegralLocalVector₂ (x + y) := fun i =>
-  (Valuation.map_add _ _ _).trans (max_le (hx i) (hy i))
-
-theorem integralVector_sub₃ {x y : Fin 4 → DefiniteUnitaryGroup.Ew E w} (hx : IsIntegralLocalVector₂ x) (hy : IsIntegralLocalVector₂ y) : IsIntegralLocalVector₂ (x - y) := fun i =>
-  (Valuation.map_sub _ _ _).trans (max_le (hx i) (hy i))
-
-theorem reduceVector_add₃ {x y : Fin 4 → DefiniteUnitaryGroup.Ew E w} (hx : IsIntegralLocalVector₂ x) (hy : IsIntegralLocalVector₂ y) : residueVector₂ (x + y) = residueVector₂ x + residueVector₂ y := by
-  funext i
-  have e : integralLiftVector (x + y) i = integralLiftVector x i + integralLiftVector y i := by
-    apply Subtype.ext
-    simp only [integralLiftVector, Pi.add_apply, dif_pos (hx i), dif_pos (hy i)]
-    rw [dif_pos (show Valued.v (x i + y i) ≤ 1 from integralVector_add₂ hx hy i)]
-    rfl
-  simp only [residueVector₂, e, Pi.add_apply, map_add]
-
-theorem reduceVector_sub₃ {x y : Fin 4 → DefiniteUnitaryGroup.Ew E w} (hx : IsIntegralLocalVector₂ x) (hy : IsIntegralLocalVector₂ y) : residueVector₂ (x - y) = residueVector₂ x - residueVector₂ y := by
-  funext i
-  have e : integralLiftVector (x - y) i = integralLiftVector x i - integralLiftVector y i := by
-    apply Subtype.ext
-    simp only [integralLiftVector, Pi.sub_apply, dif_pos (hx i), dif_pos (hy i)]
-    rw [dif_pos (show Valued.v (x i - y i) ≤ 1 from integralVector_sub₃ hx hy i)]
-    rfl
-  simp only [residueVector₂, e, Pi.sub_apply, map_sub]
-
-theorem integralVector_smul₃ (o : LocalIntegerRing w) {x : Fin 4 → DefiniteUnitaryGroup.Ew E w} (hx : IsIntegralLocalVector₂ x) : IsIntegralLocalVector₂ (co w o • x) := fun i => by
-  rw [Pi.smul_apply, smul_eq_mul, Valuation.map_mul]
-  exact mul_le_one' (int_co o) (hx i)
-
-theorem reduceVector_smul₂ (o : LocalIntegerRing w) {x : Fin 4 → DefiniteUnitaryGroup.Ew E w} (hx : IsIntegralLocalVector₂ x) :
-    residueVector₂ (co w o • x) = IsLocalRing.residue _ o • residueVector₂ x := by
-  funext i
-  have e : integralLiftVector (co w o • x) i = o * integralLiftVector x i := by
-    apply Subtype.ext
-    simp only [integralLiftVector, Pi.smul_apply, smul_eq_mul, dif_pos (hx i)]
-    rw [dif_pos (show Valued.v (co w o * x i) ≤ 1 from integralVector_smul₃ o hx i)]
-    rfl
-  simp only [residueVector₂, e, Pi.smul_apply, smul_eq_mul, map_mul]
-
-theorem integralVector_zero_four : IsIntegralLocalVector₂ (0 : Fin 4 → DefiniteUnitaryGroup.Ew E w) := fun i => by simp
-
-theorem reduceVector_zero_four : residueVector₂ (0 : Fin 4 → DefiniteUnitaryGroup.Ew E w) = 0 := by
-  have := reduceVector_sub₃ (integralVector_zero_four (w := w)) integralVector_zero_four
-  rwa [sub_zero, sub_self] at this
-
-def reducedSubspace (g : LocalGL4 w) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)) : Submodule (kw w) (Fin 4 → kw w) where
-  carrier := {s | ∃ y, IsIntegralLocalVector₂ y ∧ g.val *ᵥ y ∈ W ∧ residueVector₂ y = s}
-  zero_mem' := ⟨0, integralVector_zero_four, by rw [mulVec_zero]; exact W.zero_mem, reduceVector_zero_four⟩
-  add_mem' := by
-    rintro _ _ ⟨y₁, h₁, m₁, rfl⟩ ⟨y₂, h₂, m₂, rfl⟩
-    exact ⟨y₁ + y₂, integralVector_add₂ h₁ h₂, by rw [mulVec_add]; exact W.add_mem m₁ m₂, reduceVector_add₃ h₁ h₂⟩
-  smul_mem' := by
-    rintro c _ ⟨y, h, m, rfl⟩
-    obtain ⟨o, rfl⟩ := IsLocalRing.residue_surjective c
-    exact ⟨co w o • y, integralVector_smul₃ o h, by rw [mulVec_smul]; exact W.smul_mem _ m, reduceVector_smul₂ o h⟩
-
-theorem inter_sub (g : LocalGL4 w) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)) {S S' : Submodule (kw w) (Fin 4 → kw w)}
-    (h : S ⊓ reducedSubspace g W = S' ⊓ reducedSubspace g W) :
-    (g.val *ᵥ ·) '' Lam S ∩ (W : Set (VLf w)) ⊆ (g.val *ᵥ ·) '' Lam S' ∩ (W : Set (VLf w)) := by
-  rintro _ ⟨⟨y, ⟨hy, hs⟩, rfl⟩, hw⟩
-  have hm : residueVector₂ y ∈ S ⊓ reducedSubspace g W := ⟨hs, y, hy, hw, rfl⟩
-  rw [h] at hm
-  exact ⟨⟨y, ⟨hy, hm.1⟩, rfl⟩, hw⟩
-
-theorem img_sub (g : LocalGL4 w) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)) {S S' : Submodule (kw w) (Fin 4 → kw w)}
-    (h : S ⊔ reducedSubspace g W = S' ⊔ reducedSubspace g W) :
-    W.mkQ '' ((g.val *ᵥ ·) '' Lam S) ⊆ W.mkQ '' ((g.val *ᵥ ·) '' Lam S') := by
-  rintro _ ⟨_, ⟨y, ⟨hy, hs⟩, rfl⟩, rfl⟩
-  have h1 : residueVector₂ y ∈ S' ⊔ reducedSubspace g W := by rw [← h]; exact Submodule.mem_sup_left hs
-  obtain ⟨s', hs', t, ⟨z, hz, hzw, rfl⟩, e⟩ := Submodule.mem_sup.1 h1
-  refine ⟨g.val *ᵥ (y - z), ⟨y - z, ⟨integralVector_sub₃ hy hz, ?_⟩, rfl⟩, ?_⟩
-  · rw [reduceVector_sub₃ hy hz, ← e, add_sub_cancel_right]; exact hs'
-  · rw [mulVec_sub, map_sub, Submodule.mkQ_apply, Submodule.mkQ_apply (p := W) (g.val *ᵥ z),
-      (Submodule.Quotient.mk_eq_zero W).2 hzw, sub_zero]
-
-theorem sameInv_of (g γ γ' : LocalGL4 w) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)) {S S' : Submodule (kw w) (Fin 4 → kw w)}
-    (hγ : UnitarySimilitudeShimura.lat w 4 γ = Lam S) (hγ' : UnitarySimilitudeShimura.lat w 4 γ' = Lam S') (h1 : S ⊓ reducedSubspace g W = S' ⊓ reducedSubspace g W)
-    (h2 : S ⊔ reducedSubspace g W = S' ⊔ reducedSubspace g W) (hd : Valued.v γ.val.det = Valued.v γ'.val.det) :
-    SameInv W W (g * γ) (g * γ') := by
-  refine ⟨?_, ?_, ?_⟩
-  · rw [lat_mul, lat_mul, hγ, hγ']
-    exact (inter_sub g W h1).antisymm (inter_sub g W h1.symm)
-  · rw [lat_mul, lat_mul, hγ, hγ']
-    exact (img_sub g W h2).antisymm (img_sub g W h2.symm)
-  · rw [Units.val_mul, Units.val_mul, det_mul, det_mul, map_mul, map_mul, hd]
-
-end IntegralVectorInvariant
-end MiddleDegreeVanishing
-end
-end
-section
-open scoped Classical
 open Matrix Module
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace LatticeInvariantPushforward
-open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC IntegralVectorInvariant
+open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC
 
 variable {E : Type} [Field E] [NumberField E] {w : AutomorphyLiftingStatement.Pl E}
 
 theorem finrank_submodule_le_four (S : Submodule (kw w) (Fin 4 → kw w)) : finrank (kw w) S ≤ 4 :=
   (Submodule.finrank_le S).trans (by rw [Module.finrank_fin_fun])
-
-theorem v_det_Lam (γ : LocalGL4 w) (S : Submodule (kw w) (Fin 4 → kw w)) (h : UnitarySimilitudeShimura.lat w 4 γ = Lam S) :
-    Valued.v γ.val.det = WithZero.exp (-((4 - finrank (kw w) S : ℕ) : ℤ)) := by
-  have hS := finrank_submodule_le_four S
-  obtain ⟨δ, hδ, hl⟩ := exists_mem_Tset_lat_eq_Lam (n := 4) (j := 4 - finrank (kw w) S) (by omega) S (by omega)
-  have hk := lat_inj (h.trans hl.symm)
-  rw [show γ = δ * (δ⁻¹ * γ) by group, Units.val_mul, det_mul, map_mul, v_det_K hk, mul_one,
-    v_det_T (by omega) hδ]
-
-theorem sameInv_sub (g γ γ' : LocalGL4 w) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)) {S S' : Submodule (kw w) (Fin 4 → kw w)}
-    (hγ : UnitarySimilitudeShimura.lat w 4 γ = Lam S) (hγ' : UnitarySimilitudeShimura.lat w 4 γ' = Lam S') (h1 : S ⊓ reducedSubspace g W = S' ⊓ reducedSubspace g W)
-    (h2 : S ⊔ reducedSubspace g W = S' ⊔ reducedSubspace g W) : SameInv W W (g * γ) (g * γ') := by
-  have e1 := Submodule.finrank_sup_add_finrank_inf_eq S (reducedSubspace g W)
-  have e2 := Submodule.finrank_sup_add_finrank_inf_eq S' (reducedSubspace g W)
-  rw [h1, h2] at e1
-  have hd : finrank (kw w) S = finrank (kw w) S' := by omega
-  refine sameInv_of g γ γ' W hγ hγ' h1 h2 ?_
-  rw [v_det_Lam γ S hγ, v_det_Lam γ' S' hγ', hd]
 
 theorem push_T {α : Type} (π : LocalGL4 w ⧸ KLf w → α) (x : LocalGL4 w ⧸ KLf w) {j : ℕ} (hj : j ≤ 4) :
     Finsupp.lmapDomain ℤ ℤ π (hkT w j (Finsupp.single x 1)) =
@@ -482,7 +347,7 @@ open Matrix Module
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace EichlerShimuraClassOperators
-open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC SubspaceFibreCount EichlerShimuraSubspace IntegralVectorInvariant LatticeInvariantPushforward
+open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC SubspaceFibreCount EichlerShimuraSubspace LatticeInvariantPushforward
 
 variable {E : Type} [Field E] [NumberField E] {w : AutomorphyLiftingStatement.Pl E}
 
@@ -490,39 +355,6 @@ theorem lattice_representative_preimageLattice (S : Submodule (kw w) (Fin 4 → 
   have hS := finrank_submodule_le_four S
   obtain ⟨δ, _, hl⟩ := exists_mem_Tset_lat_eq_Lam (n := 4) (j := 4 - finrank (kw w) S) (by omega) S (by omega)
   rw [← hl, lattice_representative_lattice]
-
-def clsOf {α : Type} (π : LocalGL4 w ⧸ KLf w → α) (g : LocalGL4 w) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w))
-    (A P : Submodule (kw w) (Fin 4 → kw w)) : α :=
-  if h : ∃ S : Submodule (kw w) (Fin 4 → kw w), S ⊓ reducedSubspace g W = A ∧ S ⊔ reducedSubspace g W = P then
-    π ((g * hh w 4 (Lam h.choose) : LocalGL4 w) : LocalGL4 w ⧸ KLf w) else π (g : LocalGL4 w ⧸ KLf w)
-
-def ReducedPlaneFinrankTwo : Prop := ∀ (E : Type) [Field E] [NumberField E] (w : AutomorphyLiftingStatement.Pl E) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w))
-  (g : LocalGL4 w), Module.finrank (DefiniteUnitaryGroup.Ew E w) W = 2 → finrank (kw w) (reducedSubspace g W) = 2
-
-def EichlerShimuraClassOperators₂ : Prop := ∀ (E : Type) [Field E] [NumberField E] (w : AutomorphyLiftingStatement.Pl E) (W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w))
-  (α : Type) (π : LocalGL4 w ⧸ KLf w → α) (φ : LocalGL4 w ⧸ KLf w → LocalGL4 w ⧸ KLf w), Module.finrank (DefiniteUnitaryGroup.Ew E w) W = 2 →
-  (∀ δ δ' : LocalGL4 w, SameInv W W δ δ' → π δ = π δ') → (∀ δ δ' : LocalGL4 w, π δ = π δ' → SameInv W W δ δ') →
-  (∀ δ : LocalGL4 w, IsFLat W δ (φ δ).out) →
-  ∃ u₁ u₂ v₁ v₂ : Module.End ℤ (α →₀ ℤ), (∀ a ∈ ({u₁, u₂, v₁, v₂} : Set _), ∀ b ∈ ({u₁, u₂, v₁, v₂} : Set _),
-    a * b = b * a) ∧
-    (∀ y, Finsupp.lmapDomain ℤ ℤ π (Finsupp.lmapDomain ℤ ℤ φ y) = v₂ (Finsupp.lmapDomain ℤ ℤ π y)) ∧
-    ∀ x : LocalGL4 w ⧸ KLf w, ∀ a b, a ≤ 2 → b ≤ 2 → 1 ≤ a + b →
-      oneFirstSecondSequence u₁ u₂ a (oneFirstSecondSequence v₁ v₂ b (Finsupp.single (π x) 1)) =
-        ∑ p ∈ (cand (reducedSubspace x.out W) (4 - a - b)).filter (fun p => finrank (kw w) p.1 = 2 - a),
-          Finsupp.single (clsOf π x.out W p.1 p.2) 1
-
-theorem eichlerShimuraSubspaceDecomp_of_ops (hW : ReducedPlaneFinrankTwo) (hO : EichlerShimuraClassOperators₂) : EichlerShimuraSubspaceDecomp := by
-  intro E _ _ w W α π φ hW2 hπ hπ' hφ
-  obtain ⟨u₁, u₂, v₁, v₂, hc, hF, hUV⟩ := hO E w W α π φ hW2 hπ hπ' hφ
-  refine ⟨u₁, u₂, v₁, v₂, hc, hF, fun x => ⟨reducedSubspace x.out W, clsOf π x.out W, hW E w W x.out hW2,
-    fun j _ hj4 => ?_, hUV x⟩⟩
-  rw [push_T π x hj4]
-  refine Finset.sum_congr rfl fun S _ => ?_
-  have hex : ∃ S' : Submodule (kw w) (Fin 4 → kw w), S' ⊓ reducedSubspace x.out W = S ⊓ reducedSubspace x.out W ∧
-      S' ⊔ reducedSubspace x.out W = S ⊔ reducedSubspace x.out W := ⟨S, rfl, rfl⟩
-  rw [clsOf, dif_pos hex]
-  congr 1
-  exact hπ _ _ (sameInv_sub _ _ _ W (lattice_representative_preimageLattice S) (lattice_representative_preimageLattice _) hex.choose_spec.1.symm hex.choose_spec.2.symm)
 
 end EichlerShimuraClassOperators
 end MiddleDegreeVanishing
@@ -568,7 +400,6 @@ theorem em_add [Add R] (u u' v v' : Fin 2 → R) : em (u + u') (v + v') = em u v
   ext_of_halves_eq (fun i => by simp) (fun i => by simp)
 theorem em_sub [Sub R] (u u' v v' : Fin 2 → R) : em (u - u') (v - v') = em u v - em u' v' :=
   ext_of_halves_eq (fun i => by simp) (fun i => by simp)
-theorem em_zero [Zero R] : em (0 : Fin 2 → R) 0 = 0 := ext_of_halves_eq (fun i => by simp) (fun i => by simp)
 theorem em_smul {S : Type} [SMul S R] (c : S) (u v : Fin 2 → R) : c • em u v = em (c • u) (c • v) :=
   ext_of_halves_eq (fun i => by simp) (fun i => by simp)
 
@@ -600,8 +431,6 @@ def iot (a b : GLw w 2) : LocalGL4 w :=
       blockDiagonalTwoTwo_one], by
     rw [blockDiagonalTwoTwo_mul, ← Units.val_mul, ← Units.val_mul, inv_mul_cancel, inv_mul_cancel, Units.val_one,
       blockDiagonalTwoTwo_one]⟩
-
-theorem leviEmbedding_val (a b : GLw w 2) : (iot a b).val = blockDiagonalTwoTwo a.val b.val := rfl
 
 theorem leviEmbedding_mul (a b a' b' : GLw w 2) : iot (a * a') (b * b') = iot a b * iot a' b' :=
   Units.ext (blockDiagonalTwoTwo_mul _ _ _ _).symm
@@ -884,7 +713,7 @@ open Matrix Module
 noncomputable section
 namespace UniformisedCompactification
 namespace HeckeTensorDecomposition
-open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC MiddleDegreeVanishing MiddleDegreeVanishing.AdaptedLatticeSplitting MiddleDegreeVanishing.LatticeDeterminantValuation MiddleDegreeVanishing.HeckeLeftInvariance MiddleDegreeVanishing.SubspaceFibreCount MiddleDegreeVanishing.IntegralVectorInvariant MiddleDegreeVanishing.LatticeInvariantPushforward MiddleDegreeVanishing.EichlerShimuraClassOperators
+open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC MiddleDegreeVanishing MiddleDegreeVanishing.AdaptedLatticeSplitting MiddleDegreeVanishing.LatticeDeterminantValuation MiddleDegreeVanishing.HeckeLeftInvariance MiddleDegreeVanishing.SubspaceFibreCount MiddleDegreeVanishing.LatticeInvariantPushforward MiddleDegreeVanishing.EichlerShimuraClassOperators
 
 section sub
 variable {k : Type} [Field k] [Fintype k]
@@ -1028,7 +857,7 @@ open Matrix Module
 noncomputable section
 namespace UniformisedCompactification
 namespace HeckeTensorDecomposition
-open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC MiddleDegreeVanishing MiddleDegreeVanishing.AdaptedLatticeSplitting MiddleDegreeVanishing.LatticeDeterminantValuation MiddleDegreeVanishing.HeckeLeftInvariance MiddleDegreeVanishing.SubspaceFibreCount MiddleDegreeVanishing.IntegralVectorInvariant MiddleDegreeVanishing.LatticeInvariantPushforward MiddleDegreeVanishing.EichlerShimuraClassOperators
+open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC MiddleDegreeVanishing MiddleDegreeVanishing.AdaptedLatticeSplitting MiddleDegreeVanishing.LatticeDeterminantValuation MiddleDegreeVanishing.HeckeLeftInvariance MiddleDegreeVanishing.SubspaceFibreCount MiddleDegreeVanishing.LatticeInvariantPushforward MiddleDegreeVanishing.EichlerShimuraClassOperators
 
 section hecke
 variable {E : Type} [Field E] [NumberField E] (w : AutomorphyLiftingStatement.Pl E)
@@ -1166,7 +995,7 @@ open Matrix Module
 noncomputable section
 namespace UniformisedCompactification
 namespace HeckeTensorDecomposition
-open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC MiddleDegreeVanishing MiddleDegreeVanishing.AdaptedLatticeSplitting MiddleDegreeVanishing.LatticeDeterminantValuation MiddleDegreeVanishing.HeckeLeftInvariance MiddleDegreeVanishing.SubspaceFibreCount MiddleDegreeVanishing.IntegralVectorInvariant MiddleDegreeVanishing.LatticeInvariantPushforward MiddleDegreeVanishing.EichlerShimuraClassOperators MiddleDegreeVanishing.OrdinaryNonOrdinaryFamilies
+open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC MiddleDegreeVanishing MiddleDegreeVanishing.AdaptedLatticeSplitting MiddleDegreeVanishing.LatticeDeterminantValuation MiddleDegreeVanishing.HeckeLeftInvariance MiddleDegreeVanishing.SubspaceFibreCount MiddleDegreeVanishing.LatticeInvariantPushforward MiddleDegreeVanishing.EichlerShimuraClassOperators MiddleDegreeVanishing.OrdinaryNonOrdinaryFamilies
 
 section
 variable {E : Type} [Field E] [NumberField E] {w : AutomorphyLiftingStatement.Pl E} {α : Type} {W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)}
@@ -1261,7 +1090,7 @@ open Matrix Module
 noncomputable section
 namespace UniformisedCompactification
 namespace HeckeTensorDecomposition
-open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC MiddleDegreeVanishing MiddleDegreeVanishing.AdaptedLatticeSplitting MiddleDegreeVanishing.LatticeDeterminantValuation MiddleDegreeVanishing.HeckeLeftInvariance MiddleDegreeVanishing.SubspaceFibreCount MiddleDegreeVanishing.EichlerShimuraSubspace MiddleDegreeVanishing.IntegralVectorInvariant MiddleDegreeVanishing.LatticeInvariantPushforward MiddleDegreeVanishing.EichlerShimuraClassOperators MiddleDegreeVanishing.OrdinaryNonOrdinaryFamilies
+open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC MiddleDegreeVanishing MiddleDegreeVanishing.AdaptedLatticeSplitting MiddleDegreeVanishing.LatticeDeterminantValuation MiddleDegreeVanishing.HeckeLeftInvariance MiddleDegreeVanishing.SubspaceFibreCount MiddleDegreeVanishing.EichlerShimuraSubspace MiddleDegreeVanishing.LatticeInvariantPushforward MiddleDegreeVanishing.EichlerShimuraClassOperators MiddleDegreeVanishing.OrdinaryNonOrdinaryFamilies
 
 section
 variable {E : Type} [Field E] [NumberField E] {w : AutomorphyLiftingStatement.Pl E} {α : Type} {W : Submodule (DefiniteUnitaryGroup.Ew E w) (VLf w)}

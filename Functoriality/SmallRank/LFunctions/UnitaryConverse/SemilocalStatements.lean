@@ -478,13 +478,6 @@ theorem IsSphericalGenerator.loc_unr {W T} (h : IsSphericalGenerator P W) (hT : 
       ∀ i, ∃ y : (π i).Y, y ≠ 0 ∧ ∀ k ∈ IntegralGLSubgroup v (β.B i), (π i).π k y = y := by
   have hK : ∀ k ∈ IntegralGLSubgroup v (Fin n), rt k (T W) = T W := fun k hk => by rw [← hT.2.1 k _ h.1, h.2.2.1 k hk]
   exact ⟨h.map_ne hT, hK, ind_unr (hT.1 _ h.1) (h.map_ne hT) hK⟩
-theorem map_onto {H X : Type} [Group H] [AddCommGroup X] [Module ℂ X] {P : Submodule ℂ (H → ℂ)}
-    {I : Submodule ℂ (H → X)} {T} (hP : IsRightInvariantSpace P) (hT : NzMap P (SetLike.coe I) T)
-    (hI : ∀ J ≤ I, IsRightInvariantSpace J → J = ⊥ ∨ J = I) : P.map T = I := by
-  obtain ⟨ξ₀, h0, ne⟩ := hT.2.2
-  refine (hI (P.map T) (by rintro _ ⟨ξ, hξ, rfl⟩; exact hT.1 ξ hξ)
-    (by rintro h _ ⟨ξ, hξ, rfl⟩; exact ⟨rt h ξ, hP _ _ hξ, hT.2.1 h ξ hξ⟩)).resolve_left fun e => ne ?_
-  exact (e ▸ Submodule.mem_map_of_mem h0 : T ξ₀ ∈ (⊥ : Submodule ℂ _))
 end UnitaryConverseTheorem
 end
 end

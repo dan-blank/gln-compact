@@ -183,7 +183,6 @@ theorem dropW (I : In) (F : Fl) (bt : BaseChangeAlongTowers) (rt : RkT) : WildCl
   obtain ⟨η, ck, po, -, fx⟩ := I.tame (ptV k' w) e₀ cu (by have := cu.pos; omega) dv
   rw [nY e₀ me η ck fx, orderOf_one] at po
   exact Nat.not_prime_one po
-theorem dropW_of_bct_of_rkT (I : In) (F : Fl) (bt : BaseChangeAlongTowers) (rt : RkT) : WildClassBreaks := dropW I F bt rt
 end AutomorphicTensorProduct
 end
 end

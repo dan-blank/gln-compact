@@ -31,8 +31,3 @@ theorem gk0 : GindikinKarpelevichOpenCone₂ := fun 𝕜 _ n ν h => by
 end ArchimedeanWhittakerTheory.GodementSections
 end
 end
-section
-namespace ArchimedeanWhittakerTheory.GodementSections
-theorem gindikinKarpelevichOpenCone_and_existsCharacterFamilies : GindikinKarpelevichOpenCone₂ ∧ ExistsCharacterFamilies := ⟨gk0, exC⟩
-end ArchimedeanWhittakerTheory.GodementSections
-end

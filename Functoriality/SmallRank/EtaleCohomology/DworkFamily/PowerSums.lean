@@ -104,13 +104,6 @@ theorem exp_repaired : PowerSumsDetermineMultiset.PowerSumsDetermineNonzeroMulti
   ⟨fun h hA hB => PowerSumsDetermineMultiset.eq_of_power_sums A B h hA hB,
    fun hA hB γ hγ h => PowerSumsDetermineMultiset.card_of_power_sum_mul A B hA hB γ hγ h⟩
 
-theorem not_auxStatement : ¬ T.PowerSumsDetermineMultiset₂ := by
-  intro h
-  have h1 := ((h ℚ ({0, 1} : Multiset ℚ) ({1} : Multiset ℚ)).2 1 one_ne_zero (fun r hr => by
-    have : r ≠ 0 := by omega
-    simp [this])).1
-  simp at h1
-
 end DworkFamily.G
 
 end
@@ -132,9 +125,6 @@ def lA (ρ : Γ →* Module.End K V) (χ : Γ → K) : Submodule K V where
   smul_mem' := fun c v h ξ => by rw [map_smul, h ξ, smul_comm]
 
 variable {ρ : Γ →* Module.End K V} {χ : Γ → K}
-
-omit [Fintype Γ] in
-lemma mem_eigenspace_character_iff {v : V} : v ∈ lA ρ χ ↔ ∀ ξ, ρ ξ v = (χ ξ)⁻¹ • v := Iff.rfl
 
 lemma characterProjector_apply (v : V) : eA ρ χ v = (Fintype.card Γ : K)⁻¹ • ∑ ξ, χ ξ • ρ ξ v := by
   simp [eA, LinearMap.sum_apply]
@@ -420,37 +410,6 @@ open DworkFamily DworkFamily.G.TeichmullerCharacterLift
 
 variable {N n u : ℕ}
 
-lemma sum_zmod (par : Par N n u) [NeZero N] : ∑ x : ZMod N, x = 0 := by
-  have h1 : ∑ x : ZMod N, x = ∑ x : ZMod N, -x := Fintype.sum_equiv (Equiv.neg _) _ _ fun x => by simp
-  rw [Finset.sum_neg_distrib] at h1
-  have h2 : (2 : ZMod N) * ∑ x : ZMod N, x = 0 := by linear_combination h1
-  have hu : IsUnit ((2 : ℕ) : ZMod N) := (ZMod.isUnit_iff_coprime 2 N).2 (Nat.coprime_two_left.2 par.odd)
-  exact (hu.mul_right_eq_zero).1 (by exact_mod_cast h2)
-
-lemma sum_As (par : Par N n u) : ∑ a ∈ PowersModFinset N n u, a = 0 := by
-  have h1 : ∑ a ∈ PowersModFinset N n u, a = ∑ i ∈ Finset.range n, (u : ZMod N) ^ i := by
-    rw [PowersModFinset, Finset.sum_image]
-    intro i hi j hj h
-    have hi' : i < orderOf (u : ZMod N) := by rw [par.ord]; simpa using hi
-    have hj' : j < orderOf (u : ZMod N) := by rw [par.ord]; simpa using hj
-    exact pow_injOn_Iio_orderOf hi' hj' h
-  have h2 := mul_neg_geom_sum (u : ZMod N) n
-  rw [u_pow par, sub_self] at h2
-  have hu := par.unit 1 one_pos par.np.one_lt
-  rw [pow_one] at hu
-  rw [h1]
-  exact (hu.mul_right_eq_zero).1 h2
-
-lemma sum_t (par : Par N n u) (t : Fin n → ZMod N) (ht : ∀ i, MemPowersMod N n u (t i)) (hinj : Function.Injective t) :
-    ∑ i, t i = 0 := by
-  have him : Finset.univ.image t = PowersModFinset N n u := by
-    apply Finset.eq_of_subset_of_card_le
-    · intro x hx
-      obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hx
-      exact mem_As.2 (ht i)
-    · rw [Finset.card_image_of_injective _ hinj, card_As par, Finset.card_univ, Fintype.card_fin]
-  rw [← sum_As par, ← him, Finset.sum_image fun i _ j _ h => hinj h]
-
 lemma val_sum [NeZero N] {ι : Type} (S : Finset ι) (c : ι → ZMod N) (h : ∑ i ∈ S, c i = 0) : N ∣ ∑ i ∈ S, (c i).val := by
   rw [← ZMod.natCast_eq_zero_iff]
   push_cast
@@ -475,90 +434,6 @@ lemma pow_val {y : F} (hy : y ≠ 0) (c : ℕ) : (θ ^ c) y = θ y ^ c :=
 lemma root_q {q : ℕ} (hN : 1 < N) (hq : q ≡ 1 [MOD N]) {z : Qb} (hz : z ^ N = 1) : z ^ q = z := by
   rw [pow_eq_pow_mod q hz, hq, Nat.mod_eq_of_lt hN, pow_one]
 
-theorem core (par : Par N n u) (hψ : ψ.IsPrimitive) (hN : ∀ c : ℕ, θ ^ c = 1 ↔ N ∣ c)
-    (hθ : ∀ y : F, y ≠ 0 → θ y ^ N = 1) (ρ : Zb →+* k) (f : ℕ) (hq : p ^ f ≡ 1 [MOD N])
-    (ht : ((p ^ f : ℕ) : F) ≠ 0) (hρ : (Fintype.card F : k) ≠ 0) {b : ZMod N} (hb : MemPowersMod N n u (-b))
-    (t : Fin n → ZMod N) (hta : ∀ i, MemPowersMod N n u (t i)) (hinj : Function.Injective t) :
-    ∃ Num Den : Zb, ρ Den ≠ 0 ∧ ρ Den ^ (p ^ f) = ρ Den ∧ ρ Num ^ (p ^ f) = ρ Num ∧
-      (∏ i, (-1 : Qb) ^ N * ((Fintype.card F : Qb)⁻¹ *
-          ∏ x : Fin N, GaussSumOfPower θ ψ (t i * (lab N n u ((x.val : ℕ) : ZMod N) + b)))) * algebraMap Zb Qb Den ^ n =
-        algebraMap Zb Qb Num ^ n := by
-  have hN1 : 1 < N := by have := par.three; omega
-  have hN0 : 0 < N := by omega
-  obtain ⟨m, hm⟩ : ∃ m, n = 2 * m + 1 := (par.np.odd_of_ne_two par.n2).exists_bit1.imp fun _ h => h
-  set Q : Qb := (Fintype.card F : Qb) with hQ
-  have hQ0 : Q ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
-  have hG : ∀ x : ZMod N, GaussSumOfPower θ ψ x ≠ 0 := fun x => by
-    by_cases hx : x = 0
-    · rw [hx, Gs_zero_eq_neg_one θ ψ hψ]
-      simp
-    · intro h0
-      rcases Gs_mul_Gs_neg_eq_card_or_neg_card θ ψ hψ hN hx with h | h <;> rw [h0, zero_mul] at h
-      · exact hQ0 h.symm
-      · exact hQ0 (neg_eq_zero.1 h.symm)
-  obtain ⟨η, hη, E⟩ := gauss_prod (GaussSumOfPower θ ψ) Q par hG (fun x hx => Gs_mul_Gs_neg_eq_card_or_neg_card θ ψ hψ hN hx) hb t hta hinj m hm
-  have hint : ∀ (c : ℕ) (y : F), IsIntegral ℤ ((θ ^ c) y) := fun c y => by
-    by_cases hy : y = 0
-    · rw [hy, MulChar.map_zero]
-      exact isIntegral_zero
-    · refine int_root hN0 ?_
-      rw [pow_val θ hy, ← pow_mul, mul_comm, pow_mul, hθ y hy, one_pow]
-  have hqq : ∀ (c : ℕ) (y : F), (θ ^ c) y ^ (p ^ f) = (θ ^ c) y := fun c y => by
-    by_cases hy : y = 0
-    · rw [hy, MulChar.map_zero, zero_pow (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)]
-    · exact root_q hN1 hq (by rw [pow_val θ hy, ← pow_mul, mul_comm, pow_mul, hθ y hy, one_pow])
-  have gint : ∀ x : ZMod N, IsIntegral ℤ (GaussSumOfPower θ ψ x) := fun x =>
-    IsIntegral.sum _ fun y _ => (hint _ y).mul (psi_int ψ y)
-  choose gz hgz using fun x => int_z (gint x)
-  obtain ⟨wz, hwz⟩ := int_z (int_root hN0 (hθ _ ht))
-  have wN : wz ^ N = 1 := inj_z (by rw [map_pow, hwz, hθ _ ht, map_one])
-  have fr : ∀ x : ZMod N, ρ wz ^ x.val * ρ (gz x) ^ (p ^ f) = ρ (gz x) := fun x => by
-    have := gaussSum_frobenius_congruence (p := p) ρ f (θ ^ x.val) ψ (hint _) (hqq _) ht (g := gz x) (w := wz ^ x.val) (hgz x)
-      (by rw [map_pow, hwz, pow_val θ ht])
-    rwa [map_pow] at this
-  have pf : ∀ {ι : Type} (S : Finset ι) (c : ι → ZMod N), ∑ i ∈ S, c i = 0 →
-      ρ (∏ i ∈ S, gz (c i)) ^ (p ^ f) = ρ (∏ i ∈ S, gz (c i)) := fun S c h => by
-    have e := Finset.prod_congr (rfl : S = S) fun i _ => fr (c i)
-    rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, Finset.prod_pow] at e
-    obtain ⟨d, hd⟩ := val_sum S c h
-    have w1 : ρ wz ^ N = 1 := by rw [← map_pow, wN, map_one]
-    rw [hd, pow_mul, w1, one_pow, one_mul] at e
-    rw [map_prod, e]
-  have hT := pf Finset.univ (fun x : ZMod N => x) (sum_zmod par)
-  have hB := pf Finset.univ (fun i => t i * b) (by rw [← Finset.sum_mul, sum_t par t hta hinj, zero_mul])
-  set Tz := ∏ x : ZMod N, gz x with hTz
-  set Bz := ∏ i, gz (t i * b) with hBz
-  have tQ : algebraMap Zb Qb Tz = ∏ x : ZMod N, GaussSumOfPower θ ψ x := by simp [hTz, map_prod, hgz]
-  have bQ : algebraMap Zb Qb Bz = ∏ i, GaussSumOfPower θ ψ (t i * b) := by simp [hBz, map_prod, hgz]
-  have key : ∀ ηz : Zb, algebraMap Zb Qb ηz = η → ρ ηz ^ (p ^ f) = ρ ηz → ∃ Num Den : Zb, ρ Den ≠ 0 ∧
-      ρ Den ^ (p ^ f) = ρ Den ∧ ρ Num ^ (p ^ f) = ρ Num ∧
-      (∏ i, (-1 : Qb) ^ N * ((Fintype.card F : Qb)⁻¹ *
-          ∏ x : Fin N, GaussSumOfPower θ ψ (t i * (lab N n u ((x.val : ℕ) : ZMod N) + b)))) * algebraMap Zb Qb Den ^ n =
-        algebraMap Zb Qb Num ^ n := fun ηz h1 h2 => by
-    refine ⟨ηz * Tz * Bz, (Fintype.card F : Zb) ^ (m + 1), ?_, ?_, ?_, ?_⟩
-    · rw [map_pow, map_natCast]
-      exact pow_ne_zero _ hρ
-    · rw [map_pow, map_natCast, ← pow_mul, mul_comm, pow_mul, nat_frob]
-    · rw [map_mul, map_mul, mul_pow, mul_pow, h2, hT, hB]
-    · have no : Odd n := par.np.odd_of_ne_two par.n2
-      rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.prod_mul_distrib, Finset.prod_const,
-        Finset.card_univ, Fintype.card_fin, par.odd.neg_one_pow, map_pow, map_natCast, map_mul, map_mul, h1, tQ, bQ,
-        mul_pow, mul_pow]
-      rw [Gs_zero_eq_neg_one θ ψ hψ, no.neg_one_pow] at E
-      have hηn : η ^ n = η := by
-        rcases hη with rfl | rfl
-        · simp
-        · exact no.neg_one_pow
-      rw [hηn, mul_assoc η, ← mul_pow _ (∏ i, GaussSumOfPower θ ψ (t i * b)), ← E, no.neg_one_pow, inv_pow]
-      have e1 : (Q ^ (m + 1)) ^ n = Q ^ n * Q ^ (n * m) := by
-        rw [← pow_mul, ← pow_add]
-        congr 1
-        ring
-      rw [← hQ, e1]
-      field_simp
-  rcases hη with rfl | rfl
-  · exact key 1 (map_one _) (by simp)
-  · exact key (-1) (by simp) (by rw [map_neg, map_one]; exact neg_frob f)
 end
 end DworkFamily.Q.FermatFibreDeterminant
 end
@@ -857,8 +732,6 @@ abbrev DiagonalRootsOfUnity (m M : ℕ) : Type := Fin (M + 1) → rootsOfUnity m
 
 def bc (p : FermatCohomologyData l j m M) : Module.End ℚ_[l] p.V →* Module.End (Ql l) (BaseChangedCohomology p) :=
   (Module.End.baseChangeHom ℚ_[l] (Ql l) p.V : _ →ₐ[ℚ_[l]] _).toMonoidHom
-
-lemma cohomologyBaseChange_apply (p : FermatCohomologyData l j m M) (f : Module.End ℚ_[l] p.V) : bc p f = f.baseChange (Ql l) := rfl
 
 def rb (p : FermatCohomologyData l j m M) : DiagonalRootsOfUnity m M →* Module.End (Ql l) (BaseChangedCohomology p) := (bc p).comp p.ρ
 def gb (p : FermatCohomologyData l j m M) : G →* Module.End (Ql l) (BaseChangedCohomology p) := (bc p).comp p.gal
@@ -1404,71 +1277,7 @@ lemma cris_p (h : Gd a) (P : Ideal Zb) (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) 
 
 end P
 
-def thJ (H : ∀ (m M : ℕ) [NeZero m], ¬ l ∣ m → 1 ≤ M → Nonempty (FermatCohomologyData l j m M)) (m : ℕ) :
-    (s : ℕ) → (Fin s → ZMod m) → G → (Ol l)ˣ
-  | 0, _, _ => 1
-  | M + 1, a, g =>
-    if h : 0 < m ∧ ¬ l ∣ m ∧ 1 ≤ M then
-      haveI : NeZero m := ⟨h.1.ne'⟩
-      thU (H m M h.2.1 h.2.2).some a g
-    else 1
-
-lemma jacobiCharacter_eq_galoisEigenvalueUnit (H : ∀ (m M : ℕ) [NeZero m], ¬ l ∣ m → 1 ≤ M → Nonempty (FermatCohomologyData l j m M)) {m M : ℕ} [NeZero m]
-    (hl : ¬ l ∣ m) (hM : 1 ≤ M) (a : Fin (M + 1) → ZMod m) :
-    thJ H m (M + 1) a = thU (H m M hl hM).some a := by
-  funext g
-  rw [thJ, dif_pos ⟨NeZero.pos m, hl, hM⟩]
-
 end DworkFamily.G.JacobiEigenspaceCharacter
-
-open DworkFamily.G.JacobiEigenspaceCharacter in
-theorem DworkFamily.G.ja : DworkFamily.G.T.JacobiCharactersOfFermatData := by
-  intro l _ j H
-  refine ⟨{ th := fun m s => thJ H m s, rep := ?_, unr := ?_, frob := ?_, cris := ?_, dual := ?_, conj := ?_ }⟩
-  · intro m s a hm hl hs ha hsum
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    simp only [jacobiCharacter_eq_galoisEigenvalueUnit H hl hM]
-    exact rep_p _ ⟨hM, ha, hsum⟩
-  · intro m s a P hm hl hs ha hsum hP hlP hmP
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    simp only [jacobiCharacter_eq_galoisEigenvalueUnit H hl hM]
-    exact unr_p _ ⟨hM, ha, hsum⟩ P hP hlP hmP
-  · intro m s a P φ hm hl hs ha hsum hP hlP hmP hφ
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    simp only [jacobiCharacter_eq_galoisEigenvalueUnit H hl hM]
-    exact frob_p _ ⟨hM, ha, hsum⟩ P φ hP hlP hmP hφ
-  · intro m s a P hm hl hs ha hsum hP hlP
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    simp only [jacobiCharacter_eq_galoisEigenvalueUnit H hl hM]
-    have e : M + 1 - 2 = M - 1 := by omega
-    rw [e]
-    exact cris_p _ ⟨hM, ha, hsum⟩ P hP hlP
-  · intro m s a hm hl hs ha hsum g hg
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    have h : Gd a := ⟨hM, ha, hsum⟩
-    simp only [jacobiCharacter_eq_galoisEigenvalueUnit H hl hM]
-    have e : M + 1 - 2 = M - 1 := by omega
-    rw [e, coe_galoisEigenvalueUnit _ h hg, coe_galoisEigenvalueUnit _ h.neg hg]
-    exact galoisEigenvalue_mul_neg_mul_pow_eq_one _ h hg
-  · intro m s a hm hl hs ha hsum c hc g hg
-    obtain ⟨M, rfl⟩ : ∃ M, s = M + 1 := ⟨s - 1, by omega⟩
-    haveI : NeZero m := ⟨hm.ne'⟩
-    have hM : 1 ≤ M := by omega
-    have h : Gd a := ⟨hM, ha, hsum⟩
-    simp only [jacobiCharacter_eq_galoisEigenvalueUnit H hl hM]
-    refine Units.ext (Subtype.ext ?_)
-    rw [coe_galoisEigenvalueUnit _ h.neg hg, coe_galoisEigenvalueUnit _ h (conj_mem hg)]
-    exact galoisEigenvalue_neg_eq_conj _ h hc hg
 
 end
 end

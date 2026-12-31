@@ -104,13 +104,6 @@ lemma quadraticMaxNorm_mul (hl : LF F q ϖ) (h : IsUnramifiedQuadratic F a b) (h
   rw [map_mul, nu_mul, nu_norm_eq_nB_sq hl h hn, nu_norm_eq_nB_sq hl h hn, ← mul_pow] at e
   exact ((sq_eq_sq₀ (mul_nonneg (zero_le_nB _) (zero_le_nB _)) (zero_le_nB _)).1 e).symm
 
-lemma nB_apply_add (v w : QuadraticBaseChange₂ a b A) : nB (F := F) (v + w) ≤ max (nB (F := F) v) (nB (F := F) w) := by
-  unfold nB
-  rw [QuadraticAlgebra.re_add, QuadraticAlgebra.im_add]
-  refine max_le ((nu_add _ _).trans ?_) ((nu_add _ _).trans ?_)
-  · exact max_le_max (le_max_left _ _) (le_max_left _ _)
-  · exact max_le_max (le_max_right _ _) (le_max_right _ _)
-
 lemma nB_mk_zero_im (c : A) : nB (F := F) (⟨c, 0⟩ : QuadraticBaseChange₂ a b A) = nu F c := by
   unfold nB
   show max (nu F c) (nu F (0 : A)) = _

@@ -20,7 +20,6 @@ theorem rA_dA_eq_lg_sub [IsTotallyReal F] (x y : IdeleGroup₃ F) : rA (dA x y) 
   rw [mul_one] at this
   rw [this]; simp [rA, ht_one]
 theorem cut_eq_zero_or_one (T : ℝ) (x : AdelicGL2₂ F) : cut T x = 0 ∨ cut T x = 1 := by unfold cut; split_ifs <;> simp
-theorem ideleNorm_det_pos (x : AdelicGL2₂ F) : 0 < abI (adelicDet x) := AutomorphicRepresentationsGL.ideleNorm_pos₂ _
 theorem key [IsTotallyReal F] (T : ℝ) (x y : IdeleGroup₃ F) (z : AdelicGL2₂ F) :
     (∀ i : Fin 2, Real.exp (-T) * abI (adelicDet (dA x y * z)) ≤ ht (Pi.single i 1) (dA x y * z) ^ 2) ↔
     rA (dA x y) ∈ Icc (-T + lg (adelicDet z) - 2 * Real.log (ht (Pi.single 0 1) z))

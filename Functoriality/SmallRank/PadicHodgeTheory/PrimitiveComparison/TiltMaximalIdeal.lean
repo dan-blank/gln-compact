@@ -31,7 +31,6 @@ def mF : Ideal (Fl p) where
   smul_mem' c x hx := by
     show nF (c * x) < 1; rw [(fl1 (p := p)).mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_left (tiltNorm_nonneg₃ x) (tiltNorm_le_one c)) hx
-theorem mem_tiltMaximalIdeal (x : Fl p) : x ∈ mF p ↔ nF x < 1 := Iff.rfl
 variable (p) in
 def TiltResidueField : Pf p where
   T := Fl p ⧸ mF p

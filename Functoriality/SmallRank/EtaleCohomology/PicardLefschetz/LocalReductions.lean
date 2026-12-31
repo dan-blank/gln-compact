@@ -239,57 +239,6 @@ theorem gen_off {ι : xK hM ⟶ xO p hM} (h : IsPullback ι (fK hM) (dworkModelS
   exact tO_sub_thO_ne_zero p (Subtype.ext h2)
 end DworkFamily.DworkPicardLefschetz.DworkSingularPoints
 
-namespace DworkFamily.DworkPicardLefschetz
-open DworkFamily.DworkGeometryAllRanks DworkFamily.DworkGeometryAllRanks.DworkGenericFibre DworkFamily.DworkGeometryAllRanks.SymmetrisedCharLattice DworkFamily.DworkGeometryAllRanks.EigenProjectorAlgebra DworkSingularPoints
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem dworkCoreReduction_holds : DworkFamily.DworkPicardLefschetz.DworkCoreReduction := by
-  intro hA hL _ hMo l _ j M hM n u hp hl hdrk t0 p g ht hd hg
-  have hev : Even M := by
-    obtain ⟨m, hm⟩ := hp.odd
-    exact ⟨m, by omega⟩
-  obtain ⟨ι, EK, hι⟩ := gen_sq p hM
-  obtain ⟨α, hα1, hα2⟩ := alpha_ex p hM g hd hg
-  have hSc : ((singularSet_finite p hM).toFinset : Set (xO p hM)) = DworkFamily.DworkPicardLefschetz.SgS p hM := Set.Finite.coe_toFinset _
-  have hr : Set.range ι ⊆ Set.range (SmoothLocusOpen p hM).ι := by
-    rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι, coe_Ub_eq_compl_SgS]
-    exact gen_off p hM hι x
-  have hιU : IsOpenImmersion.lift (SmoothLocusOpen p hM).ι ι hr ≫ (SmoothLocusOpen p hM).ι = ι := IsOpenImmersion.lift_fac _ _ _
-  have hlu : IsUnit ((l : ℕ) : p.O) := nat_unit p l (Fact.out : l.Prime).ne_zero
-  have ρK : (algebraMap p.O DworkFamily.Kb).comp (thO p) = kcH := RingHom.ext fun _ => rfl
-  obtain ⟨W, w1, w2, w3⟩ := hA l p.O DworkFamily.Kb hlu (xO p hM) (xK hM) (pullback (dworkModelStructureMap p hM) (specMapOfRingHom₂ (IsLocalRing.residue p.O)))
-    (dworkModelStructureMap p hM) (proj_O p hM) (fK hM) ι hι (pullback.snd _ _) (pullback.fst _ _) (IsPullback.of_hasPullback _ _)
-    (singularSet_finite p hM).toFinset (SmoothLocusOpen p hM) (by rw [hSc, coe_Ub_eq_compl_SgS]) (smooth_U p hM) (fun V h => quasiSeparated_of_smoothLocusOpen_le p hM V h)
-    (IsOpenImmersion.lift (SmoothLocusOpen p hM).ι ι hr) hιU (isPullback_restrict_of_mono hι _ _ hιU) (M - 1)
-    (fun k Λ _ _ x hx V hUV hV => loc_step p hM hL hMo hev ht Λ l k x ((Set.Finite.mem_toFinset _).1 hx) V hUV
-      (by rwa [hSc] at hV))
-    (DworkDiagonalGroup M) (dworkModelAction p hM) (dworkGenericFibreAction hM) (dworkModelAction_comp_structureMap p hM)
-    (fun h => (comm_h (hO p hM) (hK hM) EK ρK _ (hv_mem h)).symm) (dworkModelAction_mul p hM) (dworkModelAction_one p hM)
-    (fun h x hx => (Set.Finite.mem_toFinset _).2 (act_S p hM h x ((Set.Finite.mem_toFinset _).1 hx)))
-    (fun x hx y hy => act_trans p hM x y ((Set.Finite.mem_toFinset _).1 hx) ((Set.Finite.mem_toFinset _).1 hy))
-    α (aG hM g) hα1 (hα2 ι EK)
-  have hsys := symmetrySystem_genericFibre₂ hM l hp hl (M - 1)
-  have := hsys.fd
-  let a := DworkFamily.labelNat (M + 1) n u
-  let ψ : DworkDiagonalGroup M →* (Ql l)ˣ :=
-    { toFun := fun h => Units.mk0 (diagonalCharValue l j a (hv h))⁻¹ (inv_ne_zero (EigenProjectorAlgebra.characterValue_ne_zero_of_mem l j a (hv_mem h)))
-      map_one' := Units.ext (by simp [hv_one, diagonalCharValue])
-      map_mul' := fun h h' => Units.ext (by
-        simp only [Units.val_mk0, Units.val_mul, dworkDiagonalGroup_map_mul, EigenProjectorAlgebra.characterValue_mul₃, mul_inv]) }
-  let E : Submodule (Ql l) (V l (xK hM) (M - 1)) := LinearMap.range (Ech l (aK hM) j a (M - 1))
-  have hE := w3 ψ E (by
-    rintro _ ⟨x, rfl⟩ h
-    have := LinearMap.congr_fun (action_comp_characterProjector (D := fun ξ => pb l ((aK hM).h ξ) (M - 1)) j a hsys.Dm (hv_mem h)) x
-    exact this)
-  refine ⟨W, w1, ?_⟩
-  have hS : SymmetrisedEigenspaceAllRanks l (aK hM) j a n u (M - 1) = E.map (PullbackSymmetrisationAllRanks l (aK hM) n u (M - 1)) := LinearMap.range_comp _ _
-  rw [hS]
-  refine fin_map W E _ (fun w hw => ?_) hE
-  simp only [PullbackSymmetrisationAllRanks, LinearMap.sum_apply]
-  refine Submodule.sum_mem _ fun m _ => ?_
-  exact w2 ((hAct (iO p hM) (thO p)).p _) ((aK hM).p _) (comm_p (θ₁ := thO p) (θ₂ := kcH) (hO p hM) (hK hM) EK _).symm w hw
-end DworkFamily.DworkPicardLefschetz
 end
 end
 section
@@ -363,63 +312,6 @@ theorem range_smoothLocus_comp_subset_smoothLocus (α : xO p hM ⟶ xO p hM)
   exact hx hy
 end DworkFamily.DworkPicardLefschetz.DworkModelAutomorphism
 
-namespace DworkFamily.DworkPicardLefschetz
-open DworkFamily.DworkGeometryAllRanks DworkFamily.DworkGeometryAllRanks.DworkGenericFibre DworkFamily.DworkGeometryAllRanks.SymmetrisedCharLattice DworkFamily.DworkGeometryAllRanks.EigenProjectorAlgebra DworkSingularPoints DworkModelAutomorphism
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem dworkUnipotentCoreReduction_holds : DworkFamily.DworkPicardLefschetz.DworkUnipotentCoreReduction := by
-  intro hA hL _ hMo hLo l _ j M hM n u hp hl hdrk t0 p g ht hd hg
-  have hev : Even M := by
-    obtain ⟨m, hm⟩ := hp.odd
-    exact ⟨m, by omega⟩
-  obtain ⟨ι, EK, hι⟩ := gen_sq p hM
-  obtain ⟨α, hαE, hα1, hα2, hαi⟩ := exists_dworkModel_semilinear_endomorphism p hM g hd hg
-  have hSc : ((singularSet_finite p hM).toFinset : Set (xO p hM)) = DworkFamily.DworkPicardLefschetz.SgS p hM := Set.Finite.coe_toFinset _
-  have hr : Set.range ι ⊆ Set.range (SmoothLocusOpen p hM).ι := by
-    rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι, coe_Ub_eq_compl_SgS]
-    exact gen_off p hM hι x
-  have hιU : IsOpenImmersion.lift (SmoothLocusOpen p hM).ι ι hr ≫ (SmoothLocusOpen p hM).ι = ι := IsOpenImmersion.lift_fac _ _ _
-  have hlu : IsUnit ((l : ℕ) : p.O) := nat_unit p l (Fact.out : l.Prime).ne_zero
-  have ρK : (algebraMap p.O DworkFamily.Kb).comp (thO p) = kcH := RingHom.ext fun _ => rfl
-  have hrU := range_smoothLocus_comp_subset_smoothLocus p hM α hα1 hαi
-  have hαU : IsOpenImmersion.lift (SmoothLocusOpen p hM).ι ((SmoothLocusOpen p hM).ι ≫ α) hrU ≫ (SmoothLocusOpen p hM).ι = (SmoothLocusOpen p hM).ι ≫ α :=
-    IsOpenImmersion.lift_fac _ _ _
-  obtain ⟨W, w1, w2, w3, w4⟩ := hA l p.O DworkFamily.Kb hlu (xO p hM) (xK hM)
-    (pullback (dworkModelStructureMap p hM) (specMapOfRingHom₂ (IsLocalRing.residue p.O)))
-    (dworkModelStructureMap p hM) (proj_O p hM) (fK hM) ι hι (pullback.snd _ _) (pullback.fst _ _) (IsPullback.of_hasPullback _ _)
-    (singularSet_finite p hM).toFinset (SmoothLocusOpen p hM) (by rw [hSc, coe_Ub_eq_compl_SgS]) (smooth_U p hM) (fun V h => quasiSeparated_of_smoothLocusOpen_le p hM V h)
-    (IsOpenImmersion.lift (SmoothLocusOpen p hM).ι ι hr) hιU (isPullback_restrict_of_mono hι _ _ hιU) (M - 1)
-    (fun k Λ _ _ x hx V hUV hV => loc_step p hM hL hMo hev ht Λ l k x ((Set.Finite.mem_toFinset _).1 hx) V hUV
-      (by rwa [hSc] at hV))
-    (DworkDiagonalGroup M) (dworkModelAction p hM) (dworkGenericFibreAction hM) (dworkModelAction_comp_structureMap p hM)
-    (fun h => (comm_h (hO p hM) (hK hM) EK ρK _ (hv_mem h)).symm) (dworkModelAction_mul p hM) (dworkModelAction_one p hM)
-    (fun h x hx => (Set.Finite.mem_toFinset _).2 (act_S p hM h x ((Set.Finite.mem_toFinset _).1 hx)))
-    (fun x hx y hy => act_trans p hM x y ((Set.Finite.mem_toFinset _).1 hx) ((Set.Finite.mem_toFinset _).1 hy))
-    α (aG hM g) hα1 (hα2 ι EK) (IsOpenImmersion.lift (SmoothLocusOpen p hM).ι ((SmoothLocusOpen p hM).ι ≫ α) hrU) hαU
-    (fun k Λ _ _ x hx V hUV hV a => hLo l t0 p M hM hev hl ht g hd.1 hd hg α hαE x
-      ((Set.Finite.mem_toFinset _).1 hx) (SmoothLocusOpen p hM) V hUV (coe_Ub_eq_compl_SgS p hM) (by rwa [hSc] at hV) _ hαU k Λ a)
-  have hsys := symmetrySystem_genericFibre₂ hM l hp hl (M - 1)
-  have := hsys.fd
-  let a := DworkFamily.labelNat (M + 1) n u
-  let ψ : DworkDiagonalGroup M →* (Ql l)ˣ :=
-    { toFun := fun h => Units.mk0 (diagonalCharValue l j a (hv h))⁻¹ (inv_ne_zero (EigenProjectorAlgebra.characterValue_ne_zero_of_mem l j a (hv_mem h)))
-      map_one' := Units.ext (by simp [hv_one, diagonalCharValue])
-      map_mul' := fun h h' => Units.ext (by
-        simp only [Units.val_mk0, Units.val_mul, dworkDiagonalGroup_map_mul, EigenProjectorAlgebra.characterValue_mul₃, mul_inv]) }
-  let E : Submodule (Ql l) (V l (xK hM) (M - 1)) := LinearMap.range (Ech l (aK hM) j a (M - 1))
-  have hE := w3 ψ E (by
-    rintro _ ⟨x, rfl⟩ h
-    have := LinearMap.congr_fun (action_comp_characterProjector (D := fun ξ => pb l ((aK hM).h ξ) (M - 1)) j a hsys.Dm (hv_mem h)) x
-    exact this)
-  refine ⟨W, w1, ?_, fun v _ => w4 v⟩
-  have hS : SymmetrisedEigenspaceAllRanks l (aK hM) j a n u (M - 1) = E.map (PullbackSymmetrisationAllRanks l (aK hM) n u (M - 1)) := LinearMap.range_comp _ _
-  rw [hS]
-  refine fin_map W E _ (fun w hw => ?_) hE
-  simp only [PullbackSymmetrisationAllRanks, LinearMap.sum_apply]
-  refine Submodule.sum_mem _ fun m _ => ?_
-  exact w2 ((hAct (iO p hM) (thO p)).p _) ((aK hM).p _) (comm_p (θ₁ := thO p) (θ₂ := kcH) (hO p hM) (hK hM) EK _).symm w hw
-end DworkFamily.DworkPicardLefschetz
 end
 end
 section

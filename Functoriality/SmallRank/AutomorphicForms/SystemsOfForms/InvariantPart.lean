@@ -165,8 +165,6 @@ theorem isCharacterSystem_ind (Sc : SyA) {F K : Fld} [NumberField F] [NumberFiel
     IsCharacterSystem F (m * F.relfinrank K) (IndS F K Θ) := ((Sc F K h m 0 Θ 0).1 a).1
 theorem w_tw (Ws : WsA) {K : Fld} [NumberField K] (η : Hecke K) (A : Isob K) : wS (twI η A) = wS A * LocalLanglandsCorrespondence.hq η := ((Ws K A A).2.2.2.2.1 η).1
 theorem w_one (Ws : WsA) {K : Fld} [NumberField K] (η : Hecke K) : wS (CMBaseChange.heckeCharIsobaric η) = LocalLanglandsCorrespondence.hq η := ((Ws K 0 0).2.2.2.2.1 η).2
-theorem rank_w (Ws : WsA) {K : Fld} [NumberField K] (A : Isob K) {P : Ideal Zb} (hP : P.IsMaximal) : wS A P 1 = rank A :=
-  ((LocalLanglandsCorrespondence.galA _ _ 0 _ 0).1 ((Ws K A A).1.1 P hP)).1
 theorem tw_mk (c : Kf) {ψ : Gal c.K →* ℂˣ} {μ : Hecke c.K} (a : AutomorphicRepresentationsGL.IsArt ψ μ) (S : Isob c.K₁) :
     c.IsArtinTwist ψ S (twI (LocalCoefficients.BaseChangeRankOne.heckeCharCompNorm c.D.le μ) S) := Exists.intro μ (And.intro a rfl)
 theorem conj_K₁ (c : Kf) {t g : G} (ht : t ∈ Gal c.K) (hg : g ∈ Gal c.K) : t * g * t⁻¹ ∈ Gal c.K₁ ↔ g ∈ Gal c.K₁ := by
@@ -234,7 +232,6 @@ theorem unitary_rankOne_of_unitaryHecke {a : Hecke K} (u : UH a) : AutomorphicTe
   rw [CMBaseChange.heckeCharIsobaric, Multiset.mem_singleton] at m
   subst m
   exact (Hecke.unitary_iff _).2 u
-theorem rank_heckeIsobaric (a : Hecke K) : rank (CMBaseChange.heckeCharIsobaric a) = 1 := by simp [rank, CMBaseChange.heckeCharIsobaric]
 theorem tp1 (I : AutomorphicTensorProduct.In) {a : Hecke K} (u : UH a) : CMBaseChange.IsTemperedAlmostEverywhere₃ (CMBaseChange.heckeCharIsobaric a) := by
   obtain ⟨P₀, h₀⟩ := Ideal.exists_maximal Zb
   filter_upwards [sph_ev I (CMBaseChange.heckeCharIsobaric a), DworkFamily.FiniteOrderTwist.sat_unif I.glob (PolarisedDeformation.pt K P₀ h₀).v a] with v s e

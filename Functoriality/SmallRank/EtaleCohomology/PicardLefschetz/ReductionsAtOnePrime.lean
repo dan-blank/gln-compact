@@ -63,30 +63,3 @@ end DworkFamily.DworkPicardLefschetz
 
 end
 end
-section
-
-noncomputable section
-namespace DworkFamily.DworkPicardLefschetz
-
-theorem familyUnipotentOdd_of_local (hq : DoublePointCohomologyOdd) (hqu : DoublePointInertiaTrivialOdd) (hm : DworkMorseCharts) (hmu : DworkEquivariantMorseCharts) : FamilyUnipotentOdd := fun l _ hl =>
-  primewiseReductions_holds.2.2.2.2.2.2.2 l red (primewiseReductions_holds.2.2.2.2.2.1 l (primewiseReductions_holds.2.2.2.1 l abstractPicardLefschetzUnipotent_holds (primewiseReductions_holds.1 l localCohomologyEtaleExcision_holds (hq l hl)) hm
-    (primewiseReductions_holds.2.1 l (hqu l hl) localCokernelEtaleExcision_holds hmu)))
-
-theorem familyPicardLefschetzOdd_of_local (hq : DoublePointCohomologyOdd) (hm : DworkMorseCharts) : FamilyPicardLefschetzOdd := fun l _ hl =>
-  primewiseReductions_holds.2.2.2.2.2.2.1 l red (primewiseReductions_holds.2.2.2.2.1 l (primewiseReductions_holds.2.2.1 l abstractPicardLefschetz_holds (primewiseReductions_holds.1 l localCohomologyEtaleExcision_holds (hq l hl)) hm))
-
-theorem of_local_char0 (hq : DoublePointCohomologyOdd) (hqu : DoublePointInertiaCharZeroOdd) (hm : DworkMorseCharts) (hmu : DworkEquivariantMorseCharts) : FamilyUnipotentOdd := fun l _ hl =>
-  primewiseReductions_holds.2.2.2.2.2.2.2 l red (primewiseReductions_holds.2.2.2.2.2.1 l (primewiseReductions_holds.2.2.2.1 l abstractPicardLefschetzUnipotent_holds (primewiseReductions_holds.1 l localCohomologyEtaleExcision_holds (hq l hl)) hm
-    (dworkLocalInertiaReductionCharZero_holds l (hqu l hl) localCokernelEtaleExcision_holds hmu)))
-
-theorem familyPicardLefschetzOdd_of_doublePointCohomologyOdd (hq : DoublePointCohomologyOdd) : FamilyPicardLefschetzOdd := familyPicardLefschetzOdd_of_local hq dworkMorseCharts_holds
-
-theorem familyUnipotentOdd_of_doublePoint_of_morseCharts (hq : DoublePointCohomologyOdd) (hqu : DoublePointInertiaCharZeroOdd) (hmu : DworkEquivariantMorseCharts) : FamilyUnipotentOdd :=
-  of_local_char0 hq hqu dworkMorseCharts_holds hmu
-
-theorem familyUnipotentOdd_of_doublePoint_charZero (hq : DoublePointCohomologyOdd) (hqu : DoublePointInertiaCharZeroOdd) : FamilyUnipotentOdd := familyUnipotentOdd_of_doublePoint_of_morseCharts hq hqu dworkEquivariantMorseCharts_holds
-
-end DworkFamily.DworkPicardLefschetz
-
-end
-end

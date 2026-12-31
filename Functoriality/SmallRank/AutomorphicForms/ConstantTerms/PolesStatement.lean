@@ -4,15 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.HeckeActionStateme
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open CellEstimates.ExpPolynomialsAndLatticeHeights MeasureTheory
 
-def ThetaForm : Prop :=
-  ∀ (r : ℕ) (L B : Type) [MeasurableSpace L] (μ : Measure L) [NormedAddCommGroup B]
-    [NormedSpace ℂ B] (dg : L → Fin r → ℤ) (ρ : L → B → B) (W : Set B) (s : Finset (Fin r → ℤ))
-    (φ : (Fin r → ℤ) → L → ℂ) (χ : (Fin r → ℤ) → ℂ) (ℓ : Fin r → ℝ) (H : (Fin r → ℝ) → B),
-    (∀ k y, φ k y ≠ 0 → dg y = k) → (∀ z, H z ∈ W) →
-    (∀ k, ∀ v ∈ W, Integrable (fun y => φ k y • ρ y v) μ ∧ ∫ y, φ k y • ρ y v ∂μ = χ k • v) →
-    ∀ z, ∫ y, (∑ k ∈ s, φ k y) • ρ y (H (z + fun i => dg y i * ℓ i)) ∂μ =
-      act ℓ (∑ k ∈ s, AddMonoidAlgebra.single k (χ k)) H z
-
 def LatticeHeightLogNormBound : Prop :=
   ∀ (O : Type) [CommRing O] [IsDedekindDomain O] [Module.Free ℤ O] [Module.Finite ℤ O]
     (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
@@ -38,11 +29,5 @@ def PartialLFunctionPoleRemoval : Prop :=
     ∃ Sg : Multiset P, Finset.univ.val.map π = Sg + (Multiset.range k).map (fun j => ch (A j)) ∧
       ∀ (C : Type) [AddCancelCommMonoid C] (inv : P → C) (x : C),
         x + ∑ j ∈ Finset.range k, inv (ch (A j)) = ∑ i, inv (π i) → x = (Sg.map inv).sum
-
-def NormPowersUnlinkedToSegments : Prop :=
-  ∀ (b₀ : ℝ) (n : ℕ), 0 ≤ b₀ → ∀ j : ℕ,
-    (∀ (c x : ℝ) (l : ℕ), |c| < 1 / 2 → l ≤ n → |x - c| ≤ (l - 1) / 2 →
-      1 < |x + (b₀ + n + 2) * (j + 1)|) ∧
-    ∀ i : ℕ, i ≠ j → 1 < |(b₀ + n + 2) * (i + 1) - (b₀ + n + 2) * (j + 1)|
 
 end CellEstimates.MirabolicSeriesAndConstantTerms

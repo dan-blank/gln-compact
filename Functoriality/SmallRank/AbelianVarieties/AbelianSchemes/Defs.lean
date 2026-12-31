@@ -644,33 +644,7 @@ theorem ClosedRng_of (hD : ExistsDvrAtClosurePoint) : ClosedRng := by
     h1 ?_ h3
   rw [Category.assoc h, e, h2]
 
-def ImmediateSpecialisation : Prop := ∀ (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
-  [Finite (ResidueField O)] (X : SmallScheme₄) (f : X ⟶ Sp O) (m : ℕ) (M : SmallScheme₄) (h : X ⟶ M) (j : M ⟶ PP O m),
-  IsFinite h → IsImmersion j → QuasiCompact j → h ≫ j ≫ ProjSpace.π O m = f → Flat f →
-  ∀ z, z ∈ closure (Set.range (h ≫ j).base) → z ∉ Set.range (h ≫ j).base → IsClosed {z} →
-  ∃ x₀ : X, (h ≫ j).base x₀ ⤳ z ∧ (h ≫ j).base x₀ ≠ z ∧ (f.base x₀).asIdeal = ⊥ ∧
-    ∀ v, (h ≫ j).base x₀ ⤳ v → v ⤳ z → v = (h ≫ j).base x₀ ∨ v = z
-
-def DvrOfImmediateSpecialisation : Prop := ∀ (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
-  [Finite (ResidueField O)] (X : SmallScheme₄) (f : X ⟶ Sp O) (m : ℕ) (M : SmallScheme₄) (h : X ⟶ M) (j : M ⟶ PP O m),
-  IsFinite h → IsImmersion j → QuasiCompact j → h ≫ j ≫ ProjSpace.π O m = f → Flat f →
-  ∀ z, IsClosed {z} → ∀ x₀ : X, (h ≫ j).base x₀ ⤳ z → (h ≫ j).base x₀ ≠ z → (f.base x₀).asIdeal = ⊥ →
-  (∀ v, (h ≫ j).base x₀ ⤳ v → v ⤳ z → v = (h ≫ j).base x₀ ∨ v = z) →
-  ∃ (O' : Type) (_ : CommRing O') (_ : IsDomain O') (_ : IsDiscreteValuationRing O') (_ : CharZero O')
-    (_ : Finite (ResidueField O')) (_ : IsAdicComplete (maximalIdeal O') O') (φ : O →+* O')
-    (_ : IsLocalHom φ) (x : Sp (FractionRing O') ⟶ X) (i₂ : Sp O' ⟶ PP O m),
-    x ≫ f = spm ((algebraMap O' _).comp φ) ∧ x ≫ h ≫ j = spm (algebraMap O' _) ≫ i₂ ∧
-    i₂ ≫ ProjSpace.π O m = spm φ ∧ i₂.base (closedPoint O') = z
-
-theorem existsDvrAtClosurePoint_of (h1 : ImmediateSpecialisation) (h2 : DvrOfImmediateSpecialisation) : ExistsDvrAtClosurePoint := by
-  intro O _ _ _ _ _ X f m M h j hh hj hjq e hfl z hzc hzT hzcl
-  obtain ⟨x₀, a, b, c, d⟩ := h1 O X f m M h j hh hj hjq e hfl z hzc hzT hzcl
-  exact h2 O X f m M h j hh hj hjq e hfl z hzcl x₀ a b c d
-
 end ValuativeTestSquares
-
-theorem val_of_immediateSpecialisation (h1 : ValuativeTestSquares.ImmediateSpecialisation) (h2 : ValuativeTestSquares.DvrOfImmediateSpecialisation) : UnitaryShimuraModels.Val :=
-  ValuativeTestSquares.Val_of (ValuativeTestSquares.ClosedRng_of (ValuativeTestSquares.existsDvrAtClosurePoint_of h1 h2))
 
 end UnitaryShimuraModels
 end

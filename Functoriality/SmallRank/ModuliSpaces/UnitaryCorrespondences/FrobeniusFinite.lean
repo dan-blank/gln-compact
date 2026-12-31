@@ -9,8 +9,6 @@ open _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing MiddleDegreeVanishing
 theorem specMap_comp₁₆ {A B C : Type} [CommRing A] [CommRing B] [CommRing C] (f : A →+* B) (g : B →+* C) :
     spm (g.comp f) = spm g ≫ spm f := by
   rw [spm, spm, spm, CommRingCat.ofHom_comp, Spec.map_comp]
-theorem specMap_id_eq₃ (R : Type) [CommRing R] : spm (RingHom.id R) = 𝟙 _ := by
-  rw [spm, CommRingCat.ofHom_id, Spec.map_id]
 variable (c : Cy)
 instance algk : IsAlgClosed c.κ := EtaleCohomologyTheory.Trait.cl' (O := c.𝒪) (K := c.Ω)
 theorem lz : (c.L.l : c.κ) = 0 := by
@@ -47,9 +45,6 @@ theorem exists_specialFibre_lift {T : Type} [CommRing T] [Algebra c.κ T] (y : S
     rw [h, Cy.sT, Cy.sκ, specMap_comp₁₆, specMap_comp₁₆]; simp
   refine ⟨c.A.sqs.lift (c.sq.lift y _ h1) (spm (algebraMap c.κ T)) (by simp), ?_, by simp⟩
   simp [Cy.ia]
-theorem pt_over (x : c.A.Pts) : (x.1 ≫ c.ia) ≫ c.S.f = spm c.sκ := by
-  have := specialFibre_point_over_base (c := c) (T := c.κ) (x := x.1) (by rw [x.2]; exact (specMap_id_eq₃ _).symm)
-  simpa using this
 theorem F_inj (fr : FrobeniusRadicial₂) {w : c.D.I} {J : HeckeCorrespondenceScheme₂ c.toCx w 2} (Φ : FrobeniusSectionData₃ c w J) : Function.Injective Φ.F := by
   intro a b hab
   obtain ⟨z, ha, hb⟩ := Scheme.Pullback.exists_preimage_pullback a b hab

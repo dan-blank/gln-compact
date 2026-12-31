@@ -864,8 +864,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def LocalAddHaarDetScaling : Prop := ∀ (F : Type) [Field F] [NumberField F] (v : Pl F), ConjugationCharts.AddHaarDetScaling (Fv F v)
-def SeparableUnitElliptic : Prop := DivisionAlgebraUnitsProperties → ForAllLocalDivisionAlgebras fun F _ _ v n D _ _ _ _ _ => ∀ (u : Dˣ) (q : (Fv F v)[X]),
-  DefiniteUnitaryGroup.IsPrd n (Fv F v) u.val q → q.Separable → IsEllipticRegularDivision v n u
 def OrbitalIntegralLocallyConstant : Prop := ∀ (G : Type) [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] (μ : Measure G) [IsTwoSidedHaarMeasure μ]
   (z : G) (W : Set G), ConjugationCharts.IsMeasurableZpowersDomain z W → ∀ f : G → ℂ, IsLocallyConstantCompactSupport₂ f →
   (IsCompact W → ∀ g₁, ∀ᶠ g in 𝓝 g₁, ∫ x in W, f (x⁻¹ * g * x) ∂μ = ∫ x in W, f (x⁻¹ * g₁ * x) ∂μ) ∧
@@ -890,28 +888,6 @@ theorem ex_charpoly {K : Type} [Field K] {n : ℕ} {q : K[X]} (hq : q.Monic) (hd
   rw [charpoly_reindex, charpoly_leftMulMatrix, AdjoinRoot.minpoly_powerBasis_gen, hq.leadingCoeff]
   simp
 end MonicCharpolyExistence
-theorem separableUnitElliptic_holds : SeparableUnitElliptic := by
-  intro hD F _ _ v n D _ _ _ _ _ h0 hdiv descentField1 hrk u q hq hs
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hM, -⟩ := hD F v n D h0 hdiv descentField1 hrk
-  have hdeg : q.natDegree = n := by
-    have h1 := congrArg natDegree hq.2
-    rw [natDegree_pow, LinearMap.charpoly_natDegree, hrk, pow_two] at h1
-    exact Nat.eq_of_mul_eq_mul_left h0 h1
-  obtain ⟨M, hMq⟩ := MonicCharpolyExistence.ex_charpoly hq.1 hdeg
-  have hdet : IsUnit (LinearMap.det (LinearMap.mulLeft (Fv F v) u.val)) := by
-    refine IsUnit.of_mul_eq_one (LinearMap.det (LinearMap.mulLeft (Fv F v) (u⁻¹).val)) ?_
-    rw [← LinearMap.det_comp, ← LinearMap.mulLeft_mul, u.mul_inv, LinearMap.mulLeft_one, LinearMap.det_id]
-  have h00 : q.coeff 0 ≠ 0 := by
-    intro h
-    rw [LinearMap.det_eq_sign_charpoly_coeff, ← hq.2, coeff_zero_eq_eval_zero, eval_pow,
-      ← coeff_zero_eq_eval_zero, h, zero_pow h0.ne', mul_zero] at hdet
-    exact not_isUnit_zero hdet
-  have hMd : M.det ≠ 0 := by
-    rw [det_eq_sign_charpoly_coeff, hMq]
-    exact mul_ne_zero (by simp) h00
-  let g : AutomorphicComparison.GLv (Fin n) v := GeneralLinearGroup.mkOfDetNeZero M hMd
-  have hg : g.val.charpoly = q := hMq
-  exact ((hM g u).1 ⟨by rw [hg]; exact hs, by rw [hg]; exact hq⟩).1
 end SimpleTraceFormula
 end
 end
@@ -1275,28 +1251,6 @@ theorem sr_mono {j : L →ₐ[K] A} {rL : RingNorm L} (hr : IsUltrametricRingNor
     (hts : t ≤ s) : ConjugatesOfBall j rL b t ⊆ ConjugatesOfBall j rL a s := fun g ⟨l, hl, hc⟩ => ⟨l, by
   have e : l - a = (l - b) + (b - a) := by abel
   rw [e]; exact (hr _ _).trans (max_le (hl.trans hts) hab), hc⟩
-theorem sr_inter {j : L →ₐ[K] A} {rL : RingNorm L} (hr : IsUltrametricRingNorm rL) {y : L} {s₀ : ℝ}
-    (huq : ∀ l l', rL (l - y) ≤ s₀ → rL (l' - y) ≤ s₀ → IsConj (j l) (j l') → l = l') {a b : L} {s t : ℝ}
-    (ha : rL (a - y) ≤ s₀) (hb : rL (b - y) ≤ s₀) (hs : s ≤ s₀) (ht : t ≤ s₀) :
-    ConjugatesOfBall j rL a s ∩ ConjugatesOfBall j rL b t = ∅ ∨ ConjugatesOfBall j rL a s ∩ ConjugatesOfBall j rL b t = ConjugatesOfBall j rL b t ∨
-      ConjugatesOfBall j rL a s ∩ ConjugatesOfBall j rL b t = ConjugatesOfBall j rL a s := by
-  have inb (l c : L) (u : ℝ) (hc : rL (c - y) ≤ s₀) (hu : u ≤ s₀) (hl : rL (l - c) ≤ u) : rL (l - y) ≤ s₀ := by
-    have e : l - y = (l - c) + (c - y) := by abel
-    rw [e]; exact (hr _ _).trans (max_le (hl.trans hu) hc)
-  by_cases h : ConjugatesOfBall j rL a s ∩ ConjugatesOfBall j rL b t = ∅
-  · exact Or.inl h
-  obtain ⟨g, ⟨l, hl, hc⟩, ⟨l', hl', hc'⟩⟩ := nonempty_iff_ne_empty.2 h
-  have q : l = l' := huq l l' (inb l a s ha hs hl) (inb l' b t hb ht hl') (hc.symm.trans hc')
-  subst q
-  rcases le_total t s with hts | hst
-  · refine Or.inr (Or.inl (inter_eq_right.2 (sr_mono hr ?_ hts)))
-    have e : b - a = (b - l) + (l - a) := by abel
-    rw [e]; refine (hr _ _).trans (max_le ?_ hl)
-    rw [← map_neg_eq_map, neg_sub]; exact hl'.trans hts
-  · refine Or.inr (Or.inr (inter_eq_left.2 (sr_mono hr ?_ hst)))
-    have e : a - b = (a - l) + (l - b) := by abel
-    rw [e]; refine (hr _ _).trans (max_le ?_ hl')
-    rw [← map_neg_eq_map, neg_sub]; exact hl.trans hst
 theorem chart_sub {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] {μ : Measure G} [IsTwoSidedHaarMeasure μ]
     {W S V : Set G} {r : ℝ≥0∞} (h : Chart μ W S r V) {C : Set G} (hVC : V ⊆ C) (iC : ∀ x g, x⁻¹ * g * x ∈ C ↔ g ∈ C) :
     S ⊆ C ∧ IsOpen S := by

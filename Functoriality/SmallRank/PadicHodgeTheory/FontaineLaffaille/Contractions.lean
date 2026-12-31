@@ -89,7 +89,6 @@ theorem qq_mem_J0 : qq p ∈ J0 p := by
 theorem reduction_q_eq_pow : c0 (qq p) = c0 (mu p) ^ (p - 1) := by
   rw [qElement_eq_mul_add_mu_pow, map_add, map_mul, c0_p, zero_mul, zero_add, map_pow]
 theorem reduction_q_ne_zero : c0 (qq p) ≠ 0 := by rw [reduction_q_eq_pow]; exact pow_ne_zero _ c0_mu
-theorem reduction_qTilde_ne_zero : c0 (qt p) ≠ 0 := fun h => reduction_q_ne_zero (p := p) (by rw [qq_eq_ww_mul_qt, map_mul, h, mul_zero])
 theorem frobenius_muRoot : φA (mu1 p) = mu p := by rw [mu1, map_sub, map_one, frobenius_teichmuller_ainf₂, mu]
 theorem σ_mu (g : Γ p) : Associated (mu p) (σA g (mu p)) := by
   have h := associated_teichmuller_sub_one_mu (σF g (ep p)) (by rw [← map_pow, untilt_σF, fl1.ep.1, map_one]) (fun h =>
@@ -102,10 +101,6 @@ theorem σ_mu (g : Γ p) : Associated (mu p) (σA g (mu p)) := by
   rw [frobenius_muRoot, map_sub, map_one, frobenius_teichmuller_ainf₂, ← map_pow (σF g), ← galois_teichmuller_ainf] at this
   rw [show σA g (mu p) = σA g (tm (ep p ^ p)) - 1 by rw [mu, map_sub, map_one]]
   exact this.symm
-theorem A_reg_pow (a b : Ainf p) (h0 : c0 a ≠ 0) (k : ℕ) (h : a ∣ p ^ k * b) : a ∣ b := by
-  induction k with
-  | zero => simpa using h
-  | succ k ih => exact ih (A_reg a _ h0 (by rwa [pow_succ', mul_assoc] at h))
 theorem qTilde_eq_unit_mul_galois (g : Γ p) : ∃ y, IsUnit (1 + mu p ^ (p - 1) * y) ∧
     qt p = (1 + mu p ^ (p - 1) * y) * σA g (qt p) := by
   obtain ⟨u, hu⟩ := σ_mu g

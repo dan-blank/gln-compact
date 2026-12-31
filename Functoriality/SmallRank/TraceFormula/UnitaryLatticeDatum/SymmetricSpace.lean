@@ -23,11 +23,6 @@ structure UnitarySymmetricSpaceAlgebraic {N : ℕ} {I : Type} [Fintype I] [Decid
   ell : ∀ k ∈ S.K, (∀ i, (k i).1.val.charpoly.Separable) → S.Ell k
   tr : ∀ x, (w.I * w.W x).trace = ∏ i, (ξ i (x i).1).trace
   I1 : w.I = 1
-def ExistsUnitarySymmetricSpace (N : ℕ) : Prop := ∀ (I : Type) [Fintype I] [DecidableEq I] (sg : I → Fin N → ℤˣ) (d : I → ℕ)
-  (ξ : ∀ i, GL (Fin N) ℂ →* WeilDeligneTheory.Mat (d i) ℂ) (a : I → Fin N → ℤ), (∀ i, DefiniteUnitaryGroup.IsHighestWeightRep (a i) (ξ i)) →
-  ∃ (ι κ δ : Type) (_ : Fintype ι) (_ : LinearOrder ι) (_ : Fintype κ) (_ : DecidableEq κ) (_ : Fintype δ)
-    (_ : DecidableEq δ) (S : Sym (∀ i, UnitaryWhittaker.UC (sgM (sg i))) (I → Matrix (Fin N) (Fin N) ℂ) ι κ) (w : S.CoefficientSystem δ),
-    UnitarySymmetricSpaceAlgebraic sg ξ S w ∧ ∀ x i, S.r x i = (x i).1.val
 def UnitaryAdelicSplitting : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (ψ : UnitaryLift.UnramifiedTraceCharacter E), UnitaryLift.Unr E → 1 ≤ n →
   UnitaryWhittaker.PlaceDecomposition ψ n → ∃ e : UnitaryLift.AdelicOddUnitary E n ≃ₜ* (AutomorphicRepresentationsGL.CP E → UnitaryLift.RealOddUnitary n) × FiniteAdelicUnitaryGroup₃ E (MatrixAlgebraWithInvolution₂ n E),
     (∀ x w, (e x).1 w = UnitaryLift.archimedeanProjection w x) ∧

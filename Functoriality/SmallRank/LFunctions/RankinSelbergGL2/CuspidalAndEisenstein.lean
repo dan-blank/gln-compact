@@ -39,7 +39,6 @@ theorem aut_of (hM : FourierCoefficientMajorant) (m : ℕ) {φ' : G K 2 → ℂ}
     fun g => by
       have := RankinSelbergTheory.L2.whittakerCoeff_inverseTranspose (χ := χb K false) au (C2.ps_b false) g
       simpa [χb, inv_inv, RankinSelbergTheory.L2.LongWeylElement₂] using this, ae, cont, eqv⟩
-theorem aeS_of_aeS {n : ℕ} {W : ∀ v : Pl K, GLv (Fin n) v → ℂ} (h : AeS W) : AeS W := h
 theorem exists_inv_dd_mul_le (a : G K 2) : ∃ C ≥ (1 : ℝ), ∀ g, (dd (g * a))⁻¹ ≤ C * (dd g)⁻¹ := by
   obtain ⟨A, A1, h⟩ := mv_cpt (ι := Fin 2) (K := K) (isCompact_singleton (x := a⁻¹))
   refine ⟨max 1 (A * Real.exp (tG a)), le_max_left _ _, fun g => ?_⟩

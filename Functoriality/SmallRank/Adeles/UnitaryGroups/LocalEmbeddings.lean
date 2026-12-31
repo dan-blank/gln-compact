@@ -198,9 +198,6 @@ open Classical in
 theorem complexProjection_complexEmbeddingHom_of_ne {w w' : AutomorphicRepresentationsGL.CP E} (h : w' ≠ w) (g : RealOddUnitary n) : archimedeanProjection w' (jCh w g) = 1 := by
   rw [jCh, MonoidHom.comp_apply, complexProjection_infiniteEmbedding, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_of_ne h]
 theorem localProjection_complexEmbeddingHom (w : AutomorphicRepresentationsGL.CP E) (v : V E) (g : RealOddUnitary n) : pV v (jCh w g) = 1 := localProjection_infiniteEmbedding _ v
-open Classical in
-theorem jCh_cont (w : AutomorphicRepresentationsGL.CP E) : Continuous (jCh (E := E) (n := n) w) :=
-  continuous_infiniteEmbedding.comp (continuous_mulSingle (A := fun _ : AutomorphicRepresentationsGL.CP E => RealOddUnitary n) w :)
 theorem complexEmbedding_eq_hom (w : AutomorphicRepresentationsGL.CP E) (g : RealOddUnitary n) : archimedeanInclusion₂ w g = jCh w g := by
   have h : ∃ y : AdelicOddUnitary E n, archimedeanProjection w y = g ∧ (∀ w' ≠ w, archimedeanProjection w' y = 1) ∧ ∀ v, pV v y = 1 :=
     ⟨jCh w g, complexProjection_complexEmbeddingHom w g, fun w' h => complexProjection_complexEmbeddingHom_of_ne h g, fun v => localProjection_complexEmbeddingHom w v g⟩
@@ -238,8 +235,6 @@ def KAc (v : V E) (ι : Type) [Fintype ι] [DecidableEq ι] (m : ℕ) : Subgroup
 theorem mem_semilocalCongruenceSubgroup {v : V E} {m : ℕ} {g : GL ι (SemilocalCompletion v)} : g ∈ KAc v ι m ↔ ∀ w, gw w g ∈ SymplecticTransfer.PrincipalCongruenceSubgroupGL w.1 ι m := by
   simp [KAc, Subgroup.mem_iInf, Subgroup.mem_comap]
 theorem semilocalCongruenceSubgroup_zero (v : V E) : KAc v ι 0 = UnitaryLift.SemilocalIntegralGL ι v := by simp only [KAc, UnitaryLift.SemilocalIntegralGL, SymplecticTransfer.principalCongruenceSubgroupGL_zero]
-theorem semilocalCongruenceSubgroup_antitone (v : V E) : Antitone (KAc v ι) := fun a b h g hg =>
-  mem_semilocalCongruenceSubgroup.2 fun w => SymplecticTransfer.principalCongruenceSubgroupGL_anti h (mem_semilocalCongruenceSubgroup.1 hg w)
 theorem isOpen_semilocalCongruenceSubgroup (v : V E) (m : ℕ) : IsOpen (KAc v ι m : Set (GL ι (SemilocalCompletion v))) := by
   rw [KAc, Subgroup.coe_iInf]; exact isOpen_iInter_of_finite fun w => (SymplecticTransfer.principalCongruenceSubgroupGL_open m).preimage (continuous_glComponent w)
 theorem isClosed_semilocalCongruenceSubgroup (v : V E) (m : ℕ) : IsClosed (KAc v ι m : Set (GL ι (SemilocalCompletion v))) := by
@@ -465,7 +460,6 @@ def rpG : LocalHarmonicAnalysis.RestrictedProductData (V E) (fun v => LocalOddUn
       exact SymplecticTransfer.principalCongruenceSubgroupGL_anti (Finset.le_sup (f := fun w' : Ov (orb w) => m' w'.1) (Finset.mem_univ ⟨w, mem_orb w⟩)) this
 theorem unitaryRestrictedProduct_ev (v : V E) (h : FiniteAdelicSubgroup E n) : (rpG E n).ev v h = pV v h.1 := rfl
 theorem unitaryRestrictedProduct_congruenceSubgroup_zero (v : V E) : (rpG E n).Kc v 0 = OddUnitaryIntegralPoints n v := Kc_zero_eq_KG v
-theorem unitaryRestrictedProduct_emb (v : V E) (g : LocalOddUnitary n v) : ((rpG E n).emb v g).1 = localGroupEmbeddingHom v g := rfl
 end Pl
 end UnitaryWhittaker
 end
@@ -866,14 +860,6 @@ theorem gmeas (hB : Base) (hU : Unr E) : Nonempty (BorelRadicalQuotientMeasure E
   · rw [ΓG_eq]; exact hq
 end Pl
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
-theorem localEmbedding_mul₂ (v : V E) (g h : LocalOddUnitary n v) : finitePlaceInclusion v (g * h) = finitePlaceInclusion v g * finitePlaceInclusion v h := by
-  rw [Pl.jV_eq_localGroupEmbeddingHom, Pl.jV_eq_localGroupEmbeddingHom, Pl.jV_eq_localGroupEmbeddingHom, map_mul]
-theorem complexEmbedding_mul (w : AutomorphicRepresentationsGL.CP E) (g h : RealOddUnitary n) : archimedeanInclusion₂ w (g * h) = (archimedeanInclusion₂ w g : UnitaryLift.AdelicOddUnitary E n) * archimedeanInclusion₂ w h := by
-  rw [Pl.complexEmbedding_eq_hom, Pl.complexEmbedding_eq_hom, Pl.complexEmbedding_eq_hom, map_mul]
-theorem continuous_localEmbedding₂ (v : V E) : Continuous (finitePlaceInclusion (n := n) v) := by
-  rw [show finitePlaceInclusion (n := n) v = Pl.localGroupEmbeddingHom v from funext (Pl.jV_eq_localGroupEmbeddingHom v)]; exact Pl.jVh_cont v
-theorem continuous_complexEmbedding (w : AutomorphicRepresentationsGL.CP E) : Continuous (archimedeanInclusion₂ (E := E) (n := n) w) := by
-  rw [show archimedeanInclusion₂ (E := E) (n := n) w = Pl.jCh w from funext (Pl.complexEmbedding_eq_hom w)]; exact Pl.jCh_cont w
 theorem tPl : TPl := by
   intro hB E _ _ _ n ψ hU
   refine ⟨fun v g => ?_, fun w g => ?_, fun g g' h1 h2 => Pl.adelicGroup_ext_components h1 h2, ⟨Pl.eInf, fun x w => Pl.complexProjection_archimedeanEquiv x w⟩,

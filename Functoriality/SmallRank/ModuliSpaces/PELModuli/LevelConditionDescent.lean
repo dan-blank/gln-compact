@@ -64,9 +64,6 @@ theorem IsLevelBaseChange.of_pt (ob : ObjectBaseChangeCompatibility) {R : Type} 
   obtain ⟨v, a, ha⟩ := (ob k D T T' σ).1 i u
   obtain ⟨b, hb⟩ := IsLevelBaseChange.of_iso ((S.pt_iff _ u' v).1 (h.trans (S.pt_bc s σ u v a ha).symm))
   exact ⟨_, (IsLevelBaseChange.isLevelBaseChange_of_baseChange ha).comp hb⟩
-section sec
-variable {g : ℕ} {X : AbS T g} {X' : AbS T' g} {a : X'.A ⟶ X.A}
-end sec
 def ExtraTorsionCombination₂ (q : Fin (2 * D.g) → Fin i.r) (u : NaiveModuliObject₃ i T) (c : Fin (2 * D.g) → ℤ) : u.X.Pt (𝟙 _) := ∑ l, c l • u.Q (q l)
 theorem IsLevelBaseChange.extraTorsionCombination_comp₂ {u : NaiveModuliObject₃ i T} {u' : NaiveModuliObject₃ i T'} {a} (h : IsLevelBaseChange σ u u' a) (q c) :
     (ExtraTorsionCombination₂ q u' c).1 ≫ a = spm σ ≫ (ExtraTorsionCombination₂ q u c).1 := by
@@ -437,117 +434,6 @@ export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseCha
 open _root_.MiddleDegreeVanishing.SG.PELLevelCondition
 open _root_.UnitaryShimuraModels.Hf hiding Cond Full IsLocalBaseChange Par Pn ExtraTorsionCombination Qc_tors cL cond_desc cond_of_rel eta_Qc ex_c full_of_adm full_of_sh g_nsmul nsmul_inv sec_app yv exists_sub_mem_lattice_of_nsmul_mem
 open AbS Cl
-theorem heckeFull_of_levelStructureCalculus (bcE : AbelianSchemeBaseChangeExists) (bcH : HomBaseChange) (isog : IsogOf) (fac : Factor) (ob : ObjectBaseChangeCompatibility) (rc : RelCalc)
-    (act : Act) (ent : Entry) (lv : LevelStructureCalculus) : HeckeFull := by
-  intro k _ _ D i j δ
-  obtain ⟨m, hm, h1⟩ := D.G_commensurable δ⁻¹
-  obtain ⟨n₀, hn₀, h2⟩ := D.G_commensurable δ
-  obtain ⟨c, uc, hc0, hc⟩ := D.G_sim δ
-  have hjn : 0 < j.n := by have := j.hn; omega
-  have hc₂ : 0 < c.num.natAbs := Int.natAbs_pos.2 (Rat.num_ne_zero.2 hc0.ne')
-  have he : ((m ^ 2 * c.den : ℕ) : ℚ) * c = m ^ 2 * (c.num.natAbs : ℕ) := by
-    rw [Nat.cast_natAbs, abs_of_pos (Rat.num_pos.2 hc0), ← Rat.mul_den_eq_num]; push_cast; ring
-  refine ⟨m ^ 2 * c.den * (n₀ * (j.n * j.m * m)), by have := c.den_pos; have := j.hm; positivity, ?_⟩
-  intro M hM hd K _ _ s₀ S S' hs₀ hp
-  have hd' : n₀ * (j.n * j.m * m) ∣ M := (Dvd.intro_left _ rfl).trans hd
-  let P : Par (i.full M hM) j :=
-    { q := Fin.natAdd i.r, Y := fun c => m • δ⁻¹ • yv D M c, M := M, n₁ := m ^ 2 * c.den * j.t
-      n₂ := c.num.natAbs * i.t, hM := hM, h₂ := Nat.mul_pos hc₂ (by have := i.ht; omega)
-      hP := fun l => ex_c hm hM h1 h2 hd' (by
-        rw [mul_comm, mul_smul, nsmul_inv _ hjn]; exact nsmul_mem (D.e_mem l) _)
-      hQ := fun s => ex_c hm hM h1 h2 hd' (by rw [mul_smul]; exact nsmul_mem (j.hx s) _) }
-  haveI := S.cl
-  haveI := S'.cl
-  haveI := S.red
-  obtain ⟨mm, N, h, jj, hf, hj, hq, e⟩ := S.qp
-  haveI : LocallyOfFiniteType S.π := by rw [← e]; infer_instance
-  haveI : QuasiCompact S.π := by rw [← e]; infer_instance
-  haveI : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
-  haveI : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
-  haveI : IsNoetherian S.X := {}
-  have un : ∀ {T : Type} [CommRing T] (s : K →+* T) (n : ℕ), 0 < n → IsUnit (n : T) := fun s n hn => by
-    simpa using ((Nat.cast_ne_zero (R := K)).2 hn.ne').isUnit.map s
-  have hdis : D.dis ≠ 0 := by
-    rw [Dat.dis]
-    exact mul_ne_zero (Int.cast_ne_zero.mpr D.dZ_ne_zero) (Finset.prod_ne_zero_iff.mpr fun l _ =>
-      Finset.prod_ne_zero_iff.mpr fun l' hl' => sub_ne_zero.mpr fun h => (Finset.ne_of_mem_erase hl') (D.sep h).symm)
-  have dis : ∀ {Ω : Type} [Field Ω] (s : K →+* Ω), IsUnit ((s.comp s₀) D.dis) := fun s =>
-    ((map_ne_zero_iff (s.comp s₀) (s.injective.comp hs₀)).2 hdis).isUnit
-  let R : ∀ (T : Type) [CommRing T], (Sp T ⟶ pullback S.f S'.f) → Prop := fun T _ z =>
-    ∃ (s : K →+* T) (u : NaiveModuliObject₃ (i.full M hM) T) (v : NaiveModuliObject₃ j T) (Φ : Hom u.X v.X),
-      (z ≫ pullback.fst S.f S'.f) ≫ S.c = S.pt s u ∧ (z ≫ pullback.snd S.f S'.f) ≫ S'.c = S'.pt s v ∧ Cond P u v Φ
-  have ov : ∀ {T : Type} [CommRing T] {s : K →+* T} {u} {x : Sp T ⟶ S.X}, x ≫ S.c = S.pt s u → x ≫ S.f = spm s :=
-    fun h => by rw [← Category.assoc, h, S.pt_over]
-  have bc : ∀ (T T' : Type) [CommRing T] [CommRing T'] [IsNoetherianRing T] [IsNoetherianRing T'] (φ : T →+* T') z,
-      R T z → R T' (spm φ ≫ z) := by
-    rintro T T' _ _ _ _ φ z ⟨s, u, v, Φ, e1, e2, C⟩
-    obtain ⟨u', a, ha⟩ := (ob k D T T' φ).1 _ u
-    obtain ⟨v', b, hb⟩ := (ob k D T T' φ).1 _ v
-    obtain ⟨β, hβ⟩ := bcH _ _ _ _ _ _ _ _ _ _ _ ha.1 hb.1
-    refine ⟨φ.comp s, u', v', β Φ, ?_, ?_, C.down bcH (.isLevelBaseChange_of_baseChange ha) (.isLevelBaseChange_of_baseChange hb) (hβ Φ).1⟩
-    · rw [S.pt_bc s φ u u' a ha, ← e1]; simp only [Category.assoc]
-    · rw [S'.pt_bc s φ v v' b hb, ← e2]; simp only [Category.assoc]
-  have fn : ∀ (T : Type) [CommRing T] [IsNoetherianRing T] z z', R T z → R T z' →
-      z ≫ pullback.fst S.f S'.f = z' ≫ pullback.fst S.f S'.f → z = z' := by
-    rintro T _ _ z z' ⟨s, u, v, Φ, e1, e2, C⟩ ⟨s', u', v', Φ', e1', e2', C'⟩ e
-    obtain rfl : s = s' := specMap_injective₇ (by rw [← ov e1, ← ov e1', e])
-    obtain ⟨a, ha⟩ := IsLevelBaseChange.of_iso ((S.pt_iff s u u').1 (by rw [← e1, ← e1', e]))
-    obtain ⟨β, hβ⟩ := bcH _ _ _ _ _ _ _ _ _ _ _ ha.bc (IsLevelBaseChange.refl v').bc
-    obtain ⟨θ, -, hθ⟩ := C.iso bcE isog fac (un s _ hM) (full_of_sh ob S s u _ e1)
-      (C'.down bcH ha (.refl v') (hβ Φ').1)
-    refine pullback.hom_ext e ?_
-    rw [← cancel_mono S'.c, e2, e2']
-    exact (S'.pt_iff s v v').2 ⟨θ, hθ⟩
-  have rel : ∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] [CharZero Ω] (s : K →+* Ω) (p p' : InfiniteLevelPoint₃ D (s.comp s₀))
-      (u : NaiveModuliObject₃ (i.full M hM) Ω) (v : NaiveModuliObject₃ j Ω) (x : Sp Ω ⟶ S.X), Rel δ p p' → IsImageAtLevel₃ _ p u → IsImageAtLevel₃ j p' v →
-      x ≫ S.c = S.pt s u → ∃ z, z ≫ pullback.fst S.f S'.f = x ∧
-        (z ≫ pullback.snd S.f S'.f) ≫ S'.c = S'.pt s v ∧ R Ω z := by
-    intro Ω _ _ _ s p p' u v x hr hu hv hx
-    obtain ⟨y, hy⟩ := (S'.adm s v s.injective).2 (((lv k D Ω _ j (dis s)).1 v).2 ⟨p', hv⟩)
-    obtain ⟨Φ, C⟩ := cond_of_rel isog fac rc hm h1 ⟨uc, hc⟩ hc0 hc₂ he ((Dvd.intro _ rfl).trans hd) P rfl
-      (fun _ => rfl) rfl rfl rfl hr hu hv
-    have w : x ≫ S.f = y ≫ S'.f := by rw [ov hx, ← Category.assoc, hy, S'.pt_over]
-    have hy' : (pullback.lift x y w ≫ pullback.snd S.f S'.f) ≫ S'.c = S'.pt s v := by rw [pullback.lift_snd, hy]
-    exact ⟨pullback.lift x y w, pullback.lift_fst _ _ _, hy', s, u, v, Φ, by rw [pullback.lift_fst, hx], hy', C⟩
-  have tot : ∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] (x : Sp Ω ⟶ S.X),
-      ∃ z, z ≫ pullback.fst S.f S'.f = x ∧ R Ω z := by
-    intro Ω _ _ x
-    obtain ⟨s, hs⟩ := exists_ringHom_spm_eq (x ≫ S.f)
-    haveI := cz s
-    obtain ⟨u, hu⟩ := S.pt_surj s (x ≫ S.c) (by rw [hs, Category.assoc])
-    obtain ⟨p, hp⟩ := ((lv k D Ω _ _ (dis s)).1 u).1 ((S.adm s u s.injective).1 ⟨x, hu.symm⟩)
-    obtain ⟨p', hr⟩ := act k D Ω _ p δ (dis s)
-    obtain ⟨v, hv⟩ := ent k D Ω _ j p'
-    obtain ⟨z, z1, -, z2⟩ := rel Ω s p p' u v x hr hp hv hu.symm
-    exact ⟨z, z1, z2⟩
-  haveI : Finite (genericPoints S.X) :=
-    (genericPoints.finite TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).to_subtype
-  choose x hx using fun a : genericPoints S.X => ex_geom a.1
-  choose z hz hz' using fun a : genericPoints S.X => tot _ (x a)
-  obtain ⟨σ, hσ, -, hR⟩ := sect (pullback.fst S.f S'.f) R bc fn
-    (fun a : genericPoints S.X => AlgebraicClosure (S.X.residueField a.1)) z
-    ((dense_iff_closure_eq.2 genericPoints.closure).mono fun a ha =>
-      Set.mem_iUnion.2 ⟨⟨a, ha⟩, IsLocalRing.closedPoint _, by rw [hz, hx]⟩)
-    (by
-      intro T _ _ w J φ e1 e2
-      obtain ⟨s, hs⟩ := exists_ringHom_spm_eq (w ≫ pullback.fst S.f S'.f ≫ S.f)
-      obtain ⟨u, hu⟩ := S.pt_surj s ((w ≫ pullback.fst S.f S'.f) ≫ S.c) (by rw [hs]; simp only [Category.assoc])
-      obtain ⟨v, hv⟩ := S'.pt_surj s ((w ≫ pullback.snd S.f S'.f) ≫ S'.c)
-        (by rw [hs, pullback.condition]; simp only [Category.assoc])
-      obtain ⟨Φ, C⟩ := cond_desc bcE bcH isog fac ob P (un s) u v (full_of_sh ob S s u _ hu.symm) J _ φ e2
-        fun b => by
-          obtain ⟨s', u', v', Φ', f1, f2, C⟩ := hz' b
-          obtain rfl : s' = (φ b).comp s := specMap_injective₇ (by
-            rw [← ov f1, specMap_comp_eq₁₃, hs, ← e1]; simp only [Category.assoc])
-          obtain ⟨a, ha⟩ := IsLevelBaseChange.of_pt ob S.toMod s u u' (by rw [← f1, hu, ← e1]; simp only [Category.assoc])
-          obtain ⟨a', ha'⟩ := IsLevelBaseChange.of_pt ob S'.toMod s v v' (by rw [← f2, hv, ← e1]; simp only [Category.assoc])
-          exact ⟨u', v', a, a', Φ', ha, ha', C⟩
-      exact ⟨s, u, v, Φ, hu.symm, hv.symm, C⟩)
-  refine ⟨σ ≫ pullback.snd S.f S'.f, by rw [Category.assoc, ← pullback.condition, reassoc_of% hσ], ?_⟩
-  intro Ω _ _ _ s p p' u v x hr hu hv hx
-  obtain ⟨z, z1, z2, z3⟩ := rel Ω s p p' u v x hr hu hv hx
-  rw [← z2, fn Ω z (x ≫ σ) z3 (hR Ω x) (by rw [z1, Category.assoc, hσ, Category.comp_id])]
-  simp only [Category.assoc]
 end SG
 
 end

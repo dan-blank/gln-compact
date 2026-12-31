@@ -551,7 +551,6 @@ theorem adj_mul (A B : Mat m k) : adj φ (A * B) = adj φ B * adj φ A := by
 
 theorem adj_add (A B : Mat m k) : adj φ (A + B) = adj φ A + adj φ B := by ext; simp [adj_apply]
 theorem adj_sub (A B : Mat m k) : adj φ (A - B) = adj φ A - adj φ B := by ext; simp [adj_apply]
-theorem adj_zero : adj φ (0 : Mat m k) = 0 := by ext; simp [adj_apply]
 theorem adj_smul (s : k) (A : Mat m k) : adj φ (s • A) = φ s • adj φ A := by ext; simp [adj_apply]
 theorem adj_one : adj φ (1 : Mat m k) = 1 := by
   ext a b; simp [adj_apply, one_apply, eq_comm]
@@ -1173,69 +1172,6 @@ theorem lemma82 : AdequacyOfSpecialLinearOrUnitary := by
     rw [e] at hle hind
     exact S.core true (P * Q) H hle hind
   · exact S.core true P H hle hind
-
-theorem indexU : UnipotentIndexCoprime := by
-  intro ℓ f m _ k _ _ S su U hU
-  obtain rfl : U = UnitriangularSubgroup₃ _ := Subgroup.ext hU
-  obtain ⟨F, X, R, -⟩ := S.root su
-  have := S.finite su
-  exact ⟨this, index_U ℓ (by have := S.hm; omega) R.simple⟩
-
-theorem frattiniU : FrattiniUnipotentHomFactorsSuperdiagonal := by
-  classical
-  intro ℓ f m _ k _ _ S su U hU ψ hψ u hu
-  obtain rfl : U = UnitriangularSubgroup₃ _ := Subgroup.ext hU
-  obtain ⟨F, X, R, -⟩ := S.root su
-  have := R.frattini (ψ := fun g => if h : g ∈ UnitriangularSubgroup₃ _ then ψ ⟨g, h⟩ else 0) (by
-    intro u hu v hv
-    simp only [dif_pos hu, dif_pos hv, dif_pos (mul_mem hu hv)]
-    exact hψ ⟨u, hu⟩ ⟨v, hv⟩) u.1 u.2.1 (by
-    intro a b hab
-    by_cases e : (b : ℕ) = a + 1
-    · rw [Matrix.sub_apply, hu a b e, one_apply_ne (by rintro rfl; omega), sub_zero]
-    · exact isUpperUnitriangular_iff_sub_one_mem.1 u.2.2 a b (by omega))
-  simpa only [dif_pos u.2] using this
-
-theorem torusEquivariantUnipotentHom_holds : TorusEquivariantUnipotentHom := by
-  classical
-  intro ℓ f m _ k _ _ S su U hU c d ψ hψ hT
-  obtain rfl : U = UnitriangularSubgroup₃ _ := Subgroup.ext hU
-  obtain ⟨F, X, R, R5⟩ := S.root su
-  obtain ⟨lam, hl⟩ := R.keyHom R5 c d (fun g => if h : g ∈ UnitriangularSubgroup₃ _ then ψ ⟨g, h⟩ else 0) (by
-    intro u hu v hv
-    simp only [dif_pos hu, dif_pos hv, dif_pos (mul_mem hu hv)]
-    exact hψ ⟨u, hu⟩ ⟨v, hv⟩) (by
-    intro t ht u hu
-    simp only [dif_pos hu, dif_pos (torus_conj_mem_unitriangularSubgroup ht hu)]
-    exact hT t ht.1 ht.2 _ _ rfl)
-  exact ⟨lam, fun u => by simpa only [dif_pos u.2] using hl u.1 u.2⟩
-
-theorem countZ : InvariantCocycleDimBound := by
-  intro ℓ f m _ k _ _ S su U hU Z hZ
-  obtain rfl : U = UnitriangularSubgroup₃ _ := Subgroup.ext hU
-  obtain ⟨F, X, R, R5⟩ := S.root su
-  have hm := S.hm
-  obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
-  let D : (Fin n → k) →ₗ[k] Mat (n + 1) k ⧸ scalars (n + 1) k :=
-    (scalars (n + 1) k).mkQ ∘ₗ diagonalLinearMap (Fin (n + 1)) k k ∘ₗ
-      (Fin.consLinearEquiv k (fun _ : Fin (n + 1) => k)).toLinearMap ∘ₗ LinearMap.inr k k _
-  let L : (Fin n → k) →ₗ[k] (UnitriangularSubgroup₃ (H0 su (n + 1) (iterateFrobenius k ℓ f)) →
-      Mat (n + 1) k ⧸ scalars (n + 1) k) := LinearMap.pi fun u => adModScalars _ u ∘ₗ D - D
-  have : Z ≤ LinearMap.range L := by
-    intro c hc
-    obtain ⟨h1, h2⟩ := (hZ c).1 hc
-    obtain ⟨d, hd, hd'⟩ := equivariant_cocycle_eq_coboundary_diagonal (R.keyHom R5) (by omega) le_rfl c h1 h2
-    refine ⟨Fin.tail d, funext fun u => ?_⟩
-    have e : D (Fin.tail d) = Submodule.Quotient.mk (diagonal d) := by
-      change Submodule.Quotient.mk (diagonal (Fin.cons 0 (Fin.tail d))) = _
-      rw [← hd]
-      exact congrArg (fun x => Submodule.Quotient.mk (diagonal x)) (Fin.cons_self_tail d)
-    rw [hd' u u.2, ← e]; rfl
-  refine (Submodule.rank_mono this).trans ((rank_range_le L).trans ?_)
-  simp
-
-theorem all : AdequacyOfSpecialLinearOrUnitary ∧ SpanSuffices ∧ RootCongruenceForcesZero ∧ FiniteTorusCharacters ∧ UnipotentIndexCoprime ∧ FrattiniUnipotentHomFactorsSuperdiagonal ∧ TorusEquivariantUnipotentHom ∧ InvariantCocycleDimBound :=
-  ⟨lemma82, spanSuffices, star, finiteTorusCharacters_holds, indexU, frattiniU, torusEquivariantUnipotentHom_holds, countZ⟩
 
 end ResidualImage
 end

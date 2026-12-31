@@ -1351,12 +1351,6 @@ theorem sc_mul {g : IdeleGroup₃ K} (hg : g ∈ Tr T) {a : AdeleRingProduct K} 
 def pr (T : Finset (Pl K)) (x : IdeleGroup₃ K) : IdeleGroup₃ K := sc T (ideleToAdele x)
 theorem ideleProjection_mul_left {g : IdeleGroup₃ K} (hg : g ∈ Tr T) (x : IdeleGroup₃ K) : pr T (g * x) = g * pr T x := by
   rw [pr, map_mul, sc_mul hg (vI_mem_Dn x)]; rfl
-theorem ideleProjection_eq_self {g : IdeleGroup₃ K} (hg : g ∈ Tr T) : pr T g = g := by
-  refine idele_ext (sc_inf (vI_fst_mem_Ua g)) fun v => ?_
-  by_cases hv : v ∈ T
-  · exact sc_in _ hv (ev_ne g v)
-  · rw [pr, sc_out _ hv, hg v hv]
-theorem measurable_ideleProjection : Measurable (pr T : IdeleGroup₃ K → IdeleGroup₃ K) := sc_meas.comp LocalHarmonicAnalysis.FlathNumberField.continuous_vI.measurable
 theorem pr_mem_UT (x : IdeleGroup₃ K) : pr T x ∈ IdelesUnitOutside T := fun v hv => by rw [pr, sc_out _ hv, norm_one]
 theorem lv_pr_eq_lv (v : InfiniteAndFinsetPlaces T) (x : IdeleGroup₃ K) : lv T v (pr T x) = lv T v x := by
   have e : (ideleToAdele (pr T x)).1 = (ideleToAdele x).1 := sc_inf (vI_fst_mem_Ua x)

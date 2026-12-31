@@ -104,41 +104,6 @@ theorem slc_lieD_single_levi (h : ∀ i, 0 < m i) (G : Grp) (I : InducedModuleBa
   rw [e]
   exact add_mem (Submodule.smul_mem _ _ hs) hu'
 end caseL
-section dl
-variable {K : Type} [Field K] [NumberField K] {r : ℕ} {m : Fin r → ℕ} {π : ∀ i, Cusp K (Fin (m i))}
-  {𝕜 : Type} [RCLike 𝕜] {J : ∀ n, GLFin n 𝕜 →* GK K n}
-def D0 (h : ∀ i, 0 < m i) (fl : ∀ n, IsLinearOneParameterFlow (J n))
-    (sj : ∀ n (U : Submodule ℂ (Fa K n)), AutomorphicRepComparison.IsAdelicLieCompactSubmodule U → ∀ φ ∈ U, ∀ X, lieDerivativeAlong (J n) X φ ∈ U)
-    (i : Fin r) (Y : Matrix (Fin (m i)) (Fin (m i)) 𝕜) : finiteVectorTensor π →ₗ[ℂ] AdelicLeviFunction K m where
-  toFun u y := deriv (fun t => u.1 (y * Pi.mulSingle i (J _ (matrixExpGL Y t)))) 0
-  map_add' u v := funext fun y => by
-    obtain ⟨a, -, ha⟩ := deriv_mem_tensor_span h fl sj i Y u.1 u.2
-    obtain ⟨b, -, hb⟩ := deriv_mem_tensor_span h fl sj i Y v.1 v.2
-    simp only [Submodule.coe_add, Pi.add_apply]
-    rw [(ha y).deriv, (hb y).deriv]
-    exact ((ha y).add (hb y)).deriv
-  map_smul' c u := funext fun y => by
-    obtain ⟨a, -, ha⟩ := deriv_mem_tensor_span h fl sj i Y u.1 u.2
-    simp only [SetLike.val_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
-    rw [(ha y).deriv]
-    exact ((ha y).const_mul c).deriv
-def LeviBlockDerivative (h : ∀ i, 0 < m i) (fl : ∀ n, IsLinearOneParameterFlow (J n))
-    (sj : ∀ n (U : Submodule ℂ (Fa K n)), AutomorphicRepComparison.IsAdelicLieCompactSubmodule U → ∀ φ ∈ U, ∀ X, lieDerivativeAlong (J n) X φ ∈ U)
-    (i : Fin r) (Y : Matrix (Fin (m i)) (Fin (m i)) 𝕜) : AdelicLeviFunction K m →ₗ[ℂ] AdelicLeviFunction K m :=
-  Classical.choose (LinearMap.exists_extend (D0 (π := π) h fl sj i Y))
-theorem Dl_spec_of_mem_tenS (h : ∀ i, 0 < m i) (fl : ∀ n, IsLinearOneParameterFlow (J n))
-    (sj : ∀ n (U : Submodule ℂ (Fa K n)), AutomorphicRepComparison.IsAdelicLieCompactSubmodule U → ∀ φ ∈ U, ∀ X, lieDerivativeAlong (J n) X φ ∈ U)
-    (i : Fin r) (Y : Matrix (Fin (m i)) (Fin (m i)) 𝕜) (u : AdelicLeviFunction K m) (hu : u ∈ finiteVectorTensor π) :
-    LeviBlockDerivative (π := π) h fl sj i Y u ∈ finiteVectorTensor π ∧
-      ∀ y, HasDerivAt (fun t => u (y * Pi.mulSingle i (J _ (matrixExpGL Y t)))) (LeviBlockDerivative (π := π) h fl sj i Y u y) 0 := by
-  obtain ⟨a, a1, ha⟩ := deriv_mem_tensor_span h fl sj i Y u hu
-  have e := LinearMap.congr_fun (Classical.choose_spec (LinearMap.exists_extend (D0 (π := π) h fl sj i Y))) ⟨u, hu⟩
-  have e2 : LeviBlockDerivative (π := π) h fl sj i Y u = a := by
-    refine e.trans (funext fun y => ?_)
-    exact (ha y).deriv
-  rw [e2]
-  exact ⟨a1, ha⟩
-end dl
 end InducedModule.Stab
 end
 end

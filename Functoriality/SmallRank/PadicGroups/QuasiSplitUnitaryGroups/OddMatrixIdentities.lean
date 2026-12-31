@@ -17,7 +17,6 @@ theorem emb_injective : Function.Injective (emb : EvenUnitaryGroup n A → GG n 
 theorem oddLevi_mul (a b : GL (Fin n) A) : mG (a * b) = mG a * mG b := by simp only [mG, map_mul]
 theorem oddLevi_inv (a : GL (Fin n) A) : mG a⁻¹ = (mG a)⁻¹ := by simp only [mG, map_inv]
 theorem oddLevi_one : mG (1 : GL (Fin n) A) = 1 := by simp only [mG, map_one]
-theorem oddLevi_injective : Function.Injective (mG : GL (Fin n) A → GG n A) := emb_injective.comp evenLevi_injective
 theorem form_entry (g : GG n A) (a c : OddUnitaryIndex n) :
     ∑ k, mat g a (.inl (.inr k)) * star (mat g c (.inl (.inl k))) +
     ∑ k, mat g a (.inl (.inl k)) * star (mat g c (.inl (.inr k))) +
@@ -270,7 +269,4 @@ theorem whittakerArg_mapOddUnitary (x : GG n A) : whittakerArgument (oddUnitaryM
   unfold whittakerArgument
   rw [map_add, ← superdiagonalSum_map₂, ← lastBasisVector_map f, map_sum]
   simp only [map_mul]; rfl
-theorem mapOddUnitary_oddUnipotent (x : Fin n → A) (b h) : ∃ h', oddUnitaryMap f hf (uG x b h) = uG (f ∘ x) (b.map f) h' :=
-  ⟨by ext i j; simpa [vecMulVec_apply, hf] using congrArg f (congrFun (congrFun h i) j), unitaryGroup_ext_mat (by
-    ext ((i | i) | i) ((j | j) | j) <;> simp [mat_mapOddUnitary, mat_oddUnipotent, one_apply, apply_ite f, hf])⟩
 end UnitaryLift

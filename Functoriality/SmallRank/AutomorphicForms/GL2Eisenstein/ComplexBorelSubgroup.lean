@@ -17,7 +17,6 @@ def ut (I : Type) [Fintype I] : Submodule ℝ (I → M2) where
   add_mem' := fun {a b} ha hb i => by simp [ha i, hb i]
   zero_mem' := fun i => by simp
   smul_mem' := fun c x hx i => by simp [hx i]
-theorem mem_upperTriangularMatrices {Z : I → M2} : Z ∈ ut I ↔ ∀ i, Z i 1 0 = 0 := Iff.rfl
 theorem mul_mem_upperTriangularMatrices {Z W : I → M2} (h : Z ∈ ut I) (k : W ∈ ut I) : Z * W ∈ ut I := fun i => by
   have h1 := h i; have h2 := k i
   simp [Matrix.mul_apply, Fin.sum_univ_two, h1, h2]
@@ -46,7 +45,6 @@ def pB (I : Type) [Fintype I] : Subgroup (G2 I) where
     simp [Matrix.mul_apply, Fin.sum_univ_two, h1, h2]
   one_mem' := fun i => by simp
   inv_mem' := fun {x} hx i => lowerLeft_eq_zero_of_mul_eq_one _ _ (hx i) (Units.mul_inv _)
-theorem mem_borelSubgroup {x : G2 I} : x ∈ pB I ↔ ∀ i, (x i).val 1 0 = 0 := Iff.rfl
 def dg (I : Type) : I → M2 := fun _ => Matrix.diagonal ![1, -1]
 theorem diagGenerator_mem_upperTriangularMatrices : dg I ∈ ut I := fun i => by simp [dg]
 theorem exp_smul_diagGenerator (t : ℝ) (i : I) : (exp (t • dg I)) i = Matrix.diagonal ![(Real.exp t : ℂ), (Real.exp (-t) : ℂ)] := by

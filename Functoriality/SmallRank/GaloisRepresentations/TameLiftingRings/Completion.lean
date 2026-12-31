@@ -1685,11 +1685,6 @@ theorem red_comm (o : OE E) : red E μ (algebraMap (OE E) _ o) = algebraMap (OE 
   simp [pr, MvPolynomial.algebraMap_eq]
 noncomputable def reductionAlgHom (E : Cf l) (μ : Sh a) : SL μ (OE E) →ₐ[OE E] Sk E μ :=
   { red E μ with commutes' := red_comm μ }
-theorem reductionAlgHom_apply (x) : reductionAlgHom E μ x = red E μ x := rfl
-theorem conjugator_map_reductionAlgHom : (gS μ (OE E)).map (reductionAlgHom E μ) = gS μ (kO E) := by
-  ext i j
-  simp only [map_apply, gS, reductionAlgHom_apply, red_alg, polynomialReduction, RingHom.comp_apply]
-  simp [gP, pr]
 theorem alg_inj : Function.Injective (algebraMap (MvPolynomial (ConjugationVariables μ) (kO E)) (Sk E μ)) :=
   IsLocalization.injective (M := Submonoid.powers (gP μ (kO E)).det) _
     (powers_le_nonZeroDivisors_of_noZeroDivisors (det_gP_kO_ne_zero (E := E) μ))

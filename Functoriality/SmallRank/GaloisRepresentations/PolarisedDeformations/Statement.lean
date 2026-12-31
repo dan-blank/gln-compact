@@ -1430,8 +1430,6 @@ noncomputable def kF (E : Cf l) (hE : FiniteDimensional ℚ_[l] E) : Subfield (k
       have : x * y = 1 := congrArg Subtype.val hy
       rw [inv_eq_of_mul_eq_one_right this]; exact y.2 }
 
-lemma mem_residue_field_iff_mem_range {hE : FiniteDimensional ℚ_[l] E} {x : kl l} : x ∈ kF E hE ↔ x ∈ (rs E).range := Iff.rfl
-
 def conjugation₂ {k : Type} [Field k] (M : GL (Fin a) k) : Matrix (Fin a) (Fin a) k ≃ₗ[k] Matrix (Fin a) (Fin a) k where
   toFun X := M.val * X * M⁻¹.val
   invFun X := M⁻¹.val * X * M.val

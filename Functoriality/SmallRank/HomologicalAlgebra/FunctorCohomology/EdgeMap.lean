@@ -195,26 +195,6 @@ theorem ss (S : Serre.{u} R) (q : ℕ) (h : ∀ b a, b + a = q → S.P ((K.row b
   S.ext (0 : PUnit.{u + 1} →ₗ[R] _) (K.B q 0).mkQ ((LinearMap.exact_zero_iff_injective _ _).2
     (LinearMap.ker_eq_bot.1 (Submodule.ker_mkQ _))) (S.zero _ inferInstance)
     (K.ssQ S q 0 fun b a _ e => h b a e)
-theorem kill_quotient_of_kill_row (q : ℕ) : ∀ a, (∀ b a', b ≤ q → b + a' = q + a → Kill c ((K.row b).H a')) →
-    Kill (c ^ (q + 1)) (K.Q q a) := by
-  induction q with
-  | zero => intro a h x; apply K.rQ_zero_injective; rw [map_smul, map_zero, zero_add, pow_one]; exact h _ _ le_rfl rfl _
-  | succ q ih =>
-    intro a h x
-    obtain ⟨w, hw⟩ := (K.exQ q a (c • x)).1 (by rw [map_smul]; exact h _ _ le_rfl rfl _)
-    rw [pow_succ, mul_smul, ← hw, ← map_smul, ih _ (fun b a' e e' => h b a' (by omega) (by omega)),
-      map_zero]
-theorem kill_abutment_of_kill_row (q : ℕ) (h : ∀ b a, b + a = q → Kill c ((K.row b).H a)) :
-    Kill (c ^ (q + 1)) (K.E q 0) := fun x =>
-  (Submodule.Quotient.mk_eq_zero (K.B q 0)).1 (K.kill_quotient_of_kill_row q 0 (fun b a _ e => h b a e) ((K.B q 0).mkQ x))
-theorem lift_cyc (q a : ℕ) (h : ∀ b a', b ≤ q → b + a' = q + a + 2 → Kill c ((K.row b).H a'))
-    (z : (K.row (q + 1)).Z a) : ∃ x, K.r (q + 1) a x = c ^ (q + 1) • (show K.A (q + 1) a from z.1) := by
-  obtain ⟨w, hw⟩ := (K.exD q (a + 1) (K.s _ _ z.1)).1 z.2
-  obtain ⟨y, hy⟩ := (Submodule.Quotient.mk_eq_zero (K.B q (a + 2))).1
-    (K.kill_quotient_of_kill_row q (a + 2) h ((K.B _ _).mkQ w))
-  refine (K.exA _ _ _).1 ?_
-  rw [map_smul, ← hw, ← map_smul]
-  exact (congrArg (K.δ _ _) hy).symm.trans ((K.exS _ _).apply_apply_eq_zero _)
 end Couple
 end
 end PerfectRingCohomology

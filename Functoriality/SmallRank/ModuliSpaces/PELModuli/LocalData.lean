@@ -141,12 +141,6 @@ def FrT (δ : D.G) (a : ℕ) : Prop := (∀ y ∈ D.Λ, δ⁻¹ • y ∈ D.Λ) 
   Valued.v (l.cw δ).det = WithZero.exp (a : ℤ)
 end Loc
 def Lev.Pts (i : Lev D) (y : D.V) : Prop := (∃ j, y = (i.n : ℚ)⁻¹ • D.e j) ∨ ∃ r, y = i.x r
-section
-variable {Ω : Type} [Field Ω] {𝒪 : ValuationSubring Ω} {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R}
-def RedPt (S : Sh i s₀) (r : R →+* 𝒪) (p : InfiniteLevelPoint₂ D (𝒪.subtype.comp (r.comp s₀))) (z : Sp (ResidueField 𝒪) ⟶ S.X) :
-    Prop := ∃ (u : NaiveModuliObject₂ i Ω) (y : Sp 𝒪 ⟶ S.X), IsImageAtLevel₂ i p u ∧ y ≫ S.f = spm r ∧
-  spm 𝒪.subtype ≫ y ≫ S.c = S.pt (𝒪.subtype.comp r) u ∧ spm (residue 𝒪) ≫ y = z
-end
 end UnitaryShimuraModels
 end
 end
@@ -1448,9 +1442,6 @@ variable {k : Type} [Field k] [NumberField k] {D : Dat k} {w : FinitePlace₂ k}
 
 theorem act_nsmul (δ : D.G) (m : ℕ) (y : D.V) : δ • m • y = m • δ • y := smul_comm _ _ _
 theorem order_smul_group_smul_comm (δ : D.G) (b : D.O) (y : D.V) : b • δ • y = δ • b • y := (D.G_lin δ b y).symm
-
-theorem visible_mem {y : D.V} (h : y ∈ D.Λ) : l.HasTrivialConjugateComponent y :=
-  ⟨1, 0, fun h' => l.prime.one_lt.ne' (Nat.dvd_one.1 h'), by simpa using h⟩
 
 theorem visible_add {y y' : D.V} (h : l.HasTrivialConjugateComponent y) (h' : l.HasTrivialConjugateComponent y') : l.HasTrivialConjugateComponent (y + y') := by
   obtain ⟨m, n, hm, e⟩ := h

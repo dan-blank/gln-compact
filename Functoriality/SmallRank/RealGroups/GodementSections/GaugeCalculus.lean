@@ -27,13 +27,6 @@ lemma continuous_gauge_ph (N : ℕ) : Continuous (ph N) := by
   apply Continuous.inv₀ (by fun_prop)
   intro t; have := Real.exp_pos t; positivity
 
-lemma gauge_ph_antitone (N : ℕ) {s t : ℝ} (h : s ≤ t) : ph N t ≤ ph N s := by
-  unfold ph
-  have h1 := Real.exp_le_exp.mpr h
-  have h2 := Real.exp_pos s
-  apply inv_anti₀ (by positivity)
-  exact pow_le_pow_left₀ (by positivity) (by linarith) N
-
 theorem interlace {n : ℕ} (β ν : ℝ) (hν : |ν| ≤ β) (x : Fin n → ℝ) (y : Fin (n + 1) → ℝ) :
     β * ∑ i, |x i| - ν * ∑ i, x i + ν * ∑ j, y j ≤ β * ∑ j, |y j| +
       2 * β * ∑ i, (max (y i.castSucc - x i) 0 + max (x i - y i.succ) 0) := by
@@ -1084,8 +1077,6 @@ theorem ps_add (b : Bool) (x y : 𝕜) : ps b (x + y) = ps b x * ps b y := by
   simp only [ps_eq, ← Complex.exp_add]; congr 1; simp only [map_add]; push_cast; ring
 theorem ps_neg (b : Bool) (x : 𝕜) : ps b (-x) = ps (!b) x := by
   simp only [ps_eq, map_neg]; congr 2; cases b <;> simp [sg]
-theorem ps_zero (b : Bool) : ps b (0 : 𝕜) = 1 := by simp [ps_eq]
-
 variable (p : ι → Prop)
 def jn (y : {i // p i} → 𝕜) (z : {i // ¬p i} → 𝕜) : ι → 𝕜 := fun i => if h : p i then y ⟨i, h⟩ else z ⟨i, h⟩
 @[simp] theorem jn_apply_left (y : {i // p i} → 𝕜) (z : {i // ¬p i} → 𝕜) (i : {i // p i}) : jn p y z i = y i := by

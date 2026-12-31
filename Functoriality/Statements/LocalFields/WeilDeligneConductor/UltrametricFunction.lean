@@ -181,9 +181,6 @@ theorem absK_sub_le_max (u v : x.Kb) : closureAbs x (u - v) ≤ max (closureAbs 
   rw [sub_eq_add_neg]
   exact (absK_add_le_max u (-v)).trans (by rw [nneg])
 
-theorem absK_sub_comm (u v : x.Kb) : closureAbs x (u - v) = closureAbs x (v - u) := by
-  rw [← neg_sub, nneg]
-
 theorem npos {u : x.Kb} (hu : u ≠ 0) : 0 < closureAbs x u :=
   spectralNorm_zero_lt hu (Algebra.IsAlgebraic.isAlgebraic u)
 
@@ -191,8 +188,6 @@ theorem abs_algEquiv_eq (g : x.Kb ≃ₐ[x.K] x.Kb) (u : x.Kb) : closureAbs x (g
   (spectralNorm_eq_of_equiv g u).symm
 
 def av (M : LocalFieldModel x) (N : Fld) (z : 𝓞 N) : ℝ := closureAbs x (M.ι ((z : N) : Qb))
-
-theorem coe_algebraMap_algebraicIntegers (N : Fld) (z : 𝓞 N) : ((algebraMap (𝓞 N) Zb z : Zb) : Qb) = ((z : N) : Qb) := rfl
 
 theorem av_lt_one_iff_mem_under (M : LocalFieldModel x) (N : Fld) (z : 𝓞 N) : av M N z < 1 ↔ z ∈ M.pt.P.under (𝓞 N) := by
   rw [Ideal.under, Ideal.mem_comap, M.ind]

@@ -391,12 +391,6 @@ theorem coeMap (g : Gal(Ω/K)) (y : 𝓞 L) :
   change algebraMap L (Ω) ((g.restrictNormal L) (y : L)) = g (algebraMap L _ (y : L))
   exact AlgEquiv.restrictNormal_commutes g L (y : L)
 
-theorem smulCoe (τ : Gal(Ω/L)) (x : 𝓞 (Ω)) :
-    ((τ • x : 𝓞 (Ω)) : Ω) = τ (x : Ω) := rfl
-
-theorem smulCoeK (σ : Gal(Ω/K)) (x : 𝓞 (Ω)) :
-    ((σ • x : 𝓞 (Ω)) : Ω) = σ (x : Ω) := rfl
-
 theorem inertTriv (w : Pl L) (he : w.asIdeal.ramificationIdx (𝓞 K) = 1) :
     Ideal.inertia Gal(L/K) w.asIdeal = ⊥ := by
   have : w.asIdeal.LiesOver (w.under (𝓞 K)).asIdeal := ⟨rfl⟩

@@ -18,12 +18,6 @@ def ProperTraitSpecialRestriction : Prop := ∀ (Λ : Type) [CommRing Λ] (l k :
     ∀ (fs : Xs ⟶ Sp (IsLocalRing.ResidueField O)) (g : Xs ⟶ X),
     IsPullback g fs f (specMapOfRingHom₂ (IsLocalRing.residue O)) → ∀ i : ℤ, Function.Bijective (puL Λ g i)
 
-def MayerVietorisExtension : Prop := ∀ (Λ : Type) [CommRing Λ] (l k : ℕ) [Coef Λ l k] (X : SmallScheme₂) [IsQuasiCompactSeparated X] (V₁ V₂ : X.Opens),
-  V₁ ⊔ V₂ = ⊤ → ∀ (i : ℤ) (a : EtaleHypercohomology (done Λ (V₁ ⊓ V₂ : X.Opens).toScheme) i),
-    (∃ b : EtaleHypercohomology (done Λ V₁.toScheme) i, puL Λ (X.homOfLE inf_le_left) i b = a) →
-    (∃ b : EtaleHypercohomology (done Λ V₂.toScheme) i, puL Λ (X.homOfLE inf_le_right) i b = a) →
-    ∃ c : EtaleHypercohomology (done Λ X) i, puL Λ (V₁ ⊓ V₂ : X.Opens).ι i c = a
-
 section lc
 variable (Λ : Type) [CommRing Λ] {U X : SmallScheme₂} (ι : U ⟶ X) [IsOpenImmersion ι]
 
@@ -72,19 +66,9 @@ def puncturedQuadricFamily (O : Type) [CommRing O] (m : ℕ) (π : O) : (Sp (aff
   ⨆ i, (Sp (affineQuadricFamilyRing O m π)).basicOpen ((Scheme.ΓSpecIso (CommRingCat.of (affineQuadricFamilyRing O m π))).inv
     (Ideal.Quotient.mk _ (MvPolynomial.X i)))
 
-def NodeLocalStep : Prop := ∀ (Λ : Type) [CommRing Λ] (l k : ℕ) [Coef Λ l k] (O K : Type) [CommRing O] [Field K]
-  [Algebra O K] [Trait O K], IsUnit ((2 * l : ℕ) : O) → ∀ (π : O), π ≠ 0 → ¬ IsUnit π → ∀ m : ℕ, 1 ≤ m →
-  ∀ (Y : SmallScheme₂) [IsQuasiCompactSeparated Y] (U : Y.Opens) (y : Y), (U : Set Y)ᶜ = {y} → IsSepClosed (Y.residueField y) →
-  ∀ (W : SmallScheme₂) [IsQuasiCompactSeparated W] (e : W ⟶ Y) [Etale e] (w : W), e.base ⁻¹' {y} = {w} →
-  ∀ (φ : W ⟶ Sp (affineQuadricFamilyRing O m π)) [Etale φ], φ.base ⁻¹' (puncturedQuadricFamily O m π : Set (Sp (affineQuadricFamilyRing O m π)))ᶜ = {w} →
-    ∃ c : EtaleHypercohomology (done Λ U.toScheme) ((2 * m - 1 : ℕ) : ℤ), ∀ a : EtaleHypercohomology (done Λ U.toScheme) ((2 * m - 1 : ℕ) : ℤ),
-      ∃ (lam : Λ) (b : EtaleHypercohomology (done Λ Y) ((2 * m - 1 : ℕ) : ℤ)), a = lam • c + puL Λ U.ι ((2 * m - 1 : ℕ) : ℤ) b
-
 def DoublePointLocalCohomologyQuad : Prop := ∀ (Λ : Type) [CommRing Λ] (l k : ℕ) [Coef Λ l k] (O K : Type) [CommRing O] [Field K]
   [Algebra O K] [Trait O K], IsUnit ((2 * l : ℕ) : O) → ∀ (π : O), π ≠ 0 → ¬ IsUnit π → ∀ m : ℕ, 1 ≤ m →
     ∃ c : LocalCohomology₂ Λ (puncturedQuadricFamily O m π).ι (2 * m : ℤ), Submodule.span Λ {c} = ⊤
-
-theorem qloc' (h : DoublePointLocalCohomology) : DoublePointLocalCohomologyQuad := fun Λ _ l k _ O K _ _ _ _ h2 π h0 h1 m hm => h Λ l k O K h2 π h0 h1 m hm
 
 end DworkFamily.DworkPicardLefschetz
 end

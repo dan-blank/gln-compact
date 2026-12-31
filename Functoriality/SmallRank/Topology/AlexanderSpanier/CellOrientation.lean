@@ -200,11 +200,6 @@ theorem mem_coboundariesModGerms₂ {q : ℕ} {c : AlexanderSpanierCochain₂ S 
 theorem dif_mem_coboundariesModGerms {q : ℕ} {x : AlexanderSpanierCochain₂ S D Λ q} (hx : x ∈ compactCochains S D Λ q) : dif q x ∈ coboundariesModGerms₂ S D Λ (q + 1) :=
   mem_coboundariesModGerms₂.2 ⟨x, hx, 0, Submodule.zero_mem _, add_zero _⟩
 
-theorem vu_le_coboundariesModGerms (q : ℕ) : vu S D Λ q ≤ coboundariesModGerms₂ S D Λ q := by
-  cases q with
-  | zero => exact le_rfl
-  | succ q => exact le_sup_right
-
 theorem mem_compactCocycles {q : ℕ} {c : AlexanderSpanierCochain₂ S D Λ q} :
     c ∈ compactCocycles S D Λ q ↔ c ∈ compactCochains S D Λ q ∧ dif q c ∈ vu S D Λ (q + 1) := Iff.rfl
 
@@ -425,13 +420,6 @@ def kB (q : ℕ) : CoboundaryRep d q ⟶ CoboundaryRep d q :=
 
 def kernelOnCoboundarySeq (q : ℕ) : seB d q ⟶ seB d q where
   τ₁ := kB d hφ q
-  τ₂ := kC d hφ q
-  τ₃ := kB d hφ (q + 1)
-  comm₁₂ := q_ext (hQ := d.stQ q) fun _ _ => rfl
-  comm₂₃ := q_ext (hQ := d.stQ q) fun c hc => (subquotientMk_congr (hQ := d.stQ (q + 1)) (kernelOperator_differential φ hφ.row c) _ _).symm
-
-def kernelOnCocycleSeq (q : ℕ) : seZ d q ⟶ seZ d q where
-  τ₁ := cocycleKernelHom₂ d hφ q
   τ₂ := kC d hφ q
   τ₃ := kB d hφ (q + 1)
   comm₁₂ := q_ext (hQ := d.stQ q) fun _ _ => rfl
@@ -803,11 +791,6 @@ theorem neg_dif {q : ℕ} {f : AlexanderSpanierCochain₂ S D Λ q} (hf : f ∈ 
 
 theorem neg_le_cpt (q : ℕ) : neg Λ Γ (Set.univ : Set (S × D)) q ≤ cpt Λ Γ (Set.univ : Set (S × D)) q := fun f hf =>
   ArithmeticGroupCohomology.DiagonalVanishingSplitting.mem_cpt.2 ⟨∅, ArithmeticGroupCohomology.DiagonalVanishingSplitting.compactSupportSet_empty₂, Set.empty_subset _, ArithmeticGroupCohomology.DiagonalVanishingSplitting.neg_anti (Set.subset_univ _) q hf⟩
-
-theorem cpt_dif {q : ℕ} {f : AlexanderSpanierCochain₂ S D Λ q} (hf : f ∈ cpt Λ Γ (Set.univ : Set (S × D)) q) :
-    dif q f ∈ cpt Λ Γ (Set.univ : Set (S × D)) (q + 1) := by
-  obtain ⟨C, hC, hO, hf⟩ := ArithmeticGroupCohomology.DiagonalVanishingSplitting.mem_cpt.1 hf
-  exact ArithmeticGroupCohomology.DiagonalVanishingSplitting.mem_cpt.2 ⟨C, hC, hO, invt_dif hf.1, ArithmeticGroupCohomology.CoboundaryZigzag.dif_van hf.2⟩
 
 variable {n : ℕ} (d : Dat S D Λ Γ n)
 

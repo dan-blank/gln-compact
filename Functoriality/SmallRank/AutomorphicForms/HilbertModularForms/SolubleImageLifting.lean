@@ -566,9 +566,6 @@ theorem shift (hS : FourierSeriesBasicProperties) (hC : IsHilbertCuspForm k K ω
     ring
   rw [e, hC.2.2.1 _ h]
   simpa using coefficient_unipotent_mul hS hC.1 x (GG y v ϖ β) 1
-theorem inv_val_at (v : RamanujanSelberg.Pl F) (x : (Fv F v)ˣ) : ev v (at1 v x)⁻¹.val = (x⁻¹).val := by
-  show ev v (upd v 1 x⁻¹.val) = _
-  rw [ev_update_self]
 theorem nrm_unif {v : RamanujanSelberg.Pl F} {ϖ : (Fv F v)ˣ} (hϖ : Unif v ϖ) : ‖ϖ.val‖ = (SymplecticTransfer.qv v)⁻¹ := by
   have := SymplecticTransfer.norm_of_val v hϖ
   simpa [_root_.zpow_neg] using this

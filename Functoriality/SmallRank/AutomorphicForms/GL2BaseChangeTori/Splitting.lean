@@ -108,7 +108,6 @@ theorem Spl.r_k (y : s.p.ker) : s.r y.1 = y := Subtype.ext (by simp [Spl.r, show
 theorem Spl.r_inv (x : A) : s.r x⁻¹ = (s.r x)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← s.r_mul, inv_mul_cancel, ← map_one s.j, s.r_j])
 theorem Spl.projection_inclusion_mul_ker (a : A₁) (y : s.p.ker) : s.p (s.j a * y.1) = a := by simp [s.pj, show s.p y.1 = 1 from y.2]
-theorem Spl.retraction_inclusion_mul_ker (a : A₁) (y : s.p.ker) : s.r (s.j a * y.1) = y := by rw [s.r_mul, s.r_j, s.r_k, one_mul]
 theorem Spl.lg [MeasurableSpace A] [LG A] [MeasurableSpace A₁] [LG A₁] : LG s.p.ker := SimpleTraceFormula.LG.sub _ (isClosed_singleton.preimage s.cp)
 theorem cont_d [MeasurableSpace A] [LG A] : Continuous (fun z : s.p.ker × s.p.ker => z.1.1) ∧ Continuous (fun z : s.p.ker × s.p.ker => z.2.1) ∧
     Continuous (fun z : s.p.ker × s.p.ker => (z.1.1, z.1.1 * z.2.1)) ∧ Continuous (fun z : s.p.ker × s.p.ker => z.1 * z.2⁻¹) ∧
@@ -425,8 +424,6 @@ theorem adj_cc (ca : Continuous a) (sa : HasCompactSupport a) : Continuous (Simp
   exact HasCompactSupport.comp_left (g := fun z : ℂ => conj z) this (by simp)
 end gen
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
-theorem alp_eq_Ih_mul (ν : Measure (RankinSelbergTheory.ArchimedeanGL₃ K n)) (h h' : RankinSelbergTheory.ArchimedeanGL₃ K n → ℂ) (κ : ℝ → ℂ) (g : RankinSelbergTheory.ArchimedeanGL₃ K n) :
-    splitCentreAverage₂ ν h h' κ g = SplitCentreAverage (SimpleTraceFormula.cv ν h (SimpleTraceFormula.adj h')) g * κ (Real.log (adI g)) := rfl
 theorem SmI_comp_mul_right (a : RankinSelbergTheory.ArchimedeanGL₃ K n → ℂ) (h : SimpleTraceFormula.SmI a) (g : RankinSelbergTheory.ArchimedeanGL₃ K n) : SimpleTraceFormula.SmI fun x => a (x * g) := by
   have s := (SimpleTraceFormula.soft K n).smoothInverse
   have h1 := (s a h).2.1
@@ -1191,8 +1188,6 @@ theorem pT_cont : Continuous (pT F) := continuous_pi fun s => by
   rcases s with i | i
   · exact (continuous_apply i).comp (F.R.symm.continuous.comp (continuous_apply 0))
   · exact (continuous_apply i).comp (F.Cc.symm.continuous.comp (continuous_apply 1))
-theorem pT_l (p : V2 L) : pT F p ∘ Sum.inl = F.R.symm (p 0) := rfl
-theorem pT_r (p : V2 L) : pT F p ∘ Sum.inr = F.Cc.symm (p 1) := rfl
 theorem inf_cmp {a b : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] (e : a → b) (p : AdelicRowVector k b) : ‖RankinSelbergTheory.inf (p ∘ e)‖ ≤ ‖RankinSelbergTheory.inf p‖ :=
   inf_comp e p
 theorem pull_bd : ∃ (c : ℝ) (f : ℕ → ℕ), 1 ≤ c ∧ (∀ N, 0 < N → 0 < f N) ∧ ∀ p : V2 L,

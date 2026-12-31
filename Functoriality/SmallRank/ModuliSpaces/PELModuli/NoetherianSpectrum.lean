@@ -863,9 +863,6 @@ theorem unip (hT : TateModuleUnipotence) (l d q : ℕ) [hl : Fact l.Prime] (hq :
   rw [h3, h2]; rfl
 
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
-theorem mem_T1 {l : ℕ} {c : D.Z} {x : D.V ⧸ D.Λ} :
-    x ∈ T1 D l c ↔ ∃ n : ℕ, l ^ n • x = 0 ∧ (c : D.O) ^ n • x = 0 := Iff.rfl
-
 theorem fix_T1 (dv : Div D) [Module D.O M] [SMulCommClass G D.O M] (j : (D.V ⧸ D.Λ) →ₗ[D.O] M)
     (hj : Function.Injective j) (hs : ∀ (x : M) (n : ℕ), 0 < n → n • x = 0 → ∃ y, j y = x) (τ : G) (N : ℕ)
     (hN : ∀ (n : ℕ) (x : M), dv.l ^ n • x = 0 → (fun y => τ • y - y)^[N] x = 0)

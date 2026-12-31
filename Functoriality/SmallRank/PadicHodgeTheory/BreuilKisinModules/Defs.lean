@@ -162,9 +162,6 @@ def Proj : Prop := ∀ (K : PadicCoeffField p) u, Un K u →
       IsPowMultipleOfAmax p _ k (b - ∑ j ∈ F, iB _ (e j) * l j b)) ∧ (∃ l, IsBoundedPowerSeriesFunctional K (u ^ p) l ∧ l 1 = 1) ∧
   ∀ l, IsBoundedPowerSeriesFunctional K (u ^ p) l → ∃ l' : Fin p → B0 p →+ B0 p, (∀ i, IsBoundedPowerSeriesFunctional K (u ^ p) (l' i)) ∧
     ∀ b, l (fB _ b) = ∑ i, iB _ (tm (u ^ p)) ^ i.val * fB _ (l' i b)
-def ProjectionsBounded : Prop := ∀ (K : PadicCoeffField p) u (N h : ℕ) ρ (π : Per K N h ρ), Un K u → Bs h π.P →
-  ∃ C : ℕ, ∀ l, IsBoundedPowerSeriesFunctional K (u ^ p) l → ∀ (x : Fin N → Ainf p) y, iB _ ∘ x = π.P *ᵥ y →
-    ∃ x' : Fin N → Ainf p, iB _ ∘ x' = π.P *ᵥ fun i => (p : B0 p) ^ C * l (y i)
 def LaurentIndependenceImpliesTilt : Prop := ∀ (K : PadicCoeffField p) u (N : ℕ) (ρ : Γ p → Matrix (Fin N) (Fin N) ℤ_[p])
   (r 𝒜 : Matrix (Fin N) (Fin N) (Fl p)), Un K u →
   (∀ g ∈ K.fixingSubgroup, σF g u = u → (ρ g).map (algebraMap _ _) * r.map (σF g) = r) →
@@ -1482,7 +1479,6 @@ theorem small_prime_mul_of_mulLosesAtMost {β : AinfWithCoefficients p A} (hA : 
 theorem loss' (hA : Coef p A) (w) (e : IsPowMultipleOfAmax p A 0 (iB A (tm (pb p)) * w)) : IsPowMultipleOfAmax p A 0 ((p : BmaxPlusWithCoefficients p A) * w) :=
   small_prime_mul_of_mulLosesAtMost hA (mulLosesAtMost_one_of_associated hA associated_c0_tm_pb) e
 theorem c0_Ψ (m : ℕ) (a : Ainf p) : c0 (Ψ m a) = rt m (c0 a) := rfl
-theorem c0_Φ (m : ℕ) (a : Ainf p) : c0 (Φ m a) = c0 a ^ p ^ m := rfl
 theorem loss (hA : Coef p A) (m w) (e : IsPowMultipleOfAmax p A 0 (iB A (Ψ m (xi p)) * w)) :
     IsPowMultipleOfAmax p A 0 (iB A (tm (rt m (pb p))) * w) := by
   have h1 : Associated (c0 (Ψ m (xi p) ^ p ^ m)) (pb p) := by
@@ -1605,8 +1601,6 @@ theorem Ψ_xi_mu (m : ℕ) : Ψ m (xi p) ∣ mu p := by
   nth_rw 2 [← tiltRoot_pow₂ m (ep p ^ p)]
   rw [tiltTeichmuller_pow]
   simpa using sub_dvd_pow_sub_pow (tm (rt m (ep p ^ p))) 1 (p ^ m)
-theorem Φ_succ (m : ℕ) (a : Ainf p) : Φ (m + 1) a = Φ m (φA a) := by
-  rw [← Φ_eq, ← Φ_eq]; rfl
 theorem xi_div (hA : Coef p A) (m h : ℕ) (b : BmaxPlusWithCoefficients p A) (e : iB A (Ψ m (xi p)) ^ h ∣ fB A b) :
     iB A (Ψ (m + 1) (xi p)) ^ h ∣ b := by
   obtain ⟨c, r, z, -, e1⟩ := dec h 0 b

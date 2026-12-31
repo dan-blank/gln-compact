@@ -75,9 +75,6 @@ open CategoryTheory AlgebraicGeometry
 noncomputable section
 namespace EtaleCohomologyTheory
 
-theorem residue_bijective_of_field (K : Type) [Field K] : Function.Bijective (IsLocalRing.residue K) :=
-  ⟨(IsLocalRing.residue K).injective, IsLocalRing.residue_surjective⟩
-
 instance sh_of_sepClosed (K : Type) [Field K] [IsSepClosed K] : SH K where
   sep := by
     have : Algebra.IsIntegral K (IsLocalRing.ResidueField K) :=
@@ -129,8 +126,6 @@ variable {Λ : Type} [CommRing Λ]
 
 abbrev closedResiduePoint (A : Type) [CommRing A] [IsLocalRing A] : Sp (IsLocalRing.ResidueField A) ⟶ Sp A :=
   specMapOfRingHom₂ (IsLocalRing.residue A)
-
-lemma eh_top_eq_id (X : SmallScheme₂) : eh (top X) = 𝟙 X := rfl
 
 lemma etaleBaseChangeTopIso_inv_fst4s {X Y : SmallScheme₂} (f : X ⟶ Y) : (etaleBaseChangeTopIso f).inv.left ≫ etaleBaseChangeFst f (top Y) = f := by
   have w := (etaleBaseChange_isPullback f (top Y)).w

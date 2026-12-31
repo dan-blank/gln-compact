@@ -148,27 +148,6 @@ theorem quart_step (SM : AutomorphicTensorProduct.StrongMultiplicityOneNonunitar
     simp
   calc X.filter s ≤ (dbl χ3 (dbl χ4 X)).filter s := Multiset.monotone_filter_left s hle
     _ = X' := by rw [hE, f]
-theorem quartering_of_strongMultiplicityOne (hG : BaseChangeAndInduction.Glob) (smo : AutomorphicTensorProduct.StrongMultiplicityOneNonunitary) : Quartering := by
-  intro k _ t P anti H
-  obtain ⟨χ3, χ4, X', -, -, d'⟩ := H ∅
-  have ev : ∀ᶠ v in cofinite, SphI X' v := by
-    have : ∀ᶠ v in cofinite, ∀ y ∈ X'.toFinset, (y.f.loc v).Sph :=
-      (Filter.eventually_all_finset _).2 fun y _ => UnitarityOfLifts.glob_sph hG y
-    filter_upwards [this] with v hv y hy using hv y (Multiset.mem_toFinset.2 hy)
-  have fin : {v | ¬ SphI X' v}.Finite := Filter.eventually_cofinite.1 ev
-  by_contra hne
-  have hno : ∀ U : Isob k, ∃ B : Finset (AutomorphicTensorProduct.Pl k), ¬ ∃ χ₁ χ₂, Pair B χ₁ χ₂ ∧ P B (dbl χ₁ (dbl χ₂ U)) :=
-    fun U => not_forall.1 (not_exists.1 hne U)
-  choose f hf using hno
-  obtain ⟨χ1, χ2, X, ⟨sq, tr, p₁, m₁, p₂, m₂, r₁, u₁, u₂, r₂⟩, pX, d⟩ := H (fin.toFinset ∪ X'.powerset.toFinset.biUnion f)
-  have sph : ∀ p, p ∉ fin.toFinset ∪ X'.powerset.toFinset.biUnion f → SphI X' p := fun p hp => by
-    by_contra h
-    exact hp (Finset.mem_union_left _ (fin.mem_toFinset.2 h))
-  obtain ⟨U, hU, e⟩ := quart_step smo hG (fun a => (sq a).1) (fun a => (sq a).2) d d' (sph _ m₁) (sph _ m₂) r₁ u₁ r₂
-  have hm : f U ⊆ fin.toFinset ∪ X'.powerset.toFinset.biUnion f := fun v hv =>
-    Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨U, Multiset.mem_toFinset.2 (Multiset.mem_powerset.2 hU), hv⟩)
-  rw [e] at pX
-  exact hf U ⟨χ1, χ2, ⟨sq, fun v hv => tr v (hm hv), p₁, fun h => m₁ (hm h), p₂, fun h => m₂ (hm h), r₁, u₁, u₂, r₂⟩, anti _ _ _ hm pX⟩
 end TotallyRealFunctoriality
 end
 end

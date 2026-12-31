@@ -18,42 +18,12 @@ theorem quotientNorm_const_mul (c : ℂ) : doubleCosetNormIntegral N K (fun x =>
   simp only [doubleCosetNormIntegral, enorm_mul, lintegral_const_mul' _ _ enorm_ne_top, ← ENNReal.tsum_mul_left, mul_left_comm]
 theorem quotientIntegral_const_mul (c : ℂ) : doubleCosetIntegral N K (fun x => c * f x) = c * doubleCosetIntegral N K f := by
   simp only [doubleCosetIntegral, integral_const_mul, ← tsum_mul_left, mul_left_comm]
-theorem quotientNorm_smul (c : ℂ) : doubleCosetNormIntegral N K (c • f) = ‖c‖ₑ * doubleCosetNormIntegral N K f := quotientNorm_const_mul c
-theorem quotientIntegral_smul (c : ℂ) : doubleCosetIntegral N K (c • f) = c * doubleCosetIntegral N K f := quotientIntegral_const_mul c
-theorem quotientNorm_add_le (hf : Measurable f) (hg : Measurable g) :
-    doubleCosetNormIntegral N K (fun x => f x + g x) ≤ doubleCosetNormIntegral N K f + doubleCosetNormIntegral N K g := by
-  rw [quotientNorm_eq_lintegral (f := fun x => f x + g x) (hf.add hg), quotientNorm_eq_lintegral hf, quotientNorm_eq_lintegral hg, ← lintegral_add_left hf.enorm]
-  exact lintegral_mono fun _ => enorm_add_le _ _
 theorem quotientNorm_lt_top_iff_integrable (hf : Measurable f) : doubleCosetNormIntegral N K f < ⊤ ↔ Integrable f (mQ N K) :=
   ⟨integrable_quotientMeasure_of_norm_lt_top hf, fun h => (quotientNorm_eq_lintegral hf).trans_lt h.2⟩
 theorem quotientNorm_sum_lt_top {ι : Type*} (s : Finset ι) {F : ι → G → ℂ} (hm : ∀ i ∈ s, Measurable (F i))
     (h : ∀ i ∈ s, doubleCosetNormIntegral N K (F i) < ⊤) : doubleCosetNormIntegral N K (fun x => ∑ i ∈ s, F i x) < ⊤ :=
   (quotientNorm_lt_top_iff_integrable (Finset.measurable_sum s hm)).2
     (integrable_finsetSum s fun i hi => integrable_quotientMeasure_of_norm_lt_top (hm i hi) (h i hi))
-section
-variable (hN : IsClosed (N : Set G)) (ho : IsOpen (K : Set G)) (hc : IsCompact (K : Set G))
-include hN ho hc
-theorem conjugateVolume_pos (t : G) : 0 < doubleCosetVolume N K t := pos_iff_ne_zero.2 (doubleCosetVolume_ne_zero hN ho hc t)
-theorem conjugateVolume_lt_top (t : G) : doubleCosetVolume N K t < ⊤ := (doubleCosetVolume_ne_top hN ho hc t).lt_top
-theorem quotientIntegral_add_of_measurable (hf : Measurable f) (hg : Measurable g) (h : doubleCosetNormIntegral N K f < ⊤) (h' : doubleCosetNormIntegral N K g < ⊤) :
-    doubleCosetIntegral N K (fun x => f x + g x) = doubleCosetIntegral N K f + doubleCosetIntegral N K g := by
-  have a := integrable_quotientMeasure_of_norm_lt_top hf h; have b := integrable_quotientMeasure_of_norm_lt_top hg h'
-  rw [quotientIntegral_eq_integral hN ho hc (f := fun x => f x + g x) (a.add b), quotientIntegral_eq_integral hN ho hc a, quotientIntegral_eq_integral hN ho hc b, integral_add a b]
-theorem quotientIntegral_sum_of_measurable {ι : Type*} (s : Finset ι) {F : ι → G → ℂ} (hm : ∀ i ∈ s, Measurable (F i))
-    (h : ∀ i ∈ s, doubleCosetNormIntegral N K (F i) < ⊤) : doubleCosetIntegral N K (fun x => ∑ i ∈ s, F i x) = ∑ i ∈ s, doubleCosetIntegral N K (F i) := by
-  have a := fun i hi => integrable_quotientMeasure_of_norm_lt_top (hm i hi) (h i hi)
-  rw [quotientIntegral_eq_integral hN ho hc (integrable_finsetSum s a), integral_finsetSum s a]
-  exact Finset.sum_congr rfl fun i hi => (quotientIntegral_eq_integral hN ho hc (a i hi)).symm
-theorem enorm_quotientIntegral_le (hf : Measurable f) : ‖doubleCosetIntegral N K f‖ₑ ≤ doubleCosetNormIntegral N K f := by
-  rcases eq_top_or_lt_top (doubleCosetNormIntegral N K f) with h | h
-  · simp [h]
-  rw [quotientIntegral_eq_integral hN ho hc (integrable_quotientMeasure_of_norm_lt_top hf h), quotientNorm_eq_lintegral hf]; exact enorm_integral_le_lintegral_enorm _
-theorem norm_quotientIntegral_le_toReal (hf : Measurable f) (h : doubleCosetNormIntegral N K f < ⊤) : ‖doubleCosetIntegral N K f‖ ≤ (doubleCosetNormIntegral N K f).toReal := by
-  rw [← toReal_enorm]; exact ENNReal.toReal_mono h.ne (enorm_quotientIntegral_le hN ho hc hf)
-theorem norm_quotientIntegral_le_of_le_ofReal (hf : Measurable f) {B : ℝ} (hB : 0 ≤ B) (h : doubleCosetNormIntegral N K f ≤ ENNReal.ofReal B) :
-    ‖doubleCosetIntegral N K f‖ ≤ B := by
-  rw [← toReal_enorm]; exact ENNReal.toReal_le_of_le_ofReal hB ((enorm_quotientIntegral_le hN ho hc hf).trans h)
-end
 section chart
 variable {H X Y : Type} [MeasurableSpace X] [MeasurableSpace Y] [TopologicalSpace H] [MeasurableSpace H]
   [BorelSpace H] [SecondCountableTopology H] [LocallyCompactSpace H]
@@ -96,61 +66,6 @@ theorem conjugateVolume_eq_of_haar_eq_map (ho : IsOpen (K : Set G)) {X : Type} [
     doubleCosetVolume N K t = π {x | t⁻¹ * (e x).1 * t ∈ K} := by
   rw [doubleCosetVolume, h]
   exact map_apply he (ho.preimage (f := fun x : N => t⁻¹ * x.1 * t) (by fun_prop)).measurableSet
-section tr
-variable {G' : Type} [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G'] [T2Space G'] [LocallyCompactSpace G']
-  [SecondCountableTopology G'] [MeasurableSpace G'] [BorelSpace G'] {N' K' : Subgroup G'}
-theorem normalizedHaar_eq_map_hom (φ : G →* G') (hφ : Continuous φ) (hs : ∀ y ∈ N', ∃ x ∈ N, φ x = y) (h1 : ∀ x ∈ N, φ x ∈ N')
-    (h2 : ∀ x ∈ N, φ x ∈ K' ↔ x ∈ K) (hN : IsClosed (N : Set G)) (ho : IsOpen (K : Set G)) (hc : IsCompact (K : Set G))
-    (hN' : IsClosed (N' : Set G')) (ho' : IsOpen (K' : Set G')) (hc' : IsCompact (K' : Set G')) :
-    normalizedHaar N' {x | x.1 ∈ K'} = (normalizedHaar N {x | x.1 ∈ K}).map fun x => ⟨φ x.1, h1 _ x.2⟩ := by
-  have := locallyCompactSpace_closed_subgroup hN; have := locallyCompactSpace_closed_subgroup hN'
-  have := (normalizedHaar_isHaarMeasure_and_eq_one hN ho hc).1
-  have m : Measurable fun x : N => (⟨φ x.1, h1 _ x.2⟩ : N') := Continuous.measurable (by fun_prop)
-  refine haar_chart _ m (fun a => ?_) (hN'.isClosedEmbedding_subtypeVal.isCompact_preimage hc')
-    (ho'.preimage continuous_subtype_val) ?_
-  · obtain ⟨x, hx, e⟩ := hs a.1 a.2
-    exact map_of_mp m (measurePreserving_mul_left _ ⟨x, hx⟩) fun y => Subtype.ext (by simp [e])
-  · rw [← (normalizedHaar_isHaarMeasure_and_eq_one hN ho hc).2]; congr 1; ext x; exact h2 _ x.2
-variable (e : G ≃ₜ* G') (h1 : ∀ x, e x ∈ N' ↔ x ∈ N) (h2 : ∀ x, e x ∈ K' ↔ x ∈ K)
-  (hN : IsClosed (N : Set G)) (ho : IsOpen (K : Set G)) (hc : IsCompact (K : Set G))
-include h1 h2 hN ho hc
-theorem tr_top : IsClosed (N' : Set G') ∧ IsOpen (K' : Set G') ∧ IsCompact (K' : Set G') :=
-  ⟨e.toHomeomorph.isClosed_preimage.1 (by convert hN using 1; exact Set.ext h1),
-    e.toHomeomorph.isOpen_preimage.1 (by convert ho using 1; exact Set.ext h2),
-    e.toHomeomorph.isCompact_preimage.1 (by convert hc using 1; exact Set.ext h2)⟩
-theorem conjugateVolume_equiv (t : G) : doubleCosetVolume N' K' (e t) = doubleCosetVolume N K t := by
-  obtain ⟨a, b, c⟩ := tr_top e h1 h2 hN ho hc
-  rw [conjugateVolume_eq_of_haar_eq_map b (Continuous.measurable (e.continuous.comp continuous_subtype_val |>.subtype_mk _))
-    (normalizedHaar_eq_map_hom (N := N) (K := K) e.toMonoidHom e.continuous
-    (fun y hy => ⟨e.symm y, (h1 _).1 (by simpa), e.apply_symm_apply _⟩) (fun x => (h1 x).2) (fun x _ => h2 x)
-    hN ho hc a b c), doubleCosetVolume]
-  congr 1; ext x
-  refine Iff.trans ?_ (h2 (t⁻¹ * x.1 * t)); rw [map_mul, map_mul, map_inv]; rfl
-theorem normalizedHaar_univ_eq_map_equiv : normalizedHaar K' univ = (normalizedHaar K univ).map fun k => ⟨e k.1, (h2 _).2 k.2⟩ := by
-  obtain ⟨-, b, c⟩ := tr_top e h1 h2 hN ho hc
-  have := normalizedHaar_eq_map_hom (N := K) (K := K) (N' := K') (K' := K') e.toMonoidHom e.continuous
-    (fun y hy => ⟨e.symm y, (h2 _).1 (by simpa), e.apply_symm_apply _⟩) (fun x => (h2 x).2) (fun x _ => h2 x)
-    hc.isClosed ho hc c.isClosed b c
-  simp only [SetLike.coe_mem, ofPred_true] at this
-  exact this
-theorem quotientNorm_and_quotientIntegral_comp_equiv (hR : (normalizedHaar N' {x | x.1 ∈ K'}).IsMulRightInvariant) (f : G' → ℂ) (hf : Measurable f)
-    (hi : ∀ x ∈ N', ∀ g, f (x * g) = f g) :
-    doubleCosetNormIntegral N K (fun x => f (e x)) = doubleCosetNormIntegral N' K' f ∧ doubleCosetIntegral N K (fun x => f (e x)) = doubleCosetIntegral N' K' f := by
-  obtain ⟨a, b, c⟩ := tr_top e h1 h2 hN ho hc
-  have := quotientIntegral_eq_tsum_representatives a b c hR (fun d : DoubleCoset.Quotient (N : Set G) K => e d.out) (fun g => by
-    simpa only [← h1, ← h2, ← e.surjective.exists (p := fun x => x ∈ N' ∧ _)] using
-      (existsUnique_congr fun d => ⟨fun ⟨x, p, k, q, r⟩ => ⟨e x, (h1 _).2 p, e k, (h2 _).2 q, by
-        rw [← map_mul, ← map_mul, ← r, e.apply_symm_apply]⟩, fun ⟨x, p, k, q, r⟩ =>
-        ⟨e.symm x, (h1 _).1 (by simpa), e.symm k, (h2 _).1 (by simpa), by simp [r]⟩⟩).1
-        (existsUnique_doubleCoset_out (N := N) (K := K) (e.symm g))) f hi
-  have m : Measurable fun k : K => (⟨e k.1, (h2 _).2 k.2⟩ : K') := Continuous.measurable (by fun_prop)
-  rw [this.1, this.2, normalizedHaar_univ_eq_map_equiv e h1 h2 hN ho hc]
-  simp only [conjugateVolume_equiv e h1 h2 hN ho hc]
-  refine ⟨tsum_congr fun d => ?_, tsum_congr fun d => ?_⟩
-  · rw [lintegral_map (f := fun k : K' => ‖f (e d.out * k.1)‖ₑ) (hf.comp (measurable_const_mul_subtype_val _)).enorm m]; simp
-  · rw [integral_map (f := fun k : K' => f (e d.out * k.1)) m.aemeasurable
-      (hf.comp (measurable_const_mul_subtype_val _)).aestronglyMeasurable]; simp
-end tr
 end UnitaryLift
 end
 end

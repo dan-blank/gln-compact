@@ -318,14 +318,6 @@ lemma v_rat {c : ℂ} (hz : t.z = c) (q : locAt c) :
   rw [div_eq_mul_inv]
   exact v_mul t (v_poly t hz _) (v_inv t (v_poly t hz _) hd)
 
-lemma place_X_sub_C_eq_zero {c : ℂ} (hz : t.z = c) :
-    t.1 (algebraMap (RatFunc ℂ) K (RatFunc.X - RatFunc.C c)) = (0 : ℂ) := by
-  have hX : t.1 (algebraMap (RatFunc ℂ) K RatFunc.X) = c := hz
-  have e : algebraMap (RatFunc ℂ) K (RatFunc.C c) = algebraMap ℂ K c := by
-    rw [← RatFunc.algebraMap_eq_C, ← IsScalarTower.algebraMap_apply]
-  rw [map_sub, e]
-  simpa using v_sub t hX (v_alg t c)
-
 end rat
 end RationalPlaceValues
 end UniformisedCohomology
@@ -364,9 +356,6 @@ lemma evalAtRegular_mul {c w : ℂ} {F G : (RatFunc ℂ)[X]} (hF : RegAt c F) (h
     RegAt c (F * G) ∧ evalAtRegular c w (F * G) = evalAtRegular c w F * evalAtRegular c w G := by
   obtain ⟨F', rfl⟩ := regAt_iff.1 hF; obtain ⟨G', rfl⟩ := regAt_iff.1 hG
   rw [← Polynomial.map_mul]; exact ⟨regAt_iff.2 ⟨_, rfl⟩, by rw [evalAtRegular_map, evalAtRegular_map, evalAtRegular_map, eval₂_mul]⟩
-
-lemma regAt_C_mul_X_pow {c : ℂ} {q : RatFunc ℂ} (hq : q ∈ locAt c) (n : ℕ) : RegAt c (monomial n q) :=
-  regAt_iff.2 ⟨monomial n ⟨q, hq⟩, by simp⟩
 
 lemma bad_set_finite (F : (RatFunc ℂ)[X]) : {c : ℂ | ¬ RegAt c F}.Finite := by
   refine ((F.support.finite_toSet.biUnion fun n _ => bad_finite (F.coeff n))).subset ?_

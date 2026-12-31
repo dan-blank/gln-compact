@@ -19,9 +19,6 @@ open _root_.AutomorphyLiftingStatement
 open _root_.AutomorphicTensorProduct
 open _root_.BaseChangeAndInduction
 open _root_.UnitaryConverseTheorem.SolubleBaseChangeInduction (Q0 rationals_le AllAutomorphicInduction AllUnitaryCuspFormsHaveBaseChange TemperedAtInfinityOfSupercuspidal)
-section
-variable {F K : Fld} [NumberField F] [NumberField K]
-end
 def InfCharTensorAdmissible : Prop := ∀ (k : Fld) [NumberField k] (X Z A : Isob k), Adm k → AutomorphicTensorProduct.Unit X → AutomorphicTensorProduct.Unit Z → AutomorphicTensorProduct.Unit A →
   IsWeakTensorProduct₂ X Z A → ∀ φ, isobaricInfinitesimalCharacter A φ = (isobaricInfinitesimalCharacter X φ).bind fun p => (isobaricInfinitesimalCharacter Z φ).map (p + ·)
 end SO
@@ -79,9 +76,6 @@ def Cfg.sys (c : Cfg) : Sys (Gal c.F) where
   Dn y θ := y.f.Unitary ∧ ∃ Y, WBC c.C.le {y} Y ∧ MatchesAlmostEverywhere₂ Y (subgroupExtendByZero₃ θ)
 def HoldsUnderSolubleInduction (P : Cfg → Prop) : Prop := ∀ (n : ℕ), SolubleInductionHypothesis n → ∀ c : Cfg, c.F.relfinrank c.M ≤ n → P c
 def ImpliesForBoundedDegree (P Q : Cfg → Prop) : Prop := ∀ (n : ℕ), (∀ c : Cfg, c.F.relfinrank c.M ≤ n → P c) → ∀ c : Cfg, c.F.relfinrank c.M ≤ n → Q c
-section
-variable {Γ : Type} [Group Γ] {X : Type} [MulAction Γ X]
-end
 def AxB : Prop := ∀ c : Cfg, c.sys.Base ∧ c.sys.Res ∧ c.sys.MarkedCharactersExist
 def AxE : Prop := HoldsUnderSolubleInduction fun c => c.sys.DescentExists ∧ c.sys.DescentUniqueUpToTwist ∧ c.sys.Inv
 def SystemPropertyOfUniqueness : Prop := ∀ c : Cfg, c.sys.DescentUniqueUpToTwist → (c.sys.All fun X _ e => ¬ Trs X c.sys.η.ker → ∃ y, c.sys.Dn y e.ch ∧ MatchesAlmostEverywhere₂ {y} (subgroupExtendByZero₃ e.ch)) → c.sys.Pw
@@ -116,8 +110,6 @@ def M4 : Prop := (∀ c : Cfg, TransitiveCocycleAutomorphy c → PP c.F c.M) ∧
 def SolubleInductionAllDegrees : Prop := ∀ n, SolubleInductionHypothesis n
 def SolubleArtinTotallyComplex : Prop := ∀ (F : Fld) [NumberField F] (n : ℕ) (ρ : Gal F →* Mat n ℂ), IsAdmissibleTotallyComplex F → HasFiniteLevel₅ ρ → Sol ρ → ∃ A : Isob F, MatchesAlmostEverywhere₂ A (WeilDeligneTheory.ch ρ)
 def SolubleArtinOverTower : Prop := ∀ (F : Fld) [NumberField F] (n : ℕ) (ρ : Gal F →* Mat n ℂ), Tow F → HasFiniteLevel₅ ρ → Sol ρ → ∃ A : Isob F, MatchesAlmostEverywhere₂ A (WeilDeligneTheory.ch ρ)
-def Inf0 : Prop := ∀ (F : Fld) [NumberField F] (n : ℕ) (ρ : Gal F →* Mat n ℂ) (A : Isob F), HasFiniteLevel₅ ρ → MatchesAlmostEverywhere₂ A (WeilDeligneTheory.ch ρ) →
-  (Adm F ∧ Sol ρ) ∨ (IsTotallyReal F ∧ Rad ρ) → ∀ φ, isobaricInfinitesimalCharacter A φ = Multiset.replicate n 0
 end SO
 end
 end

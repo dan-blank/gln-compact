@@ -1037,32 +1037,6 @@ theorem adelicStar_complexEmbedding (w : CP K) (g : GL (Fin n) ℂ) : adelicOute
   · subst e; simp [adelicOuterInvolution, jC]
   · simp [adelicOuterInvolution, jC, e]
 def adelicStarHom : GA K (Fin n) →* GA K (Fin n) := MonoidHom.mk' adelicOuterInvolution adelicStar_mul
-theorem complexParameter_iff_eq₂ (hF : FlathTheorem) (hL : Langlands) (hA : T.HeckeAbs) (hI : T.Inv) (π : Cusp K (Fin n)) (w) (φ) :
-    HasComplexParameter (jC w) π.1 φ ↔ φ = π.parC w := by
-  classical
-  obtain ⟨M, m1, m2⟩ := (hF K n π).co w
-  have key : ∀ φ, HasComplexParameter (jC w) π.1 φ ↔ HasComplexParameter (MonoidHom.id _) M φ := fun φ =>
-    exists_congr fun a => and_congr_right fun _ => and_congr_right fun _ => by
-    refine arch_core hA hI π (jC w) ?_ (StandardMaximalCompactAdelic K n ⊓ ((Pi.evalMonoidHom _ w).comp
-      ((MonoidHom.snd _ _).comp (MonoidHom.fst _ _))).ker) (isCompact_adelicMaximalCompact₄.isClosed.inter
-      (isClosed_eq (show Continuous fun g : GA K (Fin n) => g.1.2 w by fun_prop) continuous_const)) inf_le_left (fun g k hk => ?_) (fun k hk => ?_)
-      (hF K n π).ne m1 m2 isGK_span_prin
-    · refine (continuous_const.prodMk (continuous_pi fun w' => ?_)).prodMk continuous_const
-      by_cases e : w' = w
-      · subst e; simpa using continuous_id'
-      · simpa [e] using continuous_const
-    · refine Prod.ext (Prod.ext (by simp [jC]) (funext fun w' => ?_)) (by simp [jC])
-      by_cases e : w' = w
-      · subst e; simp [show k.1.2 w' = 1 from hk.2]
-      · simp [jC, e]
-    · refine ⟨_, (mem_adelicMaximalCompact.1 hk).2.1 w, (StandardMaximalCompactAdelic K n).mul_mem hk (inv_mem (mem_adelicMaximalCompact.2
-        ⟨fun _ => one_mem _, fun w' => ?_, one_mem _⟩)), by simp [jC]⟩
-      by_cases e : w' = w
-      · subst e; simpa [jC] using (mem_adelicMaximalCompact.1 hk).2.1 w'
-      · simp [jC, e]
-  obtain ⟨φ0, a, b⟩ := (hL n).2.1 M m1
-  have : π.parC w = φ0 := b _ ((key _).1 (Classical.epsilon_spec ⟨φ0, (key _).2 a⟩ : HasComplexParameter (jC w) π.1 (π.parC w)))
-  rw [this, key]; exact ⟨b _, fun e => e ▸ a⟩
 variable {H H' : Type} [Group H] [Group H'] {V : Submodule ℂ (H → ℂ)} {V' : Submodule ℂ (H' → ℂ)}
   {j : GL (Fin n) ℂ →* H} {j' : GL (Fin n) ℂ →* H'} {φ}
 theorem complexParameter_starGL (Θ : H' →* H) (hΘ : Function.Surjective Θ) (hj : ∀ g, Θ (j' g) = j (starGL g))

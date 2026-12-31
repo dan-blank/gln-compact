@@ -791,7 +791,6 @@ theorem HasCompactSupportModZpowers.inv (D : IsCentralZpowersDomain z W) (h : Ha
   obtain ⟨k, y, hy, e⟩ := b _ hx
   exact ⟨-k, y⁻¹, by simpa using hy, by rw [D.central_zpow_mul_comm, ← inv_inv x, e]; simp⟩
 def tr (W : Set G) (φ : G → ℂ) (g : G) : ℂ := if g ∈ W then φ g else 0
-theorem tr_eq : tr W φ = W.indicator φ := rfl
 theorem IsCentralZpowersDomain.truncation_locallyConstant_compactSupport (D : IsCentralZpowersDomain z W) (h : HasCompactSupportModZpowers z φ) (l : IsLocallyConstant φ) : IsLocallyConstantCompactSupport₂ (tr W φ) := by
   obtain ⟨C, a, b⟩ := h
   obtain ⟨C', a', b'⟩ := D.cpt C a

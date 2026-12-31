@@ -533,7 +533,6 @@ theorem unl {Δ : Fin β.r → AutomorphicRepresentationsGL.Sg x.v} (q : IsSegme
     quo_iso (AutomorphicComparison.quo_self _) i, (A.sum_comp fun i => spQ x (χ i) (Δ i).k).symm⟩, fun ψ G => ?_⟩
   obtain ⟨Λ, l0, l, -⟩ := z98 x n γ π' ψ G fun j => ⟨_, _, _, q' j⟩
   exact gen_iso i (gen_iff.2 ⟨Λ, l0, l⟩)
-theorem psUnl : UnlinkedSegmentInduction := fun x n ρ β Δ χ k c c' h u g s => unl (Δ := fun i => ⟨1, _, k i, c i⟩) h u c' h g s
 def pc (c : Cl x) : Par x := Classical.epsilon fun φ => ∃ χ : x.Kˣ →* ℂˣ, Continuous χ ∧ cl (chr x χ) = c ∧ φ = parameterOfQuasicharacter x χ
 theorem pc_cl_chr_eq_parQ (c : Continuous χ) : pc (cl (chr x χ)) = parameterOfQuasicharacter x χ := by
   obtain ⟨η, c', e, k⟩ := Classical.epsilon_spec (p := fun φ => ∃ η : x.Kˣ →* ℂˣ, Continuous η ∧ cl (chr x η) = cl (chr x χ) ∧
@@ -690,15 +689,6 @@ theorem psIrr : PsIrr := fun x n ρ β π χ k c h g i => by
     ((Equiv.ofBijective a bi).sum_comp fun i => spQ x (χ i) (k i)).symm⟩, fun ψ G => ?_⟩
   obtain ⟨Λ, l0, l, -⟩ := z98 x n β π ψ G fun j => ⟨_, _, _, h j⟩
   exact gen_iso (sy i) (gen_iff.2 ⟨Λ, l0, l⟩)
-theorem psProd (D : DeligneEpsilonExistsUnique₂) (T : Tate11) : PsProd := fun x n m ρ ρ' β β' Δ Δ' χ χ' k k' ψ hn hm c c' h h' g g' i i' G =>
-  have a := psIrr x n ρ β Δ χ k c h g i
-  have b := psIrr x m ρ' β' Δ' χ' k' c' h' g' i'
-  ⟨LocalHarmonicAnalysis.rankinSelbergLocalFactors_holds x n m ρ ρ' ψ hn hm g g' G (a.2 ψ G) (b.2 ψ G),
-    fun P Pd ε => pair D T x n m ρ ρ' _ _ ψ P Pd ε hn hm a.1 b.1 G (a.2 ψ G) (b.2 ψ G)⟩
-theorem psGen (D : DeligneEpsilonExistsUnique₂) (T : Tate11) : PsGen := fun x n m ρ ρ' χ χ' ψ hn hm c c' g g' s s' G w w' =>
-  let ⟨φ, a, e⟩ := psAll x n ρ χ ψ hn c g s G w
-  let ⟨φ', b, e'⟩ := psAll x m ρ' χ' ψ hm c' g' s' G w'
-  ⟨φ, φ', a, b, e, e', LocalHarmonicAnalysis.rankinSelbergLocalFactors_holds x n m ρ ρ' ψ hn hm g g' G w w', fun P Pd ε => pair D T x n m ρ ρ' _ _ ψ P Pd ε hn hm a b G w w'⟩
 end LocalCoefficients.PrincipalSeriesSegments
 end
 end

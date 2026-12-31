@@ -271,8 +271,6 @@ theorem sectionOccursIn_rightTranslate (h : SectionOccursIn ψ M C l ρ false FR
   · simp only [rightTranslate_apply₂, mul_assoc, hf.2.2.1 u hu]
   · rw [Psi_rightTranslate]; exact sec_psi hf _
   · simp only [sectionWhittakerValue_eq_leviWhittaker]; rw [Psi_rightTranslate]; simp
-theorem occF_translate_central (h : SectionOccursIn ψ M C l ρ false FR) {y0 : C.G} (hK : C.pr y0 ∈ SemilocalMaximalCompact₂ S0 n)
-    (hc : ∀ g, C.pr y0 * g = g * C.pr y0) : SectionOccursIn ψ M C l ρ false fun y => FR (y * y0) := sectionOccursIn_rightTranslate h hK
 variable (C) in
 def uR (ΦR : C.S) (FR : C.G → ℂ) (g : SAdicSymplecticGroup F S0 n) : ℂ := ωR C ΦR (C.lift g) (eA n F) * FR (C.lift g)
 def one (M : Mps ψ n) : ∀ v : Pf F S0, SchwartzBruhatSpace n v.1 := fun v => integralIndicatorSchwartz n v.1

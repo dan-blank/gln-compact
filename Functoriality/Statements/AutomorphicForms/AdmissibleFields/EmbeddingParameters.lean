@@ -28,16 +28,13 @@ theorem neg1st_inj : Function.Injective neg1st := fun a b e => by
   have e2 := congrArg Prod.snd e
   simp only [neg1st, neg_inj] at e1 e2
   exact Prod.ext e1 e2
-theorem negFst_eq_map (X : Multiset (ℤ × ℂ)) : negateWeights₃ X = X.map neg1st := rfl
 theorem pairCount_negFst_invariant (X Y : Multiset (ℤ × ℂ)) (c : ℤ × ℂ) : projectionDatum (negateWeights₃ X) (negateWeights₃ Y) (neg1st c) = projectionDatum X Y c :=
   CyclicBaseChange.ParameterPairCount.prs_map_of_injective neg1st neg1st neg1st (fun x y => Prod.ext (by simp [neg1st]; ring) (by simp [neg1st])) neg1st_inj c
 theorem count_negFst (X : Multiset (ℤ × ℂ)) (c : ℤ × ℂ) : (negateWeights₃ X).count (neg1st c) = X.count c :=
   Multiset.count_map_eq_count' _ _ neg1st_inj _
-theorem negFst_add (X Y : Multiset (ℤ × ℂ)) : negateWeights₃ (X + Y) = negateWeights₃ X + negateWeights₃ Y := Multiset.map_add _ _ _
 section emb
 variable {k k' : Fld} [NumberField k] [NumberField k']
 theorem embeddingParameter_add (A B : Isob k) (τ : k →+* ℂ) : pE (A + B) τ = pE A τ + pE B τ := by simp [pE]
-theorem embeddingParameter_zero (τ : k →+* ℂ) : pE (0 : Isob k) τ = 0 := by simp [pE]
 theorem embeddingParameter_sum {ι : Type} (S : Finset ι) (Y : ι → Isob k) (τ : k →+* ℂ) : pE (∑ i ∈ S, Y i) τ = ∑ i ∈ S, pE (Y i) τ := by
   induction S using Finset.induction_on with
   | empty => simp [pE]
@@ -45,12 +42,6 @@ theorem embeddingParameter_sum {ι : Type} (S : Finset ι) (Y : ι → Isob k) (
 theorem embeddingParameter_bind {ι : Type} (M : Multiset ι) (f : ι → Isob k) (τ : k →+* ℂ) : pE (M.bind f) τ = M.bind fun i => pE (f i) τ := by
   simp only [pE, Multiset.bind_assoc]
 theorem embeddingParameter_singleton (a : CF k) (τ : k →+* ℂ) : pE {a} τ = a.f.parameterAtEmbedding τ := by simp [pE]
-theorem le_embeddingParameter_of_mem {a : CF k} {A : Isob k} (m : a ∈ A) (τ : k →+* ℂ) : a.f.parameterAtEmbedding τ ≤ pE A τ := by
-  obtain ⟨B, rfl⟩ := Multiset.exists_cons_of_mem m
-  simp [pE]
-theorem embeddingParameter_mono {A B : Isob k} (h : A ≤ B) (τ : k →+* ℂ) : pE A τ ≤ pE B τ := by
-  obtain ⟨D, rfl⟩ := Multiset.le_iff_exists_add.1 h
-  rw [embeddingParameter_add]; exact Multiset.le_add_right _ _
 end emb
 section tc
 variable {k k' : Fld} [NumberField k] [NumberField k'] [IsTotallyComplex k] [IsTotallyComplex k']

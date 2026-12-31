@@ -256,21 +256,6 @@ theorem ef : T.EF := fun h3 h4 hG hE hO hF A _ hP h => by
   obtain ⟨S, hS, a, b⟩ := setup hP
   exact good hG hE hO (hF A hP) hS fun p U => h.elim (fun h => h3 S p hS.1 (a h))
     fun h => (b h).elim fun c h => h.elim fun u h => h4 p S c u hS.1 U h
-theorem eg3 : T.GoodPrimesImplication := fun h3 hG hE hO hF A _ hP h => by
-  obtain ⟨S, hS, a, -⟩ := setup hP
-  exact good hG hE hO (hF A hP) hS fun p _ => h3 S p hS.1 (a h)
-theorem el0 : T.MainLImplication := fun h3 h4 hE A _ hP h => by
-  obtain ⟨S, hS, a, b⟩ := setup hP
-  have hM : S.MdC 0 := h.elim (fun h => h3 S 0 hS.1 (a h)) fun h => (b h).elim fun c h => h.elim fun u h =>
-    h4 S c u hS.1 (fun _ _ _ _ o => absurd o.1 Nat.not_prime_zero) h
-  obtain ⟨S', r, u, i, B, H⟩ := core hS hM
-  obtain ⟨hok, A', e, b, he, hρ⟩ := hS
-  obtain ⟨l, hl, jj, -, S₀, u₀, r₀, -, B₀, h₀⟩ := hM
-  obtain ⟨_, -, -, hm⟩ := IsobaricTransportTorsionCharpoly.modular_of_system_modular bas A' e he S hok b hρ ⟨l, hl, jj, S₀, u₀, r₀, B₀, fun P hP o => h₀ P hP (.inl o)⟩
-  have hm' : ∀ᶠ v in cofinite, ∃ f, IsFrobeniusPolynomial A v f := hm.mono fun v ⟨_, f, h⟩ => ⟨f, h.2.2⟩
-  choose! f hf using fun v (h : ∃ f, IsFrobeniusPolynomial A v f) => h
-  exact ⟨_, ExactModularityEndLemmas.fin hE (hm'.and (cof B)) S' f r u i fun v hv =>
-    have := not_not.1 hv; ⟨hf v this.1, H v _ (hf v this.1) (.inl this.2)⟩⟩
 end AbelianSurfaceModularity
 end
 end

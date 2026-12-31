@@ -202,9 +202,6 @@ lemma cosMul_out (γ : GL (Fin (n + 1)) F) {r r' : Fin (n + 1) → F} (h : r ᵥ
     (y : Cos n F r) : ∃ δ ∈ NN (n + 1) F, (cosMul γ h y).1.out = δ * (y.1.out * γ) :=
   qMul_out γ y.1
 
-theorem instCountableGeneralLinearGroupFin [Countable F] : Countable (GL (Fin n) F) :=
-  haveI : Countable (Matrix (Fin n) (Fin n) F) := inferInstanceAs (Countable (Fin n → Fin n → F))
-  Units.val_injective.countable
 instance countGLRing {R : Type} [CommRing R] [Countable R] : Countable (GL (Fin n) R) :=
   haveI : Countable (Matrix (Fin n) (Fin n) R) := inferInstanceAs (Countable (Fin n → Fin n → R))
   Units.val_injective.countable

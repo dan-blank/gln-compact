@@ -783,9 +783,6 @@ theorem χ_mul {u v} (h : u ∈ M.N) (h' : v ∈ M.N) : M.χ (u * v) = M.χ u * 
   · rw [uni_adj (h w) (h' w) ((M.ρY w i j).1 o), mul_add]
 theorem χ_uni (u) : conj (M.χ u) * M.χ u = 1 := by
   rw [χ, ← Complex.exp_conj, ← Complex.exp_add]; simp
-theorem χ_one : M.χ 1 = 1 := by
-  have := M.χ_mul M.N.one_mem M.N.one_mem
-  exact mul_left_cancel₀ (a := M.χ 1) (Complex.exp_ne_zero _) (by simpa using this.symm)
 theorem χ_cont : Continuous M.χ := by
   have := (M.tr.continuous_of_finiteDimensional.comp (continuous_const_mul M.Y.1)).comp L.emb.continuous
   unfold χ; simp only [B_eq]
@@ -944,7 +941,6 @@ variable {M} {f : G → ℂ}
 theorem comp_involution_mem_smoothTestFunctions (h : f ∈ SmoothTestFunctions L) : (fun g => f (M.t g)) ∈ SmoothTestFunctions L :=
   ⟨fun g => (h.1 _).pull M.t_cont.continuousAt (by simp only [r_t]; exact (smAt_of_contDiffAt contDiffAt_id).lin M.τ),
     h.2.comp_homeomorph M.tH⟩
-theorem χ_inv {u} (h : u ∈ M.N) : M.χ u⁻¹ * M.χ u = 1 := by rw [← M.χ_mul (inv_mem h) h, inv_mul_cancel, χ_one]
 theorem open_cell {T : (G → ℂ) →ₗ[ℂ] ℂ} (ic : IC L T) (lf : ∀ f ∈ SmoothTestFunctions L, ∀ u ∈ M.N, T (fun g => f (u * g)) = M.χ u * T f)
     (rt : ∀ f ∈ SmoothTestFunctions L, ∀ u ∈ M.N, T (fun g => f (g * u)) = M.χ u * T f) : Good L (T - T ∘ₗ LinearMap.funLeft ℂ ℂ M.t) M.O := by
   intro f hf hs

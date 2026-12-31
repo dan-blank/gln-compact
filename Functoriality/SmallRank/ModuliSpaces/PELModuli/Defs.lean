@@ -163,8 +163,6 @@ def IsNaiveObjectBaseChange₂ (φ : T →+* T') (u : NaiveModuliObject₂ i T) 
   IsBC φ u.X u'.X gA ∧ (∀ b, Hom.m (End.h (u'.ι b)) ≫ gA = gA ≫ Hom.m (End.h (u.ι b))) ∧
     Nonempty (pb gA u.u.pol ≅ u'.u.pol) ∧ (∀ j, (u'.u.P j).1 ≫ gA = spm φ ≫ (u.u.P j).1) ∧
     ∀ s, (u'.Q s).1 ≫ gA = spm φ ≫ (u.Q s).1
-def toP (u : NaiveModuliObject₂ i T) (h : KEq u.X u.u.pol i.t) : PObj D i.t T :=
-  ⟨u.X, u.ι, u.u.pol, u.u.pol_isInvertible, h, u.nrm, u.ros⟩
 def Adm {Ω : Type} [Field Ω] (s : 𝓞 k →+* Ω) (u : NaiveModuliObject₂ i Ω) : Prop :=
   KottwitzCondition₂ D s u.X u.ι ∧ ∃ μ : Mark D u.X u.ι u.u.pol i.t,
     (∀ j, (μ.η ((i.n : ℚ)⁻¹ • D.e j)).1 = spm (algebraMap Ω Ω) ≫ (u.u.P j).1) ∧

@@ -59,7 +59,6 @@ abbrev TA' (W : Type) := AddMonoidAlgebra ℂ (W → ℝ)
 def eA (ρ : W → ℝ) : TA' W := AddMonoidAlgebra.of ℂ (W → ℝ) (.ofAdd ρ)
 theorem eA_map_add (ρ ρ' : W → ℝ) : eA (ρ + ρ') = eA ρ * eA ρ' := by
   simp only [eA, ofAdd_add, map_mul]
-theorem eA_map_zero : eA (0 : W → ℝ) = 1 := by simp [eA, AddMonoidAlgebra.one_def]
 theorem eA_pow_eq_nsmul (ρ : W → ℝ) (k : ℕ) : eA ρ ^ k = eA (k • ρ) := by
   simp only [eA, ← map_pow, ofAdd_nsmul]
 def sA (w : W) : Multiplicative ℝ →* TA' W :=
@@ -226,7 +225,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F}
 
 abbrev pw (v : Pl F) (a : ℤ) : Fv F v := (unif v ^ a : (Fv F v)ˣ).val
 instance scGL : SecondCountableTopology (GLv (Fin 2) v) := (SimpleTraceFormula.gl_borel (v := v) (n := 2)).toSecondCountableTopology
-theorem uniformizerPow_ne_zero₂ (a : ℤ) : pw v a ≠ 0 := (unif v ^ a).ne_zero
 theorem norm_uniformizerPow₂ (a : ℤ) : ‖pw v a‖ = qv v ^ (-a) := norm_unif_zpow v a
 theorem uniformizerPow_add₄ (a b : ℤ) : pw v (a + b) = pw v a * pw v b := by rw [pw, pw, pw, _root_.zpow_add, Units.val_mul]
 theorem uniformizerPow_zero₄ : pw v 0 = 1 := by simp [pw]
@@ -247,7 +245,6 @@ theorem unipotent_torus_unipotent_val (y y' : Fv F v) (d : Fin 2 → ℤ) : (nv 
 theorem torus_nv_inv_mul_torus_nv (m m' : Fin 2 → ℤ) (y y' : Fv F v) :
     (tμ 2 v m * nv v y)⁻¹ * (tμ 2 v m' * nv v y') = nv v (-y) * tμ 2 v (m' - m) * nv v y' := by
   rw [localUnipotent_neg, sub_eq_add_neg, add_comm, tμ_add, tμ_neg]; group
-theorem one_lt_q : 1 < qv v := one_lt_residueCard₇ v
 theorem zpow_q_le_one {a : ℤ} : qv v ^ (-a) ≤ 1 ↔ 0 ≤ a := by
   rw [zpow_le_one_iff_right₀ (one_lt_residueCard₇ v)]; omega
 theorem unipotent_torus_unipotent_mem_iff (y y' : Fv F v) (d : Fin 2 → ℤ) :

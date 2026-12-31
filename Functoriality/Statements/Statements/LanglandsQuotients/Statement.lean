@@ -17,6 +17,5 @@ def StdComplex : Prop := ∀ (F : Type) [Field F] [NumberField F] (τ : F →+* 
   (a : Representation ℂ (ArchimedeanLanglandsParameter.W τ) (Fin n → ℂ)) (M : Set (GL (Fin n) ℂ → ℂ)),
   ¬ NumberField.ComplexEmbedding.IsReal τ → ArchimedeanLanglandsParameter.IsComplexParameterOf (· = M) a →
   OneQuot M ∧ ∀ M', ArchimedeanLanglandsParameter.IsComplexParameterOf (· = M') a → IsQuot M' M
-def StdMultFree : Prop := StdComplex ∧ StdReal MultFree
 def StdAll : Prop := StdComplex ∧ StdReal fun _ => True
 end LanglandsQuotient

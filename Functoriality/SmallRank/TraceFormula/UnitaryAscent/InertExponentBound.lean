@@ -3,61 +3,6 @@ import Functoriality.SmallRank.PadicGroups.Characters.ConvolutionOperators
 import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.PositiveForms
 import Functoriality.SmallRank.PadicGroups.GenericIrreducibility.DensityAndComplements
 section
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace UnitaryBaseChange
-namespace UQ
-theorem antitone_mu3 {n i : ℕ} (h : i ≤ n) : Antitone (μ3 n i 1 1) := by
-  intro a b hab
-  have hab' : (a : ℕ) ≤ b := hab
-  simp only [μ3]
-  split_ifs <;> first | omega | simp
-theorem sum_abs_mu3 {n i : ℕ} (h : i ≤ n) : ∑ a, |(μ3 n i 1 1 a : ℝ)| = 2 * i := by
-  have e : ∀ a : Fin (2 * n + 1), |(μ3 n i 1 1 a : ℝ)| =
-      (if (a : ℕ) < i then 1 else 0) + (if 2 * n < (a : ℕ) + i then 1 else 0) := fun a => by
-    have := a.2
-    simp only [μ3]
-    split_ifs <;> first | omega | simp
-  simp only [e]
-  rw [Finset.sum_add_distrib, Fin.sum_univ_eq_sum_range (fun p => if p < i then (1 : ℝ) else 0),
-    Fin.sum_univ_eq_sum_range (fun p => if 2 * n < p + i then (1 : ℝ) else 0)]
-  have a1 : ∑ p ∈ Finset.range (2 * n + 1), (if p < i then (1 : ℝ) else 0) = i := by
-    rw [Finset.sum_boole, show (Finset.range (2 * n + 1)).filter (· < i) = Finset.range i from ?_]
-    · simp
-    · ext p; simp; omega
-  have a2 : ∑ p ∈ Finset.range (2 * n + 1), (if 2 * n < p + i then (1 : ℝ) else 0) = i := by
-    rw [← Finset.sum_range_reflect, ← a1]
-    refine Finset.sum_congr rfl fun p hp => ?_
-    have := Finset.mem_range.1 hp
-    have e : 2 * n < 2 * n + 1 - 1 - p + i ↔ p < i := by omega
-    simp only [e]
-  rw [a1, a2]; ring
-variable {K : Type} [Field K] [NumberField K] {w : Pl K} {N : ℕ}
-theorem exp_bound {ρ : Rp (GLv (Fin N) w)} {θ : ℝ} (hE : UnitaryLift.HasJacquetExponentsBoundedBy ρ θ) {μ : Fin N → ℤ} (hμ : Antitone μ) {i : ℕ}
-    (hS : ∑ a, |(μ a : ℝ)| = 2 * i) {c lam : ℂ} {δ : ℝ} (δ0 : 0 < δ) (hδ : SymplecticTransfer.δnh w μ = δ ^ 2)
-    (hJ : UnitaryLift.IsJacquetModuleEigenvalue ρ (SymplecticTransfer.unipotentRadicalGL μ _) (SymplecticTransfer.tμ _ _ μ) (c * (SymplecticTransfer.δnh w μ : ℂ) ^ 2)) (hc : ‖c‖ = (‖lam‖ / δ ^ 2) ^ 2) :
-    ‖lam‖ ≤ δ * SymplecticTransfer.qv w ^ (i * θ) := by
-  have h := hE μ _ hμ hJ
-  have q0 : 0 < SymplecticTransfer.qv w := SymplecticTransfer.residueCard_pos₃ w
-  have Q0 : 0 < SymplecticTransfer.qv w ^ ((i : ℝ) * θ) := Real.rpow_pos_of_pos q0 _
-  have Q : SymplecticTransfer.qv w ^ (θ * ∑ a, |(μ a : ℝ)|) = (SymplecticTransfer.qv w ^ ((i : ℝ) * θ)) ^ 2 := by
-    rw [hS, ← Real.rpow_natCast, ← Real.rpow_mul q0.le]
-    congr 1; push_cast; ring
-  rw [Q, hδ, norm_mul, hc, norm_pow, Complex.norm_real, Real.norm_of_nonneg (by positivity)] at h
-  have d2 : (0 : ℝ) < δ ^ 2 := by positivity
-  have e : (‖lam‖ / δ ^ 2) ^ 2 * (δ ^ 2) ^ 2 = ‖lam‖ ^ 2 := by field_simp
-  rw [e] at h
-  have : ‖lam‖ ^ 2 ≤ (δ * SymplecticTransfer.qv w ^ ((i : ℝ) * θ)) ^ 2 := by
-    rw [mul_pow]; exact h
-  exact (sq_le_sq₀ (norm_nonneg _) (by positivity)).1 this
-end UQ
-end UnitaryBaseChange
-end
-end
-section
 open Classical
 noncomputable section
 namespace UnitaryBaseChange.SatakeMultisetInversion

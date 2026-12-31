@@ -330,8 +330,6 @@ theorem corepresentable_of_generators (R : Type) [CommRing R] [Algebra R₀ R] (
   change _ = a.g (yb c b' (x i))
   rw [hy2 c b' i, sh_hom]
   rfl
-variable (p) in
-theorem corep : ClosedConditionCorepresentable p := fun ι R _ _ m x h => corepresentable_of_generators ι R (Fin m) x h
 end Q
 end
 end PerfectRingCohomology

@@ -194,12 +194,6 @@ theorem InWeakClosure.mem (h : InWeakClosure S φ) (hc : Continuous φ) (hb : �
   rwa [show φ = ψ from funext fun g => by
     rw [hs.eq a, show ψ (pj g).1 = φ (pj g).1 from congrFun b _]
     exact h.eq fun ψ d => hs.eq (e ψ d) g]
-theorem inWeakClosure_of_tendsto {f : ℕ → G K n → ℂ} (hc : ∀ i, Continuous (f i)) (hb : ∀ i g, ‖f i g‖ ≤ B)
-    (hl : ∀ g, Tendsto (f · g) atTop (𝓝 (φ g))) : InWeakClosure (range f) φ := fun X _ l _ p η hp hη h =>
-  tendsto_nhds_unique (tendsto_integral_of_dominated_convergence (F := fun i x => f i (p x) * η x) (fun x => B * ‖η x‖)
-    (fun i => ((hc i).measurable.comp hp).aestronglyMeasurable.mul hη.1) (hη.norm.const_mul B)
-    (fun i => .of_forall fun x => by rw [norm_mul]; gcongr; exact hb _ _) (.of_forall fun x => (hl _).mul_const _))
-    (by simp only [h _ (mem_range_self _)]; exact tendsto_const_nhds)
 variable {Y : Type} [MeasurableSpace Y] [TopologicalSpace Y] [OpensMeasurableSpace Y] [SecondCountableTopology Y]
   {ν : Measure Y} [SFinite ν] {Φ : Y → G K n → ℂ} {b : Y → ℝ}
 theorem fubini_integral_integral_mul_swap_of_bound (hc : Continuous (Function.uncurry Φ)) (b1 : Integrable b ν) (b2 : ∀ y g, ‖Φ y g‖ ≤ b y) {X : Type}
@@ -328,13 +322,6 @@ theorem family_convolution_integrand (t : (LocalHarmonicAnalysis.StrongMultiplic
     have := sem_const_mul (smoothFunction_rightTranslate h.sm _) (rightDerivativesBounded_rightTranslate h.sm hB x) (a (rI x))
     refine RightDerivativesBounded.mono this le_rfl (le_of_eq ?_)
     simp only [ConjugationBound]; ring
-theorem exists_sem_lift_cvO (t : (LocalHarmonicAnalysis.StrongMultiplicityOne₂.glL (RP K) (CP K) n).Test a) (k : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ φ B, IsSmoothBoundedCuspidal φ → RightDerivativesBounded₂ k B φ →
-    RightDerivativesBounded₂ k (C * B) (lift (cvO ν a) φ) := by
-  refine ⟨∫ x, ‖a (rI x)‖ * ConjugationBound x ^ k ∂ν, integral_nonneg fun x => mul_nonneg (norm_nonneg _) (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _), fun φ B h hB => ?_⟩
-  rw [lift_convolution]
-  have := (family_convolution_integrand (ν := ν) t h).sem ((int_b t k).const_mul B) fun x =>
-    RightDerivativesBounded.mono (sem_const_mul (smoothFunction_rightTranslate h.sm _) (rightDerivativesBounded_rightTranslate h.sm hB x) (a (rI x))) le_rfl (le_of_eq (by simp only [ConjugationBound]; ring))
-  rwa [integral_const_mul, mul_comm] at this
 theorem goodOp_convolution (t : (LocalHarmonicAnalysis.StrongMultiplicityOne₂.glL (RP K) (CP K) n).Test a) : GoodOp (cvO ν a) where
   hom c w := by funext h; simp only [cvO, Pi.smul_apply, smul_eq_mul, mul_left_comm _ c, integral_const_mul]
   sc φ h := by rw [lift_convolution]; exact (family_convolution_integrand t h).sc

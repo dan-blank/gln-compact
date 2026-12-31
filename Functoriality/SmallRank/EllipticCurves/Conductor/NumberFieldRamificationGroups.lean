@@ -337,22 +337,13 @@ variable (L : Type) [Field L] [NumberField L] [Algebra L Qb]
 def imageInQbar : Fld := ((algebraMap L Qb).toRatAlgHom).fieldRange
 
 variable {L}
-theorem mem_nn {x : Qb} : x ∈ imageInQbar L ↔ ∃ a : L, algebraMap L Qb a = x := Iff.rfl
-
 variable (L) in
 def imageInQbarEquiv : L ≃+* imageInQbar L := (AlgEquiv.ofInjectiveField (algebraMap L Qb).toRatAlgHom).toRingEquiv
-
-theorem coe_imageInQbarEquiv (a : L) : ((imageInQbarEquiv L a : imageInQbar L) : Qb) = algebraMap L Qb a := rfl
 
 variable (L) in
 def imageInQbarIntegersEquiv : 𝓞 L ≃+* 𝓞 (imageInQbar L) := RingOfIntegers.mapRingEquiv (imageInQbarEquiv L)
 
-theorem coe_imageInQbarIntegersEquiv (a : 𝓞 L) : (((imageInQbarIntegersEquiv L a : 𝓞 (imageInQbar L)) : imageInQbar L) : Qb) = algebraMap L Qb (a : L) := rfl
-
 theorem algebraMap_imageInQbarIntegersEquiv (a : 𝓞 L) : algebraMap (𝓞 (imageInQbar L)) Zb (imageInQbarIntegersEquiv L a) = RingOfIntegers.mapRingHom (algebraMap L Qb) a := rfl
-
-theorem coe_inj' {N : Fld} {a b : 𝓞 N} (h : ((a : N) : Qb) = ((b : N) : Qb)) : a = b :=
-  RingOfIntegers.ext (Subtype.ext h)
 
 theorem under_eq {P : Ideal (𝓞 L)} {P₀ : Ideal Zb} (hP : ∀ z : 𝓞 L, z ∈ P ↔ RingOfIntegers.mapRingHom (algebraMap L Qb) z ∈ P₀) :
     P₀.under (𝓞 (imageInQbar L)) = P.map (imageInQbarIntegersEquiv L : 𝓞 L →+* 𝓞 (imageInQbar L)) := by
@@ -461,9 +452,6 @@ theorem exists_inertia_galRestrict_eq (hF : ∀ a : x.k, algebraMap F Qb (σ a) 
 
 def inertiaRestrict₃ (hF : ∀ a : x.k, algebraMap F Qb (σ a) = (a : Qb)) : LocalInertiaGroup x.k x.P →* Gal(L/F) :=
   (galRestrict₂ σ L hF).comp (Subgroup.inclusion (show LocalInertiaGroup x.k x.P ≤ Gal x.k from inf_le_right))
-
-theorem inertiaRestrict_apply (hF : ∀ a : x.k, algebraMap F Qb (σ a) = (a : Qb)) (g : LocalInertiaGroup x.k x.P) :
-    inertiaRestrict₃ x σ hF g = galRestrict₂ σ L hF ⟨g.1, g.2.2⟩ := rfl
 
 theorem card_i (hF : ∀ a : x.k, algebraMap F Qb (σ a) = (a : Qb))
     (hP : ∀ z : 𝓞 L, z ∈ P ↔ RingOfIntegers.mapRingHom (algebraMap L Qb) z ∈ x.P) (i : ℕ) :

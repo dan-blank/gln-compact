@@ -31,45 +31,6 @@ theorem nrm_sqrt (x : Pt) {g : G} {d : ℕ} (hd : deg x.k x.P g = -d) :
   rw [Real.sqrt_eq_rpow, Nat.cast_pow, ← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]
   congr 1; push_cast; ring
 
-theorem localGlobalCompatibility_of_j_integral (mf : ModularityTotallyRealSubfields) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) (sm : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (B : EllipticTateModule.T.MinimalModelComparison) (X : EllipticTateModule.T.TateModuleExistence) (T : EllipticTateModule.T.TateModuleGoodReduction)
-    (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (fa : TotallyRealFieldWithFrobeniusPower) (pg : PotentiallyGoodReduction) {k : Fld} [NumberField k] [IsTotallyReal k] (W : WeierstrassCurve k)
-    [W.IsElliptic] (π : Cusp k (Fin 2)) (hW : QuaternionJacquetLanglands.IsWeightTwo π) (hM : ∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v)
-    (e0 : ℕ → Fin 2 → EllipticTateModule.Pt (W.map (algebraMap k Qb))) (ρ : Rep 2 ℤ_[l]) (ι : Ql l ≃+* ℂ)
-    (hT : EllipticTateModule.Tate k (W.map (algebraMap k Qb)) e0 ρ) (v : Pl k) (hl : (l : Zb) ∉ (ptV k v).P) (hj : IsJIntegralAt₂ W v) :
-    wdPar (ptV k v) ι (fun g => (gen (EllipticTateModule.du ρ) g).val) =
-      SymmetricPowerDeduction.Loc.shift ((1 - ((2 : ℕ) : ℝ)) / 2) (Cusp.par (ptV k v) π) := by
-  have hP := (ptV k v).max
-  have hv := (ptV k v).ov
-  have Bk := ConstantTraceCosets.goodAt_compare_good B W W.isUnit_Δ.ne_zero hP v hv
-  obtain ⟨N, fN, gN, hN⟩ := pg k _ _ Bk.1 hP (ConstantTraceCosets.jIntegralAtPrime_of_jIntegral W v hj hv)
-  have AT := fun {g : G} {d : ℕ} => @ConstantTraceCosets.generalLinearAtP₂ k _ mf C sm B X T pu fa _ W _ π hW hM v N fN gN hN g d
-  have HR := ((X k _ Bk.1).2.2.2.2 l).2 e0 ρ hT
-  have := (ptV k v).fd
-  obtain ⟨φ0, hφ0⟩ := WeilDeligneTheory.ex_frob k (ptV k v).P
-  have := (ptV k v).max
-  obtain ⟨g1, c1, -⟩ := pos_deg (x := ptV k v) (WeilDeligneTheory.mem_weilGroup_of_isFrob hφ0) (d := 1) (by have := WeilDeligneTheory.deg_frob hφ0; exact_mod_cast this)
-  obtain ⟨K0, -, fK0, hz, hd2, α0, β0, b0, -, -, -, hρ0⟩ := AT g1 c1 one_pos
-  refine weilDeligne_param_eq_at_place ρ ι HR.1 HR.2.1 hl _ (by rw [dimP_shift_eq]; exact hd2) (fun g hg hpos => ?_)
-    ⟨fun _ e he => ?_, fun _ => ⟨K0, fK0, fun σ hσ hK => (hρ0 l e0 ρ hT hl).1 σ ⟨hσ.1, hK⟩⟩⟩
-  · have hd : deg (ptV k v).k (ptV k v).P g = ((deg (ptV k v).k (ptV k v).P g).toNat : ℕ) := by omega
-    obtain ⟨gk, gc, -⟩ := pos_deg hg hd
-    obtain ⟨_, _, _, _, _, α, β, b, -, hs, hZ, hr⟩ := AT gk gc (by omega)
-    have z1 := hZ (tau weil' (ptV k v) g⁻¹) (-1)
-    rw [zpow_neg_one] at z1
-    rw [(hr l e0 ρ hT hl).2, map_intCast, map_intCast, parameterCharacter_eq_invariant weil', AutomorphicRepresentationsGL.GaloisRepresentationBasics.Z_shift, z1,
-      nrm_sqrt _ (by rw [deg_inv hg, hd])]
-    have q0 : (0 : ℝ) < ((GaloisComparison.qq k (ptV k v).P ^ (deg (ptV k v).k (ptV k v).P g).toNat : ℕ) : ℝ) := by
-      have := q_one (ptV k v); positivity
-    have s0 : ((√((GaloisComparison.qq k (ptV k v).P ^ (deg (ptV k v).k (ptV k v).P g).toNat : ℕ) : ℝ) : ℝ) : ℂ) ≠ 0 := by
-      exact_mod_cast (Real.sqrt_pos.2 q0).ne'
-    simp only [neg_neg, zpow_one]
-    rw [hs]
-    field_simp
-    rfl
-  · obtain ⟨a, ha, rfl⟩ := Multiset.mem_map.1 he
-    exact hz a ha
-
-
 theorem eps_pow (g : G) (d : ℕ) : eps l (g ^ d) = eps l g ^ d := by
   induction d with
   | zero =>
@@ -143,22 +104,5 @@ theorem localGlobalCompatibility_of_not_j_integral (H : FrobeniusRootsBaseChange
       one_ne_zero
 
 end TotallyRealModularity.TateModuleCompatibility
-end
-end
-section
-open scoped Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-noncomputable section
-namespace TotallyRealModularity
-
-theorem localGlobalCompatibilityOfInputs_holds : LocalGlobalCompatibilityOfInputs := by
-  intro mf C S sm ru pu fa pg mz st bg od tx tg br a21 bf du gd se ine ch pm k _ _ W _ π hW hM l _ e ρ ι hT v hl
-  refine Eq.trans ?_ (LocalCoefficients.Det.parOps S 2 (ptV k v) π).2.2.2.1.symm
-  by_cases hj : IsJIntegralAt₂ W v
-  · exact TateModuleCompatibility.localGlobalCompatibility_of_j_integral mf C sm br tx tg pu fa pg W π hW hM e ρ ι hT v hl hj
-  · exact TateModuleCompatibility.localGlobalCompatibility_of_not_j_integral ⟨mf, C, S, sm, ru, pu, fa, mz, st, bg, od, tx, tg, br, a21, bf, du, gd, se, ine, ch⟩ pm W π hW hM
-      e ρ ι hT v hl hj
-
-end TotallyRealModularity
 end
 end

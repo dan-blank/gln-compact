@@ -384,9 +384,6 @@ theorem nest {k l t : ℕ} (h1 : 1 ≤ k) (hkl : k < l) (hln : l < n) (ht : t �
   nlinarith [mul_le_mul_of_nonneg_left c ht0]
 end
 
-theorem hull_concave' (n : ℕ) (f : ℕ → ℝ) : ∀ k, 0 < k → k < n → hull n f (k - 1) + hull n f (k + 1) ≤ 2 * hull n f k :=
-  fun _ h0 hk => hull_concave f h0 hk
-
 theorem hull_rev {n : ℕ} {f g : ℕ → ℝ} {T : ℝ} (h : ∀ i ≤ n, g i = f (n - i) - T) {k : ℕ} (hk : k ≤ n) :
     hull n g k ≤ hull n f (n - k) - T := by
   refine hull_le hk fun a b ha hb hbn => ?_
@@ -493,37 +490,6 @@ theorem incr {n : ℕ} {g : ℕ → ℝ} (hc : IsConcaveUpTo n g) {i j b : ℕ} 
     have h2 := concave_diff_antitone hc (show i + b ≤ j + b by omega) (show j + b + 1 ≤ n by omega)
     rw [← add_assoc, ← add_assoc]
     linarith
-
-def cat (r : ℕ) (g h : ℕ → ℝ) (c : ℝ) (i : ℕ) : ℝ := if i ≤ r then g i else c + h (i - r)
-
-theorem cat_left {r : ℕ} {g h : ℕ → ℝ} {c : ℝ} {i : ℕ} (hi : i ≤ r) : cat r g h c i = g i := by
-  simp [cat, hi]
-
-theorem cat_right {r : ℕ} {g h : ℕ → ℝ} {c : ℝ} (e : g r = c + h 0) {i : ℕ} (hi : r ≤ i) :
-    cat r g h c i = c + h (i - r) := by
-  rcases eq_or_lt_of_le hi with rfl | hlt
-  · simp [cat, e]
-  · simp [cat, show ¬ i ≤ r by omega]
-
-theorem cc_cat {r m : ℕ} {g h : ℕ → ℝ} {c : ℝ} (hg : IsConcaveUpTo r g) (hh : IsConcaveUpTo m h) (e : g r = c + h 0)
-    (hs : h 1 - h 0 ≤ g r - g (r - 1)) : IsConcaveUpTo (r + m) (cat r g h c) := by
-  intro k h0 hk
-  rcases lt_trichotomy k r with hlt | rfl | hgt
-  · rw [cat_left (by omega), cat_left (by omega), cat_left (by omega)]
-    exact hg k h0 hlt
-  · rw [cat_left (by omega), cat_left (le_refl _), cat_right e (by omega)]
-    rw [show k + 1 - k = 1 by omega]
-    linarith
-  · rw [cat_right e (by omega), cat_right e (by omega), cat_right e (by omega)]
-    have := hh (k - r) (by omega) (by omega)
-    rw [show k - r - 1 = k - 1 - r by omega, show k - r + 1 = k + 1 - r by omega] at this
-    linarith
-
-theorem cat_major {r m : ℕ} {g h : ℕ → ℝ} {c : ℝ} (hc : IsConcaveUpTo (r + m) (cat r g h c)) (e : g r = c + h 0)
-    {a b : ℕ} (ha : a ≤ r) (hb : b ≤ m) : g a + h b - h 0 ≤ cat r g h c (a + b) := by
-  have := incr hc ha (show r + b ≤ r + m by omega)
-  rw [cat_right e (by omega), cat_left (le_refl _), cat_left ha, show r + b - r = b by omega] at this
-  linarith
 
 end TwistedTraceFormula.C.IntervalPolygonConcatenation
 end

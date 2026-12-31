@@ -668,50 +668,6 @@ theorem dense_in (C D : Submodule ℂ H) (hC : IsClosed (C : Set H)) (hD : D ≤
   have h4 : b = M.starProjection b := sub_eq_zero.1 h3
   rw [h4]
   exact M.starProjection_apply_mem b
-theorem near_abs (C D : Submodule ℂ H) (hC : IsClosed (C : Set H)) (hD : D ≤ C)
-    (hdn : ∀ v ∈ C, (∀ d ∈ D, ⟪v, d⟫_ℂ = 0) → v = 0) {R A : H →L[ℂ] H} (hR : IsSelfAdjoint R)
-    (hp : ∀ c, (∀ c' ∈ C, ⟪c', c⟫_ℂ = 0) → R c = 0) {ε r₀ : ℝ} (he : 0 ≤ ε) (hr : 0 < r₀)
-    (hb : ∀ d ∈ D, ‖R d - A (R d)‖ ≤ ε * ‖d‖) {g : ℝ → ℝ} (hg : Continuous g) (hs : ∀ t, g t ≠ 0 → r₀ ≤ t) {x : H}
-    (hx : x = cfc g R x) : ‖x - A x‖ ≤ ε / r₀ * ‖x‖ := by
-  have s1 : ∀ b ∈ C, ‖R b - A (R b)‖ ≤ ε * ‖b‖ := fun b hbC => by
-    have hcl : IsClosed {b : H | ‖R b - A (R b)‖ ≤ ε * ‖b‖} := isClosed_le (by fun_prop) (by fun_prop)
-    exact closure_minimal (fun d hd => hb d hd) hcl (dense_in C D hC hD hdn hbC)
-  have : CompleteSpace C := hC.completeSpace_coe
-  have s2 : ∀ b, ‖R b - A (R b)‖ ≤ ε * ‖b‖ := fun b => by
-    set b₁ := C.starProjection b with hb₁
-    have h1 : b - b₁ ∈ Cᗮ := C.sub_starProjection_mem_orthogonal b
-    have h2 : R (b - b₁) = 0 := hp _ fun c' hc' => (C.mem_orthogonal _).1 h1 c' hc'
-    have h3 : R b = R b₁ := by rw [map_sub] at h2; exact sub_eq_zero.1 h2
-    have h4 : ‖b₁‖ ≤ ‖b‖ := C.norm_starProjection_apply_le b
-    rw [h3]
-    exact (s1 b₁ (C.starProjection_apply_mem b)).trans (mul_le_mul_of_nonneg_left h4 he)
-  set h : ℝ → ℝ := fun t => (max t r₀)⁻¹ with hh
-  have hhc : Continuous h := Continuous.inv₀ (by fun_prop) fun t => (lt_of_lt_of_le hr (le_max_right _ _)).ne'
-  set b := cfc h R x with hbd
-  have e1 : R b = x := by
-    have i1 : Continuous fun t : ℝ => t := continuous_id
-    have e2 : cfc (fun t => t * (h t * g t)) R = cfc g R := cfc_congr fun t _ => by
-      by_cases e : g t = 0
-      · simp [e]
-      · have := hs t e
-        have t0 : t ≠ 0 := (lt_of_lt_of_le hr this).ne'
-        simp only [hh, max_eq_left this]
-        field_simp
-    have e3 : cfc (fun t => t * (h t * g t)) R = R * (cfc h R * cfc g R) := by
-      rw [TwistedTraceFormula.SelfAdjointFunctionalCalculus.F_mul hR i1 (v := fun t => h t * g t) (hhc.mul hg), TwistedTraceFormula.SelfAdjointFunctionalCalculus.F_mul hR hhc hg, cfc_id' ℝ R]
-    have e4 : R b = (R * (cfc h R * cfc g R)) x := by
-      show R (cfc h R x) = R (cfc h R (cfc g R x))
-      rw [← hx]
-    rw [e4, ← e3, e2, ← hx]
-  have nb : ‖b‖ ≤ r₀⁻¹ * ‖x‖ := by
-    have := TwistedTraceFormula.SelfAdjointFunctionalCalculus.cmp hR (k := r₀⁻¹) (inv_nonneg.2 hr.le) hhc (continuous_const (y := (1 : ℝ))) (fun t _ => by
-      rw [abs_one, mul_one, abs_of_pos (inv_pos.2 (lt_of_lt_of_le hr (le_max_right t r₀)))]
-      exact inv_anti₀ hr (le_max_right _ _)) x
-    rwa [cfc_const_one ℝ R, ContinuousLinearMap.one_apply] at this
-  have := s2 b
-  rw [e1] at this
-  refine this.trans ((mul_le_mul_of_nonneg_left nb he).trans_eq ?_)
-  rw [div_eq_mul_inv, mul_assoc]
 end TwistedTraceFormula.CompactAveragingDensity
 end
 end

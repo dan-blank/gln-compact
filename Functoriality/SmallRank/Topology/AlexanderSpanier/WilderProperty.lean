@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Topology.AlexanderSpanier.IncreasingUnionGluing
 import Functoriality.SmallRank.Topology.AlexanderSpanier.Defs
 import Functoriality.SmallRank.Topology.AlexanderSpanier.Statements
 import Functoriality.SmallRank.Topology.AlexanderSpanier.StarShapedExhaustion

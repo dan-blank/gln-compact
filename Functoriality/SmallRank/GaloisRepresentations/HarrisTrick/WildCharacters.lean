@@ -263,12 +263,6 @@ theorem Ctx.oth (C : Ctx l n e ι L Mt ρ Ψ P₁ P₂) {P : Ideal Zb} (hP : P.I
   · exact ⟨P₁, C.s1, C.c1, C.n1, h⟩
   · exact ⟨P₂, C.s2, C.c2, C.n2, h⟩
 
-theorem Ctx.unramified_of_not_split (hAt : K.At) (C : Ctx l n e ι L Mt ρ Ψ P₁ P₂) {P : Ideal Zb} (hP : P.IsMaximal)
-    (hs : ¬ Spl L P) : Unram Mt P (rt ρ e) := by
-  obtain ⟨P', s', c', n', f'⟩ := C.oth hP
-  exact (((C.cmp hAt).2 P hP ⟨P', spl_mono C.fdL C.rg.fd C.le s', c', n', f'⟩).1 (C.nl hP hs)).1
-    (C.ns P hP hs).1 |>.1
-
 end hu
 end PolarisedDeformation
 end

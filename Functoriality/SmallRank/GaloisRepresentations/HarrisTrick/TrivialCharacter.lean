@@ -35,10 +35,6 @@ theorem psi_congr {K₁ : Fld} [NumberField K₁] {A : AutomorphicTensorProduct.
   obtain ⟨hP, Y, h1, h2, h3⟩ := h
   exact ⟨hP, Y, h1, h2, kb.rel_comp (fun a b c h h' g hg => (h g hg).trans (h' g hg)) h3 hr⟩
 
-theorem sum_single {c : ℕ} (x : Fin c → ℂ) : ∑ j, ({x j} : Multiset ℂ) = Finset.univ.val.map x := by
-  rw [Finset.sum_eq_multiset_sum, show (fun j => ({x j} : Multiset ℂ)) = (fun a => {a}) ∘ x from rfl,
-    ← Multiset.map_map, Multiset.sum_map_singleton]
-
 theorem ring_symm (ι : Ql l ≃+* ℂ) (φ : Qb →+* ℂ) : ι.toRingHom.comp (ι.symm.toRingHom.comp φ) = φ :=
   RingHom.ext fun x => by simp
 

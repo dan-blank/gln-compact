@@ -74,8 +74,6 @@ theorem rl {c δ r K : ℝ} (c0 : 0 < c) (δ0 : 0 < δ) (r0 : 0 ≤ r) (hK : r �
 variable {E : Type} [Field E] [NumberField E] {ι : Type} [Fintype ι] [DecidableEq ι]
 def Tm (M : ℕ) (c τ K : ℝ) (ξ : ι → E) (k : ℤ) : ℝ :=
   if Lev M (rv ξ) then (1 + c * Real.exp (k * τ) * ‖inf (rv ξ)‖) ^ (-K) else 0
-theorem zero_le_Tm (M c τ K) (hc : 0 < c) (ξ : ι → E) (k) : 0 ≤ Tm M c τ K ξ k := by
-  unfold Tm; split_ifs <;> positivity
 theorem lat_sum [Nonempty ι] {r : ℝ} (hr : nd E ι < r) {M : ℕ} (M0 : 0 < M) :
     Summable (fun ξ : {ξ : ι → E // ξ ≠ 0} => wt M r (rv ξ.1)) := by
   obtain ⟨c, -, h⟩ := th_bd (K := E) (ι := ι) hr
@@ -226,8 +224,6 @@ noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsTotallyComplex E] {B : Type} [DivisionRing B] [Algebra E B]
   (A : Arch n (E := E) B) {ι : Type} [Fintype ι] [DecidableEq ι] (e : Module.Basis ι E B)
-variable (n E B) in
-abbrev BA' : Type := Ad E ⊗[E] B
 abbrev AdelicDivisionAlgebra : Type := (A.I → Matrix (Fin n) (Fin n) ℂ) × (Ad E ⊗[E] B)
 def cw (i : A.I) : ℂ →+* ℂ := if A.φ i = AutomorphicRepresentationsGL.coE (DivisionAlgebraAdeles.wI A i) then RingHom.id ℂ else starRingEnd ℂ
 theorem placeConj_involutive (i : A.I) (z : ℂ) : cw A i (cw A i z) = z := by
@@ -821,20 +817,11 @@ theorem RingCoordinates.Rm_sc_eq_diagonal {R M : Type} [CommRing R] [Ring M] (K 
   ext j l
   simp only [RingCoordinates₂.RightMulCoordMatrix, Matrix.of_apply, ← K.comm, K.c_sc, K.c_β, Pi.smul_apply, Pi.single_apply, diagonal_apply, smul_eq_mul]
   split_ifs <;> simp_all [eq_comm]
-theorem RingCoordinates.Lm_sc {R M : Type} [CommRing R] [Ring M] (K : RingCoordinates₂ R M ι) (a : R) : K.Lm (K.sc a) = Matrix.diagonal fun _ => a := by
-  ext j l
-  simp only [RingCoordinates₂.Lm, Matrix.of_apply, K.c_sc, K.c_β, Pi.smul_apply, Pi.single_apply, diagonal_apply, smul_eq_mul]
-  split_ifs <;> simp_all [eq_comm]
 theorem RH_two_eq_scA : RightMulAdelicHom A e hn hd (two A) = (scA (aI τ₂) : GA E ι) := by
   refine LocalHarmonicAnalysis.FlathNumberField.isClosedEmbedding_jG.injective (Units.ext ?_)
   show adelicMatrixHom₂ _ = adelicMatrixHom₂ _
   rw [vG_RH_eq_Rm, vG_scA_eq_diagonal, unitsToAdelicAlgebra_two]
   exact RingCoordinates.Rm_sc_eq_diagonal (adelicDivisionAlgebraCoordinates A e hn hd) _
-theorem LH_two_eq_scA : LeftMulAdelicGroup A e hn hd (two A) = (scA (aI τ₂) : GA E ι) := by
-  refine LocalHarmonicAnalysis.FlathNumberField.isClosedEmbedding_jG.injective (Units.ext ?_)
-  show adelicMatrixHom₂ _ = adelicMatrixHom₂ _
-  rw [vG_LH_eq_Lm, vG_scA_eq_diagonal, unitsToAdelicAlgebra_two]
-  exact RingCoordinates.Lm_sc (adelicDivisionAlgebraCoordinates A e hn hd) _
 theorem centralScalar_zpow (τ : ℝ) (k : ℤ) : (scA (aI τ) : GA E ι) ^ k = scA (aI (k * τ)) := by
   induction k using Int.induction_on with
   | zero => simp [AutomorphicRepresentationsGL.archimedeanScalarIdele_zero, AutomorphicRepresentationsGL.adelicScalar_one]
@@ -1333,7 +1320,6 @@ theorem vI_dI_eq_det (x : DivisionAlgebraAdelicUnits A) : ideleToAdele (dI A e h
   have h := LocalHarmonicAnalysis.FlathNumberField.det_jG_eq_vI_detA (LocalHarmonicAnalysis.FlathNumberField.tG (LeftMulAdelicGL A e hn hd x))
   rw [LocalHarmonicAnalysis.FlathNumberField.jG_tG_eq_self] at h
   rw [dI, ← h, ← leftMulMatrix_eq_of_coords]; rfl
-theorem modulus_eq_ideleAbs_det (x : DivisionAlgebraAdelicUnits A) : ab A e hn hd x = AutomorphicRepresentationsGL.abI (dI A e hn hd x) := rfl
 theorem coords_inv_eq_smul_vecMul_adjugate (x : DivisionAlgebraAdelicUnits A) : cf A e hn hd (u A x⁻¹) = ideleToAdele (dI A e hn hd x)⁻¹ •
     (cf A e hn hd 1 ᵥ* (mt A e hn hd (cf A e hn hd (u A x))).adjugate) := by
   set L := LeftMulAdelicGL A e hn hd x with hL

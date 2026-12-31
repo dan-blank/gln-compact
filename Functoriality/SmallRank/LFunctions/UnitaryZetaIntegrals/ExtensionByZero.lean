@@ -811,14 +811,6 @@ theorem Mint_mH_mul (h : IsUnramifiedAdditiveDatum ψ) {P : Submodule ℂ (FnL n
     ((abA c : ℂ)⁻¹ ^ ((n : ℂ) / 2)) * f ((w0 n _)⁻¹ * nH (Rat.skewCongruenceAction c⁻¹ b) * x) (dSign n _ * stU (a * c)) from
     funext fun b => isSec_apply_nH_mul_mH hf c x b a, integral_const_mul, Rat.integral_skewCongruenceAction u hu c⁻¹ (fun b => f ((w0 n _)⁻¹ * nH b * x) (dSign n _ * stU (a * c))), absDet_inv₂]
   push_cast; rw [inv_pow, inv_inv]; ring
-theorem integrable_intertwining_siegelLevi_iff (h : IsUnramifiedAdditiveDatum ψ) {P : Submodule ℂ (FnL n v)} {f : LocalEvenUnitary n v → FnL n v} (hf : IsSec P 0 f) (c : LocalSiegelLevi n v) (x a) :
-    Integrable (fun b => f ((w0 n _)⁻¹ * nH b * (mH c * x)) (dSign n _ * stU a)) (volU n v) ↔
-      Integrable (fun b => f ((w0 n _)⁻¹ * nH b * x) (dSign n _ * stU (a * c))) (volU n v) := by
-  obtain ⟨u, hu⟩ := Rat.skew_unit h
-  rw [show (fun b => f ((w0 n _)⁻¹ * nH b * (mH c * x)) (dSign n _ * stU a)) = fun b =>
-    ((abA c : ℂ)⁻¹ ^ ((n : ℂ) / 2)) * f ((w0 n _)⁻¹ * nH (Rat.skewCongruenceAction c⁻¹ b) * x) (dSign n _ * stU (a * c)) from
-    funext fun b => isSec_apply_nH_mul_mH hf c x b a, integrable_const_mul_iff (isUnit_iff_ne_zero.2 (Complex.cpow_ne_zero_iff.2 (.inl (inv_ne_zero (by exact_mod_cast (absDet_pos₃ c).ne'))))), Rat.integrable_skewCongruenceAction_iff u hu c⁻¹
-    (F := fun b => f ((w0 n _)⁻¹ * nH b * x) (dSign n _ * stU (a * c)))]
 theorem intertwiningIntegrand_siegelUnipotent_mul (f : LocalEvenUnitary n v → FnL n v) (β : Skew n (SemilocalCompletion v)) (x) (a : LocalSiegelLevi n v) (b) :
     f ((w0 n _)⁻¹ * nH b * (nH β * x)) a = f ((w0 n _)⁻¹ * nH (b + β) * x) a := by
   rw [nH_add]; simp only [mul_assoc]

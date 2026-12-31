@@ -62,11 +62,8 @@ variable {F : Type} [Field F] [NumberField F]
 theorem nrm_nonneg (a : 𝓞 F) : 0 ≤ nrm a := abs_nonneg _
 theorem nrm_mul (a b : 𝓞 F) : nrm (a * b) = nrm a * nrm b := by simp [nrm, abs_mul]
 theorem nrm_one : nrm (1 : 𝓞 F) = 1 := by simp [nrm]
-theorem nrm_pow (a : 𝓞 F) (k : ℕ) : nrm (a ^ k) = nrm a ^ k := by simp [nrm, abs_pow]
 theorem nrm_eq_absNorm (a : 𝓞 F) : nrm a = (Ideal.absNorm (Ideal.span {a}) : ℝ) := by
   rw [Ideal.absNorm_span_singleton, nrm, Nat.cast_natAbs, Int.cast_abs]
-theorem nrm_eq_card (a : 𝓞 F) : nrm a = (Nat.card (𝓞 F ⧸ Ideal.span {a}) : ℝ) := by
-  rw [nrm_eq_absNorm, Ideal.absNorm_apply, Submodule.cardQuot_apply]
 theorem nrm_natCast (m : ℕ) : nrm (m : 𝓞 F) = (m : ℝ) ^ Module.finrank ℚ F := by
   have : (m : 𝓞 F) = algebraMap ℤ (𝓞 F) (m : ℤ) := by simp
   rw [nrm, this, Algebra.norm_algebraMap, RingOfIntegers.rank]; simp
@@ -337,38 +334,6 @@ open NumberField IsDedekindDomain Matrix
 noncomputable section
 namespace CellEstimates
 
-theorem card_sep_le {κ : Type} [Fintype κ] (s : Set (κ → ℝ)) {ρ R : ℝ} (hρ : 0 < ρ) (hR : 0 ≤ R)
-    (hsep : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ∃ i, ρ ≤ |x i - y i|) (x₀ : κ → ℝ)
-    (hb : ∀ x ∈ s, ∀ i, |x i - x₀ i| ≤ R) :
-    s.Finite ∧ (s.ncard : ℝ) ≤ (2 * R / ρ + 2) ^ Fintype.card κ := by
-  classical
-  let f : (κ → ℝ) → κ → ℤ := fun x i => ⌊(x i - x₀ i + R) / ρ⌋
-  have hinj : Set.InjOn f s := fun x hx y hy h => by
-    by_contra hne
-    obtain ⟨i, hi⟩ := hsep x hx y hy hne
-    have h1 := Int.abs_sub_lt_one_of_floor_eq_floor (congr_fun h i)
-    rw [← sub_div, abs_div, abs_of_pos hρ, div_lt_one hρ] at h1
-    have : x i - x₀ i + R - (y i - x₀ i + R) = x i - y i := by ring
-    rw [this] at h1; linarith
-  let B : Finset (κ → ℤ) := Fintype.piFinset fun _ => Finset.Icc 0 ⌊2 * R / ρ⌋
-  have hmaps : ∀ x ∈ s, f x ∈ (B : Set (κ → ℤ)) := fun x hx => by
-    simp only [B, Finset.mem_coe, Fintype.mem_piFinset, Finset.mem_Icc]
-    intro i
-    have := abs_le.1 (hb x hx i)
-    exact ⟨Int.floor_nonneg.2 (div_nonneg (by linarith) hρ.le),
-      Int.floor_le_floor (div_le_div_of_nonneg_right (by linarith) hρ.le)⟩
-  refine ⟨Set.Finite.of_finite_image (B.finite_toSet.subset (Set.image_subset_iff.2 hmaps)) hinj, ?_⟩
-  have h1 := Set.ncard_le_ncard_of_injOn f hmaps hinj B.finite_toSet
-  rw [Set.ncard_coe_finset, Fintype.card_piFinset] at h1
-  simp only [Int.card_Icc, Finset.prod_const, Finset.card_univ, sub_zero] at h1
-  refine le_trans (Nat.cast_le.2 h1) ?_
-  rw [Nat.cast_pow]
-  have h0 : 0 ≤ ⌊2 * R / ρ⌋ := Int.floor_nonneg.2 (by positivity)
-  gcongr
-  have h2 : (((⌊2 * R / ρ⌋ + 1).toNat : ℕ) : ℝ) = ((⌊2 * R / ρ⌋ + 1 : ℤ) : ℝ) := by
-    rw [← Int.cast_natCast, Int.toNat_of_nonneg (by omega)]
-  rw [h2]; push_cast; linarith [Int.floor_le (2 * R / ρ)]
-
 theorem summable_int_one {s : ℝ} (hs : 1 < s) : Summable fun k : ℤ => (1 + |(k : ℝ)|) ^ (-s) := by
   have h : Summable fun k : ℕ => (1 + (k : ℝ)) ^ (-s) := by
     have := (summable_nat_add_iff 1).2 (Real.summable_nat_rpow.2 (by linarith : -s < -1))
@@ -460,28 +425,6 @@ theorem lattice_sep {ι : Type} {m : ℕ} (hm : 1 ≤ m) {y z : ι → F}
   refine ⟨i, σ, ?_⟩
   have : ((a - b : 𝓞 F) : F) = m * y i - m * z i := by rw [← ha, ← hb]; simp
   simpa [this] using hσ
-
-theorem card_box_le {ι : Type} [Fintype ι] {m : ℕ} (hm : 1 ≤ m) {R : ℝ} (hR : 0 ≤ R)
-    (x₀ : ι → RPl F → ℝ) :
-    {y : ι → F | (∀ i, ∃ a : 𝓞 F, (a : F) = m * y i) ∧ ∀ i (σ : RPl F), |σ (y i) - x₀ i σ| ≤ R}.Finite ∧
-    ({y : ι → F | (∀ i, ∃ a : 𝓞 F, (a : F) = m * y i) ∧
-        ∀ i (σ : RPl F), |σ (y i) - x₀ i σ| ≤ R}.ncard : ℝ) ≤
-      (2 * R * m + 2) ^ (Fintype.card ι * Module.finrank ℚ F) := by
-  set s := {y : ι → F | (∀ i, ∃ a : 𝓞 F, (a : F) = m * y i) ∧
-    ∀ i (σ : RPl F), |σ (y i) - x₀ i σ| ≤ R}
-  let f : (ι → F) → ι × RPl F → ℝ := fun y j => j.2 (y j.1)
-  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-  have hinj : Function.Injective f := fun y z h => funext fun i =>
-    (Classical.arbitrary (RPl F)).injective (congr_fun h (i, _))
-  have := card_sep_le (f '' s) (ρ := (m : ℝ)⁻¹) (by positivity) hR ?_ (fun j => x₀ j.1 j.2) ?_
-  · rw [Set.ncard_image_of_injective _ hinj, Fintype.card_prod, card_realPlaces_eq_finrank₂, div_inv_eq_mul] at this
-    exact ⟨this.1.of_finite_image hinj.injOn, this.2⟩
-  · rintro _ ⟨y, hy, rfl⟩ _ ⟨z, hz, rfl⟩ hne
-    obtain ⟨i, σ, h⟩ := lattice_sep hm hy.1 hz.1 fun h => hne (by rw [h])
-    refine ⟨(i, σ), ?_⟩
-    rw [← mul_sub, abs_mul, abs_of_pos hm'] at h
-    rw [inv_le_iff_one_le_mul₀' hm']; exact h
-  · rintro _ ⟨y, hy, rfl⟩ j; exact hy.2 _ _
 
 theorem tsum_lattice_le (ι : Type) [Fintype ι] {t : ℝ}
     (ht : (Fintype.card ι * Module.finrank ℚ F : ℝ) < t) :

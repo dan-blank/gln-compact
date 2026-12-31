@@ -338,22 +338,6 @@ noncomputable section
 namespace LocalHarmonicAnalysis.Lr.I
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath G
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
-theorem maps_inv {P M : Submodule ℂ (G 𝕜 n → ℂ)} {T} (hP : IsGK P) (hM : IsIrreducibleAdmissibleLieKModule M) (t : IsGKModuleMap (MonoidHom.id _) P M T)
-    (h0 : ∃ f ∈ P, T f ≠ 0) (k : ∀ x ∈ P, T x = 0 → x = 0) {V} (h : Maps (MonoidHom.id _) P V) :
-    Maps (MonoidHom.id _) M V := by
-  have s := onto hP hM t h0
-  obtain ⟨U, u, f, hf, f0⟩ := h
-  obtain ⟨g, hg⟩ := (T ∘ₗ P.subtype).exists_leftInverse_of_injective (
-    (Submodule.eq_bot_iff _).2 fun x hx => Subtype.ext (k _ x.2 hx))
-  have e (x) (hx : x ∈ P) : (U ∘ₗ P.subtype ∘ₗ g) (T x) = U x :=
-    congrArg (fun y : P => U y.1) (LinearMap.congr_fun hg ⟨x, hx⟩)
-  refine ⟨U ∘ₗ P.subtype ∘ₗ g, fun y hy => ?_, T f, (t f hf).1, by rwa [e f hf]⟩
-  obtain ⟨x, hx, rfl⟩ := s y hy
-  refine ⟨by rw [e x hx]; exact (u x hx).1, fun k hk => ?_, fun X g => ?_⟩
-  · rw [e x hx, ← show T (rt k x) = rt k (T x) from (t x hx).2.1 k hk, e _ ((hP x hx).2.2.1 k hk)]
-    exact (u x hx).2.1 k hk
-  · rw [e x hx, ← show T (lD X x) = lieDerivativeAlong _ X (T x) from lieCompactModuleMap_lieDerivative t hx X, e _ ((hP x hx).2.2.2 X)]
-    exact (u x hx).2.2 X g
 theorem perm (hS : AdjacentCharacterExchangeComplex) {M : Submodule ℂ (G ℂ n → ℂ)} (w : Equiv.Perm (Fin n)) : ∀ a : Fin n → ℤ × ℂ,
     (∀ i, (a i).2.re = 0) → Maps (MonoidHom.id _) (PrincipalSeriesSubmodule₂ fun i => chC (a i).1 (a i).2) M →
       Maps (MonoidHom.id _) (PrincipalSeriesSubmodule₂ fun i => chC (a (w i)).1 (a (w i)).2) M := by
@@ -368,31 +352,5 @@ theorem perm (hS : AdjacentCharacterExchangeComplex) {M : Submodule ℂ (G ℂ n
   | one => exact fun _ _ h => h
   | mul x y _ _ p q => exact fun a z h => q (a ∘ x) (fun _ => z _) (p a z h)
 end LocalHarmonicAnalysis.Lr.I
-namespace LocalHarmonicAnalysis.Lr
-open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath G I
-theorem temperedParameterInjective_of_coefficients (hC : PrincipalSeriesMatrixCoefficient ℂ) (hI : UnitaryPrincipalSeriesIrreducible) (hS : AdjacentCharacterExchangeComplex) : TemperedParameterInjectiveComplex := by
-  rintro n σ σ' v v' _ hv hv' z ⟨a, -, rfl, m⟩ ⟨a', -, e, m'⟩
-  rw [span_principalSeriesKFinite] at m m'
-  have z1 : ∀ i, (a i).2.re = 0 := fun i => z _ (by simp)
-  have z2 : ∀ i, (a' i).2.re = 0 := fun i => z _ (by rw [e]; simp)
-  let F : ∀ c, {i // a i = c} ≃ {i // a' i = c} := fun c => Fintype.equivOfCardEq (by
-    have := congrArg (Multiset.count c) e
-    rw [cnt_sum, cnt_sum, ← card_filter, ← card_filter] at this
-    rw [Fintype.card_subtype, Fintype.card_subtype, this])
-  have m' := perm hS (Equiv.ofFiberEquiv F) a' z2 m'
-  simp only [Equiv.ofFiberEquiv_map] at m'
-  obtain ⟨T, t, f, hf, f0⟩ := m
-  have gk : IsGK (PrincipalSeriesSubmodule₂ fun i => chC (a i).1 (a i).2) := span_principalSeriesKFinite (𝕜 := ℂ) _ ▸ isGK_span_prin
-  refine maps_inv gk (irrGK_range_coefficient σ ch1 hv) t ⟨f, hf, f0⟩ (fun x hx x0 => ?_) m'
-  obtain ⟨u, hu⟩ := (t f hf).1
-  have u0 : u.1 ≠ 0 := fun e => f0 (by rw [← hu, show u = 0 from Subtype.ext e, map_zero])
-  obtain ⟨p, hp, q⟩ := hC n σ v _ _ T hv (fun _ => qcC _ _) le_rfl gk t u
-  refine (hI n _ (fun _ => qcC _ _) (fun i y hy => by rw [norm_complexCharacter _ _ hy, z1]; simp) p x (continuous_of_smoothG hp.1) (continuous_of_smoothG hx.1)
-    hp.2.2 hx.2.2 (funext fun g => (q x hx 0 (x0.trans (map_zero _).symm) g).symm.trans (by simp))).resolve_left ?_
-  rintro rfl
-  have := q f hf u hu.symm 1
-  rw [show σ.ρ 1 u.1 = u.1 from (ur σ).one _] at this
-  exact u0 (by simpa [pr] using this)
-end LocalHarmonicAnalysis.Lr
 end
 end

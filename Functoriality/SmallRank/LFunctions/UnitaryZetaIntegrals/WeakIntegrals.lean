@@ -143,7 +143,6 @@ theorem Φ_smul (j x) (c : ℂ) : Φ μ d ρ ℓ σ v j (c • x) = c • Φ μ 
     congr 1; ext g; simp only [cf]; split_ifs <;> simp [mul_assoc]
 variable (μ) in
 def ΦL (j : ℤ) : V →ₗ[ℂ] V' := ⟨⟨Φ μ d ρ ℓ σ v j, Φ_add H hσ j⟩, fun c x => Φ_smul H hσ j x c⟩
-theorem ΦL_apply (j x) : ΦL μ H hσ j x = Φ μ d ρ ℓ σ v j x := rfl
 theorem Φ_eq (j h x) : Φ μ d ρ ℓ σ v j (ρ h x) = σ h (Φ μ d ρ ℓ σ v (j - d h) x) :=
   eq_of_dual fun L => by
     rw [Φ_spec H hσ, show L (σ h (Φ μ d ρ ℓ σ v (j - d h) x)) = (L ∘ₗ σ h) (Φ μ d ρ ℓ σ v (j - d h) x) from rfl,

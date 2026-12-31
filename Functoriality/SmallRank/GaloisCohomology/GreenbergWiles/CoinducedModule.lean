@@ -54,10 +54,6 @@ theorem dd_eq_inJ_of_mem_ker (i : I) (n : D i) (h : p n = 1) : dd p D ρ i n = i
 theorem universalCocycle_one₃ (i : I) : dd p D ρ i 1 = 0 := by
   have := universalCocycle_mul (p := p) (ρ := ρ) i (1 : D i) 1
   simpa using this
-theorem universalCocycle_inv (i : I) (g : D i) : dd p D ρ i g⁻¹ = -(o (p g)⁻¹ • dd p D ρ i g) := by
-  have := universalCocycle_mul (p := p) (ρ := ρ) i g⁻¹ g
-  rw [inv_mul_cancel, universalCocycle_one₃] at this
-  rw [eq_neg_iff_add_eq_zero, this]; simp
 section
 variable [Module (IntegralGroupRing₂ Γ) M] (f : J →ₗ[IntegralGroupRing₂ Γ] M) (x : ∀ i, D i → M)
   (hx : ∀ i g h, x i (g * h) = x i g + o (p g) • x i h) (hn : ∀ i (n : D i), p n = 1 → x i n = f (ρ i n))

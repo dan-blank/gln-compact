@@ -25,8 +25,6 @@ def ComplexConjActsByScalars (ρ : Gal(L/F) →* GL (Fin N) ℂ) : Prop :=
 variable (F L) in
 def ArtinFor : Prop := ∀ (N : ℕ) (ρ : Gal(L/F) →* GL (Fin N) ℂ), Continuous ρ → (rep ρ).IsIrreducible → ρ ≠ 1 →
   ComplexConjActsByScalars ρ → ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧ IsArtinLFunction ρ Λ
-variable (F L) in
-def ComplexConjCentral : Prop := ∀ (φ : L →+* ℂ) (c : Gal(L/F)), ComplexEmbedding.IsConj φ c → c ∈ Subgroup.center Gal(L/F)
 end
 def ProfiniteHilbertTheory : Prop := ∀ (K M : Type) [Field K] [Field M] [Algebra K M] [IsGalois K M] (P : Ideal (𝓞 M)), P.IsPrime →
   (∀ Q : Ideal (𝓞 M), Q.IsPrime → P.under (𝓞 K) = Q.under (𝓞 K) → ∃ σ : Gal(M/K), Q = σ • P) ∧
@@ -51,16 +49,10 @@ def Hol : Prop := ∀ (F : Type) [Field F] [NumberField F] (N : ℕ) (A : Pl F �
     (fun v => ((A v).map fun a => 1 - a * (Ideal.absNorm v.asIdeal : ℂ) ^ (-s)).prod⁻¹) (f s)) →
   ∀ s : ℂ, 1 < s.re → HasProd
     (fun v => ((A v).map fun a => 1 - a * (Ideal.absNorm v.asIdeal : ℂ) ^ (-s)).prod⁻¹) (f s)
-def Transp : Prop := ∀ (F L F' L' : Type) [Field F] [NumberField F] [Field L] [Algebra F L] [Field F']
-  [NumberField F'] [Field L'] [Algebra F' L'] [IsGalois F L] [IsGalois F' L'] (e : F ≃+* F') (E : L ≃+* L'),
-  (∀ a, E (algebraMap F L a) = algebraMap F' L' (e a)) → ArtinFor F' L' → ArtinFor F L
 def Up : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L] [IsGalois F L],
   ArtinFor F (AlgebraicClosure F) → ArtinFor F L
 def EulerZ : Prop := ∀ (K : Type) [Field K] [NumberField K] (s : ℂ), 1 < s.re →
   HasProd (fun v : Pl K => (1 - (Ideal.absNorm v.asIdeal : ℂ) ^ (-s))⁻¹) (dedekindZeta K s)
-def GaloisClosureStatement : Prop := ∀ (F K : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field K] [NumberField K] [Algebra F K],
-  IsTotallyReal K ∨ IsCMField K → ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra F L) (_ : Algebra K L)
-    (_ : IsScalarTower F K L) (_ : IsGalois F L), ComplexConjCentral F L
 def Form : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L] (v : Pl F) (Φ : FrobAt L v)
   (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (τ : Representation ℂ Gal(L/F) V) (x : ℂ),
   (∀ (V' : Type) [AddCommGroup V'] [Module ℂ V'] (τ' : Representation ℂ Gal(L/F) V') (e : V ≃ₗ[ℂ] V'),
@@ -69,9 +61,6 @@ def Form : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra
     Φ.eulerR τ x = Φ.eulerR W.toRepresentation x * Φ.eulerR W'.toRepresentation x) ∧
   (Module.finrank ℂ V = 1 → (∀ g, τ g = 1) → Φ.eulerR τ x = 1 - x) ∧
   (Module.finrank ℂ V = 0 → Φ.eulerR τ x = 1)
-def NoInv : Prop := ∀ (F L : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [Algebra F L]
-  [IsGalois F L], ComplexConjCentral F L → ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-  (τ : Representation ℂ Gal(L/F) V), τ.invariants = ⊥ → ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧ IsArtinR τ Λ
 def perm (G X : Type) [Group G] [MulAction G X] : Representation ℂ G (X → ℂ) where
   toFun g := LinearMap.funLeft ℂ ℂ fun x => g⁻¹ • x
   map_one' := by ext; simp
@@ -269,33 +258,6 @@ noncomputable section
 namespace ArtinSatoTate
 namespace Cl
 
-theorem conj_comm {F K L : Type} [Field F] [Field K] [Field L] [Algebra F K] [Algebra F L]
-    (κ : K → K) (hκ : ∀ (ψ : K →+* ℂ) (x : K), star (ψ x) = ψ (κ x)) (φ : L →+* ℂ) (c : Gal(L/F))
-    (h : ComplexEmbedding.IsConj φ c) (j : K →ₐ[F] L) (x : K) : c (j x) = j (κ x) := by
-  apply φ.injective
-  rw [h.eq]
-  exact hκ (φ.comp (j : K →+* L)) x
-
-theorem complexConjCentral_of_generated {F K L : Type} [Field F] [NumberField F] [Field K] [Field L] [Algebra F K] [Algebra F L]
-    (κ : K → K) (hκ : ∀ (ψ : K →+* ℂ) (x : K), star (ψ x) = ψ (κ x))
-    (hgen : ∀ M : IntermediateField F L, (∀ (j : K →ₐ[F] L) (x : K), j x ∈ M) → M = ⊤) : ComplexConjCentral F L := by
-  intro φ c h
-  rw [Subgroup.mem_center_iff]
-  intro τ
-  let a : L →ₐ[F] L := ((τ * c : Gal(L/F)) : L →ₐ[F] L)
-  let b : L →ₐ[F] L := ((c * τ : Gal(L/F)) : L →ₐ[F] L)
-  let M : IntermediateField F L := (AlgHom.equalizer a b).toIntermediateField (fun x hx => by
-    have hx' : a x = b x := hx
-    show a x⁻¹ = b x⁻¹
-    rw [map_inv₀, map_inv₀, hx'])
-  have hM : M = ⊤ := hgen M (fun j x => by
-    show τ (c (j x)) = c (τ (j x))
-    rw [conj_comm κ hκ φ c h j x]
-    exact (conj_comm κ hκ φ c h (τ.toAlgHom.comp j) x).symm)
-  ext y
-  have hy : y ∈ M := hM ▸ IntermediateField.mem_top
-  exact hy
-
 theorem gen (F K A : Type) [Field F] [Field K] [Field A] [Algebra F K] [Algebra F A]
     (M : IntermediateField F (normalClosure F K A))
     (h : ∀ (j : K →ₐ[F] normalClosure F K A) (x : K), j x ∈ M) : M = ⊤ := by
@@ -320,28 +282,6 @@ theorem exists_conj (K : Type) [Field K] [NumberField K] (hK : IsTotallyReal K �
   · exact ⟨IsCMField.complexConj K, fun ψ x => (IsCMField.complexEmbedding_complexConj K ψ x).symm⟩
 
 end Cl
-
-theorem galoisClosureStatement_holds : GaloisClosureStatement := by
-  intro F K _ _ _ _ _ _ hK
-  obtain ⟨κ, hκ⟩ := Cl.exists_conj K hK
-  have hfin : FiniteDimensional F K := Module.Finite.of_restrictScalars_finite ℚ F K
-  have halg : Algebra.IsAlgebraic F (AlgebraicClosure K) := Algebra.IsAlgebraic.trans F K _
-  have hcl : IsAlgClosure F (AlgebraicClosure K) := ⟨inferInstance, halg⟩
-  have hnorm : Normal F (AlgebraicClosure K) := IsAlgClosure.normal F _
-  have hfinL : FiniteDimensional F (normalClosure F K (AlgebraicClosure K)) := inferInstance
-  have hfinQ : FiniteDimensional ℚ (normalClosure F K (AlgebraicClosure K)) := Module.Finite.trans F _
-  let iK : K →+* normalClosure F K (AlgebraicClosure K) :=
-    ((IsScalarTower.toAlgHom F K (AlgebraicClosure K)).codRestrict
-      (normalClosure F K (AlgebraicClosure K)).toSubalgebra
-      (fun x => (IsScalarTower.toAlgHom F K (AlgebraicClosure K)).fieldRange_le_normalClosure
-        ⟨x, rfl⟩)).toRingHom
-  let aK : Algebra K (normalClosure F K (AlgebraicClosure K)) := iK.toAlgebra
-  have hnf : NumberField (normalClosure F K (AlgebraicClosure K)) := ⟨⟩
-  have htow : IsScalarTower F K (normalClosure F K (AlgebraicClosure K)) :=
-    IsScalarTower.of_algebraMap_eq fun x => Subtype.ext (IsScalarTower.algebraMap_apply F K _ x)
-  have hgal : IsGalois F (normalClosure F K (AlgebraicClosure K)) := IsGalois.mk
-  exact ⟨normalClosure F K (AlgebraicClosure K), inferInstance, hnf, inferInstance, aK, htow, hgal,
-    Cl.complexConjCentral_of_generated κ hκ (Cl.gen F K _)⟩
 
 end ArtinSatoTate
 
@@ -912,39 +852,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-noncomputable section
-namespace ArtinSatoTate
-
-theorem transp : Transp := by
-  intro F L F' L' _ _ _ _ _ _ _ _ _ _ e E h HA N ρ hc hirr hne hS
-  have hsym := Tr.symm_algebraMap_of_compatible e E h
-  obtain ⟨Λ, hΛ, hL⟩ := HA N (ρ.comp (Tr.cjM e E h).symm.toMonoidHom)
-    (hc.comp (Tr.continuous_galConjHom e.symm E.symm hsym))
-    ((OrderIso.isSimpleOrder_iff (Tr.subIso (rep ρ) (Tr.cjM e E h).symm)).1 hirr)
-    (fun H => hne (MonoidHom.ext fun g => by
-      have := DFunLike.congr_fun H (Tr.cjM e E h g)
-      simpa using this))
-    (fun φ c hφ => hS (φ.comp (E : L →+* L')) ((Tr.cjM e E h).symm c) (by
-      ext x
-      have := RingHom.congr_fun hφ (E x)
-      have e2 : E (((Tr.cjM e E h).symm c) x) = c (E x) := by
-        show E (E.symm (c (E.symm.symm x))) = c (E x)
-        simp
-      simpa [ComplexEmbedding.IsConj, e2] using congrArg (fun z => z) this))
-  refine ⟨Λ, hΛ, fun Φ s hs => ?_⟩
-  let ev := Tr.plE (RingOfIntegers.mapRingEquiv e)
-  have hv : ∀ v', v' = ev (ev.symm v') := fun v' => (ev.apply_symm_apply v').symm
-  have key := hL (fun v' => Tr.trFrob e E h (Φ (ev.symm v')) v' (hv v')) s hs
-  refine (Equiv.hasProd_iff ev.symm).1 ?_
-  convert key using 2 with v'
-  simp only [Function.comp]
-  rw [Tr.euler_tr, Tr.norm_tr e (hv v')]
-
-end ArtinSatoTate
-end
-end
-section
-open NumberField IsDedekindDomain
 open scoped Pointwise
 noncomputable section
 namespace ArtinSatoTate
@@ -984,74 +891,7 @@ theorem cont_restrict (F L M : Type) [Field F] [Field L] [Field M] [Algebra F L]
   have h2 := hx (algebraMap L M y) ⟨y, hy, rfl⟩
   exact (algebraMap L M).injective (h1.trans h2)
 
-theorem up_tower (h1 : Indep) (h2 : Infl) (h3 : FrobeniusExistsAtEveryPlace) (F L M : Type) [Field F] [NumberField F]
-    [Field L] [Field M] [Algebra F L] [Algebra F M] [Algebra L M] [IsScalarTower F L M]
-    [IsGalois F L] [IsGalois F M] (hA : ArtinFor F M) : ArtinFor F L := by
-  intro N ρ hc hirr hne hsc
-  let r : Gal(M/F) →* Gal(L/F) := AlgEquiv.restrictNormalHom L
-  have hs : Function.Surjective r := AlgEquiv.restrictNormalHom_surjective M
-  have hc' : Continuous (ρ.comp r) := hc.comp (cont_restrict F L M)
-  have hirr' : (rep (ρ.comp r)).IsIrreducible :=
-    irred_of_surj r hs (rep ρ) _ (fun g => rfl) hirr
-  have hne' : ρ.comp r ≠ 1 := fun h => hne (MonoidHom.ext fun k => by
-    obtain ⟨g, rfl⟩ := hs k
-    exact DFunLike.congr_fun h g)
-  have hsc' : ComplexConjActsByScalars (ρ.comp r) := by
-    intro φ c hcj
-    have hconj : ComplexEmbedding.IsConj (φ.comp (algebraMap L M)) (r c) := by
-      refine RingHom.ext fun x => ?_
-      have e1 := RingHom.congr_fun hcj (algebraMap L M x)
-      have e2 : algebraMap L M ((r c) x) = c (algebraMap L M x) :=
-        AlgEquiv.restrictNormal_commutes c L x
-      calc _ = (ComplexEmbedding.conjugate φ) (algebraMap L M x) := rfl
-        _ = φ (c (algebraMap L M x)) := e1
-        _ = φ (algebraMap L M ((r c) x)) := by rw [e2]
-    obtain ⟨a, ha⟩ := hsc _ _ hconj
-    exact ⟨a, ha⟩
-  obtain ⟨Λ, hd, hL⟩ := hA N (ρ.comp r) hc' hirr' hne' hsc'
-  refine ⟨Λ, hd, fun Φ s hs1 => ?_⟩
-  let Φ' : ∀ v : Pl F, FrobAt M v := fun v => (h3 F M v).some
-  have hp := hL Φ' s hs1
-  have e : (fun v : Pl F => ((Φ v).euler ρ ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹) =
-      fun v : Pl F => ((Φ' v).euler (ρ.comp r) ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹ := by
-    funext v
-    obtain ⟨Ψ, hΨ⟩ := h2 F L M N ρ v (Φ' v)
-    rw [FrobAt.euler_eq, h1 F L _ (rep ρ) v (Φ v) Ψ, ← FrobAt.euler_eq]
-    exact congrArg _ (hΨ _)
-  rw [e]
-  exact hp
-
 end Up
-
-theorem up (h1 : Indep) (h2 : Infl) (h3 : FrobeniusExistsAtEveryPlace) : Up := by
-  intro F L _ _ _ _ _ hA
-  let i : L →ₐ[F] AlgebraicClosure F := IsAlgClosed.lift
-  let _ : Algebra L (AlgebraicClosure F) := i.toRingHom.toAlgebra
-  have : IsScalarTower F L (AlgebraicClosure F) :=
-    .of_algebraMap_eq fun a => (i.commutes a).symm
-  exact Up.up_tower h1 h2 h3 F L (AlgebraicClosure F) hA
-
-theorem artin_of (h1 : Transp) (h2 : Up)
-    (h3 : ∀ (k : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField k] [IsTotallyReal k],
-      ArtinFor k (AlgebraicClosure ℚ)) : Artin := by
-  intro F L _ _ _ _ _ _ N ρ
-  have hF : ArtinFor F L := by
-    apply h2 F L
-    let j : F →ₐ[ℚ] AlgebraicClosure ℚ := IsAlgClosed.lift
-    let e : F ≃+* j.fieldRange := (AlgEquiv.ofInjectiveField j).toRingEquiv
-    have : NumberField j.fieldRange := NumberField.of_ringEquiv F _ e
-    have : IsTotallyReal j.fieldRange := IsTotallyReal.ofRingEquiv e
-    have hq : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := by
-      have h0 : (DivisionRing.toRatAlgebra : Algebra ℚ (AlgebraicClosure ℚ)) =
-          AlgebraicClosure.instAlgebra ℚ := Subsingleton.elim _ _
-      rw [h0]
-      exact AlgebraicClosure.isAlgebraic ℚ
-    have : IsAlgClosure j.fieldRange (AlgebraicClosure ℚ) :=
-      ⟨inferInstance, Algebra.IsAlgebraic.tower_top (K := ℚ) j.fieldRange⟩
-    exact h1 F (AlgebraicClosure F) j.fieldRange (AlgebraicClosure ℚ) e
-      (IsAlgClosure.equivOfEquiv (AlgebraicClosure F) (AlgebraicClosure ℚ) e)
-      (IsAlgClosure.equivOfEquiv_algebraMap _ _ e) (h3 j.fieldRange)
-  exact hF N ρ
 
 end ArtinSatoTate
 end
@@ -1453,30 +1293,6 @@ theorem inv_sub {τ : Representation ℂ Gal(L/F) V} (h : τ.invariants = ⊥)
 theorem finiteDimensional_of_numberField [NumberField L] : FiniteDimensional F L :=
   Module.Finite.of_restrictScalars_finite ℚ F L
 
-theorem irr_scal {N : ℕ} {ρ : Gal(L/F) →* GL (Fin N) ℂ} (hI : (rep ρ).IsIrreducible)
-    (c : Gal(L/F)) (hc : c ∈ Subgroup.center Gal(L/F)) : ∃ a : ℂ, rep ρ c = a • 1 := by
-  have hnt : Nontrivial (Fin N → ℂ) := by
-    by_contra h
-    rw [not_nontrivial_iff_subsingleton] at h
-    have : (⊥ : Subrepresentation (rep ρ)) = ⊤ := by
-      apply Subrepresentation.toSubmodule_injective
-      exact Subsingleton.elim _ _
-    exact bot_ne_top this
-  obtain ⟨a, ha⟩ := Module.End.exists_eigenvalue (rep ρ c)
-  let U : Subrepresentation (rep ρ) :=
-    ⟨Module.End.eigenspace (rep ρ c) a, fun g v hv => by
-      rw [Module.End.mem_eigenspace_iff] at hv ⊢
-      have hcg : c * g = g * c := (Subgroup.mem_center_iff.1 hc g).symm
-      have h1 : rep ρ c (rep ρ g v) = rep ρ g (rep ρ c v) := by
-        rw [← Module.End.mul_apply, ← map_mul, hcg, map_mul, Module.End.mul_apply]
-      rw [h1, hv, map_smul]⟩
-  rcases hI.eq_bot_or_eq_top U with h | h
-  · exact (ha (congrArg Subrepresentation.toSubmodule h)).elim
-  · refine ⟨a, LinearMap.ext fun v => ?_⟩
-    have hv : v ∈ U.toSubmodule := by
-      rw [congrArg Subrepresentation.toSubmodule h]; trivial
-    simpa using Module.End.mem_eigenspace_iff.1 hv
-
 theorem irr_transport [FiniteDimensional ℂ V] {τ : Representation ℂ Gal(L/F) V} {N : ℕ}
     {ρ : Gal(L/F) →* GL (Fin N) ℂ} (e : V ≃ₗ[ℂ] (Fin N → ℂ))
     (he : ∀ g y, e (τ g y) = rep ρ g (e y)) (hI : τ.IsIrreducible) : (rep ρ).IsIrreducible := by
@@ -1512,41 +1328,6 @@ theorem irr_transport [FiniteDimensional ℂ V] {τ : Representation ℂ Gal(L/F
       rw [congrArg Subrepresentation.toSubmodule h]; trivial
     simpa [U'] using hx'
 
-theorem artin_irr [NumberField L] [IsGalois F L] [IsTotallyReal F] (hA : Artin) (hF : Form)
-    (hK : OpenKer) (hC : ComplexConjCentral F L) [FiniteDimensional ℂ V] (τ : Representation ℂ Gal(L/F) V)
-    (hinv : τ.invariants = ⊥) (hI : τ.IsIrreducible) :
-    ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧ IsArtinR τ Λ := by
-  obtain ⟨N, ρ, e, he⟩ := exists_rep τ
-  have hI' := irr_transport e he hI
-  have hfin := finiteDimensional_of_numberField (F := F) (L := L)
-  have hcont : Continuous ρ := ((hK F L N ρ).1).2 ⟨⊤, inferInstance, fun σ hσ => by
-    rw [IntermediateField.fixingSubgroup_top] at hσ
-    rw [(Subgroup.mem_bot.1 hσ), map_one]⟩
-  have hne : ρ ≠ 1 := by
-    rintro rfl
-    have htop : ∀ y : V, y ∈ τ.invariants := fun y g => by
-      apply e.injective
-      rw [he]
-      simp [rep]
-    have hs : Subsingleton V := ⟨fun a b => by
-      have ha := htop a; have hb := htop b
-      rw [hinv] at ha hb
-      rw [(Submodule.mem_bot ℂ).1 ha, (Submodule.mem_bot ℂ).1 hb]⟩
-    have h0 : (⊥ : Subrepresentation τ) = ⊤ := by
-      apply Subrepresentation.toSubmodule_injective
-      exact Subsingleton.elim _ _
-    exact bot_ne_top h0
-  obtain ⟨Λ, hd, hΛ⟩ := hA F L N ρ hcont hI' hne
-    (fun φ c hc => irr_scal hI' c (hC φ c hc))
-  refine ⟨Λ, hd, fun Φ s hs => ?_⟩
-  have h := hΛ Φ s hs
-  have e' : (fun v => ((Φ v).eulerR τ ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹) =
-      fun v => ((Φ v).euler ρ ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹ := by
-    funext v
-    rw [FrobAt.euler_eq, (hF F L v (Φ v) V τ _).1 _ (rep ρ) e he]
-  rw [e']
-  exact h
-
 theorem artin_zero [FiniteDimensional ℂ V] (hF : Form) (τ : Representation ℂ Gal(L/F) V)
     (h0 : Module.finrank ℂ V = 0) : IsArtinR τ (fun _ => 1) := by
   intro Φ s _
@@ -1556,83 +1337,8 @@ theorem artin_zero [FiniteDimensional ℂ V] (hF : Form) (τ : Representation �
   rw [e']
   exact hasProd_one
 
-theorem noInv_aux [NumberField L] [IsGalois F L] [IsTotallyReal F] (hA : Artin) (hF : Form)
-    (hK : OpenKer) (hC : ComplexConjCentral F L) (n : ℕ) : ∀ (V : Type) [AddCommGroup V] [Module ℂ V]
-    [FiniteDimensional ℂ V] (τ : Representation ℂ Gal(L/F) V), Module.finrank ℂ V = n →
-    τ.invariants = ⊥ → ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧ IsArtinR τ Λ := by
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-  intro V _ _ _ τ hn hinv
-  by_cases h0 : n = 0
-  · exact ⟨fun _ => 1, differentiable_const _, artin_zero hF τ (hn.trans h0)⟩
-  by_cases hI : τ.IsIrreducible
-  · exact artin_irr hA hF hK hC τ hinv hI
-  have hfin := finiteDimensional_of_numberField (F := F) (L := L)
-  have hnt : Nontrivial V := by
-    apply Module.nontrivial_of_finrank_pos (R := ℂ)
-    omega
-  have hnt' : (⊥ : Subrepresentation τ) ≠ ⊤ := fun h => by
-    have h1 : (⊥ : Submodule ℂ V) = ⊤ := congrArg Subrepresentation.toSubmodule h
-    exact bot_ne_top h1
-  have hex : ∃ U : Subrepresentation τ, U ≠ ⊥ ∧ U ≠ ⊤ := by
-    by_contra hcon
-    push Not at hcon
-    have hs : ∀ U : Subrepresentation τ, U = ⊥ ∨ U = ⊤ := fun U =>
-      (em (U = ⊥)).imp_right (hcon U)
-    exact hI { exists_pair_ne := ⟨⊥, ⊤, hnt'⟩, eq_bot_or_eq_top := hs }
-  obtain ⟨U, hU0, hU1⟩ := hex
-  obtain ⟨U', hc⟩ := exists_isCompl U
-  have hU'1 : U' ≠ ⊤ := fun h => hU0 (by simpa [h] using hc.inf_eq_bot)
-  have lt : ∀ W : Subrepresentation τ, W ≠ ⊤ → Module.finrank ℂ W.toSubmodule < n := fun W hW => by
-    rw [← hn]
-    apply Submodule.finrank_lt
-    intro h
-    exact hW (Subrepresentation.toSubmodule_injective h)
-  obtain ⟨Λ₁, d₁, h₁⟩ := ih _ (lt U hU1) U.toSubmodule U.toRepresentation rfl (inv_sub hinv U)
-  obtain ⟨Λ₂, d₂, h₂⟩ := ih _ (lt U' hU'1) U'.toSubmodule U'.toRepresentation rfl (inv_sub hinv U')
-  exact ⟨_, d₁.mul d₂, artin_split hF U U' (compl_sub hc) h₁ h₂⟩
 end InvariantComplement₂
 
-theorem noInv (hA : Artin) (hF : Form) (hK : OpenKer) : NoInv := by
-  intro F L _ _ _ _ _ _ _ hC V _ _ _ τ hinv
-  exact InvariantComplement₂.noInv_aux hA hF hK hC _ V τ rfl hinv
-
-theorem dedekind_of (hN : NoInv) (hC : GaloisClosureStatement) (hP : DedekindZetaEqInducedL) (hF : Form) (hZ : EulerZ)
-    (hS : FrobeniusExistsAtEveryPlace) : Dedekind := by
-  intro F K _ _ _ _ _ _ hKc
-  obtain ⟨L, _, _, _, _, _, _, hCen⟩ := hC F K hKc
-  have hfinL := InvariantComplement₂.finiteDimensional_of_numberField (F := F) (L := L)
-  have hfinK := InvariantComplement₂.finiteDimensional_of_numberField (F := F) (L := K)
-  have hX : Finite (K →ₐ[F] L) := inferInstance
-  let τ := perm Gal(L/F) (K →ₐ[F] L)
-  obtain ⟨hz, h1⟩ := hP F K L
-  let I : Subrepresentation τ := ⟨τ.invariants, fun g v hv h => by
-    rw [hv g, hv h]⟩
-  obtain ⟨W, hc⟩ := exists_isCompl I
-  have hinv : W.toRepresentation.invariants = ⊥ := by
-    rw [Submodule.eq_bot_iff]
-    intro y hy
-    have hyI : (y : (K →ₐ[F] L) → ℂ) ∈ I.toSubmodule := fun g => congrArg Subtype.val (hy g)
-    have hyW : (y : (K →ₐ[F] L) → ℂ) ∈ W.toSubmodule := y.2
-    have hd := (InvariantComplement₂.compl_sub hc).disjoint
-    exact Subtype.ext ((Submodule.disjoint_def.1 hd) _ hyI hyW)
-  obtain ⟨Λ, hd, hΛ⟩ := hN F L hCen _ W.toRepresentation hinv
-  refine ⟨Λ, hd, fun s hs => ?_⟩
-  let Φ : ∀ v, FrobAt L v := fun v => (hS F L v).some
-  have hprod := (hΛ Φ s hs).mul (hZ F s hs)
-  have e' : (fun v : Pl F => ((Φ v).eulerR τ ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹) = fun v =>
-      ((Φ v).eulerR W.toRepresentation ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹ *
-      (1 - (Ideal.absNorm v.asIdeal : ℂ) ^ (-s))⁻¹ := by
-    funext v
-    have hf := hF F L v (Φ v) _ τ ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s))
-    rw [hf.2.1 I W (InvariantComplement₂.compl_sub hc)]
-    have hI1 := (hF F L v (Φ v) _ I.toRepresentation ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s))).2.2.1
-      h1 (fun g => LinearMap.ext fun y => Subtype.ext (y.2 g))
-    rw [hI1, mul_inv, mul_comm]
-  have hzs := hz Φ s hs
-  rw [show (fun v => ((Φ v).eulerR (perm Gal(L/F) (K →ₐ[F] L)) ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹)
-    = _ from e'] at hzs
-  exact hzs.unique hprod
 end ArtinSatoTate
 end
 end

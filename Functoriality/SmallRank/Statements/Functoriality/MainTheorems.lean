@@ -44,12 +44,6 @@ def IsSymPowerRealPlace (k : ℕ) (φ ψ : Multiset (SymmetricPowerDeduction.RI 
     ψ = (((Multiset.range ((k + 1) / 2)).bind fun j : ℕ => SymmetricPowerDeduction.RI.D ((m : ℕ) * (k - 2 * j)) (k * t)) +
       if Even k then {.inl (decide (Odd ((m : ℕ) * (k / 2))), k * t)} else 0).map fun c => (c, k * x)
 
-def PrimeRankGaloisRepresentations : Prop := ∀ (m : ℕ) (F K : Fld) [NumberField F] [IsTotallyReal F] [NumberField K] [IsTotallyReal K]
-  (τ : Cusp F (Fin m)), m.Prime → Odd m → F ≤ K → τ.IsRegularAlgebraic → τ.dual = τ →
-  (∃ B : Finset ℕ, ∀ (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ), l ∉ B →
-    Irr (Gal F) (gen (FC.r ⟨F, inferInstance, τ⟩ l ι))) →
-  ∃ τK : Cusp K (Fin m), τK.IsRegularAlgebraic ∧ τK.dual = τK ∧ ∀ (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ),
-    Iso (Gal K) (gen (FC.r ⟨K, inferInstance, τK⟩ l ι)) (gen (FC.r ⟨F, inferInstance, τ⟩ l ι))
 def C1 (P : ∀ (K : Fld) [NumberField K], Prop) : Prop := ∀ (F K : Fld) [NumberField F] [IsTotallyReal F]
   [NumberField K] (h : F ≤ K), P K → ∀ σ : UC K, ∃ S : FormalIsobaricSum F, Unitary S ∧ IsInd h (cuspidalLocalParameters σ) (isobaricLocalParameters S)
 def C2 : Prop := ∀ (F : Fld) [NumberField F] [IsTotallyReal F] (π₁ π₂ : UC F), ∃ S : FormalIsobaricSum F,

@@ -450,7 +450,6 @@ structure Hy : Prop where
   rc : RelCalc
   ob : ModuliObjectBaseChange
 variable {c : UnitaryAlgebraSetting} {i : Lev c.D}
-theorem rat_comm (r : ℚ) (y : c.B) : algebraMap c.k c.B r * y = y * algebraMap c.k c.B r := Algebra.commutes _ _
 theorem IsEquivalentThrough.refl (β : c.B) (x : FiniteAdelicUnitGroupData c) : IsEquivalentThrough i β x β x 1 1 :=
   ⟨one_pos, by simp, 1, one_mem _, by simp⟩
 theorem IsEquivalentThrough.symm {β β' : c.B} {x x' γ r} (h : IsEquivalentThrough i β x β' x' γ r) : IsEquivalentThrough i β' x' β x γ⁻¹ r⁻¹ := by

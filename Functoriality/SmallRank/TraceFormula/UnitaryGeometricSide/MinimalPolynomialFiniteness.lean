@@ -344,12 +344,6 @@ theorem stab_arch (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) {d x : 
   calc (S.θ (g.e x).1)⁻¹ * (s₀⁻¹ * (g.e d).1) * (g.e x).1
       = s₀⁻¹ * ((s₀ * S.θ (g.e x).1 * s₀⁻¹)⁻¹ * (g.e d).1 * (g.e x).1) := by group
     _ = _ := h1
-theorem stab_fin (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) {d x : g.H} (hx : x ∈ stab g.Γ g.θ.toMonoidHom d) :
-    star (g.e x).2 * (g.e d).2 * (g.e x).2 = (g.e d).2 := by
-  have h : g.e ((g.θ x)⁻¹ * d * x) = g.e d := congrArg g.e hx.2
-  rw [map_mul, map_mul, map_inv, hS.th.1] at h
-  have h1 := congrArg Prod.snd h
-  simpa only [Prod.snd_mul, Prod.snd_inv, inv_inv] using h1
 theorem twisted_stabilizer_discrete (d : g.H) : UnitaryBaseChange.Ct.MeetsCompactsFinitely (stab g.Γ g.θ.toMonoidHom d) := fun Q hQ =>
   (g.disc Q hQ).subset fun x hx => ⟨hx.1, hx.2.1⟩
 theorem proj (hS : UnitaryBaseChange.TwistedSetting A g S w s₀ t) (hN : 0 < N) (hinj : Function.Injective (UnitaryBaseChange.rat (E := E) (𝔅 := 𝔅)))

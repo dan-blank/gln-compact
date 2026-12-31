@@ -15,12 +15,6 @@ theorem isUnlinkedSegmentProduct_sg₂ (h : ∃ M, IsUnlinkedSegmentProduct a M)
 theorem sg_eq_of_isUnlinkedSegmentProduct₂ (h : IsUnlinkedSegmentProduct a M) : sg a = M := h.uniq (isUnlinkedSegmentProduct_sg₂ ⟨M, h⟩)
 theorem isUnlinkedSegmentProduct_singleton_of_cu (h : Cu c) : IsUnlinkedSegmentProduct c {(c, 0)} := by simpa [segmentClass_zero h] using isUnlinkedSegmentProduct_qs_singleton (p := (c, 0)) h
 theorem string_length_zero (a : Cl x) : str (a, 0) = {a} := by simp [str, tw_nu_zero]
-theorem unlinked_multisegment_eq_of_support (hc : CuspidalMultisegment M) (hc' : CuspidalMultisegment N) (u : IsUnlinked M) (u' : IsUnlinked N) (e : M.bind str = N.bind str) : M = N := by
-  obtain ⟨ψ, G⟩ := LocalHarmonicAnalysis.DescendingProductExponents.psi x
-  induction M using Quotient.inductionOn with | h l =>
-  obtain ⟨φ, w, s⟩ := LocalHarmonicAnalysis.LinkedSegments.exists_isGenericClass_subquotient G (List.forall_mem_map.2 fun p m => dm_qs_pos (hc p m)) (gp_of_mem_map_qs G hc)
-  have e' := sq_supp hc s
-  exact ((isUnlinkedSegmentProduct_iff_supp_eq G).2 ⟨w, hc', u', e'.trans e⟩).uniq ((isUnlinkedSegmentProduct_iff_supp_eq G).2 ⟨w, hc, u, e'⟩)
 theorem bind_string_eq_map_fst (h : ∀ p ∈ M, p.2 = 0) : M.bind str = M.map Prod.fst := by
   rw [← Multiset.bind_singleton]
   exact Multiset.bind_congr fun p m => by rw [show p = (p.1, 0) from Prod.ext rfl (h p m), string_length_zero]
@@ -47,10 +41,6 @@ theorem support_eq_isobaricSegments_bind (I : In) (A : Isob k) (v : AutomorphicT
   | cons π A ih =>
     simp only [isobaricSupport, isobaricSegments, isobaricLocalClasses, Multiset.cons_bind, Multiset.map_cons, Multiset.add_bind] at ih ⊢
     rw [ih, (isUnlinkedSegmentProduct_localComponentClass I π v).supp]
-theorem sm_segI_of_unit (I : In) {A : Isob k} (u : AutomorphicTensorProduct.Unit A) (v : AutomorphicTensorProduct.Pl k) : Sm (isobaricSegments A v) := fun p m => by
-  obtain ⟨a, ha, hp⟩ := Multiset.mem_bind.1 m
-  obtain ⟨π, hπ, rfl⟩ := Multiset.mem_map.1 ha
-  exact small_segments_localComponentClass I v (u π hπ) p hp
 theorem unramified_support_of_spherical (I : In) {π : CF k} {v : AutomorphicTensorProduct.Pl k} (s : (π.f.loc v).Sph) : UnrS (supp (localComponentClass π.f v)) := fun a m => by
   obtain ⟨-, -, -, -, -, -, -, -, -, h, -⟩ := I.glob k _ π.f v π.2
   obtain ⟨-, Z, -, e⟩ := h s

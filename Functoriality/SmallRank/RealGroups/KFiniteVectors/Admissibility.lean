@@ -28,60 +28,6 @@ theorem conv' {X : Type} [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [B
   · rw [integral_subtype_comap m fun x => (α x * Complex.exp (D.s * tG (p x))) • D.E.ρ (p x) (D.i φ),
       setIntegral_eq_integral_of_forall_compl_eq_zero
       fun x hx => by rw [image_eq_zero_of_notMem_tsupport hx, zero_mul, zero_smul]]
-theorem adm {x} (hx : IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) x) : ∃ W : Submodule ℂ D.E.E, FiniteDimensional ℂ W ∧
-    ∀ c : D.E.E →L[ℂ] D.E.E, (∀ k ∈ AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n, ∀ y, c (D.E.ρ k y) = D.E.ρ k (c y)) → c x ∈ W := by
-  have T : Tp K n := tp
-  obtain ⟨E, ip, -, P⟩ := D.pk (flI T)
-  have k2 : ∀ b ∈ Kf K (Fin n), MonoidHom.inr (NumberFieldFlath.ArchimedeanGeneralLinear K n) _ b ∈ AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n := fun b hb => mem_KA'.2 ⟨one_mem _, hb⟩
-  have k1 : ∀ b ∈ NumberFieldFlath.ArchimedeanMaximalCompactGL K n, MonoidHom.inl _ (GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ K)) b ∈ AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n := fun b hb => mem_KA'.2 ⟨hb, one_mem _⟩
-  obtain ⟨J, Jo, -, hJ⟩ := T.1 _ (inter_mem (D.sm (flI T) (T.2.mem_nhds (one_mem _)) k2 hx) (T.2.mem_nhds (one_mem _)))
-  obtain ⟨m, e, -, -, -, h⟩ := P.basis J Jo
-  choose W w1 w2 using fun b => exists_finiteDimensional_commutant_orbit (archimedeanMatrixGroup K n) E (u := adjoint (e b).1 x) (hx.map (π' := ur E)
-    (adjoint (e b).1).toLinearMap fun k hk => ⟨_, k1 k hk, (adj_tw _ _ _ ((e b).2.1 k) _).symm⟩)
-  refine ⟨⨆ a, ⨆ b, (W b).map (e a).1.toLinearMap, inferInstance, fun c hc => ?_⟩
-  rw [← h (c x) fun k hk => by rw [← hc _ (k2 _ (hJ hk).2), (hJ hk).1]]
-  refine Submodule.sum_mem _ fun a _ => ?_
-  rw [← h x fun k hk => (hJ hk).1, map_sum, map_sum, map_sum]
-  refine Submodule.sum_mem _ fun b _ => Submodule.mem_iSup_of_mem a (Submodule.mem_iSup_of_mem b
-    ⟨_, w2 b (adjoint (e a).1 ∘L c ∘L (e b).1) fun k hk y => ?_, rfl⟩)
-  show adjoint (e a).1 (c ((e b).1 _)) = _
-  rw [(e b).2.1, hc _ (k1 k hk), adj_tw _ _ _ ((e a).2.1 k)]; rfl
-theorem mem_dense {R : Submodule ℂ D.E.E} (hR : Dense (R : Set D.E.E))
-    (hc : ∀ (ν : Measure (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n)) [IsFiniteMeasure ν] (e : AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n → ℂ), Continuous e → ∀ r ∈ R,
-      ∫ k, e k • D.E.ρ k r ∂ν ∈ R) {x}
-    (hx : IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) x) : x ∈ R := by
-  obtain ⟨W, fd, h⟩ := adm D hx
-  have := isCompact_iff_compactSpace.1 (isCompact_adelicMaximalCompact₄ (K := K) (n := n))
-  exact mem_of D.E isCompact_adelicMaximalCompact₄ (normalizedHaar _ univ) hR (hc _) hx h
-theorem kf_abs {H G : Type} [Group H] [TopologicalSpace H] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    (π : UnitaryContinuousRep H) (j : G →* H) {S : Set H} {C : Set G} (hC : IsCompact C)
-    (e : ∀ k ∈ S, ∃ a ∈ S, ∃ b ∈ C, k = a * j b ∧ ∀ c, j c * a = a * j c) {x} (hx : IsKFiniteVector₂ π S x) (sm : x ∈ OpenFixedVectors π j) (h : G) :
-    IsKFiniteVector₂ π S (π.ρ (j h) x) := by
-  have lc : IsLocallyConstant fun b : G => π.ρ (j (b * h)) x :=
-    (IsLocallyConstant.iff_eventually_eq _).2 fun b0 =>
-      (((show Continuous fun b : G => (b0 * h)⁻¹ * (b * h) by fun_prop).tendsto' b0 1
-        (by simp)).eventually sm).mono fun b e => by
-        have := congrArg (π.ρ (j (b0 * h))) e
-        rwa [← π.mul, ← map_mul, mul_inv_cancel_left] at this
-  have := isCompact_iff_compactSpace.1 hC
-  have fn := (lc.comp_continuous (continuous_subtype_val (p := (· ∈ C)))).range_finite
-  set U := Submodule.span ℂ ((fun k => π.ρ k x) '' S)
-  have : FiniteDimensional ℂ U := hx
-  have := fn.to_subtype
-  refine Submodule.finiteDimensional_of_le (S₂ := ⨆ z : Set.range ((fun b => π.ρ (j (b * h)) x) ∘
-    (Subtype.val : C → _)), U.map (π.L (j (z.2.choose.1 * h))).toLinearMap) (Submodule.span_le.2 ?_)
-  rintro _ ⟨k, hk, rfl⟩
-  obtain ⟨a, ha, b, hb, rfl, cm⟩ := e k hk
-  have m : π.ρ (j (b * h)) x ∈ Set.range ((fun b => π.ρ (j (b * h)) x) ∘ (Subtype.val : C → _)) := ⟨⟨b, hb⟩, rfl⟩
-  refine Submodule.mem_iSup_of_mem ⟨_, m⟩ ⟨_, Submodule.subset_span ⟨a, ha, rfl⟩, ?_⟩
-  have e : π.ρ (j (m.choose.1 * h)) x = π.ρ (j (b * h)) x := m.choose_spec
-  show π.ρ (j (m.choose.1 * h)) (π.ρ _ x) = π.ρ _ (π.ρ _ x)
-  rw [← π.mul, cm, π.mul, e, ← π.mul, ← π.mul, map_mul j, mul_assoc]
-theorem kf_fin {x} (hx : IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) x) (h : GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ K)) :
-    IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) (D.E.ρ (1, h) x) :=
-  kf_abs (ur D.E) (MonoidHom.inr _ _) (Kf_compact (K := K) (ι := Fin n)) (fun k hk =>
-    ⟨(k.1, 1), mem_KA'.2 ⟨(mem_KA'.1 hk).1, one_mem _⟩, k.2, (mem_KA'.1 hk).2, by simp, fun c => by simp⟩) hx
-    (D.sm (flI tp) (Kf_open.mem_nhds (one_mem _)) (fun b hb => mem_KA'.2 ⟨one_mem _, hb⟩) hx) h
 variable (w : AutomorphicRepresentationsGL.RP K)
 def Good (A : URep (GL (Fin n) ℝ)) (ι : A.E →L[ℂ] D.E.E) : Prop :=
   (∀ g y, ι (A.ρ g y) = D.E.ρ (AutomorphicRepresentationsGL.jR w g) (ι y)) ∧ ∀ v : KFiniteVectorSpace A, IsKFiniteVector₂ (ur D.E) (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n) (ι v.1)

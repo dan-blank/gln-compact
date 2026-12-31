@@ -47,7 +47,6 @@ def eI : (CP K → GL (Fin n) ℂ) ≃ₜ* ArchimedeanGL₃ K n where
   map_mul' f f' := Prod.ext (one_mul 1).symm rfl
   continuous_toFun := continuous_const.prodMk continuous_id
   continuous_invFun := continuous_snd
-theorem archEquiv_mulSingle (v : CP K) (g : GL (Fin n) ℂ) : eI (Pi.mulSingle v g) = ιv v g := rfl
 def pT (a : CP K → Matrix (Fin n) (Fin n) ℂ → ℂ) : ArchimedeanMatrixAlgebra₂ K n → ℂ := fun M => ∏ v, a v (M.2 v)
 theorem productTestFunction_apply (a : CP K → Matrix (Fin n) (Fin n) ℂ → ℂ) (g : ArchimedeanGL₃ K n) : pT a (rI g) = ∏ v, a v (g.2 v).val := rfl
 theorem pT_test {a : CP K → Matrix (Fin n) (Fin n) ℂ → ℂ} (h : ∀ v, (glV n).Test (a v)) :

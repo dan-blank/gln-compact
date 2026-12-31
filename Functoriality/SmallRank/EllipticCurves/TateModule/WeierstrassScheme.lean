@@ -335,10 +335,6 @@ def WeierstrassProjectiveModel : Prop := ∀ (R : Type) [CommRing R] (W : Weiers
 def GoodReductionCrystalline : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[l])
   (P : Ideal Zb) (a : ℤ), IsEllipticCurveOver k W → Tate k W e ρ → Irr (Gal k) (gen (du ρ)) → P.IsMaximal → GoodAt k W P a →
   (l : Zb) ∈ P → UnitarySimilitudeShimura.CrisBox 1 k P (du ρ) ∧ TameTaylorWilesSystems.Box 2 1 k P (du ρ)
-def RaynaudInertiaUnipotent : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (ρ : Rep 2 ℤ_[l]) (P : Ideal Zb) (τ : G), l ≠ 2 →
-  TameTaylorWilesSystems.Away l k P → IsHom (loc k P) ρ → IsRep (loc k P) (du ρ) → Unram k P (md ρ) → TameTaylorWilesSystems.GeneratesProLInertia l k P τ →
-  Unram k P (du ρ) ∨ (TameTaylorWilesSystems.JordanTypeEquations (fun _ : Fin 2 => 1) (fun _ => 1) (gen (du ρ) τ).val ∧
-    TameTaylorWilesSystems.Exact (fun _ : Fin 2 => 1) (gen (du ρ) τ).val)
 def DualReductionDictionary : Prop := ∀ (l : ℕ) [Fact l.Prime] (H : Subgroup G) (ρ : Rep 2 ℤ_[l]),
   (∀ g, (gen (du ρ) g⁻¹).val.trace = (zO l ((ρ g⁻¹)⁻¹).val.trace : Ql l) ∧ (md ρ g = 1 ↔ AutomorphyLiftingStatement.red (du ρ) g = 1) ∧
     (ρ g = 1 ↔ du ρ g = 1)) ∧

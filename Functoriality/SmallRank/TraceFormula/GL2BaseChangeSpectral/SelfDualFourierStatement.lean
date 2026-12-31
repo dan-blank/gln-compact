@@ -23,11 +23,6 @@ def SelfDualEulerProduct : Prop := AllK fun K _ _ n => IsTotallyComplex K → �
     ∀ a, HasProd (fun v => PsiE (tilde (W v)) (tilde (W' v)) (hat (psi v) (Φv v)) (s + (-z) v)) a →
       Zad χ⁻¹ μ D (dualWhittaker₃ (PartialWhittakerCoefficient (χb K true) 1 φ)) (dualWhittaker₃ (PartialWhittakerCoefficient (χb K false) 1 φ')) (FT (RankinSelbergTheory.pureTensor₃ P (RankinSelbergTheory.EqualRankIntegral.PhF Φv))) s =
         c * TwistedArchimedeanZetaIntegral ν (archimedeanDualFunction w) (archimedeanDualFunction w') Pd (-l) (-t) s * a
-def SelfDualArchFunctionalEquation : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsTotallyComplex k] (n : ℕ) (ν : Measure (ArchimedeanGL₃ k n)) (σ τ : Cusp k (Fin n)) φ φ' w w' W W'
-  (P Pd : SchwartzMap (ArchimedeanRowVector k (Fin n)) ℂ) e u l z e' u' l' z' l₀ t, 0 < n → IsSec ν → σ.Unitary → τ.Unitary → Pure true σ φ w W →
-  Pure false τ φ' w' W' → φ ≠ 0 → φ' ≠ 0 → Gd w → Gd w' → (⇑Pd = fun y => (RankinSelbergTheory.D.cS k n : ℂ)⁻¹ * RankinSelbergTheory.ArchimedeanFourierTransform₂ P y) → RankinSelbergTheory.Ind σ e u l z → RankinSelbergTheory.Ind τ e' u' l' z' →
-  (∀ v a, (z v a).re = 0 ∧ (z' v a).re = 0) → ∀ s : ℂ, 0 < s.re → s.re < 1 →
-  sg τ * TwistedArchimedeanZetaIntegral ν (archimedeanDualFunction w) (archimedeanDualFunction w') Pd (-l₀) (-t) (1 - s) = gI l l' z z' l₀ t s * TwistedArchimedeanZetaIntegral ν w w' P l₀ t s
 end CyclicBaseChange.E.S
 end
 end
@@ -67,7 +62,6 @@ theorem lim_tr {y : (FiniteAdeles₄ K)ˣ} (hy : y ∈ IntegralFiniteAdeleUnits 
       exact (ev_tr_mem y (hT (Finset.mem_singleton_self v))).symm
     exact eq_of_nhds_neBot (a.clusterPt.mono b)
 def io : (FiniteAdeles₄ K)ˣ →* IdeleGroup₃ K := MonoidHom.inr _ _
-theorem io_jI_snd (v : Pl K) (x : (Fv K v)ˣ) : io (localIdeleEmbedding₂ v x).2 = localIdeleEmbedding₂ v x := rfl
 theorem continuous_finiteIdeleInclusion : Continuous (io (K := K)) := continuous_const.prodMk continuous_id
 theorem character_truncation_eq_prod {χ : IdeleGroup₃ K →* ℂˣ} (T : Finset (Pl K)) (y : (FiniteAdeles₄ K)ˣ) :
     χ (io (tr T y)) = ∏ v ∈ T, χ (localIdeleEmbedding₂ v (lu v y)) := by

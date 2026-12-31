@@ -228,10 +228,6 @@ theorem apply_mul_eq_zero_of_notMem_preimage_tsupport {i : T →* A} {f : A → 
     (ht : t ∉ i ⁻¹' (tsupport f * V⁻¹)) : f (i t * x) = 0 := by
   by_contra h
   exact ht ⟨i t * x, subset_tsupport _ h, x⁻¹, Set.inv_mem_inv.2 hx, by simp⟩
-theorem integrable_comp_mul_of_isClosedEmbedding {i : T →* A} (hi : IsClosedEmbedding i) {f : A → ℝ} (hc : Continuous f) (hf : HasCompactSupport f)
-    (ν : Measure T) [ν.IsHaarMeasure] (x : A) : Integrable (fun t => f (i t * x)) ν := by
-  refine Continuous.integrable_of_hasCompactSupport (hc.comp (hi.continuous.mul continuous_const)) ?_
-  exact HasCompactSupport.intro (isCompact_preimage_tsupport_mul_inv hi hf isCompact_singleton) fun t ht => apply_mul_eq_zero_of_notMem_preimage_tsupport (Set.mem_singleton x) ht
 theorem continuous_integral_comp_mul_of_isClosedEmbedding {i : T →* A} (hi : IsClosedEmbedding i) {f : A → ℝ} (hc : Continuous f) (hf : HasCompactSupport f)
     (ν : Measure T) [ν.IsHaarMeasure] : Continuous fun x => ∫ t, f (i t * x) ∂ν := by
   refine continuous_iff_continuousAt.2 fun x₀ => ?_

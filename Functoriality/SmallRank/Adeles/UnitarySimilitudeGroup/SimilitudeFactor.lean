@@ -44,7 +44,6 @@ def nu : UnitarySimilitudeGroupType B C →* (Ad k)ˣ where
     exact similitudeFactor_eq_of_adjoint_mul_self (by rw [← Algebra.TensorProduct.one_def]; change dag B (adc C) 1 * 1 = 1; rw [dagger_one, one_mul])
   map_mul' g h := by rw [rationalSimilitudeFactor_mul, map_mul]
 
-theorem nu_val (g : UnitarySimilitudeGroupType B C) : ((nu g : (Ad k)ˣ) : Ad k) = ((nuQ g : RationalFiniteAdeles k) : Ad k) := rfl
 theorem nu_spec (g : UnitarySimilitudeGroupType B C) : dag B (adc C) g.1.val * g.1.val = ((nu g : (Ad k)ˣ) : Ad k) ⊗ₜ[k] (1 : B) :=
   adjoint_mul_self_eq_similitudeFactor g
 theorem nu_eq {g : UnitarySimilitudeGroupType B C} {a : Ad k} (h : dag B (adc C) g.1.val * g.1.val = a ⊗ₜ[k] (1 : B)) :
@@ -163,9 +162,6 @@ def uh (hF : ReducedNormProperties N k B) (hN : Odd N) : UnitarySimilitudeGroupT
     generalize (iZ (B := B) (zh hF hN a))⁻¹ = S at *
     calc T * S * (a * b) = (T * (S * a)) * b := by group
       _ = S * a * (T * b) := by rw [this]; group
-
-theorem coe_uh (hF : ReducedNormProperties N k B) (hN : Odd N) (g : UnitarySimilitudeGroupType B C) :
-    ((uh hF hN g).1 : UnitaryTraceComparison.FiniteAdelicUnits k B) = ((iZ (zh hF hN g))⁻¹ * g).1 := rfl
 
 theorem dec (hF : ReducedNormProperties N k B) (hN : Odd N) (g : UnitarySimilitudeGroupType B C) : iZ (zh hF hN g) * unitaryToSimilitude₃ (uh hF hN g) = g := by
   have : unitaryToSimilitude₃ (uh hF hN g) = (iZ (zh hF hN g))⁻¹ * g := Subtype.ext rfl
@@ -322,8 +318,6 @@ def RationalCentre : Subgroup (AdelicCentre₂ C) := (Units.map (algebraMap k (A
 theorem mem_rationalCentre {z : AdelicCentre₂ C} : z ∈ RationalCentre C ↔ ∃ x : kˣ, Units.map (algebraMap k (Ad k)).toMonoidHom x = z.1 := Iff.rfl
 
 theorem mem_Del {γ : UnitarySimilitudeGroupType B C} : γ ∈ Del B C ↔ ∃ b : Bˣ, UnitaryTraceComparison.rationalToFiniteAdelicUnits b = γ.1 := Iff.rfl
-
-theorem rat_val (b : Bˣ) : (UnitaryTraceComparison.rationalToFiniteAdelicUnits (E := k) b).val = (1 : Ad k) ⊗ₜ[k] (b : B) := rfl
 
 theorem del_rat (hF : ReducedNormProperties N k B) {γ : UnitarySimilitudeGroupType B C} {b : Bˣ} (hb : UnitaryTraceComparison.rationalToFiniteAdelicUnits b = γ.1) :
     (∃ s : kˣ, nu γ = Units.map (algebraMap k (Ad k)).toMonoidHom s ∧ star (b : B) * b = algebraMap k B s) ∧

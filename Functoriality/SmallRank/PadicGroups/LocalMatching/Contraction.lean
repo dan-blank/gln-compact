@@ -397,7 +397,6 @@ theorem pp_mul_pp_of_block {S : ι → Prop} (hS : Sat ν S) {X Y X' Y' : Matrix
     by_cases e : ν a = ν c
     · rw [if_neg (fun h' => h ((hS a c e).2 h'))]
     · rw [hY a c e, zero_mul, zero_mul]
-theorem aux_self (S : ι → Prop) (X : Matrix ι ι R) : pp S X X = X := by ext a b; simp [pp]
 theorem pp_apply_of_mem {S : ι → Prop} {X Y : Matrix ι ι R} {a : ι} (h : S a) (b) : pp S X Y a b = X a b := by
   simp [pp, h]
 theorem pp_apply_of_not_mem {S : ι → Prop} {X Y : Matrix ι ι R} {a : ι} (h : ¬ S a) (b) : pp S X Y a b = Y a b := by
@@ -405,25 +404,11 @@ theorem pp_apply_of_not_mem {S : ι → Prop} {X Y : Matrix ι ι R} {a : ι} (h
 section st
 variable [StarRing R] {s : IndexInvolution ι}
 def mi (s : IndexInvolution ι) (X : Matrix ι ι R) : PermutedInvolutionMatrix s R := X
-theorem m_mi_eq_self (X : Matrix ι ι R) : (mi s X).m = X := rfl
 theorem stE (x : PermutedInvolutionMatrix s R) (a b : ι) : (star x).m a b = star (x.m (s.σ b) (s.σ a)) := by
   have hb : ∀ j, (b = s.σ j ↔ s.σ b = j) := fun j => ⟨fun h => by rw [h, s.inv], fun h => by rw [← h, s.inv]⟩
   rw [PermutedInvolutionMatrix.star_def]; simp [InvolutionPermutationMatrix, mul_apply, conjTranspose_apply, hb]
 theorem Blk.star (hν : ∀ a, ν (s.σ a) = -ν a) {X : PermutedInvolutionMatrix s R} (hX : Blk ν X.m) : Blk ν (star X).m := fun a b e => by
   rw [stE, hX _ _ (by rw [hν, hν]; omega), star_zero]
-theorem star_piecewiseMatrix (hν : ∀ a, ν (s.σ a) = -ν a) {S : ι → Prop} (hS : Sat ν S) {X Y : PermutedInvolutionMatrix s R} (hX : Blk ν X.m)
-    (hY : Blk ν Y.m) : (star (mi s (pp S X.m Y.m))).m = pp (fun a => S (s.σ a)) (star X).m (star Y).m := by
-  refine Matrix.ext fun a b => ?_
-  rw [stE, m_mi_eq_self]
-  by_cases e : ν a = ν b
-  · have e' : S (s.σ b) ↔ S (s.σ a) := hS _ _ (by rw [hν, hν, e])
-    simp only [pp, of_apply, stE]
-    by_cases h : S (s.σ a)
-    · rw [if_pos (e'.2 h), if_pos h]
-    · rw [if_neg (fun h' => h (e'.1 h')), if_neg h]
-  · have e' : ν (s.σ b) ≠ ν (s.σ a) := by rw [hν, hν]; omega
-    rw [(Blk.pp (S := S) hX hY) _ _ e', star_zero]
-    simp only [pp, of_apply, stE, hX _ _ e', hY _ _ e', star_zero, ite_self]
 end st
 abbrev I0 (ν : ι → ℤ) : Type := {a : ι // ν a = 0}
 def zeroWeightInvolution (s : IndexInvolution ι) (hν : ∀ a, ν (s.σ a) = -ν a) : IndexInvolution (I0 ν) :=
@@ -674,7 +659,6 @@ theorem diag_comm {f : ι → Fv F v} (hf : ∀ a b, ν a = ν b → f a = f b) 
   by_cases e : ν a = ν b
   · rw [hf a b e, mul_comm]
   · rw [hX a b e, mul_zero, zero_mul]
-theorem dgI_val_eq_diagonal (τ : ι → (Fv F v)ˣ) : (dgI τ).val = diagonal fun a => (τ a).val := rfl
 variable (S : Setup s J ν hν τ τs t j₀)
 include S
 theorem Setup.t_val : t.val.m = diagonal fun a => (τ a).val := congrArg Units.val S.ht
@@ -779,9 +763,6 @@ theorem ext_mul (Z Z' : Matrix (I0 ν) (I0 ν) R) : ext ν Z * ext ν Z' = ext �
 
 def middleBlockExtensionUnit (Z : (Matrix (I0 ν) (I0 ν) R)ˣ) : (Matrix ι ι R)ˣ :=
   ⟨ext ν Z.val, ext ν (Z⁻¹).val, by rw [ext_mul, Z.mul_inv, ext_one], by rw [ext_mul, Z.inv_mul, ext_one]⟩
-
-def restrictBlockUnit (X : (Matrix ι ι R)ˣ) (hX : Blk ν X.val) (hX' : Blk ν (X⁻¹).val) : (Matrix (I0 ν) (I0 ν) R)ˣ :=
-  ⟨res ν X.val, res ν (X⁻¹).val, by rw [← res_mul hX, X.mul_inv, res_one], by rw [← res_mul hX', X.inv_mul, res_one]⟩
 
 def threeBlockUnit (A B C : (Matrix ι ι R)ˣ) (hA : Blk ν A.val) (hB : Blk ν B.val) (hC : Blk ν C.val) (hA' : Blk ν (A⁻¹).val)
     (hB' : Blk ν (B⁻¹).val) (hC' : Blk ν (C⁻¹).val) : (Matrix ι ι R)ˣ :=

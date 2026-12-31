@@ -103,11 +103,6 @@ theorem haar_prod' {H' : Type} [Group H'] [TopologicalSpace H'] [IsTopologicalGr
   obtain ⟨c, hc, e⟩ := haar_prod μ ν (haar : Measure H')
   exact ⟨c • haar, IsHaarMeasure.nnreal_smul _ hc, by
     rw [e, ENNReal.smul_def, ENNReal.smul_def, prod_smul_right]⟩
-theorem haar_pi {ι : Type} [Fintype ι] {G : ι → Type} [∀ i, Group (G i)]
-    [∀ i, TopologicalSpace (G i)] [∀ i, IsTopologicalGroup (G i)] [∀ i, LocallyCompactSpace (G i)]
-    [∀ i, MeasurableSpace (G i)] [∀ i, BorelSpace (G i)] [∀ i, SecondCountableTopology (G i)]
-    (μ : Measure (∀ i, G i)) [μ.IsHaarMeasure] (ν : ∀ i, Measure (G i)) [∀ i, (ν i).IsHaarMeasure] :
-    ∃ c : ℝ≥0, c ≠ 0 ∧ μ = c • Measure.pi ν := haar_eq_smul _ _
 end gen
 section add
 variable {H : Type} [AddGroup H] [TopologicalSpace H] [IsTopologicalAddGroup H]
@@ -191,11 +186,6 @@ theorem IsQ.integral_eq (h : IsQ Γ U ν E) (h' : IsQ Γ U ν' E') {f : U → X}
   have := h.1
   obtain rfl := h.meas_eq h'
   exact h.2.1.setIntegral_eq h'.2.1 fun γ u => hf γ.1 γ.2 u
-theorem IsQ.lintegral_eq (h : IsQ Γ U ν E) (h' : IsQ Γ U ν' E') {f : U → ℝ≥0∞}
-    (hf : ∀ γ : U, γ.1 ∈ Γ → ∀ u, f (γ * u) = f u) : ∫⁻ u in E, f u ∂ν = ∫⁻ u in E', f u ∂ν' := by
-  have := h.1
-  obtain rfl := h.meas_eq h'
-  exact h.2.1.setLIntegral_eq h'.2.1 f fun γ u => hf γ.1 γ.2 u
 theorem IsQ.prob (h : IsQ Γ U ν E) : IsProbabilityMeasure (ν.restrict E) := ⟨by simp [h.2.2.1]⟩
 theorem IsQ.integrableOn [T2Space H] (h : IsQ Γ U ν E) {f : U → X} (hf : Continuous f) :
     IntegrableOn f E ν := by
@@ -305,17 +295,6 @@ theorem integral_avg [CompactSpace H] [IsProbabilityMeasure μ] {J : Subgroup H}
   have h5 : μ.real J * T.card = 1 := by simpa using h4.symm
   refine ⟨T, let ⟨t, a, _⟩ := h2 1 trivial; ⟨t, a⟩, fun b => h2 b trivial, fun f hf => ?_⟩
   rw [← eq_inv_of_mul_eq_one_left h5, ← key fun b _ => hf b, restrict_univ]
-theorem locConst_right [CompactSpace H] {X : Type*} {f : H → X} (hf : IsLocallyConstant f) :
-    ∀ᶠ j in 𝓝 (1 : H), ∀ b, f (b * j) = f b := by
-  have := isCompact_univ.eventually_forall_of_forall_eventually (x₀ := (1 : H))
-    (P := fun j b => f (b * j) = f b) fun b _ => by
-      have h1 : ∀ᶠ z : H × H in 𝓝 (1, b), f (z.2 * z.1) = f b :=
-        (show ContinuousAt (fun z : H × H => z.2 * z.1) (1, b) by fun_prop).eventually
-          (by simpa using hf.eventually_eq b)
-      have h2 : ∀ᶠ z : H × H in 𝓝 (1, b), f z.2 = f b :=
-        (continuous_snd.tendsto ((1 : H), b)).eventually (hf.eventually_eq b)
-      filter_upwards [h1, h2] with z a c using a.trans c.symm
-  simpa using this
 end cos
 end SymplecticTransfer
 end

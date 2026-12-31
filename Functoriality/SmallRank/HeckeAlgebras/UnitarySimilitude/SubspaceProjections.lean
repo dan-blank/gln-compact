@@ -21,9 +21,6 @@ theorem cons_tailProjection (x : Fin (m + 1) → k) : (Fin.cons (x 0) (prk x) : 
 theorem cons_add (a b : k) (u v : Fin m → k) :
     (Fin.cons (a + b) (u + v) : Fin (m + 1) → k) = Fin.cons a u + Fin.cons b v := by
   funext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp
-theorem cons_smul (c a : k) (u : Fin m → k) :
-    (Fin.cons (c * a) (c • u) : Fin (m + 1) → k) = c • Fin.cons a u := by
-  funext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp
 theorem dropFirst_basis_zero : prk (e0 : Fin (m + 1) → k) = 0 := tailProjection_cons _ _
 theorem e0_zero : (e0 : Fin (m + 1) → k) 0 = 1 := rfl
 theorem eq_smul_of_tailProjection_eq_zero {x : Fin (m + 1) → k} (h : prk x = 0) : x = x 0 • e0 := by
@@ -1131,10 +1128,6 @@ theorem Phi_mul (u v : WithZero (Multiplicative ℤ)) : Phi w n u ∘ₗ Phi w n
   simp only [Phi, ← Finsupp.lmapDomain_comp]
   congr 1; funext p; simp [mul_assoc]
 
-theorem Fm_comp_Fi : UniformizerShift w n ∘ₗ UniformizerShiftInv w n = LinearMap.id := by
-  rw [uniformizerShift_eq, UniformizerShiftInv, Phi_mul, ← WithZero.exp_add]
-  simp only [add_neg_cancel, WithZero.exp_zero, Phi, mul_one]
-  exact Finsupp.lmapDomain_id ℚ ℚ
 theorem Fi_comp_Fm : UniformizerShiftInv w n ∘ₗ UniformizerShift w n = LinearMap.id := by
   rw [uniformizerShift_eq, UniformizerShiftInv, Phi_mul, ← WithZero.exp_add]
   simp only [neg_add_cancel, WithZero.exp_zero, Phi, mul_one]

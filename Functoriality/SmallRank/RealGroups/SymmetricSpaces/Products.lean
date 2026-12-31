@@ -26,7 +26,6 @@ def LinearLieGroupPi (L : ∀ i, LG (G i) (A i)) : LG (∀ i, G i) (∀ i, A i) 
   ad x Z hZ := Submodule.mem_pi.2 fun i _ => (L i).ad (x i) (Z i) (Submodule.mem_pi.1 hZ i (Set.mem_univ i))
 
 variable (L : ∀ i, LG (G i) (A i))
-theorem linearLieGroupPi_r (x : ∀ i, G i) (i : I) : (LinearLieGroupPi L).r x i = (L i).r (x i) := rfl
 theorem linearLieGroupPi_ex (Z : (LinearLieGroupPi L).g) (t : ℝ) (i : I) :
   (LinearLieGroupPi L).ex Z t i = (L i).ex (cmp Z i) t := rfl
 theorem ex_z' {H B : Type} [Group H] [TopologicalSpace H] [NormedRing B] [NormedAlgebra ℝ B]
@@ -61,7 +60,6 @@ section idx
 variable {I : Type} [Fintype I] [LinearOrder I] {ι : I → Type} [∀ i, Fintype (ι i)] [∀ i, LinearOrder (ι i)]
 def cu (i : I) (y : (Σₗ i, ι i) → ℝ) : ι i → ℝ := fun j => y (toLex ⟨i, j⟩)
 def uc (f : ∀ i, ι i → ℝ) : (Σₗ i, ι i) → ℝ := fun p => f (ofLex p).1 (ofLex p).2
-theorem cu_uc_eq_self (f : ∀ i, ι i → ℝ) (i : I) : cu i (uc f) = f i := rfl
 theorem contDiff_curryCoordinates (i : I) {n : WithTop ℕ∞} : ContDiff ℝ n (cu (ι := ι) i) :=
   contDiff_pi.2 fun _ => contDiff_apply ℝ ℝ _
 theorem sum_lex {M : Type} [AddCommMonoid M] (f : (Σₗ i, ι i) → M) : ∑ p, f p = ∑ i, ∑ j, f (toLex ⟨i, j⟩) :=
@@ -393,14 +391,10 @@ variable {I : Type} [Fintype I] [LinearOrder I] {G A ι κ : I → Type} [∀ i,
 
 def Sym.pi : Sym (∀ i, G i) (∀ i, A i) (Σₗ i, ι i) (Σ i, κ i) := SP.symPi S s hs hS
 
-theorem Sym.pi_K : (Sym.pi S s hs hS).K = Subgroup.pi Set.univ fun i => (S i).K := rfl
 theorem Sym.pi_mem_K {k : ∀ i, G i} : k ∈ (Sym.pi S s hs hS).K ↔ ∀ i, k i ∈ (S i).K := SP.mem_productMaximalCompact S
 theorem Sym.pi_r (x : ∀ i, G i) (i : I) : (Sym.pi S s hs hS).r x i = (S i).r (x i) := rfl
 theorem Sym.pi_g : (Sym.pi S s hs hS).g = Submodule.pi Set.univ fun i => (S i).g := rfl
-theorem Sym.pi_ex (Z : (Sym.pi S s hs hS).g) (t : ℝ) (i : I) :
-    (Sym.pi S s hs hS).ex Z t i = (S i).ex (SP.cmp Z i) t := rfl
 theorem Sym.pi_Y (i : I) (j : ι i) : ((Sym.pi S s hs hS).Y (toLex ⟨i, j⟩)).1 = Pi.single i ((S i).Y j).1 := rfl
-theorem Sym.pi_X (i : I) (a : κ i) : ((Sym.pi S s hs hS).X ⟨i, a⟩).1 = Pi.single i ((S i).X a).1 := rfl
 theorem Sym.pi_ex_Y (i : I) (j : ι i) (t : ℝ) :
     (Sym.pi S s hs hS).ex ((Sym.pi S s hs hS).Y (toLex ⟨i, j⟩)) t = Pi.mulSingle i ((S i).ex ((S i).Y j) t) :=
   SP.exp_lieSingle (fun i => (S i).toLG) i _ t
@@ -408,12 +402,6 @@ theorem Sym.pi_ex_X (i : I) (a : κ i) (t : ℝ) :
     (Sym.pi S s hs hS).ex ((Sym.pi S s hs hS).X ⟨i, a⟩) t = Pi.mulSingle i ((S i).ex ((S i).X a) t) :=
   SP.exp_lieSingle (fun i => (S i).toLG) i _ t
 theorem Sym.pi_adp_eq_blockDiagonal (x : ∀ i, G i) : (Sym.pi S s hs hS).adp x = blockDiagonal' fun i => (S i).adp (x i) := rfl
-theorem Sym.pi_adjointCompact_eq_blockDiagonal (x : ∀ i, G i) : (Sym.pi S s hs hS).adk x = blockDiagonal' fun i => (S i).adk (x i) := rfl
-theorem Sym.pi_θ (x : ∀ i, G i) (i : I) : (Sym.pi S s hs hS).θ x i = (S i).θ (x i) := rfl
-theorem Sym.pi_s : (Sym.pi S s hs hS).s = s := rfl
-theorem Sym.pi_act (a : ∀ i, A i) (y : (Σₗ i, ι i) → ℝ) (i : I) (j : ι i) :
-    (Sym.pi S s hs hS).act a y (toLex ⟨i, j⟩) = (S i).act (a i) (cu i y) j := rfl
-
 theorem SP.det_bd_ne {J : I → Type} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)] (M : ∀ i, Matrix (J i) (J i) ℝ)
     (h : ∀ i, (M i).det ≠ 0) : (blockDiagonal' M).det ≠ 0 := by
   have e : blockDiagonal' (fun i => (M i)⁻¹) * blockDiagonal' M = 1 := by
@@ -486,8 +474,6 @@ theorem D1_apply (i : I) (M : Matrix (δ i) (δ i) ℂ) (a b : ∀ i, δ i) :
   congr 1; exact Finset.prod_congr rfl fun j hj => by rw [Pi.mulSingle_eq_of_ne (Finset.ne_of_mem_erase hj)]
 theorem D1_mul (i : I) (M N : Matrix (δ i) (δ i) ℂ) : D1 i M * D1 i N = D1 i (M * N) := by
   rw [D1, D1, piKronecker_mul₄, D1, Pi.mulSingle_mul]; rfl
-theorem D1_add (i : I) (M N : Matrix (δ i) (δ i) ℂ) : D1 i (M + N) = D1 i M + D1 i N := by
-  ext a b; simp only [Matrix.add_apply, D1_apply, add_mul]
 theorem D1_sub (i : I) (M N : Matrix (δ i) (δ i) ℂ) : D1 i (M - N) = D1 i M - D1 i N := by
   ext a b; simp only [Matrix.sub_apply, D1_apply, sub_mul]
 theorem D1_smul (i : I) (c : ℂ) (M : Matrix (δ i) (δ i) ℂ) : D1 i (c • M) = c • D1 i M := by
@@ -591,7 +577,6 @@ def Sym.CoefficientSystem.pi : (Sym.pi S s hs hS).CoefficientSystem (∀ i, δ i
 
 theorem Sym.CoefficientSystem.pi_W (x : ∀ i, G i) : (Sym.CoefficientSystem.pi S s hs hS w).W x = pm fun i => (w i).W (x i) := rfl
 theorem Sym.CoefficientSystem.pi_I : (Sym.CoefficientSystem.pi S s hs hS w).I = pm fun i => (w i).I := rfl
-theorem Sym.CoefficientSystem.pi_coefficientLieAction_eq_sum (Z : (Sym.pi S s hs hS).g) : (Sym.CoefficientSystem.pi S s hs hS w).dW Z = ∑ i, D1 i ((w i).dW (cmp Z i)) := rfl
 theorem Sym.CoefficientSystem.pi_coefficientLieAction_noncompactBasis (i : I) (j : ι i) :
     (Sym.CoefficientSystem.pi S s hs hS w).dW ((Sym.pi S s hs hS).Y (toLex ⟨i, j⟩)) = D1 i ((w i).dW ((S i).Y j)) := piLieAction_noncompactBasis S s hs hS w i j
 theorem Sym.CoefficientSystem.pi_casimir_eq_sum : (Sym.CoefficientSystem.pi S s hs hS w).cas = ∑ i, (w i).cas := rfl
@@ -622,7 +607,6 @@ def fe : Finset (Σₗ i, ι i) ≃ ∀ i, Finset (ι i) where
   left_inv P := by ext ⟨i, j⟩; exact (mem_sigmaLexUnion _ i j).trans (mem_sigmaLexFiber P i j)
   right_inv f := by funext i; ext j; exact (mem_sigmaLexFiber _ i j).trans (mem_sigmaLexUnion f i j)
 theorem mem_sigmaFinsetEquiv (P : Finset (Σₗ i, ι i)) (i : I) (j : ι i) : j ∈ fe P i ↔ toLex ⟨i, j⟩ ∈ P := mem_sigmaLexFiber P i j
-theorem mem_sigmaFinsetEquiv_symm (f : ∀ i, Finset (ι i)) (i : I) (j : ι i) : toLex ⟨i, j⟩ ∈ fe.symm f ↔ j ∈ f i := mem_sigmaLexUnion f i j
 theorem card_sigmaFinsetEquiv_symm (f : ∀ i, Finset (ι i)) : (fe.symm f).card = ∑ i, (f i).card := Finset.card_sigma _ _
 theorem card_eq_sum_card_sigmaFinsetEquiv (P : Finset (Σₗ i, ι i)) : P.card = ∑ i, (fe P i).card := by
   conv_lhs => rw [← fe.symm_apply_apply P]
@@ -1003,140 +987,6 @@ theorem Sym.pi_casimirActsByScalar (c : I → ℝ) (hc : ∀ i, (S i).CasimirAct
   rw [← Finset.sum_sub_distrib, Finset.sum_congr rfl fun i _ => hc i v (Sym.smoothVector_factor_of_pi S s hs hS π hv i)]
   push_cast; rw [Finset.sum_smul]
 
-theorem Sym.CoefficientSystem.pi_Co_ne_bot (h : (Sym.CoefficientSystem.pi S s hs hS w).RelativeLieCochains π ≠ ⊥) (i0 : I) : (w i0).RelativeLieCochains (πi π i0) ≠ ⊥ := by
-  rw [Submodule.ne_bot_iff] at h ⊢
-  obtain ⟨c, hc, hc0⟩ := h
-  have : ∃ p, c p ≠ 0 := by by_contra hn; push Not at hn; exact hc0 (funext hn)
-  obtain ⟨⟨P, e⟩, hp⟩ := this
-  refine ⟨slc c (fe P) e i0, (Sym.CoefficientSystem.pi_mem_Co S s hs hS w π c).1 hc i0 (fe P) e, fun h0 => hp ?_⟩
-  rw [← SP.slc_fe_self c P e i0, h0]; rfl
-
-theorem Sym.CoefficientSystem.pi_kuga (c : I → ℝ)
-    (hK : ∀ i, (S i).CasimirActsByScalar (πi π i) (c i) → (w i).RelativeLieCochains (πi π i) ≠ ⊥ → c i ≤ (w i).cas)
-    (hc : ∀ i, (S i).CasimirActsByScalar (πi π i) (c i)) (h : (Sym.CoefficientSystem.pi S s hs hS w).RelativeLieCochains π ≠ ⊥) (i : I) : c i ≤ (w i).cas :=
-  hK i (hc i) (Sym.CoefficientSystem.pi_Co_ne_bot S s hs hS w π h i)
-
-theorem Sym.CoefficientSystem.pi_kuga_eq (c : I → ℝ)
-    (hK : ∀ i, (S i).CasimirActsByScalar (πi π i) (c i) → (w i).RelativeLieCochains (πi π i) ≠ ⊥ → c i ≤ (w i).cas)
-    (hc : ∀ i, (S i).CasimirActsByScalar (πi π i) (c i)) (h : (Sym.CoefficientSystem.pi S s hs hS w).RelativeLieCochains π ≠ ⊥)
-    (hsum : ∑ i, c i = (Sym.CoefficientSystem.pi S s hs hS w).cas) (i : I) : c i = (w i).cas := by
-  have hle := Sym.CoefficientSystem.pi_kuga S s hs hS w π c hK hc h
-  by_contra hne
-  have : ∑ i, c i < ∑ i, (w i).cas :=
-    Finset.sum_lt_sum (fun i _ => hle i) ⟨i, Finset.mem_univ _, lt_of_le_of_ne (hle i) hne⟩
-  rw [hsum, Sym.CoefficientSystem.pi_casimir_eq_sum] at this; exact lt_irrefl _ this
-end UnitaryBaseChange
-end
-end
-section
-open MeasureTheory Matrix Filter Topology
-open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-open scoped Kronecker
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace UnitaryBaseChange
-open SP SmoothVectorEstimates
-variable {I : Type} [Fintype I] [LinearOrder I] {G A ι κ : I → Type} [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)]
-  [∀ i, IsTopologicalGroup (G i)] [∀ i, LocallyCompactSpace (G i)] [∀ i, T2Space (G i)]
-  [∀ i, SecondCountableTopology (G i)] [∀ i, MeasurableSpace (G i)] [∀ i, BorelSpace (G i)]
-  [∀ i, NormedRing (A i)] [∀ i, NormedAlgebra ℝ (A i)] [∀ i, FiniteDimensional ℝ (A i)]
-  [∀ i, Fintype (ι i)] [∀ i, LinearOrder (ι i)] [∀ i, Fintype (κ i)] [∀ i, DecidableEq (κ i)]
-  (S : ∀ i, Sym (G i) (A i) (ι i) (κ i)) (s : ℝ) (hs : s = 1 ∨ s = -1) (hS : ∀ i, (S i).s = s)
-  {δ : I → Type} [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (w : ∀ i, (S i).CoefficientSystem (δ i)) (π : UnitaryContinuousRep (∀ i, G i))
-
-theorem SP.eps_D1 {E : Type} [AddCommGroup E] [Module ℂ E] (i0 : I) (j : ι i0) (N : Matrix (δ i0) (δ i0) ℂ)
-    (g : Finset (Σₗ i, ι i) × (∀ i, δ i) → E) (P : Finset (Σₗ i, ι i)) (e : ∀ i, δ i) :
-    matrixTensorOperator (eps ℂ (toLex (⟨i0, j⟩ : Σ i, ι i)) ⊗ₖ D1 i0 N) 1 g (P, e) =
-      sgn (R := ℂ) (fe P) i0 • matrixTensorOperator (eps ℂ j ⊗ₖ N) 1 (slc g (fe P) e i0) (fe P i0, e i0) := by
-  show ∑ p, (eps ℂ (toLex (⟨i0, j⟩ : Σ i, ι i)) ⊗ₖ D1 i0 N) (P, e) p • g p =
-    sgn (fe P) i0 • ∑ p, (eps ℂ j ⊗ₖ N) (fe P i0, e i0) p • slc g (fe P) e i0 p
-  rw [Fintype.sum_prod_type, Fintype.sum_prod_type, ← fe.symm.sum_comp]
-  have hterm : ∀ f e', (eps ℂ (toLex (⟨i0, j⟩ : Σ i, ι i)) ⊗ₖ D1 i0 N) (P, e) (fe.symm f, e') • g (fe.symm f, e') =
-      (∏ i ∈ Finset.univ.erase i0, if fe P i = f i then (1 : ℂ) else 0) •
-        ((∏ i ∈ Finset.univ.erase i0, if e i = e' i then (1 : ℂ) else 0) •
-          ((sgn f i0 * (eps ℂ j (fe P i0) (f i0) * N (e i0) (e' i0))) • g (fe.symm f, e'))) := by
-    intro f e'
-    simp only [kroneckerMap_apply, eps_lex, D1_apply, one_apply, Equiv.apply_symm_apply, smul_smul]
-    congr 1; unfold sgn; ring
-  simp only [hterm, ← Finset.smul_sum, collapseM, sgn_update, ← smul_smul]
-  simp only [Finset.smul_sum]
-  refine Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun u _ => ?_
-  simp only [Function.update_self, kroneckerMap_apply, slc, smul_smul, Module.End.one_apply]
-
-theorem Sym.CoefficientSystem.pi_d_apply (c : Finset (Σₗ i, ι i) × (∀ i, δ i) → π.E) (P : Finset (Σₗ i, ι i)) (e : ∀ i, δ i) :
-    (Sym.CoefficientSystem.pi S s hs hS w).d π c (P, e) =
-      ∑ i0, sgn (R := ℂ) (fe P) i0 • (w i0).d (πi π i0) (slc c (fe P) e i0) (fe P i0, e i0) := by
-  simp only [Sym.CoefficientSystem.d, Finset.sum_apply, Pi.add_apply]
-  rw [sum_lex]
-  refine Finset.sum_congr rfl fun i0 _ => ?_
-  rw [Finset.smul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [smul_add, Sym.CoefficientSystem.pi_coefficientLieAction_noncompactBasis, eps_D1, ← D1_one i0, eps_D1]
-  simp only [Sym.pi_lieDerivative_noncompactBasis]; rfl
-
-theorem Sym.CoefficientSystem.pi_d_zero (c : Finset (Σₗ i, ι i) × (∀ i, δ i) → π.E)
-    (h : ∀ i0 F d, (w i0).d (πi π i0) (slc c F d i0) = 0) : (Sym.CoefficientSystem.pi S s hs hS w).d π c = 0 := by
-  funext ⟨P, e⟩
-  rw [Sym.CoefficientSystem.pi_d_apply]; simp [h]
-
-theorem Sym.CoefficientSystem.pi_d_zero_of_Co (h : ∀ i, ∀ x ∈ (w i).RelativeLieCochains (πi π i), (w i).d (πi π i) x = 0)
-    {c : Finset (Σₗ i, ι i) × (∀ i, δ i) → π.E} (hc : c ∈ (Sym.CoefficientSystem.pi S s hs hS w).RelativeLieCochains π) :
-    (Sym.CoefficientSystem.pi S s hs hS w).d π c = 0 :=
-  Sym.CoefficientSystem.pi_d_zero S s hs hS w π c fun i0 F d => h i0 _ ((Sym.CoefficientSystem.pi_mem_Co S s hs hS w π c).1 hc i0 F d)
-end UnitaryBaseChange
-end
-end
-section
-open MeasureTheory Matrix Filter Topology
-open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-open scoped Kronecker
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace UnitaryBaseChange
-namespace SP
-theorem iter_ne_bot {V J : Type} [AddCommGroup V] [Module ℂ V] [Fintype J] (F : J → Submodule ℂ V)
-    (𝒞 : Set (Submodule ℂ V)) (hC : ∀ i, ∀ V' ∈ 𝒞, V' ⊓ F i ∈ 𝒞) (hP : ∀ i, ∀ V' ∈ 𝒞, V' ≠ ⊥ → V' ⊓ F i ≠ ⊥)
-    {V0 : Submodule ℂ V} (hV0 : V0 ∈ 𝒞) (h0 : V0 ≠ ⊥) : V0 ⊓ ⨅ i, F i ≠ ⊥ := by
-  classical
-  have key : ∀ T : Finset J, V0 ⊓ (⨅ i ∈ T, F i) ∈ 𝒞 ∧ V0 ⊓ (⨅ i ∈ T, F i) ≠ ⊥ := by
-    intro T
-    induction T using Finset.induction_on with
-    | empty => simpa using ⟨hV0, h0⟩
-    | insert a T _ ih =>
-      have e : V0 ⊓ (⨅ i ∈ insert a T, F i) = (V0 ⊓ ⨅ i ∈ T, F i) ⊓ F a := by
-        rw [Finset.iInf_insert]; ac_rfl
-      rw [e]; exact ⟨hC a _ ih.1, hP a _ ih.1 ih.2⟩
-  have := (key Finset.univ).2
-  simpa using this
-end SP
-open SP SmoothVectorEstimates
-variable {I : Type} [Fintype I] [LinearOrder I] {G A ι κ : I → Type} [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)]
-  [∀ i, IsTopologicalGroup (G i)] [∀ i, LocallyCompactSpace (G i)] [∀ i, T2Space (G i)]
-  [∀ i, SecondCountableTopology (G i)] [∀ i, MeasurableSpace (G i)] [∀ i, BorelSpace (G i)]
-  [∀ i, NormedRing (A i)] [∀ i, NormedAlgebra ℝ (A i)] [∀ i, FiniteDimensional ℝ (A i)]
-  [∀ i, Fintype (ι i)] [∀ i, LinearOrder (ι i)] [∀ i, Fintype (κ i)] [∀ i, DecidableEq (κ i)]
-  (S : ∀ i, Sym (G i) (A i) (ι i) (κ i)) (s : ℝ) (hs : s = 1 ∨ s = -1) (hS : ∀ i, (S i).s = s)
-  {δ : I → Type} [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (w : ∀ i, (S i).CoefficientSystem (δ i)) (π : UnitaryContinuousRep (∀ i, G i))
-
-def SP.FactorInvariantCochains (i0 : I) : Submodule ℂ (Finset (Σₗ i, ι i) × (∀ i, δ i) → π.E) where
-  carrier := {c | ∀ F d, slc c F d i0 ∈ (w i0).RelativeLieCochains (πi π i0)}
-  zero_mem' _ _ := ((w i0).RelativeLieCochains (πi π i0)).zero_mem
-  add_mem' {c c'} h h' F d := ((w i0).RelativeLieCochains (πi π i0)).add_mem (h F d) (h' F d)
-  smul_mem' a c h F d := ((w i0).RelativeLieCochains (πi π i0)).smul_mem a (h F d)
-
-theorem Sym.CoefficientSystem.pi_Co_eq_iInf : (Sym.CoefficientSystem.pi S s hs hS w).RelativeLieCochains π = ⨅ i, SP.FactorInvariantCochains S w π i := by
-  ext c; rw [Submodule.mem_iInf, Sym.CoefficientSystem.pi_mem_Co]; rfl
-
-theorem Sym.CoefficientSystem.pi_Co_ne_bot_of (𝒞 : Set (Submodule ℂ (Finset (Σₗ i, ι i) × (∀ i, δ i) → π.E)))
-    (hC : ∀ i, ∀ V' ∈ 𝒞, V' ⊓ SP.FactorInvariantCochains S w π i ∈ 𝒞) (hP : ∀ i, ∀ V' ∈ 𝒞, V' ≠ ⊥ → V' ⊓ SP.FactorInvariantCochains S w π i ≠ ⊥)
-    (htop : ⊤ ∈ 𝒞) (hne : Nontrivial π.E) (d0 : ∀ i, δ i) : (Sym.CoefficientSystem.pi S s hs hS w).RelativeLieCochains π ≠ ⊥ := by
-  have h0 : (⊤ : Submodule ℂ (Finset (Σₗ i, ι i) × (∀ i, δ i) → π.E)) ≠ ⊥ := by
-    obtain ⟨v, hv⟩ := exists_ne (0 : π.E)
-    intro h; apply hv
-    have : (fun _ => v : Finset (Σₗ i, ι i) × (∀ i, δ i) → π.E) ∈ (⊥ : Submodule ℂ _) := h ▸ Submodule.mem_top
-    exact congrFun ((Submodule.mem_bot ℂ).1 this) (∅, d0)
-  have := iter_ne_bot (SP.FactorInvariantCochains S w π) 𝒞 hC hP htop h0
-  rwa [top_inf_eq, ← Sym.CoefficientSystem.pi_Co_eq_iInf] at this
 end UnitaryBaseChange
 end
 end

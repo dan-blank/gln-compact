@@ -339,8 +339,6 @@ def dE : ((AboveDiagonalIndex₃ N → 𝕜) × (Fin N → Fin s → 𝕜) × (A
     · exact congrArg Y (Subtype.ext (Prod.ext (Fin.ext rfl) (Fin.ext (by show N + (t.1.2.val - N) = t.1.2.val; omega))))
     · exact congrArg Y (Subtype.ext (Prod.ext (Fin.ext (by show N + (t.1.1.val - N) = t.1.1.val; omega))
         (Fin.ext (by show N + (t.1.2.val - N) = t.1.2.val; have : t.1.1.val < t.1.2.val := t.2; omega))))
-theorem blockEquiv_apply₂ (p) : dE (𝕜 := 𝕜) (N := N) (s := s) p = dF p := rfl
-
 section ent
 variable (y : AboveDiagonalIndex₃ N → 𝕜) (T : Matrix (Fin N) (Fin s) 𝕜) (x : AboveDiagonalIndex₃ s → 𝕜)
 theorem uG_dF_iL_iL (a b : Fin N) : (uG (dF (y, T, x))).val (iL a) (iL b) = (uG y).val a b := by
@@ -507,7 +505,6 @@ def matrixMulLeftRealLinear (A : Matrix (Fin N) (Fin N) 𝕜) : (Fin N → Fin s
     show A * (c • Matrix.of T) = c • (A * Matrix.of T)
     ext i j
     simp only [Matrix.mul_apply, Matrix.smul_apply, Finset.smul_sum, mul_smul_comm]
-theorem matrixMulLeftRealLinear_apply (A : Matrix (Fin N) (Fin N) 𝕜) (T) : matrixMulLeftRealLinear (s := s) A T = A * Matrix.of T := rfl
 theorem matrixMulLeftRealLinear_pow (Z : Matrix (Fin N) (Fin N) 𝕜) (k : ℕ) : matrixMulLeftRealLinear (s := s) Z ^ k = matrixMulLeftRealLinear (Z ^ k) := by
   induction k with
   | zero => rw [pow_zero, pow_zero]; exact LinearMap.ext fun T => (Matrix.one_mul (Matrix.of T)).symm

@@ -701,22 +701,6 @@ theorem hasDerivAt_Lam'' (a : ℝ → Matrix ι ι ℝ) (b : Matrix ι ι ℝ) (
   rw [← this]
   exact hasDerivAt_Lam_curve a _ (a t) t rfl h P Q
 
-theorem hasDerivAt_Lam''' (a : ℝ → Matrix ι ι ℝ) (b : Matrix ι ι ℝ) (t : ℝ)
-    (h : ∀ i j, HasDerivAt (fun t => a t i j) ((a t * b) i j) t) (P Q : Finset ι) :
-    HasDerivAt (fun t => Lam (a t) P Q) ((Lam (a t) * dLam b) P Q) t := by
-  have hβ : ∀ i j, HasDerivAt (fun s => (a t * (1 + (s - t) • b)) i j) ((a t * b) i j) t := by
-    intro i j
-    simp_rw [mul_add, mul_one, mul_smul_comm]
-    exact hasDerivAt_line (a t) (a t * b) t i j
-  have h1 := hasDerivAt_Lam_curve _ _ (a t) t (by simp) hβ P Q
-  have h2 := hasDerivAt_mat_mul (M := fun _ => Lam (a t)) (M' := 0) (N := fun s => Lam (1 + (s - t) • b))
-    (fun _ _ => hasDerivAt_const _ _) (Lam_line_deriv b t) P Q
-  simp_rw [← Lam_mul'] at h2
-  have := h1.unique h2
-  rw [zero_mul, zero_add] at this
-  rw [← this]
-  exact hasDerivAt_Lam_curve a _ (a t) t rfl h P Q
-
 end UnitaryBaseChange.ExteriorMultiplicationMatrices
 end
 end
@@ -754,9 +738,6 @@ theorem contDiff_Lam (P Q : Finset ι) : ContDiff ℝ (⊤ : ℕ∞) fun a : ι 
 theorem hasDerivAt_Lam (a : ℝ → Matrix ι ι ℝ) (b : Matrix ι ι ℝ) (t : ℝ)
     (h : ∀ i j, HasDerivAt (fun t => a t i j) ((b * a t) i j) t) (P Q : Finset ι) :
     HasDerivAt (fun t => Lam (a t) P Q) ((dLam b * Lam (a t)) P Q) t := ExteriorMultiplicationMatrices.hasDerivAt_Lam'' a b t h P Q
-theorem hasDerivAt_Lam' (a : ℝ → Matrix ι ι ℝ) (b : Matrix ι ι ℝ) (t : ℝ)
-    (h : ∀ i j, HasDerivAt (fun t => a t i j) ((a t * b) i j) t) (P Q : Finset ι) :
-    HasDerivAt (fun t => Lam (a t) P Q) ((Lam (a t) * dLam b) P Q) t := ExteriorMultiplicationMatrices.hasDerivAt_Lam''' a b t h P Q
 end UnitaryBaseChange
 end
 end
@@ -817,8 +798,6 @@ theorem matrix_contDiffAt_of_entries {f : E → Matrix m n ℝ} {x} (h : ∀ i j
     funext y; simp only [smul_single, smul_eq_mul, mul_one]; exact matrix_eq_sum_single _
   rw [this]
   exact ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ => (h i j).smul contDiffAt_const
-theorem contDiffAt_matrix_entry {f : E → Matrix m n ℝ} {x} (h : ContDiffAt ℝ (⊤ : ℕ∞) f x) (i j) :
-    ContDiffAt ℝ (⊤ : ℕ∞) (fun y => f y i j) x := (ent i j).contDiff.contDiffAt.comp x h
 theorem hasDerivAt_matrix_of_apply {f : ℝ → Matrix m n ℝ} {f' : Matrix m n ℝ} {t} (h : ∀ i j, HasDerivAt (fun y => f y i j) (f' i j) t) :
     HasDerivAt f f' t := by
   have e : ∀ a : Matrix m n ℝ, a = ∑ i, ∑ j, a i j • Matrix.single i j (1 : ℝ) := by
@@ -1470,7 +1449,6 @@ def Sec.N (y : ι → ℝ) : Matrix ι ι ℝ := (Dm S (p S) (T.σ y))⁻¹
 def Sec.V : Set G := {x | p S x ⬝ᵥ p S x < T.a}
 theorem Sec.V_nhds {x} (h : x ∈ T.V) : ∀ᶠ y in 𝓝 x, y ∈ T.V :=
   (isOpen_lt (contDiff_dotProduct_self.continuous.comp (p_cont S)) continuous_const).mem_nhds h
-theorem Sec.V_R {x k} (h : x ∈ T.V) (hk : k ∈ S.K) : x * k ∈ T.V := by simpa only [Sec.V, mem_setOf, p_R hk] using h
 theorem Sec.V_L {x k} (h : x ∈ T.V) (hk : k ∈ S.K) : k * x ∈ T.V := by
   simpa only [Sec.V, mem_setOf, p_L hk, adp_mulVec_dotProduct_self hk] using h
 theorem Sec.σV {y} (h : y ⬝ᵥ y < T.a) : T.σ y ∈ T.V := by simpa only [Sec.V, mem_setOf, T.pσ y h] using h

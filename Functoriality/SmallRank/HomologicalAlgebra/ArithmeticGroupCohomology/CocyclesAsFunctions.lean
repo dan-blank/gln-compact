@@ -297,9 +297,6 @@ def toC (r : 𝒢) : coefficientRepOverBase a ι N ⟶ Rep.coind (stabAt ι L.K 
       show f.val ((ι γ)⁻¹ * ((ι h)⁻¹ * r)) = f.val ((ι (h * γ))⁻¹ * r)
       simp [mul_assoc]⟩
 
-theorem toCoind_val (r : 𝒢) (f : Fn a N) (h : Γ) :
-    ((toC (a := a) (N := N) ι r).hom f).1 h = f.val ((ι h)⁻¹ * r) := rfl
-
 def Eqv (ι : Γ →* 𝒢) (L : Level S 𝒢) (r : 𝒢) (u : Γ → N) : Prop :=
   ∀ (s : stabAt ι L.K r) (h : Γ), u (s * h) = ((L.χ (toLev ι L.K r s))⁻¹ : Sˣ).val • u h
 
@@ -467,8 +464,6 @@ open Classical in
 def extendByZeroLevel (f : H → N) (g : 𝒢) : N :=
   if h : ∃ p : H × L.K, g = j p.1 * p.2 then (L.χ h.choose.2).val • f h.choose.1 else 0
 
-def restrictedLevelElement (m : H) (hm : j m ∈ L.K) : (L.res j).K := ⟨m, hm⟩
-
 theorem sub_res {f : H → N} (hf : f ∈ (L.res j).sub N) (x : H) (m : H) (k : L.K) (hm : j m = k) :
     f (x * m) = (L.χ k).val • f x := by
   have hk : m ∈ (L.res j).K := by
@@ -588,30 +583,6 @@ noncomputable section
 namespace ArithmeticGroupCohomology
 namespace CocyclesAsFunctions
 
-theorem map_surj {T Γ : Type} [CommRing T] [Group Γ] {A B : Rep.{0} T Γ} (φ : A ⟶ B) (E : B.V →+ A.V)
-    (hE : ∀ γ b, E (B.ρ γ b) = A.ρ γ (E b)) (hs : ∀ b, φ.hom (E b) = b) (n : ℕ) :
-    Function.Surjective (groupCohomology.map (.id Γ) φ n).hom := by
-  intro c
-  induction c using groupCohomology_induction_on with
-  | h z =>
-    have hd : (inhomogeneousCochains.d A n).hom (fun x => E (iCocycles B n z x)) = 0 := by
-      funext g
-      have h0 := (d_int B n _ g).symm.trans (congrFun (d_hom_iCocycles_eq_zero B n z) g)
-      have h1 := congrArg E h0
-      rw [Pi.zero_apply, map_zero] at h1
-      rw [d_int]
-      show _ = (0 : A.V)
-      simpa [map_add, map_sum, map_zsmul, hE] using h1
-    have hz := iCocycles_mk (A := A) _ hd
-    refine ⟨π A n (cocyclesMk _ hd), ?_⟩
-    have h2 := congr($(π_map (.id Γ) φ n).hom (cocyclesMk _ hd))
-    refine h2.trans (congrArg (π B n) ?_)
-    apply (ModuleCat.mono_iff_injective (iCocycles B n)).1 inferInstance
-    refine (map_pi (.id Γ) φ n _).trans ?_
-    rw [hz]
-    funext x
-    exact hs _
-
 variable {S T Γ 𝒢 H : Type} [CommRing S] [CommRing T] [Algebra S T] [Group Γ] [Group 𝒢] [Group H]
   {L : Level S 𝒢} (a : L.Act T) (j : H →* 𝒢) (o : T → MonoidAlgebra S H)
   (ho : ∀ t, a.op t - MonoidAlgebra.mapDomain j (o t) ∈ L.ideal)
@@ -694,12 +665,6 @@ theorem res_ext (f : Fn (actRes a j o ho) N) :
     (resHom a j o ho ι N).hom (extHom a j o ho N f) = f :=
   Fn.ext (a := actRes a j o ho) (N := N) fun g => extendByZeroLevel_comp L j f.2 g
 
-theorem res_surj (n : ℕ) :
-    Function.Surjective (groupCohomology.map (.id Γ) (A := coef a N (j.comp ι))
-      (B := coef (actRes a j o ho) N ι) (resHom a j o ho ι N) n).hom :=
-  map_surj _ (extHom a j o ho N) (ext_eqv a j o ho ι N)
-    (res_ext a j o ho ι N) n
-
 end CocyclesAsFunctions
 end ArithmeticGroupCohomology
 end
@@ -716,12 +681,6 @@ theorem compTest : CompTest := by
   exact ⟨fun h => (CocyclesAsFunctions.cob_iff a ι N n z).2 (CocyclesAsFunctions.part1 a ι N n z R hR hzS h), fun g =>
     ⟨CocyclesAsFunctions.isCocycle_cochainMap _ (CocyclesAsFunctions.evG ι g) n hzS,
       fun h => CocyclesAsFunctions.cob_cm _ (CocyclesAsFunctions.evG ι g) n ((CocyclesAsFunctions.cob_iff a ι N n z).1 h)⟩⟩
-
-theorem resLev : ResLev := by
-  intro S T Γ 𝒢 H _ _ _ _ _ _ L a j ι o _ ho
-  exact ⟨CocyclesAsFunctions.actRes a j o ho, rfl, fun N _ _ n =>
-    ⟨(groupCohomology.map (.id Γ) (A := coef a N (j.comp ι)) (B := coef (CocyclesAsFunctions.actRes a j o ho) N ι)
-      (CocyclesAsFunctions.resHom a j o ho ι N) n).hom, CocyclesAsFunctions.res_surj a j o ho ι N n⟩⟩
 
 end ArithmeticGroupCohomology
 end

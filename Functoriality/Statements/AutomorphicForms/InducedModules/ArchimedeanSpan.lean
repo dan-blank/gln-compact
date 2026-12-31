@@ -132,7 +132,6 @@ def LeviEmbedding₂ : LeviProductGL 𝕜 m →* AdelicLevi K m := MonoidHom.pi 
 variable (R) in
 def LeviPlaceProjection : AdelicLevi K m →* LeviProductGL 𝕜 m := MonoidHom.pi fun i => (R _).comp (Pi.evalMonoidHom _ i)
 theorem JL_apply₂ (l : LeviProductGL 𝕜 m) (i) : LeviEmbedding₂ J l i = J _ (l i) := rfl
-theorem RL_apply₂ (y : AdelicLevi K m) (i) : LeviPlaceProjection R y i = R _ (y i) := rfl
 theorem JL_mulSingle (i) (y : GLn (m i) 𝕜) : LeviEmbedding₂ J (Pi.mulSingle i y : LeviProductGL 𝕜 m) = Pi.mulSingle i (J _ y) := funext fun j => by
   by_cases e : j = i
   · subst e; simp [JL_apply₂]
@@ -412,10 +411,6 @@ include hQ
 theorem Q_J (g a) : Q (g * J _ a) = Q g := by
   obtain ⟨s, c, B, b, e⟩ := hQ.rep
   simp only [e, fun t => (b t).2.1]
-theorem Q_mem (g) {u} (hu : u ∈ finiteVectorTensor π) : Q g u ∈ finiteVectorTensor π := by
-  obtain ⟨s, c, B, b, e⟩ := hQ.rep
-  simp only [e, LinearMap.sum_apply, LinearMap.smul_apply]
-  exact Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ _ ((b t).2.2.1 u hu)
 include hE
 theorem Q_J' (x g a) : Q (x * (J _ a * g)) = Q (x * g) := by
   have e : g = g * (J _ (R _ g))⁻¹ * J _ (R _ g) := by simp

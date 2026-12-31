@@ -133,23 +133,6 @@ theorem kop_mem_neg {q : ℕ} {f : AlexanderSpanierCochain₂ S D Λ q} (hf : f 
     kernelOperator₂ φ f ∈ neg Λ Γ (Set.univ : Set (S × D)) q :=
   ⟨kop_mem_invt₂ hφ hf.1, kop_mem_van φ hφ.row hf.2⟩
 
-theorem kop_mem_cpt {q : ℕ} {f : AlexanderSpanierCochain₂ S D Λ q} (hf : f ∈ cpt Λ Γ (Set.univ : Set (S × D)) q) :
-    kernelOperator₂ φ f ∈ cpt Λ Γ (Set.univ : Set (S × D)) q := by
-  obtain ⟨C, hC, -, hf⟩ := ArithmeticGroupCohomology.DiagonalVanishingSplitting.mem_cpt.1 hf
-  refine ArithmeticGroupCohomology.DiagonalVanishingSplitting.mem_cpt.2 ⟨{p | ∃ τ, φ p.1 τ ≠ 0 ∧ (τ, p.2) ∈ C}, ⟨?_, fun σ => ?_⟩, Set.subset_univ _,
-    kop_mem_invt₂ hφ hf.1, fun p hp => ?_⟩
-  · refine (hC.1.biUnion fun τ _ => hφ.col τ).subset ?_
-    rintro _ ⟨p, ⟨τ, hτ, hp⟩, rfl⟩
-    exact Set.mem_biUnion ⟨(τ, p.2), hp, rfl⟩ hτ
-  · have : {x | (σ, x) ∈ {p : S × D | ∃ τ, φ p.1 τ ≠ 0 ∧ (τ, p.2) ∈ C}} =
-        ⋃ τ ∈ {τ | φ σ τ ≠ 0}, {x | (τ, x) ∈ C} := by ext x; simp
-    rw [this]
-    exact (hφ.row σ).isCompact_biUnion fun τ _ => hC.2 τ
-  · refine eventually_kop_eq_zero φ hφ.row fun τ hτ => hf.2 (τ, p.2) fun ⟨γ, hγ⟩ => hp ⟨γ, ?_⟩
-    refine ⟨γ • τ, ?_, hγ⟩
-    show φ (γ • p.1) (γ • τ) ≠ 0
-    rw [hφ.inv]; exact hτ
-
 end grp
 end ArithmeticGroupCohomology.CochainClassMaps
 end

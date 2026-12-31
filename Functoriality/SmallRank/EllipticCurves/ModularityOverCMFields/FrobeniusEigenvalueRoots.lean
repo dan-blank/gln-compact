@@ -87,8 +87,6 @@ open PolarisedDeformation (kp)
 noncomputable section
 namespace ModularityOverCMFields.FrobeniusEigenvalueRoots
 
-lemma conj_of_cc {c : G} (h : IsComplexConjugation₄ c) : PolarisedDeformation.GreenbergWilesCohomology.Conj c := h
-
 lemma nf_of {K : Fld} (h : FiniteDimensional ℚ K) : NumberField K :=
   { to_charZero := inferInstance, to_finiteDimensional := h }
 

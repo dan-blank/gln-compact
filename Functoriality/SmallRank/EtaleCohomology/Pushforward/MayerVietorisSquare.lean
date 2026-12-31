@@ -16,14 +16,6 @@ def DerivedArrowOver.AcycOn {T T' A A' : SmallScheme₂} {f : T' ⟶ T} {n : ℤ
     φ'.comp (DerivedArrowOver.cartesianArrow i K) (i' ≫ f) n h.symm = (DerivedArrowOver.cartesianArrow i' K').comp φ (i' ≫ f) n → φ'.Acyc
 
 namespace DerivedArrowOver
-theorem comp_eq_comp_iff_of_eq {Y₁ Y₂ : SmallScheme₂} {f₁ : X ⟶ Y₁} {g₁ : Y₁ ⟶ Z} {f₂ : X ⟶ Y₂} {g₂ : Y₂ ⟶ Z}
-    {n₁ m₁ n₂ m₂ k : ℤ} {K : D Λ X} {L₁ : D Λ Y₁} {L₂ : D Λ Y₂} {M : D Λ Z} (φ₁ : DerivedArrowOver f₁ n₁ K L₁)
-    (ψ₁ : DerivedArrowOver g₁ m₁ L₁ M) (φ₂ : DerivedArrowOver f₂ n₂ K L₂) (ψ₂ : DerivedArrowOver g₂ m₂ L₂ M) {fg fg' : X ⟶ Z} (e : fg = fg')
-    (h₁ : f₁ ≫ g₁ = fg) (h₂ : f₂ ≫ g₂ = fg) (hk₁ : n₁ + m₁ = k) (hk₂ : n₂ + m₂ = k) :
-    φ₁.comp ψ₁ fg k h₁ hk₁ = φ₂.comp ψ₂ fg k h₂ hk₂ ↔
-      φ₁.comp ψ₁ fg' k (h₁.trans e) hk₁ = φ₂.comp ψ₂ fg' k (h₂.trans e) hk₂ := by
-  subst e; rfl
-
 theorem isCartesianOfDegree_of_comp_left3e {f : X ⟶ Y} {m : ℤ} {A B : D Λ X} {C : D Λ Y} {α : DerivedArrowOver (𝟙 X) 0 A B}
     (hα : α.IsCartesianOfDegree) {ψ : DerivedArrowOver f m B C} {f' : X ⟶ Y} (h : 𝟙 X ≫ f = f')
     (H : (α.comp ψ f' m h (zero_add m)).IsCartesianOfDegree) : ψ.IsCartesianOfDegree := by

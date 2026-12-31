@@ -133,7 +133,6 @@ theorem jk_tr_eq_one (k : ℕ) (y : RP F → ℝ) (z : Pt F) : jk k (tr y) z = 1
 theorem realEmbedding_matrix_mul (γ δ : GL (Fin 2) F) : re2 (γ * δ) = re2 γ * re2 δ := by
   funext w; simp [re2, map_mul]
 theorem realEmbedding_matrix_one : re2 (1 : GL (Fin 2) F) = 1 := by funext w; simp [re2]
-theorem realEmbedding_matrix_inv (γ : GL (Fin 2) F) : re2 γ⁻¹ = (re2 γ)⁻¹ := by funext w; simp [re2, map_inv]
 theorem det_realEmbedding_eq (γ : GL (Fin 2) F) (w : RP F) : (re2 γ w).val.det = reE w γ.val.det := by
   show ((GeneralLinearGroup.map (reE w) γ).val).det = _
   simp [GeneralLinearGroup.map, Matrix.det_fin_two]

@@ -85,9 +85,6 @@ def TT : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (n n' : ℕ) (bad :
   Disjoint T.S bad ∧ ∀ K : ℕ, ∃ l l' : ArithProgressionWeights k, (∀ φ, l.c φ = 0 ∧ l'.c φ = 0 ∧ K ≤ l.st φ ∧ (2 * n + 1) * l.st φ ≤ l'.st φ) ∧
   ∀ τ τ', Tw T l τ → Tw T' l' τ' → HilbertNinetyTowerProperty T.S {cf τ (Nat.succ_pos _), cf τ' (Nat.succ_pos _)} →
     ∃ σ : CF k, IsWeakTensorParahoricOutside T.S (cf τ (Nat.succ_pos _)) (cf τ' (Nat.succ_pos _)) σ
-def DefiniteUnitaryGlobalisation : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (n : ℕ) (T : Types k (2 * n + 1)) (l : ArithProgressionWeights k) (v : Pl k)
-  (a : Cl (ptV k v)), IsUnramifiedCMField k → 1 ≤ n → (2 * n + 1).Prime → (∀ φ, 1 ≤ l.st φ) → Split v → v ∉ T.S → Cu a → dm a ≤ 2 * n + 1 →
-  ∃ τ, Tw T l τ ∧ (∀ w, Split w ∨ (τ.loc w).Sph) ∧ ∃ z R, supp (localComponentClass τ v) = tw (nu _ z) a ::ₘ R ∧ PS R
 end AutomorphicTensorProduct
 end
 end

@@ -355,8 +355,6 @@ instance : AddCommGroup (FunctionsModuleViaRingEquiv ι Γ) := inferInstanceAs (
 instance : Module L (FunctionsModuleViaRingEquiv ι Γ) := Module.compHom (Γ → ℂ) ι.toRingHom
 def FunctionsModuleViaRingEquiv.un {ι : L ≃+* ℂ} (x : FunctionsModuleViaRingEquiv ι Γ) : Γ → ℂ := x
 theorem cl_smul (c : L) (x : FunctionsModuleViaRingEquiv ι Γ) : (c • x).un = ι c • x.un := rfl
-theorem cl_add (x y : FunctionsModuleViaRingEquiv ι Γ) : (x + y).un = x.un + y.un := rfl
-
 def heckeOperatorOnFunctions : LevelHeckeFunctions K → Module.End L (FunctionsModuleViaRingEquiv ι Γ) := fun g =>
   { toFun := fun x => hk K (rt Γ) g.1 x.un
     map_add' := fun x y => map_add (hk K (rt Γ) g.1) x.un y.un
@@ -380,8 +378,6 @@ def mkB (f : Γ → ℂ) : Big K ι := f
 @[simp] theorem un_mkB_eq_self (f : Γ → ℂ) : un (mkB K ι f) = f := rfl
 theorem underlyingFunction_injective : Function.Injective (un : Big K ι → Γ → ℂ) := fun _ _ h => h
 theorem underlyingFunction_add (x y : Big K ι) : un (x + y) = un x + un y := rfl
-theorem underlyingFunction_zero : un (0 : Big K ι) = 0 := rfl
-
 theorem big_gen (g : LevelHeckeFunctions K) (x : Big K ι) :
     un ((FreeAlgebra.ι L g : RR K L) • x) = hk K (rt Γ) g.1 (un x) := by
   rw [heckeModuleOf_generator_smul]; rfl
@@ -405,9 +401,6 @@ def heckeStableSubmodule (Y : Submodule ℂ (Γ → ℂ)) (hY : ∀ g : LevelHec
     | add a b ha hb => rw [add_smul]; exact Y.add_mem (ha _ hx) (hb _ hx)
 
 variable {K ι}
-theorem mem_heckeStableSubmodule {Y : Submodule ℂ (Γ → ℂ)} {hY} {x : Big K ι} : x ∈ heckeStableSubmodule K ι Y hY ↔ un x ∈ Y :=
-  Iff.rfl
-
 theorem isSimpleModule_heckeStableSubmodule {Y : Submodule ℂ (Γ → ℂ)} (hY : ∀ g : LevelHeckeFunctions K, ∀ x ∈ Y, hk K (rt Γ) g.1 x ∈ Y)
     (hne : Y ≠ ⊥) (hs : ∀ W ≤ Y, (∀ φ, HFn K φ → ∀ x ∈ W, hk K (rt Γ) φ x ∈ W) → W = ⊥ ∨ W = Y) :
     IsSimpleModule (RR K L) (heckeStableSubmodule K ι Y hY) := by

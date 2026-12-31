@@ -407,11 +407,6 @@ theorem unit_of_mk {x : PadicHodge.OE E} (h : Ideal.Quotient.mk (maximalIdeal (P
   exact h (Ideal.Quotient.eq_zero_iff_mem.2 ((mem_maximalIdeal _).2 hx))
 
 omit [FiniteDimensional ℚ_[l] E] in
-theorem frobeniusMatrix_map₂ {k : Type} [CommRing k] (f : PadicHodge.OE E →+* k) (μ : Fin n → ℕ)
-    (U : Matrix (Fin n) (Fin n) (PadicHodge.OE E)) : (weightScaledMatrix l μ μ U).map f = weightScaledMatrix l μ μ (U.map f) := by
-  ext i j; simp [weightScaledMatrix]
-
-omit [FiniteDimensional ℚ_[l] E] in
 theorem frobeniusMatrix_map_algHom {k : Type} [CommRing k] [Algebra ℤ_[l] k] (f : PadicHodge.OE E →ₐ[ℤ_[l]] k) (μ : Fin n → ℕ)
     (U : Matrix (Fin n) (Fin n) (PadicHodge.OE E)) : (weightScaledMatrix l μ μ U).map f = weightScaledMatrix l μ μ (U.map f) := by
   ext i j; simp [weightScaledMatrix]

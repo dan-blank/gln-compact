@@ -329,9 +329,6 @@ lemma skew_conj (g : GL RankFourIndex F) (hg : IsUni g) (E : Matrix RankFourInde
     _ = _ := by rw [hgs]; simp only [Matrix.mul_assoc]
 
 
-lemma splitForm_apply_dual (i k : RankFourIndex) : Sfm F i k = if k = dualIndex i then 1 else 0 := by
-  rcases k with k | k <;> rcases i with i | i <;> simp [Sfm, dualIndex, Matrix.one_apply, eq_comm]
-
 lemma eq_opp_iff (i k : RankFourIndex) : i = dualIndex k ↔ k = dualIndex i := by
   constructor <;> rintro rfl <;> rw [dualIndex_dualIndex₂]
 
@@ -563,11 +560,6 @@ theorem decArc_of (hD : TDecay) (hMon : DiscMonodromyDichotomy₂ F) (hP : Unipo
 theorem uniformArcDecay_of_arcEstimates (_hDisc : MajorantGrowthAlongDisc F) (hMon : DiscMonodromyDichotomy₂ F) (_hWitt : WittIsotropicSubspaceIsCusp₂ F) (_hHt : THtInf F) (_hSieg : TSiegA F)
     (hP : UnipotentDiscEstimates F) : TDecArcU F :=
   decArc_of decayA hMon hP
-
-theorem decArcA (hDisc : MajorantGrowthAlongDisc F) (hMon : DiscMonodromyDichotomy₂ F) (hWitt : WittIsotropicSubspaceIsCusp₂ F) (hHt : THtInf F) (hSieg : TSiegA F)
-    (hP : UnipotentDiscEstimates F) : TDecArc F := by
-  obtain ⟨c₁, hc₁, h⟩ := uniformArcDecay_of_arcEstimates hDisc hMon hWitt hHt hSieg hP
-  exact fun Γ Λ n hA => ⟨c₁, hc₁, h Γ Λ n hA⟩
 
 end UniformisedCompactification
 end
@@ -1126,10 +1118,6 @@ lemma blocks_rows (D ζ : Matrix (Fin 2) (Fin 2) ℂ) :
 lemma act_mul (A B : Matrix RankFourIndex RankFourIndex F) (Z : Frame₃ F) : actF (A * B) Z = actF A (actF B Z) := by
   funext w
   simp [actF, Matrix.map_mul, Matrix.mul_assoc]
-
-lemma act_one (Z : Frame₃ F) : actF (1 : Matrix RankFourIndex RankFourIndex F) Z = Z := by
-  funext w
-  simp [actF, Matrix.map_one]
 
 lemma frame_aff {β : F} {b : InfinitePlace F → ℝ} (hb : ∀ w : InfinitePlace F, w.embedding β = Complex.I * b w)
     (g : Matrix RankFourIndex RankFourIndex F) (δ : BoundaryDatum F) (u : ℂ) :

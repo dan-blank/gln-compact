@@ -36,10 +36,6 @@ def OneOf : Prop := BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne 
 def ExactCuspidalBaseChange : Prop := ∀ (F K : Fld) [NumberField F] [IsTotallyReal F] [NumberField K] [IsTotallyReal K] (h : F ≤ K) (π : UC F),
   π.1.1.Prime → (∃ φ, ∃ z ∈ π.1.2.inf φ, z.re ≠ 0) → ∃ π' : UC K, π'.1.1 = π.1.1 ∧ WBC h {TotallyRealFunctoriality.ofUnitaryCusp π} {TotallyRealFunctoriality.ofUnitaryCusp π'} ∧
     TotallyRealAndCMFunctoriality.IsRes h (TotallyRealAndCMFunctoriality.cuspidalLocalParameters π) (TotallyRealAndCMFunctoriality.cuspidalLocalParameters π')
-def PrimeRankAutomorphicBaseChange : Prop := ∀ (m : ℕ) (F K : Fld) [NumberField F] [IsTotallyReal F] [NumberField K] [IsTotallyReal K] (h : F ≤ K)
-  (τ : Cusp F (Fin m)) (hm : m.Prime), τ.IsRegularAlgebraic → τ.dual = τ → ∃ τK : Cusp K (Fin m), τK.IsRegularAlgebraic ∧ τK.dual = τK ∧
-    WBC h {cf τ hm.pos} {cf τK hm.pos} ∧ ∀ (u : τ.Unitary), ∃ u' : τK.Unitary,
-      TotallyRealAndCMFunctoriality.IsRes h (TotallyRealAndCMFunctoriality.cuspidalLocalParameters ⟨⟨m, τ⟩, hm.pos, u⟩) (TotallyRealAndCMFunctoriality.cuspidalLocalParameters ⟨⟨m, τK⟩, hm.pos, u'⟩)
 end
 section
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -54,76 +50,6 @@ def BaseChangeTransferStatement : Prop := UnramifiedParameterSatakeMatch → Iso
 def CuspidalBaseChangeConclusion : Prop := Tr → Mod → DnF → Up → (∀ (F K : Fld) [NumberField F] [IsTotallyReal F] [NumberField K] [IsTotallyReal K]
   [Algebra F K], Inc F K → R6c F K) → BaseChangeCuspidalPrimeRank
 end
-end CyclicBaseChange
-end
-end
-section
-open NumberField IsDedekindDomain Filter
-open scoped Classical
-set_option linter.unusedVariables false
-noncomputable section
-namespace CyclicBaseChange
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct
-namespace UnitaryDualIsobaric
-theorem ex_re {F : Fld} [NumberField F] {m : ℕ} (hm : 2 ≤ m) (τ : Cusp F (Fin m)) (ra : τ.IsRegularAlgebraic) :
-    ∃ φ, ∃ z ∈ τ.inf φ, z.re ≠ 0 := by
-  obtain ⟨a, ha⟩ := ra
-  obtain ⟨φ⟩ : Nonempty (F →+* ℂ) := inferInstance
-  let i0 : Fin m := ⟨0, by omega⟩
-  let i1 : Fin m := ⟨1, by omega⟩
-  have hle : a φ i1 ≤ a φ i0 := (ha φ).1 (by simp [i0, i1, Fin.le_def])
-  by_contra hc
-  push Not at hc
-  have mem : ∀ i, -((a φ i : ℂ) + rhoB m i) ∈ τ.inf φ := fun i => by
-    rw [(ha φ).2]
-    exact Multiset.mem_map.2 ⟨i, Finset.mem_univ_val i, rfl⟩
-  have h0 := hc φ _ (mem i0)
-  have h1 := hc φ _ (mem i1)
-  have key : -((a φ i1 : ℂ) + rhoB m i1) - -((a φ i0 : ℂ) + rhoB m i0) = ((a φ i0 - a φ i1 + 1 : ℤ) : ℂ) := by
-    simp [rhoB, i0, i1]
-    ring
-  have := congrArg Complex.re key
-  rw [Complex.sub_re, h0, h1, sub_zero, Complex.intCast_re] at this
-  have h2 : a φ i0 - a φ i1 + 1 = 0 := by exact_mod_cast this.symm
-  omega
-theorem dual_singleton_cuspForm {k : Fld} [NumberField k] {n : ℕ} (τ : Cusp k (Fin n)) (p : 0 < n) :
-    dualI ({cf τ p} : AutomorphicTensorProduct.Isob k) = {cf τ.dual p} := Multiset.map_singleton _ _
-theorem infinitesimalChar_singleton_cuspForm {k : Fld} [NumberField k] {n : ℕ} (τ : Cusp k (Fin n)) (p : 0 < n) (φ : k →+* ℂ) :
-    isobaricInfinitesimalCharacter ({cf τ p} : AutomorphicTensorProduct.Isob k) φ = τ.inf φ := Multiset.singleton_bind _ _
-theorem dual_of {k : Fld} [NumberField k] {n : ℕ} {τ : Cusp k (Fin n)} {p : 0 < n}
-    (e : ({cf τ.dual p} : AutomorphicTensorProduct.Isob k) = {cf τ p}) : τ.dual = τ := by
-  have := Multiset.singleton_inj.1 e
-  have := congrArg Subtype.val this
-  exact eq_of_heq (Sigma.mk.inj this).2
-theorem unit_dual {k : Fld} [NumberField k] {n : ℕ} {τ : Cusp k (Fin n)} (u : τ.Unitary) : τ.dual.Unitary :=
-  u.elim fun s h => ⟨-s, by simp [h.1], τ.cen_dual h.2⟩
-theorem unit_one {k : Fld} [NumberField k] {n : ℕ} {τ : Cusp k (Fin n)} {p : 0 < n} (u : τ.Unitary) :
-    AutomorphicTensorProduct.Unit ({cf τ p} : AutomorphicTensorProduct.Isob k) := fun π h => by
-  rw [Multiset.mem_singleton.1 h]
-  exact u
-end UnitaryDualIsobaric
-open UnitaryDualIsobaric
-theorem primeRankAutomorphicBaseChange_holds (I : AutomorphicTensorProduct.In) (f : BcF) (i : InfinitesimalCharacterBaseChange₂) (t : ExactCuspidalBaseChange) : PrimeRankAutomorphicBaseChange := by
-  intro m F K _ _ _ _ h τ hm ra sd
-  have u : τ.Unitary := sd_unit τ sd
-  obtain ⟨π', e, w, r⟩ := t F K h ⟨⟨m, τ⟩, hm.pos, u⟩ hm (ex_re hm.two_le τ ra)
-  obtain ⟨⟨m', τK⟩, p', uK⟩ := π'
-  obtain rfl : m' = m := e
-  have w' : WBC h {cf τ hm.pos} {cf τK hm.pos} := w
-  have ua := unit_one (p := hm.pos) u
-  have ub := unit_one (p := hm.pos) uK
-  refine ⟨τK, ?_, ?_, w', fun _ => ⟨uK, r⟩⟩
-  · obtain ⟨a, ha⟩ := ra
-    refine ⟨fun φ => a (φ.comp (incl h)), fun φ => ⟨(ha _).1, ?_⟩⟩
-    have := i.1 F K h _ _ ua ub w' φ
-    rw [infinitesimalChar_singleton_cuspForm, infinitesimalChar_singleton_cuspForm] at this
-    rw [this, (ha _).2]
-  · have d := (f F K h).2.2.1 _ _ ua ub w'
-    rw [dual_singleton_cuspForm, dual_singleton_cuspForm, sd] at d
-    refine dual_of (p := hm.pos) (I.smo K _ _ (unit_one (unit_dual uK)) ub ?_)
-    filter_upwards [d, w'] with v a b
-    rw [a, b]
 end CyclicBaseChange
 end
 end

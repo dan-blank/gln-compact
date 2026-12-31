@@ -209,7 +209,6 @@ def IsSmoothStableAtPlace.lv (h : IsSmoothStableAtPlace V j) (X : SquareMatrix�
   toFun ψ := ⟨lieDerivativeAlong j X ψ.1, h.st _ ψ.2 _⟩
   map_add' a b := Subtype.ext (lie_add (h.sm _ a.2) (h.sm _ b.2) _)
   map_smul' a b := Subtype.ext (lie_smul _ _ _ _)
-theorem IsSmoothStableAtPlace.restrictedLieDeriv_val₂ (h : IsSmoothStableAtPlace V j) (X) (ψ : V) : (h.lv X ψ).1 = lieDerivativeAlong j X ψ.1 := rfl
 theorem IsSmoothStableAtPlace.add (h : IsSmoothStableAtPlace V j) (X Y) : h.lv (X + Y) = h.lv X + h.lv Y :=
   LinearMap.ext fun ψ => Subtype.ext (lie_addX (h.sm _ ψ.2) X Y)
 theorem IsSmoothStableAtPlace.smul (h : IsSmoothStableAtPlace V j) (c : ℝ) (X) : h.lv (c • X) = (c : ℂ) • h.lv X :=

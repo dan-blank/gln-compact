@@ -123,8 +123,6 @@ namespace LocalComponentCharacters
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLCohomologyData F E q N m Λ}
 theorem cc (w : Pl F) : cP (E := F) (cP (E := F) w) = w := AutomorphyLiftingStatement.cPl_cPl w
-theorem conjPlace_inj {a b : Pl F} (h : cP (E := F) a = cP (E := F) b) : a = b := by
-  rw [← cc a, h, cc]
 theorem conjPlace_of_mem_Y (hU : U.Ok) {w : Pl F} (hw : w ∈ U.Y) : cP (E := F) w ∈ U.Y ∧ cP (E := F) w ≠ w ∧ w ∉ UnitaryTraceFormula.ovP F l :=
   hU.cj U.Y (by simp) w hw
 theorem conjPlace_of_mem_Xs (hU : U.Ok) {w : Pl F} (hw : w ∈ U.Xs) : cP (E := F) w ∈ U.Xs ∧ cP (E := F) w ≠ w ∧ w ∉ UnitaryTraceFormula.ovP F l :=
@@ -153,8 +151,6 @@ theorem not_mem_and_ne_of_mem_Js (hU : U.Ok) {w : Pl F} (hw : w ∈ U.Js) : w �
   have h2 := (hU.js _ h.2.1).2.2
   rw [e, cc] at h2
   exact h2 rfl
-theorem level_eq_maximalCompact_of_mem_Js (hU : U.Ok) {w : Pl F} (hw : w ∈ U.Js) : U.J w = TameTaylorWilesSystems.Kx w 2 :=
-  J_k hU (not_mem_and_ne_of_mem_Js hU hw).1 (not_mem_and_ne_of_mem_Js hU hw).2.1 (not_mem_and_ne_of_mem_Js hU hw).2.2.1 (not_mem_and_ne_of_mem_Js hU hw).2.2.2
 theorem degOne_of_mem_Js₂ (hU : U.Ok) {w : Pl F} (hw : w ∈ U.Js) : DegOne l w := (hU.spl w (hU.js w hw).1).1
 theorem mem_J {g : GLa F 2} (hg : g ∈ prodGL U.J) (w : Pl F) : localComponentGL w g ∈ U.J w :=
   Subgroup.mem_comap.1 (Subgroup.mem_iInf.1 hg w)
@@ -213,7 +209,6 @@ def c1 (hU : U.Ok) : prodGL U.J →* PolarisedDeformation.DiamondGroupRing E q N
 def levelUnitCharacter (hU : U.Ok) : prodGL U.J →* (PolarisedDeformation.DiamondGroupRing E q N)ˣ := (c0 hU).toHomUnits
 def GL2ProductLevel (hU : U.Ok) : Level (Aco E q N m) (GLa F 2) :=
   ⟨prodGL U.J, MonoidHom.toHomUnits ((ofA (E := E) (q := q) (N := N) (m := m)).toMonoidHom.comp (c0 hU * c1 hU))⟩
-theorem LM_K (hU : U.Ok) : (GL2ProductLevel hU).K = prodGL U.J := rfl
 theorem LM_chi (hU : U.Ok) {g : GLa F 2} (hg : g ∈ prodGL U.J) :
     (GL2ProductLevel hU).chi g = ofA (localPsiProduct U g * algebraMap (OE E) _ ((detCharacterProduct U g : (OE E)ˣ) : OE E) * algebraMap (OE E) _ (jsG U g)) := by
   unfold Level.chi
@@ -751,9 +746,6 @@ variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLCohomology
 theorem one_rev {R : Type} [CommRing R] (i j : Fin 2) :
     (1 : Matrix (Fin 4) (Fin 4) R) (Fin.natAdd 2 j.rev) (Fin.natAdd 2 i.rev) = (1 : Matrix (Fin 2) (Fin 2) R) i j := by
   fin_cases i <;> fin_cases j <;> simp [Fin.rev, Fin.natAdd]
-theorem one_apply_rev_rev_fin_two {R : Type} [CommRing R] (i j : Fin 2) :
-    (1 : Matrix (Fin 2) (Fin 2) R) j.rev i.rev = (1 : Matrix (Fin 2) (Fin 2) R) i j := by
-  fin_cases i <;> fin_cases j <;> simp [Fin.rev]
 theorem pos_bd (a b : Fin 4) : -3 ≤ fsPos a - fsPos b := by
   fin_cases a <;> fin_cases b <;> simp [fsPos]
 theorem valued_entry_le_of_inP {w : Pl F} {X : Matrix (Fin 4) (Fin 4) (Fv w)} (h : InP w (4 * m) X) (a b : Fin 4) :

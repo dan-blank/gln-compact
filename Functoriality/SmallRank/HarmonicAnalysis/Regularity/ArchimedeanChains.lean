@@ -134,11 +134,8 @@ def cM : Matrix ι ι R →* Matrix ι ι (R × B) where
       exact this.symm
 variable (B) in
 def inG : GL ι R →* GL ι (R × B) := Units.map (cM B)
-theorem matL_archimedean_inclusion (u : GL ι R) : matL (inG B u) = fun i j => u.val i j := rfl
 theorem pF_inG_eq_one (u : GL ι R) : pF (inG B u) = 1 := Units.ext (Matrix.ext fun i j => rfl)
 theorem archimedean_proj_inclusion (u : GL ι R) : pI (inG B u) = u := Units.ext (Matrix.ext fun i j => rfl)
-theorem inclusion_archimedean_proj {y : GL ι (R × B)} (h : pF y = 1) : inG B (pI y) = y :=
-  p_ext (archimedean_proj_inclusion _) ((pF_inG_eq_one _).trans h.symm)
 theorem continuous_archimedean_inclusion : Continuous (inG B : GL ι R → _) :=
   Continuous.units_map _ (continuous_matrix fun i j => (continuous_apply_apply i j).prodMk continuous_const)
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra in

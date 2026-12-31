@@ -87,7 +87,6 @@ theorem Jg_mul_iT (x : G K n) : LongWeylElement₂ K n * iT x = adelicOuterInvol
   rw [star_eq_longWeylElement_conj_inverseTranspose, mul_assoc _ (LongWeylElement₂ K n), Jg_mul_self, mul_one]
 theorem dualWhittaker_mul (W : G K n → ℂ) (t g : G K n) : dualWhittaker₃ W (t * g) = W (adelicOuterInvolution t * (LongWeylElement₂ K n * iT g)) := by
   rw [dualWhittaker_apply, RankinSelbergTheory.adelicInvTranspose_mul, ← mul_assoc, Jg_mul_iT, mul_assoc]
-theorem inv_Jg_eq_self : (LongWeylElement₂ K n)⁻¹ = LongWeylElement₂ K n := inv_eq_of_mul_eq_one_left Jg_mul_self
 theorem archimedeanHeight_antidiagonal_invTranspose_le (g : G K n) : hI (LongWeylElement₂ K n * iT g) ≤ hI g := by
   have x : jG (LongWeylElement₂ K n * iT g) = SymplecticTransfer.Jn n _ * SymplecticTransfer.invTranspose (jG g) := by rw [map_mul, jG_Jg_eq_Jn, jG_iT_eq_invT]
   have h1 : nI (LongWeylElement₂ K n * iT g) ≤ nI g⁻¹ := archimedeanNorm_le_of_entries fun i j => ⟨j, i.rev, by

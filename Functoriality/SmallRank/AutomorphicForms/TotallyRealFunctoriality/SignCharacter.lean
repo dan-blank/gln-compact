@@ -161,11 +161,6 @@ open CharactersWithLocalConditions AutomorphicTensorProduct BaseChangeAndInducti
 theorem prod_tt {α M : Type} [CommMonoid M] (A : Multiset α) (f : α → M) : ∏ i : A, f i = (A.map f).prod := by
   conv_rhs => rw [← Multiset.map_univ_coe A, Multiset.map_map]
   rfl
-theorem sum_tt {α β : Type} (A : Multiset α) (f : α → Multiset β) : ∑ i : A, f i = A.bind f := by
-  have : ∑ i : A, f i = (A.map f).sum := by
-    conv_rhs => rw [← Multiset.map_univ_coe A, Multiset.map_map]
-    rfl
-  rw [this]; rfl
 theorem mprod_comm {α ι M : Type} [CommMonoid M] (A : Multiset α) (s : Finset ι) (f : α → ι → M) :
     (A.map fun a => ∏ x ∈ s, f a x).prod = ∏ x ∈ s, (A.map fun a => f a x).prod := by
   induction A using Multiset.induction_on with

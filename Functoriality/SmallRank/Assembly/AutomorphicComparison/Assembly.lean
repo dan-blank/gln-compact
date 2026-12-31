@@ -189,7 +189,6 @@ end AutomorphicComparison
 end
 section
 namespace AutomorphicComparison
-theorem stReal : StReal := stReal_of exists_ramified_local_factors
 theorem linkA : AutomorphicComparisonImplication :=
   automorphicComparisonImplication_of exists_ramified_local_factors stNice stNonVan stSecond stConv fun _ _ _ _ h => mem_parabolicInducedSpace.1 h
 end AutomorphicComparison

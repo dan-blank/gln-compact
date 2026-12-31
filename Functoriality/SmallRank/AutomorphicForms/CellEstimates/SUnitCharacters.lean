@@ -250,10 +250,6 @@ theorem exists_chars_finset (S : Finset (FinitePrime F)) (n N : ℕ) :
   rw [Fintype.card_piFinset, Finset.prod_const, Finset.card_univ, card_genIx, pow_mul N]
   exact Nat.pow_le_pow_left hR _
 
-theorem finite_chars (S : Finset (FinitePrime F)) (n : ℕ) (Y : ℝ) :
-    {θ : AddChar (Fin n → SIntegerRing₂ S) ℂ | cond θ ≠ ⊥ ∧ (Ideal.absNorm (cond θ) : ℝ) ≤ Y}.Finite := by
-  obtain ⟨T, hT, -⟩ := exists_chars_finset S n ⌊Y⌋₊
-  exact T.finite_toSet.subset fun θ hθ => (hT θ).2 ⟨hθ.1, Nat.le_floor hθ.2⟩
 end CellEstimates
 end
 end

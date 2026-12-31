@@ -24,65 +24,13 @@ section
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 theorem unitaryIso_refl (π : Cusp K (Fin n)) : LocalHarmonicAnalysis.CuspIsometricEquivalent π π :=
   ⟨π.1, LinearMap.id, π.ne, le_rfl, π.rinv, fun _ h => ⟨h, fun _ => rfl⟩, fun _ _ _ _ _ _ => rfl⟩
-theorem tw_tw (π : Cusp K (Fin n)) (z z' : ℂ) : (π.twAbs z).twAbs z' = π.twAbs (z + z') := Subtype.ext (by
-  rw [Cusp.twAbs_val, Cusp.twAbs_val, Cusp.twAbs_val, ← Submodule.map_comp]
-  congr 1; ext f g
-  simp [mulFn, Complex.cpow_add _ _ (idelicNorm_ne_zero _)]; ring)
 theorem tw_zero (π : Cusp K (Fin n)) : π.twAbs 0 = π := Subtype.ext (by
   rw [Cusp.twAbs_val]
   convert Submodule.map_id π.1
   ext f g; simp [mulFn])
-theorem unitaryCusp_pair_eq_of_twAbs_eq {a b : UC K × ℝ} (h : b.1.1.1 = a.1.1.1) (e : a.1.1.2.twAbs a.2 = h ▸ b.1.1.2.twAbs b.2) : a = b := by
-  obtain ⟨⟨⟨n, π⟩, hn, s, s0, hs⟩, x⟩ := a
-  obtain ⟨⟨⟨n', π'⟩, hn', s', s0', hs'⟩, x'⟩ := b
-  obtain rfl : n' = n := h
-  replace e : π.twAbs x = π'.twAbs x' := e
-  have c := congrArg Complex.re ((π.twAbs x).cen_unique (π.cen_twAbs x hs) (e ▸ π'.cen_twAbs x' hs'))
-  have d := dK_pos (K := K)
-  obtain rfl : x = x' := by
-    simp [s0, s0'] at c
-    rcases c with (c | c) | c
-    · exact c
-    · omega
-    · exact absurd c hn.ne'
-  have := congrArg (·.twAbs (-x)) e
-  simp only [tw_tw, add_neg_cancel, tw_zero] at this
-  subst this; rfl
 end
-theorem ex_fin {α : Type} (S : Multiset α) : ∃ (r : ℕ) (a : Fin r → α), S = Finset.univ.val.map a := by
-  induction S using Quotient.inductionOn with
-  | h l => exact ⟨_, l.get, by rw [Fin.univ_val_map, List.ofFn_get]; rfl⟩
 end Lt
 open Lt CharactersWithLocalConditions
-theorem isobaricStrongMultiplicityOne_of_flath (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (F : FlathTheorem) (B : T.LocalComponentsAdmissible) (M : LocalHarmonicAnalysis.MultiplicityOne₃) (J : JacquetShalikaIsobaricClassification) : JacquetShalikaStrongMultiplicityOne := by
-  intro k _ S S' h
-  have key : ∀ (r : ℕ) (a : Fin r → UC k × ℝ), ∀ᶠ v in cofinite, ∃ t : ∀ i, Fin (a i).1.1.1 → ℂ,
-      (∀ i, HeckeM (((a i).1.1.2.twAbs (a i).2).loc v) (t i)) ∧
-      sat (isobaricSumParameter (Finset.univ.val.map a) v) = ∑ i, ms (t i) := fun r a => by
-    filter_upwards [eventually_all.2 fun i => (F k _ ((a i).1.1.2.twAbs (a i).2)).unr] with v hv
-    have l := fun i => B k _ ((a i).1.1.2.twAbs (a i).2) v
-    choose z h1 _ h3 using fun i => hecke_ex W P (x := ptV k v) (l i).1.1 (hv i _ (l i).1)
-    refine ⟨_, h1, ?_⟩
-    simp only [← h3]
-    rw [isobaricSumParameter, Multiset.bind_map, sat, Multiset.map_bind]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have l' := B k _ (a i).1.1.2 v
-    rw [← rec_iso (x := ptV k v) P (l'.2.2.2.2.1 _).1 ((l i).2.2.1 _ (l'.2.2.2.2.1 _)), rec_tw W P l'.1.1,
-      ← add_zero ((a i).2 : ℂ), twistParameter_real_add]
-    congr 2
-    refine ((Multiset.map_congr rfl fun c _ => ?_).trans (Multiset.map_id _)).symm
-    simp [tw1, twistIrr_zero]
-  obtain ⟨r, a, rfl⟩ := ex_fin S
-  obtain ⟨r', a', rfl⟩ := ex_fin S'
-  have H := (h.and (key r a)).and (key r' a')
-  obtain ⟨e, he⟩ := J k r r' _ _ (fun i => (a i).1.1.2.twAbs (a i).2) (fun i => (a' i).1.1.2.twAbs (a' i).2)
-    (fun i => (a i).1.2.1) (fun i => (a' i).1.2.1) (by
-      have : Infinite (AdelicSymplecticBasics.Pl k) := inferInstance
-      obtain ⟨v, ⟨e, t, -, e1⟩, t', -, e2⟩ := H.exists
-      simpa [Multiset.card_sum] using congrArg Multiset.card (e1.symm.trans (e.trans e2)))
-    (H.mono fun v ⟨⟨e, t, h1, e1⟩, t', h2, e2⟩ => ⟨t, t', h1, h2, e1.symm.trans (e.trans e2)⟩)
-  rw [← Multiset.map_univ_val_equiv e, Multiset.map_map]
-  exact Multiset.map_congr rfl fun i _ => let ⟨h, u⟩ := he i; unitaryCusp_pair_eq_of_twAbs_eq h (M _ _ _ _ u)
 theorem Lt.nz (C3 : CogdellRankinSelbergNonvanishing) {K : SymmetricPowerDeduction.TotallyRealSubfield} {n m : ℕ} {π : Cusp K.K (Fin n)} {π' : Cusp K.K (Fin m)} {P Pd ε}
     (m0 : 0 < m) (mn : m ≤ n) (u : π.Unitary) (u' : π'.Unitary)
     (h : ∀ v, HasPairLAndEpsilonFactors (π.loc v) (π'.loc v) (psi (pt K v)) (P v) (Pd v) (ε v)) {Q f} (F : RankinSelbergFunctionalEquation₅ π π' P Pd ε Q f)

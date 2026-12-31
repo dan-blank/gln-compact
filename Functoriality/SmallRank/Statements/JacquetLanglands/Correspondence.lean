@@ -10,8 +10,6 @@ def ForAllDefiniteFinitelySplit (P : ∀ (F : CharactersWithLocalConditions.Fld)
   ∀ (F : CharactersWithLocalConditions.Fld) [NumberField F] [IsTotallyReal F] (Q : Quat F), 1 < Module.finrank ℚ F → P F Q
 def QuaternionToGL2Transfer : Prop := ForAllDefiniteFinitelySplit fun _ _ Q => ∀ σ, Const Q.Γ σ → ¬ FactorsThroughDet σ → ∃ π, IsJacquetLanglandsTransfer σ π
 def GL2ToQuaternionTransfer : Prop := ForAllDefiniteFinitelySplit fun F _ Q => ∀ π : Cusp F (Fin 2), IsWeightTwo π → ∃ σ, Const Q.Γ σ ∧ ¬ FactorsThroughDet σ ∧ IsJacquetLanglandsTransfer σ π
-def M1 : Prop := ForAllDefiniteFinitelySplit fun _ _ Q => ∀ σ σ', Const Q.Γ σ → Const Q.Γ σ' → ¬ FactorsThroughDet σ →
-  (∀ᶠ v in cofinite, ∃ ρ, Loc σ v ρ ∧ Loc σ' v ρ) → σ = σ'
 end QuaternionJacquetLanglands
 end
 end
@@ -42,7 +40,6 @@ variable (F) in
 def aD (c : ℝ) : RealCenterTimesFiniteGL2 F := (Multiplicative.ofAdd fun _ => 2 * c, 1)
 def Quat.Gam (c : ℝ) : Subgroup (RealCenterTimesFiniteGL2 F) := Q.rat.range ⊔ Subgroup.zpowers (aD F c)
 def IntegralLevelAwayFrom (S : Finset (Pl F)) : Subgroup (FiniteAdelicGL2 F) := productLevelSubgroup fun v => if v ∈ S then ⊥ else ⊤
-def atV (τ : Rp (FiniteAdelicGL2 F)) (v : Pl F) : Rp (GLv (Fin 2) v) := ⟨τ.Y, τ.π.comp (localToFiniteAdelicGL2 v)⟩
 def IsLocalComponentOfRep (τ : Rp (FiniteAdelicGL2 F)) (v : Pl F) (ρ : Rp (GLv (Fin 2) v)) : Prop := ρ.Good ∧
   ∃ j : ρ.Y →ₗ[ℂ] τ.Y, j ≠ 0 ∧ ∀ g y, j (ρ.π g y) = τ.π (localToFiniteAdelicGL2 v g) (j y)
 def Model {Γ : Type} [Group Γ] (σ : Submodule ℂ (Γ → ℂ)) (τ : Rp Γ) (j : τ.Y →ₗ[ℂ] (Γ → ℂ)) : Prop :=

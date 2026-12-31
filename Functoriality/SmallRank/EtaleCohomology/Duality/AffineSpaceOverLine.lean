@@ -405,11 +405,6 @@ theorem openPushforwardConstructible_of_finiteness (hT : TensorDataExists Λ) (h
   obtain ⟨T⟩ := hT
   exact openPushforwardConstructible_of_biduality T (fm1 T) (fm2 T (fm1 T)) hCD hPF stGeo (stBidOpen T (fm1 T) (fm2 T (fm1 T)) hCD)
     (stBidP_of k T hCD hB hC hS hN hN' hL hF)
-theorem weakLefschetzOfVanishing_of_finiteness (hT : TensorDataExists Λ) (hCD : ConstructibleComplexCalculus Λ) (hB : StBasic Λ) (hC : StCover Λ) (hS : ClosedPointSupportedSheaves Λ) (hN : ConstructibleIffNoetherian Λ)
-    (hN' : NoetherianObjectLocal Λ) (hL : StLimHom Λ) (hF : StFin Λ l) (hPF : StPushFin Λ) : ProjectivePairStatement Λ l := by
-  obtain ⟨T⟩ := hT
-  exact v4_core T (fm1 T) (fm2 T (fm1 T)) (stBidOpen T (fm1 T) (fm2 T (fm1 T)) hCD) hCD
-    (stDual_of k hCD hB hC hS hN hN' hL hF hPF) (stPure Λ l k)
 end EtaleDuality
 end
 end

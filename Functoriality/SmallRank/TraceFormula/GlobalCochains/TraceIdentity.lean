@@ -96,7 +96,6 @@ def SpecLoc : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E
     (∀ i, r₁ ≤ r i) →
     ∑ i, ‖R i u - (r i : ℂ) • u‖ + ∑ p, ‖opFin d _ (hkP d J V (MvPolynomial.X p)) u - t p • u‖ ≤ δ₀ →
     ∃ B ∈ 𝒟, ∀ p : V × Fin (n + 1), ‖t p - ev p.1.1 (n + 1) (p.2 + 1) (AutomorphicTensorProduct.satI B p.1.1)‖ ≤ ε
-def SpecBdOf : Prop := TwistedTraceFormula.S.JointFunctionalCalculusExists → TwistedTraceFormula.S.PartBd → PlaceIso2 → ResComm → (∀ N, @ResYEx N) → SpecLoc → SpecBd
 end TwistedTraceFormula
 end
 end
@@ -143,7 +142,6 @@ def C4b : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [I
           (hP V (P ^ m) φ)) -
         SimpleTraceFormula.finiteRankTrace₃ (I * SimpleTraceFormula.opR d.g.μf M (hP V (P ^ m) φ ∘ e0 E (n + 1)))‖ ≤
         CA * C ^ m * Real.exp (-(A * T)) + C₂ * (1 + T) ^ k * η ^ m
-def SpecBdOf2 : Prop := TwistedTraceFormula.S.JointFunctionalCalculusExists → TwistedTraceFormula.S.PartBd → PlaceIso2 → ResComm → (∀ N, @ResYEx N) → SpecLoc → SpecBd2
 end TwistedTraceFormula
 end
 end
@@ -181,18 +179,6 @@ def CuspDec : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E
   ∀ Aexp : ℝ, 0 < Aexp → ∃ CA : ℝ, ∀ (T : ℝ), 1 ≤ T → ∀ Mh : (L2A d).E →L[ℂ] (L2A d).E,
     IsMul d (fun x => Real.sqrt (1 - TwistedTraceFormula.C.FT h2 χ T x)) Mh →
     HilbertSchmidtNormSqLe ((Pc.comp A).comp (cwL (IxC E n δ) Mh)) (CA * Real.exp (-(Aexp * T)))
-def CuspTr : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) (d : LatticeDatumChoices E n) (l : AlgebraicWeight₂ (A0 E n))
-  (M : AutomorphicComparison.Rp (FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)))) (i : M.Y →ₗ[ℂ] _) (I : Module.End ℂ M.Y) (μ : Measure (GC (n + 1))),
-  μ.IsHaarMeasure → (∀ s : (A0 E n).I → Set (GC (n + 1)), (∀ i, MeasurableSet (s i)) → d.μG (Set.univ.pi s) = ∏ i, μ (s i)) →
-  UnitaryLift.Unr E → TwistedSetting (A0 E n) d.g (symP (n + 1) (A0 E n).I) (cfP l.hw) 1 (fun i g => (l.ξ i g).trace) →
-  IsHarm d.g (cfP l.hw) 1 M i I →
-  ∀ (B : ∀ i, GC (n + 1) → CochainMatrix (n + 1) (Fin (l.d i) × Fin (l.d i))) (φ : SimpleTraceFormula.GF E (n + 1) → ℂ)
-    (Iθ : (L2A d).E ≃ₗᵢ[ℂ] (L2A d).E) (Pc A : GlobalCochainSpace d (fun i => Fin (l.d i) × Fin (l.d i)) →L[ℂ] _),
-    (∀ i, HtOne (UnitaryBaseChange.Wt.generalLinearCoefficientSystem (l.hw i)) μ (B i)) → SimpleTraceFormula.IsLocallyConstantCompactSupport₂ φ → SimpleTraceFormula.IsCompositionOperator ∅ d.g.hD d.g.θ Iθ → IsCuspidalProjection d Pc →
-    opB d μ B (φ ∘ e0 E (n + 1)) A →
-    ∃ T : GlobalCochainSpace d (fun i => Fin (l.d i) × Fin (l.d i)) →L[ℂ] _,
-      (∀ c, T c = sIG d (fun i => UnitaryBaseChange.Wt.generalLinearCoefficientSystem (l.hw i)) (cwL _ Iθ.toContinuousLinearEquiv.toContinuousLinearMap (A (Pc c)))) ∧
-      SimpleTraceFormula.HasTr T (SimpleTraceFormula.finiteRankTrace₃ (I * SimpleTraceFormula.opR d.g.μf M (φ ∘ e0 E (n + 1))))
 end TwistedTraceFormula
 end
 end

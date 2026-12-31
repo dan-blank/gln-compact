@@ -139,9 +139,6 @@ theorem sfin {X : Type} [MeasurableSpace X] (μ : Measure X) [SigmaFinite μ] : 
 
 theorem mat_rationalEmbedding (g : GG n E) : UnitaryLift.mat (rationalPointsToAdelic₂ g) = (UnitaryLift.mat g).map (φK E) := rfl
 
-theorem rationalEmbedding_injective₃ : Function.Injective (rationalPointsToAdelic₂ (E := E) (n := n)) := fun g h e => Subtype.ext (Units.ext (by
-  ext a b; exact (φK E).injective (congrFun₂ (congrArg (fun g => UnitaryLift.mat g) e) a b)))
-
 theorem rationalEmbedding_mem_NG_iff {x : GG n E} : rationalPointsToAdelic₂ x ∈ OddUnitaryBorelRadical n (AdeleRingProduct E) ↔ x ∈ OddUnitaryBorelRadical n E := by
   refine ⟨fun h => UnitaryConverseTheorem.UnipotentIntegralDecay.AdelicUnitaryBasics.mem_NG_iff_rad.2 fun a b e => (φK E).injective ?_, fun h => UnitaryConverseTheorem.UnipotentIntegralDecay.AdelicUnitaryBasics.mem_NG_iff_rad.2 fun a b e => ?_⟩
   · have := UnitaryConverseTheorem.UnipotentIntegralDecay.AdelicUnitaryBasics.mem_NG_iff_rad.1 h a b e

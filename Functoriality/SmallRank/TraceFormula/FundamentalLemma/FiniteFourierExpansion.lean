@@ -349,15 +349,8 @@ def UnitaryUnitSubgroup (a b : F) (A : Type) [CommRing A] [Algebra F A] : Subgro
 
 lemma mem_normOneUnits {t : (QuadraticBaseChange₂ a b A)ˣ} : t ∈ UnitaryUnitSubgroup a b A ↔ star (t : QuadraticBaseChange₂ a b A) * t = 1 := Iff.rfl
 
-lemma TT_eq : TT a b A = UnitaryUnitSubgroup a b A := by
-  apply le_antisymm
-  · exact (Subgroup.closure_le _).2 fun t ht => ht
-  · intro t ht; exact Subgroup.subset_closure ht
-
 lemma T0_le : T0 a b A ≤ UnitaryUnitSubgroup a b A :=
   (Subgroup.closure_le _).2 fun t ht => ht.1
-
-lemma T0_le_TT : T0 a b A ≤ TT a b A := TT_eq (a := a) (b := b) (A := A) ▸ T0_le
 
 def lmul (t : (QuadraticBaseChange₂ a b A)ˣ) : QuadraticBaseChange₂ a b A ≃ₗ[F] QuadraticBaseChange₂ a b A where
   toFun x := (t : QuadraticBaseChange₂ a b A) * x
@@ -371,8 +364,6 @@ def lmul (t : (QuadraticBaseChange₂ a b A)ˣ) : QuadraticBaseChange₂ a b A �
       simp only [Algebra.mul_smul_comm, smul_add]
   left_inv x := by simp [← mul_assoc]
   right_inv x := by simp [← mul_assoc]
-
-lemma lmul_apply (t : (QuadraticBaseChange₂ a b A)ˣ) (x : QuadraticBaseChange₂ a b A) : lmul (F := F) t x = (t : QuadraticBaseChange₂ a b A) * x := rfl
 
 lemma bU_mul_mul_of_mem_Un (lam : A →ₗ[F] F) (h : A) {t : (QuadraticBaseChange₂ a b A)ˣ} (ht : t ∈ UnitaryUnitSubgroup a b A) (x y : QuadraticBaseChange₂ a b A) :
     bU lam h ((t : QuadraticBaseChange₂ a b A) * x) ((t : QuadraticBaseChange₂ a b A) * y) = bU lam h x y := by
@@ -1364,23 +1355,6 @@ theorem root_integral (hc : lam c ≠ 0) (h : LF F q ϖ) (X : A) (hX : Algebra.a
   rw [← Polynomial.aeval_def, ← Polynomial.aeval_map_algebraMap F, AdjoinRoot.aeval_eq, AdjoinRoot.mk_eq_zero]
   exact minpoly.dvd F _ Pz
 
-
-theorem exists_ann (hc : lam c ≠ 0) (h : LF F q ϖ) (X : A) (hX : Algebra.adjoin F {X} = ⊤)
-    (hi : IsIntegral (oF F) X) (H0 : ∀ y ∈ MonogenicOrder (F := F) X, ‖lam (c * y)‖ ≤ 1) (hl : ‖lam c‖ = 1) :
-    ∃ p : (oF F)[X], p.Monic ∧ aeval (ProjectedMultiplication hc X) (p.map (algebraMap (oF F) F)) = 0 := by
-  have hst := fun m (hm : m ∈ MM hc X) => MM_stable_of_forall_mem_RX hc h X H0 hl hm
-  have : Module.Finite (oF F) (MM hc X) := Module.Finite.iff_fg.2 ((RX_fg_of_isIntegral h X hi).map _)
-  let f : Module.End (oF F) (MM hc X) := ((ProjectedMultiplication hc X).restrictScalars (oF F)).restrict (p := MM hc X) (q := MM hc X) hst
-  obtain ⟨p, hpm, hp0⟩ := LinearMap.exists_monic_and_aeval_eq_zero (M := MM hc X) (oF F) f
-  refine ⟨p, hpm, ?_⟩
-  have hle : Cy hc X ≤ LinearMap.ker (aeval (ProjectedMultiplication hc X) (p.map (algebraMap (oF F) F))) := by
-    unfold Cy; rw [Submodule.span_le]; rintro _ ⟨j, rfl⟩
-    show (aeval (ProjectedMultiplication hc X) (p.map (algebraMap (oF F) F))) ((ProjectedMultiplication hc X ^ j) (pr hc X)) = 0
-    have := aeval_restrict hc X hst p ⟨_, pow_mem_projectedModule hc h X H0 hl j⟩
-    rw [this, hp0]; rfl
-  ext w
-  have : w ∈ Cy hc X := by rw [Cy_eq_top_of_adjoin_eq_top hc X hX]; trivial
-  simpa using hle this
 
 end UnitaryTraceFormula.SelfDualFunctionalCount
 end

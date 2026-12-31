@@ -78,8 +78,6 @@ theorem gen (l : ℕ) [Fact l.Prime] {M : ℕ} (hM : 1 ≤ M) (n u : ℕ) (j : Q
   change DworkFamily.rd _ = DworkFamily.rd _ * DworkFamily.rd _
   rw [mul_O hM hp hl h0 hg hh, DworkFamily.rd, DworkFamily.rd, DworkFamily.rd, map_mul]
 
-theorem dworkFibres_rank_vanishing (l : ℕ) [Fact l.Prime] {M : ℕ} (hM : 1 ≤ M) (n u : ℕ) (j : Qb →+* Ql l) (hp : DworkFamily.Par (M + 1) n u)
-    (hl : ¬ l ∣ M + 1) (h0 : T.FermatFibreRankVanishing l hM n u j) : T.SmoothDworkFibreRank l hM n u j := DworkGenericSpecialisation.dwork_rank_vanishing_of_fermat hM hp hl h0
 end DworkFamily.G
 end
 end
@@ -394,9 +392,6 @@ theorem gal_of_om₂ (hp : DworkFamily.Par₂ (M + 1) n u) {σ : G} {a : ZMod (M
   | add x y _ _ hx hy => rw [map_add, hx, hy]
   | inv x _ hx => rw [map_inv₀, hx]
   | mul x y _ _ hx hy => rw [map_mul, hx, hy]
-section plc
-variable {t0 : Qb} (p : MoretBaillyTheory.PlaceOverPoint₂ t0)
-end plc
 variable (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l)
 theorem exists_bs_eq_some_of_finrank {X : Scheme.{0}} {A : Act M X} {r : ℕ}
     (s : Sys₂ l n u (Lat l X r) (fun ξ => pb l (A.h ξ) r) (fun b => pb l (A.p b) r))
@@ -752,9 +747,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 noncomputable section
 namespace DworkFamily.G
-namespace T
-open DworkFibreRepresentation
-end T
 open DworkGenericSpecialisation in
 theorem gen₂ (l : ℕ) [Fact l.Prime] {M : ℕ} (hM : 1 ≤ M) (n u : ℕ) (j : Qb →+* Ql l) (hp : DworkFamily.Par₂ (M + 1) n u)
     (hl : ¬ l ∣ M + 1) (h0 : T.FermatFibreRankVanishing l hM n u j) : T.GenericFibreFields l hM n u j := by

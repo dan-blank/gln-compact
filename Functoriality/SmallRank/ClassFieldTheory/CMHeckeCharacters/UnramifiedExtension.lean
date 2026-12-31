@@ -12,7 +12,6 @@ namespace UnitaryTraceFormula.UnramifiedReciprocity
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 variable (E) in
 def cM : FiniteAdeles₄ E →* FiniteAdeles₄ E := (UnitaryLift.cA E).c.toRingHom.toMonoidHom
-theorem cM_apply (y : FiniteAdeles₄ E) : cM E y = (UnitaryLift.cA E).c y := rfl
 variable (E) in
 def cI : IdeleGroup₃ E →* IdeleGroup₃ E := MonoidHom.mk' (fun x => ((x.1.1, fun i => uC (x.1.2 i)), Units.map (cM E) x.2)) fun a b =>
   Prod.ext (Prod.ext rfl (funext fun i => map_mul _ _ _)) (map_mul _ _ _)

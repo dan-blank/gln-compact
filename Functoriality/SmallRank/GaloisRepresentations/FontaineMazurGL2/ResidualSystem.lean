@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.Defs
 import Functoriality.SmallRank.GaloisRepresentations.ModularityWeightTwo.BigImage
 import Functoriality.SmallRank.EllipticCurves.GaloisImage.Defs
 import Functoriality.SmallRank.EllipticCurves.GaloisImage.SplitPrimes
-import Functoriality.SmallRank.GaloisRepresentations.ModularityWeightTwo.StableLattice
 section
 open scoped Matrix Pointwise Classical nonZeroDivisors
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField Polynomial

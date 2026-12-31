@@ -443,7 +443,6 @@ theorem IsSubgroupEquivariant.typ {T} (e : IsSubgroupEquivariant G0 π τ T) {x}
 theorem IsSubgroupEquivariant.ann {T} (e : IsSubgroupEquivariant G0 π τ T) (hs' : Smooth τ) {x} (h : x ∈ ann ρ π hs k) : T x ∈ ann ρ τ hs' k :=
   (mem_ann k hs').2 fun y y' => by
     rw [← e.act hs hs' (ρ.co_cc k y y') (ρ.co_supp y y'), (mem_ann k hs).1 h, map_zero]
-theorem typ_self_eq_top : typ ρ ρ.π = ⊤ := eq_top_iff.2 fun y _ => IsSubgroupEquivariant.apply_mem_typ_of_Eq0 (T := LinearMap.id) (fun _ _ _ => rfl) y
 include k in
 theorem invariant_typ : Inv π (typ ρ π) := fun h x hx => typ_le_of_forall_mem (A := (typ ρ π).comap (π h)) (fun T e y => by
   have := IsSubgroupEquivariant.apply_mem_typ_of_Eq0 (π := π) (T := π h ∘ₗ T ∘ₗ ρ.π h⁻¹) (fun g hg z => by

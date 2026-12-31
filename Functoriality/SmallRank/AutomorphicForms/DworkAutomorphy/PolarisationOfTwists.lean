@@ -131,47 +131,5 @@ variable {l n : ℕ} [Fact l.Prime]
 def RemainingBadPlaces (l : ℕ) (D : Set (Ideal Zb)) (B : Finset ℕ) : Set (Ideal Zb) :=
   {P | P.IsMaximal ∧ ¬ Off B P ∧ P ∉ D ∧ (l : Zb) ∉ P}
 
-theorem top_ex (hQU : T.GrothendieckQuasiUnipotence) (hFl : PolarisedDeformation.K.Fl) {L' : Fld} {Vl R' : Rep n (Ol l)} {D : Set (Ideal Zb)} {B : Finset ℕ}
-    (fd : Fd L') (rV : IsRep (Gal L') Vl) (rR : IsRep (Gal L') R') (lB : l ∈ B)
-    (hD : ∀ P ∈ D, P.IsMaximal ∧ ¬ Off B P ∧ (l : Zb) ∉ P) (iD : ∀ P ∈ D, ∀ g ∈ Gal (kp L'), g • P ∈ D)
-    {q : ℕ} (q0 : 0 < q) :
-    ∃ K, FieldTower₃ L' K ∧ Fd K ∧ (∀ P ∈ D, Spl K P ∧ loc K P = loc L' P) ∧
-      (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Spl K P ∧ loc K P = loc L' P) ∧
-      ∀ P ∈ RemainingBadPlaces l D B, Spl K P ∧ loc K P ≤ Gal (cyc q) ∧ (∀ g ∈ loc K P, red R' g = 1) ∧
-        ∀ x ∈ Ine P ⊓ Gal K, IsNilpotent ((gen Vl x).val - 1) ∧ IsNilpotent ((gen R' x).val - 1) := by
-  have lp : l.Prime := Fact.out
-  have fL := fd.1.fd
-  have hZ : ∀ P ∈ RemainingBadPlaces l D B, P.IsMaximal ∧ ¬ Off B P ∧ (l : Zb) ∉ P := fun P h => ⟨h.1, h.2.1, h.2.2.2⟩
-  obtain ⟨M, fM, hM⟩ := th2.sm_red_of_isRep rR
-  obtain ⟨N₁, f1, -, k1⟩ := exists_field_inertia_unipotent_uniform hQU hFl fL rV hZ
-  obtain ⟨N₂, f2, -, k2⟩ := exists_field_inertia_unipotent_uniform hQU hFl fL rR hZ
-  have fc := fd_cyc q0
-  obtain ⟨N₀, fN, nN, le, -⟩ := TensorProductLifting.big_normal (∅ : Finset ℕ) (fun _ => ⊥) (by simp)
-    (fd_sup (fd_sup fM fc) (fd_sup f1 f2))
-  have gN : GalOver ⊥ N₀ := ⟨bot_le, fun g _ h hh => nN g h hh⟩
-  have hS : ∀ P ∈ D ∪ {P : Ideal Zb | P.IsMaximal ∧ (l : Zb) ∈ P}, P.IsMaximal ∧ ¬ Off B P := by
-    rintro P (h | ⟨h, h'⟩)
-    · exact ⟨(hD P h).1, (hD P h).2.1⟩
-    · exact ⟨h, fun o => o l lB lp h'⟩
-  obtain ⟨K, t, fK, kS, kZ⟩ := tower hFl (S := D ∪ {P : Ideal Zb | P.IsMaximal ∧ (l : Zb) ∈ P}) (Z := RemainingBadPlaces l D B)
-    fd fN gN hS (fun P h => ⟨h.1, h.2.1⟩) (by
-      rintro P (h | ⟨h, h'⟩) g hg
-      · exact .inl (iD P h g hg)
-      · exact .inr ⟨LocalLiftingRing.smul_max g h, mh1.nat_mem_smul.2 h'⟩)
-  have leK : Gal K ≤ Gal L' := Gal_anti (mh1.le_of_fieldTower₃ t)
-  refine ⟨K, t, fK, fun P h => kS P (.inl h), fun P h h' => kS P (.inr ⟨h, h'⟩), fun P h => ?_⟩
-  have nS : P ∉ D ∪ {P : Ideal Zb | P.IsMaximal ∧ (l : Zb) ∈ P} := by
-    rintro (z | ⟨-, z⟩)
-    · exact h.2.2.1 z
-    · exact h.2.2.2 z
-  obtain ⟨sp, lo⟩ := kZ P h nS
-  have u1 : Gal N₀ ≤ Gal M := Gal_anti (le_sup_left.trans (le_sup_left.trans le))
-  have u2 : Gal N₀ ≤ Gal (cyc q) := Gal_anti (le_sup_right.trans (le_sup_left.trans le))
-  have u3 : Gal N₀ ≤ Gal N₁ := Gal_anti (le_sup_left.trans (le_sup_right.trans le))
-  have u4 : Gal N₀ ≤ Gal N₂ := Gal_anti (le_sup_right.trans (le_sup_right.trans le))
-  refine ⟨sp, lo.trans u2, fun g hg => hM g (leK hg.2) (u1 (lo hg)), fun x hx => ?_⟩
-  have xl : x ∈ loc K P := ⟨Ine_le_Dec P hx.1, hx.2⟩
-  exact ⟨k1 P h x ⟨⟨hx.1, leK hx.2⟩, u3 (lo xl)⟩, k2 P h x ⟨⟨hx.1, leK hx.2⟩, u4 (lo xl)⟩⟩
-
 end ClearedFamilyPolarisation
 end DworkFamily

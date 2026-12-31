@@ -228,10 +228,6 @@ def changeCategoryCoupleHom (n : ℕ) : Couple.Hom (algebraMap D.W (AmaxRing p))
     ((rO ha hc).resolutionCouple (onE (pt ι f) (AmaxModPowFunctor p n))) :=
   (((rT D ha).resolutionCoupleRestrict (TestObjectsToThickenings f D) (ThickeningModPowModule p D.W n)).comp ((φT D ha hc).resolutionCouplePullback (TestObjectsToThickenings f D ⋙ ThickeningModPowModule p D.W n))).comp
     ((rO ha hc).resolutionCoupleMapSemilinear (aP D n) (aP_semi D n))
-theorem changeCategoryCoupleHom_f (n q a : ℕ) (x) : (changeCategoryCoupleHom D ha hc n).f q a x =
-    FunctorExtGroup.semilinearMap₂ (aP D n) (aP_semi D n) (FunctorExtGroup.pb ((φT D ha hc).x a) (FunctorExtGroup.res (TestObjectsToThickenings f D) x)) := rfl
-theorem changeCategoryCoupleHom_e (n q : ℕ) (x) : (changeCategoryCoupleHom D ha hc n).e q 0 x =
-    cmp (TestObjectsToThickenings f D) (FreeAbelianFunctor.map (tT D ha hc)) (aP D n) (aP_semi D n) q x := rfl
 end
 end PerfectRingCohomology.CrystallinePoincareLemma.CrystallineGluing
 end

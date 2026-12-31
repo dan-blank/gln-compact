@@ -1,5 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
-import Functoriality.SmallRank.Assembly.ClosedImplications.Part23
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part36
 set_option linter.unusedSectionVars false
 section
@@ -245,13 +243,5 @@ theorem _root_.FurtherClosedImplications.DworkFamilyAutomorphy.X.T.quadDescent :
   have sd := (FurtherClosedImplications.DworkFamilyAutomorphy.X.QuadraticDescentSelfDual.self_dual hGA1) hn0 od hc hcc hcn hprod π u ε fε tε aε
   have bc := (FurtherClosedImplications.DworkFamilyAutomorphy.X.QuadraticDescentTwist.baseChange_of_ae_eq hGA1) hn0 hle π π' ae
   exact ⟨π, u, (FurtherClosedImplications.DworkFamilyAutomorphy.X.RegularAlgebraicDescent.regularAlgebraic_of_baseChange₄ hGA1) (Or.inr inferInstance) π π' u u' bc hra, sd, bc⟩
-end DworkFamily.X.T
-end
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace DworkFamily.X.T
-include hGA1 hCoh hCRe htwistedSpectral in
-theorem _root_.FurtherClosedImplications.DworkFamilyAutomorphy.X.T.fontaineMazurTotallyRealCyclotomic_holds : DworkFamily.FontaineMazurTotallyRealCyclotomic :=
-  DworkFamily.fontaineMazurTotallyRealCyclotomic_of_cm (FurtherClosedImplications.DworkFamilyAutomorphy.fontaineMazurRegular_holds hGA1 hCoh hCRe htwistedSpectral) cmQuad ((FurtherClosedImplications.DworkFamilyAutomorphy.X.T.quadDesc hGA1 htwistedSpectral) (FurtherClosedImplications.DworkFamilyAutomorphy.X.T.quadDescent hGA1) quadSign)
 end DworkFamily.X.T
 end

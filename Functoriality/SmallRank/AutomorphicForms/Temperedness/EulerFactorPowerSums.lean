@@ -8,7 +8,6 @@ namespace CMBaseChange
 open AutomorphicTensorProduct
 def pw (s : Multiset ℂ) (m : ℕ) : ℂ := (s.map (· ^ m)).sum
 theorem powerSum_cons₂ (a : ℂ) (s : Multiset ℂ) (m : ℕ) : pw (a ::ₘ s) m = a ^ m + pw s m := by simp [pw]
-theorem pw_zero_left (m : ℕ) : pw 0 m = 0 := by simp [pw]
 theorem powerSum_add₃ (s t : Multiset ℂ) (m : ℕ) : pw (s + t) m = pw s m + pw t m := by simp [pw]
 theorem powerSum_map_mul (c : ℂ) (s : Multiset ℂ) (m : ℕ) : pw (s.map (c * ·)) m = c ^ m * pw s m := by
   induction s using Multiset.induction_on with

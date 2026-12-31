@@ -1,8 +1,0 @@
-import Functoriality.TensorProducts.ExactParameter.Smoothness
-import Functoriality.TensorProducts.ExactParameter.BilinearMap
-import Functoriality.TensorProducts.ExactParameter.IrreducibleQuotient
-import Functoriality.TensorProducts.ExactParameter.LanglandsQuotient
-import Functoriality.TensorProducts.SphericalComponent.Main
-namespace FontaineMazurTheory
-theorem exactU : ExactU := asEx (asSl smL) existsIrreducibleSlotQuotient_holds localComponent_holds langlandsQuotient_holds
-end FontaineMazurTheory

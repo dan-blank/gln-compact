@@ -1705,7 +1705,6 @@ theorem uniformisationExists_holds₄ : UniformisationExists₃ := uniformisatio
 theorem uniformisationSurjective_holds₄ : UniformisationSurjective₄ := unSurj UnitarySimilitudeShimura.un
 theorem uniformisationRelationIff_holds₂ : UnIff := unIff' UnitarySimilitudeShimura.un0 UnitarySimilitudeShimura.un
 theorem existsCMPoint_holds : ExistsCMPoint := cmPt uniformisationSurjective_holds₄ UnitarySimilitudeShimura.un0
-theorem locEnd_holds : LocEnd := locEnd
 theorem isCorrU_of (ob : MiddleDegreeVanishing.HeckeCorrespondence.ObjAt) : IsHeckeCorrespondenceComplex := isCorrU (uniformisedHolomorphicIsogeny_of_exists uniformisationExists_holds₄) uniformisationRelationIff_holds₂ uniformisationSurjective_holds₄ uniformisationExists_holds₄ ob
 theorem uniformisationHolomorphicLifts_holds : UniformisationHolomorphicLifts := unHol _root_.UnitaryShimuraModels.Done.per object_baseChange_holds₂ uniformisationExists_holds₄ uniformisationSurjective_holds₄ uniformisationRelationIff_holds₂ entry levelStructureCalculus_holds₃ presOf presCmp
 theorem shimura_smooth_holds : SmU := shimura_smooth_of_orbitDense_of_invarianceOfDomain ⟨shEx, heckeMapEtale_of MiddleDegreeVanishing.SG.main_heckeMapsOverField, levelStructureCalculus_holds₃, entry, relCalc, uniformisationExists_holds₄, uniformisationSurjective_holds₄, uniformisationRelationIff_holds₂,

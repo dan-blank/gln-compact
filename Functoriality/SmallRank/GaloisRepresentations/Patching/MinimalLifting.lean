@@ -783,28 +783,6 @@ theorem compIrr {K : Fld} {P : Ideal Zb} (t : At l K P) (fE : FiniteDimensional 
   · exact n₁ (by rw [← ef x₁ σ₁ p₁]; exact w σ₁ z4)
   · exact n₂ (by rw [← ef' x₂ σ₂ p₂]; exact w σ₂ z5)
 
-theorem compDim {K : Fld} {P : Ideal Zb} (t : At l K P) (fE : FiniteDimensional ℚ_[l] E)
-    (u : IsUniv E (loc K P) ρb R ρ) {h : HodgeTateWeightFamily l} {I : Ideal R.R}
-    (q : IsQuot (loc K P) R ρ (PadicHodge.D.S K K P h) I) {N : ℕ}
-    (hN : ∀ 𝔮 ∈ I.minimalPrimes, quotientKrullDim R 𝔮 = (N + 1 : ℕ)) :
-    ∀ y ∈ V R I, IsGeometricallyIrreducibleSet R (Comp R I y) ∧ (N + 1 : ℕ) ≤ quotientKrullDim R (van R (Comp R I y)) := by
-  intro y hy
-  refine ⟨compIrr t fE u q y hy, ?_⟩
-  have := RingHom.ker_isPrime y
-  obtain ⟨𝔮, h𝔮, hle⟩ := Ideal.exists_minimalPrimes_le (show I ≤ RingHom.ker y from hy)
-  obtain ⟨W, hW, gW, yW, vW⟩ := ca1.gd fE h𝔮.1.1 (show y ∈ V R 𝔮 from hle)
-  have sub : W ⊆ Comp R I y := fun x hx =>
-    ⟨W, fun z hz => show I ≤ RingHom.ker z from h𝔮.1.2.trans (hW hz), gW, yW, hx⟩
-  rw [← hN 𝔮 h𝔮]
-  exact ca1.quotientKrullDim_antitone (le_trans (fun r hr => ca1.mem_van.2 fun x hx => ca1.mem_van.1 hr x (sub hx)) vW)
-
-theorem dimComp (hDE : PerfectRingCohomology.T.DimEq) : ∀ (n l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (E : Cf l)
-    (ρb : Rep n (kl l)) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep n R.R) (h : HodgeTateWeightFamily l) (I : Ideal R.R),
-    PerfectRingCohomology.UniversalLiftingRingData k P E ρb R ρ → IsQuot (loc k P) R ρ (PadicHodge.D.S k k P h) I →
-    ∀ y ∈ V R I, IsGeometricallyIrreducibleSet R (Comp R I y) ∧ (PerfectRingCohomology.dm n k P h + 1 : ℕ) ≤ quotientKrullDim R (van R (Comp R I y)) :=
-  fun n l _ k P E ρb R ρ h I s q =>
-    compDim s.at' s.fd s.univ q (hDE n l k P E ρb R ρ h I s q)
-
 end th2
 
 theorem l1 (hPA : GaloisPatchingTheorem) (hSY : MinimalTaylorWilesSystem) (hCI : C.CopIrr) (hRw : TameTaylorWilesSystems.T.InducedCharacterLiftingRing) (hBR : PerfectRingCohomology.T.BoxCrystallineQuotientExists)

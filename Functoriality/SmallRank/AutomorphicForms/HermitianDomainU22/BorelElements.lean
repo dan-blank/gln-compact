@@ -745,23 +745,6 @@ theorem fderiv_bound {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : 
   calc ‖fderiv ℂ f x v‖ ≤ M / R := hC
     _ = 4 * M / r * ‖v‖ := by rw [hR]; field_simp
 
-theorem hol_tsum {E ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ι → E → ℂ) (U : Set E)
-    (hf : ∀ i, DifferentiableOn ℂ (f i) U)
-    (hloc : ∀ z ∈ U, ∃ r > 0, ball z r ⊆ U ∧ ∃ u : ι → ℝ, Summable u ∧ ∀ i, ∀ x ∈ ball z r, ‖f i x‖ ≤ u i) :
-    DifferentiableOn ℂ (fun x => ∑' i, f i x) U := by
-  intro z hz
-  obtain ⟨r, hr, hU, u, hu, hb⟩ := hloc z hz
-  have hd : ∀ i, ∀ x ∈ ball z r, DifferentiableAt ℂ (f i) x := fun i x hx =>
-    (hf i x (hU hx)).differentiableAt (Filter.mem_of_superset (isOpen_ball.mem_nhds hx) hU)
-  have hs : (ball z (r / 2)) ⊆ ball z r := ball_subset_ball (by linarith)
-  have key := hasFDerivAt_tsum_of_isPreconnected (f := f) (f' := fun i x => fderiv ℂ (f i) x)
-    (u := fun i => 4 * u i / r) (hu.mul_left 4 |>.div_const r) isOpen_ball
-    (convex_ball z (r / 2)).isPreconnected
-    (fun i x hx => (hd i x (hs hx)).hasFDerivAt)
-    (fun i x hx => fderiv_bound (f i) z r (u i) hr (hd i) (hb i) x hx) (mem_ball_self (by linarith))
-    (Summable.of_norm_bounded hu fun i => hb i z (mem_ball_self hr)) (mem_ball_self (by linarith))
-  exact key.differentiableAt.differentiableWithinAt
-
 theorem hol_tsum' {E ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ι → E → ℂ) (U : Set E)
     (hloc : ∀ z ∈ U, ∃ r > 0, ∃ u : ι → ℝ, Summable u ∧
       ∀ i, ∀ x ∈ ball z r, DifferentiableAt ℂ (f i) x ∧ ‖f i x‖ ≤ u i) :
@@ -1208,48 +1191,6 @@ theorem termsCosetInvariant_of_unit (hU : PUnit F) : TermsCosetInvariant F := by
     fun γ hγ M Z => ?_⟩
   rw [planePairing_act, hD γ hγ]
   simp only [placeEmbeddingProduct, map_one, Finset.prod_const_one, one_mul]
-
-theorem eisensteinSeries_act_of_cosetInvariant {Γ : Subgroup (GL RankFourIndex F)} {L : Matrix RankFourIndex (Fin 2) F} {k : ℕ}
-    (hP : ∀ γ ∈ Γ, ∀ (M : Matrix RankFourIndex (Fin 2) F) Z, planeFramePairing₂ (γ.val * M) (actF γ.val Z) = planeFramePairing₂ M Z)
-    (hT : ∀ γ : Γ, ∀ s ∈ subspaceStabilizer Γ (spanL L), ∀ Z, planeFramePairing₂ ((γ * s).1.val * L) Z ^ k = planeFramePairing₂ (γ.1.val * L) Z ^ k)
-    (g : Γ) (Z : Frame₃ F) : poincareEisenstein Γ L k (actF g.1.val Z) = poincareEisenstein Γ L k Z := by
-  have h1 : ∀ q : Γ ⧸ subspaceStabilizer Γ (spanL L),
-      planeFramePairing₂ (q.out.1.val * L) (actF g.1.val Z) ^ k =
-        planeFramePairing₂ ((Quotient.out (g⁻¹ • q : Γ ⧸ subspaceStabilizer Γ (spanL L))).1.val * L) Z ^ k := by
-    intro q
-    obtain ⟨s, hs⟩ := QuotientGroup.mk_out_eq_mul (subspaceStabilizer Γ (spanL L)) (g⁻¹ * q.out)
-    have e1 : g⁻¹ • q = (QuotientGroup.mk (g⁻¹ * q.out) : Γ ⧸ subspaceStabilizer Γ (spanL L)) := by
-      rw [← smul_eq_mul, ← MulAction.Quotient.smul_mk, QuotientGroup.out_eq']
-    rw [e1, hs, hT _ _ s.2]
-    have e2 : g.1.val * ((g⁻¹ * q.out).1.val * L) = q.out.1.val * L := by
-      rw [← Matrix.mul_assoc, ← Units.val_mul, Subgroup.coe_mul, Subgroup.coe_inv, ← mul_assoc,
-        mul_inv_cancel, one_mul]
-    rw [← e2, hP g.1 g.2]
-  have key := Equiv.tsum_eq (MulAction.toPerm (α := Γ) (β := Γ ⧸ subspaceStabilizer Γ (spanL L)) g⁻¹)
-    (fun q => ((planeFramePairing₂ ((Quotient.out q).1.val * L) Z) ^ k)⁻¹)
-  simp only [MulAction.toPerm_apply] at key
-  unfold poincareEisenstein
-  rw [← key]
-  exact tsum_congr fun q => by rw [h1 q]
-
-theorem eisenstein_moderateGrowth_of_cosetInvariant (hE : TermsCosetInvariant F) (hC : TermsLocallySummableBound F) (hG : PGrowth F) : EisensteinModerateGrowth₂ F := by
-  intro hS Γ Λ n hA L hL k hk
-  obtain ⟨hT, hP⟩ := hE Γ Λ n hA L hL k hk
-  have hC' := hC Γ Λ n hA L hL k hk
-  refine ⟨⟨eis_hol hC', fun Z h _ hh => eisensteinSeries_homogeneous Γ L k Z h hh,
-    fun γ hγ Z _ => eisensteinSeries_act_of_cosetInvariant hP hT ⟨γ, hγ⟩ Z⟩, ?_⟩
-  obtain ⟨C, c, hCc⟩ := hG hS Γ Λ n hA L hL k hk
-  refine ⟨C, c, fun Z hZ H hH hv => ?_⟩
-  obtain ⟨U, hU', u, hu, hb⟩ := hC' Z hZ
-  have hsum : Summable fun q : Γ ⧸ subspaceStabilizer Γ (spanL L) => ‖((planeFramePairing₂ (q.out.1.val * L) Z) ^ k)⁻¹‖ :=
-    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun q => (hb q Z (mem_of_mem_nhds hU')).2) hu
-  have h1 : ‖poincareEisenstein Γ L k Z‖ ≤ ∑' q : Γ ⧸ subspaceStabilizer Γ (spanL L), ‖((planeFramePairing₂ (q.out.1.val * L) Z) ^ k)⁻¹‖ :=
-    norm_tsum_le_tsum_norm hsum
-  have hp : 0 ≤ petF Z ^ k := hk.1.pow_nonneg _
-  calc ‖poincareEisenstein Γ L k Z‖ ^ 2 * petF Z ^ k
-      ≤ (∑' q : Γ ⧸ subspaceStabilizer Γ (spanL L), ‖((planeFramePairing₂ (q.out.1.val * L) Z) ^ k)⁻¹‖) ^ 2 * petF Z ^ k := by
-        gcongr
-    _ ≤ C * H ^ c := hCc Z hZ H hH hv
 
 end UniformisedCompactification.EisensteinHermitianForm
 end

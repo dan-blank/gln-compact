@@ -683,12 +683,6 @@ theorem frm_one (D : Ad E F L ρb) {q} {Q : TaylorWilesData₂ E q} {C : Complet
     fun g _ => by simp [cj],
    fun P => (one_iff D).2 (by rw [rg_gm_algHom D u, (one_iff D).1 (hF.2.1 P)])⟩
 
-omit [Finite D.k] in
-theorem ent {X Y : Matrix (Fin a) (Fin a) D.k} {x y : D.k} (ha : 0 < a) (h : X + x • 1 = Y + y • 1)
-    (h' : X ⟨0, ha⟩ ⟨0, ha⟩ = Y ⟨0, ha⟩ ⟨0, ha⟩) : x = y := by
-  have := congrFun (congrFun h ⟨0, ha⟩) ⟨0, ha⟩
-  simpa [h'] using this
-
 theorem count1 (hW : PolarisedDeformation.D.TWb) (B : Bar D) (hR : Res F L T E ρb)
     (hs : GreenbergWilesCohomology.Setup l F D.k _ _ D.ad D.ad' D.B T) {q N : ℕ} {Q : TaylorWilesData₂ E q} {e} (hQ : Q.Ok F L T ρb N)
     (he : D.Prj Q e) {Rv : T → CompleteNoetherianLocalAlgebra E} {ρv C r γ f} (hL : AreUniversalLocalLifts L ρb Rv ρv)

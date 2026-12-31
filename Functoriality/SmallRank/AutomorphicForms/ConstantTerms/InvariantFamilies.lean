@@ -68,7 +68,6 @@ theorem blockEmbedding_in_parabolic (i x) : l.β.HasLeviComponent (Pi.mulSingle 
 def r' (l : Lev n) (i) (x : GL (l.β.B i) A) : GL (Fin (l.m i)) A :=
   Units.map (Matrix.reindexAlgEquiv A A (l.e i).toEquiv).toMulEquiv.toMonoidHom x
 theorem r'_val (i) (x : GL (l.β.B i) A) (a b) : (r' l i x).val a b = x.val ((l.e i).symm a) ((l.e i).symm b) := rfl
-theorem r'_inv (i) (x : GL (l.β.B i) A) : (r' l i x)⁻¹ = r' l i x⁻¹ := rfl
 theorem r_r' (i) (x : GL (l.β.B i) A) : l.r A i (r' l i x) = x :=
   Units.ext (Matrix.ext fun a b => by rw [r_val, r'_val]; simp)
 theorem V_step {X : Type} {f : GL (Fin n) A → X} (hf : ∀ u, l.β.HasLeviComponent (fun _ => 1) u → ∀ g, f (u * g) = f g) {i u0 v}

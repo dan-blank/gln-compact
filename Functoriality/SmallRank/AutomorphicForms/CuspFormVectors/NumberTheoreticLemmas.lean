@@ -61,50 +61,6 @@ def dual (ρ : H →* GL (Fin N) ℂ) : H →* GL (Fin N) ℂ where
     by rw [← transpose_mul, ← Units.val_mul, ← map_mul]; simp⟩
   map_one' := Units.ext (by simp)
   map_mul' a b := Units.ext (by simp only [_root_.mul_inv_rev, map_mul, Units.val_mul, transpose_mul])
-theorem dual_cont [TopologicalSpace H] [IsTopologicalGroup H] {ρ : H →* GL (Fin N) ℂ} (h : Continuous ρ) :
-    Continuous (dual ρ) := Units.continuous_iff.2
-  ⟨(Units.continuous_val.comp (h.comp continuous_inv)).matrix_transpose, (Units.continuous_val.comp h).matrix_transpose⟩
-theorem dual_one {ρ : H →* GL (Fin N) ℂ} {g : H} : dual ρ g = 1 ↔ ρ g = 1 := by
-  refine ⟨fun h => Units.ext ?_, fun h => Units.ext ?_⟩
-  · have : (ρ g).valᵀ = 1 := congrArg Units.inv h
-    simpa using this
-  · change (ρ g⁻¹).valᵀ = 1
-    simp [h]
-theorem dual_irr {ρ : H →* GL (Fin N) ℂ}
-    (hI : ∀ W : Submodule ℂ (Fin N → ℂ), (∀ σ, ∀ y ∈ W, (ρ σ).val *ᵥ y ∈ W) → W = ⊥ ∨ W = ⊤)
-    (V : Submodule ℂ (Fin N → ℂ)) (hV : ∀ σ, ∀ y ∈ V, (dual ρ σ).val *ᵥ y ∈ V) : V = ⊥ ∨ V = ⊤ := by
-  let W : Submodule ℂ (Fin N → ℂ) :=
-    { carrier := {w | ∀ v ∈ V, w ⬝ᵥ v = 0}
-      add_mem' := fun {a b} ha hb v hv => by rw [add_dotProduct, ha v hv, hb v hv, add_zero]
-      zero_mem' := fun v _ => zero_dotProduct v
-      smul_mem' := fun c a ha v hv => by rw [smul_dotProduct, ha v hv, smul_zero] }
-  rcases hI W (fun g w hw v hv => by
-    have h1 : w ⬝ᵥ (ρ g⁻¹⁻¹).valᵀ *ᵥ v = 0 := hw _ (hV g⁻¹ v hv)
-    rwa [inv_inv, dotProduct_mulVec, vecMul_transpose] at h1) with h | h
-  · right
-    by_contra hne
-    obtain ⟨f, hf, hk⟩ := V.exists_le_ker_of_lt_top (lt_top_iff_ne_top.2 hne)
-    have hw : (fun i => f (Pi.single i 1)) ∈ W := by
-      intro v hv
-      have h1 : f v = 0 := hk hv
-      rw [LinearMap.pi_apply_eq_sum_univ f v] at h1
-      rw [← h1]
-      simp only [dotProduct, smul_eq_mul]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [mul_comm]
-      congr 2
-      ext j
-      simp [Pi.single_apply, eq_comm]
-    rw [h] at hw
-    apply hf
-    ext i
-    simpa using congrFun ((Submodule.mem_bot ℂ).1 hw) i
-  · left
-    rw [Submodule.eq_bot_iff]
-    intro v hv
-    ext i
-    have hw : (Pi.single i 1 : Fin N → ℂ) ∈ W := by rw [h]; trivial
-    simpa using hw v hv
 end dual
 
 variable {K : Type} [Field K] [NumberField K] [Algebra F K]

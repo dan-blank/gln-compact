@@ -191,7 +191,6 @@ def Quad : Prop := ∀ (F : Type) [Field F] [NumberField F] (η : UC F), η.1.1 
     ∀ᶠ v in cofinite, (v.asIdeal.map (algebraMap (𝓞 F) (𝓞 K))).IsPrime → RamanujanSelberg.sat η v = {-1}
 def SatoTateOfModular : Prop := CyclicBaseChange.SatoTateGL2 → CyclicBaseChange.PrimeIdeal → RamanujanSelberg.Up → RamanujanSelberg.Dn → GoodModelsExist → WeightTwoIffInfinitesimalCharacter → Quad →
   ForAllTotallyRealCurves fun _ _ _ W => IsModularRepresentationForm W → ¬ IsOfCMType W → SatoTate W
-def TextbookModularityOfMain : Prop := Main → (ForAllTotallyRealCurves fun _ _ _ W => TotallyRealEllipticStatement.Modular W) → TotallyRealEllipticStatement.Main
 end TotallyRealModularity
 end
 end
@@ -992,7 +991,6 @@ theorem av_mul_rot (m : ℤ) (h) (α : ℝ) (g) : av j m h φ (g * j (rot α)) =
   refine intervalIntegral.integral_congr fun θ _ => ?_
   simp only [u, rot_add, map_mul, ← mul_assoc, ← exp_add]
   congr 2; push_cast; ring
-theorem av_eq_integral_rotation (m h) : av j m h φ = In fun θ => exp (-(m * θ * I)) • tr (j (rot θ)) (tr (j h) φ) := rfl
 variable [TopologicalSpace H] [IsTopologicalGroup H] {ι : Type} {J : ι → G2 ℝ →* H} {V : Set (H → ℂ)}
 theorem av_mem_tameS_and_casimir_eq_zero (cJ : ∀ i, Continuous (J i)) (c : PairwiseCommuting J) (T : IsLieClosedSmoothSet J V) (hφ : φ ∈ V) (i m h) :
     (∃ V', av (J i) m h φ ∈ V' ∧ IsLieClosedSmoothSet J V') ∧ ∀ i', (∀ g, casimir (lie (J i')) φ g = 0) →
@@ -1073,15 +1071,6 @@ theorem isCusp_av (h : IsCusp φ) {j : G2 ℝ →* G F} (cj : Continuous j) (m x
           ((cj.comp (continuous_expG _)).comp continuous_snd)).mul continuous_const))
 def Tame (φ : G F → ℂ) : Prop := ∃ V : Set (G F → ℂ), φ ∈ V ∧ ∀ ψ ∈ V, Continuous ψ ∧
   ∀ w hw, SmoothAt (jw w hw) ψ ∧ ∀ X, lie (jw w hw) X ψ ∈ V
-theorem tame_iff : Tame φ ↔ ∃ V, φ ∈ V ∧ IsLieClosedSmoothSet (fun w : AutomorphicRepresentationsGL.RP F => jw w.1 w.2) V := by
-  simp only [Tame, IsLieClosedSmoothSet, Subtype.forall]
-theorem avg (c : HasCasimirZero φ) (t : Tame φ) (w hw m h) : (av (jw w hw) m h φ = 0 ∨ HasCasimirZero (av (jw w hw) m h φ)) ∧
-    Tame (av (jw w hw) m h φ) ∧ ∀ (θ : ℝ) g, av (jw w hw) m h φ (g * jw w hw (rot θ)) = exp (m * θ * I) * av (jw w hw) m h φ g := by
-  obtain ⟨V, a, T⟩ := tame_iff.1 t
-  obtain ⟨⟨V', a', T'⟩, z⟩ := av_mem_tameS_and_casimir_eq_zero realPlace_embeddings_continuous_and_commute.1 realPlace_embeddings_continuous_and_commute.2 T a ⟨w, hw⟩ m h
-  refine ⟨or_iff_not_imp_left.2 fun ne => ⟨isCusp_av c.1 (realPlace_embeddings_continuous_and_commute.1 ⟨w, hw⟩) m h ne, fun z g => ?_, fun u hu =>
-    ⟨((T' _ a').2 ⟨u, hu⟩).1, z ⟨u, hu⟩ (c.2.2 u hu).2⟩⟩, tame_iff.2 ⟨V', a', T'⟩, av_mul_rot m h⟩
-  simp only [av, mul_assoc, c.2.1]
 end TotallyRealModularity.Lo
 end
 end

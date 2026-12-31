@@ -103,12 +103,6 @@ theorem IsoUp.comp (hf : IsoUp a f) (hg : IsoUp b g) : IsoUp (a * b) (g ∘ₗ f
   · obtain ⟨y, hy⟩ := hg.2 z
     obtain ⟨x, hx⟩ := hf.2 y
     exact ⟨x, by rw [LinearMap.comp_apply, hx, map_smul, hy, mul_smul]⟩
-theorem IsoUp.of_comp_left (hg : IsoUp b g) (h : IsoUp a (g ∘ₗ f)) : IsoUp (a * b) f := by
-  refine ⟨fun y e => ?_, fun z => ?_⟩
-  · rw [mul_comm, mul_smul, h.1 y (by rw [LinearMap.comp_apply, e, map_zero]), smul_zero]
-  · obtain ⟨x, hx⟩ := h.2 (g z)
-    have := hg.1 (f x - a • z) (by rw [map_sub, map_smul, ← hx]; exact sub_self _)
-    exact ⟨b • x, by rw [map_smul, mul_comm, mul_smul, ← sub_eq_zero, ← smul_sub, this]⟩
 theorem IsoUp.of_comp_right (hf : IsoUp b f) (h : IsoUp a (g ∘ₗ f)) : IsoUp (a * b) g := by
   refine ⟨fun y e => ?_, fun z => ?_⟩
   · obtain ⟨x, hx⟩ := hf.2 y
@@ -116,8 +110,6 @@ theorem IsoUp.of_comp_right (hf : IsoUp b f) (h : IsoUp a (g ∘ₗ f)) : IsoUp 
       map_zero]
   · obtain ⟨x, hx⟩ := h.2 z
     exact ⟨b • f x, by rw [map_smul, mul_comm, mul_smul]; exact congrArg _ hx⟩
-theorem IsoUp.kill_left (h : IsoUp a f) (k : Kill b N₂) : Kill (a * b) N₁ := fun x => by
-  rw [mul_smul]; exact h.1 _ (by rw [map_smul, k])
 theorem IsoUp.kill_right (h : IsoUp a f) (k : Kill b N₁) : Kill (a * b) N₂ := fun z => by
   obtain ⟨x, hx⟩ := h.2 z
   rw [mul_comm, mul_smul, ← hx, ← map_smul, k, map_zero]
@@ -185,8 +177,6 @@ theorem Couple.edge_aIso_of_az (K : Couple.{u} R) (h : ∀ q a, IsAlmostZero p R
 theorem Couple.Hom.aIso_e_of_aIso_f {K : Couple.{u} R} {K' : Couple.{u'} R} (φ : Couple.Hom (RingHom.id R) K K')
     (h : ∀ q a, IsAlmostIso p (φ.f q a)) (q a : ℕ) : IsAlmostIso p (φ.e q a) :=
   IsAlmostIso.of_pow _ fun x hx => φ.fl (fun q a => h q a x hx) q a
-theorem Couple.az_E_of_az_row_cohomology (K : Couple.{u} R) (q : ℕ) (h : ∀ b a, b + a = q → IsAlmostZero p R ((K.row b).H a)) :
-    IsAlmostZero p R (K.E q 0) := IsAlmostZero.of_pow _ fun x hx => K.kill_abutment_of_kill_row q fun b a e => h b a e x hx
 end Almost
 namespace Cx
 variable {K : Cx.{u} R} {K' : Cx.{u'} R'} {c : R}
@@ -194,13 +184,6 @@ def Hom.comp {R'' : Type} [CommRing R''] {K'' : Cx R''} {σ' : R' →+* R''} {σ
     [RingHomCompTriple σ σ' σ''] (φ : Hom σ K K') (ψ : Hom σ' K' K'') : Hom σ'' K K'' where
   f n := (ψ.f n).comp (φ.f n)
   comm n x := by simp [φ.comm, ψ.comm]
-theorem Hom.H_comp {R'' : Type} [CommRing R''] {K'' : Cx R''} {σ' : R' →+* R''} {σ'' : R →+* R''}
-    [RingHomCompTriple σ σ' σ''] (φ : Hom σ K K') (ψ : Hom σ' K' K'') (n x) :
-    (φ.comp ψ : Hom σ'' K K'').H n x = ψ.H n (φ.H n x) := by
-  obtain ⟨z, rfl⟩ := K.cl_surj n x; rfl
-theorem Hom.H_congr {φ ψ : Hom σ K K'} {n} (e : ∀ x, φ.f n x = ψ.f n x) (x) : φ.H n x = ψ.H n x := by
-  obtain ⟨z, rfl⟩ := K.cl_surj n x
-  exact congrArg (K'.cl n) (Subtype.ext (e z.1))
 theorem Hom.H_iso (φ : Hom σ K K') (h : ∀ n, IsoUpS c (φ.f n)) (n : ℕ) : IsoUpS (c ^ 2) (φ.H n) := by
   refine ⟨fun x hx => ?_, fun z => ?_⟩
   · obtain ⟨z, rfl⟩ := K.cl_surj n x
@@ -226,11 +209,6 @@ theorem Hom.H_iso (φ : Hom σ K K') (h : ∀ n, IsoUpS c (φ.f n)) (n : ℕ) : 
 theorem Hom.H_bij (φ : Hom σ K K') (h : ∀ n, Bijective (φ.f n)) (n : ℕ) : Bijective (φ.H n) := by
   have := φ.H_iso (c := 1) (fun n => (isoUpS_one _).2 (h n)) n
   rwa [one_pow, isoUpS_one] at this
-theorem Hom.cohomologyMap_eq_of_homotopic {φ ψ : Hom σ K K'} (n : ℕ)
-    (e : ∀ x, K.d n x = 0 → φ.f n x - ψ.f n x ∈ K'.B n) (x) : φ.H n x = ψ.H n x := by
-  obtain ⟨z, rfl⟩ := K.cl_surj n x
-  rw [H_cl, H_cl, ← sub_eq_zero, ← map_sub, cl_eq_zero]
-  exact e z.1 z.2
 end Cx
 open TensorProduct in
 theorem cohomologyFlatBaseChange_holds : T.CohomologyFlatBaseChange.{u} := by
@@ -339,56 +317,6 @@ theorem ComplexShortExact.ex₃ (n : ℕ) : Exact (g.H n) (h.δ n) := fun x => b
     obtain ⟨x, rfl⟩ := K₂.cl_surj n x
     rw [← hx]
     exact (h.δ_cl _ x.1 0 rfl ((map_zero _).trans x.2.symm)).trans (map_zero _)
-theorem ComplexShortExact.ex₁ (n : ℕ) : Exact (h.δ n) (f.H (n + 1)) := fun x => by
-  obtain ⟨w, rfl⟩ := K₁.cl_surj _ x
-  refine ⟨fun e => ?_, ?_⟩
-  · obtain ⟨y, hy⟩ := (K₂.cl_eq_zero _).1 e
-    refine ⟨K₃.cl n ⟨g.f n y, ?_⟩, h.δ_cl _ y w rfl hy.symm⟩
-    change K₃.d n _ = 0
-    rw [← g.comm, hy]; exact (h.ex _).apply_apply_eq_zero _
-  · rintro ⟨x, hx⟩
-    obtain ⟨z, rfl⟩ := K₃.cl_surj n x
-    obtain ⟨y, w', hy, hw⟩ := h.lift z
-    rw [← hx, h.δ_cl z y w' hy hw]
-    exact (K₂.cl_eq_zero _).2 ⟨y, hw.symm⟩
-theorem ComplexShortExact.ex₂ (n : ℕ) : Exact (f.H n) (g.H n) := fun x => by
-  obtain ⟨y, rfl⟩ := K₂.cl_surj _ x
-  refine ⟨fun e => ?_, ?_⟩
-  · have e : g.f n y.1 ∈ K₃.B n := (K₃.cl_eq_zero _).1 e
-    have : ∃ b ∈ K₂.B n, g.f n (y.1 - b) = 0 := by
-      cases n with
-      | zero => exact ⟨0, zero_mem _, by rw [sub_zero]; exact e⟩
-      | succ n =>
-        obtain ⟨x, hx⟩ := e
-        obtain ⟨x, rfl⟩ := h.surj n x
-        exact ⟨_, ⟨x, rfl⟩, by rw [map_sub, g.comm, hx, sub_self]⟩
-    obtain ⟨b, hb, e⟩ := this
-    obtain ⟨x, hx⟩ := (h.ex _ _).1 e
-    refine ⟨K₁.cl n ⟨x, h.inj _ ?_⟩, ?_⟩
-    · rw [f.comm, hx, map_sub, show K₂.d n b = 0 from K₂.B_le n hb, show K₂.d n y.1 = 0 from y.2,
-        sub_zero, map_zero]
-    · rw [Hom.H_cl, ← sub_eq_zero, ← map_sub, cl_eq_zero]
-      change f.f n x - y.1 ∈ _
-      rw [hx, sub_sub_cancel_left]; exact neg_mem hb
-  · rintro ⟨x, hx⟩
-    obtain ⟨x, rfl⟩ := K₁.cl_surj n x
-    rw [← hx]
-    refine (K₃.cl_eq_zero _).2 ?_
-    change g.f n (f.f n x.1) ∈ _
-    rw [(h.ex n).apply_apply_eq_zero]; exact zero_mem _
-theorem ComplexShortExact.inj₀ : Injective (f.H 0) := (injective_iff_map_eq_zero _).2 fun x e => by
-  obtain ⟨x, rfl⟩ := K₁.cl_surj 0 x
-  exact (K₁.cl_eq_zero _).2 (h.inj 0 (((K₂.cl_eq_zero _).1 e).trans (map_zero _).symm))
-theorem ComplexShortExact.δ_nat {L₁ : Cx R'} {L₂ : Cx R'} {L₃ : Cx R'} {f' : Hom (RingHom.id R') L₁ L₂}
-    {g' : Hom (RingHom.id R') L₂ L₃} (h' : ComplexShortExact f' g') (a₁ : Hom σ K₁ L₁) (a₂ : Hom σ K₂ L₂)
-    (a₃ : Hom σ K₃ L₃) (e₁ : ∀ n x, a₂.f n (f.f n x) = f'.f n (a₁.f n x))
-    (e₂ : ∀ n x, a₃.f n (g.f n x) = g'.f n (a₂.f n x)) (n x) :
-    a₁.H _ (h.δ n x) = h'.δ n (a₃.H n x) := by
-  obtain ⟨z, rfl⟩ := K₃.cl_surj n x
-  obtain ⟨y, w, hy, hw⟩ := h.lift z
-  rw [h.δ_cl z y w hy hw]
-  exact (h'.δ_cl (a₃.z n z) (a₂.f n y) (a₁.z _ w) ((e₂ n y).symm.trans (congrArg _ hy))
-    ((e₁ _ _).symm.trans ((congrArg _ hw).trans (a₂.comm n y)))).symm
 end Cx
 theorem fs_exact {J : Type} {A B C : Type*} [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
     [AddCommGroup C] [Module R C] {f : A →ₗ[R] B} {g : B →ₗ[R] C} (h : Exact f g) :
@@ -715,8 +643,6 @@ theorem KX_eq_zero_of_lt {n : ℕ} (hn : d < n) (φ : KX R d N n) : φ = 0 :=
     have := S.card_le_univ; simp at this; omega)
 
 variable (D : Fin d → Module.End R N) (h : ∀ i j, Commute (D i) (D j))
-
-theorem kos_d (n : ℕ) (φ : (kos D h).X n) : ((kos D h).d n φ).1 = totalKoszulDifferential D φ.1 := rfl
 
 theorem z0 (z : (kos D h).Z 0) (j : Fin d) : D j (z.1.1 ∅) = 0 := by
   have := congrFun (congrArg Subtype.val (show (kos D h).d 0 z.1 = 0 from z.2)) {j}
@@ -1389,9 +1315,6 @@ theorem cont_d_apply (N : Sm.{u} R (Fin d → ℤ_[p])) (q : ℕ) (φ : N.Homoge
   exact (map_sum (LocallyConstant.evalAddMonoidHom (Y := N.N) y) _ _).trans
     (Finset.sum_congr rfl fun i _ => rfl)
 
-theorem τe_hom (N : Sm.{u} R (Fin d → ℤ_[p])) {q : ℕ} (φ : N.HomogeneousLocallyConstantCochains q) (j : Fin d) :
-    τe j ⇑φ.1 = fun y => N.ρ (.ofAdd (Pi.single j 1)) (φ.1 y) := funext fun y => φ.2 _ y
-
 theorem D_apply (N : Sm.{u} R (Fin d → ℤ_[p])) (j : Fin d) (x : N.N) :
     N.D j x = N.ρ (.ofAdd (Pi.single j 1)) x - x := rfl
 
@@ -1411,9 +1334,6 @@ def cochainToKoszulHom (N : Sm.{u} R (Fin d → ℤ_[p])) : Cx.Hom (RingHom.id R
       D_apply]
     congr 2
     exact cochainToKoszul_map (N.ρ (.ofAdd (Pi.single j 1))).toAddMonoidHom q _ _)
-
-theorem cochainToKoszulHom_f (N : Sm.{u} R (Fin d → ℤ_[p])) (q : ℕ) (φ : N.HomogeneousLocallyConstantCochains q) (S : Finset (Fin d)) :
-    ((cochainToKoszulHom N).f q φ).1 S = kv q S φ.1 := rfl
 
 theorem D_map {N N' : Sm.{u} R (Fin d → ℤ_[p])} (f : N.N →ₗ[R] N'.N)
     (e : ∀ g x, f (N.ρ g x) = N'.ρ g (f x)) (j : Fin d) (x : N.N) : f (N.D j x) = N'.D j (f x) := by
@@ -1629,9 +1549,6 @@ def trI (M : Type u) [AddCommGroup M] [Module R M] (g : Fin d → ℤ_[p]) :
     LocallyConstant (Fin d → ℤ_[p]) M →ₗ[R] LocallyConstant (Fin d → ℤ_[p]) M :=
   LocallyConstant.comapₗ R ⟨fun x => x + g, continuous_id.add continuous_const⟩
 
-theorem translateLocallyConstant_apply (M : Type u) [AddCommGroup M] [Module R M] (g : Fin d → ℤ_[p])
-    (f : LocallyConstant (Fin d → ℤ_[p]) M) (x : Fin d → ℤ_[p]) : trI (R := R) M g f x = f (x + g) := rfl
-
 abbrev ind (N : Sm.{u} R (Fin d → ℤ_[p])) : Sm.{u} R (Fin d → ℤ_[p]) where
   N := LocallyConstant (Fin d → ℤ_[p]) N.N
   ρ := { toFun := fun g => trI N.N g.toAdd
@@ -1649,9 +1566,6 @@ abbrev ind (N : Sm.{u} R (Fin d → ℤ_[p])) : Sm.{u} R (Fin d → ℤ_[p]) whe
     show f (x + g) = f x
     have e : f (x + g₀) = f x := congrArg (fun v : LocallyConstant (Fin d → ℤ_[p]) N.N => v x) hg₀
     exact (hg x).trans e
-
-theorem ind_ρ (N : Sm.{u} R (Fin d → ℤ_[p])) (g : Fin d → ℤ_[p]) (f : LocallyConstant (Fin d → ℤ_[p]) N.N)
-    (x : Fin d → ℤ_[p]) : (ind N).ρ (.ofAdd g) f x = f (x + g) := rfl
 
 theorem orbit_lc (N : Sm.{u} R (Fin d → ℤ_[p])) (n : N.N) :
     IsLocallyConstant fun x : Fin d → ℤ_[p] => N.ρ (.ofAdd x) n := by
@@ -1704,9 +1618,6 @@ abbrev smoothModuleQuotient (M : Sm.{u} R (Fin d → ℤ_[p])) (P : Submodule R 
     have hg₀' : P.mkQ (M.ρ (.ofAdd g₀) x) = P.mkQ x := hg₀
     show P.mkQ (M.ρ (.ofAdd g) x) = P.mkQ x
     rw [show g = g₀ + (g - g₀) by abel, ρ_add, hg', hg₀']
-
-theorem smoothModuleQuotient_action_mkQ (M : Sm.{u} R (Fin d → ℤ_[p])) (P : Submodule R M.N) (hP) (g) (x : M.N) :
-    (smoothModuleQuotient M P hP).ρ g (P.mkQ x) = P.mkQ (M.ρ g x) := rfl
 
 def inducedCokernel (N : Sm.{u} R (Fin d → ℤ_[p])) : Sm.{u} R (Fin d → ℤ_[p]) :=
   smoothModuleQuotient (ind N) (LinearMap.range (iota N)) fun g x ⟨n, hn⟩ => ⟨N.ρ g n, by rw [iota_eqv, hn]⟩

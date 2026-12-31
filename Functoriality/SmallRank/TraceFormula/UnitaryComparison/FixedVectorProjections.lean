@@ -45,15 +45,6 @@ theorem Uni.star_comm (h : Uni L) {B} {k} (c : Commute B (L k⁻¹)) : Commute (
   simpa only [h _, inv_inv] using c.star_star
 theorem e_comm' (h : Uni L) {B : E →L[ℂ] E} (c : ∀ k ∈ U, Commute B (L k)) : Commute B (eU L U) :=
   e_comm (fun k hk => ⟨k, hk, (c k hk).eq.symm⟩) fun k hk => ⟨k, hk, (h.star_comm (c _ (inv_mem hk))).eq.symm⟩
-theorem fixedProjection_eq_doubleCosetAverage (h : Uni L) {g} (hf : (dc U g).Finite) {v} (hv : ∀ k ∈ U, L k v = v) :
-    eU L U (L g v) = av U g fun x => L x v := by
-  have r : ∀ u ∈ U, ∀ x, L (x * u) v = L x v := fun u hu x => by rw [map_mul]; exact congrArg _ (hv u hu)
-  have a : eU L U (av U g fun x => L x v) = av U g fun x => L x v := e_fix fun k hk => by
-    refine .trans ?_ (doubleCosetAverage_mul_left r hk); simpa using map_doubleCosetAverage hf (L k).toLinearMap fun x => L x v
-  rw [← a, ← doubleCosetAverage_const hf (eU L U (L g v))]
-  refine .trans (doubleCosetAverage_congr fun u hu u' hu' => ?_) (map_doubleCosetAverage hf (eU L U).toLinearMap _).symm
-  rw [r _ hu', map_mul]
-  exact (congrArg (· (L g v)) (e_L h hu)).symm
 end
 
 structure Loc (H : Type) [Group H] where
@@ -69,11 +60,6 @@ variable (L) in
 def Loc.e (J : Subgroup l.G) : E →L[ℂ] E := eU (L.comp l.i) J
 variable (L) in
 def Loc.T (J : Subgroup l.G) (g : l.G) : E →L[ℂ] E := l.e L J * L (l.i g) * l.e L J
-theorem Loc.T_star (h : Uni L) (g) : star (l.T L J g) = l.T L J g⁻¹ := by
-  simp [Loc.T, Loc.e, e_star, h _, mul_assoc]
-theorem Loc.T_norm (h : Uni L) (g) : ‖l.T L J g‖ ≤ 1 :=
-  (norm_mul_le _ _).trans (mul_le_one₀ ((norm_mul_le _ _).trans (mul_le_one₀ norm_proj_le_one (norm_nonneg _) (h.norm _)))
-    (norm_nonneg _) norm_proj_le_one)
 theorem Loc.ce (h : Uni L) {B} (c : ∀ g, Commute B (L (l.i g))) : Commute B (l.e L J) :=
   e_comm' (h.comp _) fun k _ => c k
 theorem Loc.cT (h : Uni L) {B} (c : ∀ g, Commute B (L (l.i g))) (g) : Commute B (l.T L J g) :=
@@ -90,22 +76,6 @@ theorem Loc.commute_heckeOperator (h : Uni L) {x} (hx : l.p x ∈ J) (g) : Commu
   l.commute_of_biinvariant (fun c hc => l.cT h (fun g => (l.comm c g hc).map L) g)
     (fun k hk => by rw [Loc.T, ← mul_assoc, ← mul_assoc, l.L_e hk])
     (fun k hk => by rw [Loc.T, mul_assoc, l.e_L h hk]) hx
-theorem Loc.T_eq (h : Uni L) (a : G →* H) {U : Subgroup G} (h1 : ∀ u ∈ U, l.p (a u) ∈ J)
-    (h2 : ∀ k ∈ J, ∃ u ∈ U, a u = l.i k) (g) {v} (hv : ∀ u ∈ U, L (a u) v = v) :
-    l.T L J g v = eU (L.comp a) U (L (l.i g) v) := by
-  have b : l.e L J v = v := e_fix fun k hk => by
-    obtain ⟨u, x, y⟩ := h2 k hk
-    simpa [y] using hv u x
-  have c : eU (L.comp a) U * l.e L J = eU (L.comp a) U := by
-    have : l.e L J * eU (L.comp a) U = eU (L.comp a) U := e_mul fun k hk => by
-      obtain ⟨u, x, y⟩ := h2 k hk
-      simpa [y] using Spec.L_e (L := L.comp a) x
-    simpa only [star_mul, Loc.e, e_star] using congrArg star this
-  rw [← e_fix (L := L.comp a) (U := U) (v := l.T L J g v) fun u hu =>
-    (congrArg (· v) (l.commute_heckeOperator h (h1 u hu) g).eq).trans (congrArg (l.T L J g) (hv u hu))]
-  simp only [Loc.T, mul_apply_eq_comp, b]
-  exact congrArg (· (L (l.i g) v)) c
-
 section rep
 variable {Y : Type} [AddCommGroup Y] [Module ℂ Y] {ρ : Representation ℂ G Y} {J K : Subgroup G}
 structure IsAverage₂ (ρ : Representation ℂ G Y) (J : Subgroup G) (a : Module.End ℂ Y) : Prop where
@@ -424,78 +394,10 @@ theorem exists_smooth_vector_mem_ne_zero (hσ : ClosedInv Γ 𝒩 μ D σ) (hD :
     linarith
 
 variable (π : UnitaryContinuousRep H) {φ : H → ℂ}
-theorem op_comm (hφ : Integrable φ μ) {B : π.E →L[ℂ] π.E} (h : ∀ x, φ x ≠ 0 → Commute (UnitaryActionHom π x) B) :
-    Commute B (π.op μ hφ) := ContinuousLinearMap.ext fun v => by
-  refine (B.integral_comp_comm (π.op_int hφ v)).symm.trans (integral_congr_ae (.of_forall fun x => ?_))
-  by_cases e : φ x = 0
-  · simp [e]
-  · simp only [map_smul]
-    exact congrArg _ (congrArg (· v) (h x e).eq).symm
 def lt (g : H) : (H → ℂ) →ₗ[ℂ] H → ℂ := LinearMap.funLeft ℂ ℂ fun y => g⁻¹ * y
-theorem lt_apply (g : H) (φ y) : lt g φ y = φ (g⁻¹ * y) := rfl
-theorem L_int (hφ : Integrable φ μ) (g v) :
-    UnitaryActionHom π g (∫ x, φ x • π.ρ x v ∂μ) = ∫ x, lt g φ x • π.ρ x v ∂μ := by
-  rw [← (UnitaryActionHom π g).integral_comp_comm (π.op_int hφ v), ← integral_mul_left_eq_self (fun x => lt g φ x • π.ρ x v) g]
-  simp only [lt_apply, inv_mul_cancel_left, map_smul, π.mul]
-  rfl
 variable (μ) {X Δ : Type} [MeasurableSpace X] (ν : Measure X) (κ : X → Δ → H) (R I : π.E →L[ℂ] π.E)
   (τ : (π.E →L[ℂ] π.E) →ₗ[ℂ] ℂ)
-def KernelTracePairs : Submodule ℂ ((H → ℂ) × (π.E →L[ℂ] π.E)) where
-  carrier := {p | Integrable p.1 μ ∧ (∀ v, p.2 v = ∫ x, p.1 x • π.ρ x v ∂μ) ∧
-    (∀ g, (∀ᵐ x ∂ν, Summable fun δ => p.1 (g⁻¹ * κ x δ)) ∧ Integrable (fun x => ∑' δ, p.1 (g⁻¹ * κ x δ)) ν) ∧
-    ∃ Y, p.2 = Y * R ∧ ∀ g, τ (I * UnitaryActionHom π g * Y) = ∫ x, ∑' δ, p.1 (g⁻¹ * κ x δ) ∂ν}
-  zero_mem' := ⟨integrable_zero _ _ _, by simp, by simp [summable_zero], 0, by simp, by simp⟩
-  add_mem' := by
-    rintro p q ⟨a, b, c, Y, d, e⟩ ⟨a', b', c', Y', d', e'⟩
-    have t : ∀ g, (fun x => ∑' δ, (p + q).1 (g⁻¹ * κ x δ)) =ᵐ[ν]
-        fun x => ∑' δ, p.1 (g⁻¹ * κ x δ) + ∑' δ, q.1 (g⁻¹ * κ x δ) := fun g => by
-      filter_upwards [(c g).1, (c' g).1] with x h h' using h.tsum_add h'
-    refine ⟨a.add a', fun v => ?_, fun g => ⟨?_, ((c g).2.add (c' g).2).congr (t g).symm⟩, Y + Y',
-      by rw [add_mul, ← d, ← d']; rfl, fun g => ?_⟩
-    · simp only [Prod.snd_add, Prod.fst_add, add_apply, Pi.add_apply, add_smul, b, b']
-      exact (integral_add (π.op_int a v) (π.op_int a' v)).symm
-    · filter_upwards [(c g).1, (c' g).1] with x h h' using h.add h'
-    · rw [integral_congr_ae (t g), integral_add (c g).2 (c' g).2, mul_add, map_add, e, e']
-  smul_mem' := by
-    rintro z p ⟨a, b, c, Y, d, e⟩
-    refine ⟨a.smul z, fun v => ?_, fun g => ⟨(c g).1.mono fun x h => h.mul_left z, ?_⟩, z • Y,
-      by rw [smul_mul_assoc, ← d]; rfl, fun g => ?_⟩
-    · simp [b, mul_smul, integral_smul]
-    · simpa [tsum_mul_left] using (c g).2.const_mul z
-    · simp [tsum_mul_left, integral_const_mul, e]
 variable {π μ ν κ R I τ}
-theorem lt_mem_MS {ψ Y} (h : (ψ, Y) ∈ KernelTracePairs μ π ν κ R I τ) (g) : (lt g ψ, UnitaryActionHom π g * Y) ∈ KernelTracePairs μ π ν κ R I τ := by
-  obtain ⟨a, b, c, Y', d, e⟩ := h
-  refine ⟨a.comp_mul_left g⁻¹, fun v => ?_, fun g' => ?_, UnitaryActionHom π g * Y', by rw [mul_assoc, ← d], fun g' => ?_⟩
-  · exact (congrArg (UnitaryActionHom π g) (b v)).trans (L_int π a g v)
-  · simpa only [lt_apply, mul_inv_rev, mul_assoc] using c (g' * g)
-  · simpa only [lt_apply, mul_inv_rev, mul_assoc, map_mul] using e (g' * g)
-theorem LH_mul_eq_of_mem_MS_of_invariant {ψ Y} (h : (ψ, Y) ∈ KernelTracePairs μ π ν κ R I τ) {g} (e : lt g ψ = ψ) : UnitaryActionHom π g * Y = Y :=
-  ContinuousLinearMap.ext fun v => ((lt_mem_MS h g).2.1 v).trans (by rw [e]; exact (h.2.1 v).symm)
-theorem integral_tsum_eq_tau_of_mem_MS (dep : ∀ Q Q', Q * R = Q' * R → τ Q = τ Q') {ψ Y} (h : (ψ, Y * R) ∈ KernelTracePairs μ π ν κ R I τ) :
-    ∫ x, ∑' δ, ψ (κ x δ) ∂ν = τ (I * Y) := by
-  obtain ⟨-, -, -, Y', d, e⟩ := h
-  have := e 1
-  simp only [inv_one, one_mul, map_one, mul_one] at this
-  rw [← this]
-  exact dep _ _ (by rw [mul_assoc, mul_assoc, ← d])
-theorem average_mem_MS {G : Type} [Group G] (a : G →* H) {U : Subgroup G} {y} (hf : (dc U y).Finite) {ψ Y}
-    (h : (ψ, Y) ∈ KernelTracePairs μ π ν κ R I τ) (hU : ∀ u ∈ U, lt (a u) ψ = ψ) :
-    (fun x => av U y fun b => ψ ((a b)⁻¹ * x), eU ((UnitaryActionHom π).comp a) U * UnitaryActionHom π (a y) * Y) ∈ KernelTracePairs μ π ν κ R I τ := by
-  refine (congrArg (· ∈ KernelTracePairs μ π ν κ R I τ) ?_).mpr (doubleCosetAverage_mem (g := y) hf fun b => lt_mem_MS h (a b))
-  refine Prod.ext (funext fun x => ?_) (ContinuousLinearMap.ext fun v => ?_)
-  · exact (map_doubleCosetAverage hf ((LinearMap.proj x : (H → ℂ) →ₗ[ℂ] ℂ).comp (LinearMap.fst ℂ _ (π.E →L[ℂ] π.E))) fun b => (lt (a b) ψ, UnitaryActionHom π (a b) * Y)).symm
-  · refine .trans (fixedProjection_eq_doubleCosetAverage ((uni_LH π).comp a) hf fun u hu => congrArg (· v) (LH_mul_eq_of_mem_MS_of_invariant h (hU u hu))) ?_
-    exact (map_doubleCosetAverage hf ((ContinuousLinearMap.apply ℂ π.E v).toLinearMap.comp (LinearMap.snd ℂ (H → ℂ) (π.E →L[ℂ] π.E)))
-      fun b => (lt (a b) ψ, UnitaryActionHom π (a b) * Y)).symm
-theorem hecke_operator_mem_MS {G : Type} [Group G] (a : G →* H) {U : Subgroup G} {y} (hf : (dc U y).Finite) {ψ Y}
-    (h : (ψ, Y) ∈ KernelTracePairs μ π ν κ R I τ) (hU : ∀ u ∈ U, lt (a u) ψ = ψ) (l : Loc H) {J : Subgroup l.G}
-    (h1 : ∀ u ∈ U, l.p (a u) ∈ J) (h2 : ∀ k ∈ J, ∃ u ∈ U, a u = l.i k) {g} (e : a y = l.i g) {ψ'}
-    (e' : ∀ x, ψ' x = av U y fun b => ψ ((a b)⁻¹ * x)) : (ψ', l.T (UnitaryActionHom π) J g * Y) ∈ KernelTracePairs μ π ν κ R I τ := by
-  have k := average_mem_MS a hf h hU
-  rw [← funext e', e] at k
-  refine (congrArg (fun z => (ψ', z) ∈ KernelTracePairs μ π ν κ R I τ) (ContinuousLinearMap.ext fun v => ?_)).mpr k
-  exact l.T_eq (uni_LH π) a h1 h2 g fun u hu => congrArg (· v) (LH_mul_eq_of_mem_MS_of_invariant h (hU u hu))
 end UnitaryTraceComparison.Spec
 end
 end
@@ -544,62 +446,8 @@ theorem step (hu : Uni L) (hi : Irr L) (l : Loc H) {J : Subgroup l.G} {U U' : Su
 variable {ι : Type} (l : ι → Loc H) (H₀ : Subgroup H)
 def fam (J : ∀ u, Subgroup (l u).G) : Subgroup H := H₀ ⊓ ⨅ u, (J u).comap (l u).p
 variable {l H₀}
-theorem mem_fam {J x} : x ∈ fam l H₀ J ↔ x ∈ H₀ ∧ ∀ u, (l u).p x ∈ J u := by simp [fam, Subgroup.mem_iInf]
 def Reps {G Y : Type} [Group G] (K J : Subgroup G) (a : Y → G) : Prop :=
   (∀ y, a y ∈ K) ∧ ∀ k ∈ K, ∃! y, (a y)⁻¹ * k ∈ J
-def KernelOperatorNeZero (L : H →* (E →L[ℂ] E)) (l : Loc H) (K J : Subgroup l.G) (χ : l.G → ℂ) : Prop :=
-  ∃ (Y : Type) (_ : Fintype Y) (a : Y → l.G), Reps K J a ∧ (∑ y, χ (a y) • L (l.i (a y))) * l.e L J ≠ 0
-theorem build (hu : Uni L) (hi : Irr L) (ort : ∀ u w g, u ≠ w → (l u).p ((l w).i g) = 1)
-    (h0 : ∀ w g, (l w).i g ∈ H₀) (J₀ J K : ∀ u, Subgroup (l u).G) (χ : ∀ u, (l u).G → ℂ) {v₀} (v0 : v₀ ≠ 0)
-    (hv : ∀ x ∈ fam l H₀ J₀, L x v₀ = v₀) (P : Finset ι)
-    (hP : ∀ w ∈ P, KernelOperatorNeZero L (l w) (K w) (J w) (χ w)) :
-    ∃ (I : Type) (_ : Fintype I) (x : I → H), (∀ i, x i ∈ H₀ ∧ (∀ u ∈ P, (l u).p (x i) ∈ K u) ∧
-      ∀ u ∉ P, (l u).p (x i) = 1) ∧ (∀ k, (∀ u ∈ P, (l u).p k ∈ K u) → ∃! i, ∀ u ∈ P, (l u).p ((x i)⁻¹ * k) ∈ J u) ∧
-      ∃ v, (∀ y ∈ fam l H₀ (fun u => if u ∈ P then J u else J₀ u), L y v = v) ∧
-        (∑ i, (∏ u ∈ P, χ u ((l u).p (x i))) • L (x i)) v ≠ 0 := by
-  induction P using Finset.induction_on with
-  | empty => exact ⟨Unit, inferInstance, fun _ => 1, fun _ => ⟨one_mem _, by simp, by simp⟩,
-      fun k _ => ⟨(), by simp, fun _ _ => rfl⟩, v₀, by simpa using hv, by simpa using v0⟩
-  | insert w P hw ih =>
-    obtain ⟨I, _, x, h1, h2, v, h3, h4⟩ := ih fun u hu => hP u (Finset.mem_insert_of_mem hu)
-    obtain ⟨Y, _, a, ⟨a1, a2⟩, a3⟩ := hP w (Finset.mem_insert_self _ _)
-    have pw : ∀ y i, (l w).p ((l w).i (a y) * x i) = a y := fun y i => by simp [(l w).pi, (h1 i).2.2 w hw]
-    have ne : ∀ u ∈ P, u ≠ w := fun u hu e => hw (e ▸ hu)
-    have pu : ∀ u, u ≠ w → ∀ y i, (l u).p ((l w).i (a y) * x i) = (l u).p (x i) := fun u hu y i => by
-      simp [ort u w _ hu]
-    obtain ⟨v', b1, b2⟩ := step hu hi (l w) (U' := fam l H₀ fun u => if u ∈ insert w P then J u else J₀ u)
-      (fun c hc => Commute.sum_right _ _ _ fun y _ => (((l w).comm c _ hc).map L).smul_right _)
-      (fun g => Commute.sum_right _ _ _ fun i _ =>
-        (((l w).comm _ g ((h1 i).2.2 w hw)).map L).symm.smul_right _) a3 (fun z hz => by
-        obtain ⟨z0, z1⟩ := mem_fam.1 hz
-        refine ⟨by simpa using z1 w, mem_fam.2 ⟨mul_mem z0 (inv_mem (h0 _ _)), fun u => ?_⟩⟩
-        by_cases e : u = w
-        · subst e; rw [p_dec]; exact one_mem _
-        · simpa [ort u w _ e, e] using z1 u) h3 h4
-    refine ⟨Y × I, inferInstance, fun p => (l w).i (a p.1) * x p.2, fun p => ⟨mul_mem (h0 _ _) (h1 _).1,
-      fun u hu => ?_, fun u hu => ?_⟩, fun k hk => ?_, v', b1, ?_⟩
-    · rcases Finset.mem_insert.1 hu with rfl | hu
-      · rw [pw]; exact a1 _
-      · rw [pu u (ne u hu)]; exact (h1 _).2.1 u hu
-    · rw [Finset.mem_insert, not_or] at hu
-      rw [pu u hu.1, (h1 _).2.2 u hu.2]
-    · obtain ⟨y, c1, c2⟩ := a2 _ (hk w (Finset.mem_insert_self _ _))
-      obtain ⟨i, d1, d2⟩ := h2 k fun u hu => hk u (Finset.mem_insert_of_mem hu)
-      refine ⟨(y, i), fun u hu => ?_, fun p hp => Prod.ext (c2 _ ?_) (d2 _ fun u hu => ?_)⟩
-      · rcases Finset.mem_insert.1 hu with rfl | hu
-        · rwa [map_mul, map_inv, pw]
-        · have := d1 u hu
-          rwa [map_mul, map_inv, ← pu u (ne u hu) y, ← map_inv, ← map_mul] at this
-      · have := hp w (Finset.mem_insert_self _ _)
-        rwa [map_mul, map_inv, pw] at this
-      · have := hp u (Finset.mem_insert_of_mem hu)
-        rwa [map_mul, map_inv, pu u (ne u hu), ← map_inv, ← map_mul] at this
-    · convert b2 using 2
-      rw [Finset.sum_mul_sum, Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun i _ => ?_
-      rw [Finset.prod_insert hw, pw, Finset.prod_congr rfl fun u hu => by rw [pu u (ne u hu)], map_mul,
-        smul_mul_smul_comm]
-
 theorem cut (hu : Uni L) {U : Subgroup H} {T : E →L[ℂ] E} {v} (hv : ∀ u ∈ U, L u v = v) (T0 : T v ≠ 0) :
     ∃ Z : Submodule ℂ E, IsClosed (Z : Set E) ∧ (∃ w ∈ Z, w ≠ 0) ∧ (∀ w ∈ Z, ∀ u ∈ U, L u w = w) ∧
       (∀ w ∈ Z, T w = 0 → w = 0) ∧ ∀ a, Commute (L a⁻¹) (T * eU L U) → ∀ w ∈ Z, L a w ∈ Z := by
@@ -623,25 +471,6 @@ theorem cut (hu : Uni L) {U : Subgroup H} {T : E →L[ℂ] E} {v} (hv : ∀ u �
     refine (Submodule.mem_orthogonal _ _).1 hw _ ((mN _).2 ((congrArg (· y) ha.eq).symm.trans ?_))
     exact (congrArg (L a⁻¹) ((mN y).1 hy)).trans (map_zero _)
 
-theorem exists_ne_zero_fixed_of_almost_fixed (hn : ∀ g x, ‖L g x‖ = ‖x‖) {U : Subgroup H} {v : E} {r : ℝ} (hr : r < ‖v‖)
-    (h : ∀ u ∈ U, ‖L u v - v‖ ≤ r) : ∃ y, y ≠ 0 ∧ ∀ u ∈ U, L u y = y := by
-  let _ := InnerProductSpace.rclikeToReal ℂ E
-  let X : Set E := ⋂ u : U, Metric.closedBall (L u v) r
-  have m : ∀ y, y ∈ X ↔ ∀ u ∈ U, ‖y - L u v‖ ≤ r := fun y => by simp [X, dist_eq_norm]
-  have cv : Convex ℝ X := convex_iInter fun _ => convex_closedBall _ _
-  obtain ⟨y, hy, e⟩ := exists_norm_eq_iInf_of_complete_convex ⟨v, (m v).2 fun u hu => by
-    rw [norm_sub_rev]; exact h u hu⟩ (isClosed_iInter fun _ => Metric.isClosed_closedBall).isComplete cv 0
-  refine ⟨y, fun z => ?_, fun u hu => ?_⟩
-  · have := (m y).1 hy 1 (one_mem _)
-    simp [z] at this; linarith
-  · have m' : L u y ∈ X := (m _).2 fun k hk => by
-      rw [← mul_inv_cancel_left u k, Lmul, ← map_sub, hn]; exact (m y).1 hy _ (mul_mem (inv_mem hu) hk)
-    have a := (norm_eq_iInf_iff_real_inner_le_zero cv hy).1 e _ m'
-    have b := norm_sub_sq_real (L u y) y
-    rw [zero_sub, inner_neg_left, inner_sub_right, real_inner_self_eq_norm_sq, real_inner_comm] at a
-    rw [hn] at b
-    have : ‖L u y - y‖ ^ 2 ≤ 0 := by linarith
-    exact sub_eq_zero.1 (norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm this (sq_nonneg _))))
 end UnitaryTraceComparison.Vec
 end
 end
@@ -671,170 +500,9 @@ theorem co_smul {A : URep G} {a : A.E} {E : URep H} {j : G →* H} (a0 : a ≠ 0
 theorem In.co {A : URep G} {a : A.E} {E : URep H} {j : G →* H} (a0 : a ≠ 0) (h : In A a E j) :
     ∃ x : E.E, ∀ g, E.co x x (j g) = A.co a a g :=
   let ⟨_, x0, h⟩ := h; let ⟨_, h⟩ := co_smul a0 x0 h; ⟨_, h⟩
-theorem in_of_hom {A : URep G} {E : URep H} {j : G →* H} (h : BoundedIntertwiners A (ur E) j ≠ ⊥) {a : A.E} (a0 : a ≠ 0) :
-    In A a E j := by
-  obtain ⟨T, m, T0⟩ := (Submodule.ne_bot_iff _).1 h
-  exact ⟨T a, fun e => T0 (hom_zero m a0 e), fun g => intertwinerValues_matrixCoefficient (π := ur E) ⟨⟨T, m⟩, rfl⟩ ⟨⟨T, m⟩, rfl⟩ g⟩
-def Sh (E E' : URep H) (U : Subgroup H) : Prop :=
-  ∃ (A : URep U) (a : A.E), a ≠ 0 ∧ In A a E U.subtype ∧ In A a E' U.subtype
-theorem sh_range {E E' : URep H} {j : G →* H} {q : H →* G} (qc : Continuous q) (qj : ∀ g, q (j g) = g)
-    {A : URep G} {a : A.E} (a0 : a ≠ 0) (h : In A a E j) (h' : In A a E' j) : Sh E E' j.range := by
-  have k : ∀ {E : URep H}, In A a E j → In (unitaryPullback A (q.comp j.range.subtype) (qc.comp continuous_subtype_val)
-      fun g => ⟨⟨j g, g, rfl⟩, qj g⟩) a E j.range.subtype := fun ⟨x, x0, h⟩ => ⟨x, x0, by
-    rintro ⟨_, g, rfl⟩
-    exact (h g).trans (congrArg (fun t => A.co a a t * _) (qj g).symm)⟩
-  exact ⟨unitaryPullback A _ _ _, a, a0, k h, k h'⟩
-theorem unitaryEquiv_of_hasCommonComponent {I : Type} [Fintype I] (U : I → Subgroup H)
-    (cm : Pairwise fun i j => ∀ x y, x ∈ U i → y ∈ U j → Commute x y) (top : ⨆ i, U i = ⊤) {E E' : URep H}
-    (h : ∀ i, Sh E E' (U i)) : UEq E E' := by
-  choose A a a0 h h' using h
-  refine (productGroupComponentsProperty_holds I (fun i => U i) H (Subgroup.noncommPiCoprod cm) (by
-    rw [← MonoidHom.range_eq_top, Subgroup.noncommPiCoprod_range, top]) A a a0).2 E E' (fun i => ?_) fun i => ?_
-  · simp only [Subgroup.noncommPiCoprod_mulSingle]; exact (h i).co (a0 i)
-  · simp only [Subgroup.noncommPiCoprod_mulSingle]; exact (h' i).co (a0 i)
-theorem cyc_irr (π : UnitaryContinuousRep G) {y} (y0 : y ≠ 0) {K : Set G} (hy : ∀ k ∈ K, π.ρ k y = y)
-    (h : ∀ g, ∃ c : ℂ, ∀ z, (∀ k ∈ K, π.ρ k z = z) → ⟪z, π.ρ g y⟫_ℂ = c * ⟪z, y⟫_ℂ) : π.IrrSub (π.cyc y) := by
-  refine ⟨π.cyc_ci y, (Submodule.ne_bot_iff _).2 ⟨y, π.mem_cyc y, y0⟩, fun W le hW => ?_⟩
-  have := hW.hop
-  set z := W.starProjection y with hz
-  have zW : z ∈ W := W.starProjection_apply_mem y
-  obtain ⟨t, ht⟩ : ∃ t : ℂ, ⟪z - t • y, y⟫_ℂ = 0 := ⟨conj (⟪z, y⟫_ℂ / ⟪y, y⟫_ℂ), by
-    have : ⟪y, y⟫_ℂ ≠ 0 := by simpa using y0
-    rw [inner_sub_left, inner_smul_left, Complex.conj_conj]; field_simp; simp⟩
-  have o : ∀ x ∈ π.cyc y, ⟪z - t • y, x⟫_ℂ = 0 := fun x hx => by
-    have : π.cyc y ≤ (innerSL ℂ (z - t • y)).ker := Submodule.topologicalClosure_minimal _ (Submodule.span_le.2 (by
-      rintro _ ⟨g, rfl⟩
-      obtain ⟨c, hc⟩ := h g
-      exact (hc _ fun k hk => by rw [map_sub, map_smul, hz, ← hW.proj, hy k hk]).trans (by rw [ht, mul_zero])))
-      (ContinuousLinearMap.isClosed_ker _)
-    exact this hx
-  have e : z = t • y := sub_eq_zero.1 (inner_self_eq_zero.1
-    (o _ (sub_mem (le zW) (Submodule.smul_mem _ _ (π.mem_cyc y)))))
-  by_cases t0 : t = 0
-  · refine .inl (eq_bot_iff.2 fun x hx => ?_)
-    have : y ∈ Wᗮ := (Submodule.starProjection_apply_eq_zero_iff W).1 (by rw [← hz, e, t0, zero_smul])
-    exact inner_self_eq_zero.1 (Submodule.inner_right_of_mem_orthogonal hx (UnitaryContinuousRep.cyc_le hW.orth this (le hx)))
-  · exact .inr (le_antisymm le (UnitaryContinuousRep.cyc_le hW ((W.smul_mem_iff t0).1 (e ▸ zW))))
-def ActsByScalarOnFixed (E : URep H) (K : Set H) (g : H) (c : ℂ) : Prop := ∀ z y : E.E, (∀ k ∈ K, E.ρ k z = z) →
-  (∀ k ∈ K, E.ρ k y = y) → ⟪z, E.ρ g y⟫_ℂ = c * ⟪z, y⟫_ℂ
-theorem sh_cyc {E E' : URep H} {R : Subgroup H} {K : Set H} (le : K ⊆ R)
-    (h : ∀ g ∈ R, ∃ c, ActsByScalarOnFixed E K g c ∧ ActsByScalarOnFixed E' K g c) {y : E.E} (y0 : y ≠ 0) (hy : ∀ k ∈ K, E.ρ k y = y)
-    {y' : E'.E} (y0' : y' ≠ 0) (hy' : ∀ k ∈ K, E'.ρ k y' = y') : Sh E E' R := by
-  let π := (ur E).comp R.subtype continuous_subtype_val
-  have i : π.IrrSub (π.cyc y) := cyc_irr π y0 (K := {k | k.1 ∈ K}) (fun k hk => hy _ hk) fun g =>
-    (h g g.2).imp fun c hc z hz => hc.1 z y (fun k hk => hz ⟨k, le hk⟩ hk) hy
-  refine ⟨i.irreducibleSubrep, ⟨y, π.mem_cyc y⟩, fun e => y0 (congrArg Subtype.val e), ⟨y, y0, fun g => mul_comm _ _⟩,
-    y', y0', fun g => ?_⟩
-  obtain ⟨c, h1, h2⟩ := h g g.2
-  show ⟪y, y⟫_ℂ * ⟪y', E'.ρ g y'⟫_ℂ = ⟪y, E.ρ g y⟫_ℂ * _
-  rw [h1 y y hy hy, h2 y' y' hy' hy']; ring
-theorem hecke (l : Loc H) [TopologicalSpace l.G] [IsTopologicalGroup l.G] {Y : Type} [AddCommGroup Y] [Module ℂ Y]
-    {τ : Representation ℂ l.G Y} (sm : Smooth τ) {K : Subgroup l.G} (Kc : IsCompact (K : Set l.G))
-    (un : ∀ y y', y ≠ 0 → (∀ k ∈ K, τ k y = y) → (∀ k ∈ K, τ k y' = y') → ∃ a : ℂ, y' = a • y) (g : l.G) :
-    ∃ c, ∀ (E : URep H) (φ : Y →ₗ[ℂ] E.E), φ ≠ 0 → (∀ g y, φ (τ g y) = E.ρ (l.i g) (φ y)) →
-      ActsByScalarOnFixed E (K.map l.i) (l.i g) c := by
-  choose m hm hm' using fun y => exists_fixed_average_mem_invariant sm Kc (W := ⊤) (fun _ _ _ => trivial) (w := y) trivial
-  obtain ⟨c, hc⟩ : ∃ c : ℂ, ∀ y, ∃ (t : ℂ) (y₀ : Y), m y = t • y₀ ∧ m (τ g y₀) = c • y₀ ∨ m y = 0 := by
-    by_cases ex : ∃ y₀, y₀ ≠ 0 ∧ ∀ k ∈ K, τ k y₀ = y₀
-    · obtain ⟨y₀, a, b⟩ := ex
-      obtain ⟨c, hc⟩ := un y₀ _ a b (hm (τ g y₀)).2
-      exact ⟨c, fun y => (un y₀ _ a b (hm y).2).imp fun t ht => ⟨y₀, .inl ⟨ht, hc⟩⟩⟩
-    · exact ⟨0, fun y => ⟨0, 0, .inr (by_contra fun e => ex ⟨_, e, (hm y).2⟩)⟩⟩
-  refine ⟨c, fun E φ φ0 eq z y hz hy => ?_⟩
-  let L := UnitaryActionHom (ur E)
-  have U : Uni L := uni_LH _
-  have em : ∀ y, l.e L K (φ y) = φ (m y) := fun y => by
-    have f : l.e L K (φ (m y)) = φ (m y) := e_fix fun k hk => (eq k _).symm.trans (congrArg φ ((hm y).2 k hk))
-    refine ext_inner_left ℂ fun v => ?_
-    rw [← f]
-    exact (hm' y (innerₛₗ ℂ v ∘ₗ (l.e L K).toLinearMap ∘ₗ φ) fun k hk x => congrArg (inner ℂ v)
-      ((congrArg (l.e L K) (eq k x)).trans (DFunLike.congr_fun (l.e_L U hk) (φ x)))).symm
-  obtain ⟨x, x0⟩ := DFunLike.ne_iff.1 φ0
-  have k : l.T L K g - c • l.e L K = 0 := Vec.kill (L := L) E.irr l (fun b hb =>
-    (l.commute_heckeOperator U (hb ▸ one_mem K) g).sub_right ((l.commute_fixedProjection_of_mem U (hb ▸ one_mem K)).smul_right c)) x0 fun b => by
-      show l.e L K (E.ρ _ (l.e L K (E.ρ _ (φ x)))) - c • l.e L K (E.ρ _ (φ x)) = 0
-      rw [← eq, em, ← eq]
-      obtain ⟨t, y₀, ⟨h1, h2⟩ | h⟩ := hc (τ b x)
-      · rw [h1, map_smul, map_smul, map_smul, em, h2, map_smul, map_smul, smul_comm, sub_self]
-      · simp [h]
-  have fy : l.e L K y = y := e_fix fun k hk => hy _ ⟨k, hk, rfl⟩
-  have fz : l.e L K z = z := e_fix fun k hk => hz _ ⟨k, hk, rfl⟩
-  have k' : l.e L K (E.ρ (l.i g) y) = c • y := by
-    have : l.e L K (E.ρ (l.i g) (l.e L K y)) = c • l.e L K y := congrArg (· y) (sub_eq_zero.1 k)
-    rwa [fy] at this
-  have s : ContinuousLinearMap.adjoint (l.e L K) = l.e L K := e_star
-  rw [← inner_smul_right, ← k', ← ContinuousLinearMap.adjoint_inner_left, s, fz]
 variable {ι : Type} (l : ι → Loc H) (l0 : Loc H) (T : Finset ι) (K : ∀ u, Subgroup (l u).G)
-def TrivialAtFinsetSubgroup : Subgroup H := l0.p.ker ⊓ ⨅ w ∈ T, (l w).p.ker
-theorem mem_trivialAtFinset_iff {h} : h ∈ TrivialAtFinsetSubgroup l l0 T ↔ l0.p h = 1 ∧ ∀ w ∈ T, (l w).p h = 1 := by simp [TrivialAtFinsetSubgroup, Subgroup.mem_iInf]
-def RestrictedLevelSet : Set H := {h | h ∈ TrivialAtFinsetSubgroup l l0 T ∧ ∀ w, (l w).p h ∈ K w}
 variable {l l0 T K} (ort : ∀ u w g, u ≠ w → (l u).p ((l w).i g) = 1) (o0 : ∀ w g, l0.p ((l w).i g) = 1)
 include ort o0
-theorem localEmbedding_mem_trivialAtFinset {w} (hw : w ∉ T) (g) : (l w).i g ∈ TrivialAtFinsetSubgroup l l0 T :=
-  (mem_trivialAtFinset_iff _ _ _).2 ⟨o0 w g, fun u hu => ort u w g fun e => hw (e ▸ hu)⟩
-theorem prod_sc {E E' : URep H} (hk : ∀ w ∉ T, ∀ g, ∃ c, ActsByScalarOnFixed E ((K w).map (l w).i) ((l w).i g) c ∧
-    ActsByScalarOnFixed E' ((K w).map (l w).i) ((l w).i g) c) (s : Finset ι) : ∀ h ∈ TrivialAtFinsetSubgroup l l0 T, (∀ w ∉ s, (l w).p h ∈ K w) →
-    ∃ c, ActsByScalarOnFixed E (RestrictedLevelSet l l0 T K) h c ∧ ActsByScalarOnFixed E' (RestrictedLevelSet l l0 T K) h c := by
-  induction s using Finset.induction_on with
-  | empty => exact fun h a b => ⟨1, fun z y _ hy => by rw [hy h ⟨a, by simpa using b⟩, one_mul],
-      fun z y _ hy => by rw [hy h ⟨a, by simpa using b⟩, one_mul]⟩
-  | insert w s _ ih =>
-    intro h a b
-    by_cases hw : w ∈ T
-    · refine ih h a fun u hu => ?_
-      by_cases e : u = w
-      · rw [e, ((mem_trivialAtFinset_iff _ _ _).1 a).2 w hw]; exact one_mem _
-      · exact b u (by simp [e, hu])
-    obtain ⟨c, c1, c2⟩ := hk w hw ((l w).p h)
-    have p1 : (l w).p (((l w).i ((l w).p h))⁻¹ * h) = 1 := by simp [(l w).pi]
-    obtain ⟨d, d1, d2⟩ := ih (((l w).i ((l w).p h))⁻¹ * h) (mul_mem (inv_mem (localEmbedding_mem_trivialAtFinset ort o0 hw _)) a) fun u hu => by
-      by_cases e : u = w
-      · rw [e, p1]; exact one_mem _
-      · rw [map_mul, map_inv, ort u w _ e, inv_one, one_mul]; exact b u (by simp [e, hu])
-    have sub : ∀ k ∈ K w, (l w).i k ∈ RestrictedLevelSet l l0 T K := fun k m => ⟨localEmbedding_mem_trivialAtFinset ort o0 hw k, fun u => by
-      by_cases e : u = w
-      · subst e; rwa [(l u).pi]
-      · rw [ort u w _ e]; exact one_mem _⟩
-    have k : ∀ {E : URep H}, ActsByScalarOnFixed E ((K w).map (l w).i) ((l w).i ((l w).p h)) c →
-        ActsByScalarOnFixed E (RestrictedLevelSet l l0 T K) (((l w).i ((l w).p h))⁻¹ * h) d → ActsByScalarOnFixed E (RestrictedLevelSet l l0 T K) h (c * d) := fun {E} c1 d1 z y hz hy => by
-      rw [mul_assoc, ← d1 z y hz hy, ← c1 z _ (by rintro _ ⟨k, m, rfl⟩; exact hz _ (sub k m)) (by
-        rintro _ ⟨k, m, rfl⟩
-        rw [← (ur E).mul, ← ((l w).comm _ k p1).eq, (ur E).mul, hy _ (sub k m)]), ← (ur E).mul, mul_inv_cancel_left]
-    exact ⟨_, k c1 d1, k c2 d2⟩
-theorem gen {W : Subgroup H} (h1 : TrivialAtFinsetSubgroup l l0 T ≤ W) (h2 : ∀ w ∈ T, ∀ g, (l w).i g ∈ W) : TrivialAtFinsetSubgroup l l0 ∅ ≤ W := by
-  induction T using Finset.induction_on with
-  | empty => exact h1
-  | insert w s n ih =>
-    refine ih (fun h a => ?_) fun u hu => h2 u (by simp [hu])
-    rw [← mul_inv_cancel_left ((l w).i ((l w).p h)) h]
-    refine mul_mem (h2 w (by simp) _) (h1 ((mem_trivialAtFinset_iff _ _ _).2 ?_))
-    have := (mem_trivialAtFinset_iff _ _ _).1 (mul_mem (inv_mem (localEmbedding_mem_trivialAtFinset ort o0 n ((l w).p h))) a)
-    exact ⟨this.1, Finset.forall_mem_insert _ _ _ |>.2 ⟨by simp [(l w).pi], this.2⟩⟩
-theorem main (fin : ∀ h, {w | (l w).p h ∉ K w}.Finite) {E E' : URep H} (h0 : Sh E E' l0.i.range)
-    (hT : ∀ w ∈ T, Sh E E' (l w).i.range) (hk : ∀ w ∉ T, ∀ g, ∃ c, ActsByScalarOnFixed E ((K w).map (l w).i) ((l w).i g) c ∧
-      ActsByScalarOnFixed E' ((K w).map (l w).i) ((l w).i g) c) {y : E.E} (y0 : y ≠ 0) (hy : ∀ k ∈ RestrictedLevelSet l l0 T K, E.ρ k y = y)
-    {y' : E'.E} (y0' : y' ≠ 0) (hy' : ∀ k ∈ RestrictedLevelSet l l0 T K, E'.ρ k y' = y') : UEq E E' := by
-  let U : Option (Option T) → Subgroup H := fun i => i.elim l0.i.range fun i => i.elim (TrivialAtFinsetSubgroup l l0 T) fun w => (l w).i.range
-  refine unitaryEquiv_of_hasCommonComponent U ?_ (eq_top_iff.2 fun h _ => ?_) ?_
-  · rintro (_ | _ | u) (_ | _ | w) ne x y a b
-    · exact (ne rfl).elim
-    · obtain ⟨g, rfl⟩ := a; exact (l0.comm _ g ((mem_trivialAtFinset_iff _ _ _).1 b).1).symm
-    · obtain ⟨g, rfl⟩ := a; obtain ⟨g', rfl⟩ := b; exact (l0.comm _ g (o0 _ _)).symm
-    · obtain ⟨g, rfl⟩ := b; exact l0.comm _ g ((mem_trivialAtFinset_iff _ _ _).1 a).1
-    · exact (ne rfl).elim
-    · obtain ⟨g, rfl⟩ := b; exact (l w).comm _ g (((mem_trivialAtFinset_iff _ _ _).1 a).2 _ w.2)
-    · obtain ⟨g, rfl⟩ := b; obtain ⟨g', rfl⟩ := a; exact l0.comm _ g (o0 _ _)
-    · obtain ⟨g, rfl⟩ := a; exact ((l u).comm _ g (((mem_trivialAtFinset_iff _ _ _).1 b).2 _ u.2)).symm
-    · obtain ⟨g, rfl⟩ := b; obtain ⟨g', rfl⟩ := a
-      exact (l w).comm _ g (ort _ _ _ fun e => ne (by rw [Subtype.ext e]))
-  · rw [← mul_inv_cancel_left (l0.i (l0.p h)) h]
-    refine mul_mem (le_iSup U none ⟨_, rfl⟩) (gen ort o0 (T := T) (le_iSup U (some none))
-      (fun w hw g => le_iSup U (some (some ⟨w, hw⟩)) ⟨g, rfl⟩) ((mem_trivialAtFinset_iff _ _ _).2 ⟨by simp [l0.pi], by simp⟩))
-  · rintro (_ | _ | u)
-    · exact h0
-    · exact sh_cyc (fun _ h => h.1) (fun g hg => prod_sc ort o0 hk (fin g).toFinset g hg fun w hw => by simpa using hw)
-        y0 hy y0' hy'
-    · exact hT _ u.2
 end UnitaryTraceComparison.CommonComponents
 end
 end
@@ -859,22 +527,6 @@ structure L2ClosureModel {H : Type} [Group H] [TopologicalSpace H] (σ : Submodu
   fl : ∀ (G1 G2 : Type) [Group G1] [TopologicalSpace G1] [Group G2] [TopologicalSpace G2] [IsTopologicalGroup G2]
     (j1 : G1 →* H) (j2 : G2 →* H) (f : Fl j1 j2), ∃ E : URep G1, JSp E (ur π) j1 j2 ≠ ⊥ ∧
       Admis (UnitaryMultiplicityRepresentation f.toGen2 E (ur π)) ∧ Irred (UnitaryMultiplicityRepresentation f.toGen2 E (ur π))
-open EisensteinContinuation.N in
-theorem nonempty_l2ClosureModel {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]
-    [T2Space H] [SecondCountableTopology H] [MeasurableSpace H] [BorelSpace H]
-    {Γ : Subgroup H} [Countable Γ] {μ : Measure H} [μ.IsHaarMeasure] [μ.IsMulRightInvariant] {D : Set H}
-    {σ : Submodule ℂ (H → ℂ)} (hσ : SymplecticTransfer.CuspRep Γ ∅ μ D σ) (hD : IsFundamentalDomain Γ D μ)
-    (hΓ : ∀ Q : Set H, IsCompact Q → (Q ∩ Γ).Finite) (hc : ∃ Q, IsCompact Q ∧ D ⊆ Q) :
-    Nonempty (L2ClosureModel σ fun f => eLpNorm f 2 (μ.restrict D)) := by
-  have ca := ((discreteSpectralDecomposition_holds H Γ μ D ∅ hD hΓ (let ⟨_, a, b⟩ := hc; (measure_mono b).trans_lt a.measure_lt_top)
-    (smoother hD hc)).1 σ hσ.1).1
-  refine ⟨⟨hsURep hσ hD hΓ, jH hσ.1, rtL hσ.1, fun _ _ => rfl, hilbertEmbedding_injective hσ.1 hD, π0_j hσ.1 hD, fun φ => ?_,
-    fun _ a _ b _ => exists_smooth_vector_mem_ne_zero hσ.1 hD hΓ a b, fun G1 G2 _ _ _ _ _ j1 j2 f => ?_⟩⟩
-  · rw [← ofReal_norm]
-    exact (ENNReal.ofReal_toReal (hσ.1.1 φ.2).2.2.1.eLpNorm_ne_top).symm.trans (congrArg _ (norm_hilbertEmbedding hσ.1 φ).symm)
-  · obtain ⟨E, h⟩ := (unitaryFlathProperty_holds G1 G2 j1 j2 f (hsURep hσ hD hΓ) μ ca).1
-    obtain ⟨_, p⟩ := flath_of f.toGen2 f.lg _ E h (admissible_JRep f ca E)
-    exact ⟨E, h, p.adm, p.irr⟩
 variable {H G G1 G2 : Type} [Group H] [TopologicalSpace H] [Group G] [TopologicalSpace G]
   [Group G1] [TopologicalSpace G1] [Group G2] [TopologicalSpace G2] [IsTopologicalGroup G2]
   {j1 : G1 →* H} {j2 : G2 →* H} {σ : Submodule ℂ (H → ℂ)} {nrm : (H → ℂ) → ENNReal} (M : L2ClosureModel σ nrm)
@@ -910,17 +562,6 @@ theorem L2ClosureModel.homG_ne_bot_of_occursIn {X : URep G} (i : G →* H) (h : 
     exact (congrArg _ this).trans (f.inner_map_map _ _)
   exact (Submodule.ne_bot_iff _).2 ⟨T.toContinuousLinearMap, t2, fun e =>
     y0 (T.injective ((DFunLike.congr_fun e y).trans (map_zero T).symm))⟩
-theorem exists_occursIn_both_of_unitaryEquiv {σ' : Submodule ℂ (H → ℂ)} (M' : L2ClosureModel σ' nrm) (h : UEq M.π M'.π) :
-    ∃ X, OccursIn X id σ nrm ∧ OccursIn X id σ' nrm := by
-  obtain ⟨e, he⟩ := h
-  have k : ∀ {σ} (M : L2ClosureModel σ nrm), ∃ φ, M.j φ ≠ 0 := fun M => by
-    obtain ⟨v, v0⟩ := @exists_ne _ M.π.nontriv 0
-    obtain ⟨φ, -, h⟩ := M.sm ⊤ isClosed_univ _ univ_mem v (fun _ _ => trivial) v0
-    exact ⟨φ, fun z => h (M.inj (z.trans (map_zero _).symm))⟩
-  obtain ⟨φ, a⟩ := k M
-  obtain ⟨φ', a'⟩ := k M'
-  exact ⟨M.π, M.occ id LinearIsometry.id (fun _ _ => rfl) a rfl, M'.occ id e.toLinearIsometry he
-    (u := e.symm (M'.j φ')) (by simpa using a') (e.apply_symm_apply _)⟩
 theorem L2ClosureModel.smT (f : Fl j1 j2) {E : URep G1} (T : JSp E (ur M.π) j1 j2) (T0 : T ≠ 0) :
     ∃ u φ, T.1 u ≠ 0 ∧ T.1 u = M.j φ := by
   obtain ⟨J, Jo, -, hJ⟩ := f.lg _ T.2.2

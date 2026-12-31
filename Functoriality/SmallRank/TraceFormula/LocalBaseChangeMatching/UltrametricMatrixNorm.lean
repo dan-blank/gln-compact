@@ -323,12 +323,6 @@ def ah (u : K) : K := (d : K)⁻¹ * ∑ i ∈ range d, ∑ j ∈ range i, s^[j]
 variable {s d}
 theorem iterate_automorphism_add (i : ℕ) (x y : K) : s^[i] (x + y) = s^[i] x + s^[i] y := by
   rw [← RingHom.coe_pow]; exact map_add _ _ _
-theorem iterate_automorphism_sum (i : ℕ) {ι : Type} (t : Finset ι) (f : ι → K) : s^[i] (∑ k ∈ t, f k) = ∑ k ∈ t, s^[i] (f k) := by
-  rw [← RingHom.coe_pow]; exact map_sum _ _ _
-theorem iterate_automorphism_mul (i : ℕ) (x y : K) : s^[i] (x * y) = s^[i] x * s^[i] y := by
-  rw [← RingHom.coe_pow]; exact map_mul _ _ _
-theorem iterate_automorphism_natCast (i : ℕ) (m : ℕ) : s^[i] (m : K) = m := by rw [← RingHom.coe_pow]; exact map_natCast _ _
-theorem iterate_automorphism_inv (i : ℕ) (x : K) : s^[i] x⁻¹ = (s^[i] x)⁻¹ := by rw [← RingHom.coe_pow]; exact map_inv₀ _ _
 variable (hsd : ∀ x, s^[d] x = x)
 include hsd
 theorem s_sum (x : K) : s (∑ i ∈ range d, s^[i] x) = ∑ i ∈ range d, s^[i] x := by

@@ -50,11 +50,6 @@ theorem atEmbedding_eq_conjParameter (φ : TotallyRealAndCMFunctoriality.Fam k) 
   subst hu
   rw [atEm, dif_neg (InfinitePlace.not_isReal_iff_isComplex.2 hw), if_neg e]
   rfl
-theorem res_sum {ι : Type} [Fintype ι] (f : ι → RealParameter₃) : restrictRealParameterToComplex (∑ i, f i) = ∑ i, restrictRealParameterToComplex (f i) := by
-  classical
-  induction (Finset.univ : Finset ι) using Finset.induction_on with
-  | empty => simp [restrictRealParameterToComplex]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih]; simp [restrictRealParameterToComplex, Multiset.add_bind]
 theorem conjParameter_fintype_sum {ι : Type} [Fintype ι] (f : ι → ComplexParameter₄) : cjC (∑ i, f i) = ∑ i, cjC (f i) :=
   map_sum (Multiset.mapAddMonoidHom fun a : ℤ × ℂ => (-a.1, a.2)) f _
 theorem atEm_sum {ι : Type} [Fintype ι] (φ : ι → TotallyRealAndCMFunctoriality.Fam k) {t : k →+* ℂ} (h : ¬ (InfinitePlace.mk t).IsReal) :

@@ -80,21 +80,6 @@ theorem exists_submodule_maps_untwist {σ : URep (G ℝ n)} {a : σ.E} {s : ℂ}
   · rintro _ ⟨f, hf, rfl⟩
     rwa [show ⇑(charCompDet (realCharHom 0 s)) * mulFn (charCompDet (realCharHom 0 (-s))) f = f from funext fun x =>
       (mul_assoc _ _ _).symm.trans (by rw [mul_comm (charCompDet _ x), q, one_mul])]
-theorem parity_count_eq_of_maps {M P P' : Submodule ℂ (G ℝ n → ℂ)} (hM : Tw M) {e e' : Fin n → ℕ} {u u' : Fin n → ℂ}
-    (l : P ≤ PrincipalSeriesSubmodule₂ fun i => chR (e i) (u i)) (l' : P' ≤ PrincipalSeriesSubmodule₂ fun i => chR (e' i) (u' i)) (g : IsGK P) (g' : IsGK P')
-    (h : Maps (MonoidHom.id _) P M) (h' : Maps (MonoidHom.id _) P' M) (z : ℂ) :
-    ∑ i, (if ∃ m : ℤ, u i + e i = z + 2 * m then 1 else 0) = ∑ i, if ∃ m : ℤ, u' i + e' i = z + 2 * m then 1 else 0 := by
-  obtain ⟨σ, a, s, ha, rfl⟩ := hM
-  obtain ⟨Q, q1, q2, q3⟩ := exists_submodule_maps_untwist l g h
-  obtain ⟨Q', q1', q2', q3'⟩ := exists_submodule_maps_untwist l' g' h'
-  obtain ⟨F, f0, c, c'⟩ := comm ha (fun _ => qcR _ _) (fun _ => qcR _ _) q1 q1' q2 q2' q3 q3'
-  have iv : ∀ e u (x : ℝ), x ≠ 0 → (chR e u x)⁻¹ = chR e (-u) x := fun e u x hx => inv_eq_of_mul_eq_one_right (by
-    rw [chR_mul _ _ _ _ hx, realChar_congr_mod_two (e' := 0) (by omega) (add_neg_cancel _) hx]; simp [chR])
-  have := (zetaR iwasawaLebesgueMeasure_holds n _ _ _ _ F f0 (coef_congr (fun _ => iv _ _) c) (coef_congr (fun _ => iv _ _) c')).2 (s - z)
-  have t (e : ℕ) (u : ℂ) : (∃ m : ℤ, -(u - s) + e = s - z + 2 * m) ↔ ∃ m : ℤ, u + e = z + 2 * m :=
-    ⟨fun ⟨m, h⟩ => ⟨e - m, by push_cast; linear_combination -h⟩, fun ⟨m, h⟩ => ⟨e - m, by push_cast; linear_combination -h⟩⟩
-  simp only [t] at this
-  rw [← card_filter, ← card_filter]; convert this
 theorem parity_count_EU_eq_PC {β : SymplecticTransfer.Blocks n} {a : Fin β.r → SymmetricPowerDeduction.RI × ℝ} (ε) (a0 : ∀ i, Fintype.card (β.B i) = (a i).1.dim) (z : ℂ) :
     ∑ i, (if ∃ m : ℤ, (InducingCharacterData β a ε i).2 + (InducingCharacterData β a ε i).1 = z + 2 * m then 1 else 0) = ArchimedeanBaseChange.InducingCharacterParityCount (univ.val.map a) z := by
   refine (sum_inducingCharacterData_eq_sum_blocks ε a0 fun _ p => if ∃ m : ℤ, p.2 + p.1 = z + 2 * m then 1 else 0).trans ?_
@@ -123,35 +108,4 @@ theorem parity_count_EU_eq_PC {β : SymplecticTransfer.Blocks n} {a : Fin β.r �
       if_neg fun ⟨m, q⟩ => h ⟨2 * m + k - d, by push_cast at q ⊢; linear_combination q⟩]
 theorem std_le (β : SymplecticTransfer.Blocks n) (a ε) : realStandardModule β a ε ≤ PrincipalSeriesSubmodule₂ fun i => chR (InducingCharacterData β a ε i).1 (InducingCharacterData β a ε i).2 :=
   Submodule.span_le.2 fun _ h => (funext (realInducingCharacter_eq_realCharacter β a ε) :) ▸ h.1
-theorem PC_finset_sum {ι : Type} (s : Finset ι) (φ : ι → Multiset (SymmetricPowerDeduction.RI × ℝ)) (z) :
-    ArchimedeanBaseChange.InducingCharacterParityCount (∑ i ∈ s, φ i) z = ∑ i ∈ s, ArchimedeanBaseChange.InducingCharacterParityCount (φ i) z := by
-  induction s using Finset.induction_on with
-  | empty => rfl
-  | insert _ _ h ih => rw [sum_insert h, sum_insert h, ← ih]; simp only [ArchimedeanBaseChange.InducingCharacterParityCount, Multiset.map_add, Multiset.sum_add]
 end LocalHarmonicAnalysis.Lr.P
-namespace LocalHarmonicAnalysis.Lr
-open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.ShintaniLocalBaseChange LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors G P
-variable {n : ℕ}
-theorem zetaInd {β : SymplecticTransfer.Blocks n} {m : Fin β.r → ℕ} (o : ∀ i, Fin (m i) ≃o β.B i)
-    {N : ∀ i, Submodule ℂ (G ℝ (m i) → ℂ)} {ψ : Fin β.r → _} {φ} {M M₀ : Submodule ℂ (G ℝ n → ℂ)} (hN : ∀ i, IsIrreducibleAdmissibleLieKModule (N i))
-    (pN : ∀ i, HasRealParameter (MonoidHom.id _) (N i) (ψ i)) (hM : IsIrreducibleAdmissibleLieKModule M) (t : Tw M₀) (m0 : Maps (MonoidHom.id _) M M₀)
-    (pM : HasRealParameter (MonoidHom.id _) M φ) (i : IsGKModuleIso M (ind β (fun i => ⟨m i, N i⟩) o)) (z) :
-    ArchimedeanBaseChange.InducingCharacterParityCount φ z = ArchimedeanBaseChange.InducingCharacterParityCount (∑ i, ψ i) z := by
-  obtain ⟨γ, a, ε, a0, -, rfl, p⟩ := pM
-  choose γ' a' ε' a0' _ e p' using pN
-  have gk {n} (β : SymplecticTransfer.Blocks n) a ε : IsGK (realStandardModule β a ε) := realStandardModule_eq_span β a ε ▸ isLieKModule_span_standard
-  obtain ⟨g, Φ, f1, f2⟩ := ind_onto o (fun i => gk _ _ _) hN p'
-  let v (x : Fin n) := InducingCharacterData (γ' _) (a' _) (ε' _) ((SigmaBlockEquiv o).symm x).2
-  have hv (i b) : v (o i b).1 = InducingCharacterData (γ' i) (a' i) (ε' i) b :=
-    congrArg (fun y : Σ i, Fin (m i) => InducingCharacterData (γ' _) (a' _) (ε' _) y.2) ((SigmaBlockEquiv o).symm_apply_apply ⟨i, b⟩)
-  have := parity_count_eq_of_maps t (std_le γ a ε) (ind_le o (χ := fun x => chR (v x).1 (v x).2) fun i => by
-    simp only [hv]; exact std_le _ _ _) (gk _ _ _) g (maps_comp hM p m0) (maps_comp hM (maps_iso hM i f1 f2) m0) z
-  rw [parity_count_EU_eq_PC ε a0, sum_o o] at this
-  simp only [hv, parity_count_EU_eq_PC _ (a0' _), ← e] at this
-  rw [this, PC_finset_sum]
-theorem zInd (I : T.LocInf) : ArchimedeanBaseChange.InducedComponentParityCounts := by
-  rintro K K' _ _ _ _ n π Q v w M _ - - hM ⟨N, hN, rfl⟩ i z
-  obtain ⟨M₀, t, -, k⟩ := exists_irrGK_maps_iff_real_place π v
-  exact zetaInd Q.o (fun i => (hN i).1) (fun i => (parR_comp I (hN i) _).2 rfl) hM.1 t ((k _ hM.1.1).1 hM.2)
-    ((parR_comp I hM _).2 rfl) i z
-end LocalHarmonicAnalysis.Lr

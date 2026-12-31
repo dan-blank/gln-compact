@@ -37,8 +37,6 @@ def Dedekind : Prop := ∀ (F K : Type) [Field F] [NumberField F] [IsTotallyReal
 
 def FrobeniusExistsAtEveryPlace : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L] [IsGalois F L]
   (v : HeightOneSpectrum (𝓞 F)), Nonempty (FrobAt L v)
-def TrivialArtinLIsZeta : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L],
-  IsArtinLFunction (1 : Gal(L/F) →* GL (Fin 1) ℂ) (dedekindZeta F)
 def ArtinLIsDirichletL : Prop := ∀ (L : Type) [Field L] [Algebra ℚ L] [IsGalois ℚ L] (m : ℕ) [NeZero m] (ζ : L)
   (χ : DirichletCharacter ℂ m) (ρ : Gal(L/ℚ) →* GL (Fin 1) ℂ), IsPrimitiveRoot ζ m → χ.IsPrimitive →
   (∀ (σ : Gal(L/ℚ)) (a : ℕ), σ ζ = ζ ^ a → (ρ σ).val 0 0 = χ a) → IsArtinLFunction ρ χ.LFunction

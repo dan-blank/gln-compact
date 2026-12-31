@@ -45,7 +45,6 @@ def SeedOf : Prop := TotallyRealAndCMFunctoriality.FunctorialityTheorems → Cen
 def Chain : Prop := ∃ C : ℕ, ∀ (l l' : ℕ) [Fact l.Prime] [Fact l'.Prime] (K E₀ : Fld) [NumberField K] (U : Set (Ideal Zb))
   (R : Rep 2 (Ol l)) (S : Rep 2 (Ol l')) (ι : Ql l ≃+* ℂ), CompatibleSystemChainData C K E₀ U R S → ∃ π : Cusp K (Fin 2), Lev U π ∧
     ∀ P hP, P ∉ U → (l : Zb) ∉ P → Dec P ≤ Gal E₀ → UnramifiedWithFrobeniusCharpoly ι K P R (hp2 π P hP)
-def ChainOf : Prop := Lift → Seed → Chain
 section
 variable (F : Fld) [NumberField F] (good : Pl F → Prop) (s : Pl F → Multiset ℂ)
 def HasIrreducibleReduction {l : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) : Prop := IsRep (Gal F) R ∧ Irr (Gal F) (red R) ∧

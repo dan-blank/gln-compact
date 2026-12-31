@@ -30,30 +30,6 @@ theorem conj_ad {F M : Type} [Field F] [Ring M] [Algebra F M] (u : Mˣ) (G : M) 
   show u⁻¹.val * (G * (u.val * x * u⁻¹.val) - (u.val * x * u⁻¹.val) * G) * u.val = _
   simp only [ad, LinearMap.sub_apply, LinearMap.mulLeft_apply, LinearMap.mulRight_apply]
   simp [mul_sub, sub_mul, mul_assoc]
-theorem chartDet_eq_det_companion (hn : 0 < n) (ψ : (AlgebraicClosure K) ⊗[K] A ≃ₐ[(AlgebraicClosure K)] Matrix (Fin n) (Fin n) (AlgebraicClosure K)) {L : Type} [CommRing L] [Algebra K L]
-    {j : L →ₐ[K] A} {y : L} {π : A →ₗ[K] L} (h : Alg j y π) {q : K[X]} (hp : DefiniteUnitaryGroup.IsPrd n K (j y) q) (hq : q.Separable) :
-    ∃ P, Good P (ad (AlgebraicClosure K) (Matrix.of fun a i : Fin n => (X ^ ((i : ℕ) + 1) %ₘ q.map (algebraMap K (AlgebraicClosure K))).coeff a)) ∧
-      ∀ P, Good P (ad (AlgebraicClosure K) (Matrix.of fun a i : Fin n => (X ^ ((i : ℕ) + 1) %ₘ q.map (algebraMap K (AlgebraicClosure K))).coeff a)) →
-      algebraMap K (AlgebraicClosure K) (LinearMap.det (TT j y π)) = LinearMap.det (P + ad (AlgebraicClosure K)
-        (Matrix.of fun a i : Fin n => (X ^ ((i : ℕ) + 1) %ₘ q.map (algebraMap K (AlgebraicClosure K))).coeff a)) := by
-  set G := ψ ((1 : (AlgebraicClosure K)) ⊗ₜ[K] j y)
-  have hG : G.charpoly = q.map (algebraMap K (AlgebraicClosure K)) := charpoly_psi_one_tmul hn ψ hp
-  obtain ⟨w, hw⟩ := SupercuspidalOrbitalVanishing.ex_cyc hn (hG ▸ hq.map)
-  have hc := SupercuspidalOrbitalVanishing.mul_cm_comp (A := G) (w := w) hn
-  rw [hG] at hc
-  set u := ((Matrix.isUnit_iff_isUnit_det _).2 (Ne.isUnit hw)).unit
-  have eC : (Matrix.of fun a i : Fin n => (X ^ ((i : ℕ) + 1) %ₘ q.map (algebraMap K (AlgebraicClosure K))).coeff a) = u⁻¹.val * G * u.val := by
-    rw [mul_assoc, show u.val = SupercuspidalOrbitalVanishing.cm G w from rfl, hc, ← mul_assoc,
-      show (u⁻¹ : (Matrix (Fin n) (Fin n) (AlgebraicClosure K))ˣ).val * SupercuspidalOrbitalVanishing.cm G w = 1 from u.inv_mul, one_mul]
-  rw [eC]
-  let E : (AlgebraicClosure K) ⊗[K] A ≃ₗ[(AlgebraicClosure K)] Matrix (Fin n) (Fin n) (AlgebraicClosure K) := ψ.toLinearEquiv.trans (conjugation₂ u)
-  have eE : E.conj ((ad K (j y)).baseChange (AlgebraicClosure K)) = ad (AlgebraicClosure K) (u⁻¹.val * G * u.val) := by
-    show ((ψ.toLinearEquiv.trans (conjugation₂ u)).conj ((ad K (j y)).baseChange (AlgebraicClosure K))) = _
-    rw [ad_baseChange, ← LinearEquiv.conj_trans, LinearEquiv.trans_apply, ad_conj, conj_ad]
-  have g1 := (h.good.bc (AlgebraicClosure K)).conj E
-  rw [eE] at g1
-  refine ⟨_, g1, fun P hP => ?_⟩
-  rw [hP.uniq g1, ← eE, ← map_add, det_conj', ← LinearMap.baseChange_add, LinearMap.det_baseChange]; rfl
 theorem Alg.shift {L : Type} [CommRing L] [Algebra K L] {j : L →ₐ[K] A} {y : L} {π : A →ₗ[K] L} (h : Alg j y π)
     (hr : ∀ x l, π (x * j l) = π x * l) (l₁ : L) (hk : ∀ x, j l₁ * x = x * j l₁ → j (π x) = x) : Alg j l₁ π :=
   ⟨h.one, h.lin, fun z => by rw [map_sub, h.lin, hr, mul_comm, sub_self], hk⟩
@@ -143,9 +119,6 @@ def adjoinRootLiftAeval (q : K[X]) (x : A) (h : aeval x q = 0) : AdjoinRoot q �
 theorem adjoinRootLift_mk {q : K[X]} {x : A} (h : aeval x q = 0) (P : K[X]) : adjoinRootLiftAeval q x h (AdjoinRoot.mk q P) = aeval x P := rfl
 theorem jL_adjoinRoot_root {q : K[X]} {x : A} (h : aeval x q = 0) : adjoinRootLiftAeval q x h (AdjoinRoot.root q) = x := by
   rw [← AdjoinRoot.mk_X, adjoinRootLift_mk, aeval_X]
-theorem jL_aeval_adjoinRoot_root {q : K[X]} {x : A} (h : aeval x q = 0) (P : K[X]) :
-    adjoinRootLiftAeval q x h (aeval (AdjoinRoot.root q) P) = aeval x P := by
-  rw [AdjoinRoot.aeval_eq, adjoinRootLift_mk]
 theorem lift_inj {x : A} {q : K[X]} (hm : minpoly K x = q) (hq0 : aeval x q = 0) :
     Function.Injective (adjoinRootLiftAeval q x hq0) := (injective_iff_map_eq_zero _).2 fun l hl => by
   obtain ⟨P, rfl⟩ := AdjoinRoot.mk_surjective l
@@ -175,14 +148,6 @@ theorem norm_gen (hn : 0 < n) (ψ : (AlgebraicClosure K) ⊗[K] A ≃ₐ[(Algebr
       show (u⁻¹ : (Matrix (Fin n) (Fin n) (AlgebraicClosure K))ˣ).val * SupercuspidalOrbitalVanishing.cm G w = 1 from u.inv_mul, one_mul]
   rw [eC, ← conj_aeval, norm_psi ψ, psi_aeval, Matrix.det_mul, Matrix.det_mul, mul_right_comm, ← Matrix.det_mul,
     Units.inv_mul, Matrix.det_one, one_mul]
-theorem closedBall_subset_of_inter_nonempty {B : Type} [Ring B] {r : RingNorm B} (hr : IsUltrametricRingNorm r) {a b : B} {s t : ℝ} (hst : t ≤ s)
-    (h : ∃ x, r (x - a) ≤ s ∧ r (x - b) ≤ t) : ∀ x, r (x - b) ≤ t → r (x - a) ≤ s := by
-  obtain ⟨x, hxa, hxb⟩ := h
-  intro w hw
-  have e : w - a = (w - b) + (-(x - b) + (x - a)) := by abel
-  rw [e]
-  refine (hr _ _).trans (max_le (hw.trans hst) ((hr _ _).trans (max_le ?_ hxa)))
-  rw [map_neg_eq_map]; exact hxb.trans hst
 end SimpleTraceFormula.ConjugationCharts
 end
 end

@@ -188,10 +188,6 @@ open SymplecticTransfer AdelicSymplecticBasics Jac
 variable {F : Type} [Field F] [NumberField F] (v : Pl F) {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
 theorem admissible_of_smooth_irreducible_GL {ι : Type} [Fintype ι] [DecidableEq ι] (π : Representation ℂ (GL ι (Fv F v)) V)
     (hs : Smooth π) (hi : Irred π) : Admis π := (glD v ι).irr_adm hs hi
-theorem admissible_of_irreducible_symplectic (π : Representation ℂ (Sp n (Fv F v)) V) (hs : Smooth π) (hi : Irred π) : Admis π :=
-  (spD v n).irr_adm hs hi
-theorem admLev (lam : Fin n → ℤ) (π : Representation ℂ (leviSp v lam) V) (hs : Smooth π) (hi : Irred π) :
-    Admis π := (symplecticLeviJacquetData v lam).irr_adm hs hi
 section
 variable {H X : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [AddCommGroup X] [Module ℂ X]
   {𝒱 : Submodule ℂ (H → X)}

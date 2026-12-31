@@ -20,9 +20,4 @@ def indFin (h : k ≤ k') (φ : ∀ w, Par (ptV k' w)) (v : AdelicSymplecticBasi
 end
 def weilInductionComplexReal (φ : Multiset (ℤ × ℂ)) : Multiset (SymmetricPowerDeduction.RI × ℝ) :=
   φ.bind fun a => (SymmetricPowerDeduction.RI.D a.1.natAbs a.2.im).map fun c => (c, a.2.re)
-def AutomorphicInductionCM [Fact CharCusp] : Prop := ∀ (F : SymmetricPowerDeduction.TotallyRealSubfield) (K : Fld) [NumberField K] [IsCMField K] (h : F.K ≤ K)
-  (N : ℕ) (π : Cusp K (Fin N)), 0 < N → π.Unitary → ∃ S : W0.IsobaricSumRealShifts F, Unitary S ∧
-    (∀ v : SymmetricPowerDeduction.TotallyRealFieldFinitePlace F, isobaricParameter S (.inl v) = indFin h (fun w => π.par (ptV K w)) v) ∧
-    ∀ v : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace F, reP (isobaricParameter S) v =
-      ∑ w : CP K with w.1.comap (incl h) = v, weilInductionComplexReal (π.parC w)
 end AutomorphicRepresentationsGL

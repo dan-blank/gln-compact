@@ -50,16 +50,6 @@ lemma isBr_inO_iff_exists_map_eq {p a : O x} {c : PowerSeries x.K} :
     exact ⟨_, .of_map integerInclusion_injective (two_le x) (this ▸ h.2), this⟩
   · rintro ⟨c, h, rfl⟩
     exact ⟨fun n => by simpa using valued_integerInclusion_le_one _, h.map _ (two_le x)⟩
-lemma IsLubinTateSeries₂.le {π a : x.K} {c} (h : IsLubinTateSeries x π a c) : Valued.v a ≤ 1 := h.2.2.1 ▸ h.1 1
-theorem ltEx : T.LubinTateSeriesExistsUnique := fun x π a hπ ha => by
-  obtain ⟨p, rfl⟩ := exO (unif_le hπ)
-  obtain ⟨a, rfl⟩ := exO ha
-  obtain ⟨c, hc⟩ := (lr hπ).ex a
-  refine ⟨_, isBr_inO_iff_exists_map_eq.2 ⟨c, hc, rfl⟩, fun d hd => ?_⟩
-  replace hd := isBr_inO_iff_exists_map_eq.1 hd
-  obtain ⟨d, hd, rfl⟩ := hd
-  rw [hd.uniq (lr hπ) hc]
-
 variable {l : ℕ} [Fact l.Prime]
 abbrev cC (l : ℕ) [Fact l.Prime] : Ql l →+* ℂ_[l] := UniformSpace.Completion.coeRingHom
 lemma cC_norm (a : Ql l) : ‖cC l a‖ = ‖a‖ := PadicComplex.norm_extends l a
@@ -82,37 +72,8 @@ lemma norm_io_lt_one_of_unif (h : Continuous τ) {p : O x} (hp : x.Unif (inO x p
   exact tendsto_pow_atTop_nhds_zero_iff_norm_lt_one.1 (t.congr fun n => by simp)
 lemma ev_eq (h : Continuous τ) (c : PowerSeries (O x)) {z : ℂ_[l]} (hz : ‖z‖ < 1) :
     ev τ (c.map (inO x)) z = E (norm_integerEmbedding_le_one h) hz c := tsum_congr fun n => by rw [coeff_map]; rfl
-theorem ltEv : T.LubinTateSeriesEval := fun l _ x τ π a c z h hπ hc hz => by
-  obtain ⟨p, rfl⟩ := exO (unif_le hπ)
-  obtain ⟨a, rfl⟩ := exO (IsLubinTateSeries₂.le hc)
-  replace hc := isBr_inO_iff_exists_map_eq.1 hc
-  obtain ⟨c, hc, rfl⟩ := hc
-  have e := eval_lubinTateSeries (π := p) (q := x.q) (norm_integerEmbedding_le_one h) hz
-  refine ⟨(summable_norm_coeff_mul_pow₄ (norm_integerEmbedding_le_one h) hz c).of_norm.congr fun n => by rw [coeff_map]; rfl, ?_, fun b d e hd he => ?_⟩
-  · have := E_lt (norm_integerEmbedding_le_one h) hz (X_dvd_lubinTateSeries p (two_le x))
-    rw [e] at this
-    rw [ev_eq h c hz]
-    exact (ev_eq h c this).trans (hc.ev_f (norm_integerEmbedding_le_one h) (two_le x) hz this rfl)
-  · obtain ⟨b, rfl⟩ := exO (IsLubinTateSeries₂.le hd)
-    replace hd := isBr_inO_iff_exists_map_eq.1 hd
-    obtain ⟨d, hd, rfl⟩ := hd
-    rw [← map_mul] at he
-    replace he := isBr_inO_iff_exists_map_eq.1 he
-    obtain ⟨e, he, rfl⟩ := he
-    rw [ev_eq h _ hz, ev_eq h _ hz, ev_eq h _ (E_lt _ hz hd.dvd), hc.ev_mul _ (lr hπ) hd he]
 lemma tow {p : O x} {t : ℕ → Ql l} (h : IsTow τ (inO x p) t) : Tow (io τ p) x.q fun n => cC l (t n) :=
   ⟨by simp [h.1], by simpa using h.2.1, fun n => by
     beta_reduce
     rw [← h.2.2 n, map_add, map_mul, map_pow]; rfl⟩
-theorem ltInj : T.LubinTateTorsionPoints := fun l _ x τ π a b c d t n h hπ ht hc hd _ _ => by
-  obtain ⟨p, rfl⟩ := exO (unif_le hπ)
-  obtain ⟨a, rfl⟩ := exO (IsLubinTateSeries₂.le hc)
-  replace hc := isBr_inO_iff_exists_map_eq.1 hc
-  obtain ⟨c, hc, rfl⟩ := hc
-  obtain ⟨b, rfl⟩ := exO (IsLubinTateSeries₂.le hd)
-  replace hd := isBr_inO_iff_exists_map_eq.1 hd
-  obtain ⟨d, hd, rfl⟩ := hd
-  have hz := (tow ht).lt (norm_io_lt_one_of_unif h hπ) (two_le x)
-  rw [← map_sub, ← pow_dvd_iff hπ, ← (tow ht).inj (norm_integerEmbedding_le_one h) (lr hπ) hz n hc hd, ← ev_eq h, ← ev_eq h]
-  rfl
 end ClassFieldsTheory.LT

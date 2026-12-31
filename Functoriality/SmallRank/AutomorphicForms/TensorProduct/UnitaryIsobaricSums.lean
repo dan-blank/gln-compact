@@ -156,14 +156,8 @@ theorem own (C : Core) : TensorProductIngredients :=
     dw := dropW I F (bct I F) (conjugate_selfTwist_rank_of_hypotheses I), sel := fun w h p r => selk I w h p r (b7 I) (tempered_places I F) C.nv }
 theorem tensorPrimeRankInducedType_of_core (C : Core) (O : TensorProductIngredients) : TensorPrimeRankInducedType := tensorPrimeRankInducedType_of_hilbertNinety C.gl (w2' C O) (hilbertNinetyBaseFields_holds C O) O.tens O.ct
   (TensorLocalData.exactOf C.gl segment_irreducible_product_holds (segment_global_statement_of_inputs C.gl)) (sameType_of C.gl) (archimedean_jpss_data_exists_arch_factor_unique C.gl)
-theorem tensorProductSatakeForm_of_cuspQ (C : Core) (O : TensorProductIngredients) (cq : TensorCuspidalOfNoSelfTwist) : TensorProductSatakeForm := fun k _ _ π₁ π₂ B u₁ u₂ s =>
-  (exists_weak_tensor_of_split_or_spherical C.gl (w2' C O) (hilbertNinetyBaseFields_holds C O) O.tens types cq (TensorLocalData.exactOf C.gl segment_irreducible_product_holds (segment_global_statement_of_inputs C.gl)) (sameType_of C.gl) (archimedean_jpss_data_exists_arch_factor_unique C.gl)
-    k π₁ π₂ B u₁ u₂ s).imp fun _ h => ⟨h.1, h.2, fun _ => ps_sup C.gl (unit_one.2 u₁) (unit_one.2 u₂) h.2⟩
 theorem tensorCuspidalOfNoSelfTwist_of_core (C : Core) : TensorCuspidalOfNoSelfTwist := cuspQ_of_tenQ_of_quad2 C.gl fl (tensorPrimeRankInducedType_of_core C (own C)) (quadratic_step_prescribed_character places splitF)
 theorem final : Final := fun C => head' C (own C)
-theorem final2 : Final2 := fun C => tensorMaassType_holds C (own C)
-theorem finalM2 (C : Core) : RankinProductGL2xGL2 := rankinProductGL2xGL2_of_core C (own C)
-theorem finalG (C : Core) : TensorProductSatakeForm := tensorProductSatakeForm_of_cuspQ C (own C) (tensorCuspidalOfNoSelfTwist_of_core C)
 theorem finalT1 (C : Core) : T1 := t1 C.gl fl (t1s C.gl (w2' C (own C)) (hilbertNinetyBaseFields_holds C (own C)) (tensor_product_spherical_at_finset C.gl) types (tensorCuspidalOfNoSelfTwist_of_core C)
   (strongMultiplicityOneNonunitary_holds C.gl) (TensorLocalData.exactOf C.gl segment_irreducible_product_holds (segment_global_statement_of_inputs C.gl)) (sameType_of C.gl) (archimedean_jpss_data_exists_arch_factor_unique C.gl)) (quadratic_descents_patch C.gl fl (strongMultiplicityOneNonunitary_holds C.gl))
 end AutomorphicTensorProduct

@@ -348,10 +348,6 @@ theorem Lam_N (φ : G F n → ℂ) : IsAdelicUnipotentInvariant (Lam φ) := fun 
   · rw [← mul_assoc]; exact le_iSup (fun u : {u : G F n // SymplecticTransfer.UniT (jG u)} => ‖φ (u.1 * g)‖ₑ) ⟨u.1 * v, mulU u.2 hv⟩
   · refine le_trans (le_of_eq ?_) (le_iSup (fun u : {u : G F n // SymplecticTransfer.UniT (jG u)} => ‖φ (u.1 * (v * g))‖ₑ) ⟨u.1 * v⁻¹, mulU u.2 (invU hv)⟩)
     simp [mul_assoc]
-theorem le_Lam (φ : G F n → ℂ) (g) : ‖φ g‖ₑ ≤ Lam φ g := by
-  refine le_trans (le_of_eq ?_) (le_iSup (fun u : {u : G F n // SymplecticTransfer.UniT (jG u)} => ‖φ (u.1 * g)‖ₑ) ⟨1, ?_⟩)
-  · simp
-  · exact Eu.uniT_jG_iff_mem_UA.2 (one_mem _)
 end RankinSelbergTheory.UnfoldingMajorant
 end
 end

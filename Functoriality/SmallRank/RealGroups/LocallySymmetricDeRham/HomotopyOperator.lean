@@ -110,7 +110,6 @@ theorem fd_HT {z} (h : ContDiffAt ℝ ∞ Ψ z) (ha : ContDiffAt ℝ ∞ α (Ψ 
   have h5 := h2.clm_apply (hasDerivAt_comp_flow_line h ha w)
   simp only [zero_smul, add_zero, Function.comp_def] at h5
   exact h5
-theorem exteriorOperator_add (M M' : MM ι) (v : ComplexExteriorVector ι) : opL (M + M') v = opL M v + opL M' v := by simp
 theorem exteriorOperator_sub (M M' : MM ι) (v : ComplexExteriorVector ι) : opL (M - M') v = opL M v - opL M' v := by simp
 theorem exteriorOperator_smul (r : ℝ) (M : MM ι) (v : ComplexExteriorVector ι) : opL (r • M) v = r • opL M v := by simp
 theorem exteriorOperator_sum {I : Type} (s : Finset I) (f : I → MM ι) (v : ComplexExteriorVector ι) : opL (∑ i ∈ s, f i) v = ∑ i ∈ s, opL (f i) v := by

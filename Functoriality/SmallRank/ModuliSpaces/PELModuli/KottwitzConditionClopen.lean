@@ -14,12 +14,6 @@ export _root_.UnitaryShimuraModels.Adm (isUnit_of_ne_zero)
 variable {k : Type} [Field k] [NumberField k] (D : Dat k) {R : Type} [CommRing R] (s : 𝓞 k →+* R)
   {E : Type} [Ring E] [Algebra R E] (ρ : D.O →+* E)
 
-theorem a_rel : (D.a : D.O) * D.a - D.t₀ * D.a + D.m₀ = 0 := by
-  have h1 : star (D.a : D.O) = D.t₀ - D.a := eq_sub_of_add_eq' D.a_tr
-  have h2 := D.a_mul_star
-  rw [h1, mul_sub, ← Int.cast_comm] at h2
-  rw [← h2]; abel
-
 theorem quad_rel : aeval (ρ D.α) (∏ j, (X - C (s (D.τ j D.α)))) = 0 := by
   have h : (∏ j, (X - C (s (D.τ j D.α)))) = D.pol.map (Int.castRingHom R) := by
     rw [show Int.castRingHom R = s.comp (Int.castRingHom (𝓞 k)) from RingHom.ext_int _ _, ← Polynomial.map_map,
@@ -27,19 +21,6 @@ theorem quad_rel : aeval (ρ D.α) (∏ j, (X - C (s (D.τ j D.α)))) = 0 := by
     simp
   rw [h, ← algebraMap_int_eq, aeval_map_algebraMap]
   exact (Polynomial.aeval_algHom_apply ρ.toIntAlgHom D.α D.pol).trans (by rw [D.pol_α, map_zero])
-
-theorem z_rel [Algebra ℚ R] (j : D.I) : ∃ Q : R[X],
-    (ρ D.α - algebraMap R E (s (D.τ j D.α))) * aeval (ρ D.α) Q = 0 ∧ IsUnit (Q.eval (s (D.τ j D.α))) := by
-  refine ⟨∏ j' ∈ Finset.univ.erase j, (X - C (s (D.τ j' D.α))), ?_, ?_⟩
-  · have h := _root_.MiddleDegreeVanishing.SG.Adm.quad_rel D s ρ
-    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ j), map_mul, map_sub, aeval_X, aeval_C] at h
-    exact h
-  · have h : eval (s (D.τ j D.α)) (∏ j' ∈ Finset.univ.erase j, (X - C (s (D.τ j' D.α)))) =
-        s (∏ j' ∈ Finset.univ.erase j, (D.τ j D.α - D.τ j' D.α)) := by
-      simp [eval_prod, map_prod]
-    rw [h]
-    exact isUnit_of_ne_zero s _ (Finset.prod_ne_zero_iff.mpr fun j' hj' =>
-      sub_ne_zero.mpr fun h => (Finset.ne_of_mem_erase hj') (D.sep h).symm)
 
 end Adm
 end SG

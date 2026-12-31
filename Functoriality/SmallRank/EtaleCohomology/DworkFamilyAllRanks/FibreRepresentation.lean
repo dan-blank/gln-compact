@@ -109,9 +109,6 @@ def pe {X Y : Scheme.{0}} (e : X ⟶ Y) [IsIso e] (i : ℕ) : (EtaleCohomologyTh
     (by rw [← (EtaleCohomologyTheory.weilCoh l).pull_comp, IsIso.hom_inv_id, (EtaleCohomologyTheory.weilCoh l).pull_id])
     (by rw [← (EtaleCohomologyTheory.weilCoh l).pull_comp, IsIso.inv_hom_id, (EtaleCohomologyTheory.weilCoh l).pull_id])
 
-theorem pullbackEquiv_apply_allRanks {X Y : Scheme.{0}} (e : X ⟶ Y) [IsIso e] (i : ℕ) (x : (EtaleCohomologyTheory.W l).H Y i) :
-    pe (l := l) e i x = (EtaleCohomologyTheory.W l).pull e i x := rfl
-
 theorem pull_sq {X Y : Scheme.{0}} {e : X ⟶ Y} {a : X ⟶ X} {b : Y ⟶ Y} (s : a ≫ e = e ≫ b) (i : ℕ)
     (x : (EtaleCohomologyTheory.W l).H Y i) : (EtaleCohomologyTheory.W l).pull a i ((EtaleCohomologyTheory.W l).pull e i x) = (EtaleCohomologyTheory.W l).pull e i ((EtaleCohomologyTheory.W l).pull b i x) := by
   have := congrArg (fun t => (EtaleCohomologyTheory.W l).pull t i x) s

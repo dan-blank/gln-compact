@@ -656,11 +656,3 @@ end LocalisedClassEvaluation
 end MiddleDegreeVanishing
 end
 end
-section
-namespace MiddleDegreeVanishing
-theorem van_of (hP : Pack) (hC : ∀ (p : ℕ) [Fact p.Prime], GenericFibreCohomologyKilled (ZMod p) p) (hB : UniformisedCohomology.Main) : Van :=
-  vanOf2 corrCpt orbFinAll hP (fun p _ => by
-    have := IdealConjugateAction.coefZMod p
-    exact cohomVanishingAlgClosedBase_of _ (hC p)) hB actPush actLoc hsLevel simKer heckeActionOnGroupCohomology_holds sumFib coefCh unitaryLevelProductDecomposition_holds orbFin
-end MiddleDegreeVanishing
-end

@@ -17,11 +17,6 @@ def PtIntFin (Λ : Type) [CommRing Λ] : Prop :=
 end MiddleDegreeVanishing
 namespace DerivedPatching.FinitePushforwardStalks
 variable {Λ : Type} [CommRing Λ] {κ : Type} [Field κ] [IsAlgClosed κ] {X Y Z : SmallScheme₂}
-theorem van (q : Z ⟶ Sp κ) [IsFinite q] {A : D Λ Z} {M : D Λ (Sp κ)} (φ : DerivedArrowOver q 0 A M) (h : φ.IsPush)
-    (hz : ∀ z : Sp κ ⟶ Z, z ≫ q = 𝟙 _ → IsZero ((derivedEtalePullback Λ z).obj A)) : IsZero M := by
-  refine (isZero_iff_hypercohomology M).2 fun n => ⟨fun a b => (h.acyc n n (zero_add n)).1
-    ((HH_finite_scheme_bijective_points q A n).2.1 (funext fun z => ?_))⟩
-  exact (subsingleton_HH_of_isZero (hz z.1 z.2) n).elim _ _
 theorem res_bij (q : Z ⟶ Sp κ) [IsFinite q] (A : D Λ Z) (z₀ : Sp κ ⟶ Z) (hs : z₀ ≫ q = 𝟙 _)
     (hz : ∀ z : Sp κ ⟶ Z, z ≫ q = 𝟙 _ → z ≠ z₀ → IsZero ((derivedEtalePullback Λ z).obj A)) (n : ℤ) :
     Function.Bijective fun c : EtaleHypercohomology A n => (DerivedArrowOver.cartesianArrow z₀ A).act c n := by
@@ -35,17 +30,6 @@ theorem res_bij (q : Z ⟶ Sp κ) [IsFinite q] (A : D Λ Z) (z₀ : Sp κ ⟶ Z)
     · exact (subsingleton_HH_of_isZero (hz z.1 z.2 h) n).elim _ _
   · obtain ⟨c, hc⟩ := hb.2 (Function.update (fun _ => 0) ⟨z₀, hs⟩ w)
     exact ⟨c, by simpa using congr_fun hc ⟨z₀, hs⟩⟩
-theorem isCartesian_stalk_pushforward_section (q : Z ⟶ Sp κ) [IsFinite q] {A : D Λ Z} {M : D Λ (Sp κ)} (φ : DerivedArrowOver q 0 A M) (h : φ.IsPush)
-    (z₀ : Sp κ ⟶ Z) (hs : z₀ ≫ q = 𝟙 _)
-    (hz : ∀ z : Sp κ ⟶ Z, z ≫ q = 𝟙 _ → z ≠ z₀ → IsZero ((derivedEtalePullback Λ z).obj A)) :
-    ((DerivedArrowOver.cartesianArrow z₀ A).comp φ (𝟙 _) 0 hs).IsCartesianOfDegree := by
-  rw [DerivedArrowOver.isCartesianOfDegree_iff_acyc]
-  intro n k hk
-  obtain rfl : n = k := by omega
-  convert (res_bij q A z₀ hs hz n).comp (h.acyc n n (zero_add n)) using 1
-  funext c
-  simp only [Function.comp_apply]
-  rw [DerivedArrowOver.act_act _ _ c hs (zero_add n) (zero_add n) (add_zero 0)]
 omit [IsAlgClosed κ] in
 theorem chain {g : Y ⟶ X} {K' : D Λ Y} {L : D Λ X} (Φ : DerivedArrowOver g 0 K' L) {p : Z ⟶ Y} {q : Z ⟶ Sp κ} {x : Sp κ ⟶ X}
     {φ' : DerivedArrowOver q 0 ((derivedEtalePullback Λ p).obj K') ((derivedEtalePullback Λ x).obj L)} (b : IsBC φ' Φ (DerivedArrowOver.cartesianArrow p K') (DerivedArrowOver.cartesianArrow x L))
@@ -69,18 +53,6 @@ theorem chain {g : Y ⟶ X} {K' : D Λ Y} {L : D Λ X} (Φ : DerivedArrowOver g 
 theorem isZero_pullback_pullback_of_comp {W : SmallScheme₂} {z : W ⟶ Z} {p : Z ⟶ Y} {K' : D Λ Y} (h : IsZero ((derivedEtalePullback Λ (z ≫ p)).obj K')) :
     IsZero ((derivedEtalePullback Λ z).obj ((derivedEtalePullback Λ p).obj K')) := h.of_iso ((derivedPullbackCompIso Λ z p _ rfl).app K')
 end DerivedPatching.FinitePushforwardStalks
-open DerivedPatching.FinitePushforwardStalks in
-theorem MiddleDegreeVanishing.finitePushforward_stalk_holds {Λ : Type} [CommRing Λ] : MiddleDegreeVanishing.PtIntFin Λ := by
-  intro κ _ _ X Y g _ K' L Φ hΦ hK x
-  have sq := IsPullback.of_hasPullback g x
-  obtain ⟨φ', b⟩ := exists_isBC sq Φ (DerivedArrowOver.cartesianArrow _ K') (DerivedArrowOver.cartesianArrow x L) (DerivedArrowOver.cart_isCartesianOfDegree _ _) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  have hp : φ'.IsPush := baseChangeAlong_integral g x φ' Φ _ _ b hK hΦ
-  have hg : ∀ z : Sp κ ⟶ pullback g x, z ≫ pullback.snd g x = 𝟙 _ → (z ≫ pullback.fst g x) ≫ g = x := fun z hz => by
-    rw [Category.assoc, pullback.condition, ← Category.assoc, hz, Category.id_comp]
-  refine ⟨fun hz => van _ φ' hp fun z hq => isZero_pullback_pullback_of_comp (hz _ (hg z hq)), fun y₀ e hz => ?_⟩
-  refine chain Φ b (pullback.lift_snd y₀ (𝟙 _) (by simp [e])) (pullback.lift_fst y₀ (𝟙 _) (by simp [e])) e
-    (isCartesian_stalk_pushforward_section _ φ' hp _ _ fun z hq ne => isZero_pullback_pullback_of_comp (hz _ (hg z hq) fun h => ne ?_))
-  exact pullback.hom_ext (by rw [pullback.lift_fst]; exact h) (by rw [pullback.lift_snd]; exact hq)
 end
 end
 section

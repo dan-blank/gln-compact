@@ -37,21 +37,3 @@ def SPk : Prop := ∀ (δ : Type) [Fintype δ] [DecidableEq δ] (w : (SymmetricC
 end TwistedTraceFormula
 end
 end
-section
-open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
-open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace TwistedTraceFormula
-open UnitaryBaseChange
-variable {N : ℕ}
-def SpQ : Prop := ∀ (δ : Type) [Fintype δ] [DecidableEq δ] (w : (SymmetricComplexGL N).CoefficientSystem δ) (μ : Measure (GC N)), μ.IsHaarMeasure →
-  ∃ (Q : GC N → CochainMatrix N δ) (r₀ : ℝ), Ker w Q ∧ (∀ x, Q x⁻¹ = (Q x)ᴴ) ∧ r₀ < 1 ∧
-    (∀ (π : UnitaryContinuousRep (GC N)) (R : CH π δ →L[ℂ] CH π δ), IsCentralResolvent w μ π R → ∀ x ∈ CoK w π, ‖opF μ π Q x‖ ≤ ‖x‖ ∧
-      ∀ g : ℝ → ℝ, Continuous g → (∀ t, g t ≠ 0 → r₀ ≤ t) → x = cfc g R x → ‖x - opF μ π Q x‖ ≤ ‖x‖ / 2) ∧
-    ∀ (h r : Bool) (k : ℕ), ∃ zQ : GC N → CochainMatrix N δ, Ker w zQ ∧
-      ∀ (π : UnitaryContinuousRep (GC N)) (x : CH π δ), x ∈ CoK w π → opF μ π zQ x = zC π h r k (opF μ π Q x)
-end TwistedTraceFormula
-end
-end

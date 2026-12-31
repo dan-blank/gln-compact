@@ -493,7 +493,6 @@ def cjU (T : FiniteAdelicGL2 F) (hT : IsDiagonalGL2 T) : U0 F ≃ₜ* U0 F where
     simp only [mul_assoc, mul_inv_cancel_left])
   continuous_toFun := ((continuous_const.mul continuous_subtype_val).mul continuous_const).subtype_mk _
   continuous_invFun := ((continuous_const.mul continuous_subtype_val).mul continuous_const).subtype_mk _
-theorem conjUnipotent_val (T : FiniteAdelicGL2 F) (hT : IsDiagonalGL2 T) (u : U0 F) : (cjU T hT u).1 = (iF F T)⁻¹ * u.1 * iF F T := rfl
 theorem red (ν : Measure (U0 F)) [ν.IsHaarMeasure] (Y : AdelicGL2₂ F) : ∃ (ν' : Measure (U0 F)) (T K : FiniteAdelicGL2 F), ν'.IsHaarMeasure ∧
     IsDiagonalGL2 T ∧ K ∈ IntegralLevelAwayFrom (∅ : Finset (Pl F)) ∧ ∀ (Φ : AdelicGL2₂ F → ℂ) (X E : AdelicGL2₂ F), IsDiagonalGL2 E.2 →
       ∫ u : U0 F, Φ (X * E * u.1 * Y) ∂ν = ∫ u : U0 F, Φ (X * iF F T * E * u.1 * (Y.1, K)) ∂ν' := by
@@ -564,8 +563,6 @@ def cjO (D : FiniteAdelicGL2 F) (hD : IsDiagonalGL2 D) (h1 : cp v D = 1) : PartA
   map_mul' a b := Subtype.ext ((cjU D hD).map_mul a.1 b.1)
   continuous_toFun := ((cjU D hD).continuous.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := ((cjU D hD).symm.continuous.comp continuous_subtype_val).subtype_mk _
-theorem conjPartAway_val (D : FiniteAdelicGL2 F) (hD : IsDiagonalGL2 D) (h1 : cp v D = 1) (b : PartAwayFromRealAndPlace (F := F) v) :
-    (cjO v D hD h1 b).1.1.2 = D⁻¹ * b.1.1.2 * D := rfl
 def IntegralLevelCompactOpen : Set (PartAwayFromRealAndPlace (F := F) v) := {b | b.1.1.2 ∈ productLevelSubgroup fun w : Pl F => SymplecticTransfer.IntegralGLSubgroup w (Fin 2)}
 theorem isOpen_CK : IsOpen (IntegralLevelCompactOpen (F := F) v) :=
   QuaternionJacquetLanglands.UnitaryQuadraticExtension.isOpen_prod_integralGL2.preimage (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))

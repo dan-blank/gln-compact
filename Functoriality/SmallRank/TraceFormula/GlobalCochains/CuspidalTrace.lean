@@ -102,17 +102,9 @@ theorem pm_update_apply (F : ∀ i, Matrix (X i) (X i) ℂ) (i0 : I) (C : Matrix
   rw [piKronecker_apply₂, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i0), Function.update_self]
   congr 1
   exact Finset.prod_congr rfl fun i hi => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)]
-theorem sum_pm_update (F : ∀ i, Matrix (X i) (X i) ℂ) (i0 : I) {J : Type} (s : Finset J)
-    (C : J → Matrix (X i0) (X i0) ℂ) :
-    ∑ j ∈ s, pm (Function.update F i0 (C j)) = pm (Function.update F i0 (∑ j ∈ s, C j)) := by
-  ext a b
-  simp only [Matrix.sum_apply, pm_update_apply, Finset.sum_mul]
 theorem pm_update_add (F : ∀ i, Matrix (X i) (X i) ℂ) (i0 : I) (C C' : Matrix (X i0) (X i0) ℂ) :
     pm (Function.update F i0 C) + pm (Function.update F i0 C') = pm (Function.update F i0 (C + C')) := by
   ext a b; simp only [Matrix.add_apply, pm_update_apply, add_mul]
-theorem pm_upd_neg (F : ∀ i, Matrix (X i) (X i) ℂ) (i0 : I) (C : Matrix (X i0) (X i0) ℂ) :
-    -pm (Function.update F i0 C) = pm (Function.update F i0 (-C)) := by
-  ext a b; simp only [Matrix.neg_apply, pm_update_apply, neg_mul]
 theorem pm_update_zero (F : ∀ i, Matrix (X i) (X i) ℂ) (i0 : I) : pm (Function.update F i0 0) = 0 := by
   ext a b; simp [pm_update_apply]
 theorem D1_mul_pm_eq_pm_update (i0 : I) (M : Matrix (X i0) (X i0) ℂ) (F : ∀ i, Matrix (X i) (X i) ℂ) :
@@ -576,7 +568,6 @@ theorem tBch' (h0 : ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] 
   rw [show S.ProductKernelOperator d l B π = CochainKernelOperator π d.μG (bp B) by rw [← bg_eq]; rfl]
   refine ⟨fun x => Tk_mem_Co (cfP l.hw) (integrable_productKernel d l hK) (fun k hk g => bp_mul_left_of_mem _ hK hk g) x, fun x x' z h h' => ?_⟩
   exact eq_dd_of_val_eq_Tk (cfP l.hw) (integrable_productKernel d l hK) (LS_bp_entry _ hK) (hasCompactSupport_bp₂ _ hK) (fun g => by rw [← bg_eq]; exact h0 E n l B hB g) h h'
-theorem chainKernelPreservesCochains_holds₂ : ChainKernelPreservesCochains := tBch' fun E _ _ n l B hB x => S.dKg_Bg_eq_zero l B hB x
 end TwistedTraceFormula
 end
 end

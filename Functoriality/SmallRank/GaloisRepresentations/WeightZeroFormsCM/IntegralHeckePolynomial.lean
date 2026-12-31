@@ -190,9 +190,6 @@ theorem rho_val (M : TotallyRealModularity.NumberFieldGaloisModel K k σ τ e) {
     (rho M R h γ).val = ((gen R (Tm M γ)⁻¹).val)ᵀ := by
   rw [EllipticTateModule.BigImagePersistence.hom_inv (gen_hom h) (galoisTransport_mem M γ)]; rfl
 
-theorem rho_inv_val (M : TotallyRealModularity.NumberFieldGaloisModel K k σ τ e) {R : Rep 2 (Ol p)} (h : IsHom (Gal k) R) (γ : TotallyRealModularity.Γ K) :
-    (rho M R h γ)⁻¹.val = ((gen R (Tm M γ)).val)ᵀ := rfl
-
 theorem rho_tr (M : TotallyRealModularity.NumberFieldGaloisModel K k σ τ e) {R : Rep 2 (Ol p)} (h : IsHom (Gal k) R) (γ : TotallyRealModularity.Γ K) :
     (rho M R h γ).val.trace = (gen R (Tm M γ)⁻¹).val.trace := by
   rw [rho_val, Matrix.trace_transpose]

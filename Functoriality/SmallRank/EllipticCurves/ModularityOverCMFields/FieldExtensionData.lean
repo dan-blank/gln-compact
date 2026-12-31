@@ -1579,8 +1579,6 @@ end
 section
 namespace ModularityOverCMFields
 theorem finalE (h : ModularityLiftingOnePlaceBound) (g : LGp) : ModularityOverCMViaEndomorphismRing := finalEnd (crit2 TotallyRealModularity.dn) h g
-theorem finalAll (c : ModularityLiftingOnePlaceBound ∧ LGp) : Main ∧ ModularityOverCMViaEndomorphismRing ∧ EllipticModularityCMField.Main ∧ HasseWeilCMField ∧ ModLift :=
-  ⟨final1 c.1 c.2, finalE c.1 c.2, finalB c.1 c.2, finalZ c.1 c.2, modLiftOf c.1⟩
 end ModularityOverCMFields
 end
 section

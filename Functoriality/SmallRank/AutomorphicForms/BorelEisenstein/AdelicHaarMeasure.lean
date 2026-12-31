@@ -183,7 +183,6 @@ def eF (v : RankinSelbergTheory.Pl K) : AdelicColumnRadical m K 1 →* UnitaryWh
   map_one' := Subtype.ext (map_one _)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
 def BK (m : ℕ) (v : RankinSelbergTheory.Pl K) : Subgroup (UnitaryWhittaker.B.LocalUnipotentSubgroup m v) := (IntegralGLSubgroup v (Fin m)).comap (UnitaryWhittaker.B.LocalUnipotentSubgroup m v).subtype
-theorem coe_BK_eq_integral_points (v : RankinSelbergTheory.Pl K) : (BK m v : Set (UnitaryWhittaker.B.LocalUnipotentSubgroup m v)) = {u | u.1 ∈ IntegralGLSubgroup v (Fin m)} := rfl
 theorem exists_comp (y : ∀ v : RankinSelbergTheory.Pl K, GLv (Fin m) v) (S : Finset (RankinSelbergTheory.Pl K)) :
     ∃ h : GF K m, (∀ v ∈ S, cp v h = y v) ∧ ∀ v ∉ S, cp v h = 1 := by
   induction S using Finset.induction_on with

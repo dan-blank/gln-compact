@@ -49,9 +49,6 @@ lemma hom_of (h : IsHom H (up s)) : IsHom H s := fun a ha b hb => by
 lemma isHom_modReduction_of_isHom (h : IsHom H s) : IsHom H (md s) := fun a ha b hb => by
   simp [md, h a ha b hb]
 
-lemma up_hom (h : IsHom H s) : IsHom H (up s) := fun a ha b hb => by
-  simp [up, h a ha b hb]
-
 lemma dualRep_eq_one_iff : du s g = 1 ↔ s g = 1 := ((EllipticTateModule.du' l ⊤ s).1 g).2.2.symm
 
 lemma unr {k : Fld} {P : Ideal Zb} (h : Unram k P (up s)) : Unram k P (du s) := fun g hg =>

@@ -261,14 +261,6 @@ lemma eta_pow {d : ℕ} {K K' : Fld} [NumberField K] [NumberField K'] {s : G} {�
   have fd : FiniteDimensional ℚ K' := inferInstance
   exact AutomorphicRepresentationsGL.IsArt.pow (AutomorphicRepresentationsGL.cont_fin (k := K) fd fun g hg => (hχ g).2 hg) a d (chi_pow C hd hχ) x
 
-lemma unitaryHecke_pow_of_cyclicExtension {d : ℕ} {K K' : Fld} [NumberField K] [NumberField K'] {s : G} {σ : K' ≃+* K'} {η : AutomorphicRepresentationsGL.Hecke K}
-    (C : AutomorphicRepresentationsGL.CycExt K K' d s σ η) (hd : d.Prime) (k : ℤ) : BaseChangeAndInduction.UH (η.pow k) := fun x => by
-  have h1 : ‖(η.χ x : ℂ)‖ = 1 := by
-    have := congrArg (fun y : ℂˣ => ‖(y : ℂ)‖) (eta_pow C hd x)
-    simp only [Units.val_pow_eq_pow_val, norm_pow, Units.val_one, norm_one] at this
-    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hd.ne_zero).1 this
-  simp [AutomorphicRepresentationsGL.Hecke.pow, h1]
-
 lemma pow_eq {d : ℕ} {K K' : Fld} [NumberField K] [NumberField K'] {s : G} {σ : K' ≃+* K'} {η : AutomorphicRepresentationsGL.Hecke K}
     (C : AutomorphicRepresentationsGL.CycExt K K' d s σ η) (hd : d.Prime) (k : ℤ) : η.pow k = η.pow ((k % d).toNat : ℕ) := by
   refine AutomorphicRepresentationsGL.Hecke.ext' fun x => ?_

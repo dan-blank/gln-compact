@@ -445,8 +445,6 @@ variable [Nonempty ι] {N N' : ℕ} {k C C' : ℝ} {Φ : AdelicRowVector K ι �
 instance : IsProbabilityMeasure ((ν1 K).restrict (D1 K)) := q1.prob
 theorem heckeExponent_inv (ω : Hecke K) : splitCentreExponent (hinv ω) = -splitCentreExponent ω := exp_inj fun t => by
   rw [← hecke_splitCentre_eq_exp, neg_mul, Complex.exp_neg, ← hecke_splitCentre_eq_exp]; simp [hinv]
-theorem hecke_inv_inv (ω : Hecke K) : hinv (hinv ω) = ω := Hecke.ext' fun x => by simp [hinv]
-theorem delta_heckeInverse (ω : Hecke K) : dl (hinv ω) = dl ω := by simp [dl, hinv]
 theorem ω_cont (ω : Hecke K) : Continuous fun c : I1 K => (ω.χ c.1 : ℂ) :=
   Units.continuous_val.comp (ω.cont.comp continuous_subtype_val)
 theorem ω_rat (ω : Hecke K) {γ : IdeleGroup₃ K} (h : γ ∈ (principalIdele₂ K).range) (c) : ω.χ (γ * c) = ω.χ c := by
@@ -541,12 +539,6 @@ theorem Ec_scA_mul (Φ : AdelicRowVector K ι → ℂ) (ω s) (t : IdeleGroup₃
     · simp [h c.1 c.2]
     · simp
   rw [EisensteinContinuation₄, EisensteinContinuation₄, E1_sc, adelicInvTranspose_mul, iT_scA_eq_scA_inv, E1_sc, e]; simp [hinv]; ring
-theorem E1_neg (Φ : AdelicRowVector K ι → ℂ) (ω s) (g : GA K ι) : E1 (fun x => Φ (-x)) ω s g = E1 Φ ω s g := by simp only [E1, Ep_comp_neg]
-theorem Ec_functional_equation (h : RapidDecayWithFourier Φ) (ω s) (g : GA K ι) : EisensteinContinuation₄ Φ ω s g = EisensteinContinuation₄ (FT Φ) (hinv ω) (1 - s) (iT g) := by
-  rw [EisensteinContinuation₄, EisensteinContinuation₄, h.inv, E1_neg, hecke_inv_inv, adelicInvTranspose_adelicInvTranspose, sub_sub_cancel, heckeExponent_inv, tG_iT_eq_neg, delta_heckeInverse,
-    show (nd K ι : ℂ) * (1 - s - 1) + -splitCentreExponent ω = -(nd K ι * s + splitCentreExponent ω) by ring,
-    show (nd K ι : ℂ) * (1 - s) + -splitCentreExponent ω = -(nd K ι * (s - 1) + splitCentreExponent ω) by ring, div_neg, div_neg]
-  simp only [neg_zero, Complex.ofReal_neg, neg_neg, mul_neg, neg_mul]; ring
 theorem int_inv {f : I1 K → ℂ} (hf : ∀ γ : I1 K, γ.1 ∈ (principalIdele₂ K).range → ∀ u, f (γ * u) = f u) :
     ∫ c in D1 K, f c⁻¹ ∂ν1 K = ∫ c in D1 K, f c ∂ν1 K := by
   let e : I1 K ≃ₜ* I1 K := ⟨MulEquiv.inv (I1 K), continuous_inv, continuous_inv⟩
@@ -774,16 +766,6 @@ theorem Eis_sum {J : Type} (e : J × Kˣ ≃ {ξ : ι → K // ξ ≠ 0}) (r : J
       (.of_forall fun p => le_trans ?_ (hh p.1 p.2))
     rw [norm_mul, ω.unit p.1.2, one_mul, norm_mul, Complex.norm_exp, mul_comm]
     exact mul_le_mul (by simp) (norm_tsum_le_tsum_norm (sm _)) (norm_nonneg _) (by positivity)
-theorem lines_ex : ∃ (e : Projectivization K (ι → K) × Kˣ ≃ {ξ : ι → K // ξ ≠ 0}), ∀ p, (e p).1 = p.2.val • p.1.rep :=
-  ⟨Equiv.ofBijective (fun p => ⟨p.2.val • p.1.rep, smul_ne_zero p.2.ne_zero p.1.rep_nonzero⟩) ⟨fun a b h => by
-    have h : a.2.val • a.1.rep = b.2.val • b.1.rep := congrArg Subtype.val h
-    have k : ∀ p : Projectivization K (ι → K) × Kˣ, .mk K (p.2.val • p.1.rep) (smul_ne_zero p.2.ne_zero p.1.rep_nonzero) = p.1 :=
-      fun p => ((Projectivization.mk_eq_mk_iff K _ _ _ p.1.rep_nonzero).2 ⟨p.2, rfl⟩).trans p.1.mk_rep
-    have e : a.1 = b.1 := by rw [← k a, ← k b]; congr 1
-    rw [e] at h
-    exact Prod.ext e (Units.ext (smul_left_injective K b.1.rep_nonzero h)), fun ξ => by
-    obtain ⟨a, ha⟩ := Projectivization.exists_smul_eq_mk_rep K ξ.1 ξ.2
-    exact ⟨(.mk K ξ.1 ξ.2, a⁻¹), Subtype.ext (by simp only [← ha]; exact inv_smul_smul a ξ.1)⟩⟩, fun _ => rfl⟩
 end RankinSelbergTheory.D
 end
 end

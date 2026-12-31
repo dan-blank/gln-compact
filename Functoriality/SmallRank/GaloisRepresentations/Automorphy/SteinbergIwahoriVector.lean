@@ -47,15 +47,6 @@ theorem J_fac {a} (h : a ∈ Iwb v n 1) : ∃ u ∈ N0 v n, u * a ∈ LowerTrian
   obtain ⟨u, hu, h⟩ := this
   obtain ⟨u', h1, h2, h3⟩ := iwahori one_pos (mu n) h
   exact ⟨u' * u, mul_mem ⟨h1, principalCongruenceSubgroupGL_le₄ 1 h2⟩ hu, by rwa [mul_assoc], by rw [mul_assoc]; exact mul_mem h2 h⟩
-theorem low_conj {ν : Fin n → ℤ} (hν : Antitone ν) {b} (h : b ∈ LowerTriangularBorel v n) (c : b ∈ PrincipalCongruenceSubgroupGL v (Fin n) 1) :
-    (tG v ν)⁻¹ * b * tG v ν ∈ PrincipalCongruenceSubgroupGL v (Fin n) 1 := (mem_principalCongruenceSubgroupGL_pos one_pos).2 fun i j => by
-  have := uniformizerTorus_conj_val (μ := -ν) (g := b)
-  rw [tG_map_neg, inv_inv] at this
-  rw [this, norm_torusConj_sub_one]
-  by_cases e : i < j
-  · simp [mem_lowerTriangularBorel_iff.1 h i j e, e.ne, (residueCard_pos₃ v).le]
-  · refine (mul_le_of_le_one_left (norm_nonneg _) (zpow_le_one_of_nonpos₀ (one_lt_residueCard₇ v).le ?_)).trans (c.1 i j)
-    simpa using hν (not_lt.1 e)
 theorem tG_mem_parGL (ν μ : Fin n → ℤ) : tG v ν ∈ weightParabolicGL v μ := (tG_mem_levGL (ν := μ)).1
 theorem up_conj {ν : Fin n → ℤ} (k : ℕ) (hν : ∀ a b, a < b → (k : ℤ) ≤ ν a - ν b) {u} (h : u ∈ N0 v n) :
     tG v ν * u * (tG v ν)⁻¹ ∈ N0 v n ∧ tG v ν * u * (tG v ν)⁻¹ ∈ PrincipalCongruenceSubgroupGL v (Fin n) k := by

@@ -46,9 +46,6 @@ def WeakTensorProductTransfer (W : AutomorphicData) : Prop := ∀ (K : TotallyRe
     (Unitary S → Small (tensorFamily₂ (W.par π₁) (W.par π₂) (.inr v)) →
       isobaricParameter S (.inr v) = tensorFamily₂ (W.par π₁) (W.par π₂) (.inr v))
 
-def UniformSatakeMaxModulus (W : AutomorphicData) : Prop := ∀ (K : TotallyRealSubfield) (π : W.Cusp K), ∃ δ : ℝ, ∀ v : TotallyRealFieldFinitePlace K,
-  Unr (W.par π (.inl v)) → DirichletSeriesPositivity.IsMaxMod (sat (W.par π (.inl v))) ((qv v : ℝ) ^ δ)
-
 def TemperedAECriterion (W : AutomorphicData) : Prop := ∀ (K : TotallyRealSubfield) (π : W.Cusp K),
   (W.rank π ≤ 5 ∨ (∃ v : TotallyRealFieldFinitePlace K, IsTemperedParameter₂ (sup (W.par π (.inl v)))) ∨
     (∃ v : TotallyRealFieldInfinitePlace K, ∀ a ∈ reP (W.par π) v, a.1.isLeft ∧ a.2 = 0) → TemperedAlmostEverywhere π) ∧

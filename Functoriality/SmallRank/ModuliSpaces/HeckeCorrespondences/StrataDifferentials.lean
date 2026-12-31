@@ -23,8 +23,6 @@ theorem differential_comp₃ {d : X.Lie} {d' : Y.Lie} {d'' : Z.Lie} {φ : Hom X 
 theorem dif_comp (d : X.Lie) (d' : Y.Lie) (d'' : Z.Lie) (φ : Hom X Y) (ψ : Hom Y Z) :
     dif d d'' (Hom.comp ψ φ) = dif d' d'' ψ ∘ₗ dif d d' φ :=
   (dif_eq (differential_comp₃ (dif_spec d d' φ) (dif_spec d' d'' ψ))).symm
-theorem dif_id (d : X.Lie) : dif d d (Hom.id X) = LinearMap.id :=
-  (dif_eq (D := LinearMap.id) fun T _ _ I h a v => Subtype.ext (Category.comp_id _)).symm
 end
 section
 variable {T κ : Type} [CommRing T] [Field κ] {g g' : ℕ} {X : AbS T g} {Y : AbS T g'}

@@ -52,42 +52,4 @@ theorem parOps : T.ParOps := fun n x π => by
     rw [par_eq S f3]
     exact (LocalCoefficients.recs S).2 x y s f e f1.continuous (fun a => ⟨σ a, hσ a, f2 a⟩)
       (fun b => ⟨σ.symm b, by rw [← hσ]; simp⟩) _ _ (LocalCoefficients.locF_holds _ n π' y.v).1.1
-lemma parT_eq_shift_par (π : FC n) (P hP) : π.normalizedTwistParameter P hP = SymmetricPowerDeduction.Loc.shift ((1 - (n : ℝ)) / 2) (π.par P hP) :=
-  (parOps S n (π.pt P hP) π.π).2.2.2.1
-theorem ae_unr (π : FC n) : ForAlmostAllPrimes₂ fun P => ∀ hP, (π.loc P hP).Sph ∧ Unr (π.normalizedTwistParameter P hP) := by
-  refine ae_mono (cof_ae π.fd (q := fun v => ∀ ρ, π.π.IsLoc v ρ → ρ.Sph) (LocalHarmonicAnalysis.flathAll _ n π.π).unr)
-    fun P _ h hP => ?_
-  have := h hP _ (LocalCoefficients.locF_holds _ n π.π _).1
-  exact ⟨this, parT_eq_shift_par S π P hP ▸ (unr_shift _).2 ((parOps S n (π.pt P hP) π.π).2.2.2.2.2.1.1 this)⟩
-theorem par_eq_of_cuspIso {π π' : Cusp x.k (Fin n)} (h : CuspRepIso π π') : π'.par x = π.par x := by
-  obtain ⟨e, he⟩ := h
-  refine par_eq S ?_
-  obtain ⟨g, j, j0, j1, j2⟩ := (LocalCoefficients.locF_holds _ n π x.v).1
-  refine ⟨g, π'.1.subtype ∘ₗ e.toLinearMap ∘ₗ j.codRestrict π.1 j1, fun z => j0 (LinearMap.ext fun y => ?_),
-    fun y => (e _).2, fun g y => he _ ⟨_, j1 y⟩ ⟨_, j1 _⟩ (j2 g y)⟩
-  have : e ⟨j y, j1 y⟩ = 0 := Subtype.ext (LinearMap.congr_fun z y)
-  exact congrArg Subtype.val ((map_eq_zero_iff e e.injective).1 this)
-omit S in
-theorem transpose_semisimple {E I : Type} [Field E] {A : I → Mat n E}
-    (h : ∀ V : Submodule E (Fin n → E), (∀ i, ∀ v ∈ V, A i *ᵥ v ∈ V) → ∃ V', (∀ i, ∀ v ∈ V', A i *ᵥ v ∈ V') ∧ IsCompl V V')
-    (U : Submodule E (Fin n → E)) (hU : ∀ i, ∀ v ∈ U, (A i)ᵀ *ᵥ v ∈ U) :
-    ∃ U', (∀ i, ∀ v ∈ U', (A i)ᵀ *ᵥ v ∈ U') ∧ IsCompl U U' := by
-  let B : LinearMap.BilinForm E (Fin n → E) := Matrix.toBilin' 1
-  have e : ∀ a b, B a b = a ⬝ᵥ b := fun a b => by simp [B, Matrix.toBilin'_apply']
-  have nd : B.Nondegenerate := Matrix.Nondegenerate.toBilin' (Matrix.nondegenerate_of_det_ne_zero (by simp))
-  have rf : B.IsRefl := fun a b h => by rwa [e, dotProduct_comm, ← e]
-  have m : ∀ (V : Submodule E (Fin n → E)) v, v ∈ B.orthogonal V ↔ ∀ u ∈ V, u ⬝ᵥ v = 0 := fun V v => by
-    simp only [LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.IsOrtho, e]
-  obtain ⟨W, w1, w2⟩ := h (B.orthogonal U) fun i v hv => (m _ _).2 fun u hu => by
-    rw [dotProduct_mulVec, ← mulVec_transpose]; exact (m _ _).1 hv _ (hU i u hu)
-  refine ⟨B.orthogonal W, fun i v hv => (m _ _).2 fun u hu => ?_, Submodule.disjoint_def.2 fun v a b => ?_, ?_⟩
-  · rw [dotProduct_mulVec, vecMul_transpose]; exact (m _ _).1 hv _ (w1 i u hu)
-  · refine dotProduct_eq_zero_iff.1 fun u => ?_
-    obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.1 (w2.sup_eq_top.ge (Submodule.mem_top : u ∈ ⊤))
-    rw [dotProduct_add, (m _ _).1 hy v a, dotProduct_comm, (m _ _).1 b z hz, add_zero]
-  · rw [codisjoint_iff, ← LinearMap.BilinForm.orthogonal_orthogonal nd rf (U ⊔ _)]
-    refine eq_top_iff.2 fun v _ => (m _ _).2 fun u hu => ?_
-    have : u ∈ B.orthogonal U ⊓ W := ⟨B.orthogonal_le le_sup_left hu, by
-      rw [← LinearMap.BilinForm.orthogonal_orthogonal nd rf W]; exact B.orthogonal_le le_sup_right hu⟩
-    rw [w2.inf_eq_bot.le this, zero_dotProduct]
 end LocalCoefficients.Det

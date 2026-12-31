@@ -393,13 +393,6 @@ theorem res_z (c : ℤ_[l]) : IsLocalRing.residue (Ol l) (zO l c) =
   rw [map_add, map_add, map_natCast, map_natCast, map_mul, map_mul, map_pow, map_pow, map_natCast, map_natCast, hl]
   simp
 
-theorem cast_mod (x : ℕ) : (x : kl l) = ((x % l : ℕ) : kl l) := by
-  have hl : (l : kl l) = 0 := by
-    have := res_l l
-    rwa [map_natCast] at this
-  conv_lhs => rw [← Nat.div_add_mod x l]
-  rw [Nat.cast_add, Nat.cast_mul, hl, zero_mul, zero_add]
-
 theorem prim_ex (m : ℕ) [NeZero m] : ∃ ζ : Qb, IsPrimitiveRoot ζ m :=
   HasEnoughRootsOfUnity.exists_primitiveRoot Qb m
 

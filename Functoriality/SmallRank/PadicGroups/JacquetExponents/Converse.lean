@@ -26,13 +26,4 @@ theorem SegmentExponentVanishing.jac (k : CharactersWithLocalConditions.Fld) [Nu
   obtain ⟨M, s, -⟩ := AutomorphicTensorProduct.TensorProductFromCohomology.unitaryCuspSmallCentres_holds k (AutomorphicTensorProduct.cf π.1.2 π.2.1) v π.2.2
   exact ((GT.smfCoh LocalLanglandsCorrespondence.Top.coh LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal).2 k (AutomorphicTensorProduct.cf π.1.2 π.2.1) v π.2.2).2.1.1
     ⟨M, s, SegmentExponentVanishing.segment_exponent_zero_of_casselmanBound (x := WeilDeligneTheory.ptV k v) π.2.1 (LocalHarmonicAnalysis.locAll.1 k _ π.1.2 v).1.1 h (AutomorphicTensorProduct.cc_unit π.2.2 v) s⟩
-theorem jacquetTemperedOfCasselmanBound_holds : JacquetTemperedOfCasselmanBound := ⟨SegmentExponentVanishing.jac, fun K _ _ π v h s => by
-  let i : K →ₐ[ℚ] CharactersWithLocalConditions.Qb := IsAlgClosed.lift
-  let σ : K ≃+* i.fieldRange := (AlgEquiv.ofInjectiveField i).toRingEquiv
-  have : NumberField i.fieldRange := NumberField.of_ringEquiv K _ σ
-  obtain ⟨pl, -, t⟩ := tr i.fieldRange K σ.symm
-  obtain ⟨π', -, -, t⟩ := t π
-  obtain ⟨a, b, -, c⟩ := t v
-  exact ⟨s, b s ▸ ((TemperedSatakeParameter.tempered_parameter_iff_of_spherical ⟨AutomorphicTensorProduct.TensorProductFromCohomology.tensorProduct_hypotheses_of LocalLanglandsCorrespondence.Top.coh, LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal⟩ π' (pl v) (a.2 s)).1
-    (SegmentExponentVanishing.jac i.fieldRange π' _ (c.2 h))).2⟩⟩
 end RamanujanSelberg

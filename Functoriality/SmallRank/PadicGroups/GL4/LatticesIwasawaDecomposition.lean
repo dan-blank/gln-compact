@@ -592,8 +592,6 @@ variable {F O : Type} [Field F] [CommRing O] [IsDomain O] [IsDiscreteValuationRi
 theorem red_add (a b : Fin 4 → O) : red (a + b) = red a + red b := funext fun j => map_add _ _ _
 theorem red_sub (a b : Fin 4 → O) : red (a - b) = red a - red b := funext fun j => map_sub _ _ _
 theorem emb_add (a b : Fin 4 → O) : (emb (a + b) : Fin 4 → F) = emb a + emb b := funext fun j => map_add _ _ _
-theorem emb_sub (a b : Fin 4 → O) : (emb (a - b) : Fin 4 → F) = emb a - emb b := funext fun j => map_sub _ _ _
-
 theorem red_single (o : O) : red (Pi.single 0 o : Fin 4 → O) = residue O o • Pi.single 0 1 := by
   funext j
   rcases eq_or_ne j 0 with rfl | hj

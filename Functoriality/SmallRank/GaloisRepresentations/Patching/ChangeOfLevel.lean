@@ -17,15 +17,6 @@ theorem mem_lev (D : Fac F L T a Γ U) {Q : Finset (TameTaylorWilesSystems.Pl L)
     g ∈ D.lev Q b ↔ g ∈ U ∧ ∀ w ∈ Q, D.p w g ∈ Par w (b w) := by
   simp [Fac.lev, Subgroup.mem_inf, Subgroup.mem_iInf]
 
-theorem chB_congr_on_parahoric {w : TameTaylorWilesSystems.Pl L} {A : Type} [CommRing A] {b : Fin a → ℕ} {χ χ' : Fin a → Fv w → A}
-    (h : ∀ j y, Valued.v y = 1 → χ j y = χ' j y) {g : Gv w a} (hg : g ∈ Par w b) :
-    chB w b χ g = chB w b χ' g :=
-  Finset.prod_congr rfl fun j _ => h j _ (ParahoricHeckeTheory.valued_blockDet_eq_one (by rw [← ParahoricHeckeTheory.par_eq]; exact hg) j)
-
-theorem forms_congr₂ {A ι : Type} [CommRing A] [Fintype ι] [DecidableEq ι] (Δ V : Subgroup Γ)
-    {σ σ' : Γ → Matrix ι ι A} (h : ∀ u ∈ V, σ u = σ' u) : AlgebraicForms₃ Δ V σ = AlgebraicForms₃ Δ V σ' :=
-  Submodule.ext fun _ => and_congr Iff.rfl (forall₂_congr fun u hu => by rw [h u hu])
-
 theorem cb_apply_of_mem {ι : Type} {β : ι → Type} {Q : Finset ι} {f f' : ∀ i, β i} {i : ι} (h : i ∈ Q) :
     cb Q f f' i = f i := if_pos h
 theorem cb_apply_of_notMem {ι : Type} {β : ι → Type} {Q : Finset ι} {f f' : ∀ i, β i} {i : ι} (h : i ∉ Q) :
@@ -129,24 +120,6 @@ theorem small_lev {Δ : Subgroup Γ} {E₀ E : Cf l} (hE : E₀ ≤ E) (D : Fac 
 
 end UnitaryLevelChange
 
-theorem occurs_congr {l a : ℕ} [Fact l.Prime] {F L : Fld} [NumberField L] {T : Finset (Ideal Zb)} {Γ : Type}
-    [Group Γ] {U Δ : Subgroup Γ} {D : Fac F L T a Γ U} {E : Cf l} {ι : Type} [Fintype ι] [DecidableEq ι]
-    {τ : Γ → Matrix ι ι (OE E)} (𝒜 : Aut D Δ E τ) {Q : Finset (TameTaylorWilesSystems.Pl L)} {b b' : TameTaylorWilesSystems.Pl L → Fin a → ℕ}
-    {χ χ' : ∀ w : TameTaylorWilesSystems.Pl L, Fin a → Fv w → Ql l} (x : 𝒜.X) (hb : ∀ w ∈ Q, b w = b' w)
-    (hχ : ∀ w ∈ Q, ∀ j y, Valued.v y = 1 → χ w j y = χ' w j y) : 𝒜.OccursAtLevel₂ Q b χ x ↔ 𝒜.OccursAtLevel₂ Q b' χ' x := by
-  have hl : D.lev Q b = D.lev Q b' := by
-    ext g
-    rw [UnitaryLevelChange.mem_lev, UnitaryLevelChange.mem_lev]
-    exact and_congr Iff.rfl (forall₂_congr fun w hw => by rw [hb w hw])
-  have hS : ∀ σ : Γ → Matrix ι ι (Ql l), D.S Δ σ Q b χ = D.S Δ σ Q b' χ' := fun σ => by
-    simp only [Fac.S]
-    rw [← hl]
-    refine UnitaryLevelChange.forms_congr₂ _ _ fun u hu => ?_
-    rw [Finset.prod_congr rfl fun w hw => ?_]
-    have hp : D.p w u⁻¹ ∈ Par w (b w) := by
-      rw [map_inv]; exact inv_mem (((UnitaryLevelChange.mem_lev D).1 hu).2 w hw)
-    rw [UnitaryLevelChange.chB_congr_on_parahoric (hχ w hw) hp, hb w hw]
-  simp only [Aut.OccursAtLevel₂, hS]
 end RankTwoModularityLifting
 end
 end

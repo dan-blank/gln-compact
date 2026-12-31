@@ -153,16 +153,6 @@ def SymmetricSquareGammaIdentity : Prop := GammaRatioProportional ψ m σ0 ℒ M
     ∀ v (𝔣 : Fam n v.1) Λ, 𝔣.Jac (ψ.loc v) Λ → ∃ cn cd, HasLocalFunctionalEquation ψ m σ0 ℒ M c v 𝔣 Λ cn cd ∧
       (v ∉ S → 𝔣.Good (ψ.loc v) → ∀ χ, 𝔣.IsSat χ → ∀ z, cn z = iSym (𝔣.y χ z) 1 ∧
         cd z = iSym (fun i => (𝔣.y χ z i)⁻¹) (qv v.1 : ℂ)⁻¹)
-def RamifiedSectionOnLine : Prop := ∀ c v (𝔣 : Fam n v.1) Λ cn cd,
-  𝔣.Jac (ψ.loc v) Λ → HasLocalFunctionalEquation ψ m σ0 ℒ M c v 𝔣 Λ cn cd → ∀ f, FlatSec (M v) 𝔣 false f → ∀ z₀ : 𝔣.Z,
-  ∃ (p : ℂ → ℂ) (k : ℕ) (e : Fin k → ℂ → ℂ) (f' : Fin k → 𝔣.Z → (M v).G → 𝔣.Fn),
-    LocalFactorsTheory.IsLaurentPolynomialInPower (qv v.1) p ∧ p ≠ 0 ∧ (∀ l, LocalFactorsTheory.IsLaurentPolynomialInPower (qv v.1) (e l) ∧ FlatSec (M v) 𝔣 true (f' l)) ∧
-    ∀ σ 𝒲, InT ψ m σ0 σ → IsComp ψ m σ 𝒲 → ∀ W ∈ 𝒲 v, ∀ Φ, ∃ R, LocalFactorsTheory.IsLaurentPolynomialInPower (qv v.1) R ∧
-      ∀ s : ℂ, let z : 𝔣.Z := fun i => z₀ i + s
-      ((∀ i, 0 ≤ (z i).re) → p s * VectorSectionZeta (M v) 𝔣 Λ false W Φ f z *
-        iL ℒ (𝒲 v) 𝔣 (fun i => z i + 1 / 2) = R s) ∧
-      ((∀ i, (z i).re ≤ 0) → (∑ l, e l s * VectorSectionZeta (M v) 𝔣 Λ true W Φ (f' l) z) * gD ℒ (𝒲 v) 𝔣 z =
-        c 𝒲 v * eps ℒ (𝒲 v) 𝔣 (fun i => z i + 1 / 2) * R s)
 def RamifiedSectionDualSide : Prop := ∀ c v (𝔣 : Fam n v.1) Λ cn cd, 𝔣.Jac (ψ.loc v) Λ → HasLocalFunctionalEquation ψ m σ0 ℒ M c v 𝔣 Λ cn cd →
   ∀ D, ∃ e p' : 𝔣.Z → ℂ, LocalFactorsTheory.Laurent (qv v.1) e ∧ LocalFactorsTheory.Laurent (qv v.1) p' ∧ NonzeroOnDiagonalLines e ∧
     ∀ f' k (ρ : Fin k → 𝔣.Z → ℂ) f, FlatSec (M v) 𝔣 true f' → IsIntertwiningExpansion (M v) 𝔣 Λ true f' D ρ f →

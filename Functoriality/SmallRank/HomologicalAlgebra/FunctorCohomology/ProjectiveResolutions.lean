@@ -25,37 +25,6 @@ def Proj.eqv (h : r.Proj) (q : ℕ) : ((r.resolutionCouple F).row 0).H q ≃ₗ[
   LinearEquiv.ofBijective ((r.resolutionCouple F).edge q)
     ((r.resolutionCouple F).edge_bij (fun _ a x => have := h a; FunctorExtGroup.proj (P := r.X a) x) q)
 variable (r) {F} {F₁ F₂ F₃ : C ⥤ ModuleCat.{0} R} {f : F₁ ⟶ F₂} {g : F₂ ⟶ F₃}
-theorem D_δ (h : FunctorShortExact f g) (a : ℕ) (e : FunctorExtGroup (r.Z a) F₃ 0) (e' : FunctorExtGroup (r.Z (a + 1)) F₁ 0)
-    (y : FunctorExtGroup (r.X a) F₂ 0) (h₁ : FunctorExtGroup.map g y = FunctorExtGroup.pb (r.π a) e)
-    (h₂ : FunctorExtGroup.map f (FunctorExtGroup.pb (r.π (a + 1)) e') = FunctorExtGroup.pb (r.d a) y) :
-    FunctorExtGroup.δ h _ a ((r.resolutionCouple F₃).D a 0 a (zero_add _) e) = (r.resolutionCouple F₁).D (a + 1) 0 (a + 1) (zero_add _) e' := by
-  have k₁ := congrArg FunctorExtGroup.hom h₁
-  have k₂ := congrArg FunctorExtGroup.hom h₂
-  rw [FunctorExtGroup.hom_map, FunctorExtGroup.functorExtGroup_hom_pullback] at k₁
-  rw [FunctorExtGroup.hom_map, FunctorExtGroup.functorExtGroup_hom_pullback, FunctorExtGroup.functorExtGroup_hom_pullback, d, Category.assoc, Category.assoc] at k₂
-  have : Epi (r.π (a + 1)) := (r.ex _).epi_g
-  have n := ShortComplex.ShortExact.extClass_naturality (r.ex a) h.se
-    ⟨FunctorExtGroup.hom e', FunctorExtGroup.hom y, FunctorExtGroup.hom e, (cancel_epi _).1 k₂, k₁⟩
-  have n' : (r.ex a).extClass.comp e' (add_zero 1) = Ext.comp e h.se.extClass (zero_add 1) :=
-    (congrArg ((r.ex a).extClass.comp · (add_zero 1)) (Ext.mk₀_addEquiv₀_apply e').symm).trans
-      (n.trans (congrArg (Ext.comp · h.se.extClass (zero_add 1)) (Ext.mk₀_addEquiv₀_apply e)))
-  rw [D_eq, D_eq]
-  exact (Ext.comp_assoc_of_second_deg_zero (r.cls a) e h.se.extClass rfl).trans
-    ((congrArg ((r.cls a).comp · rfl) n'.symm).trans
-      (Ext.comp_assoc_of_third_deg_zero (r.cls a) (r.ex a).extClass e' rfl).symm)
-theorem edge_δ (h : FunctorShortExact f g) (h' : Cx.ComplexShortExact ((r.coupleMapLinear f).row 0) ((r.coupleMapLinear g).row 0)) (a : ℕ) (x) :
-    FunctorExtGroup.δ h _ a ((r.resolutionCouple F₃).edge a x) = (r.resolutionCouple F₁).edge (a + 1) (h'.δ a x) := by
-  obtain ⟨z, rfl⟩ := Cx.cl_surj _ a x
-  obtain ⟨y, w, hy, hw⟩ := h'.lift z
-  rw [h'.δ_cl z y w hy hw]
-  obtain ⟨e, rfl⟩ := ((r.resolutionCouple F₃).cyc a).surjective z
-  obtain ⟨e', rfl⟩ := ((r.resolutionCouple F₁).cyc _).surjective w
-  exact (congrArg _ ((r.resolutionCouple F₃).edge_cl a e)).trans
-    ((r.D_δ h a e e' y hy (hw.trans (r.resolutionCouple_row_d F₂ 0 a y))).trans ((r.resolutionCouple F₁).edge_cl _ e').symm)
-variable {r} in
-theorem Proj.shortExact_row_of_projective (hp : r.Proj) (h : FunctorShortExact f g) : Cx.ComplexShortExact ((r.coupleMapLinear f).row 0) ((r.coupleMapLinear g).row 0) :=
-  ⟨fun a => FunctorExtGroup.inj₀ h (r.X a), fun a => FunctorExtGroup.ex₂ h (r.X a) 0, fun a x =>
-    have := hp a; (FunctorExtGroup.ex₃ h (r.X a) 0 x).1 (FunctorExtGroup.proj _)⟩
 def coupleSumHom (F : C ⥤ ModuleCat.{0} R) (J : Type) :
     Couple.Hom (RingHom.id R) ((r.resolutionCouple F).fsum J) (r.resolutionCouple (F ⋙ sf R J)) :=
   Couple.Hom.fsum fun j => r.coupleMapLinear (finsuppInclusion F j)
@@ -183,19 +152,6 @@ theorem FunctorExtGroup.sum_inj (P : Fab C) (F : C ⥤ ModuleCat.{0} R) (J : Typ
 theorem FunctorExtGroup.map_sum' {P : Fab C} {F F' : C ⥤ ModuleCat.{0} R} {q : ℕ} {J : Type} (s : Finset J)
     (u : J → (F ⟶ F')) (x : FunctorExtGroup P F q) : FunctorExtGroup.map (∑ j ∈ s, u j) x = ∑ j ∈ s, FunctorExtGroup.map (u j) x :=
   map_sum (AddMonoidHom.mk' (fun u : F ⟶ F' => FunctorExtGroup.map u x) fun a b => FunctorExtGroup.mapA_add a b x) u s
-theorem FunctorExtGroup.sum_bij (P : Fab C) (F : C ⥤ ModuleCat.{0} R) (J : Type) [Finite J] (q : ℕ) :
-    Bijective (FunctorExtGroup.sum P F J q) := ⟨FunctorExtGroup.sum_inj P F J q, fun x => by
-  have := Fintype.ofFinite J
-  refine ⟨∑ j, Finsupp.single j (FunctorExtGroup.map (finsuppProjection F j) x), ?_⟩
-  have e : ∑ j, finsuppProjection F j ≫ finsuppInclusion F j = 𝟙 (F ⋙ sf R J) := by
-    ext c y
-    rw [NatTrans.app_sum, ModuleCat.hom_sum, LinearMap.sum_apply]
-    exact Finsupp.univ_sum_single y
-  rw [map_sum, ← FunctorExtGroup.mapA_id x]
-  refine Eq.trans ?_ ((FunctorExtGroup.map_sum' _ _ x).symm.trans (congrArg (FunctorExtGroup.map · x) e))
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [FunctorExtGroup.mapA_id, FunctorExtGroup.sum, Finsupp.lsum_single]
-  exact (FunctorExtGroup.mapA_comp _ _ x).symm⟩
 end
 end PerfectRingCohomology
 end

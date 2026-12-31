@@ -105,12 +105,8 @@ def TotallyRealClauses (A : Notion) : Prop := ∀ (F : Type) [Field F] [NumberFi
 def WellDefined : Prop := ∀ (F : Type) [Field F] [NumberField F] n (π : Rep F n), π.Cuspidal → (∃ x, π.HasCentralExponent₃ x) ∧
   (∃ φ, π.Rec rec φ) ∧ ∀ φ φ', π.Rec rec φ → π.Rec rec φ' →
     (∀ v, (φ.fin v).Iso (φ'.fin v)) ∧ ∀ τ, Nonempty ((φ.inf τ).Equiv (φ'.inf τ))
-def FunctorialityFormalSums : Prop := LocalCorrespondence.LLC ∧ ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → WellDefined rec ∧ Clauses rec (Formal rec) ∧ TotallyRealClauses rec (Formal rec)
 def FunctorialityForMatch (M : Match) : Prop := LocalCorrespondence.LLC ∧ Langlands ∧ ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → WellDefined rec ∧ Isobaric rec M ∧
   Clauses rec (Automorphic rec M) ∧ TotallyRealClauses rec (Automorphic rec M)
-def FunctorialityAutomorphicConstituents : Prop := FunctorialityFormalSums ∧ Langlands
-def FunctorialityFiniteComponents : Prop := FunctorialityForMatch fun rec _ _ _ _ => Rep.RecFin rec
-def FunctorialityFiniteAndTempered : Prop := FunctorialityForMatch fun rec _ _ _ _ => Rep.RecFiniteAndTempered rec
 def Main : Prop := FunctorialityForMatch fun rec _ _ _ _ => Rep.Rec rec
 def RigidityForMatch (M : Match) : Prop := ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → Rigid rec M
 def LocUnique : Prop := ∀ (F : Type) [Field F] [NumberField F] n (π : Rep F n) v (σ σ' : LocalCorrespondence.Irr (lf v) n),

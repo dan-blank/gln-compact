@@ -18,7 +18,6 @@ def ConjugateIntersectionSubgroup (K : Subgroup 𝒢) (δ : 𝒢) : Subgroup �
   inv_mem' := fun {a} ha => ⟨K.inv_mem ha.1, by
     have := K.inv_mem ha.2
     simpa [mul_assoc] using this⟩
-theorem mem_conjugateIntersectionSubgroup {K : Subgroup 𝒢} {δ k : 𝒢} : k ∈ ConjugateIntersectionSubgroup K δ ↔ k ∈ K ∧ δ⁻¹ * k * δ ∈ K := Iff.rfl
 def p₂ (K : Subgroup 𝒢) (δ : 𝒢) : 𝒢 ⧸ ConjugateIntersectionSubgroup K δ → 𝒢 ⧸ K :=
   Quotient.map' id fun _ _ h => QuotientGroup.leftRel_apply.2 (QuotientGroup.leftRel_apply.1 h).1
 def p₁ (K : Subgroup 𝒢) (δ : 𝒢) : 𝒢 ⧸ ConjugateIntersectionSubgroup K δ → 𝒢 ⧸ K :=

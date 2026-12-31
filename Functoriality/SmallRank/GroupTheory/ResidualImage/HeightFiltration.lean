@@ -10,9 +10,6 @@ def M (m : ℕ) (k : Type) [Field k] (h : ℤ) : Submodule k (Mat m k) where
   add_mem' := by intro X Y hX hY a b hab; simp [hX a b hab, hY a b hab]
   smul_mem' := by intro c X hX a b hab; simp [hX a b hab]
 
-theorem mem_M {h : ℤ} {X : Mat m k} : X ∈ M m k h ↔ ∀ a b : Fin m, (b : ℤ) - a < h → X a b = 0 :=
-  Iff.rfl
-
 theorem M_mul {h j n : ℤ} {X Y : Mat m k} (hX : X ∈ M m k h) (hY : Y ∈ M m k j) (hn : n ≤ h + j) :
     X * Y ∈ M m k n := by
   intro a b hab
@@ -891,10 +888,6 @@ theorem GoodSpan.traceCond {H : Subgroup (GL (Fin m) k)} (h : GoodSpan H) : Trac
 theorem GoodSpan.semisimpleSpan {H : Subgroup (GL (Fin m) k)} (h : GoodSpan H) : SemisimpleSpan H :=
   eq_top_mono (Submodule.span_mono (by
     rintro _ ⟨σ, h1, h2, h3⟩; exact ⟨σ, h1, h2, h3.semisimple⟩)) h
-
-theorem spanSuffices : SpanSuffices := fun _ _ _ _ hs h =>
-  GoodSpan.traceCond (eq_top_mono (Submodule.span_mono (by
-    rintro _ ⟨σ, h1, rfl, h3⟩; exact ⟨σ, h1, rfl, good_of_semisimple h3 (hs σ h1)⟩)) h)
 
 end ResidualImage
 end

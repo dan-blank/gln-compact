@@ -33,7 +33,4 @@ def CgL : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (B : Type) [Divisi
       ∀ w ∉ R, conjPlace k w ≠ w → (l : 𝓞 k) ∉ w.asIdeal → ∃ ψ : DefiniteUnitaryGroup.Spl B N w, HasHeckePolynomialAt C (tr1 _) (ρ m j) ψ
         (hpoly N (qw w) fun i => ι (b m j (w, i)))
 
-def SplitFrobeniusDensity₃ : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k], Base k E₀ → ∀ (R : Finset (Pl k))
-  (Bp : Finset ℕ), (∀ p ∈ Bp, p.Prime) → (Gal k : Set G) ⊆ closure {g : G | ∃ (w : Pl k) (v : Over k w) (φ : G), w ∉ R ∧
-    SplitE E₀ w ∧ (∀ p ∈ Bp, (p : Zb) ∉ v.P) ∧ IsFrob k v.P φ ∧ g = φ⁻¹}
 end UnitarySimilitudeShimura.Cg

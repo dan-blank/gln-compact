@@ -136,7 +136,6 @@ def IsSphericalHeckeEigenform (Φ : 𝒰.Γ → ℂ) (w : TameTaylorWilesSystems
 def Fr (S : Finset (TameTaylorWilesSystems.Pl K)) (w : TameTaylorWilesSystems.Pl K) : Prop := Gd (PolarisedDeformation.kp K) ∅ w ∧ ∀ w' ∈ S, Apart (PolarisedDeformation.kp K) w w'
 end
 namespace T
-def SoftOf : Prop := QuaternionJacquetLanglands.FormsAdmissibleSemisimple → QuaternionJacquetLanglands.FlG → ∀ (K : Fld) [NumberField K] (Q : Quat K), TR K → Soft Q
 def D1 : Prop := BaseChangeAndInduction.Glob → QuaternionJacquetLanglands.GL2ToQuaternionTransfer → ∀ (K : Fld) [NumberField K] (Q : Quat K) (U : Set (Ideal Zb)) (π : Cusp K (Fin 2)), TR K →
   1 < Module.finrank ℚ K → Soft Q → (PlacesUnder K U).Finite → (∀ P ∈ U, ∀ g ∈ Gal K, g • P ∈ U) → TotallyRealModularity.Lev U π →
   ∃ f, f ≠ 0 ∧ IsQuaternionicFormOfLevel Q (PlacesUnder K U) f ∧ ∀ P hP, P ∉ U → IsHeckeEigenform₃ f (TotallyRealModularity.pl K P hP) (-(TotallyRealModularity.hp2 π P hP).coeff 1)

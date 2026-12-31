@@ -65,15 +65,6 @@ theorem resSystem_map_mul (a b : PrimeIndexedFunctionSystem) : CharacterSystemRe
   by_cases h : g ∈ WW K P <;> simp [CharacterSystemRestriction, restrictConjCharacter, subgroupExtendByZero₃, h]
 theorem resSystem_heckeSystem_eq_compNorm (h : K ≤ L) (η : Hecke K) : CharacterSystemRestriction L (LocalLanglandsCorrespondence.hq η) = LocalLanglandsCorrespondence.hq (LocalCoefficients.BaseChangeRankOne.heckeCharCompNorm h η) :=
   funext fun P => LocalLanglandsCorrespondence.mr.restrict_heckeLocalChar_eq_compNorm LocalLanglandsCorrespondence.galA h η P
-theorem resSystem_charSystem_eq_comp (h : K ≤ L) (e : Gal K →* ℂˣ) : CharacterSystemRestriction L (cS K e) = cS L (e.comp (inc h)) := by
-  funext P g
-  by_cases hP : P.IsMaximal
-  · by_cases hg : g ∈ WW L P
-    · have hg' : g ∈ WW K P := by rw [weilGroup_sub h hP] at hg; exact hg.1
-      have : CharacterSystemRestriction L (cS K e) P g = cS K e P g := by simp [CharacterSystemRestriction, restrictConjCharacter, subgroupExtendByZero₃, hg]
-      rw [this, cS_mem _ hP hg, cS_mem _ hP hg']; rfl
-    · rw [cS_not _ hg]; simp [CharacterSystemRestriction, restrictConjCharacter, subgroupExtendByZero₃, hg]
-  · rw [charSystem_of_not_isMaximal _ hP]; simp [CharacterSystemRestriction, restrictConjCharacter, subgroupExtendByZero₃, charSystem_of_not_isMaximal e hP]
 end
 theorem hasFiniteLevel_monoidHom_mul {H : Subgroup G} {A : Type} [CommMonoid A] {a b : H →* A} (ha : HasFiniteLevel₅ a) (hb : HasFiniteLevel₅ b) : HasFiniteLevel₅ (a * b) := by
   obtain ⟨N, f, h⟩ := ha
@@ -83,9 +74,6 @@ theorem hasFiniteLevel_monoidHom_mul {H : Subgroup G} {A : Type} [CommMonoid A] 
 theorem hasFiniteLevel_monoidHom_inv {H : Subgroup G} {A : Type} [CommGroup A] {a : H →* A} (ha : HasFiniteLevel₅ a) : HasFiniteLevel₅ a⁻¹ := by
   obtain ⟨N, f, h⟩ := ha
   exact ⟨N, f, fun g hg => by rw [MonoidHom.inv_apply, h g hg, inv_one]⟩
-theorem hasFiniteLevel_monoidHom_pow {H : Subgroup G} {A : Type} [CommMonoid A] {a : H →* A} (ha : HasFiniteLevel₅ a) (j : ℕ) : HasFiniteLevel₅ (a ^ j) := by
-  obtain ⟨N, f, h⟩ := ha
-  exact ⟨N, f, fun g hg => by rw [MonoidHom.pow_apply, h g hg, one_pow]⟩
 def HasCofinalGaloisLevels (F : Fld) (Θ : PrimeIndexedFunctionSystem) (P : Ideal Zb) : Prop := ∀ N₀ : Fld, FiniteDimensional ℚ N₀ →
   ∃ N : Fld, FiniteDimensional ℚ N ∧ GalOver F N ∧ N₀ ≤ N ∧ LevAt F N Θ P
 theorem lev_mono {F N N' : Fld} {Θ : PrimeIndexedFunctionSystem} {P : Ideal Zb} (h : N ≤ N') (l : LevAt F N Θ P) : LevAt F N' Θ P :=
@@ -308,81 +296,11 @@ theorem heckeSystem_one_of_mem_weilGroup {P : Ideal Zb} (hP : P.IsMaximal) {g : 
   rw [LocalLanglandsCorrespondence.mr.heckeLocalChar_one hP, (LocalLanglandsCorrespondence.galA (PolarisedDeformation.pt K P hP) 0 0 0 0).2.2.2.2.2.1]
   simp only [WeilDeligneTheory.triv, subgroupExtendByZero₃]
   rw [dif_pos (show g ∈ (PolarisedDeformation.pt K P hP).W from hg)]
-theorem heckeSystem_one : LocalLanglandsCorrespondence.hq (Hecke.one K) = cS K 1 := by
-  funext P g
-  by_cases hP : P.IsMaximal
-  · by_cases hg : g ∈ WW K P
-    · rw [heckeSystem_one_of_mem_weilGroup hP hg, cS_mem _ hP hg]; simp
-    · rw [LocalLanglandsCorrespondence.mr.heckeLocalChar_eq_zero_of_not_mem _ hg, cS_not _ hg]
-  · simp [LocalLanglandsCorrespondence.hq, hP, cS]
-theorem heckeSystem_pow_of_eq_charSystem {η : Hecke K} {e : Gal K →* ℂˣ} (h : LocalLanglandsCorrespondence.hq η = cS K e) (j : ℕ) : LocalLanglandsCorrespondence.hq (η.pow (j : ℤ)) = cS K (e ^ j) := by
-  induction j with
-  | zero => rw [hecke_pow0, heckeSystem_one]; exact congrArg _ (MonoidHom.ext fun g => by rw [MonoidHom.pow_apply, pow_zero]; rfl)
-  | succ j ih =>
-    rw [hecke_pows, heckeSystem_map_mul, ih, h, ← cS_mul]
-    exact congrArg _ (MonoidHom.ext fun g => by rw [MonoidHom.pow_apply, MonoidHom.mul_apply, MonoidHom.pow_apply, pow_succ])
 end
-theorem e_spec (c : Cfg) : (∀ g : Gal c.F, c.sys.η g = 1 ↔ (g : G) ∈ Gal c.F₁) ∧ AutomorphicRepresentationsGL.IsArt c.sys.η c.η := c.C.eta.choose_spec
-theorem finiteLevel_e (c : Cfg) : HasFiniteLevel₅ c.sys.η := ⟨c.F₁, inferInstance, fun g hg => ((e_spec c).1 g).2 hg⟩
-theorem finiteLevel_eK (c : Kf) : HasFiniteLevel₅ c.ηK := ⟨c.F₁, inferInstance, fun g hg => ((e_spec c.toCfg).1 _).2 hg⟩
 end SystemCharacterLevels
 open SystemCharacterLevels
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
-theorem SystemCharacterLevels.flat_system_unique (I : AutomorphicTensorProduct.In) (Ws : WsA) (Sc : SyA) (Ar : ArtinReciprocityForCharacters) (Ax : AxB) (De : DeepEx) (Cu : CliffU) : GUq := by
-  intro n Q c hc des fd S₁ Θ Θ' iS cd fl fl'
-  have es := e_spec c.toCfg
-  have fe := finiteLevel_e c.toCfg
-  have fK := finiteLevel_eK c
-  have pe : c.toCfg.sys.η ^ c.p = 1 := (Ax c.toCfg).1.2.1
-  have hqe : LocalLanglandsCorrespondence.hq c.η = cS c.F c.toCfg.sys.η := heckeSystem_eq_charSystem Ar fe es.2
-  have rK : ∀ j, cS c.K (c.ηK ^ j) = CharacterSystemRestriction c.K (cS c.F (c.toCfg.sys.η ^ j)) := fun j => by
-    rw [resSystem_charSystem_eq_comp c.h]
-    congr 1
-  have sF : ∀ j, IsCharacterSystem c.F 1 (cS c.F (c.toCfg.sys.η ^ j)) := fun j => isCharacterSystem_one_charSystem Sc (hasFiniteLevel_monoidHom_pow fe j)
-  have sj : ∀ j, IsCharacterSystem c.K (rank S₁ * 1) (Θ * cS c.K (c.ηK ^ j)) := fun j => isCharacterSystem_mul_dim_mul Sc fl.1 (isCharacterSystem_one_charSystem Sc (hasFiniteLevel_monoidHom_pow fK j))
-  have hp : ∀ T : Finset (Ideal Zb), T.Nonempty → (∀ P ∈ T, P.IsMaximal) → ∃ j ∈ {j | j < c.p}, ∀ P ∈ T, (Θ * cS c.K (c.ηK ^ j)) P = Θ' P := by
-    intro T Tne Tm
-    have hFK₁ : c.F ≤ c.K₁ := c.h.trans c.D.le
-    obtain ⟨N, fN, gN, lN, eN⟩ := exists_common_level_of_forall ((insert (wS S₁) (insert Θ' ((Finset.range c.p).image fun j => Θ * cS c.K (c.ηK ^ j)))) ×ˢ T) (by
-      rintro ⟨θ, P⟩ hx
-      obtain ⟨h1, h2⟩ := Finset.mem_product.1 hx
-      have mP : P.IsMaximal := Tm P h2
-      simp only [Finset.mem_insert, Finset.mem_image] at h1
-      rcases h1 with h1 | h1 | ⟨j, -, h1⟩
-      · subst h1; exact hasLevel_of_characterSystem_isMaximal Sc hFK₁ (Ws _ S₁ S₁).1 mP
-      · subst h1; exact hasLevel_of_characterSystem_isMaximal Sc c.h fl'.1 mP
-      · subst h1; exact hasLevel_of_characterSystem_isMaximal Sc c.h (sj j) mP) c.M c.sol.2.1 (gal_over c.sol)
-    have lF : ∀ θ ∈ insert (wS S₁) (insert Θ' ((Finset.range c.p).image fun j => Θ * cS c.K (c.ηK ^ j))), ∀ P ∈ T, LevAt c.F N θ P :=
-      fun θ hθ P hP => eN (θ, P) (Finset.mem_product.2 ⟨hθ, hP⟩)
-    have lM : Lvl c.F c.M N := And.intro fN (And.intro gN lN)
-    have lK : Lvl c.F c.K N := And.intro fN (And.intro gN (c.hM.trans lN))
-    obtain ⟨ψ, fψ, dψ⟩ := De c.F c.K c.h N T lK Tm
-    obtain ⟨μ, a, -⟩ := exists_artin_heckeChar_of_hasFiniteLevel Ar fψ
-    obtain ⟨y, u, wy⟩ := fl.2.2 ψ fψ
-    obtain ⟨y', u', wy'⟩ := fl'.2.2 ψ fψ
-    have d := fd S₁ _ Θ ψ y iS.1 fl fψ (tw_mk c a S₁) u wy
-    have d' := fd S₁ _ Θ' ψ y' iS.1 fl' fψ (tw_mk c a S₁) u' wy'
-    obtain ⟨P₀, h₀⟩ := Tne
-    obtain ⟨j, hj⟩ := ((des S₁ P₀ N ψ _ iS (Tm _ h₀) lM fψ (lF _ (by simp) _ h₀) (dψ P₀ h₀) (tw_mk c a S₁)).2.2 cd y y' d d').2
-    have w : wS y' = wS y * cS c.F (c.toCfg.sys.η ^ j) := by rw [hj, w_tw Ws, heckeSystem_pow_of_eq_charSystem hqe]
-    have e1 : c.toCfg.sys.η ^ j = c.toCfg.sys.η ^ (j % c.p) := MonoidHom.ext fun g => by
-      rw [MonoidHom.pow_apply, MonoidHom.pow_apply]
-      exact pow_eq_pow_mod j ((MonoidHom.pow_apply _ _ g).symm.trans (DFunLike.congr_fun pe g))
-    refine ⟨j % c.p, Nat.mod_lt _ c.pp.pos, fun P hP => ?_⟩
-    have key : IndS c.F c.K ((Θ * cS c.K (c.ηK ^ (j % c.p))) * cS c.K ψ) P = IndS c.F c.K (Θ' * cS c.K ψ) P := by
-      rw [← wy', w, wy, e1, rK, mul_right_comm,
-        ((Sc c.F c.K c.h _ 1 (Θ * cS c.K ψ) _).1 (isCharacterSystem_mul_dim_mul Sc fl.1 (isCharacterSystem_one_charSystem Sc fψ))).2.1 (sF _)]
-    have := Cu c.F c.K c.h N ψ P _ _ (Θ * cS c.K (c.ηK ^ (j % c.p))) Θ' lK fψ (Tm P hP) (dψ P hP) (sj _) fl'.1
-      (lF _ (by simp only [Finset.mem_insert, Finset.mem_image, Finset.mem_range]; exact Or.inr (Or.inr ⟨_, Nat.mod_lt _ c.pp.pos, rfl⟩)) P hP)
-      (lF _ (by simp) P hP) key 1 (one_mem _)
-    simpa using this
-  obtain ⟨j, -, h⟩ := exists_system_eq_of_forall_finset_primes {j | j < c.p} (Set.finite_lt_nat _) (fun j => Θ * cS c.K (c.ηK ^ j)) Θ' hp
-  refine ⟨j, ?_⟩
-  funext P
-  by_cases hP : P.IsMaximal
-  · exact (h P hP).symm
-  · rw [fl'.1.2.1 P hP, (sj j).2.1 P hP]
 end SolubleTowers.N
 end
 end

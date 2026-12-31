@@ -396,8 +396,6 @@ theorem Env.chi_mu (h : Env m Q tc mu Kf Rf) {y : F} (hy : y ∈ Kf) (h0 : y ≠
     y ^ ((Q - 1) / m) ∈ mu := by
   rw [h.mem_mu, ← pow_mul, Nat.div_mul_cancel h.dvd]
   exact h.pow_card_sub_one_eq_one_of_mem hy h0
-theorem Env.chi_ne (h : Env m Q tc mu Kf Rf) {y : F} (hy : y ∈ Kf) (h0 : y ≠ 0) : chi m Q tc y ≠ 0 :=
-  h.tc0 _ (h.chi_mu hy h0)
 theorem Env.chi_mul (h : Env m Q tc mu Kf Rf) {x y : F} (hx : x ∈ Kf) (h0 : x ≠ 0) (hy : y ∈ Kf) (h1 : y ≠ 0) :
     chi m Q tc (x * y) = chi m Q tc x * chi m Q tc y := by
   simp only [chi]

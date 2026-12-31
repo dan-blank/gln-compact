@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Defs
 import Functoriality.Statements.LocalFields.ArtinConductor.Defs
-import Functoriality.SmallRank.LocalFields.WeilGroup.Main
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomposition
 section
 open scoped Classical Pointwise

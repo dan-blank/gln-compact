@@ -2,9 +2,7 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfCompleteness
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DeRhamLaws
 import Functoriality.SmallRank.Statements.FontaineMazur.CrystallineCompatibleSystems
-import Functoriality.SmallRank.Statements.FontaineMazur.RankTwoSystems
 import Functoriality.SmallRank.Statements.FontaineMazur.ParallelEvenWeight
-import Functoriality.SmallRank.Statements.FontaineMazur.LargeResidualImage
 section
 open Ideal PadicHodge
 open scoped Nat
@@ -164,27 +162,6 @@ open scoped TensorProduct
 noncomputable section
 namespace TotallyRealModularity.H.k
 variable {p : ℕ} [Fact p.Prime] {H : Subgroup (Γ p)} {ρ : LRep p 2}
-theorem tilt {y : ℕ → Qp p} (h : ∀ n, y (n + 1) ^ p = y n) (h0 : ‖y 0‖ = 1) :
-    ∃ x : Fl p, nF x = 1 ∧ ∀ n, ((rt n x).untilt : ℂ_[p]) = y n := by
-  have hn : ∀ n, ‖y n‖ = 1 := fun n => by
-    induction n with
-    | zero => exact h0
-    | succ n ih =>
-      rw [← h, norm_pow] at ih
-      exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) (Fact.out : p.Prime).ne_zero).1 ih
-  obtain ⟨x, hx⟩ := ex_seq (p := p) (fun n => ⟨y n, (mem_padicComplexInt_iff_norm_le_one₃ _).2 (by rw [PadicComplex.norm_extends, hn])⟩)
-    fun n => Subtype.ext (by
-      change ((y (n + 1) : Qp p) : ℂ_[p]) ^ p = y n
-      rw [PadicComplex.coe_eq, PadicComplex.coe_eq, ← map_pow, h])
-  refine ⟨x, ?_, fun n => by rw [hx]⟩
-  rw [nF, ← tiltRoot_zero x, hx, PadicComplex.norm_extends, h0]
-theorem act_tilt {ζ y : ℕ → Qp p} {ε x : Fl p} (h : ∀ n, ((rt n ε).untilt : ℂ_[p]) = ζ n)
-    (h' : ∀ n, ((rt n x).untilt : ℂ_[p]) = y n) {g : Γ p} {k m : ℕ} (e : g (y k) = ζ k ^ m * y k) :
-    σO g (rt k x).untilt = (rt k ε).untilt ^ m * (rt k x).untilt := Subtype.ext (by
-  change σC g ((rt k x).untilt : ℂ_[p]) = _
-  push_cast
-  rw [h, h', σC_coe, e]
-  simp only [PadicComplex.coe_eq, map_mul, map_pow])
 theorem tmap_tmul_acris (g : Γ p) (a : Qp p) (L : Acris p) :
     algClosureTensorMap (σB g) (a ⊗ₜ[ℤ_[p]] cB L) = a ⊗ₜ[ℤ_[p]] cB (extA (good_σ g) L) := by
   simp only [algClosureTensorMap, Algebra.TensorProduct.map_tmul, σB, extendBcris_acrisToBcris]; rfl
@@ -205,141 +182,7 @@ theorem mat {K T : Type} [Field K] [CommRing T] [Algebra K T] (τ : Tˣ) (b : T)
     fin_cases i <;> fin_cases j <;> simp [mul_apply, h1, h2]
     · linear_combination algebraMap K T c * τ * u
     · linear_combination τ * u
-theorem crys (hρ : IsRepL H ρ) {I : Type} [Fintype I] {ζ : ℕ → Qp p} {y : I → ℕ → Qp p} {κ : I → Γ p → ℤ_[p]}
-    {a : I → Qp p} (z0 : ζ 0 = 1) (z1 : ζ 1 ≠ 1) (hz : ∀ n, ζ (n + 1) ^ p = ζ n)
-    (hy : ∀ i n, y i (n + 1) ^ p = y i n) (y0 : ∀ i, ‖y i 0‖ = 1)
-    (hκ : ∀ i, ∀ g ∈ H, ∀ n, g (y i n) = ζ n ^ (PadicInt.toZModPow n (κ i g)).val * y i n)
-    (e : ∀ g ∈ H, (ρ g).val = !![1, (∑ i, a i * algebraMap _ _ (κ i g)) * (epsL g : Qp p)⁻¹; 0, (epsL g : Qp p)⁻¹]) :
-    Crys H ρ := by
-  have hp := (Fact.out : p.Prime)
-  obtain ⟨ε, -, hε⟩ := tilt hz (by rw [z0, norm_one])
-  have e1 : ε.untilt = 1 := Subtype.ext ((hε 0).trans (by rw [z0]; rfl))
-  have e2 : ε ≠ 1 := fun c => z1 (coe_inj ((hε 1).symm.trans (by simp [c, PadicComplex.coe_eq])))
-  choose x x1 x2 using fun i => tilt (hy i) (y0 i)
-  choose M L M0 hL using fun i => per e1 (x1 i)
-  obtain ⟨τ, hτ⟩ := (lam_unit e1 e2).map (Algebra.TensorProduct.includeRight (R := ℤ_[p]) (A := Qp p))
-  replace hτ : τ.val = (1 : Qp p) ⊗ₜ[ℤ_[p]] cB (lam ε) := hτ
-  have zp : ∀ n, ζ n ^ p ^ n = 1 := fun n => by
-    induction n with
-    | zero => simpa using z0
-    | succ n ih => rw [pow_succ', pow_mul, hz, ih]
-  have t1 : ∀ g, algClosureTensorMap (σB g) τ.val = algebraMap (Qp p) _ (epsL g) * τ := fun g => by
-    have : ∀ i, NeZero ((p ^ i : ℕ) : Qp p) := fun i => ⟨by exact_mod_cast pow_ne_zero _ hp.ne_zero⟩
-    rw [hτ, tmap_tmul_acris, lam_σ (levelCoprimality_of_untilt_eq_one e1), lam_eq e1 (cyclotomicCharacter (Qp p) p g.toRingEquiv).val, tmul_acris_padicInt_mul, one_mul]
-    · rfl
-    · intro k
-      rw [rt_galois_comm, untilt_σF]
-      refine Subtype.ext ?_
-      change σC g ((rt k ε).untilt : ℂ_[p]) = _
-      push_cast
-      rw [hε, σC_coe, show g (ζ k) = _ from cyclotomicCharacter.spec p g.toRingEquiv _ (zp k)]
-      simp only [PadicComplex.coe_eq, map_pow]
-  obtain ⟨b, hb⟩ : ∃ b : Qp p ⊗[ℤ_[p]] Bcris p, ∀ g ∈ H,
-      algClosureTensorMap (σB g) b = b + algebraMap (Qp p) _ (∑ i, a i * algebraMap _ _ (κ i g)) * τ := by
-    refine ⟨∑ i, (a i / M i) ⊗ₜ cB (L i), fun g hg => ?_⟩
-    rw [map_sum, map_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have : (M i : Qp p) ≠ 0 := by exact_mod_cast (M0 i).ne'
-    rw [tmap_tmul_acris, hL i g _ fun k => act_tilt hε (x2 i) (hκ i g hg k), map_add, TensorProduct.tmul_add, ← mul_assoc,
-      ← map_natCast (iC p), ← map_natCast (algebraMap ℤ_[p] (Ainf p)), ← map_mul, ← map_mul, tmul_acris_padicInt_mul, hτ,
-      map_mul (algebraMap ℤ_[p] (Qp p)), map_natCast, ← mul_assoc, div_mul_cancel₀ _ this]
-  obtain ⟨W, hW⟩ := mat (K := Qp p) τ b
-  exact ⟨hρ, W, fun g hg => by rw [act, e g hg, hW _ _ _ (epsL g).ne_zero (t1 g) (hb g hg)]⟩
-theorem hasHodgeTateWeights_kummerExtension (hρ : Crys H ρ) {c : Γ p → Qp p}
-    (e : ∀ g ∈ H, (ρ g).val = !![1, c g; 0, (epsL g : Qp p)⁻¹]) :
-    HasHT H ρ 1 (Finset.univ.val.map fun i : Fin 2 => (i.val : ℤ)) := by
-  obtain ⟨a, ha⟩ := (isHodgeTateLocal_iff_exists_hodgeTateBasis.1 (isHodgeTateLocal_of_deRham (deRham_of_crystalline hρ))).2 1
-  have r := ha.has hρ.1
-  obtain ⟨U, A, hU, h⟩ := ha
-  have T : ∀ (x : ℂ_[p]) (m : ℤ), x ≠ 0 → (∀ g ∈ H ⊓ U, (eC g)⁻¹ * σC g x * eC g ^ m = x) → m = 1 := fun x m h0 h =>
-    by_contra fun c => h0 ((tate _ (hρ.1.1.inter hU) x).2 (1 - m) (by omega) fun g hg => by
-      have := cyclotomicCharacter_padicComplex_ne_zero g
-      rw [coe_epsL_zpow_eq_eC_zpow, zpow_sub₀ this, zpow_one]
-      conv_rhs => rw [← h g hg]
-      have := zpow_ne_zero m this
-      field_simp)
-  have ce : ∀ g, cI 1 (epsL g : Qp p)⁻¹ = (eC g)⁻¹ := fun g => by rw [map_inv₀]; rfl
-  have d : a 0 + a 1 = 1 := T A.val.det _ A.det_ne_zero fun g hg => by
-    have := congrArg det (h g hg.2)
-    rw [det_mul, det_mul, det_diagonal, e g hg.1, Fin.prod_univ_two, ← zpow_add₀ (cyclotomicCharacter_padicComplex_ne_zero g)] at this
-    erw [← RingHom.map_det, ← RingHom.map_det] at this
-    rwa [det_fin_two_of, one_mul, mul_zero, sub_zero, ce] at this
-  have l : ∀ j, A.val 1 j ≠ 0 → a j = 1 := fun j z => T _ _ z fun g hg => by
-    have := congrFun (congrFun (h g hg.2) 1) j
-    rw [mul_diagonal, e g hg.1] at this
-    simpa [mul_apply, ← ce] using this
-  convert r using 1
-  have : (a 0 = 0 ∧ a 1 = 1) ∨ (a 0 = 1 ∧ a 1 = 0) := by
-    by_cases z : A.val 1 0 = 0
-    · have := l 1 fun z' => A.det_ne_zero (by simp [det_fin_two, z, z'])
-      omega
-    · have := l 0 z
-      omega
-  rcases this with ⟨s, t⟩ | ⟨s, t⟩ <;> simp [s, t, List.Perm.swap]
 end TotallyRealModularity.H.k
-end
-end
-section
-
-open scoped NumberField Polynomial Matrix
-open Polynomial NumberField IsDedekindDomain DworkFamily.St AutomorphyLifting.LiftingStatements
-
-noncomputable section
-namespace TotallyRealModularity.GoodModelsOverDVR
-
-theorem q_eq {F : Fld} [NumberField F] {P : Ideal Zb} {v : HeightOneSpectrum (𝓞 F)}
-    (e : v.asIdeal = P.under (𝓞 F)) : RamanujanSelberg.q v = (qN F P : ℝ) := by
-  rw [RamanujanSelberg.q, e, Ideal.absNorm_apply, Submodule.cardQuot_apply]
-  rfl
-
-theorem frobPoly_ne (F : Fld) (u : ℕ) (P : Ideal Zb) (c : ℂ) : RankTwoAutomorphy.frobPoly F u P c ≠ 0 := by
-  intro h
-  have e : (RankTwoAutomorphy.frobPoly F u P c).coeff 2 = 1 := by
-    simp only [RankTwoAutomorphy.frobPoly, coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C]
-    norm_num
-  simp [h] at e
-
-theorem finrank_of {F K : Fld} [NumberField F] (le : F ≤ K) (h : F.relfinrank K = 2) :
-    Module.finrank ℚ K = 2 * Module.finrank ℚ F := by
-  rw [← IntermediateField.finrank_bot_mul_relfinrank le, h, mul_comm]
-
-theorem hecke_eq {F : Fld} [NumberField F] {u : ℕ} {P : Ideal Zb} {v : HeightOneSpectrum (𝓞 F)}
-    (e : v.asIdeal = P.under (𝓞 F)) {α β c : ℂ} (h1 : α * β = 1)
-    (h2 : (Real.sqrt (RamanujanSelberg.q v) : ℂ) ^ u * (α + β) = c) :
-    RankTwoAutomorphy.satakeHeckePolynomialNat u v {α, β} = RankTwoAutomorphy.frobPoly F u P c := by
-  have hs : ((Real.sqrt (RamanujanSelberg.q v) : ℂ) ^ u) ^ 2 = (qN F P : ℂ) ^ u := by
-    rw [← pow_mul, mul_comm, pow_mul, ← Complex.ofReal_pow, Real.sq_sqrt (by rw [q_eq e]; positivity), q_eq e]
-    simp
-  set s : ℂ := (Real.sqrt (RamanujanSelberg.q v) : ℂ) ^ u with hsd
-  have h3 : s * α * (s * β) = (qN F P : ℂ) ^ u := by
-    rw [← hs]; linear_combination s ^ 2 * h1
-  simp only [RankTwoAutomorphy.satakeHeckePolynomialNat, RankTwoAutomorphy.frobPoly, Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton,
-    Multiset.prod_cons, Multiset.prod_singleton, ← hsd, ← h2, ← h3]
-  simp only [C_mul, C_add]
-  ring
-
-end TotallyRealModularity.GoodModelsOverDVR
-
-namespace TotallyRealModularity.G
-
-theorem automorphy_statement_transfer (h : FontaineMazurStatements.CompatibleSystemModularityParallel) : RankTwoAutomorphy.AutomorphyRankTwoSystem := by
-  intro F M N _ _ _ _ u B a hu hpure hcm ⟨C, hC⟩ σ
-  obtain ⟨φ, c, i, B', hB⟩ := h u F M N (fun P => (a P : M)) B C hu (fun P => (a P).isIntegral_coe)
-    (fun P hP hO σ α e => hpure P hP hO σ α ((mem_roots (GoodModelsOverDVR.frobPoly_ne _ _ _ _)).2 (by
-      simpa [RankTwoAutomorphy.frobPoly, IsRoot] using e)))
-    (fun ⟨K, le, d, B', hK⟩ => hcm ⟨K, le, GoodModelsOverDVR.finrank_of le d, B', fun P hP hO hs =>
-      RingOfIntegers.ext (by simpa using hK P hP hO hs)⟩)
-    (fun l _ lam hl hs => by
-      obtain ⟨r, R⟩ := hC l hl hs lam
-      exact ⟨r, R.rep, R.det, fun P hP hO hl => ⟨R.unr P hP hO hl, R.tr P hP hO hl⟩, R.ine, fun P hP hl j hj =>
-        ⟨(R.crys P hP hl j hj).1, (PadicHodge.local_admissibility_laws l).cris_dR _ _ _ (R.crys P hP hl j hj).1, (R.crys P hP hl j hj).2⟩⟩)
-    σ
-  refine ⟨φ, c, fun τ => ?_, B', fun P v a' b e => ?_⟩
-  · simpa [neg_div] using i τ
-  · obtain ⟨α, β, s, t, w⟩ := hB P v a' b e
-    exact ⟨{α, β}, s, GoodModelsOverDVR.hecke_eq e t w⟩
-
-end TotallyRealModularity.G
 end
 end
 section
@@ -359,26 +202,6 @@ theorem p_zero : ((p : ℕ) : ladicResidueField p) = 0 := by
   have := (Fact.out : p.Prime).one_lt
   rw [one_div]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast this)
 
-def fpField (p : ℕ) [Fact p.Prime] : Subfield (ladicResidueField p) :=
-  { RankTwoAutomorphy.residuePrimeField p with
-    inv_mem' := by
-      rintro _ ⟨a, rfl⟩
-      by_cases h : (p : ℤ) ∣ a
-      · obtain ⟨b, rfl⟩ := h
-        exact ⟨0, by simp⟩
-      · have c : IsCoprime a (p : ℤ) :=
-          (((Nat.prime_iff_prime_int.1 Fact.out).coprime_iff_not_dvd).2 h).symm
-        obtain ⟨s, t, e⟩ := c
-        have e' := congrArg (Int.cast : ℤ → ladicResidueField p) e
-        push_cast at e'
-        rw [p_zero, mul_zero, add_zero] at e'
-        exact ⟨s, by simpa using (eq_inv_of_mul_eq_one_left e')⟩ }
-
-theorem mem_fp {x : ladicResidueField p} : x ∈ (⊥ : Subfield (ladicResidueField p)) ↔ x ∈ RankTwoAutomorphy.residuePrimeField p :=
-  ⟨fun h => (bot_le : (⊥ : Subfield (ladicResidueField p)) ≤ fpField p) h, by
-    rintro ⟨a, rfl⟩
-    simp⟩
-
 theorem deRham_of_crystalline_restrict {F F' : Fld} [NumberField F] (le : F ≤ F') {r : AbsGaloisRat → GL (Fin 2) (LadicAlgClValuationRing p)} (hr : IsRep F (gen r))
     {P : Ideal Zb} {j : Qb →+* Ql p} (hj : Ind j P) (c : IsCrystallineRep (localGaloisSubgroup j F' P) (pullbackToLocalGalois j (gen r))) :
     IsDeRhamLocalRep (localGaloisSubgroup j F P) (pullbackToLocalGalois j (gen r)) := by
@@ -391,24 +214,5 @@ theorem deRham_of_crystalline_restrict {F F' : Fld} [NumberField F] (le : F ≤ 
 
 end TotallyRealModularity.PrimeFieldDeRhamLemmas
 
-namespace TotallyRealModularity.G
-
-theorem automorphyBigResidualImage_of_fontaineMazur (h : FontaineMazurStatements.FontaineMazurParallelWeight) : RankTwoAutomorphy.AutomorphyBigResidualImage := by
-  intro p u _ F _ _ ι r hp hu hpu hrep hunr hodd hdet hfin hpcr norms_le_uniformBound
-  have g : FontaineMazurStatements.IsGeometricParallelWeight u F r := ⟨hrep, hunr, fun c ⟨ψ, hc⟩ => hodd ψ c hc, hdet, hfin, fun P hP hl => by
-    obtain ⟨⟨F', le, fd, c⟩, w⟩ := hpcr P hP hl
-    exact ⟨⟨F', le, fd, c⟩, fun j hj => ⟨PrimeFieldDeRhamLemmas.deRham_of_crystalline_restrict le hrep hj (c j hj), w j hj⟩⟩⟩
-  have l : FontaineMazurStatements.HasLargeImageOverPrimeField F (red r) := by
-    obtain ⟨Y, h1, h2⟩ := norms_le_uniformBound
-    refine ⟨Y⁻¹, fun a ha i j => ?_, fun s d e => ?_⟩
-    · rw [inv_inv]; exact PrimeFieldDeRhamLemmas.mem_fp.2 (h1 a ha i j)
-    · rw [inv_inv]; exact h2 s (fun i j => PrimeFieldDeRhamLemmas.mem_fp.1 (e i j)) d
-  obtain ⟨φ, c, i, B, hB⟩ := h p u F ι r hp hu hpu g l
-  refine ⟨φ, c, fun τ => ?_, B, fun P v a b e => ?_⟩
-  · simpa [neg_div] using i τ
-  · obtain ⟨m, s, t⟩ := hB P v a b e
-    exact ⟨m, s, t⟩
-
-end TotallyRealModularity.G
 end
 end

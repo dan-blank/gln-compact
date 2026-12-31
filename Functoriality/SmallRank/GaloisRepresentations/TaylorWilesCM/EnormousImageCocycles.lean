@@ -283,8 +283,6 @@ lemma sq_mem {g : G} (hg : g ∈ Gal F) : g * g ∈ Gal M := by
 lemma gm_le : Gal M ≤ Gal F := Gal_anti h.qd.le
 
 lemma s_conj {g : G} (hg : g ∈ Gal F) : s * g * s⁻¹ ∈ Gal F := cm_conj h.R.cm h.cj.1 hg
-lemma s_conj' {g : G} (hg : g ∈ Gal F) : s⁻¹ * g * s ∈ Gal F := cm_conj' h.R.cm h.cj.1 hg
-
 lemma unip_M {w : G} (hw : w ∈ Gal M) {e : ℕ} (he : D.ρ w ^ l ^ e = 1) : D.ρ w = 1 := by
   have : CharP (kl l) l := AutomorphicRepresentationsGL.LB.char_kl
   have hwF := gm_le h hw

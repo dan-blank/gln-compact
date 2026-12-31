@@ -56,13 +56,6 @@ def FinalSolubleExtension : Prop := ∃ C₀ : ℕ, ∀ (C l l' : ℕ) [Fact l.P
   ∃ K U, F ≤ K ∧ TotallyRealModularity.CompatibleSystemChainData C K E₀ U (du ρ) (du ρ') ∧ ∀ P ∈ S, loc F P ≤ Gal K ∧ P ∉ U
 def Fits (l : ℕ) (F F' E₀ : Fld) (Z : Finset (Ideal Zb)) (S : Set (Ideal Zb)) : Prop := F ≤ F' ∧
   ∀ P ∈ Z, (l : Zb) ∉ P ∧ ∀ g ∈ Gal F, Dec (g • P) ≤ Gal E₀ ∧ loc F (g • P) ≤ Gal F' ∧ g • P ∈ S
-def AuxiliaryChoices (b : Prop) : Prop := ∀ (C : ℕ) (F : Fld) (W : WeierstrassCurve Qb) (Z : Finset (Ideal Zb)), TR F → IsEllipticCurveOver F W →
-  (∃ (m : ℕ) (x : Qb), ¬ IsSquare m ∧ x ∈ F ∧ x ^ 2 = m) → (IsDihedralCurve F W ↔ b) →
-  (∀ P ∈ Z, P.IsMaximal ∧ ∃ a, GoodAt F W P a) →
-  ∃ (l l' : ℕ) (_ : Fact l.Prime) (_ : Fact l'.Prime) (F' E₀ M : Fld) (A : WeierstrassCurve Qb) (e : ℕ → Fin 2 → Pt W)
-    (ρ : Rep 2 ℤ_[l]) (ρ' : Rep 2 ℤ_[l']) (θ : G → ℤ_[l']ˣ) (S : Set (Ideal Zb)), C < l ∧ C < l' ∧
-    (∀ k, IsEllipticCurveOver k W → k ≤ F → ∃ ρ₀ : Rep 2 ℤ_[l], Tate k W e ρ₀ ∧ ∀ g ∈ Gal F', ρ₀ g = ρ g) ∧
-    Pre F' E₀ M W A ρ ρ' θ S ∧ Fits l F F' E₀ Z S
 end T
 end EllipticTateModule
 end
@@ -126,13 +119,6 @@ theorem tr_psi (h : GL (Fin 2) (ZMod l)) (ht : h.val.trace = 0) : (psi l h).val.
   rw [Matrix.trace_fin_two] at this ⊢
   show zmodCastToCharField l ((h⁻¹).val 0 0) + zmodCastToCharField l ((h⁻¹).val 1 1) = 0
   rw [← map_add, this, map_zero]
-
-theorem psi_inj : Function.Injective (psi l) := fun a b h => by
-  have h1 : a⁻¹ = b⁻¹ := by
-    apply Units.ext; ext i j
-    have := congrArg (fun x : GL (Fin 2) (kl l) => x.val j i) h
-    exact (zmodCastToCharField l).injective this
-  exact inv_injective h1
 
 theorem unitsToZMod_surjective (b : (ZMod l)ˣ) : ∃ u : ℤ_[l]ˣ, um l u = b := by
   have hx : PadicInt.toZMod ((b.val.val : ℕ) : ℤ_[l]) = b.val := by

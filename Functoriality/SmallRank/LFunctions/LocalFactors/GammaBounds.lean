@@ -154,9 +154,4 @@ lemma LocalLFactorData.inv_diff (F : LocalLFactorData) (h : ∀ j, 1 < F.q j) : 
     exact (differentiable_const _).sub
       ((differentiable_id.neg.const_cpow (Or.inl this)).const_mul _)
 
-theorem partialL : PartialLFunctionEntireBounded := fun F Λ h hΛ hb =>
-  ⟨hΛ.mul (F.inv_diff h), fun a b => by
-    obtain ⟨K, C, -, -, h⟩ := (hb.exp.mul (F.inv_exp h)) a b
-    exact ⟨K, C, h⟩⟩
-
 end LocalFactorsTheory

@@ -409,8 +409,6 @@ def localisedLattice₂ (t : ℕ) [Fact t.Prime] (Λ : Submodule (𝓞 F) (RankF
       rw [h1, h2, ha]
     rw [this]
     exact Λ.smul_mem a h
-theorem mem_localisedLattice₂ {t : ℕ} [Fact t.Prime] {Λ : Submodule (𝓞 F) (RankFourIndex → F)} {v : RankFourIndex → F} :
-    v ∈ localisedLattice₂ t Λ ↔ ∃ s : ℕ, s.Coprime t ∧ s • v ∈ Λ := Iff.rfl
 theorem mem_localisedLattice_of_mem₂ {t : ℕ} [Fact t.Prime] {Λ : Submodule (𝓞 F) (RankFourIndex → F)} {v : RankFourIndex → F} (h : v ∈ Λ) :
     v ∈ localisedLattice₂ t Λ := ⟨1, Nat.coprime_one_left t, by simpa using h⟩
 theorem localisedLattice_finite₂ {t : ℕ} [Fact t.Prime] {Λ : Submodule (𝓞 F) (RankFourIndex → F)} (hfg : Λ.FG) :
@@ -531,7 +529,6 @@ theorem hermitianProduct_sum_left₂ {ι : Type} (S : Finset ι) (a : RankFourIn
     hermitianProduct₂ (∑ i ∈ S, f i) a = ∑ i ∈ S, hermitianProduct₂ (f i) a := by
   rw [← conj_hermitianProduct₂, hermitianProduct_sum_right₂, map_sum]
   exact Finset.sum_congr rfl fun i _ => conj_hermitianProduct₂ _ _
-theorem hermitianProduct_neg_right₂ (a b : RankFourIndex → F) : hermitianProduct₂ a (-b) = -hermitianProduct₂ a b := map_neg (hermitianLinearForm a) b
 theorem hermitianProduct_sub_right₂ (a b d : RankFourIndex → F) : hermitianProduct₂ a (b - d) = hermitianProduct₂ a b - hermitianProduct₂ a d := map_sub (hermitianLinearForm a) b d
 theorem hermitianProduct_sub_left₂ (a b d : RankFourIndex → F) : hermitianProduct₂ (a - b) d = hermitianProduct₂ a d - hermitianProduct₂ b d := by
   rw [← conj_hermitianProduct₂, hermitianProduct_sub_right₂, map_sub, conj_hermitianProduct₂, conj_hermitianProduct₂]

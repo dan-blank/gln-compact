@@ -816,101 +816,6 @@ theorem one_dim {x : Pt} (a : BoundedIrreducibleWeilCharacter x.k x.P) (h1 : a.1
   · rw [ea, ch, subgroupExtendByZero_of_mem₂ _ hg, subgroupExtendByZero_of_mem₂ _ (pow_mem hg m)]
     exact trace_pow_rank_one (ρ := ρ) ⟨g, hg⟩ m
 
-theorem exp_of (h : TotallyRealModularity.TateModuleLocalGlobalCompatibility) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (mf : ModularityTotallyRealSubfields) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) (sm : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (fa : TotallyRealFieldWithFrobeniusPower)
-    (tx : EllipticTateModule.T.TateModuleExistence) (tg : EllipticTateModule.T.TateModuleGoodReduction) (br : EllipticTateModule.T.MinimalModelComparison) (I2 : EpsilonIrreducibleRankTwo) : TotallyRealModularity.EpsilonExponentPotGood := by
-  intro k _ _ W _ π hm v hj ha h6
-  obtain ⟨hw, -, hM⟩ := hm
-  set x := ptV k v with hx
-  have hP := x.max
-  have hv : x.P.under (NumberField.RingOfIntegers k) = v.asIdeal := x.ov
-  have hW0 : W.Δ ≠ 0 := W.isUnit_Δ.ne_zero
-  have Bk := TotallyRealModularity.ConstantTraceCosets.goodAt_compare_good br W hW0 hP v hv
-  have hJ := TotallyRealModularity.ConstantTraceCosets.jIntegralAtPrime_of_jIntegral W v hj hv
-  have ng : ¬ Good W v := ha.not_hasGoodReduction
-  obtain ⟨N, fN, gN, hN⟩ := TotallyRealModularity.potentiallyGoodReduction_holds k _ _ Bk.1 hP hJ
-  obtain ⟨φ0, hφ0⟩ := exists_frob k x.P
-  have a1 : ∀ y : Zb, φ0 • y - y ^ (GaloisComparison.qq k x.P ^ 1) ∈ x.P := fun y => by rw [pow_one]; exact hφ0.2 y
-  obtain ⟨-, -, -, z0, d2, -⟩ := TotallyRealModularity.ConstantTraceCosets.generalLinearAtP₂ mf C sm br tx tg pu fa W π hw hM v N fN gN hN hφ0.1 a1 one_pos
-  have hcore := TotallyRealModularity.ConstantTraceCosets.core mf C sm pu fa TotallyRealModularity.potentiallyGoodReduction_holds TotallyRealModularity.neronOggShafarevichPotentiallyGood_holds tx tg br W π hw hM v hj ng
-  obtain ⟨N', i12, icomm, two⟩ := par_two h S tx tg br W π hw hM v hj h6
-  have h12 : ((12 : ℕ) : NumberField.RingOfIntegers k) ∉ v.asIdeal := fun hm => h6 (by
-    have e : ((12 : ℕ) : NumberField.RingOfIntegers k) = 2 * (2 * 3) := by norm_num
-    rw [e] at hm
-    have e6 : (6 : NumberField.RingOfIntegers k) = 2 * 3 := by norm_num
-    rw [e6]
-    rcases v.isPrime.mem_or_mem hm with h2 | h2
-    · exact v.asIdeal.mul_mem_right _ h2
-    · rcases v.isPrime.mem_or_mem h2 with h3 | h3
-      · exact v.asIdeal.mul_mem_right _ h3
-      · exact v.asIdeal.mul_mem_left _ h3)
-  have t : Valued.v ((12 : ℕ) : x.K) = 1 := nat_v h12
-  have h12P : ((12 : ℕ) : Zb) ∉ x.P := fun hm => h12 (by
-    rw [← hv]; exact Ideal.mem_comap.2 (by rw [map_natCast]; exact hm))
-  have comm : ∀ σ ∈ LocalInertiaGroup x.k x.P, ∀ τ ∈ LocalInertiaGroup x.k x.P, σ⁻¹ * τ⁻¹ * σ * τ ∈ LocalInertiaGroup x.k x.P := fun σ hσ τ hτ =>
-    mul_mem (mul_mem (mul_mem (inv_mem hσ) (inv_mem hτ)) hσ) hτ
-  show ∃ c : ℂ, ∀ s, epsPsi x (psi x) (AutomorphicRepresentationsGL.Cusp.par x π) s =
-    c * (x.q : ℂ) ^ (-((((2 + 2 * (nP v : ℝ)) : ℝ) : ℂ) * s))
-  have mcast : ((((2 + 2 * (nP v : ℝ)) : ℝ) : ℂ)) = (((2 + 2 * nPsi x (psi x) : ℤ) : ℂ)) := by
-    push_cast; rfl
-  rw [mcast]
-  rcases shape z0 d2 with ⟨e, hφ, he2⟩ | ⟨e₁, e₂, hφ, h₁, h₂⟩
-  · obtain ⟨⟨a, j⟩, r⟩ := e
-    have j0 : j = 0 := z0 _ (by rw [hφ]; exact Multiset.mem_singleton_self _)
-    subst j0
-    obtain ⟨n, ρ, sm', ir, bd, ea, an, -⟩ := irr_dim a
-    have n2 : n = 2 := by
-      have : (n : ℂ) = 2 := an.symm.trans he2
-      exact_mod_cast this
-    subst n2
-    let S : Set G := {g | g ∈ LocalInertiaGroup x.k x.P ∧ g ∈ Gal N'}
-    have hS : ∀ g : x.W, (g : G) ∈ S → ρ g = 1 := fun g hg => eq_one_of_trace_eq_two₂ bd (by
-      have := two g hg.1 hg.2
-      rw [chP_apply_inertia _ hg.1, hφ] at this
-      simp only [Multiset.map_singleton, Multiset.sum_singleton, Nat.cast_zero, zero_add, mul_one] at this
-      rw [ea, ch, subgroupExtendByZero_of_mem₂ _ g.2] at this
-      exact this)
-    obtain ⟨c, hc2⟩ := I2 x ρ S sm' ir bd h12P hS (fun σ hσ => ⟨pow_mem hσ 12, i12 σ hσ⟩)
-      (fun σ hσ τ hτ => ⟨comm σ hσ τ hτ, icomm σ hσ τ hτ⟩)
-    refine ⟨c * (x.q : ℂ) ^ (-((((2 + 2 * nPsi x (psi x) : ℤ) : ℂ)) * r)), fun s => ?_⟩
-    rw [hφ]
-    show (Multiset.map _ _).prod = _
-    rw [Multiset.map_singleton, Multiset.prod_singleton]
-    show indecomposableEpsilon x (psi x) (a, 0) (s + r) = _
-    rw [epsI_zero_eq_eps0, ea, hc2, q_pow]
-  · obtain ⟨⟨a₁, j₁⟩, r₁⟩ := e₁
-    obtain ⟨⟨a₂, j₂⟩, r₂⟩ := e₂
-    have j1 : j₁ = 0 := z0 ((a₁, j₁), r₁) (by rw [hφ]; simp)
-    have j2 : j₂ = 0 := z0 ((a₂, j₂), r₂) (by rw [hφ]; simp)
-    subst j1 j2
-    have W := LocalCoefficients.Loc.WeilGroupRankOne.weil
-    obtain ⟨ab₁, mu₁⟩ := one_dim a₁ h₁
-    obtain ⟨ab₂, mu₂⟩ := one_dim a₂ h₂
-    have val : ∀ g ∈ LocalInertiaGroup x.k x.P, g ∈ Gal N' → a₁.1 g = 1 ∧ a₂.1 g = 1 := fun g gI gN => by
-      have := two g gI gN
-      rw [chP_apply_inertia _ gI, hφ] at this
-      simp only [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, Multiset.sum_cons,
-        Multiset.sum_singleton, Nat.cast_zero, zero_add, mul_one] at this
-      have gW := (W.le x).1 gI
-      exact ⟨two_one (ab₁ g gW) (ab₂ g gW) this, two_one (ab₂ g gW) (ab₁ g gW) (by rw [add_comm]; exact this)⟩
-    have p12 : ∀ σ ∈ LocalInertiaGroup x.k x.P, a₁.1 σ ^ 12 = 1 ∧ a₂.1 σ ^ 12 = 1 := fun σ hσ => by
-      have v := val _ (pow_mem hσ 12) (i12 σ hσ)
-      have σW := (W.le x).1 hσ
-      rw [mu₁ σ σW, mu₂ σ σW] at v
-      exact v
-    have g := (LocalCoefficients.Loc.WeilGroupRankOne.psi.std x).2
-    obtain ⟨c₁, hc₁⟩ := epsilon_tame_character a₁ h₁ (hcore ((a₁, 0), r₁) (by rw [hφ]; simp)) (fun σ hσ => (p12 σ hσ).1) t g
-    obtain ⟨c₂, hc₂⟩ := epsilon_tame_character a₂ h₂ (hcore ((a₂, 0), r₂) (by rw [hφ]; simp)) (fun σ hσ => (p12 σ hσ).2) t g
-    refine ⟨c₁ * (x.q : ℂ) ^ (-((((1 + nPsi x (psi x) : ℤ) : ℂ)) * r₁)) *
-      (c₂ * (x.q : ℂ) ^ (-((((1 + nPsi x (psi x) : ℤ) : ℂ)) * r₂))), fun s => ?_⟩
-    rw [hφ]
-    show (Multiset.map _ _).prod = _
-    rw [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, Multiset.prod_cons,
-      Multiset.prod_singleton]
-    show indecomposableEpsilon x (psi x) (a₁, 0) (s + r₁) * indecomposableEpsilon x (psi x) (a₂, 0) (s + r₂) = _
-    rw [epsI_zero_eq_eps0, epsI_zero_eq_eps0, hc₁, hc₂, q_pow, q_pow x c₂]
-    rw [show (((2 + 2 * nPsi x (psi x) : ℤ) : ℂ)) = ((1 + nPsi x (psi x) : ℤ) : ℂ) + ((1 + nPsi x (psi x) : ℤ) : ℂ)
-      by push_cast; ring, add_mul, neg_add, Complex.cpow_add _ _ (q_ne x)]
-    ring
 end TotallyRealModularity.PotentiallyGoodEpsilonExponent
 end
 end
@@ -1029,8 +934,6 @@ open TotallyRealModularity.WeilGroupDegreeSpan
 variable {x : Pt}
 
 theorem inv_frob_mul (ρ : x.W →* Mat 2 ℂ) : ρ (weilFrobenius₂ x)⁻¹ * ρ (weilFrobenius₂ x) = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-theorem frob_mul_inv (ρ : x.W →* Mat 2 ℂ) : ρ (weilFrobenius₂ x) * ρ (weilFrobenius₂ x)⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
-
 theorem nonscalar {ρ : x.W →* Mat 2 ℂ} (ir : Irred ρ) :
     ∃ σ : x.W, (σ : G) ∈ LocalInertiaGroup x.k x.P ∧ ∀ c : ℂ, ρ σ ≠ c • 1 := by
   by_contra hc
@@ -1550,16 +1453,5 @@ theorem epsilonIrreducibleRankTwo_holds : TotallyRealModularity.PotentiallyGoodE
     _ = cT * cE * tμ * (Qc * Qd) := by rw [key]
     _ = cT * cE * tμ / t1' * Qc * (t1' * Qd) := by field_simp
 end TotallyRealModularity.PotGoodIrreducibleCase
-end
-end
-section
-noncomputable section
-namespace TotallyRealModularity
-
-theorem epsilonExponentPotGood_of (h : TateModuleLocalGlobalCompatibility) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (mf : ModularityTotallyRealSubfields) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) (sm : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (fa : TotallyRealFieldWithFrobeniusPower)
-    (tg : EllipticTateModule.T.TateModuleGoodReduction) (br : EllipticTateModule.T.MinimalModelComparison) : EpsilonExponentPotGood :=
-  PotentiallyGoodEpsilonExponent.exp_of h S mf C sm pu fa PadicAlgClValuationRing.tateModuleExistence_holds₂ tg br PotGoodIrreducibleCase.epsilonIrreducibleRankTwo_holds
-
-end TotallyRealModularity
 end
 end

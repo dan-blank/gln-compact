@@ -42,7 +42,6 @@ theorem rationalVector_sub₃ (a b : ι → K) : rv (a - b) = rv a - rv b := by 
 theorem rv_map_neg (a : ι → K) : rv (-a) = -rv a := by funext i; simp [rv]
 theorem rationalVector_zero₂ : rv (0 : ι → K) = 0 := by funext i; simp [rv]
 theorem rationalVector_smul (q : K) (a : ι → K) : rv (q • a) = φK K q • rv a := by funext i; simp [rv]
-theorem rationalVector_injective₃ : Function.Injective (rv : (ι → K) → _) := fun a b h => funext fun i => (φK K).injective (congrFun h i)
 theorem character_dotProduct_rationalVector (a b : ι → K) : χK K (rv a ⬝ᵥ rv b) = 1 := by
   rw [← psK.rat (a ⬝ᵥ b)]; simp [rv, dotProduct, map_sum]
 theorem adelicInvTranspose_mul (a b : GA K ι) : iT (a * b) = iT a * iT b := vG_injective (by
@@ -80,7 +79,6 @@ theorem pj_eq_self_of_ad_eq_one {g : GA K ι} (h : ad g = 1) : (pj g).1 = g := c
 theorem absDet_normOneProjection (g : GA K ι) : ad (pj g).1 = 1 := mem_normOneSubgroup.1 (pj g).2
 theorem dot_act (x y : AdelicRowVector K ι) (g : GA K ι) : act x g ⬝ᵥ y = x ⬝ᵥ act y (iT g⁻¹) := by
   rw [act, act, vG_iT_eq_transpose, inv_inv, vecMul_transpose, dotProduct_mulVec]
-theorem inf_add (x y : AdelicRowVector K ι) : inf (x + y) = inf x + inf y := rfl
 theorem inf_sub (x y : AdelicRowVector K ι) : inf (x - y) = inf x - inf y := rfl
 theorem inf_neg (x : AdelicRowVector K ι) : inf (-x) = -inf x := rfl
 theorem inf_cont : Continuous (inf : AdelicRowVector K ι → _) := by unfold inf; fun_prop
@@ -109,7 +107,6 @@ theorem Lev.add {N : ℕ} {x y : AdelicRowVector K ι} (h : Lev N x) (h' : Lev N
   rw [Pi.add_apply, Prod.snd_add, mul_add]; exact add_mem (h i) (h' i)
 theorem Lev.neg {N : ℕ} {x : AdelicRowVector K ι} (h : Lev N x) : Lev N (-x) := fun i => by
   rw [Pi.neg_apply, Prod.snd_neg, mul_neg]; exact neg_mem (h i)
-theorem lev_zero (N : ℕ) : Lev N (0 : AdelicRowVector K ι) := fun i => by simp [zero_mem]
 theorem lev_open (N : ℕ) : IsOpen {x : AdelicRowVector K ι | Lev N x} := by
   simp only [Lev, Set.ofPred_forall]
   exact isOpen_iInter_of_finite fun i => isOpen_integralFiniteAdeles₄.preimage (by fun_prop)
@@ -167,10 +164,6 @@ theorem box_cpt {N : ℕ} (hN : 0 < N) (r : ℝ) : IsCompact (box N r : Set (Ade
   show IsClosed {x : AdelicRowVector K ι | Lev N x}
   simp only [Lev, Set.ofPred_forall]
   exact isClosed_iInter fun i => isCompact_integralFiniteAdeles₄.isClosed.preimage (by fun_prop)
-theorem box_nhds (x : AdelicRowVector K ι) : ∃ N r, 0 < N ∧ box N r ∈ 𝓝 x := by
-  obtain ⟨N, h0, h⟩ := lev_cpt (isCompact_singleton (x := x))
-  exact ⟨N, ‖inf x‖ + 1, h0, inter_mem (inf_cont.norm.continuousAt.eventually (eventually_le_nhds (lt_add_one _)))
-    ((lev_open N).mem_nhds (h x rfl))⟩
 theorem finite_rv_mem_of_isCompact {C : Set (AdelicRowVector K ι)} (hC : IsCompact C) : {ξ : ι → K | rv ξ ∈ C}.Finite :=
   (Set.Finite.pi' fun i => K_discrete (hC.image (continuous_apply i))).subset fun ξ h i => ⟨_, h, rfl⟩
 theorem inf_rationalVector_ne_zero {ξ : ι → K} (h : ξ ≠ 0) : inf (rv ξ) ≠ 0 := fun e => h (funext fun i =>

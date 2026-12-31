@@ -531,17 +531,6 @@ theorem idele_fin : ∃ X : Finset (Ad E)ˣ, ∀ y, ∃ z ∈ X, ∃ a : Eˣ,
       (FractionalIdeal.spanSingleton_ne_zero_iff.2 a.ne_zero), neg_add, exp_add, mul_comm (exp _),
     mul_inv_cancel₀ (mul_ne_zero exp_ne_zero exp_ne_zero)]
 
-theorem isAt_unique {w : Pl E} {a y y'} (h : IsIdeleSupportedAt w a y) (h' : IsIdeleSupportedAt w a y') : y = y' :=
-  Units.ext (FiniteAdeleRing.ext _ fun v => by
-    by_cases hv : v = w
-    · subst hv; rw [h.1, h'.1]
-    · rw [h.2 v hv, h'.2 v hv])
-
-theorem isAt_mul {w : Pl E} {a b y z} (h : IsIdeleSupportedAt w a y) (h' : IsIdeleSupportedAt w b z) : IsIdeleSupportedAt w (a * b) (y * z) :=
-  ⟨by rw [← h.1, ← h'.1]; rfl, fun v hv => by
-    change y.val v * z.val v = 1
-    rw [h.2 v hv, h'.2 v hv, one_mul]⟩
-
 theorem delta_at (C : AdConj E) {w : Pl E} (hw : conjPlace E w ≠ w) {a y} (h : IsIdeleSupportedAt w a y) :
     (y * (C.u y)⁻¹).val w = a := by
   have h1 : (C.u y).val w = 1 := by
@@ -554,16 +543,6 @@ theorem delta_at (C : AdConj E) {w : Pl E} (hw : conjPlace E w ≠ w) {a y} (h :
     congrArg (fun z : (Ad E)ˣ => z.val w) (inv_mul_cancel_right y (C.u y))
   rw [h1, mul_one, h.1] at h3
   exact h3
-
-theorem exists_iota (C : AdConj E) (w : Pl E) :
-    ∃ ι : GL (Fin 1) (w.adicCompletion E) →* U1 C,
-      ∀ x y, IsIdeleSupportedAt w x.val.det y → (ι x).val = y * (C.u y)⁻¹ := by
-  choose Y hY using fun x : GL (Fin 1) (w.adicCompletion E) => exists_at w x.val.det x.det_ne_zero
-  refine ⟨MonoidHom.mk' (fun x => ⟨_, delta_mem C (Y x)⟩) fun x x' => Subtype.ext ?_,
-    fun x y hy => by rw [← isAt_unique (hY x) hy]; rfl⟩
-  have : Y (x * x') = Y x * Y x' :=
-    isAt_unique (hY _) (by rw [Units.val_mul, det_mul]; exact isAt_mul (hY x) (hY x'))
-  simp only [this, map_mul, mul_inv, Subgroup.coe_mul, mul_mul_mul_comm]
 
 theorem unit_fin : {b : unitary E | ∀ v : Pl E, v.valuation E (b : E) = 1}.Finite := by
   refine Set.Finite.of_finite_image (f := fun b : unitary E => (b : E)) ?_
@@ -595,130 +574,6 @@ def transl {G O : Type} [CommGroup G] [CommRing O] (Γ K : Subgroup G) (θ : K �
     fun x k => by simp only [mul_right_comm x k g, f.2.2]⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
-theorem hecke_transl {G O : Type} [CommGroup G] [CommRing O] (Γ K : Subgroup G) (θ : K →* O)
-    (p : CellEstimates.HeckeCongruences.Place K θ) {g : G} (hg : g ∈ p.loc) :
-    CellEstimates.HeckeCongruences.IsHecke p g {g} (transl Γ K θ g) :=
-  ⟨hg, fun j hj => ⟨1, one_mem _, 1, one_mem _, by simpa using hj⟩, fun u hu v hv =>
-    ⟨g, ⟨by simp, by rw [mul_comm u g, mul_assoc, inv_mul_cancel_left]; exact mul_mem hu hv⟩,
-      fun j hj => by simpa using hj.1⟩, fun f x => by simp [transl]⟩
-
-theorem adelic_nonempty (t₁ t₂ : ℕ) (ζ : ℂ) (C : AdConj E) (W : Finset (Pl E))
-    (hW : ∀ w ∈ W, conjPlace E w ≠ w) :
-    Nonempty (@Adelic 1 t₁ t₂ ζ E _ _ _ C W E _ _ _ (U1 C) _ ⊥) := by
-  classical
-  let _ : TopologicalSpace (U1 C) := ⊥
-  have : DiscreteTopology (U1 C) := ⟨rfl⟩
-  let e := FiniteAdeleRing.unitEmbedding (𝓞 E) E
-  have he : Function.Injective e := fun a b h => by
-    obtain ⟨v⟩ : Nonempty (Pl E) := by
-      obtain ⟨P, hP⟩ := Ideal.exists_maximal (𝓞 E)
-      exact ⟨⟨P, hP.isPrime, Ring.ne_bot_of_isMaximal_of_not_isField hP
-        (RingOfIntegers.not_isField E)⟩⟩
-    exact Units.ext ((algebraMap E (v.adicCompletion E)).injective
-      (congrArg (fun z : (Ad E)ˣ => z.val v) h))
-  let reducedNorm₂ : unitary E →* Eˣ := Unitary.toUnits
-  let j : unitary E →* U1 C := (e.comp reducedNorm₂).codRestrict _ fun b => mem_U1.2 (Units.ext (by
-    change algebraMap E (Ad E) b * C.c (algebraMap E (Ad E) b) = 1
-    rw [C.ext, ← map_mul]
-    exact (congrArg _ b.2.2).trans (map_one _)))
-  let K : Subgroup (U1 C) :=
-    { carrier := {x | ∀ w, vl w x.val = 1}
-      one_mem' := fun w => map_one _
-      mul_mem' := fun {a b} ha hb w => by rw [Subgroup.coe_mul, map_mul, ha, hb, one_mul]
-      inv_mem' := fun {a} ha w => by rw [Subgroup.coe_inv, map_inv, ha, inv_one] }
-  choose ι hι using exists_iota C
-  have hat : ∀ w ∈ W, ∀ x, (ι w x).val.val w = x.val 0 0 := fun w hw x => by
-    obtain ⟨y, hy⟩ := exists_at w x.val.det x.det_ne_zero
-    rw [hι w x y hy, delta_at C (hW w hw) hy, det_fin_one]
-  choose ϖ hϖ using fun w : Pl E => exists_unif w
-  have hϖ0 : ∀ w, (diagonal fun i : Fin 1 => if i.val = 0 then ϖ w else 1).det ≠ 0 := fun w h => by
-    have := hϖ w
-    simp only [det_fin_one, diagonal_apply_eq, Fin.val_zero, if_true] at h
-    rw [h, map_zero] at this; exact exp_ne_zero this.symm
-  let p : W × Bool → CellEstimates.HeckeCongruences.Place K (1 : K →* CellEstimates.HeckeCongruences.cyc ζ) := fun i =>
-    { loc := (ι i.1).range, away := K, away_le := le_rfl, comm := fun _ _ _ _ => mul_comm _ _
-      split := fun k hk => ⟨1, one_mem _, k, hk, by simp⟩, triv := fun _ _ => rfl }
-  let g0 : W → U1 C := fun w => ι w (GeneralLinearGroup.mkOfDetNeZero _ (hϖ0 w))
-  let g : W × Bool → U1 C := fun i => if i.2 then g0 i.1 else (g0 i.1)⁻¹
-  have hg : ∀ i, g i ∈ (p i).loc := by
-    rintro ⟨w, _ | _⟩
-    · exact (ι w).range.inv_mem ⟨_, rfl⟩
-    · exact ⟨_, rfl⟩
-  refine ⟨{
-    central := inferInstance, dim := by simp, second_kind := fun _ => rfl, top := inferInstance
-    j := j, j_inj := fun a b h => Unitary.toUnits_injective (he (congrArg Subtype.val h))
-    K := K, K_open := isOpen_discrete _, θ := 1, θ_pow := by simp
-    finite_cosets := ?_, finite_stab := fun x => ?_
-    I := W × Bool, p := p, g := g, J := fun i => {g i}, T := fun i => transl _ _ _ (g i)
-    hecke := fun i => hecke_transl _ _ _ _ (hg i)
-    comm := fun i i' => LinearMap.ext fun f => Subtype.ext (funext fun x =>
-      congrArg f.1 (mul_right_comm _ _ _))
-    inv_mem := fun i => ⟨_, _, hecke_transl _ _ _ _ (inv_mem (hg i)),
-      Algebra.subset_adjoin ⟨(i.1, !i.2), by rcases i with ⟨w, _ | _⟩ <;> simp [g]⟩⟩
-    ι := fun w _ => ι w, ι_inj := fun w hw a b h => ?_, idx := fun w hw => (⟨w, hw⟩, true)
-    loc_eq := fun _ _ => rfl, K_loc := fun w hw x => ?_
-    g_eq := fun w hw => ⟨ϖ w, _, hϖ w, rfl, rfl⟩
-    Nrd := (U1 C).subtype, Nrd_mem := fun x => x.2, reducedNorm₂ := reducedNorm₂, Nrd_j := fun _ => rfl
-    Nrd_ι := fun w _ => hι w, Nrd_K := fun y hy h => ⟨⟨y, hy⟩, h, rfl⟩
-    hasse := fun a ha _ => ⟨⟨a, (mul_comm _ _).trans ha, ha⟩, Units.ext rfl⟩
-    approx := fun w hw x hx => subset_closure ⟨1, 1, map_one _, by simp, by
-      rw [map_one, map_one, mul_one]; exact Subtype.ext hx⟩ }⟩
-  · obtain ⟨X, hX⟩ := idele_fin (E := E)
-    refine ⟨X.image fun z => ⟨_, delta_mem C z⟩, fun x => ?_⟩
-    obtain ⟨y, hy⟩ := h90 C x.2
-    obtain ⟨z, hz, a, ha⟩ := hX y
-    let a' : Eˣ := Units.map (IsCMField.complexConj E).toRingEquiv.toRingHom.toMonoidHom a
-    have hue : C.u (e a) = e a' := Units.ext (C.ext a)
-    have hb : (a : E) / a' * IsCMField.complexConj E (a / a') = 1 := by
-      have h0 : IsCMField.complexConj E a ≠ 0 := a'.ne_zero
-      change (a : E) / IsCMField.complexConj E a *
-        IsCMField.complexConj E (a / IsCMField.complexConj E a) = 1
-      rw [map_div₀, IsCMField.complexConj_apply_apply]
-      field_simp
-    let b : unitary E := ⟨a / a', (mul_comm _ _).trans hb, hb⟩
-    have hjb : (j b).val = e a * (e a')⁻¹ := by
-      rw [← map_inv, ← map_mul]; exact congrArg e (Units.ext (by simp [reducedNorm₂, b, div_eq_mul_inv]))
-    refine ⟨j b, ⟨b, rfl⟩, ⟨_, delta_mem C z⟩, Finset.mem_image_of_mem _ hz,
-      (j b * ⟨_, delta_mem C z⟩)⁻¹ * x, fun w => ?_, (mul_inv_cancel_left _ _).symm⟩
-    have h1 := ha w
-    have h2 := ha (conjPlace E w)
-    rw [← adelicValuation_conj C] at h2
-    have : ((j b * ⟨_, delta_mem C z⟩)⁻¹ * x : U1 C).val = (x * (y * (C.u y)⁻¹)⁻¹) *
-        (y * (e a * z)⁻¹) * (C.u (y * (e a * z)⁻¹))⁻¹ := by
-      simp only [Subgroup.coe_mul, Subgroup.coe_inv, hjb, map_mul, map_inv, hue]
-      apply Additive.ofMul.injective
-      simp only [ofMul_mul, ofMul_inv]
-      abel
-    rw [this, map_mul, map_mul, map_inv, hy, h1, h2]; simp
-  · refine (unit_fin.image j).subset ?_
-    rintro k ⟨hk, b, hb⟩
-    rw [mul_inv_cancel_comm] at hb
-    subst hb
-    exact ⟨b, fun v => (adelicValuation_unitEmbedding v (reducedNorm₂ b)).symm.trans (hk v), rfl⟩
-  · ext i i'
-    rw [Subsingleton.elim i 0, Subsingleton.elim i' 0, ← hat w hw, ← hat w hw, h]
-  · constructor
-    · intro h
-      have h1 : Valued.v (x.val 0 0) = 1 := hat w hw x ▸ h w
-      have h2 : IsUnit (⟨x.val 0 0, h1.le⟩ : w.adicCompletionIntegers E) :=
-        HeightOneSpectrum.adicCompletionIntegers.isUnit_iff_valued_eq_one.2 h1
-      refine ⟨((isUnit_iff_isUnit_det (Matrix.of fun _ _ : Fin 1 => ⟨x.val 0 0, h1.le⟩)).2
-        (by rwa [det_fin_one])).unit, ?_⟩
-      ext i i'
-      rw [Subsingleton.elim i 0, Subsingleton.elim i' 0]; rfl
-    · rintro ⟨M, rfl⟩ v
-      obtain ⟨y, hy⟩ := exists_at w _ (GeneralLinearGroup.map
-        (algebraMap (w.adicCompletionIntegers E) (w.adicCompletion E)) M).det_ne_zero
-      have hy1 : ∀ u, vl u y = 1 := fun u => by
-        change Valued.v (y.val u) = 1
-        by_cases hu : u = w
-        · subst hu
-          rw [hy.1, det_fin_one]
-          exact HeightOneSpectrum.adicCompletionIntegers.isUnit_iff_valued_eq_one.1
-            (det_fin_one M.val ▸ (isUnit_iff_isUnit_det _).1 M.isUnit)
-        · rw [hy.2 u hu, map_one]
-      rw [hι w _ y hy, map_mul, map_inv, adelicValuation_conj, hy1, hy1]; simp
 
 end AutomorphyLiftingStatement
 

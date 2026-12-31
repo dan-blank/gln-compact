@@ -375,8 +375,6 @@ section grp
 variable {N : ℕ}
 def cG (h : cP w = u) : GLv (Fin N) w →* GLv (Fin N) u := GeneralLinearGroup.map (cL h)
 theorem cG_val (h : cP w = u) (g : GLv (Fin N) w) : (cG h g).val = g.val.map (cL h) := rfl
-theorem cG_cG (h : cP w = u) (h' : cP u = w) (g : GLv (Fin N) w) : cG h' (cG h g) = g :=
-  Units.ext (Matrix.ext fun a b => cL_cL' h h' _)
 def ConjTransposeInvHom (h : cP w = u) : GLv (Fin N) w →* GLv (Fin N) u := AutomorphicRepresentationsGL.Red.it.comp (cG h)
 theorem conjTransposeInv_apply (h : cP w = u) (g : GLv (Fin N) w) (a b) : (ConjTransposeInvHom h g).val a b = cL h ((g⁻¹).val b a) := by
   show ((cG h g)⁻¹).val b a = _

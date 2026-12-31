@@ -28,15 +28,6 @@ theorem Basic.constantTerm_sub (hb : d.Basic) (j) {φ φ'} (h : φ ∈ d.𝒞) (
     d.constantTerm₂ j (φ - φ') = d.constantTerm₂ j φ - d.constantTerm₂ j φ' := by
   funext x; simp only [constantTerm₂, Pi.sub_apply, mul_sub]
   exact integral_sub (hb.constantTermIntegrable j φ h x) (hb.constantTermIntegrable j φ' h' x)
-theorem constantTerm_zero₂ (j) : d.constantTerm₂ j 0 = 0 := by funext x; simp [constantTerm₂]
-theorem Basic.constantTerm_finset_sum (hb : d.Basic) (j) {ι : Type} (s : Finset ι) (φ : ι → X → ℂ) (h : ∀ i ∈ s, φ i ∈ d.𝒞) :
-    d.constantTerm₂ j (∑ i ∈ s, φ i) = ∑ i ∈ s, d.constantTerm₂ j (φ i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [constantTerm_zero₂]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, hb.constantTerm_add₂ j (h a (by simp))
-      (Submodule.sum_mem _ fun i hi => h i (by simp [hi])), ih fun i hi => h i (by simp [hi])]
 theorem Basic.norm_constantTerm_le_of_ae_le (hb : d.Basic) (j) (x : X) {φ : X → ℂ} {K : ℝ}
     (h : ∀ᵐ u ∂d.ν j, ‖φ (d.nn j u x)‖ ≤ K) : ‖d.constantTerm₂ j φ x‖ ≤ K := by
   have := hb.prob j
@@ -164,10 +155,6 @@ theorem Hecke.zero (hh : d.Hecke) (h) : d.R h 0 = 0 := by simpa using hh.smul h 
 theorem Hecke.sub (hh : d.Hecke) (h) {φ φ'} (a : φ ∈ d.𝒢) (b : φ' ∈ d.𝒢) :
     d.R h (φ - φ') = d.R h φ - d.R h φ' := by
   rw [sub_eq_add_neg, ← neg_one_smul ℂ φ', hh.add h φ a _ (d.𝒢.smul_mem _ b), hh.smul]; simp [sub_eq_add_neg]
-def Hecke.HeckeLinearMap₃ (hh : d.Hecke) (h : d.ℋ) : d.𝒢 →ₗ[ℂ] d.𝒢 where
-  toFun φ := ⟨d.R h φ.1, hh.mem_G h φ.1 φ.2⟩
-  map_add' a b := Subtype.ext (hh.add h a.1 a.2 b.1 b.2)
-  map_smul' c a := Subtype.ext (hh.smul h c a.1)
 theorem Hecke.sum (hh : d.Hecke) (h) {ι : Type} (s : Finset ι) (φ : ι → X → ℂ) (hφ : ∀ i ∈ s, φ i ∈ d.𝒢) :
     d.R h (∑ i ∈ s, φ i) = ∑ i ∈ s, d.R h (φ i) := by
   classical

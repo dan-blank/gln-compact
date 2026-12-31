@@ -243,7 +243,6 @@ open LocalHarmonicAnalysis.FlathNumberField (φK)
 open UnitaryLift (GG mG OddUnitaryBorelRadical oddUnitaryMap V Ov SemilocalCompletion evO cO cP SemilocalIntegralGL LocalSiegelLevi LocalCocharacter tA tU gw SemilocalWhittakerBound FnL prA RealSubfieldPlacesOutside UnramifiedTraceCharacter BorelRadicalQuotientMeasure Sigma0 LT LocalPack orb)
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
 def LocalComponentOfRational (v : V E) (a : GL (Fin n) E) : LocalSiegelLevi n v := GeneralLinearGroup.map (prA v) (GeneralLinearGroup.map (φK E) a)
-theorem gw_Aa_eq_map_toV (w : Ov v) (a : GL (Fin n) E) : gw w (LocalComponentOfRational v a) = GeneralLinearGroup.map (toV w.1) a := rfl
 theorem localMatrix_leviEmbedding (w : Ov v) (a : GL (Fin n) E) :
     mv w.1 (eQ.symm (mG a) : RationalUnitaryGroup E n) = (rG (mG (LocalComponentOfRational v a))).val.map (evO w) := by
   rw [rationalLocalMatrix_placeOver, MulEquiv.apply_symm_apply, mapG_leviElement, mapG_leviElement]; rfl

@@ -177,10 +177,6 @@ theorem below_id (w : Pl k) : below (RingHom.id k) w = w := by
 
 theorem below_ext {f g : k →+* k'} (e : f = g) (w : Pl k') : below f w = below g w := by rw [e]
 
-theorem incl_trans (h : k ≤ k') (h' : k' ≤ k'') : incl (h.trans h') = (incl h').comp (incl h) := rfl
-
-theorem incl_refl : incl (le_refl k) = RingHom.id k := rfl
-
 theorem placeUnder_trans (h : k ≤ k') (h' : k' ≤ k'') (w : Pl k'') : und (h.trans h') w = und h (und h' w) :=
   below_comp (incl h) (incl h') w
 

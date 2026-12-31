@@ -133,27 +133,4 @@ theorem exists_fd (Γ' : Subgroup U) [Countable Γ'] [DiscreteTopology Γ'] {Q :
     rw [e] at this
     exact div_eq_one.1 this
 
-theorem map_anti (μ : Measure U) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] {d : U → U} (hc : Continuous d)
-    (hd : ∀ x, d (d x) = x) (hm : ∀ x y, d (x * y) = d y * d x) : μ.map d = μ := by
-  let φ : U ≃ₜ U := ⟨⟨d, d, hd, hd⟩, hc, hc⟩
-  have a : (μ.map d).IsMulLeftInvariant := ⟨fun g => by
-    rw [Measure.map_map (measurable_const_mul g) hc.measurable,
-      show (fun x => g * x) ∘ d = d ∘ fun x => x * d g from funext fun x => by simp [hm, hd],
-      ← Measure.map_map hc.measurable (measurable_mul_const _), map_mul_right_eq_self]⟩
-  have b : IsFiniteMeasureOnCompacts (μ.map d) := Measure.IsFiniteMeasureOnCompacts.map μ φ
-  have c : (μ.map d).IsOpenPosMeasure := hc.isOpenPosMeasure_map φ.surjective
-  have : (μ.map d).IsHaarMeasure := {}
-  obtain ⟨c, c0, h⟩ := SymplecticTransfer.haar_eq_smul (μ.map d) μ
-  have e : μ = (c * c) • μ := by
-    have := congrArg (Measure.map d) h
-    rwa [Measure.map_map hc.measurable hc.measurable, show d ∘ d = id from funext hd, Measure.map_id,
-      Measure.map_smul, h, smul_smul] at this
-    all_goals exact (by first | assumption | fun_prop | measurability | exact Measurable.aemeasurable (by first | assumption | fun_prop | measurability | solve_by_elim) | exact Continuous.aestronglyMeasurable (by first | assumption | fun_prop) | (apply MeasureTheory.MemLp.aestronglyMeasurable; assumption) | (apply MeasureTheory.Integrable.aestronglyMeasurable; assumption) | apply MeasureTheory.Lp.aestronglyMeasurable | solve_by_elim)
-  obtain ⟨V, hV, h1⟩ := exists_compact_mem_nhds (1 : U)
-  have p0 : μ V ≠ 0 := (Measure.measure_pos_of_mem_nhds μ h1).ne'
-  have e' : μ V = ((c * c : ℝ≥0) : ℝ≥0∞) * μ V := congrArg (fun ν : Measure U => ν V) e
-  have : ((c * c : ℝ≥0) : ℝ≥0∞) = 1 := (ENNReal.mul_left_inj p0 hV.measure_lt_top.ne).1 (by rw [← e', one_mul])
-  have : c * c = 1 := by exact_mod_cast this
-  have : c = 1 := by rwa [← sq, pow_eq_one_iff_of_nonneg zero_le two_ne_zero] at this
-  rw [h, this, one_smul]
 end UnitaryTraceComparison.AdelicTopologyLemmas

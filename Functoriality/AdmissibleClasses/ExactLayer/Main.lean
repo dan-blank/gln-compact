@@ -17,7 +17,6 @@ theorem exactA : Exact := exact H ArchimedeanWeilGroup.infAll (lifts H) (exRes H
 theorem artinMatchingEverywhere_holds₂ : ArtinMatchingEverywhere := exArt H (xVA H)
 theorem clause1 : ExactInductionClause := exactInductionClause_holds H (lifts H) (exactA H)
 theorem clause6 : ExactBaseChangeClause := exactBaseChangeClause_holds H (lifts H) (exactA H)
-theorem clause2 : TensorSupportClause := tensorSupportClause_holds H (weakTensorProductsExist_holds₂ H) (exactA H)
 theorem clause3 : TemperedOfCongruentExponents := temperedOfCongruentExponents_holds H (congruenceClassTemperedness_holds H.I H.sym H.sh) (hasGoodPlaces_holds H) (finiteExponentInvariant_admissible H (t3A H)) (infiniteExponentInvariant_holds H)
 theorem clause5 : ArtinCuspidalClause := artinCuspidalClause_holds H (strongArtin_of_trivial_on_class_member H) (artinMatchingEverywhere_holds₂ H) ArchimedeanWeilGroup.infAll
 theorem dominance_on_unramified_lines : DominanceOverGaloisExtension := dominanceOverGaloisExtension_holds H (_root_.AdmissibleField.AdmissibleFieldTransfers.tensor_dominance_unramified_lines H) (_root_.AdmissibleField.AdmissibleFieldTransfers.tensor_products_of_sums H) (prescribedCharacterExists_of_prerequisites H) parameterRestrictionLaws_holds (lifts H) (exRes H) (t3A H) (weakTensorProductsExist_holds₂ H)

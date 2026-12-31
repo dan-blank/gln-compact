@@ -28,8 +28,6 @@ theorem Fi_ratU_eq_gA (b : UnitaryBaseChange.UnitarySubgroupOfUnits 𝔅) : Conj
   rw [Fi_basePoint_apply]; exact e'_rat q b.1
 
 def FrameGramElement : SimpleTraceFormula.GF E N := star q.x₀ * q.x₀
-theorem val_frameGramElement : (FrameGramElement q).val = q.D.val.map (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E)) := q.nrm
-
 theorem range_x (t : SimpleTraceFormula.GF E N) : t ∈ (ConjugatedFrameEmbedding q q.x₀).range ↔ star t * FrameGramElement q * t = FrameGramElement q := by
   constructor
   · rintro ⟨a, rfl⟩

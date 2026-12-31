@@ -395,10 +395,5 @@ section
 namespace LocalHarmonicAnalysis
 open AutomorphicRepresentationsGL WeilDeligneTheory AutomorphicComparison
 theorem z91 : ZelevinskySegmentUniqueQuotient := DescendingProductExponents.z91
-theorem quasiSquareIntegrable_of_isSeg (x : Pt) (ι : Type) [Fintype ι] [DecidableEq ι] (ρ : Rp (GLv ι x.v)) :
-    (∃ Δ : Sg x.v, IsSeg Δ.σ Δ.k (reindexToFin ρ)) → ∃ e, InD ρ e := fun ⟨_, h⟩ => by
-  obtain ⟨e, δ, i⟩ := DescendingProductExponents.essentiallySquareIntegrable_of_isSeg h
-  obtain ⟨δ', j⟩ := SquareIntegrableExponents.sq_reidx (Fintype.equivFin ι) δ
-  exact ⟨e, δ', ZelevinskyClassification.tr (ZelevinskyClassification.sy (ZelevinskyClassification.reidx_reidx_iso _ (Fintype.equivFin ι) _)) (ZelevinskyClassification.tr (ZelevinskyClassification.iso_reidx_of_iso _ i) (ZelevinskyClassification.tr (ZelevinskyClassification.reidx_twist_iso _ _ _) (ZelevinskyClassification.iso_tw _ j)))⟩
 end LocalHarmonicAnalysis
 end

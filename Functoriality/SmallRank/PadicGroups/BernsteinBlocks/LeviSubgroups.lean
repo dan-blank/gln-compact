@@ -214,12 +214,6 @@ theorem continuous_weylConjugation : Continuous (cw h h' g) := DM.emb.isInducing
 theorem weylConjugation_torus (x) : cw h h' g (DM'.t (x ∘ s)) = DM.t x := DM.emb.injective (Units.ext (Matrix.ext fun a b => by
   obtain ⟨a, rfl⟩ := s.surjective a; obtain ⟨b, rfl⟩ := s.surjective b
   rw [weylConjugation_val, DM.φ_t (h.all _), DM'.φ_t (h'.all _)]; simp [uniformizerTorus_val, diagonal_apply]))
-theorem cw_mem_J_iff {x} : cw h h' g x ∈ DM.J m ↔ x ∈ DM'.J m := by
-  refine ⟨fun e => ?_, fun e => show DM.φ _ ∈ _ from phi_cw_eq_permGL_conj h h' g x ▸ principalCongruenceSubgroupGL_conj (permGL_mem s) e⟩
-  have := principalCongruenceSubgroupGL_conj (inv_mem (permGL_mem s)) e
-  rw [phi_cw_eq_permGL_conj] at this
-  show DM'.φ x ∈ PrincipalCongruenceSubgroupGL v _ m
-  simpa [mul_assoc] using this
 theorem weylConjugation_mem_maximalCompact {x} (e : x ∈ DM'.K) : cw h h' g x ∈ DM.K :=
   show DM.φ _ ∈ _ from phi_cw_eq_permGL_conj h h' g x ▸ mul_mem (mul_mem (permGL_mem s) e) (inv_mem (permGL_mem s))
 theorem cw_mem_U_iff {x} : cw h h' g x ∈ DM.U κ ↔ x ∈ DM'.U (κ ∘ s) :=
@@ -1430,9 +1424,6 @@ theorem familyIsotypicPart_le_comp_weylConjugation (ρ : IrreducibleUnitaryCuspi
       IsSubgroupEquivariant.apply_mem_typ_of_Eq0 (ρ := ρ.cls h ⟨_, t.2.mul g⟩) (π := ((ρ.pull h h t.2).pull h h g).π) (T := (LinearMap.id : ρ.V →ₗ[ℂ] ρ.V))
         (fun m _ x => (congrArg (fun a => ρ.π a x) (weylConjugation_weylConjugation h h h t.2 g m)).symm) y
     exact (typ_le_typ_pull (ρ.pull h h t.2) h h g).trans ((typ_le_typ_of_eq_top h1).trans (typ_le_typF (𝒯 := ρ.cls h) ⟨_, t.2.mul g⟩))
-theorem cls_cw' (ρ : IrreducibleUnitaryCuspidal DM) (h : IsLeviSubgroupDatum DM lam) (g : Gd lam lam s) : typF (ρ.cls h) (σ.comp (cw h h g)) ≤ typF (ρ.cls h) σ := by
-  convert familyIsotypicPart_le_comp_weylConjugation (σ := σ.comp (cw h h g)) ρ h g.symm
-  ext m x; simp only [MonoidHom.comp_apply, weylConjugation_weylConjugation]; rw [weylConjugation_one h _ (mul_inv_cancel s)]
 theorem typ_le_typF_cls (ρ : IrreducibleUnitaryCuspidal DM) (h : IsLeviSubgroupDatum DM lam) : typ ρ.toCR σ ≤ typF (ρ.cls h) σ :=
   have g : Gd lam lam 1 := fun _ _ => Iff.rfl
   have h1 : typ (ρ.cls h ⟨1, g⟩) ρ.π = ⊤ := eq_top_iff.2 fun y _ => IsSubgroupEquivariant.apply_mem_typ_of_Eq0 (ρ := ρ.cls h ⟨1, g⟩) (π := ρ.π)

@@ -896,11 +896,6 @@ theorem cmp {v w : TotallyRealFieldFinitePlace K} (hv : Unr (W.par π (.inl v)))
   rw [← (tensorPower_eq_and_unramified H h π hv k).1] at hc
   have := exp_lt H (fun p hp => summand_bd H ((tensorPower_eq_and_unramified H h π hw k).1 ▸ abs_exponent_tensorPower_le H π hb k) hp) hc
   simpa [abs_mul] using this
-theorem temperedAt_of_unramified_of_temperedAE (t : TemperedAlmostEverywhere π) {v : TotallyRealFieldFinitePlace K} (hv : Unr (W.par π (.inl v))) : IsTemperedAt π (.inl v) := by
-  obtain ⟨w, h1, h2⟩ := (t.and (H.af.par_unr π)).exists
-  intro a ha
-  simpa using cmp H h π hv h2 (δ := 0) (fun b hb => by simp [h1 b hb]) ha
-
 theorem exists_isMaxMod_satake_rpow : ∃ δ : ℝ, ∀ v : TotallyRealFieldFinitePlace K,
     Unr (W.par π (.inl v)) → DirichletSeriesPositivity.IsMaxMod (sat (W.par π (.inl v))) ((qv v : ℝ) ^ δ) := by
   classical

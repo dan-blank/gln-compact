@@ -77,8 +77,6 @@ variable {G A : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Loc
   {φ φ' : G → V}
 theorem dL_continuousLinearMap_comp (h : IsLocallySmoothRestriction L φ) (T : V →L[ℝ] V') (Z x) : dL L Z (fun x => T (φ x)) x = T (dL L Z φ x) :=
   (T.hasFDerivAt.comp_hasDerivAt _ (h.hL Z x)).deriv
-theorem dR_clm_comp (h : IsLocallySmoothRestriction L φ) (T : V →L[ℝ] V') (Z x) : rightLieDerivative₂ L Z (fun x => T (φ x)) x = T (rightLieDerivative₂ L Z φ x) :=
-  (T.hasFDerivAt.comp_hasDerivAt _ (h.hR Z x)).deriv
 theorem differential_linear (h : IsLocallySmoothRestriction L φ) (h' : IsLocallySmoothRestriction L φ') (Z x) : dL L Z (fun x => φ x + φ' x) x = dL L Z φ x + dL L Z φ' x :=
   ((h.hL Z x).fun_add (h'.hL Z x)).deriv
 theorem rightDeriv_fun_add (h : IsLocallySmoothRestriction L φ) (h' : IsLocallySmoothRestriction L φ') (Z x) : rightLieDerivative₂ L Z (fun x => φ x + φ' x) x = rightLieDerivative₂ L Z φ x + rightLieDerivative₂ L Z φ' x :=
@@ -111,7 +109,6 @@ def IsRightEquivariantForm (Φ : G → RealExteriorMatrix ι) : Prop := ∀ k �
 def IsSupportedInBox (ε : ℝ) (Φ : G → RealExteriorMatrix ι) : Prop := ∀ x j, ε < |S.pt x j| → Φ x = 0
 variable {S} {Φ Φ' : G → RealExteriorMatrix ι} {ε : ℝ}
 theorem smooth_toLG_dl (h : IsLocallySmoothRestriction S.toLG Φ) : IsLocallySmoothRestriction S.toLG (S.dl Φ) := IsLocallySmoothRestriction.sum _ fun i => (h.dL _).cm _
-theorem smooth_dr (h : IsLocallySmoothRestriction S.toLG Φ) : IsLocallySmoothRestriction S.toLG (S.dr Φ) := IsLocallySmoothRestriction.sum _ fun i => (h.smooth_rightLieDerivative _).mc _
 theorem leftDifferential_add (h : IsLocallySmoothRestriction S.toLG Φ) (h' : IsLocallySmoothRestriction S.toLG Φ') (x) : S.dl (fun x => Φ x + Φ' x) x = S.dl Φ x + S.dl Φ' x := by
   simp [dl, differential_linear h h', mul_add, Finset.sum_add_distrib]
 theorem auxOperator_add_eq (h : IsLocallySmoothRestriction S.toLG Φ) (h' : IsLocallySmoothRestriction S.toLG Φ') (x) : S.dr (fun x => Φ x + Φ' x) x = S.dr Φ x + S.dr Φ' x := by

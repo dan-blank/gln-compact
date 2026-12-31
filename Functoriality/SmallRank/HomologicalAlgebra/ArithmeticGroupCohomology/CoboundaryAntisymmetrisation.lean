@@ -1133,9 +1133,6 @@ theorem cob_of_pi {G : Type} [Group G] (A : Rep Λ G) (n : ℕ) (z : cocycles A 
 
 variable {Γ Q : Type} [Group Γ] [Group Q]
 
-theorem cob_zero_iff {G A : Type} [Group G] [AddCommGroup A] [Module Λ A] (ρ : Representation Λ G A)
-    (f : (Fin 0 → G) → A) : Cob ρ 0 f ↔ f = 0 := Iff.rfl
-
 theorem shapiro_injective (π : Γ →* Q) (hπ : Function.Surjective π) (M : Rep Λ Q) (k : ℕ)
     (Y : (Fin k → Γ) → (Q → M.V)) (hY : dG ((funRho Q M).comp π) k Y = 0)
     (hev : Cob (Representation.trivial Λ π.ker M.V) k (fun ν => Y (fun i => (ν i : Γ)) 1)) :
@@ -1372,9 +1369,6 @@ variable {Λ Γ Q W : Type} [CommRing Λ] [Group Γ] [Group Q] [AddCommGroup W] 
 def inhomogeneousDifferential₂ {G A : Type} [Group G] [AddCommGroup A] [Module Λ A] (ρ : Representation Λ G A) (n : ℕ) :
     ((Fin n → G) → A) →ₗ[Λ] ((Fin (n + 1) → G) → A) := (inhomogeneousCochains.d (Rep.of ρ) n).hom
 
-theorem inhomogeneousDifferential_apply {G A : Type} [Group G] [AddCommGroup A] [Module Λ A] (ρ : Representation Λ G A) (n : ℕ)
-    (f : (Fin n → G) → A) : inhomogeneousDifferential₂ ρ n f = dG ρ n f := rfl
-
 theorem dG_dG_eq_zero {G A : Type} [Group G] [AddCommGroup A] [Module Λ A] (ρ : Representation Λ G A) (n : ℕ)
     (f : (Fin n → G) → A) : dG ρ (n + 1) (dG ρ n f) = 0 := by
   have := congr($(groupCohomology.inhomogeneousCochains.d_comp_d n (Rep.of ρ)).hom f)
@@ -1385,9 +1379,6 @@ theorem groupCoboundary_add {G A : Type} [Group G] [AddCommGroup A] [Module Λ A
 
 theorem cochain_differential_sub {G A : Type} [Group G] [AddCommGroup A] [Module Λ A] (ρ : Representation Λ G A) (n : ℕ)
     (f g : (Fin n → G) → A) : dG ρ n (f - g) = dG ρ n f - dG ρ n g := map_sub (inhomogeneousDifferential₂ ρ n) f g
-
-theorem cochain_differential_neg {G A : Type} [Group G] [AddCommGroup A] [Module Λ A] (ρ : Representation Λ G A) (n : ℕ)
-    (f : (Fin n → G) → A) : dG ρ n (-f) = -dG ρ n f := map_neg (inhomogeneousDifferential₂ ρ n) f
 
 theorem cochain_differential_smul {G A : Type} [Group G] [AddCommGroup A] [Module Λ A] (ρ : Representation Λ G A) (n : ℕ)
     (c : Λ) (f : (Fin n → G) → A) : dG ρ n (c • f) = c • dG ρ n f := map_smul (inhomogeneousDifferential₂ ρ n) c f

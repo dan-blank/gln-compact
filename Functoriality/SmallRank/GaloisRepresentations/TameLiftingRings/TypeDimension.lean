@@ -671,12 +671,6 @@ lemma idem_lprod (L : List M) (h1 : ∀ x ∈ L, IsIdempotentElem x) (h2 : ∀ x
     exact comm_lprod L x fun y hy => h2 x (by simp) y (by simp [hy])
 end
 
-lemma diag_lprod {B : Type} [CommRing B] (L : List (Fin n → B)) :
-    (L.map Matrix.diagonal).prod = Matrix.diagonal fun m => (L.map fun d => d m).prod := by
-  induction L with
-  | nil => ext i j; simp [Matrix.one_apply, Matrix.diagonal_apply]
-  | cons d L ih => simp [List.prod_cons, ih, Matrix.diagonal_mul_diagonal]
-
 lemma EntriesInIdeal₂.mul_mul {B : Type} [CommRing B] {I J : Ideal B} {x y : Matrix (Fin n) (Fin n) B} (h : EntriesInIdeal₂ I x)
     (h' : EntriesInIdeal₂ J y) : EntriesInIdeal₂ (I * J) (x * y) := fun i j => by
   rw [Matrix.mul_apply]; exact Ideal.sum_mem _ fun k _ => Ideal.mul_mem_mul (h i k) (h' k j)

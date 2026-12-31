@@ -18,7 +18,6 @@ theorem infinitePlaceEmbedding_injective₂ : Function.Injective (archimedeanEmb
   funext j
   exact w.embedding.injective (congrFun (congrFun h w) j)
 def kEmb (K : (InfinitePlace F → UnitaryLift.EvenUnitaryIndex 2 → ℂ) →ₗ[ℝ] d.V) : (UnitaryLift.EvenUnitaryIndex 2 → F) →+ d.V := K.toAddMonoidHom.comp UnIff.archimedeanEmbeddingAddHom
-theorem kEmb_apply (y : UnitaryLift.EvenUnitaryIndex 2 → F) : kEmb K y = K (archimedeanEmbeddingVector₂ y) := rfl
 theorem k_nsmul (n : ℕ) (y : UnitaryLift.EvenUnitaryIndex 2 → F) : K (archimedeanEmbeddingVector₂ (n • y)) = n • K (archimedeanEmbeddingVector₂ y) := map_nsmul (kEmb K) n y
 theorem k_add (y y' : UnitaryLift.EvenUnitaryIndex 2 → F) : K (archimedeanEmbeddingVector₂ (y + y')) = K (archimedeanEmbeddingVector₂ y) + K (archimedeanEmbeddingVector₂ y') := map_add (kEmb K) y y'
 theorem k_sub (y y' : UnitaryLift.EvenUnitaryIndex 2 → F) : K (archimedeanEmbeddingVector₂ (y - y')) = K (archimedeanEmbeddingVector₂ y) - K (archimedeanEmbeddingVector₂ y') := map_sub (kEmb K) y y'

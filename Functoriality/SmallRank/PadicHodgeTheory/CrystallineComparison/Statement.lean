@@ -77,12 +77,6 @@ variable (p : ℕ) [Fact p.Prime]
 def Cov : Prop := ∀ {R₀ : Type} [CommRing R₀] (ι : R₀ →+* PadicComplexIntegers₃ p) {X : Scheme.{0}} (f : X ⟶ UnitarySimilitudeShimura.Sp R₀)
   (d : ℕ), Base ι → UnitarySimilitudeShimura.SP d f → ∃ (h₀ : TestObjectOverScheme ι f ⥤ Type) (u : h₀ ⟶ ptF _), (∀ c, Function.Surjective (u.app c)) ∧
     ∀ a, ∃ B : Pf p, B.IsTiltParameterTorsionFree ∧ Nonempty (CorepresentationOver (cechNerveTuples u a) B)
-def ClosedConditionCorepresentable : Prop := ∀ {R₀ : Type} [CommRing R₀] (ι : R₀ →+* PadicComplexIntegers₃ p) (R : Type) [CommRing R] [Algebra R₀ R]
-  (m : ℕ) (x : Fin m → R), Algebra.adjoin R₀ (Set.range x) = ⊤ → ∃ (B : Pf p) (_ : B.IsTiltParameterTorsionFree)
-    (e : ∀ c : PerfectTestObject p, (B ⟶ c.toPf) ≃
-      {z : (ptR ι R).obj c × (Fin m → c.T) // ∀ i, c.θ (WittVector.teichmuller p (z.2 i)) = z.1.1 (x i)}),
-    ∀ (c c' : PerfectTestObject p) (a : c ⟶ c') (b : B ⟶ c.toPf), (e c' (b ≫ a.f)).1 = ((ptR ι R).map a (e c b).1.1,
-      fun i => a.f.f ((e c b).1.2 i))
 def Sum : Prop := ∀ (hX : PerfectTestObject p ⥤ Type) (h₀ : hX.Elements ⥤ Type) (u : h₀ ⟶ ptF _),
   (∀ c, Function.Surjective (u.app c)) → (∀ a, ∃ B : Pf p, B.IsTiltParameterTorsionFree ∧ Nonempty (CorepresentationOver (cechNerveTuples u a) B)) →
   ∀ (R : Type) [CommRing R] [Algebra (Ainf p) R] (F : Pf p ⥤ ModuleCat.{0} R), Good F →

@@ -23,7 +23,6 @@ variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G
 
 open CodifferentialOrthogonal WedgeContractionCliffordRelations BasicFormProjection FirstOrderOperators LocallySymmetricDeRham.ContinuousRepresentative
 abbrev piL (g : Glob G Gf) : UnitaryContinuousRep G := (lTwoClosureRep (hSig0 g) g.hD).comp g.j1 (g.e.symm.continuous.comp (continuous_id.prodMk continuous_const))
-theorem rho_L (z : G) (v : QuotientL2Space g) : (piL g).ρ z v = rightTranslateL2 g (g.j1 z) v := rfl
 theorem smooth_matrixCoefficient_of_smoothVector {v : QuotientL2Space g} (hv : v ∈ SmoothVectorEstimates.SmoothVectors₄ S (piL g)) (w : QuotientL2Space g) : IsLocallySmoothRestriction S.toLG fun z => ⟪w, (piL g).ρ z v⟫_ℂ := fun x => by
   obtain ⟨F, h1, h2⟩ := hv x
   exact ⟨fun a => ⟪w, F a⟫_ℂ, ((innerSL ℂ w).restrictScalars ℝ).contDiff.comp h1, by filter_upwards [h2] with y hy; rw [hy]⟩

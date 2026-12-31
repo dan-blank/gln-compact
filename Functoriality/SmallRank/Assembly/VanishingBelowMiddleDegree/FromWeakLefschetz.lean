@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.Assembly.VanishingBelowMiddleDegree.FromEndStatements
+import Functoriality.SmallRank.EtaleCohomology.HeckeOperatorsOnStrata.HeckeBaseChange
+import Functoriality.SmallRank.ModuliSpaces.BailyBorel.Main
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.CMPointFrame
 import Functoriality.SmallRank.ModuliSpaces.HeckeCorrespondences.Main
 import Functoriality.SmallRank.Schemes.Correspondences.ResidueFieldsFiniteFibres

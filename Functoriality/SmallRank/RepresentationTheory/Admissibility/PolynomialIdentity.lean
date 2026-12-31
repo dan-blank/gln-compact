@@ -851,9 +851,6 @@ def IwasawaMatrixGroup.pi {W : Type} [Fintype W] [DecidableEq W] {G : W → Type
     rintro ⟨v, i⟩ ⟨w, j⟩ h
     obtain rfl : v = w := by_contra fun e => h (blockDiagonal'_apply_ne (fun w => (M w).r (b w)) i j e)
     exact (h2 v i j (by simpa using h)).imp (fun e => by rw [e]) id
-theorem IwasawaMatrixGroup.pi_r {W : Type} [Fintype W] [DecidableEq W] {G : W → Type} [∀ w, Group (G w)] [∀ w, TopologicalSpace (G w)]
-    {K : ∀ w, Subgroup (G w)} (M : ∀ w, IwasawaMatrixGroup (G w) (K w)) (g) :
-    (IwasawaMatrixGroup.pi M).r g = blockDiagonal' fun w => (M w).r (g w) := rfl
 def IwasawaMatrixGroup.comap {G G' : Type} [Group G] [TopologicalSpace G] [Group G'] [TopologicalSpace G'] {K : Subgroup G}
     (M : IwasawaMatrixGroup G K) (φ : G' →* G) (he : IsEmbedding φ) (hK : K ≤ φ.range)
     (ht : ∀ g, ∃ g', M.r (φ g') = (M.r (φ g))ᵀ) : IwasawaMatrixGroup G' (K.comap φ) where
@@ -980,21 +977,6 @@ def generalLinearMatrixGroup : IwasawaMatrixGroup (GL ι ℝ) (RealOrthogonalSub
       · exact Or.inl (e.injective x)
       · exact absurd (inv_upper hA a1 _ _ x) this
 variable (W : Type) [Fintype W] [DecidableEq W]
-def glPi : GL ι (W → ℝ) →* (W → GL ι ℝ) := MonoidHom.pi fun w => GeneralLinearGroup.map (Pi.evalRingHom _ w)
-def glPi' (h : W → GL ι ℝ) : GL ι (W → ℝ) := ⟨of fun i j w => (h w).val i j, of fun i j w => (h w)⁻¹.val i j,
-  by ext i j w; simpa [Matrix.mul_apply, one_apply, apply_ite (fun f : W → ℝ => f w)] using congrFun (congrFun (h w).mul_inv i) j,
-  by ext i j w; simpa [Matrix.mul_apply, one_apply, apply_ite (fun f : W → ℝ => f w)] using congrFun (congrFun (h w).inv_mul i) j⟩
-theorem glPi_r (h) : glPi ι W (glPi' ι W h) = h := by ext; rfl
-theorem glPi_emb : IsEmbedding (glPi ι W) :=
-  LeftInverse.isEmbedding (f := glPi' ι W) (fun g => by ext; rfl)
-    (cont_gl (fun i j => continuous_pi fun w => (gl_entry_cont i j).comp (continuous_apply w))
-      fun i j => continuous_pi fun w => (gl_inv_entry_cont i j).comp (continuous_apply w))
-    (continuous_pi fun w => cont_gl (fun i j => (continuous_apply w).comp (gl_entry_cont i j))
-      fun i j => (continuous_apply w).comp (gl_inv_entry_cont i j))
-def piGeneralLinearMatrixGroup : IwasawaMatrixGroup (GL ι (W → ℝ)) ((Subgroup.pi univ fun _ => RealOrthogonalSubgroup ι).comap (glPi ι W)) :=
-  (IwasawaMatrixGroup.pi fun _ : W => generalLinearMatrixGroup ι).comap (glPi ι W) (glPi_emb ι W) (fun k _ => ⟨_, glPi_r ι W k⟩) fun g =>
-    let ⟨g', h⟩ := (IwasawaMatrixGroup.pi fun _ : W => generalLinearMatrixGroup ι).tr (glPi ι W g)
-    ⟨glPi' ι W g', by rw [glPi_r, h]⟩
 end LocalHarmonicAnalysis.HarishChandraAdmissibility
 end
 end

@@ -24,9 +24,6 @@ lemma dual_tw (φ : Par x) (z : ℂ) : dualP (twP z φ) = twP (-z) (dualP φ) :=
   Z_ext fun t g hg => by rw [Z_dual weil, Z_tw, Z_tw, Z_dual weil, nrm_inv weil x _ hg]
 lemma unramified_twist_iff {t} {a : BoundedIrreducibleWeilCharacter x.k x.P} : IsUnramifiedIrreducible (twI t a) ↔ IsUnramifiedIrreducible a :=
   forall₂_congr fun g hg => by simp [twI, nrm_I weil x _ hg]
-lemma unr_tw {z} {φ : Par x} (h : Unr φ) : Unr (twP z φ) := fun a ha => by
-  obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.1 ha
-  exact ⟨(h b hb).1, unramified_twist_iff.2 (h b hb).2⟩
 lemma xf_twI_eq_xf_add (t : ℝ) (a : BoundedIrreducibleWeilCharacter x.k x.P) (w) : E.xf (twI t a) w = E.xf a (w + t * Complex.I) := by
   simp only [E.xf, unramified_twist_iff]
   split_ifs

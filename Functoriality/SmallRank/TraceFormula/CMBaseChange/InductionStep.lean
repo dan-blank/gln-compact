@@ -68,11 +68,6 @@ section orb
 variable {n : ℕ}
 open TotallyRealFunctoriality
 theorem orb_self (x : Fin n → ℂ) : x ∈ permutationOrbit x := Multiset.mem_map.2 ⟨1, by simp, rfl⟩
-theorem orb_perm (y : Fin n → ℂ) (w : Equiv.Perm (Fin n)) : permutationOrbit (y ∘ w) = permutationOrbit y := by
-  have := Multiset.map_univ_val_equiv (Equiv.mulLeft w)
-  calc permutationOrbit (y ∘ w) = ((Finset.univ.val : Multiset (Equiv.Perm (Fin n))).map (Equiv.mulLeft w)).map (fun z : Equiv.Perm (Fin n) => y ∘ z) := by
-        rw [Multiset.map_map]; rfl
-    _ = permutationOrbit y := by rw [this]; rfl
 theorem orb_eq {x y : Fin n → ℂ} (h : permutationOrbit x = permutationOrbit y) : ∃ w : Equiv.Perm (Fin n), x = y ∘ w := by
   obtain ⟨w, -, e⟩ := Multiset.mem_map.1 (h ▸ orb_self x)
   exact ⟨w, e.symm⟩
@@ -564,8 +559,6 @@ variable {c : ℝ} {sF : L2Setting F n ((m + 1) * c)} {sL : L2Setting L n c} {I 
   {gl : ∀ x : Pl L, GLv (Fin n) x → ℂ} {X₀ : Finset (Pl L)} {wv : Pl F → Pl L} {tF : Cusp F (Fin n) → ℂ}
   {tL : Cusp L (Fin n) → ℂ} {C₁ : ℂ} {T N : Finset (Pl F)} (x : Cx σ m n wI c sF sL I τ v t S₀ α J Φ V A B gl X₀ wv tF tL C₁)
 include x
-theorem Cx.gf_eq_dcf_integralGL_of_notMem {u : Pl F} (h : u ∉ S₀) : gf J v t u = doubleCosetIndicator₄ (SymplecticTransfer.IntegralGLSubgroup u (Fin n)) 1 := by
-  rw [gf_eq_dcf_of_ne fun e : u = v => h (e ▸ x.hv), x.lv.K u h]
 theorem Cx.eqF (hv : v ∈ T) (sub : S₀ ⊆ T ∪ N) (dj : Disjoint T N) :
     ProductTestFunction₃ (wF T N) B (fF J ⟨v, hv⟩ t 0 fun u : N => doubleCosetIndicator₄ (J u.1) 1) = CMTensorTestFunction S₀ B (gf J v t) :=
   Tf_wF_zero_eq_cmTensorTestFunction x.hv x.lv.K hv sub dj

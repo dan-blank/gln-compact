@@ -1143,9 +1143,6 @@ def TranslatedAboveDiagonalMap (k : G 𝕜 n) (k' : G 𝕜 (n + 1)) : (NP (n + 1
     rw [Em_smul, Matrix.mul_smul, Matrix.smul_mul]; rfl
 def ContinuousTranslatedAboveDiagonal (k : G 𝕜 n) (k' : G 𝕜 (n + 1)) : (NP (n + 1) → 𝕜) →L[ℝ] (Fin n → Fin (n + 1) → 𝕜) :=
   LinearMap.toContinuousLinearMap (TranslatedAboveDiagonalMap k k')
-lemma Bc_eq_inv_mul_Em_mul (k : G 𝕜 n) (k' : G 𝕜 (n + 1)) (Z) :
-    ContinuousTranslatedAboveDiagonal k k' Z = ((k⁻¹).val * AboveDiagonalPart Z * k'.val : Matrix (Fin n) (Fin (n + 1)) 𝕜) := rfl
-
 def sg (b : Bool) : ℝ := if b then 1 else -1
 def lc (b : Bool) (t : Fin n → ℝ) (s : Fin (n + 1) → ℝ) : (NP (n + 1) → 𝕜) →L[ℝ] ℝ :=
   ∑ i : Fin n, (sg b * dk 𝕜 * Real.exp (t i - s i.succ)) •

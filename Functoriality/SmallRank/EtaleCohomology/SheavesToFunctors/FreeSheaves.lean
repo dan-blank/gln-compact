@@ -18,8 +18,6 @@ theorem etaleRestrict_etaleRestrict (F : EtaleCohomologyTheory.Sh Λ Y) {U V W :
 def ap {F G : EtaleCohomologyTheory.Sh Λ Y} (φ : F ⟶ G) (U : Y.Etale) : Sc F U →ₗ[Λ] Sc G U := (φ.hom.app (op U)).hom
 theorem apply_etaleRestrict {F G : EtaleCohomologyTheory.Sh Λ Y} (φ : F ⟶ G) {U V : Y.Etale} (g : V ⟶ U) (x) :
     ap φ V (rr F g x) = rr G g (ap φ U x) := NatTrans.naturality_apply φ.hom g.op x
-theorem ap_comp {F G H : EtaleCohomologyTheory.Sh Λ Y} (φ : F ⟶ G) (ψ : G ⟶ H) (U x) :
-    ap (φ ≫ ψ) U x = ap ψ U (ap φ U x) := rfl
 def sectionEvalHom {F : EtaleCohomologyTheory.Sh Λ Y} (G : EtaleCohomologyTheory.Sh Λ Y) (U : Y.Etale) (x : Sc F U) : (F ⟶ G) →+ Sc G U :=
   AddMonoidHom.mk' (fun φ => ap φ U x) fun _ _ => rfl
 theorem cov_of {U : Y.Etale} {V : U.left → Y.Etale} (g : ∀ u, V u ⟶ U) (h : ∀ u, u ∈ Set.range (g u).left) :
@@ -200,7 +198,6 @@ theorem CV_differential_eq_alternating_sum (a : ℕ) : (CechResolution Λ V).π 
   refine ((L Λ Y).map_comp _ _).symm.trans ?_
   refine (congrArg (L Λ Y).map (moduleFunctorResolution_d Λ _ a)).trans (((L Λ Y).map_sum _ _).trans ?_)
   exact Finset.sum_congr rfl fun i _ => Functor.map_zsmul _
-theorem CV_pi_zero_eq_augmentation : (CechResolution Λ V).π 0 = (L Λ Y).map ((fr Λ Y).map (nv (aug V) (aug_surj V)).ε) := rfl
 variable {Λ V}
 theorem cocycle_factors_through_syzygy (a : ℕ) {F : EtaleCohomologyTheory.Sh Λ Y} (φ : Fr Λ (N V a) ⟶ F)
     (h : ∀ U (x : Fin (a + 2) → (U ⟶ V)), ∑ i : Fin (a + 2), (-1 : ℤ) ^ (i : ℕ) •
@@ -230,10 +227,6 @@ variable {p : ℕ} [Fact p.Prime] {R₀ : Type} [CommRing R₀] {ι : R₀ →+*
   {f : X ⟶ UnitarySimilitudeShimura.Sp R₀} {Ω : Type} [CommRing Ω] {φ₀ : R₀ →+* Ω} (J : Emb ι φ₀) {Λ : Type} [CommRing Λ]
 def pl {c c' : TestObjectOverScheme ι f} (a : c ⟶ c') {U : (GeometricFibre₂ f φ₀).Etale} (s : (fb J c).obj U) : (fb J c').obj U :=
   (pHom J a).hom.app U s
-theorem pl_down_left {c c' : TestObjectOverScheme ι f} (a : c ⟶ c') {U : (GeometricFibre₂ f φ₀).Etale} (s : (fb J c).obj U) :
-    (pl J a s).down.left = UnitarySimilitudeShimura.spectrumMap₂ (gP a.1) ≫ s.down.left := rfl
-theorem fibreFunctor_map_left {c : TestObjectOverScheme ι f} {U V : (GeometricFibre₂ f φ₀).Etale} (g : U ⟶ V) (s : (fb J c).obj U) :
-    ((fb J c).map g s).down.left = s.down.left ≫ g.left := rfl
 theorem fibreFunctor_ext₂ {c : TestObjectOverScheme ι f} {U : (GeometricFibre₂ f φ₀).Etale} {s s' : (fb J c).obj U} (h : s.down.left = s'.down.left) :
     s = s' := ULift.ext _ _ (Over.OverMorphism.ext h)
 theorem fb_map_pl {c c' : TestObjectOverScheme ι f} (a : c ⟶ c') {U V : (GeometricFibre₂ f φ₀).Etale} (g : U ⟶ V) (s : (fb J c).obj U) :

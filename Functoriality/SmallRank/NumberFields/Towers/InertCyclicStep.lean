@@ -454,8 +454,6 @@ lemma cn {d : G} (hd : d ∈ Gal M) : c * d * c ∈ Gal M := by
   have h1 : c * d ∉ Gal M := fun h => w.cM (by simpa using mul_mem h (inv_mem hd))
   exact w.twoM _ (mul_mem w.cF (w.lF hd)) _ w.cF h1 w.cM
 lemma nK {g : G} (hg : g ∈ Gal (kp K)) (hn : g ∉ Gal K) : g * c ∈ Gal K := w.twoK _ hg _ w.cP hn w.cK
-lemma mul_conj_not_mem {g : G} (hg : g ∈ Gal K) : g * c ∉ Gal K := fun h => w.cK (by simpa using mul_mem (inv_mem hg) h)
-
 lemma bw_of_mem_gal {g : G} (hg : g ∈ Gal K) : bw m K Ξ c g = vz (Ξ g) := if_pos hg
 lemma bw_of_notMem_gal {g : G} (hg : g ∉ Gal K) : bw m K Ξ c g = m - 1 - vz (Ξ (g * c)) := if_neg hg
 

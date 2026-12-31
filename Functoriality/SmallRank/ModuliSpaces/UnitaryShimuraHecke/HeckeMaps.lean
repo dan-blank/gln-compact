@@ -339,29 +339,6 @@ def HeckeMaps.ForgetEx : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : D
 def HeckeMaps.ForgetFE : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (M : ℕ)
   (hM : 0 < M) (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K) (S : Sh (i.full M hM) s₀) (S' : Sh i s₀),
   Function.Injective s₀ → ∀ a, IsHeckeMap₂ S S' 1 a → IsFinite a ∧ Etale a
-namespace HeckeMaps
-variable {k : Type} [Field k] [NumberField k] {D : Dat k} {K : Type} [Field K] [CharZero K]
-  {s₀ : 𝓞 k →+* K}
-
-theorem isHeckeMap_unique {i j : Lev D} {S : Sh i s₀} {S' : Sh j s₀} (hs₀ : Function.Injective s₀) (lc : LevelStructureCalculus)
-    (en : Entry) (ac : Act) (gl : Glue) {δ : D.G} {a a' : S.X ⟶ S'.X} (ha : IsHeckeMap₂ S S' δ a)
-    (ha' : IsHeckeMap₂ S S' δ a') : a = a' := by
-  let Ω := AlgebraicClosure K
-  have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
-  have := S.red
-  obtain ⟨h1, -⟩ := shimuraModel_locallyOfFiniteType_isSeparated₂ S
-  obtain ⟨h2, h3⟩ := shimuraModel_locallyOfFiniteType_isSeparated₂ S'
-  refine (gl K Ω (algebraMap K Ω) S.X S'.X S.f S'.f).1 h3 a a' ha.1 ha'.1 fun x hx => ?_
-  obtain ⟨u, p, hu, hp⟩ := pts S hs₀ lc (algebraMap K Ω) x hx
-  obtain ⟨p', hp'⟩ := ac k D Ω _ p δ (isUnit_comp_discriminant hs₀ _)
-  obtain ⟨u', hu'⟩ := en k D Ω _ j p'
-  have := mono_c S'
-  have e1 := ha.2 Ω _ p p' u u' x hp' hp hu' hu.symm
-  have e2 := ha'.2 Ω _ p p' u u' x hp' hp hu' hu.symm
-  rw [← cancel_mono S'.c]
-  simp only [Category.assoc]
-  rw [e1, e2]
-end HeckeMaps
 
 theorem etaleForget_of_exists_of_finiteEtale₂ (fx : HeckeMaps.ForgetEx) (fe : HeckeMaps.ForgetFE) (lc : LevelStructureCalculus) (en : Entry) (rc : RelCalc) :
     EtFor := by

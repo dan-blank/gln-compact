@@ -385,45 +385,7 @@ theorem locallySmooth_of_fixed_by_open (B : URep (AdelicGL2NormOne F S0)) (x : B
   rw [lift_unique hy this, map_mul]
   change B.ρ y1 (B.ρ y2 x) = x
   rw [h _ hg y2 h2, hl y1 h1]
-theorem bound_gen (hF : IsRat F) (spec : GL2CuspidalSpectrumDiscrete F S0) (flath : FlathGL2 F S0) (sph : SphLang F)
-    (RC : ∀ (ρ : CuspFin F S0 (Fin 2)) (v : Pf F S0) (c : LocComp ρ v) (𝔣 : Fam 2 v.1)
-      (z : Fin 𝔣.β.r → ℂ), (Antitone fun i => (z i).re) → AutomorphicComparison.Quo (𝔣.InducedFamilySpace z) (AutomorphicComparison.localComponentRep c) →
-      ∀ i, (z i).re = 0) {p : ℕ} (hp : p.Prime)
-    (v : Pf F S0) (hv : ‖(p : Fv F v.1)‖ = (p : ℝ)⁻¹) {φ : AdelicGL2NormOne F S0 → ℂ} (hφ : IsBoundedCuspFormGL2 φ)
-    (ne : φ ≠ 0) (J : Subgroup (GL (Fin 2) (Af F S0)))
-    (hJ : IsOpen (J : Set (GL (Fin 2) (Af F S0))))
-    (sm : ∀ l ∈ J, ∀ y, IsNormOneLift l y → rt y φ = φ) (hK : ∀ k ∈ IntegralGLSubgroup v.1 (Fin 2), localToFiniteAdelicGL₂ v k ∈ J) (c : ℂ)
-    (hT : ∀ y : Option (Fin p) → AdelicGL2NormOne F S0, (∀ i, IsNormOneLift (localToFiniteAdelicGL₂ v (al _ p hp i)) (y i)) →
-      ∑ i, rt (y i) φ = c • φ) : ‖c‖ ≤ 2 * Real.sqrt p := by
-  obtain ⟨ρ, R, hx⟩ := spec φ hφ ne
-  have fx : ∀ l ∈ J, ∀ y, IsNormOneLift l y → R.B.ρ y (R.pr φ) = R.pr φ := fun l hl y hy => by
-    rw [← R.eqv φ y hφ, sm l hl y hy]
-  have ls := locallySmooth_of_fixed_by_open R.B _ J hJ fx
-  obtain ⟨q, hq, e1⟩ := R.fin _ hx ls
-  obtain ⟨cc, hc⟩ := flath ρ v
-  obtain ⟨q', hq', e2⟩ := hc _ hq
-  have act : ∀ g y, IsNormOneLift (localToFiniteAdelicGL₂ v g) y → cc.π g (q' (q (R.pr φ))) = q' (q (R.pr (rt y φ))) :=
-    fun g y hy => ((congrArg (fun x => q' (q x)) (R.eqv φ y hφ)).trans
-      ((congrArg q' (e1 _ _ y ls hy)).trans (e2 g _ _ (finitePlaceEmbeddingGL_spec v g)))).symm
-  have hk : ∀ k ∈ IntegralGLSubgroup v.1 (Fin 2), cc.π k (q' (q (R.pr φ))) = q' (q (R.pr φ)) := fun k hk => by
-    obtain ⟨y, hy⟩ := exists_lift (localToFiniteAdelicGL₂ v k)
-    rw [act k y hy, sm _ (hK k hk) y hy]
-  obtain ⟨𝔣, z, hb, hδ, hz, hQ⟩ := sph v.1 (AutomorphicComparison.localComponentRep cc) ⟨cc.smooth, cc.irr⟩ ⟨_, hq', hk⟩
-  refine stBound F hF p hp v.1 hv (AutomorphicComparison.localComponentRep cc) 𝔣 z _ c hb hδ (RC ρ v cc 𝔣 z hz hQ) hQ hq' hk ?_
-  choose y hy using fun i => exists_lift (localToFiniteAdelicGL₂ v (al (Fv F v.1) p hp i))
-  have := congrArg (fun f => q' (q (R.pr f))) (hT y hy)
-  simp only [map_sum, map_smul] at this
-  exact (Finset.sum_congr rfl fun i _ => act _ _ (hy i)).trans this
 end
-theorem bound_of_adelic (G : GL2RationalHypotheses) (RC : AutomorphicComparison.RamanujanBoundLowRank) {p : ℕ} (hp : p.Prime) {v₀ : SymmetricPowerDeduction.TotallyRealFieldFinitePlace RatAsTotallyRealField}
-    (v : Pf RatAsTotallyRealField.K {v₀}) (hv : ‖(p : Fv RatAsTotallyRealField.K v.1)‖ = (p : ℝ)⁻¹) {φ : AdelicGL2NormOne RatAsTotallyRealField.K {v₀} → ℂ} (hφ : IsBoundedCuspFormGL2 φ)
-    (ne : φ ≠ 0) (J : Subgroup (GL (Fin 2) (Af RatAsTotallyRealField.K {v₀})))
-    (hJ : IsOpen (J : Set (GL (Fin 2) (Af RatAsTotallyRealField.K {v₀}))))
-    (sm : ∀ l ∈ J, ∀ y, IsNormOneLift l y → rt y φ = φ) (hK : ∀ k ∈ IntegralGLSubgroup v.1 (Fin 2), localToFiniteAdelicGL₂ v k ∈ J) (c : ℂ)
-    (hT : ∀ y : Option (Fin p) → AdelicGL2NormOne RatAsTotallyRealField.K {v₀}, (∀ i, IsNormOneLift (localToFiniteAdelicGL₂ v (al _ p hp i)) (y i)) →
-      ∑ i, rt (y i) φ = c • φ) : ‖c‖ ≤ 2 * Real.sqrt p :=
-  bound_gen stArith.1 (G.spec v₀) (G.flath v₀) G.sph
-    (fun ρ v c 𝔣 z => RC RatAsTotallyRealField v₀ 2 ρ v c 𝔣 z (by norm_num)) hp v hv hφ ne J hJ sm hK c hT
 end MaassForm
 end
 end

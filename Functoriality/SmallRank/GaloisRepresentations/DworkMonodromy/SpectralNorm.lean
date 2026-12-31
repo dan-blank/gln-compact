@@ -1003,9 +1003,6 @@ def IntegralAtExpansions (C : Set (E →ₐ[k] LaurentSeries k)) (t : E) : Submo
     rw [Algebra.smul_def, mul_left_comm, map_mul, AlgHom.commutes]
     exact mul_mem (aM_mem c) (ha ι hι)
 
-theorem mem_integralAtExpansions {C : Set (E →ₐ[k] LaurentSeries k)} {t z : E} : z ∈ IntegralAtExpansions C t ↔ ∀ ι ∈ C, ι (t * z) ∈ LaurentValuationRing k :=
-  Iff.rfl
-
 theorem mul_mem_integralAtExpansions {C : Set (E →ₐ[k] LaurentSeries k)} {t t' z z' : E} (h : z ∈ IntegralAtExpansions C t) (h' : z' ∈ IntegralAtExpansions C t') :
     z * z' ∈ IntegralAtExpansions C (t * t') := fun ι hι => by
   rw [mul_mul_mul_comm, map_mul]; exact mul_mem (h ι hι) (h' ι hι)

@@ -41,8 +41,6 @@ theorem siegel_block {A : Type} [CommRing A] [StarRing A] (Sd : SiegelLeviProjec
   calc D = D * (aᴴ * ((Sd.pr k)⁻¹).valᴴ) := by rw [h4, Matrix.mul_one]
     _ = ((Sd.pr k)⁻¹).valᴴ := by rw [← Matrix.mul_assoc, h2, Matrix.one_mul]
 variable [IsCMField F]
-theorem cmp_val (w : Pl F) (g : UUa F) (i j : Fin 4) :
-    (unitaryComponent w g).val i j = AutomorphicRepresentationsGL.ev w (g.1.val (ix4.symm i) (ix4.symm j)) := rfl
 theorem upperLeftBlock_unitaryComponent (w : Pl F) (g : UUa F) (a b : Fin 2) :
     ulB (unitaryComponent w g).val a b = AutomorphicRepresentationsGL.ev w (g.1.val (.inl a) (.inl b)) := by
   fin_cases a <;> fin_cases b <;> rfl
@@ -200,7 +198,6 @@ def tw {A : Type} (B : Matrix (Fin 2) (Fin 2) A) : Matrix (Fin 2) (Fin 2) A := B
 theorem tw_tw {A : Type} (B : Matrix (Fin 2) (Fin 2) A) : tw (tw B) = B := by
   ext i j; simp [tw]
 theorem tw_add {A : Type} [Add A] (B B' : Matrix (Fin 2) (Fin 2) A) : tw (B + B') = tw B + tw B' := rfl
-theorem tw_smul {A : Type} [Mul A] (a : A) (B : Matrix (Fin 2) (Fin 2) A) : tw (a • B) = a • tw B := rfl
 theorem unitaryComponent_unipotent (w : Pl F) (T : UnitaryLift.Skew 2 (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) :
     unitaryComponent w (UnitaryLift.nH T) = blockUnipotent (tw (T.1.map (AutomorphicRepresentationsGL.ev w))) := by
   apply Units.ext

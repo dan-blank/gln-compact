@@ -28,7 +28,6 @@ theorem absDetPow_mul (x : ℝ) (a b : GK K n) : cx x (a * b) = cx x a * cx x b 
 theorem absDetPow_neg_mul_self (x : ℝ) (g : GK K n) : cx (-x) g * cx x g = 1 := by
   simp only [cx]
   rw [← Complex.cpow_add _ _ (idelicNorm_ne_zero _)]; simp
-theorem absDetPow_ne_zero (x : ℝ) (g : GK K n) : cx x g ≠ 0 := right_ne_zero_of_mul_eq_one (absDetPow_neg_mul_self x g)
 theorem absDetPow_eq_one {x : ℝ} {g : GK K n} (h : abI (adelicDet g) = 1) : cx x g = 1 := by simp [cx, h]
 theorem cx_ratG_eq_one (x : ℝ) (γ : GL (Fin n) K) : cx x (rationalToAdelicGL₄ K _ γ) = 1 :=
   absDetPow_eq_one (by rw [adelicDet_rational, ideleNorm_principal_eq_one])

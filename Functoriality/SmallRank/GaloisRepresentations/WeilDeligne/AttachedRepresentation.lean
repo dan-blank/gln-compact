@@ -222,13 +222,6 @@ lemma AlgebraicWeilDeligne.cmp (hW : T.Weil) {r : G → Mat n E} {V : WeilDelign
   · show _ = R * V.ρ w * I * exp (c • (R * V.N * I))
     rw [ke, k _ _ (exp_semi (hc c) (V.nil.smul c) (V.nil.smul c)), e]
   · rw [ke, e]
-lemma AlgebraicWeilDeligne.cmp' (hW : T.Weil) {r : G → Mat n E} {V : WeilDeligneRep₂ x.k x.P E n} (a : AlgebraicWeilDeligne r V) {R : Matrix (Fin m) (Fin n) E}
-    {I : Matrix (Fin n) (Fin m) E} (h1 : R * I = 1) (h : ∀ g ∈ Gal x.k, I * R * r g = r g * (I * R)) :
-    ∃ V₁ : WeilDeligneRep₂ x.k x.P E m, AlgebraicWeilDeligne (fun g => R * r g * I) V₁ := by
-  obtain ⟨V₁, b, c⟩ := a.cmp hW h1 h
-  obtain ⟨t, N, t1, t2, t3⟩ := a.t
-  exact ⟨V₁, fun w => (a.w w).imp (b w), t, N, t1, fun σ u v => c σ _ (t2 σ u v), t3⟩
-
 def kr (A : Mat n E) (B : Mat n' E) : Mat (n * n') E := Matrix.reindex finProdFinEquiv finProdFinEquiv (A ⊗ₖ B)
 omit [CharZero E] in
 lemma kronecker_mul₂ (A A' : Mat n E) (B B' : Mat n' E) : kr (A * A') (B * B') = kr A B * kr A' B' := by

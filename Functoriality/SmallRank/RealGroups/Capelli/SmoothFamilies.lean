@@ -117,7 +117,6 @@ def lm (z : MM n 𝕜) : MM n 𝕜 →L[ℝ] MM n 𝕜 := LinearMap.toContinuous
     map_smul' := fun c y => funext₂ fun a b => by
       show (Matrix.of z * (c • Matrix.of y)) a b = _
       rw [Matrix.mul_smul]; rfl }
-theorem of_rightMul_apply (y z : MM n 𝕜) : Matrix.of (rm y z) = Matrix.of z * Matrix.of y := rfl
 theorem lm_ap (y z : MM n 𝕜) : Matrix.of (lm z y) = Matrix.of z * Matrix.of y := rfl
 theorem leftMul_eq_rightMul_swap (y z : MM n 𝕜) : lm z y = rm y z := rfl
 def InverseEntries (x : MM n 𝕜) : MM n 𝕜 := fun a b => (Matrix.of x)⁻¹ a b

@@ -382,11 +382,6 @@ theorem single_w (𝔟 : Ideal A) {j} {w : C.X j} (hw : w ∈ (𝔟 • ⊤ : Su
   · rw [Pi.single_eq_of_ne hi]; exact Submodule.zero_mem _
 theorem single_mem_concentrated (j : ℕ) (x : C.X j) : (Pi.single j x : TotalModule C) ∈ DegreePart₃ C j := fun i hi => by
   rw [Pi.single_eq_of_ne (show i ≠ j by omega)]
-theorem eq_single_of_mem_concentrated {j : ℕ} {y : TotalModule C} (hy : y ∈ DegreePart₃ C j) : y = Pi.single j (y j) := by
-  funext i
-  by_cases hi : i = j
-  · subst hi; simp
-  · rw [Pi.single_eq_of_ne hi, hy i (by omega)]
 theorem Gd.killsCohomology_operator_matrix_iff (𝔟 : Ideal A) (L : ∀ j, C.X j →ₗ[A] C.X j)
     (hL : ∀ j x, L (j + 1) (C.d j x) = C.d j (L j x)) (j) :
     KillsCohomology₃ dg ((g.gs.Mx g.gs.D).map (Ideal.Quotient.mk 𝔟)) ((g.gs.Mx (Gd.pw L)).map (Ideal.Quotient.mk 𝔟)) j ↔

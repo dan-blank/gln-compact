@@ -20,15 +20,4 @@ theorem sanDom : SanDom := fun F _ _ => by
     rintro ⟨y, a, rfl⟩ x
     exact hf a x)
   rw [hc, Measure.restrict_smul, integral_smul_nnreal_measure, ← h3, h, smul_zero]
-theorem sanConst : SanConst := fun F _ _ χ h => by
-  obtain ⟨⟨μ, D, hμ, hD⟩, h2⟩ := sanDom F
-  obtain ⟨hp, ht, -⟩ := h2 μ μ D D hD hD
-  refine h.ne (funext fun g => ?_)
-  have h1 := h.cusp μ D hD g
-  have e (x : Ad F) : GeneralLinearGroup.det (n x * g) = GeneralLinearGroup.det g := by
-    rw [map_mul, show GeneralLinearGroup.det (n x) = 1 from Units.ext (by simp [n, det_fin_two]), one_mul]
-  simp only [e, setIntegral_const, smul_eq_zero] at h1
-  rcases h1 with h1 | h1
-  · exact absurd h1 (ENNReal.toReal_ne_zero.2 ⟨hp.ne', ht.ne⟩)
-  · exact h1
 end GT

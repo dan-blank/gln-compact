@@ -201,14 +201,6 @@ theorem card_pole_isobaricPairFamily (h : k ≤ K) (X Y : Isob K) hX hY :
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [← enum_sum Y (fun y => if dualI {x.1.1} = {y} then 1 else 0)]
   exact Finset.sum_congr rfl fun y _ => if_congr Iff.rfl rfl rfl
-theorem isobaricInner_sum_right {ι : Type*} (s : Finset ι) (X : Isob K) (Y : ι → Isob K) : ipI X (∑ i ∈ s, Y i) = ∑ i ∈ s, ipI X (Y i) := by
-  simp only [ipI, Multiset.count_sum']
-  rw [Multiset.sum_map_sum]
-theorem isobaric_map_finset_sum {ι : Type*} (s : Finset ι) (Y : ι → Isob K) (f : CF K → CF K) :
-    (∑ i ∈ s, Y i).map f = ∑ i ∈ s, (Y i).map f := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Multiset.map_add, ih]
 theorem isobaricSatake_sum₂ {ι : Type*} (s : Finset ι) (Y : ι → Isob K) (w : AutomorphicTensorProduct.Pl K) :
     satI (∑ i ∈ s, Y i) w = ∑ i ∈ s, satI (Y i) w := by
   induction s using Finset.induction_on with
@@ -412,8 +404,6 @@ theorem spherical_of_mem_twistOrbitSum (A : Isob k) (v : AutomorphicTensorProduc
     ∀ π ∈ twistOrbitSum η d A, (π.f.loc v).Sph := fun π hπ => by
   obtain ⟨j, hj, hπ'⟩ := Multiset.mem_sum.1 hπ
   exact h2 j hj π hπ'
-theorem eulerPoly_sum_map_mul_pow {d : ℕ} (S : Multiset ℂ) (ζ : ℂ) :
-    eulerPolynomial₂ (∑ j ∈ Finset.range d, S.map (· * ζ ^ j)) = ∏ j ∈ Finset.range d, eulerPolynomial₂ (S.map (· * ζ ^ j)) := eulerPoly_finset_sum₂ _ _
 theorem twistOrbitSum_eq_of_weakBaseChange (hP : RankinSelbergTheory.Part) (hG : Glob) (hPl : AutomorphicTensorProduct.Places) (C : CycExt k k' d s σ η) (hd : d.Prime)
     (A B : Isob k) (A' : Isob k') (uA : AutomorphicTensorProduct.Unit A) (uB : AutomorphicTensorProduct.Unit B) (hA : WBC C.le A A') (hB : WBC C.le B A') :
     twistOrbitSum η d A = twistOrbitSum η d B := by

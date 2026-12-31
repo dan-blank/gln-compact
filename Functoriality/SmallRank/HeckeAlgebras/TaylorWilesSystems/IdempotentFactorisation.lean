@@ -140,8 +140,6 @@ lemma EntriesInIdeal.mul {I J : Ideal A} {M N : Matrix n n A} (h : EntriesInIdea
   fun i j => by rw [mul_apply]; exact sum_mem fun k _ => Ideal.mul_mem_mul (h i k) (h' k j)
 lemma EntriesInIdeal.mulR {I : Ideal A} {M : Matrix n n A} (h : EntriesInIdeal I M) (N : Matrix n n A) : EntriesInIdeal I (M * N) :=
   fun i j => by rw [mul_apply]; exact sum_mem fun k _ => I.mul_mem_right _ (h i k)
-lemma EntriesInIdeal.mulL {I : Ideal A} {M : Matrix n n A} (h : EntriesInIdeal I M) (N : Matrix n n A) : EntriesInIdeal I (N * M) :=
-  fun i j => by rw [mul_apply]; exact sum_mem fun k _ => I.mul_mem_left _ (h k j)
 lemma EntriesInIdeal.pow {I : Ideal A} {M : Matrix n n A} (h : EntriesInIdeal I M) (N : ℕ) : EntriesInIdeal (I ^ N) (M ^ N) := by
   induction N with
   | zero => intro i j; simp
@@ -307,11 +305,6 @@ def IsCompleteNoetherianLocal₇ (A : Type) [CommRing A] [IsLocalRing A] : Prop 
 end abs
 
 namespace T
-def HeckePreservesForms : Prop := ∀ (Γ A ι : Type) [Group Γ] [CommRing A] [Fintype ι] [DecidableEq ι]
-  (Δ U V : Subgroup Γ) (τ : Γ → Matrix ι ι A) (g : Γ), RepOn U τ → RepOn V τ → Ok U V τ g →
-  (∀ f ∈ AlgebraicForms₃ Δ V τ, hk U V τ g f ∈ AlgebraicForms₃ Δ U τ) ∧
-  ∀ (X : Finset Γ), (∀ x ∈ X, x ∈ U) → (∀ u ∈ U, ∃! x, x ∈ X ∧ g⁻¹ * (x⁻¹ * u) * g ∈ V) →
-    ∀ f ∈ AlgebraicForms₃ Δ V τ, hk U V τ g f = ∑ x ∈ X, sh τ x g f
 def FormsFiniteFreeBaseChange : Prop := ∀ (Γ A ι : Type) [Group Γ] [CommRing A] [IsLocalRing A] [Fintype ι] [DecidableEq ι]
   (Δ U : Subgroup Γ) (τ : Γ → Matrix ι ι A), RepOn U τ → Small A Δ U →
   ∃ (d : ℕ) (b : Fin d → Γ → ι → A), ∀ (A' : Type) [CommRing A'] (φ : A →+* A'),
@@ -615,8 +608,6 @@ def IntegralUnitriangularGroup : Subgroup (Gv v a) where
   mul_mem' := fun {g h} hg hh => ⟨by simpa using isIntegralUnitriangular_mul hg.1 hh.1,
     by simpa [mul_inv_rev] using isIntegralUnitriangular_mul hh.2 hg.2⟩
   inv_mem' := fun {g} hg => ⟨hg.2, by simpa using hg.1⟩
-
-theorem mem_Nn {g : Gv v a} : g ∈ IntegralUnitriangularGroup ↔ IsIntegralUnitriangular g.val ∧ IsIntegralUnitriangular (g⁻¹).val := Iff.rfl
 
 theorem conj_val (ϖ : (Fv v)ˣ) (n : Fin a → ℤ) (g : Gv v a) (i j : Fin a) :
     ((uniformiserDiagonal₂ ϖ n)⁻¹ * g * uniformiserDiagonal₂ ϖ n).val i j = ((ϖ ^ (n j - n i) : (Fv v)ˣ) : Fv v) * g.val i j := by

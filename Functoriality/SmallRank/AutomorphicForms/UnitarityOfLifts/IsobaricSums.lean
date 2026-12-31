@@ -135,7 +135,6 @@ theorem isobaricUnitarityCriterion_of_bounds (hP : RankinSelbergTheory.Part) (hG
   rw [placesOver_refl_eq_singleton, Finset.prod_singleton, fd_rfl, Polynomial.expand_one]; exact hv
 end BaseChangeAndInduction.UnitarityOfLifts
 namespace BaseChangeAndInduction
-theorem isobaricUnitarityOverExtension_of_exponentBounds (hP : RankinSelbergTheory.Part) (hG : Glob) (hE : LocalExponentBounds) : IsobaricUnitarityOverExtension := UnitarityOfLifts.isobaricUnitarityOverExtension_of_bounds hP hG hE
 theorem isobaricUnitarityCriterion_of_exponentBounds (hP : RankinSelbergTheory.Part) (hG : Glob) (hE : LocalExponentBounds) : IsobaricUnitarityCriterion := UnitarityOfLifts.isobaricUnitarityCriterion_of_bounds hP hG hE
 end BaseChangeAndInduction
 end

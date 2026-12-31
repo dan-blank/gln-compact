@@ -32,8 +32,6 @@ theorem iterate_frobenius_i0 (m : ℕ) (a : Ainf p) : f0^[m] (i0 a) = i0 (Φ m a
   | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, f_i]
 theorem φΨ (a : Ainf p) : φA (Ψ 1 a) = a := (Φ_eq 1 _).trans (ΦΨ 1 a)
 theorem Ψφ (a : Ainf p) : Ψ 1 (φA a) = a := (congrArg _ (Φ_eq 1 _)).trans (ΨΦ 1 a)
-theorem φΨs (m : ℕ) (a : Ainf p) : φA (Ψ (m + 1) a) = Ψ m a :=
-  WittVector.ext fun _ => tiltRoot_succ_pow m _
 theorem p_ne : (p : B0 p) ≠ 0 := isUnit_p_bmaxPlusWithCoefficients.ne_zero
 
 theorem small_zero₂ (m : ℕ) : Sm m (0 : B0 p) := ⟨0, by simp⟩
@@ -425,22 +423,6 @@ theorem exists_pow_smul_conjugatedFunctional_integral (hF : T.Fn p) (hR : T.Coef
 end
 end BreuilKisin.BoundedProjections
 
-namespace BreuilKisin
-open BoundedProjections
-variable {p : ℕ} [Fact p.Prime]
-theorem bound_of_hypotheses (hR : T.PeriodRingPropertiesAll p) (hF : T.Fn p) (hS : T.BreuilKisinRingAll p) (hP : T.Proj p) : T.ProjectionsBounded p := by
-  intro K u N h ρ π hU b
-  obtain ⟨C, H⟩ := exists_pow_smul_conjugatedFunctional_integral π b hF (hR _ coef_padicInt₂) hU (hS K u hU) (hP K u hU).2.2
-  refine ⟨C, fun l hl x y e => ?_⟩
-  obtain ⟨a, rfl⟩ := b.gen x ⟨y, e⟩
-  obtain ⟨a', h'⟩ := H l hl a
-  have e1 : b.X⁻¹.val *ᵥ (i0 ∘ a) = y := by
-    rw [mv] at e
-    rw [Z_inj b (x := i0 ∘ a) (y := b.X.val *ᵥ y) (by rw [e, Matrix.mulVec_mulVec, b.ZX]), Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec]
-  refine ⟨b.Z *ᵥ a', ?_⟩
-  rw [mv, h', ConjugatedFunctional, e1, Matrix.mulVec_smul, Matrix.mulVec_mulVec, b.ZX, ← Matrix.mulVec_smul]
-  rfl
-end BreuilKisin
 end
 section
 

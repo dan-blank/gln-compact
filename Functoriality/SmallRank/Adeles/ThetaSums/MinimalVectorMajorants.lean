@@ -215,8 +215,6 @@ theorem dd'_pos [Nonempty ι] (g : GA K ι) : 0 < dd' g := mv_pos _
 theorem dd_ratG_mul (γ : GL ι K) (g : GA K ι) : dd (rationalToAdelicGL₄ K ι γ * g) = dd g := by
   rw [normalizedMinimalVector_eq, normalizedMinimalVector_eq, mv_rat, logNormDet_mul, tG_eq_zero_of_ad_eq_one (ad_rat γ), zero_add]
 theorem dd'_rat (γ : GL ι K) (g : GA K ι) : dd' (rationalToAdelicGL₄ K ι γ * g) = dd' g := by rw [dd', adelicInvTranspose_mul, iT_ratG, dd_ratG_mul, dd']
-theorem normalizedMinimalVector_lower_bound_of_isCompact [Nonempty ι] {S : Set (GA K ι)} (hS : IsCompact S) : ∃ δ > (0 : ℝ), ∀ g ∈ S, δ ≤ dd g :=
-  let ⟨δ, h0, h⟩ := mv_low (hS.image (continuous_subtype_val.comp continuous_normOneProj)); ⟨δ, h0, fun g hg => h _ ⟨g, hg, rfl⟩⟩
 theorem th_bd [Nonempty ι] {r : ℝ} (hr : nd K ι < r) : ∃ c ≥ (0 : ℝ), ∀ (N : ℕ) (C : ℝ) (Φ : AdelicRowVector K ι → ℂ) (g : GA K ι), 0 < N →
     Bd N r C Φ → Summable (fun ξ : {ξ : ι → K // ξ ≠ 0} => ‖Φ (act (rv ξ.1) g)‖) ∧
       ∑' ξ : {ξ : ι → K // ξ ≠ 0}, ‖Φ (act (rv ξ.1) g)‖ ≤ c * C * N ^ r * mv g ^ (-r) ∧

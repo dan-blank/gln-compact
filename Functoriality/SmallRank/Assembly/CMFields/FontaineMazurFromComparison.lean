@@ -10,8 +10,6 @@ theorem fontaineMazur_of_vanishing (v : MiddleDegreeVanishing.Van) : WithoutGene
   obtain ⟨h, g, s, -, u, w, -⟩ := DerivedPatching.lifting_local_global_galois_rep_all_hold v
   have f := U.fontaineMazur_of_lifting h g s u w
   exact ⟨f.1, U.fontaineMazurCM_of_lifting h g s u w, U.modLift0 s, f.2.1, f.2.2, U.fontaineMazurGL2CMUnramified_of_lifting h g u w⟩
-theorem fontaineMazur_theorems_of_comparison (b : UniformisedCohomology.Main) : WithoutGenericity.FontaineMazurCrystallineCMSplit ∧ FontaineMazurWithoutRamanujan ∧ ModularityLiftingWithoutRamanujan ∧ CrystallineAutomorphyCMField.Main ∧ OrdinaryModularityCMField.Main ∧ (U.FontaineLaffailleInertialCharsUnram → WithoutGenericity.FontaineMazurGL2CMUnramified) :=
-  fontaineMazur_of_vanishing (MiddleDegreeVanishing.vanishing_of_comparison b)
 end ModularityOverCMFields
 end
 section

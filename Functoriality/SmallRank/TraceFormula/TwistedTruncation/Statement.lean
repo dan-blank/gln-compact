@@ -22,18 +22,6 @@ def TruncatedIntegralHomotopyEstimate : Prop := ∀ (E : CharactersWithLocalCond
     (∀ j ∈ J, ∀ y, φ (j * y) = φ y ∧ φ (y * j) = φ y) → HasCompactSupport φ →
     Tendsto (fun T => TwistedTraceFormula.JT d (FT h2 χ T) (TwistedTraceFormula.tf d (TwistedTraceFormula.complexPlacesProduct fun (i : AutomorphicRepresentationsGL.CP E) => fk (w i) (k i)) φ) -
       TwistedTraceFormula.JT d (FT h2 χ T) (TwistedTraceFormula.tf d (TwistedTraceFormula.complexPlacesProduct fun (i : AutomorphicRepresentationsGL.CP E) => fk (w i) (k' i)) φ)) atTop (𝓝 0)
-def TruncatedIntegralAsymptConstant : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) (d : UnitaryTraceFormula.LatticeDatumChoices E n) (h2 : DegreeSupermodularNorthcott) (χ : ℝ → ℝ),
-  IsCutoffProfile χ → TwistedTraceFormula.LocLem (N := n + 1) → (n + 1) / 2 ≤ Fintype.card (AutomorphicRepresentationsGL.CP E) →
-  ∀ (δ : AutomorphicRepresentationsGL.CP E → Type) [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (w : ∀ i, (SymmetricComplexGL (n + 1)).CoefficientSystem (δ i))
-    (J : Subgroup (SimpleTraceFormula.GF E (n + 1))), IsOpen (J : Set (SimpleTraceFormula.GF E (n + 1))) → IsCompact (J : Set (SimpleTraceFormula.GF E (n + 1))) →
-  ∃ C T1 : ℝ, ∀ A : ℝ, ∃ (r : ℕ) (CA : ℝ), ∀ (R B T T' : ℝ) (k : ∀ i, GC (n + 1) → CochainMatrix (n + 1) (δ i))
-    (φ : SimpleTraceFormula.GF E (n + 1) → ℂ), 1 ≤ R → 1 ≤ B → T1 * R ≤ T → T ≤ T' → (∀ i : AutomorphicRepresentationsGL.CP E, Chain (w i) (k i)) →
-    (∀ (i : AutomorphicRepresentationsGL.CP E) y, k i y ≠ 0 → memExpEntryBall R y) → (∀ i : AutomorphicRepresentationsGL.CP E, CnK r (k i) ≤ B) →
-    (∀ j ∈ J, ∀ y, φ (j * y) = φ y ∧ φ (y * j) = φ y) → (∀ y, ‖φ y‖ ≤ B) →
-    (∀ y, φ y ≠ 0 → lip ((1, y) : AutomorphicRepresentationsGL.GA E (Fin (n + 1))) ≤ R ∧ lip ((1, y) : AutomorphicRepresentationsGL.GA E (Fin (n + 1)))⁻¹ ≤ R) →
-    ‖TwistedTraceFormula.JT d (FT h2 χ T) (TwistedTraceFormula.tf d (TwistedTraceFormula.complexPlacesProduct fun (i : AutomorphicRepresentationsGL.CP E) => fk (w i) (k i)) φ) -
-      TwistedTraceFormula.JT d (FT h2 χ T') (TwistedTraceFormula.tf d (TwistedTraceFormula.complexPlacesProduct fun (i : AutomorphicRepresentationsGL.CP E) => fk (w i) (k i)) φ)‖ ≤
-      CA * Real.exp (C * R) * B ^ (Fintype.card (AutomorphicRepresentationsGL.CP E) + 1) * Real.exp (-A * T)
 end C
 end TwistedTraceFormula
 end
@@ -56,25 +44,6 @@ structure IsAdmissibleProfile (N : ℕ) (B : Finset (Fin (N / 2))) (r : ℕ) (c 
   flat : ∀ j, j ∉ B → ∀ s ≤ 0, ρ j s = ρ j 0
   profileEqZeroOfNeg : ∀ j ∈ B, ∀ s < 0, ρ j s = 0
   bd : ∀ j, ∀ m ≤ r, ∀ s, |iteratedDeriv m (ρ j) s| ≤ c
-def BreakInduction : Prop := DegreeInvariance → ∀ (h2 : DegreeSupermodularNorthcott), DegreeDuality → PolygonSymmetryOfKernelSupport → MahlerCompactness → ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (N : ℕ)
-  [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)], TwistedTraceFormula.LocLem (N := N) →
-  ∀ (B : Finset (Fin (N / 2))) (U : Finset (AutomorphicRepresentationsGL.CP E)) (J : Subgroup (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E)))
-    (δ : AutomorphicRepresentationsGL.CP E → Type) [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (w : ∀ i, (SymmetricComplexGL N).CoefficientSystem (δ i))
-    (μ : Measure (AdelicLeviType E N (SymmetricBreakSet N B))) (α : AdelicLeviType E N (SymmetricBreakSet N B) → ℝ),
-    B.Nonempty → N / 2 + 1 ≤ U.card + B.card → IsOpen (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) →
-    IsCompact (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) → μ.IsHaarMeasure →
-    FdW ((RationalLeviTwoPowerGroup E (N := N) (SymmetricBreakSet N B)).subgroupOf (AdelicLevi₂ E (SymmetricBreakSet N B))) α →
-  ∃ C T1 : ℝ, ∀ A : ℝ, ∃ (r : ℕ) (CA : ℝ), ∀ (R Bd T c : ℝ) (ρ : Fin (N / 2) → ℝ → ℝ) (t : ProductTestFunction₄ E N)
-    (k : ∀ i, GC N → CochainMatrix N (δ i)), 1 ≤ R → 1 ≤ Bd → T1 * R ≤ T → IsAdmissibleProfile N B r c ρ →
-    (∀ i ∈ U, Chain (w i) (k i) ∧ (∀ y, k i y ≠ 0 → memExpEntryBall R y) ∧ CnK r (k i) ≤ Bd ∧
-      ∀ m : GC N, inM (SymmetricBreakSet N B) (m : Matrix (Fin N) (Fin N) ℂ) → t.fi i m = cT (SymmetricBreakSet N B) (fun y => fk (w i) (k i) (AntidiagonalPermGL N * y)) m) →
-    (∀ i ∉ U, (∀ y, t.fi i y ≠ 0 → memExpEntryBall R y) ∧ SmK (fun y => (Matrix.of fun (_ _ : Unit) => t.fi i y : Matrix Unit Unit ℂ)) ∧
-      DerivativeSupNorm r (t.fi i) ≤ Bd ∧ ∀ g ∈ (SymmetricComplexGL N).K, inM (SymmetricBreakSet N B) (g : Matrix (Fin N) (Fin N) ℂ) → ∀ y, t.fi i ((TwistedTraceFormula.thJ g)⁻¹ * y * g) = t.fi i y) →
-    (∀ j ∈ J, ∀ y, t.ff (j * y) = t.ff y ∧ t.ff (y * j) = t.ff y) → HasCompactSupport t.ff → (∀ y, ‖t.ff y‖ ≤ Bd) →
-    (∀ y, t.ff y ≠ 0 → lip ((1, y) : AdelicGeneralLinear E N) ≤ R ∧ lip ((1, y) : AdelicGeneralLinear E N)⁻¹ ≤ R) →
-    (∀ y, ∀ g ∈ LeviMaximalCompact₃ E (N := N) (SymmetricBreakSet N B), g.1 = 1 → t.ff ((thJ g).2⁻¹ * y * g.2) = t.ff y) →
-    ‖LevelIntegral (SymmetricBreakSet N B) μ α (fun m => ProfileProduct N ρ T (halfPolygonVector h2 m) * standardFlagPolygonIndicator h2 (SymmetricBreakSet N B) m) t.fn id‖ ≤
-      CA * c ^ (N / 2) * Real.exp (C * R) * Bd ^ (Fintype.card (AutomorphicRepresentationsGL.CP E) + 1) * Real.exp (-A * T)
 end C
 end TwistedTraceFormula
 end
@@ -301,12 +270,6 @@ def PolygonDifferentiableAlongExp : Prop := DegreeInvariance → ∀ (h2 : Degre
     deg x (standardFlagSubspace E N (N - ((i : ℕ) + 1))) = (adelicDegreeFunction h2 x).p (N - ((i : ℕ) + 1)) →
     HasDerivAt (fun s : ℝ => halfPolygonVector h2 (x * AutomorphicRepresentationsGL.jC w (AutomorphicRepresentationsGL.matrixExpGL Y s)) i)
       (lq ((i : ℕ) + 1) ((k : Matrix (Fin N) (Fin N) ℂ) * Y * ((k⁻¹ : GC N) : Matrix (Fin N) (Fin N) ℂ))).re 0
-def HermitianOrthonormalBasisExists : Prop := ∀ (N : ℕ) (I : Finset ℕ), IsThetaStableBreakSet N I → ∃ (d : ℕ) (Y : Fin d → (SymmetricComplexGL N).g), (∀ j, IsHermitianBlockOrthogonal I (Y j).1) ∧
-  (∀ a b, ((Y a).1 * (Y b).1).trace = if a = b then 1 else 0) ∧
-  (∀ A A', IsHermitianBlockOrthogonal I A → IsHermitianBlockOrthogonal I A' → A + Complex.I • A' = ∑ j, ((Y j).1 * (A + Complex.I • A')).trace • (Y j).1) ∧
-  ∀ ψ : GC N → Matrix (Fin N) (Fin N) ℂ, (∀ A : Matrix (Fin N) (Fin N) ℂ, IsSmoothAlongLevi ∅ fun y => (A * ψ y).trace) →
-    (∀ y : GC N, ∃ A A', IsHermitianBlockOrthogonal I A ∧ IsHermitianBlockOrthogonal I A' ∧ ψ y = A + Complex.I • A') →
-    ∀ m : GC N, inM I (m : Matrix (Fin N) (Fin N) ℂ) → dv ψ m = ∑ j, twJ (Y j) (fun y => ((Y j).1 * ψ y).trace) m
 end C
 end TwistedTraceFormula
 end
@@ -628,13 +591,6 @@ theorem cj_add_half_le (j : Fin (N / 2)) : cj N j + 1 / 2 ≤ (N : ℝ) ^ 2 + 1 
   have h0 : (0 : ℝ) ≤ j := by positivity
   simp only [cj]
   nlinarith
-theorem zero_le_cj (j : Fin (N / 2)) : 0 ≤ cj N j := by
-  have hj := j.2
-  have h1 : (j : ℝ) + 1 ≤ N := by
-    have : (j : ℕ) + 1 ≤ N := by omega
-    exact_mod_cast this
-  have h0 : (0 : ℝ) ≤ j := by positivity
-  exact mul_nonneg (by linarith) (by linarith)
 theorem hasCompactSupport_GP_cutP {ρ : Fin (N / 2) → ℝ → ℝ} (h : ∀ j s, 1 / 2 < s → ρ j s = 0) {T : ℝ} (hT : 0 < T) :
     HasCompactSupport (ProfileProduct N (truncatedProfile N ρ) T) := by
   refine HasCompactSupport.of_support_subset_isCompact

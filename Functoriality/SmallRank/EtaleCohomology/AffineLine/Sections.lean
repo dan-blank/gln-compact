@@ -55,9 +55,4 @@ theorem exists_section_sectionZeroSet_eq_range₂ {A : SmallScheme₂} {f : A �
     rw [hz, Scheme.basicOpen_zero] at this
     exact this
 
-theorem isZero_iff_of_isCartesianOfDegree {K L : D Λ X} {u : DerivedArrowOver (𝟙 X) 0 K L} (hu : u.IsCartesianOfDegree) : IsZero K ↔ IsZero L := by
-  have : IsIso u.hom := hu
-  have e : L ≅ K := ((derivedPullbackIdIso Λ X).app L).symm ≪≫ asIso u.hom ≪≫ (shiftFunctorZero _ ℤ).app K
-  exact ⟨fun h => h.of_iso e, fun h => h.of_iso e.symm⟩
-
 end EtaleCohomologyTheory

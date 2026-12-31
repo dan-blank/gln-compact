@@ -46,8 +46,6 @@ def baseChangeCone {i : I} {V : SmallScheme₂} (v : V ⟶ F.obj i) : Cone (base
            intro j k a
            exact (Category.id_comp _).trans (baseChangeConeApp_naturality F c v a).symm }
 
-lemma baseChangeCone_app4d {i : I} {V : SmallScheme₂} (v : V ⟶ F.obj i) (j : Over i) : (baseChangeCone F c v).π.app j = baseChangeConeApp F c v j := rfl
-
 section lim
 variable {F c}
 variable {i : I} {V : SmallScheme₂} {v : V ⟶ F.obj i}

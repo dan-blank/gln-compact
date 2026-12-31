@@ -57,9 +57,6 @@ def nK (t : K) : K := t * star t
 theorem starNorm_mul (x y : K) : nK (x * y) = nK x * nK y := by
   simp only [nK, star_mul']; ring
 
-theorem nK_ne_zero {t : K} (h : t ≠ 0) : nK t ≠ 0 :=
-  mul_ne_zero h (star_ne_zero.2 h)
-
 theorem starNorm_inv_mul {t : K} (h : t ≠ 0) : nK t⁻¹ * nK t = 1 := by
   rw [← starNorm_mul, inv_mul_cancel₀ h]; simp [nK]
 
@@ -678,8 +675,6 @@ theorem cKap : OrthonormalBasisSignCriterion := by
     rw [map_add, map_mul, map_mul, h2, mul_zero, add_zero, map_one] at h1
     exact IsUnit.of_mul_eq_one _ (by rw [mul_comm]; exact h1)
   exact core hU rfl hL hc.fix hc.gen hnd (Module.finBasisOfFinrankEq F _ hr) hQ ht h hf
-
-theorem cKap_of (onb : OrthonormalBasisTheorem) : OrthonormalBasisSignCriterion := cKap
 
 end UnitaryTraceFormula.HermitianWeightedCorrespondence
 end

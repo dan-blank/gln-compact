@@ -717,7 +717,6 @@ namespace TotallyRealModularity.KhareWintenbergerLifts.T
 def MinEx : Prop := ∀ (l n e : ℕ) [Fact l.Prime] (E : Cf l) (k : Fld) (P : Ideal Zb) (ρb : Rep n (kl l)) (A : CompleteNoetherianLocalAlgebra E),
   TameTaylorWilesSystems.Away l k P → FiniteDimensional ℚ_[l] E → ¬ l ∣ e → Over E (loc k P) ρb → (∀ g ∈ Ine P ⊓ Gal k, ρb g ^ e = 1) →
   ∃ σ : Rep n A.R, IsLift E (loc k P) ρb (maximalIdeal A.R) σ ∧ ∀ g ∈ Ine P ⊓ Gal k, σ g ^ e = 1
-def LocAOf' : Prop := TameTaylorWilesSystems.T.KhareWintenbergerFiniteInertiaFamily → MinEx → Retr → PrimeToLInertiaFamily
 end TotallyRealModularity.KhareWintenbergerLifts.T
 end
 end
@@ -895,24 +894,6 @@ lemma core (hl : 5 ≤ l) (K : TameTaylorWilesSystems.Away l F P) (hs : IsOpenKe
       rcases sq_eq_one_iff.1 (sq y hy) with b | b <;> simp_all
   · rcases sq_eq_one_iff.1 (sq g hg) with a | a <;> simp [a, t]
 
-theorem localResidualDichotomy_holds : KhareWintenbergerLifts.T.LocalResidualDichotomy := by
-  intro l _ F P s hl K hs d
-  classical
-  by_cases c : ∀ g ∈ Ine P ⊓ Gal F, ¬ l ∣ orderOf (s g)
-  · refine .inl ⟨∏ x : GL (Fin 2) (ZMod l) with ¬ l ∣ orderOf x, orderOf x, ?_, fun g hg => ?_⟩
-    · rw [(Fact.out : l.Prime).prime.dvd_finsetProd_iff]; simp
-    · exact orderOf_dvd_iff_pow_eq_one.1 (Finset.dvd_prod_of_mem _ (by simpa using c g hg))
-  push Not at c
-  obtain ⟨g, hg, n, hn⟩ := c
-  have o0 := (orderOf_pos (s g)).ne'
-  have n0 : n ≠ 0 := by rintro rfl; simp at hn; exact o0 (by simpa using hn)
-  obtain ⟨X, b, b0, hb⟩ := unip (u := s g ^ n) (by rw [← pow_mul, mul_comm, ← hn, pow_orderOf_eq_one])
-    (pow_ne_one_of_lt_orderOf n0 (by rw [hn]; nlinarith [Nat.pos_of_ne_zero n0]))
-  rw [← hs.1.pow (ile hg)] at hb
-  obtain ⟨δ, a, e⟩ := core (s := cj X s) hl K ⟨fun x hx y hy => by simp [cj, hs.1 x hx y hy, mul_assoc],
-    hs.2.imp fun _ h => ⟨h.1, fun g hg => by simp [cj, h.2 g hg]⟩⟩
-    (fun g hg => by rw [← d g hg]; congr 1; exact Matrix.det_units_conj X _) (pow_mem hg n) b0 hb
-  exact .inr ⟨X, δ, a, e, _, pow_mem hg n, by rw [hb]; simpa using b0⟩
 end TotallyRealModularity.Kb
 end
 end
@@ -1007,76 +988,11 @@ theorem tr_map {A B : Type} [CommRing A] [CommRing B] (ψ : A →+* B) (M : Matr
 theorem residue_cyclotomic_eq_modCyclotomic (A : CompleteNoetherianLocalAlgebra E) (i : ZMod l →+* kl l) (g : G) : rs E (integralCyclotomicChar E g) = i (eb l g) := by
   rw [← residueMap_algebraMap₃ A, algebraMap_cyclotomic_eq_padicIntMap, residue_padicIntMap_eq_toZMod, Kb.eb_eq_toZMod_epsH]
 
-theorem res_det (A : CompleteNoetherianLocalAlgebra E) (i : ZMod l →+* kl l) {H : Subgroup G} {s : Rep 2 (ZMod l)}
-    (h : ∀ g ∈ H, eb l g * (s g).val.det = 1) : ∀ g ∈ H, rs E (integralCyclotomicChar E g) * (push i s g).val.det = 1 := fun g hg => by
-  have e1 : (push i s g).val.det = i (s g).val.det := (i.map_det _).symm
-  rw [e1, residue_cyclotomic_eq_modCyclotomic A i, ← map_mul, h g hg, map_one]
-
 theorem map_residue_eq_one_of_isLift {R : CompleteNoetherianLocalAlgebra E} {H : Subgroup G} {ρb : Rep 2 (kl l)} {ρ : Rep 2 R.R} (h : IsLift E H ρb (maximalIdeal R.R) ρ)
     {g : G} (hg : g ∈ H) (h1 : ρb g = 1) : (ρ g).val.map (rr R) = 1 := by
   ext a b
   obtain ⟨o, c, d⟩ := h.red g hg a b
   rw [Matrix.map_apply, (residueMap_eq_iff_sub_mem_maximalIdeal R).2 c, d, h1]; rfl
-
-theorem locAOf' : KhareWintenbergerLifts.T.LocAOf' := by
-  intro hKW hMin hRe l _ E F P i s R ρ h5 hA fd hs hdet hU ⟨e, hle, hpe⟩
-  have hl2 : l ≠ 2 := by omega
-  have hres := res_det R i hdet
-  have hov : Over E (loc F P) (push i s) :=
-    ⟨IsHom.push _ hs.1, TameTaylorWilesSystems.TameRingComponents.smooth_push_of_smooth _ (Kb.smooth_of_openKernel hs), fun g _ a b => ⟨((s g).val a b).val, by
-      rw [map_natCast, ← map_natCast i, ZMod.natCast_zmod_val]; rfl⟩⟩
-  have hpow : ∀ g ∈ Ine P ⊓ Gal F, push i s g ^ e = 1 := fun g hg => by
-    have := congrArg (Matrix.GeneralLinearGroup.map i) (hpe g hg)
-    simpa [push] using this
-  have hIH : ∀ σ ∈ Ine P ⊓ Gal F, σ ∈ loc F P := fun σ hσ => ⟨Ideal.inertia_le_stabilizer P hσ.1, hσ.2⟩
-  obtain ⟨σ, hσ, hσe⟩ := hMin l 2 e E F P _ (alg.self E fd) hA fd hle hov hpow
-  obtain ⟨f, hf, -⟩ := hU.2 _ σ hσ
-  let j : (alg.self E fd).R →ₐ[OE E] Ql l := Algebra.ofId (OE E) (Ql l)
-  let y : Pt R := j.comp f
-  have hy : ∀ g ∈ loc F P, Matrix.GeneralLinearGroup.map (y : R.R →+* Ql l) (ρ g) =
-      Matrix.GeneralLinearGroup.map (j : (alg.self E fd).R →+* Ql l) (σ g) := fun g hg => by
-    rw [← hf g hg]; rfl
-  have hp : ∀ g ∈ Ine P ⊓ Gal F, (ρ g ^ e).val.map y = 1 := fun g hg => by
-    have h1 : Matrix.GeneralLinearGroup.map (y : R.R →+* Ql l) (ρ g ^ e) = 1 := by
-      rw [map_pow, hy g (hIH g hg), ← map_pow, hσe g hg, map_one]
-    exact congrArg Units.val h1
-  have htr : ∀ g ∈ Ine P ⊓ Gal F, ∃ o : OE E, y (ρ g).val.trace = (o : Ql l) := fun g hg =>
-    ⟨(σ g).val.trace, by
-      have h1 := congrArg Units.val (hy g (hIH g hg))
-      have h2 : y (ρ g).val.trace = ((ρ g).val.map y).trace := tr_map (y : R.R →+* Ql l) _
-      rw [h2]
-      refine (congrArg Matrix.trace h1).trans ?_
-      exact (tr_map (j : (alg.self E fd).R →+* Ql l) _).symm⟩
-  obtain ⟨Z, hyZ, hZ, hk, hZp⟩ := hKW l 2 e E F P _ R ρ y hA fd (Nat.pos_of_ne_zero fun z => hle (z ▸ dvd_zero l)) hU hp htr
-  have hIe : ∀ g ∈ Ine P ⊓ Gal F, ∀ a b, ((ρ g).val ^ e - 1) a b ∈ van R Z := fun g hg a b => mem_van.2 fun y' hy' => by
-    have h1 := (hZp y' (fun r hr => (Ideal.mem_iInf.1 (Ideal.mem_iInf.1 hr y') hy')) g hg).1
-    have h2 := congrFun (congrFun h1 a) b
-    simp only [Matrix.map_apply, Units.val_pow_eq_pow_val] at h2
-    simp only [Matrix.sub_apply, map_sub, h2]
-    simp [Matrix.one_apply, apply_ite y]
-  have hI : KhareWintenbergerLifts.dI (Ine P ⊓ Gal F) R ρ ≤ van R Z := by
-    refine Ideal.span_le.2 ?_
-    rintro _ ⟨g, hg, rfl⟩
-    have e1 : integralCyclotomicChar E g = 1 := Subtype.ext (LocalLiftingRing.B.cyclotomicChar_eq_one_of_mem_inertia hA.2.1 hA.2.2 hg.1)
-    have h1 := du_sub_one_mem_maximalIdeal hU.1 hres g (hIH g hg)
-    rw [coe_cyclotomicMulDet, e1, map_one, one_mul] at h1
-    show _ ∈ van R Z
-    rw [e1, map_one, one_mul]
-    refine sc_one R hle h1 ?_
-    rw [← Matrix.det_pow]
-    exact det_one_mem (hIe g hg)
-  obtain ⟨Z₀, h1, h2, h3, h4⟩ := hRe l E F P _ R ρ Z 3 hl2 hA.1 hA.2.1 fd hU hres hZ (by simpa using hk) hI
-  refine ⟨Z₀, h1, by simpa using h2, h3, fun y₀ hy₀ g hg hsg => ?_⟩
-  obtain ⟨y₁, hy₁, ψ, -, hψ1, hψ2⟩ := h4 y₀ hy₀
-  have hb : push i s g = 1 := by rw [push, hsg, map_one]
-  have hm := mat_one R hle (map_residue_eq_one_of_isLift hU.1 (hIH g hg) hb) (hIe g hg)
-  have e1 : (ρ g).val.map y₁ = 1 := by
-    ext a b
-    have := mem_van.1 (hm a b) y₁ hy₁
-    simp only [Matrix.sub_apply, map_sub, sub_eq_zero] at this
-    simp [this, Matrix.one_apply, apply_ite y₁]
-  rw [hψ2 g (hIH g hg), hψ1 g hg, e1]
-  simp
 
 end TotallyRealModularity.OrdinaryLocalFamily
 end

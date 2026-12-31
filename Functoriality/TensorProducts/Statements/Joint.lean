@@ -17,6 +17,5 @@ import Functoriality.SmallRank.Statements.MaassForms.SatoTate
 namespace AutomorphicRepresentation
 def Parent : Prop := Functoriality ∧ ((MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod) ∧ GT.Main ∧ GT.MainMod ∧
   RamanujanSelberg.TotallyRealFunctorialityTheorem ∧ ArtinSatoTate.Artin ∧ ArtinSatoTate.Dedekind ∧ ArtinSatoTate.SatoTate
-def FunctorialityTensorTotallyComplex : Prop := Parent ∧ TensorProductsTotallyComplex ∧ RecUnique ∧ LanglandsConv
 def Joint : Prop := Parent ∧ TensorProductsAdmissible ∧ RecUnique ∧ LanglandsConv
 end AutomorphicRepresentation

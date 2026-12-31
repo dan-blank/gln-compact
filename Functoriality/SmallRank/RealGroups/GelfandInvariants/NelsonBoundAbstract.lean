@@ -111,7 +111,6 @@ def wd (O : Op f τ U) : List (ι ⊕ κ → ℂ) → Module.End ℂ U
   | [] => 1
   | v :: l => wd O l * ∑ b, v b • O.Z b
 def PowerNormSum (O : Op f τ U) (c : J → U) (k : ℕ) : ℝ := ∑ j ∈ Finset.range (k + 1), q fun p => (O.T ^ j) (c p)
-theorem Sq_nn (O : Op f τ U) (c : J → U) (k) : 0 ≤ PowerNormSum O c k := Finset.sum_nonneg fun _ _ => q_nn _
 theorem main (f : κ → ι ⊕ κ → ι ⊕ κ → ℂ) (τ : ℂ) (Λ : ℝ) (hΛ : 0 ≤ Λ) (k : ℕ) : ∀ (J : Type) [Fintype J] (A : κ → Matrix J J ℂ),
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (U : Type) [NormedAddCommGroup U] [InnerProductSpace ℂ U] (O : Op f τ U) (c : J → U), Cl O A c →
       ∀ l : List (ι ⊕ κ → ℂ), l.length = k → (∀ v ∈ l, ∀ b, ‖v b‖ ≤ Λ) → ∀ p, ‖wd O l (c p)‖ ≤ C * PowerNormSum O c k := by

@@ -246,10 +246,7 @@ def kerLift {W X Y : Rep.{0} T Γ} (f : X ⟶ Y) (g : W ⟶ X) (h : ∀ w, f.hom
     ext v
     exact Rep.hom_comm_apply g a v⟩
 
-theorem kerIncl_apply {X Y : Rep.{0} T Γ} (f : X ⟶ Y) (z : kerRep f) : (kerIncl f).hom z = z.1 := rfl
 theorem kerIncl_zero {X Y : Rep.{0} T Γ} (f : X ⟶ Y) (z : kerRep f) : f.hom ((kerIncl f).hom z) = 0 := z.2
-theorem kerLift_apply {W X Y : Rep.{0} T Γ} (f : X ⟶ Y) (g : W ⟶ X) (h : ∀ w, f.hom (g.hom w) = 0) (w : W) :
-    (kerIncl f).hom ((kerLift f g h).hom w) = g.hom w := rfl
 theorem kerIncl_inj {X Y : Rep.{0} T Γ} (f : X ⟶ Y) : Function.Injective (kerIncl f).hom :=
   Subtype.val_injective
 theorem kerIncl_range {X Y : Rep.{0} T Γ} (f : X ⟶ Y) (v : X) (h : f.hom v = 0) : v ∈ Set.range (kerIncl f).hom :=

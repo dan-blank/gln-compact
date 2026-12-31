@@ -173,11 +173,6 @@ def rE (n : ℕ) : ((Fin d → ℕ) →₀ K.D.1.Q n) →+ (K.B K.D).Q n := Fins
 theorem rightExpansion_single (n v b) :
     K.rE n (Finsupp.single v b) = K.inrModPow K.D n b * (K.B K.D).pr n (K.w K.D K.t₀ v) :=
   Finsupp.liftAddHom_apply_single _ _ _
-theorem rightExpansion_smul (n) (b : K.D.1.Q n) (x) : K.rE n (b • x) = K.inrModPow K.D n b * K.rE n x := by
-  induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add x y a a' => rw [smul_add, map_add, map_add, a, a', mul_add]
-  | single v a => rw [Finsupp.smul_single, rightExpansion_single, rightExpansion_single, smul_eq_mul, map_mul, mul_assoc]
 theorem rightExpansion_bijective (hd : CrystallinePoincareLemma.T.DpAll p) (n : ℕ) : Bijective (K.rE n) := by
   obtain ⟨s, ss, sl, sr⟩ := K.exists_coproduct_swap
   let σ : ((Fin d → ℕ) →₀ K.D.1.Q n) →+ ((Fin d → ℕ) →₀ K.D.1.Q n) := Finsupp.liftAddHom fun v =>
@@ -215,16 +210,6 @@ abbrev ThickeningModPowAlgebra (n : ℕ) : Type := Via ((K.D.1.pr n).comp K.D.1.
 theorem rQ_pr_omega_eq (c n w) : K.inrModPow c n (K.D.1.pr n (K.D.1.ω w)) = (K.l c).Q n (c.1.pr n (c.1.ω w)) :=
   congrArg ((K.B c).pr n) ((RingHom.congr_fun (K.k.inr.app c).1.hω w).trans
     (RingHom.congr_fun (K.l c).hω w).symm)
-theorem ex_Θ (hd : CrystallinePoincareLemma.T.DpAll p) (n : ℕ) :
-    ∃ Θ : ((Fin d → ℕ) →₀ K.ThickeningModPowAlgebra n) ≃ₗ[W] ((Fin d → ℕ) →₀ K.ThickeningModPowAlgebra n),
-      ∀ y, K.bE K.isCoordinateLift_chartThickening n (Θ y) = K.rE n y := by
-  let e := (AddEquiv.ofBijective _ (K.rightExpansion_bijective hd n)).trans (K.bE K.isCoordinateLift_chartThickening n).symm
-  have he : ∀ y, K.bE K.isCoordinateLift_chartThickening n (e y) = K.rE n y := fun y => (K.bE K.isCoordinateLift_chartThickening n).apply_symm_apply _
-  refine ⟨AddEquiv.toLinearEquiv (R := W) (M := (Fin d → ℕ) →₀ K.ThickeningModPowAlgebra n) (M₂ := (Fin d → ℕ) →₀ K.ThickeningModPowAlgebra n) e
-    fun w y => (K.bE K.isCoordinateLift_chartThickening n).injective ?_, he⟩
-  refine (he _).trans (Eq.trans ?_ (K.bE_smul_eq_mul K.isCoordinateLift_chartThickening n (K.D.1.pr n (K.D.1.ω w)) (e y)).symm)
-  exact (K.rightExpansion_smul n (K.D.1.pr n (K.D.1.ω w)) y).trans
-    (congrArg₂ (· * ·) (K.rQ_pr_omega_eq K.D n w) (he y).symm)
 end Cop
 end
 end PerfectRingCohomology.CrystallinePoincareLemma

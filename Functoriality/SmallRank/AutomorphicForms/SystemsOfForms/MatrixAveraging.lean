@@ -156,7 +156,6 @@ def Diag : Prop := ∀ (S S' Sψ S'ψ B : Isob c.K₁) (y y' : Isob c.F) (T : Fi
   c.IsInductionDescent Sψ y → c.IsInductionDescent S'ψ y' → IsExactTensor S S' B → ∃ Z, c.IsInductionDescent B Z ∧ ∀ P ∈ T, InvPart N P (wS y P * wS y' P) (wS Z P)
 def FiniteOrderCharactersFlat : Prop := ∀ (χ : Hecke c.K), IsOfFinOrder χ.χ → c.IsFlatSystemOf (CMBaseChange.heckeCharIsobaric (LocalCoefficients.BaseChangeRankOne.heckeCharCompNorm c.D.le χ)) (LocalLanglandsCorrespondence.hq χ)
 def FlatSystemExists : Prop := ∀ S₁ : Isob c.K₁, c.Inv S₁ → S₁.card = 1 → ∃ Θ, c.IsFlatSystemOf S₁ Θ
-def FlatSystemUnique : Prop := ∀ (S₁ : Isob c.K₁) Θ Θ', c.Inv S₁ → S₁.card = 1 → c.IsFlatSystemOf S₁ Θ → c.IsFlatSystemOf S₁ Θ' → ∃ j : ℕ, Θ' = Θ * cS c.K (c.ηK ^ j)
 def FlatSystemMul : Prop := ∀ (S S' B : Isob c.K₁) Θ Θ', c.Inv S → c.Inv S' → CMBaseChange.IsTemperedAlmostEverywhere₃ S' → c.IsFlatSystemOf S Θ → c.IsFlatSystemOf S' Θ' → IsExactTensor S S' B →
   c.IsFlatSystemOf B (Θ * Θ')
 def HasTwistedInduction (a : CF c.K) : Prop := ∀ ψ : Gal c.K →* ℂˣ, HasFiniteLevel₅ ψ → ∃ y : Isob c.F, AutomorphicTensorProduct.Unit y ∧ wS y = IndS c.F c.K (wS {a} * cS c.K ψ)
@@ -169,7 +168,6 @@ def AllK (P : Kf → Prop) : Prop := ∀ n, ExactLiftsUpToDegree n → ∀ c : K
 def AllDescentProperties : Prop := AllK fun c => c.DeepInductionsCuspidalDistinct ∧ c.Fin ∧ c.FlatSystemDescent
 def GDiag : Prop := AllK fun c => c.Diag
 def AllFlatSystemBase : Prop := ∀ c : Kf, c.FiniteOrderCharactersFlat
-def GUq : Prop := AllK fun c => c.DeepInductionsCuspidalDistinct → c.FlatSystemDescent → c.FlatSystemUnique
 def GEx : Prop := AllK fun c => c.DeepInductionsCuspidalDistinct → c.Fin → c.Diag → c.FiniteOrderCharactersFlat → c.FlatSystemDescent → c.FlatSystemExists
 def GMul : Prop := AllK fun c => c.Fin → c.Diag → c.FlatSystemDescent → c.FlatSystemMul
 def InductionOfFlatSystems : Prop := AllK fun c => c.FlatSystemExists → c.FlatSystemMul → c.AIp

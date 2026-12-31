@@ -155,7 +155,6 @@ def CyclicBaseChangeOnSupports : Prop := ForallCyclicUnramifiedCM fun k k' _ _ _
   (IsWeakAutomorphicInduction C.le A' A → wI (PolarisedDeformation.pt k P hP) A = if AutomorphyLiftingStatement.loc k P ≤ Gal k' then ∑ j ∈ Finset.range d, wI (PolarisedDeformation.pt k' P hP) (cjI (σ ^ j) A')
     else induceCharacter (PolarisedDeformation.pt k P hP).W (PolarisedDeformation.pt k' P hP).W (wI (PolarisedDeformation.pt k' P hP) A'))
 def CorrespondenceOfGlobalInputs : Prop := GlobalFamilyInputs → SupercuspidalCorrespondenceExists
-def TensorBaseChangeOfGlobalInputs : Prop := GlobalFamilyInputs → AutomorphicTensorProduct.T1 → T3 ∧ ExT ∧ CyclicBaseChangeOnSupports
 end LocalLanglandsCorrespondence
 end
 end

@@ -73,8 +73,6 @@ theorem isSimpleUnderOperators_of_irrGK {V : Submodule ℂ (GLFunction n 𝕜)} 
 variable {β : SymplecticTransfer.Blocks n} {m : Fin β.r → ℕ} {o : ∀ i, Fin (m i) ≃o β.B i} {M : ∀ i, Submodule ℂ (GLFunction (m i) 𝕜)}
 def tensorGKOperators (M : ∀ i, Submodule ℂ (GLFunction (m i) 𝕜)) : Set ((LeviProductGL 𝕜 m → ℂ) →ₗ[ℂ] (LeviProductGL 𝕜 m → ℂ)) :=
   {b | ∃ i, ∃ a ∈ elementaryGKOperators (M i), b = inVar i a}
-theorem isSimpleUnderOperators_tensor (hT : TensorProductSimple) (h : ∀ i, IsIrreducibleAdmissibleLieKModule (M i)) : IsSimpleUnderOperators (tn (β := β) M) (tensorGKOperators (β := β) M) :=
-  hT β.r (fun i => GLn (m i) 𝕜) M (fun i => elementaryGKOperators (M i)) fun i => isSimpleUnderOperators_of_irrGK (h i)
 theorem inVar_rtL_eq_rt_mulSingle (i) (k : GLn (m i) 𝕜) (F : LeviProductGL 𝕜 m → ℂ) : inVar i (Loc.rtL k) F = rt (Pi.mulSingle i k) F :=
   funext fun l => by
     show F (Function.update l i (l i * k)) = F (l * Pi.mulSingle i k)
@@ -121,15 +119,5 @@ theorem E_stab (hM : ∀ i, IsGK (M i)) {N : Submodule ℂ (GLFunction n 𝕜)} 
   rintro _ ⟨i, a, (⟨k, hk, rfl⟩ | ⟨s, t, z, e⟩), rfl⟩ _ ⟨F, hF, rfl⟩
   · exact ⟨_, (hN F hF).2.2.1 _ (lev_mulSingle_mem_KU_and_inVar_E i hk F).1, (lev_mulSingle_mem_KU_and_inVar_E i hk F).2.symm⟩
   · exact ⟨_, N.sub_mem ((hN F hF).2.2.2 _) (N.smul_mem _ hF), (E_lie hM i e (le hF)).symm⟩
-theorem E_le {N : Submodule ℂ (GLFunction n 𝕜)} (le : N ≤ InducedFromLeviSubmodule o (tn M)) : N.map (E o) ≤ tn M := by
-  rintro _ ⟨F, hF, rfl⟩; exact Id_E (le hF)
-theorem E_alt (hT : TensorProductSimple) (h : ∀ i, IsIrreducibleAdmissibleLieKModule (M i)) {N : Submodule ℂ (GLFunction n 𝕜)} (le : N ≤ InducedFromLeviSubmodule o (tn M)) (hN : IsGK N) :
-    N = ⊥ ∨ N.map (E o) = tn M := by
-  refine ((isSimpleUnderOperators_tensor hT h).2.2.1 _ (E_le le) (E_stab (fun i => (h i).1) le hN)).imp_left fun e => ?_
-  refine (Submodule.eq_bot_iff _).2 fun F hF => (le hF).2.2.1.ext (fun _ _ _ _ => rfl) fun k hk => ?_
-  have : E o (rt k F) ∈ N.map (E o) := ⟨_, (hN F hF).2.2.1 k hk, rfl⟩
-  rw [e] at this
-  rw [map_zero, map_zero]
-  exact this
 end InducedModule.ArchimedeanSimplicity
 end

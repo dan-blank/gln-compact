@@ -79,14 +79,6 @@ lemma divisionValue_congr {l : ℕ} {a b b' x : Qb} (ha : a ∈ O) (hb : b ∈ O
 def tt (l : ℕ) (a b x lam c : Qb) : Qb :=
   -((fam l a b x).coeff 0 / l + bl l a b x * lam ^ l * c) / (fam l a b x).coeff 1
 
-lemma fam_int {l : ℕ} {a b x : Qb} (ha : a ∈ O) (hb : b ∈ O) (hx : x ∈ O) (k : ℕ) : (fam l a b x).coeff k ∈ O := by
-  lift a to O using ha
-  lift b to O using hb
-  lift x to O using hx
-  have e := (fam_map O.subtype l a b x k).symm
-  simp only [ValuationSubring.coe_subtype] at e
-  exact e ▸ ((fam l a b x).coeff k).2
-
 lemma divisionValue_mem {l : ℕ} {a b x : Qb} (ha : a ∈ O) (hb : b ∈ O) (hx : x ∈ O) : bl l a b x ∈ O := by
   lift a to O using ha
   lift b to O using hb

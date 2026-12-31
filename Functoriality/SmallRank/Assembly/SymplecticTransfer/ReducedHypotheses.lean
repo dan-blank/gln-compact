@@ -28,5 +28,4 @@ theorem prop32 : SymplecticTransfer.GammaProportionalityTier :=
 theorem theoremA4 : SymplecticTransfer.TheoremA4 :=
   theoremA4_of (theoremA3_of theoremA prop32) tSec tMat t5Base t5ExpGL t5ExpG generic_irreducibility_induced t5Rank1 t5Fact
     whittakerOfRankOneFactorization_holds t5Inv gindikinKarpelevich_of_rankOne
-theorem inGeo : SymplecticTransfer.InGeo := tGeo
 end FunFinal

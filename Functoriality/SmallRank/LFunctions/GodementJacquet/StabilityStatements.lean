@@ -44,13 +44,6 @@ def aP (P : AutomorphicRepresentationsGL.RP K → LocalHarmonicAnalysis.Lr.Z.PP 
   (∏ w, RankinSelbergTheory.E1.PolynomialGaussian LocalHarmonicAnalysis.Lr.Z.τR (P w) (fun a b => (x (a, b)).1 w)) * ∏ w, RankinSelbergTheory.E1.PolynomialGaussian LocalHarmonicAnalysis.Lr.Z.τC (Q w) (fun a b => (x (a, b)).2 w)
 def fP (S : Finset (Pl K)) (Φ : ∀ v : Pl K, LocalMatrix₄ K v n → ℂ) (x : Fin n × Fin n → FiniteAdeles₄ K) : ℂ :=
   (∏ v ∈ S, Φ v (fun a b => ev v (x (a, b)))) * if ∀ v ∉ S, ∀ a b, ‖ev v (x (a, b))‖ ≤ 1 then 1 else 0
-def GlobPhi : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (P : AutomorphicRepresentationsGL.RP K → LocalHarmonicAnalysis.Lr.Z.PP Unit n) (Q : CP K → LocalHarmonicAnalysis.Lr.Z.PP Bool n)
-  (S : Finset (Pl K)) (Φ : ∀ v : Pl K, LocalMatrix₄ K v n → ℂ), (∀ v ∈ S, IsLocallyConstant (Φ v) ∧ HasCompactSupport (Φ v)) →
-  (∀ v ∉ S, SymplecticTransfer.Unram v (psi v)) →
-  RapidDecayWithFourier (pureTensor₃ (aP P Q) (fP S Φ)) ∧ ∃ c : ℂ, c ≠ 0 ∧ ∀ y, FT (pureTensor₃ (aP P Q) (fP S Φ)) y =
-    c * ((∏ w, RankinSelbergTheory.E1.hat volume (RankinSelbergTheory.E1.PolynomialGaussian LocalHarmonicAnalysis.Lr.Z.τR (P w)) (fun a b => (y (a.rev, b.rev)).1.1 w)) *
-      ∏ w, RankinSelbergTheory.E1.hat volume (RankinSelbergTheory.E1.PolynomialGaussian LocalHarmonicAnalysis.Lr.Z.τC (Q w)) (fun a b => (y (a.rev, b.rev)).1.2 w)) *
-      fP S (fun v => localMatrixFourierTransform v (Φ v)) (fin y)
 def GlobPhi' : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ), ∃ c : ℂ, c ≠ 0 ∧ ∀ (P : AutomorphicRepresentationsGL.RP K → LocalHarmonicAnalysis.Lr.Z.PP Unit n)
   (Q : CP K → LocalHarmonicAnalysis.Lr.Z.PP Bool n) (S : Finset (Pl K)) (Φ : ∀ v : Pl K, LocalMatrix₄ K v n → ℂ),
   (∀ v ∈ S, IsLocallyConstant (Φ v) ∧ HasCompactSupport (Φ v)) → (∀ v ∉ S, SymplecticTransfer.Unram v (psi v)) →
@@ -403,27 +396,6 @@ theorem tend_part {S : Finset (Pl K)} {f L : Pl K → ℂ} {a : ℂ} (hp : HasPr
   filter_upwards [eventually_ge_atTop S] with T hT
   rw [← Finset.prod_sdiff hT, Finset.prod_eq_one fun v hv => h1 v hv, mul_one]
   exact Finset.prod_congr rfl fun v hv => (hL v (Finset.mem_sdiff.1 hv).2).symm
-theorem eq_zero_of_mul {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (f0 : f ≠ 0)
-    (h : ∀ s, f s * g s = 0) : g = 0 := by
-  obtain ⟨s₀, hs₀⟩ := Function.ne_iff.1 f0
-  have ev : ∀ᶠ s in 𝓝 s₀, g s = 0 := by
-    filter_upwards [hf.continuous.continuousAt.eventually_ne hs₀] with s hs
-    exact (mul_eq_zero.1 (h s)).resolve_left hs
-  exact funext fun s => ((hg.differentiableOn).analyticOnNhd isOpen_univ |>.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_univ
-    (Set.mem_univ s₀) ev) (Set.mem_univ s)
-theorem eq_of_real {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (x₀ : ℝ)
-    (h : ∀ x : ℝ, x₀ < x → f x = g x) : f = g := by
-  have := ((hf.sub hg).differentiableOn.analyticOnNhd isOpen_univ).eqOn_zero_of_preconnected_of_frequently_eq_zero isPreconnected_univ
-    (Set.mem_univ ((x₀ + 1 : ℝ) : ℂ)) ?_
-  · exact funext fun s => sub_eq_zero.1 (this (Set.mem_univ s))
-  · refine (Filter.frequently_iff.2 fun {U} hU => ?_)
-    obtain ⟨ε, ε0, hε⟩ := Metric.mem_nhdsWithin_iff.1 hU
-    refine ⟨((x₀ + 1 + ε / 2 : ℝ) : ℂ), hε ⟨?_, ?_⟩, ?_⟩
-    · rw [Metric.mem_ball, dist_eq_norm, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
-      rw [show x₀ + 1 + ε / 2 - (x₀ + 1) = ε / 2 by ring, abs_of_pos (by positivity)]; linarith
-    · simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-      intro e; have := congrArg Complex.re e; simp at this; linarith
-    · show f _ - g _ = 0; rw [h _ (by linarith), sub_self]
 end RankinSelbergTheory.E5
 end
 end
@@ -820,7 +792,6 @@ def VectorMatrixEquiv : ArchimedeanRowVector K (Fin n × Fin n) ≃ₗ[ℝ] Infi
   left_inv _ := rfl
   right_inv _ := rfl
 def T : ArchimedeanRowVector K (Fin n × Fin n) ≃L[ℝ] InfinitePlaceMatrixSpace K n := VectorMatrixEquiv.toContinuousLinearEquiv
-theorem T_ap (x : ArchimedeanRowVector K (Fin n × Fin n)) : T x = (fun w a b => (x (a, b)).1 w, fun w a b => (x (a, b)).2 w) := rfl
 theorem T_symm_ap (p : InfinitePlaceMatrixSpace K n) (ab : Fin n × Fin n) : T.symm p ab = (fun w => p.1 w ab.1 ab.2, fun w => p.2 w ab.1 ab.2) := rfl
 theorem aP_eq_AA (P : AutomorphicRepresentationsGL.RP K → PP Unit n) (Q : CP K → PP Bool n) (x) : E5.aP P Q x = AA P Q (T x) := rfl
 theorem exists_schwartzMap_eq_aP (P : AutomorphicRepresentationsGL.RP K → PP Unit n) (Q : CP K → PP Bool n) : ∃ s : SchwartzMap (ArchimedeanRowVector K (Fin n × Fin n)) ℂ, ⇑s = E5.aP P Q := by
@@ -893,28 +864,6 @@ theorem circleExp_trI_eq_prod_ep_mul_prod_ep (p : InfinitePlaceMatrixSpace K n) 
   rw [Circle.coe_exp, tr_eq]
   simp only [E1.ep, ← Complex.exp_sum, ← Complex.exp_add, ← Finset.mul_sum]
   congr 1; push_cast; ring
-theorem exists_FI_aP_eq_mul_prod_hat (P : AutomorphicRepresentationsGL.RP K → PP Unit n) (Q : CP K → PP Bool n) : ∃ c : ℂ, c ≠ 0 ∧ ∀ y, ArchimedeanFourierTransform₂ (E5.aP P Q) y =
-    c * ((∏ w, E1.hat volume (E1.PolynomialGaussian τR (P w)) (y1 y w)) * ∏ w, E1.hat volume (E1.PolynomialGaussian τC (Q w)) (y2 y w)) := by
-  obtain ⟨c, c0, h⟩ := int_T (K := K) (n := n)
-  refine ⟨c, ofReal_ne_zero.2 c0.ne', fun y => ?_⟩
-  let G1 : AutomorphicRepresentationsGL.RP K → Mt ℝ n → ℂ := fun w x => E1.PolynomialGaussian τR (P w) x * E1.ep x ((dk ℝ : ℝ) • y1 y w)
-  let G2 : CP K → Mt ℂ n → ℂ := fun w x => E1.PolynomialGaussian τC (Q w) x * E1.ep x ((dk ℂ : ℝ) • y2 y w)
-  let F : InfinitePlaceMatrixSpace K n → ℂ := fun p => (∏ w, G1 w (p.1 w)) * ∏ w, G2 w (p.2 w)
-  have e : ∀ x, E5.aP P Q x * Circle.exp (2 * π * trI (x ⬝ᵥ y)) = F (T x) := fun x => by
-    have := circleExp_trI_eq_prod_ep_mul_prod_ep (T x) y
-    rw [T.symm_apply_apply] at this
-    rw [this, aP_eq_AA]
-    simp only [F, G1, G2, Finset.prod_mul_distrib, AA]
-    ring
-  rw [ArchimedeanFourierTransform₂]
-  simp_rw [e]
-  have s1 : SigmaFinite (Measure.pi fun _ : AutomorphicRepresentationsGL.RP K => (volume : Measure (Mt ℝ n))) := inferInstance
-  have s2 : SigmaFinite (Measure.pi fun _ : CP K => (volume : Measure (Mt ℂ n))) := inferInstance
-  rw [h F, mW]
-  congr 1
-  refine (integral_prod_mul (fun x : AutomorphicRepresentationsGL.RP K → Mt ℝ n => ∏ w, G1 w (x w)) (fun z : CP K → Mt ℂ n => ∏ w, G2 w (z w))).trans ?_
-  rw [integral_fintype_prod_eq_prod, integral_fintype_prod_eq_prod]
-  rfl
 end RankinSelbergTheory.GodementJacquetTestFunction₂
 end
 end

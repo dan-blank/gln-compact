@@ -114,7 +114,6 @@ def barSemisimplicial : ContractibleSemisimplicialFunctor.{1} C where
             OrderHom.ext _ _ (funext fun k => Fin.castSucc_succAbove_castSucc))
 variable (C) in
 def bar : Res C := (barSemisimplicial C).res AddCommGrpCat.free
-theorem bar_Z : (bar C).Z 0 = FreeAbelianFunctor.obj (ptF C) := rfl
 theorem bar_proj : (bar C).Proj := fun a => (barBas a).proj
 theorem FunctorExtGroup.ev_alt (S : ContractibleSemisimplicialFunctor.{1} C) (F : C ⥤ ModuleCat.{0} R) (a : ℕ) (x : FunctorExtGroup (Z1.obj (S.X a)) F 0) (c y) :
     FunctorExtGroup.ev c y (FunctorExtGroup.pb (S.d AddCommGrpCat.free a) x) =
@@ -144,15 +143,5 @@ def barEv (F : C ⥤ ModuleCat.{0} R) :
       ((cf i).monotone k.le_last)) (homOfLE (Fin.le_last _))))
 theorem barEv_bij (F : C ⥤ ModuleCat.{0} R) (a : ℕ) : Bijective ((barEv F).f a) :=
   ((barBas a).eqv F).bijective
-def barHom {h₀ : C ⥤ Type} (u : h₀ ⟶ ptF C) (hu) (ρ : ∀ c, h₀.obj c) :
-    Res.Hom (bar C) (nerve u hu) :=
-  (nv u hu).resHom Φ₀ (barSemisimplicial C) (𝟭 C) (fun a => Z1.map (barToNerve u ρ a)) (𝟙 _)
-    (fun a i => (Z1.map_comp _ _).symm.trans (Z1.map_comp (barToNerve u ρ (a + 1))
-      (Functor.whiskerRight ((nv u hu).f a i) CategoryTheory.uliftFunctor.{1})))
-    ((Category.comp_id _).trans (Z1.map_comp (barToNerve u ρ 0)
-      (Functor.whiskerRight (nv u hu).ε CategoryTheory.uliftFunctor.{1})))
-theorem barHom_z {h₀ : C ⥤ Type} (u : h₀ ⟶ ptF C) (hu ρ) : (barHom u hu ρ).z 0 = 𝟙 _ := rfl
-theorem barHom_x {h₀ : C ⥤ Type} (u : h₀ ⟶ ptF C) (hu ρ a) :
-    (barHom u hu ρ).x a = Z1.map (barToNerve u ρ a) := rfl
 end
 end PerfectRingCohomology

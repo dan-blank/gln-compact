@@ -579,8 +579,6 @@ theorem IsNonnegReal.norm {z : ℂ} (h : IsNonnegReal z) : ((‖z‖ : ℝ) : �
   obtain ⟨r, r0, rfl⟩ := h; rw [Complex.norm_real, Real.norm_of_nonneg r0]
 theorem IsNonnegReal.re {z : ℂ} (h : IsNonnegReal z) : ((z.re : ℝ) : ℂ) = z := by
   obtain ⟨r, r0, rfl⟩ := h; simp
-theorem IsNonnegReal.re_nonneg {z : ℂ} (h : IsNonnegReal z) : 0 ≤ z.re := by
-  obtain ⟨r, r0, rfl⟩ := h; simpa using r0
 theorem isNonnegReal_mul_conj (z : ℂ) : IsNonnegReal (z * conj z) := ⟨Complex.normSq z, Complex.normSq_nonneg z, Complex.mul_conj z⟩
 theorem isNonnegReal_finprod {ι : Type*} (f : ι → ℂ) (h : ∀ i, IsNonnegReal (f i)) : IsNonnegReal (∏ᶠ i, f i) :=
   finprod_induction IsNonnegReal IsNonnegReal.one (fun _ _ a b => a.mul b) h

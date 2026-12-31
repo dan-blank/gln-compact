@@ -52,8 +52,6 @@ def KernelLocalLinearity : Prop := AllK fun K _ _ n => ∀ (c : ℝ) (μ : Measu
     (∀ k, IsKernelOn μ D σ (tf (hI ν υ α β) fun g => φ (cp v g) * A g) k → k = 𝒦 φ) ∧
     ∀ x t z y, 𝒦 (fun g => φ (x⁻¹ * g * t)) z y = 𝒦 φ (z * finitePlaceEmbeddingGL v x) (y * finitePlaceEmbeddingGL v t)) ∧
     ∀ b z y, ∃ B : (GLv (Fin n) v → ℂ) →ₗ[ℂ] ℂ, ∀ φ, IsLocallyConstantCompactSupport₂ φ → B φ = WW b (𝒦 φ) z y
-def KernelFiniteRank : Prop := AllK fun K _ _ n => ∀ (μ : Measure (G K n)) (σ : Cusp K (Fin n)) k (v : Pl K) b (z y : G K n), μ.IsHaarMeasure →
-  Cen σ.1 0 → σ.Unitary → HasSmoothVectorExpansion μ σ k → IsFiniteSumWhittakerProducts b (σ.loc v) fun x y' => WW b k (z * finitePlaceEmbeddingGL v x) (y * finitePlaceEmbeddingGL v y')
 def TransposedKernelDuality : Prop := AllK fun K _ _ n => ∀ k : G K n → G K n → ℂ, ExK k → ExK (swapKernel₂ k) ∧ ∀ b z y, WW (!b) (swapKernel₂ k) z y = WW b k (LongWeylInvTranspose y) (LongWeylInvTranspose z)
 def LocalPairVanishing : Prop := AllK fun K _ _ n => ∀ (C : UnitaryIdeleCharacterPair K) (v : Pl K) (ρ ρ' : Rp (GLv (Fin n) v)) (z₁ z₂ : ℂ) (m : ℕ)
   (p : Fin m → Fin 2 → GLv (Fin n) v → ℂ) (q : Fin m → Fin 2 → (Fin n → Fv K v) → ℂ) (F : YL v n → ℂ) (B₁ B₂ : (GLv (Fin n) v → ℂ) →ₗ[ℂ] ℂ),

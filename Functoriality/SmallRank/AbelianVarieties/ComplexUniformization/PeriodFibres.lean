@@ -46,8 +46,6 @@ theorem torsion_family_eq_of_connected (hy : Hy) {Z : Type} [TopologicalSpace Z]
     (Subtype.ext h0) z)
 theorem embNsmul (x : FiniteAdelicUnitGroupData c) (n : ℕ) (y : c.B) : emb c x (n • y) = n • emb c x y := by
   rw [emb, emb, ← map_nsmul, TensorProduct.tmul_smul, mul_smul_comm]
-theorem Pr0.tors {O : AbelianVarietyWithLevel₂ c i} {d ex β x J q} (h : Pr0 O d ex β x J q) {n : ℕ} {y} (hn : n • emb c x y ∈ c.D.Λ) :
-    n • ex (J y) = 0 := by rw [← map_nsmul, ← map_nsmul, h.ker, embNsmul]; exact hn
 abbrev LL {g : ℕ} (lam : Fin (2 * g) → Fin g → ℂ) : (Fin (2 * g) → ℝ) →ₗ[ℝ] (Fin g → ℂ) :=
   Fintype.linearCombination ℝ lam
 theorem LL_bijective_of_linearIndependent {g : ℕ} {lam : Fin (2 * g) → Fin g → ℂ} (h : LinearIndependent ℝ lam) : Function.Bijective (LL lam) := by

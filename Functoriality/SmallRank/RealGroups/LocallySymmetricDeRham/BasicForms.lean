@@ -99,8 +99,6 @@ theorem transl_lin (F : N →ₗ[ℂ] N') (t : MonoidAlgebra ℂ 𝒢) (f : 𝒢
   | zero => simp
   | add s t hs ht => simp [hs, ht]
   | single h c => simp [ArithmeticGroupCohomology.transl_single]
-theorem transl_lin' (F : N →ₗ[ℂ] N') (t : MonoidAlgebra ℂ 𝒢) (f : 𝒢 → N) :
-    ArithmeticGroupCohomology.transl N' t (fun y => F (f y)) = fun g => F (ArithmeticGroupCohomology.transl N t f g) := funext (transl_lin F t f)
 theorem transl_comp {Gf : Type} [Group Gf] (p : Gf →* 𝒢) (t : MonoidAlgebra ℂ Gf) (f : 𝒢 → N) (y : Gf) :
     ArithmeticGroupCohomology.transl N t (fun y => f (p y)) y = ArithmeticGroupCohomology.transl N (MonoidAlgebra.mapDomain p t) f (p y) := by
   induction t using MonoidAlgebra.induction_linear with
@@ -543,8 +541,6 @@ theorem formOf_mk (c : Frm G Gf ι) (hc : Form S Γ (pullLev p L₀) c ∧ z.Bas
 theorem mk_formOf (v : ArithmeticGroupCohomology.Fn a (BasicForms S z k)) (hc : Form S Γ (pullLev p L₀) (formOf a (p := p) v) ∧ z.Bas (formOf a v) ∧
     HasDegree₂ k (formOf a v)) : mkF a hps _ hc = v := ArithmeticGroupCohomology.Fn.ext fun g => Subtype.ext (funext fun x => by
   show (v.val (p (surjInv hps g))).1 x = (v.val g).1 x; rw [surjInv_eq hps])
-theorem dExt_formOf (hD : ∀ k n, n ∈ BasicForms S z k → dG S n ∈ BasicForms S z (k + 1)) (v : ArithmeticGroupCohomology.Fn a (BasicForms S z k)) :
-    dExt S (formOf a (p := p) v) = formOf a (p := p) ((basicFormsDifferential₂ i a hs hK hD k).hom v) := rfl
 end BasicFormResolution
 end LocallySymmetricDeRham
 end

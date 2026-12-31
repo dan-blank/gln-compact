@@ -159,8 +159,6 @@ open AdelicSymplecticBasics
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {b0 κ : ℝ}
   {ψ : GlobalAddCharacter F S0} {σ0 : Sigma0 F S0 n κ} {M : Mps ψ n}
 abbrev gv (v : Pf F S0) (a : GL (Fin n) F) : GL (Fin n) (Fv F v.1) := GeneralLinearGroup.map (toV v.1) a
-theorem map_finiteAdeleEval_rational (v : Pf F S0) (a : GL (Fin n) F) :
-    GeneralLinearGroup.map (finiteAdeleEval v) (GeneralLinearGroup.map (toFiniteAdelesAway F S0) a) = gv v a := rfl
 theorem eventually_gv_mem_integralGL (a : GL (Fin n) F) : ∀ᶠ v : Pf F S0 in cofinite, gv v a ∈ IntegralGLSubgroup v.1 (Fin n) :=
   eventually_map_finiteAdeleEval_mem_integralGL (GeneralLinearGroup.map (toFiniteAdelesAway F S0) a)
 theorem det_gv_eq_toV_det (v : Pf F S0) (a : GL (Fin n) F) : (gv v a).val.det = toV v.1 a.val.det :=
@@ -2029,73 +2027,6 @@ theorem tAdm : AdmissibleSectionObligation := by
   exact ⟨R, r1, fun h => r2 (e2 v h).1, r3⟩
 end SymplecticTransfer
 end
-end
-section
-
-namespace FontaineMazurTheory
-
-open MvPolynomial
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem example_hyp (O : Type*) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-    (ϖ : O) (h : Irreducible ϖ) (c : Oˣ) (e : ℕ) (he : 1 ≤ e) :
-    Hyp (homogeneousSubmodule Unit O) ϖ (X ()) 1 c e ∧
-      IsDomain (Fib ϖ (X () : MvPolynomial Unit O)) := by
-  have hr : Set.range (X : Unit → MvPolynomial Unit O) = {X ()} := by
-    exact Set.range_unique
-  have H : Hyp (homogeneousSubmodule Unit O) ϖ (X ()) 1 c e := by
-    refine ⟨h, ⟨{X ()}, ?_, ?_⟩, C_injective _ _, ?_, ?_, isHomogeneous_X _ _, le_rfl, he, ?_⟩
-    · intro g hg
-      rw [Finset.mem_singleton.1 hg]
-      exact ⟨1, le_rfl, isHomogeneous_X _ _⟩
-    · rw [Finset.coe_singleton, ← hr]; exact adjoin_range_X
-    · intro a ha
-      rw [mem_homogeneousSubmodule, ← totalDegree_zero_iff_isHomogeneous,
-        totalDegree_eq_zero_iff_eq_C] at ha
-      exact ⟨_, ha.symm⟩
-    · exact mem_nonZeroDivisors_of_ne_zero (by simpa using h.ne_zero)
-    · rw [mem_nonZeroDivisors_iff_left]
-      intro a ha
-      obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-      rw [← map_mul] at ha
-      rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton, algebraMap_eq,
-        C_dvd_iff_dvd_coeff] at ha ⊢
-      intro i
-      have h1 := ha (Finsupp.single () 1 + i)
-      rwa [coeff_X_mul i () a] at h1
-  refine ⟨H, ?_⟩
-  have hnt := H.fib_nontrivial
-  have hmax : (Ideal.span {algebraMap O (MvPolynomial Unit O) ϖ, X () - 1}).IsMaximal := by
-    rw [Ideal.isMaximal_iff]
-    refine ⟨fun h1 => Ideal.Quotient.nontrivial_iff.1 hnt ((Ideal.eq_top_iff_one _).2 h1),
-      fun J x hJ hx hxJ => ?_⟩
-    have hgen : Algebra.adjoin O {(X () - 1 : MvPolynomial Unit O)} = ⊤ := by
-      rw [eq_top_iff, ← adjoin_range_X, hr, Algebra.adjoin_le_iff, Set.singleton_subset_iff]
-      have := add_mem (Algebra.self_mem_adjoin_singleton O (X () - 1 : MvPolynomial Unit O))
-        (one_mem _)
-      simpa only [sub_add_cancel, SetLike.mem_coe] using this
-    obtain ⟨r, hr⟩ := exists_add_span hgen x
-    have hr' : x - algebraMap O _ r ∈
-        Ideal.span {algebraMap O (MvPolynomial Unit O) ϖ, X () - 1} :=
-      Ideal.span_mono (by simp) hr
-    have hu : IsUnit r := by
-      by_contra hu
-      have h1 : r ∈ IsLocalRing.maximalIdeal O := hu
-      rw [h.maximalIdeal_eq, Ideal.mem_span_singleton] at h1
-      obtain ⟨t, rfl⟩ := h1
-      have h2 : algebraMap O (MvPolynomial Unit O) (ϖ * t) ∈
-          Ideal.span {algebraMap O (MvPolynomial Unit O) ϖ, X () - 1} := by
-        rw [map_mul]
-        exact Ideal.mul_mem_right _ _ (Ideal.subset_span (Or.inl rfl))
-      exact hx (by simpa only [sub_add_cancel] using Ideal.add_mem _ hr' h2)
-    have h3 : algebraMap O (MvPolynomial Unit O) r ∈ J := by
-      simpa only [sub_sub_cancel] using J.sub_mem hxJ (hJ hr')
-    exact (Ideal.eq_top_iff_one J).1 (J.eq_top_of_isUnit_mem h3 (hu.map _))
-  exact Ideal.Quotient.isDomain _
-
-end FontaineMazurTheory
-
 end
 section
 namespace FunFinal

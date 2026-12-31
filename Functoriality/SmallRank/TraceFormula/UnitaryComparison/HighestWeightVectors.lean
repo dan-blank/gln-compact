@@ -407,10 +407,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison
 
-def DiscGL {K : Type} [Field K] [NumberField K] {n : ℕ} (V : Submodule ℂ (AutomorphicRepresentationsGL.GA K (Fin n) → ℂ)) : Prop :=
-  (∃ s : ℂ, s.re = 0 ∧ AutomorphicRepresentationsGL.Cen V s) ∧
-  ∃ (μ : Measure (AutomorphicRepresentationsGL.G1 K (Fin n))) (D : Set (AutomorphicRepresentationsGL.G1 K (Fin n))), μ.IsHaarMeasure ∧
-    SymplecticTransfer.IsSubgroupFundamentalDomain (AutomorphicRepresentationsGL.Γ1 K (Fin n)) D μ ∧ SymplecticTransfer.CuspRep (AutomorphicRepresentationsGL.Γ1 K (Fin n)) ∅ μ D (V.map AutomorphicRepresentationsGL.res1)
 def IsLocalComponentGL {K : Type} [Field K] [NumberField K] {n : ℕ} (V : Submodule ℂ (AutomorphicRepresentationsGL.GA K (Fin n) → ℂ))
     (v : Pl K) (σ : Rp (AutomorphicComparison.GLv (Fin n) v)) : Prop := σ.Good ∧
   ∃ j : σ.Y →ₗ[ℂ] (AutomorphicRepresentationsGL.GA K (Fin n) → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ V) ∧ ∀ g y, j (σ.π g y) = SymplecticTransfer.rt (AutomorphicRepresentationsGL.finitePlaceEmbeddingGL v g) (j y)
@@ -443,36 +439,7 @@ def two (A : Arch n (E := E) B) : AdelicAlgebraUnits A :=
   (fun _ => Matrix.GeneralLinearGroup.scalar _ (Units.mk0 2 two_ne_zero), 1)
 def Gam (A : Arch n (E := E) B) : Subgroup (AdelicAlgebraUnits A) := (rationalToAdelicUnits A).range ⊔ Subgroup.zpowers (two A)
 def prF (w : Pl E) : FiniteAdelicUnits E B →* (LocalAlgebraAt B w)ˣ := Units.map (pr B w).toRingHom.toMonoidHom
-def IsDiscreteSeriesDivisionAlgebra (A : Arch n (E := E) B) (σ : Submodule ℂ (AdelicAlgebraUnits A → ℂ)) : Prop :=
-  ∃ (μ : Measure (AdelicAlgebraUnits A)) (D : Set (AdelicAlgebraUnits A)), μ.IsHaarMeasure ∧ SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ ∧
-    SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ
-def IsLocalComponentSplitPlace {A : Arch n (E := E) B} (σ : Submodule ℂ (AdelicAlgebraUnits A → ℂ)) {w : Pl E} (ψ : Spl B n w)
-    (ρ : Rp (AutomorphicComparison.GLv (Fin n) w)) : Prop := ρ.Good ∧
-  ∃ j : ρ.Y →ₗ[ℂ] (AdelicAlgebraUnits A → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ σ) ∧ ∀ x : FiniteAdelicUnits E B, (∀ u, u ≠ w → prF u x = 1) →
-    ∀ y, j (ρ.π (Units.map ψ.toRingEquiv.toRingHom.toMonoidHom (prF w x)) y) = SymplecticTransfer.rt ((1, x) : AdelicAlgebraUnits A) (j y)
 end
-
-def BadulescuGlobalJacquetLanglands : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] [IsCMField E]
-  (B : Type) [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B], 0 < n →
-  Algebra.IsCentral E B → Module.finrank E B = n ^ 2 →
-  ∀ (A : Arch n (E := E) B) (σ : Submodule ℂ (AdelicAlgebraUnits A → ℂ)), IsDiscreteSeriesDivisionAlgebra A σ →
-    ∃ V : Submodule ℂ (AutomorphicRepresentationsGL.GA E (Fin n) → ℂ), DiscGL V ∧
-      ∀ (w : Pl E) (ψ : Spl B n w), ∃ ρ, IsLocalComponentSplitPlace σ ψ ρ ∧ IsLocalComponentGL V w ρ
-
-def MoeglinWaldspurgerDiscrete : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (V : Submodule ℂ (AutomorphicRepresentationsGL.GA K (Fin n) → ℂ)),
-  0 < n → DiscGL V → ∃ (m : ℕ) (ρ : AutomorphicRepresentationsGL.Cusp K (Fin m)) (β : SymplecticTransfer.Blocks n) (e : ∀ j, β.B j ≃ Fin m),
-    ρ.Unitary ∧ ∀ (v : Pl K) σ, IsLocalComponentGL V v σ →
-      AutomorphicComparison.IsSubquotientRep (AutomorphicComparison.ParabolicInducedSpace β (fun j => AutomorphicRepresentationsGL.reidx (e j) (ρ.loc v)) fun j => AutomorphicRepresentationsGL.rhoB β.r j) σ
-
-def ClozelHarrisTaylorOddRank : Prop := ∀ (n l : ℕ) [Fact l.Prime] (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k]
-  (B : Type) [DivisionRing B] [Algebra k B] [StarRing B] [StarModule k B] [FiniteDimensional k B]
-  (C : AdConj k) (S : Finset (Pl k)) (c : Coef B n C S l) (ι : Ql l ≃+* ℂ), 2 ≤ n → n < l → Odd n →
-  HasSplitImaginaryQuadratic k l → (∀ w ∈ S, (l : 𝓞 k) ∉ w.asIdeal) → Datum B n C S →
-  ∀ Pi : AutomorphicRepresentationsGL.Cusp k (Fin n), Pi.cj (IsCMField.complexConj k).toRingEquiv = Pi.dual →
-    Pi.Wt (c.wt ι) →
-    (∀ u ∈ c.St, ∀ w, w = u ∨ w = conjPlace k u → ∃ θ σ σ', c.IsCh ι u w θ ∧ IsJacquetLanglandsTransfer₂ θ σ' ∧ Pi.IsLoc w σ ∧ IsUnramifiedTwist σ σ') →
-    ∃ π, Const (RationalPoints B C) (c.τ ι) π ∧ (∀ u ∈ c.St, HasNonzeroFixedVector (c.τ ι) π (LocalReducedNormUnitSet B n C u)) ∧
-      ∀ w ∉ S, conjPlace k w ≠ w → ∀ ψ : Spl B n w, ∃ σ, Comp (c.τ ι) π ψ σ ∧ Pi.IsLoc w σ
 
 end UnitaryTraceComparison
 end
@@ -503,60 +470,8 @@ def ArchGL (Pi : AutomorphicRepresentationsGL.Cusp E (Fin n)) (X : SymplecticTra
   ∃ (μ : Measure (AutomorphicRepresentationsGL.G1 E (Fin n))) (D : Set (AutomorphicRepresentationsGL.G1 E (Fin n))), μ.IsHaarMeasure ∧
     SymplecticTransfer.IsSubgroupFundamentalDomain (AutomorphicRepresentationsGL.Γ1 E (Fin n)) D μ ∧ OccursIn X (iA A) Pi.1 fun f => eLpNorm (AutomorphicRepresentationsGL.res1 f) 2 (μ.restrict D)
 variable {A}
-def IsArchimedeanComponent (μ : Measure (AdelicAlgebraUnits A)) (D : Set (AdelicAlgebraUnits A)) (σ : Submodule ℂ (AdelicAlgebraUnits A → ℂ))
-    (X : SymplecticTransfer.URep (A.I → GL (Fin n) ℂ)) : Prop :=
-  OccursIn X (fun g => ((g, 1) : AdelicAlgebraUnits A)) σ fun f => eLpNorm f 2 (μ.restrict D)
-def IsFiniteDimLocalComponent (σ : Submodule ℂ (AdelicAlgebraUnits A → ℂ)) (w : Pl E) {d : ℕ} (r : (LocalAlgebraAt B w)ˣ →* Mat d ℂ) : Prop :=
-  IsOpen {g | r g = 1} ∧ WeilDeligneTheory.Irred r ∧ ∃ j : (Fin d → ℂ) →ₗ[ℂ] (AdelicAlgebraUnits A → ℂ), j ≠ 0 ∧ (∀ y, j y ∈ σ) ∧
-    ∀ x : FiniteAdelicUnits E B, (∀ u, u ≠ w → prF u x = 1) → ∀ y, j (r (prF w x) *ᵥ y) = SymplecticTransfer.rt ((1, x) : AdelicAlgebraUnits A) (j y)
 end
 
-def BadS : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] [IsCMField E]
-  (B : Type) [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B], 0 < n →
-  Algebra.IsCentral E B → Module.finrank E B = n ^ 2 → ∀ (A : Arch n (E := E) B) (Pi : AutomorphicRepresentationsGL.Cusp E (Fin n)),
-  AutomorphicRepresentationsGL.Cen Pi.1 0 → (∀ w : Pl E, IsEmpty (Spl B n w) → ∃ ρ, Pi.IsLoc w ρ ∧ EssSq ρ) →
-  ∀ (μ : Measure (AdelicAlgebraUnits A)) (D : Set (AdelicAlgebraUnits A)), μ.IsHaarMeasure → SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ →
-    ∃ σ, SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ ∧ (∀ (w : Pl E) (ψ : Spl B n w), ∃ ρ, IsLocalComponentSplitPlace σ ψ ρ ∧ Pi.IsLoc w ρ) ∧
-      (∀ w : Pl E, (∀ x : LocalAlgebraAt B w, x ≠ 0 → IsUnit x) → ∃ (d : ℕ) (r : (LocalAlgebraAt B w)ˣ →* Mat d ℂ), IsFiniteDimLocalComponent σ w r ∧
-        ∃ ρ, Pi.IsLoc w ρ ∧ IsJacquetLanglandsTransfer₂ (fun g => (r g).trace) ρ) ∧
-      ∃ X, IsArchimedeanComponent μ D σ X ∧ ArchGL A Pi X
-
-def BadulescuRigidity : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] [IsCMField E]
-  (B : Type) [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B], 0 < n →
-  Algebra.IsCentral E B → Module.finrank E B = n ^ 2 → ∀ (A : Arch n (E := E) B)
-  (μ : Measure (AdelicAlgebraUnits A)) (D : Set (AdelicAlgebraUnits A)), μ.IsHaarMeasure → SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ →
-  ∀ σ σ', SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ → SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ' →
-    (∀ᶠ w : Pl E in cofinite, ∃ (ψ : Spl B n w) (ρ : Rp (AutomorphicComparison.GLv (Fin n) w)), IsLocalComponentSplitPlace σ ψ ρ ∧ IsLocalComponentSplitPlace σ' ψ ρ) → σ = σ'
-
-def Bad : Prop := BadulescuGlobalJacquetLanglands ∧ BadS ∧ BadulescuRigidity
-end UnitaryTraceComparison
-end
-end
-section
-
-open scoped NumberField TensorProduct Matrix Topology Classical
-open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Filter
-open AutomorphicComparison (Rp)
-open WeilDeligneTheory (Mat)
-noncomputable section
-namespace UnitaryTraceComparison
-
-def BadulescuMultiplicityOne : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] [IsCMField E]
-  (B : Type) [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B], 0 < n →
-  Algebra.IsCentral E B → Module.finrank E B = n ^ 2 → ∀ (A : Arch n (E := E) B)
-  (μ : Measure (AdelicAlgebraUnits A)) (D : Set (AdelicAlgebraUnits A)), μ.IsHaarMeasure → SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ →
-  ∀ σ σ', SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ → SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ' → ∀ X : SymplecticTransfer.URep (AdelicAlgebraUnits A),
-    (OccursIn X id σ fun f => eLpNorm f 2 (μ.restrict D)) → (OccursIn X id σ' fun f => eLpNorm f 2 (μ.restrict D)) → σ = σ'
-
-def BadulescuStrongMultiplicityOne : Prop := ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] [IsCMField E]
-  (B : Type) [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B], 0 < n →
-  Algebra.IsCentral E B → Module.finrank E B = n ^ 2 → ∀ (A : Arch n (E := E) B)
-  (μ : Measure (AdelicAlgebraUnits A)) (D : Set (AdelicAlgebraUnits A)), μ.IsHaarMeasure → SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ →
-  ∀ σ σ', SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ → SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ' →
-    (∀ᶠ w : Pl E in cofinite, ∃ (ψ : Spl B n w) (ρ : Rp (AutomorphicComparison.GLv (Fin n) w)), IsLocalComponentSplitPlace σ ψ ρ ∧ IsLocalComponentSplitPlace σ' ψ ρ) →
-    (∀ (w : Pl E) (ψ : Spl B n w) ρ, IsLocalComponentSplitPlace σ ψ ρ → IsLocalComponentSplitPlace σ' ψ ρ) ∧
-    (∀ (w : Pl E) (d : ℕ) (r : (LocalAlgebraAt B w)ˣ →* Mat d ℂ), IsFiniteDimLocalComponent σ w r → IsFiniteDimLocalComponent σ' w r) ∧
-    ∀ X, IsArchimedeanComponent μ D σ X → IsArchimedeanComponent μ D σ' X
 end UnitaryTraceComparison
 end
 end

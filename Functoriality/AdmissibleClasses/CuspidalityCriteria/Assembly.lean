@@ -10,8 +10,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.ParameterE
 import Functoriality.Statements.Assembly.AutomorphicRepresentations.CuspidalityCriteria
 import Functoriality.Statements.AutomorphicForms.CentralCharacter.ScalarSubquotient
 import Functoriality.Statements.ArchimedeanParameters.ContinuousCharacters
-namespace AdmissibleClasses.P.DihedralCuspidalityModels
-end AdmissibleClasses.P.DihedralCuspidalityModels
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
 export _root_.TransferCuspidality (js bc automorphicInductionSatake)
 end AdmissibleClasses.P.CuspidalityCriteria₃
@@ -246,8 +244,6 @@ end CuspidalityCriteria₃.CuspidalityAssembly₂
 end
 end
 end AdmissibleClasses.P
-namespace AdmissibleClasses.P.CuspidalityCriteria₃.CuspidalityAssembly₂
-end AdmissibleClasses.P.CuspidalityCriteria₃.CuspidalityAssembly₂
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R
 export _root_.TransferCuspidality.R (rd1 basic_representation_family_dictionary rd3 twists ePole infl contragredient_arithmetic_frobenius cjb)
 end AdmissibleClasses.P.CuspidalityCriteria₃.R
@@ -279,69 +275,6 @@ theorem mainOf (k : AutomorphicRepComparison.AutomorphicHypotheses) (d : Dihedra
         e.2.2.2.2.1 a ε rec h F hF K hK
       ⟨x.1, x.2.1, x.2.2, y.1, y.2⟩⟩⟩⟩
 end CuspidalityCriteria₃.R
-end
-end
-end AdmissibleClasses.P
-
-namespace AdmissibleClasses.P
-section
-variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 800000
-section
-open NumberField
-open Filter
-open scoped Classical
-noncomputable section
-namespace CuspidalityCriteria₃
-namespace TensorInfinitesimalCharacter
-theorem core (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) {F : Type} [Field F] [NumberField F] (adm : SO.Admissible F) (π π' ρ : AutomorphicRepresentationsGL.UC F)
-    (h : ∀ᶠ v in cofinite, RamanujanSelberg.sph π v ∧ RamanujanSelberg.sph π' v ∧ RamanujanSelberg.sph ρ v ∧ RamanujanSelberg.sat ρ v = AutomorphicTensorProduct.tens (RamanujanSelberg.sat π v) (RamanujanSelberg.sat π' v))
-    (τ : F →+* ℂ) : RamanujanSelberg.inf ρ τ = (RamanujanSelberg.inf π τ).bind fun z => (RamanujanSelberg.inf π' τ).map (z + ·) := by
-  obtain ⟨k, k', _, _, _, s, σ, -⟩ := _root_.SolubleTowers.modelsInAlgClosure_of_towers _root_.SolubleTowers.twF F F
-  have hAd := ClassCuspidalityHypotheses.md k F s
-  obtain ⟨pl, -, hd, -⟩ := RamanujanSelberg.ClauseTransportFieldIso.setup RamanujanSelberg.tr s
-  obtain ⟨x, rx⟩ := hd π
-  obtain ⟨x', rx'⟩ := hd π'
-  obtain ⟨y, ry⟩ := hd ρ
-  have W : AutomorphicTensorProduct.IsWeakTensorProduct₂ {TotallyRealFunctoriality.ofUnitaryCusp x} {TotallyRealFunctoriality.ofUnitaryCusp x'} {TotallyRealFunctoriality.ofUnitaryCusp y} := by
-    filter_upwards [pl.symm.injective.tendsto_cofinite.eventually h] with w hw
-    obtain ⟨a, b, c, e⟩ := hw
-    rw [AutomorphicTensorProduct.isobaric_satake_singleton, AutomorphicTensorProduct.isobaric_satake_singleton, AutomorphicTensorProduct.isobaric_satake_singleton]
-    have e1 := rx.hsat _ a
-    have e2 := rx'.hsat _ b
-    have e3 := ry.hsat _ c
-    rw [Equiv.apply_symm_apply] at e1 e2 e3
-    exact e3.trans (e.trans (by rw [← e1, ← e2]; rfl))
-  have := ClassCuspidalityHypotheses.inf k {TotallyRealFunctoriality.ofUnitaryCusp x} {TotallyRealFunctoriality.ofUnitaryCusp x'} {TotallyRealFunctoriality.ofUnitaryCusp y} (hAd adm) (TotallyRealFunctoriality.unitary_singleton_unitaryCusp x) (TotallyRealFunctoriality.unitary_singleton_unitaryCusp x')
-    (TotallyRealFunctoriality.unitary_singleton_unitaryCusp y) W (τ.comp (s : k →+* F))
-  rw [SolubleTowers.E3.infChar_singleton_ofUnitaryCusp, SolubleTowers.E3.infChar_singleton_ofUnitaryCusp, SolubleTowers.E3.infChar_singleton_ofUnitaryCusp, rx.hinf, rx'.hinf, ry.hinf] at this
-  exact this
-end TensorInfinitesimalCharacter
-theorem tensorProductRepresentative_holds (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TensorProductRepresentative := by
-  intro F _ _ adm f f' a a' hf hf' g hg
-  obtain ⟨π, -, hπS, hπI, -⟩ := RamanujanSelberg.dnF F f
-  obtain ⟨π', -, hπS', hπI', -⟩ := RamanujanSelberg.dnF F f'
-  obtain ⟨ρ, hρn, hρS, -, -⟩ := RamanujanSelberg.dnF F g
-  obtain ⟨g', hn, hS, hI⟩ := RamanujanSelberg.up F ρ
-  refine ⟨g', hn.trans hρn, fun v c hc => ?_, fun τ l l' hl hl' => ?_⟩
-  · obtain ⟨s1, s2⟩ := hρS v c hc
-    rw [← s2]
-    exact hS v s1
-  · rw [← hπI τ l hl, ← hπI' τ l' hl']
-    have e := TensorInfinitesimalCharacter.core hG adm π π' ρ ?_ τ
-    · rw [← e]
-      exact hI τ
-    filter_upwards [hf, hf', hg] with v h1 h2 h3
-    obtain ⟨a1, b1⟩ := hπS v _ h1
-    obtain ⟨a2, b2⟩ := hπS' v _ h2
-    obtain ⟨a3, b3⟩ := hρS v _ h3
-    refine ⟨a1, a2, a3, ?_⟩
-    rw [b3, b1, b2]
-    rfl
-end CuspidalityCriteria₃
-end
 end
 end
 end AdmissibleClasses.P

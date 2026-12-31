@@ -202,8 +202,6 @@ def ShapiroLemma₃ : Prop := ∀ (T Γ : Type) [CommRing T] [Group Γ] (X : Typ
   (M : Rep T Γ), (∀ y, ∃ γ : Γ, γ • x = y) → (∀ γ, γ ∈ P ↔ γ • x = x) → ∀ j,
   ∃ e : groupCohomology (funRep X M) j ≃ₗ[T] groupCohomology (Rep.res P.subtype M) j,
     ∀ c, e (toStr X M j c) = groupCohomology.map P.subtype (𝟙 _) j c
-def FinCoh (p : ℕ) (Γ : Type) [Group Γ] : Prop :=
-  ∀ M : Rep (ZMod p) Γ, Finite M.V → ∀ j, Finite (groupCohomology M j)
 end ArithmeticGroupCohomology
 end
 end
@@ -271,11 +269,6 @@ def CompTest : Prop := ∀ (S T Γ 𝒢 : Type) [CommRing S] [CommRing T] [Algeb
     (IsCob (coef a N ι) n z → IsCob (compRep L ι g N) n fun γ => (z fun i => (γ i).1).val g)
 def Level.res {S 𝒢 H : Type} [CommRing S] [Group 𝒢] [Group H] (L : Level S 𝒢) (j : H →* 𝒢) : Level S H :=
   ⟨L.K.comap j, L.χ.comp (j.subgroupComap L.K)⟩
-def ResLev : Prop := ∀ (S T Γ 𝒢 H : Type) [CommRing S] [CommRing T] [Algebra S T] [Group Γ] [Group 𝒢] [Group H]
-  (L : Level S 𝒢) (a : L.Act T) (j : H →* 𝒢) (ι : Γ →* H) (o : T → MonoidAlgebra S H), Function.Injective j →
-  (∀ t, a.op t - MonoidAlgebra.mapDomain j (o t) ∈ L.ideal) → ∃ a' : (L.res j).Act T, a'.op = o ∧
-    ∀ (N : Type) [AddCommGroup N] [Module S N] (n : ℕ),
-      ∃ f : coh a N (j.comp ι) n →ₗ[T] coh a' N ι n, Function.Surjective f
 structure Strat {S Λ V ΓP ΓM Pa Ma : Type} [CommRing S] [CommRing Λ] [Algebra S Λ] [AddCommGroup V] [Module Λ V]
     [Group ΓP] [Group ΓM] [Group Pa] [Group Ma] (ιP : ΓP →* Pa) (ιM : ΓM →* Ma) (LP : Level S Pa) (LM : Level S Ma)
     {b : ℕ} (B : Blocks Λ V LM.K b) where
@@ -1044,8 +1037,6 @@ def fnMap (a : L.Act T) (f : N →ₗ[S] N') : Fn a N →ₗ[T] Fn a N' where
   map_add' x y := Fn.ext fun g => map_add f _ _
   map_smul' t x := Fn.ext fun g => transl_post f _ _ _
 
-theorem fnMap_val (a : L.Act T) (f : N →ₗ[S] N') (x : Fn a N) (g : 𝒢) : (fnMap a f x).val g = f (x.val g) := rfl
-
 def fnHom (a : L.Act T) (f : N →ₗ[S] N') (ι : Γ →* 𝒢) : coef a N ι ⟶ coef a N' ι :=
   Rep.ofHom ⟨fnMap a f, fun _ => rfl⟩
 
@@ -1174,11 +1165,6 @@ open CategoryTheory
 set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
-
-theorem funRep_acyclic {T Γ : Type} [CommRing T] [Group Γ] (Y : Type) [MulAction Γ Y]
-    (hfree : ∀ (γ : Γ) (y : Y), γ • y = y → γ = 1) (M : Rep T Γ) (j : ℕ) :
-    Subsingleton (groupCohomology (funRep Y M) (j + 1)) :=
-  ShapiroFreeRep.free_acyclic Y hfree M j
 
 theorem shapiroLemma_holds : ShapiroLemma₃ := by
   intro T Γ _ _ X _ x P M htr hP j

@@ -7,28 +7,6 @@ namespace AutomorphicRepComparison.Z
 open AutomorphicRepresentation
 namespace R
 
-theorem eval_line {ι : Type} (p : MvPolynomial ι ℂ) (x y : ι → ℂ) (z : ℂ) :
-    Polynomial.eval z (aeval (fun i => Polynomial.C (x i) + Polynomial.C (y i) * Polynomial.X) p)
-      = eval (x + z • y) p := by
-  induction p using MvPolynomial.induction_on with
-  | C a => simp
-  | add p q hp hq => simp [hp, hq]
-  | mul_X p i hp =>
-    simp [hp]
-    exact Or.inl (mul_comm _ _)
-
-theorem eval_complex_line_eq_zero_of_real_line {ι : Type} (p : MvPolynomial ι ℂ) (x y : ι → ℂ)
-    (h : ∀ t : ℝ, eval (x + (t : ℂ) • y) p = 0) (z : ℂ) : eval (x + z • y) p = 0 := by
-  have hP : (aeval (fun i => Polynomial.C (x i) + Polynomial.C (y i) * Polynomial.X) p : Polynomial ℂ) = 0 := by
-    apply Polynomial.eq_zero_of_infinite_isRoot
-    refine (Set.infinite_range_of_injective Complex.ofReal_injective).mono ?_
-    rintro _ ⟨t, rfl⟩
-    show Polynomial.eval _ _ = 0
-    rw [eval_line]
-    exact h t
-  rw [← eval_line, hP]
-  simp
-
 theorem eval_aeval' {ι κ : Type} (f : ι → MvPolynomial κ ℂ) (y : κ → ℂ) (p : MvPolynomial ι ℂ) :
     eval y (aeval f p) = eval (fun i => eval y (f i)) p := by
   induction p using MvPolynomial.induction_on with
@@ -47,45 +25,6 @@ theorem hom_eval {ι : Type} [Fintype ι] {p : MvPolynomial ι ℂ} {d : ℕ} (h
   ring
 
 end R
-
-theorem rF : RealFormZariskiDense := by
-  intro ι _ S hS p hp
-  have step : ∀ x ∈ S, ∀ y ∈ S, ∀ z : ℂ, eval (x + z • y) p = 0 := by
-    intro x hx y hy z
-    refine R.eval_complex_line_eq_zero_of_real_line p x y (fun t => hp _ ?_) z
-    have e : ((t : ℂ) • y) = t • y := by
-      ext i
-      simp
-    rw [e]
-    exact S.add_mem hx (S.smul_mem t hy)
-  have all : ∀ w : ι → ℂ, ∃ x ∈ S, ∃ y ∈ S, w = x + Complex.I • y := by
-    intro w
-    have hw : w ∈ Submodule.span ℂ (S : Set (ι → ℂ)) := by
-      rw [hS]
-      trivial
-    induction hw using Submodule.span_induction with
-    | mem u h => exact ⟨u, h, 0, S.zero_mem, by simp⟩
-    | zero => exact ⟨0, S.zero_mem, 0, S.zero_mem, by simp⟩
-    | add u v _ _ hu hv =>
-      obtain ⟨x, hx, y, hy, rfl⟩ := hu
-      obtain ⟨x', hx', y', hy', rfl⟩ := hv
-      refine ⟨x + x', S.add_mem hx hx', y + y', S.add_mem hy hy', ?_⟩
-      ext i
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-      ring
-    | smul c u _ hu =>
-      obtain ⟨x, hx, y, hy, rfl⟩ := hu
-      refine ⟨c.re • x - c.im • y, S.sub_mem (S.smul_mem _ hx) (S.smul_mem _ hy),
-        c.im • x + c.re • y, S.add_mem (S.smul_mem _ hx) (S.smul_mem _ hy), ?_⟩
-      ext i
-      have hc : c = (c.re : ℂ) + (c.im : ℂ) * Complex.I := (Complex.re_add_im c).symm
-      simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Complex.real_smul]
-      linear_combination (x i + Complex.I * y i) * hc + (c.im : ℂ) * y i * Complex.I_sq
-  apply MvPolynomial.funext
-  intro w
-  obtain ⟨x, hx, y, hy, rfl⟩ := all w
-  rw [map_zero]
-  exact step x hx y hy _
 
 namespace R
 section z2

@@ -122,7 +122,6 @@ theorem continuous_quadraticCharacter (A : Type) [Ring A] [TopologicalSpace A] (
     have : IsClopen (Gal k : Set G) := ⟨Subgroup.isClosed_of_isOpen _ (isOpen_Gal k), isOpen_Gal k⟩
     intro a ha
     exact (Set.notMem_empty a (this.frontier_eq ▸ ha)).elim) continuous_const continuous_const
-theorem dl_mul_self_eq_one {A : Type} [Ring A] (g) : dl A k g * dl A k g = 1 := by unfold dl; split_ifs <;> simp
 def nu (l : ℕ) [Fact l.Prime] (k : Fld) (e : ℤ) (j : ℕ) (g : G) : Ql l := eps l g ^ e * dl _ k g ^ j
 theorem nu_mem {e j g} (h : g ∈ Gal k) : nu l k e j g = eps l g ^ e := by simp [nu, quadraticCharacter_of_mem h]
 theorem nu_chr (h : Plus F k) (e j) : IsChr (Gal F) (nu l k e j) :=

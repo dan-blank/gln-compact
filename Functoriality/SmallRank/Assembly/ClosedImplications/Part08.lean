@@ -1,4 +1,9 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
+import Functoriality.SmallRank.Assembly.EndTheorems.Part02
+import Functoriality.SmallRank.Assembly.CMFields.Main02
+import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.WeightMonodromyVariants
+import Functoriality.SmallRank.Statements.FontaineMazur.Main
+import Functoriality.SmallRank.GaloisRepresentations.ResiduallyIrreducible.Adequacy
+import Functoriality.SmallRank.EllipticCurves.Conductor.LevelEqualsConductor
 set_option linter.unusedSectionVars false
 section
 variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)

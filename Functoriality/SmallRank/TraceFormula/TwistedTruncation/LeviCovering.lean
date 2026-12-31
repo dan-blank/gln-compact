@@ -1,42 +1,5 @@
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.Defs
 section
-open NumberField Matrix Module MeasureTheory Filter Topology
-open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace TwistedTraceFormula
-namespace C
-variable {E : Type} [Field E] [NumberField E] {N : ℕ}
-structure AwayFromPlaceHypotheses [IsCMField E] (I : Finset ℕ) (w : AutomorphicRepresentationsGL.CP E) (R : ℝ) (t : ProductTestFunction₄ E N) : Prop where
-  sup : ∀ w', w' ≠ w → ∀ y, t.fi w' y ≠ 0 → memExpEntryBall R y
-  inv : ∀ w', w' ≠ w → ∀ g ∈ (SymmetricComplexGL N).K, inM I (g : Matrix (Fin N) (Fin N) ℂ) → ∀ y,
-    t.fi w' ((TwistedTraceFormula.thJ g)⁻¹ * y * g) = t.fi w' y
-  finite_support_condition : ∀ y, t.ff y ≠ 0 → lip (((1, 1), y) : AdelicGeneralLinear E N) ≤ R ∧ lip (((1, 1), y) : AdelicGeneralLinear E N)⁻¹ ≤ R
-  finite_invariance : ∀ k ∈ LeviMaximalCompact₃ E (N := N) I, ∀ y, t.ff ((thJ k).2⁻¹ * y * k.2) = t.ff y
-def LocalIntegrationByParts : Prop := DegreeInvariance → ∀ (h2 : DegreeSupermodularNorthcott), DegreeDuality → PolygonSymmetryOfKernelSupport → MahlerCompactness → ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (N : ℕ)
-  [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)] (I : Finset ℕ) (J : Subgroup (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))), IsThetaStableBreakSet N I → IsOpen (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) →
-  IsCompact (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) → ∃ C T1 : ℝ, ∀ (r : ℕ) (R B : ℝ) (w : AutomorphicRepresentationsGL.CP E) (ψ : GC N → Matrix (Fin N) (Fin N) ℂ)
-  (t : ProductTestFunction₄ E N) (G : (Fin (N / 2) → ℝ) → ℝ) (T : ℝ) (μ : Measure (AdelicLeviType E N I)) (α : AdelicLeviType E N I → ℝ)
-  (αQ : ℕ → AdelicLeviType E N I → ℝ) (β : ℕ → AdelicGeneralLinear E N → AdelicGeneralLinear E N), 1 ≤ R → 1 ≤ r → T1 * R ≤ T → μ.IsHaarMeasure →
-  Fld I ψ R r B → Reg J r B (t.upd w 0) → AwayFromPlaceHypotheses I w R t →
-  (∀ m : GC N, inM I (m : Matrix (Fin N) (Fin N) ℂ) → t.fi w m = dv ψ m) →
-  ContDiff ℝ (⊤ : ℕ∞) G → HasCompactSupport G →
-  (∀ m ∈ AdelicLevi₂ E (N := N) I, G (halfPolygonVector h2 m) ≠ 0 → standardFlagPolygonIndicator h2 I m = 1 → ∀ j ∈ I, T ≤ (adelicDegreeFunction h2 m).gap j + (adelicDegreeFunction h2 m).gap (N - j)) →
-  (∀ m ∈ AdelicLevi₂ E (N := N) I, ∀ i : Fin (N / 2), fderiv ℝ G (halfPolygonVector h2 m) (Pi.single i 1) ≠ 0 →
-    T ≤ (adelicDegreeFunction h2 m).gap ((i : ℕ) + 1) + (adelicDegreeFunction h2 m).gap (N - ((i : ℕ) + 1))) →
-  FdW ((RationalLeviTwoPowerGroup E (N := N) I).subgroupOf (AdelicLevi₂ E I)) α →
-  (∀ i, FdW ((RationalParabolicLeviTwoPowerGroup E (N := N) I (I ∪ {i, N - i})).subgroupOf (AdelicLevi₂ E I)) (αQ i)) →
-  (∀ i, IwP I (I ∪ {i, N - i}) (β i)) →
-  LevelIntegral I μ α (fun m => G (halfPolygonVector h2 m) * standardFlagPolygonIndicator h2 I m) t.fn id =
-    -∑ i : Fin (N / 2), if (i : ℕ) + 1 ∈ I then 0 else
-      LevelIntegral I μ (αQ (i + 1)) (fun m => fderiv ℝ G (halfPolygonVector h2 m) (Pi.single i 1) * standardFlagPolygonIndicator h2 (I ∪ {(i : ℕ) + 1, N - (i + 1)}) m)
-        (t.upd w fun y => lq ((i : ℕ) + 1) (ψ y)).fn (β ((i : ℕ) + 1))
-end C
-end TwistedTraceFormula
-end
-end
-section
 open NumberField Matrix Module
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
@@ -47,7 +10,6 @@ namespace FundamentalDomainFolding
 variable {N : ℕ}
 section mat
 variable {R : Type} [CommRing R] {I : Finset ℕ}
-theorem blockTriangular_iff_blockIndex {x : Matrix (Fin N) (Fin N) R} : isBlockUpperTriangularFor I x ↔ x.BlockTriangular (bk I) := Iff.rfl
 theorem blockDiagonal_iff_blockTriangular {x : Matrix (Fin N) (Fin N) R} :
     isBlockDiagonalFor I x ↔ x.BlockTriangular (bk I) ∧ x.BlockTriangular (OrderDual.toDual ∘ bk I) := by
   constructor

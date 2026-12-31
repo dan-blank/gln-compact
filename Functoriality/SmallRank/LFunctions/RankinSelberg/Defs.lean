@@ -405,8 +405,6 @@ theorem blockEmbedding_mul_adelicBlockElement (h : n ≤ m) (g g' : G K n) (x : 
 theorem adelicBlockElement_mul_blockEmbedding (h : n ≤ m) (g : G K n) (x : Fin j → Fin n → AdeleRingProduct K) :
     adelicBlockElement m 1 x * em h g = adelicBlockElement m g fun a => act (x a) g := isClosedEmbedding_jG.injective (by
   simp only [map_mul, jG_block_eq_emb_mul_lw h, toAdelicGL_blockEmbedding_eq, map_one, one_mul, lw_mul_emb]; rfl)
-theorem adelicBlockElement_zero (h : n ≤ m) (g : G K n) : adelicBlockElement m g (0 : Fin j → Fin n → AdeleRingProduct K) = em h g := isClosedEmbedding_jG.injective (by
-  rw [jG_block_eq_emb_mul_lw h, toAdelicGL_blockEmbedding_eq, show of (0 : Fin j → Fin n → AdeleRingProduct K) = 0 from rfl, lowerUnipotent_zero₃, mul_one])
 theorem continuous_lw_adelic (h : n ≤ m) : Continuous fun x : Fin j → Fin n → AdeleRingProduct K => lw h (of x) :=
   have c : Continuous fun x : Matrix (Fin j) (Fin n) (AdeleRingProduct K) => 1 + lM m x := by unfold lM; fun_prop
   Units.continuous_iff.2 ⟨c, c.comp (continuous_neg (G := Matrix (Fin j) (Fin n) (AdeleRingProduct K)))⟩
@@ -427,9 +425,6 @@ theorem cp_block_eq_blk (h : n ≤ m) (v : Pl K) (g : G K n) (x : Fin j → Fin 
   rw [cp_snd_eq_map_jG, adelicBlockElement, jG_tG_eq_self, map_blockElement _ h, ← cp_snd_eq_map_jG]; rfl
 theorem cp_em_eq_emb (h : n ≤ m) (v : Pl K) (g : G K n) : cp v (em h g).2 = emb h (cp v g.2) := by
   rw [cp_snd_eq_map_jG, toAdelicGL_blockEmbedding_eq, emb_map, ← cp_snd_eq_map_jG]
-theorem cp_em_eq_blk (h : n ≤ m) (v : Pl K) (g : G K n) (x : Fin 0 → Fin n → AdelicSymplecticBasics.Fv K v) :
-    cp v (em h g).2 = AutomorphicRepresentationsGL.blk m (cp v g.2) x := by
-  rw [← adelicBlockElement_zero (j := 0), cp_block_eq_blk h]; congr 1; exact Subsingleton.elim _ _
 theorem cp_ratG_wm (h : n ≤ m) (v : Pl K) : cp v (rationalToAdelicGL₄ K _ (wm K m n)).2 = AutomorphicRepresentationsGL.partialLongWeylElement₂ m n v := by
   rw [cp_snd_eq_map_jG, jG_ratG_wm h, map_weylElement _ h]; rfl
 theorem fst_adelicBlockElement (h : n ≤ m) (g : G K n) (x : Fin j → Fin n → AdeleRingProduct K) :

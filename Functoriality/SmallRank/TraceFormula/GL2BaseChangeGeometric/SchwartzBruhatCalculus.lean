@@ -29,7 +29,6 @@ theorem sch_iff_isSchwartzBruhatWithBounds (Φ : AdelicRowVector K ι → ℂ) :
     refine ⟨L, L0, a, b, c, fun m N => ?_⟩
     obtain ⟨M, -, -, -, d⟩ := h m N
     exact ⟨M, fun p q => d m le_rfl p q⟩
-theorem jn_inf_fin (p : AdelicRowVector K ι) : jn (inf p) (fin p) = p := rfl
 theorem exists_nhds_zero_subset_natCast_mul_integral {L : ℕ} (L0 : 0 < L) : ∃ U ∈ 𝓝 (0 : FiniteAdeles₄ K), ∀ y ∈ U, ∃ c ∈ IntegralFiniteAdeles₃ K, y = L * c := by
   have hL : ((L : K)) ≠ 0 := by exact_mod_cast L0.ne'
   refine ⟨{y | algebraMap K (FiniteAdeles₄ K) (L : K)⁻¹ * y ∈ IntegralFiniteAdeles₃ K}, (isOpen_integralFiniteAdeles₄.preimage (continuous_const_mul _)).mem_nhds (by simp [zero_mem]), fun y hy => ⟨_, hy, ?_⟩⟩

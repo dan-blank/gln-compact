@@ -1,4 +1,3 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.Part03
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part04
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part26
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part27
@@ -121,10 +120,6 @@ open SymmetricPowerDeduction.Loc (ParameterLFactorInv)
 open WeilDeligneTheory (ptV)
 noncomputable section
 namespace ModularityOverCMFields
-namespace PairFunctionalEquation₂
-open TotallyRealModularity TotallyRealModularity.ConstantTraceCosets
-variable {k : Fld} [NumberField k]
-end PairFunctionalEquation₂
 open TotallyRealModularity PairFunctionalEquation₂ SphericalUnramifiedParameter
 include hGA1 in
 theorem _root_.FurtherClosedImplications.PotentialModularityResults.conductor_away_two_three_cm_field (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (I : AutomorphicTensorProduct.In) (T : LocalLanglandsCorrespondence.ReciprocityTransport) (X2 : TotallyRealFunctoriality.X2) (mf : IsobaricModularityOverCMFields) (loz : Zz.LocalFactorIntegralJBad)
@@ -206,59 +201,4 @@ theorem _root_.FurtherClosedImplications.LocalGlobalAtP₂.localGlobal_at_p_of_t
   local_global_at_p_of_galois hH ArithmeticGroupCohomology.geoP ArithmeticGroupCohomology.neatLevelPGL₂ ArithmeticGroupCohomology.dCfinP (FurtherClosedImplications.AuxiliaryImplications.a2i_holds hGA1)
     (LocalGlobalTorsion.T.th2p_of_pglTwoSystemExists hl hd (ModularityOverCMFields.resOf ModularityOverCMFields.imIrr) pglTwo_system_exists B.congruent_characters_cohomology B.uOperator_invertible B.cohomology_base_change)
 end DerivedPatching
-end
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-namespace LocalGlobalTorsion
-namespace T
-include hGA1 htwistedSpectral in
-theorem _root_.FurtherClosedImplications.AttachedRepresentations.T.galois_eigenvector_statement_holds : GaloisIwahoriEigenvectorWeilRep := fun l _ ι F _ _ Pi r w P ϖ χ y U hUn hCoh hAtt hOv hlP hs hϖ hχ hy0 hy hU hunl =>
-  IwahoriEigenvector.ps_gen TameTaylorWilesSystems.jac TameTaylorWilesSystems.T.principalSeriesOfTraces_holds (FurtherClosedImplications.GaloisRepImplications.Top.galoisPrincipalSeriesSplit_holds₃ hGA1 htwistedSpectral) AutomorphicTensorProduct.TensorProductFromCohomology.global_property_holds ι F (by norm_num) Pi r w P ϖ χ y U hUn
-    ⟨⟨_, hCoh.2.2⟩, hCoh.2.1⟩ hAtt.1 hAtt.2.1 hAtt.2.2 hOv hlP hs hϖ hχ hy0 hy hU hunl
-include hGA1 htwistedSpectral in
-theorem _root_.FurtherClosedImplications.AttachedRepresentations.T.galoisIwahoriU1EigenvectorWeilRep_holds : GaloisIwahoriU1EigenvectorWeilRep := IwahoriEigenvector.galU1_of AutomorphicTensorProduct.TensorProductFromCohomology.global_property_holds (FurtherClosedImplications.AttachedRepresentations.T.galois_eigenvector_statement_holds hGA1 htwistedSpectral)
-end T
-end LocalGlobalTorsion
-end
-section
-variable (hGA1 : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hCoh : _root_.UnitarySimilitudeShimura.HasCoh) (hSBg : _root_.HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace ∧ _root_.HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) (hCRe : _root_.Crystallinity.GaloisRepAtSplitPlaces) (htwistedSpectral : _root_.TwistedTraceFormula.TwistedTraceIdentityCMField)
-open scoped Matrix Classical NumberField
-open IsDedekindDomain IsLocalRing CharactersWithLocalConditions LocalLiftingRing
-open AutomorphyLiftingStatement hiding Pl
-open TameTaylorWilesSystems TameTaylorWilesSystems.S1 NumberField
-open AutomorphicComparison (Rp GLv)
-open AutomorphicRepresentationsGL (Cusp)
-open UnitaryLift (cP)
-namespace LocalGlobalTorsion.T.LocalGlobalInterpolation
-noncomputable section
-open SymplecticTransfer SymplecticTransfer.LB
-open TameTaylorWilesSystems.IwahoriCharacters TameTaylorWilesSystems.IntegralUnitriangular₂ TameTaylorWilesSystems.DoubleCosetRepresentatives₅ TameTaylorWilesSystems.ParahoricBlocks TameTaylorWilesSystems.P1
-include hGA1 htwistedSpectral in
-theorem _root_.FurtherClosedImplications.AttachedRepresentations.T.LocalGlobalInterpolation.exists_attached_rep {l : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ) {F : Fld} [NumberField F] [IsCMField F] (Pi : Cusp F (Fin 4))
-    (hCoh : UnitaryTraceFormula.Coh 0 Pi) : ∃ r : Rep 4 (Ol l), IsAttachedGaloisRep ι Pi r := by
-  obtain ⟨r, h1, h2, -, h4⟩ := (FurtherClosedImplications.GaloisRepImplications.Top.galW hGA1 htwistedSpectral) F l ι 4 Pi (by norm_num) ⟨⟨_, hCoh.2.2⟩, hCoh.2.1⟩
-  exact ⟨r, h1, h2, h4⟩
-include hGA1 htwistedSpectral in
-theorem _root_.FurtherClosedImplications.AttachedRepresentations.T.LocalGlobalInterpolation.trIn {l : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ) (F : Fld) [NumberField F] [IsCMField F] (Pi : Cusp F (Fin 4))
-    (r : Rep 4 (Ol l)) (w : Pl F) (P : Ideal Zb) (χ : Fin 4 → Fv w → Ql l) (hUn : AutomorphicTensorProduct.IsUnramifiedCMField F) (hCoh : UnitaryTraceFormula.Coh 0 Pi)
-    (hAtt : IsAttachedGaloisRep ι Pi r) (hOv : TameTaylorWilesSystems.Ov w P) (hlP : (l : Zb) ∉ P) (hs : cP (E := F) w ≠ w)
-    (hχ : ∀ i, IsTameChar w (χ i)) (hreg : ∀ i j, i ≠ j → ∃ z, Valued.v z = 1 ∧ χ i z ≠ χ j z)
-    (hne : Iso (Pi.loc w).π (IwahoriSubgroup₃ w 4) (chB w (fun i => i.val) fun i z => ι (χ i z)) ≠ ⊥) :
-    ∀ g ∈ Ine P ⊓ Gal F, ∀ n : ℕ, ((gen r g).val ^ n).trace = ∑ i, χ i (rc w P g) ^ n := by
-  obtain ⟨ϖ, hϖ⟩ := TameTaylorWilesSystems.IntegralEigenvalues₂.exists_unif w
-  have hP := hOv.1
-  obtain rfl : (PolarisedDeformation.pt F P hP).v = w := place_eq_of_over hOv hP
-  obtain ⟨hgood, -⟩ := AutomorphicTensorProduct.TensorProductFromCohomology.global_property_holds F 4 Pi (PolarisedDeformation.pt F P hP).v (by norm_num)
-  obtain ⟨y, hy, hy0, u, hu⟩ := exists_iwahori_tame_eigenvector (PolarisedDeformation.pt F P hP) 4 (Pi.loc _) (fun i z => ι (χ i z)) ϖ hgood
-    (fun i => tame_map ι (hχ i)) hϖ hne
-  obtain ⟨c, -, X, hX, -⟩ := (FurtherClosedImplications.AttachedRepresentations.T.galoisIwahoriU1EigenvectorWeilRep_holds hGA1 htwistedSpectral) l ι F Pi r _ P ϖ χ y (ι.symm u) hUn hCoh hAtt hOv hlP hs hϖ hχ hy0 hy
-    (by rw [ι.apply_symm_apply]; exact hu) hreg
-  intro g hg n
-  rw [trace_pow_eq_trace_conj_pow X (gen r g) n]
-  have e := hX g hg
-  simp only [cj] at e
-  rw [Units.val_pow_eq_pow_val, e, Matrix.diagonal_pow, Matrix.trace_diagonal]
-  rfl
-end
-end LocalGlobalTorsion.T.LocalGlobalInterpolation
 end

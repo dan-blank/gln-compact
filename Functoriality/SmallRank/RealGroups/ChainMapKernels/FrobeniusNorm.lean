@@ -18,7 +18,6 @@ theorem fn_sq (X : M n) : fn X ^ 2 = ip X X := by
   rw [fn, ← real_inner_self_eq_norm_sq, inner_eq]; simp
 theorem fn_add (X Y : M n) : fn (X + Y) ≤ fn X + fn Y := by
   simp only [fn, map_add]; exact norm_add_le _ _
-theorem fn_neg (X : M n) : fn (-X) = fn X := by simp [fn]
 theorem fn_sub (X Y : M n) : fn (X - Y) ≤ fn X + fn Y := by
   simp only [fn, map_sub]; exact norm_sub_le _ _
 theorem fn_smul (c : ℝ) (X : M n) : fn (c • X) = |c| * fn X := by
@@ -839,7 +838,6 @@ def ctC : M N →L[ℝ] M N := LinearMap.toContinuousLinearMap
 def trC : M N →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
   { toFun := fun X => X.trace.re, map_add' := fun X Y => by simp [trace_add], map_smul' := fun c X => by simp [trace_smul] }
 theorem ctC_apply (X : M N) : ctC X = Xᴴ := rfl
-theorem trC_apply (X : M N) : trC X = X.trace.re := rfl
 def Tm (C X : M N) : ℝ := (C * (X * Xᴴ)).trace.re
 def TraceFormAtValue (C : M N) (x : GC N) : ℝ := Tm C x.val
 def TraceFormAtCompanion (C : M N) (x : GC N) : ℝ := Tm C (wv x)

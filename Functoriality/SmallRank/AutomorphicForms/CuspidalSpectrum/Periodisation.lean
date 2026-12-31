@@ -864,11 +864,6 @@ theorem mul_symm {X : Type} [MeasurableSpace X] {ν : Measure X} {r : X → ℝ}
 theorem inner_symm_of_isMul {g : d.g.H → ℝ} {M : (L2A d).E →L[ℂ] (L2A d).E} (h : IsMul d g M) (u v : (L2A d).E) :
     ⟪M u, v⟫_ℂ = ⟪u, M v⟫_ℂ :=
   mul_symm (h u) (h v)
-theorem hsPi {ι : Type} [Fintype ι] (R : PiLp 2 (fun _ : ι => (L2A d).E) →L[ℂ] PiLp 2 (fun _ : ι => (L2A d).E)) {β : ℝ} (b0 : 0 ≤ β)
-    (h : ∀ u q, ∀ᵐ x ∂d.g.μ.restrict d.g.D, ‖((R u q).1 : d.g.H → ℂ) x‖ ≤ β * ‖u‖) :
-    HilbertSchmidtNormSqLe R (Fintype.card ι * (β ^ 2 * (d.g.μ.restrict d.g.D).real Set.univ)) := by
-  have : IsFiniteMeasure (d.g.μ.restrict d.g.D) := ⟨by simpa using d.g.vol⟩
-  exact hsA (jS d.g.hD) (fun _ => rfl) R b0 h
 end glob
 end TwistedTraceFormula.S.CoordinatewiseAdjoints
 end

@@ -1,6 +1,6 @@
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.TraceExtension
 import Functoriality.SmallRank.EtaleCohomology.DworkFamilyAllRanks.ProjectiveHypersurfaces
-import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Main
+import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Theorems
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.Defs
 import Functoriality.SmallRank.Curves.MoretBailly.GaloisForm
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.LefschetzTraceFormula

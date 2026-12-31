@@ -140,9 +140,6 @@ theorem four_eq {ε1 ε2 : ℂ} (e1 : ε1 = 1 ∨ ε1 = -1) (e2 : ε2 = 1 ∨ ε
         tens S (S'.map (·⁻¹) + (S'.map (·⁻¹)).map Neg.neg) = tens T (T.map (·⁻¹) + (T.map (·⁻¹)).map Neg.neg) :=
       fun S S' hS hS' => tensor_add_map_neg_eq_of_sq hS (by rw [sq_inv, sq_inv, hS'])
     rw [key SX SX hX.2 hX.2, key SY SY hY.2 hY.2, key SX SY hX.2 hY.2, key SY SX hY.2 hX.2]
-theorem fam_card' {k : Fld} [NumberField k] (X Y : Isob k) (hX hY) [DecidablePred fun i => (UnitarityOfLifts.fam X Y hX hY i).Pole] :
-    (Finset.univ.filter fun i => (UnitarityOfLifts.fam X Y hX hY i).Pole).card = UnitarityOfLifts.N X Y := by
-  convert UnitarityOfLifts.fam_card X Y hX hY
 theorem sq_one {ε : ℂ} (h : ε ^ 2 = 1) : ε = 1 ∨ ε = -1 := by
   have : ε * ε = 1 := by rw [← sq]; exact h
   exact mul_self_eq_one_iff.1 this

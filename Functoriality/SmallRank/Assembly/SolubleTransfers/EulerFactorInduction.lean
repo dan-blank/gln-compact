@@ -653,6 +653,5 @@ section
 namespace SolubleTowers
 theorem artinIn : ArtinInside := artinInside (noInvR radical') indL
 theorem dedekindIn : DedekindInside := dedekindInside (noInvR radical') indL
-theorem main : BaseChange ∧ Towers ∧ Radical ∧ ArtinInside ∧ DedekindInside := ⟨baseChange, towers, radical', artinIn, dedekindIn⟩
 end SolubleTowers
 end

@@ -468,7 +468,6 @@ namespace RankinSelbergTheory.Main
 theorem sc : WhittakerModels.ScOf := S1.scOf
 theorem facEx : FacEx := WhittakerModels.facEx sc
 theorem conjugateRankinSelbergEntire₂ : ConjugateRankinSelbergEntire := Core0.conjugateRankinSelbergEntire_of_kirillovKernel sc A1.kirillovKernelEqualRank_holds
-theorem genDual : GenDual := Core0.genDual sc A1.kirillovDualProductForm_holds
 theorem js : JacquetShalikaBound₂ := Core0.js sc A1.kirillovKernelEqualRank_holds
 theorem part : Part := Core1.part sc A1.kirillovKernelEqualRank_holds
 theorem ent : Ent := Core1.ent sc A1.kirillovKernelEqualRank_holds

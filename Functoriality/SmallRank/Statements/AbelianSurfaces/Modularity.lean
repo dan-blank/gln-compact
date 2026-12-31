@@ -27,8 +27,4 @@ def Modular : Prop := ∃ S : RamanujanSelberg.RealIsobaricSum ℚ, S.rank = 4 �
     (∀ x, σ • x - x ^ Ideal.absNorm v.asIdeal ∈ P) → (n : 𝓞 Qbar) ∉ P → HasCharpoly A n σ f
 def PotentiallyAbelian : Prop := ∃ L : IntermediateField ℚ Qbar, FiniteDimensional ℚ L ∧
   ∀ σ ∈ L.fixingSubgroup, ∀ τ ∈ L.fixingSubgroup, ∀ x : Pts A, IsOfFinOrder x → act σ (act τ x) = act τ (act σ x)
-def HasRealEndomorphism : Prop := ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : K →+* ℝ) (u : A ⨯ pt K ⟶ A),
-  prod.lift 1 (𝟙 _) ≫ u = 1 ∧ ∀ n : ℤ, u ≠ prod.fst ^ n
-def S3 : Prop := ∀ (A : Over (Spec (.of ℚ))) [GrpObj A], IsAbelianSurface A → PotentiallyAbelian A → Modular A
-def RealEndomorphismSurfaceModularity : Prop := ∀ (A : Over (Spec (.of ℚ))) [GrpObj A], IsAbelianSurface A → HasRealEndomorphism A → Modular A
 end AbelianSurfaceModularity

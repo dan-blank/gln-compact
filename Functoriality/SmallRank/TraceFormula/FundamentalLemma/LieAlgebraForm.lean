@@ -535,15 +535,6 @@ theorem powerCoordinate_add (x y : AdjoinRoot Q) (i : ℕ) : cf hQ (x + y) i = c
 theorem powerCoordinate_smul (c : F) (y : AdjoinRoot Q) (i : ℕ) : cf hQ (c • y) i = c * cf hQ y i := by
   simp [cf, map_smul]
 
-theorem mk_modByMonicHom (y : AdjoinRoot Q) : AdjoinRoot.mk Q (AdjoinRoot.modByMonicHom hQ y) = y :=
-  AdjoinRoot.mk_leftInverse hQ y
-
-theorem cf_eq_zero_of_natDegree_le (y : AdjoinRoot Q) {i : ℕ} (hi : Q.natDegree ≤ i) : cf hQ y i = 0 := by
-  obtain ⟨P, rfl⟩ := AdjoinRoot.mk_surjective y
-  rw [powerCoordinate_mk]
-  refine coeff_eq_zero_of_degree_lt (lt_of_lt_of_le (degree_modByMonic_lt _ hQ) ?_)
-  rw [degree_eq_natDegree hQ.ne_zero]; exact_mod_cast hi
-
 theorem repr_eq (y : AdjoinRoot Q) (i : Fin Q.natDegree) : (AdjoinRoot.powerBasis' hQ).basis.repr y i = cf hQ y i :=
   AdjoinRoot.powerBasisAux'_repr_apply_to_fun hQ y i
 
@@ -581,16 +572,6 @@ theorem mem_monogenicOrder_adjoinRoot_iff (hI : HasIntegralCoefficients₂ Q) (y
         (⟨cf hQ y i, LatticeVolumeRatio.mem_integerRing_iff_norm_le_one₂.2 (h i)⟩ : oF F) • (AdjoinRoot.root Q) ^ (i : ℕ) := rfl
     rw [this]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-
-theorem mk_mem_monogenicOrder (hI : HasIntegralCoefficients₂ Q) {P : F[X]} (h : HasIntegralCoefficients₂ P) : AdjoinRoot.mk Q P ∈ MonogenicOrder (F := F) (AdjoinRoot.root Q) := by
-  rw [mem_monogenicOrder_adjoinRoot_iff hQ hI]; intro i; rw [powerCoordinate_mk]; exact hasIntegralCoefficients_modByMonic hQ hI h i
-
-theorem mul_mem_monogenicOrder_adjoinRoot (hI : HasIntegralCoefficients₂ Q) {x y : AdjoinRoot Q} (hx : x ∈ MonogenicOrder (F := F) (AdjoinRoot.root Q))
-    (hy : y ∈ MonogenicOrder (F := F) (AdjoinRoot.root Q)) : x * y ∈ MonogenicOrder (F := F) (AdjoinRoot.root Q) := by
-  have ix : HasIntegralCoefficients₂ (AdjoinRoot.modByMonicHom hQ x) := (mem_monogenicOrder_adjoinRoot_iff hQ hI x).1 hx
-  have iy : HasIntegralCoefficients₂ (AdjoinRoot.modByMonicHom hQ y) := (mem_monogenicOrder_adjoinRoot_iff hQ hI y).1 hy
-  rw [← mk_modByMonicHom hQ x, ← mk_modByMonicHom hQ y, ← map_mul]
-  exact mk_mem_monogenicOrder hQ hI (hasIntegralCoefficients_mul₂ ix iy)
 
 end UnitaryTraceFormula.HermitianClassLattices
 end

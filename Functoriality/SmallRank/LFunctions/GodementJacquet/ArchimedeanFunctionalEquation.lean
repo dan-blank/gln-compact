@@ -143,17 +143,6 @@ theorem godementJacquet_real_identity (μ : Measure (Mt ℝ n)) [μ.IsAddHaarMea
     rw [moment_real_character_eq_gamma _ (k a.rev) _ (psi_chR_eq (fun i => e i.rev) (fun i => -u i.rev) (oR _) a.rev), smul_smul, one_mul, mul_right_comm,
       inv_mul_cancel₀ (pow_ne_zero _ (neg_ne_zero.2 I_ne_zero)), one_mul, Fin.rev_rev, add_zero,
       show -u a + (n - 1) / 2 + (1 - s - (n + 1) / 2) = -(u a - 1 + s) - 1 by ring, show -(u a - 1 + s) - 1 + 1 = 1 - s - u a by ring]
-theorem gjR (μ : Measure (Mt ℝ n)) [μ.IsAddHaarMeasure] (e : Fin n → ℕ) (u : Fin n → ℂ) : ∃ ε : ℂ, ε ≠ 0 ∧ ∀ P : PP Unit n,
-    GodementJacquetEntireKernel μ (fun i => chR (e i) (u i)) (PolynomialGaussian τR P) (fun s => ∏ i, Gammaℝ (s + u i + (e i % 2 : ℕ)))
-      fun s => ε * ∏ i, Gammaℝ (1 - s - u i + (e i % 2 : ℕ)) := by
-  obtain ⟨σ, s1, s2⟩ := ex_σ u
-  refine ⟨_, mul_ne_zero (c_ne μ) (Finset.prod_ne_zero_iff.2 fun i (_ : i ∈ Finset.univ) =>
-    inv_ne_zero (pow_ne_zero (e i % 2) (neg_ne_zero.2 I_ne_zero))), fun P => ?_⟩
-  obtain ⟨m, z, l, hz, hl, H⟩ := godementJacquet_real_identity μ e u s1 s2 P
-  have := gj1 tauR μ P s1 hz hl H (differentiable_const 1) (fun s => (mul_one _).symm)
-    (Γ₁' := fun s => (∏ i, ((-I) ^ (e i % 2))⁻¹) * ∏ i, Gammaℝ (1 - s - u i + (e i % 2 : ℕ))) fun s => by
-      simp [dk, chR, Finset.prod_mul_distrib]
-  simpa only [← mul_assoc] using this
 theorem gammaReal_two_mul_eq_gammaComplex (x : ℂ) : Gammaℝ (2 * x) = Gammaℂ x * 2 ^ (x - 1) := by
   rw [Gammaℝ_def, Gammaℂ_def, show (2 * π : ℂ) = (2 : ℝ) * (π : ℝ) by simp, mul_cpow_ofReal_nonneg zero_le_two Real.pi_pos.le,
     cpow_sub _ _ two_ne_zero, show -(2 * x) / 2 = -x by ring, show 2 * x / 2 = x by ring, cpow_neg (2 : ℝ)]
@@ -198,29 +187,6 @@ theorem godementJacquet_complex_identity (μ : Measure (Mt ℂ n)) [μ.IsAddHaar
       inv_mul_cancel₀ (pow_ne_zero _ (neg_ne_zero.2 I_ne_zero)), one_mul, Fin.rev_rev, add_zero, Int.natAbs_neg,
       show -u a + (n - 1) / 2 + (1 - s - (n + 1) / 2) = -(u a - 1 + s) - 1 by ring,
       show -(u a - 1 + s) - 1 + ((k a).natAbs : ℂ) / 2 + 1 = 1 - s - u a + ((k a).natAbs : ℂ) / 2 by ring]
-theorem gjC (μ : Measure (Mt ℂ n)) [μ.IsAddHaarMeasure] (k : Fin n → ℤ) (u : Fin n → ℂ) : ∃ ε : ℂ, ε ≠ 0 ∧ ∀ P : PP Bool n,
-    GodementJacquetEntireKernel μ (fun i => chC (k i) (u i)) (PolynomialGaussian τC P) (fun s => ∏ i, Gammaℂ (s + u i + ((k i).natAbs : ℂ) / 2))
-      fun s => ε * ∏ i, Gammaℂ (1 - s - u i + ((k i).natAbs : ℂ) / 2) := by
-  obtain ⟨σ, s1, s2⟩ := ex_σ u
-  refine ⟨_, mul_ne_zero (c_ne μ) (Finset.prod_ne_zero_iff.2 fun i (_ : i ∈ Finset.univ) => mul_ne_zero
-    (inv_ne_zero (pow_ne_zero (k i).natAbs (neg_ne_zero.2 I_ne_zero))) (show (2 : ℂ) ^ (n : ℂ) ≠ 0 by simp)), fun P => ?_⟩
-  obtain ⟨m, z, l, hz, hl, H⟩ := godementJacquet_complex_identity μ k u s1 s2 P
-  have := gj1 tauC μ P s1 hz hl H (h := fun s => ∏ i, π * 2 ^ (s + u i + ((k i).natAbs : ℂ) / 2 - 1))
-    (Γ₁ := fun s => ∏ i, Gammaℂ (s + u i + ((k i).natAbs : ℂ) / 2))
-    (Differentiable.fun_finset_prod fun i _ => (Differentiable.const_cpow (by fun_prop) (.inl two_ne_zero)).const_mul _)
-    (fun s => by simp only [gammaReal_two_mul_eq_gammaComplex, ← Finset.prod_mul_distrib]; exact Finset.prod_congr rfl fun i _ => by ring)
-    (Γ₁' := fun s => (∏ i, ((-I) ^ (k i).natAbs)⁻¹ * 2 ^ (n : ℂ)) * ∏ i, Gammaℂ (1 - s - u i + ((k i).natAbs : ℂ) / 2)) fun s => by
-      rw [map_pow, ← inv_pow, ← Fin.prod_const]
-      simp only [gammaReal_two_mul_eq_gammaComplex, ← Finset.prod_mul_distrib]
-      refine Finset.prod_congr rfl fun i _ => ?_
-      have : (om ℂ (1 - s - (n + 1) / 2) ((dk ℂ : ℝ) : ℂ))⁻¹ * chC (k i) (u i) ((dk ℂ : ℝ) : ℂ) *
-          2 ^ (1 - s - u i + ((k i).natAbs : ℂ) / 2 - 1) = 2 ^ (n : ℂ) * 2 ^ (s + u i + ((k i).natAbs : ℂ) / 2 - 1) := by
-        rw [← cpow_add (n : ℂ) _ (two_ne_zero' ℂ)]
-        simp only [om_apply₂, chC, dk, finrank_real_complex]
-        simp [← cpow_neg, ← cpow_add _ _ (two_ne_zero' ℂ)]
-        congr 1; ring
-      linear_combination (((-I) ^ (k i).natAbs)⁻¹ * π * Gammaℂ (1 - s - u i + ((k i).natAbs : ℂ) / 2)) * this
-  simpa only [← mul_assoc] using this
 end RankinSelbergTheory.E1
 end
 end

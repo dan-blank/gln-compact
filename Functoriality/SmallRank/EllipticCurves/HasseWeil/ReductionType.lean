@@ -32,17 +32,6 @@ theorem r_id {A : Type*} [CommRing A] (U W D b2 b4 b6 c4 r : A) (uw6 : U ^ 6 * W
   linear_combination D * (-(18 * (b6 + 2 * r * b4 + r ^ 2 * b2 + 4 * r ^ 3) -
     (b2 + 12 * r) * (b4 + r * b2 + 6 * r ^ 2)) * uw6 - r * k4) + r * hd
 
-theorem eq_of_baseChange_eq [IsFractionRing R K] {V₁ V₂ : WeierstrassCurve R} (h : V₁.baseChange K = V₂.baseChange K) : V₁ = V₂ := by
-  have i := IsFractionRing.injective R K
-  have h1 := congrArg WeierstrassCurve.a₁ h
-  have h2 := congrArg WeierstrassCurve.a₂ h
-  have h3 := congrArg WeierstrassCurve.a₃ h
-  have h4 := congrArg WeierstrassCurve.a₄ h
-  have h6 := congrArg WeierstrassCurve.a₆ h
-  simp only [baseChange, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆] at h1 h2 h3 h4 h6
-  ext
-  exacts [i h1, i h2, i h3, i h4, i h6]
-
 variable [IsDomain R] [IsFractionRing R K]
 
 theorem rel_coef {V₁ V₂ : WeierstrassCurve R} {c : VariableChange K} (h : c • V₁.baseChange K = V₂.baseChange K)
@@ -254,223 +243,6 @@ end TotallyRealModularity.Zz
 end
 end
 section
-open NumberField Complex Filter Topology ArithmeticFunction LSeries Finset
-noncomputable section
-namespace TotallyRealModularity.HasseWeilCompletedLFunction
-open HasseBoundPowerSeries
-variable {F : Type} [Field F] [NumberField F] (W : WeierstrassCurve F)
-
-lemma gammaC_pow (n : ℕ) (s : ℂ) : Gammaℂ s ^ n = 2 ^ n * EllipticCompletedLFunction.gammaFactor n s := by
-  rw [EllipticCompletedLFunction.gammaFactor, Gammaℂ_def, ← mul_pow]; congr 1; ring
-
-lemma extends_offPoles {A : ℝ} (hA : 0 < A) {n : ℕ} {L Lc : ℂ → ℂ} (hL : Differentiable ℂ L)
-    (hLc : Differentiable ℂ Lc) (h : ∀ s : ℂ, 3 / 2 < s.re → Lc s = EllipticCompletedLFunction.completed A n L s) {s : ℂ}
-    (hs : EllipticCompletedLFunction.OffPoles s) : Lc s = EllipticCompletedLFunction.completed A n L s := by
-  have hA0 : (A : ℂ) ≠ 0 := by exact_mod_cast hA.ne'
-  have hp : (2 * (Real.pi : ℂ)) ≠ 0 := mul_ne_zero two_ne_zero (by exact_mod_cast Real.pi_ne_zero)
-  have e : (fun s => Lc s * (Gamma s)⁻¹ ^ n) =
-      fun s => (A : ℂ) ^ (s / 2) * ((2 * (Real.pi : ℂ)) ^ (-s)) ^ n * L s := by
-    have hG : Differentiable ℂ fun s => (Gamma s)⁻¹ ^ n := by
-      have := differentiable_one_div_Gamma
-      fun_prop
-    refine EllipticCompletedLFunction.entire_eq_of_halfPlane (hLc.mul hG)
-      (((differentiable_id.div_const 2).const_cpow (.inl hA0)).mul
-        ((differentiable_id.neg.const_cpow (.inl hp)).pow n) |>.mul hL) fun z hz => ?_
-    have hg : Gamma z ≠ 0 := Gamma_ne_zero (EllipticCompletedLFunction.offPoles_of_re_pos (by linarith))
-    have k : ((2 * (Real.pi : ℂ)) ^ (-z) * Gamma z) ^ n * (Gamma z)⁻¹ ^ n =
-        ((2 * (Real.pi : ℂ)) ^ (-z)) ^ n := by
-      rw [← mul_pow, mul_assoc, mul_inv_cancel₀ hg, mul_one]
-    simp only [h z hz, EllipticCompletedLFunction.completed, EllipticCompletedLFunction.gammaFactor]
-    linear_combination ((A : ℂ) ^ (z / 2) * L z) * k
-  have this := congrFun e s
-  have k2 : Gamma s ^ n * (Gamma s)⁻¹ ^ n = 1 := by
-    rw [← mul_pow, mul_inv_cancel₀ (Gamma_ne_zero hs), one_pow]
-  simp only [EllipticCompletedLFunction.completed, EllipticCompletedLFunction.gammaFactor, mul_pow] at this ⊢
-  linear_combination (Gamma s ^ n) * this - Lc s * k2
-
-theorem completion_of {A : ℝ} {w : ℂ} {L Lc : ℂ → ℂ} (hL : Differentiable ℂ L)
-    (hLc : Differentiable ℂ Lc) (hA : 0 < A)
-    (hC : ∀ s : ℂ, 0 < s.re → Lc s = (A : ℂ) ^ (s / 2) * Gammaℂ s ^ Module.finrank ℚ F * L s)
-    (hFE : ∀ s, Lc (2 - s) = w * Lc s) :
-    EllipticCompletedLFunction.IsCompletion A (Module.finrank ℚ F) w L
-      (fun s => (2 ^ Module.finrank ℚ F : ℂ)⁻¹ * Lc s) := by
-  have h2 : (2 ^ Module.finrank ℚ F : ℂ) ≠ 0 := pow_ne_zero _ two_ne_zero
-  have hd : Differentiable ℂ fun s => (2 ^ Module.finrank ℚ F : ℂ)⁻¹ * Lc s := hLc.const_mul _
-  refine ⟨hd, fun s hs => extends_offPoles hA hL hd (fun z hz => ?_) hs, fun s => ?_⟩
-  · rw [hC z (by linarith), gammaC_pow, EllipticCompletedLFunction.completed]
-    field_simp
-  · have := hFE (2 - s)
-    rw [sub_sub_cancel] at this
-    simp only
-    rw [this]; ring
-
-lemma card_point_le {k : Type*} [Field k] [Finite k] (C : WeierstrassCurve k) :
-    Nat.card C.toAffine.Point ≤ Nat.card k ^ 2 + 1 := by
-  let f : C.toAffine.Point → Option (k × k) := fun P => match P with
-    | .zero => none
-    | .some x y _ => some (x, y)
-  have hf : Function.Injective f := by
-    rintro (_ | ⟨x, y, h⟩) (_ | ⟨x', y', h'⟩) e
-    · rfl
-    · simp [f] at e
-    · simp [f] at e
-    · simp only [f, Option.some.injEq, Prod.mk.injEq] at e
-      obtain ⟨rfl, rfl⟩ := e
-      rfl
-  have := Nat.card_le_card_of_injective f hf
-  rw [Finite.card_option, Nat.card_prod] at this
-  nlinarith
-
-lemma roots_bd {x r α β : ℂ} (h1 : α + β = x) (h2 : α * β = r) : ‖α‖ ≤ ‖x‖ + ‖r‖ + 1 := by
-  have e : α ^ 2 = x * α - r := by rw [← h1, ← h2]; ring
-  have n : ‖α‖ ^ 2 ≤ ‖x‖ * ‖α‖ + ‖r‖ := by
-    rw [← norm_pow, e, ← norm_mul]; exact norm_sub_le _ _
-  by_contra c
-  nlinarith [norm_nonneg α, norm_nonneg x, norm_nonneg r]
-
-lemma roots_ex (x r : ℂ) : ∃ α β : ℂ, α + β = x ∧ α * β = r := by
-  obtain ⟨d, hd⟩ := IsAlgClosed.exists_pow_nat_eq (x ^ 2 - 4 * r) (n := 2) two_pos
-  exact ⟨(x + d) / 2, (x - d) / 2, by ring, by linear_combination (-1 / 4) * hd⟩
-
-lemma a_bd (v : Pl F) : |(a W v : ℝ)| ≤ (q v : ℝ) ^ 2 + 1 := by
-  have hq := q2 v
-  have : Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers F)) :=
-    Nat.finite_of_card_ne_zero (by rw [cq]; omega)
-  have hc := card_point_le ((minEq W v).reduction (v.adicCompletionIntegers F))
-  rw [cq] at hc
-  have hc' : (Nat.card ((minEq W v).reduction (v.adicCompletionIntegers F)).toAffine.Point : ℝ) ≤
-      (q v : ℝ) ^ 2 + 1 := by exact_mod_cast hc
-  have h2 : (2 : ℝ) ≤ q v := by exact_mod_cast hq
-  have h0 : (0 : ℝ) ≤ Nat.card ((minEq W v).reduction (v.adicCompletionIntegers F)).toAffine.Point :=
-    Nat.cast_nonneg _
-  simp only [a]
-  push_cast
-  rw [abs_le]
-  constructor <;> nlinarith
-
-lemma exists_localFactor_roots_norm_le (v : Pl F) : ∃ α β : ℂ, (ps W v).map (Int.castRingHom ℂ) = geo α * geo β ∧
-    ‖α‖ ≤ 2 * (q v : ℝ) ^ 2 ∧ ‖β‖ ≤ 2 * (q v : ℝ) ^ 2 := by
-  have h2 : (2 : ℝ) ≤ q v := by exact_mod_cast q2 v
-  by_cases g : Good W v
-  · obtain ⟨α, β, e1, e2⟩ := roots_ex (a W v : ℂ) (q v : ℂ)
-    have hb : ‖(a W v : ℂ)‖ + ‖(q v : ℂ)‖ + 1 ≤ 2 * (q v : ℝ) ^ 2 := by
-      have := a_bd W v
-      rw [Complex.norm_natCast, Complex.norm_intCast]
-      nlinarith
-    refine ⟨α, β, ?_, (roots_bd e1 e2).trans hb,
-      (roots_bd ((add_comm _ _).trans e1) ((mul_comm _ _).trans e2)).trans hb⟩
-    unfold ps WeierstrassCurve.localPowerSeries WeierstrassCurve.localPolynomial
-    split_ifs with g0 g1 g2
-    · rw [cq]
-      exact map_inv (a W v) (q v) (by simpa using e1) (by simpa using e2)
-    all_goals exact (g0 g).elim
-  · obtain ⟨α, β, e, h1, h3, -, -⟩ := loc W v fun h => (g h).elim
-    have hs : √(q v : ℝ) ≤ 2 * (q v : ℝ) ^ 2 := by
-      have : √(q v : ℝ) ≤ q v := Real.sqrt_le_iff.2 ⟨by linarith, by nlinarith⟩
-      nlinarith
-    exact ⟨α, β, e, h1.trans hs, h3.trans hs⟩
-
-lemma euler_coeff {α β : Pl F → ℂ} (h : ∀ v, (ps W v).map (Int.castRingHom ℂ) = geo (α v) * geo (β v))
-    (n : ℕ) : ∀ᶠ T in atTop, (∏ v ∈ T, (ofPowerSeries (q v) (geo (α v)) *
-      ofPowerSeries (q v) (geo (β v)) : ComplexArithmeticFunction)) n = (W.LFunction : ComplexArithmeticFunction) n := by
-  have : Northcott (q : Pl F → ℕ) := ⟨fun b => (Ideal.finite_setOfPred_absNorm_le b).preimage
-    (f := fun v : Pl F => v.asIdeal) fun _ _ _ _ h => IsDedekindDomain.HeightOneSpectrum.ext h⟩
-  filter_upwards [tendsTo_eulerProduct_ofPowerSeries q (ps W)
-    (fun v => by simp [ps, WeierstrassCurve.localPowerSeries]) n] with T hT
-  rw [intCoe_apply, LFunction_eq_eulerProduct, ← hT, ← intCoe_apply, coe_prod]
-  simp only [coe_ps (Nat.lt_of_succ_le (q2 _)), h, map_mul]
-
-lemma summable_five : LSeriesSummable ((↑) ∘ W.LFunction) 5 := by
-  choose α β h ha hb using exists_localFactor_roots_norm_le W
-  have hq' : ∀ v : Pl F, (2 : ℝ) ≤ q v := fun v => by exact_mod_cast q2 v
-  let ρ : Pl F → ℝ := fun v => 2 * (q v : ℝ) ^ (-3 : ℝ)
-  have e3 : ∀ v : Pl F, (q v : ℝ) ^ (-3 : ℝ) = ((q v : ℝ) ^ 3)⁻¹ := fun v => by
-    rw [Real.rpow_neg (by linarith [hq' v])]; norm_cast
-  have r1 : ∀ v, ρ v ≤ 1 / 2 := fun v => by
-    have : ((q v : ℝ) ^ 3)⁻¹ ≤ (2 ^ 3 : ℝ)⁻¹ := inv_anti₀ (by norm_num) (by gcongr; exact hq' v)
-    simp only [ρ, e3]
-    norm_num at this ⊢
-    linarith
-  have r2 : ∀ v (x : ℂ), ‖x‖ ≤ 2 * (q v : ℝ) ^ 2 → ‖x * (q v : ℂ) ^ (-(5 : ℂ))‖ ≤ ρ v := fun v x hx => by
-    have hp : (0 : ℝ) < q v := by linarith [hq' v]
-    rw [norm_mul, nq]
-    refine (mul_le_mul_of_nonneg_right hx (by positivity)).trans_eq ?_
-    have : (5 : ℂ).re = 5 := by norm_num
-    simp only [ρ, this]
-    rw [e3, Real.rpow_neg hp.le, show (5 : ℝ) = ((5 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    field_simp
-  have r3 : Summable ρ := ((DirichletSeriesPositivity.ideal_summable F (s := 3) (by norm_num)).comp_injective
-    (i := fun v : Pl F => v.asIdeal) fun _ _ h => IsDedekindDomain.HeightOneSpectrum.ext h).mul_left 2
-  have hq : ∀ v : Pl F, 1 < q v := q2
-  have ba := fun v => bd_geo (s := 5) (hq v) (r2 v _ (ha v)) (r1 v)
-  have bb := fun v => bd_geo (s := 5) (hq v) (r2 v _ (hb v)) (r1 v)
-  have hF : ∀ v, Bd 5 (ofPowerSeries (q v) (geo (α v)) * ofPowerSeries (q v) (geo (β v)) - 1)
-      (6 * ρ v) := fun v => ((ba v).mul_sub (bb v)).mono (by nlinarith [r1 v, (ba v).nn])
-  have hu : Summable fun v => 6 * ρ v := r3.mul_left 6
-  have hB : Bd 5 (W.LFunction : ComplexArithmeticFunction) (Real.exp (∑' v, 6 * ρ v)) := fun A => by
-    obtain ⟨T, hT⟩ := ((eventually_all_finset A).2 fun n _ => euler_coeff W h n).exists
-    refine le_trans (le_of_eq (sum_congr rfl fun n hn => ?_)) (((bd_prod hF T).of_sub.mono ?_) A)
-    · simp only [term, hT n hn]
-    · simpa using hu.sum_le_tsum T fun v _ => (hF v).nn
-  exact hB.sm
-
-lemma coeff_one : W.LFunction 1 = 1 := by
-  classical
-  have : Northcott (q : Pl F → ℕ) := ⟨fun b => (Ideal.finite_setOfPred_absNorm_le b).preimage
-    (f := fun v : Pl F => v.asIdeal) fun _ _ _ _ h => IsDedekindDomain.HeightOneSpectrum.ext h⟩
-  obtain ⟨T, hT⟩ := (tendsTo_eulerProduct_ofPowerSeries q (ps W)
-    (fun v => by simp [ps, WeierstrassCurve.localPowerSeries]) 1).exists
-  rw [LFunction_eq_eulerProduct, ← hT]
-  clear hT
-  induction T using Finset.induction_on with
-  | empty => simp
-  | insert v T hv ih =>
-    rw [prod_insert hv, ArithmeticFunction.mul_apply_one, ofPowerSeries_apply_one, ih]
-    simp [ps, WeierstrassCurve.localPowerSeries]
-
-theorem summable_of_entire {L : ℂ → ℂ} (hL : Differentiable ℂ L)
-    (h : ∀ s : ℂ, 3 / 2 < s.re → L s = W.LSeries s) {s : ℂ} (hs : 3 / 2 < s.re) :
-    LSeriesSummable ((↑) ∘ W.LFunction) s := by
-  by_contra hn
-  set f : ℕ → ℂ := (↑) ∘ W.LFunction with hf
-  have z : ∀ z : ℂ, 3 / 2 < z.re → z.re < s.re → L z = 0 := fun z h1 h2 => by
-    rw [h z h1]
-    exact LSeries.eq_zero_of_not_LSeriesSummable _ _ fun c => hn (c.of_re_le_re h2.le)
-  have hz : L = 0 := by
-    have hfa : AnalyticOnNhd ℂ L Set.univ := fun z _ => hL.analyticAt z
-    have hga : AnalyticOnNhd ℂ (0 : ℂ → ℂ) Set.univ := fun z _ => analyticAt_const
-    have ho : IsOpen {z : ℂ | 3 / 2 < z.re ∧ z.re < s.re} :=
-      (isOpen_lt continuous_const continuous_re).inter (isOpen_lt continuous_re continuous_const)
-    refine hfa.eq_of_eventuallyEq hga (z₀ := (((3 / 2 + s.re) / 2 : ℝ) : ℂ)) ?_
-    filter_upwards [ho.mem_nhds (show _ ∈ {z : ℂ | 3 / 2 < z.re ∧ z.re < s.re} by
-      simp only [Set.mem_ofPred_eq, ofReal_re]; constructor <;> linarith)] with w hw
-    exact z w hw.1 hw.2
-  have ev : (fun x : ℝ => LSeries f x) =ᶠ[atTop] 0 := by
-    filter_upwards [eventually_gt_atTop 2] with x hx
-    have := h x (by simp only [ofReal_re]; linarith)
-    rw [hz] at this
-    exact this.symm
-  rcases LSeries_eventually_eq_zero_iff'.1 ev with h1 | h1
-  · have := h1 1 one_ne_zero
-    simp [hf, coeff_one] at this
-  · have := (summable_five W).abscissaOfAbsConv_le
-    rw [h1] at this
-    simp at this
-
-end TotallyRealModularity.HasseWeilCompletedLFunction
-
-namespace TotallyRealModularity
-
-theorem hasseWeil_textbook_of_main (h : HasseWeilTotallyReal) : EllipticCompletedLFunction.Main := by
-  intro F _ _ _ E _
-  obtain ⟨L, Lc, A, w, hL, hLc, hA, hw, hLS, hC, hFE⟩ := h F E
-  exact ⟨L, ⟨hL, fun s hs => ⟨HasseWeilCompletedLFunction.summable_of_entire E hL hLS hs, hLS s hs⟩⟩, A, w, _, hA, hw,
-    HasseWeilCompletedLFunction.completion_of hL hLc hA hC hFE⟩
-
-end TotallyRealModularity
-end
-end
-section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Complex
 open AutomorphicRepresentationsGL (Cusp Hecke)
@@ -489,14 +261,9 @@ def PotentiallyGoodReduction : Prop := ∀ (k : Fld) (W : WeierstrassCurve Qb) (
     ∃ a, EllipticTateModule.GoodAt K W P a
 def NeronOggShafarevichPotentiallyGood : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[l]) (P : Ideal Zb),
   EllipticTateModule.IsEllipticCurveOver k W → EllipticTateModule.Tate k W e ρ → P.IsMaximal → (l : Zb) ∉ P → IsJIntegralAt W P → Unram k P ρ → ∃ a, EllipticTateModule.GoodAt k W P a
-def TotallyRealFieldWithFrobenius : Prop := ∀ (k : Fld) [NumberField k] [IsTotallyReal k] (P : Ideal Zb) (g : G) (N : Fld) (d : ℕ), P.IsMaximal →
-  IsFrob k P g → FiniteDimensional ℚ N → GalOver k N → 0 < d → ∃ K : Fld, k ≤ K ∧ FiniteDimensional ℚ K ∧
-    IsTotallyReal K ∧ IsFrob K P (g ^ d) ∧ GaloisComparison.qq K P = GaloisComparison.qq k P ^ d ∧ Ine P ⊓ Gal K ≤ Gal N
 def LocalFactorIntegralJ : Prop := ∀ (k : Fld) [NumberField k] [IsTotallyReal k] (W : WeierstrassCurve k) [W.IsElliptic] (π : Cusp k (Fin 2)),
   QuaternionJacquetLanglands.IsWeightTwo π → (∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v) → ∀ v, IsJIntegralAt₂ W v → ¬ Good W v →
     ¬ (minEq W v).HasMultiplicativeReduction (v.adicCompletionIntegers k) ∧ ∀ s, ParameterLFactorInv (Cusp.par (ptV k v) π) s = 1
-def LocZOf : Prop := ModularityTotallyRealSubfields → TotallyRealAndCMFunctoriality.FunctorialityTheorems → TotallyRealFieldWithFrobenius → PotentiallyGoodReduction → NeronOggShafarevichPotentiallyGood → EllipticTateModule.T.TateModuleExistence → EllipticTateModule.T.TateModuleGoodReduction → EllipticTateModule.T.MinimalModelComparison → LocalFactorIntegralJ
-def HasseWeilIntegralJAssembly : Prop := ModularityTotallyRealSubfields → WeightTwoFunctionalEquation → LocalFactorIntegralJ → CentralCharacterFromSatake → GoodModelsExist → GTr → RamanujanSelberg.Tr → RamanujanSelberg.Mod → HasseWeilPotentiallyGoodReduction
 end TotallyRealModularity
 end
 end
@@ -507,13 +274,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open PolarisedDeformation (pt Sph UnramifiedWithFrobeniusCharpoly Big Lrg)
 noncomputable section
 namespace TotallyRealModularity
-def StU : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K E₀ : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (U : Set (Ideal Zb))
-  (π : Cusp K (Fin 2)) (R : Rep 2 (Ol l)), IsAdmissibleBasePair K E₀ → Lrg C l (K ⊔ E₀) → IsAuxiliaryLevelSet l K E₀ U → Lev U π → IsRep (Gal K) R →
-  Big (K ⊔ E₀) (red R) → (∀ P ∈ U, ∀ g ∈ loc K P, red R g = 1) →
-  (∃ B : Finset ℕ, ∀ P hP, Off B P → P ∉ U → UnramifiedWithFrobeniusCharpoly ι K P R (hp2 π P hP)) →
-  (∃ P hP, P ∉ U ∧ (l : Zb) ∉ P ∧ ¬ loc K P ≤ Gal E₀ ∧ Sph π P ∧ (hp2 π P hP).coeff 1 ≠ 0) →
-  ∀ P ∈ U, ∀ hP : P.IsMaximal, (Sph π P → Unram K P R) ∧ ∀ c : ℂ, RamanujanSelberg.IsUOperatorEigenvalue (π.loc (pt K P hP).v) 1 c →
-    ∃ c₀ : Ol l, ι (c₀ : Ql l) = c ∧ ‖(c₀ : Ql l) - 1‖ < 1
 def TotallyRealFieldWithFrobeniusPower : Prop := ∀ (k : Fld) [NumberField k] [IsTotallyReal k] (P : Ideal Zb) (g : G) (N : Fld) (d : ℕ), P.IsMaximal →
   g ∈ Gal k → (∀ x : Zb, g • x - x ^ (GaloisComparison.qq k P ^ d) ∈ P) → FiniteDimensional ℚ N → GalOver k N → 0 < d →
   ∃ K : Fld, k ≤ K ∧ FiniteDimensional ℚ K ∧ IsTotallyReal K ∧ IsFrob K P g ∧ GaloisComparison.qq K P = GaloisComparison.qq k P ^ d ∧

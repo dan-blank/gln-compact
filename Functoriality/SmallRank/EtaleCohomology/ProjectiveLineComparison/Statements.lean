@@ -1148,8 +1148,6 @@ def zv (t : Pl K) : ℂ := t.cv (zc K)
 theorem zv_eq_of_z_eq {t : Pl K} {c : ℂ} (h : t.z = (c : OnePoint ℂ)) : zv t = c := PlaceValueArithmetic₂.cv_eq_of_val_eq h
 open Classical in
 def sf (U : Set ℂ) (σ : U → Pl K) (F : Pl K → ℂ) (c : ℂ) : ℂ := if h : c ∈ U then F (σ ⟨c, h⟩) else 0
-theorem hol_iff (W : Set ℂ) (F : Pl K → ℂ) : HolOn K W F ↔ ∀ (U : Set ℂ) (σ : U → Pl K), IsOpen U → U ⊆ W →
-    Continuous σ → (∀ c, (σ c).z = ((c : ℂ) : OnePoint ℂ)) → DifferentiableOn ℂ (sf U σ F) U := Iff.rfl
 theorem ev_sub {U : Set ℂ} {c : ℂ} (hc : c ∈ U) {P : U → Prop} (h : ∀ᶠ x in 𝓝 (⟨c, hc⟩ : U), P x) :
     ∀ᶠ c' in 𝓝 c, ∀ h' : c' ∈ U, P ⟨c', h'⟩ := by
   rw [nhds_subtype_eq_comap, eventually_comap] at h
@@ -1302,8 +1300,6 @@ theorem rootUnity_isPrimitiveRoot {d : ℕ} (hd : 0 < d) : IsPrimitiveRoot (root
   unfold rootUnity; exact Complex.isPrimitiveRoot_exp d hd.ne'
 theorem rootUnity_pow_eq_one {d : ℕ} (hd : 0 < d) : rootUnity d ^ d = 1 := (rootUnity_isPrimitiveRoot hd).pow_eq_one
 theorem norm_rootUnity {d : ℕ} (hd : 0 < d) : ‖rootUnity d‖ = 1 := (rootUnity_isPrimitiveRoot hd).norm'_eq_one hd.ne'
-theorem rootUnity_ne_zero {d : ℕ} (hd : 0 < d) : rootUnity d ≠ 0 := by
-  intro h; have := norm_rootUnity hd; rw [h, norm_zero] at this; exact zero_ne_one this
 theorem rootUnity_pow_mod {d : ℕ} (hd : 0 < d) (m : ℕ) : rootUnity d ^ (m % d) = rootUnity d ^ m := by
   conv_rhs => rw [← Nat.mod_add_div m d, pow_add, pow_mul, rootUnity_pow_eq_one hd, one_pow, mul_one]
 theorem rootUnity_pow_val_add {d : ℕ} (hd : 0 < d) (x y : ZMod d) : rootUnity d ^ (x + y).val = rootUnity d ^ x.val * rootUnity d ^ y.val := by

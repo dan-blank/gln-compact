@@ -295,9 +295,6 @@ theorem cohomologyPullback_id {q : ℤ} (c : ConstantCohomology M T q) : plb (Co
 theorem cohomologyPullback_zero {q : ℤ} (f : C(T', T)) : plb f (0 : ConstantCohomology M T q) = 0 :=
   map_zero ((DerivedArrowOver.cst (spc f) M).actLinearMap q q (by omega))
 
-theorem cohomologyPullback_sub {q : ℤ} (f : C(T', T)) (c c' : ConstantCohomology M T q) : plb f (c - c') = plb f c - plb f c' :=
-  map_sub ((DerivedArrowOver.cst (spc f) M).actLinearMap q q (by omega)) c c'
-
 theorem pullback_neg {q : ℤ} (f : C(T', T)) (c : ConstantCohomology M T q) : plb f (-c) = -plb f c :=
   map_neg ((DerivedArrowOver.cst (spc f) M).actLinearMap q q (by omega)) c
 

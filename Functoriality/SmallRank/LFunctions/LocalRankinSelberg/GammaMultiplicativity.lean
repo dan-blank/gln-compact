@@ -680,7 +680,6 @@ def cjR {G V W : Type} [Group G] [AddCommGroup V] [Module ℂ V] [AddCommGroup W
   map_one' := by ext1; simp
   map_mul' g h := by ext1; simp
 def πf (σ : ∀ i, Rp (GLv (β.B i) v)) (u : ℂ) : Representation ℂ (GG n v) (ParabolicInducedSpace β σ 0) := cjR (InducedTwistEquiv a σ u) (iZ a σ u).π
-theorem πf_E (u g f) : InducedTwistEquiv a σ u (πf a σ u g f) = (iZ a σ u).π g (InducedTwistEquiv a σ u f) := (InducedTwistEquiv a σ u).apply_symm_apply _
 theorem πf_val (u g f x) : (πf a σ u g f).1 x = Xs v u ^ (BlockParabolicHeight a (x * g) - BlockParabolicHeight a x) • f.1 (x * g) := by
   show Xs v (-u) ^ BlockParabolicHeight a x • Xs v u ^ BlockParabolicHeight a (x * g) • f.1 (x * g) = _
   rw [X_neg, smul_smul, ← zpow_add₀ (residueCardNegPow_ne_zero u), neg_add_eq_sub]
@@ -930,12 +929,6 @@ theorem ub (J : RankinSelbergGammaMultiplicative) (G : WeilDeligneTheory.GoodPsi
     convert Ld.quot_sh (-c) he using 1
     · exact poly_ext (v := x.v) fun s => by simp only [eval_prod, sh_X]; congr! 4; ring
     · funext s; rw [← zetaIntegral_shift, zero_sub, neg_neg]⟩
-def Drop : Prop := ∀ (x : WeilDeligneTheory.Pt) (ψ : AddChar x.K Circle) (n : ℕ) (β : Blocks n) (π : ∀ i, Rp (GLv (β.B i) x.v)),
-  Continuous ψ → ψ ≠ 1 → (∀ i, (π i).Good) → ∀ r2 : 2 ≤ β.r, BernsteinZelevinskyTheory.IsGenericRepresentation ψ (π ⟨0, by omega⟩).π →
-  ∃ (n2 : ℕ) (h : n2 < n) (β2 : Blocks n2) (hr : β2.r + 1 = β.r) (f : ∀ j : Fin β2.r, β2.B j ≃ β.B (j.succ.cast hr)),
-    ∀ W2 ∈ AutomorphicRepresentationsGL.Wh (parabolicProduct β2 fun j => reidx (f j) (π _)) ψ, ∀ R : ℤ, ∃ W ∈ AutomorphicRepresentationsGL.Wh (parabolicProduct β π) ψ, ∃ Φ : SchwartzBruhatSpace n2 x.v,
-      (∀ y, ‖y‖ ≤ qv x.v ^ R → Φ.1 y = 1) ∧
-        ∀ a : GG n2 x.v, W (emb h.le a) = W2 a * Φ.1 (eA n2 _ ᵥ* a.val) * nd (((n : ℂ) - n2) / 2) a
 theorem HasIrreducibleGenericBlocks.rv (h : HasIrreducibleGenericBlocks π ψ) : HasIrreducibleGenericBlocks (rπ π) ψ := fun k => ⟨good_reidx _ (good_dual₂ (h _).1),
   generic_fin_reindex _ (Fin.revPerm.trans (Fintype.equivFin _).symm) (inv_inv ψ ▸ Ld.gen_inv' (Ld.gen_th (h _).2))⟩
 theorem root_satisfiesTemperedBound (G : WeilDeligneTheory.GoodPsi x ψ) {ρ : Rp (GG n x.v)} {ρ' : Rp (GG m x.v)} (hn : 0 < n) (g : ρ.Good) (g' : ρ'.Good)

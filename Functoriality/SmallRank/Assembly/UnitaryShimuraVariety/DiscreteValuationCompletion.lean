@@ -2097,7 +2097,6 @@ namespace UnitaryShimuraModels.Done
 theorem clCalc : ClCalc := clCalc_of_bcEx bcEx_holds
 theorem clRigid : ClRigid := clRigid_of_bcEx bcEx_holds
 theorem rosCalc : RosatiCalculus := rosatiCalculus_of_clCalc clCalc
-theorem homExt : HomExt := homExt_of_bcEx bcEx_holds
 theorem moduliObjectBaseChange_holds : ModuliObjectBaseChange := moduliObjectBaseChange_of_homBaseChange bcEx_holds bcHom_holds
 theorem modEx : ModEx := moduliSchemeExists_of_hypotheses bcHom_holds isogOf_holds
 theorem relCalc : RelCalc := relCalc_holds rigid_holds₂ isogOf_holds factor_holds clCalc rosCalc

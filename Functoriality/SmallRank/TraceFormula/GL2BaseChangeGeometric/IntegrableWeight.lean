@@ -52,9 +52,6 @@ section glob
 variable (K : Type) [Field K] [NumberField K] (n M : ℕ)
 def ArchimedeanWeight (x : ArchimedeanGL₃ K n) : ℝ := (∏ w, aL ℝ n M (x.1 w)) * ∏ w, aL ℂ n M (x.2 w)
 def IntegralGLIndicator (z : GF K n) : ℝ := Set.indicator (AutomorphicRepresentationsGL.Loc.Kf K (Fin n) : Set (GF K n)) 1 z
-theorem zero_le_Aw (x : ArchimedeanGL₃ K n) : 0 ≤ ArchimedeanWeight K n M x :=
-  mul_nonneg (Finset.prod_nonneg fun _ _ => zero_le_aL_weight _ _ _ _) (Finset.prod_nonneg fun _ _ => zero_le_aL_weight _ _ _ _)
-theorem zero_le_Ki (z : GF K n) : 0 ≤ IntegralGLIndicator K n z := Set.indicator_nonneg (fun _ _ => zero_le_one) _
 instance lgPi (𝕜 : Type) [RCLike 𝕜] (W : Type) [Fintype W] : SimpleTraceFormula.LG (W → LocalHarmonicAnalysis.Lr.G 𝕜 n) := by constructor
 theorem unimodularHaar_pi (𝕜 : Type) [RCLike 𝕜] (W : Type) [Fintype W] : SimpleTraceFormula.IsTwoSidedHaarMeasure (Measure.pi fun _ : W => μG 𝕜 n) := by
   have := uhG 𝕜 n
@@ -357,14 +354,6 @@ instance ss0 {R : Type} [CommRing R] : Subsingleton (GL (Fin 0) R) := ⟨fun a b
 instance ssG : Subsingleton (G K 0) := inferInstanceAs (Subsingleton (((AutomorphicRepresentationsGL.RP K → GL (Fin 0) ℝ) × (AutomorphicRepresentationsGL.CP K → GL (Fin 0) ℂ)) × GL (Fin 0) (AutomorphicRepresentationsGL.FiniteAdeles₄ K)))
 instance ssX {A : Type} : Subsingleton (X A 0) := ⟨fun a b => funext fun i => by
   rcases i with ⟨a, -⟩ | a | a <;> exact a.elim0⟩
-theorem det_fin_zero_eq_one {R : Type} [CommRing R] (M : Matrix (Fin 0) (Fin 0) R) : M.det = 1 := Matrix.det_isEmpty
-theorem rationalCharValue_one (χ : AutomorphicRepresentationsGL.IdeleGroup₃ K →* ℂˣ) : rv1 χ (1 : K) = 1 := by
-  rw [rv1, dif_neg one_ne_zero]
-  have : Units.mk0 (1 : K) one_ne_zero = 1 := Units.ext rfl
-  rw [this, map_one, map_one, Units.val_one]
-theorem mu0 (C : UnitaryIdeleCharacterPair K) (x : G K 0) : C.mu x = 1 := by
-  rw [Subsingleton.elim x 1, UnitaryIdeleCharacterPair.mu, AutomorphicRepresentationsGL.adelicDet_one, map_one, map_one]; simp
-theorem regular_of_rank_zero (p : X K 0) : Reg p := ⟨by rw [D1, det_fin_zero_eq_one]; exact isUnit_one, by rw [D2, det_fin_zero_eq_one]; exact isUnit_one⟩
 instance ssO : Subsingleton (Orb K 0) := ⟨fun a b => by
   rw [← Quotient.out_eq a, ← Quotient.out_eq b]
   congr 1
@@ -373,47 +362,7 @@ instance ssQ : Subsingleton (AuxiliarySpace₂ K 0) := ⟨fun a b => by
   rw [← Quotient.out_eq a, ← Quotient.out_eq b]
   congr 1
   exact Subsingleton.elim _ _⟩
-theorem ts {α : Type} [Subsingleton α] (o : α) (f : α → ℂ) : ∑' x, f x = f o :=
-  tsum_eq_single o fun b hb => (hb (Subsingleton.elim _ _)).elim
-theorem sA0 (u : LocalHarmonicAnalysis.StrongMultiplicityOne₂.GG K 0) : LocalHarmonicAnalysis.StrongMultiplicityOne₂.sA u = 0 := by simp [LocalHarmonicAnalysis.StrongMultiplicityOne₂.sA, SymplecticTransfer.supA]
-theorem orbitSide_rank_zero (C : UnitaryIdeleCharacterPair K) (μ : Measure (G K 0)) θ (Φ : X (AdeleRingProduct K) 0 → ℂ) (pt : X (AdeleRingProduct K) 0) :
-    OrbitDeterminantSum C μ θ Φ = θ 1 * (μ.real Set.univ • Φ pt) := by
-  let o : Orb K 0 := Quotient.mk _ ⟨fun _ => 0, regular_of_rank_zero _⟩
-  rw [OrbitDeterminantSum, ts o, det_fin_zero_eq_one, Psi, D1, D2, det_fin_zero_eq_one, det_fin_zero_eq_one, rationalCharValue_one, rationalCharValue_one, one_mul, one_mul]
-  congr 1
-  have : ∀ x : G K 0, Φ (act (jG x) (toA o.out.1)) * C.mu x = Φ pt := fun x => by
-    rw [mu0, mul_one, Subsingleton.elim (act (jG x) (toA o.out.1)) pt]
-  simp only [this, integral_const]
-theorem unipotentPeriod_rank_zero (φ : GL (Fin 0) K → GL (Fin 0) (AdeleRingProduct K) → ℂ) (c₀ : ℂ) (h : ∀ a g, φ a g = c₀) : NN φ = c₀ := by
-  have q := (LocalHarmonicAnalysis.StrongMultiplicityOne₂.qV (F := K) (n := 0) 1).2.2.1
-  have q' : (LocalHarmonicAnalysis.StrongMultiplicityOne₂.νV 0 K 1).real (LocalHarmonicAnalysis.StrongMultiplicityOne₂.ColumnRadicalFundamentalDomain 0 K 1) = 1 := by rw [Measure.real, q]; rfl
-  have t : ∑' a : GL (Fin 0) K, c₀ = c₀ := ts 1 _
-  rw [NN]
-  simp only [h, sA0, AddChar.map_zero_eq_one, map_one, mul_one, t, setIntegral_const, q', one_smul]
-theorem traceIntegrand_rank_zero (C : UnitaryIdeleCharacterPair K) θ (Φ : X (AdeleRingProduct K) 0 → ℂ) (pt : X (AdeleRingProduct K) 0) (z : G K 0) (c : GL (Fin 0) K) : SumTIntegrand C θ Φ z c = θ 1 * Φ pt := by
-  rw [SumTIntegrand, mu0, det_fin_zero_eq_one, rationalCharValue_one, one_mul, one_mul]
-  refine unipotentPeriod_rank_zero _ _ fun a g => ?_
-  simp only [det_fin_zero_eq_one, div_one]
-  exact congrArg (fun x => θ 1 * Φ x) (Subsingleton.elim _ _)
-theorem traceIntegral_rank_zero (C : UnitaryIdeleCharacterPair K) (μ : Measure (G K 0)) D θ (Φ : X (AdeleRingProduct K) 0 → ℂ) (pt : X (AdeleRingProduct K) 0) (hD : RankinSelbergTheory.IsRationalFundamentalDomain 0 μ D) :
-    TT C μ D θ Φ = μ.real Set.univ • (θ 1 * Φ pt) := by
-  have e : ∀ z : G K 0, ∑' q : AuxiliarySpace₂ K 0, SumTIntegrand C θ Φ z q.out = θ 1 * Φ pt := fun z => by
-    rw [ts (Quotient.mk _ 1), traceIntegrand_rank_zero C θ Φ pt]
-  have hm : μ.real D = μ.real Set.univ := by
-    have : ∀ᵐ x ∂μ, x ∈ D := hD.ae_covers.mono fun x ⟨g, hg⟩ => by rwa [Subsingleton.elim (g • x) x] at hg
-    have h0 : D =ᵐ[μ] Set.univ := by
-      rw [ae_eq_univ]; exact ae_iff.1 this
-    rw [Measure.real, Measure.real, measure_congr h0]
-  rw [TT]
-  simp only [e, setIntegral_const, hm]
 end RowColumnOrbits
-open RowColumnOrbits in
-theorem rankZero_baseCase : RankZeroBaseCase := ⟨fun K _ _ C μ D θ Φ hμ hD => by
-  rw [orbitSide_rank_zero C μ θ Φ (fun _ => 0), traceIntegral_rank_zero C μ D θ Φ (fun _ => 0) hD]
-  simp only [Complex.real_smul]; ring, fun K _ _ j => by
-  haveI : SimpleTraceFormula.LG (G K j) := (SimpleTraceFormula.soft K j).lgA
-  obtain ⟨D, hD⟩ := RankinSelbergTheory.L2.exists_FD 0 (Measure.haar : Measure (G K j))
-  exact ⟨_, D, inferInstance, hD⟩⟩
 end CyclicBaseChange.E
 end
 end

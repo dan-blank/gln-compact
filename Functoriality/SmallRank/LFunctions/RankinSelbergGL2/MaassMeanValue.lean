@@ -40,7 +40,6 @@ theorem exists_decomposition_commuting_complexPlace (w : CP K) (g : G K n) : ∃
     simp
   rw [hj]
   exact Prod.ext (P.cm a _ hp).symm (by simp [hj])
-theorem continuous_complexPlaceInclusion_general (w : CP K) : Continuous (jC (ι := Fin n) (K := K) w) := continuous_complexPlaceEmbedding w
 theorem sphW {π : Cusp K (Fin 2)} {e : ℕ} {u₁ u₂ : ℂ} (hu : |(u₁ - u₂).re| < 1) (hM : MaassInf π e u₁ u₂) (D : Dat π)
     (h : D.s.re = 0) (w : CP K) : ∃ A : URep (GL (Fin 2) ℂ), HasSphericalVector A (ωs u₁ u₂) ∧ BoundedIntertwiners A (ur (tE D h)) (jC w) ≠ ⊥ := by
   obtain ⟨P, le, gk, m⟩ := hM.2 w
@@ -314,103 +313,6 @@ structure SphericalWhittakerFunction (π : Cusp K (Fin 2)) (ω : GL (Fin 2) ℂ 
   fix : ∀ v : CP K, ∀ k ∈ MaximalCompactGL ℂ 2, ∀ x, w (x * complexPlaceEmbedding₂ v k) = w x
   mv : ∀ (v : CP K) h x, ∫ k : MaximalCompactGL ℂ 2, w (x * complexPlaceEmbedding₂ v (k.1 * h)) ∂hm _ = ω h * w x
   wk : ∃ φ, IsSmoothBoundedCuspidal φ ∧ ∀ x, w x = PartialWhittakerCoefficient (χb K false) 1 φ (x, 1)
-theorem exW (F : FacEx) {π : Cusp K (Fin 2)} {e : ℕ} {u₁ u₂ : ℂ} (hu : π.Unitary) (hM : MaassInf π e u₁ u₂)
-    (hμ : |(u₁ - u₂).re| < 1) (hW : ∃ W₀, Adm false π W₀ ∧ ∀ v, W₀ v 1 = 1) : ∃ w, SphericalWhittakerFunction π (ωs u₁ u₂) w := by
-  obtain ⟨-, -, w₀, w₀c, w₀1, w₀N, hw₀⟩ := F K 2 π false two_pos hu
-  have F₀ := hw₀ π hu (same_self π)
-  obtain ⟨W₀, hW₀, W1⟩ := hW
-  obtain ⟨φ₀, m₀, s₀, e₀⟩ := F₀ W₀ hW₀
-  obtain ⟨D, h, -, -⟩ := exists_archimedeanWhittakerModel two_pos hu false (Measure.haar)
-  set E := tE D h
-  have hne : ∀ v : CP K, ∃ y, eKj E (jC v) (continuous_complexPlaceEmbedding v) y ≠ 0 := fun v => by
-    obtain ⟨A, S, hA⟩ := sphW hμ hM D h v
-    obtain ⟨y, y0, hy⟩ := (mvE E (jC v) (continuous_complexPlaceEmbedding v) (exists_decomposition_commuting_complexPlace v) S hA).2
-    exact ⟨y, by rwa [eKj_of_fix E _ _ hy]⟩
-  set l := (Finset.univ : Finset (CP K)).toList
-  have nd : l.Nodup := Finset.nodup_toList _
-  have ml : ∀ v, v ∈ l := fun v => Finset.mem_toList.2 (Finset.mem_univ v)
-  set T : ArchimedeanGL₃ K 2 → Op K 2 := fun x F => avL l (rtO x F)
-  have gT : ∀ x, GoodOp (T x) := fun x => RankinSelbergTheory.S1.GoodOp.comp (goodOp_iteratedAverage l) (goodOp_rightTranslate x)
-  have eqi : ∀ x (ψ : π.1), D.i ⟨rt x ψ.1, π.rinv x _ ψ.2⟩ = E.ρ x (D.i ψ) := fun x ψ => D.eqv x ψ
-  obtain ⟨x₀, hx₀⟩ : ∃ x, T x w₀ ≠ 0 := by
-    by_contra! hc
-    obtain ⟨z, hz⟩ := exists_QL_ne_zero D h hne l nd
-    have key : ∀ g : G K 2, IteratedCompactAverage D h l (E.ρ g (D.i ⟨φ₀, m₀⟩)) = 0 := fun g => by
-      set ψ := SymplecticTransfer.rt ((1, g.2) : G K 2) φ₀
-      have mψ : ψ ∈ π.1 := π.rinv _ _ m₀
-      have sψ : IsSmoothBoundedCuspidal ψ := (RankinSelbergTheory.L2.inv K 2 φ₀ s₀).2.2.1 _
-      have mψ' := (goodOp_rightTranslate (K := K) g.1).mem π hu ψ mψ sψ
-      have sψ' := (goodOp_rightTranslate (K := K) g.1).sc ψ sψ
-      have z0 : lift (T g.1) ψ = 0 := by
-        refine eq_zero_of_WK_eq_zero two_pos (additiveCharacter_property false) ((gT g.1).mem π hu ψ mψ sψ) fun g' => ?_
-        rw [(gT g.1).wk _ _ _ (additiveCharacter_property false) sψ]
-        have : PartialWhittakerCoefficient (χb K false) 1 ψ = fun g'' => pW w₀ W₀ (g'' * (1, g.2)) := by
-          funext g''; rw [show ψ = SymplecticTransfer.rt ((1, g.2) : G K 2) φ₀ from rfl, partialWhittakerCoefficient_rightTranslate₂, e₀]
-        rw [this]
-        have e3 : (fun g'' : G K 2 => pW w₀ W₀ (g'' * (1, g.2))) = SymplecticTransfer.rt ((1, g.2) : G K 2) (pW w₀ W₀) := rfl
-        have e4 : lift (T g.1) (pW w₀ W₀) = 0 := by rw [lift_pureWhittaker (gT g.1), hc g.1]; funext y; simp [pW]
-        have e5 : lift (T g.1) (SymplecticTransfer.rt ((1, g.2) : G K 2) (pW w₀ W₀)) = SymplecticTransfer.rt ((1, g.2) : G K 2) (lift (T g.1) (pW w₀ W₀)) := by
-          funext y; simp only [lift, SymplecticTransfer.rt, Prod.fst_mul, Prod.snd_mul, mul_one]; congr 1; funext y'; congr 1; ext <;> simp
-        rw [e3, e5, e4]; rfl
-      have i1 := embed_lift_iteratedAverage D h hu l mψ' sψ'
-      have i2 : D.i ⟨lift (rtO g.1) ψ, mψ'⟩ = E.ρ (g.1, 1) (D.i ⟨ψ, mψ⟩) := by
-        rw [← eqi]; congr 2; exact lift_rightTranslate g.1 ψ
-      have i3 : D.i ⟨ψ, mψ⟩ = E.ρ (1, g.2) (D.i ⟨φ₀, m₀⟩) := eqi _ ⟨φ₀, m₀⟩
-      have i4 : (⟨lift (avL l) (lift (rtO g.1) ψ), (goodOp_iteratedAverage l).mem π hu _ mψ' sψ'⟩ : π.1) = 0 :=
-        Subtype.ext (show lift (T g.1) ψ = 0 from z0)
-      rw [i4, map_zero, i2, i3, ← rep_mul_apply_complex] at i1
-      rw [show g = (g.1, 1) * (1, g.2) by ext <;> simp]
-      exact i1.symm
-    set W : Submodule ℂ E.E := { carrier := {x | ∀ g, IteratedCompactAverage D h l (E.ρ g x) = 0}
-                                 add_mem' := fun {a b} ha hb g => by rw [map_add, map_add, ha g, hb g, add_zero]
-                                 zero_mem' := fun g => by rw [map_zero, map_zero]
-                                 smul_mem' := fun c {a} ha g => by rw [map_smul, map_smul, ha g, smul_zero] }
-    have cl : IsClosed (W : Set E.E) := by
-      have : (W : Set E.E) = ⋂ g, {x | IteratedCompactAverage D h l (E.ρ g x) = 0} := by ext; simp [W]
-      rw [this]; exact isClosed_iInter fun g => isClosed_eq ((IteratedCompactAverage D h l).continuous.comp (E.ρ g).continuous) continuous_const
-    have φ0 : D.i ⟨φ₀, m₀⟩ ≠ 0 := fun e => by
-      have : (⟨φ₀, m₀⟩ : π.1) = 0 := D.inj (by rw [e, map_zero])
-      have c1 := congrFun e₀ 1
-      rw [show φ₀ = 0 from congrArg Subtype.val this] at c1
-      have : PartialWhittakerCoefficient (χb K false) 1 (0 : G K 2 → ℂ) 1 = 0 := by simp [PartialWhittakerCoefficient]
-      rw [this, show (1 : G K 2) = ((1 : ArchimedeanGL₃ K 2), (1 : GF K 2)) from rfl, pW_inl_of_apply_one w₀ W1, w₀1] at c1
-      exact one_ne_zero c1.symm
-    rcases E.irr W cl (fun g x hx g' => by show IteratedCompactAverage D h l (E.ρ g' (E.ρ g x)) = 0; rw [← rep_mul_apply_complex]; exact hx _) with e | e
-    · have : D.i ⟨φ₀, m₀⟩ ∈ W := key; rw [e] at this; exact φ0 this
-    · have := (e ▸ Submodule.mem_top : z ∈ W) 1
-      rw [map_one] at this; exact hz this
-  set w := T x₀ w₀
-  set φ₁ := lift (T x₀) φ₀
-  have m₁ : φ₁ ∈ π.1 := (gT x₀).mem π hu φ₀ m₀ s₀
-  have s₁ : IsSmoothBoundedCuspidal φ₁ := (gT x₀).sc φ₀ s₀
-  have e₁ : PartialWhittakerCoefficient (χb K false) 1 φ₁ = pW w W₀ := by rw [(gT x₀).wk _ _ _ (additiveCharacter_property false) s₀, e₀, lift_pureWhittaker (gT x₀)]
-  have ww : ∀ x, w x = PartialWhittakerCoefficient (χb K false) 1 φ₁ (x, 1) := fun x => by rw [e₁, pW_inl_of_apply_one w W1]
-  have fix₁ : ∀ v : CP K, ∀ k ∈ MaximalCompactGL ℂ 2, ∀ g, φ₁ (g * jC v k) = φ₁ g := fun v k hk g => by
-    simp only [φ₁, lift, T, Prod.fst_mul, Prod.snd_mul, complexPlaceInclusion_eq_arch, mul_one]
-    exact iteratedAverage_mul_maximalCompact l _ (ml v) hk g.1
-  refine ⟨w, ⟨hx₀, fac_op (T := T x₀) hu F₀ (gT x₀), ?_, fun u hu' g => ?_, fun v k hk x => iteratedAverage_mul_maximalCompact l _ (ml v) hk x, fun v h' x => ?_,
-    φ₁, s₁, ww⟩⟩
-  · have c := (continuous_partialWhittakerCoefficient (additiveCharacter_property false) s₁.cont 1).comp (continuous_id.prodMk (continuous_const (y := (1 : GF K 2))))
-    exact c.congr fun x => (ww x).symm
-  · exact iteratedAverage_left_equivariant l _ u g _ (rightTranslateOperator_left_equivariant x₀ w₀ u _ (w₀N u hu'))
-  ·
-    set T' : Op K 2 := fun F => maximalCompactAverage v (rtO (complexPlaceEmbedding₂ v h') F)
-    have gT' : GoodOp T' := RankinSelbergTheory.S1.GoodOp.comp (goodOp_maximalCompactAverage v) (goodOp_rightTranslate _)
-    have l1 : lift T' φ₁ = fun g => ωs u₁ u₂ h' * φ₁ g := by
-      funext g
-      obtain ⟨A, S, hA⟩ := sphW hμ hM D h v
-      rw [← mvF D h v S hA m₁ (fix₁ v) g h']
-      simp only [T', lift, maximalCompactAverage, rtO]
-      refine integral_congr_ae (.of_forall fun k => ?_)
-      simp only
-      congr 1; ext <;> simp [complexPlaceInclusion_eq_arch, mul_assoc]
-    have l2 := congrFun (gT'.wk (χb K false) 1 φ₁ (additiveCharacter_property false) s₁) ((x, 1) : G K 2)
-    rw [l1, partialWhittakerCoefficient_const_mul, e₁] at l2
-    rw [pW_inl_of_apply_one w W1] at l2
-    rw [l2]
-    simp only [lift, T', maximalCompactAverage, rtO, pW_inl_of_apply_one w W1]
-    refine integral_congr_ae (.of_forall fun k => ?_)
-    simp only [map_mul, mul_assoc]
 end RankinSelbergTheory.RankinSelbergArchimedeanGL2
 end
 end

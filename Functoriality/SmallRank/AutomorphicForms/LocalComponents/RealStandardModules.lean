@@ -376,42 +376,6 @@ theorem apply_eq_archimedeanConj_of_along (hJ : T.Conj) [IsCMField K] {e : GA K 
   · show (cjA 1, (e (1, h)).2) = _
     rw [map_one, c3]
 end AutomorphicRepresentationsGL.Loc
-namespace AutomorphicRepresentationsGL
-open Loc SymplecticTransfer
-theorem locInf (hF : FlathTheorem) (hL : Langlands) (hI : T.Inv) (hC : T.Cusps) (hA : T.HeckeAbs) : T.LocInf := by
-  intro K _ _ n π
-  obtain ⟨c1, -, -, c4, -⟩ := hC K n π
-  have su : Function.Surjective (adelicStarHom (K := K) (n := n)) := Function.RightInverse.surjective Loc.adelicStar_adelicStar
-  have d1 : ∀ φ ∈ π.1, φ ∘ adelicStarHom ∈ π.dual.1 := fun φ h => (orElse_val π c1).ge ⟨φ, h, rfl⟩
-  have d2 : ∀ χ : Hecke K, ∀ φ ∈ π.1, ⇑((Units.coeHom ℂ).comp (χ.χ.comp Loc.adelicDetHom₂)) * φ ∈ (π.tw χ).1 :=
-    fun χ φ h => (orElse_val π (c4 χ)).ge ⟨φ, h, rfl⟩
-  refine ⟨fun w => ?_, fun w => ?_⟩
-  · have R := fun π : Cusp K (Fin n) => parR_iff hF hL hA hI π w
-    have h := (R π _).2 rfl
-    refine ⟨R π, ((R _ _).1 (parR_star adelicStarHom su (adelicStar_realEmbedding w) d1 h)).symm, fun π' e =>
-      ((R _ _).1 (parR_bar (fun φ h => e ▸ Loc.mem_conjSubmodule_iff.2 (by rwa [star_star])) h)).symm, fun χ e t x hχ =>
-      ((R _ _).1 (parR_mul e t x _ (fun g => ?_) (d2 χ) h)).symm, fun ω hω => parR_cc _ (fun φ h g => ?_) h⟩
-    · exact (congrArg (fun z => (χ.χ z : ℂ)) (adelicDet_realEmbedding w g)).trans (hχ _)
-    · rw [jR_scalar_eq_scA_detA, Loc.mul_adelicScalar_comm, hω φ h]
-  · have R := fun π : Cusp K (Fin n) => complexParameter_iff_eq₂ hF hL hA hI π w
-    have h := (R π _).2 rfl
-    refine ⟨R π, ((R _ _).1 (complexParameter_starGL adelicStarHom su (adelicStar_complexEmbedding w) d1 h)).symm, fun χ k u hχ =>
-      ((R _ _).1 (complexParameter_twist₂ k u _ (fun g => ?_) (d2 χ) h)).symm, fun ω hω => centralCharacter_eq_of_complexParameter ((Units.coeHom ℂ).comp
-        (ω.χ.comp (Loc.adelicDetHom₂.comp ((jC w).comp (GeneralLinearGroup.scalar (Fin 1)))))) (fun φ h z g => ?_) h⟩
-    · exact (congrArg (fun z => (χ.χ z : ℂ)) (adelicDet_complexEmbedding w g)).trans (hχ _)
-    · rw [jC_scalar_eq_scA_detA, Loc.mul_adelicScalar_comm, hω φ h]; rfl
-theorem complexConjLocalComponents_of_flath (hF : FlathTheorem) (hL : Langlands) (hI : T.Inv) (hA : T.HeckeAbs) (hJ : T.Conj) : T.ComplexConjLocalComponents := by
-  intro K _ _ _ n π w
-  have ex := ((hJ K K (IsCMField.complexConj K).toRingEquiv n).2 π).exists
-  obtain ⟨e, h1, h2⟩ : IsConj _ (π.cj (IsCMField.complexConj K).toRingEquiv) π := by
-    rw [Cusp.cj, dif_pos ex]; exact ex.choose_spec
-  refine ((complexParameter_iff_eq₂ hF hL hA hI _ w _).1 (complexParameter_conj e.toMulEquiv.toMonoidHom e.surjective (fun g => ?_)
-    (fun φ h => h2.ge ⟨φ, h, rfl⟩) ((complexParameter_iff_eq₂ hF hL hA hI π w _).2 rfl))).symm
-  refine (apply_eq_archimedeanConj_of_along hJ h1 _).trans (congrArg (·, 1) (Prod.ext rfl (funext fun w' => ?_)))
-  by_cases e : w' = w
-  · subst e; simp [cjA]
-  · simp [cjA, e]
-end AutomorphicRepresentationsGL
 end
 end
 section
@@ -561,7 +525,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {β : SymplecticTransfer.Blocks n
 abbrev LeviProductGL (𝕜 : Type) [RCLike 𝕜] {r : ℕ} (m : Fin r → ℕ) := ∀ i, GL (Fin (m i)) 𝕜
 def SigmaBlockEquiv : (Σ i, Fin (m i)) ≃ Fin n :=
   (Equiv.sigmaCongrRight fun i => (o i).toEquiv).trans (Equiv.sigmaFiberEquiv β.blk)
-theorem sigmaBlockEquiv_apply (i a) : SigmaBlockEquiv o ⟨i, a⟩ = (o i a).1 := rfl
 theorem ex_o (x : Fin n) : ∃ i a, x = (o i a).1 := let ⟨⟨i, a⟩, e⟩ := (SigmaBlockEquiv o).surjective x; ⟨i, a, e.symm⟩
 theorem blk_o (i a) : β.blk (o i a).1 = i := (o i a).2
 theorem sum_o {M : Type} [AddCommMonoid M] (f : Fin n → M) : ∑ x, f x = ∑ i, ∑ a, f (o i a).1 := by
@@ -891,15 +854,6 @@ theorem Eqv.symm {x y : Md 𝕜} (hx : IsIrreducibleAdmissibleLieKModule x.2) (h
 theorem Eqv.trans {x y z : Md 𝕜} (hy : IsIrreducibleAdmissibleLieKModule y.2) : Eqv x y → Eqv y z → Eqv x z := by
   rintro ⟨m, P, P', rfl, rfl, h⟩ ⟨m', Q, Q', e, rfl, h'⟩
   cases e; exact ⟨_, _, _, rfl, rfl, maps_comp hy h h'⟩
-theorem eqv_iff : Eqv (⟨n, P⟩ : Md 𝕜) ⟨n, M⟩ ↔ Maps (MonoidHom.id _) P M :=
-  ⟨fun ⟨_, _, _, a, b, h⟩ => by cases a; cases b; exact h, fun h => ⟨_, _, _, rfl, rfl, h⟩⟩
-theorem maps_eig (h : Maps (MonoidHom.id _) P V) (D : (GL (Fin n) 𝕜 → ℂ) → GL (Fin n) 𝕜 → ℂ)
-    (c : ∀ T, IsGKModuleMap (MonoidHom.id _) P V T → ∀ f ∈ P, T (D f) = D (T f)) {s s' : ℂ}
-    (a : ∀ f ∈ P, D f = s • f) (b : ∀ f ∈ V, D f = s' • f) : s = s' := by
-  obtain ⟨T, t, f, hf, f0⟩ := h
-  have := c T t f hf
-  rw [a f hf, b _ (t f hf).1, map_smul] at this
-  exact smul_left_injective ℂ f0 this
 theorem exp_sc (z : 𝕜) (t : ℝ) (u : 𝕜ˣ) (h : u.val = NormedSpace.exp (t * z)) :
     matrixExpGL (diagonal fun _ : Fin n => z) t = GeneralLinearGroup.scalar _ u := Units.ext (by
   rw [expG_val, ← diagonal_smul, exp_diagonal]
@@ -912,55 +866,6 @@ theorem lD_diagonal_eq_smul_of_mem_prin {χ : Fin n → 𝕜 → ℂ} (z : 𝕜)
 def ue (𝕜 : Type) [RCLike 𝕜] (t : ℝ) : 𝕜ˣ := Units.mk0 ((Real.exp t : ℝ) : 𝕜) (by simp)
 theorem unitExp_val (t : ℝ) : (ue 𝕜 t).val = NormedSpace.exp ((t : 𝕜) * 1) := by
   rw [mul_one, ue, Units.val_mk0, Real.exp_eq_exp_ℝ]; exact NormedSpace.algebraMap_exp_comm t
-theorem InD.e_eq {e} (h : InD ⟨n, P⟩ e) {s : ℂ} (a : ∀ f ∈ P, lD (diagonal fun _ => 1) f = s • f) :
-    s.re = n * Module.finrank ℝ 𝕜 * e := by
-  obtain ⟨-, -, V, -, ⟨T, t, f, hf, f0⟩, v⟩ := h
-  obtain ⟨g, hg⟩ := Function.ne_iff.1 f0
-  have d := ((t f hf).2.2 (diagonal fun _ => 1) g).norm_sq
-  have w (r : ℝ) : nu (GeneralLinearGroup.scalar (Fin n) (ue 𝕜 r)) ^ e = Real.exp (r * (n * Module.finrank ℝ 𝕜 * e)) := by
-    simp [nu, GeneralLinearGroup.scalar, ue, ← Real.exp_nat_mul, ← Real.exp_mul]; ring
-  rw [show lieDerivativeAlong _ _ f = _ from a f hf, map_smul] at d
-  simp only [MonoidHom.id_apply, expG_zero, mul_one] at d
-  simp only [exp_sc 1 _ _ (unitExp_val _), (v _ (t f hf).1).1, w] at d
-  have := d.unique ((((hasDerivAt_id (0 : ℝ)).mul_const (n * Module.finrank ℝ 𝕜 * e)).exp.mul_const ‖T f g‖).pow 2)
-  have p : 0 < ‖T f g‖ ^ 2 := pow_pos (norm_pos_iff.2 hg) 2
-  have q : inner ℝ (T f g) ((s • T f) g) = s.re * ‖T f g‖ ^ 2 := by
-    rw [Complex.sq_norm, Complex.normSq_apply]; simp; ring
-  rw [q] at this
-  apply mul_right_cancel₀ p.ne'
-  simp at this; linarith
-theorem inD_chM_of_norm_eq (χ : 𝕜 →* ℂ) (sm : ContDiffOn ℝ ∞ χ {x | x ≠ 0}) {e : ℝ}
-    (he : ∀ z : 𝕜ˣ, ‖χ z‖ = (‖z.val‖ ^ Module.finrank ℝ 𝕜) ^ e) : InD (chM χ) e := by
-  have r0 : rhoB 1 0 = 0 := by simp [rhoB]
-  have f0 : ⇑(charCompDet (n := 1) χ) ∈ principalSeriesKFinite fun _ => ⇑χ := by
-    simpa using cdet_mul_mem_prin (n := 1) (χ := fun _ _ => 1) (f := 1) sm
-      ⟨smoothG_const 1, finiteUnder_of_rightTranslate_mem (Submodule.span ℂ {1}) fun _ _ => Submodule.subset_span rfl, fun b g _ => by simp [r0]⟩
-  have f1 (f) (h : f ∈ principalSeriesKFinite fun _ : Fin 1 => ⇑χ) : f = f 1 • ⇑(charCompDet (n := 1) χ) := funext fun g => by
-    have := h.2.2 g 1 fun a b (c : b < a) => absurd (Subsingleton.elim b a) c.ne
-    simpa [r0, cdet_apply_eq_det, det_unique, mul_comm] using this
-  have n0 : PrincipalSeriesSubmodule₂ (fun _ : Fin 1 => ⇑χ) ≠ ⊥ := fun e => by simpa using congrFun (e.le f0) 1
-  have gk : IsGK (PrincipalSeriesSubmodule₂ fun _ : Fin 1 => ⇑χ) := span_principalSeriesKFinite (fun _ : Fin 1 => ⇑χ) ▸ isGK_span_prin
-  rw [chM, span_principalSeriesKFinite]
-  refine ⟨one_pos, ⟨gk, n0, fun Q hQ _ => or_iff_not_imp_left.2 fun q => le_antisymm hQ fun f hf => ?_,
-    fun W _ _ _ => ⟨Submodule.span ℂ {⇑(charCompDet χ)}, inferInstance, fun T a _ f hf => f1 _ (a f hf) ▸
-      Submodule.smul_mem _ _ (Submodule.subset_span rfl)⟩⟩, _, gk, maps_le gk n0 le_rfl, fun φ hφ => ⟨fun z g => ?_, ?_⟩⟩
-  · obtain ⟨x, hx, x0⟩ := (Submodule.ne_bot_iff _).1 q
-    have x1 : x 1 ≠ 0 := fun e => x0 (by rw [f1 x (hQ hx), e, zero_smul])
-    rw [f1 f hf, ← inv_smul_smul₀ x1 ⇑(charCompDet χ), ← f1 x (hQ hx)]
-    exact Q.smul_mem _ (Q.smul_mem _ hx)
-  · rw [prin_apply_mul_scalar hφ]; simp [he, nu, GeneralLinearGroup.scalar]
-  have : G1 𝕜 1 = UnitaryMaximalCompact 𝕜 (Fin 1) := congrArg _ (Set.ext fun g => by
-    have d : Module.finrank ℝ 𝕜 ≠ 0 := Module.finrank_pos.ne'
-    simp only [Set.mem_ofPred_eq, nu, pow_eq_one_iff_of_nonneg (norm_nonneg _) d, det_unique, ← Matrix.ext_iff,
-      Fin.forall_fin_one, mul_apply, Fin.sum_univ_one, conjTranspose_apply, one_apply_eq, RCLike.star_def,
-      RCLike.conj_mul, Fin.default_eq_zero]
-    norm_cast
-    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).symm)
-  have : CompactSpace (G1 𝕜 1) := isCompact_iff_compactSpace.1 (this ▸ isCompact_unitaryMaximalCompact)
-  borelize ↥(G1 𝕜 1)
-  have c : Continuous fun g : G1 𝕜 1 => φ g := smoothG_continuous_comp hφ.1 fun a b =>
-    (Units.continuous_val.comp continuous_subtype_val).matrix_elem a b
-  exact ⟨_, inferInstance, Measure.haar, inferInstance, c.memLp_of_hasCompactSupport (.of_compactSpace _)⟩
 end AutomorphicRepresentationsGL.BadulescuRenardClassification
 end
 end
@@ -971,18 +876,7 @@ noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open AutomorphicRepresentationsGL.Loc
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {Λ : Type}
-theorem InD.of_eqv {x y : Md 𝕜} {e} (hy : IsIrreducibleAdmissibleLieKModule y.2) (h' : Eqv y x) (h : InD x e) : InD y e := by
-  obtain ⟨m, P, P', rfl, rfl, h'⟩ := h'
-  obtain ⟨a, b, V, c, d, e⟩ := h
-  exact ⟨a, hy, V, c, maps_comp b h' d, e⟩
 theorem Eqv.dim {x y : Md 𝕜} : Eqv x y → x.1 = y.1 := by rintro ⟨m, P, P', rfl, rfl, -⟩; rfl
-theorem ex_equiv {ι κ α : Type} [Fintype ι] [Fintype κ] (f : ι → α) (g : κ → α)
-    (h : Finset.univ.val.map f = Finset.univ.val.map g) : ∃ e : ι ≃ κ, ∀ i, g (e i) = f i := by
-  classical
-  have : ∀ a, Nonempty ({i // f i = a} ≃ {j // g j = a}) := fun a => Fintype.card_eq.1 (by
-    have := congrArg (Multiset.count a) h
-    simpa [Multiset.count_map, Fintype.card_subtype, eq_comm, Finset.card] using this)
-  exact ⟨Equiv.ofFiberEquiv fun a => (this a).some, Equiv.ofFiberEquiv_map _⟩
 structure IndexedModuleFamily (E : Λ → ℕ → Md 𝕜) (ex : Λ → ℝ) (ε₀ : Λ → ℕ) : Prop where
   mem : ∀ c ε, ∃ e, InD (E c ε) e
   ex : ∀ c ε e, InD (E c ε) e → e = ex c
@@ -1000,38 +894,11 @@ theorem IndexedModuleFamily.eqv (L : IndexedModuleFamily E ex ε₀) (c ε ε') 
   obtain rfl := L.inj _ _ _ _ h
   obtain rfl := L.inj _ _ _ _ h'
   exact h.trans (L.mem' _ _).2.1 (h'.symm (L.mem' _ _).2.1 (L.mem' _ _).2.1)
-theorem IndexedModuleFamily.class (L : IndexedModuleFamily E ex ε₀) (H : ArchimedeanLanglandsClassification₃ 𝕜) :
-    (∀ M : Submodule ℂ (GL (Fin n) 𝕜 → ℂ), IsIrreducibleAdmissibleLieKModule M → ∃! φ, Par E ex M φ) ∧
-    ∀ (M M' : Submodule ℂ (GL (Fin n) 𝕜 → ℂ)) φ, IsIrreducibleAdmissibleLieKModule M → IsIrreducibleAdmissibleLieKModule M' → Par E ex M φ → Par E ex M' φ →
-      Maps (MonoidHom.id _) M M' := by
-  obtain ⟨h1, h2, h3⟩ := H n
-  refine ⟨fun M hM => existsUnique_of_exists_of_unique ?_ ?_, ?_⟩
-  · obtain ⟨D, hD⟩ := h3 M hM
-    obtain ⟨e, he, an⟩ := D.std
-    choose c hc using fun i => L.all _ _ (he i)
-    have q (i) := (hc i).symm (he i).2.1 (L.mem' _ _).2.1
-    have an' : Antitone fun i => ex (c i) := by
-      rwa [← funext fun i => L.ex _ _ _ ((he i).of_eqv (L.mem' _ _).2.1 (q i))]
-    let D' : SD 𝕜 n := ⟨D.β, fun i => E (c i) (ε₀ (c i)), fun i => (Fin.castOrderIso (q i).dim).trans (D.o i),
-      _, fun i => L.mem' _ _, an'⟩
-    obtain ⟨M', hM', m⟩ := h1 D'
-    exact ⟨_, D.β, c, _, D'.o, an', rfl, maps_comp hM' m ((h2 D' D M' M hM' hM m hD).2 ⟨.refl _, q⟩)⟩
-  · rintro _ _ ⟨β, a, ε, o, an, rfl, m⟩ ⟨β', a', ε', o', an', rfl, m'⟩
-    obtain ⟨σ, h⟩ := (h2 ⟨β, _, o, _, fun i => L.mem' _ _, an⟩ ⟨β', _, o', _, fun i => L.mem' _ _, an'⟩ M M hM hM
-      m m').1 (maps_le hM.1 hM.2.1 le_rfl)
-    rw [← Multiset.map_univ_val_equiv σ, Multiset.map_map]
-    exact Multiset.map_congr rfl fun i _ => L.inj _ _ _ _ (h i)
-  · rintro M M' _ hM hM' ⟨β, a, ε, o, an, rfl, m⟩ ⟨β', a', ε', o', an', e, m'⟩
-    obtain ⟨σ, h⟩ := ex_equiv _ _ e
-    exact (h2 ⟨β, _, o, _, fun i => L.mem' _ _, an⟩ ⟨β', _, o', _, fun i => L.mem' _ _, an'⟩ M M' hM hM'
-      m m').2 ⟨σ, fun i => by
-        change Eqv (E (a i) _) (E (a' (σ i)) _); rw [h i]; exact L.eqv _ _ _⟩
 theorem stage' {β : SymplecticTransfer.Blocks n} {m : Fin β.r → ℕ} (o : ∀ i, Fin (m i) ≃o β.B i) {χ : Fin n → 𝕜 → ℂ}
     {C P : ∀ i, Submodule ℂ (GL (Fin (m i)) 𝕜 → ℂ)} (h1 : ∀ a, χ a 1 = 1) (hC : ∀ i, IsLeftDefinedSpace (C i))
     (hP : ∀ i, P i = PrincipalSeriesSubmodule₂ (fun a => χ (o i a).1) ⊓ C i) : ind β (fun i => ⟨m i, P i⟩) o =
       Submodule.span ℂ {f | f ∈ principalSeriesKFinite χ ∧ ∀ i g, sl o i g f ∈ C i} := by
   obtain rfl := funext hP; exact stage o h1 hC
-def ComplexCharacterModule (a : ℤ × ℂ) (_ : ℕ) : Md ℂ := chM (chC a.1 a.2)
 theorem lieDerivative_scalar_complexChar (k u) (z s : ℂ) (h : ∀ t : ℝ, chC k u (Complex.exp (t * z)) = Complex.exp (t * s)) :
     ∀ f ∈ Submodule.span ℂ (principalSeriesKFinite fun _ : Fin 1 => chC k u), lD (diagonal fun _ => z) f = s • f := fun f hf =>
   lD_diagonal_eq_smul_of_mem_prin (χ := fun _ => chC k u) z (fun t => Units.mk0 (Complex.exp (t * z)) (Complex.exp_ne_zero _))
@@ -1043,39 +910,6 @@ theorem lieDerivative_I_complexChar (k : ℤ) (u) : ∀ f ∈ Submodule.span ℂ
     lD (diagonal fun _ => Complex.I) f = (k * Complex.I) • f := lieDerivative_scalar_complexChar k u _ _ fun t => by
   rw [complexChar_eq_zpow_mul_exp _ _ (Complex.exp_ne_zero _), Complex.norm_exp_ofReal_mul_I]
   simp [← Complex.exp_int_mul]; ring_nf
-theorem discreteSeries_list_complex (h : ComplexDiscreteSeriesClassification) : IndexedModuleFamily ComplexCharacterModule (·.2.re) 0 where
-  mem c _ := ⟨c.2.re, inD_chM_of_norm_eq (complexCharHom c.1 c.2) (contDiffOn_complexCharHom _ _) fun z => by
-    change ‖chC _ _ _‖ = _
-    have := norm_pos_iff.2 z.ne_zero
-    rw [chC, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos this, Complex.finrank_real_complex, ← Real.rpow_natCast,
-      ← Real.rpow_mul this.le]
-    simp [this.ne']⟩
-  ex c _ e h := by
-    have := InD.e_eq h (chC_one _ _)
-    simp at this; exact this.symm
-  all x e hx := let ⟨k, u, h⟩ := h x e hx; ⟨(k, u), h⟩
-  inj c _ c' _ h := by
-    have h := eqv_iff.1 h
-    have a := maps_eig h _ (fun T t f hf => lieCompactModuleMap_lieDerivative t hf _) (chC_one _ _) (chC_one _ _)
-    have b := maps_eig h _ (fun T t f hf => lieCompactModuleMap_lieDerivative t hf _) (lieDerivative_I_complexChar _ _) (lieDerivative_I_complexChar _ _)
-    exact Prod.ext (by simpa using b) (by simpa using a)
-theorem ind_C {β : SymplecticTransfer.Blocks n} (a : Fin β.r → ℤ × ℂ) (o : ∀ i, Fin 1 ≃o β.B i) :
-    ind β (fun i => ComplexCharacterModule (a i) 0) o = Submodule.span ℂ (principalSeriesKFinite fun x => chC (a (β.blk x)).1 (a (β.blk x)).2) := by
-  refine (stage' (m := fun _ => 1) o (χ := fun x => chC (a (β.blk x)).1 (a (β.blk x)).2) (C := fun _ => ⊤)
-    (fun _ => by simp [chC]) (fun _ _ _ => ⟨fun _ => trivial, fun _ => trivial⟩) fun i => ?_).trans (by simp)
-  simp only [span_principalSeriesKFinite, inf_top_eq, (o i _).2]
-theorem complexParameter_id_eq (M : Submodule ℂ (GL (Fin n) ℂ → ℂ)) : HasComplexParameter (MonoidHom.id _) M = Par ComplexCharacterModule (·.2.re) M := by
-  ext φ
-  constructor
-  · rintro ⟨a, an, rfl, m⟩
-    let β : SymplecticTransfer.Blocks n := ⟨n, id, monotone_id, Function.surjective_id⟩
-    let o (i) : Fin 1 ≃o β.B i := monoEquivOfFin _ (Fintype.card_eq_one_iff.2 ⟨⟨i, rfl⟩, fun x => Subtype.ext x.2⟩)
-    exact ⟨β, a, 0, o, an, rfl, (ind_C (β := β) a o).symm ▸ m⟩
-  · rintro ⟨β, a, ε, o, an, rfl, m⟩
-    have inj : Function.Injective β.blk := fun x y e => congrArg Subtype.val
-      ((o (β.blk y)).symm.injective (a₁ := ⟨x, e⟩) (a₂ := ⟨y, rfl⟩) (Subsingleton.elim (α := Fin 1) _ _))
-    refine ⟨fun x => a (β.blk x), an.comp_monotone β.mono, ?_, ind_C a o ▸ m⟩
-    rw [← Multiset.map_univ_val_equiv (Equiv.ofBijective _ ⟨inj, β.surj⟩), Multiset.map_map]; rfl
 end AutomorphicRepresentationsGL.BadulescuRenardClassification
 end
 end
@@ -1468,46 +1302,6 @@ theorem fm_mem_prin (hα : α₁ - α₂ = p) {m : ℕ} (hm : (ε₁ + m) % 2 = 
     realChar_congr_mod_two (e := ε₂ + 0) (e' := ε₁ + m) (u' := α₁ + 1 / 2 + -(p + 1)) hm.symm
       (by simp [rhoB]; linear_combination -hα) n1, ← chR_mul _ _ _ _ n1]
   ring
-theorem zz_mul_of_isRot {θ r} (h : IsRot 0 1 θ r) (g : GL (Fin 2) ℝ) :
-    bottomRowComplex (r * g) = Real.cos θ * bottomRowComplex g - Real.sin θ * (g.val 0 1 + g.val 0 0 * I) ∧ (r * g).val.det = g.val.det := by
-  refine ⟨?_, by rw [Units.val_mul, det_mul, rot_val (by decide) h, rot_det (by decide), one_mul]⟩
-  simp [bottomRowComplex, mul_apply, h 1 0, h 1 1]; ring
-theorem four_fm_succ (ε α) : Four 0 1 p (fm ε α (p + 1 : ℕ) (-(p + 1) / 2)) := fun r hr m g hm => by
-  let w₂ := starRingEnd ℂ (bottomRowComplex g); let w₁ : ℂ := g.val 0 1 - g.val 0 0 * I
-  rw [← mul_zero (realCharHom ε α g.val.det), ← cauchy2 (A := (w₂ + I * w₁) / 2) (B := (w₂ - I * w₁) / 2) (fun e => ?_) hm,
-    ← intervalIntegral.integral_const_mul]
-  · refine intervalIntegral.integral_congr fun θ _ => ?_
-    have n := zz_ne_zero₃ (r θ * g)
-    have : complexCharHom (p + 1 : ℕ) (-(p + 1) / 2) (bottomRowComplex (r θ * g)) = (starRingEnd ℂ (bottomRowComplex (r θ * g)) ^ (p + 1))⁻¹ := by
-      change chC _ _ _ = _
-      unfold chC
-      have n' : ((‖bottomRowComplex (r θ * g)‖ : ℝ) : ℂ) ≠ 0 := by simpa using n
-      rw [show 2 * (-((p : ℂ) + 1) / 2) = -((p + 1 : ℕ) : ℂ) by push_cast; ring, cpow_neg, cpow_natCast, zpow_natCast,
-        ← inv_pow, ← mul_pow, ← inv_pow]
-      congr 1
-      refine eq_inv_of_mul_eq_one_left ?_
-      field_simp
-      rw [mul_conj, normSq_eq_norm_sq]; simp
-    simp only [fm, cdet_apply_eq_det, (zz_mul_of_isRot (hr θ) g).2, this, mul_assoc]
-    congr 4
-    rw [(zz_mul_of_isRot (hr θ) g).1, ← neg_mul, exp_mul_I, exp_mul_I]
-    simp [w₁, w₂, ← ofReal_cos, ← ofReal_sin]
-    linear_combination (-(Real.sin θ : ℂ) * w₁) * I_sq
-  · have : normSq _ = normSq _ := (normSq_eq_norm_sq _).trans ((congrArg (· ^ 2) e).trans (normSq_eq_norm_sq _).symm)
-    simp only [normSq_div, normSq_apply (_ + _), normSq_apply (_ - _)] at this
-    simp [w₁, w₂, bottomRowComplex] at this
-    exact g.det_ne_zero (by rw [det_fin_two]; linarith)
-theorem not_four_fm_of_le (ε α u) {m : ℕ} (h : m ≤ p) : ¬ Four 0 1 p (fm ε α m u) := fun e => by
-  have := e CM.rot CM.isRot (-m) 1 (by simpa using h)
-  rw [intervalIntegral.integral_congr (g := fun _ => 1) fun θ _ => ?_] at this
-  · simp at this
-  have z : bottomRowComplex (CM.rot θ * 1) = exp (-(θ * I)) := by
-    rw [(zz_mul_of_isRot (CM.isRot θ) 1).1, ← neg_mul, exp_mul_I]; simp [bottomRowComplex]; ring
-  have n : ‖exp (-(θ * I))‖ = 1 := by simpa using norm_exp_ofReal_mul_I (-θ)
-  simp only [fm, cdet_apply_eq_det, (zz_mul_of_isRot (CM.isRot θ) 1).2, z]
-  change _ * chC _ _ _ * _ = _
-  unfold chC
-  simp [n, ← exp_nat_mul, ← exp_add, mul_assoc]
 end AutomorphicRepresentationsGL.BadulescuRenardClassification
 end
 end
@@ -1546,97 +1340,9 @@ def chE : RI × ℝ → ℕ → ℕ → ℝ → ℂ
       else chR ε (x + c.2 * Complex.I - ((c.1 : ℕ) : ℂ) / 2)
 def kE : RI → ℕ := Sum.elim 0 (·.1)
 def PrincipalSeriesFourierSubmodule (c : RI × ℝ) (ε m : ℕ) := PrincipalSeriesSubmodule₂ (fun a : Fin m => chE c ε a) ⊓ FourierConditionSubmodule m (kE c.1)
-def RealParameterModule (c : RI × ℝ) (ε : ℕ) : Md ℝ := ⟨c.1.dim, PrincipalSeriesFourierSubmodule c ε _⟩
-theorem ER_inl_eq_chM_chR (c x ε) : RealParameterModule (.inl c, x) ε = chM (chR c.1.toNat (x + c.2 * Complex.I)) := by
-  rw [chM, span_principalSeriesKFinite]
-  exact congrArg (Sigma.mk 1) (inf_eq_left.2 fun f h => ⟨h.1, fun a b e => absurd (Subsingleton.elim (α := Fin 1) a b) e.ne⟩)
-theorem chE_inr_eq_PR_chR (c x ε) : PrincipalSeriesSubmodule₂ (fun a : Fin 2 => chE (.inr c, x) ε a) = PrincipalSeriesSubmodule₂ ![chR ((c.1 : ℕ) + 1 + ε)
-    (x + c.2 * Complex.I + ((c.1 : ℕ) : ℂ) / 2), chR ε (x + c.2 * Complex.I - ((c.1 : ℕ) : ℂ) / 2)] := by
-  congr 1; funext a; fin_cases a <;> rfl
-theorem eta_eq_principalSeries_inf_fourierCondition {ε₁ ε₂ p : ℕ} {α₁ α₂ : ℂ} (hp : 0 < p) (hα : α₁ - α₂ = p) (he : ε₁ % 2 = (ε₂ + p + 1) % 2)
-    (h : IsIrreducibleAdmissibleLieKModule (eta ε₁ α₁ ε₂ α₂).2) : eta ε₁ α₁ ε₂ α₂ = ⟨2, PrincipalSeriesSubmodule₂ ![chR ε₁ α₁, chR ε₂ α₂] ⊓ FourierConditionSubmodule 2 p⟩ := by
-  have gk : IsGK (PrincipalSeriesSubmodule₂ ![chR ε₁ α₁, chR ε₂ α₂] ⊓ FourierConditionSubmodule 2 p) := fun f h => ⟨h.1.1, h.1.2.1,
-    fun k hk => ⟨rightTranslate_mem_principalSeriesKFinite h.1 hk, (lft_FS p f h.2).1 k⟩,
-    fun X => ⟨lie_lD_mem_prin h.1 X, smoothG_lieDerivative h.1.1 X, fun a b e => four_lie h.1.1 (h.2.2 a b e) X⟩⟩
-  refine congrArg (Sigma.mk 2) ((h.2.2.1 _ (le_sSup ⟨?_, gk⟩) gk).resolve_left fun e => ?_).symm
-  · rw [span_principalSeriesKFinite]
-    exact lt_of_le_of_ne inf_le_left fun e => not_four_fm_of_le _ _ _ (Nat.sub_le p 1)
-      ((e.ge (fm_mem_prin hα (m := p - 1) (by omega))).2.2 0 1 (by decide))
-  · have f := fm_mem_prin hα (m := p + 1) (ε₁ := ε₁) (ε₂ := ε₂) (by omega)
-    have := congrFun (e.le ⟨f, f.1, fun a b h => by
-      obtain ⟨rfl, rfl⟩ : a = 0 ∧ b = 1 := by revert a b; decide
-      exact four_fm_succ _ _⟩) 1
-    have z : bottomRowComplex 1 = 1 := by simp [bottomRowComplex]
-    change charCompDet _ 1 * complexCharHom _ _ (bottomRowComplex 1) = 0 at this
-    rw [z, map_one, map_one] at this
-    simp at this
 theorem realChar_unitExp (e u t) : chR e u (ue ℝ t).val = Complex.exp (t * u) := CM.realChar_exp e u t
 theorem lieDerivative_one_realChar (e u) : ∀ f ∈ Submodule.span ℂ (principalSeriesKFinite fun _ : Fin 1 => chR e u), lD (diagonal fun _ => 1) f = u • f :=
   fun f hf => lD_diagonal_eq_smul_of_mem_prin (χ := fun _ => chR e u) 1 (ue ℝ) unitExp_val (fun t => by simp [realChar_unitExp]) (by rwa [span_principalSeriesKFinite] at hf)
-theorem lieDerivative_one_rank_two (c x ε) : ∀ f ∈ PrincipalSeriesFourierSubmodule (.inr c, x) ε 2, lD (diagonal fun _ => 1) f = (2 * (x + c.2 * Complex.I)) • f :=
-  fun f hf => lD_diagonal_eq_smul_of_mem_prin 1 (ue ℝ) unitExp_val (fun t => by
-    simp only [Fin.prod_univ_two, cons_val_zero, cons_val_one, realChar_unitExp, ← Complex.exp_add]; congr 1; ring)
-    (chE_inr_eq_PR_chR c x ε ▸ hf.1 :)
-theorem casimir_eigenvalue_gl_two (c x ε) : ∀ f ∈ PrincipalSeriesFourierSubmodule (.inr c, x) ε 2, CM.CasimirGL2 f = ((((c.1 : ℕ) : ℂ) / 2) ^ 2 - 1 / 4) • f := fun f hf => by
-  rw [CM.cas_eq_smul_of_mem_prin (e := ![(c.1 : ℕ) + 1 + ε, ε]) (u := ![x + c.2 * Complex.I + ((c.1 : ℕ) : ℂ) / 2,
-    x + c.2 * Complex.I - ((c.1 : ℕ) : ℂ) / 2]) (mem_prin_congr (fun a => by fin_cases a <;> exact fun _ _ => rfl) hf.1)]
-  simp
-theorem discreteSeries_list_real (h : RealDiscreteSeriesClassification) : IndexedModuleFamily RealParameterModule (·.2) (fun c => kE c.1 + 1) := by
-  have ei (c : ℕ+ × ℝ) (x : ℝ) (ε) := h.1 ((c.1 : ℕ) + 1 + ε) (x + c.2 * Complex.I + ((c.1 : ℕ) : ℂ) / 2) ε
-    (x + c.2 * Complex.I - ((c.1 : ℕ) : ℂ) / 2) c.1 c.1.pos (by ring) (by omega)
-  have mem (c ε) : ∃ e, InD (RealParameterModule c ε) e := by
-    rcases c with ⟨c | c, x⟩
-    · rw [ER_inl_eq_chM_chR]
-      exact ⟨x, (funext (realCharHom_apply _ _) :) ▸ inD_chM_of_norm_eq (realCharHom _ _) (contDiffOn_realCharHom _ _) fun z => by
-        have := abs_pos.2 z.ne_zero
-        rw [realCharHom_apply, chR, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos this]
-        rcases z.ne_zero.lt_or_gt with e | e <;> simp [e]⟩
-    · obtain ⟨e, he⟩ := ei c x ε
-      rw [eta_eq_principalSeries_inf_fourierCondition c.1.pos (by ring) (by omega) he.2.1, ← chE_inr_eq_PR_chR] at he
-      exact ⟨e, he⟩
-  refine ⟨mem, ?_, fun y e hy => ?_, ?_⟩
-  · rintro ⟨c | c, x⟩ ε e h
-    · rw [ER_inl_eq_chM_chR] at h; simpa [eq_comm] using InD.e_eq h (lieDerivative_one_realChar _ _)
-    · simpa [eq_comm] using InD.e_eq (n := 2) h (lieDerivative_one_rank_two _ _ _)
-  · rcases h.2 y e hy with ⟨ε, α, q⟩ | ⟨α₁, α₂, p, hp, hα, q⟩
-    · exact ⟨(.inl (ε, α.im), α.re), by rwa [ER_inl_eq_chM_chR, Complex.re_add_im]⟩
-    obtain ⟨e', he⟩ := h.1 0 α₁ (p + 1) α₂ p hp hα (by omega)
-    rw [eta_eq_principalSeries_inf_fourierCondition hp hα (by omega) he.2.1] at q
-    refine ⟨(.inr (⟨p, hp⟩, ((α₁ + α₂) / 2).im), ((α₁ + α₂) / 2).re), ?_⟩
-    convert q using 1
-    refine congrArg (Sigma.mk 2) (congrArg (· ⊓ FourierConditionSubmodule 2 p) ((chE_inr_eq_PR_chR _ _ _).trans ?_))
-    have a : ∀ (i : Fin 2) (x : ℝ), x ≠ 0 → ![chR (p + 1 + (p + 1)) ((α₁ + α₂) / 2 + p / 2),
-        chR (p + 1) ((α₁ + α₂) / 2 - p / 2)] i x = ![chR 0 α₁, chR (p + 1) α₂] i x := fun i x hx => by
-      fin_cases i
-      · exact realChar_congr_mod_two (by omega) (by linear_combination -hα / 2) hx
-      · exact realChar_congr_mod_two rfl (by linear_combination hα / 2) hx
-    rw [Complex.re_add_im]
-    exact Submodule.ext fun f => ⟨mem_prin_congr a, mem_prin_congr fun i x hx => (a i x hx).symm⟩
-  · rintro ⟨c | c, x⟩ ε ⟨c' | c', x'⟩ ε' q
-    · rw [ER_inl_eq_chM_chR, ER_inl_eq_chM_chR] at q
-      have q := eqv_iff.1 q
-      have a := Complex.ext_iff.1 (maps_eig q _ (fun T t f hf => lieCompactModuleMap_lieDerivative t hf _) (lieDerivative_one_realChar _ _) (lieDerivative_one_realChar _ _))
-      have s (e u) : ∀ f ∈ Submodule.span ℂ (principalSeriesKFinite fun _ : Fin 1 => chR e u),
-          rt (GeneralLinearGroup.scalar _ (-1)) f = ((-1 : ℂ) ^ e) • f := fun f hf => funext fun g => by
-        rw [rt, span_scalar (fun _ h => h) hf]; simp [chR]
-      have b := maps_eig q _ (fun T t f hf => (t f hf).2.1 _ (mem_unitaryMaximalCompact.2 (by simp [GeneralLinearGroup.scalar]))) (s _ _) (s _ _)
-      obtain ⟨c, t⟩ := c; obtain ⟨c', t'⟩ := c'
-      simp at a
-      cases c <;> cases c' <;> simp [a] at b ⊢ <;> norm_num at b
-    · exact absurd q.dim (by decide : (1 : ℕ) ≠ 2)
-    · exact absurd q.dim (by decide : (2 : ℕ) ≠ 1)
-    · have q := (eqv_iff (n := 2)).1 q
-      obtain ⟨e, -, ⟨gk, -⟩, -⟩ := mem (.inr c, x) ε
-      have a := Complex.ext_iff.1 (maps_eig q _ (fun T t f hf => lieCompactModuleMap_lieDerivative t hf _) (lieDerivative_one_rank_two _ _ _) (lieDerivative_one_rank_two _ _ _))
-      have b := maps_eig q _ (fun T t f hf => by
-        have this (X Y : CM.M2) : T (CM.LieDerivativeGL X (CM.LieDerivativeGL Y f)) = CM.LieDerivativeGL X (CM.LieDerivativeGL Y (T f)) :=
-          (lieCompactModuleMap_lieDerivative t ((gk f hf).2.2.2 Y) X).trans (congrArg _ (lieCompactModuleMap_lieDerivative t hf Y))
-        simp only [CM.CasimirGL2, map_add, map_smul, this]) (casimir_eigenvalue_gl_two _ _ _) (casimir_eigenvalue_gl_two _ _ _)
-      have b' : ((c.1 : ℕ) : ℂ) ^ 2 = ((c'.1 : ℕ) : ℂ) ^ 2 := by linear_combination 4 * b
-      have b'' : (c.1 : ℕ) = c'.1 := Nat.pow_left_injective two_ne_zero
-        (Nat.cast_injective (R := ℂ) (by simpa only [Nat.cast_pow] using b'))
-      simp at a
-      rw [a.1, Prod.ext (PNat.eq b'') a.2]
 end AutomorphicRepresentationsGL.BadulescuRenardClassification
 end
 end
@@ -1670,57 +1376,6 @@ theorem ex_rot {a b : Fin n} (h : a ≠ b) (θ) : ∃ r, IsRot a b θ r :=
     change rot a b θ i j = _
     simp only [rot, Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, one_apply, single_apply, smul_eq_mul]
     grind⟩
-theorem ind_R (φ : Fin β.r → RI × ℝ) (ε) (hm : ∀ i, m i = (φ i).1.dim) :
-    ind β (fun i => ⟨m i, PrincipalSeriesFourierSubmodule (φ i) (ε i) (m i)⟩) o = realStandardModule β φ ε := by
-  have c (i) (a : Fin (m i)) : realInducingCharacter β φ ε (o i a).1 = chE (φ i) (ε i) a := by
-    have := hm i
-    have q : (∃ b, (o i a).1 < b ∧ β.blk b = i) ↔ a.val + 1 < m i := ⟨fun ⟨b, p, q⟩ => by
-      have : a < (o i).symm ⟨b, q⟩ := (o i).lt_symm_apply.2 p
-      omega, fun h => ⟨_, (o i).strictMono (show a < ⟨_, h⟩ from Nat.lt_succ_self _), blk_o o _ _⟩⟩
-    simp only [realInducingCharacter, blk_o, q]
-    rcases e : φ i with ⟨c | c, x⟩
-    · rfl
-    · rw [e] at this
-      exact if_congr (by change _ = 2 at this; omega) rfl rfl
-  have := stage' o (χ := realInducingCharacter β φ ε) (C := fun i => FourierConditionSubmodule (m i) (kE (φ i).1)) (P := fun i => PrincipalSeriesFourierSubmodule (φ i) (ε i) (m i)) (fun a => by
-    obtain ⟨i, a, rfl⟩ := ex_o o a
-    rw [c]; rcases φ i with ⟨c | c, x⟩ <;> simp only [chE] <;> try split_ifs
-    all_goals simp [chR]) (fun _ => lft_FS _) fun i => by simp only [c, PrincipalSeriesFourierSubmodule]
-  rw [realStandardModule_eq_span]
-  refine this.trans (congrArg _ (Set.ext fun f => and_congr_right fun hf => ⟨fun h a b k ab q R hR s g hs => ?_,
-    fun h i g => ⟨smoothG_blockSlice o hf.1 i g, fun a b ab r hr s x hs => ?_⟩⟩))
-  · obtain ⟨i, a, rfl⟩ := ex_o o a
-    obtain ⟨j, b, rfl⟩ := ex_o o b
-    obtain ⟨q, c, x, e, rfl⟩ := q
-    obtain rfl : i = j := by rwa [blk_o, blk_o] at q
-    rw [blk_o] at e
-    have ab' : a < b := (o i).lt_iff_lt.1 ab
-    choose r hr using ex_rot ab'.ne
-    have := (h i g).2 a b ab' r hr s 1 (by rwa [e])
-    simpa only [sl, mul_one, ← fun θ => Units.ext ((rot_val ab.ne (hR θ)).trans
-      (rot_val ab.ne (rot_lev o (hr θ))).symm)] using this
-  · have := h _ _ (kE (φ i).1) ((o i).strictMono ab) ⟨by rw [blk_o, blk_o], by
-      rw [blk_o]
-      have := hm i
-      rcases e : φ i with ⟨c | c, x⟩
-      · rw [e] at this; change _ = 1 at this; omega
-      · exact ⟨c, x, rfl, rfl⟩⟩ _ (fun θ => rot_lev o (hr θ)) s (lev o (Pi.mulSingle i x) * g) hs
-    simpa only [sl, Pi.mulSingle_mul, map_mul, mul_assoc] using this
-theorem parR_eq (M : Submodule ℂ (GL (Fin n) ℝ → ℂ)) : HasRealParameter (MonoidHom.id _) M = Par RealParameterModule (·.2) M := by
-  ext φ
-  constructor
-  · rintro ⟨β, a, ε, h, an, rfl, q⟩
-    exact ⟨β, a, ε, fun i => monoEquivOfFin _ (h i), an, rfl, (ind_R _ a ε fun _ => rfl).symm ▸ q⟩
-  · rintro ⟨β, a, ε, o, an, rfl, q⟩
-    exact ⟨β, a, ε, fun i => (Fintype.card_congr (o i).toEquiv).symm.trans (Fintype.card_fin _), an, rfl,
-      ind_R o a ε (fun _ => rfl) ▸ q⟩
 end AutomorphicRepresentationsGL.BadulescuRenardClassification
-namespace AutomorphicRepresentationsGL
-open BadulescuRenardClassification
-theorem langlands_of (hR : ArchimedeanLanglandsClassification₃ ℝ) (hC : ArchimedeanLanglandsClassification₃ ℂ) (h1 : ComplexDiscreteSeriesClassification) (h2 : RealDiscreteSeriesClassification) : Langlands := fun n => by
-  simp only [parR_eq, complexParameter_id_eq]
-  exact ⟨(discreteSeries_list_real h2).class hR, (discreteSeries_list_complex h1).class hC⟩
-theorem langlands (h : ArchimedeanGLClassification) : Langlands := langlands_of h.1 h.2.1 h.2.2.1 h.2.2.2
-end AutomorphicRepresentationsGL
 end
 end

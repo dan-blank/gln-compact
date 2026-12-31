@@ -111,22 +111,6 @@ def decP {A₁ A₂ : Type} [CommRing A₁] [CommRing A₂] {k₁ k₂ : ℕ} (e
     Fin (k₁ + k₂) → A₁ × A₂ := Fin.append (fun i => (e₁ i, 0)) (fun j => (0, e₂ j))
 def finsetAppend {k₁ k₂ : ℕ} (s₁ : Finset (Fin k₁)) (s₂ : Finset (Fin k₂)) : Finset (Fin (k₁ + k₂)) :=
   s₁.map (Fin.castAddEmb k₂) ∪ s₂.map (Fin.natAddEmb k₁)
-def GG : Prop := ∀ (F : Type) [NormedField F] (q : ℕ) (ϖ a b : F) (A₁ A₂ : Type) [CommRing A₁] [Algebra F A₁] [CommRing A₂]
-  [Algebra F A₂] (X₁ : A₁) (X₂ : A₂) (l₁ : A₁ →ₗ[F] F) (l₂ : A₂ →ₗ[F] F),
-  Dat F q ϖ a b (A₁ × A₂) (X₁, X₂) (l₁.coprod l₂) → IsReduced A₁ → IsReduced A₂ →
-  ∀ (k₁ : ℕ) (e₁ π₁ : Fin k₁ → A₁) (s₁ : Finset (Fin k₁)) (k₂ : ℕ) (e₂ π₂ : Fin k₂ → A₂) (s₂ : Finset (Fin k₂)),
-  Dec (F := F) a b e₁ π₁ s₁ → Dec (F := F) a b e₂ π₂ s₂ → ∃ N : ℕ,
-  ∀ (w : (A₁ × A₂)ˣ ⧸ QuadraticNormSubgroup a b (A₁ × A₂) → ℕ) (w₁ : A₁ˣ ⧸ QuadraticNormSubgroup a b A₁ → ℕ) (w₂ : A₂ˣ ⧸ QuadraticNormSubgroup a b A₂ → ℕ),
-    (∀ h, N ≤ w h) → (∀ h, N ≤ w₁ h) → (∀ h, N ≤ w₂ h) →
-  ((∑ᶠ h : (A₁ × A₂)ˣ ⧸ QuadraticNormSubgroup a b (A₁ × A₂),
-      unitNormParitySign ϖ (Units.map (RingHom.fst A₁ A₂).toMonoidHom (Quotient.out (s := QuotientGroup.leftRel _) h)) *
-      dif (LinearLatticeCount q (l₁.coprod l₂) (X₁, X₂)) (decP e₁ e₂) (decP π₁ π₂) (finsetAppend s₁ s₂)
-        (((Quotient.out (s := QuotientGroup.leftRel _) h : (A₁ × A₂)ˣ) : A₁ × A₂) * algebraMap F (A₁ × A₂) (ϖ ^ (2 * w h))) : ℤ) : ℚ) =
-    (-(q : ℚ)) ^ (chi q ((MonogenicOrder (F := F) X₁).prod (MonogenicOrder (F := F) X₂)) (MonogenicOrder (F := F) ((X₁, X₂) : A₁ × A₂))) *
-      ((∑ᶠ h : A₁ˣ ⧸ QuadraticNormSubgroup a b A₁, unitNormParitySign ϖ (Quotient.out (s := QuotientGroup.leftRel _) h) *
-        dif (LinearLatticeCount q l₁ X₁) e₁ π₁ s₁ (((Quotient.out (s := QuotientGroup.leftRel _) h : A₁ˣ) : A₁) * algebraMap F A₁ (ϖ ^ (2 * w₁ h))) : ℤ) : ℚ) *
-      ((∑ᶠ h : A₂ˣ ⧸ QuadraticNormSubgroup a b A₂,
-        dif (LinearLatticeCount q l₂ X₂) e₂ π₂ s₂ (((Quotient.out (s := QuotientGroup.leftRel _) h : A₂ˣ) : A₂) * algebraMap F A₂ (ϖ ^ (2 * w₂ h))) : ℤ) : ℚ)
 def ProductDecomposition : Prop := ∀ (F : Type) [NormedField F] (a b : F) (A₁ A₂ : Type) [CommRing A₁] [Algebra F A₁] [CommRing A₂]
   [Algebra F A₂] (k₁ : ℕ) (e₁ π₁ : Fin k₁ → A₁) (s₁ : Finset (Fin k₁)) (k₂ : ℕ) (e₂ π₂ : Fin k₂ → A₂) (s₂ : Finset (Fin k₂)),
   Dec (F := F) a b e₁ π₁ s₁ → Dec (F := F) a b e₂ π₂ s₂ → Dec (F := F) a b (decP e₁ e₂) (decP π₁ π₂) (finsetAppend s₁ s₂)
@@ -242,42 +226,6 @@ theorem part (jr : JacquetRallisIdentity) {q : ℕ} {ϖ : F} {X : A} (l : A →�
   rw [e1, hu, difference_of_jacquetRallisIdentity jr hD hd _ (unit_c ϖ hD.1.ne _ _), hM, Units.val_mul]
   exact congrArg _ (selfDualOrbitCount_congr _ _ _ _ _ (bU_unit_shift l u h))
 end UnitaryTraceFormula.Fl.KappaLatticeIdentity
-namespace UnitaryTraceFormula.Fl
-open KappaLatticeIdentity in
-theorem kappaFundamentalLemma_of_jacquetRallis (jr : JacquetRallisIdentity) (nrm : SelfDualNormalisation) (dec : ReducedAlgebraDecomposition) (productDecomposition_holds : ProductDecomposition) (ug : UnitaryGermIdentity) (gg : GG) : KappaFundamentalLemma := by
-  intro F _ q ϖ a b A₁ A₂ _ _ _ _ X₁ X₂ l₁ l₂ hD hr1 hr2
-  obtain ⟨⟨u₁, hD₁⟩, ⟨u₂, hD₂⟩⟩ := nrm F q ϖ a b A₁ A₂ X₁ X₂ l₁ l₂ hD hr1 hr2
-  have hϖ : ϖ ≠ 0 := hD.1.ne
-  obtain ⟨k₁, e₁, π₁, s₁, hd₁⟩ := dec F q ϖ a b A₁ hD.1 hD.2.1 hD₁.2.2.1 hr1
-  obtain ⟨k₂, e₂, π₂, s₂, hd₂⟩ := dec F q ϖ a b A₂ hD.1 hD.2.1 hD₂.2.2.1 hr2
-  have hdP := productDecomposition_holds F a b A₁ A₂ k₁ e₁ π₁ s₁ k₂ e₂ π₂ s₂ hd₁ hd₂
-  obtain ⟨N, hN⟩ := gg F q ϖ a b A₁ A₂ X₁ X₂ l₁ l₂ hD hr1 hr2 k₁ e₁ π₁ s₁ k₂ e₂ π₂ s₂ hd₁ hd₂
-  choose NP hNP using ug F q ϖ a b (A₁ × A₂) (X₁, X₂) (l₁.coprod l₂) hD inferInstance _ _ _ _ hdP
-  choose N1 hN1 using ug F q ϖ a b A₁ X₁ _ hD₁ hr1 _ _ _ _ hd₁
-  choose N2 hN2 using ug F q ϖ a b A₂ X₂ _ hD₂ hr2 _ _ _ _ hd₂
-  have H := hN (fun h => N + NP (Quotient.out (s := QuotientGroup.leftRel _) h))
-    (fun h => N + N1 (u₁⁻¹ * Quotient.out (s := QuotientGroup.leftRel _) h))
-    (fun h => N + N2 (u₂⁻¹ * Quotient.out (s := QuotientGroup.leftRel _) h))
-    (fun _ => Nat.le_add_right _ _) (fun _ => Nat.le_add_right _ _) (fun _ => Nat.le_add_right _ _)
-  have eP : ∀ h : (A₁ × A₂)ˣ ⧸ QuadraticNormSubgroup a b (A₁ × A₂), dif (LinearLatticeCount q (l₁.coprod l₂) (X₁, X₂)) (decP e₁ e₂) (decP π₁ π₂) (finsetAppend s₁ s₂)
-      (((Quotient.out (s := QuotientGroup.leftRel _) h : (A₁ × A₂)ˣ) : A₁ × A₂) *
-        algebraMap F (A₁ × A₂) (ϖ ^ (2 * (N + NP (Quotient.out (s := QuotientGroup.leftRel _) h))))) =
-      SelfDualOrbitCount (a := a) (b := b) (l₁.coprod l₂) (X₁, X₂) ((Quotient.out (s := QuotientGroup.leftRel _) h : (A₁ × A₂)ˣ) : A₁ × A₂) :=
-    fun h => by rw [difference_of_jacquetRallisIdentity jr hD hdP _ (unit_c ϖ hϖ _ _)]; exact hNP _ _ (Nat.le_add_left _ _)
-  have e1 : ∀ h : A₁ˣ ⧸ QuadraticNormSubgroup a b A₁, dif (LinearLatticeCount q l₁ X₁) e₁ π₁ s₁ (((Quotient.out (s := QuotientGroup.leftRel _) h : A₁ˣ) : A₁) *
-        algebraMap F A₁ (ϖ ^ (2 * (N + N1 (u₁⁻¹ * Quotient.out (s := QuotientGroup.leftRel _) h))))) =
-      SelfDualOrbitCount (a := a) (b := b) l₁ X₁ ((Quotient.out (s := QuotientGroup.leftRel _) h : A₁ˣ) : A₁) :=
-    fun h => part jr l₁ u₁ hD₁ hd₁ _ _ (hN1 _ _ (Nat.le_add_left _ _))
-  have e2 : ∀ h : A₂ˣ ⧸ QuadraticNormSubgroup a b A₂, dif (LinearLatticeCount q l₂ X₂) e₂ π₂ s₂ (((Quotient.out (s := QuotientGroup.leftRel _) h : A₂ˣ) : A₂) *
-        algebraMap F A₂ (ϖ ^ (2 * (N + N2 (u₂⁻¹ * Quotient.out (s := QuotientGroup.leftRel _) h))))) =
-      SelfDualOrbitCount (a := a) (b := b) l₂ X₂ ((Quotient.out (s := QuotientGroup.leftRel _) h : A₂ˣ) : A₂) :=
-    fun h => part jr l₂ u₂ hD₂ hd₂ _ _ (hN2 _ _ (Nat.le_add_left _ _))
-  simp only [eP, e1, e2] at H
-  have hS : ((StableLatticeCount (a := a) (b := b) l₂ X₂ : ℕ) : ℚ) = (((∑ᶠ h : A₂ˣ ⧸ QuadraticNormSubgroup a b A₂,
-      (SelfDualOrbitCount (a := a) (b := b) l₂ X₂ ((Quotient.out (s := QuotientGroup.leftRel _) h : A₂ˣ) : A₂) : ℤ)) : ℤ) : ℚ) := by
-    unfold StableLatticeCount; rw [← cast_fs]; norm_cast
-  rw [hS]; exact H
-end UnitaryTraceFormula.Fl
 end
 end
 section
@@ -920,8 +868,6 @@ def LatticeHom₂ (P : Submodule (oF F) A₁) (Q : Submodule (oF F) A₂) : Subm
   zero_mem' := fun p hp => Q.zero_mem
   smul_mem' := fun c f hf p hp => Q.smul_mem c (hf p hp)
 
-theorem mem_TH {P : Submodule (oF F) A₁} {Q : Submodule (oF F) A₂} {f : A₁ →ₗ[F] A₂} : f ∈ LatticeHom₂ P Q ↔ ∀ p ∈ P, f p ∈ Q := Iff.rfl
-
 def DD (X₁ : A₁) (X₂ : A₂) : (A₁ →ₗ[F] A₂) →ₗ[F] (A₁ →ₗ[F] A₂) where
   toFun f := LinearMap.mulLeft F X₂ ∘ₗ f - f ∘ₗ LinearMap.mulLeft F X₁
   map_add' f g := by ext x; simp; ring
@@ -1327,12 +1273,6 @@ def prB : QuadraticBaseChange₂ a b (A₁ × A₂) →+* QuadraticBaseChange₂
   map_zero' := by ext <;> simp
   map_add' x y := by ext <;> simp
   map_mul' x y := by ext <;> simp [QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul]
-
-theorem norm_quadraticFst (z : QuadraticBaseChange₂ a b (A₁ × A₂)) :
-    QuadraticAlgebra.norm (prB z : QuadraticBaseChange₂ a b A₁) = (QuadraticAlgebra.norm z).1 := by
-  rw [QuadraticAlgebra.norm_def, QuadraticAlgebra.norm_def]
-  show z.re.1 * z.re.1 + algebraMap F A₁ b * z.re.1 * z.im.1 - algebraMap F A₁ a * z.im.1 * z.im.1 = _
-  simp
 
 end prod
 end UnitaryTraceFormula.Fl.OrbitalClassFunction

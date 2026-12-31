@@ -77,10 +77,6 @@ def res {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq
   map_mul' a b := Subtype.ext (map_mul f a.1 b.1)
   continuous_toFun := (f.continuous.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (f.symm.continuous.comp continuous_subtype_val).subtype_mk _
-theorem res_val {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] {S : Matrix ι ι ℂ}
-    {S' : Matrix ι' ι' ℂ} (f : GL ι ℂ ≃ₜ* GL ι' ℂ) (h : ∀ g, g ∈ UnitaryWhittaker.UC S ↔ f g ∈ UnitaryWhittaker.UC S') (g : UnitaryWhittaker.UC S) : (res f h g).1 = f g.1 := rfl
-theorem res_symm {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] {S : Matrix ι ι ℂ}
-    {S' : Matrix ι' ι' ℂ} (f : GL ι ℂ ≃ₜ* GL ι' ℂ) (h : ∀ g, g ∈ UnitaryWhittaker.UC S ↔ f g ∈ UnitaryWhittaker.UC S') (g : UnitaryWhittaker.UC S') : ((res f h).symm g).1 = f.symm g.1 := rfl
 variable {n : ℕ}
 def reindexGLEquiv (n : ℕ) : GL (OddUnitaryIndex n) ℂ ≃ₜ* GL (Fin (2 * n + 1)) ℂ where
   toEquiv := (Units.mapEquiv (MatrixAlgebraFrames.Rx n ℂ).toMulEquiv).toEquiv
@@ -91,7 +87,6 @@ def reindexGLEquiv (n : ℕ) : GL (OddUnitaryIndex n) ℂ ≃ₜ* GL (Fin (2 * n
   continuous_invFun := Continuous.units_map (MatrixAlgebraFrames.Rx n ℂ).symm.toRingEquiv.toRingHom.toMonoidHom (by
     show Continuous fun x : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) ℂ => x.submatrix (ixE n) (ixE n)
     exact continuous_id.matrix_submatrix _ _)
-theorem reindexGLEquiv_val (x : GL (OddUnitaryIndex n) ℂ) : (reindexGLEquiv n x).val = MatrixAlgebraFrames.Rx n ℂ x.val := rfl
 def adT {ι : Type} [Fintype ι] [DecidableEq ι] (c : GL ι ℂ) : GL ι ℂ ≃ₜ* GL ι ℂ where
   toFun x := c * x * c⁻¹
   invFun x := c⁻¹ * x * c
@@ -100,7 +95,6 @@ def adT {ι : Type} [Fintype ι] [DecidableEq ι] (c : GL ι ℂ) : GL ι ℂ �
   map_mul' x y := by group
   continuous_toFun := (continuous_const.mul continuous_id).mul continuous_const
   continuous_invFun := (continuous_const.mul continuous_id).mul continuous_const
-theorem conjugationGL_apply {ι : Type} [Fintype ι] [DecidableEq ι] (c x : GL ι ℂ) : adT c x = c * x * c⁻¹ := rfl
 section
 variable {c : GL (Fin (2 * n + 1)) ℂ} (hc : c.valᴴ * c.val = 1) {S : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) ℂ}
   (hS : S = c.val * MatrixAlgebraFrames.Rx n ℂ (OddFormMatrix n ℂ) * (c⁻¹).val)
@@ -132,7 +126,6 @@ theorem cm_iff (g : GL (OddUnitaryIndex n) ℂ) : g ∈ UnitaryWhittaker.UC (Odd
     simp only [Matrix.mul_assoc, h1, Matrix.mul_one] at h3
     exact (MatrixAlgebraFrames.Rx n ℂ).injective (by rw [Matrix.mul_assoc]; exact h3)
 def cM : UnitaryLift.RealOddUnitary n ≃ₜ* UnitaryWhittaker.UC S := res ((reindexGLEquiv n).trans (adT c)) (cm_iff hc hS)
-theorem cM_val (x : UnitaryLift.RealOddUnitary n) : (cM hc hS x).1.val = c.val * MatrixAlgebraFrames.Rx n ℂ x.1.val * (c⁻¹).val := rfl
 end
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
   [StarModule E 𝔅] [FiniteDimensional E 𝔅] {A : Arc (E := E) 𝔅 (2 * n + 1)}

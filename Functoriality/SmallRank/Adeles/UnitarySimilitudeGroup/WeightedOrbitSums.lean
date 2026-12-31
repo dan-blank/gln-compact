@@ -758,8 +758,6 @@ def rs (S : Sys Δ 𝓛) : Γ →* Module.End ℂ (sm S) where
   map_one' := by ext; simp
   map_mul' g h := by ext; simp
 
-theorem coe_smoothRightTranslation (S : Sys Δ 𝓛) (g : Γ) (f : sm S) : ((rs S g f : sm S) : Γ → ℂ) = rt Γ g f := rfl
-
 theorem mem_fix (S : Sys Δ 𝓛) {L : Subgroup Γ} (f : sm S) :
     f ∈ subgroupFixedVectors L (rs S) ↔ (f : Γ → ℂ) ∈ subgroupFixedVectors L (rt Γ) := by
   rw [mem_subgroupFixedVectors₂, mem_subgroupFixedVectors₂]

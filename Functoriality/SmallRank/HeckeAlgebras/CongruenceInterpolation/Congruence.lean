@@ -2,14 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.SphericalAt
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.Lemmas
 section
 
-namespace TameTaylorWilesSystems
-
-theorem congruence_of_formsFreeBaseChange (hFm : T.FormsFiniteFreeBaseChange) : T.Cong := cong hFm TaylorWilesLevels.splitDense
-
-end TameTaylorWilesSystems
-end
-section
-
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 

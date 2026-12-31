@@ -341,29 +341,6 @@ theorem rc_abs (e : ℤ) : IsGaloisCharacterOfHecke ι (Hecke.abs k e) fun g => 
     refine Eq.trans ?_ (La.abs_loc LocalCoefficients.wlf.rc (ptk k P hP) w e).symm
     beta_reduce
     rw [La.eps_W (ptk k P hP) hl w.2, ← _root_.zpow_mul]; simp⟩
-theorem hasLocalBlocksAboveEll_parallel (ι : Ql l ≃+* ℂ) (k : Fld) [NumberField k] (m : ℤ) : HasLocalBlocksAboveEll ι k fun _ => m := fun P hP j hl hj => by
-  obtain ⟨ν, h⟩ := rChar _ _ (alg_norm k 1) ι
-  have o := ((trans l).op (ptk k P hP).P j (ptk k P hP).k hj inferInstance).1
-  have t := (local_admissibility_laws l).triv 1 _ o
-  obtain ⟨c, -, -, b⟩ := (local_admissibility_laws l).twist 1 (localGaloisComap j (ptk k P hP).k (ptk k P hP).P) 1 (c1 epsL) 1 fun g _ => by
-    ext i j
-    simp [dgL, Subsingleton.elim i j]
-  have l0 : (l : Ql l) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : l.Prime).ne_zero
-  have B : HasBlk (ptk k P hP) j (fun u => ∏ τ : k →+* ℂ, (lAt (ι.symm.toRingHom.comp τ) (localIdeleEmbedding₂ (ptk k P hP).v u) : Ql l))
-      (-1) := by
-    refine ⟨epsL, fun γ => ((ptk k P hP).q : Ql l) ^ deg (ptk k P hP).k (ptk k P hP).P (res j γ), (c t.1).1, ?_,
-      ⟨(local_admissibility_laws l).hodgeTateOfDeRham _ _ _ ((local_admissibility_laws l).cris_dR _ _ _ (c t.1)), fun i => ?_⟩, fun γ w e => ?_, fun γ m d => ?_⟩
-    · simpa using (IsPotCrystallineWeilAction.eps (r := fun γ => (((ptk k P hP).q : Ql l) ^ deg (ptk k P hP).k (ptk k P hP).P (res j γ))⁻¹) o fun g hg a b d => by
-        rw [← (deg_W (x := ptk k P hP) hl hj hg d).2]
-        exact inv_mul_cancel_left₀ (left_ne_zero_of_mul ((deg_W (x := ptk k P hP) hl hj hg d).2 ▸ pow_ne_zero _ l0)) _).inv
-        fun g _ => inv_ne_zero (epsL g).ne_zero
-    · rw [b, ← t.2 1, Multiset.replicate_one, Multiset.count_singleton, Multiset.count_singleton]
-      exact if_congr (by omega) rfl rfl
-    · have := (rc_uniq h.rc (rc_abs 1) _ ((weil.le (ptk k P hP)).2 w.2).2).symm.trans (h.loc P hP w)
-      rw [show ((Hecke.abs k (1 : ℤ)).loc (ptk k P hP).v _ : ℂ) = _ from La.abs_loc LocalCoefficients.wlf.rc (ptk k P hP) w 1, e, (trans l).eps] at this
-      simpa [mul_comm] using this
-    · simpa using (deg_W (x := ptk k P hP) hl hj m d).2
-  simpa [Finset.prod_zpow] using B.zpow hj (-m)
 end LocalCoefficients.Gal
 end
 end
@@ -673,14 +650,6 @@ theorem todd {a} (al : Alg ψ a) (n : IsRChar ι ψ a ν) (p : IsPolarizedPair�
 def RankOneLocalBlocksAboveEll (C : FC 1 → Prop) : Prop := ∀ (π : FC 1) a (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ), C π → π.π.Wt a →
   HasLocalBlocksAboveEll ι π.k fun τ => a τ 0
 variable {C : FC 1 → Prop}
-theorem gal1 (S : SupercuspidalCorrespondenceExists) (L : RankOneLocalBlocksAboveEll C) (π : FC 1) (l : ℕ) [Fact l.Prime] (ι) (c : C π) (r : π.π.IsRegularAlgebraic) :
-    ∃ ρ, IsGal0 π l ι ρ := by
-  obtain ⟨k, fd, π⟩ := π
-  have : NumberField k := { to_finiteDimensional := fd }
-  obtain ⟨ψ, rfl⟩ := exists_hecke π
-  obtain ⟨a, w⟩ := r
-  obtain ⟨ν, n⟩ := rChar _ _ (alg_of_wt w) ι
-  exact ⟨_, isGal0 S w n (L _ a l ι c w)⟩
 theorem bl (S : SupercuspidalCorrespondenceExists) (L : RankOneLocalBlocksAboveEll C) : PolarizedGaloisRepFamily 1 C := fun π F _ χ l _ ι c _ r p => by
   obtain ⟨k, fd, π⟩ := π
   have : NumberField k := { to_finiteDimensional := fd }
@@ -694,11 +663,6 @@ theorem ba (S : SupercuspidalCorrespondenceExists) (L : RankOneLocalBlocksAboveE
   have : NumberField k := { to_finiteDimensional := fd }
   obtain ⟨ψ, rfl⟩ := exists_hecke π
   exact weilDeligne_compatibility_at_ell S w (L _ a l ι c w) r P hP hl
-theorem loc_par : RankOneLocalBlocksAboveEll HasParallelWeight := fun π a l _ ι ⟨b, c⟩ w => by
-  obtain ⟨k, fd, π⟩ := π
-  have : NumberField k := { to_finiteDimensional := fd }
-  obtain ⟨ψ, rfl⟩ := exists_hecke π
-  simpa only [wt_uniq w c] using hasLocalBlocksAboveEll_parallel ι k (b 0)
 theorem par_of_tr (π : FC 1) (t : TRe π) (r : π.π.IsRegularAlgebraic) : HasParallelWeight π := by
   obtain ⟨k, fd, π⟩ := π
   have : NumberField k := { to_finiteDimensional := fd }

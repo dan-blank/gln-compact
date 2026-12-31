@@ -152,15 +152,6 @@ theorem complete₁A (φ₂ : ShiftedHom (F.obj T'.obj₂) T.obj₂ (0 : ℤ)) (
     ((c₂_iff F T' T g₂ g₃).1 h)
   exact ⟨ShiftedHom.mk₀ (0 : ℤ) rfl a, (c₁_iff F T' T a g₂).2 ha₁, h, (c₃_iff F T' T a g₃).2 ha₃⟩
 
-theorem complete₂A (φ₁ : ShiftedHom (F.obj T'.obj₁) T.obj₁ (0 : ℤ)) (φ₃ : ShiftedHom (F.obj T'.obj₃) T.obj₃ (0 : ℤ))
-    (h : φ₃.comp (m₃ T) (add_zero 1) = ((m₃ T').map F).comp φ₁ (zero_add 1)) :
-    ∃ φ₂, IsTriangleArrow F T' T φ₁ φ₂ φ₃ := by
-  obtain ⟨g₁, rfl⟩ := ex_mk₀ φ₁
-  obtain ⟨g₃, rfl⟩ := ex_mk₀ φ₃
-  obtain ⟨b, hb₁, hb₂⟩ := complete_distinguished_triangle_morphism₂ _ _ (F.map_distinguished T' hT') hT g₁ g₃
-    ((c₃_iff F T' T g₁ g₃).1 h)
-  exact ⟨ShiftedHom.mk₀ (0 : ℤ) rfl b, (c₁_iff F T' T g₁ b).2 hb₁, (c₂_iff F T' T b g₃).2 hb₂, h⟩
-
 def triHom (g₁ : F.obj T'.obj₁ ⟶ T.obj₁) (g₂ : F.obj T'.obj₂ ⟶ T.obj₂) (g₃ : F.obj T'.obj₃ ⟶ T.obj₃)
     (h : IsTriangleArrow F T' T (ShiftedHom.mk₀ (0 : ℤ) rfl g₁) (ShiftedHom.mk₀ (0 : ℤ) rfl g₂)
       (ShiftedHom.mk₀ (0 : ℤ) rfl g₃)) : F.mapTriangle.obj T' ⟶ T :=
@@ -324,12 +315,6 @@ theorem complete₁ (φ₂ : DerivedArrowOver f 0 K₂ L₂) (φ₃ : DerivedArr
   obtain ⟨aY, bY, cY, hT', ha', hb', hc'⟩ := T'.dist
   obtain ⟨ψ, hψ⟩ := TriAb.complete₁A (derivedEtalePullback Λ f) _ _ hT' hT φ₂.hom φ₃.hom ((comp_comm_iff_mor2 hb hb' φ₂ φ₃).1 h)
   exact ⟨DerivedArrowOver.mk ψ, (isTriangleArrowOver_iff ha hb hc ha' hb' hc' (DerivedArrowOver.mk ψ) φ₂ φ₃).2 hψ⟩
-theorem complete₂ (φ₁ : DerivedArrowOver f 0 K₁ L₁) (φ₃ : DerivedArrowOver f 0 K₃ L₃) (h : T.c.comp φ₃ f 1 = φ₁.comp T'.c f 1) :
-    ∃ φ₂, Arr T T' f φ₁ φ₂ φ₃ := by
-  obtain ⟨a', b', c', hT, ha, hb, hc⟩ := T.dist
-  obtain ⟨aY, bY, cY, hT', ha', hb', hc'⟩ := T'.dist
-  obtain ⟨ψ, hψ⟩ := TriAb.complete₂A (derivedEtalePullback Λ f) _ _ hT' hT φ₁.hom φ₃.hom ((isTriangleArrow_iff' hc hc' φ₁ φ₃).1 h)
-  exact ⟨DerivedArrowOver.mk ψ, (isTriangleArrowOver_iff ha hb hc ha' hb' hc' φ₁ (DerivedArrowOver.mk ψ) φ₃).2 hψ⟩
 theorem exists_pull (f : X ⟶ Y) (φ₁ : DerivedArrowOver f 0 K₁ L₁) (φ₂ : DerivedArrowOver f 0 K₂ L₂) (φ₃ : DerivedArrowOver f 0 K₃ L₃) (h₁ : φ₁.IsCartesianOfDegree)
     (h₂ : φ₂.IsCartesianOfDegree) (h₃ : φ₃.IsCartesianOfDegree) : ∃ T : Tri K₁ K₂ K₃, Arr T T' f φ₁ φ₂ φ₃ := by
   obtain ⟨aY, bY, cY, hT', ha', hb', hc'⟩ := T'.dist
@@ -350,10 +335,6 @@ theorem Arr.isCartesian_one_of_two_three (h₂ : φ₂.IsCartesianOfDegree) (h�
   obtain ⟨a', b', c', hT, ha, hb, hc⟩ := T.dist
   obtain ⟨aY, bY, cY, hT', ha', hb', hc'⟩ := T'.dist
   exact (TriAb.isShiftedIso_two_out_of_three (derivedEtalePullback Λ f) _ _ hT' hT _ _ _ ((isTriangleArrowOver_iff ha hb hc ha' hb' hc' φ₁ φ₂ φ₃).1 A)).1 h₂ h₃
-theorem Arr.isCartesian_two_of_one_three (h₁ : φ₁.IsCartesianOfDegree) (h₃ : φ₃.IsCartesianOfDegree) : φ₂.IsCartesianOfDegree := by
-  obtain ⟨a', b', c', hT, ha, hb, hc⟩ := T.dist
-  obtain ⟨aY, bY, cY, hT', ha', hb', hc'⟩ := T'.dist
-  exact (TriAb.isShiftedIso_two_out_of_three (derivedEtalePullback Λ f) _ _ hT' hT _ _ _ ((isTriangleArrowOver_iff ha hb hc ha' hb' hc' φ₁ φ₂ φ₃).1 A)).2.1 h₁ h₃
 theorem Arr.isCartesian_three_of_one_two (h₁ : φ₁.IsCartesianOfDegree) (h₂ : φ₂.IsCartesianOfDegree) : φ₃.IsCartesianOfDegree := by
   obtain ⟨a', b', c', hT, ha, hb, hc⟩ := T.dist
   obtain ⟨aY, bY, cY, hT', ha', hb', hc'⟩ := T'.dist
@@ -586,16 +567,12 @@ variable {T T'} {φ₁ : DerivedArrowOver f 0 K₁ L₁} {φ₂ : DerivedArrowOv
 include A
 theorem Arr.push₁ (h₂ : φ₂.IsPush) (h₃ : φ₃.IsPush) : φ₁.IsPush :=
   (isPush_iff' _).2 fun M => five₁ A M ((isPush_iff' _).1 h₂ M) ((isPush_iff' _).1 h₃ M)
-theorem Arr.push₂ (h₁ : φ₁.IsPush) (h₃ : φ₃.IsPush) : φ₂.IsPush :=
-  (isPush_iff' _).2 fun M => five₂ A M ((isPush_iff' _).1 h₁ M) ((isPush_iff' _).1 h₃ M)
 theorem Arr.push₃ (h₁ : φ₁.IsPush) (h₂ : φ₂.IsPush) : φ₃.IsPush :=
   (isPush_iff' _).2 fun M => five₃ A M ((isPush_iff' _).1 h₁ M) ((isPush_iff' _).1 h₂ M)
 theorem Arr.acyc₁ (h₂ : φ₂.Acyc) (h₃ : φ₃.Acyc) : φ₁.Acyc :=
   (acyc_iff' _).2 (five₁ A _ ((acyc_iff' _).1 h₂) ((acyc_iff' _).1 h₃))
 theorem Arr.acyc₂ (h₁ : φ₁.Acyc) (h₃ : φ₃.Acyc) : φ₂.Acyc :=
   (acyc_iff' _).2 (five₂ A _ ((acyc_iff' _).1 h₁) ((acyc_iff' _).1 h₃))
-theorem Arr.acyc₃ (h₁ : φ₁.Acyc) (h₂ : φ₂.Acyc) : φ₃.Acyc :=
-  (acyc_iff' _).2 (five₃ A _ ((acyc_iff' _).1 h₁) ((acyc_iff' _).1 h₂))
 end Tri
 end EtaleCohomologyTheory
 end

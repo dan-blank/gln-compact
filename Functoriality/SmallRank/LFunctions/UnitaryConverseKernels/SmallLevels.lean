@@ -248,49 +248,6 @@ open UnitaryLift (GG EvenUnitaryGroup OddUnitaryBorelRadical RealSubfieldPlacesO
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
 variable {κ b0 : ℝ} {ψ : UnramifiedTraceCharacter E} {m : BorelRadicalQuotientMeasure E n} {σ0 : Sigma0 ψ n κ} {ℒ : LT E n} {φ : UnitaryLift.Datum σ0.S n b0}
 
-theorem v_eq_of_mem (v v' : V E) (w : Pl E) (h : w ∈ v.1) (h' : w ∈ v'.1) : v = v' := by
-  have key : ∀ v : V E, w ∈ v.1 → ∀ x, x ∈ v.1 ↔ x = w ∨ x = cP w := fun v h x => by
-    obtain ⟨u, hu⟩ := v.2
-    rw [hu] at h ⊢
-    simp only [Finset.mem_insert, Finset.mem_singleton] at h ⊢
-    rcases h with rfl | rfl
-    · rfl
-    · rw [show cP (AutomorphyLiftingStatement.conjPlace E u) = u from AutomorphyLiftingStatement.cPl_cPl u]; exact or_comm
-  exact Subtype.ext (Finset.ext fun x => (key v h x).trans (key v' h' x).symm)
-
-theorem finprod_prod_placesAbove {S : Finset (Pl E)} (hS : ∀ w ∈ S, cP w ∈ S) (f : SymplecticTransfer.Pf E S → ℂ)
-    (hf : (Function.mulSupport f).Finite) : ∏ᶠ v : RealSubfieldPlacesOutside S, ∏ w : Ov v.1, f (v.pf w) = ∏ᶠ w, f w := by
-  classical
-  let p : (Σ v : RealSubfieldPlacesOutside S, Ov v.1) → SymplecticTransfer.Pf E S := fun x => x.1.pf x.2
-  have mo : ∀ w : SymplecticTransfer.Pf E S, ∀ u ∈ (UnitaryLift.orb w.1).1, u ∉ S := fun w u hu => by
-    simp only [UnitaryLift.orb, Finset.mem_insert, Finset.mem_singleton] at hu
-    rcases hu with rfl | rfl
-    · exact w.2
-    · exact fun e => w.2 (AutomorphyLiftingStatement.cPl_cPl w.1 ▸ hS _ e)
-  have hp : Function.Bijective p := by
-    constructor
-    · rintro ⟨v, w⟩ ⟨v', w'⟩ h
-      have e : w.1 = w'.1 := congrArg Subtype.val h
-      have e' : v = v' := Subtype.ext (v_eq_of_mem v.1 v'.1 w.1 w.2 (e ▸ w'.2))
-      subst e'
-      have : w = w' := Subtype.ext e
-      subst this; rfl
-    · intro w
-      exact ⟨⟨⟨UnitaryLift.orb w.1, mo w⟩, (UnitaryLift.atO w.1)⟩, rfl⟩
-  have hfin : (Function.mulSupport (f ∘ p)).Finite := hf.preimage hp.injective.injOn
-  have e1 : ∏ᶠ w, f w = ∏ᶠ x, (f ∘ p) x := (finprod_eq_of_bijective p hp fun _ => rfl).symm
-  rw [e1, finprod_eq_prod_of_mulSupport_subset (f ∘ p) (s := (hfin.toFinset.image Sigma.fst).sigma fun _ => Finset.univ)
-    fun x hx => by
-      simp only [Finset.coe_sigma, Set.mem_sigma_iff, Finset.coe_image, Set.mem_image, Finset.mem_coe,
-        Set.Finite.mem_toFinset, Finset.coe_univ, Set.mem_univ, and_true]
-      exact ⟨x, hx, rfl⟩,
-    Finset.prod_sigma]
-  refine finprod_eq_prod_of_mulSupport_subset _ fun v hv => ?_
-  by_contra hn
-  refine hv (Finset.prod_eq_one fun w _ => ?_)
-  by_contra h
-  exact hn (Finset.mem_coe.2 (Finset.mem_image.2 ⟨⟨v, w⟩, hfin.mem_toFinset.2 h, rfl⟩))
-
 theorem semilocalChar_trivial_on_integers (ψ : UnramifiedTraceCharacter E) (S : Finset (Pl E)) : IsTrivialOnIntegralOutside S ψ.χ := by
   classical
   intro y _ hy
@@ -340,12 +297,6 @@ theorem exists_Reps : ∃ Rep : (Fin n → E) → Set (GL (Fin n) E), IsReps Rep
   · rintro r' ⟨⟨hr', -⟩, ν, hν, e'⟩
     exact hu r' ⟨hr', ν, hν, e'⟩
 
-def LocalConstantFinprod {pk : LocalPack m σ0 φ} {ξ} (d : pk.AdmissibleSectionData ℒ ξ) : ℝ := ∏ᶠ v, d.A v
-theorem SDAt_pos_of_localPack {pk : LocalPack m σ0 φ} {ξ} (d : pk.AdmissibleSectionData ℒ ξ) : 0 < LocalConstantFinprod d := by
-  rw [LocalConstantFinprod, finprod_eq_prod_of_mulSupport_subset (s := d.T') _ fun v hv => by
-    by_contra h
-    exact hv (d.sph v h).1]
-  exact Finset.prod_pos fun v _ => d.pos v
 end SmallLevelKernelLemmas
 end UnitaryConverseTheorem
 end

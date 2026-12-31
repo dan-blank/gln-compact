@@ -22,11 +22,6 @@ def rv (σ : Sg K m) : Sg K m := (fun w i => σ.1 w i.rev, fun w i => σ.2 w i.r
 def TT (σ : Sg K m) : ℝ := (∏ w, LocalUnipotentIntegral (volume : Measure ℝ) (σ.1 w)) * ∏ w, LocalUnipotentIntegral (volume : Measure ℂ) (σ.2 w)
 theorem Ps_pos (σ : Sg K m) (g : ArchimedeanGL₃ K m) : 0 < ArchimedeanLocalProduct σ g :=
   mul_pos (Finset.prod_pos fun w _ => LocalHarmonicAnalysis.Lr.L.sphericalFunction_pos _ _) (Finset.prod_pos fun w _ => LocalHarmonicAnalysis.Lr.L.sphericalFunction_pos _ _)
-theorem Ps_cont (σ : Sg K m) : Continuous (ArchimedeanLocalProduct σ : ArchimedeanGL₃ K m → ℝ) := by
-  unfold ArchimedeanLocalProduct
-  refine Continuous.mul (continuous_finsetProd _ fun w _ => ?_) (continuous_finsetProd _ fun w _ => ?_)
-  · exact (LocalHarmonicAnalysis.Lr.L.continuous_ph LocalHarmonicAnalysis.Lr.ext _).comp ((continuous_apply w).comp continuous_fst)
-  · exact (LocalHarmonicAnalysis.Lr.L.continuous_ph LocalHarmonicAnalysis.Lr.ext _).comp ((continuous_apply w).comp continuous_snd)
 theorem Ps_K (σ : Sg K m) (x κ : ArchimedeanGL₃ K m) (h1 : ∀ w, κ.1 w ∈ MaximalCompactGL ℝ m) (h2 : ∀ w, κ.2 w ∈ MaximalCompactGL ℂ m) : ArchimedeanLocalProduct σ (x * κ) = ArchimedeanLocalProduct σ x := by
   unfold ArchimedeanLocalProduct
   congr 1

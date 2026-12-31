@@ -131,19 +131,6 @@ theorem reg_ne {F : Pt f → ℂ} (hF : F ∈ regAt f P₀) (h : F P₀ ≠ 0) :
   have := X.basicOpen_le s hP
   rw [hs P this]; exact (mem_basicOpen this s).1 hP
 
-theorem reg_inv {F : Pt f → ℂ} (hF : F ∈ regAt f P₀) (h : F P₀ ≠ 0) : F⁻¹ ∈ regAt f P₀ := by
-  obtain ⟨U, s, hU, hs⟩ := hF
-  have hu : IsUnit (X.presheaf.map (homOfLE (X.basicOpen_le s)).op s) :=
-    X.toRingedSpace.isUnit_res_basicOpen s
-  obtain ⟨t, ht⟩ := hu.exists_right_inv
-  refine ⟨X.basicOpen s, t, (mem_basicOpen hU s).2 (hs _ hU ▸ h), fun P hP => ?_⟩
-  have hP' := X.basicOpen_le s hP
-  have := congrArg (sectionValueHom P.1 _ hP) ht
-  rw [map_mul, map_one, ← ev_eq hP, ← ev_eq hP] at this
-  rw [ev_res (X.basicOpen_le s) hP] at this
-  rw [Pi.inv_apply, hs P hP']
-  exact (eq_inv_of_mul_eq_one_right this).symm
-
 def mapPt {g : Y ⟶ S} (φ : X ⟶ Y) (h : φ ≫ g = f) (P : Pt f) : Pt g :=
   ⟨P.1 ≫ φ, by rw [Category.assoc, h, P.2]⟩
 

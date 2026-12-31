@@ -130,56 +130,6 @@ theorem poleOrd : PoleOrd := by
       simpa using lim_off df t0 e
     · obtain ⟨L, dL, -, hL, nz⟩ := P.1 fun t ht => hD ⟨t, ht⟩
       exact ⟨L, L 1, fun s hs => prod_conv H' hL s hs, nz 1 (by simp), lim_reg dL⟩
-theorem std (h : PlQ) : Std := by
-  intro A c h2 hc
-  obtain ⟨⟨n, a⟩, hn, ha⟩ := A
-  replace hn : 0 < n := hn
-  replace h2 : 2 ≤ n := h2
-  have : Fact CharCusp := ⟨LocalCoefficients.gl1.1⟩
-  obtain ⟨e, he⟩ := h
-  obtain ⟨S1, α, h1⟩ := RankinSelbergTheory.GammaVerticalStrips.ex_sat a
-  have hc' := Filter.eventually_cofinite.1 hc
-  let S : Finset (AutomorphicTensorProduct.Pl MaassForm.RatAsTotallyRealField.K) := S1 ∪ hc'.toFinset
-  have s1 : RankinSelbergTheory.Sat a S α := RankinSelbergTheory.GammaVerticalStrips.sat_mono h1 Finset.subset_union_left
-  have s2 : RankinSelbergTheory.Sat (Hecke.one MaassForm.RatAsTotallyRealField.K).cusp S (fun _ _ => 1) := fun v _ => AutomorphicTensorProduct.one_hecke AutomorphicTensorProduct.TensorProductFromCohomology.global_property_holds v
-  have nd : ∀ t, ¬ RankinSelbergTheory.Du a (Hecke.one MaassForm.RatAsTotallyRealField.K).cusp t := by
-    rintro t ⟨rfl, -⟩
-    omega
-  obtain ⟨L, dL, -, hL, nz⟩ := (RankinSelbergTheory.Main.part _ n 1 a (Hecke.one MaassForm.RatAsTotallyRealField.K).cusp S α _ hn one_pos ha (UC.one _).2.2 s1 s2).1 nd
-  refine ⟨S.image PlaceNorm₂, L, dL, nz, fun s hs => ?_⟩
-  have p := (hasProd_subtype_iff_mulIndicator (s := {v | v ∉ S})
-    (f := fun v => (RankinSelbergTheory.eul (α v) (fun _ : Fin 1 => (1 : ℂ)) ((SymplecticTransfer.qv v : ℂ) ^ (-s)))⁻¹)).1 (hL s hs)
-  refine (e.hasProd_iff).1 ?_
-  convert p using 1
-  funext v
-  have mem : ((e v : ℕ) ∈ S.image PlaceNorm₂) ↔ v ∈ S := by
-    constructor
-    · intro hh
-      obtain ⟨u, hu, eu⟩ := Finset.mem_image.1 hh
-      have : e u = e v := Subtype.ext ((he u).1.symm.trans eu)
-      exact e.injective this ▸ hu
-    · intro hv
-      exact Finset.mem_image.2 ⟨v, hv, (he v).1⟩
-  by_cases hv : v ∈ S
-  · have : v ∉ ({v | v ∉ S} : Set _) := by simpa using hv
-    rw [Set.mulIndicator_of_notMem this]
-    simp only [Function.comp, if_pos (mem.2 hv)]
-    simp
-  · have : v ∈ ({v | v ∉ S} : Set _) := hv
-    rw [Set.mulIndicator_of_mem this]
-    have hS1 : v ∉ S1 := fun h => hv (Finset.mem_union_left _ h)
-    have hS2 : sa (⟨⟨n, a⟩, hn, ha⟩ : UC _) v = c (PlaceNorm₂ v) := by
-      by_contra hh
-      exact hv (Finset.mem_union_right _ (hc'.mem_toFinset.2 hh))
-    have e1 : c (e v : ℕ) = ms (α v) := by
-      rw [← (he v).1, ← hS2]
-      exact AutomorphicTensorProduct.sat_of_hecke (h1 v hS1)
-    have q : ((SymplecticTransfer.qv v : ℝ) : ℂ) = ((e v : ℕ) : ℂ) := by
-      rw [q_eq, (he v).1]
-    simp only [Function.comp, if_neg (mt mem.1 hv), e1, q, RankinSelbergTheory.eul]
-    congr 1
-    simp only [Finset.univ_unique, Finset.prod_singleton, mul_one, Multiset.map_map, Function.comp_def]
-    rfl
 end ArtinSatoTate
 end
 end

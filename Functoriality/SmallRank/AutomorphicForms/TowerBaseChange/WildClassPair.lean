@@ -147,41 +147,6 @@ theorem tensorPrimeRankInducedType_of_hilbertNinety (I : In) (w2 : W2) (hf : Hil
 theorem mem_sup' (I : In) {k : Fld} [NumberField k] {A : Isob k} {v a} (m : a ∈ isobaricSupport A v) : 0 < dm a := by
   obtain ⟨π, -, m2⟩ := Multiset.mem_bind.1 m
   exact (allCuspidal_support ((I.glob k _ π.f v π.2).2.2.2.1.symm ▸ π.2) a m2).pos
-theorem exists_weak_tensor_of_split_or_spherical (I : In) (w2 : W2) (hf : HilbertNinetyBaseFields) (tn : Tens) (ts : ExistsCuspidalNoSelfTwist) (cq : TensorCuspidalOfNoSelfTwist) (eo : ExactOf) (st : TensorSameArchimedeanComponents) (aa : ArchimedeanCuspidalFamily)
-    (k : Fld) [NumberField k] [IsCMField k] (π₁ π₂ : CF k) (B : Base k) (u₁ : π₁.f.Unitary) (u₂ : π₂.f.Unitary)
-    (s : ∀ v, Split v ∨ ((π₁.f.loc v).Sph ∧ (π₂.f.loc v).Sph)) : ∃ C, rank C = π₁.rk * π₂.rk ∧ IsWeakTensorProduct₂ {π₁} {π₂} C := by
-  obtain ⟨u, su⟩ := (split_infinite k).nonempty
-  obtain ⟨n, M, a1, a2, a3, w2⟩ := w2 (π₁.rk * π₂.rk) π₂.rk
-  obtain ⟨U, u1, u2, u3, u4⟩ := ex_U I {π₁} {π₂} su fun v => (s v).imp_right fun h => ⟨isobaric_spherical_singleton_iff.2 h.1, isobaric_spherical_singleton_iff.2 h.2⟩
-  obtain ⟨T, t1, t2, t3, -, w2⟩ := w2 k U ∅ u B u1 u2 u3 (by simp) (by simp [CSt]) (.inl (hf k B))
-  have out : ∀ v ∉ T.S, SphI {π₁} v ∧ SphI {π₂} v := fun v h => u4 v fun m => h (t1 m)
-  obtain ⟨u', su', nu'⟩ := (split_infinite k).exists_notMem_finset T.S
-  obtain ⟨b, b1, b2, b3⟩ := ts k u' (2 * n + 1) (Nat.succ_pos _)
-  let T' := T.add {u'} (Function.update (fun _ => ch 1) u' b) (fun w h => by
-      rw [Finset.mem_singleton] at h ⊢; exact h ▸ su') (fun w h => Finset.mem_singleton.1 h ▸ nu') fun w h => by
-    obtain rfl := Finset.mem_singleton.1 h; rw [Function.update_self]; exact ⟨b1, b2⟩
-  have sub : T.S ⊆ T'.S := fun v h => Types.mem_S.2 ((Types.mem_S.1 h).imp (Finset.mem_union_left _) (Finset.mem_union_left _))
-  obtain ⟨κ, tn⟩ := tn k n T' B.1 a3
-  obtain ⟨l, hl, w2⟩ := w2 κ
-  have p₁ := unit_one.2 u₁
-  have p₂ := unit_one.2 u₂
-  refine (step3 I eo st aa sub p₁ p₂ (fun v h => (out v h).2) (fun A => tn l (fun φ => (hl φ).2) {π₁} {π₂} A p₁ p₂ (by simp)
-    (by simp) (by rw [rank_one, rank_one]; exact a1) fun v h => (out v fun m => h (sub m)).1) fun τ t' => ?_).imp
-    fun _ h => ⟨h.1.trans (by rw [rank_one, rank_one]), h.2.1⟩
-  obtain ⟨y, t⟩ := Types.add_tw t'
-  obtain ⟨A, hA⟩ := w2 {π₂} p₂ (by simp) (by rw [rank_one]) (fun v h => (out v h).2) τ ⟨y, t⟩
-  obtain ⟨y', t''⟩ := t'
-  have e : localComponentClass τ u' = tw (nu _ (y' u')) b := by
-    have := t''.2.2.2 u' (Finset.mem_union_right _ (Finset.mem_singleton_self _))
-    simpa only [T', Types.add, Finset.mem_singleton, if_true, Function.update_self] using this
-  have cu : Cu (localComponentClass τ u') := e ▸ b1.tw (nu_cont _)
-  obtain ⟨σ, uσ, rfl⟩ := cq k u u' _ _ π₂ (cfT τ) A _ B a3 (by omega) su t3 u₂ t.1 (t.2.2.2 u t2) (isobaric_spherical_singleton_iff.1 (out u' nu').2) cu
-    (fun z h => b3 z (tw_inj (nu _ (y' u')) (by rw [tw_comm]; exact e ▸ h))) (by
-      rw [(hA.2.2 u' nu').1, localTensorMultiset, Multiset.bind_assoc, ← Multiset.bind_singleton]
-      refine Multiset.bind_congr fun c m => ?_
-      simp only [isobaricLocalClasses, Multiset.map_singleton, Multiset.singleton_bind]
-      exact (cu.tw (cc_cont (mem_sup' I m))).supp) hA.2.1
-  exact ⟨σ, uσ, hA⟩
 end AutomorphicTensorProduct
 end
 end

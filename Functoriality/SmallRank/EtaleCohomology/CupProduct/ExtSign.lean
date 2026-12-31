@@ -9,7 +9,6 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 section chase
 variable (Q : ShortComplex (ShortComplex C))
 
-theorem zτ₁ : Q.f.τ₁ ≫ Q.g.τ₁ = 0 := by rw [← ShortComplex.comp_τ₁, Q.zero]; rfl
 theorem zτ₂ : Q.f.τ₂ ≫ Q.g.τ₂ = 0 := by rw [← ShortComplex.comp_τ₂, Q.zero]; rfl
 theorem zτ₃ : Q.f.τ₃ ≫ Q.g.τ₃ = 0 := by rw [← ShortComplex.comp_τ₃, Q.zero]; rfl
 
@@ -210,9 +209,6 @@ theorem kernelSequence_shortExact {P A : C} (π : P ⟶ A) (hπ : Epi π) : (kS 
 
 namespace FlatTensorData
 variable (S : FlatTensorData C) [HasExt.{w} C]
-
-theorem map_zero_app {X Y : C} (Z : C) : (S.T.map (0 : X ⟶ Y)).app Z = 0 := by
-  have := S.addR Z; exact (S.T.flip.obj Z).map_zero X Y
 
 def tR {B : C} (hB : S.fl B) {X Y : C} {n : ℕ} (x : Ext.{w} X Y n) :
     Ext.{w} ((S.T.obj X).obj B) ((S.T.obj Y).obj B) n :=

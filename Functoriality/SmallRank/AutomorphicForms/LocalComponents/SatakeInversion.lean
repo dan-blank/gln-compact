@@ -67,26 +67,12 @@ namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL CharactersWithLocalConditions
 theorem glob (hS : RankinSelbergTheory.Sha) : Glob := CuspFormLocalComponents₂.glob' hS
 theorem exponentBounds_of_nonvanishingRightOfHalf (hS : RankinSelbergTheory.Sha) (hJ : RankinSelbergTheory.JacquetShalikaBound₂) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) (h3 : CuspFormLocalComponents₂.TwistedFactorsNonvanishingRightOfHalf) : LocalExponentBounds := CuspFormLocalComponents₂.exponentBounds_of_nonvanishing hS hJ hN h3
-theorem hasProd_eulerProduct_of_one_lt_re (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) {k : Fld} [NumberField k] {n m : ℕ}
-    {π : Cusp k (Fin n)} {π' : Cusp k (Fin m)} {P Pd ε} (hn : 0 < n) (hm : 0 < m) (u : π.Unitary) (u' : π'.Unitary)
-    (J : RankinSelbergTheory.AreFiniteLocalFactors π π' P Pd ε) (hD : ∀ t, ¬ RankinSelbergTheory.Du π π' t) :
-    ∃ f, Differentiable ℂ f ∧ RankinSelbergTheory.Poly f ∧ RankinSelbergTheory.HasEulerProductFarRight P 1 f ∧ ∀ s : ℂ, 1 < s.re →
-      HasProd (fun v => ((P v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)))⁻¹) (f s) :=
-  CuspFormLocalComponents₂.ent_core hS hP hE hN hn hm u u' J hD
 theorem exists_entire_hasProd_dual_eulerProduct (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) {k : Fld} [NumberField k] {n m : ℕ}
     {π : Cusp k (Fin n)} {π' : Cusp k (Fin m)} {P Pd ε} (hn : 0 < n) (hm : 0 < m) (u : π.Unitary) (u' : π'.Unitary)
     (J : RankinSelbergTheory.AreFiniteLocalFactors π π' P Pd ε) (hD : ∀ t, ¬ RankinSelbergTheory.Du π π' t) :
     ∃ fd, Differentiable ℂ fd ∧ RankinSelbergTheory.Poly fd ∧ RankinSelbergTheory.HasEulerProductFarRight Pd 1 fd ∧ ∀ s : ℂ, 1 < s.re →
       HasProd (fun v => ((Pd v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)))⁻¹) (fd s) :=
   CuspFormLocalComponents₂.exists_entire_hasProd_dual_lPolynomial hS hP hE hN hn hm u u' J hD
-theorem fe2 (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) {k : Fld} [NumberField k] {n m : ℕ}
-    {π : Cusp k (Fin n)} {π' : Cusp k (Fin m)} {P Pd ε} (hn : 0 < n) (hm : 0 < m) (u : π.Unitary) (u' : π'.Unitary)
-    (J : RankinSelbergTheory.AreFiniteLocalFactors π π' P Pd ε) (hD : ∀ t, ¬ RankinSelbergTheory.Du π π' t) {a b : ℂ → ℂ} (hG : RankinSelbergTheory.Gam π π' a b) :
-    ∃ f fd : ℂ → ℂ, Differentiable ℂ f ∧ RankinSelbergTheory.Poly f ∧ Differentiable ℂ fd ∧ RankinSelbergTheory.Poly fd ∧
-      (∀ s : ℂ, 1 < s.re → HasProd (fun v => ((P v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)))⁻¹) (f s)) ∧
-      (∀ s : ℂ, 1 < s.re → HasProd (fun v => ((Pd v).eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)))⁻¹) (fd s)) ∧
-      ∀ s, f (1 - s) * b (1 - s) = a (1 - s) * (∏ᶠ v, ε v (1 - s)) * fd s :=
-  CuspFormLocalComponents₂.fe2 hS hP hE hN hn hm u u' J hD hG
 end BaseChangeAndInduction
 end
 end

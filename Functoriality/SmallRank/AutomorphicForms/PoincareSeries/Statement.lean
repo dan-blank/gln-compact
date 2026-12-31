@@ -20,16 +20,9 @@ def finitePlaceNormalisedAbs (v : Pl F) (x : F) : ℝ := ‖toV v x‖
 def absR (S0 : Finset (Pl F)) (x : F) : ℝ := (∏ w : InfinitePlace F, w x) * ∏ v ∈ S0, finitePlaceNormalisedAbs v x
 def finiteAbsAway (S0 : Finset (Pl F)) (x : F) : ℝ := ∏ᶠ v : {v : Pl F // v ∉ S0}, finitePlaceNormalisedAbs v.1 x
 def PrimeTo (S0 : Finset (Pl F)) (D : 𝓞 F) : Prop := D ≠ 0 ∧ ∀ v ∈ S0, D ∉ v.asIdeal
-def Balanced (S0 : Finset (Pl F)) (C0 : ℝ) (D : 𝓞 F) : Prop := PrimeTo S0 D ∧ ∀ w : InfinitePlace F,
-  C0⁻¹ * absR S0 (D : F) ^ (1 / (Module.finrank ℚ F : ℝ)) ≤ w (D : F) ∧
-  w (D : F) ≤ C0 * absR S0 (D : F) ^ (1 / (Module.finrank ℚ F : ℝ))
-def HasBalancedUnitMultiples (S0 : Finset (Pl F)) (C0 : ℝ) : Prop :=
-  1 ≤ C0 ∧ ∀ D, PrimeTo S0 D → ∃ η : (𝓞 F)ˣ, Balanced S0 C0 (η * D)
 def emb (S0 : Finset (Pl F)) (r : Fin n → F) : Rn F S0 n :=
   (fun w i => re w (r i), fun v i => toV v.1 (r i))
 def nrm (𝔞 : Ideal (SIntegerRing F S0)) : ℝ := Nat.card (SIntegerRing F S0 ⧸ 𝔞)
-def InInv (𝔮 : Ideal (SIntegerRing F S0)) (y : Fin n → F) : Prop :=
-  ∀ a ∈ 𝔮, ∀ i, (a : F) * y i ∈ SIntegerRing F S0
 def den (S0 : Finset (Pl F)) (β : Matrix (Fin n) (Fin n) F) : Ideal (SIntegerRing F S0) where
   carrier := {a | ∀ i j, (a : F) * β i j ∈ SIntegerRing F S0}
   zero_mem' := by intro i j; simp
@@ -51,32 +44,8 @@ def matrixEntrySupNorm {m k R : Type} [Fintype m] [Fintype k] [NormedRing R] (A 
   ‖(fun i j => A i j : m → k → R)‖
 def ht (g : SAdicSymplecticGroup F S0 n) : ℝ :=
   ⨆ w, max (matrixEntrySupNorm (g.1 w : Mat n ℝ)) (matrixEntrySupNorm (((g.1 w)⁻¹ : Sp n ℝ) : Mat n ℝ))
-def InBoundedRegion (ω0 : S0 → ℝ) (Λ : ℝ) (x : Rn F S0 n) : Prop := ‖x.1‖ ≤ Λ ∧ ∀ v, ‖x.2 v‖ ≤ ω0 v
 def Adm (𝒦 : Set (GS F S0 n)) (Λ : ℝ) (g : SAdicSymplecticGroup F S0 n) (u : ℝ) : Prop :=
   g.2 ∈ 𝒦 ∧ 0 < u ∧ 2 ≤ Λ ∧ ht g ≤ Λ ∧ u ≤ Λ ∧ u⁻¹ ≤ Λ
-
-def PoincareCoefficientBounds (c : (Fin n → F) → SAdicSymplecticGroup F S0 n → ℝ → ℂ) (C0 : ℝ) (K : ℕ) (ς b'' M : ℝ)
-    (𝒦 : Set (GS F S0 n)) (C C2 C3 : ℝ) (ω0 : S0 → ℝ) : Prop :=
-  (∀ r g u, g.2 ∈ 𝒦 → 0 < u → c r g u ≠ 0 → ∀ v, ‖(emb S0 r).2 v‖ ≤ ω0 v) ∧
-  ∀ D ν : 𝓞 F, Balanced S0 C0 D → PrimeTo S0 ν → absR S0 (ν : F) ≤ absR S0 (D : F) →
-  ∀ Y : ℝ, 1 ≤ Y →
-  ∃ (Θ : Finset (AddChar (Fin n → SIntegerRing F S0) ℂ))
-    (G : AddChar (Fin n → SIntegerRing F S0) ℂ → Rn F S0 n → SAdicSymplecticGroup F S0 n → ℝ → ℂ),
-    (∀ θ ∈ Θ, ContinuousOn (fun p : Rn F S0 n × SAdicSymplecticGroup F S0 n × ℝ => G θ p.1 p.2.1 p.2.2)
-        {p | p.2.1.2 ∈ 𝒦 ∧ 0 < p.2.2}) ∧
-    (∀ θ ∈ Θ, ∀ xS g u, g.2 ∈ 𝒦 → 0 < u → ContDiff ℝ K (fun x => G θ (x, xS) g u)) ∧
-    (∀ Λ g u, Adm 𝒦 Λ g u → ∀ ζ : Fin n → SIntegerRing F S0,
-        InBoundedRegion ω0 Λ (emb S0 fun i => (ζ i : F) / D) →
-        ‖c (fun i => (ζ i : F) / D) g u - ∑ θ ∈ Θ, θ ζ * G θ (emb S0 fun i => (ζ i : F) / D) g u‖
-          ≤ C * Λ ^ M * (absR S0 (D : F) ^ b'' * (Y ^ (-ς / 2) + absR S0 (D : F) ^ (-ς)))) ∧
-    (∀ Λ g u, Adm 𝒦 Λ g u → ∃ B : AddChar (Fin n → SIntegerRing F S0) ℂ → ℝ,
-        (∀ θ ∈ Θ, ∀ k ≤ K, ∀ x, InBoundedRegion ω0 Λ x →
-          ‖iteratedFDeriv ℝ k (fun x' => G θ (x', x.2) g u) x.1‖ ≤ B θ) ∧
-        ∑ θ ∈ Θ, B θ ≤ C * Λ ^ M * absR S0 (D : F) ^ b'') ∧
-    (∀ θ ∈ Θ, ∃ β : Matrix (Fin n) (Fin n) F, β.IsSymm ∧ nrm (den S0 β) ≤ C2 * Y ∧
-        per θ ∣ den S0 ((ν : F) • β)) ∧
-    (∀ θ ∈ Θ, ∀ x : Rn F S0 n, ∀ t, ∀ g u, g.2 ∈ 𝒦 → 0 < u → (∀ v, ‖x.2 v‖ ≤ ω0 v) →
-        (∀ v, ‖t v‖ ≤ (C3 * Y)⁻¹) → G θ (x.1, x.2 + t) g u = G θ x g u)
 
 def PoincareCoefficientExtension (c : (Fin n → F) → SAdicSymplecticGroup F S0 n → ℝ → ℂ) (M : ℝ) : Prop :=
   ∃ Cf : Rn F S0 n → SAdicSymplecticGroup F S0 n → ℝ → ℂ,
@@ -137,26 +106,7 @@ def hQ (gL : Mat n F) (T : ℕ) (𝔮 : Ideal (SIntegerRing F S0)) (g : SAdicSym
 def LeviPartRealBound (𝓕 : Frames F S0 n) : Prop := ∃ C : ℝ, ∀ L T (g : SAdicSymplecticGroup F S0 n) a, IsPrimeToPlaces S0 T →
   IsSiegelLeviPart (𝓕.g L) T g a → ∀ w, matrixEntrySupNorm (a.1 w).val ≤ C * (hH (𝓕.g L) * T * ht g) ∧
     matrixEntrySupNorm ((a.1 w)⁻¹).val ≤ C * (hH (𝓕.g L) * T * ht g)
-def FrameHeightCountBound (𝓕 : Frames F S0 n) (C1 : ℝ) : Prop := ∃ C : ℝ, ∀ Y : ℝ, 1 ≤ Y →
-  {L | hH (𝓕.g L) ≤ Y}.Finite ∧ (Set.ncard {L | hH (𝓕.g L) ≤ Y} : ℝ) ≤ C * Y ^ C1
-
 def lastBasisVector (n : ℕ) (R : Type) [Field R] : Fin n → R := fun i => if (i : ℕ) + 1 = n then 1 else 0
-def CellCoefficientProperties (𝓕 : Frames F S0 n) (c : 𝓕.Lag → ℕ → (Fin n → F) → SAdicSymplecticGroup F S0 n → ℝ → ℂ) (sg : ℤ)
-    (ς b : ℝ) : Prop :=
-  (∀ L T y, IsPrimeToPlaces S0 T → y ≠ 0 →
-    ContinuousOn (fun p : SAdicSymplecticGroup F S0 n × ℝ => c L T y p.1 p.2) {p | 0 < p.2}) ∧
-  ∀ 𝒦 : Set (GS F S0 n), IsCompact 𝒦 →
-    (∃ ρ : ℝ, 1 ≤ ρ ∧ ∀ L T y (g : SAdicSymplecticGroup F S0 n) u, IsPrimeToPlaces S0 T → y ≠ 0 → g.2 ∈ 𝒦 → 0 < u →
-      c L T y g u ≠ 0 → ∀ v, ρ⁻¹ ≤ ‖(emb S0 y).2 v‖ ∧ ‖(emb S0 y).2 v‖ ≤ ρ) ∧
-    ∀ A' : ℝ, 0 ≤ A' → ∃ C : ℝ, ∀ L T y (g : SAdicSymplecticGroup F S0 n) u a 𝔮, IsPrimeToPlaces S0 T → y ≠ 0 → g.2 ∈ 𝒦 →
-      0 < u → IsSiegelLeviPart (𝓕.g L) T g a → 𝔮 ≠ ⊥ → InInv 𝔮 y →
-      ‖c L T y g u‖ ≤ C * ((u * (absR S0 (T : F) ^ n)⁻¹) ^ sg / hT a) ^ ς *
-        hQ (𝓕.g L) T 𝔮 g ^ b * br y a ^ (-A')
-def FrameSumBoundOnCompacts (𝓕 : Frames F S0 n) (bs : ℝ) : Prop :=
-  ∀ 𝒦 : Set (GS F S0 n), IsCompact 𝒦 → ∀ ρ : ℝ, ∃ C : ℝ, ∀ L T (g : SAdicSymplecticGroup F S0 n) a 𝔮,
-    IsPrimeToPlaces S0 T → g.2 ∈ 𝒦 → IsSiegelLeviPart (𝓕.g L) T g a → 𝔮 ≠ ⊥ → ∀ s : Finset (Fin n → F),
-    (∀ y ∈ s, InInv 𝔮 y ∧ ∀ v, ‖(emb S0 y).2 v‖ ≤ ρ) →
-    ∑ y ∈ s, br y a ^ (-(n * Module.finrank ℚ F + 1 : ℝ)) ≤ C * hQ (𝓕.g L) T 𝔮 g ^ bs
 def W1 (𝓕 : Frames F S0 n) (W : 𝓕.Lag → ℝ → GL (Fin n) F → ℂ) (b1 : ℝ) : Prop :=
   ∃ (Cv : Pl F → ℝ) (C : ℝ), {v | Cv v ≠ 1}.Finite ∧
   ∀ L τ a (t : Pl F → Fin n → F),
@@ -189,8 +139,6 @@ def coeff (𝓕 : Frames F S0 n) (Rep : (Fin n → F) → Set (GL (Fin n) F))
   (2 * Real.pi : ℂ)⁻¹ * ∫ τ : ℝ, Complex.exp ((sg * ς + τ * Complex.I) ^ 2) *
     ((u * (absR S0 (T : F) ^ n)⁻¹ : ℝ) : ℂ) ^ (sg * ς + τ * Complex.I : ℂ) * γ τ *
     ∑' a : Rep y, term wre wS (𝓕.g L) (W L) sg ς T g τ a
-def exponentBound (n d : ℕ) (b1 : ℝ) : ℝ := n * b1 * (n * d + n + 1) + 2 * n ^ 2 + 2 ^ (n + 1) * n * d + 1
-
 structure Psi (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) where
   α : InfinitePlace F → ℝ
   ψS : (v : S0) → AddChar (Fv F v) Circle

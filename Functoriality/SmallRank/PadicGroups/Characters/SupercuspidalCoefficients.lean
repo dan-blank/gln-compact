@@ -181,4 +181,3 @@ theorem SimpleTraceFormula.supercuspidalCoefficients_holds : SimpleTraceFormula.
     split_ifs
     · simp only [_root_.mul_inv_rev, inv_inv, mul_assoc]
     · simp⟩
-theorem SimpleTraceFormula.sco : SimpleTraceFormula.SmoothOperatorCalculus → SimpleTraceFormula.QuotientIntegralExistence → SimpleTraceFormula.SupercuspidalCoefficients := fun _ _ => SimpleTraceFormula.supercuspidalCoefficients_holds

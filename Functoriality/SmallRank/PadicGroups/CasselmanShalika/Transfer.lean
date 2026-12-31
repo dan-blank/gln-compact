@@ -106,7 +106,6 @@ def LocalOddUnitaryEquivAtPlace : LocalOddUnitary n v ≃* OddUnitaryAtPlace n (
   left_inv g := unitaryGroup_ext_mat (Matrix.ext fun i j => (eE hs).symm_apply_apply _)
   right_inv g := unitaryGroup_ext_mat (Matrix.ext fun i j => (eE hs).apply_symm_apply _)
   map_mul' := map_mul _
-theorem nonsplitUnitaryEquiv_apply (g : LocalOddUnitary n v) : LocalOddUnitaryEquivAtPlace hs hc g = oddUnitaryMap (evO (chosenPlaceAbove₂ v)) (ev_star hs hc) g := rfl
 theorem matrix_nonsplitUnitaryEquiv (g : LocalOddUnitary n v) : mat (LocalOddUnitaryEquivAtPlace hs hc g) = (mat g).map (evO (chosenPlaceAbove₂ v)) := rfl
 theorem continuous_nonsplitUnitaryEquiv : Continuous (LocalOddUnitaryEquivAtPlace (n := n) hs hc) := continuous_unitaryGroupMap (ev_star hs hc) (oddFormMatrix_map _) (continuous_semilocalEval _)
 theorem continuous_Ph_symm : Continuous (LocalOddUnitaryEquivAtPlace (n := n) hs hc).symm :=

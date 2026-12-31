@@ -1,4 +1,7 @@
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurSmallPrimes.Hypotheses
+import Functoriality.SmallRank.EtaleCohomology.PicardLefschetz.DworkHypersurface
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurAllRanks.Hypotheses
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.QuadraticStep
+import Functoriality.SmallRank.AutomorphicForms.DworkAutomorphy.ImageOfTwist
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromyAllRanks.BigImage
 import Functoriality.SmallRank.GaloisRepresentations.DworkResidualMatching.BrauerNesbittIrreducible
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.MonodromyElements
@@ -15,13 +18,6 @@ def BrauerNesbittIrreducibleAnyChar : Prop := ∀ (K : Type) [Field K] [IsAlgClo
   (∀ h, (ρ₁ h).val.trace = (ρ₂ h).val.trace) →
   (∀ V : Submodule K (Fin n → K), (∀ h, ∀ v ∈ V, (ρ₁ h).val *ᵥ v ∈ V) → V = ⊥ ∨ V = ⊤) →
   ∃ X : GL (Fin n) K, ∀ h, ρ₂ h = X * ρ₁ h * X⁻¹
-
-section
-open DworkFamily.DworkMonodromyAllRanks DworkFamily.M
-def DworkMonodromyCaseOneSmallPrime : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j) (F : Fam N n u p j J)
-  (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (X0 : GL (Fin n) (kl p)), IsDworkParameterAnyRank N n u → ¬ p ∣ 2 * N → ¬ (p - 1) ∣ (n - 1) →
-  ¬ (p - 1) ∣ n → IsAdaptedBasisAtZero F p0 X0 → (∀ g, Geo g → IsDiagonalGL (X0⁻¹ * F.rhob g * X0)) → False
-end
 
 section
 open DworkFamily.M DworkFamily.M.MonodromyDecompositionGroup
@@ -159,24 +155,6 @@ def DworkBigImageSmallPrimeStrong : Prop := ∀ n : ℕ, 3 ≤ n → ∃ C : ℕ
 
 end DworkFamily.DworkTraceIdentitySmallPrimes
 
-namespace DworkFamily.DworkTraceIdentitySmallPrimes
-open DworkFamily.M DworkFamily.DworkMonodromyAllRanks DworkFamily.FontaineMazurCoprimeCase DworkFamily.F DworkFamily.X DworkFamily.FontaineMazurAllRanks
-
-def DworkBigImageGoursatSmallPrime : Prop := ∀ n : ℕ, 3 ≤ n → Odd n → ∃ C : ℕ, ∀ (N u p f a l : ℕ) [Fact p.Prime] [Fact l.Prime]
-  (jp : Qb →+* Ql p) (jl : Qb →+* Ql l) (Jp : Jac p jp) (Jl : Jac l jl) (Fp : Fam N n u p jp Jp)
-  (Fl : Fam N n u l jl Jl), DworkParameterChoices N n u p f a → ¬ l ∣ N → l ≡ 1 [MOD N] → ¬ p ∣ 2 * n →
-  (∀ e : ℕ, e.Prime → e ∣ N → C < e) →
-  p ^ (f * n ^ 2) < l → DworkPicardLefschetz.PicardLefschetzUnipotent₂ N n p Fp.rhob → DworkPicardLefschetz.PicardLefschetzUnipotent₂ N n l Fl.rhob → BigMonodromyGoursatFq Fp Fl (p ^ f)
-
-theorem dworkBigImageGoursatNonDvd_of_goursat (h : DworkBigImageGoursatSmallPrime) : DworkBigImageGoursatNonDvd := fun n h3 od => by
-  obtain ⟨C, hC⟩ := h n h3 od
-  exact ⟨C, fun N u p f a l _ _ jp jl Jp Jl Fp Fl hc hl hl1 hp _ hC' hpl hu hu' =>
-    hC N u p f a l jp jl Jp Jl Fp Fl hc hl hl1 hp hC' hpl hu hu'⟩
-
-def FontaineMazurOddStrongAssembly : Prop := DworkPicardLefschetz.FamilyUnipotentOdd → DworkBigImageGoursatSmallPrime → DworkCurveStepOddSmallPrime → PrimeSwitchSmallPrime → AutomorphyDescentAllRanks → AutomorphicTowerDescent → AutomorphicCMFieldDescent → QuadraticStepKeepsDisjoint → BigImageTwistStable → InitialReductionSmallPrime →
-  FontaineMazurOddSmallPrime
-
-end DworkFamily.DworkTraceIdentitySmallPrimes
 end
 end
 section
@@ -315,105 +293,6 @@ lemma big_q {n N u C p : ℕ} {e : ℕ → ℕ} [Fact p.Prime] (hn : 3 ≤ n)
   omega
 
 end DworkFamily.FontaineMazurCoprimeCase.GoursatScalarPairSmallPrime
-
-namespace DworkFamily.FontaineMazurCoprimeCase
-open DworkFamily.M DworkFamily.DworkMonodromyAllRanks DworkFamily.DworkMonodromyAllRanks.DworkMonodromySubgroups DworkFamily.DworkMonodromyAllRanks.ModulusParameterMonotone DworkFamily.F.BigMonodromyFqLemmas GoursatScalarPairSmallPrime
-
-def DworkBigImageTwoPrimesSmallPrime : Prop := ∀ n : ℕ, 3 ≤ n → ∃ C : ℕ, ∀ (N u p f l : ℕ) (e : ℕ → ℕ) [Fact p.Prime] [Fact l.Prime]
-  (jp : Qb →+* Ql p) (jl : Qb →+* Ql l) (Jp : Jac p jp) (Jl : Jac l jl) (Fp : Fam N n u p jp Jp)
-  (Fl : Fam N n u l jl Jl), IsDworkParameterAnyRank N n u → DworkPicardLefschetz.PLr N n p Fp.rhob → DworkPicardLefschetz.PLr N n l Fl.rhob → Q.HasPrimesOfPrescribedOrder n N u C e →
-  Nat.Coprime n N → 0 < f → p ^ f ≡ 1 [MOD N] → l ≡ 1 [MOD N] → ¬ p ∣ 2 * n → ¬ (p - 1) ∣ (n - 1) → ¬ (p - 1) ∣ n → p ^ (f * n ^ 2) < l →
-  (∀ a b : ℕ, (p : ZMod N) ^ a * (u : ZMod N) ^ b ≠ -1) →
-  (∀ a b : ℕ, (p : ZMod N) ^ a = (u : ZMod N) ^ b → (p : ZMod N) ^ a = 1) →
-  ∃ (Xp : GL (Fin n) (kl p)) (Xl : GL (Fin n) (kl l)) (f' : ℕ), 0 < f' ∧ f' ∣ f ∧ p ^ f' ≡ 1 [MOD N] ∧
-    (∀ g, ScalesParameterByRootOfUnity N n u g → ∃ c : (kl p)ˣ, HasFrobeniusFixedEntries (p ^ f') (c • (Xp * Fp.rhob g * Xp⁻¹))) ∧
-    (∀ g, ScalesParameterByRootOfUnity N n u g → ∃ c : (kl l)ˣ, HasFrobeniusFixedEntries l (c • (Xl * Fl.rhob g * Xl⁻¹))) ∧
-    (∀ h : GL (Fin n) (kl l), HasFrobeniusFixedEntries l h → h.val.det = 1 → ∃ g, Geo g ∧ Fl.rhob g = Xl⁻¹ * h * Xl) ∧
-    ∀ h : GL (Fin n) (kl p), HasFrobeniusFixedEntries (p ^ f') h →
-      (∃ a : kl p, a ^ (p ^ f') = a ∧ a ^ n = h.val.det) →
-      ∃ g, Geo g ∧ (∃ c : (kl p)ˣ, Xp * Fp.rhob g * Xp⁻¹ = c • h) ∧ ∃ c' : (kl l)ˣ, Fl.rhob g = c' • 1
-
-
-theorem dworkBigImageTwoPrimesSmallPrime_of_goursat (bq : DworkBigImageSmallPrime) (specialLinearLargeFieldBound_holds : SpecialLinearLargeFieldBound) (gour : DworkFamily.M.GoursatSimpleFactor) : DworkBigImageTwoPrimesSmallPrime := by
-  intro n hn
-  obtain ⟨C, hC⟩ := bq n hn
-  refine ⟨max C (4 * n ^ 2 + n + 23), ?_⟩
-  intro N u p f l e _ _ jp jl Jp Jl Fp Fl P hPp hPl braidPermutation₂ hnN hf hpN hlN hp2 hp3 hp4 hl h1 h2
-  have hn0 : n ≠ 0 := by omega
-  have hPrm' : Q.HasPrimesOfPrescribedOrder n N u C e := Prm_of_le braidPermutation₂ (le_max_left _ _)
-  have hq := big_q (p := p) hn braidPermutation₂
-  have hle : p ^ f ≤ p ^ (f * n ^ 2) := Nat.pow_le_pow_right (Fact.out : p.Prime).pos
-    (Nat.le_mul_of_pos_right f (by positivity))
-  have hnn : n ≤ n ^ 2 := Nat.le_self_pow two_ne_zero n
-  have hl4 : 4 * n ^ 2 + n + 23 < l := (hq f hf hpN).trans (hle.trans_lt hl)
-  have hl1 : (l : ZMod N) = 1 := by
-    have := (ZMod.natCast_eq_natCast_iff l 1 N).2 hlN
-    simpa using this
-  obtain ⟨Xp, f', hf', hfd, hpe, b1, b2⟩ := hC N u p f e jp Jp Fp P hPp hPrm' hnN hf hpN hp2 hp3 hp4 h1 h2
-  obtain ⟨Xl, f2, -, hfd2, -, d1, d2⟩ := hC N u l 1 e jl Jl Fl P hPl hPrm' hnN one_pos
-    (by simpa using hlN)
-    (fun h => by have := Nat.le_of_dvd (by omega) h; omega)
-    (fun h => by have := Nat.le_of_dvd (by omega) h; omega)
-    (fun h => by have := Nat.le_of_dvd (by omega) h; omega)
-    (fun a b hab => by
-      rw [hl1, one_pow, one_mul] at hab
-      refine P.neg ⟨b % n, Nat.mod_lt _ (by omega), ?_⟩
-      rw [← hab, ← P.ord, pow_mod_orderOf])
-    (fun a b _ => by rw [hl1, one_pow])
-  obtain rfl : f2 = 1 := Nat.dvd_one.1 hfd2
-  simp only [pow_one] at d1 d2
-  refine ⟨Xp, Xl, f', hf', hfd, hpe, b2, d2, d1, ?_⟩
-  let Y₁ : DworkGeometricSubgroupAllRanks N n u P →* GL (Fin n) (kl p) := (rr P Fp Xp⁻¹).comp (DworkGeometricSubgroupAllRanks N n u P).subtype
-  let Y₂ : DworkGeometricSubgroupAllRanks N n u P →* GL (Fin n) (kl l) := (rr P Fl Xl⁻¹).comp (DworkGeometricSubgroupAllRanks N n u P).subtype
-  have e1 : ∀ g, Y₁ g = Xp * Fp.rhob g.1.1 * Xp⁻¹ := fun g => by
-    show rr P Fp Xp⁻¹ g.1 = _
-    rw [conjResidualRep_apply₂, inv_inv]
-  have e2 : ∀ g, Y₂ g = Xl * Fl.rhob g.1.1 * Xl⁻¹ := fun g => by
-    show rr P Fl Xl⁻¹ g.1 = _
-    rw [conjResidualRep_apply₂, inv_inv]
-  have hl' : (p ^ f') ^ n ^ 2 < l := by
-    rw [← pow_mul]
-    exact (Nat.pow_le_pow_right (Fact.out : p.Prime).pos
-      (Nat.mul_le_mul_right _ (Nat.le_of_dvd hf hfd))).trans_lt hl
-  rintro h hh ⟨a, ha, hdet⟩
-  have hd0 : h.val.det ≠ 0 := (Matrix.isUnits_det_units h).ne_zero
-  have a0 : a ≠ 0 := by
-    rintro rfl
-    rw [zero_pow hn0] at hdet
-    exact hd0 hdet.symm
-  let c : (kl p)ˣ := Units.mk0 a a0
-  have hs : c⁻¹ • h ∈ LarsenPinkRootElements.SpecialFixedSubgroup (IterateFrobeniusGL n p f' (kl p)) := by
-    refine mem_special_fixed_iterateFrobeniusGL_iff.2 ⟨DworkFamily.M.MonodromyDecompositionGroup.rat_smul ?_ hh, ?_⟩
-    · show (a⁻¹) ^ (p ^ f') = a⁻¹
-      rw [inv_pow, ha]
-    · rw [DworkFamily.M.MonodromyDecompositionGroup.smul_val, Matrix.det_smul, Fintype.card_fin]
-      show (a⁻¹) ^ n * _ = 1
-      rw [inv_pow, hdet, inv_mul_cancel₀ hd0]
-  obtain ⟨g, ⟨c₁, hc⟩, c', hc'⟩ := exists_preimage_scalar_pair_goursat specialLinearLargeFieldBound_holds gour Y₁ Y₂ hf' hn (hq f' hf' hpe) hl4 hl'
-    (fun g => by rw [e1]; exact b2 g.1.1 g.1.2)
-    (fun h h1 h2 => by
-      obtain ⟨g, hg, hr⟩ := b1 h h1 h2
-      refine ⟨⟨⟨g, geo_g0 P hg⟩, hg⟩, ?_⟩
-      rw [e1]
-      show Xp * Fp.rhob g * Xp⁻¹ = h
-      rw [hr]
-      group)
-    (fun g => by rw [e2]; exact d2 g.1.1 g.1.2)
-    (fun h h1 h2 => by
-      obtain ⟨g, hg, hr⟩ := d1 h h1 h2
-      refine ⟨⟨⟨g, geo_g0 P hg⟩, hg⟩, ?_⟩
-      rw [e2]
-      show Xl * Fl.rhob g * Xl⁻¹ = h
-      rw [hr]
-      group)
-    (c⁻¹ • h) hs
-  refine ⟨g.1.1, g.2, ⟨c₁ * c⁻¹, by rw [← e1, hc, mul_smul]⟩, c', ?_⟩
-  have e3 := e2 g
-  rw [hc'] at e3
-  have e4 : Fl.rhob g.1.1 = Xl⁻¹ * (Xl * Fl.rhob g.1.1 * Xl⁻¹) * Xl := by group
-  rw [e4, ← e3, mul_assoc, DworkFamily.M.MonodromyDecompositionGroup.smul_one_comm, inv_mul_cancel_left]
-
-end DworkFamily.FontaineMazurCoprimeCase
 
 end
 end

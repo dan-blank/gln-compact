@@ -28,7 +28,6 @@ def av (τ : Representation ℂ G X) {C : Subgroup G} (hC : IsCompact (C : Set G
   (SmV τ).subtype ∘ₗ ej (smS τ) hC ∘ₗ pS τ
 variable {τ : Representation ℂ G X} {τ' : Representation ℂ G' X'} {C : Subgroup G} {C' : Subgroup G'}
   (hC : IsCompact (C : Set G)) (hC' : IsCompact (C' : Set G')) {A : Submodule ℂ X} {y : X}
-theorem compactAverage_mem_smoothVectors (y) : av τ hC y ∈ SmV τ := (ej (smS τ) hC (pS τ y)).2
 theorem apply_av_of_mem (y) {c} (hc : c ∈ C) : τ c (av τ hC y) = av τ hC y :=
   congrArg Subtype.val (ej_mem_fx (smS τ) hC (pS τ y) c hc)
 theorem compactAverage_eq_self_of_fixed (hy : y ∈ SmV τ) (h : ∀ c ∈ C, τ c y = y) : av τ hC y = y := by

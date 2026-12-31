@@ -56,12 +56,6 @@ theorem spherical_descent_unramified_tower (S : da.Sp) (t : FieldTower₃ K K') 
     obtain ⟨f1, f2⟩ := ih i' A' A'' uA' uA'' b₃
     exact ⟨fun s => L.2.1 hu (f1 s), fun s => L.2.2.2 hu (f2 s)⟩
 
-theorem sd (S : da.Sp) : hi.SphericalDescent := fun n d K K' _ _ π π' P st uπ uπ' ⟨hle, hn, wbc⟩ i ⟨hP, hs⟩ => by
-  have t : FieldTower₃ K K' := Relation.ReflTransGen.single ⟨d, st⟩
-  have := (spherical_descent_unramified_tower S t hle P hP i {cf π hn} {cf π' hn} (unitary_isobaric_singleton₂ hn uπ) (unitary_isobaric_singleton₂ hn uπ') wbc).1
-    (fun x m => by rw [Multiset.mem_singleton.1 m]; exact hs)
-  exact ⟨hP, this _ (Multiset.mem_singleton_self _)⟩
-
 end PolarisedDeformation.kb2
 end
 end
@@ -181,15 +175,6 @@ theorem spherical_isobaric_singleton_iff {π : Cusp K (Fin n)} (hn : 0 < n) {v :
 
 theorem support_isobaric_singleton {π : Cusp K (Fin n)} (hn : 0 < n) {v : AutomorphicTensorProduct.Pl K} : isobaricSupport {cf π hn} v = supp (localComponentClass π v) :=
   Multiset.singleton_bind _ _
-
-theorem unramifiedSupport_iff_fixes_iwahori (S : da.Sp) {π : Cusp K (Fin n)} (hn : 0 < n) (v : AutomorphicTensorProduct.Pl K) :
-    BaseChangeAndInduction.UnrS (isobaricSupport {cf π hn} v) ↔ AutomorphicRepresentationsGL.Fixes (π.loc v) (AutomorphicRepresentationsGL.Iw v n) := by
-  rw [support_isobaric_singleton]
-  exact (S.glob K n π v hn).2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem hasIwahoriFixedVector_iff (S : da.Sp) {π : Cusp K (Fin n)} (hn : 0 < n) {P : Ideal Zb} :
-    HasIwahoriFixedVector π P ↔ ∃ hP, BaseChangeAndInduction.UnrS (isobaricSupport {cf π hn} (pt K P hP).v) :=
-  exists_congr fun hP => (unramifiedSupport_iff_fixes_iwahori S hn _).symm
 
 theorem one_of_bind {α β : Type*} {S : Multiset α} {F : α → Multiset β} {b : β} (h : S.bind F = {b})
     (ne : ∀ a ∈ S, F a ≠ 0) : ∃ a, S = {a} := by

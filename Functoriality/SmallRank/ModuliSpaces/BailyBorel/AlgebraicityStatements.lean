@@ -13,14 +13,6 @@ def Osgood : Prop := ∀ (n : ℕ) (U : Set (Fin n → ℂ)) (g : (Fin n → ℂ
   DifferentiableOn ℂ g U → Set.InjOn g U → ∀ z ∈ U, LinearMap.det (fderiv ℂ g z : (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) ≠ 0
 abbrev pointCoordinates₂ {n : ℕ} {B : Type} [CommRing B] [Algebra ℂ B] (P : MvPolynomial (Fin n) ℂ →ₐ[ℂ] B)
     (σ : B →ₐ[ℂ] ℂ) : Fin n → ℂ := fun i => σ (P (X i))
-def LineReg : Prop := ∀ (n : ℕ) (B : Type) [CommRing B] [IsDomain B] [IsIntegrallyClosed B] [Algebra ℂ B]
-  (P : MvPolynomial (Fin n) ℂ →ₐ[ℂ] B) (f : (B →ₐ[ℂ] ℂ) → ℂ) (η : MvPolynomial (Fin n) ℂ) (M : ℕ),
-  Function.Injective P → P.toRingHom.Finite → η ≠ 0 →
-  (∀ (U : Set (Fin n → ℂ)) (s : (Fin n → ℂ) → (B →ₐ[ℂ] ℂ)), IsOpen U → (∀ a ∈ U, eval a η ≠ 0) →
-    (∀ a ∈ U, pointCoordinates₂ P (s a) = a) → (∀ b, DifferentiableOn ℂ (fun a => s a b) U) → DifferentiableOn ℂ (fun a => f (s a)) U) →
-  (∀ (i : Fin n) (c : Fin n → ℂ), ∃ C : ℝ, ∀ σ : B →ₐ[ℂ] ℂ, (∀ j, j ≠ i → pointCoordinates₂ P σ j = c j) → eval (pointCoordinates₂ P σ) η ≠ 0 →
-    ‖f σ‖ * ‖eval (pointCoordinates₂ P σ) η‖ ^ M ≤ C * (1 + ‖pointCoordinates₂ P σ i‖) ^ M) →
-  ∃ b c : B, c ≠ 0 ∧ ∀ σ : B →ₐ[ℂ] ℂ, σ c ≠ 0 → f σ = σ b / σ c
 def OdePathEscapeBound : Prop := ∀ (N g : ℕ) (A : (Fin N → ℂ) → (Fin g → ℂ) →L[ℂ] (Fin N → ℂ)) (K L μ : ℝ) (v : Fin g → ℂ)
   (x : ℝ → Fin N → ℂ), 0 < K → 0 < μ → 0 ≤ L → (∀ z, ‖z‖ ≤ 1 → ‖A z‖ ≤ K) → (∀ z, ‖z‖ ≤ 1 → ‖A z - A 0‖ ≤ L * ‖z‖) →
   (∀ w, μ * ‖w‖ ≤ ‖A 0 w‖) → x 0 = 0 →
@@ -864,19 +856,6 @@ def matCLM {T : Type} [CommRing T] {Nx g : ℕ} (A : Fin Nx → Fin g → MvPoly
     (z : Fin Nx → ℂ) : (Fin g → ℂ) →L[ℂ] (Fin Nx → ℂ) :=
   LinearMap.toContinuousLinearMap (Matrix.mulVecLin (Matrix.of fun k j => eval₂ σ z (A k j)))
 end ChartPeriodGap
-def HodgeBoundChart : Prop := ∀ (T : Type) [CommRing T] [Algebra ℂ T] [Algebra.FiniteType ℂ T] (g : ℕ) (X : AbS T g)
-  (d : X.Lie) (bs : Module.Basis (Fin g) T d.V) (m : Ideal T), m.IsMaximal →
-  ∃ (f : T) (r Nx : ℕ) (A : Fin Nx → Fin g → MvPolynomial (Fin Nx) T) (B : Fin g → Fin Nx → T), f ∉ m ∧
-    (∀ i j, ∑ k, B i k * constantCoeff (A k j) = if i = j then f ^ r else 0) ∧
-    ∀ (σ : T →ₐ[ℂ] ℂ) (Y : AbS ℂ g) (gA : Y.A ⟶ X.A) (d' : Y.Lie) (b' : Fin g → d'.V) Λ e ℓ,
-      UnitaryShimuraModels.AbS.IsBC σ.toRingHom X Y gA →
-      (∀ j, letI : Algebra T (DualNumber ℂ) := ((algebraMap ℂ _).comp σ.toRingHom).toAlgebra
-        (d'.τ (DualNumber ℂ) UnitaryShimuraModels.dualNumberIdeal UnitaryShimuraModels.dualNumberIdeal_mul_self (⟨DualNumber.eps, Ideal.mem_span_singleton_self _⟩ ⊗ₜ b' j)).1 ≫ gA =
-        (d.τ (DualNumber ℂ) UnitaryShimuraModels.dualNumberIdeal UnitaryShimuraModels.dualNumberIdeal_mul_self (⟨DualNumber.eps, Ideal.mem_span_singleton_self _⟩ ⊗ₜ bs j)).1) →
-      UnitarySimilitudeShimura.Unif Y.f Y.L g Λ e → UnitaryShimuraModels.IsLieDifferentialOfUniformization d' Λ e ℓ → (∀ j, ℓ (b' j) = Pi.single j 1) → σ f ≠ 0 →
-      ∃ (U : Set (Fin g → ℂ)) (co : (Fin g → ℂ) → Fin Nx → ℂ), IsOpen U ∧ (∀ v ∈ Λ, v ∈ U ∧ co v = 0) ∧
-        (∀ w ∈ U, HasFDerivAt co (ChartPeriodGap.matCLM A σ.toRingHom (co w)) w) ∧
-        ∀ R : ℝ, IsClosed {w | w ∈ U ∧ ‖co w‖ ≤ R}
 namespace ChartPeriodGap
 def HodgeBoundChartSmooth : Prop := ∀ (T : Type) [CommRing T] [Algebra ℂ T] [Algebra.FiniteType ℂ T] (g : ℕ) (X : AbS T g)
   (d : X.Lie) (bs : Module.Basis (Fin g) T d.V) (m : Ideal T), m.IsMaximal →

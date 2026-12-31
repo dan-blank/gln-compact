@@ -194,23 +194,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory Topo
 noncomputable section
 namespace UniformisedCohomology
 namespace LocalHomeoCodRestrict
-theorem loc_codRestrict {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (hf : IsLocalHomeomorph f)
-    (S : Set Y) (hS : ∀ x, f x ∈ S) : IsLocalHomeomorph (S.codRestrict f hS) := by
-  rw [isLocalHomeomorph_iff_isOpenEmbedding_restrict] at hf ⊢
-  intro x
-  obtain ⟨U, hU, he⟩ := hf x
-  refine ⟨U, hU, ?_⟩
-  have : U.domRestrict (S.codRestrict f hS) = S.codRestrict (U.domRestrict f) (fun y => hS y) := rfl
-  rw [this]
-  refine ⟨⟨he.isInducing.codRestrict _, fun a b h => he.injective (congrArg Subtype.val h)⟩, ?_⟩
-  have hr : Set.range (S.codRestrict (U.domRestrict f) (fun y => hS y)) =
-      Subtype.val ⁻¹' Set.range (U.domRestrict f) := by
-    ext y
-    constructor
-    · rintro ⟨a, rfl⟩; exact ⟨a, rfl⟩
-    · rintro ⟨a, ha⟩; exact ⟨a, Subtype.ext ha⟩
-  rw [hr]
-  exact he.isOpen_range.preimage continuous_subtype_val
 theorem loc_congr {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {f g : X → Y} (hf : IsLocalHomeomorph f)
     (h : ∀ x, f x = g x) : IsLocalHomeomorph g := by
   rwa [← funext h]

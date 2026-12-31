@@ -306,8 +306,6 @@ theorem bI_11 (g : GL (Fin 2) ℂ) : (bI g).val 1 1 = Real.sqrt (RR g) := by
 theorem bI_val (g : GL (Fin 2) ℂ) : (bI g).val =
     !![g.val.det / ((Real.sqrt (RR g) : ℝ) : ℂ), NN g / RR g * ((Real.sqrt (RR g) : ℝ) : ℂ); 0, ((Real.sqrt (RR g) : ℝ) : ℂ)] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [bI, upperUnipotentComplex, dd, Matrix.mul_apply, Fin.sum_univ_two]
-theorem lagrange (a b c d : ℂ) : (a * conj a + b * conj b) * (c * conj c + d * conj d) =
-    (a * d - b * c) * (conj a * conj d - conj b * conj c) + (a * conj c + b * conj d) * (conj a * c + conj b * d) := by ring
 theorem gram (g : GL (Fin 2) ℂ) : (bI g).val * (bI g).valᴴ = g.val * g.valᴴ := by
   have r0 := sq_ne g
   have D0 := g.det_ne_zero
@@ -612,7 +610,6 @@ theorem prodF {χ : Fin 2 → ℂ → ℂ} {f f0 : GL (Fin 2) ℂ → ℂ} (hf :
   simp_rw [e]
   rw [integral_const_mul, integral_mul_left_eq_self (fun k : MaximalCompactGL ℂ 2 => f (k.1 * g)) (⟨k0, hk0⟩ : MaximalCompactGL ℂ 2)]
 def UnitaryAverage (f : GL (Fin 2) ℂ → ℂ) (g : GL (Fin 2) ℂ) : ℂ := ∫ k : MaximalCompactGL ℂ 2, f (k.1 * g) ∂hm _
-theorem integrable_unitary_of_continuous {F : MaximalCompactGL ℂ 2 → ℂ} (h : Continuous F) : Integrable F (hm (MaximalCompactGL ℂ 2)) := A.int_K h
 theorem integrable_unitary_prod_of_continuous {F : MaximalCompactGL ℂ 2 × MaximalCompactGL ℂ 2 → ℂ} (h : Continuous F) : Integrable F ((hm (MaximalCompactGL ℂ 2)).prod (hm (MaximalCompactGL ℂ 2))) := by
   have := maximalCompact_prob
   exact h.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace F)
@@ -855,15 +852,6 @@ theorem eKj_comm {c : H} (hc : ∀ a, c * j a = j a * c) (z : E.E) : eKj E j hj 
   rw [eKj_ap, eKj_ap, ← cc]
   refine integral_congr_ae (.of_forall fun k => ?_)
   simp only; rw [← rep_mul_apply_complex, ← rep_mul_apply_complex, hc]
-theorem eKj_fix (z : E.E) {k : GL (Fin 2) ℂ} (hk : k ∈ MaximalCompactGL ℂ 2) : E.ρ (j k) (eKj E j hj z) = eKj E j hj z := by
-  have := maximalCompact_haar
-  have cc := (E.ρ (j k)).toLinearIsometry.integral_comp_comm (fun k' : MaximalCompactGL ℂ 2 => E.ρ (j k'.1) z) (μ := hm _)
-  simp only [LinearIsometryEquiv.coe_toLinearIsometry] at cc
-  rw [eKj_ap, ← cc]
-  have e : ∀ k' : MaximalCompactGL ℂ 2, E.ρ (j k) (E.ρ (j k'.1) z) = E.ρ (j (⟨k, hk⟩ * k' : MaximalCompactGL ℂ 2).1) z := fun k' => by
-    rw [← rep_mul_apply_complex, ← map_mul]; rfl
-  simp_rw [e]
-  exact integral_mul_left_eq_self (fun k' : MaximalCompactGL ℂ 2 => E.ρ (j k'.1) z) (⟨k, hk⟩ : MaximalCompactGL ℂ 2)
 theorem mvE (dec : ∀ g : H, ∃ c g₀, g = c * j g₀ ∧ ∀ a, c * j a = j a * c) {A : URep (GL (Fin 2) ℂ)} {ω : GL (Fin 2) ℂ → ℂ}
     (S : HasSphericalVector A ω) (hA : BoundedIntertwiners A (ur E) j ≠ ⊥) :
     (∀ y : E.E, (∀ k ∈ MaximalCompactGL ℂ 2, E.ρ (j k) y = y) → ∀ h, eKj E j hj (E.ρ (j h) y) = ω h • y) ∧
@@ -972,7 +960,6 @@ theorem s2_mem : s2 ∈ MaximalCompactGL ℂ 2 := by
     field_simp <;> first | linear_combination h | linear_combination 2 * h | linear_combination (-2) * h | linear_combination -h
 theorem a1_s1 (k : GL (Fin 2) ℂ) : a1 (s1 * k) = a1 k := by simp [a1, s1, dd, Matrix.mul_apply, Fin.sum_univ_two]
 theorem mm_s1_mul (k : GL (Fin 2) ℂ) : mm (s1 * k) = -mm k := by simp [mm, s1, dd, Matrix.mul_apply, Fin.sum_univ_two]; ring
-theorem a1_s3 (k : GL (Fin 2) ℂ) : a1 (s3 * k) = a1 k := by simp [a1, s3, dd, Matrix.mul_apply, Fin.sum_univ_two]
 theorem re_mm_s3_mul (k : GL (Fin 2) ℂ) : (mm (s3 * k)).re = (mm k).im := by
   simp [mm, s3, dd, Matrix.mul_apply, Fin.sum_univ_two, Complex.mul_re, Complex.mul_im]; ring
 theorem a1_s2 (k : GL (Fin 2) ℂ) (hk : k ∈ MaximalCompactGL ℂ 2) : a1 (s2 * k) = -(mm k).re := by
@@ -1329,7 +1316,6 @@ theorem prodF {χ : Fin 2 → ℝ → ℂ} {f f0 : GL (Fin 2) ℝ → ℂ} (hf :
   simp_rw [e]
   rw [integral_const_mul, integral_mul_left_eq_self (fun k : MaximalCompactGL ℝ 2 => f (k.1 * g)) (⟨k0, hk0⟩ : MaximalCompactGL ℝ 2)]
 def OrthogonalAverage (f : GL (Fin 2) ℝ → ℂ) (g : GL (Fin 2) ℝ) : ℂ := ∫ k : MaximalCompactGL ℝ 2, f (k.1 * g) ∂hm _
-theorem integrable_orthogonal_of_continuous {F : MaximalCompactGL ℝ 2 → ℂ} (h : Continuous F) : Integrable F (hm (MaximalCompactGL ℝ 2)) := A.int_K h
 theorem integrable_orthogonal_prod_of_continuous {F : MaximalCompactGL ℝ 2 × MaximalCompactGL ℝ 2 → ℂ} (h : Continuous F) : Integrable F ((hm (MaximalCompactGL ℝ 2)).prod (hm (MaximalCompactGL ℝ 2))) := by
   have := maximalCompact_prob
   exact h.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace F)
@@ -1552,15 +1538,6 @@ theorem eKj_comm {c : H} (hc : ∀ a, c * j a = j a * c) (z : E.E) : eKj E j hj 
   rw [eKj_ap, eKj_ap, ← cc]
   refine integral_congr_ae (.of_forall fun k => ?_)
   simp only; rw [← rep_mul_apply_real, ← rep_mul_apply_real, hc]
-theorem eKj_fix (z : E.E) {k : GL (Fin 2) ℝ} (hk : k ∈ MaximalCompactGL ℝ 2) : E.ρ (j k) (eKj E j hj z) = eKj E j hj z := by
-  have := maximalCompact_haar
-  have cc := (E.ρ (j k)).toLinearIsometry.integral_comp_comm (fun k' : MaximalCompactGL ℝ 2 => E.ρ (j k'.1) z) (μ := hm _)
-  simp only [LinearIsometryEquiv.coe_toLinearIsometry] at cc
-  rw [eKj_ap, ← cc]
-  have e : ∀ k' : MaximalCompactGL ℝ 2, E.ρ (j k) (E.ρ (j k'.1) z) = E.ρ (j (⟨k, hk⟩ * k' : MaximalCompactGL ℝ 2).1) z := fun k' => by
-    rw [← rep_mul_apply_real, ← map_mul]; rfl
-  simp_rw [e]
-  exact integral_mul_left_eq_self (fun k' : MaximalCompactGL ℝ 2 => E.ρ (j k'.1) z) (⟨k, hk⟩ : MaximalCompactGL ℝ 2)
 theorem mvE (dec : ∀ g : H, ∃ c g₀, g = c * j g₀ ∧ ∀ a, c * j a = j a * c) {A : URep (GL (Fin 2) ℝ)} {ω : GL (Fin 2) ℝ → ℂ}
     (S : SphR A ω) (hA : BoundedIntertwiners A (ur E) j ≠ ⊥) :
     (∀ y : E.E, (∀ k ∈ MaximalCompactGL ℝ 2, E.ρ (j k) y = y) → ∀ h, eKj E j hj (E.ρ (j h) y) = ω h • y) ∧

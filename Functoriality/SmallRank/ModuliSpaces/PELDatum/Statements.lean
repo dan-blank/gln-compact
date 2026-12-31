@@ -30,8 +30,6 @@ def OmP : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k], UnitarySimil
   (∀ w : Pl k, (2 : 𝓞 k) ∈ w.asIdeal → UnitarySimilitudeShimura.SplitE E₀ w) ∧
   ∃ (ω : 𝓞 k) (t n : ℤ), Odd t ∧ ((ω : k) : Qb) ∈ E₀ ∧ (ω : k) + star (ω : k) = t ∧ (ω : k) * star (ω : k) = n ∧
     ω ≠ t - ω ∧ ∀ w : Pl k, UnitarySimilitudeShimura.SplitE E₀ w → ω - (t - ω) ∉ w.asIdeal
-def Psi (C : AdConj k) (χ : Ad k →+ RatModInt) (ξ : k) (y y' : Ad k ⊗[k] B) : RatModInt :=
-  χ (algebraMap k (Ad k) ξ * trA (dag B (adc C) y * y'))
 end UnitaryShimuraModels.PELDatumExistence
 end
 end
@@ -907,8 +905,6 @@ def LatticeStabilisingAdeles : Subring (Ad k) where
   zero_mem' x _ := by simp
   add_mem' {a c} ha hc x hx := by rw [add_smul]; exact add_mem (ha _ hx) (hc _ hx)
   neg_mem' {a} ha x hx := by rw [neg_smul]; exact neg_mem (ha _ hx)
-
-theorem mem_latticeStabilisingAdeles {z} : z ∈ LatticeStabilisingAdeles b ↔ ∀ x ∈ DatumAdelicLattice b, z • x ∈ DatumAdelicLattice b := Iff.rfl
 
 theorem R_open : ∃ M : ℕ, 0 < M ∧ ∀ z ∈ finiteIntegralAdeles k, M • z ∈ LatticeStabilisingAdeles b := by
   let e := Module.finBasis k B

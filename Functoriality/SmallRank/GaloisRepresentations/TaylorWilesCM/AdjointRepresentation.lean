@@ -154,13 +154,6 @@ lemma out_smul (hR : Rsi F T E ρb) {P : Ideal Zb} (hO : GreenbergWilesCohomolog
   rw [mul_smul, ← e, inv_smul_smul]
   exact hO
 
-lemma spl_smul (h : CM (kp F) F) {P : Ideal Zb} (hS : Spl F P) {s : G} (hs : s ∈ Gal (kp F)) : Spl F (s • P) := by
-  intro g hg
-  have h1 : s⁻¹ * g * s ∈ loc (kp F) P := ⟨MulAction.mem_stabilizer_iff.2 (by
-    rw [mul_smul, mul_smul, MulAction.mem_stabilizer_iff.1 hg.1, inv_smul_smul]),
-    (Gal (kp F)).mul_mem ((Gal (kp F)).mul_mem ((Gal (kp F)).inv_mem hs) hg.2) hs⟩
-  simpa [mul_assoc] using df3.cm_conj h hs (hS h1)
-
 lemma liesOver_galois_smul [NumberField F] {w : TameTaylorWilesSystems.Pl F} {P : Ideal Zb} (h : TameTaylorWilesSystems.Ov w P) {g : G} (hg : g ∈ Gal F) : TameTaylorWilesSystems.Ov w (g • P) :=
   ⟨WeilDeligneTheory.max_smul g h.1, (show Same F P (g • P) from ⟨g, hg, rfl⟩).under.symm.trans h.2⟩
 lemma liesOver_place_unique {w w' : TameTaylorWilesSystems.Pl F} {P : Ideal Zb} (h : TameTaylorWilesSystems.Ov w P) (h' : TameTaylorWilesSystems.Ov w' P) : w = w' :=

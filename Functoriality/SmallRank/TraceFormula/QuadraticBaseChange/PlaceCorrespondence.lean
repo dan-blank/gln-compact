@@ -145,8 +145,3 @@ theorem dict : QuadraticPlaceDictionary := by
 end UnitaryWhittaker.M
 end
 end
-section
-namespace UnitaryWhittaker.M
-theorem baseChange_places_dictionary : ExistsArchimedeanInclusion ∧ LF ∧ QuadraticUnitFundamentalLemma ∧ QuadraticPlaceDictionary := ⟨existsArchimedeanInclusion_holds, lf, unit, dict⟩
-end UnitaryWhittaker.M
-end

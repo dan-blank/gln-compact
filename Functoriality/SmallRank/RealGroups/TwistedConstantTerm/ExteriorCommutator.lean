@@ -21,8 +21,6 @@ theorem dLam_sum {J : Type} (s : Finset J) (c : J → ℂ) (a : J → Matrix ι 
   induction s using Finset.induction_on with
   | empty => simp [dLam_zero]
   | insert x s hx ih => rw [Finset.sum_insert hx, Finset.sum_insert hx, dLam_add, dLam_smul, ih]
-theorem dLam_sub (a b : Matrix ι ι ℂ) : dLam (a - b) = dLam a - dLam b := by
-  simp only [dLam, Matrix.sub_apply, sub_smul, Finset.sum_sub_distrib]
 theorem sum_eps_mul_dLam_eq_zero_of_symm (B : ι → Matrix ι ι ℂ) (h : ∀ i j k, B i j k = B j i k) : ∑ i, eps ℂ i * dLam (B i) = 0 := by
   have e : ∑ i, eps ℂ i * dLam (B i) = ∑ i, ∑ j, ∑ k, B i j k • (eps ℂ i * eps ℂ j * (eps ℂ k)ᵀ) := by
     simp only [dLam, Finset.mul_sum, mul_smul_comm, mul_assoc]

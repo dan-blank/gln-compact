@@ -572,7 +572,6 @@ theorem coe_Rm_eq_Rr {i : I} {Y : SymplecticTransfer.URep (G i)} {T : Y.E →L[�
 variable (D π) in
 def JointCochainCompression (i : I) (g : G i) (M : Matrix (J i) (J i) ℂ) : Module.End ℂ (InvariantCochainSpace D π) :=
   (D.FactorCompression π i g M).restrict fun c hc => Bo_mem_Cc D i g M hc
-theorem coe_Bc_eq_Bo (i : I) (g : G i) (M : Matrix (J i) (J i) ℂ) (c : InvariantCochainSpace D π) : (JointCochainCompression D π i g M c).1 = D.FactorCompression π i g M c.1 := rfl
 variable (D) in
 def FactorCochainCompression {i : I} (Y : SymplecticTransfer.URep (G i)) (g : G i) (M : Matrix (J i) (J i) ℂ) : Module.End ℂ (FactorRepCochains D Y) :=
   (D.Q i (ur Y) ∘ₗ matrixTensorOperator M (rL (ur Y) g)).restrict fun c _ => (isQ D i _).1 _

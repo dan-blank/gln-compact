@@ -100,7 +100,6 @@ def eQ : UnitarySubgroupOfUnits (MatrixWithAdjointInvolution E) ≃* UnitaryLift
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
-theorem eQ_val (b : UnitarySubgroupOfUnits (MatrixWithAdjointInvolution E)) : (eQ b).1.val = b.1.val := rfl
 theorem finiteAdelicUnitaryEquiv_rational₂ (b : UnitarySubgroupOfUnits (MatrixWithAdjointInvolution E)) : eGF (rationalUnitaryInclusion b) = ArithmeticGroupCohomology.unitaryRationalToAdelic E (eQ b) := by
   refine Subtype.ext (Units.ext ?_)
   rw [finiteAdelicUnitaryEquiv_val₂]
@@ -234,7 +233,6 @@ def R4 (A : Type) [CommRing A] : Matrix (EvenUnitaryIndex 2) (EvenUnitaryIndex 2
 theorem reindexFour_conjTranspose {A : Type} [CommRing A] [StarRing A] (M : Matrix (EvenUnitaryIndex 2) (EvenUnitaryIndex 2) A) : (R4 A M)ᴴ = R4 A Mᴴ := by
   simp only [R4, Matrix.reindexAlgEquiv_apply, Matrix.conjTranspose_reindex]
 theorem reindexGL_val₇ {A : Type} [CommRing A] (g : GL (EvenUnitaryIndex 2) A) : (ArithmeticGroupCohomology.reindexGLFour g).val = R4 A g.val := rfl
-theorem reindexGL_inv_val₂ {A : Type} [CommRing A] (g : GL (EvenUnitaryIndex 2) A) : ((ArithmeticGroupCohomology.reindexGLFour g)⁻¹).val = R4 A (g⁻¹).val := rfl
 theorem scalarBlock_mem_Ohat {c : AutomorphicRepresentationsGL.FiniteAdeles₄ E} (h : c ∈ AutomorphicRepresentationsGL.IntegralFiniteAdeles₃ E) (i j) : ScalarBlock₃ c i j ∈ AutomorphicRepresentationsGL.IntegralFiniteAdeles₃ E := by
   simp only [ScalarBlock₃, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
   split_ifs
@@ -354,7 +352,6 @@ def archimedeanDataTwoTwo : Arc (E := E) (MatrixWithAdjointInvolution E) 4 where
     show Module.finrank E (Matrix (EvenUnitaryIndex 2) (EvenUnitaryIndex 2) E) = _
     rw [Module.finrank_matrix, Module.finrank_self, card_IH]; rfl
 def cFU : GL (Fin 4) ℂ := ⟨cF, cF, diagonalizerFour_mul_self, diagonalizerFour_mul_self⟩
-theorem diagonalizerUnit_inv_val : (cFU⁻¹).val = cF := rfl
 theorem archimedeanDataTwoTwo_S (i : (archimedeanDataTwoTwo E).I) : (archimedeanDataTwoTwo E).S i = cF * R4 ℂ (EvenFormMatrix 2 ℂ) * cF := diagonalizerFour_conj_hyperbolicForm.symm
 theorem archimedeanDataTwoTwo_p (i : (archimedeanDataTwoTwo E).I) : (archimedeanDataTwoTwo E).p i = 2 := by
   show (Finset.univ.filter fun k => sgF k = 1).card = 2

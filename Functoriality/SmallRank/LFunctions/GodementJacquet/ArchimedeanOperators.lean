@@ -169,38 +169,3 @@ theorem link (P : InfinitePlaceEmbedding₂ j0 p) (hu : π.Unitary) {χ : Fin n 
 end RankinSelbergTheory.E5
 end
 end
-section
-open NumberField Matrix MeasureTheory Filter Topology Set
-open scoped ComplexConjugate InnerProductSpace Classical
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace RankinSelbergTheory.E5
-open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification WhittakerModels
-open LocalHarmonicAnalysis.Lr.Z (Mt un measurable_un)
-open RankinSelbergTheory.E1 (zk hat PolynomialGaussian GodementJacquetEntireKernel)
-variable {K : Type} [Field K] [NumberField K] {n : ℕ} {π : Cusp K (Fin n)}
-theorem placeG {𝕜 : Type} [RCLike 𝕜] {j0 : GL (Fin n) 𝕜 →* ArchimedeanGL₃ K n} {p : ArchimedeanGL₃ K n →* GL (Fin n) 𝕜} (pl : InfinitePlaceEmbedding₂ j0 p)
-    (hu : π.Unitary) {χ : Fin n → 𝕜 → ℂ} (qc : ∀ i, LocalHarmonicAnalysis.Lr.IsQuasiCharacter₂ (χ i))
-    (hI : ∃ M ≤ Submodule.span ℂ (principalSeriesKFinite χ), IsGK M ∧ Maps ((MonoidHom.inl _ _).comp j0) M π.1)
-    {μ : Measure (Mt 𝕜 n)} [SFinite μ] {k : Mt 𝕜 n → ℂ} {q : Mt 𝕜 n → LocalHarmonicAnalysis.Lr.G 𝕜 n} (hk : Integrable k μ) (hq : Measurable q)
-    {m : ℕ} {κ : Fin m → Mt 𝕜 n → ℂ} (hκ : ∀ j, Integrable (κ j) μ) (c : Fin m → ℂ)
-    (hF : ∀ F, LocalHarmonicAnalysis.Lr.Coef χ F → (∀ j, Integrable (fun x => κ j x * F (un x)) μ) ∧
-      ∫ x, k x * F (q x) ∂μ = ∑ j, c j * ∫ x, κ j x * F (un x) ∂μ)
-    {φ} (hφ : φ ∈ π.1) {C} (hC : ∀ g, ‖φ g‖ ≤ C) (h) :
-    ∫ x, k x * φ (h * (j0 (q x), 1)) ∂μ = ∑ j, c j * ∫ x, κ j x * φ (h * (j0 (un x), 1)) ∂μ := by
-  have cj : Continuous fun g => ((j0 g, 1) : G K n) := (Continuous.prodMk_left 1).comp pl.cj
-  have i1 (j) : Integrable (fun x => κ j x * φ (h * (j0 (un x), 1))) μ :=
-    (hκ j).mul_bdd ((π.cont hφ).measurable.comp ((cj.measurable.comp measurable_un).const_mul h)).aestronglyMeasurable
-      (.of_forall fun x => hC _)
-  rw [link pl hu qc hI (k' := fun x => ∑ j, c j * κ j x) hk (integrable_finset_sum _ fun j _ => (hκ j).const_mul _) hq measurable_un
-    (fun F hF' => by
-      rw [(hF F hF').2]
-      simp only [Finset.sum_mul, mul_assoc]
-      rw [integral_finset_sum _ fun j _ => ((hF F hF').1 j).const_mul _]
-      simp only [integral_const_mul]) hφ hC h]
-  simp only [Finset.sum_mul, mul_assoc]
-  rw [integral_finset_sum _ fun j _ => (i1 j).const_mul _]
-  simp only [integral_const_mul]
-end RankinSelbergTheory.E5
-end
-end

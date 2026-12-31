@@ -17,11 +17,6 @@ def LocalLFactorData.Reg (F : LocalLFactorData) (x : ℝ) : Prop :=
 
 def BddStrips (f : ℂ → ℂ) : Prop := ∀ a b : ℝ, ∃ C, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖f s‖ ≤ C
 
-def PartialLFunctionEntireBounded : Prop := ∀ (F : LocalLFactorData) (Λ : ℂ → ℂ), (∀ j, 1 < F.q j) → Differentiable ℂ Λ →
-  BddStrips Λ → Differentiable ℂ (fun s => Λ s * F.inv s) ∧
-    ∀ a b : ℝ, ∃ K C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b →
-      ‖Λ s * F.inv s‖ ≤ K * Real.exp (C * |s.im|)
-
 structure ContourShiftHypotheses (ι : Type) (ς : ℝ) (S : Finset ι) (P Pd ε R Z Zs : ι → ℂ → ℂ) (c : ι → ℂ)
     (F Fd : LocalLFactorData) (eR Λ E Ed h H : ℂ → ℂ) : Prop where
   pos : 0 < ς
@@ -79,21 +74,6 @@ def TubeRat : Prop := ∀ (σ : Type) [Fintype σ] (q θ : ℝ), 1 < q → θ < 
   (∀ z ∈ shiftedOrthantTubeDomain σ θ ∩ -shiftedOrthantTubeDomain σ θ, Fp z = Fm z) →
   ∃ G, Laurent q G ∧ (∀ z ∈ shiftedOrthantTubeDomain σ θ, Fp z = G z) ∧ ∀ z ∈ -shiftedOrthantTubeDomain σ θ, Fm z = G z
 
-def IntertwiningDenominatorBound : Prop := ∀ (σ : Type) [Fintype σ] (q : ℝ), 1 < q → ∀ D : (σ → ℂ) → ℂ, Laurent q D →
-  D ≠ 0 → ∀ z₀ : σ → ℂ, ∃ p : ℂ → ℂ, IsLaurentPolynomialInPower q p ∧ p ≠ 0 ∧
-  (∀ (θ : ℝ) (m : ℕ) (Z iL iLd : (σ → ℂ) → ℂ) (ρ Z' : Fin m → (σ → ℂ) → ℂ) (c : ℂ) (k : σ → ℤ),
-    θ < 1 / 2 → c ≠ 0 → ContinuousOn Z (shiftedOrthantTubeDomain σ θ) → RatOn q Z (shiftedOrthantTubeDomain σ θ) →
-    (∀ l, ContinuousOn (Z' l) (shiftedOrthantTubeDomain σ θ) ∧ RatOn q (Z' l) (shiftedOrthantTubeDomain σ θ) ∧ Laurent q (ρ l)) →
-    Laurent q iL → Laurent q iLd → iLd ≠ 0 →
-    (∀ z ∈ shiftedOrthantTubeDomain σ θ ∩ -shiftedOrthantTubeDomain σ θ, D z ≠ 0 → iLd z ≠ 0 →
-      (D z)⁻¹ * ∑ l, ρ l z * Z' l (-z) = c * (∏ i, powerPoint q z i ^ k i) * (iLd z)⁻¹ * (Z z * iL z)) →
-    (∃ G, Laurent q G ∧ ∀ z ∈ shiftedOrthantTubeDomain σ θ, D z * (Z z * iL z) = G z) ∧
-    ∃ e, IsLaurentPolynomialInPower q e ∧ ∀ s : ℂ, (fun i => z₀ i + s) ∈ shiftedOrthantTubeDomain σ θ →
-      e s = p s * (Z (fun i => z₀ i + s) * iL (fun i => z₀ i + s))) ∧
-  ∀ G, Laurent q G → ∃ e, IsLaurentPolynomialInPower q e ∧ ∀ (s : ℂ) (g : (σ → ℂ) → ℂ),
-    ContinuousAt g (fun i => z₀ i + s) → (∀ᶠ z in nhds (fun i => z₀ i + s), D z * g z = G z) →
-      e s = p s * g (fun i => z₀ i + s)
-
 def LaurentEntire : Prop := ∀ (q : ℝ) (e : ℂ → ℂ), 1 < q → IsLaurentPolynomialInPower q e →
   Differentiable ℂ e ∧ (∀ s, e (s + (2 * Real.pi / Real.log q : ℝ) * I) = e s) ∧ BddStrips e
 
@@ -113,16 +93,6 @@ def CompIndep : Prop := ∀ (V : Type) [Nontrivial V] (Comp : V → Type) (sc : 
   (∀ S₁ : Finset V, S₀ ⊆ S₁ → ∀ x : ∀ v, Comp v, (∃ u ∈ S₁, sc u (x u)) →
     ∏ v ∈ S₁, c v (x v) = 1) →
   ∃ c' : V → ℂ, (∀ v x, c v x = c' v) ∧ (∀ v ∉ S₀, c' v = 1) ∧ ∏ v ∈ S₀, c' v = 1
-
-noncomputable def torusRegularFunctions {σ : Type} [Fintype σ] (ω : σ → ℝ) : Submodule ℂ ((σ → ℂ) → ℂ) :=
-  Submodule.span ℂ (Set.range fun a : σ → ℤ => fun z => cexp (∑ i, a i * ω i * z i))
-
-def IdealEigen : Prop := ∀ (σ : Type) [Fintype σ] (ω : σ → ℝ) (G : Set ((σ → ℂ) → (σ → ℂ)))
-  (Y : Set (σ → ℂ)), (∀ g ∈ G, ∀ z (s : ℂ), g (fun i => z i + s) = fun i => g z i + s) →
-  (∀ y ∈ Y, ∀ s : ℂ, (fun i => y i + s) ∈ Y) →
-  ∀ f ∈ torusRegularFunctions ω, (∀ g ∈ G, f ∘ g = f) → (∀ y ∈ Y, f y = 0) →
-  f ∈ Submodule.span ℂ {e | e ∈ torusRegularFunctions ω ∧ (∀ g ∈ G, e ∘ g = e) ∧ (∀ y ∈ Y, e y = 0) ∧
-    ∃ w : ℝ, ∀ z (s : ℂ), e (fun i => z i + s) = cexp (s * w) * e z}
 
 def MatBound : Prop := ∀ (n D : ℕ) (C b : ℝ), 0 < b → ∃ (K : ℝ) (E : ℕ),
   ∀ (U : Fin n → Matrix (Fin D) (Fin D) ℂ) (B : Fin n → ℝ), (∀ i j k, ‖U i j k‖ ≤ C) →
@@ -148,27 +118,5 @@ def MetaplecticLongRootLemma : Prop := ∀ (k : Type) [NontriviallyNormedField k
     Integrable (fun b => starRingEnd ℂ (g b) * ((max 1 ‖b‖ : ℝ) : ℂ) ^ (-(z + 1 / 2))) μ ∧
     ∫ b, starRingEnd ℂ (g b) * ((max 1 ‖b‖ : ℝ) : ℂ) ^ (-(z + 1 / 2)) ∂μ =
       (1 - (q : ℂ) ^ (-(2 * z)))⁻¹ / (1 - (q : ℂ) ^ (-(1 + 2 * z)))⁻¹
-
-def SelfAdjointIdempotentCoefficient : Prop := ∀ (A H : Type) [NonUnitalRing A] [StarRing A] [Module ℂ A]
-  [NormedAddCommGroup H] [InnerProductSpace ℂ H] (ρ : A →ₗ[ℂ] H →ₗ[ℂ] H) (m : A) (l : A → ℂ),
-  (∀ a b, ρ (a * b) = ρ a ∘ₗ ρ b) → (∀ a x y, inner ℂ (ρ (star a) x) y = inner ℂ x (ρ a y)) →
-  star m = m → m * m = m → (∀ a, m * a * m = l a • m) →
-  ∀ x, (∃ y, x = ρ m y) → ‖x‖ = 1 → ∀ a, inner ℂ x (ρ a x) = l a
-
-def UnitaryEquivOfSameMatrixCoefficient : Prop := ∀ (G H₁ H₂ : Type) [Group G] [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁]
-  [CompleteSpace H₁] [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
-  (ρ₁ : G →* (H₁ ≃ₗᵢ[ℂ] H₁)) (ρ₂ : G →* (H₂ ≃ₗᵢ[ℂ] H₂)) (x₁ : H₁) (x₂ : H₂),
-  Dense (Submodule.span ℂ (Set.range fun g => ρ₁ g x₁) : Set H₁) →
-  Dense (Submodule.span ℂ (Set.range fun g => ρ₂ g x₂) : Set H₂) →
-  (∀ g, inner ℂ x₁ (ρ₁ g x₁) = inner ℂ x₂ (ρ₂ g x₂)) →
-  ∃ T : H₁ ≃ₗᵢ[ℂ] H₂, ∀ g x, T (ρ₁ g x) = ρ₂ g (T x)
-
-def Spread : Prop := ∀ (n : ℕ) (lam : Fin n → ℤ) (L : ℝ) (e : Fin n → ℤˣ) (π : Equiv.Perm (Fin n)),
-  0 ≤ L → (∀ (J : Finset (Fin n)) (e' : Fin n → ℤˣ), J.Nonempty →
-    L ≤ |((∑ j ∈ J, (e' j : ℤ) * lam j : ℤ) : ℝ)|) →
-  (∀ i : Fin n, ∑ j ∈ Finset.Iic i, (e j : ℤ) * lam (π j) < 0) →
-  ∀ H : Fin n → ℝ, Antitone H → (∀ i, 0 ≤ H i) →
-    ∑ j, (((e j : ℤ) * lam (π j) : ℤ) : ℝ) * H j ≤
-      -(2 * L / (n * (n + 1))) * ∑ j : Fin n, ((n : ℝ) - j) * H j
 
 end LocalFactorsTheory

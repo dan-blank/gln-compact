@@ -26,13 +26,8 @@ def jU : FiniteAdelicUnitaryGroup₄ B C →* UnitarySimilitudeGroupType B C whe
   map_one' := rfl
   map_mul' _ _ := rfl
 
-theorem unitaryInclusion_val₂ (g : FiniteAdelicUnitaryGroup₄ B C) : ((jU C g).1 : UnitaryTraceComparison.FiniteAdelicUnits k B) = g.1 := rfl
-
 theorem continuous_unitaryInclusion : Continuous (jU (B := B) C) :=
   Continuous.subtype_mk (continuous_subtype_val) _
-
-theorem unitaryInclusion_injective₂ : Function.Injective (jU (B := B) C) := fun _ _ h =>
-  Subtype.ext (congrArg (fun x : UnitarySimilitudeGroupType B C => (x.1 : UnitaryTraceComparison.FiniteAdelicUnits k B)) h)
 
 theorem central_comm (u : Pl k) (a : Ew k u) (y : LocalAlgebraAt B u) : (a ⊗ₜ[k] (1 : B)) * y = y * (a ⊗ₜ[k] 1) := by
   induction y using TensorProduct.induction_on with
@@ -138,9 +133,6 @@ lemma mem_cPl {u : Pl k} {x : 𝓞 k} : x ∈ (conjPlace k u).asIdeal ↔ cc x �
 lemma cc_cc (y : 𝓞 k) : cc (cc y) = y := by
   apply RingOfIntegers.ext
   simp [cc, IsCMField.coe_ringOfIntegersComplexConj]
-
-lemma ringOfIntegers_ext_coe {a b : 𝓞 k} (h : ((a : k) : Qb) = ((b : k) : Qb)) : a = b :=
-  RingOfIntegers.ext (Subtype.ext h)
 
 lemma int_of_rat (y : 𝓞 k) (r : ℚ) (h : ((y : k) : Qb) = (r : Qb)) : ∃ m : ℤ, y = m := by
   have h1 : (y : k) = algebraMap ℚ k r := Subtype.ext (by simpa using h)

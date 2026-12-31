@@ -73,67 +73,7 @@ theorem half_ex : Nonempty (Half k) := by
   · simp only [Set.mem_ofPred_eq, cPl_cPl] at h h'; omega
 theorem W_inf (hf : Half k) : hf.W.Infinite := fun h => split_inf k ((h.union (h.image (conjPlace k))).subset
   fun w hw => ((hf.spec w).1 hw).imp id fun h => ⟨_, h, cPl_cPl w⟩)
-theorem W_spl {hf : Half k} {w} (h : w ∈ hf.W) : conjPlace k w ≠ w := (hf.spec w).2 (.inl h)
-theorem c_tend : Tendsto (conjPlace k) cofinite cofinite :=
-  (Function.LeftInverse.injective cPl_cPl).tendsto_cofinite
 theorem sph_ae (hA : AutomorphicRepresentationsGL.All) (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n)) : ∀ᶠ u in cofinite, (Pi.loc u).Sph :=
   (hA.G.flath k n Pi).unr.mono fun u h => h _ (hA.B.locF k n Pi u).1
-theorem ev_ex (hA : AutomorphicRepresentationsGL.All) (hS : SphericalVectorMultiplicityOne) {w : Pl k} {ρ : Rp (AutomorphicComparison.GLv (Fin n) w)} (h : ρ.Good) (g) :
-    ∃ t, HeckeActsByScalar ρ (SymplecticTransfer.IntegralGLSubgroup w (Fin n)) g t := by
-  by_cases s : ρ.Sph
-  · obtain ⟨y, y0, hy⟩ := s
-    have f := finite_doubleCoset_of_compact_open SymplecticTransfer.integralGLSubgroup_open SymplecticTransfer.integralGLSubgroup_compact g
-    obtain ⟨t, ht⟩ := (hS hA k n w ρ h).2 y _ y0 hy fun u hu => doubleCosetAverage_fixed f hy hu
-    refine ⟨t, fun z hz => ?_⟩
-    obtain ⟨a, rfl⟩ := (hS hA k n w ρ h).2 y z y0 hy hz
-    rw [smul_comm, ← ht]
-    exact (congrArg _ (funext fun x => map_smul _ _ _)).trans 
-      (linearMap_doubleCosetAverage f (a • LinearMap.id : ρ.Y →ₗ[ℂ] ρ.Y) fun x => ρ.π x y).symm
-  · refine ⟨0, fun y hy => ?_⟩
-    obtain rfl : y = 0 := by_contra fun e => s ⟨y, e, hy⟩
-    simp [av]
 variable (Z : Setup n B C S)
-theorem mem_level_iff_mem_integralGL {w} (h : w ∉ S) (h' : conjPlace k w ≠ w) {x} (hx : x ∈ LocalUnitarySubgroup₂ B C w) :
-    x ∈ Z.F.K ↔ splitPlaceProjection C (Z.F.ψ w h) x ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin n) := Z.Q.KL (Z.idx w h h') x hx
-theorem splitPlaceEmbedding_injOn {w} (h : w ∉ S) (h' : conjPlace k w ≠ w) : Set.InjOn (splitPlaceProjection C (Z.F.ψ w h)) (LocalUnitarySubgroup₂ B C w) :=
-  Z.Q.inj (Z.idx w h h')
-theorem good_ae (hA : AutomorphicRepresentationsGL.All) (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n)) (L : Lev k) : ∀ᶠ u in cofinite,
-    u ∉ S ∧ L.M u = 1 ∧ (Pi.loc u).Sph ∧ (Pi.loc (conjPlace k u)).Sph :=
-  S.eventually_cofinite_notMem.and ((L.fin.eventually_cofinite_notMem.mono fun _ h => not_not.1 h).and
-    ((sph_ae hA Pi).and (c_tend.eventually (sph_ae hA Pi))))
-theorem enum {u} (h : u ∉ S) (h' : conjPlace k u ≠ u) : ∃ g : ℕ → FiniteAdelicUnitaryGroup₄ B C, (∀ j, g j ∈ LocalUnitarySubgroup₂ B C u) ∧
-    ∀ x ∈ LocalUnitarySubgroup₂ B C u, ∃ j, (g j)⁻¹ * x ∈ Z.F.K := by
-  have : Countable (AutomorphicComparison.GLv (Fin n) u ⧸ SymplecticTransfer.IntegralGLSubgroup u (Fin n)) :=
-    have := QuotientGroup.discreteTopology (SymplecticTransfer.integralGLSubgroup_open (v := u) (ι := Fin n))
-    have := QuotientGroup.mk_surjective.denseRange.separableSpace
-      (QuotientGroup.continuous_mk (N := SymplecticTransfer.IntegralGLSubgroup u (Fin n)))
-    TopologicalSpace.separableSpace_iff_countable.1 this
-  obtain ⟨e, he⟩ := exists_surjective_nat (AutomorphicComparison.GLv (Fin n) u ⧸ SymplecticTransfer.IntegralGLSubgroup u (Fin n))
-  choose g g1 g2 using fun i => exists_mem_Gv_iw_eq Z.H h' (Z.F.ψ _ h) (e i).out
-  refine ⟨g, g1, fun x hx => ?_⟩
-  obtain ⟨j, hj⟩ := he (QuotientGroup.mk (splitPlaceProjection C (Z.F.ψ u h) x))
-  refine ⟨j, ?_⟩
-  rw [mem_level_iff_mem_integralGL Z h h' (mul_mem (inv_mem (g1 j)) hx), map_mul, map_inv, g2, hj]
-  exact QuotientGroup.eq.1 (Quotient.out_eq _)
 end UnitaryTraceComparison.Gl
-namespace UnitaryTraceComparison
-open Gl
-theorem tSeq (hS : SphericalVectorMultiplicityOne) : SplitPlaceSequenceHolds := by
-  intro hA n l _ k _ _ B _ _ _ _ _ C S Z c ι _ _ _
-  refine ⟨half_ex, fun Pi L hf => ?_⟩
-  have ae := good_ae (S := S) hA Pi L
-  let P := {u // u ∈ hf.W ∧ u ∉ S ∧ L.M u = 1 ∧ (Pi.loc u).Sph ∧ (Pi.loc (conjPlace k u)).Sph}
-  have : Nonempty P := let ⟨u, h⟩ := ((W_inf hf).frequently_cofinite.and_eventually ae).exists; ⟨⟨u, h⟩⟩
-  obtain ⟨e, he⟩ := exists_surjective_nat (P × ℕ)
-  choose g g1 g2 using fun u : P => enum Z u.2.2.1 (W_spl u.2.1)
-  choose t ht using fun (u : P) j => ev_ex hA hS (hA.B.locF k n Pi u.1).1.1 (splitPlaceProjection C (Z.F.ψ _ u.2.2.1) (g u j))
-  refine ⟨fun i => (e i).1.1, ⟨fun i => g (e i).1 (e i).2, fun i => t (e i).1 (e i).2⟩,
-    fun i => ⟨(e i).1.2.1, (e i).1.2.2.1, (e i).1.2.2.2.1, g1 _ _⟩,
-    fun i hi => ⟨(e i).1.2.2.2.2.1, (e i).1.2.2.2.2.2, ht _ _⟩, ae.mono fun u hu hW => ?_⟩
-  have key : ∀ x ∈ LocalUnitarySubgroup₂ B C u, ∃ i, (e i).1.1 = u ∧ ∃ a ∈ Z.F.K, ∃ a' ∈ Z.F.K,
-      x = a * g (e i).1 (e i).2 * a' := fun x hx => by
-    obtain ⟨j, hj⟩ := g2 ⟨u, hW, hu⟩ x hx
-    obtain ⟨i, hi⟩ := he (⟨u, hW, hu⟩, j)
-    exact ⟨i, by rw [hi], 1, one_mem _, _, hj, by simp [hi]⟩
-  exact ⟨let ⟨i, h, _⟩ := key 1 (one_mem _); ⟨i, h⟩, key⟩
-end UnitaryTraceComparison

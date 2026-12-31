@@ -228,19 +228,6 @@ theorem weight_pos_of_supportMeasure_pos {W0 : ℕ} {ω ℓ : ∀ x : Pt, Multis
 theorem supportMeasure_mod_eq {W0 : ℕ} {ω ℓ : ∀ x : Pt, Multiset (Cl x) → ℕ} {x : Pt} {D : Multiset (Cl x)}
     (hp : 0 < ω x D) (hb : ℓ x D ≤ W0 + 1) : supportMeasure W0 ω ℓ x D % (W0 + 2) = ℓ x D := by
   unfold supportMeasure; rw [if_neg hp.ne', Nat.mul_add_mod_of_lt (by omega)]
-theorem supportMeasure_div_eq {W0 : ℕ} {ω ℓ : ∀ x : Pt, Multiset (Cl x) → ℕ} {x : Pt} {D : Multiset (Cl x)}
-    (hp : 0 < ω x D) (hb : ℓ x D ≤ W0 + 1) : supportMeasure W0 ω ℓ x D / (W0 + 2) = ω x D := by
-  unfold supportMeasure; rw [if_neg hp.ne', Nat.add_comm, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt (by omega), zero_add]
-theorem weight_le_of_supportMeasure_le {W0 : ℕ} {ω ℓ : ∀ x : Pt, Multiset (Cl x) → ℕ} {x y : Pt} {D : Multiset (Cl x)} {D' : Multiset (Cl y)}
-    (h : supportMeasure W0 ω ℓ y D' ≤ supportMeasure W0 ω ℓ x D) (hw : ω x D ≤ W0) (hb : 0 < ω x D → ℓ x D ≤ W0 + 1) : ω y D' ≤ W0 := by
-  unfold supportMeasure at h
-  by_contra hc; push Not at hc
-  rw [if_neg (by omega : ω y D' ≠ 0)] at h
-  by_cases h0 : ω x D = 0
-  · rw [if_pos h0] at h; nlinarith
-  · rw [if_neg h0] at h
-    have := hb (Nat.pos_of_ne_zero h0)
-    nlinarith
 end AutomorphicTensorProduct
 end
 end

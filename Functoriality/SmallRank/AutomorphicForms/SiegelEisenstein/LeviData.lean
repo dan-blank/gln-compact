@@ -32,7 +32,6 @@ theorem rapid_add {c c' : L1 E n → ℂ} (h : Rapid c) (h' : Rapid c') : Rapid 
   exact ⟨A + B, fun t => (norm_add_le _ _).trans (by rw [add_mul]; exact add_le_add (hA t) (hB t))⟩
 theorem resM_add (a b : AdelicUnitaryNN E n → ℂ) (x) : restrictToSiegelLevi (a + b) x = restrictToSiegelLevi a x + restrictToSiegelLevi b x := rfl
 theorem resM_smul (c : ℂ) (a : AdelicUnitaryNN E n → ℂ) (x) : restrictToSiegelLevi (c • a) x = c • restrictToSiegelLevi a x := rfl
-theorem resM_zero (x : AdelicUnitaryNN E n) : restrictToSiegelLevi (0 : AdelicUnitaryNN E n → ℂ) x = 0 := rfl
 theorem resM_sub (a b : AdelicUnitaryNN E n → ℂ) (x) : restrictToSiegelLevi (a - b) x = restrictToSiegelLevi a x - restrictToSiegelLevi b x := rfl
 theorem D_props {S : Setup π} {f Φ : AdelicUnitaryNN E n → ℂ} (h : Φ ∈ S.𝒟 f) : Φ ∈ 𝒢 f ∧
     (∀ u ∈ SiegelUnipotentRadical n (AdeleRingProduct E), ∀ x, Φ (u * x) = Φ x) ∧ ∀ x, restrictToSiegelLevi Φ x ∈ S.C2L ∧ Rapid (restrictToSiegelLevi Φ x) := by
@@ -364,29 +363,6 @@ theorem d1_mH_le_max (M : GL (Fin n) (AdeleRingProduct E)) : d1 (mH M).1 ≤ max
       · simp [e, Ne.symm e]
     rw [e, norm_star]
     exact (k M⁻¹ b a).trans (le_max_right _ _)
-theorem ht_sieg {ω Ω : Set (GL (Fin n) (AdeleRingProduct E))} (hω : IsCompact ω) (hΩ : IsCompact Ω) : ∃ C, 0 ≤ C ∧
-    ∀ (g : AutomorphicRepresentationsGL.G1 E (Fin n)), ∀ υ ∈ ω, ∀ k ∈ Ω, ∀ (τ : Fin n → ℝ) (h : ℝ), 0 ≤ h → (∀ i, |τ i| ≤ h) →
-      normOneGLInclusion E n g = υ * aT τ * k → ht (mA g.1).1 ≤ C * Real.exp h := by
-  have c : Continuous fun M : GL (Fin n) (AdeleRingProduct E) => ht (mH M).1 := AdelicUnitaryHeight.ht_cont.comp (continuous_subtype_val.comp continuous_siegelLevi₃)
-  obtain ⟨M1, h1⟩ := hω.exists_bound_of_continuousOn c.continuousOn
-  obtain ⟨M2, h2⟩ := hΩ.exists_bound_of_continuousOn c.continuousOn
-  refine ⟨|M1| * (1 + Fintype.card (EvenUnitaryIndex n) ^ 2) * |M2|, by positivity, fun g υ hυ k hk τ h h0 hh e => ?_⟩
-  set a : GL (Fin n) (AdeleRingProduct E) := aT τ with ha
-  have e0 : mA g.1 = mH (normOneGLInclusion E n g) := rfl
-  have e1 : mA g.1 = mH υ * mH a * mH k := by rw [e0, e, map_mul, map_mul]
-  have b1 : ht (mH υ).1 ≤ |M1| := (le_abs_self _).trans ((h1 υ hυ).trans (le_abs_self _))
-  have b2 : ht (mH k).1 ≤ |M2| := (le_abs_self _).trans ((h2 k hk).trans (le_abs_self _))
-  have b3 : ht (mH a).1 ≤ (1 + Fintype.card (EvenUnitaryIndex n) ^ 2) * Real.exp h := ht_mH_aT_le (E := E) τ h0 hh
-  have p1 := AdelicUnitaryHeight.one_le_ht (mH υ).1
-  have p2 := AdelicUnitaryHeight.one_le_ht (mH a).1
-  have p3 := AdelicUnitaryHeight.one_le_ht (mH k).1
-  have q1 := AdelicUnitaryHeight.ht_mul (mH υ).1 (mH a).1
-  have q2 := AdelicUnitaryHeight.ht_mul ((mH υ).1 * (mH a).1) (mH k).1
-  have q3 : ht (mH υ).1 * ht (mH a).1 ≤ |M1| * ((1 + Fintype.card (EvenUnitaryIndex n) ^ 2) * Real.exp h) :=
-    mul_le_mul b1 b3 (by linarith) (by linarith)
-  have q4 := mul_le_mul (q1.trans q3) b2 (by linarith) (by positivity)
-  rw [e1]
-  exact q2.trans (q4.trans_eq (by ring))
 end UnitaryWhittaker.SiegelLeviData
 end
 end

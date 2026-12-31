@@ -819,11 +819,6 @@ variable {R B : Type} [CommRing R] [Algebra R₀ R] [CommRing B] [Algebra R₀ B
 variable {h h' : TestObjectOver ι R ⥤ Type} {φ : R →ₐ[R₀] B}
 variable {B' : Type} [CommRing B'] [Algebra R₀ B'] [Algebra B B'] [IsScalarTower R₀ B B']
 variable {t : h' ⟶ h} {s : R} (hs : IsAwayLocalizationFunctor t s) (P : Rep ι h φ) [IsLocalization.Away (φ s) B']
-theorem ZF_map_comp_whiskerLeft {C D : Type 1} [Category.{0} C] [Category.{0} D] (G : D ⥤ C) {k : D ⥤ Type}
-    {h' h : C ⥤ Type} (a : k ⟶ G ⋙ h') (t : h' ⟶ h) :
-    (FreeAbelianFunctor.map a : FreeAbelianFunctor.obj k ⟶ G ⋙ FreeAbelianFunctor.obj h') ≫ Functor.whiskerLeft G (FreeAbelianFunctor.map t) =
-      FreeAbelianFunctor.map (a ≫ Functor.whiskerLeft G t) :=
-  (FreeAbelianFunctor.map_comp a (Functor.whiskerLeft G t)).symm
 abbrev phL (φ : R →ₐ[R₀] B) (B' : Type) [CommRing B'] [Algebra R₀ B'] [Algebra B B']
     [IsScalarTower R₀ B B'] : R →ₐ[R₀] B' := (ph R₀ B B').comp φ
 abbrev Rep.lc : Rep ι h' (phL φ B') := P.loc (phL φ B') (fun _ => rfl) hs
@@ -972,8 +967,6 @@ def localizationCoupleMap (F : TestObjectOver ι R ⥤ ModuleCat.{0} (IntegralBa
   let φ₀ := nerveResolutionHom Φ₀ u hu (awaySubfunctorMap u s) (awaySubfunctorMap_surjective u hu s) (𝟭 _) (awaySubfunctorInclusion h₀ s) (awaySubfunctorInclusion (ptF _) s) (sub_e u s)
   let φ₁ : Res.Hom (nerve (awaySubfunctorMap u s) (awaySubfunctorMap_surjective u hu s)) (nerve u hu) := ⟨φ₀.x, φ₀.z, φ₀.hπ, φ₀.hι⟩
   φ₁.resolutionCouplePullback F
-theorem cplS_f_eq_pb (F) (q a : ℕ) : (localizationCoupleMap u hu s F).f q a = FunctorExtGroup.pb (FreeAbelianFunctor.map (cechNerveSubInclusion u s a)) := rfl
-theorem cplS_e_eq_pb (F) (q : ℕ) : (localizationCoupleMap u hu s F).e q 0 = FunctorExtGroup.pb (FreeAbelianFunctor.map (awaySubfunctorInclusion (ptF _) s)) := rfl
 end
 def repPt : Rep ι (ptF (TestObjectOver ι R)) (AlgHom.id R₀ R) where
   r c _ := c.2
@@ -1328,8 +1321,6 @@ def psi (r : IntegralBaseChange ι R) : (ToricTowerModPow.sm ι T n).Homogeneous
   change vS ι T n (g i + y j i) = _
   rw [map_add]
   ring⟩
-theorem psi_apply (r : IntegralBaseChange ι R) (y) :
-    (psi ι T n r).1 y = algebraMap _ _ r * vol fun j i => vS ι T n (y j i) := rfl
 theorem psi_d (r : IntegralBaseChange ι R) : (ToricTowerModPow.sm ι T n).cont.d d (psi ι T n r) = 0 := by
   refine (Cx.alt_d _ _ d _).trans (Subtype.ext (LocallyConstant.ext fun y => ?_))
   have := congrArg (algebraMap (IntegralBaseChange ι R) (ToricTowerModPow ι T n) r * ·)

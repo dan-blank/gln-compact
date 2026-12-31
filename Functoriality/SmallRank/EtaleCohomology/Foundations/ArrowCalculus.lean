@@ -21,38 +21,9 @@ import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.SkyscraperProducts
 import Functoriality.SmallRank.EtaleCohomology.StrictHenselization.Cohomology
 import Functoriality.SmallRank.EtaleCohomology.CompactHausdorffSpaces.Defs
 section
-end
-section
-
-end
-section
-end
-section
-
-end
-section
-
-end
-section
 open CategoryTheory Limits AlgebraicGeometry Opposite Pretriangulated Abelian
 noncomputable section
 namespace EtaleCohomologyTheory
-section abstract
-variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
-theorem homology_iso_of_ge (T : Triangle (DerivedCategory C)) (hT : T ∈ distTriang _) (i : ℤ)
-    (h3 : T.obj₃.IsGE (i + 1)) : IsIso ((DerivedCategory.homologyFunctor C i).map T.mor₁) := by
-  let H := DerivedCategory.homologyFunctor C i
-  have z3 : IsZero (H.obj T.obj₃) := T.obj₃.isZero_of_isGE (i + 1) i (by omega)
-  have ex1 := H.map_distinguished_exact T hT
-  have ex2 := H.map_distinguished_exact T.invRotate (inv_rot_of_distTriang T hT)
-  have : DerivedCategory.TStructure.t.IsGE (T.obj₃⟦(-1 : ℤ)⟧) (i + 2) :=
-    DerivedCategory.TStructure.t.isGE_shift T.obj₃ (i + 1) (-1) (i + 2) (by omega)
-  have z1 : IsZero (H.obj (T.invRotate.obj₁)) :=
-    DerivedCategory.isZero_of_isGE (T.obj₃⟦(-1 : ℤ)⟧) (i + 2) i (by omega)
-  have e : Epi (H.map T.mor₁) := ex1.epi_f (z3.eq_of_tgt _ _)
-  have m : Mono (H.map T.mor₁) := ex2.mono_g (z1.eq_of_src _ _)
-  exact isIso_of_mono_of_epi _
-end abstract
 variable {Λ : Type} [CommRing Λ] {W X Y Z : SmallScheme₂}
 namespace DerivedArrowOver
 theorem ofD₀_bij (K L : D Λ X) : Function.Bijective (ofD₀ : (L ⟶ K) → _) :=
@@ -62,32 +33,6 @@ theorem ofD₀_comp {K L M : D Λ X} (a : L ⟶ K) (b : M ⟶ L) :
   unfold ofD₀
   rw [ofD_comp _ _ (add_zero 0), ShiftedHom.mk₀_comp_mk₀]
 end DerivedArrowOver
-theorem isCartesianOfDegree_of_truncations {P L : D Λ X} (b : DerivedArrowOver (𝟙 X) 0 P L)
-    (H : ∀ i : ℤ, ∃ (P₁ P₃ L₁ L₃ : D Λ X) (T₁ : Tri P₁ P P₃) (T₂ : Tri L₁ L L₃) (b₁ : DerivedArrowOver (𝟙 X) 0 P₁ L₁),
-      b₁.IsCartesianOfDegree ∧ T₁.a.comp b₁ (𝟙 X) 0 = b.comp T₂.a (𝟙 X) 0 ∧ P₃.IsGE (i + 1) ∧ L₃.IsGE (i + 1)) :
-    b.IsCartesianOfDegree := by
-  obtain ⟨u, rfl⟩ := (DerivedArrowOver.ofD₀_bij P L).2 b
-  rw [DerivedArrowOver.ofD₀_isCartesianOfDegree, DerivedCategory.isIso_iff]
-  intro i
-  obtain ⟨P₁, P₃, L₁, L₃, T₁, T₂, b₁, c₁, sq, g₁, g₂⟩ := H i
-  obtain ⟨v, rfl⟩ := (DerivedArrowOver.ofD₀_bij P₁ L₁).2 b₁
-  rw [DerivedArrowOver.ofD₀_isCartesianOfDegree] at c₁
-  obtain ⟨a₁, b₁', c₁', d₁, ha₁, -, -⟩ := T₁.dist
-  obtain ⟨a₂, b₂', c₂', d₂, ha₂, -, -⟩ := T₂.dist
-  rw [ha₁, ha₂, DerivedArrowOver.ofD₀_comp, DerivedArrowOver.ofD₀_comp] at sq
-  have sq' : v ≫ a₁ = a₂ ≫ u := (DerivedArrowOver.ofD₀_bij _ _).1 sq
-  have i₁ := homology_iso_of_ge _ d₁ i g₁
-  have i₂ := homology_iso_of_ge _ d₂ i g₂
-  replace i₁ : IsIso ((DerivedCategory.homologyFunctor (Sh Λ X) i).map a₁) := i₁
-  replace i₂ : IsIso ((DerivedCategory.homologyFunctor (Sh Λ X) i).map a₂) := i₂
-  have e : (DerivedCategory.homologyFunctor (Sh Λ X) i).map a₂ ≫
-      (DerivedCategory.homologyFunctor (Sh Λ X) i).map u =
-      (DerivedCategory.homologyFunctor (Sh Λ X) i).map v ≫
-      (DerivedCategory.homologyFunctor (Sh Λ X) i).map a₁ := by
-    rw [← Functor.map_comp, ← Functor.map_comp, sq']
-  have : IsIso ((DerivedCategory.homologyFunctor (Sh Λ X) i).map a₂ ≫
-      (DerivedCategory.homologyFunctor (Sh Λ X) i).map u) := by rw [e]; infer_instance
-  exact IsIso.of_isIso_comp_left ((DerivedCategory.homologyFunctor (Sh Λ X) i).map a₂) _
 end EtaleCohomologyTheory
 end
 end
@@ -193,11 +138,6 @@ end EtaleCohomologyTheory
 end
 end
 section
-end
-section
-
-end
-section
 open CategoryTheory Limits AlgebraicGeometry Opposite Pretriangulated Abelian
 noncomputable section
 namespace EtaleCohomologyTheory
@@ -246,37 +186,6 @@ theorem push_tri {K₁ K₂ K₃ : D Λ X} (T : Tri K₁ K₂ K₃) (h₁ : Bdd 
     exact A.c
 section bc
 variable {X' S' S : SmallScheme₂} {p : X ⟶ S} {p' : X' ⟶ S'} {g' : X' ⟶ X} {g : S' ⟶ S}
-theorem exists_isBC_comp_right {n m k : ℤ} {K : D Λ X} {L L₂ : D Λ S} {K' : D Λ X'} {L' : D Λ S'}
-    {φ' : DerivedArrowOver p' n K' L'} {φ : DerivedArrowOver p n K L} {ψ : DerivedArrowOver g' 0 K' K} {χ : DerivedArrowOver g 0 L' L}
-    (hb : IsBC φ' φ ψ χ) (e : DerivedArrowOver (𝟙 S) m L L₂) (he : e.IsCartesianOfDegree) (hk : n + m = k) :
-    ∃ (L₂' : D Λ S') (e' : DerivedArrowOver (𝟙 S') m L' L₂') (χ₂ : DerivedArrowOver g 0 L₂' L₂), e'.IsCartesianOfDegree ∧
-      IsBC (φ'.comp e' p' k) (φ.comp e p k) ψ χ₂ := by
-  obtain ⟨e', he'⟩ := DerivedArrowOver.exists_sq e χ (DerivedArrowOver.cartesianArrow g L₂) (DerivedArrowOver.cart_isCartesianOfDegree g L₂)
-  have h₁ : (e'.comp (DerivedArrowOver.cartesianArrow g L₂) g m).IsCartesianOfDegree := by rw [he']; exact hb.c₂.comp he _ _
-  refine ⟨_, e', DerivedArrowOver.cartesianArrow g L₂, DerivedArrowOver.IsCartesianOfDegree.of_comp _ _ h₁ (DerivedArrowOver.cart_isCartesianOfDegree g L₂), hb.sq, hb.c₁,
-    DerivedArrowOver.cart_isCartesianOfDegree g L₂, ?_⟩
-  have hw := hb.sq.w
-  rw [DerivedArrowOver.comp_assoc φ' e' (DerivedArrowOver.cartesianArrow g L₂) (ef := p') (fg := g) (efg := g' ≫ p) (a := k) (b := m) (c := k)
-      (by simp) (by simp) hw.symm hk (by omega) (by omega), he',
-    ← DerivedArrowOver.comp_assoc φ' χ e (ef := g' ≫ p) (fg := g) (efg := g' ≫ p) (a := n) (b := m) (c := k)
-      hw.symm (by simp) (by simp) (by omega) (by omega) hk, hb.w,
-    DerivedArrowOver.comp_assoc ψ φ e (ef := g' ≫ p) (fg := p) (efg := g' ≫ p) (a := n) (b := k) (c := k)
-      rfl (by simp) (by simp) (by omega) hk (by omega)]
-theorem exists_isBC_comp_left {n m k : ℤ} {K₀ K : D Λ X} {L : D Λ S} {K' : D Λ X'} {L' : D Λ S'}
-    {φ' : DerivedArrowOver p' n K' L'} {φ : DerivedArrowOver p n K L} {ψ : DerivedArrowOver g' 0 K' K} {χ : DerivedArrowOver g 0 L' L}
-    (hb : IsBC φ' φ ψ χ) (c : DerivedArrowOver (𝟙 X) m K₀ K) (hc : c.IsCartesianOfDegree) (hk : m + n = k) :
-    ∃ (K₀' : D Λ X') (c' : DerivedArrowOver (𝟙 X') m K₀' K') (ψ₀ : DerivedArrowOver g' 0 K₀' K₀), c'.IsCartesianOfDegree ∧
-      IsBC (c'.comp φ' p' k) (c.comp φ p k) ψ₀ χ := by
-  obtain ⟨c', hc'⟩ := DerivedArrowOver.exists_sq c (DerivedArrowOver.cartesianArrow g' K₀) ψ hb.c₁
-  have h₁ : (c'.comp ψ g' m).IsCartesianOfDegree := by rw [hc']; exact (DerivedArrowOver.cart_isCartesianOfDegree g' K₀).comp hc _ _
-  refine ⟨_, c', DerivedArrowOver.cartesianArrow g' K₀, DerivedArrowOver.IsCartesianOfDegree.of_comp _ _ h₁ hb.c₁, hb.sq, DerivedArrowOver.cart_isCartesianOfDegree g' K₀, hb.c₂, ?_⟩
-  have hw := hb.sq.w
-  rw [DerivedArrowOver.comp_assoc c' φ' χ (ef := p') (fg := g' ≫ p) (efg := g' ≫ p) (a := k) (b := n) (c := k)
-      (by simp) hw.symm hw.symm hk (by omega) (by omega), hb.w,
-    ← DerivedArrowOver.comp_assoc c' ψ φ (ef := g') (fg := g' ≫ p) (efg := g' ≫ p) (a := m) (b := n) (c := k)
-      (by simp) rfl rfl (by omega) (by omega) (by omega), hc',
-    DerivedArrowOver.comp_assoc (DerivedArrowOver.cartesianArrow g' K₀) c φ (ef := g') (fg := p) (efg := g' ≫ p) (a := m) (b := k) (c := k)
-      (by simp) (by simp) rfl (by omega) hk (by omega)]
 theorem isBC_square_comm {KA KB : D Λ X} {LA LB : D Λ S} {KA' KB' : D Λ X'} {LA' LB' : D Λ S'} {m : ℤ}
     {θ' : DerivedArrowOver p' 0 KA' LA'} {θ : DerivedArrowOver p 0 KA LA} {ψA : DerivedArrowOver g' 0 KA' KA} {χA : DerivedArrowOver g 0 LA' LA}
     {φ' : DerivedArrowOver p' 0 KB' LB'} {φ : DerivedArrowOver p 0 KB LB} {ψB : DerivedArrowOver g' 0 KB' KB} {χB : DerivedArrowOver g 0 LB' LB}
@@ -299,138 +208,9 @@ theorem isBC_square_comm {KA KB : D Λ X} {LA LB : D Λ S} {KA' KB' : D Λ X'} {
       hw.symm (by simp) (by simp) (by omega) (by omega) (by omega), ← h2,
     DerivedArrowOver.comp_assoc θ' β' χB (ef := p') (fg := g) (efg := g' ≫ p) (a := m) (b := m) (c := m)
       (by simp) (by simp) hw.symm (by omega) (by omega) (by omega)]
-theorem triangle_arrow_of_isBC {K₁ K₂ K₃ : D Λ X} {L₁ L₂ L₃ : D Λ S} {K₁' K₂' K₃' : D Λ X'} {L₁' L₂' L₃' : D Λ S'}
-    {T : Tri K₁ K₂ K₃} {T' : Tri L₁ L₂ L₃} {Tx : Tri K₁' K₂' K₃'} {Ts : Tri L₁' L₂' L₃'}
-    {φ₁ : DerivedArrowOver p 0 K₁ L₁} {φ₂ : DerivedArrowOver p 0 K₂ L₂} {φ₃ : DerivedArrowOver p 0 K₃ L₃}
-    {φ₁' : DerivedArrowOver p' 0 K₁' L₁'} {φ₂' : DerivedArrowOver p' 0 K₂' L₂'} {φ₃' : DerivedArrowOver p' 0 K₃' L₃'}
-    {ψ₁ : DerivedArrowOver g' 0 K₁' K₁} {ψ₂ : DerivedArrowOver g' 0 K₂' K₂} {ψ₃ : DerivedArrowOver g' 0 K₃' K₃}
-    {χ₁ : DerivedArrowOver g 0 L₁' L₁} {χ₂ : DerivedArrowOver g 0 L₂' L₂} {χ₃ : DerivedArrowOver g 0 L₃' L₃}
-    (A : Tri.Arr T T' p φ₁ φ₂ φ₃) (Ax : Tri.Arr Tx T g' ψ₁ ψ₂ ψ₃) (As : Tri.Arr Ts T' g χ₁ χ₂ χ₃)
-    (b₁ : IsBC φ₁' φ₁ ψ₁ χ₁) (b₂ : IsBC φ₂' φ₂ ψ₂ χ₂) (b₃ : IsBC φ₃' φ₃ ψ₃ χ₃) :
-    Tri.Arr Tx Ts p' φ₁' φ₂' φ₃' :=
-  ⟨isBC_square_comm b₂ b₁ _ _ _ _ Ax.a As.a A.a, isBC_square_comm b₃ b₂ _ _ _ _ Ax.b As.b A.b,
-    isBC_square_comm b₁ b₃ _ _ _ _ Ax.c As.c A.c⟩
 end bc
 end EtaleCohomologyTheory
 end
-end
-section
-open CategoryTheory Limits AlgebraicGeometry Opposite Pretriangulated Abelian
-noncomputable section
-namespace EtaleCohomologyTheory
-variable {Λ : Type} [CommRing Λ] {W X Y Z : SmallScheme₂} {S S' : SmallScheme₂}
-def BaseChangeHoldsDegreeZero (p : X ⟶ S) (g : S' ⟶ S) (K : D Λ X) : Prop :=
-  ∀ ⦃X' : SmallScheme₂⦄ ⦃p' : X' ⟶ S'⦄ ⦃g' : X' ⟶ X⦄ ⦃L : D Λ S⦄ ⦃K' : D Λ X'⦄ ⦃L' : D Λ S'⦄
-    (φ' : DerivedArrowOver p' 0 K' L') (φ : DerivedArrowOver p 0 K L) (ψ : DerivedArrowOver g' 0 K' K) (χ : DerivedArrowOver g 0 L' L),
-    IsBC φ' φ ψ χ → φ.IsPush → φ'.IsPush
-def BaseChangeHoldsFor (p : X ⟶ S) (g : S' ⟶ S) (K : D Λ X) : Prop :=
-  ∀ ⦃X' : SmallScheme₂⦄ ⦃p' : X' ⟶ S'⦄ ⦃g' : X' ⟶ X⦄ ⦃n : ℤ⦄ ⦃L : D Λ S⦄ ⦃K' : D Λ X'⦄ ⦃L' : D Λ S'⦄
-    (φ' : DerivedArrowOver p' n K' L') (φ : DerivedArrowOver p n K L) (ψ : DerivedArrowOver g' 0 K' K) (χ : DerivedArrowOver g 0 L' L),
-    IsBC φ' φ ψ χ → φ.IsPush → φ'.IsPush
-variable {p : X ⟶ S} {g : S' ⟶ S}
-theorem BaseChangeHoldsFor.of₀ {K : D Λ X} (h : BaseChangeHoldsDegreeZero p g K) : BaseChangeHoldsFor p g K := by
-  intro X' p' g' n L K' L' φ' φ ψ χ hb hφ
-  obtain ⟨L₀, e, he⟩ := exists_isCartesianOfDegree_shift L (-n)
-  obtain ⟨L₂', e', χ₂, he', hb₂⟩ := exists_isBC_comp_right hb e he (k := 0) (by omega)
-  exact isPush_of_isPush_comp_cartesian φ' e' he' (by omega) (h _ _ _ _ hb₂ (hφ.comp (DerivedArrowOver.IsCartesianOfDegree.isPush he) _ _))
-theorem BaseChangeHoldsFor.of_isCartesianOfDegree {K₁ K₂ : D Λ X} {m : ℤ} (c : DerivedArrowOver (𝟙 X) m K₁ K₂) (hc : c.IsCartesianOfDegree) (h : BaseChangeHoldsFor p g K₂) :
-    BaseChangeHoldsFor p g K₁ := by
-  intro X' p' g' n L K' L' φ' φ ψ χ hb hφ
-  obtain ⟨d, hd, -, -⟩ := DerivedArrowOver.IsCartesianOfDegree.exists_inv hc (-m) (by omega)
-  obtain ⟨K₀', c', ψ₀, hc', hb₂⟩ := exists_isBC_comp_left hb d hd (k := -m + n) rfl
-  exact DerivedArrowOver.IsPush.of_comp _ _ (h _ _ _ _ hb₂ ((DerivedArrowOver.IsCartesianOfDegree.isPush hd).comp hφ _ _)) (DerivedArrowOver.IsCartesianOfDegree.isPush hc')
-theorem baseChangeHoldsFor_of_triangle {K₁ K₂ K₃ : D Λ X} (T : Tri K₁ K₂ K₃) (h₁ : Bdd K₁) (h₂ : Bdd K₂) (q₁ : BaseChangeHoldsFor p g K₁)
-    (q₃ : BaseChangeHoldsFor p g K₃) : BaseChangeHoldsDegreeZero p g K₂ := by
-  intro X' p' g' L K' L' φ' φ ψ χ hb hφ
-  obtain ⟨L₁, L₃, T', φ₁, φ₃, A, p1, p3⟩ := push_tri T h₁ h₂ hφ
-  obtain ⟨Tx, Ax⟩ := Tri.exists_pull T g' (DerivedArrowOver.cartesianArrow g' K₁) ψ (DerivedArrowOver.cartesianArrow g' K₃) (DerivedArrowOver.cart_isCartesianOfDegree _ _) hb.c₁
-    (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  obtain ⟨Ts, As⟩ := Tri.exists_pull T' g (DerivedArrowOver.cartesianArrow g L₁) χ (DerivedArrowOver.cartesianArrow g L₃) (DerivedArrowOver.cart_isCartesianOfDegree _ _) hb.c₂
-    (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  obtain ⟨φ₁', b₁⟩ := exists_isBC hb.sq φ₁ (DerivedArrowOver.cartesianArrow g' K₁) (DerivedArrowOver.cartesianArrow g L₁) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-    (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  obtain ⟨φ₃', b₃⟩ := exists_isBC hb.sq φ₃ (DerivedArrowOver.cartesianArrow g' K₃) (DerivedArrowOver.cartesianArrow g L₃) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-    (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  exact (triangle_arrow_of_isBC A Ax As b₁ hb b₃).push₂ (q₁ _ _ _ _ b₁ p1) (q₃ _ _ _ _ b₃ p3)
-theorem baseChangeHoldsFor_of_bounded (K : D Λ X) (a : ℤ) [hKa : K.IsGE a]
-    (q : ∀ K₁ : D Λ X, K₁.IsGE a → ∀ b, K₁.IsLE b → BaseChangeHoldsFor p g K₁) : BaseChangeHoldsDegreeZero p g K := by
-  intro X' p' g' L K' L' φ' φ ψ χ hb hφ
-  have hK' : K'.IsGE a := EtaleCohomologyTheory.IsCartesianOfDegree.isGE hb.c₁ a a (add_zero a)
-  obtain ⟨P, π, gP, hπ⟩ := DerivedArrowOver.exists_push p' K' a
-  obtain ⟨b, hbπ⟩ := (hπ 0 0 (by omega) L').2 φ'
-  replace hbπ : π.comp b p' 0 = φ' := hbπ
-  suffices hc : b.IsCartesianOfDegree by
-    rw [← hbπ]
-    exact hπ.comp (DerivedArrowOver.IsCartesianOfDegree.isPush hc) _ _
-  refine isCartesianOfDegree_of_truncations b fun i => ?_
-  obtain ⟨K₁, K₃, T, l1, g3, hg, -⟩ := exists_trunc K (max i a)
-  have gK₁ : K₁.IsGE a := hg a hKa
-  have bK : Bdd K := ⟨a, hKa⟩
-  have bK₁ : Bdd K₁ := ⟨a, gK₁⟩
-  have bK' : Bdd K' := ⟨a, hK'⟩
-  have bK₁' : Bdd ((derivedEtalePullback Λ g').obj K₁) := ⟨a, inferInstance⟩
-  obtain ⟨L₁, L₃, T', φ₁, φ₃, A, p1, p3⟩ := push_tri T bK₁ bK hφ
-  have gL₃ : L₃.IsGE (max i a + 1) := push_isGE p3 _
-  obtain ⟨Tx, Ax⟩ := Tri.exists_pull T g' (DerivedArrowOver.cartesianArrow g' K₁) ψ (DerivedArrowOver.cartesianArrow g' K₃) (DerivedArrowOver.cart_isCartesianOfDegree _ _) hb.c₁
-    (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  obtain ⟨Ts, As⟩ := Tri.exists_pull T' g (DerivedArrowOver.cartesianArrow g L₁) χ (DerivedArrowOver.cartesianArrow g L₃) (DerivedArrowOver.cart_isCartesianOfDegree _ _) hb.c₂
-    (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  obtain ⟨φ₁', b₁⟩ := exists_isBC hb.sq φ₁ (DerivedArrowOver.cartesianArrow g' K₁) (DerivedArrowOver.cartesianArrow g L₁) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-    (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  have q₁ : φ₁'.IsPush := q K₁ gK₁ _ l1 _ _ _ _ b₁ p1
-  obtain ⟨P₁, P₃, Tp, π₁, π₃, Ap, r1, r3⟩ := push_tri Tx bK₁' bK' hπ
-  have gP₃ : P₃.IsGE (max i a + 1) := push_isGE r3 _
-  obtain ⟨c, hc, e₁⟩ := push_unique r1 q₁
-  have sqX := isBC_square_comm hb b₁ T.a Tx.a T'.a Ts.a Ax.a As.a A.a
-  have hle : i + 1 ≤ max i a + 1 := by have := le_max_left i a; omega
-  refine ⟨P₁, P₃, _, _, Tp, Ts, c, hc, ?_,
-    DerivedCategory.TStructure.t.isGE_of_ge P₃ (i + 1) (max i a + 1) hle,
-    DerivedCategory.TStructure.t.isGE_of_ge _ (i + 1) (max i a + 1) hle⟩
-  apply (hπ 0 0 (by omega) _).1
-  show π.comp (Tp.a.comp c (𝟙 S') 0) p' 0 = π.comp (b.comp Ts.a (𝟙 S') 0) p' 0
-  rw [← DerivedArrowOver.comp_assoc π Tp.a c (ef := p') (fg := 𝟙 S') (efg := p') (a := 0) (b := 0) (c := 0)
-      (by simp) (by simp) (by simp) (by omega) (by omega) (by omega), ← Ap.a,
-    DerivedArrowOver.comp_assoc Tx.a π₁ c (ef := p') (fg := p') (efg := p') (a := 0) (b := 0) (c := 0)
-      (by simp) (by simp) (by simp) (by omega) (by omega) (by omega), e₁, sqX,
-    ← DerivedArrowOver.comp_assoc π b Ts.a (ef := p') (fg := 𝟙 S') (efg := p') (a := 0) (b := 0) (c := 0)
-      (by simp) (by simp) (by simp) (by omega) (by omega) (by omega), hbπ]
-theorem baseChangeAlong_of_sheaf {S S' : SmallScheme₂} (p : X ⟶ S) (g : S' ⟶ S)
-    (h : ∀ ⦃X' : SmallScheme₂⦄ ⦃p' : X' ⟶ S'⦄ ⦃g' : X' ⟶ X⦄ (F : Sh Λ X) ⦃L : D Λ S⦄ ⦃K' : D Λ X'⦄ ⦃L' : D Λ S'⦄
-      (φ' : DerivedArrowOver p' 0 K' L') (φ : DerivedArrowOver p 0 _ L) (ψ : DerivedArrowOver g' 0 K' ((singleTerm₂ Λ X).obj F)) (χ : DerivedArrowOver g 0 L' L),
-      IsBC φ' φ ψ χ → φ.IsPush → φ'.IsPush) : BCAlong Λ p g := by
-  have hsh : ∀ F : Sh Λ X, BaseChangeHoldsFor p g ((singleTerm₂ Λ X).obj F) := fun F =>
-    BaseChangeHoldsFor.of₀ (fun X' p' g' L K' L' φ' φ ψ χ hb hφ => h F φ' φ ψ χ hb hφ)
-  have hbd : ∀ (K : D Λ X) (a b : ℤ) [K.IsGE a] [K.IsLE b], Bdd K ∧ BaseChangeHoldsFor p g K := by
-    intro K a b _ _
-    refine devissage_bounded (fun K => Bdd K ∧ BaseChangeHoldsFor p g K) ?_ ?_ (fun F => ⟨bounded_single₂ F, hsh F⟩) K a b
-    · intro K L n c hc
-      obtain ⟨d, hd, -, -⟩ := DerivedArrowOver.IsCartesianOfDegree.exists_inv hc (-n) (by omega)
-      exact ⟨fun ⟨b, q⟩ => ⟨hd.bdd b, BaseChangeHoldsFor.of_isCartesianOfDegree d hd q⟩, fun ⟨b, q⟩ => ⟨hc.bdd b, BaseChangeHoldsFor.of_isCartesianOfDegree c hc q⟩⟩
-    · intro K₁ K₂ K₃ T ⟨b₁, q₁⟩ ⟨b₃, q₃⟩
-      have b₂ := T.bdd₂ b₁ b₃
-      exact ⟨b₂, BaseChangeHoldsFor.of₀ (baseChangeHoldsFor_of_triangle T b₁ b₂ q₁ q₃)⟩
-  intro X' p' g' n K L K' L' φ' φ ψ χ hbc hK hφ
-  obtain ⟨a, ha⟩ := hK
-  exact BaseChangeHoldsFor.of₀ (baseChangeHoldsFor_of_bounded K a (fun K₁ h₁ b h₂ => (hbd K₁ a b).2)) φ' φ ψ χ hbc hφ
-end EtaleCohomologyTheory
-end
-end
-section
-
-end
-section
-
-end
-section
-
-end
-section
-
-end
-section
-end
-section
-
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite Abelian
@@ -485,29 +265,6 @@ theorem acyc_of_mayerVietoris {T U V W T' U' V' W' : SmallScheme₂} {u : U ⟶ 
   exact (acyc_iff_bijective_comp φ).2 g3
 end EtaleCohomologyTheory
 end
-end
-section
-end
-section
-
-end
-section
-
-end
-section
-
-end
-section
-
-end
-section
-
-end
-section
-
-end
-section
-
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory

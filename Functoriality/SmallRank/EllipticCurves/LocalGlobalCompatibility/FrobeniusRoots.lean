@@ -334,63 +334,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Comple
 open AutomorphicRepresentationsGL (Cusp Hecke UC)
 open SymmetricPowerDeduction.Loc (ParameterLFactorInv)
 noncomputable section
-namespace TotallyRealModularity
-
-theorem hasseWeilIntegralJAssembly_of_inputs (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (me : ModularityAndHasseBound) : HasseWeilIntegralJAssembly := by
-  intro mf fez loz cc gm gt tr md F _ _ _ W _ hj
-  obtain ⟨f, k, _, _, _, x, s, σ, -, -, hk, -⟩ := md.1 ℚ F
-  have : IsTotallyReal k := hk inferInstance
-  obtain ⟨π, hW, hM⟩ := mf k (W.map (σ.symm : F →+* k))
-  have hb' := (me k (W.map (σ.symm : F →+* k)) ⟨π, hW, hM⟩).2.2
-  have hcc : π.IsCC (Hecke.one k) := cc k 2 π two_pos hW.1
-    ((gm k (W.map (σ.symm : F →+* k))).2.mono fun u hu => by rw [(hM u hu).2, UnramifiedQuadraticLocalFactors.frobeniusRoots_prod_eq_one])
-  obtain ⟨L, Λ, A, w, hL, hΛ, hA, hw, hP, hf, he⟩ := fez k π hW hcc
-  have ho : ∀ v, AutomorphicRepresentationsGL.Over σ (AutomorphicRepresentationsGL.plE σ v) v := AutomorphicRepresentationsGL.over_placeTransport σ
-  have hbF : ∀ v, Good W v → |(a W v : ℝ)| ≤ 2 * √(q v) := fun v hv => by
-    obtain ⟨g1, g2, g3⟩ := UnramifiedQuadraticLocalFactors.good_iff σ gm gt (ho v) W
-    have := hb' (AutomorphicRepresentationsGL.plE σ v) (g1.2 hv)
-    rwa [g2 hv, g3] at this
-  choose α β hps ha hb hg hn using fun v => HasseBoundPowerSeries.loc W v (hbF v)
-  have key : ∀ v (s : ℂ), ParameterLFactorInv (Cusp.par (WeilDeligneTheory.ptV k (AutomorphicRepresentationsGL.plE σ v)) π) (s - 1 / 2) =
-      (1 - α v * (q v : ℂ) ^ (-s)) * (1 - β v * (q v : ℂ) ^ (-s)) := by
-    intro v s
-    obtain ⟨g1, g2, g3⟩ := UnramifiedQuadraticLocalFactors.good_iff σ gm gt (ho v) W
-    by_cases hv : Good W v
-    · obtain ⟨hS, hsat⟩ := hM _ (g1.2 hv)
-      have pu' := pu k ⟨⟨2, π⟩, two_pos, hW.1⟩ (AutomorphicRepresentationsGL.plE σ v)
-      change ParameterLFactorInv ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters ⟨⟨2, π⟩, two_pos, hW.1⟩).fin (AutomorphicRepresentationsGL.plE σ v)) _ = _
-      rw [UnramifiedQuadraticLocalFactors.parameterLFactorInv_of_unramified _ _ (pu'.1.1 hS), pu'.2 hS]
-      change ((RamanujanSelberg.satR π (AutomorphicRepresentationsGL.plE σ v)).map fun z => 1 - z * ((WeilDeligneTheory.ptV k (AutomorphicRepresentationsGL.plE σ v)).q : ℂ) ^ (-(s - 1 / 2))).prod = _
-      rw [hsat, UnramifiedQuadraticLocalFactors.qpt, sE, g2 hv, g3]
-      obtain ⟨h1, h2⟩ := hg v hv
-      exact UnramifiedQuadraticLocalFactors.good_fac (q v) (by have := HasseBoundPowerSeries.q2 v; omega) (a W v) (α v) (β v) h1 h2 s
-    · have hu : ¬ Good (W.map (σ.symm : F →+* k)) (AutomorphicRepresentationsGL.plE σ v) := fun h => hv (g1.1 h)
-      rw [(loz k _ π hW hM (AutomorphicRepresentationsGL.plE σ v) (UnramifiedQuadraticLocalFactors.jIntegral_map_of_over σ (ho v) W (hj v)) hu).2 (s - 1 / 2)]
-      obtain ⟨-, hn2⟩ := hn v hv
-      have a0 : α v = 0 := UnramifiedQuadraticLocalFactors.geo_eq hn2 (by rw [← hps v, UnramifiedQuadraticLocalFactors.ps_bad W v hv (UnramifiedQuadraticLocalFactors.not_mult W v (hj v)), map_one])
-      rw [a0, hn2]; simp
-  have hLS : ∀ s : ℂ, 3 / 2 < s.re → L (s - 1 / 2) = W.LSeries s := fun s hs => by
-    have h2 := hP (s - 1 / 2) (by simp; linarith)
-    have h3 := (AutomorphicRepresentationsGL.plE σ).hasProd_iff.2 h2
-    simp only [Function.comp_def, key] at h3
-    exact h3.unique (HasseBoundPowerSeries.euler W hps ha hb hs)
-  obtain ⟨dΛ', hf', he'⟩ := UnramifiedQuadraticLocalFactors.functional_equation_shift_half L Λ A w (Module.finrank ℚ k) hL hΛ hA hf he
-  have hd : Module.finrank ℚ k = Module.finrank ℚ F :=
-    (AlgEquiv.ofRingEquiv (f := σ) fun x => by simp).toLinearEquiv.finrank_eq
-  refine ⟨fun s => L (s - 1 / 2), fun s => (A : ℂ) ^ (1 / 4 : ℂ) * Λ (s - 1 / 2), A, w,
-    hL.comp (differentiable_id.sub_const _), dΛ', hA, hw, hLS, fun s hs => ?_, he'⟩
-  dsimp only
-  rw [hf' s hs, hd]
-
-end TotallyRealModularity
-end
-end
-section
-open scoped Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Complex
-open AutomorphicRepresentationsGL (Cusp Hecke UC)
-open SymmetricPowerDeduction.Loc (ParameterLFactorInv)
-noncomputable section
 namespace TotallyRealModularity.Zz
 section
 variable {k F : Type} [Field k] [NumberField k] [Field F] [NumberField F] (σ : k ≃+* F)
@@ -636,8 +579,6 @@ def GeneratedByElementAndGal (a : G) (E : Fld) (h : ∀ j : ℤ, ∀ x ∈ Gal E
     convert this using 1
     group
 
-lemma mem_Hs {a : G} {E : Fld} {h} {σ : G} : σ ∈ GeneratedByElementAndGal a E h ↔ ∃ j : ℤ, a ^ j * σ ∈ Gal E := Iff.rfl
-
 end TotallyRealModularity.CyclotomicInertiaAction
 end
 end
@@ -732,13 +673,7 @@ theorem totallyRealFieldWithFrobeniusPower_of (h21 : CharactersWithLocalConditio
   have gj : g ^ j ∈ Gal N := e ▸ zpow_mem gm _
   simpa using mul_mem (inv_mem gj) hN
 
-theorem totallyRealFieldWithFrobenius_of (h21 : CharactersWithLocalConditions.ExtensionWithPrescribedCompletions) : TotallyRealFieldWithFrobenius := by
-  intro k _ _ P g N d hP hg fN gN d0
-  exact totallyRealFieldWithFrobeniusPower_of h21 k P (g ^ d) N d hP (pow_mem hg.1 d) (PolarisedDeformation.ke.frob_pow hg d) fN gN d0
-
 theorem fldA'_of (h : WeilDeligneTheory.SolvableExtPrescribedCompletions) : TotallyRealFieldWithFrobeniusPower := totallyRealFieldWithFrobeniusPower_of (WeilDeligneTheory.a21 h)
-theorem totallyRealFieldWithFrobenius_of_solvable (h : WeilDeligneTheory.SolvableExtPrescribedCompletions) : TotallyRealFieldWithFrobenius := totallyRealFieldWithFrobenius_of (WeilDeligneTheory.a21 h)
-
 end TotallyRealModularity
 end
 end

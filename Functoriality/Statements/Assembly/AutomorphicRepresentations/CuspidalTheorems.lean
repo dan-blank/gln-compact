@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Main
 import Functoriality.SmallRank.Assembly.ClosedImplications.Part01
 namespace AutomorphicRepComparison
 open AutomorphicRepresentation
-theorem main0G (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : FunctorialityFormalSums := main_of_admissibleModelClauses hG (AdmissibleField.admissibleFieldClauses_hold hG)
 theorem cuspidalityCriterion_and_familyLink (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : CuspidalityCriterion ∧ FamLink :=
   have c := TransferCuspidality.cuspidality_main hG
   ⟨cuspidality (automorphicHypotheses_of_assumption hG) c.2.1 (AdmissibleField.admissibleFieldClauses_hold hG) c.2.2.1 c.2.2.2.2.2.2.2.1 c.2.2.2.2.2.2.2.2.2.1 c.2.2.2.2.2.2.2.2.2.2.1

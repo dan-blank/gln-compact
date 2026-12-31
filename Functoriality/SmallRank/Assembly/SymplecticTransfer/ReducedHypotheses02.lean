@@ -178,10 +178,5 @@ theorem SymplecticTransferHypotheses.eis (I : SymplecticTransferHypotheses ψ m 
     I.gam (inSpecL_of l I.specL) I.four I.flath_levi I.bddL peterWeylDensity_holds
     (commonWhittakerFunction_holds ψ m σ0 hn I.ab peterWeylDensity_holds I.whU I.flath_semilocal I.whR)
     (EisensteinContinuation.inEis_of m l hn I.eps (inMeas_of m I.vol) I.e2 (inSpecL_of l I.specL) I.bddL I.admL) I.rs inProdHaar qU
-theorem theoremA5 : SymplecticTransferReduced := by
-  intro n d n0 b0 hn hb
-  obtain ⟨κ0, h⟩ := FunFinal.theoremA4 n d n0 b0 hn hb
-  exact ⟨κ0, fun κ hκ F _ _ _ S0 hd h0 ψ m σ0 ℒ M φ C l ε I hg hN =>
-    h κ hκ F S0 hd h0 ψ m σ0 ℒ M φ C l ε I.ab I.ext I.localInputs_of_symplecticTransferHypotheses I.lbasic (I.eis hn) hg hN⟩
 end WhittakerFunctionals
 end

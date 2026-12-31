@@ -73,9 +73,6 @@ def coS (g : Matrix ι ι (RR F S0)) : (v : S0) → ι → ι → Fv F v.1 := fu
 theorem continuous_archimedeanCoords : Continuous (coR : Matrix ι ι (RR F S0) → _) := by
   refine continuous_pi fun w => continuous_pi fun i => continuous_pi fun j => ?_
   exact (continuous_evalInfinitePlace w).comp (continuous_id.matrix_elem i j)
-theorem continuous_finitePlaceCoords : Continuous (coS : Matrix ι ι (RR F S0) → _) := by
-  refine continuous_pi fun w => continuous_pi fun i => continuous_pi fun j => ?_
-  exact (continuous_evalFinitePlaceHom w).comp (continuous_id.matrix_elem i j)
 theorem exists_box {N : Set (GL ι (RR F S0))} (hN : N ∈ 𝓝 1) : ∃ (ε : ℝ) (m : ℕ), 0 < ε ∧ 0 < m ∧
     ∀ g : GL ι (RR F S0), dist (coR g.val) (coR (1 : Matrix ι ι (RR F S0))) < ε →
       (∀ v, Cong v.1 m (coS g.val v)) → g ∈ N := by

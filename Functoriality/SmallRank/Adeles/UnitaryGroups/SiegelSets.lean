@@ -230,9 +230,3 @@ theorem tSieg : UnitarySiegelSetAll := fun _ _ _ _ _ _ _ _ u hU => Red.sieg u hU
 end UnitaryWhittaker
 end
 end
-section
-namespace UnitaryWhittaker
-theorem tIwa' : IwasawaDecompositionAll := iwasawaDecompositionAll_holds
-theorem tSieg' : UnitarySiegelSetAll := tSieg
-end UnitaryWhittaker
-end

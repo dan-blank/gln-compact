@@ -250,15 +250,6 @@ def IntegralMatrixSubring₃ : Subring (Matrix (Fin N) (Fin N) K) where
   zero_mem' i j := by simp
   neg_mem' ha i j := by simpa using ha i j
 
-theorem mem_integralMatrices_iff₂ {x : Matrix (Fin N) (Fin N) K} : x ∈ IntegralMatrixSubring₃ K N ↔ ∀ i j, ‖x i j‖ ≤ 1 := Iff.rfl
-
-theorem isClosed_integralMatrices : IsClosed (IntegralMatrixSubring₃ K N : Set (Matrix (Fin N) (Fin N) K)) := by
-  have : (IntegralMatrixSubring₃ K N : Set (Matrix (Fin N) (Fin N) K)) = ⋂ i, ⋂ j, (fun x : Matrix (Fin N) (Fin N) K => x i j) ⁻¹' Metric.closedBall 0 1 := by
-    ext x; simp [mem_integralMatrices_iff₂]
-  rw [this]
-  exact isClosed_iInter fun i => isClosed_iInter fun j => Metric.isClosed_closedBall.preimage
-    ((continuous_apply j).comp (continuous_apply i))
-
 theorem isCompact_Bs [ProperSpace K] : IsCompact (IntegralMatrixSubring₃ K N : Set (Matrix (Fin N) (Fin N) K)) := by
   have : (IntegralMatrixSubring₃ K N : Set (Matrix (Fin N) (Fin N) K)) = Set.univ.pi fun _ => Set.univ.pi fun _ => Metric.closedBall (0 : K) 1 := by
     ext x
@@ -314,66 +305,6 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
-section gen
-variable {A : Type} [Ring A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A]
-
-theorem isClosed_centralizer_singleton (y : A) : IsClosed (Subring.centralizer {y} : Set A) := by
-  have : (Subring.centralizer {y} : Set A) = {x | y * x = x * y} := by
-    ext x; simp [Set.mem_centralizer_iff]
-  rw [this]; exact isClosed_eq (continuous_const.mul continuous_id) (continuous_id.mul continuous_const)
-
-theorem comm_closure {S : Set A} (hS : ∀ a ∈ S, ∀ b ∈ S, a * b = b * a) :
-    ∀ x ∈ (Subring.closure S).topologicalClosure, ∀ y ∈ (Subring.closure S).topologicalClosure, x * y = y * x := by
-  have h1 : Subring.closure S ≤ Subring.centralizer S :=
-    Subring.closure_le.2 fun a ha => Subring.mem_centralizer_iff.2 fun g hg => hS g hg a ha
-  have h2 : ∀ y ∈ Subring.closure S, Subring.closure S ≤ Subring.centralizer {y} := fun y hy =>
-    Subring.closure_le.2 fun a ha => Subring.mem_centralizer_iff.2 fun g hg => by
-      rw [Set.mem_singleton_iff.1 hg]; exact (Subring.mem_centralizer_iff.1 (h1 hy) a ha).symm
-  have h3 : ∀ y ∈ Subring.closure S, (Subring.closure S).topologicalClosure ≤ Subring.centralizer {y} := fun y hy =>
-    Subring.topologicalClosure_minimal _ (h2 y hy) (isClosed_centralizer_singleton y)
-  have h4 : ∀ x ∈ (Subring.closure S).topologicalClosure, (Subring.closure S).topologicalClosure ≤ Subring.centralizer {x} :=
-    fun x hx => Subring.topologicalClosure_minimal _ (fun y hy => Subring.mem_centralizer_iff.2 fun g hg => by
-      rw [Set.mem_singleton_iff.1 hg]
-      exact (Subring.mem_centralizer_iff.1 (h3 y hy hx) y rfl).symm) (isClosed_centralizer_singleton x)
-  intro x hx y hy
-  exact (Subring.mem_centralizer_iff.1 (h4 x hx hy) x rfl)
-
-theorem commute_of_mem_topologicalClosure_closure {S : Set A} {y : A} (hS : ∀ a ∈ S, y * a = a * y) :
-    ∀ x ∈ (Subring.closure S).topologicalClosure, y * x = x * y := fun x hx => by
-  have : (Subring.closure S).topologicalClosure ≤ Subring.centralizer {y} :=
-    Subring.topologicalClosure_minimal _ (Subring.closure_le.2 fun a ha => Subring.mem_centralizer_iff.2 fun g hg => by
-      rw [Set.mem_singleton_iff.1 hg]; exact hS a ha) (isClosed_centralizer_singleton y)
-  exact (Subring.mem_centralizer_iff.1 (this hx) y rfl)
-
-variable [StarRing A]
-def StarPreimageSubring (R : Subring A) : Subring A where
-  carrier := {x | star x ∈ R}
-  mul_mem' {a b} ha hb := by
-    show star (a * b) ∈ R
-    rw [star_mul]; exact R.mul_mem hb ha
-  one_mem' := by show star (1 : A) ∈ R; rw [star_one]; exact R.one_mem
-  add_mem' {a b} ha hb := by show star (a + b) ∈ R; rw [star_add]; exact R.add_mem ha hb
-  zero_mem' := by show star (0 : A) ∈ R; rw [star_zero]; exact R.zero_mem
-  neg_mem' {a} ha := by show star (-a) ∈ R; rw [star_neg]; exact R.neg_mem ha
-
-theorem star_closure [ContinuousStar A] {S : Set A} (hS : ∀ a ∈ S, star a ∈ S) :
-    ∀ x ∈ (Subring.closure S).topologicalClosure, star x ∈ (Subring.closure S).topologicalClosure := by
-  have h1 : Subring.closure S ≤ StarPreimageSubring (Subring.closure S) :=
-    Subring.closure_le.2 fun a ha => Subring.subset_closure (hS a ha)
-  have h2 : (Subring.closure S).topologicalClosure ≤ StarPreimageSubring (Subring.closure S).topologicalClosure :=
-    Subring.topologicalClosure_minimal _ (fun x hx => Subring.le_topologicalClosure _ (h1 hx))
-      ((Subring.isClosed_topologicalClosure _).preimage continuous_star)
-  exact fun x hx => h2 hx
-end gen
-end UnitaryTraceFormula.TwistedOrbitalIntegral
-end
-end
-section
-open Polynomial Matrix Topology Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section
 variable {K : Type} [NormedField K] [StarRing K] {q : ℕ} {ϖ : K} {N : ℕ}
 
@@ -397,8 +328,6 @@ def sR (hR : IsCompactMatrixOrder R) : letI := cR hR; R →+* R := by
             rw [star_mul]; exact hR.comm _ (hR.st _ y.2) _ (hR.st _ x.2))
           map_zero' := Subtype.ext (star_zero _)
           map_add' := fun x y => Subtype.ext (star_add _ _) }
-
-theorem sR_val (hR : IsCompactMatrixOrder R) (x : R) : ((sR hR x : R) : Matrix (Fin N) (Fin N) K) = star x.1 := rfl
 
 def UnitCongruenceSubgroup₂ (hR : IsCompactMatrixOrder R) [IsUltrametricDist K] (ϖ : K) (m : ℕ) : letI := cR hR; Subgroup Rˣ := by
   letI := cR hR

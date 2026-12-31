@@ -609,14 +609,6 @@ section
 open TensorProduct Finset EtaleDuality.IntegralClosureOfIdeal
 noncomputable section
 
-theorem UniformisedCompactification.integral_over_ideal_pow_iff {R : Type} [CommRing R] (I : Ideal R) (M : ℕ) (a : R) :
-    EtaleDuality.IsIntegralOverIdealPow I M a ↔ ∃ (n : ℕ) (c : ℕ → R), (∀ i, i < n → c i ∈ I ^ ((n - i) * M)) ∧
-      a ^ n + ∑ i ∈ range n, c i * a ^ i = 0 :=
-  ⟨exists_eqn, fun ⟨n, c, hc, e⟩ => of_eqn n c hc e⟩
-
-theorem UniformisedCompactification.integral_over_ideal_pow_map {R R' : Type} [CommRing R] [CommRing R'] (ψ : R →+* R') {I : Ideal R} {M : ℕ} {a : R}
-    (h : EtaleDuality.IsIntegralOverIdealPow I M a) : EtaleDuality.IsIntegralOverIdealPow (I.map ψ) M (ψ a) := map_int ψ I _ M a le_rfl h
-
 namespace ModularityOverCMFields.GenericFibreIntegrality
 
 theorem isRingBaseChange_comm {S A B C : Type} [CommRing S] [CommRing A] [CommRing B] [CommRing C] {φ : S →+* A} {j : S →+* B}

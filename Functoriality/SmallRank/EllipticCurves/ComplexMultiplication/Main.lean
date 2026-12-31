@@ -1201,7 +1201,6 @@ theorem real_fin {Z : Multiset (SymmetricPowerDeduction.RI × ℝ)} (hZ : ∀ a 
   obtain ⟨a, rfl⟩ := Multiset.card_eq_one.1 c1
   rw [key a (Multiset.mem_singleton_self _)]
   simp [pz, restrictRealParameterToComplex]
-theorem yv_neg_fst_eq (x : ℤ × ℂ) : yv (-x.1, x.2) = yv x := by simp [yv]
 theorem map_sum' {ι α β : Type} (s : Finset ι) (F : ι → Multiset α) (f : α → β) : (∑ i ∈ s, F i).map f = ∑ i ∈ s, (F i).map f :=
   map_sum (Multiset.mapAddMonoidHom f) F s
 theorem parE_conjugate {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) (φ : K →+* ℂ) (hr : ¬ (InfinitePlace.mk φ).IsReal) :

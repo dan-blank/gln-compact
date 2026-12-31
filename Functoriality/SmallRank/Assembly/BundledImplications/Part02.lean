@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.Assembly.EndTheorems.ImplicationsPart02
+import Functoriality.SmallRank.Assembly.ClosedImplications.Part21
+import Functoriality.SmallRank.Assembly.ClosedImplications.Part37
 import Functoriality.SmallRank.Assembly.BundledImplications.Part01
 structure BundledImplications.V.P1 : Prop where
   fontaineMazur_modularField : type_of% (@_root_.FurtherClosedImplications.ModularityImplications.modFld _root_.ModusPonensForm.ga1)

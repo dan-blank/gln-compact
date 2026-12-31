@@ -74,8 +74,6 @@ theorem single_mul_sgM (a b : Fin N) (z : ℂ) : single a b z * sgM s = ((s b : 
   split_ifs with h
   · rw [h.2, mul_comm]
   · simp
-theorem sq_s (a : Fin N) : ((s a : ℤ) : ℂ) * ((s a : ℤ) : ℂ) = 1 := by
-  rcases Int.units_eq_one_or (s a) with h | h <;> simp [h]
 theorem s_mul (a b : Fin N) : ((s a : ℤ) : ℂ) * ((s b : ℤ) : ℂ) = if s a = s b then 1 else -1 := by
   rcases Int.units_eq_one_or (s a) with h | h <;> rcases Int.units_eq_one_or (s b) with h' | h' <;> simp [h, h']
 theorem comm_single {a b : Fin N} (h : s a = s b) (z : ℂ) : sgM s * single a b z = single a b z * sgM s := by
@@ -301,8 +299,6 @@ theorem co_kf (hK : ∀ k, k ∈ RealUnitaryMaximalCompact (sgM s) → k ∈ S.K
   refine Submodule.sum_mem _ fun q _ => ?_
   rw [map_smul, rE_apply₂, ← π.mul, mul_inv_cancel, π.one]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨q, rfl⟩)
-theorem cochain_value_smV (hr : ∀ x, S.r x = mat x) (hK : ∀ k, k ∈ RealUnitaryMaximalCompact (sgM s) → k ∈ S.K) (Y : SymplecticTransfer.URep (UC (sgM s))) {c}
-    (h : c ∈ w.RelativeLieCochains (ur Y)) (p) : S.SmV (ur Y) (c p) := smooth_of_kFinite hr Y (co_kf hK h p)
 theorem Compat.KC_le_K_of_compat (hc : Compat S w B C) (k) (h : k ∈ RealUnitaryMaximalCompact (sgM s)) : k ∈ S.K :=
   (hc.K_iff k).2 (mul_eq_one_comm.1 (mem_realUnitaryMaximalCompact.1 h))
 theorem inv_iff {V : Type} [AddCommGroup V] [Module ℂ V] (M : UnitaryGKModule sg V) (c : Finset ι × δ → V) :
@@ -550,7 +546,6 @@ theorem TT_mul {k k'} (hk : k ∈ S.K) (hk' : k' ∈ S.K) : TT w π (k * k') = T
   simp only [TT, matrixTensorOperator_mul₂, ← mul_kronecker_mul, LC_mul hk hk', map_mul, rE_mul]
 theorem TT_one : TT w π 1 = 1 := by
   simp only [TT, LC_one, map_one, rE_one, one_kronecker_one, matrixTensorOperator_one₂]
-theorem TT_ap (k x p) : TT w π k x p = ∑ q, (LC S k p.1 q.1 * w.W k p.2 q.2) • π.ρ k (x q) := rfl
 theorem inv_comb {V : Type} [AddCommGroup V] [Module ℂ V] (M : UnitaryGKModule sg V) {c : Finset ι × δ → V} (h : IsCompactInvariantCochain M B C c) (y : κ → ℂ) :
     PP _ δ (M.L (∑ t, y t • B.X t)) c + WW _ _ (C.ξ (∑ t, y t • B.X t)) c + LeftKroneckerOperator δ _ (∑ t, y t • dLam ((B.c t).map Complex.ofReal)) c = 0 := by
   have h0 := (inv_iff _ _).1 h
@@ -767,6 +762,4 @@ theorem casimirScalarOnIrreducible_holds : CasimirScalarOnIrreducible := by
   exact ⟨c, casSc_of_vec v.1 (fun h => v0 (congrArg Subtype.val h)) c e⟩
 end UnitaryBaseChange.UnitaryFactorCohomology
 end
-end
-section
 end

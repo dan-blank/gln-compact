@@ -317,7 +317,6 @@ theorem conj_dX_eq_dX_conj (h : Alg ξ) (g : GL (Fin n) ℂ) (X) : ξ g * dX ξ 
   have := h.has (g.val * X * (g⁻¹).val) i j
   refine this.congr_of_eventuallyEq (.of_forall fun t => ?_)
   simp only [expG_conj, map_mul]
-theorem map_one_of_alg (h : Alg ξ) : ξ 1 = 1 := map_one ξ
 theorem lD_matrixCoeff_eq_mul_dX (h : Alg ξ) (X g i j) : lD X (fun g => ξ g i j) g = (ξ g * dX ξ X) i j := by
   refine lD_eq_of_hasDerivAt ?_
   simp only [map_mul, Matrix.mul_apply]

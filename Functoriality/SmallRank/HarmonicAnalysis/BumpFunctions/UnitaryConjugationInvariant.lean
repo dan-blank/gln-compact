@@ -40,8 +40,6 @@ theorem contDiff_frobeniusDistSqOne : ContDiff ℝ ∞ (frobeniusDistSqOne (E :=
   refine ContDiff.sum fun i _ => ContDiff.sum fun p _ => ContDiff.sum fun q _ => normSq_smooth.comp ?_
   simp only [Matrix.sub_apply]
   exact (contDiff_matrixEntry i p q).sub contDiff_const
-theorem frobeniusDistSqOne_nonneg (X : ArchMatrixAlgebraTwo E) : 0 ≤ frobeniusDistSqOne X :=
-  Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun p _ => Finset.sum_nonneg fun q _ => Complex.normSq_nonneg _
 theorem normSq_le_frobeniusDistSqOne (X : ArchMatrixAlgebraTwo E) (i p q) : Complex.normSq ((X i - 1) p q) ≤ frobeniusDistSqOne X := by
   have h1 : Complex.normSq ((X i - 1) p q) ≤ ∑ q, Complex.normSq ((X i - 1) p q) :=
     Finset.single_le_sum (f := fun q => Complex.normSq ((X i - 1) p q)) (fun q _ => Complex.normSq_nonneg _) (Finset.mem_univ q)

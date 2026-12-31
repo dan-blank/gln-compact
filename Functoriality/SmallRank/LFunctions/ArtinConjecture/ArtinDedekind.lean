@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.FiniteGroupAveraging
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Main
-import Functoriality.SmallRank.LocalFields.WeilGroup.Main
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.IntermediateStatements
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.OpenKernel
@@ -11,33 +10,6 @@ import Functoriality.SmallRank.LFunctions.ArtinConjecture.EmbeddingsAndPrimes
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.PermutationLFunction
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.GodementJacquet
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.TrivialityCriterion
-section
-open NumberField
-noncomputable section
-namespace ArtinSatoTate
-open CharactersWithLocalConditions WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
-theorem artinQ (c5 : TotallyRealAndCMFunctoriality.ArtinAutomorphyTotallyReal) (hL : GodementJacquetLFunction₂) (hO : ContragredientHypotheses) (hD : FrobeniusContragredientCompat) (hN : NonTriv) (hK : OpenKer) (hR : Roots)
-    (hH : Hol) (hI : Indep) (k : Fld) [NumberField k] [IsTotallyReal k] : ArtinFor k Qb := by
-  intro N ρ hc hi h1 hs
-  have : IsGalois k Qb := ⟨⟩
-  have fin : Finite ρ.range := (hK k Qb N ρ).2 ((hK k Qb N ρ).1.1 hc)
-  obtain ⟨a, b, c⟩ := hO k N ρ hc hi hs
-  obtain ⟨π, -, hf, -⟩ := c5 k N (dualI ρ) a b c
-  have : ∀ v : Pl k, ∃ Φ : FrobAt Qb v, ∀ s, ParameterLFactorInv ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v) s =
-      Φ.euler ρ ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) := fun v => by
-    obtain ⟨V, n, e, p⟩ := hf v
-    obtain ⟨Φ, h⟩ := hD k N ρ fin v V n e
-    exact ⟨Φ, fun s => by rw [p, ← h]; exact WeilDeligneTheory.P.parFacts.L (ptV k v) N V s⟩
-  choose Φ hΦ using this
-  obtain ⟨f, x₀, df, hp⟩ := hL k π fun ⟨t, ht⟩ => h1 (hN k N ρ hc Φ t fun v s => (hΦ v s).symm.trans (ht v s))
-  choose A hA using fun v => hR k Qb N ρ fin v (Φ v)
-  refine ⟨f, df, fun Ψ s h => ?_⟩
-  have := hH k N A f x₀ (fun v => ⟨(hA v).1, fun a m => ((hA v).2.1 a m).le⟩) df
-    (fun s h => by simpa only [hΦ, (hA _).2.2] using hp s h) s h
-  simpa only [← (hA _).2.2, FrobAt.euler_eq, hI k Qb _ _ _ (Φ _) (Ψ _)] using this
-end ArtinSatoTate
-end
-end
 section
 open NumberField IsDedekindDomain
 open scoped Pointwise
@@ -85,15 +57,4 @@ theorem frobeniusContragredientCompat₂ : FrobeniusContragredientCompat := by
   exact this
 end ArtinSatoTate
 end
-end
-section
-namespace ArtinSatoTate
-theorem artin : Artin := artin_of transp (up (indep profiniteHilbertTheory_holds) (infl profiniteHilbertTheory_holds) sanFrob) fun k _ _ =>
-  artinQ LocalLanglandsCorrespondence.Top.theoremC.c5 godementJacquetLFunction (contragredientHypotheses_of_openKer openKer) frobeniusContragredientCompat₂ (nonTriv openKer (indep profiniteHilbertTheory_holds)) openKer roots hol (indep profiniteHilbertTheory_holds) k
-theorem dedekind : Dedekind :=
-  dedekind_of (noInv artin form openKer) galoisClosureStatement_holds (dedekindZetaEqInducedL_of_permDet permDet (permAr profiniteHilbertTheory_holds) eulerZ) form eulerZ sanFrob
-theorem san : FrobeniusExistsAtEveryPlace ∧ TrivialArtinLIsZeta ∧ ArtinLIsDirichletL := ⟨sanFrob, sanOne, sanDir profiniteHilbertTheory_holds⟩
-theorem artin_dedekind_both_forms : (ArtinStatement.Artin ∧ ArtinStatement.Dedekind) ∧ ArtinStatementVariant.Artin ∧ ArtinStatementVariant.Dedekind :=
-  ⟨⟨artin_first_form_of_artin artin, dedekind_first_form_of_dedekind dedekind eulerZ⟩, artin_second_form_of_artin artin, dedekind_second_form_of_dedekind dedekind eulerZ⟩
-end ArtinSatoTate
 end

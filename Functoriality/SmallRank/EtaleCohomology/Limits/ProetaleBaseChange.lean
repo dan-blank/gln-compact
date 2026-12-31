@@ -497,8 +497,6 @@ theorem exists_trw_eq_zero_of_isLimit (i : I) (y : PullbackHypercohomology K (F.
     ∃ (j : I) (a : j ⟶ i), trw K (F.map a).left _ (F.obj j).hom (Over.w _) n y = 0 :=
   (lim_main F c hc K hK n).2 i y h
 end lim
-theorem trw_eq_res {T T' : SmallScheme₂} (K : D Λ X) (b : T' ⟶ T) (g g' h) (n : ℤ) (y : PullbackHypercohomologyAlong K g n) :
-    trw K b g g' h n y = y.res b g' h := rfl
 section lim
 variable {I : Type} [SmallCategory I] [IsCofiltered I] (F : I ⥤ Over X) (c : Cone F) (hc : IsLimit c)
   [∀ i, IsQuasiCompactSeparated (F.obj i).left] [∀ {i j} (a : i ⟶ j), IsAffineHom (F.map a).left] (K : D Λ X) (hK : Bdd K) (n : ℤ)

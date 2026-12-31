@@ -685,9 +685,6 @@ open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement 
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 variable {K : Fld} [NumberField K] {m n : ℕ}
 
-theorem rk1 {k : Fld} [NumberField k] {r : ℕ} (π : Cusp k (Fin r)) (hr : 0 < r) : AutomorphicTensorProduct.rank {AutomorphicTensorProduct.cf π hr} = r := by
-  simp [AutomorphicTensorProduct.rank]
-
 theorem sup_pt (S : da.Sp) {K₁ K₃ : Fld} [NumberField K₁] [NumberField K₃] (t : FieldTower₃ K₁ K₃) (h : K₁ ≤ K₃)
     {A₁ : Isob K₁} {A₃ : Isob K₃} (u : AutomorphicTensorProduct.Unit A₁) (u' : AutomorphicTensorProduct.Unit A₃) (b : WBC h A₁ A₃) {P : Ideal Zb}
     (hP : P.IsMaximal) {Y : Multiset (BaseChangeAndInduction.Chr (pt K₁ P hP))} (c : ∀ χ ∈ Y, Continuous χ)

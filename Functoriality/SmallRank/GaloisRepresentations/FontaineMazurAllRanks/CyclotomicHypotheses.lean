@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurAllRanks.ResidualHypothesis
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurAllRanks.Hypotheses
 import Functoriality.SmallRank.GaloisRepresentations.DeterminantClassesAllRanks.Statement
 
 open scoped Matrix Pointwise Classical

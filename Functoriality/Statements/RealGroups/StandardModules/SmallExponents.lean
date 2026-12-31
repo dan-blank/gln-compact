@@ -21,8 +21,6 @@ structure WeakAdmissibleDatum {𝕜 : Type} [RCLike 𝕜] {n : ℕ} (χ : Fin n 
   sc : CompactSpace S
   db : ∀ f ∈ P, ∀ f₀ ∈ P, ∀ v, Continuous v → Eqv (fun a x => (χ a x)⁻¹) v → (∀ k ∈ MaximalCompactGL 𝕜 n, v k = conj (f₀ k)) →
     ∃ C : ℝ, ∀ x y, ‖∫ s : S, f (s * x) * v (s * y) ∂hm _‖ ≤ C * ∫ s : S, ph ν (s.1 * x) * ph (-ν) (s.1 * y) ∂hm _
-theorem ua_of_adm {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {χ : Fin n → 𝕜 → ℂ} {ν P S} (A : Adm χ ν P S) : WeakAdmissibleDatum χ ν P S :=
-  ⟨A.qc, A.le, A.gk, A.sK, A.sc, A.db⟩
 theorem uaR (hE : Ext ℝ) (hI : LocalHarmonicAnalysis.Lr.Inv ℝ) {n : ℕ} (β : SymplecticTransfer.Blocks n) (a : Fin β.r → RI × ℝ) (ε : Fin β.r → ℕ)
     (hd : ∀ i, Fintype.card (β.B i) = (a i).1.dim) :
     ∃ S, WeakAdmissibleDatum (realInducingCharacter β a ε) (fun i => (a (β.blk i)).2) (realStandardModule β a ε) S := by

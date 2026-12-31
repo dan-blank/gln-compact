@@ -31,12 +31,6 @@ theorem normAt_unit (u : (𝓞 F)ˣ) (y : mixedSpace F) (w : InfinitePlace F) :
     normAtPlace w (u • y) = w ((u : 𝓞 F) : F) * normAtPlace w y := by
   rw [unitSMul_smul, map_mul, normAtPlace_apply]
 
-theorem unit_prod (u : (𝓞 F)ˣ) : ∏ w : InfinitePlace F, w ((u : 𝓞 F) : F) = 1 := by
-  have h := norm_unit (K := F) u
-  rw [mixedEmbedding.norm_apply] at h
-  simp only [normAtPlace_apply, mult_two, Finset.prod_pow] at h
-  exact (pow_eq_one_iff_of_nonneg (Finset.prod_nonneg fun w _ => apply_nonneg w _) two_ne_zero).mp h
-
 theorem normAt_le_norm (w : InfinitePlace F) (y : mixedSpace F) : normAtPlace w y ≤ ‖y‖ := by
   classical
   rw [norm_eq_sup'_normAtPlace]
@@ -405,11 +399,6 @@ theorem pos_of_sign (hB : MonodromySignSemidefinite F) : UnipotentMonodromyPosit
 
 end MonodromyMajorant
 
-open MonodromyMajorant in
-theorem MonodromyMajorant.discMonodromy_of_schwarzMatrixBall (F : Type) [Field F] [NumberField F] [IsCMField F] (hS : SchwarzMatrixBall F) (hN : MonodromyLogSquareZero F)
-    (hB : MonodromySignSemidefinite F) (hT : TrivialMonodromyLimitFrame F) : DiscMonodromyDichotomy₂ F :=
-  discMonodromy_of_trace_integral hS (trInt F) hN (pos_of_sign hB) hT
-
 end UniformisedCompactification
 end
 end
@@ -607,9 +596,6 @@ theorem gram_mono (z₀ z : Matrix RankFourIndex (Fin 2) ℂ) (h0 : (-(z₀ᴴ *
   have := det_mono (B := (ρ : ℂ) • (Lᴴ * majorantMatrix₂ z * L)) hA hD
   rw [Matrix.det_smul, Fintype.card_fin] at this
   simpa [← Complex.ofReal_pow, Complex.re_ofReal_mul] using this
-
-theorem gramDet_nonneg₃ (Z : Frame₃ F) (hZ : IsNeg Z) (L : Matrix RankFourIndex (Fin 2) F) : 0 ≤ gdet Z L :=
-  Finset.prod_nonneg fun w _ => (Complex.nonneg_iff.mp (majorantGram_posSemidef (Z w) (hZ w) _).det_nonneg).1
 
 end EpsteinCosetSum
 
@@ -1153,9 +1139,6 @@ theorem sup_unit (w : InfinitePlace F) (a : F) (P : Fin 6 → F) :
   have : (fun j => w.embedding (a * P j)) = w.embedding a • fun j => w.embedding (P j) := by
     funext j; simp
   rw [this, _root_.norm_smul, norm_embedding_eq]
-
-theorem placeSupNormProduct_unit_mul (u : (𝓞 F)ˣ) (P : Fin 6 → F) : placeSupNormProduct (fun j => ((u : 𝓞 F) : F) * P j) = placeSupNormProduct P := by
-  simp only [placeSupNormProduct, sup_unit, Finset.prod_mul_distrib, UnitBalancingWeights.unit_prod, one_mul]
 
 theorem sup_pos (w : InfinitePlace F) {P : Fin 6 → F} (hP : P ≠ 0) :
     0 < ‖fun j => w.embedding (P j)‖ := EpsteinCosetSum.emb_pos w.embedding hP

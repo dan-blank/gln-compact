@@ -246,14 +246,6 @@ theorem mu_sum {n i : ℕ} (hi : i ≤ n) : ∑ a, |(μ3 n i 1 1 a : ℝ)| = 2 *
   ring
 end RepIsoPigeonhole
 open RepIsoPigeonhole
-theorem directedPigeonhole_holds : DirectedPigeonhole := by
-  intro α β _ _ _ f s hs hf
-  by_contra hc
-  push Not at hc
-  choose! a ha using hc
-  obtain ⟨M, hM⟩ := (hs.toFinset.image a).exists_le
-  have hb := hf M
-  exact ha _ hb M (hM _ (Finset.mem_image_of_mem _ (hs.mem_toFinset.2 hb))) rfl
 theorem expl : JacquetExponentBound := by
   intro E _ _ _ n v i h1 h2 ρ θ lam c hE hJ hd hg hc
   set g := UnitaryLift.δG (UnitaryLift.omV (chosenPlaceAbove₂ v) n i) with hgd

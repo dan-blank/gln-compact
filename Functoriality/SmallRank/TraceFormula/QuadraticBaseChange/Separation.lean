@@ -536,13 +536,6 @@ end UnitaryWhittaker.M.QuadraticSeparation
 end
 end
 section
-set_option autoImplicit false
-namespace UnitaryWhittaker.M
-theorem tri' : TTri := tri
-theorem sepx' : QuadraticPlaceDictionary → UnitaryWhittaker.R.TraceCuspidalExpansion → QuadraticSeparationExpansion := quadraticSeparationExpansion_of_traceCuspidalExpansion
-end UnitaryWhittaker.M
-end
-section
 open scoped Topology Classical
 open Filter
 set_option linter.unusedSectionVars false
@@ -959,8 +952,5 @@ section
 set_option autoImplicit false
 namespace UnitaryWhittaker.M
 theorem step : TStepG := QuadraticInductionStep.step
-theorem tTri_holds : TTri := tri
-theorem separation_of_traceCuspidalExpansion : QuadraticPlaceDictionary → UnitaryWhittaker.R.TraceCuspidalExpansion → QuadraticSeparationExpansion := quadraticSeparationExpansion_of_traceCuspidalExpansion
-theorem endg_holds : QuadraticBaseChangeOfStep := quadraticBaseChangeOfStep_holds
 end UnitaryWhittaker.M
 end

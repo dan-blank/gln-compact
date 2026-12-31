@@ -104,11 +104,6 @@ theorem relfinrank_sup_eq_of_disjoint [FiniteDimensional ℚ K₁] [FiniteDimens
   show ((Gal K₁).subgroupOf (Gal K₂)).index = N.index
   rw [← ker, Subgroup.index_ker, MonoidHom.range_eq_top.2 sf, Subgroup.card_top, Subgroup.index_eq_card]
 end
-theorem weakBaseChange_unique_of_tempered (T : TrEq) (Tb : BaseChangeInductionTraces) {F K : Fld} [NumberField F] [NumberField K] (h : F ≤ K) {X : Isob F}
-    {Y Y' : Isob K} (hX : IsTemperedAlmostEverywhere₃ X) (u : AutomorphicTensorProduct.Unit Y) (u' : AutomorphicTensorProduct.Unit Y') (b : WBC h X Y) (b' : WBC h X Y') : Y = Y' := by
-  obtain ⟨t, s⟩ := (Tb F K h X Y).1 b
-  obtain ⟨t', s'⟩ := (Tb F K h X Y').1 b'
-  exact T K Y Y' u u' (t hX) (t' hX) (ae_mono (ae_and s s') fun P hP _ e => by rw [e.1, e.2])
 theorem pairOf' (hA : TotallyRealFunctoriality.WeakInductionRealOrCM) (hB : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (hJ : CyclicBaseChange.Adj) (T : TrEq) (Tb : BaseChangeInductionTraces) : Pair := by
   intro F K₁ K₂ K _ _ _ _ _ _ _ _ s g₁ g₂ π₁ π₂ π A₁ A₂ e dj w₁ w₂ w u₁ u₂ a₁ a₂
   subst e

@@ -90,12 +90,6 @@ def IwahoriLevelLifting₂ : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fa
   0 < a → PolarisedDeformation.CM (PolarisedDeformation.kp K) K → PolarisedDeformation.Lrg C l K → IsGal 𝒰 ι r → Cris 𝒰 r (red R) → PolarisedDeformation.Big K (red R) →
   Triv Q (red R) → Tgt Q R → 𝒰.OccursAtLevel₃ Q (iwahoriLevelType K a) 1 x₀ → HasSameResidualTraces K (red R) (r x₀) →
   ∃ x, 𝒰.OccursAtLevel₃ Q (iwahoriLevelType K a) 1 x ∧ AutomorphyLiftingStatement.Iso (Gal K) (gen R) (gen (r x))
-def CharacterChangeCongruence : Prop := ∀ (a l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ)
-  (𝒰 : DefiniteUnitaryDatum₂ a K) (r : 𝒰.X → Rep a (Ol l)) Q b (χ χ' : ∀ w : TameTaylorWilesSystems.Pl K, Fin a → Fv w → ℂ) (x : 𝒰.X),
-  PolarisedDeformation.CM (PolarisedDeformation.kp K) K → PolarisedDeformation.Lrg (a + 2) l K → IsGal 𝒰 ι r → Adm (PolarisedDeformation.kp K) ∅ Q b χ → Adm (PolarisedDeformation.kp K) ∅ Q b χ' →
-  (∀ w ∈ Q, ∀ P, Ov w P → (l : Zb) ∉ P) →
-  (∀ w ∈ Q, ∀ j y, Valued.v y = 1 → ‖ι.symm (χ w j y) - ι.symm (χ' w j y)‖ < 1) →
-  𝒰.OccursAtLevel₃ Q b χ x → ∃ x', 𝒰.OccursAtLevel₃ Q b χ' x' ∧ HasSameResidualTraces K (red (r x)) (r x')
 def IwahoriLevelMonotone : Prop := ∀ (a : ℕ) (K : Fld) [NumberField K] (𝒰 : DefiniteUnitaryDatum₂ a K) (Q Q' : Finset (TameTaylorWilesSystems.Pl K)) (x : 𝒰.X),
   Q ⊆ Q' → 𝒰.OccursAtLevel₃ Q (iwahoriLevelType K a) 1 x → 𝒰.OccursAtLevel₃ Q' (iwahoriLevelType K a) 1 x
 def AutomaticUnipotence : Prop := ∀ (a l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (P : Ideal Zb) (R : Rep a (Ol l)),

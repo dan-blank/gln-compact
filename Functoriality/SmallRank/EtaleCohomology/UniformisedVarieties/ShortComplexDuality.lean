@@ -309,13 +309,6 @@ def augChain : Chain Λ G S 0 →ₗ[Λ] Λ :=
     (MonoidAlgebra.coeffLinearEquiv Λ).toLinearMap
 
 omit [Group G] [MulAction G S] in
-lemma augChain_apply [Group G] (c : Chain Λ G S 0) :
-    augChain Λ G S c = c.sum fun _ a => a.coeff.sum fun _ x => x := by
-  simp only [augChain, Finsupp.coe_lsum]
-  refine Finsupp.sum_congr fun g _ => ?_
-  simp [Finsupp.linearCombination_apply]
-
-omit [Group G] [MulAction G S] in
 lemma aug_single [Group G] (g : Fin 0 → G) (s : S) (x : Λ) :
     augChain Λ G S (Finsupp.single g (MonoidAlgebra.single s x)) = x := by
   simp [augChain]
@@ -399,11 +392,6 @@ lemma aug_boundary (a : ℕ) (ha : a = 1) (y : (chainsOf Λ G S).X a) :
   rw [show (chainsOf Λ G S).d 1 0 y = dChain Λ G S 0 y from d_chainsOf Λ G S 0 y]
   exact aug_d y
 
-lemma boundary_of (a : ℕ) (ha : a = 1) (c : Chain Λ G S 1) :
-    ∃ y : (chainsOf Λ G S).X a, (chainsOf Λ G S).d a 0 y = dChain Λ G S 0 c := by
-  subst ha
-  exact ⟨c, d_chainsOf Λ G S 0 c⟩
-
 lemma prev_zero : (ComplexShape.down ℕ).prev 0 = 1 := ChainComplex.prev ℕ 0
 
 lemma d_zero_out (a : ℕ) (c : (chainsOf Λ G S).X 0) : (chainsOf Λ G S).d 0 a c = 0 := by
@@ -423,41 +411,6 @@ lemma homAug_pi (z : (chainsOf Λ G S).cycles 0) :
 variable {G S}
 variable [MulAction.IsPretransitive G S] [Nonempty S]
 
-omit [MulAction.IsPretransitive G S] in
-theorem aug_surjective : Function.Surjective (augChain Λ G S) := fun r => by
-  obtain ⟨s0⟩ := ‹Nonempty S›
-  exact ⟨Finsupp.single (fun i => i.elim0) (MonoidAlgebra.single s0 r), aug_single _ _ _⟩
-
-theorem chains_exactAt (hfree : ∀ (g : G) (s : S), g • s = s → g = 1) (n : ℕ) :
-    (chainsOf Λ G S).ExactAt (n + 1) := by
-  refine ((chainsOf Λ G S).exactAt_iff' (n + 2) (n + 1) n (ChainComplex.prev ℕ (n + 1))
-    (ChainComplex.next_nat_succ n)).2 ((ShortComplex.moduleCat_exact_iff _).2 fun x hx => ?_)
-  obtain ⟨b, hb⟩ := chains_exact_succ hfree n x ((AugmentedChainBoundaries.d_chainsOf Λ G S n x).symm.trans hx)
-  exact ⟨b, (AugmentedChainBoundaries.d_chainsOf Λ G S (n + 1) b).trans hb⟩
-
-theorem hom_free_pos (hfree : ∀ (g : G) (s : S), g • s = s → g = 1) (n : ℕ) :
-    Limits.IsZero (groupHomology (Rep.ofMulAction Λ G S) (n + 1)) :=
-  ((chainsOf Λ G S).exactAt_iff_isZero_homology (n + 1)).1 (chains_exactAt Λ hfree n)
-
-theorem hom_free_zero : Function.Bijective (homAug Λ G S) := by
-  constructor
-  · rw [injective_iff_map_eq_zero]
-    intro x hx
-    obtain ⟨z, rfl⟩ : ∃ z : (chainsOf Λ G S).cycles 0, (chainsOf Λ G S).homologyπ 0 z = x :=
-      ShortComplexDuality.pi_surj ((chainsOf Λ G S).sc 0) x
-    rw [homAug_pi] at hx
-    obtain ⟨b, hb⟩ := chains_exact_zero _ hx
-    refine (ShortComplexDuality.pi_eq_zero ((chainsOf Λ G S).sc 0) z).2 ?_
-    obtain ⟨y, hy⟩ := AugmentedChainBoundaries.boundary_of Λ G S _ AugmentedChainBoundaries.prev_zero b
-    exact ⟨y, hy.trans hb⟩
-  · intro r
-    obtain ⟨s0⟩ := ‹Nonempty S›
-    obtain ⟨z, hz⟩ : ∃ z : (chainsOf Λ G S).cycles 0, (chainsOf Λ G S).iCycles 0 z =
-        (Finsupp.single (fun i => i.elim0) (MonoidAlgebra.single s0 r) : Chain Λ G S 0) :=
-      ShortComplexDuality.exists_cycle ((chainsOf Λ G S).sc 0) _ (AugmentedChainBoundaries.d_zero_out Λ G S _ _)
-    refine ⟨(chainsOf Λ G S).homologyπ 0 z, ?_⟩
-    rw [homAug_pi]
-    exact (congrArg _ hz).trans (aug_single _ _ _)
 end
 end UniformisedCohomology
 end

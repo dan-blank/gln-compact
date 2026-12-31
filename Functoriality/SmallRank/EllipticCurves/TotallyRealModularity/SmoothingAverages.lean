@@ -167,7 +167,6 @@ open RankinSelbergTheory (ArchimedeanGL₃ ArchimedeanMatrixAlgebra₂ GF rI)
 open GT (cv AdelicGLTwo₄ G2 M2 IsAdelicCuspFormGLTwo IsE jInf)
 variable {K : Type} [Field K] [NumberField K] {a : ArchimedeanMatrixAlgebra₂ K 2 → ℂ} {e : GT.G K ≃ₜ* AdelicGLTwo₄ K}
 abbrev RotationMatrix (θ : ℝ) : G2 ℝ := GT.ex !![0, 1; -1, 0] θ
-theorem rotationMatrix_eq_rot (θ : ℝ) : RotationMatrix θ = AutomorphicRepresentationsGL.CM.rot θ := rfl
 theorem rotationMatrix_add (s t : ℝ) : RotationMatrix (s + t) = RotationMatrix s * RotationMatrix t := AutomorphicRepresentationsGL.Loc.expG_add _ s t
 theorem continuous_Rt : Continuous RotationMatrix := AutomorphicRepresentationsGL.Loc.continuous_expG _
 theorem Rt_val_eq_rotation_matrix (t : ℝ) : (RotationMatrix t).val = !![Real.cos t, Real.sin t; -Real.sin t, Real.cos t] := AutomorphicRepresentationsGL.CM.exp_W t

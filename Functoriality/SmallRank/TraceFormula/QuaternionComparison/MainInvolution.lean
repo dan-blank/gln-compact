@@ -80,9 +80,6 @@ theorem bar_bar (y : A.B) : bar A (bar A y) = y :=
 
 theorem bar_one : bar A 1 = 1 := by rw [← map_one A.i, bar_i, quaternion_conj_one]
 
-theorem bar_alg (z : d.K) : bar A (algebraMap d.K A.B z) = algebraMap d.K A.B z := by
-  rw [Algebra.algebraMap_eq_smul_one, map_smul, bar_one]
-
 theorem alg_inj : Function.Injective (algebraMap d.K A.B) := (algebraMap d.K A.B).injective
 
 theorem pair (y z : A.B) : ∃ t : d.K, y * bar A z + z * bar A y = algebraMap d.K A.B t := by
@@ -121,18 +118,6 @@ theorem bar_mul_eq_nB (y : A.B) : bar A y * y = algebraMap d.K A.B (nB A y) := b
   · rw [← mul_bar_eq_nB, h, map_zero, zero_mul]
   · have e : bar A y = y⁻¹ * algebraMap d.K A.B (nB A y) := by rw [← mul_bar_eq_nB, ← mul_assoc, inv_mul_cancel₀ h, one_mul]
     rw [e, mul_assoc, Algebra.commutes, ← mul_assoc, inv_mul_cancel₀ h, one_mul]
-
-theorem baseChange_reducedNorm_mul (y z : A.B) : nB A (y * z) = nB A y * nB A z := by
-  apply alg_inj A
-  rw [← mul_bar_eq_nB, bar_mul, mul_assoc, ← mul_assoc z, mul_bar_eq_nB, ← mul_assoc, ← Algebra.commutes, mul_assoc, mul_bar_eq_nB,
-    ← map_mul, mul_comm (nB A z)]
-
-theorem nB_i_eq_nrd (x : A.B0) : nB A (A.i x) = algebraMap d.F d.K (A.reducedNorm₂ x) := by
-  apply alg_inj A
-  rw [← mul_bar_eq_nB, bar_i, ← map_mul, show x * cj A x = algebraMap _ _ (A.reducedNorm₂ x) from A.cay x, inclusion_algebraMap_eq_algebraMap]
-
-theorem nB_algebraMap (z : d.K) : nB A (algebraMap d.K A.B z) = z * z := by
-  apply alg_inj A; rw [← mul_bar_eq_nB, bar_alg, map_mul]
 
 def cA : A.B →+ A.B := AddMonoidHom.mk' (fun y => st A.C (bar A y)) fun y z => by rw [map_add, st_add]
 
@@ -856,9 +841,6 @@ def dgG : (RationalFiniteAdeles d.K)ˣ →* G2 d :=
 theorem val_dgG_eq_dg_qu (ν : (RationalFiniteAdeles d.K)ˣ) : (dgG ν).1 = dg (rationalIdeleInclusion ν) := rfl
 
 theorem nu_dgG_eq_self (ν : (RationalFiniteAdeles d.K)ˣ) : nu (dgG ν) = ν := nu_eq (S2_dg_qu ν)
-
-theorem continuous_dgG : Continuous (dgG (d := d)) :=
-  (continuous_dg₂.comp (Continuous.units_map _ continuous_subtype_val)).subtype_mk _
 
 theorem ext_of_components {g g' : FiniteAdelicGL2 d.K} (h : ∀ u, SimpleTraceFormula.cp u g = SimpleTraceFormula.cp u g') : g = g' := AutomorphicRepresentationsGL.Loc.gl_ext h
 

@@ -20,7 +20,6 @@ def rightRegularFunctionRep₂ (H Y : Type) [Group H] [AddCommGroup Y] [Module �
   toFun g := SymplecticTransfer.rtL g
   map_one' := LinearMap.ext fun f => funext fun x => show f (x * 1) = f x by rw [mul_one]
   map_mul' a b := LinearMap.ext fun f => funext fun x => show f (x * (a * b)) = f (x * a * b) by rw [mul_assoc]
-theorem rightRegularFunctionRep_apply (g : H) (f : H → Y) : rightRegularFunctionRep₂ H Y g f = rt g f := rfl
 end gen
 variable {F : Type} [Field F] [NumberField F] {v : AdelicSymplecticBasics.Pl F} {n : ℕ} {β : SymplecticTransfer.Blocks n}
   {ρ : ∀ i, Rp (GLv (β.B i) v)}

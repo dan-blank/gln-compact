@@ -10,8 +10,6 @@ namespace ArithmeticGroupCohomology
 def DiesExtension : Prop := ∀ (T A B C : Type) [CommRing T] [AddCommGroup A] [Module T A] [AddCommGroup B] [Module T B]
   [AddCommGroup C] [Module T C] (𝔪 : Ideal T) (f : A →ₗ[T] B) (g : B →ₗ[T] C), 𝔪.IsPrime → Function.Exact f g →
   LocalisationVanishes 𝔪 A → LocalisationVanishes 𝔪 C → LocalisationVanishes 𝔪 B
-def DiesSubquotient : Prop := ∀ (T M M' : Type) [CommRing T] [AddCommGroup M] [Module T M] [AddCommGroup M'] [Module T M']
-  (𝔪 : Ideal T), SubQ T M M' → LocalisationVanishes 𝔪 M' → LocalisationVanishes 𝔪 M
 def LevDesc : Prop := ∀ (S T Γ 𝒢 : Type) [CommRing S] [CommRing T] [Algebra S T] [Group Γ] [Group 𝒢] (ι : Γ →* 𝒢)
   (L L' : Level S 𝒢) (a : L.Act T) (a' : L'.Act T) (N : Type) [AddCommGroup N] [Module S N] (h : L'.K ≤ L.K),
   (L'.K.subgroupOf L.K).Normal → (L'.K.subgroupOf L.K).FiniteIndex →
@@ -64,16 +62,6 @@ theorem diesExt : DiesExtension := by
   obtain ⟨a, ha⟩ := (hfg _).1 hg
   rw [mul_smul, ← ha, ← map_smul, k₁, map_zero]
 
-theorem diesSubQ : DiesSubquotient := by
-  intro T M M' _ _ _ _ _ 𝔪 hS hD
-  obtain ⟨P, f, hf⟩ := hS
-  obtain ⟨t, ht, k⟩ := hD
-  refine ⟨t, ht, fun x => ?_⟩
-  obtain ⟨p, rfl⟩ := hf x
-  rw [← map_smul]
-  have hp : t • p = 0 := Subtype.ext (by simpa using k (p : M'))
-  rw [hp, map_zero]
-
 theorem localisationVanishes_of_linearEquiv {T A B : Type} [CommRing T] [AddCommGroup A] [Module T A] [AddCommGroup B]
     [Module T B] {𝔪 : Ideal T} (e : A ≃ₗ[T] B) (hA : LocalisationVanishes 𝔪 A) : LocalisationVanishes 𝔪 B := by
   obtain ⟨t, ht, k⟩ := hA
@@ -84,32 +72,6 @@ theorem localisationVanishes_of_linearEquiv {T A B : Type} [CommRing T] [AddComm
 theorem localisationVanishes_of_subsingleton {T A : Type} [CommRing T] [AddCommGroup A] [Module T A] {𝔪 : Ideal T}
     (h𝔪 : 𝔪.IsPrime) [Subsingleton A] : LocalisationVanishes 𝔪 A :=
   ⟨1, (Ideal.ne_top_iff_one 𝔪).1 h𝔪.ne_top, fun _ => Subsingleton.elim _ _⟩
-
-theorem localisationVanishes_prod {T A B : Type} [CommRing T] [AddCommGroup A] [Module T A] [AddCommGroup B]
-    [Module T B] {𝔪 : Ideal T} (h𝔪 : 𝔪.IsPrime) (hA : LocalisationVanishes 𝔪 A) (hB : LocalisationVanishes 𝔪 B) :
-    LocalisationVanishes 𝔪 (A × B) := by
-  obtain ⟨s, hs, ks⟩ := hA
-  obtain ⟨t, ht, kt⟩ := hB
-  refine ⟨s * t, fun hm => (h𝔪.mem_or_mem hm).elim hs ht, fun x => ?_⟩
-  refine Prod.ext ?_ ?_
-  · change (s * t) • x.1 = 0
-    rw [mul_comm, mul_smul, ks, smul_zero]
-  · change (s * t) • x.2 = 0
-    rw [mul_smul, kt, smul_zero]
-
-theorem localisationVanishes_pi {T ι : Type} [CommRing T] [Finite ι] {A : ι → Type} [∀ i, AddCommGroup (A i)]
-    [∀ i, Module T (A i)] {𝔪 : Ideal T} (h𝔪 : 𝔪.IsPrime) (hA : ∀ i, LocalisationVanishes 𝔪 (A i)) :
-    LocalisationVanishes 𝔪 (∀ i : ι, A i) := by
-  classical
-  have := Fintype.ofFinite ι
-  choose t ht k using hA
-  refine ⟨∏ i, t i, fun hm => ?_, fun x => ?_⟩
-  · obtain ⟨i, -, hi⟩ := (Ideal.IsPrime.prod_mem_iff (p := 𝔪) (s := Finset.univ) (x := t)).1 hm
-    exact ht i hi
-  · funext i
-    obtain ⟨c, hc⟩ := Finset.dvd_prod_of_mem t (Finset.mem_univ i)
-    change (∏ j, t j) • x i = 0
-    rw [hc, mul_comm, mul_smul, k, smul_zero]
 
 end ArithmeticGroupCohomology
 
@@ -428,37 +390,6 @@ def IsCompleteForIterates (u : M →+ M) : Prop :=
   (∀ x, (∀ n, ∃ y, x = u^[n] y) → x = 0) ∧
   ∀ f : ℕ → M, (∀ n, ∃ y, f n - f (n + 1) = u^[n] y) → ∃ L, ∀ n, ∃ y, f n - L = u^[n] y
 
-theorem exists_sub_eq_iterate_telescope (u : M →+ M) (f : ℕ → M) (h : ∀ n, ∃ y, f n - f (n + 1) = u^[n] y) (m k : ℕ) :
-    ∃ y, f m - f (m + k) = u^[m] y := by
-  induction k with
-  | zero => exact ⟨0, by simp [iterate_map_zero]⟩
-  | succ k ih =>
-    obtain ⟨y, hy⟩ := ih
-    obtain ⟨z, hz⟩ := h (m + k)
-    refine ⟨y + u^[k] z, ?_⟩
-    rw [iterate_map_add, ← Function.iterate_add_apply, ← hy, ← hz, ← add_assoc]
-    abel
-
-theorem IsCompleteForIterates.of_equiv {u : M →+ M} {u' : M' →+ M'} (hc : IsCompleteForIterates u) (e : M ≃+ M') (h : ∀ x, e (u x) = u' (e x)) :
-    IsCompleteForIterates u' := by
-  have hs : ∀ n x, e (u^[n] x) = u'^[n] (e x) := fun n x =>
-    (Function.Semiconj.iterate_right (f := e) (ga := u) (gb := u') h n) x
-  have hs' : ∀ n y, e.symm (u'^[n] y) = u^[n] (e.symm y) := fun n y => by
-    apply e.injective; rw [hs]; simp
-  refine ⟨fun x hx => ?_, fun f hf => ?_⟩
-  · have := hc.1 (e.symm x) fun n => by
-      obtain ⟨y, rfl⟩ := hx n
-      exact ⟨e.symm y, hs' n y⟩
-    simpa using this
-  · obtain ⟨L, hL⟩ := hc.2 (fun n => e.symm (f n)) fun n => by
-      obtain ⟨y, hy⟩ := hf n
-      exact ⟨e.symm y, by rw [← hs', ← hy, map_sub]⟩
-    refine ⟨e L, fun n => ?_⟩
-    obtain ⟨y, hy⟩ := hL n
-    refine ⟨e y, ?_⟩
-    rw [← hs, ← hy]
-    simp
-
 def piMap (ι : Type) (u : M →+ M) : (ι → M) →+ (ι → M) where
   toFun x i := u (x i)
   map_zero' := by funext i; simp
@@ -482,118 +413,6 @@ theorem IsCompleteForIterates.pi {u : M →+ M} (hc : IsCompleteForIterates u) (
     exact ⟨y, funext fun i => by rw [piMap_iter, ← hy]; rfl⟩
 
 end cpl
-
-section smul
-variable {T M : Type} [CommRing T] [AddCommGroup M] [Module T M]
-
-abbrev su (M : Type) [AddCommGroup M] [Module T M] (r : T) : M →+ M := DistribSMul.toAddMonoidHom M r
-
-theorem su_iterate_eq_pow_smul (r : T) (n : ℕ) (y : M) : (su M r)^[n] y = r ^ n • y := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Function.iterate_succ_apply', ih, pow_succ', mul_smul]; rfl
-
-theorem mem_span_pow (r : T) (n : ℕ) (x : M) :
-    x ∈ ((Ideal.span {r}) ^ n • ⊤ : Submodule T M) ↔ ∃ y, x = r ^ n • y := by
-  rw [Ideal.span_singleton_pow, Submodule.ideal_span_singleton_smul, Submodule.mem_smul_pointwise_iff_exists]
-  exact ⟨fun ⟨y, _, h⟩ => ⟨y, h.symm⟩, fun ⟨y, h⟩ => ⟨y, trivial, h.symm⟩⟩
-
-theorem adic_iff (r : T) : IsAdicComplete (Ideal.span {r}) M ↔ IsCompleteForIterates (su M r) := by
-  constructor
-  · intro h
-    refine ⟨fun x hx => h.toIsHausdorff.haus' x fun n => ?_, fun f hf => ?_⟩
-    · rw [SModEq.zero, mem_span_pow]
-      obtain ⟨y, hy⟩ := hx n
-      exact ⟨y, by rw [hy, su_iterate_eq_pow_smul]⟩
-    · obtain ⟨L, hL⟩ := h.toIsPrecomplete.prec' f (fun {m n} hmn => by
-        obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmn
-        rw [SModEq.sub_mem, mem_span_pow]
-        obtain ⟨y, hy⟩ := exists_sub_eq_iterate_telescope _ f hf m k
-        exact ⟨y, by rw [hy, su_iterate_eq_pow_smul]⟩)
-      refine ⟨L, fun n => ?_⟩
-      have := hL n
-      rw [SModEq.sub_mem, mem_span_pow] at this
-      obtain ⟨y, hy⟩ := this
-      exact ⟨y, by rw [hy, su_iterate_eq_pow_smul]⟩
-  · intro h
-    refine { haus' := fun x hx => h.1 x fun n => ?_, prec' := fun f hf => ?_ }
-    · have := hx n
-      rw [SModEq.zero, mem_span_pow] at this
-      obtain ⟨y, hy⟩ := this
-      exact ⟨y, by rw [hy, su_iterate_eq_pow_smul]⟩
-    · obtain ⟨L, hL⟩ := h.2 f fun n => by
-        have := hf (Nat.le_succ n)
-        rw [SModEq.sub_mem, mem_span_pow] at this
-        obtain ⟨y, hy⟩ := this
-        exact ⟨y, by rw [hy, su_iterate_eq_pow_smul]⟩
-      refine ⟨L, fun n => ?_⟩
-      rw [SModEq.sub_mem, mem_span_pow]
-      obtain ⟨y, hy⟩ := hL n
-      exact ⟨y, by rw [hy, su_iterate_eq_pow_smul]⟩
-
-theorem IsCompleteForIterates.quot {A B : Type} [AddCommGroup A] [Module T A] [AddCommGroup B] [Module T B] (r : T) (d : A →ₗ[T] B)
-    (hA : IsCompleteForIterates (su A r)) (hB : IsCompleteForIterates (su B r))
-    (strict : ∀ (n : ℕ) (a : A), (∃ y, d a = r ^ n • y) → ∃ a' c, a = r ^ n • a' + c ∧ d c = 0) :
-    IsCompleteForIterates (su (B ⧸ LinearMap.range d) r) := by
-  have mk_iter : ∀ n (y : B), (su (B ⧸ LinearMap.range d) r)^[n] (Submodule.Quotient.mk y) =
-      Submodule.Quotient.mk (r ^ n • y) := fun n y => by
-    rw [su_iterate_eq_pow_smul]; rfl
-  refine ⟨fun x hx => ?_, fun f hf => ?_⟩
-  · obtain ⟨b, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-    have h1 : ∀ n, ∃ (a : A) (b' : B), b = d a + r ^ n • b' := fun n => by
-      obtain ⟨y, hy⟩ := hx n
-      obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ y
-      rw [mk_iter, Submodule.Quotient.eq] at hy
-      obtain ⟨a, ha⟩ := hy
-      exact ⟨a, y, by rw [ha]; abel⟩
-    choose a b' hab using h1
-    have h2 : ∀ n, ∃ a' c, a n - a (n + 1) = r ^ n • a' + c ∧ d c = 0 := fun n =>
-      strict n _ ⟨r • b' (n + 1) - b' n, by
-        have := (hab n).symm.trans (hab (n + 1))
-        rw [map_sub, smul_sub, ← mul_smul, ← pow_succ]
-        have e1 : d (a n) = d (a (n + 1)) + r ^ (n + 1) • b' (n + 1) - r ^ n • b' n := by
-          rw [← this]; abel
-        rw [e1]; abel⟩
-    choose a' c hac hc using h2
-    let s : ℕ → A := fun n => a n + ∑ i ∈ Finset.range n, c i
-    have hs : ∀ n, ∃ y, s n - s (n + 1) = (su A r)^[n] y := fun n =>
-      ⟨a' n, by
-        rw [su_iterate_eq_pow_smul]
-        simp only [s, Finset.sum_range_succ]
-        have := hac n
-        rw [sub_eq_iff_eq_add] at this
-        rw [this]; abel⟩
-    obtain ⟨L, hL⟩ := hA.2 s hs
-    have hds : ∀ n, d (s n) = d (a n) := fun n => by
-      simp [s, map_sum, hc]
-    have : b - d L = 0 := hB.1 _ fun n => by
-      obtain ⟨y, hy⟩ := hL n
-      rw [su_iterate_eq_pow_smul] at hy
-      refine ⟨b' n + d y, ?_⟩
-      rw [su_iterate_eq_pow_smul, smul_add, ← map_smul, ← hy, map_sub, hds, hab n]
-      abel
-    exact (Submodule.Quotient.mk_eq_zero _).2 ⟨L, (sub_eq_zero.1 this).symm⟩
-  ·
-    have h1 : ∀ n (g : B), Submodule.Quotient.mk (p := LinearMap.range d) g = f n →
-        ∃ g' : B, Submodule.Quotient.mk (p := LinearMap.range d) g' = f (n + 1) ∧ ∃ y, g - g' = r ^ n • y := fun n g hg => by
-      obtain ⟨y, hy⟩ := hf n
-      obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ y
-      refine ⟨g - r ^ n • y, ?_, y, by abel⟩
-      rw [mk_iter] at hy
-      rw [Submodule.Quotient.mk_sub, hg, ← hy]; abel
-    obtain ⟨g₀, hg₀⟩ := Submodule.Quotient.mk_surjective (LinearMap.range d) (f 0)
-    let G : ∀ n, {g : B // Submodule.Quotient.mk (p := LinearMap.range d) g = f n} := fun n =>
-      Nat.rec ⟨g₀, hg₀⟩ (fun n g => ⟨(h1 n g.1 g.2).choose, (h1 n g.1 g.2).choose_spec.1⟩) n
-    have hG : ∀ n, ∃ y, (G n).1 - (G (n + 1)).1 = (su B r)^[n] y := fun n => by
-      obtain ⟨y, hy⟩ := (h1 n (G n).1 (G n).2).choose_spec.2
-      exact ⟨y, by rw [su_iterate_eq_pow_smul]; exact hy⟩
-    obtain ⟨L, hL⟩ := hB.2 (fun n => (G n).1) hG
-    refine ⟨Submodule.Quotient.mk L, fun n => ?_⟩
-    obtain ⟨y, hy⟩ := hL n
-    refine ⟨Submodule.Quotient.mk y, ?_⟩
-    rw [mk_iter, ← (G n).2, ← Submodule.Quotient.mk_sub, ← su_iterate_eq_pow_smul, ← hy]
-
-end smul
 
 theorem finite_adic {O M : Type} [CommRing O] [IsNoetherianRing O] (I : Ideal O) [IsAdicComplete I O]
     [AddCommGroup M] [Module O M] [Module.Finite O M] : IsAdicComplete I M := by
@@ -774,9 +593,6 @@ def toZMod (m : ℕ) (M : Rep ℤ Γ) (h : ∀ x : M.V, m • x = 0) : Rep (ZMod
     map_one' := LinearMap.ext fun x => by simp
     map_mul' := fun a b => LinearMap.ext fun x => by simp }
 
-theorem toZMod_apply (m : ℕ) (M : Rep ℤ Γ) (h : ∀ x : M.V, m • x = 0) (g : Γ) (x : M.V) :
-    (toZMod m M h).ρ g x = M.ρ g x := rfl
-
 def isoRestrictScalarsToZMod (m : ℕ) (M : Rep ℤ Γ) (h : ∀ x : M.V, m • x = 0) : M ≅ ArithmeticGroupCohomology.resSc ℤ (toZMod m M h) :=
   let e := AddEquiv.toIntLinearEquiv (modM := M.hV2) (modM₂ := (ArithmeticGroupCohomology.resSc ℤ (toZMod m M h)).hV2)
       (AddEquiv.refl M.V : M.V ≃+ (ArithmeticGroupCohomology.resSc ℤ (toZMod m M h)).V)
@@ -855,7 +671,6 @@ def permHom (M : Rep.{0} ℤ G) : G →* Equiv.Perm M.V where
     fun x => by simp [← Module.End.mul_apply, ← map_mul]⟩
   map_one' := by ext x; simp
   map_mul' a b := by ext x; simp
-theorem permHom_apply (M : Rep.{0} ℤ G) (g : G) (x : M.V) : permHom M g x = M.ρ g x := rfl
 theorem exists_tors {V : Type} [AddCommGroup V] (l : ℕ) (r : ℕ) : ∀ y : V, y ≠ 0 → (l ^ r : ℤ) • y = 0 →
     ∃ m : ℤ, m • y ≠ 0 ∧ (l : ℤ) • (m • y) = 0 := by
   induction r with
@@ -1051,7 +866,5 @@ theorem finLoc_of (h : ArithmeticGroupCohomology.GeomRestr) (hR : ArithmeticGrou
   intro Γ 𝒢 _ _ ι K n X g₀ l r M hT hl hfin hk j
   exact ModularityOverCMFields.TorsionCohomologyFiniteness.core _ n l r M (fun Γ' a b => h Γ 𝒢 ι K n X g₀ Γ' a b) hR hS hT hl hfin hk j
 end ArithmeticGroupCohomology
-namespace ModularityOverCMFields
-end ModularityOverCMFields
 end
 end

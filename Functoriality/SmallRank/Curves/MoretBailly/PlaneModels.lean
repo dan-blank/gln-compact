@@ -330,9 +330,6 @@ theorem rH_eq_of_decOn (g : ArithmeticGaloisGroup F Fb) (σ : Fb ≃ₐ[F] Fb) (
 
 def geoImg : Subgroup Γ := (ind (F := F) (Fb := Fb)).ker.map φ
 
-theorem mem_geoImg (h : ArithmeticGaloisGroup F Fb) (hg : Geo h.1) : φ h ∈ geoImg φ :=
-  ⟨h, (geo_iff h).1 hg, rfl⟩
-
 theorem ex_geo (δ : Γ) (h : δ ∈ geoImg φ) : ∃ g : ArithmeticGaloisGroup F Fb, Geo g.1 ∧ φ g = δ := by
   obtain ⟨g, hg, rfl⟩ := h
   exact ⟨g, (geo_iff g).2 hg, rfl⟩

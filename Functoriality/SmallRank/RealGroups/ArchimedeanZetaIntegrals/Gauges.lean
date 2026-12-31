@@ -200,11 +200,6 @@ theorem cb_false_conj_eI_eq_cb_true {u : ArchimedeanGL₃ K m} (hu : IsArchimede
 
 section sg
 variable {R : Type} [CommRing R]
-theorem neg_one_mat {S : Type} [CommRing S] (f : R →+* S) : (-1 : Matrix (Fin n) (Fin n) R).map f = -1 := by
-  ext i j
-  by_cases h : i = j
-  · subst h; simp
-  · simp [Matrix.one_apply_ne h]
 theorem pow_mat (m : ℕ) : (-1 : Matrix (Fin n) (Fin n) R) ^ m = ((-1 : R) ^ m) • 1 := by
   rcases Nat.even_or_odd m with h | h
   · simp [h.neg_one_pow]
@@ -395,9 +390,6 @@ theorem dom_mono {X : Type} [MeasurableSpace X] {ν : Measure X} {ad : X → ℝ
 
 def ArchimedeanZetaIntegrand₂ (F : ArchimedeanGL₃ K (n + 1) → ℂ) (f : ArchimedeanGL₃ K n → ℂ) (h : ArchimedeanGL₃ K n) : ℂ := F (archimedeanEmbedding n.le_succ h) * f h
 def DualZetaIntegrand (F : ArchimedeanGL₃ K (n + 1) → ℂ) (f : ArchimedeanGL₃ K n → ℂ) (h : ArchimedeanGL₃ K n) : ℂ := TotallyRealFunctoriality.dualWhittakerArchimedean F (archimedeanEmbedding n.le_succ h) * TotallyRealFunctoriality.dualWhittakerArchimedean f (TotallyRealFunctoriality.sgI K n * h)
-
-theorem zetaIntegral_eq_mellinIntegral (νs : Measure (ArchimedeanGL₃ K n)) (F : ArchimedeanGL₃ K (n + 1) → ℂ) (f : ArchimedeanGL₃ K n → ℂ) (s) : PsI νs F f s = MellinIntegral₂ νs adI (ArchimedeanZetaIntegrand₂ F f) s := rfl
-theorem dualZetaIntegral_eq_mellinIntegral (νs : Measure (ArchimedeanGL₃ K n)) (F : ArchimedeanGL₃ K (n + 1) → ℂ) (f : ArchimedeanGL₃ K n → ℂ) (s) : DualZetaIntegral₃ νs F f s = MellinIntegral₂ νs adI (DualZetaIntegrand F f) s := rfl
 
 structure EntireFamilyPairBounds (U : Set ℂ) (F : ℂ → ArchimedeanGL₃ K (n + 1) → ℂ) (f : ℂ → ArchimedeanGL₃ K n → ℂ) (r : ℕ) : Prop where
   Fc : ∀ τ, Continuous (F τ)

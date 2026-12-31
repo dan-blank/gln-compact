@@ -1,11 +1,10 @@
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CurveStepStatement
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.BigMonodromyStatement
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.DiagonalTraceField
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Hypotheses
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.CompatibleSystems
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.PrimeTrichotomy
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.HilbertIrreducibility
-import Functoriality.SmallRank.AutomorphicForms.BrauerDescent.QuadraticExtension
 section
 
 open scoped Matrix Pointwise Classical
@@ -16,68 +15,9 @@ noncomputable section
 namespace DworkFamily.F
 open PolarisedDeformation DworkFamily
 
-structure ResidualMatchFqHypotheses (N n u p f l : ℕ) [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
-    {Jp : Jac p jp} {Jl : Jac l jl} (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld) (c : Qb)
-    (ρb : Rep n (kl p)) (Y : Fld) : Prop where
-  par : Par N n u
-  pl : p ≠ l
-  pN : ¬ p ∣ N
-  lN : ¬ l ∣ N
-  pf : p ^ f ≡ 1 [MOD N]
-  l1 : l ≡ 1 [MOD N]
-  pfn : ¬ p ^ f ≡ 1 [MOD n]
-  p2 : p ≠ 2
-  fd : Fd L
-  k0 : K0 N n u ≤ L
-  om : ∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)
-  const_mem_plusField : c ∈ kp L
-  c0 : c ≠ 0
-  rho : ResidualRepHypotheses N n p L ρb
-  big : HasBigProjectiveRationalImage p L ρb
-  exists_not_fix_cyclotomic : ∃ g ∈ Gal L, g ∉ Gal (cyc N)
-  np : n < p
-  atl : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → UnitAt P c ∧ loc (kp L) P ≤ Gal L ∧ ∀ g ∈ Dec P ⊓ Gal L,
-    (∃ a : kl p, (ρb g).val = a • 1) ∧ ∃ a : kl p, (red (Fp.R c 0) g).val = a • 1
-  fY : FiniteDimensional ℚ Y
-  gY : GalOver ⊥ Y
-  lY : L ≤ Y
-
-def QuadraticStepKeepsDisjoint : Prop := ∀ (L Lp Y : Fld) (T : Set (Ideal Zb)), Fd L → TR Lp → GalOver (kp L) Lp →
-  (∀ P ∈ T, P.IsMaximal) → (∃ B : Finset ℕ, ∀ P ∈ T, ¬ Off B P) →
-  FiniteDimensional ℚ Y → GalOver ⊥ Y → L ≤ Y → LinearlyDisjointFromGalois L (Lp ⊔ L) Y →
-  ∃ L1 : Fld, Step 2 L L1 ∧ RamSpl L1 (Lp ⊔ kp L1) ∧ GalOver (kp L1) (Lp ⊔ kp L1) ∧ TR (Lp ⊔ kp L1) ∧
-    (Lp ⊔ kp L1) ⊔ L1 = Lp ⊔ L1 ∧ (∀ P ∈ T, loc L P ≤ Gal L1) ∧ LinearlyDisjointFromGalois L (Lp ⊔ L1) Y
-
 def BigImageTwistStable : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) (ρb : Rep n (kl l)) (η : G → (kl l)ˣ),
   IsHom (Gal K ⊓ Gal (cyc l) : Subgroup G) ρb → IsHom (Gal K) η → Sm (Gal K) η → Big K ρb → Big K (TensorProductLifting.tw ρb η)
 
-def AuxiliaryChoiceBigImage : Prop := ∀ (n p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F] [IsCMField F] (ιp : Ql p ≃+* ℂ)
-  (r : Rep n (Ol p)) (J : ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l), Jac l j)
-  (Fm : ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (N u : ℕ), Par N n u → ¬ l ∣ N → Fam N n u l j (J l j))
-  (C : ℕ) (Cl : ℕ → ℕ) (φ₀ : Qb →+* ℂ), n.Prime → n ≠ 2 → p ≠ 2 → p ≠ n → n < p → C < p → ¬ p ≡ 1 [MOD n] →
-  IsRep (Gal F) r → PolarisedDeformation.Pol (PolarisedDeformation.kp F) F (eps p) (gen r) →
-  (∃ B : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B P → Unram F P r) →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P →
-    ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal F ⊓ Gal N, r g = 1) →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ F P r ∧ PadicHodge.D.dR n p F P r (PolarisedDeformation.eta p n)) →
-  PolarisedDeformation.Big F (red r) → HasBigProjectiveRationalImage p F (red r) →
-  ∃ B₀ : Finset (AutomorphicTensorProduct.Pl F), ∀ Q : TotallyRealFunctoriality.QuadraticTowerSquare F, Q.Spl B₀ →
-    ∃ (L : Fld) (_ : NumberField L) (e f u l : ℕ) (_ : Fact l.Prime) (ιl : Ql l ≃+* ℂ)
-      (hpar : Par e n u) (hp : ¬ p ∣ e) (hl : ¬ l ∣ e) (c : Qb) (X : GL (Fin n) (Ol p))
-      (ψp : G → (Ol p)ˣ) (ψl : G → (Ol l)ˣ) (D₀ : Set (Ideal Zb)) (Y : Fld),
-      FieldTower₃ Q.k L ∧ C < l ∧ Cl e < l ∧ p ^ (f * n ^ 2) < l ∧ 0 < f ∧ e.Prime ∧ PolarisedDeformation.PrimeOrderBound n < e ∧
-      orderOf (u : ZMod e) = n ∧ ¬ n ∣ e ∧
-      (∀ a b : ℕ, (p : ZMod e) ^ a * (u : ZMod e) ^ b ≠ -1) ∧
-      (∀ a b : ℕ, (p : ZMod e) ^ a = (u : ZMod e) ^ b → (p : ZMod e) ^ a = 1) ∧
-      ResidualMatchFqHypotheses e n u p f l (Fm p (jOf ιp φ₀) e u hpar hp) (Fm l (jOf ιl φ₀) e u hpar hl) L c
-        (red (TensorProductLifting.tw (cj X r) ψp)) Y ∧
-      PrimeSwitchHypotheses e n u p l (jOf ιp φ₀) (jOf ιl φ₀) ιp ιl (J p (jOf ιp φ₀)) (J l (jOf ιl φ₀))
-        (Fm p (jOf ιp φ₀) e u hpar hp) (Fm l (jOf ιl φ₀) e u hpar hl) (Cl e) L c (cj X r) ψp ψl D₀ e ∧
-      (∀ K', L ≤ K' → LinearlyDisjointFromGalois L K' Y → Big K' (red (cj X r)) ∧
-        Big K' (red (TensorProductLifting.tw ((Fm l (jOf ιl φ₀) e u hpar hl).R c 0) fun g => (ψl g)⁻¹))) ∧
-      UnramifiedAtNonsplitPlaces Q.k p r
-
-def FontaineMazurBigImageAssembly : Prop := DworkFamilyAndJacobiCharsExist → BigMonodromyGoursatFormFq → GoursatOfBigMonodromyFq → ResidualMatchFq → SWc → GaloisAutomorphicDescent → DescTC → BiquadraticCMDescent → QuadraticStepKeepsDisjoint → BigImageTwistStable → AuxiliaryChoiceBigImage → FontaineMazurBigImage
 end DworkFamily.F
 end
 end
@@ -339,183 +279,6 @@ theorem big_image_twist_stable : BigImageTwistStable := by
   obtain ⟨e, e0, -, he⟩ := Subgroup.exists_pow_mem_of_index_ne_zero
     (Subgroup.FiniteIndex.index_ne_zero (H := Gal N)) g
   exact ⟨e, e0, by rw [← hη.pow hg.1]; exact hk _ ((Gal K).pow_mem hg.1 e) he⟩
-
-end DworkFamily.F
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DworkFamily.F
-open PolarisedDeformation DworkFamily
-
-structure ResidualRepHypothesesFq (N n p q : ℕ) [Fact p.Prime] (L : Fld) (ρb : Rep n (kl p)) : Prop where
-  hom : IsHom (Gal L) ρb
-  sm : Sm (Gal L) ρb
-  fix : ∃ (ρ₀ : Rep n (kl p)) (χ : G → (kl p)ˣ), IsHom (Gal L) ρ₀ ∧ (∀ g ∈ Gal L, C.Fix q (ρ₀ g).val) ∧
-    ∀ g ∈ Gal L, (ρb g).val = (χ g : kl p) • (ρ₀ g).val
-  irr : Irr (Gal L) ρb
-  pol : ∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ Jm : GL (Fin n) (kl p), ∀ g ∈ Gal L, ∀ b : ZMod p, ActsOnRootsOfUnityByPow p g b →
-    ((b.val : ℕ) : kl p) ^ (N - 2) • (ρb (s * g * s⁻¹)).val = Jm.val * ((ρb g)⁻¹.val)ᵀ * Jm⁻¹.val
-
-def ResidualMatchAnyImage : Prop := ∀ (N n u p f l : ℕ) [Fact p.Prime] [Fact l.Prime] (jp : Qb →+* Ql p) (jl : Qb →+* Ql l)
-  (Jp : Jac p jp) (Jl : Jac l jl) (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld) (c : Qb)
-  (ρb : Rep n (kl p)) (Y : Fld),
-  Par N n u → ¬ p ∣ N → ¬ l ∣ N → l ≡ 1 [MOD N] → ¬ p ^ f ≡ 1 [MOD n] → p ≠ 2 → n < p →
-  (∃ f', f' ∣ f ∧ 0 < f' ∧ BigMonodromyGoursatFq Fp Fl (p ^ f') ∧ ResidualRepHypothesesFq N n p (p ^ f') L ρb) → Fd L → K0 N n u ≤ L →
-  (∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)) →
-  c ∈ kp L → c ≠ 0 →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → UnitAt P c ∧ loc (kp L) P ≤ Gal L ∧ ∀ g ∈ Dec P ⊓ Gal L,
-    (∃ a : kl p, (ρb g).val = a • 1) ∧ ∃ a : kl p, (red (Fp.R c 0) g).val = a • 1) →
-  FiniteDimensional ℚ Y → GalOver ⊥ Y → L ≤ Y →
-  ∃ (Lp : Fld) (τ : Qb) (η : G → (kl p)ˣ) (η' : G → (kl l)ˣ),
-    ResOut N L ∅ p l c Fp.R Fl.R ρb Lp τ η η' ∧ LinearlyDisjointFromGalois L (Lp ⊔ L) Y
-
-def PrimesWithOrderDivisible : Prop := ∀ n p a B : ℕ, n.Prime → n ≠ 2 → p.Prime → p ≠ n → Odd a → Nat.Coprime a n →
-  ¬ p ^ a ≡ 1 [MOD n] → ∃ e : ℕ, e.Prime ∧ B < e ∧ e ≡ 1 [MOD n] ∧ e ≠ p ∧ a ∣ orderOf (p : ZMod e) ∧
-    Odd (orderOf (p : ZMod e)) ∧ Nat.Coprime (orderOf (p : ZMod e)) n ∧ ¬ p ^ orderOf (p : ZMod e) ≡ 1 [MOD n]
-
-def FontaineMazurAdequateImage : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∃ C : ℕ, ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F]
-  [IsCMField F] (ι : Ql p ≃+* ℂ) (r : Rep n (Ol p)) (a : ℕ), C < p → Odd a → Nat.Coprime a n →
-  ¬ p ^ a ≡ 1 [MOD n] → (∀ g ∈ Gal F, (red r g).val.trace ^ (p ^ a) = (red r g).val.trace) →
-  IsRep (Gal F) r → PolarisedDeformation.Pol (PolarisedDeformation.kp F) F (eps p) (gen r) →
-  (∃ B : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B P → Unram F P r) →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P →
-    ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal F ⊓ Gal N, r g = 1) →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ F P r ∧ PadicHodge.D.dR n p F P r (PolarisedDeformation.eta p n)) →
-  PolarisedDeformation.Big F (red r) →
-  ∃ π : Cusp F (Fin n), PolarisedDeformation.W0 π ∧ PolarisedDeformation.IsAttachedIntegerExponent π ι (PolarisedDeformation.hf n) r
-end DworkFamily.F
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DworkFamily.F
-open PolarisedDeformation DworkFamily
-
-structure ResHg (N n u p f l : ℕ) [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
-    {Jp : Jac p jp} {Jl : Jac l jl} (Fp : Fam N n u p jp Jp) (Fl : Fam N n u l jl Jl) (L : Fld) (c : Qb)
-    (ρb : Rep n (kl p)) (Y : Fld) : Prop where
-  par : Par N n u
-  pl : p ≠ l
-  pN : ¬ p ∣ N
-  lN : ¬ l ∣ N
-  pf : p ^ f ≡ 1 [MOD N]
-  l1 : l ≡ 1 [MOD N]
-  pfn : ¬ p ^ f ≡ 1 [MOD n]
-  p2 : p ≠ 2
-  np : n < p
-  fd : Fd L
-  k0 : K0 N n u ≤ L
-  om : ∀ s ∈ Gal (kp L), s ∉ Gal L → ∃ a, MemPowersMod N n u a ∧ ActsOnRootsOfUnityByPow N s (-a)
-  const_mem_plusField : c ∈ kp L
-  c0 : c ≠ 0
-  rho : ResidualRepHypothesesFq N n p (p ^ f) L ρb
-  atl : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → UnitAt P c ∧ loc (kp L) P ≤ Gal L ∧ ∀ g ∈ Dec P ⊓ Gal L,
-    (∃ a : kl p, (ρb g).val = a • 1) ∧ ∃ a : kl p, (red (Fp.R c 0) g).val = a • 1
-  fY : FiniteDimensional ℚ Y
-  gY : GalOver ⊥ Y
-  lY : L ≤ Y
-
-def AuxiliaryChoiceAdequateImage : Prop := ∀ (n p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F] [IsCMField F] (ιp : Ql p ≃+* ℂ)
-  (r : Rep n (Ol p)) (a : ℕ) (J : ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l), Jac l j)
-  (Fm : ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (N u : ℕ), Par N n u → ¬ l ∣ N → Fam N n u l j (J l j))
-  (C : ℕ) (Cl : ℕ → ℕ) (φ₀ : Qb →+* ℂ), n.Prime → n ≠ 2 → p ≠ 2 → p ≠ n → n < p → C < p →
-  Odd a → Nat.Coprime a n → ¬ p ^ a ≡ 1 [MOD n] → (∀ g ∈ Gal F, (red r g).val.trace ^ (p ^ a) = (red r g).val.trace) →
-  IsRep (Gal F) r → PolarisedDeformation.Pol (PolarisedDeformation.kp F) F (eps p) (gen r) →
-  (∃ B : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B P → Unram F P r) →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P →
-    ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal F ⊓ Gal N, r g = 1) →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ F P r ∧ PadicHodge.D.dR n p F P r (PolarisedDeformation.eta p n)) →
-  PolarisedDeformation.Big F (red r) →
-  ∃ B₀ : Finset (AutomorphicTensorProduct.Pl F), ∀ Q : TotallyRealFunctoriality.QuadraticTowerSquare F, Q.Spl B₀ →
-    ∃ (L : Fld) (_ : NumberField L) (e f u l : ℕ) (_ : Fact l.Prime) (ιl : Ql l ≃+* ℂ)
-      (hpar : Par e n u) (hp : ¬ p ∣ e) (hl : ¬ l ∣ e) (c : Qb) (X : GL (Fin n) (Ol p))
-      (ψp : G → (Ol p)ˣ) (ψl : G → (Ol l)ˣ) (D₀ : Set (Ideal Zb)) (Y : Fld),
-      FieldTower₃ Q.k L ∧ C < l ∧ Cl e < l ∧ p ^ (f * n ^ 2) < l ∧ 0 < f ∧ f = orderOf (p : ZMod e) ∧ e.Prime ∧
-      PolarisedDeformation.PrimeOrderBound n < e ∧ orderOf (u : ZMod e) = n ∧ ¬ n ∣ e ∧
-      (∀ a b : ℕ, (p : ZMod e) ^ a * (u : ZMod e) ^ b ≠ -1) ∧
-      (∀ a b : ℕ, (p : ZMod e) ^ a = (u : ZMod e) ^ b → (p : ZMod e) ^ a = 1) ∧
-      ResHg e n u p f l (Fm p (jOf ιp φ₀) e u hpar hp) (Fm l (jOf ιl φ₀) e u hpar hl) L c
-        (red (TensorProductLifting.tw (cj X r) ψp)) Y ∧
-      PrimeSwitchHypotheses e n u p l (jOf ιp φ₀) (jOf ιl φ₀) ιp ιl (J p (jOf ιp φ₀)) (J l (jOf ιl φ₀))
-        (Fm p (jOf ιp φ₀) e u hpar hp) (Fm l (jOf ιl φ₀) e u hpar hl) (Cl e) L c (cj X r) ψp ψl D₀ e ∧
-      (∀ K', L ≤ K' → LinearlyDisjointFromGalois L K' Y → Big K' (red (cj X r)) ∧
-        Big K' (red (TensorProductLifting.tw ((Fm l (jOf ιl φ₀) e u hpar hl).R c 0) fun g => (ψl g)⁻¹))) ∧
-      UnramifiedAtNonsplitPlaces Q.k p r
-
-def FontaineMazurAdequateAssembly : Prop := DworkFamilyAndJacobiCharsExist → BigMonodromyGoursatFormFq → GoursatOfBigMonodromyFq → ResidualMatchAnyImage → SWc → GaloisAutomorphicDescent → DescTC → BiquadraticCMDescent → QuadraticStepKeepsDisjoint → BigImageTwistStable → AuxiliaryChoiceAdequateImage → FontaineMazurAdequateImage
-end DworkFamily.F
-end
-end
-section
-
-open scoped Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
-
-noncomputable section
-namespace DworkFamily.F
-namespace DisjointnessStep
-open PolarisedDeformation DworkFamily
-
-theorem disj_step {L Lp L1 Y : Fld} (d : LinearlyDisjointFromGalois L (Lp ⊔ L) Y) (d1 : LinearlyDisjointFromGalois L L1 (Lp ⊔ Y)) : LinearlyDisjointFromGalois L (Lp ⊔ L1) Y := by
-  intro g hg
-  obtain ⟨a, ha, hay⟩ := d g hg
-  obtain ⟨haLp, haL⟩ := mem_Gal_sup.1 ha
-  obtain ⟨b, hb, hbc⟩ := d1 a haL
-  obtain ⟨hcLp, hcY⟩ := mem_Gal_sup.1 hbc
-  have hbLp : b ∈ Gal Lp := by
-    have := mul_mem haLp (inv_mem hcLp)
-    simpa [mul_assoc] using this
-  refine ⟨b, mem_Gal_sup.2 ⟨hbLp, hb⟩, ?_⟩
-  have := mul_mem hcY hay
-  simpa [mul_assoc] using this
-
-end DisjointnessStep
-
-open PolarisedDeformation DworkFamily DworkFamily.QuadraticExtensionLemmas in
-theorem quadraticStepKeepsDisjoint_of_quad (quad : AutomorphicTensorProduct.Quad) (fl : K.Fl) : QuadraticStepKeepsDisjoint := by
-  intro L Lp Y T fL tLp gLp hT ⟨BT, hBT⟩ fY gY lY dY
-  haveI : FiniteDimensional ℚ L := fL.1.fd
-  haveI : FiniteDimensional ℚ Lp := tLp.1
-  haveI : FiniteDimensional ℚ Y := fY
-  haveI : NumberField L := {}
-  obtain ⟨cmL, uL⟩ := fd_cm L fL
-  have fl8 := fl.2.2.2.2.2.2.2
-  obtain ⟨S, hS⟩ := AutomorphicRepresentationsGL.GaloisRepresentationBasics.ae_ram Lp tLp.1
-  obtain ⟨Ub, hUb⟩ := finite_places_over_finite_primes L S
-  obtain ⟨Ut, hUt⟩ := finite_places_over_finite_primes L BT
-  have gX : GalOver L (Lp ⊔ Y : Fld) := ⟨le_sup_of_le_right lY, fun g hg h hh => by
-    obtain ⟨h1, h2⟩ := mem_Gal_sup.1 hh
-    exact mem_Gal_sup.2 ⟨gLp.2 g (Gal_anti inf_le_left hg) h h1, gY.2 g (Gal_anti bot_le hg) h h2⟩⟩
-  obtain ⟨L1, n1, c1, s, σ, ξ, C, ok, dX, hB, hU⟩ := quad L (Lp ⊔ Y) Ub Ut uL inferInstance gX
-  have st : Step 2 L L1 := step_of_cyc C Nat.prime_two ok fL
-  have f1 : Fd L1 := st.2.1
-  have hk : kp L ≤ kp L1 := maximalRealSubfield_mono C.le
-  have k1 : kp L1 ≤ L1 := inf_le_left
-  refine ⟨L1, st, fun P hP => ?_, ⟨le_sup_right, fun g hg h hh => ?_⟩, tr_sup tLp f1.1.tr, ?_, fun P hPT => ?_,
-    DisjointnessStep.disj_step dY dX⟩
-  · by_cases h : Ine P ⊓ Gal (kp L1) ≤ Gal (Lp ⊔ kp L1 : Fld)
-    · exact Or.inr h
-    · refine Or.inl ?_
-      have o : ¬ Off S P := fun o => h fun g hg => mem_Gal_sup.2 ⟨hS P hP o hg.1, hg.2⟩
-      have e := ((fl8 L P hP fL).2 L1 C.le).2
-      exact (ke.spl_iff L1 P hP).2 ((hB _ (hUb P hP o)).2 (pt L1 P hP).v e)
-  · obtain ⟨h1, h2⟩ := mem_Gal_sup.1 hh
-    exact mem_Gal_sup.2 ⟨gLp.2 g (Gal_anti hk hg) h h1, mul_mem (mul_mem hg h2) (inv_mem hg)⟩
-  · rw [sup_assoc, sup_eq_right.2 k1]
-  · have hP := hT P hPT
-    have := ((fl8 L P hP fL).2 L1 C.le).1.1 (hU _ (hUt P hP (hBT P hPT))) 1 (one_mem _)
-    simpa using this
 
 end DworkFamily.F
 end

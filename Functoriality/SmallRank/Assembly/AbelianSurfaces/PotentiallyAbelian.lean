@@ -27,13 +27,8 @@ namespace AbelianSurfaceModularity.L
 theorem fin : T.AbelianFiniteFieldFacts := AbelianSurfaceModularity.fin deg bas frb weilBoundAbelianVariety_holds
 theorem sys : T.SystemFromGeometry := AbelianSurfaceModularity.sys bas fin prk abelianSpreadingOut_holds (red bas) opn (erd opn bas) frb
 theorem nilpotentGivesRealProjector_holds : T.NilpotentGivesRealProjector := AbelianSurfaceModularity.nilpotentGivesRealProjector_of_projector bas (prj bas)
-theorem groupObjectToAbelianVariety_holds : T.GroupObjectToAbelianVariety := AbelianSurfaceModularity.groupObjectToAbelianVariety_of_baseChange bas
 theorem pa : T.PotentiallyAbelianCase := AbelianSurfaceModularity.pa jh (clf wt unramifiedAtLFiniteOrder_holds) psi unramifiedAtLFiniteOrder_holds m1 modularSumInduction_holds mt ma sol (rational_projective_traces_of_weights unramifiedAtLFiniteOrder_holds wt)
-theorem i3 : T.I3 := AbelianSurfaceModularity.i3 ok2 ordinaryDistinguishedPrimes_holds ord pac pa
 end AbelianSurfaceModularity.L
-end
-section
-theorem AbelianSurfaceModularity.s3 : AbelianSurfaceModularity.S3 := AbelianSurfaceModularity.e3 AbelianSurfaceModularity.L.sys AbelianSurfaceModularity.L.groupObjectToAbelianVariety_holds AbelianSurfaceModularity.L.nilpotentGivesRealProjector_holds AbelianSurfaceModularity.bas AbelianSurfaceModularity.L.i3
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -176,25 +171,6 @@ theorem real (hE : EndRealNeInt A) : ∃ c φ, EllipticTateModule.IsComplexConju
     simpa only [prod.comp_lift_assoc, familyLift_comp_proj, lf_comp_qq, prod.lift_fst_snd, Category.id_comp, GrpObj.comp_zpow] using this
 
 end RelativeGroupLawSpecialization
-open IsobaricTransportTorsionCharpoly in
-theorem main_of (h4 : T.I4) : AbelianSurfaceModularity.Main := fun A _ hP h => by
-  have hA := proj A hP.smooth hP.connected hP.proper
-  refine h.elim (s3 A hA) fun hE => ?_
-  obtain ⟨n, i, hi⟩ := hA.projective
-  obtain ⟨M, h1, h2⟩ := SystemToSurfaceStatement.pres (f := A.hom) i hi
-  obtain ⟨c, φ, hc, hφ, hcm, hne⟩ := RelativeGroupLawSpecialization.real hA M h1 h2 hE
-  obtain ⟨ψ, hψ, hψc, hψn⟩ := L.nilpotentGivesRealProjector_holds _ c φ hc hφ hcm hne
-  obtain ⟨S, b, i, hok, -, hr, -, hb⟩ := L.sys (SystemToSurfaceStatement.av hA M h1 h2)
-  obtain ⟨x, rfl⟩ := (hr ψ).1 hψ
-  refine modular_of_system_modular bas _ (SystemToSurfaceStatement.pe hA M h1 h2) (fun σ x => SystemToSurfaceStatement.pe_act_eq_act_pe hA M h1 h2 σ (.ofMul x)) S hok b
-    (fun l _ g => (hb l).1 g) (h4 S c x hok ⟨hc, ?_, fun m hn => hψn m (by simpa using hn.map i)⟩)
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  apply hok.inj 2
-  have h1 := hok.eqv 2 c x
-  rw [show (S.ρ 2 c).val * S.τ 2 x = S.τ 2 x * (S.ρ 2 c).val by
-    rw [(hb 2).1, (hb 2).2, ← mat_mul, ← mat_mul, hψc]] at h1
-  exact (Units.mul_left_inj (S.ρ 2 c)).1 h1
-
 end AbelianSurfaceModularity
 end
 end

@@ -435,7 +435,6 @@ def LG : Subgroup (LocalOddUnitary n v) where
       · rw [y c b (z ▸ e), mul_zero]
       · rw [x a c z, zero_mul]
   inv_mem' {g} x a b e := by rw [M_inv_apply, x _ _ ((blk_rev' r).not.2 e.symm), star_zero]
-theorem mem_L {g : LocalOddUnitary n v} : g ∈ LG v r ↔ ∀ a b, r.blk a ≠ r.blk b → M g a b = 0 := Iff.rfl
 theorem pm_eq_self_of_mem_LG {g : LocalOddUnitary n v} (h : g ∈ LG v r) : pm r (M g) = M g := by
   ext a b; simp only [pm, of_apply]; split_ifs with e; exacts [rfl, (h a b e).symm]
 theorem matrix_reflection_conj_apply (g : LocalOddUnitary n v) (a b) : M (wp v r.s * g * wp v r.s) a b = M g (r.s a) (r.s b) := by

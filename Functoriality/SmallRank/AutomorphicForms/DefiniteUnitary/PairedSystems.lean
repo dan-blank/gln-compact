@@ -113,9 +113,4 @@ theorem systemLargePrime_of_iwahoriBlockCharacter₂ (hUD : AutomorphyLifting.Un
 end
 end IharaSystemOccurrence
 
-theorem systemLargePrime_of_freeBaseChange (hU : AutomorphyLifting.UnitaryFormsExistOddRank) (hA : AutomorphyLifting.T.AutOf0) (hS : AutomorphyLifting.LR.T.TaylorWilesSystemExists) (_hO : AutomorphyLifting.T.Out0) (hC : AutomorphyLifting.CrystallineWeightZeroOddRank)
-    (_hG0 : AutomorphyLifting.GaloisRepresentationExistsOddRank) (h4 : AutomorphyLifting.CuspFormLocalPropertyOddRank) (hF : _root_.TameTaylorWilesSystems.T.FinIdx) (hUC : _root_.TameTaylorWilesSystems.T.IwahoriUOperatorsCommute) (hJ : _root_.TameTaylorWilesSystems.T.Jac)
-    (hPs : _root_.TameTaylorWilesSystems.T.Psi) (_hL : _root_.TameTaylorWilesSystems.T.PrincipalSeriesOfTraces) (_hLo : PolarisedDeformation.K.Lo) (hAt : PolarisedDeformation.K.At) (hG : BaseChangeAndInduction.Glob)
-    (hSg : AutomorphicTensorProduct.UnitaryCuspSmallCentres) (hFm : _root_.TameTaylorWilesSystems.T.FormsFiniteFreeBaseChange) (hH1 : _root_.TameTaylorWilesSystems.T.H1) (hBlk : _root_.TameTaylorWilesSystems.ParahoricCharacters.IwahoriBlockCharacter) : AutomorphyLifting.SystemLargePrime :=
-  IharaSystemOccurrence.systemLargePrime_of_iwahoriBlockCharacter₂ hU hA hS hC h4 hF hUC hJ hPs hAt hG hSg hFm hH1 hBlk
 end AutomorphyLifting

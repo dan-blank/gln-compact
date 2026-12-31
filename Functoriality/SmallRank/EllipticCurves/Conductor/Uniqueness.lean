@@ -72,26 +72,6 @@ theorem exists_prime (v : HeightOneSpectrum (𝓞 F)) :
 
 end TotallyRealModularity.EllipticConductor.ConductorUniqueness
 
-namespace TotallyRealModularity.EllipticConductor
-open ConductorUniqueness
-
-theorem sanCond : TotallyRealModularity.ConductorUnique := by
-  intro F _ _ W _ f f' h h'
-  funext v
-  obtain ⟨g, m, a⟩ := h v
-  obtain ⟨g', m', a'⟩ := h' v
-  rcases WeierstrassCurve.hasGoodReduction_or_hasMultiplicativeReduction_or_hasAdditiveReduction
-    (R := v.adicCompletionIntegers F) (W := minEq W v) with hg | hm | ha
-  · rw [g hg, g' hg]
-  · rw [m hm, m' hm]
-  · obtain ⟨l, hl, l2, lv⟩ := exists_prime v
-    obtain ⟨L, _, _, _, _, hc⟩ := exists_field W hl.ne_zero
-    obtain ⟨⟨P, hP, hPo⟩⟩ := v.asIdeal.nonempty_primesOver (S := 𝓞 L)
-    have e := (a ha l hl l2 lv L P hP hPo hc).trans (a' ha l hl l2 lv L P hP hPo hc).symm
-    exact_mod_cast e
-
-end TotallyRealModularity.EllipticConductor
-
 end
 end
 section

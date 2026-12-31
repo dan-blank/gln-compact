@@ -335,9 +335,6 @@ theorem mem_low {one : Bool} {y : RankFourIndex → F} (h : y ∈ standardIsotro
   · exact (mem_two y).1 h
   · exact ((mem_one y).1 h).2
 
-theorem emb_zero (w : InfinitePlace F) {x : F} (h : embedVector₂ w (fun _ : RankFourIndex => x) (Sum.inl 0) = 0) : x = 0 := by
-  simpa [embedVector₂] using h
-
 theorem embedVector_zero (w : InfinitePlace F) : embedVector₂ w (0 : RankFourIndex → F) = 0 := by
   funext i; simp [embedVector₂]
 

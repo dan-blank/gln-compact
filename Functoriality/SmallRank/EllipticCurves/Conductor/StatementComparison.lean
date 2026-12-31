@@ -11,7 +11,6 @@ import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.GlobalStatement
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Defs
-import Functoriality.SmallRank.LocalFields.WeilGroup.Main
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomposition
 import Mathlib
 import Functoriality.SmallRank.EllipticCurves.Conductor.NumberFieldRamificationGroups
@@ -27,224 +26,13 @@ import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.StatementCom
 import Functoriality.SmallRank.EllipticCurves.Conductor.RamificationQuotients
 import Functoriality.SmallRank.EllipticCurves.Conductor.HeckeOperatorsAndLevels
 import Functoriality.SmallRank.EllipticCurves.HasseWeil.Main
-import Functoriality.SmallRank.EllipticCurves.Conductor.FunctionalEquation
+import Functoriality.SmallRank.EllipticCurves.Conductor.PotentiallyMultiplicative
 import Functoriality.SmallRank.EllipticCurves.Conductor.Discriminant
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.SphericalVector
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.SmoothingAverages
 import Functoriality.SmallRank.AutomorphicForms.FieldTransport.Completions
 import Functoriality.SmallRank.AutomorphicForms.FieldTransport.NumberFieldModels
 import Functoriality.SmallRank.EllipticCurves.Conductor.SteinbergParameter
-section
-open NumberField IsDedekindDomain Complex
-open WeierstrassCurve.Affine
-open scoped Classical
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace TotallyRealModularity.ModularityFromLevelStatement
-variable {F : Type} [Field F] [NumberField F] (E : WeierstrassCurve F)
-
-def coords {K : Type} [Field K] {V : WeierstrassCurve K} : V.toAffine.Point → Finset K
-  | .zero => ∅
-  | .some x y _ => {x, y}
-
-lemma card_eq {K L : Type} [Field K] [Algebra F K] [Field L] [NumberField L] [Algebra F L]
-    (ι : L →ₐ[F] K) {l : ℕ} (hι : ∀ (x y : K) (h : (E.baseChange K).toAffine.Nonsingular x y),
-      l • (Point.some x y h : (E.baseChange K).toAffine.Point) = 0 → x ∈ ι.range ∧ y ∈ ι.range) :
-    Nat.card (torFix E L l ∅) = Nat.card {P : (E.baseChange K).toAffine.Point // l • P = 0} := by
-  have inj := Point.map_injective (W' := E) ι
-  refine Nat.card_congr (Equiv.ofBijective
-    (fun Q => ⟨Point.map (W' := E) ι Q.1, ?_⟩) ⟨fun a b e => ?_, ?_⟩)
-  · rw [← map_nsmul, show l • Q.1 = 0 from Q.2.1, map_zero]
-  · exact Subtype.ext (inj (congrArg Subtype.val e))
-  · rintro ⟨_ | ⟨x, y, h⟩, hP⟩
-    · exact ⟨⟨0, by simp [torFix]⟩, Subtype.ext rfl⟩
-    · obtain ⟨⟨a, rfl⟩, ⟨b, rfl⟩⟩ := hι x y h hP
-      have hn := (baseChange_nonsingular E (f := ι) ι.injective a b).1 h
-      have e : Point.map (W' := E) ι (Point.some _ _ hn) = Point.some _ _ h := rfl
-      refine ⟨⟨Point.some _ _ hn, ?_, by simp⟩, Subtype.ext e⟩
-      apply inj
-      rw [map_nsmul, e, map_zero]
-      exact hP
-
-theorem exists_field [E.IsElliptic] {l : ℕ} (l0 : l ≠ 0) :
-    ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra F L) (_ : IsGalois F L),
-      Nat.card (torFix E L l ∅) = l ^ 2 := by
-  let K := AlgebraicClosure F
-  let V : WeierstrassCurve K := E.baseChange K
-  have hΔ : V.Δ ≠ 0 := by
-    have : (E.map (algebraMap F K)).IsElliptic := inferInstance
-    exact (WeierstrassCurve.isUnit_Δ (E.map (algebraMap F K))).ne_zero
-  obtain ⟨-, fin, card⟩ := PadicAlgClValuationRing.xn1 K V l hΔ l0
-  have hc := card (by exact_mod_cast l0)
-  let S : Set K := ⋃ P : {P : V.toAffine.Point // l • P = 0}, (coords P.1 : Set K)
-  have hS : S.Finite := Set.finite_iUnion fun P => Finset.finite_toSet _
-  have : Finite S := hS
-  let M := IntermediateField.adjoin F S
-  have : FiniteDimensional F M :=
-    IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
-  let L := IntermediateField.normalClosure F M K
-  have : FiniteDimensional F L := inferInstance
-  have : IsGalois F L := { }
-  have : NumberField L := NumberField.of_module_finite F L
-  have hM : ∀ z ∈ S, z ∈ L := fun z hz =>
-    IntermediateField.le_normalClosure M (IntermediateField.subset_adjoin F S hz)
-  refine ⟨L, L.toField, inferInstance, inferInstance, inferInstance,
-    (card_eq E L.val fun x y h hP => ?_).trans hc⟩
-  exact ⟨⟨⟨x, hM x (Set.mem_iUnion.2 ⟨⟨_, hP⟩, by simp [coords]⟩)⟩, rfl⟩,
-    ⟨⟨y, hM y (Set.mem_iUnion.2 ⟨⟨_, hP⟩, by simp [coords]⟩)⟩, rfl⟩⟩
-
-section swan
-variable {L : Type} [Field L] [NumberField L] [Algebra F L]
-
-lemma log_le {l : ℕ} (hl : l.Prime) (h : Nat.card (torFix E L l ∅) = l ^ 2) (S : Set Gal(L/F)) :
-    Nat.log l (Nat.card (torFix E L l S)) ≤ 2 := by
-  have : Finite (torFix E L l ∅) :=
-    Nat.finite_of_card_ne_zero (by rw [h]; exact pow_ne_zero 2 hl.ne_zero)
-  have sub : torFix E L l S ⊆ torFix E L l ∅ := fun Q hQ => ⟨hQ.1, by simp⟩
-  have := Nat.card_mono (Set.toFinite _) sub
-  calc _ ≤ Nat.log l (l ^ 2) := Nat.log_mono_right (by rwa [h] at this)
-    _ = 2 := Nat.log_pow hl.one_lt 2
-
-lemma torsionSwanConductor_nonneg {l : ℕ} (hl : l.Prime) (h : Nat.card (torFix E L l ∅) = l ^ 2) (P : Ideal (𝓞 L)) :
-    0 ≤ swanConductorOfTorsionPoints E L P l := by
-  refine finsum_nonneg fun i => mul_nonneg (by positivity) ?_
-  have : (Nat.log l (Nat.card (torFix E L l (ramGrp F L P (i + 1)))) : ℚ) ≤ 2 := by
-    exact_mod_cast log_le E hl h _
-  linarith
-
-lemma ram_eq (w : HeightOneSpectrum (𝓞 L)) (i : ℕ) : EllipticConductorLevel.ramGroup F w i = ramGrp F L w.asIdeal i := by
-  ext σ
-  have : ∀ x : 𝓞 L, RingOfIntegers.mapRingEquiv σ.toRingEquiv x = σ • x := fun x => Subtype.ext rfl
-  simp only [EllipticConductorLevel.ramGroup, ramGrp, Set.mem_ofPred_eq, this]
-
-lemma swanSum_eq_torsionSwanConductor {l : ℕ} (hl : l.Prime) (h : Nat.card (torFix E L l ∅) = l ^ 2)
-    (w : HeightOneSpectrum (𝓞 L)) : EllipticConductorLevel.swanSum E l w = swanConductorOfTorsionPoints E L w.asIdeal l := by
-  refine finsum_congr fun i => ?_
-  have e : ∀ S, EllipticConductorLevel.fixedPart E l S = torFix E L l S := fun _ => rfl
-  have := log_le E hl h (ramGrp F L w.asIdeal (i + 1))
-  rw [EllipticConductorLevel.coDim, ram_eq, ram_eq, e, Nat.cast_sub this]
-  norm_num
-end swan
-
-theorem exists_prime (v : HeightOneSpectrum (𝓞 F)) :
-    ∃ l : ℕ, l.Prime ∧ l ≠ 2 ∧ (l : 𝓞 F) ∉ v.asIdeal := by
-  by_contra H
-  push Not at H
-  have h3 := H 3 (by norm_num) (by norm_num)
-  have h5 := H 5 (by norm_num) (by norm_num)
-  refine v.isPrime.ne_top ((Ideal.eq_top_iff_one _).2 ?_)
-  have := sub_mem (v.asIdeal.mul_mem_left 2 h3) h5
-  norm_num at this
-  exact this
-
-theorem conductor [E.IsElliptic] {f : HeightOneSpectrum (𝓞 F) → ℕ} (h : IsCond E f) :
-    EllipticConductorLevel.IsConductor E f := fun v => by
-  obtain ⟨g, m, ad⟩ := h v
-  refine ⟨g, m, fun hA => ?_⟩
-  have hv := ad hA
-  obtain ⟨l, hl, l2, lv⟩ := exists_prime v
-  obtain ⟨L, _, _, _, _, hc⟩ := exists_field E hl.ne_zero
-  obtain ⟨⟨P, hP, hPo⟩⟩ := v.asIdeal.nonempty_primesOver (S := 𝓞 L)
-  have e := hv l hl l2 lv L P hP hPo hc
-  have two : 2 ≤ f v := by
-    have := torsionSwanConductor_nonneg E hl hc P
-    have : (2 : ℚ) ≤ f v := by linarith
-    exact_mod_cast this
-  refine ⟨f v - 2, by omega, fun l' hl' l2' lv' L' _ _ _ hd w hw => ?_⟩
-  have := hd.galois
-  have hc' : Nat.card (torFix E L' l' ∅) = l' ^ 2 := by
-    rw [← hd.full]
-    exact Nat.card_congr (CompatibilityTheory.Equiv.setCongr (by ext Q; simp [torFix, EllipticConductorLevel.torsion]))
-  have e' := hv l' hl' l2' lv' L' w.asIdeal w.isPrime hw hc'
-  rw [swanSum_eq_torsionSwanConductor E hl' hc' w, Nat.cast_sub two]
-  push_cast
-  linarith
-
-lemma level_pos {f : HeightOneSpectrum (𝓞 F) → ℕ} : 0 < (discr F).natAbs ^ 2 * ∏ᶠ v, q v ^ f v := by
-  refine Nat.mul_pos (pow_pos (Int.natAbs_pos.2 (discr_ne_zero F)) 2) ?_
-  exact finprod_induction (0 < ·) one_pos (fun _ _ => Nat.mul_pos) fun v => pow_pos (by have := HasseBoundPowerSeries.q2 v; omega) _
-
-theorem functional {f : HeightOneSpectrum (𝓞 F) → ℕ} (h : FunEq E f) :
-    EllipticConductorLevel.FunctionalEquation E f := by
-  obtain ⟨L, Lam, w, hL, hLam, hw, hS, hC, hFE⟩ := h
-  let D : ℕ := (discr F).natAbs ^ 2 * ∏ᶠ v, q v ^ f v
-  have hD : (0 : ℝ) < D := by exact_mod_cast level_pos
-  have cast : ((D : ℝ) : ℂ) = (D : ℂ) := by push_cast; rfl
-  obtain ⟨h1, h2, h3⟩ := HasseWeilCompletedLFunction.completion_of (F := F) (A := D) hL hLam hD
-    (fun s hs => by rw [cast]; exact hC s hs) hFE
-  refine ⟨L, _, w, hL, h1, fun s hs => ⟨HasseWeilCompletedLFunction.summable_of_entire E hL hS hs, hS s hs⟩,
-    fun s hs => ?_, hw, h3⟩
-  refine (h2 s hs).trans ?_
-  rw [EllipticCompletedLFunction.completed, EllipticCompletedLFunction.gammaFactor, cast, EllipticConductorLevel.gammaFactor]
-  rfl
-
-lemma mem_pow (v : HeightOneSpectrum (𝓞 F)) (n : ℕ) : ∀ x : v.adicCompletionIntegers F,
-    Valued.v (x : v.adicCompletion F) ≤ WithZero.exp (-(n : ℤ)) →
-      x ∈ IsLocalRing.maximalIdeal (v.adicCompletionIntegers F) ^ n := by
-  obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer F
-  have hϖ : Valued.v (π : v.adicCompletion F) = WithZero.exp (-1 : ℤ) := by
-    rw [HeightOneSpectrum.valuedAdicCompletion_eq_valuation', hπ]
-  have h1 : Valued.v (π : v.adicCompletion F) < 1 := by
-    rw [hϖ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
-  let ϖ : v.adicCompletionIntegers F := ⟨π, h1.le⟩
-  have hm : ϖ ∈ IsLocalRing.maximalIdeal (v.adicCompletionIntegers F) :=
-    Valuation.Integer.not_isUnit_iff_valuation_lt_one.2 h1
-  have h0 : (π : v.adicCompletion F) ≠ 0 := fun e => by
-    rw [e, map_zero] at hϖ; exact WithZero.exp_ne_zero hϖ.symm
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    intro x hx
-    have hy : Valued.v ((x : v.adicCompletion F) / π) ≤ WithZero.exp (-(n : ℤ)) := by
-      rw [map_div₀, hϖ, div_le_iff₀ (WithZero.exp_pos)]
-      refine hx.trans_eq ?_
-      rw [← WithZero.exp_add]; congr 1; push_cast; ring
-    have hy1 : Valued.v ((x : v.adicCompletion F) / π) ≤ 1 :=
-      hy.trans (by rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega)
-    have e : x = ϖ * ⟨_, hy1⟩ := Subtype.ext (by
-      change (x : v.adicCompletion F) = π * (x / π)
-      field_simp)
-    rw [e, pow_succ']
-    exact Ideal.mul_mem_mul hm (ih _ hy)
-
-end TotallyRealModularity.ModularityFromLevelStatement
-
-namespace TotallyRealModularity
-open ModularityFromLevelStatement
-
-theorem main_of_mainLevel (h : ModularityLevelEqConductor) : EllipticConductorLevel.Main := by
-  intro F _ _ _ E _
-  obtain ⟨f, hc, hs, he, φ, hφ, hl⟩ := h F E
-  refine ⟨f, conductor E hc, functional E he, φ, ?_, ?_, fun v => ?_⟩
-  · refine OpenLevelForms.isHilbertWeightTwo_of_isForm (hol GT.main) hφ ?_
-    filter_upwards [hs.compl_mem_cofinite] with v hv k g
-    have : f v = 0 := by simpa using hv
-    exact (hl v).1 k (by simp [this]) g
-  · exact fun v k hk g => (hl v).1 k (mem_pow v _ _ hk) g
-  · obtain ⟨-, g, b⟩ := hl v
-    refine ⟨fun hg => (g hg).2, fun hS => ?_, fun hm hn => ?_, fun hA => ?_⟩
-    · have hS' : (minEq E v).HasSplitMultiplicativeReduction (v.adicCompletionIntegers F) := hS
-      have := b fun hg => WeierstrassCurve.HasMultiplicativeReduction.not_hasGoodReduction _
-        hS'.toHasMultiplicativeReduction hg
-      rw [badReductionCoefficient, if_pos hS'] at this
-      exact (by simpa using this : EigU φ v 1)
-    · have hm' : (minEq E v).HasMultiplicativeReduction (v.adicCompletionIntegers F) := hm
-      have hn' : ¬ (minEq E v).HasSplitMultiplicativeReduction (v.adicCompletionIntegers F) := hn
-      have := b fun hg => WeierstrassCurve.HasMultiplicativeReduction.not_hasGoodReduction _ hm' hg
-      rw [badReductionCoefficient, if_neg hn', if_pos hm'] at this
-      exact (by simpa using this : EigU φ v (-1))
-    · have hA' : (minEq E v).HasAdditiveReduction (v.adicCompletionIntegers F) := hA
-      have := b fun hg => WeierstrassCurve.HasAdditiveReduction.not_hasGoodReduction _ hA' hg
-      have n1 : ¬ (minEq E v).HasMultiplicativeReduction (v.adicCompletionIntegers F) :=
-        fun hm => WeierstrassCurve.HasAdditiveReduction.not_hasMultiplicativeReduction _ hA' hm
-      have n2 : ¬ (minEq E v).HasSplitMultiplicativeReduction (v.adicCompletionIntegers F) :=
-        fun hm => n1 hm.toHasMultiplicativeReduction
-      rw [badReductionCoefficient, if_neg n2, if_neg n1] at this
-      exact (by simpa using this : EigU φ v 0)
-
-end TotallyRealModularity
-end
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
 noncomputable section
@@ -1769,35 +1557,7 @@ end TotallyRealModularity.EllipticConductor
 end
 end
 section
-namespace TotallyRealModularity.EllipticConductor.ConductorExponentAssembly.ConductorExponentClosure
-theorem expAll_closed (h : Hilb) (q : Quot) : ExpAll :=
-  ArtinEpsilonExponent.expAll_of h q LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal TotallyRealModularity.auxiliaryCompatibilityDatum TotallyRealModularity.localFactorIntegralJ_holds TotallyRealModularity.localFactorNonIntegralJ_holds TotallyRealModularity.mulZ TotallyRealModularity.potentiallyGoodReduction_holds EllipticTateModule.L.existenceProperty EllipticTateModule.L.tateModuleGoodReduction₂ TotallyRealModularity.epsilonExponentSemistable_holds TotallyRealModularity.gm TotallyRealModularity.goodModelTransport_holds
-theorem exists_form_prescribed_local_vectors : UpL := prescribedLocalVectorsImplication_holds (TotallyRealModularity.toWeightTwoOfLowering_holds GT.main TotallyRealModularity.low)
-end TotallyRealModularity.EllipticConductor.ConductorExponentAssembly.ConductorExponentClosure
-namespace TotallyRealModularity.EllipticConductor
-open ConductorExponentAssembly.ConductorExponentClosure
-theorem mainCond_of (h : Hilb) (q : Quot) : FunctionalEquationWithConductor :=
-  condOf TotallyRealModularity.modFld TotallyRealModularity.epsA TotallyRealModularity.localFactorIntegralJ_holds TotallyRealModularity.localFactorNonIntegralJ_holds TotallyRealModularity.cc TotallyRealModularity.gm TotallyRealModularity.goodModelTransport_holds RamanujanSelberg.tr RamanujanSelberg.mod RamanujanSelberg.parU TotallyRealModularity.modE (expAll_closed h q)
-theorem semistableModularityLevel_of_hilb_of_quot (h : Hilb) (q : Quot) (n : NewVectorExistsExponentOne) : SemistableModularityLevel :=
-  semistableLevelImplication_holds TotallyRealModularity.modFld TotallyRealModularity.epsA TotallyRealModularity.localFactorIntegralJ_holds TotallyRealModularity.localFactorNonIntegralJ_holds TotallyRealModularity.cc TotallyRealModularity.gm TotallyRealModularity.goodModelTransport_holds RamanujanSelberg.tr RamanujanSelberg.mod RamanujanSelberg.parU TotallyRealModularity.modE (expAll_closed h q) n exists_form_prescribed_local_vectors
-    TotallyRealModularity.weightTwoIffInfinitesimalCharacter_holds
-theorem mainLevel_of (h : Hilb) (q : Quot) (n : CasselmanNewVectorExists) : ModularityLevelEqConductor :=
-  levelOf TotallyRealModularity.modFld TotallyRealModularity.epsA TotallyRealModularity.localFactorIntegralJ_holds TotallyRealModularity.localFactorNonIntegralJ_holds TotallyRealModularity.cc TotallyRealModularity.gm TotallyRealModularity.goodModelTransport_holds RamanujanSelberg.tr RamanujanSelberg.mod RamanujanSelberg.parU TotallyRealModularity.modE (expAll_closed h q) n exists_form_prescribed_local_vectors
-    TotallyRealModularity.weightTwoIffInfinitesimalCharacter_holds
-theorem functionalEquationWithConductor_of_hilb (h : Hilb) : FunctionalEquationWithConductor := mainCond_of h (quotOf ramF)
-theorem semistableModularityLevel_of_hilb (h : Hilb) (n : NewVectorExistsExponentOne) : SemistableModularityLevel := semistableModularityLevel_of_hilb_of_quot h (quotOf ramF) n
-theorem modularityLevelEqConductor_of_hilb (h : Hilb) (n : CasselmanNewVectorExists) : ModularityLevelEqConductor := mainLevel_of h (quotOf ramF) n
-end TotallyRealModularity.EllipticConductor
-end
-section
 namespace TotallyRealModularity.EllipticConductor
 theorem hilb : Hilb := hilbOf ramF
-theorem mainCond : FunctionalEquationWithConductor := functionalEquationWithConductor_of_hilb hilb
-theorem semistableModularityLevel_holds : SemistableModularityLevel :=
-  semistableModularityLevel_of_hilb hilb (newVectorExistsExponentOne_holds LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal epsF (artEpsOf epsF (quotOf ramF) (aIndOf ramF hilb)
-    (chrOf epsF ramF (quotOf ramF) (aIndOf ramF hilb))) ramF)
-theorem mainLevelNew (n : CasselmanNewVectorExists) : ModularityLevelEqConductor := modularityLevelEqConductor_of_hilb hilb n
-theorem main_of_newVector (n : CasselmanNewVectorExists) : EllipticConductorLevel.Main := main_of_mainLevel (mainLevelNew n)
-theorem san : ConductorUnique := sanCond
 end TotallyRealModularity.EllipticConductor
 end

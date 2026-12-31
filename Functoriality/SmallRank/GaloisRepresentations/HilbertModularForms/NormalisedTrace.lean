@@ -207,8 +207,6 @@ def RM' : Prop :=
       n = 2 * m ∧ HasStableComplements r ∧ (∀ g, (r g).val.trace = t g ∧ (r g).val.det = d g) ∧
       ∀ g x i, e ((ρ g).val.mulVec x) i = (r g).val.mulVec (e x i)
 
-theorem of_rm' (h : RM') : SemisimpleMultipleOfTwoDimensional := fun k _ _ _ G _ n ρ t d => h k G n ρ t fun g => d g
-
 end HilbertGaloisRepresentation
 end
 section
@@ -834,8 +832,6 @@ theorem rm' : RM' := by
   simp only [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two] at t1 t2
   rw [Matrix.det_fin_two, e2]
   linear_combination (1 / 2 : k) * ((r h).val 0 0 + (r h).val 1 1 + a + b) * t1 - (1 / 2 : k) * t2
-
-theorem rm : SemisimpleMultipleOfTwoDimensional := of_rm' rm'
 
 end HilbertGaloisRepresentation
 end

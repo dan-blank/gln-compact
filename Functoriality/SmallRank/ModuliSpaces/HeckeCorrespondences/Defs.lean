@@ -137,9 +137,6 @@ noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom)
 open _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.SG
-def MultiplierQuasiInverse : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (Ω : Type) [Field Ω] [IsAlgClosed Ω]
-  [CharZero Ω] (s : 𝓞 k →+* Ω) (u u' : NaiveModuliObject₃ i Ω) (φ : Hom u.X u'.X) (m : ℕ), IsUnit (s D.dis) → u.Adm s → u'.Adm s → 0 < m →
-  Mult (pcl u) (pcl u') φ m → ∃ ψ : Hom u'.X u.X, Hom.comp ψ φ = m • Hom.id u.X
 def IsogenyAtPlaceIffClosedConditions : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type)
   [Fintype W] (L : SplitPlaceIdempotents₂ O W) (g : ℕ) (T : Type) [CommRing T] [IsNoetherianRing T] (w : W) (t : ℕ) (X Y : AbelianSchemeWithAction₂ O T g)
   (c : _root_.UnitaryShimuraModels.Cl.Pic X.X.A) (c' : _root_.UnitaryShimuraModels.Cl.Pic Y.X.A) (φ : Hom X.X Y.X), ¬ L.l ∣ t → IsPol X c t → IsPol Y c' t →
@@ -147,12 +144,6 @@ def IsogenyAtPlaceIffClosedConditions : Prop := ∀ (O : Type) [CommRing O] [Sta
     Kills (L.l • Hom.id X.X) (Hom.comp φ (End.h (X.i (1 - L.e w)))) →
     L.AtW w 1 c c' φ ∧ L.DividesAtPlace₂ (L.c w) (Y₁ := X) (Y₂ := Y) (L.mul X 1) φ ∧ L.DividesAtPlace₂ w (Y₁ := Y) (Y₂ := X) φ (L.mul X 1)) ∧
   ∀ j, L.IsHeckeTypeIsogeny w j c c' φ → Kills (L.l • Hom.id X.X) (Hom.comp φ (End.h (X.i (1 - L.e w))))
-def DegreeAtPlaceLocallyConstant : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type)
-  [Fintype W] (L : SplitPlaceIdempotents₂ O W) (g : ℕ) (T : Type) [CommRing T] [IsNoetherianRing T] (w : W) (X Y : AbelianSchemeWithAction₂ O T g)
-  (φ : Hom X.X Y.X), IsLinearWithQuasiInverse φ → ∃ deg : PrimeSpectrum T → ℕ, IsLocallyConstant deg ∧
-    ∀ (A : Type) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] (σ : T →+* A) (X' Y' : AbelianSchemeWithAction₂ O A g) (a : X'.X.A ⟶ X.X.A)
-      (b : Y'.X.A ⟶ Y.X.A) (φ' : Hom X'.X Y'.X), IsActionBaseChange₂ σ X X' a → IsActionBaseChange₂ σ Y Y' b → Hom.m φ' ≫ b = a ≫ Hom.m φ →
-      L.HasDegreeAtPlace w φ' (deg (PrimeSpectrum.comap σ (closedPoint A)))
 def QuasiInverseIsLocal : Prop := ∀ (T : Type) [CommRing T] [IsNoetherianRing T] (g : ℕ) (X Y : AbS T g) (φ : Hom X Y) (ψ₀ : Hom Y X)
   (n m : ℕ), 0 < n → Hom.comp ψ₀ φ = n • Hom.id X →
   (∀ x : T, x ≠ 0 → ∃ (A : Type) (_ : CommRing A) (σ : T →+* A) (X' Y' : AbS A g) (a : X'.A ⟶ X.A) (b : Y'.A ⟶ Y.A)

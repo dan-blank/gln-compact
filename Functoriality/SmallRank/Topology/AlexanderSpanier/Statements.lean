@@ -351,10 +351,6 @@ def qHom (hP : Stab (Γ := Γ) P) (hQ : Stab (Γ := Γ) Q) (hP' : Stab (Γ := Γ
         apply Submodule.linearMap_qext; ext c
         exact congrArg (Submodule.Quotient.mk (p := Q'.comap P'.subtype)) (Subtype.ext (hf γ c.1)) }
 
-theorem subquotientHom_mk (f : AlexanderSpanierCochain₂ S D Λ q →ₗ[Λ] AlexanderSpanierCochain₂ S D Λ q') (hfP : ∀ c ∈ P, f c ∈ P') (hfQ : ∀ c ∈ P, c ∈ Q → f c ∈ Q')
-    (hf : ∀ γ c, f (trans Λ Γ q γ c) = trans Λ Γ q' γ (f c)) {c : AlexanderSpanierCochain₂ S D Λ q} (hc : c ∈ P) :
-    (qHom hP hQ hP' hQ' f hfP hfQ hf).hom (qq hP hQ c hc) = qq hP' hQ' (f c) (hfP c hc) := rfl
-
 end hom
 end ArithmeticGroupCohomology.CochainClassMaps
 end
@@ -571,9 +567,6 @@ lemma lineHeight_smul (X : Geom ι K n) (γ : Γ) (ℓ : X.Lin) (σ : Cos ι K) 
     lineHeight X (γ • ℓ) (γ • σ) (γ • x) = lineHeight X ℓ σ x := by
   obtain ⟨k, hk, e⟩ := out_smul γ σ
   simp only [lineHeight, e, X.invK _ _ _ _ hk, X.inv]
-
-lemma short_iff (X : Geom ι K n) (ε : ℝ) (ℓ : X.Lin) (σ : Cos ι K) (x : X.D) :
-    Short X ε ℓ σ x ↔ lineHeight X ℓ σ x < ε := Iff.rfl
 
 lemma lineHeight_cont (X : Geom ι K n) (ℓ : X.Lin) (σ : Cos ι K) : Continuous (lineHeight X ℓ σ) := X.cont _ _
 

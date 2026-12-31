@@ -61,10 +61,6 @@ theorem decomposition_awayInclusion_eq (x : H2 d s) : t.eG (t.iH x) = (x, 1) := 
 theorem decomposition_localInclusion_eq (x : A.LocalAlgebraUnits) : t.eG (t.iA x) = (1, x) := by simp [InvolutiveAlgebraData.Tr.iA]
 theorem decomposition_localInclusion_GL2 (x : GLw s 2) : t.eΓ (t.iA' x) = (1, x) := by simp [InvolutiveAlgebraData.Tr.iA']
 
-theorem iH_eq {δ : A.G} (h : (t.eG δ).2 = 1) : t.iH (t.eG δ).1 = δ := by
-  apply t.eG.injective
-  rw [decomposition_awayInclusion_eq]; exact Prod.ext rfl h.symm
-
 theorem pr_eq_one_of_eG_snd_eq_one {δ : A.G} (h : (t.eG δ).2 = 1) : pr A.B s (δ.1 : UnitaryTraceComparison.FiniteAdelicUnits d.K A.B).val = 1 := by
   have := t.G_s δ
   rw [h] at this

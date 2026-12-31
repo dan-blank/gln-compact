@@ -22,8 +22,6 @@ lemma alpha3b_isCartesianOfDegree (u : T ⟶ X) (F : Sh Λ X) : (alpha3b Λ u F)
     (by rw [alpha3b_spec]; exact DerivedArrowOver.cart_isCartesianOfDegree _ _) ((DerivedArrowOver.ofSh_isCartesianOfDegree _).2 inferInstance)
 def actEquiv3b {K L : D Λ T} (α : DerivedArrowOver (𝟙 T) 0 K L) (hα : α.IsCartesianOfDegree) : EtaleHypercohomology L 0 ≃ₗ[Λ] EtaleHypercohomology K 0 :=
   LinearEquiv.ofBijective (DerivedArrowOver.actLinearMap α 0 0) (((DerivedArrowOver.isPush_iff_isCartesianOfDegree α).2 hα).acyc 0 0 rfl)
-lemma actEquiv3b_apply {K L : D Λ T} (α : DerivedArrowOver (𝟙 T) 0 K L) (hα : α.IsCartesianOfDegree) (c) :
-    actEquiv3b α hα c = α.act c 0 := rfl
 def etSec (F : Sh Λ X) (U : X.Etale) : PullbackHypercohomologyAlong ((singleTerm₂ Λ X).obj F) (eh U) 0 ≃ₗ[Λ] F.obj.obj (op U) :=
   (actEquiv3b (alpha3b Λ (eh U) F) (alpha3b_isCartesianOfDegree _ _)).symm ≪≫ₗ h0Equiv ((pb Λ (eh U)).obj F) ≪≫ₗ
     (sigEquiv3b Λ F U).symm

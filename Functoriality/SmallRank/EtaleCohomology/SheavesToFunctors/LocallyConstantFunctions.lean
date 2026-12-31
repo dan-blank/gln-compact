@@ -180,9 +180,6 @@ theorem toLocallyConstant_class (c : TestObjectOverScheme ι f) (U : (GeometricF
   change ev J M c (((Phi f J Λ).map (Ψ M)).app c (cls J Λ _ U s (ULift.up t))) = _
   rw [cls_nat]
   exact ev_cls J M c U s _
-theorem toLocallyConstant_constSection (c : TestObjectOverScheme ι f) (U : (GeometricFibre₂ f φ₀).Etale) (s : (fb J c).obj U) (m : M) :
-    wP J M c (cls J Λ _ U s (ULift.up (cs M U m))) = ULift.up (LocallyConstant.const _ m) := by
-  rw [toLocallyConstant_class, Ψ_cs]; rfl
 end EtaleSheafToFunctor
 end
 end PerfectRingCohomology
@@ -387,8 +384,6 @@ def cmH (c : PerfectTestObject p) (M : Type) [AddCommGroup M] :
 def eqv (c : PerfectTestObject p) (M : Type) [AddCommGroup M] :
     LocallyConstant (PrimeSpectrum c.A) M ≃+ LocallyConstant (PrimeSpectrum (TestRingInvertP c)) M :=
   AddEquiv.ofBijective (cmH c M) (LCb c M)
-theorem eqv_apply (c : PerfectTestObject p) (M : Type) [AddCommGroup M] (ψ : LocallyConstant (PrimeSpectrum c.A) M) :
-    eqv c M ψ = ψ.comap (κ c) := rfl
 theorem eqv_symm_const (c : PerfectTestObject p) (M : Type) [AddCommGroup M] (m : M) :
     (eqv c M).symm (LocallyConstant.const _ m) = LocallyConstant.const _ m :=
   (eqv c M).symm_apply_eq.2 rfl

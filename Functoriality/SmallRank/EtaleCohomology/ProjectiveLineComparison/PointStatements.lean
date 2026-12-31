@@ -183,9 +183,6 @@ theorem regV_of_pv_eq_coe (h : IsAbsolutelyIntegrallyClosed η) {x : Pts f} {a :
   · obtain ⟨d, hd⟩ := hx; rw [pv_eq_of_regularWithValue h hd] at ha; rwa [← OnePoint.coe_injective ha]
   · rw [pv_eq_infty_of_not_regularWithValue hx] at ha; exact absurd ha.symm (OnePoint.coe_ne_infty c)
 
-theorem not_exists_regV_of_pv_eq_infty (h : IsAbsolutelyIntegrallyClosed η) {x : Pts f} {a : L} (ha : pv η x a = OnePoint.infty) : ¬ ∃ c, regularWithValue η x a c :=
-  fun ⟨c, hc⟩ => OnePoint.coe_ne_infty c ((pv_eq_of_regularWithValue h hc).symm.trans ha)
-
 variable [Algebra ℂ L]
   (hφ : ∀ c : ℂ, algebraMap ℂ L c = iota η ⊤ (fun _ _ => trivial) (f.appTop ((Scheme.ΓSpecIso (.of ℂ)).inv c)))
 include hφ
@@ -294,9 +291,6 @@ def vsub {K : Type} [Field K] [Algebra ℂ K] (v : Pl K) : ValuationSubring K wh
       show v.1 a⁻¹ ≠ _
       rw [v.2.inv a ha0, ha]; exact OnePoint.coe_ne_infty _
     · exact Or.inl ha
-
-theorem mem_vsub {K : Type} [Field K] [Algebra ℂ K] (v : Pl K) (a : K) :
-    a ∈ vsub v ↔ v.1 a ≠ OnePoint.infty := Iff.rfl
 
 theorem fin_of_int (K : IntermediateField ℂ L) (v : Pl K) (z : K) (hz : v.1 z ≠ OnePoint.infty)
     (b : K) (hb : IsIntegral (Algebra.adjoin ℂ ({(z : L)} : Set L)) (b : L)) : v.1 b ≠ OnePoint.infty := by
@@ -598,8 +592,6 @@ theorem vr (x₀ : Pts f) (a : L) (ha : a ∈ relAlgebraicClosureAdjoin D.crd) (
 
 def phi (x₀ : Pts f) : Pl (relAlgebraicClosureAdjoin D.crd) :=
   ⟨fun a => pv η x₀ (a : L), isPlace_of_valuationRing hφ h (relAlgebraicClosureAdjoin D.crd) x₀ (vr hφ h D x₀)⟩
-
-theorem phi_apply (x₀ : Pts f) (a : relAlgebraicClosureAdjoin D.crd) : (phi hφ h D x₀).1 a = pv η x₀ (a : L) := rfl
 
 omit hφ in
 theorem crd_ne_zero : D.crd ≠ 0 := fun h0 => D.coordinateTranscendental (by rw [h0]; exact isAlgebraic_zero)

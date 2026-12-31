@@ -78,12 +78,6 @@ theorem chQ_mul (x : Pt) (a b : Chr x) : chQ x (a * b) = chQ x a * chQ x b := by
   by_cases hg : g ∈ x.W
   · simp [chQ, subgroupExtendByZero_of_mem₂ _ hg]
   · simp [chQ, subgroupExtendByZero_of_not_mem _ hg]
-theorem heckeValue_mul₂ (a b : Hecke K) (P : Ideal Zb) : hq (a.mul b) P = hq a P * hq b P := by
-  unfold hq
-  split_ifs with hP
-  · exact (congrArg (chQ (PolarisedDeformation.pt K P hP)) (MonoidHom.ext fun x => LocalCoefficients.Lift.mul_loc a b _ x :
-      (a.mul b).loc _ = (a.loc _ * b.loc _ : Chr (PolarisedDeformation.pt K P hP)))).trans (chQ_mul _ _ _)
-  · simp
 end hecke
 end gg
 end LocalLanglandsCorrespondence

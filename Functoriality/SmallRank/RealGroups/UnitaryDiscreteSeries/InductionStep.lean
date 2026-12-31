@@ -577,7 +577,6 @@ def mkD (hm : ∀ g, mat (φ g) = Ψ (mat g)) (hK : ∀ k ∈ RealUnitaryMaximal
     rintro _ ⟨k, hk, rfl⟩
     show O.ρ (φ k) (O.j f) ∈ _
     rw [O.jΩ]; exact Submodule.mem_map_of_mem (hV _ (hK k hk))
-theorem mkD_L (hm) (hK) (X) : (mkD O φ hφ Ψ hm hK).L X = QuadraticOperatorOfMatrix O (Ψ X) := rfl
 theorem sum_single_kronecker_one_smul {X : Type} [AddCommGroup X] [Module ℂ X] (f : ι × ι' → ι × ι' → X) (i j : ι) :
     ∑ p, ∑ q, (Matrix.single i j (1 : ℂ) ⊗ₖ (1 : Matrix ι' ι' ℂ)) p q • f p q = ∑ α, f (i, α) (j, α) := by
   simp [Fintype.sum_prod_type, Matrix.single_apply, Matrix.one_apply, ite_and]

@@ -256,12 +256,6 @@ theorem rightTranslate_center_mem_fixed {c : Γ} (hcz : c ∈ Subgroup.center Γ
     rw [← Module.End.mul_apply, ← map_mul, (Subgroup.mem_center_iff.1 hcz l), map_mul, Module.End.mul_apply,
       Hk.mem_subgroupFixedVectors₂.1 hf.2 l (by assumption)]⟩
 
-theorem restrict_central_comm_rV {c : Γ} (hcz : c ∈ Subgroup.center Γ) (g : GLw w N) :
-    (rt Γ c).restrict (rightTranslate_center_mem_fixed hP hcz) * kernelFixedVectorsRep S K hP g = kernelFixedVectorsRep S K hP g * (rt Γ c).restrict (rightTranslate_center_mem_fixed hP hcz) :=
-  LinearMap.ext fun f => Subtype.ext (by
-    show rt Γ c (rt Γ (a g) f) = rt Γ (a g) (rt Γ c f)
-    rw [← Module.End.mul_apply, ← map_mul, ← (Subgroup.mem_center_iff.1 hcz (a g)), map_mul, Module.End.mul_apply])
-
 omit hP in
 theorem hk_eq_hk_central_translate {K₁ : Subgroup Γ} {F : Γ → ℤ} (hF : HFn K₁ F) {c : Γ} (hcz : c ∈ Subgroup.center Γ) {x : Γ → ℂ}
     (hx : x ∈ subgroupFixedVectors K₁ (rt Γ)) : hk K₁ (rt Γ) F x = hk K₁ (rt Γ) (fun g => F (c * g)) (rt Γ c x) := by

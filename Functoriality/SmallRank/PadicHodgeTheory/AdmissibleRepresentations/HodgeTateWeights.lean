@@ -124,25 +124,6 @@ theorem ht_spec (hL : T.HodgeTateDeRhamProperties p) {r : Rep n (Ql p)} (hr : Is
   refine (((local_properties_restrict_iso hL (h (j.comp (s : Qb →+* Qb))).1.1 (H := (Gal k).comap (res j)) c (X := (r s)⁻¹) fun g hg => ?_).2.2.2.1 (h j)).2 _ _).1 w
   rw [res_comp, hr _ (mul_mem (inv_mem m) (c g hg)) _ m, hr _ (inv_mem m) _ (c g hg), hr.inv m, inv_inv]
 
-theorem ht_res (hL : T.HodgeTateDeRhamProperties p) [FiniteDimensional ℚ k'] (le : k ≤ k') {r r' : Rep n (Ql p)}
-    (hr : IsHom (Gal k) r) (e : Iso (Gal k') r r') (h : isHodgeTateAboveEll k r) : isHodgeTateAboveEll k' r' ∧
-    ∀ τ, ht k' r' τ = ht k r (τ.comp (IntermediateField.inclusion le).toRingHom) := by
-  have R := fun j : Qb →+* Ql p => (local_properties_restrict_iso hL (H' := (Gal k').comap (res j))
-    (ρ' := fun γ => r' (res j γ)) ((isOpen_Gal k').preimage (res_cont j))
-    (fun _ a => Gal_anti le a) fun _ a => e.choose_spec _ a).2.2.2.1 (h j)
-  exact ⟨fun j => (R j).1, fun τ => ht_eq fun j hj => ((R j).2 _ _).1
-    (ht_spec hL hr h j fun a => hj ⟨a, le a.2⟩)⟩
-
-theorem isHT_kronecker_and_ht_eq_bind (hL : T.HodgeTateDeRhamProperties p) {n' : ℕ} {r : Rep n (Ql p)} {r' : Rep n' (Ql p)}
-    {t : Rep (n * n') (Ql p)} (hr : IsHom (Gal k) r) (hr' : IsHom (Gal k) r') (e : ∀ g ∈ Gal k,
-      (t g).val = Matrix.reindex finProdFinEquiv finProdFinEquiv ((r g).val ⊗ₖ (r' g).val))
-    (h : isHodgeTateAboveEll k r) (h' : isHodgeTateAboveEll k r') : isHodgeTateAboveEll k t ∧
-    ∀ τ, ht k t τ = (ht k r τ).bind fun a => (ht k r' τ).map (a + ·) := by
-  have R := fun j : Qb →+* Ql p => (hL.tens n n' _ _ _ (fun γ => t (res j γ))
-    fun _ a => e _ a).2.2 (h j) (h' j)
-  exact ⟨fun j => (R j).1, fun τ => ht_eq fun j hj => (R j).2 _ _ _
-    (ht_spec hL hr h j hj) (ht_spec hL hr' h' j hj)⟩
-
 theorem exists_finite_cris_of_crys_pullL (hL : T.HodgeTateDeRhamProperties p) (h : Ind j P) [FiniteDimensional ℚ k] {ρ : Rep n (Ol p)}
     (c : Crys H (localPullbackRep j ρ)) : ∃ k', k ≤ k' ∧ FiniteDimensional ℚ k' ∧ cris n p k' P ρ :=
   have ⟨k', a, b, le⟩ := sub_fld h k c.1.1
@@ -215,44 +196,5 @@ theorem padicHodgeFacts_of_weilDeligneProperties (hL : ∀ (p : ℕ) [Fact p.Pri
       exact ⟨this.1, (this.2 _ _).1 b⟩
     exact ⟨fun j => (R j).1, fun τ => ht_eq fun j hj =>
       (show j.comp (algebraMap k Qb) = τ from RingHom.ext hj) ▸ (R j).2⟩
-
-section
-open SymmetricPowerDeduction AutomorphicRepresentationsGL
-variable (hL : ∀ (p : ℕ) [Fact p.Prime], T.HodgeTateDeRhamProperties p) {ι : PrimeWithPadicComplexIso} {F K : TotallyRealSubfield}
-theorem ofGaloisRep_val₂ (r : MatrixGaloisRep ι K) {g : G} (hg : g ∈ CharactersWithLocalConditions.Gal K.K) : (ofG r g).val = r.ρ ⟨g, hg⟩ := by
-  have : WeilDeligneTheory.subgroupExtendByZero₃ (fun h => r.ρ h) g = r.ρ ⟨g, hg⟩ := dif_pos hg
-  rw [ofG, this, toGL_val' ((Group.isUnit _).map r.ρ)]
-theorem isHom_ofGaloisRep₂ (r : MatrixGaloisRep ι K) : IsHom (CharactersWithLocalConditions.Gal K.K) (ofG r) := fun a ha b hb => Units.ext (by
-  rw [Units.val_mul, ofGaloisRep_val₂ r ha, ofGaloisRep_val₂ r hb, ofGaloisRep_val₂ r (mul_mem ha hb), ← map_mul]; rfl)
-include hL
-theorem ht_iso_half (r r' : MatrixGaloisRep ι K) (e : r.Iso r') (h : galoisHodgeTateData₂.IsHodgeTate₂ r) :
-    galoisHodgeTateData₂.IsHodgeTate₂ r' ∧ ∀ v, galoisHodgeTateData₂.HT r v = galoisHodgeTateData₂.HT r' v := by
-  obtain ⟨n, ρ⟩ := r
-  obtain ⟨n', ρ'⟩ := r'
-  obtain ⟨A, B, h1, h2, h3⟩ := e
-  obtain rfl : n = n' := by simpa using Matrix.square_of_invertible A B h1 h2
-  have := K.fd
-  have := ht_res (hL ι.l) le_rfl (r' := ofG ⟨n, ρ'⟩) (isHom_ofGaloisRep₂ ⟨n, ρ⟩) ⟨⟨B, A, h2, h1⟩, fun g hg =>
-    Units.ext (by
-      rw [Units.val_mul, Units.val_mul, ofGaloisRep_val₂ _ hg, ofGaloisRep_val₂ _ hg, Units.inv_mk, mul_assoc]
-      erw [h3]
-      rw [← mul_assoc, h2, one_mul])⟩ h
-  exact ⟨this.1, fun v => (this.2 (ι.e.symm.toRingHom.comp v.embedding)).symm⟩
-theorem ht_res_half (le : F ≤ K) (r : MatrixGaloisRep ι F) (h : galoisHodgeTateData₂.IsHodgeTate₂ r) :
-    galoisHodgeTateData₂.IsHodgeTate₂ (r.res le) ∧ ∀ w, galoisHodgeTateData₂.HT (r.res le) w = galoisHodgeTateData₂.HT r (w.comap (SymmetricPowerDeduction.incl le)) := by
-  have := K.fd
-  have := ht_res (hL ι.l) (k := F.K) (k' := K.K) le (r' := ofG (r.res le)) (isHom_ofGaloisRep₂ r)
-    (iso_of_eq fun g hg => Units.ext ((ofGaloisRep_val₂ _ hg).trans (ofGaloisRep_val₂ r (Gal_anti le hg)).symm)) h
-  refine ⟨this.1, fun w => (this.2 _).trans (congrArg _ ?_)⟩
-  have := F.tr
-  rw [NumberField.InfinitePlace.comap_embedding_of_isReal _ (NumberField.IsTotallyReal.isReal _)]
-  rfl
-theorem isHT_ten_and_HT_ten_eq_bind (r r' : MatrixGaloisRep ι K) (h : galoisHodgeTateData₂.IsHodgeTate₂ r) (h' : galoisHodgeTateData₂.IsHodgeTate₂ r') :
-    galoisHodgeTateData₂.IsHodgeTate₂ (r.kroneckerTensorProduct r') ∧
-      ∀ v, galoisHodgeTateData₂.HT (r.kroneckerTensorProduct r') v = (galoisHodgeTateData₂.HT r v).bind fun a => (galoisHodgeTateData₂.HT r' v).map (a + ·) := by
-  have := isHT_kronecker_and_ht_eq_bind (hL ι.l) (t := ofG (r.kroneckerTensorProduct r')) (isHom_ofGaloisRep₂ r) (isHom_ofGaloisRep₂ r') (fun g hg => by
-    rw [ofGaloisRep_val₂ r hg, ofGaloisRep_val₂ r' hg]; exact ofGaloisRep_val₂ (r.kroneckerTensorProduct r') hg) h h'
-  exact ⟨this.1, fun v => this.2 _⟩
-end
 
 end PadicHodge

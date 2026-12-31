@@ -10,9 +10,6 @@ noncomputable section
 namespace DworkFamily.DeterminantClassAllRanks
 open PolarisedDeformation DworkFamily DworkFamily.F
 
-def ExistsPrimeOddOrder : Prop := ∀ n p W : ℕ, 0 < n → p.Prime → p ≠ 2 → ¬ p ∣ n →
-  ∃ e : ℕ, e.Prime ∧ W ≤ e ∧ n ∣ e - 1 ∧ Odd (orderOf (p : ZMod e)) ∧ (orderOf (p : ZMod e)).Coprime n
-
 def CyclotomicDetIsNthPower : Prop := ∀ (N n u p f : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j) (F : Fam N n u p j J) (h : G),
   IsDworkParameterAnyRank N n u → ¬ p ∣ N → 0 < f → p ^ f ≡ 1 [MOD N] → (Even n → 4 * n ^ 2 * (p - 1) ∣ p ^ f - 1) →
   h ∈ Gal (cyc N) → ∃ y : kl p, y ≠ 0 ∧ y ^ (p ^ f) = y ∧ y ^ n = (red (F.R 1 0) h).val.det

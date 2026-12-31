@@ -116,7 +116,6 @@ structure TensorProductIngredients : Prop where
   dw : WildClassBreaks
   sel : W2 → HilbertNinetyBaseFields → Pow → RamanujanOverBaseField → SelbergOverBaseField
 def Final : Prop := Core → Head
-def Final2 : Prop := Core → TensorMaassType
 end AutomorphicTensorProduct
 end
 section

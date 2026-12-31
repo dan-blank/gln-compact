@@ -34,7 +34,6 @@ theorem f_eq (q : F) : ψ.toPsi.f q = ∏ᶠ v, (ψ.loc v (toV v.1 q) : ℂ) := 
 theorem re_add (w) (x y : ℝ) : ψ.re w (x + y) = ψ.re w x * ψ.re w y := by
   simp [GlobalAddCharacter.re, mul_add, Complex.exp_add]
 @[simp] theorem re_zero (w) : ψ.re w 0 = 1 := by simp [GlobalAddCharacter.re]
-theorem re_neg (w) (x : ℝ) : ψ.re w (-x) = (ψ.re w x)⁻¹ := by simp [GlobalAddCharacter.re, Complex.exp_neg]
 theorem re_norm (w) (x : ℝ) : ‖ψ.re w x‖ = 1 := by
   rw [GlobalAddCharacter.re, Complex.norm_exp]; simp
 theorem re_cont (w) : Continuous (ψ.re w) := by unfold GlobalAddCharacter.re; fun_prop
@@ -45,8 +44,6 @@ theorem finiteAdelicChar_add (x y : Af F S0) : ψ.af (x + y) = ψ.af x * ψ.af y
   rw [af, af, af, ← finprod_mul_distrib (ψ.finite_mulSupport_localCharacter x) (ψ.finite_mulSupport_localCharacter y)]
   simp [AddChar.map_add_eq_mul]
 @[simp] theorem finiteAdelicChar_zero : ψ.af 0 = 1 := by simp [af]
-theorem finiteAdelicChar_neg (x : Af F S0) : ψ.af (-x) = (ψ.af x)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← finiteAdelicChar_add, neg_add_cancel, finiteAdelicChar_zero])
 theorem norm_finiteAdelicChar (x : Af F S0) : ‖ψ.af x‖ = 1 :=
   finprod_induction (fun z : ℂ => ‖z‖ = 1) norm_one (fun a b ha hb => by rw [norm_mul, ha, hb, one_mul])
     fun _ => Circle.norm_coe _
@@ -65,8 +62,6 @@ theorem semilocalChar_add (x y : RR F S0) : ψ.rr (x + y) = ψ.rr x * ψ.rr y :=
   simp only [rr, Prod.fst_add, Prod.snd_add, Pi.add_apply, re_add, AddChar.map_add_eq_mul,
     Circle.coe_mul, Finset.prod_mul_distrib]; ring
 @[simp] theorem semilocalChar_zero : ψ.rr 0 = 1 := by simp [rr]
-theorem semilocalChar_neg (x : RR F S0) : ψ.rr (-x) = (ψ.rr x)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← semilocalChar_add, neg_add_cancel, semilocalChar_zero])
 theorem norm_semilocalChar₂ (x : RR F S0) : ‖ψ.rr x‖ = 1 := by
   rw [rr, norm_mul, norm_prod, norm_prod, Finset.prod_eq_one fun w _ => ψ.re_norm w _,
     Finset.prod_eq_one fun v _ => Circle.norm_coe _, one_mul]

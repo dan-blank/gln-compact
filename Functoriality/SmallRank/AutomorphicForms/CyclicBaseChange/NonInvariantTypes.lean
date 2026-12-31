@@ -108,35 +108,6 @@ theorem supp_ne_zero {x : Pt} {a : Cl x} (h : 0 < dm a) : supp a ≠ 0 := by
   rw [e] at this
   simp [rk] at this; omega
 
-theorem induction_eq_singleton_of_supercuspidal_moved (hL : WeakLiftNonSplitProperties) (C : CycExt k k' d s σ η) (hd : d.Prime) {u : AutomorphicTensorProduct.Pl k} {w : AutomorphicTensorProduct.Pl k'}
-    (hw : ov C.le u = {w}) (τ : CF k') (A : Isob k) (hτ : τ.f.Unitary) (hA : AutomorphicTensorProduct.Unit A) (hW : IsWeakAutomorphicInduction C.le {τ} A)
-    (hc : Cu (localComponentClass τ.f w)) (hne : supp (localComponentClass (τ.f.cj σ) w) ≠ {localComponentClass τ.f w}) (hG : ∀ π ∈ A, 0 < dm (localComponentClass π.f u)) :
-    ∃ Sg, A = {Sg} := by
-  have hU : AutomorphicTensorProduct.Unit ({τ} : Isob k') := fun π hπ => by rw [Multiset.mem_singleton.1 hπ]; exact hτ
-  have h1 : isobaricSupport {τ} w = {localComponentClass τ.f w} := by rw [isobaricSupport_singleton₄, hc.supp]
-  have h2 : isobaricSupport (cjI σ {τ}) w ≠ {localComponentClass τ.f w} := by
-    simp only [cjI, Multiset.map_singleton]
-    rw [isobaricSupport_singleton₄]; exact hne
-  obtain ⟨a, ha, -⟩ := (hL k k' d s σ η C hd u w hw).2 {τ} A hU hA hW |>.2.2.2 _ h1 h2
-  exact bind_single ha fun π hπ => supp_ne_zero (hG π hπ)
-
-theorem le_rank_of_mem_localSupport [IsCMField k] [IsCMField k'] (hB : LocalBaseChangeOfSupports) (hu : IsUnramifiedCMField k) (hu' : IsUnramifiedCMField k') (C : CycExt k k' d s σ η)
-    (hd : d.Prime) {u : AutomorphicTensorProduct.Pl k} {w : AutomorphicTensorProduct.Pl k'} (hw : ov C.le u = {w}) (A : Isob k) (A' : Isob k')
-    (hA : AutomorphicTensorProduct.Unit A) (hA' : AutomorphicTensorProduct.Unit A') (hW : WBC C.le A A') {N : ℕ} (h' : ∀ b ∈ isobaricSupport A' w, N ≤ dm b)
-    (hc : ∀ a ∈ isobaricSupport A u, Cu a) : ∀ a ∈ isobaricSupport A u, N ≤ dm a := by
-  obtain ⟨B, hB1, hB2, -⟩ := hB k k' d s σ η C hd hu hu' u w hw
-  have e := hB1 A A' hA hA' hW
-  intro a ha
-  obtain ⟨-, hr, -⟩ := hB2 a (hc a ha)
-  have hp : 0 < dm a := (hc a ha).pos
-  have hne : B a ≠ 0 := by
-    intro e0; rw [e0] at hr; simp [rk] at hr; omega
-  obtain ⟨b, hb⟩ := Multiset.exists_mem_of_ne_zero hne
-  have hbA : b ∈ isobaricSupport A' w := by rw [e]; exact Multiset.mem_bind.2 ⟨a, ha, hb⟩
-  calc N ≤ dm b := h' b hbA
-    _ ≤ rk (B a) := Multiset.le_sum_of_mem (Multiset.mem_map_of_mem dm hb)
-    _ = dm a := hr
-
 theorem induction_support_unramified_twist (hL : WeakLiftNonSplitProperties) (C : CycExt k k' d s σ η) (hd : d.Prime) {u : AutomorphicTensorProduct.Pl k} {w : AutomorphicTensorProduct.Pl k'}
     (hw : ov C.le u = {w}) (τ τ' : CF k') (A A' : Isob k) (hτ : τ.f.Unitary) (hτ' : τ'.f.Unitary) (hA : AutomorphicTensorProduct.Unit A)
     (hA' : AutomorphicTensorProduct.Unit A') (hW : IsWeakAutomorphicInduction C.le {τ} A) (hW' : IsWeakAutomorphicInduction C.le {τ'} A') (z : ℂ)

@@ -68,21 +68,6 @@ theorem levi_leviMatrix₂ (y : ∀ i, GL (Fin (m i)) A) : AutomorphicRepresenta
   have hij : i ≠ j := by
     intro e; subst e; simp at hcd
   rw [leviMatrix_apply₂, blockDiagonal'_apply_ne _ _ _ hij]
-theorem levi_det {p : GL (Fin (∑ i, m i)) A} {y : ∀ i, GL (Fin (m i)) A} (h : AutomorphicRepresentation.HasLeviBlocks p y) :
-    p.val.det = ∏ i, (y i).val.det := by
-  rw [BlockTriangular.det_fintype h.1]
-  refine Finset.prod_congr rfl fun k _ => ?_
-  let e : Fin (m k) ≃ {a // (finSigmaFinEquiv.symm a).1 = k} := Equiv.ofBijective
-    (fun c => ⟨finSigmaFinEquiv ⟨k, c⟩, by simp⟩) ⟨fun c c' hc => by
-      have := finSigmaFinEquiv.injective (congrArg Subtype.val hc)
-      simpa using this, fun a => by
-      obtain ⟨⟨i, c⟩, hc⟩ := finSigmaFinEquiv.surjective a.1
-      have hi : i = k := by simpa [← hc] using a.2
-      subst hi
-      exact ⟨c, Subtype.ext hc⟩⟩
-  refine (det_submatrix_equiv_self e _).symm.trans (congrArg det ?_)
-  ext a b
-  exact h.2 k a b
 theorem map_apply' {B : Type} [CommRing B] (f : A →+* B) {ι : Type} [Fintype ι] [DecidableEq ι] (p : GL ι A) (a b) :
     (GeneralLinearGroup.map f p).val a b = f (p.val a b) := rfl
 theorem levi_map {B : Type} [CommRing B] (f : A →+* B) {p : GL (Fin (∑ i, m i)) A} {y : ∀ i, GL (Fin (m i)) A}

@@ -54,8 +54,6 @@ def lcPre (M : ModuleCat.{0} Λ) : X.Etaleᵒᵖ ⥤ ModuleCat.{0} Λ where
   map_id _ := rfl
   map_comp _ _ := rfl
 def presheafSectionToLocallyConstant {M : ModuleCat.{0} Λ} {V : X.Etale} (s : (lcPre X M).obj (op V)) : LocallyConstant V.left M := s
-lemma lcPre_map_apply3b (M : ModuleCat.{0} Λ) {V W : X.Etale} (f : W ⟶ V) (s : LocallyConstant V.left M)
-    (w : W.left) : presheafSectionToLocallyConstant (((lcPre X M).map f.op).hom s) w = s (f.left w) := rfl
 set_option backward.isDefEq.respectTransparency false in
 theorem lcPre_isSheaf (M : ModuleCat.{0} Λ) : Presheaf.IsSheaf X.smallEtaleTopology (lcPre X M) := by
   intro E U S hS x hx

@@ -60,79 +60,6 @@ namespace LocalHarmonicAnalysis.FourierJacobiUniqueness
 open SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.G2 SymplecticTransfer.G4 AdelicSymplecticBasics WhittakerFunctionals GelfandKazhdan
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {χ : AddChar (Fv F v) Circle}
 abbrev BorelUnipotentSp (n : ℕ) (v : Pl F) := unipotentRadicalSp (wtB n) (Fv F v)
-def kS (χ : AddChar (Fv F v) Circle) (g : Sp n (Fv F v)) : ℂ := (χ (genericCharacterArg 2⁻¹ g) : ℂ)⁻¹
-theorem weyl_fixed_or_not_relevant_symplectic (h1 : χ ≠ 1) {r : Sp n (Fv F v)} {π : Equiv.Perm (SymplecticIndex₂ n)} (hr : ∀ a, Sg r a (π a)) :
-    cη r⁻¹ = r ∨ ∃ a ∈ BorelUnipotentSp n v, ∃ b ∈ BorelUnipotentSp n v, a * r = r * b ∧ kS χ a ≠ kS χ b := by
-  unfold kS
-  obtain ⟨ε, hε⟩ : ∃ ε : SymplecticIndex₂ n → Fv F v, ∀ a, r.val a (π a) = ε a := ⟨_, fun _ => rfl⟩
-  have e0 : ∀ a, ε a ≠ 0 := fun a => hε a ▸ (hr a).ne
-  have sw : ∀ a, π a.swap = (π a).swap := fun a => not_not.1 fun k => by
-    have := (hr a).one
-    rw [symplectic_inv_apply, hr _ _ (Ne.symm k)] at this; simp at this
-  have sy : ∀ a, ε a * (sg _ (π a) * sg _ a * ε a.swap) = 1 := fun a => by
-    have := (hr a).one
-    rwa [symplectic_inv_apply, ← sw, hε, hε] at this
-  have cj : ∀ (x : Sp n (Fv F v)) i j, (r * x * r⁻¹).val i j = ε i * x.val (π i) (π j) * (ε j)⁻¹ := fun x i j => by
-    have := congrFun (congrFun (congrArg Subtype.val (inv_mul_cancel_right (r * x) r)) i) (π j)
-    rw [(hr i).row, mul_val, mul_apply, Finset.sum_eq_single j
-      (fun c _ z => by rw [hr c _ (π.injective.ne z.symm), mul_zero]) (by simp), hε, hε] at this
-    rw [← this, mul_inv_cancel_right₀ (e0 j)]
-  rw [or_iff_not_imp_right]
-  intro H
-  have := mirror (π := (ρ n).symm.trans (π.trans (ρ n)))
-      (e := fun x => ε ((ρ n).symm x) * dd v n ((ρ n).symm x) * dd v n (π ((ρ n).symm x))) fun a b e l => by
-    obtain ⟨a, rfl⟩ := (ρ n).surjective a
-    obtain ⟨b, rfl⟩ := (ρ n).surjective b
-    simp only [Equiv.trans_apply, Equiv.symm_apply_apply] at l ⊢
-    have ab : ρ n a < ρ n b := by show (ρ n a : ℕ) < ρ n b; omega
-    have n1 : a ≠ b := fun z => ab.ne (by rw [z])
-    have n2 := π.injective.ne n1
-    have := char_sep h1 (x := dd v n a * dd v n b * (ε a * (ε b)⁻¹))
-        (y := if (ρ n (π b) : ℕ) = ρ n (π a) + 1 then dd v n (π a) * dd v n (π b) else 0) fun c => by
-      have q : r * rtE n2 c * r⁻¹ = rtE n1 (ε a * (ε b)⁻¹ * c) := Subtype.ext (Matrix.ext fun i j => by
-        rw [cj, rootElement_val₂, rootElement_val₂, mul_add, mul_add, add_mul, add_mul]
-        simp only [← sw, EmbeddingLike.apply_eq_iff_eq]
-        congr 1
-        · congr 1
-          · by_cases z : i = j
-            · subst z; rw [one_apply_eq, one_apply_eq, mul_one, mul_inv_cancel₀ (e0 i)]
-            · simp [one_apply_ne z, one_apply_ne (π.injective.ne z)]
-          · split_ifs with y
-            · rw [y.1, y.2]; ring
-            · simp
-        · split_ifs with y
-          · have := sy a; have := sy b; have := e0 b; have := e0 a.swap
-            have := symplecticSign_mul_self₂ (v := v) a; have := symplecticSign_mul_self₂ (v := v) b
-            have := symplecticSign_mul_self₂ (v := v) (π a); have := symplecticSign_mul_self₂ (v := v) (π b)
-            rw [y.1, y.2]; field_simp; grind
-          · simp)
-      by_contra z
-      refine H ⟨_, rootElement_mem_unipotentRadicalSp n1 (ρ_lt.1 ab) (ε a * (ε b)⁻¹ * c), _, rootElement_mem_unipotentRadicalSp n2 (ρ_lt.1 l) c, by rw [← q]; simp, ?_⟩
-      simpa only [genericArgument_rootElement n1 ab, genericArgument_rootElement n2 l, if_pos e, mul_assoc, ne_eq, _root_.inv_inj, Circle.coe_inj] using z
-    have d0 : ∀ a, dd v n a ≠ 0 := fun a => left_ne_zero_of_mul_eq_one (diagonalSign_mul_self a)
-    split_ifs at this with y
-    · refine ⟨y, ?_⟩
-      have := e0 b; have := diagonalSign_mul_self (v := v) b; have := diagonalSign_mul_self (v := v) (π a)
-      field_simp at *; grind
-    · simp [e0, d0] at this
-  replace this : ∀ a, π (π a) = a ∧ ε (π a).swap * dd v n (π a).swap * dd v n a.swap =
-      ε a * dd v n a * dd v n (π a) := fun a => by
-    have := this (ρ n a)
-    simp only [Equiv.trans_apply, Equiv.symm_apply_apply, ← ρ_swap, EmbeddingLike.apply_eq_iff_eq, sw] at this
-    have e : π (π a) = a := by simpa using congrArg Sum.swap this.1
-    exact ⟨e, by simpa only [e] using this.2⟩
-  refine Subtype.ext (Matrix.ext fun a b => ?_)
-  rw [cη_val, symplectic_inv_apply]
-  by_cases e : b = π a
-  · have e1 := hε (π a).swap
-    rw [sw, (this a).1] at e1
-    have := (this a).2; have := symplecticSign_mul_self₂ (v := v) a; have := symplecticSign_mul_self₂ (v := v) (π a)
-    have := diagonalSign_mul_self (v := v) a; have := diagonalSign_mul_self (v := v) (π a)
-    rw [e, e1, hε, et, et]; grind
-  · rw [hr a b e, hr b.swap a.swap fun z => e ?_]
-    · simp
-    · rw [sw] at z
-      rw [show a = π b by simpa using congrArg Sum.swap z, (this b).1]
 theorem monomial_conj_val {r : Sp n (Fv F v)} {π : Equiv.Perm (SymplecticIndex₂ n)} (hr : ∀ a, Sg r a (π a)) (x : Sp n (Fv F v)) (i j) :
     (r * x * r⁻¹).val i j = r.val i (π i) * x.val (π i) (π j) * (r.val j (π j))⁻¹ := by
   have := congrFun (congrFun (congrArg Subtype.val (inv_mul_cancel_right (r * x) r)) i) (π j)
@@ -164,21 +91,6 @@ theorem exists_mon (ω : Equiv.Perm (SymplecticIndex₂ n)) (hω : ∀ a, ω a.s
   · rw [e, ← hε a]; ring
   · simp
 theorem strict_id {m : ℕ} {f : Fin m → Fin m} (h : StrictMono f) (x) : f x = x := le_antisymm h.apply_le h.le_apply
-theorem exists_sorting_perm_comm_swap (g : SymplecticIndex₂ n → ℤ) (hg : ∀ a, g a.swap = -g a) : ∃ ω : Equiv.Perm (SymplecticIndex₂ n),
-    (∀ a b, ρ n (ω a) < ρ n (ω b) ↔ g a < g b ∨ g a = g b ∧ ρ n a < ρ n b) ∧ ∀ a, ω a.swap = (ω a).swap := by
-  let k : Fin (n + n) → ℤ ×ₗ Fin (n + n) := fun x => toLex (g ((ρ n).symm x), x)
-  have s : StrictMono (k ∘ Tuple.sort k) := (Tuple.monotone_sort _).strictMono_of_injective
-    ((show Function.Injective k from fun a b e => congrArg (fun x => (ofLex x).2) e).comp (Equiv.injective _))
-  let ω := (ρ n).trans ((Tuple.sort k).symm.trans (ρ n).symm)
-  have h : ∀ a b, ρ n (ω a) < ρ n (ω b) ↔ g a < g b ∨ g a = g b ∧ ρ n a < ρ n b := fun a b => by
-    rw [← s.lt_iff_lt]; simp [ω, k, Prod.Lex.toLex_lt_toLex]
-  refine ⟨ω, h, fun a => ?_⟩
-  have := strict_id (f := fun x => (ρ n (ω (ω.symm ((ρ n).symm x)).swap)).rev) (fun x y l => by
-    obtain ⟨a, rfl⟩ := (ω.trans (ρ n)).surjective x
-    obtain ⟨b, rfl⟩ := (ω.trans (ρ n)).surjective y
-    simpa [h, hg, ρ_swap, eq_comm] using l) (ρ n (ω a))
-  apply (ρ n).injective
-  rw [ρ_swap, ← this]; simp
 def cons (a b : SymplecticIndex₂ n) : Prop := (ρ n b : ℕ) = ρ n a + 1
 instance (a b : SymplecticIndex₂ n) : Decidable (cons a b) := inferInstanceAs (Decidable (_ = _))
 theorem cons_iff {a b : SymplecticIndex₂ n} : cons a b ↔ ρ n a < ρ n b ∧ ∀ c, ρ n a < ρ n c → ¬ ρ n c < ρ n b :=
@@ -217,12 +129,6 @@ theorem two_mul_genericArgument {x : Sp n (Fv F v)} (hx : x ∈ BorelUnipotentSp
         · rw [if_neg c, if_neg (by simp only [cons, ρ_r, ρ_l]; omega)]]
   simp only [cons, ρ_l, GelfandKazhdan.dd, Sum.elim_inl, one_mul]
   field_simp; ring
-theorem et_cons {a b : SymplecticIndex₂ n} (h : cons a b) : et v b = -et v a := by
-  rcases a with a | a <;> rcases b with b | b <;> have := a.2 <;> have := b.2 <;> simp only [cons, ρ_l, ρ_r] at h
-  · simp [et, GelfandKazhdan.dd, sg, h, ← add_assoc, pow_succ]
-  · rw [show b = a from Fin.ext (by omega)]; simp [et, GelfandKazhdan.dd, sg]
-  · omega
-  · simp [et, GelfandKazhdan.dd, sg, show (a : ℕ) = b + 1 by omega, ← add_assoc, pow_succ]
 theorem mem_borelUnipotentSp {x : Sp n (Fv F v)} : x ∈ BorelUnipotentSp n v ↔ ∀ a b, ρ n b ≤ ρ n a → x.val a b = (1 : Matrix _ _ (Fv F v)) a b := by
   simp only [mem_unipotentRadicalSp, Rad, ← not_lt, ρ_lt]
 theorem rank_le_of_mem_borelUnipotentSp {x : Sp n (Fv F v)} (h : x ∈ BorelUnipotentSp n v) {a b} (e : x.val a b ≠ 0) : ρ n a ≤ ρ n b := not_lt.1 fun l =>

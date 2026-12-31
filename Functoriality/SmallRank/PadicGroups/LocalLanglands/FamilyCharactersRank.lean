@@ -290,11 +290,6 @@ open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 namespace t3s
-theorem pt_self (x : Pt) : PolarisedDeformation.pt x.k x.P x.max = x := by
-  obtain ⟨k, fd, ⟨a, ha, hne⟩, P, hP, ov⟩ := x
-  change P.under _ = a at ov
-  subst ov
-  rfl
 theorem isobaricChar_eq_sum_bind_support (S : SupercuspidalCorrespondenceExists) (x : Pt) (A : Isob x.k) :
     wI x A = ((A.bind fun π => supp (cl (π.f.loc x.v))).map (wc x)).sum := by
   rw [Multiset.map_bind, Multiset.sum_bind]

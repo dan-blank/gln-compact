@@ -206,10 +206,6 @@ variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 abbrev E (K : Type) [Field K] [NumberField K] (n : ℕ) := (RP K → Fin n → ℝ) × (CP K → Fin n → ℝ)
 def tt (y : E K n) : ArchimedeanGL₃ K n := (fun w => dd (y.1 w), fun w => dd (y.2 w))
 def lg (g : ArchimedeanGL₃ K n) : E K n := (fun w i => Real.log (dI (g.1 w) i), fun w i => Real.log (dI (g.2 w) i))
-theorem tt_add (y z : E K n) : tt (y + z) = tt y * tt z :=
-  Prod.ext (funext fun w => expDiagonal_add _ _) (funext fun w => expDiagonal_add _ _)
-theorem tt_zero : tt (0 : E K n) = 1 := Prod.ext (funext fun w => expDiagonal_zero₄) (funext fun w => expDiagonal_zero₄)
-theorem tt_neg (y : E K n) : tt (-y) = (tt y)⁻¹ := Prod.ext (funext fun w => dd_neg_eq_inv _) (funext fun w => dd_neg_eq_inv _)
 theorem tt_cont : Continuous (tt : E K n → ArchimedeanGL₃ K n) :=
   (continuous_pi fun w => continuous_expDiagonal₃.comp ((continuous_apply w).comp continuous_fst)).prodMk
     (continuous_pi fun w => continuous_expDiagonal₃.comp ((continuous_apply w).comp continuous_snd))
@@ -232,13 +228,6 @@ theorem lg_tt_mul_eq_add (y : E K n) (g : ArchimedeanGL₃ K n) : lg (tt y * g) 
     (funext fun w => funext fun i => by
       show Real.log (dI (dd (y.2 w) * g.2 w) i) = y.2 w i + Real.log (dI (g.2 w) i)
       rw [dI_dd_mul_eq_exp_mul, Real.log_mul (Real.exp_pos _).ne' (LocalHarmonicAnalysis.Lr.B.iwasawaDiag_pos _ _).ne', Real.log_exp])
-theorem logIwasawa_one : lg (1 : ArchimedeanGL₃ K n) = 0 :=
-  Prod.ext (funext fun w => funext fun i => by
-      show Real.log (dI (1 : GL (Fin n) ℝ) i) = 0
-      rw [LocalHarmonicAnalysis.Lr.L.iwasawaDiag_one LocalHarmonicAnalysis.Lr.ext, Real.log_one])
-    (funext fun w => funext fun i => by
-      show Real.log (dI (1 : GL (Fin n) ℂ) i) = 0
-      rw [LocalHarmonicAnalysis.Lr.L.iwasawaDiag_one LocalHarmonicAnalysis.Lr.ext, Real.log_one])
 theorem continuous_logIwasawa : Continuous (lg : ArchimedeanGL₃ K n → E K n) :=
   (continuous_pi fun w => continuous_pi fun i => (((LocalHarmonicAnalysis.Lr.L.continuous_dI LocalHarmonicAnalysis.Lr.ext i).comp ((continuous_apply w).comp continuous_fst)).log
       fun g => (LocalHarmonicAnalysis.Lr.B.iwasawaDiag_pos _ _).ne')).prodMk

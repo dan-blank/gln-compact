@@ -182,13 +182,6 @@ def StExt : Prop := ∀ J : Subgroup (LocalOddUnitary n v), IsOpen (J : Set (Loc
     ∃ B : ℝ, (J = OddUnitaryIntegralPoints n v → Odd ψ → SphSec b0 sg f → B ≤ 1 + Cst n * residueCardAbove v ^ (-3 / 2 : ℝ)) ∧
       ∀ s : ℂ, sg * s.re = ς → doubleCosetNormIntegral (OddUnitaryBorelRadical n _) (OddUnitaryIntegralPoints n v) (sectionWhittakerIntegral ψ (sectionExtendByZero J (f s))) ≤ ENNReal.ofReal B ∧
         ∀ W : LocalOddUnitary n v → ℂ, FSmooth W → IsUnitaryWhittakerFunction ψ W → (∃ C, ∀ g, ‖W g‖ ≤ C) → zetaIntegrandNorm (subgroupAverage J fun g => (‖W g‖ : ℂ)) (f s) < ⊤
-variable (n) in
-def AuxiliaryPlaceProperty : Prop := ∀ (w : Ov v) ρ (k : ℤ), cP w.1 ≠ w.1 → AutomorphicRepresentationsGL.SC ρ →
-  (∀ y : ℂ, AutomorphicRepresentationsGL.IsIsomorphicRep (ρ.tw y) ρ → (qv w.1 : ℂ) ^ (-(k * y)) = 1) → ∃ wA wB : LocalOddUnitary n v → ℂ, wA ≠ 0 ∧
-  (∀ f ∈ ({wA, wB} : Set _), FSmooth f ∧ (∀ x ∈ OddUnitaryBorelRadical n (SemilocalCompletion v), ∀ g, f (x * g) = semilocalAddChar₂ ψ (whittakerArgument x) * f g) ∧
-    ∃ C, IsCompact C ∧ ∀ g, f g ≠ 0 → ∃ x ∈ OddUnitaryBorelRadical n (SemilocalCompletion v), x⁻¹ * g ∈ C) ∧
-  ∀ 𝒲, IsUnitaryWhittakerModel ψ 𝒲 → ∀ W ∈ 𝒲, (∀ y, IsIsomorphicViaPlace w 𝒲 (ρ.tw y) → OddUnitaryWhittakerIntegral W wB = (qv w.1 : ℂ) ^ (-(k * y)) * OddUnitaryWhittakerIntegral W wA) ∧
-    ((∀ y, ¬ IsIsomorphicViaPlace w 𝒲 (ρ.tw y)) → OddUnitaryWhittakerIntegral W wA = 0 ∧ OddUnitaryWhittakerIntegral W wB = 0)
 end loc
 def QuotientIntegralFormula : Prop := ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [LocallyCompactSpace G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] (N K : Subgroup G), IsClosed (N : Set G) →
@@ -229,7 +222,6 @@ def LineRestrictionAll : Prop := AllF fun _ _ _ _ _ _ ψ 𝔉 𝒲 => StLine ψ 
 def UnramifiedComputationAll : Prop := AllF fun _ _ _ _ _ _ ψ 𝔉 _ => StUnr ψ 𝔉
 def TTw : Prop := AllF fun _ _ _ _ _ _ ψ 𝔉 𝒲 => StTw ψ 𝔉 𝒲
 def ExtensionByZeroAll : Prop := ForAllCMPlaces fun _ _ _ _ n _ ψ => StExt n ψ
-def AuxiliaryPlacePropertyAll : Prop := ForAllCMPlaces fun _ _ _ _ n _ ψ => AuxiliaryPlaceProperty n ψ
 def UnramifiedAdditiveDatumAll : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (ψ : UnramifiedTraceCharacter E), Unr E → ∀ v, IsUnramifiedAdditiveDatum (ψ.at v)
 def LocalFactorPackage : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (κ b0 : ℝ) (ψ : UnramifiedTraceCharacter E)
   (m : BorelRadicalQuotientMeasure E n) (σ0 : Sigma0 ψ n κ) (ℒ : LT E n) (φ : Datum σ0.S n b0), 1 ≤ n → 0 ≤ b0 → Unr E → Lift m σ0 ℒ →
@@ -1466,8 +1458,6 @@ theorem doubleCosetVolume_ne_top (hN : IsClosed (N : Set G)) (ho : IsOpen (K : S
   have := (normalizedHaar_isHaarMeasure_and_eq_one hN ho hc).1
   ((((Homeomorph.mulLeft t⁻¹).trans (Homeomorph.mulRight t)).isClosedEmbedding.comp
     hN.isClosedEmbedding_subtypeVal).isCompact_preimage hc).measure_lt_top.ne
-theorem doubleCosetVolume_one (hN : IsClosed (N : Set G)) (ho : IsOpen (K : Set G)) (hc : IsCompact (K : Set G)) :
-    doubleCosetVolume N K 1 = 1 := by simpa [doubleCosetVolume] using (normalizedHaar_isHaarMeasure_and_eq_one hN ho hc).2
 theorem exists_eq_mul_doubleCoset_out_mul (g : G) : ∃ x ∈ N, ∃ k ∈ K, g = x * (DoubleCoset.mk N K g).out * k := by
   obtain ⟨x, k, hx, hk, e⟩ := CompatibilityTheory.DoubleCoset.mk_out_eq_mul N K g
   exact ⟨x⁻¹, N.inv_mem hx, k⁻¹, K.inv_mem hk, by rw [e]; group⟩

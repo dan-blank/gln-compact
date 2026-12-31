@@ -1148,21 +1148,6 @@ open scoped Pointwise
 
 namespace DerivedPatching.GradedMatrixComplexes
 
-theorem seq_step {S T : Type} [CommRing S] [CommRing T] {ψ : S →+* T} {r : S} (L : IsQuotientByNonZeroDivisor ψ r) (rs : List S)
-    (hT : IsWeaklyRegular T (rs.map ψ)) : IsWeaklyRegular S (r :: rs) := by
-  let _ := ψ.toAlgebra
-  have hk : r • (⊤ : Submodule S S) = LinearMap.ker (Algebra.linearMap S T) := by
-    ext x
-    rw [Submodule.mem_smul_pointwise_iff_exists, LinearMap.mem_ker]
-    change _ ↔ ψ x = 0
-    rw [L.ker]
-    exact ⟨fun ⟨y, _, e⟩ => ⟨y, e.symm⟩, fun ⟨y, e⟩ => ⟨y, trivial, e.symm⟩⟩
-  let e : QuotSMulTop r S ≃ₗ[S] T := (Submodule.quotEquivOfEq _ _ hk).trans
-    ((Algebra.linearMap S T).quotKerEquivOfSurjective L.surj)
-  refine (isWeaklyRegular_cons_iff S r rs).2 ⟨fun a b hab => ?_, (e.isWeaklyRegular_congr rs).2 ?_⟩
-  · exact sub_eq_zero.1 (L.reg _ (by rw [mul_sub]; exact sub_eq_zero.2 hab))
-  · exact (isWeaklyRegular_map_algebraMap_iff T T rs).1 hT
-
 def ef (k : ℕ) : Fin k ↪ Fin (k + 1) := ⟨Fin.succ, Fin.succ_injective k⟩
 
 noncomputable def kf (R : Type) [CommRing R] (k : ℕ) :
@@ -1171,18 +1156,6 @@ noncomputable def kf (R : Type) [CommRing R] (k : ℕ) :
 theorem les_kf_X_zero (R : Type) [CommRing R] (k : ℕ) : IsQuotientByNonZeroDivisor (kf R k) (X 0) :=
   les_killCompl R (ef k) _ (by rintro ⟨c, hc⟩; exact Fin.succ_ne_zero c hc)
     fun i hi => ⟨i.pred hi, Fin.succ_pred i hi⟩
-
-theorem mvPowerSeries_X_isWeaklyRegular (R : Type) [CommRing R] (k : ℕ) :
-    IsWeaklyRegular (MvPowerSeries (Fin k) R) (List.ofFn (X : Fin k → MvPowerSeries (Fin k) R)) := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [List.ofFn_succ]
-    refine seq_step (les_kf_X_zero R k) _ ?_
-    have e : (⇑(kf R k) ∘ fun i : Fin k => (X i.succ : MvPowerSeries (Fin (k + 1)) R)) = X :=
-      funext fun c => killCompl_X (e := ef k) c
-    rw [List.map_ofFn, e]
-    exact ih
 
 theorem span_X_eq_ker_constantCoeff₂ (R : Type) [CommRing R] (k : ℕ) :
     Ideal.ofList (List.ofFn (X : Fin k → MvPowerSeries (Fin k) R)) =
@@ -1222,9 +1195,6 @@ theorem span_X_eq_ker_constantCoeff₂ (R : Type) [CommRing R] (k : ℕ) :
       rw [h4]
       refine add_mem h2 (Ideal.mul_mem_right _ _ (Ideal.subset_span ?_))
       exact (List.mem_ofFn' _ _).2 ⟨0, rfl⟩
-
-theorem cc_surj (R : Type) [CommRing R] (k : ℕ) :
-    Function.Surjective (constantCoeff (R := R) (σ := Fin k)) := fun r => ⟨C r, by simp⟩
 
 end DerivedPatching.GradedMatrixComplexes
 end
@@ -1582,8 +1552,6 @@ theorem A.coreOf (hf : A1f) (hl : A1l) : A.Core :=
     (A.base_level_lifting_holds G.universal_deformation_ring_holds G.densM B.cohomology_base_change pglTwo_system_exists)
 theorem lift1Of (hf : A1f) (hb : A1b) (hl : A1l) (hi : A2i) (ho : A2o) (h2 : LocalGlobalTorsionTheorem) : ModularityOverCMFields.ModularityLiftingOnePlaceBound :=
   A.lift1M pglTwo_system_exists hi ho h2 (B.occurrenceTorsionToComplex_of_proFree hf hb B.complexProFree_holds B.cohomology_base_change) (B.eigensystem_integral_of_pgl2System hb pglTwo_system_exists) B.point_statement_holds (A.setup_exists G.discreteLog_character_exists) (A.coreOf hf hl)
-theorem liftOf (hf : A1f) (hb : A1b) (hl : A1l) (hi : A2i) (ho : A2o) (h2 : LocalGlobalTorsionTheorem) : ModularityOverCMFields.Lift' :=
-  A.liftM pglTwo_system_exists hi ho h2 (B.occurrenceTorsionToComplex_of_proFree hf hb B.complexProFree_holds B.cohomology_base_change) (B.eigensystem_integral_of_pgl2System hb pglTwo_system_exists) B.point_statement_holds (A.setup_exists G.discreteLog_character_exists) (A.coreOf hf hl)
 theorem local_global_at_p_of_finite_bounded (hf : A1f) (hb : A1b) (hi : A2i) (h2 : LocalGlobalModUniformizer) : ModularityOverCMFields.LGp :=
   A.local_global_compatibility_at_p_of_pglTwo_system pglTwo_system_exists hi h2 (B.occurrenceTorsionToComplex_of_proFree hf hb B.complexProFree_holds B.cohomology_base_change) (B.eigensystem_integral_of_pgl2System hb pglTwo_system_exists)
 end DerivedPatching
@@ -1598,8 +1566,6 @@ include hD
 theorem cohomology_finite : A1f := cohomology_finite_of_neat_auxiliary (ArithmeticGroupCohomology.topFin_of hH) hG hN hD ArithmeticGroupCohomology.compTest B.auxiliary_places
 theorem lift1Top (hi : A2i) (ho : A2o) (h2 : LocalGlobalTorsionTheorem) : ModularityOverCMFields.ModularityLiftingOnePlaceBound :=
   lift1Of (cohomology_finite hH hG hN hD) (cohomology_bounded hH hG hN) (iwahori_to_spherical_level (cohomology_finite hH hG hN hD)) hi ho h2
-theorem liftTop (hi : A2i) (ho : A2o) (h2 : LocalGlobalTorsionTheorem) : ModularityOverCMFields.Lift' :=
-  liftOf (cohomology_finite hH hG hN hD) (cohomology_bounded hH hG hN) (iwahori_to_spherical_level (cohomology_finite hH hG hN hD)) hi ho h2
 theorem local_global_at_p_of_galois (hi : A2i) (h2 : LocalGlobalModUniformizer) : ModularityOverCMFields.LGp := local_global_at_p_of_finite_bounded (cohomology_finite hH hG hN hD) (cohomology_bounded hH hG hN) hi h2
 end DerivedPatching
 end
@@ -1607,9 +1573,6 @@ section
 namespace LocallySymmetricDeRham
 theorem cuspForm_weight_zero_gives_eigenclass : DerivedPatching.A2i := a2i_of archCoch_holds
 theorem tempered_eigenclass_comes_from_cuspForm : DerivedPatching.A2o := a2o_of archCoch_holds
-theorem a2out_holds : CuspFormOfCohomologyClass := a2outOf_holds (inTwo_of archCoch_holds)
-theorem cuspFormToClass_holds : CuspFormToClass := cuspFormToClassOfInputs_holds₂ (inTwo_of archCoch_holds)
-theorem main : Chr ∧ DerivedPatching.A2i ∧ DerivedPatching.A2o ∧ CuspFormOfCohomologyClass ∧ CuspFormToClass ∧ DeRhamIsomorphism₂ := ⟨chr_holds, cuspForm_weight_zero_gives_eigenclass, tempered_eigenclass_comes_from_cuspForm, a2out_holds, cuspFormToClass_holds, deRhamIsomorphism_holds₂⟩
 end LocallySymmetricDeRham
 end
 section
@@ -1722,7 +1685,6 @@ theorem first_lifting_theorem_holds₂ : ModularityOverCMFields.ModularityLiftin
 theorem localGlobal_at_p : ModularityOverCMFields.LGp := localGlobal_at_p_of_topFinite hH LocalGlobalTorsion.Final.lg1 hd
 theorem crystalline_galois_rep_of_residual (hr : ModularityOverCMFields.Q.ResidualHypothesesHold) : Q.WeightZeroCrystallineGaloisRep :=
   Q.galois_representation_base_field_aux (cohomology_finite_of_top_finite hH) (cohomology_bounded_of_top_finite hH) LocallySymmetricDeRham.cuspForm_weight_zero_gives_eigenclass (Q.liftingTheoremBaseLevel_of_degree_shifting LocalGlobalTorsion.Final.main2 hd) Q.point_kills_intersection Q.residual_setup_exists hr
-theorem galois_rep_base_field_of_residual (hr : ModularityOverCMFields.Q.ResidualHypothesesHold) : ModularityOverCMFields.Q.GaloisRepOverBaseField := Q.galois_representation_base_field (crystalline_galois_rep_of_residual hH hd hr)
 end DerivedPatching
 end
 section

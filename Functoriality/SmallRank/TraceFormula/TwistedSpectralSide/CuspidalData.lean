@@ -67,17 +67,6 @@ structure Hyp (J : ∀ v : Pl K, Subgroup (GLv (Fin n) v)) (F : AutomorphicRepre
     SymplecticTransfer.IsSubgroupFundamentalDomain (AutomorphicRepresentationsGL.Γ1 K (Fin n)) D μ → ∀ φ : AutomorphicRepresentationsGL.G1 K (Fin n) → ℂ, Continuous φ → (∃ M, ∀ g, ‖φ g‖ ≤ M) →
     (∀ γ ∈ AutomorphicRepresentationsGL.Γ1 K (Fin n), ∀ g, φ (γ * g) = φ g) → SymplecticTransfer.Cuspidal (AutomorphicRepresentationsGL.Γ1 K (Fin n)) (AutomorphicRepresentationsGL.𝒩 K (Fin n)) φ →
     ∫ g in D, AutomorphicRepresentationsGL.res1 F g * starRingEnd ℂ (φ g) ∂μ = 0
-def EigToDat : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (J : ∀ v : Pl K, Subgroup (GLv (Fin n) v))
-  (V : Finset (Pl K)) (F : AutomorphicRepresentationsGL.GA K (Fin n) → ℂ) (lam : (K →+* ℂ) → Multiset ℂ) (c : Pl K → ℕ → ℂ),
-  1 ≤ n → Lvl J → (∀ v ∈ V, J v = SymplecticTransfer.IntegralGLSubgroup v (Fin n)) → Hyp J F → (∀ τ, HasGelfandEigenvalues F τ (lam τ)) →
-  (∀ v ∈ V, ∀ k ∈ Finset.Icc 1 n, ∀ a : AutomorphicRepresentationsGL.GA K (Fin n), hR v k (fun x => F (a.1, x)) a.2 = c v k * F a) →
-  ∃ B : AutomorphicTensorProduct.Isob K, 2 ≤ Multiset.card B ∧ AutomorphicTensorProduct.rank B = n ∧ (∀ τ, (B.bind fun π => π.f.inf τ) = lam τ) ∧
-    (∀ v ∈ V, AutomorphicTensorProduct.SphI B v ∧ ∀ k ∈ Finset.Icc 1 n, c v k = UnitaryTraceFormula.ev v n k (AutomorphicTensorProduct.satI B v)) ∧
-    (∀ v, J v = SymplecticTransfer.IntegralGLSubgroup v (Fin n) → AutomorphicTensorProduct.SphI B v) ∧
-    ∀ e : Pl K → ℕ, (∀ v, LocalPrincipalCongruenceSet v n (e v) ⊆ J v) → ∀ π ∈ B, HasLevelAndArchimedeanTypeBound e π.f
-def DataFin : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (e : Pl K → ℕ) (lam : (K →+* ℂ) → Multiset ℂ),
-  Set.Finite {v | e v ≠ 0} → Set.Finite {B : AutomorphicTensorProduct.Isob K | AutomorphicTensorProduct.rank B = n ∧ (∀ π ∈ B, HasLevelAndArchimedeanTypeBound e π.f) ∧
-    ∀ τ, (B.bind fun π => π.f.inf τ) = lam τ}
 end TwistedTraceFormula.S
 end
 end
@@ -160,15 +149,6 @@ structure Trans {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (J :
   finiteDimensionalCompactTranslates : FiniteDimensional ℂ (Submodule.span ℂ ((fun k => SymplecticTransfer.rt k Φ) '' ArchimedeanMaximalCompactSet K n))
   smR : ∀ w a (ℓ : E →L[ℂ] ℂ), AutomorphicRepresentationsGL.SmoothG fun g : GL (Fin n) ℝ => ℓ (Φ (a * AutomorphicRepresentationsGL.jR w g))
   smC : ∀ w a (ℓ : E →L[ℂ] ℂ), AutomorphicRepresentationsGL.SmoothG fun g : GL (Fin n) ℂ => ℓ (Φ (a * AutomorphicRepresentationsGL.jC w g))
-def ExistsNonzeroConstantTerm : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (J : ∀ v : Pl K, Subgroup (GLv (Fin n) v))
-  (F : AutomorphicRepresentationsGL.GA K (Fin n) → ℂ) (lam : (K →+* ℂ) → Multiset ℂ), 1 ≤ n → Lvl J → Hyp J F → (∀ τ, HasGelfandEigenvalues F τ (lam τ)) →
-  ∃ β : SymplecticTransfer.Blocks n, 2 ≤ β.r ∧ ¬ CTz β F
-def CuspidalDataOfConstantTerm : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (J : ∀ v : Pl K, Subgroup (GLv (Fin n) v))
-  (V : Finset (Pl K)) (F : AutomorphicRepresentationsGL.GA K (Fin n) → ℂ) (lam : (K →+* ℂ) → Multiset ℂ) (c : Pl K → ℕ → ℂ) (β : SymplecticTransfer.Blocks n),
-  1 ≤ n → Lvl J → (∀ v ∈ V, J v = SymplecticTransfer.IntegralGLSubgroup v (Fin n)) → Hyp J F → (∀ τ, HasGelfandEigenvalues F τ (lam τ)) → HkE V c F →
-  2 ≤ β.r → ¬ CTz β F → (∀ β', Fine β β' → CTz β' F) →
-  ∃ (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i))) (z : Fin l.β.r → ℂ) (R : UnitaryConverseTheorem.LeviCuspRealisation l ρ)
-    (Φ : AutomorphicRepresentationsGL.GA K (Fin n) → R.B.E), l.β = β ∧ IsInducedRepresentationElement l z R Φ ∧ Trans J V lam c Φ
 def SphericalOfConstantTerm : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i)))
   (z : Fin l.β.r → ℂ) (R : UnitaryConverseTheorem.LeviCuspRealisation l ρ) (Φ : AutomorphicRepresentationsGL.GA K (Fin n) → R.B.E) (v : Pl K), IsInducedRepresentationElement l z R Φ →
   (∀ h : GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ K), GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev v) h ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin n) →
@@ -181,24 +161,10 @@ def SatakeOfConstantTerm : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [
   (∀ k ∈ Finset.Icc 1 n, ∀ (ℓ : R.B.E →L[ℂ] ℂ) a, hR v k (fun x => ℓ (Φ (a.1, x))) a.2 = c k * ℓ (Φ a)) →
   ∀ k ∈ Finset.Icc 1 n, c k = UnitaryTraceFormula.ev v n k (Finset.univ.val.bind fun i =>
     (AutomorphicTensorProduct.sat ((ρ i).loc v)).map (· * (SymplecticTransfer.qv v : ℂ) ^ (-z i)))
-def InfCharOfConstantTerm : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i)))
-  (z : Fin l.β.r → ℂ) (R : UnitaryConverseTheorem.LeviCuspRealisation l ρ) (Φ : AutomorphicRepresentationsGL.GA K (Fin n) → R.B.E) (τ : K →+* ℂ) (lam : Multiset ℂ),
-  IsInducedRepresentationElement l z R Φ → FiniteDimensional ℂ (Submodule.span ℂ ((fun k => SymplecticTransfer.rt k Φ) '' ArchimedeanMaximalCompactSet K n)) →
-  (∀ (w : AutomorphicRepresentationsGL.RP K) (a : AutomorphicRepresentationsGL.GA K (Fin n)) (ℓ : R.B.E →L[ℂ] ℂ), AutomorphicRepresentationsGL.SmoothG fun g : GL (Fin n) ℝ => ℓ (Φ (a * AutomorphicRepresentationsGL.jR w g))) →
-  (∀ (w : AutomorphicRepresentationsGL.CP K) (a : AutomorphicRepresentationsGL.GA K (Fin n)) (ℓ : R.B.E →L[ℂ] ℂ), AutomorphicRepresentationsGL.SmoothG fun g : GL (Fin n) ℂ => ℓ (Φ (a * AutomorphicRepresentationsGL.jC w g))) →
-  (∀ ℓ : R.B.E →L[ℂ] ℂ, HasGelfandEigenvalues (fun a => ℓ (Φ a)) τ lam) →
-  (Finset.univ.val.bind fun i => ((ρ i).inf τ).map (· + z i)) = lam
-def LevelOfConstantTerm : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i)))
-  (z : Fin l.β.r → ℂ) (R : UnitaryConverseTheorem.LeviCuspRealisation l ρ) (Φ : AutomorphicRepresentationsGL.GA K (Fin n) → R.B.E) (e : Pl K → ℕ), IsInducedRepresentationElement l z R Φ →
-  FiniteDimensional ℂ (Submodule.span ℂ ((fun k => SymplecticTransfer.rt k Φ) '' ArchimedeanMaximalCompactSet K n)) →
-  (∀ h : GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ K), (∀ v, GeneralLinearGroup.map (AutomorphicRepresentationsGL.ev v) h ∈ LocalPrincipalCongruenceSet v n (e v)) →
-    ∀ a, Φ (a * ((1, h) : AutomorphicRepresentationsGL.GA K (Fin n))) = Φ a) → ∀ i, HasLevelAndArchimedeanTypeBound e (ρ i)
 def TwInf : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (π : AutomorphicRepresentationsGL.Cusp K (Fin n)) (z : ℂ) (τ : K →+* ℂ), 0 < n →
   (π.twAbs z).inf τ = (π.inf τ).map (· + z)
 def TwSat : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (π : AutomorphicRepresentationsGL.Cusp K (Fin n)) (z : ℂ) (v : Pl K), 0 < n →
   (π.loc v).Sph → AutomorphicTensorProduct.sat ((π.twAbs z).loc v) = (AutomorphicTensorProduct.sat (π.loc v)).map (· * (SymplecticTransfer.qv v : ℂ) ^ (-z))
-def TwLvl : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (π : AutomorphicRepresentationsGL.Cusp K (Fin n)) (z : ℂ) (e : Pl K → ℕ),
-  HasLevelAndArchimedeanTypeBound e π → HasLevelAndArchimedeanTypeBound e (π.twAbs z)
 end TwistedTraceFormula.S
 end
 end

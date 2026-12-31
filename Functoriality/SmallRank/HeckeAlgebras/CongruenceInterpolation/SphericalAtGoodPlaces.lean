@@ -388,13 +388,6 @@ namespace TameTaylorWilesSystems
 noncomputable section
 namespace IntegralEigenvalues₂
 
-def toAlgClosureIntegers {l : ℕ} [Fact l.Prime] (E : Cf l) : OE E →+* Ol l where
-  toFun x := ⟨x, x.2.2⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
 section fm
 variable {Γ : Type} [Group Γ] {A : Type} [CommRing A] {ι : Type} [Fintype ι] [DecidableEq ι]
 

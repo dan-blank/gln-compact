@@ -51,45 +51,4 @@ theorem sq_dual (δ : SqInt x.v (Fin n)) : ∃ δ' : SqInt x.v (Fin n), IsDual (
     exact (δ.ip_pos y hy).ne' (congrArg Complex.re (LinearMap.congr_fun (LinearMap.congr_fun z y) y))
 theorem continuousLocalEmbedding_of {ι : Type} [Fintype ι] [DecidableEq ι] {ρ : Rp (GLv ι x.v)} {e} (h : LocalHarmonicAnalysis.BernsteinZelevinskyTheory.IsCentralExponent ρ e) : HasCentralExponent ρ e := fun m =>
   let ⟨ω, a, b⟩ := h m; ⟨ω, LinearMap.ext a, b⟩
-theorem sq_seg (W : WeilGroupTheorems) (Z : GenericEqUnlinkedSegmentProduct) (n0 : 0 < n) (δ : SqInt x.v (Fin n)) : ∃ Δ : AutomorphicRepresentationsGL.Sg x.v, IsSeg Δ.σ Δ.k (AutomorphicComparison.squareIntegrableRep δ) := by
-  have gp := (W.psi.std x).2
-  have g := AutomorphicComparison.sq_good δ
-  obtain ⟨l, l0, hl⟩ := LocalHarmonicAnalysis.GelfandKazhdan.sqInt_generic (LocalHarmonicAnalysis.casselmanCriterionGL_holds _) δ gp.1 gp.2
-  obtain ⟨y, hy⟩ := not_forall.1 fun e => l0 (LinearMap.ext e)
-  obtain ⟨β, π, Δ, s, -, T, hT⟩ := Z x n _ _ n0 g gp ⟨_, ⟨l, hl, y, rfl⟩, fun e => hy (by simpa using congrFun e 1)⟩
-  have gi := fun i => Lt.good_fin (s i).2.1
-  have q : Quo (ParabolicInducedSpace β π 0) (AutomorphicComparison.squareIntegrableRep δ) := AutomorphicComparison.quo_of _ T.toLinearMap T.surjective hT
-  have E : Emb (ParabolicInducedSpace β π 0) (AutomorphicComparison.squareIntegrableRep δ) := let ⟨T', h'⟩ := sy ⟨T, hT⟩
-    (LocalHarmonicAnalysis.BernsteinZelevinskyTheory.emb_of (AutomorphicComparison.rightInvariant_parabolicInducedSpace _ _ _)).2 ⟨T'.toLinearMap, fun k y _ => h' k y, T'.injective⟩
-  choose π' g1 d1 using fun i => exists_dual (gi i)
-  obtain ⟨τ, g2, d2, E'⟩ := quo_dual gi g1 d1 g q
-  obtain ⟨δ', d3⟩ := sq_dual δ
-  replace E' := emb_iso E' (dual_uniq g g2 (AutomorphicComparison.sq_good δ') d2 d3)
-  choose c hc using fun i => LocalHarmonicAnalysis.BernsteinZelevinskyTheory.exists_isCentralExponent (gi i)
-  have c0 : ∀ i, (Fintype.card (β.B i) : ℝ) ≠ 0 := fun i => Nat.cast_ne_zero.2 (Fintype.card_pos_iff.2 (ne_B β i)).ne'
-  have all : ∀ i : Fin β.r, i = ⟨0, (β.blk ⟨0, n0⟩).pos⟩ := fun i => by_contra fun hi => by
-    have p := sq_pos δ E (e := fun i => c i / Fintype.card (β.B i)) (fun i => by
-      rw [mul_div_cancel₀ _ (c0 i)]; exact continuousLocalEmbedding_of (hc i)) _ (fun i => Nat.zero_le _) hi
-    have p' := sq_pos δ' E' (e := fun i => -(c i / Fintype.card (β.B i))) (fun i => by
-      rw [mul_neg, mul_div_cancel₀ _ (c0 i)]; exact continuousLocalEmbedding_of ((hc i).dual (g1 i) (d1 i))) _ (fun i => Nat.zero_le _) hi
-    linarith
-  obtain ⟨r, b, m, u⟩ := β
-  obtain rfl : r = 1 := by
-    have := (b ⟨0, n0⟩).pos
-    have := congrArg Fin.val (all ⟨r - 1, by show r - 1 < r; omega⟩)
-    simp at this; omega
-  obtain rfl : b = fun _ => 0 := funext fun _ => Subsingleton.elim _ _
-  let ρ := reidx (Ld.e1 n0 (0 : Fin 1)).symm (π (0 : Fin 1))
-  have gρ : ρ.Good := good_reidx _ (gi _)
-  obtain ⟨U, hU⟩ := sy (Ld.one_iso n0 gρ)
-  obtain ⟨Q, a, b⟩ := quo_congr (β := Ld.β1 n0) (π' := fun i => reidx (Ld.e1 n0 i) ρ) (fun i => by
-    obtain rfl := Subsingleton.elim (α := Fin 1) i 0; exact sy (reidx_reidx_iso _ _ _)) q
-  have i : IsIsomorphicRep ρ (AutomorphicComparison.squareIntegrableRep δ) := Red.repIso_of_intertwiner_ne_zero gρ g (T := Q ∘ₗ Submodule.subtype _ ∘ₗ U.toLinearMap)
-    (fun k y _ => (congrArg (fun f => Q f.1) (hU k y)).trans (b k _ (U y).2)) fun z => by
-      obtain ⟨y, hy⟩ := @exists_ne _ δ.irr.1 0
-      obtain ⟨f, hf, rfl⟩ := a.ge (Submodule.mem_top (x := y))
-      obtain ⟨w, hw⟩ := U.surjective ⟨f, hf⟩
-      exact hy ((congrArg (fun f => Q f.1) hw).symm.trans (LinearMap.congr_fun z w))
-  exact ⟨Δ (0 : Fin 1), transf (fun _ ρ => IsSeg _ _ ρ) (fun _ _ _ => seg_iso)
-    ((Ld.e1 n0 (0 : Fin 1)).symm.trans (Fintype.equivFin _)) (tr (rx2 _ _ _ _) i) (s (0 : Fin 1))⟩
 end AutomorphicRepresentationsGL.ZelevinskyClassification

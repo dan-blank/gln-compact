@@ -601,7 +601,6 @@ theorem locB : KhareWintenbergerLifts.T.SteinbergLocalFamily := by
 end TotallyRealModularity.Kb
 
 namespace TotallyRealModularity.KhareWintenbergerLifts
-theorem inertiaDichotomy_holds : T.LocalResidualDichotomy := Kb.localResidualDichotomy_holds
 theorem locB : T.SteinbergLocalFamily := Kb.locB
 end TotallyRealModularity.KhareWintenbergerLifts
 end

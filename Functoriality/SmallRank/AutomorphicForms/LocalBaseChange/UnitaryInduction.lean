@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.UnitaryGeneric.RankinSelbergHolomorph
 import Functoriality.SmallRank.LFunctions.LandauLemma.ConjugateParameter
 import Mathlib.Analysis.Matrix.Order
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.CyclicCompletions
-import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.UnitaryComponents
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.IteratedInduction
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
@@ -116,81 +115,5 @@ theorem unitary_blockInducedRepresentation (g : ∀ i, (π i).Good) (u : ∀ i, 
     · obtain ⟨d, d1, d2⟩ := exists_blockParabolicModulus_eq_leviHalfSum ⟨p, hp⟩
       exact ⟨d, d1, fun g => by rw [(mem_compactInduction_iff_mem_blockInduction.2 f.2).2.1 ⟨p, hp⟩, (mem_compactInduction_iff_mem_blockInduction.2 f'.2).2.1 ⟨p, hp⟩, eE, d2]⟩
 end LocalHarmonicAnalysis.BernsteinZelevinskyTheory
-end
-end
-section
-open NumberField Matrix
-open scoped Classical
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace AutomorphicRepresentationsGL.ShintaniLocalBaseChange
-open BadulescuRenardClassification Loc WeilDeligneTheory
-variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
-theorem le_one {b : Fin n → Fin 1} {mo su} {P : Submodule ℂ (GL (Fin n) 𝕜 → ℂ)} (hP : IsGK P) (o) :
-    P ≤ ind ⟨1, b, mo, su⟩ (fun _ => ⟨n, P⟩) o := fun f hf => by
-  have oo (a : Fin n) : (o 0 a).1 = a := by
-    have : StrictMono fun a => (o 0 a).1 := fun a b h => (o 0).strictMono h
-    exact congrFun (this.range_inj strictMono_id |>.1 (by
-      rw [Set.range_id, Set.range_eq_univ]; exact Finite.injective_iff_surjective.1 this.injective)) a
-  have r0 : (⟨1, b, mo, su⟩ : SymplecticTransfer.Blocks n).rho 0 = 0 := by
-    obtain ⟨a⟩ := ne_o o 0
-    have := rho_o (o := o) 0 a
-    rw [oo] at this; simpa using this
-  refine Submodule.subset_span ⟨(hP f hf).1, (hP f hf).2.1, fun k hk => ⟨_, Submodule.subset_span
-    ⟨fun _ => SymplecticTransfer.rt k f, fun _ => (hP f hf).2.2.1 k hk, rfl⟩, fun l p q => ?_⟩⟩
-  obtain rfl : p = l 0 := Units.ext (Matrix.ext fun x y => by rw [← q.2, oo, oo])
-  beta_reduce
-  rw [Fin.prod_univ_one, Fin.prod_univ_one, r0]; simp [SymplecticTransfer.rt]
-theorem ind_irreducible_and_isUnitaryGKModule (U : U0 𝕜) (r : ℕ) : ∀ n (b : Fin n → Fin (r + 1)) mo su (d : Fin (r + 1) → Md 𝕜) o,
-    (∀ i, IsIrreducibleAdmissibleLieKModule (d i).2 ∧ IsUnitaryGKModule (d i).2) →
-      IsIrreducibleAdmissibleLieKModule (ind ⟨r + 1, b, mo, su⟩ d o) ∧ IsUnitaryGKModule (ind ⟨r + 1, b, mo, su⟩ d o) := by
-  induction r with
-  | zero =>
-    intro n b mo su d o h
-    obtain ⟨x, rfl⟩ : ∃ x, d = fun _ => x := ⟨d 0, funext fun i => congrArg d (Subsingleton.elim (α := Fin 1) _ _)⟩
-    obtain ⟨m, P⟩ := x
-    obtain rfl : m = n := by simpa using dim_o (β := ⟨1, b, mo, su⟩) o
-    rw [le_antisymm (one_le P o) (le_one (h 0).1.1 o)]; exact h 0
-  | succ r ih =>
-    intro n b mo su d o h
-    obtain ⟨n', b₂, mo₂, su₂, b', mo', su', o', o₂, h0, h1⟩ := ex_split d o
-    rw [le_antisymm (ind_le_ind_two_blocks d o o' o₂ h0 h1) (sub2 d o o' o₂ h0 h1)]
-    exact U n ⟨2, b₂, mo₂, su₂⟩ _ o₂ rfl (Fin.forall_fin_two.2 ⟨h 0, ih _ _ _ _ _ _ fun i => h _⟩)
-theorem irrGK_ind_of_unitary (U : U0 𝕜) (hn : 0 < n) (β : SymplecticTransfer.Blocks n) {m : Fin β.r → ℕ}
-    (M : ∀ i, Submodule ℂ (GL (Fin (m i)) 𝕜 → ℂ)) (o : ∀ i, Fin (m i) ≃o β.B i) (h : ∀ i, IsIrreducibleAdmissibleLieKModule (M i) ∧ IsUnitaryGKModule (M i)) :
-    IsIrreducibleAdmissibleLieKModule (ind β (fun i => ⟨m i, M i⟩) o) := by
-  obtain ⟨r, b, mo, su⟩ := β
-  cases r with
-  | zero => exact (b ⟨0, hn⟩).elim0
-  | succ r => exact (ind_irreducible_and_isUnitaryGKModule U r n b mo su (fun i => ⟨m i, M i⟩) o h).1
-variable {K : Type} [Field K] [NumberField K]
-theorem continuous_realPlaceEmbedding₃ (w : RP K) : Continuous (jR (ι := Fin n) w) := by
-  refine ((continuous_pi fun w' => ?_).prodMk continuous_const).prodMk continuous_const
-  by_cases e : w' = w
-  · subst e; simpa using continuous_id'
-  · simpa [e] using continuous_const
-theorem continuous_complexPlaceEmbedding₂ (w : CP K) : Continuous (jC (ι := Fin n) w) := by
-  refine (continuous_const.prodMk (continuous_pi fun w' => ?_)).prodMk continuous_const
-  by_cases e : w' = w
-  · subst e; simpa using continuous_id'
-  · simpa [e] using continuous_const
-theorem a41 (B : T.LocalComponentsAdmissible) (R : U0 ℝ) (C : U0 ℂ) : InducedCuspidalComponentsUnitary := fun K _ _ n Q hn =>
-  ⟨fun v => LocalHarmonicAnalysis.BernsteinZelevinskyTheory.unitary_blockInducedRepresentation (fun i => Lc.good_reidx _ (B _ _ (Q.c i) v).1.1) fun i =>
-      let ⟨b, p, d, e⟩ := LocalHarmonicAnalysis.Ms.un_of_unitary_of_isLoc (Q.un i) (B _ _ (Q.c i) v).1; ⟨b, p, d, fun _ => e _⟩,
-    fun w _ ⟨M, h, e⟩ => e ▸ irrGK_ind_of_unitary R hn _ M _ fun i => ⟨(h i).1, isUnitaryGKModule_of_component (Q.un i) (continuous_realPlaceEmbedding₃ w) (h i)⟩,
-    fun w _ ⟨M, h, e⟩ => e ▸ irrGK_ind_of_unitary C hn _ M _ fun i => ⟨(h i).1, isUnitaryGKModule_of_component (Q.un i) (continuous_complexPlaceEmbedding₂ w) (h i)⟩⟩
-end AutomorphicRepresentationsGL.ShintaniLocalBaseChange
-namespace AutomorphicRepresentationsGL
-structure ShintaniLiftingInputs : Prop where
-  ac : WeakLiftIsStrongLift
-  hen : HenniartLocalShintaniBaseChange
-  ac7 : ArthurClozelArchimedeanLifting
-  u0R : U0 ℝ
-  u0C : U0 ℂ
-  u4R : U4 ℝ
-  u4C : U4 ℂ
-theorem baseChange_localParameters_of_shintaniInputs (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (F : FlathTheorem) (B : T.LocalComponentsAdmissible) (I : T.LocInf) (R : ArchimedeanGLClassification) (S : ShintaniLiftingInputs) : CyclicBaseChangeLocalParameters :=
-  ShintaniLocalBaseChange.baseChange_localParameters_of_strongLifting W P F B I R S.ac (ShintaniLocalBaseChange.a41 B S.u0R S.u0C) S.hen S.ac7 S.u4R S.u4C
-end AutomorphicRepresentationsGL
 end
 end

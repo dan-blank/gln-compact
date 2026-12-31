@@ -79,21 +79,6 @@ lemma fgAdd (hv : IntegralBInvariants v W) {P Q : Pt W} (hP : E1 v P) (hQ : E1 v
     (by rw [mul_comm]; exact hab.trans_le hDle)
   exact ⟨E1_of v hp (l1.trans_lt hr), E1_of v hm (l2.trans_lt hr), l1, l2⟩
 
-lemma fgStrict (hv : IntegralBInvariants v W) {P Q : Pt W} (hP : E1 v P) (hQ : E1 v Q)
-    (h : v (xc Q)⁻¹ < v (xc P)⁻¹) : v (xc (P + Q))⁻¹ = v (xc P)⁻¹ := by
-  have hr := (E1_u v hP).1
-  obtain ⟨-, -, hD, -⟩ := inv_xCoord_add_sub_identities v hv hP hQ hr le_rfl h.le
-  obtain ⟨-, -, l1, l2⟩ := fgAdd v hv hP hQ hr le_rfl h.le
-  have hab := congrArg v hD
-  have hd : v ((xc P)⁻¹ - (xc Q)⁻¹) = v (xc P)⁻¹ := by
-    rw [sub_eq_add_neg, Valuation.map_add_eq_of_lt_left v (by rwa [Valuation.map_neg])]
-  rw [map_mul, vAf v hv hr le_rfl h.le, one_mul, map_mul, map_pow, hd, sq] at hab
-  have hr0 : 0 < v (xc P)⁻¹ := zero_le.trans_lt h
-  refine le_antisymm l1 (not_lt.1 fun hlt => ?_)
-  have := (mul_le_mul' le_rfl l2).trans_lt (mul_lt_mul_of_pos_right hlt hr0)
-  rw [hab] at this
-  exact lt_irrefl _ this
-
 def GG (P : Pt W) (n : ℕ) : Prop := E1 v (n • P) ∧ v (xc (n • P))⁻¹ ≤ v (xc P)⁻¹ ∧
   v ((xc (n • P))⁻¹ - (n : K) ^ 2 * (xc P)⁻¹) ≤ v (xc P)⁻¹ ^ 2
 
@@ -207,7 +192,6 @@ theorem nonsingularReduction_add_sub (hv : IntegralBInvariants v W) {P Q : Pt W}
     (by rw [mul_comm]; exact hab.trans_le hDle)
   exact ⟨⟨hp, l1⟩, hm, l2⟩
 
-lemma nonsingularReduction_of_kernel {P : Pt W} (h : E1 v P) : E0 v P := ⟨(E1_u v h).2, (E1_u v h).1.le⟩
 lemma nonsingularReduction_zero : E0 v (0 : Pt W) := ⟨by simp [Affine.Point.xRep_zero], by simp [xCoord_zero]⟩
 
 theorem tor_E1 (hv : IntegralBInvariants v W) {P : Pt W} (hP : E1 v P) {n : ℕ} (hn : v (n : K) = 1) (h0 : n • P = 0) : P = 0 := by
@@ -1287,8 +1271,6 @@ variable {F : Type} [Field F] [CharZero F]
 def TwistedParameterCurve (d t : F) : WeierstrassCurve F := ⟨1, d, 0, -36 * t * (1 + 4 * d) ^ 2, -t * (1 + 4 * d) ^ 3⟩
 lemma Vd_c4_eq (d t : F) : (TwistedParameterCurve d t).c₄ = (1 + 4 * d) ^ 2 * (1 + 1728 * t) := by
   simp only [c₄, b₂, b₄, TwistedParameterCurve]; ring
-lemma Vd_c6_eq (d t : F) : (TwistedParameterCurve d t).c₆ = -(1 + 4 * d) ^ 3 * (1 + 1728 * t) := by
-  simp only [c₆, b₂, b₄, b₆, TwistedParameterCurve]; ring
 lemma Vd_discriminant_eq (d t : F) : (TwistedParameterCurve d t).Δ = (1 + 4 * d) ^ 6 * t * (1 + 1728 * t) ^ 2 := by
   simp only [Δ, b₂, b₄, b₆, b₈, TwistedParameterCurve]; ring
 lemma curveFamily_zero_eq (t : F) : TwistedParameterCurve 0 t = Cv (-36 * t) (-t) := by simp [TwistedParameterCurve, Cv]

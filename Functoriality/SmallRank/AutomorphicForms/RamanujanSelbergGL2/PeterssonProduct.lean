@@ -99,7 +99,6 @@ def PeterssonSesquilinearForm (τ : (AdelicGLTwo₄ K → ℂ) →ₗ[ℂ] Lp �
   LinearMap.mk₂'ₛₗ (RingHom.id ℂ) (starRingEnd ℂ) (fun a b => inner ℂ (τ b) (τ a))
     (fun a b c => by simp [inner_add_right]) (fun c a b => by simp [inner_smul_right])
     (fun a b c => by simp [inner_add_left]) (fun c a b => by simp [inner_smul_left])
-theorem peterssonSesquilinearForm_apply (a b) : PeterssonSesquilinearForm τ a b = inner ℂ (τ b) (τ a) := rfl
 end GT.PeterssonProductUnitary
 end
 end

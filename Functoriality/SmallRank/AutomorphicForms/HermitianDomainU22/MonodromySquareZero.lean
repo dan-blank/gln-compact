@@ -1199,17 +1199,6 @@ theorem discMonodromy_of_schwarz_disc_sign (hO : MonodromyMajorant.SchwarzOffDia
   discMonodromy_of_schwarzOffDiagonal F hO (monodromy_squareZero_of_discEstimate hD) hS (trivialMonodromyLimitFrame_holds F)
 end MonodromySquareZero
 open MonodromySquareZero
-structure Leaves (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop where
-  gi : EisensteinNonvanishing.InteriorPlaneGeometry F
-theorem series_analysis_of_hypotheses (h : ∀ (F : Type) [Field F] [NumberField F] [IsCMField F], Leaves F) :
-    EisensteinSeriesBoundaryValues ∧ ExistsAdaptedSeries ∧ CuspFormArcDecay ∧ SeriesFamilyNoCommonZero := by
-  refine ⟨eisensteinSeriesBoundaryValues_of_forall (fun F _ _ _ => eisenstein_moderateGrowth_of_growth eisensteinHermitianForm_growth_holds) (fun F _ _ _ => bvF klingen_boundaryValue_holomorphic),
-    existsAdaptedSeries_of_forall (fun F _ _ _ => nzF (EisensteinNonvanishing.klingenDominantTerm_holds F)), cuspFormArcDecay_of_forall (fun F _ _ _ hS => ?_), seriesFamilyNoCommonZero_of_forall (fun F _ _ _ => ?_)⟩
-  · have hM := discMonodromy_of_schwarz_disc_sign (schwarzOffDiagonal_holds₂ F) (majorant_disc_sharp_bound F) (monodromySignSemidefinite_holds F)
-    exact arc_estimate_of_decay_monodromy_eisenstein F (uniformArcDecay_of_bound_growth (majorant_polynomial_along_disc F) hM witt_isotropic_subspace_eq_cusp (htInfA F) hS (exists_stripBound_of_monodromy hM) (growth_of_monodromy hM)) hM (stdShortA F)
-      (bvF klingen_boundaryValue_holomorphic) (eisenstein_moderateGrowth_of_growth eisensteinHermitianForm_growth_holds) hS
-  · exact exists_family_of_series_products F (eisenstein_moderateGrowth_of_growth eisensteinHermitianForm_growth_holds) (bvF klingen_boundaryValue_holomorphic) (nzF (EisensteinNonvanishing.klingenDominantTerm_holds F)) (interiorNonvanishing_of_geometry (h F).gi) (standardSequencePropertiesOver_of_witt F (htInfA F) witt_isotropic_subspace_eq_cusp) witt_isotropic_subspace_eq_cusp
-      (freeProperlyDiscontinuous_holds F)
 end UniformisedCompactification
 end
 section

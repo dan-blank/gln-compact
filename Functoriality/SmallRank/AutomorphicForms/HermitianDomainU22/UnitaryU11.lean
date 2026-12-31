@@ -803,8 +803,6 @@ def blk (δ : GL RankFourIndex F) : F × F × F × F := (δ.val i1 i1, δ.val i1
 def gx (x : F × F × F × F) (z : InfinitePlace F → ℂ) (w : InfinitePlace F) : ℂ :=
   ga (w.embedding x.1) (w.embedding x.2.1) (w.embedding x.2.2.1) (w.embedding x.2.2.2) (z w)
 
-theorem gw_eq_gx_blk (δ : GL RankFourIndex F) (z) (w : InfinitePlace F) : gw δ z w = gx (blk δ) z w := rfl
-
 theorem blk_fin {Γ : Subgroup (GL RankFourIndex F)} {Λ : Submodule (𝓞 F) (RankFourIndex → F)} {n : ℕ} (hA : Arith Γ Λ n)
     {z : InfinitePlace F → ℂ} (hz : ∀ w, (z w).re < 0) :
     {x : F × F × F × F | ∃ δ ∈ Γ, (∀ i, i ≠ i0 → δ.val i i0 = 0) ∧ x = blk δ ∧

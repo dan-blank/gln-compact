@@ -126,78 +126,6 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.SolubleArtinTowers
 export _root_.SolubleTowers.SolubleArtinAutomorphy (ker_fld sol_step matchesAlmostEverywhere_nsmul_trivial e0 inf_n rad_fld sol_K)
 end AdmissibleClasses.P.SO.SolubleArtinTowers
-namespace AdmissibleClasses.P
-section
-variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
-open NumberField
-open Filter
-open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace SO.SolubleArtinTowers
-open _root_.AutomorphicRepresentationsGL hiding WBC
-open _root_.WeilDeligneTheory
-open _root_.CharactersWithLocalConditions
-open _root_.AutomorphyLiftingStatement
-open _root_.AutomorphicTensorProduct
-open _root_.BaseChangeAndInduction
-variable {F : Fld} [NumberField F] {n : ℕ}
-theorem infinitesimalCharacter_eq_replicate_zero_of_soluble (I : AutomorphicTensorProduct.In) (hBt : BCt) (hT : TwF) (hA : MtA) (hB : MtB) (ρ : Gal F →* Mat n ℂ) (A : Isob F) (fl : HasFiniteLevel₅ ρ)
-    (m : MatchesAlmostEverywhere₂ A (WeilDeligneTheory.ch ρ)) (ad : Adm F) (sol : Sol ρ) (φ : F →+* ℂ) : isobaricInfinitesimalCharacter A φ = Multiset.replicate n 0 := by
-  obtain ⟨M, le, fd, e⟩ := ker_fld ρ fl
-  have nM : NumberField M := { to_charZero := inferInstance, to_finiteDimensional := fd }
-  obtain ⟨k, tw⟩ := hT.2.1 F M inferInstance (sol_step le fd e sol)
-  obtain ⟨A', -, hu, ex⟩ := hBt k F M le ad tw A
-  obtain ⟨uA', -, hi⟩ := hu m.1
-  have wbc : WBC le A A' :=
-    ((BaseChangeAndInduction.ev_ov' (h := le)).2 ((AutomorphicTensorProduct.sph_ev I A).mono fun v s w hw => hw ▸ s)).mono fun w s => (ex w s).2
-  have m' := ((hB F M le A A' (WeilDeligneTheory.ch ρ)).1 m uA').1 wbc
-  have mn := (hA M _ 0 _ (WeilDeligneTheory.ch ρ) (matchesAlmostEverywhere_nsmul_trivial hA m' n)).1 fun g hg => by
-    have gF : g ∈ Gal F := Gal_anti le hg
-    have k1 : (⟨g, gF⟩ : Gal F) ∈ ρ.ker := by rw [← e]; exact hg
-    have k2 : ρ ⟨g, gF⟩ = 1 := k1
-    rw [show WeilDeligneTheory.ch ρ g = _ from e0 _ (⟨g, gF⟩ : Gal F), k2]
-    simp only [Pi.smul_apply, show subgroupExtendByZero₃ (fun g : Gal M => (((1 : Gal M →* ℂˣ) g : ℂˣ) : ℂ)) g = _ from e0 _ (⟨g, hg⟩ : Gal M)]
-    simp
-  have eA : A' = n • CMBaseChange.heckeCharIsobaric (Hecke.one M) := (hA M A' _ _ 0 m').2.2.1 mn
-  obtain ⟨φ', rfl⟩ := BaseChangeAndInduction.InductionLocalClassLemmas.ext_emb le φ
-  rw [← hi, eA, inf_n]
-theorem infinitesimalCharacter_zero_of_weakBaseChange (I : AutomorphicTensorProduct.In) (hBt : BCt) (hT : TwF) (hA : MtA) (hB : MtB) (hb : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (hr : TotallyRealFunctoriality.ReRes) : Inf0 := by
-  intro F _ n ρ A fl m h φ
-  rcases h with ⟨ad, sol⟩ | ⟨tr, r⟩
-  · exact infinitesimalCharacter_eq_replicate_zero_of_soluble I hBt hT hA hB ρ A fl m ad sol φ
-  obtain ⟨N, nN, kN, sN, cN⟩ := r
-  obtain ⟨L₀, _, le, tL, gL, rfl⟩ := rad_fld tr ρ fl N kN cN
-  obtain ⟨A', uA', wA⟩ := hb F L₀ le (.inl tr) (.inl tL) A m.1
-  have m' := ((hB F L₀ le A A' (WeilDeligneTheory.ch ρ)).1 m uA').1 wA
-  have fl' : HasFiniteLevel₅ (ρ.comp (inc le)) := by
-    obtain ⟨L, fL, hL⟩ := fl
-    exact ⟨L, fL, fun g hg => hL _ hg⟩
-  have m2 : MatchesAlmostEverywhere₂ A' (WeilDeligneTheory.ch (ρ.comp (inc le))) := (hA L₀ A' A' _ _ m').1 fun g hg => by
-    rw [show WeilDeligneTheory.ch (ρ.comp (inc le)) g = _ from e0 _ (⟨g, hg⟩ : Gal L₀),
-      show WeilDeligneTheory.ch ρ g = _ from e0 _ (⟨g, Gal_anti le hg⟩ : Gal F)]
-    rfl
-  have ss : SolStep L₀ L₀ := ⟨le_rfl, inferInstance, by
-    show ∃ _ : (RelativeGaloisSubgroup L₀ L₀).Normal, Group.IsSolvable (Gal L₀ ⧸ RelativeGaloisSubgroup L₀ L₀)
-    rw [show RelativeGaloisSubgroup L₀ L₀ = ⊤ from Subgroup.subgroupOf_self _]
-    have : Subsingleton (Gal L₀ ⧸ (⊤ : Subgroup (Gal L₀))) := QuotientGroup.subsingleton_quotient_top
-    exact ⟨inferInstance, inferInstance⟩⟩
-  have sol' : Sol (ρ.comp (inc le)) := sol_K le le_rfl ss ρ kN sN
-  obtain ⟨φ', rfl⟩ := BaseChangeAndInduction.InductionLocalClassLemmas.ext_emb le φ
-  have r1 : (InfinitePlace.mk (φ'.comp (incl le))).IsReal := IsTotallyReal.isReal _
-  have r2 : (InfinitePlace.mk φ').IsReal := IsTotallyReal.isReal _
-  have := tr
-  have e := (hr F L₀ le A A' (.inl tL) m.1 uA' wA).1 ⟨_, r1⟩ ⟨_, r2⟩ (by
-    show (InfinitePlace.mk φ').comap (incl le) = InfinitePlace.mk (φ'.comp (incl le))
-    exact InfinitePlace.comap_mk _ _)
-  rw [CyclicBaseChange.BaseChangeInfinitePlaces.infinitesimalChar_eq_of_isReal A _ r1, ← e, ← CyclicBaseChange.BaseChangeInfinitePlaces.infinitesimalChar_eq_of_isReal A' _ r2]
-  exact infinitesimalCharacter_eq_replicate_zero_of_soluble I hBt hT hA hB _ A' fl' m2 ((hT.2.2.2.2.2.1 L₀).1 (.inl tL)) sol' φ'
-end SO.SolubleArtinTowers
-end
-end
-end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
 export _root_.SolubleTowers (VAg MtA SplitImaginaryQuadraticExists₂ NonUnitaryIsobaricCyclicTransfer Cmp MtB ExU MtE Eig ArtinReciprocityForCharacters)
 end AdmissibleClasses.P.SO
@@ -212,8 +140,6 @@ namespace SO
 theorem solubleArtinTotallyComplex_holds (hP : SolubleInductionAllDegrees) (hV : VAg) (hA : MtA) : SolubleArtinTotallyComplex := SolubleArtinTowers.solubleArtinTotallyComplex_of_induction hP hV hA
 theorem solubleArtinOverTower_of_arthurClozel (I : AutomorphicTensorProduct.In) (hC : SolubleArtinTotallyComplex) (hQ : SplitImaginaryQuadraticExists₂) (hAC : ArthurClozelCyclic) (hN : NonUnitaryIsobaricCyclicTransfer) (hCm : Cmp) (hT : TwF) (hA : MtA) (hB : MtB)
     (hU : ExU) (hE : MtE) (hG : Eig) (hR : ArtinReciprocityForCharacters) (hV : VAg) : SolubleArtinOverTower := SolubleArtinTowers.solubleArtinOverTower_of_cyclic_baseChange I hC hQ hAC hN hCm hT hA hB hU hE hG hR hV
-theorem infinitesimalCharacter_zero_of_admissibleCyclic (I : AutomorphicTensorProduct.In) (hBt : BCt) (hT : TwF) (hA : MtA) (hB : MtB) (hb : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (hr : TotallyRealFunctoriality.ReRes) : Inf0 :=
-  SolubleArtinTowers.infinitesimalCharacter_zero_of_weakBaseChange I hBt hT hA hB hb hr
 end SO
 end
 end
@@ -257,7 +183,6 @@ theorem soluble_step_property_all : SolubleInductionAllDegrees := pAll base_chan
   (m10 rf mtE monI kp upp) (m11 Sh.rtG eig monI xU kp upp mtE twF rf) (m12 eig tpu mA monI vg mtE) (m4 mono vg v1 art mA) twF
 theorem solubleArtinTotallyComplex_holds₂ : SolubleArtinTotallyComplex := solubleArtinTotallyComplex_holds soluble_step_property_all vg mA
 theorem solubleArtinOverTower_holds : SolubleArtinOverTower := solubleArtinOverTower_of_arthurClozel I solubleArtinTotallyComplex_holds₂ qe ac nonUnitaryLifts_holds cmp twF mA mB xU mtE eig art vg
-theorem infinitesimalCharacter_zero_holds : Inf0 := infinitesimalCharacter_zero_of_admissibleCyclic I bct twF mA mB O.bcW (TotallyRealFunctoriality.real_place_restriction hx ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds RankinSelbergTheory.Main.ms O.aiW O.op4.op3.reI')
 end SO.M
 end
 end AdmissibleClasses.P

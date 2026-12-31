@@ -68,8 +68,6 @@ namespace PlaceValuationResidue
 
 def fv (z : OnePoint ℂ) : ℂ := z.elim 0 id
 
-theorem finiteValue_coe (x : ℂ) : fv (x : OnePoint ℂ) = x := rfl
-
 theorem coe_fv_of_ne_infty {z : OnePoint ℂ} (h : z ≠ OnePoint.infty) : ((fv z : ℂ) : OnePoint ℂ) = z := by
   obtain ⟨y, rfl⟩ := OnePoint.ne_infty_iff_exists.1 h
   rfl
@@ -121,8 +119,6 @@ def ring (hv : IsPlace₂ K v) : ValuationSubring K where
       show v a⁻¹ ≠ OnePoint.infty
       rw [hv.inv a h0, h]; exact OnePoint.coe_ne_infty _
     · left; exact h
-
-theorem mem_ring (hv : IsPlace₂ K v) (a : K) : a ∈ ring hv ↔ v a ≠ OnePoint.infty := Iff.rfl
 
 def resid (hv : IsPlace₂ K v) : ring hv →+* ℂ where
   toFun x := fv (v x)

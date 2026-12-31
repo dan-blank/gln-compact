@@ -62,8 +62,6 @@ theorem toGL_apply (w : Ov v) (g : LocalOddUnitary n v) (a b) :
     (toGL w g).val a b = evO w (mat g ((ixE n).symm a) ((ixE n).symm b)) := rfl
 theorem toGL_apply_indexEquiv (w : Ov v) (g : LocalOddUnitary n v) (a b) : (toGL w g).val (ixE n a) (ixE n b) = evO w (mat g a b) := by
   simp [toGL_apply]
-theorem toGL_inv_apply_indexEquiv (w : Ov v) (g : LocalOddUnitary n v) (a b) : ((toGL w g)⁻¹).val (ixE n a) (ixE n b) = evO w (mat g⁻¹ a b) := by
-  rw [← map_inv, toGL_apply_indexEquiv]
 theorem evalAt_conjPlace_mat (w : Ov v) (g : LocalOddUnitary n v) (a b) : evO (cO w) (mat g a b) = cW w (evO w (mat g⁻¹ (sw b) (sw a))) := by
   rw [← star_mat, ← evalAt_conjPlace_star_eq_completionConj, star_star]
 theorem toGL_conjPlace_apply (w : Ov v) (g : LocalOddUnitary n v) (a b) :
@@ -155,9 +153,4 @@ def nonsplitGLEquiv (ι : Type) [Fintype ι] [DecidableEq ι] (h : ¬ Split v) (
   map_mul' := map_mul _
   continuous_toFun := continuous_semilocalGLComponent w
   continuous_invFun := glMap_cont (continuous_nonsplitEquiv_symm h w)
-theorem toGL_closedEmb (w : Ov v) : IsClosedEmbedding (toGL (n := n) w) := by
-  by_cases h : Split v
-  · exact (splitPlaceGLEquiv h w).toHomeomorph.isClosedEmbedding
-  · exact (glReindexEquiv (ixE n)).toHomeomorph.isClosedEmbedding.comp
-      ((nonsplitGLEquiv _ h w).toHomeomorph.isClosedEmbedding.comp isClosedEmbedding_unitaryGroup_val)
 end UnitaryLift

@@ -113,7 +113,6 @@ theorem locallyProfinite_localUnits (w : Pl E) : HasCompactOpenSubgroupBasis (Un
   refine ⟨J.comap (Z.inc w), o.preimage (Z.inc_cont w), ?_, fun x hx => by simpa [Z.inc_self] using s hx⟩
   exact (Function.LeftInverse.isClosedEmbedding (Z.inc_self w) (Z.cont w) (Z.inc_cont w)).isCompact_preimage c
 theorem e_j2 (x) : g.e (g.j2 x) = (1, x) := g.e.apply_symm_apply _
-theorem e_j1 (x) : g.e (g.j1 x) = (x, 1) := g.e.apply_symm_apply _
 theorem localUnits_placeDecomposition (w : Pl E) : TotallyDisconnectedFactor g.H (UnitaryBaseChange.LocalisedAlgebra 𝔅 w)ˣ (jw Z g w) := by
   refine ⟨(g.e.symm.continuous.comp (continuous_const.prodMk continuous_id)).comp (Z.inc_cont w), locallyProfinite_localUnits Z w,
     (prW w).comp ((MonoidHom.snd _ _).comp g.e.toMulEquiv.toMonoidHom), (Z.cont w).comp g.e.continuous.snd,

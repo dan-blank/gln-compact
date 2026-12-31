@@ -674,12 +674,6 @@ def Sys.MdC (S : Sys) (p : ℕ) : Prop := ∃ (l : ℕ) (_ : Fact l.Prime) (ι :
 def Sys.IsUnramifiedOverPrime (S : Sys) (p : ℕ) : Prop := ∀ (l : ℕ) [Fact l.Prime] (P : Ideal Zb), P.IsMaximal → LiesOverPrimeNe l p P → Unram ⊥ P (S.ρ l)
 def IsWeightTwoModularExact (p : ℕ) {k : Fld} [NumberField k] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) : Prop := ∃ π : AutomorphicRepresentationsGL.Cusp k (Fin 2),
   QuaternionJacquetLanglands.IsWeightTwo π ∧ ∃ B : Finset ℕ, ∀ P hP, Off B P ∨ LiesOverPrimeNe l p P → PolarisedDeformation.Sph π P ∧ PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι k P R (TotallyRealModularity.hp2 π P hP)
-open CategoryTheory in
-def ModularityTwoHalves : Prop := ∀ (A : Over (AlgebraicGeometry.Spec (.of ℚ))) [GrpObj A], IsProperSurface A →
-  PotentiallyAbelian A ∨ EndRealNeInt A → ∃ T, ModularOff A T
-open CategoryTheory in
-def S3Good : Prop := ∀ (A : Over (AlgebraicGeometry.Spec (.of ℚ))) [GrpObj A], IsProperSurface A →
-  PotentiallyAbelian A → ModularOff A {v | ¬ Good A v}
 namespace T
 def InducedUnipotentInertia : Prop := ∀ (l n n' : ℕ) [Fact l.Prime] (k k' : Fld) (r : Rep n (Ql l)) (r' : Rep n' (Ql l)) (P : Ideal Zb),
   0 < n' → k ≤ k' → FiniteDimensional ℚ k' → IsHom (Gal k) r → IsHom (Gal k') r' → IsInd k k' r' r → P.IsMaximal →
@@ -747,8 +741,6 @@ def TorsionAtGoodPrime : Prop := ∀ (A : Over (AlgebraicGeometry.Spec (.of ℚ)
     ((∀ x, σ • x - x ^ Ideal.absNorm v.asIdeal ∈ P) → HasCharpoly A n σ f)
 open CategoryTheory in
 def BadPrimesFinite : Prop := ∀ (A : Over (AlgebraicGeometry.Spec (.of ℚ))) [GrpObj A], IsProperSurface A → {v | ¬ Good A v}.Finite
-def MainLImplication : Prop := I3c → I4c 0 → IsobaricLFunctionEntire → ModularityTwoHalves
-def GoodPrimesImplication : Prop := I3c → IsobaricSumGluing → IsobaricLFunctionEntire → TorsionAtGoodPrime → BadPrimesFinite → S3Good
 def EF : Prop := I3c → (∀ p, I4c p) → IsobaricSumGluing → IsobaricLFunctionEntire → TorsionAtGoodPrime → BadPrimesFinite → Final
 end T
 end AbelianSurfaceModularity
@@ -852,9 +844,6 @@ noncomputable section
 namespace TotallyRealModularity.AbelianSurfaceAuxiliary
 def HoldsAtPlacesOver (p : ℕ) (q : Ideal Zb → Prop) : Prop := ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → q P
 def IsRelativelyUnramifiedAt (p : ℕ) (F K : Fld) : Prop := HoldsAtPlacesOver p fun P => Ine P ⊓ Gal F ≤ Gal K
-def AuxiliaryFieldExistsTwoPrimes : Prop := ∀ (l p : ℕ) (F N N' : Fld), l.Prime → p.Prime → l ≠ p → TR F → UnramIn l F → FiniteDimensional ℚ N →
-    FiniteDimensional ℚ N' → UnramIn l N → GalOver F N' → IsRelativelyUnramifiedAt p F N' → ∃ E : Fld, SolStep F E ∧ TR E ∧ UnramIn l E ∧ IsRelativelyUnramifiedAt p
-    F E ∧ HoldsAtPlacesOver l (fun P => loc E P ≤ Gal N) ∧ HoldsAtPlacesOver p fun P => loc E P ≤ Gal N'
 def CurveP : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (p : ℕ) (F : Fld) (r : Rep 2 (ZMod l)), C < l → p.Prime → l ≠ p →
     TR F → UnramIn l F → IsOpenKernelHom (Gal F) r → (∀ g ∈ Gal F, (r g).val.det = eb l g) → IsPotentiallyPeuRamifiee F r → HoldsAtPlacesOver p (fun P => Unram F P r)
     → ∃ (k : Fld) (A : WeierstrassCurve Qb), GalOver F k ∧ TR k ∧ UnramIn l k ∧ IsRelativelyUnramifiedAt p F k ∧ IsEllipticCurveOver k A ∧ TorIso k (Gal k) A
@@ -879,9 +868,6 @@ def Down : Prop := ∀ (l : ℕ) [Fact l.Prime] (p : ℕ) (F K E₀ : Fld) [Numb
 def Par : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (π : Cusp F
     (Fin 2)), TR F → IsRep (Gal F) R → Irr (Gal F) (red R) → QuaternionJacquetLanglands.IsWeightTwo π → (∃ B : Finset ℕ, ∀ P hP, Off B P → Sph π P ∧
     UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)) → ∀ P hP, (l : Zb) ∉ P → Sph π P → UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)
-def Ker : Prop := ∀ (l : ℕ) [Fact l.Prime] (k k' : Fld) (s : Rep 2 ℤ_[l]), TR k' → k ≤ k' → IsHom (Gal k) s → (∀ g ∈ Gal
-    k', (s g).val.det = ez l g) → ∃ k₀ : Fld, k₀ ≤ k' ∧ SolStep k k₀ ∧ ∀ g, g ∈ Gal k₀ ↔ g ∈ Gal k ∧ (s g).val.det = ez
-    l g
 end TotallyRealModularity.AbelianSurfaceAuxiliary
 end
 end

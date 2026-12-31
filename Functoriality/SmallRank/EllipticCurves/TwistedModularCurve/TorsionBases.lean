@@ -161,9 +161,6 @@ noncomputable section
 namespace MoretBaillyTheory.TorsionBasis
 variable {F : Type} [Field F] (Fb : Type) [Field Fb] [Algebra F Fb]
 
-theorem isTorsionBasis_iff_group_torsionBasis {K : Type} [Field K] (W : WeierstrassCurve K) (l : ℕ) (β : (Fin 2 → ZMod l) →+ Pt W) :
-    IsTorsionBasis₂ W l β ↔ IsTorsionBasisOfGroup (Pt W) l β := Iff.rfl
-
 theorem pi_zero {K K' Γ : Type} [Field K] [Field K'] [LinearOrderedCommGroupWithZero Γ] {v : Valuation K Γ}
     {π : K → K'} (h : IsResidueEmbedding v π) : π 0 = 0 :=
   (h.ker 0 (by simp)).2 (by simp)

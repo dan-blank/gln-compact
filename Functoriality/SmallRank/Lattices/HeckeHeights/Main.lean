@@ -330,11 +330,5 @@ theorem lemma52growth : HeckeHeightGrowth := by
       fun M h x hx y hy => h (Submodule.smul_mem_smul hy hx)⟩)
     ι adm f lam (fun ω => ax_deg K (hι ω) hm hp) h1 h2 h3 h4
 
-theorem main53 : ExponentialPolynomialOfTwoRecurrences := lemma53
-theorem mainMellin : MellinStep := mellinStep
-theorem main58c : MellinHolomorphyFromBounds := lemma58c
-theorem main58d : MellinFactorVanishing := lemma58d
-theorem vanishingAtShiftedPoint_holds : VanishingAtShiftedPoint := vanishingAtShiftedPoint_holds₂
-
 end CellEstimates.ExpPolynomialsAndLatticeHeights
 end

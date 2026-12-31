@@ -285,9 +285,6 @@ theorem addHaar_map_mul_left_local (μ : Measure (Fv F v)) [μ.IsAddHaarMeasure]
 theorem integral_comp_mul_left_local (μ : Measure (Fv F v)) [μ.IsAddHaarMeasure] {a : Fv F v} (ha : a ≠ 0)
     (f : Fv F v → ℂ) : ∫ x, f (a * x) ∂μ = (‖a‖⁻¹ : ℝ) * ∫ x, f x ∂μ :=
   integral_of_map (Homeomorph.mulLeft₀ a ha) (by positivity) (addHaar_map_mul_left_local μ ha) f
-theorem lintegral_comp_mul_left_local (μ : Measure (Fv F v)) [μ.IsAddHaarMeasure] {a : Fv F v} (ha : a ≠ 0)
-    (f : Fv F v → ℝ≥0∞) : ∫⁻ x, f (a * x) ∂μ = ENNReal.ofReal ‖a‖⁻¹ * ∫⁻ x, f x ∂μ :=
-  lintegral_of_map (Homeomorph.mulLeft₀ a ha) (addHaar_map_mul_left_local μ ha) f
 theorem pi_box {ι : Type} [Fintype ι] (k : ι → ℤ) : Measure.pi (fun _ : ι => localFieldHaar v)
     {x | ∀ i, ‖x i‖ ≤ qv v ^ k i} = ENNReal.ofReal (qv v ^ ∑ i, k i) := by
   have e : {x : ι → Fv F v | ∀ i, ‖x i‖ ≤ qv v ^ k i} =
@@ -536,14 +533,6 @@ def symCongruenceHomeomorph (a : GL (Fin n) (Fv F v)) : Sym n (Fv F v) ≃ₜ Sy
   right_inv b := by rw [symCongruence_symCongruence]; exact Subtype.ext (by simp)
   continuous_toFun := continuous_symmetricCongruence _
   continuous_invFun := continuous_symmetricCongruence _
-theorem integral_comp_symmetricCongruence (μ : Measure (Sym n (Fv F v))) [μ.IsAddHaarMeasure]
-    (a : GL (Fin n) (Fv F v)) (f : Sym n (Fv F v) → ℂ) :
-    ∫ b, f (symCongruence a.val b) ∂μ = ((‖a.val.det‖ ^ (n + 1))⁻¹ : ℝ) * ∫ b, f b ∂μ :=
-  integral_of_map (symCongruenceHomeomorph a) (by positivity) (addHaar_map_symmetricCongruence μ a) f
-theorem lintegral_comp_symmetricCongruence (μ : Measure (Sym n (Fv F v))) [μ.IsAddHaarMeasure]
-    (a : GL (Fin n) (Fv F v)) (f : Sym n (Fv F v) → ℝ≥0∞) :
-    ∫⁻ b, f (symCongruence a.val b) ∂μ = ENNReal.ofReal (‖a.val.det‖ ^ (n + 1))⁻¹ * ∫⁻ b, f b ∂μ :=
-  lintegral_of_map (symCongruenceHomeomorph a) (addHaar_map_symmetricCongruence μ a) f
 end SymplecticTransfer
 end
 end

@@ -51,18 +51,6 @@ theorem nil_chain [Group.IsNilpotent H] (J : Subgroup H) (hJ : J ≠ ⊤) :
   · rw [← hmap, Subgroup.relIndex_map_map_of_injective _ _ N.subtype_injective, hri]
     exact hp
 
-theorem nil_chain_up [Group.IsNilpotent H] (J : Subgroup H) (P : Subgroup H → Prop) (h0 : P J)
-    (step : ∀ K K' : Subgroup H, J ≤ K → K < K' → (K.subgroupOf K').Normal →
-      (K.relIndex K').Prime → P K → P K') : P ⊤ := by
-  have : ∀ K : Subgroup H, J ≤ K → P K → P ⊤ := fun K => by
-    induction K using WellFoundedGT.induction with | _ K ih => ?_
-    intro hK hP
-    by_cases e : K = ⊤
-    · exact e ▸ hP
-    obtain ⟨K', h1, h2, h3⟩ := nil_chain K e
-    exact ih K' h1 (hK.trans h1.le) (step K K' hK h1 h2 h3 hP)
-  exact this J le_rfl h0
-
 theorem nil_chain_down [Group.IsNilpotent H] (J : Subgroup H) (P : Subgroup H → Prop) (h0 : P ⊤)
     (step : ∀ K K' : Subgroup H, J ≤ K → K < K' → (K.subgroupOf K').Normal →
       (K.relIndex K').Prime → P K' → P K) : P J := by

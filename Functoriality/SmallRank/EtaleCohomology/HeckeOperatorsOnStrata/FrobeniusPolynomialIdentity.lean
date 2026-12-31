@@ -634,32 +634,6 @@ theorem res_zero (f : X ⟶ Sp κ) [IsProper f] (hE : IsClosed E) (hfin : E.Fini
   obtain ⟨γ, hγ, -⟩ := res_pt hρ haE
   obtain ⟨z, hz⟩ := (bijective_act_of_isCartesianOfDegree hγ n).2 ((DerivedArrowOver.cartesianArrow a C).act y n)
   exact hz.symm.trans ((congrArg (fun c => γ.act c n) (pt_van n hn z)).trans (EtaleCohomologyTheory.act_zero _ _))
-theorem res_s2 (hρ : IsRes E ρ) (ha : a (closedPoint κ) ∈ E) {g : X ⟶ X} (hg : a ≫ g = a) {F : DerivedArrowOver g 0 C C}
-    (hF : F.comp ρ g 0 = ρ.comp (DerivedArrowOver.u g) g 0) : (DerivedArrowOver.cartesianArrow a C).comp F a 0 = DerivedArrowOver.cartesianArrow a C := by
-  obtain ⟨γ, -, hγ⟩ := res_pt hρ ha
-  have s1 : ((DerivedArrowOver.cartesianArrow a C).comp ρ a 0).comp (DerivedArrowOver.u g) a 0 = (DerivedArrowOver.cartesianArrow a C).comp ρ a 0 := by
-    rw [← hγ, DerivedArrowOver.comp_assoc _ _ _ (Category.id_comp a) hg hg (add_zero 0) (add_zero 0) (add_zero 0),
-      u_comp_u a g a hg]
-  have hs : Set.univ ⊆ a ⁻¹' E := fun y _ => by
-    have : y = closedPoint κ := Subsingleton.elim _ _
-    subst this
-    exact ha
-  obtain ⟨χ, -, hχ⟩ := IsRes.lift (m := 0) ((DerivedArrowOver.cartesianArrow a C).comp ρ a 0)
-    (ind_isRes_id (T := Set.univ) (P := (derivedEtalePullback Λ a).obj C) (fun _ hx => (hx trivial).elim)) hρ isClosed_univ hs
-  refine (hχ _ ?_).trans (hχ _ ?_).symm
-  · beta_reduce
-    rw [DerivedArrowOver.comp_assoc _ _ _ hg (Category.comp_id g) (Category.comp_id a) (add_zero 0) (add_zero 0) (add_zero 0),
-      hF, ← DerivedArrowOver.comp_assoc _ _ _ (Category.comp_id a) (Category.id_comp g) hg (add_zero 0) (add_zero 0)
-      (add_zero 0), s1, DerivedArrowOver.id_comp]
-  · beta_reduce
-    rw [DerivedArrowOver.id_comp]
-theorem res_fix (f : X ⟶ Sp κ) [IsProper f] (hE : IsClosed E) (hfin : E.Finite) (hρ : IsRes E ρ) {g : X ⟶ X}
-    (hg : ∀ a : Sp κ ⟶ X, a ≫ f = 𝟙 _ → a (closedPoint κ) ∈ E → a ≫ g = a) {F : DerivedArrowOver g 0 C C}
-    (hF : F.comp ρ g 0 = ρ.comp (DerivedArrowOver.u g) g 0) (y : EtaleHypercohomology C 0) : F.act y 0 = y := by
-  refine sub_eq_zero.1 (Loc.eq_zero_supp f hE hfin hρ.1 _ fun a ha haE => LinearMap.mem_ker.2 ?_)
-  refine ((((DerivedArrowOver.cartesianArrow a C).actLinearMap 0 0 (add_zero 0))).map_sub (F.act y 0) y).trans (sub_eq_zero.2 ?_)
-  show (DerivedArrowOver.cartesianArrow a C).act (F.act y 0) 0 = (DerivedArrowOver.cartesianArrow a C).act y 0
-  rw [DerivedArrowOver.act_act _ _ _ (hg a ha haE) (zero_add 0) (zero_add 0) (add_zero 0), res_s2 hρ haE (hg a ha haE) hF]
 theorem univ_isCartesianOfDegree : (lc (ClosedPair.univ X) (done Λ X)).ρ.IsCartesianOfDegree ∧ (lc (ClosedPair.univ X) (done Λ X)).ι.IsCartesianOfDegree := by
   refine ⟨isCartesianOfDegree_of_isRes_univ (fun _ => trivial) (lc (ClosedPair.univ X) (done Λ X)).hρ, DerivedArrowOver.isCartesianOfDegree_of_small _ fun x _ => ?_⟩
   convert (lc (ClosedPair.univ X) (done Λ X)).hι.2 x (by simp [ClosedPair.univ]) using 2
@@ -1623,9 +1597,6 @@ namespace MiddleDegreeVanishing
 theorem wtCC_zmod (l : ℕ) [Fact l.Prime] : CorrespondenceOperatorWeights (ZMod l) := wtCC_holds (ZMod l)
 theorem cohomVanishingAlgClosedBase_of_vanO (l : ℕ) [Fact l.Prime] (hVO : OrdinaryNonOrdinaryFamilies.OrdinaryHeckeProductVanishing) : CohomVanishingAlgClosedBase (ZMod l) l :=
   cohomVanishingAlgClosedBase_main' l hVO (wtCC_zmod l)
-theorem cohV_final (l : ℕ) [Fact l.Prime] : GenericFibreCohomologyKilled (ZMod l) l :=
-  cohV_of l (localisedArrowFunctoriality_full _) (opFun _) (realiseS_zmod l UniformisedCompactification.HeckeTensorDecomposition.ordinaryVanishing_holds)
-    (haveI := coef_zmod l; genLink_holds finFib_holds (wtCC_holds (ZMod l))) (l5c'_zmod l) eAlg
 theorem cohomVanishingAlgClosedBase_final (l : ℕ) [Fact l.Prime] : CohomVanishingAlgClosedBase (ZMod l) l := cohomVanishingAlgClosedBase_of_vanO l UniformisedCompactification.HeckeTensorDecomposition.ordinaryVanishing_holds
 end MiddleDegreeVanishing
 end

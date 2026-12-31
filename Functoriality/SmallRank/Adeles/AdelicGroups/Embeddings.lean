@@ -42,8 +42,6 @@ theorem exists_isReps : ∃ Rep : (Fin n → F) → Set (GL (Fin n) F), IsReps R
   · rintro r' ⟨⟨hr', -⟩, ν, hν, e'⟩
     have : (a * r'⁻¹).val = ν := by rw [Units.val_mul, e', Units.mul_inv_cancel_right]
     exact hu r' ⟨hr', a * r'⁻¹, upperUni_iff.1 (this ▸ hν), by simp⟩
-theorem mem_span_inducedFunctions [IsTopologicalRing (Af F S0)] {β : Blocks n} {ρ : ∀ i, CuspFin F S0 (β.B i)}
-    {z : Fin β.r → ℂ} {x} : x ∈ Submodule.span ℂ (IndF β ρ z) ↔ x ∈ IndF β ρ z := mem_span_Ind
 theorem realDiagonal_add (H H' : Fin n → ℝ) : dgR (H + H') = dgR H * dgR H' := by
   rw [dgR, dgR, dgR, ← siegelLevi_mul, ← diagonalGL_mul₂]; congr 2; ext i; simp [Real.exp_add]
 @[simp] theorem realDiagonal_zero : dgR (0 : Fin n → ℝ) = 1 := by

@@ -713,22 +713,6 @@ end
 end
 section
 open scoped Classical
-open SymmetricPowerDeduction.Loc (ParameterLFactorInv)
-noncomputable section
-namespace TotallyRealModularity
-
-theorem locZOf' : LocZOf' := by
-  intro mf C _ sm _ pu fa pg no X T B k _ _ W _ π hW hM v hj ng
-  refine ⟨UnramifiedQuadraticLocalFactors.not_mult W v hj, fun s => ?_⟩
-  have hc := ConstantTraceCosets.core mf C sm pu fa pg no X T B W π hW hM v hj ng
-  refine Multiset.prod_eq_one fun y hy => ?_
-  obtain ⟨e, he, rfl⟩ := Multiset.mem_map.1 hy
-  exact if_neg (hc e he)
-end TotallyRealModularity
-end
-end
-section
-open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
 noncomputable section
 namespace TotallyRealModularity.TateModuleCompatibility

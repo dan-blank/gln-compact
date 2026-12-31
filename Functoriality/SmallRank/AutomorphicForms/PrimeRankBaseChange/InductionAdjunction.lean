@@ -10,7 +10,6 @@ noncomputable section
 namespace CyclicBaseChange
 namespace InductionBaseChangeAdjoint
 open AutomorphicTensorProduct
-theorem eulerPoly_zero₂ : eulerPolynomial₂ 0 = 1 := by simp [eulerPolynomial₂]
 theorem eulerPoly_cons₃ (a : ℂ) (s : Multiset ℂ) : eulerPolynomial₂ (a ::ₘ s) = (1 - C a * X) * eulerPolynomial₂ s := by simp [eulerPolynomial₂]
 theorem eulerPoly_add₅ (s t : Multiset ℂ) : eulerPolynomial₂ (s + t) = eulerPolynomial₂ s * eulerPolynomial₂ t := by simp [eulerPolynomial₂]
 theorem eulerPoly_map_mul₃ (s : Multiset ℂ) (x : ℂ) : eulerPolynomial₂ (s.map (· * x)) = (eulerPolynomial₂ s).comp (C x * X) := by

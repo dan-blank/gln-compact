@@ -456,7 +456,6 @@ theorem reindexGL_injective {A : Type} [CommRing A] (e : Fin n ≃o ι) : Functi
   Units.ext (Matrix.ext fun a b => by
     simpa [reindexGL_val₃] using congrArg (fun g : GL (Fin n) A => g.val (e.symm a) (e.symm b)) k)
 def toG (e : Fin n ≃o ι) : AdelicGL F S0 ι →* GA F S0 n := adelicSiegelLeviHom.comp ((rG e).prodMap (rG e))
-theorem toSiegelLevi_eq (e : Fin n ≃o ι) (g : AdelicGL F S0 ι) : toG e g = mA (rG e g.1, rG e g.2) := rfl
 theorem continuous_toSiegelLevi (e : Fin n ≃o ι) : Continuous (toG (F := F) (S0 := S0) e) :=
   E4.continuous_adelicSiegelLevi.comp ((continuous_reindexGL₄ e).prodMap (continuous_reindexGL₄ e))
 theorem toSiegelLevi_rational (e : Fin n ≃o ι) (γ : GL ι F) : toG e (rationalToAdelicGL₃ γ : AdelicGL F S0 ι) = ιG S0 (mS (rG e γ)) := by

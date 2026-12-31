@@ -28,9 +28,6 @@ lemma e_ext {U V : X.Etale} {a b : U ⟶ V} (h : a.left = b.left) : a = b :=
 lemma e_w {U V : X.Etale} (a : U ⟶ V) : a.left ≫ eh V = eh U := Over.w ((Scheme.Etale.forget X).map a)
 @[simp] lemma e_comp_left {U V W : X.Etale} (a : U ⟶ V) (b : V ⟶ W) : (a ≫ b).left = a.left ≫ b.left := rfl
 @[simp] lemma e_id_left (U : X.Etale) : (𝟙 U : U ⟶ U).left = 𝟙 U.left := rfl
-lemma preimageIso_hom_left {U V : X.Etale}
-    (e : (Scheme.Etale.forget X).obj U ≅ (Scheme.Etale.forget X).obj V) :
-    ((Scheme.Etale.forgetFullyFaithful X).preimageIso e).hom.left = e.hom.left := rfl
 def bcE (f : X ⟶ Y) : Y.Etale ⥤ X.Etale where
   obj V := Scheme.Etale.mk (pullback.snd (eh V) f)
   map {V W} a := etaleHomMk (pullback.map (eh V) f (eh W) f a.left (𝟙 _) (𝟙 _)
@@ -742,9 +739,6 @@ lemma pushComp_hom_app (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f ≫ g =
 lemma pushComp_inv_app (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f ≫ g = fg) (F : Sh Λ X)
     (V : Z.Etaleᵒᵖ) : ((pushComp Λ f g fg h).inv.app F).hom.app V =
       F.obj.map ((etaleBaseChangeCompIso f g fg h).hom.app V.unop).op := by
-  rfl
-lemma pushId_hom_app (F : Sh Λ X) (V : X.Etaleᵒᵖ) :
-    ((pushId Λ X).hom.app F).hom.app V = F.obj.map ((etaleBaseChangeIdIso X).inv.app V.unop).op := by
   rfl
 lemma pushId_inv_app (F : Sh Λ X) (V : X.Etaleᵒᵖ) :
     ((pushId Λ X).inv.app F).hom.app V = F.obj.map ((etaleBaseChangeIdIso X).hom.app V.unop).op := by
@@ -1463,18 +1457,6 @@ theorem univ_dAdj_counit (Y : DerivedCategory A) : Univ F.mapDerivedCategory ((d
       ((dAdj adj).homEquiv M Y).symm := by
     funext b; rw [Adjunction.homEquiv_counit]
   rw [e]; exact Equiv.bijective _
-def dAdjEquiv (X : DerivedCategory B) (Y : DerivedCategory A) (n : ℤ) :
-    ShiftedHom (F.mapDerivedCategory.obj X) Y n ≃ ShiftedHom X (G.mapDerivedCategory.obj Y) n :=
-  (Equiv.ofBijective (fun a : ShiftedHom X (G.mapDerivedCategory.obj Y) n =>
-    (a.map F.mapDerivedCategory).comp (ShiftedHom.mk₀ 0 rfl ((dAdj adj).counit.app Y)) (zero_add n)) (by
-      have := univ_shift _ (univ_dAdj_counit adj Y) n X
-      convert this using 1
-      funext a
-      rw [ShiftedHom.comp_mk₀, ShiftedHom.map, Category.assoc])).symm
-theorem dAdjEquiv_symm_apply (X : DerivedCategory B) (Y : DerivedCategory A) (n : ℤ)
-    (a : ShiftedHom X (G.mapDerivedCategory.obj Y) n) :
-    (dAdjEquiv adj X Y n).symm a =
-      (a.map F.mapDerivedCategory).comp (ShiftedHom.mk₀ 0 rfl ((dAdj adj).counit.app Y)) (zero_add n) := rfl
 end dadj
 end EtaleCohomologyTheory
 end

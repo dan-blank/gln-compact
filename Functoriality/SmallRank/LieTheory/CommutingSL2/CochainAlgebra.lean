@@ -47,8 +47,6 @@ theorem mE_matrix_zero : (mE (0 : Matrix (Finset ι) (Finset ι) ℂ) : Module.E
 theorem coefficientEnd_mul (A B : Module.End ℂ V) : (mL (A * B) : Module.End ℂ (Finset ι → V)) = mL A * mL B := rfl
 theorem mE_mL_comm (B : Matrix (Finset ι) (Finset ι) ℂ) (A : Module.End ℂ V) (c : Finset ι → V) : mE B (mL A c) = mL A (mE B c) :=
   funext fun P => by simp [mE_apply, mL_apply_eq, map_sum]
-theorem coefficientEnd_sum {J : Type} (s : Finset J) (A : J → Module.End ℂ V) (c : Finset ι → V) :
-    mL (∑ j ∈ s, A j) c = ∑ j ∈ s, mL (A j) c := funext fun P => by simp [mL_apply_eq, LinearMap.sum_apply]
 variable (V) in
 abbrev ee (i : ι) : Module.End ℂ (Finset ι → V) := mE (eps ℂ i)
 variable (V) in
@@ -96,17 +94,12 @@ variable {T} {A : Module.End ℂ V}
 theorem cm_j0 (h : A ∈ T.cen) : T.j0 * A = A * T.j0 := (Subalgebra.mem_centralizer_iff ℂ).1 h _ (by simp [ops])
 theorem jp_comm_of_mem_cen (h : A ∈ T.cen) : T.jp * A = A * T.jp := (Subalgebra.mem_centralizer_iff ℂ).1 h _ (by simp [ops])
 theorem jm_comm_of_mem_cen (h : A ∈ T.cen) : T.jm * A = A * T.jm := (Subalgebra.mem_centralizer_iff ℂ).1 h _ (by simp [ops])
-theorem cm_c0 (h : A ∈ T.cen) : T.c0 * A = A * T.c0 := (Subalgebra.mem_centralizer_iff ℂ).1 h _ (by simp [ops])
 theorem cp_comm_of_mem_cen (h : A ∈ T.cen) : T.cp * A = A * T.cp := (Subalgebra.mem_centralizer_iff ℂ).1 h _ (by simp [ops])
 theorem cm_cm (h : A ∈ T.cen) : T.cm * A = A * T.cm := (Subalgebra.mem_centralizer_iff ℂ).1 h _ (by simp [ops])
 theorem Ph_comm_of_mem_cen (h : A ∈ T.cen) (Z : M2) : A * T.LoweringPolynomialOperator Z = T.LoweringPolynomialOperator Z * A := by
   have e := jm_comm_of_mem_cen h
   have e2 : A * (T.jm * T.jm) = T.jm * T.jm * A := by rw [← mul_assoc, ← e, mul_assoc, ← e, mul_assoc]
   simp only [LoweringPolynomialOperator, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, e2, ← e]
-theorem mul_Po_comm_of_mem_cen (h : A ∈ T.cen) (Z : M2) : A * T.NoncompactPartAction Z = T.NoncompactPartAction Z * A := by
-  simp only [NoncompactPartAction, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, cm_c0 h, cp_comm_of_mem_cen h, cm_cm h]
-theorem mul_Jo_comm_of_mem_cen (h : A ∈ T.cen) (Z : M2) : A * T.CompactPartAction Z = T.CompactPartAction Z * A := by
-  simp only [CompactPartAction, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, cm_j0 h, jp_comm_of_mem_cen h, jm_comm_of_mem_cen h]
 variable {T' : Tw V}
 theorem Ph_mem_cen_of_ops_subset (h : T'.ops ⊆ T.cen) (Z : M2) : T'.LoweringPolynomialOperator Z ∈ T.cen := by
   have m : T'.jm ∈ T.cen := h (by simp [ops])
@@ -146,7 +139,6 @@ def SpinOneVectors : Submodule ℂ V where
     simp only [low, map_smul] at e1 ⊢
     rw [smul_comm, ← smul_add, e1, smul_zero]⟩
 variable {T}
-theorem mem_spinOneVectors {f : V} : f ∈ T.SpinOneVectors ↔ T.Gd f := Iff.rfl
 theorem apply_mem_spinOne_of_mem_cen (h : A ∈ T.cen) {f : V} (hf : f ∈ T.SpinOneVectors) : A f ∈ T.SpinOneVectors := by
   have a1 := fun x => LinearMap.congr_fun (jp_comm_of_mem_cen h) x
   have a2 := fun x => LinearMap.congr_fun (cm_j0 h) x
@@ -173,7 +165,6 @@ variable (D : PlacewiseSL2Data ι I V)
 abbrev ats (w : I) : Finset ι := Finset.univ.filter (D.pl · = w)
 abbrev Pi' (i : ι) : Module.End ℂ V := (D.T (D.pl i)).NoncompactPartAction (D.y i)
 variable {D}
-theorem sum_entry_zero_one_sq_eq_zero (w) : ∑ j ∈ D.ats w, D.y j 0 1 * D.y j 0 1 = 0 := by rw [D.ten]; simp
 theorem C2 {w : I} {f : V} (h : (D.T w).Gd f) : ∑ j ∈ D.ats w, (D.T w).NoncompactPartAction (D.y j) ((D.T w).LoweringPolynomialOperator (D.y j) f) = 0 := by
   simp only [Tw.noncompactPartAction_Ph h, Tw.tt]
   have s1 : ∑ j ∈ D.ats w, D.y j 0 1 * D.y j 0 1 = 0 := by rw [D.ten]; simp
@@ -335,8 +326,6 @@ theorem spinOneFormMulLinear_apply (w : I) (c : Finset ι → V) : D.EwL w c = D
 variable {D}
 theorem sum_Ew_eq_Ew_sum (w : I) (c : ι → Finset ι → V) : ∑ i, D.SpinOneFormMul w (c i) = D.SpinOneFormMul w (∑ i, c i) := by
   simp only [← spinOneFormMulLinear_apply, map_sum]
-theorem Ew_apply_neg (w : I) (c : Finset ι → V) : D.SpinOneFormMul w (-c) = -D.SpinOneFormMul w c := by
-  simp only [← spinOneFormMulLinear_apply, map_neg]
 theorem Ew_apply_zero (w : I) : D.SpinOneFormMul w (0 : Finset ι → V) = 0 := by simp only [← spinOneFormMulLinear_apply, map_zero]
 theorem Ew_apply_smul (w : I) (z : ℂ) (c : Finset ι → V) : D.SpinOneFormMul w (z • c) = z • D.SpinOneFormMul w c := by
   simp only [← spinOneFormMulLinear_apply, map_smul]

@@ -39,8 +39,6 @@ def dS {H : Type} [Group H] (j : RealGL2 →* H) (ε : ℂ) (ψ : H → ℂ) (g 
   (AutomorphicRepresentationsGL.lieDerivativeAlong j !![1, 0; 0, -1] ψ g + ε * I * AutomorphicRepresentationsGL.lieDerivativeAlong j !![0, 1; 1, 0] ψ g) / 2
 def leftLieDerivative (X : Matrix (Fin 2) (Fin 2) ℝ) (f : RealGL2 → ℂ) (g : RealGL2) : ℂ := deriv (fun t : ℝ => f (AutomorphicRepresentationsGL.matrixExpGL X (-t) * g)) 0
 def dL (ε : ℂ) (f : RealGL2 → ℂ) (g : RealGL2) : ℂ := (leftLieDerivative !![1, 0; 0, -1] f g + ε * I * leftLieDerivative !![0, 1; 1, 0] f g) / 2
-def Dif {H : Type} [Group H] (j : RealGL2 →* H) (ψ : H → ℂ) : Prop :=
-  ∀ X g, DifferentiableAt ℝ (fun t : ℝ => ψ (g * j (AutomorphicRepresentationsGL.matrixExpGL X t))) 0
 def ForAllHaarMeasures (P : Measure RealGL2 → Prop) : Prop := ∀ μ : Measure RealGL2, μ.IsHaarMeasure → P μ
 def RealGL2BasicProperties : Prop := SimpleTraceFormula.LG RealGL2 ∧ (∀ μ : Measure RealGL2, μ.IsHaarMeasure → SimpleTraceFormula.IsTwoSidedHaarMeasure μ) ∧
   (∀ g : RealGL2, ∃ (e : Bool) (x s r θ : ℝ), g = (if e then eta else 1) * nx x * dg s r * rot θ) ∧

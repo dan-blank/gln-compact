@@ -136,13 +136,6 @@ theorem placeProjection_val {T : Finset (Pl E)} (h : IsConjugationStablePlaceSet
   rw [localComponent_one_add_sum_single T fun u => pr B u g.1.1, ← coe_unitaryComponent, localComponent_placeProjection]
   by_cases a : w ∈ T <;> simp [a, coe_unitaryComponent]
 
-theorem continuous_placeProjection {T : Finset (Pl E)} (h : IsConjugationStablePlaceSet (T : Set (Pl E))) : Continuous (pj Z h) := by
-  rw [(emb_G (B := B) C).isInducing.continuous_iff]
-  have : (fun g : FiniteAdelicUnitaryGroup₄ B C => (g.1.1 : Ad E ⊗[E] B)) ∘ pj Z h = _ := funext (placeProjection_val Z h)
-  rw [this]
-  exact continuous_const.add (continuous_finsetSum _ fun u _ => (cont_singleAdelicAlgebra u).comp
-    (((continuous_auxiliary u).comp (emb_G C).continuous).sub continuous_const))
-
 theorem isClosed_normOneSubgroup₃ (T : Set (Pl E)) : IsClosed (Z.G1 T : Set (FiniteAdelicUnitaryGroup₄ B C)) := by
   refine IsClosed.inter (s₁ := (TrivialComponentsSubgroup B C Tᶜ : Set (FiniteAdelicUnitaryGroup₄ B C))) (s₂ := (Z.Nrd.ker : Set (FiniteAdelicUnitaryGroup₄ B C))) ?_ ?_
   · simp only [TrivialComponentsSubgroup, Subgroup.coe_iInf]

@@ -143,9 +143,6 @@ lemma eventually_local_character_unramified (D : D1 K) : ∀ᶠ v in cofinite, �
   have h4 := Valued.toNormedField.one_le_norm_iff.2 hy.ge
   have n1 : ‖(y : FinitePlaceCompletion v)‖ = 1 := le_antisymm h3 h4
   rw [ps_apply, h1 y n1, show lch D.ω v y = 1 from h2 y n1, div_one]
-lemma ps_U (D : D1 K) {u} (h : u ∈ D.U) : ps D u = 1 := by
-  refine MonoidHom.ext fun b => ?_
-  rw [ps_apply, (D.atU u h).1, div_self']; rfl
 lemma local_component_principal_idele (v : AdelicSymplecticBasics.Pl K) (a : Kˣ) : evI v (principalIdele₄ K a) = un v a := Units.ext rfl
 lemma val_eq (D : D1 K) (a : Kˣ) : D.val a = ((eps (ps D) (eventually_local_character_unramified D) (principalIdele₄ K a) : ℂˣ) : ℂ) := by
   rw [eps_apply, show ((∏ᶠ v, ps D v (evI v (principalIdele₄ K a)) : ℂˣ) : ℂ) = Units.coeHom ℂ (∏ᶠ v, ps D v (evI v (principalIdele₄ K a))) from rfl,

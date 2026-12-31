@@ -39,11 +39,6 @@ theorem differentiableAt_uniformisedSectionFunction (H : UnitarySimilitudeShimur
   have := (hF.differentiableAt (ho.mem_nhds h))
   exact this.congr_of_eventuallyEq (eventuallyEq_uniformisedSectionFunction H h hF').symm
 
-theorem Fv_restrict_eventuallyEq (H : UnitarySimilitudeShimura.Unif X.f X.L g Λ e) {U V : X.A.Opens} (hV : V ≤ U) (s : Γ(X.A, U))
-    (h : ⊤ ≤ (E e 0) ⁻¹ᵁ V) : UniformisedSectionFunction e V (X.A.presheaf.map (homOfLE hV).op s) =ᶠ[𝓝 0] UniformisedSectionFunction e U s := by
-  filter_upwards [nhds_dom H h] with v hv
-  rw [uniformisedSectionFunction_eq_evalAt hv, uniformisedSectionFunction_eq_evalAt (hv.trans (Scheme.Hom.preimage_mono _ hV)), evalAt_res]
-
 theorem Fv_mul_eventuallyEq (H : UnitarySimilitudeShimura.Unif X.f X.L g Λ e) {U : X.A.Opens} (s t : Γ(X.A, U)) (h : ⊤ ≤ (E e 0) ⁻¹ᵁ U) :
     UniformisedSectionFunction e U (s * t) =ᶠ[𝓝 0] UniformisedSectionFunction e U s * UniformisedSectionFunction e U t := by
   filter_upwards [nhds_dom H h] with v hv
@@ -364,10 +359,6 @@ def evHom (x : Sp ℂ ⟶ W) {V : W.Opens} (h : pt x ∈ V) : Γ(W, V) →+* ℂ
 
 theorem evHom_apply (x : Sp ℂ ⟶ W) {V : W.Opens} (h : pt x ∈ V) (s : Γ(W, V)) :
     evHom x h s = ev x V s := (ev_eq' ((mem_iff _ _).2 h) s).symm
-
-theorem ptOf_evHom {V : W.Opens} (hV : IsAffineOpen V) (x : Sp ℂ ⟶ W) (h : pt x ∈ V) :
-    ptOf hV (evHom x h) = x :=
-  eq_of_ev hV (ptOf_mem _ _) h fun s => by rw [ev_ptOf, evHom_apply]
 
 theorem eq_spm_of_values_eq {R : Type} [CommRing R] (x : Sp ℂ ⟶ Sp R) (u : R →+* ℂ)
     (h : ∀ t, ev x ⊤ ((Scheme.ΓSpecIso (CommRingCat.of R)).inv t) = u t) : x = spm u := by

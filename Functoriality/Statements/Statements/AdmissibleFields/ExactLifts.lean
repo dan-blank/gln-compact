@@ -14,7 +14,6 @@ def ForallAdmissibleExtensions (P : ∀ (K K' : Fld) [NumberField K] [NumberFiel
   ∀ (K K' : Fld) [NumberField K] [NumberField K'] (h : K ≤ K'), SolubleTowers.Adm K → SolubleTowers.Adm K' → P K K' h
 def MixAdm : Prop := ForallAdmissibleExtensions fun K K' _ _ _ => SolubleTowers.N.IsSolubleTotallyRealCompositumPair K K'
 def RadAdm : Prop := ForallAdmissibleExtensions fun K M _ _ _ => ∀ (n : ℕ) (ρ : Gal K →* Mat n ℂ), (∀ g : Gal K, (g : G) ∈ Gal M → ρ g = 1) → SolubleTowers.N.FactorsSolubleOverTotallyReal K ρ
-def FamiliesSpanAdmissible : Prop := AdA fun K _ => ∀ P hP, LocalLanglandsCorrespondence.Span (LocalLanglandsCorrespondence.Fam K P hP)
 def VirtualRealisationExact : Prop := AdA fun F _ => ∀ (A : AutomorphicTensorProduct.Isob F) (R R' : Multiset (LocalLanglandsCorrespondence.UnitaryHeckeCharacterOver F)),
   LocalLanglandsCorrespondence.Real A (fun P => LocalLanglandsCorrespondence.RR R P - LocalLanglandsCorrespondence.RR R' P) → ∀ P, P.IsMaximal → SolubleTowers.N.wS A P + LocalLanglandsCorrespondence.RR R' P = LocalLanglandsCorrespondence.RR R P
 def T3A : Prop := AdA fun K _ => ∀ X Z B : AutomorphicTensorProduct.Isob K, AutomorphicTensorProduct.Unit X → AutomorphicTensorProduct.Unit Z → IsWeakTensorProduct₂ X Z B → SolubleTowers.N.wS B = SolubleTowers.N.wS X * SolubleTowers.N.wS Z
@@ -36,9 +35,6 @@ def Exact : Prop :=
     (CMBaseChange.IsTemperedAlmostEverywhere₃ X ∨ CMBaseChange.IsTemperedAlmostEverywhere₃ Z → AutomorphicTensorProduct.Unit B ∧ IsTensorFamily₂ (isobaricFamily X) (isobaricFamily Z) (isobaricFamily B))
 def AutomorphicInductionClause : Prop := ForallAdmissibleExtensions fun K K' _ _ h => ∀ σ : UC K', ∃ S : TotallyRealAndCMFunctoriality.FormalIsobaricSum K, TotallyRealAndCMFunctoriality.Unitary S ∧ IndFin h (cuspidalLocalParameters σ) (isobaricLocalParameters S) ∧ IndInf h (cuspidalLocalParameters σ) (isobaricLocalParameters S)
 def BaseChangeClause : Prop := ForallAdmissibleExtensions fun K K' _ _ h => ∀ π : UC K, ∃ S : TotallyRealAndCMFunctoriality.FormalIsobaricSum K', TotallyRealAndCMFunctoriality.Unitary S ∧ ResFin h (cuspidalLocalParameters π) (isobaricLocalParameters S) ∧ ResInf h (cuspidalLocalParameters π) (isobaricLocalParameters S)
-def TensorProductClause : Prop := AdA fun K _ => ∀ π₁ π₂ : UC K, ∃ S : TotallyRealAndCMFunctoriality.FormalIsobaricSum K, TotallyRealAndCMFunctoriality.rank S = π₁.1.1 * π₂.1.1 ∧
-  (∀ v, sup ((isobaricLocalParameters S).fin v) = sup (tenP ((cuspidalLocalParameters π₁).fin v) ((cuspidalLocalParameters π₂).fin v))) ∧
-  (TotallyRealAndCMFunctoriality.IsTemperedAlmostEverywhere π₁ ∨ TotallyRealAndCMFunctoriality.IsTemperedAlmostEverywhere π₂ → TotallyRealAndCMFunctoriality.Unitary S ∧ IsTensorFamily₂ (cuspidalLocalParameters π₁) (cuspidalLocalParameters π₂) (isobaricLocalParameters S))
 def TemperednessClause : Prop := AdA fun K _ => ∀ π : UC K, (∃ v, CyclicBaseChange.Cong 1 (CyclicBaseChange.exF v (ofUnitaryCusp π))) ∨ (∃ τ, CyclicBaseChange.Cong 1 (CyclicBaseChange.exI τ (ofUnitaryCusp π))) → TotallyRealAndCMFunctoriality.Tempered π
 def SymmetricPowerClause : Prop := AdA fun K _ => ∀ π : UC K, π.1.1 = 2 → ∀ j : ℕ, ∃ S : TotallyRealAndCMFunctoriality.FormalIsobaricSum K, TotallyRealAndCMFunctoriality.Unitary S ∧
   (∀ v, IsSymPowerFinitePlace (ptV K v) j ((cuspidalLocalParameters π).fin v) ((isobaricLocalParameters S).fin v)) ∧ (∀ w, IsSymPowerRealPlace j ((cuspidalLocalParameters π).re w) ((isobaricLocalParameters S).re w)) ∧

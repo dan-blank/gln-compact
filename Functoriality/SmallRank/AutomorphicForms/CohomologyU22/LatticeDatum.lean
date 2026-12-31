@@ -44,8 +44,6 @@ def adelicUnitaryOfComponents : (AutomorphicRepresentationsGL.CP E → UnitaryWh
       rw [Matrix.map_mul, adelicMatrixOfComponents_map_finite₂, adelicMatrixOfComponents_map_finite₂, adelicMatrixOfComponents_map_finite₂]; rfl)))
 def pCh (w : AutomorphicRepresentationsGL.CP E) : UnitaryLift.EvenUnitaryGroup 2 (AdeleRingProduct E) →* UnitaryWhittaker.UC (EvenFormMatrix 2 ℂ) := UnitaryLift.mapH (eC w) (UnitaryLift.eC_map_star w)
 def pFh : UnitaryLift.EvenUnitaryGroup 2 (AdeleRingProduct E) →* UnitaryLift.EvenUnitaryGroup 2 (AutomorphicRepresentationsGL.FiniteAdeles₄ E) := UnitaryLift.mapH sn finitePart_star₂
-theorem mat_pCh (w : AutomorphicRepresentationsGL.CP E) (g : UnitaryLift.EvenUnitaryGroup 2 (AdeleRingProduct E)) : (pCh w g).1.val = (UnitaryLift.mat g).map (eC w) := rfl
-theorem mat_pFh (g : UnitaryLift.EvenUnitaryGroup 2 (AdeleRingProduct E)) : (pFh g).1.val = (UnitaryLift.mat g).map sn := rfl
 theorem pCh_cont (w : AutomorphicRepresentationsGL.CP E) : Continuous (pCh (E := E) w) :=
   UnitaryLift.continuous_unitaryGroupMap (UnitaryLift.eC_map_star w) (UnitaryLift.evenFormMatrix_map _) (LocalHarmonicAnalysis.FlathNumberField.continuous_complexComponent w)
 theorem pFh_cont : Continuous (pFh (E := E)) := UnitaryLift.continuous_unitaryGroupMap finitePart_star₂ (UnitaryLift.evenFormMatrix_map _) continuous_snd
@@ -414,7 +412,6 @@ theorem smooth_of_isClosed_unitary (L : (EvenUnitaryIndex 2 → EvenUnitaryIndex
 end smt
 variable (E) in
 def ArchimedeanSymmetricSpace₂ : Sym (archimedeanDataTwoTwo E).ArchimedeanUnitaryProduct ((archimedeanDataTwoTwo E).I → Matrix (Fin 4) (Fin 4) ℂ) (iH E) (kH E) := SPi E
-theorem SA_r (x : (archimedeanDataTwoTwo E).ArchimedeanUnitaryProduct) (i : (archimedeanDataTwoTwo E).I) : (ArchimedeanSymmetricSpace₂ E).r x i = (x i).1.val := rfl
 theorem SA_K (k : ∀ _ : AutomorphicRepresentationsGL.CP E, UnitaryWhittaker.UC (IndefiniteUnitarySymmetricSpace.Sg sgF)) : k ∈ (SPi E).K ↔ ∀ i, k i ∈ UnitaryWhittaker.RealUnitaryMaximalCompact (IndefiniteUnitarySymmetricSpace.Sg sgF) :=
   Sym.pi_mem_K (I := AutomorphicRepresentationsGL.CP E) (fun _ => IndefiniteUnitarySymmetricSpace.unitarySymmetricSpace sgF) 1 (Or.inl rfl) fun _ => rfl
 theorem SA_ell (k : ∀ _ : AutomorphicRepresentationsGL.CP E, UnitaryWhittaker.UC (IndefiniteUnitarySymmetricSpace.Sg sgF)) (h : ∀ i, (IndefiniteUnitarySymmetricSpace.unitarySymmetricSpace sgF).Ell (k i)) : (SPi E).Ell k :=

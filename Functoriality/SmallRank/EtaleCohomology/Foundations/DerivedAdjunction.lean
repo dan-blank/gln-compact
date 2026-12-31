@@ -149,15 +149,6 @@ lemma dAdj3c_unit_isIso (adj : G ⊣ F) [IsIso adj.unit] : IsIso (dAdj3c adj).un
   simp only [dAdj3c, Adjunction.localization_unit_app]
   infer_instance
 
-lemma dAdj3c_counit_isIso (adj : G ⊣ F) [IsIso adj.counit] : IsIso (dAdj3c adj).counit := by
-  apply isIso_of_isIso_app_Q_obj
-  intro K'
-  have : IsIso ((mapHomologicalComplexAdj adj (.up ℤ)).counit.app K') := by
-    have : ∀ i, IsIso (((mapHomologicalComplexAdj adj (.up ℤ)).counit.app K').f i) := fun i => by
-      show IsIso (adj.counit.app (K'.X i)); infer_instance
-    exact HomologicalComplex.Hom.isIso_of_components _
-  simp only [dAdj3c, Adjunction.localization_counit_app]
-  infer_instance
 end D
 end EtaleCohomologyTheory
 end
@@ -526,9 +517,6 @@ def sectionsToPullbackGlobal (H : Sh Λ X) (U : X.Etale) : H.obj.obj (op U) ⟶ 
 variable (Λ) in
 def pullbackGlobalSectionsIso (H : Sh Λ X) (U : X.Etale) : (Γ' Λ U.left).obj ((pb Λ (eh U)).obj H) ≅ H.obj.obj (op U) :=
   (Γ' Λ U.left).mapIso ((etalePullbackIsoRestrict (eh U) Λ).app H) ≪≫ H.obj.mapIso (eTop3b U).op
-lemma restrAdj_unit_app_app (u : T ⟶ X) [Etale u] (H : Sh Λ X) (U : X.Etale) :
-    ((restrAdj u Λ).unit.app H).hom.app (op U) = H.obj.map ((etAdj u).counit.app U).op := by
-  rfl
 set_option backward.isDefEq.respectTransparency false in
 lemma sectionsToPullbackGlobal_comp_iso_hom (H : Sh Λ X) (U : X.Etale) : sectionsToPullbackGlobal Λ H U ≫ (pullbackGlobalSectionsIso Λ H U).hom = 𝟙 _ := by
   have hu : ((etalePullbackPushAdj Λ (eh U)).unit.app H).hom.app (op U) ≫
@@ -686,10 +674,6 @@ def fibDown {W : U.Etale} (t : (Scheme.pointSmallEtale x).fiber.obj ((etMap h).o
 
 lemma fibUp_down {W : U.Etale} (t : (Scheme.pointSmallEtale x).fiber.obj ((etMap h).obj W)) :
     fibUp (fibDown t) = t := Over.OverMorphism.ext rfl
-
-lemma fibUp_map {y : GeometricPointLift h x} {W W' : U.Etale} (g : W ⟶ W') (s : (Scheme.pointSmallEtale y.1).fiber.obj W) :
-    (Scheme.pointSmallEtale x).fiber.map ((etMap h).map g) (fibUp s) =
-      fibUp ((Scheme.pointSmallEtale y.1).fiber.map g s) := Over.OverMorphism.ext rfl
 
 variable (h x) (M : ModuleCat.{0} Λ)
 

@@ -805,8 +805,6 @@ variable (h : Par N n u) [NeZero N]
 include h
 
 lemma par_pos : 0 < N := by have := h.three; omega
-lemma rank_pos_of_parameters : 0 < n := h.np.pos
-
 lemma nt : Nontrivial (ZMod N) := by
   have : Fact (1 < N) := ⟨by have := h.three; omega⟩
   infer_instance

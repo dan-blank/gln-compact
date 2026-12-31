@@ -92,8 +92,6 @@ def PullbackPreservesLattice₂ : Prop := ∀ (l : ℕ) [Fact l.Prime],
   (∀ (X : Scheme.{0}) (r : ℕ), pb l (𝟙 X) r = LinearMap.id) ∧
   (∀ {X Y Z : Scheme.{0}} (a : X ⟶ Y) (b : Y ⟶ Z) (r : ℕ), pb l (a ≫ b) r = pb l a r ∘ₗ pb l b r) ∧
   ∀ {X Y : Scheme.{0}} (f : X ⟶ Y) (r : ℕ) (v : V l Y r), v ∈ Lat l Y r → pb l f r v ∈ Lat l X r
-def SubstitutionAutUnique : Prop := ∀ {R : Type} [CommRing R] {M : ℕ} {X : Scheme.{0}} (i : X ⟶ Proj (HomogeneousGrading₂ R M)) (ξ : Fin (M + 1) → R)
-  (p : Equiv.Perm (Fin (M + 1))) (α : X ⟶ X), IsClosedImmersion i → IsSub i ξ p α → sm i ξ p = α
 def DworkCohomologyIsSystem : Prop := ∀ (l : ℕ) [Fact l.Prime] {M n u : ℕ} (c τ : Qb) {X : Scheme.{0}} (i : X ⟶ Proj (HomogeneousGrading₂ Qb M)),
   1 ≤ M → DworkFamily.IsDworkParameterAnyRank (M + 1) n u → ¬ l ∣ M + 1 → c ≠ 0 → τ ^ (M + 1) ≠ c → Hyp M (dwF M c τ) i →
   UnitarySimilitudeShimura.SP (M - 1) (i ≫ ProjSpace.π Qb M) ∧ ∀ r,
@@ -205,9 +203,6 @@ theorem isSub_substitution_of_eval_eq {F : MvPolynomial (Fin (M + 1)) R} (h : Hy
   exact isSub_substitution_of_exists₂ ⟨α, h1, h2, h3⟩
 end sub
 end CohomologyLatticePullback
-
-theorem auxiliary_property₂ : T.SubstitutionAutUnique := fun {_} _ {_} {_} i ξ p α hi h =>
-  CohomologyLatticePullback.sub_uniq hi (CohomologyLatticePullback.isSub_substitution_of_exists₂ ⟨α, h⟩) h
 
 theorem pullback_lattice_statement_allRanks : T.PullbackPreservesLattice₂ := fun l _ =>
   ⟨CohomologyLatticePullback.cohomologyPullback_id₂ l, CohomologyLatticePullback.cohomologyPullback_comp₂ l, CohomologyLatticePullback.pullback_mem_lattice₂ l⟩
@@ -1063,8 +1058,6 @@ theorem H_ne {ξ : Fin (M + 1) → Qb} (h : ξ ∈ DiagonalRootsProdOne M) (k) :
   have := h.1 k
   rw [e, zero_pow (Nat.succ_ne_zero _)] at this
   exact zero_ne_one this
-
-theorem H_one : (1 : Fin (M + 1) → Qb) ∈ DiagonalRootsProdOne M := ⟨fun _ => by simp, by simp⟩
 
 theorem H_mul {ξ ξ' : Fin (M + 1) → Qb} (h : ξ ∈ DiagonalRootsProdOne M) (h' : ξ' ∈ DiagonalRootsProdOne M) : ξ * ξ' ∈ DiagonalRootsProdOne M :=
   ⟨fun k => by rw [Pi.mul_apply, mul_pow, h.1, h'.1, one_mul], by

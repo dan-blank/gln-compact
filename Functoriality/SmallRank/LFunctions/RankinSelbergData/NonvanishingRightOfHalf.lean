@@ -15,7 +15,7 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.BoundedExponent
 import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.RealPlace
 import Functoriality.SmallRank.AutomorphicForms.UnitarityOfLifts.WeakInduction
 import Functoriality.SmallRank.AutomorphicForms.WeakLifts.ResidueDegreeSum
-import Functoriality.SmallRank.LFunctions.EulerProductComparison.Main
+import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamma
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.Main
 import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.Existence
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.UnramifiedSupports
@@ -862,7 +862,6 @@ theorem strongMultiplicityOne_holds₃ : AutomorphicRepresentationsGL.StrongMult
 theorem exponentBounds_holds : LocalExponentBounds := BaseChangeAndInduction.exponentBounds_of_nonvanishingRightOfHalf RankinSelbergTheory.Main.sha RankinSelbergTheory.Main.js RankinSelbergTheory.Main.localFactorsHaveNoPoles_holds (twistedFactorsNonvanishingRightOfHalf_of_shalika RankinSelbergTheory.Main.sha)
 theorem localJacquetLanglandsTransfer_holds : SimpleTraceFormula.LocalJacquetLanglandsTransfer := SimpleTraceFormula.localJacquetLanglandsTransfer_of isobaricStrongMultiplicityOne_holds₂ glob
 theorem tameGL : TameGL := BaseChangeAndInduction.tameGL localJacquetLanglandsTransfer_holds
-theorem g1I [Fact AutomorphicRepresentationsGL.CharCusp] : G1I := BaseChangeAndInduction.g1I gammaComparisonOverExtensions_holds glob
 theorem g1L : G1L := BaseChangeAndInduction.g1L glob exponentBounds_holds
 theorem uniX : IsobaricUnitarityCriterion := BaseChangeAndInduction.isobaricUnitarityCriterion_of_exponentBounds RankinSelbergTheory.Main.part glob exponentBounds_holds
 theorem uniW : WeakLiftUnitarity := BaseChangeAndInduction.weakLiftUnitarity_of_exponentBounds RankinSelbergTheory.Main.part glob exponentBounds_holds AutomorphicTensorProduct.places

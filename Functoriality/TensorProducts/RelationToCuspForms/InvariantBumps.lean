@@ -93,14 +93,6 @@ theorem exists_invariant_bump {U : Set (G 𝕜 n)} (hU : U ∈ 𝓝 (1 : G 𝕜 
   refine ⟨fun M => (∫ g, β (hilbertSchmidtDistSqToOne g.val) ∂μG 𝕜 n)⁻¹ * β (hilbertSchmidtDistSqToOne M), contDiff_const.mul (β.contDiff.comp contDiff_qG),
     fun M => mul_nonneg (inv_pos.2 p).le β.nonneg, fun k hk M => by simp only [qG_conj_of_mem_KK hk],
     bs.mul_left, by rw [integral_const_mul, inv_mul_cancel₀ p.ne'], fun g hg => (key g (right_ne_zero_of_mul hg)).1⟩
-theorem exists_invariant_bump_complex {U : Set (G 𝕜 n)} (hU : U ∈ 𝓝 (1 : G 𝕜 n)) :
-    ∃ b : SquareMatrix₁₀ 𝕜 n → ℝ, ContDiff ℝ ∞ (fun M => ((b M : ℝ) : ℂ)) ∧ Cc (fun g : G 𝕜 n => ((b g.val : ℝ) : ℂ)) ∧ (∀ M, 0 ≤ b M) ∧
-      (∀ k ∈ MaximalCompactGL 𝕜 n, ∀ M, b ((k⁻¹).val * M * k.val) = b M) ∧ HasCompactSupport (fun g : G 𝕜 n => ((b g.val : ℝ) : ℂ)) ∧
-      ∫ g, b g.val ∂μG 𝕜 n = 1 ∧ ∀ g : G 𝕜 n, b g.val ≠ 0 → g ∈ U := by
-  obtain ⟨b, bd, b0, bi, bs, b1, bU⟩ := exists_invariant_bump hU
-  have bs' : HasCompactSupport fun g : G 𝕜 n => ((b g.val : ℝ) : ℂ) := bs.comp_left (g := Complex.ofReal) rfl
-  exact ⟨b, Complex.ofRealCLM.contDiff.comp bd, ⟨Complex.continuous_ofReal.comp (bd.continuous.comp Units.continuous_val), bs'⟩,
-    b0, bi, bs', b1, bU⟩
 theorem bump_near {b : SquareMatrix₁₀ 𝕜 n → ℝ} (bd : Continuous b) (b0 : ∀ M, 0 ≤ b M) (bs : HasCompactSupport fun g : G 𝕜 n => b g.val)
     (b1 : ∫ g, b g.val ∂μG 𝕜 n = 1) {W : Fn 𝕜 n} (hW : Continuous W) {δ : ℝ}
     (bU : ∀ g : G 𝕜 n, b g.val ≠ 0 → ‖W g - W 1‖ ≤ δ) : ‖RightConvolution₅ (fun g => ((b g.val : ℝ) : ℂ)) W 1 - W 1‖ ≤ δ := by

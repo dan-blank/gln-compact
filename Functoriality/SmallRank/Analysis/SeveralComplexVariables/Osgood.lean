@@ -689,41 +689,6 @@ theorem osgood : UniformisedCompactification.Osgood := by
   exact LinearMap.det_eq_zero_iff_ker_ne_bot.1 hdet
     (LinearMap.ker_eq_bot.2 (HurwitzMinimumModulus.injDeriv_all n U g hU hg hinj z hz))
 
-theorem osgood_open {n : ℕ} {U : Set (Fin n → ℂ)} {g : (Fin n → ℂ) → Fin n → ℂ} (hU : IsOpen U)
-    (hg : DifferentiableOn ℂ g U) (hinj : InjOn g U) :
-    IsOpen (g '' U) ∧ DifferentiableOn ℂ (Function.invFunOn g U) (g '' U) := by
-  have key : ∀ a ∈ U, ∃ W : Set (Fin n → ℂ), IsOpen W ∧ g a ∈ W ∧ W ⊆ g '' U ∧
-      DifferentiableAt ℂ (Function.invFunOn g U) (g a) := by
-    intro a ha
-    obtain ⟨G, W, hW, hgW, -, hGW, hGd, -⟩ :=
-      HurwitzMinimumModulus.chart hU hg ha (HurwitzMinimumModulus.injDeriv_all n U g hU hg hinj a ha)
-    have hsub : W ⊆ g '' U := fun w hw => ⟨G w, (hGW w hw).1, (hGW w hw).2⟩
-    refine ⟨W, hW, hgW, hsub, ?_⟩
-    have heq : Function.invFunOn g U =ᶠ[𝓝 (g a)] G := by
-      filter_upwards [hW.mem_nhds hgW] with w hw
-      have hex : ∃ x ∈ U, g x = w := hsub hw
-      exact hinj (Function.invFunOn_mem hex) (hGW w hw).1
-        ((Function.invFunOn_eq hex).trans (hGW w hw).2.symm)
-    exact ((hGd _ hgW).differentiableAt (hW.mem_nhds hgW)).congr_of_eventuallyEq heq
-  constructor
-  · rw [isOpen_iff_forall_mem_open]
-    rintro _ ⟨a, ha, rfl⟩
-    obtain ⟨W, hW, hgW, hsub, -⟩ := key a ha
-    exact ⟨W, hsub, hW, hgW⟩
-  · rintro _ ⟨a, ha, rfl⟩
-    obtain ⟨W, -, -, -, hd⟩ := key a ha
-    exact hd.differentiableWithinAt
-end UniformisedCompactification
-end
-end
-section
-open CategoryTheory AlgebraicGeometry Topology NumberField
-open UnitaryShimuraModels (Coc)
-open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
-noncomputable section
-namespace UniformisedCompactification
-def PiLoc : Prop := ForAllUniformisations fun F _ _ _ _ Y f _ _ u => ∀ (j : u.J) (p : {ζ : PlacewiseMatrixTwo F // InDom ζ} → UniformisedCohomology.Pts f),
-  (∀ ζ, (p ζ).1 = u.π j (standardFrame₂ ζ.1)) → IsLocalHomeomorph p
 end UniformisedCompactification
 end
 end

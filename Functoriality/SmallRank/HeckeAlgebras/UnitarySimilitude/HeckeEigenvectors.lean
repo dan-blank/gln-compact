@@ -246,8 +246,6 @@ theorem permMatrix_conj_diagonal (σ : Equiv.Perm (Fin N)) (d : Fin N → Ew E w
   ext i j
   simp [PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv, diagonal_apply]
 
-theorem v_ne {ϖ : (Ew E w)ˣ} : Valued.v (ϖ : Ew E w) ≠ 0 := by simp
-
 theorem dj_top_mul_comm (x : (Ew E w)ˣ) (g : GLw w N) : dj N x * g = g * dj N x := by
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, partialDiagonal_val]

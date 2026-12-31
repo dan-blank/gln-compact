@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.Defs
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.TameRelation
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.RegularFunctions
 import Functoriality.SmallRank.EllipticCurves.GaloisImage.Defs
-import Functoriality.SmallRank.Statements.SerreConjecture.PrimeFieldTame
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.LiftingAtRepresentatives
 import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.DecompositionGroupFamilies
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.DimensionCount
@@ -23,58 +22,12 @@ open AutomorphyLifting.E (Known IsAttachedHalfExponent hf IsPlaceCMType Infinity
 noncomputable section
 namespace TotallyRealModularity.H
 variable {l : ℕ} [Fact l.Prime]
-def AutomorphyLiftingFiniteness : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π' : Cusp K (Fin a)) (R' : Rep a (Ol l))
-  (T₁ : Finset (Ideal Zb)), Known K ι π' R' → Big K (red R') → PolarisedDeformation.GreenbergWilesCohomology.Reps (kp K) T₁ → (∀ P ∈ T₁, (l : Zb) ∈ P) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T₁, Same (kp K) P' P) →
-  ∃ E₀ : Cf l, FiniteDimensional ℚ_[l] E₀ ∧ ∀ E, E₀ ≤ E → FiniteDimensional ℚ_[l] E → ∀ (A : CompleteNoetherianLocalAlgebra E) (r : Rep a A.R),
-    IsDomain A.R → (l : A.R) = 0 → IsLift E (Gal K) (red R') (maximalIdeal A.R) r →
-    Pol (kp K) K (fun g => algebraMap _ A.R (integralCyclotomicChar E g)) r → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∉ P → Unram K P r) →
-    (∀ P ∈ T₁, Lim (loc K P) (red R') A r fun τ => simB PadicHodge.D a l K P τ R') →
-    ∀ g ∈ Gal K, IsIntegral (OE E) (r g).val.trace
 def KnF : Prop := ∀ (l : ℕ) [Fact l.Prime] (L N₀ : Fld) [NumberField L] [IsCMField L] (ι : Ql l ≃+* ℂ) (ρb : Rep 2 (kl l))
   (B : Finset ℕ), l ≠ 2 → IsResiduallyAutomorphicOverCM ι L ρb → Big L ρb → FiniteDimensional ℚ N₀ →
   ∃ (K : Fld) (_ : NumberField K) (Φ : Set (Ideal Zb)) (a : ℤ) (π : Cusp K (Fin 2)) (r : Rep 2 (Ol l)), L ≤ K ∧
     kp L ≤ kp K ∧ AutomorphyLifting.IsDefiniteUnitaryBaseField l 4 K ∧ IsPlaceCMType l K Φ ∧ IsUnitaryConjSelfDual π ∧ InfinityTypeMatchesHodgeTate ι π (htx l Φ 2 2 a) ∧ (∀ P : Ideal Zb, P.IsMaximal → Sph π P) ∧
     IsAttachedHalfExponent π ι (hf 2) r ∧ Iso (Gal K) ρb (red r) ∧ Big K ρb ∧
     ∀ P : Ideal Zb, P.IsMaximal → ¬ Off B P → loc K P ≤ Gal N₀
-def RankTwoLocalRepLiftingStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (a : ℤ) (Φ : Set (Ideal Zb)) (K : Fld) (ι : Ql l ≃+* ℂ) (r : Rep 2 (Ol l))
-  (T₀ : Finset (Ideal Zb)) (x : Ideal Zb → Rep 2 (Ol l)), l ≠ 2 → IsPlaceCMType l K Φ → Fd K → IsRep (Gal K) r → Big K (red r) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris 2 l K P r ∧ PadicHodge.D.dR 2 l K P r (htx l Φ 2 2 a)) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P₀ ∈ T₀, ∃ s ∈ Gal K, P = s • P₀) →
-  (∀ P ∈ T₀, P.IsMaximal ∧ (l : Zb) ∈ P ∧ IsRep (loc K P) (x P) ∧ Iso (loc K P) (red (x P)) (red r) ∧
-    PadicHodge.D.cris 2 l K P (x P) ∧ PadicHodge.D.dR 2 l K P (x P) (eta l 2)) →
-  ∃ (L M : Fld) (_ : NumberField M) (σ : Fin (2 * 1) → G) (θ : Bool → G → (Ol l)ˣ) (W : Bool → Rep (2 * 1) (Ol l))
-    (χ : Bool → Cusp M (Fin 1)) (T₁ : Finset (Ideal Zb)), FieldTower₃ K L ∧ HarrisFieldsEveryRank _ L M M L σ ∧
-    (∀ g ∈ Gal L, red (W false) g = red (W true) g) ∧
-    Fil L M M L σ ι 1 Φ (stepProductWeight 2 1 1 (-a)) ∅ (θ false) (W false) (χ false) ∧
-    Fil L M M L σ ι 1 Φ (stepProductWeight 2 1 2 0) ∅ (θ true) (W true) (χ true) ∧ Irr (Gal M) (red r) ∧
-    Big L (red (tn r (W false))) ∧ PolarisedDeformation.GreenbergWilesCohomology.Reps (kp L) T₁ ∧ (∀ P ∈ T₁, (l : Zb) ∈ P) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T₁, Same (kp L) P' P) ∧
-    ∀ Q ∈ T₁, ∃ P₀ ∈ T₀, ∃ s ∈ Gal K, Q = s • P₀ ∧
-      simB PadicHodge.D (2 * (2 * 1)) l L Q (tn (fun g => x P₀ (s⁻¹ * g * s)) (W true)) (tn r (W false))
-def ClosureConditionsTensorRestrict : Prop := ∀ (l c : ℕ) [Fact l.Prime] (E : Cf l) (k K : Fld) (P : Ideal Zb) (s : G) (ρb : Rep 2 (kl l)) (A : CompleteNoetherianLocalAlgebra E)
-  (r : Rep 2 A.R) (x : Rep 2 (Ol l)) (W : Rep c (OE E)) (W' : Rep c (Ol l)) (R' : Rep (2 * c) (Ol l))
-  (X : GL (Fin (2 * c)) (OE E)), FiniteDimensional ℚ_[l] E → k ≤ K → FiniteDimensional ℚ K → P.IsMaximal → (l : Zb) ∈ P →
-  s ∈ Gal k → IsLift E (Gal k) ρb (maximalIdeal A.R) r → IsRep (Gal K) W' → PadicHodge.D.IsPotentiallyCrystalline₂ K (s • P) W' →
-  (∃ h, PadicHodge.D.dR c l K (s • P) W' h) → (∀ g i j, (((W g).val i j : OE E) : Ql l) = ((W' g).val i j : Ql l)) →
-  IsLift E (Gal K) (red R') (maximalIdeal A.R)
-    (cj (Matrix.GeneralLinearGroup.map (algebraMap (OE E) A.R) X) (tn r (push (algebraMap (OE E) A.R) W))) →
-  Lim (loc k P) ρb A r (fun τ => simB PadicHodge.D 2 l k P τ x) →
-  simB PadicHodge.D (2 * c) l K (s • P) (tn (fun g => x (s⁻¹ * g * s)) W') R' →
-  Lim (loc K (s • P)) (red R') A
-    (cj (Matrix.GeneralLinearGroup.map (algebraMap (OE E) A.R) X) (tn r (push (algebraMap (OE E) A.R) W)))
-    fun τ => simB PadicHodge.D (2 * c) l K (s • P) τ R'
-def FinitenessOverCMField : Prop := ∀ (l : ℕ) [Fact l.Prime] (L N₁ : Fld) [NumberField L] [IsCMField L] (ι : Ql l ≃+* ℂ) (ρb : Rep 2 (kl l))
-  (B : Finset ℕ) (T₀ : Finset (Ideal Zb)) (x : Ideal Zb → Rep 2 (Ol l)), l ≠ 2 → IsResiduallyAutomorphicOverCM ι L ρb → Big L ρb →
-  FiniteDimensional ℚ N₁ → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P₀ ∈ T₀, ∃ s ∈ Gal L, P = s • P₀) →
-  (∀ P ∈ T₀, P.IsMaximal ∧ (l : Zb) ∈ P ∧ x P ∈ Lifts (loc L P) ρb ∧ PadicHodge.D.IsPotentiallyCrystalline₂ L P (x P) ∧ PadicHodge.D.dR 2 l L P (x P) (eta l 2)) →
-  ∃ (E₀ : Cf l) (N : Fld), FiniteDimensional ℚ_[l] E₀ ∧ FiniteDimensional ℚ N ∧ ∀ E, E₀ ≤ E → FiniteDimensional ℚ_[l] E →
-    ∀ (A : CompleteNoetherianLocalAlgebra E) (r : Rep 2 A.R), IsDomain A.R → (l : A.R) = 0 → IsLift E (Gal L) ρb (maximalIdeal A.R) r →
-    Pol (kp L) L (fun g => algebraMap _ A.R (integralCyclotomicChar E g)) r →
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∉ P → (Off B P → Unram L P r) ∧ ∀ g ∈ Ine P ⊓ Gal L ⊓ Gal N₁, ¬ Off B P → r g = 1) →
-    (∀ P ∈ T₀, Lim (loc L P) ρb A r fun τ => simB PadicHodge.D 2 l L P τ (x P)) →
-    ∀ g ∈ Gal L ⊓ Gal N, IsIntegral (OE E) (r g).val.trace
-def FinCOf : Prop := AutomorphyLiftingFiniteness → KnF → RankTwoLocalRepLiftingStatement → ClosureConditionsTensorRestrict → AutomorphyLifting.E.T.CrystallineExpectedWeightsEveryRank → AutomorphyLifting.E.T.AbelianInductionEveryRank → AutomorphyLifting.T.BfF → AutomorphyLifting.E.GaloisRepresentationExistsEveryRank → AutomorphyLifting.E.At → FinitenessOverCMField
 def PotCrystallineLiftingRingDimension : Prop := ∀ (n l : ℕ) [Fact l.Prime] (k k' : Fld) P (E : Cf l) (ρb : Rep n (kl l)) (R : CompleteNoetherianLocalAlgebra E) ρ h I,
   PerfectRingCohomology.UniversalLiftingRingData k P E ρb R ρ → k ≤ k' → FiniteDimensional ℚ k' → IsQuot (loc k P) R ρ (PadicHodge.D.S k k' P h) I →
   ∀ 𝔮 ∈ I.minimalPrimes, ((PerfectRingCohomology.dm n k P h + 1 : ℕ) : WithBot ℕ∞) ≤ quotientKrullDim R 𝔮
@@ -86,188 +39,7 @@ structure IsPotCrystallineLocalLift (w : G → ℤ_[l]ˣ) (F : Fld) (P : Ideal Z
   det : ∀ g ∈ Ine P ⊓ Gal F, eQ w g * (gen σ g).val.det = 1
   ell : (l : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ F P σ ∧ PadicHodge.D.dR 2 l F P σ (eta l 2)
   off : (l : Zb) ∉ P → ∃ e, 0 < e ∧ ∀ g ∈ Ine P ⊓ Gal F, σ g ^ e = 1
-structure LocalLiftingProblemData (w : G → ℤ_[l]ˣ) (E : Cf l) (F : Fld) (P : Ideal Zb) (ρb : Rep 2 (kl l)) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep 2 R.R)
-    (σ : Rep 2 (Ol l)) : Prop where
-  two : l ≠ 2
-  fF : FiniteDimensional ℚ F
-  max : P.IsMaximal
-  fE : FiniteDimensional ℚ_[l] E
-  tch : IsTeichmullerCharacter (loc F P) w
-  univ : IsUniv E (loc F P) ρb R ρ
-  det : ∀ g ∈ loc F P, rs E (eO w E g) * (ρb g).val.det = 1
-  pnt : IsPotCrystallineLocalLift w F P ρb σ
-  rat : ∀ g ∈ loc F P, ∀ i j, (((σ g).val i j : Ol l) : Ql l) ∈ E
-def LocalFamilyAtL : Prop := ∀ (l : ℕ) [Fact l.Prime] w (E : Cf l) F P ρb (R : CompleteNoetherianLocalAlgebra E) ρ σ, LocalLiftingProblemData w E F P ρb R ρ σ → (l : Zb) ∈ P →
-  LocalLiftingRing.Large E F P → ∃ (Z : Set (Pt R)) (x : Rep 2 (Ol l)), IsGeometricallyIrreducibleSet R Z ∧ (3 + PerfectRingCohomology.deg l F P + 1 : ℕ) ≤ quotientKrullDim R (van R Z) ∧
-    dI w (loc F P) R ρ ≤ van R Z ∧ x ∈ Lifts (loc F P) ρb ∧ PadicHodge.D.IsPotentiallyCrystalline₂ F P x ∧ PadicHodge.D.dR 2 l F P x (eta l 2) ∧
-    ∀ y ∈ V R (van R Z), ∀ τ, IsPt (loc F P) ρ (y : R.R →+* Ql l) τ → simB PadicHodge.D 2 l F P τ x
-def FamLOf : Prop := CrystallineQuotientRingExists PadicHodge.D → PotCrystallineLiftingRingDimension → CrystallineDeterminant → SerreNebentypus.T.Retr → LocalFamilyAtL
-def LocalFamilyAwayFromL : Prop := ∀ (l : ℕ) [Fact l.Prime] w (E : Cf l) F P ρb (R : CompleteNoetherianLocalAlgebra E) ρ σ, LocalLiftingProblemData w E F P ρb R ρ σ → (l : Zb) ∉ P →
-  ∃ (Z : Set (Pt R)) (N : Fld), IsGeometricallyIrreducibleSet R Z ∧ (3 + 1 : ℕ) ≤ quotientKrullDim R (van R Z) ∧ dI w (loc F P) R ρ ≤ van R Z ∧
-    FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal F ⊓ Gal N, ∀ i j, ((ρ g).val - 1) i j ∈ van R Z
-def FamVOf : Prop := TameTaylorWilesSystems.T.KhareWintenbergerFiniteInertiaFamily → SerreNebentypus.T.Retr → LocalFamilyAwayFromL
-def LiftG2 (C : ℕ) (Q : G.ResidualMatrixCondition) : Prop := ∀ (l : ℕ) [Fact l.Prime] (w : G → ℤ_[l]ˣ) (F : Fld) (ρb : Rep 2 (kl l)) k₀ Y, C < l →
-  TR F → LargeResidualData Q F ρb k₀ Y → IsTeichmullerCharacter (Gal F) w → (∀ c ∈ Gal F, PolarisedDeformation.GreenbergWilesCohomology.Conj c → w c = 1) →
-  (∀ g ∈ Gal F, ((SerreNebentypus.eZ w g).val : kl l) * (ρb g).val.det = 1) →
-  (∀ P : Ideal Zb, P.IsMaximal → ∃ σ, IsPotCrystallineLocalLift w F P ρb σ) → ∃ R, PotCrystallineOddWeightRep 1 0 F R ∧ ∀ g ∈ Gal F, red R g = ρb g
-def PotCrystallineLiftImplication : Prop := SerreNebentypus.T.KhareWintenbergerNebentypus → LocalFamilyAtL → LocalFamilyAwayFromL → FinitenessOverCMField → LgK → ∀ C Q, 6 ≤ C → ResidualPotentialAutomorphy C Q → LiftG2 C Q
 end TotallyRealModularity.H
-end
-end
-section
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-open PolarisedDeformation (Pt V van IsGeometricallyIrreducibleSet quotientKrullDim)
-open TotallyRealModularity.SerreNebentypus (dI)
-open TotallyRealModularity.G (ResidualPotentialAutomorphy LgK)
-namespace TotallyRealModularity.H
-def LocalComponentAtL : Prop := ∀ (l : ℕ) [Fact l.Prime] w (E : Cf l) F P ρb (R : CompleteNoetherianLocalAlgebra E) ρ σ, LocalLiftingProblemData w E F P ρb R ρ σ → (l : Zb) ∈ P →
-  LocalLiftingRing.Large E F P → ∃ Z : Set (Pt R), IsGeometricallyIrreducibleSet R Z ∧ (3 + PerfectRingCohomology.deg l F P + 1 : ℕ) ≤ quotientKrullDim R (van R Z) ∧
-    dI w (loc F P) R ρ ≤ van R Z ∧
-    ∀ y ∈ V R (van R Z), ∀ τ, IsPt (loc F P) ρ (y : R.R →+* Ql l) τ → simB PadicHodge.D 2 l F P τ σ
-def FamSOf : Prop := CrystallineQuotientRingExists PadicHodge.D → PotCrystallineLiftingRingDimension → CrystallineDeterminant → SerreNebentypus.T.Retr → LocalComponentAtL
-def PotCrystallineLiftImplicationB : Prop := SerreNebentypus.T.KhareWintenbergerNebentypus → LocalComponentAtL → LocalFamilyAwayFromL → FinitenessOverCMField → LgK → ∀ C Q, 6 ≤ C → ResidualPotentialAutomorphy C Q → LiftG2 C Q
-end TotallyRealModularity.H
-end
-section
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-open PolarisedDeformation (Pt V van IsGeometricallyIrreducibleSet quotientKrullDim)
-open TotallyRealModularity.SerreNebentypus (dI)
-open TotallyRealModularity.G (ResidualPotentialAutomorphy LgK)
-namespace TotallyRealModularity.H
-def LocalComponentAwayFromL : Prop := ∀ (l : ℕ) [Fact l.Prime] w (E : Cf l) F P ρb (R : CompleteNoetherianLocalAlgebra E) ρ σ, LocalLiftingProblemData w E F P ρb R ρ σ → (l : Zb) ∉ P →
-  ∃ Z : Set (Pt R), IsGeometricallyIrreducibleSet R Z ∧ (3 + 1 : ℕ) ≤ quotientKrullDim R (van R Z) ∧ dI w (loc F P) R ρ ≤ van R Z ∧
-    ∀ g ∈ Ine P ⊓ Gal F, σ g = 1 → ∀ i j, ((ρ g).val - 1) i j ∈ van R Z
-def FamWOf : Prop := TameTaylorWilesSystems.T.KhareWintenbergerFiniteInertiaFamily → SerreNebentypus.T.Retr → LocalComponentAwayFromL
-def PotCrystallineLiftImplicationC : Prop := SerreNebentypus.T.KhareWintenbergerNebentypus → LocalComponentAtL → LocalComponentAwayFromL → FinitenessOverCMField → LgK → ∀ C Q, 6 ≤ C → ResidualPotentialAutomorphy C Q → LiftG2 C Q
-end TotallyRealModularity.H
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-noncomputable section
-namespace TotallyRealModularity.H.g
-variable {l : ℕ} [Fact l.Prime]
-
-abbrev M2 (l : ℕ) [Fact l.Prime] : Type := Matrix (Fin 2) (Fin 2) (Ol l)
-
-lemma res_l : residue (Ol l) (l : Ol l) = 0 := by
-  have : CharP (kl l) l := AutomorphicRepresentationsGL.LB.char_kl
-  rw [map_natCast]; exact CharP.cast_eq_zero _ _
-
-lemma map_l (V : M2 l) : (residue (Ol l)).mapMatrix (l • V) = 0 := by
-  rw [RingHom.mapMatrix_apply]
-  ext i j
-  change residue (Ol l) (l • V i j) = 0
-  rw [nsmul_eq_mul, map_mul, res_l, zero_mul]
-
-lemma unit_of {S : M2 l} {c : kl l} (hc : c ≠ 0) (h : (residue (Ol l)).mapMatrix S = c • 1) : IsUnit S := by
-  rw [Matrix.isUnit_iff_isUnit_det, ← IsLocalRing.residue_ne_zero_iff_isUnit, RingHom.map_det, h]
-  simp [Matrix.det_smul, hc]
-
-lemma one_of_coprime {x : M2 l} (hx : (residue (Ol l)).mapMatrix x = 1) {n : ℕ} (hn : ¬ l ∣ n) (h : x ^ n = 1) : x = 1 := by
-  have : CharP (kl l) l := AutomorphicRepresentationsGL.LB.char_kl
-  have e := mul_geom_sum x n
-  rw [h, sub_self] at e
-  have u : IsUnit (∑ i ∈ Finset.range n, x ^ i) := unit_of (c := (n : kl l))
-    (by rwa [Ne, CharP.cast_eq_zero_iff (kl l) l]) (by
-      rw [map_sum]
-      simp [map_pow, hx, Nat.cast_smul_eq_nsmul, Algebra.smul_def])
-  exact sub_eq_zero.1 (u.mul_left_eq_zero.1 e)
-
-lemma pow_form (u : M2 l) (i : ℕ) : ∃ W : M2 l, (1 + l • u) ^ i = 1 + (i * l) • u + (l * l) • (u * u * W) := by
-  induction i with
-  | zero => exact ⟨0, by simp⟩
-  | succ i ih =>
-    obtain ⟨W, h⟩ := ih
-    refine ⟨i • 1 + W + l • (W * u), ?_⟩
-    rw [pow_succ, h]
-    simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, smul_add, mul_one, one_mul, smul_smul, add_smul, mul_assoc]
-    module
-
-lemma one_of_pow (hl : l ≠ 2) {u : M2 l} (h : (1 + l • u) ^ l = 1) : u = 0 := by
-  have lp : l.Prime := Fact.out
-  obtain ⟨m, hm⟩ := lp.odd_of_ne_two hl
-  choose W hW using pow_form u
-  have e := mul_geom_sum (1 + l • u) l
-  rw [h, sub_self, add_sub_cancel_left] at e
-  let V : M2 l := m • u + u * u * ∑ i ∈ Finset.range l, W i
-  have hS : ∑ i ∈ Finset.range l, (1 + l • u) ^ i = l • (1 + l • V) := by
-    have g : ∑ i ∈ Finset.range l, i = l * m := by
-      have := Finset.sum_range_id_mul_two l
-      have a : l - 1 = 2 * m := by omega
-      rw [a] at this
-      nlinarith
-    simp only [hW, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, ← Finset.smul_sum, ← Finset.mul_sum, ← Finset.sum_smul,
-      ← Finset.sum_mul, g, V]
-    module
-  have u1 : IsUnit (1 + l • V) := unit_of (c := 1) one_ne_zero (by rw [map_add, map_l]; simp)
-  rw [hS, smul_mul_smul_comm] at e
-  have e2 : u * (1 + l • V) = 0 := by
-    ext i j
-    have := congrFun₂ e i j
-    simpa [lp.ne_zero] using this
-  exact u1.mul_left_eq_zero.1 e2
-
-lemma tors (hl : l ≠ 2) {u : M2 l} {e : ℕ} (he : 0 < e) (h : (1 + l • u) ^ e = 1) : u = 0 := by
-  have lp : l.Prime := Fact.out
-  induction e using Nat.strong_induction_on generalizing u with
-  | _ e ih =>
-    by_cases d : l ∣ e
-    · obtain ⟨e', rfl⟩ := d
-      have e0 : 0 < e' := Nat.pos_of_ne_zero (by rintro rfl; simp at he)
-      obtain ⟨W, hW⟩ := pow_form u l
-      have f : (1 + l • u) ^ l = 1 + l • (l • u + (l • (u * u * W))) := by
-        rw [hW]; simp only [smul_add, smul_smul]; abel
-      have := ih e' (by nlinarith [lp.two_le]) e0 (u := l • u + (l • (u * u * W))) (by rw [← f, ← pow_mul, h])
-      exact one_of_pow hl (by rw [f, this]; simp)
-    · have := one_of_coprime (x := 1 + l • u) (by rw [map_add, map_l]; simp) d h
-      have z : l • u = 0 := by simpa using this
-      ext i j
-      have := congrFun₂ z i j
-      simpa [lp.ne_zero] using this
-
-lemma exists_open_trivial_of_torsion {H H' : Subgroup G} {σ : Rep 2 (Ol l)} (hr : IsRep H σ) (le : H' ≤ H) (hl : l ≠ 2) {e : ℕ} (he : 0 < e)
-    (h : ∀ g ∈ H', σ g ^ e = 1) : ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ H' ⊓ Gal N, σ g = 1 := by
-  have lp : l.Prime := Fact.out
-  have l0 : (0 : ℝ) < ‖(l : Ql l)‖ := norm_pos_iff.2 (Nat.cast_ne_zero.2 lp.ne_zero)
-  have s1 : σ 1 = 1 := by
-    have := hr.1 1 H.one_mem 1 H.one_mem
-    rw [mul_one] at this
-    exact left_eq_mul.1 this
-  have g1 : (gen σ 1).val = 1 := by simp [gen, s1]
-  have ev : ∀ᶠ g in nhdsWithin (1 : G) H, ∀ i j, ‖(gen σ g).val i j - (1 : Matrix (Fin 2) (Fin 2) (Ql l)) i j‖ < ‖(l : Ql l)‖ := by
-    refine Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j => ?_
-    have c : ContinuousWithinAt (fun g => (gen σ g).val i j) H 1 :=
-      ((continuous_apply_apply i j).continuousAt.comp_continuousWithinAt (hr.2 1 H.one_mem) :)
-    have := c.tendsto
-    simp only [g1] at this
-    have := this.eventually (Metric.ball_mem_nhds _ l0)
-    simpa [dist_eq_norm] using this
-  obtain ⟨U, hU, sU⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.1 ev
-  obtain ⟨N, fN, hN⟩ := nhds_Gal hU
-  refine ⟨N, fN, fun g hg => ?_⟩
-  have b := sU ⟨hN hg.2, le hg.1⟩
-  let u : M2 l := fun i j => ⟨((gen σ g).val i j - (1 : Matrix (Fin 2) (Fin 2) (Ql l)) i j) / l, mem_padicClosureIntegers_iff_norm_le_one₂.2 (by
-    rw [norm_div, div_le_one l0]; exact (b i j).le)⟩
-  have e1 : (σ g).val = 1 + l • u := by
-    ext i j
-    have : ((l • u) i j : Ql l) = (gen σ g).val i j - (1 : Matrix (Fin 2) (Fin 2) (Ql l)) i j := by
-      have l1 : (l : Ql l) ≠ 0 := Nat.cast_ne_zero.2 lp.ne_zero
-      change ((l • u i j : Ol l) : Ql l) = _
-      rw [nsmul_eq_mul]
-      change (((l : Ol l) : Ql l)) * (((gen σ g).val i j - (1 : Matrix (Fin 2) (Fin 2) (Ql l)) i j) / l) = _
-      simp only [map_natCast, SubringClass.coe_natCast]
-      field_simp
-    have b2 := congrArg (fun z : Ql l => z) this
-    rw [show ((σ g).val i j : Ql l) = (gen σ g).val i j from rfl]
-    change _ = (((1 : M2 l) i j : Ol l) : Ql l) + ((l • u) i j : Ql l)
-    rw [this]
-    have : (((1 : M2 l) i j : Ol l) : Ql l) = (1 : Matrix (Fin 2) (Fin 2) (Ql l)) i j := by
-      by_cases c : i = j <;> simp [Matrix.one_apply, c]
-    rw [this]; ring
-  have z := tors hl he (u := u) (by rw [← e1, ← Units.val_pow_eq_pow_val, h g hg.1]; rfl)
-  exact Units.ext (by rw [e1, z]; simp)
-end TotallyRealModularity.H.g
 end
 end
 section
@@ -279,18 +51,6 @@ open TotallyRealModularity.SerreNebentypus (eQ IsTeichmullerCharacter)
 noncomputable section
 namespace TotallyRealModularity.H
 variable {l : ℕ} [Fact l.Prime]
-def IsCompatibleRootsOfUnity₂ (l : ℕ) (ζ : ℕ → Qb) : Prop := ∀ n, IsPrimitiveRoot (ζ n) (l ^ n) ∧ ζ (n + 1) ^ l = ζ n
-def IsKummerCocycle₄ (ζ y : ℕ → Qb) (H : Subgroup G) (κ : G → ℤ_[l]) : Prop := y 0 ≠ 0 ∧ (∀ n, y (n + 1) ^ l = y n) ∧
-  ∀ g ∈ H, ∀ n, g (y n) = ζ n ^ (PadicInt.toZModPow n (κ g)).val * y n
-def KummerUnitExtensionsCrystalline : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ζ : ℕ → Qb) (I : Type) [Fintype I] (y : I → ℕ → Qb)
-  (κ : I → G → ℤ_[l]) (a : I → Ol l) (σ : Rep 2 (Ol l)), l ≠ 2 → FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∈ P → IsCompatibleRootsOfUnity₂ l ζ →
-  (∀ i, IsKummerCocycle₄ ζ (y i) (loc k P) (κ i) ∧ ∀ O, IsValuationRingOf O P → O.valuation (y i 0) = 1) → IsRep (loc k P) σ →
-  (∀ g ∈ loc k P, (gen σ g).val = !![1, (∑ i, (a i : Ql l) * (EllipticTateModule.zO l (κ i g) : Ol l)) * (eps l g)⁻¹; 0, (eps l g)⁻¹]) →
-  PadicHodge.D.cris 2 l k P σ ∧ PadicHodge.D.dR 2 l k P σ (eta l 2)
-def CrystallineCharacterUnramQuadratic : Prop := ∀ (l : ℕ) [Fact l.Prime] (k k₂ : Fld) (P : Ideal Zb) (s : G), FiniteDimensional ℚ k₂ → k ≤ k₂ → P.IsMaximal →
-  (l : Zb) ∈ P → s ∈ loc k P → s ∉ Gal k₂ → (∀ g ∈ loc k P, g ∈ Gal k₂ ∨ s⁻¹ * g ∈ Gal k₂) →
-  ∃ (θ : G → (Ol l)ˣ) (v : (Qb →+* Ql l) → ℤ), IsRep (loc k₂ P) (c1 θ) ∧ PadicHodge.D.IsPotentiallyCrystalline₂ k₂ P (c1 θ) ∧
-    (PadicHodge.D.dR 1 l k₂ P (c1 θ) fun j => {v j}) ∧ ∀ j, Induces j P → (v j = 0 ∨ v j = 1) ∧ v j + v (j.comp (s : Qb →+* Qb)) = 1
 structure ResidualLocalData (w : G → ℤ_[l]ˣ) (F : Fld) (P : Ideal Zb) (ρb : Rep 2 (kl l)) : Prop where
   five : 5 ≤ l
   fF : FiniteDimensional ℚ F
@@ -299,12 +59,6 @@ structure ResidualLocalData (w : G → ℤ_[l]ˣ) (F : Fld) (P : Ideal Zb) (ρb 
   fz : IsOpenKernelHom (loc F P) ρb
   det : ∀ g ∈ loc F P, ((SerreNebentypus.eZ w g).val : kl l) * (ρb g).val.det = 1
 def OvP (H : Subgroup G) (ρb : Rep 2 (kl l)) : Prop := ∃ Y : GL (Fin 2) (kl l), ∀ g ∈ H, G.entriesInPrimeField l (Y⁻¹ * ρb g * Y)
-def PtI : Prop := ∀ (l : ℕ) [Fact l.Prime] w F P (ρb : Rep 2 (kl l)), ResidualLocalData w F P ρb → (l : Zb) ∈ P → Irr (loc F P) ρb →
-  ∃ σ, IsPotCrystallineLocalLift w F P ρb σ
-def LocalPointCrystallineDetImplication : Prop := CrystallineCharacterUnramQuadratic → CrystallineDeterminant → PtI
-def ReducibleLocalLiftExists : Prop := ∀ (l : ℕ) [Fact l.Prime] w F P (ρb : Rep 2 (kl l)), ResidualLocalData w F P ρb → (l : Zb) ∈ P → ¬ Irr (loc F P) ρb →
-  OvP (loc F P) ρb → ∃ σ, IsPotCrystallineLocalLift w F P ρb σ
-def ReducibleLocalLiftImplication : Prop := KummerUnitExtensionsCrystalline → ReducibleLocalLiftExists
 def Tame (F : Fld) (P : Ideal Zb) (ρb : Rep 2 (kl l)) : Prop :=
   (∃ e, ¬ l ∣ e ∧ ∀ g ∈ Ine P ⊓ Gal F, ρb g ^ e = 1) ∨ (GaloisComparison.qq F P : ZMod l) ^ 2 = 1
 def PtV : Prop := ∀ (l : ℕ) [Fact l.Prime] w F P (ρb : Rep 2 (kl l)), ResidualLocalData w F P ρb → (l : Zb) ∉ P → OvP (loc F P) ρb →
@@ -627,83 +381,6 @@ theorem unip {K : Type} [Field K] [CharZero K] {M : Matrix (Fin 2) (Fin 2) K} {e
   have : (e : K) • N = 0 := by simpa using h1
   have e' : (e : K) ≠ 0 := by exact_mod_cast e0.ne'
   simpa [smul_eq_zero, e'] using this
-
-theorem famWOf : FamWOf := by
-  intro hKW hRe l _ w E F P ρb R ρ σ h hP
-  have fd := h.fE
-  have hA : TameTaylorWilesSystems.Away l F P := ⟨h.fF, h.max, hP⟩
-  obtain ⟨e, e0, he⟩ := h.pnt.off hP
-  have hIH : ∀ g ∈ Ine P ⊓ Gal F, g ∈ loc F P := fun g hg => ⟨Ideal.inertia_le_stabilizer P hg.1, hg.2⟩
-  obtain ⟨σE, p, hh, hc⟩ := alg.lift_self fd h.pnt.lift.1 fun g hg i j => h.rat g hg i j
-  have hs : IsLift E (loc F P) ρb (maximalIdeal (alg.self E fd).R) σE := lift_of h.pnt.lift p hh hc
-  obtain ⟨f, hf, -⟩ := h.univ.2 (alg.self E fd) σE hs
-  let j : (alg.self E fd).R →ₐ[OE E] Ql l := Algebra.ofId (OE E) (Ql l)
-  let y : Pt R := j.comp f
-  have hy : ∀ g ∈ loc F P, Matrix.GeneralLinearGroup.map (y : R.R →+* Ql l) (ρ g) = gen σ g := fun g hg => by
-    have e1 : Matrix.GeneralLinearGroup.map (y : R.R →+* Ql l) (ρ g) =
-      Matrix.GeneralLinearGroup.map (j : (alg.self E fd).R →+* Ql l) (σE g) := by rw [← hf g hg]; rfl
-    rw [e1]
-    ext a b
-    exact congrArg (fun u : GL (Fin 2) (Ol l) => ((u.val a b : Ol l) : Ql l)) (p g hg)
-  have hyv : ∀ g ∈ loc F P, (ρ g).val.map y = (gen σ g).val := fun g hg => congrArg Units.val (hy g hg)
-  have hp : ∀ g ∈ Ine P ⊓ Gal F, (ρ g ^ e).val.map y = 1 := fun g hg => by
-    have h1 : Matrix.GeneralLinearGroup.map (y : R.R →+* Ql l) (ρ g ^ e) = 1 := by
-      rw [map_pow, hy g (hIH g hg)]
-      have : gen σ g = Matrix.GeneralLinearGroup.map (algebraMap (Ol l) (Ql l)) (σ g) := rfl
-      rw [this, ← map_pow, he g hg, map_one]
-    exact congrArg Units.val h1
-  have htr : ∀ g ∈ Ine P ⊓ Gal F, ∃ o : OE E, y (ρ g).val.trace = (o : Ql l) := fun g hg =>
-    ⟨(σE g).val.trace, by
-      have h1 : Matrix.GeneralLinearGroup.map (y : R.R →+* Ql l) (ρ g) =
-        Matrix.GeneralLinearGroup.map (j : (alg.self E fd).R →+* Ql l) (σE g) := by rw [← hf g (hIH g hg)]; rfl
-      have h2 : y (ρ g).val.trace = ((ρ g).val.map y).trace := tr_map (y : R.R →+* Ql l) _
-      rw [h2]
-      refine (congrArg Matrix.trace (congrArg Units.val h1)).trans ?_
-      exact (tr_map (j : (alg.self E fd).R →+* Ql l) _).symm⟩
-  obtain ⟨Z, -, hZ, hk, hZp⟩ := hKW l 2 e E F P ρb R ρ y hA fd e0 h.univ hp htr
-  have hV : ∀ x ∈ Z, x ∈ V R (van R Z) := fun x hx r hr => mem_van.1 hr x hx
-  have hdt : ∀ x ∈ Z, ∀ g ∈ Ine P ⊓ Gal F, x (ρ g).val.det = y (ρ g).val.det := fun x hx g hg => by
-    have hm : (ρ (g * g)).val = (ρ g).val * (ρ g).val := by
-      rw [h.univ.1.hom g (hIH g hg) g (hIH g hg)]; rfl
-    have a := two_det (ρ g).val
-    rw [← hm] at a
-    have ax := congrArg x a
-    have ay := congrArg y a
-    simp only [map_mul, map_sub, map_pow, map_ofNat] at ax ay
-    rw [(hZp x (hV x hx) g hg).2, (hZp x (hV x hx) _ (mul_mem hg hg)).2, ← ay] at ax
-    exact mul_left_cancel₀ two_ne_zero ax
-  have hyd : ∀ g ∈ loc F P, y (ρ g).val.det = (gen σ g).val.det := fun g hg => by
-    rw [← hyv g hg]; exact (y : R.R →+* Ql l).map_det _
-  have hI : dI w (Ine P ⊓ Gal F) R ρ ≤ van R Z := by
-    refine Ideal.span_le.2 ?_
-    rintro _ ⟨g, hg, rfl⟩
-    refine mem_van.2 fun x hx => ?_
-    rw [map_sub, map_mul, map_one, hdt x hx g hg, hyd g (hIH g hg), AlgHom.commutes]
-    exact sub_eq_zero.2 (h.pnt.det g hg)
-  obtain ⟨Z₀, h1, h2, h3, h4⟩ := hRe l w E F P ρb R ρ Z 3 h.two h.tch h.fF h.max fd h.univ h.det hZ
-    (by simpa using hk) hI
-  refine ⟨Z₀, h1, by simpa using h2, h3, fun g hg hsg a b => mem_van.2 fun y₀ hy₀ => ?_⟩
-  obtain ⟨y₁, hy₁, ψ, -, hψ1, hψ2⟩ := h4 y₀ hy₀
-  have hg1 : (gen σ g).val = 1 := by
-    have : gen σ g = Matrix.GeneralLinearGroup.map (algebraMap (Ol l) (Ql l)) (σ g) := rfl
-    rw [this, hsg, map_one]; rfl
-  have e1 : (ρ g).val.map y₁ = 1 := by
-    refine unip e0 ?_ ?_ ?_
-    · have := (hZp y₁ (hV _ hy₁) g hg).1
-      rw [Units.val_pow_eq_pow_val] at this
-      exact (map_pow ((y₁ : R.R →+* Ql l).mapMatrix) (ρ g).val e).symm.trans this
-    · have t1 : ((ρ g).val.map y₁).trace = y₁ (ρ g).val.trace := (tr_map (y₁ : R.R →+* Ql l) _).symm
-      have t2 : y (ρ g).val.trace = ((ρ g).val.map y).trace := tr_map (y : R.R →+* Ql l) _
-      rw [t1, (hZp y₁ (hV _ hy₁) g hg).2, t2, hyv g (hIH g hg), hg1]
-      simp
-    · have t1 : ((ρ g).val.map y₁).det = y₁ (ρ g).val.det := ((y₁ : R.R →+* Ql l).map_det _).symm
-      rw [t1, hdt y₁ hy₁ g hg, hyd g (hIH g hg), hg1, Matrix.det_one]
-  have e2 := hψ2 g (hIH g hg)
-  rw [hψ1 g hg, e1] at e2
-  have e3 := congrFun (congrFun e2 a) b
-  simp only [Matrix.map_apply] at e3
-  simp only [Matrix.sub_apply, map_sub, e3]
-  simp [Matrix.one_apply, apply_ite y₀]
 
 end TotallyRealModularity.H.v
 end
@@ -1204,134 +881,7 @@ theorem localPointTameImplication_holds : LocalPointTameImplication := by
     · have := Nat.le_of_dvd (by omega) d
       omega
 
-theorem famWOf : FamWOf := v.famWOf
-
 end TotallyRealModularity.H
-end
-end
-section
-namespace TotallyRealModularity.H
-def SerreOf : Prop := LiftG2 6 G.entriesInPrimeField → PtI → ReducibleLocalLiftExists → PtV → G.FontaineMazurOddWeight 6 G.entriesInPrimeField → SerreNebentypus.T.NebentypusFormOfModel → WeightTwoIffInfinitesimalCharacter → NumberFieldModelExists → SerreAny
-end TotallyRealModularity.H
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
-open PolarisedDeformation (Lim Pt van V One tn)
-open PolarisedDeformation.mk1 (cs tensor_cj_left isLift_tensor lift_iff cont_conj₂ aM lim_of pt_eq)
-open Matrix.GeneralLinearGroup (map)
-noncomputable section
-namespace TotallyRealModularity.H.t
-variable {l n : ℕ} [Fact l.Prime] {E : Cf l}
-
-lemma isUnit_of_residue_ne_zero {o : OE E} (h : rs E o ≠ 0) : IsUnit o := by
-  by_contra z
-  have hm : o ∈ maximalIdeal (OE E) := by simpa using z
-  exact h (res_eq_zero.2 (mem_lam.1 hm))
-
-lemma ex_gl (M₀ : GL (Fin n) (kl l)) (h : ∀ i j, ∃ o : OE E, rs E o = M₀.val i j) :
-    ∃ X : GL (Fin n) (OE E), map (rs E) X = M₀ := by
-  choose a ha using h
-  let M : Matrix (Fin n) (Fin n) (OE E) := a
-  have hM : (rs E).mapMatrix M = M₀.val := by
-    ext i j; exact ha i j
-  have u : IsUnit M.det := by
-    refine isUnit_of_residue_ne_zero ?_
-    have d : rs E M.det = M₀.val.det := by rw [RingHom.map_det, hM]
-    rw [d]
-    exact ((Matrix.isUnit_iff_isUnit_det _).1 M₀.isUnit).ne_zero
-  exact ⟨((Matrix.isUnit_iff_isUnit_det M).2 u).unit, Units.ext hM⟩
-
-lemma rX (C : CompleteNoetherianLocalAlgebra E) (X : GL (Fin n) (OE E)) : map (LocalLiftingRing.A.rr C) (map (aM C.R) X) = map (rs E) X := by
-  apply Units.ext
-  ext i j
-  exact LocalLiftingRing.A.residueMap_algebraMap₃ C _
-
-theorem closureCondition_conj {A : CompleteNoetherianLocalAlgebra E} {H : Subgroup G} {ρb ρ₂ : Rep n (kl l)} {r : Rep n A.R} {S S' : Rep n (Ol l) → Prop}
-    (X : GL (Fin n) (OE E)) (h : Lim H ρb A r S) (e : ∀ g ∈ H, ρ₂ g = map (rs E) X * ρb g * (map (rs E) X)⁻¹)
-    (hS : ∀ τ τ', S τ → (∀ g ∈ H, τ' g = map (coefficientRingInclusion₂ E) X * τ g * (map (coefficientRingInclusion₂ E) X)⁻¹) → S' τ') :
-    Lim H ρ₂ A (cj (map (aM A.R) X) r) S' := by
-  obtain ⟨B, σ, u, γ, Z, lB, hγ, cl, hv, hZ⟩ := h
-  obtain ⟨a, b, d⟩ := (lift_iff B).1 lB
-  refine ⟨B, cj (map (aM B.R) X) σ, u, map (aM A.R) X * γ * (map (aM A.R) X)⁻¹, Z,
-    (lift_iff B).2 ⟨fun x hx y hy => ?_, cont_conj₂ _ b, fun g hg => ?_⟩, ?_, fun g hg => ?_, hv, fun y hy σ' p => ?_⟩
-  · simp only [cj, a x hx y hy]; group
-  · simp only [cj, map_mul, map_inv, rX, d g hg, e g hg]
-  · refine PolarisedDeformation.th1.one_iff.2 ?_
-    simp only [map_mul, map_inv, rX, PolarisedDeformation.th1.one_iff.1 hγ]
-    group
-  · have e1 : map (u : B.R →+* A.R) (map (aM B.R) X) = map (aM A.R) X := by
-      apply Units.ext
-      ext i j
-      exact u.commutes _
-    have := cl g hg
-    rw [PolarisedDeformation.th1.push_conjRep, e1]
-    simp only [cj] at this ⊢
-    rw [this]
-    group
-  · have e2 : map (y : B.R →+* Ql l) (map (aM B.R) X) = map (algebraMap (Ol l) (Ql l)) (map (coefficientRingInclusion₂ E) X) := by
-      apply Units.ext
-      ext i j
-      exact y.commutes _
-    refine hS (cj (map (coefficientRingInclusion₂ E) X)⁻¹ σ') σ' (hZ y hy _ fun g hg => ?_) fun g hg => ?_
-    · have := p g hg
-      rw [PolarisedDeformation.th1.push_conjRep, e2] at this
-      simp only [cj, gen, map_mul, map_inv, inv_inv] at this ⊢
-      rw [← this]
-      group
-    · simp only [cj]; group
-
-theorem closureConditionsTensorRestrict_of_sim (hS : PolarisedDeformation.K.Sim) : ClosureConditionsTensorRestrict := by
-  intro l c _ E k K P s ρb A r x W W' R' X fE kK fK hP hl hs lr rW pW dW eW hL hLim hR
-  have Kt := BreuilKisin.deformationRing_hypotheses_holds
-  have hP' : (s • P).IsMaximal := LocalLiftingRing.smul_max s hP
-  have hl' : (l : Zb) ∈ s • P := PolarisedDeformation.mh1.nat_mem_smul.2 hl
-  have t : LocalLiftingRing.At l K (s • P) := ⟨fK, hP', hl'⟩
-  have hc : ∀ g ∈ loc K (s • P), s⁻¹ * g * s ∈ loc k P := fun g hg => TotallyRealModularity.DecompositionGroupFamilies.conj_mem kK hs hg
-  have hH : loc K (s • P) ≤ Gal k := inf_le_right.trans (Gal_anti kK)
-  have HK : loc K (s • P) ≤ Gal K := inf_le_right
-  obtain ⟨a, b, d⟩ := (lift_iff A).1 lr
-  have hb : IsHom (Gal k) ρb := fun g hg h hh => by
-    rw [← d _ (mul_mem hg hh), ← d g hg, ← d h hh, a g hg h hh, map_mul]
-  obtain ⟨X₀, hX⟩ := ex_gl (E := E) (ρb s) fun i j => let ⟨o, _, ho⟩ := lr.red s hs i j; ⟨o, ho⟩
-  obtain ⟨W₂, lW₂, en⟩ := PolarisedDeformation.mk1.exists_lift_of_entries_mem fE (H := Gal K) (W := W') (ρb := red W') ⟨rW, fun _ _ => rfl⟩
-    (fun g _ i j => by rw [show (gen W' g).val i j = ((W' g).val i j : Ql l) from rfl, ← eW g i j]; exact ((W g).val i j).2.1)
-  have e2 : ∀ g ∈ Gal K, W₂ g = W g := fun g hg => Units.ext (Matrix.ext fun i j => Subtype.ext ((en g hg i j).trans (eW g i j).symm))
-  have toW : ∀ g, map (coefficientRingInclusion₂ E) (W g) = W' g := fun g => Units.ext (Matrix.ext fun i j => Subtype.ext (eW g i j))
-  have lW : IsLift E (loc K (s • P)) (red W') (maximalIdeal (OE E)) W := by
-    refine ⟨fun g hg h hh => ?_, fun N => ?_, fun g hg => ?_⟩
-    · rw [← e2 _ (HK (mul_mem hg hh)), ← e2 _ (HK hg), ← e2 _ (HK hh)]
-      exact lW₂.hom g (HK hg) h (HK hh)
-    · obtain ⟨U, hU, h⟩ := lW₂.cont N
-      exact ⟨U, hU, fun g hg hg' => by rw [← e2 _ (HK hg')]; exact h g hg (HK hg')⟩
-    · rw [← e2 _ (HK hg)]
-      exact lW₂.red g (HK hg)
-  have lWA : IsLift E (loc K (s • P)) (red W') (maximalIdeal A.R) (push (aM A.R) W) :=
-    LocalLiftingRing.A.lift_push (f := Algebra.ofId _ _) lW fun o ho => A.lam o (mem_lam.1 ho)
-  have lrH : IsLift E (loc K (s • P)) ρb (maximalIdeal A.R) r :=
-    ⟨fun g hg h hh => lr.hom g (hH hg) h (hH hh), fun N => by
-      obtain ⟨U, hU, h⟩ := lr.cont N
-      exact ⟨U, hU, fun g hg hg' => h g hg (hH hg')⟩, fun g hg => lr.red g (hH hg)⟩
-  have ltn := ((lift_iff A).1 (isLift_tensor lrH lWA)).2.2
-  obtain ⟨k', le', fk', cr⟩ := pW
-  obtain ⟨h', dh⟩ := dW
-  have rW' : IsRep (loc K (s • P)) W' := rW.mono HK
-  have sW : simB PadicHodge.D c l K (s • P) W' W' := Kt.of_conn t le' fk' (.refl rW' ⟨dh, cr⟩)
-  obtain ⟨B, σ, u, γ, Z, lB, hγ, cl, hv, hZ⟩ := hLim
-  have L1 := lim_of (S := fun τ => simB PadicHodge.D (2 * c) l K (s • P) τ R') hs hH hc lB lr lW hγ hX hb cl hv
-    fun y hy σ' p => by
-      obtain ⟨τy, pτ⟩ := ((Kt.a.ptInt l E _ y fE).2.2 2 _ _ _ lB).1
-      have pe := pt_eq hc (fun g _ => toW g) p pτ
-      have s1 := hZ y hy τy pτ
-      have s2 := Kt.connects_transport_of_structure s fK hc s1
-      have s4 := (hS l 2 c K (s • P) _ _ t s2.2.2.1 rW').2.2.2.1 _ _ s2 sW
-      have s5 := Kt.trans hl' s4 hR
-      exact Kt.res fK le_rfl ⟨_, fun g hg => (pe g hg).trans (tensor_cj_left (map (coefficientRingInclusion₂ E) X₀) (cs s τy) W' g)⟩ (.refl _ _) s5
-  refine closureCondition_conj X L1 (fun g hg => ?_) fun τ τ' h e => Kt.res fK le_rfl ⟨_, e⟩ (.refl _ _) h
-  have := ((lift_iff A).1 hL).2.2 g (HK hg)
-  rw [← this]
-  simp only [cj, map_mul, map_inv, rX, ltn g hg]
-end TotallyRealModularity.H.t
 end
 end
 section

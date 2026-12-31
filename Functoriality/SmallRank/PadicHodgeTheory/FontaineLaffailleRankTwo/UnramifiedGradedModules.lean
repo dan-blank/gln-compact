@@ -58,17 +58,6 @@ def GradedBasisReduction : Prop := ∀ (f N h : ℕ) [NeZero f] (E : PadicCoeffF
   ∃ X' : GL (Fin N) (OE E), GrX γ X' ∧ (∀ i j, X'.val i j - X₀.val i j ∈ maximalIdeal (OE E)) ∧
     ∀ ρs Ys, IsFontaineLaffaille (p := p) h X' μ ρs Ys → BreuilKisin.psh (rd E).toRingHom ρs = BreuilKisin.psh (rd E).toRingHom W₀ →
       Ys.map (mx (rd E)).R = Y₀.map (mx (rd E)).R → ∃ c : GL (Fin N) (OE E), One c ∧ ∀ g, ρs g * c = c * W g
-def GradedInductionStatement : Prop := ∀ (f n : ℕ) [NeZero f] (d : Γ p → ZMod f) (H : Subgroup (Γ p)), (∀ a b, d (a * b) = d a + d b) →
-  Function.Surjective d → (∀ g, g ∈ H ↔ d g = 0) → IsOpen (H : Set (Γ p)) →
-  ∃ (N : ℕ) (gr : Fin N → ZMod f) (b : Fin n → Fin N), Enu gr b ∧
-    (∀ (E : PadicCoeffField p) (σ : Γ p → GL (Fin n) (OE E)) (h : ℕ) (ε : ZMod f → AinfWithCoefficients p (OE E)), FiniteDimensional ℚ_[p] E → Per d ε →
-      IsRepL H (toL σ) → BreuilKisin.IsCrystallineWithBasis H σ h → ∃ W : Γ p → GL (Fin N) (OE E), GrW d gr W ∧ Blk d b W σ ∧
-        IsRepL ⊤ (toL W) ∧ BreuilKisin.IsCrystallineWithBasis ⊤ W h ∧ ∀ (σ' : Γ p → GL (Fin n) (OE E)), IsRepL H (toL σ') → BreuilKisin.IsCrystallineWithBasis H σ' h →
-          (∀ g ∈ H, BreuilKisin.psh (rd E).toRingHom σ' g = BreuilKisin.psh (rd E).toRingHom σ g) →
-          ∃ W' : Γ p → GL (Fin N) (OE E), GrW d gr W' ∧ Blk d b W' σ' ∧ IsRepL ⊤ (toL W') ∧ BreuilKisin.IsCrystallineWithBasis ⊤ W' h ∧
-            BreuilKisin.psh (rd E).toRingHom W' = BreuilKisin.psh (rd E).toRingHom W) ∧
-    ∀ (E : PadicCoeffField p) (W : Γ p → GL (Fin N) (OE E)) (σ : Γ p → GL (Fin n) (OE E)) (h : ℕ) X μ Y, FiniteDimensional ℚ_[p] E →
-      h + 2 ≤ p → IsFontaineLaffaille h X μ W Y → GrW d gr W → Blk d b W σ → IsRepL H (toL σ) ∧ BreuilKisin.IsCrystallineWithBasis H σ h
 attribute [local instance] BreuilKisin.PointClosedness.padicIntAlgebra₂
 def GradedPowerSeriesFamily : Prop := ∀ (f N h : ℕ) [NeZero f] (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (d : Γ p → ZMod f)
   (ε : ZMod f → AinfWithCoefficients p (OE E)) (gr γ : Fin N → ZMod f) (X₀ : GL (Fin N) (OE E)) μ W₀ Y₀, h + 2 ≤ p →
@@ -88,7 +77,6 @@ def FontaineLaffailleIrreducibleUnramified : Prop := ∀ (n h l : ℕ) [Fact l.P
   (ρ : Rep n R.R) (Z : Set (PolarisedDeformation.Pt R)), 4 * h + 7 ≤ l → LocalLiftingRing.At l k P → Ine P ≤ Gal k → FiniteDimensional ℚ_[l] E →
   LocalLiftingRing.IsUniv E (loc k P) ρb R ρ →
   Z = {y : PolarisedDeformation.Pt R | ∃ σ, LocalLiftingRing.IsPt (loc k P) ρ (y : R.R →+* Ql l) σ ∧ Box n h k P σ} → Z.Nonempty → PolarisedDeformation.IsGeometricallyIrreducibleSet R Z
-def FontaineLaffailleUnramImplication : Prop := (∀ (p : ℕ) [Fact p.Prime], UnramifiedPeriods p ∧ GradedDataPushAndLift p ∧ GradedRepHasGradedData p ∧ GradedBasisReduction p ∧ GradedInductionStatement p ∧ GradedPowerSeriesFamily p) → FontaineLaffailleIrreducibleUnramified
 end TotallyRealModularity.FontaineLaffaille
 end
 end

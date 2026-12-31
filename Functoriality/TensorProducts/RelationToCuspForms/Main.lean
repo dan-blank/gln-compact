@@ -205,5 +205,3 @@ theorem cuspFormRelation_false (hK : LeftKFiniteKernelExists) (hV : LocalConvolu
     refine mul_left_cancel₀ c0 ?_
     linear_combination (-(C₀ * (c * c))) * this
 end FontaineMazurTheory.Z.CuspFormCoefficients
-theorem FontaineMazurTheory.Z.cuspFormRelation_of_kernels (hK : FontaineMazurTheory.Z.LeftKFiniteKernelExists) (hV : FontaineMazurTheory.Z.LocalConvolutionProperties) (hT : FontaineMazurTheory.Z.TensorKernelsAndBumps) (hL : FontaineMazurTheory.Z.KernelIdentityOnLine) (hF : FontaineMazurTheory.Z.SignChangeOfCuspFormRelation) : FontaineMazurTheory.Z.LinkT :=
-  FontaineMazurTheory.Z.cuspFormRelation_of_signChange (FontaineMazurTheory.Z.CuspFormCoefficients.cuspFormRelation_false hK hV hT hL) hF

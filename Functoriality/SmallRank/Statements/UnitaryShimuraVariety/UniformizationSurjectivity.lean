@@ -360,8 +360,6 @@ def RightMulRingHom : c.D.O →+* Module.End ℂ (Fin c.D.g → ℂ) :=
     fun a b => LinearMap.ext fun z => by
       simp [Tc, Sys.T_add]
 theorem rightMulRingHom_apply (b : c.D.O) (Y : S.H) : RightMulRingHom hι b (ι Y) = ι (S.T (c.b.eO b).unop Y) := complexRightMul_apply hι _ Y
-theorem rightMulRingHom_cen (z : c.D.Z) (Y : S.H) : RightMulRingHom hι (z : c.D.O) (ι Y) = ι (S.T (algebraMap c.k c.B (c.D.τ z : c.k)) Y) := by
-  rw [rightMulRingHom_apply, c.b.orderEmbedding_center]
 end
 theorem nonempty_complexData (sy : ExistsCMTypeSplitting) (la : LatticeFGAndDense) (fo : FormScaledByRational) (τ : c.Tri) : Nonempty (Cx τ) := by
   have := cz c

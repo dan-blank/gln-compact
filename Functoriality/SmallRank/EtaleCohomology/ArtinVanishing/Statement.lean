@@ -33,11 +33,4 @@ def GenericFibreTrdegBound : Prop :=
     h ≫ specMapOfRingHom₂ (algebraMap κ (Polynomial κ)) = f → TDu f (c + 1) → ∀ (Ω : Type) [Field Ω] [Algebra (RatFunc κ) Ω],
     TDu (pullback.snd h (specMapOfRingHom₂ ((algebraMap (RatFunc κ) Ω).comp (algebraMap (Polynomial κ) (RatFunc κ))))) c
 
-def KPushSt : Prop :=
-  ∀ (κ : Type) [Field κ] (A : Type) [CommRing A] [IsLocalRing A] [Algebra (Polynomial κ) A],
-    algebraMap (Polynomial κ) A Polynomial.X ∈ IsLocalRing.maximalIdeal A →
-    ∃ _ : Algebra (RatFunc κ) (Localization.Away (algebraMap (Polynomial κ) A Polynomial.X)),
-      ∃ _ : IsScalarTower (Polynomial κ) (RatFunc κ) (Localization.Away (algebraMap (Polynomial κ) A Polynomial.X)),
-      Algebra.IsPushout (Polynomial κ) (RatFunc κ) A (Localization.Away (algebraMap (Polynomial κ) A Polynomial.X))
-
 end EtaleCohomologyTheory

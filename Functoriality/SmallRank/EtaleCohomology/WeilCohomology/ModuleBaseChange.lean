@@ -15,10 +15,6 @@ namespace EtaleCohomologyTheory
 variable {l : ℕ} [Fact l.Prime]
 abbrev padicLinearSum {A B : ModuleCat.{0} ℚ_[l]} {I : Type} [Fintype I] (v : I → (A →ₗ[ℚ_[l]] B)) : A →ₗ[ℚ_[l]] B :=
   ∑ j, v j
-theorem additive_map_sum_linearMap {A B : ModuleCat.{0} ℚ_[l]} {Q : Type} [AddCommMonoid Q] {I : Type} [Fintype I]
-    (Φ : Q → (A →ₗ[ℚ_[l]] B)) (h0 : Φ 0 = 0) (hadd : ∀ p q, Φ (p + q) = Φ p + Φ q) (v : I → Q) :
-    Φ (∑ j, v j) = ∑ j, Φ (v j) :=
-  map_sum ({ toFun := Φ, map_zero' := h0, map_add' := hadd } : Q →+ (A →ₗ[ℚ_[l]] B)) v Finset.univ
 section abs
 variable {M N P : Type} [AddCommMonoid M] [Module ℤ_[l] M] [AddCommMonoid N] [Module ℤ_[l] N]
   [AddCommMonoid P] [Module ℤ_[l] P]

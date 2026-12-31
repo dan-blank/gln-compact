@@ -454,8 +454,6 @@ def HasEntriesInIdeal {A : Type} [CommRing A] (𝔪 : Ideal A) (M : Matrix (Fin 
 
 section
 variable {A : Type} [CommRing A] {𝔪 : Ideal A}
-theorem Mm_sub_of_Mm {M N : Matrix (Fin n) (Fin n) A} (h : HasEntriesInIdeal 𝔪 M) (h' : HasEntriesInIdeal 𝔪 N) : HasEntriesInIdeal 𝔪 (M - N) := fun a b => by
-  simpa using sub_mem (h a b) (h' a b)
 theorem hasEntriesInIdeal_add {M N : Matrix (Fin n) (Fin n) A} (h : HasEntriesInIdeal 𝔪 M) (h' : HasEntriesInIdeal 𝔪 N) : HasEntriesInIdeal 𝔪 (M + N) := fun a b => by
   simpa using add_mem (h a b) (h' a b)
 theorem hasEntriesInIdeal_neg {M : Matrix (Fin n) (Fin n) A} (h : HasEntriesInIdeal 𝔪 M) : HasEntriesInIdeal 𝔪 (-M) := fun a b => by

@@ -228,7 +228,6 @@ theorem star_op_commute_jP (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E
 variable {δ : (A0 E n).I → Type} [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)]
 theorem cwG_opFin (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ) (i : (A0 E n).I) : CwG d δ i (opFin d δ φ) := cwG_cwL_of_commute d (op_commute_jP d φ i)
 abbrev FiniteConvolutionOperatorL2 (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ) : (L2A d).E →L[ℂ] (L2A d).E := SimpleTraceFormula.Op (L2f d) d.μf φ
-theorem fin_eq (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ) : opFin d δ φ = cwL (IxC E n δ) (FiniteConvolutionOperatorL2 d φ) := rfl
 theorem star_opFin_eq_cwL (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ) : star (opFin d δ φ) = cwL (IxC E n δ) (star (FiniteConvolutionOperatorL2 d φ)) :=
   star_cwL (ι := IxC E n δ) (X := (L2A d).E) (FiniteConvolutionOperatorL2 d φ)
 theorem cwG_star_opFin (φ : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) → ℂ) (i : (A0 E n).I) : CwG d δ i (star (opFin d δ φ)) := by

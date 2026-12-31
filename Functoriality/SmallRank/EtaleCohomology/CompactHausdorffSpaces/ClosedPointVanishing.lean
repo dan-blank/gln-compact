@@ -257,7 +257,6 @@ namespace UniformisedCohomology
 namespace CoverFunctionFamily
 variable {T T' : Type} [TopologicalSpace T] [TopologicalSpace T'] [CHaus T'] {ι M : Type}
 abbrev ps (φ : C(T', T)) : C(T, ℂ) →+* C(T', ℂ) := (ContinuousMap.compRightAlgHom ℂ ℂ φ).toRingHom
-theorem ps_apply (φ : C(T', T)) (f : C(T, ℂ)) (y : T') : ps φ f y = f (φ y) := rfl
 theorem exists_fam (f : ι → C(T, ℂ)) (cov : ∀ t, ∃ i, f i t ≠ 0) (φ : C(T', T)) (b : ι → T' → M)
     (hb : ∀ i, IsLocallyConstant fun t : (φ ⁻¹' {t | f i t ≠ 0} : Set T') => b i t) :
     ∃ (L : Type) (_ : Finite L) (h k : L → C(T', ℂ)) (i : L → ι) (m : L → M),

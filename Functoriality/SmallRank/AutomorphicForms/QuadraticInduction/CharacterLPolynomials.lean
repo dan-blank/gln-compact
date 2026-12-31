@@ -123,7 +123,6 @@ theorem unr_mul {φ φ' : Chr x} (h : Unr φ) (h' : Unr φ') : Unr (φ * φ') :=
   obtain ⟨z, rfl⟩ := h; obtain ⟨z', rfl⟩ := h'; exact ⟨z + z', (nu_add z z').symm⟩
 theorem unr_inv {φ : Chr x} (h : Unr φ) : Unr φ⁻¹ := by
   obtain ⟨z, rfl⟩ := h; exact ⟨-z, (nu_neg z).symm⟩
-theorem unr_one : Unr (1 : Chr x) := ⟨0, nu_zero.symm⟩
 end BaseChangeAndInduction.QuadraticCharacterInduction
 end
 end

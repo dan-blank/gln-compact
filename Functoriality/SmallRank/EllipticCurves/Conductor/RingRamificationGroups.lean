@@ -15,8 +15,6 @@ theorem ram_mul {q : Ideal B} {i : ℕ} {σ τ : RingAut B} (a : InRamificationG
 theorem ram_le {q : Ideal B} {i j : ℕ} {σ : RingAut B} (h : i ≤ j) (a : InRamificationGroup q j σ) : InRamificationGroup q i σ := fun z =>
   Ideal.pow_le_pow_right (by omega) (a z)
 
-theorem ram_one (q : Ideal B) (i : ℕ) : InRamificationGroup q i 1 := fun z => by simp
-
 theorem ram_inv {q : Ideal B} {i : ℕ} {σ : RingAut B} (a : InRamificationGroup q i σ) : InRamificationGroup q i σ⁻¹ := fun z => by
   have h := a (σ⁻¹ z)
   have e : σ (σ⁻¹ z) = z := by
@@ -234,9 +232,6 @@ theorem qOrd_le_qOrd_of_mem_pow [IsDedekindDomain B] {q : Ideal B} {x y : B} (h 
 
 theorem qOrd_eq_of_mem_pow_iff [IsDedekindDomain B] {q : Ideal B} {x y : B} (h : ∀ n : ℕ, x ∈ q ^ n ↔ y ∈ q ^ n) : qOrd q x = qOrd q y :=
   le_antisymm (qOrd_le_qOrd_of_mem_pow fun n => (h n).1) (qOrd_le_qOrd_of_mem_pow fun n => (h n).2)
-
-theorem qOrd_unit_mul [IsDedekindDomain B] {q : Ideal B} {u : B} (hu : IsUnit u) (x : B) : qOrd q (u * x) = qOrd q x :=
-  qOrd_eq_of_mem_pow_iff fun n => Ideal.unit_mul_mem_iff_mem _ hu
 
 theorem qOrd_mul [IsDedekindDomain B] {q : Ideal B} [hq : q.IsPrime] (h0 : q ≠ ⊥) (x y : B) :
     qOrd q (x * y) = qOrd q x + qOrd q y := by

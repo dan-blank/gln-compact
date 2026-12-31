@@ -440,16 +440,6 @@ def RDepth : Prop := ∀ (B : Type) [CommRing B] [IsNoetherianRing B] (I : Ideal
   (∀ y, (∀ x ∈ I, x * y = 0) → y = 0) →
   (∀ a ∈ I, IsSMulRegular B a → ∀ y, (∀ x ∈ I, a ∣ x * y) → a ∣ y) →
   ∃ a₁ ∈ I, ∃ a₂ ∈ I, IsSMulRegular B a₁ ∧ IsSMulRegular (B ⧸ Ideal.span {a₁}) a₂
-def QuasiAffineHartogs : Prop := (∀ (Z : SmallScheme₂) [IsQuasiCompactSeparated Z] (U : Z.Opens) (G : Finset Γ(Z, U)), (∀ g ∈ G, IsAffineOpen (Z.basicOpen g)) →
-    (⨆ g ∈ G, Z.basicOpen g) = U → (∀ y, (∀ x ∈ Ideal.span (G : Set Γ(Z, U)), x * y = 0) → y = 0) ∧
-    ∀ a ∈ Ideal.span (G : Set Γ(Z, U)), IsSMulRegular Γ(Z, U) a →
-      ∀ y, (∀ x ∈ Ideal.span (G : Set Γ(Z, U)), a ∣ x * y) → a ∣ y) ∧
-  ∀ (Z : SmallScheme₂) [IsQuasiCompactSeparated Z] (U : Z.Opens) (B : Type) [CommRing B] (m : B →+* Γ(Z, U)) (G : Finset B) (a₁ a₂ : B),
-    (⨆ g ∈ G, Z.basicOpen (m g)) = U →
-    (∀ g ∈ G, letI := ((Z.presheaf.map (homOfLE (Z.basicOpen_le (m g))).op).hom.comp m).toAlgebra
-      IsLocalization.Away g Γ(Z, Z.basicOpen (m g))) →
-    a₁ ∈ Ideal.span (G : Set B) → a₂ ∈ Ideal.span (G : Set B) → IsSMulRegular B a₁ →
-    IsSMulRegular (B ⧸ Ideal.span {a₁}) a₂ → Function.Bijective m
 end UniformisedCompactification
 end
 end

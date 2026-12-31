@@ -377,40 +377,7 @@ def pullbackToLocalGalois (j : Qb →+* Ql l) (ρ : Rep l n) : LocalGaloisMatrix
 def CrisEta (k : Fld) (P : Ideal Zb) (ρ : Rep l n) : Prop := ∀ j : Qb →+* Ql l, Ind j P →
   IsCrystallineRep (localGaloisSubgroup j k P) (pullbackToLocalGalois j ρ) ∧ IsDeRhamLocalRep (localGaloisSubgroup j k P) (pullbackToLocalGalois j ρ) ∧
     HasHodgeTateWeightMultiset (localGaloisSubgroup j k P) (pullbackToLocalGalois j ρ) 1 (Finset.univ.val.map fun i : Fin n => (i.val : ℤ))
-def HasTameInertialType (e : ℕ) (k : Fld) (P : Ideal Zb) (ρ : Rep l n) : Prop :=
-  ¬ e ∣ qN k P ∧ orderOf (qN k P : ZMod e) = n ∧ ∃ (ϑ : AbsGaloisRat → (Ql l)ˣ) (Y : GL (Fin n) (Ql l)),
-    (∀ a ∈ Ine P ⊓ Gal k, ∀ b ∈ Ine P ⊓ Gal k, ϑ (a * b) = ϑ a * ϑ b) ∧ (∀ g ∈ Ine P ⊓ Gal k, ϑ g ^ e = 1) ∧
-    (∃ g ∈ Ine P ⊓ Gal k, orderOf (ϑ g) = e) ∧
-    ∀ g ∈ Ine P ⊓ Gal k, (Y * ρ g * Y⁻¹).val = Matrix.diagonal fun i : Fin n => ((ϑ g ^ qN k P ^ i.val : (Ql l)ˣ) : Ql l)
 def IsSplitInCMField (k : Fld) [NumberField k] [IsCMField k] (P : Ideal Zb) : Prop :=
   ∀ s ∈ DecompositionGroupAt P, (∀ x : k, s (x : Qb) = ((IsCMField.complexConj k x : k) : Qb)) → False
 
-def FontaineMazurSystemsOddPrimeRank : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∃ J : ℕ, ∀ (e : ℕ) (F E : Fld) [NumberField F] [IsCMField F]
-  (φ₀ : Qb →+* ℂ) (r : ∀ (l : ℕ) [Fact l.Prime], (Ql l ≃+* ℂ) → Rep l n) (H : Ideal Zb → Qb[X]) (B : Finset ℕ)
-  (P₁ P₂ : Ideal Zb), FiniteDimensional ℚ E → (∀ P, ∀ i, (H P).coeff i ∈ E) →
-  (∀ (l : ℕ) [Fact l.Prime] ι, IsRep F (r l ι)) →
-  (∀ (l : ℕ) [Fact l.Prime] ι (s : AbsGaloisRat), (∀ x : F, s (x : Qb) = ((IsCMField.complexConj F x : F) : Qb)) → ∃ X : GL (Fin n) (Ql l),
-    ∀ g ∈ Gal F, (r l ι (s * g * s⁻¹)).val = (eps l g)⁻¹ ^ (n - 1) • (X.val * ((r l ι g)⁻¹).val.transpose * X⁻¹.val)) →
-  (∀ (l : ℕ) [Fact l.Prime] ι (P : Ideal Zb), P.IsMaximal → Off B P → (l : Zb) ∉ P →
-    (∀ g ∈ Ine P ⊓ Gal F, r l ι g = 1) ∧
-      ∀ φ, IsFrob F P φ → ((r l ι φ⁻¹).val.charpoly.map ι.toRingHom) = (H P).map φ₀) →
-  (∀ (l : ℕ) [Fact l.Prime] ι (P : Ideal Zb), P.IsMaximal → (l : Zb) ∉ P →
-    (r l ι '' (Ine P ⊓ Gal F : Subgroup AbsGaloisRat)).Finite) →
-  (∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] ι (P : Ideal Zb), C < l → P.IsMaximal → (l : Zb) ∈ P →
-    CrisEta F P (r l ι)) →
-  e.Prime → J < e → P₁.IsMaximal → P₂.IsMaximal →
-  (∀ p : ℕ, p.Prime → (p : Zb) ∈ P₁ → (p : Zb) ∉ P₂) → IsSplitInCMField F P₁ → IsSplitInCMField F P₂ →
-  (2 : Zb) ∉ P₁ → (2 : Zb) ∉ P₂ → (n : Zb) ∉ P₁ → (n : Zb) ∉ P₂ →
-  (∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] ι, C < l → HasTameInertialType e F P₁ (r l ι) ∧ HasTameInertialType e F P₂ (r l ι)) →
-  (∀ z ∈ IntermediateField.normalClosure ℚ (E ⊔ F ⊔ cyc e : Fld) Qb, z ^ n = 1 → z = 1) →
-  ∃ φ : RamanujanSelberg.G F n → ℂ, RamanujanSelberg.IsCuspForm φ ∧
-    (∀ τ : F →+* ℂ, RamanujanSelberg.HasInfinitesimalCharacter τ φ ((Multiset.range n).map fun k : ℕ => ((n : ℂ) - 1) / 2 - k)) ∧
-    (∃ B' : Finset ℕ, ∀ v v' : HeightOneSpectrum (𝓞 F), (∀ p ∈ B', p.Prime → (p : 𝓞 F) ∉ v.asIdeal) →
-      (∀ x : 𝓞 F, x ∈ v.asIdeal ↔ IsCMField.ringOfIntegersComplexConj F x ∈ v'.asIdeal) →
-      ∀ a b, RamanujanSelberg.Sat v φ a → RamanujanSelberg.Sat v' φ b → b = a.map (·⁻¹)) ∧
-    ∀ (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ), ∃ B' : Finset ℕ,
-    ∀ (P : Ideal Zb) (v : HeightOneSpectrum (𝓞 F)), P.IsMaximal → Off B' P → (l : Zb) ∉ P →
-      v.asIdeal = P.under (𝓞 F) → ∃ a : Multiset ℂ, RamanujanSelberg.Sat v φ a ∧ ∀ f, IsFrob F P f →
-        (r l ι f⁻¹).val.charpoly.map ι.toRingHom =
-          (a.map fun z => X - C ((Real.sqrt (RamanujanSelberg.q v) : ℂ) ^ (n - 1) * z)).prod
 end DworkFamily.St

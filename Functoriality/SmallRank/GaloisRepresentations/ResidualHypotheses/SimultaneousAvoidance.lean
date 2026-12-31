@@ -466,7 +466,6 @@ def CgK : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k K₁ K₂ : Fld) 
   TotallyRealModularity.IsBigResidualCyclotomicDet k r → TotallyRealModularity.DualRed (Gal k) R r → Two l k K₁ K₂ → EllipticTateModule.SplC q K₁ → MatchesAtDegreeOnePlaces ι R K₁ K₂ ρ → L.KnownFormCongruenceHypotheses ι R ρ
 def FontaineMazurCrystalline₂ (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
   (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q : ℕ), C < l → EllipticTateModule.SplC l k → HypQ b k ι R q → ResidualDataPrimeField k R r q → IsAttachedToWeightZeroForm k ι R
-def FontaineMazurImplication : Prop := ∀ b, PotentialModularityGaloisDisjoint b → Desc → CgK → ModularityLiftingOverBase b → FontaineMazurCrystalline₂ b
 def TrU : Prop := (FontaineMazurCrystalline₂ True → FontaineMazurOrdinaryCMField) ∧ (FontaineMazurCrystalline₂ False → FontaineMazurWithoutRamanujan) ∧ (ModularityLiftingOverBase False → ModularityLiftingWithoutRamanujan)
 def LiftOf : Prop := (ModularityLiftingOnePlaceBound → SplitLiftingStep True) ∧ (Lift → SplitLiftingStep False) ∧ (Lift1U → UnramifiedLiftingStep₂ True) ∧ (Lift0U → UnramifiedLiftingStep₂ False)
 end ModularityOverCMFields.U

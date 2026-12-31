@@ -179,8 +179,6 @@ abbrev S (E : PadicHodge.PadicCoeffField l) [FiniteDimensional ℚ_[l] E] (n : �
 def toZ {A B : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} (f : A.R →ₐ[LocalLiftingRing.OE E] B.R) : A.R →ₐ[ℤ_[l]] B.R :=
   { f.toRingHom with commutes' := fun a => f.commutes _ }
 
-theorem toZ_apply {A B : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} (f : A.R →ₐ[LocalLiftingRing.OE E] B.R) (x : A.R) : toZ f x = f x := rfl
-
 theorem le_comap {A B : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} (f : A.R →ₐ[LocalLiftingRing.OE E] B.R) (N : ℕ) :
     maximalIdeal A.R ^ (N + 1) ≤ (maximalIdeal B.R ^ (N + 1)).comap (toZ f) :=
   (Ideal.pow_right_mono (fun _ hr => LocalLiftingRing.A.map_max f hr) _).trans (Ideal.le_comap_pow _ _)
@@ -250,8 +248,6 @@ theorem specialise_map_quotient_matrix (N : ℕ) : Matrix.GeneralLinearGroup.map
 theorem specialise_comp_quotient_map (N : ℕ) : (s0 (E := E) (n := n) N).comp (qm ix N) = (qm ix 0).comp (p0 N) :=
   Ideal.Quotient.algHom_ext _ (AlgHom.ext fun _ => rfl)
 
-theorem qm_p0_at_zero : qm (E := E) (ix (n := n)) 0 = (qm ix 0).comp (p0 0) := by
-  rw [p0_zero]; rfl
 end
 end TameTaylorWilesSystems.FontaineLaffailleLifts
 end
@@ -697,9 +693,6 @@ def ptR {E0 : LocalLiftingRing.Cf l} (hle : E0 ≤ E) {R : LocalLiftingRing.Comp
     commutes' := fun o => by
       change z (fR (algebraMap _ R.R o)) = _
       rw [hfO, z.commutes]; rfl }
-
-theorem pulledBackPoint_apply {E0 : LocalLiftingRing.Cf l} (hle : E0 ≤ E) {R : LocalLiftingRing.CompleteNoetherianLocalAlgebra E0} (fR : R.R →+* (S E n).R) (hfO)
-    (z : PolarisedDeformation.Pt (S E n)) (r : R.R) : ptR hle fR hfO z r = z (fR r) := rfl
 
 theorem img_pt (hl : 4 * h + 7 ≤ l) {E0 : LocalLiftingRing.Cf l} (hle : E0 ≤ E) {k : Fld} {P : Ideal Zb}
     {j : Qb →+* Ql l} (a : LocalLiftingRing.At l k P) (hd : Dec P ≤ Gal k) (hj : Ind j P) {ρb : Rep n (kl l)}

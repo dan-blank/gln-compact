@@ -120,8 +120,6 @@ theorem fixed_mem (hc : ∀ x : D, (∀ y, x * y = y * x) → ∃ a, x = algebra
 theorem unitBallConj_mul (z z' : Dˣ) (t) : cjD (z * z') t = cjD z (cjD z' t) :=
   Subtype.ext (by simp [coe_unitBallConj, mul_assoc])
 
-theorem unitBallConj_one (t : closedUnitBallSubring₉ D) : cjD 1 t = t := Subtype.ext (by simp [coe_unitBallConj])
-
 theorem residue_unitBallConj_of_norm_one (u : Dˣ) (h2 : ‖(u : D)‖ = 1) (t) : ρ.red (cjD u t) = ρ.red t := by
   let u' : closedUnitBallSubring₉ D := ⟨u, h2.le⟩
   have h3 : cjD u t * u' = u' * t := Subtype.ext (by simp [coe_unitBallConj, u'])

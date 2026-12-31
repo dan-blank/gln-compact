@@ -515,7 +515,6 @@ theorem bx_eq_indicator_one (q : ℝ) : bx q = (Icc q (q + 1)).indicator 1 := fu
 theorem bx_measurable (q : ℝ) : Measurable (bx q) := by
   rw [bx_eq_indicator_one]; exact measurable_one.indicator measurableSet_Icc
 theorem zero_le_bx₂ (q u : ℝ) : 0 ≤ bx q u := by unfold bx; split_ifs <;> norm_num
-theorem bx_le_one (q u : ℝ) : bx q u ≤ 1 := by unfold bx; split_ifs <;> norm_num
 theorem bx_zero_sub (q u : ℝ) : bx 0 (u - q) = bx q u := by
   unfold bx
   congr 1
@@ -535,8 +534,6 @@ def cube {ι : Type} [Fintype ι] (x : ι → ℝ) : ℝ := ∏ p, bx 0 (x p)
 theorem cube_meas {ι : Type} [Fintype ι] : Measurable (cube : (ι → ℝ) → ℝ) :=
   Finset.measurable_prod _ fun p _ => (bx_measurable 0).comp (measurable_pi_apply p)
 theorem cube_nn {ι : Type} [Fintype ι] (x : ι → ℝ) : 0 ≤ cube x := Finset.prod_nonneg fun p _ => zero_le_bx₂ _ _
-theorem cube_le {ι : Type} [Fintype ι] (x : ι → ℝ) : cube x ≤ 1 :=
-  Finset.prod_le_one₀ (fun p _ => zero_le_bx₂ _ _) fun p _ => bx_le_one _ _
 theorem cube_int {ι : Type} [Fintype ι] (t : ι → ℝ) : Integrable fun x : ι → ℝ => cube (t - x) := by
   rw [volume_pi]
   exact Integrable.fintype_prod_dep fun p => integrable_bx_sub (t p)

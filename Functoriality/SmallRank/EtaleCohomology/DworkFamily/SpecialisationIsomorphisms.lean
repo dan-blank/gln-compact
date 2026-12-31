@@ -58,17 +58,6 @@ theorem iso_lev {X Y : SmallScheme₂} (g : X ⟶ Y) [IsIso g] (n i : ℕ) : Fun
     fun y => ⟨ConstantSheafCohomology.pull (inv g) (Zn l n) i y, by
       rw [← LinearMap.comp_apply, ← e1, LinearMap.id_apply]⟩⟩
 
-theorem iso_bij {X Y : SmallScheme₂} (g : X ⟶ Y) [IsIso g] (i : ℕ) : Function.Bijective (adicPullback (l := l) g i) := by
-  have e1 := adicPullback_comp (l := l) g (inv g) i
-  have e2 := adicPullback_comp (l := l) (inv g) g i
-  rw [IsIso.hom_inv_id, adicPullback_id] at e1
-  rw [IsIso.inv_hom_id, adicPullback_id] at e2
-  exact ⟨fun a b hab => by
-      have := congrArg (adicPullback (l := l) (inv g) i) hab
-      simpa only [← LinearMap.comp_apply, ← e2, LinearMap.id_apply] using this,
-    fun y => ⟨adicPullback (l := l) (inv g) i y, by
-      rw [← LinearMap.comp_apply, ← e1, LinearMap.id_apply]⟩⟩
-
 section trait
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [hO : Trait O K] (hl : IsUnit (l : O))
   {d : ℕ} {X : SmallScheme₂} {f : X ⟶ UnitarySimilitudeShimura.Sp O} (hf : UnitarySimilitudeShimura.SP d f)
@@ -159,13 +148,6 @@ theorem isSub_perm_action_ring {X : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrad
   have := isSub_substitution_of_prod_eq_one h (fun _ => 1) (pm M b) (fun k => one_pow _) (by simp) (mulPerm_zero b)
   simp only [Units.val_one] at this
   exact this
-
-theorem IsSub.eff {X : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrading₂ R M)} {ξ : Fin (M + 1) → R} {p : Equiv.Perm (Fin (M + 1))}
-    {α : X ⟶ X} (h : IsSub i ξ p α) : Eff i i ξ p α := h.2.2
-theorem IsSub.ovr {X : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrading₂ R M)} {ξ : Fin (M + 1) → R} {p : Equiv.Perm (Fin (M + 1))}
-    {α : X ⟶ X} (h : IsSub i ξ p α) : LiesOverSpecMap i i (RingHom.id R) α := by
-  rw [LiesOverSpecMap, h.2.1]
-  simp
 
 end DworkFamily.G.DworkGenericSpecialisation
 end

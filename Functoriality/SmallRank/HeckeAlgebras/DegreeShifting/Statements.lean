@@ -806,8 +806,6 @@ structure Tq.Ok {P : PieceExistenceData l F} (Q : Tq P) : Prop where
   residueDatum : ∀ t, LocalGlobalTorsion.Rsd Q.A (Q.ev t) (P.res (P.i t))
   φr : ∀ s, Q.φ (P.rd s) = Q.ev (C s)
 variable {P : PieceExistenceData l F}
-theorem res_i_algebraMap_eq_residue (hP : P.Ok) (o : OE P.E') : P.res (P.i (algebraMap _ _ o)) = rs P.E' o := by
-  rw [MvPolynomial.algebraMap_apply, i_C, res_C, e_reduction_eq_residue_aug hP, AlgHom.commutes]; rfl
 theorem exists_res_i_eq_residue (hP : P.Ok) (t : P.T') : ∃ o, P.res (P.i t) = rs P.E' o :=
   ⟨_, RingHom.congr_fun (res_i hP) t⟩
 theorem exists_pow_smul_eq_zero_of_res_eq_zero₂ (hfin : Finite P.ResidualPrimaryPart) (t : P.TT) (ht : P.res t = 0) : ∃ k : ℕ, ∀ y : P.ResidualPrimaryPart, t ^ k • y = 0 :=

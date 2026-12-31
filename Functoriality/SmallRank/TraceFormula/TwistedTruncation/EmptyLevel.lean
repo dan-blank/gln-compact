@@ -382,7 +382,6 @@ theorem orb_act {Y : Type} (hs : ∀ a b, s (a * b) = s b * s a) (h1 : s 1 = 1) 
     simpa [act_act hs, act_one h1] using this
   · rintro _ ⟨a, -, rfl⟩
     exact ⟨_, ⟨⟨κ, hκ⟩⁻¹ * a, trivial, rfl⟩, by simp only [act_act hs]; simp⟩
-theorem self_orb {Y : Type} (h1 : s 1 = 1) (K : Subgroup G) (φ : G → Y) : φ ∈ orb s K φ := ⟨1, trivial, act_one h1 φ⟩
 def avg (O : Finset (G → ℂ)) (y : G) : ℂ := (O.card : ℂ)⁻¹ * ∑ ψ ∈ O, ψ y
 theorem avg_act {O : Finset (G → ℂ)} {κ : G} (h : Set.BijOn (act s κ) (O : Set (G → ℂ)) O) : act s κ (avg O) = avg O := by
   funext y

@@ -19,68 +19,6 @@ namespace TotallyRealModularity.DescentFromCMFields
 open TotallyRealModularity.G
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] {R : Rep 2 (Ol l)} {ι : Ql l ≃+* ℂ}
 
-lemma natCast_cpow_half_ne_zero {Q : ℕ} (hQ : 0 < Q) (w : ℤ) : (Q : ℂ) ^ ((w : ℂ) / 2) ≠ 0 := by
-  rw [Ne, Complex.cpow_eq_zero_iff]
-  exact fun h => hQ.ne' (by exact_mod_cast h.1)
-
-lemma hw_roots_map_div_eq_of_monic {Q : ℕ} (hQ : 0 < Q) (w : ℤ) {f : ℂ[X]} (hf : f.Monic) :
-    hw Q w (f.roots.map fun z => z / (Q : ℂ) ^ ((w : ℂ) / 2)) = f := by
-  have s0 := natCast_cpow_half_ne_zero hQ w
-  have e := (IsAlgClosed.splits f).eq_prod_roots_of_monic hf
-  have c : ((fun α : ℂ => X - C ((Q : ℂ) ^ ((w : ℂ) / 2) * α)) ∘ fun z : ℂ => z / (Q : ℂ) ^ ((w : ℂ) / 2)) =
-      fun z => X - C z := funext fun z => by simp only [Function.comp]; rw [mul_div_cancel₀ z s0]
-  rw [hw, Multiset.map_map, c]
-  exact e.symm
-
-lemma eq_of_hw_eq_hw {Q : ℕ} (hQ : 0 < Q) (w : ℤ) {s t : Multiset ℂ} (e : hw Q w s = hw Q w t) : s = t := by
-  have r : ∀ u : Multiset ℂ, (hw Q w u).roots = u.map ((Q : ℂ) ^ ((w : ℂ) / 2) * ·) := fun u => by
-    have : hw Q w u = ((u.map ((Q : ℂ) ^ ((w : ℂ) / 2) * ·)).map fun a => X - C a).prod := by
-      rw [hw, Multiset.map_map]; rfl
-    rw [this, Polynomial.roots_multiset_prod_X_sub_C]
-  have := congrArg roots e
-  rw [r, r] at this
-  exact Multiset.map_injective (mul_right_injective₀ (natCast_cpow_half_ne_zero hQ w)) this
-
-def sW (ι : Ql l ≃+* ℂ) (w : ℤ) (F : Fld) [NumberField F] (R : Rep 2 (Ol l)) (v : Pl F) : Multiset ℂ :=
-  ((gen R (Classical.epsilon (IsFrob F (WeilDeligneTheory.ptV F v).P))⁻¹).val.charpoly.map ι.toRingHom).roots.map
-    fun z => z / (q v : ℂ) ^ ((w : ℂ) / 2)
-
-theorem frobH_sW_of_unramified (w : ℤ) (hR : IsHom (Gal F) R) {P : Ideal Zb} (hP : P.IsMaximal) (u : Unram F P R) :
-    UnramifiedWithFrobeniusCharpoly ι F P R (hw (qq F P) w (sW ι w F R (pl F P hP))) := by
-  refine ⟨u, fun φ hφ => ?_⟩
-  have hQ := (WeilDeligneTheory.ptV F (pl F P hP)).max
-  have := hQ
-  have sm : Same F (WeilDeligneTheory.ptV F (pl F P hP)).P P :=
-    (Se.place_eq_iff_same hQ hP).1 (IsDedekindDomain.HeightOneSpectrum.ext (WeilDeligneTheory.ptV F (pl F P hP)).ov)
-  have f0 : IsFrob F (WeilDeligneTheory.ptV F (pl F P hP)).P (Classical.epsilon (IsFrob F (WeilDeligneTheory.ptV F (pl F P hP)).P)) :=
-    Classical.epsilon_spec (WeilDeligneTheory.ex_frob F _)
-  rw [sW, ModularityQuadraticParameters.q_pl_eq_qq, TwoFieldGluing.charpoly_frobenius_eq_of_same_place hR hP sm u f0 hφ]
-  exact (hw_roots_map_div_eq_of_monic (ModularityQuadraticParameters.residueNorm_pos P hP) w ((Matrix.charpoly_monic _).map _)).symm
-
-theorem hp_eq_hw_satake {K : Fld} [NumberField K] (π : Cusp K (Fin 2)) (w : ℤ) (P : Ideal Zb) (hP : P.IsMaximal) :
-    hp π w P hP = hw (qq K P) w (AutomorphicTensorProduct.sat (π.loc (pt K P hP).v)) := rfl
-
-theorem sphericalWithParameterAt_of_frobH_hw {w : ℤ} {K₀ : Fld} [NumberField K₀] (hF : F ≤ K₀) {P : Ideal Zb} (hP : P.IsMaximal) (hd : loc F P ≤ Gal K₀)
-    {s : Pl F → Multiset ℂ} {π : Cusp K₀ (Fin 2)} (hS : Sph π P) (h₀ : UnramifiedWithFrobeniusCharpoly ι K₀ P R (hp π w P hP))
-    (hf : UnramifiedWithFrobeniusCharpoly ι F P R (hw (qq F P) w (s (pl F P hP)))) : SphericalWithParameterAt F s π P hP := by
-  refine ⟨hS, ?_⟩
-  have := hP
-  obtain ⟨φ, hφ⟩ := exists_frob F P
-  have hq : qq K₀ P = qq F P := PolarisedDeformation.mh1.residueCard_eq_of_split₂ hF hP hd
-  have hK : IsFrob K₀ P φ := ((UnitarySimilitudeShimura.FromSplitPrimes.frob_iff hF hP hd).2 φ).2 hφ
-  have h1 := h₀.2 φ hK
-  rw [hf.2 φ hφ, hp_eq_hw_satake, hq] at h1
-  exact (eq_of_hw_eq_hw (ModularityQuadraticParameters.residueNorm_pos P hP) w h1).symm
-
-theorem isTemperedCuspidalWitness_of_attached₂ (H : RamanujanSelberg.TemperedSatakeParameter.H) (C : TotallyRealFunctoriality.C3T) {w : ℤ} {L : Fld} [NumberField L] [IsCMField L] (h : F ≤ L)
-    {s : Pl F → Multiset ℂ} {π : Cusp L (Fin 2)} (u : π.Unitary) (a : IsAttachedHalfExponent π ι w R) {S : Finset ℕ}
-    (fr : ∀ P hP, Off S P → UnramifiedWithFrobeniusCharpoly ι F P R (hw (qq F P) w (s (pl F P hP)))) : IsTemperedCuspidalWitness F s π := by
-  refine ⟨u, CommonInductionMemberProof.tempered_ae_of_unitary_isCMField H C u, ?_⟩
-  obtain ⟨-, B, hB⟩ := a
-  refine ⟨B ∪ S, fun P hP o d => ?_⟩
-  obtain ⟨sp, f⟩ := hB P hP (PotentialModularityFields₂.off_mono Finset.subset_union_left o)
-  exact sphericalWithParameterAt_of_frobH_hw h hP (inf_le_left.trans d) sp f (fr P hP (PotentialModularityFields₂.off_mono Finset.subset_union_right o))
-
 theorem exists_embedding_extension_algClosure {K : Fld} (τ : K →+* ℂ) : ∃ φ : Qb →+* ℂ, φ.comp (algebraMap K Qb) = τ := by
   let _ := τ.toAlgebra
   have : Algebra.IsAlgebraic K Qb := Algebra.IsAlgebraic.tower_top (K := ℚ) K
@@ -113,85 +51,6 @@ theorem inf_dn (ib : InfinitesimalCharWeakBaseChange) {k K : Fld} [NumberField k
   rw [e3, e2, e1] at e
   exact e.symm
 
-theorem exists_isTemperedCuspidalWitness_regularWeight (hU : CuspidalityRegularWeight) (hI : InfinitesimalCharWeakBaseChange) (hB : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (hF : CyclicBaseChange.BcF) (Tb : BaseChangeInductionTraces) {w : ℤ} {L K : Fld}
-    [NumberField L] [IsCMField L] [NumberField K] [IsCMField K] (hL : F ≤ L) (h : L ≤ K) {s : Pl F → Multiset ℂ}
-    {π₁ : Cusp L (Fin 2)} (wt : IsTemperedCuspidalWitness F s π₁) (pw : ∀ τ, IsSymmetricWeightPairOfParity w (π₁.inf τ)) (hR : IsRep (Gal F) R) (hi : Irr (Gal K) (red R))
-    {S : Finset ℕ} (fr : ∀ P hP, Off S P → UnramifiedWithFrobeniusCharpoly ι F P R (hw (qq F P) w (s (pl F P hP)))) :
-    ∃ π : Cusp K (Fin 2), IsTemperedCuspidalWitness F s π := by
-  have hFK := hL.trans h
-  obtain ⟨A, uA, bA⟩ := hB L K h (Or.inr inferInstance) (Or.inr inferInstance) {cf π₁ two_pos} (unit_s wt.1)
-  have rk : AutomorphicTensorProduct.rank A = 2 := ((hF L K h).1 _ _ bA).trans (by simp [AutomorphicTensorProduct.rank])
-  have inf : ∀ φ, IsSymmetricWeightPairOfParity w (isobaricInfinitesimalCharacter A φ) := fun φ => by
-    rw [hI L K h _ A (Or.inr inferInstance) (Or.inr inferInstance) (unit_s wt.1) uA bA φ]
-    simpa [isobaricInfinitesimalCharacter] using pw _
-  obtain ⟨tA, sA⟩ := (Tb L K h {cf π₁ two_pos} A).1 bA
-  have m : AlmostAllDegreeOnePlaces K fun P hP => sI A P hP = s (pl F P hP) := ae_mono (ae_and sA (ae_up h wt.2.2)) fun P hP _ e => by
-    rw [e.1]
-    simpa [sI, satI] using e.2.2
-  have f : AlmostAllDegreeOnePlaces K fun P hP => UnramifiedWithFrobeniusCharpoly ι K P R (hw (qq K P) w (sI A P hP)) := by
-    obtain ⟨B, hB'⟩ := m
-    refine ⟨B ∪ S, fun P hP o d => ?_⟩
-    have ld : loc F P ≤ Gal K := inf_le_left.trans d
-    show UnramifiedWithFrobeniusCharpoly ι K P R (hw (qq K P) w (sI A P hP))
-    rw [hB' P hP (PotentialModularityFields₂.off_mono Finset.subset_union_left o) d, PolarisedDeformation.mh1.residueCard_eq_of_split₂ hFK hP ld]
-    have f0 := fr P hP (PotentialModularityFields₂.off_mono Finset.subset_union_right o)
-    exact ⟨fun g hg => f0.1 g ⟨hg.1, Gal_anti hFK hg.2⟩,
-      fun φ hφ => f0.2 φ (((UnitarySimilitudeShimura.FromSplitPrimes.frob_iff hFK hP ld).2 φ).1 hφ)⟩
-  obtain ⟨π, rfl⟩ := hU l w K ι A R uA rk inf (CommonInductionMemberProof.res hFK hR) hi f
-  obtain ⟨B, hB'⟩ := LocalLanglandsCorrespondence.pg.off_of_ev (TwoFieldGluing.sph_ev π)
-  refine ⟨π, uA _ (Multiset.mem_singleton_self _), tA wt.2.1, ae_mono (ae_and m ⟨B, fun P hP o _ => hB' P hP o⟩) fun P hP _ e => ?_⟩
-  exact ⟨⟨hP, e.2⟩, by simpa [sI, satI] using e.1⟩
-
-theorem iso_of_degree_one_places {w : ℤ} {L : Fld} [NumberField L] (h : F ≤ L) {R' : Rep 2 (Ol l)} {ρ : Cusp F (Fin 2)} {s : Pl F → Multiset ℂ}
-    (hR : IsRep (Gal F) R) (hR' : IsRep (Gal F) R') (i : Irr (Gal L) (red R)) {S : Finset ℕ}
-    (fr : ∀ P hP, Off S P → UnramifiedWithFrobeniusCharpoly ι F P R (hw (qq F P) w (s (pl F P hP))))
-    (f' : ∀ P (hP : P.IsMaximal), (l : Zb) ∉ P → Sph ρ P → UnramifiedWithFrobeniusCharpoly ι F P R' (hp ρ w P hP))
-    (m : AlmostAllDegreeOnePlaces L fun P hP => Sph ρ P ∧ AutomorphicTensorProduct.sat (ρ.loc (pt F P hP).v) = s (pl F P hP)) : Iso (Gal L) (gen R) (gen R') := by
-  obtain ⟨B, hB⟩ := m
-  refine TwoFieldGluing.iso_on (CommonInductionMemberProof.res h hR) (CommonInductionMemberProof.res h hR') i (B ∪ S ∪ {l}) fun P hP o d φ hφ => ?_
-  have oB : Off B P := PotentialModularityFields₂.off_mono (by intro x; simp; tauto) o
-  have oS : Off S P := PotentialModularityFields₂.off_mono (by intro x; simp; tauto) o
-  have hl : (l : Zb) ∉ P := o l (by simp) Fact.out
-  have hF : IsFrob F P φ := ((UnitarySimilitudeShimura.FromSplitPrimes.frob_iff h hP (inf_le_left.trans d)).2 φ).1 hφ
-  obtain ⟨sp, e⟩ := hB P hP oB d
-  have a := (f' P hP hl sp).2 φ hF
-  have b := (fr P hP oS).2 φ hF
-  have c : hp ρ w P hP = hw (qq F P) w (s (pl F P hP)) := by rw [← e]; rfl
-  exact Polynomial.map_injective _ ι.injective (b.trans (c.symm.trans a.symm))
-
-theorem egW (H : RamanujanSelberg.TemperedSatakeParameter.H) : DisjointCMDescentRegularImplication := by
-  intro gl com cu hI bw c3 hF tb l w _ B L₁ L₂ _ _ _ _ _ ι h R π₁ π₂ hh tB g₁ g₂ dj hR ⟨S, hS⟩ irr a₁ a₂
-  have := tB.2
-  have n₃ : NumberField (L₁ ⊔ L₂ : Fld) := CharactersWithLocalConditions.nf _
-  have c₃ : IsCMField (L₁ ⊔ L₂ : Fld) := AutomorphicTensorProduct.isCMField_sup _ _
-  have l₁ : Gal (L₁ ⊔ L₂) ≤ Gal L₁ := Gal_anti le_sup_left
-  have l₂ : Gal (L₁ ⊔ L₂) ≤ Gal L₂ := Gal_anti le_sup_right
-  have fr : ∀ P hP, Off S P → UnramifiedWithFrobeniusCharpoly ι B P R (hw (qq B P) w (sW ι w B R (pl B P hP))) :=
-    fun P hP o => frobH_sW_of_unramified w hR.1 hP (hS P hP o)
-  have W₁ := isTemperedCuspidalWitness_of_attached₂ H c3 g₁.1 a₁.1 a₁.2.2 fr
-  have W₂ := isTemperedCuspidalWitness_of_attached₂ H c3 g₂.1 a₂.1 a₂.2.2 fr
-  obtain ⟨σ, W⟩ := exists_isTemperedCuspidalWitness_regularWeight (K := L₁ ⊔ L₂) cu hI bw hF tb g₁.1 le_sup_left W₁ (pw_inf_of_hw hh a₁.2.1) hR irr fr
-  obtain ⟨ρ, uρ, b₁, b₂⟩ := com B L₁ L₂ _ _ g₁ g₂ π₁ π₂ σ rfl dj W₁ W₂ W
-  have dn : ∀ φ : Qb →+* ℂ, ρ.inf (φ.comp (algebraMap B Qb)) =
-      (h (ι.symm.toRingHom.comp φ)).map fun x : ℤ => (w : ℂ) / 2 - x := fun φ =>
-    (inf_dn hI (.inl inferInstance) (.inr inferInstance) g₁.1 uρ a₁.1 b₁ φ).trans (a₁.2.1 φ)
-  obtain ⟨R', hR', -, f'⟩ := gl w B ρ l ι uρ (pw_inf_of_hw hh dn)
-  have f'' : ∀ P (hP : P.IsMaximal), (l : Zb) ∉ P → Sph ρ P → UnramifiedWithFrobeniusCharpoly ι B P R' (hp ρ w P hP) := f'
-  have i₁ := iso_of_degree_one_places g₁.1 hR hR' (irr.mono l₁) fr f'' (CommonInductionMemberProof.match0 tb g₁.1 b₁ W₁)
-  have i₂ := iso_of_degree_one_places g₂.1 hR hR' (irr.mono l₂) fr f'' (CommonInductionMemberProof.match0 tb g₂.1 b₂ W₂)
-  obtain ⟨X, hX⟩ := TwoFieldGluing.iso_glue (UnitarySimilitudeShimura.FromSplitPrimes.hom_gen hR.1) (UnitarySimilitudeShimura.FromSplitPrimes.hom_gen hR'.1) (Gal_anti g₁.1) (Gal_anti g₂.1)
-    ((TensorProductLifting.irr_gen irr).mono (le_inf l₁ l₂)) i₁ i₂ dj
-  have cp : ∀ P (hP : P.IsMaximal) φ, (l : Zb) ∉ P → Sph ρ P → IsFrob B P φ →
-      (gen R φ⁻¹).val.charpoly.map ι.toRingHom = hp ρ w P hP := fun P hP φ hl sp h => by
-    have e := (f' P hP hl sp).2 φ h
-    rw [hX _ (inv_mem h.1), Units.val_mul, Units.val_mul, Matrix.coe_units_inv, Matrix.charpoly_units_conj] at e
-    exact e
-  obtain ⟨C, hC⟩ := LocalLanglandsCorrespondence.pg.off_of_ev (TwoFieldGluing.sph_ev ρ)
-  refine ⟨ρ, uρ, dn, hR, insert l (C ∪ S), fun P hP o => ?_⟩
-  have oC : Off C P := PotentialModularityFields₂.off_mono (by intro x; simp; tauto) o
-  have oS : Off S P := PotentialModularityFields₂.off_mono (by intro x; simp; tauto) o
-  have hl : (l : Zb) ∉ P := o l (by simp) Fact.out
-  exact ⟨⟨hP, hC P hP oC⟩, hS P hP oS, fun φ h => cp P hP φ hl ⟨hP, hC P hP oC⟩ h⟩
 end TotallyRealModularity.DescentFromCMFields
 end
 end
@@ -328,7 +187,6 @@ theorem attached_descent_soluble (gw : GaloisRepRegularParitiousWeight) (cy : Cy
         ⟨S, fun P hP o g hg => hS P hP o g (Subgroup.mem_inf.2 ⟨(Subgroup.mem_inf.1 hg).1, Gal_anti C.le (Subgroup.mem_inf.1 hg).2⟩)⟩)
 end TotallyRealModularity.DescentFromCMFields
 namespace TotallyRealModularity.G
-theorem disjointCMDescentRegularImplication_holds (H : RamanujanSelberg.TemperedSatakeParameter.H) : DisjointCMDescentRegularImplication := DescentFromCMFields.egW H
 theorem solWOf : SolWOf := fun gw ib AC C f T Tb _ _ _ F _ _ _ ι _ _ hh tF tB ss rep un irr m =>
   DescentFromCMFields.attached_descent_soluble gw (CyclicDescentNormLemmas.cyclicPrimeDegreeUnitaryDescent_of_traces ⟨AutomorphicTensorProduct.TensorProductFromCohomology.tensorProduct_hypotheses_of LocalLanglandsCorrespondence.Top.coh, LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal⟩ AC C f T Tb) ib ι hh tB irr m _ F rfl tF ss rep un
 end TotallyRealModularity.G

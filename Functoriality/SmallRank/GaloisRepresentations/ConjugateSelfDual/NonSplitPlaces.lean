@@ -56,13 +56,6 @@ theorem half_ex : Nonempty (Half E) := by
   · simp only [Set.mem_ofPred_eq, cPl_cPl] at h h'; omega
 
 omit hw in
-theorem val_finiteProjection (x : FiniteAdelicUnits E B) : (prF w x).val = pr B w x.val := rfl
-omit hw in
-theorem val_finiteProjection_dagger {u : Pl E} (h : conjPlace E u = w) (x : FiniteAdelicUnits E B) : (prF w (dgF C x)).val = localDagger C h (prF u x).val :=
-  pr_dagger_eq_localDagger C h _
-omit hw in
-theorem mem_finiteAdelicCongruenceUnits₂ {x : FiniteAdelicUnits E B} : x ∈ FiniteAdelicCongruenceUnits Z L ↔ ∀ w, prF w x ∈ LocalCongruenceUnits Z L w := by simp [FiniteAdelicCongruenceUnits, Subgroup.mem_iInf]
-omit hw in
 theorem cases (hf : Half E) (w : Pl E) : (w ∈ hf.W ∧ conjPlace E w ∉ hf.W ∧ conjPlace E w ≠ w) ∨
     (w ∉ hf.W ∧ conjPlace E w ∈ hf.W ∧ conjPlace E w ≠ w) ∨ (w ∉ hf.W ∧ conjPlace E w = w) := by
   have a := hf.spec w
@@ -71,28 +64,6 @@ theorem cases (hf : Half E) (w : Pl E) : (w ∈ hf.W ∧ conjPlace E w ∉ hf.W 
 
 end UnitaryTraceComparison.Loc
 
-open UnitaryTraceComparison.Loc in
-theorem UnitaryTraceComparison.tLocH : UnitaryTraceComparison.HermitianCongruenceNormsHold := by
-  intro n E _ _ _ B _ _ _ _ _ C S Z A hn h2 so L h hh hs
-  obtain ⟨hf⟩ := half_ex (E := E)
-  rw [mem_finiteAdelicCongruenceUnits₂] at hh
-  have hl : ∀ {u w} (e : conjPlace E u = w), localDagger C e (prF u h).val = (prF w h).val := fun e => by
-    rw [← val_finiteProjection_dagger e, hs]
-  have ex : ∀ w, ∃ j ∈ LocalCongruenceUnits Z L w, (w ∈ hf.W → j = prF w h) ∧ (conjPlace E w ∈ hf.W → j = 1) ∧
-      ∀ hw : conjPlace E w = w, (prF w h).val = localDagger C hw j.val * j := fun w => by
-    rcases cases hf w with ⟨a, b, c⟩ | ⟨a, b, c⟩ | ⟨a, c⟩
-    · exact ⟨_, hh w, fun _ => rfl, fun x => (b x).elim, fun x => (c x).elim⟩
-    · exact ⟨_, one_mem _, fun x => (a x).elim, fun _ => rfl, fun x => (c x).elim⟩
-    · obtain ⟨j, h1, h3⟩ := (inert Z L c (hn.odd_of_ne_two h2)).2.2 _ (hh w) (hl c)
-      exact ⟨j, h1, fun x => (a x).elim, fun x => (a (c ▸ x)).elim, fun _ => h3⟩
-  choose y y1 y2 y3 y4 using ex
-  obtain ⟨j, hj⟩ := so.glue L y (by simp [y1])
-  refine ⟨j, (mem_finiteAdelicCongruenceUnits₂ Z L).2 fun w => hj w ▸ y1 w, so.extF _ _ fun w => Units.ext ?_⟩
-  rw [map_mul, Units.val_mul]
-  rcases cases hf w with ⟨a, b, c⟩ | ⟨a, b, c⟩ | ⟨a, c⟩
-  · rw [val_finiteProjection_dagger (cPl_cPl w), hj, hj, y2 w a, y3 _ (by rwa [cPl_cPl]), Units.val_one, localDagger_one, one_mul]
-  · rw [val_finiteProjection_dagger (cPl_cPl w), hj, hj, y3 w b, y2 _ b, Units.val_one, mul_one, hl]
-  · rw [val_finiteProjection_dagger c, hj, y4 w c]
 end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator

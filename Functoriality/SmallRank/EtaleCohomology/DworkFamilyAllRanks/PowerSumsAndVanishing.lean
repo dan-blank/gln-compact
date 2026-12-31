@@ -112,10 +112,6 @@ def FermatJacobiSumProperties : Prop := ∀ (m s : ℕ) (a : Fin s → ZMod m) (
   (m : Zb) ∉ P → (∃ p r : ℕ, p.Prime ∧ (p : Zb) ∈ P ∧ 0 < r ∧ Q = p ^ r) → Q ≡ 1 [MOD m] → ∑ i, a i = 0 →
   ((∀ i, a i ≠ 0) → DworkFamily.fermatJacobiTwistedCount m s a P Q * DworkFamily.fermatJacobiTwistedCount m s (-a) P Q = (Q : Qb) ^ (s - 2) ∧ DworkFamily.fermatJacobiTwistedCount m s a P Q ≠ 0) ∧
   ((∃ i, a i = 0) → (∃ i, a i ≠ 0) → DworkFamily.fermatJacobiTwistedCount m s a P Q = 0)
-def PowerSumsDetermineMultiset₃ : Prop := ∀ (K : Type) [Field K] [CharZero K] (A B : Multiset K),
-  ((∀ r : ℕ, 1 ≤ r → (A.map (· ^ r)).sum = (B.map (· ^ r)).sum) → (∀ x ∈ A, x ≠ 0) → (∀ x ∈ B, x ≠ 0) → A = B) ∧
-  ∀ γ : K, γ ≠ 0 → (∀ r : ℕ, 1 ≤ r → (A.map (· ^ r)).sum * (B.map (· ^ r)).sum = γ ^ r) →
-    A.card = 1 ∧ B.card = 1
 end T
 end DworkFamily.DworkGeometryAllRanks
 end
@@ -183,25 +179,11 @@ def gr {k : Fld} {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfInte
     exact ⟨inferInstance, inferInstance⟩
 
 namespace T
-def JacobiCharsOfFermatCohomology : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l),
-  (∀ (m M : ℕ) [NeZero m], ¬ l ∣ m → 1 ≤ M → Nonempty (FermatCohomologyData₂ l j m M)) → Nonempty (DworkFamily.Jac l j)
 def FermatPointLifting₂ : Prop := ∀ (k : Fld) [FiniteDimensional ℚ k]
   (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers k)) (v : UnitarySimilitudeShimura.Over k w) (M m : ℕ)
   (X : UnitarySimilitudeShimura.SmallScheme₃) (i : X ⟶ Proj (HomogeneousGrading₂ (UnitarySimilitudeShimura.LocalizedIntegers w) M)), 1 ≤ M → 0 < m → (m : Zb) ∉ v.P →
   Hyp M (fermatDiagonalForm M m (fun _ => 1)) i →
   ∃ s : UnitarySimilitudeShimura.Pts (i ≫ ProjSpace.π _ M) v.toRes → UnitarySimilitudeShimura.Pts (i ≫ ProjSpace.π _ M) (UnitarySimilitudeShimura.LocalizedIntegers.toQ w), ∀ z, v.Red (s z) z
-def LefschetzNumberAffineCountAllRanks : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) [FiniteDimensional ℚ k]
-  (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers k)) (v : UnitarySimilitudeShimura.Over k w) (M m : ℕ)
-  (X : UnitarySimilitudeShimura.SmallScheme₃) (i : X ⟶ Proj (HomogeneousGrading₂ (UnitarySimilitudeShimura.LocalizedIntegers w) M)) (ξ : Fin (M + 1) → (UnitarySimilitudeShimura.LocalizedIntegers w)ˣ) (η : Fin (M + 1) → Zb) (α : X ⟶ X)
-  (hα : α ≫ i ≫ ProjSpace.π _ M = i ≫ ProjSpace.π _ M)
-  (s : UnitarySimilitudeShimura.Pts (i ≫ ProjSpace.π _ M) v.toRes → UnitarySimilitudeShimura.Pts (i ≫ ProjSpace.π _ M) (UnitarySimilitudeShimura.LocalizedIntegers.toQ w)) (r Q : ℕ),
-  1 ≤ M → 0 < m → (m : Zb) ∉ v.P → Hyp M (fermatDiagonalForm M m (fun _ => 1)) i →
-  Eff i i (RingHom.id _) (fun k => (ξ k : UnitarySimilitudeShimura.LocalizedIntegers w)) α → (∀ k, (η k : Qb) * UnitarySimilitudeShimura.LocalizedIntegers.toQ w (ξ k) = 1) →
-  (∀ k, η k ^ m = 1) → (∀ z, v.Red (s z) z) → 1 ≤ r → Q = Nat.card (NumberField.RingOfIntegers k ⧸ w.asIdeal) ^ r →
-  Q ≡ 1 [MOD m] →
-  (∑ᶠ z, (((gr _ α hα).cnt v (s z) (fun z' => v.Fr r z' z) : ℕ) : ℚ_[l])) * ((Q : ℚ_[l]) - 1) =
-    (Nat.card {x : Fin (M + 1) → Zb ⧸ v.P // x ≠ 0 ∧ DworkFamily.fer m (M + 1) x = 0 ∧
-      ∀ i, x i ^ Q = Ideal.Quotient.mk v.P (η i) * x i} : ℚ_[l])
 end T
 end DworkFamily.DworkGeometryAllRanks
 end
@@ -611,17 +593,6 @@ theorem iso_lev {X Y : SmallScheme₂} (g : X ⟶ Y) [IsIso g] (n i : ℕ) : Fun
     fun y => ⟨ConstantSheafCohomology.pull (inv g) (Zn l n) i y, by
       rw [← LinearMap.comp_apply, ← e1, LinearMap.id_apply]⟩⟩
 
-theorem iso_bij {X Y : SmallScheme₂} (g : X ⟶ Y) [IsIso g] (i : ℕ) : Function.Bijective (adicPullback (l := l) g i) := by
-  have e1 := adicPullback_comp (l := l) g (inv g) i
-  have e2 := adicPullback_comp (l := l) (inv g) g i
-  rw [IsIso.hom_inv_id, adicPullback_id] at e1
-  rw [IsIso.inv_hom_id, adicPullback_id] at e2
-  exact ⟨fun a b hab => by
-      have := congrArg (adicPullback (l := l) (inv g) i) hab
-      simpa only [← LinearMap.comp_apply, ← e2, LinearMap.id_apply] using this,
-    fun y => ⟨adicPullback (l := l) (inv g) i y, by
-      rw [← LinearMap.comp_apply, ← e1, LinearMap.id_apply]⟩⟩
-
 section trait
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [hO : Trait O K] (hl : IsUnit (l : O))
   {d : ℕ} {X : SmallScheme₂} {f : X ⟶ UnitarySimilitudeShimura.Sp O} (hf : UnitarySimilitudeShimura.SP d f)
@@ -712,13 +683,6 @@ theorem isSub_dwork_permAction {X : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrad
   have := isSub_substitution_of_prod_eq_one₂ h (fun _ => 1) (pm M b) (fun k => one_pow _) (by simp) (mulPerm_apply_zero b)
   simp only [Units.val_one] at this
   exact this
-
-theorem IsSub.eff {X : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrading₂ R M)} {ξ : Fin (M + 1) → R} {p : Equiv.Perm (Fin (M + 1))}
-    {α : X ⟶ X} (h : IsSub i ξ p α) : Eff i i ξ p α := h.2.2
-theorem IsSub.ovr {X : Scheme.{0}} {i : X ⟶ Proj (HomogeneousGrading₂ R M)} {ξ : Fin (M + 1) → R} {p : Equiv.Perm (Fin (M + 1))}
-    {α : X ⟶ X} (h : IsSub i ξ p α) : LiesOverSpecMap₂ i i (RingHom.id R) α := by
-  rw [LiesOverSpecMap₂, h.2.1]
-  simp
 
 end DworkFamily.DworkGeometryAllRanks.DworkGenericFibre
 end
@@ -1146,8 +1110,6 @@ def Tq (i : ℕ) : (W.H D.FermatGeometricFibre i) ≃ₗ[ℚ_[l]] (W.H t.Y i) :=
     (by rw [← hW.pull_comp, IsIso.hom_inv_id, hW.pull_id])
     (by rw [← hW.pull_comp, IsIso.inv_hom_id, hW.pull_id])
 
-theorem pullbackAlongTau_apply (i : ℕ) (x) : t.Tq W hW i x = W.pull t.τ i x := rfl
-
 theorem gal_pullbackAlongTau_comm (i : ℕ) (g : G) (hg : (g : Qb →+* Qb).comp toQ = toQ) (x) :
     W.gal t.fA toQ i g (t.Tq W hW i x) = t.Tq W hW i (D.galoisActionOnCohomology W hW i g x) := by
   have e := congrArg (fun u => W.pull u i x) (tau_gal toQ t.mA hg)
@@ -1180,11 +1142,6 @@ def FermatCohomologyData₂.L {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {m M 
   smul_mem' := fun c x hx ξ => by rw [map_smul, hx, smul_comm]
 
 namespace T
-def JacobiCharsAreGaloisEigenvalues : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l)
-  (pk : ∀ (m M : ℕ) [NeZero m], ¬ l ∣ m → 1 ≤ M → FermatCohomologyData₂ l j m M), ∃ J : DworkFamily.Jac l j,
-  ∀ (m M : ℕ) [NeZero m] (hl : ¬ l ∣ m) (hM : 1 ≤ M) (a : Fin (M + 1) → ZMod m), (∀ i, a i ≠ 0) → ∑ i, a i = 0 →
-    ∀ g ∈ Gal (cyc m), ∀ v ∈ (pk m M hl hM).L a, LinearMap.baseChange (Ql l) ((pk m M hl hM).gal g) v =
-      ((J.th m (M + 1) a g : Ol l) : Ql l) • v
 def WeightedAffineCountEqJacobiCount₂ : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (m M : ℕ) [NeZero m] (a : Fin (M + 1) → ZMod m)
   (P : Ideal Zb) (Q : ℕ) (η : (Fin (M + 1) → rootsOfUnity m Qb) → Fin (M + 1) → Zb), P.IsMaximal → (m : Zb) ∉ P →
   1 < Q → (∀ ξ i, ((η ξ i : Zb) : Qb) * ((ξ i : Qbˣ) : Qb) = 1) →
@@ -1209,13 +1166,6 @@ theorem exp_repaired : PowerSumVandermonde.PowerSumsDetermineNonzeroMultiset := 
   ⟨fun h hA hB => PowerSumVandermonde.eq_of_power_sums A B h hA hB,
    fun hA hB γ hγ h => PowerSumVandermonde.card_of_power_sum_mul A B hA hB γ hγ h⟩
 
-theorem not_auxStatement : ¬ T.PowerSumsDetermineMultiset₃ := by
-  intro h
-  have h1 := ((h ℚ ({0, 1} : Multiset ℚ) ({1} : Multiset ℚ)).2 1 one_ne_zero (fun r hr => by
-    have : r ≠ 0 := by omega
-    simp [this])).1
-  simp at h1
-
 end DworkFamily.DworkGeometryAllRanks
 
 end
@@ -1237,9 +1187,6 @@ def lA (ρ : Γ →* Module.End K V) (χ : Γ → K) : Submodule K V where
   smul_mem' := fun c v h ξ => by rw [map_smul, h ξ, smul_comm]
 
 variable {ρ : Γ →* Module.End K V} {χ : Γ → K}
-
-omit [Fintype Γ] in
-lemma mem_inverseEigenspace_iff {v : V} : v ∈ lA ρ χ ↔ ∀ ξ, ρ ξ v = (χ ξ)⁻¹ • v := Iff.rfl
 
 lemma eigenProjector_apply (v : V) : eA ρ χ v = (Fintype.card Γ : K)⁻¹ • ∑ ξ, χ ξ • ρ ξ v := by
   simp [eA, LinearMap.sum_apply]

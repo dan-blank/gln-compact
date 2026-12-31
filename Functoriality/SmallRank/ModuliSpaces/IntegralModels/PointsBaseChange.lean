@@ -134,13 +134,6 @@ theorem exists_isIsoBy_baseChange {σ : R →+* S} {u v : PObj D t R} {u' v' : P
   rw [map_sub, map_sub, picPullback_comp, picPullback_comp, e] at h3
   refine (lIso_pb_iff_pbc_cl_sub_cl_mem_Loc _ v'.inv u'.inv).2 ?_
   convert h3 using 1; abel
-theorem iso_comp {u v z : PObj D t R} {θ θ'} (h : u.IsIsoBy v θ) (h' : v.IsIsoBy z θ') :
-    u.IsIsoBy z (Hom.comp θ' θ) := by
-  have := h.1; have := h'.1
-  refine ⟨by rw [Hom.comp_m]; infer_instance, HeckeRelationCalculus.oLinear_comp h.2.1 h'.2.1, (lIso_pb_iff_pbc_cl_sub_cl_mem_Loc _ z.inv u.inv).2 ?_⟩
-  have h2 := picPullback_mem_loc_of_mem_loc u.X.f (Hom.m θ) (𝟙 _) (by simp [Hom.over]) ((lIso_pb_iff_pbc_cl_sub_cl_mem_Loc _ z.inv v.inv).1 h'.2.2)
-  have h3 := add_mem h2 ((lIso_pb_iff_pbc_cl_sub_cl_mem_Loc _ v.inv u.inv).1 h.2.2)
-  rwa [map_sub, picPullback_comp, sub_add_sub_cancel] at h3
 end UnitaryShimuraModels.IntegralPointsContraction
 end
 end

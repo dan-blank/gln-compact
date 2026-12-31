@@ -192,7 +192,6 @@ theorem z_of {t : ℝ} (h : ∃ j : ℤ, t = 0 + j / 2) (a : |t| < 1 / 2) : t = 
   have h2' : -1 < j := by exact_mod_cast h2
   have : j = 0 := by omega
   simp [this]
-theorem wt_nn (p : Cl x × ℕ) : 0 ≤ wt p := by unfold wt; positivity
 theorem s_plus {M : Multiset (Cl x × ℕ)} {r : ℝ} (s1 : (M.map wt).sum = r)
     (s2 : (M.map fun p => wt p * nx p.1).sum = 0) : (M.map fun p => wt p * (nx p.1 + 1 / 4)).sum = r / 4 := by
   simp only [mul_add]

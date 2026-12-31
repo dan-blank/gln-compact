@@ -618,14 +618,6 @@ theorem sum_left {ι : Type} {X : Finset ι} {g : ι → GLv (Fin n) v} (hp : Pe
   obtain ⟨σ, b, e⟩ := hp k hk
   refine Finset.sum_nbij σ b.1 b.2.1 b.2.2 fun i hi => ?_
   rw [show k * g i = g (σ i) * ((g (σ i))⁻¹ * (k * g i)) by group, hf _ (e i hi)]
-theorem sum_sphericalFunction_invTranspose (α : Fin n → ℂ) (d : ℕ) : ∑ i ∈ HermiteIndicesOfDegree v n d, iwasawaSphericalFunction α (invTranspose (hr i)) =
-    ∑ i ∈ HermiteIndicesOfDegree v n d, iwasawaSphericalFunction (fun a => (α a.rev)⁻¹) (hr i) := by
-  have e (h : GLv (Fin n) v) : invTranspose h = Jn n (Fv F v) * starGL h * Jn n (Fv F v) := by
-    rw [starGL_eq, ← mul_assoc, ← mul_assoc, Jn_mul_self_eq_one, one_mul, mul_assoc, Jn_mul_self_eq_one, mul_one]
-  have r := (isPhi_iwasawaSphericalFunction (F := F) (v := v) α).right
-  simp only [e, r _ Jn_mem_integralGL]
-  rw [sum_left (permutesCosets_hermiteIndicesOfDegree (v := v) d).star (fun k hk x => r k hk x) Jn_mem_integralGL]
-  simp only [sphericalFunction_starGL]
 end RankinSelbergTheory.E5
 end
 end
@@ -640,15 +632,9 @@ open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph Automorp
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Fv)
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F}
-theorem localInvTranspose_mul (a b : GLv (Fin n) v) : invTranspose (a * b) = invTranspose a * invTranspose b := Units.ext (by simp [invTranspose, Matrix.mul_inv_rev])
 theorem localInvTranspose_localInvTranspose (a : GLv (Fin n) v) : invTranspose (invTranspose a) = a := Units.ext (by simp [invTranspose])
-theorem localInvTranspose_inv (a : GLv (Fin n) v) : invTranspose a⁻¹ = (invTranspose a)⁻¹ := by
-  rw [eq_inv_iff_mul_eq_one, ← localInvTranspose_mul, inv_mul_cancel]; exact Units.ext (by simp [invTranspose])
 theorem invT_mem_integralGL_iff {k : GLv (Fin n) v} : invTranspose k ∈ IntegralGLSubgroup v (Fin n) ↔ k ∈ IntegralGLSubgroup v (Fin n) :=
   ⟨fun h => by simpa [localInvTranspose_localInvTranspose] using inverseTranspose_mem_integralGL₂ h, inverseTranspose_mem_integralGL₂⟩
-theorem PermutesCosets₂.iT {ι : Type} {X : Finset ι} {g : ι → GLv (Fin n) v} (h : PermutesCosets X g) : PermutesCosets X fun i => invTranspose (g i) := fun k hk => by
-  obtain ⟨σ, a, b⟩ := h (invTranspose k) (inverseTranspose_mem_integralGL₂ hk)
-  exact ⟨σ, a, fun i hi => by simpa [localInvTranspose_mul, localInvTranspose_inv, localInvTranspose_localInvTranspose] using inverseTranspose_mem_integralGL₂ (b i hi)⟩
 theorem fib_eq {f g : HermiteFormIndex n v → ℂ} (hf : Summable f) (hg : Summable g)
     (h : ∀ d, ∑ i ∈ HermiteIndicesOfDegree v n d, f i = ∑ i ∈ HermiteIndicesOfDegree v n d, g i) : ∑' i, f i = ∑' i, g i := by
   have k (f : HermiteFormIndex n v → ℂ) (hf : Summable f) : ∑' i, f i = ∑' d, ∑ i ∈ HermiteIndicesOfDegree v n d, f i := by
@@ -657,7 +643,6 @@ theorem fib_eq {f g : HermiteFormIndex n v → ℂ} (hf : Summable f) (hg : Summ
     rw [← Finset.tsum_subtype (HermiteIndicesOfDegree v n d) f]
     exact tsum_congr_set_coe f (by ext i; simp [mem_Id])
   rw [k f hf, k g hg]; simp only [h]
-theorem countable_HI : Countable (HermiteFormIndex n v) := inferInstance
 variable (π : Cusp F (Fin n)) {α : Fin n → ℂ} (hα : HeckeM (π.loc v) α) {φ} (hφ : φ ∈ π.1)
   (hK : ∀ k ∈ IntegralGLSubgroup v (Fin n), rt (finitePlaceEmbeddingGL v k) φ = φ) {C : ℝ} (hC : ∀ g, ‖φ g‖ ≤ C)
 include hα hφ hK hC
@@ -685,19 +670,6 @@ theorem exp_unr (X : ℂ) (h1 : ∀ a : Fin n, qv v ^ (n - 1 - (a : ℕ)) * ‖X
     simpa [dgr, Finset.prod_pow_eq_pow_sum] using this
   exact ⟨HermiteFormIndex n v, inferInstance, fun i => X ^ dgr i, hr, hasSum_Wu X, hs, le_rfl, fun k hk x => by
     simpa [rt] using congrFun (hK k hk) x, eig_gen π hα hφ hK hC (fun d => permutesCosets_hermiteIndicesOfDegree d) X (fun d => rfl) hs (sph_sum α X h2).2⟩
-theorem unramifiedDualKernel_expansion (X : ℂ) (h1 : ∀ a : Fin n, qv v ^ (n - 1 - (a : ℕ)) * ‖X‖ < 1)
-    (h2 : ∀ a : Fin n, qv v ^ (((n : ℝ) - 1) / 2) * ‖(α a.rev)⁻¹ * X‖ < 1) :
-    Exp v (fun x => UnramifiedKernel₂ v n X (invTranspose x)) (∑' i : HermiteFormIndex n v, ‖X ^ dgr i‖) φ
-      (∏ a : Fin n, (1 - ((qv v ^ (((n : ℝ) - 1) / 2) : ℝ) : ℂ) * ((α a.rev)⁻¹ * X))⁻¹) := by
-  have hs : Summable fun i : HermiteFormIndex n v => ‖X ^ dgr i‖ := by
-    have := (hasSum_HI (v := v) (fun _ => (‖X‖ : ℂ)) fun a => by simpa using h1 a).1
-    simpa [dgr, Finset.prod_pow_eq_pow_sum] using this
-  refine ⟨HermiteFormIndex n v, inferInstance, fun i => X ^ dgr i, fun i => invTranspose (hr i), fun x => ?_, hs, le_rfl, fun k hk x => by
-    simpa [rt] using congrFun (hK k hk) x, eig_gen π hα hφ hK hC (fun d => PermutesCosets₂.iT (permutesCosets_hermiteIndicesOfDegree d)) X (sum_sphericalFunction_invTranspose α) hs (sph_sum (v := v) _ X h2).2⟩
-  convert hasSum_Wu X (invTranspose x) using 2 with i
-  simp only []
-  congr 1; apply propext
-  rw [show (hr i)⁻¹ * invTranspose x = invTranspose ((invTranspose (hr i))⁻¹ * x) by rw [localInvTranspose_mul, localInvTranspose_inv, localInvTranspose_localInvTranspose], invT_mem_integralGL_iff]
 end RankinSelbergTheory.E5
 end
 end

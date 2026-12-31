@@ -700,9 +700,6 @@ theorem exists_adelicCongruenceGL_subset_of_nhds_one {U : Set (GL ι (Af F S0))}
         simpa using Set.mem_iInter.1 hx (Finsupp.single v k) v
       exact hU
   exact ⟨m, m.hasFiniteSupport, hm⟩
-theorem eventually_integralSp_of_isCompact {K : Set (FiniteAdelicSymplecticGroup F S0 n)} (hK : IsCompact K) :
-    ∀ᶠ v in cofinite, ∀ g ∈ K, spMap (finiteAdeleEval v) g ∈ Kv n v.1 :=
-  (eventually_integralMatrix_of_isCompact (hK.image continuous_subtype_val)).mono fun _ h g hg => mem_integralSp_iff.2 (h _ ⟨g, hg, rfl⟩)
 theorem eventually_integralGL_of_isCompact {K : Set (GL ι (Af F S0))} (hK : IsCompact K) :
     ∀ᶠ v in cofinite, ∀ g ∈ K, GeneralLinearGroup.map (finiteAdeleEval v) g ∈ IntegralGLSubgroup v.1 ι :=
   ((eventually_integralMatrix_of_isCompact (hK.image Units.continuous_val)).and
@@ -749,12 +746,6 @@ theorem continuous_finitePlaceEmbeddingGL (v : Pf F S0) : Continuous (localToFin
     by_cases h : v' = v
     · subst h; simp only [(finitePlaceEmbeddingGL_spec _ _).1]; exact continuous_id
     · simp only [(finitePlaceEmbeddingGL_spec _ _).2 v' h]; exact continuous_const
-theorem commute_finitePlaceEmbeddingGL {v v' : Pf F S0} (h : v ≠ v') (g : GL ι (Fv F v.1)) (g' : GL ι (Fv F v'.1)) :
-    Commute (localToFiniteAdelicGL₂ v g) (localToFiniteAdelicGL₂ v' g') := finiteAdelicGL_ext fun u => by
-  rw [map_mul, map_mul]
-  by_cases hu : u = v
-  · rw [(finitePlaceEmbeddingGL_spec v' g').2 u (hu ▸ h)]; simp
-  · rw [(finitePlaceEmbeddingGL_spec v g).2 u hu]; simp
 instance countable_symplectic : Countable (Sp n F) :=
   haveI : Countable (Mat n F) := inferInstanceAs (Countable (_ → _ → F))
   Subtype.countable
@@ -803,8 +794,6 @@ theorem disc_of_inter {X : Type} [TopologicalSpace X] [T1Space X] [WeaklyLocally
       ((h K hK).preimage Subtype.val_injective.injOn).subset fun x hx => ⟨hx, x.2⟩)
 instance discΓG : DiscreteTopology (ΓG (F := F) S0 n) := disc_of_inter fun _ => ΓG_inter
 instance discΓL : DiscreteTopology (ΓL F S0 ι) := disc_of_inter fun _ => ΓL_inter
-theorem ΓG_closed : IsClosed (ΓG S0 n : Set (GA F S0 n)) := Subgroup.isClosed_of_discrete
-theorem ΓL_closed : IsClosed (ΓL F S0 ι : Set (AdelicGL F S0 ι)) := Subgroup.isClosed_of_discrete
 end SymplecticTransfer
 end
 end

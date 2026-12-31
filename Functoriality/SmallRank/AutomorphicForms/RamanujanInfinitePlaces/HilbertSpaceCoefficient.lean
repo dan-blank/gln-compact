@@ -163,20 +163,6 @@ theorem archimedeanTemperedConverse_holds (hv : ∀ (𝕜 : Type) [RCLike 𝕜],
   obtain ⟨hR, hC⟩ := hh K m p m0 u
   exact ⟨fun w hw t => have ⟨D⟩ := hR ⟨w, hw⟩; GlobalToHilbertCoefficient.expR (hv ℝ) m0 u ⟨w, hw⟩ D (hc.1 w hw t D),
     fun w hw t => have ⟨D⟩ := hC ⟨w, hw⟩; GlobalToHilbertCoefficient.expC (hv ℂ) m0 u ⟨w, hw⟩ D (hc.2 w hw t D)⟩
-theorem cuspFormT4_of_convI_quarter_oneL2 (c : ArchimedeanTemperedConverse) (q : CyclicBaseChange.Quarter) (o : CyclicBaseChange.TemperedOfTemperedAtOnePlace) : CuspFormTheorems.T4 := fun F _ _ hF f hE => by
-  refine ⟨o F hF f hE, ?_⟩
-  intro ht v a hs z hz
-  obtain ⟨π, n, s, -⟩ := RamanujanSelberg.dnF F f
-  obtain ⟨f', n', s', i'⟩ := RamanujanSelberg.up F π
-  have of : RamanujanSelberg.IsVectorOf₂ f π := ⟨n.symm, hE.mono fun v ⟨a, h⟩ => by rw [(s v a h).2]; exact h⟩
-  have t : ∃ τ, CyclicBaseChange.IsTemperedAtInfinitePlace τ f'.φ := by
-    rcases ht with ⟨w, hw, t⟩ | ⟨w, hw, t⟩
-    · exact ⟨w.embedding, _, i' _, GlobalToHilbertCoefficient.halfR hw ((c F π f of).1 w hw t)⟩
-    · exact ⟨w.embedding, _, i' _, GlobalToHilbertCoefficient.halfC hw ((c F π f of).2 w hw t)⟩
-  have h' : RamanujanSelberg.Sat v f'.φ a := by
-    obtain ⟨p, e⟩ := s v a hs
-    rw [← e]; exact s' v p
-  exact q F hF f' (.inr t) v a h' z hz
 end CyclicBaseChange.V
 end
 end

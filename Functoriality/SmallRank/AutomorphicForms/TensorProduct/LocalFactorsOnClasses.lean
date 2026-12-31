@@ -169,9 +169,6 @@ def TensorCuspidalityTwoPrimes : Prop := ForallUnramifiedCM fun k _ _ => ∀ (u 
 def B7u : Prop := ForallUnramifiedCM fun k _ _ => ∀ (u : Pl k) (N : ℕ) a (A : Isob k) (τ : CF k) (z : ℂ), N.Prime → AIt u N a →
   τ.f.Unitary → localComponentClass τ.f u = tw (nu _ z) a → IsWeakTensorProduct₂ (dualI {τ}) {τ} A → Unit A
 def RkT : Prop := ∀ (k : Fld) [NumberField k] (X Z A : Isob k), IsWeakTensorProduct₂ X Z A → rank A = rank X * rank Z
-def TensorInfinitesimalCharacter₂ : Prop := ForallUnramifiedCM fun k _ _ => ∀ (n : ℕ) (l : ArithProgressionWeights k) (τ : Cusp k (Fin (2 * n + 1))) (τ' σ : CF k), (2 * n + 1).Prime →
-  τ.Unitary → τ.Wt (l.a n) → (∀ φ, 2 * (2 * n + 1) < l.st φ) → τ'.f.Unitary → σ.f.Unitary → IsWeakTensorProduct₂ {cfT τ} {τ'} {σ} →
-  ∀ φ, σ.f.inf φ = (τ.inf φ).bind fun p => (τ'.f.inf φ).map (p + ·)
 def TensorSameArchimedeanComponents : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (n r : ℕ) (hn : 0 < n) (hr : 0 < r) (Z : Isob k)
   (τ τ' : Cusp k (Fin n)) (σ σ' : Cusp k (Fin r)), Unit Z → τ.Unitary → τ'.Unitary → σ.Unitary → σ'.Unitary → RankinSelbergTheory.SameInf τ τ' →
   IsWeakTensorProduct₂ Z {cf τ hn} {cf σ hr} → IsWeakTensorProduct₂ Z {cf τ' hn} {cf σ' hr} → RankinSelbergTheory.SameInf σ σ'
@@ -271,9 +268,6 @@ def TensorCuspidalOfNoSelfTwist : Prop := ∀ (k : Fld) [NumberField k] [IsCMFie
   N.Prime → N ≠ 2 → Split u → AIt u N a → x.f.Unitary → Q.f.Unitary → localComponentClass Q.f u = tw (nu _ z) a → (x.f.loc u').Sph →
   Cu (localComponentClass Q.f u') → NoUnramifiedSelfTwist (localComponentClass Q.f u') → isobaricSupport A u' = (isobaricSupport {x} u').map (fun c => tw (cc c) (localComponentClass Q.f u')) → IsWeakTensorProduct₂ {x} {Q} A →
   ∃ σ : CF k, σ.f.Unitary ∧ A = {σ}
-def TensorProductSatakeForm : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (π₁ π₂ : CF k), Base k → π₁.f.Unitary → π₂.f.Unitary →
-  (∀ v, Split v ∨ ((π₁.f.loc v).Sph ∧ (π₂.f.loc v).Sph)) → ∃ B, rank B = π₁.rk * π₂.rk ∧ IsWeakTensorProduct₂ {π₁} {π₂} B ∧
-    ∀ v, PS (isobaricSupport {π₁} v) → PS (isobaricSupport {π₂} v) → isobaricSupport B v = (isobaricSupport {π₁} v).bind fun c => (isobaricSupport {π₂} v).map (tw (cc c))
 end AutomorphicTensorProduct
 end
 end
@@ -631,7 +625,6 @@ theorem gv_tw_cc_eq_mul {x : Pt} {e c : Cl x} (hc : Continuous (cc c)) (he : dm 
     gv x (tw (cc c) e) = gv x c * gv x e := by
   simp [gv, cc_tw hc (he ▸ one_pos : 0 < dm e), he]
 variable {k : Fld} [NumberField k]
-theorem ptV_place (v : Pl k) : (ptV k v).v = v := rfl
 theorem gv_ptV_ch_nu_eq_qv_cpow (v : Pl k) (w : ℂ) : gv (ptV k v) (ch (nu _ w)) = (SymplecticTransfer.qv v : ℂ) ^ (-w) := by
   rw [gv_ch_nu_eq_qv_cpow]; rfl
 theorem sph_data (I : In) (π : CF k) (v : Pl k) (hs : (π.f.loc v).Sph) :
@@ -795,7 +788,6 @@ theorem mu_bind (S : Multiset (Cl x)) (B : Cl x → Multiset (Cl y)) : mu (S.bin
 theorem mu_map (S : Multiset (Cl x)) (P : Cl x → Cl y) (h : ∀ a ∈ S, dm (P a) = dm a) : mu (S.map P) = mu S := by
   simp only [mu, Multiset.map_map, Function.comp_def]
   exact congrArg Multiset.sum (Multiset.map_congr rfl fun a m => by rw [h a m])
-theorem mu_single (a : Cl x) : mu {a} = dm a ^ 2 := by simp [mu]
 theorem pow_fix {G : Type*} [Monoid G] (P : G → Prop) (hmul : ∀ a b, P a → P b → P (a * b)) {χ : G} {d : ℕ}
     (hd : d.Prime) (hχ : χ ^ d = 1) {i : ℕ} (hi : χ ^ i ≠ 1) (hP : P (χ ^ i)) : P χ := by
   have hm : ∀ m : ℕ, P ((χ ^ i) ^ (m + 1)) := by
@@ -861,9 +853,6 @@ theorem lp_spec (G : GoodPsi x ψ) (h : 0 < dm a) (h' : 0 < dm b) (k : IsGeneric
     ∃ Pd ε, BaseChangeAndInduction.G.IsClassRankinSelbergData ψ a b (InverseLocalLPolynomial ψ a b) Pd ε := by
   obtain ⟨P, Pd, ε, d⟩ := BaseChangeAndInduction.G.exists_classRankinSelbergData G h h' k k'
   exact Classical.epsilon_spec (p := fun P => ∃ Pd ε, BaseChangeAndInduction.G.IsClassRankinSelbergData ψ a b P Pd ε) ⟨P, Pd, ε, d⟩
-theorem lp_eq (G : GoodPsi x ψ) (d : BaseChangeAndInduction.G.IsClassRankinSelbergData ψ a b P Pd ε) : InverseLocalLPolynomial ψ a b = P := by
-  obtain ⟨Pd', ε', d'⟩ := lp_spec G d.pos.1.1 d.pos.2.1 d.pos.1.2 d.pos.2.2
-  exact (BaseChangeAndInduction.G.uniq_aux G d' (.inl d)).1
 theorem lp_one (G : GoodPsi x ψ) (h : 0 < dm a) (h' : 0 < dm b) (k : IsGenericClass ψ a) (k' : IsGenericClass ψ b) :
     (InverseLocalLPolynomial ψ a b).eval 0 = 1 := let ⟨_, _, d⟩ := lp_spec G h h' k k'; d.one.1
 theorem ne_of_one (h : P.eval 0 = 1) : P ≠ 0 := by rintro rfl; simp at h

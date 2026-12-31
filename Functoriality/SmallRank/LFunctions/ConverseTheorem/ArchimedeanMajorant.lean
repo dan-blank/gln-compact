@@ -69,12 +69,8 @@ theorem continuous_expTorusCoordinate (a : Fin n) : Continuous fun y : Fin n →
   split_ifs
   · exact continuous_apply b
   · exact continuous_const
-theorem snoc_expTorusCoordinate_one (y : Fin n → ℝ) : (Fin.snoc (ee y) 1 : Fin (n + 1) → ℝ) = E y := funext fun i =>
-  Fin.lastCases (by simp [E_last]) (fun a => by simp [ee]) i
 def rr (d : Fin n → ℝ) (a : Fin n) : ℝ :=
   (Fin.snoc d 1 : Fin (n + 1) → ℝ) a.castSucc / (Fin.snoc d 1 : Fin (n + 1) → ℝ) a.succ
-theorem rr_ee_eq_exp (y : Fin n → ℝ) (a) : rr (ee y) a = Real.exp (y a) := by
-  rw [rr, snoc_expTorusCoordinate_one, E_step, mul_div_assoc, div_self (E_pos _ _).ne', mul_one]
 theorem rootRatio_expTorusCoordinate_mul (y d : Fin n → ℝ) (a) : rr (fun a => ee y a * d a) a = Real.exp (y a) * rr d a := by
   have e : (Fin.snoc (fun a => ee y a * d a) 1 : Fin (n + 1) → ℝ) = fun i => E y i * (Fin.snoc d 1 : Fin (n + 1) → ℝ) i :=
     funext fun i => Fin.lastCases (by simp [E_last]) (fun a => by simp [ee]) i

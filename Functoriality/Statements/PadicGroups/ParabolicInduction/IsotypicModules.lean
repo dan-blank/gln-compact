@@ -585,7 +585,6 @@ def localRightTranslationRep (v : Pl K) : Representation ℂ (GLv (Fin n) v) (Fa
   toFun g := AutomorphicRepresentationsGL.Loc.rtL (finitePlaceEmbeddingGL v g)
   map_one' := LinearMap.ext fun f => funext fun x => by simp [AutomorphicRepresentationsGL.Loc.rtL]
   map_mul' a b := LinearMap.ext fun f => funext fun x => by simp [AutomorphicRepresentationsGL.Loc.rtL, mul_assoc]
-theorem localRightTranslationRep_apply (g) (f : Fa K n) : localRightTranslationRep v g f = rt (finitePlaceEmbeddingGL v g) f := rfl
 theorem stable_of_operators_and_local_translates {W V S : Submodule ℂ (Fa K n)} (hW : IsAdelicLieCompactSubmodule W) (hV : IsAdelicLieCompactSubmodule V) (hWV : W ≤ V) (hsm : ∀ φ ∈ V, RankinSelbergTheory.Sm φ)
     (hop : ∀ o, IsLocalCommutingOperator W V v o → ∀ φ ∈ S, o φ ∈ S) (hrt : ∀ g, ∀ φ ∈ S, rt (finitePlaceEmbeddingGL v g) φ ∈ S) : IsAdelicLieCompactSubmodule S := by
   intro φ hφ

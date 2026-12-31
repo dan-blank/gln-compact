@@ -1,6 +1,4 @@
 import Mathlib
-import Functoriality.SmallRank.LFunctions.DedekindConjecture.Statement
-import Functoriality.SmallRank.LFunctions.DedekindConjecture.ZetaSeriesStatement
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.FormalEulerProduct
 section
 open Complex NumberField
@@ -523,42 +521,4 @@ theorem primePow : PrimePow := by
     exact hal
 
 end DedekindConjecture
-end
-section
-open NumberField
-
-namespace DedekindConjecture
-namespace bridge
-
-theorem zetaQ_eq_riemannZeta {s : ℂ} (hs : 1 < s.re) : DedekindStatement.riemannZetaSeries s = riemannZeta s := by
-  rw [zeta_eq_tsum_one_div_nat_add_one_cpow hs, DedekindStatement.riemannZetaSeries]
-  refine tsum_congr fun n => ?_
-  push_cast
-  rfl
-
-theorem zetaK_eq_dedekindZeta (K : Type) [Field K] [NumberField K] {s : ℂ} (hs : 1 < s.re) :
-    DedekindStatement.dedekindZetaSeries K s = dedekindZeta K s := by
-  have h0 : s ≠ 0 := fun h => by simp [h] at hs; linarith
-  have hsup : Function.support (ArtinSatoTate.FormalEulerProduct.hI K s) ⊆ {I : Ideal (𝓞 K) | I ≠ ⊥} := by
-    intro I hI hb
-    apply hI
-    have hb' : I = ⊥ := hb
-    simp [ArtinSatoTate.FormalEulerProduct.hI, hb', h0, Complex.zero_cpow]
-  rw [ArtinSatoTate.FormalEulerProduct.zeta_eq K hs, ← tsum_subtype_eq_of_support_subset hsup, DedekindStatement.dedekindZetaSeries]
-  refine tsum_congr fun I => ?_
-  have hc : Nat.card (𝓞 K ⧸ I.1) = Ideal.absNorm I.1 := by
-    rw [Ideal.absNorm_apply, Submodule.cardQuot_apply]
-  rw [ArtinSatoTate.FormalEulerProduct.hI, Complex.cpow_neg, one_div, hc]
-
-end bridge
-
-theorem dedekindStatement_of_dedekind (h : DedekindConjecture.Dedekind) : DedekindStatement.Dedekind := by
-  intro K _ _
-  obtain ⟨g, hg, he⟩ := h K
-  refine ⟨g, hg, fun s hs => ?_⟩
-  have hz : riemannZeta s ≠ 0 := riemannZeta_ne_zero_of_one_le_re hs.le
-  rw [bridge.zetaK_eq_dedekindZeta K hs, bridge.zetaQ_eq_riemannZeta hs, he s hs, mul_div_cancel_right₀ _ hz]
-
-end DedekindConjecture
-
 end

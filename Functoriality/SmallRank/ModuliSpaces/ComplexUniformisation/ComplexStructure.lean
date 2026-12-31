@@ -341,7 +341,6 @@ def archimedeanEmbeddingAddHom : (UnitaryLift.EvenUnitaryIndex 2 → F) →+ (In
   toFun := archimedeanEmbeddingVector₂
   map_zero' := by funext w i; simp [archimedeanEmbeddingVector₂]
   map_add' a b := by funext w i; simp [archimedeanEmbeddingVector₂]
-theorem archimedeanEmbeddingAddHom_apply (y : UnitaryLift.EvenUnitaryIndex 2 → F) : archimedeanEmbeddingAddHom y = archimedeanEmbeddingVector₂ y := rfl
 structure Torus (c : UnitarySimilitudeSetting F) (Z : UniformisedCompactification.Frame₃ F) (x : GUa F) where
   jR : (InfinitePlace F → UnitaryLift.EvenUnitaryIndex 2 → ℂ) ≃ₗ[ℝ] (Fin c.D.g → ℂ)
   hJ : ∀ v, jR (fun w => FrameComplexStructure₄ Z w *ᵥ v w) = -(I • jR v)

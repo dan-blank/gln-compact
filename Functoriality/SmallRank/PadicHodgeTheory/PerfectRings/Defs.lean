@@ -402,8 +402,6 @@ structure Split (R : Type) [CommRing R] : Prop where
         ∃ y : Spec S ⟶ U (k j), y ≫ u (k j) = Spec.map g
   sec' : ∀ (U : Scheme.{0}) (u : U ⟶ Spec (.of R)) [Etale u], Function.Surjective u →
     ∃ y : Spec (.of R) ⟶ U, y ≫ u = 𝟙 _
-def GenAll : Prop := ∀ (R : Type) [CommRing R] (w : R), IsAdicTotallyDisconnectedClosed w → Gen w
-def SplitAll : Prop := ∀ (R : Type) [CommRing R], IsExchangeRing R → IsAbsolutelyIntegrallyClosed₂ R → Split R
 structure LC (c : PerfectTestObject p) : Prop where
   spec : ∀ (S : Type) [CommRing S] (π : WittVector p c.T →+* S) (ι : Type) (z : ι → S) f q,
     c.Near π q (c.lc π z f) (z (f q))
@@ -1116,7 +1114,6 @@ def zOf (x : ∀ a, r'.X a ⟶ r.X a) (z₀ : r'.Z 0 ⟶ r.Z 0) (h₀ : r'.π 0 
 def Hom.mk' (x : ∀ a, r'.X a ⟶ r.X a) (z₀ : r'.Z 0 ⟶ r.Z 0) (h₀ : r'.π 0 ≫ z₀ = x 0 ≫ r.π 0)
     (h : ∀ a, r'.d a ≫ x a = x (a + 1) ≫ r.d a) : Hom r' r :=
   ⟨x, fun a => (zOf x z₀ h₀ h a).1, fun a => (zOf x z₀ h₀ h a).2, fun a => (step _ _ (zOf x z₀ h₀ h a).2).2⟩
-theorem Hom.mk'_z (x : ∀ a, r'.X a ⟶ r.X a) (z₀ h₀ h) : (Hom.mk' x z₀ h₀ h).z 0 = z₀ := rfl
 theorem Proj.hom (hp : r'.Proj) (z₀ : r'.Z 0 ⟶ r.Z 0) : ∃ φ : Hom r' r, φ.z 0 = z₀ := by
   have e : ∀ a (z : r'.Z a ⟶ r.Z a), ∃ x, r'.π a ≫ z = x ≫ r.π a := fun a z =>
     have := hp a; have : Epi (r.π a) := (r.ex a).epi_g
@@ -1171,33 +1168,8 @@ structure CoRes where
 namespace CoRes
 variable (s : CoRes C R) {s' : CoRes C R'}
 def d (a : ℕ) : s.I a ⟶ s.I (a + 1) := s.π a ≫ s.ι (a + 1)
-def coresolutionCouple (P : Fab C) : Couple.{2} R where
-  E q a := FunctorExtGroup P (s.Z a) q
-  A q a := FunctorExtGroup P (s.I a) q
-  r _ a := FunctorExtGroup.map (s.ι a)
-  s _ a := FunctorExtGroup.map (s.π a)
-  δ q a := FunctorExtGroup.δ (s.ex a) P q
-  exA q a := FunctorExtGroup.ex₂ (s.ex a) P q
-  exS q a := FunctorExtGroup.ex₃ (s.ex a) P q
-  exD q a := FunctorExtGroup.ex₁ (s.ex a) P q
-  inj a := FunctorExtGroup.inj₀ (s.ex a) P
-theorem coresolutionCouple_row_d (P : Fab C) (q a : ℕ) (x : FunctorExtGroup P (s.I a) q) :
-    ((s.coresolutionCouple P).row q).d a x = FunctorExtGroup.map (s.d a) x := (FunctorExtGroup.mapA_comp _ _ x).symm
 def wh (G : C' ⥤ C) : CoRes C' R :=
   ⟨fun a => G ⋙ s.I a, fun a => G ⋙ s.Z a, _, _, fun a => (s.ex a).wh G⟩
-def coresolutionCoupleRestrict (G : C' ⥤ C) (P : Fab C) :
-    Couple.Hom (RingHom.id R) (s.coresolutionCouple P) ((s.wh G).coresolutionCouple (G ⋙ P)) where
-  e _ _ := FunctorExtGroup.res G
-  f _ _ := FunctorExtGroup.res G
-  hr _ _ y := FunctorExtGroup.res_map G _ y
-  hs _ _ y := FunctorExtGroup.res_map G _ y
-  hδ _ a y := FunctorExtGroup.res_δ G (s.ex a) y
-def couplePullback {P P' : Fab C} (u : P' ⟶ P) : Couple.Hom (RingHom.id R) (s.coresolutionCouple P) (s.coresolutionCouple P') where
-  e _ _ := FunctorExtGroup.pb u
-  f _ _ := FunctorExtGroup.pb u
-  hr _ _ y := (FunctorExtGroup.map_pre _ _ _ y).symm
-  hs _ _ y := (FunctorExtGroup.map_pre _ _ _ y).symm
-  hδ _ a y := (FunctorExtGroup.δ_pre (s.ex a) _ _ y).symm
 structure Hom (σ : R →+* R') (s : CoRes C R) (s' : CoRes C R') where
   i : ∀ a, (ab R).obj (s.I a) ⟶ (ab R').obj (s'.I a)
   z : ∀ a, (ab R).obj (s.Z a) ⟶ (ab R').obj (s'.Z a)
@@ -1206,44 +1178,7 @@ structure Hom (σ : R →+* R') (s : CoRes C R) (s' : CoRes C R') where
   hι : ∀ a, z a ≫ (ab R').map (s'.ι a) = (ab R).map (s.ι a) ≫ i a
   hπ : ∀ a, i a ≫ (ab R').map (s'.π a) = (ab R).map (s.π a) ≫ z (a + 1)
 variable {s}
-def Hom.coresolutionCoupleMap {σ : R →+* R'} (φ : Hom σ s s') (P : Fab C) : Couple.Hom σ (s.coresolutionCouple P) (s'.coresolutionCouple P) where
-  e _ a := FunctorExtGroup.semilinearMap₂ _ (φ.sz a)
-  f _ a := FunctorExtGroup.semilinearMap₂ _ (φ.si a)
-  hr q a y := (post_post (P := P) y _ _).trans ((congrArg (fun u => Ext.comp (X := P) y (Ext.mk₀ u)
-    (add_zero q)) (φ.hι a).symm).trans (post_post (P := P) y _ _).symm)
-  hs q a y := (post_post (P := P) y _ _).trans ((congrArg (fun u => Ext.comp (X := P) y (Ext.mk₀ u)
-    (add_zero q)) (φ.hπ a).symm).trans (post_post (P := P) y _ _).symm)
-  hδ _ a y := FunctorShortExact.nat (s.ex a) (s'.ex a) _ _ _ (φ.hι a) (φ.hπ a) y
 end CoRes
-def objectwiseModuleKernel {F F' : C ⥤ ModuleCat.{0} R} (f : F ⟶ F') : C ⥤ ModuleCat.{0} R where
-  obj c := ModuleCat.of R (LinearMap.ker (f.app c).hom)
-  map u := ModuleCat.ofHom (((F.map u).hom.domRestrict _).codRestrict _ fun x => by
-    change f.app _ (F.map u x.1) = 0
-    rw [NatTrans.naturality_apply, show f.app _ x.1 = 0 from x.2, map_zero])
-  map_id c := by ext x; simp
-  map_comp u v := by ext x; simp
-def kerMι {F F' : C ⥤ ModuleCat.{0} R} (f : F ⟶ F') : objectwiseModuleKernel f ⟶ F where
-  app c := ModuleCat.ofHom (Submodule.subtype _)
-def objectwiseModuleKernelLift {F F' Q : C ⥤ ModuleCat.{0} R} (f : F ⟶ F') (g : Q ⟶ F)
-    (h : ∀ c x, f.app c (g.app c x) = 0) : Q ⟶ objectwiseModuleKernel f where
-  app c := ModuleCat.ofHom ((g.app c).hom.codRestrict _ (h c))
-  naturality _ _ u := by ext x; exact Subtype.ext (NatTrans.naturality_apply g u x)
-def CoRes.coresolutionOfComplex (F : C ⥤ ModuleCat.{0} R) (I : ℕ → C ⥤ ModuleCat.{0} R) (η : F ⟶ I 0)
-    (d : ∀ a, I a ⟶ I (a + 1)) (hη : ∀ c, Injective (η.app c))
-    (h0 : ∀ c, Exact (η.app c) ((d 0).app c))
-    (h : ∀ a c, Exact ((d a).app c) ((d (a + 1)).app c)) : CoRes C R where
-  I := I
-  Z a := match a with | 0 => F | a + 1 => objectwiseModuleKernel (d (a + 1))
-  ι a := match a with | 0 => η | a + 1 => kerMι _
-  π a := objectwiseModuleKernelLift _ (d a) fun c => (h a c).apply_apply_eq_zero
-  ex a := match a with
-    | 0 => ⟨hη, fun c y => Subtype.ext_iff.trans (h0 c y),
-        fun c y => ((h 0 c y.1).1 y.2).imp fun _ e => Subtype.ext e⟩
-    | a + 1 => ⟨fun _ => Subtype.val_injective, fun _ y => Subtype.ext_iff.trans
-        ⟨fun e => ⟨⟨y, e⟩, rfl⟩, by rintro ⟨z, rfl⟩; exact z.2⟩,
-        fun c y => ((h (a + 1) c y.1).1 y.2).imp fun _ e => Subtype.ext e⟩
-theorem CoRes.coresolutionOfComplex_d (F : C ⥤ ModuleCat.{0} R) (I η d hη h0 h) (a : ℕ) :
-    (CoRes.coresolutionOfComplex F I η d hη h0 h).d a = d a := rfl
 end
 end PerfectRingCohomology
 end
@@ -1516,8 +1451,6 @@ structure Pf.Closed (P : ∀ {B B' : Pf p}, (B ⟶ B') → Prop) : Prop where
 
 namespace D
 variable (p)
-def Col : Prop := HasColimits (Pf p) ∧ PreservesColimitsOfShape WalkingSpan (Pf.U p) ∧
-  PreservesFilteredColimits (Pf.U p)
 def RatPush : Prop := ∀ {B B' C C' : Pf p} {a : B ⟶ B'} {f : B ⟶ C} {g : B' ⟶ C'} {a' : C ⟶ C'}
   {R : Set (B.T × B.T)}, IsPushout a f g a' → Pf.IsRat a R → Pf.IsRat a' (Prod.map f.f f.f '' R)
 def MayerVietoris₄ : Prop := ∀ (B : Pf p) (L : B.LaurentCoverData) (x : Fl p), nF x < 1 → Pf.AlmostExact L.a1 L.a2 L.b1 L.b2 x

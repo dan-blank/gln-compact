@@ -258,8 +258,6 @@ def RowCongruenceSubgroup (T : Set (Fin 2)) (N : ℕ) (v : Pl F) : Subgroup (GL 
     rw [norm_mul]
     exact (mul_le_of_le_one_right (norm_nonneg _) ((mem_integralGLSubgroup.1 ha.1).2 k j)).trans (ha.2 i hi k)⟩
 variable {T : Set (Fin 2)} {N : ℕ}
-theorem mem_Kl {v : Pl F} {g} : g ∈ RowCongruenceSubgroup T N v ↔
-    g ∈ IntegralGLSubgroup v (Fin 2) ∧ ∀ i ∈ T, ∀ j, ‖(g.val - 1) i j‖ ≤ ‖(N : Fv F v)‖ := Iff.rfl
 theorem Kl_open (hN : N ≠ 0) (v : Pl F) : IsOpen (RowCongruenceSubgroup T N v : Set (GL (Fin 2) (Fv F v))) := by
   refine Subgroup.isOpen_of_mem_nhds _ (g := 1) ?_
   have h : ∀ i j, ∀ᶠ g : GL (Fin 2) (Fv F v) in 𝓝 1, ‖(g.val - 1) i j‖ ≤ ‖(N : Fv F v)‖ := fun i j =>
@@ -584,7 +582,6 @@ def integralMatrixToGL (δ : SL(2, ℤ)) : GL (Fin 2) A :=
 theorem iz_val_eq_intCast (δ : SL(2, ℤ)) :
     (integralMatrixToGL A δ).val = !![((δ 0 0 : ℤ) : A), (δ 0 1 : ℤ); (δ 1 0 : ℤ), (δ 1 1 : ℤ)] := by
   ext a b; fin_cases a <;> fin_cases b <;> rfl
-theorem integralEmbedding_inv (δ : SL(2, ℤ)) : integralMatrixToGL A δ⁻¹ = (integralMatrixToGL A δ)⁻¹ := by rw [integralMatrixToGL, map_inv, map_inv]; rfl
 theorem mapGL_map (f : A →+* B) (δ : SL(2, ℤ)) :
     GeneralLinearGroup.map f (integralMatrixToGL A δ) = integralMatrixToGL B δ :=
   Units.ext (by ext a b; exact map_intCast f _)
@@ -818,29 +815,6 @@ theorem ad_hecke (hF : IsRat F) (h0 : N ≠ 0) {χ} (hf : IsMaassCuspFormGamma0 
     obtain ⟨β, hβ⟩ := bwd hp hv ho hN c d hF (g := γ * G) (by rwa [mul_assoc])
     exact ⟨rationalToAdelicGL₃ β * γ, mul_mem (mem_ΓL.2 ⟨_, rfl⟩) hγ, by rwa [mul_assoc]⟩
 end hecke
-theorem ramOf : RamOf := by
-  intro G RC N χ lam f p hp a h0 hpN hf ha
-  obtain ⟨v, v₀, hne, hv, ho, hN⟩ := (stArith.2 _ stArith.1).2.2 p hp
-  obtain ⟨w⟩ : Nonempty (InfinitePlace RatAsTotallyRealField.K) := inferInstance
-  obtain ⟨δ, c, d⟩ := exists_delta hp hpN
-  have hi := inv_of (S0 := {v₀}) (w := w) stArith stArith.1 (lev_one h0) hf.toIsMaass
-  let v' : Pf RatAsTotallyRealField.K {v₀} := ⟨v, by simpa using hne⟩
-  have b := bound_of_adelic G RC hp v' hv
-    (cb2 (w := w) stArith stCuspQ stArith.1 (lev_one h0) hf.toIsMaass)
-    (ad_ne stArith stArith.1 (lev_one h0) hf.toIsMaass) (KlA {v₀} {1} N) (isOpen_adelicLevelSubgroup h0)
-    (fun l hl y hy => funext fun g => (ad_lift hi hy g.1).trans
-      (ad_right hi (one_prod_mem_positiveLevelSubgroup hl) (by rw [rR_one_prod_eq_one, one_smul]) _))
-    (fun k hk => mem_adelicLevelSubgroup.2 fun u => by
-      by_cases e : u = v'
-      · subst e; rw [(finitePlaceEmbeddingGL_spec _ k).1]; exact Kl_unr (hN N hpN) hk
-      · rw [(finitePlaceEmbeddingGL_spec v' k).2 u e]; exact one_mem _)
-    (Real.sqrt p * a) fun y hy => funext fun g => by
-      rw [Finset.sum_apply]
-      exact (Finset.sum_congr rfl fun i _ => ad_lift hi (hy i) g.1).trans
-        (ad_hecke hp (v := v') hv ho (hN N hpN) c d stArith.1 h0 hf ha g.1)
-  have s : 0 < Real.sqrt p := Real.sqrt_pos.2 (by exact_mod_cast hp.pos)
-  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg s.le, mul_comm] at b
-  exact le_of_mul_le_mul_right b s
 theorem selOf : SelOf := selOf_of stArith
 end MaassForm
 end

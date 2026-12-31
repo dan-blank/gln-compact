@@ -24,95 +24,6 @@ open AutomorphyLifting.E.CMTypeTargetWeight (exists_isPlaceCMType_of_split isPla
 open PolarisedDeformation.mh1 AutomorphyLifting.LiftingFieldLattice
 variable {l n : ℕ} [Fact l.Prime]
 
-lemma two_of {K : Fld} [NumberField K] [IsCMField K] {g h : G} (hg : g ∈ Gal (kp K)) (hh : h ∈ Gal (kp K))
-    (gn : g ∉ Gal K) (hn : h ∉ Gal K) : g * h ∈ Gal K := by
-  have i2 := kb.maximalReal_eq_maximalReal K ▸ AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces.relIndex_gal_realSubfield_eq_two K
-  exact (Subgroup.mul_mem_iff_of_index_two (H := (Gal K).subgroupOf (Gal (kp K))) i2
-    (a := ⟨g, hg⟩) (b := ⟨h, hh⟩)).2 (iff_of_false gn hn)
-
-theorem polarized_of_attached_conjSelfDual (gl : BaseChangeAndInduction.Glob) {K : Fld} [NumberField K] {a : Cusp K (Fin n)} (hn : 0 < n) (cs : IsUnitaryConjSelfDual a)
-    {ι : Ql l ≃+* ℂ} {R : Rep n (Ol l)} (h : IsAttachedHalfExponent a ι (hf n) R) : Pol (kp K) K (eps l) (gen R) := by
-  obtain ⟨u, ic, hcc⟩ := cs
-  obtain ⟨c₀, hc⟩ := ka.exists_conj
-  have m0 : c₀ ∈ Gal (kp K) := PolarisedDeformation.kb.conj_mem hc
-  have n0 : c₀ ∉ Gal K := AutomorphyLifting.E.GaloisAscentSplitSquares.conj_not hc
-  have KK : Gal K ≤ Gal (kp K) := Gal_anti (kb.maximalReal_eq_maximalReal K ▸ AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces.maximalRealSubfield_le₃ K)
-  have nor : ∀ g ∈ Gal (kp K), ∀ x ∈ Gal K, g * x * g⁻¹ ∈ Gal K := fun g hg x hx => by
-    by_cases a' : g ∈ Gal K
-    · exact mul_mem (mul_mem a' hx) (inv_mem a')
-    · refine two_of (mul_mem hg (KK hx)) (inv_mem hg) (fun z => a' ?_) (fun z => a' (by simpa using inv_mem z))
-      simpa using mul_mem z (inv_mem hx)
-  have hsk : ∀ g, g ∈ Gal K ↔ c₀ * g * c₀⁻¹ ∈ Gal K := fun g => ⟨nor c₀ m0 g, fun hg => by
-    have := nor c₀⁻¹ (inv_mem m0) _ hg
-    simpa [mul_assoc] using this⟩
-  set cc : K ≃+* K := (IsCMField.complexConj K).toRingEquiv
-  have hres : ∀ x : K, ((cc x : K) : Qb) = c₀ x := fun x => AutomorphicRepresentationsGL.La.cc_eq hc x
-  obtain ⟨rr, -, f⟩ := AutomorphyLifting.E.HalfExponentFrobenius.isAttachedHalfExponent_iff_hasFr.1 h
-  have F := AutomorphicRepresentationsGL.GaloisRepresentationBasics.frOps n l K ι (gen R) (AutomorphyLifting.E.HalfExponentFrobenius.tF a (hf n)) inferInstance (AutomorphicRepresentationsGL.isRep_genericFibre rr) f
-  have fc := F.2.2.2.2.2.1 c₀ hsk
-  have A4 := AutomorphicRepresentationsGL.GaloisRepresentationBasics.ae_smul (AutomorphicRepresentationsGL.GaloisRepresentationBasics.cof_ae inferInstance (BaseChangeAndInduction.eventually_isobaricSatake_conj gl {AutomorphicTensorProduct.cf a hn} cc)) c₀
-  have A5 := AutomorphicRepresentationsGL.GaloisRepresentationBasics.cof_ae inferInstance (BaseChangeAndInduction.ae_dual gl {AutomorphicTensorProduct.cf a hn})
-  have key4 : ∀ v w : AutomorphicTensorProduct.Pl K, AutomorphicTensorProduct.below cc.toRingHom w = v →
-      AutomorphicTensorProduct.satI (BaseChangeAndInduction.cjI cc {AutomorphicTensorProduct.cf a hn}) (AutomorphicTensorProduct.below cc.toRingHom w) = AutomorphicTensorProduct.satI {AutomorphicTensorProduct.cf a hn} w →
-      AutomorphicTensorProduct.sat ((a.cj cc).loc v) = AutomorphicTensorProduct.sat (a.loc w) := by
-    rintro v w rfl h; simpa [AutomorphicTensorProduct.satI, BaseChangeAndInduction.cjI] using h
-  have key5 : ∀ v : AutomorphicTensorProduct.Pl K, AutomorphicTensorProduct.satI (AutomorphicTensorProduct.dualI {AutomorphicTensorProduct.cf a hn}) v = (AutomorphicTensorProduct.satI {AutomorphicTensorProduct.cf a hn} v).map (·⁻¹) →
-      AutomorphicTensorProduct.sat (a.dual.loc v) = (AutomorphicTensorProduct.sat (a.loc v)).map (·⁻¹) := by
-    intro v h; simpa [AutomorphicTensorProduct.satI, AutomorphicTensorProduct.dualI] using h
-  have key : ∀ g ∈ Gal K, eps l g ^ (n - 1) * (gen R (c₀ * g * c₀⁻¹)).val.trace = (gen R g⁻¹).val.trace := by
-    intro g hg
-    refine AutomorphicRepresentationsGL.GaloisRepresentationBasics.dense_frob ka.cheb inferInstance
-      (f := fun g => eps l g ^ (n - 1) * (gen R (c₀ * g * c₀⁻¹)).val.trace) (f' := fun g => (gen R g⁻¹).val.trace)
-      (((GaloisComparison.eps_cont l).continuousOn.pow _).mul (continuous_id.matrix_trace.comp_continuousOn
-        ((AutomorphicRepresentationsGL.isRep_genericFibre rr).2.comp ((continuous_const.mul continuous_id).mul continuous_const).continuousOn
-          fun g hg => (hsk g).1 hg)))
-      (continuous_id.matrix_trace.comp_continuousOn ((AutomorphicRepresentationsGL.isRep_genericFibre rr).2.comp continuous_inv.continuousOn
-        fun g hg => inv_mem hg)) ?_ hg
-    refine AutomorphicRepresentationsGL.GaloisRepresentationBasics.ae_mono (AutomorphicRepresentationsGL.GaloisRepresentationBasics.ae_and (AutomorphicRepresentationsGL.GaloisRepresentationBasics.ae_and (AutomorphicRepresentationsGL.GaloisRepresentationBasics.ae_and f fc) (AutomorphicRepresentationsGL.GaloisRepresentationBasics.ae_and A4 A5))
-      (AutomorphicRepresentationsGL.GaloisRepresentationBasics.ae_l (l := l))) fun P m H φ hφ => ?_
-    obtain ⟨⟨⟨⟨-, f1⟩, ⟨-, f2⟩⟩, ⟨a4, a5⟩⟩, nl⟩ := H
-    have := m
-    have e4 := key4 _ _ (ka.below_pt hres P m) (a4 (WeilDeligneTheory.smul_max m c₀))
-    have e5 := key5 _ (a5 m)
-    have es : AutomorphicTensorProduct.sat (a.loc (pt K (c₀ • P) (WeilDeligneTheory.smul_max m c₀)).v) = (AutomorphicTensorProduct.sat (a.loc (pt K P m).v)).map (·⁻¹) := by
-      rw [← e4, show a.cj cc = a.dual from hcc, e5]
-    have g1 := f1 φ hφ
-    have g2 := f2 φ hφ
-    have t2 := ka.trace_pow_eq_sum_of_charpoly ι.toRingHom g2 1
-    rw [← Matrix.charpoly_map] at g1
-    have hi : ((gen R φ⁻¹).val.map ι) * ((gen R φ).val.map ι) = 1 := by
-      rw [← Matrix.map_mul, ← Units.val_mul, ← rr.1.gen _ (inv_mem hφ.1) _ hφ.1, inv_mul_cancel,
-        (rr.1.gen).one, Units.val_one, Matrix.map_one _ (map_zero _) (map_one _)]
-    have t1 := ka.tr_pol (AutomorphicRepresentationsGL.GaloisRepresentationBasics.charpoly_inv₂ g1 hi) 1
-    have hw : φ⁻¹ ∈ WeilDeligneTheory.WW K P := inv_mem (WeilDeligneTheory.mem_weilGroup_of_isFrob hφ)
-    have ep : eps l φ⁻¹ = ((GaloisComparison.qq K P : Ql l))⁻¹ := by
-      rw [WeilDeligneTheory.eps_W nl hw, WeilDeligneTheory.deg_inv (WeilDeligneTheory.mem_weilGroup_of_isFrob hφ), WeilDeligneTheory.deg_frob hφ, zpow_neg_one]
-    have hq : GaloisComparison.qq K (c₀ • P) = GaloisComparison.qq K P := AutomorphicRepresentationsGL.GaloisRepresentationBasics.Tr.qq hsk P
-    have q0 : (GaloisComparison.qq K P : ℂ) ≠ 0 := by exact_mod_cast (zero_lt_one.trans (WeilDeligneTheory.one_lt_residueCard₁₃ K P)).ne'
-    simp only [AutomorphyLifting.E.HalfExponentFrobenius.tF, m, WeilDeligneTheory.smul_max m c₀, dite_true, hq, es, pow_one] at t1 t2
-    have t3 : ι.toRingHom (gen R φ).val.trace = ((gen R φ).val.map ι).trace := by
-      rw [AddMonoidHom.map_trace]
-      rfl
-    apply ι.injective
-    show ι (eps l φ⁻¹ ^ (n - 1) * (gen R (c₀ * φ⁻¹ * c₀⁻¹)).val.trace) = ι (gen R φ⁻¹⁻¹).val.trace
-    rw [inv_inv, map_mul, map_pow, ep, map_inv₀, map_natCast]
-    change _ * ι.toRingHom _ = ι.toRingHom _
-    rw [t2, t3, t1]
-    simp only [Multiset.map_map, Function.comp_def]
-    rw [← Multiset.sum_map_mul_left]
-    refine congrArg _ (Multiset.map_congr rfl fun x _ => ?_)
-    have e := half_id q0 (n - 1) x
-    rw [← e, inv_pow, mul_comm ((_ : ℂ)⁻¹) (_ * (_ : ℂ) ^ (n - 1)), mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ q0), mul_one]
-  intro s hs sn g hg
-  have hh : c₀⁻¹ * s ∈ Gal K := two_of (inv_mem m0) hs (fun z => n0 (by simpa using inv_mem z)) sn
-  have e1 : s * g * s⁻¹ = c₀ * ((c₀⁻¹ * s) * g * (c₀⁻¹ * s)⁻¹) * c₀⁻¹ := by group
-  have e2 : eps l ((c₀⁻¹ * s) * g * (c₀⁻¹ * s)⁻¹) = eps l g := by
-    rw [GaloisComparison.eps_mul, GaloisComparison.eps_mul, mul_comm, ← mul_assoc, ← GaloisComparison.eps_mul, inv_mul_cancel, GaloisComparison.eps_one, one_mul]
-  have := key _ (nor _ (KK hh) _ hg)
-  rw [e2, ← e1, show ((c₀⁻¹ * s) * g * (c₀⁻¹ * s)⁻¹)⁻¹ = (c₀⁻¹ * s) * g⁻¹ * (c₀⁻¹ * s)⁻¹ by group,
-    hu.tr_conj rr.1 hh (inv_mem hg)] at this
-  exact this
-
 theorem core (hW : AutomorphyLifting.E.JacobiSumWeightsMetabelianRigidity) (hIw : AutomorphyLifting.T.PotentiallyIwahoriLevel) (hB : AutomorphyLifting.T.BfF) (hT : AutomorphyLifting.T.Tow) (hAt : AutomorphyLifting.E.At) (hUp : PolarisedDeformation.K.Up)
     (hLo : PolarisedDeformation.K.Lo) (hK : PolarisedDeformation.K.Kill) (hFl : PolarisedDeformation.K.Fl) (hIm : PolarisedDeformation.H.ImUp) {K N₀ : Fld} [NumberField K]
     (ι : Ql l ≃+* ℂ) (π : Cusp K (Fin 2)) (r : Rep 2 (Ol l)) (B' : Finset ℕ) (fN₀ : FiniteDimensional ℚ N₀)
@@ -200,31 +111,5 @@ theorem core (hW : AutomorphyLifting.E.JacobiSumWeightsMetabelianRigidity) (hIw 
   have oB' : ¬ Off B P := fun z => o (oB z).2
   exact (loc_mono le23).trans (((tb P m oB').2).trans (Gal_anti N0N))
 end TotallyRealModularity.H.n
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
-open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
-
-noncomputable section
-namespace TotallyRealModularity.H
-
-theorem knF (gl : BaseChangeAndInduction.Glob) (hU : AutomorphyLifting.E.T.UpF) (hW : AutomorphyLifting.E.JacobiSumWeightsMetabelianRigidity) (hIw : AutomorphyLifting.T.PotentiallyIwahoriLevel) (hB : AutomorphyLifting.T.BfF) (hT : AutomorphyLifting.T.Tow)
-    (hAt : AutomorphyLifting.E.At) (hUp : PolarisedDeformation.K.Up) (hLo : PolarisedDeformation.K.Lo) (hK : PolarisedDeformation.K.Kill) (hFl : PolarisedDeformation.K.Fl) (hIm : PolarisedDeformation.H.ImUp) : KnF := by
-  intro l _ L N₀ _ _ ι ρb B l2 ⟨π₀, r₀, c₀, ra₀, at₀, iso₀⟩ big fN₀
-  obtain ⟨B₁, h₁⟩ := at₀.2
-  have LL : AutomorphyLifting.IsPolarisedLift L r₀ r₀ := ⟨at₀.1, n.polarized_of_attached_conjSelfDual gl (by norm_num) c₀ at₀, iso₀.symm.trans iso₀,
-    ⟨B₁, fun P m o => (h₁ P m o).2.1⟩, AutomorphyLifting.CrystallineTwistWeights.big_iso iso₀ big⟩
-  obtain ⟨B₀, hB₀⟩ := hU l 2 L ι π₀ r₀ r₀ (by norm_num) c₀ ra₀ at₀ LL
-  obtain ⟨Q, hQ, -⟩ := TotallyRealFunctoriality.v4 L B₀ (.inr inferInstance)
-  obtain ⟨fK, LK, lf, -, π, cπ, ra, att, -, -⟩ := hB₀ Q hQ
-  obtain ⟨K₃, nK, Φ, π₄, r₃, le, bf, cmt, c, inf, sph, at', iso, big₃, fin⟩ :=
-    n.core hW hIw hB hT hAt hUp hLo hK hFl hIm ι π r₀ B fN₀ fK cπ ra att lf
-  have i₀ : AutomorphyLiftingStatement.Iso (Gal K₃) ρb (red r₀) := iso₀.mono (Gal_anti (LK.trans le))
-  exact ⟨K₃, nK, Φ, 0, π₄, r₃, LK.trans le, PolarisedDeformation.mh1.maximalReal_mono (LK.trans le), bf, cmt, c, inf, sph, at',
-    i₀.trans iso, AutomorphyLifting.CrystallineTwistWeights.big_iso i₀.symm big₃, fin⟩
-end TotallyRealModularity.H
 end
 end

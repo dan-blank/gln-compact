@@ -77,7 +77,6 @@ theorem ev_refl {p : ℂ → Prop} (h : ∀ᶠ u in codiscrete ℂ, p u) : ∀�
       simp only [Set.mem_compl_iff, Set.mem_singleton_iff, sub_right_inj]
       exact hs
   exact ht.eventually (h (1 - z))
-theorem eqM_one_sub {f g : ℂ → ℂ} (h : MeromorphicEq f g) : MeromorphicEq (fun s => f (1 - s)) fun s => g (1 - s) := ev_refl h
 theorem finprod_mprod {ι α : Type*} (ps : Multiset ι) (f : ι → α → ℂ) (hf : ∀ p ∈ ps, (Function.mulSupport (f p)).Finite) :
     (ps.map fun p => ∏ᶠ v, f p v).prod = ∏ᶠ v, (ps.map fun p => f p v).prod ∧
       (Function.mulSupport fun v => (ps.map fun p => f p v).prod).Finite := by
@@ -121,8 +120,6 @@ theorem prod_product {α β M : Type*} [CommMonoid M] (s : Multiset α) (t : Mul
   induction s using Multiset.induction_on with
   | empty => simp
   | cons a s ih => simp [Multiset.cons_product, ih, Multiset.map_map, Function.comp_def]
-theorem mem_product' {α β : Type*} {s : Multiset α} {t : Multiset β} {p : α × β} :
-    p ∈ s ×ˢ t ↔ p.1 ∈ s ∧ p.2 ∈ t := Multiset.mem_product
 variable {k : Fld} [NumberField k]
 theorem loc_pack [Fact CharCusp] (I : In) (hC : IrreducibleProductProperties) {X Z A : Isob k} {τ : CF k} {μ : Hecke k} {v : Pl k}
     (hX : Unit X) (hsX : SphI X v) (hE : Exact1 A Z τ v) {c : ℂ} (hc : c ≠ 0)
@@ -589,8 +586,6 @@ end
 section
 namespace AutomorphicTensorProduct
 theorem tens_ (I : In) (hA : GenericClassSegments) (hB : SegmentPairLFactors) (hC : IrreducibleProductProperties) (hG : UnitaryCuspSmallCentres) : Tens := TensorLocalData.tens I hA hB hC hG
-theorem exactOf (I : In) (hC : IrreducibleProductProperties) (hG : UnitaryCuspSmallCentres) : ExactOf := TensorLocalData.exactOf I hC hG
-theorem sphOf (I : In) (hA : GenericClassSegments) (hB : SegmentPairLFactors) (hC : IrreducibleProductProperties) (hG : UnitaryCuspSmallCentres) : SphOf := TensorLocalData.sphOf I hA hB hC hG
 end AutomorphicTensorProduct
 end
 section

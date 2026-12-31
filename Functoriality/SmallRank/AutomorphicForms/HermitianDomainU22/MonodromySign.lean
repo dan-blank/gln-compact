@@ -204,11 +204,6 @@ theorem schwarzMatrixBall_of_offDiagonal {F : Type} [Field F] [NumberField F] [I
 
 end MonodromyMajorant
 
-open MonodromyMajorant in
-theorem MonodromyMajorant.discMonodromy_of_majorantPosDef (F : Type) [Field F] [NumberField F] [IsCMField F] (hO : SchwarzOffDiagonal F) (hM : MajorantPosDef₂)
-    (hN : MonodromyLogSquareZero F) (hB : MonodromySignSemidefinite F) (hT : TrivialMonodromyLimitFrame F) : DiscMonodromyDichotomy₂ F :=
-  discMonodromy_of_trace_integral (schwarzMatrixBall_of_offDiagonal hM hO) (trInt F) hN (pos_of_sign hB) hT
-
 end UniformisedCompactification
 end
 end
@@ -230,11 +225,6 @@ theorem iso_plane (x : RankFourIndex → ℂ) (hx : ∀ i, x (Sum.inr i) = 0) : 
 theorem pair_mv {m : Type} [Fintype m] (A : Matrix RankFourIndex m ℂ) (x : RankFourIndex → ℂ) (c : m → ℂ) :
     star x ⬝ᵥ (A *ᵥ c) = star (Aᴴ *ᵥ x) ⬝ᵥ c := by
   rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose, Matrix.dotProduct_mulVec]
-
-theorem pair_mv' {m : Type} [Fintype m] (A : Matrix m RankFourIndex ℂ) (x : m → ℂ) (c : RankFourIndex → ℂ) :
-    star x ⬝ᵥ (A *ᵥ c) = star (Aᴴ *ᵥ x) ⬝ᵥ c := by
-  rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose, Matrix.dotProduct_mulVec]
-
 
 theorem splitForm_frame_mulVec (z : Matrix RankFourIndex (Fin 2) ℂ) (c : Fin 2 → ℂ) :
     star (z *ᵥ c) ⬝ᵥ (Sfm ℂ *ᵥ (z *ᵥ c)) = star c ⬝ᵥ ((zᴴ * Sfm ℂ * z) *ᵥ c) := by
@@ -480,8 +470,6 @@ theorem pairing_smul_right₂ (α : ℂ) (y z : RankFourIndex → ℂ) : prS y (
   simp [prS, mulVec_smul, dotProduct_smul, smul_eq_mul]
 
 theorem pairing_zero_right₄ (y : RankFourIndex → ℂ) : prS y 0 = 0 := by simp [prS]
-
-theorem pairing_zero_left₆ (y : RankFourIndex → ℂ) : prS 0 y = 0 := by simp [prS]
 
 theorem pairing_three_combination_self (α β γ : ℂ) (a b x : RankFourIndex → ℂ) :
     prS (α • a + β • b + γ • x) (α • a + β • b + γ • x) =

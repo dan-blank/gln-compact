@@ -87,7 +87,6 @@ instance kPolish : PolishSpace (MaximalCompactGL 𝕜 n) :=
     (LocalHarmonicAnalysis.Lr.A.isOpenEmbedding_eG.continuous.comp continuous_subtype_val)
     (LocalHarmonicAnalysis.Lr.A.isOpenEmbedding_eG.injective.comp Subtype.val_injective)).polishSpace
 def iE : IwasawaCoordinateSpace 𝕜 n ≃ G 𝕜 n := Equiv.ofBijective io ⟨iwasawaMap_injective, iwasawaMap_surjective⟩
-theorem iE_eq_io (p : IwasawaCoordinateSpace 𝕜 n) : iE p = io p := rfl
 theorem measurable_iE_symm : Measurable (iE.symm : G 𝕜 n → IwasawaCoordinateSpace 𝕜 n) := fun s hs => by
   have hE := (continuous_iwasawaMap (𝕜 := 𝕜) (n := n)).measurable.measurableEmbedding iwasawaMap_injective
   rw [← Equiv.image_eq_preimage_symm]

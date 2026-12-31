@@ -130,8 +130,6 @@ def hom (χ : Chi α) : B →+* ℂ where
     simpa using h
   map_add' := χ.2.2.2.1
 
-theorem hom_apply (χ : Chi α) (b : B) : hom χ b = χ.1 b := rfl
-
 def ofHom (ψ : B →+* ℂ) (h : ∀ c : ℂ, ψ (α (algebraMap ℂ C(T, ℂ) c)) = c) : Chi α :=
   ⟨ψ, map_one ψ, map_mul ψ, map_add ψ, h⟩
 
@@ -194,8 +192,6 @@ theorem isClosed_chiSet : IsClosed (chiSet α) := by
   exact h1.inter (h2.inter (h3.inter h4))
 
 def pointEvalRingHom₂ (t : T) : C(T, ℂ) →+* ℂ := (ContinuousMap.evalAlgHom ℂ ℂ t).toRingHom
-
-theorem evalRingHom_apply₂ (t : T) (a : C(T, ℂ)) : pointEvalRingHom₂ t a = a t := rfl
 
 theorem root_of (χ : Chi α) {b : B} {p : C(T, ℂ)[X]} (h0 : eval₂ α b p = 0) :
     (p.map (pointEvalRingHom₂ (pt χ))).IsRoot (χ.1 b) := by
@@ -506,8 +502,6 @@ theorem phi_ratio (j k : Fin (M + 1)) : diagonalChartMap M j (ProjSpace.ratio �
     algebraMap (FnRing M) (DiagonalEntryLocalization M j) (entry M k j) * IsLocalization.Away.invSelf (diagonalEntry M j) := (ex_phi M j).choose_spec k
 def diagOpenToProj (j : Fin (M + 1)) : Spec (CommRingCat.of (DiagonalEntryLocalization M j)) ⟶ Proj (ProjectiveSpaceGrading ℂ M) :=
   Spec.map (CommRingCat.ofHom (diagonalChartMap M j).toRingHom) ≫ chart ℂ M j
-
-theorem cov_f (j : Fin (M + 1)) : (dCover M).f j = Spec.map (CommRingCat.ofHom (algebraMap (FnRing M) (DiagonalEntryLocalization M j))) := rfl
 
 theorem ent_rk (i j k l : Fin (M + 1)) : entry M i j * entry M k l = entry M i l * entry M k j := by
   ext P; exact rankOne P.2 i j k l

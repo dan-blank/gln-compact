@@ -518,14 +518,6 @@ def Nat : Prop := ∀ {R₀ : Type} [CommRing R₀] (ι : R₀ →+* PadicComple
   (e : ∀ g x, f (D.N.ρ g x) = D'.N.ρ g (f x)),
   (∀ c τ x, u.app c ⟨D.ev _ (compatibleRootsFunctor.G φ h τ) x⟩ = ⟨D'.ev c τ (f x)⟩) →
   ∀ q x, pull (TestObjectOver.G ι φ) u q (D.cmp q x) = D'.cmp q ((Sm.contMap f e).H q x)
-def ChartComparisonNaturality : Prop := ∀ {R₀ : Type} [CommRing R₀] (ι : R₀ →+* PadicComplexIntegers₃ p) {d : ℕ} {R : Type} [CommRing R]
-  [Algebra R₀ R] {T : Fin d → R}, Chart R₀ T → ∀ {S S' : Type} [CommRing S]
-  [Algebra (Ainf p) S] [CommRing S'] [Algebra (Ainf p) S'] {σ : S →+* S'}
-  {F : TestObjectOver ι R ⥤ ModuleCat.{0} S} {F' : TestObjectOver ι R ⥤ ModuleCat.{0} S'} (D : Dat T F) (D' : Dat T F'),
-  D.Ok → D'.Ok → ∀ (u : (ab S).obj F ⟶ (ab S').obj F') (hu : Semi σ u) (f : D.N.N →ₛₗ[σ] D'.N.N)
-  (e : ∀ g x, f (D.N.ρ g x) = D'.N.ρ g (f x)),
-  (∀ c τ x, u.app c ⟨D.ev c τ x⟩ = ⟨D'.ev c τ (f x)⟩) →
-  ∀ q x, FunctorExtGroup.semilinearMap₂ u hu (D.cmp q x) = D'.cmp q ((Sm.contMap f e).H q x)
 def ChgAll : Prop := ∀ {R₀ : Type} [CommRing R₀] (ι : R₀ →+* PadicComplexIntegers₃ p) {d : ℕ} {R R' : Type} [CommRing R]
   [Algebra R₀ R] [CommRing R'] [Algebra R₀ R'] (T : Fin d → R) {T' : Fin d → R'} (φ : R →ₐ[R₀] R')
   (h : ∀ j, φ (T j) = T' j), Chg ι T φ h
@@ -800,7 +792,6 @@ variable (o) in
 def cf (n : ℕ) : (tilt o).T →+* QuotientModP p S := FrobeniusLimitModP.cf n
 variable (o) in
 def mkT (f : ℕ → QuotientModP p S) (h : ∀ n, f (n + 1) ^ p = f n) : (tilt o).T := (⟨f, h⟩ : FrobeniusLimitModP p S)
-theorem cf_mkT_eq (f h n) : cf o n (mkT o f h) = f n := rfl
 theorem tiltCoeff_structureMap (n : ℕ) (x : Fl p) :
     cf o n ((tilt o).s x) = Ideal.Quotient.mk _ (o (rtF n x).untilt) := by
   change QuotientModP.map o (PreTilt.coeff n x) = _

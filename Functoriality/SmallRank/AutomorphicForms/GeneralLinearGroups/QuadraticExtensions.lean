@@ -240,7 +240,6 @@ section
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open SymmetricPowerDeduction AutomorphicComparison
-theorem langC_of_flath_langlands (F : FlathTheorem) (L : Langlands) : ArchimedeanLanglandsClassification := ⟨(locAll F L).2.1, (locAll F L).2.2.1⟩
 theorem bas (W : WeilGroupTheorems) (F : FlathTheorem) (L : ArchimedeanLanglandsClassification) (P : LocalGLRepresentationTheorems) : Bas :=
   ⟨inv, cusps, heckeAbs, conj, gl1, cc, locF_of_flath F inv cusps heckeAbs, L.1, L.2, locConj F inv cusps heckeAbs, recX W P⟩
 structure SymplecticHypotheses : Prop where
@@ -402,16 +401,6 @@ theorem quad (X : Ctx) {E : SymmetricPowerDeduction.TotallyRealSubfield} {K : Fl
     refine ⟨{(⟨⟨_, ρ⟩, p, unitary_of_isStrongAutomorphicInduction X C p hN S u⟩, 0)}, by simp [Unitary], fun v => ?_, fun v => ?_⟩
     · rw [← fam_eq_indFin_of_isStrongAutomorphicInduction C X.K.parOps X.art S t]; simp [isobaricParameter, shift0]; rfl
     · rw [r, ← parR_of_isStrongAutomorphicInduction C X.B.locInf X.art S t ⟨v, E.tr.isReal v⟩]; simp [isobaricParameter, shift0]; rfl
-theorem exists_unitary_isobaric_parI_eq_IndF {W : SymmetricPowerDeduction.AutomorphicData} (c : SymmetricPowerDeduction.C1 W) {F K : SymmetricPowerDeduction.TotallyRealSubfield} (h : F ≤ K) (S : W.IsobaricSumRealShifts K) (u : Unitary S) :
-    ∃ S' : W.IsobaricSumRealShifts F, Unitary S' ∧ isobaricParameter S' = InduceFamily h (isobaricParameter S) := by
-  induction S using Multiset.induction_on with
-  | empty => exact ⟨0, by simp [Unitary], funext fun v => by simp [isobaricParameter, InduceFamily, SymmetricPowerDeduction.AutomorphicData.induceParameter]⟩
-  | cons a S ih =>
-    obtain ⟨A, a1, a2⟩ := c h a.1
-    obtain ⟨B, b1, b2⟩ := ih fun p hp => u p (Multiset.mem_cons_of_mem hp)
-    refine ⟨A + B, fun p hp => (Multiset.mem_add.1 hp).elim (a1 p) (b1 p), funext fun v => ?_⟩
-    rw [show isobaricParameter (A + B) v = isobaricParameter A v + isobaricParameter B v from Multiset.add_bind .., a2, b2]
-    simp [isobaricParameter, InduceFamily, SymmetricPowerDeduction.AutomorphicData.induceParameter, u a (Multiset.mem_cons_self ..), shift0, Finset.sum_add_distrib]
 theorem reP_IndF_eq_sum {F K : SymmetricPowerDeduction.TotallyRealSubfield} (h : F ≤ K) (φ : W0.Fam K) (v : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace F) :
     reP (InduceFamily h φ) v = ∑ u : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace K with u.comap (SymmetricPowerDeduction.incl h) = v, reP φ u := by
   have r : ∀ {E} (φ : W0.Fam E) v, reP φ v = φ (.inr v) := fun φ v => Multiset.map_id' _
@@ -423,22 +412,7 @@ theorem reP_IndF_eq_sum {F K : SymmetricPowerDeduction.TotallyRealSubfield} (h :
   · rcases w with w | w
     · simp [SymmetricPowerDeduction.above, SymmetricPowerDeduction.below] at hw
     · exact ⟨w, by simpa [SymmetricPowerDeduction.above, SymmetricPowerDeduction.below] using hw, rfl⟩
-theorem automorphicInductionCM_of_C1 (X : Ctx) (c : SymmetricPowerDeduction.C1 W0) : AutomorphicInductionCM := fun F K _ _ h N π hN u => by
-  obtain ⟨E, h', i, le⟩ := exists_plus K
-  obtain ⟨S, s1, s2, s3⟩ := quad X h' i π hN u
-  obtain ⟨S', t1, t2⟩ := exists_unitary_isobaric_parI_eq_IndF c (le F h) S s1
-  refine ⟨S', t1, fun v => ?_, fun v => ?_⟩
-  · rw [t2, globalInduction_finite_eq, funext s2, indFin_trans]
-  · rw [t2, reP_IndF_eq_sum]
-    simp only [s3]
-    rw [← Finset.sum_fiberwise_of_maps_to (s := Finset.univ.filter fun w : CP K => w.1.comap (incl h) = v)
-      (t := Finset.univ.filter fun u : SymmetricPowerDeduction.TotallyRealFieldInfinitePlace E => u.comap (SymmetricPowerDeduction.incl (le F h)) = v)
-      (g := fun w => w.1.comap (incl h')) fun w hw => Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hw).2⟩]
-    refine Finset.sum_congr rfl fun u hu => Finset.sum_congr (Finset.ext fun w => ?_) fun _ _ => rfl
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu ⊢
-    exact ⟨fun e => ⟨by rw [← hu, ← e]; rfl, e⟩, And.right⟩
 end CM
-theorem All.automorphicInductionCM_of_hypotheses (A : All) (H : SymmetricPowerDeduction.Hyp W0) : AutomorphicInductionCM := CM.automorphicInductionCM_of_C1 A.X (SymmetricPowerDeduction.main_C1 H)
 end AutomorphicRepresentationsGL
 end
 end

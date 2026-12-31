@@ -237,8 +237,6 @@ def degreeSubmodule₂ (u : UnitaryTwoTwo E) {M : Rp (UnitaryBaseChange.FiniteAd
 section hm
 variable {u : UnitaryTwoTwo E} {M : Rp (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E u.𝔅)} {i : M.Y →ₗ[ℂ] (Finset u.ι × Unit → u.g.π.E)} {I : Module.End ℂ M.Y}
   {h : M.Y →ₗ[ℂ] Frm u.A.ArchimedeanUnitaryProduct (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E u.𝔅) u.ι}
-theorem deg_inv (H : u.HarmonicModuleData M i I h) (k : ℕ) : IsInvariantSubmodule M (degreeSubmodule₂ u h k) := fun g y hy x P hP => by
-  rw [H.rep.eqv]; exact hy _ P hP
 theorem ex_deg (H : u.HarmonicModuleData M i I h) (k : ℕ) : ∃ P : Module.End ℂ M.Y, Eqv M P ∧ (∀ y, P y ∈ degreeSubmodule₂ u h k) ∧
     ∀ y ∈ degreeSubmodule₂ u h k, P y = y := by
   choose f hf using fun y => H.cmpt y k

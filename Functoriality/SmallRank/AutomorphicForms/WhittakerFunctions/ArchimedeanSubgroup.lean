@@ -772,15 +772,6 @@ def eV (v : CP K) : ArchimedeanGLEmbedding K m ℂ := ⟨ιv K m v, lv K m v, fu
     · subst h; rw [ιv_snd]; simp
     · rw [ιv_ne h]; simp [h]⟩
 theorem complexPlaceInclusion_eq (v : CP K) (h : GL (Fin m) ℂ) : jC v h = (((eV K m v).ι h, 1) : G K m) := rfl
-theorem mul_ι (v : CP K) (g : G K m) (y : GL (Fin m) ℂ) :
-    g * ((eV K m v).ι y, 1) = (((g.1.1, Function.update g.1.2 v (g.1.2 v * y)), g.2) : G K m) := by
-  refine Prod.ext (Prod.ext (mul_one _) (funext fun w => ?_)) (mul_one _)
-  by_cases h : w = v
-  · subst h
-    show g.1.2 w * (ιv K m w y).2 w = _
-    rw [ιv_snd]; simp
-  · show g.1.2 w * (ιv K m v y).2 w = _
-    rw [ιv_ne h]; simp [h]
 theorem opAt_eq {T : HOp ℂ m} (h : Eqv T) (v : CP K) : opAt (K := K) v T = op (eV K m v) T := by
   funext F g
   have e : ∀ y, g * (eV K m v).ι y = (g.1, Function.update g.2 v (g.2 v * y)) := fun y => by
@@ -1254,9 +1245,6 @@ theorem norm_iteratedFDeriv_eB_le (B : V →L[ℝ] V →L[ℝ] ℝ) (y x : V) (i
   have := norm_nonneg y
   gcongr
   nlinarith
-theorem norm_eB (B : V →L[ℝ] V →L[ℝ] ℝ) (y x : V) : ‖eB B y x‖ = 1 := by
-  rw [eB, show ((2 * Real.pi : ℝ) : ℂ) * Complex.I * ((B x y : ℝ) : ℂ) = ((2 * Real.pi * B x y : ℝ) : ℂ) * Complex.I by
-    push_cast; ring, Complex.norm_exp_ofReal_mul_I]
 variable {Φ : V → ℂ}
 theorem decay_of (hΦ : ContDiff ℝ ∞ Φ) (hs : HasCompactSupport Φ) (k n : ℕ) :
     ∃ C, ∀ x, ‖x‖ ^ k * ‖iteratedFDeriv ℝ n Φ x‖ ≤ C := by
@@ -1396,7 +1384,6 @@ open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (χK IsNondegenerateAdeleCha
 variable {K : Type} [Field K] [NumberField K] {n m : ℕ}
 open SymplecticTransfer (UniT supA eA)
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (emb xk)
-theorem vG_fst_eq_archimedean_entry (g0 : ArchimedeanGL₃ K n) (r : GF K n) (a b : Fin n) : (adelicMatrixHom₂ ((g0, r) : G K n) a b).1 = (ιinv K n g0).val a b := rfl
 theorem lr_eq (k : ℕ) (g : G K (k + 1)) : lr g = fun i => adelicMatrixHom₂ g (Fin.last k) i := by
   rw [lr, act, show rv (SymplecticTransfer.eA (k + 1) K) = SymplecticTransfer.eA (k + 1) (AdeleRingProduct K) from funext fun i => by
     simp only [rv, SymplecticTransfer.eA]; split_ifs <;> simp]

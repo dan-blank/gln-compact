@@ -248,8 +248,6 @@ def jq (l : ℕ) [Fact l.Prime] : ℤ_[l] →+* Ql l := (algebraMap ℚ_[l] (Ql 
 theorem jq_injective : Function.Injective (jq l) := fun a b e =>
   Subtype.ext ((algebraMap ℚ_[l] (Ql l)).injective e)
 
-theorem ext_eq (r : G → GL (Fin 2) ℤ_[l]) (g : G) : FontaineMazurStatements.ext r g = Matrix.GeneralLinearGroup.map (jq l) (r g) := rfl
-
 theorem gen_ext (r : G → GL (Fin 2) ℤ_[l]) : gen (repOverIntegralClosure r) = FontaineMazurStatements.ext r :=
   funext fun g => Units.ext (Matrix.ext fun i j => rfl)
 

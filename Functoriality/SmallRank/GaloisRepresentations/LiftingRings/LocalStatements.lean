@@ -98,13 +98,6 @@ def InducedCharacterLiftingRing : Prop := ∀ (l n : ℕ) [Fact l.Prime] (E : Cf
   (¬ residueFieldCard₃ k' P ≡ 1 [MOD l] → IsPowerSeriesRing E R.R (n ^ 2)) ∧
   ∀ (e : ℕ), ¬ l ∣ e → ∀ y y' : PolarisedDeformation.Pt R, (∀ g ∈ Ine P ⊓ Gal k', (ρ g ^ e).val.map y = 1 ∧
     (ρ g ^ e).val.map y' = 1) → y' ∈ PolarisedDeformation.Comp R ⊥ y
-def FontaineLaffailleRingSmooth : Prop := ∀ n h : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (k : Fld) (P : Ideal Zb)
-  (ρb : Rep n (kl l)) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep n R.R), C < l → At l k P → Dec P ≤ Gal k →
-  FiniteDimensional ℚ_[l] E → IsUniv E (loc k P) ρb R ρ →
-  ∃ I, IsQuot (loc k P) R ρ (Box n h k P) I ∧ (I = ⊤ ∨ ∃ μ : Fin n → ℕ, (∀ i, μ i ≤ h) ∧
-    IsPowerSeriesRing E (R.R ⧸ I) (n ^ 2 + (Finset.univ.filter fun ij : Fin n × Fin n => μ ij.1 < μ ij.2).card) ∧
-    ∀ σ ∈ Lifts (loc k P) ρb, Box n h k P σ →
-      PadicHodge.D.dR n l k P σ fun _ => Finset.univ.val.map fun i => (μ i : ℤ))
 def FontaineLaffailleTameWeights : Prop := ∀ n h : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb)
   (σ : Rep n (Ol l)) (μ : Fin n → ℕ) (X : GL (Fin n) (kl l)), C < l → At l k P → Dec P ≤ Gal k →
   (∀ i, μ i ≤ h) → PadicHodge.D.cris n l k P σ →
