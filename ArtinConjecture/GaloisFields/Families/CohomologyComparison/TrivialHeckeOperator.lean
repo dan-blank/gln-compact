@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Families.CohomologyComparison.Basic
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.LevelZeroFibre
 set_option autoImplicit false
 open CategoryTheory Matrix
 open scoped Classical

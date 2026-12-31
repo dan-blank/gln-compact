@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.EulerSpherical
+import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.EulerPolynomials
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.SphericalEigenvalues.Spherical.EulerPolynomial
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

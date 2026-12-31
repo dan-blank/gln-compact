@@ -1,5 +1,0 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.ChartToSheet
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.EulerPolynomials
-namespace ArtinSoluble.L
-open Polynomial Multivectors
-end ArtinSoluble.L

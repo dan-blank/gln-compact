@@ -1,4 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup_monoidalV2
 
 

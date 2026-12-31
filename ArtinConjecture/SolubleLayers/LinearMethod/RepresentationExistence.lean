@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Construction.InitialModel
-import ArtinConjecture.SolubleLayers.Main.HeckeAlgebraModel
 import ArtinConjecture.SolubleLayers.LinearMethod.SliceGluing
 namespace ArtinSoluble.L
 open Main

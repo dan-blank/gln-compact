@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.InitialFamily
-import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.BoundaryFunctionProperties
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.Statement
 import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.FamilyExistence
 import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.Reflection
 import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.Congruence

@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.InducedLimitForms
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.LocalMapFactorisation
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.MainConjecture
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Interpolation
 noncomputable section

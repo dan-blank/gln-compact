@@ -1,5 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorrespondence.Steps
-import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.AdmissibleRepresentations.Basic
+import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.AdmissibleRepresentations.TwistsAndTensorProducts
 
 open NumberField Filter Complex RamanujanSelberg Matrix
 open scoped Topology

@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.BaseChange.DiagonalParameters
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.BaseChange
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicTowerBaseChange.Main

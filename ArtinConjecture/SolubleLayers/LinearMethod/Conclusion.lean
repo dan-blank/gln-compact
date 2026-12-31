@@ -1,8 +1,12 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.RepresentationExistence
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Assembly.Main
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineGerm
-import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.HeckeFamily
-import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Assembly.Main
+import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.Multivectors
+import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Kurihara.Artin
+import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Kurihara
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Construction.InitialPoint
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.InitialGaloisForm.InducedComparison.Main
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.InitialGaloisForm.InducedComparison.ResidualPointRing
 import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.MainTheorem
 namespace ArtinSoluble.L
 open Main

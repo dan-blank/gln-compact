@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.HeckeCrystallineEulerFactor
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.InducedLimitForms
 import ArtinConjecture.SolubleLayers.LinearMethod.Construction.BaseField
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.UnramifiedCharacters
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Places
 namespace ArtinSoluble.L.Crys.CrystallineJets

@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.AdmissibleRepresentations.Basic
+import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.AdmissibleRepresentations.TwistsAndTensorProducts
 
 open NumberField Filter Complex RamanujanSelberg Matrix
 open scoped Classical TensorProduct Topology

@@ -1,4 +1,5 @@
-import AbcConjecture.NumberFields.AllDegrees.Laws.FibreInequalities.KernelImageStatement
+import AbcConjecture.NumberFields.AllDegrees.Laws.FibreInequalities.IntegerPointStatement
+import AbcConjecture.NumberFields.AllDegrees.Laws.CurveFibres.HeightStatement
 import AbcConjecture.NumberFields.AllDegrees.Laws.CurveFibres.Volume.SublatticeSaturation
 import AbcConjecture.NumberFields.AllDegrees.Laws.CurveFibres.Volume.TorsionScalar
 import AbcConjecture.NumberFields.AllDegrees.Laws.CurveFibres.Volume.TorsionCongruence

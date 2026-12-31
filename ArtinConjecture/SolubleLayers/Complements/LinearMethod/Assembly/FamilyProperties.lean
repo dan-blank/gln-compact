@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.FamilyPropertiesProof
+import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.FamilyProperties
+import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.Families
+import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.LimitForms.Hypotheses
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Axis.ArchimedeanTypes
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.FixedPrimes.Realisation.Hypotheses
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.Families

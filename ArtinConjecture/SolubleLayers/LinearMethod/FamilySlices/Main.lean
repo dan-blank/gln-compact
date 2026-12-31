@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.FamilySlices.Existence
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.Slice
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SliceTower
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 namespace ArtinSoluble.L.Model
 open Fam
 variable {J : ArtinGalois.Fam.Base} {Δ : Main.Data J} {c : ArtinGalois.Fam.Coef J} {G : Main.Ground Δ c} {B : Base J.p} {M : Model G B} (hF : Main.FamilyTheorems)

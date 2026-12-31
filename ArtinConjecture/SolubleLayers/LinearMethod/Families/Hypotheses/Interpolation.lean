@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamily
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.ClassicalPointLimitForms
+import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyProperties
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.ToralForms
 namespace ArtinSoluble.L.Fam

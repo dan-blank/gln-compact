@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.ClassicalPointLimitForms
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 import ArtinConjecture.GaloisFields.Statements.GaloisFamilies.FamilySystem
 namespace ArtinSoluble.L.Fix.LimitFormRealisation
 open Fam

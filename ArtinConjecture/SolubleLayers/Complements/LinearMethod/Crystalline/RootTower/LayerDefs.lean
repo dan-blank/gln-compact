@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.FamilyZeta
+import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.MultivectorDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Assembly.Main
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.ThetaLimits
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

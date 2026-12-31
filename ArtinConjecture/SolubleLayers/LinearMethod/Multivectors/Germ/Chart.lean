@@ -1,7 +1,7 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.AbstractRings
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.QuotientFamily
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.TorsionFreeLevel
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.LocalComponents
 import ArtinConjecture.GaloisFields.Families.AuxiliaryFamilies.Recognition
 import ArtinConjecture.GaloisFields.Families.AuxiliaryFamilies.Density

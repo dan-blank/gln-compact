@@ -2,7 +2,6 @@ import ForMathlib.Complex.Holomorphic.Extension
 import ForMathlib.LaurentSeries.Convergent
 import ForMathlib.Modular.Expansions.LaurentSeries
 import ForMathlib.Modular.Invariant
-import ForMathlib.Compatibility02.QExpansion
 later_mathlib
 
 open UpperHalfPlane Function.Periodic Filter Topology Derivative LaurentSeries

@@ -1,7 +1,7 @@
 import ArtinConjecture.AllFields.EveryField.Operators.Local
 import ArtinConjecture.AllFieldsProofs.Operators.KappaProduct.LocalKappaProduct
 import ArtinConjecture.AllFieldsProofs.Operators.BoundaryMeasure.Measure
-import ArtinConjecture.AllFieldsProofs.Operators.WildBoundarySums.Basic
+import ArtinConjecture.AllFields.EveryField.Operators.TestVectors.PartialKernel.TensorAction
 import ArtinConjecture.AllFields.EveryField.Operators.InvariantMeasures.Main
 noncomputable section
 open scoped Classical

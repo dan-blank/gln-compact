@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Ordinary.Ordin
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Ordinary.ComplexComparison
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Ordinary.LatticeStability
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Ordinary.TensorProduct
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.FamilyStatements
 import ArtinConjecture.GaloisFields.HeckeAlgebras.LocalHeckeTrace.TraceFormula
 import ArtinConjecture.GaloisFields.HeckeAlgebras.FlathDecomposition.LocalFixedSpaces
 import ArtinConjecture.GaloisFields.Families.HeckeOperators.MuZero

@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.ChartToSheet
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.WittVectorChart
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.Sheet
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.Germs.CentralCharacter
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.Germs.SheetOnJet
 set_option maxHeartbeats 2000000

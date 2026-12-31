@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyPatching
+import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.PatchedComplexes
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.PatchedComplexDefs
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 variable (hFalse : False)

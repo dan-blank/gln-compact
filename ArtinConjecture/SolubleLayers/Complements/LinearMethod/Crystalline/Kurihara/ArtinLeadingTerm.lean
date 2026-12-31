@@ -1,4 +1,8 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Kurihara.ArtinLeadingForms
+import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Kurihara.Theta
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.NormRelations.Main
+import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Kurihara.ArtinLeadingForms.LevelRaising
+import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Kurihara.ArtinLeadingForms.Chart
+import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Hartogs
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Crystalline.Kurihara.ArtinLeadingTerm.Norm
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

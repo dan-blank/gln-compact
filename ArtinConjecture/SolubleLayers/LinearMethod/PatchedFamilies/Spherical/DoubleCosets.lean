@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.IntegralTraces
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.LocalHeckeLift
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.FamilyStatements
 import ArtinConjecture.GaloisFields.HeckeAlgebras.LocalOperators.SupportAtOnePlace
 import ArtinConjecture.GaloisFields.HeckeAlgebras.MiddleDegreeIrreducibility.IntegralHeckeFunctions
 import ArtinConjecture.GaloisFields.Families.EigenspaceCount.CuspForms

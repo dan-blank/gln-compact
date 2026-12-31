@@ -1,9 +1,12 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.FamilySlices.SliceTowers
 import ArtinConjecture.SolubleLayers.LinearMethod.Slice.Ampleness.Main
-import ArtinConjecture.SolubleLayers.LinearMethod.Slice.Sign
-import ArtinConjecture.SolubleLayers.LinearMethod.Slice.GaloisSlices
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Statement
+import ArtinConjecture.SolubleLayers.LinearMethod.Slice.TowerDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.RootNumber.LimitValuesVanish
+import ArtinConjecture.SolubleLayers.LinearMethod.Slice.GaloisForm
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Galois.SelmerDeterminants
 import ArtinConjecture.SolubleLayers.LinearMethod.FamilySlices.Main
+import ArtinConjecture.SolubleLayers.LinearMethod.Purity.SliceTransfer.BundleForm
+import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.MultivectorExistence
 import ArtinConjecture.SolubleLayers.LinearMethod.Slice.TowerLaws
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.Statement
 import ArtinConjecture.SolubleLayers.LinearMethod.RepresentationExistence

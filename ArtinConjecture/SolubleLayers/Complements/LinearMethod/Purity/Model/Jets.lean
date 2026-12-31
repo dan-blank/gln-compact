@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.BaseChangeCharacters
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.Permutation
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.BaseChange
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.BaseChange.LimitForm
+import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.SpaceDefs
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.AutomorphicTwists
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.BaseChange.Limits
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.JetExistence

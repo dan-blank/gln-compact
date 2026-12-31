@@ -1,6 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.LimitForms.FamilyToLimitForms
 import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.LimitForms.LevelsHeckePolynomials
-import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.TwistedEulerPolynomial
+import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.TwistedEulerPolynomialCharacters
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.BaseChange
 set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 800000

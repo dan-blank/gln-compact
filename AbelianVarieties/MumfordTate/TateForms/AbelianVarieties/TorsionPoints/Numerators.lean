@@ -1,4 +1,5 @@
-import AbelianVarieties.MumfordTate.TateForms.Assembly.AbelianFamily.ThetaQuotients
+import AbelianVarieties.MumfordTate.TateForms.AbelianVarieties.ThetaQuotients.Generators
+import AbelianVarieties.MumfordTate.TateForms.AbelianVarieties.ThetaQuotients.ExpansionPolynomial
 import AbelianVarieties.MumfordTate.TateForms.Families.AnalyticFunctions.SizeInTower
 import AbelianVarieties.MumfordTate.TateForms.Families.AnalyticFunctions.IteratedDerivatives
 

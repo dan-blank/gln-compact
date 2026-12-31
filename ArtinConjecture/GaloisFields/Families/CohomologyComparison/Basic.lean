@@ -1,2 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.LevelZeroFibre
-set_option autoImplicit false

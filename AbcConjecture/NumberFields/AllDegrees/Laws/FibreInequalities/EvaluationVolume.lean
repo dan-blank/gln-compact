@@ -1,4 +1,5 @@
-import AbcConjecture.NumberFields.AllDegrees.Laws.FibreInequalities.KernelImageStatement
+import AbcConjecture.NumberFields.AllDegrees.Laws.FibreInequalities.IntegerPointStatement
+import AbcConjecture.NumberFields.AllDegrees.Laws.CurveFibres.HeightStatement
 
 open scoped NNReal ENNReal BigOperators
 noncomputable section

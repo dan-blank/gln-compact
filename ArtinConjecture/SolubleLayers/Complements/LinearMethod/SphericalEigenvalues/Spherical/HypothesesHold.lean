@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.FamilyStatements
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.HeckeOperators
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.LevelComparison
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.Main
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.EulerPolynomialDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.HeckePolynomials
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 noncomputable section
 namespace ArtinSoluble.SphericalTraceIntegrality
 open Filter Topology Polynomial NumberField

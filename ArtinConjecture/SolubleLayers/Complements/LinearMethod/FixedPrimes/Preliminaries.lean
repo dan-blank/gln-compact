@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.BoundaryFunctionProperties
+import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.ThetaDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.Statement
+import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Systems.KuriharaFormsDefs
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Statement
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.EulerPolynomialDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.HeckePolynomials
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicTwists
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalComponents.CentralCharacterUnits
 import ArtinConjecture.GaloisFields.Families.CentralCharacter.FrobeniusValues

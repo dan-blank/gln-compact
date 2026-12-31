@@ -1,7 +1,0 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.InitialGaloisForm.InducedComparison.Main
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.InitialGaloisForm.InducedComparison.ResidualPointRing
-import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.FamilyZeta
-set_option maxHeartbeats 800000
-set_option synthInstance.maxHeartbeats 200000
-namespace ArtinSoluble.L.Crys.CrystallineJets
-end ArtinSoluble.L.Crys.CrystallineJets

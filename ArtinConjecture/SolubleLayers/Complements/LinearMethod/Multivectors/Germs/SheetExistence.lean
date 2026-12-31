@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.ChartToSheet
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.WittVectorChart
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.Sheet
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Linearisation
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.Germs.WittScalars
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.Germs.PatchedLimits

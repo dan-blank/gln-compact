@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamily
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.ClassicalPointLimitForms
+import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyProperties
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.Archimedean
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FamilyProperties
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.SphericalEigenvalues.AuxiliaryFamily

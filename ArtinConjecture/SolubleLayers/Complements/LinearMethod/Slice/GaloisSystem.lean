@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Slice.GaloisSlices
+import ArtinConjecture.SolubleLayers.LinearMethod.Slice.GaloisForm
+import ArtinConjecture.SolubleLayers.LinearMethod.Slice.TowerDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Galois.SelmerDeterminants
+import ArtinConjecture.SolubleLayers.LinearMethod.FamilySlices.Main
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Slices.ThetaPrimitive
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.GaloisSystems
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.ThetaLimits

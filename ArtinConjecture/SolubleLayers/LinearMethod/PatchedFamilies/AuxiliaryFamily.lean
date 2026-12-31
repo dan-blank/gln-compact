@@ -1,5 +1,0 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyLimits
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyProperties
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
-namespace ArtinSoluble.L.PatchedFamilies
-end ArtinSoluble.L.PatchedFamilies

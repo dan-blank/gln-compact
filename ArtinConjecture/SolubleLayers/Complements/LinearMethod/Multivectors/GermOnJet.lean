@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.WittVectorChart
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.Sheet
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.EulerPolynomials
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Laws
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.ThetaLimits
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.Germs.EulerFactors

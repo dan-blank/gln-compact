@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.EulerPolynomia
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Ordinary.ScalarOperators
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.OrdinarySummand
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.OrdinaryEigenvalue
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.HeckePolynomials
 import ArtinConjecture.GaloisFields.Families.BlockPolynomials.Main
 namespace ArtinSoluble.L.PatchedFamilies

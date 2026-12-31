@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Comparison.Primitivity
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Comparison.FunctionalEquationTwoLevels
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.FunctionalEquation.CrossRatios
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Comparison.FunctionalEquationDescent
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
 noncomputable section

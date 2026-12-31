@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.EulerPolynomials
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.SatakeUniversalPolynomials
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.Jet
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.CyclicTowerBaseChange
 import ArtinConjecture.SolubleLayers.ZetaCocycles.FormCusp
 import ArtinConjecture.GaloisFields.Statements.CohomologyModel.Basic

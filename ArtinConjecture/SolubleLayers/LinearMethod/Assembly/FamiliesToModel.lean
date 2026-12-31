@@ -1,6 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.FamilyExistence
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyProperties
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
 import ArtinConjecture.GaloisFields.Families.AuxiliaryFamilyModel.FamilyModel
 import ArtinConjecture.GaloisFields.Families.AuxiliaryFamilyModel.HeckeModel
 import ArtinConjecture.GaloisFields.NumberFields.MarkedLimitPrimes.Existence

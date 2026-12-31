@@ -1,6 +1,7 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyPatching
+import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.PatchedComplexes
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.PatchedComplexDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyLimits
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.ClassicalPointLimitForms
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.EulerPolynomials
 namespace ArtinSoluble.L.Multivectors.Germ.Partner
 open ArtinGalois.Fam (Datum Loci FamilyThroughAnchor UnrAt SatAt PolynomialTendsto)

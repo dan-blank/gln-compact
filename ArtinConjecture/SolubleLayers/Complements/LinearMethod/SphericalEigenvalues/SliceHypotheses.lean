@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SliceStatements
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.SliceTheorem
+import ArtinConjecture.GaloisFields.Statements.ZetaTower.ChainsOfFields
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 variable (hFalse : False)

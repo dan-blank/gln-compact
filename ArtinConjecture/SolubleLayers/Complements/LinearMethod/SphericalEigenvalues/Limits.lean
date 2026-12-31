@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyLimits
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.ClassicalPointLimitForms
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.Archimedean
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FamilyProperties
 set_option maxHeartbeats 2000000

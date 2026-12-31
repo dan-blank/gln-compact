@@ -14,7 +14,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwist
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Hadamard
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnits
 import ArtinConjecture.GaloisFields.Statements.Rigidity.ContinuousModels
-import ArtinConjecture.SolubleLayers.Main.HeckeAlgebraModel
 set_option autoImplicit false
 
 namespace ArtinGalois.J3

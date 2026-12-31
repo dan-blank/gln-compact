@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Bundles.PrincipalExtension
 import ArtinConjecture.SolubleLayers.LinearMethod.Bundles.AnalyticTower
 import ArtinConjecture.SolubleLayers.LinearMethod.Bundles.SplittingLeadingForms
 import ArtinConjecture.SolubleLayers.LinearMethod.LeadingForms.Compatibility
-import ArtinConjecture.SolubleLayers.LinearMethod.Slice.GaloisSlices
 import ArtinConjecture.SolubleLayers.LinearMethod.RepresentationExistence
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Assembly.HypothesisDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Systems.ShearedSystems

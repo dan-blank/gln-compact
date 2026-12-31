@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.FamilySlices.Construction
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.InducedLimitForms
 import ArtinConjecture.SolubleLayers.AutomorphicForms.InducedAxis.SliceAxis
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Tower
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 namespace ArtinSoluble.L.Cut
 open Filter Polynomial Fam Main.LayerFamilies
 open Z (Reached reached_K)

@@ -1,9 +1,9 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
 import ArtinConjecture.SolubleLayers.AutomorphicForms.ChainsOfForms.HidaFamiliesNormal
 import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.HidaTower
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.CuspForms
 import ArtinConjecture.SolubleLayers.Core.Chain
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SliceStatements
+import ArtinConjecture.GaloisFields.Statements.ZetaTower.ChainsOfFields
 import ArtinConjecture.GaloisFields.Families.Approximants.Existence
 import ArtinConjecture.GaloisFields.Families.Approximants.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.SatakeConverse

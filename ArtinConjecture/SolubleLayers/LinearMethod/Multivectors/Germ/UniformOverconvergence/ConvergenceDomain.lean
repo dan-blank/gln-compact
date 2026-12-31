@@ -1,6 +1,7 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.UniformOverconvergence.JetValue
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.LimitCharacters
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.OneForm
+import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.SingleForm.Level
+import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.SingleForm.Twist
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.LimitAndDivision
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.NormRelations.ClassicalPoint
 noncomputable section

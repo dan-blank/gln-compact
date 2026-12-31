@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamilyPatching
+import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.PatchedComplexes
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.PatchedComplexDefs
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.Archimedean
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.LevelComparison
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FamilyProperties

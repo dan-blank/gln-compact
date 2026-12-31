@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Statement
+import ArtinConjecture.SolubleLayers.LinearMethod.Purity.SliceTransfer.BundleForm
+import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.MultivectorExistence
+import ArtinConjecture.SolubleLayers.LinearMethod.Slice.TowerLaws
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Purity.Model.Multivectors
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Purity.Transfer.BundlePurity
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Slice.MeasureOfLayers

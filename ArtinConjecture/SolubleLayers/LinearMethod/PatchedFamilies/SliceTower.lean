@@ -1,5 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SliceLimitForms
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SliceStatements
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.SliceTheorem
+import ArtinConjecture.GaloisFields.Statements.ZetaTower.ChainsOfFields
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SpectralAnalyticity
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Tower
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Genericity

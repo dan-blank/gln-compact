@@ -1,5 +1,7 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.PointDefs
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.BaseChangeCharacters
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.Permutation
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.BaseChange
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.BaseChange.LimitForm
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.CuspidalFields
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.Existence
 namespace ArtinSoluble.L.Purity₂.Mod

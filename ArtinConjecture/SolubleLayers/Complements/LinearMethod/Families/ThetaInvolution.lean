@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Comparison.FunctionalEquationTwoLevels
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.FunctionalEquation.CrossRatios
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.FunctionalEquation.CrossRelation
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

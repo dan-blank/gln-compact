@@ -2,7 +2,7 @@ import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.CuspidalSupport.C
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.CuspidalSupport.MiddleTerm
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.CuspidalSupport.WhittakerShells
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.CuspidalSupport.LaurentSeriesUniqueness
-import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.AdmissibleRepresentations.Basic
+import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.AdmissibleRepresentations.TwistsAndTensorProducts
 
 open NumberField Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical Topology TensorProduct

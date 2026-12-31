@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 variable (hFalse : False)

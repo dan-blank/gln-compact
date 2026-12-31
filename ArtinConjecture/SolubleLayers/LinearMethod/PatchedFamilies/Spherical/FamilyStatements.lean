@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.HeckeOperators
-import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.ComplexHypotheses
-namespace ArtinSoluble.SphericalTraceIntegrality
-open ArtinGalois.Fam
-end ArtinSoluble.SphericalTraceIntegrality

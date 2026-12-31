@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.PELDatum
 import Functoriality.SmallRank.Topology.EuclideanSpace.ConvexCell
-import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.Statement
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.Defs
 import Reciprocity.RegularWeight.Adeles.UnitaryGroup.IntegralAdelesLattice
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.Purity

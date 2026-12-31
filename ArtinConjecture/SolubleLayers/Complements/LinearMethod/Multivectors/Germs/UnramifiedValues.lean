@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.ThetaOverconvergent
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.UniformOverconvergence.ConvergenceDomain
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Main
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Approximation
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Laws
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.Germs.Expansions.RankOne

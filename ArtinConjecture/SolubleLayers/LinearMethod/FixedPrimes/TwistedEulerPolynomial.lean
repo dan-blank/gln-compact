@@ -1,8 +1,0 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicCharacters
-import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Places
-import ArtinConjecture.GaloisFields.Families.CyclicExtension.Statements
-import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.TwistedEulerPolynomialCharacters
-import ArtinConjecture.SolubleLayers.ZetaCocycles.Weil
-namespace ArtinSoluble.L.Fix
-end ArtinSoluble.L.Fix

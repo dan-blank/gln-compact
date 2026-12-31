@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.NormRelations
+import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.ClassGroupTwists
+import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.LimitEulerPolynomials
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Boundary.NormRelations
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Norm
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Purity.Model.EulerLimit
 set_option maxHeartbeats 2000000

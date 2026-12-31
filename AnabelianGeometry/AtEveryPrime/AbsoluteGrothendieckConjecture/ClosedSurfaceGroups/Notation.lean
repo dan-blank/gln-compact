@@ -1,6 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Notation
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.GenusZero.Statements
-
-namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0
-
-end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0

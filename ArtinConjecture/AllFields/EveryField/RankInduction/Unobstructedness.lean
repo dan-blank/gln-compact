@@ -1,7 +1,8 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Loci
-import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.Basic
-import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.ExistsDerivation
 import ArtinConjecture.AllFieldsProofs.RankInduction.JacobianCriterion.Basic
+import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.DerivationOfLift
+import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.TwistedRing
+import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.ExistsDerivation
 namespace ArtinAllFields.EF.RankInduction₂
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing Ideal.Quotient
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {A : D.Cls} {n : ℕ} {S T : D.K.Lev} {𝔶 𝔶' 𝔶'' : Ideal (𝒰 O D.K n)} {𝔠 : Cond D.K}

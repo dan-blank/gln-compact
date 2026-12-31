@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.FamilyPropertiesProof
+import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.FamilyProperties
+import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.Families
+import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.LimitForms.Hypotheses
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Axis.ArchimedeanTypes
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

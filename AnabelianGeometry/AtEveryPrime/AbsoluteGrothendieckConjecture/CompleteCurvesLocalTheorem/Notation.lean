@@ -1,6 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.Notation
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.GenusZero.Statements
-
-namespace AbsoluteGrothendieck.ClosedSurfaceClasses.L0
-
-end AbsoluteGrothendieck.ClosedSurfaceClasses.L0

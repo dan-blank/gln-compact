@@ -1,10 +1,9 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.RootRatios
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.EulerSpherical
+import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Spherical.EulerPolynomials
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.EulerOrdinary
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.EulerAxis
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SmallCharacter
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.Rationality
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.FunctionalEquation.ToralPlaces
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.ScalarConstants
 namespace ArtinSoluble.L.PatchedFamilies

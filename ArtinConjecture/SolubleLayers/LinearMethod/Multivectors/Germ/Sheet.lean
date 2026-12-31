@@ -2,7 +2,8 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.Jet
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.AbstractRings
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.CentralCharacter
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.Reading
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.ThetaOverconvergent
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.UniformOverconvergence.ConvergenceDomain
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Main
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.LevelLowering
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.CauchyEstimate
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.OverconvergenceDescent

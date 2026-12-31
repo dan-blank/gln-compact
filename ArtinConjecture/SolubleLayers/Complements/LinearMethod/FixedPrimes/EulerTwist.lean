@@ -1,4 +1,8 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.TwistedEulerPolynomial
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicCharacters
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Places
+import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.TwistedEulerPolynomialCharacters
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Weil
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.FixedPrimes.EulerTwistLocal
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
