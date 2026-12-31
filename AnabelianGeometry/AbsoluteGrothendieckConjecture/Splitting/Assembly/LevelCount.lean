@@ -75,7 +75,7 @@ theorem as_twelve (hCnt : Cnt_Cut p) (hVan : Van_Cut p) (hLnk : Lnk_Cut p) (hCob
   obtain ⟨f, hf, hfu⟩ := hCob hp2 A.h H (openActionMatrixEntry p act) u hA hM hS hnf
   obtain ⟨f, rfl⟩ := hf
   have hne : g * (f⁻¹ : (padicIntMvPowerSeries p A.h)ˣ) ≠ 0 := mul_ne_zero hT.2.2.1 (Units.ne_zero _)
-  obtain ⟨c, y, hcy⟩ := hMea hp2 A.h H (openActionMatrixEntry p act) (fun σ => DeterminantFactorization.lin p (u σ)) _ hA
+  obtain ⟨c, y, hcy⟩ := hMea A.h H (openActionMatrixEntry p act) (fun σ => DeterminantFactorization.lin p (u σ)) _ hA
     (fun i => hM.1 (Finsupp.single i 1)) hne (fun σ hσ => by
       obtain ⟨Rm, hRm⟩ := ((DeterminantFactorization.groupRingSubstitutionRules_holds p).2 A.h A.h (openActionMatrixEntry p act σ)).1
       have e1 : Rm g = u σ * g := (hRm g).trans (hu σ (hHG hσ))

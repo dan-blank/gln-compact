@@ -38,7 +38,7 @@ def Cob_Cut : Prop := p ≠ 2 → ∀ (h : ℕ) (H : Subgroup (padicInertiaSubgr
     (∀ (H' : Subgroup (padicInertiaSubgroup p)) (y : Fin h → ℤ_[p]), IsOpen (H' : Set (padicInertiaSubgroup p)) → H' ≤ H →
       (∀ σ ∈ H', y ᵥ* a σ = y) → y = 0) →
     ∃ f : padicIntMvPowerSeries p h, IsUnit f ∧ ∀ σ ∈ H, u σ * f = DeterminantFactorization.grp p (DeterminantFactorization.lin p (u σ)) * DeterminantFactorization.push p (a σ) f
-def Mea_Cut : Prop := p ≠ 2 → ∀ (h : ℕ) (H : Subgroup (padicInertiaSubgroup p)) (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p])
+def Mea_Cut : Prop := ∀ (h : ℕ) (H : Subgroup (padicInertiaSubgroup p)) (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p])
     (κ : padicInertiaSubgroup p → Fin h → ℤ_[p]) (f : padicIntMvPowerSeries p h), DeterminantFactorization.Act p H a → (∀ i, ContinuousOn (fun σ => κ σ i) H) →
     f ≠ 0 → (∀ σ ∈ H, DeterminantFactorization.push p (a σ) f = DeterminantFactorization.grp p (κ σ) * f) →
     (∀ (H' : Subgroup (padicInertiaSubgroup p)) (y : Fin h → ℤ_[p]), IsOpen (H' : Set (padicInertiaSubgroup p)) → H' ≤ H →

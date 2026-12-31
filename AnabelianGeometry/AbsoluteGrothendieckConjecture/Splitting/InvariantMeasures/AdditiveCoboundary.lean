@@ -1,6 +1,7 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization.CocycleSupports.Compactness
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization.CocycleSupports.DecompositionContinuity
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization.FactorizationTheorem
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.DeterminantFactorization.AssociativityTheorem
 namespace AbsoluteGrothendieck.WeightTowerSplitting.InvariantMeasures
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.DeterminantFactorization AbsoluteGrothendieck.DeterminantFactorization.CocycleSupports MvPowerSeries Matrix
 noncomputable section
@@ -14,9 +15,10 @@ theorem cusps_zero {h : ℕ} (H : Subgroup (padicInertiaSubgroup p)) (a : padicI
   simp only [Fin.sum_univ_one] at ht
   simp [ht]
 
-theorem eq_zero_of_ballMass_eq_zero (hp2 : p ≠ 2) (hEV : GroupRingEvaluationRules p) {h : ℕ} (f : padicIntMvPowerSeries p h) (hc : constantCoeff f = 0)
+theorem eq_zero_of_ballMass_eq_zero {h : ℕ} (f : padicIntMvPowerSeries p h) (hc : constantCoeff f = 0)
     (hf : ∀ (m : ℕ) (y : Fin h → ZMod (p ^ m)), y ≠ 0 → levelCoeff₂ m f y = 0) : f = 0 := by
-  refine (hEV h).2.1 hp2 f fun ξ hξ => ?_
+  have hEV := w64_EV_atEveryPrime p
+  refine (hEV h).2.1 (Fact.out : p.Prime).two_le f fun ξ hξ => ?_
   obtain ⟨m, hm⟩ := hξ
   have red : ∀ ξ' : Fin h → ℂ_[p], (∀ i, ξ' i ^ p ^ m = 1) → ev p ξ' f = padicIntToComplexPadic p (levelCoeff₂ m f 0) := by
     intro ξ' hξ'
@@ -35,7 +37,7 @@ theorem exists_coboundary_of_weights_zero (hp2 : p ≠ 2) {h : ℕ} {H : Subgrou
   have hW' : HasCocycleWeights p ν (cuspWeightSum p (0 : Fin 1 → Fin h → ℤ_[p]) (fun _ _ => (0 : ℂ_[p]))) := by rw [hs]; exact hW
   obtain ⟨μ, hμ0, hμ⟩ := exists_levelCoeff_sub_coboundary_eq_zero hp2 (w64_EV p) (senWeightRules_holds p) (homWeightExistsUnique_holds₂ p) (groupRingSubstitutionRules_holds p) (substitutionJointContinuity_holds p) hA
     (cusps_zero H a) hν hW'
-  refine ⟨μ, hμ0, fun σ hσ => sub_eq_zero.1 (eq_zero_of_ballMass_eq_zero hp2 (w64_EV p) _ ?_ fun m y hy =>
+  refine ⟨μ, hμ0, fun σ hσ => sub_eq_zero.1 (eq_zero_of_ballMass_eq_zero _ ?_ fun m y hy =>
     hμ m σ hσ y ?_)⟩
   · rw [map_sub, map_sub, hν.2.1 σ hσ, (((groupRingSubstitutionRules_holds p).2 h h (a σ)).2.2.2 μ).1, hμ0]
     simp

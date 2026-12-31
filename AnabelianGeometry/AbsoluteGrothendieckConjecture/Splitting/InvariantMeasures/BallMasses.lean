@@ -46,7 +46,7 @@ theorem ballMass_vecMul_sub_eq {A B : Matrix (Fin h) (Fin h) ℤ_[p]} (hAB : A *
   simp only [reduceVec_vecMul, Matrix.vecMul_vecMul, hAB, Matrix.vecMul_one] at e
   rw [reduceVec_sub, e]
 
-theorem exists_eq_C_mul_grp_of_ballMass_eq_zero (hp2 : p ≠ 2) (f : padicIntMvPowerSeries p h) (y : Fin h → ℤ_[p])
+theorem exists_eq_C_mul_grp_of_ballMass_eq_zero (f : padicIntMvPowerSeries p h) (y : Fin h → ℤ_[p])
     (hf : ∀ (m : ℕ) (b : Fin h → ZMod (p ^ m)), b ≠ reductionModPrimePow m y → levelCoeff₂ m f b = 0) :
     ∃ c : ℤ_[p], f = C c * grp p y := by
   have hG := w64_GR p h
@@ -59,7 +59,7 @@ theorem exists_eq_C_mul_grp_of_ballMass_eq_zero (hp2 : p ≠ 2) (f : padicIntMvP
     rw [e]; simp [hb]
   refine ⟨constantCoeff f, ?_⟩
   have e : grp p (-y) * f - C (constantCoeff f) = 0 := by
-    refine eq_zero_of_ballMass_eq_zero hp2 (w64_EV p) _ ?_ fun m b hb => ?_
+    refine eq_zero_of_ballMass_eq_zero _ ?_ fun m b hb => ?_
     · rw [map_sub, map_mul, (hG.2.2.1 _).1]; simp
     · rw [levelCoeff_sub (w64_EV p), Pi.sub_apply, hC _ m b hb, co_grp, sub_zero]
       refine hf m _ fun e => hb ?_

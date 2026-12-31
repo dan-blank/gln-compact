@@ -6,8 +6,8 @@ variable {p : ℕ} [Fact p.Prime]
 
 def AllCoordsDvdPow {h : ℕ} (s : ℕ) (e : Fin h → ℤ_[p]) : Prop := ∀ i, (p : ℤ_[p]) ^ s ∣ e i
 def HasExactValuation {h : ℕ} (v : ℕ) (e : Fin h → ℤ_[p]) : Prop := AllCoordsDvdPow v e ∧ ¬ AllCoordsDvdPow (v + 1) e
-def IsOneModPrime {h : ℕ} (A : Matrix (Fin h) (Fin h) ℤ_[p]) : Prop :=
-  ∀ (s : ℕ) (e : Fin h → ℤ_[p]), AllCoordsDvdPow s e → AllCoordsDvdPow (s + 1) (e ᵥ* A - e)
+def IsOneModPrimeSq {h : ℕ} (A : Matrix (Fin h) (Fin h) ℤ_[p]) : Prop :=
+  ∀ (s : ℕ) (e : Fin h → ℤ_[p]), AllCoordsDvdPow s e → AllCoordsDvdPow (s + 2) (e ᵥ* A - e)
 def IsAffineWithLinearPart {h : ℕ} (T : (Fin h → ℤ_[p]) → Fin h → ℤ_[p]) (A : Matrix (Fin h) (Fin h) ℤ_[p]) : Prop :=
   ∀ y w, T (y + w) = T y + w ᵥ* A
 
@@ -42,22 +42,22 @@ theorem pPowDvd_vecMul {s : ℕ} {e : Fin h → ℤ_[p]} (A : Matrix (Fin h) (Fi
   simp only [Matrix.vecMul, dotProduct]
   exact Finset.dvd_sum fun j _ => dvd_mul_of_dvd_left (he j) _
 
-theorem congrOneModP_of_dvd (A : Matrix (Fin h) (Fin h) ℤ_[p]) (hA : ∀ i j, (p : ℤ_[p]) ∣ A i j - (1 : Matrix (Fin h) (Fin h) ℤ_[p]) i j) :
-    IsOneModPrime A := by
+theorem congrOneModP_of_dvd (A : Matrix (Fin h) (Fin h) ℤ_[p]) (hA : ∀ i j, (p : ℤ_[p]) ^ 2 ∣ A i j - (1 : Matrix (Fin h) (Fin h) ℤ_[p]) i j) :
+    IsOneModPrimeSq A := by
   intro s e he i
   have e1 : e ᵥ* A - e = e ᵥ* (A - 1) := by rw [Matrix.vecMul_sub, Matrix.vecMul_one]
   rw [e1]
   simp only [Matrix.vecMul, dotProduct]
-  exact Finset.dvd_sum fun j _ => by rw [pow_succ]; exact mul_dvd_mul (he j) (by simpa using hA j i)
+  exact Finset.dvd_sum fun j _ => by rw [pow_add]; exact mul_dvd_mul (he j) (by simpa using hA j i)
 
-theorem congrOneModP_mul {A B : Matrix (Fin h) (Fin h) ℤ_[p]} (hA : IsOneModPrime A) (hB : IsOneModPrime B) : IsOneModPrime (A * B) := by
+theorem congrOneModP_mul {A B : Matrix (Fin h) (Fin h) ℤ_[p]} (hA : IsOneModPrimeSq A) (hB : IsOneModPrimeSq B) : IsOneModPrimeSq (A * B) := by
   intro s e he
   have e1 : e ᵥ* (A * B) - e = ((e ᵥ* A) ᵥ* B - e ᵥ* A) + (e ᵥ* A - e) := by
     rw [Matrix.vecMul_vecMul]; abel
   rw [e1]
   exact pPowDvd_add (hB s _ (pPowDvd_vecMul A he)) (hA s e he)
 
-theorem congrOneModP_pow {A : Matrix (Fin h) (Fin h) ℤ_[p]} (hA : IsOneModPrime A) (n : ℕ) : IsOneModPrime (A ^ n) := by
+theorem congrOneModP_pow {A : Matrix (Fin h) (Fin h) ℤ_[p]} (hA : IsOneModPrimeSq A) (n : ℕ) : IsOneModPrimeSq (A ^ n) := by
   induction n with
   | zero => intro s e _; rw [pow_zero, Matrix.vecMul_one, sub_self]; exact pPowDvd_zero _
   | succ n ih => rw [pow_succ]; exact congrOneModP_mul ih hA

@@ -11,7 +11,7 @@ def PreservesBallMasses (f : padicIntMvPowerSeries p h) (T : (Fin h → ℤ_[p])
   ∀ (m : ℕ) (z : Fin h → ℤ_[p]), levelCoeff₂ m f (reductionModPrimePow m (T z)) = levelCoeff₂ m f (reductionModPrimePow m z)
 def IsMovedBySymmetry (f : padicIntMvPowerSeries p h) (y : Fin h → ℤ_[p]) (m : ℕ) : Prop :=
   ∃ (T : (Fin h → ℤ_[p]) → Fin h → ℤ_[p]) (A : Matrix (Fin h) (Fin h) ℤ_[p]) (v : ℕ),
-    v ≤ m ∧ IsAffineWithLinearPart T A ∧ IsOneModPrime A ∧ PreservesBallMasses f T ∧ HasExactValuation v (T y - y)
+    v ≤ m ∧ IsAffineWithLinearPart T A ∧ IsOneModPrimeSq A ∧ PreservesBallMasses f T ∧ HasExactValuation v (T y - y)
 
 theorem preservesBallMasses_iterate {f : padicIntMvPowerSeries p h} {T : (Fin h → ℤ_[p]) → Fin h → ℤ_[p]} (hT : PreservesBallMasses f T) (n : ℕ) :
     PreservesBallMasses f T^[n] := by
@@ -32,14 +32,14 @@ theorem isMovedBySymmetry_succ_of_reduction_eq {f : padicIntMvPowerSeries p h} {
   rw [affine_sub_self_eq hT y y']
   exact hasExactValuation_add hE (pPowDvd_of_le (by omega) (hA m _ ((reduceVec_eq_iff m _ _).1 e)))
 
-theorem pow_dvd_ballMass_of_isMovedBySymmetry (hp2 : p ≠ 2) (f : padicIntMvPowerSeries p h) (k : ℕ) : ∀ (m : ℕ) (y : Fin h → ℤ_[p]), IsMovedBySymmetry f y m →
+theorem pow_dvd_ballMass_of_isMovedBySymmetry (f : padicIntMvPowerSeries p h) (k : ℕ) : ∀ (m : ℕ) (y : Fin h → ℤ_[p]), IsMovedBySymmetry f y m →
     (p : ℤ_[p]) ^ k ∣ levelCoeff₂ m f (reductionModPrimePow m y) := by
   induction k with
   | zero => intro m y _; simp
   | succ k ih =>
     intro m y hy
     obtain ⟨T0, A0, v, hv, hT0, hA0, hI0, hE0⟩ := id hy
-    have hE := hasExactValuation_iterate_prime_pow hp2 hT0 hA0 hE0 (m - v)
+    have hE := hasExactValuation_iterate_prime_pow hT0 hA0 hE0 (m - v)
     have hT := affine_iterate hT0 (p ^ (m - v))
     have hA := congrOneModP_pow hA0 (p ^ (m - v))
     have hI := preservesBallMasses_iterate hI0 (p ^ (m - v))
@@ -54,7 +54,7 @@ theorem pow_dvd_ballMass_of_isMovedBySymmetry (hp2 : p ≠ 2) (f : padicIntMvPow
       rw [reduce_reduceVec_succ] at e
       refine ⟨y', rfl, e, ?_⟩
       rw [← reduceVec_add, eq_comm, reduceVec_eq_iff, ← sub_sub, affine_sub_self_eq hT y y', add_sub_cancel_left]
-      exact hA m _ ((reduceVec_eq_iff m _ _).1 e)
+      exact pPowDvd_of_le (Nat.le_succ _) (hA m _ ((reduceVec_eq_iff m _ _).1 e))
     rw [levelCoeff_eq_sum_fiber_succ]
     refine pow_succ_dvd_sum_of_translation_invariant (reductionModPrimePow (m + 1) (T y - y)) (fun e => hE.2 ((reduceVec_eq_zero_iff _ _).1 e)) ?_ _ k _
       (fun b hb => ?_) (fun b hb => ?_) fun b hb => ?_
@@ -70,16 +70,16 @@ theorem pow_dvd_ballMass_of_isMovedBySymmetry (hp2 : p ≠ 2) (f : padicIntMvPow
     · obtain ⟨y', rfl, e, -⟩ := lift b hb
       exact ih _ _ (isMovedBySymmetry_succ_of_reduction_eq hy e)
 
-theorem ballMass_eq_zero_of_isMovedBySymmetry (hp2 : p ≠ 2) (f : padicIntMvPowerSeries p h) {m : ℕ} {y : Fin h → ℤ_[p]} (hy : IsMovedBySymmetry f y m) :
+theorem ballMass_eq_zero_of_isMovedBySymmetry (f : padicIntMvPowerSeries p h) {m : ℕ} {y : Fin h → ℤ_[p]} (hy : IsMovedBySymmetry f y m) :
     levelCoeff₂ m f (reductionModPrimePow m y) = 0 :=
   PadicInt.ext_of_toZModPow.1 fun k => by
     rw [map_zero, ← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
-    exact pow_dvd_ballMass_of_isMovedBySymmetry hp2 f k m y hy
+    exact pow_dvd_ballMass_of_isMovedBySymmetry f k m y hy
 
-theorem ballMass_eq_zero_of_forall_isMovedBySymmetry (hp2 : p ≠ 2) (f : padicIntMvPowerSeries p h) (n : ℕ) : ∀ (m : ℕ) (c : Fin h → ℤ_[p]),
+theorem ballMass_eq_zero_of_forall_isMovedBySymmetry (f : padicIntMvPowerSeries p h) (n : ℕ) : ∀ (m : ℕ) (c : Fin h → ℤ_[p]),
     (∀ y, reductionModPrimePow m y = reductionModPrimePow m c → IsMovedBySymmetry f y (m + n)) → levelCoeff₂ m f (reductionModPrimePow m c) = 0 := by
   induction n with
-  | zero => intro m c hc; exact ballMass_eq_zero_of_isMovedBySymmetry hp2 f (hc c rfl)
+  | zero => intro m c hc; exact ballMass_eq_zero_of_isMovedBySymmetry f (hc c rfl)
   | succ n ih =>
     intro m c hc
     rw [levelCoeff_eq_sum_fiber_succ]
