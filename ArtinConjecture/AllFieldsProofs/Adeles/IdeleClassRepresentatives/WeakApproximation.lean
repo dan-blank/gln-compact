@@ -1,5 +1,8 @@
 import ArtinConjecture.AllFieldsProofs.Adeles.IdeleClassRepresentatives.CongruenceSubgroup
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
+import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality
+
 set_option autoImplicit false
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
@@ -49,7 +52,7 @@ lemma finite_quot {m : K} (hm : m ≠ 0) (hγ : γ = w₀.valuation K m) :
   set H := (ArtinGalois.Z.iK K 1).range ⊔ uA w₀ γ
   have hH : IsOpen (H : Set (ArtinGalois.Z.FiniteAdelicGeneralLinear₂ K 1)) := Subgroup.isOpen_mono le_sup_right (isOpen_congruenceSubgroup₃ w₀ hm hγ)
   have : DiscreteTopology (ArtinGalois.Z.FiniteAdelicGeneralLinear₂ K 1 ⧸ H) := QuotientGroup.discreteTopology hH
-  obtain ⟨X, hX⟩ := ComplementsTheory.IdelicClassFields.B.idele_fin' (E := K)
+  obtain ⟨X, hX⟩ := ClassFieldsTheory.B.idele_fin' (E := K)
   have hc : IsCompact ((fun p : (FiniteAdeles₆ K)ˣ × (FiniteAdeles₆ K)ˣ => ((sc (p.1 * p.2) : ArtinGalois.Z.FiniteAdelicGeneralLinear₂ K 1) : ArtinGalois.Z.FiniteAdelicGeneralLinear₂ K 1 ⧸ H)) ''
       ((ArtinAllFieldsLemmas.KatzUniquenessProfiniteness.units K : Set (FiniteAdeles₆ K)ˣ) ×ˢ (X : Set (FiniteAdeles₆ K)ˣ))) :=
     ((ArtinAllFieldsLemmas.KatzUniquenessProfiniteness.isCompact_units K).prod X.finite_toSet.isCompact).image

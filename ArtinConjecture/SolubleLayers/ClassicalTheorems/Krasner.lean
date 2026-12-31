@@ -1,6 +1,8 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.AbsoluteGaloisGroup
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.FrobeniusAndInertia
-import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.Part23
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
+import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
+
 namespace ArtinSoluble.ClassicalResults
 
 theorem krasner (v : QPlace) (n : ℕ) : ∃ N : Subgroup GQ, IsOpen (N : Set GQ) ∧

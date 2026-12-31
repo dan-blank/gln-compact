@@ -1,13 +1,15 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.AbsoluteGaloisGroup
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.FrobeniusAndInertia
-import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.Part23
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
+import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Chebotarev
+
 namespace ArtinSoluble.ClassicalResults
 
 theorem chebotarev (U : Subgroup GQ) [U.Normal] (hU : IsOpen (U : Set GQ)) (g : GQ) (n : ℕ) :
     ∃ v : QPlace, n < v.char ∧ ∃ φ, v.IsFrob φ ∧ φ⁻¹ * g ∈ U := open ComplementsTheory in by
   have hn := ‹U.Normal›
   obtain ⟨N, hN, rfl⟩ := GQ.exists_field hU
-  obtain ⟨P, hP, hB, -, φ, hφ, hg⟩ := WeilGroupLocal.chebotarev IdelicClassFields.chebotarev_holds₂ ⊥ N hN
+  obtain ⟨P, hP, hB, -, φ, hφ, hg⟩ := WeilDeligneTheory.chebotarev ClassFieldsTheory.chebotarev_holds₂ ⊥ N hN
     ⟨bot_le, fun a _ h hh => hn.conj_mem h hh a⟩ g⁻¹ (FrobeniusInertiaGalois₂.Gal_bot _)
     ((Finset.range (n + 1)).filter Nat.Prime) (by simp)
   let v : QPlace := ⟨P, hP⟩

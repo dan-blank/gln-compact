@@ -1,6 +1,11 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.GreenbergWiles.Levels
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.GreenbergWiles.ArchimedeanFactor
-import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.Part23
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
+import Functoriality.SmallRank.EtaleCohomology.StrictHenselization.PointsOfSites
+import Functoriality.SmallRank.GaloisCohomology.GreenbergWiles.Main
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Statement
+import Functoriality.SmallRank.GaloisRepresentations.PolarisedDeformations.ExtendingHomomorphisms
+
 open ComplementsTheory
 noncomputable section
 namespace ArtinSoluble.PoitouTate₃.GreenbergWiles₃
@@ -11,22 +16,22 @@ variable {p : ℕ} [hp : Fact p.Prime] {ι κ X M M' A : Type} [AddCommGroup M] 
 
 def far (n : ℕ) : Set GQ := {g | ∃ w : QPlace, n < w.char ∧ g ∈ w.I}
 
-theorem exists_eq_conj {c : GQ} (h : GaloisLiftingCohomology.GaloisCohomology.Conj c) : ∃ g : GQ, c = g * Qb.conj * g⁻¹ := by
+theorem exists_eq_conj {c : GQ} (h : PolarisedDeformation.GreenbergWilesCohomology.Conj c) : ∃ g : GQ, c = g * Qb.conj * g⁻¹ := by
   obtain ⟨φ, h⟩ := h
   obtain ⟨g, rfl⟩ := NumberField.ComplexEmbedding.exists_comp_symm_eq_of_comp_eq (k := ℚ) Qb.toC φ (Subsingleton.elim _ _)
   exact ⟨g, AlgEquiv.ext fun x => g.symm_apply_eq.1 (Qb.toC.injective ((h x).trans (Qb.toComplex_conj _).symm))⟩
 
-theorem mem_gal (g : GQ) : g ∈ TB9.Gal ⊥ := by rw [TB9.Gal, IntermediateField.fixingSubgroup_bot]; trivial
+theorem mem_gal (g : GQ) : g ∈ CharactersWithLocalConditions.Gal ⊥ := by rw [CharactersWithLocalConditions.Gal, IntermediateField.fixingSubgroup_bot]; trivial
 
-theorem same_iff (x y : QPlace) : TC9.Same ⊥ x.ideal y.ideal ↔ x.char = y.char :=
+theorem same_iff (x y : QPlace) : AutomorphyLiftingStatement.Same ⊥ x.ideal y.ideal ↔ x.char = y.char :=
   ⟨fun ⟨g, _, e⟩ => by rw [QPlace.ext (y := g • x) e, QPlace.char_smul],
     fun h => (QPlace.exists_smul_eq h).imp fun g e => ⟨mem_gal g, congrArg QPlace.ideal e.symm⟩⟩
 
-theorem exists_reps (n : ℕ) : ∃ T, GaloisLiftingCohomology.GaloisCohomology.Reps ⊥ T ∧ ∀ w : QPlace, GaloisLiftingCohomology.GaloisCohomology.Out ⊥ T w.ideal ↔ n < w.char := by
+theorem exists_reps (n : ℕ) : ∃ T, PolarisedDeformation.GreenbergWilesCohomology.Reps ⊥ T ∧ ∀ w : QPlace, PolarisedDeformation.GreenbergWilesCohomology.Out ⊥ T w.ideal ↔ n < w.char := by
   classical
   choose! P hP using @QPlace.exists_char_eq
   refine ⟨((Finset.Iic n).filter Nat.Prime).image fun l => (@P l).ideal, ?_⟩
-  simp only [GaloisLiftingCohomology.GaloisCohomology.Reps, GaloisLiftingCohomology.GaloisCohomology.Out, Finset.forall_mem_image, Finset.mem_filter, Finset.mem_Iic, same_iff]
+  simp only [PolarisedDeformation.GreenbergWilesCohomology.Reps, PolarisedDeformation.GreenbergWilesCohomology.Out, Finset.forall_mem_image, Finset.mem_filter, Finset.mem_Iic, same_iff]
   exact ⟨⟨fun _ _ => QPlace.isMaximal _, fun a ha b hb e => by rw [hP ha.2, hP hb.2] at e; rw [e]⟩, fun w =>
     ⟨fun h => not_le.1 fun l => h ⟨l, w.char_prime⟩ (hP w.char_prime), fun h a ha => by rw [hP ha.2]; omega⟩⟩
 
@@ -44,21 +49,21 @@ theorem exists_bilin [Module (ZMod p) M] [Module (ZMod p) M'] [IsAddCyclic A] (B
     fun _ _ _ _ => he.eq_iff.trans Subtype.ext_iff⟩
 
 theorem rat_le [IsAddCyclic A] (tA : IsTorsionKilledByPow p A) (hn : p ≤ n) (d : Dual (levelFilter (far n)) (tw (ratCyclotomicCharacter p) A) ρ ρ' B) (t : ∀ m : M, p • m = 0)
-    {T} (hT : GaloisLiftingCohomology.GaloisCohomology.Reps ⊥ T) (out : ∀ w : QPlace, GaloisLiftingCohomology.GaloisCohomology.Out ⊥ T w.ideal ↔ n < w.char) {r : ℕ}
-    (hr : ∀ c, GaloisLiftingCohomology.GaloisCohomology.Conj c → p ^ r ≤ Nat.card (Set.range fun m => m + ρ c m)) :
+    {T} (hT : PolarisedDeformation.GreenbergWilesCohomology.Reps ⊥ T) (out : ∀ w : QPlace, PolarisedDeformation.GreenbergWilesCohomology.Out ⊥ T w.ideal ↔ n < w.char) {r : ℕ}
+    (hr : ∀ c, PolarisedDeformation.GreenbergWilesCohomology.Conj c → p ^ r ≤ Nat.card (Set.range fun m => m + ρ c m)) :
     Finite (TrivialisedCocycles (levelFilter (far n)) (fun P : T => QPlace.D ⟨P, hT.1 P P.2⟩) ρ) ∧
       Nat.card (TrivialisedCocycles (levelFilter (far n)) (fun P : T => QPlace.D ⟨P, hT.1 P P.2⟩) ρ) * p ^ r ≤ Nat.card (Z (levelFilter (far n)) ρ') := by
   have := AddCommGroup.zmodModule t; have := AddCommGroup.zmodModule (d.tors t)
   have := d.left.finite; have := d.right.finite
   let lin {M : Type} [AddCommGroup M] [Module (ZMod p) M] {ρ : GQ → M →+ M} (m : Mod (levelFilter (far n)) (Nat.card A) ρ) (g : GQ) : M ≃ₗ[ZMod p] M :=
     ⟨(ρ g).toZModLinearMap p, ρ g⁻¹, fun x => by simp [← m.mul, m.one], fun x => by simp [← m.mul, m.one]⟩
-  have ev {Q : GQ → Prop} : (∀ᶠ g in levelFilter (far n), Q g) ↔ (∃ N : TB9.Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ TB9.Gal N, Q g) ∧
-      ∀ P : Ideal AlgebraicIntegers₃, P.IsMaximal → GaloisLiftingCohomology.GaloisCohomology.Out ⊥ T P → ∀ g ∈ TB9.Ine P, Q g :=
+  have ev {Q : GQ → Prop} : (∀ᶠ g in levelFilter (far n), Q g) ↔ (∃ N : CharactersWithLocalConditions.Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ CharactersWithLocalConditions.Gal N, Q g) ∧
+      ∀ P : Ideal AlgebraicIntegers₃, P.IsMaximal → PolarisedDeformation.GreenbergWilesCohomology.Out ⊥ T P → ∀ g ∈ CharactersWithLocalConditions.Ine P, Q g :=
     and_congr (krullTopology_mem_nhds_one_iff ℚ Qb _) ⟨fun h P m o g hg => h ⟨⟨P, m⟩, (out ⟨P, m⟩).1 o, hg⟩,
       fun h g ⟨w, hw, hg⟩ => h _ w.2 ((out w).2 hw) g hg⟩
   obtain ⟨b, hb⟩ := exists_bilin (p := p) B
   have b0 (x : M) (y : M') : b x y = 0 → B x y = 0 := by simpa using (hb x y 0 0).1
-  have S : GaloisLiftingCohomology.GaloisCohomology.Setup p ⊥ (ZMod p) M M' (lin d.left) (lin d.right) b T := by
+  have S : PolarisedDeformation.GreenbergWilesCohomology.Setup p ⊥ (ZMod p) M M' (lin d.left) (lin d.right) b T := by
     refine ⟨hp.out, ⟨inferInstance, .ofRingEquiv (IntermediateField.botEquiv ℚ Qb).symm.toRingEquiv⟩, inferInstance, by simp, inferInstance, inferInstance,
       fun a _ b _ => LinearEquiv.ext (d.left.mul a b), fun a _ b _ => LinearEquiv.ext (d.right.mul a b),
       (ev.1 d.left.triv).1.imp fun N h => ⟨h.1, fun g _ hg => LinearEquiv.ext (h.2 g hg)⟩,
@@ -73,14 +78,14 @@ theorem rat_le [IsAddCyclic A] (tA : IsTorsionKilledByPow p A) (hn : p ≤ n) (d
       exact by_contra fun h => ((out w).1 fun P hP => (h ⟨P, hP⟩).elim).not_ge (hw.trans_le hn)
   have card (V : Type) [AddCommGroup V] [Module (ZMod p) V] [Module.Finite (ZMod p) V] : p ^ Module.finrank (ZMod p) V = Nat.card V := by
     rw [Module.natCard_eq_pow_finrank (K := ZMod p), Nat.card_zmod]
-  have H := GaloisLiftingCohomology.GaloisCohomology.greenberg_wiles_inequality p ⊥ (ZMod p) M M' _ _ b T ∅ 0 r 0 S (by simp [GaloisLiftingCohomology.GaloisCohomology.Reps]) (by simp) (by simp) (by simp) (by simp)
-    (fun c _ hc => (Nat.pow_le_pow_iff_right hp.out.one_lt).1 (by rw [GaloisLiftingCohomology.GaloisCohomology.rk, card]; exact hr c hc)) (.inl rfl)
-  rw [GaloisLiftingCohomology.GaloisCohomology.U.span_selmerCocyclePairs, GaloisLiftingCohomology.GaloisCohomology.U.span_dualSelmerCocycles] at H
+  have H := PolarisedDeformation.GreenbergWilesCohomology.greenberg_wiles_inequality p ⊥ (ZMod p) M M' _ _ b T ∅ 0 r 0 S (by simp [PolarisedDeformation.GreenbergWilesCohomology.Reps]) (by simp) (by simp) (by simp) (by simp)
+    (fun c _ hc => (Nat.pow_le_pow_iff_right hp.out.one_lt).1 (by rw [PolarisedDeformation.GreenbergWilesCohomology.rk, card]; exact hr c hc)) (.inl rfl)
+  rw [PolarisedDeformation.df4.span_Zc_eq_framedCocycleSubspace, PolarisedDeformation.GreenbergWilesCohomology.U.span_dualSelmerCocycles₂] at H
   obtain ⟨f1, f2, le⟩ := H
   replace le := Nat.pow_le_pow_right hp.out.pos le
   rw [Finset.card_empty, add_zero, add_zero, pow_add, card, card] at le
   have := @Module.finite_of_finite _ _ _ _ _ _ f1
-  let i (x : TrivialisedCocycles (levelFilter (far n)) (fun P : T => QPlace.D ⟨P, hT.1 P P.2⟩) ρ) : GaloisLiftingCohomology.GaloisCohomology.U.ZcS ⊥ (lin d.left) T ∅ 0 :=
+  let i (x : TrivialisedCocycles (levelFilter (far n)) (fun P : T => QPlace.D ⟨P, hT.1 P P.2⟩) ρ) : PolarisedDeformation.df4.FramedCocycleSubspace ⊥ (lin d.left) T ∅ 0 :=
     ⟨(fun g => x.1.1 g, x.1.2), ⟨fun a b => x.2.1.1 a b, (ev.1 x.2.1.2).1.imp fun N h => ⟨h.1, fun g => h.2 g⟩⟩,
       fun P g hg => x.2.2 P g (QPlace.ext hg), fun P m o _ g => (ev.1 x.2.1.2).2 P m o g, by simp⟩
   have hi : Injective i := fun x y e => Subtype.ext (Prod.ext (funext fun g => congrArg (·.1.1 ⟨g, mem_gal g⟩) e) (congrArg (·.1.2) e))

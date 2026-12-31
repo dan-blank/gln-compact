@@ -1,45 +1,220 @@
-import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.Part22
+import Mathlib
+import ForMathlib.Compatibility.Lemmas
+import ForMathlib.Compatibility.MemLp
+import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.TraceNormFormulas
+import Functoriality.SmallRank.Curves.MoretBailly.TotallyRealField
+import Functoriality.SmallRank.EtaleCohomology.StrictHenselization.PointsOfSites
+import Functoriality.SmallRank.GaloisRepresentations.Adequacy.CocyclesModuloScalars
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Statement
+import Functoriality.SmallRank.PadicGroups.FintzenShin.DegreeOneReduction
+namespace ComplementsTheory
+section
+open scoped NumberField Pointwise
+open IsDedekindDomain
+namespace TB9
+abbrev Qb : Type := AlgebraicClosure ℚ
+abbrev G : Type := Qb ≃ₐ[ℚ] Qb
+abbrev AlgebraicIntegers₂ : Type := 𝓞 Qb
+abbrev Fld : Type := IntermediateField ℚ Qb
+noncomputable def Gal (k : Fld) : Subgroup G := k.fixingSubgroup
+noncomputable def Dec (P : Ideal AlgebraicIntegers₂) : Subgroup G := MulAction.stabilizer G P
+noncomputable def Ine (P : Ideal AlgebraicIntegers₂) : Subgroup G := P.inertia G
+end TB9
+end
+section
+open scoped NumberField Pointwise Matrix
+open IsDedekindDomain TB9
+namespace TC9
+abbrev LadicAlgebraicClosure (l : ℕ) [Fact l.Prime] : Type := PadicAlgCl l
+noncomputable abbrev LadicClosureIntegers (l : ℕ) [Fact l.Prime] : ValuationSubring (LadicAlgebraicClosure l) :=
+  (Valued.v : Valuation (LadicAlgebraicClosure l) NNReal).valuationSubring
+section
+variable {m l : ℕ} [Fact l.Prime] {A : Type}
+def IsHom {M : Type} [Monoid M] (H : Subgroup G) (r : G → M) : Prop :=
+  ∀ a ∈ H, ∀ b ∈ H, r (a * b) = r a * r b
+noncomputable def loc (k : Fld) (P : Ideal AlgebraicIntegers₂) : Subgroup G := Dec P ⊓ Gal k
+end
+end TC9
+end
+section
+open scoped NumberField Pointwise Matrix
+open IsDedekindDomain TB9
+namespace TC9
+variable {m l : ℕ} [Fact l.Prime] {k N E₀ : Fld} {P : Ideal AlgebraicIntegers₂} {H : Subgroup G}
+lemma mem_ladicClosureIntegers_iff {x : LadicAlgebraicClosure l} : x ∈ LadicClosureIntegers l ↔ ‖x‖ ≤ 1 := by
+  rw [Valuation.mem_valuationSubring_iff, ← PadicAlgCl.valuation_coe]; exact_mod_cast Iff.rfl
+end TC9
+end
+end ComplementsTheory
+namespace ComplementsTheory
+section
+open NumberField IsDedekindDomain WithZero
+namespace TC9
+set_option linter.unusedSectionVars false
+variable {E : Type} [Field E] [NumberField E]
+noncomputable def vl (w : HeightOneSpectrum (𝓞 E)) :
+    (FiniteAdeleRing (𝓞 E) E)ˣ →* WithZero (Multiplicative ℤ) where
+  toFun y := Valued.v ((y : FiniteAdeleRing (𝓞 E) E) w)
+  map_one' := map_one (Valued.v : Valuation (w.adicCompletion E) _)
+  map_mul' x y := map_mul (Valued.v : Valuation (w.adicCompletion E) _) (x.val w) (y.val w)
+theorem ideleValuation_ne_zero (w : HeightOneSpectrum (𝓞 E)) (y) : vl w y ≠ 0 :=
+  (IsUnit.map (vl w) (Group.isUnit y)).ne_zero
+theorem ideleValuation_unitEmbedding (w : HeightOneSpectrum (𝓞 E)) (a : Eˣ) :
+    vl w (FiniteAdeleRing.unitEmbedding (𝓞 E) E a) = w.valuation E a :=
+  HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w _
+end TC9
+end
+end ComplementsTheory
+namespace ComplementsTheory
+section
+open scoped NumberField Pointwise Classical
+open TB9 TC9 IsDedekindDomain NumberField
+noncomputable section
+namespace IdelicClassFields
+abbrev Pl (k : Type) [Field k] [NumberField k] : Type := HeightOneSpectrum (𝓞 k)
+end IdelicClassFields
+end
+end
+end ComplementsTheory
+namespace ComplementsTheory
+section
+open scoped TensorProduct
+open TB9 TC9 IsLocalRing
+namespace InducedEmbeddings
+variable {l : ℕ} [Fact l.Prime] {n : ℕ}
+def IsFiniteLevelOn (H : Subgroup G) {Q : Type} [One Q] (f : G → Q) : Prop :=
+  ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ H, g ∈ Gal N → f g = 1
+end InducedEmbeddings
+end
+section
+open scoped NumberField Pointwise Classical Topology Valued
+open TB9 TC9 IsDedekindDomain NumberField WithZero Filter
+noncomputable section
+namespace IdelicClassFields
+namespace B
+variable {K : Type} [Field K] [NumberField K]
+theorem val_span {E : Type} [Field E] [NumberField E] (v : Pl E) {x : 𝓞 E} (hx : x ≠ 0) :
+    v.valuation E (algebraMap _ E x) = exp (-(FractionalIdeal.count E v ((Ideal.span {x} : Ideal (𝓞 E)) :
+      FractionalIdeal (nonZeroDivisors (𝓞 E)) E))) := by
+  rw [FractionalIdeal.count_coe E v (by simpa using hx), ← v.intValuation_if_neg hx]
+  exact v.valuation_of_algebraMap x
+theorem val_span' {E : Type} [Field E] [NumberField E] (v : Pl E) {a : E} (ha : a ≠ 0) : v.valuation E a =
+    exp (-(FractionalIdeal.count E v (FractionalIdeal.spanSingleton (nonZeroDivisors (𝓞 E)) a))) := by
+  obtain ⟨x, y, hy, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 E) a
+  have hy0 := nonZeroDivisors.ne_zero hy
+  have hx : x ≠ 0 := by rintro rfl; simp at ha
+  rw [map_div₀, val_span v hx, val_span v hy0, ← FractionalIdeal.spanSingleton_div_spanSingleton,
+    ← FractionalIdeal.coeIdeal_span_singleton, ← FractionalIdeal.coeIdeal_span_singleton,
+    div_eq_mul_inv (_ : FractionalIdeal _ E), FractionalIdeal.count_mul E v
+      (FractionalIdeal.coeIdeal_ne_zero.2 (by simpa using hx))
+      (inv_ne_zero (FractionalIdeal.coeIdeal_ne_zero.2 (by simpa using hy0))),
+    FractionalIdeal.count_inv, ← exp_sub]
+  congr 1; ring
+theorem idele_fin' {E : Type} [Field E] [NumberField E] : ∃ X : Finset (FiniteAdeleRing (𝓞 E) E)ˣ, ∀ y, ∃ z ∈ X, ∃ a : Eˣ,
+    ∀ v, vl v (y * (FiniteAdeleRing.unitEmbedding (𝓞 E) E a * z)⁻¹) = 1 := by
+  classical
+  have hT : ∀ y : (FiniteAdeleRing (𝓞 E) E)ˣ, ∃ I : (FractionalIdeal (nonZeroDivisors (𝓞 E)) E)ˣ,
+      ∀ v, vl v y = exp (-(FractionalIdeal.count E v I.val)) := fun y =>
+    ⟨Units.mk0 (∏ᶠ v : Pl E, (v.asIdeal : FractionalIdeal _ E) ^ (-log (vl v y))) (finprod_induction (· ≠ 0)
+      one_ne_zero (fun _ _ => mul_ne_zero) fun v => zpow_ne_zero _ (FractionalIdeal.coeIdeal_ne_zero.2 v.ne_bot)),
+      fun v => by
+        rw [Units.val_mk0, FractionalIdeal.count_finprod E v _ ((FiniteAdeleRing.isUnit_iff.1 y.isUnit).2.mono
+          fun w hw => by rw [show vl w y = 1 from hw]; simp), neg_neg, exp_log (ideleValuation_ne_zero v y)]⟩
+  choose I hI using hT
+  let Q := (FractionalIdeal (nonZeroDivisors (𝓞 E)) E)ˣ ⧸ (toPrincipalIdeal (𝓞 E) E).range
+  have : Finite Q := Finite.of_equiv _ (ClassGroup.equiv (R := 𝓞 E) E).toEquiv
+  have := Fintype.ofFinite Q
+  let q : (FiniteAdeleRing (𝓞 E) E)ˣ → Q := fun y => QuotientGroup.mk (I y)
+  refine ⟨Finset.univ.image (Function.invFun q), fun y => ⟨Function.invFun q (q y), by simp, ?_⟩⟩
+  obtain ⟨a, ha⟩ := QuotientGroup.eq.1 (Function.invFun_eq (f := q) ⟨y, rfl⟩)
+  refine ⟨a, fun v => ?_⟩
+  rw [eq_inv_mul_iff_mul_eq] at ha
+  rw [map_mul, map_inv, map_mul, ideleValuation_unitEmbedding, val_span' v a.ne_zero, hI, hI, ← ha, Units.val_mul,
+    coe_toPrincipalIdeal, FractionalIdeal.count_mul E v (Units.ne_zero _)
+      (FractionalIdeal.spanSingleton_ne_zero_iff.2 a.ne_zero), neg_add, exp_add, mul_comm (exp _),
+    mul_inv_cancel₀ (mul_ne_zero exp_ne_zero exp_ne_zero)]
+end B
+end IdelicClassFields
+end
+end
+end ComplementsTheory
+namespace ComplementsTheory
+section
+open scoped NumberField Pointwise
+open TB9 TC9
+namespace InducedEmbeddings
+namespace B
+variable {P : Ideal AlgebraicIntegers₂} {k : Fld} {p : ℕ} [Fact p.Prime]
+lemma norm_p : ‖(p : LadicAlgebraicClosure p)‖ < 1 := by
+  have : (p : LadicAlgebraicClosure p) = ((p : ℚ_[p]) : LadicAlgebraicClosure p) := by simp
+  rw [this, PadicAlgCl.norm_extends]; exact Padic.norm_p_lt_one
+variable {j : Qb →+* LadicAlgebraicClosure p}
+lemma norm_gal (g : LadicAlgebraicClosure p ≃ₐ[ℚ_[p]] LadicAlgebraicClosure p) (x : LadicAlgebraicClosure p) : ‖g x‖ = ‖x‖ := by
+  rw [← PadicAlgCl.spectralNorm_eq, ← PadicAlgCl.spectralNorm_eq]
+  exact (spectralNorm_eq_of_equiv g x).symm
+end B
+end InducedEmbeddings
+end
+end ComplementsTheory
+
+open AdelicSymplecticBasics (Pl)
+open ArithmeticGroupCohomology.FintzenShinCharacter (val_alg)
+open AutomorphyLiftingStatement (IsHom fd_cyc loc loc_mono)
+open CharactersWithLocalConditions (Dec Fld G Gal Gal_anti Zb exists_normal isOpen_Gal mem_Gal)
+open DworkFamily.St (cyc)
+open MoretBaillyTheory.WeierstrassNormalFormTorsion (hom_one)
+open TameTaylorWilesSystems (Fv imS)
+open WeilDeligneTheory (Pt)
+open WeilDeligneTheory.F (Ex PlaceLiesOverAlong₂ PlacesOverHom exT finrank_sum isContinuousExtension_placesOverHom)
+namespace ComplementsTheory
+section
+open scoped NumberField Pointwise Matrix Classical
+open IsDedekindDomain MeasureTheory NumberField
+noncomputable section
+namespace WeilGroupLocal
+namespace Pt
+local instance instNumberFieldPointField (x : Pt) : NumberField x.k := { to_finiteDimensional := x.fd }
+scoped[ComplementsTheory] attribute [instance] ComplementsTheory.WeilGroupLocal.Pt.instNumberFieldPointField
+end Pt
+end WeilGroupLocal
+end
+end
+end ComplementsTheory
 namespace ComplementsTheory
 section
 open NumberField Filter Polynomial
-open AdelicSymplecticBasics (Pl LocalCompletion₂)
-open AdelicConjugation (conjugatePlace₃)
-open TotallyRealLocalGeneralLinear (GLv)
-open TB9 WeilGroupLocal
-open TC9 hiding Pl
+open WeilGroupLocal
+
 open scoped Classical Matrix
 set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCyclicSolvable
 namespace T
-def LocFin : Prop := ∀ (k : Fld) [NumberField k] (P : Ideal AlgebraicIntegers₂) (n : ℕ), P.IsMaximal → ∃ N : Fld, FiniteDimensional ℚ N ∧
-  ∀ (Δ : Type) [Group Δ] [Finite Δ] (f : G → Δ), Nat.card Δ ≤ n → IsHom (loc k P) f → InducedEmbeddings.IsFiniteLevelOn (loc k P) f → ∀ g ∈ loc k P ⊓ Gal N, f g = 1
+def LocFin : Prop := ∀ (k : Fld) [NumberField k] (P : Ideal Zb) (n : ℕ), P.IsMaximal → ∃ N : Fld, FiniteDimensional ℚ N ∧
+  ∀ (Δ : Type) [Group Δ] [Finite Δ] (f : G → Δ), Nat.card Δ ≤ n → IsHom (loc k P) f → LocalLiftingRing.Sm (loc k P) f → ∀ g ∈ loc k P ⊓ Gal N, f g = 1
 end T
 end LocalCyclicSolvable
 end
 end
 section
-open TB9 TC9
+
 namespace LocalCyclicSolvable
 namespace KummerFinitenessCyclicSolvable
-def CycFin : Prop := ∀ (k : Fld) (P : Ideal AlgebraicIntegers₂) (l : ℕ), FiniteDimensional ℚ k → P.IsMaximal → l.Prime →
+def CycFin : Prop := ∀ (k : Fld) (P : Ideal Zb) (l : ℕ), FiniteDimensional ℚ k → P.IsMaximal → l.Prime →
   ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ U : Subgroup G, U ≤ loc k P →
     (∃ N' : Fld, FiniteDimensional ℚ N' ∧ loc k P ⊓ Gal N' ≤ U) → (∀ g ∈ loc k P, ∀ u ∈ U, g * u * g⁻¹ ∈ U) →
     (∃ s ∈ loc k P, s ^ l ∈ U ∧ ∀ g ∈ loc k P, ∃ i : ℕ, ∃ u ∈ U, g = s ^ i * u) → loc k P ⊓ Gal N ≤ U
-def Solv : Prop := ∀ (k : Fld) (P : Ideal AlgebraicIntegers₂) (Δ : Type) [Group Δ] [Finite Δ] (f : G → Δ), FiniteDimensional ℚ k →
-  P.IsMaximal → IsHom (loc k P) f → InducedEmbeddings.IsFiniteLevelOn (loc k P) f → (∀ x : Δ, ∃ g ∈ loc k P, f g = x) → Nontrivial Δ →
+def Solv : Prop := ∀ (k : Fld) (P : Ideal Zb) (Δ : Type) [Group Δ] [Finite Δ] (f : G → Δ), FiniteDimensional ℚ k →
+  P.IsMaximal → IsHom (loc k P) f → LocalLiftingRing.Sm (loc k P) f → (∀ x : Δ, ∃ g ∈ loc k P, f g = x) → Nontrivial Δ →
   ∃ M : Subgroup Δ, M.Normal ∧ M.index.Prime
 end KummerFinitenessCyclicSolvable
 end LocalCyclicSolvable
 end
 section
-open TB9 TC9
+
 open scoped Classical
 namespace LocalCyclicSolvable
 namespace KummerFinitenessHom
-theorem hom_one {Δ : Type} [Group Δ] {H : Subgroup G} {f : G → Δ} (hf : IsHom H f) : f 1 = 1 := by
-  have := hf 1 (one_mem _) 1 (one_mem _)
-  simpa using this.symm
 theorem hom_inv {Δ : Type} [Group Δ] {H : Subgroup G} {f : G → Δ} (hf : IsHom H f) {g : G} (hg : g ∈ H) :
     f g⁻¹ = (f g)⁻¹ := by
   have := hf g⁻¹ (inv_mem hg) g hg
@@ -67,7 +242,7 @@ theorem cut_hom {Δ : Type} [Group Δ] {H : Subgroup G} {f : G → Δ} (hf : IsH
 theorem cut_eq {Δ : Type} [Group Δ] {f : G → Δ} {M : Subgroup Δ} {g : G} (hg : f g ∈ M) :
     ((codRestrictOrOne f M g : M) : Δ) = f g := by simp [codRestrictOrOne, dif_pos hg]
 theorem smooth_codRestrictOrOne {Δ : Type} [Group Δ] {H : Subgroup G} {f : G → Δ} (hf : IsHom H f) (M : Subgroup Δ)
-    (hs : InducedEmbeddings.IsFiniteLevelOn H f) : InducedEmbeddings.IsFiniteLevelOn (pre H f hf M) (codRestrictOrOne f M) := by
+    (hs : LocalLiftingRing.Sm H f) : LocalLiftingRing.Sm (pre H f hf M) (codRestrictOrOne f M) := by
   obtain ⟨N, hN, h⟩ := hs
   refine ⟨N, hN, fun g hg hN' => Subtype.ext ?_⟩
   rw [cut_eq hg.2, h g hg.1 hN']; rfl
@@ -75,10 +250,10 @@ end KummerFinitenessHom
 end LocalCyclicSolvable
 end
 section
-open TB9 TC9
+
 namespace LocalCyclicSolvable
 namespace KummerFinitenessOpenSubgroups
-theorem open_loc (k N : Fld) (P : Ideal AlgebraicIntegers₂) [FiniteDimensional ℚ N] (hkN : k ≤ N)
+theorem open_loc (k N : Fld) (P : Ideal Zb) [FiniteDimensional ℚ N] (hkN : k ≤ N)
     (hn : ∀ g : G, ∀ h ∈ Gal N, g * h * g⁻¹ ∈ Gal N) (U : Subgroup G) (h1 : loc k P ⊓ Gal N ≤ U)
     (h2 : U ≤ loc k P) : ∃ k' : Fld, FiniteDimensional ℚ k' ∧ loc k' P = U := by
   have hN : (Gal N).Normal := ⟨fun n hn' g => hn g n hn'⟩
@@ -106,7 +281,7 @@ theorem open_loc (k N : Fld) (P : Ideal AlgebraicIntegers₂) [FiniteDimensional
       exact mul_mem hu (h1 hhl)
     · intro x hx
       exact ⟨(Subgroup.mem_inf.1 (h2 hx)).1, by rw [hG]; exact Subgroup.mem_sup_left hx⟩
-theorem finite_subgroups_between_decomposition (k N : Fld) (P : Ideal AlgebraicIntegers₂) [FiniteDimensional ℚ N]
+theorem finite_subgroups_between_decomposition (k N : Fld) (P : Ideal Zb) [FiniteDimensional ℚ N]
     (hn : ∀ g : G, ∀ h ∈ Gal N, g * h * g⁻¹ ∈ Gal N) :
     Finite {U : Subgroup G // loc k P ⊓ Gal N ≤ U ∧ U ≤ loc k P} := by
   have hN : (Gal N).Normal := ⟨fun n hn' g => hn g n hn'⟩
@@ -170,37 +345,32 @@ end KummerFinitenessPrimeIndex
 end LocalCyclicSolvable
 end
 section
-open TB9 TC9 LocalCyclicSolvable.KummerFinitenessHom LocalCyclicSolvable.KummerFinitenessOpenSubgroups LocalCyclicSolvable.KummerFinitenessPrimeIndex LocalCyclicSolvable.KummerFinitenessCyclicSolvable
+open LocalCyclicSolvable.KummerFinitenessHom LocalCyclicSolvable.KummerFinitenessOpenSubgroups LocalCyclicSolvable.KummerFinitenessPrimeIndex LocalCyclicSolvable.KummerFinitenessCyclicSolvable
 namespace LocalCyclicSolvable
 namespace KummerFinitenessInductionBase
-def Claim (n : ℕ) : Prop := ∀ (k : Fld) (P : Ideal AlgebraicIntegers₂), FiniteDimensional ℚ k → P.IsMaximal →
+def Claim (n : ℕ) : Prop := ∀ (k : Fld) (P : Ideal Zb), FiniteDimensional ℚ k → P.IsMaximal →
   ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ (Δ : Type) [Group Δ] [Finite Δ] (f : G → Δ), Nat.card Δ ≤ n →
-    IsHom (loc k P) f → InducedEmbeddings.IsFiniteLevelOn (loc k P) f → ∀ g ∈ loc k P ⊓ Gal N, f g = 1
+    IsHom (loc k P) f → LocalLiftingRing.Sm (loc k P) f → ∀ g ∈ loc k P ⊓ Gal N, f g = 1
 theorem claim_zero : Claim 0 := by
   intro k P hk hP
   refine ⟨k, hk, fun Δ _ _ f hc _ _ g _ => ?_⟩
   have := (Nat.card_pos (α := Δ)).ne'
   omega
-def img {Δ : Type} [Group Δ] (H : Subgroup G) (f : G → Δ) (hf : IsHom H f) : Subgroup Δ where
-  carrier := f '' (H : Set G)
-  mul_mem' := fun {a b} ⟨x, hx, hxa⟩ ⟨y, hy, hyb⟩ => ⟨x * y, mul_mem hx hy, by rw [hf x hx y hy, hxa, hyb]⟩
-  one_mem' := ⟨1, one_mem _, hom_one hf⟩
-  inv_mem' := fun {a} ⟨x, hx, hxa⟩ => ⟨x⁻¹, inv_mem hx, by rw [hom_inv hf hx, hxa]⟩
 theorem pre_img {Δ : Type} [Group Δ] (H : Subgroup G) (f : G → Δ) (hf : IsHom H f) :
-    pre H f hf (img H f hf) = H := by
+    pre H f hf (imS H f hf) = H := by
   ext g; exact ⟨fun h => h.1, fun h => ⟨h, g, h, rfl⟩⟩
 end KummerFinitenessInductionBase
 end LocalCyclicSolvable
 end
 section
-open TB9 TC9 LocalCyclicSolvable.KummerFinitenessHom LocalCyclicSolvable.KummerFinitenessOpenSubgroups LocalCyclicSolvable.KummerFinitenessPrimeIndex LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessInductionBase
+open LocalCyclicSolvable.KummerFinitenessHom LocalCyclicSolvable.KummerFinitenessOpenSubgroups LocalCyclicSolvable.KummerFinitenessPrimeIndex LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessInductionBase
 namespace LocalCyclicSolvable
 namespace KummerFinitenessInductionStep
-def CycP (k : Fld) (P : Ideal AlgebraicIntegers₂) (l : ℕ) (N : Fld) : Prop := ∀ U : Subgroup G, U ≤ loc k P →
+def CycP (k : Fld) (P : Ideal Zb) (l : ℕ) (N : Fld) : Prop := ∀ U : Subgroup G, U ≤ loc k P →
     (∃ N' : Fld, FiniteDimensional ℚ N' ∧ loc k P ⊓ Gal N' ≤ U) → (∀ g ∈ loc k P, ∀ u ∈ U, g * u * g⁻¹ ∈ U) →
     (∃ s ∈ loc k P, s ^ l ∈ U ∧ ∀ g ∈ loc k P, ∃ i : ℕ, ∃ u ∈ U, g = s ^ i * u) → loc k P ⊓ Gal N ≤ U
-theorem step_sub {Δ : Type} [Group Δ] [Finite Δ] {k N : Fld} {P : Ideal AlgebraicIntegers₂} {f : G → Δ}
-    (hf : IsHom (loc k P) f) (hsm : InducedEmbeddings.IsFiniteLevelOn (loc k P) f) (hsu : ∀ x : Δ, ∃ g ∈ loc k P, f g = x)
+theorem step_sub {Δ : Type} [Group Δ] [Finite Δ] {k N : Fld} {P : Ideal Zb} {f : G → Δ}
+    (hf : IsHom (loc k P) f) (hsm : LocalLiftingRing.Sm (loc k P) f) (hsu : ∀ x : Δ, ∃ g ∈ loc k P, f g = x)
     (M : Subgroup Δ) [M.Normal] (hp : M.index.Prime) (hN : CycP k P M.index N) :
     loc k P ⊓ Gal N ≤ pre (loc k P) f hf M := by
   obtain ⟨t, ht, htx⟩ := prime_index M hp
@@ -237,7 +407,7 @@ theorem claim_succ (hc : CycFin) (hs : Solv) (n : ℕ) (ih : Claim n) : Claim (n
   haveI hfin := finite_subgroups_between_decomposition k N₂ P hn
   have hS : ∀ U : {U : Subgroup G // loc k P ⊓ Gal N₂ ≤ U ∧ U ≤ loc k P}, ∃ N : Fld, FiniteDimensional ℚ N ∧
       ∀ (Δ : Type) [Group Δ] [Finite Δ] (f : G → Δ), Nat.card Δ ≤ n →
-        IsHom U.1 f → InducedEmbeddings.IsFiniteLevelOn U.1 f → ∀ g ∈ U.1 ⊓ Gal N, f g = 1 := by
+        IsHom U.1 f → LocalLiftingRing.Sm U.1 f → ∀ g ∈ U.1 ⊓ Gal N, f g = 1 := by
     intro U
     obtain ⟨k', hk', he⟩ := open_loc k N₂ P (le_sup_left.trans hle) hn U.1 U.2.1 U.2.2
     obtain ⟨N, h1, h2⟩ := ih k' P hk' hP
@@ -249,9 +419,9 @@ theorem claim_succ (hc : CycFin) (hs : Solv) (n : ℕ) (ih : Claim n) : Claim (n
   have hg1 := Subgroup.mem_inf.1 hg
   have hg2 : g ∈ Gal N₂ := Gal_anti le_sup_left hg1.2
   have hgU : ∀ U, g ∈ Gal (NU U) := fun U => Gal_anti ((le_iSup NU U).trans le_sup_right) hg1.2
-  by_cases hsur : img (loc k P) f hf = ⊤
+  by_cases hsur : imS (loc k P) f hf = ⊤
   · have hsu : ∀ x : Δ, ∃ g ∈ loc k P, f g = x := fun x => by
-      have : x ∈ img (loc k P) f hf := hsur ▸ Subgroup.mem_top x
+      have : x ∈ imS (loc k P) f hf := hsur ▸ Subgroup.mem_top x
       exact this
     by_cases hnt : Nontrivial Δ
     · obtain ⟨M, hMn, hMp⟩ := hs k P Δ f hk hP hf hsm hsu hnt
@@ -269,11 +439,11 @@ theorem claim_succ (hc : CycFin) (hs : Solv) (n : ℕ) (ih : Claim n) : Claim (n
       exact Subsingleton.elim _ _
   · let U0 : {U : Subgroup G // loc k P ⊓ Gal N₂ ≤ U ∧ U ≤ loc k P} := ⟨loc k P, inf_le_left, le_rfl⟩
     have hR := pre_img (loc k P) f hf
-    have hh := cut_hom hf (img (loc k P) f hf)
-    have hm := smooth_codRestrictOrOne hf (img (loc k P) f hf) hsm
+    have hh := cut_hom hf (imS (loc k P) f hf)
+    have hm := smooth_codRestrictOrOne hf (imS (loc k P) f hf) hsm
     rw [hR] at hh hm
-    have hgR : f g ∈ img (loc k P) f hf := ⟨g, hg1.1, rfl⟩
-    have := hPU U0 _ (codRestrictOrOne f (img (loc k P) f hf)) (by have := card_lt_ne _ hsur; omega) hh hm g
+    have hgR : f g ∈ imS (loc k P) f hf := ⟨g, hg1.1, rfl⟩
+    have := hPU U0 _ (codRestrictOrOne f (imS (loc k P) f hf)) (by have := card_lt_ne _ hsur; omega) hh hm g
       (Subgroup.mem_inf.2 ⟨hg1.1, hgU U0⟩)
     rw [← cut_eq hgR, this]; rfl
 end KummerFinitenessInductionStep
@@ -332,14 +502,14 @@ end KummerFinitenessCyclicGenerator
 end LocalCyclicSolvable
 end
 section
-open TB9 TC9 LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessOpenSubgroups LocalCyclicSolvable.KummerFinitenessCyclicGenerator
+open LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessOpenSubgroups LocalCyclicSolvable.KummerFinitenessCyclicGenerator
 namespace LocalCyclicSolvable
 namespace KummerFinitenessCyclicQuotients
 theorem cycFin : CycFin := by
   intro k P l hk hP hl
   haveI := hk
   haveI : FiniteDimensional ℚ (cyc l) := fd_cyc hl.pos
-  obtain ⟨N₀, hN₀, hI⟩ := InducedEmbeddings.B.index_fin (k := k ⊔ cyc l) (P := P) inferInstance hP hl
+  obtain ⟨N₀, hN₀, hI⟩ := LocalLiftingRing.B.index_fin (k := k ⊔ cyc l) (P := P) inferInstance hP hl
   haveI := hN₀
   refine ⟨N₀ ⊔ (k ⊔ cyc l), inferInstance, fun U hU ⟨N', hN', hU'⟩ hnorm ⟨s, hs, hsl, hgen⟩ g hg => ?_⟩
   haveI := hN'
@@ -355,9 +525,9 @@ theorem cycFin : CycFin := by
   obtain ⟨k'', -, he⟩ := open_loc k N'' P (le_sup_left.trans hle) hn U
     (fun x hx => hU' (Subgroup.mem_inf.2 ⟨(Subgroup.mem_inf.1 hx).1,
       Gal_anti (le_sup_right.trans hle) (Subgroup.mem_inf.1 hx).2⟩)) hU
-  have hUc : IsClosed (U : Set G) := he ▸ InducedEmbeddings.B.closed_loc k'' P
+  have hUc : IsClosed (U : Set G) := he ▸ MoretBaillyTheory.MoretBaillyTotallyRealProof.closed_loc k'' P
   obtain ⟨hpow, hgen'⟩ := cyc_gen hnorm hl hs hsl hgen hs'k hs'2
-  have key := hI (U ⊓ loc (k ⊔ cyc l) P) s' (hUc.inter (InducedEmbeddings.B.closed_loc _ P)) inf_le_right hs'1
+  have key := hI (U ⊓ loc (k ⊔ cyc l) P) s' (hUc.inter (MoretBaillyTheory.MoretBaillyTotallyRealProof.closed_loc _ P)) inf_le_right hs'1
     (Subgroup.mem_inf.2 ⟨hpow, pow_mem hs'1 l⟩)
     (fun u hu => Subgroup.mem_inf.2 ⟨by
         have := hnorm s'⁻¹ (inv_mem hs'k) u (Subgroup.mem_inf.1 hu).1
@@ -368,7 +538,7 @@ theorem cycFin : CycFin := by
       refine ⟨i, u, Subgroup.mem_inf.2 ⟨hu, ?_⟩, rfl⟩
       have := mul_mem (inv_mem (pow_mem hs'1 i)) hx
       simpa using this)
-    (loc_le.trans (Gal_anti le_sup_right)) g hgk' (Gal_anti le_sup_left hg1.2)
+    (AutomorphyLiftingStatement.loc_le.trans (Gal_anti le_sup_right)) g hgk' (Gal_anti le_sup_left hg1.2)
   exact (Subgroup.mem_inf.1 key).1
 end KummerFinitenessCyclicQuotients
 end LocalCyclicSolvable
@@ -430,7 +600,7 @@ end PrimeQuotient
 end LocalCyclicSolvable
 end
 section
-open TB9 TC9 LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessHom LocalCyclicSolvable.PrimeQuotient
+open LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessHom LocalCyclicSolvable.PrimeQuotient
 namespace LocalCyclicSolvable
 namespace LocalGaloisSolvable
 theorem solv : Solv := by
@@ -438,7 +608,7 @@ theorem solv : Solv := by
   obtain ⟨N, hN, hsmN⟩ := hsm
   haveI := hN
   haveI := hP
-  obtain ⟨n, hn⟩ := WeilGroupLocal.B.dec_solv N P
+  obtain ⟨n, hn⟩ := WeilDeligneTheory.B.dec_solv N P
   let φ : loc k P →* Δ :=
     { toFun := fun x => f x, map_one' := hom_one hf, map_mul' := fun x y => hf x x.2 y y.2 }
   have hφs : Function.Surjective φ := fun x => by
@@ -459,7 +629,7 @@ end LocalGaloisSolvable
 end LocalCyclicSolvable
 end
 section
-open TB9 TC9 LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessInductionBase LocalCyclicSolvable.KummerFinitenessInductionStep
+open LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessInductionBase LocalCyclicSolvable.KummerFinitenessInductionStep
 namespace LocalCyclicSolvable
 theorem locFin_holds : LocalCyclicSolvable.T.LocFin := by
   have hcl : ∀ n, Claim n := fun n => by
@@ -472,7 +642,7 @@ theorem locFin_holds : LocalCyclicSolvable.T.LocFin := by
 end LocalCyclicSolvable
 end
 section
-open NumberField IsDedekindDomain WeilGroupLocal.F
+open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section
 namespace RationalPlaceCompletion
@@ -484,7 +654,7 @@ noncomputable local instance (priority := 5000) adicAlgCl1 {R : Type*} [CommRing
     [CommSemiring S] [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R) [Algebra S K] :
     Algebra S (v.adicCompletion K) :=
   HeightOneSpectrum.instAlgebraAdicCompletion (R := R) (K := K) (S := S) (v := v)
-def padicEquivCompletion₂ : ℚ_[l] ≃+* AdicCompletionAt (ratPlaceAt l) := (Padic.adicCompletionEquiv (𝓞 ℚ) ⟨l, hl.out⟩).toAlgEquiv.toRingEquiv
+def padicEquivCompletion₂ : ℚ_[l] ≃+* Fv (ratPlaceAt l) := (Padic.adicCompletionEquiv (𝓞 ℚ) ⟨l, hl.out⟩).toAlgEquiv.toRingEquiv
 lemma continuous_padicEquivCompletion₂ : Continuous (padicEquivCompletion₂ l) := (Padic.adicCompletionEquiv (𝓞 ℚ) ⟨l, hl.out⟩).continuous
 lemma ratPlaceAt_asIdeal : (ratPlaceAt l).asIdeal = Ideal.span {(l : 𝓞 ℚ)} := by
   change Ideal.map _ (Ideal.span {((l : ℕ) : ℤ)}) = _
@@ -494,7 +664,7 @@ lemma ratPlaceAt_asIdeal : (ratPlaceAt l).asIdeal = Ideal.span {(l : 𝓞 ℚ)} 
 end qsec
 variable {l}
 variable {L : Type} [Field L] [NumberField L]
-lemma liesOver_ratPlaceAt_iff (w : HeightOneSpectrum (𝓞 L)) : Ov (algebraMap ℚ L) (ratPlaceAt l) w ↔ (l : 𝓞 L) ∈ w.asIdeal := by
+lemma liesOver_ratPlaceAt_iff (w : HeightOneSpectrum (𝓞 L)) : PlaceLiesOverAlong₂ (algebraMap ℚ L) (ratPlaceAt l) w ↔ (l : 𝓞 L) ∈ w.asIdeal := by
   constructor
   · intro h
     have : (l : 𝓞 ℚ) ∈ (ratPlaceAt l).asIdeal := by rw [ratPlaceAt_asIdeal]; exact Ideal.mem_span_singleton_self _
@@ -509,102 +679,102 @@ lemma liesOver_ratPlaceAt_iff (w : HeightOneSpectrum (𝓞 L)) : Ov (algebraMap 
       rw [Ideal.mem_comap, map_natCast]; exact h
 variable {w : HeightOneSpectrum (𝓞 L)} (h : (l : 𝓞 L) ∈ w.asIdeal)
 include h
-def completionExtension₃ : AdicCompletionAt (ratPlaceAt l) →+* AdicCompletionAt w := ((liesOver_ratPlaceAt_iff w).2 h).ex.choose
-lemma completionExtension_extends_algebraMap : IsCompletionExtension (algebraMap ℚ L) (completionExtension₃ h) := ((liesOver_ratPlaceAt_iff w).2 h).ex.choose_spec
-def padicToCompletion : ℚ_[l] →+* AdicCompletionAt w := (completionExtension₃ h).comp (padicEquivCompletion₂ l).toRingHom
+def completionExtension₃ : Fv (ratPlaceAt l) →+* Fv w := ((liesOver_ratPlaceAt_iff w).2 h).ex.choose
+lemma completionExtension_extends_algebraMap : Ex (algebraMap ℚ L) (completionExtension₃ h) := ((liesOver_ratPlaceAt_iff w).2 h).ex.choose_spec
+def padicToCompletion : ℚ_[l] →+* Fv w := (completionExtension₃ h).comp (padicEquivCompletion₂ l).toRingHom
 lemma phi_cont : Continuous (padicToCompletion h) := (completionExtension_extends_algebraMap h).1.comp (continuous_padicEquivCompletion₂ l)
 lemma phi_l : Valued.v (padicToCompletion h l) < 1 := by
   rw [map_natCast]
-  have e : ((l : ℕ) : AdicCompletionAt w) = algebraMap L (AdicCompletionAt w) (algebraMap (𝓞 L) L (l : 𝓞 L)) := by
+  have e : ((l : ℕ) : Fv w) = algebraMap L (Fv w) (algebraMap (𝓞 L) L (l : 𝓞 L)) := by
     rw [map_natCast, map_natCast]
   rw [e, val_alg, HeightOneSpectrum.valuation_lt_one_iff_mem]
   exact h
-abbrev padicCompletionAlgebra : Algebra ℚ_[l] (AdicCompletionAt w) := (padicToCompletion h).toAlgebra
+abbrev padicCompletionAlgebra : Algebra ℚ_[l] (Fv w) := (padicToCompletion h).toAlgebra
 lemma fin_rank : letI := padicCompletionAlgebra h; letI := (completionExtension₃ h).toAlgebra;
-    FiniteDimensional ℚ_[l] (AdicCompletionAt w) ∧ Module.finrank ℚ_[l] (AdicCompletionAt w) = Module.finrank (AdicCompletionAt (ratPlaceAt l)) (AdicCompletionAt w) := by
+    FiniteDimensional ℚ_[l] (Fv w) ∧ Module.finrank ℚ_[l] (Fv w) = Module.finrank (Fv (ratPlaceAt l)) (Fv w) := by
   let _ := padicCompletionAlgebra h
-  let _ : Algebra (AdicCompletionAt (ratPlaceAt l)) (AdicCompletionAt w) := (completionExtension₃ h).toAlgebra
-  let _ : Algebra ℚ_[l] (AdicCompletionAt (ratPlaceAt l)) := (padicEquivCompletion₂ l).toRingHom.toAlgebra
-  have : IsScalarTower ℚ_[l] (AdicCompletionAt (ratPlaceAt l)) (AdicCompletionAt w) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : Module.Finite (AdicCompletionAt (ratPlaceAt l)) (AdicCompletionAt w) := (completionExtension_extends_algebraMap h).fin
-  let f := LinearEquiv.ofBijective (Algebra.linearMap ℚ_[l] (AdicCompletionAt (ratPlaceAt l))) (padicEquivCompletion₂ l).bijective
-  have : Module.Finite ℚ_[l] (AdicCompletionAt (ratPlaceAt l)) := Module.Finite.equiv f
-  refine ⟨Module.Finite.trans (AdicCompletionAt (ratPlaceAt l)) (AdicCompletionAt w), ?_⟩
-  rw [← Module.finrank_mul_finrank ℚ_[l] (AdicCompletionAt (ratPlaceAt l)) (AdicCompletionAt w), ← f.finrank_eq, Module.finrank_self, one_mul]
+  let _ : Algebra (Fv (ratPlaceAt l)) (Fv w) := (completionExtension₃ h).toAlgebra
+  let _ : Algebra ℚ_[l] (Fv (ratPlaceAt l)) := (padicEquivCompletion₂ l).toRingHom.toAlgebra
+  have : IsScalarTower ℚ_[l] (Fv (ratPlaceAt l)) (Fv w) := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Module.Finite (Fv (ratPlaceAt l)) (Fv w) := (completionExtension_extends_algebraMap h).fin
+  let f := LinearEquiv.ofBijective (Algebra.linearMap ℚ_[l] (Fv (ratPlaceAt l))) (padicEquivCompletion₂ l).bijective
+  have : Module.Finite ℚ_[l] (Fv (ratPlaceAt l)) := Module.Finite.equiv f
+  refine ⟨Module.Finite.trans (Fv (ratPlaceAt l)) (Fv w), ?_⟩
+  rw [← Module.finrank_mul_finrank ℚ_[l] (Fv (ratPlaceAt l)) (Fv w), ← f.finrank_eq, Module.finrank_self, one_mul]
 end PadicCompletionRank
 end RationalPlaceCompletion
 end
 end
 section
-open NumberField IsDedekindDomain WeilGroupLocal.F RationalPlaceCompletion.PadicCompletionRank
+open NumberField IsDedekindDomain RationalPlaceCompletion.PadicCompletionRank
 open scoped Classical
 noncomputable section
 namespace RationalPlaceCompletion
 namespace LocalDegreeSum
 variable {l : ℕ} [Fact l.Prime] {L : Type} [Field L] [NumberField L]
-lemma mem_T {w : HeightOneSpectrum (𝓞 L)} : w ∈ PlacesAboveAlong (algebraMap ℚ L) (ratPlaceAt l) ↔ (l : 𝓞 L) ∈ w.asIdeal :=
-  mem_placesAboveAlong_iff.trans (liesOver_ratPlaceAt_iff w)
-lemma phi_uniq {w : HeightOneSpectrum (𝓞 L)} (h : (l : 𝓞 L) ∈ w.asIdeal) (f : ℚ_[l] →+* AdicCompletionAt w)
+lemma mem_T {w : HeightOneSpectrum (𝓞 L)} : w ∈ PlacesOverHom (algebraMap ℚ L) (ratPlaceAt l) ↔ (l : 𝓞 L) ∈ w.asIdeal :=
+  WeilDeligneTheory.F.mem_placesOverHom.trans (liesOver_ratPlaceAt_iff w)
+lemma phi_uniq {w : HeightOneSpectrum (𝓞 L)} (h : (l : 𝓞 L) ∈ w.asIdeal) (f : ℚ_[l] →+* Fv w)
     (hf : Continuous f) : f = padicToCompletion h :=
   RingHom.ext fun x => congrFun (DenseRange.equalizer (Padic.denseRange_ratCast l) hf (phi_cont h)
     (funext fun (q : ℚ) => by simp only [Function.comp_apply, map_ratCast])) x
-theorem sum_rank : ∑ u : PlacesAboveAlong (algebraMap ℚ L) (ratPlaceAt l), (letI := padicCompletionAlgebra (mem_T.1 u.2); Module.finrank ℚ_[l] (AdicCompletionAt u.1)) =
+theorem sum_rank : ∑ u : PlacesOverHom (algebraMap ℚ L) (ratPlaceAt l), (letI := padicCompletionAlgebra (mem_T.1 u.2); Module.finrank ℚ_[l] (Fv u.1)) =
     Module.finrank ℚ L := by
   have e := finrank_sum (c := algebraMap ℚ L) (ratPlaceAt l)
   have hs : (algebraMap ℚ L).toAlgebra = (inferInstance : Algebra ℚ L) := Subsingleton.elim _ _
   have e2 : @Module.finrank ℚ L _ _ ((algebraMap ℚ L).toAlgebra.toModule) = Module.finrank ℚ L := by rw [hs]
   refine Eq.trans (Finset.sum_congr rfl fun u _ => ?_) (e.trans e2)
-  rw [(fin_rank (mem_T.1 u.2)).2, show exT u = completionExtension₃ (mem_T.1 u.2) from (isCompletionExtension_placesAboveAlong u).uniq (completionExtension_extends_algebraMap _)]
+  rw [(fin_rank (mem_T.1 u.2)).2, show exT u = completionExtension₃ (mem_T.1 u.2) from (isContinuousExtension_placesOverHom u).uniq (completionExtension_extends_algebraMap _)]
 end LocalDegreeSum
 end RationalPlaceCompletion
 end
 end
 section
-open TB9 TC9 NumberField IsDedekindDomain
+open NumberField IsDedekindDomain
 open scoped Classical
 set_option linter.style.haveILetI false
 noncomputable section
 namespace RationalBaseField
 namespace RationalPrimeIdeal
 variable {l : ℕ} [Fact l.Prime]
-abbrev ptB (P : Ideal AlgebraicIntegers₂) (hP : P.IsMaximal) : WeilGroupLocal.Pt := WeilGroupLocal.ptP ⊥ inferInstance P hP
+abbrev ptB (P : Ideal Zb) (hP : P.IsMaximal) : WeilDeligneTheory.Pt := WeilDeligneTheory.ptP ⊥ inferInstance P hP
 theorem gal_bot : Gal (⊥ : Fld) = ⊤ :=
   eq_top_iff.2 fun g _ => mem_Gal.2 fun x hx => by
     obtain ⟨q, rfl⟩ := IntermediateField.mem_bot.1 hx
     exact g.commutes q
 omit [Fact l.Prime] in
-theorem l_mem_P {L : Fld} [NumberField L] {w : AdelicSymplecticBasics.Pl L} (h : (l : 𝓞 L) ∈ w.asIdeal) {P : Ideal AlgebraicIntegers₂}
-    (hu : P.under (𝓞 L) = w.asIdeal) : (l : AlgebraicIntegers₂) ∈ P := by
+theorem l_mem_P {L : Fld} [NumberField L] {w : AdelicSymplecticBasics.Pl L} (h : (l : 𝓞 L) ∈ w.asIdeal) {P : Ideal Zb}
+    (hu : P.under (𝓞 L) = w.asIdeal) : (l : Zb) ∈ P := by
   rw [← hu, Ideal.under, Ideal.mem_comap, map_natCast] at h
   exact h
 omit [Fact l.Prime] in
-theorem l_mem_bot {P : Ideal AlgebraicIntegers₂} (hP : P.IsMaximal) (hl : (l : AlgebraicIntegers₂) ∈ P) : (l : 𝓞 (⊥ : Fld)) ∈ (ptB P hP).v.asIdeal := by
+theorem l_mem_bot {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) : (l : 𝓞 (⊥ : Fld)) ∈ (ptB P hP).v.asIdeal := by
   show (l : 𝓞 (⊥ : Fld)) ∈ P.under (𝓞 (⊥ : Fld))
   rw [Ideal.under, Ideal.mem_comap, map_natCast]
   exact hl
-theorem rank_bot {P : Ideal AlgebraicIntegers₂} (hP : P.IsMaximal) (hl : (l : AlgebraicIntegers₂) ∈ P) :
+theorem rank_bot {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) :
     (letI := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra (l_mem_bot hP hl); Module.finrank ℚ_[l] (ptB P hP).K) = 1 := by
   letI : NumberField (⊥ : Fld) := inferInstanceAs (NumberField (ptB P hP).k)
   have hs := RationalPlaceCompletion.LocalDegreeSum.sum_rank (l := l) (L := (⊥ : Fld))
   rw [IntermediateField.finrank_bot] at hs
-  have hmem : (ptB P hP).v ∈ WeilGroupLocal.F.PlacesAboveAlong (algebraMap ℚ (⊥ : Fld)) (RationalPlaceCompletion.PadicCompletionRank.ratPlaceAt l) :=
+  have hmem : (ptB P hP).v ∈ WeilDeligneTheory.F.PlacesOverHom (algebraMap ℚ (⊥ : Fld)) (RationalPlaceCompletion.PadicCompletionRank.ratPlaceAt l) :=
     RationalPlaceCompletion.LocalDegreeSum.mem_T.2 (l_mem_bot hP hl)
-  have hle := Finset.single_le_sum (f := fun u : WeilGroupLocal.F.PlacesAboveAlong (algebraMap ℚ (⊥ : Fld)) (RationalPlaceCompletion.PadicCompletionRank.ratPlaceAt l) =>
-    (letI := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra (RationalPlaceCompletion.LocalDegreeSum.mem_T.1 u.2); Module.finrank ℚ_[l] (WeilGroupLocal.F.AdicCompletionAt u.1)))
+  have hle := Finset.single_le_sum (f := fun u : WeilDeligneTheory.F.PlacesOverHom (algebraMap ℚ (⊥ : Fld)) (RationalPlaceCompletion.PadicCompletionRank.ratPlaceAt l) =>
+    (letI := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra (RationalPlaceCompletion.LocalDegreeSum.mem_T.1 u.2); Module.finrank ℚ_[l] (TameTaylorWilesSystems.Fv u.1)))
     (fun _ _ => Nat.zero_le _) (Finset.mem_univ ⟨_, hmem⟩)
   letI := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra (l_mem_bot hP hl)
   haveI := (RationalPlaceCompletion.PadicCompletionRank.fin_rank (l_mem_bot hP hl)).1
   have hp : 0 < Module.finrank ℚ_[l] (ptB P hP).K := Module.finrank_pos
   have : Module.finrank ℚ_[l] (ptB P hP).K ≤ 1 := hle.trans hs.le
   omega
-theorem degree_eq₂ {L : Fld} [NumberField L] {w : AdelicSymplecticBasics.Pl L} (h : (l : 𝓞 L) ∈ w.asIdeal) {P : Ideal AlgebraicIntegers₂}
+theorem degree_eq₂ {L : Fld} [NumberField L] {w : AdelicSymplecticBasics.Pl L} (h : (l : 𝓞 L) ∈ w.asIdeal) {P : Ideal Zb}
     (hP : P.IsMaximal) (hu : P.under (𝓞 L) = w.asIdeal) :
-    (letI := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra h; Module.finrank ℚ_[l] (WeilGroupLocal.F.AdicCompletionAt w)) = (Dec P ⊓ Gal L).relIndex (Dec P) := by
-  let y : WeilGroupLocal.Pt := ⟨L, inferInstance, w, P, hP, hu⟩
+    (letI := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra h; Module.finrank ℚ_[l] (TameTaylorWilesSystems.Fv w)) = (Dec P ⊓ Gal L).relIndex (Dec P) := by
+  let y : WeilDeligneTheory.Pt := ⟨L, inferInstance, w, P, hP, hu⟩
   let x := ptB P hP
-  have hle : x.FieldWithPlaceLe y := ⟨bot_le, rfl⟩
-  obtain ⟨f, hf⟩ := (WeilGroupLocal.F.liesOver_of_le hle).ex
-  have hd := WeilGroupLocal.locDeg hle ((WeilGroupLocal.F.isExt_iff hle.1).2 hf)
+  have hle : x.IsLocalExtension y := ⟨bot_le, rfl⟩
+  obtain ⟨f, hf⟩ := (WeilDeligneTheory.F.liesOver_inclusion_of_le hle).ex
+  have hd := WeilDeligneTheory.locDeg hle ((WeilDeligneTheory.F.isExt_iff hle.1).2 hf)
   have hxD : x.D = Dec P := by
     show Dec P ⊓ Gal ⊥ = Dec P
     rw [gal_bot, inf_top_eq]
@@ -612,12 +782,12 @@ theorem degree_eq₂ {L : Fld} [NumberField L] {w : AdelicSymplecticBasics.Pl L}
   have h0 := l_mem_bot hP hl
   letI := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra h0
   letI := f.toAlgebra
-  letI : Algebra ℚ_[l] (WeilGroupLocal.F.AdicCompletionAt w) := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra h
+  letI : Algebra ℚ_[l] (TameTaylorWilesSystems.Fv w) := RationalPlaceCompletion.PadicCompletionRank.padicCompletionAlgebra h
   have e : f.comp (RationalPlaceCompletion.PadicCompletionRank.padicToCompletion h0) = RationalPlaceCompletion.PadicCompletionRank.padicToCompletion h :=
     RationalPlaceCompletion.LocalDegreeSum.phi_uniq h _ (hf.1.comp (RationalPlaceCompletion.PadicCompletionRank.phi_cont h0))
-  haveI : IsScalarTower ℚ_[l] x.K (WeilGroupLocal.F.AdicCompletionAt w) := IsScalarTower.of_algebraMap_eq fun a => (DFunLike.congr_fun e a).symm
+  haveI : IsScalarTower ℚ_[l] x.K (TameTaylorWilesSystems.Fv w) := IsScalarTower.of_algebraMap_eq fun a => (DFunLike.congr_fun e a).symm
   haveI := (RationalPlaceCompletion.PadicCompletionRank.fin_rank h0).1
-  rw [← Module.finrank_mul_finrank ℚ_[l] x.K (WeilGroupLocal.F.AdicCompletionAt w), rank_bot hP hl, one_mul]
+  rw [← Module.finrank_mul_finrank ℚ_[l] x.K (TameTaylorWilesSystems.Fv w), rank_bot hP hl, one_mul]
   exact hd.trans (by rw [hxD]; rfl)
 end RationalPrimeIdeal
 end RationalBaseField
@@ -629,10 +799,9 @@ open Polynomial NumberField IsDedekindDomain
 noncomputable section
 namespace RationalAlgClosure
 namespace AlgClosureInstances
-abbrev Qb : Type := AlgebraicClosure ℚ
-local instance isAlgClosure_ratAlgebraicClosure : IsAlgClosure ℚ Qb := AlgebraicClosure.instIsAlgClosure ℚ
+local instance isAlgClosure_ratAlgebraicClosure : IsAlgClosure ℚ CharactersWithLocalConditions.Qb := AlgebraicClosure.instIsAlgClosure ℚ
 scoped[ComplementsTheory] attribute [instance] ComplementsTheory.RationalAlgClosure.AlgClosureInstances.isAlgClosure_ratAlgebraicClosure
-local instance normal_ratAlgebraicClosure : Normal ℚ Qb := IsAlgClosure.normal ℚ Qb
+local instance normal_ratAlgebraicClosure : Normal ℚ CharactersWithLocalConditions.Qb := IsAlgClosure.normal ℚ CharactersWithLocalConditions.Qb
 scoped[ComplementsTheory] attribute [instance] ComplementsTheory.RationalAlgClosure.AlgClosureInstances.normal_ratAlgebraicClosure
 end AlgClosureInstances
 end RationalAlgClosure

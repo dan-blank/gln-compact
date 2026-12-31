@@ -10,6 +10,7 @@ open Ch ArtinAllFields.Cx
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open ArtinSoluble.L.Op (Quad Periods Idx Good)
 
+attribute [-instance] AutomorphicRepresentationsGL.instFintypeCP in
 theorem isTotallyComplex {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {k : Type} [Field k] [NumberField k] (Q : Quad p k 𝔈)
     (K : Type) [Field K] [NumberField K] [Algebra k K] : IsTotallyComplex K := by
   have hc : 0 < InfinitePlace.nrComplexPlaces k :=

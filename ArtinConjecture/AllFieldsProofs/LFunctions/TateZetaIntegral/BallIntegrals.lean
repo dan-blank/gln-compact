@@ -1,5 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureConstruction.LocalTateIntegrals
-import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.Part02
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
+import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCosetCount
+
 set_option autoImplicit false
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology WithZero
@@ -51,11 +53,11 @@ theorem relIndex_succ (n : ℕ) : (B w (n + 1)).relIndex (B w n) = nrm K w := by
   have hk : f.ker = (B w (n + 1)).addSubgroupOf (B w n) := by
     ext y
     change IsLocalRing.residue _ _ = 0 ↔ (y : w.adicCompletion K) ∈ B w (n + 1)
-    rw [ComplementsTheory.TC9.nonunit_iff, B_succ_iff]
+    rw [AutomorphyLiftingStatement.nonunit_iff, B_succ_iff]
     change Valued.v ((y : w.adicCompletion K) / p) < 1 ↔ _
     rw [map_div₀, hp, div_lt_one₀ (exp_pos)]
   rw [AddSubgroup.relIndex, ← hk, AddSubgroup.index_ker, AddMonoidHom.range_eq_top.2 hs, AddSubgroup.card_top]
-  exact ComplementsTheory.TC9.card_res w
+  exact AutomorphyLiftingStatement.card_res w
 
 theorem relIndex_add (n k : ℕ) : (B w (n + k)).relIndex (B w n) = nrm K w ^ k := by
   induction k with

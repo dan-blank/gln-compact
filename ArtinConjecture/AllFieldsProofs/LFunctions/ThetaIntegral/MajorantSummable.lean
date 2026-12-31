@@ -7,6 +7,7 @@ open Matrix NumberField Filter Topology MeasureTheory
 open NumberField.ComplexEmbedding (conjugate)
 open ArtinAllFieldsProofs.Z ArtinAllFieldsProofs.Z.X
 open scoped Classical
+attribute [-instance] AutomorphicRepresentationsGL.instFintypeRP AutomorphicRepresentationsGL.instFintypeCP
 namespace ArtinAllFieldsLemmas.ThetaDirichletSeries
 variable {p : ℕ} [Fact p.Prime] {ι : ℂ →+* ℂ_[p]} {E : Type} [Field E] [NumberField E] {ιE : E →+* ℂ}
 variable {K : Type} [Field K] [NumberField K]

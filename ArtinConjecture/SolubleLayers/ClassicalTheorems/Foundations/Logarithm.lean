@@ -1,17 +1,21 @@
 import Mathlib
-import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.Part23
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
+import Functoriality.SmallRank.ClassFieldTheory.LocallyAlgebraic.PadicLogarithm
+import Functoriality.SmallRank.PadicHodgeTheory.TameInertiaWeights.EquivariantTriangularForm
+open ClassFieldsTheory.LA (IsAttractingFixedPoint binom kg)
+open LarsenPink.TameInertiaTriangularForm (norm_near)
 open ComplementsTheory
 noncomputable section
 namespace ArtinSoluble.CFT0
-open Filter Topology IdelicClassFields.LA
+open Filter Topology
 
 theorem exists_log {F : Type} [NormedField F] [CompleteSpace F] [IsUltrametricDist F] {p : ℕ} (p0 : (p : F) ≠ 0)
     (p1 : ‖(p : F)‖ < 1) : ∃ (U : Subgroup Fˣ) (L : U →* Multiplicative F), IsOpen (U : Set Fˣ) ∧ Continuous L ∧
       (∀ u ∈ U, ‖(u : F)‖ = 1) ∧ Dense {y | ∃ (u : U) (k : ℕ), (L u).toAdd = (p : F) ^ k * y} := by
-  have K : IsApproximateDilation (fun z : F => (1 + z) ^ p - 1) p := ⟨p0, p1, fun _ h => binom h p⟩
+  have K : IsAttractingFixedPoint (fun z : F => (1 + z) ^ p - 1) p := ⟨p0, p1, fun _ h => binom h p⟩
   have pp := norm_pos_iff.2 p0
   have n1 : ∀ {u : F}, ‖u - 1‖ < ‖(p : F)‖ → ‖u‖ = 1 := fun {u} h => by
-    simpa using norm_of_sub (x := u) (y := 1) (by simpa using h.trans p1)
+    simpa using norm_near (a := u) (b := 1) (by simpa using h.trans p1)
   let U : Subgroup Fˣ :=
     { carrier := {u | ‖(u : F) - 1‖ < ‖(p : F)‖}
       one_mem' := by simpa using p0
@@ -29,7 +33,7 @@ theorem exists_log {F : Type} [NormedField F] [CompleteSpace F] [IsUltrametricDi
   let l := kg (fun z : F => (1 + z) ^ p - 1) p
   let L : U →* Multiplicative F := .mk' (fun u => .ofAdd (l (u.1.1 - 1))) fun u v => by
     refine (K.lin u.2 (b := 1) (w := u.1.1 * v.1.1 - 1) (u * v).2 v.2 fun n => ?_).trans (by rw [one_mul]; rfl)
-    have := norm_mul_le_of_le (K.norm_iterate_le_of_isApproximateDilation u.2 n) (K.norm_iterate_le_of_isApproximateDilation v.2 n)
+    have := norm_mul_le_of_le (K.norm_iterate_le_pow_of_isAttractingFixedPoint u.2 n) (K.norm_iterate_le_pow_of_isAttractingFixedPoint v.2 n)
     simp only [e] at this ⊢
     rw [sq]; refine le_of_eq_of_le (congrArg norm ?_) this; ring
   refine ⟨U, L, isOpen_lt (f := fun u : Fˣ => ‖(u : F) - 1‖) (by fun_prop) continuous_const, continuous_of_continuousAt_one _ ?_, fun _ => n1, fun y => ?_⟩

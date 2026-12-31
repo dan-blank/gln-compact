@@ -1,6 +1,9 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.AbsoluteGaloisGroup
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ZpExtensions
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.OpenSubgroups
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
+import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.Statement
+
 namespace ArtinSoluble
 
 def GQ.IsComplexConjugation (c : GQ) : Prop := ∃ ι : Qb →+* ℂ, ∀ x, ι (c x) = starRingEnd ℂ (ι x)

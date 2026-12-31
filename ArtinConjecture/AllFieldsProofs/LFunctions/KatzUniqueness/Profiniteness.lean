@@ -1,5 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.Statement
-import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.Part06
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
+import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality
+
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
@@ -35,7 +37,7 @@ lemma isOpen_units : IsOpen (units K : Set (FiniteAdeles₆ K)ˣ) :=
 lemma isCompact_units : IsCompact (units K : Set (FiniteAdeles₆ K)ˣ) :=
   (((Homeomorph.refl _).prodCongr MulOpposite.opHomeomorph.symm).isClosedEmbedding.comp
     Units.isClosedEmbedding_embedProduct).isCompact_preimage
-      ((ComplementsTheory.WeilGroupLocal.A.cpt_int (k := K)).prod (ComplementsTheory.WeilGroupLocal.A.cpt_int (k := K)))
+      ((WeilDeligneTheory.A.cpt_int (k := K)).prod (WeilDeligneTheory.A.cpt_int (k := K)))
 
 lemma totallyDisconnectedSpace_units₂ : TotallyDisconnectedSpace (units K) :=
   ⟨isTotallyDisconnected_of_image
@@ -52,7 +54,7 @@ lemma emb_mem (S : Set (FinitePlaceType K)) (a : Kˣ) : FiniteAdeleRing.unitEmbe
   Subgroup.le_topologicalClosure _ (Subgroup.mem_sup_left ⟨a, rfl⟩)
 
 lemma compact_gal (S : Set (FinitePlaceType K)) : CompactSpace (Gal K S) := by
-  obtain ⟨X, hX⟩ := ComplementsTheory.IdelicClassFields.B.idele_fin' (E := K)
+  obtain ⟨X, hX⟩ := ClassFieldsTheory.B.idele_fin' (E := K)
   refine ⟨(((isCompact_units K).prod X.finite_toSet.isCompact).image
     (f := fun p : (FiniteAdeles₆ K)ˣ × (FiniteAdeles₆ K)ˣ => ((p.1 * p.2 : (FiniteAdeles₆ K)ˣ) : Gal K S)) ?_).of_isClosed_subset isClosed_univ ?_⟩
   · exact QuotientGroup.continuous_mk.comp continuous_mul
@@ -60,7 +62,7 @@ lemma compact_gal (S : Set (FinitePlaceType K)) : CompactSpace (Gal K S) := by
   obtain ⟨y, rfl⟩ := QuotientGroup.mk_surjective q
   obtain ⟨z, hz, a, e⟩ := hX y
   refine ⟨(y * (FiniteAdeleRing.unitEmbedding (𝓞 K) K a * z)⁻¹, z), ⟨⟨fun v => (e v).le, fun v => ?_⟩, hz⟩, ?_⟩
-  · exact ((map_inv (ComplementsTheory.TC9.vl v) _).trans (by rw [e v, inv_one])).le
+  · exact ((map_inv (AutomorphyLiftingStatement.vl v) _).trans (by rw [e v, inv_one])).le
   · rw [QuotientGroup.eq]
     convert emb_mem K S a using 1
     simp [mul_comm, mul_left_comm]
