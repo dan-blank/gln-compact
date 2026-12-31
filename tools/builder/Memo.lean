@@ -67,6 +67,7 @@ structure Val where
   stuck : Bool := false   -- it stopped at an open place (`isDefEqStuck`): asked again with the same open places it stops again
   ans : Option AbstractMVarsResult   -- its locals as numbers too; `none`: there is no instance
   cost : Nat   -- heartbeats of the search, charged again at each use: a declaration that official Lean stops for time is stopped here too
+  names : Nat := 0   -- fresh names the search took from the counter, charged again at each use: later names decide how hash tables fall, so what a tactic does next and which of its functions run
   room : Nat   -- how much deeper Lean could still go: with less room the search is made again
   asked : Array Name
   near : Near
@@ -88,6 +89,8 @@ structure File where
   diffs : Std.HashMap (Nat × Nat) Diff := {}
   tab : Std.HashMap Key (Array Val) := {}
   n : Nat := 0
+  hits : Nat := 0
+  watched : Nat × Nat × UInt64 := (0, 0, 0)   -- of these hits searched again, of these different, ns
 
 initialize files : Std.Mutex (Std.HashMap Name File) ← Std.Mutex.new {}
 initialize openQ : IO.Ref Bool ← IO.mkRef true   -- MEMO_OPEN=0: questions with open places are not remembered
@@ -173,6 +176,17 @@ unsafe def sameConstImpl (a b : Environment) (n : Name) : Bool := match a.asyncC
 /-- was there -/
 def there (env : Environment) (n : Name) : Bool := (env.getModuleIdxFor? n).isSome || env.containsOnBranch n
 
+/-- Lean looks for one constant by a made-up name (`f._sunfold` when it unfolds `f`): is there one in only one of the two environments whose `f` is in both? Walks what was added since the two parted. -/
+unsafe def sunImpl (a b : Environment) : Bool := go a.asyncConsts.revList a.asyncConsts.size b.asyncConsts.revList b.asyncConsts.size
+where
+  odd (o : Environment) (c : AsyncConst) : Bool := match c.constInfo.name with | .str p s => s == Meta.smartUnfoldingSuffix && there o p | _ => false
+  go (x : List AsyncConst) (n : Nat) (y : List AsyncConst) (m : Nat) : Bool := if ptrEq x y then false else match x, y with
+    | c :: x', d :: y' => if n > m then odd b c || go x' (n - 1) y m else if m > n then odd a d || go x n y' (m - 1) else odd b c || odd a d || go x' (n - 1) y' (m - 1)
+    | c :: x', [] => odd b c || go x' (n - 1) [] m
+    | [], d :: y' => odd a d || go [] n y' (m - 1)
+    | [], [] => false
+@[implemented_by sunImpl] opaque sunLater (a b : Environment) : Bool
+
 /-- the answer `v` from another world still holds: no instance of a class it asked differs, and no constant it can have met is spoken of otherwise.
 A constant made after the search cannot be in the question (it is the same question), nor behind it; only a new instance or hint could bring it in. -/
 def fits (d : Diff) (v : Val) (env : Environment) : Bool :=
@@ -228,12 +242,12 @@ partial def reach (have_ : FVarIdSet) (ms0 : Array MVarId) (us0 : Array LMVarId)
   if !(ms.isEmpty && us.isEmpty) && !(← openQ.get) then return none
   return some { ab := (r.qsort (·.1 < ·.1)).map (·.2), ms, us }
 
-/-- the kinds of the binders of a type; 7: none -/
+/-- kinds and names of the binders of a type; 7: none. `==` of terms sees neither; an answer brings the names of its question into the file -/
 def kinds (e : Expr) : UInt64 := match e with
-  | .forallE _ d b i => mixHash (mixHash (kinds d) (if i.isInstImplicit then 11 else 13)) (kinds b)
+  | .forallE n d b i => mixHash (mixHash n.hash (mixHash (kinds d) (if i.isInstImplicit then 11 else 13))) (kinds b)
   | .mdata _ e => kinds e
-  | .letE _ t v b _ => mixHash (mixHash (kinds t) (kinds v)) (kinds b)
-  | .lam _ d b i => mixHash (mixHash (kinds d) (if i.isInstImplicit then 17 else 19)) (kinds b)
+  | .letE n t v b _ => mixHash (mixHash n.hash (mixHash (kinds t) (kinds v))) (kinds b)
+  | .lam n d b i => mixHash (mixHash n.hash (mixHash (kinds d) (if i.isInstImplicit then 17 else 19))) (kinds b)
   | .app f a => let x := kinds f; let y := kinds a; if x == 7 && y == 7 then 7 else mixHash x y
   | _ => 7
 def kindsOf (es : Array Expr) : UInt64 := es.foldl (fun h e => mixHash h (kinds e)) 7
@@ -325,12 +339,20 @@ def store (mod : Name) (k : Key) (v : Val) : BaseIO Unit := files.atomically do
       let a := (if a.size < 12 then a else a.eraseIdx! 0).push { v with id := f.n }
       (m.erase mod).insert mod { f with n := f.n + 1, tab := f.tab.insert k a }
 
-def dropM (mod : Name) : BaseIO Unit := files.atomically do modify (·.erase mod)
+def dropM (mod : Name) : BaseIO File := files.atomically do modifyGet fun m => (m.getD mod {}, m.erase mod)
+def onFile (mod : Name) (g : File → File) : BaseIO Unit := files.atomically do modify fun m => match m[mod]? with | none => m | some f => (m.erase mod).insert mod (g f)
 
 /-- the constants of this file in the question -/
 def ownOf (env : Environment) (k : Key) (near : Near) : Array Name :=
   let f (o : Array Name) (e : Expr) := e.foldConsts o fun n o => if (env.getModuleIdxFor? n).isSome || o.contains n then o else o.push n
   near.holes.foldl f (near.locals.foldl f (k.holes.foldl f (k.locals.foldl f (f #[] k.type))))
+
+/-- does `x` and puts back all it did to the counter of names, the caches and the open places. The caches must go back WITH the counter: they can speak of a name that is given a second time. -/
+def noTrace (x : MetaM α) : MetaM α := do
+  let g ← getNGen; let s ← get
+  let r ← x
+  set s; setNGen g
+  return r
 
 def roomNow : MetaM Nat := return (← readThe Core.Context).maxRecDepth - (← readThe Core.Context).currRecDepth
 
@@ -352,6 +374,7 @@ def findWhy (c : Closed) (localInsts : LocalInstances) (vs : Array (Val × Diff)
     unless n == v.near do why := far why .near; continue
     if strict && !(max == 0 || v.cost < max) then why := far why .time; continue
     if strict && !(v.room ≤ room) then why := far why .room; continue
+    if sunLater v.env env then why := far why .own; continue
     return .ok (v, c')
   return .error why
 def find (c : Closed) (localInsts : LocalInstances) (vs : Array (Val × Diff)) (wi : Nat) (env : Environment) (strict := true) : MetaM (Option (Val × Closed)) :=
@@ -485,7 +508,7 @@ set_option compiler.ignoreBorrowAnnotation true in
   addAsked #[c]
   if ← subQ.get then subNote key
   IO.setNumHeartbeats hb
-where more : MetaM Name := return ((← observing? (forallTelescopeReducing key fun _ t => isClass? t)).join).getD every
+where more : MetaM Name := return ((← noTrace (observing? (forallTelescopeReducing key fun _ t => isClass? t))).join).getD every
 
 def toStore (c : Closed) (a : Option AbstractMVarsResult) : Option (Option AbstractMVarsResult) := match a with
   | none => some none
@@ -508,17 +531,18 @@ def shallow (search : MetaM α) : MetaM ((Except Exception α × Array Name) × 
   let l ← low.get
   if l == 0 || room ≤ l then return (← recorded search, room)
   let hb ← IO.getNumHeartbeats
+  let g ← getNGen; let s ← get
   let r ← withTheReader Core.Context (fun c => { c with currRecDepth := c.maxRecDepth - l }) (recorded search)
   let bad := match r.1 with | .error e => !isStuck e | _ => false
-  if bad || r.2.contains stopped then IO.setNumHeartbeats hb; return (← recorded search, room)
+  if bad || r.2.contains stopped then IO.setNumHeartbeats hb; set s; setNGen g; return (← recorded search, room)
   return (r, l)
 
-def valOf (room : Nat) (c : Closed) (localInsts : LocalInstances) (r : Except Exception (Option AbstractMVarsResult)) (asked : Array Name) (cost wi : Nat) (env : Environment) : MetaM (Option Val) := do
+def valOf (room : Nat) (c : Closed) (localInsts : LocalInstances) (r : Except Exception (Option AbstractMVarsResult)) (asked : Array Name) (cost names wi : Nat) (env : Environment) : MetaM (Option Val) := do
   let (stuck, r) ← match r with | .ok r => pure (false, r) | .error e => if isStuck e then pure (true, none) else return none
   if asked.contains stopped then return none
   let some (near, c') ← nearOf c localInsts asked | return none
   let some ans := toStore c' r | return none
-  return some { stuck, ans, cost, room, asked, near, world := wi, env, own := ownOf env c.key near, id := 0 }
+  return some { stuck, ans, cost, names, room, asked, near, world := wi, env, own := ownOf env c.key near, id := 0 }
 
 def ofExcept' (r : Except Exception α) : MetaM α := match r with | .ok a => pure a | .error e => throw e
 
@@ -540,6 +564,7 @@ def counted (localInsts : LocalInstances) (type keyType : Expr) (search : Search
   let outer ← enter 1
   IO.setNumHeartbeats hb
   let h0 ← IO.getNumHeartbeats
+  let g0 := (← getNGen).idx
   if outer == 0 then subReset
   let ((r, asked), room) ← shallow search
   let e ← IO.getNumHeartbeats
@@ -548,13 +573,14 @@ def counted (localInsts : LocalInstances) (type keyType : Expr) (search : Search
   let sub ← if outer == 0 then subEnd mod t2 else pure ""
   let mut res := match r with | .ok (some _) => "+" | .ok none => "-" | .error e => if isStuck e then "s" else "x"
   if let some c := c? then
-    match old?, ← valOf room c localInsts r asked (e - h0) wi env with
+    match old?, ← valOf room c localInsts r asked (e - h0) ((← getNGen).idx - g0) wi env with
     | some (o, _), some v =>
       let eq := o.stuck == v.stuck && match o.ans, v.ans with | none, none => true | some a, some b => a.expr == b.expr && a.paramNames.size == b.paramNames.size && a.mvars.size == b.mvars.size | _, _ => false
       unless eq do res := res ++ "D"; IO.eprintln s!"memo: DIFFERENT {type}\n was {o.ans.map (·.expr)}\n now {v.ans.map (·.expr)}"
       unless o.asked.contains every || v.asked.contains every || o.asked.all v.asked.contains && v.asked.all o.asked.contains do res := res ++ "A"
       if v.asked.contains every then res := res ++ "e"
       if v.cost != o.cost then res := res ++ "h"
+      if v.names != o.names then res := res ++ "n"
       if o.world != wi then res := res ++ "w"
     | none, some v => if v.asked.contains every then res := res ++ "e"
                       if v.own.any (·.isInternalDetail) then res := res ++ "p"
@@ -578,22 +604,22 @@ where
     h.putStr s!"{(← getEnv).mainModule}\t{pos}\t{← tid}\t{flags}\t{outer}\t{(t2 - t1) / 1000}\t{(t1 - t0) / 1000}\t{q}\t{ownh}\t{insth}\t{kh}\t{wi}\t{cfg}\t{depth}\t{mv}\t{if old?.isSome then "R" else "N"}\t{res}\t{cls}\t{(← read).zetaDeltaSet.isEmpty}\t{(← read).customCanUnfoldPredicate?.isSome}\t{cands}\t{more}\n"
 
 initialize watchN : IO.Ref Nat ← IO.mkRef 0   -- MEMO_WATCH=N: every N-th remembered answer is searched again; 0: none
-initialize hits : IO.Ref Nat ← IO.mkRef 0
-initialize watched : IO.Ref (Nat × Nat × UInt64) ← IO.mkRef (0, 0, 0)   -- searched again, of these different, ns
+initialize hits : IO.Ref Nat ← IO.mkRef 0   -- of all files: chooses the N-th, so small files are watched too; what is reported is counted per file
 
 /-- true: the answer `o` is what a search gives here, asking for no other class; a search that is stopped says nothing -/
 def watch (c : Closed) (localInsts : LocalInstances) (type : Expr) (o : Val) (wi : Nat) (env : Environment) (search : Search) : MetaM (Option (Except Exception (Option AbstractMVarsResult))) := do
   let n ← watchN.get
   if n == 0 then return none
   let k ← hits.modifyGet fun k => (k + 1, k + 1)
+  onFile env.mainModule fun f => { f with hits := f.hits + 1 }
   unless k % n == 0 do return none
   let t0 ← cpu
-  let ((r, asked), room) ← shallow search
+  let ((r, asked), room) ← noTrace (shallow search)
   let t1 ← cpu
-  let some v ← valOf room c localInsts r asked 0 wi env | return none
-  let same := o.stuck == v.stuck && (match o.ans, v.ans with | none, none => true | some a, some b => a.expr == b.expr && a.paramNames.size == b.paramNames.size && a.mvars.size == b.mvars.size | _, _ => false)
+  let some v ← valOf room c localInsts r asked 0 0 wi env | return none
+  let same := o.stuck == v.stuck && (match o.ans, v.ans with | none, none => true | some a, some b => a.expr == b.expr && kinds a.expr == kinds b.expr && a.paramNames.size == b.paramNames.size && a.mvars.size == b.mvars.size | _, _ => false)
   let less := !(o.asked.contains every || v.asked.contains every) && !v.asked.all o.asked.contains
-  watched.modify fun (a, b, t) => (a + 1, if same && !less then b else b + 1, t + (t1 - t0))
+  onFile env.mainModule fun f => let (a, b, t) := f.watched; { f with watched := (a + 1, if same && !less then b else b + 1, t + (t1 - t0)) }
   if same && !less then return none
   IO.eprintln s!"memo: WATCH {if same then "NOTES" else "ANSWER"} DIFFERENT in {env.mainModule}: {type}\n was {o.ans.map (·.expr)} asked {o.asked}\n now {v.ans.map (·.expr)} asked {v.asked}"
   return some r
@@ -610,14 +636,16 @@ def remembered (localInsts : LocalInstances) (keyType : Expr) (search : Search) 
     addAsked o.asked
     let w ← watch c localInsts keyType o wi env search
     IO.setNumHeartbeats (hb + o.cost)
+    let g ← getNGen; setNGen { g with idx := g.idx + o.names }
     if let some r := w then return ← ofExcept' r
     if o.stuck then Meta.throwIsDefEqStuck
     let r := o.ans.map (ofStore c')
     return r
   IO.setNumHeartbeats hb
+  let g := (← getNGen).idx
   let ((r, asked), room) ← shallow search
   let e ← IO.getNumHeartbeats
-  if let some v ← valOf room c localInsts r asked (e - hb) wi env then store mod c.key v
+  if let some v ← valOf room c localInsts r asked (e - hb) ((← getNGen).idx - g) wi env then store mod c.key v
   IO.setNumHeartbeats e
   ofExcept' r
 
@@ -680,8 +708,8 @@ public def install : IO Unit := do
   unless ← hook 0 do throw (.userError "memo: `synthInstanceCore?` begins otherwise: another Lean?")
 
 public def dropFile (mod : Name) : BaseIO Unit := do 
-  subDrop mod; dropM mod
+  subDrop mod; let f ← dropM mod
   if (← watchN.get) != 0 then
-    let (a, b, t) ← watched.swap (0, 0, 0)
-    discard (IO.eprintln s!"memo: watch {mod}: {← hits.get} hits so far, {a} searched again, {b} different, {t / 1000} us").toBaseIO
+    let (a, b, t) := f.watched
+    discard (IO.eprintln s!"memo: watch {mod}: {f.hits} hits so far, {a} searched again, {b} different, {t / 1000} us").toBaseIO
 end Memo

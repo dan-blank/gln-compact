@@ -34,6 +34,7 @@ structure LBase where
   idx : Std.HashMap Name Nat
   blank : Table   -- the table of every extension without any entry in BASE: one object for all
   none_ : Array EnvExtensionEntry   -- and its one empty row
+  below : Array (Array Nat)   -- the imports of every module of BASE, by number
   scp : Std.HashMap Name (ScopedEnvExtension EnvExtensionEntry EnvExtensionEntry EnvExtensionState)
 
 initialize cache : Std.Mutex (Std.HashMap Name LMod) ← Std.Mutex.new {}
@@ -61,6 +62,26 @@ partial def visit (b : LBase) (n : Name) : StateT (NameSet × Array LMod) IO Uni
   for i in m.data.imports do visit b i.module
   modify fun (s, a) => (s, a.push m)
 
+/-- Would `lean` load the modules under this header in the order the state here has them: all of BASE, then `ms`? It goes the way `importModulesCore` goes, a module behind all its imports, and compares every step
+with the numbers of BASE. The order decides which instance is tried first and which lemma `simp` takes, so a file that names a part of BASE first must not be compiled here. After the last module of BASE `visit` goes the same way. -/
+partial def sameOrder (b : LBase) (ms : Array LMod) (imports : Array Import) : Bool :=
+  let n0 := b.below.size
+  let up : Std.HashMap Name LMod := ms.foldl (fun h m => h.insert m.name m) {}
+  let rec inBase (k : Nat) : StateT (ByteArray × Nat) Option Unit := do
+    if (← get).1.get! k != 0 then return
+    modify fun (s, n) => (s.set! k 1, n)
+    for j in b.below[k]! do inBase j
+    guard ((← get).2 == k); modify fun (s, n) => (s, n + 1)
+  let rec go (is : Array Import) : StateT (ByteArray × Nat) Option Unit := do
+    for i in is do
+      if (← get).2 == n0 then return   -- all of BASE is there, in its order
+      match b.env.header.moduleName2Idx[i.module]? with
+      | some k => inBase k.toNat
+      | none => if let some m := up[i.module]? then go m.data.imports; guard ((← get).2 == n0)   -- a file of ours ends before all of BASE is there
+  match (go imports).run (ByteArray.mk (Array.replicate n0 0), 0) with
+  | some (_, _, n) => n == n0
+  | none => false
+
 unsafe def isSame (x y : Table) : Bool := ptrAddrUnsafe x == ptrAddrUnsafe y
 unsafe def table (ext : Array (PersistentEnvExtension EnvExtensionEntry EnvExtensionEntry EnvExtensionState)) (st : Array EnvExtensionState) (j : Nat) : Table := ((ext[j]!).toEnvExtension.getStateImpl st).importedEntries
 
@@ -76,6 +97,7 @@ unsafe def goesOn (n : Name) (s : EnvExtensionState) (ms : Array (Array EnvExten
 unsafe def mkEnv (b : LBase) (mod : Name) (imports : Array Import) (opts : Options) : IO (Except String Environment) := do
   let (_, (_, ms)) ← (imports.forM fun i => visit b i.module).run ({}, #[])
   if !(imports.any (·.module == b.root) || ms.any fun m => m.data.imports.any (·.module == b.root)) then return .error "without all of Mathlib"
+  if !sameOrder b ms imports then return .error s!"another order: `lean` loads the parts of {b.root} in another order for this file"
   if let some i := b.idx[regularInitAttr.ext.name]? then   -- `initialize`, `register_option`: a normal compile runs it for the files above; here it would act on all. (Those of Lean itself have run at the start, here and in `lean`.)
     if let some m := ms.find? (fun m => !(m.main[i]!).isEmpty && !([`Lean, `Init, `Std].contains m.name.getRoot)) then return .error s!"initialize in {m.name}"
   let k := b.env.base.private
@@ -285,10 +307,14 @@ unsafe def one (b : LBase) (j : Job) : IO (Except String (Nat × String)) := do
     try writeUsed b env ic.fileMap raw.getAll ((j.ilean.dropEnd 6).toString ++ ".used") catch e => IO.eprintln s!"{j.mod}: no index: {e}"
   return .ok (te, (String.fromUTF8? (← buf.get).data).getD "")
 
-def ownMB : IO Nat := do
-  for l in (← IO.FS.readFile "/proc/self/status").splitOn "\n" do
-    if l.startsWith "RssAnon:" then return ((l.splitOn " ").filterMap String.toNat?).head! / 1024
-  return 0
+/-- `RssAnon` in MB in the text of /proc/self/status. From 10,000,000 kB on no blank stands before the number, only the tab. A text without a number is an error, never 0. -/
+def anonMB (t : String) : Except String Nat := do
+  let some l := (t.splitOn "\n").find? (·.startsWith "RssAnon:") | throw "no RssAnon"
+  match (((l.drop 8).toString.replace "\t" " ").splitOn " ").filter (· ≠ "") with
+  | [n, "kB"] => match n.toNat? with | some n => return n / 1024 | none => throw s!"not a number: {l}"
+  | _ => throw s!"not read: {l}"
+
+def ownMB : IO Nat := do IO.ofExcept (anonMB (← IO.FS.readFile "/proc/self/status"))
 
 /-- processor time of the process so far, in 1/100 s -/
 def ticks : IO Nat := do
@@ -308,6 +334,8 @@ def share : StateRefT Clock IO Unit := do
 @[extern "lean_internal_set_thread_stack_size"] opaque setStack (sz : USize) : BaseIO Unit
 
 public unsafe def main (a : List String) : IO UInt32 := do
+  if let "--anon" :: f :: _ := a then IO.println (← IO.ofExcept (anonMB (← IO.FS.readFile f))); return 0   -- for the trap: what `ownMB` makes of such a text
+  discard ownMB   -- a system where it cannot be read is seen at the start
   let base := a.head!.toName
   if let some k := a[1]? then setStack (USize.ofNat (k.toNat! / 4 * 4 * 1024))
   initSearchPath (← findSysroot)
@@ -338,7 +366,8 @@ public unsafe def main (a : List String) : IO UInt32 := do
     base.private := { k with constants := { k.constants with map₁ := again k.constants.map₁ }, const2ModIdx := c2m, extensions := main, irBaseExts := alike k.irBaseExts }
     base.public := { env.base.public with const2ModIdx := c2m }
     serverBaseExts := alike env.serverBaseExts }
-  let b : LBase := { env, blank, none_, root := base, have_ := env.header.modules.foldl (fun s m => s.insert m.module) {},
+  let b : LBase := { env, blank, none_, root := base, below := env.header.moduleData.map fun d => d.imports.filterMap fun i => (env.header.moduleName2Idx[i.module]?).map (·.toNat),
+                        have_ := env.header.modules.foldl (fun s m => s.insert m.module) {},
                         idx := ext.foldl (fun m e => m.insert e.name m.size) {},
                         scp := (← scopedEnvExtensionsRef.get).foldl (fun m e => m.insert e.ext.name e) {} }
   let b ← Runtime.markPersistent b
@@ -362,6 +391,7 @@ public unsafe def main (a : List String) : IO UInt32 := do
         Memo.dropFile j.mod   -- MEMO_WATCH: says on stderr how the watched answers went. Under the lock: the counter is one for all files, so whatever it holds is said before the line of any file
         share; let cpu := (← get).open_.getD j.mod 0; modify fun s => { s with open_ := s.open_.erase j.mod }
         let (s, te, msg) := match r with | .ok (te, msg) => ("ok", te, msg) | .error e => ("alone", 0, e)
-        out.putStrLn s!"@@\t{m}\t{s}\t{cpu}\t{← ownMB}\t{te}\t{(Json.str msg).compress}"; out.flush)
+        let mb ← try toString <$> ownMB catch e => pure s!"? {e}"   -- build.py stops at anything but a number
+        out.putStrLn s!"@@\t{m}\t{s}\t{cpu}\t{mb}\t{te}\t{(Json.str msg).compress}"; out.flush)
   for t in ts do discard <| IO.wait t
   IO.Process.exit 0

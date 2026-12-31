@@ -13,6 +13,11 @@ Lean 4, https://github.com/leanprover/lean4, Apache License 2.0
   findRefs after Lean.Server.findModuleRefs (Lean/Server/References.lean, Copyright (c) 2021 Joscha Mennicken);
   mkEnv after importModules and the loading of the extensions (Lean/Environment.lean, Lean/ScopedEnvExtension.lean,
   Copyright (c) 2019, 2020 Microsoft Corporation, author Leonardo de Moura).
+  lean/ compiles Lean's own C++ with 22 changes made later in the same repository (#13254 to #17622 in lean/set.txt), fetched by commit
+  hash, not copied here. Their authors: Henrik Böving, Joachim Breitner, Leonardo de Moura, Sebastian Ullrich (lean/README.md says who did
+  which; several commits name Claude as co-author). #15928 (Leonardo de Moura) is applied and taken out again. lean/fix.py changes their code.
+  lean/build.sh links against mimalloc (MIT, Microsoft Corporation, Daan Leijen), libuv (MIT), GMP (LGPL-3.0 or GPL-2.0), OpenSSL
+  (Apache 2.0) and LLVM's C++ library (Apache 2.0 with LLVM exceptions), as the release of Lean does. None is copied here.
 
 2. Rust crates, fetched by cargo, not copied here (both Cargo.lock files)
 -------------------------------------------------------------------------

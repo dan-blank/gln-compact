@@ -13,7 +13,10 @@ ASKED=1, with ILEAN=1: every compile also writes OUT/ilean/MODULE.asked: the nam
 REUSE=1, with ASKED=1, REUSE_FROM=an older OUT, REUSE_SRC=its text: before every compile `reuse` (tool/reuse) says from the notes of REUSE_FROM whether the old result would come out again; the file is compiled all the same and the two results are compared. One line per file, only appended, in OUT/reuse.tsv: file, said (same|compile), result (same|other|error|skipped), reasons, parts that differ. An old result counts only if LOG/MODULE.below shows that it and all below it are of one text, with these options. REUSE_MB (3000): memory after which `reuse` is started again.
 REUSE=skip: what is `same` is linked and not compiled. Refused unless REUSE_RECORD (such reuse.tsv files, `:` between) has REUSE_MIN (1000) lines `same` with a result, none of them wrong, all made with the present tools (reuse.tsv.with). One in REUSE_PROBE (50) is compiled all the same; the first wrong one ends the skipping.
 INDEX=1, with ILEAN=1: a file compiled in the shared process also gets OUT/ilean/MODULE.used: line, kind, names (s used by simp, t tried by it, i instances tried, u unfolded, k unfolded by the kernel, x could not be unfolded, n notations and macros). No key knows of it; a file compiled alone or from the store may have none. INDEX=2: a file of the store without that record is not taken, it is compiled.
-LOW_GB (10): no new compile starts while less memory is available, except when nothing runs; then the shared process, if it holds more than 3 GB, takes no more files either, so that its memory comes back. Files known to need over BIG_MB (8000) never run two at once. TIMES: further tables like times.tsv for that and for the order (times_all.py). OUT/build.log: a line every PULSE (600) seconds and when it holds back. TIMEOUT (1800): seconds by the clock for one file.
+LOW_GB (10): no new compile starts while less memory is available, except when nothing runs; then the shared process, if it holds more than 3 GB, takes no more files either, so that its memory comes back. Files known to need over BIG_MB (8000) never run two at once. TIMES: further tables like times.tsv for that and for the order (times_all.py). DISK_GB (20): under that much free disk no new file starts; the run waits, says so, and goes on when there is room. OUT/build.log: a line every PULSE (600) seconds and when it holds back. TIMEOUT (1800): seconds by the clock for one file.
+OUT/options.tsv: every set of options that was passed, with a number; OUT/options.of.tsv: file, number, by `worker` or `lean`. A start is refused when they are not those of the lakefile. OUT/state.tsv: file, ms for the state its imports give, MB of the shared process.
+A file for which `lean` loads something before `import Mathlib` gets its modules, so its instances, in another order than the shared process has them: it goes to `lean` alone (OUT/alone.tsv: `another order`).
+MEMO_STOP=N (1): the run stops at the N-th remembered answer that differs. With N over 1 a file with one before that is listed (OUT/memo.odd.tsv), its result thrown away and the file compiled alone, without the memory.
 HEADS=1: a file that fails does not stop what stands above it: its heads (statements and definitions, every proof of a theorem as `sorry`: debug.proofAsSorry) are compiled into OUT/heads/lib, and what stands above is compiled whole on top of them, there too, so one run shows all faults. Outcome `rests`: green, but on heads. It is no result: not in OUT/lib, not in STORE, no key, compiled again by the next run. The last line says NOT GREEN and how many rest on heads, and the exit code is 1 unless every file is `ok`. If the heads fail too (a statement is broken), what stands above stays `needs`. OUT/heads/heads.tsv: file, what (heads | rests | kept: finished before the fault | red: fails above heads | broken: the heads fail), processor seconds, numbers of the failed files it rests on, key, its own number if it failed.
 The run after that (with or without HEADS) keeps the last heads in OUT/heads.was. When a file that had heads is well, it says whether it shows what its heads showed (needs `reuse`), so whether what was green on them had the same input; it is compiled again all the same. OUT/heads.again.tsv: file, before, now, how the files below it compare; `HEADS WRONG` when green on heads became an error though nothing else changed.
 LIST must be closed under imports: a start is refused when a file imports one of SRC that is neither in LIST nor compiled (OUT/not-in-list.txt); with OLD it is only said.
@@ -32,8 +35,10 @@ able={}   # which libraries name this file or folder in `globs` (all of gln's ar
 for i,l in enumerate(libs):
     for x in l.get('globs',l.get('roots',[l['name']])): able.setdefault(x,[]).append(i)
 ASYNC=os.environ.get('ASYNC')!='0'; WATCH=0
+if not re.fullmatch('[1-9][0-9]*',MSTOP:=os.environ.get('MEMO_STOP') or '1'): sys.exit('START REFUSED: MEMO_STOP is a number from 1 on')
+MSTOP=int(MSTOP)   # in no key: a result with a different answer is thrown away, whatever the number
 if os.environ.get('ASYNC','') not in('','0','1'): sys.exit('START REFUSED: ASYNC is 0 or 1')
-MEMO=sorted((k,v) for k,v in os.environ.items() if (k=='MEMO' or k.startswith('MEMO_')) and v and (k,v) not in(('MEMO','0'),('MEMO_WATCH','0')))
+MEMO=sorted((k,v) for k,v in os.environ.items() if (k=='MEMO' or k.startswith('MEMO_')) and k!='MEMO_STOP' and v and (k,v) not in(('MEMO','0'),('MEMO_WATCH','0')))
 if MEMO:
     if MEMO[0][0]!='MEMO': sys.exit(f'START REFUSED: {MEMO[0][0]} without MEMO')
     if (k:=[k for k,v in MEMO if k in('MEMO','MEMO_WATCH') and not re.fullmatch('[1-9][0-9]*',v)] or [k for k,v in MEMO if re.search(r'[\s,]',v)]): sys.exit(f'START REFUSED: {k[0]} has a value the worker would not understand')
@@ -44,6 +49,24 @@ def facing(m):   # the options that count for the files above: limits and linter
 EXTRA=os.environ.get('EXTRA','').split()+(['--json','-Dtactic.simp.trace=true'] if os.environ.get('TRACE') else [])
 ILEAN=bool(os.environ.get('ILEAN')); OLD=bool(os.environ.get('OLD')); ONLY=os.environ.get('OLD')=='try'; STOP=bool(os.environ.get('STOP')); OWED=os.environ.get('OWED'); LINT=bool(os.environ.get('LINT'))   # LINT=1: leave out the lakefile's `linter.all=false`, so that such files give warnings too
 def flags(m,old=False): return [x for x in flags0(m,old) if not(LINT and x.startswith('-D') and x.endswith('linter.all=false'))]+([] if ASYNC else ['-DElab.async=false'])+EXTRA
+def lakecheck(files):   # the lakefile read once more, not through flags0: what a library names and what `flags` passes must be the same
+    top=tomllib.load(open(os.environ.get('LAKEFILE') or SRC/'lakefile.toml','rb')); keys=('leanOptions','moreLeanArgs','weakLeanArgs','moreGlobalServerArgs','platformIndependent','precompileModules','plugins','dynlibs'); bad=[]
+    if j:=[x for x in top.get('weakLeanArgs',[]) if re.fullmatch('-j[0-9]+',x)]: top['weakLeanArgs']=[x for x in top['weakLeanArgs'] if x not in j]; print(f'{" ".join(j)} of the whole package is left out: only a number of threads',file=sys.stderr)
+    bad+=[f'{k} of the whole package' for k in keys if top.get(k)]+[f'{k} of {l["name"]}' for l in top.get('lean_lib',[]) for k in keys if l.get(k) and k not in('leanOptions','weakLeanArgs')]
+    sets={(): 'none'}
+    for l in top.get('lean_lib',[]):
+        x=[f"-D{o['name']}={json.dumps(o['value']) if not isinstance(o['value'],str) else o['value']}" for o in l.get('leanOptions',[])]+l.get('weakLeanArgs',[]); sets[tuple(sorted(y for y in x if not(LINT and y.startswith('-D') and y.endswith('linter.all=false'))))]=l['name']
+    own=['-DElab.async=false']*(not ASYNC)+EXTRA; seen={}
+    for m in files: seen.setdefault(tuple(flags(m)),m)
+    for x,m in seen.items():
+        y=list(x)
+        for o in own:
+            if o in y: y.reverse(); y.remove(o); y.reverse()
+            else: bad.append(f'{o} is not passed to {F[m]}')
+        mine_=[l for l in top.get('lean_lib',[]) if any(m==r or m.startswith(r+'.') for r in l.get('roots',[l['name']]))]
+        if tuple(sorted(y)) not in sets or not y and not LINT and mine_ and all(l.get('leanOptions') or l.get('weakLeanArgs') for l in mine_): bad.append(f'{F[m]} gets {" ".join(y) or "nothing"}, which no library names')
+    if LINT: print('LINT=1: linter.all=false of the lakefile is left out',file=sys.stderr)
+    if bad: sys.exit('START REFUSED: the options are not those of the lakefile: '+'; '.join(bad[:5]))
 def flags0(m,old=False):   # Lake's rule (Package.findModule?): the last library that can build the module; `globs` name single files with their own options. old: the rule until 31 Dec 2026
     p=m.split('.'); pre=['.'.join(p[:i]) for i in range(len(p),0,-1)]
     for l in ([root[x] for x in pre if x in root] if old else [libs[i] for i in sorted({i for x in pre for i in able.get(x,()) if x==m or x in libs[i].get('roots',[libs[i]['name']])},reverse=True)]):
@@ -96,12 +119,13 @@ def formof(x):   # of a line of a stamp; one from before the forms names only it
     x=dict(y.split('=',1) for y in x.split() if '=' in y); return x.get('form') or ('' if x.get('compiler') is None or x['compiler'] in PIN['compiler'] else 'lean='+x['compiler'])
 GOODMAKER={f'compiler={c} packages={q} by={b} index=0 recorder=- set=-' for c in PIN['compiler'] for q in PIN['packages'] for b in('lean',*('worker:'+w for w in PIN['worker']))}
 for d in('lib','log','ilean'): (OUT/d).mkdir(parents=True,exist_ok=True)
+lakecheck(F)
 DRY=os.environ.get('DRY')=='1'; LOCK=open(OUT/'lock','a')   # free again when this process ends, however it ends
 try: DRY or fcntl.lockf(LOCK,fcntl.LOCK_EX|fcntl.LOCK_NB)
 except OSError: sys.exit(f'another builder works in {OUT}: two at once can leave a false note (survivor_breaks in Big.lean)')
 MARK=OUT/'lib/.named'
 if not MARK.exists() and next((OUT/'lib').rglob('*.olean'),None) is None: MARK.touch()
-NAMED=MARK.exists(); STORE=pathlib.Path(os.environ.get('STORE','')) if NAMED and os.environ.get('STORE')!='' else None
+NAMED=MARK.exists(); STORE=pathlib.Path(os.environ.get('STORE','')) if NAMED and os.environ.get('STORE') else None
 if STORE and not STORE.is_dir(): STORE=None
 for x in os.environ.get('MORE_LIB','').split():
     if (pathlib.Path(x)/'.named').exists()!=NAMED: sys.exit(f'{x} and {OUT}: one has module names, the other has not. Make the older one anew.')
@@ -141,15 +165,21 @@ def face(t):   # the text without the proofs of its theorems: what the users of 
         out.append(b)
     return ''.join(out)
 okey={}; fo={}; fkey={}; key={}; mine={}; full={}; run={}; state={}; t0=time.time(); H=lambda *a: hashlib.sha256(b''.join(a)).digest(); L=lambda m,e: OUT/'log'/(m+e)
-order=[m for m in F if n[m]==0]; left=dict(n)
+order=[m for m in F if n[m]==0]; left=dict(n); lead_={}
+def lead(x):   # the first file `lean` has loaded for x, and whether all of Mathlib is below x
+    if x not in lead_:
+        t=txt.get(x) or (get(SRC/(x.replace('.','/')+'.lean')) if x!='Mathlib' and not x.startswith('Mathlib.') else b''); a=imp[x] if x in imp else re.findall(r'^(?:public )?(?:meta )?import (?:all )?(\S+)',t.decode(),re.M)
+        lead_[x]=(lead(a[0])[0] if a else x,x=='Mathlib' or any([lead(y)[1] for y in a]))
+    return lead_[x]
+def turned(m): a,b=lead(m); return b and a!='Mathlib' and not re.search(rb'^module\s*$',txt[m],re.M)   # `lean` loads something before `import Mathlib`: another order of instances than in the shared process, which refuses such a file (Worker.lean, `sameOrder`: exact; this here takes in a few more). Until 31 Dec 2026 it did not: so these files have keys of their own. What stands on them keeps its key: `ff` without it
+get=lambda p: p.read_bytes() if p.exists() else b''
 for m in order:   # imports first; the keys of all files
-    fl,ff=(' '.join(f(m)).encode()+FKEY for f in(flags,facing)); ds=sorted(set(dep[m])); fd=b''.join(fkey[x] for x in ds)
+    fl,ff=(' '.join(f(m)).encode()+FKEY for f in(flags,facing)); fl+=b' order'*turned(m); ds=sorted(set(dep[m])); fd=b''.join(fkey[x] for x in ds)
     key[m]=H(b'3' if NAMED else b'2',txt[m],fl,fd); fkey[m]=H(face(txt[m].decode()).encode(),ff,fd); below=b''.join(fo[x] for x in ds); okey[m]=H(txt[m],fl,below); fo[m]=H(txt[m],ff,below); mine[m]=H(b'own3' if NAMED else b'own',txt[m],fl)
     for y in rev[m]:
         left[y]-=1
         if left[y]==0: order.append(y)
-get=lambda p: p.read_bytes() if p.exists() else b''
-E=os.environ.get; LOW=float(E('LOW_GB') or 10); BIG=int(E('BIG_MB') or 8000); PULSE=float(E('PULSE') or 600); TIMEOUT=int(E('TIMEOUT') or 1800)
+E=os.environ.get; LOW=float(E('LOW_GB') or 10); DISK=float(E('DISK_GB') or 20); BIG=int(E('BIG_MB') or 8000); PULSE=float(E('PULSE') or 600); TIMEOUT=int(E('TIMEOUT') or 1800)
 BOOT=E('BOOT_ID') or open('/proc/sys/kernel/random/boot_id').read().strip()   # BOOT_ID: for the test
 def note(s):
     with open(OUT/'build.log','a') as h: h.write(time.strftime('%d.%m. %H:%M:%S ',time.gmtime())+s+'\n')
@@ -395,7 +425,7 @@ if REUSE:
     def rold(m):   # (okey, fo, is it the one it was compiled from) of the old text, as above
         if m not in ro:
             b=get(RS/(m.replace('.','/')+'.lean')); im=re.findall(r'^(?:public )?(?:meta )?import (?:all )?(\S+)',b.decode(),re.M); ds=[rold(x) for x in sorted({x for x in im if (RS/(x.replace('.','/')+'.lean')).exists()})]
-            fl,ff=(' '.join(f(m)).encode()+FKEY for f in(flags,facing)); lo=b''.join(x[1] for x in ds); k=H(b,fl,lo); ro[m]=k,H(b,ff,lo),bool(b) and get(RO/'log'/(m+'.below'))==k and all(x[2] for x in ds)
+            fl,ff=(' '.join(f(m)).encode()+FKEY for f in(flags,facing)); fl+=b' order'*turned(m); lo=b''.join(x[1] for x in ds); k=H(b,fl,lo); ro[m]=k,H(b,ff,lo),bool(b) and get(RO/'log'/(m+'.below'))==k and all(x[2] for x in ds)
         return ro[m]
     def tell(*a):
         p=RP[0]
@@ -426,16 +456,29 @@ if REUSE:
                 q.replace(d/p.name)
         shutil.copyfile(RO/'log'/(m+'.log'),L(m,'.log')); (RO/'log'/(m+'.by')).exists() and shutil.copyfile(RO/'log'/(m+'.by'),L(m,'.by')); L(m,'.below').write_bytes(okey[m]); L(m,'.key').write_bytes(key[m]); L(m,'.own').write_bytes(mine[m]); exact[m]=True
 ask=lambda red=False: ['env','LD_PRELOAD='+str(pathlib.Path(__file__).resolve().with_name('asked.so')),'ASKED='+str(OUT/'ilean'),'ASKED_STATE='+STATE,*(['ASKED_RED=1'] if red else [])] if ASKED else []
+def passed_(m,fl,who): passed(m,[x for x in fl if not x.startswith('--root=')],who); return fl
 def start(m,bad,named=NAMED):
     # named: with the module's real name. Without it a proof costs up to 1% more heartbeats; so in an old folder a file that fails at the limit is tried once more with it.
     u=m in via; o=at_(UP/'lib',m) if u else obj(m); il=OUT/'ilean'/(m+'.ilean'); fl=flags(m)+(HOPT if via.get(m)=='heads' else [])+([f'--root={SRC}'] if named else []); o.parent.mkdir(parents=True,exist_ok=True)
     c=['bwrap','--unshare-net','--unshare-pid','--die-with-parent','--ro-bind','/','/','--dev','/dev','--proc','/proc',*HIDE,*(['--bind',str(UP/'lib'),str(UP/'lib')] if u else ['--bind',str(OUT/'lib'),str(OUT/'lib'),'--bind',str(OUT/'ilean'),str(OUT/'ilean')]),'--chdir','/',
-       '--setenv','LEAN_PATH',hpath if u else path,'nice','-n','19','python3','-I','-c',W,'timeout',str(TIMEOUT),*([] if u else ask(True)),LEAN,*fl,'-o',str(o),*(['-i',str(il)] if ILEAN and not u else []),str(SRC/F[m])]
+       '--setenv','LEAN_PATH',hpath if u else path,'nice','-n','19','python3','-I','-c',W,'timeout',str(TIMEOUT),*([] if u else ask(True)),LEAN,*passed_(m,fl,'lean'),'-o',str(o),*(['-i',str(il)] if ILEAN and not u else []),str(SRC/F[m])]
     p=subprocess.Popen(c,stdout=open(logof(m),'w'),stderr=subprocess.STDOUT); run[m]=(time.time(),None,bad,named)
     threading.Thread(target=lambda:Q.put((m,p.wait(),None)),daemon=True).start()
+opts_={}; optsof={}   # options really passed: OUT/options.tsv (number, options), OUT/options.of.tsv (file, number, by whom)
+for l in get(OUT/'options.tsv').decode().splitlines(): opts_[l.split('\t',1)[1]]=int(l.split('\t')[0])
+def passed(m,xs,who):
+    k=' '.join(xs)
+    if k not in opts_:
+        opts_[k]=len(opts_)+1
+        with open(OUT/'options.tsv','a') as h: h.write(f'{opts_[k]}\t{k}\n')
+    if optsof.get(m)!=(opts_[k],who):
+        optsof[m]=(opts_[k],who)
+        with open(OUT/'options.of.tsv','a') as h: h.write(f'{F[m]}\t{opts_[k]}\t{who}\n')
 Q=queue.Queue(); MB=int(os.environ.get('SHARED_MB','12000')); pool={}; crashes=[]; watched=set(); saw=threading.Condition(); byshared=0; TC=str(pathlib.Path(LEAN).parent.parent)
 SHARED=os.environ.get('SHARED')!='0' and (not OFF or WORK in PIN['worker']) and NAMED and not EXTRA and bool(MATHLIB) and sum(not kept(m) for m in F)>2
 if SHARED and not (HERE/'worker').exists(): SHARED=False; print(f'no {HERE}/worker: every file is compiled alone',file=sys.stderr)
+odd=OUT/'memo.odd.tsv'; before_=sum(int(l.split('\t')[1]) for l in get(odd).decode().splitlines()) if MEMO else 0   # different answers of earlier starts count too
+stopnow=lambda: bool(wrong) and before_+sum(x[2] for x in wrong)>=MSTOP
 wrong=[]   # lines of the watch that say more than `0 different`
 def watch(w):   # MEMO_WATCH: the worker says one line per file, before the line with its result
     with open(OUT/'shared.err','a') as h:
@@ -443,10 +486,10 @@ def watch(w):   # MEMO_WATCH: the worker says one line per file, before the line
             h.write(l); h.flush()
             if not l.startswith('memo: watch'): continue
             x=re.fullmatch(r'memo: watch (.+): \d+ hits so far, \d+ searched again, (\d+) different, \d+ us\s*',l)
-            with saw: (watched.add((id(w),re.sub('[«»]','',x[1]))) if x and x[2]=='0' else wrong.append((x[1] if x else '',l.strip()))); saw.notify_all()
-            if wrong: Q.put((None,'memo',w))
+            with saw: (watched.add((id(w),re.sub('[«»]','',x[1]))) if x and x[2]=='0' else wrong.append((x[1] if x else '',l.strip(),int(x[2]) if x else MSTOP)),x and x[2]!='0' and watched.add((id(w),re.sub('[«»]','',x[1])))); saw.notify_all()
+            if stopnow(): Q.put((None,'memo',w))
 def memowrong():   # nothing is stored any more
-    m,l=wrong[0]; o=[F[x] for x,r in run.items() if r[1] and x!=m]; x=f'MEMO WRONG: {F.get(m,m)}: {l}'+(f'; the counter is one for all files of the process, open beside it: {" ".join(o)}' if o else ''); print(x,file=sys.stderr,flush=True); note(x)
+    m,l,_=wrong[-1]; m=re.sub('[«»]','',m); x=f'MEMO WRONG: {F.get(m,m)}: {l}'+(f'; with those of {odd} that makes {before_+sum(x[2] for x in wrong)}, MEMO_STOP={MSTOP}' if MSTOP>1 else ''); print(x,file=sys.stderr,flush=True); note(x)
     for d in filter(None,(OUT,STORE)): (d/'memo.wrong').write_text(x+'\n')
     live(end='memo wrong'); print(f'NOT GREEN: stopped, a remembered instance search gave another answer. What was made with MEMO in {OUT}'+(f' and {STORE}' if STORE else '')+f' (form {FORM}) is in doubt.',flush=True)
     for w in {r[1] for r in run.values() if r[1]}|set(pool.values()): w.kill()
@@ -461,11 +504,19 @@ def worker(stack,u):   # one process per stack size (--tstack); started here, in
             if l.startswith('@@\t'): x=l.rstrip('\n').split('\t'); Q.put((x[1],x[2:],w))
         w.wait(); Q.put((None,None,w))
     threading.Thread(target=read,daemon=True).start(); return w
-def avail():
-    with open('/proc/meminfo') as h: return next(int(l.split()[1])/2**20 for l in h if l.startswith('MemAvailable'))
+def availkb(t):   # of /proc/meminfo; what cannot be read ends the run, it is never 0
+    x=re.search(r'^MemAvailable:\s*(\d+) kB$',t,re.M); return int(x[1]) if x else sys.exit('/proc/meminfo: MemAvailable cannot be read')
+def avail(): return availkb(open('/proc/meminfo').read())/2**20
+def diskfree(): return min(shutil.disk_usage(d).free for d in filter(None,(OUT,STORE)))/2**30
+full_disk=[0.,0.]   # since when it waits for room on the disk; last line about it
 large=lambda m: BIG<MEM.get(F[m],0)<10**9
 size={}; tight=[0.,0.,0]   # RssAnon of a shared process at its last file; since when it holds back, last line about it, how often
 def room(m):   # may this file start now?
+    if (a:=diskfree())<DISK:
+        t=time.time(); full_disk[0]=full_disk[0] or t
+        if t-full_disk[1]>PULSE: full_disk[1]=t; note(x:=f'WAITS FOR THE DISK: {a:.1f} GB free, under DISK_GB={DISK:g}; no new file starts, {len(run)} run'); print(x,file=sys.stderr,flush=True)
+        return False
+    if full_disk[0]: note(x:=f'{a:.1f} GB free on the disk: goes on after {time.time()-full_disk[0]:.0f} s'); print(x,file=sys.stderr,flush=True); full_disk[:]=[0.,0.]
     if not run: return True
     if large(m) and any(large(x) for x in run): aside.append(m); return False
     a=avail(); need=LOW+(BIG/1024 if large(m) else 0)
@@ -480,7 +531,7 @@ def room(m):   # may this file start now?
         if size.get(w,0)>3000: retire(w)
     return False
 stat=lambda: [int(x) for x in open('/proc/stat').readline().split()[1:9]]
-beat=[time.time(),stat(),0,None]   # last line: when, processor ticks, files done; the thread that syncs
+beat=[time.time(),stat(),0,None,0]   # last line: when, processor ticks, files done; the thread that syncs
 def pulse():
     t=time.time(); s=stat(); d=[a-b for a,b in zip(s,beat[1])]; busy=(sum(d)-d[3]-d[4])/max(sum(d),1)*os.cpu_count(); N=json.loads(get(OUT/'now.json') or b'{}')
     note(f"{len(state)} of {len(F)} files done (+{len(state)-beat[2]}), {len(run)} run, {busy:.1f} cores busy, {avail():.0f} GB available, {N.get('left_cpu',0)/3600:.1f} processor h left, ends in about {N.get('eta',0)/3600:.1f} h, {sum(v=='error' for v in state.values())} fail, {sum(v=='needs' for v in state.values())} wait for them"+(f", {sum(v=='rests' for v in state.values())} REST ON HEADS" if up else ''))
@@ -503,13 +554,14 @@ def begin(m,bad):
     if any(not x.startswith(('-D','--tstack=')) or ',' in x for x in fl): return start(m,bad)
     if w is None: w=pool[stack,u]=worker(stack,u)
     run[m]=(time.time(),w,bad,True); o=at_(UP/'lib',m) if u else obj(m); o.parent.mkdir(parents=True,exist_ok=True)
+    passed_(m,fl,'worker')
     try: w.stdin.write('\t'.join([str(SRC/F[m]),m,','.join(x[2:] for x in fl if x[:2]=='-D'),str(o),str(OUT/'ilean'/(m+'.ilean')) if ILEAN and not u else ''])+'\n'); w.stdin.flush()
     except OSError: pass   # the process is gone; its last message puts the file on the normal way
 def retire(w):
     for k in [k for k,x in pool.items() if x is w]: del pool[k]
     try: w.stdin.close()
     except OSError: pass
-again=shared=0; early=False; live(force=True); ALONE=open(OUT/'alone.tsv','a',buffering=1)   # why a file left the shared process
+listed=[]; again=shared=0; early=False; live(force=True); STATEMS=open(OUT/'state.tsv','a',buffering=1); ALONE=open(OUT/'alone.tsv','a',buffering=1)   # why a file left the shared process
 while ready or run or aside:
     if time.time()-beat[0]>PULSE: pulse()
     if aside and not any(large(x) for x in run):
@@ -553,12 +605,15 @@ while ready or run or aside:
         early=True; print(f'stopped early: {len(run)} open files broken off, for what waits behind {" ".join(x["file"] for x in red.values())}',file=sys.stderr)
         for r in list(run.values()): r[1].kill() if r[1] else None
         break
-    if not run: continue
-    try: m,rc,w=Q.get(timeout=20)
-    except queue.Empty:
-        for w in {r[1] for r in run.values() if r[1] and time.time()-r[0]>TIMEOUT}: w.kill()   # as `timeout 1800` for a file alone; its files get their own 1800 s now
+    if not run:
+        if full_disk[0]: time.sleep(5)
         continue
-    if wrong: memowrong()
+    if time.time()-beat[4]>1:   # in every pass, not only when nothing ended: a busy run ends several files a second
+        beat[4]=time.time()
+        for w in {r[1] for r in run.values() if r[1] and time.time()-r[0]>TIMEOUT}: w.kill()   # as `timeout 1800` for a file alone; its files get their own 1800 s now
+    try: m,rc,w=Q.get(timeout=min(20,max(1,TIMEOUT/4)))
+    except queue.Empty: continue
+    if stopnow(): memowrong()
     if m is None:   # a shared process has ended; what it still had goes the normal way
         lost=[x for x,r in run.items() if r[1] is w]; crashes+=[time.time()]*bool(lost); retire(w)
         if lost: print(f'a shared process ended with {len(lost)} files open; they are compiled alone',file=sys.stderr)
@@ -567,14 +622,21 @@ while ready or run or aside:
         continue
     if m not in run or run[m][1] is not w: continue
     if w and WATCH:
-        with saw: seen_=saw.wait_for(lambda: wrong or (id(w),re.sub('[«»]','',m)) in watched,float(E('WATCH_WAIT') or 60)); watched.discard((id(w),re.sub('[«»]','',m)))
-        if wrong: memowrong()
+        with saw: seen_=saw.wait_for(lambda: stopnow() or (id(w),re.sub('[«»]','',m)) in watched,float(E('WATCH_WAIT') or 60)); watched.discard((id(w),re.sub('[«»]','',m)))
+        if stopnow(): memowrong()
         if not seen_: rc=['not watched',0,0,0,json.dumps('no word of the watch: once more alone')]
+        elif (k:=[x for x in wrong if re.sub('[«»]','',x[0])==m and x not in listed]):   # under MEMO_STOP: listed, thrown away, once more without the memory
+            listed.extend(k); note(f'MEMO: {F[m]}: another answer, compiled alone; {before_+sum(x[2] for x in wrong)} so far, MEMO_STOP={MSTOP}'); rc=['odd',0,0,0,json.dumps('the memory gave another answer: once more without it')]
+            with open(odd,'a') as h: h.writelines(f'{F[m]}\t{x[2]}\t{x[1]}\n' for x in k)
     t,_,bad,named=run.pop(m)
     if w:
         if rc[0]=='ok' and ASKED and m not in via and not (OUT/'ilean'/(m+'.asked')).exists(): rc=['no notes',0,0,0,json.dumps('no notes of the names Lean asked for: once more alone')]
-        if rc[0]!='ok': ALONE.write(F[m]+'\t'+json.loads(rc[4]).replace('\n',' ')+'\n'); start(m,bad); continue
-        logof(m).write_text(json.loads(rc[4])+f'USAGE {float(rc[1]):.1f} {rc[2]}\nSHARED\n'); byshared+=1
+        if rc[0]!='ok':
+            ALONE.write(F[m]+'\t'+json.loads(rc[4]).replace('\n',' ')+'\n')
+            for p in (obj(m),OUT/'ilean'/(m+'.ilean'),*(OUT/'ilean'/(m+e) for e in('.asked','.asks','.used'))) if m not in via else (): p.unlink(missing_ok=True)
+            start(m,bad); continue
+        if not re.fullmatch('[0-9]+',rc[2]): sys.exit(f'the shared process cannot read its own memory: {rc[2]}')
+        STATEMS.write(f'{F[m]}\t{rc[3]}\t{rc[2]}\n'); logof(m).write_text(json.loads(rc[4])+f'USAGE {float(rc[1]):.1f} {rc[2]}\nSHARED\n'); byshared+=1
         size[w]=int(rc[2])
         if size[w]>MB: retire(w)
         rc=0
