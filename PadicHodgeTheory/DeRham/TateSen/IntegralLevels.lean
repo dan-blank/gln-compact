@@ -72,8 +72,6 @@ theorem EI_succ_mem_integralLevel (n : ℕ) : CyclotomicTeichmullerInterval p (n
 theorem integralLevelSubring_mono {m n : ℕ} (h : m ≤ n) : IntegralLevelSubring p (m + 1) ≤ IntegralLevelSubring p (n + 1) := fun _ x => ⟨x.1, Lam_mono h x.2⟩
 theorem integralLevelSubring_le (n : ℕ) : IntegralLevelSubring p (n + 1) ≤ LamInfA p := fun _ x => ⟨x.1, Lam_le_LamInf n x.2⟩
 theorem isClosed_integralLevelSubring (n : ℕ) : IsClosed (IntegralLevelSubring p n : Set (ExtendedRobbaInterval p)) := isClosed_integralIntervalSubring.inter (isClosed_Lam n)
-theorem isClosed_LamInfA : IsClosed (LamInfA p : Set (ExtendedRobbaInterval p)) :=
-  isClosed_integralIntervalSubring.inter (Subalgebra.isClosed_topologicalClosure _)
 theorem smul_mem_integralLevelSubring (g : PadicAbsoluteGaloisGroup₃ p) {n : ℕ} {b : ExtendedRobbaInterval p} (h : b ∈ IntegralLevelSubring p (n + 1)) : g • b ∈ IntegralLevelSubring p (n + 1) :=
   ⟨smul_mem_integralIntervalSubring g h.1, smul_mem_Lam g h.2⟩
 

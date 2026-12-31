@@ -52,10 +52,6 @@ theorem padicAlgInt_isUnit_iff_norm_eq_one {a : PadicAlgClIntegers₃ p} : IsUni
   rw [isUnit_iff_dvd_one, padicAlgInt_dvd_iff_norm_le, map_one, norm_one]
   exact ⟨fun h => le_antisymm (norm_toPadicComplex_le_one a) h, fun h => h.ge⟩
 
-theorem norm_toPadicComplex_smul (g : PadicAbsoluteGaloisGroup₃ p) (a : PadicAlgClIntegers₃ p) : ‖toC p (g • a)‖ = ‖toC p a‖ := by
-  rw [PadicAlgClosureIntegers.norm_toC, PadicAlgClosureIntegers.norm_toC]
-  exact PadicAlgClosureIntegers.norm_gal g a
-
 theorem exists_norm_sub_toPadicComplex_le {c : ℂ_[p]} (h : ‖c‖ ≤ 1) {η : ℝ} (pos : 0 < η) : ∃ a, ‖c - toC p a‖ ≤ η := by
   obtain ⟨x, hx⟩ := PadicAlgClosureIntegers.exists_near c (lt_min pos one_pos)
   have h1 : ‖x‖ ≤ 1 := by
@@ -80,20 +76,6 @@ theorem exists_norm_eq_rpow {c : ℂ_[p]} (h : c ≠ 0) : ∃ a : ℚ, ‖c‖ =
   rw [← e]
   exact PadicAlgClosureIntegers.exists_norm_eq hx0
 
-theorem exists_padicAlgInt_norm_eq {a : ℚ} (h : 0 ≤ a) : ∃ z : PadicAlgClIntegers₃ p, ‖toC p z‖ = 𝐪 ^ (a : ℝ) := by
-  obtain ⟨z, hz⟩ := PadicAlgClosureIntegers.exists_root ((p : PadicAlgClIntegers₃ p) ^ a.num.natAbs) a.den_pos
-  refine ⟨z, ?_⟩
-  have hq : (0 : ℝ) ≤ 𝐪 := by positivity
-  have e : ‖toC p z‖ ^ a.den = 𝐪 ^ a.num.natAbs := by
-    rw [← norm_pow, ← map_pow, hz, map_pow, map_natCast, norm_pow, norm_p_C]
-  have ha : (a : ℝ) = (a.num.natAbs : ℝ) * ((a.den : ℝ))⁻¹ := by
-    have h1 : ((a.num.natAbs : ℕ) : ℤ) = a.num := Int.natAbs_of_nonneg (Rat.num_nonneg.2 h)
-    have h2 : ((a.num.natAbs : ℕ) : ℝ) = (a.num : ℝ) :=
-      (Int.cast_natCast _).symm.trans (congrArg (Int.cast (R := ℝ)) h1)
-    rw [h2, ← div_eq_mul_inv]
-    exact Rat.cast_def a
-  rw [ha, Real.rpow_mul hq, Real.rpow_natCast, ← e, Real.pow_rpow_inv_natCast (norm_nonneg _) a.den_nz]
-
 instance : IsLocalRing (PadicAlgClIntegers₃ p) := .of_isUnit_or_isUnit_one_sub_self fun a => by
   by_cases h : ‖toC p a‖ = 1
   · exact .inl (padicAlgInt_isUnit_iff_norm_eq_one.2 h)
@@ -104,21 +86,6 @@ instance : IsLocalRing (PadicAlgClIntegers₃ p) := .of_isUnit_or_isUnit_one_sub
       max_eq_left hl.le, norm_one]
 
 theorem padicAlgInt_splits_of_monic {P : (PadicAlgClIntegers₃ p)[X]} (h : P.Monic) : P.Splits := PadicAlgClosureIntegers.splits h
-
-theorem mem_inertia {g : PadicAbsoluteGaloisGroup₃ p} : g ∈ inertia p ↔ ∀ a : PadicAlgClIntegers₃ p, ¬ IsUnit (g • a - a) := by
-  refine forall_congr' fun a => ?_
-  change g • a - a ∈ (Ideal.span {(p : PadicAlgClIntegers₃ p)}).radical ↔ _
-  generalize g • a - a = b
-  constructor
-  · rintro ⟨n, hn⟩ hb
-    exact (factNotIsUnit p).out (isUnit_of_dvd_unit (Ideal.mem_span_singleton.1 hn) (hb.pow n))
-  · intro hb
-    have hl : ‖toC p b‖ < 1 := lt_of_le_of_ne (norm_toPadicComplex_le_one b) fun e => hb (padicAlgInt_isUnit_iff_norm_eq_one.2 e)
-    have hq : (0 : ℝ) < 𝐪 := inv_pos.2 (Nat.cast_pos.2 (Fact.out : p.Prime).pos)
-    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hq hl
-    refine ⟨n, Ideal.mem_span_singleton.2 (padicAlgInt_dvd_iff_norm_le.2 ?_)⟩
-    rw [map_pow, norm_pow, map_natCast, norm_p_C]
-    exact hn.le
 
 theorem finite_orbit_padicAlgClIntegers (a : PadicAlgClIntegers₃ p) : (MulAction.orbit (PadicAbsoluteGaloisGroup₃ p) a).Finite := PadicAlgClosureIntegers.finite_orbit a
 

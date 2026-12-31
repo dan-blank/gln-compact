@@ -454,13 +454,4 @@ theorem isLift_iff (g : G) (φ : BdR p R →+* BdR p R) :
     exact ⟨fun a => (act_toB g _).trans (congrArg _ (deRhamPlusAction_iota g a)),
       fun x hx => ⟨_, deRhamPlusAction_mem_fil g hx, act_toB g x⟩⟩
 
-variable (C) in
-include C in
-theorem admissible_iff {d : ℕ} (B : Subring (BdR p R)) (H : Subgroup G)
-    (ρ : G →* GL (Fin d) ℚ_[p]) : Admissible p R B H ρ ↔
-      ∃ M N : Matrix (Fin d) (Fin d) (BdR p R), (∀ i j, M i j ∈ B) ∧ (∀ i j, N i j ∈ B) ∧
-        M * N = 1 ∧ ∀ g ∈ H, deRhamRepMatrix p R ρ g * M.map (act p R g) = M := by
-  simp only [Admissible, isLift_iff C, forall_eq]
-  rfl
-
 end PeriodRingTheory

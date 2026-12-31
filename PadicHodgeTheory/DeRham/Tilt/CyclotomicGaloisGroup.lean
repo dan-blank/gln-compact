@@ -10,11 +10,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 local notation "𝐪" => (p : ℝ)⁻¹
 
-theorem exists_gal_of_fixes_eps (e : Flat p ≃+* Flat p) (h : e (epsF p) = epsF p) :
-    ∃ g ∈ (chi p).ker, ∀ x, g • x = e x := FixedAux.exists_gal_of_hom (e := (e : Flat p →+* Flat p)) h
-theorem mem_cycTilt_of_isIntegral {x : Flat p} (int : IsIntegral (cycTilt p) x)
-    (h : ∀ g ∈ (chi p).ker, g • x = x) : x ∈ cycTilt p := FixedAux.mem_of_isIntegral int h
-
 variable (p) in
 structure Level where
   J : Subgroup (chi p).ker

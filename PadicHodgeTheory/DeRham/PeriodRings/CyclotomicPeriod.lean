@@ -60,9 +60,6 @@ theorem thetaInterval_logTeichmuller {x : Flat p} (h : nrm (x - 1) ≤ 𝐪) : t
 theorem robbaIntervalMap_logTeichmuller (e : Isom p) {x : Flat p} (h : nrm (x - 1) ≤ 𝐪) : robbaIntervalMap e (lg x) = lg (e.hom x) := by
   rw [lg, map_padicLog _ (continuous_robbaIntervalMap e) (PeriodAux.lt_one h), robbaIntervalMap_toInterval, map_teichmuller, lg]
 
-theorem logTeichmuller_mul₂ {x y : Flat p} (hx : nrm (x - 1) ≤ 𝐪) (hy : nrm (y - 1) ≤ 𝐪) : lg (x * y) = lg x + lg y := by
-  rw [lg, map_mul, map_mul, padicBanachLog_mul (PeriodAux.lt_one hx) (PeriodAux.lt_one hy), lg, lg]
-
 theorem tiltNorm_epsFlat_sub_one_le : nrm (epsF p - 1) ≤ 𝐪 :=
   PeriodAux.nrm_flat_le (by simp [PeriodAux.eps_zero])
 
@@ -179,11 +176,5 @@ theorem isClosed_period_pow_dvd (k : ℕ) : IsClosed {b : ExtendedRobbaInterval 
   convert this using 1
   ext b
   exact ⟨fun ⟨d, e⟩ => ⟨d, e.symm⟩, fun ⟨d, e⟩ => ⟨d, e.symm⟩⟩
-
-theorem exists_rat_near {h : ExtendedRobbaInterval p} {δ : ℝ} (pos : 0 < δ) (le : ‖res p h - frob p h‖ ≤ δ) :
-    ∃ c : ℚ_[p], ‖h - algebraMap ℚ_[p] (ExtendedRobbaInterval p) c‖ ≤ δ := by
-  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (‖h‖ / δ) (PeriodAux.one_lt_p (p := p))
-  exact PeriodAux.exists_rat_near_of_le m h ((div_le_iff₀' pos).1 hm.le) le
-
 
 end DeRhamLocal

@@ -187,23 +187,6 @@ theorem fixed_BdR_iff {x : BdR p 𝒪} : (∀ g : GalK K, act p 𝒪 g x = x) �
   · rintro ⟨a, rfl⟩ g
     rw [act_toB, deRhamPlusAction_embedding, AlgEquiv.commutes]
 
-theorem norm_pow_succ_sub {x y : ℤ_[p]} (hx : x.toZMod = 1) (hy : y.toZMod = 1) :
-    ‖x ^ (p + 1) - y ^ (p + 1)‖ = ‖x - y‖ := by
-  rw [← geom_sum₂_mul, norm_mul, PadicInt.isUnit_iff.1, one_mul]
-  rw [← IsLocalRing.notMem_maximalIdeal, ← PadicInt.ker_toZMod, RingHom.mem_ker]
-  simp [hx, hy]
-
-theorem exists_root {a : ℤ_[p]} (ha : a.toZMod = 1) : ∃ x : ℤ_[p], x.toZMod = 1 ∧ x ^ (p + 1) = a := by
-  have lt : ∀ x : ℤ_[p], ‖x - 1‖ < 1 ↔ x.toZMod = 1 := fun x => by
-    rw [← PadicInt.mem_nonunits, ← IsLocalRing.mem_maximalIdeal, ← PadicInt.ker_toZMod,
-      RingHom.mem_ker, map_sub, map_one, sub_eq_zero]
-  have h1 : ‖(Polynomial.X ^ (p + 1) - Polynomial.C a).derivative.aeval (1 : ℤ_[p])‖ = 1 := by
-    rw [← PadicInt.isUnit_iff, ← IsLocalRing.notMem_maximalIdeal, ← PadicInt.ker_toZMod]
-    simp
-  obtain ⟨x, h, hx, -⟩ := hensels_lemma (F := Polynomial.X ^ (p + 1) - Polynomial.C a) (a := 1)
-    (by rw [h1]; simpa [norm_sub_rev] using (lt a).2 ha)
-  exact ⟨x, (lt x).1 (h1 ▸ hx), by simpa [sub_eq_zero] using h⟩
-
 variable (p O K)
 
 end PeriodRingTheory

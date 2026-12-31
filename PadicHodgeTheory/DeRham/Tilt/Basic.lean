@@ -313,23 +313,6 @@ theorem flat_splits {P : (Flat p)[X]} (h : P.Monic) : P.Splits := by
     have hQ : Q.Monic := (monic_X_sub_C x).of_mul_monic_left h
     rw [(monic_X_sub_C x).natDegree_mul hQ, natDegree_X_sub_C] at hd
     exact (Splits.X_sub_C x).mul (ih hQ (by omega))
-theorem exists_natCast_near {x : Flat p} (h : nrm (x ^ p - x) < 1) : ∃ a : ℕ, nrm (x - (a : Flat p)) < 1 := by
-  by_contra! hc
-  have h1 := (Fact.out : p.Prime).one_lt
-  have hr := FiniteField.roots_X_pow_card_sub_X (ZMod p)
-  rw [ZMod.card] at hr
-  have mon : (X ^ p - X : (ZMod p)[X]).Monic := monic_X_pow_sub (by rw [degree_X]; exact_mod_cast h1)
-  have e := prod_multiset_X_sub_C_of_monic_of_roots_card_eq mon (by
-    rw [hr, FiniteField.X_pow_card_sub_X_natDegree_eq _ h1, Finset.card_val, Finset.card_univ, ZMod.card])
-  rw [hr, ← Finset.prod_eq_multiset_prod] at e
-  have e' := congrArg (eval₂RingHom (ZMod.castHom (dvd_refl p) (Flat p)) x) e
-  simp only [map_prod, map_sub, map_pow, coe_eval₂RingHom, eval₂_X, eval₂_C] at e'
-  refine h.ne (flat_isUnit_iff.1 ?_)
-  rw [← e', IsUnit.prod_univ_iff]
-  intro a
-  obtain ⟨k, rfl⟩ := ZMod.natCast_zmod_surjective a
-  rw [map_natCast]
-  exact flat_isUnit_iff.2 (le_antisymm (nrm_le_one _) (hc k))
 theorem theta_eq_zero_iff {a : Ainf p} : theta p a = 0 ↔ omega p ∣ a := by
   refine ⟨dvd_of_step (π := (p : Ainf p)) (K := fun a => theta p a = 0) fun a ha => ?_, ?_⟩
   · obtain ⟨c, hc, -⟩ := exists_eq_teichmuller_add a
@@ -375,35 +358,6 @@ structure Isom where
   nrm_eq : ∀ x, nrm (hom x) = nrm x
 
 def Isom.gal (g : PadicAbsoluteGaloisGroup₃ p) : Isom p := ⟨flatMap g, nrm_smul g⟩
-
-theorem nrm_tiltMap {f : ModP (PadicAlgClIntegers₃ p) p →+* ModP (PadicAlgClIntegers₃ p) p}
-    (h : f (Ideal.Quotient.mk _ ((pRoots p).1 1)) = Ideal.Quotient.mk _ ((pRoots p).1 1)) (x : Flat p) :
-    nrm (tiltMap f x) = nrm x := by
-  have hc : PreTilt.coeff 1 (pF p) = Ideal.Quotient.mk _ ((pRoots p).1 1) := coeff_flat _ _
-  have lt : 𝐪 < ‖toC p ((pRoots p).1 1)‖ := by
-    refine lt_of_pow_lt_pow_left₀ p (norm_nonneg _) ?_
-    rw [← norm_pow, ← map_pow, (pRoots p).2 0, pRoots_zero, map_natCast, norm_p_C]
-    exact pow_lt_self_of_lt_one₀ q_pos q_lt_one (Fact.out : p.Prime).one_lt
-  have hp : nrm (tiltMap f (pF p)) = nrm (pF p) := by
-    rw [nrm_eq_of_coeff hc lt, nrm_eq_of_coeff (n := 1) (by rw [coeff_tiltMap, hc, h]) lt]
-  by_cases hx : x = 0
-  · rw [hx, map_zero]
-  obtain ⟨a, ha⟩ := exists_norm_eq_rpow (c := sharp p x) fun e => hx (nrm_eq_zero.1 (norm_eq_zero.2 e))
-  have ha0 : 0 ≤ a := by
-    by_contra! neg
-    exact (Real.one_lt_rpow_of_pos_of_lt_one_of_neg q_pos q_lt_one (by exact_mod_cast neg)).not_ge
-      (ha.symm.trans_le (nrm_le_one x))
-  obtain ⟨k, hk⟩ := Int.eq_ofNat_of_zero_le (Rat.num_nonneg.2 ha0)
-  have e : nrm (x ^ a.den) = nrm (pF p ^ k) := by
-    rw [nrm_pow, nrm_pow, tiltNorm_pFlat, nrm, ha, ← Real.rpow_natCast, ← Real.rpow_mul q_pos.le, ← Real.rpow_natCast]
-    congr 1
-    have := Rat.mul_den_eq_num a
-    rw [hk] at this
-    exact_mod_cast this
-  have e' := le_antisymm (flat_dvd_iff.1 (map_dvd (tiltMap f) (flat_dvd_iff.2 e.le)))
-    (flat_dvd_iff.1 (map_dvd (tiltMap f) (flat_dvd_iff.2 e.ge)))
-  rw [map_pow, map_pow, nrm_pow, nrm_pow, hp, ← nrm_pow (pF p), ← e, nrm_pow] at e'
-  exact (pow_left_inj₀ (nrm_nonneg _) (nrm_nonneg _) a.den_nz).1 e'
 
 def Isom.Fixes (e : Isom p) (S : Finset (PadicAlgClIntegers₃ p)) : Prop :=
   ∃ f : ModP (PadicAlgClIntegers₃ p) p →+* ModP (PadicAlgClIntegers₃ p) p, e.hom = tiltMap f ∧

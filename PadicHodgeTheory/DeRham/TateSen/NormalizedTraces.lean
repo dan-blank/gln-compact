@@ -104,12 +104,6 @@ theorem limit (h : IsTrace n R) {k : ℕ} {γ : PadicAbsoluteGaloisGroup₃ p} (
 
 end TraceAux
 
-theorem exists_sum_eq {n : ℕ} {x : ExtendedRobbaField p} (h : x ∈ CyclotomicLayerField₂ p (n + 2)) :
-    ∃ a : ℕ → ExtendedRobbaField p, (∀ i, a i ∈ CyclotomicLayerField₂ p (n + 1)) ∧ x = ∑ i ∈ Finset.range p, CyclotomicTeichmullerRobba p (n + 2) ^ i * a i :=
-  TraceAux.exists_sum_eq h
-theorem norm_coeff_le {n : ℕ} {a : ℕ → ExtendedRobbaField p} (h : ∀ i, a i ∈ CyclotomicLayerField₂ p (n + 1)) {i : ℕ} (lt : i < p) :
-    ‖a i‖ * ‖CyclotomicTeichmullerRobba p (n + 2) - 1‖ ^ (p - 1) ≤ ‖∑ i ∈ Finset.range p, CyclotomicTeichmullerRobba p (n + 2) ^ i * a i‖ :=
-  TraceAux.norm_coeff_le h lt
 theorem exists_isTrace (n : ℕ) : ∃ R : ExtendedRobbaField p → ExtendedRobbaField p, IsTrace n R := by
   obtain ⟨R, hR⟩ := TraceAux.exists_extend (Nat.cast_pos.2 TraceAux.p_pos) (TraceAux.finiteLevelTrace_lipschitz (p := p) n)
   have eq : ∀ x ∈ TraceAux.U p n, R x = TraceAux.trU n x := fun x hx =>

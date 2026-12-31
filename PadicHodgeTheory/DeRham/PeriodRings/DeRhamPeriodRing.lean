@@ -203,7 +203,4 @@ theorem exists_hom_to_deRhamPeriodRingPlus : ∃ (j : ExtendedRobbaInterval p �
       (Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (IsAdicComplete.le_jacobson_bot (filOne p) ?_))
     rw [← ker, RingHom.mem_ker, map_sub, map_mul, hθ, ha, mul_inv_cancel₀ hx, map_one, sub_self]
 
-variable (p) in
-def intervalRingToDeRham : ExtendedRobbaInterval p →+* DeRhamPeriodRingPlus p := (exists_hom_to_deRhamPeriodRingPlus p).choose
-
 end DeRhamLocal

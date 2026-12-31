@@ -70,8 +70,6 @@ instance : IsScalarTower ℤ_[p] (integers L) (PadicAlgClIntegers₃ p) := .of_a
 instance : CoeOut (integers L) (PadicAlgClIntegers₃ p) := ⟨algebraMap _ _⟩
 end
 
-def tau (π : PadicAlgClIntegers₃ p) : (PadicAlgClIntegers₃ p)[X] := ∏ᶠ z ∈ MulAction.orbit (inertia p) π, (X - C z)
-
 structure GoodCover (O : Type) [CommRing O] where
   B : Type
   [commRing : CommRing B]
@@ -89,21 +87,8 @@ attribute [instance] GoodCover.commRing GoodCover.algebraX GoodCover.algebra Goo
 
 def GoodCover.x {O : Type} [CommRing O] (Y : GoodCover O) : Y.B := algebraMap (PowerSeries O) Y.B PowerSeries.X
 
-variable (p) in
-structure IsSheet {B : Type} [CommRing B] (x : B) (𝔮 : PrimeSpectrum B) : Prop where
-  mem : x ∈ 𝔮.asIdeal
-  notMem : (p : B) ∉ 𝔮.asIdeal
-
 def GoodCover.mult {O : Type} [CommRing O] (Y : GoodCover O) (𝔮 : PrimeSpectrum Y.B) : ℕ :=
   Module.finrank O (Localization.AtPrime 𝔮.asIdeal ⧸
     Ideal.span {algebraMap Y.B (Localization.AtPrime 𝔮.asIdeal) Y.x})
-
-def HasValue (L : IntermediateField ℚ_[p] (PadicAlgCl p)) {B : Type} [CommRing B] [Algebra (integers L) B]
-    (𝔮 : PrimeSpectrum B) (b : B) (z : PadicAlgClIntegers₃ p) : Prop :=
-  ∃ a : integers L, (a : PadicAlgClIntegers₃ p) = z ∧ b - algebraMap (integers L) B a ∈ 𝔮.asIdeal
-
-variable (p) in
-def IsKummerRoot {B : Type} [CommRing B] (ε₁ : B) (n : ℕ) (u z : B) : Prop :=
-  Associated ((ε₁ - 1) * aeval u (cyclotomic (p ^ n) ℤ)) ((p : B) ^ 3 * z)
 
 end DeRhamLocal

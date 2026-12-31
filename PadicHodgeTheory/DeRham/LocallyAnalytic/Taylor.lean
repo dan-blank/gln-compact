@@ -27,9 +27,6 @@ theorem mem_level_of_period_mul_mem {n : ℕ} {b : ExtendedRobbaInterval p} (h :
   rw [map_mul, inv_mul_cancel_left₀ ne] at m₂
   exact TraceIAux.mem_Lam.2 ⟨m₁, m₂⟩
 
-theorem smul_mem_Lam (g : PadicAbsoluteGaloisGroup₃ p) {n : ℕ} {b : ExtendedRobbaInterval p} (h : b ∈ Lam p (n + 1)) : g • b ∈ Lam p (n + 1) :=
-  TraceIAux.smul_mem_Lam g h
-
 theorem thetaI_mem_adjoin {n : ℕ} {b : ExtendedRobbaInterval p} (h : b ∈ Lam p (n + 1)) :
     thetaI p b ∈ Algebra.adjoin ℚ_[p] {toC p ((eps p).1 (n + 2))} := TaylorAux.theta_mem h
 

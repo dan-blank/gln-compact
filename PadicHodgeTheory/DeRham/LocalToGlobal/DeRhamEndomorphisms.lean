@@ -95,30 +95,4 @@ theorem isAdmissible {d : Type} [Fintype d] [DecidableEq d] {ρ : PadicAbsoluteG
     rw [e₅, e₆]
     ring
 
-theorem isLift_comp {g g' : PadicAbsoluteGaloisGroup₃ p} {φ φ' : DeRhamPeriodRingPlus p →+* DeRhamPeriodRingPlus p} (h : IsLift g φ) (h' : IsLift g' φ')
-    (e : g * g' = 1) : φ.comp φ' = RingHom.id _ := by
-  have one : ∀ a : Ainf p, WittVector.map (flatMap (1 : PadicAbsoluteGaloisGroup₃ p)) a = a := fun a => by
-    ext n
-    rw [WittVector.map_coeff, ← smul_flat_def, one_smul]
-  refine (existsUnique_lift (1 : PadicAbsoluteGaloisGroup₃ p)).unique (fun a => ?_) fun a => by rw [one]; rfl
-  rw [RingHom.comp_apply, h', h]
-  congr 1
-  ext n
-  simp only [WittVector.map_coeff, ← smul_flat_def, ← mul_smul, e]
-
-theorem exists_lift (g : PadicAbsoluteGaloisGroup₃ p) : ∃ φ : BdR p →+* BdR p,
-    (∀ a, φ (algebraMap _ _ (iota p a)) = algebraMap _ _ (iota p (galoisAinf g a))) ∧
-    ∀ x ∈ filOne p, ∃ y ∈ filOne p, φ (algebraMap _ _ x) = algebraMap _ _ y := by
-  obtain ⟨ψ, hψ⟩ := (existsUnique_lift g).exists
-  obtain ⟨ψ', hψ'⟩ := (existsUnique_lift g⁻¹).exists
-  obtain ⟨j, θ, -, -, hker, -, hlift, -⟩ := exists_hom_to_deRhamPeriodRingPlus p
-  let E : DeRhamPeriodRingPlus p ≃+* DeRhamPeriodRingPlus p :=
-    RingEquiv.ofRingHom ψ ψ' (isLift_comp hψ hψ' (mul_inv_cancel g)) (isLift_comp hψ' hψ (inv_mul_cancel g))
-  have key : ∀ x, (IsFractionRing.ringEquivOfRingEquiv (K := BdR p) (L := BdR p) E).toRingHom
-      (algebraMap (DeRhamPeriodRingPlus p) (BdR p) x) = algebraMap (DeRhamPeriodRingPlus p) (BdR p) (ψ x) := fun x =>
-    IsFractionRing.ringEquivOfRingEquiv_algebraMap E x
-  refine ⟨_, fun a => (key _).trans (by rw [hψ]; rfl), fun x hx => ⟨ψ x, ?_, key x⟩⟩
-  rw [← hker, RingHom.mem_ker] at hx ⊢
-  rw [(hlift g ψ hψ).2, hx, map_zero]
-
 end DeRhamLocal.LocMainAux

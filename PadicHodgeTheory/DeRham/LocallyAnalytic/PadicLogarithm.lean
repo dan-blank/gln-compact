@@ -218,19 +218,6 @@ theorem tendsto_logSeq {x : A} (h : ‖x - 1‖ < 1) : Tendsto (logSeq p x) atTo
   rw [padicLog_eq_inv_smul_padicLog_pow (hm x le_rfl)]
   exact tendsto_shift (hm x le_rfl)
 
-theorem exists_logSeq_near {c η : ℝ} (lt : c < 1) (pos : 0 < η) :
-    ∃ k₀, ∀ k, k₀ ≤ k → ∀ x : A, ‖x - 1‖ ≤ c → ‖padicBanachLog p x - logSeq p x k‖ ≤ η := by
-  obtain ⟨m, hm⟩ := exists_small (p := p) (A := A) lt
-  have hp := p_pos (p := p)
-  have hq := q_pos (p := p)
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos pos (pow_pos hp m)) (q_lt_one (p := p))
-  refine ⟨n + m, fun k hk x hx => ?_⟩
-  obtain ⟨j, rfl⟩ : ∃ j, k = j + m := ⟨k - m, by omega⟩
-  rw [padicLog_eq_inv_smul_padicLog_pow (hm x hx), logSeq_add, ← smul_sub, norm_smul, norm_inv_pow, ← le_div_iff₀' (pow_pos hp m)]
-  refine (near_small (hm x hx) j).trans (le_trans ?_ hn.le)
-  exact (mul_le_of_le_one_right (by positivity) ((hm x hx).trans q_sq_lt_one.le)).trans
-    (pow_le_pow_of_le_one hq.le q_lt_one.le (by omega))
-
 theorem exists_norm_padicLog_le {c : ℝ} (lt : c < 1) : ∃ C : ℝ, ∀ x : A, ‖x - 1‖ ≤ c → ‖padicBanachLog p x‖ ≤ C := by
   obtain ⟨m, hm⟩ := exists_small (p := p) (A := A) lt
   refine ⟨(p : ℝ) ^ m * 𝐪 ^ 2, fun x hx => ?_⟩
@@ -285,24 +272,5 @@ theorem exists_norm_padicLog_sub_padicLog_le {c η : ℝ} (lt : c < 1) (pos : 0 
   have h := hxy.trans (min_le_left _ _)
   rw [hz, padicBanachLog_mul (h.trans_lt q_sq_lt_one) hy1, add_sub_cancel_right, norm_small h]
   exact hxy.trans (min_le_right _ _)
-
-theorem norm_padicLog_sub_logSeq_le {x : A} (hx : ‖x - 1‖ ≤ 𝐪 ^ 2) (k : ℕ) : ‖padicBanachLog p x - logSeq p x k‖ ≤ 𝐪 ^ k := by
-  have hq := q_pos (p := p)
-  refine (near_small hx k).trans ?_
-  exact (mul_le_of_le_one_right (by positivity) (hx.trans q_sq_lt_one.le)).trans
-    (pow_le_pow_of_le_one hq.le q_lt_one.le (by omega))
-
-theorem exists_one_add_pow {R : Type} [CommRing R] (u : R) (k : ℕ) :
-    ∃ v, (1 + (p : R) ^ 2 * u) ^ p ^ k = 1 + (p : R) ^ (k + 2) * u * (1 + p * u * v) := by
-  have hp : p.Prime := Fact.out
-  have h1 : (p : R) * u ∣ (p : R) ^ 2 * u := ⟨p, by ring⟩
-  have h2 : (p : R) * ((p : R) ^ 2 * u) * ((p : R) * u) ∣ ((p : R) ^ 2 * u) ^ p :=
-    (Dvd.intro 1 (by ring)).trans (pow_dvd_pow _ hp.two_le)
-  obtain ⟨y, hy⟩ := ZMod.exists_one_add_mul_pow_prime_pow_eq hp h1 h2 1 k
-  refine ⟨y, ?_⟩
-  rw [mul_one] at hy
-  rw [hy]
-  ring
-
 
 end DeRhamLocal

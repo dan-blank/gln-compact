@@ -153,9 +153,6 @@ theorem isUnit_cyclotomicTeichmullerInterval_sub_one (n : ℕ) : IsUnit (Cycloto
         map_natCast]
       exact (norm_toRobba_p_mul_le _).trans_lt (q_lt_rpow _))
   exact IsUnit.of_mul_eq_one c hc
-theorem norm_laurent_term_le (n : ℕ) (s : Finset ℤ) (c : ℤ → ℚ_[p]) {i : ℤ} (h : i ∈ s) :
-    ‖c i • (CyclotomicTeichmullerRobba p (n + 1) - 1) ^ i‖ ≤ ‖∑ k ∈ s, c k • (CyclotomicTeichmullerRobba p (n + 1) - 1) ^ k‖ :=
-  norm_term_le (irrational_exp n) (norm_cyclotomicTeichmullerRobba_sub_one n) s c h
 theorem exists_norm_eq_of_mem_cyclotomicLayerField {n : ℕ} {a : ExtendedRobbaField p} (h : a ∈ CyclotomicLayerField₂ p (n + 1)) (ne : a ≠ 0) :
     ∃ m i : ℤ, ‖a‖ = 𝐪 ^ m * ‖CyclotomicTeichmullerRobba p (n + 1) - 1‖ ^ i := by
   obtain ⟨c, j, c0, lt⟩ := exists_dominant_closure (irrational_exp n) (norm_cyclotomicTeichmullerRobba_sub_one n) h ne

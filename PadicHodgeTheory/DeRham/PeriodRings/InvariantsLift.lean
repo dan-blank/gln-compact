@@ -32,8 +32,6 @@ theorem smul_toInterval_teichmuller (g : PadicAbsoluteGaloisGroup₃ p) (x : Fla
 
 theorem norm_smul_robbaInterval (g : PadicAbsoluteGaloisGroup₃ p) (b : ExtendedRobbaInterval p) : ‖g • b‖ = ‖b‖ := norm_robbaIntervalMap _ b
 
-theorem smul_comm_robbaInterval (g : PadicAbsoluteGaloisGroup₃ p) (c : ℚ_[p]) (b : ExtendedRobbaInterval p) : g • c • b = c • g • b := map_smul (robbaIntervalMap (.gal g)) c b
-
 theorem galoisPadicComplex_algebraMap (g : PadicAbsoluteGaloisGroup₃ p) (c : ℚ_[p]) : galoisPadicComplex g (algebraMap ℚ_[p] ℂ_[p] c) = algebraMap ℚ_[p] ℂ_[p] c := by
   rw [← (thetaI p).commutes, ← thetaI_smul, smul_eq_robbaIntervalMap, AlgHom.commutes]
 

@@ -18,21 +18,6 @@ def bin {A : Type} [Ring A] [Algebra ℚ_[p] A] (x : A) : ℕ → A
 
 variable {W : Type} [NormedAddCommGroup W] [NormedSpace ℚ_[p] W] [CompleteSpace W]
 
-theorem bin_apply_of_eigen {D : Type} [AddCommGroup D] [Module ℚ_[p] D] {f : Module.End ℚ_[p] D} {v : D} {k : ℕ}
-    (h : f v = (k : ℚ_[p]) • v) (i : ℕ) : bin p f i v = (k.choose i : ℚ_[p]) • v := by
-  induction i with
-  | zero => simp [bin]
-  | succ i ih =>
-    have h0 : ((i : ℚ_[p]) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero i
-    have e : (k.choose (i + 1) : ℚ_[p]) * (i + 1) = k.choose i * ((k : ℚ_[p]) - i) := by
-      rcases le_or_gt i k with le | lt
-      · exact_mod_cast congrArg (Nat.cast : ℕ → ℚ_[p]) (Nat.choose_succ_right_eq k i)
-      · simp [Nat.choose_eq_zero_of_lt lt, Nat.choose_eq_zero_of_lt (Nat.lt_succ_of_lt lt)]
-    rw [bin, LinearMap.smul_apply, Module.End.mul_apply, ih, map_smul, LinearMap.sub_apply, h,
-      Module.End.natCast_apply, ← Nat.cast_smul_eq_nsmul ℚ_[p], ← sub_smul, smul_smul, smul_smul, mul_assoc, ← e]
-    congr 1
-    field_simp
-
 theorem mem_of_hasSum {c : ℕ → W} {A C δ : ℝ} (bound : ∀ i, ‖c i‖ ≤ A * C ^ i) (pos : 0 < δ)
     {S : Submodule ℚ_[p] W} (closed : IsClosed (S : Set W))
     (h : ∀ g : PadicAbsoluteGaloisGroup₃ p, ‖cyclotomicCharSubOne g‖ ≤ δ → ∃ s ∈ S, HasSum (fun i => cyclotomicCharSubOne g ^ i • c i) s) (i : ℕ) : c i ∈ S := by

@@ -168,26 +168,6 @@ theorem exists_dominant {a : Ainf p} (h : a ≠ 0) :
     exact eq.trans H.symm)
   exact Finset.ne_of_mem_erase hi (Nat.cast_injective this.1).symm
 
-theorem norm_teichmuller_sub_lt_iff {x y : Flat p} :
-    ‖ainfToRobbaField p (teichmuller p x) - ainfToRobbaField p (teichmuller p y)‖ < ‖ainfToRobbaField p (teichmuller p x)‖ ↔ nrm (x - y) < nrm x := by
-  rw [norm_toRobba_teichmuller, ← map_sub]
-  constructor
-  · intro h
-    have := (coeff_zero_le _).trans_lt h
-    rwa [coeff_zero_sub, Real.rpow_lt_rpow_iff (nrm_nonneg _) (nrm_nonneg _) rad_pos] at this
-  · intro h
-    obtain ⟨z, hz⟩ := flat_dvd_iff.2 h.le
-    have hx : 0 < nrm x := (nrm_nonneg _).trans_lt h
-    have h1 : nrm z < 1 := by
-      rw [hz, nrm_mul] at h
-      exact (mul_lt_iff_lt_one_right hx).1 h
-    have e : teichmuller p x - teichmuller p y = teichmuller p x * (teichmuller p 1 - teichmuller p (1 - z)) := by
-      rw [mul_sub, ← map_mul, ← map_mul, mul_sub, mul_one, ← hz, sub_sub_cancel]
-    rw [e, map_mul, norm_mul, norm_toRobba_teichmuller]
-    refine mul_lt_of_lt_one_right (Real.rpow_pos_of_pos hx _) ((norm_le_max _).trans_lt (max_lt ?_ q_lt_one))
-    rw [coeff_zero_sub, sub_sub_cancel]
-    exact Real.rpow_lt_one (nrm_nonneg _) h1 rad_pos
-
 theorem exists_teichmuller_near {η : ℝ} (pos : 0 < η) : ∃ δ > 0, ∀ x y : Flat p, nrm (x - y) ≤ δ →
     ‖ainfToRobbaField p (teichmuller p x) - ainfToRobbaField p (teichmuller p y)‖ ≤ η := by
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one pos (q_lt_one (p := p))

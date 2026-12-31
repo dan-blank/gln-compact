@@ -119,14 +119,6 @@ theorem norm_ev_p_mul_teichmuller_pFlat_pos (j : ℕ) : 0 < ‖ev j (uu p)‖ :=
 
 theorem ev_p_mul_teichmuller_pFlat_ne_zero (j : ℕ) : ev j (uu p) ≠ 0 := norm_pos_iff.1 (norm_ev_p_mul_teichmuller_pFlat_pos j)
 
-theorem pFlat_ne_zero₂ : pF p ≠ 0 := fun h => (q_pos (p := p)).ne' (tiltNorm_pFlat.symm.trans (nrm_eq_zero.2 h))
-
-theorem isUnit_leg_p_mul_teichmuller_pFlat (m : ℕ) : IsUnit (leg m (uu p)) := by
-  rw [leg, RingHom.comp_apply, frobenius_pow_p_mul_teichmuller_pFlat, map_mul, map_natCast]
-  refine IsUnit.mul ?_ (isUnit_toInterval_teichmuller (pow_ne_zero _ pFlat_ne_zero₂))
-  have : IsUnit (p : ℚ_[p]) := Ne.isUnit (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
-  simpa using this.map (algebraMap ℚ_[p] (ExtendedRobbaInterval p))
-
 def fr (j k : ℕ) (a : Ainf p) : ExtendedRobbaField p := ev j a / ev j (uu p) ^ k
 
 theorem fr_add (j k : ℕ) (a b : Ainf p) : fr j k (a + b) = fr j k a + fr j k b := by

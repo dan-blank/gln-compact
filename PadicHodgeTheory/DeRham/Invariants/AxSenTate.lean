@@ -169,8 +169,6 @@ end InvariantsAux
 
 open InvariantsAux
 
-theorem jI_mem_LamInf_of_coeff_mem_cycTilt {a : Ainf p} (h : ∀ n, a.coeff n ∈ cycTilt p) : ainfToRobbaInterval p a ∈ LamInf p :=
-  ainfToInterval_mem_of_invariant (mem_ainfInvariants_iff₂.2 h)
 theorem res_and_frob_mem_cyclotomicLimit {b : ExtendedRobbaInterval p} (h : b ∈ LamInf p) : res p b ∈ CyclotomicLimitField p ∧ frob p b ∈ CyclotomicLimitField p := by
   refine ⟨algHom_map_mem_cyclotomicLimit _ continuous_res cyclotomicTeichmullerRobba_mem_limitField ?_ h, algHom_map_mem_cyclotomicLimit _ continuous_frob (fun n => ?_) ?_ h⟩
   · exact cyclotomicLevel_le_cyclotomicLimit 1 (Subalgebra.le_topologicalClosure _ (Algebra.subset_adjoin (.inr rfl)))
@@ -221,10 +219,6 @@ theorem nrm_pi_lt (n : ℕ) : nrm (rt n (epsF p) - 1) < 1 := by
   refine Real.rpow_lt_one q_pos.le q_lt_one ?_
   have : (0 : ℝ) < p - 1 := by linarith
   positivity
-
-theorem pi_ne (n : ℕ) : rt n (epsF p) - 1 ≠ 0 := by
-  rw [Ne, ← nrm_eq_zero, tiltNorm_root_eps_sub_one]
-  exact (Real.rpow_pos_of_pos q_pos _).ne'
 
 theorem exists_dvd_pow {u : Flat p} (ne : u ≠ 0) : ∃ m, u ∣ (rt 2 (epsF p) - 1) ^ m := by
   have pos : 0 < nrm u := (nrm_nonneg u).lt_of_ne' (mt nrm_eq_zero.1 ne)

@@ -84,12 +84,6 @@ end ChainAux
 
 open ChainAux
 
-theorem IsChain.exists_near {M : ℕ} {C : ℝ} {z : ℕ → ExtendedRobbaInterval p} (h : IsChain M C z) {η : ℝ} (pos : 0 < η) :
-    ∃ (a : Ainf p) (k : ℕ) (z' : ℕ → ExtendedRobbaInterval p), ∀ m ≤ M,
-      leg m ((p : Ainf p) * teichmuller p (pF p)) ^ k * z' m = leg m a ∧ ‖z m - z' m‖ ≤ η := by
-  obtain ⟨a, k, H⟩ := exists_fr_near pos M h.glue
-  choose z' hz' using fun m => ((isUnit_leg_p_mul_teichmuller_pFlat (p := p) m).pow k).dvd (a := leg m a)
-  exact ⟨a, k, z', fun m hm => ⟨(hz' m).symm, (norm_sub_le_iff (hz' m).symm _ _).2 (H m hm)⟩⟩
 theorem IsChain.exists_small {a b K : ℕ} {z : ℕ → ExtendedRobbaInterval p} (h : IsChain (a + b) 1 z) {s : Flat p} {τ : ℝ}
     (pos : 0 < τ) (hs : nrm s ≤ 𝐪 ^ τ) (ha : K + 1 ≤ p ^ a) (hb : (K : ℝ) ≤ ((p : ℝ) ^ b - 1) * τ) :
     ∃ x : Ainf p, IsSmall x ∧ ‖ainfToRobbaField p (teichmuller p s) * res p (z a) - ainfToRobbaField p x‖ ≤ 𝐪 ^ K := by

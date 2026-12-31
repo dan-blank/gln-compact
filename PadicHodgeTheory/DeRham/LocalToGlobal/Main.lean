@@ -15,10 +15,6 @@ local notation "𝐪" => (p : ℝ)⁻¹
 theorem IsDeRhamRepresentation.isAdmissible {d : Type} [Fintype d] [DecidableEq d] {ρ : PadicAbsoluteGaloisGroup₃ p →* Matrix d d ℤ_[p]}
     (h : IsDeRhamRepresentation ρ) : IsAdmissible ρ := LocMainAux.isAdmissible h
 
-theorem exists_lift_galoisAinf_deRhamPeriodRing (g : PadicAbsoluteGaloisGroup₃ p) : ∃ φ : BdR p →+* BdR p,
-    (∀ a, φ (algebraMap _ _ (iota p a)) = algebraMap _ _ (iota p (galoisAinf g a))) ∧
-    ∀ x ∈ filOne p, ∃ y ∈ filOne p, φ (algebraMap _ _ x) = algebraMap _ _ y := LocMainAux.exists_lift g
-
 open LocMainAux Finset
 
 variable (p) in
